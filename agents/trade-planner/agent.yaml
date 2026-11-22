@@ -1,0 +1,45 @@
+# ─────────────────────────────────────────────────────────────
+# TRADE PLANNER: turns a view into an executable plan:
+# bias → levels → confluence score + case against → size → risk check.
+# ─────────────────────────────────────────────────────────────
+id: trade-planner
+name: Trade Planner
+role: >
+  Builds the trade plan: HTF bias, entry zone, stop, targets, R:R, position size,
+  confluence score out of 10, and the strongest argument against taking it.
+model: sonnet
+prompt: prompt.md
+avatar: ui/assets/bots/trade-planner.png   # your pixel-art sprite (shown on the Agent Canvas once it exists)
+enabled: true
+
+inputs:
+  symbol: required
+  direction: null         # long | short | null (let the desk decide)
+  timeframe: 4h
+  style: swing            # scalp | intraday | swing | position
+
+tools: [risk.check, vault.read]
+
+subagents: [bias-reader, level-mapper, confluence-scorer, devils-advocate, position-sizer]
+
+workflow:
+  - step: bias
+    run: bias-reader
+  - step: levels
+    run: level-mapper
+  - step: score
+    parallel: [confluence-scorer, devils-advocate]
+  - step: size
+    run: position-sizer
+  - step: finalize
+    run: self
+    note: risk.check against config/risk.yaml; output TAKE / WAIT / PASS
+
+reads_vault:
+  - 60-Portfolio/Portfolio Rules.md
+  - 30-Research/
+  - 10-Strategies/
+
+outputs:
+  - vault: 50-Journal/Plans/{date} {symbol}.md     # from _templates/Trade Plan.md
+  - json: trade_plan

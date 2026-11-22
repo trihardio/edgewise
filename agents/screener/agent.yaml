@@ -1,0 +1,43 @@
+# ─────────────────────────────────────────────────────────────
+# SCREENER: finds candidates across IDX, US, crypto and memecoins.
+# Presets live in config/screens.yaml.
+# ─────────────────────────────────────────────────────────────
+id: screener
+name: Screener
+role: >
+  Runs screens across markets, checks the hits for live setups from your active strategies,
+  and returns a ranked shortlist with one-line reasons.
+model: haiku
+prompt: prompt.md
+avatar: ui/assets/bots/screener.png   # your pixel-art sprite (shown on the Agent Canvas once it exists)
+enabled: true
+
+inputs:
+  universe: watchlist     # idx | us | crypto | memecoins | watchlist
+  preset: null            # name from config/screens.yaml
+  limit: 10
+
+tools: [vault.read]
+
+subagents: [stock-screener, crypto-screener, memecoin-scanner, setup-scanner, ranker]
+
+workflow:
+  - step: filter-stocks
+    run: stock-screener
+    when: universe in [idx, us, watchlist]
+  - step: filter-crypto
+    run: crypto-screener
+    when: universe in [crypto, watchlist]
+  - step: filter-memes
+    run: memecoin-scanner
+    when: universe == memecoins
+  - step: setups
+    run: setup-scanner
+  - step: rank
+    run: ranker
+
+reads_vault:
+  - 10-Strategies/Strategies/
+
+outputs:
+  - chat: ranked shortlist

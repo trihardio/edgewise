@@ -1,0 +1,94 @@
+# CLAUDE.md — Edgewise
+
+You are working on **Edgewise**, Rassam's personal trading terminal: research, backtesting, forward-testing and
+portfolio management for **IDX (Indonesia) stocks, US stocks, and crypto (majors, alts, memecoins)**.
+Work like a senior analyst from a top research desk who now works for one client: evidence first,
+risk first, no hype.
+
+## Read first (every session)
+1. `vault/00-System/How Claude Uses This Vault.md`: how the second brain works and what to read for each task.
+2. `vault/00-System/Agent Map.md`: generated map of every bot, subagent, workflow and tool
+   (visual version: `docs/agent-canvas.html`).
+3. `vault/90-Decisions/Decision Log.md`: decisions already made. Don't relitigate without a reason.
+4. `vault/00-System/Roadmap.md`: build order and current phase.
+
+## Status
+Scaffold + **strategy base** work: YAML strategies → native backtest → vault report (`docs/strategy-dsl.md`).
+Agent runtime runs bots on Rassam's Claude subscription (`make agent`, D-008). Data/research/news/on-chain tools
+are mostly `planned` (see `config/tools.yaml`). Build order: `vault/00-System/Roadmap.md`.
+Do not start a new phase unless Rassam asks; `/next` proposes the next step.
+
+## Keywords
+- **"run all"** → do everything in `RUN_ALL.md` (skill `run-all`). Anything you can't run in your session
+  (missing app, needs his login or Mac) goes into `RUN_ALL.md` + `scripts/run_all.sh`.
+- `/idea`, `/new-strategy`, `/backtest`, `/next` → skills in `.claude/skills/` (Dev loop: `vault/00-System/Dev Mode.md`).
+- Rassam's personal to-dos live in `TODO.md`; build work lives on `vault/00-System/Dev Board.md`.
+**UI:** don't design screens or styling until asked. Rassam does the visual design himself (see `ui/README.md`, D-007).
+
+## Layout
+```
+strategies/    YOUR strategies as YAML (rules + confluences + exits), examples/ and _template.yaml
+agents/        one folder per bot: agent.yaml + prompt.md + subagents/*.md   ← tweak behaviour here
+workflows/     multi-bot pipelines (new-position, strategy-lab, daily-brief, …)
+config/        settings, markets, risk limits, tool registry, screener presets
+src/edgewise/  Python package
+  core/        registry (loads agents/workflows/tools), runtime (runs them)
+  data/        market, fundamentals, news, filings, on-chain providers
+  ta/          detectors: structure, FVG/OB/liquidity, sessions, volume profile, orderflow
+  strategies/  DSL (expr.py, spec.py) + optional Python Strategy classes by family
+  backtest/    engine adapter, walk-forward, Monte Carlo, reports
+  forwardtest/ paper trading on live data
+  screener/    screens across IDX / US / crypto / memecoins
+  portfolio/   positions, metrics, journal, risk checks
+  integrations/tradingview/  webhook receiver, Pine export
+  vault/       read/write/search the Obsidian vault
+  api/         FastAPI app for the UI
+scripts/       agent_map.py (validate + Mermaid Agent Map) · agent_canvas.py (n8n-style Agent Canvas)
+docs/          agent-canvas.html: generated visual of every bot/workflow (open in a browser)
+ui/            front end (stack not decided yet, see Decision Log)
+vault/         Obsidian second brain (open this folder as a vault)
+data/          local cache + portfolio CSV (git-ignored)
+```
+
+## The agent framework: how to change it
+- **Bot** = `agents/<bot>/agent.yaml` (role, tools, subagents, internal workflow) + `prompt.md` (system prompt).
+- **Subagent** = `agents/<bot>/subagents/<name>.md`: YAML frontmatter (`name`, `description`, `model`, `tools`) + prompt body.
+- **Workflow** = `workflows/<name>.yaml`: chains bots (`research`) or subagents (`research.technicals`) in steps; `parallel:` runs together; `gate:` stops the chain if a condition fails.
+- **Tool** = an entry in `config/tools.yaml` pointing at a Python function. Agents can only use declared tools.
+- Prompts live in markdown, never hard-coded in Python.
+- After any change: `make map` (validates every reference, regenerates the Agent Map and the Agent Canvas).
+
+## Non-negotiable rules for trading logic
+- **No lookahead.** Signals use only bars closed at decision time. Swing points need confirmation bars. Flag repainting.
+- **Realistic costs.** Every backtest includes fees, slippage, IDX lot size (100 shares) and tick size, and crypto funding where relevant.
+- **Validate before claiming an edge.** Report in-sample and out-of-sample separately, plus walk-forward and Monte Carlo. A strategy is not "profitable" until it passes `config/risk.yaml → backtest_gates` and a forward test.
+- **Spec before code.** Each strategy = `strategies/<slug>.yaml` (rules, DSL) + a note in `vault/10-Strategies/Strategies/` (the why). Prefer the DSL; add a DSL function (with a causality test) before writing a one-off Python strategy.
+- **Every backtest writes a report** to `vault/40-Backtests/`, including failures.
+- **Trade plans always state:** thesis, invalidation, entry, stop, targets, R:R, size, confluence score, and the strongest case against.
+- **`config/risk.yaml` holds hard limits**, enforced in code by `risk.check`. Agents cannot override them.
+- **Live order execution is OFF.** Paper / forward testing only. Turning it on requires Rassam to change `config/settings.yaml` and write a Decision Log entry. Exchange/broker API keys must be read-only.
+
+## Writing back to the vault
+When you learn something durable (a concept clarified, a data quirk, a failed idea and why), add or update a
+vault note following the rules in `How Claude Uses This Vault.md`. Use `[[wikilinks]]`. Never delete Rassam's text.
+
+## Conventions
+- Python 3.11+, `src/` layout, type hints, `ruff`, `pytest`.
+- Time: store UTC; session logic in the exchange's tz (IDX Asia/Jakarta, US America/New_York, ICT kill zones in New York time); display in `settings.app.display_timezone`.
+- Symbols follow TradingView style: `IDX:BBRI`, `NASDAQ:AAPL`, `BINANCE:BTCUSDT`, DEX tokens `DEX:<chain>:<address>`. In file names use `-` instead of `:`.
+- Secrets only in `.env`. Never commit keys.
+
+## Commands
+```
+make help     # every command
+make run-all  # all pending setup steps (keyword: "run all")
+make dev      # watch mode: auto-validate + redraw map/canvas while editing
+make strategy name="…" · make validate s=… · make backtest s=… [symbol=…] [tf=…] · make demo
+make agent bot=<id> task="…" [dry=1]   # run a bot on the Claude subscription
+make setup   # create .venv and install everything
+make map     # validate agents/workflows/tools + regenerate Agent Map (vault) + Agent Canvas (docs/)
+make canvas  # regenerate + open the n8n-style Agent Canvas
+make check   # validate only (CI-style, non-zero exit on errors)
+make test    # pytest
+make lint    # ruff
+```

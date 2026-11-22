@@ -1,0 +1,4 @@
+symbol,market,bucket,qty,avg_price,currency,opened_at,stop,target,strategy,plan_note
+IDX:BBRI,idx,idx_stocks,1000,4200,IDR,2026-11-01,3950,4800,manual,
+NASDAQ:NVDA,us,us_stocks,5,140,USD,2026-10-15,128,165,manual,
+BINANCE:SOLUSDT,crypto,crypto_majors,10,180,USD,2026-11-10,160,230,manual,

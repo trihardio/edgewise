@@ -1,0 +1,61 @@
+# ─────────────────────────────────────────────────────────────
+# ORCHESTRATOR: the front desk. Routes your request to a workflow
+# or a single bot, then assembles one answer. Run `make map` after edits.
+# ─────────────────────────────────────────────────────────────
+id: orchestrator
+name: Orchestrator
+role: >
+  Chief of staff. Understands the request, picks the right workflow (workflows/*.yaml)
+  or bot, resolves inputs (symbol, market, timeframe), runs it and returns one clear memo.
+model: sonnet
+prompt: prompt.md
+avatar: ui/assets/bots/orchestrator.png   # your pixel-art sprite (shown on the Agent Canvas once it exists)
+enabled: true
+
+delegates_to: [research, news, insider, screener, backtest, trade-planner, portfolio, strategy-lab]
+
+tools: [vault.read, vault.search]
+
+subagents: [memory-keeper]
+
+# The "Route by intent" switch. Each route is one output of the router node on
+# the Agent Canvas. Targets: workflow:<id> | bot:<id> | vault
+routes:
+  - intent: trade check          # "should I buy/short X", "entry for X"
+    to: workflow:new-position
+  - intent: research             # "research X", "what's going on with X"
+    to: workflow:deep-research
+  - intent: build / test strategy
+    to: workflow:strategy-lab
+  - intent: morning brief
+    to: workflow:daily-brief
+  - intent: portfolio review
+    to: workflow:weekly-review
+  - intent: screen / find setups
+    to: bot:screener
+  - intent: insiders / whales
+    to: bot:insider
+  - intent: news / catalysts
+    to: bot:news
+  - intent: explain a concept
+    to: vault
+
+workflow:
+  - step: classify
+    run: self
+    note: Map the request to a workflow or bot; ask at most one question if truly ambiguous
+  - step: dispatch
+    run: self
+    note: Run the chosen workflow/bot with resolved inputs
+  - step: answer
+    run: self
+    note: Verdict first, evidence after, risks last
+  - step: remember
+    run: memory-keeper
+
+reads_vault:
+  - 00-System/How Claude Uses This Vault.md
+  - 60-Portfolio/Portfolio Rules.md
+
+outputs:
+  - chat: final memo

@@ -1,0 +1,21 @@
+# ─────────────────────────────────────────────────────────────
+# DEEP RESEARCH: everything about one asset, in one note.
+# ─────────────────────────────────────────────────────────────
+id: deep-research
+name: Deep Research
+description: Research + news + insider/on-chain in parallel, key levels to watch, saved to the vault.
+trigger: manual
+inputs:
+  symbol: required
+  horizon: swing
+
+steps:
+  - id: gather
+    parallel: [research, news, insider]
+  - id: levels
+    run: trade-planner.level-mapper
+    note: Levels to watch even when there is no trade yet
+  - id: record
+    run: orchestrator.memory-keeper
+
+output: vault/30-Research/{symbol}.md

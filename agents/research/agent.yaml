@@ -1,0 +1,44 @@
+# ─────────────────────────────────────────────────────────────
+# RESEARCH: deep-dive on one stock (IDX/US) or crypto asset.
+# News and insider/on-chain are separate bots; the `deep-research`
+# workflow combines all three.
+# ─────────────────────────────────────────────────────────────
+id: research
+name: Research Analyst
+role: >
+  Equity / crypto research analyst. Builds a complete, sourced picture of one asset:
+  business or tokenomics, technical structure, sentiment and relative value, then writes the thesis.
+model: sonnet
+prompt: prompt.md
+avatar: ui/assets/bots/research.png   # your pixel-art sprite (shown on the Agent Canvas once it exists)
+enabled: true
+
+inputs:
+  symbol: required
+  horizon: swing          # scalp | intraday | swing | position | long-term
+
+tools: [data.quote, vault.read, vault.write]
+
+subagents: [fundamentals, tokenomics, technicals, sentiment, peers]
+
+workflow:
+  - step: scope
+    run: self
+    note: Identify market, asset type, horizon; load existing research note
+  - step: gather-stocks
+    parallel: [fundamentals, technicals, sentiment, peers]
+    when: market in [idx, us]
+  - step: gather-crypto
+    parallel: [tokenomics, technicals, sentiment, peers]
+    when: market == crypto
+  - step: synthesize
+    run: self
+    note: Bull case, bear case, verdict, key levels, what to watch
+
+reads_vault:
+  - 20-Markets/
+  - 30-Research/
+
+outputs:
+  - vault: 30-Research/{symbol}.md     # from _templates/Ticker Research.md
+  - json: research_report

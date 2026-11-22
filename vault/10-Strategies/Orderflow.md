@@ -1,0 +1,34 @@
+---
+type: moc
+family: Orderflow
+tags: [moc, orderflow]
+updated: 2026-11-23
+---
+# Orderflow: concept map
+
+Orderflow reads **who is aggressing** (market orders hitting bids or lifting offers) and **where volume traded**.
+
+> [!warning] Data reality
+> True orderflow needs **trade-level (tick) data with aggressor side**.
+> - **Crypto**: available. Exchange trade streams and public archives (e.g. Binance aggTrades), via `data.trades`.
+> - **US stocks**: needs paid tick data. **IDX**: hard to get at all.
+> - From OHLCV alone you only get *approximations* (volume profile from bars, estimated delta). Label them as such.
+
+| Concept | One-liner | Codify as (draft) | Data |
+|---|---|---|---|
+| [[Delta]] | Aggressive buy volume − aggressive sell volume per bar | Sum of signed trade sizes per bar | trades |
+| [[Cumulative Volume Delta]] (CVD) | Running sum of delta; divergence vs price | Cumulative delta; divergence = price HH while CVD LH | trades |
+| [[Footprint]] | Bid/ask volume at each price inside each bar | Bin trades by price tick × bar | trades |
+| [[Imbalance (Orderflow)]] | Diagonal ask vs bid ratio ≥ 3:1; stacked = 3+ levels | From footprint cells | trades |
+| [[Absorption]] | Heavy aggression with no price progress (passive side absorbs) | High abs(delta) and small range at a level, then reversal | trades |
+| [[Exhaustion]] | Aggression fading at an extreme | Declining volume and delta at successive highs/lows | trades |
+| [[Volume Profile]] | Volume by price: POC, VAH/VAL (70%), HVN/LVN | Histogram over session/range; value area algorithm | OHLCV (approx.) or trades |
+| [[VWAP]] | Volume-weighted average price; anchored VWAP from an event | Cumulative (P×V)/V from the anchor; σ bands | OHLCV |
+| [[Order Book and Liquidity Heatmap]] | Resting limit orders by price over time | L2 snapshots aggregated; beware spoofing | orderbook |
+| [[Open Interest and Funding]] | Derivatives positioning (crypto) | ΔOI with price → new longs/shorts vs covering | funding/OI |
+| [[Liquidations]] | Forced closes cluster at levels (crypto) | Liquidation feed / estimated clusters by leverage | derivatives |
+| [[Market Profile]] (TPO) | Time-at-price distribution | 30-min letters → value area, single prints | OHLCV |
+
+## Combining with ICT/SMC
+Orderflow is the **confirmation layer**: a sweep of liquidity *with absorption* or *CVD divergence* at an
+FVG/OB is a higher-quality setup than the zone alone. That is confluence item 5 in the trade planner.

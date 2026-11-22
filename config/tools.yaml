@@ -1,0 +1,263 @@
+# ─────────────────────────────────────────────────────────────
+# TOOL REGISTRY: every capability an agent can call.
+# Agents/subagents may only list tools declared here (`make map` checks this).
+#   desc:    what it does (shown to the model)
+#   impl:    python function that will implement it (module:function)
+#   markets: where it applies
+#   status:  planned | stub | ready
+# ─────────────────────────────────────────────────────────────
+
+# ── Market data ──────────────────────────────────────────────
+data.ohlcv:
+  desc: OHLCV bars for any symbol/timeframe; routes to yfinance / ccxt / DEX by symbol prefix
+  impl: edgewise.data.market:load_ohlcv
+  markets: [idx, us, crypto]
+  status: ready
+data.quote:
+  desc: Latest price, change, volume
+  impl: edgewise.data.market:quote
+  markets: [idx, us, crypto]
+  status: planned
+data.fundamentals:
+  desc: Financial statements, ratios, valuation multiples, shareholders
+  impl: edgewise.data.fundamentals:get
+  markets: [idx, us]
+  status: planned
+data.orderbook:
+  desc: L2 order book snapshot
+  impl: edgewise.data.market:orderbook
+  markets: [crypto]
+  status: planned
+data.trades:
+  desc: Trade-level prints (tick data) for orderflow; crypto via exchange APIs/archives
+  impl: edgewise.data.market:trades
+  markets: [crypto]
+  status: planned
+data.funding:
+  desc: Perp funding rates, open interest, long/short ratio, liquidations
+  impl: edgewise.data.derivatives:funding
+  markets: [crypto]
+  status: planned
+data.token_info:
+  desc: Token supply, FDV, unlock schedule, contract metadata, listings
+  impl: edgewise.data.tokens:info
+  markets: [crypto]
+  status: planned
+
+# ── Technical analysis detectors (shared by ICT/SMC/classical) ──
+ta.indicators:
+  desc: EMA/SMA, RSI, ATR, VWAP, Bollinger, relative strength vs index/BTC
+  impl: edgewise.ta.indicators + edgewise.ta.library (DSL)
+  markets: [idx, us, crypto]
+  status: ready
+ta.structure:
+  desc: Swing highs/lows (confirmed), BOS, CHoCH/MSS, trend state per timeframe
+  impl: edgewise.ta.structure (swings, BOS, sweeps)
+  markets: [idx, us, crypto]
+  status: ready
+ta.zones:
+  desc: FVG/IFVG, order blocks, breakers, liquidity pools (EQH/EQL), premium/discount, OTE
+  impl: edgewise.ta.structure (FVG, premium/discount; order blocks pending)
+  markets: [idx, us, crypto]
+  status: stub
+ta.volume_profile:
+  desc: Volume profile (POC/VAH/VAL, HVN/LVN), anchored VWAP
+  impl: edgewise.ta.library:poc (VAH/VAL pending)
+  markets: [idx, us, crypto]
+  status: stub
+ta.orderflow:
+  desc: Delta, CVD, footprint, absorption, stacked imbalances (needs data.trades)
+  impl: edgewise.ta.library:bar_delta/cvd (OHLCV estimates; true delta needs data.trades)
+  markets: [crypto]
+  status: stub
+ta.sessions:
+  desc: Session ranges, kill zones, daily/weekly/midnight opens, opening gaps
+  impl: edgewise.ta.sessions:session
+  markets: [idx, us, crypto]
+  status: ready
+
+# ── News ─────────────────────────────────────────────────────
+news.feed:
+  desc: Latest headlines from configured feeds
+  impl: edgewise.data.news:feed
+  markets: [idx, us, crypto]
+  status: planned
+news.search:
+  desc: Search news by symbol, company, coin or topic over a lookback window
+  impl: edgewise.data.news:search
+  markets: [idx, us, crypto]
+  status: planned
+news.social:
+  desc: Social sentiment and mention volume (X, Reddit, Stocktwits, Telegram where available)
+  impl: edgewise.data.social:sentiment
+  markets: [idx, us, crypto]
+  status: planned
+news.calendar:
+  desc: Macro, earnings, dividends, corporate actions, token unlocks, index rebalances
+  impl: edgewise.data.calendar:events
+  markets: [idx, us, crypto]
+  status: planned
+
+# ── Filings / insiders (stocks) ──────────────────────────────
+filings.sec_form4:
+  desc: US insider transactions (Form 4)
+  impl: edgewise.data.filings:sec_form4
+  markets: [us]
+  status: planned
+filings.sec_13f:
+  desc: US institutional holdings changes (13F, ~45-day lag)
+  impl: edgewise.data.filings:sec_13f
+  markets: [us]
+  status: planned
+filings.sec_filings:
+  desc: 8-K / 10-Q / 10-K filings and key sections
+  impl: edgewise.data.filings:sec_filings
+  markets: [us]
+  status: planned
+filings.idx_disclosures:
+  desc: IDX disclosures, KSEI >=5% holder changes, director dealings, corporate actions, foreign flow
+  impl: edgewise.data.filings:idx_disclosures
+  markets: [idx]
+  status: planned
+
+# ── On-chain (crypto "insider" = public on-chain data) ───────
+onchain.holders:
+  desc: Holder count, distribution, top holders (labelled LP/CEX/burn/team)
+  impl: edgewise.data.onchain:holders
+  markets: [crypto]
+  status: planned
+onchain.transfers:
+  desc: Large transfers above a USD threshold
+  impl: edgewise.data.onchain:transfers
+  markets: [crypto]
+  status: planned
+onchain.wallet:
+  desc: Wallet profile — holdings, realised PnL, labels, history
+  impl: edgewise.data.onchain:wallet
+  markets: [crypto]
+  status: planned
+onchain.exchange_flows:
+  desc: Net CEX inflow/outflow for a token, stablecoin exchange flows
+  impl: edgewise.data.onchain:exchange_flows
+  markets: [crypto]
+  status: planned
+onchain.dex_pairs:
+  desc: DEX pairs, new launches, liquidity, volume, buys/sells
+  impl: edgewise.data.onchain:dex_pairs
+  markets: [crypto]
+  status: planned
+onchain.contract_risk:
+  desc: Mint/freeze authority, LP lock/burn, honeypot and tax checks, bundled/sniper wallets
+  impl: edgewise.data.onchain:contract_risk
+  markets: [crypto]
+  status: planned
+
+# ── Screener ─────────────────────────────────────────────────
+screen.stocks:
+  desc: Run a stock preset from config/screens.yaml (IDX/US)
+  impl: edgewise.screener.stocks:run
+  markets: [idx, us]
+  status: planned
+screen.crypto:
+  desc: Run a crypto/memecoin preset from config/screens.yaml
+  impl: edgewise.screener.crypto:run
+  markets: [crypto]
+  status: planned
+
+# ── Backtest / forward test ──────────────────────────────────
+bt.run:
+  desc: Run a backtesting.py backtest with market-aware fees, slippage, lot/tick rules
+  impl: edgewise.backtest.engine:run (+ bt_adapter for backtesting.py)
+  markets: [idx, us, crypto]
+  status: ready
+bt.optimize:
+  desc: Constrained parameter search on in-sample data; returns stability heatmap
+  impl: edgewise.backtest.optimize:run
+  markets: [idx, us, crypto]
+  status: planned
+bt.walk_forward:
+  desc: Rolling in-sample/out-of-sample walk-forward analysis
+  impl: edgewise.backtest.validate:walk_forward
+  markets: [idx, us, crypto]
+  status: planned
+bt.monte_carlo:
+  desc: Trade-order shuffle/resample → drawdown and return distributions
+  impl: edgewise.backtest.validate:monte_carlo
+  markets: [idx, us, crypto]
+  status: planned
+bt.report:
+  desc: Render stats, equity curve and trades into a vault report note
+  impl: edgewise.backtest.report:write
+  markets: [idx, us, crypto]
+  status: ready
+fwd.paper_start:
+  desc: Start a paper-trading (forward test) session for a strategy
+  impl: edgewise.forwardtest.paper:start
+  markets: [idx, us, crypto]
+  status: planned
+fwd.paper_status:
+  desc: Live vs backtest stats for running forward tests
+  impl: edgewise.forwardtest.paper:status
+  markets: [idx, us, crypto]
+  status: planned
+
+# ── TradingView ──────────────────────────────────────────────
+tv.webhook_inbox:
+  desc: Alerts received from TradingView via webhook
+  impl: edgewise.integrations.tradingview.webhook:inbox
+  markets: [idx, us, crypto]
+  status: planned
+tv.pine_export:
+  desc: Export a strategy's signals as a Pine Script for visual checks on TradingView
+  impl: edgewise.integrations.tradingview.pine:export
+  markets: [idx, us, crypto]
+  status: planned
+
+# ── Portfolio & risk ─────────────────────────────────────────
+pf.positions:
+  desc: Current holdings marked to market in base currency
+  impl: edgewise.portfolio.positions:load
+  markets: [idx, us, crypto]
+  status: planned
+pf.metrics:
+  desc: Exposure by market/bucket/sector, correlation clusters, drawdown, open risk
+  impl: edgewise.portfolio.metrics:compute
+  markets: [idx, us, crypto]
+  status: planned
+pf.journal:
+  desc: Read/write trade journal entries and compute journal stats
+  impl: edgewise.portfolio.journal:io
+  markets: [idx, us, crypto]
+  status: planned
+risk.size:
+  desc: Position size from entry, stop, equity and risk %; lot/tick rounding; bucket caps
+  impl: edgewise.portfolio.risk:size
+  markets: [idx, us, crypto]
+  status: planned
+risk.check:
+  desc: Validate a trade plan or portfolio against config/risk.yaml (hard limits)
+  impl: edgewise.portfolio.risk:check
+  markets: [idx, us, crypto]
+  status: planned
+
+# ── Vault & code ─────────────────────────────────────────────
+vault.read:
+  desc: Read notes from the Obsidian vault
+  impl: edgewise.vault.io:read
+  markets: [idx, us, crypto]
+  status: planned
+vault.search:
+  desc: Full-text + tag + frontmatter search across the vault
+  impl: edgewise.vault.io:search
+  markets: [idx, us, crypto]
+  status: planned
+vault.write:
+  desc: Create/update a note from a template (never deletes Rassam's text)
+  impl: edgewise.vault.io:write
+  markets: [idx, us, crypto]
+  status: planned
+code.write:
+  desc: Write files only under src/edgewise/strategies/ and tests/
+  impl: edgewise.core.codegen:write
+  markets: [idx, us, crypto]
+  status: planned

@@ -1,0 +1,18 @@
+# ─────────────────────────────────────────────────────────────
+# WEEKLY REVIEW: performance, process, forward tests, improvements.
+# ─────────────────────────────────────────────────────────────
+id: weekly-review
+name: Weekly Review
+description: Portfolio review with coach improvements plus status of every running forward test.
+trigger: schedule
+schedule: "Sat 10:00 Asia/Kuala_Lumpur"
+inputs:
+  mode: review
+
+steps:
+  - id: review
+    parallel: [portfolio, backtest.forward-tester]
+  - id: record
+    run: orchestrator.memory-keeper
+
+output: vault/60-Portfolio/Reviews/{date}.md

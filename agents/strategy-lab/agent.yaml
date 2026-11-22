@@ -1,0 +1,40 @@
+# ─────────────────────────────────────────────────────────────
+# STRATEGY LAB: designs new strategies by combining concepts
+# (ICT, SMC, orderflow, classical, quant) into precise, testable
+# rules. Hands the spec to the backtest bot (workflow: strategy-lab).
+# ─────────────────────────────────────────────────────────────
+id: strategy-lab
+name: Strategy Lab
+role: >
+  Strategy designer. Pulls concepts from the vault, combines them into an unambiguous,
+  computable rule set with a stated edge hypothesis, and stress-tests the design before any code.
+model: opus
+prompt: prompt.md
+avatar: ui/assets/bots/strategy-lab.png   # your pixel-art sprite (shown on the Agent Canvas once it exists)
+enabled: true
+
+inputs:
+  idea: required          # free text, e.g. "ICT silver bullet on BTC 5m with CVD confirmation"
+  market: null
+  timeframe: null
+
+tools: [vault.read, vault.search, vault.write]
+
+subagents: [concept-librarian, strategy-designer, edge-critic]
+
+workflow:
+  - step: research
+    run: concept-librarian
+  - step: design
+    run: strategy-designer
+  - step: critique
+    run: edge-critic
+  - step: finalize
+    run: self
+    note: Apply fixes, write spec note (status spec), hand off to backtest
+
+reads_vault:
+  - 10-Strategies/
+
+outputs:
+  - vault: 10-Strategies/Strategies/{name}.md    # from _templates/Strategy.md

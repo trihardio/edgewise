@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+dist/
+build/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Data & logs
+data/cache/*
+!data/cache/.gitkeep
+data/portfolio/*
+!data/portfolio/positions.example.csv
+logs/*
+!logs/.gitkeep
+*.parquet
+*.duckdb
+
+# Backtest artefacts (reports live in the vault; heavy html plots don't)
+data/results/
+*.html
+!ui/**/*.html
+!docs/*.html
+!scripts/templates/*.html
+
+# Claude Code local-only settings
+.claude/settings.local.json
+
+# Obsidian per-device state (keep the rest of .obsidian if you want shared settings)
+vault/.obsidian/workspace*.json
+vault/.obsidian/cache
+vault/.trash/
+
+# OS / editors
+.DS_Store
+node_modules/

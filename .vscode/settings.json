@@ -1,0 +1,18 @@
+{
+  "python.defaultInterpreterPath": ".venv/bin/python",
+  "yaml.schemas": {
+    "./agents/_schema/agent.schema.json": "agents/*/agent.yaml",
+    "./agents/_schema/workflow.schema.json": "workflows/*.yaml"
+  },
+  "files.exclude": {
+    "**/__pycache__": true,
+    "**/.pytest_cache": true,
+    "**/.ruff_cache": true
+  },
+  "python.analysis.extraPaths": [
+    "src"
+  ],
+  "terminal.integrated.env.osx": {
+    "PYTHONPATH": "${workspaceFolder}/src"
+  }
+}

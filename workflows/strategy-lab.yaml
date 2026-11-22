@@ -1,0 +1,34 @@
+# ─────────────────────────────────────────────────────────────
+# STRATEGY LAB → BACKTEST → FORWARD TEST
+# Idea → spec → code + data → optimise → validate → report →
+# gate (config/risk.yaml backtest_gates) → paper forward test.
+# A failed gate loops back to design.
+# ─────────────────────────────────────────────────────────────
+id: strategy-lab
+name: Strategy Lab Pipeline
+description: Design a new strategy from concepts, backtest it honestly, and forward-test survivors on paper.
+trigger: manual
+inputs:
+  idea: required
+  symbols: required
+  timeframe: required
+  period: 5y
+
+steps:
+  - id: design
+    run: strategy-lab
+  - id: build
+    parallel: [backtest.data-prep, backtest.strategy-coder]
+  - id: optimize
+    run: backtest.optimizer
+  - id: validate
+    run: backtest.validator
+  - id: report
+    run: backtest.reporter
+  - id: gate
+    gate: validate.verdict == 'forward-test'
+    on_fail: design
+  - id: forward
+    run: backtest.forward-tester
+
+output: vault/40-Backtests/ + vault/10-Strategies/Strategies/{name}.md

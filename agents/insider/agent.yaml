@@ -1,0 +1,47 @@
+# ─────────────────────────────────────────────────────────────
+# INSIDER: follow the smart money, using PUBLIC data only.
+#   US stocks  → SEC Form 4 / 13F
+#   IDX stocks → IDX disclosures, KSEI ≥5% holders, foreign flow
+#   Crypto     → on-chain holders, whales, exchange flows, smart wallets
+# ─────────────────────────────────────────────────────────────
+id: insider
+name: Insider & On-chain Desk
+role: >
+  Tracks what informed participants are doing: insiders and major holders for stocks,
+  whales, smart wallets and exchange flows for crypto. Public data only.
+model: sonnet
+prompt: prompt.md
+avatar: ui/assets/bots/insider.png   # your pixel-art sprite (shown on the Agent Canvas once it exists)
+enabled: true
+
+inputs:
+  symbol: required
+  lookback: 30d
+
+tools: [vault.read]
+
+subagents: [sec-insiders, idx-ownership, whale-tracker, exchange-flows, holder-analyst, smart-money]
+
+workflow:
+  - step: route
+    run: self
+    note: Choose the branch by market
+  - step: us-stocks
+    run: sec-insiders
+    when: market == us
+  - step: idx-stocks
+    run: idx-ownership
+    when: market == idx
+  - step: crypto
+    parallel: [whale-tracker, exchange-flows, holder-analyst, smart-money]
+    when: market == crypto
+  - step: synthesize
+    run: self
+    note: Net signal (accumulation / distribution / neutral) with strength and caveats
+
+reads_vault:
+  - 30-Research/
+
+outputs:
+  - json: insider_signal
+  - vault: 30-Research/{symbol}.md    # "Insider / on-chain" section

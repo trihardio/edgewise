@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Edgewise workflow (workflows/<id>.yaml)",
+  "type": "object",
+  "required": ["id", "name", "steps"],
+  "properties": {
+    "id": { "type": "string" },
+    "name": { "type": "string" },
+    "description": { "type": "string" },
+    "trigger": { "enum": ["manual", "schedule", "webhook"], "default": "manual" },
+    "schedule": { "type": "string", "description": "e.g. 'weekdays 07:30 Asia/Kuala_Lumpur'" },
+    "inputs": { "type": "object" },
+    "steps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id"],
+        "properties": {
+          "id": { "type": "string" },
+          "run": { "type": "string", "description": "bot id or bot.subagent" },
+          "parallel": { "type": "array", "items": { "type": "string" } },
+          "gate": { "type": "string", "description": "Condition; false stops or jumps to on_fail" },
+          "on_fail": { "type": "string", "description": "Step id to go to when the gate is false" },
+          "needs": { "type": "array", "items": { "type": "string" }, "description": "Defaults to the previous step" },
+          "note": { "type": "string" }
+        },
+        "oneOf": [{ "required": ["run"] }, { "required": ["parallel"] }, { "required": ["gate"] }]
+      }
+    },
+    "output": {}
+  }
+}

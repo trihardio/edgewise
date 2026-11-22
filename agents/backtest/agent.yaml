@@ -1,0 +1,53 @@
+# ─────────────────────────────────────────────────────────────
+# BACKTEST: quant desk. Spec → code → realistic backtest →
+# validation → report → (if it passes) forward test on paper.
+# Engine: backtesting.py. Pass/fail gates: config/risk.yaml
+# ─────────────────────────────────────────────────────────────
+id: backtest
+name: Quant / Backtest Desk
+role: >
+  Turns a strategy spec into a backtesting.py strategy, tests it with realistic costs,
+  tries hard to break it (walk-forward, Monte Carlo, cost stress), reports honestly,
+  and forward-tests survivors on paper.
+model: sonnet
+prompt: prompt.md
+avatar: ui/assets/bots/backtest.png   # your pixel-art sprite (shown on the Agent Canvas once it exists)
+enabled: true
+
+inputs:
+  strategy: required      # vault spec note name or path
+  symbols: required
+  timeframe: required
+  period: 5y
+
+tools: [bt.run, vault.read]
+
+subagents: [data-prep, strategy-coder, optimizer, validator, reporter, forward-tester]
+
+workflow:
+  - step: load-spec
+    run: self
+    note: Read spec note; refuse if rules are not computable
+  - step: prepare
+    parallel: [data-prep, strategy-coder]
+  - step: baseline
+    run: self
+    note: bt.run on in-sample with default params, sanity-check trades on a chart
+  - step: optimize
+    run: optimizer
+  - step: validate
+    run: validator
+  - step: report
+    run: reporter
+  - step: forward
+    run: forward-tester
+    when: verdict == forward-test
+
+reads_vault:
+  - 10-Strategies/Strategies/
+  - 20-Markets/
+  - 80-Data-Sources/Data Sources.md
+
+outputs:
+  - code: src/edgewise/strategies/{family}/{name}.py
+  - vault: 40-Backtests/{date} {strategy} {symbol} {tf}.md

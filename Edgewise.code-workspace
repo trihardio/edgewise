@@ -1,0 +1,30 @@
+{
+  "folders": [
+    { "name": "Edgewise", "path": "." }
+  ],
+  "settings": {
+    "python.defaultInterpreterPath": ".venv/bin/python",
+    "python.analysis.extraPaths": ["src"],
+    "terminal.integrated.env.osx": { "PYTHONPATH": "${workspaceFolder}/src" },
+    "yaml.schemas": {
+      "./agents/_schema/agent.schema.json": "agents/*/agent.yaml",
+      "./agents/_schema/workflow.schema.json": "workflows/*.yaml"
+    },
+    "files.exclude": {
+      "**/__pycache__": true,
+      "**/.pytest_cache": true,
+      "**/.ruff_cache": true,
+      "**/*.egg-info": true
+    },
+    "markdown.preview.breaks": true
+  },
+  "extensions": {
+    "recommendations": [
+      "anthropic.claude-code",
+      "ms-python.python",
+      "charliermarsh.ruff",
+      "redhat.vscode-yaml",
+      "bierner.markdown-mermaid"
+    ]
+  }
+}

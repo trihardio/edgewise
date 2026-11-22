@@ -1,0 +1,42 @@
+---
+type: system
+tags: [system]
+updated: 2026-11-23
+---
+# How Claude Uses This Vault
+
+The vault is Claude's second brain for this project: what it knows, what it decided, what it tried,
+and what failed. Prompts stay short because the knowledge lives here.
+
+## What to read, by task
+| Task | Read first |
+|---|---|
+| Any task | this note, [[Decision Log]], [[Roadmap]] |
+| Research a symbol | `20-Markets/<market>`, `30-Research/<symbol>` (if it exists), [[Data Sources]] |
+| Design or change a strategy | [[ICT]] / [[SMC]] / [[Orderflow]] / [[Other Frameworks]], `10-Strategies/Concepts/*`, existing specs in `10-Strategies/Strategies` |
+| Write strategy code | the strategy spec, the concept notes it links, `config/markets.yaml` |
+| Backtest | the spec, [[Data Sources]], `config/risk.yaml → backtest_gates` |
+| Trade plan | [[Portfolio Rules]], `30-Research/<symbol>`, recent `50-Journal/Trades` (behaviour patterns) |
+| Portfolio review | `60-Portfolio/*`, `50-Journal/*` |
+| Change the agent framework | [[Agent Map]], `agents/README.md` |
+
+## Writing rules
+1. **One idea per note.** Link with `[[wikilinks]]`; prefer linking over repeating.
+2. **Use the templates** in `_templates/`.
+3. **Frontmatter on every note:**
+   - `type`: concept | strategy | research | backtest | plan | trade | review | decision | moc | system | market
+   - `status`: stub | draft | reviewed (concepts) · idea | spec | backtesting | rejected | forward-testing | live | retired (strategies)
+   - `tags`, `updated: YYYY-MM-DD`, `source: claude | user`
+4. **Never delete Rassam's text.** Add under a dated heading or propose the change in a `> [!question]` callout.
+5. **Record failures.** Rejected strategies and wrong theses are knowledge. Keep them with the reason.
+6. **Mark uncertainty.** Unverified facts get `(unverified)`; anything market-structure related that can change (fees, hours, rules) gets a source and date.
+7. **File names:** no `:`. Use `IDX-BBRI`, `NASDAQ-NVDA`, `BINANCE-SOLUSDT`, or the coin ticker. Backtests: `YYYY-MM-DD <Strategy> <Symbol> <TF>`.
+
+## Strategy lifecycle
+`idea → spec → backtesting → rejected | forward-testing → live → retired`
+Moving to `forward-testing` requires passing `backtest_gates`. Moving to `live` requires passing
+`forward_test_gates` **and** Rassam's explicit decision (logged in [[Decision Log]]).
+
+## Concept notes: required sections
+Definition · **Objective detection rule** (how code detects it) · Parameters · Variants and where schools
+disagree · Pitfalls (lookahead, repainting) · Data required · Links to strategies that use it.

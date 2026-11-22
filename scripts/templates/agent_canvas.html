@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Edgewise · Agent Canvas</title>
+<style>
+  :root {
+    --bg: #262627; --dot: #3b3b3d; --node: #323335; --stroke: #6e6e72; --text: #ececec;
+    --muted: #9b9ba0; --edge: #8f8f94; --attach: #77777c; --sel: #ff7a59; --panel: #1e1e20;
+    --c-trigger: #ff6d5a; --c-agent: #a78bfa; --c-sub: #e9e9e9; --c-bot: #5eead4; --c-workflow: #fbbf24;
+    --c-router: #60a5fa; --c-merge: #94a3b8; --c-gate: #4ade80; --c-output: #94a3b8;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); overflow: hidden;
+    font: 13px/1.4 -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif; }
+  header { position: fixed; inset: 0 0 auto 0; height: 54px; display: flex; align-items: center; gap: 10px;
+    padding: 0 16px; background: #1b1b1d; border-bottom: 1px solid #333; z-index: 5; }
+  header h1 { font-size: 14px; margin: 0 6px 0 0; font-weight: 650; letter-spacing: .01em; }
+  header h1 span { color: var(--sel); }
+  #subtitle { color: var(--muted); font-size: 12px; flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  select, button, .tg { background: #29292c; color: var(--text); border: 1px solid #444; border-radius: 7px;
+    padding: 6px 10px; font: inherit; }
+  select { min-width: 230px; } button { cursor: pointer; } button:hover, select:hover, .tg:hover { border-color: #666; }
+  .tg { display: flex; gap: 6px; align-items: center; cursor: pointer; user-select: none; font-size: 12px; }
+  .tg input { accent-color: var(--sel); margin: 0; }
+  #stage { position: fixed; inset: 54px 0 0 0; }
+  svg { width: 100%; height: 100%; display: block; cursor: grab; } svg.dragging { cursor: grabbing; }
+  .node { cursor: pointer; }
+  .node .body { fill: var(--node); stroke: var(--stroke); stroke-width: 1.5; }
+  .node:hover .body { stroke: #a3a3a8; }
+  .node.sel .body { stroke: var(--sel); stroke-width: 2.5; }
+  .node .label { fill: var(--text); font-size: 13px; font-weight: 500; }
+  .node .below { fill: #d6d6da; font-size: 12px; }
+  .node .meta { fill: var(--muted); font-size: 10.5px; }
+  .node .icon { font-size: 22px; }
+  .port { fill: #a0a0a5; } .pl { fill: var(--muted); font-size: 10px; }
+  .edge { fill: none; stroke: var(--edge); stroke-width: 1.7; }
+  .edge.attach { stroke: var(--attach); stroke-dasharray: 6 5; stroke-width: 1.2; }
+  .edge.fail { stroke: #e2654f; stroke-dasharray: 6 4; }
+  .edge.hl { stroke: var(--sel); opacity: 1; }
+  .elabel { fill: #c4c4c8; font-size: 10.5px; }
+  .dim { opacity: .18; }
+  .off { display: none; }
+  aside { position: fixed; top: 54px; right: 0; bottom: 0; width: 390px; background: var(--panel);
+    border-left: 1px solid #333; padding: 18px 20px 40px; overflow: auto; transform: translateX(100%);
+    transition: transform .18s ease; z-index: 4; }
+  aside.open { transform: none; }
+  aside h2 { font-size: 16px; margin: 0 0 2px; padding-right: 24px; }
+  aside .type { color: var(--sel); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; }
+  aside .k { color: var(--muted); font-size: 10.5px; text-transform: uppercase; letter-spacing: .08em; margin: 16px 0 5px; }
+  aside p { margin: 4px 0; color: #dcdce0; }
+  aside code { background: #2a2a2d; padding: 1px 5px; border-radius: 4px; font-size: 12px; }
+  aside pre { white-space: pre-wrap; background: #262629; padding: 10px 12px; border-radius: 7px; font-size: 11.5px;
+    color: #cfcfd4; max-height: 340px; overflow: auto; margin: 0; }
+  aside ul { margin: 2px 0; padding-left: 18px; } aside li { margin: 2px 0; }
+  aside a { color: #8ab4ff; cursor: pointer; text-decoration: none; } aside a:hover { text-decoration: underline; }
+  .btn { display: inline-block; margin: 6px 6px 0 0; padding: 6px 10px; border: 1px solid #444; border-radius: 7px; color: var(--text) !important; }
+  #close { position: absolute; top: 12px; right: 14px; background: none; border: 0; color: var(--muted); font-size: 20px; padding: 0; }
+  .legend { position: fixed; left: 14px; bottom: 12px; display: flex; gap: 14px; flex-wrap: wrap; color: var(--muted);
+    font-size: 11px; background: #1d1d1fe6; border: 1px solid #333; border-radius: 9px; padding: 8px 12px; z-index: 3; }
+  .legend i { font-style: normal; margin-right: 4px; }
+  .hint { position: fixed; right: 14px; bottom: 12px; color: #77777c; font-size: 11px; z-index: 3; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Edgewise <span>·</span> Agent Canvas</h1>
+  <select id="pick" aria-label="Canvas"></select>
+  <div id="subtitle"></div>
+  <label class="tg"><input type="checkbox" id="l-model" checked>Models</label>
+  <label class="tg"><input type="checkbox" id="l-tool">Tools</label>
+  <label class="tg"><input type="checkbox" id="l-memory" checked>Memory</label>
+  <button id="fit" title="Fit to screen (F)">Fit</button>
+</header>
+<div id="stage"><svg id="svg" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="1.2" cy="1.2" r="1.2" fill="var(--dot)"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="var(--edge)"/>
+    </marker>
+    <marker id="arrow-fail" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#e2654f"/>
+    </marker>
+  </defs>
+  <rect id="bgrect" x="-50000" y="-50000" width="100000" height="100000" fill="url(#dots)"/>
+  <g id="vp"></g>
+</svg></div>
+<aside id="panel"><button id="close" aria-label="Close">×</button><div id="pbody"></div></aside>
+<div class="legend">
+  <span><i>⚡</i>trigger</span><span><i>🤖</i>lead agent</span><span><i>🔗</i>subagent</span><span><i>🧩</i>bot</span>
+  <span><i>⛓️</i>workflow</span><span><i>🔀</i>router</span><span><i>⇉</i>merge</span><span><i>❓</i>gate</span>
+  <span><i>🧠</i>model</span><span><i>🔧</i>tool</span><span><i>📚</i>memory</span><span><i>{}</i>output parser</span>
+</div>
+<div class="hint" id="hint"></div>
+
+<script id="data" type="application/json">/*__DATA__*/{}</script>
+<script>
+(() => {
+  const DATA = JSON.parse(document.getElementById('data').textContent);
+  const NS = 'http://www.w3.org/2000/svg';
+  const svg = document.getElementById('svg'), vp = document.getElementById('vp');
+  const pick = document.getElementById('pick'), panel = document.getElementById('panel'), pbody = document.getElementById('pbody');
+  const ICON = { trigger: '⚡', chat: '💬', clock: '⏰', bolt: '⚡', agent: '🤖', sub: '🔗', bot: '🧩', workflow: '⛓️',
+    router: '🔀', merge: '⇉', gate: '❓', output: '↩', out: '↩', model: '🧠', tool: '🔧', memory: '📚', parser: '{}', vault: '📚' };
+  const ACCENT = { trigger: 'var(--c-trigger)', agent: 'var(--c-agent)', sub: 'var(--c-sub)', bot: 'var(--c-bot)',
+    workflow: 'var(--c-workflow)', vault: 'var(--c-workflow)', router: 'var(--c-router)', merge: 'var(--c-merge)',
+    gate: 'var(--c-gate)', output: 'var(--c-output)' };
+  const BOX = new Set(['agent', 'sub', 'bot', 'workflow', 'vault']);
+  const CIRCLE = new Set(['model', 'tool', 'memory', 'parser']);
+  const ATTACH_PORT = { model: [0.16, 'Model*'], memory: [0.39, 'Memory'], tool: [0.62, 'Tools'], parser: [0.86, 'Output'] };
+  let view = { x: 0, y: 0, k: 1 }, current = null, nodesById = {}, selected = null;
+
+  const el = (tag, attrs = {}, parent) => {
+    const e = document.createElementNS(NS, tag);
+    for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+    if (parent) parent.appendChild(e);
+    return e;
+  };
+  const text = (parent, str, attrs) => { const t = el('text', attrs, parent); t.textContent = str; return t; };
+  const wrap = (s, max) => {
+    const words = String(s).split(/\s+/), lines = [''];
+    for (const w of words) {
+      const cur = lines[lines.length - 1];
+      if ((cur + ' ' + w).trim().length > max && cur) lines.push(w); else lines[lines.length - 1] = (cur + ' ' + w).trim();
+    }
+    return lines.slice(0, 3);
+  };
+
+  // ── canvas picker ─────────────────────────────────────────
+  const groups = {};
+  DATA.canvases.forEach(c => (groups[c.group] ||= []).push(c));
+  for (const [g, list] of Object.entries(groups)) {
+    const og = document.createElement('optgroup'); og.label = g;
+    list.forEach(c => { const o = document.createElement('option'); o.value = c.id; o.textContent = c.title; og.appendChild(o); });
+    pick.appendChild(og);
+  }
+  pick.onchange = () => { location.hash = pick.value; };
+  window.addEventListener('hashchange', () => show(decodeURIComponent(location.hash.slice(1))));
+
+  // ── geometry ──────────────────────────────────────────────
+  const outPort = (n, port = 0, ports = 1) => {
+    if (n.kind === 'router' || n.kind === 'gate') return [n.x + n.w, n.y + n.h * (port + 1) / (ports + 1)];
+    return [n.x + n.w, n.y + n.h / 2];
+  };
+  const inPort = n => [n.x, n.y + n.h / 2];
+  const center = n => [n.x + n.w / 2, n.y + n.h / 2];
+
+  function edgePath(e, a, b) {
+    if (e.type === 'attach') {
+      const [f] = ATTACH_PORT[e.attach] || [0.5];
+      const x1 = a.x + a.w * f, y1 = a.y + a.h, x2 = b.x + b.w / 2, y2 = b.y;
+      return `M${x1},${y1} C${x1},${y1 + 70} ${x2},${y2 - 70} ${x2},${y2}`;
+    }
+    const [x1, y1] = outPort(a, e.port || 0, e.ports || 1), [x2, y2] = inPort(b);
+    if (x2 < x1 + 20) { // backwards (e.g. gate false → earlier step): loop underneath
+      const low = Math.max(a.y + a.h, b.y + b.h) + 90;
+      return `M${x1},${y1} C${x1 + 90},${y1} ${x1 + 90},${low} ${(x1 + x2) / 2},${low} S${x2 - 90},${y2} ${x2 - 6},${y2}`;
+    }
+    const dx = Math.max(50, (x2 - x1) / 2);
+    return `M${x1},${y1} C${x1 + dx},${y1} ${x2 - dx},${y2} ${x2 - 6},${y2}`;
+  }
+
+  // ── render ────────────────────────────────────────────────
+  function show(id) {
+    const c = DATA.canvases.find(c => c.id === id) || DATA.canvases[0];
+    current = c; pick.value = c.id; selected = null; closePanel();
+    document.getElementById('subtitle').textContent = c.subtitle || '';
+    document.title = `${c.title} · Edgewise Agent Canvas`;
+    vp.innerHTML = '';
+    nodesById = Object.fromEntries(c.nodes.map(n => [n.id, n]));
+    const gE = el('g', {}, vp), gN = el('g', {}, vp);
+
+    c.edges.forEach((e, i) => {
+      const a = nodesById[e.from], b = nodesById[e.to];
+      if (!a || !b) return;
+      const p = el('path', { d: edgePath(e, a, b), class: `edge ${e.type}` + (e.layer ? ` layer-${e.layer}` : ''),
+        'data-from': e.from, 'data-to': e.to }, gE);
+      if (e.type !== 'attach') p.setAttribute('marker-end', e.type === 'fail' ? 'url(#arrow-fail)' : 'url(#arrow)');
+      if (e.label && (a.kind === 'router' || a.kind === 'gate')) {
+        const [x1, y1] = outPort(a, e.port || 0, e.ports || 1);
+        if (!gE.querySelector(`[data-lab="${e.from}-${e.port}"]`)) {
+          const t = text(gE, e.label, { x: x1 + 12, y: y1 - 5, class: 'elabel' }); t.dataset.lab = `${e.from}-${e.port}`;
+        }
+      }
+    });
+
+    for (const n of c.nodes) {
+      const g = el('g', { class: 'node' + (n.layer ? ` layer-${n.layer}` : ''), transform: `translate(${n.x},${n.y})`, 'data-id': n.id }, gN);
+      const accent = ACCENT[n.kind] || 'var(--stroke)';
+      if (CIRCLE.has(n.kind)) {
+        const r = n.w / 2;
+        el('circle', { cx: r, cy: r, r, class: 'body' }, g);
+        text(g, ICON[n.kind], { x: r, y: r + 7, 'text-anchor': 'middle', class: 'icon', style: 'font-size:19px' });
+        wrap(n.label, 18).forEach((ln, i) => text(g, ln, { x: r, y: n.h + 16 + i * 14, 'text-anchor': 'middle', class: 'below' }));
+        el('path', { d: `M${r - 5},-1 l5,-6 l5,6 z`, class: 'port' }, g);
+        continue;
+      }
+      if (n.kind === 'trigger') {
+        el('path', { d: `M${n.h / 2},0 H${n.w - 10} a10,10 0 0 1 10,10 V${n.h - 10} a10,10 0 0 1 -10,10 H${n.h / 2} a${n.h / 2},${n.h / 2} 0 0 1 0,-${n.h} z`, class: 'body' }, g);
+        text(g, '⚡', { x: -16, y: n.h / 2 + 6, 'text-anchor': 'middle', style: 'font-size:14px;fill:var(--c-trigger)' });
+      } else {
+        el('rect', { width: n.w, height: n.h, rx: 10, class: 'body' }, g);
+      }
+      const icon = ICON[n.info.icon] || ICON[n.kind] || '•';
+      if (BOX.has(n.kind)) {
+        el('rect', { x: 14, y: n.h / 2 - 20, width: 40, height: 40, rx: 9, fill: '#3d3e41' }, g);
+        const avatar = n.info.bot && (DATA.avatars || {})[n.info.bot];
+        if (avatar) {
+          el('image', { href: avatar, x: 16, y: n.h / 2 - 18, width: 36, height: 36,
+                        style: 'image-rendering: pixelated', preserveAspectRatio: 'xMidYMid meet' }, g);
+        } else {
+          text(g, icon, { x: 34, y: n.h / 2 + 8, 'text-anchor': 'middle', class: 'icon' });
+        }
+        const lines = wrap(n.label, 18);
+        lines.forEach((ln, i) => text(g, ln, { x: 66, y: n.h / 2 + 5 + (i - (lines.length - 1) / 2) * 16, class: 'label' }));
+        el('rect', { x: 0, y: 8, width: 3, height: n.h - 16, rx: 1.5, fill: accent }, g);
+        if (n.info.model) text(g, n.info.model, { x: n.w - 10, y: 16, 'text-anchor': 'end', class: 'meta' });
+      } else {
+        text(g, icon, { x: n.w / 2, y: n.h / 2 + 8, 'text-anchor': 'middle', class: 'icon', style: `font-size:${n.kind === 'merge' ? 26 : 24}px;fill:${accent}` });
+        wrap(n.label, 20).forEach((ln, i) => text(g, ln, { x: n.w / 2, y: n.h + 18 + i * 14, 'text-anchor': 'middle', class: 'below' }));
+      }
+      // ports
+      if (n.kind !== 'trigger') el('rect', { x: -5, y: n.h / 2 - 6, width: 7, height: 12, rx: 1.5, class: 'port' }, g);
+      const outs = c.edges.filter(e => e.from === n.id && e.type !== 'attach');
+      if (n.kind === 'router' || n.kind === 'gate') {
+        const count = Math.max(1, ...outs.map(e => e.ports || 1));
+        for (let i = 0; i < count; i++) {
+          const py = n.h * (i + 1) / (count + 1);
+          el('circle', { cx: n.w, cy: py, r: 5.5, class: 'port' }, g);
+          text(g, String(i), { x: n.w - 12, y: py + 3.5, 'text-anchor': 'end', class: 'pl' });
+        }
+      } else if (n.kind !== 'output') {
+        el('circle', { cx: n.w, cy: n.h / 2, r: 5.5, class: 'port' }, g);
+      }
+      // attachment ports (n8n-style, bottom edge)
+      const att = c.edges.filter(e => e.from === n.id && e.type === 'attach');
+      for (const k of new Set(att.map(e => e.attach))) {
+        let [f, lab] = ATTACH_PORT[k];
+        if (k === 'tool') lab += ` (${att.filter(e => e.attach === 'tool').length})`;
+        el('path', { d: `M${n.w * f},${n.h - 5} l5,5 l-5,5 l-5,-5 z`, class: 'port' }, g);
+        text(g, lab, { x: n.w * f, y: n.h + 20, 'text-anchor': 'middle', class: 'pl' });
+      }
+      g.addEventListener('click', ev => { ev.stopPropagation(); select(n.id); });
+      g.addEventListener('dblclick', ev => { ev.stopPropagation(); if (n.info.link) location.hash = n.info.link; });
+    }
+    applyLayers();
+    fit();
+    document.getElementById('hint').textContent =
+      `drag to pan · scroll to zoom · click a node for details · double-click a bot to open it · generated ${DATA.generated_at}`;
+  }
+
+  // ── selection & panel ─────────────────────────────────────
+  function select(id) {
+    selected = id;
+    vp.querySelectorAll('.node').forEach(g => g.classList.toggle('sel', g.dataset.id === id));
+    const linked = new Set([id]);
+    vp.querySelectorAll('.edge').forEach(p => {
+      const on = p.dataset.from === id || p.dataset.to === id;
+      p.classList.toggle('hl', on);
+      if (on) { linked.add(p.dataset.from); linked.add(p.dataset.to); }
+    });
+    vp.querySelectorAll('.node').forEach(g => g.classList.toggle('dim', !linked.has(g.dataset.id)));
+    vp.querySelectorAll('.edge').forEach(p => p.classList.toggle('dim', !(p.dataset.from === id || p.dataset.to === id)));
+    openPanel(nodesById[id]);
+  }
+  function clearSelection() {
+    selected = null;
+    vp.querySelectorAll('.dim,.sel,.hl').forEach(x => x.classList.remove('dim', 'sel', 'hl'));
+    closePanel();
+  }
+  const esc = s => String(s).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+  function vscodeLink(rel) {
+    const abs = (DATA.root.replace(/\/$/, '') + '/' + rel);
+    return 'vscode://file' + encodeURI(abs.startsWith('/') ? abs : '/' + abs);
+  }
+  function openPanel(n) {
+    const i = n.info || {}, h = [];
+    h.push(`<div class="type">${esc(i.type || n.kind)}</div><h2>${esc(n.label)}</h2>`);
+    if (i.description) h.push(`<p>${esc(i.description)}</p>`);
+    if (i.note) h.push(`<div class="k">Step note</div><p>${esc(i.note)}</p>`);
+    if (i.step) h.push(`<div class="k">Step</div><p><code>${esc(i.step)}</code></p>`);
+    if (i.condition) h.push(`<div class="k">Condition</div><p><code>${esc(i.condition)}</code>${i.on_fail ? ` · on false → <code>${esc(i.on_fail)}</code>` : ''}</p>`);
+    if (i.conditions) h.push(`<div class="k">Branches</div><ul>${i.conditions.map(c => `<li><code>${esc(c)}</code></li>`).join('')}</ul>`);
+    if (i.model) h.push(`<div class="k">Model</div><p><code>${esc(i.model)}</code></p>`);
+    if (i.inputs) h.push(`<div class="k">Inputs</div><ul>${Object.entries(i.inputs).map(([k, v]) => `<li><code>${esc(k)}</code> ${esc(v ?? '')}</li>`).join('')}</ul>`);
+    if (i.tools) h.push(`<div class="k">Tools</div><ul>${i.tools.map(t => `<li><code>${esc(t.id)}</code> ${esc(t.desc)}</li>`).join('')}</ul>`);
+    if (i.subagents) h.push(`<div class="k">Subagents</div><p>${i.subagents.map(s => `<code>${esc(s)}</code>`).join(' ')}</p>`);
+    if (i.steps) h.push(`<div class="k">Steps</div><p>${i.steps.map(s => `<code>${esc(s)}</code>`).join(' → ')}</p>`);
+    if (i.impl) h.push(`<div class="k">Implementation</div><p><code>${esc(i.impl)}</code> · ${esc(i.status || '')}</p>`);
+    if (i.markets) h.push(`<div class="k">Markets</div><p>${esc(i.markets.join(', '))}</p>`);
+    if (i.used_by) h.push(`<div class="k">Used by</div><ul>${i.used_by.map(u => `<li>${esc(u)}</li>`).join('')}</ul>`);
+    if (i.outputs) h.push(`<div class="k">Outputs</div><ul>${i.outputs.map(o => `<li>${esc(o)}</li>`).join('')}</ul>`);
+    const actions = [];
+    if (i.link) actions.push(`<a class="btn" href="#${esc(i.link)}">Open canvas →</a>`);
+    if (i.file) actions.push(`<a class="btn" href="${esc(vscodeLink(i.file))}">Edit in VS Code</a>`);
+    if (actions.length) h.push(`<div class="k">Actions</div>${actions.join('')}`);
+    if (i.file) h.push(`<p style="margin-top:6px"><code>${esc(i.file)}</code></p>`);
+    if (i.prompt) h.push(`<div class="k">Prompt (excerpt)</div><pre>${esc(i.prompt)}</pre>`);
+    pbody.innerHTML = h.join('');
+    panel.classList.add('open');
+  }
+  function closePanel() { panel.classList.remove('open'); }
+  document.getElementById('close').onclick = clearSelection;
+
+  // ── layers ────────────────────────────────────────────────
+  function applyLayers() {
+    for (const k of ['model', 'tool', 'memory']) {
+      const on = document.getElementById('l-' + k).checked;
+      const layers = k === 'memory' ? ['memory', 'parser'] : [k];
+      layers.forEach(l => vp.querySelectorAll('.layer-' + l).forEach(x => x.classList.toggle('off', !on)));
+    }
+  }
+  ['model', 'tool', 'memory'].forEach(k => document.getElementById('l-' + k).onchange = applyLayers);
+
+  // ── pan & zoom ────────────────────────────────────────────
+  const apply = () => {
+    const t = `translate(${view.x},${view.y}) scale(${view.k})`;
+    vp.setAttribute('transform', t);
+    document.getElementById('bgrect').setAttribute('transform', t);
+  };
+  function fit() {
+    const ns = current.nodes.filter(n => !n.layer || !document.querySelector(`.layer-${n.layer}.off`));
+    const minX = Math.min(...ns.map(n => n.x)) - 60, minY = Math.min(...ns.map(n => n.y)) - 60;
+    const maxX = Math.max(...ns.map(n => n.x + n.w)) + 60, maxY = Math.max(...ns.map(n => n.y + n.h)) + 130;
+    const r = svg.getBoundingClientRect();
+    view.k = Math.min(1.25, Math.min(r.width / (maxX - minX), r.height / (maxY - minY)));
+    view.x = (r.width - (maxX - minX) * view.k) / 2 - minX * view.k;
+    view.y = (r.height - (maxY - minY) * view.k) / 2 - minY * view.k;
+    apply();
+  }
+  document.getElementById('fit').onclick = fit;
+  let drag = null;
+  svg.addEventListener('mousedown', e => { drag = { x: e.clientX - view.x, y: e.clientY - view.y, moved: false }; svg.classList.add('dragging'); });
+  window.addEventListener('mousemove', e => { if (!drag) return; drag.moved = true; view.x = e.clientX - drag.x; view.y = e.clientY - drag.y; apply(); });
+  window.addEventListener('mouseup', () => { svg.classList.remove('dragging'); setTimeout(() => drag = null, 0); });
+  svg.addEventListener('click', () => { if (!drag || !drag.moved) clearSelection(); });
+  svg.addEventListener('wheel', e => {
+    e.preventDefault();
+    const r = svg.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top;
+    const k = Math.min(3, Math.max(0.15, view.k * Math.exp(-e.deltaY * 0.0015)));
+    view.x = mx - (mx - view.x) * (k / view.k); view.y = my - (my - view.y) * (k / view.k); view.k = k; apply();
+  }, { passive: false });
+  window.addEventListener('keydown', e => {
+    if (e.target.tagName === 'SELECT') return;
+    if (e.key === 'f' || e.key === 'F') fit();
+    if (e.key === 'Escape') clearSelection();
+  });
+  window.addEventListener('resize', fit);
+
+  show(decodeURIComponent(location.hash.slice(1)) || DATA.canvases[0].id);
+})();
+</script>
+</body>
+</html>

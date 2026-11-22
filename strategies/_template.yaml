@@ -1,0 +1,55 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# STRATEGY: __NAME__
+#
+# 1. Write your rules below in plain expressions (reference: docs/strategy-dsl.md)
+# 2. make validate s=strategies/<this-file>.yaml      → checks every rule runs
+# 3. make backtest s=strategies/<this-file>.yaml      → results + vault report
+#    (or in Claude Code: /backtest strategies/<this-file>.yaml)
+#
+# Signals are evaluated on bar CLOSE and filled at the NEXT bar's OPEN.
+# ─────────────────────────────────────────────────────────────────────────────
+name: __NAME__
+spec_note: "[[__NAME__]]"          # vault/10-Strategies/Strategies/__NAME__.md (the why)
+status: idea                       # idea | spec | backtesting | rejected | forward-testing | live | retired
+
+market: crypto                     # idx | us | crypto (sets fees, slippage, lot size)
+symbols: [BINANCE:BTCUSDT]         # IDX:BBRI · NASDAQ:NVDA · BINANCE:SOLUSDT · SYNTH:demo (offline)
+timeframe: 4h                      # 15m 1h 4h 1d …
+start: 2021-01-01
+end: null                          # null = up to today
+
+# ── Indicators: name: expression ─────────────────────────────────────────────
+# Each one can be used in the rules below. Order matters (later ones can use earlier ones).
+indicators:
+  ema_fast: ema(close, 20)
+  ema_slow: ema(close, 50)
+  atr14: atr(14)
+
+# ── LONG setup ───────────────────────────────────────────────────────────────
+long:
+  rules:                           # ALL must be true on the signal bar
+    - close > ema_slow
+    - crosses_above(close, ema_fast)
+  confluences:                     # extra evidence; entry needs score >= min_score
+    min_score: 0
+    items:
+      - {name: Trend aligned, when: "ema_fast > ema_slow", weight: 1}
+
+# ── SHORT setup (delete or set to null if long-only, e.g. IDX) ─────────────
+short: null
+
+# ── Exits ────────────────────────────────────────────────────────────────────
+exit:
+  stop:   {type: atr, length: 14, mult: 1.5}   # atr | percent {value} | expr {value: "close - swing_low(3)"}
+  target: {type: rr, value: 2.0}               # rr | percent | atr {mult} | none
+  time_stop_bars: null                         # close after N bars (optional)
+  exit_when: null                              # e.g. "close < ema_slow" (long early exit)
+  exit_short_when: null
+
+# ── Risk & costs ─────────────────────────────────────────────────────────────
+risk:
+  initial_equity: 10000
+  risk_per_trade_pct: 1.0          # % of equity lost if the stop is hit
+  max_position_pct: 100            # cap position notional (% of equity)
+
+costs: market                      # 'market' = config/markets.yaml, or {fee_pct: 0.1, slippage_bps: 5, lot_size: 0}

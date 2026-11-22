@@ -1,0 +1,68 @@
+# ─────────────────────────────────────────────────────────────
+# Global settings. Bots read this; edit freely.
+# ─────────────────────────────────────────────────────────────
+app:
+  name: Edgewise
+  display_timezone: Asia/Kuala_Lumpur   # what you see; storage is always UTC
+  base_currency: IDR                    # portfolio reporting currency (USD assets converted)
+
+paths:
+  vault: vault
+  agents: agents
+  workflows: workflows
+  data_cache: data/cache
+  portfolio_csv: data/portfolio/positions.csv
+  run_logs: logs/runs
+
+agents:
+  # claude-subscription → runs bots through your local Claude Code CLI (`claude -p`) on your
+  #                       Claude Pro/Max login. Personal use only (Decision D-008).
+  # anthropic-api       → uses ANTHROPIC_API_KEY (only if you ever need API billing instead).
+  backend: claude-subscription
+  permission_mode: acceptEdits # what headless runs may do without asking (see Claude Code permission modes)
+  default_model: sonnet        # sonnet | opus | haiku (per-agent override in agent.yaml / frontmatter)
+  max_parallel_subagents: 4
+  log_runs: true               # every run (inputs, steps, outputs) logged to logs/runs/
+  write_to_vault: true         # memory-keeper may create/update notes
+
+execution:
+  mode: paper                  # paper only. Live trading is disabled by design.
+  live_enabled: false          # changing this requires a Decision Log entry first
+
+markets:
+  enabled: [idx, us, crypto]
+
+# Which adapter serves which job. Candidates and trade-offs: vault/80-Data-Sources/Data Sources.md
+providers:
+  ohlcv:
+    idx: yfinance              # BBRI -> BBRI.JK
+    us: yfinance
+    crypto_cex: ccxt
+    crypto_dex: geckoterminal
+  fundamentals:
+    idx: yfinance
+    us: yfinance
+  news:
+    general: newsapi
+    crypto: cryptopanic
+  filings:
+    us: sec_edgar
+    idx: idx_disclosures
+  onchain:
+    evm: etherscan
+    solana: helius
+    dex: dexscreener
+
+cache:
+  enabled: true
+  format: parquet
+  ttl_minutes:
+    intraday: 5
+    daily: 720
+    fundamentals: 10080
+
+tradingview:
+  webhook:
+    enabled: false
+    path: /tv/webhook          # secret in .env -> TV_WEBHOOK_SECRET
+  pine_export_dir: exports/pine

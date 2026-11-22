@@ -1,0 +1,37 @@
+# ─────────────────────────────────────────────────────────────
+# NEWS: news desk. Pull → score impact + calendar → brief.
+# Only news that can move price; everything else is noise.
+# ─────────────────────────────────────────────────────────────
+id: news
+name: News Desk
+role: >
+  Pulls news, filings and events for a symbol, watchlist or the portfolio; scores what actually
+  moves price; flags upcoming catalysts; writes a short "so what" brief.
+model: haiku
+prompt: prompt.md
+avatar: ui/assets/bots/news.png   # your pixel-art sprite (shown on the Agent Canvas once it exists)
+enabled: true
+
+inputs:
+  scope: portfolio        # symbol | watchlist | portfolio | market
+  lookback: 24h
+
+tools: [vault.read]
+
+subagents: [collector, impact-scorer, calendar, summarizer]
+
+workflow:
+  - step: collect
+    run: collector
+  - step: score
+    parallel: [impact-scorer, calendar]
+  - step: brief
+    run: summarizer
+
+reads_vault:
+  - 60-Portfolio/
+  - 30-Research/
+
+outputs:
+  - chat: news brief
+  - vault: 30-Research/{symbol}.md   # appends to "News log" for material items only

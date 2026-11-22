@@ -1,0 +1,57 @@
+# Example 1: trend pullback with confluence scoring. Run: make demo (offline) or
+#   make backtest s=strategies/examples/ema-pullback.yaml symbol=BINANCE:BTCUSDT
+name: EMA Pullback (example)
+status: idea
+market: crypto
+symbols: [BINANCE:BTCUSDT]
+timeframe: 4h
+start: 2021-01-01
+end: null
+
+indicators:
+  ema_fast: ema(close, 20)
+  ema_slow: ema(close, 50)
+  ema_trend: ema(close, 200)
+  rsi14: rsi(close, 14)
+  vol_avg: sma(volume, 20)
+
+long:
+  rules:
+    - close > ema_trend              # higher-timeframe-ish trend filter
+    - ema_fast > ema_slow            # trend aligned
+    - low <= ema_fast                # pulled back into the fast EMA
+    - close > ema_fast               # …and closed back above it
+    - close > open                   # bullish rejection candle
+  confluences:
+    min_score: 1
+    items:
+      - {name: RSI not overbought, when: "rsi14 < 65", weight: 1}
+      - {name: Volume above average, when: "volume > vol_avg", weight: 1}
+      - {name: Recent bullish FVG, when: "fvg_bull(10)", weight: 1}
+
+short:
+  rules:
+    - close < ema_trend
+    - ema_fast < ema_slow
+    - high >= ema_fast
+    - close < ema_fast
+    - close < open
+  confluences:
+    min_score: 1
+    items:
+      - {name: RSI not oversold, when: "rsi14 > 35", weight: 1}
+      - {name: Volume above average, when: "volume > vol_avg", weight: 1}
+
+exit:
+  stop:   {type: atr, length: 14, mult: 1.5}
+  target: {type: rr, value: 2.0}
+  time_stop_bars: 40
+  exit_when: "close < ema_slow"
+  exit_short_when: "close > ema_slow"
+
+risk:
+  initial_equity: 10000
+  risk_per_trade_pct: 1.0
+  max_position_pct: 100
+
+costs: market

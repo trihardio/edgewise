@@ -1,0 +1,39 @@
+# ─────────────────────────────────────────────────────────────
+# PORTFOLIO: the main purpose of the terminal. Track holdings,
+# monitor risk, measure performance, and improve the process.
+# ─────────────────────────────────────────────────────────────
+id: portfolio
+name: Portfolio Manager
+role: >
+  Keeps the whole book in view: positions, exposure, correlation, drawdown, performance by
+  strategy/market/setup, and concrete improvements to Rassam's process and rules.
+model: sonnet
+prompt: prompt.md
+avatar: ui/assets/bots/portfolio.png   # your pixel-art sprite (shown on the Agent Canvas once it exists)
+enabled: true
+
+inputs:
+  mode: status            # status | risk | review | rebalance
+
+tools: [pf.positions, vault.read, vault.write]
+
+subagents: [position-tracker, risk-monitor, performance-analyst, coach]
+
+workflow:
+  - step: sync
+    run: position-tracker
+  - step: analyze
+    parallel: [risk-monitor, performance-analyst]
+  - step: improve
+    run: coach
+    when: mode in [review, rebalance]
+  - step: report
+    run: self
+
+reads_vault:
+  - 60-Portfolio/
+  - 50-Journal/
+
+outputs:
+  - chat: portfolio status
+  - vault: 60-Portfolio/Reviews/{date}.md      # review mode only

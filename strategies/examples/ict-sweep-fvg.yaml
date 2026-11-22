@@ -1,0 +1,41 @@
+# Example 2: ICT-style "sweep → shift → FVG" with session + premium/discount confluences.
+# Concepts: [[Liquidity Sweep]] · [[Market Structure Shift]] · [[Fair Value Gap]] · [[Kill Zones]]
+name: ICT Sweep + FVG (example)
+status: idea
+market: crypto
+symbols: [BINANCE:BTCUSDT]
+timeframe: 1h
+start: 2023-01-01
+end: null
+
+indicators:
+  ema_bias: ema(close, 200)          # simple HTF-bias proxy
+  swept: highest(sweep_low(3), 12)   # a sell-side sweep happened in the last 12 bars
+  shifted: highest(bos_up(3), 6)     # then a bullish break of structure in the last 6 bars
+
+long:
+  rules:
+    - swept > 0
+    - shifted > 0
+    - in_fvg_bull(15)                # price trades back into the fresh bullish FVG
+  confluences:
+    min_score: 2
+    items:
+      - {name: HTF bias up, when: "close > ema_bias", weight: 1}
+      - {name: In discount of 50-bar range, when: "discount(50)", weight: 1}
+      - {name: London or NY AM kill zone, when: "session('london') or session('ny_am')", weight: 1}
+      - {name: Displacement candle recently, when: "highest(close - open, 6) > 1.5 * atr(14)", weight: 1}
+
+short: null
+
+exit:
+  stop:   {type: expr, value: "close - swing_low(3) + 0.2 * atr(14)"}   # beyond the swept low
+  target: {type: rr, value: 2.5}
+  time_stop_bars: 48
+
+risk:
+  initial_equity: 10000
+  risk_per_trade_pct: 0.5
+  max_position_pct: 100
+
+costs: market

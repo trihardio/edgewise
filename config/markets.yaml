@@ -1,0 +1,66 @@
+# ─────────────────────────────────────────────────────────────
+# Market rules used by backtests, sizing and session logic.
+# Values marked VERIFY must be checked against the exchange/broker before Phase 2.
+# ─────────────────────────────────────────────────────────────
+idx:
+  name: Indonesia Stock Exchange
+  tz: Asia/Jakarta
+  currency: IDR
+  lot_size: 100                 # shares per lot
+  settlement: T+2
+  symbol_format: "IDX:{ticker}" # yfinance: "{ticker}.JK"
+  sessions: VERIFY              # session 1 / lunch / session 2, pre-open & pre-close auctions, Friday schedule
+  tick_size_bands: VERIFY       # fraksi harga by price band
+  auto_rejection: VERIFY        # ARA / ARB limits by price band
+  short_selling: false          # effectively long-only for retail; verify with broker
+  fees:                         # PLACEHOLDER: set to your broker's actual rates
+    buy_pct: 0.15
+    sell_pct: 0.25
+  slippage_ticks: 1
+
+us:
+  name: US Equities
+  tz: America/New_York
+  currency: USD
+  lot_size: 1
+  settlement: T+1
+  symbol_format: "{exchange}:{ticker}"
+  sessions:
+    pre: "04:00-09:30"
+    regular: "09:30-16:00"
+    post: "16:00-20:00"
+  short_selling: true
+  fees:                         # PLACEHOLDER
+    per_share: 0.0
+    pct: 0.0
+  slippage_bps: 2
+
+crypto:
+  tz: UTC
+  always_open: true
+  cex_venues: [binance, bybit, okx, coinbase]   # ccxt ids
+  dex_chains: [solana, ethereum, base, bsc]
+  quote_currency: USDT
+  fees:                         # PLACEHOLDER: taker fees
+    spot_taker_pct: 0.10
+    perp_taker_pct: 0.05
+    dex_swap_pct: 0.30
+  slippage_bps:
+    majors: 2
+    alts: 10
+    memecoins: 100              # thin liquidity; backtests must be pessimistic
+
+# ICT kill zones, in New York time. Approximate; confirm against your source and adjust.
+ict_killzones:
+  tz: America/New_York
+  asia: "20:00-00:00"
+  london: "02:00-05:00"
+  ny_am: "07:00-10:00"
+  silver_bullet_am: "10:00-11:00"
+  london_close: "10:00-12:00"
+  ny_pm: "13:30-16:00"
+
+watchlists:                     # PLACEHOLDERS: replace with yours
+  idx: [BBRI, BMRI, BBCA, TLKM, ASII, ANTM]
+  us: [SPY, QQQ, NVDA, MSFT, AAPL]
+  crypto: [BTC/USDT, ETH/USDT, SOL/USDT]

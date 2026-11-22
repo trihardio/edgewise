@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Edgewise bot (agents/<bot>/agent.yaml)",
+  "type": "object",
+  "required": ["id", "name", "role", "subagents", "workflow"],
+  "properties": {
+    "id": { "type": "string", "description": "Folder name of the bot" },
+    "name": { "type": "string" },
+    "role": { "type": "string", "description": "One-paragraph job description (shown on the canvas)" },
+    "model": { "enum": ["haiku", "sonnet", "opus"], "default": "sonnet" },
+    "prompt": { "type": "string", "default": "prompt.md" },
+    "avatar": { "type": "string", "description": "Pixel-art sprite path, e.g. ui/assets/bots/<id>.png" },
+    "enabled": { "type": "boolean", "default": true },
+    "inputs": { "type": "object", "description": "Input name → default (or 'required')" },
+    "tools": { "type": "array", "items": { "type": "string" }, "description": "Tool ids from config/tools.yaml" },
+    "subagents": { "type": "array", "items": { "type": "string" }, "description": "Files in subagents/<name>.md" },
+    "delegates_to": { "type": "array", "items": { "type": "string" } },
+    "routes": {
+      "type": "array",
+      "description": "Orchestrator only: the Route-by-intent switch",
+      "items": {
+        "type": "object",
+        "required": ["intent", "to"],
+        "properties": {
+          "intent": { "type": "string" },
+          "to": { "type": "string", "pattern": "^(workflow:|bot:)[a-z0-9-]+$|^vault$" }
+        }
+      }
+    },
+    "workflow": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["step"],
+        "properties": {
+          "step": { "type": "string" },
+          "run": { "type": "string", "description": "'self' (lead agent) or a subagent name" },
+          "parallel": { "type": "array", "items": { "type": "string" } },
+          "when": { "type": "string", "description": "Condition; consecutive 'when' steps become a router" },
+          "note": { "type": "string" }
+        },
+        "oneOf": [{ "required": ["run"] }, { "required": ["parallel"] }]
+      }
+    },
+    "reads_vault": { "type": "array", "items": { "type": "string" } },
+    "outputs": { "type": "array" }
+  }
+}

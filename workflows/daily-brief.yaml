@@ -1,0 +1,22 @@
+# ─────────────────────────────────────────────────────────────
+# DAILY BRIEF: before the IDX open, after the US close.
+# ─────────────────────────────────────────────────────────────
+id: daily-brief
+name: Daily Brief
+description: Overnight news, whale moves, live setups and portfolio risk in one morning note.
+trigger: schedule
+schedule: "weekdays 07:30 Asia/Kuala_Lumpur"   # after US close, before IDX open
+inputs:
+  scope: portfolio+watchlist
+
+steps:
+  - id: gather
+    parallel: [news, insider.whale-tracker, screener.setup-scanner, portfolio.position-tracker]
+  - id: risk
+    run: portfolio.risk-monitor
+  - id: brief
+    run: orchestrator
+  - id: record
+    run: orchestrator.memory-keeper
+
+output: chat + vault/60-Portfolio/Reviews/{date} brief.md

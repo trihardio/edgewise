@@ -1,0 +1,47 @@
+# ─────────────────────────────────────────────────────────────
+# Screener presets. The screener bot runs these by name: "run idx-momentum".
+# Add your own; fields are interpreted by src/edgewise/screener (Phase 5).
+# ─────────────────────────────────────────────────────────────
+idx-momentum:
+  universe: idx
+  liquidity: {min_avg_value_20d_idr: 5_000_000_000}
+  filters:
+    - close > ema_50 > ema_200
+    - rs_3m_vs_index > 0
+    - near_52w_high_pct <= 10
+  shariah_only: false            # optional: restrict to the shariah-compliant list (ISSI/DES)
+  sort: rs_3m_vs_index desc
+  limit: 20
+
+us-quality-pullback:
+  universe: us
+  liquidity: {min_avg_value_20d_usd: 20_000_000}
+  filters:
+    - roe > 15
+    - revenue_growth_yoy > 10
+    - close > ema_200
+    - rsi_14 < 40
+  sort: roe desc
+  limit: 20
+
+crypto-relative-strength:
+  universe: crypto
+  venues: [binance, bybit]
+  filters:
+    - volume_24h_usd > 20_000_000
+    - rs_7d_vs_btc > 0
+    - funding_rate_abs < 0.05
+  sort: rs_7d_vs_btc desc
+  limit: 15
+
+memecoin-fresh:
+  universe: memecoins
+  chains: [solana, base]
+  filters:
+    - pair_age_hours < 72
+    - liquidity_usd > 50_000
+    - lp_locked_or_burned == true
+    - mint_authority_revoked == true
+    - top10_holders_pct < 30
+  sort: volume_to_liquidity desc
+  limit: 15

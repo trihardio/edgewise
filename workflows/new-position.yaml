@@ -1,0 +1,29 @@
+# ─────────────────────────────────────────────────────────────
+# NEW POSITION: "Should I take this trade?"
+# Context in parallel → plan → portfolio fit → gate → record.
+# Steps reference a whole bot (`news`) or one subagent (`research.technicals`).
+# ─────────────────────────────────────────────────────────────
+id: new-position
+name: New Position Check
+description: Full confluence check and trade plan (entry / stop / targets / size) for one symbol.
+trigger: manual
+inputs:
+  symbol: required
+  direction: null       # long | short | null
+  timeframe: 4h
+  style: swing
+
+steps:
+  - id: context
+    parallel: [research.technicals, news, insider]
+  - id: plan
+    run: trade-planner
+  - id: portfolio-fit
+    run: portfolio.risk-monitor
+  - id: gate
+    gate: plan.score >= risk.trade_plan.min_confluence_score and portfolio-fit.ok
+    on_fail: record       # still recorded, as a PASS with reasons
+  - id: record
+    run: orchestrator.memory-keeper
+
+output: vault/50-Journal/Plans/{date} {symbol}.md

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interface not built</title>
+<style>
+  :root { color-scheme: dark; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    /* DESIGN.md tokens: bg, text-1 */
+    background: #070b15;
+    color: #dbdbdb;
+    font-family: -apple-system, BlinkMacSystemFont, 'Trebuchet MS', Roboto, Ubuntu, sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    display: grid;
+    place-items: center;
+    -webkit-user-select: none;
+  }
+  /* the window has no title bar, so the top strip is the drag handle */
+  .drag { position: fixed; inset: 0 0 auto 0; height: 44px; -webkit-app-region: drag; }
+  main { max-width: 460px; padding: 0 24px; }
+  h1 { font-size: 22px; font-weight: 600; margin: 0 0 12px; }
+  p { margin: 0 0 14px; color: #b8b8b8; } /* text-2 */
+  code {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    border: 1px solid #1f2b46; /* line-strong */
+    background: #0d1426; /* raised */
+    color: #dbdbdb;
+    font-family: -apple-system, BlinkMacSystemFont, 'Trebuchet MS', Roboto, Ubuntu, sans-serif;
+    font-variant-numeric: tabular-nums;
+    font-size: 13px;
+    -webkit-user-select: text;
+  }
+</style>
+</head>
+<body>
+<div class="drag"></div>
+<main>
+  <h1>The interface has not been built yet.</h1>
+  <p>The backend is running, but there is no screen to show. In the repo folder, run:</p>
+  <p><code>make ui-build</code></p>
+  <p>Then quit and reopen this app.</p>
+</main>
+</body>
+</html>

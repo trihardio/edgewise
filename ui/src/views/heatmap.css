@@ -1,0 +1,111 @@
+/* Heatmap: toolbar on top, the treemap filling the pane, a legend strip under it. */
+.hm {
+  /* Tile fills: seven steps, |change| under 0.5% is the flat one, then three equal steps per side. The steps
+     were first measured on TradingView's dark heatmap widget (ui/references/tradingview/03-05); since D-012 the
+     ramp is muted and warmed: losses run maroon to rose, gains toward celadon. Every fill keeps white tile text
+     at 4.5:1 or better. */
+  --hm-dn3: #b84a54; /* strongest loss: a held-back rose-red, so a red day is not a wall of alarm */
+  --hm-dn2: #8c3a43;
+  --hm-dn1: #5a272e;
+  --hm-flat: #1d2438; /* blue-grey, from the ground */
+  --hm-up1: #1e352d;
+  --hm-up2: #2a5f4b;
+  --hm-up3: #2d7a58; /* strongest gain, celadon-leaning green */
+  --hm-tile-text: #f3f5fa; /* cool white */
+
+  height: 100%; min-height: 0;
+  display: grid; grid-template-rows: auto minmax(0, 1fr) auto;
+  background: var(--bg); border-radius: var(--radius-panel);
+  overflow: hidden;
+}
+
+/* ── toolbar ─────────────────────────────────────────────── */
+.hm-bar {
+  min-height: var(--top-h); padding: 2px var(--s2);
+  display: flex; align-items: center; gap: 2px; min-width: 0;
+  border-bottom: 1px solid var(--line);
+}
+.hm-grp { display: flex; align-items: center; gap: 2px; flex: none; }
+.hm-bar .tb-btn[aria-pressed='true'] { color: var(--text-1); }
+.hm-fixed { height: 34px; padding: 0 8px; display: inline-flex; align-items: center; gap: 6px; color: var(--faint); white-space: nowrap; flex: none; }
+.hm-fixed b { font-weight: 500; color: var(--text-1); }
+.hm-asof {
+  margin-left: auto; padding-left: var(--s4); min-width: 0; flex: 0 1 auto;
+  color: var(--faint); font-size: var(--text-sm); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.hm-asof em { font-style: normal; color: var(--text-2); }
+
+/* ── map ─────────────────────────────────────────────────── */
+.hm-stage { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+.hm-state { position: absolute; inset: 0; display: grid; align-content: start; }
+.hm-skel { display: flex; gap: var(--s2); padding: 0 var(--s4); }
+.hm-skel .skeleton { flex: none; }
+
+.hm-glabel {
+  position: absolute; z-index: 1; padding: 0 0 0 5px;
+  display: flex; align-items: center; gap: 2px; min-width: 0;
+  font-size: var(--text-sm); line-height: 1; color: var(--text-1); pointer-events: none;
+}
+.hm-glabel span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hm-glabel svg { flex: none; color: var(--mute); }
+
+.hm-tile {
+  position: absolute; padding: 0; border-radius: 0; overflow: hidden;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+  background: var(--hm-bg); color: var(--hm-tile-text);
+  line-height: 1.25; cursor: pointer;
+}
+.hm-tile b { font-weight: 500; max-width: 100%; overflow: hidden; text-overflow: clip; white-space: nowrap; }
+.hm-tile span { max-width: 100%; white-space: nowrap; }
+.hm-tile:hover { filter: brightness(1.18); }
+.hm-tile:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 0; z-index: 2; }
+.hm-tile[data-b='-3'] { --hm-bg: var(--hm-dn3); }
+.hm-tile[data-b='-2'] { --hm-bg: var(--hm-dn2); }
+.hm-tile[data-b='-1'] { --hm-bg: var(--hm-dn1); }
+.hm-tile[data-b='0'] { --hm-bg: var(--hm-flat); }
+.hm-tile[data-b='1'] { --hm-bg: var(--hm-up1); }
+.hm-tile[data-b='2'] { --hm-bg: var(--hm-up2); }
+.hm-tile[data-b='3'] { --hm-bg: var(--hm-up3); }
+/* no change figure: neutral grey with a dashed outline, so it is never mistaken for a flat 0% */
+.hm-tile[data-b='none'] { --hm-bg: var(--hm-flat); outline: 1px dashed var(--mute); outline-offset: -3px; }
+.hm-tile[data-b='none']:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+
+/* hover card */
+.hm-tip {
+  position: absolute; left: 0; top: 0; z-index: 5; visibility: hidden; pointer-events: none;
+  width: max-content; max-width: 280px; padding: 10px 12px;
+  display: grid; gap: 2px;
+  background: var(--raised); border: 1px solid var(--line-strong); border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-pop);
+}
+.hm-tip > b { font-weight: 600; overflow-wrap: anywhere; }
+.hm-tip-sym { color: var(--faint); font-size: var(--text-sm); }
+.hm-tip dl { margin-top: var(--s2); display: grid; grid-template-columns: auto auto; gap: 3px var(--s4); font-size: var(--text-sm); }
+.hm-tip dt { color: var(--mute); }
+.hm-tip dd { margin: 0; text-align: right; color: var(--text-1); }
+.hm-tip dd.up { color: var(--up); }
+.hm-tip dd.dn { color: var(--down); }
+.hm-tip dd.hm-tip-text { font-family: var(--font); overflow-wrap: anywhere; }
+
+/* ── legend strip ────────────────────────────────────────── */
+.hm-foot {
+  min-height: 36px; padding: 4px var(--s3) 5px; display: flex; align-items: center; gap: var(--s5); min-width: 0;
+  border-top: 1px solid var(--line);
+}
+.hm-legend { list-style: none; padding: 0; display: flex; gap: 2px; flex: none; }
+.hm-legend li { width: 56px; display: grid; justify-items: center; gap: 3px; cursor: default; }
+.hm-legend span { font-size: var(--text-xs); line-height: 1; color: var(--text-2); }
+.hm-legend i { display: block; width: 100%; height: 5px; border-radius: 2px; background: var(--hm-bg); }
+.hm-legend i[data-b='-3'] { --hm-bg: var(--hm-dn3); }
+.hm-legend i[data-b='-2'] { --hm-bg: var(--hm-dn2); }
+.hm-legend i[data-b='-1'] { --hm-bg: var(--hm-dn1); }
+.hm-legend i[data-b='0'] { --hm-bg: var(--hm-flat); }
+.hm-legend i[data-b='1'] { --hm-bg: var(--hm-up1); }
+.hm-legend i[data-b='2'] { --hm-bg: var(--hm-up2); }
+.hm-legend i[data-b='3'] { --hm-bg: var(--hm-up3); }
+.hm-foot-text { min-width: 0; flex: 1; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 var(--s4); font-size: var(--text-xs); color: var(--faint); line-height: 1.35; text-align: right; }
+.hm-note { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; min-width: 0; }
+.hm-missing { color: var(--text-2); }
+.hm-missing[tabindex] { cursor: help; border-bottom: 1px dotted var(--faint); }
+
+@media (max-width: 1180px) { .hm-legend li { width: 46px; } .hm-foot { gap: var(--s3); } }

@@ -1,6 +1,45 @@
 {
   "version": "2.0.0",
   "tasks": [
+    {
+      "label": "Edgewise: start app",
+      "detail": "API (:8000) + web UI with live reload (:5173). Starts by itself when this folder opens.",
+      "dependsOn": ["Edgewise: API", "Edgewise: UI (live reload)"],
+      "dependsOrder": "parallel",
+      "runOptions": { "runOn": "folderOpen" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Edgewise: API",
+      "type": "shell",
+      "command": "make api",
+      "isBackground": true,
+      "presentation": { "reveal": "silent", "group": "edgewise-app", "panel": "dedicated" },
+      "problemMatcher": {
+        "owner": "edgewise-api",
+        "pattern": { "regexp": "^__never_matches__$" },
+        "background": { "activeBegins": true, "beginsPattern": "Will watch for changes|Started reloader process", "endsPattern": "Application startup complete|Uvicorn running on" }
+      }
+    },
+    {
+      "label": "Edgewise: UI (live reload)",
+      "type": "shell",
+      "command": "make ui",
+      "isBackground": true,
+      "presentation": { "reveal": "silent", "group": "edgewise-app", "panel": "dedicated" },
+      "problemMatcher": {
+        "owner": "edgewise-ui",
+        "pattern": { "regexp": "^__never_matches__$" },
+        "background": { "activeBegins": true, "beginsPattern": "terminal-ui@|vite", "endsPattern": "Local:\\s+http" }
+      }
+    },
+    {
+      "label": "Edgewise: Mac app (build UI, open window)",
+      "detail": "Builds ui/dist, then opens the Electron window; it starts its own backend on :47615.",
+      "type": "shell",
+      "command": "make ui-build && make desktop",
+      "problemMatcher": []
+    },
     { "label": "Edgewise: run all (setup)", "type": "shell", "command": "make run-all", "problemMatcher": [] },
     { "label": "Edgewise: dev mode (watch)", "type": "shell", "command": "make dev", "isBackground": true, "problemMatcher": [] },
     { "label": "Edgewise: backtest THIS strategy file", "type": "shell", "command": "make backtest s=${relativeFile}", "problemMatcher": [] },

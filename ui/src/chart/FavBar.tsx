@@ -1,0 +1,77 @@
+// The favourites bar, like TradingView's: Rassam's starred drawing tools in a small bar that floats over the chart and can be
+// dragged anywhere in the window. Where it sits and whether it is open are remembered.
+import { GripVertical } from 'lucide-react'
+import { useEffect, useRef, useState, type PointerEvent as RPointerEvent } from 'react'
+import { draw } from './drawings'
+import { createStore, isNum, readJson, writeJson } from './mini'
+import { FAVOURITES } from './toolitems'
+import { ToolButton } from './Tools'
+
+interface Fav { open: boolean; x: number | null; y: number | null }
+const KEY = 'terminal.favbar.v1'
+const saved = readJson(KEY) as Partial<Fav> | null
+export const fav = createStore<Fav>({ open: saved?.open !== false, x: isNum(saved?.x) ? saved.x : null, y: isNum(saved?.y) ? saved.y : null }, (s) => writeJson(KEY, s))
+export const toggleFav = () => fav.set({ open: !fav.get().open })
+
+const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v))
+
+export function FavBar() {
+  const open = fav.use((s) => s.open)
+  const x = fav.use((s) => s.x)
+  const y = fav.use((s) => s.y)
+  const tool = draw.use((s) => s.tool)
+  const box = useRef<HTMLDivElement>(null)
+  const [moving, setMoving] = useState<{ x: number; y: number } | null>(null) // while dragging; saved on release
+
+  // a window that got smaller must not leave the bar out of reach
+  useEffect(() => {
+    const keep = () => {
+      const el = box.current, s = fav.get()
+      if (!el || s.x === null || s.y === null) return
+      const r = el.getBoundingClientRect()
+      const nx = clamp(s.x, 0, Math.max(0, window.innerWidth - r.width)), ny = clamp(s.y, 0, Math.max(0, window.innerHeight - r.height))
+      if (nx !== s.x || ny !== s.y) fav.set({ x: nx, y: ny })
+    }
+    keep()
+    window.addEventListener('resize', keep)
+    return () => window.removeEventListener('resize', keep)
+  }, [open])
+
+  if (!open) return null
+
+  // Window-level listeners while dragging, so the bar follows the pointer even when it is faster than the bar.
+  const down = (e: RPointerEvent<HTMLSpanElement>) => {
+    if (e.button !== 0) return
+    e.preventDefault()
+    const r = box.current!.getBoundingClientRect()
+    const dx = e.clientX - r.left, dy = e.clientY - r.top
+    let pos = { x: r.left, y: r.top }
+    setMoving(pos)
+    const move = (ev: PointerEvent) => {
+      const b = box.current?.getBoundingClientRect()
+      pos = { x: clamp(ev.clientX - dx, 0, Math.max(0, window.innerWidth - (b?.width ?? 0))), y: clamp(ev.clientY - dy, 0, Math.max(0, window.innerHeight - (b?.height ?? 0))) }
+      setMoving(pos)
+    }
+    const up = () => {
+      window.removeEventListener('pointermove', move)
+      window.removeEventListener('pointerup', up)
+      window.removeEventListener('pointercancel', up)
+      fav.set({ x: pos.x, y: pos.y })
+      setMoving(null)
+    }
+    window.addEventListener('pointermove', move)
+    window.addEventListener('pointerup', up)
+    window.addEventListener('pointercancel', up)
+  }
+
+  const at = moving ?? (x !== null && y !== null ? { x, y } : null)
+  return (
+    <div ref={box} className="fav" role="toolbar" aria-label="Favorite drawing tools" data-moving={moving ? '' : undefined}
+      style={at ? { left: at.x, top: at.y, transform: 'none' } : undefined}>
+      <span className="fav-grip" title="Drag to move" aria-label="Drag to move the toolbar" onPointerDown={down}>
+        <GripVertical size={16} strokeWidth={1.6} aria-hidden="true" />
+      </span>
+      {FAVOURITES.map((item) => <ToolButton key={item.id} item={item} tool={tool} />)}
+    </div>
+  )
+}

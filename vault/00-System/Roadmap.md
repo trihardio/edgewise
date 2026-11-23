@@ -9,7 +9,7 @@ Build in this order. Each phase ends with something usable.
 
 ## Phase 0: Setup ✅
 - [x] Repo skeleton, configs, risk limits (placeholders), tool registry
-- [x] Agent framework: 9 bots, 39 subagents, 5 workflows as editable YAML + markdown
+- [x] Agent framework: 9 bots, 39 subagents, 5 workflows (now 8 / 38 / 5, D-024) as editable YAML + markdown
 - [x] Agent Map (Mermaid) + n8n-style Agent Canvas, generated from the YAML
 - [x] Obsidian vault structure, templates, strategy MOCs
 - [ ] **Rassam:** set real numbers in `config/risk.yaml`, broker fees in `config/markets.yaml`, watchlists

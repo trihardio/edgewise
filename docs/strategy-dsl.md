@@ -20,7 +20,7 @@ Every function is tested for lookahead (`tests/test_strategy_engine.py::test_eve
 - Math `+ - * / % **` · compare `> >= < <= == !=` (chains like `30 < rsi14 < 70` work)
 - Logic `and or not` · functions below. Nothing else is allowed (sandboxed).
 
-## Functions (85)
+## Functions (107)
 
 **Moving averages & trend**
 `sma(x,n)` `ema(x,n)` `wma(x,n)` `hma(x,n)` `dema(x,n)` `tema(x,n)` · `macd(x,12,26,9)` `macd_signal(x)` `macd_hist(x)` ·
@@ -53,6 +53,18 @@ Every function is tested for lookahead (`tests/test_strategy_engine.py::test_eve
 `pivot('p'|'r1'|'s1'|'r2'|'s2'|'r3'|'s3', 'D'|'W')` (classic floor pivots) ·
 `fib(level, n, 'up'|'down')`: retracement of the last n-bar range (`fib(0.618,100)`, golden pocket 0.618–0.705) ·
 `fib_ext(level, n, dir)`: extensions (1.272, 1.618, 2.0) as targets
+
+**Zones & levels** (`ta/zones.py`; notes in `vault/10-Strategies/Concepts/`)
+`in_ob_bull(n,lookback,max_age)` `in_ob_bear(...)`: price back in the order block (last opposite candle before a BOS) ·
+`in_demand(k,base,max_age,fresh)` `in_supply(...)`: base left by an impulse ≥ k×ATR (fresh = first touch only) ·
+`support(n,tol,touches)` `resistance(...)` (level value) · `near_support(...)` `near_resistance(...)` ·
+`sr_flip_bull(n,tol,touches,within)` `sr_flip_bear(...)`: broken level retested from the other side ·
+`breakout_retest_bull(n,tol,within)` `breakout_retest_bear(...)`: first return to the untested area after a BOS ·
+`cisd_bull(min_run)` `cisd_bear(min_run)`: close beyond the first open of the last opposite-candle run ·
+`fib_retrace(n,dir)` (0 = leg end, 1 = leg start, on real swing points) · `in_fib_zone(lo,hi,n,dir)` ·
+`golden_zone(n,dir)` (0.618–0.65) · `fib75(n,dir,width)` (0.725–0.775) ·
+`poi_bull(n,sweep)` `poi_bear(...)` (OB or FVG or fresh demand/supply; `sweep>0` also needs a recent sweep) ·
+`aoi_bull(n,tol,touches)` `aoi_bear(...)` (broad multi-touch S/R area)
 
 **Time & sessions**
 `session('asia'|'london'|'ny_am'|'silver_bullet_am'|'london_close'|'ny_pm')` (windows in `config/markets.yaml`) ·

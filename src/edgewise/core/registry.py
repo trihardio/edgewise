@@ -87,6 +87,12 @@ class Bot:
     prompt_path: Path
     path: Path
     avatar: str = ""
+    # another bot's subagent this bot uses, listed as `bot.subagent` in its `subagents:` (one definition, two users)
+    borrowed: dict[str, Subagent] = field(default_factory=dict)
+
+    def sub(self, name: str) -> Subagent | None:
+        """An own subagent by name, or a borrowed one by `bot.subagent`."""
+        return self.subagents.get(name) or self.borrowed.get(name)
 
 
 @dataclass
@@ -194,6 +200,12 @@ class Registry:
                 path=wf_file,
             )
 
+        for bot in bots.values():  # borrowed subagents resolve to their owner's definition
+            for name in bot.declared_subagents:
+                owner, dot, sub_name = name.partition(".")
+                if dot and owner in bots and sub_name in bots[owner].subagents:
+                    bot.borrowed[name] = bots[owner].subagents[sub_name]
+
         return cls(root=root, bots=bots, workflows=workflows, tools=tools,
                    default_model=default_model)
 
@@ -229,8 +241,9 @@ class Registry:
                 if t not in self.tools:
                     issues.append(Issue("error", where, f"unknown tool '{t}'"))
             for name in bot.declared_subagents:
-                if name not in bot.subagents:
-                    issues.append(Issue("error", where, f"subagent '{name}' listed but no subagents/{name}.md"))
+                if bot.sub(name) is None:
+                    issues.append(Issue("error", where, f"borrowed subagent '{name}' not found (write it as bot.subagent)"
+                                        if "." in name else f"subagent '{name}' listed but no subagents/{name}.md"))
             for name, sub in bot.subagents.items():
                 if name not in bot.declared_subagents:
                     issues.append(Issue("warning", rel(sub.path), "file exists but not listed in agent.yaml subagents"))

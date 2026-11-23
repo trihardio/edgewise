@@ -1,7 +1,9 @@
 # ─────────────────────────────────────────────────────────────
 # RESEARCH: deep-dive on one stock (IDX/US) or crypto asset.
-# News and insider/on-chain are separate bots; the `deep-research`
-# workflow combines all three.
+# Recent news comes in through the News Desk's collector (borrowed:
+# news.collector). One Opus chief analyst weighs everything, does the
+# valuation maths and gives the verdict. Insider/on-chain stay in the
+# `deep-research` workflow.
 # ─────────────────────────────────────────────────────────────
 id: research
 name: Research Analyst
@@ -19,21 +21,24 @@ inputs:
 
 tools: [data.quote, vault.read, vault.write]
 
-subagents: [fundamentals, tokenomics, technicals, sentiment, peers]
+subagents: [fundamentals, tokenomics, technicals, sentiment, peers, news.collector, chief-analyst]
 
 workflow:
   - step: scope
     run: self
     note: Identify market, asset type, horizon; load existing research note
   - step: gather-stocks
-    parallel: [fundamentals, technicals, sentiment, peers]
+    parallel: [fundamentals, technicals, sentiment, peers, news.collector]
     when: market in [idx, us]
   - step: gather-crypto
-    parallel: [tokenomics, technicals, sentiment, peers]
+    parallel: [tokenomics, technicals, sentiment, peers, news.collector]
     when: market == crypto
-  - step: synthesize
+  - step: conclude
+    run: chief-analyst
+    note: The one Opus brain. Checks every report, does the valuation maths, scores the asset, gives the verdict
+  - step: write
     run: self
-    note: Bull case, bear case, verdict, key levels, what to watch
+    note: Write the research note and the answer from the chief analyst's conclusion, without changing its verdict
 
 reads_vault:
   - 20-Markets/

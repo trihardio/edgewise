@@ -22,7 +22,6 @@ agents/_schema/*.json            JSON Schemas → autocomplete + validation in V
 | consecutive steps with `when:` | 🔀 "Route by condition" switch, one output per branch |
 | `model:` / `tools:` / `vault.*` tools / `json` output | 🧠 Model · 🔧 Tools · 📚 Memory · {} Output parser sub-nodes (dashed) |
 | workflow `gate:` + `on_fail:` | ❓ IF node: true continues, false loops to `on_fail` |
-| orchestrator `routes:` | 🔀 "Route by intent" switch on the Overview canvas |
 
 ## Recipes
 **Add a subagent:** create `agents/<bot>/subagents/<name>.md` (copy a sibling), add the name to `subagents:` in
@@ -31,8 +30,6 @@ agents/_schema/*.json            JSON Schemas → autocomplete + validation in V
 **Change a model:** set `model:` in the subagent frontmatter (`haiku` for cheap/fast, `sonnet` default, `opus` for hard reasoning).
 
 **Add a tool:** declare it in `config/tools.yaml` (`status: planned`), list it in an agent's `tools:`, and implement the function later.
-
-**Add a route:** add `{intent, to}` under `routes:` in `agents/orchestrator/agent.yaml`.
 
 **Add a workflow:** new `workflows/<id>.yaml`. Steps `run:` a bot (`news`) or a subagent (`research.technicals`).
 

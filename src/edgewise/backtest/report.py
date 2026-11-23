@@ -11,6 +11,10 @@ VAULT_BT = ROOT / "vault" / "40-Backtests"
 RESULTS = ROOT / "data" / "results"
 
 
+def _rel(p: Path) -> str:
+    return str(p.relative_to(ROOT)) if p.is_relative_to(ROOT) else str(p)  # tests write outside the repo
+
+
 def _fmt(v: Any) -> str:
     if isinstance(v, float):
         return "∞" if v == float("inf") else f"{v:,.2f}"
@@ -91,9 +95,9 @@ def write(run: dict[str, Any]) -> dict[str, str]:
             lines += [f"  - {r}" for r in sd.rules]
             if sd.confluences:
                 lines.append(f"  confluences (min {sd.min_score}): " + ", ".join(c["name"] for c in sd.confluences))
-    lines += [f"exit: {spec.exit}", "```", "", f"Trades: `{trades_csv.relative_to(ROOT)}`", "",
+    lines += [f"exit: {spec.exit}", "```", "", f"Trades: `{_rel(trades_csv)}`", "",
               "## What we learned", "", "- ", ""]
     note = VAULT_BT / f"{title}.md"
     note.write_text("\n".join(lines), encoding="utf-8")
-    return {"note": str(note.relative_to(ROOT)), "trades_csv": str(trades_csv.relative_to(ROOT)),
+    return {"note": _rel(note), "trades_csv": _rel(trades_csv),
             "chart": chart_rel or ""}

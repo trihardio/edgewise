@@ -1,0 +1,97 @@
+/* Design tokens. The only place colours, type and spacing are defined.
+   Look: "Two-Block Print", reworked (D-012), then recoloured (D-022): a blue-black ground a hair above
+   black, flat panels split by hairlines, red as the one brand and action ink, and round seals for evidence. The chart pane keeps Rassam's TradingView candle colours (--chart-*, from
+   config/tradingview/settings-snapshot-2026-11-23.json). Contrast ratios below are against --bg. */
+:root {
+  /* grounds: three flat depths of blue-black, a hair above black */
+  --chrome: #04070e; /* top bar and sidebar: the deepest block, so the work areas sit forward */
+  --bg: #070b15; /* panels */
+  --panel-2: #0a1020; /* the right-hand column of a screen: one plane lighter, as the print's side block */
+  --ground: #16213a; /* the 1px seams between panels */
+  --raised: #0d1426; /* menus, dialogs, inputs */
+  --hover: #121b31; /* hovered row or button */
+  --active: #1a2540; /* pressed or selected control */
+  --line: #121a2e; /* hairlines inside a panel */
+  --line-strong: #1f2b46; /* control borders, grid */
+  --line-hover: #2f4066; /* hovered input border */
+  --shadow-pop: 0 10px 28px rgb(0 0 0 / 0.55), 0 1px 0 rgb(255 92 108 / 0.05) inset; /* menus, popovers, cards */
+
+  /* text (cool white, never pure white) */
+  --text-1: #e6eaf3; /* 16:1 */
+  --text-2: #b9c1d3; /* 11:1, axis and toolbar text */
+  --mute: #8e99b1; /* 6.9:1, secondary text */
+  --faint: #77829b; /* 5:1 (4.8:1 on --raised), captions and icons */
+
+  /* the one brand and action ink: red */
+  --accent: #ff5c6c; /* 6.6:1 as text */
+  --accent-hover: #ff7d89;
+  --accent-press: #e8404f;
+  --accent-wash: #1f1020; /* selected row, current menu item */
+  --accent-rule: #5c2234; /* edge of a selected row */
+  --on-accent: #19050a; /* text and icons on --accent, 6.6:1 */
+
+  /* market direction in the app (watchlist, tables, heatmap). Down is the chart's red, kept saturated
+     so it never reads as the brand ink; up is celadon, the print's second block. */
+  --up: #7cc9a8; /* 10:1 */
+  --down: #f23645; /* 5:1 */
+  --up-vol: #2c4a3e;
+  --down-vol: #6b2228;
+  --up-wash: #0c1f22; /* "Open" pill ground */
+  --up-soft: #9ad6bc; /* "Open" pill text */
+  --down-wash: #240d15;
+  --on-up: #0d1a14; /* tick on a passed seal */
+
+  /* the chart pane: Rassam's TradingView settings, exported 2026-11-23 */
+  --chart-bg: #05080f;
+  --chart-up: #d4d4d4; /* up candle body and wick */
+  --chart-down: #f23645;
+  --chart-grid: rgb(74 74 74 / 0.06);
+  --chart-crosshair: #9598a1;
+  --chart-scale-text: #b2b5be;
+  --chart-up-vol: #3a3a3a; /* volume under grey up candles */
+  --chart-down-vol: #5e1c22;
+
+  /* indicator lines: distinct from the grey and red candles */
+  --ind-1: #ff7d89; /* light red */
+  --ind-2: #e3b46a; /* amber */
+  --ind-3: #86c3d6; /* sky */
+  --ind-4: #c9b6e4; /* lilac */
+
+  /* Claude plan usage ring (Lectern's dark-theme Claude orange) */
+  --claude: #e69a74;
+
+  /* type: the Mac's system face (SF Pro), as TradingView uses; numbers get fixed-width digits */
+  --font: -apple-system, BlinkMacSystemFont, 'Trebuchet MS', Roboto, Ubuntu, sans-serif;
+  --font-num: var(--font);
+  --font-mono: ui-monospace, 'SF Mono', Menlo, monospace; /* prompt excerpts, conditions, file paths */
+  --text-xs: 11px;
+  --text-sm: 12px;
+  --text: 14px;
+  --text-lg: 16px;
+  --figure: 32px; /* the one large figure in a panel */
+  --figure-lead: 36px; /* the last price */
+
+  /* space: 4px base */
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 32px;
+
+  --radius: 4px;
+  --radius-tool: 6px; /* the drawing toolbar's button highlight, as in TradingView */
+  --radius-panel: 0px; /* panels are flat planes meeting at a hairline */
+  --ease: cubic-bezier(0.23, 1, 0.32, 1); /* strong ease-out */
+  --fast: 140ms;
+  --press: scale(0.97); /* every pressable thing gives under the finger */
+
+  /* layout */
+  --top-h: 38px; /* top bar */
+  --gap: 1px; /* the seam between panels */
+  --tools-w: 52px; /* left rail and drawing toolbar */
+  --panel-w: 300px; /* right widget panel (watchlist, details) */
+  --strip-w: 46px; /* right icon strip */
+  --bottom-h: 38px; /* date-range bar under the chart */
+  --tape-h: 30px; /* movers ticker along the bottom of the window */
+}

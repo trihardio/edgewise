@@ -1,6 +1,6 @@
 # ─────────────────────────────────────────────────────────────
 # NEW POSITION: "Should I take this trade?"
-# Context in parallel → plan → portfolio fit → gate → record.
+# Context in parallel → plan → portfolio fit → gate (a failed gate stops the chain).
 # Steps reference a whole bot (`news`) or one subagent (`research.technicals`).
 # ─────────────────────────────────────────────────────────────
 id: new-position
@@ -22,8 +22,5 @@ steps:
     run: portfolio.risk-monitor
   - id: gate
     gate: plan.score >= risk.trade_plan.min_confluence_score and portfolio-fit.ok
-    on_fail: record       # still recorded, as a PASS with reasons
-  - id: record
-    run: orchestrator.memory-keeper
 
-output: vault/50-Journal/Plans/{date} {symbol}.md
+output: chat   # was also saved to vault/50-Journal/Plans/{date} {symbol}.md by the removed memory-keeper (D-024)

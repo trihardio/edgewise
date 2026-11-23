@@ -1,0 +1,93 @@
+{
+  "success": true,
+  "count": 12,
+  "source": "dom_rows",
+  "list_id": 112575630,
+  "list_name": "Crypto",
+  "symbols": [
+    {
+      "symbol": "BINANCE:BTCUSDT",
+      "last": "61,142.73",
+      "change": "-128.35",
+      "change_percent": "-0.21%",
+      "volume": "10 K"
+    },
+    {
+      "symbol": "BYBIT:ETHUSDT.P",
+      "last": "1,719.77",
+      "change": "-3.72",
+      "change_percent": "-0.22%",
+      "volume": "461.5 K"
+    },
+    {
+      "symbol": "BYBIT:SOLUSDT.P",
+      "last": "72.35",
+      "change": "1.67",
+      "change_percent": "2.36%",
+      "volume": "2.68 M"
+    },
+    {
+      "symbol": "BYBIT:XRPUSDT.P",
+      "last": "0.9394",
+      "change": "0.0110",
+      "change_percent": "1.18%",
+      "volume": "100.38 M"
+    },
+    {
+      "symbol": "BYBIT:TAOUSDT.P",
+      "last": "190.51",
+      "change": "-0.38",
+      "change_percent": "-0.20%",
+      "volume": "25.1 K"
+    },
+    {
+      "symbol": "BINANCE:LINKUSDT.P",
+      "last": "8.914",
+      "change": "0.097",
+      "change_percent": "1.10%",
+      "volume": "4.61 M"
+    },
+    {
+      "symbol": "BYBIT:ZECUSDT.P",
+      "last": "793.11",
+      "change": "-4.95",
+      "change_percent": "-0.62%",
+      "volume": "121.85 K"
+    },
+    {
+      "symbol": "BINANCE:LTCUSDT.P",
+      "last": "40.89",
+      "change": "0.71",
+      "change_percent": "1.77%",
+      "volume": "655.15 K"
+    },
+    {
+      "symbol": "BINANCE:SUIUSDT",
+      "last": "0.6687",
+      "change": "0.0120",
+      "change_percent": "1.83%",
+      "volume": "15.31 M"
+    },
+    {
+      "symbol": "BINANCE:HYPEUSDT.P",
+      "last": "63.936",
+      "change": "0.847",
+      "change_percent": "1.34%",
+      "volume": "3.09 M"
+    },
+    {
+      "symbol": "BINANCE:ADAUSDT",
+      "last": "0.1456",
+      "change": "0.0008",
+      "change_percent": "0.55%",
+      "volume": "52.55 M"
+    },
+    {
+      "symbol": "BINANCE:DOGEUSDT.P",
+      "last": "0.05558",
+      "change": "0.00026",
+      "change_percent": "0.47%",
+      "volume": "1.64 B"
+    }
+  ]
+}

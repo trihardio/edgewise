@@ -1,5 +1,6 @@
 # ─────────────────────────────────────────────────────────────
-# NEWS: news desk. Pull → score impact + calendar → brief.
+# NEWS: news desk. Pull → score impact + calendar → fundamentals (for one
+# symbol, through the Research Analyst's own specialist) → conclusion.
 # Only news that can move price; everything else is noise.
 # ─────────────────────────────────────────────────────────────
 id: news
@@ -18,15 +19,20 @@ inputs:
 
 tools: [vault.read]
 
-subagents: [collector, impact-scorer, calendar, summarizer]
+subagents: [collector, impact-scorer, calendar, research.fundamentals, summarizer]
 
 workflow:
   - step: collect
     run: collector
   - step: score
     parallel: [impact-scorer, calendar]
+  - step: fundamentals
+    run: research.fundamentals
+    when: scope == symbol
+    note: The Research Analyst's fundamentals specialist reads the LK, earnings, profit and valuation
   - step: brief
     run: summarizer
+    note: Combines the scored news with the fundamentals into one conclusion
 
 reads_vault:
   - 60-Portfolio/

@@ -10,8 +10,28 @@ idx:
   settlement: T+2
   symbol_format: "IDX:{ticker}" # yfinance: "{ticker}.JK"
   sessions: VERIFY              # session 1 / lunch / session 2, pre-open & pre-close auctions, Friday schedule
-  tick_size_bands: VERIFY       # fraksi harga by price band
-  auto_rejection: VERIFY        # ARA / ARB limits by price band
+  # Fraksi harga (tick) by price: BEI Kep-00023/BEI/04-2016, unchanged as of 2026-11-24 (checked via
+  # fortuneidn.com and ocbc.id explainers). `below` is exclusive; null = no upper edge.
+  tick_size_bands:
+    - {below: 200, tick: 1}
+    - {below: 500, tick: 2}
+    - {below: 2000, tick: 5}
+    - {below: 5000, tick: 10}
+    - {below: null, tick: 25}
+  # ARA / ARB (auto rejection) on the reference price, regular-market stocks. Checked 2026-11-24:
+  # SK Direksi BEI Kep-00157/BEI/10-2026 (ARB 7% from 2026-10-19, periskop.id, maybanktrade.co.id) plus the
+  # 2026-10-20 change that set ARB to Rp1 for Rp11–Rp14 (market.bisnis.com, ajaib.co.id). Cross-checked with
+  # Stockbit for BBCA at 5,675: ARA 6,800 and ARB 5,300. The watch-list board (full call auction) has other
+  # limits and is not covered. `max` is inclusive (null = no upper edge); a limit is `_pct` or `_rp`.
+  # From 2027-01-01 BEI makes ARB symmetric with ARA: update these bands then. The app flags them as stale after valid_until.
+  auto_rejection:
+    valid_until: 2026-12-31
+    bands:
+      - {max: 10, ara_rp: 1, arb_rp: 1}
+      - {max: 14, ara_pct: 35, arb_rp: 1}
+      - {max: 200, ara_pct: 35, arb_pct: 7}
+      - {max: 5000, ara_pct: 25, arb_pct: 7}
+      - {max: null, ara_pct: 20, arb_pct: 7}
   short_selling: false          # effectively long-only for retail; verify with broker
   fees:                         # PLACEHOLDER: set to your broker's actual rates
     buy_pct: 0.15
@@ -60,7 +80,12 @@ ict_killzones:
   london_close: "10:00-12:00"
   ny_pm: "13:30-16:00"
 
-watchlists:                     # PLACEHOLDERS: replace with yours
-  idx: [BBRI, BMRI, BBCA, TLKM, ASII, ANTM]
+watchlists:                     # us is a PLACEHOLDER: replace with yours
+  # idx: Rassam's Stockbit list (2026-11-24), the 15 rows that were visible in his screenshots (A to I, then M to W:
+  # rows between INET and MDKA were off screen and are not here yet)
+  idx: [ALII, ARCI, ASPR, BRIS, BUMI, COAL, EMTK, HUMI, ICON, IMPC, INET, MDKA, PGEO, PSAB, WIFI]
   us: [SPY, QQQ, NVDA, MSFT, AAPL]
-  crypto: [BTC/USDT, ETH/USDT, SOL/USDT]
+  # crypto: Rassam's TradingView "Crypto" list (2026-11-24), in his order. A bare ticker is Binance spot;
+  # VENUE:SYMBOL picks the venue, and .P is the USDT perpetual.
+  crypto: [BINANCE:BTCUSDT, BYBIT:ETHUSDT.P, BYBIT:SOLUSDT.P, BYBIT:XRPUSDT.P, BYBIT:TAOUSDT.P, BINANCE:LINKUSDT.P,
+           BYBIT:ZECUSDT.P, BINANCE:LTCUSDT.P, BINANCE:SUIUSDT, BINANCE:HYPEUSDT.P, BINANCE:ADAUSDT, BINANCE:DOGEUSDT.P]

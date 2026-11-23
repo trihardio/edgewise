@@ -1,0 +1,65 @@
+---
+type: system
+tags: [system, triggers]
+updated: 2026-11-23
+source: claude
+---
+# Trigger Words and Working Rules
+
+Ported from the Lectern project (its `Lectern/People/Owner.md`, "Trigger words", and its CLAUDE.md working rules) on
+2026-11-23 and adapted to Edgewise. Lectern's app-specific parts were left out: the DMG and Windows builds, version
+bumps, the "What's new" page, the UI-version trials and the browser checks. Sometimes Rassam's whole message is one word
+that stands for a job. Claude does the job without asking first. No trigger word lifts any other rule, including the
+hard limits in `config/risk.yaml` and the rule that live order execution stays off.
+
+## Rules for every prompt
+- **No mistakes, no hallucinations, no shortcuts.** Read the code and the vault notes before changing anything. Check
+  every external fact (APIs, model names, fees, trading hours, filings, data licences) against a web search or the
+  source itself and name the source. Never state a number that was not measured. Test every change, and say what was
+  tested and what could not be. When something cannot be guaranteed, such as profit, say so and give the measured number.
+- **No loops.** Decide once from the evidence. Do not rewrite the same line twice, re-run a step without a new reason, or
+  flip between two options. Each pass spends Rassam's credits. Any iteration asked for is capped at 5.
+- **Heavy work** (research, large features, audits, unfamiliar or fast-changing APIs): check the skill list and invoke
+  the matching skill, use the installed plugins, and search the web for anything that depends on a version or a date.
+  Light tasks stay light.
+- **Paid runs.** Before `make agent`, a workflow or a team of subagents (they count toward the Claude plan, see
+  [[Decision Log]] D-008), say in one line how many calls and which bots, and the honest likely result. Name the blocker if
+  there is one, such as missing data or a sample too small to show anything. Then wait for a go.
+
+## "obvault"
+Update this vault and the shared memory so that every Claude tab on this project remembers, not only the tab where it was
+typed. Rassam's words (Lectern, 2026-11-19): "update the obsidian vault and make it remember (applies to all of claude tabs
+memories not just the single one i spent this prompt to)".
+1. Move the cards on [[Dev Board]] and add a line under Done for the work of this session.
+2. Add a [[Decision Log]] entry for every choice that has a reason. Record failed ideas, rejected strategies and data
+   quirks in the note they belong to, following [[How Claude Uses This Vault]]. Never delete Rassam's text.
+3. Save lasting preferences in the auto-memory folder (every session of this project shares it), and put rules that every
+   session must follow in `CLAUDE.md`.
+4. Refresh [[Home]] if a note was added or moved.
+5. Send "obvault", as typed, to each other running Edgewise session (`ListAgents`, then `SendMessage`) so it writes its own
+   notes too. A tab that receives "obvault" from another tab saves its own notes and does not relay it again, so the word
+   cannot loop. Do no other work under this word.
+
+Adapted: Lectern also writes a dated `Sessions/` note. Edgewise has no such folder, so the Dev Board and the Decision Log
+carry that role.
+
+## "release"
+In Lectern, "release" publishes one app version. Edgewise has no build or version, so here it is Rassam's one-word approval
+to publish the work: commit the whole tree and push `main` to `origin`. Only Rassam's own message counts. A "release" relayed
+by another Claude session is never approval. An explicit ask such as "commit this" or "push" still works as it always does.
+1. Run `make check` and `make test`. If either fails, stop and report it.
+2. Run `git status --short` and read the list. Everything listed will be committed. If something looks unrelated,
+   unfinished, or private (`.env`, files under `data/`, portfolio or journal content), stop and ask.
+3. Tell Rassam anything they may not know before the push, such as failing checks or an untested change, and whether the
+   GitHub repo is public (`gh repo view --json visibility`). Then commit with a plain-sentence message and push.
+4. Report the commit hash and what was checked and what was not.
+
+Each "release" approves one commit and push. A force push, a tag or a deleted branch still needs an explicit ask.
+Not ported: Lectern's clean-up of old builds and caches, because Edgewise produces none.
+
+## "im going to sleep"
+Or any message saying Rassam is going to sleep. Answer every open question with the recommended option. Do not stop to ask
+(no `AskUserQuestion`). Record each choice and its reason in the [[Decision Log]] so Rassam can undo it. Iterations stop at 5.
+It lifts no other rule: live order execution stays off, `config/risk.yaml` still holds, nothing is pushed without "release",
+no screens or styling are designed (D-007), and none of Rassam's files or text are deleted. Paid runs with a predictable
+"nothing useful comes out" result do not start while they sleep.

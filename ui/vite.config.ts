@@ -1,0 +1,14 @@
+import react from '@vitejs/plugin-react'
+import { defineConfig } from 'vite'
+
+// Dev: the UI runs on :5173 and forwards API calls to `make api` on :8000.
+// Build: FastAPI serves ui/dist itself, so the app has one origin.
+export default defineConfig({
+  plugins: [react()],
+  server: {
+    port: 5173,
+    strictPort: true,
+    proxy: { '/api': 'http://127.0.0.1:8000', '/health': 'http://127.0.0.1:8000' },
+  },
+  build: { outDir: 'dist', emptyOutDir: true, target: 'es2022' },
+})

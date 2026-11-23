@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <!-- Apple grid: 824 px rounded square centred on a 1024 px canvas, 100 px transparent margin -->
+  <rect x="100" y="100" width="824" height="824" rx="185" ry="185" fill="#0F1226"/>
+  <!-- disc: diameter 46% of the square's width -->
+  <circle cx="512" cy="512" r="190" fill="#F2A7A3"/>
+</svg>

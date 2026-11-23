@@ -24,4 +24,28 @@ Start free, upgrade only where data quality blocks a decision.
 | TradingView signals | TradingView alerts → webhook | See D-003 |
 
 ## Known quirks (append as you find them)
-- 
+- **Yahoo has no premarket volume** (measured 2026-11-23, NY premarket): the gainers table's "Volume" is a full-session
+  volume (KYMR 1.279M = its 2026-11-20 volume) and 1-minute premarket bars carry volume 0. Its "Change %" before the
+  open IS the premarket move vs the previous close (`marketState` PRE, `preMarketChangePercent`).
+- **Yahoo gainers price cell is rounded** (crypto shows "0.03"); exact price = `fulldayChange × (1 + 100 / fulldayChangePercent)`
+  from the cell's `fin-streamer data-value`s. `?start=0&count=100` returns 100 rows.
+- **Yahoo chart API (query1/query2) answers 429** to plain curl under load; yfinance (cookie + crumb) still works.
+- **Benzinga quote pages return HTTP 403** to curl AND to Claude Code's WebFetch (2026-11-23). Google News RSS
+  (`news.google.com/rss/search?q=…`) returns 200 with same-day headlines.
+- **Nasdaq's site API** (`api.nasdaq.com`) needs forged browser Origin/Referer headers; blocked as unauthorized access, not used.
+- **Binance asset tags**: the product list behind binance.com's markets page tags bStocks / tCommodities / stablecoins
+  (undocumented endpoint, cached daily, hand-kept fallback list in `config/universe/crypto.yaml`).
+- **TradingView Desktop + CDP**: launching any Electron app from a Claude Code shell needs `env -u ELECTRON_RUN_AS_NODE`,
+  or it starts as Node ("bad option: --remote-debugging-port"). TradingView quits on its own now and then; the debug port
+  is gone until it is relaunched with the flag. Its eval tool does not await promises (store results on `window`, read back).
+ 
+- **yfinance prices are dividend/split-adjusted** (`auto_adjust=True` in `data/market.py`): older bars sit below what
+  traded. BBCA's 52-week high reads 8,033 adjusted (2026-11-24), which is not a price that ever printed; recent bars match
+  Stockbit exactly. Levels and 52-week figures from far back carry this offset.
+- **Daily bars are stamped 00:00 UTC on their own date.** Format their dates in UTC: in New York time they fall on the
+  day before (`ui/src/home/QuotePanel.tsx`).
+- **No free order book, running trade, broker or foreign-flow data for IDX/US** (yfinance has none). Home shows free
+  substitutes instead (D-018). Binance's public REST has a crypto order book, but Home keeps one layout for all markets.
+- **IDX ARA/ARB rules change often** (ARB cut April 2025, 7% from 2026-10-19, symmetric from 2027-01-01). Bands live in
+  `config/markets.yaml` with `valid_until`; news sites (bisnis.com, ajaib.co.id) answer 403 to WebFetch, so check
+  search snippets or BEI directly.

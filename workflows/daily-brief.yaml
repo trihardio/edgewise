@@ -14,9 +14,5 @@ steps:
     parallel: [news, insider.whale-tracker, screener.setup-scanner, portfolio.position-tracker]
   - id: risk
     run: portfolio.risk-monitor
-  - id: brief
-    run: orchestrator
-  - id: record
-    run: orchestrator.memory-keeper
 
-output: chat + vault/60-Portfolio/Reviews/{date} brief.md
+output: chat   # was also saved to vault/60-Portfolio/Reviews/{date} brief.md by the removed memory-keeper (D-024)

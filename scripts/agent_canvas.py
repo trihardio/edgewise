@@ -2,7 +2,7 @@
 """Generate the n8n-style Agent Canvas: ``docs/agent-canvas.html``.
 
 Reads agents/, workflows/ and config/tools.yaml (via the registry) and lays every bot,
-workflow and the orchestrator out as a node graph: trigger → router → agents → merge → respond,
+workflow out as a node graph: trigger → agents → merge → respond,
 with Model / Tools / Memory / Output-parser sub-nodes hanging off each agent on dashed lines.
 
     python scripts/agent_canvas.py
@@ -140,12 +140,13 @@ def excerpt(text: str, n: int = 900) -> str:
 def bot_info(bot: Bot, **extra: Any) -> dict[str, Any]:
     return {"type": "Bot", "bot": bot.id, "description": bot.role, "model": bot.model,
             "file": str(bot.path.relative_to(ROOT)), "inputs": bot.inputs,
-            "subagents": list(bot.subagents), "link": f"bot:{bot.id}", **extra}
+            "subagents": [*bot.subagents, *bot.borrowed], "link": f"bot:{bot.id}", **extra}
 
 
 def sub_info(bot: Bot, name: str, reg: Registry, **extra: Any) -> dict[str, Any]:
-    s = bot.subagents[name]
-    return {"type": f"Subagent of {bot.name}", "description": s.description, "model": s.model,
+    s = bot.sub(name)
+    owner = f"Subagent of {bot.name}" if s.bot == bot.id else f"Subagent of {reg.bots[s.bot].name}, used by {bot.name}"
+    return {"type": owner, "description": s.description, "model": s.model,
             "tools": [{"id": t, "desc": reg.tools[t].desc if t in reg.tools else "UNDECLARED"} for t in s.tools],
             "file": str(s.path.relative_to(ROOT)), "prompt": excerpt(s.prompt), **extra}
 
@@ -165,7 +166,7 @@ def bot_canvas(reg: Registry, bot: Bot) -> dict[str, Any]:
     c = Canvas(reg, f"bot:{bot.id}", "Bots", bot.name, bot.role, str(bot.path.relative_to(ROOT)))
     trig = c.node("trigger", f"When {bot.id} is called", 0, 0, icon="bolt",
                   type="Trigger", inputs=bot.inputs,
-                  description="Called by the orchestrator, a workflow, or directly by you.")
+                  description="Called by its bot, a workflow, or directly by you.")
     lead_done = False
 
     def place(step: dict, col: int, center: float) -> tuple[list[str], str, int]:
@@ -177,7 +178,7 @@ def bot_canvas(reg: Registry, bot: Bot) -> dict[str, Any]:
             for k, r in enumerate(refs):
                 nid = c.node("sub", r, col, center - (len(refs) - 1) / 2 + k,
                              **sub_info(bot, r, reg, step=name))
-                s = bot.subagents[r]
+                s = bot.sub(r)
                 c.attach(nid, model=s.model, tools=s.tools, parser="```json" in s.prompt)
                 ids.append(nid)
             m = c.node("merge", "Merge", col + 1, center, type="Merge",
@@ -198,7 +199,7 @@ def bot_canvas(reg: Registry, bot: Bot) -> dict[str, Any]:
                 c.attach(nid, model=bot.model, tools=bot.tools, memory=bool(bot.reads_vault))
                 lead_done = True
             return [nid], nid, 1
-        s = bot.subagents.get(run)
+        s = bot.sub(run)
         nid = c.node("sub", str(run), col, center, **(sub_info(bot, run, reg, step=name, note=step.get("note"))
                                                       if s else {"description": "UNKNOWN SUBAGENT"}))
         if s:
@@ -288,59 +289,22 @@ def workflow_canvas(reg: Registry, wf: Workflow) -> dict[str, Any]:
 
 # ── overview canvas ──────────────────────────────────────────
 def overview_canvas(reg: Registry) -> dict[str, Any]:
-    orch = reg.bots["orchestrator"]
-    c = Canvas(reg, "overview", "Overview", "Overview · Orchestrator",
-               "Every request enters here, is classified, routed to a workflow or bot, then answered and remembered.",
-               str(orch.path.relative_to(ROOT)))
+    c = Canvas(reg, "overview", "Overview", "Overview · Bots",
+               "Every request goes to a workflow or straight to one bot. Pick a bot or a workflow to open its canvas.",
+               "agents/README.md")
     trig = c.node("trigger", "When you ask", 0, 0, icon="chat", type="Trigger",
                   description="Chat, VS Code, the UI, a schedule, or a TradingView webhook.")
-    cls = c.node("agent", "Classify request", 1, 0, type="Lead agent", bot="orchestrator", description=orch.role,
-                 model=orch.model, file=str(orch.prompt_path.relative_to(ROOT)),
-                 prompt=excerpt(orch.prompt_path.read_text(encoding="utf-8")))
-    c.attach(cls, model=orch.model, tools=orch.tools, memory=True, parser=True)
-    c.edge(trig, cls)
-    routes = orch.routes
-    r = c.node("router", "Route by intent", 2, 0, h=max(110, 30 * len(routes) + 30), type="Switch",
-               file=str(orch.path.relative_to(ROOT)),
-               description="Edit routes in agents/orchestrator/agent.yaml → routes.",
-               conditions=[f"{i}: {rt.get('intent')} → {rt.get('to')}" for i, rt in enumerate(routes)])
-    c.edge(cls, r)
-    targets = []
-    for k, rt in enumerate(routes):
-        row = -(len(routes) - 1) / 2 + k
-        kind, _, tid = str(rt.get("to")).partition(":")
-        if kind == "workflow" and tid in reg.workflows:
-            wf = reg.workflows[tid]
-            nid = c.node("workflow", wf.name, 3, row, type="Workflow", description=wf.description,
-                         file=str(wf.path.relative_to(ROOT)), link=f"workflow:{tid}",
-                         steps=[s.get("id") for s in wf.steps])
-        elif kind == "bot" and tid in reg.bots:
-            nid = c.node("bot", reg.bots[tid].name, 3, row, **bot_info(reg.bots[tid]))
-        else:
-            nid = c.node("vault", "Answer from vault", 3, row, type="Knowledge",
-                         description="Concept questions are answered from vault/10-Strategies.",
-                         file="vault/Home.md")
-        c.edge(r, nid, port=k, ports=len(routes), label=str(rt.get("intent")))
-        targets.append(nid)
-    ans = c.node("agent", "Write answer memo", 4, 0, type="Lead agent", bot="orchestrator", model=orch.model,
-                 description="Verdict first, evidence after, risks last.",
-                 file=str(orch.prompt_path.relative_to(ROOT)))
-    for t in targets:
-        c.edge(t, ans)
-    mk = c.node("sub", "memory-keeper", 5, 0, **sub_info(orch, "memory-keeper", reg))
-    c.attach(mk, model=orch.subagents["memory-keeper"].model,
-             tools=orch.subagents["memory-keeper"].tools)
-    c.edge(ans, mk)
-    out = c.node("output", "Respond", 6, 0, icon="out", type="Output", outputs=["final memo"])
-    c.edge(mk, out)
+    bots = list(reg.bots.values())
+    for k, bot in enumerate(bots):
+        row = -(len(bots) - 1) / 2 + k
+        nid = c.node("bot", bot.name, 1, row, **bot_info(bot))
+        c.edge(trig, nid, port=k, ports=len(bots))
     c.layout_attachments()
     return c.data
 
 
-def main() -> int:
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--abs-root", default=str(ROOT), help="absolute project path for vscode:// links")
-    args = ap.parse_args()
+def build_payload(abs_root: str = str(ROOT)) -> dict[str, Any]:
+    """Everything the canvas shows. Also served by GET /api/agent-map, so the two cannot drift."""
     reg = Registry.load(ROOT)
     canvases = [overview_canvas(reg)]
     canvases += [bot_canvas(reg, b) for b in reg.bots.values()]
@@ -351,8 +315,16 @@ def main() -> int:
         if b.avatar and p.is_file() and p.suffix.lower() in {".png", ".gif", ".webp"}:
             mime = "image/" + p.suffix.lower().lstrip(".")
             avatars[b.id] = f"data:{mime};base64," + base64.b64encode(p.read_bytes()).decode()
-    payload = {"generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
-               "root": args.abs_root, "canvases": canvases, "avatars": avatars}
+    return {"generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
+            "root": abs_root, "canvases": canvases, "avatars": avatars}
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--abs-root", default=str(ROOT), help="absolute project path for vscode:// links")
+    args = ap.parse_args()
+    payload = build_payload(args.abs_root)
+    canvases = payload["canvases"]
     blob = json.dumps(payload, ensure_ascii=False).replace("</", "<\\/")
     html = TEMPLATE.read_text(encoding="utf-8").replace("/*__DATA__*/{}", blob)
     OUT.parent.mkdir(parents=True, exist_ok=True)

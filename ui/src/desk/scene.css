@@ -1,0 +1,73 @@
+/* Desk scene. An illustration with its own small palette: an ASCII landscape in greys on charcoal
+   (Rassam's reference, 2026-11-23: "less colours, more minimalist, business serious"). Scoped here on purpose. */
+.sc-stage {
+  --sc-ground: #0e1424;
+  --asc-1: #4a4a4a; /* faint glyphs */
+  --asc-2: #6e6e6e; /* the arch */
+  --asc-3: #9a9a9a; /* the ridge line */
+  --sc-ink: rgb(14 20 36 / 0.88); /* label ground */
+  --sc-text: #d6d6d6;
+  --sc-mono: var(--font-mono);
+
+  position: relative; height: 100%; overflow: hidden; isolation: isolate; container-type: size;
+  background: var(--sc-ground);
+}
+
+/* the side panel keeps a per-bot accent hook; all bots share one neutral now */
+.desk { --pill-default: #8a8a8a; }
+
+.sc-ascii { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+/* captions and the map button */
+.sc-hint { position: absolute; z-index: 4; left: var(--s4); top: var(--s3); max-width: 62%; color: var(--mute); font: 500 11px/1.5 var(--sc-mono); letter-spacing: 0.06em; text-transform: uppercase; }
+.sc-map {
+  position: absolute; z-index: 4; right: var(--s4); top: var(--s3);
+  height: 32px; padding: 0 var(--s3); display: inline-flex; align-items: center; gap: var(--s2);
+  border: 1px solid var(--line-strong); border-radius: var(--radius);
+  background: var(--sc-ink); color: var(--sc-text); font: 500 12px/1 var(--sc-mono); letter-spacing: 0.04em;
+  transition: background var(--fast) var(--ease), border-color var(--fast) var(--ease);
+}
+.sc-map:hover { background: var(--hover); border-color: var(--line-hover); }
+.sc-map:active { background: var(--active); }
+
+/* a bot: sprite over a name pill, standing with its feet on the floor */
+.sc-bot { position: absolute; z-index: 2; transform: translateX(-50%); display: grid; justify-items: center; gap: 6px; padding: 0; border-radius: 12px; }
+.sc-bot[data-row='front'] { z-index: 3; }
+.sc-bot:focus-visible { outline: 1px solid var(--sc-text); outline-offset: 4px; }
+.sc-fig { position: relative; display: block; transition: transform var(--fast) var(--ease); }
+.sc-fig::after { content: ''; position: absolute; left: 14%; right: 14%; bottom: -4px; height: 8px; background: radial-gradient(closest-side, rgb(0 0 0 / 0.55), transparent); z-index: -1; }
+.sc-bot:hover .sc-fig, .sc-bot:focus-visible .sc-fig { transform: translateY(-3px); }
+.sc-bot:active .sc-fig { transform: translateY(-2px); }
+
+.sc-pill {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; max-width: var(--pill-max, 148px);
+  padding: 3px 8px; border: 1px solid var(--line-strong); border-radius: 2px;
+  background: var(--sc-ink); color: var(--sc-text);
+  font: 500 10.5px/1.25 var(--sc-mono); letter-spacing: 0.06em; text-transform: uppercase; text-align: center; text-wrap: balance;
+  transition: background var(--fast) var(--ease), color var(--fast) var(--ease), border-color var(--fast) var(--ease);
+}
+.sc-bot:hover .sc-pill, .sc-bot:focus-visible .sc-pill { border-color: var(--line-hover); color: var(--text-1); }
+.sc-bot[data-active] .sc-pill { background: var(--text-1); border-color: var(--text-1); color: var(--sc-ground); }
+.sc-dot { flex: none; width: 7px; height: 7px; border-radius: 50%; background: currentColor; animation: sc-pulse 1.4s ease-in-out infinite; }
+@keyframes sc-pulse { 50% { opacity: 0.25; } }
+
+/* the sprite itself: two stacked frames; the second (head sunk one pixel) shows for half of each breath */
+.sprite { position: relative; display: block; }
+.sprite canvas, .sprite img { position: absolute; left: 0; top: 0; display: block; image-rendering: pixelated; }
+.sprite-b { opacity: 0; animation: sc-breathe 2.6s steps(1, end) infinite; animation-delay: var(--phase, 0s); }
+@keyframes sc-breathe { 0% { opacity: 0; } 50% { opacity: 1; } }
+
+/* loading / error / empty, on the stage */
+.sc-notice { position: absolute; z-index: 5; left: 50%; top: 66%; transform: translate(-50%, -50%); width: min(420px, 90%); background: var(--raised); border: 1px solid var(--line-strong); border-radius: var(--radius-panel); }
+.sc-skel { display: grid; gap: var(--s2); padding: var(--s4); }
+
+/* a narrow stage (side panel open on a small window): tighter pills so names wrap to two lines, not three */
+@container (max-width: 760px) {
+  .sc-pill { font-size: 9.5px; letter-spacing: 0.04em; padding: 3px 9px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sprite-b { animation: none; opacity: 0; }
+  .sc-dot { animation: none; }
+  .sc-fig { transition: none; }
+}

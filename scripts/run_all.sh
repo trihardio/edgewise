@@ -11,30 +11,31 @@ warn() { printf "  \033[33m!\033[0m %s\n" "$1"; NEEDS_YOU+=("$1"); }
 step() { printf "\n\033[1m%s\033[0m\n" "$1"; }
 NEEDS_YOU=()
 
-step "1/9 Python"
-if python3 -c 'import sys; sys.exit(0 if sys.version_info >= (3, 11) else 1)' 2>/dev/null; then
-  ok "$(python3 --version)"
+step "1/11 Python"
+BASEPY=$(make -s basepy)  # the Makefile owns the lookup, so `make setup` by hand agrees
+if "$BASEPY" -c 'import sys; sys.exit(0 if sys.version_info >= (3, 11) else 1)' 2>/dev/null; then
+  ok "$("$BASEPY" --version) ($BASEPY)"
 else
-  warn "Python 3.11+ needed → brew install python@3.12  (then re-run)"; exit 1
+  warn "Python 3.11+ needed → brew install python@3.12  or  uv python install 3.12  (then re-run)"; exit 1
 fi
 
-step "2/9 Virtualenv + dependencies"
+step "2/11 Virtualenv + dependencies"
 if [ ! -x .venv/bin/python ] || ! .venv/bin/python -c 'import pandas, yaml, backtesting, yfinance, ccxt' 2>/dev/null; then
   make setup >/tmp/edgewise-setup.log 2>&1 && ok "installed (log: /tmp/edgewise-setup.log)" || warn "make setup failed, see /tmp/edgewise-setup.log"
 else
   ok ".venv ready"
 fi
 
-step "3/9 Tests"
+step "3/11 Tests"
 make test >/tmp/edgewise-test.log 2>&1 && ok "$(tail -1 /tmp/edgewise-test.log)" || warn "tests failed, see /tmp/edgewise-test.log"
 
-step "4/9 Agent Map + Agent Canvas (with your local paths for 'Edit in VS Code')"
+step "4/11 Agent Map + Agent Canvas (with your local paths for 'Edit in VS Code')"
 make map >/dev/null 2>&1 && ok "vault/00-System/Agent Map.md + docs/agent-canvas.html" || warn "make map failed"
 
-step "5/9 Claude Code subagents"
+step "5/11 Claude Code subagents"
 make sync-claude >/dev/null 2>&1 && ok ".claude/agents/edgewise/ refreshed" || warn "make sync-claude failed"
 
-step "6/9 Claude Code CLI on your subscription"
+step "6/11 Claude Code CLI on your subscription"
 if command -v claude >/dev/null 2>&1; then
   ok "claude found: $(command -v claude)"
   if [ -n "${ANTHROPIC_API_KEY:-}" ]; then
@@ -46,17 +47,17 @@ else
   warn "Install Claude Code (https://code.claude.com/docs/en/setup), run 'claude' once and /login with your Claude account"
 fi
 
-step "7/9 Offline demo backtest"
+step "7/11 Offline demo backtest"
 make demo >/tmp/edgewise-demo.log 2>&1 && ok "$(grep -m1 'verdict' /tmp/edgewise-demo.log)" || warn "demo failed, see /tmp/edgewise-demo.log"
 
-step "8/9 Real-data smoke test (BTC 4h from Binance via ccxt)"
+step "8/11 Real-data smoke test (BTC 4h from Binance via ccxt)"
 if make backtest s=strategies/examples/ema-pullback.yaml symbol=BINANCE:BTCUSDT start=2023-01-01 >/tmp/edgewise-bt.log 2>&1; then
   ok "$(grep -m1 'verdict' /tmp/edgewise-bt.log) → report in vault/40-Backtests/"
 else
   warn "real-data backtest failed (network or exchange region block?), see /tmp/edgewise-bt.log. Try symbol=NASDAQ:SPY tf=1d"
 fi
 
-step "9/9 Git + private GitHub repo"
+step "9/11 Git + private GitHub repo"
 if [ ! -d .git ]; then git init -q -b main && git add -A && git commit -qm "Edgewise scaffold" && ok "git initialised"; fi
 if git remote get-url origin >/dev/null 2>&1; then
   ok "remote: $(git remote get-url origin)"
@@ -67,6 +68,20 @@ else
   else
     warn "Install GitHub CLI (brew install gh), run gh auth login, then: gh repo create edgewise --private --source=. --push"
   fi
+fi
+
+step "10/11 Terminal UI (web build that the API and the Mac app serve)"
+if command -v npm >/dev/null 2>&1; then
+  { make ui-setup && make ui-build; } >/tmp/edgewise-ui.log 2>&1 && ok "ui/dist built" || warn "UI build failed, see /tmp/edgewise-ui.log"
+else
+  warn "Node.js is needed for the UI and the Mac app → install it from https://nodejs.org (then re-run)"
+fi
+
+step "11/11 Mac desktop app"
+if command -v npm >/dev/null 2>&1; then
+  { make desktop-setup && make desktop-app; } >/tmp/edgewise-desktop.log 2>&1 \
+    && ok "$(ls -d desktop/out/*/*.app 2>/dev/null | head -1) (drag it to /Applications)" \
+    || warn "Mac app build failed, see /tmp/edgewise-desktop.log"
 fi
 
 printf "\n\033[1mDone.\033[0m\n"

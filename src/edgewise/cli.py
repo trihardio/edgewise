@@ -3,8 +3,13 @@
   new-strategy "Name"            create strategies/<slug>.yaml + vault spec note
   validate  <yaml> [--symbol]    check every rule/indicator against real (or demo) data
   backtest  <yaml> [--symbol] [--tf] [--start] [--end] [--oos 0.3] [--engine native|backtestingpy]
+  improve   <yaml> [--symbol] [--tf] [--oos 0.3] [--folds 4] [--max-combos 48]   tune params: on in-sample, then
+                                 out-of-sample, walk-forward and Monte Carlo; writes a vault report (no AI)
   demo                           run the example strategy on synthetic data (works offline)
   agent <bot> "task" [--dry-run] run a bot through Claude Code on your Claude subscription
+  news us|idx|crypto [--limit]   latest free headlines for a market (config/news.yaml), JSON (no AI)
+  news <SYMBOL> [--hours 72]     headlines about one ticker or coin (Google News + the feeds), JSON (no AI)
+  fundamentals <SYMBOL>          statements, ratios, valuation, next earnings for an IDX or US stock, JSON (no AI)
   sync-claude                    export agents/ as Claude Code subagents (.claude/agents/edgewise)
   doctor                         check your setup (python deps, claude CLI, auth mode)
 """
@@ -62,15 +67,11 @@ def cmd_new_strategy(a: argparse.Namespace) -> int:
 
 
 def _load(a: argparse.Namespace):
-    from edgewise.data.market import load_ohlcv
+    from edgewise.backtest.service import load_data
     from edgewise.strategies.spec import load_spec
 
     spec = load_spec(a.spec)
-    symbol = a.symbol or spec.symbols[0]
-    tf = a.tf or spec.timeframe
-    spec.timeframe = tf
-    start, end = a.start or spec.start, a.end or spec.end
-    df = load_ohlcv(symbol, tf, start, end)
+    symbol, df = load_data(spec, a.symbol, a.tf, a.start, a.end)
     return spec, symbol, df
 
 
@@ -87,7 +88,7 @@ def cmd_validate(a: argparse.Namespace) -> int:
 
 
 def cmd_backtest(a: argparse.Namespace) -> int:
-    from edgewise.backtest import engine, metrics, report
+    from edgewise.backtest import engine, service
 
     spec, symbol, df = _load(a)
     if a.engine == "backtestingpy":
@@ -98,27 +99,34 @@ def cmd_backtest(a: argparse.Namespace) -> int:
         print(f"chart: {out['html']}")
         return 0
 
-    res = engine.run(spec, df, symbol)
-    eq0 = float(spec.risk.get("initial_equity", 10_000))
-    (t_is, e_is), (t_oos, e_oos), cut = metrics.split_is_oos(res.trades, res.equity, a.oos)
-    stress = engine.run(spec, df, symbol, costs=res.costs.scaled(2.0))
-    s = {"all": metrics.stats(res.trades, res.equity, spec.timeframe, eq0),
-         "is": metrics.stats(t_is, e_is, spec.timeframe, eq0),
-         "oos": metrics.stats(t_oos, e_oos, spec.timeframe, float(e_oos.iloc[0]) if len(e_oos) else eq0),
-         "x2": metrics.stats(stress.trades, stress.equity, spec.timeframe, eq0)}
-    g = metrics.gates(s["oos"], s["is"], s["x2"])
-    v = metrics.verdict(g)
-    print(f"\n{spec.name} · {symbol} · {spec.timeframe} · {df.index[0]:%Y-%m-%d} → {df.index[-1]:%Y-%m-%d}")
+    run = service.run_backtest(spec, symbol, df, a.oos, write_report=not a.no_report)
+    s, g, v = run["stats"], run["gates"], run["verdict"]
+    print(f"\n{spec.name} · {symbol} · {spec.timeframe} · {run['period']}")
     _print_table({"all": s["all"], "in-sample": s["is"], "out-of-sample": s["oos"], "2x costs": s["x2"]})
     print("\ngates: " + "  ".join(f"{k}={'✓' if x['pass'] else '✗'}" for k, x in g.items()))
     print(f"verdict: {v.upper()}")
-    if not a.no_report:
-        paths = report.write({"spec": spec, "symbol": symbol, "result": res, "stats": s, "gates": g,
-                              "verdict": v, "cut": cut, "oos_frac": a.oos, "engine": "native",
-                              "period": f"{df.index[0]:%Y-%m-%d} → {df.index[-1]:%Y-%m-%d}"})
-        print(f"report: {paths['note']}\ntrades: {paths['trades_csv']}")
+    if run["paths"]:
+        print(f"report: {run['paths']['note']}\ntrades: {run['paths']['trades_csv']}")
     if a.json:
         print(json.dumps({"verdict": v, "stats": s, "gates": g}, default=str))
+    return 0
+
+
+def cmd_improve(a: argparse.Namespace) -> int:
+    from edgewise.backtest.improve import improve
+
+    out = improve(a.spec, a.symbol, a.tf, a.start, a.end, a.oos, a.folds, a.max_combos, a.min_trades)
+    best = out.get("best")
+    print(f"best in-sample settings: {best['combo'] if best else 'none (too few trades)'}")
+    if best:
+        r, mc = out["run"], out["monte_carlo"]
+        o = r["stats"]["oos"]
+        print(f"out-of-sample: {o.get('trades', 0)} trades, expectancy {o.get('expectancy_r', 0):.2f}R, "
+              f"PF {o.get('profit_factor', 0):.2f}, verdict {r['verdict'].upper()}")
+        print("walk-forward: " + ", ".join(f"fold {w['fold']}: {w['expectancy_r'] if w['expectancy_r'] is None else round(w['expectancy_r'], 2)}R "
+                                            f"({w['trades']} trades)" for w in out["walk_forward"]))
+        print(f"monte carlo: 95th-pct max drawdown {mc['dd95_pct']:.1f}% (limit {mc['dd95_max_pct']:.0f}%)")
+    print(f"report: {out['report']}")
     return 0
 
 
@@ -133,7 +141,7 @@ def cmd_demo(a: argparse.Namespace) -> int:
 def cmd_agent(a: argparse.Namespace) -> int:
     from edgewise.core.claude_cli import run_bot
 
-    out = run_bot(a.bot, a.task, dry_run=a.dry_run)
+    out = run_bot(a.bot, a.task, dry_run=a.dry_run, model=a.model)
     print(json.dumps(out, indent=2, default=str) if a.dry_run else out.get("result", out))
     return 0 if out.get("ok", True) else 1
 
@@ -169,6 +177,20 @@ def cmd_doctor(a: argparse.Namespace) -> int:
     return 0 if ok else 1
 
 
+def cmd_news(a: argparse.Namespace) -> int:
+    from edgewise.data import news
+    out = (news.feed(a.target, a.limit)["items"] if a.target in news.GROUPS
+           else news.search(a.target, a.hours, a.limit))
+    print(json.dumps(out, indent=1, ensure_ascii=False))
+    return 0
+
+
+def cmd_fundamentals(a: argparse.Namespace) -> int:
+    from edgewise.data import fundamentals
+    print(json.dumps(fundamentals.get(a.symbol), indent=1, ensure_ascii=False, default=str))
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(prog="edgewise", description=__doc__,
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -192,6 +214,18 @@ def main(argv: list[str] | None = None) -> int:
             s.add_argument("--json", action="store_true")
         s.set_defaults(fn=fn)
 
+    s = sub.add_parser("improve")
+    s.add_argument("spec")
+    s.add_argument("--symbol")
+    s.add_argument("--tf")
+    s.add_argument("--start")
+    s.add_argument("--end")
+    s.add_argument("--oos", type=float, default=0.3)
+    s.add_argument("--folds", type=int, default=4)
+    s.add_argument("--max-combos", type=int, default=48)
+    s.add_argument("--min-trades", type=int, default=30)
+    s.set_defaults(fn=cmd_improve)
+
     s = sub.add_parser("demo")
     s.add_argument("--no-report", action="store_true")
     s.set_defaults(fn=cmd_demo)
@@ -200,7 +234,18 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("bot")
     s.add_argument("task")
     s.add_argument("--dry-run", action="store_true")
+    s.add_argument("--model", choices=["sonnet", "opus", "haiku"], help="override the bot's and subagents' model for this run")
     s.set_defaults(fn=cmd_agent)
+
+    s = sub.add_parser("news")
+    s.add_argument("target", help="us | idx | crypto, or a symbol such as IDX:BBRI, NASDAQ:NVDA, BINANCE:BTCUSDT")
+    s.add_argument("--hours", type=int, default=72)
+    s.add_argument("--limit", type=int, default=30)
+    s.set_defaults(fn=cmd_news)
+
+    s = sub.add_parser("fundamentals")
+    s.add_argument("symbol")
+    s.set_defaults(fn=cmd_fundamentals)
 
     sub.add_parser("sync-claude").set_defaults(fn=cmd_sync_claude)
     sub.add_parser("doctor").set_defaults(fn=cmd_doctor)

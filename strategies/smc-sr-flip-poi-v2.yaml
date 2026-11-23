@@ -1,0 +1,51 @@
+# v2 of [[SMC SR Flip POI]]: Strategy Lab proposals 2026-11-23 (trend + ADX as hard rules, wider stop/target grids,
+# CISD on the retest). Tested by `make improve`.
+name: SMC SR Flip POI v2
+spec_note: "[[SMC SR Flip POI]]"
+status: backtesting
+market: crypto
+symbols: [BINANCE:BTCUSDT]
+timeframe: 1h
+start: 2022-01-01
+end: null
+
+params:
+  touches: {default: 2, grid: [2, 3]}
+  adx_min: {default: 20, grid: [15, 20, 25]}
+  stop_atr: {default: 3.0, grid: [2.0, 3.0, 4.0]}
+  rr: {default: 3, grid: [2, 3, 4]}
+
+indicators:
+  ema200: ema(close, 200)
+
+long:
+  rules:
+    - sr_flip_bull(10, 0.15, {touches}, 30)
+    - close > ema200
+    - adx(14) > {adx_min}
+    - highest(cisd_bull(2), 3) > 0
+  confluences:
+    min_score: 1
+    items:
+      - {name: Inside a POI, when: "poi_bull(3)", weight: 1}
+      - {name: RSI above 50, when: "rsi(close, 14) > 50", weight: 1}
+
+short:
+  rules:
+    - sr_flip_bear(10, 0.15, {touches}, 30)
+    - close < ema200
+    - adx(14) > {adx_min}
+    - highest(cisd_bear(2), 3) > 0
+  confluences:
+    min_score: 1
+    items:
+      - {name: Inside a POI, when: "poi_bear(3)", weight: 1}
+      - {name: RSI below 50, when: "rsi(close, 14) < 50", weight: 1}
+
+exit:
+  stop: {type: atr, length: 14, mult: "{stop_atr}"}
+  target: {type: rr, value: "{rr}"}
+  time_stop_bars: 120
+
+risk: {initial_equity: 10000, risk_per_trade_pct: 0.5, max_position_pct: 100}
+costs: market

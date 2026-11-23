@@ -1,0 +1,38 @@
+# Free news for the News screen and the bots' news.feed / news.search tools (src/edgewise/data/news.py).
+# Headlines are fetched and parsed in Python. No model reads or summarises them, so they cost no Claude tokens.
+# Checked 2026-11-24: every feed below answered and had items from the last few hours.
+# Not usable from a script: Yahoo Finance RSS (429 rate limit), Bisnis.com and idx.co.id (403), Investor.id (404).
+refresh_seconds: 60   # each group is fetched at most once a minute, however many screens ask
+
+groups:
+  us:
+    name: US stocks
+    feeds:
+      - {name: CNBC, url: "https://www.cnbc.com/id/100003114/device/rss/rss.html"}
+      - {name: MarketWatch, url: "https://feeds.content.dowjones.io/public/rss/mw_topstories"}
+      - {name: Nasdaq, url: "https://www.nasdaq.com/feed/rssoutbound?category=Stocks"}
+      - {name: Seeking Alpha, url: "https://seekingalpha.com/market_currents.xml"}
+  idx:
+    name: IDX stocks
+    feeds:
+      - {name: IDX Channel, url: "https://www.idxchannel.com/rss"}
+      - {name: Antara, url: "https://www.antaranews.com/rss/ekonomi-bursa.xml"}
+      - {name: Kontan, url: "https://investasi.kontan.co.id/rss"}
+      - {name: CNBC Indonesia, url: "https://www.cnbcindonesia.com/market/rss"}
+  crypto:
+    name: Crypto
+    feeds:
+      - {name: CoinDesk, url: "https://www.coindesk.com/arc/outboundfeeds/rss/"}
+      - {name: Cointelegraph, url: "https://cointelegraph.com/rss"}
+      - {name: Decrypt, url: "https://decrypt.co/feed"}
+      - {name: The Block, url: "https://www.theblock.co/rss.xml"}
+      - {name: CryptoSlate, url: "https://cryptoslate.com/feed/"}
+      - {name: Bitcoin Magazine, url: "https://bitcoinmagazine.com/.rss/full/"}
+      - {name: Binance listings, kind: binance,
+         url: "https://www.binance.com/bapi/composite/v1/public/cms/article/list/query?type=1&catalogId=48&pageNo=1&pageSize=20"}
+
+# news.search (one symbol): Google News RSS for the ticker or coin, plus matches from the group feeds above.
+search:
+  us: {hl: en-US, gl: US, ceid: "US:en", words: stock}
+  idx: {hl: id, gl: ID, ceid: "ID:id", words: saham}
+  crypto: {hl: en-US, gl: US, ceid: "US:en", words: crypto}

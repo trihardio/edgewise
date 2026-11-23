@@ -19,10 +19,10 @@ data.quote:
   markets: [idx, us, crypto]
   status: planned
 data.fundamentals:
-  desc: Financial statements, ratios, valuation multiples, shareholders
+  desc: Financial statements (LK), ratios, valuation, next earnings; `python -m edgewise fundamentals SYMBOL` (Yahoo via yfinance, no shareholders yet)
   impl: edgewise.data.fundamentals:get
   markets: [idx, us]
-  status: planned
+  status: ready
 data.orderbook:
   desc: L2 order book snapshot
   impl: edgewise.data.market:orderbook
@@ -78,15 +78,15 @@ ta.sessions:
 
 # ── News ─────────────────────────────────────────────────────
 news.feed:
-  desc: Latest headlines from configured feeds
+  desc: Latest free headlines per market from config/news.yaml; `python -m edgewise news us|idx|crypto`
   impl: edgewise.data.news:feed
   markets: [idx, us, crypto]
-  status: planned
+  status: ready
 news.search:
-  desc: Search news by symbol, company, coin or topic over a lookback window
+  desc: Headlines about one symbol over a lookback; `python -m edgewise news SYMBOL --hours 72` (Google News + feeds)
   impl: edgewise.data.news:search
   markets: [idx, us, crypto]
-  status: planned
+  status: ready
 news.social:
   desc: Social sentiment and mention volume (X, Reddit, Stocktwits, Telegram where available)
   impl: edgewise.data.social:sentiment

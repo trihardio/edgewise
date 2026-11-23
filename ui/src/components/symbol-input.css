@@ -1,0 +1,19 @@
+/* SymbolInput: a field plus a list that drops under it. Tokens only. */
+.si { position: relative; display: flex; gap: var(--s1); align-items: stretch; }
+.si-input { flex: 1; min-width: 0; }
+.si-list {
+  position: absolute; z-index: 20; top: calc(100% + 4px); left: 0; right: 0;
+  max-height: 320px; overflow-y: auto; list-style: none; padding: 4px 0;
+  background: var(--raised); border: 1px solid var(--line-strong); border-radius: var(--radius); box-shadow: var(--shadow-pop);
+}
+.si-opt {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: baseline; gap: var(--s2);
+  padding: 6px var(--s3); cursor: pointer; font-size: var(--text-sm);
+}
+.si-opt[aria-selected='true'] { background: var(--hover); }
+.si-opt b { font-weight: 600; }
+.si-note { color: var(--mute); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.si-venue { font-size: var(--text-xs); color: var(--faint); }
+.si-msg { padding: 6px var(--s3); font-size: var(--text-sm); color: var(--mute); line-height: 1.45; }
+.si-input { font-size: var(--text-sm); }
+.si > .btn { width: 34px; padding: 0; flex: none; justify-content: center; }

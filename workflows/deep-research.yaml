@@ -15,7 +15,5 @@ steps:
   - id: levels
     run: trade-planner.level-mapper
     note: Levels to watch even when there is no trade yet
-  - id: record
-    run: orchestrator.memory-keeper
 
-output: vault/30-Research/{symbol}.md
+output: chat   # was also saved to vault/30-Research/{symbol}.md by the removed memory-keeper (D-024)

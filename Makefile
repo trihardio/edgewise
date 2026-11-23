@@ -1,7 +1,10 @@
+# Python that builds .venv: system python3 if >=3.11, else a uv-managed one.
+# shortcut: <3.14 cap is untested above 3.13 (wheel availability), lift after one install on 3.14.
+BASEPY ?= $(shell python3 -c 'import sys; sys.exit(sys.version_info < (3, 11))' 2>/dev/null && echo python3 || uv python find --system '>=3.11,<3.14' 2>/dev/null || echo python3)
 PY := $(shell [ -x .venv/bin/python ] && echo .venv/bin/python || echo python3)
 EW := PYTHONPATH=src $(PY) -m edgewise
 
-.PHONY: help setup run-all doctor dev map canvas check test lint sync-claude \
+.PHONY: help improve basepy setup api ui-setup ui ui-build desktop-setup desktop desktop-app run-all doctor dev map canvas check test lint sync-claude \
         strategy validate backtest backtest-plot demo agent
 
 help:            ## list commands
@@ -9,9 +12,34 @@ help:            ## list commands
 
 # ── setup ─────────────────────────────────────────────────────────────────────
 setup:           ## create .venv and install everything
-	python3 -m venv .venv
+	$(BASEPY) -m venv .venv
 	.venv/bin/pip install -U pip
 	.venv/bin/pip install -e ".[all,dev]"
+
+basepy:
+	@echo $(BASEPY)
+
+api:             ## start the API at http://127.0.0.1:8000 (docs at /docs), reloads on edit
+	PYTHONPATH=src $(PY) -m uvicorn edgewise.api.app:app --host 127.0.0.1 --port 8000 --reload --reload-dir src
+
+ui-setup:        ## install the web UI's packages (once): npm install in ui/
+	npm --prefix ui install
+
+ui:              ## run the web UI with live reload at http://127.0.0.1:5173 (needs `make api` running)
+	npm --prefix ui run dev
+
+ui-build:        ## build the web UI into ui/dist (the API and the Mac app serve it)
+	npm --prefix ui run build
+
+desktop-setup:   ## install the Mac app's tooling (once): npm install in desktop/
+	npm --prefix desktop install
+
+desktop:         ## run the Mac app unpackaged (own window, starts the backend itself)
+	npm --prefix desktop start
+
+desktop-app:     ## build the .app into desktop/out/ (drag it to /Applications)
+	npm --prefix desktop run package
+	@echo "Drag the .app above to /Applications to keep it in the Dock."
 
 run-all:         ## run every pending setup step in RUN_ALL.md (idempotent)
 	bash scripts/run_all.sh
@@ -53,6 +81,9 @@ validate:        ## check a strategy:  make validate s=strategies/x.yaml [symbol
 backtest:        ## backtest:  make backtest s=strategies/x.yaml [symbol=IDX:BBRI] [tf=1d] [start=…] [end=…]
 	$(EW) backtest $(s) $(if $(symbol),--symbol $(symbol)) $(if $(tf),--tf $(tf)) $(if $(start),--start $(start)) $(if $(end),--end $(end))
 
+improve:         ## tune a strategy's params: (in-sample) + out-of-sample, walk-forward, Monte Carlo:  make improve s=strategies/x.yaml [symbol=…] [tf=…]
+	$(EW) improve $(s) $(if $(symbol),--symbol $(symbol)) $(if $(tf),--tf $(tf)) $(if $(start),--start $(start)) $(if $(end),--end $(end))
+
 backtest-plot:   ## same strategy through backtesting.py → interactive HTML chart in data/results/
 	$(EW) backtest $(s) --engine backtestingpy $(if $(symbol),--symbol $(symbol)) $(if $(tf),--tf $(tf))
 
@@ -60,5 +91,5 @@ demo:            ## offline demo on synthetic data
 	$(EW) demo
 
 # ── agents (Claude subscription) ──────────────────────────────────────────────
-agent:           ## run a bot:  make agent bot=strategy-lab task="…"  [dry=1]
-	$(EW) agent $(bot) "$(task)" $(if $(dry),--dry-run)
+agent:           ## run a bot:  make agent bot=strategy-lab task="…"  [dry=1] [model=sonnet|haiku|opus]
+	$(EW) agent $(bot) "$(task)" $(if $(dry),--dry-run) $(if $(model),--model $(model))

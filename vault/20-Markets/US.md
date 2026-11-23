@@ -17,6 +17,8 @@ Config: `config/markets.yaml → us`.
 ## Data
 - yfinance (unofficial) to start; Polygon / Finnhub / FMP as upgrades
 - SEC EDGAR: Form 4 (insider trades, filed within 2 business days), 13F (quarterly, ~45-day lag), 8-K/10-Q/10-K. Requires a descriptive User-Agent (`SEC_USER_AGENT` in `.env`).
+- yfinance quirks seen 2026-11-23: share classes are spelled with a dash (`BRK-B`, `BF-B`); `load_ohlcv` converts `NYSE:BRK.B`. Intraday history is capped (~59 days of 15m, ~729 days of 1h/4h), so a stock chart can return fewer bars than asked.
+- The heatmap's S&P 500 list (`config/universe/sp500.csv`) comes from github.com/datasets/s-and-p-500-companies (scraped from Wikipedia) and carries its fetch date; refresh it with `python scripts/update_universe.py` after a rebalance. A first build of the US map takes ~84 s (503 market-cap lookups), later ones ~34 s.
 
 ## What moves US stocks
 FOMC and rates · CPI/PCE/NFP · earnings and guidance · options expiration · index rebalances · sector rotation.

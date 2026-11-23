@@ -1,0 +1,48 @@
+/* Movers ticker tape. Colours come from tokens.css only: --chrome, --up/--down (via .up/.dn), --text-1, --mute, --line. */
+.tape {
+  height: 30px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  white-space: nowrap;
+  background: var(--chrome);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  font-size: var(--text-sm);
+}
+.tape-track {
+  display: flex;
+  width: max-content;
+  animation: tape-scroll linear infinite;
+  animation-duration: var(--tape-dur, 60s);
+}
+.tape:hover .tape-track { animation-play-state: paused; }
+.tape-half { display: flex; flex: none; }
+.tape-item {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--s2);
+  padding: 0 var(--s4);
+  background: none;
+  border: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.tape-item:hover .tape-sym { text-decoration: underline; }
+.tape-item:focus-visible { outline: 1px solid var(--text-1); outline-offset: -1px; }
+.tape-sym { color: var(--text-1); font-weight: 600; }
+.tape-px { color: var(--mute); }
+.tape-msg { padding: 0 var(--s4); color: var(--mute); }
+
+@keyframes tape-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tape { overflow-x: auto; }
+  .tape-track { animation: none; }
+  .tape-dup { display: none; }
+}

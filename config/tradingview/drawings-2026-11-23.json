@@ -1,0 +1,70 @@
+{
+  "success": true,
+  "count": 16,
+  "shapes": [
+    {
+      "id": "Y5BdB9",
+      "name": "trend_line"
+    },
+    {
+      "id": "xixyyo",
+      "name": "trend_line"
+    },
+    {
+      "id": "tLWFCV",
+      "name": "trend_line"
+    },
+    {
+      "id": "GLE5o7",
+      "name": "trend_line"
+    },
+    {
+      "id": "qN1irQ",
+      "name": "trend_line"
+    },
+    {
+      "id": "aVgoxj",
+      "name": "brush"
+    },
+    {
+      "id": "3LBwhO",
+      "name": "trend_line"
+    },
+    {
+      "id": "9zqycI",
+      "name": "horizontal_line"
+    },
+    {
+      "id": "sf63eE",
+      "name": "horizontal_line"
+    },
+    {
+      "id": "jgfKHa",
+      "name": "rectangle"
+    },
+    {
+      "id": "i90z2P",
+      "name": "rectangle"
+    },
+    {
+      "id": "7JJ3Sc",
+      "name": "rectangle"
+    },
+    {
+      "id": "sCrFzU",
+      "name": "rectangle"
+    },
+    {
+      "id": "Vy1j3y",
+      "name": "trend_line"
+    },
+    {
+      "id": "6rMSzo",
+      "name": "trend_line"
+    },
+    {
+      "id": "rX9vVK",
+      "name": "rectangle"
+    }
+  ]
+}

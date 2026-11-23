@@ -38,8 +38,8 @@ Run `make map` after every change. It validates references and regenerates:
 - **Agent Map** (`vault/00-System/Agent Map.md`): Mermaid version that renders inside Obsidian.
 
 ## Bots
-`orchestrator` (routes requests) → `research` · `news` · `insider` · `screener` · `backtest` ·
-`trade-planner` · `portfolio` · `strategy-lab`. Each bot runs its own subagents. The full map is in the vault.
+`research` · `news` · `insider` · `screener` · `backtest` · `trade-planner` · `portfolio` · `strategy-lab`.
+Each bot runs its own subagents; workflows chain them. The full map is in the vault.
 
 ## Agents on your Claude subscription
 Bots run through Claude Code (`claude -p`) on your Pro/Max login, with no API key (D-008, personal use only):

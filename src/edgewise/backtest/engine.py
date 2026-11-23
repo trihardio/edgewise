@@ -67,7 +67,19 @@ class Result:
     params: dict[str, Any] = field(default_factory=dict)
 
 
+def perp_problem(symbol: str) -> str | None:
+    """Why a perpetual can't be backtested yet, or None. Perps pay or earn funding every 8 hours and the engine does
+    not model it, so a result would leave out a real cost (CLAUDE.md: realistic costs)."""
+    if symbol.upper().endswith(".P"):
+        return (f"{symbol} is a perpetual contract. Its backtest needs funding payments, which the engine does not "
+                "model yet, so the result would leave out a real cost. Test the spot pair instead "
+                f"({symbol[:-2]}).")
+    return None
+
+
 def run(spec: StrategySpec, df: pd.DataFrame, symbol: str, costs: Costs | None = None) -> Result:
+    if why := perp_problem(symbol):
+        raise ValueError(why)
     costs = costs or Costs.from_spec(spec)
     sig = build_signals(spec, df)
     risk = spec.risk
@@ -82,6 +94,7 @@ def run(spec: StrategySpec, df: pd.DataFrame, symbol: str, costs: Costs | None =
     le, se = sig["long_entry"].to_numpy(bool), sig["short_entry"].to_numpy(bool)
     xl, xs = np.asarray(sig["exit_long"], bool), np.asarray(sig["exit_short"], bool)
     sd = sig["stop_dist"].to_numpy(float)
+    sd_short = sig["stop_dist_short"].to_numpy(float) if "stop_dist_short" in sig else sd
     lscore, sscore = sig["long_score"].to_numpy(float), sig["short_score"].to_numpy(float)
     slip = costs.slippage_bps / 10_000
     idx = df.index
@@ -107,7 +120,7 @@ def run(spec: StrategySpec, df: pd.DataFrame, symbol: str, costs: Costs | None =
         # 1) entries from the previous bar's signal, at this bar's open
         if pos is None and i > 0:
             d = 1 if le[i - 1] else (-1 if se[i - 1] else 0)
-            dist = sd[i - 1]
+            dist = sd[i - 1] if d == 1 else sd_short[i - 1]
             if d and np.isfinite(dist) and dist > 0:
                 entry = o[i] * (1 + slip) if d == 1 else o[i] * (1 - slip)
                 stop = entry - d * dist

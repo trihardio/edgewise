@@ -1,0 +1,347 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-23T14:01:34Z",
+  "title": "Design System: Edgewise",
+  "extensions": {
+    "colorMeta": {
+      "accent": {
+        "role": "primary",
+        "displayName": "Pastel Red",
+        "canonical": "#ff5c6c",
+        "tonalRamp": [
+          "#2c1211",
+          "#62120e",
+          "#981c15",
+          "#ce261d",
+          "#e44b43",
+          "#ec7f79",
+          "#f4b2af",
+          "#f4e2e1"
+        ]
+      },
+      "up": {
+        "role": "secondary",
+        "displayName": "Celadon",
+        "canonical": "#7cc9a8",
+        "tonalRamp": [
+          "#172620",
+          "#214f3b",
+          "#337b5c",
+          "#44a67c",
+          "#67c09a",
+          "#93d2b7",
+          "#bee4d4",
+          "#e6f0eb"
+        ]
+      },
+      "down": {
+        "role": "tertiary",
+        "displayName": "Market Red",
+        "canonical": "#f23645",
+        "tonalRamp": [
+          "#2f0e11",
+          "#69070f",
+          "#a30b17",
+          "#dc0e1f",
+          "#f23645",
+          "#f66f7a",
+          "#f9a9af",
+          "#f5e0e2"
+        ]
+      },
+      "chrome": {
+        "role": "neutral",
+        "displayName": "Chrome",
+        "canonical": "#04070e",
+        "tonalRamp": [
+          "#231a1e",
+          "#472935",
+          "#6e4052",
+          "#94566f",
+          "#b0788e",
+          "#c79eae",
+          "#ddc5cf",
+          "#eee7ea"
+        ]
+      },
+      "bg": {
+        "role": "neutral",
+        "displayName": "Panel",
+        "canonical": "#070b15",
+        "tonalRamp": [
+          "#221b1d",
+          "#432e35",
+          "#674651",
+          "#8b5f6e",
+          "#a8808d",
+          "#c1a4ae",
+          "#dac8ce",
+          "#ede8ea"
+        ]
+      },
+      "panel-2": {
+        "role": "neutral",
+        "displayName": "Side Block",
+        "canonical": "#0a1020",
+        "tonalRamp": [
+          "#221b1d",
+          "#422e33",
+          "#66474f",
+          "#8b606b",
+          "#a7808a",
+          "#c0a5ac",
+          "#d9c9cd",
+          "#ede8e9"
+        ]
+      },
+      "raised": {
+        "role": "neutral",
+        "displayName": "Raised",
+        "canonical": "#0d1426",
+        "tonalRamp": [
+          "#221b1d",
+          "#432d34",
+          "#674650",
+          "#8c5f6c",
+          "#a87f8c",
+          "#c1a4ad",
+          "#dac8ce",
+          "#ede8ea"
+        ]
+      },
+      "ground": {
+        "role": "neutral",
+        "displayName": "Seam",
+        "canonical": "#16213a",
+        "tonalRamp": [
+          "#231a1d",
+          "#462a33",
+          "#6c424e",
+          "#92596a",
+          "#ae7a89",
+          "#c5a0ab",
+          "#dcc6cd",
+          "#eee8e9"
+        ]
+      },
+      "text-1": {
+        "role": "neutral",
+        "displayName": "Bone",
+        "canonical": "#e6eaf3",
+        "tonalRamp": [
+          "#221d1b",
+          "#43322d",
+          "#674d46",
+          "#8c695f",
+          "#a8897f",
+          "#c1aaa4",
+          "#daccc8",
+          "#ede9e8"
+        ]
+      },
+      "mute": {
+        "role": "neutral",
+        "displayName": "Mute Bone",
+        "canonical": "#8e99b1",
+        "tonalRamp": [
+          "#201d1d",
+          "#3d3334",
+          "#5f4f50",
+          "#806a6d",
+          "#9e8a8c",
+          "#baabad",
+          "#d5cdce",
+          "#ece9ea"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "figure-lead": {
+        "displayName": "Figure Lead",
+        "purpose": "The last price only."
+      },
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "The one large number in a panel."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Notice headings."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Default text, buttons, table cells."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Table headers, small buttons, secondary lines."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Uppercase panel headings."
+      },
+      "mono": {
+        "displayName": "Mono",
+        "purpose": "Prompt excerpts, conditions, file paths."
+      }
+    },
+    "shadows": [
+      {
+        "name": "shadow-pop",
+        "value": "0 10px 28px rgb(0 0 0 / 0.55), 0 1px 0 rgb(242 167 163 / 0.04) inset",
+        "purpose": "Menus, popovers, the usage card. Panels never take a shadow."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(0.23, 1, 0.32, 1)",
+        "purpose": "Strong ease-out for every state change."
+      },
+      {
+        "name": "fast",
+        "value": "140ms",
+        "purpose": "State-change duration."
+      },
+      {
+        "name": "press",
+        "value": "scale(0.97)",
+        "purpose": "Pressable controls give under the finger (120ms)."
+      },
+      {
+        "name": "seal-stamp-stagger",
+        "value": "90ms",
+        "purpose": "Gate seals stamp in sequence when a backtest result lands."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "window-min",
+        "value": "1100x700"
+      },
+      {
+        "name": "review-desktop",
+        "value": "1440x900"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Brand and action ink; the only filled button.",
+      "html": "<button class=\"ds-btn-primary\">Run backtest</button>",
+      "css": ".ds-btn-primary{height:34px;padding:0 16px;border:0;border-radius:4px;background:#ff5c6c;color:#19050a;font:600 14px -apple-system,BlinkMacSystemFont,sans-serif;transition:background 140ms cubic-bezier(.23,1,.32,1),transform 120ms cubic-bezier(.23,1,.32,1)}.ds-btn-primary:hover{background:#ff7d89}.ds-btn-primary:active{background:#e8404f;transform:scale(.97)}.ds-btn-primary:focus-visible{outline:2px solid #ff5c6c;outline-offset:2px}"
+    },
+    {
+      "name": "Quiet Button",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "Secondary action with a hairline border.",
+      "html": "<button class=\"ds-btn-quiet\">Reset</button>",
+      "css": ".ds-btn-quiet{height:34px;padding:0 16px;border:1px solid #1f2b46;border-radius:4px;background:none;color:#e6eaf3;font:500 14px -apple-system,BlinkMacSystemFont,sans-serif;transition:background 140ms cubic-bezier(.23,1,.32,1),transform 120ms cubic-bezier(.23,1,.32,1)}.ds-btn-quiet:hover{background:#121b31}.ds-btn-quiet:active{background:#1a2540;transform:scale(.97)}.ds-btn-quiet:focus-visible{outline:2px solid #ff5c6c;outline-offset:2px}"
+    },
+    {
+      "name": "Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Raised field; the border turns pastel red on focus.",
+      "html": "<label class=\"ds-field\"><span>Symbol</span><input class=\"ds-input\" value=\"BINANCE:BTCUSDT\"></label>",
+      "css": ".ds-field{display:grid;gap:4px;font:400 11px -apple-system,sans-serif;color:#8e99b1}.ds-input{height:34px;width:240px;padding:0 10px;background:#0d1426;border:1px solid #1f2b46;border-radius:4px;color:#e6eaf3;font:400 14px -apple-system,sans-serif;caret-color:#ff5c6c;transition:border-color 140ms cubic-bezier(.23,1,.32,1)}.ds-input:hover{border-color:#2f4066}.ds-input:focus-visible{outline:none;border-color:#ff5c6c}"
+    },
+    {
+      "name": "Sidebar Item",
+      "kind": "nav",
+      "refersTo": "sidebar-item-current",
+      "description": "The current section is a solid pastel-red block.",
+      "html": "<nav class=\"ds-side\"><button aria-current=\"page\">Home</button><button>Chart</button></nav>",
+      "css": ".ds-side{display:flex;flex-direction:column;gap:2px;width:52px;padding:6px 0;align-items:center;background:#04070e}.ds-side button{width:44px;height:46px;border:0;border-radius:4px;background:none;color:#b9c1d3;font:400 9.5px -apple-system,sans-serif;transition:background 140ms cubic-bezier(.23,1,.32,1),transform 120ms cubic-bezier(.23,1,.32,1)}.ds-side button:hover{background:#121b31;color:#e6eaf3}.ds-side button:active{transform:scale(.97)}.ds-side button[aria-current=page]{background:#ff5c6c;color:#19050a;font-weight:600}"
+    },
+    {
+      "name": "Gate Seal",
+      "kind": "custom",
+      "refersTo": "seal",
+      "description": "A ring until the test passes, a celadon disc with a tick once it does. Always paired with words.",
+      "html": "<div class=\"ds-gate\"><span class=\"ds-seal\"></span><span>Out-of-sample</span><b>Not passed</b></div><div class=\"ds-gate\"><span class=\"ds-seal ds-on\"></span><span>Walk-forward</span><b>Passed</b></div>",
+      "css": ".ds-gate{display:grid;grid-template-columns:26px 1fr auto;align-items:center;padding:4px 16px;font:400 14px -apple-system,sans-serif;color:#8e99b1}.ds-gate b{color:#e6eaf3;font-weight:500}.ds-seal{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;border:1.5px solid #ff5c6c}.ds-on{background:#7cc9a8;border-color:#7cc9a8}.ds-on::after{content:'';width:4px;height:8px;margin-top:-2px;border:solid #0d1a14;border-width:0 1.75px 1.75px 0;rotate:45deg}"
+    },
+    {
+      "name": "Table",
+      "kind": "custom",
+      "refersTo": "table-row-selected",
+      "description": "Sticky faint headers, hairline rows, selected row in accent wash.",
+      "html": "<table class=\"ds-table\"><thead><tr><th>Symbol</th><th class=\"r\">Last</th><th class=\"r\">Change</th></tr></thead><tbody><tr><td>BTCUSDT</td><td class=\"r\">67,420.10</td><td class=\"r up\">+1.8%</td></tr><tr aria-selected=\"true\"><td>ETHUSDT</td><td class=\"r\">3,512.40</td><td class=\"r dn\">-0.9%</td></tr></tbody></table>",
+      "css": ".ds-table{width:420px;border-collapse:collapse;background:#070b15;color:#e6eaf3;font:400 14px -apple-system,sans-serif;font-variant-numeric:tabular-nums}.ds-table th{padding:8px 12px;text-align:left;font-size:12px;font-weight:400;color:#77829b;border-bottom:1px solid #121a2e}.ds-table td{padding:7px 12px;border-bottom:1px solid #121a2e}.ds-table .r{text-align:right}.ds-table .up{color:#7cc9a8}.ds-table .dn{color:#f23645}.ds-table tbody tr:hover{background:#121b31}.ds-table tr[aria-selected=true]{background:#1f1020}"
+    },
+    {
+      "name": "Open Pill",
+      "kind": "chip",
+      "refersTo": "pill-open",
+      "description": "Market status; words always present.",
+      "html": "<span class=\"ds-pill ds-open\">Open</span> <span class=\"ds-pill ds-closed\">Closed</span>",
+      "css": ".ds-pill{display:inline-block;height:18px;line-height:18px;padding:0 6px;border-radius:4px;font:400 11px -apple-system,sans-serif}.ds-open{background:#0c1f22;color:#9ad6bc}.ds-closed{background:#240d15;color:#f23645}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Two-Block Print",
+    "overview": "Edgewise is a personal trading terminal that looks like a two-colour print on warm dark stock. The ground is a near-black that carries a trace of pastel red. Pastel red is the first ink and the only brand and action colour. Celadon green is the second ink and appears only where a number is rising or a test has passed.\n\nPanels are flat, square and meet at a 1px seam. Depth comes from four tonal steps, not shadows. One large figure per panel sits against 11 to 14px labels. Seals carry evidence, always with words. The chart pane takes Rassam's own TradingView colours.",
+    "keyCharacteristics": [
+      "Four ground depths, flat, split by 1px seams; no radius on panels.",
+      "One brand and action ink (pastel red); up and down are separate, market-only colours.",
+      "The Mac system face for everything, tabular digits on every number.",
+      "One large figure per panel.",
+      "Round seals for evidence, always with words.",
+      "Fixed Mac window: 38px top bar, 52px sidebar, 30px movers ticker on every screen, minimum 1100 by 700.",
+      "No control places, sends or submits an order."
+    ],
+    "rules": [
+      {
+        "name": "The One Ink Rule",
+        "body": "Pastel red is the only brand and action colour. Up and down are market data, never action.",
+        "section": "colors"
+      },
+      {
+        "name": "The Bone Verdict Rule",
+        "body": "Verdict words (REJECT, ITERATE) are bone text, never down. Red is for market numbers only.",
+        "section": "colors"
+      },
+      {
+        "name": "The Words Beside Colour Rule",
+        "body": "A seal, a pill or a colour change always comes with a word or a sign.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Rule",
+        "body": "Every number uses tabular digits so columns line up.",
+        "section": "typography"
+      },
+      {
+        "name": "The One Figure Rule",
+        "body": "One large figure per panel.",
+        "section": "typography"
+      },
+      {
+        "name": "The Seam Rule",
+        "body": "Panels are separated by a 1px ground seam and a change of tone, never by a shadow or a card radius.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do take every colour, size and space from ui/src/styles/tokens.css; nothing is hard-coded in a view.",
+      "Do use accent for brand and action only: current section, primary button, focus, selection, selected row.",
+      "Do set up numbers as tabular digits and give each panel one large figure.",
+      "Do pair every seal, pill and colour change with a word.",
+      "Do keep panels flat and square, split by the 1px ground seam.",
+      "Do use 140ms on --ease for state changes and scale pressables to 0.97 on press. Nothing animates on entry. Reduced motion collapses all of it."
+    ],
+    "donts": [
+      "Don't add any control that places, sends or submits an order. Live execution is off.",
+      "Don't use down for verdict words, or accent for market direction.",
+      "Don't add shadows or rounded cards to panels. Shadow is for floating menus only.",
+      "Don't use pure white or pure black text or grounds; the ramp is warm bone on warm near-black.",
+      "Don't apply the chart palette, the Desk scene palette or the heatmap ramp to ordinary app surfaces.",
+      "Don't introduce a second display face. The system face stays."
+    ]
+  }
+}

@@ -1,0 +1,37 @@
+---
+type: concept
+status: draft
+family: ICT
+aliases: ['OB']
+detector: edgewise.ta.zones:in_ob_bull / in_ob_bear
+tags: [concept, ict]
+source: claude
+updated: 2026-11-23
+---
+# Order Block
+
+## Definition
+The last opposite-close candle before a displacement that breaks structure; price often returns to it before continuing.
+
+## Objective detection rule
+At a bullish break of structure (`bos_up(n)`: close crosses above the last confirmed swing high), look back up to `lookback` bars for the last down-close candle (close < open). Zone = that candle's high..low, known at the break bar. `in_ob_bull` is true on later bars whose low ≤ zone high and close ≥ zone low, until a close below the zone low invalidates it or `max_age` bars pass. Bearish mirrors it.
+
+## Parameters
+| Name | Default | Notes |
+|---|---|---|
+| n | 3 | swing confirmation bars for the BOS |
+| lookback | 10 | bars searched before the break |
+| max_age | 50 | bars the zone stays valid |
+
+## Variants and where schools disagree
+Zone = full candle range (Edgewise) vs body only (open..low) vs the 50% 'mean threshold'. Some require the OB to have swept liquidity, or to leave an FVG.
+
+## Pitfalls
+Swing confirmation lag: the BOS is only known n bars after the swing; the zone is usable from the bar after the break. Multiple OBs per leg: Edgewise keeps the most recent only. No lookahead: covered by `tests/test_strategy_engine.py::test_every_function_is_causal`.
+
+## Data required
+OHLC bars (any timeframe). Measured frequency: 12.9% of bars (bull) on BTC 1h 2025.
+
+
+## Used by
+- Not used by a strategy yet.

@@ -1,0 +1,14 @@
+{
+  "success": true,
+  "layout_count": 1,
+  "source": "internal_api",
+  "layouts": [
+    {
+      "id": 81188334,
+      "name": "Unnamed",
+      "symbol": "BINANCE:RENDERUSDT.P",
+      "resolution": "1D",
+      "modified": "2026-11-23"
+    }
+  ]
+}

@@ -64,9 +64,50 @@ def _side(d: dict | None) -> Side | None:
                 min_score=min_score)
 
 
-def load_spec(path: str | Path) -> StrategySpec:
+def spec_params(d: dict[str, Any]) -> dict[str, dict[str, Any]]:
+    """`params:` block → {name: {"default": v, "grid": [...]}}. A bare value means default only, no grid."""
+    out = {}
+    for name, v in (d.get("params") or {}).items():
+        if isinstance(v, dict):
+            out[str(name)] = {"default": v.get("default"), "grid": list(v.get("grid") or [v.get("default")])}
+        else:
+            out[str(name)] = {"default": v, "grid": [v]}
+    return out
+
+
+def _fill(node: Any, values: dict[str, Any]) -> Any:
+    """Replace {name} placeholders in every string of the spec with parameter values (recursive)."""
+    if isinstance(node, str):
+        return re.sub(r"\{(\w+)\}", lambda m: str(values[m.group(1)]) if m.group(1) in values else m.group(0), node)
+    if isinstance(node, list):
+        return [_fill(x, values) for x in node]
+    if isinstance(node, dict):
+        return {k: (v if k == "params" else _fill(v, values)) for k, v in node.items()}
+    return node
+
+
+def _number(v: Any) -> Any:
+    """'2.5' → 2.5 after templating, so numeric fields (target value, risk %) stay numbers."""
+    if isinstance(v, str):
+        try:
+            return int(v) if re.fullmatch(r"-?\d+", v) else float(v) if re.fullmatch(r"-?\d*\.\d+", v) else v
+        except ValueError:
+            return v
+    if isinstance(v, dict):
+        return {k: _number(x) for k, x in v.items()}
+    return v
+
+
+def load_spec(path: str | Path, overrides: dict[str, Any] | None = None) -> StrategySpec:
+    """Load a strategy YAML. `params:` defaults (or `overrides`, used by the improver) fill {name} placeholders."""
     path = Path(path).resolve()
     d = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    params = spec_params(d)
+    if params:
+        values = {k: v["default"] for k, v in params.items()} | (overrides or {})
+        d = _fill(d, values)
+        d["exit"] = _number(d.get("exit"))
+        d["params_used"] = values
     for key in ("name", "market", "symbols", "timeframe"):
         if key not in d:
             raise ValueError(f"{path}: missing required field '{key}'")
@@ -123,6 +164,9 @@ def build_signals(spec: StrategySpec, df: pd.DataFrame) -> pd.DataFrame:
     out["exit_short"] = ev.eval_bool(exit_short) if exit_short and spec.short else False
 
     out["stop_dist"] = _stop_distance(spec.exit.get("stop", {}), out, ev)
+    # optional exit.stop_short: a separate stop distance for shorts (e.g. "swing_high(3) - close"); default = stop
+    stop_short = spec.exit.get("stop_short")
+    out["stop_dist_short"] = _stop_distance(stop_short, out, ev) if stop_short else out["stop_dist"]
     return out
 
 

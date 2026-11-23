@@ -12,7 +12,8 @@ from __future__ import annotations
 
 import ast
 import operator
-from typing import Any, Callable
+from collections.abc import Callable
+from typing import Any
 
 import numpy as np
 import pandas as pd
@@ -21,6 +22,7 @@ from edgewise.ta import indicators as ind
 from edgewise.ta import library as lib
 from edgewise.ta import sessions as ses
 from edgewise.ta import structure as st
+from edgewise.ta import zones as zn
 
 
 class ExprError(ValueError):
@@ -29,7 +31,7 @@ class ExprError(ValueError):
 
 def build_functions(df: pd.DataFrame) -> dict[str, Callable[..., Any]]:
     """Function whitelist. Structure/session helpers close over the OHLCV frame."""
-    s = lambda v: v if isinstance(v, pd.Series) else pd.Series(v, index=df.index)  # noqa: E731
+    s = lambda v: v if isinstance(v, pd.Series) else pd.Series(v, index=df.index)
     return {
         # indicators
         "sma": lambda x, n: ind.sma(s(x), n),
@@ -63,6 +65,29 @@ def build_functions(df: pd.DataFrame) -> dict[str, Callable[..., Any]]:
         "discount": lambda n=50: st.discount(df, n),
         "premium": lambda n=50: st.premium(df, n),
         "range_pos": lambda n=50: st.range_position(df, n),
+        # zones and levels (ta/zones.py; vault/10-Strategies/Concepts/)
+        "in_ob_bull": lambda n=3, lookback=10, max_age=50: zn.in_ob_bull(df, int(n), int(lookback), int(max_age)),
+        "in_ob_bear": lambda n=3, lookback=10, max_age=50: zn.in_ob_bear(df, int(n), int(lookback), int(max_age)),
+        "in_demand": lambda k=1.5, base=3, max_age=100, fresh=1: zn.in_demand(df, k, base, max_age, fresh),
+        "in_supply": lambda k=1.5, base=3, max_age=100, fresh=1: zn.in_supply(df, k, base, max_age, fresh),
+        "support": lambda n=10, tol=0.15, touches=3: zn.support(df, int(n), tol, int(touches)),
+        "resistance": lambda n=10, tol=0.15, touches=3: zn.resistance(df, int(n), tol, int(touches)),
+        "near_support": lambda n=10, tol=0.15, touches=3: zn.near_support(df, int(n), tol, int(touches)),
+        "near_resistance": lambda n=10, tol=0.15, touches=3: zn.near_resistance(df, int(n), tol, int(touches)),
+        "sr_flip_bull": lambda n=10, tol=0.15, touches=3, within=30: zn.sr_flip_bull(df, int(n), tol, int(touches), int(within)),
+        "sr_flip_bear": lambda n=10, tol=0.15, touches=3, within=30: zn.sr_flip_bear(df, int(n), tol, int(touches), int(within)),
+        "breakout_retest_bull": lambda n=3, tol=0.25, within=50: zn.breakout_retest_bull(df, int(n), tol, int(within)),
+        "breakout_retest_bear": lambda n=3, tol=0.25, within=50: zn.breakout_retest_bear(df, int(n), tol, int(within)),
+        "cisd_bull": lambda min_run=1: zn.cisd_bull(df, int(min_run)),
+        "cisd_bear": lambda min_run=1: zn.cisd_bear(df, int(min_run)),
+        "fib_retrace": lambda n=5, direction="up": zn.fib_retrace(df, int(n), direction),
+        "in_fib_zone": lambda lo, hi, n=5, direction="up": zn.in_fib_zone(df, lo, hi, int(n), direction),
+        "golden_zone": lambda n=5, direction="up": zn.golden_zone(df, int(n), direction),
+        "fib75": lambda n=5, direction="up", width=0.025: zn.fib75(df, int(n), direction, width),
+        "poi_bull": lambda n=3, sweep=0: zn.poi_bull(df, int(n), int(sweep)),
+        "poi_bear": lambda n=3, sweep=0: zn.poi_bear(df, int(n), int(sweep)),
+        "aoi_bull": lambda n=20, tol=0.5, touches=4: zn.aoi_bull(df, int(n), tol, int(touches)),
+        "aoi_bear": lambda n=20, tol=0.5, touches=4: zn.aoi_bear(df, int(n), tol, int(touches)),
         # trend (library)
         "wma": lambda x, n: lib.wma(s(x), int(n)),
         "hma": lambda x, n: lib.hma(s(x), int(n)),

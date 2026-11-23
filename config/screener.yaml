@@ -1,0 +1,26 @@
+# ─────────────────────────────────────────────────────────────
+# Screener screen (left nav → Screener), the Orion-Terminal-style table. Free public data only:
+# crypto = every USDT perpetual on Binance USDT-M futures or Bybit linear (public REST),
+# IDX = LQ45 + your IDX watchlist, US = S&P 500 + your US watchlist (Yahoo Finance daily bars).
+# The screener bot's named presets live in config/screens.yaml; this file is only the screen.
+# Quick filters are the chips above the table. Chips combine (AND). `field` is a column key
+# (see docs/api.md → GET /api/screener); `abs: true` compares the size of the move either way.
+# Thresholds are Claude's starting points (2026-11-24), not Orion's: tune them to taste.
+# ─────────────────────────────────────────────────────────────
+refresh_s:
+  crypto: 60        # table rebuild while someone is looking; open interest history is 5-minute data, so every 300 s
+  stocks: 300       # Yahoo daily bars
+
+quick_filters:
+  crypto:
+    - {id: high-volume, label: High Volume, field: rvol_1h, op: ">=", value: 2, sort: vol_1h}
+    - {id: oi-spike, label: OI Spike, field: oi_chg_1h, op: ">=", value: 3, sort: oi_chg_1h}
+    - {id: big-movers, label: Big Movers, field: chg_1h, abs: true, op: ">=", value: 3, sort: chg_1h}
+    - {id: high-funding, label: High Funding, field: funding_h, abs: true, op: ">=", value: 0.005, sort: funding_h}
+    - {id: vlt, label: VLT, field: vlt_1h, op: ">=", value: 3, sort: vlt_1h}
+  stocks:
+    - {id: high-volume, label: High Volume, field: rvol, op: ">=", value: 2, sort: rvol}
+    - {id: big-movers, label: Big Movers, field: chg_1d, abs: true, op: ">=", value: 5, sort: chg_1d}
+    - {id: gappers, label: Gappers, field: gap, abs: true, op: ">=", value: 3, sort: gap}
+    - {id: vlt, label: VLT, field: vlt, op: ">=", value: 4, sort: vlt}
+    - {id: near-high, label: Near 52W High, field: from_high, op: ">=", value: -3, sort: from_high}

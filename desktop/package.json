@@ -1,0 +1,15 @@
+{
+  "name": "desktop-shell",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Mac window around the local backend and web UI",
+  "main": "main.js",
+  "scripts": {
+    "start": "env -u ELECTRON_RUN_AS_NODE electron .",
+    "package": "node package.js"
+  },
+  "devDependencies": {
+    "@electron/packager": "20.3.0",
+    "electron": "45.4.1"
+  }
+}

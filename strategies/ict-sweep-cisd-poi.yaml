@@ -1,0 +1,58 @@
+# ICT: liquidity sweep → CISD (delivery flips) → entry inside a POI (order block, FVG or fresh demand/supply).
+# Concepts: [[Liquidity Sweep]] · [[CISD]] · [[Point of Interest]] · [[Golden Zone (Fibonacci)]] · [[Kill Zones]]
+name: ICT Sweep CISD POI
+spec_note: "[[ICT Sweep CISD POI]]"
+status: backtesting
+market: crypto
+symbols: [BINANCE:BTCUSDT]
+timeframe: 1h
+start: 2022-01-01
+end: null
+
+params:                        # tuned by `make improve` on in-sample data only
+  sweep_lb: {default: 12, grid: [6, 12, 24]}    # bars the sweep may be ago
+  cisd_lb: {default: 6, grid: [3, 6, 12]}       # bars the CISD may be ago
+  min_score: {default: 1, grid: [0, 1, 2]}      # confluences needed
+  rr: {default: 2.5, grid: [1.5, 2.5, 3.5]}     # target in R
+
+indicators:
+  swept_l: highest(sweep_low(3), {sweep_lb})
+  swept_h: highest(sweep_high(3), {sweep_lb})
+  cisd_l: highest(cisd_bull(2), {cisd_lb})
+  cisd_h: highest(cisd_bear(2), {cisd_lb})
+  ema200: ema(close, 200)
+
+long:
+  rules:
+    - swept_l > 0              # sell-side liquidity taken
+    - cisd_l > 0               # then delivery flipped up (body close above the down-run's first open)
+    - poi_bull(3)              # price back in a bullish OB / FVG / fresh demand
+  confluences:
+    min_score: "{min_score}"
+    items:
+      - {name: In discount, when: "discount(50)", weight: 1}
+      - {name: Retraced 50%+ of the leg, when: "fib_retrace(5) >= 0.5", weight: 1}
+      - {name: London or NY AM kill zone, when: "session('london') or session('ny_am')", weight: 1}
+      - {name: HTF bias up, when: "close > ema200", weight: 1}
+
+short:
+  rules:
+    - swept_h > 0
+    - cisd_h > 0
+    - poi_bear(3)
+  confluences:
+    min_score: "{min_score}"
+    items:
+      - {name: In premium, when: "premium(50)", weight: 1}
+      - {name: Retraced 50%+ of the leg, when: "fib_retrace(5, 'down') >= 0.5", weight: 1}
+      - {name: London or NY AM kill zone, when: "session('london') or session('ny_am')", weight: 1}
+      - {name: HTF bias down, when: "close < ema200", weight: 1}
+
+exit:
+  stop: {type: expr, value: "close - lowest(low, {sweep_lb}) + 0.1 * atr(14)"}          # beyond the swept low
+  stop_short: {type: expr, value: "highest(high, {sweep_lb}) - close + 0.1 * atr(14)"}  # beyond the swept high
+  target: {type: rr, value: "{rr}"}
+  time_stop_bars: 48
+
+risk: {initial_equity: 10000, risk_per_trade_pct: 0.5, max_position_pct: 100}
+costs: market

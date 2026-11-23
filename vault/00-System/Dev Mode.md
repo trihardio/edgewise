@@ -23,6 +23,9 @@ Three places, one loop. Everything is files, so every step can pick up where the
 | `/new-strategy <rules in words>` | Turns your description into `strategies/<name>.yaml` + a vault spec, validates it |
 | `/backtest <file> [symbol] [tf]` | Runs it, explains the verdict, proposes the next iteration |
 | `/next` | Reads TODO, Dev Board and Roadmap and proposes the next build step; moves cards as work happens |
+| `obvault` | Updates the vault and shared memory, then relays `obvault` to the other Claude tabs ([[Trigger Words]]) |
+| `release` | Commits the whole tree and pushes `main` after `make check` and `make test` pass ([[Trigger Words]]) |
+| `im going to sleep` | Takes the recommended option at every question and logs it in the Decision Log ([[Trigger Words]]) |
 
 ## Commands in the terminal
 | Command | Use |
@@ -51,3 +54,8 @@ Three places, one loop. Everything is files, so every step can pick up where the
 2. A strategy is always **YAML + note**: rules in YAML, the *why* in the note.
 3. Every backtest leaves a report, especially the failures.
 4. When something can't run where Claude is, it goes into `RUN_ALL.md` and you say **run all**.
+
+## Quirks
+- macOS file names ignore case, so `report.ts` and `Report.tsx` in one folder resolve to the same module. Vite then
+  serves the wrong file and the app goes blank ("does not provide an export named …"). Give such files different
+  names (the Desk parser is `answer.ts` for this reason) and restart `make ui` if Vite keeps the stale path.

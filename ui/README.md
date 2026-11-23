@@ -1,3 +1,18 @@
+> **Status (2026-11-23):** built. Screens: Home, Chart, Heatmap, Strategy Tester, Trade Plan, Desk (bots as
+> pixel-art people plus a workflow map). The look follows Decision Log D-011, which replaced the first
+> "Two-Block Print" look at Rassam's request: TradingView's dark colour scheme, TradingView's font stack
+> (`--font`) and TradingView's chart layout, with one blue action colour. All tokens live in
+> `src/styles/tokens.css` (marked measured or derived); the design record is `DESIGN.md` at the repo root,
+> with `PRODUCT.md` and `docs/api.md`. Live execution stays off; the surface has no order form.
+>
+> Run it with `make api` + `make ui` (browser at http://127.0.0.1:5173, live reload), or `make ui-build`
+> then open the Mac app (`make desktop-app`, see `desktop/README.md`; `make desktop` runs it unpackaged).
+> First time: `make ui-setup`.
+
+---
+
+## Original brief (kept as written; the visual-direction notes were superseded by D-011)
+
 # UI (not built yet; visual design deliberately left open)
 
 Rassam will design the UI himself in VS Code with impeccable and other design skills.

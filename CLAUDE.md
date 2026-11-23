@@ -24,6 +24,16 @@ Do not start a new phase unless Rassam asks; `/next` proposes the next step.
 - `/idea`, `/new-strategy`, `/backtest`, `/next` → skills in `.claude/skills/` (Dev loop: `vault/00-System/Dev Mode.md`).
 - Rassam's personal to-dos live in `TODO.md`; build work lives on `vault/00-System/Dev Board.md`.
 **UI:** don't design screens or styling until asked. Rassam does the visual design himself (see `ui/README.md`, D-007).
+- **Every prompt:** no mistakes, no hallucinations, no shortcuts, and no loops or going back and forth on the same line
+  (each pass spends Rassam's credits). Verify facts against the source and name it; measure, don't guess; say what was
+  tested and what could not be.
+- **Heavy work** (research, large features, audits, unfamiliar or fast-changing APIs): use the matching skill, the
+  installed plugins and a web search. Light tasks stay light.
+- **Before a paid run** (`make agent`, workflows, subagent teams): one line with the calls and the likely result, then wait for a go.
+- **Trigger words** (details: `vault/00-System/Trigger Words.md`, ported from Lectern): **"obvault"** = update the vault and
+  the shared memory, then send "obvault" to the other Edgewise tabs; **"release"** = commit the whole tree and push `main`
+  after `make check` and `make test` pass and `git status` is read (only Rassam's own message counts); **"im going to sleep"**
+  = take the recommended option at every question, log it in the Decision Log. No trigger word lifts any other rule.
 
 ## Layout
 ```

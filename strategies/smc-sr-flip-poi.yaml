@@ -1,0 +1,49 @@
+# SMC / classical: a multi-touch level breaks and flips role; enter on the first retest, ideally inside a POI.
+# Concepts: [[SR Flip]] · [[Support and Resistance]] · [[Point of Interest]] · [[CISD]] · [[RSI]]
+name: SMC SR Flip POI
+spec_note: "[[SMC SR Flip POI]]"
+status: backtesting
+market: crypto
+symbols: [BINANCE:BTCUSDT]
+timeframe: 1h
+start: 2022-01-01
+end: null
+
+params:
+  touches: {default: 3, grid: [2, 3, 4]}
+  within: {default: 30, grid: [15, 30, 60]}
+  stop_atr: {default: 1.5, grid: [1.0, 1.5, 2.0]}
+  rr: {default: 2, grid: [1.5, 2, 3]}
+
+indicators:
+  ema200: ema(close, 200)
+
+long:
+  rules:
+    - sr_flip_bull(10, 0.15, {touches}, {within})
+  confluences:
+    min_score: 1
+    items:
+      - {name: Inside a POI, when: "poi_bull(3)", weight: 1}
+      - {name: CISD up in the last 3 bars, when: "highest(cisd_bull(1), 3) > 0", weight: 1}
+      - {name: HTF bias up, when: "close > ema200", weight: 1}
+      - {name: RSI above 50, when: "rsi(close, 14) > 50", weight: 1}
+
+short:
+  rules:
+    - sr_flip_bear(10, 0.15, {touches}, {within})
+  confluences:
+    min_score: 1
+    items:
+      - {name: Inside a POI, when: "poi_bear(3)", weight: 1}
+      - {name: CISD down in the last 3 bars, when: "highest(cisd_bear(1), 3) > 0", weight: 1}
+      - {name: HTF bias down, when: "close < ema200", weight: 1}
+      - {name: RSI below 50, when: "rsi(close, 14) < 50", weight: 1}
+
+exit:
+  stop: {type: atr, length: 14, mult: "{stop_atr}"}
+  target: {type: rr, value: "{rr}"}
+  time_stop_bars: 72
+
+risk: {initial_equity: 10000, risk_per_trade_pct: 0.5, max_position_pct: 100}
+costs: market

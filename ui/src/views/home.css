@@ -1,0 +1,175 @@
+/* Home: Stockbit's three columns (watchlist · chart with tabs · quote panel), in the Two-Block Print look.
+   Panels sit on --ground and meet at 1px seams; hairline lists, no cards. */
+.home {
+  height: 100%; min-height: 0;
+  display: grid; gap: var(--gap);
+  grid-template-columns: clamp(250px, 20vw, 300px) minmax(0, 1fr) clamp(300px, 23vw, 360px); /* the left column also holds each row's small chart */
+}
+.home-pane { background: var(--bg); border-radius: var(--radius-panel); min-height: 0; min-width: 0; overflow-y: auto; }
+
+/* panel title row: stays put while the list scrolls */
+.home-sticky { position: sticky; top: 0; z-index: 1; background: var(--bg); }
+.home-head { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); min-height: 40px; padding: 6px var(--s4) 4px; }
+.home-head h2 { font-size: var(--text-xs); }
+.home-note { font-size: var(--text-xs); color: var(--faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.home-list { list-style: none; padding: 0; }
+.home-list > li { border-bottom: 1px solid var(--line); }
+.home-list > li:last-child { border-bottom: 0; }
+.home-foot { padding: var(--s2) var(--s4) var(--s3); font-size: var(--text-sm); color: var(--mute); }
+.home-skel { display: grid; gap: var(--s2); padding: var(--s3) var(--s4) var(--s4); }
+.home-pane .notice { padding: var(--s3) var(--s4) var(--s4); }
+.home-pane .notice b { font-size: var(--text); }
+.home-pane .notice p { font-size: var(--text-sm); }
+.home-empty { padding: var(--s3) var(--s4) var(--s4); color: var(--mute); font-size: var(--text-sm); line-height: 1.5; }
+
+/* a row that opens something */
+.home-open { width: 100%; text-align: left; transition: background var(--fast) var(--ease); }
+.home-open:hover { background: var(--hover); }
+.home-open:active { background: var(--active); }
+.home-open:focus-visible { outline-offset: -2px; }
+
+/* ── Watchlist (left) ────────────────────────────────────── */
+.mk-group { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); height: 28px; padding: 0 var(--s4); background: var(--raised); border-bottom: 1px solid var(--line); }
+.mk-toggle { display: inline-flex; align-items: center; gap: 4px; padding: 4px 4px 4px 0; margin-left: -2px; font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; background: none; border: 0; cursor: pointer; transition: color var(--fast) var(--ease); }
+.mk-toggle:hover { color: var(--text-1); }
+.mk-toggle:focus-visible { outline-offset: 2px; }
+.mk-count { color: var(--faint); }
+.mk-sess { font-size: var(--text-xs); color: var(--mute); white-space: nowrap; }
+.mk-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; border: 1.5px solid var(--faint); margin-right: 6px; vertical-align: 1px; }
+.mk-dot[data-on='true'] { background: var(--up); border-color: var(--up); }
+.home-open.wl-row { /* Home's row only: the Chart view's watchlist li is also .wl-row */
+  display: grid; grid-template-columns: minmax(0, 1fr) 56px auto; align-items: baseline; gap: 1px var(--s2);
+  padding: 7px var(--s4) 7px calc(var(--s4) - 2px); border-left: 2px solid transparent;
+}
+.home-open.wl-row[aria-current='true'] { background: var(--accent-wash); border-left-color: var(--accent); }
+.wl-tk { grid-column: 1; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wl-last { grid-column: 3; text-align: right; font-weight: 500; }
+.wl-venue { grid-column: 1; font-size: var(--text-xs); color: var(--faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wl-chg { grid-column: 3; text-align: right; font-size: var(--text-xs); white-space: nowrap; }
+.home-open.wl-row .skeleton { margin-left: auto; }
+.wl-item { position: relative; }
+.wl-act { position: absolute; right: var(--s3); top: 50%; transform: translateY(-50%); display: none; gap: 2px; padding: 2px; background: var(--raised); border: 1px solid var(--line-strong); border-radius: var(--radius); box-shadow: var(--shadow-pop); } /* over the price, as in TradingView's list */
+.wl-item:hover .wl-act, .wl-item:focus-within .wl-act { display: inline-flex; }
+.wl-act-btn { width: 26px; height: 26px; display: grid; place-items: center; padding: 0; color: var(--mute); background: none; border: 0; border-radius: 3px; cursor: pointer; transition: color var(--fast) var(--ease), background var(--fast) var(--ease); }
+.wl-act-btn:hover { color: var(--accent); background: var(--hover); }
+.wl-act-btn:active { transform: var(--press); }
+.wl-spark { grid-column: 2; grid-row: 1 / span 2; align-self: center; width: 56px; height: 24px; }
+.wl-spark .sp-line { fill: none; stroke: var(--faint); stroke-width: 1.25; stroke-linejoin: round; stroke-linecap: round; }
+.wl-spark.up .sp-line { stroke: var(--up); }
+.wl-spark.dn .sp-line { stroke: var(--down); }
+.wl-spark .sp-base { stroke: var(--line-strong); stroke-width: 1; stroke-dasharray: 3 3; }
+
+/* ── Centre: header, chart, tabs ─────────────────────────── */
+.home-center { min-width: 0; min-height: 0; display: grid; gap: var(--gap); grid-template-rows: auto minmax(0, 1fr) clamp(170px, 30vh, 280px); }
+.hc-head { display: flex; align-items: center; gap: var(--s3); padding: 6px var(--s3) 6px var(--s4); overflow: hidden; }
+.hc-sym { display: flex; align-items: baseline; gap: var(--s2); min-width: 0; margin-right: auto; font-size: var(--text-lg); }
+.hc-sym b { font-weight: 600; }
+.hc-sym span { font-size: var(--text-xs); font-weight: 400; color: var(--faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hc-chart { display: grid; min-height: 0; min-width: 0; background: var(--chart-bg); }
+.hc-tabbar { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); padding: 0 var(--s3) 0 var(--s2); border-bottom: 1px solid var(--line); }
+.hc-tabbar [role='tablist'] { display: flex; }
+.hc-tabbar [role='tab'] {
+  height: 36px; padding: 0 var(--s3); font-size: var(--text-sm); color: var(--mute);
+  border-bottom: 2px solid transparent; transition: color var(--fast) var(--ease);
+}
+.hc-tabbar [role='tab']:hover { color: var(--text-1); }
+.hc-tabbar [role='tab'][aria-selected='true'] { color: var(--text-1); border-bottom-color: var(--accent); }
+
+/* trade plan drafts */
+.ct-draft { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s3); align-items: center; padding: var(--s2) var(--s4); }
+.ct-draft b { font-weight: 500; }
+.ct-side { font-size: var(--text-xs); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--mute); margin-left: var(--s2); }
+.ct-levels { display: block; font-size: var(--text-sm); color: var(--mute); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ct-rr { text-align: right; }
+.ct-rr b { display: block; font-weight: 600; }
+.ct-rr span { font-size: var(--text-xs); color: var(--faint); }
+
+/* strategy tests */
+.bt-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px var(--s3); align-items: baseline; padding: var(--s2) var(--s4); }
+.bt-name { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bt-verdict { font-size: var(--text-xs); font-weight: 700; letter-spacing: 0.04em; justify-self: end; }
+.bt-verdict[data-verdict='reject'] { color: var(--text-1); }
+.bt-verdict[data-verdict='forward-test'] { color: var(--up); }
+.bt-meta { display: flex; align-items: center; gap: var(--s2); min-width: 0; font-size: var(--text-sm); color: var(--mute); white-space: nowrap; }
+.bt-meta .num { overflow: hidden; text-overflow: ellipsis; }
+.bt-meta .home-tag { flex: none; }
+.bt-tail { display: inline-flex; align-items: center; gap: var(--s2); justify-self: end; font-size: var(--text-sm); }
+.bt-tail .seal { width: 30px; height: 30px; border-width: 1.5px; font: 600 10px / 1 var(--font-num); letter-spacing: -0.02em; }
+.bt-tail .seal::after { content: none; } /* the fraction is the mark */
+.bt-tail .seal[data-on='true'] { color: var(--on-up); }
+.home-tag { font-size: var(--text-xs); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; padding: 1px 5px; border: 1px solid var(--line-strong); border-radius: 3px; color: var(--text-2); }
+.home-tag[data-synthetic='true'] { background: var(--active); color: var(--text-1); }
+
+/* desk */
+.dk-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px var(--s3); align-items: baseline; padding: var(--s2) var(--s4); }
+.dk-row b { font-weight: 500; }
+.dk-count { font-size: var(--text-xs); color: var(--mute); white-space: nowrap; }
+.dk-role { grid-column: 1 / -1; font-size: var(--text-xs); line-height: 1.45; color: var(--mute); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* ── Quote panel (right) ─────────────────────────────────── */
+.qp { display: grid; grid-template-rows: minmax(0, 1fr) auto; overflow: hidden; background: var(--panel-2); }
+.qp-scroll { min-height: 0; overflow-y: auto; }
+.qp-top { display: grid; gap: 2px; padding: var(--s3) var(--s4) var(--s3); }
+.qp-top h2 { display: flex; align-items: baseline; gap: var(--s2); font-size: var(--text-lg); min-width: 0; }
+.qp-top h2 b { font-weight: 600; }
+.qp-top h2 span { font-size: var(--text-xs); font-weight: 400; color: var(--faint); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.qp-top .figure { margin-top: var(--s1); }
+.qp-chg { font-size: var(--text-sm); }
+.qp-asof { font-size: var(--text-xs); color: var(--faint); }
+
+/* stats: three columns of four, filled top to bottom like Stockbit's */
+.qp-stats {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(4, auto); grid-auto-flow: column;
+  column-gap: var(--s3); padding: var(--s2) var(--s4) var(--s3); border-top: 1px solid var(--line);
+}
+.qp-stat { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s1); min-width: 0; padding: 3px 0; font-size: var(--text-sm); cursor: default; }
+.qp-stat dt { color: var(--faint); white-space: nowrap; }
+.qp-stat dd { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.qp-block { border-top: 1px solid var(--line); padding-bottom: var(--s3); }
+.qp-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s3); padding: var(--s3) var(--s4) var(--s2); }
+.qp-head h3 { font-size: var(--text-xs); white-space: nowrap; }
+
+.qp-lim { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s4); padding: 0 var(--s4); font-size: var(--text-sm); color: var(--faint); }
+.qp-lim b { font-weight: 600; margin-left: 2px; }
+.qp-lim small { font-size: var(--text-xs); color: var(--faint); }
+.qp-warn { margin: var(--s2) var(--s4) 0; font-size: var(--text-xs); color: var(--accent); line-height: 1.45; }
+
+.qp-range { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--s2); padding: 0 var(--s4); font-size: var(--text-xs); color: var(--mute); }
+.qp-track { position: relative; height: 2px; background: var(--line-strong); }
+.qp-track i { position: absolute; top: 50%; width: 9px; height: 9px; border-radius: 50%; background: var(--text-1); transform: translate(-50%, -50%); }
+
+/* key levels: a price ladder where Stockbit has its order book */
+.qp-ladder { list-style: none; padding: 0; }
+.qp-lv { display: grid; grid-template-columns: 88px 64px minmax(0, 1fr); gap: var(--s2); align-items: baseline; padding: 4px var(--s4); font-size: var(--text-sm); }
+.qp-lv + .qp-lv { border-top: 1px solid var(--line); }
+.qp-lv-dist { color: var(--faint); text-align: right; }
+.qp-lv-label { color: var(--mute); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.qp-lv-last { background: var(--accent-wash); box-shadow: inset 2px 0 0 var(--accent); }
+.qp-lv-last b { font-weight: 600; color: var(--accent); }
+.qp-lv-last .qp-lv-dist { color: var(--accent); }
+
+/* recent sessions: where Stockbit has the running trade */
+.qp-hist { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
+.qp-hist th { font-size: var(--text-xs); font-weight: 500; color: var(--faint); text-align: right; padding: 0 var(--s2) 4px; }
+.qp-hist td { text-align: right; padding: 3px var(--s2); border-top: 1px solid var(--line); white-space: nowrap; }
+.qp-hist th:first-child, .qp-hist td:first-child { text-align: left; padding-left: var(--s4); }
+.qp-hist th:last-child, .qp-hist td:last-child { padding-right: var(--s4); }
+.qp-hist td:first-child { color: var(--mute); }
+
+.qp-foot { display: grid; gap: 6px; padding: var(--s3) var(--s4); border-top: 1px solid var(--line); background: var(--panel-2); }
+.qp-foot .btn { width: 100%; justify-content: center; }
+.qp-foot span { font-size: var(--text-xs); color: var(--faint); text-align: center; }
+
+/* Mac window minimum, 1100px */
+@media (max-width: 1240px) {
+  .home { grid-template-columns: 200px minmax(0, 1fr) 290px; }
+  .home-open.wl-row { grid-template-columns: minmax(0, 1fr) auto; } /* no room for the small chart in the narrow column */
+  .wl-spark { display: none; }
+  .wl-last, .wl-chg { grid-column: 2; }
+  .qp-lv { grid-template-columns: 76px 58px minmax(0, 1fr); }
+  .qp-stats { column-gap: var(--s2); grid-template-columns: repeat(3, auto); justify-content: space-between; } /* content-sized: BTC prices need 81px, the % column 73 */
+  .qp-stat { font-size: var(--text-xs); }
+  .qp-hist { font-size: var(--text-xs); }
+  .qp-hist th, .qp-hist td { padding-left: 4px; padding-right: 4px; } /* :first/:last-child keep the 16px edges */
+}

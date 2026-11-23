@@ -1,0 +1,30 @@
+# Crypto heatmap universe: the most traded Binance USDT spot pairs, read live through ccxt.
+# The pairs themselves are not listed here; this file holds only what to leave out.
+written: 2026-11-23
+source: >-
+  Binance's own asset tags (tags_source below) decide what is not a crypto coin. The two base lists
+  are hand-kept by Claude on 2026-11-23, not copied from a published list; they back the tags up.
+  Review them when a stock, gold or dollar token shows up as a tile.
+quote: USDT
+top_n: 100
+
+# Pegged coins, hand-kept (the stablecoin tag catches them too): a tile that never moves says nothing.
+# Anything else whose 24h high and low both sit within 1% of 1.00 USDT is dropped by rule as well,
+# so an unlisted dollar stablecoin is still caught.
+exclude_bases:
+  [USDC, FDUSD, TUSD, USDP, DAI, BUSD, USD1, USDE, PYUSD, RLUSD, BFUSD, XUSD, USDD, FRAX, GUSD, SUSD,
+   EUR, EURI, AEUR]
+
+# Binance's own asset tags, read from the product list behind binance.com's markets page (not part of
+# Binance's documented API; checked 2026-11-23: 113 bStocks, 11 tCommodities, 45 stablecoin). Any base
+# carrying one of these tags is left out: tokenised stocks, commodity-backed tokens such as gold, stablecoins.
+tags_source: https://www.binance.com/bapi/asset/v2/public/asset-service/product/get-products
+exclude_tags: [bStocks, tCommodities, stablecoin]
+
+# Not crypto coins: tokenised stocks and gold tokens that were in the top 100 on 2026-11-23. Always left
+# out; this list only matters when the tags above cannot be read.
+non_crypto_bases: [SOXLB, NVDAB, SNDKB, TQQQB, GOOGLB, SPCXB, INTCB, CRCLB, MSTRB, XAUT, PAXG]
+
+# Leveraged tokens are named <coin><suffix>, e.g. BTCUP. A base is dropped only when the part before
+# the suffix is itself a listed coin, so JUP or SUPER are kept.
+leveraged_suffixes: [UP, DOWN, BULL, BEAR]

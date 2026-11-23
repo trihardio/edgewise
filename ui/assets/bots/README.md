@@ -16,7 +16,6 @@ with a job, not a robot mascot.
 ## Character briefs (starting points, change freely)
 | File | Bot | Character idea | Prop / pose |
 |---|---|---|---|
-| `orchestrator.png` | Orchestrator | dispatcher / conductor | headset, routing board |
 | `research.png` | Research Analyst | archivist-detective | magnifier over a stack of filings |
 | `news.png` | News Desk | radio operator / town crier | antenna, ticker tape |
 | `insider.png` | Insider & On-chain Desk | on-chain sleuth | trench coat, whale silhouette on a scope |
@@ -25,3 +24,10 @@ with a job, not a robot mascot.
 | `trade-planner.png` | Trade Planner | navigator / architect | compass + blueprint with entry/stop/target lines |
 | `portfolio.png` | Portfolio Manager | vault keeper | ledger and shield |
 | `strategy-lab.png` | Strategy Lab | alchemist | mixing ICT/SMC/flow potions |
+
+## Code-drawn sprites (current, 2026-11-23)
+Until PNGs exist here, the Desk draws each bot from the 32×32 grids in `ui/src/desk/sprites.ts`.
+`gen_sprites.py` in this folder is the drawing kit that produced them:
+`python3 ui/assets/bots/gen_sprites.py ts ui/src/desk/sprites.ts` regenerates the file, and
+`python3 ui/assets/bots/gen_sprites.py preview out.png` renders a contact sheet.
+A PNG named `<bot-id>.png` here still wins over the code sprite (served via `/api/agent-map → avatars`).

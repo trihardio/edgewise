@@ -9,7 +9,7 @@ import pytest
 from edgewise.backtest import engine, metrics
 from edgewise.data.market import synthetic
 from edgewise.strategies.expr import Evaluator, ExprError, build_functions
-from edgewise.strategies.spec import StrategySpec, Side, build_signals, load_spec
+from edgewise.strategies.spec import Side, StrategySpec, build_signals, load_spec
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -27,6 +27,12 @@ CALLS = [
     "pdl()", "pwh()", "pivot('r1')", "fib(0.618, 100)", "fib_ext(1.618, 100)", "equal_highs()",
     "equal_lows()", "zscore(close,20)", "pct_rank(close,50)", "efficiency(close,10)", "ha_close()",
     "session('london')", "hour('Asia/Jakarta')",
+    # zones and levels (ta/zones.py)
+    "in_ob_bull(3)", "in_ob_bear(3)", "in_demand(1.2)", "in_supply(1.2)", "support(5)", "resistance(5)",
+    "near_support(5)", "near_resistance(5)", "sr_flip_bull(5)", "sr_flip_bear(5)", "breakout_retest_bull(3)",
+    "breakout_retest_bear(3)", "cisd_bull()", "cisd_bear(2)", "fib_retrace(5)", "fib_retrace(5, 'down')",
+    "in_fib_zone(0.5, 0.618, 5)", "golden_zone(5)", "fib75(5, 'down')", "poi_bull(3)", "poi_bear(3, 10)",
+    "aoi_bull()", "aoi_bear()",
 ]
 
 
@@ -127,3 +133,43 @@ def test_template_is_valid_yaml_and_loads(tmp_path):
     p.write_text((ROOT / "strategies" / "_template.yaml").read_text().replace("__NAME__", "X"))
     spec = load_spec(p)
     assert spec.name == "X" and spec.long is not None
+
+
+# ── zones: behaviour on hand-built bars ──────────────────────────────────────────────────────────────────────────
+def _bars(rows):
+    """rows of (open, high, low, close); 1h bars from 2024-01-01."""
+    idx = pd.date_range("2024-01-01", periods=len(rows), freq="1h", tz="UTC")
+    o, h, l, c = zip(*rows)
+    return pd.DataFrame({"open": o, "high": h, "low": l, "close": c, "volume": 1.0}, index=idx)
+
+
+def test_cisd_bull_fires_on_close_above_first_open_of_down_run():
+    from edgewise.ta.zones import cisd_bull
+    rows = [(10, 10.5, 9.5, 10)] * 3 + [(10, 10.1, 9.4, 9.5), (9.5, 9.6, 9.0, 9.1), (9.1, 9.2, 8.8, 8.9),  # down run
+            (8.9, 9.6, 8.9, 9.5),   # up candle, close 9.5 < run's first open 10 → no CISD yet
+            (9.5, 10.4, 9.4, 10.3)]  # closes above 10 → CISD
+    out = cisd_bull(_bars(rows)).tolist()
+    assert out[-1] is True and not any(out[:-1])
+
+
+def test_order_block_is_last_down_candle_before_break_and_needs_a_retest():
+    from edgewise.ta.zones import in_ob_bull
+    flat = [(10, 10.2, 9.8, 10)] * 3
+    swing = [(10, 11, 10, 10.8), (10.8, 10.9, 10.3, 10.4), (10.4, 10.5, 10.0, 10.1), (10.1, 10.2, 9.9, 10.0)]
+    down = [(10.0, 10.1, 9.6, 9.7)]                      # the order block candle (last down-close before the break)
+    brk = [(9.7, 11.6, 9.7, 11.5)]                        # closes above the swing high 11 → bos_up
+    away = [(11.5, 12, 11.4, 11.9)] * 2
+    back = [(11.9, 11.9, 9.9, 10.2)]                      # trades into 9.6–10.1 and closes inside
+    df = _bars(flat + swing + flat + down + brk + away + back)
+    out = in_ob_bull(df, n=3).tolist()
+    assert out[-1] is True and not any(out[:-1])
+
+
+def test_fib_retrace_up_leg_measures_from_the_swing_high():
+    from edgewise.ta.zones import fib_retrace
+    up = [(10 + i, 10.5 + i, 9.5 + i, 10 + i) for i in range(8)]          # rally to a high near 17.5
+    down = [(17 - i, 17.2 - i, 16.5 - i, 16.8 - i) for i in range(6)]     # pullback confirms the swing high
+    df = _bars([(10, 10.2, 9.0, 9.5)] * 6 + up + down)
+    r = fib_retrace(df, n=3).dropna()
+    assert not r.empty and (r >= 0).all()
+

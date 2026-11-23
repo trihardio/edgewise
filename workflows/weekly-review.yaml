@@ -12,7 +12,5 @@ inputs:
 steps:
   - id: review
     parallel: [portfolio, backtest.forward-tester]
-  - id: record
-    run: orchestrator.memory-keeper
 
-output: vault/60-Portfolio/Reviews/{date}.md
+output: chat   # was also saved to vault/60-Portfolio/Reviews/{date}.md by the removed memory-keeper (D-024)

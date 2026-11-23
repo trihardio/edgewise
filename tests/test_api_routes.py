@@ -1,0 +1,542 @@
+import json
+import subprocess
+
+import numpy as np
+import pandas as pd
+import pytest
+import yaml
+from fastapi import FastAPI
+from fastapi.testclient import TestClient
+
+import edgewise.api.app as api
+from edgewise.backtest import report, service
+from edgewise.core.jsonsafe import sanitize
+from edgewise.data.market import DataError
+
+SPEC = "strategies/examples/ema-pullback.yaml"
+BT_ID = "ema-pullback-example__SYNTH-demo__4h"
+
+
+@pytest.fixture
+def client():
+    api._cache.clear()
+    yield TestClient(api.app)
+    api._cache.clear()
+
+
+@pytest.fixture
+def sandbox(tmp_path, monkeypatch):
+    """Send vault report, trades CSV, chart and saved JSON to a temp dir, not the repo."""
+    monkeypatch.setattr(report, "VAULT_BT", tmp_path / "vault")
+    monkeypatch.setattr(report, "RESULTS", tmp_path / "results")
+    monkeypatch.setattr(service, "API_RESULTS", tmp_path / "api")
+    return tmp_path
+
+
+def strict(text: str):
+    """Parse JSON, failing on the NaN / Infinity literals that browsers cannot parse."""
+    def boom(token):
+        raise AssertionError(f"non-finite JSON literal {token}")
+    return json.loads(text, parse_constant=boom)
+
+
+def ohlcv(closes, start="2024-01-01"):
+    idx = pd.date_range(start, periods=len(closes), freq="1D", tz="UTC")
+    c = pd.Series(closes, index=idx, dtype=float)
+    return pd.DataFrame({"open": c, "high": c, "low": c, "close": c, "volume": 1.0})
+
+
+# ── helpers ──────────────────────────────────────────────────
+def test_sanitize_makes_strict_json():
+    out = sanitize({"nan": float("nan"), "inf": float("inf"), "n": np.float64("nan"), "i": np.int64(3),
+                    "b": np.bool_(True), "t": pd.Timestamp("2024-01-01", tz="UTC"), "nat": pd.NaT,
+                    "l": [(1, float("-inf"))], 5: "k"})
+    assert out == {"nan": None, "inf": None, "n": None, "i": 3, "b": True, "t": 1704067200,
+                   "nat": None, "l": [[1, None]], "5": "k"}
+    json.dumps(out, allow_nan=False)
+
+
+def test_ttl_cache_hits_then_expires():
+    api._cache.clear()
+    calls = []
+    for ttl in (60, 60, 0):
+        api._cached("k", ttl, lambda: calls.append(1) or len(calls))
+    assert len(calls) == 2  # second call hit the cache, the ttl=0 call refetched
+    api._cache.clear()
+
+
+# ── meta / health ────────────────────────────────────────────
+def test_meta_shape(client):
+    r = client.get("/api/meta")
+    assert r.status_code == 200
+    m = strict(r.text)
+    assert m["name"] == yaml.safe_load((api.ROOT / "config/settings.yaml").read_text())["app"]["name"]
+    assert m["execution"] == {"mode": "paper", "live_enabled": False}
+    assert m["timeframes"] == ["15m", "1h", "4h", "1d", "1w"]
+    assert set(m["markets"]) == {"idx", "us", "crypto"}
+    assert m["markets"]["idx"]["lot_size"] == 100 and m["markets"]["crypto"]["lot_size"] == 0
+    assert set(m["markets"]["crypto"]) == {"name", "tz", "currency", "lot_size"}
+    assert set(m["risk"]) == {"account", "position"} and "min_trades" in m["gates"]
+    markets = yaml.safe_load((api.ROOT / "config/markets.yaml").read_text())
+    assert m["watchlist"] == api._watchlist(markets) and m["watchlist"]  # whatever the owner's lists are
+    assert all(set(w) == {"symbol", "market", "ticker"} and w["symbol"].endswith(w["ticker"]) for w in m["watchlist"])
+
+
+# ── candles ──────────────────────────────────────────────────
+def test_candles_count_and_ascending_times(client):
+    r = client.get("/api/candles", params={"symbol": "SYNTH:demo", "tf": "4h", "bars": 120})
+    assert r.status_code == 200
+    body = strict(r.text)
+    assert (body["symbol"], body["tf"], body["source"]) == ("SYNTH:demo", "4h", "synthetic")
+    c = body["candles"]
+    assert len(c) == 120
+    assert all(set(x) == {"t", "o", "h", "l", "c", "v"} for x in c)
+    times = [x["t"] for x in c]
+    assert times == sorted(times) and len(set(times)) == 120
+    assert all(isinstance(t, int) for t in times)
+    assert all(x["l"] <= min(x["o"], x["c"]) and x["h"] >= max(x["o"], x["c"]) for x in c)
+
+
+@pytest.mark.parametrize("params", [
+    {"symbol": "SYNTH:demo", "bars": 10},
+    {"symbol": "SYNTH:demo", "bars": 5000},
+    {"symbol": "SYNTH:demo", "tf": "3m"},
+    {"symbol": "CSV:/etc/passwd"},
+    {"symbol": "BINANCE:BTCUSDT/../x y"},
+    {"symbol": "NOPE:AAPL"},
+    {"symbol": "AAPL"},
+])
+def test_candles_rejects_bad_input(client, params):
+    r = client.get("/api/candles", params=params)
+    assert r.status_code == 422
+    assert isinstance(r.json()["detail"], str)
+
+
+def test_candles_asks_provider_for_enough_history_and_caches(client, monkeypatch):
+    calls = []
+
+    def fake(symbol, tf, start=None, end=None):
+        calls.append((symbol, tf, start))
+        return ohlcv(range(1, 701))
+
+    monkeypatch.setattr(api, "load_ohlcv", fake)
+    for _ in range(2):
+        r = client.get("/api/candles", params={"symbol": "BINANCE:BTCUSDT", "tf": "4h", "bars": 500})
+        assert r.status_code == 200 and len(r.json()["candles"]) == 500
+        assert r.json()["source"] == "binance"
+    assert len(calls) == 1  # second request served from the 30 s cache
+    days = (pd.Timestamp.now(tz="UTC").normalize() - pd.Timestamp(calls[0][2], tz="UTC")).days
+    assert 83 < days < 120  # 500 bars of 4h is ~83 days, plus margin
+
+    api._cache.clear()
+    calls.clear()
+    client.get("/api/candles", params={"symbol": "IDX:BBRI", "tf": "4h", "bars": 2000})
+    days = (pd.Timestamp.now(tz="UTC").normalize() - pd.Timestamp(calls[0][2], tz="UTC")).days
+    assert 700 < days <= 730  # clamped to what yfinance serves for hourly data
+
+
+def test_candles_end_pages_back_without_gaps_or_overlap(client):
+    live = client.get("/api/candles", params={"symbol": "SYNTH:demo", "tf": "4h", "bars": 120}).json()["candles"]
+    end = live[0]["t"]
+    r = client.get("/api/candles", params={"symbol": "SYNTH:demo", "tf": "4h", "bars": 120, "end": end})
+    assert r.status_code == 200
+    older = strict(r.text)["candles"]
+    assert len(older) == 120 and all(x["t"] < end for x in older)
+    assert end - older[-1]["t"] == 4 * 3600  # the page ends on the bar right before the live window
+    r = client.get("/api/candles", params={"symbol": "SYNTH:demo", "tf": "4h", "end": 0})
+    assert r.status_code == 200 and r.json()["candles"] == []  # before the series starts
+
+
+def test_candles_end_is_empty_past_provider_history(client, monkeypatch):
+    calls = []
+
+    def fake(symbol, tf, start=None, end=None):
+        calls.append((start, end))
+        if symbol == "IDX:NEW":
+            raise DataError("no data from yfinance for NEW.JK 1d")
+        return ohlcv(range(1, 701), start="2023-01-01")
+
+    monkeypatch.setattr(api, "load_ohlcv", fake)
+    three_years_ago = int(pd.Timestamp.now(tz="UTC").timestamp()) - 3 * 365 * 86_400
+    r = client.get("/api/candles", params={"symbol": "IDX:BBRI", "tf": "1h", "end": three_years_ago})
+    assert r.status_code == 200 and r.json()["candles"] == [] and calls == []  # yfinance has no hourly bars then
+
+    r = client.get("/api/candles", params={"symbol": "IDX:NEW", "tf": "1d", "end": three_years_ago})
+    assert r.status_code == 200 and r.json()["candles"] == []  # before the listing: no bars, not a 502
+
+    cut = int(pd.Timestamp("2024-06-01", tz="UTC").timestamp())
+    r = client.get("/api/candles", params={"symbol": "BINANCE:BTCUSDT", "tf": "1d", "bars": 50, "end": cut})
+    c = r.json()["candles"]
+    assert len(c) == 50 and c[-1]["t"] < cut
+    assert calls[-1][1] == "2024-06-02"  # whole days to the loader, cut to `end` here
+
+
+def test_candles_provider_failure_is_502_sentence(client, monkeypatch):
+    def fail(*a, **k):
+        raise DataError("no data from binance for BTC/USDT 4h")
+
+    monkeypatch.setattr(api, "load_ohlcv", fail)
+    r = client.get("/api/candles", params={"symbol": "BINANCE:BTCUSDT"})
+    assert r.status_code == 502
+    assert "BINANCE:BTCUSDT" in r.json()["detail"] and "Traceback" not in r.text
+
+
+# ── quotes ───────────────────────────────────────────────────
+def test_quotes_per_symbol_errors_and_cache(client, monkeypatch):
+    calls = []
+
+    def fake(symbol, tf, start=None, end=None):
+        calls.append(symbol)
+        if symbol == "IDX:FAIL":
+            raise DataError("no data from yfinance for FAIL.JK 1d")
+        return ohlcv([10, 11])
+
+    monkeypatch.setattr(api, "load_ohlcv", fake)
+    r = client.get("/api/quotes", params={"symbols": "IDX:BBRI, IDX:FAIL ,CSV:x,IDX:BBRI"})
+    assert r.status_code == 200
+    q = {x["symbol"]: x for x in strict(r.text)["quotes"]}
+    assert list(q) == ["IDX:BBRI", "IDX:FAIL", "CSV:x"]  # duplicates dropped, order kept
+    ok = q["IDX:BBRI"]
+    assert (ok["last"], ok["prev_close"], ok["change"], ok["change_pct"]) == (11, 10, 1, 10)
+    assert ok["error"] is None and isinstance(ok["t"], int)
+    for bad in ("IDX:FAIL", "CSV:x"):
+        assert q[bad]["error"] and q[bad]["last"] is None
+    client.get("/api/quotes", params={"symbols": "IDX:BBRI"})
+    assert calls.count("IDX:BBRI") == 1  # 60 s cache
+
+
+@pytest.mark.parametrize("symbols", ["", " , ", ",".join(f"US:S{i}" for i in range(51))])
+def test_quotes_rejects_empty_or_huge_lists(client, symbols):
+    assert client.get("/api/quotes", params={"symbols": symbols}).status_code == 422
+
+
+# ── strategies ───────────────────────────────────────────────
+def test_strategies_list(client):
+    rows = client.get("/api/strategies").json()["strategies"]
+    by_path = {r["path"]: r for r in rows}
+    assert by_path[SPEC] == {"path": SPEC, "name": "EMA Pullback (example)", "market": "crypto",
+                             "symbols": ["BINANCE:BTCUSDT"], "timeframe": "4h", "status": "idea"}
+    assert not any("_template" in p for p in by_path)
+
+
+# ── backtests ────────────────────────────────────────────────
+def test_backtest_roundtrip(client, sandbox):
+    assert client.get("/api/backtests").json() == {"backtests": []}
+    r = client.post("/api/backtests", json={"spec": SPEC, "symbol": "SYNTH:demo"})
+    assert r.status_code == 200, r.text
+    full = strict(r.text)  # no NaN / Infinity anywhere
+    assert full["id"] == BT_ID and full["synthetic"] is True and full["tf"] == "4h"
+    assert full["verdict"] in {"forward-test", "iterate", "reject"}
+    assert full["gates_total"] == len(full["gates"]) >= 5
+    assert full["gates_passed"] == sum(g["pass"] for g in full["gates"].values())
+    assert set(full["stats"]) == {"all", "is", "oos", "x2"}
+    assert {"threshold", "value", "pass"} == set(full["gates"]["min_trades"])
+    assert full["oos_frac"] == 0.3 and isinstance(full["cut"], int)
+    assert set(full["costs"]) == {"buy_fee_pct", "sell_fee_pct", "slippage_bps", "lot_size"}
+    eq = full["equity"]
+    assert 0 < len(eq) <= 1500 and eq[0].keys() == {"t", "v"}
+    assert [p["t"] for p in eq] == sorted(p["t"] for p in eq)
+    t = full["trades"]
+    assert len(t) > 0
+    assert set(t[0]) == {"entry_time", "exit_time", "side", "entry", "exit", "stop", "target", "qty",
+                         "pnl", "r", "bars", "reason", "score"}
+    assert isinstance(t[0]["entry_time"], int)
+    # the vault report and the saved result went to the sandbox, nowhere else
+    assert list((sandbox / "vault").glob("*.md")) and full["report"].startswith(str(sandbox))
+    assert (sandbox / "api" / f"{BT_ID}.json").is_file()
+
+    rows = client.get("/api/backtests").json()["backtests"]
+    assert [x["id"] for x in rows] == [BT_ID]
+    assert set(rows[0]) == set(service.SUMMARY_KEYS)
+    assert rows[0]["gates_passed"] == full["gates_passed"] and rows[0]["synthetic"] is True
+    assert client.get(f"/api/backtests/{BT_ID}").json() == full
+
+    again = client.post("/api/backtests", json={"spec": SPEC, "symbol": "SYNTH:demo"}).json()
+    assert again["id"] == BT_ID and len(client.get("/api/backtests").json()["backtests"]) == 1
+
+
+def test_backtest_monte_carlo(client, sandbox):
+    full = client.post("/api/backtests", json={"spec": SPEC, "symbol": "SYNTH:demo"}).json()
+    oos = [t for t in full["trades"] if t["entry_time"] >= full["cut"]]
+    r = client.get(f"/api/backtests/{BT_ID}/monte-carlo", params={"runs": 500})
+    assert r.status_code == 200, r.text
+    mc = strict(r.text)
+    n = len(oos)
+    assert mc["scope"] == "oos" and mc["trades"] == n and mc["runs"] == 500 and mc["synthetic"] is True
+    assert mc["risk_from"] == SPEC and mc["risk_pct"] > 0
+    assert all(len(v) == n + 1 for v in mc["bands"].values())
+    assert len(mc["paths"]) == 120 and all(len(p) == n + 1 and p[0] == 0 for p in mc["paths"])
+    risk = yaml.safe_load((api.ROOT / "config" / "risk.yaml").read_text(encoding="utf-8"))
+    assert [lv["pct"] for lv in mc["levels"]] == [risk["account"]["drawdown_halt_pct"],
+                                                 risk["backtest_gates"]["max_drawdown_pct"], mc["dd"]["limit"]]
+    assert all(0 <= lv["hit_pct"] <= 100 for lv in mc["levels"])
+    assert len(mc["points"]) == 500
+    assert mc["dd"]["p50"] <= mc["dd"]["p95"] and mc["dd"]["pass"] == (mc["dd"]["p95"] <= mc["dd"]["limit"])
+    assert mc["real"]["path"][-1] == pytest.approx(mc["real"]["final"], abs=1e-3)
+    assert client.get(f"/api/backtests/{BT_ID}/monte-carlo?scope=all&runs=500").json()["trades"] == len(full["trades"])
+    assert client.get("/api/backtests/nope/monte-carlo").status_code == 404
+    assert client.get(f"/api/backtests/{BT_ID}/monte-carlo?scope=x").status_code == 422
+    assert client.get(f"/api/backtests/{BT_ID}/monte-carlo?runs=5").status_code == 422
+
+
+def test_backtest_list_is_newest_first(client, sandbox):
+    api_dir = sandbox / "api"
+    api_dir.mkdir()
+    for name, ran in (("old", 100), ("new", 300), ("mid", 200)):
+        row = {k: None for k in service.SUMMARY_KEYS} | {"id": name, "ran_at": ran}
+        (api_dir / f"{name}.json").write_text(json.dumps(row))
+    (api_dir / "broken.json").write_text("{not json")
+    ids = [x["id"] for x in client.get("/api/backtests").json()["backtests"]]
+    assert ids == ["new", "mid", "old"]
+
+
+@pytest.mark.parametrize("spec", [
+    "../../etc/passwd", "/etc/passwd", "strategies/../pyproject.toml", "strategies/_template.yaml",
+    "strategies/examples", "strategies/examples/nope.yaml", "strategies/examples/ema-pullback.yml",
+    "README.md", "", "strategies/examples/ema-pullback.yaml\u0000.txt"])
+def test_backtest_refuses_paths_outside_strategies(client, sandbox, spec):
+    r = client.post("/api/backtests", json={"spec": spec, "symbol": "SYNTH:demo"})
+    assert r.status_code == 400
+    assert "inside strategies/" in r.json()["detail"]
+    assert not (sandbox / "vault").exists() and not (sandbox / "api").exists()
+
+
+def test_backtest_refuses_symlink_escape(client, sandbox, monkeypatch):
+    (sandbox / "strategies").mkdir()
+    (sandbox / "outside.yaml").write_text((api.ROOT / SPEC).read_text())
+    (sandbox / "strategies" / "evil.yaml").symlink_to(sandbox / "outside.yaml")
+    monkeypatch.setattr(api, "ROOT", sandbox)
+    r = client.post("/api/backtests", json={"spec": "strategies/evil.yaml", "symbol": "SYNTH:demo"})
+    assert r.status_code == 400
+
+
+def test_backtest_bad_strategy_file_is_400_sentence(client, sandbox, monkeypatch):
+    (sandbox / "strategies").mkdir()
+    (sandbox / "strategies" / "bad.yaml").write_text("name: broken\n")
+    monkeypatch.setattr(api, "ROOT", sandbox)
+    r = client.post("/api/backtests", json={"spec": "strategies/bad.yaml"})
+    assert r.status_code == 400
+    assert "Could not read strategy strategies/bad.yaml" in r.json()["detail"]
+    assert "Traceback" not in r.text
+
+
+def test_backtest_bad_rule_is_400(client, sandbox, monkeypatch):
+    spec = yaml.safe_load((api.ROOT / SPEC).read_text())
+    spec["long"]["rules"] = ["close > no_such_indicator"]
+    (sandbox / "strategies").mkdir()
+    (sandbox / "strategies" / "bad-rule.yaml").write_text(yaml.safe_dump(spec))
+    monkeypatch.setattr(api, "ROOT", sandbox)
+    r = client.post("/api/backtests", json={"spec": "strategies/bad-rule.yaml", "symbol": "SYNTH:demo"})
+    assert r.status_code == 400
+    assert "could not run" in r.json()["detail"] and "no_such_indicator" in r.json()["detail"]
+
+
+def test_backtest_data_failure_is_502(client, sandbox, monkeypatch):
+    def fail(*a, **k):
+        raise DataError("no data from binance for BTC/USDT 4h")
+
+    monkeypatch.setattr(service, "load_ohlcv", fail)
+    r = client.post("/api/backtests", json={"spec": SPEC})
+    assert r.status_code == 502
+    assert "BINANCE:BTCUSDT" in r.json()["detail"]
+    assert not (sandbox / "api").exists()
+
+
+@pytest.mark.parametrize("body", [
+    {"oos": 0}, {"oos": 1}, {"oos": 5}, {"symbol": "CSV:data.csv"}, {"symbol": "nonsense"},
+    {"tf": "weekly"}, {"start": "yesterday"}, {"end": "2024/01/01"}])
+def test_backtest_rejects_bad_options(client, sandbox, body):
+    r = client.post("/api/backtests", json={"spec": SPEC} | body)
+    assert r.status_code == 422
+    assert isinstance(r.json()["detail"], str)
+    assert not (sandbox / "api").exists()
+
+
+def test_backtest_missing_spec_field_is_422_sentence(client):
+    r = client.post("/api/backtests", json={})
+    assert r.status_code == 422 and r.json()["detail"] == "Invalid spec: Field required."
+
+
+@pytest.mark.parametrize("bt_id", [
+    "does-not-exist", "a%20b", "x%00y", "..%2F..%2Fetc%2Fpasswd", "..%5C..%5Cx", "%2Fetc%2Fpasswd"])
+def test_backtest_bad_ids_are_rejected(client, sandbox, bt_id):
+    r = client.get(f"/api/backtests/{bt_id}")
+    assert r.status_code in (400, 404)
+    assert isinstance(r.json()["detail"], str)
+
+
+def test_read_result_never_leaves_results_dir(sandbox, monkeypatch):
+    (sandbox / "secret.json").write_text('{"x": 1}')
+    monkeypatch.setattr(service, "API_RESULTS", sandbox / "api")
+    assert service.read_result("../secret") is None
+    assert service.read_result("..") is None
+    assert service.read_result("a/b") is None
+
+
+# ── plan ─────────────────────────────────────────────────────
+def test_plan_route_matches_contract(client):
+    body = {"symbol": "IDX:BBRI", "side": "long", "entry": 4300, "stop": 4200,
+            "targets": [4500, 4700], "equity": 100_000_000}
+    r = client.post("/api/plan", json=body)
+    assert r.status_code == 200
+    p = strict(r.text)
+    assert set(p) == {"market", "currency", "lot_size", "risk_per_trade_pct", "risk_amount",
+                      "stop_distance", "qty", "lots", "position_value", "position_pct", "fees",
+                      "loss_at_stop", "targets", "checks", "ok"}
+    assert p["market"] == "idx" and p["qty"] % 100 == 0
+    assert p["position_pct"] <= client.get("/api/meta").json()["risk"]["position"]["max_position_pct"]
+    assert [c["id"] for c in p["checks"]] == ["stop_side", "short_allowed", "min_reward_risk",
+                                              "max_position_pct", "size_nonzero"]
+    assert set(p["targets"][0]) == {"price", "rr", "profit"}
+
+
+def test_plan_route_reports_failed_checks_with_200(client):
+    r = client.post("/api/plan", json={"symbol": "IDX:BBRI", "side": "short", "entry": 4300,
+                                       "stop": 4200, "targets": [4000], "equity": 100_000_000})
+    p = r.json()
+    assert r.status_code == 200 and p["ok"] is False
+    failed = {c["id"] for c in p["checks"] if not c["pass"]}
+    assert {"stop_side", "short_allowed"} <= failed
+
+
+@pytest.mark.parametrize("body", [
+    {"equity": 0}, {"equity": -1}, {"entry": 0}, {"stop": 4300}, {"side": "sideways"},
+    {"targets": [4000]}, {"entry": "abc"}, {"symbol": ""}, {"equity": None}])
+def test_plan_invalid_input_is_422_sentence(client, body):
+    ok = {"symbol": "IDX:BBRI", "side": "long", "entry": 4300, "stop": 4200, "targets": [4500],
+          "equity": 100_000_000}
+    r = client.post("/api/plan", json=ok | body)
+    assert r.status_code == 422
+    assert isinstance(r.json()["detail"], str) and r.json()["detail"].endswith(".")
+
+
+def test_plan_missing_field_is_422(client):
+    r = client.post("/api/plan", json={"symbol": "IDX:BBRI", "side": "long", "entry": 1})
+    assert r.status_code == 422 and isinstance(r.json()["detail"], str)
+
+
+# ── bots ─────────────────────────────────────────────────────
+def test_bots_list_and_run(client, monkeypatch):
+    bots = client.get("/api/bots").json()["bots"]
+    assert bots and set(bots[0]) == {"id", "name", "role", "subagents"}
+    assert all(set(s) == {"name", "description"} for b in bots for s in b["subagents"])
+    bot_id = bots[0]["id"]
+
+    seen = []
+    monkeypatch.setattr(api.claude_cli, "run_bot",
+                        lambda bot, task, **k: seen.append((bot, task, k)) or {"ok": True, "result": "# done"})
+    r = client.post(f"/api/bots/{bot_id}/run", json={"task": "  look at BBRI  "})
+    assert r.status_code == 200
+    assert r.json()["ok"] is True and r.json()["result"] == "# done"
+    assert isinstance(r.json()["duration_s"], float)
+    assert seen == [(bot_id, "look at BBRI", {"report": True})]  # Desk runs ask for the report format
+
+
+def test_backtest_refuses_perpetuals_until_funding_is_modelled(client, monkeypatch):
+    monkeypatch.setattr(api.service, "load_data", lambda *a, **k: pytest.fail("should not fetch bars"))
+    r = client.post("/api/backtests", json={"spec": SPEC, "symbol": "BYBIT:BTCUSDT.P"})
+    assert r.status_code == 422 and "funding" in r.json()["detail"] and "BYBIT:BTCUSDT" in r.json()["detail"]
+    from edgewise.backtest import engine
+    assert engine.perp_problem("BINANCE:BTCUSDT") is None
+
+
+def test_report_format_only_on_desk_runs():
+    from edgewise.core import claude_cli
+    from edgewise.core.registry import Registry
+    reg = Registry.load()
+    bot = next(iter(reg.bots.values()))
+    assert "```edgewise" not in claude_cli.system_prompt(reg, bot)
+    assert "```edgewise" in claude_cli.system_prompt(reg, bot, report=True)
+
+
+def test_bot_run_failures(client, monkeypatch):
+    bot_id = client.get("/api/bots").json()["bots"][0]["id"]
+    assert client.post("/api/bots/nope/run", json={"task": "x"}).status_code == 404
+    assert client.post(f"/api/bots/{bot_id}/run", json={"task": ""}).status_code == 422
+    monkeypatch.setattr(api.claude_cli, "run_bot", lambda b, t, **k: {"ok": False, "error": "Claude Code CLI not found."})
+    r = client.post(f"/api/bots/{bot_id}/run", json={"task": "x"})
+    assert r.status_code == 502 and "not found" in r.json()["detail"]
+
+    def slow(b, t, **k):
+        raise subprocess.TimeoutExpired("claude", 1)
+
+    monkeypatch.setattr(api.claude_cli, "run_bot", slow)
+    assert client.post(f"/api/bots/{bot_id}/run", json={"task": "x"}).status_code == 504
+
+
+# ── static UI ────────────────────────────────────────────────
+def test_mount_ui_only_when_built(tmp_path):
+    dist = tmp_path / "dist"
+    other = FastAPI()
+    other.get("/api/x")(lambda: {"x": 1})
+    api.mount_ui(other, dist)  # no ui/dist yet: nothing mounted, API still works
+    assert TestClient(other).get("/").status_code == 404
+
+    dist.mkdir()
+    (dist / "index.html").write_text("<h1>terminal</h1>")
+    (dist / "app.js").write_text("console.log(1)")
+    built = FastAPI()
+    built.get("/api/x")(lambda: {"x": 1})
+    api.mount_ui(built, dist)
+    c = TestClient(built)
+    assert "<h1>terminal</h1>" in c.get("/").text
+    assert c.get("/app.js").text == "console.log(1)"
+    assert c.get("/api/x").json() == {"x": 1}  # API routes still win over the "/" mount
+
+
+# ── unexpected errors ────────────────────────────────────────
+def test_unexpected_error_is_json_sentence_not_a_trace(monkeypatch):
+    def boom():
+        raise RuntimeError("secret internals")
+
+    monkeypatch.setattr(api.Registry, "load", boom)
+    r = TestClient(api.app, raise_server_exceptions=False).get("/api/bots")
+    assert r.status_code == 500
+    assert r.json() == {"detail": "The server hit an unexpected RuntimeError. "
+                                  "Check the API log and try again."}
+    assert "secret" not in r.text
+
+
+def test_watchlist_accepts_venue_prefixed_entries():
+    wl = {"watchlists": {"idx": ["BBRI"], "crypto": ["BTC/USDT", "BYBIT:ETHUSDT.P"]}}
+    assert api._watchlist(wl) == [
+        {"symbol": "IDX:BBRI", "market": "idx", "ticker": "BBRI"},
+        {"symbol": "BINANCE:BTCUSDT", "market": "crypto", "ticker": "BTCUSDT"},
+        {"symbol": "BYBIT:ETHUSDT.P", "market": "crypto", "ticker": "ETHUSDT.P"},
+    ]
+
+
+def test_session_close_takes_the_latest_local_day():
+    idx = pd.date_range("2026-11-23 02:00", periods=60, freq="15min", tz="UTC")  # 09:00 Jakarta on 23 Nov, 15 hours
+    close = pd.Series(range(60), index=idx, dtype=float)
+    # Jakarta (UTC+7): bars from 09:00 to 23:45 on the 23rd are 60 bars, all one local day
+    assert api._session_close(close, "Asia/Jakarta") == list(close)
+    # the last 4 bars cross local midnight (00:00 on the 24th), so a 4-bar new day falls back to the last 24 bars
+    longer = pd.Series(range(64), index=pd.date_range("2026-11-23 02:00", periods=64, freq="15min", tz="UTC"), dtype=float)
+    assert api._session_close(longer, "Asia/Jakarta") == list(longer.tail(24))
+
+
+def test_tv_drawings_serves_one_symbol_from_the_newest_export(client, tmp_path, monkeypatch):
+    (tmp_path / "drawings-2026-11-01.json").write_text(json.dumps({"symbols": {"BINANCE:BTCUSDT": {"shapes": [{"id": "old"}]}}}))
+    (tmp_path / "drawings-2026-11-24.json").write_text(json.dumps(
+        {"pulledAt": "x", "symbols": {"BINANCE:BTCUSDT": {"mintick": 0.01, "shapes": [{"id": "a", "tool": "LineToolHorzLine"}]}}}))
+    (tmp_path / "drawings-2026-11-23.json").write_text(json.dumps({"layout": "no per-symbol data"}))  # older export shape: skipped
+    monkeypatch.setattr(api, "TV_DIR", tmp_path)
+    api._tv_cache.update(key=None, data=None)
+    r = client.get("/api/tv-drawings", params={"symbol": "binance:btcusdt"}).json()
+    assert r["mintick"] == 0.01 and [s["id"] for s in r["shapes"]] == ["a"]
+    assert client.get("/api/tv-drawings", params={"symbol": "IDX:BBRI"}).json()["shapes"] == []
+    api._tv_cache.update(key=None, data=None)
+
+
+def test_bot_stream_sends_json_lines_and_checks_the_bot(client, monkeypatch):
+    def fake(bot_id, task, **kw):
+        yield {"type": "start"}
+        yield {"type": "step", "kind": "read"}
+        yield {"type": "result", "ok": True, "result": "x", "duration_s": 1.0}
+
+    monkeypatch.setattr(api.claude_cli, "stream_bot", fake)
+    r = client.post("/api/bots/research/stream", json={"task": "hi"})
+    assert r.status_code == 200 and r.headers["content-type"].startswith("application/x-ndjson")
+    assert [json.loads(line)["type"] for line in r.text.splitlines()] == ["start", "step", "result"]
+    assert client.post("/api/bots/nope/stream", json={"task": "hi"}).status_code == 404

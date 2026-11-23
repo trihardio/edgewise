@@ -1,0 +1,64 @@
+# v2 of [[ICT Sweep CISD POI]]: Strategy Lab proposals 2026-11-23 (grids off their edges, trend as a hard rule,
+# skip trades whose stop is too small for the fee). Tested by `make improve`.
+name: ICT Sweep CISD POI v2
+spec_note: "[[ICT Sweep CISD POI]]"
+status: backtesting
+market: crypto
+symbols: [BINANCE:BTCUSDT]
+timeframe: 1h
+start: 2022-01-01
+end: null
+
+params:
+  sweep_lb: {default: 48, grid: [24, 48, 72]}
+  cisd_lb: {default: 2, grid: [1, 2, 3]}
+  min_stop_pct: {default: 1.0, grid: [0.6, 1.0, 1.5]}
+  rr: {default: 1.5, grid: [1.5, 2.5, 3.5]}
+
+indicators:
+  swept_l: highest(sweep_low(3), {sweep_lb})
+  swept_h: highest(sweep_high(3), {sweep_lb})
+  cisd_l: highest(cisd_bull(2), {cisd_lb})
+  cisd_h: highest(cisd_bear(2), {cisd_lb})
+  ema200: ema(close, 200)
+  trend_up: ema200 > prev(ema200, 24)
+  trend_dn: ema200 < prev(ema200, 24)
+
+long:
+  rules:
+    - swept_l > 0
+    - cisd_l > 0
+    - poi_bull(3)
+    - close > ema200
+    - trend_up
+    - "(close - lowest(low, {sweep_lb})) > 0.01 * {min_stop_pct} * close"
+  confluences:
+    min_score: 1
+    items:
+      - {name: In discount, when: "discount(50)", weight: 1}
+      - {name: Retraced 50%+ of the leg, when: "fib_retrace(5) >= 0.5", weight: 1}
+      - {name: London or NY AM kill zone, when: "session('london') or session('ny_am')", weight: 1}
+
+short:
+  rules:
+    - swept_h > 0
+    - cisd_h > 0
+    - poi_bear(3)
+    - close < ema200
+    - trend_dn
+    - "(highest(high, {sweep_lb}) - close) > 0.01 * {min_stop_pct} * close"
+  confluences:
+    min_score: 1
+    items:
+      - {name: In premium, when: "premium(50)", weight: 1}
+      - {name: Retraced 50%+ of the leg, when: "fib_retrace(5, 'down') >= 0.5", weight: 1}
+      - {name: London or NY AM kill zone, when: "session('london') or session('ny_am')", weight: 1}
+
+exit:
+  stop: {type: expr, value: "close - lowest(low, {sweep_lb}) + 0.1 * atr(14)"}
+  stop_short: {type: expr, value: "highest(high, {sweep_lb}) - close + 0.1 * atr(14)"}
+  target: {type: rr, value: "{rr}"}
+  time_stop_bars: 48
+
+risk: {initial_equity: 10000, risk_per_trade_pct: 0.5, max_position_pct: 100}
+costs: market

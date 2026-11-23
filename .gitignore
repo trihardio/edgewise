@@ -29,11 +29,20 @@ data/results/
 !ui/**/*.html
 !docs/*.html
 !scripts/templates/*.html
+!desktop/*.html
+
+# Mac app build output
+desktop/out/
+
+# day-trader-skill runtime output (trader/config.json can hold your name + email for SEC)
+trader/
 
 # Claude Code local-only settings
 .claude/settings.local.json
 
 # Obsidian per-device state (keep the rest of .obsidian if you want shared settings)
+# Repo-root .obsidian/ means the repo, not vault/, was opened as the vault; open vault/ instead.
+.obsidian/
 vault/.obsidian/workspace*.json
 vault/.obsidian/cache
 vault/.trash/
@@ -41,3 +50,9 @@ vault/.trash/
 # OS / editors
 .DS_Store
 node_modules/
+# Playwright CLI output (may contain credentials)
+.playwright-cli/
+
+# scanner output (premarket_gappers.sh)
+premarket_gappers_*.json
+crypto_gappers_*.json

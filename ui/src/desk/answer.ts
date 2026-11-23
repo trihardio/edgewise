@@ -1,0 +1,110 @@
+// A Desk answer = Markdown + one ```edgewise JSON block (format: agents/_desk/report.md). This splits the two and
+// checks the block (desk/Report.tsx draws it). The JSON comes from a model, so every field is validated and anything malformed is dropped,
+// never drawn. Pure TypeScript (no React), so `npm test` runs it under Node.
+
+export type Tone = 'good' | 'bad' | 'warn' | 'neutral'
+export type LevelKind = 'entry' | 'stop' | 'target' | 'level'
+export interface Metric { label: string; value: number | string; unit?: string; tone?: Tone; note?: string }
+export interface Level { label: string; price: number; kind: LevelKind }
+export interface BarItem { label: string; value: number; ref?: number }
+export interface Bars { title: string; unit?: string; refLabel?: string; items: BarItem[] }
+export interface ScoreItem { label: string; value: number; max: number }
+export interface Scores { title: string; min?: number; items: ScoreItem[] }
+export interface Check { label: string; pass: boolean; note?: string }
+export interface Report {
+  headline?: string
+  verdict?: string
+  tone?: Tone
+  metrics: Metric[]
+  chart?: { symbol: string; tf: string; levels: Level[] }
+  bars: Bars[]
+  scores?: Scores
+  checks: Check[]
+}
+export interface Parsed { body: string; report: Report | null; problem?: string }
+
+const FENCE = /```edgewise[^\n]*\n([\s\S]*?)```/g
+const SYMBOL = /^[A-Za-z0-9]+:[A-Za-z0-9._/=^-]+$/ // the API's own rule (api/app.py SYMBOL_RE)
+const TFS = ['15m', '1h', '4h', '1d', '1w']
+const TONES: Tone[] = ['good', 'bad', 'warn', 'neutral']
+const KINDS: LevelKind[] = ['entry', 'stop', 'target', 'level']
+
+type Obj = Record<string, unknown>
+const obj = (v: unknown): Obj | undefined => (v && typeof v === 'object' && !Array.isArray(v) ? (v as Obj) : undefined)
+const list = (v: unknown, max: number): Obj[] =>
+  Array.isArray(v) ? v.flatMap((x): Obj[] => { const o = obj(x); return o ? [o] : [] }).slice(0, max) : []
+const str = (v: unknown, max = 160) => (typeof v === 'string' && v.trim() ? v.trim().slice(0, max) : undefined)
+const num = (v: unknown) => (typeof v === 'number' && Number.isFinite(v) ? v : undefined)
+const pick = <T extends string>(v: unknown, from: readonly T[]) => (from.includes(v as T) ? (v as T) : undefined)
+const drop = <T extends object>(o: T) => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined)) as T
+
+/** Split the answer; the last ```edgewise block wins and every block is removed from the text. */
+export function parseAnswer(src: string): Parsed {
+  const blocks = [...src.matchAll(FENCE)]
+  const body = src.replace(FENCE, '').trim()
+  if (!blocks.length) return { body, report: null }
+  try {
+    return { body, report: toReport(JSON.parse(blocks[blocks.length - 1][1])) }
+  } catch (e) {
+    return { body, report: null, problem: `The chart data in this answer is not valid JSON (${e instanceof Error ? e.message : String(e)}).` }
+  }
+}
+
+export function toReport(raw: unknown): Report {
+  const r = obj(raw)
+  if (!r) throw new Error('the block is not a JSON object')
+  const c = obj(r.chart)
+  const symbol = str(c?.symbol, 60), tf = pick(c?.tf, TFS)
+  const chart = c && symbol && SYMBOL.test(symbol) && tf
+    ? {
+        symbol, tf,
+        levels: list(c.levels, 8).flatMap((l): Level[] => {
+          const price = num(l.price), label = str(l.label, 40)
+          return price !== undefined && price > 0 && label ? [{ label, price, kind: pick(l.kind, KINDS) ?? 'level' }] : []
+        }),
+      }
+    : undefined
+  const s = obj(r.scores)
+  const scoreItems = list(s?.items, 12).flatMap((i): ScoreItem[] => {
+    const value = num(i.value), max = num(i.max), label = str(i.label, 80)
+    return label && value !== undefined && max !== undefined && max > 0 && value >= 0 ? [{ label, value: Math.min(value, max), max }] : []
+  })
+  return drop({
+    headline: str(r.headline, 240),
+    verdict: str(r.verdict, 16)?.toUpperCase(),
+    tone: pick(r.tone, TONES),
+    metrics: list(r.metrics, 6).flatMap((m): Metric[] => {
+      const label = str(m.label, 40), value = num(m.value) ?? str(m.value, 24)
+      return label && value !== undefined
+        ? [drop({ label, value, unit: str(m.unit, 8), tone: pick(m.tone, TONES), note: str(m.note, 80) })]
+        : []
+    }),
+    chart,
+    bars: list(r.bars, 3).flatMap((b): Bars[] => {
+      const items = list(b.items, 12).flatMap((i): BarItem[] => {
+        const label = str(i.label, 40), value = num(i.value)
+        return label && value !== undefined ? [drop({ label, value, ref: num(i.ref) })] : []
+      })
+      const title = str(b.title, 80)
+      return title && items.length ? [drop({ title, unit: str(b.unit, 8), refLabel: str(b.ref_label, 30), items })] : []
+    }),
+    scores: scoreItems.length ? drop({ title: str(s?.title, 60) ?? 'Score', min: num(s?.min), items: scoreItems }) : undefined,
+    checks: list(r.checks, 20).flatMap((k): Check[] => {
+      const label = str(k.label, 80)
+      return label && typeof k.pass === 'boolean' ? [drop({ label, pass: k.pass, note: str(k.note, 80) })] : []
+    }),
+  })
+}
+
+/** Reward in R for each target when the levels hold exactly one entry and one stop; null otherwise. */
+export function rMultiples(levels: Level[]): Map<Level, number> | null {
+  const entry = levels.filter((l) => l.kind === 'entry'), stop = levels.filter((l) => l.kind === 'stop')
+  if (entry.length !== 1 || stop.length !== 1) return null
+  const risk = entry[0].price - stop[0].price
+  if (risk === 0) return null
+  return new Map(levels.filter((l) => l.kind === 'target').map((t) => [t, (t.price - entry[0].price) / risk]))
+}
+
+/** True when the report has anything to draw. */
+export const hasVisuals = (r: Report) =>
+  !!(r.metrics.length || r.chart || r.bars.length || r.scores || r.checks.length)

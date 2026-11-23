@@ -1,0 +1,129 @@
+{
+  "exported_at": "2026-11-23",
+  "source": "TradingView watchlists API + pine-facade metadata, read once via CDP",
+  "lists": [
+    {
+      "name": "Crypto",
+      "type": "custom",
+      "symbols": [
+        "BINANCE:BTCUSDT",
+        "BYBIT:ETHUSDT.P",
+        "BYBIT:SOLUSDT.P",
+        "BYBIT:XRPUSDT.P",
+        "BYBIT:TAOUSDT.P",
+        "BINANCE:LINKUSDT.P",
+        "BYBIT:ZECUSDT.P",
+        "BINANCE:LTCUSDT.P",
+        "BINANCE:SUIUSDT",
+        "BINANCE:HYPEUSDT.P",
+        "BINANCE:ADAUSDT",
+        "BINANCE:DOGEUSDT.P"
+      ]
+    },
+    {
+      "name": "",
+      "type": "colored",
+      "symbols": [
+        "FOREXCOM:EURUSD",
+        "IDX:WIFI",
+        "IDX:FUTR",
+        "IDX:MINE",
+        "BINANCEUS:BLURUSDT",
+        "BINANCE:RAREUSDT",
+        "BINANCEUS:IMXUSDT",
+        "BINANCE:MOVEUSDT.P",
+        "BINANCE:WUSDT",
+        "BINANCE:MYXUSDT.P",
+        "BINANCE:TRADOORUSDT.P",
+        "BINANCE:DEXEUSDT",
+        "BINANCE:ASTERUSDT.P",
+        "BINANCE:SOLUSDT",
+        "BINANCE:CLOUSDT.P",
+        "BYBIT:XRPUSDT.P",
+        "BINANCE:BTCUSDT",
+        "BYBIT:TAOUSDT.P",
+        "BINANCE:ETHUSDT",
+        "BINANCE:FETUSDT",
+        "BINANCE:LTCUSDT.P",
+        "BINANCE:SUIUSDT",
+        "BINANCE:ROSEUSDT.P"
+      ]
+    }
+  ],
+  "favorite_indicators": [
+    {
+      "id": "STD;Accumulation_Distribution",
+      "name": "Accumulation Distribution",
+      "kind": "built-in"
+    },
+    {
+      "id": "PUB;6daafb2cabe6419d98ae25229d2327f8",
+      "name": "Smart Money Concepts [LuxAlgo]",
+      "short": "LuxAlgo - Smart Money Concepts",
+      "status": 200
+    },
+    {
+      "id": "PUB;ff639e15f24646fbaf19ae22ac663140",
+      "name": "Fair Value Gap [LuxAlgo]",
+      "short": "LuxAlgo - Fair Value Gap",
+      "status": 200
+    },
+    {
+      "id": "PUB;de59cffec59b4962aafbd56321152fe8",
+      "name": "ICT Concepts [LuxAlgo]",
+      "short": "ICT Concepts [LuxAlgo]",
+      "status": 200
+    },
+    {
+      "id": "STD;RSI",
+      "name": "RSI",
+      "kind": "built-in"
+    },
+    {
+      "id": "STD;VWAP",
+      "name": "VWAP",
+      "kind": "built-in"
+    },
+    {
+      "id": "PUB;c6d70ecace8e4f908aeddc65624c61e1",
+      "name": "IT Foundation v.0.3.1",
+      "short": "IT Foundation v.0.3.1",
+      "status": 200
+    },
+    {
+      "id": "PUB;aea729456b7a44e09661b70ce9e4e987",
+      "name": "Volume Profile / Fixed Range",
+      "short": "Volume Profile / Fixed Range",
+      "status": 200
+    },
+    {
+      "id": "PUB;3a1fb6197f314eb2912194d70934bf7e",
+      "name": "Market Structure Break & Order Block",
+      "short": "MSB-OB",
+      "status": 200
+    },
+    {
+      "id": "Volume@tv-basicstudies",
+      "name": "Volume",
+      "kind": "built-in"
+    },
+    {
+      "id": "USER;1d1a94a80e514d4a8fb9965fad41f832",
+      "name": "Fib + Elliott Wave Strategy",
+      "short": "Fib + Elliott Wave Strategy",
+      "status": 200
+    },
+    {
+      "id": "PUB;c80fc38a526f4e509e69a0db642e3f3b",
+      "name": "Delta Flow Profile [LuxAlgo]",
+      "short": "LuxAlgo - Delta Flow Profile",
+      "status": 200
+    },
+    {
+      "id": "PUB;O0IBYAX4gFX9A3lcV3VQkjiBSqjRGFvp",
+      "name": "Volume Profile [LUX]",
+      "short": "Volume Profile [LuxAlgo]",
+      "status": 200
+    }
+  ]
+}

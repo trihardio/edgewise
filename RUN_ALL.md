@@ -5,16 +5,18 @@ access to your Mac's apps). **Keyword: say `run all` to Claude Code in VS Code**
 Claude runs `scripts/run_all.sh`, fixes what it can, and reports what needs you.
 
 ## Automated (`make run-all`, safe to re-run)
-- [ ] Check Python 3.11+
-- [ ] `make setup`: create `.venv`, install pandas, backtesting.py, yfinance, ccxt, matplotlib, FastAPI, Claude Agent SDK
-- [ ] `make test`: 88 tests (DSL sandbox, no-lookahead check for every indicator, engine fills, lots)
-- [ ] `make map`: regenerate Agent Map + Agent Canvas with your Mac paths (so "Edit in VS Code" links work)
-- [ ] `make sync-claude`: refresh `.claude/agents/edgewise/` (bots usable as Claude Code subagents)
-- [ ] Check the Claude Code CLI is installed and **no `ANTHROPIC_API_KEY`** is set, so agents use your subscription
-- [ ] `make demo`: offline backtest on synthetic data
-- [ ] Real-data smoke test: EMA pullback example on BTC 4h (ccxt → Binance)
-- [ ] Git: create the **private** GitHub repo `edgewise` and push the first commit (`gh repo create edgewise --private --source=. --push`).
+- [x] Check Python 3.11+ (falls back to a uv-managed Python if system `python3` is older)
+- [x] `make setup`: create `.venv`, install pandas, backtesting.py, yfinance, ccxt, matplotlib, FastAPI, Claude Agent SDK
+- [x] `make test`: 88 tests (DSL sandbox, no-lookahead check for every indicator, engine fills, lots)
+- [x] `make map`: regenerate Agent Map + Agent Canvas with your Mac paths (so "Edit in VS Code" links work)
+- [x] `make sync-claude`: refresh `.claude/agents/edgewise/` (bots usable as Claude Code subagents)
+- [x] Check the Claude Code CLI is installed and **no `ANTHROPIC_API_KEY`** is set, so agents use your subscription
+- [x] `make demo`: offline backtest on synthetic data
+- [x] Real-data smoke test: EMA pullback example on BTC 4h (ccxt → Binance)
+- [x] Git: create the **private** GitHub repo `edgewise` and push the first commit (`gh repo create edgewise --private --source=. --push`).
       Couldn't be done from the cloud session, which can't create repos
+- [x] `make ui-setup` + `make ui-build`: install and build the terminal UI into `ui/dist`
+- [x] `make desktop-setup` + `make desktop-app`: build the Mac app into `desktop/out/` (drag it to /Applications)
 
 ## Only you can do these
 - [ ] Install **Claude Code** if needed, run `claude` once, `/login` with your Claude Pro/Max account

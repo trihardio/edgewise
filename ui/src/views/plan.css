@@ -1,0 +1,54 @@
+/* Trade planner. The three-panel frame comes from tests.css; the form gets the full panel width. */
+.tri.plan { grid-template-columns: var(--panel-w) minmax(0, 1fr) var(--panel-w); }
+@media (max-width: 1240px) { .tri.plan { grid-template-columns: 252px minmax(0, 1fr) 288px; } }
+
+.plan-form { padding-bottom: 0; }
+.plan-fields { display: grid; gap: var(--s3); padding: 4px var(--s4) var(--s2); }
+.plan-label { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s2); font-size: var(--text-xs); color: var(--mute); }
+.plan-link {
+  font-size: var(--text-xs); color: var(--accent); display: inline-flex; align-items: center; gap: 4px;
+  text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--accent-wash);
+  transition: color var(--fast) var(--ease), text-decoration-color var(--fast) var(--ease);
+}
+.plan-link:hover { text-decoration-color: var(--accent); }
+.plan-link:active { color: var(--accent-hover); }
+.plan-link:disabled { color: var(--mute); cursor: wait; text-decoration: none; }
+.plan-err { color: var(--down); font-size: var(--text-sm); line-height: 1.4; user-select: text; }
+.plan-hint { margin-top: -6px; font-size: var(--text-xs); color: var(--mute); }
+.plan-form .seg { width: 100%; }
+.plan-form .seg button { flex: 1; }
+.plan-targets { border: 0; padding: 0; display: grid; gap: 6px; min-width: 0; }
+.plan-targets legend { font-size: var(--text-xs); color: var(--mute); padding: 0; margin-bottom: 4px; }
+.plan-target { display: grid; grid-template-columns: 14px minmax(0, 1fr) 34px; gap: 6px; align-items: center; }
+.plan-target > span { font-size: var(--text-xs); }
+.btn.plan-icon { width: 34px; height: 34px; padding: 0; }
+.plan-add { justify-self: start; margin-top: 2px; }
+.plan-clear { padding: var(--s3) var(--s4); border-top: 1px solid var(--line); margin-top: var(--s5); position: sticky; bottom: 0; background: var(--bg); }
+.plan-clear p { font-size: var(--text-sm); line-height: 1.5; margin-bottom: var(--s2); }
+.plan-clear-row { display: flex; gap: var(--s2); }
+
+/* centre panel: the symbol line, then the sized plan */
+.plan-main { overflow-y: auto; }
+.plan-head { flex: none; display: flex; align-items: baseline; gap: var(--s3); padding: var(--s3) var(--s4); border-bottom: 1px solid var(--line); }
+.plan-head b { font-size: var(--text); font-weight: 600; }
+.plan-head span { font-size: var(--text-sm); }
+.plan-body { padding: 0 0 var(--s5); }
+.plan-body .panel-title { padding-top: var(--s4); }
+.plan-big { display: flex; align-items: baseline; gap: 10px; padding: var(--s4) var(--s4) var(--s2); }
+.plan-limits { padding: 0 0 var(--s3); border-top: 1px solid var(--line); margin-top: var(--s2); max-width: 520px; }
+.plan-note { padding: 2px var(--s4) 6px; font-size: var(--text-sm); line-height: 1.5; max-width: 62ch; }
+.plan-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); column-gap: var(--s4); }
+.plan-cols > section { border-bottom: 1px solid var(--line); padding-bottom: var(--s3); min-width: 0; }
+.plan-targets-sec { padding-bottom: var(--s3); }
+.table.plan-targets-t td, .table.plan-targets-t th { padding-left: var(--s4); }
+.table.plan-targets-t th:last-child, .table.plan-targets-t td:last-child { padding-right: var(--s4); }
+
+/* right panel */
+.plan-list { list-style: none; padding: 0; }
+.plan-check { align-items: start; grid-template-columns: 26px minmax(0, 1fr); }
+.plan-check > b { grid-column: 2; font-weight: 400; font-size: var(--text-sm); color: var(--mute); }
+.plan-check > span { line-height: 1.4; padding-right: var(--s2); }
+.plan-check .seal { margin-top: 1px; }
+.plan-summary { padding-top: var(--s2); font-weight: 500; }
+.plan-copy { padding: var(--s4) var(--s4) 0; }
+.plan-copy .side-note { padding: var(--s2) 0 0; }

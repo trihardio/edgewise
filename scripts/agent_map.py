@@ -56,26 +56,17 @@ def ref_node(reg: Registry, node_id: str, ref: str) -> str:
 # ── diagrams ─────────────────────────────────────────────────
 def overview(reg: Registry) -> list[str]:
     out = ["```mermaid", "flowchart LR", '  you(["You"])']
-    orch = reg.bots.get("orchestrator")
-    if orch:
-        out.append("  orchestrator{{" + q(f"{orch.name} · {orch.model}") + "}}")
-        out.append("  you --> orchestrator")
-        targets = orch.delegates_to
-    else:
-        targets = list(reg.bots)
-    for b in targets:
-        bot = reg.bots[b]
+    for b, bot in reg.bots.items():
         label = f"{bot.name}<br/>{len(bot.subagents)} subagents · {bot.model}"
         style = "" if bot.enabled else ":::disabled"
         out.append(f"  {nid(b)}[{q(label)}]{style}")
-        out.append(f"  {'orchestrator' if orch else 'you'} --> {nid(b)}")
+        out.append(f"  you --> {nid(b)}")
     out += ["  classDef disabled fill:#eee,stroke:#bbb,color:#999", "```"]
     return out
 
 
 def full_map(reg: Registry) -> list[str]:
     out = ["```mermaid", "flowchart LR"]
-    orch = reg.bots.get("orchestrator")
     for bot in reg.bots.values():
         sg = nid("sg", bot.id)
         out.append(f"  subgraph {sg}[{q(f'{bot.name} · {bot.model}')}]")
@@ -83,9 +74,9 @@ def full_map(reg: Registry) -> list[str]:
         for sub in bot.subagents.values():
             out.append(f"    {nid(bot.id, sub.name)}[{q(f'{sub.name} · {sub.model}')}]")
         out.append("  end")
-    if orch:
-        for b in orch.delegates_to:
-            out.append(f"  {nid('sg', 'orchestrator')} --> {nid('sg', b)}")
+    for bot in reg.bots.values():  # dashed: a bot using another bot's subagent
+        for sub in bot.borrowed.values():
+            out.append(f"  {nid('sg', bot.id)} -.-> {nid(sub.bot, sub.name)}")
     out.append("```")
     return out
 

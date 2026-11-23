@@ -1,0 +1,88 @@
+// App state shared across views: which view, which symbol, the plan drafts. Saved in localStorage.
+import { useSyncExternalStore } from 'react'
+import type { Market, Side } from '../api'
+
+export type View = 'home' | 'chart' | 'heatmap' | 'screener' | 'news' | 'tests' | 'plan' | 'desk'
+export const VIEWS: View[] = ['home', 'chart', 'heatmap', 'screener', 'news', 'tests', 'plan', 'desk']
+
+/** A trade plan as typed. Numbers stay strings until they are sent to /api/plan. */
+export interface PlanDraft {
+  side: Side
+  entry: string
+  stop: string
+  targets: string[]
+  thesis: string
+  invalidation: string
+  against: string // the strongest case against the trade
+  confluence: string // 0 to 10
+}
+
+export const EMPTY_PLAN: PlanDraft = {
+  side: 'long', entry: '', stop: '', targets: [''], thesis: '', invalidation: '', against: '', confluence: '',
+}
+
+export interface State {
+  view: View
+  symbol: string
+  tf: string
+  searchOpen: boolean
+  searchReplace: string | null // the symbol the search is choosing a replacement for (the row's pencil)
+  searchAdd: boolean // the search was opened from a watchlist "+": Enter adds the symbol instead of only opening it
+  shortcutsOpen: boolean
+  plans: Record<string, PlanDraft> // by symbol
+  equity: Record<Market, string> // account equity per market, in that market's currency
+  strategy: string | null // path of the strategy picked for backtests
+  backtestId: string | null // result open in the Tests view
+  extraSymbols: string[] // symbols added to the watchlist from the app
+  hiddenSymbols: string[] // symbols from config/markets.yaml that were removed from the watchlist in the app
+}
+
+const KEY = 'terminal.v1'
+// `view` is not saved: the app always opens on Home.
+const SAVED: (keyof State)[] = ['symbol', 'tf', 'plans', 'equity', 'strategy', 'backtestId', 'extraSymbols', 'hiddenSymbols']
+
+const defaults: State = {
+  view: 'home', symbol: 'BINANCE:BTCUSDT', tf: '4h', searchOpen: false, searchAdd: false, searchReplace: null, shortcutsOpen: false,
+  plans: {}, equity: { idx: '', us: '', crypto: '' }, strategy: null, backtestId: null, extraSymbols: [], hiddenSymbols: [],
+}
+
+function load(): State {
+  try {
+    const raw = localStorage.getItem(KEY)
+    return raw ? { ...defaults, ...JSON.parse(raw), view: defaults.view, searchOpen: false, searchAdd: false, searchReplace: null, shortcutsOpen: false } : defaults
+  } catch {
+    return defaults // private window or blocked storage: run without persistence
+  }
+}
+
+let state = load()
+// `#home`, `#chart`, `#heatmap`, `#news`, `#tests`, `#plan`, `#desk` open straight on that view (handy for links and screenshots).
+const hashView = location.hash.slice(1) as View
+if (VIEWS.includes(hashView)) state = { ...state, view: hashView }
+const listeners = new Set<() => void>()
+
+export function setState(patch: Partial<State> | ((s: State) => Partial<State>)) {
+  state = { ...state, ...(typeof patch === 'function' ? patch(state) : patch) }
+  try {
+    localStorage.setItem(KEY, JSON.stringify(Object.fromEntries(SAVED.map((k) => [k, state[k]]))))
+  } catch { /* storage unavailable: state still works for this session */ }
+  listeners.forEach((l) => l())
+}
+
+export const getState = () => state
+
+const subscribe = (l: () => void) => { listeners.add(l); return () => listeners.delete(l) }
+
+/** Subscribe to one slice; the component re-renders only when that slice changes. */
+export function useStore<T>(pick: (s: State) => T): T {
+  return useSyncExternalStore(subscribe, () => pick(state))
+}
+
+export const planFor = (s: State, symbol: string): PlanDraft => s.plans[symbol] ?? EMPTY_PLAN
+
+export function setPlan(symbol: string, patch: Partial<PlanDraft>) {
+  setState((s) => ({ plans: { ...s.plans, [symbol]: { ...planFor(s, symbol), ...patch } } }))
+}
+
+export const clearPlan = (symbol: string) =>
+  setState((s) => ({ plans: Object.fromEntries(Object.entries(s.plans).filter(([k]) => k !== symbol)) }))

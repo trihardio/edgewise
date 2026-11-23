@@ -3,7 +3,8 @@
 Symbols (TradingView style):
   IDX:BBRI            → yfinance BBRI.JK
   NASDAQ:NVDA, NYSE:X, AMEX:X, US:X → yfinance
-  BINANCE:BTCUSDT, BYBIT:…, OKX:…, COINBASE:… → ccxt
+  BINANCE:BTCUSDT, BYBIT:…, OKX:…, COINBASE:… → ccxt (spot)
+  BINANCE:BTCUSDT.P, BYBIT:BTCUSDT.P            → ccxt (USDT linear perpetual, TradingView's `.P`)
   CSV:path/to/file.csv → local file (columns: time, open, high, low, close, volume)
   SYNTH:demo          → synthetic data (offline demos and tests)
 
@@ -13,8 +14,11 @@ All frames: UTC DatetimeIndex, columns open/high/low/close/volume (lowercase).
 from __future__ import annotations
 
 import hashlib
+import threading
+import time
 from datetime import datetime, timezone
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 import pandas as pd
@@ -27,6 +31,9 @@ QUOTES = ("USDT", "USDC", "FDUSD", "BUSD", "USD", "BTC", "ETH")
 YF_INTERVAL = {"1m": "1m", "5m": "5m", "15m": "15m", "30m": "30m", "1h": "60m", "60m": "60m",
                "1d": "1d", "d": "1d", "1w": "1wk", "w": "1wk"}
 RESAMPLE = {"2h": ("1h", "2h"), "4h": ("1h", "4h"), "8h": ("1h", "8h"), "12h": ("1h", "12h")}
+MARKETS_TTL = 86_400  # a venue's market list (new listings) is reloaded once a day
+_clients: dict[str, tuple[Any, float]] = {}
+_clients_lock = threading.Lock()
 
 
 class DataError(RuntimeError):
@@ -51,9 +58,9 @@ def load_ohlcv(symbol: str, timeframe: str, start: str | None = None, end: str |
     if prefix == "IDX":
         df = _yfinance(f"{ticker}.JK", tf, start, end)
     elif prefix in US_EXCHANGES or prefix == "":
-        df = _yfinance(ticker, tf, start, end)
+        df = _yfinance(ticker.replace(".", "-"), tf, start, end)  # Yahoo writes share classes as BRK-B
     elif prefix in CEX:
-        df = _ccxt(CEX[prefix], _ccxt_pair(ticker), tf, start, end)
+        df = _ccxt(CEX[prefix], ticker, tf, start, end)
     else:
         raise DataError(f"unknown symbol prefix '{prefix}' in {symbol}")
     if use_cache and end:
@@ -83,6 +90,40 @@ def _ccxt_pair(t: str) -> str:
     raise DataError(f"can't split '{t}' into base/quote; write it like BTC/USDT")
 
 
+def ccxt_client(venue: str) -> Any:
+    """One ccxt client per venue with its market list loaded (about 1.5 s), reused for a day, so a candle request
+    no longer pays that load. shortcut: the client is shared by the API's worker threads; ccxt's sync client is not
+    documented as thread-safe, but plain GETs through its requests session are. Go per-thread if errors show up."""
+    with _clients_lock:
+        hit = _clients.get(venue)
+        if hit and time.monotonic() - hit[1] < MARKETS_TTL:
+            return hit[0]
+    try:
+        import ccxt
+    except ImportError as e:
+        raise DataError("ccxt not installed: run `make setup`") from e
+    ex = getattr(ccxt, venue)({"enableRateLimit": True})
+    ex.load_markets()
+    with _clients_lock:
+        _clients[venue] = (ex, time.monotonic())
+    return ex
+
+
+def ccxt_symbol(ex: Any, ticker: str) -> str:
+    """TradingView ticker -> ccxt symbol by the venue's own market id: BTCUSDT -> BTC/USDT (spot),
+    BTCUSDT.P -> BTC/USDT:USDT (linear perpetual), 1000PEPEUSDT.P -> 1000PEPE/USDT:USDT. An id the venue doesn't
+    list (OKX and Coinbase ids carry dashes) falls back to splitting off the quote."""
+    perp = ticker.upper().endswith(".P")
+    raw = ticker[:-2] if perp else ticker
+    if "/" in raw:
+        return raw
+    for m in (getattr(ex, "markets_by_id", None) or {}).get(raw.upper(), []):
+        if (m.get("swap") and m.get("linear")) if perp else m.get("spot"):
+            return m["symbol"]
+    pair = _ccxt_pair(raw)
+    return f"{pair}:{pair.split('/')[1]}" if perp else pair
+
+
 def _yfinance(ticker: str, tf: str, start: str | None, end: str | None) -> pd.DataFrame:
     try:
         import yfinance as yf
@@ -101,12 +142,9 @@ def _yfinance(ticker: str, tf: str, start: str | None, end: str | None) -> pd.Da
     return _resample(df, rule) if rule else df
 
 
-def _ccxt(exchange: str, pair: str, tf: str, start: str | None, end: str | None) -> pd.DataFrame:
-    try:
-        import ccxt
-    except ImportError as e:
-        raise DataError("ccxt not installed: run `make setup`") from e
-    ex = getattr(ccxt, exchange)({"enableRateLimit": True})
+def _ccxt(exchange: str, ticker: str, tf: str, start: str | None, end: str | None) -> pd.DataFrame:
+    ex = ccxt_client(exchange)
+    pair = ccxt_symbol(ex, ticker)
     since = int(pd.Timestamp(start or "2020-01-01", tz="UTC").timestamp() * 1000)
     until = int(pd.Timestamp(end, tz="UTC").timestamp() * 1000) if end else None
     rows: list[list] = []

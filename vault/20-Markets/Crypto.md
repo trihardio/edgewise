@@ -26,6 +26,10 @@ Config: `config/markets.yaml → crypto`.
 Holders and concentration, whale transfers, exchange in/outflows, smart-wallet behaviour, team/treasury
 wallet moves, contract permissions (mint/freeze authority, LP lock). Public data only.
 
+## Data quirks
+- Binance's spot list mixes in non-coins: tokenised stocks (`NVDAB`, `MSTRB`, … tagged `bStocks`), commodity tokens (`XAUT`, `PAXG`, tagged `tCommodities`) and stablecoins (`stablecoin`). The tags come from the product list behind binance.com's markets page, which is not part of Binance's documented API; the heatmap and the movers tape drop those tags, with a dated hand-kept fallback in `config/universe/crypto.yaml` (2026-11-23).
+- Binance's `percentage` is a rolling 24 hours, not a calendar day; the heatmap says so in its note.
+
 ## What moves crypto
 BTC dominance and macro liquidity · ETF flows · unlocks · listings/delistings · hacks/exploits ·
 regulation · funding/OI extremes and liquidation cascades · narrative rotation.

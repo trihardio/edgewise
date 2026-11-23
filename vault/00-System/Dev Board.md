@@ -32,6 +32,7 @@ tags: [system, dev]
 
 ## Done
 
+- [x] Concept library: 20 concept notes + [[Quant]] map (orderflow, AMT/TPO/VWAP, Elliott, Fibonacci, AMD, inducement, Orochi, quant maths) with figures measured on free Binance data (`scripts/concept_figures.py`, D-028)
 - [x] Screener section (Orion Terminal table): crypto perps on Binance/Bybit with OI, funding, trades, VLT; IDX/US daily screens; quick filters; Screener bot panel (`/api/screener`, D-025)
 - [x] Scaffold: agents (9 bots / 39 subagents / 5 workflows, since 8 / 38 / 5 (D-024)), vault, configs
 - [x] Agent Map (Mermaid) + n8n-style Agent Canvas

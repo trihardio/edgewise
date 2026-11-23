@@ -17,6 +17,7 @@ Claude reads it before planning and writes back what it learns.
 
 ## Knowledge
 - **Strategy frameworks:** [[ICT]] · [[SMC]] · [[Orderflow]] · [[Other Frameworks]] · [[Indicators|Indicator library]]
+- **Quant maths:** [[Quant]] (probability and statistics, linear algebra, calculus, stochastic calculus)
 - **Strategy rules** live in `strategies/*.yaml` (language: `docs/strategy-dsl.md`)
 - **Markets:** [[IDX]] · [[US]] · [[Crypto]]
 - [[Data Sources]] · [[Portfolio Rules]]

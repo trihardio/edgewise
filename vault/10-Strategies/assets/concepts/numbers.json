@@ -1,0 +1,215 @@
+{
+ "footprint": {
+  "window_utc": "2026-11-20 15:05\u201315:17",
+  "agg_trades": 38358,
+  "row_usd": 50.0,
+  "btc_volume": 1034.2,
+  "net_delta_btc": -367.7,
+  "bar_deltas": [
+   -0.9,
+   -8.3,
+   -0.2,
+   16.5,
+   8.9,
+   -19.9,
+   12.7,
+   -83.1,
+   -146.2,
+   -28.2,
+   -61.8,
+   -57.2
+  ],
+  "price_move": -993.2,
+  "imbalance_cells": 18,
+  "stacked_runs_3plus": 1,
+  "window_poc": 61000.0,
+  "figure": "footprint-btc-1m.png"
+ },
+ "session": {
+  "day": "2026-11-20",
+  "row_usd": 100.0,
+  "open": 61986.73,
+  "close": 58951.51,
+  "high": 62639.52,
+  "low": 57778.35,
+  "range": 4861.2,
+  "poc": 59050.0,
+  "vah_1row": 61600.0,
+  "val_1row": 57800.0,
+  "vah_2row": 61700.0,
+  "val_2row": 57800.0,
+  "tpo_poc": 61750.0,
+  "tpo_vah": 62700.0,
+  "tpo_val": 59200.0,
+  "vwap_close": 60091.2,
+  "vwap_sd_close": 1417.8,
+  "close_vs_vwap_sd": -0.8,
+  "pct_1m_closes_within_1sd": 57.6,
+  "pct_1m_closes_within_2sd": 95.2,
+  "ib_high": 62255.12,
+  "ib_low": 61950.0,
+  "ib_share_of_range": 0.063,
+  "range_extension": "both",
+  "single_print_rows": 10,
+  "tpo_periods": 48,
+  "day_delta_btc": -3676.3,
+  "day_volume_btc": 38125.9,
+  "figure": "session-profile-btc.png"
+ },
+ "delta_estimate": {
+  "1m_day": {
+   "bars": 1440,
+   "pearson_r": 0.629,
+   "sign_agreement_pct": 64.1,
+   "cvd_corr": 0.966
+  },
+  "1h_since_2024": {
+   "bars": 25368,
+   "pearson_r": 0.425,
+   "sign_agreement_pct": 65.3,
+   "cvd_corr": -0.779
+  },
+  "figure": "delta-real-vs-estimate.png"
+ },
+ "returns": {
+  "days": 3384,
+  "from": "2017-08-18",
+  "to": "2026-11-22",
+  "mean_log_pct": 0.0786,
+  "sd_pct": 3.517,
+  "skew": -0.95,
+  "excess_kurtosis": 15.99,
+  "t_nu": 2.33,
+  "days_beyond_4sd": 19,
+  "normal_expects_beyond_4sd": 0.21,
+  "days_beyond_3sd": 55,
+  "normal_expects_beyond_3sd": 9.1,
+  "worst_day_pct": -50.3,
+  "best_day_pct": 20.3,
+  "mean_simple_minus_mean_log_pct": 0.0613,
+  "half_variance_pct": 0.0619,
+  "realized_vol_last_365d_pct": 44.3,
+  "figure": "btc-return-distribution.png"
+ },
+ "arrivals": {
+  "seconds": 720,
+  "mean_per_s": 53.27,
+  "var_per_s": 5745.6,
+  "dispersion_index": 107.8,
+  "gamma_shape": 0.499,
+  "gamma_scale": 106.85,
+  "zero_seconds_pct": 0.4,
+  "poisson_zero_pct": 0.0,
+  "figure": "trade-arrivals-btc.png"
+ },
+ "greeks": {
+  "C": 10.45,
+  "delta": 0.637,
+  "gamma": 0.0188,
+  "theta_per_day": -0.0176,
+  "figure": "call-greeks.png"
+ },
+ "hedging": {
+  "16": {
+   "mean": 1.55,
+   "pct_profit": 100.0,
+   "p5": 0.6,
+   "p95": 2.65,
+   "theory_C_impl_minus_C_real_fv": 1.57
+  },
+  "20": {
+   "mean": -0.02,
+   "pct_profit": 47.9,
+   "p5": -0.75,
+   "p95": 0.71,
+   "theory_C_impl_minus_C_real_fv": 0.0
+  },
+  "24": {
+   "mean": -1.57,
+   "pct_profit": 0.1,
+   "p5": -3.07,
+   "p95": -0.45,
+   "theory_C_impl_minus_C_real_fv": -1.58
+  },
+  "premium": 10.45,
+  "figure": "delta-hedge-pnl.png"
+ },
+ "pca": {
+  "days": 365,
+  "pc1_share_pct": 83.3,
+  "pc2_share_pct": 4.5,
+  "pc1_loadings": {
+   "BTC": 0.363,
+   "ETH": 0.362,
+   "SOL": 0.363,
+   "BNB": 0.345,
+   "XRP": 0.356,
+   "DOGE": 0.355,
+   "ADA": 0.355,
+   "AVAX": 0.329
+  },
+  "mean_pairwise_corr": 0.809,
+  "min_pair": 0.713,
+  "eff_bets_equal_weight": 1.43,
+  "figure": "crypto-correlation-pca.png"
+ },
+ "retracements": {
+  "zigzag_5pct": {
+   "legs": 1537,
+   "median": 1.0,
+   "share_below_1": 49.8,
+   "share_0382_0786": 30.6,
+   "fib_vs_flanks": {
+    "0.382": {
+     "within_0.02": 26,
+     "flank_avg": 26.5
+    },
+    "0.5": {
+     "within_0.02": 50,
+     "flank_avg": 43.5
+    },
+    "0.618": {
+     "within_0.02": 52,
+     "flank_avg": 52.5
+    },
+    "0.786": {
+     "within_0.02": 59,
+     "flank_avg": 50.5
+    }
+   }
+  },
+  "zigzag_10pct": {
+   "legs": 331,
+   "median": 1.048,
+   "share_below_1": 48.9,
+   "share_0382_0786": 27.5,
+   "fib_vs_flanks": {
+    "0.382": {
+     "within_0.02": 7,
+     "flank_avg": 6.5
+    },
+    "0.5": {
+     "within_0.02": 12,
+     "flank_avg": 8.5
+    },
+    "0.618": {
+     "within_0.02": 12,
+     "flank_avg": 10.0
+    },
+    "0.786": {
+     "within_0.02": 8,
+     "flank_avg": 6.5
+    }
+   }
+  },
+  "figure": "retracement-depths-btc.png"
+ },
+ "amd": {
+  "up_days": 535,
+  "low_before_high_pct": 89.5,
+  "shuffled_low_before_high_pct": 89.9,
+  "median_dip_share_of_range": 0.137,
+  "shuffled_median_dip_share": 0.163,
+  "period": "2023-12-31 to 2026-11-22"
+ }
+}

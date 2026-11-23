@@ -46,6 +46,10 @@ Start free, upgrade only where data quality blocks a decision.
   day before (`ui/src/home/QuotePanel.tsx`).
 - **No free order book, running trade, broker or foreign-flow data for IDX/US** (yfinance has none). Home shows free
   substitutes instead (D-018). Binance's public REST has a crypto order book, but Home keeps one layout for all markets.
+- **Binance klines carry taker-buy volume** (field 9, `taker_buy_base_asset_volume`): real per-bar delta =
+  `2 × taker_buy − volume`, free, every timeframe (checked 2026-11-24). ccxt's `fetch_ohlcv` drops the field, and
+  Bybit's kline has no such field. aggTrades `m = true` means the buyer was the maker, i.e. an aggressive **sell**;
+  `startTime`/`endTime` must be within 1 hour, then page with `fromId`. See [[Delta]].
 - **IDX ARA/ARB rules change often** (ARB cut April 2025, 7% from 2026-10-19, symmetric from 2027-01-01). Bands live in
   `config/markets.yaml` with `valid_until`; news sites (bisnis.com, ajaib.co.id) answer 403 to WebFetch, so check
   search snippets or BEI directly.

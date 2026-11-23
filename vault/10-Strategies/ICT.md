@@ -26,7 +26,7 @@ The **Codify as** column is the starting point for the detector in `src/edgewise
 | [[Draw on Liquidity]] (DOL) | Where price is most likely heading next | Nearest untapped HTF liquidity or unfilled HTF imbalance in bias direction |
 | [[Kill Zones]] | Time windows with the highest probability of moves (NY time) | Session windows from `config/markets.yaml → ict_killzones` |
 | [[Silver Bullet]] | FVG entry inside fixed 1-hour windows (e.g. 10–11 NY) after a sweep | Window + sweep + MSS + first FVG |
-| [[Power of Three]] (AMD) | Accumulation → manipulation → distribution within a daily/weekly candle | Open-relative: early move against bias, then expansion with bias |
+| [[Power of Three]] (AMD) | Accumulation → manipulation → distribution within a daily/weekly candle | Open-relative: early move against bias, then expansion with bias. Measured 2026-11-24: the shape is as common as chance on BTC |
 | [[Opening Prices]] | Midnight (00:00 NY), daily, weekly opens as reference levels; NDOG/NWOG gaps | From `ta.sessions` |
 | [[SMT Divergence]] | Correlated assets fail to confirm each other's high/low | Compare swings across pairs (ES/NQ, BTC/ETH) within a window |
 | [[Balanced Price Range]] (BPR) | Overlap of opposing FVGs | Intersection of a bullish and a bearish FVG |

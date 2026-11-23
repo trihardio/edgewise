@@ -339,3 +339,16 @@ clearly what is going on", for example "reading a text has a web crawler animati
 - **Not tested live:** a real paid run was not started for this (the auto-mode guard blocked it, and runs spend plan usage). Verified
   with unit tests, a real captured event sample, and the Desk driven by a scripted stream. The first real run is the final check.
 
+## D-028 · Concept notes are measured, not asserted (2026-11-24)
+- **What:** 20 concept notes in `10-Strategies/Concepts/` plus a [[Quant]] map, asked for by Rassam: orderflow (delta, CVD,
+  footprint, imbalance, absorption, exhaustion, delta flow profile), volume profile, VWAP, Market Profile (TPO), Auction Market
+  Theory, Elliott Wave, Fibonacci retracement, Power of Three (AMD), inducement, the Orochi framework, and probability and
+  statistics, linear algebra, calculus and stochastic calculus for trading.
+- **Why measured:** a claim like "price respects the 0.618" or "AMD is how up days form" is testable, so each note carries a
+  number from free Binance data, made by `scripts/concept_figures.py` (figures and `numbers.json` in
+  `10-Strategies/assets/concepts/`). Results that cut against the folklore are kept: no clustering at Fibonacci levels on BTC 4h,
+  the AMD shape as common as random ordering, BTC's mean daily return t = 1.30.
+- **Orochi:** a paid course with no public rules; the note records public claims only and maps its three questions onto
+  Edgewise's own notes. It is not their method.
+- **Found on the way:** Binance klines carry taker-buy volume, so real bar delta is free (the OHLCV estimate gets the sign wrong
+  about 1 bar in 3); `risk.yaml → correlation` is not enforced in code. Both filed in [[Ideas]], not built: no app change was asked for.

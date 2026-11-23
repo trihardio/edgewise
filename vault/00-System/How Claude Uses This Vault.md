@@ -13,7 +13,7 @@ and what failed. Prompts stay short because the knowledge lives here.
 |---|---|
 | Any task | this note, [[Decision Log]], [[Roadmap]] |
 | Research a symbol | `20-Markets/<market>`, `30-Research/<symbol>` (if it exists), [[Data Sources]] |
-| Design or change a strategy | [[ICT]] / [[SMC]] / [[Orderflow]] / [[Other Frameworks]], `10-Strategies/Concepts/*`, existing specs in `10-Strategies/Strategies` |
+| Design or change a strategy | [[ICT]] / [[SMC]] / [[Orderflow]] / [[Other Frameworks]] / [[Quant]], `10-Strategies/Concepts/*`, existing specs in `10-Strategies/Strategies` |
 | Write strategy code | the strategy spec, the concept notes it links, `config/markets.yaml` |
 | Backtest | the spec, [[Data Sources]], `config/risk.yaml → backtest_gates` |
 | Trade plan | [[Portfolio Rules]], `30-Research/<symbol>`, recent `50-Journal/Trades` (behaviour patterns) |

@@ -3,7 +3,8 @@
 
     make dev
 
-On every save under agents/, workflows/, config/ → validate + regenerate Agent Map + Agent Canvas.
+On every save under agents/, workflows/, config/ and the vault's knowledge folders → validate + regenerate
+Agent Map + Agent Canvas (a new note no agent reads shows up as a warning).
 On every save under strategies/ → validate that strategy on synthetic data (fast, offline).
 No dependencies; polls every second. Ctrl-C to stop.
 """
@@ -16,7 +17,7 @@ import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-WATCH_FRAMEWORK = ["agents", "workflows", "config"]
+WATCH_FRAMEWORK = ["agents", "workflows", "config", "vault/10-Strategies", "vault/20-Markets", "vault/80-Data-Sources"]
 WATCH_STRATEGIES = ["strategies"]
 PY = sys.executable
 

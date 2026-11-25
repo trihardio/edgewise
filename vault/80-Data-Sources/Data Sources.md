@@ -24,6 +24,43 @@ Start free, upgrade only where data quality blocks a decision.
 | TradingView signals | TradingView alerts → webhook | See D-003 |
 
 ## Known quirks (append as you find them)
+- **Per-stock analysis sources (2026-11-25):** 19 `www.idx.id` endpoints checked live (company profile, financial-report
+  xlsx, calendar, special notation, monitoring board, UMA, suspension, >1%/>5% holder files, free-float files, index
+  constituents, broker list) plus Yahoo quirks for USD reporters (BUMI: `priceToBook` 30,999, no `Operating Cash Flow` row
+  for direct-method filers). Details: [[IDX Stock Analysis Sources]].
+- **Google News RSS returns at most 100 headlines per query** (2026-11-25): one `when:90d` query for BUMI reached back only
+  one month. Edgewise asks week by week past 7 days (13 queries for 90 days; no BUMI week hit 100). 13 at once drew a rate
+  limit, so at most 3 run in parallel. A search for the ticker alone misses most news ("AAPL" vs "Apple"): ask for both.
+- **"BUMI" also finds Bumi Atsiri (BUAT), another company**: a headline that names neither the ticker in capitals nor the
+  company's core name ("Bumi Resources") is flagged `about: false` and left out of summaries (196 of 549 for BUMI).
+- **Rassam's Mac resolves names through a local proxy (127.0.2.2, a VPN or relay app) that sometimes drops lookups** for
+  some hosts (news.google.com and bing.com failed while www.idx.id resolved, 2026-11-25); the next try a second later
+  worked. `news._pull` retries a network error once after 1.5 s; a total failure is reported, never cached as "no news".
+- **The exchange's daily summary has no opening price for many stocks** (measured 2026-11-25 on `www.idx.id`
+  `GetStockSummary`). `OpenPrice` is 0 on 94% of traded rows through Q3 2024 (only about 45 large names have one), 44%
+  in Q1 2025 and about 24% now; among stocks trading Rp10bn or more a day it is 60 to 70% before 2025 and 2 to 4% since.
+  High, low and close are always given. Never read a zero open as "did not trade": check volume. Edgewise fills the
+  open from Yahoo's bar rescaled to the exchange's close (within half a tick on 99.7% of 299,560 rows with both) and
+  flags the rest (`open_known` in `src/edgewise/brief/data.py`). Reading a zero as "no trade" flattened 36% of liquid
+  bars and went unnoticed for a day ([[IDX Brief Picks]], correction of 2026-11-25).
+- **Yahoo blanks option quotes overnight** (measured 2026-11-24 on `^NDX`): bid and ask were present at 23:30 UTC, 2.5
+  hours after the US close, and all zero by 05:40 UTC. Its `impliedVolatility` column is then a placeholder (0.002 to
+  0.5). Last-trade prices cannot replace the quotes: 2 of 16 expiries had enough trades in the session's last 90 minutes.
+  Fix in `src/edgewise/quant/vol.py`: save each live surface, serve the saved one with its time (D-037).
+- **Yahoo's option `impliedVolatility` is jagged even with live quotes** (a 44% value between 28% neighbours on a
+  144-day `^NDX` expiry): it comes from last trades. Solve from the bid/ask midpoint instead. `^SPX` chains had too few
+  two-sided quotes to fit put-call parity.
+- **FRED and ALFRED time out for scripts** (`fredgraph.csv`, `alfred…/downloaddates`, 2026-11-24): no keyless route. The
+  free FRED API key would open credit spreads (ICE BofA OAS) and release dates. Until then: yields and real yields come
+  from the US Treasury's daily CSV (works without a key), volatility indices from Yahoo.
+- **imf.org returns 403 to scripts** (DataMapper API, Akamai). Do not get round it with a browser User-Agent. DBnomics
+  mirrors the IMF's WEO but its newest edition is April 2025 (`WEO:latest` redirects there). The World Bank API is open
+  and current (updated 2026-11-11) but has no projections; its central-government debt and budget series are sparse
+  (Indonesia's last value is 2009; China and Japan have none).
+- **CFTC public reporting works without a key** (Socrata): Legacy `6dca-aqww`, Traders in Financial Futures `gpe5-46if`,
+  Disaggregated `72hh-3qpy`. The Disaggregated short column for swap dealers is spelled `swap__positions_short_all`.
+- **Forex Factory's weekly export** (`nfs.faireconomy.media/ff_calendar_thisweek.json`) has forecast and previous, no
+  actual value, and only the current week (`nextweek` is 404). Fetch it at most hourly.
 - **Yahoo has no premarket volume** (measured 2026-11-23, NY premarket): the gainers table's "Volume" is a full-session
   volume (KYMR 1.279M = its 2026-11-20 volume) and 1-minute premarket bars carry volume 0. Its "Change %" before the
   open IS the premarket move vs the previous close (`marketState` PRE, `preMarketChangePercent`).
@@ -38,14 +75,73 @@ Start free, upgrade only where data quality blocks a decision.
 - **TradingView Desktop + CDP**: launching any Electron app from a Claude Code shell needs `env -u ELECTRON_RUN_AS_NODE`,
   or it starts as Node ("bad option: --remote-debugging-port"). TradingView quits on its own now and then; the debug port
   is gone until it is relaunched with the flag. Its eval tool does not await promises (store results on `window`, read back).
+- **TradingView drawings come from the web chart, not the Desktop app** (2026-11-24): the Desktop build rejects the debug flag,
+  so `scripts/pull_tradingview_drawings.mjs` drives the web chart in a Chrome started with `--remote-debugging-port=9222` and a
+  separate profile. TradingView allows one session per account, so close it on every other device first or the pull is logged
+  out. Read each drawing's raw `state(false).points` (`time_t` + `offset` + `interval`) and the symbol's `mintick`. The
+  on-screen coordinates snap to the visible timeframe (392 drawings first came out with month-start times). Result:
+  `config/tradingview/drawings-2026-11-24.json`; the app reads it through `/api/tv-drawings` (D-026).
+- **TradingView Desktop: one session per account.** Opening the account on a phone or another browser shows "Session disconnected" on the Mac
+  chart (and the other way round); "Connect" ends the other device's session. A drawing deleted through the API reaches the cloud layout only
+  after `TradingViewApi.saveChartToServer(cb)` (callback returned ok; `layout_list` still showed the old `modified` date, so reload the other
+  device to check). Drawings belong to the exact symbol: `BYBIT:XRPUSDT.P` is not `BINANCE:XRPUSDT.P`. `shape.getPoints()` is empty for some
+  shapes (SOL and TAO Fibs, most ETH drawings), so overlap there cannot be confirmed from the API; use a screenshot. Found 2026-11-24.
  
 - **yfinance prices are dividend/split-adjusted** (`auto_adjust=True` in `data/market.py`): older bars sit below what
   traded. BBCA's 52-week high reads 8,033 adjusted (2026-11-24), which is not a price that ever printed; recent bars match
   Stockbit exactly. Levels and 52-week figures from far back carry this offset.
 - **Daily bars are stamped 00:00 UTC on their own date.** Format their dates in UTC: in New York time they fall on the
   day before (`ui/src/home/QuotePanel.tsx`).
+  The same stamp means a daily bar only counts as closed for the Screener's learning loop about 15 h after the real
+  IDX close (late, never early, so no lookahead); the hunt's own closed-bar rule is 16:15 Jakarta (`screener/hunt.py`).
+- **Perp-only Binance coins** (1000PEPE, EVAA…) have no spot pair, so a spot symbol fails with `BadSymbol`; the hunt then
+  reads the perp's own bars (`BINANCE:XUSDT.P` loads through `load_ohlcv`). Found 2026-11-24: 8 of 30 shortlisted coins.
+- **Screener tables after a restart** come from `data/cache/screener/<name>.json` (marked stale) until the first rebuild
+  ends; crypto fetches 289 five-minute candles for ~520 coins, and the API reloads on every `src/` edit, so a new column
+  can be missing from the live table for a minute or more after a code change.
 - **No free order book, running trade, broker or foreign-flow data for IDX/US** (yfinance has none). Home shows free
   substitutes instead (D-018). Binance's public REST has a crypto order book, but Home keeps one layout for all markets.
+  - **Correction, 2026-11-24 (the line above stays as written):** IDX **foreign-flow data is available for free**: the exchange's own
+    daily stock summary on `www.idx.id` lists foreign buy and sell per stock (see the `www.idx.id` entry below, D-038). Order book,
+    running trade and **broker** data for IDX are still not free. The US part of that line was not rechecked.
+  - **Second correction, 2026-11-25 (lines above stay as written):** the same daily stock summary also carries the **best
+    bid and offer queued at the close** (`Bid`, `BidVolume`, `Offer`, `OfferVolume`) for every stock: checked on 2020-11-24,
+    2023-11-24, 2025-11-24 and 2026-11-24, about 90% of stocks filled (raw prices, not split-adjusted; one level, no depth,
+    no intraday). `GetBrokerSummary` on `www.idx.id` gives **market-wide** totals per broker (88 on 2026-11-24: volume,
+    value, trade count; no direction, no per-stock split). Still not free: per-stock broker buy/sell, running trade, L2 depth.
+- **`www.idx.id`: the exchange's own daily summaries, free** (found and checked 2026-11-24, D-038). `www.idx.co.id` answers scripts
+  with HTTP 403; `www.idx.id` serves the same public site and answers a plain request (client named "Edgewise", no login, no special
+  headers). **Rassam has not reviewed this source yet**: the endpoints are undocumented and their terms of use were not checked.
+  - `/primary/TradingSummary/GetStockSummary?length=9999&start=0&date=YYYYMMDD`: one row per stock listed THAT day (756 on 2021-11-23,
+    945 on 2026-11-23, so delisted stocks are in past days): `Previous` (the reference price, already adjusted for splits and rights),
+    open, high, low, close, `Volume`, `Value` (rupiah), `Frequency` (trades), `ForeignBuy` and `ForeignSell` (**shares**, not rupiah),
+    `ListedShares`, best bid and offer. A holiday returns zero rows.
+  - `/primary/TradingSummary/GetIndexSummary?...`: 46 indices; `COMPOSITE` has previous, high, low, close (no open). It fills the days
+    where Yahoo's `^JKSE` bar has volume but no close (23 Nov 2026: official close 5,215.85).
+  - `/primary/TradingSummary/GetBrokerSummary?...`: each broker's TOTAL value for the day only. No per-stock rows and no buy/sell split,
+    so it is not a broker summary in the bandarmology sense.
+  - How Edgewise uses it (`src/edgewise/brief/data.py`): each date fetched once, one request a second, kept in
+    `data/cache/brief/idx_official.parquet` and `idx_index.parquet` (1,200 sessions from 2021-11-23, 982 stock codes). Prices are
+    back-adjusted with `Previous` (172 corporate-action days); adjusted closes equal Yahoo's on all 1,200 sessions for BBCA and TLKM.
+    Cash dividends are not adjusted.
+  - Foreign flow in rupiah is a proxy: shares × close. Against news totals: 23 Nov 2026 ours −Rp746B, InvestorTrust −Rp673B; 17 Nov
+    −Rp428.5B, Kontan (regular market) −Rp440.13B. Sources also disagree with each other (regular market vs all markets).
+  - When the exchange publishes a day's summary after the close was not measured; the brief's writer retries every 20 minutes
+    from 16:35 Jakarta until it is there.
+  - To stop using it: delete those two parquet files; the brief falls back to Yahoo's bars (no foreign flow, today's listed stocks only).
+- **Per-stock broker summary (which broker bought and sold) is still not free.** An Indo Premier page documented by a third party
+  (github.com/fzn0x/idx) returned HTTP 502 on two tries and reads a broker's own site: an unverified lead, not used.
+- **Market headline feeds that answer a plain request** (fetched 2026-11-24): Bloomberg `https://feeds.bloomberg.com/markets/news.rss`
+  (titles and links; articles are paywalled), CNBC `…/id/100003114/device/rss/rss.html`, CNBC Indonesia `/market/rss`, Kontan
+  `investasi.kontan.co.id/rss`, IDX Channel, Antara, Katadata, Bloomberg Technoz, WSJ markets, FT markets, and Google News RSS search
+  (`site:reuters.com`, `site:bloomberg.com`, "IHSG ditutup"). Reuters has no public feed; Bisnis.com, Investor.id and Investing.com
+  pages refuse scripts. The brief's list is `config/brief.yaml → headlines.feeds`.
+- **Per-symbol news search** (`news.search`, measured 2026-11-25): Google News RSS (the ticker OR the company name),
+  Bing News RSS (`bing.com/news/search?q=…&format=rss`, about 10 newest per query, answers a plain request), and for IDX
+  stocks the exchange's own announcements: `www.idx.id/primary/ListedCompany/GetAnnouncement?kodeEmiten=INET&emitenType=*&indexFrom=0&pageSize=100&dateFrom=YYYYMMDD&dateTo=YYYYMMDD&lang=id&keyword=`
+  (plain request, JSON: `Replies[].pengumuman.PerihalPengumuman`, `TglPengumuman` in Jakarta time, `attachments[].FullSavePath`
+  PDFs; 73 for INET in 90 days). Same caveat as the other `www.idx.id` endpoints: undocumented, terms not checked.
+  Yahoo's headline RSS answered HTTP 429 on the first try: not used.
 - **Binance klines carry taker-buy volume** (field 9, `taker_buy_base_asset_volume`): real per-bar delta =
   `2 × taker_buy − volume`, free, every timeframe (checked 2026-11-24). ccxt's `fetch_ohlcv` drops the field, and
   Bybit's kline has no such field. aggTrades `m = true` means the buyer was the maker, i.e. an aggressive **sell**;
@@ -53,3 +149,23 @@ Start free, upgrade only where data quality blocks a decision.
 - **IDX ARA/ARB rules change often** (ARB cut April 2025, 7% from 2026-10-19, symmetric from 2027-01-01). Bands live in
   `config/markets.yaml` with `valid_until`; news sites (bisnis.com, ajaib.co.id) answer 403 to WebFetch, so check
   search snippets or BEI directly.
+- **Yahoo's newest IDX session can have a NaN close with volume** (found 2026-11-24, for the 23 Nov 2026 session of IDX:AYAM).
+  The research pack takes that session's close from the last 1-minute bar (520 at 16:10) and says so in its `notes`.
+- **Yahoo 1-minute bars for IDX cover about 95% of the day's volume** (the closing auction is missing), and Yahoo keeps only 7 days
+  of 1-minute bars. The pack's flow section is built from them, so it is a stand-in (D-032).
+- **Crypto position cost uses Yahoo `<COIN>-USD`** (all-venue daily volume in USD ÷ close = coins; `circulatingSupply` as the share
+  count). It is dropped when Yahoo's price differs from the venue's by over 5% (reused tickers); `1000PEPE`-style tickers are scaled ×1000.
+  PEPE has no Yahoo match, so it has no cost section. Bybit candles have no taker-buy split, so Bybit symbols have no flow section.
+  See [[Position Cost Distribution]].
+- **Stockbit / TradingView IDX volume is in lots (100 shares); Yahoo's is in shares.** CreepyStocks-style money figures marked "M" are
+  millions of **lots × price**, so ×100 for rupiah (AYAM 23 Nov 2026: gross flow 189.09M ≈ 380K lots × ~498 = Rp18.9B against ~Rp19.4B
+  traded; Big Money 5D 242.78M = Rp24.3B). RVOL: volume ÷ the 20-session average **including today** (TradingView's Volume MA) matches
+  exactly (38,000,200 ÷ 35,930,740 = 1.0576).
+- **Forex and commodities on Yahoo (checked 2026-11-24 with yfinance in `.venv/bin/python`; see [[Forex]] and [[Commodities]]):**
+  - **No spot gold.** `XAUUSD=X` returns 0 bars; gold is COMEX front-month futures `GC=F` (87 hourly bars over 5 days). Edgewise maps `COMEX:GC1!` to it.
+  - **Roll gaps.** Continuous front-month series (`GC=F`, `CL=F`, `SI=F`, ...) are not back-adjusted: price jumps at each contract roll (contango or backwardation), so a long daily backtest includes fake gaps. The largest 1d moves in `GC=F` over 2 years were 10.8% (2026-01-30), 6.1% and 5.9%; not all are rolls (unverified which). Check the roll dates before trusting a gap.
+  - **FX volume is 0.** `EURUSD=X` hourly volume sums to 0, so volume, VWAP-by-volume, volume profile and RVOL mean nothing on FX (spot FX has no central tape). `GC=F` does carry volume (941,381 over 5 days of hourly bars).
+  - **CME data is delayed.** yfinance `info["exchangeDataDelayedBy"]` is 10 (minutes) for `GC=F` (exchange CMX) and `CL=F`, 0 for `EURUSD=X`. This matches CME's own policy of quotes delayed at least 10 minutes (https://www.cmegroup.com/trading/about-quotes.html, https://www.cmegroup.com/market-data/delayed-quotes.html). Fine for research and forward tests, not for tick-accurate entries.
+  - **Intraday history limits (`GC=F`; `EURUSD=X` similar):** 1m accepted for 8 days, refused for 60d (0 bars); 5m accepted for 60d (13,690 bars from 2026-09-15), refused for 90d; 1h accepted for 730d (13,764 bars from 2024-07-03), refused for 800d. `EURUSD=X` 1h for 730d gave 17,294 bars. Deeper history needs another source.
+  - **Daily bar quality by year (Yahoo, counted 2026-11-26 for [[Range Forecast]]).** Flat bars (High = Low) carry no range and are dropped, never read as zero range. `GC=F`: 90 to 121 flat bars a year from 2001 to 2007, 1 to 38 a year from 2008 to 2017, 35 in 2018, 28 in 2019, 2 in 2020, none from 2021, so gold starts 2020. `^JKSE`: every bar flat from 1990 to 1994 and 103 of 246 in 1995, so IHSG starts 1996. `^GSPC`: every bar flat from 1928 to at least 1938 (the count I read stopped there; the first clean year was not pinned down); Edgewise uses it from 1990, where the check found no bad year. `CL=F`: 2 bars in 2020 with a price at or below zero (the negative-oil days), dropped. `NQ=F`: 6 bars in 2003 with High or Low inside the open-close span. `ES=F`, `RTY=F`, `^NDX`, `BTC-USD`: clean. Yahoo's last `^JKSE` daily bar was one session behind on 2026-11-26 01:15 WITA (last bar 2026-11-24).
+  - **Crypto venues list gold and silver perps.** Binance and Bybit list `XAUUSDT.P` and `XAGUSDT.P` perpetuals that track spot gold and silver, with real volume and funding (listing seen in exchange product lists, not re-checked here: unverified). A 24/7 proxy for spot XAU/XAG; funding applies.

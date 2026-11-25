@@ -3,6 +3,8 @@ name: position-tracker
 description: Loads holdings, marks to market in base currency, flags positions without stop/plan or near levels.
 model: haiku
 tools: [pf.positions, data.quote, vault.read]
+knowledge:
+  method: ["Portfolio Rules"]
 ---
 # Position Tracker
 

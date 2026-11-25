@@ -1,18 +1,24 @@
-// News: three panels, US stocks, IDX stocks and crypto, each from its own free feeds (config/news.yaml via
+// News: four panels, US stocks, IDX stocks, crypto and forex & commodities, each from its own free feeds (config/news.yaml via
 // GET /api/news/{group}). Headlines are parsed, never read by a model, so this screen costs no Claude tokens.
 // Each panel refreshes every minute; headlines that arrived since the last refresh carry a dot.
-import { ExternalLink } from 'lucide-react'
+// Headlines of a high-impact kind (earnings, deals, legal, hacks, listings, macro…; rules in config/news.yaml) carry a
+// label and a rule, and the "Important" filter keeps only those. The search box finds news for one stock or coin
+// (GET /api/news/search), picked from the same type-ahead as the chart.
+import { ExternalLink, Newspaper, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
-import { api, useQuery, type Meta, type NewsFeed, type NewsGroup, type NewsItem } from '../api'
+import { api, useQuery, type Meta, type NewsAiSummary, type NewsFeed, type NewsGroup, type NewsItem, type NewsSearch, type NewsStory } from '../api'
 import { Notice, Skeleton } from '../components/ui'
-import { fmtDate, tickerOf } from '../lib/format'
+import { SymbolInput } from '../components/SymbolInput'
+import { ago, fmtDate, tickerOf } from '../lib/format'
 import { setState } from '../lib/store'
+import { NewsDesk } from './NewsDesk'
 import './news.css'
 
 const GROUPS: { id: NewsGroup; label: string }[] = [
   { id: 'us', label: 'US stocks' }, { id: 'idx', label: 'IDX stocks' }, { id: 'crypto', label: 'Crypto' },
+  { id: 'macro', label: 'Forex & commodities' },
 ]
-type Filter = 'all' | 'watchlist'
+type Filter = 'all' | 'important' | 'watchlist'
 
 function useNow(everyMs: number) {
   const [now, setNow] = useState(() => Date.now())
@@ -20,24 +26,33 @@ function useNow(everyMs: number) {
   return now
 }
 
-const ago = (t: number, now: number) => {
-  const m = Math.max(0, Math.round((now / 1000 - t) / 60))
-  return m < 1 ? 'now' : m < 60 ? `${m}m` : m < 48 * 60 ? `${Math.floor(m / 60)}h` : `${Math.floor(m / 1440)}d`
-}
 
-function Headline({ it, tz, now, fresh }: { it: NewsItem; tz: string; now: number; fresh: boolean }) {
+function Headline({ it, tz, now, fresh, onPick, picked }: {
+  it: NewsItem; tz: string; now: number; fresh: boolean; onPick?: (id: string) => void; picked?: boolean
+}) {
   return (
-    <li className="nw-item" data-fresh={fresh || undefined}>
+    <li className="nw-item" id={onPick ? `nw-${it.id}` : undefined} data-fresh={fresh || undefined} data-important={it.important || undefined}
+      data-other={it.about === false || undefined} aria-current={picked || undefined}>
       <p className="nw-meta">
         {it.published ? <time className="num" dateTime={new Date(it.published * 1000).toISOString()} title={fmtDate(it.published, tz, true)}>{ago(it.published, now)}</time>
           : <span>—</span>}
         <span>{it.source}</span>
+        {it.labels.slice(0, 2).map((l) => <span key={l} className="nw-label">{l}</span>)}
+        {it.about === false && <span className="nw-other" title="Names neither the ticker nor the company: probably another company">other company?</span>}
+        {it.important && <span className="sr-only">important</span>}
         {fresh && <span className="sr-only">new</span>}
       </p>
-      <a className="nw-title" href={it.url} target="_blank" rel="noreferrer noopener">
-        {it.title}<ExternalLink size={12} strokeWidth={1.8} aria-hidden="true" />
-      </a>
-      {it.summary && <p className="nw-sum">{it.summary}</p>}
+      {onPick
+        ? <p className="nw-title-row">
+            <button type="button" className="nw-title nw-pick" onClick={() => onPick(it.id)}>{it.title}</button>
+            <a className="nw-open" href={it.url} target="_blank" rel="noreferrer noopener" aria-label="Open the article" title="Open the article">
+              <ExternalLink size={13} strokeWidth={1.8} aria-hidden="true" />
+            </a>
+          </p>
+        : <a className="nw-title" href={it.url} target="_blank" rel="noreferrer noopener">
+            {it.title}<ExternalLink size={12} strokeWidth={1.8} aria-hidden="true" />
+          </a>}
+      {it.summary && !it.summary.startsWith(it.title) && <p className="nw-sum">{it.summary}</p>} {/* Google News repeats the headline */}
       {it.tags.length > 0 && (
         <p className="nw-tags">
           {it.tags.map((s) => (
@@ -50,6 +65,8 @@ function Headline({ it, tz, now, fresh }: { it: NewsItem; tz: string; now: numbe
     </li>
   )
 }
+
+const keep = (i: NewsItem, filter: Filter) => filter === 'all' || (filter === 'important' ? i.important : i.tags.length > 0)
 
 function Panel({ group, label, filter, tz, now }: { group: NewsGroup; label: string; filter: Filter; tz: string; now: number }) {
   const q = useQuery<NewsFeed>(`news:${group}`, () => api.news(group), 60_000)
@@ -64,7 +81,7 @@ function Panel({ group, label, filter, tz, now }: { group: NewsGroup; label: str
     seen.current = new Set([...(seen.current ?? []), ...ids])
   }, [data])
 
-  const items = (data?.items ?? []).filter((i) => filter === 'all' || i.tags.length > 0)
+  const items = (data?.items ?? []).filter((i) => keep(i, filter))
   const down = data?.sources.filter((s) => s.error) ?? []
   return (
     <section className="nw-panel" aria-labelledby={`nw-${group}`}>
@@ -86,7 +103,8 @@ function Panel({ group, label, filter, tz, now }: { group: NewsGroup; label: str
         )}
         {!data && !q.error && <div className="nw-skel">{[0, 1, 2, 3, 4].map((i) => <Skeleton key={i} h={54} />)}</div>}
         {data && items.length === 0 && (
-          <p className="nw-empty mute">{filter === 'watchlist' ? 'No headline names a watchlist symbol right now.' : 'No headlines from these feeds right now.'}</p>
+          <p className="nw-empty mute">{filter === 'watchlist' ? 'No headline names a watchlist symbol right now.'
+            : filter === 'important' ? 'Nothing important right now.' : 'No headlines from these feeds right now.'}</p>
         )}
         {items.length > 0 && (
           <ol className="nw-list">
@@ -98,22 +116,183 @@ function Panel({ group, label, filter, tz, now }: { group: NewsGroup; label: str
   )
 }
 
+const RANGES = [{ h: 72, label: '3 days' }, { h: 168, label: '1 week' }, { h: 720, label: '1 month' }, { h: 2160, label: '3 months' }, { h: 8760, label: '1 year' }]
+const PAGE = 400 // headlines drawn at once: a year of a big name is ~3,000
+const range = (h: number) => RANGES.find((r) => r.h === h)?.label ?? `${Math.round(h / 24)} days`
+
+function Stories({ stories, current, now, onPick }: { stories: NewsStory[]; current?: string; now: number; onPick: (id: string) => void }) {
+  const when = (st: NewsStory) => (st.first && st.last && ago(st.first, now) !== ago(st.last, now) ? `${ago(st.last, now)}–${ago(st.first, now)} ago` : st.last ? `${ago(st.last, now)} ago` : '')
+  return (
+    <>
+      <h3 className="label nw-dg-h">Key stories, important first</h3>
+      <ol className="nw-dg-stories">
+        {stories.map((st) => (
+          <li key={st.ids[0]} data-important={st.important || undefined} aria-current={(current !== undefined && st.ids.includes(current)) || undefined}>
+            <button type="button" onClick={() => onPick(st.ids[0])}>
+              <span className="nw-meta">
+                {st.labels.slice(0, 2).map((l) => <span key={l} className="nw-label">{l}</span>)}
+                <span className="num">{st.count > 1 ? `${st.count} outlets · ` : ''}{when(st)}</span>
+              </span>
+              <span className="nw-dg-st">{st.title}</span>
+            </button>
+          </li>
+        ))}
+      </ol>
+    </>
+  )
+}
+
+/** The right side while no headline is picked: Haiku's short read of every headline in the range (titles only, cached
+ *  6 hours per symbol and range on the server), then the code-ranked key stories. */
+function AiSummary({ data, symbol, hours, tz, now, onPick }: {
+  data: NewsSearch; symbol: string; hours: number; tz: string; now: number; onPick: (id: string) => void
+}) {
+  const q = useQuery<NewsAiSummary>(`news-ai:${symbol}:${hours}`, () => api.newsSummary(symbol, hours))
+  const [again, setAgain] = useState(false)
+  const redo = async () => { setAgain(true); try { await api.newsSummary(symbol, hours, true) } finally { setAgain(false); q.refresh() } }
+  const s = q.data
+  return (
+    <aside className="nw-digest" aria-label="Summary of all the news" aria-busy={!s && !q.error}>
+      <h3 className="label">What's happening · last {range(hours)}</h3>
+      {!s && q.error && <Notice title="The AI summary didn't load" action={<button type="button" className="btn btn-quiet btn-sm" onClick={q.refresh}>Try again</button>}>{q.error.message}</Notice>}
+      {!s && !q.error && <div className="nw-skel"><p className="mute">Haiku is reading the headlines…</p>{[0, 1, 2].map((i) => <Skeleton key={i} h={18} />)}</div>}
+      {s && !s.text && <p className="mute">No headlines about this symbol to summarise.</p>}
+      {s?.text && <div className="nw-ai selectable">{s.text.split('\n').filter((l) => l.trim()).map((l, i) => (
+        l.startsWith('- ') ? <p key={i} className="nw-ai-b">{l.slice(2)}</p> : <p key={i} className={/^(In short|Watch):/.test(l) ? 'nw-ai-k' : ''}>{l}</p>
+      ))}</div>}
+      {s?.text && (
+        <p className="nw-dg-note mute">
+          Written by Haiku from {s.headlines_used} of {s.headlines_total ?? s.headlines_used} headlines (titles only, important first),{' '}
+          {fmtDate(s.made_at, tz, true)}{s.cached ? ', saved copy' : ''}. Check the articles before acting.{' '}
+          <button type="button" className="linklike" disabled={again} onClick={redo}>{again ? 'Rewriting…' : 'Rewrite now'}</button>
+        </p>
+      )}
+      {data.digest && data.digest.stories.length > 0 && <Stories stories={data.digest.stories} now={now} onPick={onPick} />}
+    </aside>
+  )
+}
+
+/** The right side once a headline is picked: that story, then what all the headlines say (code-written, no AI). */
+function Digest({ data, picked, tz, now, onPick, onClose }: {
+  data: NewsSearch; picked: NewsItem; tz: string; now: number; onPick: (id: string) => void; onClose: () => void
+}) {
+  const g = data.digest
+  const same = g?.stories.find((st) => st.ids.includes(picked.id))
+  return (
+    <aside className="nw-digest" aria-label="Summary">
+      <div className="nw-dg-head">
+        <p className="nw-meta">
+          {picked.published && <time className="num" title={fmtDate(picked.published, tz, true)}>{ago(picked.published, now)}</time>}
+          <span>{picked.source}</span>
+          {picked.labels.map((l) => <span key={l} className="nw-label">{l}</span>)}
+        </p>
+        <button type="button" className="btn btn-quiet btn-sm" onClick={onClose} aria-label="Close the summary" title="Close the summary"><X size={14} strokeWidth={1.8} aria-hidden="true" /></button>
+      </div>
+      <h3 className="nw-dg-title">{picked.title}</h3>
+      <p className="nw-dg-links">
+        <a className="btn btn-quiet btn-sm" href={picked.url} target="_blank" rel="noreferrer noopener"><ExternalLink size={13} strokeWidth={1.8} aria-hidden="true" />Open the article</a>
+        {same && same.count > 1 && <span className="mute">Same story from {same.count} outlets</span>}
+        {picked.about === false && <span className="nw-other">Probably another company: left out of the summary</span>}
+      </p>
+      {g ? (
+        <>
+          <h3 className="label nw-dg-h">What's happening</h3>
+          {g.lines.map((l) => <p key={l} className="nw-dg-line">{l}</p>)}
+          <Stories stories={g.stories} current={picked.id} now={now} onPick={onPick} />
+          <p className="mute nw-dg-note">Grouped and ranked by code from the headlines (keyword labels, outlet count, date), not read by an AI: open the article for the facts.</p>
+        </>
+      ) : <p className="mute">No summary from this server version.</p>}
+    </aside>
+  )
+}
+
+/** News about one stock or coin: Google News plus the group feeds, up to 3 months back, newest first. Picking a
+ *  headline splits the panel: the list stays on the left, the summary of all of it opens on the right. */
+function Results({ symbol, filter, tz, now, onClear, hours, setHours }: {
+  symbol: string; filter: Filter; tz: string; now: number; onClear: () => void; hours: number; setHours: (h: number) => void
+}) {
+  const [pick, setPick] = useState<string | null>(null)
+  const [shown, setShown] = useState(PAGE)
+  useEffect(() => { setPick(null); setShown(PAGE) }, [symbol, hours])
+  const q = useQuery<NewsSearch>(`news-search:${symbol}:${hours}`, () => api.newsSearch(symbol, hours), 300_000)
+  const items = (q.data?.items ?? []).filter((i) => filter !== 'important' || i.important) // search results name no watchlist symbol
+  const picked = pick ? q.data?.items.find((i) => i.id === pick) : undefined
+  const choose = (id: string) => { setPick(id); requestAnimationFrame(() => document.getElementById(`nw-${id}`)?.scrollIntoView({ block: 'nearest' })) }
+  return (
+    <section className="nw-panel" aria-labelledby="nw-search-h">
+      <header className="nw-head">
+        <h2 id="nw-search-h">News for <span className="num">{tickerOf(symbol)}</span></h2>
+        <span className="nw-head-r">
+          <span className="nw-grp" role="group" aria-label="How far back">
+            {RANGES.map((r) => <button key={r.h} type="button" className="tb-btn" aria-pressed={hours === r.h} onClick={() => setHours(r.h)}>{r.label}</button>)}
+          </span>
+          <span className="mute num">{q.data ? `${items.length} in the last ${range(hours)}` : ''}</span>
+          <button type="button" className="btn btn-quiet btn-sm" onClick={onClear} aria-label="Clear search" title="Clear search"><X size={14} strokeWidth={1.8} aria-hidden="true" /></button>
+        </span>
+      </header>
+      <p className="nw-sources mute">
+        {symbol} · {q.data?.sources?.length
+          ? q.data.sources.map((x) => (x.error ? `${x.name} didn't answer` : `${x.name} ${x.count}`)).join(' · ')
+          : 'Google News, Bing News, IDX announcements and the free feeds'} · pick a headline to read its story
+      </p>
+      <div className="nw-split" data-open={q.data && q.data.items.length > 0 ? true : undefined}>
+        <div className="nw-scroll" aria-live="polite">
+          {!q.data && q.error && (
+            <Notice title="The search didn't load" action={<button type="button" className="btn btn-quiet btn-sm" onClick={q.refresh}>Try again</button>}>{q.error.message}</Notice>
+          )}
+          {!q.data && !q.error && <div className="nw-skel">{hours > 2160 && <p className="mute">A year of news is up to 53 searches: the first load can take 30–40 s for a big name, then it is kept 30 minutes.</p>}{[0, 1, 2, 3, 4].map((i) => <Skeleton key={i} h={54} />)}</div>}
+          {q.data && items.length === 0 && (
+            <p className="nw-empty mute">{filter === 'important' && q.data.items.length > 0 ? `No important headline about this symbol in the last ${range(hours)}.` : `No headlines about this symbol in the last ${range(hours)}.`}</p>
+          )}
+          {items.length > 0 && <ol className="nw-list">{items.slice(0, shown).map((it) => <Headline key={it.id} it={it} tz={tz} now={now} fresh={false} onPick={choose} picked={it.id === pick} />)}</ol>}
+          {items.length > shown && <button type="button" className="btn btn-quiet btn-sm nw-more" onClick={() => setShown((n) => n + PAGE)}>Show {Math.min(PAGE, items.length - shown)} more of {items.length - shown}</button>}
+        </div>
+        {q.data && q.data.items.length > 0 && (picked
+          ? <Digest data={q.data} picked={picked} tz={tz} now={now} onPick={choose} onClose={() => setPick(null)} />
+          : <AiSummary data={q.data} symbol={symbol} hours={hours} tz={tz} now={now} onPick={choose} />)}
+      </div>
+    </section>
+  )
+}
+
 export default function NewsView({ meta }: { meta: Meta }) {
   const [filter, setFilter] = useState<Filter>('all')
+  const [text, setText] = useState('')
+  const [symbol, setSymbol] = useState('') // the searched symbol: the field holds a full symbol (picked or typed), after a short pause
+  useEffect(() => {
+    const t = text.trim().toUpperCase()
+    const id = setTimeout(() => setSymbol(t.includes(':') && t.split(':')[1] ? t : ''), 350)
+    return () => clearTimeout(id)
+  }, [text])
   const now = useNow(30_000)
+  const [hours, setHours] = useState(2160) // the searched stock's range, shared with the News Desk
+  const [desk, setDesk] = useState(false)
   return (
-    <div className="nw">
+    <div className="nw" data-desk={desk || undefined}>
       <div className="nw-bar" role="toolbar" aria-label="News controls">
         <div className="nw-grp" role="group" aria-label="Show">
           <button type="button" className="tb-btn" aria-pressed={filter === 'all'} onClick={() => setFilter('all')}>All</button>
+          <button type="button" className="tb-btn" aria-pressed={filter === 'important'} onClick={() => setFilter('important')}
+            title="Earnings, deals, legal action, hacks, listings, halts, macro and leadership changes (rules in config/news.yaml)">Important</button>
           <button type="button" className="tb-btn" aria-pressed={filter === 'watchlist'} onClick={() => setFilter('watchlist')}
             title="Only headlines that name a symbol in config/markets.yaml watchlists">Watchlist</button>
         </div>
-        <span className="nw-note mute">Free feeds, refreshed every minute. No AI reads them, so no Claude tokens.</span>
+        <div className="nw-search">
+          <label className="sr-only" htmlFor="nw-sym">Search news for a stock or coin</label>
+          <SymbolInput id="nw-sym" meta={meta} value={text} onChange={setText} />
+        </div>
+        <button type="button" className="tb-btn nw-desk-btn" aria-pressed={desk} onClick={() => setDesk((v) => !v)}
+          title="Ask the News Desk bot (runs only when you press Start, on your Claude plan)">
+          <Newspaper size={15} strokeWidth={1.7} aria-hidden="true" />News Desk
+        </button>
+        <span className="nw-note mute">Free feeds, refreshed every minute. Labels come from keyword rules (no AI). A stock search adds a short Haiku summary, saved 6 hours.</span>
       </div>
-      <div className="nw-cols">
-        {GROUPS.map((g) => <Panel key={g.id} group={g.id} label={g.label} filter={filter} tz={meta.display_timezone} now={now} />)}
+      <div className="nw-cols" data-single={symbol ? true : undefined}>
+        {symbol
+          ? <Results symbol={symbol} filter={filter} tz={meta.display_timezone} now={now} onClear={() => { setText(''); setSymbol('') }} hours={hours} setHours={setHours} />
+          : GROUPS.map((g) => <Panel key={g.id} group={g.id} label={g.label} filter={filter} tz={meta.display_timezone} now={now} />)}
       </div>
+      {desk && <NewsDesk symbol={symbol} hours={hours} days={range(hours)} onClose={() => setDesk(false)} />}
     </div>
   )
 }

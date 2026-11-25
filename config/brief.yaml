@@ -1,0 +1,70 @@
+# ─────────────────────────────────────────────────────────────
+# IDX end-of-day brief (src/edgewise/brief/). Every number here is a rule the day-by-day backtest replays
+# (`python -m edgewise brief-backtest`), so change one, then rerun it. Paper only: nothing here places an order.
+# ─────────────────────────────────────────────────────────────
+decision_time: "16:30"          # Jakarta. Post-trading ends 16:15; the brief uses nothing later than this
+morning_time: "08:45"           # Jakarta, next day: when the US close is known and the open has not happened
+paper_equity_idr: 100000000     # sizes the plans; same PLACEHOLDER as the Screener's paper account
+
+universe:
+  min_value: 10000000000        # Rp10B median daily value over 20 sessions
+  min_price: 100                # below Rp100 one tick is 1% of the price or more
+
+# Flow label from daily bars: 0.6 x 20-session + 0.4 x 5-session Chaikin money flow. A free stand-in for the
+# broker summary in the CreepyStocks deck (which needs paid data). Cut-offs sit near the 15/40/67/90th percentiles
+# of liquid stocks, June 2022 to May 2025.
+flow_labels:
+  big_accumulation: 0.30
+  accumulation: 0.10
+  distribution: -0.10
+  big_distribution: -0.30
+
+tiers:                          # the deck's "priority & risk map"
+  max_atr_pct_priority: 5.0     # daily ATR above this is too wild for the priority list
+  extended_pct: 10.0            # this far above MA20 counts as extended
+  momentum_ret5_pct: 10.0
+
+# Picks come only from strategies graded min_grade or better on real data (src/edgewise/brief/picks.py, grades in
+# vault/40-Backtests/Strategy Grades.md). No minimum: when no graded strategy fires, the brief shows none.
+picks:
+  min_grade: C                  # C = exactly one non-critical gate fails; B = every gate passes
+  targets:                      # partial take-profits: TP1..TP3, the last one is the full exit
+    max: 3
+    min_gap_pct: 8              # levels sit about this far apart or more (a guide: +12% is one level, +30% three)
+  intraday:                     # entered at the next open, out by that session's close
+    show_max: 6                 # most intraday picks shown
+    min_gain_pct: 3             # used only when the strategy has no fixed target (Rassam's minimum for an intraday trade)
+    min_value: 20000000000
+    min_price: 200
+    max_days: 1
+    # the retired ranking rule below failed the day-by-day backtest (D-038, D-043); `make brief-backtest` still replays it
+    max: 5
+    score: weak_close_flow
+    stop_atr: 0.75
+    target_atr: 1.5
+  swing:                        # entered at the next open, held up to the strategy's own time stop
+    show_max: 5                 # most swing picks shown
+    min_gain_pct: 10            # used only when the strategy has no fixed target (Rassam's minimum for a swing trade)
+    min_value: 20000000000
+    min_price: 200
+    max_days: 10                # used only when the strategy has no time stop
+    # retired ranking rule, kept for `make brief-backtest` only
+    max: 3
+    score: priority_flow
+    stop_atr: 1.5
+    target_atr: 3.0
+
+cards: 25                       # stock pages in the brief: picks first, then the watchlist, then the most traded
+
+index_range:                    # next-session range forecast for the composite
+  lookback: 250                 # sessions of past moves the bands are read from
+  bands: [0.5, 0.8]             # share of sessions each band is built to contain
+
+headlines:                      # live brief only (old news cannot be replayed, so it is never part of the backtest)
+  max: 12
+  feeds:                        # each fetched with a plain request on 2026-11-24; titles and links only
+    - {name: Bloomberg, url: "https://feeds.bloomberg.com/markets/news.rss"}
+    - {name: CNBC Indonesia, url: "https://www.cnbcindonesia.com/market/rss"}
+    - {name: Google News (IHSG), url: "https://news.google.com/rss/search?q=IHSG+ditutup+when:1d&hl=id&gl=ID&ceid=ID:id"}
+    - {name: Google News (Reuters), url: "https://news.google.com/rss/search?q=site:reuters.com+stocks+when:1d&hl=en-US&gl=US&ceid=US:en"}
+    - {name: CNBC, url: "https://www.cnbc.com/id/100003114/device/rss/rss.html"}

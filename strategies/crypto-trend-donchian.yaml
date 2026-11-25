@@ -1,0 +1,64 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# STRATEGY: Crypto Trend Donchian (crypto only, long only, daily)
+# Built 2026-11-25 for the market-specific strategy set. Note: [[Crypto Trend Donchian]].
+# Evidence: time-series momentum, Moskowitz, Ooi & Pedersen (2012, Journal of Financial Economics); in crypto,
+# Liu & Tsyvinski (2021, Review of Financial Studies, "Risks and Returns of Cryptocurrency") found strong time-series
+# momentum at 1 to 4 week horizons. A 20-day channel breakout with a 10-day channel exit sits in that window.
+# Crypto fit: trades 24/7 with no gaps or price limits, so a channel break fills near its level; trends run longer
+# than in stocks. Long only: the engine tests spot pairs (perpetual funding is not modelled), and a spot short would
+# need margin borrowing it does not charge. BTC, ETH and SOL share one factor (83% of daily variance in the vault's
+# 8-coin measure, [[Quant]]), so three coins are about 1.4 independent bets, not three.
+# Signals on bar CLOSE, fill at NEXT bar's OPEN. Tune at most: entry channel (20–55), exit channel (10–20).
+# ─────────────────────────────────────────────────────────────────────────────
+name: Crypto Trend Donchian
+summary: >-
+  BTC, ETH and SOL on the daily chart, long only. Buy a close above the prior 20-day high while price is above its
+  100-day EMA. Sell on a close below the prior 10-day low; 3 ATR stop; no target, no time stop (trends are left to run).
+spec_note: "[[Crypto Trend Donchian]]"
+status: backtesting
+market: crypto
+crypto_tier: majors
+symbols: [BINANCE:BTCUSDT, BINANCE:ETHUSDT, BINANCE:SOLUSDT]
+timeframe: 1d
+start: 2019-01-01
+end: null
+indicators:
+  hi20: prev(donchian_upper(20), 1)   # donchian_upper includes today's high, so compare with yesterday's channel
+  lo10: prev(donchian_lower(10), 1)
+  ema100: ema(close, 100)
+long:
+  rules:
+    - close > hi20
+    - close > ema100
+  confluences:
+    min_score: 0
+    items:
+      - {name: Trend strength (ADX 14 > 20), when: "adx(14) > 20", weight: 1}
+short: null
+exit:
+  stop:   {type: atr, length: 14, mult: 3.0}
+  target: {type: none}
+  exit_when: "close < lo10"
+risk:
+  initial_equity: 10000
+  risk_per_trade_pct: 1.0
+  max_position_pct: 100
+costs: market
+
+explain:
+  - concept: ma-trend
+    role: filter
+    text: >-
+      The close is above the 100 EMA.
+  - concept: donchian
+    role: rule
+    text: >-
+      The close is above the prior 20-day high (the channel up to yesterday, not counting today).
+  - concept: adx
+    role: confluence
+    text: >-
+      ADX(14) is above 20. Adds 1 point; min_score is 0, so it does not gate.
+  - concept: donchian
+    role: exit
+    text: >-
+      Exits at the next open when the close drops below the prior 10-day low. Stop 3 ATR(14) below the entry, no target, no time stop. Long only.

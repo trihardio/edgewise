@@ -1,6 +1,6 @@
 """Refresh the index constituent lists the heatmap uses: `python scripts/update_universe.py`.
 
-Writes config/universe/sp500.csv and config/universe/lq45.csv. Each file starts with `# key: value`
+Writes config/universe/sp500.csv, lq45.csv and ndx100.csv. Each file starts with `# key: value`
 lines that name its source and the day it was fetched, so a list is never from memory.
 Index membership changes a few times a year; re-run this after a rebalance.
 """
@@ -25,6 +25,10 @@ SP500_COMMITS = ("https://api.github.com/repos/datasets/s-and-p-500-companies/co
 LQ45_API = "https://id.wikipedia.org/w/api.php?action=parse&page=Indeks_LQ45&prop=wikitext|revid&format=json"
 LQ45_REV = ("https://id.wikipedia.org/w/api.php?action=query&prop=revisions&titles=Indeks_LQ45"
             "&rvprop=timestamp&format=json")
+NDX_PAGE = "List_of_NASDAQ-100_companies"
+NDX_API = f"https://en.wikipedia.org/w/api.php?action=parse&page={NDX_PAGE}&prop=wikitext&format=json&redirects=1"
+NDX_REV = (f"https://en.wikipedia.org/w/api.php?action=query&prop=revisions&titles={NDX_PAGE}"
+           "&rvprop=timestamp&format=json&redirects=1")
 
 
 def get(url: str) -> str:
@@ -79,9 +83,32 @@ def lq45(today: str) -> None:
     }, ["symbol", "name"], sorted(out))
 
 
+def ndx100(today: str) -> None:
+    text = json.loads(get(NDX_API))["parse"]["wikitext"]["*"]
+    start = text.index('id="constituents"')
+    table = text[start:text.index("|}", start)]
+    out = []
+    for line in table.splitlines():  # | TICKER || [[Page|Name]] || {{ISIN|…}} || ICB industry || ICB subsector
+        cells = [c.strip() for c in line.lstrip("|").split("||")] if line.startswith("| ") else []
+        if len(cells) >= 4 and re.fullmatch(r"[A-Z]{1,5}", cells[0]):
+            link = re.match(r"\[\[(?:[^|\]]*\|)?([^\]]+)\]\]", cells[1])
+            out.append([cells[0], (link.group(1) if link else cells[1]).strip(), cells[3]])
+    if not 95 <= len(out) <= 105 or len({r[0] for r in out}) != len(out):
+        raise SystemExit(f"Nasdaq-100 list has {len(out)} rows, expected about 100-102; nothing written")
+    pages = json.loads(get(NDX_REV))["query"]["pages"]
+    revised = next(iter(pages.values()))["revisions"][0]["timestamp"][:10]
+    write("ndx100.csv", {
+        "list": "Nasdaq-100 constituents (all listed on Nasdaq) with ICB industry",
+        "source": f"https://en.wikipedia.org/wiki/{NDX_PAGE}",
+        "source_updated": revised, "fetched": today,
+        "caveat": "about 101 rows: companies with two share classes (GOOGL/GOOG) count twice; the index is "
+                  "reconstituted every December, so re-run this after the rebalance",
+    }, ["symbol", "name", "sector"], sorted(out))
+
+
 def main() -> int:
     today = datetime.now(UTC).strftime("%Y-%m-%d")
-    for fn in (sp500, lq45):
+    for fn in (sp500, lq45, ndx100):
         try:
             fn(today)
         except OSError as e:

@@ -3,6 +3,8 @@ name: data-prep
 description: Pulls, cleans and splits historical data (in-sample / out-of-sample) without leakage.
 model: haiku
 tools: [data.ohlcv, data.trades, data.funding]
+knowledge:
+  source: ["IDX Stock Analysis Sources"]
 ---
 # Data Prep
 

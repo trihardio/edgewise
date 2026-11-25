@@ -1,6 +1,12 @@
 # Classical / SMC: break of structure with displacement, then the first return to the untested area.
 # Concepts: [[Untested Area After Breakout]] · [[Displacement]] · [[MACD]] · [[Golden Zone (Fibonacci)]]
 name: Breakout Retest Discount
+summary: >-
+  BTC (BINANCE:BTCUSDT) on the 4h chart. Enter on the first return to the untested area after a break of
+  structure: long after a break up, short after a break down. It needs at least 1 of 4 confluences (a strong
+  recent candle, a 38%+ retrace of the leg, MACD histogram on the trade side, price on the right side of the 200
+  EMA). Stop sits just beyond the last swing low (long) or swing high (short), target is 2.5R, and the trade
+  closes after 60 bars if neither is hit.
 spec_note: "[[Breakout Retest Discount]]"
 status: backtesting
 market: crypto
@@ -50,3 +56,29 @@ exit:
 
 risk: {initial_equity: 10000, risk_per_trade_pct: 0.5, max_position_pct: 100}
 costs: market
+
+explain:
+  - concept: breakout-retest
+    role: rule
+    text: >-
+      A close breaks above the last confirmed swing high (3 bars each side). Price then leaves that level (a low more than 0.25 ATR above it), and the first bar within 50 bars that dips back to within 0.25 ATR of the level and closes above it is the signal. A close back below the level cancels it. Shorts mirror it below a swing low.
+  - concept: displacement
+    role: confluence
+    text: >-
+      One of the last 6 candles had a body (close minus open) bigger than 1.5 ATR(14). Adds 1 point; the file needs 1 of 4. Shorts need a big down body.
+  - concept: fibonacci
+    role: confluence
+    text: >-
+      Price has pulled back at least 38.2% of the last up-leg (confirmed swing low to swing high, 5 bars each side). Adds 1 point. Shorts use the last down-leg.
+  - concept: macd
+    role: confluence
+    text: >-
+      The MACD histogram (close) is above 0. Adds 1 point. Shorts need it below 0.
+  - concept: ma-trend
+    role: confluence
+    text: >-
+      The close is above the 200 EMA. Adds 1 point. Shorts need the close below it.
+  - concept: null
+    role: exit
+    text: >-
+      Stop 0.1 ATR(14) beyond the last confirmed swing low (3 bars each side); shorts use the swing high. Target 2.5R. Closed after 60 bars if neither is hit.

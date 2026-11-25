@@ -69,6 +69,7 @@ export function prefetchCandles(symbol: string, tf: string) {
 // ── the watchlist, in display order ──────────────────────────────────────────
 const GROUPS: { market: Market; label: string }[] = [
   { market: 'idx', label: 'IDX' }, { market: 'us', label: 'US' }, { market: 'crypto', label: 'Crypto' },
+  { market: 'forex', label: 'Forex' }, { market: 'commodity', label: 'Commodities' },
 ]
 
 export interface WatchGroup { label: string; rows: { symbol: string; removable: boolean }[] }
@@ -88,14 +89,17 @@ export const watchOrder = (meta: Meta, extras: string[], hidden: string[] = getS
 const VENUES: Record<string, string> = {
   IDX: 'IDX Jakarta', BINANCE: 'Binance', BYBIT: 'Bybit', OKX: 'OKX', COINBASE: 'Coinbase', KRAKEN: 'Kraken',
   NASDAQ: 'Nasdaq', NYSE: 'NYSE', AMEX: 'NYSE American', US: 'US listed', SYNTH: 'Synthetic data', DEX: 'DEX',
+  FX: 'Forex', TVC: 'Index', COMEX: 'COMEX futures', NYMEX: 'NYMEX futures', CBOT: 'CBOT futures', ICEUS: 'ICE US futures', CME: 'CME futures',
 }
 export function venueOf(symbol: string, meta: Meta): string {
   const prefix = symbol.split(':')[0].toUpperCase()
-  const venue = VENUES[prefix] ?? meta.markets[marketOf(symbol)]?.name ?? prefix
+  if (symbol.toUpperCase() === 'IDX:COMPOSITE') return 'IHSG · IDX Composite index'
+  let venue = VENUES[prefix] ?? meta.markets[marketOf(symbol)]?.name ?? prefix
+  if (/1!$/.test(symbol)) venue += ', front month' // TradingView's continuous contract
   return symbol.toUpperCase().endsWith('.P') ? `${venue} perpetual` : venue // TradingView's .P: a USDT perpetual
 }
 
-export const PREFIXES = ['IDX', 'US', 'NASDAQ', 'NYSE', 'AMEX', 'BINANCE', 'BYBIT', 'OKX', 'COINBASE', 'KRAKEN', 'SYNTH', 'DEX']
+export const PREFIXES = ['IDX', 'US', 'NASDAQ', 'NYSE', 'AMEX', 'BINANCE', 'BYBIT', 'OKX', 'COINBASE', 'KRAKEN', 'SYNTH', 'DEX', 'FX', 'TVC', 'COMEX', 'NYMEX', 'CBOT', 'ICEUS', 'CME']
 
 export const inWatchlist = (symbol: string, meta: Meta, extras: string[], hidden: string[] = getState().hiddenSymbols) =>
   !hidden.includes(symbol) && (meta.watchlist.some((w) => w.symbol === symbol) || extras.includes(symbol))

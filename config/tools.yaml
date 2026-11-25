@@ -11,6 +11,7 @@
 data.ohlcv:
   desc: OHLCV bars for any symbol/timeframe; routes to yfinance / ccxt / DEX by symbol prefix
   impl: edgewise.data.market:load_ohlcv
+  notes: {source: ["Data Sources"], method: ["Chart Construction"]}
   markets: [idx, us, crypto]
   status: ready
 data.quote:
@@ -21,7 +22,32 @@ data.quote:
 data.fundamentals:
   desc: Financial statements (LK), ratios, valuation, next earnings; `python -m edgewise fundamentals SYMBOL` (Yahoo via yfinance, no shareholders yet)
   impl: edgewise.data.fundamentals:get
+  notes: {method: ["Valuation Ratios", "Quality and Profitability", "Earnings Surprise and Drift"]}
   markets: [idx, us]
+  status: ready
+research.pack:
+  desc: "Research pack: price maths (MA20/MA50, RVOL), breakout/targets/supports, Position Cost Distribution, flow by size tier (1-minute bars), scenarios, evidence matrix and a 0-10 checklist score; `python -m edgewise pack SYMBOL` (free data, no AI, ~2 s)"
+  impl: edgewise.research.pack:build
+  notes: {method: ["Position Cost Distribution", "Support and Resistance", "Volume Profile"]}
+  markets: [idx, us, crypto]
+  status: ready
+research.stock:
+  desc: "IDX stock analysis, one stock: verdict and key insights, the exchange's session figures and price limits (ARA/ARB), performance by period, foreign buy/sell/net by session and period, which graded strategies fired, the research pack, company profile, board, shareholders, subsidiaries, bonds, financial statements with computed ratios and cash-backing checks, disclosures and calendar, and the list of panels with no free source; `python -m edgewise stock CODE` (free data, no AI, ~5 s)"
+  impl: edgewise.research.stock:build
+  notes: {method: ["IDX Stock Analysis Metrics"], source: ["IDX Stock Analysis Sources"]}
+  markets: [idx]
+  status: ready
+brief.idx:
+  desc: "IDX end-of-day brief: IHSG recap and levels, next-session range, the US-night table, foreign flow, breadth, intraday and swing watchlist picks with plans, risk map and chart drawings; `python -m edgewise brief [--update]` (free data, no AI). Its day-by-day backtest: `python -m edgewise brief-backtest`"
+  impl: edgewise.brief.build:build
+  notes: {method: ["IDX Daily Brief"], evidence: ["2026-11-25 IDX Brief outlook study", "2026-11-24 IDX Brief day-by-day"]}
+  markets: [idx]
+  status: ready
+brief.ihsg_call:
+  desc: "IHSG direction call from the walk-forward model: per horizon (next session, the one after, 5 sessions) and decision time (16:30, 08:45) the call, chance of an up close, whether that row has a measured out-of-sample edge, its hit rate against always saying up. Only the 08:45 next-session row has an edge (59% vs 52%, 2020-2026), through the opening gap."
+  impl: edgewise.brief.predict:call_brief
+  notes: {evidence: ["2026-11-26 IHSG direction model", "2026-11-25 IDX Brief outlook study"], context: ["IDX Daily Brief"]}
+  markets: [idx]
   status: ready
 data.orderbook:
   desc: L2 order book snapshot
@@ -48,31 +74,97 @@ data.token_info:
 ta.indicators:
   desc: EMA/SMA, RSI, ATR, VWAP, Bollinger, relative strength vs index/BTC
   impl: edgewise.ta.indicators + edgewise.ta.library (DSL)
+  notes: {method: ["RSI", "MACD", "Stochastic Oscillator", "Stochastic RSI", "VWAP", "Mean Reversion Extremes"]}
   markets: [idx, us, crypto]
+  status: ready
+ta.volatility:
+  desc: "Range-based volatility, annualised %: Yang-Zhang (drift- and gap-robust), Rogers-Satchell, Garman-Klass, GKYZ, Parkinson, close-to-close; DSL yz_vol/rs_vol/gk_vol/gkyz_vol/parkinson_vol"
+  impl: edgewise.ta.volatility
+  notes: {sizing: ["Volatility Estimators", "Itô's Lemma"]}
+  markets: [idx, us, crypto]
+  status: ready
+quant.vix:
+  desc: "VIX regime: VIX/VIX9D/VIX1D/VIX3M/VVIX/VXN/SKEW now, handle and measured S&P outcome by handle, variance risk premium, term structure, implied 1-day moves (vault: VIX)"
+  impl: edgewise.quant.vix.build
+  notes: {context: ["VIX", "VIX Term Structure", "VIX Decomposition"]}
+  markets: [us, idx]
+  status: ready
+quant.range:
+  desc: "Next session's high-low range forecast (HAR + implied-vol index, out of sample) with its 80% band, and the position size from a stop set as % of that range under config/risk.yaml. Run: python -m edgewise range NQ|NDX|ES|SPX|RTY|GC|CL|BTC|IHSG [--equity N --stop-pct 50 --contract MNQ] (vault: Range Forecast)"
+  impl: edgewise.quant.range:forecast
+  notes: {sizing: ["Range Forecast"]}
+  markets: [us, idx, crypto, commodity]
+  status: ready
+quant.gex:
+  desc: "Dealer gamma exposure by strike for SPX/NDX/QQQ ($ per 1% move, zero-gamma flip, call/put walls, top OI); estimate under the dealer long-call/short-put assumption (vault: Gamma Exposure (GEX))"
+  impl: edgewise.quant.gex.profile
+  notes: {context: ["Gamma Exposure (GEX)"]}
+  markets: [us]
+  status: ready
+quant.macro:
+  desc: "Macro regime context from FRED (free, cached 12h): yield-curve slope and inversion (10y-3m, 10y-2y), 10y real yield and its 20-day change, dollar vs its 100-day average, net liquidity 13-week change, Baa and high-yield spreads. Context only: none predicted forward returns out-of-sample (vault: Market Theories, Yield Curve, Liquidity and Credit)"
+  impl: edgewise.quant.macro:snapshot
+  notes: {context: ["Yield Curve", "Real Yields and Gold", "Dollar and Emerging Markets", "Liquidity and Credit"]}
+  markets: [us, idx, crypto, commodity, forex]
+  status: ready
+quant.capm:
+  desc: "CAPM profile of a symbol against a benchmark (daily, 252 bars): beta with its standard error, annualised alpha, R-squared, residual volatility. Risk and sizing information, not a return forecast: beta, alpha and residual-volatility sorts showed no edge out-of-sample (vault: CAPM and Beta, Low-Beta Anomaly)"
+  impl: edgewise.quant.capm:profile
+  notes: {sizing: ["CAPM and Beta"], context: ["Factor Models", "Low-Beta Anomaly"]}
+  markets: [us, idx, crypto]
+  status: ready
+quant.options_book:
+  desc: "Deribit BTC/ETH option book now (free public API): put/call open interest and 24h volume, 25-delta risk reversal and butterfly, ATM implied volatility. A snapshot with no history: positioning context, untested as a signal (vault: Options Flow, Implied Volatility Skew)"
+  impl: edgewise.quant.optionsflow:deribit_book
+  notes: {context: ["Options Flow", "Put-Call Ratio", "Max Pain", "Implied Volatility Skew"]}
+  markets: [crypto]
+  status: ready
+quant.option_implied:
+  desc: "What today's option quotes imply for BTC, ETH or NDX (Heston fitted to the live surface): 5-95% price range at 7 to 365 days, odds of a 10% drop or rise against a bell curve, vol now and long-run, fit error. Risk-neutral: sizes stops and risk, gives no direction."
+  impl: edgewise.quant.stochastic:option_implied
+  notes: {sizing: ["Stochastic Models"], context: ["Implied Volatility Skew"]}
+  markets: [us, crypto]
+  status: ready
+quant.vol_outlook:
+  desc: "GARCH(1,1) volatility forecast for a Quant asset key (ES, NQ, BTC, XAU, IHSG...) over 1 to 63 sessions with its out-of-sample error against 'the last 21 sessions repeat', plus the Merton jump fit (stormy days a year, their size, tail days seen vs a bell curve). For stop width and size only."
+  impl: edgewise.quant.stochastic:vol_outlook
+  notes: {sizing: ["Stochastic Models", "Volatility Estimators"]}
+  markets: [us, idx, crypto, commodity, forex]
+  status: ready
+data.liquidations:
+  desc: "ESTIMATED liquidation map for BTC/ETH/SOL perpetuals: Bybit 5-min OI x assumed leverage mix (10/25/50/100x), USD per 0.1% bin, nearest long/short clusters (vault: Liquidation Heatmap). Context only: the stop-hunt reversal tested as no edge"
+  impl: edgewise.data.liquidations.snapshot
+  notes: {context: ["Liquidation Heatmap"]}
+  markets: [crypto]
   status: ready
 ta.structure:
   desc: Swing highs/lows (confirmed), BOS, CHoCH/MSS, trend state per timeframe
   impl: edgewise.ta.structure (swings, BOS, sweeps)
+  notes: {method: ["Support and Resistance", "Dow Theory", "Trend Line", "Liquidity Sweep", "CISD"]}
   markets: [idx, us, crypto]
   status: ready
 ta.zones:
   desc: FVG/IFVG, order blocks, breakers, liquidity pools (EQH/EQL), premium/discount, OTE
   impl: edgewise.ta.structure (FVG, premium/discount; order blocks pending)
+  notes: {method: ["Order Block", "Supply and Demand Zones", "Point of Interest", "SR Flip"]}
   markets: [idx, us, crypto]
   status: stub
 ta.volume_profile:
   desc: Volume profile (POC/VAH/VAL, HVN/LVN), anchored VWAP
   impl: edgewise.ta.library:poc (VAH/VAL pending)
+  notes: {method: ["Volume Profile", "HVN and LVN", "Market Profile"]}
   markets: [idx, us, crypto]
   status: stub
 ta.orderflow:
   desc: Delta, CVD, footprint, absorption, stacked imbalances (needs data.trades)
   impl: edgewise.ta.library:bar_delta/cvd (OHLCV estimates; true delta needs data.trades)
+  notes: {method: ["Delta", "Cumulative Volume Delta", "Footprint", "Imbalance (Orderflow)", "Absorption", "Exhaustion"]}
   markets: [crypto]
   status: stub
 ta.sessions:
   desc: Session ranges, kill zones, daily/weekly/midnight opens, opening gaps
   impl: edgewise.ta.sessions:session
+  notes: {method: ["Power of Three"]}
   markets: [idx, us, crypto]
   status: ready
 
@@ -83,9 +175,14 @@ news.feed:
   markets: [idx, us, crypto]
   status: ready
 news.search:
-  desc: Headlines about one symbol over a lookback; `python -m edgewise news SYMBOL --hours 72` (Google News + feeds)
-  impl: edgewise.data.news:search
-  markets: [idx, us, crypto]
+  desc: "Headlines about one symbol from Google News (ticker OR company name), Bing News and, for IDX, the exchange's own announcements (www.idx.id, labelled Filing), up to 90 days (`--hours 2160`; past 7 days fetched week by week), each flagged `about` (names the ticker or company, else probably another company); `news.digest` groups one story across outlets and ranks important first. `python -m edgewise news SYMBOL --hours 72`"
+  impl: edgewise.data.news:search (+ edgewise.data.news:digest)
+  markets: [idx, us, crypto, forex, commodity]
+  status: ready
+news.breaking:
+  desc: "Recent (12 h), high-impact, verified stories across the US, IDX, crypto and forex/commodity news groups, newest first: each has `labels` (Move, Crash, Exit, Hack, Listing, Halt, Regulator, Shock…), `basis` (official source, trusted newsroom, or 2+ outlets on the same story) and `outlets`. Rumour wording and denied stories are dropped. Rules and the trusted list: `breaking:` in config/news.yaml. Sourced, not proven: a trusted outlet can be wrong. Feeds the top-bar bell (GET /api/news/breaking)."
+  impl: edgewise.data.news:breaking
+  markets: [idx, us, crypto, forex, commodity]
   status: ready
 news.social:
   desc: Social sentiment and mention volume (X, Reddit, Stocktwits, Telegram where available)
@@ -163,28 +260,75 @@ screen.crypto:
   impl: edgewise.screener.crypto:run
   markets: [crypto]
   status: planned
+screen.hunt:
+  desc: "The Screener's paper hunt: liquidity scan, 7 confirmations on closed bars, graded strategy signals, trade plan, risk checks, stacked-confirmation gate; `python -m edgewise hunt --market idx|crypto|all` (JSON)"
+  impl: edgewise.screener.hunt:run
+  notes: {evidence: ["Screener Lessons", "Market Theories"]}
+  markets: [idx, crypto]
+  status: ready
+screener.decide:
+  desc: "Record the final call for a candidate; a take the gate did not clear is refused in code; `python -m edgewise hunt-decide RUN_ID SYMBOL take|skip --reason …`"
+  impl: edgewise.screener.hunt:decide
+  markets: [idx, crypto]
+  status: ready
+screener.learn:
+  desc: "Resolve past calls on later bars (takes and skips), stats per confirmation/strategy/call, bounded weight update, lessons note; `python -m edgewise hunt-learn`"
+  impl: edgewise.screener.learn:learn
+  notes: {evidence: ["Screener Lessons"]}
+  markets: [idx, crypto]
+  status: ready
+strategy.grades:
+  desc: "A-F grade per strategy from its real-data backtests (gates, score, robustness); `python -m edgewise grades`"
+  impl: edgewise.backtest.grade:strategy_grades
+  notes: {evidence: ["Strategy Grades"]}
+  markets: [idx, us, crypto]
+  status: ready
 
 # ── Backtest / forward test ──────────────────────────────────
 bt.run:
-  desc: Run a backtesting.py backtest with market-aware fees, slippage, lot/tick rules
-  impl: edgewise.backtest.engine:run (+ bt_adapter for backtesting.py)
-  markets: [idx, us, crypto]
+  desc: "Native backtest with market-aware fees, slippage and lot size; IS/OOS, 2x costs, gates, vault report. Also the `orders:` mode (stop-order entries, independent long/short legs, daily flat time). `make backtest s=… [symbol=…] [tf=…]`"
+  impl: "edgewise.backtest.engine:run (orders mode in edgewise.backtest.orders:run_orders; bt_adapter for backtesting.py)"
+  notes: {method: ["Probability and Statistics for Trading"]}
+  markets: [idx, us, crypto, forex, commodity]
   status: ready
 bt.optimize:
-  desc: Constrained parameter search on in-sample data; returns stability heatmap
-  impl: edgewise.backtest.optimize:run
-  markets: [idx, us, crypto]
-  status: planned
+  desc: "Parameter search over a spec's params: grid on the first 70% only, picks the most stable plateau; the pick then gets OOS, 2x costs, walk-forward and Monte Carlo; saved as '(tuned)', YAML untouched. `make improve s=…`"
+  impl: "edgewise.backtest.improve:search (whole loop: edgewise.backtest.improve:improve)"
+  notes: {method: ["Probability and Statistics for Trading", "Calculus for Trading"]}
+  markets: [idx, us, crypto, forex, commodity]
+  status: ready
 bt.walk_forward:
-  desc: Rolling in-sample/out-of-sample walk-forward analysis
-  impl: edgewise.backtest.validate:walk_forward
-  markets: [idx, us, crypto]
-  status: planned
+  desc: Anchored walk-forward (default 4 folds) of the tuned pick; part of `make improve`
+  impl: edgewise.backtest.improve:walk_forward
+  notes: {method: ["Probability and Statistics for Trading"]}
+  markets: [idx, us, crypto, forex, commodity]
+  status: ready
 bt.monte_carlo:
-  desc: Trade-order shuffle/resample → drawdown and return distributions
-  impl: edgewise.backtest.validate:monte_carlo
-  markets: [idx, us, crypto]
-  status: planned
+  desc: "Trade-order reshuffle (2,000 runs, seed 11) → 95th-percentile drawdown vs risk.yaml monte_carlo_dd95_max_pct"
+  impl: edgewise.backtest.montecarlo:monte_carlo
+  notes: {method: ["Probability and Statistics for Trading"]}
+  markets: [idx, us, crypto, forex, commodity]
+  status: ready
+bt.batch:
+  desc: "One strategy over many IDX or NASDAQ stocks (All IDX ~840, LQ45, Nasdaq-100 or up to 60 symbols of one market): swing = 1d, hold ≤ 60 days; intraday = 1h, hold ≤ 3 days. Long only, the market's costs; per-stock + pooled OOS figures (R, net % per trade vs Rassam's minimum: swing 10%, intraday 3%; liquid-only expectancy) and a vault report. `make batch s=… universe=idx_all|lq45|ndx100 mode=swing|intraday`"
+  impl: edgewise.backtest.batch:start_job
+  markets: [idx, us]
+  status: ready
+universe.pumps:
+  desc: "No AI: the IDX stocks the pump rule flags most over the last 120 sessions (run-up, big up days, fall from high, value traded, limit breaks) from the IDX Brief's cached bars → data/cache/pump_candidates.json. `python -m edgewise pumps`"
+  impl: edgewise.backtest.pumps:scan
+  markets: [idx]
+  status: ready
+strategy.archive:
+  desc: "Move a strategy file to the Tester's archive (data/cache/strategy-trash/, restorable; its saved runs and notes stay). The Strategy Lab's Replace mode runs it on the old version once the new -vN validates and passes at least as many gates: `python -m edgewise strategy-archive strategies/<file>.yaml`"
+  impl: edgewise.strategies.editor:delete
+  markets: [idx, us, crypto, forex, commodity]
+  status: ready
+strategy.catalog:
+  desc: "Every strategy file with its plain-English summary, vault note, version family and latest result (GET /api/strategies)"
+  impl: edgewise.strategies.catalog:catalog
+  markets: [idx, us, crypto, forex, commodity]
+  status: ready
 bt.report:
   desc: Render stats, equity curve and trades into a vault report note
   impl: edgewise.backtest.report:write
@@ -232,11 +376,13 @@ pf.journal:
 risk.size:
   desc: Position size from entry, stop, equity and risk %; lot/tick rounding; bucket caps
   impl: edgewise.portfolio.risk:size
+  notes: {method: ["Portfolio Rules"], sizing: ["Volatility Estimators"]}
   markets: [idx, us, crypto]
   status: planned
 risk.check:
   desc: Validate a trade plan or portfolio against config/risk.yaml (hard limits)
   impl: edgewise.portfolio.risk:check
+  notes: {method: ["Portfolio Rules"]}
   markets: [idx, us, crypto]
   status: planned
 

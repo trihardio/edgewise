@@ -1,0 +1,75 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# STRATEGY: IDX Intraday VWAP Reclaim (IDX only, long only, 1h, +4% target)
+# 2026-11-25. Rassam's rule for an intraday trade: at least 3-5% net, more is better. Note: [[IDX Intraday VWAP Reclaim]].
+# Built on what the vault measured ([[2026-11-24 IDX Brief day-by-day]]): the day's high falls in the first hour on
+# 64% of stock-days and buying the open buys the top on average; dip limits under the close lost (the fills are days
+# that keep falling). Untested there: entries after the first hour with hourly stops. This waits for the first hour
+# to pass, then buys a volatile, uptrending stock that dipped under the day's VWAP and closed back above it.
+# A 4% target needs movement: the hourly ATR must be at least 1% of price. Stop 2%, so a win is twice a loss.
+# The tester's intraday mode caps the hold at 3 trading days (21 hourly bars).
+# Signals on bar CLOSE, fill at NEXT bar's OPEN. Tune at most: target (3–5%), atr floor (0.8–1.5%).
+# ─────────────────────────────────────────────────────────────────────────────
+name: IDX Intraday VWAP Reclaim
+summary: >-
+  IDX stocks on the hourly chart, long only, aiming for +4% a trade. After the first hour of the day, buy when the
+  previous hourly close was under the day's VWAP and this one closes back above it, in an uptrend (above the 70-bar
+  EMA, about 10 days) and only if the hourly ATR is at least 1% of price. Take profit at +4%, stop at -2%, out after
+  21 hourly bars (3 days).
+spec_note: "[[IDX Intraday VWAP Reclaim]]"
+status: rejected
+market: idx
+symbols: [IDX:BBRI, IDX:BBCA, IDX:TLKM, IDX:ASII, IDX:ADRO]
+timeframe: 1h
+start: 2025-01-01                  # Yahoo keeps about 2 years of hourly bars
+end: null
+indicators:
+  vw: avwap('D')
+  ema70: ema(close, 70)
+  hatr_pct: atr(14) / close * 100
+long:
+  rules:
+    - hour('Asia/Jakarta') >= 10            # the first hour (09:00 bar) is where the day's high usually forms
+    - prev(close, 1) < prev(vw, 1)
+    - close > vw
+    - close > ema70
+    - hatr_pct >= 1.0
+  confluences:
+    min_score: 0
+    items:
+      - {name: Volume above average, when: "rvol(20) > 1.5", weight: 1}
+short: null
+exit:
+  stop:   {type: percent, value: 2}
+  target: {type: percent, value: 4}
+  time_stop_bars: 21
+risk:
+  initial_equity: 100000000
+  risk_per_trade_pct: 1.0
+  max_position_pct: 20               # config/risk.yaml limit
+costs: market
+
+explain:
+  - concept: time-filter
+    role: filter
+    text: >-
+      The bar is stamped 10:00 Jakarta time or later, so the first hourly bar of the day (09:00) is skipped.
+  - concept: ma-trend
+    role: filter
+    text: >-
+      The close is above the 70-bar EMA (about 10 trading days of hourly bars).
+  - concept: null
+    role: filter
+    text: >-
+      ATR(14) is at least 1% of the close, so the stock moves enough hour to hour for a 4% target.
+  - concept: vwap
+    role: rule
+    text: >-
+      The previous bar closed under the day's anchored VWAP and this bar closes back above it.
+  - concept: relative-volume
+    role: confluence
+    text: >-
+      Relative volume (20 bars) is above 1.5. Adds 1 point; min_score is 0, so it does not gate.
+  - concept: null
+    role: exit
+    text: >-
+      Stop 2% below the entry, target 4% above it. Closed after 21 hourly bars (3 days) if neither is hit. Long only.

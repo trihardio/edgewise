@@ -3,6 +3,8 @@ name: exchange-flows
 description: Net CEX inflow/outflow, stablecoin exchange flows and derivatives context for a token.
 model: haiku
 tools: [onchain.exchange_flows, data.funding]
+knowledge:
+  context: ["Liquidation Heatmap", "Crypto"]
 ---
 # Exchange Flows
 

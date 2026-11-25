@@ -28,6 +28,39 @@ ROWS = [("trades", "Trades"), ("win_rate_pct", "Win rate %"), ("avg_win_r", "Avg
         ("avg_bars_held", "Avg bars held"), ("longest_losing_streak", "Longest losing streak")]
 
 
+def _orders_lines(spec: Any, res: Any) -> list[str]:
+    """Stop-order strategies (backtest/orders.py): day and fill counters, long vs short legs, range size, daily limit."""
+    m = res.meta.get("orders")
+    if not m:
+        return []
+    import yaml
+
+    from edgewise.backtest import orders
+
+    limit = float((yaml.safe_load((ROOT / "config" / "risk.yaml").read_text(encoding="utf-8")).get("account") or {})
+                  .get("max_daily_loss_pct", 3.0))
+    x = orders.summary(res, limit)
+    placed = max(m["days_placed"], 1)
+    out = [
+        "## Stop orders", "",
+        (f"Days in data {m['days_total']} (no bars: {m['days_no_bars']}, skipped by `when`: {m['days_skipped_when']}, "
+         f"no levels: {m['days_skipped_levels']}). Days with orders placed: {m['days_placed']}; with at least one fill: "
+         f"{m['days_with_fill']}; with both legs filled: {m['days_both_legs']} ({100 * m['days_both_legs'] / placed:.1f}% "
+         f"of placed days). Legs placed {m['legs_placed']}, filled {m['legs_filled']} ({m['gap_fills']} at a gap open), "
+         f"cancelled unfilled at flat time {m['legs_cancelled_unfilled']}."), "",
+        (f"Ambiguous bars (the fill bar also touched the stop, stop assumed): {m['ambiguous_entry_bars']} of "
+         f"{m['legs_filled']} fills. Bars where an open leg touched both stop and target: {m['stop_and_target_same_bar']}."), "",
+        (f"Range (entry to entry): mean {x['range_mean']:.2f} ({x['range_pct_mean']:.2f}% of price), median "
+         f"{x['range_median']:.2f} ({x['range_pct_median']:.2f}%). Worst day {x['worst_day_pct']:.2f}% of equity; days at "
+         f"or beyond the {x['max_daily_loss_pct']:.0f}% daily loss limit (risk.yaml): {x['days_over_daily_limit']}; days "
+         f"with two losing legs: {x['days_two_legs_lost']}."), "",
+        "| Leg | Trades | Win % | Expectancy (R) | Sum R | Profit factor |", "|---|---|---|---|---|---|"]
+    for side, v in x["by_side"].items():
+        out.append(f"| {side} | {v['trades']} | {_fmt(v['win_rate_pct'])} | {_fmt(v['expectancy_r'])} | {_fmt(v['sum_r'])} | "
+                   f"{_fmt(v['profit_factor'])} |")
+    return out + ["", "```yaml", yaml.safe_dump({"orders": spec.raw["orders"]}, sort_keys=False).rstrip(), "```", ""]
+
+
 def write(run: dict[str, Any]) -> dict[str, str]:
     """`run` is the dict built by edgewise.cli.backtest (spec, symbol, stats, gates, verdict, result…)."""
     spec, res = run["spec"], run["result"]
@@ -86,8 +119,9 @@ def write(run: dict[str, Any]) -> dict[str, str]:
     for k, v in run["gates"].items():
         lines.append(f"| {k} | {_fmt(v['threshold'])} | {_fmt(v['value'])} | {'✅' if v['pass'] else '❌'} |")
     exits = s_all.get("exits") or {}
-    lines += ["", "## Exits", "", ", ".join(f"{k}: {v}" for k, v in exits.items()) or "n/a", "",
-              "## Rules tested", "", "```yaml"]
+    lines += ["", "## Exits", "", ", ".join(f"{k}: {v}" for k, v in exits.items()) or "n/a", ""]
+    lines += _orders_lines(spec, res)
+    lines += ["## Rules tested", "", "```yaml"]
     for side in ("long", "short"):
         sd = getattr(spec, side)
         if sd:

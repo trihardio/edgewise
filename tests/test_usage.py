@@ -3,6 +3,7 @@
 import json
 import threading
 import time
+import urllib.error
 
 import pytest
 from fastapi.testclient import TestClient
@@ -10,6 +11,7 @@ from fastapi.testclient import TestClient
 from edgewise.api.app import app
 from edgewise.core import usage
 
+_REAL_FETCH = usage._fetch_usage  # the autouse fixture below replaces it for every other test
 TOKEN = "sk-ant-oat-SECRET-test-token"
 BODY = {"seven_day": {"utilization": 42.5, "resets_at": "2026-11-30T08:00:00+00:00"},
         "five_hour": {"utilization": 130, "resets_at": "2026-11-23T15:00:00Z"}}
@@ -23,8 +25,10 @@ def home(tmp_path, monkeypatch):
     monkeypatch.setattr(usage, "_keychain", lambda: None)
     monkeypatch.setattr(usage, "_fetch_usage", lambda token: pytest.fail("network call not expected"))
     usage._cache.update(at=0.0, value=None)
+    usage._last_call.update(at=-usage.FETCH_S, wall=0.0, result=(0, None))
     yield config, creds
     usage._cache.update(at=0.0, value=None)
+    usage._last_call.update(at=-usage.FETCH_S, wall=0.0, result=(0, None))
 
 
 def local_reading(config, age_s, five_hour=55.0):
@@ -147,6 +151,27 @@ def test_cached_for_110_seconds_and_concurrent_calls_coalesce(home, monkeypatch)
     assert len(calls) == 1
     usage._cache["at"] -= usage.CACHE_S + 1
     usage.get()
+    assert len(calls) == 2
+
+
+def test_a_429_is_named_and_the_endpoint_is_called_once_per_ten_minutes(home, monkeypatch):
+    home[1].write_text(json.dumps({"claudeAiOauth": {"accessToken": TOKEN}}))
+    local_reading(home[0], age_s=600)
+    calls = []
+
+    class Opener:  # stands in for urllib's opener: the real _fetch_usage runs, the network does not
+        def open(self, req, timeout):
+            calls.append(1)
+            raise urllib.error.HTTPError(usage.USAGE_URL, 429, "Too Many Requests", {}, None)
+    monkeypatch.setattr(usage, "_fetch_usage", _REAL_FETCH)
+    monkeypatch.setattr(usage.urllib.request, "build_opener", lambda *handlers: Opener())
+    for _ in range(3):
+        u = usage.read_claude_usage()
+    assert len(calls) == 1
+    assert u["stale"] is True and u["weekly"]["used_percent"] == 20.0
+    assert u["detail"].startswith("Anthropic is limiting usage reads")
+    usage._last_call["at"] -= usage.FETCH_S + 1
+    usage.read_claude_usage()
     assert len(calls) == 2
 
 

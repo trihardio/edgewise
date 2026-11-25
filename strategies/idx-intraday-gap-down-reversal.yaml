@@ -1,0 +1,68 @@
+# ─────────────────────────────────────────────────────────────
+# IDX Intraday Gap-Down Reversal. Built 2026-11-26. Why it should work, and why it may not:
+# vault/10-Strategies/Strategies/IDX Intraday Gap-Down Reversal.md
+# Test it:  make batch s=strategies/idx-intraday-gap-down-reversal.yaml universe=lq45 mode=intraday
+# ─────────────────────────────────────────────────────────────
+name: IDX Intraday Gap-Down Reversal
+summary: >-
+  IDX stocks on the hourly chart, long only. When a stock opens at least 1.5% below yesterday's close and the
+  10:00 bar closes back above the day's open, in a stock above its 120-bar average, buy. Stop under the day's low,
+  target 2x the risk, out after 12 hourly bars.
+spec_note: "[[IDX Intraday Gap-Down Reversal]]"
+status: backtesting
+kind: intraday
+market: idx
+symbols: [IDX:BBRI, IDX:BBCA, IDX:BMRI, IDX:TLKM, IDX:ASII]
+timeframe: 1h
+start: 2025-01-01                  # Yahoo keeps about 2 years of hourly bars
+end: null
+indicators:
+  day_open: prev(open, 1)                   # at the 10:00 bar: the 09:00 bar's open, which is the day's open
+  gap_pct: (day_open / pdc() - 1) * 100    # the opening gap against yesterday's close
+  ma120: sma(close, 120)
+long:
+  rules:
+    - hour('Asia/Jakarta') == 10
+    - gap_pct <= -1.5
+    - close > day_open
+    - close > ma120
+  confluences:
+    min_score: 0
+    items:
+      - {name: Volume above average, when: "rvol(20) > 1.2", weight: 1}
+short: null                        # IDX retail cannot short
+exit:
+  stop:   {type: expr, value: "close - day_low('Asia/Jakarta') + 0.25 * atr(14)"}
+  target: {type: rr, value: 2.0}
+  time_stop_bars: 12
+risk:
+  initial_equity: 100000000
+  risk_per_trade_pct: 1.0
+  max_position_pct: 20               # config/risk.yaml limit
+costs: market
+
+explain:
+  - concept: time-filter
+    role: rule
+    text: >-
+      The bar is the 10:00 bar, Jakarta time: the second hourly bar, so the bar before it holds the day's open.
+  - concept: null
+    role: rule
+    text: >-
+      The day opened at least 1.5% below yesterday's close, and this bar closes above the day's open: the whole first hour of selling has been taken back.
+  - concept: ma-trend
+    role: filter
+    text: >-
+      The close is above the 120-bar average (about 20 sessions).
+  - concept: daily-range
+    role: exit
+    text: >-
+      The stop sits a quarter of an ATR under the day's low so far.
+  - concept: relative-volume
+    role: confluence
+    text: >-
+      Volume above 1.2x its 20-bar average. Adds 1 point; min_score is 0, so it does not gate.
+  - concept: null
+    role: exit
+    text: >-
+      Target 2x the risk. Closed after 12 hourly bars (2 sessions). Long only.

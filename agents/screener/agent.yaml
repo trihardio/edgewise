@@ -1,43 +1,55 @@
 # ─────────────────────────────────────────────────────────────
-# SCREENER: finds candidates across IDX, US, crypto and memecoins.
-# Presets live in config/screens.yaml.
+# SCREENER: the market hunter (reworked 2026-11-24, D-033).
+# Reviews every liquid IDX stock and crypto coin. The scan, setups, plans, risk checks and the
+# stacked-confirmation gate run in code (`python -m edgewise hunt`, src/edgewise/screener/hunt.py);
+# an Opus final call takes or skips what the gate cleared. Paper only: live orders stay off.
+# It learns from every resolved call (src/edgewise/screener/learn.py, vault/50-Journal/Screener Lessons.md).
 # ─────────────────────────────────────────────────────────────
 id: screener
 name: Screener
 role: >
-  Runs screens across markets, checks the hits for live setups from your active strategies,
-  and returns a ranked shortlist with one-line reasons.
-model: haiku
+  Hunts the market: scan (price, structure, volume, liquidity), setups from the best-graded strategies,
+  trade plan, risk check, then an Opus final call. One weak signal never trades: stacked confirmation or skip.
+  IDX is long only with no leverage. Paper only. Learns from every resolved call.
+model: sonnet
 prompt: prompt.md
 avatar: ui/assets/bots/screener.png   # your pixel-art sprite (shown on the Agent Canvas once it exists)
 enabled: true
-
 inputs:
-  universe: watchlist     # idx | us | crypto | memecoins | watchlist
-  preset: null            # name from config/screens.yaml
-  limit: 10
-
-tools: [vault.read]
-
-subagents: [stock-screener, crypto-screener, memecoin-scanner, setup-scanner, ranker]
-
+  markets: all            # idx | crypto | all
+  learn_first: true       # resolve past calls and refresh the lessons before hunting
+tools: [screen.hunt, screener.decide, screener.learn, strategy.grades, vault.read]
+# stock-screener, crypto-screener, setup-scanner and ranker (subagents/) did by hand what the hunt now does in code;
+# their files stay for reference but they are no longer part of the run.
+subagents: [reviewer, hunter, final-call, memecoin-scanner,
+            news.impact-scorer, trade-planner.devils-advocate, research.technicals]
 workflow:
-  - step: filter-stocks
-    run: stock-screener
-    when: universe in [idx, us, watchlist]
-  - step: filter-crypto
-    run: crypto-screener
-    when: universe in [crypto, watchlist]
-  - step: filter-memes
+  - step: learn
+    run: reviewer
+    when: learn_first
+    note: hunt-learn resolves past calls on later bars; the reviewer turns the worst mistakes into written lessons
+  - step: hunt
+    run: hunter
+    note: hunt --market {markets}; scan, confirmations, strategy grades, plans, risk and the gate all run in code
+  - step: evidence
+    parallel: [news.impact-scorer, trade-planner.devils-advocate, research.technicals]
+    when: the hunt has at least one tier-take candidate
+    note: catalysts and news risk, the strongest case against, the higher-timeframe map, for the take candidates only
+  - step: final
+    run: final-call
+    note: Opus; takes or skips each tier-take candidate with hunt-decide; watch and skip tiers are reported, never taken
+  - step: memecoins
     run: memecoin-scanner
-    when: universe == memecoins
-  - step: setups
-    run: setup-scanner
-  - step: rank
-    run: ranker
+    when: markets == memecoins
+# vault notes this bot reads before it answers, by use (method | context | sizing | evidence | source);
+# the notes of its tools' `notes:` are added on top. Checked by make map.
+knowledge:
+  evidence: ["Market Theories", "Strategy Grades"]
 
 reads_vault:
+  - 50-Journal/Screener Lessons.md
+  - 40-Backtests/Strategy Grades.md
   - 10-Strategies/Strategies/
-
 outputs:
-  - chat: ranked shortlist
+  - chat: final calls with full trade plans, the watch list, and why the rest was skipped
+  - journal: data/screener/journal.jsonl (every candidate, every call, every outcome)

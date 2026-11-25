@@ -1,10 +1,11 @@
-import { Search } from 'lucide-react'
 import { Component, useEffect, useState, type ReactNode } from 'react'
 import { api, useQuery, type Meta } from './api'
-import { AppMark, SECTIONS } from './components/AppMenu'
+import { AppMark, ATLAS, SECTIONS } from './components/AppMenu'
 import { UsageMeter } from './components/UsageMeter'
 import { ShortcutSheet } from './components/ShortcutSheet'
 import { TickerTape } from './components/TickerTape'
+import { BreakingNews } from './components/BreakingNews'
+import { UpNext } from './components/UpNext'
 import { SymbolSearch } from './components/SymbolSearch'
 import { Notice } from './components/ui'
 import { fmtClock, tzAbbrev } from './lib/format'
@@ -13,12 +14,14 @@ import { sessions } from './lib/sessions'
 import { setState, useStore, type View } from './lib/store'
 import ChartView from './views/ChartView'
 import DeskView from './views/DeskView'
-import HeatmapView from './views/HeatmapView'
+import QuantView from './views/QuantView'
 import ScreenerView from './views/ScreenerView'
+import BriefView from './views/BriefView'
 import HomeView from './views/HomeView'
 import NewsView from './views/NewsView'
 import PlanView from './views/PlanView'
 import TestsView from './views/TestsView'
+import AtlasView from './views/AtlasView'
 import './app.css'
 
 // The Mac app hides the title bar; whichever bar is on top leaves room for the window buttons (.drag-bar).
@@ -34,7 +37,7 @@ function useNow(everyMs: number) {
 }
 
 /** Left sidebar on every screen except the chart (whose drawing toolbar takes this column): sections on top,
- *  Claude plan usage pinned to the bottom-left corner. */
+ *  the Brain Atlas and Claude plan usage pinned to the bottom-left corner. */
 function Sidebar() {
   const view = useStore((s) => s.view)
   return (
@@ -45,6 +48,11 @@ function Sidebar() {
           <span>{label.split(' ').pop()}</span>
         </button>
       ))}
+      <button type="button" className="side-atlas" aria-current={view === ATLAS.view ? 'page' : undefined}
+        onClick={() => setState({ view: ATLAS.view })} title={ATLAS.label}>
+        <ATLAS.icon size={20} strokeWidth={1.6} aria-hidden="true" />
+        <span>Atlas</span>
+      </button>
       <div className="side-foot"><UsageMeter /></div>
     </nav>
   )
@@ -60,11 +68,8 @@ function SiteHeader({ meta }: { meta: Meta }) {
         <AppMark />
         <span>{meta.name}</span>
       </button>
-      <button type="button" className="site-find" onClick={() => setState({ searchOpen: true })}>
-        <Search size={15} strokeWidth={1.8} aria-hidden="true" />
-        <span>Search</span>
-        <kbd>⌘K</kbd>
-      </button>
+      <UpNext tz={tz} />
+      <BreakingNews />
       <ul className="site-sessions" title="Regular weekday hours. Holidays and the IDX lunch break are not accounted for.">
         {sessions(tz, now).map((s) => (
           <li key={s.label}>
@@ -124,12 +129,14 @@ export default function App() {
         <ViewBoundary view={view}>
           {view === 'home' && <HomeView meta={m} />}
           {view === 'chart' && <ChartView meta={m} />}
-          {view === 'heatmap' && <HeatmapView meta={m} />}
+          {view === 'heatmap' && <QuantView meta={m} />}
           {view === 'screener' && <ScreenerView meta={m} />}
+          {view === 'brief' && <BriefView />}
           {view === 'news' && <NewsView meta={m} />}
           {view === 'tests' && <TestsView meta={m} />}
           {view === 'plan' && <PlanView meta={m} />}
           {view === 'desk' && <DeskView meta={m} />}
+          {view === 'atlas' && <AtlasView />}
         </ViewBoundary>
       </main>
       <TickerTape />

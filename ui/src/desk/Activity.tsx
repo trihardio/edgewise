@@ -5,8 +5,8 @@
 import { Brain, Check, FileText, FolderSearch, Globe, ListChecks, PenLine, Search, Terminal, Users, Wrench, X, type LucideIcon } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import type { Bot } from '../api'
-import { current, prettySub, type Step, type StepKind } from './live'
-import { fmtDuration, useElapsed, type Run } from './runs'
+import { current, lanes, phases, prettySub, tally, type Lane, type Phase, type Step, type StepKind } from './live'
+import { fmtDuration, stopRun, useNow, type Run } from './runs'
 import { Sprite } from './Sprite'
 import './activity.css'
 
@@ -226,12 +226,131 @@ export function StepList({ steps, follow = false }: { steps: Step[]; follow?: bo
 
 // ── the live panel ───────────────────────────────────────────────────────────
 
+// ── the run at a glance ──────────────────────────────────────────────────────
+
+const IDLE_AFTER = 45 // seconds without an event before the stage says so
+
+/** Data pack → planning → team at work → answer, with the current one lit. */
+function PhaseStrip({ list }: { list: Phase[] }) {
+  return (
+    <ol className="act-phases" aria-label="Where the run is">
+      {list.map((p) => (
+        <li key={p.id} className="act-phase" data-status={p.status}>
+          <span className="act-phase-dot" aria-hidden="true">{p.status === 'done' ? <Check size={11} strokeWidth={3} /> : p.status === 'failed' ? <X size={11} strokeWidth={3} /> : null}</span>
+          <span className="act-phase-label">{p.label}</span>
+          {p.note && <span className="act-phase-note num mute">{p.note}</span>}
+          <span className="sr-only">{p.status === 'active' ? '(now)' : `(${p.status})`}</span>
+        </li>
+      ))}
+    </ol>
+  )
+}
+
+/** Counters for the work done so far: one number per kind, team-wide. */
+function Tiles({ steps }: { steps: Step[] }) {
+  const t = tally(steps)
+  const tiles: [string, number, string][] = [
+    ['Web searches', t.search, 'web'], ['Pages read', t.crawl, 'web'], ['Notes and files', t.read + t.write, 'files'],
+    ['Commands', t.compute, 'cmd'],
+  ]
+  return (
+    <dl className="act-tiles">
+      {tiles.map(([label, n, k]) => (
+        <div key={label} className="act-tile" data-k={k}><dt>{label}</dt><dd className="num">{n}</dd></div>
+      ))}
+      {t.failed > 0 && <div className="act-tile" data-k="failed"><dt>Refused or failed</dt><dd className="num">{t.failed}</dd></div>}
+    </dl>
+  )
+}
+
+const LANE_STATE: Record<Lane['status'], string> = { waiting: 'Waiting', working: 'Working', done: 'Done', failed: 'Failed', unused: 'Not used' }
+
+/** One card per teammate: waiting, working on what, or done in how long, and how much it fetched. */
+function Lanes({ list, now }: { list: Lane[]; now: number }) {
+  return (
+    <ul className="act-lanes" aria-label="The team">
+      {list.map((l) => {
+        const took = l.at ? fmtDuration(((l.end ?? now) - l.at) / 1000) : ''
+        const bits = [l.tally.search && `${l.tally.search} search${l.tally.search === 1 ? '' : 'es'}`, l.tally.crawl && `${l.tally.crawl} page${l.tally.crawl === 1 ? '' : 's'}`,
+          (l.tally.read + l.tally.write) && `${l.tally.read + l.tally.write} file${l.tally.read + l.tally.write === 1 ? '' : 's'}`, l.tally.compute && `${l.tally.compute} command${l.tally.compute === 1 ? '' : 's'}`].filter(Boolean)
+        return (
+          <li key={l.key} className="act-lane" data-status={l.status}>
+            <p className="act-lane-head">
+              <span className="act-lane-dot" aria-hidden="true" />
+              <span className="act-lane-name">{l.name}</span>
+              <span className="act-lane-state num">{LANE_STATE[l.status]}{took && ` · ${took}`}</span>
+            </p>
+            <p className="act-lane-doing mono mute">
+              {l.status === 'waiting' ? 'Not briefed yet' : l.status === 'unused' ? 'Not needed for this task' : l.doing ?`${l.doing.label}${l.doing.detail ? ': ' + l.doing.detail : ''}` : 'Starting'}
+            </p>
+            {bits.length > 0 && <p className="act-lane-tally num mute">{bits.join(' · ')}</p>}
+          </li>
+        )
+      })}
+    </ul>
+  )
+}
+
+const TONE: Record<StepKind, string> = {
+  search: 'web', crawl: 'web', compute: 'cmd', tool: 'cmd', read: 'files', scan: 'files', write: 'files', plan: 'files',
+  delegate: 'brief', think: 'quiet', say: 'quiet',
+}
+
+/** Who did what, when: one row for the bot and one per teammate, each step a bar on a shared clock. */
+function Timeline({ run, list, now }: { run: Run; list: Lane[]; now: number }) {
+  const end = run.status === 'running' ? now : Math.max(run.started + 1000, ...run.steps.map((s) => s.end ?? s.at))
+  const span = Math.max(10_000, end - run.started)
+  const x = (t: number) => `${(((t - run.started) / span) * 100).toFixed(2)}%`
+  const w = (a: number, b: number) => `${Math.max(0.5, ((b - a) / span) * 100).toFixed(2)}%`
+  const rows: { key: string; name: string; steps: Step[]; brief?: Lane }[] = [
+    { key: 'lead', name: run.botName, steps: run.steps.filter((s) => !s.sub && s.kind !== 'delegate') },
+    ...list.map((l) => ({ key: l.key, name: l.name, steps: run.steps.filter((s) => s.sub === l.key), brief: l })),
+  ]
+  const ticks = [0, 0.25, 0.5, 0.75, 1]
+  return (
+    <figure className="act-tl">
+      <figcaption className="act-tl-legend mute">
+        <span data-k="web">Web</span><span data-k="cmd">Commands</span><span data-k="files">Notes and files</span><span data-k="quiet">Thinking and writing</span>
+      </figcaption>
+      <div className="act-tl-rows" role="img" aria-label={`Timeline of the run: ${rows.map((r) => `${r.name}, ${r.steps.length} steps`).join('; ')}`}>
+        {rows.map((r) => (
+          <div key={r.key} className="act-tl-row">
+            <span className="act-tl-name">{r.name}</span>
+            <span className="act-tl-track">
+              {r.brief?.at && <i className="act-tl-brief" style={{ left: x(r.brief.at), width: w(r.brief.at, r.brief.end ?? end) }} />}
+              {r.steps.map((s) => (
+                <i key={s.id} className="act-tl-bar" data-k={TONE[s.kind]} data-status={s.status}
+                  style={{ left: x(s.at), width: w(s.at, s.end ?? end) }} title={`${s.label}${s.detail ? ': ' + s.detail : ''}`} />
+              ))}
+            </span>
+          </div>
+        ))}
+        <div className="act-tl-row act-tl-axis" aria-hidden="true">
+          <span />
+          <span className="act-tl-track">{ticks.map((f) => <b key={f} style={{ left: `${f * 100}%` }}>{fmtDuration((span * f) / 1000)}</b>)}</span>
+        </div>
+      </div>
+    </figure>
+  )
+}
+
+// ── the live panel ───────────────────────────────────────────────────────────
+
 export function Activity({ run, bot, avatar }: { run: Run; bot?: Bot; avatar?: string }) {
-  const elapsed = useElapsed(run.started)
+  const now = useNow()
   const cur = current(run.steps)
   const kind: StepKind = cur?.kind ?? 'think'
   const sub = cur?.sub
   const team = bot?.subagents.map((s) => s.name) ?? []
+  const running = run.status === 'running'
+  const idle = running && run.lastAt ? Math.floor((now - run.lastAt) / 1000) : 0
+  const laneList = lanes(run.steps, run.bot, team, running)
+  // once the run has ended the card says so and its clock stops (it used to keep "Writing the answer" and keep counting)
+  const endedAt = run.lastAt ?? run.started
+  const took = running ? (now - run.started) / 1000 : (run.duration ?? (endedAt - run.started) / 1000)
+  const stopped = run.status === 'error' && (run.error ?? '').startsWith('You stopped')
+  const title = running ? (cur ? cur.label : 'Getting started') : run.status === 'done' ? 'Finished' : stopped ? 'Stopped' : 'Failed'
+  const detail = running ? (kind !== 'delegate' ? cur?.detail : '') : run.status === 'done' ? 'The answer is below.' : (run.error ?? '')
   return (
     <section className="act" aria-label="What the bot is doing right now">
       <div className="act-stage">
@@ -239,17 +358,42 @@ export function Activity({ run, bot, avatar }: { run: Run; bot?: Bot; avatar?: s
           <Sprite id={run.bot} scale={3} avatar={avatar} />
           <span className="act-who">{run.botName}</span>
         </div>
-        <Scene kind={kind} who={cur?.detail || 'a teammate'} />
+        {running ? <Scene kind={kind} who={cur?.detail || 'a teammate'} /> : (
+          <svg className="act-svg act-end" viewBox="0 0 320 180" role="img" aria-hidden="true" data-status={run.status}>
+            <circle cx="160" cy="90" r="46" fill="none" stroke="currentColor" strokeWidth="5" />
+            {run.status === 'done'
+              ? <path d="M138 91 l15 15 l30 -32" fill="none" stroke="currentColor" strokeWidth="8" strokeLinecap="round" strokeLinejoin="round" />
+              : <path d="M144 74 l32 32 M176 74 l-32 32" fill="none" stroke="currentColor" strokeWidth="8" strokeLinecap="round" />}
+          </svg>
+        )}
         <div className="act-now" aria-live="polite">
           <p className="act-title">
-            {sub && <em className="act-sub">{prettySub(sub)}</em>}
-            {cur ? cur.label : 'Getting started'}
+            {running && sub && <em className="act-sub">{prettySub(sub)}</em>}
+            {title}
           </p>
-          {cur?.detail && kind !== 'delegate' && <p className="act-where mono mute">{cur.detail}</p>}
-          <p className="act-meta mute"><span className="num">{elapsed}</span> · {run.steps.length} step{run.steps.length === 1 ? '' : 's'}{team.length > 0 && !run.steps.length ? ` · team: ${team.map(prettySub).join(', ')}` : ''}</p>
+          {detail && <p className={running ? 'act-where mono mute' : 'act-where mute'}>{detail}</p>}
+          <p className="act-meta mute">
+            <span className="num">{fmtDuration(Math.max(0, took))}</span> · {run.steps.length} step{run.steps.length === 1 ? '' : 's'}
+            {!running && <> · ended <span className="num">{new Date(endedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span></>}
+          </p>
+          {idle >= IDLE_AFTER && (
+            <p className="act-idle" role="status">No new activity for <span className="num">{fmtDuration(idle)}</span>. A run that stays silent for 10 minutes is stopped on its own.</p>
+          )}
+          {running && (
+            <button type="button" className="btn btn-quiet btn-sm act-stop" onClick={() => stopRun(run.key)} disabled={!run.runId || run.stopping}>
+              <X size={14} strokeWidth={2} aria-hidden="true" />{run.stopping ? 'Stopping…' : 'Stop run'}
+            </button>
+          )}
         </div>
       </div>
-      <StepList steps={run.steps} follow />
+      <PhaseStrip list={phases(run.steps, run.status, team.length > 0)} />
+      <Tiles steps={run.steps} />
+      {laneList.length > 0 && <Lanes list={laneList} now={now} />}
+      {run.steps.length > 0 && <Timeline run={run} list={laneList} now={now} />}
+      <details className="act-log">
+        <summary>Every step · {run.steps.length}</summary>
+        <StepList steps={run.steps} follow />
+      </details>
     </section>
   )
 }

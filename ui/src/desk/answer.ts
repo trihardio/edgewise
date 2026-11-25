@@ -20,11 +20,12 @@ export interface Report {
   bars: Bars[]
   scores?: Scores
   checks: Check[]
+  research?: { symbol: string } // the report draws the research pack for this symbol (research/ResearchPack.tsx)
 }
 export interface Parsed { body: string; report: Report | null; problem?: string }
 
 const FENCE = /```edgewise[^\n]*\n([\s\S]*?)```/g
-const SYMBOL = /^[A-Za-z0-9]+:[A-Za-z0-9._/=^-]+$/ // the API's own rule (api/app.py SYMBOL_RE)
+const SYMBOL = /^[A-Za-z0-9]+:[A-Za-z0-9._/=^!-]+$/ // the API's own rule (api/app.py SYMBOL_RE); '!' for futures (COMEX:GC1!)
 const TFS = ['15m', '1h', '4h', '1d', '1w']
 const TONES: Tone[] = ['good', 'bad', 'warn', 'neutral']
 const KINDS: LevelKind[] = ['entry', 'stop', 'target', 'level']
@@ -64,6 +65,7 @@ export function toReport(raw: unknown): Report {
         }),
       }
     : undefined
+  const rs = str(obj(r.research)?.symbol, 60)
   const s = obj(r.scores)
   const scoreItems = list(s?.items, 12).flatMap((i): ScoreItem[] => {
     const value = num(i.value), max = num(i.max), label = str(i.label, 80)
@@ -93,6 +95,7 @@ export function toReport(raw: unknown): Report {
       const label = str(k.label, 80)
       return label && typeof k.pass === 'boolean' ? [drop({ label, pass: k.pass, note: str(k.note, 80) })] : []
     }),
+    research: rs && SYMBOL.test(rs) ? { symbol: rs } : undefined,
   })
 }
 
@@ -107,4 +110,4 @@ export function rMultiples(levels: Level[]): Map<Level, number> | null {
 
 /** True when the report has anything to draw. */
 export const hasVisuals = (r: Report) =>
-  !!(r.metrics.length || r.chart || r.bars.length || r.scores || r.checks.length)
+  !!(r.metrics.length || r.chart || r.bars.length || r.scores || r.checks.length || r.research)

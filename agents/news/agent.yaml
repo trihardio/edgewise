@@ -17,7 +17,7 @@ inputs:
   scope: portfolio        # symbol | watchlist | portfolio | market
   lookback: 24h
 
-tools: [vault.read]
+tools: [vault.read, brief.idx]
 
 subagents: [collector, impact-scorer, calendar, research.fundamentals, summarizer]
 
@@ -33,6 +33,12 @@ workflow:
   - step: brief
     run: summarizer
     note: Combines the scored news with the fundamentals into one conclusion
+
+# vault notes this bot reads before it answers, by use (method | context | sizing | evidence | source);
+# the notes of its tools' `notes:` are added on top. Checked by make map.
+knowledge:
+  context: ["IDX Daily Brief"]
+  evidence: ["Market Theories"]
 
 reads_vault:
   - 60-Portfolio/

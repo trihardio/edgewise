@@ -11,7 +11,8 @@ Definitions (also in docs/api.md): chg_5m / chg_1h = last price against the clos
 vol_1h = quote volume of the last 12 candles; rvol_1h = vol_1h against the 24h hourly average; trd_15m = trades in
 the last 3 candles (Binance only: Bybit candles carry no trade count); vlt_1h = high-low range of the last 12 candles
 as % of the low; oi_chg_1h = change in open interest (contracts) over 12 five-minute points; funding_h = the
-current funding rate divided by its interval in hours, in %.
+current funding rate divided by its interval in hours, in %; yz_vol = Yang-Zhang volatility of the last 288 five-minute
+candles (24 h, the forming one included), annualised % with 365 days a year; null until 289 candles are held.
 """
 
 from __future__ import annotations
@@ -26,10 +27,13 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, datetime
 from typing import Any
 
+import pandas as pd
 import yaml
 
+from edgewise.backtest.metrics import BARS_PER_YEAR
 from edgewise.data.heatmap import ROOT
 from edgewise.screener import Lazy
+from edgewise.ta.volatility import yang_zhang
 
 VENUES = ("binance", "bybit")
 BARS = 289  # 24 h of 5-minute candles plus the one forming
@@ -178,6 +182,15 @@ def _round(v: float | None, sig: int = 6) -> float | None:
     return None if v is None else float(f"{v:.{sig}g}")
 
 
+def _yz_vol(bars: list[list[float | None]]) -> float | None:
+    """Yang-Zhang over the 288 candles of the 24 h window (needs 289: the first one only supplies a previous close)."""
+    if len(bars) < BARS:
+        return None
+    df = pd.DataFrame([b[1:5] for b in bars[-BARS:]], columns=["open", "high", "low", "close"])
+    v = float(yang_zhang(df, BARS - 1, BARS_PER_YEAR["5m"]).iloc[-1])
+    return v if math.isfinite(v) else None
+
+
 def row(sym: str, t: dict[str, float | None], bars: list[list[float | None]],
         oi: tuple[float | None, float | None]) -> dict[str, Any] | None:
     last = t["last"]
@@ -200,6 +213,7 @@ def row(sym: str, t: dict[str, float | None], bars: list[list[float | None]],
         "oi": t["oi"] if t["oi"] is not None else oi[0], "oi_chg_1h": oi[1],
         "funding_h": t["funding_h"],
         "vlt_1h": _pct(max(b[2] for b in hour), lo) if hour and lo else None,
+        "yz_vol": _yz_vol(bars),
         "spark": [_round(c) for c in spark[-SPARK - 1:]],
     }
 

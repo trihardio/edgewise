@@ -1,0 +1,63 @@
+# ─────────────────────────────────────────────────────────────
+# IDX Intraday Squeeze Release. Built 2026-11-26. Why it should work, and why it may not:
+# vault/10-Strategies/Strategies/IDX Intraday Squeeze Release.md
+# Test it:  make batch s=strategies/idx-intraday-squeeze-release.yaml universe=lq45 mode=intraday
+# ─────────────────────────────────────────────────────────────
+name: IDX Intraday Squeeze Release
+summary: >-
+  IDX stocks on the hourly chart, long only. Buy the first hourly bar on which a 20-bar squeeze (Bollinger Bands
+  inside Keltner Channels) ends with the close above the upper Bollinger Band and MACD histogram above zero. Stop
+  2 ATR, target 2x the risk, out after 24 hourly bars.
+spec_note: "[[IDX Intraday Squeeze Release]]"
+status: rejected
+kind: intraday
+market: idx
+symbols: [IDX:BBRI, IDX:BBCA, IDX:BMRI, IDX:TLKM, IDX:ASII]
+timeframe: 1h
+start: 2025-01-01                  # Yahoo keeps about 2 years of hourly bars
+end: null
+indicators:
+  sq: squeeze(20)                       # Bollinger Bands inside Keltner Channels
+  bb_up: bb_upper(close, 20, 2)
+long:
+  rules:
+    - prev(sq, 1) > 0
+    - sq < 1
+    - close > bb_up
+    - macd_hist(close) > 0
+  confluences:
+    min_score: 0
+    items:
+      - {name: Volume expansion, when: "rvol(20) > 1.5", weight: 1}
+short: null                        # IDX retail cannot short
+exit:
+  stop:   {type: atr, length: 14, mult: 2.0}
+  target: {type: rr, value: 2.0}
+  time_stop_bars: 24
+risk:
+  initial_equity: 100000000
+  risk_per_trade_pct: 1.0
+  max_position_pct: 20               # config/risk.yaml limit
+costs: market
+
+explain:
+  - concept: squeeze
+    role: rule
+    text: >-
+      The previous bar was in a squeeze (Bollinger Bands inside Keltner Channels, 20 bars) and this bar is not: volatility has just expanded.
+  - concept: bollinger
+    role: rule
+    text: >-
+      The close is above the upper Bollinger Band (20 bars, 2 standard deviations): the expansion is upward.
+  - concept: macd
+    role: filter
+    text: >-
+      MACD histogram is above zero: momentum agrees with the direction.
+  - concept: relative-volume
+    role: confluence
+    text: >-
+      Volume above 1.5x its 20-bar average. Adds 1 point; min_score is 0, so it does not gate.
+  - concept: null
+    role: exit
+    text: >-
+      Stop 2 ATR below the entry, target 2x the risk. Closed after 24 hourly bars (4 sessions). Long only.

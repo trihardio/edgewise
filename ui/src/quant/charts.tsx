@@ -1,0 +1,184 @@
+// Chart pieces shared by the Quant groups. Plain SVG and CSS, coloured from styles/tokens.css through the
+// classes in views/quant.css. Every plot has a hover readout line above it instead of a floating tooltip.
+import { useLayoutEffect, useRef, useState, type PointerEvent, type ReactNode } from 'react'
+import type { Query } from '../api'
+import { Notice, Skeleton } from '../components/ui'
+
+export const PAD = { l: 8, r: 48, t: 10, b: 22 } // value axis on the right, as on the price chart
+export const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+
+export function useWidth() {
+  const ref = useRef<HTMLDivElement>(null)
+  const [w, setW] = useState(0)
+  useLayoutEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const ro = new ResizeObserver(([e]) => setW(Math.floor(e.contentRect.width)))
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [])
+  return [ref, w] as const
+}
+
+/** Round-number ticks between lo and hi. */
+export function ticks(lo: number, hi: number, count = 5): number[] {
+  const raw = (hi - lo) / count || 1
+  const mag = 10 ** Math.floor(Math.log10(raw))
+  const step = [1, 2, 2.5, 5, 10].map((m) => m * mag).find((s) => s >= raw)!
+  const out: number[] = []
+  for (let v = Math.ceil(lo / step) * step; v <= hi + step * 1e-6; v += step) out.push(+v.toFixed(10))
+  return out
+}
+
+export function scale(d0: number, d1: number, r0: number, r1: number) {
+  const k = d1 === d0 ? 0 : (r1 - r0) / (d1 - d0)
+  return (v: number) => r0 + (v - d0) * k
+}
+
+export function extent(values: Iterable<number | null | undefined>): [number, number] {
+  let lo = Infinity, hi = -Infinity
+  for (const v of values) if (v !== null && v !== undefined && Number.isFinite(v)) { if (v < lo) lo = v; if (v > hi) hi = v }
+  return lo > hi ? [0, 1] : [lo, hi]
+}
+
+export function padded([lo, hi]: [number, number], f = 0.08): [number, number] {
+  const span = hi - lo || Math.abs(hi) || 1
+  return [lo - span * f, hi + span * f]
+}
+
+/** Tick label that never rounds to a wrong value: 2.5 stays 2.5, 20 stays 20. */
+export const tick = (v: number) => String(+v.toFixed(Number.isInteger(v) ? 0 : Number.isInteger(v * 10) ? 1 : 2))
+
+/** A flat panel with its small-caps heading. `aside` sits on the heading's row (a control or a source note). */
+export function Panel({ title, aside, cls = '', children }: { title: string; aside?: ReactNode; cls?: string; children: ReactNode }) {
+  return (
+    <section className={`q-panel ${cls}`} aria-label={title}>
+      <header className="q-head"><h3 className="label">{title}</h3>{aside && <div className="q-aside">{aside}</div>}</header>
+      {children}
+    </section>
+  )
+}
+
+/** One query's three states: a skeleton while loading, the reason and a retry when it failed, the content when ready. */
+export function Ready<T>({ q, h, failed = 'This did not load', children }: { q: Query<T>; h: number; failed?: string; children: (d: T) => ReactNode }) {
+  if (q.data) return <>{children(q.data)}</>
+  if (q.error) return (
+    <Notice title={failed} action={<button type="button" className="btn btn-quiet btn-sm" onClick={q.refresh}>Try again</button>}>
+      {q.error.message}
+    </Notice>
+  )
+  return <Skeleton h={h} />
+}
+
+/** The line under a heading that names what the pointer is on; `idle` shows when it is on nothing. */
+export const Readout = ({ children }: { children: ReactNode }) => <p className="q-readout num">{children}</p>
+
+export interface Line { key: string; label: string; cls: string; pts: [number, number][] }
+
+/** Lines on one shared y axis, with a crosshair. `tip` gets the hovered x and each line's value there (or null). */
+export function LineChart({ lines, h, xDomain, xTicks, xFmt, yFmt, idle, tip, label, zero = true }: {
+  lines: Line[]; h: number; xDomain: [number, number]; xTicks: number[]; xFmt: (x: number) => string; yFmt: (y: number) => string
+  idle: ReactNode; tip: (x: number, ys: (number | null)[]) => ReactNode; label: string; zero?: boolean
+}) {
+  const [ref, w] = useWidth()
+  const [at, setAt] = useState<number | null>(null)
+  const [y0, y1] = padded(extent(lines.flatMap((l) => l.pts.map((p) => p[1]))))
+  const x = scale(xDomain[0], xDomain[1], PAD.l, w - PAD.r), y = scale(y0, y1, h - PAD.b, PAD.t)
+  const near = (l: Line, v: number) => {
+    let best: [number, number] | null = null
+    for (const p of l.pts) if (!best || Math.abs(p[0] - v) < Math.abs(best[0] - v)) best = p
+    const gap = (xDomain[1] - xDomain[0]) / 40 // a line that has not reached the pointer yet has no value there
+    return best && Math.abs(best[0] - v) <= gap ? best : null
+  }
+  const move = (e: PointerEvent<SVGSVGElement>) => {
+    const px = e.clientX - e.currentTarget.getBoundingClientRect().left
+    const v = xDomain[0] + (px - PAD.l) / Math.max(1, w - PAD.l - PAD.r) * (xDomain[1] - xDomain[0])
+    setAt(Math.max(xDomain[0], Math.min(xDomain[1], v)))
+  }
+  const hits = at === null ? [] : lines.map((l) => near(l, at))
+  return (
+    <>
+      <Readout>{at === null ? idle : tip(at, hits.map((p) => (p ? p[1] : null)))}</Readout>
+      <div ref={ref} className="q-plot" style={{ height: h }}>
+        {w > 0 && (
+          <svg width={w} height={h} role="img" aria-label={label} onPointerMove={move} onPointerLeave={() => setAt(null)}>
+            <g className="q-axis">
+              {ticks(y0, y1, 5).map((v) => (
+                <g key={v}><line className="q-gl" x1={PAD.l} x2={w - PAD.r} y1={y(v)} y2={y(v)} />
+                  <text x={w - PAD.r + 6} y={y(v)} dy="0.32em">{yFmt(v)}</text></g>))}
+              {xTicks.map((v) => <text key={v} x={x(v)} y={h - 6} textAnchor="middle">{xFmt(v)}</text>)}
+            </g>
+            {zero && y0 < 0 && y1 > 0 && <line className="q-zero" x1={PAD.l} x2={w - PAD.r} y1={y(0)} y2={y(0)} />}
+            {lines.map((l) => (
+              <polyline key={l.key} className={`q-line ${l.cls}`} points={l.pts.map((p) => `${x(p[0]).toFixed(1)},${y(p[1]).toFixed(1)}`).join(' ')} />))}
+            {at !== null && <line className="q-cursor" x1={x(at)} x2={x(at)} y1={PAD.t} y2={h - PAD.b} />}
+            {hits.map((p, i) => p && <circle key={lines[i].key} className={`q-dot ${lines[i].cls}`} cx={x(p[0])} cy={y(p[1])} r={4} />)}
+          </svg>
+        )}
+      </div>
+    </>
+  )
+}
+
+export interface Bar { label: string; value: number | null; cls: string; mark?: string }
+
+/** Vertical bars from a zero baseline. Twelve or fewer carry their value; `mark` puts a word over one bar. */
+export function BarChart({ bars, h, fmt, idle, tip, label }: {
+  bars: Bar[]; h: number; fmt: (v: number) => string; idle: ReactNode; tip: (i: number) => ReactNode; label: string
+}) {
+  const [ref, w] = useWidth()
+  const [at, setAt] = useState<number | null>(null)
+  const [lo, hi] = extent(bars.map((b) => b.value))
+  const [y0, y1] = padded([Math.min(lo, 0), Math.max(hi, 0)], 0.16)
+  const y = scale(y0, y1, h - PAD.b, PAD.t), slot = (w - PAD.l - PAD.r) / bars.length
+  const bw = Math.min(46, slot * 0.62)
+  return (
+    <>
+      <Readout>{at === null ? idle : tip(at)}</Readout>
+      <div ref={ref} className="q-plot" style={{ height: h }}>
+        {w > 0 && (
+          <svg width={w} height={h} role="img" aria-label={label} onPointerLeave={() => setAt(null)}>
+            <g className="q-axis">
+              {ticks(y0, y1, 4).map((v) => (
+                <g key={v}><line className="q-gl" x1={PAD.l} x2={w - PAD.r} y1={y(v)} y2={y(v)} />
+                  <text x={w - PAD.r + 6} y={y(v)} dy="0.32em">{fmt(v)}</text></g>))}
+            </g>
+            {bars.map((b, i) => {
+              const cx = PAD.l + slot * (i + 0.5), v = b.value
+              const top = v === null ? y(0) : Math.min(y(v), y(0)), bh = v === null ? 0 : Math.abs(y(v) - y(0))
+              return (
+                <g key={b.label} onPointerEnter={() => setAt(i)}>
+                  <rect className="q-hit" x={PAD.l + slot * i} y={PAD.t} width={slot} height={h - PAD.t - PAD.b} />
+                  {v !== null && <rect className={`q-bar ${b.cls}`} data-on={at === i} x={cx - bw / 2} y={top} width={bw} height={Math.max(1, bh)} rx={2} />}
+                  {v !== null && bars.length <= 12 && (
+                    <text className="q-bar-val" x={cx} y={v >= 0 ? top - 5 : top + bh + 12} textAnchor="middle">{fmt(v)}</text>)}
+                  {b.mark && <text className="q-bar-mark" x={cx} y={PAD.t + 2} textAnchor="middle">{b.mark}</text>}
+                  <text className="q-axis-x" x={cx} y={h - 6} textAnchor="middle">{b.label}</text>
+                </g>
+              )
+            })}
+            <line className="q-zero is-base" x1={PAD.l} x2={w - PAD.r} y1={y(0)} y2={y(0)} />
+          </svg>
+        )}
+      </div>
+    </>
+  )
+}
+
+/** Where a value sits between a low and a high (0 to 1). Always shown beside the number it describes. */
+export function RangeBar({ pos, label }: { pos: number | null; label: string }) {
+  if (pos === null) return <span className="mute">—</span>
+  return <span className="q-range" role="img" aria-label={label}><i style={{ left: `${Math.max(0, Math.min(1, pos)) * 100}%` }} /></span>
+}
+
+/** A button row that picks one value: used for the asset, market and period switches above the charts. */
+export function Pick<T extends string | number>({ options, value, onChange, label }: {
+  options: readonly { key: T; label: string }[]; value: T; onChange: (v: T) => void; label: string
+}) {
+  return (
+    <div className="seg num q-pick" role="group" aria-label={label}>
+      {options.map((o) => (
+        <button key={o.key} type="button" aria-pressed={o.key === value} onClick={() => onChange(o.key)}>{o.label}</button>))}
+    </div>
+  )
+}

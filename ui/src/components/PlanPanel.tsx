@@ -12,6 +12,8 @@ const SIDES = ['Long', 'Short'] as const
 const listWords = (xs: string[]) => (xs.length < 2 ? xs.join('') : xs.slice(0, -1).join(', ') + ' and ' + xs[xs.length - 1])
 
 function unitOf(symbol: string, plan: Plan): string {
+  if (marketOf(symbol) === 'forex') return 'units'
+  if (marketOf(symbol) === 'commodity') return 'contracts'
   if (marketOf(symbol) !== 'crypto') return plan.lot_size > 1 ? `shares · ${fmtNum(plan.lots, 0)} lots` : 'shares'
   return tickerOf(symbol).replace(/(USDT|USDC|BUSD|USD)$/, '') || tickerOf(symbol)
 }

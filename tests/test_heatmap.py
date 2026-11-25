@@ -190,7 +190,7 @@ def test_price_failure_still_draws_sizes(monkeypatch):
 
 
 def test_unknown_market_is_422():
-    r = TestClient(api.app).get("/api/heatmap?market=forex")
+    r = TestClient(api.app).get("/api/heatmap?market=bonds")
     assert r.status_code == 422 and "us, idx, crypto" in r.json()["detail"]
 
 

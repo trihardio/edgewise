@@ -30,8 +30,11 @@ CACHE_S = 110  # headroom under the UI's two-minute refresh
 USAGE_URL = "https://api.anthropic.com/api/oauth/usage"
 KEYCHAIN_SERVICE = "Claude Code-credentials"
 
+FETCH_S = 600  # real calls to Anthropic, at most one per 10 minutes (see _fetch_usage)
+
 _lock = threading.Lock()  # one read at a time: concurrent callers wait, then share the cached result
 _cache: dict[str, Any] = {"at": 0.0, "value": None}
+_last_call: dict[str, Any] = {"at": -FETCH_S, "wall": 0.0, "result": (0, None)}  # at: monotonic, wall: epoch
 
 
 def _unavailable(detail: str) -> dict[str, Any]:
@@ -97,14 +100,22 @@ class _NoRedirect(urllib.request.HTTPRedirectHandler):
 
 
 def _fetch_usage(token: str) -> tuple[int, Any]:
-    """(HTTP status, parsed body or None). Raises on network failure."""
+    """(HTTP status, parsed body or None). Raises on network failure.
+
+    At most one real call per FETCH_S: the endpoint answered 429 to every caller on 2026-11-24 after being polled about
+    once a minute by this app and the VS Code usage bar together. Inside the window the last answer is reused.
+    """
+    if time.monotonic() - _last_call["at"] < FETCH_S:
+        return _last_call["result"]
     req = urllib.request.Request(USAGE_URL, headers={
         "Authorization": f"Bearer {token}", "anthropic-beta": "oauth-2025-04-20", "Accept": "application/json"})
     try:
         with urllib.request.build_opener(_NoRedirect).open(req, timeout=8) as res:
-            return res.status, json.loads(res.read().decode("utf-8"))
+            result = (res.status, json.loads(res.read().decode("utf-8")))
     except urllib.error.HTTPError as e:
-        return e.code, None
+        result = (e.code, None)
+    _last_call.update(at=time.monotonic(), wall=time.time(), result=result)
+    return result
 
 
 def _read_json(path: Path) -> Any:
@@ -146,11 +157,14 @@ def read_claude_usage() -> dict[str, Any]:
         status, body = _fetch_usage(token)
     except Exception:  # noqa: BLE001 — provider errors can carry account details; never forward them
         return cached or _unavailable("Could not refresh Claude usage. Check your connection.")
+    if status == 429:  # said so plainly: "open Claude Code" would not help
+        limited = "Anthropic is limiting usage reads right now. Trying again in a few minutes."
+        return {**cached, "detail": f"{limited} Showing Claude Code's last reading."} if cached else _unavailable(limited)
     if status != 200:
         return cached or _unavailable("Open Claude Code and sign in again to read usage." if status in (401, 403)
                                       else "Claude usage is temporarily unavailable.")
     fresh = claude_windows(body)
-    return {**fresh, "checked_at": _iso(time.time()), "stale": False,
+    return {**fresh, "checked_at": _iso(_last_call["wall"] or time.time()), "stale": False,
             "detail": "" if fresh["weekly"] or fresh["five_hour"]
             else "Claude did not report these usage windows for this plan."}
 

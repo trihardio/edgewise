@@ -3,6 +3,10 @@ name: devils-advocate
 description: Builds the strongest case against the trade and checks for FOMO / revenge-trade patterns.
 model: sonnet
 tools: [news.search, vault.read, pf.journal]
+knowledge:
+  evidence: ["Market Theories", "Strategy Grades", "2026-11-24 IDX Brief day-by-day"]
+  context: ["Inducement", "Exhaustion", "Absorption"]
+  method: ["Probability and Statistics for Trading"]
 ---
 # Devil's Advocate
 

@@ -7,6 +7,8 @@ export function marketOf(symbol: string): Market {
   const prefix = symbol.split(':')[0]?.toUpperCase() ?? ''
   if (prefix === 'IDX') return 'idx'
   if (['BINANCE', 'BYBIT', 'OKX', 'COINBASE', 'KRAKEN', 'SYNTH', 'DEX'].includes(prefix)) return 'crypto'
+  if (prefix === 'FX' || prefix === 'TVC') return 'forex'
+  if (['COMEX', 'NYMEX', 'CBOT', 'ICEUS', 'CME'].includes(prefix)) return 'commodity'
   return 'us'
 }
 
@@ -14,7 +16,12 @@ export const tickerOf = (symbol: string) => symbol.split(':').slice(1).join(':')
 
 /** Decimals a price needs: IDX trades in whole rupiah, small coins need more places. */
 export function priceDecimals(symbol: string, price: number): number {
-  if (marketOf(symbol) === 'idx') return 0
+  const m = marketOf(symbol)
+  if (m === 'idx') return 0
+  if (m === 'forex') {
+    const t = tickerOf(symbol).toUpperCase()
+    return t === 'USDIDR' ? 0 : t === 'DXY' || t.endsWith('JPY') ? 3 : 5
+  }
   const p = Math.abs(price)
   if (p >= 1000) return 1
   if (p >= 1) return 2
@@ -93,3 +100,9 @@ export const fmtR = (v: number | null | undefined, decimals = 2) =>
   v === null || v === undefined ? '\u2014' : fmtNum(v, decimals) + 'R'
 
 export const verdictWord = (v: string) => v.toUpperCase()
+
+/** Age as "now", "5m", "3h" or "2d"; `now` in ms. */
+export const ago = (t: number, now: number) => {
+  const m = Math.max(0, Math.round((now / 1000 - t) / 60))
+  return m < 1 ? 'now' : m < 60 ? `${m}m` : m < 48 * 60 ? `${Math.floor(m / 60)}h` : `${Math.floor(m / 1440)}d`
+}

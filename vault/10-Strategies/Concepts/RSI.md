@@ -3,7 +3,7 @@ type: concept
 status: draft
 family: Indicators
 aliases: ['Relative Strength Index']
-detector: edgewise.ta.indicators:rsi (DSL: rsi)
+detector: 'edgewise.ta.indicators:rsi (DSL: rsi)'
 tags: [concept, indicators]
 source: claude
 updated: 2026-11-23

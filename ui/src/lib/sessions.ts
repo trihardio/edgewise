@@ -3,6 +3,7 @@
 // are not known here (config/markets.yaml marks IDX sessions VERIFY). Upgrade when the data layer
 // carries a real exchange calendar.
 import { fmtClock } from './format'
+import { fxCmeOpen, localParts } from './hours'
 
 interface Hours { tz: string; open: [number, number]; close: [number, number] }
 
@@ -12,14 +13,6 @@ const HOURS: Record<'idx' | 'us', Hours> = {
 }
 
 export interface Session { label: string; open: boolean; state: string }
-
-function localParts(tz: string, d: Date) {
-  const p = Object.fromEntries(
-    new Intl.DateTimeFormat('en-US', { timeZone: tz, weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false })
-      .formatToParts(d).map((x) => [x.type, x.value]),
-  )
-  return { weekday: p.weekday as string, minutes: (Number(p.hour) % 24) * 60 + Number(p.minute) }
-}
 
 /** `displayTz` is the trader's own timezone; the next open is shown in it. */
 export function sessions(displayTz: string, now = new Date()): Session[] {
@@ -37,6 +30,24 @@ export function sessions(displayTz: string, now = new Date()): Session[] {
     }
     return { label: m === 'idx' ? 'IDX' : 'NYSE', open, state }
   })
+  out.push(...cme(displayTz, now))
   out.push({ label: 'Crypto', open: true, state: 'open' })
   return out
+}
+
+const hhmm = (m: number) => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`
+
+/**
+ * FX (Sun 17:00 to Fri 17:00, New York) and CME metals and energy (Sun 18:00 to Fri 17:00, halt 17:00-18:00 daily).
+ * shortcut: holidays are not known, same as above.
+ */
+export function cme(displayTz: string, now = new Date()): Session[] {
+  const { m, halt, fx, cme } = fxCmeOpen(now)
+  // closed: a weekday halt reopens today (shown in the trader's timezone); the weekend, "Sun 17:00" in New York time.
+  const state = (open: boolean, sunAt: number, halted: boolean) =>
+    open ? 'open' : halted ? 'opens ' + fmtClock(displayTz, new Date(now.getTime() + (18 * 60 - m) * 60_000)) : `opens Sun ${hhmm(sunAt)} NY`
+  return [
+    { label: 'FX', open: fx, state: state(fx, 17 * 60, false) },
+    { label: 'CME', open: cme, state: state(cme, 18 * 60, halt) },
+  ]
 }

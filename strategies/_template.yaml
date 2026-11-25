@@ -15,6 +15,7 @@ status: idea                       # idea | spec | backtesting | rejected | forw
 market: crypto                     # idx | us | crypto (sets fees, slippage, lot size)
 symbols: [BINANCE:BTCUSDT]         # IDX:BBRI · NASDAQ:NVDA · BINANCE:SOLUSDT · SYNTH:demo (offline)
 timeframe: 4h                      # 15m 1h 4h 1d …
+kind: null                         # swing | intraday | bagger; null = swing on 1d/1w bars, intraday below (sets the grade's win minimum)
 start: 2021-01-01
 end: null                          # null = up to today
 

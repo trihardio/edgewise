@@ -1,6 +1,11 @@
 # v2 of [[ICT Sweep CISD POI]]: Strategy Lab proposals 2026-11-23 (grids off their edges, trend as a hard rule,
 # skip trades whose stop is too small for the fee). Tested by `make improve`.
 name: ICT Sweep CISD POI v2
+summary: >-
+  BTC (BINANCE:BTCUSDT) on the 1h chart. Same sweep, then CISD, then point-of-interest entry as ICT Sweep CISD
+  POI, but with a 48-bar sweep window, the CISD within 2 bars, and a rising 200 EMA with price above it for longs
+  (falling and below for shorts). Trades whose stop is under 1% of price are skipped. Stop beyond the 48-bar low
+  or high, target 1.5R, and it closes after 48 bars.
 spec_note: "[[ICT Sweep CISD POI]]"
 status: backtesting
 market: crypto
@@ -62,3 +67,41 @@ exit:
 
 risk: {initial_equity: 10000, risk_per_trade_pct: 0.5, max_position_pct: 100}
 costs: market
+
+explain:
+  - concept: ma-trend
+    role: filter
+    text: >-
+      The close is above the 200 EMA, and that EMA is above its value 24 bars ago (rising). Shorts need the close below a falling 200 EMA.
+  - concept: liquidity-sweep
+    role: rule
+    text: >-
+      Within the last 48 bars a candle wicked below the last confirmed swing low (3 bars each side) and closed back above it. Shorts need a wick above a swing high that closes back below.
+  - concept: cisd
+    role: rule
+    text: >-
+      Within the last 2 bars a candle closed above the open of the latest run of at least 2 down-close candles (a body close, not a wick). Shorts mirror it with a run of up-close candles.
+  - concept: poi
+    role: rule
+    text: >-
+      Price is back inside a bullish point of interest: an order block, a fair value gap or a fresh demand zone. Shorts use the bearish versions (swings confirmed with 3 bars each side).
+  - concept: null
+    role: filter
+    text: >-
+      The distance from the close to the lowest low of the last 48 bars is more than 1% of the close, so the stop is not too small for the fees. Shorts use the distance to the 48-bar high.
+  - concept: premium-discount
+    role: confluence
+    text: >-
+      The close is in the lower half of the last 50 bars' range (discount). Adds 1 point; the file needs 1 of 3. Shorts need the upper half (premium).
+  - concept: fibonacci
+    role: confluence
+    text: >-
+      Price has pulled back at least 50% of the last up-leg (confirmed swing low to swing high, 5 bars each side). Adds 1 point. Shorts use the last down-leg.
+  - concept: kill-zones
+    role: confluence
+    text: >-
+      The bar is inside the London or the New York AM session window. Adds 1 point.
+  - concept: null
+    role: exit
+    text: >-
+      Stop 0.1 ATR(14) below the lowest low of the last 48 bars (shorts: above the highest high). Target 1.5R. Closed after 48 bars if neither is hit.

@@ -9,7 +9,8 @@
 # ─────────────────────────────────────────────────────────────
 refresh_s:
   crypto: 60        # table rebuild while someone is looking; open interest history is 5-minute data, so every 300 s
-  stocks: 300       # Yahoo daily bars
+  stocks: 60        # rebuild: Yahoo 1-minute bars for today's session (about 10 min delayed for IDX)
+  stocks_daily: 300 # the year of daily bars under it is re-downloaded at most this often
 
 quick_filters:
   crypto:
@@ -24,3 +25,60 @@ quick_filters:
     - {id: gappers, label: Gappers, field: gap, abs: true, op: ">=", value: 3, sort: gap}
     - {id: vlt, label: VLT, field: vlt, op: ">=", value: 4, sort: vlt}
     - {id: near-high, label: Near 52W High, field: from_high, op: ">=", value: -3, sort: from_high}
+
+# ─────────────────────────────────────────────────────────────
+# The Screener bot's hunt (src/edgewise/screener/hunt.py; `python -m edgewise hunt`). Paper only: nothing here places
+# an order. Starting values chosen by Claude on 2026-11-24 while Rassam slept (Decision Log); tune them.
+# Hard limits stay in config/risk.yaml and are checked in code; nothing in this block can loosen them.
+# ─────────────────────────────────────────────────────────────
+hunter:
+  paper_equity: {idx: 100000000, crypto: 10000}   # paper account per market (IDR, USDT): sizes plans, tracks drawdown
+  crypto_venue: binance
+  liquidity:                       # scan step: anything below never reaches the hunt
+    idx_min_value: 5000000000      # 20-day average traded value, Rp 5 bn a day
+    crypto_min_vol_1d: 20000000    # 24h quote volume, 20 M USDT
+  shortlist: {idx: 45, crypto: 30} # the most liquid names that pass get bars and a full hunt
+  timeframe: {idx: 1d, crypto: 4h} # the chart the confirmations read (strategies keep their own timeframe)
+  signal_lookback_bars: 2          # a strategy entry on one of the last 2 closed bars counts as live
+  max_bars: {1d: 20, 4h: 30, 1h: 48, 15m: 64}   # a plan that has not hit stop or target by then expires
+  # volatility regime: Yang-Zhang volatility (20 bars; robust to drift and overnight gaps, ta/volatility.py) must sit
+  # between these percentiles of the symbol's own last 250 bars: not a spike, not dead calm (D-035)
+  volatility_regime: [10, 90]
+  confirmations:                   # default weights; the learning loop moves each within ±50% once it has 30+ cases
+    trend: 1.5                     # price and EMA50 on the trade's side of EMA200, EMA50 sloping that way
+    structure: 1.5                 # confirmed swings: higher highs and lows (long) / lower (short)
+    strategy: 2.0                  # a strategy graded C or better fired on the last 2 closed bars
+    volume: 1.0                    # RVOL ≥ 1.5 on the last bar, or ≥ 1.3 over the last 3
+    level: 1.0                     # at an order block, demand/supply, FVG, support/resistance or the golden zone
+    relative_strength: 1.0         # 20-bar return beats BTC (crypto) or the liquid-IDX median (IDX)
+    volatility: 0.5                # Yang-Zhang volatility inside volatility_regime
+  # Studied signals that have not earned a weight are "on trial": recorded with every decision and scored by lift in
+  # the lessons note, never in the score (src/edgewise/screener/trial.py, vault: Market Theories, D-067).
+  gate:                            # one weak signal never trades
+    must_have: [trend, structure]
+    min_confirmations: 4           # of the 7 above
+    min_score: 6                   # weighted, out of 10 (risk.yaml trade_plan.min_confluence_score if higher)
+    min_grade_take: B              # a paper take needs a strategy that passed every backtest gate on real data
+
+# ─────────────────────────────────────────────────────────────
+# Stocks batch filter (Strategy Tester IDX / NASDAQ tabs, `make batch filter=clean|none`), set 2026-11-25 at Rassam's
+# request. Each rule is checked on the signal bar with only the data known then (src/edgewise/backtest/pumps.py): a
+# stock is skipped while it fails, never dropped for the whole test, because removing today's bad stocks from the
+# past would hide their losses. Stocks the pump reviewer (agents/pump-review, Haiku) judged manipulated are skipped
+# entirely. Delete a line to switch that rule off.
+# ─────────────────────────────────────────────────────────────
+backtest_filter:
+  idx:
+    min_price: 5                    # Rp, Rassam's floor. Measured (D-046): entries under Rp 200 lost once one tick each way was charged
+    min_value_20d: 1000000000       # Rp 1 bn average traded a session over 20 sessions: thinner fills are not believable
+    no_zero_volume_days: 5          # a zero-volume session in the last 5 = suspended or not trading
+    pump:                           # a pump in progress, or the dump after it
+      double_in: 20                 # price at least 2x its lowest low of the last 20 sessions...
+      remember: 20                  # ...at any time in the last 20 sessions
+      big_days: 3                   # or 3+ sessions up 15% or more within 10 sessions (IDX's upper limit is 20-35%)
+      big_day_pct: 15
+  us:
+    min_price: 5                    # USD; under $5 is a penny stock (SEC)
+    min_value_20d: 10000000         # USD 10M a session
+    no_zero_volume_days: 5
+    pump: {double_in: 20, remember: 20, big_days: 3, big_day_pct: 15}

@@ -1,6 +1,12 @@
 # ICT: liquidity sweep → CISD (delivery flips) → entry inside a POI (order block, FVG or fresh demand/supply).
 # Concepts: [[Liquidity Sweep]] · [[CISD]] · [[Point of Interest]] · [[Golden Zone (Fibonacci)]] · [[Kill Zones]]
 name: ICT Sweep CISD POI
+summary: >-
+  BTC (BINANCE:BTCUSDT) on the 1h chart. Long after a sell-side liquidity sweep in the last 12 bars and a CISD up
+  (delivery flips) in the last 6, when price is back inside a point of interest (order block, FVG or fresh
+  demand); short is the mirror image. It needs at least 1 of 4 confluences (discount or premium, 50%+ retrace,
+  London or NY AM kill zone, 200 EMA side). Stop beyond the swept low or high, target 2.5R, and it closes after 48
+  bars.
 spec_note: "[[ICT Sweep CISD POI]]"
 status: backtesting
 market: crypto
@@ -56,3 +62,37 @@ exit:
 
 risk: {initial_equity: 10000, risk_per_trade_pct: 0.5, max_position_pct: 100}
 costs: market
+
+explain:
+  - concept: liquidity-sweep
+    role: rule
+    text: >-
+      Within the last 12 bars a candle wicked below the last confirmed swing low (3 bars each side) and closed back above it. Shorts need a wick above a swing high that closes back below.
+  - concept: cisd
+    role: rule
+    text: >-
+      Within the last 6 bars a candle closed above the open of the latest run of at least 2 down-close candles (a body close, not a wick). Shorts mirror it with a run of up-close candles.
+  - concept: poi
+    role: rule
+    text: >-
+      Price is back inside a bullish point of interest: an order block, a fair value gap or a fresh demand zone. Shorts use the bearish versions (swings confirmed with 3 bars each side).
+  - concept: premium-discount
+    role: confluence
+    text: >-
+      The close is in the lower half of the last 50 bars' range (discount). Adds 1 point; the file needs 1 of 4. Shorts need the upper half (premium).
+  - concept: fibonacci
+    role: confluence
+    text: >-
+      Price has pulled back at least 50% of the last up-leg (confirmed swing low to swing high, 5 bars each side). Adds 1 point. Shorts use the last down-leg.
+  - concept: kill-zones
+    role: confluence
+    text: >-
+      The bar is inside the London or the New York AM session window. Adds 1 point.
+  - concept: ma-trend
+    role: confluence
+    text: >-
+      The close is above the 200 EMA. Adds 1 point. Shorts need the close below it.
+  - concept: null
+    role: exit
+    text: >-
+      Stop 0.1 ATR(14) below the lowest low of the last 12 bars (shorts: above the highest high). Target 2.5R. Closed after 48 bars if neither is hit.

@@ -3,6 +3,8 @@ name: memecoin-scanner
 description: Scans new DEX pairs for liquidity, momentum and safety; auto-excludes rug-risk contracts.
 model: haiku
 tools: [onchain.dex_pairs, onchain.holders, onchain.contract_risk, news.social]
+knowledge:
+  context: ["Crypto", "Liquidation Heatmap"]
 ---
 # Memecoin Scanner
 

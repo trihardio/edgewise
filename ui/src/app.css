@@ -83,15 +83,6 @@
 .uc-bar i { display: block; height: 100%; background: var(--claude); }
 .uc-row small, .uc-foot { grid-column: 1 / -1; color: var(--faint); font-size: var(--text-sm); }
 
-.site-find {
-  width: 220px; height: 30px; padding: 0 8px 0 10px; flex: 0 1 auto; min-width: 120px;
-  display: flex; align-items: center; gap: var(--s2);
-  border-radius: 15px; background: var(--raised); color: var(--faint); text-align: left;
-  transition: background var(--fast) var(--ease);
-}
-.site-find span { flex: 1; }
-.site-find:hover { background: var(--hover); color: var(--text-2); }
-.site-find:focus-visible { outline-offset: 0; }
 
 .site-sessions { margin-left: auto; display: flex; gap: 18px; list-style: none; padding: 0; color: var(--faint); white-space: nowrap; font-size: var(--text-sm); }
 .site-sessions b { color: var(--text-1); font-weight: 500; }
@@ -121,5 +112,5 @@
 .app-menu hr { border: 0; border-top: 1px solid var(--line); margin: 6px 0; }
 
 /* Narrow windows (the Mac app's minimum is 1100px): sessions drop their words before anything wraps. */
-@media (max-width: 1280px) { .site-sessions { gap: 12px; } .site-find { width: 170px; } }
-@media (max-width: 1180px) { .site-find { width: 130px; } .site { gap: var(--s3); } .site-brand > span:not(.app-mark) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+@media (max-width: 1280px) { .site-sessions { gap: 12px; } }
+@media (max-width: 1180px) { .site { gap: var(--s3); } .site-brand > span:not(.app-mark) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }

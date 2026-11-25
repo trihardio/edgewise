@@ -2,8 +2,8 @@
 import { useSyncExternalStore } from 'react'
 import type { Market, Side } from '../api'
 
-export type View = 'home' | 'chart' | 'heatmap' | 'screener' | 'news' | 'tests' | 'plan' | 'desk'
-export const VIEWS: View[] = ['home', 'chart', 'heatmap', 'screener', 'news', 'tests', 'plan', 'desk']
+export type View = 'home' | 'chart' | 'heatmap' | 'screener' | 'brief' | 'news' | 'tests' | 'plan' | 'desk' | 'atlas'
+export const VIEWS: View[] = ['home', 'chart', 'heatmap', 'screener', 'brief', 'news', 'tests', 'plan', 'desk', 'atlas']
 
 /** A trade plan as typed. Numbers stay strings until they are sent to /api/plan. */
 export interface PlanDraft {
@@ -43,13 +43,18 @@ const SAVED: (keyof State)[] = ['symbol', 'tf', 'plans', 'equity', 'strategy', '
 
 const defaults: State = {
   view: 'home', symbol: 'BINANCE:BTCUSDT', tf: '4h', searchOpen: false, searchAdd: false, searchReplace: null, shortcutsOpen: false,
-  plans: {}, equity: { idx: '', us: '', crypto: '' }, strategy: null, backtestId: null, extraSymbols: [], hiddenSymbols: [],
+  plans: {}, equity: { idx: '', us: '', crypto: '', forex: '', commodity: '' }, strategy: null, backtestId: null, extraSymbols: [], hiddenSymbols: [],
 }
 
 function load(): State {
   try {
     const raw = localStorage.getItem(KEY)
-    return raw ? { ...defaults, ...JSON.parse(raw), view: defaults.view, searchOpen: false, searchAdd: false, searchReplace: null, shortcutsOpen: false } : defaults
+    if (!raw) return defaults
+    const saved = JSON.parse(raw)
+    // `equity` is merged one level down: state saved before forex and commodities existed has no key for them, and
+    // reading `equity.commodity` then broke the chart's plan panel and the Plan tab (2026-11-24)
+    return { ...defaults, ...saved, equity: { ...defaults.equity, ...(saved?.equity ?? {}) },
+      view: defaults.view, searchOpen: false, searchAdd: false, searchReplace: null, shortcutsOpen: false }
   } catch {
     return defaults // private window or blocked storage: run without persistence
   }

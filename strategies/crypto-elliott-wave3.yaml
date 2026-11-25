@@ -1,0 +1,67 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# STRATEGY: Crypto Elliott Wave 3 (swing, 4h, long only)
+# 2026-11-25, pattern set for Rassam to refine. Note: [[Crypto Elliott Wave 3]].
+# Idea: Wave-2 pullback then wave-3 break on 4h crypto charts, where trends run long (time-series momentum, see [[Crypto Trend Donchian]]).
+# Evidence: Concept [[Elliott Wave]]. No published test shows wave counts predict returns; the vault treats waves as a way to name structure, not a signal.
+# Target: Rassam's swing minimum: 10-15% net a trade, more is better. Not backtested yet: run it in the Strategy Tester before trusting it.
+# Signals on bar CLOSE, fill at NEXT bar's OPEN. Swings are confirmed pivots (no lookahead).
+# ─────────────────────────────────────────────────────────────────────────────
+name: Crypto Elliott Wave 3
+summary: >-
+  BTC, ETH and SOL, 4h, long only, aiming for +12%. After a 50-78.6% pullback of the last up-leg within 15 bars (wave 2), buy the close above the last swing high (wave 3) while price is above its 200-bar EMA. Stop under the wave-2 low; take profit +12%; 90 bars (15 days).
+spec_note: "[[Crypto Elliott Wave 3]]"
+status: spec
+market: crypto
+crypto_tier: majors
+symbols: [BINANCE:BTCUSDT, BINANCE:ETHUSDT, BINANCE:SOLUSDT]
+timeframe: 4h
+start: 2021-01-01
+end: null
+indicators:
+  ema200: ema(close, 200)
+  wave2: highest(in_fib_zone(0.5, 0.786, 5), 15) > 0
+long:
+  rules:
+    - wave2
+    - bos_up(5)
+    - close > ema200
+  confluences:
+    min_score: 0
+    items:
+      - {name: Volume above average, when: "rvol(20) > 1.3", weight: 1}
+short: null
+exit:
+  stop:   {type: expr, value: "close - swing_low(5) + 0.2 * atr(14)"}
+  target: {type: percent, value: 12}
+  time_stop_bars: 90
+risk:
+  initial_equity: 10000
+  risk_per_trade_pct: 1.0
+  max_position_pct: 20               # config/risk.yaml limit
+costs: market
+
+explain:
+  - concept: ma-trend
+    role: filter
+    text: >-
+      The close is above the 200 EMA.
+  - concept: elliott-wave3
+    role: rule
+    text: >-
+      Wave 1 is the last confirmed up-leg (swing low to swing high, 5 bars each side). Wave 3 is the break that follows a wave-2 pullback of that leg.
+  - concept: fibonacci
+    role: rule
+    text: >-
+      Wave 2: on at least one of the last 15 bars, price had pulled back 50% to 78.6% of that up-leg.
+  - concept: bos
+    role: rule
+    text: >-
+      Wave 3 starts: this bar closes above the last confirmed swing high (5 bars each side) after the bar before did not.
+  - concept: relative-volume
+    role: confluence
+    text: >-
+      Relative volume (20 bars) is above 1.3. Adds 1 point; min_score is 0, so it does not gate.
+  - concept: null
+    role: exit
+    text: >-
+      Stop 0.2 ATR(14) under the last confirmed swing low (5 bars each side), target 12% above the entry. Closed after 90 bars (15 days) if neither is hit. Long only.

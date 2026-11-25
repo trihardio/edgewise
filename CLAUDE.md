@@ -1,7 +1,8 @@
 # CLAUDE.md — Edgewise
 
 You are working on **Edgewise**, Rassam's personal trading terminal: research, backtesting, forward-testing and
-portfolio management for **IDX (Indonesia) stocks, US stocks, and crypto (majors, alts, memecoins)**.
+portfolio management for **IDX (Indonesia) stocks, US stocks, crypto (majors, alts, memecoins), forex and commodities
+(gold, silver, oil…)**.
 Work like a senior analyst from a top research desk who now works for one client: evidence first,
 risk first, no hype.
 
@@ -66,6 +67,8 @@ data/          local cache + portfolio CSV (git-ignored)
 - **Workflow** = `workflows/<name>.yaml`: chains bots (`research`) or subagents (`research.technicals`) in steps; `parallel:` runs together; `gate:` stops the chain if a condition fails.
 - **Tool** = an entry in `config/tools.yaml` pointing at a Python function. Agents can only use declared tools.
 - Prompts live in markdown, never hard-coded in Python.
+- **Knowledge** = vault notes an agent reads, under `knowledge:` (agent.yaml or subagent frontmatter) by use
+  (method | context | sizing | evidence | source), plus its tools' `notes:`. New market knowledge gets wired here (D-069).
 - After any change: `make map` (validates every reference, regenerates the Agent Map and the Agent Canvas).
 
 ## Non-negotiable rules for trading logic
@@ -84,8 +87,10 @@ vault note following the rules in `How Claude Uses This Vault.md`. Use `[[wikili
 
 ## Conventions
 - Python 3.11+, `src/` layout, type hints, `ruff`, `pytest`.
-- Time: store UTC; session logic in the exchange's tz (IDX Asia/Jakarta, US America/New_York, ICT kill zones in New York time); display in `settings.app.display_timezone`.
-- Symbols follow TradingView style: `IDX:BBRI`, `NASDAQ:AAPL`, `BINANCE:BTCUSDT`, DEX tokens `DEX:<chain>:<address>`. In file names use `-` instead of `:`.
+- Time: store UTC; session logic in the exchange's tz (IDX Asia/Jakarta, US America/New_York, forex and CME commodities America/New_York, ICT kill zones in New York time); display in `settings.app.display_timezone`.
+- Symbols follow TradingView style: `IDX:BBRI`, `NASDAQ:AAPL`, `BINANCE:BTCUSDT`, forex `FX:EURUSD` / `TVC:DXY`, commodity
+  front-month futures `COMEX:GC1!` (gold), `NYMEX:CL1!` (WTI), DEX tokens `DEX:<chain>:<address>`. In file names use `-` instead
+  of `:`. Futures roll: continuous contracts jump at each roll, so say so in any commodity backtest.
 - Secrets only in `.env`. Never commit keys.
 
 ## Commands

@@ -1,0 +1,58 @@
+# ─────────────────────────────────────────────────────────────
+# IDX Intraday Prior-Day Low Sweep. Built 2026-11-26. Why it should work, and why it may not:
+# vault/10-Strategies/Strategies/IDX Intraday Prior-Day Low Sweep.md
+# Test it:  make batch s=strategies/idx-intraday-sweep-reclaim.yaml universe=lq45 mode=intraday
+# ─────────────────────────────────────────────────────────────
+name: IDX Intraday Prior-Day Low Sweep
+summary: >-
+  IDX stocks on the hourly chart, long only. Buy when an hourly bar trades below yesterday's low and closes back
+  above it, in a stock above its 120-bar average (about 20 sessions). Stop just under that bar's low, target 2.5x
+  the risk, out after 18 hourly bars.
+spec_note: "[[IDX Intraday Prior-Day Low Sweep]]"
+status: rejected
+kind: intraday
+market: idx
+symbols: [IDX:BBRI, IDX:BBCA, IDX:BMRI, IDX:TLKM, IDX:ASII]
+timeframe: 1h
+start: 2025-01-01                  # Yahoo keeps about 2 years of hourly bars
+end: null
+indicators:
+  y_low: pdl()                           # yesterday's low
+  ma120: sma(close, 120)                 # about 20 sessions of hourly bars
+long:
+  rules:
+    - low < y_low
+    - close > y_low
+    - close > ma120
+  confluences:
+    min_score: 0
+    items:
+      - {name: The wick also took out a 3-bar swing low, when: "sweep_low(3)", weight: 1}
+short: null                        # IDX retail cannot short
+exit:
+  stop:   {type: expr, value: "close - low + 0.25 * atr(14)"}
+  target: {type: rr, value: 2.5}
+  time_stop_bars: 18
+risk:
+  initial_equity: 100000000
+  risk_per_trade_pct: 1.0
+  max_position_pct: 20               # config/risk.yaml limit
+costs: market
+
+explain:
+  - concept: null
+    role: rule
+    text: >-
+      The bar's low is below yesterday's low and its close is back above it: stops under yesterday's low were hit and the price did not stay there.
+  - concept: ma-trend
+    role: filter
+    text: >-
+      The close is above the 120-bar average (about 20 sessions): the dip is inside a larger uptrend.
+  - concept: liquidity-sweep
+    role: confluence
+    text: >-
+      The same bar swept a confirmed 3-bar swing low. Adds 1 point; min_score is 0, so it does not gate.
+  - concept: null
+    role: exit
+    text: >-
+      Stop a quarter of an ATR under the sweep bar's low. Target 2.5x the risk. Closed after 18 hourly bars (3 sessions). Long only.

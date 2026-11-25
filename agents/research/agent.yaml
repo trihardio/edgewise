@@ -8,7 +8,7 @@
 id: research
 name: Research Analyst
 role: >
-  Equity / crypto research analyst. Builds a complete, sourced picture of one asset:
+  Equity, crypto, forex and commodity research analyst. Builds a complete, sourced picture of one asset:
   business or tokenomics, technical structure, sentiment and relative value, then writes the thesis.
 model: sonnet
 prompt: prompt.md
@@ -19,26 +19,41 @@ inputs:
   symbol: required
   horizon: swing          # scalp | intraday | swing | position | long-term
 
-tools: [data.quote, vault.read, vault.write]
+tools: [research.pack, research.stock, data.quote, vault.read, vault.write]
 
 subagents: [fundamentals, tokenomics, technicals, sentiment, peers, news.collector, chief-analyst]
 
 workflow:
   - step: scope
     run: self
-    note: Identify market, asset type, horizon; load existing research note
+    note: >
+      Identify market, asset type, horizon; load existing research note. IDX stock: run research.stock first
+      (`python -m edgewise stock CODE`), the data behind the Brief's Stock analysis tab, and pass it to every specialist
   - step: gather-stocks
     parallel: [fundamentals, technicals, sentiment, peers, news.collector]
     when: market in [idx, us]
   - step: gather-crypto
     parallel: [tokenomics, technicals, sentiment, peers, news.collector]
     when: market == crypto
+  - step: gather-macro
+    parallel: [technicals, sentiment, peers, news.collector]
+    when: market in [forex, commodity]
+    note: >
+      FX pairs and commodity futures have no company statements or token supply. Peers = the assets it moves with
+      (gold vs silver, DXY and real yields; WTI vs Brent; EURUSD vs DXY). Yahoo FX bars have no volume, so skip
+      volume-based reads there. Commodity prices are front-month futures, which jump at each contract roll.
   - step: conclude
     run: chief-analyst
     note: The one Opus brain. Checks every report, does the valuation maths, scores the asset, gives the verdict
   - step: write
     run: self
     note: Write the research note and the answer from the chief analyst's conclusion, without changing its verdict
+
+# vault notes this bot reads before it answers, by use (method | context | sizing | evidence | source);
+# the notes of its tools' `notes:` are added on top. Checked by make map.
+knowledge:
+  context: ["IDX", "US", "Crypto", "Forex", "Commodities", "CFD"]
+  evidence: ["Market Theories"]
 
 reads_vault:
   - 20-Markets/

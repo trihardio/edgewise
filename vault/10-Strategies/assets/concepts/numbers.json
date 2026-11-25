@@ -211,5 +211,59 @@
   "median_dip_share_of_range": 0.137,
   "shuffled_median_dip_share": 0.163,
   "period": "2023-12-31 to 2026-11-22"
+ },
+ "nodes": {
+  "bars": 24645,
+  "days": 1027,
+  "from": "2024-01-31",
+  "to": "2026-11-22",
+  "zones": {
+   "HVN": {
+    "bars": 4101,
+    "share_pct": 16.6,
+    "move_atr": 0.505,
+    "move_se": 0.008,
+    "fwd4_atr": 1.093,
+    "fwd4_se": 0.02
+   },
+   "LVN": {
+    "bars": 1395,
+    "share_pct": 5.7,
+    "move_atr": 0.515,
+    "move_se": 0.014,
+    "fwd4_atr": 1.024,
+    "fwd4_se": 0.028
+   },
+   "other": {
+    "bars": 17935,
+    "share_pct": 72.8,
+    "move_atr": 0.515,
+    "move_se": 0.004,
+    "fwd4_atr": 1.063,
+    "fwd4_se": 0.009
+   },
+   "outside": {
+    "bars": 1214,
+    "share_pct": 4.9,
+    "move_atr": 0.54,
+    "move_se": 0.017,
+    "fwd4_atr": 1.042,
+    "fwd4_se": 0.029
+   }
+  },
+  "lvn_minus_hvn_fwd4": -0.069,
+  "t_stat": -1.99,
+  "figure": "hvn-lvn-btc.png"
+ },
+ "basis": {
+  "hours": 1027,
+  "from": "2026-09-22",
+  "to": "2026-11-23",
+  "median_usd": 7.63,
+  "p10_usd": -3.79,
+  "p90_usd": 27.57,
+  "last_usd": -9.06,
+  "median_pct": 0.188,
+  "figure": "gold-futures-vs-spot.png"
  }
 }

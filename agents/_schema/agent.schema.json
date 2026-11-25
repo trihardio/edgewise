@@ -43,6 +43,12 @@
       }
     },
     "reads_vault": { "type": "array", "items": { "type": "string" } },
+    "knowledge": {
+      "description": "Vault notes this bot reads, by use. Note = the [[wikilink]] name. make map checks each exists.",
+      "type": "object",
+      "propertyNames": { "enum": ["method", "context", "sizing", "evidence", "source"] },
+      "additionalProperties": { "type": "array", "items": { "type": "string" } }
+    },
     "outputs": { "type": "array" }
   }
 }

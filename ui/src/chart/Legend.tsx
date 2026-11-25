@@ -2,7 +2,7 @@
 // then the volume line and one line per indicator. It shows the bar under the crosshair, or the last bar.
 import type { ReactNode } from 'react'
 import type { Candle, Meta } from '../api'
-import { fmtNum, fmtPct, fmtSigned, priceDecimals, tickerOf } from '../lib/format'
+import { fmtNum, fmtPct, fmtSigned, marketOf, priceDecimals, tickerOf } from '../lib/format'
 import { marketOpen, useNow } from './clock'
 import { INDICATORS } from './prefs'
 import { venueOf } from './state'
@@ -43,7 +43,7 @@ export function Legend({ meta, symbol, tf, candles, index, volumeOn, lines, inve
         <b className={tone}>{chg === null ? '' : `${fmtSigned(chg, dec)} (${fmtPct(chgPct)})`}</b>
       </div>
       {volumeOn && (
-        <div className="lg-row lg-sub"><span>Vol{crypto ? ` · ${base}` : ''}</span><b className={tone}>{compact.format(bar.v)}</b></div>
+        <div className="lg-row lg-sub"><span>Vol{crypto ? ` · ${base}` : ''}</span><b className={tone}>{marketOf(symbol) === 'forex' ? '—' : compact.format(bar.v)}</b></div>
       )}
       {lines.map(({ id, values }) => {
         const d = INDICATORS.find((x) => x.id === id)!

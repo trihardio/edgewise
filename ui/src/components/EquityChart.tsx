@@ -6,7 +6,8 @@ import { fmtDate } from '../lib/format'
 
 const css = (name: string) => getComputedStyle(document.documentElement).getPropertyValue(name).trim()
 
-export function EquityChart({ equity, cut, tz }: { equity: { t: number; v: number }[]; cut: number | null; tz: string }) {
+/** `label` names the line when there is no cut (default In-sample), e.g. a stocks batch's pooled out-of-sample path. */
+export function EquityChart({ equity, cut, tz, label = 'In-sample' }: { equity: { t: number; v: number }[]; cut: number | null; tz: string; label?: string }) {
   const box = useRef<HTMLDivElement>(null)
   const chart = useRef<IChartApi | null>(null)
   const isS = useRef<ISeriesApi<'Line'> | null>(null)
@@ -59,7 +60,7 @@ export function EquityChart({ equity, cut, tz }: { equity: { t: number; v: numbe
   return (
     <div className="eq">
       <div className="eq-key" aria-hidden="true">
-        <span><i style={{ background: 'var(--mute)' }} />In-sample</span>
+        <span><i style={{ background: 'var(--mute)' }} />{cut === null ? label : 'In-sample'}</span>
         {cut !== null && <span><i style={{ background: 'var(--text-1)' }} />Out-of-sample</span>}
       </div>
       <div ref={box} className="eq-canvas" role="img" aria-label={cut ? `Equity curve. Out-of-sample from ${fmtDate(cut, tz)}.` : 'Equity curve.'} />

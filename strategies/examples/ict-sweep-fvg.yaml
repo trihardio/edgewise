@@ -1,6 +1,11 @@
 # Example 2: ICT-style "sweep → shift → FVG" with session + premium/discount confluences.
 # Concepts: [[Liquidity Sweep]] · [[Market Structure Shift]] · [[Fair Value Gap]] · [[Kill Zones]]
 name: ICT Sweep + FVG (example)
+summary: >-
+  BTC (BINANCE:BTCUSDT) on the 1h chart, long only. After a sell-side liquidity sweep in the last 12 bars and a
+  bullish break of structure in the last 6, enter when price trades back into the fresh bullish FVG, with at least
+  2 of 4 confluences (price above the 200 EMA, discount of the 50-bar range, London or NY AM kill zone, a big
+  displacement candle). Stop below the last swing low plus 0.2 ATR, target 2.5R, and it closes after 48 bars.
 status: idea
 market: crypto
 symbols: [BINANCE:BTCUSDT]
@@ -39,3 +44,37 @@ risk:
   max_position_pct: 100
 
 costs: market
+
+explain:
+  - concept: liquidity-sweep
+    role: rule
+    text: >-
+      Within the last 12 bars a candle wicked below the last confirmed swing low (3 bars each side) and closed back above it.
+  - concept: bos
+    role: rule
+    text: >-
+      Within the last 6 bars a close broke above the last confirmed swing high (3 bars each side).
+  - concept: fvg
+    role: rule
+    text: >-
+      A bullish fair value gap formed within the last 15 bars, and this bar trades back down into it without closing below its bottom.
+  - concept: ma-trend
+    role: confluence
+    text: >-
+      The close is above the 200 EMA. Adds 1 point; the file needs 2 of 4.
+  - concept: premium-discount
+    role: confluence
+    text: >-
+      The close is in the lower half of the last 50 bars' range (discount). Adds 1 point.
+  - concept: kill-zones
+    role: confluence
+    text: >-
+      The bar is inside the London or the New York AM session window. Adds 1 point.
+  - concept: displacement
+    role: confluence
+    text: >-
+      One of the last 6 candles had a body (close minus open) bigger than 1.5 ATR(14). Adds 1 point.
+  - concept: null
+    role: exit
+    text: >-
+      Stop 0.2 ATR(14) under the last confirmed swing low (3 bars each side). Target 2.5R. Closed after 48 bars if neither is hit. Long only.

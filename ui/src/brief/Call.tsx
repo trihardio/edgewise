@@ -1,0 +1,179 @@
+// Brief → IHSG call: bullish or bearish for the next session, the one after and the next five sessions, each with
+// the out-of-sample record that says how far to trust it (GET /api/brief/call, src/edgewise/brief/predict.py), and a
+// button that opens the Monte Carlo market simulation (GET /api/brief/simulation). Fetched live, so the morning
+// call appears by itself once the US session has closed.
+import { useEffect, useRef, useState } from 'react'
+import { api, useQuery, type BriefCall, type BriefSimulation, type CallRead } from '../api'
+import { Notice, Skeleton } from '../components/ui'
+import { fmtNum } from '../lib/format'
+import { pct, rate, shortDate } from './fmt'
+import { Chip, Section, Tile } from './parts'
+
+const HORIZON = { next: 'Next session', after: 'The session after', week: 'Next 5 sessions' } as const
+const NAME: Record<string, string> = {
+  m_spx: 'S&P 500 overnight', m_ndx: 'Nasdaq overnight', m_eem: 'Emerging-market stocks overnight', m_eido: 'Indonesia ETF (EIDO) overnight',
+  m_vix: 'VIX overnight', m_usdidr: 'USD/IDR overnight', m_dxy: 'Dollar index overnight', m_wti: 'Oil overnight', m_us10y: 'US 10-year yield overnight',
+  e_ihsg_r1: "IHSG's move today", e_ihsg_r5: "IHSG's last 5 sessions", e_ihsg_d20: 'IHSG against its MA20', e_ihsg_d200: 'IHSG against its MA200',
+  e_ihsg_vol20: "IHSG's volatility", e_asia_r1: 'Asian markets today', e_ihsg_vs_asia: 'IHSG against Asia today', e_spx_r1: 'S&P 500, last session',
+  e_spx_r5: 'S&P 500, 5 sessions', e_vix_lvl: 'VIX level', e_vix_r5: 'VIX, 5 sessions', e_usdidr_r5: 'USD/IDR, 5 sessions', e_dxy_r5: 'Dollar index, 5 sessions',
+  e_us10y_r5: 'US 10-year yield, 5 sessions', e_eem_r5: 'Emerging-market stocks, 5 sessions', e_wti_r5: 'Oil, 5 sessions',
+}
+const tone = (r: CallRead) => (r.call === 'No call' ? undefined : r.side === 'bullish' ? 'up' : 'dn')
+
+/** One reading: the call, its probability, and the measured record that backs or denies it. */
+function Read({ r, label }: { r: CallRead; label: string }) {
+  const rec = r.record, mc = r.monte_carlo
+  const gain = (rec.hit - rec.always_up) * 100
+  return (
+    <td>
+      <span className="bf-call"><Chip tone={tone(r)}>{r.call}</Chip> <b className="num">{rate(r.p_up)}</b> <span className="mute">chance up</span></span>
+      <span className="bf-call-note mute">
+        {r.edge
+          ? <>{label}: right <b>{rate(rec.hit, 1)}</b> of {fmtNum(rec.n, 0)} calls since {rec.from.slice(0, 4)} (always saying up: {rate(rec.always_up, 1)}).
+            {r.tier?.hit != null && <> Calls this sure: <b>{rate(r.tier.hit)}</b> of {fmtNum(r.tier.n, 0)}.</>}</>
+          : <>{label}: <b>no edge</b>. Right {rate(rec.hit, 1)} of {fmtNum(rec.n, 0)}, against {rate(rec.always_up, 1)} for always saying up
+            ({gain >= 0 ? '+' : '−'}{fmtNum(Math.abs(gain), 1)} pts, luck alone reaches {rate(mc.luck_95, 1)}). Treat as a coin flip.</>}
+      </span>
+    </td>
+  )
+}
+
+// ── Monte Carlo pop-up ───────────────────────────────────────────────────────
+
+function Fan({ s }: { s: BriefSimulation }) {
+  const W = 620, H = 260, L = 8, R = 58, T = 10, B = 22
+  const all = [...s.bands.p5, ...s.bands.p95, s.close]
+  const lo = Math.min(...all), hi = Math.max(...all), span = hi - lo || 1
+  const x = (d: number) => L + (d / s.days) * (W - L - R)
+  const y = (v: number) => T + ((hi - v) / span) * (H - T - B)
+  const line = (v: number[]) => [`${x(0)},${y(s.close)}`, ...v.map((p, i) => `${x(i + 1).toFixed(1)},${y(p).toFixed(1)}`)].join(' ')
+  const area = (a: number[], b: number[]) => `${line(a)} ${[...b].map((p, i) => `${x(i + 1).toFixed(1)},${y(p).toFixed(1)}`).reverse().join(' ')} ${x(0)},${y(s.close)}`
+  const ticks = [lo, lo + span / 2, hi]
+  return (
+    <svg className="bf-fan" viewBox={`0 0 ${W} ${H}`} role="img"
+      aria-label={`Simulated IHSG paths for ${s.days} sessions. Middle path ends near ${fmtNum(s.bands.p50[s.days - 1], 0)}; 9 in 10 paths end between ${fmtNum(s.bands.p5[s.days - 1], 0)} and ${fmtNum(s.bands.p95[s.days - 1], 0)}.`}>
+      {ticks.map((v) => <g key={v}><line className="bf-fan-grid" x1={L} x2={W - R} y1={y(v)} y2={y(v)} /><text x={W - R + 6} y={y(v)} dy="0.32em">{fmtNum(v, 0)}</text></g>)}
+      {[1, 5, 10, 21].filter((d) => d <= s.days).map((d) => <text key={d} x={x(d)} y={H - 6} textAnchor="middle">{d}d</text>)}
+      <clipPath id="bf-fan-clip"><rect x={L} y={T} width={W - L - R} height={H - T - B} /></clipPath>
+      <g clipPath="url(#bf-fan-clip)">{/* a single path may leave the 9-in-10 range: it is cut at the frame, not drawn over the axis */}
+        <polygon className="bf-fan-wide" points={area(s.bands.p95, s.bands.p5)} />
+        <polygon className="bf-fan-mid" points={area(s.bands.p75, s.bands.p25)} />
+        {s.sample.slice(0, 30).map((p, i) => <polyline key={i} className="bf-fan-path" points={line(p)} />)}
+        <polyline className="bf-fan-median" points={line(s.bands.p50)} />
+      </g>
+      <line className="bf-fan-now" x1={L} x2={W - R} y1={y(s.close)} y2={y(s.close)} />
+    </svg>
+  )
+}
+
+function Simulation({ onClose }: { onClose: () => void }) {
+  const ref = useRef<HTMLDialogElement>(null)
+  const q = useQuery<BriefSimulation>('brief:sim', () => api.briefSimulation(21))
+  useEffect(() => { ref.current?.showModal() }, [])
+  const s = q.data
+  return (
+    <dialog ref={ref} className="bf-dialog" aria-label="IHSG Monte Carlo simulation" onClose={onClose}
+      onClick={(e) => { if (e.target === ref.current) ref.current?.close() }}>
+      <header className="bf-dialog-head">
+        <h2>IHSG Monte Carlo simulation</h2>
+        <button type="button" className="btn btn-quiet btn-sm" onClick={() => ref.current?.close()}>Close</button>
+      </header>
+      {!s ? (q.error ? <Notice title="The simulation did not run">{q.error.message}</Notice> : <Skeleton h={320} />) : (
+        <>
+          <p className="bf-fine selectable">{fmtNum(s.paths, 0)} possible paths for the next {s.days} sessions from {fmtNum(s.close, 2)} ({shortDate(s.date)}).
+            Each day is a real past IHSG day drawn at random, crash days included, scaled to today's volatility
+            ({fmtNum(s.vol_next_pct, 2)}% a day; usual {fmtNum(s.vol_usual_pct, 2)}%).</p>
+          <Fan s={s} />
+          <p className="bf-fan-key mute" aria-hidden="true"><i className="is-wide" />9 in 10 paths <i className="is-mid" />half the paths <i className="is-median" />middle path <i className="is-path" />30 single paths</p>
+          <table className="rep-table">
+            <caption className="sr-only">Simulated outcomes by sessions ahead</caption>
+            <thead><tr><th scope="col" className="bf-left">Sessions ahead</th><th scope="col">Closes higher</th><th scope="col">9-in-10 range</th>
+              <th scope="col">Middle</th><th scope="col">Down 3% or more</th><th scope="col">Up 3% or more</th></tr></thead>
+            <tbody>{s.at.map((a) => (
+              <tr key={a.days}><th scope="row" className="bf-left">{a.days}</th><td className="num">{rate(a.up)}</td>
+                <td className="num">{fmtNum(a.p5, 0)} – {fmtNum(a.p95, 0)}</td><td className="num">{fmtNum(a.p50, 0)}</td>
+                <td className="num dn">{rate(a.down3)}</td><td className="num up">{rate(a.up3)}</td></tr>))}</tbody>
+          </table>
+          <ul className="rep-tiles">
+            <Tile label={`Touches −5% within ${s.days} sessions`} value={rate(s.touch.down5)} tone="dn" note={`−10%: ${rate(s.touch.down10)} of paths`} />
+            <Tile label={`Touches +5% within ${s.days} sessions`} value={rate(s.touch.up5)} tone="up" />
+            <Tile label="A single −5% session" value={rate(s.crash_day, 1)} note={`somewhere in the path; worst real day in the sample: ${pct(s.worst_seen_pct, 1)}`} />
+            <Tile label="Checked on the past" value={rate(s.check.inside90)} note={`of ${s.check.n} reruns since ${s.check.since.slice(0, 4)}, the close 5 sessions later was inside the 9-in-10 range (should be 90%); half-range: ${rate(s.check.inside50)} (should be 50%)`} />
+          </ul>
+          <p className="mute bf-fine selectable">This sizes risk; it does not call direction. Its "closes higher" odds sit near 50% by construction, and when rerun on the past
+            its 5-session up-or-down guess was right {rate(s.check.hit)} of the time. A shock with no precedent in the {fmtNum(s.window, 0)} sessions since {s.from.slice(0, 4)} is
+            not in the draw. Method: filtered historical simulation (GARCH volatility, real past days as shocks).</p>
+        </>
+      )}
+    </dialog>
+  )
+}
+
+// ── the panel ────────────────────────────────────────────────────────────────
+
+function Body({ c }: { c: BriefCall }) {
+  const next = c.horizons.find((h) => h.key === 'next')!
+  const live = c.night_in ? next.morning : next.evening
+  const m = next.morning.record, mc = next.morning.monte_carlo
+  const miss = c.largest_moves.find((x) => !x.called && x.move_pct < 0) // the largest fall the model did not see coming
+  return (
+    <>
+      <p className="sa-do selectable">
+        <b>{HORIZON.next}: {live.call} ({rate(live.p_up)} chance of a higher close than {fmtNum(c.close, 2)}).</b>{' '}
+        {c.night_in
+          ? <>The US session of {shortDate(c.us_bar)} is in. Calls this sure were right {live.tier?.hit != null ? rate(live.tier.hit) : rate(m.hit)} of the time since {m.from.slice(0, 4)}.</>
+          : <>This is the 16:30 reading, which has <b>no measured edge</b>. The call that works comes at 08:45, after the US close; the table below shows what it will say for each kind of US night.</>}
+      </p>
+      <table className="rep-table bf-calls">
+        <caption className="sr-only">Direction call by horizon, at 16:30 and at 08:45</caption>
+        <thead><tr><th scope="col" className="bf-left">Horizon</th><th scope="col" className="bf-left">At 16:30 (after the IDX close)</th>
+          <th scope="col" className="bf-left">At 08:45 (after the US close){c.night_in ? '' : ' · US session not finished: reads as "no news"'}</th></tr></thead>
+        <tbody>{c.horizons.map((h) => (
+          <tr key={h.key}><th scope="row" className="bf-left">{HORIZON[h.key]}</th>
+            <Read r={h.evening} label="Out-of-sample" /><Read r={h.morning} label="Out-of-sample" /></tr>))}</tbody>
+      </table>
+      <ul className="rep-tiles">
+        <Tile label="Best honest hit rate" value={rate(m.hit, 1)} note={`next session at 08:45, ${fmtNum(m.n, 0)} calls ${m.from.slice(0, 4)}–${m.to.slice(0, 4)}; Monte Carlo range ${rate(mc.interval[0], 1)} to ${rate(mc.interval[1], 1)}`} />
+        <Tile label="Always saying up" value={rate(m.always_up, 1)} note={`the bar to beat; luck alone reaches ${rate(mc.luck_95, 1)} in 1 run of 20`} />
+        {m.tiers.filter((t) => t.hit !== null && t.edge >= 0.1).map((t) => (
+          <Tile key={t.edge} label={`When ${fmtNum(50 + t.edge * 100, 0)}% sure or more`} value={rate(t.hit)} note={`${rate(t.share)} of days (${fmtNum(t.n, 0)} calls)`} />))}
+        <Tile label="Days that moved 2% or more" value={rate(m.big_days.hit)} note={`${fmtNum(m.big_days.n, 0)} such days; ${rate(m.big_days.down_share)} of them were falls`} />
+      </ul>
+      {next.if_night && (
+        <p className="bf-fine selectable"><b>If the US closes:</b>{' '}
+          {next.if_night.map((g) => <span key={g.night_pct} className="bf-ifnight">{g.night_pct > 0 ? '+' : g.night_pct < 0 ? '−' : ''}{fmtNum(Math.abs(g.night_pct), 0)}% → {g.call} ({rate(g.p_up)})</span>)}</p>)}
+      <p className="bf-fine selectable"><b>What is pushing {c.night_in ? 'the 08:45' : 'the 16:30'} call:</b>{' '}
+        {live.drivers.filter((d) => Math.abs(d.push) >= 0.02).map((d) => `${NAME[d.key] ?? d.key} (${d.push > 0 ? 'up' : 'down'})`).join(' · ') || 'nothing of size'}.</p>
+      <details className="sa-sources"><summary>The 12 largest moves since {c.test_from.slice(0, 4)}, and what the 08:45 model said</summary>
+        <table className="rep-table">
+          <thead><tr><th scope="col" className="bf-left">Session</th><th scope="col">IHSG</th><th scope="col">Model's chance up</th><th scope="col" className="bf-left">Called</th></tr></thead>
+          <tbody>{c.largest_moves.map((x) => (
+            <tr key={x.date ?? x.move_pct}><th scope="row" className="bf-left">{x.date ?? '—'}</th><td className={`num ${x.move_pct > 0 ? 'up' : 'dn'}`}>{pct(x.move_pct, 1)}</td>
+              <td className="num">{rate(x.p_up)}</td><td className="bf-left">{x.called ? 'Right' : 'Wrong'}</td></tr>))}</tbody>
+        </table>
+        <p className="mute bf-fine selectable">A shock that starts in Jakarta or mid-session is in no overnight number{miss ? <> ({miss.date}: {pct(miss.move_pct, 1)} with the model at {rate(miss.p_up)} up)</> : null}.
+          Falls that start abroad are usually caught.</p>
+      </details>
+      <p className="mute bf-fine selectable">
+        A 99% hit rate is not reachable on daily direction, here or anywhere: the model is right about 6 days in 10 at 08:45 and no better than a coin at 16:30, and it says so
+        instead of forcing a call. Method: one logistic model per horizon, refitted yearly on earlier data only; features and settings were chosen on 2010–2019 and the figures
+        above are 2020 onward, read once. The 08:45 call works through the opening gap, so it is knowledge for the open, not a trade from yesterday's close.
+        Not in the model (no free daily data): coal, palm oil, nickel, Bank Indonesia decisions, intraday order flow.
+      </p>
+    </>
+  )
+}
+
+export function CallSection() {
+  const q = useQuery<BriefCall>('brief:call', api.briefCall, 15 * 60_000)
+  const [sim, setSim] = useState(false)
+  return (
+    <Section title="IHSG call" aside={q.data ? `after the ${shortDate(q.data.date)} close · bullish or bearish, with the measured hit rate` : 'bullish or bearish, with the measured hit rate'}>
+      {q.data ? <Body c={q.data} /> : q.error
+        ? <Notice title="The call did not load" action={<button type="button" className="btn btn-quiet btn-sm" onClick={q.refresh}>Try again</button>}>{q.error.message}</Notice>
+        : <Skeleton h={220} />}
+      <p><button type="button" className="btn btn-sm" onClick={() => setSim(true)}>View IHSG Monte Carlo simulation</button></p>
+      {sim && <Simulation onClose={() => setSim(false)} />}
+    </Section>
+  )
+}

@@ -30,6 +30,7 @@ function Stats({ s, lot }: { s: Snapshot; lot: number }) {
   const st = s.stats, p = (v: number | null) => fmtPrice(s.symbol, v)
   const vsPrev = (v: number) => tone(v - st.prev_close)
   const idx = s.market === 'idx'
+  const fx = s.market === 'forex' // FX has no volume: show a dash, never 0
   return (
     <dl className="qp-stats">
       <Stat label="Open" title="Open of the last daily bar" value={p(st.open)} cls={vsPrev(st.open)} />
@@ -40,10 +41,10 @@ function Stats({ s, lot }: { s: Snapshot; lot: number }) {
       <Stat label="Range" title="High minus low, as % of the previous close" value={fmtPct(pct(st.high - st.low, st.prev_close)).replace('+', '')} />
       <Stat label="ATR" title="Average true range, 14 days" value={p(st.atr_14)} />
       <Stat label="ATR %" title="ATR as % of the last price: a normal day's move" value={fmtPct(st.atr_pct).replace('+', '')} />
-      <Stat label={idx ? 'Lot' : 'Vol'} title={idx ? `Volume in lots of ${lot} shares` : 'Volume'} value={compact(idx ? st.lots : st.volume)} />
-      <Stat label="Val ≈" title="Estimated value traded: volume × typical price. The exact figure needs the exchange's trade feed." value={compact(st.value_est)} />
-      <Stat label={idx ? 'Avg lot' : 'Avg vol'} title="Average daily volume over the 20 sessions before this one" value={compact(ok(st.avg_volume_20) && idx ? st.avg_volume_20 / lot : st.avg_volume_20)} />
-      <Stat label="RVOL" title="Relative volume: this bar's volume against the 20-session average. Below 1× while a session is still trading is normal." value={times(st.rel_volume)} />
+      <Stat label={idx ? 'Lot' : 'Vol'} title={idx ? `Volume in lots of ${lot} shares` : 'Volume'} value={fx ? '—' : compact(idx ? st.lots : st.volume)} />
+      <Stat label="Val ≈" title="Estimated value traded: volume × typical price. The exact figure needs the exchange's trade feed." value={fx ? '—' : compact(st.value_est)} />
+      <Stat label={idx ? 'Avg lot' : 'Avg vol'} title="Average daily volume over the 20 sessions before this one" value={fx ? '—' : compact(ok(st.avg_volume_20) && idx ? st.avg_volume_20 / lot : st.avg_volume_20)} />
+      <Stat label="RVOL" title="Relative volume: this bar's volume against the 20-session average. Below 1× while a session is still trading is normal." value={fx ? '—' : times(st.rel_volume)} />
     </dl>
   )
 }
@@ -127,8 +128,8 @@ function Sessions({ s, lot }: { s: Snapshot; lot: number }) {
               <td>{DAY.format(h.t * 1000)}</td>
               <td>{fmtPrice(s.symbol, h.c)}</td>
               <td className={tone(h.chg_pct)}>{fmtPct(h.chg_pct)}</td>
-              <td>{compact(idx ? h.v / lot : h.v)}</td>
-              <td>{times(h.rel_volume)}</td>
+              <td>{s.market === 'forex' ? '—' : compact(idx ? h.v / lot : h.v)}</td>
+              <td>{s.market === 'forex' ? '—' : times(h.rel_volume)}</td>
             </tr>
           ))}
         </tbody>

@@ -2,7 +2,7 @@
 type: concept
 status: draft
 family: Orderflow
-aliases: ['VP', 'Volume at Price', 'POC', 'Value Area', 'VAH', 'VAL', 'HVN', 'LVN']
+aliases: ['VP', 'Volume at Price', 'POC', 'Value Area', 'VAH', 'VAL']
 detector: edgewise.ta.library:poc (rolling POC; VAH/VAL pending)
 tags: [concept, orderflow, volume-profile]
 source: claude
@@ -16,7 +16,7 @@ A histogram of traded volume by price over a range: a session, a fixed range, th
 - **POC** (point of control): the row with the most volume.
 - **Value area (VA):** the rows around the POC that hold ~70% of the volume. **VAH / VAL** are its top and bottom.
   70% is a convention: about one standard deviation of a bell curve (68.3%) (CQG help; Dalton, *Mind Over Markets*).
-- **HVN / LVN:** high- and low-volume nodes. HVNs act as magnets and balance areas; price tends to travel fast through LVNs.
+- **HVN / LVN:** high- and low-volume nodes, see [[HVN and LVN]]. The folklore: HVNs act as magnets and balance areas, and price travels fast through LVNs. Tested there: no "fast lane" through LVNs on BTC 1h.
 
 ## Objective detection rule
 1. Rows of fixed size over the range. Each bar's volume is spread evenly over the rows its high–low touched (bar data), or

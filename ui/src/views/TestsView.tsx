@@ -1,13 +1,22 @@
 import { Play } from 'lucide-react'
-import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react'
-import { api, ApiError, fetchCached, useQuery, type Backtest, type BacktestSummary, type Meta, type Strategy, type Trade, type Verdict } from '../api'
+import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react'
+import { api, ApiError, fetchCached, useQuery, type Backtest, type BacktestSummary, type BatchListRow, type Meta, type Strategy, type Trade, type Verdict } from '../api'
 import { EquityChart } from '../components/EquityChart'
 import { MonteCarlo } from '../components/MonteCarlo'
+import { Select } from '../components/Select'
 import { SymbolInput } from '../components/SymbolInput'
 import { GateList, Notice, Seal, Skeleton, VerdictSeal } from '../components/ui'
 import { fmtDate, fmtNum, fmtPct, fmtPrice, fmtQty, fmtSigned, tickerOf, tone, verdictWord } from '../lib/format'
 import { setState, useStore } from '../lib/store'
+import { BuildPanel } from '../tester/BuildPanel'
+import { getJobs, setJobs, useJobs, type TesterTab } from '../tester/jobs'
+import { StrategyCard } from '../tester/StrategyCard'
+import { StrategyExplain } from '../tester/StrategyExplain'
+import { StocksPanel } from '../tester/StocksPanel'
+import { StrategyList } from '../tester/StrategyList'
+import { Targets } from '../tester/Targets'
 import './tests.css'
+import '../tester/tester.css'
 
 const MEANING: Record<Verdict, string> = {
   'forward-test': 'Passed every gate. That earns a forward test on paper next. It is not proof of profit.',
@@ -15,26 +24,56 @@ const MEANING: Record<Verdict, string> = {
   reject: 'Three or more gates failed. The evidence does not support this strategy as written.',
 }
 
-const EXIT_LABELS: Record<string, string> = { stop: 'Stop', target: 'Target', exit_rule: 'Exit rule', time_stop: 'Time stop' }
+const EXIT_LABELS: Record<string, string> = { stop: 'Stop', target: 'Target', exit_rule: 'Exit rule', time_stop: 'Time stop', flat_time: 'Flat time', stop_gap: 'Stop, gapped through', end_of_data: 'End of data' }
 const exitLabel = (k: string) => EXIT_LABELS[k] ?? k.replace(/_/g, ' ')
 
 // ── saved results ─────────────────────────────────────────────────────────────
 
-function SavedList({ list, selected, loading, error, retry }: {
+function SavedList({ list, selected, loading, error, retry, only, onlyName, runs, tz }: {
   list: BacktestSummary[] | undefined; selected: string | null; loading: boolean; error?: ApiError; retry: () => void
+  /** the picked strategy's file: its tests first, the rest behind "All strategies" */
+  only: string | null; onlyName?: string
+  /** stocks batches (IDX / NASDAQ tabs); the picked strategy's are listed under "Stock runs" */
+  runs?: BatchListRow[]; tz: string
 }) {
+  const [all, setAll] = useState(false)
   const groups = useMemo(() => {
     const m = new Map<string, BacktestSummary[]>()
-    for (const b of [...(list ?? [])].sort((a, b) => b.ran_at - a.ran_at)) m.set(b.name, [...(m.get(b.name) ?? []), b])
+    const rows = [...(list ?? [])].filter((b) => all || !only || b.spec === only)
+    for (const b of rows.sort((a, b) => b.ran_at - a.ran_at)) m.set(b.name, [...(m.get(b.name) ?? []), b])
     return [...m]
-  }, [list])
+  }, [list, all, only])
+
+  const stockRuns = (runs ?? []).filter((r) => r.status === 'done' && (all || !only || r.spec === only)).slice(0, 8)
+  const runsList = stockRuns.length > 0 && (
+    <section aria-label="Stock runs">
+      <h3 className="label panel-title">Stock runs</h3>
+      <ul className="tests-rows">
+        {stockRuns.map((r) => (
+          <li key={r.job_id}>
+            <button type="button" className="tests-row" title={`${r.name}: open this run in the ${r.market === 'us' ? 'NASDAQ' : 'IDX'} stocks tab`}
+              onClick={() => { const m = r.market === 'us' ? 'us' : 'idx'; setJobs({ tab: m, batch: { ...getJobs().batch, [m]: r.job_id } }) }}>
+              <span className="tests-row-sym">
+                <b>{r.universe}</b>
+                <span className="mute">{r.mode} · {fmtDate(r.started, tz, true)}</span>
+              </span>
+              <span className="tests-row-verdict" data-verdict={r.verdict_word ?? undefined}>{r.verdict_word ? verdictWord(r.verdict_word) : '—'}</span>
+              <span className="tests-row-gates num">
+                {r.gates_total ? <><Seal on={r.gates_passed === r.gates_total} />{r.gates_passed}/{r.gates_total}<span className="sr-only"> gates passed</span></> : '—'}
+              </span>
+            </button>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
 
   let body
   if (!list && loading) body = <div className="tests-skel">{[0, 1, 2].map((i) => <Skeleton key={i} h={34} />)}</div>
   else if (!list && error) body = <Notice title="Saved tests did not load" action={<button type="button" className="btn btn-quiet btn-sm" onClick={retry}>Try again</button>}>{error.message}</Notice>
-  else if (!groups.length) body = (
-    <Notice title="No saved tests yet">
-      A test runs a strategy over past bars with fees and slippage, then checks the out-of-sample part against your gates. Pick a strategy in the run bar and press Run backtest.
+  else if (!groups.length) body = runsList || (
+    <Notice title={only && !all ? 'No saved tests of this strategy yet' : 'No saved tests yet'}>
+      A test runs a strategy over past bars with fees and slippage, then checks the out-of-sample part against your gates. Pick a symbol in the run bar and press Run backtest.
     </Notice>
   )
   else body = groups.map(([name, rows]) => (
@@ -48,7 +87,14 @@ function SavedList({ list, selected, loading, error, retry }: {
                 <b>{tickerOf(b.symbol)}</b>
                 <span className="mute">{b.tf} · {b.synthetic ? 'Synthetic' : 'Real'}</span>
               </span>
-              <span className="tests-row-verdict" data-verdict={b.verdict}>{verdictWord(b.verdict)}</span>
+              <span className="tests-row-verdict" data-verdict={b.verdict}>
+                {verdictWord(b.verdict)}
+                {b.grade && (
+                  <span className="tests-row-grade" data-grade={b.grade} title={`Score ${b.score}. ${b.grade_reason ?? ''}`}>
+                    <span className="sr-only"> grade </span>{b.grade}
+                  </span>
+                )}
+              </span>
               <span className="tests-row-gates num">
                 <Seal on={b.gates_passed === b.gates_total} />
                 {b.gates_passed}/{b.gates_total}
@@ -62,10 +108,18 @@ function SavedList({ list, selected, loading, error, retry }: {
   ))
 
   return (
-    <aside className="tri-left" aria-label="Saved tests">
-      <h2 className="label panel-title">Saved tests</h2>
+    <section aria-label="Saved tests" className="ts-saved">
+      <div className="ts-head">
+        <h2 className="label panel-title" title={only && !all && onlyName ? `Saved tests of ${onlyName}` : 'Saved tests of every strategy'}>Saved tests</h2>
+        {only && (
+          <button type="button" className="btn btn-quiet btn-sm" aria-pressed={all} onClick={() => setAll((v) => !v)}>
+            {all ? 'This strategy' : 'All strategies'}
+          </button>
+        )}
+      </div>
+      {groups.length > 0 && runsList}
       {body}
-    </aside>
+    </section>
   )
 }
 
@@ -114,11 +168,10 @@ function RunBar({ meta, strategies, onDone }: { meta: Meta; strategies: Strategy
     <form className="tests-run" onSubmit={(e) => { e.preventDefault(); run() }} aria-label="Run a backtest">
       <label className="field tests-f-strat">
         <span>Strategy</span>
-        <select className="input" value={strat?.path ?? ''} disabled={!strategies?.length || running}
-          onChange={(e) => { setState({ strategy: e.target.value }); setSymbol(null); setTf(null) }}>
-          {!strategies && <option value="">Loading strategies</option>}
-          {strategies?.map((s) => <option key={s.path} value={s.path}>{s.name}</option>)}
-        </select>
+        <Select aria-label="Strategy" value={strat?.path ?? ''} disabled={!strategies?.length || running}
+          placeholder={strategies ? 'No strategies' : 'Loading strategies'}
+          options={(strategies ?? []).map((s) => ({ value: s.path, label: s.name, hint: s.timeframe }))}
+          onChange={(v) => { setState({ strategy: v }); setSymbol(null); setTf(null) }} />
       </label>
       <div className="field tests-f-sym">
         <label htmlFor="tests-sym">Symbol</label>
@@ -126,9 +179,8 @@ function RunBar({ meta, strategies, onDone }: { meta: Meta; strategies: Strategy
       </div>
       <label className="field tests-f-tf">
         <span>Timeframe</span>
-        <select className="input num" value={frame} disabled={running} onChange={(e) => setTf(e.target.value)}>
-          {meta.timeframes.map((t) => <option key={t} value={t}>{t}</option>)}
-        </select>
+        <Select className="num" aria-label="Timeframe" value={frame} disabled={running} onChange={setTf}
+          options={meta.timeframes.map((t) => ({ value: t, label: t }))} />
       </label>
       <label className="field tests-f-start">
         <span>Start date, optional</span>
@@ -305,23 +357,39 @@ function Tabs({ bt, tz }: { bt: Backtest; tz: string }) {
 
 // ── the view ─────────────────────────────────────────────────────────────────
 
-function Side({ bt, meta }: { bt: Backtest | undefined; meta: Meta }) {
-  if (!bt) return (
-    <aside className="tri-side" aria-label="Evidence">
-      <h2 className="label panel-title">Gates</h2>
-      <p className="side-note mute">The gates from config/risk.yaml are checked here once a result is open.</p>
+/** The right column: the picked strategy explained (default), or the open result's gates and evidence. */
+function Side({ bt, meta, refresh, spec }: { bt: Backtest | undefined; meta: Meta; refresh: () => void; spec: string | undefined }) {
+  const [tab, setTab] = useState<'strategy' | 'gates'>('strategy')
+  const tabs = [['strategy', 'Strategy'], ['gates', 'Gates']] as const
+  return (
+    <aside className="tri-side" aria-label="Strategy and evidence">
+      <div className="ts-tabs sx-tabs" role="tablist" aria-label="Side panel">
+        {tabs.map(([id, label]) => (
+          <button key={id} type="button" role="tab" id={`side-tab-${id}`} aria-controls="side-panel" aria-selected={tab === id} onClick={() => setTab(id)}>
+            {label}{id === 'gates' && bt && <span className="num mute"> {bt.gates_passed}/{bt.gates_total}</span>}
+          </button>
+        ))}
+      </div>
+      <div id="side-panel" role="tabpanel" aria-labelledby={`side-tab-${tab}`}>
+        {tab === 'strategy' ? <StrategyExplain spec={spec} /> : <Evidence bt={bt} meta={meta} refresh={refresh} />}
+      </div>
     </aside>
   )
+}
+
+function Evidence({ bt, meta, refresh }: { bt: Backtest | undefined; meta: Meta; refresh: () => void }) {
+  if (!bt) return <p className="side-note mute">The gates from config/risk.yaml are checked here once a result is open.</p>
   const c = bt.costs
   const exits = (bt.stats.all.exits ?? {}) as Record<string, number>
   const lot = c.lot_size > 1 ? `${fmtNum(c.lot_size, 0)} shares` : c.lot_size === 1 ? 'Whole shares' : 'None, fractional'
   return (
-    <aside className="tri-side" aria-label="Evidence">
+    <>
       <section>
         <h2 className="label panel-title">Gates</h2>
         <p className="side-note">{MEANING[bt.verdict]}</p>
         <GateList gates={bt.gates} stampKey={`${bt.id}:${bt.ran_at}`} />
       </section>
+      {bt.spec && <Targets spec={bt.spec} results={bt.targets} onSaved={refresh} />}
       {bt.synthetic && (
         <section>
           <h2 className="label panel-title">Synthetic data</h2>
@@ -349,24 +417,44 @@ function Side({ bt, meta }: { bt: Backtest | undefined; meta: Meta }) {
         <p className="side-note selectable num tests-path">{bt.report}</p>
         <p className="side-note mute">Ran {fmtDate(bt.ran_at, meta.display_timezone, true)}</p>
       </section>
-    </aside>
+    </>
   )
 }
+
+const TESTER_TABS: { id: TesterTab; label: string }[] = [
+  { id: 'backtest', label: 'Backtest' }, { id: 'idx', label: 'IDX stocks' }, { id: 'us', label: 'NASDAQ stocks' }, { id: 'build', label: 'Build a strategy' },
+]
 
 export default function TestsView({ meta }: { meta: Meta }) {
   const tz = meta.display_timezone
   const list = useQuery('backtests', api.backtests)
   const strategies = useQuery('strategies', api.strategies)
+  const grades = useQuery('strategy-grades', api.strategyGrades)
+  const archive = useQuery('strategy-archive', api.strategyArchive)
+  const bots = useQuery('bots', api.bots)
+  const batches = useQuery('batches', api.batchJobs) // shared with the IDX / NASDAQ tabs' history
+  const { tab } = useJobs()
+  const picked = useStore((s) => s.strategy)
   const stored = useStore((s) => s.backtestId)
   const items = list.data?.backtests
-  const id = stored && (!items || items.some((b) => b.id === stored)) ? stored : (items?.[0]?.id ?? null)
+  const strats = strategies.data?.strategies
+  const strat = strats?.find((s) => s.path === picked) ?? strats?.[0]
+  // a stored id may be a stock of an IDX or NASDAQ run, which the saved list leaves out: open it anyway
+  const id = stored ?? (items?.[0]?.id ?? null)
   const detail = useQuery<Backtest>(id ? 'bt:' + id : null, () => api.backtest(id!))
   const bt = detail.data
+  useEffect(() => { if (stored && detail.error?.status === 404) setState({ backtestId: null }) }, [stored, detail.error])
+
+  const refreshAll = useRef(() => {})
+  refreshAll.current = () => { list.refresh(); strategies.refresh(); grades.refresh(); archive.refresh() }
+  const onChanged = useCallback(() => refreshAll.current(), [])
+  const openResult = useCallback((rid: string) => { setState({ backtestId: rid }); setJobs({ tab: 'backtest' }) }, [])
+  const pick = (s: Strategy) => { setState({ strategy: s.path, ...(s.latest ? { backtestId: s.latest.id } : {}) }) }
 
   const onDone = async (res: Backtest) => {
     await fetchCached('bt:' + res.id, async () => res) // the run already returned the full result
     setState({ backtestId: res.id })
-    list.refresh()
+    onChanged()
   }
 
   const oosExp = bt ? (bt.stats.oos.expectancy_r as number | null) : null
@@ -400,17 +488,46 @@ export default function TestsView({ meta }: { meta: Meta }) {
     </>
   )
 
+  const symbol = strat?.latest?.symbol ?? strat?.symbols[0] ?? ''
+  const frame = strat?.latest?.tf ?? strat?.timeframe ?? '1d'
   return (
     <div className="tri">
-      <SavedList list={items} selected={id} loading={list.loading} error={list.error} retry={list.refresh} />
-      <section className="tests-main" aria-label="Backtest">
-        <div className="tests-pane">
-          <RunBar meta={meta} strategies={strategies.data?.strategies} onDone={onDone} />
-          {strategies.error && <p className="tests-run-msg" role="alert">Strategies did not load: {strategies.error.message}</p>}
-        </div>
-        <section className="tests-pane tests-result" aria-label="Result">{main}</section>
+      <aside className="tri-left ts-left" aria-label="Strategies and saved tests">
+        <StrategyList list={strats} grades={grades.data?.grades} selected={strat?.path ?? null} error={strategies.error?.message}
+          onPick={pick} onNew={() => setJobs({ tab: 'build' })} onChanged={onChanged}
+          archive={archive.data?.archive} />
+        <SavedList list={items} selected={id} loading={list.loading} error={list.error} retry={list.refresh}
+          only={strat?.path ?? null} onlyName={strat?.name} runs={batches.data?.jobs} tz={tz} />
+      </aside>
+      <section className="tests-main ts-main" aria-label="Strategy Tester">
+        <nav className="tests-pane ts-tabs" role="tablist" aria-label="Tester">
+          {TESTER_TABS.map((t) => (
+            <button key={t.id} type="button" role="tab" aria-selected={tab === t.id} onClick={() => setJobs({ tab: t.id })}>{t.label}</button>
+          ))}
+        </nav>
+        {tab === 'backtest' && (
+          <>
+            <div className="tests-pane">
+              {strat && <StrategyCard s={strat} bots={bots.data?.bots} symbol={symbol} tf={frame} tz={tz} onOpenResult={openResult} onChanged={onChanged} />}
+              <RunBar meta={meta} strategies={strats} onDone={onDone} />
+              {strategies.error && <p className="tests-run-msg" role="alert">Strategies did not load: {strategies.error.message}</p>}
+            </div>
+            <section className="tests-pane tests-result" aria-label="Result">{main}</section>
+          </>
+        )}
+        {(tab === 'idx' || tab === 'us') && (
+          <section className="tests-pane ts-scroll" aria-label={tab === 'idx' ? 'IDX stocks' : 'NASDAQ stocks'}>
+            {/* keyed: each market keeps its own picks instead of inheriting the other tab's */}
+            <StocksPanel key={tab} market={tab} strategies={strats} selected={strat} tz={tz} onOpen={openResult} />
+          </section>
+        )}
+        {tab === 'build' && (
+          <section className="tests-pane ts-scroll" aria-label="Build a strategy">
+            <BuildPanel bots={bots.data?.bots} strategies={strats} onChanged={onChanged} />
+          </section>
+        )}
       </section>
-      <Side bt={bt} meta={meta} />
+      <Side bt={tab === 'backtest' ? bt : undefined} meta={meta} refresh={detail.refresh} spec={strat?.path} />
     </div>
   )
 }

@@ -20,7 +20,7 @@ inputs:
   timeframe: required
   period: 5y
 
-tools: [bt.run, vault.read]
+tools: [bt.run, bt.optimize, bt.walk_forward, bt.monte_carlo, bt.batch, strategy.grades, strategy.catalog, vault.read]
 
 subagents: [data-prep, strategy-coder, optimizer, validator, reporter, forward-tester]
 
@@ -42,6 +42,12 @@ workflow:
   - step: forward
     run: forward-tester
     when: verdict == forward-test
+
+# vault notes this bot reads before it answers, by use (method | context | sizing | evidence | source);
+# the notes of its tools' `notes:` are added on top. Checked by make map.
+knowledge:
+  source: ["Data Sources"]
+  evidence: ["Market Theories"]
 
 reads_vault:
   - 10-Strategies/Strategies/

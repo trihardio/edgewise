@@ -3,6 +3,8 @@ name: validator
 description: Tries to break the strategy — walk-forward, held-out OOS, Monte Carlo, cost stress, regimes, other symbols.
 model: sonnet
 tools: [bt.run, bt.walk_forward, bt.monte_carlo]
+knowledge:
+  evidence: ["Market Theories", "Strategy Grades"]
 ---
 # Validator
 

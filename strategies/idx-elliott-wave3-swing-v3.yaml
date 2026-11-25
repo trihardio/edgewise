@@ -1,0 +1,77 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# STRATEGY: IDX Elliott Wave 3 Swing v3 (swing, 1d, long only)
+# 2026-11-25, IMPROVE of strategies/idx-elliott-wave3-swing-v2.yaml. Note: [[IDX Elliott Wave 3 Swing]].
+# ONE change vs v2: the 200-day average must be rising (above its value 20 sessions ago).
+# Why: v2's All-IDX batch with the junk filter off (job eafa2ef72360) passed 5 of 6 gates and failed only
+# max drawdown (36.4% vs 25%). Its edge came from 2025 (200 trades, +0.52R, 45% win) while 2024 (142, -0.01R,
+# 29% win) and 2026 (126, -0.03R, 28% win) were flat: the loss streaks that make the drawdown come from weak
+# tape. A 50/200 cross alone also fires in a flat or falling long-term trend; a rising 200-day asks for a real
+# uptrend, which is where a wave 3 is supposed to live.
+# Signals on bar CLOSE, fill at NEXT bar's OPEN. Swings are confirmed pivots (no lookahead).
+# ─────────────────────────────────────────────────────────────────────────────
+name: IDX Elliott Wave 3 Swing v3
+summary: >-
+  IDX stocks, daily, long only, aiming for +20%. After a pullback of 50-78.6% of the last up-leg (wave 2) within the past 15 bars, buy the close that breaks the last swing high (start of wave 3), with the 50-day average above the 200-day, the 200-day higher than 20 sessions ago, and the stop no more than 10% below price. Stop under the wave-2 low; take profit +20% (at least 2R); 60-session cap.
+spec_note: "[[IDX Elliott Wave 3 Swing]]"
+status: spec
+market: idx
+symbols: [IDX:BBCA, IDX:BBRI, IDX:BMRI, IDX:TLKM, IDX:ASII]
+timeframe: 1d
+start: 2018-01-01
+end: null
+indicators:
+  ma50: sma(close, 50)
+  ma200: sma(close, 200)
+  wave2: highest(in_fib_zone(0.5, 0.786, 5), 15) > 0
+  stop_pct: (close - swing_low(5) + 0.2 * atr(14)) / close * 100
+long:
+  rules:
+    - wave2
+    - bos_up(5)
+    - ma50 > ma200
+    - rising(ma200, 20)
+    - stop_pct < 10
+  confluences:
+    min_score: 0
+    items:
+      - {name: Volume above average, when: "rvol(20) > 1.3", weight: 1}
+short: null
+exit:
+  stop:   {type: expr, value: "close - swing_low(5) + 0.2 * atr(14)"}
+  target: {type: percent, value: 20}
+  time_stop_bars: 60
+risk:
+  initial_equity: 100000000
+  risk_per_trade_pct: 1.0
+  max_position_pct: 20               # config/risk.yaml limit
+costs: market
+
+explain:
+  - concept: ma-trend
+    role: filter
+    text: >-
+      The 50-day average is above the 200-day average, and the 200-day average is higher than it was 20 sessions ago (a rising long-term trend).
+  - concept: null
+    role: filter
+    text: >-
+      The stop (0.2 ATR(14) under the last confirmed swing low, 5 bars each side) is less than 10% below the close, so the 20% target is at least 2R.
+  - concept: elliott-wave3
+    role: rule
+    text: >-
+      Wave 1 is the last confirmed up-leg (swing low to swing high, 5 bars each side). Wave 3 is the break that follows a wave-2 pullback of that leg.
+  - concept: fibonacci
+    role: rule
+    text: >-
+      Wave 2: on at least one of the last 15 bars, price had pulled back 50% to 78.6% of that up-leg.
+  - concept: bos
+    role: rule
+    text: >-
+      Wave 3 starts: this bar closes above the last confirmed swing high (5 bars each side) after the bar before did not.
+  - concept: relative-volume
+    role: confluence
+    text: >-
+      Relative volume (20 bars) is above 1.3. Adds 1 point; min_score is 0, so it does not gate.
+  - concept: null
+    role: exit
+    text: >-
+      Stop 0.2 ATR(14) under the last confirmed swing low (5 bars each side), target 20% above the entry. Closed after 60 sessions if neither is hit. Long only.

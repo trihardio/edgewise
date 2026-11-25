@@ -1,0 +1,62 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# STRATEGY: IDX Harmonic PRZ Swing (swing, 1d, long only)
+# 2026-11-25, pattern set for Rassam to refine. Note: [[IDX Harmonic PRZ Swing]].
+# Idea: The last four confirmed swings (X A B C) project where D completes one of the nine harmonic patterns; buy when price trades into that bullish zone and closes in the upper half of its bar.
+# Evidence: Concept [[Harmonic Patterns]]. Vault measure (D-042, IDX daily): completion zones turned first 7.1 points more often than the same levels without a pattern, +10.1 before June 2025 and +0.9 after. On BTC 4h the gap was +2.3 points with a standard error of 6.9 (noise). Only 1.6% of swing sequences fit a pattern.
+# Target: Rassam's swing minimum: 10-15% net a trade, more is better. Not backtested yet: run it in the Strategy Tester before trusting it.
+# Signals on bar CLOSE, fill at NEXT bar's OPEN. Swings are confirmed pivots (no lookahead).
+# ─────────────────────────────────────────────────────────────────────────────
+name: IDX Harmonic PRZ Swing
+summary: >-
+  IDX stocks, daily, long only, aiming for +15%. Buy when a bar trades into a bullish harmonic completion zone (Gartley, Bat, Crab, Butterfly and the rest, projected from the last four swings) and closes in the upper half of its range, above the 200-day average. 2 ATR stop; take profit +15%; 60-session cap.
+spec_note: "[[IDX Harmonic PRZ Swing]]"
+status: spec
+market: idx
+symbols: [IDX:BBCA, IDX:BBRI, IDX:BMRI, IDX:TLKM, IDX:ASII]
+timeframe: 1d
+start: 2018-01-01
+end: null
+indicators:
+  ma200: sma(close, 200)
+  close_loc: (close - low) / (high - low)
+long:
+  rules:
+    - harmonic_zone('bull', 5)
+    - close_loc > 0.5
+    - close > ma200
+  confluences:
+    min_score: 0
+    items:
+      - {name: RSI 14 under 40, when: "rsi(close, 14) < 40", weight: 1}
+short: null
+exit:
+  stop:   {type: atr, length: 14, mult: 2.0}
+  target: {type: percent, value: 15}
+  time_stop_bars: 60
+risk:
+  initial_equity: 100000000
+  risk_per_trade_pct: 1.0
+  max_position_pct: 20               # config/risk.yaml limit
+costs: market
+
+explain:
+  - concept: ma-trend
+    role: filter
+    text: >-
+      The close is above the 200-day average.
+  - concept: harmonic
+    role: rule
+    text: >-
+      A bar trades into the completion zone (PRZ) of a bullish harmonic pattern that the last four confirmed swings (5 bars each side) still allow, and closes at or above the bottom of that zone.
+  - concept: null
+    role: rule
+    text: >-
+      The close sits in the upper half of the bar's own range ((close - low) / (high - low) above 0.5).
+  - concept: rsi
+    role: confluence
+    text: >-
+      RSI(14) is under 40. Adds 1 point; min_score is 0, so it does not gate.
+  - concept: null
+    role: exit
+    text: >-
+      Stop 2 ATR(14) below the entry, target 15% above it. Closed after 60 sessions if neither is hit. Long only.

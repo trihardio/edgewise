@@ -1,0 +1,66 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# STRATEGY: IDX Elliott ABC Pullback (swing, 1d, long only)
+# 2026-11-25, pattern set for Rassam to refine. Note: [[IDX Elliott ABC Pullback]].
+# Idea: In an uptrend a correction often runs as three legs, A-B-C, with C as long as A (AB=CD in harmonic terms). Buy where that correction would end and the trend should resume.
+# Evidence: Concepts [[Harmonic Patterns]] (AB=CD, Carney), [[Fibonacci Retracement]]. AB=CD has no independent test the vault could find.
+# Target: Rassam's swing minimum: 10-15% net a trade, more is better. Not backtested yet: run it in the Strategy Tester before trusting it.
+# Signals on bar CLOSE, fill at NEXT bar's OPEN. Swings are confirmed pivots (no lookahead).
+# ─────────────────────────────────────────────────────────────────────────────
+name: IDX Elliott ABC Pullback
+summary: >-
+  IDX stocks, daily, long only, aiming for +15%. In an uptrend (50-day above 200-day), buy when price trades into the AB=CD zone of the last three swings (the end of an A-B-C correction) and closes up on the day. 2.5 ATR stop; take profit +15%; 60-session cap.
+spec_note: "[[IDX Elliott ABC Pullback]]"
+status: spec
+market: idx
+symbols: [IDX:BBCA, IDX:BBRI, IDX:BMRI, IDX:TLKM, IDX:ASII]
+timeframe: 1d
+start: 2018-01-01
+end: null
+indicators:
+  ma50: sma(close, 50)
+  ma200: sma(close, 200)
+long:
+  rules:
+    - abcd('bull', 5)
+    - ma50 > ma200
+    - close > open
+  confluences:
+    min_score: 0
+    items:
+      - {name: Bullish candle, when: "candle('engulfing_bull') or candle('hammer')", weight: 1}
+short: null
+exit:
+  stop:   {type: atr, length: 14, mult: 2.5}
+  target: {type: percent, value: 15}
+  time_stop_bars: 60
+risk:
+  initial_equity: 100000000
+  risk_per_trade_pct: 1.0
+  max_position_pct: 20               # config/risk.yaml limit
+costs: market
+
+explain:
+  - concept: ma-trend
+    role: filter
+    text: >-
+      The 50-day average is above the 200-day average (an uptrend).
+  - concept: elliott-abc
+    role: rule
+    text: >-
+      The pullback is read as an A-B-C correction on the last three confirmed swings (5 bars each side): A a high, B a low, C a lower high, with the trend resuming after the next leg down ends.
+  - concept: abcd
+    role: rule
+    text: >-
+      A bar trades into the AB=CD completion zone and closes at or above its bottom: C retraced 0.382 to 0.886 of AB, and D sits where CD is 1.0 to 1.272 times AB below C.
+  - concept: null
+    role: rule
+    text: >-
+      The bar closes above its open.
+  - concept: candlestick
+    role: confluence
+    text: >-
+      The bar is a bullish engulfing candle or a hammer (after a prior down move). Adds 1 point; min_score is 0, so it does not gate.
+  - concept: null
+    role: exit
+    text: >-
+      Stop 2.5 ATR(14) below the entry, target 15% above it. Closed after 60 sessions if neither is hit. Long only.

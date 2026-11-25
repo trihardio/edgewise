@@ -73,7 +73,7 @@ def test_meta_shape(client):
     assert m["name"] == yaml.safe_load((api.ROOT / "config/settings.yaml").read_text())["app"]["name"]
     assert m["execution"] == {"mode": "paper", "live_enabled": False}
     assert m["timeframes"] == ["15m", "1h", "4h", "1d", "1w"]
-    assert set(m["markets"]) == {"idx", "us", "crypto"}
+    assert set(m["markets"]) == {"idx", "us", "crypto", "forex", "commodity"}
     assert m["markets"]["idx"]["lot_size"] == 100 and m["markets"]["crypto"]["lot_size"] == 0
     assert set(m["markets"]["crypto"]) == {"name", "tz", "currency", "lot_size"}
     assert set(m["risk"]) == {"account", "position"} and "min_trades" in m["gates"]
@@ -214,8 +214,9 @@ def test_quotes_rejects_empty_or_huge_lists(client, symbols):
 def test_strategies_list(client):
     rows = client.get("/api/strategies").json()["strategies"]
     by_path = {r["path"]: r for r in rows}
-    assert by_path[SPEC] == {"path": SPEC, "name": "EMA Pullback (example)", "market": "crypto",
-                             "symbols": ["BINANCE:BTCUSDT"], "timeframe": "4h", "status": "idea"}
+    assert {k: by_path[SPEC][k] for k in ("path", "name", "market", "symbols", "timeframe", "status")} == {
+        "path": SPEC, "name": "EMA Pullback (example)", "market": "crypto",
+        "symbols": ["BINANCE:BTCUSDT"], "timeframe": "4h", "status": "idea"}  # more fields: tests/test_catalog.py
     assert not any("_template" in p for p in by_path)
 
 
@@ -239,7 +240,7 @@ def test_backtest_roundtrip(client, sandbox):
     t = full["trades"]
     assert len(t) > 0
     assert set(t[0]) == {"entry_time", "exit_time", "side", "entry", "exit", "stop", "target", "qty",
-                         "pnl", "r", "bars", "reason", "score"}
+                         "pnl", "r", "bars", "reason", "score", "mfe_r", "mae_r"}
     assert isinstance(t[0]["entry_time"], int)
     # the vault report and the saved result went to the sandbox, nowhere else
     assert list((sandbox / "vault").glob("*.md")) and full["report"].startswith(str(sandbox))
@@ -249,7 +250,8 @@ def test_backtest_roundtrip(client, sandbox):
     assert [x["id"] for x in rows] == [BT_ID]
     assert set(rows[0]) == set(service.SUMMARY_KEYS)
     assert rows[0]["gates_passed"] == full["gates_passed"] and rows[0]["synthetic"] is True
-    assert client.get(f"/api/backtests/{BT_ID}").json() == full
+    served = client.get(f"/api/backtests/{BT_ID}").json()
+    assert isinstance(served.pop("targets"), list) and served == full   # + the strategy's own targets, measured on serve
 
     again = client.post("/api/backtests", json={"spec": SPEC, "symbol": "SYNTH:demo"}).json()
     assert again["id"] == BT_ID and len(client.get("/api/backtests").json()["backtests"]) == 1
@@ -416,10 +418,18 @@ def test_plan_missing_field_is_422(client):
 
 
 # ── bots ─────────────────────────────────────────────────────
+def test_workflows_list_their_steps(client):
+    flows = {w["id"]: w for w in client.get("/api/workflows").json()["workflows"]}
+    steps = {s["id"]: s for s in flows["new-position"]["steps"]}
+    assert steps["context"]["parallel"] is True and steps["context"]["run"] == ["research.technicals", "news", "insider"]
+    assert steps["plan"]["run"] == ["trade-planner"] and steps["gate"]["gate"] and steps["gate"]["run"] == []
+
+
 def test_bots_list_and_run(client, monkeypatch):
     bots = client.get("/api/bots").json()["bots"]
-    assert bots and set(bots[0]) == {"id", "name", "role", "subagents"}
+    assert bots and set(bots[0]) == {"id", "name", "role", "model", "steps", "subagents"}
     assert all(set(s) == {"name", "description"} for b in bots for s in b["subagents"])
+    assert any(s["parallel"] and len(s["run"]) > 1 for b in bots for s in b["steps"])  # the Screener's evidence step
     bot_id = bots[0]["id"]
 
     seen = []

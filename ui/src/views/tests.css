@@ -31,6 +31,8 @@
 .tests-row-verdict { font-size: var(--text-xs); font-weight: 700; letter-spacing: 0.04em; }
 .tests-row-verdict[data-verdict='reject'], .tests-verdict[data-verdict='reject'] { color: var(--text-1); }
 .tests-row-verdict[data-verdict='forward-test'], .tests-verdict[data-verdict='forward-test'] { color: var(--up); }
+.tests-row-grade { margin-left: var(--s2); color: var(--mute); }
+.tests-row-grade[data-grade='A'], .tests-row-grade[data-grade='B'] { color: var(--up); }
 .tests-row-gates { display: inline-flex; align-items: center; gap: 6px; justify-self: end; font-size: var(--text-xs); }
 .tests-row-gates .seal { width: 12px; height: 12px; border-width: 1.5px; }
 

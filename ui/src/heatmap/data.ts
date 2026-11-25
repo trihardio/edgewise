@@ -14,7 +14,7 @@ export interface Heatmap {
   market: Market
   as_of: string // UTC ISO
   source: string // plain words
-  size_by: 'market_cap' | 'volume'
+  size_by: 'market_cap' | 'volume' | 'equal'
   currency: string
   groups: HeatGroup[]
   missing: string[]
@@ -26,7 +26,7 @@ export interface Heatmap {
 function parse(body: unknown, market: Market): Heatmap {
   const b = body as Partial<Heatmap> | null
   const ok = b && typeof b === 'object' && Array.isArray(b.groups) && typeof b.as_of === 'string'
-    && (b.size_by === 'market_cap' || b.size_by === 'volume')
+    && (b.size_by === 'market_cap' || b.size_by === 'volume' || b.size_by === 'equal')
     && b.groups.every((g) => g && typeof g.name === 'string' && Array.isArray(g.items))
   if (!ok) throw new ApiError('The heatmap answer was not in the expected shape.', 0)
   return {
@@ -65,7 +65,7 @@ export function loadPrefs(): Prefs {
   try {
     const p = JSON.parse(localStorage.getItem(KEY) ?? 'null')
     return {
-      market: p?.market === 'us' || p?.market === 'idx' || p?.market === 'crypto' ? p.market : DEFAULTS.market,
+      market: ['us', 'idx', 'crypto', 'forex', 'commodity'].includes(p?.market) ? p.market : DEFAULTS.market,
       grouped: typeof p?.grouped === 'boolean' ? p.grouped : DEFAULTS.grouped,
     }
   } catch {

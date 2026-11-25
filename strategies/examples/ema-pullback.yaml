@@ -1,6 +1,12 @@
 # Example 1: trend pullback with confluence scoring. Run: make demo (offline) or
 #   make backtest s=strategies/examples/ema-pullback.yaml symbol=BINANCE:BTCUSDT
 name: EMA Pullback (example)
+summary: >-
+  BTC (BINANCE:BTCUSDT) on the 4h chart, a trend pullback. Long when price is above the 200 EMA, the 20 EMA is
+  above the 50 EMA, price dips to the 20 EMA and closes back above it on a bullish candle; short is the mirror
+  image. It needs at least 1 confluence (RSI not stretched, above-average volume, or for longs a recent bullish
+  FVG). Stop is 1.5 ATR, target 2R, it exits early if price closes through the 50 EMA against the trade, and it
+  closes after 40 bars.
 status: idea
 market: crypto
 symbols: [BINANCE:BTCUSDT]
@@ -55,3 +61,37 @@ risk:
   max_position_pct: 100
 
 costs: market
+
+explain:
+  - concept: ma-trend
+    role: filter
+    text: >-
+      The close is above the 200 EMA and the 20 EMA is above the 50 EMA. Shorts need the mirror: close below the 200 EMA and the 20 EMA below the 50 EMA.
+  - concept: ma-trend
+    role: rule
+    text: >-
+      The bar's low reaches the 20 EMA or goes under it, and the close is back above it. Shorts: the high reaches the 20 EMA or goes above it, and the close is back below it.
+  - concept: null
+    role: rule
+    text: >-
+      The bar closes above its open (a bullish rejection candle). Shorts need a close below the open.
+  - concept: rsi
+    role: confluence
+    text: >-
+      RSI(14) is below 65. Adds 1 point; the file needs 1 of 3 for longs and 1 of 2 for shorts. Shorts need RSI above 35.
+  - concept: relative-volume
+    role: confluence
+    text: >-
+      Volume is above its own 20-bar average. Adds 1 point, same for shorts.
+  - concept: fvg
+    role: confluence
+    text: >-
+      A bullish fair value gap formed within the last 10 bars. Adds 1 point; longs only, shorts have no gap confluence.
+  - concept: null
+    role: exit
+    text: >-
+      Stop 1.5 ATR(14) from the entry, target 2R. Closed after 40 bars if neither is hit.
+  - concept: ma-trend
+    role: exit
+    text: >-
+      Exits early at the next open if a bar closes below the 50 EMA (shorts: above it).

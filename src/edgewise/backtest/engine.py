@@ -49,6 +49,14 @@ class Costs:
             slip = (m.get("slippage_bps") or {}).get(tier, 5)
             fee = float(fees.get("spot_taker_pct", 0.1))
             return cls(fee, fee, float(slip), 0.0)
+        if spec.market in ("forex", "commodity"):
+            from edgewise.data import instruments  # tier (spread bps) from the first symbol's group
+
+            r = instruments.row(spec.symbols[0]) if spec.symbols else None
+            tiers = m["slippage_bps"]
+            slip = tiers.get(spec.raw.get("cost_tier") or (r or {}).get("tier"), max(tiers.values()))  # unknown: worst tier
+            fee = float(fees.get("pct", 0.0) or 0.0)
+            return cls(fee, fee, float(slip), 0.0)
         fee = float(fees.get("pct", 0.0) or 0.0)
         return cls(fee, fee, float(slip if isinstance(slip, (int, float)) else 2), 1.0)
 
@@ -65,6 +73,7 @@ class Result:
     signals: pd.DataFrame
     costs: Costs
     params: dict[str, Any] = field(default_factory=dict)
+    meta: dict[str, Any] = field(default_factory=dict)  # extra run facts (stop-order mode: day and fill counters)
 
 
 def perp_problem(symbol: str) -> str | None:
@@ -81,12 +90,19 @@ def run(spec: StrategySpec, df: pd.DataFrame, symbol: str, costs: Costs | None =
     if why := perp_problem(symbol):
         raise ValueError(why)
     costs = costs or Costs.from_spec(spec)
+    if spec.raw.get("orders"):  # pending stop-order strategies (docs/strategy-dsl.md): their own bar loop
+        from edgewise.backtest.orders import run_orders
+
+        return run_orders(spec, df, symbol, costs)
     sig = build_signals(spec, df)
     risk = spec.risk
     equity0 = float(risk.get("initial_equity", 10_000))
     risk_pct = float(risk.get("risk_per_trade_pct", 1.0)) / 100
     max_pos = float(risk.get("max_position_pct", 100)) / 100
     tstop = spec.exit.get("time_stop_bars")
+    # soft time stop: after this many bars, leave at the next open on the first close in profit (Rassam's "aim to close
+    # after 7 days"); `time_stop_bars` stays the hard limit
+    soft = spec.exit.get("soft_time_stop_bars")
     tgt = spec.exit.get("target", {"type": "rr", "value": 2})
     atr14 = atr_fn(df, 14).to_numpy()
 
@@ -110,10 +126,19 @@ def run(spec: StrategySpec, df: pd.DataFrame, symbol: str, costs: Costs | None =
         fee = abs(fill * pos["qty"]) * ((costs.sell_fee_pct if d == 1 else costs.buy_fee_pct) / 100)
         pnl = d * (fill - pos["entry"]) * pos["qty"] - pos["entry_fee"] - fee
         cash += d * (fill - pos["entry"]) * pos["qty"] - fee
+        # MFE / MAE: best and worst price while open, in R. An intrabar stop or target caps its side at the exit
+        # price (the rest of that bar happened after the exit); an exit at the open leaves that bar out.
+        hi, lo = pos.get("hi", pos["entry"]), pos.get("lo", pos["entry"])
+        if reason in ("stop", "target"):
+            hi, lo = (min(hi, price), lo) if (reason == "target") == (d == 1) else (hi, max(lo, price))
+        per = pos["risk_amt"] / pos["qty"] if pos["qty"] else 0.0
+        best, worst = (hi, lo) if d == 1 else (lo, hi)
         trades.append({"entry_time": idx[pos["i"]], "exit_time": idx[i], "side": "long" if d == 1 else "short",
                        "entry": pos["entry"], "exit": fill, "stop": pos["stop"], "target": pos["target"],
                        "qty": pos["qty"], "pnl": pnl, "r": pnl / pos["risk_amt"] if pos["risk_amt"] else 0.0,
-                       "bars": i - pos["i"] + 1, "reason": reason, "score": pos["score"]})
+                       "bars": i - pos["i"] + 1, "reason": reason, "score": pos["score"],
+                       "mfe_r": d * (best - pos["entry"]) / per if per else 0.0,
+                       "mae_r": d * (worst - pos["entry"]) / per if per else 0.0})
         pos = None
 
     for i in range(len(df)):
@@ -144,8 +169,11 @@ def run(spec: StrategySpec, df: pd.DataFrame, symbol: str, costs: Costs | None =
                 close_pos(i, o[i], "exit_rule")
             elif tstop and (i - 1 - pos["i"] + 1) >= int(tstop):
                 close_pos(i, o[i], "time_stop")
+            elif soft and (i - 1 - pos["i"] + 1) >= int(soft) and d * (c[i - 1] - pos["entry"]) > 0:
+                close_pos(i, o[i], "soft_time_stop")
         # 3) intrabar stop / target (stop first when both touched)
         if pos is not None:
+            pos["hi"], pos["lo"] = max(pos.get("hi", h[i]), h[i]), min(pos.get("lo", l[i]), l[i])  # for MFE / MAE
             d, stop, target = pos["dir"], pos["stop"], pos["target"]
             if d == 1:
                 if o[i] <= stop:

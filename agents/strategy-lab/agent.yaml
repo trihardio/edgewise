@@ -14,24 +14,43 @@ avatar: ui/assets/bots/strategy-lab.png   # your pixel-art sprite (shown on the 
 enabled: true
 
 inputs:
-  idea: required          # free text, e.g. "ICT silver bullet on BTC 5m with CVD confirmation"
+  idea: required          # free text, e.g. "build me a strategy using ICT with a high win rate on BTC in a lower time frame"
   market: null
   timeframe: null
+  mode: build             # build | improve (the task starts "Build a strategy:" or "Improve strategy:", see prompt.md)
 
-tools: [vault.read, vault.search, vault.write]
+tools: [vault.read, vault.search, vault.write, bt.run, bt.optimize, bt.batch, strategy.catalog, strategy.grades, strategy.archive]
 
 subagents: [concept-librarian, strategy-designer, edge-critic]
 
 workflow:
   - step: research
     run: concept-librarian
+    when: mode == build
   - step: design
     run: strategy-designer
+    when: mode == build
   - step: critique
     run: edge-critic
+    when: mode == build
   - step: finalize
     run: self
-    note: Apply fixes, write spec note (status spec), hand off to backtest
+    when: mode == build
+    note: Apply fixes, write strategies/<slug>.yaml (with summary:) and the spec note (status spec)
+  - step: test
+    run: self
+    when: mode == build
+    note: make validate, make backtest, at most 3 versions (one change each), verdict against backtest_gates with result ids
+  - step: improve
+    run: self
+    when: mode == improve
+    note: Diagnose the latest result, at most 3 changes, write <slug>-vN.yaml, backtest old and new on the same data, compare
+
+# vault notes this bot reads before it answers, by use (method | context | sizing | evidence | source);
+# the notes of its tools' `notes:` are added on top. Checked by make map.
+knowledge:
+  evidence: ["Market Theories", "Strategy Grades"]
+  method: ["Quant"]
 
 reads_vault:
   - 10-Strategies/

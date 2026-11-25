@@ -13,13 +13,15 @@ import './heatmap.css'
 
 type Tile = HeatItem & { group: string }
 /** A tile ready to draw: pixel box (gap already taken off), colour bucket, label. */
-interface Drawn { tile: Tile; rank: number; x: number; y: number; w: number; h: number; bucket: Bucket | null; text: TileText | null }
+interface Drawn { tile: Tile; rank: number; x: number; y: number; w: number; h: number; bucket: Bucket | null; text: TileText | null; head: string }
 interface Scene { labels: { name: string; x: number; y: number; w: number; h: number }[]; drawn: Drawn[]; dropped: number }
 
 const MARKETS: { id: Market; label: string; title: string }[] = [
   { id: 'us', label: 'US · S&P 500', title: 'S&P 500 stocks by GICS sector, sized by market cap' },
   { id: 'idx', label: 'IDX · LQ45', title: 'LQ45 stocks on the Indonesia Stock Exchange by sector, sized by market cap' },
   { id: 'crypto', label: 'Crypto · Binance', title: 'The most traded Binance USDT pairs, sized by 24-hour volume' },
+  { id: 'forex', label: 'Forex', title: 'Major forex pairs and the dollar index, every tile the same size' },
+  { id: 'commodity', label: 'Commodities', title: 'Front-month futures for metals, energy and agriculture, every tile the same size' },
 ]
 const PAD = 3 // px between the map and the edge of the pane
 const GAP = 2 // px of black between tiles (TradingView measures 2)
@@ -45,6 +47,8 @@ function useSize(ref: React.RefObject<HTMLElement | null>) {
 /** `grouped` is the user's choice; a market with one group (crypto) has nothing to label either way. */
 function buildScene(data: Heatmap, grouped: boolean, w: number, h: number): Scene {
   const step = STEP[data.market]
+  // forex and futures codes (GC1!, ZW1!) mean little at a glance: those tiles show the name (Gold, EUR/USD)
+  const head = (it: HeatItem) => (data.market === 'forex' || data.market === 'commodity' ? it.name : it.ticker)
   const tag = (g: { name: string; items: HeatItem[] }): GroupIn<Tile> => ({ name: g.name, items: g.items.map((it) => ({ ...it, group: g.name })) })
   // ungrouped: one pool, but each tile keeps the sector it came from (the tooltip still names it)
   const groups = grouped ? data.groups.map(tag) : [{ name: 'All', items: data.groups.flatMap((g) => tag(g).items) }]
@@ -61,7 +65,7 @@ function buildScene(data: Heatmap, grouped: boolean, w: number, h: number): Scen
       const tw = x1 - x0 - GAP, th = y1 - y0 - GAP
       if (tw < 1 || th < 1) continue // under a pixel once the gap is off: nothing to see or click
       const bucket = item.change_pct === null ? null : bucketOf(item.change_pct, step)
-      drawn.push({ tile: item, rank, x: x0 + GAP / 2, y: y0 + GAP / 2, w: tw, h: th, bucket, text: textFit(tw, th, item.ticker, item.change_pct) })
+      drawn.push({ tile: item, rank, x: x0 + GAP / 2, y: y0 + GAP / 2, w: tw, h: th, bucket, text: textFit(tw, th, head(item), item.change_pct), head: head(item) })
     }
   }
   laid.forEach(px)
@@ -85,7 +89,7 @@ const Tiles = memo(function Tiles({ drawn, onEnter, onLeave, onFocusTile, onOpen
 }) {
   return (
     <>
-      {drawn.map(({ tile, rank, x, y, w, h, bucket, text }) => (
+      {drawn.map(({ tile, rank, x, y, w, h, bucket, text, head }) => (
         <button
           key={tile.symbol}
           type="button"
@@ -100,7 +104,7 @@ const Tiles = memo(function Tiles({ drawn, onEnter, onLeave, onFocusTile, onOpen
           onBlur={onLeave}
           onClick={() => onOpen(tile)}
         >
-          {text && <b>{tile.ticker}</b>}
+          {text && <b>{head}</b>}
           {text?.pct && <span className="num">{text.label}</span>}
         </button>
       ))}
@@ -118,7 +122,7 @@ function Tip({ tile, data, multiGroup, tipRef }: { tile: Tile; data: Heatmap; mu
         <dt>Last</dt><dd>{tile.last === null ? '—' : `${fmtPrice(tile.symbol, tile.last)} ${cur}`}</dd>
         <dt>Change {data.market === 'crypto' ? '24h' : '1D'}</dt>
         <dd className={tone(tile.change_pct)}>{tile.change_pct === null ? 'No data' : fmtPct(tile.change_pct)}</dd>
-        <dt>{data.size_by === 'volume' ? '24h volume' : 'Market cap'}</dt><dd>{fmtBig(tile.size)} {cur}</dd>
+        {data.size_by !== 'equal' && <><dt>{data.size_by === 'volume' ? '24h volume' : 'Market cap'}</dt><dd>{fmtBig(tile.size)} {cur}</dd></>}
         {multiGroup && <><dt>Sector</dt><dd className="hm-tip-text">{tile.group}</dd></>}
       </dl>
     </div>
@@ -194,7 +198,7 @@ export default function HeatmapView({ meta }: { meta: Meta }) {
           ))}
         </div>
         <i className="tb-sep" aria-hidden="true" />
-        {data && <span className="hm-fixed" title="Set by the data route; not a choice">Size <b>{data.size_by === 'volume' ? '24h volume' : 'Market cap'}</b></span>}
+        {data && <span className="hm-fixed" title="Set by the data route; not a choice">Size <b>{data.size_by === 'volume' ? '24h volume' : data.size_by === 'equal' ? 'Equal' : 'Market cap'}</b></span>}
         <span className="hm-fixed" title="Tile colour">Colour <b>{market === 'crypto' ? 'Change 24h, %' : 'Change 1D, %'}</b></span>
         {(multiGroup || (!data && !q.error)) && (
           <>

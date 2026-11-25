@@ -1,6 +1,11 @@
 # v2 of [[Breakout Retest Discount]]: Strategy Lab proposals 2026-11-23 (ADX floor, n grid moved up, trailing exit on
 # a 21-EMA break with the R target as a cap). Pooled over BTC, ETH, SOL by running each symbol.
 name: Breakout Retest Discount v2
+summary: >-
+  BTC, ETH and SOL (Binance) on the 4h chart. Same entry as Breakout Retest Discount: the first return to the
+  untested area after a break of structure, long or short, with at least 1 of 4 confluences. New here: ADX(14)
+  must be above 20. Stop just beyond the last swing low or high, target 4R, but it exits early if price closes
+  back across the 21 EMA against the trade, and it closes after 120 bars.
 spec_note: "[[Breakout Retest Discount]]"
 status: backtesting
 market: crypto
@@ -54,3 +59,37 @@ exit:
 
 risk: {initial_equity: 10000, risk_per_trade_pct: 0.5, max_position_pct: 100}
 costs: market
+
+explain:
+  - concept: adx
+    role: filter
+    text: >-
+      ADX(14) is above 20, so the market is trending. Same for shorts.
+  - concept: breakout-retest
+    role: rule
+    text: >-
+      A close breaks above the last confirmed swing high (5 bars each side). Price then leaves that level (a low more than 0.25 ATR above it), and the first bar within 50 bars that dips back to within 0.25 ATR of the level and closes above it is the signal. A close back below the level cancels it. Shorts mirror it below a swing low.
+  - concept: displacement
+    role: confluence
+    text: >-
+      One of the last 6 candles had a body (close minus open) bigger than 1.5 ATR(14). Adds 1 point; the file needs 1 of 4. Shorts need a big down body.
+  - concept: fibonacci
+    role: confluence
+    text: >-
+      Price has pulled back at least 38.2% of the last up-leg (confirmed swing low to swing high, 5 bars each side). Adds 1 point. Shorts use the last down-leg.
+  - concept: macd
+    role: confluence
+    text: >-
+      The MACD histogram (close) is above 0. Adds 1 point. Shorts need it below 0.
+  - concept: ma-trend
+    role: confluence
+    text: >-
+      The close is above the 200 EMA. Adds 1 point. Shorts need the close below it.
+  - concept: null
+    role: exit
+    text: >-
+      Stop 0.1 ATR(14) beyond the last confirmed swing low (5 bars each side); shorts use the swing high. Target 4R. Closed after 120 bars if neither is hit.
+  - concept: ma-trend
+    role: exit
+    text: >-
+      Exits early at the next open if a bar closes below the 21 EMA. Shorts exit on a close above it.

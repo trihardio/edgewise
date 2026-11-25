@@ -4,7 +4,7 @@ BASEPY ?= $(shell python3 -c 'import sys; sys.exit(sys.version_info < (3, 11))' 
 PY := $(shell [ -x .venv/bin/python ] && echo .venv/bin/python || echo python3)
 EW := PYTHONPATH=src $(PY) -m edgewise
 
-.PHONY: help improve basepy setup api ui-setup ui ui-build desktop-setup desktop desktop-app run-all doctor dev map canvas check test lint sync-claude \
+.PHONY: help security improve brief brief-backtest basepy setup api ui-setup ui ui-build desktop-setup desktop desktop-app run-all doctor dev map canvas check test lint sync-claude \
         strategy validate backtest backtest-plot demo agent
 
 help:            ## list commands
@@ -59,6 +59,9 @@ canvas:          ## regenerate + open the n8n-style Agent Canvas
 	$(PY) scripts/agent_canvas.py
 	open docs/agent-canvas.html
 
+concepts:        ## real-market examples for the Strategy panel's concept cards (config/concept-examples.json); c=<id> for one
+	$(PY) scripts/concept_examples.py $(c)
+
 check:           ## validate only (non-zero exit on errors)
 	$(PY) scripts/agent_map.py --check
 
@@ -71,6 +74,13 @@ test:            ## run tests
 lint:            ## ruff
 	$(PY) -m ruff check src scripts tests
 
+security:        ## static security pass (SECURITY.md): SkillSpector --no-llm on project skills, secrets, guards. No tokens.
+	@command -v skillspector >/dev/null || { echo "install: uv tool install --python 3.13 git+https://github.com/NVIDIA/skillspector.git"; exit 1; }
+	skillspector scan .claude/skills --recursive --max-skills 100 --no-llm --format terminal || true
+	@! git grep -n -I -E "(sk-ant-[A-Za-z0-9_-]{20,}|AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{30,}|-----BEGIN [A-Z ]*PRIVATE KEY)" -- . ':!tests/*' || { echo "SECRET-LIKE STRING TRACKED IN GIT (above)"; exit 1; }
+	@git check-ignore -q .env && git check-ignore -q data/screener/journal.jsonl || { echo ".env or data/screener is not git-ignored"; exit 1; }
+	$(PY) -m pytest -q tests/test_security.py
+
 # ── strategies ────────────────────────────────────────────────────────────────
 strategy:        ## new strategy:  make strategy name="London Sweep FVG"
 	$(EW) new-strategy "$(name)"
@@ -80,6 +90,15 @@ validate:        ## check a strategy:  make validate s=strategies/x.yaml [symbol
 
 backtest:        ## backtest:  make backtest s=strategies/x.yaml [symbol=IDX:BBRI] [tf=1d] [start=…] [end=…]
 	$(EW) backtest $(s) $(if $(symbol),--symbol $(symbol)) $(if $(tf),--tf $(tf)) $(if $(start),--start $(start)) $(if $(end),--end $(end))
+
+batch:           ## one strategy over many IDX or NASDAQ stocks:  make batch s=strategies/x.yaml [universe=idx_all|lq45|ndx100] [filter=clean|none] [mode=swing|intraday] [symbols="IDX:BBRI IDX:TLKM"] [start=…]
+	$(EW) batch $(s) $(if $(universe),--universe $(universe)) $(if $(filter),--filter $(filter)) $(if $(mode),--mode $(mode)) $(if $(symbols),--symbols $(symbols)) $(if $(start),--start $(start))
+
+pumps:           ## no AI: list likely IDX pump-and-dumps (input for the pump reviewer):  make pumps [days=120] [top=30]
+	$(EW) pumps $(if $(days),--days $(days)) $(if $(top),--top $(top))
+
+pump-review:     ## paid (Haiku): review the flagged stocks; clean stock batches then skip the ones it calls manipulated
+	$(EW) agent pump-review "Review the pump candidates and write data/cache/pump_review.json"
 
 improve:         ## tune a strategy's params: (in-sample) + out-of-sample, walk-forward, Monte Carlo:  make improve s=strategies/x.yaml [symbol=…] [tf=…]
 	$(EW) improve $(s) $(if $(symbol),--symbol $(symbol)) $(if $(tf),--tf $(tf)) $(if $(start),--start $(start)) $(if $(end),--end $(end))
@@ -91,5 +110,11 @@ demo:            ## offline demo on synthetic data
 	$(EW) demo
 
 # ── agents (Claude subscription) ──────────────────────────────────────────────
+brief:           ## IDX end-of-day brief: fetch the newest bars and write today's brief (free data, no AI)
+	$(EW) brief --update
+
+brief-backtest:  ## replay the IDX brief day by day and score it (writes the scorecard and the vault report)
+	$(EW) brief-backtest
+
 agent:           ## run a bot:  make agent bot=strategy-lab task="…"  [dry=1] [model=sonnet|haiku|opus]
 	$(EW) agent $(bot) "$(task)" $(if $(dry),--dry-run) $(if $(model),--model $(model))

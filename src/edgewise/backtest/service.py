@@ -18,6 +18,7 @@ import numpy as np
 import pandas as pd
 
 from edgewise.backtest import engine, metrics, report
+from edgewise.backtest.grade import grade_result, is_synthetic
 from edgewise.core.jsonsafe import sanitize
 from edgewise.data.market import load_ohlcv
 from edgewise.strategies.spec import StrategySpec
@@ -26,8 +27,10 @@ ROOT = Path(__file__).resolve().parents[3]
 API_RESULTS = ROOT / "data" / "results" / "api"
 MAX_EQUITY_POINTS = 1500
 SUMMARY_KEYS = ("id", "name", "spec", "symbol", "tf", "period", "verdict", "gates_passed",
-                "gates_total", "ran_at", "synthetic")
+                "gates_total", "ran_at", "synthetic", "grade", "score",
+                "grade_reason")  # grade, score, grade_reason (the first reason): computed, not stored
 _ID = re.compile(r"[A-Za-z0-9._-]+")
+BATCH_PREFIX = "batch."
 
 
 def load_data(spec: StrategySpec, symbol: str | None = None, tf: str | None = None,
@@ -39,7 +42,9 @@ def load_data(spec: StrategySpec, symbol: str | None = None, tf: str | None = No
 
 
 def result_id(spec: StrategySpec, symbol: str) -> str:
-    return f"{spec.slug}__{symbol.replace(':', '-').replace('/', '')}__{spec.timeframe}"
+    # futures and Yahoo-style symbols carry '!' or '=' (COMEX:GC1!), which read_result()'s id check rejects: map them to '_'
+    safe = re.sub(r"[^A-Za-z0-9._-]", "_", symbol.replace(":", "-").replace("/", ""))
+    return f"{spec.slug}__{safe}__{spec.timeframe}"
 
 
 def run_backtest(spec: StrategySpec, symbol: str, df: pd.DataFrame, oos: float = 0.3,
@@ -88,9 +93,15 @@ def full_result(run: dict[str, Any]) -> dict[str, Any]:
         "report": run["paths"]["note"] if run["paths"] else None})
 
 
+def _file(rid: str) -> Path:
+    """Where a saved result lives. IDX batch members (`batch.<job>.…`; a slug has no '.') sit in a subfolder, so the
+    `*.json` globs of list_results() and grade._load() skip them: 45 rows a run must not flood the Saved tests list."""
+    return (API_RESULTS / "batch" if rid.startswith(BATCH_PREFIX) else API_RESULTS) / f"{rid}.json"
+
+
 def _save(full: dict[str, Any]) -> dict[str, Any]:
-    API_RESULTS.mkdir(parents=True, exist_ok=True)
-    path = API_RESULTS / f"{full['id']}.json"
+    path = _file(full["id"])
+    path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_name(f".{uuid.uuid4().hex}.tmp")  # readers never see a half-written file
     tmp.write_text(json.dumps(full, allow_nan=False), encoding="utf-8")
     tmp.replace(path)
@@ -103,7 +114,9 @@ def list_results() -> list[dict[str, Any]]:
     for p in API_RESULTS.glob("*.json"):
         try:
             d = json.loads(p.read_text(encoding="utf-8"))
-            rows.append({k: d.get(k) for k in SUMMARY_KEYS})
+            g = None if is_synthetic(d) else grade_result(d)  # real data only: synthetic gets no grade
+            rows.append({k: d.get(k) for k in SUMMARY_KEYS} | {
+                "grade": g and g["grade"], "score": g and g["score"], "grade_reason": g and (g["reasons"] or [None])[0]})
         except (OSError, ValueError, AttributeError):
             continue  # one unreadable file must not hide the rest
     return sorted(rows, key=lambda r: r["ran_at"] or 0, reverse=True)
@@ -114,6 +127,6 @@ def read_result(rid: str) -> dict[str, Any] | None:
     if not _ID.fullmatch(rid):
         return None
     try:
-        return json.loads((API_RESULTS / f"{rid}.json").read_text(encoding="utf-8"))
+        return json.loads(_file(rid).read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return None

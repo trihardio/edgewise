@@ -58,7 +58,12 @@ def split_is_oos(trades: pd.DataFrame, equity: pd.Series, oos_frac: float):
     if cut is None or trades.empty:
         return (trades, equity), (trades.iloc[0:0], equity.iloc[0:0]), cut
     t_is, t_oos = trades[trades["entry_time"] < cut], trades[trades["entry_time"] >= cut]
-    return (t_is, equity[equity.index < cut]), (t_oos, equity[equity.index >= cut]), cut
+    # Trades belong to the half they entered in. A trade entered before the cut and still open after it would put its
+    # gain into the out-of-sample return and drawdown, so the OOS equity starts once it has closed (one position at a
+    # time, so no OOS trade opens before that).
+    spill = t_is.loc[t_is["exit_time"] > cut, "exit_time"]
+    eq_cut = max(cut, spill.max()) if len(spill) else cut
+    return (t_is, equity[equity.index < eq_cut]), (t_oos, equity[equity.index >= eq_cut]), cut
 
 
 def gates(oos: dict[str, Any], is_: dict[str, Any], stress: dict[str, Any] | None) -> dict[str, dict]:

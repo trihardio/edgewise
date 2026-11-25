@@ -1,0 +1,59 @@
+// Quant: the section that replaced the Heatmap tab (the view id is still 'heatmap', so saved state, hashes and
+// shortcuts keep working). Nine groups; the treemap heatmap lives on unchanged as the last one, "Market map".
+import { useRef, useState, type KeyboardEvent } from 'react'
+import { api, useQuery, type Meta } from '../api'
+import { Calendar } from '../quant/Calendar'
+import { Ready } from '../quant/charts'
+import { Countries } from '../quant/Countries'
+import { Macro } from '../quant/Macro'
+import { saved } from '../quant/format'
+import { Overview } from '../quant/Overview'
+import { Positioning } from '../quant/Positioning'
+import { Seasonality } from '../quant/Seasonality'
+import { Stochastic } from '../quant/Stochastic'
+import { Volatility } from '../quant/Volatility'
+import HeatmapView from './HeatmapView'
+import './quant.css'
+
+const TABS = ['Overview', 'Volatility', 'Stochastic', 'Macro', 'Seasonality', 'Positioning', 'Calendar', 'Countries', 'Market map'] as const
+type Tab = (typeof TABS)[number]
+const isTab = (v: unknown): v is Tab => TABS.includes(v as Tab)
+
+export default function QuantView({ meta }: { meta: Meta }) {
+  const [init, save] = saved<Tab>('tab', 'Overview', isTab)
+  const [tab, setTab] = useState(init)
+  const [market, setMarket] = useState<string | null>(null) // COT market handed over from the Overview's bars
+  const q = useQuery('q:meta', api.quant.meta)
+  const refs = useRef<(HTMLButtonElement | null)[]>([])
+  const go = (t: Tab) => { setTab(t); save(t) }
+  const onKey = (e: KeyboardEvent) => {
+    const i = TABS.indexOf(tab)
+    const j = e.key === 'ArrowRight' ? (i + 1) % TABS.length : e.key === 'ArrowLeft' ? (i + TABS.length - 1) % TABS.length
+      : e.key === 'Home' ? 0 : e.key === 'End' ? TABS.length - 1 : -1
+    if (j < 0) return
+    e.preventDefault(); go(TABS[j]); refs.current[j]?.focus()
+  }
+  const at = TABS.indexOf(tab)
+  return (
+    <div className="q">
+      <div className="q-tabs" role="tablist" aria-label="Quant groups" onKeyDown={onKey}>
+        {TABS.map((t, i) => (
+          <button key={t} ref={(el) => { refs.current[i] = el }} type="button" role="tab" id={`q-tab-${i}`} aria-controls="q-panel"
+            aria-selected={tab === t} tabIndex={tab === t ? 0 : -1} onClick={() => go(t)}>{t}</button>))}
+      </div>
+      <div className={tab === 'Market map' ? 'q-body is-map' : 'q-body'} role="tabpanel" id="q-panel" aria-labelledby={`q-tab-${at}`}>
+        {tab === 'Market map' ? <HeatmapView meta={meta} />
+          : tab === 'Countries' ? <Countries />
+          : tab === 'Calendar' ? <Calendar tz={meta.display_timezone} />
+          : tab === 'Volatility' ? <Volatility />
+          : tab === 'Macro' ? <Macro />
+          : (
+            <Ready q={q} h={420}>{(m) => (
+              tab === 'Overview' ? <Overview meta={m} tz={meta.display_timezone} onOpenCot={(k) => { setMarket(k); go('Positioning') }} />
+                : tab === 'Seasonality' ? <Seasonality meta={m} />
+                : tab === 'Stochastic' ? <Stochastic meta={m} />
+                : <Positioning meta={m} market={market} onMarket={setMarket} />)}</Ready>)}
+      </div>
+    </div>
+  )
+}

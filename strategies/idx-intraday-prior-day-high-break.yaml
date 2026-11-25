@@ -1,0 +1,67 @@
+# ─────────────────────────────────────────────────────────────
+# IDX Intraday Prior-Day High Break. Built 2026-11-26. Why it should work, and why it may not:
+# vault/10-Strategies/Strategies/IDX Intraday Prior-Day High Break.md
+# Test it:  make batch s=strategies/idx-intraday-prior-day-high-break.yaml universe=lq45 mode=intraday
+# ─────────────────────────────────────────────────────────────
+name: IDX Intraday Prior-Day High Break
+summary: >-
+  IDX stocks on the hourly chart, long only. Buy when an hourly close crosses above yesterday's high, from the
+  10:00 bar on, while ADX is above 20 and the last 12 bars moved in a clean line (efficiency above 0.35). Stop 2
+  ATR, target +5%, exit early on a close back under yesterday's low, out after 30 hourly bars.
+spec_note: "[[IDX Intraday Prior-Day High Break]]"
+status: rejected
+kind: intraday
+market: idx
+symbols: [IDX:BBRI, IDX:BBCA, IDX:BMRI, IDX:TLKM, IDX:ASII]
+timeframe: 1h
+start: 2025-01-01                  # Yahoo keeps about 2 years of hourly bars
+end: null
+indicators:
+  y_high: pdh()                          # yesterday's high: fixed for the whole day
+long:
+  rules:
+    - crosses_above(close, y_high)
+    - hour('Asia/Jakarta') >= 10
+    - adx(14) > 20
+    - efficiency(close, 12) > 0.35
+  confluences:
+    min_score: 0
+    items:
+      - {name: Volume expansion, when: "rvol(20) > 1.5", weight: 1}
+short: null                        # IDX retail cannot short
+exit:
+  stop:   {type: atr, length: 14, mult: 2.0}
+  target: {type: percent, value: 5}
+  time_stop_bars: 30
+  exit_when: "close < pdl()"
+risk:
+  initial_equity: 100000000
+  risk_per_trade_pct: 1.0
+  max_position_pct: 20               # config/risk.yaml limit
+costs: market
+
+explain:
+  - concept: null
+    role: rule
+    text: >-
+      This hourly close is above yesterday's high and the previous close was not: the first close through the prior day's range.
+  - concept: time-filter
+    role: filter
+    text: >-
+      From the 10:00 bar on, Jakarta time. A gap open above yesterday's high is not this setup.
+  - concept: adx
+    role: filter
+    text: >-
+      ADX(14) is above 20: the move has direction.
+  - concept: efficiency
+    role: filter
+    text: >-
+      Kaufman efficiency of the last 12 closes is above 0.35: price travelled in a line, not back and forth.
+  - concept: relative-volume
+    role: confluence
+    text: >-
+      Volume above 1.5x its 20-bar average. Adds 1 point; min_score is 0, so it does not gate.
+  - concept: null
+    role: exit
+    text: >-
+      Stop 2 ATR below the entry, target +5%. Closed early on an hourly close below yesterday's low, and after 30 hourly bars (5 sessions). Long only.

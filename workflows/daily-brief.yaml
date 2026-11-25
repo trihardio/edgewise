@@ -11,7 +11,7 @@ inputs:
 
 steps:
   - id: gather
-    parallel: [news, insider.whale-tracker, screener.setup-scanner, portfolio.position-tracker]
+    parallel: [news, insider.whale-tracker, screener.hunter, portfolio.position-tracker]  # hunter replaced setup-scanner (D-033)
   - id: risk
     run: portfolio.risk-monitor
 

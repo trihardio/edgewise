@@ -6,7 +6,7 @@ aliases: ['Stochastic Calculus', 'Ito', "Itô's Lemma", 'GBM', 'Brownian Motion'
 detector: none (figure code in scripts/concept_figures.py:hedging)
 tags: [concept, quant, math, options]
 source: claude
-updated: 2026-11-24
+updated: 2026-11-25
 ---
 # Stochastic Calculus for Trading
 
@@ -20,7 +20,7 @@ ordinary calculus drops. That term explains volatility drag, the Black-Scholes e
   variation). Squared noise adds up to time.
 - **Geometric Brownian motion (GBM):** dS = μ S dt + σ S dW. The standard model for a price; log returns come out
   normal (fat tails are missing, see [[Probability and Statistics for Trading]]).
-- **Itô's lemma:** for f(S, t), df = f_t dt + f_S dS + ½ f_SS (dS)², with (dS)² = σ² S² dt. Applied to ln S:
+- **Itô's lemma** (full note: [[Itô's Lemma]], incl. jumps, the VIX as a log contract and GEX): for f(S, t), df = f_t dt + f_S dS + ½ f_SS (dS)², with (dS)² = σ² S² dt. Applied to ln S:
   d(ln S) = (μ − ½σ²) dt + σ dW. The **−½σ²** is **volatility drag**: the typical (median) growth is below the average
   return, and more volatility makes the gap bigger.
 - **Black-Scholes:** hedge an option with Δ shares and the dW term cancels. No-arbitrage then gives
@@ -67,4 +67,4 @@ of short-vol trades; the profitable 16% case above has no costs.
 Returns (any market); option chains for implied vol.
 
 ## Used by
-- Monte Carlo in the Strategy Tester; future options or volatility work.
+- Monte Carlo in the Strategy Tester; [[Itô's Lemma]], [[VIX]], [[Gamma Exposure (GEX)]] (Quant → Volatility tab).

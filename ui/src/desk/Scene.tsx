@@ -5,7 +5,7 @@ import type { Bot } from '../api'
 import { AsciiBackdrop } from './AsciiBackdrop'
 import { Sprite } from './Sprite'
 import { current, prettySub } from './live'
-import { useElapsed, type Run } from './runs'
+import { stopRun, useElapsed, type Run } from './runs'
 
 // back row first; ids not listed here (a new bot) go after them
 const ORDER = ['research', 'news', 'insider', 'screener', 'strategy-lab', 'backtest', 'trade-planner', 'portfolio']
@@ -30,7 +30,8 @@ function scalesFor(w: number, h: number, backCount: number) {
 function RunningNote({ run }: { run: Run }) {
   const t = useElapsed(run.started)
   const now = current(run.steps)
-  return <>{run.botName}: {now ? <>{now.sub ? `${prettySub(now.sub)}, ` : ''}{now.label.toLowerCase()}{now.detail && now.kind !== 'delegate' ? ` · ${now.detail}` : ''}</> : 'getting started'} · <span className="num">{t}</span>. A run uses your Claude subscription.</>
+  return <>{run.botName}: {now ? <>{now.sub ? `${prettySub(now.sub)}, ` : ''}{now.label.toLowerCase()}{now.detail && now.kind !== 'delegate' ? ` · ${now.detail}` : ''}</> : 'getting started'} · <span className="num">{t}</span>. A run uses your Claude subscription.{' '}
+    <button type="button" className="sc-stop" onClick={() => stopRun(run.key)} disabled={!run.runId || run.stopping}>{run.stopping ? 'Stopping…' : 'Stop run'}</button></>
 }
 
 export function Scene({ bots, selected, running, avatars, onPick, onMap, children }: {

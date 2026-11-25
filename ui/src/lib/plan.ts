@@ -35,7 +35,7 @@ export interface PlanState {
 
 export function usePlan(symbol: string): PlanState {
   const draft = useStore((s) => planFor(s, symbol))
-  const equity = useStore((s) => s.equity[marketOf(symbol)])
+  const equity = useStore((s) => s.equity[marketOf(symbol)] ?? '') // a market added after the state was saved has no entry yet
   const req = toRequest(symbol, draft, equity)
   const liveKey = req ? 'plan:' + JSON.stringify(req) : null
 

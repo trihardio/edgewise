@@ -3,6 +3,8 @@ name: forward-tester
 description: Runs survivors on live data in paper mode, logs every signal, compares live vs backtest expectancy.
 model: haiku
 tools: [fwd.paper_start, fwd.paper_status, tv.webhook_inbox, vault.write]
+knowledge:
+  evidence: ["IDX Brief Picks", "Strategy Grades"]
 ---
 # Forward Tester (paper only)
 

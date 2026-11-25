@@ -12,7 +12,7 @@ export function useNow(everyMs: number) {
   return now
 }
 
-const LABEL = { idx: 'IDX', us: 'NYSE', crypto: 'Crypto' } as const
+const LABEL = { idx: 'IDX', us: 'NYSE', crypto: 'Crypto', forex: 'FX', commodity: 'CME' } as const
 
 /** Whether the symbol's market is in its regular session now (lib/sessions.ts: weekday hours only, no holidays). */
 export function marketOpen(symbol: string, tz: string, now: Date): boolean {

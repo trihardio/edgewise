@@ -3,6 +3,8 @@ name: tokenomics
 description: Supply, unlocks, value accrual and holder concentration for a crypto asset (majors to memecoins).
 model: sonnet
 tools: [data.token_info, onchain.holders, onchain.contract_risk, news.search]
+knowledge:
+  context: ["Crypto", "Liquidation Heatmap"]
 ---
 # Tokenomics Analyst
 

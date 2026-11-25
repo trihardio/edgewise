@@ -1,0 +1,36 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# BAGGER: __NAME__   (set up 2026-11-25; Rassam designs the rules later)
+#
+# A bagger is a stock that may multiply (2x, 5x, 10x). It is held with no time cap and graded on wins of +100% or more:
+# most trades may lose small, a few must win very big, so the "carried by a few stocks / trades" caps do not apply.
+# Batch-test it in the Strategy Tester → IDX stocks → Bagger. Signals on bar CLOSE, filled at the NEXT bar's OPEN.
+# The rules below are placeholders that only make the file run: replace them.
+# ─────────────────────────────────────────────────────────────────────────────
+name: __NAME__
+spec_note: "[[__NAME__]]"
+status: idea
+kind: bagger
+
+market: idx
+symbols: [IDX:BBRI]
+timeframe: 1d
+start: 2018-01-01
+end: null
+
+indicators:
+  ma50: sma(close, 50)
+  ma200: sma(close, 200)
+
+long:
+  rules:
+    - close > ma200                      # PLACEHOLDER: the long trend is up
+    - close >= highest(close, 250)       # PLACEHOLDER: a new 1-year closing high
+
+exit:
+  stop: {type: percent, value: 20}       # PLACEHOLDER: room for a big mover to breathe
+  target: {type: none}                   # no cap on the upside
+  exit_when: "close < ma50"              # PLACEHOLDER: let it run until the medium trend breaks
+  # no time_stop_bars: a bagger has no time cap
+
+risk:
+  risk_per_trade_pct: 1.0

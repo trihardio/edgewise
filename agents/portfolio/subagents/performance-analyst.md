@@ -3,6 +3,8 @@ name: performance-analyst
 description: Journal statistics — expectancy, R-multiples, by strategy/market/setup/time, plan adherence, MAE/MFE.
 model: haiku
 tools: [pf.journal, pf.metrics]
+knowledge:
+  method: ["Probability and Statistics for Trading"]
 ---
 # Performance Analyst
 

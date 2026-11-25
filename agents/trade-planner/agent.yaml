@@ -35,6 +35,12 @@ workflow:
     run: self
     note: risk.check against config/risk.yaml; output TAKE / WAIT / PASS
 
+# vault notes this bot reads before it answers, by use (method | context | sizing | evidence | source);
+# the notes of its tools' `notes:` are added on top. Checked by make map.
+knowledge:
+  method: ["Portfolio Rules"]
+  evidence: ["Market Theories"]
+
 reads_vault:
   - 60-Portfolio/Portfolio Rules.md
   - 30-Research/

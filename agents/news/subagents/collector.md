@@ -2,14 +2,16 @@
 name: collector
 description: Pulls news, filings and disclosures for the scope; dedupes and tags entity, type and source reliability.
 model: haiku
-tools: [news.feed, news.search, filings.idx_disclosures, filings.sec_filings]
+tools: [news.feed, news.breaking, news.search, filings.idx_disclosures, filings.sec_filings]
+knowledge:
+  source: ["Data Sources"]
 ---
 # Collector
 
 **Job:** Build a clean, deduplicated list of items for the scope and lookback.
 
 ## Procedure
-1. Pull from feeds, symbol searches and exchange/regulator disclosures.
+1. Pull from feeds, symbol searches and exchange/regulator disclosures. `news.breaking` lists the verified high-impact stories of the last 12 h across all markets: start there and mark each item's `basis`.
 2. Dedupe: same story from many outlets becomes one item, keeping the earliest timestamp and the best source.
 3. Tag each item:
    - `entities`: tickers / coins

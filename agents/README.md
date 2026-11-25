@@ -27,6 +27,11 @@ agents/_schema/*.json            JSON Schemas → autocomplete + validation in V
 **Add a subagent:** create `agents/<bot>/subagents/<name>.md` (copy a sibling), add the name to `subagents:` in
 `agent.yaml`, and place it in `workflow:` (alone, or inside a `parallel:` list).
 
+**Give a bot knowledge:** list vault notes under `knowledge:` in `agent.yaml` or the subagent frontmatter, by use
+(`method`, `context`, `sizing`, `evidence`, `source`). The bot's prompt gets them grouped with each use's rule; a tool's
+`notes:` in `config/tools.yaml` reach every agent that has the tool. `make map` warns about any market-knowledge note
+no agent reads, and a Claude Code hook (`scripts/knowledge_hook.py`) asks for new notes to be wired as they are written.
+
 **Change a model:** set `model:` in the subagent frontmatter (`haiku` for cheap/fast, `sonnet` default, `opus` for hard reasoning).
 
 **Add a tool:** declare it in `config/tools.yaml` (`status: planned`), list it in an agent's `tools:`, and implement the function later.

@@ -112,6 +112,54 @@ def cmd_backtest(a: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_pumps(a: argparse.Namespace) -> int:
+    """List likely pump-and-dumps from the IDX Brief's cached daily bars and save them for the pump reviewer."""
+    from edgewise.backtest import pumps
+
+    try:
+        rows = pumps.scan(a.days, a.top)
+    except OSError as e:
+        print(f"pumps: no daily bars at {pumps.PANEL} ({e}). Run `make brief-update` (or open the Brief once) first.")
+        return 1
+    print(f"{len(rows)} stocks flagged in the last {a.days} sessions → {pumps.CANDIDATES.relative_to(pumps.ROOT)}")
+    for r in rows:
+        print(f"{r['symbol']:<10} flagged {r['flag_days']:>3}d · run-up {r['max_runup_pct']:>6}% · "
+              f"{r['big_up_days']} big up days · {r['drop_from_high_pct']:>6}% from high · Rp {r['value_20d']:,.0f}/day")
+    return 0
+
+
+def cmd_batch(a: argparse.Namespace) -> int:
+    """The Strategy Tester's IDX stocks run from the shell (bots use this): waits for the job, prints the verdict."""
+    import time
+
+    from edgewise.backtest import batch
+    from edgewise.strategies.spec import load_spec
+
+    try:
+        universe, label = batch.resolve_universe(None if a.symbols else a.universe, a.symbols or None)
+        job_id = batch.start_job(load_spec(a.spec), a.mode, universe, label, a.start, a.oos, a.filter)
+    except batch.BatchInputError as e:
+        print(f"batch: {e}")
+        return 2
+    job = batch.get_job(job_id)
+    while job and job["status"] == "running":
+        time.sleep(1)
+        job = batch.get_job(job_id)
+    if not job or job["status"] != "done":
+        print(f"batch failed: {(job or {}).get('error') or 'job lost'}")
+        return 1
+    s = job["summary"] or {}
+    print(f"{job['name']} · {a.mode} · {job['tf']} · {label}: {s.get('verdict', '')}")
+    d = job.get("detail") or {}
+    if d.get("gates"):
+        g = d["gates"]
+        fails = ", ".join(f"{k} {v['value']} vs {v['threshold']}" for k, v in g.items() if not v["pass"])
+        print(f"gates {sum(bool(v['pass']) for v in g.values())}/{len(g)} · verdict {d['verdict']}"
+              + (f" · failed: {fails}" if fails else ""))
+    print(f"job {job_id} · report: {job['report']}")
+    return 0
+
+
 def cmd_improve(a: argparse.Namespace) -> int:
     from edgewise.backtest.improve import improve
 
@@ -191,6 +239,157 @@ def cmd_fundamentals(a: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_range(a: argparse.Namespace) -> int:
+    """Next session's range forecast for one asset and, with --equity, the size table under config/risk.yaml."""
+    from edgewise.portfolio import risk
+    from edgewise.quant import range as rg
+    fc = rg.forecast(a.asset)
+    best = fc["oos"]["models"][fc["model"]]
+    out = {k: fc[k] for k in ("key", "name", "model", "last_bar", "for_date", "close", "iv", "today",
+                                              "median", "band80", "contracts", "source")}
+    out["out_of_sample"] = {"sessions": fc["oos"]["n_oos"], "since": fc["oos"]["first"], **best}
+    if a.equity:
+        out["size"] = risk.range_size(fc, a.equity, a.stop_pct, a.contract, a.risk_pct)
+    print(json.dumps(out, indent=1, ensure_ascii=False, default=str))
+    return 0
+
+
+def cmd_stock(a: argparse.Namespace) -> int:
+    """Stock analysis for one IDX stock: the JSON behind the Brief's Stock analysis tab (free data, no AI)."""
+    import warnings
+
+    from edgewise.research import stock
+
+    warnings.simplefilter("ignore")  # yfinance's pandas notes would bury the JSON a bot reads
+    try:
+        path = stock.write(a.symbol if ":" in a.symbol else f"IDX:{a.symbol}")
+    except Exception as e:  # noqa: BLE001 - a CLI prints the reason and exits non-zero
+        print(f"error: {e}", file=sys.stderr)
+        return 1
+    out = json.loads(path.read_text(encoding="utf-8"))
+    if not a.full:  # the bots read this: drop the long series, keep every figure a report cites
+        out["performance"].pop("path", None)
+        if out.get("foreign"):
+            out["foreign"]["rows"] = out["foreign"]["rows"][:22]
+        if out.get("pack"):
+            out["pack"] = {k: out["pack"].get(k) for k in ("as_of", "price", "levels", "verdict", "scenarios", "notes")}
+        if out.get("actions"):
+            out["actions"]["history"] = out["actions"]["history"][:25]
+    print(json.dumps({"file": str(path), **out}, ensure_ascii=False, indent=1))
+    return 0
+
+
+def cmd_pack(a: argparse.Namespace) -> int:
+    import warnings
+
+    from edgewise.research import pack
+    warnings.simplefilter("ignore")  # yfinance's pandas deprecation notes would bury the JSON a bot reads
+    path = pack.write(a.symbol)
+    out = pack.saved(a.symbol) or {}
+    if not a.full:  # the 100 cost rows and chart copy are for the UI; the summary is what a bot needs
+        out = {**out, "cost": {k: v for k, v in (out.get("cost") or {}).items() if k != "rows"} or None}
+        out.pop("chart", None)
+    print(json.dumps({"saved": str(path), **out}, indent=1, ensure_ascii=False))
+    return 0
+
+
+def cmd_hunt(a: argparse.Namespace) -> int:
+    import warnings
+
+    from edgewise.core.jsonsafe import sanitize
+    from edgewise.screener import hunt
+    warnings.simplefilter("ignore")  # yfinance notes would bury the JSON a bot reads
+    markets = ("idx", "crypto") if a.market == "all" else (a.market,)
+    out = hunt.run(markets, journal=not a.no_journal)
+    print(json.dumps(sanitize(hunt.compact(out, a.limit)), indent=1, ensure_ascii=False))
+    return 0
+
+
+def cmd_hunt_decide(a: argparse.Namespace) -> int:
+    from edgewise.screener import hunt
+    print(json.dumps(hunt.decide(a.run_id, a.symbol, a.call, a.reason), indent=1, ensure_ascii=False))
+    return 0
+
+
+def cmd_hunt_learn(a: argparse.Namespace) -> int:
+    import warnings
+
+    from edgewise.core.jsonsafe import sanitize
+    from edgewise.screener import hunt, learn
+    warnings.simplefilter("ignore")
+    defaults = {k: float(v) for k, v in (hunt.config().get("confirmations") or {}).items()}
+    print(json.dumps(sanitize(learn.learn(defaults)), indent=1, ensure_ascii=False))
+    return 0
+
+
+def cmd_strategy_archive(a: argparse.Namespace) -> int:
+    """Move a strategy file to the Tester's archive (data/cache/strategy-trash/, restorable there). The Strategy Lab
+    runs this in Replace mode once the new version validates, so the new -vN takes the old one's place."""
+    from edgewise.strategies import editor
+
+    base = (ROOT / "strategies").resolve()
+    p = (ROOT / a.spec).resolve()
+    if p.suffix != ".yaml" or p.name.startswith("_") or not p.is_file() or not p.is_relative_to(base):
+        print(f"error: {a.spec} is not a strategy file inside strategies/", file=sys.stderr)
+        return 1
+    print(json.dumps(editor.delete(p), indent=1))
+    return 0
+
+
+def cmd_grades(a: argparse.Namespace) -> int:
+    from edgewise.backtest import grade
+    g = grade.strategy_grades()
+    path = grade.write_note(g)
+    print(json.dumps({"note": str(path), "grades": g if a.full else [
+        {k: x.get(k) for k in ("spec", "name", "market", "grade", "score", "robust")} for x in g]}, indent=1, ensure_ascii=False))
+    return 0
+
+
+def cmd_brief(a: argparse.Namespace) -> int:
+    import warnings
+
+    from edgewise.brief import build, daily
+    warnings.simplefilter("ignore")  # yfinance's pandas deprecation notes would bury the output
+    if a.update:
+        out = daily.refresh(force=True)
+        path = out["path"]
+    else:
+        path = str(build.write(a.date))
+    b = build.saved(Path(path).stem) or {}
+    ix = b.get("index") or {}
+    print(json.dumps({
+        "saved": path, "date": b.get("date"), "status": (b.get("status") or {}).get("note"),
+        "ihsg": {k: ix.get(k) for k in ("close", "change_pct", "bias", "range_next")},
+        "picks": {k: [{"ticker": p["ticker"], **{x: p["plan"][x] for x in ("entry", "stop", "target", "rr")},
+                       "hold": p["hold"]} for p in v] for k, v in (b.get("picks") or {}).items()},
+        "risk_map": b.get("risk_map"),
+    }, indent=1, ensure_ascii=False))
+    return 0
+
+
+def cmd_brief_backtest(a: argparse.Namespace) -> int:
+    import warnings
+
+    from edgewise.brief import backtest, build
+    warnings.simplefilter("ignore")
+    ctx = build.Context.load()
+    if a.compare:
+        rows = backtest.compare(ctx, {"intraday": list(build.SCORES), "swing": list(build.SCORES)})
+        build.BRIEFS.mkdir(parents=True, exist_ok=True)
+        (build.BRIEFS / "compare_is.json").write_text(json.dumps(rows, default=str), encoding="utf-8")
+        print(json.dumps(rows, indent=1, ensure_ascii=False, default=str))
+        return 0
+    out = backtest.full(ctx)
+    from edgewise.brief import report
+    cmp_path = build.BRIEFS / "compare_is.json"  # written by --compare, shown in the report when present
+    log_path = ROOT / "scripts" / "research" / "idx_brief" / "RESEARCH_LOG.md"
+    note = report.backtest_note(out, json.loads(cmp_path.read_text(encoding="utf-8")) if cmp_path.exists() else None,
+                                log_path.read_text(encoding="utf-8") if log_path.exists() else "")
+    print(json.dumps({"report": str(note), **{k: out[k] for k in ("data", "rules", "gates", "gates_passed", "picks")}},
+                     indent=1, ensure_ascii=False, default=str))
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(prog="edgewise", description=__doc__,
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -226,6 +425,22 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("--min-trades", type=int, default=30)
     s.set_defaults(fn=cmd_improve)
 
+    s = sub.add_parser("pumps", help="no AI: the IDX stocks the pump rule flags most (input for the pump reviewer bot)")
+    s.add_argument("--days", type=int, default=120)
+    s.add_argument("--top", type=int, default=30)
+    s.set_defaults(fn=cmd_pumps)
+
+    s = sub.add_parser("batch", help="one strategy over many IDX or NASDAQ stocks (a universe or --symbols)")
+    s.add_argument("spec")
+    s.add_argument("--mode", choices=["swing", "intraday", "bagger"], default="swing")
+    s.add_argument("--universe", default="lq45", help="idx_all or lq45 (IDX), ndx100 (NASDAQ)")
+    s.add_argument("--filter", choices=["clean", "none"], default="clean",
+                   help="clean: skip cheap, illiquid, suspended and pumped bars and reviewed pump-and-dumps (default)")
+    s.add_argument("--symbols", nargs="*", help="IDX:BBRI IDX:TLKM or NASDAQ:AAPL … (one market, max 60); wins over --universe")
+    s.add_argument("--start")
+    s.add_argument("--oos", type=float, default=0.3)
+    s.set_defaults(fn=cmd_batch)
+
     s = sub.add_parser("demo")
     s.add_argument("--no-report", action="store_true")
     s.set_defaults(fn=cmd_demo)
@@ -246,6 +461,59 @@ def main(argv: list[str] | None = None) -> int:
     s = sub.add_parser("fundamentals")
     s.add_argument("symbol")
     s.set_defaults(fn=cmd_fundamentals)
+
+    s = sub.add_parser("range", help="next session's high-low range forecast (out of sample, no AI); with --equity, "
+                                     "the position size under config/risk.yaml")
+    s.add_argument("asset", help="NQ | NDX | ES | SPX | RTY | GC | CL | BTC | IHSG")
+    s.add_argument("--equity", type=float, help="account equity; adds the size table")
+    s.add_argument("--stop-pct", type=float, default=50.0, help="stop distance as %% of the forecast range (default 50)")
+    s.add_argument("--contract", help="e.g. MNQ; default: the asset's first contract")
+    s.add_argument("--risk-pct", type=float, help="risk per trade, at most the limit in config/risk.yaml (the default)")
+    s.set_defaults(fn=cmd_range)
+
+    s = sub.add_parser("stock", help="IDX stock analysis: verdict, session, performance, foreign flow, setups, company, "
+                                     "ownership, financials, corporate actions (free data, no AI)")
+    s.add_argument("symbol", help="IDX code, e.g. BBRI or IDX:BBRI")
+    s.add_argument("--full", action="store_true", help="print every series (long)")
+    s.set_defaults(fn=cmd_stock)
+    s = sub.add_parser("pack", help="research pack: price maths, cost distribution, flow, scenarios (free data, no AI)")
+    s.add_argument("symbol", help="IDX:AYAM, NASDAQ:NVDA, BINANCE:BTCUSDT.P")
+    s.add_argument("--full", action="store_true", help="include the cost-distribution rows")
+    s.set_defaults(fn=cmd_pack)
+
+    s = sub.add_parser("brief", help="IDX end-of-day brief: IHSG recap, next-session range, picks (free data, no AI)")
+    s.add_argument("--date", help="YYYY-MM-DD of a past session (default: the newest one in the cache)")
+    s.add_argument("--update", action="store_true", help="fetch the newest bars first, then write the newest brief")
+    s.set_defaults(fn=cmd_brief)
+
+    s = sub.add_parser("brief-backtest", help="replay the brief day by day and score it (writes the scorecard)")
+    s.add_argument("--compare", action="store_true", help="in-sample only: compare every ranking family")
+    s.set_defaults(fn=cmd_brief_backtest)
+
+    s = sub.add_parser("hunt", help="Screener hunt: scan, setups, plans, risk, gate (paper only, no AI)")
+    s.add_argument("--market", choices=["idx", "crypto", "all"], default="all")
+    s.add_argument("--limit", type=int, default=15, help="candidates in the printed summary (the run file has all)")
+    s.add_argument("--no-journal", action="store_true", help="do not write journal lines (a dry look)")
+    s.set_defaults(fn=cmd_hunt)
+
+    s = sub.add_parser("hunt-decide", help="record the final call for one candidate (a take the gate refused is refused)")
+    s.add_argument("run_id")
+    s.add_argument("symbol")
+    s.add_argument("call", choices=["take", "skip"])
+    s.add_argument("--reason", required=True)
+    s.set_defaults(fn=cmd_hunt_decide)
+
+    sub.add_parser("hunt-learn", help="resolve past calls, update bounded weights, rewrite the lessons note").set_defaults(
+        fn=cmd_hunt_learn)
+
+    s = sub.add_parser("strategy-archive", help="move a strategy file to the Tester's archive (restorable); the old "
+                                                "version in a Replace from the Build panel")
+    s.add_argument("spec", help="strategies/<file>.yaml")
+    s.set_defaults(fn=cmd_strategy_archive)
+
+    s = sub.add_parser("grades", help="grade every strategy backtested on real data (A-F) and rewrite the vault note")
+    s.add_argument("--full", action="store_true", help="include every result's grade and reasons")
+    s.set_defaults(fn=cmd_grades)
 
     sub.add_parser("sync-claude").set_defaults(fn=cmd_sync_claude)
     sub.add_parser("doctor").set_defaults(fn=cmd_doctor)

@@ -1,0 +1,61 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# STRATEGY: Crypto ABCD Golden Zone (intraday, 1h, long only)
+# 2026-11-25, pattern set for Rassam to refine. Note: [[Crypto ABCD Golden Zone]].
+# Idea: Two Fibonacci tools agreeing: an AB=CD completion that also sits in the 0.618-0.786 retracement of the last up-leg.
+# Evidence: Concepts [[Harmonic Patterns]] (AB=CD, Carney), [[Fibonacci Retracement]]. AB=CD has no independent test the vault could find.
+# Target: Rassam's intraday minimum: 3-5% net a trade, more is better. Not backtested yet: run it in the Strategy Tester before trusting it.
+# Signals on bar CLOSE, fill at NEXT bar's OPEN. Swings are confirmed pivots (no lookahead).
+# ─────────────────────────────────────────────────────────────────────────────
+name: Crypto ABCD Golden Zone
+summary: >-
+  BTC, ETH and SOL, hourly, long only, aiming for +4%. Buy when price trades into a bullish AB=CD zone that also sits 61.8-78.6% back into the last up-leg, and closes up. Stop -2%; take profit +4%; out after 48 bars (2 days).
+spec_note: "[[Crypto ABCD Golden Zone]]"
+status: spec
+market: crypto
+crypto_tier: majors
+symbols: [BINANCE:BTCUSDT, BINANCE:ETHUSDT, BINANCE:SOLUSDT]
+timeframe: 1h
+start: 2023-01-01
+end: null
+indicators: {}
+long:
+  rules:
+    - abcd('bull', 3)
+    - in_fib_zone(0.618, 0.786, 3)
+    - close > open
+  confluences:
+    min_score: 0
+    items:
+      - {name: RSI 14 under 40, when: "rsi(close, 14) < 40", weight: 1}
+short: null
+exit:
+  stop:   {type: percent, value: 2}
+  target: {type: percent, value: 4}
+  time_stop_bars: 48
+risk:
+  initial_equity: 10000
+  risk_per_trade_pct: 1.0
+  max_position_pct: 20               # config/risk.yaml limit
+costs: market
+
+explain:
+  - concept: abcd
+    role: rule
+    text: >-
+      A bar trades into a bullish AB=CD completion zone (swings confirmed with 3 bars each side): C retraced 0.382 to 0.886 of AB, and D sits where CD is 1.0 to 1.272 times AB below C. The bar closes at or above the bottom of the zone.
+  - concept: fibonacci
+    role: rule
+    text: >-
+      Price is also 61.8% to 78.6% back into the last up-leg (confirmed swing low to swing high, 3 bars each side).
+  - concept: null
+    role: rule
+    text: >-
+      The bar closes above its open.
+  - concept: rsi
+    role: confluence
+    text: >-
+      RSI(14) is under 40. Adds 1 point; min_score is 0, so it does not gate.
+  - concept: null
+    role: exit
+    text: >-
+      Stop 2% below the entry, target 4% above it. Closed after 48 bars (2 days) if neither is hit. Long only.

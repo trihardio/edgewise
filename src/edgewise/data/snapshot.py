@@ -14,6 +14,7 @@ from typing import Any
 
 import pandas as pd
 
+from edgewise.data.instruments import MARKET_OF_PREFIX
 from edgewise.data.market import CEX
 from edgewise.ta.indicators import atr
 from edgewise.ta.structure import _pivots
@@ -26,7 +27,8 @@ HISTORY = 10  # recent sessions listed
 
 def market_of(symbol: str) -> str:
     prefix = symbol.partition(":")[0].upper()
-    return "idx" if prefix == "IDX" else "crypto" if prefix in CEX or prefix == "SYNTH" else "us"
+    return ("idx" if prefix == "IDX" else "crypto" if prefix in CEX or prefix == "SYNTH"
+            else MARKET_OF_PREFIX.get(prefix, "us"))
 
 
 # ── IDX price grid and auto rejection ────────────────────────
@@ -96,6 +98,7 @@ def build(symbol: str, df: pd.DataFrame, markets_cfg: dict[str, Any], today: str
     market = market_of(symbol)
     last, prev = df.iloc[-1], df.iloc[-2]
     vol = df["volume"]
+    novol = market == "forex"  # Yahoo FX bars carry volume 0: show "-", never a fake 0
     avg20 = vol.shift(1).rolling(20, min_periods=5).mean()  # the 20 sessions before each bar
     a = atr(df, 14).iloc[-1]
     year = df[df.index > df.index[-1] - pd.Timedelta(days=365)]
@@ -108,10 +111,11 @@ def build(symbol: str, df: pd.DataFrame, markets_cfg: dict[str, Any], today: str
         "change_pct": 100 * change / prev["close"] if prev["close"] else None,
         "stats": {
             "open": last["open"], "high": last["high"], "low": last["low"], "prev_close": prev["close"],
-            "volume": last["volume"], "lots": last["volume"] / lot if market == "idx" else None,
+            "volume": None if novol else last["volume"], "lots": last["volume"] / lot if market == "idx" else None,
             # daily volume x typical price: an estimate, the exact traded value needs the tick feed
-            "value_est": last["volume"] * (last["high"] + last["low"] + last["close"]) / 3,
-            "avg_volume_20": avg20.iloc[-1], "rel_volume": last["volume"] / avg20.iloc[-1] if avg20.iloc[-1] else None,
+            "value_est": None if novol else last["volume"] * (last["high"] + last["low"] + last["close"]) / 3,
+            "avg_volume_20": None if novol else avg20.iloc[-1],
+            "rel_volume": last["volume"] / avg20.iloc[-1] if not novol and avg20.iloc[-1] else None,
             "atr_14": a, "atr_pct": 100 * a / last["close"] if last["close"] else None,
             "high_52w": year["high"].max(), "low_52w": year["low"].min(),
         },
@@ -121,7 +125,7 @@ def build(symbol: str, df: pd.DataFrame, markets_cfg: dict[str, Any], today: str
                     "next": idx_limits(float(last["close"]), markets_cfg["idx"], today)} if market == "idx" else None),
         "levels": levels(df),
         "history": [{"t": t, "c": r["close"], "chg_pct": 100 * (r["close"] / pc - 1) if pc else None,
-                     "v": r["volume"], "rel_volume": r["volume"] / av if av else None}
+                     "v": None if novol else r["volume"], "rel_volume": r["volume"] / av if not novol and av else None}
                     for (t, r), pc, av in zip(hist.iterrows(), df["close"].shift(1).iloc[-HISTORY:],
                                               avg20.iloc[-HISTORY:], strict=True)][::-1],
     }

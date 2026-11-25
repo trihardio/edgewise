@@ -33,6 +33,7 @@ Each indicator gets its own note in `Concepts/` the first time a strategy uses i
 |---|---|---|
 | RSI (14; RSI(2) for mean reversion) | Speed of moves, overbought/oversold, divergences | `rsi` |
 | Stochastic | Close vs recent range | `stoch_k` `stoch_d` |
+| Stochastic RSI ([[Stochastic RSI]]) | Where RSI sits in its own recent range | `stoch_rsi_k` `stoch_rsi_d` |
 | CCI | Deviation from typical price | `cci` |
 | Williams %R | Same family as stochastic | `williams_r` |
 | Rate of change / momentum | Raw momentum | `roc` |

@@ -3,6 +3,9 @@ name: impact-scorer
 description: Scores each item's expected direction, magnitude and horizon, and checks if it's already priced in.
 model: haiku
 tools: [data.ohlcv, data.quote]
+knowledge:
+  context: ["Earnings Surprise and Drift", "VIX", "Yield Curve", "Dollar and Emerging Markets", "Real Yields and Gold", "Liquidity and Credit"]
+  evidence: ["Market Theories", "2026-11-25 IDX Brief outlook study"]
 ---
 # Impact Scorer
 

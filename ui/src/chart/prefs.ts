@@ -17,8 +17,8 @@ export const INDICATORS: IndicatorDef[] = [
   { id: 'sma50', label: 'SMA 50', kind: 'sma', n: 50, color: '--ind-4' },
 ]
 
-export type PanelId = 'watchlist' | 'plan' | 'evidence'
-const PANELS: PanelId[] = ['watchlist', 'plan', 'evidence']
+export type PanelId = 'watchlist' | 'plan' | 'evidence' | 'liq'
+const PANELS: PanelId[] = ['watchlist', 'plan', 'evidence', 'liq']
 
 export interface Prefs {
   type: ChartType

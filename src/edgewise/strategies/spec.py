@@ -111,8 +111,8 @@ def load_spec(path: str | Path, overrides: dict[str, Any] | None = None) -> Stra
     for key in ("name", "market", "symbols", "timeframe"):
         if key not in d:
             raise ValueError(f"{path}: missing required field '{key}'")
-    if not d.get("long") and not d.get("short"):
-        raise ValueError(f"{path}: define at least one of long: / short:")
+    if not d.get("long") and not d.get("short") and not d.get("orders"):
+        raise ValueError(f"{path}: define at least one of long: / short: / orders:")
     return StrategySpec(
         name=d["name"], path=path, market=d["market"],
         symbols=list(d["symbols"]) if isinstance(d["symbols"], list) else [d["symbols"]],
@@ -205,4 +205,19 @@ def validate(spec: StrategySpec, df: pd.DataFrame) -> list[str]:
     for side in ("long", "short"):
         if getattr(spec, side) is not None and int(sig[f"{side}_entry"].sum()) == 0:
             problems.append(f"{side}: rules never all true on this data. Loosen rules or check names.")
+    if spec.raw.get("orders"):  # stop-order mode (backtest/orders.py): check keys, expressions and that orders get placed
+        from edgewise.backtest.orders import validate_orders
+
+        problems += validate_orders(spec, df)
     return problems
+
+
+KINDS = ("swing", "intraday", "bagger")
+
+
+def trade_kind(raw: dict[str, Any] | None, timeframe: str | None = None) -> str:
+    """The YAML's `kind:` (swing | intraday | bagger), else swing on daily or weekly bars and intraday below that."""
+    k = str((raw or {}).get("kind") or "").strip().lower()
+    if k in KINDS:
+        return k
+    return "swing" if (timeframe or (raw or {}).get("timeframe")) in ("1d", "1w") else "intraday"

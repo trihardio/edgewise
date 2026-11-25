@@ -1,0 +1,101 @@
+# IDX exchange members (Anggota Bursa): broker code -> firm name.
+# Source: https://www.idx.id/primary/ExchangeMember/GetBrokerSearch?name=&option=0&license=&start=0&length=9999
+#   (the exchange's own public list behind /id/anggota-bursa-dan-partisipan/profil-anggota-bursa/), fetched 2026-11-25,
+#   88 members. Raw response: data/cache/stock_analysis_probe/brokers_search.json. Names as the exchange spells them.
+# `type` (foreign | domestic | bumn) is read by src/edgewise/brief/build.py broker_types(). It is EMPTY for every
+#   member because no official or public source found on 2026-11-25 classifies IDX brokers by ownership (IDX's list
+#   has code, name and licence only; cermati.com's list has no grouping and maps BK wrongly). Fill a type only from a
+#   source that states it (e.g. the firm's own shareholder disclosure), and name that source on the row.
+# `ipot_colour_seen`: the colour the IPOT app gave the code in Rassam's screenshots of 2026-11-25 (red = foreign,
+#   green = BUMN in IPOT's legend). An observation of one app's label, NOT a verified ownership type.
+checked: 2026-11-25
+source: https://www.idx.id/primary/ExchangeMember/GetBrokerSearch
+brokers:
+  - {code: AD, name: "SUKADANA PRIMA SEKURITAS", type: "", license: "Penjamin Emisi Efek, Perantara Pedagang Efek"}
+  - {code: AF, name: "HARITA KENCANA SEKURITAS", type: "", license: "Perantara Pedagang Efek"}
+  - {code: AG, name: "KIWOOM SEKURITAS INDONESIA", type: "", license: "Perantara Pedagang Efek"}
+  - {code: AH, name: "SHINHAN SEKURITAS INDONESIA", type: "", license: "Penjamin Emisi Efek, Perantara Pedagang Efek"}
+  - {code: AI, name: "KAY HIAN SEKURITAS", type: "", license: "Penjamin Emisi Efek, Perantara Pedagang Efek"}
+  - {code: AK, name: "UBS SEKURITAS INDONESIA", type: "", license: "Penjamin Emisi Efek, Perantara Pedagang Efek", ipot_colour_seen: foreign}
+  - {code: AO, name: "ERDIKHA ELIT SEKURITAS", type: "", license: "Penjamin Emisi Efek, Perantara Pedagang Efek"}
+  - {code: AP, name: "PACIFIC SEKURITAS INDONESIA", type: "", license: "Penjamin Emisi Efek, Perantara Pedagang Efek"}
+  - {code: AR, name: "BINAARTHA SEKURITAS", type: "", license: "Penjamin Emisi Efek, Perantara Pedagang Efek"}
+  - {code: AT, name: "PHINTRACO SEKURITAS", type: "", license: "Penjamin Emisi Efek, Perantara Pedagang Efek"}
+  - {code: AZ, name: "SUCOR SEKURITAS", type: "", license: "Penjamin Emisi Efek, Perantara Pedagang Efek"}
+  - {code: BB, name: "VERDHANA SEKURITAS INDONESIA", type: "", license: "Penjamin Emisi Efek, Perantara Pedagang Efek"}
+  - {code: BF, name: "INTI FIKASA SEKURITAS", type: "", license: "Penjamin Emisi Efek, Perantara Pedagang Efek"}
+  - {code: BK, name: "J.P. MORGAN SEKURITAS INDONESIA", type: "", license: "Penjamin Emisi Efek, Perantara Pedagang Efek", ipot_colour_seen: foreign}
+  - {code: BQ, name: "KOREA INVESTMENT AND SEKURITAS INDONESIA", type: "", license: "Penjamin Emisi Efek, Perantara Pedagang Efek"}
+  - {code: BR, name: "TRUST SEKURITAS", type: "", license: "Perantara Pedagang Efek"}
+  - {code: BS, name: "EQUITY SEKURITAS INDONESIA", type: "", license: "Penjamin Emisi Efek, Perantara Pedagang Efek"}
+  - {code: CC, name: "MANDIRI SEKURITAS", type: "", license: "Penjamin Emisi Efek, Perantara Pedagang Efek", ipot_colour_seen: bumn}
+  - {code: CD, name: "MEGA CAPITAL SEKURITAS", type: "", license: "Penjamin Emisi Efek, Perantara Pedagang Efek"}
+  - {code: CP, name: "KB VALBURY SEKURITAS", type: "", license: "Penjamin Emisi Efek, Perantara Pedagang Efek", ipot_colour_seen: foreign}
+  - {code: DD, name: "MAKINDO SEKURITAS", type: "", license: "Penjamin Emisi Efek, Perantara Pedagang Efek"}
+  - {code: DH, name: "SINARMAS SEKURITAS", type: "", license: "Penjamin Emisi Efek, Perantara Pedagang Efek"}
+  - {code: DP, name: "DBS VICKERS SEKURITAS INDONESIA", type: "", license: "Penjamin Emisi Efek, Perantara Pedagang Efek"}
+  - {code: DR, name: "RHB SEKURITAS INDONESIA", type: "", license: "Penjamin Emisi Efek, Perantara Pedagang Efek"}
+  - {code: DU, name: "KAF SEKURITAS INDONESIA", type: "", license: "Perantara Pedagang Efek"}
+  - {code: DX, name: "BAHANA SEKURITAS", type: "", license: "Penjamin Emisi Efek, Perantara Pedagang Efek"}
+  - {code: EL, name: "EVERGREEN SEKURITAS INDONESIA", type: "", license: "Penjamin Emisi Efek, Perantara Pedagang Efek"}
+  - {code: EP, name: "MNC SEKURITAS", type: "", license: "Penjamin Emisi Efek, Perantara Pedagang Efek"}
+  - {code: ES, name: "EKOKAPITAL SEKURITAS", type: "", license: "Perantara Pedagang Efek"}
+  - {code: FO, name: "FORTE GLOBAL SEKURITAS", type: "", license: "Perantara Pedagang Efek"}
+  - {code: FS, name: "YUANTA SEKURITAS INDONESIA", type: "", license: "Penjamin Emisi Efek, Perantara Pedagang Efek"}
+  - {code: FZ, name: "WATERFRONT SEKURITAS INDONESIA", type: "", license: "Penjamin Emisi Efek, Perantara Pedagang Efek"}
+  - {code: GA, name: "BNC SEKURITAS INDONESIA", type: "", license: "Perantara Pedagang Efek"}
+  - {code: GI, name: "WEBULL SEKURITAS INDONESIA", type: "", license: "Perantara Pedagang Efek"}
+  - {code: GR, name: "PANIN SEKURITAS TBK.", type: "", license: "Penjamin Emisi Efek, Perantara Pedagang Efek"}
+  - {code: HD, name: "KGI SEKURITAS INDONESIA", type: "", license: "Penjamin Emisi Efek, Perantara Pedagang Efek"}
+  - {code: HP, name: "HENAN PUTIHRAI SEKURITAS", type: "", license: "Penjamin Emisi Efek, Perantara Pedagang Efek"}
+  - {code: IC, name: "INTEGRITY CAPITAL SEKURITAS", type: "", license: "Penjamin Emisi Efek, Perantara Pedagang Efek"}
+  - {code: ID, name: "ANUGERAH SEKURITAS INDONESIA", type: "", license: "Perantara Pedagang Efek"}
+  - {code: IF, name: "SAMUEL SEKURITAS INDONESIA", type: "", license: "Penjamin Emisi Efek, Perantara Pedagang Efek"}
+  - {code: IH, name: "INDO HARVEST SEKURITAS", type: "", license: "Perantara Pedagang Efek"}
+  - {code: II, name: "DANATAMA MAKMUR SEKURITAS", type: "", license: "Manajer Investasi, Penjamin Emisi Efek, Perantara Pedagang Efek"}
+  - {code: IN, name: "INVESTINDO NUSANTARA SEKURITAS", type: "", license: "Penjamin Emisi Efek, Perantara Pedagang Efek"}
+  - {code: IT, name: "INTI TELADAN SEKURITAS", type: "", license: "Perantara Pedagang Efek"}
+  - {code: IU, name: "INDO CAPITAL SEKURITAS", type: "", license: "Penjamin Emisi Efek, Perantara Pedagang Efek"}
+  - {code: KI, name: "CIPTADANA SEKURITAS ASIA", type: "", license: "Penjamin Emisi Efek, Perantara Pedagang Efek"}
+  - {code: KK, name: "PHILLIP SEKURITAS INDONESIA", type: "", license: "Penjamin Emisi Efek, Perantara Pedagang Efek"}
+  - {code: KZ, name: "CLSA SEKURITAS INDONESIA", type: "", license: "Penjamin Emisi Efek, Perantara Pedagang Efek", ipot_colour_seen: foreign}
+  - {code: LG, name: "TRIMEGAH SEKURITAS INDONESIA TBK.", type: "", license: "Penjamin Emisi Efek, Perantara Pedagang Efek"}
+  - {code: LS, name: "RELIANCE SEKURITAS INDONESIA TBK.", type: "", license: "Penjamin Emisi Efek, Perantara Pedagang Efek"}
+  - {code: MG, name: "SEMESTA INDOVEST SEKURITAS", type: "", license: "Penjamin Emisi Efek, Perantara Pedagang Efek"}
+  - {code: MI, name: "VICTORIA SEKURITAS INDONESIA", type: "", license: "Penjamin Emisi Efek, Perantara Pedagang Efek"}
+  - {code: MU, name: "MINNA PADI INVESTAMA SEKURITAS TBK", type: "", license: "Penjamin Emisi Efek, Perantara Pedagang Efek"}
+  - {code: NI, name: "BNI SEKURITAS", type: "", license: "Penjamin Emisi Efek, Perantara Pedagang Efek", ipot_colour_seen: bumn}
+  - {code: OD, name: "BRI DANAREKSA SEKURITAS", type: "", license: "Penjamin Emisi Efek, Perantara Pedagang Efek", ipot_colour_seen: bumn}
+  - {code: OK, name: "NET SEKURITAS", type: "", license: "Perantara Pedagang Efek"}
+  - {code: PC, name: "FAC SEKURITAS INDONESIA", type: "", license: "Perantara Pedagang Efek"}
+  - {code: PD, name: "INDO PREMIER SEKURITAS", type: "", license: "Manajer Investasi, Penjamin Emisi Efek, Perantara Pedagang Efek"}
+  - {code: PF, name: "DANASAKTI SEKURITAS INDONESIA", type: "", license: "Penjamin Emisi Efek, Perantara Pedagang Efek"}
+  - {code: PG, name: "PANCA GLOBAL SEKURITAS", type: "", license: "Penjamin Emisi Efek, Perantara Pedagang Efek"}
+  - {code: PI, name: "MAGENTA KAPITAL SEKURITAS INDONESIA", type: "", license: "Penjamin Emisi Efek, Perantara Pedagang Efek"}
+  - {code: PO, name: "PILARMAS INVESTINDO SEKURITAS", type: "", license: "Penjamin Emisi Efek, Perantara Pedagang Efek"}
+  - {code: PP, name: "ALDIRACITA SEKURITAS INDONESIA", type: "", license: "Penjamin Emisi Efek, Perantara Pedagang Efek"}
+  - {code: QA, name: "TUNTUN SEKURITAS INDONESIA", type: "", license: "Perantara Pedagang Efek"}
+  - {code: RB, name: "INA SEKURITAS INDONESIA", type: "", license: "Penjamin Emisi Efek, Perantara Pedagang Efek"}
+  - {code: RF, name: "BUANA CAPITAL SEKURITAS", type: "", license: "Penjamin Emisi Efek, Perantara Pedagang Efek"}
+  - {code: RG, name: "PROFINDO SEKURITAS INDONESIA", type: "", license: "Penjamin Emisi Efek, Perantara Pedagang Efek"}
+  - {code: RO, name: "PLUANG MAJU SEKURITAS", type: "", license: "Penjamin Emisi Efek, Perantara Pedagang Efek"}
+  - {code: RS, name: "YULIE SEKURITAS INDONESIA TBK.", type: "", license: "Penjamin Emisi Efek, Perantara Pedagang Efek"}
+  - {code: RX, name: "MACQUARIE SEKURITAS INDONESIA", type: "", license: "Penjamin Emisi Efek, Perantara Pedagang Efek"}
+  - {code: SA, name: "ELIT SUKSES SEKURITAS", type: "", license: "Penjamin Emisi Efek, Perantara Pedagang Efek"}
+  - {code: SF, name: "SURYA FAJAR SEKURITAS", type: "", license: "Penjamin Emisi Efek, Perantara Pedagang Efek"}
+  - {code: SH, name: "ARTHA SEKURITAS INDONESIA", type: "", license: "Penjamin Emisi Efek, Perantara Pedagang Efek"}
+  - {code: SQ, name: "BCA SEKURITAS", type: "", license: "Penjamin Emisi Efek, Perantara Pedagang Efek"}
+  - {code: SS, name: "SUPRA SEKURITAS INDONESIA", type: "", license: "Perantara Pedagang Efek"}
+  - {code: TF, name: "LABA SEKURITAS INDONESIA", type: "", license: "Penjamin Emisi Efek, Perantara Pedagang Efek"}
+  - {code: TP, name: "OCBC SEKURITAS INDONESIA", type: "", license: "Penjamin Emisi Efek, Perantara Pedagang Efek"}
+  - {code: TS, name: "DWIDANA SAKTI SEKURITAS", type: "", license: "Perantara Pedagang Efek"}
+  - {code: XA, name: "NH KORINDO SEKURITAS INDONESIA", type: "", license: "Penjamin Emisi Efek, Perantara Pedagang Efek"}
+  - {code: XC, name: "AJAIB SEKURITAS ASIA", type: "", license: "Penjamin Emisi Efek, Perantara Pedagang Efek"}
+  - {code: XL, name: "STOCKBIT SEKURITAS DIGITAL", type: "", license: "Perantara Pedagang Efek"}
+  - {code: YB, name: "YAKIN BERTUMBUH SEKURITAS", type: "", license: "Penjamin Emisi Efek, Perantara Pedagang Efek"}
+  - {code: YJ, name: "LOTUS ANDALAN SEKURITAS", type: "", license: "Penjamin Emisi Efek, Perantara Pedagang Efek"}
+  - {code: YO, name: "AMANTARA SEKURITAS INDONESIA", type: "", license: "Penjamin Emisi Efek, Perantara Pedagang Efek"}
+  - {code: YP, name: "MIRAE ASSET SEKURITAS INDONESIA", type: "", license: "Penjamin Emisi Efek, Perantara Pedagang Efek", ipot_colour_seen: foreign}
+  - {code: YU, name: "CGS INTERNATIONAL SEKURITAS INDONESIA", type: "", license: "Penjamin Emisi Efek, Perantara Pedagang Efek"}
+  - {code: ZP, name: "MAYBANK SEKURITAS INDONESIA", type: "", license: "Penjamin Emisi Efek, Perantara Pedagang Efek"}
+  - {code: ZR, name: "BUMIPUTERA SEKURITAS", type: "", license: "Penjamin Emisi Efek, Perantara Pedagang Efek"}

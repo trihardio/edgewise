@@ -39,6 +39,11 @@ workflow:
     run: self
     note: Net signal (accumulation / distribution / neutral) with strength and caveats
 
+# vault notes this bot reads before it answers, by use (method | context | sizing | evidence | source);
+# the notes of its tools' `notes:` are added on top. Checked by make map.
+knowledge:
+  context: ["IDX", "US", "Crypto"]
+
 reads_vault:
   - 30-Research/
 

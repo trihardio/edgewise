@@ -16,6 +16,7 @@ import string
 import urllib.parse
 import urllib.request
 from pathlib import Path
+from typing import Any
 
 import matplotlib
 
@@ -639,8 +640,135 @@ def amd(hourly: pd.DataFrame, nums: dict) -> None:
                    "period": f"{ny.index[0]:%Y-%m-%d} to {ny.index[-1]:%Y-%m-%d}"}
 
 
+def node_rows(bars: pd.DataFrame, rows: int = 80, prom: float = 0.15) -> tuple[np.ndarray, np.ndarray, list[int], list[int]]:
+    """Composite volume profile of `bars` and its nodes: (row edges, smoothed volume, HVN rows, LVN rows).
+    HVN = a peak of the 3-row smoothed profile, LVN = a trough, each with prominence >= `prom` x the profile's maximum."""
+    from scipy.signal import find_peaks
+
+    edges = np.linspace(bars["low"].min(), bars["high"].max(), rows + 1)
+    vol = spread_over_rows(bars, edges, bars["volume"])
+    smooth = np.convolve(vol, np.ones(3) / 3, mode="same")
+    hvn, _ = find_peaks(smooth, prominence=prom * smooth.max())
+    lvn, _ = find_peaks(-smooth, prominence=prom * smooth.max())
+    return edges, smooth, list(hvn), list(lvn)
+
+
+def nodes(hourly: pd.DataFrame, nums: dict) -> None:
+    """Do HVNs slow price down and LVNs speed it up? Causal test: each UTC day uses the profile of the 30 days before it,
+    so nothing from that day is known. A bar is 'at' a node when its open sits in the node's row or the rows next to it."""
+    df = hourly.copy()
+    tr = pd.concat([df["high"] - df["low"], (df["high"] - df["close"].shift()).abs(), (df["low"] - df["close"].shift()).abs()], axis=1).max(axis=1)
+    atr = tr.rolling(14).mean().shift(1)  # known at the bar's open
+    move = (df["close"] - df["open"]).abs() / atr
+    fwd = (df["close"].shift(-3) - df["open"]).abs() / atr  # the next 4 bars, from this bar's open
+    days = sorted(set(df.index.floor("D")))
+    rec = []
+    for d in days[30:]:
+        past = df[(df.index >= d - pd.Timedelta(days=30)) & (df.index < d)]
+        today = df[(df.index >= d) & (df.index < d + pd.Timedelta(days=1))]
+        if len(past) < 600 or today.empty:
+            continue
+        edges, _, hvn, lvn = node_rows(past)
+        row = np.clip(np.searchsorted(edges, today["open"].to_numpy(), "right") - 1, 0, len(edges) - 2)
+        inside = (today["open"] >= edges[0]) & (today["open"] <= edges[-1])
+        near = lambda rs, row=row: np.array([any(abs(r - n) <= 1 for n in rs) for r in row])
+        zone = np.where(~inside.to_numpy(), "outside", np.where(near(hvn), "HVN", np.where(near(lvn), "LVN", "other")))
+        rec.append(pd.DataFrame({"zone": zone, "move": move.loc[today.index].to_numpy(), "fwd": fwd.loc[today.index].to_numpy()}, index=today.index))
+    r = pd.concat(rec).dropna()
+    out: dict[str, Any] = {"bars": len(r), "days": len(rec), "from": f"{r.index[0]:%Y-%m-%d}", "to": f"{r.index[-1]:%Y-%m-%d}"}
+    stats_by = {}
+    for z in ("HVN", "LVN", "other", "outside"):
+        s = r[r["zone"] == z]
+        stats_by[z] = {"bars": len(s), "share_pct": round(len(s) / len(r) * 100, 1),
+                       "move_atr": round(float(s["move"].mean()), 3), "move_se": round(float(s["move"].std() / np.sqrt(len(s))), 3),
+                       "fwd4_atr": round(float(s["fwd"].mean()), 3), "fwd4_se": round(float(s["fwd"].std() / np.sqrt(len(s))), 3)}
+    out["zones"] = stats_by
+    h, lv = r[r["zone"] == "HVN"]["fwd"], r[r["zone"] == "LVN"]["fwd"]
+    out["lvn_minus_hvn_fwd4"] = round(float(lv.mean() - h.mean()), 3)
+    out["t_stat"] = round(float((lv.mean() - h.mean()) / np.sqrt(lv.var() / len(lv) + h.var() / len(h))), 2)
+
+    # figure: the last day's 30-day profile with its nodes, and the speed by zone
+    last = days[-1]
+    past = df[(df.index >= last - pd.Timedelta(days=30)) & (df.index < last)]
+    edges, smooth, hvn, lvn = node_rows(past)
+    mids = (edges[:-1] + edges[1:]) / 2
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(14, 6.2), gridspec_kw={"width_ratios": [1, 1.25]})
+    a1.barh(mids, smooth, height=(edges[1] - edges[0]) * 0.9, color=MUTE, alpha=0.8)
+    for i in hvn:
+        a1.barh(mids[i], smooth[i], height=(edges[1] - edges[0]) * 0.9, color=BLUE)
+        a1.text(smooth[i] * 1.02, mids[i], f"HVN {mids[i]:,.0f}", color=BLUE, fontsize=8, va="center")
+    for i in lvn:
+        a1.barh(mids[i], smooth[i], height=(edges[1] - edges[0]) * 0.9, color=ORANGE)
+        a1.text(smooth[i] + smooth.max() * 0.04, mids[i], f"LVN {mids[i]:,.0f}", color=ORANGE, fontsize=8, va="center")
+    a1.set_xlim(0, smooth.max() * 1.35)
+    a1.set_xlabel("BTC traded (3-row smoothed)")
+    a1.set_ylabel("price (USDT)")
+    a1.set_title(f"30-day profile before {last:%Y-%m-%d}: peaks and troughs")
+    zs = ["HVN", "other", "LVN"]
+    x = np.arange(len(zs))
+    a2.bar(x - 0.18, [stats_by[z]["move_atr"] for z in zs], 0.34, yerr=[1.96 * stats_by[z]["move_se"] for z in zs], color=MUTE, capsize=3)
+    a2.bar(x + 0.18, [stats_by[z]["fwd4_atr"] for z in zs], 0.34, yerr=[1.96 * stats_by[z]["fwd4_se"] for z in zs],
+           color=[BLUE, MUTE, ORANGE], capsize=3)
+    for i, z in enumerate(zs):
+        a2.text(i + 0.18, stats_by[z]["fwd4_atr"] + 0.06, f"{stats_by[z]['fwd4_atr']:.2f}", ha="center", fontsize=8.5)
+        a2.text(i - 0.18, stats_by[z]["move_atr"] + 0.06, f"{stats_by[z]['move_atr']:.2f}", ha="center", fontsize=8.5, color=MUTE)
+    a2.set_xticks(x, [f"at an HVN\n({stats_by['HVN']['bars']:,} bars)", f"elsewhere\n({stats_by['other']['bars']:,})", f"at an LVN\n({stats_by['LVN']['bars']:,})"])
+    a2.set_ylabel("absolute move, in ATRs")
+    a2.set_title("How far price goes from a bar's open: that bar (grey) and the next 4 (colour)")
+    source(fig, f"BINANCE:BTCUSDT 1h, {out['from']} to {out['to']}. Each day's nodes come from the 30 days before it (causal). "
+                "Bars ±95% intervals. Data: Binance public klines. Script: scripts/concept_figures.py")
+    out["figure"] = save(fig, "hvn-lvn-btc.png")
+    nums["nodes"] = out
+
+
+def basis(nums: dict) -> None:
+    """Gold futures (what Edgewise charts, Yahoo GC=F) against spot (what a XAUUSD CFD quotes). Spot proxy: Binance's
+    XAUUSDT perpetual, which tracks a spot gold index. Hourly closes over the overlap."""
+    import yfinance as yf
+
+    rows = cached("fapi-XAUUSDT-1h", lambda: json.load(urllib.request.urlopen(urllib.request.Request(
+        "https://fapi.binance.com/fapi/v1/klines?symbol=XAUUSDT&interval=1h&limit=1500", headers={"User-Agent": "edgewise-concepts/1"}), timeout=30)))
+    spot = pd.Series([float(r[4]) for r in rows], index=pd.to_datetime([r[0] for r in rows], unit="ms", utc=True))
+    gc = cached("yf-GC-1h-90d", lambda: yf.download("GC=F", period="90d", interval="1h", progress=False, auto_adjust=True)["Close"].iloc[:, 0])
+    gc.index = gc.index.tz_convert("UTC")
+    j = pd.concat({"gc": gc, "spot": spot}, axis=1).dropna()
+    b = j["gc"] - j["spot"]
+    fig, (a1, a2) = plt.subplots(2, 1, figsize=(12, 6.2), sharex=True, gridspec_kw={"height_ratios": [1.3, 1]})
+    a1.plot(j.index, j["gc"], color=BLUE, lw=1.1)
+    a1.plot(j.index, j["spot"], color=ORANGE, lw=1.1)
+    a1.text(j.index[-1], j["gc"].iloc[-1], "  COMEX:GC1! (futures)", color=BLUE, fontsize=8, va="bottom")
+    a1.text(j.index[-1], j["spot"].iloc[-1], "  spot proxy (XAUUSDT perp)", color=ORANGE, fontsize=8, va="top")
+    a1.set_ylabel("USD per ounce")
+    a1.set_title("Gold: the futures Edgewise charts vs the spot price a XAUUSD CFD quotes")
+    a2.plot(b.index, b, color=FG, lw=1.0)
+    a2.axhline(0, color=MUTE, lw=0.6)
+    a2.set_ylabel("futures minus spot ($)")
+    source(fig, f"Hourly closes, {j.index[0]:%Y-%m-%d} to {j.index[-1]:%Y-%m-%d}. Yahoo GC=F (delayed ~10 min) and Binance USDT-M XAUUSDT. "
+                "The perp also carries its own funding, so it is a proxy for spot, not spot itself.")
+    nums["basis"] = {"hours": len(j), "from": f"{j.index[0]:%Y-%m-%d}", "to": f"{j.index[-1]:%Y-%m-%d}",
+                     "median_usd": round(float(b.median()), 2), "p10_usd": round(float(b.quantile(0.1)), 2),
+                     "p90_usd": round(float(b.quantile(0.9)), 2), "last_usd": round(float(b.iloc[-1]), 2),
+                     "median_pct": round(float((b / j["spot"]).median() * 100), 3), "figure": save(fig, "gold-futures-vs-spot.png")}
+
+
+PARTS = {"nodes", "basis"}  # run alone: `scripts/concept_figures.py nodes basis` updates only those numbers
+
+
 def main() -> None:
-    nums: dict = {}
+    import sys
+
+    only = [a for a in sys.argv[1:] if a in PARTS]
+    if only:
+        f = OUT / "numbers.json"
+        nums = json.loads(f.read_text()) if f.exists() else {}
+        if "nodes" in only:
+            nodes(klines("BTCUSDT", "1h", "2024-01-01", "2026-11-23"), nums)
+        if "basis" in only:
+            basis(nums)
+        f.write_text(json.dumps(nums, indent=1, default=float) + "\n")
+        print(json.dumps({k: nums[k] for k in only}, indent=1, default=float))
+        return
+    nums = {}
     day = klines("BTCUSDT", "1m", f"{DAY}", str(pd.Timestamp(DAY) + pd.Timedelta(days=1))[:10])
     hourly = klines("BTCUSDT", "1h", "2024-01-01", "2026-11-23")
     daily = klines("BTCUSDT", "1d", "2017-08-17", "2026-11-23")
@@ -655,6 +783,8 @@ def main() -> None:
     pca(nums)
     retracements(h4, nums)
     amd(hourly, nums)
+    nodes(hourly, nums)
+    basis(nums)
     (OUT / "numbers.json").write_text(json.dumps(nums, indent=1, default=float) + "\n")
     print(json.dumps(nums, indent=1, default=float))
 

@@ -28,7 +28,7 @@ UNIVERSE = ROOT / "config" / "universe"
 META_CACHE = ROOT / "data" / "cache" / "heatmap"
 META_TTL = 86_400  # seconds: market cap, exchange and sector are refreshed once a day
 RESPONSE_TTL = 900  # seconds a built map counts as fresh
-MARKETS = ("us", "idx", "crypto")
+MARKETS = ("us", "idx", "crypto", "forex", "commodity")
 # Yahoo exchange codes → the TradingView prefixes the chart accepts
 # The product list binance.com's markets page reads. Not part of Binance's documented API, so a
 # failure here only loses the tag filter (the hand-kept list in crypto.yaml still applies).
@@ -269,6 +269,37 @@ def _crypto() -> dict[str, Any]:
     }
 
 
+def _macro(market: str) -> dict[str, Any]:
+    """Forex or commodity futures: equal tiles (no cap or volume feed), coloured by the daily change in Yahoo closes."""
+    from edgewise.data import instruments
+
+    rows = instruments.rows(market)
+    try:
+        changes = fetch_changes([r["yahoo"] for r in rows])
+    except Exception as e:
+        raise HeatmapError(f"Yahoo Finance did not answer ({str(e)[:120]}).") from e
+    groups: dict[str, list[dict[str, Any]]] = {}
+    missing: list[str] = []
+    for r in rows:
+        last, prev = changes.get(r["yahoo"], (None, None))
+        if last is None:
+            missing.append(r["symbol"])
+            continue
+        groups.setdefault(r["group"], []).append({
+            "symbol": r["symbol"], "ticker": r["symbol"].partition(":")[2], "name": r["name"], "size": 1,
+            "change_pct": round(100 * (last / prev - 1), 2) if prev else None, "last": last})
+    if not groups:
+        raise HeatmapError("Yahoo Finance returned no prices for this market.")
+    order = list(dict.fromkeys(r["group"] for r in rows))  # the file's group order
+    note = ("Tiles are equal size and coloured by the daily change. " +
+            ("Front-month continuous futures: a contract roll shows as a gap in the change." if market == "commodity"
+             else "Yahoo gives no volume for forex."))
+    return {"market": market, "size_by": "equal", "currency": "USD",
+            "source": f"Instruments: config/universe/{instruments.FILES[market]}. Daily closes: Yahoo Finance.",
+            "groups": [{"name": g, "items": groups[g]} for g in order if g in groups],
+            "missing": missing, "note": note}
+
+
 def _sorted(groups: dict[str, list[dict[str, Any]]]) -> list[dict[str, Any]]:
     """Biggest sector first, biggest tile first inside it."""
     out = [{"name": name, "items": sorted(items, key=lambda i: i["size"], reverse=True)}
@@ -277,11 +308,12 @@ def _sorted(groups: dict[str, list[dict[str, Any]]]) -> list[dict[str, Any]]:
 
 
 def build(market: str) -> dict[str, Any]:
-    """The full heatmap payload for `us`, `idx` or `crypto`. Raises HeatmapError when nothing loads."""
+    """The full heatmap payload for `us`, `idx`, `crypto`, `forex` or `commodity`. Raises HeatmapError when nothing loads."""
     if market not in MARKETS:
         raise ValueError(f"Market must be one of {', '.join(MARKETS)}.")
     with _locks[market]:
-        data = _crypto() if market == "crypto" else _stocks(market)
+        data = (_crypto() if market == "crypto" else _macro(market) if market in ("forex", "commodity")
+                else _stocks(market))
     return {"market": data.pop("market"), "as_of": datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"), **data}
 
 

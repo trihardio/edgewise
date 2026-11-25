@@ -30,7 +30,9 @@ Static facts the UI needs once at start.
   "markets": {
     "idx": {"name": "Indonesia Stock Exchange", "tz": "Asia/Jakarta", "currency": "IDR", "lot_size": 100},
     "us": {"name": "US Equities", "tz": "America/New_York", "currency": "USD", "lot_size": 1},
-    "crypto": {"name": "Crypto", "tz": "UTC", "currency": "USDT", "lot_size": 0}
+    "crypto": {"name": "Crypto", "tz": "UTC", "currency": "USDT", "lot_size": 0},
+    "forex": {"name": "Forex", "tz": "America/New_York", "currency": "USD", "lot_size": 0},
+    "commodity": {"name": "Commodities (futures)", "tz": "America/New_York", "currency": "USD", "lot_size": 0}
   },
   "risk": {"account": {}, "position": {}},
   "gates": {}
@@ -46,6 +48,8 @@ Static facts the UI needs once at start.
 With `end` (unix seconds, exclusive) it returns the `bars` bars before `end` instead: the chart pages back with
 the first bar it has. An empty `candles` list means there is no older history (before the listing, or past
 yfinance's intraday limit of about 59 days for 15m and 729 days for 1h/4h).
+Forex (`FX:EURUSD` → Yahoo `EURUSD=X`, `TVC:DXY` → `DX-Y.NYB`) has volume 0; commodities (`COMEX:GC1!` → `GC=F`…)
+are front-month continuous futures, delayed about 10 minutes, and jump at each contract roll.
 
 ```json
 {"symbol": "BINANCE:BTCUSDT", "tf": "4h", "source": "binance",
@@ -63,10 +67,30 @@ Last price and change against the previous daily close. One bad symbol does not 
 ```
 
 ### `GET /api/strategies`
+One row per `strategies/**/*.yaml` (files starting with `_` and unreadable files are skipped), sorted by path. No
+backtest runs and no network: it reads the YAML files, the vault notes and the saved results.
+
 ```json
-{"strategies": [{"path": "strategies/examples/ema-pullback.yaml", "name": "EMA Pullback (example)",
-                 "market": "crypto", "symbols": ["BINANCE:BTCUSDT"], "timeframe": "4h", "status": "idea"}]}
+{"strategies": [{"path": "strategies/ict-silver-bullet-v2.yaml", "name": "ICT Silver Bullet v2",
+                 "market": "crypto", "symbols": ["BINANCE:BTCUSDT"], "timeframe": "15m", "status": "backtesting",
+                 "summary": "BTC (BINANCE:BTCUSDT) on the 15m chart, only inside the 10:00-11:00 New York window ...",
+                 "summary_auto": false,
+                 "note": "vault/10-Strategies/Strategies/ICT Silver Bullet.md",
+                 "version": {"family": "ict-silver-bullet", "n": 2,
+                             "siblings": ["strategies/ict-silver-bullet.yaml"]},
+                 "latest": {"id": "ict-silver-bullet-v2__BINANCE-BTCUSDT__15m", "symbol": "BINANCE:BTCUSDT",
+                            "tf": "15m", "verdict": "iterate", "gates_passed": 2, "gates_total": 6,
+                            "ran_at": 1763870400, "grade": "F", "score": 20.0, "synthetic": false}}]}
 ```
+- `summary` is the file's top-level `summary:` (whitespace folded), or, when the file has none, a deterministic text
+  built from its rules (`strategies/catalog.py: auto_summary`, no AI) and `summary_auto` is `true`.
+- `note` is the vault note: the one whose frontmatter `yaml:` or `code:` is this file, else the note named by the
+  spec's `spec_note`; `null` if none.
+- `version.family` is the file name without `-vN`; `n` is N (1 without a suffix); `siblings` are the other paths of the
+  family (v1, v2, ...) in order.
+- `latest` is the newest saved result of this file as written (same fields as `GET /api/backtests`; `grade` and `score`
+  are `null` for synthetic results), or `null`. "(tuned)" results of Improve are skipped: their parameters are not
+  the file's own.
 
 ### `GET /api/backtests`
 Saved results, newest first.
@@ -75,8 +99,68 @@ Saved results, newest first.
 {"backtests": [{"id": "ema-pullback-example__BINANCE-BTCUSDT__4h", "name": "EMA Pullback (example)",
                 "spec": "strategies/examples/ema-pullback.yaml", "symbol": "BINANCE:BTCUSDT", "tf": "4h",
                 "period": "2023-01-01 → 2026-11-23", "verdict": "iterate", "gates_passed": 1,
-                "gates_total": 6, "ran_at": 1763870400, "synthetic": false}]}
+                "gates_total": 6, "ran_at": 1763870400, "synthetic": false,
+                "grade": "F", "score": 23.0,
+                "grade_reason": "Out-of-sample expectancy -0.14R is not positive"}]}
 ```
+`grade` (A to F), `score` (0 to 100) and `grade_reason` (the first reason) are computed on each call from the saved
+gates and out-of-sample stats (`backtest/grade.py`); they are `null` for synthetic results.
+
+### `GET /api/strategies/grades`
+One row per strategy spec file, best first, from the saved real-data backtests (synthetic ones are left out). Tuned
+runs of a spec count as results of that spec. A strategy takes its best result's grade, capped at B unless at least
+2 different symbols grade B or better (`robust`). `expectancy_r`, `profit_factor` and `trades` are out-of-sample.
+Rules: F = out-of-sample expectancy at or below 0, or verdict `reject`; D = two or more gates fail, or the one failed
+gate is 2x costs or expectancy, or fewer than 30 out-of-sample trades (`thin`); C = exactly one other gate fails;
+B = every gate passes; A = every gate passes and `score` is 80 or more. The same grades are written to
+`vault/40-Backtests/Strategy Grades.md` by `python -m edgewise grades`.
+
+```json
+{"grades": [{"spec": "strategies/breakout-retest-discount.yaml", "slug": "breakout-retest-discount",
+             "name": "Breakout Retest Discount", "market": "crypto", "grade": "D", "score": 37.4, "robust": false,
+             "results": [{"id": "breakout-retest-discount__BINANCE-BTCUSDT__4h", "symbol": "BINANCE:BTCUSDT",
+                          "tf": "4h", "grade": "D", "score": 37.4, "thin": false, "expectancy_r": 0.0663,
+                          "profit_factor": 1.1307, "trades": 39, "verdict": "iterate",
+                          "reasons": ["Only 39 out-of-sample trades; the gate needs 100",
+                                      "Out-of-sample profit factor 1.13 is below the 1.3 gate"]}]}]}
+```
+
+### `POST /api/strategies/improve` and `GET /api/strategies/improve/{job_id}`
+The free Improve job (`backtest/improve.py`, no AI, no Claude). It searches the spec's `params:` grids on the first 70%
+of the bars only (score = in-sample expectancy in R; the pick is the best plateau: its score averaged with its
+neighbours one grid step away), up to 48 combos, then runs the pick through the normal backtest (out-of-sample, 2x
+costs, gates, vault report), an anchored 4-fold walk-forward that re-tunes each fold, and a 2,000-run Monte Carlo of
+the out-of-sample trades against `backtest_gates.monte_carlo_dd95_max_pct`. It never edits the YAML. It does write the
+backtest of the picked settings (name `<Name> (tuned)`, so its result id contains `-tuned__` and its `spec` is the
+original file: vault report, trades CSV, saved result) and a `... improve.md` report in `vault/40-Backtests/`.
+Funding is not modelled.
+
+Body: `{"spec": "strategies/ict-silver-bullet.yaml", "symbol": null, "tf": null, "start": null}`. `spec` is checked like
+`POST /api/backtests` (400 for a path outside `strategies/`, an unreadable file); 422 for a bad `symbol`, `tf` or
+`start`, a `.P` perpetual, or a spec with no `params:` block. 409 if a job for the same spec is still running. Returns
+`{"job_id": "3f9c2a7e41b0"}` at once; the search runs in a background thread. Jobs live in memory (the last 50): a
+server restart forgets them, the saved result and report stay.
+
+```json
+{"job_id": "3f9c2a7e41b0", "status": "done", "spec": "strategies/ict-silver-bullet.yaml",
+ "symbol": "BINANCE:BTCUSDT", "tf": "15m", "started": 1763870400, "finished": 1763870530, "error": null,
+ "best": {"combo": {"sweep_lb": 8, "fvg_lb": 8, "min_score": 1, "rr": 2},
+          "is_expectancy_r": 0.21, "plateau_r": 0.18, "is_trades": 64,
+          "oos": {"trades": 27, "win_rate_pct": 44.4, "expectancy_r": 0.09, "profit_factor": 1.2,
+                  "max_drawdown_pct": 8.1},
+          "verdict": "iterate", "gates_passed": 2, "gates_total": 6,
+          "walk_forward": {"folds": 4, "positive": 2},
+          "monte_carlo": {"dd95_pct": 18.2, "dd95_max_pct": 35, "pass": true}},
+ "ranked_top": [{"combo": {"sweep_lb": 8, "fvg_lb": 8, "min_score": 1, "rr": 2}, "is_expectancy_r": 0.21,
+                 "plateau_r": 0.18, "is_trades": 64}],
+ "report": "vault/40-Backtests/2026-11-25 ICT Silver Bullet (tuned) BINANCE-BTCUSDT 15m improve.md",
+ "result_id": "ict-silver-bullet-tuned__BINANCE-BTCUSDT__15m"}
+```
+`status` is `running` (`finished`, `best`, `report`, `result_id` empty: `null`, `[]` for `ranked_top`), `done` or
+`error` (`error` holds the message). `best` is `null` when no combo had enough in-sample trades (30); `ranked_top` is
+the first 5 rows of the search, best plateau first, in-sample numbers only (a non-finite value is `null`). `oos`,
+`verdict`, `gates_*`, `walk_forward` and `monte_carlo` are out-of-sample or held-out: judge by those, not by
+`is_expectancy_r`. `result_id` opens with `GET /api/backtests/{id}`. 404 for an unknown `job_id`.
 
 ### `GET /api/backtests/{id}`
 The full result (below). 404 if the id is unknown.
@@ -123,13 +207,120 @@ writes the vault report (every backtest writes one, failures included) and retur
   "costs": {"buy_fee_pct": 0.1, "sell_fee_pct": 0.1, "slippage_bps": 2.0, "lot_size": 0.0},
   "equity": [{"t": 1763870400, "v": 10000.0}],
   "trades": [{"entry_time": 1, "exit_time": 2, "side": "long", "entry": 1.0, "exit": 1.0, "stop": 1.0,
-              "target": 1.0, "qty": 1.0, "pnl": 1.0, "r": 1.0, "bars": 3, "reason": "stop", "score": 0.0}],
+              "target": 1.0, "qty": 1.0, "pnl": 1.0, "r": 1.0, "bars": 3, "reason": "stop", "score": 0.0,
+             "mfe_r": 1.4, "mae_r": -0.3}],
   "report": "vault/40-Backtests/2026-11-23 EMA Pullback (example) BINANCE-BTCUSDT 4h.md"
 }
 ```
 
 `stats` keys are the ones `edgewise.backtest.metrics.stats` returns. `equity` is thinned to at most
 1500 points. `verdict` is the engine's own word: `forward-test`, `iterate` or `reject`.
+
+### Strategy targets: `GET /api/strategies/targets`, `PUT /api/strategies/targets`
+Per-strategy pass marks in `config/targets.yaml` (`strategies/targets.py`). GET → `{"targets": {spec: [{metric, op,
+value, note?}]}, "metrics": {key: {label, unit}}, "ops": [">=", "<="]}`. PUT `{"spec": "strategies/x.yaml",
+"targets": [...]}` replaces that strategy's list (an empty list removes it; others are kept, the file's header comments
+too); 400 on an unknown measure, a comparison other than >= / <=, a non-number, more than 20 rules or an unknown file.
+`GET /api/backtests/{id}` and `GET /api/backtests/batch/{job_id}` add `targets`: each rule with `label`, `unit`,
+`actual` (out-of-sample) and `pass` (true, false, or null when the result cannot measure it). Targets never replace the
+gates.
+
+### Stocks batch (IDX or NASDAQ): `POST /api/backtests/batch`, `GET /api/backtests/batch[/{job_id}]`
+One strategy tested on many IDX or NASDAQ stocks (`backtest/batch.py`), not on the IHSG or Nasdaq index. The market
+comes from the symbols or the universe, one market per job. Two modes:
+`swing` = daily bars, holding capped at 60 trading days (about 3 months); `intraday` = hourly bars, holding capped at
+3 trading days (21 bars: the median bars per exchange day is measured from the data, 7 for IDX 1h bars, one of them
+the closing auction, and 7 for US regular hours). The cap is `min(strategy's own time_stop_bars, cap)` on a copy of the
+spec; the YAML is never edited. Every stock runs with its market's costs whatever the spec says: IDX lot 100, buy 0.15%
+/ sell 0.25%, 10 bps slippage, on a 100,000,000 IDR account (the specs' 10,000 cannot buy one lot); US lot 1, no
+commission (placeholder), 2 bps slippage, on a 10,000 USD account. Long only in both (IDX retail cannot short; US
+borrow fees are not modelled). The OOS split is the
+single backtest's (`oos`, last share of each stock's bars). A bar still forming when the job starts is dropped.
+
+`POST /api/backtests/batch` body (returns `{"job_id": "a1b2c3d4e5f6"}` at once; the work runs in a background thread):
+```json
+{"spec": "strategies/examples/ema-pullback.yaml", "mode": "swing", "universe": "lq45",
+ "symbols": null, "start": null, "oos": 0.3, "filter": "clean"}
+```
+`spec` is checked like `POST /api/backtests`. `mode` is `swing` or `intraday` (422 otherwise). `universe` is `lq45`
+(default, IDX, `config/universe/lq45.csv`), `idx_all` (every Jakarta-listed stock on Yahoo's screener, about 840, the
+IDX Brief's weekly cached list; illiquid names included) or `ndx100` (NASDAQ, 101 rows, `config/universe/ndx100.csv`, refreshed by
+`scripts/update_universe.py`); `symbols`, when given, wins: a list of `IDX:XXXX` or `NASDAQ:XXXX`, upper-cased and
+de-duplicated, one market only, at most 60 (400 on a bad symbol, a mixed list, an empty list or more than 60). `start` (`YYYY-MM-DD`) defaults to
+2018-01-01 for swing and to 720 days ago for intraday; an older intraday `start` is clamped to 720 days because Yahoo
+serves about 730 days of 1h bars. The spec's own `start` is not used. `oos` is in (0, 1), default 0.3.
+`filter` is `clean` (default) or `none`. `clean` adds `config/screener.yaml → backtest_filter.<market>` as extra entry
+rules on each stock's copy of the spec (minimum price, average value traded over 20 sessions, no zero-volume session in
+the last 5, not in a pump or its dump; see `backtest/pumps.py`), read with only the bars known on the signal bar, and
+skips stocks `data/cache/pump_review.json` (the Haiku `pump-review` bot) calls manipulated; those rows carry an
+`error` starting "skipped:". The job and its listing carry `filter`.
+
+`GET /api/backtests/batch/{job_id}` (404 for an unknown id; a job still running when the server reloaded is lost):
+```json
+{"job_id": "a1b2c3d4e5f6", "spec": "strategies/examples/ema-pullback.yaml", "name": "EMA Pullback (example)",
+ "mode": "swing", "tf": "1d", "universe": "LQ45", "start": "2018-01-01", "oos": 0.3, "cap_days": 60,
+ "costs": {"buy_fee_pct": 0.15, "sell_fee_pct": 0.25, "slippage_bps": 10.0, "lot_size": 100.0},
+ "status": "running", "done": 12, "total": 45, "error": null,
+ "rows": [{"symbol": "IDX:BBRI", "name": "Bank Rakyat Indonesia (Persero) Tbk.", "bars": 2180,
+           "period": "2018-01-01 → 2026-11-24", "trades": 5, "trades_is": 33, "win_rate_pct": 0.0,
+           "profit_factor": 0.0, "expectancy_r": -0.906, "expectancy_r_is": -0.167, "return_pct": -4.41,
+           "max_drawdown_pct": -4.4, "gates_passed": 1, "gates_total": 6, "verdict": "iterate",
+           "time_stop_bars": 40, "result_id": "batch.a1b2c3d4e5f6.ema-pullback-example__IDX-BBRI__1d",
+           "error": null}],
+ "summary": null, "report": null, "started": 1763990000, "finished": null}
+```
+- `status`: `running`, `done` or `error` (`error` also when every stock failed, or the job crashed; `error` says why).
+  `done`/`total` count stocks finished. While running, `rows` hold the finished stocks in finish order, `summary` and
+  `report` are null. When finished, `rows` are in universe order. `started`/`finished` are unix seconds.
+- Row numbers are out-of-sample (`trades`, `win_rate_pct`, `profit_factor`, `expectancy_r`, `return_pct`,
+  `max_drawdown_pct`) except `trades_is` and `expectancy_r_is`. `profit_factor` is null with no OOS trades or no
+  losing trade. A stock with no data, too few bars (under 200) or an engine error has `error` set, numbers null and no
+  `result_id`. `time_stop_bars` is the cap actually used. `result_id` opens in the tester with
+  `GET /api/backtests/{id}` (and `/monte-carlo`); these results are kept out of `GET /api/backtests` and the strategy
+  grades, in `data/results/api/batch/`.
+- `summary` when finished:
+```json
+{"stocks_total": 45, "stocks_tested": 44, "stocks_error": 1, "stocks_with_trades": 40, "stocks_positive": 14,
+ "positive_share_pct": 35.0, "median_expectancy_r": -0.12, "pooled_trades": 412, "pooled_expectancy_r": -0.05,
+ "pooled_win_rate_pct": 31.1, "pooled_profit_factor_r": 0.91,
+ "pooled_gates": {"min_trades": {"threshold": 100, "value": 412, "pass": true},
+                  "min_profit_factor": {"threshold": 1.3, "value": 0.91, "pass": false},
+                  "min_expectancy_r": {"threshold": 0.15, "value": -0.05, "pass": false}},
+ "best": [{"symbol": "IDX:ASII", "name": "…", "trades": 11, "expectancy_r": 0.109, "win_rate_pct": 36.4,
+           "profit_factor": 1.18, "result_id": "batch.…"}],
+ "worst": [], "verdict": "works on 14 of 40 stocks with trades (44 tested); pooled OOS expectancy -0.05R over 412 trades: no edge",
+ "verdict_word": "reject"}
+```
+  The pooled figures use every OOS trade of every stock (R is size-free, so stocks mix). `best` and `worst` (5
+  each, worst first, no overlap) rank stocks with at least 3 OOS trades. `verdict` is one honest line; it only says
+  a strategy clears the pooled expectancy and profit-factor gates, never that it has an edge. `verdict_word` is
+  `iterate` or `reject`, never `forward-test`.
+- `report` is the vault note, `vault/40-Backtests/<date> <Strategy> IDX LQ45 swing.md` (`IDX custom` for a symbols
+  list; a rerun on the same UTC day overwrites it). It has the table, the aggregates, the costs and the caveats:
+  survivorship (LQ45 is today's list, so past results are biased upward), no tick-size rounding, pooled trades
+  not independent.
+
+`GET /api/backtests/batch` lists recent jobs, newest first (30):
+`{"jobs": [{"job_id", "spec", "name", "market", "mode", "universe", "status", "done", "total", "verdict", "started"}]}`
+where `market` is `idx` or `us` (jobs saved before NASDAQ read as `idx`) and `verdict` is the summary line or null. Finished jobs are saved in `data/results/batch/<job_id>.json` and survive a
+reload; at most 4 stocks load at once across all jobs. Each job keeps one result file per stock (101 for `ndx100`) and they are
+not pruned.
+
+A finished job also has `detail` (jobs run before 2026-11-25 have none): `stats.is` / `stats.oos` (pooled over every
+stock: trades, win_rate_pct, expectancy_r, median_r, profit_factor in R, avg_win_r, avg_loss_r, below_minus_1r_pct,
+max_consec_losses, and for OOS avg_trade_pct, avg_win_pct, avg_loss_pct, best/worst_trade_pct, avg_bars;
+return_pct and max_drawdown_pct of the trades compounded one after another at the spec's risk per trade, which
+ignores overlapping positions), `stats.x2_expectancy_r` (each stock's 2x-cost run, trade-weighted), `gates` and
+`verdict` (from `metrics.gates` / `metrics.verdict`, the single-backtest code, on those pooled figures), `risk_pct`,
+`equity` (`[{t, v}]`, an account of 100 at each exit time), `breakdown` (`year`, `weekday`, `reason`, `hold`, `price`,
+`value`: `[{label, trades, expectancy_r, win_rate_pct, avg_trade_pct}]`) and `r_hist` (`[{lo, hi, trades}]`, R
+clipped to -3..10).
+`GET /api/backtests/batch/{job_id}/trades` → `{"trades": [{symbol, entry_time, exit_time, entry, exit, pct, r, bars,
+reason, mfe_r, mae_r, value_traded}], "is_r": [...]}`, the pooled OOS trades in exit order plus the in-sample R values (stored in
+`data/results/batch/trades/<job_id>.json`; 404 for older jobs). `GET /api/backtests/batch/{job_id}/monte-carlo
+?scope=oos|all&runs=` is the single-backtest Monte Carlo over those trades (`all` adds the in-sample R values).
+Trades in every result now carry `mfe_r` / `mae_r`: the best and worst price while open, in R (an intrabar stop or
+target caps its side at the exit price).
 
 ### `POST /api/plan`
 Sizes a trade and checks it against `config/risk.yaml`. It never sends anything anywhere.
@@ -164,9 +355,28 @@ provider fails, 504 when a bot run passes 30 minutes.
 
 ### `GET /api/bots`
 ```json
-{"bots": [{"id": "research", "name": "Research Analyst", "role": "…",
+{"bots": [{"id": "research", "name": "Research Analyst", "role": "…", "model": "opus",
+           "steps": [{"id": "map", "run": ["technicals"], "parallel": false, "gate": null, "when": null, "on_fail": null, "note": null}],
            "subagents": [{"name": "technicals", "description": "…"}]}]}
 ```
+`steps` is the bot's internal workflow (empty when it has none). `run` holds one name, or several when `parallel` is true.
+
+### `GET /api/workflows`
+```json
+{"workflows": [{"id": "new-position", "name": "New Position Check", "description": "…", "trigger": "manual",
+                "steps": [{"id": "context", "run": ["research.technicals", "news", "insider"], "parallel": true,
+                           "gate": null, "when": null, "on_fail": null, "note": null}]}]}
+```
+Same step shape as the bots. A gate step has `run: []` and the condition in `gate`. Names are bot ids, `bot.subagent`, or a bot's own subagent.
+
+### `GET /api/events`
+The top bar's "Coming up", soonest first (live ones first); rules in `config/events.yaml`, code in `src/edgewise/events.py`.
+```json
+{"now": 1795600000, "error": null,
+ "events": [{"title": "FOMC press conference", "start": 1796844600, "end": 1796848200, "impact": "High", "kind": "fed",
+             "url": "https://www.federalreserve.gov/live-broadcast.htm", "source": "FOMC calendar", "live": false}]}
+```
+Sources: the FOMC decision days in the config, the Quant calendar feed (same cache) and `manual:` entries. `live` means the clock is inside the window of an event that has a stream `url`; it is not a check of the stream. If the calendar feed fails, the config events still come back and `error` says so.
 
 ### `POST /api/bots/{id}/run`
 Body: `{"task": "…"}`. Runs the bot through the local Claude Code CLI on the Claude subscription
@@ -176,16 +386,27 @@ Body: `{"task": "…"}`. Runs the bot through the local Claude Code CLI on the C
 ### `POST /api/bots/{id}/stream`
 Same body as `/run` (`{"task": "…"}`), but the answer is a stream of JSON lines (`application/x-ndjson`) while the bot works. The
 Desk draws its live view from it. Events, in the order they can arrive:
-- `{"type": "start", "bot", "model", "team": [subagent names]}`
+- `{"type": "start", "bot", "model", "team": [subagent names], "run_id"}`: `run_id` is what `/stop` takes.
+- When the task names a symbol (`IDX:RAJA`, `$RAJA` with "idx", `$SOL`…), first a step with `"id": "pack"`: the data pack is fetched
+  (at most 25 s) and its path handed to the bot and every subagent. Its `step_done` has `"ok": false` and a `detail` if it failed.
 - `{"type": "step", "id", "tool", "kind", "label", "detail", "sub"}`: a tool call started. `kind` is `search`, `crawl` (a web page or
   fetched data), `read`, `scan`, `write`, `delegate` (asking a teammate), `plan`, `compute` or `tool`; `sub` is the teammate doing it, or null.
 - `{"type": "step_done", "id", "ok"}`
 - `{"type": "think", "sub"}` and `{"type": "say", "chars", "sub"}`: the bot is thinking, or writing (only the length, never the text).
-- last: `{"type": "result", "ok", "result", "duration_s", "cost_usd"}` or `{"type": "error", "status", "message"}` (502 failed, 504 timed out).
+- last: `{"type": "result", "ok", "result", "duration_s", "cost_usd"}` or `{"type": "error", "status", "message"}` (502 failed,
+  504 timed out or stuck: no event for `agents.stall_seconds`, default 600; 499 stopped).
 Closing the connection stops the run. Unknown or disabled bot: 404 before any event.
+Each run is isolated from the Claude Code sessions on the machine: no inherited session variables, only this project's settings
+(no personal plugins or hooks), no MCP servers, and a tool call that would need approval is refused at once (`--permission-prompts none`).
 
-### `GET /api/heatmap?market=us|idx|crypto`
-One tile per symbol for a treemap: sized by `size`, coloured by `change_pct`, grouped by sector.
+### `POST /api/bots/runs/{run_id}/stop`
+Ends a live run; its stream then closes with `{"type": "error", "status": 499, "message": "You stopped the run."}`. `{"ok": true}`,
+or 404 when no live run has that id (it already finished).
+
+### `GET /api/heatmap?market=us|idx|crypto|forex|commodity`
+One tile per symbol for a treemap: sized by `size`, coloured by `change_pct`, grouped by sector. `forex` and `commodity`
+tiles are equal size (`"size_by": "equal"`, `size` 1), grouped Majors / Crosses / Asia & EM / Dollar index and Metals /
+Energy / Agriculture, coloured by the daily change of Yahoo daily closes (commodities: front-month futures).
 
 ```json
 {
@@ -240,18 +461,31 @@ comes back with `"stale": true`; with no last good list the route answers 502.
 }
 ```
 ### `GET /api/news/{group}?limit=60`
-Free headlines for `us`, `idx` or `crypto` (`src/edgewise/data/news.py`, feeds in `config/news.yaml`), newest first,
+Free headlines for `us`, `idx`, `crypto` or `macro` (forex and commodities) (`src/edgewise/data/news.py`, feeds in `config/news.yaml`), newest first,
 deduplicated by link and title. No model reads them, so they cost no Claude tokens. Cached 60 s per group with
 stale-while-revalidate: past a minute the last result returns at once and one background fetch refreshes it.
 `tags` lists the watchlist symbols (`config/markets.yaml`) a title names: the ticker in capitals, or the company or
 coin name. `sources` reports each feed's item count and its error, if any. Unknown group: 404.
+`labels` and `important` come from the keyword rules under `importance:` in `config/news.yaml` (Earnings, Deal, Legal,
+Hack, Listing, ETF, Bankruptcy, Halt, Macro, Leadership are important; Dividend, Rating, Token are labels only); they
+read the title only, so they are a first pass, not a judgement.
 ```json
 {"group": "idx", "name": "IDX stocks", "fetched_at": 1795454146, "refresh_seconds": 60,
  "sources": [{"name": "IDX Channel", "count": 10, "error": null}],
  "items": [{"id": "c8b7b1d418ab", "title": "…", "url": "https://…", "source": "IDX Channel",
-            "published": 1795453700, "summary": "…", "tags": ["IDX:BUMI"]}]}
+            "published": 1795453700, "summary": "…", "tags": ["IDX:BUMI"],
+            "labels": ["Deal"], "important": true}]}
 ```
-The bots use the same data from the command line: `python -m edgewise news us|idx|crypto`, `news SYMBOL --hours 72`
+### `GET /api/news/search?symbol=IDX:BBRI&hours=72&limit=30`
+Headlines about one stock or coin: Google News for its ticker or coin plus the matching items of its group's feeds,
+newest first, deduplicated by title, with the same `labels` and `important`. `symbol` is a full symbol (the News
+screen fills it from `GET /api/symbols`); the group follows its prefix (`IDX:` idx, a Binance or Bybit prefix crypto,
+anything else us). `hours` 1 to 336, `limit` 1 to 100. Cached 5 minutes per symbol; no AI, so no tokens. Google's own
+matching decides relevance, so some results only mention the symbol in passing.
+```json
+{"symbol": "IDX:BBRI", "group": "idx", "hours": 72, "items": [{"id": "…", "title": "…", "source": "Ajaib (Google News)", "labels": [], "important": false}]}
+```
+The bots use the same data from the command line: `python -m edgewise news us|idx|crypto|macro`, `news SYMBOL --hours 72`
 (Google News plus the feeds) and `python -m edgewise fundamentals SYMBOL` (Yahoo via yfinance: statements, ratios,
 valuation, next earnings), all JSON.
 
@@ -274,12 +508,16 @@ nobody asks. `quick_filters` (the chips) come from `config/screener.yaml`.
   `null` on Bybit), `chg_5m` / `chg_1h` (last price against the close 1 / 12 five-minute candles back), `chg_1d`
   (venue's 24 h), `vol_1h` (quote volume, last 12 candles), `vol_1d`, `rvol_1h` (vol_1h ÷ 24 h hourly average),
   `oi` (USD), `oi_chg_1h` (contracts, 12 five-minute points), `funding_h` (current rate ÷ interval hours, in %),
-  `vlt_1h` (last hour's high-low range as % of its low), `spark` (49 closes, every 30 min over 24 h).
+  `vlt_1h` (last hour's high-low range as % of its low), `yz_vol` (Yang-Zhang volatility of the last 288 five-minute
+  candles, 24 h, annualised % with 365 days a year; `null` until 289 candles are held), `spark` (49 closes, every
+  30 min over 24 h).
   Calls per rebuild: all-symbol tickers and funding, plus 1–3 new candles per symbol (289 on the first load);
   open-interest history at most every 5 min. Binance stays near 600 weight/min (limit 2,400).
-- **idx / us**: LQ45 or S&P 500 plus the watchlist, one batched Yahoo download of a year of daily bars. Columns:
+- **idx / us**: LQ45 or S&P 500 plus the watchlist: a year of Yahoo daily bars (re-downloaded every `refresh_s.stocks_daily`, 300 s) with today's session from Yahoo 1-minute bars on every rebuild (`refresh_s.stocks`, 60 s; Yahoo delays IDX about 10 min, `live_at` = the newest minute). IDX only: a close Yahoo has not posted comes from the exchange's daily summary, and if Yahoo sends no daily bars the table is built from the IDX Brief's cached official bars; `source` names what was used. Columns:
   `last`, `chg_1d` / `chg_5d` / `chg_1m` (1 / 5 / 21 sessions), `gap`, `volume`, `lots` (IDX), `value`, `rvol`
-  (vs 20 sessions), `vlt` (ATR 14 as %), `from_high` (vs 52-week high, dividend-adjusted), `spark` (30 closes).
+  (vs 20 sessions), `vlt` (ATR 14 as %), `yz_vol` (Yang-Zhang volatility of the last 20 daily bars, annualised %: 242
+  sessions a year for IDX, 252 for US; `null` under 21 bars), `from_high` (vs 52-week high, dividend-adjusted),
+  `spark` (30 closes).
   No intraday columns. `behind` lists tickers whose newest session Yahoo sent without prices (they keep their
   last close; `session` is that date). `missing` lists tickers Yahoo returned nothing for after one retry.
 - Errors: 422 for an unknown group or venue; 502 when no table could be built.
@@ -288,7 +526,8 @@ nobody asks. `quick_filters` (the chips) come from `config/screener.yaml`.
 Type-ahead symbol search (`src/edgewise/data/symbols.py`, used by `ui/src/components/SymbolInput.tsx` and the ⌘K
 search) over free lists: USDT spot pairs and USDT perpetuals (`BTCUSDT.P`, TradingView's notation) on Binance and
 Bybit, from each venue's market list via ccxt (cached a day) with Binance's coin names, plus LQ45 and the S&P 500
-from `config/universe/`. Order: exact ticker or coin ("btc" → BTCUSDT, "pepe" → 1000PEPEUSDT.P too), ticker prefix,
+from `config/universe/`, plus the forex and commodity lists there (`forex.yaml`, `commodities.yaml`: `FX:EURUSD`,
+`TVC:DXY`, `COMEX:GC1!` gold…, with aliases: "xau" or "gold" → `COMEX:GC1!`, "oil" → `NYMEX:CL1!`, ranked first). Order: exact ticker or coin ("btc" → BTCUSDT, "pepe" → 1000PEPEUSDT.P too), ticker prefix,
 a word of the name ("bank" → BBCA), then contains; ties put watchlist symbols first, then shorter tickers. A prefix
 limits the market (`IDX:BB`) or the venue (`BYBIT:ETH`); a trailing `.P` keeps perpetuals only (`sol.p`). `q` 1–24
 characters (422 otherwise), `limit` 1–50. A venue that fails to list is left out and retried after 5 minutes.
@@ -327,6 +566,84 @@ foreign-flow data: those need a paid exchange feed. Cached 60 s.
   "history": [{"t": 1795392000, "c": 5675, "chg_pct": 2.25, "v": 200829700, "rel_volume": 0.84}]
 }
 ```
+### `GET /api/research/pack?symbol=IDX:AYAM[&refresh=1]`
+The research pack: the numbers behind a Research Analyst report, built by code from free data with no AI
+(`src/edgewise/research/pack.py`, D-032). The report window draws it (`ui/src/research/ResearchPack.tsx`) when a
+bot answer's `edgewise` block holds `"research": {"symbol": …}`. The route serves the saved file
+`data/cache/packs/<IDX-AYAM>.json` (the one the bot read) and builds it only when there is none or `refresh=1`.
+The same data is available from the CLI as `python -m edgewise pack SYMBOL [--full]`.
+- `price`: last, change, `rvol` = volume ÷ 20-session average **including today** (TradingView's Volume MA), MA20
+  and MA50 of the close. `lot_size` > 1 means IDX (show lots).
+- `range`: high and low of the 125 sessions before today. `levels` are listed highest first: targets (1.272 / 1.618
+  extensions of that range, on IDX's tick grid), the breakout level (the range high), `last`, any overhead MA zone
+  or average cost, then the supports (MA20–MA50 zone, 3-month low, average cost, bottom of the cost range). Levels
+  within 1% merge. `pct` is measured from the last price, to a zone's middle.
+- `cost`: Position Cost Distribution (`ta/cost_distribution.py`): 125 daily bars, 100 rows, turnover base = shares
+  outstanding (crypto: Yahoo `<COIN>-USD` circulating supply and all-venue volume). `average` is the
+  share-weighted mean; `profit_ratio` is the % of holdings at or below the last price. `null` when no share count
+  is available.
+- `flow`: 5 sessions of 1-minute bars, each bar classed as one trade. Stocks are signed by the tick rule, Binance by
+  taker-buy volume. Tiers: top 10% of minutes by value = large, next 40% = medium, rest = small. `null` for venues
+  without a taker split (Bybit) or when there are no minute bars. This is a stand-in for trade-size flow, which
+  needs the paid running-trade feed.
+- `verdict`: evidence matrix (up to 5 factors × 0–2 points, scaled to /10 over the factors present), bias, decision
+  level, risk line, confirmations, conclusion, execution rule. `scenarios`: confirmed breakout, constructive
+  retest, risk-off.
+- Forex and commodities (`FX:EURUSD`, `TVC:DXY`, `COMEX:GC1!`): currency and index bars have no volume on Yahoo, so
+  `price.rvol`, `flow` and `cost` are `null` and the matrix has 2 factors. A future has `flow.unit: "contracts"`
+  (amounts are contracts, not money; days follow the exchange trade date), `cost: null` and `price.value: null`.
+- `notes`: what is missing and why; `sources`: where each part came from. `chart`: levels for the report's candles.
+- Errors: 422 for an unsupported or `SYNTH:` symbol; 502 when Yahoo or the exchange fails.
+```json
+{"symbol": "IDX:AYAM", "name": "PT Janu Putra Sejahtera Tbk.", "as_of": "2026-11-23",
+ "price": {"close": 520, "change_pct": 4.0, "rvol": 1.06, "ma20": 493.9, "ma50": 497.24, "lot_size": 100},
+ "range": {"high": 555, "low": 288, "sessions": 125, "broken": false},
+ "levels": [{"key": "target1", "label": "Target 1", "price": 630, "pct": 21.15, "kind": "target"}],
+ "cost": {"average": 395.29, "pct_above": 31.55, "profit_ratio": 98.77, "low": 289.34, "high": 553.67},
+ "flow": {"method": "tick", "large_net_5d": 2.37e10, "positive_sessions": 4},
+ "verdict": {"bias": "Constructive, conditional", "score": 8, "max": 10, "decision_level": 555, "risk_line": 434}}
+```
+
+### `GET /api/brief/call` · `GET /api/brief/simulation?days=21`
+The IHSG direction call and the Monte Carlo market simulation (`src/edgewise/brief/predict.py`, Brief → IHSG call).
+No AI; Yahoo daily bars, cached on disk for 3 hours and in the API for 15 minutes; an unfinished daily bar is never used.
+- `call`: `horizons[]` (`next`, `after`, `week`), each with an `evening` (16:30) and a `morning` (08:45) reading:
+  `call`, `p_up`, `edge` (true only when the Monte Carlo interval of its edge over "always up" is above zero), `record`
+  (out-of-sample from `test_from`: `hit`, `always_up`, `tiers`, `big_days`, `by_year`), `monte_carlo`, `drivers`.
+  `night_in` says whether a US session newer than the last IHSG close exists; `if_night` shows the 08:45 call for US
+  nights of −2% to +2%; `largest_moves` lists the 12 largest moves of the test period with the model's reading.
+- `simulation` (`days` 5 to 63): `bands` (5/25/50/75/95th percentile index level per day), `at` (odds by horizon),
+  `touch`, `crash_day`, 40 `sample` paths, and `check` (how its 5-session bands held when rerun at past dates).
+- The saved brief gains `story` (`src/edgewise/brief/story.py`): summary, `why` (outside links and the local share),
+  `stance`, `candle`, `structure`, `levels` (with `reach_1d`, `reach_5d` from the simulation), `scenarios`.
+
+### `GET /api/brief[?date=2026-11-23][&refresh=1]`
+The IDX end-of-day brief (`src/edgewise/brief/build.py`, Brief screen): built by code from free data with no AI, as
+saved in `data/briefs/<date>.json`. Without `date` it returns the newest one. `refresh=1` fetches the newest bars and
+rewrites the newest brief (10 to 60 seconds). The API process also writes each day's brief by itself after the close
+(`brief/daily.py`, weekdays from 16:35 Jakarta; `EDGEWISE_NO_SCHEDULER=1` turns that off).
+Everything in a brief was known at 16:30 Jakarta on its date: the same day's US session is not in it.
+- `status`: `validated` is true only when the pick rules pass `config/risk.yaml → backtest_gates` out of sample.
+  Until then the picks are a ranked watchlist with measured odds, paper only.
+- `index`: the composite's close, levels (`supports`, `resistances`), `range_next` (bounds built to hold the next
+  session's low and high 50% and 80% of the time), `bias`, `scenario`, 130 daily candles with MA20 and MA50.
+- `morning_check`: how the composite's next session went after each kind of US night (S&P 500 buckets), from the
+  sessions before this one. `night_known`: the S&P 500's move after this brief, once that US session has closed.
+- `outside`: the last close of each outside market that was final at 16:30 Jakarta (`bar_date` says which).
+- `foreign`: foreign buy, sell and net from the exchange's daily summary (www.idx.id), in rupiah as shares × close
+  (a proxy), 20 sessions of history and the top net buyers and sellers. `null` when those summaries are not loaded.
+- `breadth`: advancers, decliners, share above MA20 and MA50, value traded against its 20-session average.
+- `picks.intraday` / `picks.swing`: each with `plan` (entry reference = the close; the real entry is the next open,
+  and `stop_dist` / `target_dist` move with it), lots and loss at the stop from `portfolio.risk.plan`, an estimate
+  of the holding time, the thesis and the strongest case against.
+- `risk_map`: tickers per tier (priority, speculative, wait, defensive).
+- `stocks`: one page per stock: levels, flow label, view, strategy, candles, and `drawings` in the chart's own
+  shape format (support and resistance rays, Fibonacci, trend line, XABCD pattern, the pick's position box).
+- `scorecard`: the day-by-day backtest (`python -m edgewise brief-backtest`): in-sample and out-of-sample hit rates
+  for the range and direction, pick statistics under three cost models, tier results and the gates.
+- `dates`: saved brief dates, newest first. Errors: 404 when no brief is saved, 422 for a malformed date, 502 when
+  a refresh fails.
+
 ### `GET /api/usage`
 How much of the Claude plan the bots run on (Decision Log D-008) is used: the weekly window and the
 five-hour window. Reading it never starts a model turn. Ported from Lectern's `server/llm/usage.js`.
@@ -387,6 +704,85 @@ this route cannot drift. About 210 KB. It is rebuilt on every call, so edits to 
   `ports` (which output of a gate or router), `attach` and `layer` (the attachment kind).
 - `avatars`: bot id → data URI, only for bots whose sprite file exists (`ui/assets/bots/<id>.png`).
   It is `{}` until sprites are drawn.
+
+### Quant: `GET /api/quant/*`
+The Quant section (the tab that replaced Heatmap). No AI, free sources only, each cached in process. A source that
+fails or has no data answers **502 with the reason in `detail`**; an unknown asset or market is 404. Percentages are
+plain numbers (2.5 = 2.5%). Code: `src/edgewise/quant/`.
+
+| Route | Returns | Source | Cached |
+|---|---|---|---|
+| `/api/quant/meta` | asset keys, COT markets, option underlyings, horizons | config in code | no |
+| `/api/quant/distribution?asset=NQ` | histogram of the last 1,500 daily returns, the matching normal curve, σ, skew, excess kurtosis, share beyond 2σ and 3σ, last day's percentile | Yahoo daily closes | 15 min |
+| `/api/quant/returns` | every asset's change over 1D, 1W, 1M, 3M, YTD, 1Y (calendar offsets back from its own last close) | Yahoo daily closes | 15 min |
+| `/api/quant/seasonality?asset=ES&years=15` | average by month, month-by-year table, the average year against this year by day of year, weekday averages. `years` 5 to 40 | Yahoo daily closes | 15 min |
+| `/api/quant/cot` | speculators' net position, weekly change and 3-year COT index in 11 futures markets | CFTC public reporting (Socrata) | 6 h |
+| `/api/quant/cot/{key}` | every trader group in the Legacy report and in the market's second report (Traders in Financial Futures, or Disaggregated for gold, silver and oil), plus 156 weeks of net positions | CFTC | 6 h |
+| `/api/quant/rates` | Treasury par curve by week for 2 years (`curve.z[week][maturity]`), headline yields with 1-year change in bp, and a table of yields, spreads, real yield, breakeven and volatility indices with their place in the 1-year range | US Treasury daily CSV; Yahoo for ^VIX, ^VIX3M, ^VVIX, ^MOVE, ^SKEW | 1 h |
+| `/api/quant/vol?asset=BTC` | implied volatility by expiry and moneyness (`expiries[i].iv[j]`, null where no strike is quoted), the same on the `sigma` axis (`expiries[i].sig[j]`: strikes in standard deviations from the forward), each expiry's forward `fwd` and years `t`, at-the-money values, skew, `source`. `asset` = BTC, ETH (0.60–1.40 moneyness, 10% skew) or NDX (0.80–1.20, 5%); the route's default is NDX | Deribit public API (BTC, ETH); Yahoo option chains (NDX) | 10 min |
+| `/api/quant/vix` | VIX family now (`now.VIX`, VIX9D, VIX1D, VIX3M, VVIX, VXN, SKEW), `handle`/`mood`, `term_ratio`, `rv21`, `implied_move`, two years of `series` (VIX, VIX3M, VVIX, RV21, TERM), `stats` (handle table since 1990, variance premium, hit rates) | Yahoo daily closes of the Cboe indices | 15 min |
+| `/api/quant/range?asset=NQ` | Next session's high-low range forecast (`median`, `band80`, `today` in % and points), the model used, `oos` (error and gain against the naive forecast per model, band coverage), `clustering` (one-day correlations), `contracts`. Assets: NQ, NDX, ES, SPX, RTY, GC, CL, BTC, IHSG. Yahoo daily bars, 15 min cache |
+| `/api/quant/range/size?asset=NQ&equity=50000&stop_pct=50&contract=MNQ&risk_pct=1` | Position size from that forecast: stop = `stop_pct` % of the range, size = risk ÷ stop, cut to `risk_per_trade_pct` and `max_position_pct` in `config/risk.yaml`. `rows` for the band's low, the median and the band's high; `checks`, `ok`, `not_checked`. 422 on bad input |
+| `/api/quant/gex?asset=NDX` | dealer gamma exposure by strike ($ per 1% move; calls +, puts − by the dealer assumption), `total`, `zero_gamma`, `call_wall`, `put_wall`, `top_oi`, `live`. `asset` = SPX, NDX or QQQ; expiries to 60 days, strikes ±8% of spot. 502 when Yahoo has blanked open interest and no US-hours snapshot is saved yet | Yahoo option chains (OI from the prior close) | 10 min |
+| `/api/quant/heston?asset=BTC` | Heston fitted to the option surface (`asset` = BTC, ETH, NDX; shares the `/api/quant/vol` fetch): `params` (kappa, theta, sigma, rho, v0), `vol_now`, `vol_long`, `half_life_days`, `feller`, `at_limit`, `fit` (RMSE in vol points against `flat_rmse`, one volatility per expiry), `density` (`z[day][price]` = % chance per 1% of spot, prices as `moneyness` x spot), `cone` (5/25/50/75/95% prices and odds of a 10% drop or rise against a bell curve, by days ahead). Risk-neutral, not a forecast | same quotes as `/api/quant/vol` | 10 min |
+| `/api/quant/models?asset=ES` | `garch`: GARCH(1,1) parameters, forecast volatility for 1 to 63 sessions (`term`), 2 years of fitted against realised volatility, `implied` (VIX for ES, VXN for NQ) and `oos` (error in vol points over the last 30% for GARCH, 'last 21 sessions repeat' and the implied index). `jumps`: Merton fit (jump days a year, size, share of variance) and `tails` (days a year beyond 2 to 5 sigma: seen, jump model, bell curve). Any `meta.assets` key | Yahoo daily closes | 15 min |
+| `/api/quant/meanrev?index=VIX` | Ornstein-Uhlenbeck fit on the log of VIX, VIX3M, VVIX or VXN: `half_life_days`, long-run `mean`, `z`, 2 years of `series`, the 63-session `forecast` (`mid`, `lo`, `hi` = 10th to 90th percentile) and `oos` (error in points against 'it stays where it is') | Cboe indices via Yahoo | 15 min |
+| `/api/quant/macro` | `items`: net liquidity, high-yield OAS, Baa spread, real 10-year yield, broad dollar, 10y-3m and 10y-2y slope, each as known on the day (publication lag applied) with `last`, `chg_4w`, `chg_13w`, 3-year `lo`/`hi`/`pos` and weekly `series` | FRED (12 h disk cache) | 1 h |
+| `/api/crypto/liquidations?symbol=BTCUSDT&days=30` | ESTIMATED liquidation map: `bins` (USD of longs / shorts per 0.1% price bin within ±10%), five largest `long_clusters` / `short_clusters` with `dist_pct`, `leverage` mix and `mm` assumed, last 288 five-minute `candles`. `symbol` = BTCUSDT, ETHUSDT or SOLUSDT; `days` 7–180 | Bybit public v5 API (5-min open interest and klines), cached in `data/cache/liq/` | 5 min |
+| `/api/quant/countries` | 8 annual indicators for 23 economies since 1995, as `series[iso3][key] = [[year, value], …]` | World Bank open data | 24 h |
+| `/api/quant/calendar` | this week's releases: title, currency, time (unix s), impact, forecast, previous | Forex Factory weekly export | 1 h |
+
+- **Assets** (`meta.assets`): NQ, ES, RTY, IHSG, XAU, XAG, WTI, DXY, EURUSD, USDJPY, USDIDR, BTC, ETH. Indices are the
+  cash index (^NDX, ^GSPC, ^RUT, ^JKSE); metals and oil are the front future. The last bar can be today's, unfinished.
+- **Seasonality** averages full calendar years only; the current year is returned beside them (`path.now`, the first
+  row of `table`), never inside them. `best` / `worst` are month indexes, 0 = January.
+- **COT index** = where the latest net position (long − short, spreads left out) sits in its own range over 26 or 156
+  weekly reports: 0 most short, 100 most long. Positions are counted on Tuesday and published on Friday.
+- **Volatility surface**: implied volatilities are solved here from bid/ask midpoints (Black-76, forward and discount
+  factor from put-call parity), not taken from Yahoo. Yahoo serves option quotes while the US market is open and for
+  some hours after the close, then blanks them. Each surface built from live quotes is saved to
+  `data/cache/quant/vol-NDX.json`; while Yahoo has none the route returns the saved one with `"live": false`, and
+  `fetched` is the time the quotes were read. A thread started with the API rebuilds it every 30 minutes. With no
+  saved surface yet the route is a 502 that says so.
+  BTC and ETH come from Deribit (`get_book_summary_by_currency`, one request, quoted around the clock, `"live": true`).
+  Deribit gives each expiry's forward, so no parity fit; its prices are in the coin and price × forward is USD, with a
+  discount factor of 1. Expiries under 5 days are left out; time to expiry is exact (Deribit expires at 08:00 UTC).
+- **Not available for free, so not here:** credit spreads and anything else from FRED (it refuses scripted requests
+  without an API key), IMF projections (imf.org refuses scripted requests; the free mirror stops at April 2025), the
+  actual print of a release and any history of past releases (the calendar export has neither).
+
+### `GET /api/atlas`
+The Brain Atlas: the app's knowledge as one graph (`src/edgewise/atlas.py`, D-040).
+```json
+{"regions": [{"key": "frontal", "name": "Frontal", "sub": "Decisions · Roadmap", "count": 41}, …],
+ "nodes": [{"id": "decision:D-039", "label": "D-039 · …", "region": "frontal", "kind": "decision",
+            "path": "vault/90-Decisions/Decision Log.md", "sub": "accepted", "links": 3}, …],
+ "edges": [[0, 17], …], "built": 1795540000}
+```
+- **Nodes** (`kind`): `note` (every vault note except `_templates/`), `decision` (each `## D-NNN · title` of the
+  Decision Log), `bot`, `subagent`, `workflow`, `tool` (the registry), `strategy` (`strategies/**/*.yaml`, not
+  `_template`), `dsl` (every DSL function), `feed` (each feed in `config/news.yaml`). Ids are `kind:key`.
+- **Edges** are references found in the files: note wikilinks (by file name or alias; embeds skipped), decision
+  wikilinks, the Decision Log to each entry, bot → subagents / tools / delegates / `reads_vault` notes, subagent →
+  tools, workflow → the bots and subagents its steps call, strategy YAML → DSL functions it calls, strategy note →
+  its YAML (`yaml:` or `code:`), concept note → every DSL function its `detector:` names, feed → Data Sources.
+  Wikilinks in frontmatter count (`strategy: "[[…]]"`); a link that matches no note falls back to a strategy YAML
+  whose `name:` matches; the Decision Log's own links are its preamble only. `edges` are index
+  pairs into `nodes`; `links` is each node's degree.
+- **Regions**: frontal (Decision Log, entries, Roadmap, Dev Board), parietal (10-Strategies, strategy YAMLs, DSL,
+  tools), temporal (bots, subagents, workflows), occipital (20-Markets, 30-Research, 80-Data-Sources, feeds),
+  cerebellum (40-Backtests, 50-Journal, 05-Inbox, 60-Portfolio), stem (Home, 00-System, `type: moc` notes).
+- Rebuilt only when a source file is added, removed, moved or edited (a digest of paths and mtimes: a stat walk of
+  about 5 ms); a build takes about 0.6 s, the first after start about 1–2 s. A note with broken frontmatter, or a
+  broken `config/news.yaml`, never fails the route: the note stays with its links, the feeds drop out.
+
+### `GET /api/strategies/source?spec=strategies/x.yaml` · `PUT /api/strategies/source`
+The strategy file's text, and a checked save (the Tester's Edit popup; rename = a new top-level `name:`). PUT
+`{spec, text}` is refused with 400 `{"detail": {"message", "errors": [...]}}` unless the YAML parses, loads as a strategy,
+every rule evaluates on synthetic bars, and no other strategy has the name. The old text goes to
+`data/cache/strategy-backups/<stem>-<time>.yaml` first; the new text replaces the file in one step. The path never changes
+(saved results, grades and the Screener journal key on it). `spec` goes through the same guard as every route: a `.yaml`
+inside `strategies/`, not a `_` file.
 
 ## Static UI
 If `ui/dist/index.html` exists, the app serves it at `/` (and the built assets beside it), so the

@@ -8,7 +8,7 @@ import type {
 } from 'lightweight-charts'
 import type { Candle, TvShape } from '../api'
 import { draw } from './drawings'
-import { barStep, logicalOfTime } from './geometry'
+import { barStep, decimalsOf, logicalOfTime } from './geometry'
 
 type Props = Record<string, unknown>
 interface P { x: number; y: number }
@@ -52,7 +52,6 @@ export type PtFn = (q: { t: number; price: number } | undefined) => P | null
 /** The line a→b run on to the right edge of the pane (a ray). */
 export const stretchRay = (a: P, b: P, W: number): [P, P] => stretch(a, b, false, true, W)
 
-const decimalsOf = (tick: number | null) => (tick && tick < 1 ? Math.min(8, Math.ceil(-Math.log10(tick) - 1e-9)) : 2)
 
 export class TvPrimitive implements ISeriesPrimitive<Time> {
   private chart: IChartApi | null = null
@@ -241,6 +240,43 @@ export function paintShape(ctx: Ctx, s: ShapeLike, pt: PtFn, W: number, dec: num
       ctx.beginPath(); ctx.ellipse(a.x, a.y, Math.max(1, Math.abs(b.x - a.x)), Math.max(1, Math.abs(b.y - a.y)), 0, 0, Math.PI * 2)
       if (pr.fillBackground !== false && typeof pr.backgroundColor === 'string') { ctx.fillStyle = pr.backgroundColor; ctx.fill() }
       stroke(ctx, pr, ['color'], ['linewidth'], ['linestyle']); ctx.stroke()
+      return
+    }
+    case 'LineTool5PointsPattern': {
+      // TradingView's XABCD pattern: the legs X-A-B-C-D, the triangles X-A-B and B-C-D filled, and the four ratios on
+      // dashed connectors. The brief (src/edgewise/brief/drawings.py) sends `ratios` and `name`; without them the
+      // ratios are measured from the points.
+      const ps = pts.slice(0, 5).map((q) => pt(q))
+      if (ps.length < 5 || ps.some((p) => !p)) return
+      const [X, A, B, C, D] = ps as P[]
+      if (pr.fillBackground !== false && typeof pr.backgroundColor === 'string') {
+        ctx.fillStyle = pr.backgroundColor
+        for (const [p, q, r] of [[X, A, B], [B, C, D]]) { ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.lineTo(r.x, r.y); ctx.closePath(); ctx.fill() }
+      }
+      stroke(ctx, pr, ['color', 'linecolor'])
+      ctx.beginPath(); ctx.moveTo(X.x, X.y); for (const p of [A, B, C, D]) ctx.lineTo(p.x, p.y); ctx.stroke()
+      const price = pts.map((q) => q.price)
+      const leg = (i: number, j: number) => Math.abs(price[j] - price[i])
+      const ratio: Record<string, number> = {
+        XB: leg(1, 2) / leg(0, 1), AC: leg(2, 3) / leg(1, 2), BD: leg(3, 4) / leg(2, 3), XD: leg(1, 4) / leg(0, 1),
+        ...(pr.ratios && typeof pr.ratios === 'object' ? pr.ratios as Record<string, number> : {}),
+      }
+      const col = color(pr, 'textcolor'), size = number(pr, ['fontsize'], 11)
+      const chip = (t: string, x: number, y: number) => { // TradingView's dark label, so it reads over candles
+        ctx.setLineDash([]); ctx.font = FONT.replace('12px', `${size}px`)
+        const w = ctx.measureText(t).width + 8
+        ctx.fillStyle = 'rgba(19, 23, 34, 0.92)'; ctx.fillRect(x - w / 2, y - size / 2 - 3, w, size + 6)
+        label(ctx, t, col, x, y, size, 'center')
+      }
+      for (const [k, p, q] of [['XB', X, B], ['AC', A, C], ['BD', B, D], ['XD', X, D]] as [string, P, P][]) {
+        stroke(ctx, pr, ['color', 'linecolor']); ctx.setLineDash(DASH[1]); line(p, q)
+        if (Number.isFinite(ratio[k])) chip(ratio[k].toFixed(3), (p.x + q.x) / 2, (p.y + q.y) / 2)
+      }
+      ;['X', 'A', 'B', 'C', 'D'].forEach((n, i) => {
+        const p = (ps as P[])[i], other = (ps as P[])[i === 0 ? 1 : i - 1]
+        chip(n, p.x, p.y + (p.y <= other.y ? -13 : 13)) // outside the turn: above a high, below a low
+      })
+      if (typeof pr.name === 'string' && pr.name) chip(pr.name, D.x + 34, D.y)
       return
     }
   }

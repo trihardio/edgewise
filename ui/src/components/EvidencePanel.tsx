@@ -4,6 +4,7 @@ import { api, fetchCached, useQuery, type Backtest, type Meta } from '../api'
 import { setUi } from '../chart/state'
 import { fmtDate, tickerOf } from '../lib/format'
 import { setState, useStore } from '../lib/store'
+import { Select } from './Select'
 import { GateList, Notice, Skeleton, VerdictSeal } from './ui'
 
 const detailKey = (id: string, ranAt: number) => `backtest:${id}:${ranAt}`
@@ -85,12 +86,10 @@ function EvidencePanelImpl({ meta, symbol, tf }: { meta: Meta; symbol: string; t
       <header className="pn-head">
         <h2>Evidence</h2>
         {all.length > 0 && (
-          <label className="ev-pick">
-            <span className="sr-only">Strategy</span>
-            <select className="input" value={strategy?.path} onChange={(e) => setState({ strategy: e.target.value })}>
-              {all.map((s) => <option key={s.path} value={s.path}>{s.name}</option>)}
-            </select>
-          </label>
+          <div className="ev-pick">
+            <Select aria-label="Strategy" value={strategy?.path ?? ''} onChange={(v) => setState({ strategy: v })}
+              options={all.map((s) => ({ value: s.path, label: s.name, hint: s.timeframe }))} />
+          </div>
         )}
       </header>
       {body}

@@ -3,6 +3,9 @@ name: edge-critic
 description: Attacks the spec — lookahead/repainting, discretion leaks, overfitting risk, edge rationale, cost sensitivity.
 model: opus
 tools: [vault.read, vault.search]
+knowledge:
+  evidence: ["Market Theories", "Strategy Grades", "2026-11-24 IDX Brief day-by-day", "2026-11-25 IDX Brief outlook study"]
+  method: ["Probability and Statistics for Trading", "Stochastic Calculus for Trading"]
 ---
 # Edge Critic
 
@@ -16,6 +19,8 @@ tools: [vault.read, vault.search]
 5. **Costs**: expected average trade vs round-trip cost (IDX fees, crypto taker fees, memecoin slippage).
 6. **Sample size**: will it produce at least `min_trades` in the available history?
 7. **Overlap**: is it the same as an existing strategy in the vault?
+8. **Win rate vs R:R vs cost**: break-even win rate `1 / (1 + R)` plus round-trip cost in R. Is the claimed win rate plausible at this target? Is the stop big enough to carry the fee?
+9. **DSL**: does every rule use a function that exists in `docs/strategy-dsl.md`?
 
 ## Output (JSON)
 ```json

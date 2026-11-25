@@ -1,0 +1,67 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# STRATEGY: NASDAQ Elliott Wave 3 Swing (swing, 1d, long only)
+# 2026-11-25, pattern set for Rassam to refine. Note: [[NASDAQ Elliott Wave 3 Swing]].
+# Idea: Same wave-2 to wave-3 structure as the IDX version, on Nasdaq stocks where costs are near zero.
+# Evidence: Concept [[Elliott Wave]]. No published test shows wave counts predict returns; the vault treats waves as a way to name structure, not a signal.
+# Target: Rassam's swing minimum: 10-15% net a trade, more is better. Not backtested yet: run it in the Strategy Tester before trusting it.
+# Signals on bar CLOSE, fill at NEXT bar's OPEN. Swings are confirmed pivots (no lookahead).
+# ─────────────────────────────────────────────────────────────────────────────
+name: NASDAQ Elliott Wave 3 Swing
+summary: >-
+  Nasdaq stocks, daily, long only, aiming for +15%. After a 50-78.6% pullback of the last up-leg within 15 bars (wave 2), buy the close above the last swing high (wave 3), with the 50-day above the 200-day. Stop under the wave-2 low; take profit +15%; 60-session cap.
+spec_note: "[[NASDAQ Elliott Wave 3 Swing]]"
+status: spec
+market: us
+symbols: [NASDAQ:AAPL, NASDAQ:MSFT, NASDAQ:NVDA, NASDAQ:AMZN, NASDAQ:GOOGL]
+timeframe: 1d
+start: 2018-01-01
+end: null
+indicators:
+  ma50: sma(close, 50)
+  ma200: sma(close, 200)
+  wave2: highest(in_fib_zone(0.5, 0.786, 5), 15) > 0
+long:
+  rules:
+    - wave2
+    - bos_up(5)
+    - ma50 > ma200
+  confluences:
+    min_score: 0
+    items:
+      - {name: Volume above average, when: "rvol(20) > 1.3", weight: 1}
+short: null
+exit:
+  stop:   {type: expr, value: "close - swing_low(5) + 0.2 * atr(14)"}
+  target: {type: percent, value: 15}
+  time_stop_bars: 60
+risk:
+  initial_equity: 10000
+  risk_per_trade_pct: 1.0
+  max_position_pct: 20               # config/risk.yaml limit
+costs: market
+
+explain:
+  - concept: ma-trend
+    role: filter
+    text: >-
+      The 50-day average is above the 200-day average.
+  - concept: elliott-wave3
+    role: rule
+    text: >-
+      Wave 1 is the last confirmed up-leg (swing low to swing high, 5 bars each side). Wave 3 is the break that follows a wave-2 pullback of that leg.
+  - concept: fibonacci
+    role: rule
+    text: >-
+      Wave 2: on at least one of the last 15 bars, price had pulled back 50% to 78.6% of that up-leg.
+  - concept: bos
+    role: rule
+    text: >-
+      Wave 3 starts: this bar closes above the last confirmed swing high (5 bars each side) after the bar before did not.
+  - concept: relative-volume
+    role: confluence
+    text: >-
+      Relative volume (20 bars) is above 1.3. Adds 1 point; min_score is 0, so it does not gate.
+  - concept: null
+    role: exit
+    text: >-
+      Stop 0.2 ATR(14) under the last confirmed swing low (5 bars each side), target 15% above the entry. Closed after 60 sessions if neither is hit. Long only.

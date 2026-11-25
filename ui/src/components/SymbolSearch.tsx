@@ -23,7 +23,7 @@ export function searchOptions(text: string, known: string[]): { options: Option[
     const perp = t.endsWith('.P'), base = perp ? t.slice(0, -2) : t
     const coin = (base.endsWith('USDT') ? base : base + 'USDT') + (perp ? '.P' : '') // sol.p -> SOLUSDT.P
     const guesses = perp ? [[`BINANCE:${coin}`, 'Binance perpetual']]
-      : [[`IDX:${t}`, 'Indonesia stock'], [`US:${t}`, 'US stock'], [`BINANCE:${coin}`, 'Binance pair']]
+      : [[`IDX:${t}`, 'Indonesia stock'], [`US:${t}`, 'US stock'], [`BINANCE:${coin}`, 'Binance pair'], ...(/^[A-Z]{6}$/.test(t) ? [[`FX:${t}`, 'Forex pair']] : [])]
     for (const [symbol, note] of guesses) {
       if (!known.includes(symbol)) extra.push({ symbol, known: false, note })
     }

@@ -21,10 +21,12 @@ Orderflow reads **who is aggressing** (market orders hitting bids or lifting off
 | [[Delta]] | Aggressive buy volume − aggressive sell volume per bar | Sum of signed trade sizes per bar | trades |
 | [[Cumulative Volume Delta]] (CVD) | Running sum of delta; divergence vs price | Cumulative delta; divergence = price HH while CVD LH | trades |
 | [[Footprint]] | Bid/ask volume at each price inside each bar | Bin trades by price tick × bar | trades |
+| [[Liquidation Heatmap]] | Estimated prices where leveraged perp positions get force-closed | Rising OI × assumed leverage tiers, wiped when traded through (Bybit 5-min) | open interest |
 | [[Imbalance (Orderflow)]] | Diagonal ask vs bid ratio ≥ 3:1; stacked = 3+ levels | From footprint cells | trades |
 | [[Absorption]] | Heavy aggression with no price progress (passive side absorbs) | High abs(delta) and small range at a level, then reversal | trades |
 | [[Exhaustion]] | Aggression fading at an extreme | Declining volume and delta at successive highs/lows | trades |
 | [[Volume Profile]] | Volume by price: POC, VAH/VAL (70%), HVN/LVN | Histogram over session/range; value area algorithm | OHLCV (approx.) or trades |
+| [[Position Cost Distribution]] | Estimated price each share outstanding was last bought at: average cost, profit ratio, cost range | Volume handed over per bar as shares turn over; even spread over each bar's range (`ta/cost_distribution.py`) | daily OHLCV + share count |
 | [[VWAP]] | Volume-weighted average price; anchored VWAP from an event | Cumulative (P×V)/V from the anchor; σ bands | OHLCV |
 | [[Order Book and Liquidity Heatmap]] | Resting limit orders by price over time | L2 snapshots aggregated; beware spoofing | orderbook |
 | [[Open Interest and Funding]] | Derivatives positioning (crypto) | ΔOI with price → new longs/shorts vs covering | funding/OI |
@@ -34,7 +36,7 @@ Orderflow reads **who is aggressing** (market orders hitting bids or lifting off
 | [[Auction Market Theory]] (AMT) | Balance vs imbalance; acceptance vs rejection of value | Value-area overlap, 2-period acceptance, 80% rule (untested) | OHLCV |
 
 Notes with measured figures (2026-11-24, `scripts/concept_figures.py`): [[Delta]], [[Cumulative Volume Delta]],
-[[Footprint]], [[Imbalance (Orderflow)]], [[Absorption]], [[Exhaustion]], [[Volume Profile]], [[VWAP]],
+[[Footprint]], [[Imbalance (Orderflow)]], [[Absorption]], [[Exhaustion]], [[Volume Profile]], [[HVN and LVN]], [[VWAP]],
 [[Market Profile]], [[Delta Flow Profile]], [[Auction Market Theory]]. The framework that stacks them:
 [[Orochi Framework]].
 

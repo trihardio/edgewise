@@ -1,0 +1,30 @@
+/* Top-bar breaking-news bell and popover (components/BreakingNews.tsx). Tokens only. */
+.bk-btn { position: relative; width: 34px; height: 30px; display: grid; place-items: center; border-radius: var(--radius); color: var(--text-1); flex: none; }
+.bk-btn:hover { background: var(--hover); }
+.bk-badge {
+  position: absolute; top: 1px; right: 1px; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 8px;
+  background: var(--down); color: #fff; font-size: 10px; font-weight: 700; line-height: 16px; text-align: center;
+}
+.bk-pop {
+  position: fixed; inset: auto; top: calc(var(--top-h) + 2px); right: 12px; margin: 0;
+  width: min(460px, calc(100vw - 24px)); max-height: min(70vh, 640px); display: flex; flex-direction: column; padding: 0;
+  background: var(--raised); color: var(--text-1); border: 1px solid var(--line-strong); border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-pop);
+}
+.bk-pop:not(:popover-open) { display: none; }
+.bk-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s3); padding: 10px 14px; border-bottom: 1px solid var(--line); flex: none; }
+.bk-head h2 { font-size: var(--text-sm); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; margin: 0; }
+.bk-list { list-style: none; margin: 0; padding: 0; overflow-y: auto; min-height: 0; }
+.bk-list li + li { border-top: 1px solid var(--line); }
+.bk-list a { display: grid; gap: 4px; padding: 10px 14px; color: inherit; text-decoration: none; }
+.bk-list a:hover, .bk-list a:focus-visible { background: var(--hover); }
+.bk-list a[data-fresh] { box-shadow: inset 2px 0 0 var(--accent); }
+.bk-meta { display: flex; align-items: center; flex-wrap: wrap; gap: var(--s2); font-size: var(--text-xs); color: var(--mute); }
+.bk-chip {
+  height: 16px; padding: 0 6px; border-radius: 2px; line-height: 16px; letter-spacing: 0.04em; text-transform: uppercase;
+  color: var(--text-1); background: var(--accent-wash); box-shadow: inset 0 0 0 1px var(--accent-rule);
+}
+.bk-title { font-size: var(--text); line-height: 1.35; font-weight: 600; }
+.bk-basis { font-size: var(--text-xs); }
+.bk-empty { margin: 0; padding: 18px 14px; font-size: var(--text-sm); }
+.bk-foot { margin: 0; padding: 8px 14px; border-top: 1px solid var(--line); font-size: var(--text-xs); line-height: 1.4; flex: none; }

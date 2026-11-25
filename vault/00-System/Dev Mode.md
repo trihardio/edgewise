@@ -56,6 +56,23 @@ Three places, one loop. Everything is files, so every step can pick up where the
 4. When something can't run where Claude is, it goes into `RUN_ALL.md` and you say **run all**.
 
 ## Quirks
+- Saved app state outlives the code: `terminal.v1` in localStorage kept `equity` for idx/us/crypto only, so after forex and
+  commodities were added the Chart and Plan tabs crashed on `equity.commodity.replace` (2026-11-24). `store.ts load()` now
+  merges `equity` with the defaults; any new per-market field needs the same deep merge.
+- A server started from a Claude Code tab's shell (`make api` run by Claude) carries that tab's `CLAUDE_CODE_*` session
+  variables. Bot runs used to inherit them and send their permission prompts to that tab, where they waited forever
+  (D-031). `claude_cli` now strips them, but anything else that spawns `claude` must do the same.
 - macOS file names ignore case, so `report.ts` and `Report.tsx` in one folder resolve to the same module. Vite then
   serves the wrong file and the app goes blank ("does not provide an export named …"). Give such files different
   names (the Desk parser is `answer.ts` for this reason) and restart `make ui` if Vite keeps the stale path.
+- Home and the Chart view both use the class `.wl-row` for their watchlist rows. A Home rule written without scope squeezed
+  the ticker names out of the Chart watchlist (2026-11-24). Scope Home's rules to `.home-open.wl-row`, and check both views
+  after touching either.
+- Several Claude tabs share one working tree and one `uvicorn --reload` on port 8000. A tab that wires `App.tsx` before it
+  creates the view file makes Vite show "Failed to resolve import" for everyone (the `ScreenerView` overlay, 2026-11-24): wait
+  for the files, then run `npx tsc -b` before blaming your own change. The API hung twice that day: once for good (`kill -9`
+  the stuck process and restart it), once while another tab's heavy Screener load ran.
+- `uvicorn --reload --reload-dir src` restarts the API whenever any tab saves a `.py` file under `src/`. Work that runs
+  inside the API process (threads, in-memory jobs) dies with it, without a trace. Long jobs belong in their own process
+  that writes its progress to disk (stock batches do this since D-066; a 23:13 All IDX run died at 44/838 when another
+  tab saved `quant/optionsflow.py`).

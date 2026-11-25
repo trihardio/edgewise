@@ -17,10 +17,13 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import shutil
 import subprocess
 import tempfile
 import threading
+import time
+import uuid
 from collections.abc import Iterable, Iterator
 from datetime import UTC, datetime, timezone
 from pathlib import Path
@@ -29,7 +32,7 @@ from urllib.parse import urlparse
 
 import yaml
 
-from edgewise.core.registry import Bot, Registry, Subagent
+from edgewise.core.registry import KNOWLEDGE_USES, Bot, Registry, Subagent
 
 ROOT = Path(__file__).resolve().parents[3]
 WRITE_TOOLS = {"vault.write", "code.write"}
@@ -37,6 +40,10 @@ READ_SET = ["Read", "Glob", "Grep", "Bash", "WebSearch", "WebFetch"]
 WRITE_SET = READ_SET + ["Write", "Edit"]
 ALLOWED = ["Read", "Glob", "Grep", "WebSearch", "WebFetch", "Write", "Edit",
            "Bash(python -m edgewise *)", "Bash(.venv/bin/python -m edgewise *)", "Bash(make *)"]
+# A bot may never start another paid run (credit drain), install software, or build the shared ui/dist (SECURITY.md).
+DENIED = ["Bash(python -m edgewise agent *)", "Bash(.venv/bin/python -m edgewise agent *)", "Bash(make agent*)",
+          "Bash(make setup*)", "Bash(make ui-setup*)", "Bash(make desktop*)", "Bash(make run-all*)", "Bash(make ui-build*)",
+          "Bash(make sync-claude*)"]
 
 
 def settings() -> dict[str, Any]:
@@ -56,20 +63,53 @@ def _header(bot: Bot, sub: Subagent | None, reg: Registry) -> str:
     for t in tools:
         tool = reg.tools.get(t)
         lines.append(f"- {t} [{tool.status if tool else '?'}]: {tool.desc if tool else ''}")
-    lines.append("Working commands today: `python -m edgewise validate|backtest|new-strategy …` (see docs/strategy-dsl.md); "
-                 "`python -m edgewise news us|idx|crypto` or `news SYMBOL --hours 72` (headlines, JSON); "
-                 "`python -m edgewise fundamentals SYMBOL` (statements, ratios, valuation, next earnings, JSON).")
+    lines.append("Working commands today: `.venv/bin/python -m edgewise validate|backtest|new-strategy …` (see docs/strategy-dsl.md); "
+                 "`.venv/bin/python -m edgewise news us|idx|crypto` or `news SYMBOL --hours 72` (headlines, JSON); "
+                 "`.venv/bin/python -m edgewise fundamentals SYMBOL` (statements, ratios, valuation, next earnings, JSON); "
+                 "`.venv/bin/python -m edgewise pack SYMBOL` (the research data pack: prices, cost distribution, flows, JSON); "
+                 "`.venv/bin/python -m edgewise range NQ|NDX|ES|SPX|RTY|GC|CL|BTC|IHSG [--equity N --stop-pct 50 --contract MNQ]` "
+                 "(next session's high-low range forecast with its out-of-sample record, and the size under config/risk.yaml; JSON); "
+                 "`.venv/bin/python -m edgewise hunt --market idx|crypto|all`, `hunt-decide RUN_ID SYMBOL take|skip --reason …`, "
+                 "`hunt-learn` and `grades` (the Screener's paper hunt, its final calls, its learning loop, strategy grades; JSON).")
+    lines += knowledge_lines(reg, sub or bot)
+    lines.append(SPEED_RULES)
     return "\n".join(lines)
 
 
-def agents_json(reg: Registry, bot: Bot, model: str | None = None, borrowed: bool = True) -> dict[str, dict[str, Any]]:
+def knowledge_lines(reg: Registry, agent: Bot | Subagent) -> list[str]:
+    """The vault notes for this agent's role (its `knowledge:` plus its tools' `notes:`), grouped by how it may use them.
+    Names only: a note is read when the task touches it, so the prompt stays short."""
+    groups: dict[str, list[str]] = {}
+    for name, use, _ in reg.knowledge_of(agent):
+        groups.setdefault(use, []).append(name)
+    if not groups:
+        return []
+    out = ["Knowledge for your role (vault notes; open one with Glob `vault/**/<name>.md` when the task touches it, "
+           "not all of them). How you may use each group:"]
+    out += [f"- {use}, {KNOWLEDGE_USES.get(use, '')}: {', '.join(names)}" for use, names in groups.items()]
+    return out
+
+
+# Rassam waits on the Desk while a bot works. The slow runs went to web scraping (one RAJA run made 112 page fetches)
+# and to shell commands that are refused anyway.
+SPEED_RULES = """Speed rules (someone is watching this run live):
+- Data first: if a data pack file is named, read it before anything else and treat its numbers as the source. Then the
+  `.venv/bin/python -m edgewise …` commands above. Use the web only for what those lack.
+- Web budget for your whole job: at most 6 searches and 8 page fetches. Skip PDFs. Stop once you have what was asked.
+- Shell: use `python -m edgewise …` and `make …`. Other commands may be refused, and exploring the repo (ls, find, cat,
+  python -c) wastes the run: use Read, Glob and Grep, and only for files your instructions name.
+- Answer with the facts, numbers and sources that were asked for, no preamble."""
+
+
+def agents_json(reg: Registry, bot: Bot, model: str | None = None, borrowed: bool = True, note: str = "") -> dict[str, dict[str, Any]]:
     """`model` overrides every subagent's model for one run (cost control); None keeps agent definitions.
-    Borrowed subagents (another bot's, listed as `bot.subagent`) keep their owner's name, e.g. research-fundamentals."""
+    Borrowed subagents (another bot's, listed as `bot.subagent`) keep their owner's name, e.g. research-fundamentals.
+    `note` is added to every subagent's prompt for this run (the data pack's path)."""
     out = {}
     for sub in [*bot.subagents.values(), *(bot.borrowed.values() if borrowed else [])]:
         out[_claude_name(sub.bot, sub.name)] = {
             "description": sub.description,
-            "prompt": _header(bot, sub, reg) + "\n\n" + sub.prompt,
+            "prompt": _header(bot, sub, reg) + "\n\n" + sub.prompt + (f"\n\n{note}" if note else ""),
             "tools": WRITE_SET if WRITE_TOOLS & set(sub.tools) else READ_SET,
             "model": model or sub.model,
         }
@@ -95,21 +135,156 @@ def system_prompt(reg: Registry, bot: Bot, report: bool = False) -> str:
     return "\n\n".join(parts)
 
 
-def _command(reg: Registry, bot: Bot, task: str, model: str | None, report: bool, stream: bool = False) -> tuple[list[str], dict[str, str], dict[str, Any]]:
-    """The `claude -p` command for one bot run, the environment to run it in, and the agent settings.
-    `stream` asks for one JSON event per line (needs --verbose), which the Desk's live view reads."""
-    cfg = settings()
-    fmt = ["--output-format", "stream-json", "--verbose"] if stream else ["--output-format", "json"]
-    cmd = ["claude", "-p", task, *fmt, "--model", model or bot.model,
-           "--append-system-prompt", system_prompt(reg, bot, report),
-           "--agents", json.dumps(agents_json(reg, bot, model)),
-           "--permission-mode", cfg.get("permission_mode", "acceptEdits"),
-           "--allowedTools", ",".join(ALLOWED)]
-    env = os.environ.copy()
+def _clean_env(cfg: dict[str, Any]) -> dict[str, str]:
+    """The environment a bot runs in: ours, minus anything that ties it to another Claude Code session.
+    Why (2026-11-24): the API was started from a VS Code Claude tab, so every bot inherited CLAUDE_CODE_CHILD_SESSION,
+    CLAUDE_CODE_SESSION_ATTENDED and that tab's messaging socket. It then sent its permission prompts to that tab and
+    waited on them forever ("Running a command" for 17+ minutes). Auth variables are kept."""
+    keep = {"CLAUDE_CODE_OAUTH_TOKEN", "CLAUDE_CODE_USE_BEDROCK", "CLAUDE_CODE_USE_VERTEX", "CLAUDE_CODE_USE_FOUNDRY"}
+    drop = {"CLAUDECODE", "CLAUDE_PID", "CLAUDE_EFFORT", "CLAUDE_AGENT_SDK_VERSION", "AI_AGENT", "MCP_CONNECTION_NONBLOCKING"}
+    env = {k: v for k, v in os.environ.items()
+           if k in keep or not (k in drop or k.startswith(("CLAUDE_CODE_", "VSCODE_")))}
     if cfg.get("backend", "claude-subscription") == "claude-subscription":
         for k in ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN"):
             env.pop(k, None)
-    return cmd, env, cfg
+    venv = ROOT / ".venv" / "bin"
+    if venv.is_dir():  # so the prompts' `python -m edgewise …` is the project's Python (the API's PATH may have no python)
+        env["PATH"] = f"{venv}{os.pathsep}{env.get('PATH', '')}"
+    return env
+
+
+def _command(reg: Registry, bot: Bot, task: str, model: str | None, report: bool, stream: bool = False,
+             note: str = "") -> tuple[list[str], dict[str, str], dict[str, Any]]:
+    """The `claude -p` command for one bot run, the environment to run it in, and the agent settings.
+    `stream` asks for one JSON event per line (needs --verbose), which the Desk's live view reads. `note` (the data pack's
+    path) goes to the bot and every subagent.
+    Isolation: only this project's settings load (`--setting-sources project`: none of the personal plugins, hooks or
+    "auto" permission mode), no MCP servers, no skills, and a tool call that would need approval is refused at once
+    (`--permission-prompts none`) instead of waiting for an answer nobody gives."""
+    cfg = settings()
+    fmt = ["--output-format", "stream-json", "--verbose"] if stream else ["--output-format", "json"]
+    cmd = ["claude", "-p", task + (f"\n\n{note}" if note else ""), *fmt, "--model", model or bot.model,
+           "--append-system-prompt", system_prompt(reg, bot, report),
+           "--agents", json.dumps(agents_json(reg, bot, model, note=note)),
+           "--permission-mode", cfg.get("permission_mode", "acceptEdits"),
+           "--permission-prompts", "none",
+           "--setting-sources", "project", "--strict-mcp-config", "--disable-slash-commands",
+           "--allowedTools", ",".join(ALLOWED), "--disallowedTools", ",".join(DENIED)]
+    return cmd, _clean_env(cfg), cfg
+
+
+# ── the data pack: numbers fetched before the bot starts, so its team reads one file instead of the web ──────────────
+
+_EXCH = re.compile(r"\b(IDX|NASDAQ|NYSE|AMEX|BINANCE|BYBIT|FX|TVC|COMEX|NYMEX|CBOT|ICEUS):([A-Z0-9.!]{1,20})(?![A-Z0-9.!])")
+_OTHER_MARKET = re.compile(r"\bidx\b|\bsaham\b|\bstocks?\b|\bshares?\b|\bcrypto|\bcoins?\b|\btokens?\b|\$")
+
+
+def _macro_alias(low: str) -> str | None:
+    """A forex or commodity named in plain words ("analyse gold", "is oil a buy", "eur/usd"), from the aliases in
+    config/universe/. Only when nothing points at another market, so "oil stocks on IDX" stays an IDX task."""
+    if _OTHER_MARKET.search(low):
+        return None
+    try:
+        from edgewise.data import instruments
+
+        words = set(re.findall(r"[a-z]+", low.replace("/", "")))
+        for market in ("commodity", "forex"):
+            for r in instruments.rows(market):
+                if words & {a.lower() for a in r["aliases"] if len(a) >= 3}:
+                    return str(r["symbol"])
+    except Exception:  # noqa: BLE001, S110 (no universe file: no macro symbol)
+        pass
+    return None
+_DOLLAR = re.compile(r"\$([A-Za-z][A-Za-z0-9]{0,11})\b")
+PACKS = ROOT / "data" / "cache" / "packs"
+
+
+# Bots that build and test strategies from files: a research pack is useless to them, and paths such as
+# strategies/ict-silver-bullet.yaml would otherwise look like a request about silver (COMEX:SI1!).
+NO_PACK = {"strategy-lab"}
+
+
+def find_symbol(task: str) -> str | None:
+    """The one symbol a task is about, TradingView style, or None. "IDX:RAJA" as written; "$RAJA" (or "$raja") looked up
+    in the symbol catalogue, in IDX first when the task says idx/indonesia, among crypto when it says crypto/coin."""
+    if m := _EXCH.search(task.upper()):
+        return f"{m[1]}:{m[2]}"
+    m = _DOLLAR.search(task)
+    if not m:
+        return _macro_alias(task.lower())
+    t, low = m[1].upper(), task.lower()
+    prefix = "IDX:" if re.search(r"\bidx\b|indonesia|\bihsg\b|\.jk\b", low) else ""
+    try:  # a failed lookup only means no pack, never a failed run
+        # the catalogue loads exchange lists: only paid for when a task names a ticker
+        from edgewise.data import symbols
+
+        hits = symbols.search(prefix + t, watch=[], limit=5)
+        if re.search(r"crypto|coin|token|usdt\b", low):
+            hits = [h for h in hits if h.get("market") == "crypto"] or hits
+        for h in hits:
+            if h.get("ticker") in (t, t + "USDT"):
+                return str(h["symbol"])
+        if hits and hits[0].get("market") in ("forex", "commodity"):  # "$XAU", "$GOLD": the alias ranks first
+            return str(hits[0]["symbol"])
+    except Exception:  # noqa: BLE001, S110
+        pass
+    # the catalogue holds ~45 IDX names; any 4-letter code in a task that says IDX is still an IDX ticker
+    return f"IDX:{t}" if prefix and re.fullmatch(r"[A-Z]{4}", t) else None
+
+
+def build_pack(symbol: str) -> Path:
+    """The pack file for `symbol`: the research pack (edgewise.research.pack, owned by the Research report) when it
+    exists, else a light one with fundamentals and the last 72 hours of headlines."""
+    try:
+        from edgewise.research import pack
+        return Path(pack.write(symbol))
+    except Exception:  # noqa: BLE001, S110 (a bad symbol or a down source: the light pack below still helps)
+        pass
+    from edgewise.data import fundamentals, news
+    out: dict[str, Any] = {"symbol": symbol, "fetched_at": datetime.now(UTC).isoformat(timespec="seconds"),
+                           "source": "Edgewise light pack: Yahoo fundamentals + headlines (free sources)"}
+    try:
+        out["fundamentals"] = fundamentals.get(symbol)
+    except Exception as e:  # noqa: BLE001 (crypto has none; a source can be down)
+        out["fundamentals"] = {"error": str(e)[:200]}
+    try:
+        out["news"] = news.search(symbol, hours=72, limit=15)
+    except Exception as e:  # noqa: BLE001
+        out["news"] = {"error": str(e)[:200]}
+    if all(isinstance(out[k], dict) and "error" in out[k] for k in ("fundamentals", "news")):
+        raise ValueError(f"no data for {symbol}: {out['fundamentals']['error'][:120]}")  # an empty pack would mislead the bot
+    path = PACKS / f"{symbol.replace(':', '-')}.lite.json"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(out, indent=1, default=str), encoding="utf-8")
+    return path
+
+
+def pack_note(symbol: str, path: Path) -> str:
+    rel = str(path).replace(str(ROOT) + "/", "")
+    return (f"Data pack for {symbol}: `{rel}` (fetched by Edgewise {datetime.now(UTC):%H:%M} UTC from free sources). "
+            "Read it first. Pass this path to every teammate you brief. Don't re-derive its numbers from the web.")
+
+
+def prefetch(task: str, wait: float = 25.0, symbol: str | None = None) -> tuple[str | None, Path | None, str]:
+    """(symbol, pack path, error) for a task (pass `symbol` when it is already known). Bounded: a slow source costs at
+    most `wait` seconds, then the bot starts without a pack."""
+    symbol = symbol or find_symbol(task)
+    if symbol is None:
+        return None, None, ""
+    box: dict[str, Any] = {}
+
+    def work() -> None:
+        try:
+            box["path"] = build_pack(symbol)
+        except Exception as e:  # noqa: BLE001
+            box["error"] = str(e)[:200]
+
+    t = threading.Thread(target=work, daemon=True)
+    t.start()
+    t.join(wait)
+    if "path" in box:
+        return symbol, box["path"], ""
+    return symbol, None, box.get("error", f"took longer than {wait:.0f}s")
 
 
 def run_bot(bot_id: str, task: str, *, dry_run: bool = False, timeout: int = 1800,
@@ -122,7 +297,11 @@ def run_bot(bot_id: str, task: str, *, dry_run: bool = False, timeout: int = 180
     bot = reg.bots.get(bot_id)
     if bot is None:
         raise ValueError(f"unknown bot '{bot_id}'. Options: {', '.join(reg.bots)}")
-    cmd, env, cfg = _command(reg, bot, task, model, report)
+    note = ""
+    if not dry_run and bot.id not in NO_PACK:
+        symbol, path, _ = prefetch(task)
+        note = pack_note(symbol, path) if symbol and path else ""
+    cmd, env, cfg = _command(reg, bot, task, model, report, note=note)
     if dry_run:
         shown = [c if len(c) < 120 else c[:117] + "…" for c in cmd]
         return {"ok": True, "backend": cfg.get("backend"), "cmd": shown,
@@ -143,6 +322,29 @@ def run_bot(bot_id: str, task: str, *, dry_run: bool = False, timeout: int = 180
         log.write_text(json.dumps({"bot": bot_id, "task": task, "started": started.isoformat(),
                                    "returncode": proc.returncode, "output": data}, indent=2, default=str))
     return data
+
+
+def ask(prompt: str, system: str, *, model: str = "haiku", timeout: int = 120) -> dict[str, Any]:
+    """One small question, no tools, no bot: for app features that need a few sentences (the news summary). Runs in an
+    empty folder with its own short system prompt, so neither CLAUDE.md nor the default system prompt is sent: the
+    call costs the prompt and the answer, nothing more. Returns {"text", "cost_usd", "duration_s"} or raises."""
+    if not shutil.which("claude"):
+        raise RuntimeError("Claude Code CLI not found. Install Claude Code, run `claude` once and /login.")
+    cfg = settings()
+    cwd = ROOT / "data" / "cache" / "claude-ask"
+    cwd.mkdir(parents=True, exist_ok=True)
+    cmd = ["claude", "-p", prompt, "--model", model, "--output-format", "json", "--system-prompt", system,
+           "--tools", "", "--setting-sources", "project", "--strict-mcp-config", "--disable-slash-commands",
+           "--permission-prompts", "none", "--no-session-persistence"]
+    proc = subprocess.run(cmd, env=_clean_env(cfg), cwd=cwd, capture_output=True, text=True, timeout=timeout, check=False)
+    try:
+        data = json.loads(proc.stdout)
+    except json.JSONDecodeError:
+        data = {}
+    text = str(data.get("result") or "").strip()
+    if proc.returncode != 0 or data.get("is_error") or not text:
+        raise RuntimeError((text or proc.stderr.strip() or "the Claude CLI gave no answer")[-300:])
+    return {"text": text, "cost_usd": data.get("total_cost_usd"), "duration_s": round((data.get("duration_ms") or 0) / 1000, 1)}
 
 
 # ── live view: what a running bot is doing, for the Desk ─────────────────────
@@ -189,7 +391,8 @@ def describe_tool(name: str, inp: dict[str, Any]) -> dict[str, Any]:
 def normalize_stream(lines: Iterable[str]) -> Iterator[dict[str, Any]]:
     """Claude Code's `--output-format stream-json` lines to the Desk's events: step (a tool call starts), step_done, think,
     say (the bot is writing; only the length, never the text) and, last, result. Events from a teammate carry its name
-    in `sub`. Lines that are not JSON, and event types we do not use (hooks, init, rate limits), are skipped."""
+    in `sub`. Lines that are not JSON, and event types we do not use (hooks, init, rate limits), are skipped; so is a
+    line of an unexpected shape (a system event's `message` can be plain text): one odd line must not end the run."""
     teammates: dict[str, str] = {}  # id of an Agent call -> the teammate it started
     for line in lines:
         try:
@@ -198,35 +401,66 @@ def normalize_stream(lines: Iterable[str]) -> Iterator[dict[str, Any]]:
             continue
         if not isinstance(ev, dict):
             continue
-        kind = ev.get("type")
-        sub = teammates.get(ev.get("parent_tool_use_id") or "")
-        content = (ev.get("message") or {}).get("content")
-        blocks = [b for b in content if isinstance(b, dict)] if isinstance(content, list) else []
-        if kind == "assistant":
-            for b in blocks:
-                if b.get("type") == "tool_use":
-                    info = describe_tool(str(b.get("name", "")), b.get("input") or {})
-                    if info.get("child"):
-                        teammates[str(b.get("id"))] = info["child"]
-                    yield {"type": "step", "id": b.get("id"), "tool": b.get("name"), "sub": sub,
-                           **{k: v for k, v in info.items() if k != "child"}}
-                elif b.get("type") == "thinking":
-                    yield {"type": "think", "sub": sub}
-                elif b.get("type") == "text" and str(b.get("text", "")).strip():
-                    yield {"type": "say", "chars": len(str(b["text"])), "sub": sub}
-        elif kind == "user":
-            for b in blocks:
-                if b.get("type") == "tool_result":
-                    yield {"type": "step_done", "id": b.get("tool_use_id"), "ok": not b.get("is_error")}
-        elif kind == "result":
-            yield {"type": "result", "ok": ev.get("subtype") == "success" and not ev.get("is_error"),
-                   "result": str(ev.get("result", "")), "duration_s": round((ev.get("duration_ms") or 0) / 1000, 1),
-                   "cost_usd": ev.get("total_cost_usd"), "raw": ev}
+        try:
+            yield from _events(ev, teammates)
+        except (AttributeError, TypeError, ValueError, KeyError):
+            continue
 
 
-def stream_bot(bot_id: str, task: str, *, model: str | None = None, report: bool = False, timeout: int = 1800) -> Iterator[dict[str, Any]]:
+def _events(ev: dict[str, Any], teammates: dict[str, str]) -> Iterator[dict[str, Any]]:
+    """The Desk events of one stream-json line (see normalize_stream)."""
+    kind = ev.get("type")
+    sub = teammates.get(str(ev.get("parent_tool_use_id") or ""))
+    msg = ev.get("message")
+    content = msg.get("content") if isinstance(msg, dict) else None
+    blocks = [b for b in content if isinstance(b, dict)] if isinstance(content, list) else []
+    if kind == "assistant":
+        for b in blocks:
+            if b.get("type") == "tool_use":
+                info = describe_tool(str(b.get("name", "")), b.get("input") or {})
+                if info.get("child"):
+                    teammates[str(b.get("id"))] = info["child"]
+                yield {"type": "step", "id": b.get("id"), "tool": b.get("name"), "sub": sub,
+                       **{k: v for k, v in info.items() if k != "child"}}
+            elif b.get("type") == "thinking":
+                yield {"type": "think", "sub": sub}
+            elif b.get("type") == "text" and str(b.get("text", "")).strip():
+                yield {"type": "say", "chars": len(str(b["text"])), "sub": sub}
+    elif kind == "user":
+        for b in blocks:
+            if b.get("type") == "tool_result":
+                yield {"type": "step_done", "id": b.get("tool_use_id"), "ok": not b.get("is_error")}
+    elif kind == "result":
+        yield {"type": "result", "ok": ev.get("subtype") == "success" and not ev.get("is_error"),
+               "result": str(ev.get("result", "")), "duration_s": round((ev.get("duration_ms") or 0) / 1000, 1),
+               "cost_usd": ev.get("total_cost_usd"), "raw": ev}
+
+
+RUNS: dict[str, dict[str, Any]] = {}  # live runs by id: {"stop": Event, "proc": Popen | None}, for the Stop button
+
+
+def stop_run(run_id: str) -> bool:
+    """Stop a live run, also while its data pack is still being fetched. False when no run has that id."""
+    rec = RUNS.get(run_id)
+    if rec is None:
+        return False
+    rec["stop"].set()
+    if rec["proc"] is not None:
+        rec["proc"].kill()
+    return True
+
+
+def _span(seconds: int) -> str:
+    return f"{seconds // 60} minutes" if seconds >= 120 else f"{seconds} seconds"
+
+
+def stream_bot(bot_id: str, task: str, *, model: str | None = None, report: bool = False, timeout: int = 1800,
+               stall: int | None = None) -> Iterator[dict[str, Any]]:
     """Run a bot like run_bot, but yield what it does as it goes (see normalize_stream). Always ends with a `result` or an
-    `error` event. Closing the generator stops the Claude process."""
+    `error` event. Closing the generator stops the Claude process.
+    Before the bot starts, the data pack for the symbol the task names is fetched (a `step` the Desk shows).
+    `stall`: seconds without a single event before the run is stopped as stuck (default `agents.stall_seconds`, 600 =
+    the longest a single shell command may run, so a working run is never cut)."""
     reg = Registry.load(ROOT)
     bot = reg.bots.get(bot_id)
     if bot is None:
@@ -234,26 +468,82 @@ def stream_bot(bot_id: str, task: str, *, model: str | None = None, report: bool
     if not shutil.which("claude"):
         yield {"type": "error", "status": 502, "message": "Claude Code CLI not found. Install Claude Code, run `claude` once and /login with your Claude subscription."}
         return
-    cmd, env, cfg = _command(reg, bot, task, model, report, stream=True)
+    run_id = uuid.uuid4().hex[:12]
+    rec: dict[str, Any] = {"stop": threading.Event(), "proc": None}
+    RUNS[run_id] = rec
+    try:
+        yield {"type": "start", "bot": bot_id, "model": model or bot.model, "team": list(bot.subagents), "run_id": run_id}
+        yield from _stream(reg, bot, task, model, report, timeout, stall, run_id, rec)
+    finally:
+        RUNS.pop(run_id, None)
+        if rec["proc"] is not None and rec["proc"].poll() is None:
+            rec["proc"].kill()
+
+
+def _stream(reg: Registry, bot: Bot, task: str, model: str | None, report: bool, timeout: int, stall: int | None,
+            run_id: str, rec: dict[str, Any]) -> Iterator[dict[str, Any]]:
+    """The body of stream_bot, after its `start` event. `rec["stop"]` is set by the Stop button."""
     started = datetime.now(UTC)
-    yield {"type": "start", "bot": bot_id, "model": model or bot.model, "team": list(bot.subagents)}
+    note = ""
+    symbol = None if bot.id in NO_PACK else find_symbol(task)
+    if symbol is not None:
+        yield {"type": "step", "id": "pack", "tool": "pack", "kind": "crawl", "label": "Gathering the data pack",
+               "detail": "fundamentals, prices and headlines from free sources", "sub": None}
+        _, path, why = prefetch(task, symbol=symbol)
+        note = pack_note(symbol, path) if path else ""
+        yield {"type": "step_done", "id": "pack", "ok": bool(note), **({"detail": why} if why else {})}
+    if rec["stop"].is_set():
+        yield {"type": "error", "status": 499, "message": "You stopped the run."}
+        return
+    cmd, env, cfg = _command(reg, bot, task, model, report, stream=True, note=note)
+    stall = stall or int(cfg.get("stall_seconds", 600))
     with tempfile.TemporaryFile("w+") as err:  # the CLI's own messages, read only if the run fails
-        proc = subprocess.Popen(cmd, env=env, cwd=ROOT, stdout=subprocess.PIPE, stderr=err, text=True, bufsize=1)
-        timed_out = threading.Event()
-        timer = threading.Timer(timeout, lambda: (timed_out.set(), proc.kill()))
-        timer.start()
+        proc = subprocess.Popen(cmd, env=env, cwd=ROOT, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=err,
+                                text=True, bufsize=1)
+        rec["proc"] = proc
+        if rec["stop"].is_set():  # Stop pressed between the check above and the start
+            proc.kill()
+        timed_out, stalled = threading.Event(), threading.Event()
+        last = [time.monotonic()]
+
+        start_t = time.monotonic()
+
+        def watch() -> None:  # the whole run is capped at `timeout`; a run with no events for `stall` seconds is stuck
+            while proc.poll() is None:
+                now = time.monotonic()
+                flag = timed_out if now - start_t > timeout else stalled if now - last[0] > stall else None
+                if flag is not None:
+                    flag.set()
+                    proc.kill()
+                    return
+                time.sleep(1)
+
+        def lines() -> Iterator[str]:
+            for raw in proc.stdout:  # type: ignore[union-attr]
+                last[0] = time.monotonic()
+                yield raw
+
+        threading.Thread(target=watch, daemon=True).start()
         final: dict[str, Any] | None = None
+        doing = "starting up"  # the last thing the bot began, for the stuck message
         try:
-            for ev in normalize_stream(proc.stdout):  # type: ignore[arg-type]
+            for ev in normalize_stream(lines()):
                 if ev["type"] == "result":
                     final = ev
-                else:
-                    yield ev
+                    continue
+                if ev["type"] == "step":
+                    doing = f"{ev['label']} ({ev['detail']})" if ev.get("detail") else ev["label"]
+                yield ev
             proc.wait()
         finally:
-            timer.cancel()
             if proc.poll() is None:
                 proc.kill()
+        if rec["stop"].is_set() and final is None:  # an answer that landed just before Stop still counts
+            yield {"type": "error", "status": 499, "message": "You stopped the run."}
+            return
+        if stalled.is_set():
+            yield {"type": "error", "status": 504, "message": f"No progress for {_span(stall)} while: {doing}. The run was stopped as stuck."}
+            return
         if timed_out.is_set():
             yield {"type": "error", "status": 504, "message": "The bot run timed out. Try a narrower task."}
             return
@@ -262,9 +552,9 @@ def stream_bot(bot_id: str, task: str, *, model: str | None = None, report: bool
             yield {"type": "error", "status": 502, "message": "The bot run failed: " + (err.read().strip()[-300:] or "the Claude CLI exited without an answer")}
             return
         if cfg.get("log_runs", True):
-            log = ROOT / settings_path("run_logs") / f"{started:%Y%m%d-%H%M%S}-{bot_id}.json"
+            log = ROOT / settings_path("run_logs") / f"{started:%Y%m%d-%H%M%S}-{bot.id}.json"
             log.parent.mkdir(parents=True, exist_ok=True)
-            log.write_text(json.dumps({"bot": bot_id, "task": task, "started": started.isoformat(),
+            log.write_text(json.dumps({"bot": bot.id, "task": task, "started": started.isoformat(),
                                        "returncode": proc.returncode, "output": final["raw"]}, indent=2, default=str))
         yield {k: v for k, v in final.items() if k != "raw"}
 

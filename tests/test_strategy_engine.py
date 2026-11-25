@@ -21,18 +21,30 @@ CALLS = [
     "fvg_bull(10)", "fvg_bear(10)", "in_fvg_bull(20)", "in_fvg_bear(20)", "discount(50)", "premium(50)",
     "wma(close,20)", "hma(close,20)", "dema(close,20)", "tema(close,20)", "macd(close)", "macd_hist(close)",
     "adx(14)", "plus_di()", "supertrend()", "supertrend_dir()", "tenkan()", "kijun()", "senkou_a()",
-    "senkou_b()", "donchian_upper(20)", "linreg_slope(close,20)", "stoch_k()", "stoch_d()", "cci()",
+    "senkou_b()", "donchian_upper(20)", "linreg_slope(close,20)", "stoch_k()", "stoch_d()", "stoch_rsi_k(close)", "stoch_rsi_d(close)", "cci()",
     "williams_r()", "roc(close)", "keltner_upper()", "hist_vol(close)", "bb_width(close)", "squeeze()",
     "obv()", "mfi()", "cmf()", "avwap('D')", "rvol()", "bar_delta()", "cvd()", "poc(60,20)", "pdh()",
     "pdl()", "pwh()", "pivot('r1')", "fib(0.618, 100)", "fib_ext(1.618, 100)", "equal_highs()",
     "equal_lows()", "zscore(close,20)", "pct_rank(close,50)", "efficiency(close,10)", "ha_close()",
-    "session('london')", "hour('Asia/Jakarta')",
+    "session('london')", "hour('Asia/Jakarta')", "day_high()", "day_low('America/New_York')",
     # zones and levels (ta/zones.py)
     "in_ob_bull(3)", "in_ob_bear(3)", "in_demand(1.2)", "in_supply(1.2)", "support(5)", "resistance(5)",
     "near_support(5)", "near_resistance(5)", "sr_flip_bull(5)", "sr_flip_bear(5)", "breakout_retest_bull(3)",
     "breakout_retest_bear(3)", "cisd_bull()", "cisd_bear(2)", "fib_retrace(5)", "fib_retrace(5, 'down')",
     "in_fib_zone(0.5, 0.618, 5)", "golden_zone(5)", "fib75(5, 'down')", "poi_bull(3)", "poi_bear(3, 10)",
     "aoi_bull()", "aoi_bear()",
+    # range-based volatility (ta/volatility.py)
+    "parkinson_vol(20)", "gk_vol(20)", "rs_vol(20)", "gkyz_vol(20)", "yz_vol(20, 8760)",
+    # candlesticks and trend lines (ta/candles.py, ta/lines.py)
+    "candle('dark_cloud')", "candle('doji')", "candle('dragonfly_doji')", "candle('engulfing_bear')",
+    "candle('engulfing_bull')", "candle('evening_star')", "candle('gravestone_doji')", "candle('hammer')",
+    "candle('hanging_man')", "candle('inverted_hammer')", "candle('marubozu_bear')", "candle('marubozu_bull')",
+    "candle('morning_star')", "candle('piercing')", "candle('shooting_star')", "candle('spinning_top')",
+    "candle('three_black_crows')", "candle('three_white_soldiers')", "candle('tweezer_bottom')",
+    "candle('tweezer_top')", "candle('hammer', 0)", "body_pct()", "shadow_ratio()", "range_norm(14)",
+    "trendline('up', 5)", "trendline('down', 3)",
+    # harmonic and AB=CD zones (ta/harmonic.py)
+    "harmonic_zone('bull', 3)", "harmonic_zone('bear', 3)", "abcd('bull', 3)", "abcd('bear', 3)",
 ]
 
 
@@ -173,3 +185,40 @@ def test_fib_retrace_up_leg_measures_from_the_swing_high():
     r = fib_retrace(df, n=3).dropna()
     assert not r.empty and (r >= 0).all()
 
+
+
+def test_oos_equity_leaves_out_a_trade_entered_in_sample():
+    """A trade entered before the cut counts in-sample, so its gain after the cut must not move OOS return/drawdown."""
+    idx = pd.date_range("2024-01-01", periods=10, freq="D", tz="UTC")
+    equity = pd.Series([100, 100, 100, 100, 100, 100, 105, 110, 110, 112.0], index=idx)  # cut at bar 7 (30% OOS)
+    trades = pd.DataFrame({"entry_time": [idx[5], idx[8]], "exit_time": [idx[7], idx[9]], "pnl": [10.0, 2.0], "r": [1.0, 0.2]})
+    (t_is, _), (t_oos, e_oos), cut = metrics.split_is_oos(trades, equity, 0.3)
+    assert cut == idx[7] and len(t_is) == 1 and len(t_oos) == 1
+    assert e_oos.index[0] == idx[7]  # the in-sample trade exits on the cut bar: nothing to skip
+    longer = trades.assign(exit_time=[idx[8], idx[9]])  # in-sample trade still open past the cut: OOS waits for its exit
+    (_, e_is2), (_, e_oos2), _ = metrics.split_is_oos(longer, equity, 0.3)
+    assert e_oos2.index[0] == idx[8] and e_is2.index[-1] == idx[7]
+
+
+def test_abcd_zone_fires_where_cd_equals_ab():
+    """A 110 high, B 100 low, C 106 high (0.6 of AB), then a fall: the bullish D zone is 106 - 10 x (1.0..1.272) =
+    93.28..96. It must fire only once price trades into that band, and only after C is a confirmed swing."""
+    path = [104, 107, 110, 107, 104, 100, 103, 106, 104, 102, 100, 98, 96.5, 95.5, 94, 97]
+    idx = pd.date_range("2024-01-01", periods=len(path), freq="h", tz="UTC")
+    c = pd.Series(path, index=idx, dtype=float)
+    df = pd.DataFrame({"open": c, "high": c + 0.1, "low": c - 0.1, "close": c, "volume": 1.0})
+    hit = Evaluator(df).eval("abcd('bull', 1)")
+    assert list(np.flatnonzero(hit)) == [13, 14]          # 95.5 and 94 are in the zone; 96.5 is just above it
+    assert not Evaluator(df).eval("abcd('bear', 1)").any()
+
+
+def test_trades_carry_mfe_and_mae_in_r():
+    """MFE/MAE come from the bars while open; an intrabar stop caps MAE at -1R (the rest of the bar came after)."""
+    spec = load_spec("strategies/examples/ema-pullback.yaml")
+    res = engine.run(spec, synthetic("mfe", "4h", n=1500), "SYNTH:mfe", costs=engine.Costs(0, 0, 0, 0))
+    t = res.trades
+    assert {"mfe_r", "mae_r"} <= set(t.columns) and len(t) > 5
+    assert (t["mfe_r"] >= t["r"] - 1e-9).all() and (t["mae_r"] <= t["r"] + 1e-9).all()   # the exit lies between them
+    assert (t["mfe_r"] >= -1e-9).all() and (t["mae_r"] <= 1e-9).all()
+    stops = t[t["reason"] == "stop"]
+    assert len(stops) == 0 or (stops["mae_r"] >= -1 - 1e-9).all()

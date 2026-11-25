@@ -58,3 +58,10 @@ export function fmtSpan(secs: number): string {
   if (h) return m ? `${h}h ${m}m` : `${h}h`
   return `${m}m`
 }
+
+/** Decimals a price label needs: the tick's own decimal places (25 -> 0, 2.5 -> 1, 0.25 -> 2, 0.0001 -> 4); 2 when unknown. */
+export const decimalsOf = (tick: number | null) => {
+  if (!tick) return 2
+  for (let d = 0; d < 8; d++) if (Math.abs(tick * 10 ** d - Math.round(tick * 10 ** d)) < 1e-9) return d
+  return 8
+}

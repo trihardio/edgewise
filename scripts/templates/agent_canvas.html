@@ -8,7 +8,7 @@
   :root {
     --bg: #262627; --dot: #3b3b3d; --node: #323335; --stroke: #6e6e72; --text: #ececec;
     --muted: #9b9ba0; --edge: #8f8f94; --attach: #77777c; --sel: #ff7a59; --panel: #1e1e20;
-    --c-trigger: #ff6d5a; --c-agent: #a78bfa; --c-sub: #e9e9e9; --c-bot: #5eead4; --c-workflow: #fbbf24;
+    --c-knowledge: #93c5fd; --c-trigger: #ff6d5a; --c-agent: #a78bfa; --c-sub: #e9e9e9; --c-bot: #5eead4; --c-workflow: #fbbf24;
     --c-router: #60a5fa; --c-merge: #94a3b8; --c-gate: #4ade80; --c-output: #94a3b8;
   }
   * { box-sizing: border-box; }
@@ -71,6 +71,7 @@
   <label class="tg"><input type="checkbox" id="l-model" checked>Models</label>
   <label class="tg"><input type="checkbox" id="l-tool">Tools</label>
   <label class="tg"><input type="checkbox" id="l-memory" checked>Memory</label>
+  <label class="tg"><input type="checkbox" id="l-knowledge" checked>Knowledge</label>
   <button id="fit" title="Fit to screen (F)">Fit</button>
 </header>
 <div id="stage"><svg id="svg" xmlns="http://www.w3.org/2000/svg">
@@ -92,7 +93,7 @@
 <div class="legend">
   <span><i>⚡</i>trigger</span><span><i>🤖</i>lead agent</span><span><i>🔗</i>subagent</span><span><i>🧩</i>bot</span>
   <span><i>⛓️</i>workflow</span><span><i>🔀</i>router</span><span><i>⇉</i>merge</span><span><i>❓</i>gate</span>
-  <span><i>🧠</i>model</span><span><i>🔧</i>tool</span><span><i>📚</i>memory</span><span><i>{}</i>output parser</span>
+  <span><i>🧠</i>model</span><span><i>🔧</i>tool</span><span><i>📚</i>memory</span><span><i>📘</i>knowledge (vault notes, by family)</span><span><i>{}</i>output parser</span>
 </div>
 <div class="hint" id="hint"></div>
 
@@ -104,13 +105,13 @@
   const svg = document.getElementById('svg'), vp = document.getElementById('vp');
   const pick = document.getElementById('pick'), panel = document.getElementById('panel'), pbody = document.getElementById('pbody');
   const ICON = { trigger: '⚡', chat: '💬', clock: '⏰', bolt: '⚡', agent: '🤖', sub: '🔗', bot: '🧩', workflow: '⛓️',
-    router: '🔀', merge: '⇉', gate: '❓', output: '↩', out: '↩', model: '🧠', tool: '🔧', memory: '📚', parser: '{}', vault: '📚' };
+    router: '🔀', merge: '⇉', gate: '❓', output: '↩', out: '↩', model: '🧠', tool: '🔧', memory: '📚', parser: '{}', vault: '📚', knowledge: '📘' };
   const ACCENT = { trigger: 'var(--c-trigger)', agent: 'var(--c-agent)', sub: 'var(--c-sub)', bot: 'var(--c-bot)',
     workflow: 'var(--c-workflow)', vault: 'var(--c-workflow)', router: 'var(--c-router)', merge: 'var(--c-merge)',
-    gate: 'var(--c-gate)', output: 'var(--c-output)' };
-  const BOX = new Set(['agent', 'sub', 'bot', 'workflow', 'vault']);
-  const CIRCLE = new Set(['model', 'tool', 'memory', 'parser']);
-  const ATTACH_PORT = { model: [0.16, 'Model*'], memory: [0.39, 'Memory'], tool: [0.62, 'Tools'], parser: [0.86, 'Output'] };
+    gate: 'var(--c-gate)', output: 'var(--c-output)', knowledge: 'var(--c-knowledge)', family: 'var(--c-knowledge)' };
+  const BOX = new Set(['agent', 'sub', 'bot', 'workflow', 'vault', 'family']);
+  const CIRCLE = new Set(['model', 'tool', 'memory', 'parser', 'knowledge']);
+  const ATTACH_PORT = { model: [0.12, 'Model*'], memory: [0.31, 'Memory'], knowledge: [0.5, 'Knowledge'], tool: [0.69, 'Tools'], parser: [0.88, 'Output'] };
   let view = { x: 0, y: 0, k: 1 }, current = null, nodesById = {}, selected = null;
 
   const el = (tag, attrs = {}, parent) => {
@@ -239,7 +240,7 @@
       const att = c.edges.filter(e => e.from === n.id && e.type === 'attach');
       for (const k of new Set(att.map(e => e.attach))) {
         let [f, lab] = ATTACH_PORT[k];
-        if (k === 'tool') lab += ` (${att.filter(e => e.attach === 'tool').length})`;
+        if (k === 'tool' || k === 'knowledge') lab += ` (${att.filter(e => e.attach === k).length})`;
         el('path', { d: `M${n.w * f},${n.h - 5} l5,5 l-5,5 l-5,-5 z`, class: 'port' }, g);
         text(g, lab, { x: n.w * f, y: n.h + 20, 'text-anchor': 'middle', class: 'pl' });
       }
@@ -291,6 +292,8 @@
     if (i.steps) h.push(`<div class="k">Steps</div><p>${i.steps.map(s => `<code>${esc(s)}</code>`).join(' → ')}</p>`);
     if (i.impl) h.push(`<div class="k">Implementation</div><p><code>${esc(i.impl)}</code> · ${esc(i.status || '')}</p>`);
     if (i.markets) h.push(`<div class="k">Markets</div><p>${esc(i.markets.join(', '))}</p>`);
+    if (i.notes) h.push(`<div class="k">Notes (${i.notes.length})</div><ul>${i.notes.map(x => `<li><a href="${esc(vscodeLink(x.file))}"><b>${esc(x.name)}</b></a> · ${esc(x.use)}${x.via ? ` via <code>${esc(x.via)}</code>` : ''}${x.users ? ` · ${esc(x.users)}` : ''}</li>`).join('')}</ul>`);
+    if (i.uses) h.push(`<div class="k">How it may be used</div><ul>${Object.entries(i.uses).map(([k, v]) => `<li><code>${esc(k)}</code> ${esc(v)}</li>`).join('')}</ul>`);
     if (i.used_by) h.push(`<div class="k">Used by</div><ul>${i.used_by.map(u => `<li>${esc(u)}</li>`).join('')}</ul>`);
     if (i.outputs) h.push(`<div class="k">Outputs</div><ul>${i.outputs.map(o => `<li>${esc(o)}</li>`).join('')}</ul>`);
     const actions = [];
@@ -307,13 +310,13 @@
 
   // ── layers ────────────────────────────────────────────────
   function applyLayers() {
-    for (const k of ['model', 'tool', 'memory']) {
+    for (const k of ['model', 'tool', 'memory', 'knowledge']) {
       const on = document.getElementById('l-' + k).checked;
       const layers = k === 'memory' ? ['memory', 'parser'] : [k];
       layers.forEach(l => vp.querySelectorAll('.layer-' + l).forEach(x => x.classList.toggle('off', !on)));
     }
   }
-  ['model', 'tool', 'memory'].forEach(k => document.getElementById('l-' + k).onchange = applyLayers);
+  ['model', 'tool', 'memory', 'knowledge'].forEach(k => document.getElementById('l-' + k).onchange = applyLayers);
 
   // ── pan & zoom ────────────────────────────────────────────
   const apply = () => {

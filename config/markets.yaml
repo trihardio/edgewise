@@ -9,7 +9,14 @@ idx:
   lot_size: 100                 # shares per lot
   settlement: T+2
   symbol_format: "IDX:{ticker}" # yfinance: "{ticker}.JK"
-  sessions: VERIFY              # session 1 / lunch / session 2, pre-open & pre-close auctions, Friday schedule
+  # Regular market, Jakarta time. Checked 2026-11-24 on IDX's own page (idx.id → trading hours and mechanism; the same
+  # table is on bcasekuritas.co.id). The closing price comes from the pre-closing auction; post-closing trades at it.
+  sessions:
+    pre_opening: "08:45-08:59"        # orders to 08:57:59, matching 08:58-08:59:59
+    session_1: "09:00-12:00"          # Friday: 09:00-11:30
+    session_2: "13:30-15:49"          # Friday: 14:00-15:49
+    pre_closing: "15:50-16:01"        # orders to 15:59:59 (random close from 15:58), matching 16:00-16:01:59
+    post_closing: "16:02-16:15"       # at the closing price
   # Fraksi harga (tick) by price: BEI Kep-00023/BEI/04-2016, unchanged as of 2026-11-24 (checked via
   # fortuneidn.com and ocbc.id explainers). `below` is exclusive; null = no upper edge.
   tick_size_bands:
@@ -33,8 +40,8 @@ idx:
       - {max: 5000, ara_pct: 25, arb_pct: 7}
       - {max: null, ara_pct: 20, arb_pct: 7}
   short_selling: false          # effectively long-only for retail; verify with broker
-  fees:                         # PLACEHOLDER: set to your broker's actual rates
-    buy_pct: 0.15
+  fees:                         # Stockbit's rates (help.stockbit.com, updated 2026-10-16): sell includes the 0.1% final tax.
+    buy_pct: 0.15               # Other brokers differ (Indo Premier 0.19 / 0.29, Mandiri 0.18 / 0.28): set yours here
     sell_pct: 0.25
   slippage_ticks: 1
 
@@ -70,6 +77,50 @@ crypto:
     alts: 10
     memecoins: 100              # thin liquidity; backtests must be pessimistic
 
+forex:
+  name: Forex
+  tz: America/New_York
+  currency: USD
+  lot_size: 0                   # fractional units; sizing steps like crypto
+  symbol_format: "FX:{PAIR}"    # yfinance: "{PAIR}=X"; TVC:DXY is "DX-Y.NYB". Yahoo FX volume is always 0
+  # Sunday 17:00 to Friday 17:00 New York, the usual interbank week (rollover 17:00 NY). Not from a single
+  # primary source: only the CME-side hours were searched on 2026-11-24 (cmegroup.com/trading-hours.html did not
+  # answer). VERIFY against your broker. TVC:DXY follows ICE US Dollar Index futures hours: VERIFY.
+  sessions:
+    week_open: "Sun 17:00"
+    week_close: "Fri 17:00"
+  short_selling: true
+  fees:                         # PLACEHOLDER: the cost is the spread, below
+    pct: 0.0
+  slippage_bps:                 # PLACEHOLDER spread bps tiers; the strategy's instrument picks the tier
+    majors: 1
+    crosses: 2
+    exotics: 10                 # USDIDR, USDSGD
+
+commodity:
+  name: Commodities (futures)
+  tz: America/New_York
+  currency: USD
+  lot_size: 0
+  symbol_format: "{EXCHANGE}:{ROOT}1!"   # front-month continuous; yfinance: "{ROOT}=F"
+  # CME Globex metals and energy: Sunday 18:00 to Friday 17:00 New York, daily halt 17:00-18:00. Gold (GC) confirmed
+  # 2026-11-24 on CME's own GC contract specs page (cmegroup.com/markets/metals/precious/gold-futures.contractSpecs.html:
+  # "Sunday - Friday 6:00 p.m. - 5:00 p.m. ET with a 60-minute break each day beginning at 5:00 p.m."). Other metals and
+  # energy assumed the same (an HSBC HK sheet gives crude 18:00 to 17:15): VERIFY per contract. CME's 2026 24/7
+  # schedule covers only the small contracts (1-Ounce Gold, 10-Barrel Crude), not GC or CL. CBOT grains (ZC, ZW, ZS) and ICE US softs (KC, SB, CC, CT) have shorter
+  # hours with a midday break: VERIFY, not found on 2026-11-24.
+  sessions:
+    globex_metals_energy: "Sun 18:00 - Fri 17:00, halt 17:00-18:00"
+    cbot_grains: VERIFY
+    ice_softs: VERIFY
+  short_selling: true
+  fees:                         # PLACEHOLDER: the cost is the spread, below
+    pct: 0.0
+  slippage_bps:                 # PLACEHOLDER spread bps tiers
+    metals: 2
+    energy: 3
+    agriculture: 5
+
 # ICT kill zones, in New York time. Approximate; confirm against your source and adjust.
 ict_killzones:
   tz: America/New_York
@@ -83,9 +134,12 @@ ict_killzones:
 watchlists:                     # us is a PLACEHOLDER: replace with yours
   # idx: Rassam's Stockbit list (2026-11-24), the 15 rows that were visible in his screenshots (A to I, then M to W:
   # rows between INET and MDKA were off screen and are not here yet)
-  idx: [ALII, ARCI, ASPR, BRIS, BUMI, COAL, EMTK, HUMI, ICON, IMPC, INET, MDKA, PGEO, PSAB, WIFI]
+  # COMPOSITE = IHSG, the IDX Composite index (Yahoo ^JKSE), kept on top as the market's own line
+  idx: [COMPOSITE, ALII, ARCI, ASPR, BRIS, BUMI, COAL, EMTK, HUMI, ICON, IMPC, INET, MDKA, PGEO, PSAB, WIFI]
   us: [SPY, QQQ, NVDA, MSFT, AAPL]
   # crypto: Rassam's TradingView "Crypto" list (2026-11-24), in his order. A bare ticker is Binance spot;
   # VENUE:SYMBOL picks the venue, and .P is the USDT perpetual.
   crypto: [BINANCE:BTCUSDT, BYBIT:ETHUSDT.P, BYBIT:SOLUSDT.P, BYBIT:XRPUSDT.P, BYBIT:TAOUSDT.P, BINANCE:LINKUSDT.P,
            BYBIT:ZECUSDT.P, BINANCE:LTCUSDT.P, BINANCE:SUIUSDT, BINANCE:HYPEUSDT.P, BINANCE:ADAUSDT, BINANCE:DOGEUSDT.P]
+  forex: [FX:EURUSD, FX:USDJPY, FX:USDIDR, TVC:DXY]
+  commodity: [COMEX:GC1!, COMEX:SI1!, NYMEX:CL1!, NYMEX:BZ1!, NYMEX:NG1!, COMEX:HG1!]

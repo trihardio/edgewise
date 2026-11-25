@@ -3,6 +3,8 @@ name: peers
 description: Relative valuation and relative strength versus 3–5 comparable stocks or tokens.
 model: haiku
 tools: [data.fundamentals, data.ohlcv, data.token_info, ta.indicators]
+knowledge:
+  context: ["Cross-Sectional Momentum", "CAPM and Beta", "Factor Models", "Low-Beta Anomaly"]
 ---
 # Peer Comparison Analyst
 

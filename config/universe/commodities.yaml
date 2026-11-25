@@ -1,0 +1,26 @@
+# Commodity universe for Edgewise: front-month continuous futures, Yahoo XX=F.
+# Source: Yahoo Finance via yfinance; TradingView-style symbols (EXCHANGE:ROOT1!). Every ticker returned daily and 1h
+# bars on 2026-11-24. Nothing dropped. Front-month continuous series roll between contracts: the roll gap is in the
+# data, not a real move. Yahoo gives no spot XAUUSD; gold here is the COMEX GC futures.
+# tier picks the cost tier in config/markets.yaml (slippage_bps.<tier>).
+written: 2026-11-24
+source: Yahoo Finance via yfinance (hand-kept list)
+rows:
+  - {symbol: "COMEX:GC1!", yahoo: "GC=F", name: "Gold", group: "Metals", tier: metals, aliases: [xau, xauusd, gold]}
+  - {symbol: "COMEX:SI1!", yahoo: "SI=F", name: "Silver", group: "Metals", tier: metals, aliases: [xag, xagusd, silver]}
+  - {symbol: "COMEX:HG1!", yahoo: "HG=F", name: "Copper", group: "Metals", tier: metals, aliases: [copper]}
+  - {symbol: "NYMEX:PL1!", yahoo: "PL=F", name: "Platinum", group: "Metals", tier: metals, aliases: [xpt, platinum]}
+  - {symbol: "NYMEX:PA1!", yahoo: "PA=F", name: "Palladium", group: "Metals", tier: metals, aliases: [xpd, palladium]}
+  - {symbol: "COMEX:ALI1!", yahoo: "ALI=F", name: "Aluminium", group: "Metals", tier: metals, aliases: [aluminum, aluminium]}
+  - {symbol: "NYMEX:CL1!", yahoo: "CL=F", name: "WTI crude oil", group: "Energy", tier: energy, aliases: [oil, wti, usoil, crude]}
+  - {symbol: "NYMEX:BZ1!", yahoo: "BZ=F", name: "Brent crude oil", group: "Energy", tier: energy, aliases: [brent, ukoil]}
+  - {symbol: "NYMEX:NG1!", yahoo: "NG=F", name: "Natural gas", group: "Energy", tier: energy, aliases: [natgas, gas]}
+  - {symbol: "NYMEX:RB1!", yahoo: "RB=F", name: "Gasoline", group: "Energy", tier: energy, aliases: [gasoline, rbob]}
+  - {symbol: "NYMEX:HO1!", yahoo: "HO=F", name: "Heating oil", group: "Energy", tier: energy, aliases: [heating]}
+  - {symbol: "CBOT:ZC1!", yahoo: "ZC=F", name: "Corn", group: "Agriculture", tier: agriculture, aliases: [corn]}
+  - {symbol: "CBOT:ZW1!", yahoo: "ZW=F", name: "Wheat", group: "Agriculture", tier: agriculture, aliases: [wheat]}
+  - {symbol: "CBOT:ZS1!", yahoo: "ZS=F", name: "Soybeans", group: "Agriculture", tier: agriculture, aliases: [soy, soybean]}
+  - {symbol: "ICEUS:KC1!", yahoo: "KC=F", name: "Coffee", group: "Agriculture", tier: agriculture, aliases: [coffee]}
+  - {symbol: "ICEUS:SB1!", yahoo: "SB=F", name: "Sugar", group: "Agriculture", tier: agriculture, aliases: [sugar]}
+  - {symbol: "ICEUS:CC1!", yahoo: "CC=F", name: "Cocoa", group: "Agriculture", tier: agriculture, aliases: [cocoa]}
+  - {symbol: "ICEUS:CT1!", yahoo: "CT=F", name: "Cotton", group: "Agriculture", tier: agriculture, aliases: [cotton]}

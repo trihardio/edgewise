@@ -19,7 +19,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from edgewise.core.registry import SELF, Bot, Registry, Workflow, step_refs  # noqa: E402
+from edgewise.core.registry import FAMILIES, KNOWLEDGE_USES, SELF, Bot, Registry, Workflow, knowledge_family, step_refs  # noqa: E402
 
 OUT = ROOT / "vault" / "00-System" / "Agent Map.md"
 
@@ -155,6 +155,37 @@ def workflow_flow(reg: Registry, wf: Workflow) -> list[str]:
 
 
 # ── document ─────────────────────────────────────────────────
+def knowledge_map(reg: Registry) -> list[str]:
+    """Families of vault notes → the bots that read them (edge = how they may use them), then every note with its readers."""
+    users = reg.knowledge_users()
+    rows, links = [], {}
+    for key, readers in users.items():
+        path = reg.note_path(key)
+        if path is None:
+            continue
+        fam = knowledge_family(path)
+        uses = sorted({u for _, u, _ in readers})
+        via = sorted({v for _, _, v in readers if v})
+        rows.append((fam, path.stem, " / ".join(uses), ", ".join(dict.fromkeys(r for r, _, _ in readers)), ", ".join(via)))
+        for ref, use, _ in readers:
+            links.setdefault((fam, ref.split(".", 1)[0]), set()).add(use)
+    order = [f for f, _ in FAMILIES if any(r[0] == f for r in rows)]
+    L = [("Every note an agent reads, from its `knowledge:` (agent.yaml or subagent frontmatter) and from the `notes:` of "
+          "the tools it may call. The use travels into the bot's prompt:"), ""]
+    L += [f"- **{u}**: {d}" for u, d in KNOWLEDGE_USES.items()]
+    L += ["", "A market-knowledge note no agent reads is a warning under [[#Validation]].", "", "```mermaid", "flowchart LR"]
+    for f in order:
+        L.append(f'  {nid("fam", f)}[[{q(f"📘 {f} ({sum(r[0] == f for r in rows)})")}]]')
+    for b in reg.bots.values():
+        L.append(f'  {nid("kb", b.id)}[{q(b.name)}]')
+    for (f, bid), uses in sorted(links.items(), key=lambda kv: (order.index(kv[0][0]), kv[0][1])):
+        L.append(f'  {nid("fam", f)} -- "{"/".join(sorted(uses))}" --> {nid("kb", bid)}')
+    L += ["```", "", "| Family | Note | Use | Read by | Via tool |", "|---|---|---|---|---|"]
+    for fam, note, uses, readers, via in sorted(rows, key=lambda r: (order.index(r[0]), r[1].lower())):
+        L.append(f"| {fam} | [[{note}]] | {uses} | {cell(readers)} | {cell(via)} |")
+    return L
+
+
 def render(reg: Registry, issues: list) -> str:
     now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     n_sub = sum(len(b.subagents) for b in reg.bots.values())
@@ -173,7 +204,7 @@ def render(reg: Registry, issues: list) -> str:
         f"**{len(reg.bots)} bots · {n_sub} subagents · {len(reg.workflows)} workflows · {len(reg.tools)} tools**",
         "",
         "## Contents",
-        "- [[#Overview]] · [[#Full map]] · [[#Bots]] · [[#Workflows]] · [[#Tool matrix]] · [[#Validation]]",
+        "- [[#Overview]] · [[#Full map]] · [[#Knowledge map]] · [[#Bots]] · [[#Workflows]] · [[#Tool matrix]] · [[#Validation]]",
         "",
         "## Overview",
         *overview(reg),
@@ -186,7 +217,7 @@ def render(reg: Registry, issues: list) -> str:
             f"| [[#{bot.name}]] | {bot.model} | {len(bot.subagents)} | "
             f"{cell(', '.join(f'`{t}`' for t in bot.tools))} | `{bot.path.relative_to(ROOT)}` |"
         )
-    L += ["", "## Full map", *full_map(reg), "", "## Bots", ""]
+    L += ["", "## Full map", *full_map(reg), "", "## Knowledge map", "", *knowledge_map(reg), "", "## Bots", ""]
 
     for bot in reg.bots.values():
         L += [f"### {bot.name}", "", f"`{bot.id}` · model **{bot.model}** · "
@@ -203,6 +234,13 @@ def render(reg: Registry, issues: list) -> str:
         for sub in bot.subagents.values():
             L.append(f"| `{sub.name}` | {sub.model} | {cell(sub.description)} | "
                      f"{cell(', '.join(f'`{t}`' for t in sub.tools))} |")
+        parts = []
+        for who, agent in [("lead", bot), *((f"`{x.name}`", x) for x in bot.subagents.values())]:
+            notes = reg.knowledge_of(agent)
+            if notes:
+                parts.append(f"{who}: " + ", ".join(f"[[{n}]] ({u})" for n, u, _ in notes))
+        if parts:
+            L += ["", "**Knowledge** (vault notes read, with their use): " + "; ".join(parts)]
         if bot.outputs:
             L += ["", "**Outputs:** " + "; ".join(cell(o) for o in bot.outputs)]
         L.append("")

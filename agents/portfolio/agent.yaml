@@ -30,6 +30,11 @@ workflow:
   - step: report
     run: self
 
+# vault notes this bot reads before it answers, by use (method | context | sizing | evidence | source);
+# the notes of its tools' `notes:` are added on top. Checked by make map.
+knowledge:
+  method: ["Portfolio Rules"]
+
 reads_vault:
   - 60-Portfolio/
   - 50-Journal/

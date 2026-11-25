@@ -1,7 +1,7 @@
 ---
 type: moc
 tags: [home]
-updated: 2026-11-23
+updated: 2026-11-24
 ---
 # Edgewise: Second Brain
 
@@ -17,9 +17,15 @@ Claude reads it before planning and writes back what it learns.
 
 ## Knowledge
 - **Strategy frameworks:** [[ICT]] · [[SMC]] · [[Orderflow]] · [[Other Frameworks]] · [[Indicators|Indicator library]]
-- **Quant maths:** [[Quant]] (probability and statistics, linear algebra, calculus, stochastic calculus)
-- **Strategy rules** live in `strategies/*.yaml` (language: `docs/strategy-dsl.md`)
-- **Markets:** [[IDX]] · [[US]] · [[Crypto]]
+- **Quant maths:** [[Quant]] (probability and statistics, linear algebra, calculus, stochastic calculus, Itô's lemma, volatility: [[VIX]], [[Gamma Exposure (GEX)]], [[Range Forecast]]) · [[Stochastic Models]] (Heston, GARCH, jumps, mean reversion: fitted and checked)
+- **Strategy rules** live in `strategies/*.yaml` (language: `docs/strategy-dsl.md`); each belongs to one market (IDX, US, crypto…), with your own pass marks in `config/targets.yaml`. Notes: `10-Strategies/Strategies/` (e.g. [[IDX 52-Week High Hold]], [[NASDAQ Gap Drift]], [[Crypto Trend Donchian]])
+- **Markets:** [[IDX]] · [[US]] · [[Crypto]] · [[Forex]] · [[Commodities]] · [[CFD|CFDs]]
+- **Volatility:** [[Volatility Estimators]] (Yang-Zhang, GK-YZ, Garman-Klass, Rogers-Satchell, Parkinson, measured) · [[Range Forecast]] (tomorrow's high-low range, out of sample; stop width and position size, not a signal)
+- **Screener hunter:** [[Strategy Grades]] (A–F from real-data backtests) · [[Screener Lessons]] (what its calls got wrong)
+- **IDX daily brief:** [[IDX Daily Brief]] (how to read it, what is accurate) · [[IDX Brief Picks]] (its pick rules, failed backtest) · [[2026-11-24 IDX Brief day-by-day]] (the day-by-day test) · [[2026-11-25 IDX Brief outlook study]] (what predicts the next session, measured) · [[2026-11-26 IHSG direction model]] (the IHSG call: honest hit rates, Monte Carlo, which levels hold) · daily notes in `50-Journal/Briefs/`
+- **Charting basics (CreepyStocks modules, measured):** [[Candlestick Patterns]] · [[Trend Line]] · [[Pivot Points]] · [[Support and Resistance]] · [[Harmonic Patterns]] · [[Chart Patterns]] · [[Dow Theory]]
+- **IDX stock analysis:** [[IDX Stock Analysis Metrics]] (how to read each panel) · [[IDX Stock Analysis Sources]] (what is free, endpoints, quirks)
+- **What Edgewise believes, and on what evidence:** [[Market Theories]] (the ledger; read before trusting any signal)
 - [[Data Sources]] · [[Portfolio Rules]]
 
 ## Working folders

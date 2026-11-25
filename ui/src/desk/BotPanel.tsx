@@ -9,7 +9,7 @@ import { parseBlocks } from '../lib/markdown'
 import { parseAnswer } from './answer'
 import { MetricTiles, VerdictChip } from './ReportVisuals'
 import { Sprite } from './Sprite'
-import { fmtDuration, startRun, update, useDesk, useElapsed, type Run } from './runs'
+import { fmtDuration, startRun, stopRun, update, useDesk, useElapsed, type Run } from './runs'
 
 function Elapsed({ since }: { since: number }) {
   return <span className="num">{useElapsed(since)}</span>
@@ -100,10 +100,17 @@ export function BotPanel({ bot, avatar, onClose }: { bot: Bot; avatar?: string; 
               ? <>{running.botName} is still running. One run at a time.</>
               : <>A run uses your Claude subscription and can take several minutes. <kbd>⌘</kbd> <kbd>Enter</kbd> runs it.</>}
           </p>
-          <button type="submit" className="btn btn-primary btn-block" disabled={!task.trim() || !!running}>
-            <Play size={14} strokeWidth={1.6} aria-hidden="true" />
-            {running ? <>Running <Elapsed since={running.started} /></> : `Run ${bot.name}`}
-          </button>
+          <div className="desk-go">
+            <button type="submit" className="btn btn-primary btn-block" disabled={!task.trim() || !!running}>
+              <Play size={14} strokeWidth={1.6} aria-hidden="true" />
+              {running ? <>Running <Elapsed since={running.started} /></> : `Run ${bot.name}`}
+            </button>
+            {running && (
+              <button type="button" className="btn btn-quiet" onClick={() => stopRun(running.key)} disabled={!running.runId || running.stopping}>
+                <X size={14} strokeWidth={2} aria-hidden="true" />{running.stopping ? 'Stopping…' : 'Stop'}
+              </button>
+            )}
+          </div>
         </form>
 
         <div className="desk-out">

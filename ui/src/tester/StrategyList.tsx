@@ -1,0 +1,134 @@
+// Every strategy file, above the saved tests, grouped by market like the watchlist: pick one and the tester follows it
+// (its summary, its latest result, its saved tests, the IDX or NASDAQ run). Grades are the A–F strategy grades from
+// /api/strategies/grades. A strategy with no grade (never tested on real data, or only on a hand-picked stock list)
+// goes in its own "Not graded" group at the bottom, so the market groups hold only strategies that can be ranked.
+import { ChevronDown, ChevronRight, Pencil, Plus, RotateCcw, Trash2 } from 'lucide-react'
+import { useState } from 'react'
+import { api, ApiError, type ArchivedStrategy, type Grade, type Market, type Strategy, type StrategyGrade } from '../api'
+import { Notice, Skeleton } from '../components/ui'
+import { ago, verdictWord } from '../lib/format'
+import { DeleteStrategy } from './DeleteStrategy'
+import { EditStrategy } from './EditStrategy'
+import '../views/chart.css' // .wl-group, the watchlist's group header
+
+export const GROUPS: { market: Market; label: string }[] = [
+  { market: 'idx', label: 'IDX stocks' }, { market: 'us', label: 'US stocks' }, { market: 'crypto', label: 'Crypto' },
+  { market: 'forex', label: 'Forex' }, { market: 'commodity', label: 'Commodities' },
+]
+
+/** Deleted strategies (data/cache/strategy-trash/), shut by default; Restore puts the file and its targets back. */
+function Archive({ rows, onChanged }: { rows: ArchivedStrategy[]; onChanged: () => void }) {
+  const [open, setOpen] = useState(false)
+  const [busy, setBusy] = useState<string | null>(null)
+  const [error, setError] = useState<{ file: string; text: string } | null>(null)
+  async function restore(r: ArchivedStrategy) {
+    setBusy(r.file); setError(null)
+    try {
+      await api.restoreStrategy(r.file)
+      onChanged()
+    } catch (e) {
+      setError({ file: r.file, text: e instanceof ApiError ? (e.errors[0] ?? e.message) : String(e) })
+    } finally { setBusy(null) }
+  }
+  const now = Date.now()
+  return (
+    <section aria-label="Deleted strategies">
+      <button type="button" className="wl-group" aria-expanded={open} onClick={() => setOpen(!open)}
+        title="Deleted strategies. Nothing is erased: restore puts the file back where it was.">
+        {open ? <ChevronDown size={14} strokeWidth={1.8} aria-hidden="true" /> : <ChevronRight size={14} strokeWidth={1.8} aria-hidden="true" />}
+        Archive<span className="num"> {rows.length}</span>
+      </button>
+      {open && (
+        <ul className="tests-rows">
+          {rows.map((r) => (
+            <li key={r.file} className="ts-arch">
+              <span className="tests-row-sym">
+                <b>{r.name}</b>
+                <span className="mute">{r.deleted_at ? `deleted ${ago(r.deleted_at, now)} ago · ` : ''}{r.spec}</span>
+                {(error?.file === r.file ? [error.text] : r.blocked).map((t) => <span key={t} className="ts-err">{t}</span>)}
+              </span>
+              <button type="button" className="btn btn-quiet btn-sm" disabled={busy !== null || r.blocked.length > 0} onClick={() => restore(r)}
+                title={r.blocked[0] ?? `Put it back at ${r.spec}${r.targets ? ` with its ${r.targets} target rule${r.targets === 1 ? '' : 's'}` : ''}`}>
+                <RotateCcw size={14} strokeWidth={1.6} aria-hidden="true" />{busy === r.file ? 'Restoring…' : 'Restore'}
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  )
+}
+
+export function StrategyList({ list, grades, selected, error, onPick, onNew, onChanged, archive }: {
+  list: Strategy[] | undefined; grades: StrategyGrade[] | undefined; selected: string | null; error?: string
+  onPick: (s: Strategy) => void; onNew: () => void; onChanged: () => void; archive?: ArchivedStrategy[]
+}) {
+  const [shut, setShut] = useState<string[]>([])
+  const [editing, setEditing] = useState<Strategy | null>(null)
+  const [deleting, setDeleting] = useState<Strategy | null>(null)
+  const gradeOf = (s: Strategy): Grade | null => grades?.find((g) => g.spec === s.path)?.grade ?? s.latest?.grade ?? null
+  const graded = (list ?? []).filter((s) => gradeOf(s))
+  const ungraded = (list ?? []).filter((s) => !gradeOf(s))
+  const groups: { market: string; label: string; rows: Strategy[] }[] = GROUPS
+    .map((g) => ({ ...g, rows: graded.filter((s) => s.market === g.market) })).filter((g) => g.rows.length)
+  if (ungraded.length) groups.push({ market: 'ungraded', label: 'Not graded', rows: ungraded })
+  const marketLabel = (m: Market) => GROUPS.find((g) => g.market === m)?.label ?? m
+  const toggle = (m: string) => setShut((v) => (v.includes(m) ? v.filter((x) => x !== m) : [...v, m]))
+  return (
+    <section className="ts-strats" aria-label="Strategies">
+      <div className="ts-head">
+        <h2 className="label panel-title">Strategies{list && <span className="num mute"> {list.length}</span>}</h2>
+        <button type="button" className="btn btn-quiet btn-sm ts-new" onClick={onNew} title="Describe a strategy and let the Strategy Lab build it">
+          <Plus size={14} strokeWidth={1.6} aria-hidden="true" />New
+        </button>
+      </div>
+      {!list && error ? <Notice title="Strategies did not load">{error}</Notice>
+        : !list ? <div className="tests-skel">{[0, 1, 2].map((i) => <Skeleton key={i} h={30} />)}</div>
+        : groups.map((g) => {
+          const closed = shut.includes(g.market)
+          return (
+            <section key={g.market} aria-label={`${g.label} strategies`}>
+              <button type="button" className="wl-group" aria-expanded={!closed} onClick={() => toggle(g.market)}>
+                {closed ? <ChevronRight size={14} strokeWidth={1.8} aria-hidden="true" /> : <ChevronDown size={14} strokeWidth={1.8} aria-hidden="true" />}
+                {g.label}<span className="num"> {g.rows.length}</span>
+              </button>
+              {!closed && (
+                <ul className="tests-rows ts-strat-rows">
+                  {g.rows.map((s) => {
+                    const gr = gradeOf(s)
+                    return (
+                      <li key={s.path}>
+                        <button type="button" className="tests-row ts-strat" aria-current={s.path === selected ? 'true' : undefined} onClick={() => onPick(s)}
+                          title={gr ? s.summary ?? s.path
+                            : `Not graded: a grade needs a test on real data (a stock batch on LQ45, All IDX or Nasdaq-100, or a single-symbol backtest). ${s.summary ?? s.path}`}>
+                          <span className="tests-row-sym">
+                            <b>{s.name}</b>
+                            <span className="mute">{g.market === 'ungraded' ? `${marketLabel(s.market)} · ` : ''}{s.timeframe}{s.latest ? ` · ${verdictWord(s.latest.verdict)}`
+                              : s.latest_batch ? ` · ${s.latest_batch.verdict_word ? verdictWord(s.latest_batch.verdict_word) : 'tested'} on ${s.latest_batch.universe}${s.latest_batch.gates_total ? ` · ${s.latest_batch.gates_passed}/${s.latest_batch.gates_total}` : ''}`
+                              : ' · not tested'}</span>
+                          </span>
+                          <span className="ts-grade" data-grade={gr ?? undefined} aria-label={gr ? `Grade ${gr}` : 'Not graded'}>{gr ?? '–'}</span>
+                        </button>
+                        {/* shown on hover or keyboard focus, over the grade badge */}
+                        <span className="ts-strat-acts">
+                          <button type="button" className="tb-btn tb-icon" aria-label={`Edit ${s.name}`} title="Rename or edit" onClick={() => setEditing(s)}>
+                            <Pencil size={14} strokeWidth={1.6} aria-hidden="true" />
+                          </button>
+                          <button type="button" className="tb-btn tb-icon" aria-label={`Delete ${s.name}`} title="Delete" onClick={() => setDeleting(s)}>
+                            <Trash2 size={14} strokeWidth={1.6} aria-hidden="true" />
+                          </button>
+                        </span>
+                      </li>
+                    )
+                  })}
+                </ul>
+              )}
+            </section>
+          )
+        })}
+      {archive && archive.length > 0 && <Archive rows={archive} onChanged={onChanged} />}
+      {editing && <EditStrategy s={editing} onClose={() => setEditing(null)} onSaved={onChanged} />}
+      {deleting && <DeleteStrategy s={deleting} onClose={() => setDeleting(null)} onDeleted={onChanged} />}
+    </section>
+  )
+}

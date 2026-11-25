@@ -1,7 +1,9 @@
 // The left drawing toolbar, laid out like TradingView's (Rassam's screenshot, 2026-11-23): same slots, order and groups.
 // Slots with nothing built behind them yet are disabled and say so. Long and short draw the trade plan, never an order.
 import { useState, type ReactNode } from 'react'
+import { ATLAS } from '../components/AppMenu'
 import { UsageMeter } from '../components/UsageMeter'
+import { setState } from '../lib/store'
 import { clearDrawings, draw, setTool, toggleHidden, toggleLocked, toggleMagnet, toggleStay, type Tool } from './drawings'
 import { fav, toggleFav } from './FavBar'
 import {
@@ -121,6 +123,9 @@ export function Tools() {
         )}
       </Menu>
       <div className="tl-spacer" />
+      <button type="button" className="tb-btn tl-btn tl-atlas" onClick={() => setState({ view: ATLAS.view })} aria-label={ATLAS.label} title={ATLAS.label}>
+        <ATLAS.icon size={20} strokeWidth={1.5} aria-hidden="true" />
+      </button>
       <UsageMeter />
     </nav>
   )

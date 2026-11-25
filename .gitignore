@@ -25,6 +25,9 @@ logs/*
 
 # Backtest artefacts (reports live in the vault; heavy html plots don't)
 data/results/
+# the Screener's paper journal, learned weights and run files (a personal trading record)
+data/screener/
+data/briefs/
 *.html
 !ui/**/*.html
 !docs/*.html

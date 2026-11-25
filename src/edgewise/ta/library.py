@@ -11,7 +11,7 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
-from edgewise.ta.indicators import atr, ema, sma, true_range
+from edgewise.ta.indicators import atr, ema, rsi, sma, true_range
 
 # ── Trend ────────────────────────────────────────────────────
 
@@ -100,6 +100,15 @@ def stoch(df: pd.DataFrame, k: int = 14, d: int = 3, smooth: int = 3) -> tuple[p
     ll, hh = df["low"].rolling(k).min(), df["high"].rolling(k).max()
     raw = 100 * (df["close"] - ll) / (hh - ll).replace(0, np.nan)
     kk = raw.rolling(smooth).mean()
+    return kk, kk.rolling(d).mean()
+
+
+def stoch_rsi(x: pd.Series, rsi_n: int = 14, stoch_n: int = 14, k: int = 3, d: int = 3) -> tuple[pd.Series, pd.Series]:
+    """Stochastic RSI (Chande & Kroll 1994), 0-100, TradingView defaults. RSI inside its own stoch_n-bar range, then
+    SMA(k) and SMA(d). NaN while any window is short, and where RSI was flat over the window (range 0)."""
+    r = rsi(x, rsi_n)
+    ll, hh = r.rolling(stoch_n).min(), r.rolling(stoch_n).max()
+    kk = (100 * (r - ll) / (hh - ll).replace(0, np.nan)).rolling(k).mean()
     return kk, kk.rolling(d).mean()
 
 
@@ -213,6 +222,15 @@ def prior_period(df: pd.DataFrame, period: str = "D") -> pd.DataFrame:
     rule = {"D": "1D", "W": "W-SUN", "M": "MS"}[period.upper()]
     agg = df.set_axis(idx).resample(rule).agg({"high": "max", "low": "min", "close": "last"}).shift(1)
     return agg.reindex(idx, method="ffill").set_axis(df.index)
+
+
+def day_extreme(df: pd.DataFrame, kind: str, tz: str = "UTC") -> pd.Series:
+    """Running high or low of the current calendar day in `tz`, up to and including this bar (resets at local midnight).
+    On the last bar of the day it is the whole day's high/low, so it equals the "previous 24 hours" range at 00:00."""
+    idx = df.index if df.index.tz is not None else df.index.tz_localize("UTC")
+    day = idx.tz_convert(tz).normalize()
+    g = (df["high"] if kind == "high" else df["low"]).groupby(day)
+    return g.cummax() if kind == "high" else g.cummin()
 
 
 def pivots_classic(df: pd.DataFrame, period: str = "D") -> dict[str, pd.Series]:

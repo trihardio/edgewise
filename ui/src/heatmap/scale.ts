@@ -14,7 +14,7 @@ export type Bucket = -3 | -2 | -1 | 0 | 1 | 2 | 3
  * all-Indonesia map (TradingView has no LQ45-only heatmap preset we could find).
  */
 export const FLAT_HALF = 0.5
-export const STEP: Record<Market, number> = { us: 3, idx: 2.5, crypto: 5 }
+export const STEP: Record<Market, number> = { us: 3, idx: 2.5, crypto: 5, forex: 0.5, commodity: 2 }
 
 export function bucketOf(pct: number, step: number): Bucket {
   const a = Math.abs(pct)

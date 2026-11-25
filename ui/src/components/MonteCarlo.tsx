@@ -135,7 +135,7 @@ function Paths({ mc }: { mc: Data }) {
 // ── 1b. drawdown from peak, with the recap and the limit tiles ──────────────
 
 /** The trades that were reshuffled, in the order they happened. */
-function recap(trades: Trade[]) {
+function recap(trades: Pick<Trade, 'r'>[]) {
   const r = trades.map((t) => t.r).filter((v) => Number.isFinite(v))
   const wins = r.filter((v) => v > 0), losses = r.filter((v) => v <= 0)
   const mean = (vs: number[]) => (vs.length ? vs.reduce((a, b) => a + b, 0) / vs.length : null)
@@ -146,7 +146,7 @@ function recap(trades: Trade[]) {
     best: r.length ? best : null, worst: r.length ? worst : null, streak }
 }
 
-function Drawdown({ mc, bt, tz }: { mc: Data; bt: Backtest; tz: string }) {
+function Drawdown({ mc, bt, tz }: { mc: Data; bt: McSubject; tz: string }) {
   const h = 300
   const runs = useMemo(() => mc.paths.map(underwater), [mc])
   const real = useMemo(() => underwater(mc.real.path), [mc])
@@ -306,10 +306,16 @@ function Figures({ mc }: { mc: Data }) {
   )
 }
 
-export function MonteCarlo({ bt, tz }: { bt: Backtest; tz: string }) {
+/** What the Monte Carlo reads from a result: a single backtest, or a stocks batch shaped like one (its pooled trades;
+ * `cut` is the earliest out-of-sample entry and in-sample trades sit before it). */
+export type McSubject = Pick<Backtest, 'id' | 'ran_at' | 'name' | 'symbol' | 'tf' | 'period' | 'cut' | 'costs'> & {
+  trades: Pick<Trade, 'r' | 'entry_time'>[]
+}
+
+export function MonteCarlo({ bt, tz, load }: { bt: McSubject; tz: string; load?: (scope: 'oos' | 'all') => Promise<MC> }) {
   const [scope, setScope] = useState<(typeof SCOPES)[number]>('Out-of-sample')
   const s = scope === 'Out-of-sample' ? 'oos' : 'all'
-  const q = useQuery<MC>(`mc:${bt.id}:${bt.ran_at}:${s}`, () => api.monteCarlo(bt.id, s))
+  const q = useQuery<MC>(`mc:${bt.id}:${bt.ran_at}:${s}`, () => (load ? load(s) : api.monteCarlo(bt.id, s)))
   const mc = q.data
   let body: ReactNode
   if (q.error && !mc) body = <Notice title="Monte Carlo did not load">{q.error.message}</Notice>

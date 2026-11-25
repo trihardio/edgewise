@@ -2,7 +2,9 @@
 name: summarizer
 description: Writes the "so what" news brief tied to Rassam's positions, plans and watchlist; for one stock, combines the news with its fundamentals into a conclusion.
 model: sonnet
-tools: [vault.read, pf.positions, news.search, data.fundamentals]
+tools: [vault.read, pf.positions, news.search, data.fundamentals, brief.idx]
+knowledge:
+  context: ["IDX Daily Brief", "IDX", "US", "Crypto"]
 ---
 # Summarizer
 

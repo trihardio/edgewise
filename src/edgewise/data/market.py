@@ -3,6 +3,7 @@
 Symbols (TradingView style):
   IDX:BBRI            → yfinance BBRI.JK
   NASDAQ:NVDA, NYSE:X, AMEX:X, US:X → yfinance
+  FX:EURUSD, TVC:DXY, COMEX:GC1!, NYMEX:CL1! … → yfinance via data/instruments.py (EURUSD=X, GC=F)
   BINANCE:BTCUSDT, BYBIT:…, OKX:…, COINBASE:… → ccxt (spot)
   BINANCE:BTCUSDT.P, BYBIT:BTCUSDT.P            → ccxt (USDT linear perpetual, TradingView's `.P`)
   CSV:path/to/file.csv → local file (columns: time, open, high, low, close, volume)
@@ -22,6 +23,8 @@ from typing import Any
 
 import numpy as np
 import pandas as pd
+
+from edgewise.data import instruments
 
 ROOT = Path(__file__).resolve().parents[3]
 CACHE = ROOT / "data" / "cache"
@@ -56,9 +59,11 @@ def load_ohlcv(symbol: str, timeframe: str, start: str | None = None, end: str |
         return _clean(pd.read_csv(cache_file))
 
     if prefix == "IDX":
-        df = _yfinance(f"{ticker}.JK", tf, start, end)
+        df = _yfinance(instruments.yahoo_symbol(symbol), tf, start, end)  # BBRI.JK; IDX:COMPOSITE is ^JKSE
     elif prefix in US_EXCHANGES or prefix == "":
         df = _yfinance(ticker.replace(".", "-"), tf, start, end)  # Yahoo writes share classes as BRK-B
+    elif prefix in instruments.MARKET_OF_PREFIX:  # forex, commodity futures: Yahoo
+        df = _yfinance(instruments.yahoo_symbol(symbol), tf, start, end)
     elif prefix in CEX:
         df = _ccxt(CEX[prefix], ticker, tf, start, end)
     else:

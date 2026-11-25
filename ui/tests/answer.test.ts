@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { parseBlocks } from '../src/lib/markdown.ts'
-import { parseAnswer, rMultiples, toReport } from '../src/desk/answer.ts'
+import { hasVisuals, parseAnswer, rMultiples, toReport } from '../src/desk/answer.ts'
 
 test('splits the edgewise block from the text and keeps valid fields only', () => {
   const src = [
@@ -48,6 +48,12 @@ test('bad JSON, a bad symbol or no block never throws', () => {
   assert.throws(() => toReport([1, 2]))
 })
 
+test('research: a checked symbol asks the report for the research pack', () => {
+  assert.deepEqual(toReport({ research: { symbol: 'IDX:AYAM' } }).research, { symbol: 'IDX:AYAM' })
+  assert.equal(toReport({ research: { symbol: '../etc/passwd' } }).research, undefined)
+  assert.equal(hasVisuals(toReport({ research: { symbol: 'BINANCE:BTCUSDT.P' } })), true)
+})
+
 test('markdown: tables, nested lists with a tail, notes and rules', () => {
   const blocks = parseBlocks([
     '`★ Insight ─────────────────────────────────────`',
@@ -79,4 +85,9 @@ test('markdown: tables, nested lists with a tail, notes and rules', () => {
   assert.equal(ol.items.length, 2)
   assert.deepEqual(ol.items[0].sub, ['move the grid off its edges;', 'skip stops under 1%.'])
   assert.equal(ol.items[0].tail, 'Iterate once.')
+})
+
+test('futures symbols with "!" pass the symbol check (COMEX:GC1!)', () => {
+  assert.deepEqual(toReport({ research: { symbol: 'COMEX:GC1!' } }).research, { symbol: 'COMEX:GC1!' })
+  assert.equal(toReport({ chart: { symbol: 'NYMEX:CL1!', tf: '1h' } }).chart?.symbol, 'NYMEX:CL1!')
 })

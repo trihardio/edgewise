@@ -13,6 +13,7 @@ from typing import Any
 
 import yaml
 
+from edgewise.data.instruments import MARKET_OF_PREFIX
 from edgewise.data.market import CEX
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -30,7 +31,8 @@ def _config() -> tuple[dict[str, Any], dict[str, Any]]:
 
 def market_of(symbol: str) -> str:
     prefix = symbol.partition(":")[0].upper() if ":" in symbol else ""
-    return "idx" if prefix == "IDX" else "crypto" if prefix in CRYPTO_PREFIXES else "us"
+    return ("idx" if prefix == "IDX" else "crypto" if prefix in CRYPTO_PREFIXES
+            else MARKET_OF_PREFIX.get(prefix, "us"))
 
 
 def _positive(name: str, v: Any) -> float:
@@ -115,6 +117,64 @@ def plan(symbol: str, side: str, entry: float, stop: float, targets: list[float]
         "loss_at_stop": qty * dist + entry_fee + exit_fee,
         "targets": out_targets, "checks": checks, "ok": all(c["pass"] for c in checks)}
     return _round(out)
+
+
+SCENARIOS = (("low", "low_points", "Calm day (80% band, low)"), ("median", None, "Forecast (median)"),
+             ("high", "high_points", "Wild day (80% band, high)"))
+NOT_CHECKED = ["max_open_risk_pct", "max_daily_loss_pct", "buckets", "correlation", "min_reward_risk"]
+
+
+def range_size(fc: dict[str, Any], equity: float, stop_pct: float = 50.0, contract: str | None = None,
+               risk_pct: float | None = None) -> dict[str, Any]:
+    """Size a trade from a range forecast (`edgewise.quant.range.forecast`).
+
+    The stop sits `stop_pct` % of the forecast range away from entry (the trader's assumption, not a model output);
+    size = risk amount / stop distance, rounded down, then capped by `max_position_pct`. `risk_pct` may be lower
+    than `risk_per_trade_pct` in config/risk.yaml, never higher: a higher value is cut to the limit and fails its
+    check. One row per scenario: the 80% band's low, the median, the band's high. No fees or margin (broker-specific).
+    Limits that need the open positions (NOT_CHECKED) are not checked here. Raises ValueError on bad input."""
+    from edgewise.quant.range import exceed  # local: keeps the planner's import light
+
+    equity, stop_pct = _positive("Equity", equity), _positive("Stop % of range", stop_pct)
+    _, limits = _config()
+    limit, max_pct = float(limits["account"]["risk_per_trade_pct"]), float(limits["position"]["max_position_pct"])
+    asked = limit if risk_pct is None else _positive("Risk %", risk_pct)
+    used = min(asked, limit)
+    specs = fc["contracts"]
+    spec = next((c for c in specs if c["symbol"] == str(contract or "").upper()), None) if contract else (specs[0] if specs else None)
+    if contract and spec is None:
+        raise ValueError(f"Unknown contract '{str(contract)[:12]}' for {fc['key']}. Known: {', '.join(c['symbol'] for c in specs) or 'none'}.")
+    # no contract (an index): one unit = one index point of exposure, so the row reads as a position value
+    per_point, step = (float(spec["per_point"]), float(spec["step"])) if spec else (1.0, CRYPTO_STEP)
+    close, risk_amount = float(fc["close"]), equity * used / 100
+    unit_value = close * per_point
+    by_cap = _floor(equity * max_pct / 100 / unit_value, step)
+    rows = []
+    for key, field, label in SCENARIOS:
+        pts = float(fc["band80"][field] if field else fc["median"]["points"])
+        stop = pts * stop_pct / 100
+        by_risk = _floor(risk_amount / (stop * per_point), step)
+        qty = min(by_risk, by_cap)
+        rows.append({"scenario": key, "label": label, "range_points": pts, "stop_points": stop,
+                     "stop_pct_of_price": 100 * stop / close, "range_exceeds_stop": exceed(fc, stop),
+                     "qty_by_risk": by_risk, "qty_by_cap": by_cap, "qty": qty,
+                     "binding": "max_position_pct" if by_cap < by_risk else "risk_per_trade_pct",
+                     "risk_amount": qty * stop * per_point, "risk_pct": 100 * qty * stop * per_point / equity,
+                     "position_value": qty * unit_value, "position_pct": 100 * qty * unit_value / equity})
+    mid = rows[1]
+    checks = [
+        {"id": "risk_per_trade_pct", "label": "Risk per trade is within the limit", "pass": asked <= limit + 1e-9,
+         "value": asked, "limit": limit},
+        {"id": "max_position_pct", "label": "Position fits the max position size",
+         "pass": mid["position_pct"] <= max_pct + 1e-9, "value": mid["position_pct"], "limit": max_pct},
+        {"id": "size_nonzero", "label": "Size is at least one tradable unit", "pass": mid["qty"] > 0,
+         "value": mid["qty"], "limit": step},
+    ]
+    return _round({"key": fc["key"], "for_date": fc["for_date"], "close": close, "equity": equity,
+                   "contract": spec["symbol"] if spec else None, "per_point": per_point, "step": step,
+                   "stop_pct": stop_pct, "risk_pct_asked": asked, "risk_pct_used": used, "risk_per_trade_pct": limit,
+                   "max_position_pct": max_pct, "risk_amount": risk_amount, "rows": rows, "checks": checks,
+                   "ok": all(c["pass"] for c in checks), "not_checked": NOT_CHECKED})
 
 
 def _round(x: Any) -> Any:

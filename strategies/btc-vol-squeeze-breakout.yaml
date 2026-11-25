@@ -1,0 +1,100 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# STRATEGY: BTC Vol Squeeze Breakout
+# Strategy Lab 2026-11-24: librarian → designer → edge critic. Critic fixes applied:
+#   1 numeric compression filter (lowest(), not a boolean inside highest())
+#   2 first-crossing entries only (no chasing while 'compressed' stays true)
+#   3 stop widened 2.0 → 3.0 ATR to cut cost per R in low-vol regimes
+#   4 costs: kept 'market' (spot 0.10% taker + 2 bps). This is more pessimistic than perp 0.05% + typical
+#     funding for multi-day holds, so the short side is not flattered; the 2x-cost gate covers funding spikes.
+# Optimise only q (compression percentile, 10–35) and n (box/trail, 12–48). trend_len 200 and stop 3 ATR fixed.
+# Signals on bar CLOSE, fill at NEXT bar's OPEN.
+# ─────────────────────────────────────────────────────────────────────────────
+name: BTC Vol Squeeze Breakout
+summary: >-
+  BTC (BINANCE:BTCUSDT) on the 1h chart. After volatility has sat in its lowest 20% of the last 30 days at some
+  point in the last 12 bars, enter on the first close outside the prior 24-bar high (long) or low (short), in the
+  direction of the 200 EMA. Stop is 3 ATR and there is no fixed target: it exits when price closes through the
+  opposite side of the 24-bar box. No time stop.
+spec_note: "[[BTC Vol Squeeze Breakout]]"
+status: spec
+
+market: crypto
+symbols: [BINANCE:BTCUSDT]
+timeframe: 1h                      # robustness: 4h (rank window 180) and 30m (rank window 1440)
+start: 2021-01-01
+end: null
+
+indicators:
+  atr14: atr(14)
+  # Garman-Klass vol, ranked against the last 30 days (720 x 1h). 0–100. Rank, so the annualiser does not matter.
+  vol_rank: pct_rank(gk_vol(24, 8760), 720)
+  # q = 20: vol was in its bottom 20% at some point in the last 12 closed bars
+  compressed: lowest(prev(vol_rank, 1), 12) <= 20
+  # n = 24: prior box, excluding the signal bar (donchian_* includes the current bar)
+  box_hi: prev(donchian_upper(24), 1)
+  box_lo: prev(donchian_lower(24), 1)
+  trend: ema(close, 200)
+
+long:
+  rules:
+    - compressed
+    - close > box_hi
+    - prev(close, 1) <= prev(box_hi, 1)    # first close outside the box only
+    - close > trend
+  confluences:
+    min_score: 0                            # logged, not gating
+    items:
+      - {name: TTM squeeze recent, when: "highest(prev(squeeze(20), 1), 12) > 0", weight: 1}
+      - {name: Volume expansion, when: "rvol(20) > 1.5", weight: 1}
+
+short:
+  rules:
+    - compressed
+    - close < box_lo
+    - prev(close, 1) >= prev(box_lo, 1)
+    - close < trend
+  confluences:
+    min_score: 0
+    items:
+      - {name: TTM squeeze recent, when: "highest(prev(squeeze(20), 1), 12) > 0", weight: 1}
+      - {name: Volume expansion, when: "rvol(20) > 1.5", weight: 1}
+
+exit:
+  stop:   {type: atr, length: 14, mult: 3.0}
+  target: {type: none}                      # let winners run; the trail exits
+  time_stop_bars: null
+  exit_when: "close < box_lo"               # opposite side of the n-bar box (Donchian trail)
+  exit_short_when: "close > box_hi"
+
+risk:
+  initial_equity: 10000
+  risk_per_trade_pct: 1.0
+  max_position_pct: 100
+
+costs: market
+
+explain:
+  - concept: volatility-rank
+    role: filter
+    text: >-
+      On at least one of the 12 bars before the signal bar, Garman-Klass volatility ranked in the lowest 20% of the last 720 bars (30 days). Same for shorts.
+  - concept: ma-trend
+    role: filter
+    text: >-
+      The close is above the 200 EMA. Shorts need the close below it.
+  - concept: donchian
+    role: rule
+    text: >-
+      The close is above the prior 24-bar high (the box, not counting this bar), and the previous bar had not already closed above it. Only the first close outside the box counts. Shorts mirror it below the prior 24-bar low.
+  - concept: squeeze
+    role: confluence
+    text: >-
+      A TTM squeeze (20 bars) was on at least once in the last 12 bars before this one. Adds 1 point; min_score is 0, so it does not gate. Same for shorts.
+  - concept: relative-volume
+    role: confluence
+    text: >-
+      Relative volume (20 bars) is above 1.5. Adds 1 point; min_score is 0, so it does not gate. Same for shorts.
+  - concept: null
+    role: exit
+    text: >-
+      Stop 3 ATR(14) away, no fixed target, no time stop. Exits at the next open when the close drops below the prior 24-bar low (shorts: closes above the prior 24-bar high).

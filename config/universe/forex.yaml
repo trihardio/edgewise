@@ -1,0 +1,23 @@
+# Forex universe for Edgewise: majors, crosses, Asia and EM pairs, and the dollar index.
+# Source: Yahoo Finance tickers (PAIR=X, DX-Y.NYB) through yfinance. Every ticker below returned daily and 1h bars
+# on 2026-11-24. Dropped: FX:USDCNH (Yahoo returns one daily bar for USDCNH=X, so it cannot be charted).
+# Yahoo FX volume is always 0: anything computed from volume must show "-".
+# tier picks the cost tier in config/markets.yaml (slippage_bps.<tier>).
+written: 2026-11-24
+source: Yahoo Finance via yfinance (hand-kept list)
+rows:
+  - {symbol: "FX:EURUSD", yahoo: "EURUSD=X", name: "EUR/USD", group: "Majors", tier: majors, aliases: [eurusd, euro]}
+  - {symbol: "FX:GBPUSD", yahoo: "GBPUSD=X", name: "GBP/USD", group: "Majors", tier: majors, aliases: [gbpusd, cable, pound, sterling]}
+  - {symbol: "FX:USDJPY", yahoo: "USDJPY=X", name: "USD/JPY", group: "Majors", tier: majors, aliases: [usdjpy, yen]}
+  - {symbol: "FX:USDCHF", yahoo: "USDCHF=X", name: "USD/CHF", group: "Majors", tier: majors, aliases: [usdchf, swissy, franc]}
+  - {symbol: "FX:AUDUSD", yahoo: "AUDUSD=X", name: "AUD/USD", group: "Majors", tier: majors, aliases: [audusd, aussie]}
+  - {symbol: "FX:USDCAD", yahoo: "USDCAD=X", name: "USD/CAD", group: "Majors", tier: majors, aliases: [usdcad, loonie]}
+  - {symbol: "FX:NZDUSD", yahoo: "NZDUSD=X", name: "NZD/USD", group: "Majors", tier: majors, aliases: [nzdusd, kiwi]}
+  - {symbol: "FX:EURJPY", yahoo: "EURJPY=X", name: "EUR/JPY", group: "Crosses", tier: crosses, aliases: [eurjpy]}
+  - {symbol: "FX:GBPJPY", yahoo: "GBPJPY=X", name: "GBP/JPY", group: "Crosses", tier: crosses, aliases: [gbpjpy]}
+  - {symbol: "FX:EURGBP", yahoo: "EURGBP=X", name: "EUR/GBP", group: "Crosses", tier: crosses, aliases: [eurgbp]}
+  - {symbol: "FX:AUDJPY", yahoo: "AUDJPY=X", name: "AUD/JPY", group: "Crosses", tier: crosses, aliases: [audjpy]}
+  - {symbol: "FX:EURCHF", yahoo: "EURCHF=X", name: "EUR/CHF", group: "Crosses", tier: crosses, aliases: [eurchf]}
+  - {symbol: "FX:USDIDR", yahoo: "USDIDR=X", name: "USD/IDR", group: "Asia & EM", tier: exotics, aliases: [usdidr, rupiah, idr]}
+  - {symbol: "FX:USDSGD", yahoo: "USDSGD=X", name: "USD/SGD", group: "Asia & EM", tier: exotics, aliases: [usdsgd, sgd]}
+  - {symbol: "TVC:DXY", yahoo: "DX-Y.NYB", name: "US Dollar Index", group: "Dollar index", tier: majors, aliases: [dxy, dollar index, us dollar index, usdx]}

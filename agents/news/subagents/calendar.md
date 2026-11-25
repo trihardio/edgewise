@@ -3,6 +3,8 @@ name: calendar
 description: Next-7-day catalysts — macro, earnings, dividends, corporate actions, unlocks, index rebalances.
 model: haiku
 tools: [news.calendar]
+knowledge:
+  context: ["Max Pain", "Earnings Surprise and Drift", "VIX Term Structure"]
 ---
 # Calendar
 

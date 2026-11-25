@@ -105,8 +105,9 @@
 
 /* ── checks ─────────────────────────────────────────────── */
 .rep-checks { list-style: none; padding: 0; display: grid; }
-.rep-checks li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--s3); padding: 7px 0; border-bottom: 1px solid var(--line); font-size: var(--text-sm); }
+.rep-checks li { display: grid; grid-template-columns: auto minmax(12ch, 1fr) minmax(0, max-content); align-items: center; gap: var(--s3); padding: 7px 0; border-bottom: 1px solid var(--line); font-size: var(--text-sm); }
 .rep-checks li:last-child { border-bottom: 0; }
+.rep-checks li > .mute { text-align: right; }
 .rep-check-icon { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; }
 .rep-checks li[data-pass='true'] .rep-check-icon { background: var(--up-wash); color: var(--up); }
 .rep-checks li[data-pass='false'] .rep-check-icon { background: var(--down-wash); color: var(--down); }

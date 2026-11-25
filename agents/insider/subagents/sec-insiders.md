@@ -3,6 +3,8 @@ name: sec-insiders
 description: US insider transactions (Form 4) and institutional holding changes (13F).
 model: haiku
 tools: [filings.sec_form4, filings.sec_13f]
+knowledge:
+  context: ["US"]
 ---
 # SEC Insiders
 

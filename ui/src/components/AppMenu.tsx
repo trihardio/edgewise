@@ -1,18 +1,21 @@
 // Section switching shared by every screen: the tabs in the site header, and the ☰ menu the chart toolbar uses
 // (TradingView's chart page has no site navigation, only its top-left menu).
-import { BriefcaseBusiness, ChartCandlestick, FlaskConical, Home, Keyboard, LayoutGrid, ListFilter, Menu, Newspaper, Target, type LucideIcon } from 'lucide-react'
+import { Brain, BriefcaseBusiness, ChartCandlestick, ClipboardList, FlaskConical, Home, Keyboard, ListFilter, Menu, Newspaper, Sigma, Target, type LucideIcon } from 'lucide-react'
 import { setState, useStore, type View } from '../lib/store'
 
 export const SECTIONS: { view: View; label: string; icon: LucideIcon }[] = [
   { view: 'home', label: 'Home', icon: Home },
   { view: 'chart', label: 'Chart', icon: ChartCandlestick },
-  { view: 'heatmap', label: 'Heatmap', icon: LayoutGrid },
+  { view: 'heatmap', label: 'Quant', icon: Sigma }, // the id predates the Quant section; the treemap is its last group
   { view: 'screener', label: 'Screener', icon: ListFilter },
+  { view: 'brief', label: 'Brief', icon: ClipboardList },
   { view: 'news', label: 'News', icon: Newspaper },
   { view: 'tests', label: 'Strategy Tester', icon: FlaskConical },
   { view: 'plan', label: 'Trade Plan', icon: Target },
   { view: 'desk', label: 'Desk', icon: BriefcaseBusiness },
 ]
+/** The Brain Atlas sits apart from the sections: bottom-left of the sidebar and the chart toolbar (Rassam, 2026-11-25). */
+export const ATLAS: { view: View; label: string; icon: LucideIcon } = { view: 'atlas', label: 'Brain Atlas', icon: Brain }
 
 /** The product mark. The name lives in config (meta.name) and is still undecided, so the mark carries no letter. */
 export function AppMark() {
@@ -32,7 +35,7 @@ export function AppMenu() {
         <Menu size={18} strokeWidth={1.6} aria-hidden="true" />
       </button>
       <div id="app-menu" popover="auto" className="app-menu" role="menu">
-        {SECTIONS.map(({ view: v, label, icon: Icon }) => (
+        {[...SECTIONS, ATLAS].map(({ view: v, label, icon: Icon }) => (
           <button key={v} type="button" role="menuitem" aria-current={v === view ? 'page' : undefined} onClick={() => go(v)}>
             <Icon size={16} strokeWidth={1.6} aria-hidden="true" />
             {label}

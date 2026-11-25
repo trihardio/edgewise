@@ -1,0 +1,68 @@
+# ─────────────────────────────────────────────────────────────
+# IDX Intraday Opening Range Break. Built 2026-11-26. Why it should work, and why it may not:
+# vault/10-Strategies/Strategies/IDX Intraday Opening Range Break.md
+# Test it:  make batch s=strategies/idx-intraday-opening-range-break.yaml universe=lq45 mode=intraday
+# ─────────────────────────────────────────────────────────────
+name: IDX Intraday Opening Range Break
+summary: >-
+  IDX stocks on the hourly chart, long only. At the 10:00 or 11:00 bar, buy an hourly close above the high the day
+  had made before that bar (the opening range), in a stock above its 35-bar EMA with volume above 1.2x normal.
+  Stop at the day's low (at least 1 ATR away), target 2x the risk, out after 12 hourly bars.
+spec_note: "[[IDX Intraday Opening Range Break]]"
+status: rejected
+kind: intraday
+market: idx
+symbols: [IDX:BBRI, IDX:BBCA, IDX:BMRI, IDX:TLKM, IDX:ASII]
+timeframe: 1h
+start: 2025-01-01                  # Yahoo keeps about 2 years of hourly bars
+end: null
+indicators:
+  or_high: prev(day_high('Asia/Jakarta'), 1)   # the day's high before this bar: at 10:00 it is the 09:00 bar's high
+  ema35: ema(close, 35)                         # about 6 sessions of hourly bars
+long:
+  rules:
+    - hour('Asia/Jakarta') >= 10
+    - hour('Asia/Jakarta') <= 11
+    - close > or_high
+    - close > ema35
+    - rvol(20) > 1.2
+  confluences:
+    min_score: 0
+    items:
+      - {name: Trend has strength (ADX above 20), when: "adx(14) > 20", weight: 1}
+short: null                        # IDX retail cannot short
+exit:
+  stop:   {type: expr, value: "max(close - day_low('Asia/Jakarta'), atr(14))"}
+  target: {type: rr, value: 2.0}
+  time_stop_bars: 12
+risk:
+  initial_equity: 100000000
+  risk_per_trade_pct: 1.0
+  max_position_pct: 20               # config/risk.yaml limit
+costs: market
+
+explain:
+  - concept: time-filter
+    role: filter
+    text: >-
+      The bar is the 10:00 or the 11:00 bar, Jakarta time: the opening hour has finished and the morning is not over.
+  - concept: daily-range
+    role: rule
+    text: >-
+      The close is above the highest price the day had reached before this bar (the opening range high). The stop sits at the day's low so far, or 1 ATR below the close if that is further.
+  - concept: ma-trend
+    role: filter
+    text: >-
+      The close is above the 35-bar EMA (about 6 sessions of hourly bars).
+  - concept: relative-volume
+    role: filter
+    text: >-
+      Volume is above 1.2x its 20-bar average.
+  - concept: adx
+    role: confluence
+    text: >-
+      ADX(14) is above 20. Adds 1 point; min_score is 0, so it does not gate.
+  - concept: null
+    role: exit
+    text: >-
+      Target at 2x the risk from the fill. Closed after 12 hourly bars (2 sessions) if neither is hit. Long only.

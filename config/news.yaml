@@ -1,6 +1,11 @@
 # Free news for the News screen and the bots' news.feed / news.search tools (src/edgewise/data/news.py).
 # Headlines are fetched and parsed in Python. No model reads or summarises them, so they cost no Claude tokens.
 # Checked 2026-11-24: every feed below answered and had items from the last few hours.
+# macro group, checked live 2026-11-24 (newest item age): kept FXStreet 2 h, OilPrice 0.5 h, investing.com commodities 1 h,
+#   investing.com forex 8 h, investingLive 1 h. Dropped: Kitco (every RSS URL tried returned 404 or malformed XML),
+#   ForexLive (same stream as investingLive, its new name: duplicates), FX Empire (newest item 7 days old),
+#   MarketWatch Market Pulse (newest item 2010s-dated, stale; a "commodities" MarketWatch feed does not exist),
+#   DailyFX (403), investing.com news_1/news_11 (8 to 11 h old, duplicates of the feeds kept).
 # Not usable from a script: Yahoo Finance RSS (429 rate limit), Bisnis.com and idx.co.id (403), Investor.id (404).
 refresh_seconds: 60   # each group is fetched at most once a minute, however many screens ask
 
@@ -30,9 +35,119 @@ groups:
       - {name: Bitcoin Magazine, url: "https://bitcoinmagazine.com/.rss/full/"}
       - {name: Binance listings, kind: binance,
          url: "https://www.binance.com/bapi/composite/v1/public/cms/article/list/query?type=1&catalogId=48&pageNo=1&pageSize=20"}
+  macro:
+    name: Forex & commodities
+    feeds:
+      - {name: FXStreet, url: "https://www.fxstreet.com/rss/news"}
+      - {name: investingLive, url: "https://investinglive.com/feed"}
+      - {name: OilPrice, url: "https://oilprice.com/rss/main"}
+      - {name: Investing.com commodities, url: "https://www.investing.com/rss/commodities.rss"}
+      - {name: Investing.com forex, url: "https://www.investing.com/rss/forex.rss"}
 
 # news.search (one symbol): Google News RSS for the ticker or coin, plus matches from the group feeds above.
 search:
   us: {hl: en-US, gl: US, ceid: "US:en", words: stock}
   idx: {hl: id, gl: ID, ceid: "ID:id", words: saham}
   crypto: {hl: en-US, gl: US, ceid: "US:en", words: crypto}
+  macro: {hl: en-US, gl: US, ceid: "US:en"}   # the query itself comes from `queries:` below
+
+# macro search queries: symbol -> Google News phrase. A FX:XXXYYY pair not listed becomes "XXX/YYY".
+queries:
+  "COMEX:GC1!": gold price
+  "COMEX:SI1!": silver price
+  "NYMEX:CL1!": WTI crude oil
+  "NYMEX:BZ1!": Brent crude oil
+  "NYMEX:NG1!": natural gas price
+  "COMEX:HG1!": copper price
+  "TVC:DXY": dollar index
+  "FX:USDIDR": rupiah dollar
+
+# macro tags: symbol -> regex on the headline (case-insensitive, `(?-i:...)` for case-sensitive parts). A headline can carry
+# several tags. Plain regex, no model. Platinum, palladium, grains and softs have no tag until their symbols are final.
+watch:
+  "COMEX:GC1!": '\bgold\b|\bXAU|bullion'
+  "COMEX:SI1!": '\bsilver\b|\bXAG'
+  "NYMEX:CL1!": '\bWTI\b|\bcrude\b|\boil\b|west texas'
+  "NYMEX:BZ1!": '\bBrent\b'
+  "NYMEX:NG1!": 'natural gas|\bnat-?gas\b|\bLNG\b'
+  "COMEX:HG1!": '\bcopper\b'
+  "FX:EURUSD": 'EUR/USD|EURUSD|\beuro\b|\bECB\b|\bLagarde'
+  "FX:GBPUSD": 'GBP/USD|GBPUSD|\bsterling\b|\bpound\b|Bank of England|\bBoE\b'
+  "FX:USDJPY": 'USD/JPY|USDJPY|\byen\b|Bank of Japan|\bBoJ\b'
+  "FX:USDCHF": 'USD/CHF|USDCHF|\bfranc\b|\bSNB\b'
+  "FX:AUDUSD": 'AUD/USD|AUDUSD|aussie|Australian dollar|\bRBA\b'
+  "FX:NZDUSD": 'NZD/USD|NZDUSD|kiwi|New Zealand dollar|\bRBNZ\b'
+  "FX:USDCAD": 'USD/CAD|USDCAD|loonie|Canadian dollar|Bank of Canada'
+  "FX:USDIDR": 'USD/IDR|USDIDR|rupiah|\bIDR\b'
+  "TVC:DXY": '\bDXY\b|dollar index|US dollar|greenback|(?-i:\bFed\b)|\bFOMC\b|Powell|Treasury yield'
+
+# Importance labels (src/edgewise/data/news.py): a headline matching a category's regex (case-insensitive; `(?-i:...)`
+# makes a part case-sensitive) gets that label, in this order. `important: true` marks the headline as important, which
+# the News screen shows with a rule and lets you filter on. Plain keyword rules, no model, so they cost no tokens. They
+# are a first pass: a miss shows as unlabelled, a false hit costs one extra highlighted line. English and Indonesian.
+importance:
+  Earnings:
+    important: true
+    match: 'earnings|quarterly (results|profit|revenue|loss)|\bQ[1-4]\b.{0,30}(results|earnings|revenue|profit|loss)|profit warning|(raises?|cuts?|lowers?) (full-year |annual )?(guidance|outlook)|(beats?|misses?) (estimates|expectations|forecasts)|laba bersih|rugi bersih|\blaporan keuangan|kinerja (keuangan|kuartal|semester)|laba (naik|turun|tumbuh|anjlok|melonjak|menyusut)'
+  Deal:
+    important: true
+    match: 'acquir|acquisition|merger|takeover|buyout|take[- ]private|tender offer|\$\d[\d.,]* ?(billion|bn|million)\b.{0,10}\bdeal\b|\bIPO\b|\bSPAC\b|rights issue|private placement|akuisisi|pengambilalihan'
+  Legal:
+    important: true
+    match: '(?-i:\bSEC\b|\bDOJ\b|\bCFTC\b)|lawsuit|\bsues?\b|\bsued\b|class action|\bprobe|investigat|indict|subpoena|antitrust|sanction|\bbans?\b|\bbanned\b|\bfined\b|\bfines\b|settlement|gugatan|sanksi|denda|tersangka|korupsi'
+  Hack:
+    important: true
+    match: '\bhack(ed|er|ers|s)?\b|\bexploit(ed|s)?\b|\bstolen\b|\bdrain(ed|s)?\b|breach|rug[- ]?pull|\bscam|de-?peg'
+  Listing:
+    important: true
+    match: 'will list\b|to list\b|\blists? .{0,40}(perpetual|futures|spot)|delist|new listing|spot listing'
+  ETF:
+    important: true
+    match: '\bETFs?\b.{0,40}(approv|launch|filing|inflow|outflow|decision|reject|spot)|spot (bitcoin|ether|eth|btc|solana|xrp) ETF|record (inflow|outflow)s?'
+  Bankruptcy:
+    important: true
+    match: 'bankrupt|chapter 11|insolven|\bdefault(s|ed)?\b|going concern|(enters?|files? for|into|in) liquidation|pailit|gagal bayar|\bPKPU\b'
+  Halt:
+    important: true
+    match: 'trading halt|\bhalted\b|suspend(s|ed)? (trading|from)|suspensi|(?-i:\bUMA\b)'
+  Macro:
+    important: true
+    match: '(?-i:\bFed\b|\bCPI\b|\bPPI\b|\bGDP\b)|FOMC|nonfarm|payrolls|jobs report|inflation|rate (cut|hike|decision)|(cuts?|hikes?|holds?) (interest )?rates?|Powell|tariff|BI[- ]rate|suku bunga|inflasi|treasury yield'
+  Leadership:
+    important: true
+    match: '\bCEO\b.{0,30}(resign|steps? down|fired|ousted|appointed|named|replace|exit|depart)|(resigns?|steps? down|ousted|fired)\b.{0,30}\bCEO\b|\b(reinstat\w*|appoint\w*|hire[sd]?|replac\w*|names?|named|ditunjuk)\b.{0,40}\bCEO\b|\breturns?\b.{0,20}\bCEO\b|dirut .{0,20}(mundur|diganti)|rombak direksi'
+  Dividend:
+    match: 'dividend|dividen|buy-?back|stock split|share repurchase|pembelian kembali'
+  Rating:
+    match: '\bupgrade[sd]?\b|\bdowngrade[sd]?\b|price target|initiates? coverage|target harga|rekomendasi (beli|jual)|(raises?|cuts?) target'
+  Token:
+    match: 'token unlock|airdrop|mainnet|hard fork|tokenomics|token burn|burns? .{0,15}tokens?'
+
+# ── Breaking news (news.breaking, the bell in the top bar) ────────────────────────────────────────────────────────────
+# One list across all four groups (US, IDX, crypto, forex/commodities): anything that can move a stock or coin, including
+# news from another market. A story is shown only when ALL of these hold:
+#   1. recent: first seen within `hours`;
+#   2. high-impact: some headline of the story matches a rule in `use` (the `importance:` categories above, reused) or `rules`;
+#   3. verified, by one of: an `official` source (the exchange's own announcement feed), a `trusted` newsroom, or `min_outlets`
+#      different outlets running the same story;
+#   4. not rumour: headlines matching `reject` (hedged: "reportedly", "could", a question mark) are ignored, and a story is
+#      dropped whole when any outlet's headline about it matches `veto` (denial, hoax, debunk).
+# Plain keyword rules on headlines, no model, no tokens. "Verified" means sourced, not proven: a trusted outlet can be wrong.
+# `trusted` is a judgement call (newsrooms, not aggregators, contributor blogs or analysis sites): edit the list freely.
+breaking:
+  hours: 12
+  min_outlets: 2
+  official: [Binance listings]
+  trusted: [CNBC, CNBC Indonesia, MarketWatch, Antara, Kontan, CoinDesk, The Block, investingLive]
+  use: [Hack, Listing, Bankruptcy, Halt, Leadership]
+  rules:
+    # 10 % or more, with a move verb (a 1 % "surge" is noise)
+    Move: '\b(plung|crash|tumbl|collaps|nosediv|slump|tank|soar|skyrocket|surg|spik|jump|rall|sink|sunk|slid|fall|fell|drop|dump|melonjak|meroket|anjlok|ambruk)\w*\b.{0,45}(?<![\d.,])([1-9]\d|\d{3,})([.,]\d+)?\s?%'
+    Crash: '\b(plunge|plunges|plunged|crash|crashes|crashed|collapse|collapses|collapsed|meltdown|nosedive|wipeout|wiped out)\b'
+    # "Covenant AI pulls out of Bittensor": a partner, team or backer leaving a project
+    Exit: '\b(pull(s|ed|ing)? out|walk(s|ed|ing)? (away|out)|withdraw(s|n|ing)? (from|support|backing)|abandon(s|ed|ing)?|exit(s|ed|ing)? (the )?(\w+ ){0,3}(project|network|subnet|protocol|ecosystem|market))\b'
+    Regulator: '(?-i:\b(SEC|DOJ|CFTC|OJK)\b).{0,60}\b(sues?|charg\w+|fines?\w*|bans?\w*|probe\w*|investigat\w+|raid\w*|arrest\w*|indict\w+|sanction\w*|approv\w+|reject\w+|tersangka|menyita)\b'
+    Shock: '(?-i:\b(Fed|ECB|BoJ|BoE|PBoC|BI)\b|Bank Indonesia)\s+(\w+\s+){0,2}(cuts?|hikes?|raises?|lowers?|slashes?)\b|\bemergency (rate|meeting|cut)|\b(tariffs?|sanctions?|embargo|blockade|invasion|invades|invaded|airstrikes?|missiles?|declares? war|martial law|coup)\b'
+    Commodity: '\bOPEC\+?\b.{0,40}\b(cut|slash|hike|surprise|raise|output|production)\w*|\b(oil|gold|silver|copper|crude|brent|wti)\b.{0,30}\b(record|all-time|plung\w*|soar\w*|surg\w*|crash\w*)\b'
+  reject: 'rumou?rs?\b|unconfirmed|unverified|allegedly|reportedly|purported|speculat|\b(could|might|would)\b|(?-i:\bmay\b)|\?\s*$|kabarnya|diduga|dugaan|\bisu\b'
+  veto: '\b(den(y|ies|ied)|fake|hoax|debunk\w*|false (report|claim)|not true|misinformation)\b|bantah|hoaks?|kabar bohong'

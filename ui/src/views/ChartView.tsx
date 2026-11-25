@@ -1,7 +1,7 @@
 // The Chart screen, laid out like TradingView's chart page: top toolbar, drawing tools on the left, the chart with
 // its date-range bar, a widget panel (watchlist, trade plan, evidence) and an icon strip on the right.
 // No site header here: the toolbar is the top bar. Nothing on this screen sends an order.
-import { FlaskConical, Keyboard, List, Target, type LucideIcon } from 'lucide-react'
+import { Flame, FlaskConical, Keyboard, List, Target, type LucideIcon } from 'lucide-react'
 import { useMemo } from 'react'
 import { api, useQuery, type Meta } from '../api'
 import { BottomBar } from '../chart/BottomBar'
@@ -12,6 +12,7 @@ import { TextDialog } from '../chart/TextDialog'
 import { Tools } from '../chart/Tools'
 import { TopBar } from '../chart/Toolbar'
 import { EvidencePanel } from '../components/EvidencePanel'
+import { LiqPanel } from '../components/LiqPanel'
 import { PlanPanel } from '../components/PlanPanel'
 import { PriceChart } from '../components/PriceChart'
 import { SymbolDetails, Watchlist } from '../components/Watchlist'
@@ -22,6 +23,7 @@ const STRIP: { id: PanelId; label: string; icon: LucideIcon }[] = [
   { id: 'watchlist', label: 'Watchlist', icon: List },
   { id: 'plan', label: 'Trade plan', icon: Target },
   { id: 'evidence', label: 'Evidence: backtests for this symbol', icon: FlaskConical },
+  { id: 'liq', label: 'Liquidation map (crypto, estimated)', icon: Flame },
 ]
 
 export default function ChartView({ meta }: { meta: Meta }) {
@@ -58,6 +60,7 @@ export default function ChartView({ meta }: { meta: Meta }) {
           )}
           {panel === 'plan' && <div className="pn-scroll"><PlanPanel symbol={symbol} /></div>}
           {panel === 'evidence' && <div className="pn-scroll"><EvidencePanel meta={meta} symbol={symbol} tf={tf} /></div>}
+          {panel === 'liq' && <div className="pn-scroll"><LiqPanel symbol={symbol} /></div>}
         </aside>
       )}
       <nav className="cv-strip" aria-label="Side panels">

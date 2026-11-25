@@ -1,4 +1,4 @@
-/* News: a toolbar, then three panels side by side (US, IDX, crypto), each scrolling on its own. Tokens only. */
+/* News: a toolbar, then four panels side by side (US, IDX, crypto, forex & commodities), each scrolling on its own. Tokens only. */
 .nw { height: 100%; display: grid; grid-template-rows: auto minmax(0, 1fr); min-height: 0; }
 .nw-bar {
   min-height: var(--top-h); padding: 2px var(--s2); display: flex; align-items: center; gap: var(--s3); min-width: 0;
@@ -8,7 +8,7 @@
 .nw-bar .tb-btn[aria-pressed='true'] { color: var(--text-1); }
 .nw-note { font-size: var(--text-sm); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-.nw-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); background: var(--ground); min-height: 0; }
+.nw-cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); background: var(--ground); min-height: 0; }
 .nw-panel { display: grid; grid-template-rows: auto auto minmax(0, 1fr); min-height: 0; background: var(--bg); }
 .nw-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s3); padding: var(--s3) var(--s4) 2px; }
 .nw-head h2 { font-size: var(--text-lg); font-weight: 600; }
@@ -42,6 +42,77 @@
 }
 .nw-tag:hover { background: var(--active); }
 
+/* importance: a rule on the left edge and a label chip; the labels that are not high-impact (dividend, rating, token) stay plain */
+.nw-item[data-important] { box-shadow: inset 2px 0 0 var(--accent); }
+.nw-item[data-important] .nw-title { font-weight: 600; }
+.nw-label {
+  height: 16px; padding: 0 6px; border-radius: 2px; font-size: var(--text-xs); line-height: 16px; letter-spacing: 0.04em;
+  text-transform: uppercase; color: var(--mute); box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+.nw-item[data-important] .nw-label { color: var(--text-1); background: var(--accent-wash); box-shadow: inset 0 0 0 1px var(--accent-rule); }
+
+/* search: the field sits in the toolbar; a result list replaces the three panels */
+.nw-search { width: min(300px, 34vw); flex: none; }
+.nw-head-r { display: flex; align-items: center; gap: var(--s2); }
+.nw-cols[data-single] { grid-template-columns: minmax(0, 840px); justify-content: center; }
+
+@media (max-width: 1500px) {
+  .nw-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(420px, 1fr); overflow-y: auto; }
+  .nw-cols[data-single] { grid-template-columns: minmax(0, 840px); }
+}
 @media (max-width: 1100px) {
   .nw-cols { grid-template-columns: minmax(0, 1fr); grid-auto-rows: minmax(420px, 1fr); overflow-y: auto; }
 }
+
+/* ── symbol search: pick a headline → list left, summary right (2026-11-25) ── */
+.nw-head-r { flex-wrap: wrap; justify-content: flex-end; }
+.nw-split { display: grid; grid-template-columns: minmax(0, 1fr); min-height: 0; }
+.nw-split[data-open] { grid-template-columns: minmax(0, 1fr) minmax(340px, 0.85fr); }
+.nw-split > .nw-scroll { min-height: 0; }
+.nw-title-row { display: flex; align-items: baseline; gap: var(--s2); }
+.nw-pick { text-align: left; cursor: pointer; }
+.nw-pick:hover { text-decoration: underline; text-underline-offset: 2px; }
+.nw-open { flex: none; color: var(--faint); display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: var(--radius); }
+.nw-open:hover { color: var(--text-1); background: var(--hover); }
+.nw-item[aria-current] { background: var(--accent-wash); }
+.nw-item[data-other] { opacity: 0.55; }
+.nw-other { font-size: var(--text-xs); color: var(--mute); border: 1px dashed var(--line-strong); border-radius: var(--radius); padding: 0 6px; }
+.nw-digest { border-left: 1px solid var(--line-strong); background: var(--panel-2); overflow-y: auto; min-height: 0; padding: var(--s3) var(--s4) var(--s4); display: grid; gap: var(--s2); align-content: start; }
+.nw-dg-head { display: flex; align-items: center; justify-content: space-between; gap: var(--s2); }
+.nw-dg-title { font-size: var(--text-lg); font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
+.nw-dg-links { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s3); font-size: var(--text-xs); }
+.nw-dg-links .btn { gap: 6px; text-decoration: none; }
+.nw-dg-h { margin-top: var(--s3); }
+.nw-dg-line { line-height: 1.55; }
+.nw-dg-stories { list-style: none; padding: 0; display: grid; gap: 2px; }
+.nw-dg-stories button { width: 100%; text-align: left; display: grid; gap: 2px; padding: 6px var(--s2); border-radius: var(--radius); transition: background var(--fast) var(--ease); }
+.nw-dg-stories button:hover { background: var(--hover); }
+.nw-dg-stories li[data-important] button { box-shadow: inset 2px 0 0 var(--accent); }
+.nw-dg-stories li[aria-current] button { background: var(--accent-wash); }
+.nw-dg-st { line-height: 1.4; overflow-wrap: anywhere; }
+.nw-dg-note { font-size: var(--text-xs); line-height: 1.5; margin-top: var(--s2); }
+@media (max-width: 1100px) { .nw-split[data-open] { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); } .nw-digest { border-left: 0; border-top: 1px solid var(--line-strong); } }
+.nw-cols[data-single]:has(.nw-split[data-open]) { grid-template-columns: minmax(0, 1360px); } /* room for list + summary */
+.nw-ai { display: grid; gap: 6px; line-height: 1.55; }
+.nw-ai-k { font-weight: 600; }
+.nw-ai-b { padding-left: 14px; position: relative; }
+.nw-ai-b::before { content: ''; position: absolute; left: 2px; top: 0.7em; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+
+/* ── News Desk popup (runs only on Start) ── */
+.nw-desk-btn { gap: 6px; display: inline-flex; align-items: center; }
+.dlg.nwd { width: min(980px, calc(100vw - 32px)); max-height: calc(100vh - 48px); background: var(--panel-2); display: grid; grid-template-rows: auto minmax(0, 1fr); padding: 0; }
+.nwd-head { display: flex; align-items: center; gap: var(--s3); padding: var(--s3) var(--s4); border-bottom: 1px solid var(--line); }
+.nwd-head h2 { display: flex; align-items: center; gap: var(--s2); font-size: var(--text-lg); font-weight: 600; }
+.nwd-scope { flex: 1; color: var(--mute); font-size: var(--text-sm); }
+.nwd-body { overflow-y: auto; padding: var(--s4); display: grid; gap: var(--s3); align-content: start; }
+.btn.nwd-go { justify-self: start; height: 36px; padding: 0 var(--s4); }
+.nwd-ask { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s2); }
+.nwd-ask .input { height: 36px; padding: 0 var(--s3); }
+.nwd-ask .btn { height: 36px; gap: 6px; }
+.nwd-sugg { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px var(--s3); }
+.nwd-sugg button { width: 100%; text-align: left; font-size: var(--text-sm); color: var(--text-2); padding: 4px 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nwd-sugg button::before { content: '→ '; color: var(--faint); }
+.nwd-sugg button:hover { color: var(--text-1); }
+.nwd-task { font-size: var(--text-xs); }
+@media (max-width: 720px) { .nwd-sugg { grid-template-columns: 1fr; } }
+.nw-more { margin: var(--s3) var(--s4); }

@@ -30,3 +30,17 @@ label the estimate "est." wherever it stays.
 Open outside yesterday's value area, two 30-minute periods back inside, then traverse to the other side of value
 ([[Auction Market Theory]]). Folklore says 80%; untested. Clean, computable, needs VAH/VAL in the DSL first.
 → next step: VAH/VAL detector, then a spec for SPY (RTH) and BTC.
+
+### 2026-11-25 · Liquidation flush rebound on crypto perps #strategy
+When price closes *through* the nearest estimated long-liquidation cluster ([[Liquidation Heatmap]]), the next 4 hours
+rose in all 9 coin × threshold cells on 180 days of Bybit 5-min data (BTC, ETH, SOL; +0.13% to +0.81%, 55–84% up).
+The "stop hunt" variant (wick and close back) showed nothing. One downtrend regime, t-stats 0.7–2.8, untested
+out of sample.
+→ next step: an open-interest input for the backtest engine, then a spec with walk-forward and Monte Carlo on a
+longer Bybit history.
+
+### 2026-11-25 · Keep a daily GEX history #research
+[[Gamma Exposure (GEX)]] levels cannot be backtested on free data (historical open interest is paid). Append each
+US-close GEX snapshot (SPX, NDX, QQQ) to a file instead of keeping only the newest.
+→ next step: test after ~6 months whether negative GEX days had wider SPX/NDX ranges and later-day momentum.
+

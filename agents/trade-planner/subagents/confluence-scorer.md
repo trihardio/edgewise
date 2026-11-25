@@ -3,6 +3,9 @@ name: confluence-scorer
 description: Scores the setup 0–10 against a weighted confluence checklist with evidence per item.
 model: haiku
 tools: [vault.read]
+knowledge:
+  method: ["RSI", "MACD", "Stochastic Oscillator", "Stochastic RSI", "Mean Reversion Extremes", "Candlestick Patterns"]
+  evidence: ["Market Theories", "Strategy Grades"]
 ---
 # Confluence Scorer
 

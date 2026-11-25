@@ -32,6 +32,11 @@ and what failed. Prompts stay short because the knowledge lives here.
 6. **Mark uncertainty.** Unverified facts get `(unverified)`; anything market-structure related that can change (fees, hours, rules) gets a source and date.
 7. **File names:** no `:`. Use `IDX-BBRI`, `NASDAQ-NVDA`, `BINANCE-SOLUSDT`, or the coin ticker. Backtests: `YYYY-MM-DD <Strategy> <Symbol> <TF>`.
 
+8. **Wire new market knowledge (added 2026-11-26, D-069).** A new concept, market, data-source note or study is not
+   finished until the bots that should use it list it under `knowledge:` with its use (method | context | sizing |
+   evidence | source) and `make map` shows no "market knowledge no agent reads" warning. A note with no measured edge
+   is `context`. A Claude Code hook reminds you when you write one.
+
 ## Strategy lifecycle
 `idea → spec → backtesting → rejected | forward-testing → live → retired`
 Moving to `forward-testing` requires passing `backtest_gates`. Moving to `live` requires passing

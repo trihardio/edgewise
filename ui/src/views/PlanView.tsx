@@ -69,7 +69,7 @@ function PlanForm({ meta, symbol, draft, equity, error }: { meta: Meta; symbol: 
   }
 
   const targets = draft.targets.length ? draft.targets : ['']
-  const marketName = { idx: 'IDX', us: 'US', crypto: 'crypto' }[market]
+  const marketName = { idx: 'IDX', us: 'US', crypto: 'crypto', forex: 'forex', commodity: 'commodity' }[market]
   return (
     <aside className="tri-left plan-form" aria-label="Plan inputs">
       <h2 className="label panel-title">Plan · <span className="num">{symbol}</span></h2>
@@ -143,6 +143,8 @@ function PlanForm({ meta, symbol, draft, equity, error }: { meta: Meta; symbol: 
 
 const unitOf = (symbol: string) => {
   const m = marketOf(symbol)
+  if (m === 'forex') return 'units'
+  if (m === 'commodity') return 'contracts'
   if (m !== 'crypto') return 'shares'
   return tickerOf(symbol).replace(/(USDT|USDC|USD|BUSD|IDR)$/, '') || 'units'
 }

@@ -1,6 +1,11 @@
 # SMC / classical: a multi-touch level breaks and flips role; enter on the first retest, ideally inside a POI.
 # Concepts: [[SR Flip]] · [[Support and Resistance]] · [[Point of Interest]] · [[CISD]] · [[RSI]]
 name: SMC SR Flip POI
+summary: >-
+  BTC (BINANCE:BTCUSDT) on the 1h chart. Enter on the first retest of a support or resistance level that was
+  touched at least 3 times and then broke and flipped role (old resistance becomes support for longs, the reverse
+  for shorts). It needs at least 1 of 4 confluences (inside a point of interest, CISD in the last 3 bars, 200 EMA
+  side, RSI above or below 50). Stop is 1.5 ATR, target 2R, and it closes after 72 bars.
 spec_note: "[[SMC SR Flip POI]]"
 status: backtesting
 market: crypto
@@ -47,3 +52,29 @@ exit:
 
 risk: {initial_equity: 10000, risk_per_trade_pct: 0.5, max_position_pct: 100}
 costs: market
+
+explain:
+  - concept: sr-flip
+    role: rule
+    text: >-
+      A close breaks above a level that was touched at least 3 times (swings confirmed with 10 bars each side, touches within 0.15 ATR). Within 30 bars the first bar that dips to within 0.15 ATR of it and closes back above it is the signal; a close more than 0.15 ATR below the level cancels it. Shorts mirror it below support.
+  - concept: poi
+    role: confluence
+    text: >-
+      Price is inside a bullish point of interest: an order block, a fair value gap or a fresh demand zone (swings confirmed with 3 bars each side). Adds 1 point; the file needs 1 of 4. Shorts use the bearish versions.
+  - concept: cisd
+    role: confluence
+    text: >-
+      Within the last 3 bars a candle closed above the open of the latest down-close run (a body close, not a wick). Adds 1 point. Shorts mirror it with a run of up-close candles.
+  - concept: ma-trend
+    role: confluence
+    text: >-
+      The close is above the 200 EMA. Adds 1 point. Shorts need the close below it.
+  - concept: rsi
+    role: confluence
+    text: >-
+      RSI(14) is above 50. Adds 1 point. Shorts need it below 50.
+  - concept: null
+    role: exit
+    text: >-
+      Stop 1.5 ATR(14) from the entry, target 2R. Closed after 72 bars if neither is hit.

@@ -3,7 +3,9 @@
 
 Reads agents/, workflows/ and config/tools.yaml (via the registry) and lays every bot,
 workflow out as a node graph: trigger → agents → merge → respond,
-with Model / Tools / Memory / Output-parser sub-nodes hanging off each agent on dashed lines.
+with Model / Tools / Memory / Knowledge / Output-parser sub-nodes hanging off each agent on dashed lines.
+Knowledge = the vault notes an agent reads (`knowledge:` plus its tools' `notes:`), one node per note family; the
+"Knowledge · Brain → Bots" canvas shows every family, the tools that compute it and the bots that read it.
 
     python scripts/agent_canvas.py
     python scripts/agent_canvas.py --abs-root "/Users/you/path/to/Edgewise"   # for vscode:// links
@@ -25,7 +27,7 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from edgewise.core.registry import SELF, Bot, Registry, Workflow  # noqa: E402
+from edgewise.core.registry import FAMILIES, KNOWLEDGE_USES, SELF, Bot, Registry, Workflow, knowledge_family  # noqa: E402
 
 TEMPLATE = ROOT / "scripts" / "templates" / "agent_canvas.html"
 OUT = ROOT / "docs" / "agent-canvas.html"
@@ -35,10 +37,11 @@ SIZES = {
     "trigger": (96, 96), "agent": (220, 84), "sub": (220, 84), "bot": (220, 84),
     "workflow": (220, 84), "vault": (220, 84), "router": (104, 110), "merge": (80, 80),
     "gate": (96, 96), "output": (96, 96),
-    "model": (66, 66), "memory": (66, 66), "parser": (66, 66), "tool": (56, 56),
+    "model": (66, 66), "memory": (66, 66), "parser": (66, 66), "tool": (56, 56), "knowledge": (60, 60),
+    "family": (240, 84),
 }
 MODEL_LABEL = {"sonnet": "Claude Sonnet", "opus": "Claude Opus", "haiku": "Claude Haiku"}
-ATTACH_KINDS = ("model", "memory", "parser", "tool")
+ATTACH_KINDS = ("model", "memory", "parser", "tool", "knowledge")
 
 
 def is_memory_tool(t: str) -> bool:
@@ -75,6 +78,23 @@ class Canvas:
                 self.edge(src, dst, **extra)
 
     # ── attachments (model / tools / memory / parser) ────────
+    def knowledge(self, node_id: str, agent: Any) -> None:
+        """One 📘 node per note family this agent reads; the node lists each note, its use and who reads it."""
+        for name, use, via in self.reg.knowledge_of(agent):
+            path = self.reg.note_path(name)
+            if path is None:
+                continue
+            fam = knowledge_family(path)
+            slot = self._attach.setdefault(("knowledge", fam), {"kind": "knowledge", "label": fam, "users": [],
+                                                                "info": {"type": "Knowledge", "notes": {},
+                                                                         "uses": KNOWLEDGE_USES}})
+            if node_id not in slot["users"]:
+                slot["users"].append(node_id)
+            n = slot["info"]["notes"].setdefault(name, {"name": name, "use": use, "via": via,
+                                                        "file": str(path.relative_to(ROOT)), "users": []})
+            label = next(x["label"] for x in self.data["nodes"] if x["id"] == node_id)
+            n["users"].append(label)
+
     def attach(self, node_id: str, *, model: str | None = None, tools: list[str] | None = None,
                memory: bool = False, parser: bool = False) -> None:
         if model:
@@ -113,17 +133,20 @@ class Canvas:
             xs = [nodes[u]["x"] + nodes[u]["w"] / 2 for u in slot["users"]]
             items.append((sum(xs) / len(xs), order[kind], slot))
         items.sort(key=lambda t: (t[1] != 0, t[0]))  # models first, then by position
-        rows: dict[int, float] = {0: -1e9, 1: -1e9}
+        rows: dict[int, float] = {0: -1e9, 1: -1e9, 2: -1e9}
         for desired, _, slot in sorted(items, key=lambda t: t[0]):
-            row = 0 if slot["kind"] != "tool" else 1
+            row = {"tool": 1, "knowledge": 2}.get(slot["kind"], 0)
             x = max(desired, rows[row] + (120 if row else 150))
             rows[row] = x
             w, h = SIZES[slot["kind"]]
-            y = bottom + (130 if row == 0 else 270)
+            y = bottom + (130, 270, 400)[row]
             self._n += 1
             aid = f"n{self._n}"
             info = dict(slot["info"])
             info["used_by"] = [nodes[u]["label"] for u in slot["users"]]
+            if isinstance(info.get("notes"), dict):  # knowledge: one line per note, readers named
+                info["notes"] = [{**x, "users": ", ".join(dict.fromkeys(x["users"]))} for x in info["notes"].values()]
+                info["description"] = f"{len(info['notes'])} vault note{'s' if len(info['notes']) != 1 else ''} in this family."
             self.data["nodes"].append({"id": aid, "kind": slot["kind"], "label": slot["label"],
                                        "x": round(x - w / 2), "y": round(y), "w": w, "h": h,
                                        "info": info, "layer": slot["kind"]})
@@ -180,6 +203,7 @@ def bot_canvas(reg: Registry, bot: Bot) -> dict[str, Any]:
                              **sub_info(bot, r, reg, step=name))
                 s = bot.sub(r)
                 c.attach(nid, model=s.model, tools=s.tools, parser="```json" in s.prompt)
+                c.knowledge(nid, s)
                 ids.append(nid)
             m = c.node("merge", "Merge", col + 1, center, type="Merge",
                        description=f"Waits for all of: {', '.join(refs)}", step=name)
@@ -197,6 +221,7 @@ def bot_canvas(reg: Registry, bot: Bot) -> dict[str, Any]:
                          if bot.prompt_path.exists() else None)
             if not lead_done:
                 c.attach(nid, model=bot.model, tools=bot.tools, memory=bool(bot.reads_vault))
+                c.knowledge(nid, bot)
                 lead_done = True
             return [nid], nid, 1
         s = bot.sub(run)
@@ -204,6 +229,7 @@ def bot_canvas(reg: Registry, bot: Bot) -> dict[str, Any]:
                                                       if s else {"description": "UNKNOWN SUBAGENT"}))
         if s:
             c.attach(nid, model=s.model, tools=s.tools, parser="```json" in s.prompt)
+            c.knowledge(nid, s)
         return [nid], nid, 1
 
     col, prev = 1, [(trig, {})]
@@ -303,10 +329,60 @@ def overview_canvas(reg: Registry) -> dict[str, Any]:
     return c.data
 
 
+def knowledge_canvas(reg: Registry) -> dict[str, Any]:
+    """The brain → bots view: every note family, the tools that compute it (Tools layer) and the bots that read it."""
+    c = Canvas(reg, "knowledge", "Overview", "Knowledge · Brain → Bots",
+               "Which market knowledge each bot reads, and how it may use it. Turn on Tools to see what computes it. "
+               "A family's note list names every reader.", "vault/00-System/Agent Map.md")
+    fams: dict[str, dict[str, Any]] = {}
+    for bot in reg.bots.values():
+        for agent, who in [(bot, bot.name), *((s, s.ref) for s in bot.subagents.values())]:
+            for name, use, via in reg.knowledge_of(agent):
+                path = reg.note_path(name)
+                if path is None:
+                    continue
+                f = fams.setdefault(knowledge_family(path), {"notes": {}, "bots": {}, "tools": set()})
+                n = f["notes"].setdefault(name, {"name": name, "file": str(path.relative_to(ROOT)), "uses": set(), "users": []})
+                n["uses"].add(use)
+                n["users"].append(who)
+                f["bots"].setdefault(bot.id, set()).add(use)
+                if via:
+                    f["tools"].add(via)
+    order = [name for name, _ in FAMILIES if name in fams]
+    fam_ids = {}
+    for k, name in enumerate(order):
+        f = fams[name]
+        notes = [{"name": x["name"], "file": x["file"], "use": " / ".join(sorted(x["uses"])),
+                  "users": ", ".join(dict.fromkeys(x["users"]))} for x in sorted(f["notes"].values(), key=lambda x: x["name"])]
+        fam_ids[name] = c.node("family", f"{name} ({len(notes)})", 0, -(len(order) - 1) / 2 + k, icon="knowledge",
+                               type="Knowledge family", notes=notes, uses=KNOWLEDGE_USES,
+                               description=f"{len(notes)} vault notes, read by {len(f['bots'])} bots.")
+    tools = sorted({t for f in fams.values() for t in f["tools"]})
+    tool_ids = {}
+    for k, t in enumerate(tools):
+        tool = reg.tools[t]
+        nid = c.node("tool", t, 1.6, (-(len(tools) - 1) / 2 + k) * 0.62, type="Tool", description=tool.desc,
+                     impl=tool.impl, status=tool.status, file="config/tools.yaml")
+        c.data["nodes"][-1]["layer"] = "tool"
+        tool_ids[t] = nid
+    bots = list(reg.bots.values())
+    bot_ids = {b.id: c.node("bot", b.name, 3.2, -(len(bots) - 1) / 2 + k, **bot_info(b)) for k, b in enumerate(bots)}
+    for name in order:
+        for bid, uses in fams[name]["bots"].items():
+            c.edge(fam_ids[name], bot_ids[bid], label=" / ".join(sorted(uses)))
+        for t in fams[name]["tools"]:
+            c.edge(fam_ids[name], tool_ids[t], layer="tool")
+    for t, nid in tool_ids.items():
+        for b in bots:
+            if t in b.tools or any(t in s.tools for s in b.subagents.values()):
+                c.edge(nid, bot_ids[b.id], layer="tool")
+    return c.data
+
+
 def build_payload(abs_root: str = str(ROOT)) -> dict[str, Any]:
     """Everything the canvas shows. Also served by GET /api/agent-map, so the two cannot drift."""
     reg = Registry.load(ROOT)
-    canvases = [overview_canvas(reg)]
+    canvases = [overview_canvas(reg), knowledge_canvas(reg)]
     canvases += [bot_canvas(reg, b) for b in reg.bots.values()]
     canvases += [workflow_canvas(reg, w) for w in reg.workflows.values()]
     avatars = {}

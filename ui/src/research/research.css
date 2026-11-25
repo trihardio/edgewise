@@ -1,0 +1,71 @@
+/* The research pack in the report window (research/ResearchPack.tsx). Tokens only (styles/tokens.css); cards,
+   tiles and tables come from desk/report.css. Status always carries words, never colour alone. */
+.rp { display: grid; gap: var(--s4); min-width: 0; }
+.rp-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--s3); flex-wrap: wrap; }
+.rp-head h3 { font-size: var(--text-lg); font-weight: 600; line-height: 1.3; }
+.rp-head h3 .mute { font-size: var(--text-sm); font-weight: 400; margin-left: 6px; }
+.rp-meta, .rp-foot { font-size: var(--text-xs); line-height: 1.5; }
+.rp-foot { max-width: 90ch; }
+
+/* bias block */
+.rp-bias { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); align-items: start; }
+.rp-bias > div { display: grid; gap: var(--s2); justify-items: start; }
+.rp-score b { font-size: calc(var(--text-lg) * 1.5); font-weight: 600; color: var(--text-1); }
+.rp-score .mute { font-size: var(--text-sm); margin-left: 4px; }
+.rp-list { margin: 0; padding-left: 18px; display: grid; gap: 4px; font-size: var(--text-sm); }
+.rp-wide { grid-column: 1 / -1; line-height: 1.5; max-width: 90ch; }
+
+/* two-up rows that stack on narrow windows */
+.rp-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: var(--s4); align-items: start; }
+.rp-stack { display: grid; gap: var(--s3); min-width: 0; }
+.rp-stack .rep-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+/* levels table */
+.rep-table tr[data-kind='entry'] th, .rep-table tr[data-kind='entry'] td { color: var(--text-1); font-weight: 600; }
+.rep-table tr[data-kind='target'] th { color: var(--up); }
+.rep-table tr[data-kind='stop'] th { color: var(--down); }
+
+/* flow table with mirrored in/out bars */
+.rp-flow td.num { white-space: nowrap; }
+.rp-flow td[data-tone='good'] { color: var(--up); }
+.rp-flow td[data-tone='bad'] { color: var(--down); }
+.rp-mirror { width: 34%; position: relative; height: 22px; }
+.rp-mirror::before { content: ''; position: absolute; left: 50%; top: 4px; bottom: 4px; width: 1px; background: var(--line-strong); }
+.rp-in, .rp-out { position: absolute; top: 6px; height: 10px; }
+.rp-in { right: 50%; background: var(--up); border-radius: 4px 0 0 4px; }
+.rp-out { left: 50%; background: var(--down); border-radius: 0 4px 4px 0; }
+
+/* cost distribution */
+.rp-profile { width: 100%; height: 300px; display: block; background: var(--panel-2); border-radius: var(--radius); }
+.rp-held-up { fill: var(--up); }
+.rp-held-down { fill: var(--down); }
+.rp-mark-last, .rp-mark-cost { stroke-width: 1.5; stroke-dasharray: 5 4; vector-effect: non-scaling-stroke; }
+.rp-mark-last { stroke: var(--text-1); }
+.rp-mark-cost { stroke: var(--ind-2); }
+.rp-legend { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s4); font-size: var(--text-xs); }
+.rp-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.rp-key { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+.rp-key.rp-held-up { background: var(--up); }
+.rp-key.rp-held-down { background: var(--down); }
+.rp-key-line { width: 16px; border-top: 2px dashed; display: inline-block; }
+.rp-key-last { color: var(--text-1); }
+.rp-key-cost { color: var(--ind-2); }
+
+/* scenarios */
+.rp-scen { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--s4); }
+.rp-scen-card h3 { font-size: var(--text); font-weight: 600; display: flex; align-items: center; gap: 8px; }
+.rp-scen-card h3::before { content: ''; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--ind-3); }
+.rp-scen-card[data-tone='good'] h3::before { background: var(--up); }
+.rp-scen-card[data-tone='bad'] h3::before { background: var(--down); }
+.rp-scen-card dl { margin: 0; display: grid; gap: 4px; }
+.rp-scen-card dd { margin: 0 0 var(--s2); font-size: var(--text-sm); line-height: 1.5; }
+.rp-rule { display: grid; gap: 4px; font-size: var(--text-sm); }
+
+/* evidence matrix */
+.rp-matrix td:nth-child(2), .rp-matrix th:nth-child(2) { text-align: left; }
+.rp-reading { font-weight: 600; white-space: nowrap; }
+.rp-reading[data-tone='good'] { color: var(--up); }
+.rp-reading[data-tone='warn'] { color: var(--ind-2); }
+.rp-reading[data-tone='bad'] { color: var(--down); }
+
+.rp-notes { display: grid; gap: 4px; font-size: var(--text-xs); line-height: 1.5; max-width: 90ch; }

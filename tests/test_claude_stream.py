@@ -46,3 +46,149 @@ def test_normalize_stream_follows_a_run_with_a_teammate():
 def test_a_failed_result_is_not_ok():
     out = list(cli.normalize_stream([ev(type="result", subtype="error_max_turns", is_error=True, result="")]))
     assert out[0]["ok"] is False
+
+
+# ── the stuck-run fix (2026-11-24) ───────────────────────────
+
+
+def test_bots_never_inherit_another_claude_session(monkeypatch):
+    """A bot started from an API launched inside a Claude Code tab must not join that tab (its permission prompts went
+    there and waited forever)."""
+    for k, v in {"CLAUDECODE": "1", "CLAUDE_CODE_CHILD_SESSION": "1", "CLAUDE_CODE_SESSION_ATTENDED": "1",
+                 "CLAUDE_CODE_MESSAGING_SOCKET": "/tmp/x.sock", "CLAUDE_CODE_ENTRYPOINT": "claude-vscode",
+                 "VSCODE_PID": "1", "AI_AGENT": "x", "CLAUDE_CODE_OAUTH_TOKEN": "keep-me", "ANTHROPIC_API_KEY": "k"}.items():
+        monkeypatch.setenv(k, v)
+    env = cli._clean_env({"backend": "claude-subscription"})
+    assert not [k for k in env if k.startswith(("CLAUDE_CODE_SESSION", "CLAUDE_CODE_CHILD", "CLAUDE_CODE_MESSAGING", "VSCODE_"))]
+    assert "CLAUDECODE" not in env and "AI_AGENT" not in env and "ANTHROPIC_API_KEY" not in env
+    assert env["CLAUDE_CODE_OAUTH_TOKEN"] == "keep-me" and "PATH" in env
+
+
+def test_command_is_isolated_and_never_waits_for_approval():
+    reg = cli.Registry.load(cli.ROOT)
+    cmd, _, _ = cli._command(reg, reg.bots["research"], "task", None, True, stream=True, note="PACK NOTE")
+    joined = " ".join(cmd)
+    assert "--permission-prompts none" in joined and "--setting-sources project" in joined
+    assert "--strict-mcp-config" in cmd and "--disable-slash-commands" in cmd
+    assert cmd[2].endswith("PACK NOTE")
+    agents = json.loads(cmd[cmd.index("--agents") + 1])
+    assert all(a["prompt"].endswith("PACK NOTE") and "Speed rules" in a["prompt"] for a in agents.values())
+
+
+def test_find_symbol(monkeypatch):
+    from edgewise.data import symbols
+    monkeypatch.setattr(symbols, "search", lambda q, watch, limit=12: (
+        [{"symbol": "BINANCE:SOLUSDT", "ticker": "SOLUSDT", "name": "Solana", "market": "crypto"}] if q == "SOL" else []))
+    assert cli.find_symbol("research IDX:BBRI") == "IDX:BBRI"
+    assert cli.find_symbol("analyse the idx stock $RAJA") == "IDX:RAJA"  # not in the catalogue, still an IDX code
+    assert cli.find_symbol("is $sol a buy") == "BINANCE:SOLUSDT"
+    assert cli.find_symbol("screen alts and memecoins") is None
+    assert cli.find_symbol("what about $ZZZZQ") is None
+
+
+def _fake_run(monkeypatch, code: str):
+    import sys
+    monkeypatch.setattr(cli.shutil, "which", lambda _: "/bin/true")
+    monkeypatch.setattr(cli, "_command", lambda *a, **k: ([sys.executable, "-c", code], dict(cli.os.environ), {}))
+
+
+def test_a_silent_run_is_stopped_as_stuck(monkeypatch):
+    _fake_run(monkeypatch, "import time; time.sleep(30)")
+    out = list(cli.stream_bot("research", "hello", stall=2))
+    assert out[0]["type"] == "start" and out[0]["run_id"]
+    assert out[-1]["type"] == "error" and out[-1]["status"] == 504 and "No progress" in out[-1]["message"]
+
+
+def test_stop_ends_a_live_run(monkeypatch):
+    import threading
+    _fake_run(monkeypatch, "import time; time.sleep(30)")
+    events = cli.stream_bot("research", "hello", stall=60)
+    start = next(events)
+    threading.Timer(1.0, lambda: cli.stop_run(start["run_id"])).start()
+    rest = list(events)
+    assert rest[-1] == {"type": "error", "status": 499, "message": "You stopped the run."}
+    assert cli.stop_run(start["run_id"]) is False  # gone once it ended
+
+
+def test_stop_route_404s_for_an_unknown_run():
+    from fastapi.testclient import TestClient
+
+    import edgewise.api.app as api
+    assert TestClient(api.app).post("/api/bots/runs/nope/stop").status_code == 404
+
+
+def test_stop_works_while_the_pack_is_fetched(monkeypatch):
+    import threading
+    import time
+    _fake_run(monkeypatch, "print('{}')")
+    monkeypatch.setattr(cli, "find_symbol", lambda task: "IDX:RAJA")
+    monkeypatch.setattr(cli, "prefetch", lambda task, wait=25.0, symbol=None: (time.sleep(1.5), (symbol, None, "slow"))[1])
+    events = cli.stream_bot("research", "x", stall=60)
+    start = next(events)
+    threading.Timer(0.3, lambda: cli.stop_run(start["run_id"])).start()
+    rest = list(events)
+    assert rest[0]["id"] == "pack" and rest[1] == {"type": "step_done", "id": "pack", "ok": False, "detail": "slow"}
+    assert rest[-1]["status"] == 499 and start["run_id"] not in cli.RUNS
+
+
+def test_a_broken_symbol_lookup_never_fails_the_run(monkeypatch):
+    from edgewise.data import symbols
+    monkeypatch.setattr(symbols, "search", lambda *a, **k: [{"oops": 1}])
+    assert cli.find_symbol("look at $ABCD please") is None
+
+
+def test_python_in_a_bot_run_is_the_projects():
+    env = cli._clean_env({})
+    assert env["PATH"].split(cli.os.pathsep)[0] == str(cli.ROOT / ".venv" / "bin")
+
+
+def test_find_symbol_for_forex_and_commodities():
+    assert cli.find_symbol("analyse gold") == "COMEX:GC1!"
+    assert cli.find_symbol("research COMEX:GC1! now") == "COMEX:GC1!"
+    assert cli.find_symbol("eur/usd outlook") == "FX:EURUSD"
+    assert cli.find_symbol("dollar index view TVC:DXY") == "TVC:DXY"
+    assert cli.find_symbol("oil stocks on IDX") is None  # another market is named: no macro guess
+
+
+def test_strategy_lab_runs_skip_the_research_pack(monkeypatch):
+    """A Strategy Lab task naming strategies/ict-silver-bullet.yaml must not fetch a silver research pack."""
+    from edgewise.core import claude_cli as cc
+
+    called = []
+    monkeypatch.setattr(cc, "prefetch", lambda *a, **k: called.append(a) or (None, None, ""))
+    monkeypatch.setattr(cc, "find_symbol", lambda task: called.append(task) or "COMEX:SI1!")
+    out = cc.run_bot("strategy-lab", "Improve strategy: strategies/ict-silver-bullet.yaml (latest result none)", dry_run=True)
+    assert called == [] and out is not None
+
+
+def test_an_event_with_a_text_message_does_not_end_the_run(monkeypatch):
+    """2026-11-25: a Strategy Lab run started a background command; the CLI then sent an event whose `message` is
+    plain text, normalize_stream raised AttributeError, the stream was cut without an error event and the UI said
+    "The run ended before the bot gave an answer". Odd lines are now skipped and the run reaches its result."""
+    lines = [
+        ev(type="system", subtype="task_started", message="Command running in background with ID: bt4wxypry"),
+        ev(type="assistant", message="not a dict"),
+        ev(type="user", message={"content": "plain text, not blocks"}),
+        ev(type="assistant", message={"content": [{"type": "tool_use", "id": "t1", "name": "Bash", "input": "oops"}]}),
+        ev(type="result", subtype="success", result="done", duration_ms=1200),
+    ]
+    out = list(cli.normalize_stream(lines))
+    assert [e["type"] for e in out] == ["result"] and out[0]["ok"] and out[0]["result"] == "done"
+    script = "import json\n" + "".join(f"print({line!r})\n" for line in lines)
+    _fake_run(monkeypatch, script)
+    events = list(cli.stream_bot("strategy-lab", "improve a strategy", stall=30))
+    assert events[-1]["type"] == "result" and events[-1]["ok"]
+
+
+def test_a_server_error_mid_stream_reaches_the_ui_as_an_error_event(monkeypatch):
+    from fastapi.testclient import TestClient
+
+    from edgewise.api.app import app
+
+    def broken(*a, **k):
+        yield {"type": "start", "bot": "strategy-lab", "run_id": "x"}
+        raise RuntimeError("boom")
+    monkeypatch.setattr(cli, "stream_bot", broken)
+    r = TestClient(app).post("/api/bots/strategy-lab/stream", json={"task": "x"}, headers={"Origin": "http://localhost:5173"})
+    last = json.loads(r.text.strip().splitlines()[-1])
+    assert last["type"] == "error" and last["status"] == 500 and "RuntimeError: boom" in last["message"]

@@ -10,12 +10,12 @@ import re
 import time
 from typing import Any
 
-from edgewise.data import heatmap, market
+from edgewise.data import heatmap, instruments, market
 
 CATALOG_TTL, RETRY = 86_400, 300  # a venue that failed to list is retried after 5 minutes, not on every keystroke
 VENUES = {"BINANCE": "binance", "BYBIT": "bybit"}
 PREFIX_MARKET = {"IDX": "idx", "US": "us", "NASDAQ": "us", "NYSE": "us", "AMEX": "us", "BINANCE": "crypto",
-                 "BYBIT": "crypto"}
+                 "BYBIT": "crypto"} | instruments.MARKET_OF_PREFIX
 _catalog: list[dict[str, str]] | None = None
 _catalog_at = 0.0
 
@@ -25,6 +25,8 @@ def _build() -> list[dict[str, str]]:
            for r in heatmap.load_universe("lq45")[0]]
     out += [{"symbol": f"US:{r['symbol']}", "ticker": r["symbol"], "name": r["name"], "market": "us"}
             for r in heatmap.load_universe("sp500")[0]]
+    out += [{"symbol": r["symbol"], "ticker": r["symbol"].partition(":")[2], "name": r["name"], "market": m,
+             "aliases": r["aliases"]} for m in instruments.FILES for r in instruments.rows(m)]
     try:
         names = heatmap._binance_assets() or {}
     except Exception:  # noqa: BLE001
@@ -64,6 +66,8 @@ def catalog() -> list[dict[str, str]]:
 
 def _rank(c: dict[str, str], q: str) -> int | None:
     t, base, name = c["ticker"].upper(), c.get("base", "").upper(), c["name"].upper()
+    if q in (a.upper() for a in c.get("aliases", ())):
+        return -1  # "xau", "oil", "dxy": a curated alias beats any ticker match
     if q in (t, base):
         return 0
     if t.startswith(q):

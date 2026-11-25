@@ -3,6 +3,8 @@ name: whale-tracker
 description: Large wallets and transfers for a token — who is accumulating or distributing.
 model: haiku
 tools: [onchain.transfers, onchain.wallet, onchain.holders]
+knowledge:
+  context: ["Crypto"]
 ---
 # Whale Tracker
 

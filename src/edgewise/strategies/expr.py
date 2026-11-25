@@ -18,10 +18,14 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
+from edgewise.ta import candles as cdl
+from edgewise.ta import harmonic as hm
 from edgewise.ta import indicators as ind
 from edgewise.ta import library as lib
+from edgewise.ta import lines as ln
 from edgewise.ta import sessions as ses
 from edgewise.ta import structure as st
+from edgewise.ta import volatility as vol
 from edgewise.ta import zones as zn
 
 
@@ -38,6 +42,12 @@ def build_functions(df: pd.DataFrame) -> dict[str, Callable[..., Any]]:
         "ema": lambda x, n: ind.ema(s(x), n),
         "rsi": lambda x, n=14: ind.rsi(s(x), n),
         "atr": lambda n=14: ind.atr(df, n),
+        # range-based volatility, annualised % (ta/volatility.py); ppy = bars per year (365 daily crypto, 242 IDX daily)
+        "parkinson_vol": lambda n=20, ppy=365: vol.parkinson(df, int(n), float(ppy)),
+        "gk_vol": lambda n=20, ppy=365: vol.garman_klass(df, int(n), float(ppy)),
+        "rs_vol": lambda n=20, ppy=365: vol.rogers_satchell(df, int(n), float(ppy)),
+        "gkyz_vol": lambda n=20, ppy=365: vol.gkyz(df, int(n), float(ppy)),
+        "yz_vol": lambda n=20, ppy=365: vol.yang_zhang(df, int(n), float(ppy)),
         "highest": lambda x, n: ind.highest(s(x), n),
         "lowest": lambda x, n: ind.lowest(s(x), n),
         "bb_upper": lambda x, n=20, k=2.0: ind.bb_upper(s(x), n, k),
@@ -88,6 +98,15 @@ def build_functions(df: pd.DataFrame) -> dict[str, Callable[..., Any]]:
         "poi_bear": lambda n=3, sweep=0: zn.poi_bear(df, int(n), int(sweep)),
         "aoi_bull": lambda n=20, tol=0.5, touches=4: zn.aoi_bull(df, int(n), tol, int(touches)),
         "aoi_bear": lambda n=20, tol=0.5, touches=4: zn.aoi_bear(df, int(n), tol, int(touches)),
+        # candlesticks and trend lines (ta/candles.py, ta/lines.py; Concepts/Candlestick Patterns, Trend Line)
+        "candle": lambda name, trend=10: cdl.candle(df, name, int(trend)),
+        "body_pct": lambda: cdl.body_pct(df),
+        "shadow_ratio": lambda: cdl.shadow_ratio(df),
+        "range_norm": lambda n=14: cdl.range_norm(df, int(n)),
+        "trendline": lambda side="up", n=5: ln.trendline(df, side, int(n)),
+        # harmonic and AB=CD completion zones on confirmed swings (ta/harmonic.py; Concepts/Harmonic Patterns)
+        "harmonic_zone": lambda side="bull", n=5: hm.harmonic_zone(df, side, int(n)),
+        "abcd": lambda side="bull", n=5: hm.abcd(df, side, int(n)),
         # trend (library)
         "wma": lambda x, n: lib.wma(s(x), int(n)),
         "hma": lambda x, n: lib.hma(s(x), int(n)),
@@ -112,6 +131,8 @@ def build_functions(df: pd.DataFrame) -> dict[str, Callable[..., Any]]:
         # momentum
         "stoch_k": lambda k=14, d=3, sm=3: lib.stoch(df, int(k), int(d), int(sm))[0],
         "stoch_d": lambda k=14, d=3, sm=3: lib.stoch(df, int(k), int(d), int(sm))[1],
+        "stoch_rsi_k": lambda x, rn=14, sn=14, k=3, d=3: lib.stoch_rsi(s(x), int(rn), int(sn), int(k), int(d))[0],
+        "stoch_rsi_d": lambda x, rn=14, sn=14, k=3, d=3: lib.stoch_rsi(s(x), int(rn), int(sn), int(k), int(d))[1],
         "cci": lambda n=20: lib.cci(df, int(n)),
         "williams_r": lambda n=14: lib.williams_r(df, int(n)),
         "roc": lambda x, n=10: lib.roc(s(x), int(n)),
@@ -150,6 +171,8 @@ def build_functions(df: pd.DataFrame) -> dict[str, Callable[..., Any]]:
         "session": lambda name: ses.session(df.index, name),
         "hour": lambda tz="UTC": pd.Series(_local(df.index, tz).hour, index=df.index),
         "weekday": lambda tz="UTC": pd.Series(_local(df.index, tz).weekday, index=df.index),
+        "day_high": lambda tz="UTC": lib.day_extreme(df, "high", tz),
+        "day_low": lambda tz="UTC": lib.day_extreme(df, "low", tz),
     }
 
 

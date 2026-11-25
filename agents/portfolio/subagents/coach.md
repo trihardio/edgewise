@@ -3,6 +3,8 @@ name: coach
 description: Turns stats and risk findings into three concrete process improvements; proposes rule changes for approval.
 model: sonnet
 tools: [vault.read, vault.write]
+knowledge:
+  evidence: ["Market Theories", "Strategy Grades"]
 ---
 # Coach
 

@@ -1,0 +1,41 @@
+# "Coming up" in the top bar (src/edgewise/events.py): the next events that move markets, with a countdown.
+# Sources: the FOMC dates below, this week's Forex Factory export (the Quant release calendar), and `manual:` entries.
+# No AI. An event with a stream link shows a red LIVE badge while its window is open; the badge comes from the clock,
+# not from the stream: the link opens the official page, which says whether it is broadcasting.
+
+window_days: 21   # how far ahead to look
+max_events: 8
+grace_minutes: 5  # an event without a stream stays listed this long after it starts ("now")
+
+# Forex Factory events shown: High impact in these currencies ...
+impact: High
+currencies: [USD, EUR, GBP, JPY, CNY]
+# ... and any event (any impact, any currency) whose title has one of these words. Presidents and chairs are not on a
+# fixed calendar, so a speech only appears here once Forex Factory lists it for the week.
+keywords: [trump, white house, fed chair, powell, warsh, fomc press conference]
+
+# Official pages that carry a live broadcast; the first stream whose `match` word is in the title is used.
+# Checked 2026-11-25: both URLs exist. whitehouse.gov/live once showed a stranger's video for minutes (Dec 2025).
+streams:
+  - name: Federal Reserve
+    url: https://www.federalreserve.gov/live-broadcast.htm
+    match: [fomc, fed chair, powell, warsh, federal reserve]
+  - name: White House
+    url: https://www.whitehouse.gov/live/
+    match: [trump, white house, presidential]
+
+# FOMC 2026 decision days (the second day of each meeting), from federalreserve.gov/monetarypolicy/fomccalendars.htm.
+# The Fed marks each date tentative until the meeting before it. Add the 2027 dates when you want them.
+fomc:
+  tz: America/New_York
+  statement: "14:00"          # rate decision and statement
+  press_conference: "14:30"
+  decisions: [2026-12-09]     # the rest of 2026 is past; kept short on purpose
+  # 2026 for reference: Jan 28, Mar 18, Apr 29, Jun 17, Jul 29, Sep 16, Oct 28, Dec 9
+
+# Anything else you know about, such as a presidential address. `time` needs a zone (Z or +07:00). Example:
+#   - title: Presidential address
+#     time: 2026-12-02T02:00:00Z
+#     minutes: 30
+#     url: https://www.whitehouse.gov/live/
+manual: []

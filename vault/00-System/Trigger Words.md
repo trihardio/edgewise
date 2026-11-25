@@ -39,6 +39,11 @@ memories not just the single one i spent this prompt to)".
 5. Send "obvault", as typed, to each other running Edgewise session (`ListAgents`, then `SendMessage`) so it writes its own
    notes too. A tab that receives "obvault" from another tab saves its own notes and does not relay it again, so the word
    cannot loop. Do no other work under this word.
+6. **"When all the tabs are done: obvault"** (Rassam, 2026-11-24): do not poll. Ask each other session for a one-shot idle
+   notice (`SendMessage` with `notify_when_idle: true` and no message), and send no other messages meanwhile, because a message
+   wakes the tab it goes to. Notices fire once, so subscribe again after a tab becomes busy. Tabs keep getting new work, so
+   decide once: save your own notes first, send "obvault" at once to the tabs that are idle, and to each busy tab as its
+   idle notice arrives. Use `name [ref]` from `ListAgents` as the address: a bare name failed for three tabs in a row.
 
 Adapted: Lectern also writes a dated `Sessions/` note. Edgewise has no such folder, so the Dev Board and the Decision Log
 carry that role.

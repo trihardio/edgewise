@@ -46,6 +46,7 @@ function columns(group: ScreenerGroup): Col[] {
     { key: 'oi_chg_1h', label: 'OI CHG % (1H)', title: 'Change in open interest (contracts) over the last hour, from 5-minute data', cell: (r) => signed(n(r, 'oi_chg_1h')), tone: true },
     { key: 'funding_h', label: 'FUNDING/H', title: 'Current funding rate divided by its interval in hours', cell: (r) => funding(n(r, 'funding_h')), tone: true },
     { key: 'vlt_1h', label: 'VLT (1H)', title: 'Volatility: high-low range of the last hour as % of its low', cell: (r) => (ok(n(r, 'vlt_1h')) ? fmtNum(n(r, 'vlt_1h') as number, 2) + '%' : '—') },
+    { key: 'yz_vol', label: 'YZ VOL (1D)', title: 'Yang-Zhang volatility, last 24 hours (288 five-minute candles), annualised %', cell: (r) => (ok(n(r, 'yz_vol')) ? fmtNum(n(r, 'yz_vol') as number, 2) + '%' : '—') },
   ]
   const idx = group === 'idx'
   return [
@@ -58,6 +59,7 @@ function columns(group: ScreenerGroup): Col[] {
     { key: 'value', label: 'VALUE', title: 'Volume × last price', cell: (r) => compact(n(r, 'value'), idx ? 'Rp' : '$') },
     { key: 'rvol', label: 'RVOL', title: "Today's volume against the 20 sessions before. Low while a session is still trading.", cell: (r) => (ok(n(r, 'rvol')) ? fmtNum(n(r, 'rvol') as number, 2) + '×' : '—') },
     { key: 'vlt', label: 'VLT', title: 'Volatility: ATR(14) as % of the last price', cell: (r) => (ok(n(r, 'vlt')) ? fmtNum(n(r, 'vlt') as number, 2) + '%' : '—') },
+    { key: 'yz_vol', label: 'YZ VOL', title: 'Yang-Zhang volatility, 20 daily bars, annualised %', cell: (r) => (ok(n(r, 'yz_vol')) ? fmtNum(n(r, 'yz_vol') as number, 2) + '%' : '—') },
     { key: 'from_high', label: 'VS 52W HIGH', title: 'Last price against the 52-week high (dividend-adjusted)', cell: (r) => signed(n(r, 'from_high')), tone: true },
   ]
 }
@@ -210,6 +212,7 @@ export default function ScreenerView({ meta }: { meta: Meta }) {
 
   const asOf = data ? new Date(data.as_of).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: meta.display_timezone }) : null
   const behind = data?.behind?.length ?? 0
+  const liveAt = data?.live_at ? new Date(data.live_at * 1000).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: meta.display_timezone }) : null
   return (
     <div className="scr" data-panel={panelOpen}>
       <section className="scr-main" aria-label="Screener">
@@ -217,7 +220,7 @@ export default function ScreenerView({ meta }: { meta: Meta }) {
           <Segmented options={Object.keys(GROUPS)} value={groupLabel} onChange={setGroup} label="Market" />
           {group === 'crypto' && <Segmented options={Object.keys(VENUES)} value={venueLabel} onChange={setVenue} label="Venue" />}
           <span className="scr-src">
-            {data ? <>{data.source} · updated {asOf}{data.error ? ` · refresh failed, showing the last good table (${data.error})` : data.stale ? ' · refreshing' : ''}</> : where}
+            {data ? <>{data.source}{liveAt ? ` · prices to ${liveAt}` : ''} · updated {asOf}{data.error ? ` · refresh failed, showing the last good table (${data.error})` : data.stale ? ' · refreshing' : ''}</> : where}
           </span>
           <button type="button" className="btn btn-quiet btn-sm scr-botbtn" aria-pressed={panelOpen} disabled={!bot}
             title={bot ? 'Ask the Screener bot. A run uses your Claude plan.' : 'The Screener bot did not load'}

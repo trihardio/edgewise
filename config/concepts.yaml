@@ -1,0 +1,999 @@
+# Concept library behind the Strategy Tester's "Strategy" panel (ui/src/tester/StrategyExplain.tsx).
+# One entry per trading idea a strategy can use. Read by src/edgewise/strategies/explain.py, served with each
+# strategy's own `explain:` steps by GET /api/strategies/explain. Real-market examples are generated separately
+# (scripts/concept_examples.py -> config/concept-examples.json, `make concepts`).
+#
+#   name:   what the panel calls it
+#   dsl:    DSL functions that mean a strategy uses this idea (a strategy that calls one must explain it; tested)
+#   note:   the vault note with the long version (vault/10-Strategies/Concepts/<note>.md), or null
+#   brief:  two or three sentences: what it is, as Edgewise's code defines it (src/edgewise/ta/)
+#   sketch: a few schematic candles, drawn in the panel as SVG
+#     candles: [[open, high, low, close], ...] in any units (only the shape matters)
+#     marks:   box {from, to, lo, hi, label} · level {from, to, y, label, dash} · path {points: [[bar, y], ...], label}
+#              label {at, y, text} · band {from, to, label} (a shaded time window, full height)
+#              `tone: accent` draws a mark in the brand red; the default is a quiet grey
+#     caption: one to three short lines under the sketch, like a teaching card
+#     check:   {expr, at}: the real DSL detector run on these candles must be true first at bar `at` (tests/test_explain.py),
+#              so the sketch cannot drift from the code. Optional for ideas a few candles cannot trigger (200 EMA, RSI 14).
+
+fvg:
+  name: Fair value gap (FVG)
+  dsl: [fvg_bull, fvg_bear, in_fvg_bull, in_fvg_bear]
+  note: null
+  brief: >-
+    Three candles where the first candle's high and the third candle's low do not overlap: price moved so fast that
+    the middle candle left a gap with no two-sided trade. Edgewise marks a bullish FVG when low[t] > high[t-2], and
+    "in the FVG" when a later bar trades back down into that gap without closing below it. Bearish is the mirror.
+  sketch:
+    candles:
+      - [40, 44, 36, 42]
+      - [42, 46, 40, 44]
+      - [45, 62, 44, 60]
+      - [60, 66, 52, 64]
+      - [64, 67, 58, 59]
+      - [59, 60, 50, 54]
+      - [54, 63, 53, 62]
+    marks:
+      - {type: box, from: 1, to: 6, lo: 46, hi: 52, label: FVG, tone: accent}
+      - {type: label, at: 5, y: 47, text: back in the gap}
+    caption:
+      - Candle 1 high and candle 3 low leave a gap
+      - "Price returns into it and holds: the entry bar"
+    check: {expr: "in_fvg_bull(20)", at: 5}
+
+liquidity-sweep:
+  name: Liquidity sweep
+  dsl: [sweep_low, sweep_high]
+  note: Liquidity Sweep
+  brief: >-
+    Stops and breakout orders rest just beyond obvious swing points. A sweep is a bar whose wick trades through the
+    last confirmed swing low and then closes back above it: those orders were filled and price was rejected. Edgewise
+    needs the swing confirmed by n bars on each side first, so a sweep is never judged on a swing that is not known
+    yet. A buy-side sweep above a swing high is the mirror.
+  sketch:
+    candles:
+      - [60, 62, 54, 55]
+      - [55, 57, 48, 50]
+      - [50, 53, 45, 52]
+      - [52, 58, 50, 57]
+      - [57, 59, 52, 53]
+      - [53, 54, 47, 49]
+      - [49, 50, 41, 48]
+      - [48, 58, 47, 57]
+    marks:
+      - {type: level, from: 2, to: 7, y: 45, label: swing low, dash: true}
+      - {type: label, at: 6, y: 39, text: sweep, tone: accent}
+    caption:
+      - Wick takes the stops under the swing low
+      - The close back above it is the signal
+    check: {expr: "sweep_low(1)", at: 6}
+
+cisd:
+  name: Change in state of delivery (CISD)
+  dsl: [cisd_bull, cisd_bear]
+  note: CISD
+  brief: >-
+    The moment price stops delivering lower and starts delivering higher. Edgewise takes the latest run of down-close
+    candles; its level is the open of the run's first candle. The first later candle that closes above that level (a
+    body close, not a wick) is a bullish CISD. Bearish is the mirror on a run of up-close candles.
+  sketch:
+    candles:
+      - [44, 50, 43, 49]
+      - [49, 50, 44, 45]
+      - [45, 46, 40, 41]
+      - [41, 42, 36, 38]
+      - [38, 44, 37, 43]
+      - [43, 52, 42, 51]
+      - [51, 55, 49, 54]
+    marks:
+      - {type: level, from: 1, to: 6, y: 49, label: open of the down run, dash: true}
+      - {type: label, at: 5, y: 54, text: CISD, tone: accent}
+    caption:
+      - A run of down candles, then a body close
+      - back above where that run began
+    check: {expr: "cisd_bull(1)", at: 5}
+
+poi:
+  name: Point of interest (POI)
+  dsl: [poi_bull, poi_bear]
+  note: Point of Interest
+  brief: >-
+    The zone where a smart-money trader wants to enter instead of chasing price. Edgewise's poi_bull is true when price
+    trades into a bullish order block, a bullish fair value gap or a fresh demand zone; with sweep above 0 it also needs
+    a sell-side liquidity sweep within that many bars. poi_bear is the mirror. It is a composite of other ideas, not a
+    separate detector.
+  sketch:
+    candles:
+      - [50, 56, 49, 55]
+      - [55, 58, 53, 54]
+      - [54, 55, 49, 50]
+      - [50, 55, 49, 52]
+      - [52, 66, 51, 64]
+      - [64, 68, 60, 66]
+      - [66, 67, 54, 58]
+    marks:
+      - {type: box, from: 2, to: 6, lo: 49, hi: 55, label: "order block", tone: accent}
+      - {type: box, from: 3, to: 6, lo: 55, hi: 60, label: "FVG"}
+      - {type: label, at: 6, y: 46, text: "POI", tone: accent}
+    caption:
+      - "An order block and a gap stack in one area"
+      - "Price returning into either one is the entry bar"
+    check: {expr: "poi_bull(1)", at: 6}
+
+order-block:
+  name: Order block
+  dsl: [in_ob_bull, in_ob_bear]
+  note: Order Block
+  brief: >-
+    The last opposite candle before a strong move: traders expect the orders left in it to defend price when it comes
+    back. Edgewise takes the last down-close candle within `lookback` bars before a bullish break of structure; the zone
+    is that candle's high to low, known at the break bar. in_ob_bull is true on a later bar that trades into the zone and
+    closes inside or above it. A close below the zone's low, or max_age bars passing, removes it. Bearish is the mirror.
+  sketch:
+    candles:
+      - [50, 56, 49, 55]
+      - [55, 58, 53, 54]
+      - [54, 55, 49, 50]
+      - [50, 53, 49, 52]
+      - [52, 66, 51, 64]
+      - [64, 68, 60, 66]
+      - [66, 67, 53, 57]
+    marks:
+      - {type: box, from: 2, to: 6, lo: 49, hi: 55, label: "order block", tone: accent}
+      - {type: label, at: 4, y: 70, text: "break of structure"}
+    caption:
+      - "The last down candle before the break is the zone"
+      - "Price comes back into it and closes above its low"
+    check: {expr: "in_ob_bull(1, 10, 50)", at: 6}
+
+bos:
+  name: Break of structure (BOS)
+  dsl: [bos_up, bos_down]
+  note: null
+  brief: >-
+    A break of structure says the trend is continuing: price closes beyond the last swing point it set. Edgewise's swing
+    high needs n bars on each side to be confirmed, so it is only known n bars later. bos_up is true on the first bar
+    that closes above the last confirmed swing high while the bar before closed at or below it; a wick above does not
+    count. bos_down is the mirror on swing lows.
+  sketch:
+    candles:
+      - [40, 46, 39, 45]
+      - [45, 52, 44, 50]
+      - [50, 51, 45, 46]
+      - [46, 49, 44, 48]
+      - [48, 54, 47, 50]
+      - [50, 56, 49, 55]
+    marks:
+      - {type: level, from: 1, to: 5, y: 52, label: "swing high", dash: true}
+      - {type: label, at: 4, y: 58, text: "wick only"}
+      - {type: label, at: 5, y: 60, text: "BOS", tone: accent}
+    caption:
+      - "A wick above the swing high is not a break"
+      - "The first close above it is"
+    check: {expr: "bos_up(1)", at: 5}
+
+premium-discount:
+  name: Premium and discount
+  dsl: [discount, premium, range_pos]
+  note: null
+  brief: >-
+    Traders split a price range at its midpoint and prefer to buy in the cheap half (discount) and sell in the dear half
+    (premium). Edgewise's range_pos(n) is (close - lowest low) / (highest high - lowest low) over the last n bars: 0 is
+    the range low and 1 the range high. discount(n) is range_pos below 0.5 and premium(n) is range_pos above 0.5.
+  sketch:
+    candles:
+      - [50, 56, 48, 55]
+      - [55, 64, 54, 62]
+      - [62, 70, 60, 68]
+      - [68, 72, 66, 70]
+      - [70, 74, 68, 73]
+      - [73, 74, 58, 60]
+      - [60, 66, 58, 64]
+    marks:
+      - {type: box, from: 1, to: 5, lo: 64, hi: 74, label: "premium"}
+      - {type: box, from: 1, to: 5, lo: 54, hi: 64, label: "discount", tone: accent}
+      - {type: label, at: 5, y: 50, text: "closes in discount"}
+    caption:
+      - "The range of the last n bars, cut at 50%"
+      - "The close that drops below the midpoint is in discount"
+    check: {expr: "discount(5)", at: 5}
+
+fibonacci:
+  name: Fibonacci retracement
+  dsl: [fib_retrace, in_fib_zone, golden_zone, fib75]
+  note: Fibonacci Retracement
+  brief: >-
+    Retracement levels measure how deep a pullback is as a fraction of the move before it; traders look for a bounce
+    between 0.5 and 0.786. Edgewise's fib_retrace takes the last confirmed swing low and the swing high confirmed after
+    it as the leg and reports (high - close) / leg: 0 is the leg's end, 1 its start. in_fib_zone(lo, hi) tests a band of
+    that, golden_zone is 0.618-0.65 and fib75 is 0.75 plus or minus 0.025. The ratios are trader convention, not a law.
+  sketch:
+    candles:
+      - [50, 52, 46, 47]
+      - [47, 48, 40, 42]
+      - [42, 54, 41, 52]
+      - [52, 66, 50, 64]
+      - [64, 80, 62, 78]
+      - [78, 79, 66, 68]
+      - [68, 69, 58, 60]
+      - [60, 61, 53, 55]
+      - [55, 62, 54, 60]
+    marks:
+      - {type: level, from: 4, to: 8, y: 80, label: "0 (leg end)", dash: true}
+      - {type: level, from: 1, to: 8, y: 40, label: "1 (leg start)", dash: true}
+      - {type: box, from: 5, to: 8, lo: 54, hi: 55.3, label: "0.618-0.65", tone: accent}
+      - {type: label, at: 7, y: 48, text: "golden pocket"}
+    caption:
+      - "Leg = last swing low to the swing high after it"
+      - "The close that lands 0.618 to 0.65 back down the leg"
+    check: {expr: "golden_zone(1)", at: 7}
+
+kill-zones:
+  name: Kill zones (sessions)
+  dsl: [session]
+  note: null
+  brief: >-
+    ICT's kill zones are the clock windows where he says the useful moves start: Asia, London and New York. Edgewise
+    reads them from config/markets.yaml (ict_killzones), in New York time: asia 20:00-00:00, london 02:00-05:00, ny_am
+    07:00-10:00, silver_bullet_am 10:00-11:00, london_close 10:00-12:00, ny_pm 13:30-16:00. session(name) is true when
+    the bar's open time falls inside the window. The windows are ICT's convention, not a measured edge.
+  sketch:
+    candles:
+      - [50, 52, 48, 51]
+      - [51, 53, 49, 52]
+      - [52, 53, 49, 50]
+      - [50, 52, 48, 49]
+      - [49, 51, 48, 50]
+      - [50, 52, 49, 51]
+      - [51, 52, 49, 50]
+      - [50, 51, 44, 46]
+      - [46, 53, 45, 52]
+      - [52, 58, 51, 57]
+    marks:
+      - {type: band, from: 1, to: 4, label: "Asia"}
+      - {type: band, from: 7, to: 9, label: "London", tone: accent}
+      - {type: level, from: 1, to: 8, y: 48, label: "Asia low", dash: true}
+    caption:
+      - "The Asia range is built overnight"
+      - "The London window opens, and price sweeps the Asia low"
+    check: {expr: "session('london')", at: 7}
+
+time-filter:
+  name: Time-of-day filter
+  dsl: [hour, weekday]
+  note: null
+  brief: >-
+    A rule that fires only in some hours or on some weekdays, because spreads, volume and who is trading change through
+    the day. hour(tz) is the hour (0-23) of the bar's open time and weekday(tz) the day, Monday = 0 to Sunday = 6, both
+    read in the timezone you pass (UTC by default). Combine them in a rule, for example hour('UTC') >= 3 and
+    hour('UTC') < 6.
+  sketch:
+    candles:
+      - [50, 52, 48, 51]
+      - [51, 53, 49, 52]
+      - [52, 53, 49, 50]
+      - [50, 53, 49, 52]
+      - [52, 56, 51, 55]
+      - [55, 58, 54, 57]
+      - [57, 58, 54, 55]
+      - [55, 56, 52, 53]
+    marks:
+      - {type: band, from: 3, to: 5, label: "03:00-06:00 UTC", tone: accent}
+    caption:
+      - "The rule is false outside the window"
+      - "A bar is judged by its open time"
+    check: {expr: "hour('UTC') >= 3 and hour('UTC') < 6", at: 3}
+
+ma-trend:
+  name: Moving-average trend
+  dsl: [ema, sma]
+  note: null
+  brief: >-
+    A moving average smooths price so its direction is easy to read; price above a rising average, or a fast average
+    above a slow one, is the usual trend filter. ema(x, n) is the exponential average (span n) and sma(x, n) the plain
+    n-bar mean; both give a value only once n bars exist. Strategies here use them as filters, for example the 50-day
+    average above the 200-day.
+  sketch:
+    candles:
+      - [60, 61, 56, 57]
+      - [57, 58, 53, 54]
+      - [54, 55, 50, 51]
+      - [51, 53, 49, 52]
+      - [52, 57, 51, 56]
+      - [56, 62, 55, 61]
+      - [61, 66, 60, 65]
+      - [65, 68, 63, 67]
+    marks:
+      - {type: path, points: [[2, 54], [3, 52.3], [4, 53], [5, 56.3], [6, 60.7], [7, 64.3]], label: "SMA 3", tone: accent}
+      - {type: label, at: 4, y: 60, text: "close crosses above"}
+    caption:
+      - "Below a falling average: no trend up"
+      - "The close crosses above it and the average turns up"
+    check: {expr: "crosses_above(close, sma(close, 3))", at: 4}
+
+displacement:
+  name: Displacement
+  dsl: []
+  note: null
+  brief: >-
+    A displacement is a candle with a large body that shows one side took control; ICT reads it as the footprint of
+    large orders. Edgewise has no function named for it: strategies write `highest(close - open, 6) > 1.5 * atr(14)`, an
+    up candle in the last 6 bars whose body is more than 1.5 times the 14-bar ATR. ICT gives no number; the 6 and the
+    1.5 are Edgewise's choice.
+  sketch:
+    candles:
+      - [50, 52, 48, 49]
+      - [49, 51, 47, 50]
+      - [50, 52, 48, 49]
+      - [49, 51, 48, 50]
+      - [50, 68, 49, 66]
+      - [66, 70, 64, 68]
+      - [68, 71, 65, 67]
+    marks:
+      - {type: box, from: 4, to: 4, lo: 50, hi: 66, label: "body > 1.5 ATR", tone: accent}
+    caption:
+      - "Small candles, then one with a body far larger than usual"
+      - "Measured against the 14-bar ATR"
+
+relative-volume:
+  name: Relative volume
+  dsl: [rvol]
+  note: null
+  brief: >-
+    Relative volume compares a bar's volume with what is normal for the instrument: volume divided by its average. 1.0
+    is average and 2.0 is twice the usual; traders use it to tell a breakout with participation from one without.
+    rvol(n) in Edgewise is volume / sma(volume, n), n = 20 by default, with no value until n bars exist.
+  sketch:
+    candles:
+      - [50, 53, 48, 51]
+      - [51, 54, 49, 50]
+      - [50, 53, 48, 52]
+      - [52, 54, 49, 50]
+      - [50, 53, 48, 51]
+      - [51, 54, 49, 50]
+      - [50, 60, 49, 59]
+      - [59, 63, 57, 61]
+    marks:
+      - {type: level, from: 0, to: 6, y: 54, label: "range high", dash: true}
+      - {type: label, at: 6, y: 65, text: "RVOL 3x", tone: accent}
+    caption:
+      - "A quiet range, then a breakout bar"
+      - "Its volume is about three times the 20-bar average"
+
+rsi:
+  name: RSI
+  dsl: [rsi]
+  note: RSI
+  brief: >-
+    RSI compares recent up moves with down moves on a 0-100 scale; below 30 is read as oversold and above 70 as
+    overbought, which says price moved fast, not that it will turn. Edgewise uses Wilder's smoothing (exponential
+    average, alpha = 1/n, n = 14 by default) of closes up over closes down, and rsi(x, n) can be called with a short n
+    such as 2 or 3 for dip-buying rules.
+  sketch:
+    candles:
+      - [60, 62, 58, 59]
+      - [59, 60, 56, 57]
+      - [57, 58, 52, 53]
+      - [53, 54, 48, 49]
+      - [49, 50, 44, 45]
+      - [45, 52, 44, 51]
+      - [51, 56, 50, 55]
+    marks:
+      - {type: label, at: 3, y: 42, text: "RSI < 30", tone: accent}
+    caption:
+      - "Every close lower than the one before"
+      - "RSI drops under 30 (the card uses a 3-bar RSI to fit)"
+    check: {expr: "rsi(close, 3) < 30", at: 3}
+
+adx:
+  name: ADX (trend strength)
+  dsl: [adx]
+  note: null
+  brief: >-
+    ADX measures how strong a trend is, whatever its direction: low in a range, high in a trend. Edgewise's adx(n) is
+    Wilder's: +DM, -DM and true range smoothed with alpha = 1/n, then the smoothed gap between +DI and -DI as a share of
+    their sum; plus_di and minus_di give the two lines. 25 is the common cut-off for a trend and 20 for a range; both
+    are convention.
+  sketch:
+    candles:
+      - [50, 53, 48, 51]
+      - [51, 54, 49, 50]
+      - [50, 53, 48, 52]
+      - [52, 54, 49, 50]
+      - [50, 53, 48, 51]
+      - [51, 54, 49, 50]
+      - [50, 53, 48, 52]
+      - [52, 56, 51, 55]
+      - [55, 60, 54, 59]
+      - [59, 64, 58, 63]
+      - [63, 68, 62, 67]
+      - [67, 72, 66, 71]
+    marks:
+      - {type: band, from: 0, to: 6, label: "range, ADX low"}
+      - {type: band, from: 7, to: 11, label: "trend, ADX > 25", tone: accent}
+    caption:
+      - "Back and forth keeps ADX low"
+      - "Steady higher highs push it over 25 (the card uses a 4-bar ADX to fit)"
+    check: {expr: "adx(4) > 25", at: 7}
+
+efficiency:
+  name: Efficiency ratio
+  dsl: [efficiency]
+  note: null
+  brief: >-
+    Kaufman's efficiency ratio is the net move over n bars divided by the sum of every bar's move: 1 is a straight line
+    and near 0 is back-and-forth noise. Edgewise's efficiency(x, n) is |x - x[n]| / sum of |x - x[1]| over n bars, n =
+    10 by default. Strategies use a low value as a range filter.
+  sketch:
+    candles:
+      - [50, 53, 48, 51]
+      - [51, 54, 49, 50]
+      - [50, 53, 48, 52]
+      - [52, 54, 49, 50]
+      - [50, 53, 48, 51]
+      - [51, 54, 49, 50]
+      - [50, 56, 49, 55]
+      - [55, 61, 54, 60]
+      - [60, 66, 59, 65]
+      - [65, 71, 64, 70]
+      - [70, 76, 69, 75]
+    marks:
+      - {type: band, from: 0, to: 5, label: "noise, ratio near 0"}
+      - {type: band, from: 7, to: 10, label: "ratio > 0.8", tone: accent}
+    caption:
+      - "Many bars of travel for little net move: low ratio"
+      - "Net move close to total travel: high ratio (card uses 4 bars)"
+    check: {expr: "efficiency(close, 4) > 0.8", at: 7}
+
+macd:
+  name: MACD histogram
+  dsl: [macd_hist]
+  note: MACD
+  brief: >-
+    MACD is the gap between a fast and a slow EMA of price; the histogram is that gap minus its own EMA (the signal
+    line), so it turns before the lines cross. Edgewise's macd_hist(x, 12, 26, 9) gives a value only once the slow EMA
+    and the signal have enough bars. A histogram crossing above zero means upward momentum has overtaken the signal.
+  sketch:
+    candles:
+      - [71, 72, 69, 70]
+      - [70, 71, 68, 69]
+      - [69, 70, 66, 67]
+      - [67, 68, 63, 64]
+      - [64, 65, 59, 60]
+      - [60, 61, 54, 55]
+      - [55, 56, 48, 49]
+      - [49, 50, 44, 45]
+      - [45, 46, 43, 44]
+      - [44, 49, 43, 48]
+      - [48, 55, 47, 54]
+      - [54, 61, 53, 60]
+    marks:
+      - {type: label, at: 9, y: 38, text: "histogram > 0", tone: accent}
+    caption:
+      - "The fall speeds up, then slows and reverses"
+      - "The histogram crosses above zero (card uses 3, 6, 3 to fit)"
+    check: {expr: "crosses_above(macd_hist(close, 3, 6, 3), 0)", at: 9}
+
+breakout-retest:
+  name: Breakout and retest
+  dsl: [breakout_retest_bull, breakout_retest_bear]
+  note: Untested Area After Breakout
+  brief: >-
+    After price breaks a swing high, many traders wait for it to come back and test that level from above instead of
+    buying the break. Edgewise starts at a break of structure: the level is the swing high that was broken. Price must
+    first leave the area (a low above the level plus tol x ATR); the first bar that then trades back to the level (low
+    within tol x ATR) and closes above it fires. A close below the level, or `within` bars passing, cancels it.
+  sketch:
+    candles:
+      - [40, 44, 39, 43]
+      - [43, 50, 42, 48]
+      - [48, 49, 43, 44]
+      - [44, 47, 43, 46]
+      - [46, 56, 45, 55]
+      - [55, 60, 53, 59]
+      - [59, 61, 56, 60]
+      - [60, 61, 49, 52]
+      - [52, 58, 51, 57]
+    marks:
+      - {type: level, from: 1, to: 7, y: 50, label: "broken high", dash: true}
+      - {type: label, at: 4, y: 62, text: "break"}
+      - {type: label, at: 7, y: 44, text: "retest", tone: accent}
+    caption:
+      - "Close above the swing high, then price moves away"
+      - "It comes back to the level and closes above it"
+    check: {expr: "breakout_retest_bull(1, 0.25, 20)", at: 7}
+
+sr-flip:
+  name: Support / resistance flip
+  dsl: [sr_flip_bull, sr_flip_bear]
+  note: SR Flip
+  brief: >-
+    Old resistance that price breaks often becomes support, because traders who missed the move buy the retest.
+    Edgewise merges confirmed swing highs and lows within tol x ATR into levels and counts the touches. A bullish flip
+    is a close above a level with enough touches, then within `within` bars a low back at that level that closes above
+    it. A close below the level minus tol x ATR cancels it. Bearish is the mirror.
+  sketch:
+    candles:
+      - [50, 55, 49, 54]
+      - [54, 60, 53, 57]
+      - [57, 58, 52, 53]
+      - [53, 57, 51, 56]
+      - [56, 60, 54, 58]
+      - [58, 59, 55, 56]
+      - [56, 64, 55, 63]
+      - [63, 66, 61, 65]
+      - [65, 66, 59, 62]
+      - [62, 68, 61, 67]
+    marks:
+      - {type: level, from: 1, to: 8, y: 60, label: "resistance, 2 touches", dash: true}
+      - {type: label, at: 6, y: 70, text: "break"}
+      - {type: label, at: 8, y: 54, text: "now support", tone: accent}
+    caption:
+      - "A level that stopped price twice is broken"
+      - "The retest holds: old resistance acts as support"
+    check: {expr: "sr_flip_bull(1, 0.15, 2, 30)", at: 8}
+
+donchian:
+  name: Donchian channel
+  dsl: [donchian_upper, donchian_lower]
+  note: null
+  brief: >-
+    The Donchian channel is the highest high and the lowest low of the last n bars; a close above the upper edge means
+    price is at a fresh n-bar high, the classic trend-following breakout. donchian_upper(n) and donchian_lower(n) include
+    the current bar, so a breakout rule compares the close with prev(donchian_upper(n), 1), the edge as it stood a bar
+    earlier. n = 20 by default.
+  sketch:
+    candles:
+      - [50, 53, 48, 51]
+      - [51, 54, 49, 52]
+      - [52, 53, 48, 50]
+      - [50, 54, 49, 53]
+      - [53, 54, 50, 51]
+      - [51, 60, 50, 59]
+      - [59, 64, 58, 63]
+    marks:
+      - {type: path, points: [[3, 54], [4, 54], [5, 60], [6, 64]], label: "upper edge", tone: accent}
+      - {type: path, points: [[3, 48], [4, 48], [5, 48], [6, 49]], label: "lower edge"}
+      - {type: label, at: 5, y: 67, text: "close above prior edge"}
+    caption:
+      - "The channel is the n-bar high and low"
+      - "A close above the previous bar's upper edge is the breakout"
+    check: {expr: "close > prev(donchian_upper(4), 1)", at: 5}
+
+bollinger:
+  name: Bollinger Bands
+  dsl: [bb_upper, bb_lower]
+  note: null
+  brief: >-
+    Bollinger Bands put a band k standard deviations above and below an n-bar average; a close outside it is an
+    unusually large move for recent volatility. bb_upper and bb_lower in Edgewise are sma(n) plus or minus k times the
+    rolling sample standard deviation of the close (n = 20, k = 2 by default). Traders read a close beyond a band as an
+    extreme to fade or a breakout to follow; the code does not choose.
+  sketch:
+    candles:
+      - [50, 52, 48, 51]
+      - [51, 53, 49, 50]
+      - [50, 52, 48, 51]
+      - [51, 53, 49, 50]
+      - [50, 52, 48, 51]
+      - [51, 53, 49, 50]
+      - [50, 52, 48, 51]
+      - [51, 53, 49, 50]
+      - [50, 52, 48, 51]
+      - [51, 53, 49, 50]
+      - [50, 60, 49, 59]
+      - [59, 62, 57, 58]
+    marks:
+      - {type: path, points: [[9, 51.6], [10, 56.8], [11, 58.9]], label: "upper band", tone: accent}
+      - {type: path, points: [[9, 49.4], [10, 45.8], [11, 45.3]], label: "lower band"}
+      - {type: label, at: 10, y: 64, text: "close above band"}
+    caption:
+      - "A tight range keeps the bands narrow"
+      - "A sudden move closes outside the upper band (card uses 10 bars)"
+    check: {expr: "close > bb_upper(close, 10, 2)", at: 10}
+
+vwap:
+  name: VWAP (anchored to the day)
+  dsl: [avwap]
+  note: VWAP
+  brief: >-
+    VWAP is the average price weighted by volume, the day's fair price in the eyes of many desks; a close above it means
+    the latest bar cleared what the day's volume has paid on average. avwap('D') in Edgewise is the running sum of
+    typical price ((high + low + close) / 3) times volume over the running volume, restarting each UTC day. Anchors
+    'W' and 'M' also exist.
+  sketch:
+    candles:
+      - [50, 52, 48, 49]
+      - [49, 50, 46, 47]
+      - [47, 49, 44, 45]
+      - [45, 48, 43, 46]
+      - [46, 49, 45, 48]
+      - [48, 52, 47, 51]
+      - [51, 55, 50, 54]
+      - [54, 56, 52, 53]
+    marks:
+      - {type: path, points: [[0, 49.7], [1, 48.7], [2, 47.8], [3, 47.2], [4, 47.3], [5, 47.7], [6, 48.5], [7, 49.1]], label: "day VWAP", tone: accent}
+      - {type: label, at: 4, y: 40, text: "close crosses above"}
+    caption:
+      - "Price trades under the day's average, then reclaims it"
+      - "The line restarts at each new day"
+    check: {expr: "crosses_above(close, avwap('D'))", at: 4}
+
+squeeze:
+  name: TTM squeeze
+  dsl: [squeeze]
+  note: null
+  brief: >-
+    A squeeze is a quiet spell: the Bollinger Bands (2 standard deviations) sit inside the Keltner Channel (EMA plus or
+    minus 1.5 ATR), so closes are tight compared with the bar ranges. Traders watch for the move that follows. Edgewise's
+    squeeze(n) is true while that holds, n = 20 by default; it says volatility is low, not which way price breaks. The
+    TTM name and the 2 and 1.5 multipliers follow the common third-party version.
+  sketch:
+    candles:
+      - [50, 52, 48, 51]
+      - [51, 58, 50, 57]
+      - [57, 66, 56, 64]
+      - [64, 70, 58, 65]
+      - [65, 71, 59, 64]
+      - [64, 70, 58, 65]
+      - [65, 71, 59, 64]
+      - [64, 72, 57, 66]
+      - [66, 80, 65, 78]
+    marks:
+      - {type: path, points: [[3, 70.7], [4, 65.5], [5, 65.8], [6, 65.5], [7, 67]], label: "Bollinger", tone: accent}
+      - {type: path, points: [[3, 53.3], [4, 63.2], [5, 63.5], [6, 63.2], [7, 63]], tone: accent}
+      - {type: path, points: [[3, 74.9], [4, 77.6], [5, 79.7], [6, 80.5], [7, 83.5]], label: "Keltner"}
+      - {type: path, points: [[3, 49.1], [4, 48.4], [5, 48.3], [6, 47.5], [7, 46.5]]}
+    caption:
+      - "Wide bars but closes that barely move"
+      - "The Bollinger Bands pull inside the Keltner Channel (card uses 3 bars)"
+    check: {expr: "squeeze(3)", at: 3}
+
+volatility-rank:
+  name: Volatility rank
+  dsl: [gk_vol, pct_rank]
+  note: Volatility Estimators
+  brief: >-
+    A volatility estimator turns each bar's range into an annualised volatility in percent; gk_vol is Garman-Klass,
+    which uses open, high, low and close. pct_rank(x, n) is the share of the previous n - 1 values that are below the
+    latest one, 0 to 100, so pct_rank(gk_vol(24, 8760), 720) says how high volatility is against the last month of
+    hourly bars. A high rank is a volatile stretch and a low rank a quiet one.
+  sketch:
+    candles:
+      - [50, 54, 46, 52]
+      - [52, 55, 49, 53]
+      - [53, 56, 50, 51]
+      - [51, 53, 49, 52]
+      - [52, 54, 50, 51]
+      - [51, 53, 50, 52]
+      - [52, 53, 51, 52]
+      - [52, 60, 46, 58]
+    marks:
+      - {type: label, at: 7, y: 66, text: "volatility rank 100", tone: accent}
+    caption:
+      - "Ranges shrink for several bars"
+      - "One wide bar ranks above all of the recent ones (card uses a 5-bar window)"
+    check: {expr: "pct_rank(gk_vol(2), 5) > 90", at: 7}
+
+zscore:
+  name: Z-score stretch
+  dsl: [zscore]
+  note: Mean Reversion Extremes
+  brief: >-
+    A z-score says how many standard deviations a price is from its recent average; a large negative one marks a
+    stretch down that mean-reversion traders look to buy. zscore(x, n) is (x - rolling mean) / rolling sample standard
+    deviation over n bars, n = 20 by default; crypto-capitulation-reversal buys below -2.5 on 50 bars. Whether a
+    stretch reverts is what a backtest has to show.
+  sketch:
+    candles:
+      - [50, 52, 48, 51]
+      - [51, 53, 49, 50]
+      - [50, 52, 48, 51]
+      - [51, 53, 49, 50]
+      - [50, 52, 48, 51]
+      - [51, 53, 49, 50]
+      - [50, 52, 48, 51]
+      - [51, 53, 49, 50]
+      - [50, 52, 38, 40]
+      - [40, 44, 39, 43]
+    marks:
+      - {type: level, from: 0, to: 8, y: 50, label: "8-bar mean", dash: true}
+      - {type: label, at: 8, y: 33, text: "z < -2", tone: accent}
+    caption:
+      - "Price rests around its average"
+      - "A sharp drop puts the close more than 2 deviations below it"
+    check: {expr: "zscore(close, 8) < -2", at: 8}
+
+harmonic:
+  name: Harmonic pattern (PRZ)
+  dsl: [harmonic_zone]
+  note: Harmonic Patterns
+  brief: >-
+    Harmonic patterns (Gartley, Bat, Butterfly, Crab and others) are five swings X-A-B-C-D whose leg ratios fit
+    Fibonacci numbers; D is where traders look for a reversal, the potential reversal zone (PRZ). From the last four
+    confirmed swings, harmonic_zone works out where D would complete each of nine patterns that still fit (8% tolerance
+    on each ratio) and is true on a bar that trades into that zone and closes at or above its bottom. A pattern is only
+    named after D, so the zone is what can be traded without lookahead.
+  sketch:
+    candles:
+      - [50, 52, 48, 51]
+      - [48, 50, 40, 42]
+      - [42, 60, 41, 58]
+      - [58, 100, 56, 95]
+      - [95, 96, 70, 72]
+      - [72, 73, 63, 64]
+      - [64, 78, 64, 77]
+      - [77, 80, 75, 79]
+      - [79, 79, 66, 68]
+      - [68, 69, 58, 60]
+      - [60, 62, 52, 58]
+      - [58, 66, 57, 65]
+    marks:
+      - {type: path, points: [[1, 40], [3, 100], [5, 63], [7, 80]]}
+      - {type: label, at: 1, y: 35, text: "X"}
+      - {type: label, at: 3, y: 104, text: "A"}
+      - {type: label, at: 5, y: 58, text: "B"}
+      - {type: label, at: 7, y: 84, text: "C"}
+      - {type: level, from: 8, to: 11, y: 52.8, label: "PRZ (Gartley 0.786 XA)", tone: accent}
+    caption:
+      - "X, A, B and C set the ratios (a Gartley here)"
+      - "Price trades into the zone where D would complete it"
+    check: {expr: "harmonic_zone('bull', 1)", at: 10}
+
+abcd:
+  name: AB=CD pattern
+  dsl: [abcd]
+  note: Harmonic Patterns
+  brief: >-
+    In an AB=CD pattern a swing from A to B, a partial retracement to C, and then a leg CD that tends to equal AB, so D
+    is where traders look to enter. Edgewise needs C to retrace 0.382-0.886 of AB and puts D 1.0 to 1.272 times AB
+    beyond C (Carney's ratios). abcd('bull') is true on a bar that trades into that zone and closes at or above its
+    bottom. It uses confirmed swings only, so the zone appears bars after C.
+  sketch:
+    candles:
+      - [85, 88, 80, 82]
+      - [82, 95, 81, 93]
+      - [93, 100, 90, 92]
+      - [92, 93, 80, 82]
+      - [82, 83, 60, 62]
+      - [62, 72, 61, 70]
+      - [70, 80, 68, 76]
+      - [76, 77, 70, 72]
+      - [72, 73, 62, 64]
+      - [64, 65, 50, 52]
+      - [52, 53, 40, 42]
+      - [42, 48, 38, 45]
+    marks:
+      - {type: path, points: [[2, 100], [4, 60], [6, 80]]}
+      - {type: label, at: 2, y: 104, text: "A"}
+      - {type: label, at: 4, y: 55, text: "B"}
+      - {type: label, at: 6, y: 84, text: "C"}
+      - {type: box, from: 7, to: 11, lo: 29.1, hi: 40, label: "D zone", tone: accent}
+    caption:
+      - "C gives back about half of AB"
+      - "Price drops into the zone where CD equals AB or 1.272 AB"
+    check: {expr: "abcd('bull', 1)", at: 10}
+
+candlestick:
+  name: Reversal candle
+  dsl: [candle]
+  note: Candlestick Patterns
+  brief: >-
+    A candlestick pattern is a short shape of one to three candles that traders read as a shift in who is in control,
+    such as a bullish engulfing candle after a decline. candle(name, trend) is true on the last bar of the named
+    pattern, for 20 patterns (hammer, engulfing, morning star, three white soldiers and others); the rules follow the
+    CreepyStocks candlestick module, and where it gives no number the thresholds are Edgewise's own. A pattern that
+    needs a downtrend requires the close just before it to be below the close `trend` bars earlier (10 by default).
+  sketch:
+    candles:
+      - [60, 61, 56, 57]
+      - [57, 58, 53, 54]
+      - [54, 55, 50, 51]
+      - [51, 52, 47, 48]
+      - [47, 56, 46, 55]
+      - [55, 60, 54, 59]
+      - [59, 63, 57, 62]
+    marks:
+      - {type: box, from: 3, to: 4, lo: 46, hi: 56, label: "engulfing", tone: accent}
+    caption:
+      - "A decline, then an up body that covers the last down body"
+      - "A description of what happened: it still needs a level to trade"
+    check: {expr: "candle('engulfing_bull', 2)", at: 4}
+
+cmf:
+  name: Chaikin money flow (CMF)
+  dsl: [cmf]
+  note: null
+  brief: >-
+    Chaikin money flow asks whether bars close near their highs on volume (buying) or near their lows (selling).
+    Edgewise's cmf(n) sums volume times ((close - low) - (high - close)) / (high - low) over n bars and divides by the
+    sum of volume, giving -1 to +1 (n = 20 by default). Above zero means closes lean to the top of the bar, weighted by
+    volume.
+  sketch:
+    candles:
+      - [50, 52, 46, 47]
+      - [47, 50, 44, 48]
+      - [48, 50, 44, 45]
+      - [45, 53, 44, 52]
+      - [52, 58, 51, 57]
+      - [57, 63, 56, 62]
+      - [62, 66, 60, 65]
+    marks:
+      - {type: label, at: 5, y: 69, text: "CMF > 0.5", tone: accent}
+    caption:
+      - "Bars begin closing near their highs"
+      - "Money flow turns strongly positive (card uses 3 bars and equal volume)"
+    check: {expr: "cmf(3) > 0.5", at: 5}
+
+consecutive-closes:
+  name: Short pullback (close below N bars ago)
+  dsl: [falling]
+  note: null
+  brief: >-
+    Mean-reversion traders buy a short dip. In Edgewise, falling(x, n) is true when x is lower than it was n bars ago,
+    so falling(close, 3) means the close is below the close 3 bars back. It does not require every close in between to
+    be lower than the one before. The nasdaq-rsi2-uptrend-dip strategy uses it as a confluence.
+  sketch:
+    candles:
+      - [60, 62, 58, 61]
+      - [61, 63, 59, 62]
+      - [62, 63, 58, 59]
+      - [59, 60, 56, 57]
+      - [57, 58, 54, 55]
+      - [55, 59, 54, 58]
+      - [58, 62, 57, 61]
+    marks:
+      - {type: level, from: 0, to: 3, y: 61, label: "close 3 bars ago", dash: true}
+      - {type: label, at: 3, y: 52, text: "lower", tone: accent}
+    caption:
+      - "The second close is higher than the first, and that is allowed"
+      - "Only the close now against the close 3 bars ago counts"
+    check: {expr: "falling(close, 3)", at: 3}
+
+elliott-wave3:
+  name: Elliott wave 3
+  dsl: []
+  note: Elliott Wave
+  brief: >-
+    In Elliott's count, wave 1 is an up impulse, wave 2 pulls back and wave 3 breaks above wave 1's top; it is usually
+    the longest. Edgewise has no wave counter: the strategies write it as a pullback of 50-78.6% of the last up-leg
+    (in_fib_zone(0.5, 0.786)) within the last 15 bars, followed by bos_up, the close that breaks the last swing high.
+    The vault note treats waves as names for structure, not a forecast.
+  sketch:
+    candles:
+      - [40, 42, 38, 41]
+      - [41, 44, 36, 38]
+      - [38, 50, 37, 48]
+      - [48, 60, 47, 58]
+      - [58, 70, 57, 66]
+      - [66, 67, 55, 57]
+      - [57, 58, 48, 50]
+      - [50, 56, 49, 54]
+      - [54, 66, 53, 65]
+      - [65, 76, 64, 74]
+    marks:
+      - {type: level, from: 4, to: 9, y: 70, label: "wave 1 high", dash: true}
+      - {type: box, from: 5, to: 7, lo: 43.3, hi: 53, label: "wave 2: 50-78.6%"}
+      - {type: label, at: 9, y: 80, text: "wave 3 starts", tone: accent}
+    caption:
+      - "A pullback of half to 78.6% of the first leg"
+      - "The close above the wave 1 high starts wave 3"
+    check: {expr: "bos_up(1) and highest(in_fib_zone(0.5, 0.786, 1), 6) > 0", at: 9}
+
+elliott-abc:
+  name: Elliott ABC correction
+  dsl: []
+  note: Elliott Wave
+  brief: >-
+    Elliott's ABC is a correction against the trend: down (A), up (B), down (C), after which the trend may resume. The
+    IDX ABC strategy reads it as AB=CD: the prior high starts the move, wave A is the first drop, B the bounce, and the
+    zone where C would equal A is the buy area. Edgewise has no wave counter, so it uses abcd('bull') and also requires
+    the 50-day average above the 200-day.
+  sketch:
+    candles:
+      - [60, 66, 58, 64]
+      - [64, 74, 62, 72]
+      - [72, 84, 70, 82]
+      - [82, 100, 80, 96]
+      - [96, 97, 86, 88]
+      - [88, 89, 80, 82]
+      - [82, 90, 81, 88]
+      - [88, 89, 84, 85]
+      - [85, 86, 76, 78]
+      - [78, 79, 66, 72]
+      - [72, 84, 71, 82]
+      - [82, 92, 80, 90]
+    marks:
+      - {type: label, at: 5, y: 76, text: "A"}
+      - {type: label, at: 6, y: 95, text: "B"}
+      - {type: label, at: 9, y: 61, text: "C"}
+      - {type: box, from: 7, to: 11, lo: 64.6, hi: 70, label: "C = A zone", tone: accent}
+    caption:
+      - "An up-trend pauses: down, up, down"
+      - "The last leg runs into the zone where it equals the first"
+    check: {expr: "abcd('bull', 1)", at: 9}
+
+high-52w:
+  name: 52-week high
+  dsl: []
+  note: null
+  brief: >-
+    Stocks near their 52-week high have tended to keep outperforming (George and Hwang, 2004, Journal of Finance), a
+    momentum effect anchored on the high itself. There is no DSL function for it: the IDX strategy writes it as `close >
+    prev(highest(close, 250), 1)`, today's close above the highest close of the previous 250 sessions (about a year),
+    together with its trend and volatility filters.
+  sketch:
+    candles:
+      - [60, 66, 58, 64]
+      - [64, 71, 62, 66]
+      - [66, 69, 60, 62]
+      - [62, 68, 59, 65]
+      - [65, 69, 61, 64]
+      - [64, 70, 62, 67]
+      - [67, 77, 66, 75]
+      - [75, 79, 72, 76]
+      - [76, 80, 73, 78]
+    marks:
+      - {type: level, from: 0, to: 8, y: 67, label: "highest close in 250 sessions", dash: true}
+      - {type: label, at: 6, y: 82, text: "new high", tone: accent}
+    caption:
+      - "Price presses the old high without closing above it"
+      - "A close above it, and holding, is the signal"
+
+gap:
+  name: Gap and drift
+  dsl: []
+  note: null
+  brief: >-
+    A big gap up on heavy volume that holds into the close stands in for news the market has not finished pricing
+    (post-earnings drift, Bernard and Thomas, 1989). The NASDAQ strategy calls a day a gap day when it opens at least 4%
+    above the previous close, trades above 3 times its 20-day average volume and closes above its open, then buys the
+    next open with the stop under the gap day's low. The DSL has no earnings calendar, so the gap is a proxy.
+  sketch:
+    candles:
+      - [50, 52, 49, 51]
+      - [51, 53, 50, 52]
+      - [52, 54, 51, 53]
+      - [53, 54, 52, 53]
+      - [56, 62, 55, 61]
+      - [61, 64, 60, 63]
+      - [63, 66, 62, 65]
+      - [65, 67, 63, 66]
+    marks:
+      - {type: box, from: 3, to: 4, lo: 53, hi: 56, label: "gap up", tone: accent}
+      - {type: level, from: 4, to: 7, y: 55, label: "stop under gap-day low", dash: true}
+    caption:
+      - "Opens well above the prior close and holds"
+      - "The check on this card tests the gap only, not the volume"
+    check: {expr: "(open / prev(close, 1) - 1) * 100 > 4", at: 4}
+
+daily-range:
+  name: Previous-day range breakout
+  dsl: [day_high, day_low]
+  note: null
+  brief: >-
+    The previous day's range is a simple breakout frame: stop orders sit just beyond its high and low. The gold
+    strategy takes the previous UTC day's high and low at 00:00 UTC, places a buy stop at the high and a sell stop at the
+    low, each with its stop loss at the other end of the range. day_high(tz) and day_low(tz) are the running high and
+    low of the current calendar day in tz, so on the day's last bar they equal the whole day's range. The two orders are
+    independent and the strategy is still being tested.
+  sketch:
+    candles:
+      - [50, 54, 48, 52]
+      - [52, 58, 51, 57]
+      - [57, 62, 55, 60]
+      - [60, 61, 52, 54]
+      - [54, 56, 46, 50]
+      - [50, 56, 49, 55]
+      - [55, 60, 54, 59]
+      - [59, 66, 58, 64]
+      - [64, 68, 62, 67]
+      - [67, 70, 65, 69]
+    marks:
+      - {type: band, from: 0, to: 4, label: "previous day"}
+      - {type: band, from: 5, to: 9, label: "today"}
+      - {type: level, from: 5, to: 9, y: 62, label: "buy stop at the high", dash: true, tone: accent}
+      - {type: level, from: 5, to: 9, y: 46, label: "sell stop at the low", dash: true}
+    caption:
+      - "Yesterday's high and low are marked at the day change"
+      - "Price trades through the high and the buy stop fills"

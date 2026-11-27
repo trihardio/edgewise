@@ -58,6 +58,9 @@
 .rep-chart-body { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s4); align-items: start; }
 .rep-chart-pane { min-width: 0; }
 .rep-chart-canvas { height: 320px; }
+.rep-chart-canvas[data-structure] { height: 460px; } /* the structure map needs room for its zones and labels */
+.rep-structure { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s2) var(--s4); margin-bottom: var(--s3); }
+.rep-structure p { font-size: var(--text-sm); color: var(--text-2); }
 .rep-levels { border-collapse: collapse; font-size: var(--text-sm); min-width: 260px; }
 .rep-levels th, .rep-levels td { padding: 6px 8px; text-align: right; border-bottom: 1px solid var(--line); white-space: nowrap; }
 .rep-levels thead th { font-weight: 500; color: var(--mute); font-size: var(--text-xs); }
@@ -113,7 +116,12 @@
 .rep-checks li[data-pass='false'] .rep-check-icon { background: var(--down-wash); color: var(--down); }
 
 /* ── written answer ─────────────────────────────────────── */
-.rep-text { display: grid; gap: var(--s3); max-width: 80ch; padding-top: var(--s4); border-top: 1px solid var(--line); }
+.rep-text { display: grid; gap: var(--s3); padding-top: var(--s4); border-top: 1px solid var(--line); }
+/* The answer fills the panel: two columns once each can hold 44ch, one below that, so a line never runs past
+   about 90ch and no half of a wide panel sits empty. A heading stays with its text, and a list item is not split. */
+.rep-text .md { columns: 2 44ch; column-gap: var(--s6); column-rule: 1px solid var(--line); }
+.rep-text .md .md-h { break-after: avoid; }
+.rep-text .md :is(li, table, pre, blockquote) { break-inside: avoid; }
 
 /* ── the panel's short summary ──────────────────────────── */
 .desk-sum { display: grid; gap: var(--s3); justify-items: start; margin-bottom: var(--s3); }

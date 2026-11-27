@@ -35,7 +35,9 @@
 .plan-body { padding: 0 0 var(--s5); }
 .plan-body .panel-title { padding-top: var(--s4); }
 .plan-big { display: flex; align-items: baseline; gap: 10px; padding: var(--s4) var(--s4) var(--s2); }
-.plan-limits { padding: 0 0 var(--s3); border-top: 1px solid var(--line); margin-top: var(--s2); max-width: 520px; }
+.plan-limits { padding: 0 0 var(--s3); border-top: 1px solid var(--line); margin-top: var(--s2); display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+.plan-limits > h3 { grid-column: 1 / -1; }
+.plan-limits .kv { grid-template-columns: minmax(0, 1fr); gap: 2px; } /* four limits across the panel, name over value, not a half-width list */
 .plan-note { padding: 2px var(--s4) 6px; font-size: var(--text-sm); line-height: 1.5; max-width: 62ch; }
 .plan-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); column-gap: var(--s4); }
 .plan-cols > section { border-bottom: 1px solid var(--line); padding-bottom: var(--s3); min-width: 0; }

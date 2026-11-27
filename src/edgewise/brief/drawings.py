@@ -44,6 +44,21 @@ def _label(hm: dict[str, Any]) -> str:
     return "Shark (points O X A B C)" if hm["labels"] == "OXABC" else hm["name"] or ""
 
 
+def fib(times: list[int], h: np.ndarray, lo: np.ndarray, window: int,
+        levels: tuple[tuple[float, str], ...] = FIB) -> dict[str, Any] | None:
+    """Fibonacci of the main swing in the last `window` bars: low -> high after a rise, high -> low after a fall."""
+    w = max(0, len(h) - window)
+    i_hi, i_lo = w + int(np.nanargmax(h[w:])), w + int(np.nanargmin(lo[w:]))
+    if i_hi == i_lo or not h[i_hi] > lo[i_lo]:
+        return None
+    first, second = ((i_lo, lo[i_lo]), (i_hi, h[i_hi])) if i_lo < i_hi else ((i_hi, h[i_hi]), (i_lo, lo[i_lo]))
+    props: dict[str, Any] = {"trendline": {"color": GREY, "visible": True, "linewidth": 1, "linestyle": 2},
+                             "showText": True, "showPrices": True, "extendLines": True}
+    for k, (coeff, col) in enumerate(levels):
+        props[f"level{k + 1}"] = [coeff, col, True, ""]
+    return _shape("fib", "LineToolFibRetracement", [(times[first[0]], first[1]), (times[second[0]], second[1])], props)
+
+
 def for_card(times: list[int], h: np.ndarray, lo: np.ndarray, c: np.ndarray, lv: dict[str, Any],
              tick: float) -> list[dict[str, Any]]:
     n = len(c)
@@ -56,17 +71,9 @@ def for_card(times: list[int], h: np.ndarray, lo: np.ndarray, c: np.ndarray, lv:
     for k, r in enumerate(lv["resistances"][:2]):
         out.append(_shape(f"r{k + 1}", "LineToolHorzRay", [(start, r["price"])],
                           {"linecolor": RED, "linewidth": 1, "linestyle": 0, "textcolor": RED, "text": f"R{k + 1}"}))
-    # Fibonacci of the main swing in the last 120 sessions: low -> high after a rise, high -> low after a fall
-    w = max(0, n - 120)
-    i_hi, i_lo = w + int(np.nanargmax(h[w:])), w + int(np.nanargmin(lo[w:]))
-    if i_hi != i_lo and h[i_hi] > lo[i_lo]:
-        first, second = ((i_lo, lo[i_lo]), (i_hi, h[i_hi])) if i_lo < i_hi else ((i_hi, h[i_hi]), (i_lo, lo[i_lo]))
-        props: dict[str, Any] = {"trendline": {"color": GREY, "visible": True, "linewidth": 1, "linestyle": 2},
-                                 "showText": True, "showPrices": True, "extendLines": True}
-        for k, (coeff, col) in enumerate(FIB):
-            props[f"level{k + 1}"] = [coeff, col, True, ""]
-        out.append(_shape("fib", "LineToolFibRetracement",
-                          [(times[first[0]], first[1]), (times[second[0]], second[1])], props))
+    f = fib(times, h, lo, 120)
+    if f:
+        out.append(f)
     ph, pl = lv["pivot_highs"], lv["pivot_lows"]
     if len(pl) >= 2 and lo[pl[-1]] > lo[pl[-2]]:  # rising lows: the support trend line
         out.append(_shape("trend", "LineToolTrendLine", [(times[pl[-2]], lo[pl[-2]]), (times[pl[-1]], lo[pl[-1]])],

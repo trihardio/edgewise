@@ -23,10 +23,11 @@ export const TrendLineIcon = () => (
   <Svg28><path d="M8 20 20 8" /><circle cx="6.5" cy="21.5" r="2" /><circle cx="21.5" cy="6.5" r="2" /></Svg28>
 )
 export const HLineIcon = () => <Svg28><path d="M4 14h7.5M16.5 14H24" /><circle cx="14" cy="14" r="2.5" /></Svg28>
+// four levels, the anchors on the third (right) and fourth (left), like TradingView's
 export const FibIcon = () => (
   <Svg28>
-    <path d="M4 7.5h20M4 14h15.5M8.5 20.5H24" />
-    <circle cx="21.5" cy="14" r="2" /><circle cx="6.5" cy="20.5" r="2" />
+    <path d="M4 5.5h20M4 11h20M4 16.5h15.5M8.5 22H24" />
+    <circle cx="21.5" cy="16.5" r="2" /><circle cx="6.5" cy="22" r="2" />
   </Svg28>
 )
 export const PatternsIcon = () => (
@@ -35,17 +36,22 @@ export const PatternsIcon = () => (
     <circle cx="8.5" cy="20" r="2" /><circle cx="19.5" cy="20" r="2" />
   </Svg28>
 )
-// a position: entry and target lines with their handles, and the side's letter
+// a position: target and stop lines with their handles on the left, the side's letter between them
+const Letter = ({ x, y, size = 8, children }: { x: number; y: number; size?: number; children: string }) => (
+  <text x={x} y={y} fontSize={size} fontWeight="600" textAnchor="middle" stroke="none" fill="currentColor">{children}</text>
+)
 export const LongIcon = () => (
   <Svg28>
-    <path d="M8.5 7.5H24M8.5 20.5H24M13 11v6h4" />
-    <circle cx="6.5" cy="7.5" r="2" /><circle cx="6.5" cy="20.5" r="2" />
+    <path d="M8.5 6.5H24M8.5 21.5H24" />
+    <circle cx="6.5" cy="6.5" r="2" /><circle cx="6.5" cy="21.5" r="2" />
+    <Letter x={16} y={17}>L</Letter>
   </Svg28>
 )
 export const ShortIcon = () => (
   <Svg28>
-    <path d="M8.5 7.5H24M8.5 20.5H24M17 11.5q-.5-.5-2-.5-2 0-2 1.5t2 1.5 2 1.5-2 1.5q-1.5 0-2-.5" />
-    <circle cx="6.5" cy="7.5" r="2" /><circle cx="6.5" cy="20.5" r="2" />
+    <path d="M8.5 6.5H24M8.5 21.5H24" />
+    <circle cx="6.5" cy="6.5" r="2" /><circle cx="6.5" cy="21.5" r="2" />
+    <Letter x={16} y={17}>S</Letter>
   </Svg28>
 )
 export const ShapesIcon = () => (
@@ -54,7 +60,7 @@ export const ShapesIcon = () => (
     <circle cx="6.5" cy="6.5" r="2" /><circle cx="21.5" cy="6.5" r="2" /><circle cx="6.5" cy="21.5" r="2" /><circle cx="21.5" cy="21.5" r="2" />
   </Svg28>
 )
-export const TextIcon = () => <Svg28><path d="M7 7.5h14M14 7.5v15M11.5 22.5h5" /></Svg28>
+export const TextIcon = () => <Svg28><path d="M7.5 9.5v-3h13v3M14 6.5v16M11.5 22.5h5" /></Svg28>
 export const EmojiIcon = () => (
   <Svg28>
     <circle cx="14" cy="14" r="9.5" /><path d="M10 16.5q4 3.5 8 0" />
@@ -118,11 +124,16 @@ export const RectIcon = () => (
 export const CircleIcon = () => (
   <Svg28><circle cx="14" cy="14" r="8.5" /><circle cx="14" cy="14" r="0.8" /><Dot x={22.5} y={14} /></Svg28>
 )
+// a paint brush: the bristle tuft at the bottom left, the handle ending in a hook (TradingView's, not a pencil)
 export const BrushIcon = () => (
-  <Svg28><path d="M19 5.5 22.5 9 12 19.5l-4.5 1 1-4.5z" /><path d="m17 7.5 3.5 3.5" /></Svg28>
+  <Svg28>
+    <path d="M12 16.5c-1.8-1.6-4.6-.9-5.4 1.6-.6 1.8-.9 3-2.6 4.4 3 .4 5.6.2 7.2-1 1.4-1 1.8-3.4.8-5z" />
+    <path d="M12 16.5 19.5 9.5M17.5 8.5q1 3 3.5 2.5 2.5-.5 2.5-4" />
+  </Svg28>
 )
+// parallel channel, TradingView's geometry: one rail between two anchors, the other broken by the width anchor
 export const ChannelIcon = () => (
-  <Svg28><path d="M8.5 19.5 19.5 8.5M8.5 24.5 24 9" /><Dot x={6.5} y={21.5} /><Dot x={21.5} y={6.5} /><Dot x={24} y={24} /></Svg28>
+  <Svg28><path d="M8 18 18 8M12 25l5-5M20 17l5-5" /><Dot x={6.5} y={19.5} /><Dot x={19.5} y={6.5} /><Dot x={18.5} y={18.5} /></Svg28>
 )
 export const RayIcon = () => (
   <Svg28><path d="m8.5 19.5 4-4M16 12l8-7.5" /><Dot x={6.5} y={21.5} /><Dot x={14.25} y={13.75} /></Svg28>
@@ -131,20 +142,16 @@ export const HRayIcon = () => (
   <Svg28><path d="M11.5 14H24" /><Dot x={9.5} y={14} /></Svg28>
 )
 export const PathIcon = () => (
-  <Svg28><path d="M7 20.5 11 13.5l5 4 7-9" /><path d="m19.5 8.5 3.5-.5-.5 3.5" /><Dot x={6} y={21.5} /><Dot x={11} y={13.5} /><Dot x={16} y={17.5} /></Svg28>
+  <Svg28><path d="M4.5 19.5 10 12.5l5.5 5 8-9" /><path d="m19 8.5 4.5-.5-.5 4.5" /></Svg28>
 )
+// Elliott waves, TradingView's geometry: a zigzag through four anchors, the wave labels above the 2nd and 4th
+const ZIGZAG = <><path d="M5 18 9 14M12 14l4 4M19 18l4-4" /><Dot x={3.5} y={19.5} /><Dot x={10.5} y={12.5} /><Dot x={17.5} y={19.5} /><Dot x={24.5} y={12.5} /></>
 export const Elliott5Icon = () => (
-  <Svg28>
-    <path d="M5 22 9 13l4 6 5-10 5 9" /><Dot x={5} y={22} /><Dot x={9} y={13} /><Dot x={13} y={19} /><Dot x={18} y={9} /><Dot x={23} y={18} />
-    <text x="6" y="9" fontSize="8" stroke="none" fill="currentColor">1</text><text x="21" y="9" fontSize="8" stroke="none" fill="currentColor">5</text>
-  </Svg28>
+  <Svg28>{ZIGZAG}<Letter x={10.5} y={7.5} size={7.5}>1</Letter><Letter x={24.5} y={7.5} size={7.5}>5</Letter></Svg28>
 )
 export const ElliottABCIcon = () => (
-  <Svg28>
-    <path d="M5 21 10 12l5 7 7-11" /><Dot x={5} y={21} /><Dot x={10} y={12} /><Dot x={15} y={19} /><Dot x={22} y={8} />
-    <text x="7" y="9" fontSize="8" stroke="none" fill="currentColor">A</text><text x="20" y="6" fontSize="8" stroke="none" fill="currentColor">C</text>
-  </Svg28>
+  <Svg28>{ZIGZAG}<Letter x={10.5} y={7.5} size={7.5}>A</Letter><Letter x={24.5} y={7.5} size={7.5}>C</Letter></Svg28>
 )
 export const PriceRangeIcon = () => (
-  <Svg28><path d="M8.5 6.5h11M8.5 21.5h11M14 20V9M11 12l3-3.5 3 3.5" /><Dot x={6.5} y={6.5} /><Dot x={21.5} y={21.5} /></Svg28>
+  <Svg28><path d="M6 5.5h13.5M8.5 22.5H22M14 21V8M11 11l3-3.5 3 3.5" /><Dot x={21.5} y={5.5} /><Dot x={6.5} y={22.5} /></Svg28>
 )

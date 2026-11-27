@@ -16,7 +16,7 @@
 
 .fl { padding: var(--s5) var(--s5) var(--s6); display: grid; gap: var(--s4); }
 .fl-h { font-size: var(--text-lg); font-weight: 600; margin-top: var(--s2); }
-.fl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: var(--s4); align-items: start; }
+.fl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: var(--s4); }
 .fl-card { display: grid; gap: var(--s3); padding: var(--s4); background: var(--raised); border: 1px solid var(--line); border-radius: var(--radius-panel); min-width: 0; }
 .fl-card header { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s3); }
 .fl-name { font-size: 15px; font-weight: 600; text-align: left; }

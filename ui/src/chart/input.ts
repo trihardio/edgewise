@@ -5,12 +5,12 @@ import type { IChartApi, ISeriesApi, SeriesType } from 'lightweight-charts'
 import type { Candle } from '../api'
 import { priceDecimals } from '../lib/format'
 import { getState, setPlan } from '../lib/store'
-import { addDrawing, afterDrawing, draw, drawingsOf, POSITION, setBox, updateDrawing, type Anchor, type Box, type ShapeTool, type Tool } from './drawings'
+import { addDrawing, afterDrawing, draw, drawingsOf, findDrawing, openEditor, POSITION, setBox, updateDrawing, type Anchor, type Box, type ShapeTool, type Tool } from './drawings'
 import { atr14, barStep, logicalOfTime, roundTo, timeOfLogical } from './geometry'
-import { prefs } from './prefs'
+import { prefs, setRange } from './prefs'
 import { isShapeTool, SHAPE_POINTS } from './shapes'
 import type { DrawingsPrimitive, Hit } from './primitive'
-import { toast } from './state'
+import { getUi, setUi, toast } from './state'
 
 export interface InputEnv {
   el: HTMLElement
@@ -207,6 +207,16 @@ export function attachInput(env: InputEnv): () => void {
     else if (gs.tool === 'long' || gs.tool === 'short') placePosition(gs.tool, a)
   }
 
+  /** Picking a candle range for the profiles: the first click marks one end, the second the other (either order). */
+  function pickRange(pick: { key: string; first: number | null }, pt: Pt) {
+    const c = env.candles(), l = ts.coordinateToLogical(pt.x)
+    if (!c.length || l === null) return
+    const t = c[Math.max(0, Math.min(c.length - 1, Math.round(l)))].t
+    if (pick.first === null) { setUi({ rangePick: { ...pick, first: t } }); toast('Now click the last candle of the range'); return }
+    setRange(pick.key, { from: Math.min(pick.first, t), to: Math.max(pick.first, t) })
+    setUi({ rangePick: null })
+  }
+
   const begin = (next: Gesture) => {
     g = next
     window.addEventListener('mousemove', onMove)
@@ -217,10 +227,13 @@ export function attachInput(env: InputEnv): () => void {
     if (e.button !== 0 || g || !env.series()) return
     const pt = media(e)
     if (!inPane(pt)) return
+    const pick = getUi().rangePick
+    if (pick) { e.stopPropagation(); e.preventDefault(); pickRange(pick, pt); return }
     const s = draw.get()
     if (s.tool !== 'cursor') { e.stopPropagation(); e.preventDefault(); lastPt = pt; begin({ kind: 'tool', tool: s.tool, down: pt }); return }
     const hit = s.locked ? null : env.prim.hit(pt.x, pt.y)
     if (!hit) { if (s.selected || s.measure) draw.set({ selected: null, measure: null }); return } // the chart pans
+    if (hit.id !== POSITION && findDrawing(hit.id, env.symbol())?.locked) { draw.set({ selected: hit.id, measure: null }); return } // locked: selected, not moved
     const gs = startDrag(hit, pt)
     if (!gs) return
     e.stopPropagation(); e.preventDefault()
@@ -238,13 +251,14 @@ export function attachInput(env: InputEnv): () => void {
     el.dataset.hit = !hit ? '' : hit.part === 'stop' || hit.part === 'target' || hit.part === 'hline' ? 'ns' : 'move'
   }
 
-  // double-click a text to edit it
+  // double-click a drawing (or the position box) to open its settings; a text opens on its Text tab
   const onDouble = (e: MouseEvent) => {
     const pt = media(e), s = draw.get()
     if (s.tool !== 'cursor' || s.locked || !inPane(pt)) return
     const hit = env.prim.hit(pt.x, pt.y)
-    const d = hit && drawingsOf(s, env.symbol()).find((x) => x.id === hit.id)
-    if (d && d.kind === 'shape' && d.shape === 'text') draw.set({ textAsk: { id: d.id, anchor: d.pts[0], value: d.text ?? '' } })
+    if (!hit) return
+    const d = drawingsOf(s, env.symbol()).find((x) => x.id === hit.id)
+    openEditor(hit.id, d && d.kind === 'shape' && d.shape === 'text' ? 'text' : undefined)
   }
 
   el.addEventListener('mousedown', onDown, true)

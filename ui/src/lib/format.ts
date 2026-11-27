@@ -106,3 +106,6 @@ export const ago = (t: number, now: number) => {
   const m = Math.max(0, Math.round((now / 1000 - t) / 60))
   return m < 1 ? 'now' : m < 60 ? `${m}m` : m < 48 * 60 ? `${Math.floor(m / 60)}h` : `${Math.floor(m / 1440)}d`
 }
+
+/** A timeframe the way TradingView's interval row writes it: 1d is D, 1w is W, intraday as is. */
+export const tfLabel = (tf: string) => (tf === '1d' ? 'D' : tf === '1w' ? 'W' : tf)

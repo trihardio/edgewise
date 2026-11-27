@@ -9,7 +9,7 @@ import { removeSymbol, venueOf, watchGroups } from '../chart/state'
 import { PriceChart } from '../components/PriceChart'
 import { Info, Notice, Seal, Segmented, Skeleton } from '../components/ui'
 import QuotePanel from '../home/QuotePanel'
-import { fmtDate, fmtPct, fmtPrice, fmtR, fmtSigned, priceDecimals, tickerOf, tone, verdictWord } from '../lib/format'
+import { fmtDate, fmtPct, fmtPrice, fmtR, fmtSigned, priceDecimals, tfLabel, tickerOf, tone, verdictWord } from '../lib/format'
 import { sessions, type Session } from '../lib/sessions'
 import { setState, useStore, type PlanDraft } from '../lib/store'
 import './chart.css'
@@ -263,7 +263,7 @@ export default function HomeView({ meta }: { meta: Meta }) {
       <div className="home-center">
         <header className="home-pane hc-head">
           <h1 className="hc-sym"><b>{tickerOf(symbol)}</b><span>{venueOf(symbol, meta)}</span></h1>
-          <Segmented options={meta.timeframes} value={tf} onChange={setTf} label="Timeframe" />
+          <Segmented options={meta.timeframes} value={tf} onChange={setTf} label="Timeframe" show={tfLabel} />
           <button type="button" className="btn btn-quiet btn-sm" onClick={() => setState({ view: 'chart' })}>Open full chart</button>
         </header>
         <div className="hc-chart"><PriceChart meta={meta} symbol={symbol} tf={tf} /></div>

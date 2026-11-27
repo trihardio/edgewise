@@ -35,3 +35,6 @@ OHLC bars (any timeframe). Measured frequency: 12.9% of bars (bull) on BTC 1h 20
 
 ## Used by
 - Not used by a strategy yet.
+
+## In the app (2026-11-27)
+The Chart's **Smart Money Concepts** (after LuxAlgo, CC BY-NC-SA 4.0) draws internal and swing BOS/CHoCH, order blocks, equal highs/lows and strong/weak highs/lows with Rassam's inputs. On BYBIT:ETHUSDT.P 1D it reproduces 139 of LuxAlgo's 141 labels on the same bars. Swings are confirmed `size` bars later, so labels appear back at the swing: never use the label's bar as a signal bar. D-089.

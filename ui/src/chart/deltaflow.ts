@@ -42,17 +42,28 @@ export interface Profile {
   dev: number[]         // per bar of the window: mid price of the heaviest row so far (NaN before any volume)
 }
 
-/** A bar's money flow is spread over the rows its high-low range touches, in proportion to the overlap. */
-export function deltaFlow(candles: Candle[], lookback: number, rows: number, polarity: Polarity): Profile | null {
-  const from = Math.max(0, candles.length - lookback)
+/** Bar indices (inclusive) of a picked range given as the first and last bar's time; null when no loaded bar is inside. */
+export function spanOf(candles: Candle[], range: { from: number; to: number }): { from: number; to: number } | null {
+  let a = 0, b = candles.length
+  while (a < b) { const m = (a + b) >> 1; if (candles[m].t < range.from) a = m + 1; else b = m } // first bar at or after `from`
+  let lo = a, hi = candles.length
+  while (lo < hi) { const m = (lo + hi) >> 1; if (candles[m].t <= range.to) lo = m + 1; else hi = m } // first bar after `to`
+  return a < lo ? { from: a, to: lo - 1 } : null
+}
+
+/** A bar's money flow is spread over the rows its high-low range touches, in proportion to the overlap.
+ * Over the last `lookback` bars, or over `span` (bar indices, inclusive) when the trader picked a candle range. */
+export function deltaFlow(candles: Candle[], lookback: number, rows: number, polarity: Polarity, span?: { from: number; to: number }): Profile | null {
+  const from = span ? span.from : Math.max(0, candles.length - lookback)
+  const end = span ? Math.min(candles.length, span.to + 1) : candles.length
   let lo = Infinity, hi = -Infinity
-  for (let i = from; i < candles.length; i++) { lo = Math.min(lo, candles[i].l); hi = Math.max(hi, candles[i].h) }
+  for (let i = from; i < end; i++) { lo = Math.min(lo, candles[i].l); hi = Math.max(hi, candles[i].h) }
   if (!(hi > lo) || rows < 1) return null
   const step = (hi - lo) / rows
   const buy = new Float64Array(rows), sell = new Float64Array(rows)
   const dev: number[] = []
   let poc = 0, maxTotal = 0
-  for (let i = from; i < candles.length; i++) {
+  for (let i = from; i < end; i++) {
     const b = candles[i]
     const flow = b.v * (b.h + b.l + b.c) / 3
     if (flow > 0) {
@@ -97,11 +108,17 @@ export class DeltaFlowPrimitive implements ISeriesPrimitive<Time> {
   updateAllViews() {}
   paneViews() { return [this.view] }
 
-  set(opts: DfpOpts) { this.opts = opts; this.request?.() }
+  private range: { from: number; to: number } | null = null // the picked candle range (bar times), or the lookback
+
+  set(opts: DfpOpts, range: { from: number; to: number } | null = null) { this.opts = opts; this.range = range; this.request?.() }
 
   private profile(): Profile | null {
-    const c = this.candles(), o = this.opts, key = `${o.lookback}|${o.rows}|${o.polarity}`
-    if (this.memo?.candles !== c || this.memo.key !== key) this.memo = { candles: c, key, profile: deltaFlow(c, o.lookback, o.rows, o.polarity) }
+    const c = this.candles(), o = this.opts, r = this.range
+    const key = `${o.lookback}|${o.rows}|${o.polarity}|${r ? `${r.from}-${r.to}` : ''}`
+    if (this.memo?.candles !== c || this.memo.key !== key) {
+      const span = r ? spanOf(c, r) : undefined
+      this.memo = { candles: c, key, profile: span === null ? null : deltaFlow(c, o.lookback, o.rows, o.polarity, span) }
+    }
     return this.memo.profile
   }
 
@@ -111,9 +128,13 @@ export class DeltaFlowPrimitive implements ISeriesPrimitive<Time> {
     const p = this.profile()
     if (!p) return
     const ts = chart.timeScale(), col = this.colors
-    target.useMediaCoordinateSpace(({ context: ctx, mediaSize: { width: W } }) => {
+    target.useMediaCoordinateSpace(({ context: ctx, mediaSize: { width: W, height: H } }) => {
       const x0 = W - 2, full = W * o.width / 100
       ctx.save()
+      if (this.range) { // shade the picked candles, so it is clear what the profile counts
+        const xa = ts.logicalToCoordinate((p.from - 0.5) as Logical), xb = ts.logicalToCoordinate((p.from + p.dev.length - 0.5) as Logical)
+        if (xa !== null && xb !== null) { ctx.globalAlpha = 0.07; ctx.fillStyle = col.accent; ctx.fillRect(xa, 0, xb - xa, H) }
+      }
       for (let r = 0; r < p.buy.length; r++) {
         const total = p.buy[r] + p.sell[r]
         if (total <= 0) continue

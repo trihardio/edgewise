@@ -1,0 +1,406 @@
+// A drawing's settings, laid out like TradingView's dialogs (Rassam's screenshots, 2026-11-27): the tool's name (rename
+// with the pencil), tabs Style / Text / Coordinates / Visibility (the position: Inputs / Style), Template on the left of the
+// footer, Cancel and Ok on the right. Every change shows on the chart at once; Cancel puts the drawing back as it was.
+// The position box edits the trade plan draft (entry, stop, target), the same values as dragging it. Nothing is sent.
+import { Pencil, X } from 'lucide-react'
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
+import { priceDecimals } from '../lib/format'
+import { getState, setPlan, useStore } from '../lib/store'
+import { Dialog } from './Dialog'
+import { ColorButton, LineButton, TemplateMenu } from './DrawControls'
+import {
+  CAPS, FONT_SIZES, ruleOf, UNIT_RANGE, UNITS, type HAlign, type Style, type StyleKey, type Unit, type VAlign, type Vis, type VisRule,
+} from './drawstyle'
+import {
+  closeEditor, draw, findDrawing, POSITION, posStyle, setPosStyle, setStyle, styleKey, styleOf, updateDrawing, type Anchor, type Drawing, type EditTab,
+} from './drawings'
+import { logicalOfTime, roundTo, timeOfLogical } from './geometry'
+import { chartBars } from './primitive'
+
+const TITLE: Record<StyleKey, string> = {
+  trend: 'Trendline', hline: 'Horizontal line', ray: 'Ray', hray: 'Horizontal ray', rect: 'Rectangle', circle: 'Circle', fib: 'Fib retracement',
+  channel: 'Parallel channel', path: 'Path', brush: 'Brush', elliott5: 'Elliott impulse wave', elliottabc: 'Elliott correction wave', text: 'Text',
+  prange: 'Price range', emoji: 'Icon', long: 'Long position', short: 'Short position',
+}
+const TAB_LABEL: Record<EditTab, string> = { inputs: 'Inputs', style: 'Style', text: 'Text', coords: 'Coordinates', vis: 'Visibility' }
+const UNIT_LABEL: Record<Unit, string> = { ticks: 'Ticks', seconds: 'Seconds', minutes: 'Minutes', hours: 'Hours', days: 'Days', weeks: 'Weeks', months: 'Months', ranges: 'Ranges' }
+const H: [HAlign, string][] = [['left', 'Left'], ['center', 'Center'], ['right', 'Right']]
+const V: [VAlign, string][] = [['top', 'Top'], ['middle', 'Middle'], ['bottom', 'Bottom']]
+
+// ── small parts ──────────────────────────────────────────────────────────────
+
+const Row = ({ label, children }: { label: ReactNode; children: ReactNode }) => (
+  <div className="dw-row"><span className="dw-lbl">{label}</span><div className="dw-ctl">{children}</div></div>
+)
+const Check = ({ label, checked, onChange }: { label: string; checked: boolean; onChange: (v: boolean) => void }) => (
+  <label className="dfp-check"><input type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} />{label}</label>
+)
+function Sel<T extends string | number>({ label, value, options, onChange }: { label: string; value: T; options: [T, string][]; onChange: (v: T) => void }) {
+  return (
+    <select className="input dw-sel" aria-label={label} value={String(value)} onChange={(e) => onChange(options.find(([v]) => String(v) === e.target.value)![0])}>
+      {options.map(([v, l]) => <option key={String(v)} value={String(v)}>{l}</option>)}
+    </select>
+  )
+}
+const Toggle = ({ label, on, onChange, children }: { label: string; on: boolean; onChange: (v: boolean) => void; children: ReactNode }) => (
+  <button type="button" className="tb-btn dw-tog" aria-label={label} title={label} aria-pressed={on} onClick={() => onChange(!on)}>{children}</button>
+)
+/** A number that applies on blur or Enter, so a half-typed "1." never jumps the drawing. */
+function NumField({ value, onCommit, label, step = 'any', min, max, className }: {
+  value: number; onCommit: (v: number) => void; label: string; step?: number | 'any'; min?: number; max?: number; className?: string
+}) {
+  const [text, setText] = useState(String(value))
+  useEffect(() => { setText(String(value)) }, [value])
+  const commit = () => { const n = Number(text); if (text.trim() && Number.isFinite(n)) onCommit(n); else setText(String(value)) }
+  return (
+    <input className={'input num ' + (className ?? '')} type="number" inputMode="decimal" aria-label={label} step={step} min={min} max={max} value={text}
+      onChange={(e) => setText(e.target.value)} onBlur={commit} onKeyDown={(e) => { if (e.key === 'Enter') commit() }} />
+  )
+}
+const sizes: [number, string][] = FONT_SIZES.map((s) => [s, String(s)])
+const EXTEND: [Style['extend'], string][] = [['none', "Don't extend"], ['left', 'Extend left'], ['right', 'Extend right'], ['both', 'Extend both']]
+const ENDS: [Style['leftEnd'], string][] = [['normal', 'Normal'], ['arrow', 'Arrow']]
+
+function Line({ label, st, set }: { label: string; st: Style; set: (p: Partial<Style>) => void }) {
+  return (
+    <Row label={label}>
+      <ColorButton label={`${label} colour`} value={st.color} onChange={(c) => set({ color: c })} />
+      <LineButton label={label} width={st.width} dash={st.dash} onChange={(p) => set(p)} />
+    </Row>
+  )
+}
+function FontRow({ label, st, set }: { label: string; st: Style; set: (p: Partial<Style>) => void }) {
+  return (
+    <Row label={label}>
+      <ColorButton label={`${label} colour`} value={st.textColor} onChange={(c) => set({ textColor: c })} />
+      <Sel label="Font size" value={st.fontSize} options={sizes} onChange={(v) => set({ fontSize: v })} />
+      <Toggle label="Bold" on={st.bold} onChange={(v) => set({ bold: v })}><b>B</b></Toggle>
+      <Toggle label="Italic" on={st.italic} onChange={(v) => set({ italic: v })}><i>I</i></Toggle>
+    </Row>
+  )
+}
+
+// ── the shell: title, tabs with the sliding underline, footer ───────────────
+
+function Shell({ title, onRename, tabs, tab, footLeft, children }: {
+  title: string; onRename: ((name: string) => void) | null; tabs: EditTab[]; tab: EditTab; footLeft: ReactNode; children: ReactNode
+}) {
+  const [renaming, setRenaming] = useState(false)
+  const [name, setName] = useState(title)
+  const refs = useRef<Partial<Record<EditTab, HTMLButtonElement | null>>>({})
+  const [ink, setInk] = useState({ left: 0, width: 0 })
+  useLayoutEffect(() => {
+    const measure = () => { const b = refs.current[tab]; if (b) setInk({ left: b.offsetLeft, width: b.offsetWidth }) }
+    measure()
+    const raf = requestAnimationFrame(measure) // on first open the <dialog> is shown after this runs, so measure again
+    return () => cancelAnimationFrame(raf)
+  }, [tab, tabs.length])
+  const go = (t: EditTab) => { const e = draw.get().edit; if (e) draw.set({ edit: { ...e, tab: t } }) }
+  const arrow = (dir: 1 | -1) => { const i = tabs.indexOf(tab), next = tabs[(i + dir + tabs.length) % tabs.length]; go(next); refs.current[next]?.focus() }
+  return (
+    // keys stay in the dialog: Delete or a chart shortcut must not reach the chart behind it
+    <form className="dw-box" onKeyDown={(e) => e.stopPropagation()} onSubmit={(e) => { e.preventDefault(); (document.activeElement as HTMLElement | null)?.blur(); closeEditor(true) }}>
+      <header className="dw-head">
+        {renaming && onRename ? (
+          <input className="input dw-name" autoFocus aria-label="Drawing name" maxLength={80} value={name} onChange={(e) => setName(e.target.value)}
+            onBlur={() => { onRename(name); setRenaming(false) }} onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); onRename(name); setRenaming(false) } }} />
+        ) : <h2 className="dw-title">{title}</h2>}
+        {onRename && !renaming && (
+          <button type="button" className="tb-btn dw-hbtn" aria-label="Rename" title="Rename" onClick={() => { setName(title); setRenaming(true) }}><Pencil size={16} aria-hidden="true" /></button>
+        )}
+        <button type="button" className="tb-btn dw-hbtn dw-close" aria-label="Close (cancel changes)" title="Close" onClick={() => closeEditor(false)}><X size={18} aria-hidden="true" /></button>
+      </header>
+      <div className="dw-tabs" role="tablist" aria-label="Settings">
+        {tabs.map((t) => (
+          <button key={t} ref={(el) => { refs.current[t] = el }} type="button" role="tab" id={`dw-tab-${t}`} aria-controls="dw-panel" aria-selected={t === tab} tabIndex={t === tab ? 0 : -1}
+            onClick={() => go(t)} onKeyDown={(e) => { if (e.key === 'ArrowRight') { e.preventDefault(); arrow(1) } else if (e.key === 'ArrowLeft') { e.preventDefault(); arrow(-1) } }}>
+            {TAB_LABEL[t]}
+          </button>
+        ))}
+        <span className="dw-ink" style={{ transform: `translateX(${ink.left}px)`, width: ink.width }} aria-hidden="true" />
+      </div>
+      <div className="dw-panel" role="tabpanel" id="dw-panel" aria-labelledby={`dw-tab-${tab}`}>{children}</div>
+      <footer className="dw-foot">
+        {footLeft}
+        <span className="dw-grow" />
+        <button type="button" className="btn btn-quiet btn-sm" onClick={() => closeEditor(false)}>Cancel</button>
+        <button type="submit" className="btn btn-sm dw-ok">Ok</button>
+      </footer>
+    </form>
+  )
+}
+
+export function DrawingDialog() {
+  const edit = draw.use((s) => s.edit)
+  draw.use((s) => s.drawings) // re-render on every change, so the controls show what the chart shows
+  draw.use((s) => s.pos)
+  const symbol = useStore((s) => s.symbol)
+  useStore((s) => s.plans)
+  const d = edit && edit.id !== POSITION ? findDrawing(edit.id, symbol) : null
+  const isPos = edit?.id === POSITION
+  const open = !!edit && (!!d || isPos)
+  const onClose = () => { if (draw.get().edit) closeEditor(false) } // Esc or the backdrop: Cancel
+  return (
+    <Dialog open={open} onClose={onClose} label={d ? `${d.name ?? TITLE[styleKey(d)]} settings` : 'Position settings'} className="dw-dlg">
+      {d && edit ? <DrawingBody d={d} tab={edit.tab} /> : isPos && edit ? <PositionBody tab={edit.tab} /> : null}
+    </Dialog>
+  )
+}
+
+// ── a drawing ────────────────────────────────────────────────────────────────
+
+function DrawingBody({ d, tab }: { d: Drawing; tab: EditTab }) {
+  const k = styleKey(d), st = styleOf(d), caps = CAPS(k)
+  const sym = getState().symbol
+  const set = (p: Partial<Style>) => setStyle(d.id, p)
+  const upd = (p: Partial<Drawing>) => updateDrawing(sym, d.id, p)
+  const tabs = ([k !== 'text' && k !== 'emoji' ? 'style' : null, caps.text ? 'text' : null, caps.coords ? 'coords' : null, 'vis'] as (EditTab | null)[]).filter((t): t is EditTab => t !== null)
+  const cur = tabs.includes(tab) ? tab : tabs[0]
+  return (
+    <Shell title={d.name ?? TITLE[k]} onRename={(n) => upd({ name: n.trim() || undefined })} tabs={tabs} tab={cur}
+      footLeft={<TemplateMenu k={k} current={st} text={d.text} apply={(style, text) => upd({ style, ...(text ? { text } : {}) })} />}>
+      {cur === 'style' && <StyleTab k={k} st={st} set={set} />}
+      {cur === 'text' && (
+        <>
+          <FontRow label="Text" st={st} set={set} />
+          <textarea className="input dw-text" placeholder="Add text" aria-label="Text" rows={4} maxLength={2000} value={d.text ?? ''} onChange={(e) => upd({ text: e.target.value || undefined })} />
+          {k !== 'text' && (
+            <Row label="Text alignment">
+              <Sel label="Vertical alignment" value={st.vAlign} options={k === 'rect' ? [['middle', 'Inside'], ['top', 'Top'], ['bottom', 'Bottom']] : V} onChange={(v) => set({ vAlign: v })} />
+              <Sel label="Horizontal alignment" value={st.hAlign} options={H} onChange={(v) => set({ hAlign: v })} />
+            </Row>
+          )}
+        </>
+      )}
+      {cur === 'coords' && <CoordsTab d={d} />}
+      {cur === 'vis' && <VisTab vis={d.vis} onChange={(vis) => upd({ vis })} />}
+    </Shell>
+  )
+}
+
+function StyleTab({ k, st, set }: { k: StyleKey; st: Style; set: (p: Partial<Style>) => void }) {
+  if (k === 'fib') return <FibStyle st={st} set={set} />
+  const ends = (
+    <>
+      <Sel label="Left end" value={st.leftEnd} options={ENDS} onChange={(v) => set({ leftEnd: v })} />
+      <Sel label="Right end" value={st.rightEnd} options={ENDS} onChange={(v) => set({ rightEnd: v })} />
+    </>
+  )
+  const extend = <Row label="Extend"><Sel label="Extend" value={st.extend} options={EXTEND} onChange={(v) => set({ extend: v })} /></Row>
+  const background = (
+    <Row label={<Check label="Background" checked={st.fill} onChange={(v) => set({ fill: v })} />}>
+      <ColorButton label="Background colour" value={st.fillColor} onChange={(c) => set({ fillColor: c })} />
+    </Row>
+  )
+  if (k === 'trend' || k === 'ray') {
+    return (
+      <>
+        <Row label="Line">
+          <ColorButton label="Line colour" value={st.color} onChange={(c) => set({ color: c })} />
+          <LineButton width={st.width} dash={st.dash} onChange={(p) => set(p)} />
+          {ends}
+        </Row>
+        {k === 'trend' && extend}
+        <Check label="Middle point" checked={st.middle} onChange={(v) => set({ middle: v })} />
+        <Check label="Price labels" checked={st.prices} onChange={(v) => set({ prices: v })} />
+        {k === 'trend' && (
+          <>
+            <h3 className="dw-sec">Info</h3>
+            <Row label="Stats"><Sel label="Stats" value={st.stats} options={[['hidden', 'Hidden'], ['compact', 'Compact'], ['values', 'Values']]} onChange={(v) => set({ stats: v })} /></Row>
+            <Row label="Stats position"><Sel label="Stats position" value={st.statsPos} options={H} onChange={(v) => set({ statsPos: v })} /></Row>
+            <Check label="Always show stats" checked={st.statsAlways} onChange={(v) => set({ statsAlways: v })} />
+          </>
+        )}
+      </>
+    )
+  }
+  if (k === 'hline' || k === 'hray') return <><Line label="Line" st={st} set={set} />{k === 'hline' && <Check label="Price label" checked={st.prices} onChange={(v) => set({ prices: v })} />}</>
+  if (k === 'rect') {
+    return (
+      <>
+        {extend}
+        <Line label="Border" st={st} set={set} />
+        <Row label={<Check label="Middle line" checked={st.middle} onChange={(v) => set({ middle: v })} />}>
+          <ColorButton label="Middle line colour" value={st.midColor} onChange={(c) => set({ midColor: c })} />
+          <LineButton label="Middle line" width={st.midWidth} dash={st.midDash} onChange={(p) => set({ ...(p.width ? { midWidth: p.width } : {}), ...(p.dash ? { midDash: p.dash } : {}) })} />
+        </Row>
+        {background}
+      </>
+    )
+  }
+  if (k === 'channel') return <>{extend}<Line label="Lines" st={st} set={set} />{background}</>
+  if (k === 'circle' || k === 'prange') return <><Line label={k === 'circle' ? 'Border' : 'Line'} st={st} set={set} />{background}</>
+  if (k === 'elliott5' || k === 'elliottabc') return <><FontRow label="Label" st={st} set={set} /><Line label="Border" st={st} set={set} /></>
+  if (k === 'path' || k === 'brush') {
+    return (
+      <Row label="Line">
+        <ColorButton label="Line colour" value={st.color} onChange={(c) => set({ color: c })} />
+        <LineButton width={st.width} dash={st.dash} onChange={(p) => set(p)} />
+        {ends}
+      </Row>
+    )
+  }
+  return null
+}
+
+function FibStyle({ st, set }: { st: Style; set: (p: Partial<Style>) => void }) {
+  const lv = (i: number, p: Partial<Style['levels'][number]>) => set({ levels: st.levels.map((l, j) => (j === i ? { ...l, ...p } : l)) })
+  const first = st.levels.find((l) => l.on)?.color ?? st.color
+  return (
+    <>
+      <Row label={<Check label="Trend line" checked={st.trend} onChange={(v) => set({ trend: v })} />}>
+        <ColorButton label="Trend line colour" value={st.trendColor} onChange={(c) => set({ trendColor: c })} />
+        <LineButton label="Trend line" width={st.trendWidth} dash={st.trendDash} onChange={(p) => set({ ...(p.width ? { trendWidth: p.width } : {}), ...(p.dash ? { trendDash: p.dash } : {}) })} />
+      </Row>
+      <Row label="Levels line">
+        <LineButton parts="width" label="Levels line width" width={st.width} dash={st.dash} onChange={(p) => set(p)} />
+        <LineButton parts="dash" label="Levels line style" width={st.width} dash={st.dash} onChange={(p) => set(p)} />
+      </Row>
+      <Row label="Extend"><Sel label="Extend" value={st.extend} options={EXTEND} onChange={(v) => set({ extend: v })} /></Row>
+      <div className="dw-levels">
+        {st.levels.map((l, i) => (
+          <div key={i} className="dw-level" data-off={l.on ? undefined : ''}>
+            <input type="checkbox" aria-label={`Level ${l.v}`} checked={l.on} onChange={(e) => lv(i, { on: e.target.checked })} />
+            <NumField label={`Level ${i + 1} value`} value={l.v} onCommit={(v) => lv(i, { v })} className="dw-lv" />
+            <ColorButton label={`Level ${l.v} colour`} value={l.color} onChange={(c) => lv(i, { color: c })} />
+          </div>
+        ))}
+      </div>
+      <Row label="Use one color">
+        <ColorButton label="One colour for all levels" value={first} chip="linear-gradient(135deg, #F23645 50%, #089981 50%)"
+          onChange={(c) => set({ levels: st.levels.map((l) => ({ ...l, color: c })) })} />
+      </Row>
+      <Row label={<Check label="Background" checked={st.fill} onChange={(v) => set({ fill: v })} />}>
+        <input type="range" min={0} max={100} aria-label="Background opacity" value={Math.round(st.bgAlpha * 100)} onChange={(e) => set({ bgAlpha: Number(e.target.value) / 100 })} />
+      </Row>
+      <Check label="Reverse" checked={st.reverse} onChange={(v) => set({ reverse: v })} />
+      <Check label="Prices" checked={st.prices} onChange={(v) => set({ prices: v })} />
+      <Row label={<Check label="Levels" checked={st.levelLabels} onChange={(v) => set({ levelLabels: v })} />}>
+        <Sel label="Levels as" value={st.levelMode} options={[['values', 'Values'], ['percents', 'Percents']]} onChange={(v) => set({ levelMode: v })} />
+      </Row>
+      <Row label="Labels">
+        <Sel label="Labels horizontal" value={st.hAlign} options={H} onChange={(v) => set({ hAlign: v })} />
+        <Sel label="Labels vertical" value={st.vAlign} options={V} onChange={(v) => set({ vAlign: v })} />
+      </Row>
+      <Row label="Font size"><Sel label="Font size" value={st.fontSize} options={sizes} onChange={(v) => set({ fontSize: v })} /></Row>
+      <Check label="Fib levels based on log scale" checked={st.log} onChange={(v) => set({ log: v })} />
+    </>
+  )
+}
+
+/** Each point's price and bar index: 0 is the last bar, negative bars back, positive bars into the future. */
+function CoordsTab({ d }: { d: Drawing }) {
+  const sym = getState().symbol, c = chartBars.candles()
+  const anchors: Anchor[] = d.kind === 'trend' ? [d.a, d.b] : d.kind === 'shape' ? d.pts : []
+  const round = (v: number) => roundTo(v, priceDecimals(sym, v))
+  const barOf = (t: number) => (c.length ? Math.round(logicalOfTime(c, t) - (c.length - 1)) : 0)
+  const move = (i: number, a: Anchor) => {
+    if (d.kind === 'trend') updateDrawing(sym, d.id, i === 0 ? { a } : { b: a })
+    else if (d.kind === 'shape') updateDrawing(sym, d.id, { pts: d.pts.map((p, j) => (j === i ? a : p)) })
+  }
+  if (d.kind === 'hline') return <Row label="Price"><NumField label="Price" value={d.p} onCommit={(v) => updateDrawing(sym, d.id, { p: round(v) })} /></Row>
+  return (
+    <>
+      {anchors.map((a, i) => (
+        <Row key={i} label={`#${i + 1} (price, bar)`}>
+          <NumField label={`Point ${i + 1} price`} value={a.p} onCommit={(v) => move(i, { ...a, p: round(v) })} />
+          <NumField label={`Point ${i + 1} bar index`} step={1} value={barOf(a.t)} className="dw-bar-idx"
+            onCommit={(v) => { if (c.length) move(i, { ...a, t: timeOfLogical(c, c.length - 1 + Math.round(v)) }) }} />
+        </Row>
+      ))}
+    </>
+  )
+}
+
+/** TradingView's Visibility tab: per unit a checkbox and, where it has one, a from–to range. Our 1m…30m are Minutes, 1h…4h Hours. */
+function VisTab({ vis, onChange }: { vis: Vis | undefined; onChange: (v: Vis | undefined) => void }) {
+  const put = (u: Unit, r: VisRule) => {
+    const next: Vis = { ...vis, [u]: r }
+    const plain = UNITS.every((x) => { const q = ruleOf(next, x), full = UNIT_RANGE[x]; return q.on && (!full || (q.min === full[0] && q.max === full[1])) })
+    onChange(plain ? undefined : next)
+  }
+  return (
+    <div className="dw-vis">
+      {UNITS.map((u) => {
+        const r = ruleOf(vis, u), full = UNIT_RANGE[u]
+        const lim = (v: number) => Math.max(full?.[0] ?? 0, Math.min(full?.[1] ?? 0, Math.round(v)))
+        return (
+          <div key={u} className="dw-vrow" data-off={r.on ? undefined : ''}>
+            <Check label={UNIT_LABEL[u]} checked={r.on} onChange={(on) => put(u, { ...r, on })} />
+            {full && (
+              <>
+                <NumField label={`${UNIT_LABEL[u]} from`} step={1} min={full[0]} max={full[1]} value={r.min} className="dw-vnum" onCommit={(v) => put(u, { ...r, min: Math.min(lim(v), r.max) })} />
+                <div className="dw-dual">
+                  <input type="range" min={full[0]} max={full[1]} value={r.min} aria-label={`${UNIT_LABEL[u]} from`} onChange={(e) => put(u, { ...r, min: Math.min(Number(e.target.value), r.max) })} />
+                  <input type="range" min={full[0]} max={full[1]} value={r.max} aria-label={`${UNIT_LABEL[u]} to`} onChange={(e) => put(u, { ...r, max: Math.max(Number(e.target.value), r.min) })} />
+                </div>
+                <NumField label={`${UNIT_LABEL[u]} to`} step={1} min={full[0]} max={full[1]} value={r.max} className="dw-vnum" onCommit={(v) => put(u, { ...r, max: Math.max(lim(v), r.min) })} />
+              </>
+            )}
+          </div>
+        )
+      })}
+    </div>
+  )
+}
+
+// ── the long / short position: the trade plan draft ─────────────────────────
+
+const toNum = (v: string | undefined) => { const n = Number((v ?? '').replace(/,/g, '')); return v && v.trim() && Number.isFinite(n) && n > 0 ? n : null }
+
+function PositionBody({ tab }: { tab: EditTab }) {
+  const sym = getState().symbol
+  const plan = useStore((s) => s.plans[sym])
+  const side = plan?.side ?? 'long', st = posStyle(side), dir = side === 'long' ? 1 : -1
+  const set = (p: Partial<Style>) => setPosStyle(side, p)
+  const entry = toNum(plan?.entry), stop = toNum(plan?.stop), target = toNum(plan?.targets[0])
+  const dec = priceDecimals(sym, entry ?? 1), tick = 10 ** -dec
+  const fmt = (v: number) => String(roundTo(v, dec))
+  const ticks = (p: number | null) => (entry !== null && p !== null ? Math.round(Math.abs(p - entry) / tick) : 0)
+  const setTarget = (p: number) => { if (p > 0) setPlan(sym, { targets: [fmt(p), ...(plan?.targets.slice(1) ?? [])] }) }
+  const setStop = (p: number) => { if (p > 0) setPlan(sym, { stop: fmt(p) }) }
+  const riskCash = st.riskMode === 'percent' ? (st.account * st.risk) / 100 : st.risk
+  const qty = entry !== null && stop !== null && entry !== stop ? Math.floor(riskCash / Math.abs(entry - stop) / st.lot) * st.lot : null
+  const tabs: EditTab[] = ['inputs', 'style']
+  const cur = tabs.includes(tab) ? tab : 'inputs'
+  return (
+    <Shell title={TITLE[side]} onRename={null} tabs={tabs} tab={cur}
+      footLeft={<TemplateMenu k={side} current={st} apply={(style) => draw.set({ pos: { ...draw.get().pos, [side]: style ?? {} } })} />}>
+      {cur === 'inputs' && (
+        <>
+          <Row label="Account size"><NumField label="Account size" value={st.account} min={0} onCommit={(v) => { if (v > 0) set({ account: v }) }} /></Row>
+          <Row label="Lot size"><NumField label="Lot size" value={st.lot} min={0} onCommit={(v) => { if (v > 0) set({ lot: v }) }} /></Row>
+          <Row label="Risk">
+            <NumField label="Risk" value={st.risk} min={0} onCommit={(v) => { if (v > 0) set({ risk: v }) }} />
+            <Sel label="Risk unit" value={st.riskMode} options={[['percent', '%'], ['money', 'Currency']]} onChange={(v) => set({ riskMode: v })} />
+          </Row>
+          <Row label="Entry price"><NumField label="Entry price" value={entry ?? 0} onCommit={(v) => { if (v > 0) setPlan(sym, { entry: fmt(v) }) }} /></Row>
+          <Row label="Leverage"><NumField label="Leverage" value={st.leverage} min={0} onCommit={(v) => { if (v > 0) set({ leverage: v }) }} /></Row>
+          <h3 className="dw-sec">Profit level</h3>
+          <Row label="Ticks"><NumField label="Profit ticks" step={1} value={ticks(target)} onCommit={(v) => { if (entry !== null) setTarget(entry + dir * Math.abs(v) * tick) }} /></Row>
+          <Row label="Price"><NumField label="Profit price" value={target ?? 0} onCommit={setTarget} /></Row>
+          <h3 className="dw-sec">Stop level</h3>
+          <Row label="Ticks"><NumField label="Stop ticks" step={1} value={ticks(stop)} onCommit={(v) => { if (entry !== null) setStop(entry - dir * Math.abs(v) * tick) }} /></Row>
+          <Row label="Price"><NumField label="Stop price" value={stop ?? 0} onCommit={setStop} /></Row>
+          <Row label="Quantity"><output className="num">{qty === null ? '—' : qty.toLocaleString()}</output><span className="mute">risking {riskCash.toLocaleString()}, shown only; the plan's sizing and risk limits decide</span></Row>
+        </>
+      )}
+      {cur === 'style' && (
+        <>
+          <Line label="Lines" st={st} set={set} />
+          <Row label="Stop color"><ColorButton label="Stop colour" value={st.stopColor} onChange={(c) => set({ stopColor: c })} /></Row>
+          <Row label="Target color"><ColorButton label="Target colour" value={st.targetColor} onChange={(c) => set({ targetColor: c })} /></Row>
+          <Row label="Text">
+            <ColorButton label="Text colour" value={st.textColor} onChange={(c) => set({ textColor: c })} />
+            <Sel label="Font size" value={st.fontSize} options={sizes} onChange={(v) => set({ fontSize: v })} />
+          </Row>
+          <Check label="Price labels" checked={st.prices} onChange={(v) => set({ prices: v })} />
+          <h3 className="dw-sec">Info</h3>
+          <Check label="Compact stats mode" checked={st.compact} onChange={(v) => set({ compact: v })} />
+          <Check label="Always show stats" checked={st.statsAlways} onChange={(v) => set({ statsAlways: v })} />
+        </>
+      )}
+    </Shell>
+  )
+}
+

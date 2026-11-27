@@ -72,3 +72,6 @@ The chart has its own Delta Flow Profile (Indicators menu; `ui/src/chart/deltafl
 
 ## Used by
 - Not used by a strategy yet.
+
+## In the app (2026-11-27)
+Pick a candle range on the chart (Indicators menu → "Pick a candle range for the profiles…", click the first and last candle; saved per symbol and timeframe) and the profile counts only those candles, shaded on the chart. Without a range it uses the lookback. [[Decision Log]] D-089.

@@ -12,6 +12,7 @@ Edgewise does not read TradingView at runtime; Rassam is on TradingView's free p
 | `layouts-2026-11-23.json` | Saved chart layouts (1). |
 | `drawings-2026-11-23.json` | The 16 drawings on the chart that was open (BYBIT:ETHUSDT.P, 1D). |
 | `drawings-2026-11-24.json` | All 450 drawings on the 13 symbols of the "Crypto" watchlist (and the layout's RENDER), with raw time and price per point and each symbol's tick size. Served by `/api/tv-drawings` and drawn read-only on the Chart and Home charts. Refresh with `scripts/pull_tradingview_drawings.mjs`. |
+| `drawing-templates-2026-11-27.json` | Rassam's 45 named drawing templates (the "Template" menu of each drawing's settings) on 10 tools: trend line 16 (BOS, CHoCh, MSS, OB, TP1-3…), rectangle 12 (Demand, Supply, FVG, IFVG, ORDER BLOCK…), fib retracement 4, horizontal line and ray, parallel channel, trend-based fib extension, Elliott impulse, long and short position. Read once with GET requests from TradingView Desktop; used by the chart's drawing dialogs. Refresh with `node scripts/pull_tradingview_templates.mjs config/tradingview/drawing-templates-<date>.json` while TradingView Desktop runs with CDP on port 9222. |
 
 Not exported: the source of Rassam's own script "Fib + Elliott Wave Strategy" (`USER;1d1a94a80e…`). TradingView
 closed before the read. Copy it from TradingView's Pine editor into `config/tradingview/pine/` if Edgewise should port it.

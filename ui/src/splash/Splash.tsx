@@ -1,51 +1,64 @@
-// Startup splash over the app: the timeline in prism.ts as one <span> per glyph, in the Desk's mono font and cell
-// proportions (AsciiBackdrop). Each glyph's opacity is a browser animation, which keeps playing while the app
-// underneath is busy starting up (a canvas redrawn from script froze for up to 417 ms there). Plays once per window
-// load and removes itself at 900 ms. Under prefers-reduced-motion it shows the still `Lemma_` and leaves as soon as
-// the app can render.
+// Startup splash over the app. The film (prism.ts) is drawn by a worker on a canvas handed over to it, so it keeps
+// playing while the app starts underneath; the fade to the app is a browser animation for the same reason.
+// Plays once per window load. Under prefers-reduced-motion it shows the still `Lemma_` and leaves when the app can render.
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { COLS, DURATION, FADE_AT, GLYPHS, INK, ROWS, keyframes } from './prism'
+import { DURATION, FADE_AT } from './prism'
 import './splash.css'
 
-const CW = 0.62, LH = 1.05 // the Desk's cell: width and line height in em
-
-// Module scope, so a remount (StrictMode, a rerender higher up) continues the same run and never replays it.
-let t0: number | null = null
+// Module scope: both of App's startup branches and StrictMode share one run, and a canvas can be handed over only once.
+let started: number | null = null // when the worker began the film, on this page's clock
 let played = false
+let film: { worker: Worker; canvas: HTMLCanvasElement } | null = null
 
 export function Splash({ ready }: { ready: boolean }) {
-  const ref = useRef<HTMLDivElement>(null)
+  const box = useRef<HTMLDivElement>(null)
+  const stage = useRef<HTMLCanvasElement>(null)
   const [done, setDone] = useState(played)
-  const [still] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches)
-  const finish = () => { played = true; setDone(true) }
+  const [still] = useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches || !('transferControlToOffscreen' in HTMLCanvasElement.prototype))
+  const finish = () => { played = true; film?.worker.terminate(); film = null; setDone(true) }
 
   useLayoutEffect(() => {
-    const grid = ref.current, box = grid?.parentElement
-    if (!grid || !box || still) return
-    t0 ??= performance.now()
-    const run = (el: Element, frames: Keyframe[]) => {
-      const a = el.animate(frames, { duration: DURATION, fill: 'both' })
-      a.currentTime = performance.now() - t0! // elapsed time since the first mount, not since this one
-      return a
+    const el = box.current, canvas = stage.current
+    if (still || done || !el || !canvas) return
+    if (film?.canvas !== canvas) {
+      film?.worker.terminate()
+      const worker = new Worker(new URL('./splash.worker.ts', import.meta.url), { type: 'module' })
+      const dpr = Math.min(window.devicePixelRatio || 1, 2)
+      canvas.width = Math.round(canvas.clientWidth * dpr)
+      canvas.height = Math.round(canvas.clientHeight * dpr)
+      const surface = canvas.transferControlToOffscreen()
+      worker.postMessage({ canvas: surface, font: getComputedStyle(canvas).getPropertyValue('--font-mono') }, [surface])
+      film = { worker, canvas }
     }
-    const glyphs = Array.from(grid.children, (el, i) => run(el, keyframes(GLYPHS[i])))
-    const fade = run(box, [{ opacity: 1 }, { opacity: 1, offset: FADE_AT / DURATION }, { opacity: 0 }])
-    fade.onfinish = finish
-    return () => { fade.onfinish = null; fade.cancel(); glyphs.forEach((a) => a.cancel()) }
-  }, [still])
+    let fade: Animation | null = null
+    const begin = () => {
+      if (started === null || fade) return
+      fade = el.animate([{ opacity: 1 }, { opacity: 1, offset: FADE_AT / DURATION }, { opacity: 0 }], { duration: DURATION, fill: 'both' })
+      fade.startTime = started
+      fade.onfinish = finish
+    }
+    // The worker starts the film on its first frame after this window could paint, then reports when that was.
+    film.worker.onmessage = (e: MessageEvent<{ epoch: number }>) => { started = e.data.epoch - performance.timeOrigin; begin() }
+    film.worker.onerror = finish
+    const request = requestAnimationFrame(() => film?.worker.postMessage({ go: true }))
+    begin() // a remount after the film has started
+    return () => {
+      cancelAnimationFrame(request)
+      if (fade) { fade.onfinish = null; fade.cancel() }
+    }
+  }, [still, done])
 
-  useEffect(() => { if (still && ready) finish() }, [still, ready])
+  useEffect(() => {
+    if (!still || done) return
+    if (ready) { finish(); return }
+    const timer = window.setTimeout(finish, DURATION)
+    return () => window.clearTimeout(timer)
+  }, [still, ready, done])
 
   if (done) return null
-  const cells = still ? GLYPHS.filter((g) => g.on === 0) : GLYPHS // reduced motion: the word only
   return (
-    <div className="splash" aria-hidden="true">
-      <div className="splash-grid" ref={ref} style={{ width: `${COLS * CW}em`, height: `${ROWS * LH}em` }}>
-        {cells.map((g, i) => (
-          <span key={i} className={g.glow ? 'is-glow' : undefined}
-            style={{ left: `${g.col * CW}em`, top: `${g.row * LH}em`, color: INK[g.ink], opacity: g.on === 0 ? 1 : 0 }}>{g.ch}</span>
-        ))}
-      </div>
+    <div className="splash" ref={box} aria-hidden="true">
+      {still ? <span className="splash-word">Lemma_</span> : <canvas ref={stage} />}
     </div>
   )
 }

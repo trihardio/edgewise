@@ -71,3 +71,6 @@ OHLCV (approximate) or trades. All markets.
 - Not used by a strategy yet. `research.technicals` maps volume profile levels in its reports.
 
 Related: [[Delta Flow Profile]] · [[Auction Market Theory]] · [[VWAP]]
+
+## In the app (2026-11-27)
+The Chart has TradingView's **Volume Profile / Fixed Range**: rows from the left of the range, up and down volume side by side, value area brighter, POC line. Colours and width are TradingView's own defaults read from TradingView Desktop; inputs are Rassam's (150 bars, 24 rows, 70%). Volume is spread over each candle's high-low range, while TradingView uses lower-timeframe bars, so rows can differ slightly. Uses the same picked candle range as [[Delta Flow Profile]]. D-089.

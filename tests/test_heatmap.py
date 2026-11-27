@@ -3,6 +3,7 @@
 import json
 import time
 
+import pandas as pd
 import pytest
 from fastapi.testclient import TestClient
 
@@ -196,7 +197,7 @@ def test_unknown_market_is_422():
 
 def test_us_share_classes_load_with_yahoo_spelling(monkeypatch):
     seen = []
-    monkeypatch.setattr(market, "_yfinance", lambda ticker, *a: seen.append(ticker) or market.synthetic())
+    monkeypatch.setattr(market, "_yfinance", lambda ticker, *a, **k: seen.append(ticker) or market.synthetic())
     market.load_ohlcv("NYSE:BRK.B", "1d")
     assert seen == ["BRK-B"]
 
@@ -251,3 +252,13 @@ def test_tags_are_kept_for_a_day_and_survive_a_failed_refresh(monkeypatch):
         raise ConnectionError("binance.com unreachable")
     monkeypatch.setattr(heatmap, "fetch_binance_assets", down)
     assert heatmap._binance_assets() == ASSETS  # the older copy beats no filter at all
+
+
+def test_stock_bars_built_from_hours_start_at_the_session_open():
+    # IDX opens 09:00 Jakarta (02:00 UTC): TradingView's 2h bars start 09:00, 11:00, 13:00, 15:00, not on the UTC hour
+    idx = pd.date_range("2026-11-26 02:00", periods=7, freq="1h", tz="UTC")
+    df = pd.DataFrame({"open": range(7), "high": range(1, 8), "low": range(7), "close": range(7), "volume": [1.0] * 7},
+                      index=idx, dtype=float)
+    out = market._resample_session(df, "2h")
+    assert [t.strftime("%H:%M") for t in out.index] == ["02:00", "04:00", "06:00", "08:00"]
+    assert out["volume"].tolist() == [2.0, 2.0, 2.0, 1.0] and out["high"].iloc[0] == 2.0 and out["open"].iloc[1] == 2.0

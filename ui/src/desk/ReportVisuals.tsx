@@ -1,12 +1,13 @@
 // The report window's visuals, drawn from the answer's checked `edgewise` block (desk/answer.ts): stat tiles, a real
 // candle chart with the levels, bar comparisons, a score breakdown and a checklist. Colours are tokens; text stays in
 // text tokens and status always comes with an icon and words, never colour alone.
-import { CandlestickSeries, createChart, CrosshairMode, LineStyle } from 'lightweight-charts'
+import { CandlestickSeries, createChart, CrosshairMode, HistogramSeries, LineSeries, LineStyle } from 'lightweight-charts'
 import { AlertTriangle, Check, CircleCheck, CircleX, X } from 'lucide-react'
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
-import { api, useQuery, type Candles } from '../api'
+import { api, useQuery, type Candles, type StructureMap } from '../api'
+import { TvPrimitive } from '../chart/tvdrawings'
 import { cssVar } from '../components/PriceChart'
-import { Notice, Segmented, Skeleton } from '../components/ui'
+import { Info, Notice, Segmented, Skeleton } from '../components/ui'
 import { fmtNum, fmtPct, fmtPrice, priceDecimals, tickerOf } from '../lib/format'
 import { rMultiples, type Bars, type Check as CheckItem, type Level, type Metric, type Scores, type Tone } from './answer'
 
@@ -50,28 +51,45 @@ export function MetricTiles({ metrics, compact }: { metrics: Metric[]; compact?:
 const LEVEL_COLOR: Record<Level['kind'], string> = { entry: '--text-1', stop: '--down', target: '--up', level: '--ind-3' }
 const LEVEL_WORD: Record<Level['kind'], string> = { entry: 'Entry', stop: 'Stop', target: 'Target', level: 'Level' }
 
-export function LevelsChart({ symbol, tf, levels }: { symbol: string; tf: string; levels: Level[] }) {
-  const q = useQuery<Candles>(`report-candles:${symbol}:${tf}`, () => api.candles(symbol, tf, 200))
+// The structure map's layers (research/structure_map.py), plus three the chart draws itself. Each can be switched off.
+const LAYERS = [['levels', 'Levels'], ['structure', 'Structure'], ['trend', 'Trend lines'], ['zones', 'Zones'],
+  ['fib', 'Fibonacci'], ['gaps', 'Gaps'], ['ma', 'Averages'], ['volume', 'Volume']] as const
+const MA_COLOR: Record<string, string> = { '20': '--ind-3', '50': '--ind-2', '200': '--ind-4' }
+const BARS = 1000 // about four years of daily bars: scroll or zoom out to read the older structure
+const TREND_WORD = { up: 'Uptrend', down: 'Downtrend', mixed: 'No clear trend', unknown: 'Structure not known yet' }
+
+/** `structure`: also draw the computed structure map (swings, breaks, trend lines, zones, Fibonacci, gaps, averages, volume). */
+export function LevelsChart({ symbol, tf, levels, structure = false }: { symbol: string; tf: string; levels: Level[]; structure?: boolean }) {
+  const q = useQuery<Candles | StructureMap>(structure ? `structure-map:${symbol}:${tf}` : `report-candles:${symbol}:${tf}`,
+    () => (structure ? api.structureMap(symbol, tf, BARS) : api.candles(symbol, tf, BARS)))
   const box = useRef<HTMLDivElement>(null)
   const candles = q.data?.candles
+  const map = q.data && 'drawings' in q.data ? q.data : null
+  const [off, setOff] = useState<string[]>(['gaps', 'ma'])
+  const view = useRef<{ key: string; range: { from: number; to: number } | null } | null>(null) // kept across a layer switch
 
   useEffect(() => {
     if (!box.current || !candles?.length) return
+    const on = (id: string) => !off.includes(id)
     const last = candles[candles.length - 1].c
     const dec = priceDecimals(symbol, last)
     const line = cssVar('--line'), text = cssVar('--chart-scale-text')
+    // shortcut: bars older than BARS are not fetched on scroll-back; raise BARS (the API allows 2000) if that is needed
     // shortcut: the time axis is UTC, not the display zone the main chart uses; fine for a report preview
     const chart = createChart(box.current, {
       autoSize: true,
       layout: { background: { color: cssVar('--chart-bg') }, textColor: text, fontFamily: cssVar('--font'), fontSize: 11 },
       grid: { vertLines: { color: cssVar('--chart-grid') }, horzLines: { color: cssVar('--chart-grid') } },
-      rightPriceScale: { borderColor: line, scaleMargins: { top: 0.08, bottom: 0.08 } },
+      rightPriceScale: { borderColor: line, scaleMargins: { top: 0.08, bottom: map && on('volume') ? 0.2 : 0.08 } },
       timeScale: { borderColor: line, timeVisible: !/[dw]$/.test(tf), rightOffset: 4 },
       crosshair: { mode: CrosshairMode.Normal },
       localization: { priceFormatter: (p: number) => fmtNum(p, dec) },
     })
     const up = cssVar('--chart-up'), dn = cssVar('--chart-down')
-    const prices = levels.map((l) => l.price)
+    const shown = !map || on('levels') ? levels : []
+    // with the structure map the bars need the height: a level more than 12% outside them stays in the table only
+    const hi = Math.max(...candles.slice(-170).map((b) => b.h)), lo = Math.min(...candles.slice(-170).map((b) => b.l))
+    const prices = shown.map((l) => l.price).filter((p) => !map || (p < hi * 1.12 && p > lo * 0.88))
     const series = chart.addSeries(CandlestickSeries, {
       upColor: up, downColor: dn, borderUpColor: up, borderDownColor: dn, wickUpColor: up, wickDownColor: dn,
       priceFormat: { type: 'price', precision: dec, minMove: 1 / 10 ** dec },
@@ -83,15 +101,37 @@ export function LevelsChart({ symbol, tf, levels }: { symbol: string; tf: string
       },
     })
     series.setData(candles.map((b) => ({ time: b.t as never, open: b.o, high: b.h, low: b.l, close: b.c })))
-    for (const l of levels) {
+    if (map) {
+      if (on('volume')) {
+        const upVol = cssVar('--chart-up-vol'), dnVol = cssVar('--chart-down-vol')
+        const vol = chart.addSeries(HistogramSeries, { priceScaleId: 'vol', priceFormat: { type: 'volume' }, lastValueVisible: false, priceLineVisible: false })
+        chart.priceScale('vol').applyOptions({ scaleMargins: { top: 0.84, bottom: 0 } })
+        vol.setData(candles.map((b) => ({ time: b.t as never, value: b.v, color: b.c >= b.o ? upVol : dnVol })))
+      }
+      if (on('ma')) {
+        for (const [period, col] of Object.entries(MA_COLOR)) {
+          const ma = chart.addSeries(LineSeries, {
+            color: cssVar(col), lineWidth: 1, lastValueVisible: false, priceLineVisible: false, crosshairMarkerVisible: false,
+            autoscaleInfoProvider: () => null, // a far-off MA200 must not squash the candles
+          })
+          ma.setData(candles.flatMap((b, i) => { const v = map.ma[period]?.[i]; return v == null ? [] : [{ time: b.t as never, value: v }] }))
+        }
+      }
+      const drawn = new TvPrimitive(() => candles)
+      series.attachPrimitive(drawn)
+      drawn.set(map.drawings.filter((s) => on(s.layer)), 1 / 10 ** dec)
+    }
+    for (const l of shown) {
       series.createPriceLine({
         price: l.price, title: l.label, color: cssVar(LEVEL_COLOR[l.kind]), lineWidth: 1, axisLabelVisible: true,
         lineStyle: l.kind === 'level' ? LineStyle.Dotted : l.kind === 'entry' ? LineStyle.Solid : LineStyle.Dashed,
       })
     }
-    chart.timeScale().setVisibleLogicalRange({ from: candles.length - 120, to: candles.length + 4 })
-    return () => chart.remove()
-  }, [candles, levels, symbol, tf])
+    const key = `${symbol}:${tf}:${candles.length}`
+    chart.timeScale().setVisibleLogicalRange((view.current?.key === key && view.current.range)
+      || { from: candles.length - (map ? 170 : 120), to: candles.length + (map ? 8 : 4) })
+    return () => { view.current = { key, range: chart.timeScale().getVisibleLogicalRange() }; chart.remove() }
+  }, [candles, levels, symbol, tf, map, off])
 
   const last = candles?.length ? candles[candles.length - 1].c : null
   const rs = rMultiples(levels)
@@ -102,11 +142,35 @@ export function LevelsChart({ symbol, tf, levels }: { symbol: string; tf: string
         <h3>{tickerOf(symbol)} <span className="mute">· {tf}</span></h3>
         {last !== null && <span className="mute num">Last {fmtPrice(symbol, last)}</span>}
       </header>
+      {map && (
+        <div className="rep-structure">
+          <p>
+            <b>{TREND_WORD[map.summary.trend]}</b>: {map.summary.detail}
+            {map.summary.last_break && <> · last break: {map.summary.last_break.kind} {map.summary.last_break.dir} through {fmtPrice(symbol, map.summary.last_break.price)}</>}
+            <Info label="How the drawings are made">
+              Drawn by rule from closed bars, on this chart only. A swing needs {map.confirm_bars} bars on each side, so the newest {map.confirm_bars} bars
+              carry no swing yet and a swing already drawn does not move.<br />
+              <b>HH, HL, LH, LL</b>: each swing against the one before it. <b>BOS</b>: a close through the latest swing, with the trend. <b>CHoCH</b>: the
+              first close against it.<br />
+              <b>Trend lines</b> join the last two swing lows when they rise and the last two swing highs when they fall; once a close crosses one it stops there, grey and dashed.<br />
+              <b>Zones</b>: two or more swings within half an ATR, with the number of touches; the strongest two each side. <b>Fibonacci</b>: the main swing of the last 120 bars.
+              <b> Gaps</b>: three-bar imbalances no later bar has filled.<br />
+              <b>Averages</b>: MA20 (blue), MA50 (amber), MA200 (lilac).
+            </Info>
+          </p>
+          <div className="seg" role="group" aria-label="Chart layers">
+            {LAYERS.map(([id, name]) => (
+              <button key={id} type="button" aria-pressed={!off.includes(id)}
+                onClick={() => setOff((o) => (o.includes(id) ? o.filter((x) => x !== id) : [...o, id]))}>{name}</button>
+            ))}
+          </div>
+        </div>
+      )}
       <div className="rep-chart-body">
         <div className="rep-chart-pane">
           {q.error && !candles ? (
             <Notice title={`${tickerOf(symbol)} ${tf} bars didn't load`}>{q.error.message}</Notice>
-          ) : !candles ? <Skeleton h={300} /> : <div ref={box} className="rep-chart-canvas" />}
+          ) : !candles ? <Skeleton h={300} /> : <div ref={box} className="rep-chart-canvas" data-structure={structure || undefined} />}
         </div>
         {levels.length > 0 && (
           <table className="rep-levels">

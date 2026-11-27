@@ -16,9 +16,10 @@ export interface ChartUi {
   toast: string | null
   prompt: 'interval' | 'date' | null
   promptSeed: string
+  rangePick: { key: string; first: number | null } | null // picking a candle range for the profiles: the first bar's time once clicked
 }
 
-let ui: ChartUi = { scale: { log: false, percent: false, invert: false, auto: true }, pendingRange: null, evidence: null, showTrades: false, searchSeed: '', toast: null, prompt: null, promptSeed: '' }
+let ui: ChartUi = { scale: { log: false, percent: false, invert: false, auto: true }, pendingRange: null, evidence: null, showTrades: false, searchSeed: '', toast: null, prompt: null, promptSeed: '', rangePick: null }
 const listeners = new Set<() => void>()
 const subscribe = (l: () => void) => { listeners.add(l); return () => listeners.delete(l) }
 

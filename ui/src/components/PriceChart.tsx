@@ -8,12 +8,17 @@ import {
 } from 'lightweight-charts'
 import { memo, useEffect, useMemo, useRef, useState } from 'react'
 import { api, useQuery, type Candle, type Candles, type Meta, type TvDrawings } from '../api'
-import { draw, drawingsOf, resetTransient } from '../chart/drawings'
+import { draw, drawingsOf, isShown, resetTransient, styleOf } from '../chart/drawings'
+import { hlineOptions } from '../chart/drawstyle'
 import { barAt } from '../chart/geometry'
 import { attachInput } from '../chart/input'
 import { Legend } from '../chart/Legend'
+import { BandFill } from '../chart/bandfill'
 import { DeltaFlowPrimitive } from '../chart/deltaflow'
-import { INDICATORS, prefs, type ChartType } from '../chart/prefs'
+import { histColor, macd as macdOf, rsi as rsiOf, TV_DEFAULTS } from '../chart/oscillators'
+import { INDICATORS, prefs, rangeKey, type ChartType, type PaneId } from '../chart/prefs'
+import { SmcPrimitive } from '../chart/smc'
+import { VolumeProfilePrimitive } from '../chart/volprofile'
 import { DrawingsPrimitive, readPalette, type Env } from '../chart/primitive'
 import { TvPrimitive } from '../chart/tvdrawings'
 import { chartHandle, candleKey, getUi, joinBars, loadCandles, loadOlder, setUi, toast, useUi, venueOf } from '../chart/state'
@@ -101,6 +106,9 @@ interface Layers {
   prim: DrawingsPrimitive
   tv: TvPrimitive // the drawings copied from TradingView, read-only, under the trader's own
   dfp: DeltaFlowPrimitive // the Delta Flow Profile, under the candles
+  vp: VolumeProfilePrimitive // Volume Profile / Fixed Range
+  smc: SmcPrimitive // Smart Money Concepts after LuxAlgo
+  osc: Map<PaneId, ISeriesApi<SeriesType>[]> // RSI and MACD, each in its own pane under the price
   hlines: Map<string, IPriceLine>
 }
 
@@ -124,6 +132,11 @@ function PriceChartImpl({ meta, symbol, tf }: { meta: Meta; symbol: string; tf: 
   const volumeOn = prefs.use((p) => p.volume)
   const indIds = prefs.use((p) => p.indicators)
   const dfp = prefs.use((p) => p.dfp)
+  const vp = prefs.use((p) => p.vp)
+  const smcOpts = prefs.use((p) => p.smc)
+  const range = prefs.use((p) => p.ranges[rangeKey(symbol, tf)]) ?? null // the picked candles the profiles count
+  const paneIds = prefs.use((p) => p.panes)
+  const paneKey = paneIds.join(',')
   const indKey = indIds.join(',')
   const tool = draw.use((s) => s.tool)
   const scale = useUi((u) => u.scale)
@@ -163,6 +176,10 @@ function PriceChartImpl({ meta, symbol, tf }: { meta: Meta; symbol: string; tf: 
     for (const d of INDICATORS) if (indKey.split(',').includes(d.id)) out[d.id] = (d.kind === 'ema' ? ema : sma)(closes, d.n)
     return out
   }, [closes, indKey])
+  const oscVals = useMemo(() => ({
+    rsi: paneKey.includes('rsi') ? rsiOf(closes, TV_DEFAULTS.rsi.length) : null,
+    macd: paneKey.includes('macd') ? macdOf(closes, TV_DEFAULTS.macd.fast, TV_DEFAULTS.macd.slow, TV_DEFAULTS.macd.signal) : null,
+  }), [closes, paneKey])
 
   const env = useMemo<Env>(() => ({
     candles: () => shown.current?.candles ?? [],
@@ -199,7 +216,7 @@ function PriceChartImpl({ meta, symbol, tf }: { meta: Meta; symbol: string; tf: 
     // volume sits in the bottom 20% on its own scale, drawn first so candles and lines stay on top
     const volume = c.addSeries(HistogramSeries, { priceFormat: { type: 'volume' }, priceScaleId: '', lastValueVisible: false, priceLineVisible: false })
     volume.priceScale().applyOptions({ scaleMargins: { top: 0.8, bottom: 0 } })
-    const L: Layers = { chart: c, main: null, volume, inds: new Map(), markers: null, prim: new DrawingsPrimitive(env, readPalette(cssVar)), tv: new TvPrimitive(() => env.candles()), dfp: new DeltaFlowPrimitive(() => env.candles(), { text: cssVar('--text-1'), up: cssVar('--up'), down: cssVar('--down'), accent: cssVar('--accent') }), hlines: new Map() }
+    const L: Layers = { chart: c, main: null, volume, inds: new Map(), markers: null, prim: new DrawingsPrimitive(env, readPalette(cssVar)), tv: new TvPrimitive(() => env.candles()), dfp: new DeltaFlowPrimitive(() => env.candles(), { text: cssVar('--text-1'), up: cssVar('--up'), down: cssVar('--down'), accent: cssVar('--accent') }), vp: new VolumeProfilePrimitive(() => env.candles()), smc: new SmcPrimitive(() => env.candles()), osc: new Map(), hlines: new Map() }
     layers.current = L
     document.fonts.ready.then(() => layers.current?.chart.applyOptions({ layout: { fontFamily: font } }))
 
@@ -304,6 +321,8 @@ function PriceChartImpl({ meta, symbol, tf }: { meta: Meta; symbol: string; tf: 
     L.hlines.clear()
     const main = addMain(L.chart, type)
     main.setSeriesOrder(1) // above the volume, below the indicator lines
+    main.attachPrimitive(L.vp)
+    main.attachPrimitive(L.smc)
     main.attachPrimitive(L.dfp)
     main.attachPrimitive(L.tv)
     main.attachPrimitive(L.prim)
@@ -319,7 +338,50 @@ function PriceChartImpl({ meta, symbol, tf }: { meta: Meta; symbol: string; tf: 
   }, [tvq.data, symbol, gen])
 
   // ── the Delta Flow Profile follows its settings; the candles are read when it paints ──
-  useEffect(() => { layers.current?.dfp.set(dfp) }, [dfp, gen])
+  useEffect(() => { layers.current?.dfp.set(dfp, range) }, [dfp, range, gen])
+  useEffect(() => { layers.current?.vp.set(vp, range) }, [vp, range, gen])
+  useEffect(() => { layers.current?.smc.set(smcOpts) }, [smcOpts, gen])
+
+  // ── RSI and MACD panes, TradingView's built-in styles (chart/oscillators.ts TV_DEFAULTS) ──
+  useEffect(() => {
+    const L = layers.current
+    if (!L) return
+    const c = L.chart
+    L.osc.forEach((list) => list.forEach((x) => c.removeSeries(x)))
+    L.osc.clear()
+    for (let i = c.panes().length - 1; i > 0; i--) if (c.panes()[i].getSeries().length === 0) c.removePane(i)
+    const want = paneKey ? (paneKey.split(',') as PaneId[]) : []
+    const base = { priceLineVisible: false, lastValueVisible: true, crosshairMarkerVisible: false }
+    const dashed = { lineWidth: 1 as const, lineStyle: LineStyle.Dashed, axisLabelVisible: false }
+    want.forEach((id, k) => {
+      const pane = k + 1
+      if (id === 'rsi') {
+        const R = TV_DEFAULTS.rsi
+        const line = c.addSeries(LineSeries, {
+          ...base, color: R.line, lineWidth: 1, priceFormat: { type: 'price', precision: 2, minMove: 0.01 },
+          // TradingView scales the pane to keep the 70 and 30 bands in view
+          autoscaleInfoProvider: (orig: () => { priceRange: { minValue: number; maxValue: number } } | null) => {
+            const r = orig()
+            return r ? { ...r, priceRange: { minValue: Math.min(r.priceRange.minValue, R.bands.lower), maxValue: Math.max(r.priceRange.maxValue, R.bands.upper) } } : r
+          },
+        }, pane)
+        line.createPriceLine({ price: R.bands.upper, color: R.bandLine, ...dashed })
+        line.createPriceLine({ price: R.bands.middle, color: alpha(R.bandLine, 0.5), ...dashed })
+        line.createPriceLine({ price: R.bands.lower, color: R.bandLine, ...dashed })
+        line.attachPrimitive(new BandFill(R.bands.upper, R.bands.lower, R.bandFill))
+        L.osc.set('rsi', [line])
+      } else {
+        const M = TV_DEFAULTS.macd
+        const fmt = { type: 'price' as const, precision: Math.max(2, decRef.current), minMove: 1 / 10 ** Math.max(2, decRef.current) }
+        const hist = c.addSeries(HistogramSeries, { ...base, priceFormat: fmt }, pane)
+        hist.createPriceLine({ price: 0, color: alpha(M.zeroLine, 0.5), ...dashed })
+        const ml = c.addSeries(LineSeries, { ...base, color: M.macdLine, lineWidth: 1, priceFormat: fmt }, pane)
+        const sl = c.addSeries(LineSeries, { ...base, color: M.signalLine, lineWidth: 1, priceFormat: fmt }, pane)
+        L.osc.set('macd', [hist, ml, sl])
+      }
+      c.panes()[pane]?.setStretchFactor(0.28) // each oscillator about a quarter of the price pane, like TradingView's default
+    })
+  }, [paneKey, shift, env, tz])
 
   // ── volume on or off ──
   useEffect(() => {
@@ -352,7 +414,7 @@ function PriceChartImpl({ meta, symbol, tf }: { meta: Meta; symbol: string; tf: 
     const c = L.chart
     if (!candles) {
       if (q.error) {
-        L.main.setData([]); L.volume.setData([]); L.inds.forEach((s) => s.setData([]))
+        L.main.setData([]); L.volume.setData([]); L.inds.forEach((s) => s.setData([])); L.osc.forEach((l) => l.forEach((x) => x.setData([])))
         shown.current = null
       }
       return
@@ -377,6 +439,19 @@ function PriceChartImpl({ meta, symbol, tf }: { meta: Meta; symbol: string; tf: 
     }
     const up = cssVar('--chart-up-vol'), dn = cssVar('--chart-down-vol')
     L.volume.setData(candles.map((b) => ({ time: t(b), value: b.v, color: b.c >= b.o ? up : dn })))
+    const line = (vals: (number | null)[]) => candles.flatMap((b, i) => (vals[i] === null ? [] : [{ time: t(b), value: vals[i]! }]))
+    const rsiS = L.osc.get('rsi')
+    if (rsiS && oscVals.rsi) rsiS[0].setData(line(oscVals.rsi))
+    const macdS = L.osc.get('macd'), m = oscVals.macd
+    if (macdS && m) {
+      const H = TV_DEFAULTS.macd.hist
+      ;(macdS[0] as ISeriesApi<'Histogram'>).setData(candles.flatMap((b, i) => {
+        const k = histColor(m.hist, i)
+        return m.hist[i] === null || !k ? [] : [{ time: t(b), value: m.hist[i]!, color: H[k] }]
+      }))
+      macdS[1].setData(line(m.macd))
+      macdS[2].setData(line(m.signal))
+    }
     for (const d of INDICATORS) {
       const s = L.inds.get(d.id), vals = indVals[d.id]
       if (s && vals) s.setData(candles.flatMap((b, i) => (vals[i] === null ? [] : [{ time: t(b), value: vals[i]! }])))
@@ -396,31 +471,31 @@ function PriceChartImpl({ meta, symbol, tf }: { meta: Meta; symbol: string; tf: 
       c.priceScale('right').applyOptions({ autoScale: true })
     }
     L.prim.update()
-  }, [candles, key, symbol, shift, gen, type, indKey, indVals, q.error])
+  }, [candles, key, symbol, shift, gen, type, indKey, indVals, oscVals, paneKey, q.error])
 
   // ── horizontal lines are price lines; trend lines and the box repaint on every drawing change ──
   useEffect(() => {
     const L = layers.current
     if (!L?.main) return
     const main = L.main
-    const accent = cssVar('--accent'), text1 = cssVar('--text-1')
+    const text1 = cssVar('--text-1'), bg = cssVar('--chart-bg')
     const sync = () => {
       const s = draw.get()
-      const want = s.hidden ? [] : drawingsOf(s, symRef.current).flatMap((d) => (d.kind === 'hline' ? [d] : []))
+      const want = s.hidden ? [] : drawingsOf(s, symRef.current).flatMap((d) => (d.kind === 'hline' && isShown(d, tf) ? [d] : []))
       for (const [id, line] of L.hlines) {
         if (!want.some((d) => d.id === id)) { main.removePriceLine(line); L.hlines.delete(id) }
       }
       for (const d of want) {
-        const o = { price: d.p, color: accent, lineWidth: s.selected === d.id ? (2 as const) : (1 as const), lineStyle: LineStyle.Solid }
+        const o = hlineOptions(d.p, styleOf(d), s.selected === d.id, bg, text1) // its own style, like TradingView's
         const have = L.hlines.get(d.id)
         if (have) have.applyOptions(o)
-        else L.hlines.set(d.id, main.createPriceLine({ ...o, axisLabelVisible: true, axisLabelColor: accent, axisLabelTextColor: text1 }))
+        else L.hlines.set(d.id, main.createPriceLine(o))
       }
       L.prim.update()
     }
     sync()
     return draw.subscribe(sync)
-  }, [symbol, gen])
+  }, [symbol, gen, tf])
 
   useEffect(() => { resetTransient() }, [symbol])
 
@@ -465,7 +540,13 @@ function PriceChartImpl({ meta, symbol, tf }: { meta: Meta; symbol: string; tf: 
       <div ref={box} className="pc-canvas" data-dim={!candles && !failed && shown.current !== null} />
       {candles && n > 0 && (
         <Legend meta={meta} symbol={symbol} tf={tf} candles={candles} index={index} volumeOn={volumeOn} inverted={scale.invert}
-          lines={indIds.map((id) => ({ id, values: indVals[id] ?? [] }))}>
+          lines={indIds.map((id) => ({ id, values: indVals[id] ?? [] }))}
+          osc={[
+            ...(oscVals.rsi ? [{ id: 'rsi', label: `RSI ${TV_DEFAULTS.rsi.length} close`, parts: [{ color: TV_DEFAULTS.rsi.line, values: oscVals.rsi }] }] : []),
+            ...(oscVals.macd ? [{ id: 'macd', label: `MACD ${TV_DEFAULTS.macd.fast} ${TV_DEFAULTS.macd.slow} close ${TV_DEFAULTS.macd.signal}`, parts: [
+              { color: TV_DEFAULTS.macd.hist.upRising, values: oscVals.macd.hist }, { color: TV_DEFAULTS.macd.macdLine, values: oscVals.macd.macd },
+              { color: TV_DEFAULTS.macd.signalLine, values: oscVals.macd.signal }] }] : []),
+          ]}>
           {tradesHere && (
             <button type="button" className="pc-toggle" aria-pressed={showTrades} onClick={() => setUi({ showTrades: !showTrades })}
               title={`Marks the entries and exits of the saved backtest shown in the evidence panel (${inView} trades overlap the loaded bars)`}>

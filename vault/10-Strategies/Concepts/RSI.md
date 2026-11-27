@@ -33,3 +33,6 @@ OHLC bars (any timeframe). Measured frequency: n/a (continuous).
 
 ## Used by
 - Not used by a strategy yet.
+
+## In the app (2026-11-27)
+The Chart's RSI pane follows TradingView's built-in: Wilder's RMA over 14 closes (first value on bar 14; RSI 100 when there are no down moves), dashed 70/50/30 bands and the band fill. The RSI-based moving average is left off until TradingView's default is confirmed. D-089.

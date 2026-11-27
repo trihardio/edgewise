@@ -9,6 +9,8 @@ export default defineConfig({
     port: 5173,
     strictPort: true,
     proxy: { '/api': 'http://127.0.0.1:8000', '/health': 'http://127.0.0.1:8000' },
+    // the drawing presets are read from config/tradingview at build time (chart/tvpresets.ts); only that folder is opened
+    fs: { allow: ['.', '../config/tradingview'] },
   },
   build: { outDir: 'dist', emptyOutDir: true, target: 'es2022' },
 })

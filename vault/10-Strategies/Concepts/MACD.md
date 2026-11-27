@@ -35,3 +35,6 @@ OHLC bars (any timeframe). Measured frequency: n/a (continuous).
 
 ## Used by
 - Not used by a strategy yet.
+
+## In the app (2026-11-27)
+The Chart's MACD pane follows TradingView's built-in: EMA 12 and 26 (each seeded with a simple average), signal EMA 9 of the MACD (first value on bar 33), histogram in four colours (above or below zero, rising or falling). The line colours (#2962FF, #FF6D00) are not yet confirmed against TradingView. D-089.

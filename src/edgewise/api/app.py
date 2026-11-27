@@ -57,6 +57,7 @@ from edgewise.quant import stochastic as q_stoch
 from edgewise.quant import vix as q_vix
 from edgewise.quant import vol as q_vol
 from edgewise.research import pack as research_pack
+from edgewise.research import structure_map
 from edgewise.screener import ScreenerError
 from edgewise.screener import crypto as screener_crypto
 from edgewise.screener import stocks as screener_stocks
@@ -65,9 +66,12 @@ from edgewise.strategies.spec import load_spec, spec_params
 
 ROOT = Path(__file__).resolve().parents[3]
 UI_DIST = ROOT / "ui" / "dist"
-TIMEFRAMES = {"15m": 900, "1h": 3_600, "4h": 14_400, "1d": 86_400, "1w": 604_800}
-# yfinance only serves this much intraday history, whatever start we ask for
-YF_MAX_DAYS = {"15m": 59, "1h": 729, "4h": 729}
+# the chart's intervals, TradingView's row (Rassam, 2026-11-27): 1m 3m 5m 15m 30m 1h 2h 3h 4h D W
+TIMEFRAMES = {"1m": 60, "3m": 180, "5m": 300, "15m": 900, "30m": 1_800, "1h": 3_600, "2h": 7_200, "3h": 10_800,
+              "4h": 14_400, "1d": 86_400, "1w": 604_800}
+# yfinance only serves this much intraday history, whatever start we ask for. 1m: the last 30 days, at most 8 days
+# per request, so stocks get the last 7 days of 1m and 3m bars (3m is built from 1m) and no older pages.
+YF_MAX_DAYS = {"1m": 7, "3m": 7, "5m": 59, "15m": 59, "30m": 59, "1h": 729, "2h": 729, "3h": 729, "4h": 729}
 SYMBOL_RE = re.compile(r"[A-Za-z0-9]+:[A-Za-z0-9._/=^!-]+")
 DATE_RE = re.compile(r"\d{4}-\d{2}-\d{2}")
 TF_RE = re.compile(r"\d{1,3}[mhdw]")
@@ -240,6 +244,28 @@ def candles(symbol: str, tf: str = "4h", bars: int = Query(500, ge=50, le=2000),
                                      for t, o, h, lo, c, v in rows]})
 
     return JSONResponse(_cached(("candles", symbol, tf, bars, end), CANDLES_TTL, fetch))
+
+
+@app.get("/api/structure-map")
+def structure_map_route(symbol: str, tf: str = "1d", bars: int = Query(1000, ge=60, le=2000)) -> JSONResponse:
+    """The last `bars` bars with the drawings a chartist would add (research/structure_map.py): swings and breaks of
+    structure, trend lines, support and resistance zones, Fibonacci, open gaps, and MA20/50/200. One call returns the
+    bars and the drawings, so the two always line up. Read-only; nothing goes to TradingView."""
+    source = _source(symbol)
+    if tf not in TIMEFRAMES:
+        raise HTTPException(422, f"Timeframe must be one of {', '.join(TIMEFRAMES)}.")
+
+    def fetch() -> dict[str, Any]:
+        df = _load(symbol, tf, _start_for(symbol, tf, bars + max(structure_map.MA)))
+        if len(df) < 60:
+            raise HTTPException(422, f"{symbol} has {len(df)} {tf} bars; the structure map needs at least 60.")
+        d = df.dropna(subset=["open", "high", "low", "close"]).tail(bars)
+        rows = zip(d.index, d["open"], d["high"], d["low"], d["close"], d["volume"])
+        return sanitize({"symbol": symbol, "tf": tf, "source": source,
+                         "candles": [{"t": t, "o": o, "h": h, "l": lo, "c": c, "v": v} for t, o, h, lo, c, v in rows],
+                         **structure_map.compute(df, bars)})
+
+    return JSONResponse(_cached(("structure-map", symbol, tf, bars), CANDLES_TTL, fetch))
 
 
 def _quote(symbol: str) -> dict[str, Any]:

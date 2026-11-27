@@ -34,7 +34,9 @@ CEX = {"BINANCE": "binance", "BYBIT": "bybit", "OKX": "okx", "COINBASE": "coinba
 QUOTES = ("USDT", "USDC", "FDUSD", "BUSD", "USD", "BTC", "ETH")
 YF_INTERVAL = {"1m": "1m", "5m": "5m", "15m": "15m", "30m": "30m", "1h": "60m", "60m": "60m",
                "1d": "1d", "d": "1d", "1w": "1wk", "w": "1wk"}
-RESAMPLE = {"2h": ("1h", "2h"), "4h": ("1h", "4h"), "8h": ("1h", "8h"), "12h": ("1h", "12h")}
+# intervals a source lacks, built from a finer one (Yahoo has no 3m, 2h, 3h, 4h; Binance has no 3h)
+RESAMPLE = {"3m": ("1m", "3min"), "2h": ("1h", "2h"), "3h": ("1h", "3h"), "4h": ("1h", "4h"), "8h": ("1h", "8h"),
+            "12h": ("1h", "12h")}
 MARKETS_TTL = 86_400  # a venue's market list (new listings) is reloaded once a day
 _clients: dict[str, tuple[Any, float]] = {}
 _clients_lock = threading.Lock()
@@ -76,15 +78,16 @@ def load_ohlcv(symbol: str, timeframe: str, start: str | None = None, end: str |
     if prefix == "CSV":
         return _clean(pd.read_csv(ROOT / ticker if not Path(ticker).is_absolute() else ticker))
 
-    key = hashlib.md5(f"{symbol}|{tf}|{start}|{end}".encode()).hexdigest()[:12]
+    # "|s": cached bars built before session-anchored resampling (2026-11-27) are not reused
+    key = hashlib.md5(f"{symbol}|{tf}|{start}|{end}{'|s' if tf in RESAMPLE else ''}".encode()).hexdigest()[:12]
     cache_file = CACHE / f"{symbol.replace(':', '-').replace('/', '')}_{tf}_{key}.csv"
     if use_cache and cache_file.exists() and end:  # only cache closed historical windows
         return _tag(_clean(pd.read_csv(cache_file)), symbol)
 
     if prefix == "IDX":
-        df = _yfinance(instruments.yahoo_symbol(symbol), tf, start, end)  # BBRI.JK; IDX:COMPOSITE is ^JKSE
+        df = _yfinance(instruments.yahoo_symbol(symbol), tf, start, end, session=True)  # BBRI.JK; IDX:COMPOSITE is ^JKSE
     elif prefix in US_EXCHANGES or prefix == "":
-        df = _yfinance(ticker.replace(".", "-"), tf, start, end)  # Yahoo writes share classes as BRK-B
+        df = _yfinance(ticker.replace(".", "-"), tf, start, end, session=True)  # Yahoo writes share classes as BRK-B
     elif prefix in instruments.MARKET_OF_PREFIX:  # forex, commodity futures: Yahoo
         df = _yfinance(instruments.yahoo_symbol(symbol), tf, start, end)
     elif prefix in CEX:
@@ -158,7 +161,8 @@ def ccxt_symbol(ex: Any, ticker: str) -> str:
     return f"{pair}:{pair.split('/')[1]}" if perp else pair
 
 
-def _yfinance(ticker: str, tf: str, start: str | None, end: str | None) -> pd.DataFrame:
+def _yfinance(ticker: str, tf: str, start: str | None, end: str | None, session: bool = False) -> pd.DataFrame:
+    """`session`: a stock market with one session a day; built bars (2h, 3h, 4h, 3m) start at its open, like TradingView."""
     try:
         import yfinance as yf
     except ImportError as e:
@@ -181,12 +185,15 @@ def _yfinance(ticker: str, tf: str, start: str | None, end: str | None) -> pd.Da
         raise DataError(f"no data from yfinance for {ticker} {tf}" + (f" ({grab.why[:160]})" if grab.why else "")
                         + ". Note: intraday history is limited (≈60 days below 1h, ≈730 days for 1h)")
     df = _clean(df)
-    return _resample(df, rule) if rule else df
+    return (_resample_session(df, rule) if session else _resample(df, rule)) if rule else df
 
 
 def _ccxt(exchange: str, ticker: str, tf: str, start: str | None, end: str | None) -> pd.DataFrame:
     ex = ccxt_client(exchange)
     pair = ccxt_symbol(ex, ticker)
+    if getattr(ex, "timeframes", None) and tf not in ex.timeframes and tf in RESAMPLE:  # e.g. 3h on Binance
+        base, rule = RESAMPLE[tf]
+        return _resample(_ccxt(exchange, ticker, base, start, end), rule)
     since = int(pd.Timestamp(start or "2020-01-01", tz="UTC").timestamp() * 1000)
     until = int(pd.Timestamp(end, tz="UTC").timestamp() * 1000) if end else None
     rows: list[list] = []
@@ -206,9 +213,26 @@ def _ccxt(exchange: str, ticker: str, tf: str, start: str | None, end: str | Non
     return df[df.index < pd.Timestamp(end, tz="UTC")] if end else df
 
 
+AGG = {"open": "first", "high": "max", "low": "min", "close": "last", "volume": "sum"}
+
+
 def _resample(df: pd.DataFrame, rule: str) -> pd.DataFrame:
-    agg = {"open": "first", "high": "max", "low": "min", "close": "last", "volume": "sum"}
-    return df.resample(rule, label="left", closed="left").agg(agg).dropna()
+    return df.resample(rule, label="left", closed="left").agg(AGG).dropna()
+
+
+def _resample_session(df: pd.DataFrame, rule: str) -> pd.DataFrame:
+    """Bars counted from each day's first bar, as TradingView does for stocks: IDX 2h bars start 09:00, 11:00, 13:00
+    Jakarta and US 2h bars 09:30, 11:30, 13:30, 15:30 New York, not on the UTC hour. Both sessions fall inside one UTC
+    day, so the day's first bar is its open (the lunch break leaves fewer bars, never a shifted start)."""
+    if df.empty:
+        return df
+    step = pd.Timedelta(rule)
+    t = df.index.to_series()
+    first = t.groupby(t.dt.floor("D")).transform("min")
+    start = first + ((t - first) // step) * step
+    out = df.groupby(start.values).agg(AGG).dropna()
+    out.index = pd.DatetimeIndex(out.index, tz="UTC", name="time")
+    return out
 
 
 def synthetic(name: str = "demo", tf: str = "4h", n: int = 3000, start: str | None = None,
@@ -216,7 +240,8 @@ def synthetic(name: str = "demo", tf: str = "4h", n: int = 3000, start: str | No
     """Regime-switching random walk with trends, chop and volatility clusters. Offline only."""
     seed = seed if seed is not None else int(hashlib.md5(name.encode()).hexdigest()[:8], 16) % 2**32
     rng = np.random.default_rng(seed)
-    freq = {"1h": "1h", "4h": "4h", "1d": "1D", "15m": "15min"}.get(tf, "4h")
+    freq = {"1m": "1min", "3m": "3min", "5m": "5min", "15m": "15min", "30m": "30min", "1h": "1h", "2h": "2h", "3h": "3h",
+            "4h": "4h", "1d": "1D", "1w": "7D"}.get(tf, "4h")
     idx = pd.date_range(start or "2021-01-01", periods=n, freq=freq, tz="UTC")
     drift = np.repeat(rng.choice([-0.0015, 0.0, 0.0018], size=n // 150 + 1), 150)[:n]
     vol = np.repeat(rng.uniform(0.006, 0.02, size=n // 200 + 1), 200)[:n]

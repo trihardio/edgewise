@@ -1,0 +1,2160 @@
+{
+  "exported_at": "2026-11-27T06:39:37.986Z",
+  "source": "TradingView Desktop, /drawing-templates (read-only GET), one-time export",
+  "templates": {
+    "LineToolTrendLine": {
+      "BEP": {
+        "linewidth": 1,
+        "linestyle": 0,
+        "extendLeft": false,
+        "extendRight": false,
+        "leftEnd": 0,
+        "rightEnd": 0,
+        "horzLabelsAlign": "right",
+        "vertLabelsAlign": "middle",
+        "fontsize": 14,
+        "bold": false,
+        "italic": false,
+        "alwaysShowStats": false,
+        "showMiddlePoint": false,
+        "showPriceLabels": false,
+        "showPriceRange": false,
+        "showPercentPriceRange": false,
+        "showPipsPriceRange": false,
+        "showBarsRange": false,
+        "showDateTimeRange": false,
+        "showDistance": false,
+        "showAngle": false,
+        "statsPosition": 2,
+        "linecolor": "rgba(255, 167, 38, 1)",
+        "textcolor": "rgba(255, 224, 178, 1)",
+        "text": "BE"
+      },
+      "BOS": {
+        "linewidth": 1,
+        "linestyle": 0,
+        "extendLeft": false,
+        "extendRight": false,
+        "leftEnd": 0,
+        "rightEnd": 0,
+        "horzLabelsAlign": "center",
+        "vertLabelsAlign": "middle",
+        "fontsize": 11,
+        "bold": false,
+        "italic": false,
+        "alwaysShowStats": false,
+        "showMiddlePoint": false,
+        "showPriceLabels": false,
+        "showPriceRange": false,
+        "showPercentPriceRange": false,
+        "showPipsPriceRange": false,
+        "showBarsRange": false,
+        "showDateTimeRange": false,
+        "showDistance": false,
+        "showAngle": false,
+        "statsPosition": 2,
+        "linecolor": "rgba(255, 255, 255, 1)",
+        "textcolor": "rgba(255, 255, 255, 1)",
+        "text": "BOS"
+      },
+      "CHoCh": {
+        "linewidth": 1,
+        "linestyle": 0,
+        "extendLeft": false,
+        "extendRight": false,
+        "leftEnd": 0,
+        "rightEnd": 0,
+        "horzLabelsAlign": "center",
+        "vertLabelsAlign": "middle",
+        "fontsize": 14,
+        "bold": false,
+        "italic": false,
+        "alwaysShowStats": false,
+        "showMiddlePoint": false,
+        "showPriceLabels": false,
+        "showPriceRange": false,
+        "showPercentPriceRange": false,
+        "showPipsPriceRange": false,
+        "showBarsRange": false,
+        "showDateTimeRange": false,
+        "showDistance": false,
+        "showAngle": false,
+        "statsPosition": 2,
+        "linecolor": "rgba(255, 255, 255, 1)",
+        "textcolor": "rgba(255, 255, 255, 1)",
+        "text": "CHoCh"
+      },
+      "CISD": {
+        "linewidth": 1,
+        "linestyle": 0,
+        "extendLeft": false,
+        "extendRight": false,
+        "leftEnd": 0,
+        "rightEnd": 0,
+        "horzLabelsAlign": "center",
+        "vertLabelsAlign": "middle",
+        "fontsize": 10,
+        "bold": false,
+        "italic": false,
+        "alwaysShowStats": false,
+        "showMiddlePoint": false,
+        "showPriceLabels": false,
+        "showPriceRange": false,
+        "showPercentPriceRange": false,
+        "showPipsPriceRange": false,
+        "showBarsRange": false,
+        "showDateTimeRange": false,
+        "showDistance": false,
+        "showAngle": false,
+        "statsPosition": 2,
+        "linecolor": "rgba(255, 255, 255, 1)",
+        "textcolor": "rgba(255, 255, 255, 1)",
+        "text": "CISD"
+      },
+      ".Gold": {
+        "linewidth": 1,
+        "linestyle": 0,
+        "extendLeft": false,
+        "extendRight": false,
+        "leftEnd": 0,
+        "rightEnd": 0,
+        "horzLabelsAlign": "right",
+        "vertLabelsAlign": "middle",
+        "fontsize": 14,
+        "bold": false,
+        "italic": false,
+        "alwaysShowStats": false,
+        "showMiddlePoint": false,
+        "showPriceLabels": false,
+        "showPriceRange": false,
+        "showPercentPriceRange": false,
+        "showPipsPriceRange": false,
+        "showBarsRange": false,
+        "showDateTimeRange": false,
+        "showDistance": false,
+        "showAngle": false,
+        "statsPosition": 2,
+        "linecolor": "rgba(255, 224, 178, 1)",
+        "textcolor": "rgba(255, 255, 255, 1)",
+        "text": ""
+      },
+      ".Gray": {
+        "linewidth": 1,
+        "linestyle": 0,
+        "extendLeft": false,
+        "extendRight": false,
+        "leftEnd": 0,
+        "rightEnd": 0,
+        "horzLabelsAlign": "right",
+        "vertLabelsAlign": "middle",
+        "fontsize": 14,
+        "bold": false,
+        "italic": false,
+        "alwaysShowStats": false,
+        "showMiddlePoint": false,
+        "showPriceLabels": false,
+        "showPriceRange": false,
+        "showPercentPriceRange": false,
+        "showPipsPriceRange": false,
+        "showBarsRange": false,
+        "showDateTimeRange": false,
+        "showDistance": false,
+        "showAngle": false,
+        "statsPosition": 2,
+        "linecolor": "rgba(156, 156, 156, 1)",
+        "textcolor": "rgba(156, 156, 156, 1)",
+        "text": ""
+      },
+      "Liq $": {
+        "linewidth": 1,
+        "linestyle": 0,
+        "extendLeft": false,
+        "extendRight": false,
+        "leftEnd": 0,
+        "rightEnd": 0,
+        "horzLabelsAlign": "center",
+        "vertLabelsAlign": "middle",
+        "fontsize": 11,
+        "bold": false,
+        "italic": false,
+        "alwaysShowStats": false,
+        "showMiddlePoint": false,
+        "showPriceLabels": false,
+        "showPriceRange": false,
+        "showPercentPriceRange": false,
+        "showPipsPriceRange": false,
+        "showBarsRange": false,
+        "showDateTimeRange": false,
+        "showDistance": false,
+        "showAngle": false,
+        "statsPosition": 2,
+        "linecolor": "rgba(255, 255, 255, 1)",
+        "textcolor": "rgba(129, 199, 132, 1)",
+        "text": "$$$"
+      },
+      "MSS": {
+        "linewidth": 1,
+        "linestyle": 0,
+        "extendLeft": false,
+        "extendRight": false,
+        "leftEnd": 0,
+        "rightEnd": 0,
+        "horzLabelsAlign": "center",
+        "vertLabelsAlign": "middle",
+        "fontsize": 14,
+        "bold": false,
+        "italic": false,
+        "alwaysShowStats": false,
+        "showMiddlePoint": false,
+        "showPriceLabels": false,
+        "showPriceRange": false,
+        "showPercentPriceRange": false,
+        "showPipsPriceRange": false,
+        "showBarsRange": false,
+        "showDateTimeRange": false,
+        "showDistance": false,
+        "showAngle": false,
+        "statsPosition": 2,
+        "linecolor": "rgba(255, 255, 255, 1)",
+        "textcolor": "rgba(149, 117, 205, 1)",
+        "text": "MSS"
+      },
+      "OB": {
+        "linewidth": 1,
+        "linestyle": 0,
+        "extendLeft": false,
+        "extendRight": false,
+        "leftEnd": 0,
+        "rightEnd": 0,
+        "horzLabelsAlign": "center",
+        "vertLabelsAlign": "middle",
+        "fontsize": 14,
+        "bold": false,
+        "italic": false,
+        "alwaysShowStats": false,
+        "showMiddlePoint": false,
+        "showPriceLabels": false,
+        "showPriceRange": false,
+        "showPercentPriceRange": false,
+        "showPipsPriceRange": false,
+        "showBarsRange": false,
+        "showDateTimeRange": false,
+        "showDistance": false,
+        "showAngle": false,
+        "statsPosition": 2,
+        "linecolor": "rgba(255, 255, 255, 1)",
+        "textcolor": "rgba(171, 71, 188, 1)",
+        "text": "OB"
+      },
+      "SL+": {
+        "linewidth": 1,
+        "linestyle": 0,
+        "extendLeft": false,
+        "extendRight": false,
+        "leftEnd": 0,
+        "rightEnd": 0,
+        "horzLabelsAlign": "right",
+        "vertLabelsAlign": "middle",
+        "fontsize": 14,
+        "bold": false,
+        "italic": false,
+        "alwaysShowStats": false,
+        "showMiddlePoint": false,
+        "showPriceLabels": false,
+        "showPriceRange": false,
+        "showPercentPriceRange": false,
+        "showPipsPriceRange": false,
+        "showBarsRange": false,
+        "showDateTimeRange": false,
+        "showDistance": false,
+        "showAngle": false,
+        "statsPosition": 2,
+        "linecolor": "rgba(240, 98, 146, 1)",
+        "textcolor": "rgba(252, 203, 205, 1)",
+        "text": "SL+"
+      },
+      "SMT": {
+        "linewidth": 1,
+        "linestyle": 0,
+        "extendLeft": false,
+        "extendRight": false,
+        "leftEnd": 0,
+        "rightEnd": 0,
+        "horzLabelsAlign": "center",
+        "vertLabelsAlign": "middle",
+        "fontsize": 10,
+        "bold": false,
+        "italic": false,
+        "alwaysShowStats": false,
+        "showMiddlePoint": false,
+        "showPriceLabels": false,
+        "showPriceRange": false,
+        "showPercentPriceRange": false,
+        "showPipsPriceRange": false,
+        "showBarsRange": false,
+        "showDateTimeRange": false,
+        "showDistance": false,
+        "showAngle": false,
+        "statsPosition": 2,
+        "linecolor": "rgba(255, 255, 255, 1)",
+        "textcolor": "rgba(255, 255, 255, 1)",
+        "text": "SMT"
+      },
+      "TP1": {
+        "linecolor": "rgba(255, 255, 255, 1)",
+        "linewidth": 1,
+        "linestyle": 0,
+        "extendLeft": false,
+        "extendRight": false,
+        "leftEnd": 0,
+        "rightEnd": 0,
+        "horzLabelsAlign": "right",
+        "vertLabelsAlign": "middle",
+        "textcolor": "rgba(255, 255, 255, 1)",
+        "fontsize": 14,
+        "bold": false,
+        "italic": false,
+        "alwaysShowStats": false,
+        "showMiddlePoint": false,
+        "showPriceLabels": false,
+        "showPriceRange": false,
+        "showPercentPriceRange": false,
+        "showPipsPriceRange": false,
+        "showBarsRange": false,
+        "showDateTimeRange": false,
+        "showDistance": false,
+        "showAngle": false,
+        "statsPosition": 2,
+        "showLabel": true,
+        "adjustedToSplitTime": 1769593295.522,
+        "text": "TP1"
+      },
+      "TP2": {
+        "linecolor": "rgba(255, 255, 255, 1)",
+        "linewidth": 1,
+        "linestyle": 0,
+        "extendLeft": false,
+        "extendRight": false,
+        "leftEnd": 0,
+        "rightEnd": 0,
+        "horzLabelsAlign": "right",
+        "vertLabelsAlign": "middle",
+        "textcolor": "rgba(255, 255, 255, 1)",
+        "fontsize": 14,
+        "bold": false,
+        "italic": false,
+        "alwaysShowStats": false,
+        "showMiddlePoint": false,
+        "showPriceLabels": false,
+        "showPriceRange": false,
+        "showPercentPriceRange": false,
+        "showPipsPriceRange": false,
+        "showBarsRange": false,
+        "showDateTimeRange": false,
+        "showDistance": false,
+        "showAngle": false,
+        "statsPosition": 2,
+        "showLabel": true,
+        "adjustedToSplitTime": 1770051208.484,
+        "text": "TP2"
+      },
+      "TP3": {
+        "linewidth": 1,
+        "linestyle": 0,
+        "extendLeft": false,
+        "extendRight": false,
+        "leftEnd": 0,
+        "rightEnd": 0,
+        "horzLabelsAlign": "right",
+        "vertLabelsAlign": "middle",
+        "fontsize": 14,
+        "bold": false,
+        "italic": false,
+        "alwaysShowStats": false,
+        "showMiddlePoint": false,
+        "showPriceLabels": false,
+        "showPriceRange": false,
+        "showPercentPriceRange": false,
+        "showPipsPriceRange": false,
+        "showBarsRange": false,
+        "showDateTimeRange": false,
+        "showDistance": false,
+        "showAngle": false,
+        "statsPosition": 2,
+        "linecolor": "rgba(255, 255, 255, 1)",
+        "textcolor": "rgba(255, 255, 255, 1)",
+        "text": "TP3"
+      },
+      "TS": {
+        "linecolor": "rgba(240, 98, 146, 1)",
+        "linewidth": 1,
+        "linestyle": 0,
+        "extendLeft": false,
+        "extendRight": false,
+        "leftEnd": 0,
+        "rightEnd": 0,
+        "horzLabelsAlign": "right",
+        "vertLabelsAlign": "middle",
+        "textcolor": "rgba(252, 203, 205, 1)",
+        "fontsize": 14,
+        "bold": false,
+        "italic": false,
+        "alwaysShowStats": false,
+        "showMiddlePoint": false,
+        "showPriceLabels": false,
+        "showPriceRange": false,
+        "showPercentPriceRange": false,
+        "showPipsPriceRange": false,
+        "showBarsRange": false,
+        "showDateTimeRange": false,
+        "showDistance": false,
+        "showAngle": false,
+        "statsPosition": 2,
+        "showLabel": true,
+        "adjustedToSplitTime": 1769695213.599,
+        "text": "TS"
+      },
+      ".White": {
+        "linewidth": 1,
+        "linestyle": 0,
+        "extendLeft": false,
+        "extendRight": false,
+        "leftEnd": 0,
+        "rightEnd": 0,
+        "horzLabelsAlign": "right",
+        "vertLabelsAlign": "middle",
+        "fontsize": 14,
+        "bold": false,
+        "italic": false,
+        "alwaysShowStats": false,
+        "showMiddlePoint": false,
+        "showPriceLabels": false,
+        "showPriceRange": false,
+        "showPercentPriceRange": false,
+        "showPipsPriceRange": false,
+        "showBarsRange": false,
+        "showDateTimeRange": false,
+        "showDistance": false,
+        "showAngle": false,
+        "statsPosition": 2,
+        "linecolor": "rgba(255, 255, 255, 1)",
+        "textcolor": "rgba(255, 255, 255, 1)",
+        "text": ""
+      }
+    },
+    "LineToolHorzLine": {
+      "Gladiator": {
+        "linecolor": "rgba(250, 161, 164, 1)",
+        "linewidth": 1,
+        "linestyle": 0,
+        "showPrice": true,
+        "textcolor": "rgba(255, 255, 255, 1)",
+        "fontsize": 12,
+        "bold": false,
+        "italic": false,
+        "horzLabelsAlign": "center",
+        "vertLabelsAlign": "middle",
+        "showLabel": false,
+        "adjustedToSplitTime": 1778824213.387,
+        "text": ""
+      },
+      "Icytrades": {
+        "linecolor": "rgba(144, 191, 249, 1)",
+        "linewidth": 1,
+        "linestyle": 0,
+        "showPrice": true,
+        "textcolor": "rgba(49, 121, 245, 1)",
+        "fontsize": 12,
+        "bold": false,
+        "italic": false,
+        "horzLabelsAlign": "right",
+        "vertLabelsAlign": "middle",
+        "showLabel": false,
+        "adjustedToSplitTime": 1776616094.545,
+        "text": ""
+      }
+    },
+    "LineToolHorzRay": {
+      ".Gold": {
+        "linecolor": "rgba(255, 167, 38, 1)",
+        "linewidth": 1,
+        "linestyle": 0,
+        "showPrice": true,
+        "textcolor": "rgba(255, 152, 0, 1)",
+        "fontsize": 11,
+        "bold": false,
+        "italic": false,
+        "horzLabelsAlign": "right",
+        "vertLabelsAlign": "middle",
+        "adjustedToSplitTime": 1776739710.961,
+        "text": ""
+      },
+      ".White": {
+        "linecolor": "rgba(255, 255, 255, 1)",
+        "linewidth": 1,
+        "linestyle": 0,
+        "showPrice": true,
+        "textcolor": "rgba(184, 184, 184, 1)",
+        "fontsize": 11,
+        "bold": false,
+        "italic": false,
+        "horzLabelsAlign": "right",
+        "vertLabelsAlign": "middle",
+        "adjustedToSplitTime": 1777010135.65,
+        "text": ""
+      }
+    },
+    "LineToolParallelChannel": {
+      "1h HL": {
+        "level1": {
+          "visible": false,
+          "coeff": -0.25,
+          "lineStyle": 0,
+          "lineWidth": 1,
+          "color": "rgba(219, 219, 219, 0.8036)"
+        },
+        "level2": {
+          "visible": true,
+          "coeff": 0,
+          "lineStyle": 0,
+          "lineWidth": 1,
+          "color": "rgba(219, 219, 219, 0.8036)"
+        },
+        "level3": {
+          "visible": false,
+          "coeff": 0.25,
+          "lineStyle": 0,
+          "lineWidth": 1,
+          "color": "rgba(219, 219, 219, 0.8036)"
+        },
+        "level4": {
+          "visible": false,
+          "coeff": 0.5,
+          "lineStyle": 2,
+          "lineWidth": 1,
+          "color": "rgba(219, 219, 219, 0.8036)"
+        },
+        "level5": {
+          "visible": false,
+          "coeff": 0.75,
+          "lineStyle": 0,
+          "lineWidth": 1,
+          "color": "rgba(219, 219, 219, 0.8036)"
+        },
+        "level6": {
+          "visible": true,
+          "coeff": 1,
+          "lineStyle": 0,
+          "lineWidth": 1,
+          "color": "rgba(219, 219, 219, 0.8036)"
+        },
+        "level7": {
+          "visible": false,
+          "coeff": 1.25,
+          "lineStyle": 0,
+          "lineWidth": 1,
+          "color": "rgba(219, 219, 219, 0.8036)"
+        },
+        "extendLeft": false,
+        "extendRight": false,
+        "fillBackground": true,
+        "transparency": 20,
+        "labelVisible": false,
+        "labelHorzAlign": "left",
+        "labelVertAlign": "top",
+        "labelFontSize": 14,
+        "labelBold": false,
+        "labelItalic": false,
+        "version": 2,
+        "labelTextColor": "rgba(255, 255, 255, 1)",
+        "backgroundColor": "rgba(255, 255, 255, 0)",
+        "labelText": "1h HL"
+      },
+      ".White": {
+        "level1": {
+          "visible": false,
+          "coeff": -0.25,
+          "lineStyle": 0,
+          "lineWidth": 1,
+          "color": "rgba(219, 219, 219, 1)"
+        },
+        "level2": {
+          "visible": true,
+          "coeff": 0,
+          "lineStyle": 0,
+          "lineWidth": 1,
+          "color": "rgba(219, 219, 219, 1)"
+        },
+        "level3": {
+          "visible": false,
+          "coeff": 0.25,
+          "lineStyle": 0,
+          "lineWidth": 1,
+          "color": "rgba(219, 219, 219, 1)"
+        },
+        "level4": {
+          "visible": false,
+          "coeff": 0.5,
+          "lineStyle": 2,
+          "lineWidth": 1,
+          "color": "rgba(219, 219, 219, 1)"
+        },
+        "level5": {
+          "visible": false,
+          "coeff": 0.75,
+          "lineStyle": 0,
+          "lineWidth": 1,
+          "color": "rgba(219, 219, 219, 1)"
+        },
+        "level6": {
+          "visible": true,
+          "coeff": 1,
+          "lineStyle": 0,
+          "lineWidth": 1,
+          "color": "rgba(219, 219, 219, 1)"
+        },
+        "level7": {
+          "visible": false,
+          "coeff": 1.25,
+          "lineStyle": 0,
+          "lineWidth": 1,
+          "color": "rgba(219, 219, 219, 1)"
+        },
+        "extendLeft": false,
+        "extendRight": false,
+        "fillBackground": true,
+        "transparency": 20,
+        "labelVisible": false,
+        "labelHorzAlign": "left",
+        "labelVertAlign": "top",
+        "labelFontSize": 14,
+        "labelBold": false,
+        "labelItalic": false,
+        "version": 2,
+        "labelTextColor": "rgba(255, 255, 255, 1)",
+        "backgroundColor": "rgba(255, 255, 255, 0)",
+        "labelText": ""
+      }
+    },
+    "LineToolFibRetracement": {
+      "Fib .618": {
+        "showCoeffs": true,
+        "showPrices": true,
+        "fillBackground": false,
+        "transparency": 80,
+        "extendLines": false,
+        "extendLinesLeft": false,
+        "horzLabelsAlign": "right",
+        "vertLabelsAlign": "middle",
+        "showText": true,
+        "horzTextAlign": "center",
+        "vertTextAlign": "middle",
+        "reverse": false,
+        "coeffsAsPercents": false,
+        "fibLevelsBasedOnLogScale": true,
+        "labelFontSize": 12,
+        "trendline": {
+          "visible": true,
+          "linewidth": 2,
+          "linestyle": 2,
+          "color": "rgba(184, 184, 184, 0)"
+        },
+        "levelsStyle": {
+          "linewidth": 1,
+          "linestyle": 1
+        },
+        "level1": {
+          "visible": true,
+          "coeff": 0,
+          "color": "#808080",
+          "text": ""
+        },
+        "level2": {
+          "visible": false,
+          "coeff": 1.618,
+          "color": "#F23645",
+          "text": ""
+        },
+        "level3": {
+          "visible": true,
+          "coeff": 0.75,
+          "color": "rgba(49, 121, 245, 1)",
+          "text": ""
+        },
+        "level4": {
+          "visible": true,
+          "coeff": 0.5,
+          "color": "rgba(76, 175, 80, 1)",
+          "text": ""
+        },
+        "level5": {
+          "visible": true,
+          "coeff": 0.618,
+          "color": "rgba(255, 152, 0, 1)",
+          "text": ""
+        },
+        "level6": {
+          "visible": true,
+          "coeff": 0.382,
+          "color": "rgba(184, 184, 184, 1)",
+          "text": ""
+        },
+        "level7": {
+          "visible": true,
+          "coeff": 1,
+          "color": "#808080",
+          "text": ""
+        },
+        "level8": {
+          "visible": false,
+          "coeff": 2.618,
+          "color": "rgba(255, 152, 0, 1)",
+          "text": ""
+        },
+        "level9": {
+          "visible": false,
+          "coeff": -1,
+          "color": "#F23645",
+          "text": ""
+        },
+        "level10": {
+          "visible": false,
+          "coeff": 3.618,
+          "color": "#9c27b0",
+          "text": ""
+        },
+        "level11": {
+          "visible": true,
+          "coeff": 0.25,
+          "color": "rgba(149, 117, 205, 1)",
+          "text": ""
+        },
+        "level12": {
+          "visible": false,
+          "coeff": 1.382,
+          "color": "#FF9800",
+          "text": ""
+        },
+        "level13": {
+          "visible": false,
+          "coeff": -1.618,
+          "color": "#F23645",
+          "text": ""
+        },
+        "level16": {
+          "visible": false,
+          "coeff": 2,
+          "color": "#089981",
+          "text": ""
+        },
+        "level14": {
+          "visible": false,
+          "coeff": 2.272,
+          "color": "#FF9800",
+          "text": ""
+        },
+        "level15": {
+          "visible": false,
+          "coeff": -2,
+          "color": "#4caf50",
+          "text": ""
+        },
+        "level17": {
+          "visible": false,
+          "coeff": -2.618,
+          "color": "#00bcd4",
+          "text": ""
+        },
+        "level18": {
+          "visible": false,
+          "coeff": 3.272,
+          "color": "#808080",
+          "text": ""
+        },
+        "level19": {
+          "visible": false,
+          "coeff": -3,
+          "color": "#2962FF",
+          "text": ""
+        },
+        "level20": {
+          "visible": false,
+          "coeff": 4,
+          "color": "#F23645",
+          "text": ""
+        },
+        "level21": {
+          "visible": false,
+          "coeff": -3.618,
+          "color": "#9c27b0",
+          "text": ""
+        },
+        "level22": {
+          "visible": false,
+          "coeff": 4.414,
+          "color": "#e91e63",
+          "text": ""
+        },
+        "level23": {
+          "visible": false,
+          "coeff": 4.618,
+          "color": "#FF9800",
+          "text": ""
+        },
+        "level24": {
+          "visible": false,
+          "coeff": 4.764,
+          "color": "#089981",
+          "text": ""
+        }
+      },
+      "Fib .618 Ext": {
+        "showCoeffs": true,
+        "showPrices": true,
+        "fillBackground": false,
+        "transparency": 80,
+        "extendLines": false,
+        "extendLinesLeft": false,
+        "horzLabelsAlign": "left",
+        "vertLabelsAlign": "middle",
+        "showText": true,
+        "horzTextAlign": "center",
+        "vertTextAlign": "middle",
+        "reverse": false,
+        "coeffsAsPercents": false,
+        "fibLevelsBasedOnLogScale": false,
+        "labelFontSize": 12,
+        "trendline": {
+          "visible": true,
+          "color": "rgba(184, 184, 184, 0)",
+          "linewidth": 2,
+          "linestyle": 2
+        },
+        "levelsStyle": {
+          "linewidth": 1,
+          "linestyle": 1
+        },
+        "level1": {
+          "coeff": 0,
+          "color": "#808080",
+          "visible": true,
+          "text": ""
+        },
+        "level2": {
+          "coeff": 1.618,
+          "color": "rgba(255, 152, 0, 1)",
+          "visible": true,
+          "text": ""
+        },
+        "level3": {
+          "coeff": 0.75,
+          "color": "rgba(49, 121, 245, 1)",
+          "visible": true,
+          "text": ""
+        },
+        "level4": {
+          "coeff": 0.5,
+          "color": "rgba(76, 175, 80, 1)",
+          "visible": true,
+          "text": ""
+        },
+        "level5": {
+          "coeff": 0.618,
+          "color": "rgba(255, 152, 0, 1)",
+          "visible": true,
+          "text": ""
+        },
+        "level6": {
+          "coeff": 0.382,
+          "color": "rgba(184, 184, 184, 1)",
+          "visible": true,
+          "text": ""
+        },
+        "level7": {
+          "coeff": 1,
+          "color": "#808080",
+          "visible": true,
+          "text": ""
+        },
+        "level8": {
+          "coeff": 2.618,
+          "color": "rgba(255, 152, 0, 1)",
+          "visible": true,
+          "text": ""
+        },
+        "level9": {
+          "coeff": -1,
+          "color": "rgba(123, 31, 162, 1)",
+          "visible": true,
+          "text": ""
+        },
+        "level10": {
+          "coeff": 3.618,
+          "color": "rgba(255, 152, 0, 1)",
+          "visible": true,
+          "text": ""
+        },
+        "level11": {
+          "coeff": 0.25,
+          "color": "rgba(149, 117, 205, 1)",
+          "visible": true,
+          "text": ""
+        },
+        "level12": {
+          "coeff": 1.382,
+          "color": "rgba(66, 189, 168, 1)",
+          "visible": true,
+          "text": ""
+        },
+        "level13": {
+          "coeff": -1.618,
+          "color": "#F23645",
+          "visible": true,
+          "text": ""
+        },
+        "level16": {
+          "coeff": 2,
+          "color": "rgba(66, 189, 168, 1)",
+          "visible": true,
+          "text": ""
+        },
+        "level14": {
+          "coeff": 2.272,
+          "color": "#FF9800",
+          "visible": false,
+          "text": ""
+        },
+        "level15": {
+          "coeff": -2,
+          "color": "rgba(123, 31, 162, 1)",
+          "visible": true,
+          "text": ""
+        },
+        "level17": {
+          "coeff": -2.618,
+          "color": "rgba(242, 54, 69, 1)",
+          "visible": true,
+          "text": ""
+        },
+        "level18": {
+          "coeff": 3.272,
+          "color": "#808080",
+          "visible": false,
+          "text": ""
+        },
+        "level19": {
+          "coeff": -3,
+          "color": "rgba(123, 31, 162, 1)",
+          "visible": true,
+          "text": ""
+        },
+        "level20": {
+          "coeff": 3,
+          "color": "rgba(66, 189, 168, 1)",
+          "visible": true,
+          "text": ""
+        },
+        "level21": {
+          "coeff": -3.618,
+          "color": "rgba(242, 54, 69, 1)",
+          "visible": true,
+          "text": ""
+        },
+        "level22": {
+          "coeff": 4.414,
+          "color": "#e91e63",
+          "visible": false,
+          "text": ""
+        },
+        "level23": {
+          "coeff": 4.618,
+          "color": "#FF9800",
+          "visible": false,
+          "text": ""
+        },
+        "level24": {
+          "coeff": 4.764,
+          "color": "#089981",
+          "visible": false,
+          "text": ""
+        },
+        "adjustedToSplitTime": 1769481911.594
+      },
+      "Fib focus": {
+        "showCoeffs": false,
+        "showPrices": false,
+        "fillBackground": false,
+        "transparency": 80,
+        "extendLines": false,
+        "extendLinesLeft": false,
+        "horzLabelsAlign": "right",
+        "vertLabelsAlign": "middle",
+        "showText": true,
+        "horzTextAlign": "center",
+        "vertTextAlign": "middle",
+        "reverse": false,
+        "coeffsAsPercents": false,
+        "fibLevelsBasedOnLogScale": true,
+        "labelFontSize": 12,
+        "trendline": {
+          "visible": true,
+          "linewidth": 2,
+          "linestyle": 2,
+          "color": "rgba(184, 184, 184, 0)"
+        },
+        "levelsStyle": {
+          "linewidth": 1,
+          "linestyle": 0
+        },
+        "level1": {
+          "visible": true,
+          "coeff": 0,
+          "color": "rgba(128, 128, 128, 0.2994)",
+          "text": ""
+        },
+        "level2": {
+          "visible": false,
+          "coeff": 1.618,
+          "color": "#F23645",
+          "text": ""
+        },
+        "level3": {
+          "visible": true,
+          "coeff": 0.75,
+          "color": "rgba(49, 121, 245, 1)",
+          "text": ""
+        },
+        "level4": {
+          "visible": true,
+          "coeff": 0.5,
+          "color": "rgba(76, 175, 80, 1)",
+          "text": ""
+        },
+        "level5": {
+          "visible": true,
+          "coeff": 0.618,
+          "color": "rgba(255, 152, 0, 1)",
+          "text": ""
+        },
+        "level6": {
+          "visible": false,
+          "coeff": 0.382,
+          "color": "rgba(184, 184, 184, 1)",
+          "text": ""
+        },
+        "level7": {
+          "visible": true,
+          "coeff": 1,
+          "color": "rgba(255, 255, 255, 0.3631)",
+          "text": ""
+        },
+        "level8": {
+          "visible": false,
+          "coeff": 2.618,
+          "color": "rgba(255, 152, 0, 1)",
+          "text": ""
+        },
+        "level9": {
+          "visible": false,
+          "coeff": -1,
+          "color": "#F23645",
+          "text": ""
+        },
+        "level10": {
+          "visible": false,
+          "coeff": 3.618,
+          "color": "#9c27b0",
+          "text": ""
+        },
+        "level11": {
+          "visible": true,
+          "coeff": 0.25,
+          "color": "rgba(149, 117, 205, 1)",
+          "text": ""
+        },
+        "level12": {
+          "visible": false,
+          "coeff": 1.382,
+          "color": "#FF9800",
+          "text": ""
+        },
+        "level13": {
+          "visible": false,
+          "coeff": -1.618,
+          "color": "#F23645",
+          "text": ""
+        },
+        "level16": {
+          "visible": false,
+          "coeff": 2,
+          "color": "#089981",
+          "text": ""
+        },
+        "level14": {
+          "visible": false,
+          "coeff": 2.272,
+          "color": "#FF9800",
+          "text": ""
+        },
+        "level15": {
+          "visible": false,
+          "coeff": -2,
+          "color": "#4caf50",
+          "text": ""
+        },
+        "level17": {
+          "visible": false,
+          "coeff": -2.618,
+          "color": "#00bcd4",
+          "text": ""
+        },
+        "level18": {
+          "visible": false,
+          "coeff": 3.272,
+          "color": "#808080",
+          "text": ""
+        },
+        "level19": {
+          "visible": false,
+          "coeff": -3,
+          "color": "#2962FF",
+          "text": ""
+        },
+        "level20": {
+          "visible": false,
+          "coeff": 4,
+          "color": "#F23645",
+          "text": ""
+        },
+        "level21": {
+          "visible": false,
+          "coeff": -3.618,
+          "color": "#9c27b0",
+          "text": ""
+        },
+        "level22": {
+          "visible": false,
+          "coeff": 4.414,
+          "color": "#e91e63",
+          "text": ""
+        },
+        "level23": {
+          "visible": false,
+          "coeff": 4.618,
+          "color": "#FF9800",
+          "text": ""
+        },
+        "level24": {
+          "visible": false,
+          "coeff": 4.764,
+          "color": "#089981",
+          "text": ""
+        }
+      },
+      "TP Fib": {
+        "showCoeffs": true,
+        "showPrices": true,
+        "fillBackground": false,
+        "transparency": 80,
+        "extendLines": false,
+        "extendLinesLeft": false,
+        "horzLabelsAlign": "left",
+        "vertLabelsAlign": "middle",
+        "showText": true,
+        "horzTextAlign": "center",
+        "vertTextAlign": "middle",
+        "reverse": false,
+        "coeffsAsPercents": false,
+        "fibLevelsBasedOnLogScale": false,
+        "labelFontSize": 12,
+        "trendline": {
+          "visible": true,
+          "color": "rgba(184, 184, 184, 0)",
+          "linewidth": 2,
+          "linestyle": 2
+        },
+        "levelsStyle": {
+          "linewidth": 1,
+          "linestyle": 0
+        },
+        "level1": {
+          "coeff": 0,
+          "color": "#808080",
+          "visible": true,
+          "text": ""
+        },
+        "level2": {
+          "coeff": 1.618,
+          "color": "rgba(255, 152, 0, 1)",
+          "visible": true,
+          "text": ""
+        },
+        "level3": {
+          "coeff": 0.75,
+          "color": "rgba(49, 121, 245, 1)",
+          "visible": false,
+          "text": ""
+        },
+        "level4": {
+          "coeff": 0.5,
+          "color": "rgba(76, 175, 80, 1)",
+          "visible": false,
+          "text": ""
+        },
+        "level5": {
+          "coeff": 0.618,
+          "color": "rgba(255, 152, 0, 1)",
+          "visible": false,
+          "text": ""
+        },
+        "level6": {
+          "coeff": 0.382,
+          "color": "rgba(184, 184, 184, 1)",
+          "visible": false,
+          "text": ""
+        },
+        "level7": {
+          "coeff": 1,
+          "color": "#808080",
+          "visible": true,
+          "text": ""
+        },
+        "level8": {
+          "coeff": 2.618,
+          "color": "rgba(255, 152, 0, 1)",
+          "visible": true,
+          "text": ""
+        },
+        "level9": {
+          "coeff": -1,
+          "color": "#F23645",
+          "visible": false,
+          "text": ""
+        },
+        "level10": {
+          "coeff": 3.618,
+          "color": "rgba(255, 152, 0, 1)",
+          "visible": true,
+          "text": ""
+        },
+        "level11": {
+          "coeff": 0.25,
+          "color": "rgba(171, 71, 188, 1)",
+          "visible": false,
+          "text": ""
+        },
+        "level12": {
+          "coeff": 4.618,
+          "color": "#FF9800",
+          "visible": true,
+          "text": ""
+        },
+        "level13": {
+          "coeff": -1.618,
+          "color": "#F23645",
+          "visible": false,
+          "text": ""
+        },
+        "level16": {
+          "coeff": 6.618,
+          "color": "rgba(255, 152, 0, 1)",
+          "visible": true,
+          "text": ""
+        },
+        "level14": {
+          "coeff": 5.618,
+          "color": "#FF9800",
+          "visible": true,
+          "text": ""
+        },
+        "level15": {
+          "coeff": -2,
+          "color": "#4caf50",
+          "visible": false,
+          "text": ""
+        },
+        "level17": {
+          "coeff": -2.618,
+          "color": "#00bcd4",
+          "visible": false,
+          "text": ""
+        },
+        "level18": {
+          "coeff": 3.272,
+          "color": "#808080",
+          "visible": false,
+          "text": ""
+        },
+        "level19": {
+          "coeff": -3,
+          "color": "#2962FF",
+          "visible": false,
+          "text": ""
+        },
+        "level20": {
+          "coeff": 4,
+          "color": "#F23645",
+          "visible": false,
+          "text": ""
+        },
+        "level21": {
+          "coeff": -3.618,
+          "color": "#9c27b0",
+          "visible": false,
+          "text": ""
+        },
+        "level22": {
+          "coeff": 4.414,
+          "color": "#e91e63",
+          "visible": false,
+          "text": ""
+        },
+        "level23": {
+          "coeff": 4.618,
+          "color": "#FF9800",
+          "visible": false,
+          "text": ""
+        },
+        "level24": {
+          "coeff": 4.764,
+          "color": "#089981",
+          "visible": false,
+          "text": ""
+        },
+        "adjustedToSplitTime": 1770390028.636
+      }
+    },
+    "LineToolTrendBasedFibExtension": {
+      "Fib 0.618": {
+        "showCoeffs": true,
+        "showPrices": true,
+        "fillBackground": false,
+        "transparency": 80,
+        "extendLines": false,
+        "extendLinesLeft": false,
+        "horzLabelsAlign": "right",
+        "vertLabelsAlign": "middle",
+        "showText": true,
+        "horzTextAlign": "center",
+        "vertTextAlign": "middle",
+        "reverse": false,
+        "coeffsAsPercents": false,
+        "fibLevelsBasedOnLogScale": false,
+        "labelFontSize": 12,
+        "trendline": {
+          "visible": true,
+          "color": "#808080",
+          "linewidth": 1,
+          "linestyle": 1
+        },
+        "levelsStyle": {
+          "linewidth": 1,
+          "linestyle": 2
+        },
+        "level1": {
+          "coeff": 0,
+          "color": "rgba(74, 74, 74, 1)",
+          "visible": true,
+          "linestyle": null,
+          "linewidth": null,
+          "text": ""
+        },
+        "level2": {
+          "coeff": 1.382,
+          "color": "rgba(156, 156, 156, 1)",
+          "visible": true,
+          "linestyle": null,
+          "linewidth": null,
+          "text": ""
+        },
+        "level3": {
+          "coeff": 0.382,
+          "color": "rgba(156, 156, 156, 1)",
+          "visible": true,
+          "linestyle": null,
+          "linewidth": null,
+          "text": ""
+        },
+        "level4": {
+          "coeff": 0.5,
+          "color": "#4caf50",
+          "visible": true,
+          "linestyle": null,
+          "linewidth": null,
+          "text": ""
+        },
+        "level5": {
+          "coeff": 0.618,
+          "color": "rgba(255, 152, 0, 1)",
+          "visible": true,
+          "linestyle": null,
+          "linewidth": null,
+          "text": ""
+        },
+        "level6": {
+          "coeff": 0.786,
+          "color": "#00bcd4",
+          "visible": false,
+          "linestyle": null,
+          "linewidth": null,
+          "text": ""
+        },
+        "level7": {
+          "coeff": 1,
+          "color": "rgba(74, 74, 74, 1)",
+          "visible": true,
+          "linestyle": null,
+          "linewidth": null,
+          "text": ""
+        },
+        "level8": {
+          "coeff": 1.618,
+          "color": "rgba(255, 152, 0, 1)",
+          "visible": true,
+          "linestyle": null,
+          "linewidth": null,
+          "text": ""
+        },
+        "level9": {
+          "coeff": 0.75,
+          "color": "rgba(144, 191, 249, 1)",
+          "visible": true,
+          "linestyle": null,
+          "linewidth": null,
+          "text": ""
+        },
+        "level10": {
+          "coeff": 3.618,
+          "color": "rgba(255, 152, 0, 1)",
+          "visible": true,
+          "linestyle": null,
+          "linewidth": null,
+          "text": ""
+        },
+        "level11": {
+          "coeff": 0.25,
+          "color": "rgba(250, 161, 164, 1)",
+          "visible": true,
+          "linestyle": null,
+          "linewidth": null,
+          "text": ""
+        },
+        "level12": {
+          "coeff": 2.618,
+          "color": "#FF9800",
+          "visible": true,
+          "linestyle": null,
+          "linewidth": null,
+          "text": ""
+        },
+        "level13": {
+          "coeff": 1.414,
+          "color": "#F23645",
+          "visible": false,
+          "linestyle": null,
+          "linewidth": null,
+          "text": ""
+        },
+        "level16": {
+          "coeff": 0.718,
+          "color": "rgba(77, 208, 225, 1)",
+          "visible": false,
+          "linestyle": null,
+          "linewidth": null,
+          "text": ""
+        },
+        "level14": {
+          "coeff": 5.618,
+          "color": "#FF9800",
+          "visible": false,
+          "linestyle": null,
+          "linewidth": null,
+          "text": ""
+        },
+        "level15": {
+          "coeff": 2.414,
+          "color": "#4caf50",
+          "visible": false,
+          "linestyle": null,
+          "linewidth": null,
+          "text": ""
+        },
+        "level17": {
+          "coeff": 3,
+          "color": "#00bcd4",
+          "visible": false,
+          "linestyle": null,
+          "linewidth": null,
+          "text": ""
+        },
+        "level18": {
+          "coeff": 3.272,
+          "color": "#808080",
+          "visible": false,
+          "linestyle": null,
+          "linewidth": null,
+          "text": ""
+        },
+        "level19": {
+          "coeff": 3.414,
+          "color": "#2962FF",
+          "visible": false,
+          "linestyle": null,
+          "linewidth": null,
+          "text": ""
+        },
+        "level20": {
+          "coeff": 4,
+          "color": "#F23645",
+          "visible": false,
+          "linestyle": null,
+          "linewidth": null,
+          "text": ""
+        },
+        "level21": {
+          "coeff": 4.272,
+          "color": "#9c27b0",
+          "visible": false,
+          "linestyle": null,
+          "linewidth": null,
+          "text": ""
+        },
+        "level22": {
+          "coeff": 4.414,
+          "color": "#e91e63",
+          "visible": false,
+          "linestyle": null,
+          "linewidth": null,
+          "text": ""
+        },
+        "level23": {
+          "coeff": 4.618,
+          "color": "#FF9800",
+          "visible": false,
+          "linestyle": null,
+          "linewidth": null,
+          "text": ""
+        },
+        "level24": {
+          "coeff": 4.764,
+          "color": "#089981",
+          "visible": false,
+          "linestyle": null,
+          "linewidth": null,
+          "text": ""
+        },
+        "adjustedToSplitTime": 1775808782.367
+      },
+      "TP Fib": {
+        "showCoeffs": true,
+        "showPrices": true,
+        "fillBackground": false,
+        "transparency": 80,
+        "extendLines": false,
+        "extendLinesLeft": false,
+        "horzLabelsAlign": "left",
+        "vertLabelsAlign": "middle",
+        "showText": true,
+        "horzTextAlign": "center",
+        "vertTextAlign": "middle",
+        "reverse": false,
+        "coeffsAsPercents": false,
+        "fibLevelsBasedOnLogScale": true,
+        "labelFontSize": 12,
+        "trendline": {
+          "visible": true,
+          "color": "#808080",
+          "linewidth": 1,
+          "linestyle": 1
+        },
+        "levelsStyle": {
+          "linewidth": 1,
+          "linestyle": 2
+        },
+        "level1": {
+          "coeff": 0,
+          "color": "rgba(74, 74, 74, 1)",
+          "visible": true,
+          "linestyle": null,
+          "linewidth": null,
+          "text": ""
+        },
+        "level2": {
+          "coeff": 0.236,
+          "color": "rgba(156, 156, 156, 1)",
+          "visible": false,
+          "linestyle": null,
+          "linewidth": null,
+          "text": ""
+        },
+        "level3": {
+          "coeff": 0.382,
+          "color": "rgba(156, 156, 156, 1)",
+          "visible": false,
+          "linestyle": null,
+          "linewidth": null,
+          "text": ""
+        },
+        "level4": {
+          "coeff": 0.5,
+          "color": "#4caf50",
+          "visible": false,
+          "linestyle": null,
+          "linewidth": null,
+          "text": ""
+        },
+        "level5": {
+          "coeff": 0.618,
+          "color": "rgba(8, 153, 129, 1)",
+          "visible": false,
+          "linestyle": null,
+          "linewidth": null,
+          "text": ""
+        },
+        "level6": {
+          "coeff": 0.786,
+          "color": "#00bcd4",
+          "visible": false,
+          "linestyle": null,
+          "linewidth": null,
+          "text": ""
+        },
+        "level7": {
+          "coeff": 1,
+          "color": "rgba(74, 74, 74, 1)",
+          "visible": true,
+          "linestyle": null,
+          "linewidth": null,
+          "text": ""
+        },
+        "level8": {
+          "coeff": 1.618,
+          "color": "rgba(255, 152, 0, 1)",
+          "visible": true,
+          "linestyle": null,
+          "linewidth": null,
+          "text": ""
+        },
+        "level9": {
+          "coeff": 2.618,
+          "color": "rgba(255, 152, 0, 1)",
+          "visible": true,
+          "linestyle": null,
+          "linewidth": null,
+          "text": ""
+        },
+        "level10": {
+          "coeff": 3.618,
+          "color": "rgba(255, 152, 0, 1)",
+          "visible": true,
+          "linestyle": null,
+          "linewidth": null,
+          "text": ""
+        },
+        "level11": {
+          "coeff": 4.236,
+          "color": "#e91e63",
+          "visible": false,
+          "linestyle": null,
+          "linewidth": null,
+          "text": ""
+        },
+        "level12": {
+          "coeff": 1.272,
+          "color": "#FF9800",
+          "visible": false,
+          "linestyle": null,
+          "linewidth": null,
+          "text": ""
+        },
+        "level13": {
+          "coeff": 1.414,
+          "color": "#F23645",
+          "visible": false,
+          "linestyle": null,
+          "linewidth": null,
+          "text": ""
+        },
+        "level16": {
+          "coeff": 0.718,
+          "color": "rgba(77, 208, 225, 1)",
+          "visible": false,
+          "linestyle": null,
+          "linewidth": null,
+          "text": ""
+        },
+        "level14": {
+          "coeff": 2.272,
+          "color": "#FF9800",
+          "visible": false,
+          "linestyle": null,
+          "linewidth": null,
+          "text": ""
+        },
+        "level15": {
+          "coeff": 2.414,
+          "color": "#4caf50",
+          "visible": false,
+          "linestyle": null,
+          "linewidth": null,
+          "text": ""
+        },
+        "level17": {
+          "coeff": 3,
+          "color": "#00bcd4",
+          "visible": false,
+          "linestyle": null,
+          "linewidth": null,
+          "text": ""
+        },
+        "level18": {
+          "coeff": 3.272,
+          "color": "#808080",
+          "visible": false,
+          "linestyle": null,
+          "linewidth": null,
+          "text": ""
+        },
+        "level19": {
+          "coeff": 3.414,
+          "color": "#2962FF",
+          "visible": false,
+          "linestyle": null,
+          "linewidth": null,
+          "text": ""
+        },
+        "level20": {
+          "coeff": 4,
+          "color": "#F23645",
+          "visible": false,
+          "linestyle": null,
+          "linewidth": null,
+          "text": ""
+        },
+        "level21": {
+          "coeff": 4.272,
+          "color": "#9c27b0",
+          "visible": false,
+          "linestyle": null,
+          "linewidth": null,
+          "text": ""
+        },
+        "level22": {
+          "coeff": 4.414,
+          "color": "#e91e63",
+          "visible": false,
+          "linestyle": null,
+          "linewidth": null,
+          "text": ""
+        },
+        "level23": {
+          "coeff": 4.618,
+          "color": "#FF9800",
+          "visible": false,
+          "linestyle": null,
+          "linewidth": null,
+          "text": ""
+        },
+        "level24": {
+          "coeff": 4.764,
+          "color": "#089981",
+          "visible": false,
+          "linestyle": null,
+          "linewidth": null,
+          "text": ""
+        },
+        "adjustedToSplitTime": 1774024581.914
+      }
+    },
+    "LineToolRectangle": {
+      "CORRECTION": {
+        "color": "rgba(99, 99, 99, 0)",
+        "fillBackground": true,
+        "backgroundColor": "rgba(0, 151, 167, 0.1632)",
+        "linewidth": 1,
+        "transparency": 50,
+        "horzLabelsAlign": "center",
+        "vertLabelsAlign": "middle",
+        "textColor": "rgba(128, 222, 234, 1)",
+        "fontSize": 12,
+        "bold": false,
+        "italic": false,
+        "extendLeft": false,
+        "extendRight": false,
+        "middleLine": {
+          "showLine": false,
+          "lineWidth": 1,
+          "lineColor": "#9c27b0",
+          "lineStyle": 2
+        },
+        "linestyle": 0,
+        "text": "CORRECTION ZONE"
+      },
+      "Demand": {
+        "color": "rgba(171, 71, 188, 0)",
+        "fillBackground": true,
+        "backgroundColor": "rgba(74, 20, 140, 0.2695)",
+        "linewidth": 1,
+        "transparency": 50,
+        "horzLabelsAlign": "center",
+        "vertLabelsAlign": "middle",
+        "textColor": "rgba(186, 104, 200, 1)",
+        "fontSize": 14,
+        "bold": false,
+        "italic": false,
+        "extendLeft": false,
+        "extendRight": false,
+        "middleLine": {
+          "showLine": false,
+          "lineWidth": 1,
+          "lineColor": "#9c27b0",
+          "lineStyle": 2
+        },
+        "linestyle": 0,
+        "text": "Demand"
+      },
+      "FVG": {
+        "color": "rgba(99, 99, 99, 0)",
+        "fillBackground": true,
+        "backgroundColor": "rgba(49, 121, 245, 0.1285)",
+        "linewidth": 1,
+        "transparency": 50,
+        "horzLabelsAlign": "center",
+        "vertLabelsAlign": "middle",
+        "textColor": "rgba(144, 191, 249, 1)",
+        "fontSize": 12,
+        "bold": false,
+        "italic": false,
+        "extendLeft": false,
+        "extendRight": false,
+        "middleLine": {
+          "showLine": true,
+          "lineWidth": 1,
+          "lineColor": "rgba(187, 217, 251, 0.6855)",
+          "lineStyle": 0
+        },
+        "linestyle": 0,
+        "text": "FVG"
+      },
+      "GAP": {
+        "color": "rgba(99, 99, 99, 0)",
+        "fillBackground": true,
+        "backgroundColor": "rgba(171, 71, 188, 0.2014)",
+        "linewidth": 1,
+        "transparency": 50,
+        "horzLabelsAlign": "center",
+        "vertLabelsAlign": "middle",
+        "textColor": "rgba(225, 190, 231, 1)",
+        "fontSize": 12,
+        "bold": false,
+        "italic": false,
+        "extendLeft": false,
+        "extendRight": false,
+        "middleLine": {
+          "showLine": false,
+          "lineWidth": 1,
+          "lineColor": "#9c27b0",
+          "lineStyle": 2
+        },
+        "linestyle": 0,
+        "text": "GAP"
+      },
+      "GOLDEN ZONE FIB": {
+        "color": "rgba(245, 124, 0, 0)",
+        "fillBackground": true,
+        "backgroundColor": "rgba(255, 183, 77, 0.1377)",
+        "linewidth": 1,
+        "transparency": 50,
+        "horzLabelsAlign": "center",
+        "vertLabelsAlign": "middle",
+        "textColor": "rgba(245, 127, 23, 0.9618)",
+        "fontSize": 12,
+        "bold": false,
+        "italic": false,
+        "extendLeft": false,
+        "extendRight": false,
+        "middleLine": {
+          "showLine": false,
+          "lineWidth": 1,
+          "lineColor": "#9c27b0",
+          "lineStyle": 2
+        },
+        "linestyle": 0,
+        "text": "Golden Zone"
+      },
+      "IFVG": {
+        "color": "rgba(99, 99, 99, 0)",
+        "fillBackground": true,
+        "backgroundColor": "rgba(24, 72, 204, 0.2179)",
+        "linewidth": 1,
+        "transparency": 50,
+        "horzLabelsAlign": "center",
+        "vertLabelsAlign": "middle",
+        "textColor": "rgba(91, 156, 246, 1)",
+        "fontSize": 12,
+        "bold": false,
+        "italic": false,
+        "extendLeft": false,
+        "extendRight": false,
+        "middleLine": {
+          "showLine": false,
+          "lineWidth": 1,
+          "lineColor": "#9c27b0",
+          "lineStyle": 2
+        },
+        "linestyle": 0,
+        "text": "IFVG"
+      },
+      "ORDER BLOCK": {
+        "color": "rgba(123, 31, 162, 0)",
+        "fillBackground": true,
+        "backgroundColor": "rgba(149, 117, 205, 0.1568)",
+        "linewidth": 1,
+        "transparency": 50,
+        "horzLabelsAlign": "center",
+        "vertLabelsAlign": "middle",
+        "textColor": "rgba(184, 184, 184, 1)",
+        "fontSize": 12,
+        "bold": false,
+        "italic": false,
+        "extendLeft": false,
+        "extendRight": false,
+        "middleLine": {
+          "showLine": false,
+          "lineWidth": 1,
+          "lineColor": "rgba(186, 104, 200, 1)",
+          "lineStyle": 2
+        },
+        "linestyle": 0,
+        "text": "OB"
+      },
+      "POINT OF INTEREST": {
+        "color": "rgba(219, 219, 219, 0)",
+        "fillBackground": true,
+        "backgroundColor": "rgba(250, 161, 164, 0.2038)",
+        "linewidth": 1,
+        "transparency": 50,
+        "horzLabelsAlign": "center",
+        "vertLabelsAlign": "middle",
+        "textColor": "rgba(247, 124, 128, 1)",
+        "fontSize": 12,
+        "bold": false,
+        "italic": false,
+        "extendLeft": false,
+        "extendRight": false,
+        "middleLine": {
+          "showLine": false,
+          "lineWidth": 1,
+          "lineColor": "rgba(250, 161, 164, 1)",
+          "lineStyle": 2
+        },
+        "linestyle": 1,
+        "text": "POI"
+      },
+      "Range": {
+        "color": "rgba(219, 219, 219, 0.6985)",
+        "fillBackground": true,
+        "backgroundColor": "rgba(149, 117, 205, 0)",
+        "linewidth": 1,
+        "transparency": 50,
+        "horzLabelsAlign": "center",
+        "vertLabelsAlign": "middle",
+        "textColor": "rgba(184, 184, 184, 1)",
+        "fontSize": 12,
+        "bold": false,
+        "italic": false,
+        "extendLeft": false,
+        "extendRight": false,
+        "middleLine": {
+          "showLine": false,
+          "lineWidth": 1,
+          "lineColor": "rgba(186, 104, 200, 1)",
+          "lineStyle": 2
+        },
+        "linestyle": 2,
+        "text": ""
+      },
+      "RESISTANCE": {
+        "color": "rgba(171, 71, 188, 0)",
+        "fillBackground": true,
+        "backgroundColor": "rgba(240, 98, 146, 0.1284)",
+        "linewidth": 1,
+        "transparency": 50,
+        "horzLabelsAlign": "center",
+        "vertLabelsAlign": "middle",
+        "textColor": "rgba(206, 147, 216, 1)",
+        "fontSize": 12,
+        "bold": false,
+        "italic": false,
+        "extendLeft": false,
+        "extendRight": false,
+        "middleLine": {
+          "showLine": false,
+          "lineWidth": 1,
+          "lineColor": "#9c27b0",
+          "lineStyle": 2
+        },
+        "linestyle": 0,
+        "text": "RESISTANCE"
+      },
+      "Supply": {
+        "color": "rgba(99, 99, 99, 0)",
+        "fillBackground": true,
+        "backgroundColor": "rgba(0, 151, 167, 0.1095)",
+        "linewidth": 1,
+        "transparency": 50,
+        "horzLabelsAlign": "center",
+        "vertLabelsAlign": "middle",
+        "textColor": "rgba(128, 222, 234, 1)",
+        "fontSize": 14,
+        "bold": false,
+        "italic": false,
+        "extendLeft": false,
+        "extendRight": false,
+        "middleLine": {
+          "showLine": false,
+          "lineWidth": 1,
+          "lineColor": "#9c27b0",
+          "lineStyle": 2
+        },
+        "linestyle": 0,
+        "text": "Supply"
+      },
+      "SUPPORT": {
+        "color": "rgba(250, 161, 164, 0)",
+        "fillBackground": true,
+        "backgroundColor": "rgba(252, 203, 205, 0.12)",
+        "linewidth": 1,
+        "transparency": 50,
+        "horzLabelsAlign": "center",
+        "vertLabelsAlign": "middle",
+        "textColor": "rgba(252, 203, 205, 1)",
+        "fontSize": 12,
+        "bold": false,
+        "italic": false,
+        "extendLeft": false,
+        "extendRight": false,
+        "middleLine": {
+          "showLine": false,
+          "lineWidth": 1,
+          "lineColor": "#9c27b0",
+          "lineStyle": 2
+        },
+        "linestyle": 0,
+        "text": "SUPPORT"
+      }
+    },
+    "LineToolElliottImpulse": {
+      "Elliot Wave Ret": {
+        "linewidth": 2,
+        "showWave": false,
+        "degree": 13,
+        "color": "rgba(219, 219, 219, 1)"
+      }
+    },
+    "LineToolRiskRewardLong": {
+      "5%": {
+        "linecolor": "#808080",
+        "linewidth": 1,
+        "textcolor": "#ffffff",
+        "fontsize": 12,
+        "fillLabelBackground": true,
+        "labelBackgroundColor": "#585858",
+        "fillBackground": true,
+        "stopBackground": "rgba(242, 54, 69, 0.05)",
+        "profitBackground": "rgba(8, 153, 129, 0.05)",
+        "stopBackgroundTransparency": 80,
+        "profitBackgroundTransparency": 80,
+        "drawBorder": false,
+        "borderColor": "#667b8b",
+        "compact": false,
+        "riskDisplayMode": "percents",
+        "accountSize": 1000,
+        "lotSize": 1,
+        "risk": 25,
+        "alwaysShowStats": false,
+        "showPriceLabels": true,
+        "adjustedToSplitTime": 1752417219.016,
+        "stopLevel": 58,
+        "profitLevel": 117
+      },
+      "Normal": {
+        "linecolor": "#808080",
+        "linewidth": 1,
+        "textcolor": "#ffffff",
+        "fontsize": 12,
+        "fillLabelBackground": true,
+        "labelBackgroundColor": "#585858",
+        "fillBackground": true,
+        "stopBackground": "rgba(242, 54, 69, 0.2)",
+        "profitBackground": "rgba(8, 153, 129, 0.2)",
+        "stopBackgroundTransparency": 80,
+        "profitBackgroundTransparency": 80,
+        "drawBorder": false,
+        "borderColor": "#667b8b",
+        "compact": false,
+        "riskDisplayMode": "percents",
+        "accountSize": 1000,
+        "lotSize": 1,
+        "risk": 25,
+        "alwaysShowStats": false,
+        "showPriceLabels": true,
+        "adjustedToSplitTime": 1752319018.637,
+        "stopLevel": 476,
+        "profitLevel": 1586
+      }
+    },
+    "LineToolRiskRewardShort": {
+      "20%": {
+        "linecolor": "#808080",
+        "linewidth": 1,
+        "textcolor": "rgba(255, 255, 255, 1)",
+        "fontsize": 12,
+        "fillLabelBackground": true,
+        "labelBackgroundColor": "#585858",
+        "fillBackground": true,
+        "stopBackground": "rgba(242, 54, 69, 0.2)",
+        "profitBackground": "rgba(8, 153, 129, 0.2)",
+        "stopBackgroundTransparency": 80,
+        "profitBackgroundTransparency": 80,
+        "drawBorder": false,
+        "borderColor": "#667b8b",
+        "compact": false,
+        "riskDisplayMode": "percents",
+        "accountSize": 1000,
+        "lotSize": 1,
+        "risk": 25,
+        "alwaysShowStats": false,
+        "showPriceLabels": true,
+        "adjustedToSplitTime": 1752343278.45,
+        "stopLevel": 35,
+        "profitLevel": 35
+      },
+      "5%": {
+        "linecolor": "#808080",
+        "linewidth": 1,
+        "textcolor": "rgba(255, 255, 255, 1)",
+        "fontsize": 12,
+        "fillLabelBackground": true,
+        "labelBackgroundColor": "#585858",
+        "fillBackground": true,
+        "stopBackground": "rgba(242, 54, 69, 0.05)",
+        "profitBackground": "rgba(8, 153, 129, 0.05)",
+        "stopBackgroundTransparency": 80,
+        "profitBackgroundTransparency": 80,
+        "drawBorder": false,
+        "borderColor": "#667b8b",
+        "compact": false,
+        "riskDisplayMode": "percents",
+        "accountSize": 1000,
+        "lotSize": 1,
+        "risk": 25,
+        "alwaysShowStats": false,
+        "showPriceLabels": true,
+        "adjustedToSplitTime": 1752341705.468,
+        "stopLevel": 59,
+        "profitLevel": 236
+      }
+    }
+  }
+}

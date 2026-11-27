@@ -1983,6 +1983,113 @@ to sleep during the work, so the open choices below took the recommended option 
   leaves when the backend answers; with a 2.5 s backend the splash is gone at 1.2 s and the plain boot screen is under it.
   In the Mac window (`make ui-build`, then the unpackaged app as `make desktop` starts it, 1440×891): four reloads, on screen 909 to
   917 ms, title and header read Lemma, saved storage (3 keys) still visible, the word and the still frame photographed.
-- **Not checked:** the very first paint after the Mac app's cold start (the probe can only be added before a reload);
-  the packaged `.app` (not rebuilt); a 120 Hz timing run in a normal browser. Known behaviour: while the window is
+- **Packaged app** (later the same day, on Rassam's ask): `make desktop-app` built `desktop/out/Lemma-darwin-arm64/Lemma.app`,
+  bundle id `local.terminal.lemma`, same icon file. Launched once: macOS names the process Lemma, the window title and
+  `/api/meta` read Lemma; quit by its PID, backend stopped with it. The old `Edgewise-darwin-arm64` folder is left in place.
+- **Not checked:** the very first paint after the Mac app's cold start (the probe can only be added before a reload); a 120 Hz timing run in a normal browser. Known behaviour: while the window is
   hidden or fully covered the browser pauses the animation, and it finishes when the window is shown.
+
+## D-087 · The splash is a live ASCII film: typed word, turning glass prism, spectrum (2026-11-27)
+**accepted** · 2026-11-27 · asked by Rassam: "chatgpt just did a way better job at the ascii art animation. i want you to
+check on its work, and improve it. also the lemma text in the beginning has to have an animation." Replaces the splash
+of D-086 (the name and the storage decisions of D-086 stand).
+- **What ChatGPT (Codex) had built:** a 3D glass prism with a camera move, a beam and a seven-band spectrum, computed in
+  `ui/assets/splash/render_prism.py` (NumPy + Pillow) and baked into two WebP sprite sheets (64 frames, 30 fps, each frame
+  896x462 px, 2.1 MB together, 3584x3696 px per sheet), played by stepping a CSS transform. The word was a still `<span>`.
+- **What was wrong with it:** the frames are pictures of text, so on a 1120 px stage on a 2x screen they are stretched
+  2.5 times and the glyphs blur; 30 fps; two large image decodes at start-up; the spectrum ended in a straight wall; the
+  word did not move.
+- **What it is now:** the same scene, drawn live as real characters. `ui/src/splash/prism.ts` holds the scene as a pure
+  function of time on a 150x49 grid (the study's prism, camera and lighting, sampled in the study's own coordinates);
+  `splash.worker.ts` draws it on a canvas handed to a worker (`transferControlToOffscreen`), with the glow made from a
+  small blurred buffer; `Splash.tsx` mounts the canvas and fades the wrapper with a browser animation.
+- **Changes to the picture:** `Lemma_` is typed letter by letter behind the cursor, each letter flickering through a
+  few symbols before it settles (0-330 ms); the letters then break up and the cursor flies to the light source; the
+  prism appears through stray "decoding" glyphs; the incoming beam climbs to the left face, as in his second reference
+  picture; the spectrum is longer and ends in streaks of uneven length; coloured cells shimmer; a faint star sits on the
+  exit point; at the end the glyphs thin out while the wrapper fades.
+- **Choice: a worker, not baked frames and not main-thread drawing.** *Why:* sharp at any size and pixel ratio, the
+  screen's own frame rate, no image to load, and it keeps drawing while the app's start-up blocks the main thread.
+  The film's clock starts in the worker on its first frame after the window could paint, because a clock started on the
+  page ran about 200 ms ahead of the worker and skipped the first letters.
+- **Choice: length.** 2.8 s (word 0-420 ms, film 2.1 s, fade 2600-2800 ms). D-086's brief asked for under 1 s; he
+  preferred the 2.7 s film, so the length follows that. *Undo:* `ART_MS`, `FADE_AT` and `DURATION` in `prism.ts`.
+- **Removed:** `prism.webp`, `prism-spectrum.webp` and their preload line in `ui/index.html`. `render_prism.py` is kept
+  as the study the scene comes from; running it writes the two WebP files again (nothing loads them).
+- **Fallbacks:** `prefers-reduced-motion`, or a browser without `transferControlToOffscreen`, shows the still word and
+  leaves when the app can render. A worker that fails to load ends the splash at once.
+- **Checked:** `ui/tests/splash.test.ts` (5 tests: typing letter by letter on an otherwise empty grid, the break-up,
+  prism + beam + red-above-violet spectrum by colour, repeatable frames from known glyphs, empty before the end);
+  `npm test` 35 of 35; `tsc --noEmit` clean; one frame costs 2.1 ms in Node. In Chromium on a scratch build: every
+  presented frame recorded, steady 16.7 ms steps; with the main thread blocked for 700 ms from 100 ms in, 39 frames
+  (33 different) were still shown; the word appears 33-100 ms after mount and the splash is gone 2817 ms later; view
+  changes do not replay it; windows of 420x700, 1440x400 and 2200x1300 scale the stage to 420, 756 and 1120 px wide;
+  reduced motion and a 4.5 s backend behave as described; no console errors. In the packaged `Lemma.app` (1440x891, 2x):
+  three reloads, word 24-83 ms after mount, gone 2808-2816 ms later, canvas 2240x1180 px, picture photographed.
+- **Not checked:** the very first paint after the Mac app's cold start; Safari and Firefox; a 1x external display.
+
+## D-088 · Stock analysis chart draws the structure itself; report charts load four years; panels fill their width (2026-11-27)
+- **Asked (Rassam, 2026-11-27):** fix the blank half beside the written answer "and any other ones"; "you are allowed to
+  draw trendlines, support resistance, fib, and everything else" on the Stock analysis chart; "the chart only goes back
+  to february ... fix this".
+- **Structure map:** `src/edgewise/research/structure_map.py`, served by `GET /api/structure-map` (bars and drawings in
+  one answer, so they always line up). Layers: swings named HH/HL/LH/LL with the zigzag and the last three breaks (BOS
+  with the trend, CHoCH against it); trend lines through rising swing lows and falling swing highs, cut off and greyed
+  at the bar that closed through them; support and resistance zones (two or more swings within half an ATR, the two
+  strongest each side, at least one ATR apart, inside the last 250 bars' range); Fibonacci of the main swing of the
+  last 120 bars; open fair value gaps; MA20/50/200; volume. Each layer has a switch above the chart; gaps and averages
+  start off.
+- **No lookahead:** a swing needs 5 bars each side and counts from its confirmation bar; a break uses only a swing
+  already confirmed. `tests/test_structure_map.py` cuts the series at three points and checks that swings and breaks
+  found earlier are unchanged. Trend lines and zones are rebuilt from the latest swings, so those do move.
+- **Where it shows:** the Technical tab's chart (`LevelsChart structure` in `ui/src/desk/ReportVisuals.tsx`), painted by
+  the existing `ui/src/chart/tvdrawings.ts`. On Edgewise's charts only, never on TradingView. Read-only.
+- **History:** report charts loaded 200 daily bars, about nine months, which is why AYAM stopped at February. They now
+  load 1000 (about four years; AYAM's 711 bars go back to its listing on 2023-11-30). In structure mode a level more
+  than 12% outside the visible bars stays in the table beside the chart instead of squeezing the candles.
+- **Blank space:** the written answer runs in two columns once each can hold 44ch (was one 80ch column in a 1400px
+  panel); Stock analysis summary panels and scenario cards and the Desk flow cards share one height per row; the
+  morning-check table and the range record use the full width; the plan's limits sit four across.
+- **Chosen without asking:** computed in one new module instead of extending the research pack (the pack's saved form
+  and its tests stay as they were); colours reuse the UI's tokens as hex in Python, as `brief/drawings.py` already does.
+- **Tested:** `make test` 897 passed, `make check` 0 errors, `tsc` clean, UI tests 35 passed; BBRI and AYAM charts read
+  on screen at 1452px. **Not checked:** intraday timeframes, crypto and US symbols on the structure chart; the Mac app
+  window; whether a zone label and a level label collide on other stocks. **Not done:** the bots do not read the
+  structure map (no entry in `config/tools.yaml`); the research pack still reads 730 days; no scroll-back loading past
+  1000 bars; no volume profile.
+
+## D-089 · Chart: TradingView's intervals, indicators and drawing editor; Rassam's drawing templates; LuxAlgo SMC (2026-11-27)
+**accepted** · 2026-11-27
+- **Asked (Rassam, 2026-11-27):** a candle range for the Delta Flow Profile; Volume, RSI and MACD "1:1 with tradingview's";
+  the drawing toolbar icons redrawn to TradingView's; Volume Profile / Fixed Range and LuxAlgo Smart Money Concepts
+  recreated; the chart intervals 1m 3m 5m 15m 30m 1h 2h 3h 4h D W; TradingView's click bar and double-click settings
+  for drawings; "pull my presets for all of the drawing tools".
+- **Intervals:** `api/app.py` TIMEFRAMES has all eleven. Built from finer bars where a source lacks them (`data/market.py`
+  RESAMPLE: Yahoo 3m from 1m, 2h/3h/4h from 1h; Binance 3h from 1h). Stock bars built from hours now start at the
+  session open like TradingView's (IDX 09:00/11:00/13:00/15:00, US 09:30/11:30/13:30/15:30), not on the UTC hour;
+  old cached resampled bars are not reused. Yahoo serves 1m only for the last 30 days, 8 days per request: stocks get
+  the last 7 days of 1m and 3m and no older pages. All 2h-4h strategies are crypto, so no backtest changes.
+- **Indicators** (`ui/src/chart/oscillators.ts`, `volprofile.ts`, `smc.ts`, `deltaflow.ts`): RSI (Wilder RMA, 70/50/30
+  bands, fill) and MACD (EMA 12/26/9, 4-colour histogram) in their own panes; Volume Profile / Fixed Range with
+  TradingView's own defaults read from TradingView Desktop (`VbPFixed` metainfo: #2962ff / #fbc02d, 75% / 30%
+  transparency, POC #f44336 width 2, 30% width) and Rassam's 150 bars / 24 rows / 70%; Smart Money Concepts after
+  LuxAlgo (CC BY-NC-SA 4.0, personal non-commercial use) with Rassam's inputs read from his chart. A candle range picked
+  on the chart (Indicators menu, two clicks, per symbol and timeframe) feeds the Delta Flow and Volume profiles.
+- **Measured:** our SMC reproduces 139 of LuxAlgo's 141 labels on BYBIT:ETHUSDT.P 1D (same 300 bars, every high and
+  low equal); the 2 misses sit in the data's first months (trend warm-up); after July 2021 nothing extra. Equal
+  highs/lows needed LuxAlgo's 2024 leg logic (14 of 30 before, 29 of 30 after). Test: `ui/tests/smc.test.ts` with
+  the real bars as a fixture.
+- **Drawings** (`ui/src/chart/drawstyle.ts`, `DrawingBar.tsx`, `DrawingDialog.tsx`, `DrawControls.tsx`): click a
+  drawing for TradingView's floating bar (templates, colour, width/style, settings, lock, delete, clone/order/hide);
+  double-click for the Style / Text / Coordinates / Visibility dialog, the position's Inputs / Style. Defaults are
+  TradingView's factory values with Rassam's settings on top; factory values were checked against the full properties
+  of his 450 exported drawings (test in `ui/tests/drawstyle.test.ts`); the colour picker against TradingView's CSS
+  colour scales. Rassam's 45 named templates on 10 tools are in
+  `config/tradingview/drawing-templates-2026-11-27.json` (read once with GET requests; refresh with
+  `scripts/pull_tradingview_templates.mjs`) and show under each dialog's Template menu.
+- **Open:** MACD and signal line colours (#2962FF / #FF6D00) and the RSI-based MA default of TradingView's Pine
+  built-ins are not confirmed: TradingView Desktop exposes only the legacy MACD (#0094ff / #ff6a00), and reading the
+  Pine source through pine-facade was refused by Claude Code's auto-mode classifier. The RSI-based MA is left off.
+- **Why:** Rassam reads TradingView all day; the app's chart should read the same, from his own settings, with no
+  TradingView call at runtime (free plan).
+

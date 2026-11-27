@@ -1,7 +1,7 @@
 // `npm test`: the Delta Flow Profile's arithmetic (ui/src/chart/deltaflow.ts), no browser.
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { buyShare, deltaFlow } from '../src/chart/deltaflow.ts'
+import { buyShare, deltaFlow, spanOf } from '../src/chart/deltaflow.ts'
 
 const bar = (o: number, h: number, l: number, c: number, v: number, t = 0) => ({ t, o, h, l, c, v })
 const sum = (a: Float64Array) => a.reduce((x, y) => x + y, 0)
@@ -52,4 +52,17 @@ test('no profile without a range or without volume', () => {
   assert.equal(deltaFlow([], 300, 10, 'bar'), null)
   assert.equal(deltaFlow([bar(5, 5, 5, 5, 100)], 300, 10, 'bar'), null)
   assert.equal(deltaFlow([bar(1, 2, 1, 2, 0), bar(2, 3, 2, 3, 0)], 300, 10, 'bar'), null)
+})
+
+test('a picked candle range: times map to bar indices, and only those bars are counted', () => {
+  const c = [bar(1, 2, 1, 2, 5, 100), bar(2, 3, 2, 3, 5, 200), bar(3, 9, 3, 9, 7, 300), bar(9, 10, 8, 8, 1, 400)]
+  assert.deepEqual(spanOf(c, { from: 150, to: 300 }), { from: 1, to: 2 })
+  assert.deepEqual(spanOf(c, { from: 100, to: 100 }), { from: 0, to: 0 })
+  assert.equal(spanOf(c, { from: 410, to: 500 }), null) // nothing loaded inside the range
+  const p = deltaFlow(c, 300, 4, 'bar', { from: 1, to: 2 })!
+  assert.equal(p.from, 1)
+  assert.equal(p.dev.length, 2) // one developing level per bar of the range
+  near(p.lo, 2) // the range's own low and high, not the whole series'
+  near(p.lo + 4 * p.step, 9)
+  near(sum(p.buy) + sum(p.sell), c.slice(1, 3).reduce((s, b) => s + b.v * (b.h + b.l + b.c) / 3, 0))
 })

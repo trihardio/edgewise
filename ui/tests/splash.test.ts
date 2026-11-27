@@ -1,91 +1,63 @@
-// `npm test`: the startup splash timeline (src/splash/prism.ts) checked against its brief, frame by frame.
+// `npm test`: the startup splash scene (src/splash/prism.ts) read as text and colour, frame by frame.
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { COLS, DURATION, FADE_AT, GLYPHS, ROWS, alphaAt, frameText, keyframes } from '../src/splash/prism.ts'
+import { ART_MS, ART_START, COLS, CURSOR_COL, DURATION, FADE_AT, MID, RAMP, ROWS, WORD, WORD_COL, frame, frameText } from '../src/splash/prism.ts'
 
 const blank = ' '.repeat(COLS)
-const visible = (t: number) => GLYPHS.filter((g) => alphaAt(g, t) > 0)
+const lit = (ms: number) => frame(ms).code.reduce((n, c) => n + (c ? 1 : 0), 0)
 
-test('0-180 ms: only the centred word', () => {
-  for (const t of [0, 90, 179]) {
-    const rows = frameText(t)
-    assert.equal(rows[5], '          Lemma_          ')
-    assert.ok(rows.every((r, i) => i === 5 || r === blank))
-    assert.ok(visible(t).every((g) => alphaAt(g, t) === 1))
+test('the word is typed one letter at a time behind the cursor, alone on the screen', () => {
+  assert.equal(frameText(0)[MID], ' '.repeat(WORD_COL) + '_' + ' '.repeat(COLS - WORD_COL - 1))
+  let settled = 0
+  for (let ms = 0; ms < ART_START; ms += 5) {
+    const rows = frameText(ms), line = rows[MID].trim()
+    assert.ok(rows.every((r, i) => i === MID || r === blank), `only the word's row at ${ms} ms`)
+    assert.equal(rows[MID].indexOf(line), WORD_COL, `starts at the same column at ${ms} ms`)
+    assert.match(line, /^\S{0,5}_$/)
+    const now = [...WORD].findIndex((ch, i) => line[i] !== ch) // letters that have settled, from the left
+    assert.ok((now < 0 ? WORD.length : now) >= settled, `no settled letter changes back at ${ms} ms`)
+    settled = now < 0 ? WORD.length : now
+  }
+  for (const ms of [330, 380, ART_START - 1]) assert.equal(frameText(ms)[MID].trim(), 'Lemma_')
+  assert.equal(frameText(380)[MID].indexOf('_'), CURSOR_COL)
+  assert.equal(WORD_COL, COLS - CURSOR_COL - 1) // as many empty columns on the left as on the right
+})
+
+test('when the film starts the letters break up and the cursor leaves', () => {
+  const letters = new Set([...'Lema_'].map((c) => c.charCodeAt(0)))
+  const { code } = frame(ART_START + 300)
+  for (let c = WORD_COL; c <= CURSOR_COL; c++) assert.ok(!letters.has(code[MID * COLS + c]))
+})
+
+test('late in the film: a prism, a beam from the left and a spectrum from red (above) to violet (below)', () => {
+  const { code, rgb } = frame(ART_START + 0.9 * ART_MS)
+  let red = 0, redRow = 0, violet = 0, violetRow = 0, glass = 0, beam = 0
+  for (let n = 0; n < code.length; n++) {
+    if (!code[n]) continue
+    const r = rgb[n * 3], g = rgb[n * 3 + 1], b = rgb[n * 3 + 2], row = Math.floor(n / COLS), col = n % COLS
+    if (r > 180 && g < 120 && b < 140) { red++; redRow += row }
+    if (b > 180 && r < 200 && g < 150) { violet++; violetRow += row }
+    if (b > 150 && g > 120 && b >= r && col < COLS / 2) glass++
+    if (col < 25 && r > 120 && r >= b) beam++
+  }
+  assert.ok(lit(ART_START + 0.9 * ART_MS) > 1200)
+  assert.ok(glass > 300 && beam > 10 && red > 20 && violet > 20, JSON.stringify({ glass, beam, red, violet }))
+  assert.ok(redRow / red < violetRow / violet - 3)
+})
+
+test('every frame is repeatable and uses only the known glyphs', () => {
+  const known = new Set([...RAMP.slice(1), ...WORD, ...'#%&@$*+=x?<>_'].map((c) => c.charCodeAt(0)))
+  for (let ms = 0; ms < DURATION; ms += 37) {
+    const a = frame(ms), text = a.code.slice(), colour = a.rgb.slice()
+    assert.ok(a.code.every((c, n) => !c || (known.has(c) && a.level[n] >= 1 && a.level[n] <= 16)), `glyphs at ${ms} ms`)
+    const b = frame(ms)
+    assert.deepEqual(b.code, text)
+    assert.deepEqual(b.rgb, colour)
   }
 })
 
-test('180-280 ms: the letters go, the underscore holds, then one line of = travels left', () => {
-  assert.equal(frameText(214)[5].trim(), '_')
-  let left = COLS
-  for (let t = 216; t < 280; t += 4) {
-    const rows = frameText(t)
-    assert.match(rows[5], /^ *=+ *$/, `one unbroken line at ${t}`)
-    assert.ok(rows.every((r, i) => i === 5 || r === blank))
-    assert.ok(rows[5].indexOf('=') <= left, `never moves right at ${t}`)
-    left = rows[5].indexOf('=')
-  }
-  assert.equal(frameText(279)[5].trimEnd(), '=======') // the incoming beam, columns 0-6
-})
-
-test('280-430 ms: outline before texture, right face lit only when the beam arrives', () => {
-  const at = (ink: string) => Math.min(...GLYPHS.filter((g) => g.ink === ink).map((g) => g.on))
-  assert.ok(at('edge') >= 280)
-  assert.ok(Math.max(...GLYPHS.filter((g) => g.ink === 'edge').map((g) => g.on)) <= at('slate'))
-  assert.equal(frameText(424)[5][14], '\\')
-  assert.equal(frameText(424)[5].slice(0, 14), '=======/======') // the beam has crossed to the face
-  assert.equal(frameText(425)[5][14], '+')
-})
-
-test('430-640 ms: three rays leave in turn and nothing starts after 640', () => {
-  const start = (ink: string, row: (r: number) => boolean) =>
-    Math.min(...GLYPHS.filter((g) => g.ink === ink && g.col > 14 && row(g.row) && g.off === Infinity).map((g) => g.on)) // off = Infinity leaves out the travelling line
-  const mid = start('ivory', (r) => r === 5), up = start('rose', (r) => r < 5), down = start('coral', (r) => r > 5)
-  assert.ok(430 <= mid && mid < up && up < down)
-  assert.ok(GLYPHS.every((g) => g.on <= 640 && (g.off === Infinity || g.off <= 640)))
-})
-
-test('640-800 ms: a still frame with a triangle, one bright point and three separate rays, no word', () => {
-  assert.deepEqual(frameText(640), frameText(799))
-  assert.ok(visible(640).every((g) => alphaAt(g, 640) === 1))
-  assert.deepEqual(frameText(700), [
-    '                         .',
-    '                       /  ',
-    '          /\\         /    ',
-    '         / .\\      /      ',
-    '        /:  .\\   /        ',
-    '=======/======*======== . ',
-    '      / .  : . \\ \\        ',
-    '     / :  . . : \\  \\      ',
-    '    /============\\   \\    ',
-    '                       \\  ',
-    '                         .',
-  ])
-  const rays = visible(700).filter((g) => g.col > 14 && g.ink !== 'edge')
-  assert.ok(rays.every((g) => g.ink === (g.row < 5 ? 'rose' : g.row > 5 ? 'coral' : 'ivory')))
-  assert.equal(visible(700).filter((g) => g.glow).length, 1)
-})
-
-test('the keyframes given to the browser follow the same curve as alphaAt', () => {
-  const lerp = (k: { opacity: number; offset: number }[], t: number) => {
-    const x = t / DURATION
-    let i = 0
-    while (i < k.length - 2 && k[i + 1].offset <= x) i++ // at a hard switch the later keyframe wins
-    const a = k[i], b = k[i + 1]
-    return b.offset === a.offset ? b.opacity : a.opacity + ((b.opacity - a.opacity) * (x - a.offset)) / (b.offset - a.offset)
-  }
-  for (const g of GLYPHS) {
-    const k = keyframes(g)
-    assert.ok(k.every((f, i) => f.offset >= 0 && f.offset <= 1 && (i === 0 || f.offset >= k[i - 1].offset)))
-    for (let t = 0; t < DURATION; t += 1.5) assert.ok(Math.abs(lerp(k, t) - alphaAt(g, t)) < 1e-9, `${g.ch} at ${t} ms`)
-  }
-})
-
-test('800-900 ms: the hold leaves 100 ms for the fade; every cell holds one glyph at a time, inside the grid', () => {
-  assert.equal(DURATION - FADE_AT, 100)
-  assert.ok(GLYPHS.every((g) => g.row >= 0 && g.row < ROWS && g.col >= 0 && g.col < COLS))
-  for (let t = 0; t <= DURATION; t += 3) {
-    const cells = visible(t).map((g) => g.row * COLS + g.col)
-    assert.equal(new Set(cells).size, cells.length, `two glyphs in one cell at ${t} ms`)
-  }
+test('the picture thins out before the fade ends, inside three seconds', () => {
+  assert.ok(ART_START + ART_MS <= FADE_AT && FADE_AT < DURATION && DURATION <= 3000)
+  assert.ok(lit(FADE_AT - 150) > 1200)
+  assert.ok(lit(DURATION - 60) === 0)
 })

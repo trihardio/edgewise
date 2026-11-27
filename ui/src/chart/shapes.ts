@@ -2,7 +2,9 @@
 // a drawing made here looks like one imported from there), and where the pointer can grab it. A shape is stored as
 // anchors (bar time and price); at paint time it becomes the same record the TradingView import uses (see tvdrawings.ts).
 import type { Anchor, Drawing, ShapeTool } from './drawings'
+import { extendSeg, fibPrice, TV_DASH, type Style } from './drawstyle'
 import { stretchRay, type PtFn, type ShapeLike } from './tvdrawings'
+import { TV_DEFAULTS } from './tvpresets'
 
 export interface Px { x: number; y: number }
 export type ShapeDrawing = Extract<Drawing, { kind: 'shape' }>
@@ -43,12 +45,33 @@ const STYLE: Record<ShapeTool, { tool: string; props: Record<string, unknown> }>
   emoji: { tool: 'LineToolText', props: { color: '#ffffff', fontsize: 28 } },
 }
 
-/** A half-drawn shape is drawn as what it will be once it has enough points; a channel with two points is just its first line. */
-export function toShape(d: { shape: ShapeTool; pts: Anchor[]; text?: string }, partial = false): ShapeLike {
-  const st = STYLE[d.shape]
-  const tool = partial && d.shape === 'channel' && d.pts.length < 3 ? 'LineToolTrendLine' : st.tool
-  const props = tool === 'LineToolTrendLine' ? { linecolor: BLUE, linewidth: 2 } : { ...st.props, ...(d.text !== undefined ? { text: d.text } : {}) }
-  return { tool, points: d.pts.map((a) => ({ t: a.t, price: a.p })), props }
+/**
+ * A shape as the record tvdrawings.ts paints, in its style (drawstyle.ts; default: the tool's TradingView preset).
+ * A half-drawn shape is drawn as what it will be once it has enough points; a channel with two points is just its first line.
+ * Text on rectangles, rays and channels, the Text tool's text and fib levels are painted by primitive.ts, not here.
+ */
+export function toShape(d: { shape: ShapeTool; pts: Anchor[]; text?: string }, partial = false, st: Style = TV_DEFAULTS[d.shape]): ShapeLike {
+  const base = STYLE[d.shape]
+  const tool = partial && d.shape === 'channel' && d.pts.length < 3 ? 'LineToolTrendLine' : base.tool
+  const points = d.pts.map((a) => ({ t: a.t, price: a.p }))
+  const line = { color: st.color, linecolor: st.color, lineColor: st.color, linewidth: st.width, lineWidth: st.width, linestyle: TV_DASH[st.dash] }
+  if (tool === 'LineToolTrendLine') return { tool, points, props: line }
+  const props: Record<string, unknown> = { ...base.props, ...line, fillBackground: st.fill, backgroundColor: st.fillColor, textcolor: st.textColor }
+  if (d.shape === 'rect' || d.shape === 'channel' || d.shape === 'fib') { props.extendLeft = st.extend === 'left' || st.extend === 'both'; props.extendRight = st.extend === 'right' || st.extend === 'both' }
+  if (d.shape === 'channel') {
+    st.levels.forEach((l, i) => { props[`level${i + 1}`] = { coeff: l.v, visible: l.on, color: st.color, lineWidth: st.width, lineStyle: TV_DASH[l.dash ?? st.dash] } })
+  }
+  if (d.shape === 'fib' && points.length >= 2) { // only for hit testing: each level as the plain coefficient its price sits at
+    const [p1, p2] = [points[0].price, points[1].price]
+    st.levels.forEach((l, i) => {
+      const price = fibPrice(p1, p2, l.v, st.log, st.reverse)
+      props[`level${i + 1}`] = [p1 === p2 ? l.v : (price - p2) / (p1 - p2), l.color, l.on]
+    })
+  }
+  if (d.shape === 'text' || d.shape === 'emoji') { props.color = st.textColor; props.fontsize = st.fontSize }
+  if (d.shape === 'emoji') props.color = '#FFFFFF'
+  if (d.text !== undefined && (d.shape === 'text' || d.shape === 'emoji')) props.text = d.text
+  return { tool, points, props }
 }
 
 // ── hit testing, in pane pixels ──────────────────────────────────────────────
@@ -76,7 +99,8 @@ export function shapeHit(shape: ShapeTool, like: ShapeLike, pts: Px[], project: 
     case 'hray': return a && near(y, a.y, 6) && x >= a.x - 6 ? 'body' : null
     case 'rect': {
       if (!a || !b) return null
-      const x0 = Math.min(a.x, b.x), x1 = Math.max(a.x, b.x), y0 = Math.min(a.y, b.y), y1 = Math.max(a.y, b.y)
+      const x0 = like.props.extendLeft === true ? -50 : Math.min(a.x, b.x), x1 = like.props.extendRight === true ? W + 50 : Math.max(a.x, b.x)
+      const y0 = Math.min(a.y, b.y), y1 = Math.max(a.y, b.y)
       const inside = x >= x0 - 6 && x <= x1 + 6 && y >= y0 - 6 && y <= y1 + 6
       const inner = x > x0 + 6 && x < x1 - 6 && y > y0 + 6 && y < y1 - 6
       return inside && !inner ? 'body' : null // the border; the fill is left to the chart so dragging inside still pans
@@ -89,7 +113,7 @@ export function shapeHit(shape: ShapeTool, like: ShapeLike, pts: Px[], project: 
     case 'fib': {
       if (!a || !b) return null
       if (segDist(p, a, b) <= 6) return 'body'
-      const x0 = Math.min(a.x, b.x) - 4, x1 = Math.max(a.x, b.x) + 4
+      const x0 = like.props.extendLeft === true ? -50 : Math.min(a.x, b.x) - 4, x1 = like.props.extendRight === true ? W + 50 : Math.max(a.x, b.x) + 4
       if (x < x0 || x > x1) return null
       const [p1, p2] = like.points
       for (const [k, v] of Object.entries(like.props)) {
@@ -103,9 +127,9 @@ export function shapeHit(shape: ShapeTool, like: ShapeLike, pts: Px[], project: 
       const c = pts[2]
       if (!a || !b || !c || b.x === a.x) return null
       const shift = c.y - (a.y + ((b.y - a.y) / (b.x - a.x)) * (c.x - a.x))
-      const lo = Math.min(a.x, b.x), hi = Math.max(a.x, b.x)
-      if (x < lo - 6 || x > hi + 6) return null
-      return segDist(p, a, b) <= 6 || segDist(p, { x: a.x, y: a.y + shift }, { x: b.x, y: b.y + shift }) <= 6 ? 'body' : null
+      const L = like.props.extendLeft === true, R = like.props.extendRight === true
+      const [l, r] = extendSeg(a, b, L && R ? 'both' : L ? 'left' : R ? 'right' : 'none', W)
+      return segDist(p, l, r) <= 6 || segDist(p, { x: l.x, y: l.y + shift }, { x: r.x, y: r.y + shift }) <= 6 ? 'body' : null
     }
     case 'prange': {
       if (!a || !b) return null
@@ -116,9 +140,10 @@ export function shapeHit(shape: ShapeTool, like: ShapeLike, pts: Px[], project: 
     case 'text':
     case 'emoji': {
       if (!a) return null
-      const size = Number(like.props.fontsize) || 14, text = String(like.props.text ?? '')
-      const w = shape === 'emoji' ? size * 1.3 : Math.max(size, text.length * size * 0.62)
-      return x >= a.x - 4 && x <= a.x + w + 4 && Math.abs(y - a.y) <= size / 2 + 4 ? 'body' : null
+      const size = Number(like.props.fontsize) || 14, lines = String(like.props.text ?? '').split('\n')
+      const w = shape === 'emoji' ? size * 1.3 : Math.max(size, Math.max(...lines.map((l) => l.length)) * size * 0.62)
+      const h = (lines.length - 1) * size * 1.25 // further lines run down from the first
+      return x >= a.x - 4 && x <= a.x + w + 4 && y >= a.y - size / 2 - 4 && y <= a.y + h + size / 2 + 4 ? 'body' : null
     }
     default: return onPolyline(p, pts) ? 'body' : null // brush, path, Elliott waves
   }

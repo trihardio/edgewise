@@ -80,7 +80,7 @@ export function ResearchPackView({ symbol }: { symbol: string }) {
       </div>
 
       {/* 2 · price map */}
-      <LevelsChart symbol={p.chart.symbol} tf={p.chart.tf} levels={p.chart.levels} />
+      <LevelsChart symbol={p.chart.symbol} tf={p.chart.tf} levels={p.chart.levels} structure />
       <section className="rep-card" aria-label="Key levels">
         <header className="rep-card-head"><h3>Key levels
           <Info label="How the levels are set">Breakout = high of the {p.range.sessions} sessions before today. Targets = 1.272 and 1.618 extensions of that range ({px(p.range.low)}–{px(p.range.high)}).

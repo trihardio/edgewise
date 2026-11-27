@@ -2,20 +2,27 @@
 // in progress right now (tool, first click, selection, measure; not saved).
 // The long/short position IS the trade plan draft in lib/store.ts: this file only remembers where its box sits.
 import { getState, setPlan } from '../lib/store'
+import { cleanDrawing, cleanStyle, resolveStyle, shownOn, styleKey, type Style, type StyleKey, type Vis } from './drawstyle'
 import { createStore, isNum, readJson, writeJson } from './mini'
+import { TV_DEFAULTS } from './tvpresets'
 
 export interface Anchor { t: number; p: number } // real bar time (unix s, UTC) and price
 export type ShapeTool = 'rect' | 'circle' | 'fib' | 'channel' | 'ray' | 'hray' | 'brush' | 'path' | 'elliott5' | 'elliottabc' | 'text' | 'prange' | 'emoji'
+/** What every drawing may carry: its look (only what differs from the tool's default), text, timeframes, name, lock. */
+export interface Extras { style?: Partial<Style>; text?: string; vis?: Vis; name?: string; locked?: boolean; hidden?: boolean }
 export type Drawing =
-  | { id: string; kind: 'trend'; a: Anchor; b: Anchor }
-  | { id: string; kind: 'hline'; p: number }
-  | { id: string; kind: 'shape'; shape: ShapeTool; pts: Anchor[]; text?: string } // see shapes.ts
+  | ({ id: string; kind: 'trend'; a: Anchor; b: Anchor } & Extras)
+  | ({ id: string; kind: 'hline'; p: number } & Extras)
+  | ({ id: string; kind: 'shape'; shape: ShapeTool; pts: Anchor[] } & Extras) // see shapes.ts
 export type NewDrawing = Drawing extends infer D ? (D extends Drawing ? Omit<D, 'id'> : never) : never
 export type Tool = 'cursor' | 'trend' | 'hline' | 'long' | 'short' | 'measure' | ShapeTool
 export interface Box { t: number; span: number } // left edge time and width in bars
 export interface Draft { kind: 'trend' | 'measure'; a: Anchor; b: Anchor | null }
 export interface ShapeDraft { tool: ShapeTool; pts: Anchor[]; cursor: Anchor | null } // clicks placed so far, and the pointer
 export interface TextAsk { id: string | null; anchor: Anchor; value: string } // the text box open for a new or existing text
+export type EditTab = 'inputs' | 'style' | 'text' | 'coords' | 'vis'
+/** The settings dialog: which drawing (or the position box), the tab, and the drawing as it was, for Cancel. */
+export interface Edit { id: string; tab: EditTab; orig: Drawing | null; origPos: Partial<Style> | null; origPlan?: { entry: string; stop: string; targets: string[] } }
 
 export const POSITION = 'position' // the selection id of the plan's box
 
@@ -33,27 +40,21 @@ export interface DrawState {
   shapeDraft: ShapeDraft | null
   textAsk: TextAsk | null
   emoji: string // what the Icons tool stamps
+  pos: Partial<Record<'long' | 'short', Partial<Style>>> // the position box's look and inputs (account, risk…)
+  edit: Edit | null
 }
 
 const KEY = 'terminal.drawings.v1'
-const isAnchor = (a: unknown): a is Anchor => !!a && isNum((a as Anchor).t) && isNum((a as Anchor).p)
-
-function load(): Pick<DrawState, 'drawings' | 'boxes' | 'magnet' | 'stay' | 'locked'> {
-  const raw = readJson(KEY) as { v?: number; drawings?: Record<string, unknown[]>; boxes?: Record<string, Box>; magnet?: boolean; stay?: boolean; locked?: boolean } | null
-  const out = { drawings: {} as Record<string, Drawing[]>, boxes: {} as Record<string, Box>, magnet: false, stay: false, locked: false }
+function load(): Pick<DrawState, 'drawings' | 'boxes' | 'magnet' | 'stay' | 'locked' | 'pos'> {
+  const raw = readJson(KEY) as { v?: number; drawings?: Record<string, unknown[]>; boxes?: Record<string, Box>; magnet?: boolean; stay?: boolean; locked?: boolean; pos?: Record<string, unknown> } | null
+  const out = { drawings: {} as Record<string, Drawing[]>, boxes: {} as Record<string, Box>, magnet: false, stay: false, locked: false, pos: {} as DrawState['pos'] }
   if (!raw || raw.v !== 1) return out
   for (const [sym, list] of Object.entries(raw.drawings ?? {})) {
     if (!Array.isArray(list)) continue
-    out.drawings[sym] = list.flatMap((d): Drawing[] => {
-      const x = d as Drawing
-      if (typeof x?.id !== 'string') return []
-      if (x.kind === 'trend' && isAnchor(x.a) && isAnchor(x.b)) return [x]
-      if (x.kind === 'hline' && isNum(x.p)) return [x]
-      if (x.kind === 'shape' && typeof x.shape === 'string' && Array.isArray(x.pts) && x.pts.length > 0 && x.pts.every(isAnchor)) return [x]
-      return []
-    })
+    out.drawings[sym] = list.flatMap((d) => cleanDrawing(d) ?? [])
   }
   for (const [sym, b] of Object.entries(raw.boxes ?? {})) if (b && isNum(b.t) && isNum(b.span) && b.span >= 1) out.boxes[sym] = b
+  for (const side of ['long', 'short'] as const) { const st = cleanStyle(raw.pos?.[side]); if (st) out.pos[side] = st }
   out.magnet = raw.magnet === true
   out.stay = raw.stay === true
   out.locked = raw.locked === true
@@ -61,9 +62,24 @@ function load(): Pick<DrawState, 'drawings' | 'boxes' | 'magnet' | 'stay' | 'loc
 }
 
 export const draw = createStore<DrawState>(
-  { ...load(), tool: 'cursor', hidden: false, selected: null, draft: null, measure: null, shapeDraft: null, textAsk: null, emoji: '🙂' },
-  (s) => writeJson(KEY, { v: 1, drawings: s.drawings, boxes: s.boxes, magnet: s.magnet, stay: s.stay, locked: s.locked }),
+  { ...load(), tool: 'cursor', hidden: false, selected: null, draft: null, measure: null, shapeDraft: null, textAsk: null, emoji: '🙂', edit: null },
+  (s) => writeJson(KEY, { v: 1, drawings: s.drawings, boxes: s.boxes, magnet: s.magnet, stay: s.stay, locked: s.locked, pos: s.pos }),
 )
+
+// ── style ────────────────────────────────────────────────────────────────────
+
+export { styleKey }
+/** The look a drawing is painted with: the tool's default (Rassam's TradingView), then this drawing's own changes. */
+export const styleOf = (d: Drawing): Style => resolveStyle(TV_DEFAULTS, d)
+export const posStyle = (side: 'long' | 'short'): Style => ({ ...TV_DEFAULTS[side], ...draw.get().pos[side] })
+export const setPosStyle = (side: 'long' | 'short', patch: Partial<Style>) => draw.set({ pos: { ...draw.get().pos, [side]: { ...draw.get().pos[side], ...patch } } })
+/** Shown right now: not hidden one by one, and on this timeframe. */
+export const isShown = (d: Drawing, tf = getState().tf) => !d.hidden && shownOn(d.vis, tf)
+export const findDrawing = (id: string | null, sym = symbol()) => (id ? drawingsOf(draw.get(), sym).find((d) => d.id === id) ?? null : null)
+export function setStyle(id: string, patch: Partial<Style>) {
+  const d = findDrawing(id)
+  if (d) updateDrawing(symbol(), id, { style: { ...d.style, ...patch } })
+}
 
 const symbol = () => getState().symbol
 const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7)
@@ -98,7 +114,90 @@ export const toggleStay = () => draw.set({ stay: !draw.get().stay })
 export const toggleLocked = () => draw.set({ locked: !draw.get().locked, selected: null })
 /** What a finished drawing does to the tool: back to the cursor, unless "stay in drawing mode" is on. */
 export const afterDrawing = (): Partial<DrawState> => (draw.get().stay ? {} : { tool: 'cursor' })
-export const toggleHidden = () => draw.set({ hidden: !draw.get().hidden })
+/** Hide or show all drawings. Showing them also brings back the ones hidden one by one (the bar's "Hide"). */
+export function toggleHidden() {
+  const s = draw.get(), sym = symbol()
+  if (!s.hidden) { draw.set({ hidden: true }); return }
+  const list = drawingsOf(s, sym)
+  draw.set({ hidden: false, ...(list.some((d) => d.hidden) ? { drawings: { ...s.drawings, [sym]: list.map(({ hidden: _h, ...d }) => d as Drawing) } } : {}) })
+}
+
+// ── one drawing: the floating bar and the settings dialog ───────────────────
+
+const listOf = () => drawingsOf(draw.get(), symbol())
+const setList = (list: Drawing[]) => draw.set({ drawings: { ...draw.get().drawings, [symbol()]: list } })
+
+export function cloneDrawing(id: string) {
+  const d = findDrawing(id)
+  if (!d) return
+  const { id: _old, ...rest } = d
+  draw.set({ selected: addDrawing(symbol(), { ...rest, locked: undefined } as NewDrawing) })
+}
+/** Bring to front (painted last, picked first) or send to back. */
+export function reorder(id: string, front: boolean) {
+  const list = listOf(), d = list.find((x) => x.id === id)
+  if (!d) return
+  const rest = list.filter((x) => x.id !== id)
+  setList(front ? [...rest, d] : [d, ...rest])
+}
+export function hideDrawing(id: string) { updateDrawing(symbol(), id, { hidden: true }); draw.set({ selected: null }) }
+export function toggleDrawingLock(id: string) { const d = findDrawing(id); if (d) updateDrawing(symbol(), id, { locked: d.locked ? undefined : true }) }
+export function removeDrawing(id: string) { setList(listOf().filter((d) => d.id !== id)); draw.set({ selected: null }) }
+
+/** Open the settings dialog; the drawing (or plan and box look) as it is now is kept for Cancel. */
+export function openEditor(id: string, tab?: EditTab) {
+  if (id === POSITION) {
+    const plan = getState().plans[symbol()]
+    const side = plan?.side ?? 'long'
+    draw.set({ selected: id, edit: { id, tab: tab ?? 'inputs', orig: null, origPos: draw.get().pos[side] ?? {}, origPlan: plan ? { entry: plan.entry, stop: plan.stop, targets: plan.targets } : undefined } })
+    return
+  }
+  const d = findDrawing(id)
+  if (!d) return
+  const k = styleKey(d)
+  draw.set({ selected: id, edit: { id, tab: tab ?? (k === 'text' ? 'text' : k === 'emoji' ? 'coords' : 'style'), orig: d, origPos: null } })
+}
+/** Ok keeps what the dialog changed; Cancel puts the drawing back as it was when the dialog opened. */
+export function closeEditor(keep: boolean) {
+  const e = draw.get().edit
+  if (!e) return
+  draw.set({ edit: null })
+  if (keep) return
+  if (e.orig) { const orig = e.orig; setList(listOf().map((d) => (d.id === orig.id ? orig : d))) }
+  if (e.id === POSITION) {
+    const side = getState().plans[symbol()]?.side ?? 'long'
+    draw.set({ pos: { ...draw.get().pos, [side]: e.origPos ?? {} } })
+    if (e.origPlan) setPlan(symbol(), e.origPlan)
+  }
+}
+
+// ── templates: Rassam's TradingView ones (tvpresets.ts) and the ones saved here ──
+
+export interface SavedTemplate { style: Partial<Style>; text?: string }
+const TPL_KEY = 'terminal.drawtemplates.v1'
+function loadTemplates(): Partial<Record<StyleKey, Record<string, SavedTemplate>>> {
+  const raw = readJson(TPL_KEY) as Record<string, Record<string, { style?: unknown; text?: unknown }>> | null
+  const out: Partial<Record<StyleKey, Record<string, SavedTemplate>>> = {}
+  if (!raw || typeof raw !== 'object') return out
+  for (const [k, list] of Object.entries(raw)) {
+    if (!(k in TV_DEFAULTS) || !list || typeof list !== 'object') continue
+    const ok: Record<string, SavedTemplate> = {}
+    for (const [name, t] of Object.entries(list)) {
+      const style = cleanStyle(t?.style)
+      if (style && name.trim()) ok[name] = { style, ...(typeof t.text === 'string' && t.text ? { text: t.text } : {}) }
+    }
+    if (Object.keys(ok).length) out[k as StyleKey] = ok
+  }
+  return out
+}
+export const templates = createStore(loadTemplates(), (s) => writeJson(TPL_KEY, s))
+export function saveTemplate(key: StyleKey, name: string, t: SavedTemplate) {
+  templates.set({ [key]: { ...templates.get()[key], [name.trim()]: t } })
+}
+export function deleteTemplate(key: StyleKey, name: string) {
+  const { [name]: _gone, ...rest } = templates.get()[key] ?? {}
+  templates.set({ [key]: rest })
+}
 
 /** Lines, horizontals and the measurement. The plan is left alone unless `withPlan`. Returns how many drawings went. */
 export function clearDrawings(withPlan: boolean): number {

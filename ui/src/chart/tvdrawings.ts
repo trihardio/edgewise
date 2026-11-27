@@ -132,7 +132,9 @@ export function paintShape(ctx: Ctx, s: ShapeLike, pt: PtFn, W: number, dec: num
       if (pr.fillBackground !== false && typeof pr.backgroundColor === 'string') { ctx.fillStyle = pr.backgroundColor; ctx.fillRect(x0, y0, x1 - x0, y1 - y0) }
       stroke(ctx, pr, ['color'], ['linewidth'], ['linestyle'])
       ctx.strokeRect(x0, y0, x1 - x0, y1 - y0)
-      if (text) label(ctx, text, color(pr, 'textColor', 'textcolor'), Math.max(x0, 0) + 6, y0 + 10, number(pr, ['fontSize', 'fontsize'], 12))
+      const size = number(pr, ['fontSize', 'fontsize'], 12)
+      if (text && pr.textRight === true) label(ctx, text, color(pr, 'textColor', 'textcolor'), Math.min(x1, W) - 6, y0 + 9, size, 'right') // Edgewise's zones: named at the pane's right edge, clear of the bars
+      else if (text) label(ctx, text, color(pr, 'textColor', 'textcolor'), Math.max(x0, 0) + 6, y0 + 10, size)
       return
     }
     case 'LineToolFibRetracement': {
@@ -232,7 +234,7 @@ export function paintShape(ctx: Ctx, s: ShapeLike, pt: PtFn, W: number, dec: num
     }
     case 'LineToolText': {
       if (!a || !text) return
-      label(ctx, text, color(pr, 'color'), a.x, a.y, number(pr, ['fontsize'], 12))
+      label(ctx, text, color(pr, 'color'), a.x, a.y + number(pr, ['dy'], 0), number(pr, ['fontsize'], 12), pr.align === 'center' ? 'center' : 'left') // dy, align: Edgewise's own swing labels
       return
     }
     case 'LineToolCircle': {

@@ -72,7 +72,7 @@ def test_meta_shape(client):
     m = strict(r.text)
     assert m["name"] == yaml.safe_load((api.ROOT / "config/settings.yaml").read_text())["app"]["name"]
     assert m["execution"] == {"mode": "paper", "live_enabled": False}
-    assert m["timeframes"] == ["15m", "1h", "4h", "1d", "1w"]
+    assert m["timeframes"] == ["1m", "3m", "5m", "15m", "30m", "1h", "2h", "3h", "4h", "1d", "1w"]  # TradingView's row
     assert set(m["markets"]) == {"idx", "us", "crypto", "forex", "commodity"}
     assert m["markets"]["idx"]["lot_size"] == 100 and m["markets"]["crypto"]["lot_size"] == 0
     assert set(m["markets"]["crypto"]) == {"name", "tz", "currency", "lot_size"}
@@ -100,7 +100,7 @@ def test_candles_count_and_ascending_times(client):
 @pytest.mark.parametrize("params", [
     {"symbol": "SYNTH:demo", "bars": 10},
     {"symbol": "SYNTH:demo", "bars": 5000},
-    {"symbol": "SYNTH:demo", "tf": "3m"},
+    {"symbol": "SYNTH:demo", "tf": "2m"},
     {"symbol": "CSV:/etc/passwd"},
     {"symbol": "BINANCE:BTCUSDT/../x y"},
     {"symbol": "NOPE:AAPL"},

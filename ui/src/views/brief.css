@@ -39,8 +39,8 @@
 
 .bf-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 400px); gap: var(--s4); align-items: start; }
 .bf-pane, .bf-side { min-width: 0; display: grid; gap: var(--s2); align-content: start; }
-.bf-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s4); align-items: start; }
-.bf-stack-col { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s4); align-items: start; }
+.bf-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s4); } /* panels in a row share one height: no ragged holes under the short one */
+.bf-stack-col { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s4); }
 .bf-chart { width: 100%; min-width: 0; overflow: hidden; }
 .bf-legend { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s4); font-size: var(--text-xs); color: var(--mute); }
 .bf-key { display: inline-flex; align-items: center; }
@@ -49,7 +49,7 @@
 .bf-scenario { font-size: var(--text-sm); line-height: 1.5; color: var(--text-2); }
 
 /* the morning table marks the row that last night's S&P 500 close falls in */
-.bf-morning { max-width: 860px; }
+.bf-morning { width: 100%; }
 .bf-morning tr[data-hit] { background: var(--accent-wash); }
 .bf-morning th[scope='row'] { white-space: nowrap; }
 
@@ -138,7 +138,7 @@
 /* ── scorecard ───────────────────────────────────────────── */
 .bf-scroll { overflow-x: auto; }
 .bf-score th[scope='row'] { white-space: nowrap; }
-.bf-narrow { max-width: 880px; }
+.bf-narrow { width: 100%; }
 .bf-score-wide { min-width: 880px; }
 .bf-score-wide thead th { white-space: nowrap; }
 .rep-table .bf-group-col { text-align: center; }
@@ -182,7 +182,7 @@
 .sa-insights li[data-tone='warn'] { border-left-color: var(--ind-2); }
 .sa-list li { padding-left: var(--s3); position: relative; }
 .sa-list li::before { content: '–'; position: absolute; left: 0; color: var(--mute); }
-.sa-scen { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: var(--s4); align-items: start; }
+.sa-scen { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: var(--s4); }
 .sa-scen .rep-card { border-top: 2px solid var(--line-strong); font-size: var(--text-sm); }
 .sa-scen .rep-card[data-tone='good'] { border-top-color: var(--up); }
 .sa-scen .rep-card[data-tone='bad'] { border-top-color: var(--down); }

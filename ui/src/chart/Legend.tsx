@@ -10,10 +10,12 @@ import { venueOf } from './state'
 const compact = new Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: 2 })
 
 export interface IndicatorLine { id: string; values: (number | null)[] }
+/** An oscillator's legend line: its name, then each plot's value at the crosshair in that plot's colour (TradingView's order). */
+export interface OscLine { id: string; label: string; parts: { color: string; values: (number | null)[] }[] }
 
-export function Legend({ meta, symbol, tf, candles, index, volumeOn, lines, inverted, children }: {
+export function Legend({ meta, symbol, tf, candles, index, volumeOn, lines, osc = [], inverted, children }: {
   meta: Meta; symbol: string; tf: string; candles: Candle[]; index: number; volumeOn: boolean
-  lines: IndicatorLine[]; inverted: boolean; children?: ReactNode
+  lines: IndicatorLine[]; osc?: OscLine[]; inverted: boolean; children?: ReactNode
 }) {
   const now = useNow(30_000)
   const open = marketOpen(symbol, meta.display_timezone, now)
@@ -54,6 +56,12 @@ export function Legend({ meta, symbol, tf, candles, index, volumeOn, lines, inve
           </div>
         )
       })}
+      {osc.map(({ id, label, parts }) => (
+        <div key={id} className="lg-row lg-sub">
+          <span>{label}</span>
+          {parts.map((pt, k) => { const v = pt.values[index]; return <b key={k} style={{ color: pt.color }}>{v === null || v === undefined ? '—' : fmtNum(v, id === 'rsi' ? 2 : Math.max(2, dec))}</b> })}
+        </div>
+      ))}
       {inverted && <div className="lg-row lg-sub"><span className="pc-tag">Inverted scale</span></div>}
     </div>
   )

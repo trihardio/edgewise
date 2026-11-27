@@ -86,7 +86,7 @@ export const KEYMAP: Shortcut[] = [
   { id: 'trend', group: 'Drawings', keys: ['⌥ T'], desc: 'Trend line: click twice, or drag', match: alt('KeyT'), run: () => setTool('trend') },
   { id: 'hline', group: 'Drawings', keys: ['⌥ H'], desc: 'Horizontal line: click once', match: alt('KeyH'), run: () => setTool('hline') },
   { id: 'hide', group: 'Drawings', keys: ['⌘ ⌥ H'], desc: 'Hide or show all drawings', match: (e) => mods(e, '⌘⌥') && e.code === 'KeyH', run: () => toggleHidden() },
-  { id: 'esc', group: 'Drawings', keys: ['Esc'], desc: 'Back to the cursor; with nothing in progress, deselect', match: key('Escape'), run: () => cancel() },
+  { id: 'esc', group: 'Drawings', keys: ['Esc'], desc: 'Back to the cursor; with nothing in progress, deselect', match: key('Escape'), run: () => { if (getUi().rangePick) setUi({ rangePick: null }); else cancel() } },
   { id: 'del', group: 'Drawings', keys: ['Delete'], desc: 'Remove the selected drawing (a selected position clears the plan levels)',
     match: (e) => key('Delete')(e) || key('Backspace')(e), run: () => { const m = deleteSelected(); if (m) toast(m) } },
   { id: 'tools', group: 'Drawings', keys: ['left bar'], desc: 'Long and short position (they draw the trade plan), measure, magnet: use the left toolbar' },

@@ -17,13 +17,13 @@ export function Seal({ on, large, children, delay = 0, instant }: {
   )
 }
 
-export function Segmented<T extends string>({ options, value, onChange, label }: {
-  options: readonly T[]; value: T; onChange: (v: T) => void; label: string
+export function Segmented<T extends string>({ options, value, onChange, label, show = (o) => o }: {
+  options: readonly T[]; value: T; onChange: (v: T) => void; label: string; show?: (o: T) => string
 }) {
   return (
     <div className="seg num" role="group" aria-label={label}>
       {options.map((o) => (
-        <button key={o} type="button" aria-pressed={o === value} onClick={() => onChange(o)}>{o}</button>
+        <button key={o} type="button" aria-pressed={o === value} onClick={() => onChange(o)}>{show(o)}</button>
       ))}
     </div>
   )

@@ -4,6 +4,8 @@ import { useState, type ReactNode } from 'react'
 import { ATLAS } from '../components/AppMenu'
 import { UsageMeter } from '../components/UsageMeter'
 import { setState } from '../lib/store'
+import { DrawingBar } from './DrawingBar'
+import { DrawingDialog } from './DrawingDialog'
 import { clearDrawings, draw, setTool, toggleHidden, toggleLocked, toggleMagnet, toggleStay, type Tool } from './drawings'
 import { fav, toggleFav } from './FavBar'
 import {
@@ -92,6 +94,10 @@ export function Tools() {
   }
 
   return (
+    <>
+    {/* the selected drawing's floating bar and its settings dialog float over the chart; mounted here with the tools */}
+    <DrawingBar />
+    <DrawingDialog />
     <nav className="cv-tools" aria-label="Drawing tools">
       <ToolButton item={CROSS} tool={tool} />
       <GroupSlot items={LINES} tool={tool} />
@@ -128,5 +134,6 @@ export function Tools() {
       </button>
       <UsageMeter />
     </nav>
+    </>
   )
 }

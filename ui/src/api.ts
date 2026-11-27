@@ -21,6 +21,14 @@ export interface Meta {
 }
 export interface Candle { t: number; o: number; h: number; l: number; c: number; v: number }
 export interface Candles { symbol: string; tf: string; source: string; candles: Candle[] }
+/** GET /api/structure-map: the bars plus the drawings computed from them (research/structure_map.py). `ma` runs bar for bar with `candles`. */
+export interface StructureMap extends Candles {
+  as_of: string; confirm_bars: number; ma: Record<string, (number | null)[]>
+  drawings: (TvShape & { layer: string })[]
+  zones: { low: number; high: number; touches: number; side: 'support' | 'resistance' | 'pivot'; flip: boolean }[]
+  summary: { trend: 'up' | 'down' | 'mixed' | 'unknown'; detail: string; swings: number
+    last_break: { kind: 'BOS' | 'CHoCH'; dir: 'up' | 'down'; price: number; t: number } | null }
+}
 export interface Quote {
   symbol: string
   last: number | null
@@ -802,6 +810,8 @@ export const api = {
   /** `end` (unix s, exclusive) asks for the bars before it: scrolling back past the loaded window. */
   candles: (symbol: string, tf: string, bars = 500, end?: number) =>
     request<Candles>(`/api/candles?symbol=${encodeURIComponent(symbol)}&tf=${tf}&bars=${bars}${end === undefined ? '' : `&end=${end}`}`),
+  structureMap: (symbol: string, tf: string, bars = 1000) =>
+    request<StructureMap>(`/api/structure-map?symbol=${encodeURIComponent(symbol)}&tf=${tf}&bars=${bars}`),
   quotes: (symbols: string[]) =>
     request<{ quotes: Quote[] }>(`/api/quotes?symbols=${encodeURIComponent(symbols.join(','))}`),
   tvDrawings: (symbol: string) => request<TvDrawings>(`/api/tv-drawings?symbol=${encodeURIComponent(symbol)}`),

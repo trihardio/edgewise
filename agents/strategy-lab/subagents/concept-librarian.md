@@ -4,7 +4,7 @@ description: Pulls concept notes (ICT/SMC/orderflow/classical) from the vault; d
 model: sonnet
 tools: [vault.read, vault.search, vault.write]
 knowledge:
-  method: ["ICT", "SMC", "Orderflow", "Indicators", "Other Frameworks", "Quant", "Orochi Framework"]
+  method: ["ICT", "SMC", "Orderflow", "Indicators", "Other Frameworks", "Quant", "Orochi Framework", "Time-Series Tests for Trading"]
   evidence: ["Market Theories"]
 ---
 # Concept Librarian

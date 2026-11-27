@@ -5,7 +5,7 @@ model: haiku
 tools: [data.ohlcv, data.quote]
 knowledge:
   context: ["Earnings Surprise and Drift", "VIX", "Yield Curve", "Dollar and Emerging Markets", "Real Yields and Gold", "Liquidity and Credit"]
-  evidence: ["Market Theories", "2026-11-25 IDX Brief outlook study"]
+  evidence: ["Market Theories", "2026-11-25 IDX Brief outlook study", "2026-11-27 Time-series tests on IDX"]
 ---
 # Impact Scorer
 

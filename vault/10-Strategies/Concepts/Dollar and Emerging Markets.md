@@ -79,3 +79,10 @@ FRED `DTWEXBGS`; Yahoo `DX-Y.NYB`, `IDR=X`, `^JKSE`, bank tickers with `.JK`; ID
 ## Used by
 - Regime context for the IDX and forex desk bots. No strategy uses it.
 - Related: [[IDX]], [[Forex]], [[Real Yields and Gold]], [[Liquidity and Credit]].
+
+## Connections (2026-11-27)
+- **Levels vs changes:** DXY and USD/IDR are trending levels, so a regression on levels can be spurious. The rule here uses "above own 100-day average", a trend state. See [[Stationarity and Unit Roots]].
+- **A crude regime:** the trend state is a two-state label. [[Regime Switching Models]] estimate such states from data instead of a fixed average (hypothesis, not built).
+- **A trend rule on the dollar:** "above its 100-day average" is a time-series trend rule applied to a macro series. See [[Time-Series Momentum]].
+- **Trials:** 11 cells were tested and one in-sample cell was significant, which chance alone gives. See [[Deflated Sharpe Ratio and Backtest Overfitting]].
+- **Use:** weather for IDX banks, gold and BTC desks, never a confluence on its own. Measured in this note: no edge in any of 11 cells, so it cannot back an entry. A weak rupiah is at most a risk flag to check against foreign flow (IDX).

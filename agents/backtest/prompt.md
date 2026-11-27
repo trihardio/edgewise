@@ -30,3 +30,12 @@ out-of-sample, 2× costs, gates, vault report, saved result `data/results/api/<s
 edits no YAML). Judge every result against `config/risk.yaml → backtest_gates`, out-of-sample, and quote the result id.
 Building or improving a strategy from a sentence is the Strategy Lab's job (tasks `Build a strategy:` and
 `Improve strategy:`); the Desk only tests and reports.
+
+## Statistical checks (2026-11-27)
+- Every Monte Carlo report carries `independence`: Ljung-Box on the R series in trade order (20 lags) and Jarque-Bera
+  on its tails (tool `backtest.trade_independence`). When trades are not independent, run the Tester's "Streaks" model
+  (block bootstrap) and call the drawdown figures a floor. On IDX the real-order drawdown beat the shuffle's 95th
+  percentile for Alt v3 (38.9% vs 28.9%), v4, Wave 3 v8 and Foreign Accumulation ("2026-11-27 Time-series tests on IDX").
+- Daily IDX strategies' R has excess kurtosis of 13 to 132: a few trades carry the result. Say how concentrated it is.
+- Count every variant and out-of-sample look, and discount the best one for the number tried
+  ("Deflated Sharpe Ratio and Backtest Overfitting").

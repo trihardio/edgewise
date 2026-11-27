@@ -15,7 +15,7 @@ import '../desk/map.css'
 import '../desk/report.css'
 import './desk.css'
 
-export default function DeskView(_: { meta: Meta }) {
+export default function DeskView({ meta }: { meta: Meta }) {
   const bots = useQuery('bots', api.bots)
   const map = useQuery('agent-map', api.agentMap) // ~210 KB: fetched once per visit; also supplies bot avatars
   const [mode, setMode] = useState<'scene' | 'map'>('scene')
@@ -56,7 +56,7 @@ export default function DeskView(_: { meta: Meta }) {
         </Scene>
         {list && list.length > 0 && <Flows bots={list} onPick={pick} />}
       </div>
-      {bot && <BotPanel bot={bot} avatar={avatars[bot.id]} onClose={() => update({ bot: null })} />}
+      {bot && <BotPanel key={bot.id} bot={bot} meta={meta} avatar={avatars[bot.id]} onClose={() => update({ bot: null })} />}
       <Dialog open={!!shownReport} onClose={closeReport} label={shownReport ? `${shownReport.botName} report` : 'Report'} className="rep">
         {shownReport && <Report run={shownReport} bot={list?.find((b) => b.id === shownReport.bot)} avatar={avatars[shownReport.bot]} onClose={closeReport} />}
       </Dialog>

@@ -3,6 +3,7 @@
 // clusters are listed. Reasoning and the measured stop-hunt test: vault note "Liquidation Heatmap".
 import { useState } from 'react'
 import { api, useQuery, type LiqMap } from '../api'
+import { More } from './ui'
 import { fmtNum, fmtSigned, tickerOf } from '../lib/format'
 import { Readout, Ready, useWidth } from '../quant/charts'
 import '../views/quant.css'
@@ -75,12 +76,14 @@ export function LiqPanel({ symbol }: { symbol: string }) {
                 <div><dt>Largest below (longs)</dt><dd>{below ? <>{fmtNum(below.price, 0)}<span>{fmtSigned(below.dist_pct, 1)}% · {usd(below.usd)}</span></> : '—'}</dd></div>
                 <div><dt>Largest above (shorts)</dt><dd>{above ? <>{fmtNum(above.price, 0)}<span>{fmtSigned(above.dist_pct, 1)}% · {usd(above.usd)}</span></> : '—'}</dd></div>
               </dl>
-              <p className="q-note">Estimate, not exchange data: Bybit open interest added over {m.days} days, spread over assumed leverage
-                ({Object.keys(m.leverage).map((l) => `${l}x`).join(', ')}) and removed when price trades through. Tested on 180 days of BTC,
-                ETH and SOL: a sweep of a cluster followed by a close back (the "stop hunt") did not lead to a reliable reversal, and
-                price did not travel to the bigger cluster more often than distance explains. After a close through a long
-                cluster (a flush) the next 4 hours rose on all three coins (+0.1% to +0.8%), an untested idea, not a strategy.
-                Use the map to see where a move can accelerate, not as an entry signal.</p>
+              <p className="q-note">Estimate, not exchange data. Use it to see where a move can accelerate, not as an entry signal.</p>
+              <More label="Method and tests">
+                <p>Bybit open interest added over {m.days} days, spread over assumed leverage
+                  ({Object.keys(m.leverage).map((l) => `${l}x`).join(', ')}) and removed when price trades through.</p>
+                <p>Tested on 180 days of BTC, ETH and SOL: a sweep of a cluster followed by a close back (the "stop hunt") did not lead to a reliable reversal, and
+                  price did not travel to the bigger cluster more often than distance explains. After a close through a long
+                  cluster (a flush) the next 4 hours rose on all three coins (+0.1% to +0.8%), an untested idea, not a strategy.</p>
+              </More>
             </>
           )
         }}</Ready>

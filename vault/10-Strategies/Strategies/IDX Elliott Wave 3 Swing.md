@@ -4,10 +4,10 @@ status: backtesting
 market: idx
 symbols: [IDX:BBCA, IDX:BBRI, IDX:BMRI, IDX:TLKM, IDX:ASII]
 timeframe: 1d
-yaml: strategies/idx-elliott-wave3-swing.yaml
+yaml: strategies/idx-elliott-wave3-swing-v8.yaml
 tags: [strategy, swing, idx, elliott, fibonacci]
 source: claude
-updated: 2026-11-25
+updated: 2026-11-26
 ---
 # IDX Elliott Wave 3 Swing
 
@@ -110,3 +110,71 @@ One change from Elliott's own guideline that wave 3 is the strongest wave: the b
 v4 looked better in-sample and was worse out of sample: the in-sample gain was noise on 51 trades. Rejected
 (`strategies/idx-elliott-wave3-swing-v4.yaml`, status rejected). On LQ45 neither version has an edge; v3's C grade
 comes from the All IDX run, carried by a few stocks.
+
+## v5 (2026-11-26): thrust rule removed, replaces v4
+- 2026-11-26 · v5 · one change: `range_norm(14) > 1.2` removed (v5 = v3's rules). Learned from batches `eb74f5b71341`
+  (All IDX) and `d8e6d1a639ab` (LQ45), both `filter=clean`. In both, v4 fell apart out of sample (+0.17R → -0.03R;
+  +0.31R → -0.34R). v4 was archived (`data/cache/strategy-trash/idx-elliott-wave3-swing-v4-20261126-045313.yaml`).
+  v5 passes more gates on All IDX (2 vs 1). On LQ45 it passes fewer (1 vs 2), but both LQ45 samples are thin (32 and 18 trades).
+
+| Version | Universe | Job | OOS trades | Win % | Exp R (OOS / IS) | PF | Pooled OOS DD | 2x costs R | Gates |
+|---|---|---|---|---|---|---|---|---|---|
+| v4 | All IDX | `e7c4d0468378` | 124 | 29.8 | -0.055 / 0.171 | 0.92 | 31.6% | -0.014 | 1/6 |
+| v5 | All IDX | `09113b9ee5ac` | 190 | 33.2 | 0.122 / 0.060 | 1.17 | 33.8% | -0.024 | 2/6 |
+| v4 | LQ45 | `afcfef04c87d` | 18 | n/a | -0.298 | 0.54 | n/a | n/a | 2/6 |
+| v5 | LQ45 | `ab1fd3721e1a` | 32 | n/a | -0.183 | 0.73 | n/a | -0.04 | 1/6 |
+
+What we learned (v5):
+- The thrust filter cut trades and the out-of-sample result. Taking it out raised All IDX OOS expectancy from -0.05R to +0.12R.
+- v5's OOS/IS ratio of 2.03 passes only because in-sample is weak (+0.06R). That is not a sign of strength.
+- The edge is still one year: 2025 +0.45R (72 trades); 2024 -0.18R (59); 2026 +0.02R (59). Liquid names (≥ 5 bn a day)
+  are -0.09R over 85 trades. Stop-outs: 119 of 190 OOS trades, -1.08R each. Target hits: 46 at +3.10R.
+- In v4's pooled trades, 19 of about 71 stop-outs had been +1R first. A break-even stop could save some of them, but the DSL can't express one.
+- Do not trade it. Failed gates: PF 1.17 (needs 1.3), expectancy 0.12R (needs 0.15), drawdown 33.8% (max 25), and 2x costs at -0.02R.
+
+## v6 tried and not kept (2026-11-26, D-075)
+- 2026-11-26 · v6 · one change: four trend-strength checks join the volume one, at least 3 of 5 must hold (`min_score`
+  0 → 3): 200-day up 3.5% in 20 sessions, close 20% above the 200-day, 120-day gain over 30%, breakout bar over 1.4 ATR.
+  Asked by Rassam: drop trades with only 1-2 confluences matched.
+- Result (All IDX, junk filter on): worse than v5, so v5 stays the current file and v6 was archived.
+
+| Version | Job | OOS trades | Win % | Exp R (OOS / IS) | PF | Pooled DD | Pooled return | Demo account | 2x costs R | Gates |
+|---|---|---|---|---|---|---|---|---|---|---|
+| v5 | `09113b9ee5ac` | 190 | 33.2 | 0.122 / 0.060 | 1.17 | 33.8% | +21.0% | +3.0% | -0.024 | 2/6 |
+| v6 | `26788bdf75b9` | 51 | 23.5 | 0.098 / 0.425 | 1.12 | 14.0% | +2.8% | -11.6% | 0.179 | 2/6 |
+
+What we learned (v6):
+- The floor fitted in-sample (+0.43R on 71 trades) and gave +0.10R out of sample: the entry has no edge to concentrate.
+- v6 grades D only because 51 trades fail the trade-count gate ("iterate" instead of "reject"). Not an improvement.
+- Two confluence sets were tried (own in-sample picks: +0.04R OOS as a filter estimate; the shared trend set: this run).
+  Three out-of-sample looks are used up for this idea. Details: [[2026-11-26 IDX strategy refit, confluence floor]].
+
+## v7 (2026-11-26): re-concept for IDX (D-076)
+- 2026-11-26 · v7 · the trigger is kept; around it: breadth gate (over 50%), at least 3 of 5 strength checks, 3 ATR stop, no target, exit on a close under the 50-day average; `stop_pct < 10`, `ma50 > ma200` and `rising(ma200, 20)` dropped. Why: [[2026-11-26 Why known setups fail on IDX]]
+  (the market's breadth decides whether a long entry pays; tight stops and fixed targets sell IDX's few large winners).
+- v1 archived (Tester archive, restorable). All IDX (838 stocks), swing, junk filter on, OOS = last 30% of each stock.
+
+| Version | Job | OOS trades | Win % | Exp R (OOS / IS) | PF | Pooled DD | Pooled return | MC median | Demo account | 2x costs R | Gates | Grade |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| v5 | `09113b9ee5ac` | 190 | 33.2 | 0.122 / 0.060 | 1.17 | 33.8% | +21.0% | +19.4% | +3.0% | -0.024 | 2/6 | F |
+| v7 | `fe0edd00e3c4` | 477 | 24.9 | 0.215 / 0.465 | 1.37 | 45.9% | +114.8% | +105.9% | +25.0% | 0.270 | 4/6 | D |
+
+What we learned (v7):
+- Demo account +3.0% → +25.0% (drawdown 16.3% → 8.1%); out-of-sample expectancy 0.122R → 0.215R on 190 → 477 trades; grade F → D.
+- Failed gates now: max_drawdown_pct, min_oos_to_is_ratio. By entry year: 2024 -0.10R (41), 2025 0.51R (301), 2026 -0.35R (135).
+- Candidate only: the design was chosen with out-of-sample results in view (see the research note). No forward test yet. Tick size not modelled.
+
+## v8 (2026-11-26): round 3 (D-079)
+- 2026-11-26 · v8 · the exit is the 52-Week family's: 4 ATR(22) under the 22-session high close, or a close under the 100-day average (was a close under the 50-day). Entry rules and confluences otherwise as v7. Evidence and the conditions that did
+  not hold: [[2026-11-26 Why known setups fail on IDX]], section "Round 3".
+- v8 replaces v7 (v7 in the Tester archive). All IDX (838 stocks), swing, junk filter on, OOS = last 30% of each stock.
+
+| Version | Job | OOS trades | Win % | Exp R (OOS / IS) | PF | Pooled DD | Pooled return | MC median | Demo account | Demo DD | 2x costs R | Stocks positive | Gates | Grade |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| v7 | `fe0edd00e3c4` | 477 | 24.9 | 0.215 / 0.465 | 1.37 | 45.9% | +114.8% | +105.9% | +25.0% | 8.1% | 0.270 | 29.4% | 4/6 | D |
+| v8 | `37ce3204d1e1` | 459 | 28.5 | 0.262 / 0.505 | 1.42 | 31.8% | +163.7% | +156.8% | +34.4% | 5.5% | 0.320 | 33.8% | 5/6 | C |
+
+What we learned (v8):
+- Demo account +25.0% → +34.4% (drawdown 8.1% → 5.5%); out-of-sample expectancy 0.215R → 0.262R on 477 → 459 trades; win rate 24.9% → 28.5%; grade D → C.
+- Failed gates: max_drawdown_pct. Stocks with a positive result: 33.8% (the cap at C lifts at 50% with a positive median stock).
+- Candidate only: found in-sample by a research agent, looked at out of sample at most twice, then run once as an official batch. No forward test yet.

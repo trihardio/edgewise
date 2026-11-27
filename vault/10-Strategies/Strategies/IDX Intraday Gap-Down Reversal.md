@@ -4,7 +4,7 @@ status: backtesting
 market: idx
 symbols: [IDX:BBRI, IDX:BBCA, IDX:BMRI, IDX:TLKM, IDX:ASII]
 timeframe: 1h
-yaml: strategies/idx-intraday-gap-down-reversal.yaml
+yaml: strategies/idx-intraday-gap-down-reversal-v3.yaml
 tags: [strategy, intraday, idx, gap]
 source: claude
 updated: 2026-11-26
@@ -42,3 +42,36 @@ bar for IDX stocks has no volume (see [[IDX]]), so volume ratios on the 10:00 ba
 **LQ45, hourly bars, 2024-12 to 2026-11, out of sample (last 30%), costs in: −0.12R over 20 trades, profit factor 0.75, 7 of 16 stocks positive: too few trades to judge (the gate needs 100). Not judged yet.** The out-of-sample months were a falling market (the IHSG lost 22% from its 60-session high), and the strategy is long only; a rising period is untested on hourly bars because Yahoo keeps two years.
 
 See the newest "IDX Intraday Gap-Down Reversal IDX LQ45 intraday" note in `vault/40-Backtests/` and [[Strategy Grades]].
+
+## v2 (2026-11-26): re-concept for IDX (D-076)
+- 2026-11-26 · v2 · the trigger is kept; around it: breadth gate (over 40%, session before), at least 3 of 6 strong-stock checks, 3 ATR stop, no target, exit on a close under the 70-bar EMA. Why: [[2026-11-26 Why known setups fail on IDX]]
+  (the market's breadth decides whether a long entry pays; tight stops and fixed targets sell IDX's few large winners).
+- v1 archived (Tester archive, restorable). All IDX (838 stocks), intraday, junk filter on, OOS = last 30% of each stock.
+
+| Version | Job | OOS trades | Win % | Exp R (OOS / IS) | PF | Pooled DD | Pooled return | MC median | Demo account | 2x costs R | Gates | Grade |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| v1 | `ca0e7275c9e1` | 323 | 37.5 | -0.119 / -0.015 | 0.77 | 44.3% | -33.4% | -33.8% | -19.5% | -0.215 | 1/6 | F |
+| v2 | `cca6719f8cf9` | 52 | 48.1 | 0.207 / 0.038 | 1.55 | 6.2% | +10.9% | +10.0% | +10.6% | -0.001 | 4/6 | D |
+
+What we learned (v2):
+- Demo account -19.5% → +10.6% (drawdown 20.9% → 3.8%); out-of-sample expectancy -0.119R → 0.207R on 323 → 52 trades; grade F → D.
+- Failed gates now: min_trades, must_survive_2x_costs. By entry year: 2026 0.21R (52).
+- Only 52 out-of-sample trades: the market filter keeps it out of a falling market, so the sample is thin. Read the grade with that in mind.
+- Held for days, not hours: after one session no hourly signal on IDX clears the 0.6% round trip.
+- Candidate only: the design was chosen with out-of-sample results in view (see the research note). No forward test yet. Tick size not modelled.
+
+## v3 (2026-11-26): round 3 (D-079)
+- 2026-11-26 · v3 · the exit on a close under the 70-bar EMA is removed (it fired on 61 of 153 in-sample trades at -0.42R). Entry rules and confluences otherwise as v2. Evidence and the conditions that did
+  not hold: [[2026-11-26 Why known setups fail on IDX]], section "Round 3".
+- v3 replaces v2 (v2 in the Tester archive). All IDX (838 stocks), intraday, junk filter on, OOS = last 30% of each stock.
+
+| Version | Job | OOS trades | Win % | Exp R (OOS / IS) | PF | Pooled DD | Pooled return | MC median | Demo account | Demo DD | 2x costs R | Stocks positive | Gates | Grade |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| v2 | `cca6719f8cf9` | 52 | 48.1 | 0.207 / 0.038 | 1.55 | 6.2% | +10.9% | +10.0% | +10.6% | 3.8% | -0.001 | 46.9% | 4/6 | D |
+| v3 | `d8c031ec46f9` | 51 | 64.7 | 0.355 / 0.128 | 2.01 | 3.0% | +19.2% | +19.2% | +11.1% | 2.9% | 0.105 | 64.6% | 5/6 | C |
+
+What we learned (v3):
+- Demo account +10.6% → +11.1% (drawdown 3.8% → 2.9%); out-of-sample expectancy 0.207R → 0.355R on 52 → 51 trades; win rate 48.1% → 64.7%; grade D → C.
+- Failed gates: min_trades. Stocks with a positive result: 64.6% (the cap at C lifts at 50% with a positive median stock).
+- 51 out-of-sample trades: under the 100-trade gate.
+- Candidate only: found in-sample by a research agent, looked at out of sample at most twice, then run once as an official batch. No forward test yet.

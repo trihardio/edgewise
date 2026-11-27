@@ -175,7 +175,8 @@ export function Surface3D({ z, cols, rows, colTitle, rowTitle, fmt, h, label, id
     if (drag.current) {
       const dx = e.clientX - drag.current.x, dy = e.clientY - drag.current.y
       drag.current = { x: e.clientX, y: e.clientY }
-      setView((v) => ({ ...v, yaw: v.yaw + dx * 0.01, pitch: Math.max(0.12, Math.min(1.35, v.pitch + dy * 0.008)) }))
+      // the near side follows the pointer: drag left and the surface turns left, drag down and it tips down
+      setView((v) => ({ ...v, yaw: v.yaw - dx * 0.01, pitch: Math.max(0.12, Math.min(1.35, v.pitch + dy * 0.008)) }))
       return
     }
     const b = e.currentTarget.getBoundingClientRect(), mx = e.clientX - b.left, my = e.clientY - b.top
@@ -185,7 +186,7 @@ export function Surface3D({ z, cols, rows, colTitle, rowTitle, fmt, h, label, id
   }
   const key = (e: KeyboardEvent) => {
     const k = e.key
-    const next = k === 'ArrowLeft' ? { yaw: view.yaw - 0.12 } : k === 'ArrowRight' ? { yaw: view.yaw + 0.12 }
+    const next = k === 'ArrowLeft' ? { yaw: view.yaw + 0.12 } : k === 'ArrowRight' ? { yaw: view.yaw - 0.12 }
       : k === 'ArrowUp' ? { pitch: Math.max(0.12, view.pitch - 0.07) } : k === 'ArrowDown' ? { pitch: Math.min(1.35, view.pitch + 0.07) }
       : k === '+' || k === '=' ? { zoom: Math.min(2, view.zoom * 1.1) } : k === '-' ? { zoom: Math.max(0.6, view.zoom / 1.1) }
       : k === '0' || k === 'Home' ? HOME : null

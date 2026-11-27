@@ -5,7 +5,7 @@ model: haiku
 tools: [data.ohlcv, ta.structure, ta.zones, ta.sessions, quant.vix, quant.gex, quant.macro, quant.options_book, brief.idx, brief.ihsg_call]
 knowledge:
   method: ["Dow Theory", "Auction Market Theory", "Market Profile"]
-  context: ["IDX Daily Brief"]
+  context: ["IDX Daily Brief", "Regime Switching Models"]
   evidence: ["2026-11-25 IDX Brief outlook study", "Market Theories"]
 ---
 # Bias Reader

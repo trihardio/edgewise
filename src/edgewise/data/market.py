@@ -15,9 +15,10 @@ All frames: UTC DatetimeIndex, columns open/high/low/close/volume (lowercase).
 from __future__ import annotations
 
 import hashlib
+import logging
 import threading
 import time
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -43,6 +44,28 @@ class DataError(RuntimeError):
     pass
 
 
+class SourceDown(DataError):
+    """The source refused or could not be reached (rate limit, network): every symbol fails the same way, so a
+    batch stops instead of asking for the rest (more requests keep Yahoo's block going)."""
+
+
+_DOWN = ("YFRateLimitError", "Too Many Requests", "DNSError", "curl: (", "ConnectionError", "Timeout")
+
+
+class _YfErrors(logging.Handler):
+    """yfinance.download logs the reason a ticker failed (`['BBCA.JK']: YFRateLimitError(...)`) and returns an
+    empty frame; keep that line for one ticker. Filtering by ticker keeps parallel downloads apart."""
+
+    def __init__(self, ticker: str) -> None:
+        super().__init__(logging.ERROR)
+        self.tag, self.why = f"'{ticker}'", ""
+
+    def emit(self, record: logging.LogRecord) -> None:
+        msg = record.getMessage()
+        if msg.startswith("[") and self.tag in msg.split("]:", 1)[0]:
+            self.why = msg.split("]: ", 1)[-1]
+
+
 def load_ohlcv(symbol: str, timeframe: str, start: str | None = None, end: str | None = None,
                use_cache: bool = True) -> pd.DataFrame:
     tf = timeframe.lower()
@@ -56,7 +79,7 @@ def load_ohlcv(symbol: str, timeframe: str, start: str | None = None, end: str |
     key = hashlib.md5(f"{symbol}|{tf}|{start}|{end}".encode()).hexdigest()[:12]
     cache_file = CACHE / f"{symbol.replace(':', '-').replace('/', '')}_{tf}_{key}.csv"
     if use_cache and cache_file.exists() and end:  # only cache closed historical windows
-        return _clean(pd.read_csv(cache_file))
+        return _tag(_clean(pd.read_csv(cache_file)), symbol)
 
     if prefix == "IDX":
         df = _yfinance(instruments.yahoo_symbol(symbol), tf, start, end)  # BBRI.JK; IDX:COMPOSITE is ^JKSE
@@ -71,6 +94,12 @@ def load_ohlcv(symbol: str, timeframe: str, start: str | None = None, end: str |
     if use_cache and end:
         CACHE.mkdir(parents=True, exist_ok=True)
         df.reset_index().to_csv(cache_file, index=False)
+    return _tag(df, symbol)
+
+
+def _tag(df: pd.DataFrame, symbol: str) -> pd.DataFrame:
+    """Name the bars: per-stock context the bars cannot show (foreign flow, `data/foreign.py`) is looked up by it."""
+    df.attrs["symbol"] = symbol
     return df
 
 
@@ -138,11 +167,19 @@ def _yfinance(ticker: str, tf: str, start: str | None, end: str | None) -> pd.Da
     interval = YF_INTERVAL.get(base_tf)
     if interval is None:
         raise DataError(f"timeframe '{tf}' not supported for stocks (use 1m..1h, 2h/4h/8h/12h, 1d, 1w)")
-    df = yf.download(ticker, start=start, end=end, interval=interval, auto_adjust=True,
-                     progress=False, multi_level_index=False)
+    log, grab = logging.getLogger("yfinance"), _YfErrors(ticker)
+    log.addHandler(grab)
+    try:
+        df = yf.download(ticker, start=start, end=end, interval=interval, auto_adjust=True,
+                         progress=False, multi_level_index=False)
+    finally:
+        log.removeHandler(grab)
     if df is None or df.empty:
-        raise DataError(f"no data from yfinance for {ticker} {tf}. Note: intraday history is limited "
-                        "(≈60 days below 1h, ≈730 days for 1h)")
+        if any(k in grab.why for k in _DOWN):
+            raise SourceDown(f"Yahoo refused or could not be reached ({grab.why[:140]}). Yahoo throttles after "
+                             "many requests in a row; wait 15-60 minutes and run again")
+        raise DataError(f"no data from yfinance for {ticker} {tf}" + (f" ({grab.why[:160]})" if grab.why else "")
+                        + ". Note: intraday history is limited (≈60 days below 1h, ≈730 days for 1h)")
     df = _clean(df)
     return _resample(df, rule) if rule else df
 
@@ -195,4 +232,4 @@ def synthetic(name: str = "demo", tf: str = "4h", n: int = 3000, start: str | No
 
 
 def now_utc() -> str:
-    return datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    return datetime.now(UTC).strftime("%Y-%m-%d")

@@ -4,6 +4,7 @@
 // sends an order.
 import { useRef, useState } from 'react'
 import { api, useQuery, type Market, type QuantRange, type RangeSize } from '../api'
+import { Info, More } from '../components/ui'
 import { fmtNum } from '../lib/format'
 import { setState, useStore } from '../lib/store'
 import { BarChart, Panel, Pick, Ready, Readout, useWidth } from './charts'
@@ -101,9 +102,11 @@ function Table({ r }: { r: QuantRange }) {
             <td>{cur}{money(row.risk_amount)}</td><td>{fmtNum(row.position_pct, 1)}%</td></tr>))
           : <tr><td colSpan={8} className="mute">{ready ? 'Sizing…' : 'Enter equity and a stop % (up to 500) to size the trade'}</td></tr>}</tbody>
       </table>
-      <p className="q-note">The stop % is your assumption, not a model output. Size = risk amount ÷ (stop points × {spec ? `${cur}${fmtNum(spec.per_point, 0)} a point` : 'value per point'}),
-        rounded down, then cut to the position cap in config/risk.yaml (red). "Range tops stop" is how often the whole day's high-to-low is wider than the stop distance:
-        it bounds the noise, not the exact odds of a stop-out. Margin, fees, open risk, bucket and correlation limits are not checked here.</p>
+      <More label="How the sizes are worked out">
+        <p>The stop % is your assumption, not a model output. Size = risk amount ÷ (stop points × {spec ? `${cur}${fmtNum(spec.per_point, 0)} a point` : 'value per point'}),
+          rounded down, then cut to the position cap in config/risk.yaml (red). "Range tops stop" is how often the whole day's high-to-low is wider than the stop distance:
+          it bounds the noise, not the exact odds of a stop-out. Margin, fees, open risk, bucket and correlation limits are not checked here.</p>
+      </More>
     </>
   )
 }
@@ -123,9 +126,11 @@ export function RangePanel() {
           <div className="q-forecast">
             <div>
               <p className="q-lead"><b className="figure num">{fmtNum(r.median.points, 0)} pts</b>
-                <span>{r.name}, session {r.for_date}: median range {pctOf(r.median.pct)}; the 80% band is {fmtNum(r.band80.low_points, 0)} to {fmtNum(r.band80.high_points, 0)} pts
-                  ({pctOf(r.band80.low_pct)}–{pctOf(r.band80.high_pct)}). Last finished session {r.last_bar} ranged {fmtNum(r.today.points, 0)} pts ({pctOf(r.today.pct)})
-                  {r.iv ? `; ${r.iv.symbol.replace('^', '')} ${fmtNum(r.iv.value, 1)}` : ''}.</span></p>
+                <span>{r.name}, session {r.for_date}: median range {pctOf(r.median.pct)}; 80% band {fmtNum(r.band80.low_points, 0)} to {fmtNum(r.band80.high_points, 0)} pts
+                  ({pctOf(r.band80.low_pct)}–{pctOf(r.band80.high_pct)}){' '}
+                  <Info label="Last session and method">Last finished session {r.last_bar} ranged {fmtNum(r.today.points, 0)} pts ({pctOf(r.today.pct)})
+                    {r.iv ? `; ${r.iv.symbol.replace('^', '')} ${fmtNum(r.iv.value, 1)}` : ''}.<br />Direction is nearly unforecastable; size is not, because volatility clusters.
+                    Every forecast uses only bars closed at the time; the model is refit on past data only.<br />{r.source}; {fmtNum(r.sessions, 0)} sessions since {r.since}.</Info></span></p>
               <Strip r={r} />
               <Table r={r} />
             </div>
@@ -133,7 +138,7 @@ export function RangePanel() {
               <Readout>Better than "tomorrow = today", out of sample since {r.oos.first} ({fmtNum(r.oos.n_oos, 0)} sessions)</Readout>
               <BarChart h={190} fmt={(v) => `${fmtNum(v, 0)}%`} label="Reduction in average range error versus the naive forecast"
                 bars={shown.map((m) => ({ label: m.label, value: 100 * stat(m.key).gain, cls: m.key === r.model ? 'is-up' : 'is-s1' }))}
-                idle="Average error of the forecast range, against copying today's range" tip={(i) => {
+                idle="Hover a bar for its error against copying today's range" tip={(i) => {
                   const m = shown[i], st = stat(m.key)
                   return <>{m.full}: {fmtNum(100 * st.gain, 1)}% lower error · last 5 years {fmtNum(100 * st.gain_5y, 1)}%{st.coverage ? ` · 80% band held ${fmtNum(100 * st.coverage, 1)}% (5y ${fmtNum(100 * (st.coverage_5y ?? 0), 1)}%)` : ''}</>
                 }} />
@@ -143,8 +148,6 @@ export function RangePanel() {
                 <div><dt>80% band held</dt><dd>{best.coverage ? `${fmtNum(100 * best.coverage, 1)}%` : '—'}<span>5y {best.coverage_5y ? `${fmtNum(100 * best.coverage_5y, 1)}%` : '—'}</span></dd></div>
                 <div><dt>Error vs naive</dt><dd>−{fmtNum(100 * best.gain, 1)}%<span>t {fmtNum(best.t ?? 0, 0)}</span></dd></div>
               </dl>
-              <p className="q-note">Direction is nearly unforecastable; size is not, because volatility clusters. Every forecast uses only bars closed at the time; the model is refit on past data
-                only. {r.source}; {fmtNum(r.sessions, 0)} sessions since {r.since}.</p>
             </div>
           </div>
         )

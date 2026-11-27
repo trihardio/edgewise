@@ -7,7 +7,7 @@
 import { ExternalLink, Newspaper, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { api, useQuery, type Meta, type NewsAiSummary, type NewsFeed, type NewsGroup, type NewsItem, type NewsSearch, type NewsStory } from '../api'
-import { Notice, Skeleton } from '../components/ui'
+import { Info, Notice, Skeleton } from '../components/ui'
 import { SymbolInput } from '../components/SymbolInput'
 import { ago, fmtDate, tickerOf } from '../lib/format'
 import { setState } from '../lib/store'
@@ -87,14 +87,15 @@ function Panel({ group, label, filter, tz, now }: { group: NewsGroup; label: str
     <section className="nw-panel" aria-labelledby={`nw-${group}`}>
       <header className="nw-head">
         <h2 id={`nw-${group}`}>{label}</h2>
-        <span className="mute num">{data ? `${items.length} · updated ${ago(data.fetched_at, now)}` : ''}</span>
+        {data && (
+          <Info label={`${label} sources`}>
+            {data.sources.map((s) => s.name).join(' · ')}
+            {down.length > 0 && <><br /><span className="nw-down">{down.map((s) => `${s.name}: ${s.error}`).join('; ')}</span></>}
+          </Info>
+        )}
+        <span className="mute num nw-count">{data ? `${items.length} · updated ${ago(data.fetched_at, now)}` : ''}</span>
+        {down.length > 0 && <span className="nw-down nw-count">{down.length} not answering</span>}
       </header>
-      {data && (
-        <p className="nw-sources mute" title={down.map((s) => `${s.name}: ${s.error}`).join('\n') || undefined}>
-          {data.sources.map((s) => s.name).join(' · ')}
-          {down.length > 0 && <span className="nw-down"> · {down.length} not answering</span>}
-        </p>
-      )}
       <div className="nw-scroll" aria-live="polite">
         {!data && q.error && (
           <Notice title={`${label} news didn't load`} action={<button type="button" className="btn btn-quiet btn-sm" onClick={q.refresh}>Try again</button>}>
@@ -231,9 +232,13 @@ function Results({ symbol, filter, tz, now, onClear, hours, setHours }: {
         </span>
       </header>
       <p className="nw-sources mute">
-        {symbol} · {q.data?.sources?.length
-          ? q.data.sources.map((x) => (x.error ? `${x.name} didn't answer` : `${x.name} ${x.count}`)).join(' · ')
-          : 'Google News, Bing News, IDX announcements and the free feeds'} · pick a headline to read its story
+        <span className="num">{symbol}</span>
+        <Info label="Where these headlines come from">
+          {q.data?.sources?.length
+            ? q.data.sources.map((x) => (x.error ? `${x.name} didn't answer` : `${x.name} ${x.count}`)).join(' · ')
+            : 'Google News, Bing News, IDX announcements and the free feeds'}
+        </Info>
+        <span>Pick a headline to read its story</span>
       </p>
       <div className="nw-split" data-open={q.data && q.data.items.length > 0 ? true : undefined}>
         <div className="nw-scroll" aria-live="polite">
@@ -285,7 +290,7 @@ export default function NewsView({ meta }: { meta: Meta }) {
           title="Ask the News Desk bot (runs only when you press Start, on your Claude plan)">
           <Newspaper size={15} strokeWidth={1.7} aria-hidden="true" />News Desk
         </button>
-        <span className="nw-note mute">Free feeds, refreshed every minute. Labels come from keyword rules (no AI). A stock search adds a short Haiku summary, saved 6 hours.</span>
+        <Info label="About this screen">Free feeds, refreshed every minute. Labels come from keyword rules (no AI). A stock search adds a short Haiku summary, saved 6 hours.</Info>
       </div>
       <div className="nw-cols" data-single={symbol ? true : undefined}>
         {symbol

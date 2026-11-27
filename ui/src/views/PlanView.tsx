@@ -1,7 +1,7 @@
 import { Check, Copy, Plus, X } from 'lucide-react'
 import { useEffect, useState, type ReactNode } from 'react'
 import { api, ApiError, type Meta, type Plan, type PlanCheck, type Side } from '../api'
-import { Notice, Seal, Segmented, Skeleton } from '../components/ui'
+import { Info, Notice, Seal, Segmented, Skeleton } from '../components/ui'
 import { fmtNum, fmtPrice, fmtQty, fmtR, marketOf, tickerOf } from '../lib/format'
 import { usePlan } from '../lib/plan'
 import { clearPlan, setPlan, setState, useStore, type PlanDraft } from '../lib/store'
@@ -106,8 +106,8 @@ function PlanForm({ meta, symbol, draft, equity, error }: { meta: Meta; symbol: 
         </fieldset>
         <NumField id="plan-equity" label={`Account equity, ${cur}`} value={equity}
           onChange={(v) => setState((s) => ({ equity: { ...s.equity, [market]: v } }))}
-          invalid={where === 'equity'} msg={where === 'equity' ? error : undefined} />
-        <p className="plan-hint">Shared by every {marketName} symbol.</p>
+          invalid={where === 'equity'} msg={where === 'equity' ? error : undefined}
+          extra={<Info label="About account equity">Shared by every {marketName} symbol.</Info>} />
       </div>
 
       <h2 className="label panel-title">Written plan</h2>
@@ -173,8 +173,7 @@ function Result({ meta, symbol, plan, draft, equity }: { meta: Meta; symbol: str
       <div className="plan-cols">
         <section aria-label="Size">
           <h2 className="label panel-title">Size</h2>
-          <div className="kv"><span>Quantity</span><b className="num">{fmtQty(plan.qty)} {unit}{plan.market === 'idx' && plan.lots != null ? ` · ${fmtNum(plan.lots, 0)} lots` : ''}</b></div>
-          {plan.market === 'idx' && <p className="plan-note mute">A lot on IDX is {fmtNum(plan.lot_size, 0)} shares; size is rounded down to whole lots.</p>}
+          <div className="kv"><span>Quantity{plan.market === 'idx' && <> <Info label="IDX lots">A lot on IDX is {fmtNum(plan.lot_size, 0)} shares; size is rounded down to whole lots.</Info></>}</span><b className="num">{fmtQty(plan.qty)} {unit}{plan.market === 'idx' && plan.lots != null ? ` · ${fmtNum(plan.lots, 0)} lots` : ''}</b></div>
           <div className="kv"><span>Position value</span><b className="num">{money(plan.position_value)}</b></div>
           <div className="kv"><span>Share of equity</span><b className="num">{fmtNum(plan.position_pct, 2)}% <span className="mute">of {fmtNum(maxPct, 0)}% max</span></b></div>
         </section>
@@ -210,7 +209,7 @@ function Result({ meta, symbol, plan, draft, equity }: { meta: Meta; symbol: str
               ))}
             </tbody>
           </table>
-        ) : <p className="plan-note mute">No targets yet. A plan needs at least one to judge reward against risk.</p>}
+        ) : <p className="plan-note mute">No targets yet. Add one to judge reward against risk.</p>}
       </section>
     </>
   )
@@ -286,14 +285,13 @@ function PlanSide({ meta, symbol, draft, plan, loading, error }: { meta: Meta; s
         ) : loading ? (
           <div className="tests-skel">{[0, 1, 2, 3, 4].map((i) => <Skeleton key={i} h={18} />)}</div>
         ) : error ? (
-          <p className="side-note mute">No checks while the planner refuses the numbers. Fix the marked field first.</p>
+          <p className="side-note mute">No checks yet. Fix the marked field first.</p>
         ) : (
-          <p className="side-note mute">The checks against your limits in config/risk.yaml appear once the plan has an entry, a stop and your equity.</p>
+          <p className="side-note mute">Checks against config/risk.yaml appear once the plan is sized.</p>
         )}
       </section>
       <section>
-        <h2 className="label panel-title">Written plan</h2>
-        <p className="side-note mute">A plan states its thesis, its invalidation and the strongest case against it.</p>
+        <h2 className="label panel-title">Written parts <Info label="What a written plan holds">A plan states its thesis, its invalidation and the strongest case against it.</Info></h2>
         <ul className="plan-list">
           {written.map((w) => (
             <li className="gate" key={w.label}>
@@ -313,7 +311,7 @@ function PlanSide({ meta, symbol, draft, plan, loading, error }: { meta: Meta; s
           {copied === 'ok' ? 'Copied as Markdown' : 'Copy plan as text'}
         </button>
         <p className="side-note mute" role="status">
-          {copied === 'fail' ? 'The clipboard refused the copy. Click again, or check the browser permission.' : 'For your journal. Nothing is sent anywhere.'}
+          {copied === 'fail' ? 'The clipboard refused the copy. Click again, or check the browser permission.' : 'For your journal.'}
         </p>
       </section>
     </aside>

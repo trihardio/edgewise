@@ -5,6 +5,7 @@ model: haiku
 tools: [filings.idx_disclosures, news.search]
 knowledge:
   source: ["IDX Stock Analysis Sources"]
+  context: ["MAX Effect (Lottery Stocks)"]
 ---
 # Notice checker
 

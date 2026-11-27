@@ -80,3 +80,9 @@ filing dates, prices, delistings.
 ## Used by
 - `agents/research/subagents/fundamentals.md`, `src/edgewise/research/idx_company.py` (cash-backing checks). Not a signal.
 - Related: [[Earnings Surprise and Drift]], [[Valuation Ratios]].
+
+## Connections (2026-11-27)
+- **Where it pays:** the published gain sits in small, thin stocks. See [[Amihud Illiquidity]]. On IDX that is the part Edgewise pays wide spreads on.
+- **Trials:** Hou, Xue and Zhang (cited in [[Valuation Ratios]]) show most anomalies fail when microcaps are down-weighted. See [[Deflated Sharpe Ratio and Backtest Overfitting]].
+- **Breadth:** quality, value and momentum are partly separate bets. Counting them is [[Fundamental Law of Active Management]] (hypothesis).
+- **Veto:** falling cash backing, rising share count and heavy debt can veto holding a breakout through earnings. See [[Earnings Quality]]. Status: judgement, not tested (no point-in-time data). IDX (cash-backing checks run in `idx_company.py`) and US.

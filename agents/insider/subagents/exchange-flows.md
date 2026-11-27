@@ -4,7 +4,7 @@ description: Net CEX inflow/outflow, stablecoin exchange flows and derivatives c
 model: haiku
 tools: [onchain.exchange_flows, data.funding]
 knowledge:
-  context: ["Liquidation Heatmap", "Crypto"]
+  context: ["Liquidation Heatmap", "Crypto", "Market Data Levels (L1 L2 L3)"]
 ---
 # Exchange Flows
 

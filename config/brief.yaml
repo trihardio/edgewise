@@ -27,7 +27,9 @@ tiers:                          # the deck's "priority & risk map"
 # Picks come only from strategies graded min_grade or better on real data (src/edgewise/brief/picks.py, grades in
 # vault/40-Backtests/Strategy Grades.md). No minimum: when no graded strategy fires, the brief shows none.
 picks:
-  min_grade: C                  # C = exactly one non-critical gate fails; B = every gate passes
+  min_grade: D                  # D = positive out-of-sample expectancy but 2+ gates fail, a critical one fails, or under 30 trades;
+                                # C = exactly one non-critical gate fails; B = every gate passes. Lowered from C to D by Rassam
+                                # on 2026-11-26 (D-076): a D pick has a positive but unproven record, so read its grade box.
   targets:                      # partial take-profits: TP1..TP3, the last one is the full exit
     max: 3
     min_gap_pct: 8              # levels sit about this far apart or more (a guide: +12% is one level, +30% three)
@@ -53,6 +55,12 @@ picks:
     score: priority_flow
     stop_atr: 1.5
     target_atr: 3.0
+  bagger:                       # strategies with `kind: bagger`: daily bars, aiming to double, held until the exit rule fires
+    show_max: 3                 # most bagger picks shown
+    min_gain_pct: 100           # used only when the strategy has no fixed target (a bagger is worth it at a doubling)
+    min_value: 10000000000      # Rp10B a day: small caps allowed, still tradable
+    min_price: 100
+    max_days: 250               # about a year, used only when the strategy has no time stop
 
 cards: 25                       # stock pages in the brief: picks first, then the watchlist, then the most traded
 

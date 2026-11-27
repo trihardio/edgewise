@@ -213,7 +213,8 @@ function AtlasMap({ a }: { a: Atlas }) {
     if (drag.current) {
       const dx = e.clientX - drag.current.x, dy = e.clientY - drag.current.y
       drag.current = { x: e.clientX, y: e.clientY, moved: drag.current.moved + Math.abs(dx) + Math.abs(dy) }
-      setCam((c) => ({ ...c, yaw: c.yaw - dx * 0.008, pitch: Math.max(-1.3, Math.min(1.3, c.pitch + dy * 0.006)) }))
+      // the near side follows the pointer: drag left and it turns left, drag up and it tips up
+      setCam((c) => ({ ...c, yaw: c.yaw + dx * 0.008, pitch: Math.max(-1.3, Math.min(1.3, c.pitch - dy * 0.006)) }))
       return
     }
     const b = e.currentTarget.getBoundingClientRect(), i = pick(e.clientX - b.left, e.clientY - b.top)
@@ -228,8 +229,8 @@ function AtlasMap({ a }: { a: Atlas }) {
   }
   const key = (e: KeyboardEvent) => {
     const k = e.key
-    const next: Partial<Cam> | null = k === 'ArrowLeft' ? { yaw: cam.yaw + 0.12 } : k === 'ArrowRight' ? { yaw: cam.yaw - 0.12 }
-      : k === 'ArrowUp' ? { pitch: Math.max(-1.3, cam.pitch - 0.08) } : k === 'ArrowDown' ? { pitch: Math.min(1.3, cam.pitch + 0.08) }
+    const next: Partial<Cam> | null = k === 'ArrowLeft' ? { yaw: cam.yaw - 0.12 } : k === 'ArrowRight' ? { yaw: cam.yaw + 0.12 }
+      : k === 'ArrowUp' ? { pitch: Math.min(1.3, cam.pitch + 0.08) } : k === 'ArrowDown' ? { pitch: Math.max(-1.3, cam.pitch - 0.08) }
       : k === '+' || k === '=' ? { zoom: Math.min(4, cam.zoom * 1.15) } : k === '-' ? { zoom: Math.max(0.5, cam.zoom / 1.15) }
       : k === '0' || k === 'Home' ? HOME : null
     if (k === 'Escape') { setPinnedId(null); return }
@@ -250,7 +251,7 @@ function AtlasMap({ a }: { a: Atlas }) {
           onPointerLeave={() => { if (!drag.current) setHoverId(null) }} onDoubleClick={() => setCam(HOME)} />
       </div>
 
-      <p className="atlas-title"><i aria-hidden="true" />Edgewise · Atlas · {a.nodes.length} items · {a.edges.length} links · {a.regions.length} regions</p>
+      <p className="atlas-title"><i aria-hidden="true" />Lemma · Atlas · {a.nodes.length} items · {a.edges.length} links · {a.regions.length} regions</p>
 
       <section className="atlas-legend" aria-label="Regions">
         <h2>Anatomical regions</h2>

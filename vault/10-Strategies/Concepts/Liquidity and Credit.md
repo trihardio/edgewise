@@ -82,3 +82,10 @@ FRED `WALCL`, `WTREGEN`, `RRPONTSYD`, `BAA10Y`, `BAMLH0A0HYM2` (last 3 years onl
 ## Used by
 - Regime context for the desk bots (`macro.snapshot`). No strategy uses it.
 - Related: [[Yield Curve]], [[Dollar and Emerging Markets]], [[Crypto]], [[VIX]].
+
+## Connections (2026-11-27)
+- **Different meaning of liquidity:** this note is about money supply and credit stress for the whole market. Stock-level trading cost is [[Amihud Illiquidity]]. Do not mix them in one confluence.
+- **Levels vs changes:** net liquidity is a trending level, so the rule uses a 13-week change. A regression on levels would risk a spurious fit. See [[Stationarity and Unit Roots]].
+- **Regimes:** "widening" and "rising" are hand-made states. [[Regime Switching Models]] estimate them from data (hypothesis).
+- **Trials and overlap:** 28-day samples do not overlap, and only three cells were tested. See [[Deflated Sharpe Ratio and Backtest Overfitting]].
+- **Use:** weather for QQQ, BTC and S&P views (the cells tested), not for IDX. Measured: inconclusive, underpowered, and the spread result ran opposite to the headline story. It cannot back an entry. A stress flag can raise caution on size.

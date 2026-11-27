@@ -24,7 +24,7 @@ Every function is tested for lookahead (`tests/test_strategy_engine.py::test_eve
 - Math `+ - * / % **` · compare `> >= < <= == !=` (chains like `30 < rsi14 < 70` work)
 - Logic `and or not` · functions below. Nothing else is allowed (sandboxed).
 
-## Functions (123)
+## Functions (128)
 
 **Moving averages & trend**
 `sma(x,n)` `ema(x,n)` `wma(x,n)` `hma(x,n)` `dema(x,n)` `tema(x,n)` · `macd(x,12,26,9)` `macd_signal(x)` `macd_hist(x)` ·
@@ -101,8 +101,22 @@ Elliott waves have no detector; write them from these pieces, e.g. wave 2 then 3
 `day_high(tz)` `day_low(tz)`: running high/low of the current calendar day in `tz` (resets at local midnight; on the
 last bar of a day it is that whole day's range, the "previous 24 hours" at the next 00:00)
 
+**Market context** (`data/breadth.py`; note: Market Breadth)
+`breadth(n)`: the share (0 to 1) of all IDX stocks that closed above their own `n`-day average, `n` = 20, 50 or 200.
+A daily bar reads its own session; an intraday bar reads the session before it (no lookahead). It reads a local table:
+`make breadth` rebuilds it (free daily bars, about 2 minutes) and a stocks batch refreshes it when it is over a day old.
+Bars past the table's last session read NaN, so a stale table blocks entries. Market filter: `breadth(50) > 0.5`.
+
+**Per-stock context, IDX** (`data/foreign.py`; note: IDX Foreign Accumulation)
+`foreign_net(n)`: foreign investors' net buy over the last `n` sessions as a fraction (-1 to 1) of the stock's traded value over
+the same sessions. `foreign_buy_days(n)`: how many of the last `n` sessions had foreign net buying. From the exchange's daily
+summaries (history from 2021-11-23; refreshed with the Brief's data). A daily bar reads its own session (published after the
+close, fill at the next open); an intraday bar reads the sessions before its own day. NaN, so the rule is false, where there is
+no reading: other markets, a stock the exchange files do not have, synthetic data. Example: `foreign_net(20) >= 0.05`.
+
 **Statistics (quant)**
 `zscore(x,n)` `pct_rank(x,n)` `efficiency(x,n)` (Kaufman ER: 1 = clean trend, 0 = noise) · `ha_close()`
+`vratio(x,q=5,n=250)` (variance ratio of q-bar log changes over n bars: above 1 = moves persist, below 1 = they reverse; see vault: Variance Ratio and Hurst) · `autocorr(x,n=60,lag=1)` (rolling autocorrelation of 1-bar returns)
 
 **Helpers**
 `crosses_above(a,b)` `crosses_below(a,b)` `rising(x,n)` `falling(x,n)` `prev(x,n)` `highest(x,n)` `lowest(x,n)`

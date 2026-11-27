@@ -68,3 +68,10 @@ Returns (any market); option chains for implied vol.
 
 ## Used by
 - Monte Carlo in the Strategy Tester; [[Itô's Lemma]], [[VIX]], [[Gamma Exposure (GEX)]] (Quant → Volatility tab).
+
+## Connections (2026-11-27)
+- **GBM vs fat tails:** the model has normal returns. See [[Fat Tails and Jarque-Bera]]. IDX liquid stocks reject normality in [[2026-11-27 Time-series tests on IDX]].
+- **Mean reversion:** the Ornstein-Uhlenbeck spread needs a stationary spread, which [[Stationarity and Unit Roots]] and [[Cointegration and Pairs]] test. IDX pairs failed out of sample.
+- **Simulation:** GBM paths understate crashes, and in [[2026-11-27 Time-series tests on IDX]] the shuffle Monte Carlo understated drawdowns for the trend strategies. Prefer a block bootstrap.
+- **Latent state:** an OU or hedge ratio observed with noise is the case for [[Kalman Filter for Trading]] (hypothesis).
+- **Use:** background for simulation and option P&L, not a signal. It vetoes short-vol sizing when realised volatility could exceed implied. Measured in simulation only.

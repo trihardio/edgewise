@@ -6,6 +6,7 @@ import { api, useQuery, type CotSummary, type QuantDistribution, type QuantMeta,
 import { bucketOf } from '../heatmap/scale'
 import { fmtDate, fmtNum, fmtPct, fmtSigned, tone } from '../lib/format'
 import { Select } from '../components/Select'
+import { Info } from '../components/ui'
 import { PAD, Panel, RangeBar, Readout, Ready, scale, tick, ticks, useWidth } from './charts'
 import { fmtDay, fmtInt, fmtMonth, fmtSignedInt, pct, saved } from './format'
 import { Surface3D } from './Surface3D'
@@ -29,7 +30,7 @@ function Histogram({ d }: { d: QuantDistribution }) {
   return (
     <>
       <Readout>
-        {at === null ? <>Hover a bar for its days against the normal curve</>
+        {at === null ? <>Hover a bar for its days</>
           : <>Daily move {fmtPct(d.edges[at], 1)} to {fmtPct(d.edges[at + 1], 1)} · actual <b>{d.counts[at]}</b> days · normal curve {fmtNum(d.normal[at], 1)} days</>}
       </Readout>
       <div ref={ref} className="q-plot" style={{ height: h }}>
@@ -73,13 +74,13 @@ function Distribution({ meta }: { meta: QuantMeta }) {
   const [asset, setAsset] = useState(meta.assets.some((a) => a.key === init) ? init : meta.assets[0].key)
   const q = useQuery(`q:dist:${asset}`, () => api.quant.distribution(asset), REFRESH)
   return (
-    <Panel title="Return distribution"
+    <Panel title="Return distribution" info={<Info label="About the distribution">Daily returns of the chosen asset against a normal curve with the same standard deviation. Hover a bar for its days against the curve.</Info>}
       aside={<Select aria-label="Asset" className="q-select" value={asset} onChange={(k) => { setAsset(k); save(k) }}
         options={meta.assets.map((a) => ({ value: a.key, label: a.name, hint: a.key }))} />}>
       <Ready q={q} h={330}>{(d) => (
         <>
           <p className="q-lead"><b className={`figure num ${tone(d.last)}`}>{fmtPct(d.last)}</b>
-            <span>{d.name}, last daily bar ({fmtDay(d.asof)}): a larger move up than {pct(d.last_pct, 1)} of the last {fmtInt(d.n)} days</span></p>
+            <span>{d.name}, last daily bar ({fmtDay(d.asof)}): a larger move up than {pct(d.last_pct, 1)} of {fmtInt(d.n)} days</span></p>
           <Histogram d={d} />
         </>)}</Ready>
     </Panel>
@@ -95,7 +96,7 @@ function VolSurface({ meta, tz }: { meta: QuantMeta; tz: string }) {
   const q = useQuery(`q:vol:${asset}`, () => api.quant.vol(asset), 10 * 60_000)
   const fmt = useCallback((v: number) => pct(v, 0), [])
   return (
-    <Panel title="Implied volatility surface"
+    <Panel title="Implied volatility surface" info={<Info label="About the surface">Implied volatility by strike and expiry. Drag to rotate, pinch to zoom, double-click to reset.</Info>}
       aside={<Select aria-label="Option underlying" className="q-select" value={asset} onChange={(k) => { setAsset(k); save(k) }}
         options={meta.vol.map((a) => ({ value: a.key, label: a.name, hint: a.key }))} />}>
       <Ready q={q} h={330} failed="No option quotes right now">{(v: QuantVol) => {
@@ -103,12 +104,13 @@ function VolSurface({ meta, tz }: { meta: QuantMeta; tz: string }) {
         return (
           <>
             {m30 && <p className="q-lead"><b className="figure num">{pct(m30.iv, 1)}</b>
-              <span>At-the-money implied volatility, {m30.dte} days out · {v.key} {fmtNum(v.spot)} · {v.source}
-                {!v.live && <> · <b>saved {fmtDate(v.fetched, tz, true)}</b>, the last quotes published</>}</span></p>}
+              <span>At-the-money, {m30.dte} days out · {v.key} {fmtNum(v.spot)}
+                {!v.live && <> · <b>saved {fmtDate(v.fetched, tz, true)}</b></>}{' '}
+                <Info label="Quotes">Source: {v.source}.{!v.live && ' Saved: these are the last quotes published.'}</Info></span></p>}
             <Surface3D h={250} z={v.expiries.map((e) => e.iv)} cols={v.moneyness.map((m) => `${Math.round(m * 100)}%`)} rows={v.expiries.map((e) => `${e.dte}d`)}
               colTitle="Strike, % of spot" rowTitle="Days to expiry" fmt={fmt}
               label={`Implied volatility of ${v.name} options by strike and expiry, ${v.expiries.length} expiries from ${v.expiries[0].dte} to ${v.expiries[v.expiries.length - 1].dte} days. At the money: ${v.atm.map((a) => `${a.dte} days ${pct(a.iv, 1)}`).join(', ')}.`}
-              idle="Drag to rotate · pinch to zoom · double-click to reset"
+              idle="Drag to rotate · double-click to reset"
               tip={(r, c, iv) => <>{v.expiries[r].dte} days ({fmtDay(v.expiries[r].date)}) · strike {Math.round(v.moneyness[c] * 100)}% of spot · <b>{pct(iv, 1)}</b></>} />
             <dl className="q-facts num">
               {v.atm.map((a) => <div key={a.dte}><dt>At the money, {a.dte}d</dt><dd>{pct(a.iv, 1)}</dd></div>)}
@@ -126,17 +128,17 @@ function VolSurface({ meta, tz }: { meta: QuantMeta; tz: string }) {
 function YieldCurve({ q }: { q: ReturnType<typeof useQuery<QuantRates>> }) {
   const fmt = useCallback((v: number) => pct(v, 1), [])
   return (
-    <Panel title="US yield curve" aside={<span className="q-src">1 month to 30 years · weekly, 2 years · US Treasury</span>}>
+    <Panel title="US yield curve" info={<Info label="About the yield curve">US Treasury, 1 month to 30 years, weekly for 2 years. Drag to rotate, pinch to zoom, double-click to reset.</Info>}>
       <Ready q={q} h={330}>{(r) => {
         const y10 = r.stats.find((s) => s.label === '10Y')
         const spread = (k: string) => r.table.find((t) => t.key === k)
         return (
           <>
             {y10 && <p className="q-lead"><b className="figure num">{pct(y10.last)}</b>
-              <span>10-year Treasury yield on {fmtDay(r.asof)}{y10.chg_1y_bp !== null && <>, {fmtSignedInt(y10.chg_1y_bp)} bp over one year</>}</span></p>}
+              <span>10-year yield on {fmtDay(r.asof)}{y10.chg_1y_bp !== null && <>, {fmtSignedInt(y10.chg_1y_bp)} bp over one year</>}</span></p>}
             <Surface3D h={250} z={r.curve.z} cols={r.curve.maturities} rows={r.curve.dates.map(fmtMonth)} colTitle="Maturity" rowTitle="Week" fmt={fmt}
               label={`US Treasury par yield curve by week from ${fmtDay(r.curve.dates[0])} to ${fmtDay(r.curve.dates[r.curve.dates.length - 1])}. Latest: ${r.stats.map((s) => `${s.label} ${pct(s.last)}`).join(', ')}.`}
-              idle="Drag to rotate · pinch to zoom · double-click to reset"
+              idle="Drag to rotate · double-click to reset"
               tip={(row, col, v) => <>Week of {fmtDay(r.curve.dates[row])} · {r.curve.maturities[col]} · <b>{pct(v)}</b></>} />
             <dl className="q-facts num">
               {r.stats.map((s) => (
@@ -156,7 +158,7 @@ function YieldCurve({ q }: { q: ReturnType<typeof useQuery<QuantRates>> }) {
 function Positioning({ q, onOpen }: { q: ReturnType<typeof useQuery<CotSummary>>; onOpen: (key: string) => void }) {
   const [at, setAt] = useState<string | null>(null)
   return (
-    <Panel title="COT positioning" aside={<span className="q-src">Speculators, 3-year index · CFTC</span>}>
+    <Panel title="COT positioning" info={<Info label="About COT positioning">CFTC, speculators, 3-year index: where their net position sits in its own 3-year range. Green is the upper third, red the lower third, grey the middle. An extreme is 90 or more, or 10 or less.</Info>}>
       <Ready q={q} h={300}>{(c) => {
         const m = c.markets.find((x) => x.key === at)
         const crowded = c.markets.filter((x) => x.index_3y !== null && (x.index_3y >= 90 || x.index_3y <= 10))
@@ -164,7 +166,7 @@ function Positioning({ q, onOpen }: { q: ReturnType<typeof useQuery<CotSummary>>
           <>
             <Readout>
               {m ? <>{m.label} · net <b>{fmtSignedInt(m.net)}</b> contracts · {fmtSignedInt(m.net_chg)} on the week · {pct(m.pct_long, 0)} of their positions long</>
-                : <>Positions counted {fmtDay(c.asof)} · select a market for every trader group</>}
+                : <>Counted {fmtDay(c.asof)} · select a market for detail</>}
             </Readout>
             <ul className="q-cot" onPointerLeave={() => setAt(null)}>
               {c.markets.map((x) => (
@@ -179,8 +181,7 @@ function Positioning({ q, onOpen }: { q: ReturnType<typeof useQuery<CotSummary>>
             </ul>
             <p className="q-cot-scale num" aria-hidden="true"><span>0 most short</span><span>50</span><span>100 most long</span></p>
             <p className="q-note">
-              Where speculators' net position sits in its own 3-year range. Green is the upper third, red the lower third, grey the middle.{' '}
-              {crowded.length ? <>At an extreme (90 or more, 10 or less): {crowded.map((x, i) => (
+              {crowded.length ? <>At an extreme: {crowded.map((x, i) => (
                 <span key={x.key}>{i > 0 && ', '}<b>{x.label}</b> {x.index_3y! >= 90 ? 'long' : 'short'}</span>))}.</>
                 : <>No market is at an extreme (90 or more, 10 or less).</>}
             </p>
@@ -197,7 +198,7 @@ const rateVal = (v: number, unit: string) => (unit === '%' ? pct(v) : unit === '
 
 function Rates({ q }: { q: ReturnType<typeof useQuery<QuantRates>> }) {
   return (
-    <Panel title="Rates and volatility" aside={<span className="q-src">US Treasury · Yahoo</span>}>
+    <Panel title="Rates and volatility" info={<Info label="Sources">US Treasury and Yahoo.</Info>}>
       <Ready q={q} h={300}>{(r) => (
         <table className="table q-rates">
           <thead><tr><th scope="col">Indicator</th><th scope="col" className="r">Last</th><th scope="col" className="r">1 month</th><th scope="col">1-year range</th></tr></thead>
@@ -220,7 +221,7 @@ function Rates({ q }: { q: ReturnType<typeof useQuery<QuantRates>> }) {
 function Returns() {
   const q = useQuery('q:returns', api.quant.returns, REFRESH)
   return (
-    <Panel title="Returns heatmap" aside={<span className="q-src">Assets × horizons · Yahoo daily closes</span>}>
+    <Panel title="Returns heatmap" info={<Info label="About the returns heatmap">Yahoo daily closes. Change to each asset's own last close, up to the date shown; hover a row for its date. Colour deepens in three steps whose width grows with the horizon: 1% for 1D, 15% for 1Y.</Info>}>
       <Ready q={q} h={300}>{(d: QuantReturns) => {
         const newest = d.rows.reduce((a, r) => (r.asof && r.asof > a ? r.asof : a), '')
         // markets close on different days, so a day or two apart is normal; only a real gap is flagged in the row
@@ -240,7 +241,7 @@ function Returns() {
                   </tr>))}
               </tbody>
             </table>
-            <p className="q-note">Change to each asset's own last close, up to {fmtDay(newest)}; hover a row for its date. Colour deepens in three steps whose width grows with the horizon: 1% for 1D, 15% for 1Y.</p>
+            <p className="q-note">Changes to each asset's own last close, up to {fmtDay(newest)}.</p>
           </>
         )
       }}</Ready>

@@ -11,6 +11,14 @@ import { DeleteStrategy } from './DeleteStrategy'
 import { EditStrategy } from './EditStrategy'
 import '../views/chart.css' // .wl-group, the watchlist's group header
 
+/** Stock strategies carry a trade kind: the label beside the name, and the Brief pick list the strategy feeds. */
+export const KIND_LABEL = { swing: 'Swing', intraday: 'Intraday', bagger: 'Bagger' } as const
+const KIND_ORDER = ['swing', 'intraday', 'bagger']
+const showsKind = (s: Strategy) => !!s.kind && (s.market === 'idx' || s.market === 'us')
+/** Rows of one group with the same kind sit together (stable: the server's order is kept inside a kind). */
+const byKind = (rows: Strategy[]) => [...rows].sort((a, b) =>
+  (showsKind(a) ? KIND_ORDER.indexOf(a.kind!) : 9) - (showsKind(b) ? KIND_ORDER.indexOf(b.kind!) : 9))
+
 export const GROUPS: { market: Market; label: string }[] = [
   { market: 'idx', label: 'IDX stocks' }, { market: 'us', label: 'US stocks' }, { market: 'crypto', label: 'Crypto' },
   { market: 'forex', label: 'Forex' }, { market: 'commodity', label: 'Commodities' },
@@ -70,8 +78,8 @@ export function StrategyList({ list, grades, selected, error, onPick, onNew, onC
   const graded = (list ?? []).filter((s) => gradeOf(s))
   const ungraded = (list ?? []).filter((s) => !gradeOf(s))
   const groups: { market: string; label: string; rows: Strategy[] }[] = GROUPS
-    .map((g) => ({ ...g, rows: graded.filter((s) => s.market === g.market) })).filter((g) => g.rows.length)
-  if (ungraded.length) groups.push({ market: 'ungraded', label: 'Not graded', rows: ungraded })
+    .map((g) => ({ ...g, rows: byKind(graded.filter((s) => s.market === g.market)) })).filter((g) => g.rows.length)
+  if (ungraded.length) groups.push({ market: 'ungraded', label: 'Not graded', rows: byKind(ungraded) })
   const marketLabel = (m: Market) => GROUPS.find((g) => g.market === m)?.label ?? m
   const toggle = (m: string) => setShut((v) => (v.includes(m) ? v.filter((x) => x !== m) : [...v, m]))
   return (
@@ -103,7 +111,7 @@ export function StrategyList({ list, grades, selected, error, onPick, onNew, onC
                             : `Not graded: a grade needs a test on real data (a stock batch on LQ45, All IDX or Nasdaq-100, or a single-symbol backtest). ${s.summary ?? s.path}`}>
                           <span className="tests-row-sym">
                             <b>{s.name}</b>
-                            <span className="mute">{g.market === 'ungraded' ? `${marketLabel(s.market)} · ` : ''}{s.timeframe}{s.latest ? ` · ${verdictWord(s.latest.verdict)}`
+                            <span className="mute">{showsKind(s) && <span className="ts-kind" data-kind={s.kind}>{KIND_LABEL[s.kind!]}</span>}{g.market === 'ungraded' ? `${marketLabel(s.market)} · ` : ''}{s.timeframe}{s.latest ? ` · ${verdictWord(s.latest.verdict)}`
                               : s.latest_batch ? ` · ${s.latest_batch.verdict_word ? verdictWord(s.latest_batch.verdict_word) : 'tested'} on ${s.latest_batch.universe}${s.latest_batch.gates_total ? ` · ${s.latest_batch.gates_passed}/${s.latest_batch.gates_total}` : ''}`
                               : ' · not tested'}</span>
                           </span>

@@ -8,7 +8,7 @@ import { EquityChart } from '../components/EquityChart'
 import { MetricTiles } from '../desk/ReportVisuals'
 import '../desk/report.css'
 import { MonteCarlo, type McSubject } from '../components/MonteCarlo'
-import { GateList, Notice, Skeleton, VerdictSeal } from '../components/ui'
+import { GateList, Info, Notice, Skeleton, VerdictSeal } from '../components/ui'
 import { fmtDate, fmtNum, fmtSigned, tickerOf, tone } from '../lib/format'
 import { Targets } from './Targets'
 
@@ -66,10 +66,9 @@ function Overview({ job, tz, onRefresh }: { job: BatchJob; tz: string; onRefresh
       {d.equity.length > 1
         ? <EquityChart equity={d.equity} cut={null} tz={tz} label="Out-of-sample, all stocks pooled" />
         : <Notice title="No pooled path">Fewer than two exits out of sample.</Notice>}
-      <p className="mute ts-note">
-        The line is an account of 100 taking every stock's out-of-sample trades in exit order, each risking {fmtNum(d.risk_pct, 2)}% of the account.
-        Positions that overlap in time are not modelled, so read its swings, not its level. The drawdown gate uses this path; 2× costs uses each stock's own 2×-cost run.
-      </p>
+      <p className="mute ts-note">Pooled path, account of 100.
+        <Info label="How this path is built">The line is an account of 100 taking every stock's out-of-sample trades in exit order, each risking {fmtNum(d.risk_pct, 2)}% of the account.
+        Positions that overlap in time are not modelled, so read its swings, not its level. The drawdown gate uses this path; 2× costs uses each stock's own 2×-cost run.</Info></p>
     </>
   )
 }
@@ -89,11 +88,10 @@ function Demo({ demo, tz }: { demo: BatchDemo; tz: string }) {
         { label: 'Trades taken', value: String(demo.taken), note: demo.skipped ? `${demo.skipped} skipped, no room` : 'none skipped' },
       ]} />
       {demo.curve.length > 1 && <EquityChart equity={demo.curve} cut={null} tz={tz} label={`Demo account, ${demo.currency}`} />}
-      <p className="mute ts-note">
-        One account starting at {money(demo.currency, demo.start)}, taking the out-of-sample trades of every stock in time order under config/risk.yaml:
+      <p className="mute ts-note">One account, out-of-sample trades of every stock in time order.
+        <Info label="How the demo account works">One account starting at {money(demo.currency, demo.start)}, taking the out-of-sample trades of every stock in time order under config/risk.yaml:
         1% risk a trade, 20% max position, 5% max open risk, the stock bucket cap and no borrowing. Sized on the balance at entry in whole lots; a trade with no room left is skipped.
-        Not modelled: the daily loss stop and the same-cluster limit. The drawdown halt is shown, not applied.
-      </p>
+        Not modelled: the daily loss stop and the same-cluster limit. The drawdown halt is shown, not applied.</Info></p>
     </section>
   )
 }
@@ -230,9 +228,8 @@ function Scatter({ trades }: { trades: BatchTrade[] }) {
         ))}
       </svg>
       <p className="mute ts-note">
-        The vertical line is the stop at -1R, the horizontal one +1R. {fmtNum(losers.length ? (100 * ranFirst) / losers.length : 0, 0)}% of losers were
-        +1R up before they lost: a break-even stop at +1R would have saved them, at the cost of some winners. Winners gave back {num(gaveBack, 2)}R on
-        average from their best point to the exit{gaveBack !== null && gaveBack > 1 ? ': a tighter target or a trailing stop may keep more' : ''}.
+        {fmtNum(losers.length ? (100 * ranFirst) / losers.length : 0, 0)}% of losers were +1R up before they lost. Winners gave back {num(gaveBack, 2)}R on average from their best point to the exit.
+        <Info label="How to read this chart">The vertical line is the stop at -1R, the horizontal one +1R. A break-even stop at +1R would have saved the losers that were +1R up, at the cost of some winners{gaveBack !== null && gaveBack > 1 ? '. Winners gave back a lot: a tighter target or a trailing stop may keep more' : ''}.</Info>
       </p>
     </figure>
   )
@@ -279,10 +276,9 @@ function Analysis({ job, trades }: { job: BatchJob; trades: BatchTrade[] | undef
         {trades ? <Scatter trades={trades} /> : <Skeleton h={300} />}
       </div>
       {BREAKDOWNS.map(([k, t, l]) => <Breakdown key={k} title={t} rows={d.breakdown[k] ?? []} label={l} />)}
-      <p className="mute ts-note bd-wide">
-        Buckets with few trades are noise: a bar on 10 trades says little. Look for a pattern across buckets (a price band, a holding time,
-        an exit type that always loses) before changing a rule, then change one thing and run the batch again.
-      </p>
+      <p className="mute ts-note bd-wide">Few trades in a bucket is noise.
+        <Info label="How to use the buckets">Buckets with few trades are noise: a bar on 10 trades says little. Look for a pattern across buckets (a price band, a holding time,
+        an exit type that always loses) before changing a rule, then change one thing and run the batch again.</Info></p>
     </div>
   )
 }
@@ -305,7 +301,7 @@ export function BatchDetail({ job, label, tz, ids, onOpen, stocks, stockCount, o
       id: `batch-${job.job_id}`, ran_at: job.started, name: job.name, symbol: label, tf: job.tf,
       period: `${job.start ?? ''} → ${last ? fmtDate(last, tz) : ''}`, cut: Number.isFinite(cut) ? cut : null,
       costs: job.costs ?? { buy_fee_pct: 0, sell_fee_pct: 0, slippage_bps: 0, lot_size: 0 },
-      trades: [...tq.data.is_r.map((r) => ({ r, entry_time: 0 })), ...t.map((x) => ({ r: x.r, entry_time: x.entry_time }))],
+      trades: [...tq.data.is_r.map((r) => ({ r, entry_time: 0 })), ...t.map((x) => ({ r: x.r, entry_time: x.entry_time, score: x.score ?? null }))],
     }
   }, [tq.data, job, label, tz])
 
@@ -331,14 +327,14 @@ export function BatchDetail({ job, label, tz, ids, onOpen, stocks, stockCount, o
           </button>
         ))}
       </div>
-      <div className="tests-panel" role="tabpanel" id={`bd-panel-${at}`} aria-labelledby={`bd-tab-${at}`} tabIndex={0}>
+      <div key={at} className="tests-panel" role="tabpanel" id={`bd-panel-${at}`} aria-labelledby={`bd-tab-${at}`} tabIndex={0}>
         {tq.error && wantTrades && !tq.data ? <Notice title="Trades did not load">{tq.error.message}</Notice>
           : tab === 'Overview' ? <Overview job={job} tz={tz} onRefresh={onRefresh} />
           : tab === 'Performance summary' ? <Perf job={job} />
           : tab === 'Stocks' ? stocks
           : loading ? <div className="tests-skel"><Skeleton h={54} /><Skeleton h={260} /></div>
           : tab === 'List of trades' ? <Trades trades={tq.data!.trades} tz={tz} ids={ids} onOpen={onOpen} />
-          : tab === 'Monte Carlo' ? <MonteCarlo bt={subject!} tz={tz} load={(s) => api.batchMonteCarlo(job.job_id, s)} />
+          : tab === 'Monte Carlo' ? <MonteCarlo bt={subject!} tz={tz} load={(o) => api.batchMonteCarlo(job.job_id, o)} />
           : <Analysis job={job} trades={tq.data?.trades} />}
       </div>
     </>

@@ -5,7 +5,8 @@ import { api, useQuery, type QuantMeta, type QuantSeasonality } from '../api'
 import { Select } from '../components/Select'
 import { bucketOf } from '../heatmap/scale'
 import { fmtPct, tone } from '../lib/format'
-import { BarChart, LineChart, MONTHS, Panel, Pick, Ready } from './charts'
+import { Info, More } from '../components/ui'
+import { BarChart, LineChart, MONTHS, Panel, PanelSkeletons, Pick, Ready } from './charts'
 import { fmtDay, pct, saved } from './format'
 
 const YEARS = [10, 15, 20, 30] as const
@@ -42,7 +43,7 @@ function Body({ s }: { s: QuantSeasonality }) {
     <>
       <Tiles s={s} />
       <div className="q-grid is-two">
-        <Panel title="Typical year vs this year" aside={<span className="q-src">% change from the previous year's last close</span>}>
+        <Panel title="Typical year vs this year" info={<Info label="About this chart">% change from the previous year's last close. Hover for a date.</Info>}>
           <LineChart h={280} xDomain={[1, 365]} xTicks={MONTH_START} xFmt={(d) => MONTHS[MONTH_START.indexOf(d)]} yFmt={(v) => fmtPct(v, 0)}
             lines={[{ key: 'avg', label: `Average ${span}`, cls: 'is-s1', pts: avg }, { key: 'now', label: String(s.current), cls: 'is-s2', pts: s.path.now }]}
             label={`${s.name}: the average year of ${span} against ${s.current}. ${s.current} is at ${fmtPct(s.ytd)}; the average year was at ${fmtPct(s.seasonal_today)} by this date.`}
@@ -50,10 +51,10 @@ function Body({ s }: { s: QuantSeasonality }) {
             tip={(x, [a, n]) => <>{dayOfYear(x)} · average {span} <b>{fmtPct(a)}</b>{n !== null && <> · {s.current} <b>{fmtPct(n)}</b></>}</>} />
           <p className="q-keyline" aria-hidden="true"><i className="q-key is-s1" />Average {span} <i className="q-key is-s2" />{s.current}</p>
         </Panel>
-        <Panel title="Average return by month" aside={<span className="q-src">{span}</span>}>
+        <Panel title="Average return by month" info={<Info label="About this chart">Average over {span}. Hover a month for how often it was positive.</Info>}>
           <BarChart h={280} fmt={(v) => fmtPct(v, 1)} label={`Average monthly return of ${s.name}, ${span}. Best: ${LONG[s.best]} ${fmtPct(s.by_month[s.best].avg)}. Worst: ${LONG[s.worst]} ${fmtPct(s.by_month[s.worst].avg)}.`}
             bars={s.by_month.map((m, i) => ({ label: MONTHS[i], value: m.avg, cls: (m.avg ?? 0) >= 0 ? 'is-up' : 'is-dn', mark: i === s.month - 1 ? 'now' : undefined }))}
-            idle="Hover a month for how often it was positive"
+            idle="Hover a month"
             tip={(i) => <>{LONG[i]} · average <b>{fmtPct(s.by_month[i].avg)}</b> · positive in {s.by_month[i].pos} of {s.by_month[i].n} years</>} />
         </Panel>
         <Panel title="Monthly returns by year, %" cls="q-scroll-x">
@@ -69,14 +70,16 @@ function Body({ s }: { s: QuantSeasonality }) {
             </tbody>
           </table>
         </Panel>
-        <Panel title="Day of the week" aside={<span className="q-src">Average daily move, {span}</span>}>
+        <Panel title="Day of the week" info={<Info label="About this chart">Average daily move, {span}. Hover a day for how often it closed higher.</Info>}>
           <BarChart h={240} fmt={(v) => fmtPct(v, 2)} label={`Average daily return of ${s.name} by weekday, ${span}.`}
             bars={s.dow.map((d) => ({ label: DAYS[d.day], value: d.avg, cls: d.avg >= 0 ? 'is-up' : 'is-dn' }))}
-            idle="Hover a day for how often it closed higher"
+            idle="Hover a day"
             tip={(i) => <>{DAYS[s.dow[i].day]} · average <b>{fmtPct(s.dow[i].avg, 3)}</b> · closed higher {pct(s.dow[i].pos, 0)} of {s.dow[i].n.toLocaleString('en-US')} days</>} />
         </Panel>
       </div>
-      <p className="q-note is-foot">Averages use full calendar years only ({span}); {s.current} is shown beside them. A past pattern is a description, not a forecast: check the share of positive years before leaning on an average. Source: Yahoo daily closes.</p>
+      <div className="q-foot"><More label="Method and caveats">
+              <p>Averages use full calendar years only ({span}); {s.current} is shown beside them. A past pattern is a description, not a forecast: check the share of positive years before leaning on an average. Source: Yahoo daily closes.</p>
+      </More></div>
     </>
   )
 }
@@ -119,7 +122,7 @@ function Compare({ a, b }: { a: QuantSeasonality; b: QuantSeasonality }) {
         </Panel>
       </div>
       <div className="q-grid is-two">
-        <Panel title={`Typical year: ${a.key} vs ${b.key}`} aside={<span className="q-src">% change from the previous year's last close</span>}>
+        <Panel title={`Typical year: ${a.key} vs ${b.key}`} info={<Info label="About this chart">% change from the previous year's last close. Hover for a date.</Info>}>
           <LineChart h={280} xDomain={[1, 365]} xTicks={MONTH_START} xFmt={(d) => MONTHS[MONTH_START.indexOf(d)]} yFmt={(v) => fmtPct(v, 0)}
             lines={[{ key: 'a', label: `${a.key} ${spanA}`, cls: 'is-s1', pts: a.path.avg.map((v, i): [number, number] => [i + 1, v]) },
                     { key: 'b', label: `${b.key} ${spanB}`, cls: 'is-s3', pts: b.path.avg.map((v, i): [number, number] => [i + 1, v]) }]}
@@ -128,7 +131,7 @@ function Compare({ a, b }: { a: QuantSeasonality; b: QuantSeasonality }) {
             tip={(x, [p, q]) => <>{dayOfYear(x)} · {a.key} <b>{fmtPct(p)}</b> · {b.key} <b>{fmtPct(q)}</b></>} />
           <p className="q-keyline" aria-hidden="true"><i className="q-key is-s1" />{a.key} {spanA} <i className="q-key is-s3" />{b.key} {spanB}</p>
         </Panel>
-        <Panel title="Average return by month" aside={<span className="q-src">% positive = share of years the month closed up</span>}>
+        <Panel title="Average return by month" info={<Info label="About this chart">% positive = share of years the month closed up.</Info>}>
           <table className="table q-heat num">
             <thead><tr><th scope="col">Month</th><th scope="col" className="r">{a.key}</th><th scope="col" className="r">% positive</th><th scope="col" className="r">{b.key}</th><th scope="col" className="r">% positive</th></tr></thead>
             <tbody>
@@ -148,7 +151,9 @@ function Compare({ a, b }: { a: QuantSeasonality; b: QuantSeasonality }) {
           </table>
         </Panel>
       </div>
-      <p className="q-note is-foot">Each market averages its own full years ({a.key} {spanA}, {b.key} {spanB}). "Move together" uses the monthly returns of the years both have, in each market's own currency. Below: {a.name} in full.</p>
+      <More label="Method and caveats">
+              <p>Each market averages its own full years ({a.key} {spanA}, {b.key} {spanB}). "Move together" uses the monthly returns of the years both have, in each market's own currency. Below: {a.name} in full.</p>
+      </More>
     </section>
   )
 }
@@ -176,7 +181,7 @@ export function Seasonality({ meta }: { meta: QuantMeta }) {
           options={[{ value: '', label: 'Compare with…' }, ...meta.assets.filter((a) => a.key !== asset).map((a) => ({ value: a.key, label: a.name, hint: a.group }))]} />
         <span className="q-tools-name">{name(asset)}{vs && <> vs {name(vs)}</>}</span>
       </div>
-      <Ready q={q} h={420}>{(s) => (
+      <Ready q={q} h={420} fallback={<><div className="q-tiles"><PanelSkeletons n={4} blocks={[40]} /></div><div className="q-grid is-two"><PanelSkeletons n={2} blocks={[160]} /></div></>}>{(s) => (
         <>
           {vs && <Ready q={qb} h={360} failed={`${vs} did not load`}>{(b) => <Compare a={s} b={b} />}</Ready>}
           <Body s={s} />

@@ -1,13 +1,13 @@
 ---
 type: strategy
-status: spec
+status: backtesting
 market: idx
 symbols: [IDX:BBCA, IDX:BBRI, IDX:BMRI, IDX:TLKM, IDX:ASII]
 timeframe: 1d
-yaml: strategies/idx-elliott-abc-pullback.yaml
+yaml: strategies/idx-elliott-abc-pullback-v2.yaml
 tags: [strategy, swing, idx, elliott, harmonic, abcd]
 source: claude
-updated: 2026-11-25
+updated: 2026-11-26
 ---
 # IDX Elliott ABC Pullback
 
@@ -56,3 +56,19 @@ Change one thing at a time.
 - Pivot size `n` in `abcd` (5 now). A larger `n` gives bigger legs and fewer signals.
 - Trend filter: swap `ma50 > ma200` for `close > ma200`, or drop it.
 - Stop: 2.5 ATR now. Try 2 or 3 ATR.
+
+## v2 (2026-11-26): re-concept for IDX (D-076)
+- 2026-11-26 · v2 · the trigger is kept; around it: three reasons must all hold (uptrend, bar closes up, breadth over 50%), 3 ATR stop, no target, 40-session hold. Why: [[2026-11-26 Why known setups fail on IDX]]
+  (the market's breadth decides whether a long entry pays; tight stops and fixed targets sell IDX's few large winners).
+- v1 archived (Tester archive, restorable). All IDX (838 stocks), swing, junk filter on, OOS = last 30% of each stock.
+
+| Version | Job | OOS trades | Win % | Exp R (OOS / IS) | PF | Pooled DD | Pooled return | MC median | Demo account | 2x costs R | Gates | Grade |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| v1 | `cb3fd3b174b0` | 323 | 43.7 | -0.154 / -0.053 | 0.73 | 47.4% | -40.3% | -40.6% | -3.4% | -0.149 | 1/6 | F |
+| v2 | `572d5ae69641` | 77 | 28.6 | 0.226 / 0.179 | 1.36 | 18.0% | +15.6% | +13.5% | +15.3% | 0.147 | 5/6 | C |
+
+What we learned (v2):
+- Demo account -3.4% → +15.3% (drawdown 15.5% → 4.8%); out-of-sample expectancy -0.154R → 0.226R on 323 → 77 trades; grade F → C.
+- Failed gates now: min_trades. By entry year: 2024 0.79R (7), 2025 0.48R (52), 2026 -0.72R (18).
+- Only 77 out-of-sample trades: the market filter keeps it out of a falling market, so the sample is thin. Read the grade with that in mind.
+- Candidate only: the design was chosen with out-of-sample results in view (see the research note). No forward test yet. Tick size not modelled.

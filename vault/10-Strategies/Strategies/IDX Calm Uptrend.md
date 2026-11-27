@@ -4,10 +4,10 @@ status: backtesting
 market: idx
 symbols: [IDX:BBCA, IDX:BBRI, IDX:BMRI, IDX:TLKM, IDX:ASII]
 timeframe: 1d
-yaml: strategies/idx-calm-uptrend.yaml
+yaml: strategies/idx-calm-uptrend-v2.yaml
 tags: [strategy, trend, idx]
 source: claude
-updated: 2026-11-25
+updated: 2026-11-26
 ---
 # IDX Calm Uptrend
 
@@ -54,3 +54,40 @@ winners to pay for many small losses.
 
 ## Next
 Rerun after tick size is modelled. Do not tune `atr_rank_max` or `stretch_max` on a pool that is below the gates.
+
+## v2 (2026-11-26): at least 3 of 6 strength checks, kept beside v1 (D-075)
+- 2026-11-26 · v2 · one change: five checks join the CMF one and at least 3 of the 6 must hold (`min_score` 0 → 3).
+  Rules and exits are v1's. Asked by Rassam: drop trades with only 1-2 confluences matched and lift the grade.
+- Picked in-sample only (1,403 trades of batch `1db5ebd8c189`, rebuilt with entry-bar features): 20%+ above the 200-day
+  +0.42R vs +0.03R; 120-day gain over 30% +0.41R vs +0.03R; 200-day up 3.5% in 20 sessions +0.37R vs +0.05R; Bollinger
+  width off its lowest quarter +0.33R vs +0.06R; up 1.6%+ on the day +0.24R vs -0.02R; CMF above 0 +0.26R vs +0.08R.
+- v1 was archived, then restored the same day: Rassam's main concern is the return, and v1's pooled return is higher.
+  v1 stays the main file; v2 (`strategies/idx-calm-uptrend-v2.yaml`) is the lower-drawdown variant. Method and the other strategies: [[2026-11-26 IDX strategy refit, confluence floor]].
+
+| Version | Job | OOS trades | Win % | Exp R (OOS / IS) | PF | Pooled DD | Pooled return | MC median | Demo account | 2x costs R | Gates | Grade |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| v1 | `1db5ebd8c189` | 714 | 19.3 | 0.128 / 0.161 | 1.37 | 29.7% | +116.9% | +110.8% | +21.4% | 0.079 | 4/6 | D |
+| v2 | `45f6ed64038e` | 291 | 19.2 | 0.170 / 0.374 | 1.48 | 22.0% | +52.2% | +49.9% | +39.0% | 0.255 | 5/6 | C |
+
+All IDX (838 stocks), swing, 1d, from 2018-01-01, junk filter on, OOS = last 30% of each stock.
+
+What we learned (v2):
+- Better per trade and shallower, not more often right: expectancy and drawdown improved, the win rate stayed at 19%.
+- The pooled return and the Monte Carlo median fell by more than half because 423 small-winner trades are gone. On one
+  account with the risk limits the return rose, since v1 could never hold all its trades at once.
+- v2 fails OOS/IS (0.45): its in-sample figure is inflated by the selection. It is a candidate chosen after two
+  out-of-sample looks (this set, and the shared 5-check set at +0.27R on 175 trades in a filter estimate).
+- Still one year: 2025 +0.51R, 2024 +0.08R, 2026 -0.22R. 23% of stocks positive, median stock -0.30R: capped at C.
+- Do not trade it yet. Next: a forward test; tick size is not modelled.
+
+**2026-11-26, later (D-076):** Rassam made the rule exact: the gain that must not fall is the demo account's (one
+Rp 100 M account under `config/risk.yaml`). On that account v2 made +39.0% against v1's +21.4% with the same 8.6%
+drawdown, so v2 is the main file again and v1 is back in the Tester archive.
+
+## v3 (2026-11-27): only stocks up more than 26.9% over a year (D-084)
+v3 = v2 plus ONE rule, `roc(close, 252) > 26.9` (in-sample tercile cut; [[2026-11-27 Quant anomalies on IDX]]). Real
+All IDX batch `8c423e15d574`, junk filter on: 213 out-of-sample trades at +0.32R (v2: 291 at +0.17R), all six gates
+pass (v2: 5 of 6), demo account +54.6% with a 6.5% drawdown (v2: +39.0%, 8.6%). Grade C, score 70.3 (v2 49.2), capped
+by the share of winning stocks (38 of 140). v2 is archived in the Tester (restorable). The filter was picked after an
+out-of-sample look, so this run is a further look; a forward test decides.
+

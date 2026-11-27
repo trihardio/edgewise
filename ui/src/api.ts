@@ -37,6 +37,8 @@ export interface Spark { symbol: string; points: number[]; prev_close: number | 
 export interface ArchivedStrategy { spec: string; file: string; name: string; deleted_at: number | null; targets: number; blocked: string[] }
 export interface Strategy {
   path: string; name: string; market: Market; symbols: string[]; timeframe: string; status: string
+  /** The YAML's `kind:` (or swing on daily bars, intraday below): the Tester's label and the Brief pick list it feeds. */
+  kind?: 'swing' | 'intraday' | 'bagger'
   /** Plain-English rules (the YAML's `summary:`, or one written from the rules when `summary_auto`). Optional: older servers omit it. */
   summary?: string; summary_auto?: boolean
   /** has a `params:` grid, so the free Tune can search it */
@@ -121,6 +123,8 @@ export interface BatchDemo {
 export interface BatchTrade {
   symbol: string; entry_time: number; exit_time: number; entry: number; exit: number; pct: number; r: number
   bars: number; reason: string; mfe_r: number | null; mae_r: number | null; value_traded: number | null
+  /** confluences matched at entry; missing or null on batches run before it was saved */
+  score?: number | null
 }
 export interface Gate { threshold: number | boolean | null; value: number | null; pass: boolean }
 export type Stats = Record<string, number | null | Record<string, number>>
@@ -158,10 +162,29 @@ export interface Backtest extends BacktestSummary {
   /** the strategy's own targets, measured on the out-of-sample trades */
   targets?: TargetResult[]
 }
+export type McModel = 'bootstrap' | 'scenario' | 'block'
+export interface McInputs {
+  model: McModel
+  win_rate?: { dist: string; a: number; b: number; p5: number; p50: number; p95: number }
+  trades?: { dist: string; mean: number; p5: number; p95: number }
+  cost?: { dist: string; low: number; mode: number; high: number; cost_r: number; applied: boolean }
+  outcomes?: string
+  block?: number   // block model: trades copied in runs of this many
+}
+/** Query for the Monte Carlo routes; `seed` left out = the gate's fixed seed. */
+export interface McOpts { scope: 'oos' | 'all'; model?: McModel; minScore?: number; seed?: number }
+const mcQuery = (o: McOpts) => `scope=${o.scope}&model=${o.model ?? 'bootstrap'}&min_score=${o.minScore ?? 0}` + (o.seed === undefined ? '' : `&seed=${o.seed}`)
 /** GET /api/backtests/{id}/monte-carlo. All figures are % change of equity. `runs` is 0 when there are under 2 trades. */
 export interface MonteCarlo {
   scope: 'oos' | 'all'; trades: number; runs: number; seed?: number; risk_pct?: number
   risk_from: string | null; synthetic: boolean
+  /** which simulation ran, the seed it used, and the strong-trades filter (min_score 0 = every trade kept) */
+  model?: McModel; min_score?: number; trades_total?: number; trades_kept?: number
+  filter_available?: boolean; filter_note?: string | null
+  /** what each uncertain input was (scenario model only; plain `{ model: 'bootstrap' }` otherwise) */
+  inputs?: McInputs
+  /** Ljung-Box on the R series in trade order (streaks?) and Jarque-Bera on its tails; null under 30 trades */
+  independence?: { n: number; independent: boolean; note: string; lb: { q: number; p: number; lags: number }; jb: { skew: number; excess_kurtosis: number; p: number } } | null
   dd?: { p50: number; p95: number; limit: number; pass: boolean }
   final?: { p5: number; p50: number; p95: number }
   p_loss_pct?: number
@@ -298,6 +321,27 @@ export interface QuantModels {
     tails: { sd: number; move: number; seen: number; jump: number; normal: number }[]; worst: number; worst_date: string
   }
 }
+/** GET /api/quant/diagnostics: time-series tests on an asset's last 1,500 daily closes (quant/diagnostics.py). */
+export interface QuantTestP { stat: number | null; p: number | null }
+export interface QuantDiagnostics {
+  key: string; name: string; n: number; since: string; asof: string
+  regime: 'trending' | 'mean-reverting' | 'random walk'
+  adf_price: QuantTestP & { lags: number; crit5: number; unit_root: boolean }
+  adf_returns: QuantTestP & { unit_root: boolean }
+  lb_returns: { q: number; p: number; lags: number; structure: boolean }
+  lb_squared: { q: number; p: number; lags: number; structure: boolean }
+  jb: QuantTestP & { skew: number; excess_kurtosis: number; normal: boolean }
+  vr: { q: number; vr: number; z: number; p: number }[]
+  hurst: number | null
+  readings: { test: string; result: string; meaning: string }[]
+}
+/** GET /api/quant/coint: Johansen on 2-6 symbols (Engle-Granger too for a pair). */
+export interface QuantCoint {
+  symbols: string[]; assets: string[]; since: string; asof: string; n: number; lags: number; rank: number
+  trace: { r: number; stat: number; crit95: number }[]; max_eig: { r: number; stat: number; crit95: number }[]
+  rank_by_lags: Record<string, number>; weights: number[]; half_life: number | null; spread_z: number | null
+  engle_granger?: { cointegrated: boolean; y_on_x: { p: number; beta: number; half_life: number | null }; x_on_y: { p: number; beta: number; half_life: number | null } }
+}
 /** GET /api/quant/meanrev: mean reversion of a volatility index. `forecast` bands are the 10th and 90th percentiles. */
 export interface QuantMeanRev {
   key: string; since: string; asof: string; n: number; last: number; mean: number; half_life_days: number; z: number; in_21: number
@@ -359,6 +403,14 @@ export interface RangeSize {
   stop_pct: number; risk_pct_asked: number; risk_pct_used: number; risk_per_trade_pct: number; max_position_pct: number
   risk_amount: number; rows: RangeSizeRow[]; checks: { id: string; label: string; pass: boolean; value: number; limit: number }[]
   ok: boolean; not_checked: string[]
+}
+/** IDX sectors: shares are fractions (0.2 = 20%); contribution windows are `full`, a year, `last20`, `last60`, each with a `market` total. */
+export interface QuantSectors {
+  asof: string; weights: Record<string, Record<string, number>>; contribution: Record<string, Record<string, number>>
+  variance_share: Record<string, number>; top_stocks: { ticker: string; variance_share: number; weight: number; sector: string }[]
+  top_stocks_total: number; breadth: { all: { share: number; stocks: number }; sectors: Record<string, { share: number; stocks: number }> }
+  validation: { sessions: number; corr: number; tracking_error_ann_pct: number; mean_diff_ann_pct: number; cum_recon_pct: number; cum_index_pct: number }
+  beta_updown: Record<string, { beta: number; best_days_pct: number; worst_days_pct: number }>; sources: string[]; notes: string[]
 }
 export interface QuantCountries {
   source: string; updated: string | null; countries: { code: string; name: string }[]
@@ -512,7 +564,7 @@ export interface Snapshot {
 
 // GET /api/brief: the IDX end-of-day brief, built by code from free data with no AI (src/edgewise/brief/build.py).
 // Everything in it was known at 16:30 Jakarta on `date`. Picks are a ranked watchlist with measured odds: paper only.
-export type BriefKind = 'intraday' | 'swing'
+export type BriefKind = 'intraday' | 'swing' | 'bagger'
 export type BriefTier = 'priority' | 'speculative' | 'wait' | 'defensive'
 export interface BriefLevel { price: number; why: string; pct: number } // pct: distance from the close
 export interface BriefCandle { t: number; o: number; h: number; l: number; c: number; v?: number } // t: unix s, UTC midnight of the session
@@ -572,6 +624,8 @@ export interface Brief {
   index: {
     name: string; close: number; change_pct: number; high: number; low: number; ma20: number; ma50: number; bias: string
     supports: BriefLevel[]; resistances: BriefLevel[]; scenario: string; atr_pct: number | null
+    /** IHSG time-series tests (brief/build.py index_behaviour); absent in briefs saved before 2026-11-27 */
+    behaviour?: { regime: string; hurst: number | null; returns_autocorr: boolean; lb_p: number; vol_clusters: boolean; excess_kurtosis: number; vol20_pct: number; vol_rank_pct: number | null; vol_state: "high" | "normal" | "low" | null; sessions: number } | null
     range_next: Record<string, number | null> // low50, high50, low80, high80: bounds for the next session
     up_rate_all: number | null; up_rate_sessions: number
     candles: BriefCandle[]; ma20_line: (number | null)[]; ma50_line: (number | null)[]
@@ -626,7 +680,9 @@ export interface StockFlowRow { date: string; net: number; buy: number; sell: nu
 export interface StockSetupRow { name: string; spec: string; tf: string; kind: BriefKind; grade: Grade | null; eligible: boolean; oos_trades: number | null
   oos_expectancy_r: number | null; tested_on: string | null; why: string; fired: boolean | null; error: string | null }
 /** A table the backend lays out itself (company, ownership, financials): the UI draws it as given. */
-export interface StockTable { title: string; note?: string; columns: string[]; rows: (string | number | null)[][] }
+export interface StockTable { title: string; note?: string; columns: string[]; rows: (string | number | null)[][]
+  /** Text columns: left-align every cell (a table of sentences, not of figures). */
+  prose?: boolean }
 export interface StockSection { headline?: string; tone?: PackTone; as_of?: string; flags?: string[]; about?: string
   tiles?: { label: string; value: string; note?: string }[]; tables?: StockTable[]; notes?: string[] }
 export interface StockAction { date: string; title: string; kind: string; note?: string; value?: string }
@@ -634,6 +690,10 @@ export interface StockLinkSide { days: number; ihsg_avg_pct: number; stock_avg_p
 export interface StockAnalysis {
   symbol: string; ticker: string; name: string; as_of: string; built_at: string; stale: boolean; errors: string[]; sources: string[]
   /** How the stock moved with the IHSG over the last 250 sessions (absent on analyses saved before 2026-11-26). */
+  /** time-series tests on the stock's own closes (research/stock.py statistics); null under 250 sessions */
+  statistics?: { from: string; sessions: number; regime: QuantDiagnostics['regime']; hurst: number | null; vr: QuantDiagnostics['vr']
+    lb_returns: QuantDiagnostics['lb_returns']; lb_squared: QuantDiagnostics['lb_squared']; jb: QuantDiagnostics['jb']
+    readings: QuantDiagnostics['readings']; fits: string; flat_share: number; stale_warning: boolean } | null
   market_link?: { sessions: number; beta: number; corr: number; r2: number; own_noise_pct: number; per_1pct: number; from: string
     ihsg_down: StockLinkSide | null; ihsg_up: StockLinkSide | null } | null
   summary: { bias: string; tone: PackTone; score: number | null; max: number | null; insights: { title: string; text: string; tone: PackTone }[]
@@ -655,6 +715,10 @@ export interface StockAnalysis {
   brokers?: { date: string; rows: { code: string; name: string; value: number; share_pct: number; freq: number | null }[]; note: string } | null
   pack: ResearchPack | null
   company: StockSection | null; ownership: StockSection | null; financials: StockSection | null
+  /** Where the profit came from, claims ahead of the shareholder, a checklist score (absent on analyses saved before 2026-11-26). */
+  quality?: StockSection | null
+  /** Action by price band, from closed daily bars (absent on analyses saved before 2026-11-26). */
+  bands?: (StockTable & { now: string }) | null
   actions: (StockSection & { upcoming: StockAction[]; history: StockAction[]; kinds: string[] }) | null
   unavailable: { panel: string; why: string; needs: string }[]
 }
@@ -769,14 +833,17 @@ export const api = {
     heston: (asset: string) => request<QuantHeston>(`/api/quant/heston?asset=${encodeURIComponent(asset)}`),
     models: (asset: string) => request<QuantModels>(`/api/quant/models?asset=${encodeURIComponent(asset)}`),
     meanrev: (index: string) => request<QuantMeanRev>(`/api/quant/meanrev?index=${encodeURIComponent(index)}`),
+    diagnostics: (asset: string) => request<QuantDiagnostics>(`/api/quant/diagnostics?asset=${encodeURIComponent(asset)}`),
+    coint: (symbols: string, years: number) => request<QuantCoint>(`/api/quant/coint?symbols=${encodeURIComponent(symbols)}&years=${years}`),
     macro: () => request<QuantMacro>('/api/quant/macro'),
     gex: (asset: string) => request<QuantGex>(`/api/quant/gex?asset=${encodeURIComponent(asset)}`),
     countries: () => request<QuantCountries>('/api/quant/countries'),
+    sectors: () => request<QuantSectors>('/api/quant/sectors'),
     calendar: () => request<QuantCalendar>('/api/quant/calendar'),
   },
   atlas: () => request<Atlas>('/api/atlas'),
-  monteCarlo: (id: string, scope: 'oos' | 'all') =>
-    request<MonteCarlo>(`/api/backtests/${encodeURIComponent(id)}/monte-carlo?scope=${scope}`),
+  monteCarlo: (id: string, o: McOpts) =>
+    request<MonteCarlo>(`/api/backtests/${encodeURIComponent(id)}/monte-carlo?${mcQuery(o)}`),
   runBacktest: (body: { spec: string; symbol?: string | null; tf?: string | null; start?: string | null; oos?: number }) =>
     post<Backtest>('/api/backtests', body),
   improveStrategy: (body: { spec: string; symbol?: string | null; tf?: string | null; start?: string | null }) =>
@@ -803,8 +870,8 @@ export const api = {
     }),
   batchJob: (id: string) => request<BatchJob>(`/api/backtests/batch/${encodeURIComponent(id)}`),
   batchTrades: (id: string) => request<{ trades: BatchTrade[]; is_r: number[] }>(`/api/backtests/batch/${encodeURIComponent(id)}/trades`),
-  batchMonteCarlo: (id: string, scope: 'oos' | 'all') =>
-    request<MonteCarlo>(`/api/backtests/batch/${encodeURIComponent(id)}/monte-carlo?scope=${scope}`),
+  batchMonteCarlo: (id: string, o: McOpts) =>
+    request<MonteCarlo>(`/api/backtests/batch/${encodeURIComponent(id)}/monte-carlo?${mcQuery(o)}`),
   batchJobs: () => request<{ jobs: BatchListRow[] }>('/api/backtests/batch'),
   plan: (body: PlanRequest) => post<Plan>('/api/plan', body),
   bots: () => request<{ bots: Bot[] }>('/api/bots'),

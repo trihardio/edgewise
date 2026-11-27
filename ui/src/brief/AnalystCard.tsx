@@ -4,6 +4,7 @@
 // saved per stock (brief/analyst.ts) and comes back after a tab switch or a reload, with its date.
 import { useState } from 'react'
 import type { Bot, StockAnalysis } from '../api'
+import { Info } from '../components/ui'
 import { Activity } from '../desk/Activity'
 import { AnswerView } from '../desk/Report'
 import { fmtDuration, stopRun, update, useDesk, useElapsed, type Run } from '../desk/runs'
@@ -57,7 +58,7 @@ export function AnalystCard({ a, bots }: { a: StockAnalysis; bots: Bot[] | undef
     : null
   const when = run?.status === 'done' ? 'just now' : saved ? new Date(saved.finished).toLocaleString([], { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : ''
   return (
-    <Section title="Research Analyst" aside="AI · runs on your Claude plan">
+    <Section title="Research Analyst" aside="AI · your Claude plan">
       {run?.status === 'running' ? <Working run={run} bots={bots} />
         : run?.status === 'error' ? (
           <div className="sa-ai-run">
@@ -84,7 +85,7 @@ export function AnalystCard({ a, bots }: { a: StockAnalysis; bots: Bot[] | undef
         </>
       ) : !run ? (
         <div className="sa-ai-empty">
-          <p className="mute selectable">{FORECAST}</p>
+          <p className="mute selectable">Several model calls, a few minutes, on your Claude plan. <Info label="What the run does">{FORECAST}</Info></p>
           {runBtn(`Run the Research Analyst on ${a.ticker}`, true)}
         </div>
       ) : null}

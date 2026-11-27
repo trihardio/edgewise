@@ -1,6 +1,7 @@
 // Brief section 10: the scorecard (measured record of the range bands, the direction call and the picks, in sample
 // against out of sample) and the notes. Filled in by the backtest; until then a short line says so.
 import type { Brief, BriefCost, BriefKind, BriefPeriod, BriefScorecard, BriefTradeStats } from '../api'
+import { Info, More } from '../components/ui'
 import { Checklist } from '../desk/ReportVisuals'
 import { fmtNum, GATE_LABELS } from '../lib/format'
 import { COST_LABEL, gateWords, KIND_LABEL, pct, rate } from './fmt'
@@ -52,7 +53,9 @@ const statCells = (s?: BriefTradeStats): string[] =>
 function PickRecords({ sc }: { sc: BriefScorecard }) {
   return (
     <section className="rep-card" aria-label="Pick records by cost model">
-      <header className="rep-card-head"><h3>Pick records</h3><span className="mute">by cost model</span></header>
+      <header className="rep-card-head"><h3>Pick records
+        <Info label="About these pick records">The pick records and gates belong to the retired ranking rules (weak closers with inflow, the priority tier).
+          They failed, which is why picks now come only from graded strategies; each pick shows its own strategy's record.</Info></h3><span className="mute">by cost model</span></header>
       <div className="bf-scroll">
         <table className="rep-table bf-score bf-score-wide">
           <thead>
@@ -114,8 +117,9 @@ function Forward({ live }: { live: Brief['live'] }) {
   if (!live) {
     return (
       <section className="rep-card" aria-label="Forward test">
-        <header className="rep-card-head"><h3>Forward test</h3></header>
-        <p className="mute">No brief has been scored yet. Each brief written before the next open is scored here once its sessions have traded.</p>
+        <header className="rep-card-head"><h3>Forward test
+          <Info label="How the forward test works">Each brief written before the next open is scored here once its sessions have traded.</Info></h3></header>
+        <p className="mute">No brief has been scored yet.</p>
       </section>
     )
   }
@@ -158,7 +162,7 @@ function Forward({ live }: { live: Brief['live'] }) {
 export function ScorecardSection({ brief }: { brief: Brief }) {
   const sc = brief.scorecard
   const notes = brief.notes.length ? (
-    <ul className="bf-notes mute selectable">{brief.notes.map((n) => <li key={n}>{n}</li>)}</ul>
+    <More label={`Notes (${brief.notes.length})`}><ul className="bf-notes selectable">{brief.notes.map((n) => <li key={n}>{n}</li>)}</ul></More>
   ) : null
   if (!sc) {
     return (
@@ -171,10 +175,6 @@ export function ScorecardSection({ brief }: { brief: Brief }) {
   return (
     <Section title="Scorecard" aside={`built ${sc.built_at.slice(0, 10)}`} bare>
       <Calibration sc={sc} />
-      <p className="mute bf-fine selectable" role="note">
-        The pick records and gates below belong to the retired ranking rules (weak closers with inflow, the priority tier).
-        They failed, which is why picks now come only from graded strategies; each pick shows its own strategy's record.
-      </p>
       <PickRecords sc={sc} />
       <Gates sc={sc} />
       <Forward live={brief.live} />

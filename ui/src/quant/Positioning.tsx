@@ -3,7 +3,8 @@
 import { useState } from 'react'
 import { api, useQuery, type CotDetail, type CotReport, type CotStats, type QuantMeta } from '../api'
 import { tone } from '../lib/format'
-import { LineChart, Panel, Pick, RangeBar, Ready } from './charts'
+import { Info, More } from '../components/ui'
+import { LineChart, Panel, PanelSkeletons, Pick, RangeBar, Ready } from './charts'
 import { fmtDay, fmtInt, fmtMonth, fmtSignedInt, pct, saved } from './format'
 
 const LEAD: Record<string, string> = { legacy: 'noncomm', tff: 'lev_money', disagg: 'm_money' } // the speculative group of each report
@@ -64,14 +65,14 @@ function Body({ d }: { d: CotDetail }) {
       <Panel title={`${d.label} · ${r.name} report`}
         aside={d.reports.length > 1 ? <Pick label="Report" value={which} onChange={setWhich} options={d.reports.map((x, i) => ({ key: i, label: x.name }))} /> : undefined}>
         <p className="q-lead"><b className={`figure num ${tone(lead.net)}`}>{fmtSignedInt(lead.net)}</b>
-          <span>{lead.label}' net position, in contracts · counted {fmtDay(r.asof)} · open interest {fmtInt(r.open_interest)}</span></p>
-        <p className="q-prose">{sentence(lead, d.label)}</p>
+          <span>{lead.label}' net position, in contracts · counted {fmtDay(r.asof)} · open interest {fmtInt(r.open_interest)}{' '}
+          <Info label="In plain words">{sentence(lead, d.label)}</Info></span></p>
       </Panel>
       <Panel title="Positioning by trader group" cls="q-scroll-x"
-        aside={<span className="q-src">Index: 0 = most short in the window, 100 = most long</span>}>
+        info={<Info label="About the index">Index: 0 = most short in the window, 100 = most long.</Info>}>
         <Groups r={r} />
       </Panel>
-      <Panel title="Net position, 3 years" aside={<span className="q-src">Legacy report · contracts, long minus short</span>}>
+      <Panel title="Net position, 3 years" info={<Info label="About this chart">Legacy report, in contracts: long minus short.</Info>}>
         <LineChart h={300} xDomain={[0, n - 1]} xTicks={xTicks} xFmt={(i) => fmtMonth(d.history.dates[i])} yFmt={(v) => `${Math.round(v / 1000)}k`}
           lines={d.history.series.map((s, i) => ({ key: s.key, label: s.label, cls: LINE_CLS[i], pts: s.net.map((v, k): [number, number] => [k, v]) }))}
           label={`Net positions of ${d.history.series.map((s) => s.label.toLowerCase()).join(', ')} in ${d.label} futures over ${n} weekly reports.`}
@@ -79,7 +80,9 @@ function Body({ d }: { d: CotDetail }) {
           tip={(x, ys) => <>{fmtDay(d.history.dates[Math.round(x)])}{d.history.series.map((s, i) => <span key={s.key}> · {s.label} <b>{fmtSignedInt(ys[i])}</b></span>)}</>} />
         <p className="q-keyline" aria-hidden="true">{d.history.series.map((s, i) => <span key={s.key}><i className={`q-key ${LINE_CLS[i]}`} />{s.label} </span>)}</p>
       </Panel>
-      <p className="q-note is-foot">Futures only, from the CFTC's public reporting site. Positions are counted each Tuesday and published the following Friday, so this is always several days old. Net is long minus short; spread positions are left out.</p>
+      <div className="q-foot"><More label="Source and method">
+              <p>Futures only, from the CFTC's public reporting site. Positions are counted each Tuesday and published the following Friday, so this is always several days old. Net is long minus short; spread positions are left out.</p>
+      </More></div>
     </>
   )
 }
@@ -94,7 +97,7 @@ export function Positioning({ meta, market, onMarket }: { meta: QuantMeta; marke
       <div className="q-tools" role="toolbar" aria-label="Positioning controls">
         <Pick label="Market" value={key} onChange={(k) => { save(k); onMarket(k) }} options={meta.cot.map((m) => ({ key: m.key, label: m.label }))} />
       </div>
-      <Ready q={q} h={420}>{(d) => <Body key={d.key} d={d} />}</Ready>
+      <Ready q={q} h={420} fallback={<div className="q-grid is-one"><PanelSkeletons n={3} blocks={[100, 100]} /></div>}>{(d) => <Body key={d.key} d={d} />}</Ready>
     </>
   )
 }

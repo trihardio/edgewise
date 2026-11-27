@@ -171,7 +171,7 @@ export default function QuotePanel({ meta, symbol, idxOpen }: { meta: Meta; symb
       <div className="qp-scroll">{body}</div>
       <div className="qp-foot">
         <button type="button" className="btn btn-primary" onClick={() => setState({ view: 'plan' })}>Plan this trade</button>
-        <span>Paper only: Edgewise sends no orders.</span>
+        <span>Paper only: Lemma sends no orders.</span>
       </div>
     </aside>
   )

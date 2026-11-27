@@ -84,3 +84,9 @@ The Treasury's own daily CSV in `quant/rates.py` has the same par yields.
 ## Used by
 - Regime context for the desk bots (see `macro.snapshot`). No strategy uses it.
 - Related: [[Liquidity and Credit]], [[Real Yields and Gold]], [[Probability and Statistics for Trading]].
+
+## Connections (2026-11-27)
+- **Regimes:** "inverted" and "re-steepening" are hand-made states. See [[Regime Switching Models]] (hypothesis).
+- **Trials and samples:** 16 cells, none supported, and only five inversion episodes. See [[Deflated Sharpe Ratio and Backtest Overfitting]] and [[Probability and Statistics for Trading]].
+- **Spread series:** the slope is a spread of two yields. Whether it is stationary is a [[Stationarity and Unit Roots]] question; not run here.
+- **Use:** quarters-long context, not a swing signal. Measured: no edge on the S&P 500 at 30 days, and small n beyond. It cannot back or veto an entry. US data; no IDX use.

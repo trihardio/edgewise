@@ -309,6 +309,29 @@ def market_link(ctx: brief.Context, t: str, i: int, n: int = 250) -> dict[str, A
             "per_1pct": beta, "from": _day(d.index[0])}
 
 
+def statistics(ctx: brief.Context, t: str, i: int, bars: int = 1000) -> dict[str, Any] | None:
+    """Time-series tests on the last `bars` closes up to the as-of session (quant/diagnostics.py): does the stock trend,
+    revert or wander, do its moves cluster, how fat are its tails, and which strategy family that suits. Flat days
+    (no trade, close unchanged) fake negative autocorrelation, so their share is reported beside the reading."""
+    from edgewise.quant import diagnostics as dg
+
+    c = ctx.p["close"][t].iloc[: i + 1].dropna().iloc[-bars:]
+    if len(c) < 250:
+        return None
+    try:
+        p = dg.profile(c, bars)
+    except ValueError:
+        return None
+    flat = float((c.pct_change().dropna() == 0).mean())
+    fits = {"trending": "trend and breakout strategies (52-Week High, Calm Uptrend, Wave 3)",
+            "mean-reverting": "pullback and dip strategies (ABC Pullback, Harmonic PRZ, Gap-Down Reversal)",
+            "random walk": "no family by its own price behaviour: a strategy needs a filter (breadth, foreign flow)"}
+    return {"from": _day(c.index[0]), "sessions": len(c), "regime": p["regime"], "hurst": p["hurst"],
+            "vr": p["vr"], "lb_returns": p["lb_returns"], "lb_squared": p["lb_squared"], "jb": p["jb"],
+            "adf_price": p["adf_price"], "readings": p["readings"], "fits": fits[p["regime"]],
+            "flat_share": flat, "stale_warning": flat > 0.2}
+
+
 def setups(ctx: brief.Context, t: str, i: int) -> dict[str, Any]:
     """Every live IDX strategy against this stock's last closed bar: fired or not, its grade, and a full plan when
     the strategy is graded well enough to make a Brief pick (config/brief.yaml -> picks.min_grade)."""
@@ -373,9 +396,18 @@ def summary(out: dict[str, Any]) -> dict[str, Any]:
             wrong.append(f"Price rose {snap['change_pct']:+.1f}% while foreigners net sold {abs(d1['net']) / 1e9:,.1f}B (≈) that day: "
                          "the rise was absorbed by foreign selling.")
         watch.append("Foreign net flow turning positive for several sessions in a row")
+    qual, bands = out.get("quality") or {}, out.get("bands") or {}
+    wrong += ((out.get("exchange") or {}).get("flags") or [])[:2]  # the exchange's own warning comes first
+    wrong += (qual.get("flags") or [])[:2]  # where the profit came from outranks the ratio warnings
     wrong += (fin.get("flags") or [])[:3]
     if fin.get("headline"):
         add("Fundamentals", fin["headline"], fin.get("tone", "neutral"))
+    if qual.get("headline"):
+        add("Earnings quality", qual["headline"], qual.get("tone", "neutral"))
+    if bands.get("now"):
+        lv = bands["levels"]
+        watch.append(f"Price band now: {bands['now']} (main support {lv['main_support']:,.0f}, risk limit {lv['risk_limit']:,.0f}, "
+                     f"first target {lv['first_target']:,.0f})")
     if own.get("headline"):
         add("Ownership", own["headline"], "neutral")
     plans = st["plans"]
@@ -396,8 +428,8 @@ def summary(out: dict[str, Any]) -> dict[str, Any]:
     for a in ((out.get("actions") or {}).get("upcoming") or [])[:2]:
         watch.append(f"{a.get('date', '')}: {a.get('title', '')}".strip(": "))
     return {"bias": v.get("bias") or "No technical read", "tone": v.get("tone") or "neutral",
-            "score": v.get("score"), "max": v.get("max"), "insights": insights[:5], "wrong": wrong[:4], "do": do,
-            "watch": watch[:6], "scenarios": (pack or {}).get("scenarios") or []}
+            "score": v.get("score"), "max": v.get("max"), "insights": insights[:6], "wrong": wrong[:5], "do": do,
+            "watch": watch[:7], "scenarios": (pack or {}).get("scenarios") or []}
 
 
 def build(symbol: str, with_pack: bool = True, with_company: bool = True) -> dict[str, Any]:
@@ -415,11 +447,28 @@ def build(symbol: str, with_pack: bool = True, with_company: bool = True) -> dic
         "stale": i != len(ctx.dates) - 1,  # the stock did not trade on the newest cached session
         "snapshot": snapshot(ctx, t, i), "performance": performance(ctx, t, i), "foreign": foreign(ctx, t, i),
         "setups": setups(ctx, t, i), "queue": closing_queue(ctx, t), "pressure": pressure(ctx, t, i),
-        "market_link": market_link(ctx, t, i),
+        "market_link": market_link(ctx, t, i), "statistics": statistics(ctx, t, i),
         "brokers": brokers_today(ctx, i), "pack": None, "company": None, "ownership": None, "financials": None,
-        "actions": None, "unavailable": UNAVAILABLE,
+        "quality": None, "bands": None, "exchange": None, "actions": None, "unavailable": UNAVAILABLE,
         "sources": ["www.idx.id daily stock summary: prices, value, foreign buy and sell, listed shares"],
     }
+    from edgewise.data import notations
+    from edgewise.research import quality
+
+    try:  # the exchange's listing board and special notations (two small requests, cached a day)
+        marks = notations.load()
+        out["exchange"] = {"board": (marks.get(t) or {}).get("board"), "notations": (marks.get(t) or {}).get("notations") or [],
+                           "flags": notations.flags(t, marks)}
+        out["sources"].append("www.idx.id securities list and special notations: listing board, notation letters")
+    except Exception as e:  # noqa: BLE001 - a label; the analysis stands without it
+        out["errors"].append(f"Exchange notations: {type(e).__name__}: {str(e)[:120]}")
+
+    # Bars closed at the as-of session only. `close`, `high` and `low` are split-adjusted (measured 2026-11-26: close is
+    # always inside [low, high], raw_close is not), so old levels are in today's price units; rescale to the screen price.
+    px = {k: ctx.p[k][t].iloc[: i + 1] for k in ("close", "high", "low")}
+    unit = float(ctx.p["raw_close"][t].iloc[i]) / float(px["close"].iloc[-1])
+    tech = quality.technical(px["close"] * unit)
+    out["bands"] = quality.bands(px["close"] * unit, px["high"] * unit, px["low"] * unit)
     if with_pack:
         try:
             from edgewise.research import pack
@@ -432,7 +481,7 @@ def build(symbol: str, with_pack: bool = True, with_company: bool = True) -> dic
             from edgewise.research import idx_company
             fx = ctx.outside.get("USDIDR=X")
             rate = _f(fx["close"].iloc[i]) if fx is not None else None
-            for k, v in idx_company.sections(t, snap=out["snapshot"], usd_idr=rate).items():
+            for k, v in idx_company.sections(t, snap=out["snapshot"], usd_idr=rate, tech=tech).items():
                 if k == "errors":
                     out["errors"] += v
                 elif k == "sources":

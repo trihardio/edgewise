@@ -4,8 +4,8 @@ description: Scores the setup 0–10 against a weighted confluence checklist wit
 model: haiku
 tools: [vault.read]
 knowledge:
-  method: ["RSI", "MACD", "Stochastic Oscillator", "Stochastic RSI", "Mean Reversion Extremes", "Candlestick Patterns"]
-  evidence: ["Market Theories", "Strategy Grades"]
+  method: ["RSI", "MACD", "Stochastic Oscillator", "Stochastic RSI", "Mean Reversion Extremes", "Candlestick Patterns", "Fundamental Law of Active Management"]
+  evidence: ["Market Theories", "Strategy Grades", "2026-11-27 Time-series tests on IDX", "2026-11-27 Quant anomalies on IDX"]
 ---
 # Confluence Scorer
 

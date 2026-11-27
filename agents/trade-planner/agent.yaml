@@ -39,7 +39,9 @@ workflow:
 # the notes of its tools' `notes:` are added on top. Checked by make map.
 knowledge:
   method: ["Portfolio Rules"]
-  evidence: ["Market Theories"]
+  evidence: ["Market Theories", "Market Breadth", "2026-11-26 Scorecard of the reference reports' calls", "2026-11-26 Stop on close and scale-in on IDX", "2026-11-26 Four new IDX ideas, event study", "2026-11-27 Time-series tests on IDX"]
+  context: ["Scale-In and Stop on Close"]
+  sizing: ["Kelly Criterion", "Volatility Targeting and Managed Portfolios", "Fat Tails and Jarque-Bera"]
 
 reads_vault:
   - 60-Portfolio/Portfolio Rules.md

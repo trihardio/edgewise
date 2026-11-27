@@ -1,0 +1,7 @@
+/* Startup splash (Splash.tsx). Its own warm ground and inks: it is on screen for under a second, above everything. */
+.splash { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; background: #130e12; pointer-events: none; }
+/* 12px cells in the Desk's mono font. Every cell is sized in em, so a window narrower than the picture
+   (26 columns x 0.62em = 16.12em) shrinks the font and the whole picture with it. */
+.splash-grid { position: relative; font: 500 min(12px, calc((100vw - 32px) / 16.12)) / 1.05 var(--font-mono); }
+.splash-grid span { position: absolute; width: 0.62em; text-align: center; white-space: pre; }
+.splash-grid .is-glow { text-shadow: 0 0 6px #fff1eb; }

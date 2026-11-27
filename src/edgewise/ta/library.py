@@ -291,5 +291,19 @@ def efficiency_ratio(x: pd.Series, n: int = 10) -> pd.Series:
     return (x - x.shift(n)).abs() / x.diff().abs().rolling(n).sum()
 
 
+def variance_ratio(x: pd.Series, q: int = 5, n: int = 250) -> pd.Series:
+    """Rolling variance ratio of log prices over the last n bars: variance of q-bar changes / (q x variance of 1-bar
+    changes). Above 1 = moves persist (trend), below 1 = they reverse; 1 = random walk (vault: Variance Ratio and
+    Hurst). shortcut: plain rolling form, no Lo-MacKinlay small-sample correction or z; quant/diagnostics for the test."""
+    lx = np.log(x.where(x > 0))
+    return lx.diff(q).rolling(n).var() / (q * lx.diff().rolling(n).var())
+
+
+def autocorr(x: pd.Series, n: int = 60, lag: int = 1) -> pd.Series:
+    """Rolling autocorrelation of 1-bar returns at `lag` over the last n bars (vault: Autocorrelation and Ljung-Box)."""
+    r = x.pct_change()
+    return r.rolling(n).corr(r.shift(lag))
+
+
 def heikin_ashi_close(df: pd.DataFrame) -> pd.Series:
     return (df["open"] + df["high"] + df["low"] + df["close"]) / 4

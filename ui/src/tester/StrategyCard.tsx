@@ -73,7 +73,7 @@ export function StrategyCard({ s, bots, symbol, tf, tz, onOpenResult, onChanged 
       <header className="ts-card-head">
         <div>
           <h2>{s.name}</h2>
-          <p className="mute num">{s.market} · {s.symbols.join(', ') || 'any symbol'} · {s.timeframe} · {s.status}</p>
+          <p className="mute num ts-sub" title={`${s.market} · ${s.symbols.join(', ') || 'any symbol'} · ${s.timeframe} · ${s.status}`}>{s.market} · {s.symbols.join(', ') || 'any symbol'} · {s.timeframe} · {s.status}</p>
         </div>
         <div className="ts-actions">
           <button type="button" className="btn btn-quiet btn-sm" disabled={tuning || s.tunable === false} onClick={() => setConfirm('tune')}
@@ -93,14 +93,16 @@ export function StrategyCard({ s, bots, symbol, tf, tz, onOpenResult, onChanged 
       </header>
       {editing && <EditStrategy s={s} onClose={() => setEditing(false)} onSaved={onChanged} />}
       {deleting && <DeleteStrategy s={s} onClose={() => setDeleting(false)} onDeleted={onChanged} />}
-      <p className="ts-summary selectable">{s.summary ?? 'No summary yet.'}{s.summary_auto && <span className="mute"> (written from the rules)</span>}</p>
+      <p className="ts-summary selectable clamp-2" title={s.summary ?? undefined}>{s.summary ?? 'No summary yet.'}{s.summary_auto && <span className="mute"> (written from the rules)</span>}</p>
       <p className="ts-meta mute">
-        {s.latest
-          ? <>Latest test: <button type="button" className="linklike" onClick={() => onOpenResult(s.latest!.id)}>
-              {s.latest.symbol} {s.latest.tf} · {verdictWord(s.latest.verdict)} · {s.latest.gates_passed}/{s.latest.gates_total} gates
-            </button> · {fmtDate(s.latest.ran_at, tz, true)}</>
-          : 'Not tested yet: run a backtest below.'}
-        {s.note && <> · Why: <span className="selectable">{s.note}</span></>}
+        <span className="ts-meta-test">
+          {s.latest
+            ? <>Latest test: <button type="button" className="linklike" onClick={() => onOpenResult(s.latest!.id)}>
+                {s.latest.symbol} {s.latest.tf} · {verdictWord(s.latest.verdict)} · {s.latest.gates_passed}/{s.latest.gates_total} gates
+              </button> · {fmtDate(s.latest.ran_at, tz, true)}</>
+            : 'Not tested yet: run a backtest below.'}
+        </span>
+        {s.note && <span className="ts-meta-note" title={s.note}>Why: <span className="selectable">{s.note}</span></span>}
       </p>
 
       {(confirm === 'tune' || confirm === 'ai') && (

@@ -83,3 +83,10 @@ forward log, not to trade.**
 
 ## Used by
 - [[Options Flow]], [[Put-Call Ratio]], [[Implied Volatility Skew]], [[VIX]], [[VIX Decomposition]]
+
+## Connections (2026-11-27)
+- **Tiny samples:** 5 independent out-of-sample events for the strongest cell. See [[Deflated Sharpe Ratio and Backtest Overfitting]].
+- **Persistence:** backwardation comes in spells (332 days in 107 spells). Overlapping windows are autocorrelated ([[Autocorrelation and Ljung-Box]]), which is why the note uses non-overlapping samples.
+- **Two states:** contango and backwardation are two regimes. See [[Regime Switching Models]]. Sizing from them: [[Volatility Targeting and Managed Portfolios]].
+- **A ratio of two vol levels:** VIX / VIX3M behaves like a spread that reverts. Whether it is stationary is an [[Stationarity and Unit Roots]] question not run here (hypothesis). It is not a pairs trade ([[Cointegration and Pairs]] shows pairs failing on IDX).
+- **Use:** context for US index risk. Measured: no demonstrated edge. The first-back-in-contango event goes in a forward log only. No IDX use; there is no IDX volatility index.

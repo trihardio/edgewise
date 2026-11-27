@@ -4,9 +4,9 @@ description: Writes the full strategy spec — bias, setup, trigger, stop, exits
 model: opus
 tools: [vault.read]
 knowledge:
-  method: ["CISD", "Inducement", "Point of Interest", "Power of Three", "Harmonic Patterns", "Elliott Wave", "Chart Patterns", "Untested Area After Breakout", "Cross-Sectional Momentum", "Mean Reversion Extremes"]
-  context: ["IDX", "US", "Crypto", "Forex", "Commodities"]
-  evidence: ["Market Theories", "Strategy Grades"]
+  method: ["CISD", "Inducement", "Point of Interest", "Power of Three", "Harmonic Patterns", "Elliott Wave", "Chart Patterns", "Untested Area After Breakout", "Cross-Sectional Momentum", "Mean Reversion Extremes", "Triple Barrier and Meta-Labeling", "Fundamental Law of Active Management", "Variance Ratio and Hurst"]
+  context: ["IDX", "US", "Crypto", "Forex", "Commodities", "52-Week High Anchoring", "Short-Term Reversal", "Time-Series Momentum", "Idiosyncratic Volatility Puzzle"]
+  evidence: ["Market Theories", "Strategy Grades", "2026-11-27 Quant anomalies on IDX"]
 ---
 # Strategy Designer
 

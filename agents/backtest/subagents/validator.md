@@ -2,9 +2,10 @@
 name: validator
 description: Tries to break the strategy — walk-forward, held-out OOS, Monte Carlo, cost stress, regimes, other symbols.
 model: sonnet
-tools: [bt.run, bt.walk_forward, bt.monte_carlo]
+tools: [bt.run, bt.walk_forward, bt.monte_carlo, backtest.trade_independence]
 knowledge:
-  evidence: ["Market Theories", "Strategy Grades"]
+  evidence: ["Market Theories", "Strategy Grades", "2026-11-27 Time-series tests on IDX", "2026-11-27 Quant anomalies on IDX"]
+  method: ["Deflated Sharpe Ratio and Backtest Overfitting", "Autocorrelation and Ljung-Box", "Fat Tails and Jarque-Bera"]
 ---
 # Validator
 

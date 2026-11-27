@@ -152,3 +152,11 @@ signs differ for the Nasdaq-100. Verdict: **no edge, inconclusive.**
 
 **What would change the verdict:** 20 years instead of 11, point-in-time membership lists (to remove survivorship), and a
 larger IDX universe (quintiles of 8 names are noisy). None of those is free today.
+
+## Connections (2026-11-27)
+- **Residuals and pairs:** the hedge ratio of a pair is a regression slope, and the spread is its residual. The residual is what [[Cointegration and Pairs]] tests. Measured in [[2026-11-27 Time-series tests on IDX]]: only 4 of 18 linked IDX pairs were cointegrated on 2018-2023 and all 4 broke in 2024-2026. A short leg is also needed, which IDX retail cannot take.
+- **Which series:** CAPM regresses returns, which are stationary. Regressing price levels risks a spurious fit. See [[Stationarity and Unit Roots]].
+- **Residual risk:** `resid_vol` is the quantity in the [[Idiosyncratic Volatility Puzzle]], and the beta sort is the [[Low-Beta Anomaly]]. Both are re-tested on IDX in [[2026-11-27 Quant anomalies on IDX]] (check it for the result).
+- **Moving beta:** a rolling window lags. [[Kalman Filter for Trading]] is the usual way to track a changing beta (hypothesis, not built here).
+- **Noise in residuals:** residual returns cluster in volatility and have fat tails. Scale them by a trailing volatility before using [[Autocorrelation and Ljung-Box]], and check [[Fat Tails and Jarque-Bera]].
+- **Use:** beta backs or vetoes position size and portfolio beta (IDX against `^JKSE`, US against QQQ/SPY, crypto against BTC). Never port a beta across markets. Measured in this note: no reliable beta-return slope on LQ45 or Nasdaq-100. Not a signal.

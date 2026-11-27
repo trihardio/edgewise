@@ -34,3 +34,8 @@ invent a notice, a date or a URL: write only what a search result showed.
 ## Answer
 Desk format: the verdict line ("N of 20 look manipulated; they are now skipped in clean backtests"), then a table
 (stock, verdict, reason), then what you could not check.
+
+## Lottery-stock statistics (2026-11-27)
+Pumped stocks are where the MAX effect, illiquidity and fat tails meet: big up days in a thin stock with stale prices.
+Note its share of unchanged closes (stale prices fake mean reversion) and its excess kurtosis from Stock analysis
+"How the price behaves". See "MAX Effect (Lottery Stocks)" and "Amihud Illiquidity".

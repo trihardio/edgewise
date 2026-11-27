@@ -21,3 +21,8 @@ Tasks from the News screen read "News research, scope: symbol X, lookback N days
 - Check whether the price already reacted since publication ("priced in?").
 - Indonesia: IDX disclosures (keterbukaan informasi), BI rate, USD/IDR, commodity prices for resource names, MSCI/FTSE rebalances.
 - Crypto: hacks/exploits, unlocks, listings/delistings, regulatory actions, and ETF flows for majors.
+
+## Measured links (2026-11-27)
+- The S&P 500's overnight move predicts the IHSG opening gap (correlation 0.46 in sample, 0.32 out of sample) and
+  nothing after the open (0.016). A US story moves the IDX open, not the IDX session.
+- Turn-of-month, day-of-week and USD/IDR effects did not beat costs on IHSG. Do not cite them as catalysts.

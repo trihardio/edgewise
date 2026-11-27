@@ -12,6 +12,7 @@ import { fmtClock, tzAbbrev } from './lib/format'
 import { GlobalKeys } from './lib/keymap'
 import { sessions } from './lib/sessions'
 import { setState, useStore, type View } from './lib/store'
+import { Splash } from './splash/Splash'
 import ChartView from './views/ChartView'
 import DeskView from './views/DeskView'
 import QuantView from './views/QuantView'
@@ -109,19 +110,26 @@ export default function App() {
 
   useEffect(() => { if (meta.data) document.title = meta.data.name }, [meta.data])
 
+  // Sits over whichever screen is underneath while startup goes on; it removes itself (once per window load).
+  const splash = <Splash ready={Boolean(meta.data || meta.error)} />
+
   if (!meta.data) {
     return (
-      <div className={isDesktop ? 'boot is-desktop' : 'boot'}>
-        {meta.error
-          ? <Notice title="Can't reach the backend" action={<button type="button" className="btn btn-primary" onClick={meta.refresh}>Try again</button>}>{meta.error.message}</Notice>
-          : null}
-      </div>
+      <>
+        <div className={isDesktop ? 'boot is-desktop' : 'boot'}>
+          {meta.error
+            ? <Notice title="Can't reach the backend" action={<button type="button" className="btn btn-primary" onClick={meta.refresh}>Try again</button>}>{meta.error.message}</Notice>
+            : null}
+        </div>
+        {splash}
+      </>
     )
   }
 
   const m = meta.data
   const chart = view === 'chart'
   return (
+    <>
     <div className={['app', chart ? 'is-chart' : '', isDesktop ? 'is-desktop' : ''].filter(Boolean).join(' ')}>
       {!chart && <SiteHeader meta={m} />}
       {!chart && <Sidebar />}
@@ -144,5 +152,7 @@ export default function App() {
       <ShortcutSheet />
       <GlobalKeys meta={m} />
     </div>
+    {splash}
+    </>
   )
 }

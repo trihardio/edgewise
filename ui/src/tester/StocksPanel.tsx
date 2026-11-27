@@ -6,7 +6,7 @@ import { Play } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { api, ApiError, useQuery, type BatchJob, type BatchListRow, type BatchMode, type BatchRow, type Strategy } from '../api'
 import { Select } from '../components/Select'
-import { Notice } from '../components/ui'
+import { Info, Notice } from '../components/ui'
 import { fmtDate, fmtNum, fmtSigned, tickerOf, tone, verdictWord } from '../lib/format'
 import { BatchDetail } from './BatchDetail'
 import { getJobs, setJobs, useJob, useJobs, type StockMarket } from './jobs'
@@ -54,7 +54,7 @@ const SUMMARY: [key: string, label: string, fmt: (v: number) => string][] = [
   ['pooled_avg_trade_pct', 'Avg trade, net', (v) => fmtSigned(v, 1) + '%'],
   ['pooled_avg_win_pct', 'Avg winner, net', (v) => fmtSigned(v, 1) + '%'],
   ['pooled_hit_min_pct', 'Trades at your minimum', (v) => fmtNum(v, 0) + '%'],
-  ['liquid_expectancy_r', 'Liquid stocks exp. (≥ Rp 5 bn/day)', (v) => fmtSigned(v, 2) + 'R'],
+  ['liquid_expectancy_r', 'Liquid stocks exp.', (v) => fmtSigned(v, 2) + 'R'],
 ]
 
 function Results({ job, label, tz, onOpen, onRefresh }: { job: BatchJob; label: string; tz: string; onOpen: (id: string) => void; onRefresh: () => void }) {
@@ -117,15 +117,15 @@ function Results({ job, label, tz, onOpen, onRefresh }: { job: BatchJob; label: 
           {verdict && <p className="ts-batch-verdict">{verdict}</p>}
           <dl>
             {SUMMARY.filter(([k]) => typeof s[k] === 'number').map(([k, label, fmt]) => (
-              <div key={k}><dt>{label}</dt><dd className={`num ${k.includes('expectancy') ? tone(s[k] as number) : ''}`}>{fmt(s[k] as number)}</dd></div>
+              <div key={k}><dt>{label}{k === 'liquid_expectancy_r' && <Info label="What liquid means">Stocks that trade at least Rp 5 bn a day.</Info>}</dt><dd className={`num ${k.includes('expectancy') ? tone(s[k] as number) : ''}`}>{fmt(s[k] as number)}</dd></div>
             ))}
           </dl>
         </section>
       )}
       <BatchDetail job={job} label={label} tz={tz} ids={ids} onOpen={onOpen} stocks={stocks} stockCount={rows.length} onRefresh={onRefresh} />
       {job.report && <p className="mute ts-note selectable">Vault report: {job.report}</p>}
-      <p className="mute ts-note">Out-of-sample figures (the last 30% of each stock's bars). {label} is today's member list, so past
-        results lean optimistic: stocks that fell out of the index are missing.</p>
+      <p className="mute ts-note">Out-of-sample figures: the last 30% of each stock's bars.
+        <Info label="Why results lean optimistic">{label} is today's member list, so past results lean optimistic: stocks that fell out of the index are missing.</Info></p>
     </>
   )
 }
@@ -193,6 +193,9 @@ export function StocksPanel({ market, strategies, selected, tz, onOpen }: {
   const finished = !!job.data && job.data.status !== 'running'
   useEffect(() => { if (finished) refreshRecent.current() }, [finished, batch])
   const path = spec ?? (selected?.market === market ? selected.path : own?.[0]?.path) ?? ''
+  // the test mode follows the strategy's label (swing, intraday, bagger); it can still be changed by hand
+  const kindOfPath = strategies?.find((s) => s.path === path)?.kind
+  useEffect(() => { if (kindOfPath) setMode(kindOfPath) }, [path, kindOfPath])
   const symbols = custom.split(/[\s,;]+/).map((t) => t.trim().toUpperCase()).filter(Boolean).map((t) => (t.includes(':') ? t : `${m.prefix}:${t}`))
   const startBad = start.trim() !== '' && !/^\d{4}-\d{2}-\d{2}$/.test(start.trim())
   const running = job.data?.status === 'running' || (batch !== null && !job.data && !job.error)
@@ -238,24 +241,31 @@ export function StocksPanel({ market, strategies, selected, tz, onOpen }: {
           <span>Start date, optional</span>
           <input className="input num" placeholder="YYYY-MM-DD" value={start} aria-invalid={startBad} disabled={running} onChange={(e) => setStart(e.target.value)} />
         </label>
-        <button type="submit" className="btn btn-primary ts-idx-go"
-          disabled={!path || running || startBad || (universe === 'custom' && (symbols.length === 0 || symbols.length > 60))}>
-          <Play size={14} strokeWidth={1.6} aria-hidden="true" />{running ? 'Running…' : `Run on ${m.name} stocks`}
-        </button>
+        <span className="ts-idx-gowrap">
+          <button type="submit" className="btn btn-primary ts-idx-go"
+            disabled={!path || running || startBad || (universe === 'custom' && (symbols.length === 0 || symbols.length > 60))}>
+            <Play size={14} strokeWidth={1.6} aria-hidden="true" />{running ? 'Running…' : `Run on ${m.name} stocks`}
+          </button>
+          <Info label="What this run assumes">
+            <b>{MODES[mode].label}.</b> {MODES[mode].note}<br />
+            {filter === 'clean' ? 'Junk filter on: no entries while a stock is under the minimum price (config/screener.yaml), thinly traded, suspended or in a pump or its dump, judged with the data known that day, and no stocks the pump reviewer called manipulated. ' : 'Junk filter off: every bar of every stock can trade. '}
+            {universe === 'idx_all' && 'All IDX is about 840 stocks, illiquid ones included, and takes several minutes; each row shows its value traded a day. '}<br />
+            {m.rules}<br />
+            Each stock gets its own backtest with {m.name === 'IDX' ? 'IDX' : 'US'} costs; the table ranks them and the tiles show whether the idea holds across many names, not just one.
+          </Info>
+        </span>
         {universe === 'custom' && (
           <label className="field ts-idx-list">
             <span>Tickers ({m.example.split(' ').join(', ')}, … up to 60)</span>
             <input className="input" value={custom} placeholder={m.example} disabled={running} onChange={(e) => setCustom(e.target.value)} />
           </label>
         )}
-        <p className="mute ts-idx-note">{MODES[mode].note} {filter === 'clean' ? 'Junk filter on: no entries while a stock is under the minimum price (config/screener.yaml), thinly traded, suspended or in a pump or its dump, judged with the data known that day, and no stocks the pump reviewer called manipulated. ' : 'Junk filter off: every bar of every stock can trade. '}{universe === 'idx_all' && 'All IDX is about 840 stocks, illiquid ones included, and takes several minutes; each row shows its value traded a day. '}{m.rules}</p>
         {error && <p role="alert" className="ts-err ts-idx-note">{error}</p>}
       </form>
 
       {batch === null ? (
         <Notice title={`Test a strategy across ${m.where} stocks`}>
-          Pick one of the {m.name} strategies, Swing or Intraday, and {m.label} or your own list. Each stock gets its own backtest with {m.name === 'IDX' ? 'IDX' : 'US'} costs; the table
-          ranks them and the tiles show whether the idea holds across many names, not just one.
+          Pick a {m.name} strategy, a setup and {m.label} or your own list, then press Run.
         </Notice>
       ) : job.error && !job.data ? (
         <Notice title="This run did not load">{job.error.message}</Notice>

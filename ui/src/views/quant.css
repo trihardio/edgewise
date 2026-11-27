@@ -10,14 +10,6 @@
   background: var(--bg); container-type: inline-size;
 }
 .q-tabs { display: flex; gap: var(--s1); padding: 0 var(--s3); border-bottom: 1px solid var(--ground); overflow-x: auto; }
-.q-tabs [role='tab'] {
-  flex: none; height: 38px; padding: 0 var(--s3); color: var(--text-2); border-bottom: 2px solid transparent; margin-bottom: -1px; white-space: nowrap;
-  transition: color var(--fast) var(--ease), border-color var(--fast) var(--ease), background var(--fast) var(--ease);
-}
-.q-tabs [role='tab']:hover { color: var(--text-1); }
-.q-tabs [role='tab']:active { background: var(--hover); }
-.q-tabs [role='tab'][aria-selected='true'] { color: var(--text-1); font-weight: 600; border-bottom-color: var(--accent); }
-.q-tabs [role='tab']:focus-visible { outline-offset: -2px; }
 
 .q-body { min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: var(--gap); background: var(--ground); }
 .q-body::after { content: ''; flex: 1 0 0; background: var(--bg); } /* the seam colour must not fill the space under the last panel */
@@ -38,6 +30,8 @@
 /* panel grids */
 .q-grid, .q-tiles { flex: none; display: grid; gap: var(--gap); background: var(--ground); grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .q-grid.is-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.q-grid.is-one { grid-template-columns: minmax(0, 1fr); }
+.q-basket-in { flex: 1 1 260px; min-width: 0; }
 .q-grid.is-side { grid-template-columns: minmax(0, 1fr) var(--panel-w); align-items: start; background: var(--bg); gap: 0; }
 .q-grid.is-side > .q-panel + .q-panel { border-left: 1px solid var(--ground); align-self: stretch; }
 .q-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -57,12 +51,12 @@
 .q-panel { flex: none; background: var(--bg); padding: 0 var(--s4) var(--s4); min-width: 0; }
 .q-panel.is-side { background: var(--panel-2); }
 .q-scroll-x { overflow-x: auto; }
-.q-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px var(--s3); padding: 14px 0 6px; min-height: 44px; }
+.q-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px var(--s3); padding: 14px 0 6px; min-height: 56px; } /* tall enough for a Select, so charts in one row start at one y */
 .q-head .label { margin: 0; }
 .q-aside { display: flex; align-items: center; gap: var(--s2); min-width: 0; }
 .q-src { font-size: var(--text-xs); color: var(--faint); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.q-lead { display: flex; align-items: baseline; gap: var(--s3); margin: 2px 0 var(--s3); }
-.q-lead span { font-size: var(--text-sm); color: var(--mute); line-height: 1.45; max-width: 46ch; }
+.q-lead { display: flex; align-items: baseline; gap: var(--s3); margin: 2px 0 var(--s3); min-height: 52px; }
+.q-lead span { font-size: var(--text-sm); color: var(--mute); line-height: 1.45; max-width: 64ch; }
 .q-lead span b { color: var(--text-1); font-weight: 600; }
 .q-lead.is-stack { flex-direction: column; gap: var(--s2); }
 .q-readout { min-height: 18px; margin: 0 0 6px; font-size: var(--text-sm); color: var(--text-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -110,6 +104,9 @@
 .q-bar { fill: var(--c); opacity: 0.72; transition: opacity var(--fast) var(--ease); }
 .q-bar.is-up { --c: var(--up); }
 .q-bar.is-dn { --c: var(--down); }
+.q-bar.is-flat { --c: var(--faint); }
+.q-readings td, .q-readings th { white-space: normal; vertical-align: top; }
+.q-readings th { width: 34%; }
 .q-bar[data-on='true'] { opacity: 1; }
 .q-bar-val { fill: var(--text-2); font: 500 10.5px var(--font-num); font-variant-numeric: tabular-nums; pointer-events: none; }
 .q-bar-mark { fill: var(--text-1); font: 600 10px var(--font); letter-spacing: 0.04em; text-transform: uppercase; dominant-baseline: hanging; pointer-events: none; }
@@ -249,3 +246,19 @@
 .q-family th, .q-family td { white-space: normal; vertical-align: top; font-size: var(--text-sm); line-height: 1.45; }
 .q-family th { font-weight: 600; color: var(--text-1); min-width: 190px; }
 .q-family td:last-child { color: var(--mute); min-width: 200px; }
+
+/* Macro: one figure and one change line per card, so every chart in a row starts at the same y */
+.q-lead.is-macro { align-items: center; min-height: 44px; }
+.q-lead.is-macro span { max-width: none; min-width: 0; }
+.q-verdict.is-macro { min-height: calc(2 * 1.5em + var(--s2) * 2); }
+.q-foot { flex: none; padding: var(--s3) var(--s4) var(--s4); background: var(--bg); }
+.q-foot .q-note { margin-top: var(--s2); max-width: 90ch; }
+
+/* loading stand-ins: a heading row and short blocks, never one tall slab */
+.q-ph { display: grid; gap: var(--s3); padding-top: 14px; }
+.q-body > .q-ph { padding: var(--s4); background: var(--bg); }
+.q-grid > .notice, .q-grid > .q-note { grid-column: 1 / -1; }
+.q-row .btn, .q-tools .btn { height: 27px; } /* the same height as a Pick button beside it */
+.q-head .label { display: inline-flex; align-items: center; gap: var(--s1); }
+.q-tiles .q-head { min-height: 44px; }
+.q-panel .q-tools { padding-left: 0; padding-right: 0; background: none; } /* a form inside a panel lines up with the panel's text */

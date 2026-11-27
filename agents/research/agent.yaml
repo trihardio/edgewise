@@ -19,7 +19,7 @@ inputs:
   symbol: required
   horizon: swing          # scalp | intraday | swing | position | long-term
 
-tools: [research.pack, research.stock, data.quote, vault.read, vault.write]
+tools: [research.pack, research.stock, quant.sectors, data.quote, vault.read, vault.write, quant.diagnostics, quant.coint]
 
 subagents: [fundamentals, tokenomics, technicals, sentiment, peers, news.collector, chief-analyst]
 
@@ -52,8 +52,9 @@ workflow:
 # vault notes this bot reads before it answers, by use (method | context | sizing | evidence | source);
 # the notes of its tools' `notes:` are added on top. Checked by make map.
 knowledge:
-  context: ["IDX", "US", "Crypto", "Forex", "Commodities", "CFD"]
-  evidence: ["Market Theories"]
+  context: ["IDX", "US", "Crypto", "Forex", "Commodities", "CFD", "Sector Contribution", "Special Situations (PKPU)", "Bagger Readiness Score"]
+  evidence: ["Market Theories", "2026-11-26 Scorecard of the reference reports' calls", "2026-11-26 IDX sector contribution to index moves", "2026-11-26 IDX earnings-quality sweep", "2026-11-27 Time-series tests on IDX", "2026-11-27 Quant anomalies on IDX"]
+  method: ["Analyst Report Playbook", "Earnings Quality", "Balance Sheet Stress", "Time-Series Tests for Trading", "Variance Ratio and Hurst"]
 
 reads_vault:
   - 20-Markets/

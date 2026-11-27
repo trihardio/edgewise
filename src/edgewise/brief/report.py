@@ -69,7 +69,9 @@ def brief_note(b: dict[str, Any]) -> Path:
     lines += [f"| {o['label']} | {_n(o['close'])} | {_n(o['change_pct'], signed=True)}% | {o['bar_date']} |"
               for o in b["outside"]]
     for kind, title in (("intraday", "Intraday picks (in at the next open, out by the close)"),
-                        ("swing", "Swing picks")):
+                        ("swing", "Swing picks"), ("bagger", "Bagger picks (aiming to double, no time cap)")):
+        if kind not in b["picks"]:  # briefs saved before the bagger list
+            continue
         lines += ["", f"## {title}", ""]
         if not b["picks"][kind]:
             lines.append("None today. " + (b.get("pick_rules") or {}).get("note", ""))

@@ -453,7 +453,7 @@ def index_view(ctx: Context, i: int) -> dict[str, Any]:
     return {
         "name": "IHSG (Jakarta Composite)", "close": last, "change_pct": 100 * (last / prev - 1),
         "high": float(h[-1]), "low": float(lo[-1]), "ma20": ma20, "ma50": ma50, "bias": bias,
-        "supports": s, "resistances": r, "scenario": scen,
+        "supports": s, "resistances": r, "scenario": scen, "behaviour": index_behaviour(ctx, i),
         "range_next": {k: (None if not np.isfinite(bd[k]) else float(bd[k])) for k in bd.index if k != "atr_pct"},
         "atr_pct": 100 * float(bd["atr_pct"]) if np.isfinite(bd["atr_pct"]) else None,
         "up_rate_all": float(hist.mean()) if len(hist) else None, "up_rate_sessions": len(hist),
@@ -463,6 +463,29 @@ def index_view(ctx: Context, i: int) -> dict[str, Any]:
         "ma20_line": [None if not np.isfinite(x) else float(x) for x in ix["close"].rolling(20).mean().iloc[-n:]],
         "ma50_line": [None if not np.isfinite(x) else float(x) for x in ix["close"].rolling(50).mean().iloc[-n:]],
     }
+
+
+def index_behaviour(ctx: Context, i: int, bars: int = 1000) -> dict[str, Any] | None:
+    """How the IHSG's own closes behave (quant/diagnostics.py), and where its volatility sits now. Volatility clusters
+    on the IHSG (Ljung-Box on squared returns), so the last 20 sessions say more about the next few than a long-run
+    average: `vol_state` compares them with the last year's 20-session readings."""
+    from edgewise.quant import diagnostics as dg
+
+    c = ctx.index["close"].iloc[: i + 1].dropna()
+    if len(c) < 300:
+        return None
+    try:
+        p = dg.profile(c, bars)
+    except ValueError:
+        return None
+    rv = c.pct_change().rolling(20).std() * np.sqrt(252) * 100
+    now, year = float(rv.iloc[-1]), rv.iloc[-250:].dropna()
+    rank = float((year < now).mean() * 100) if len(year) else None
+    state = None if rank is None else "high" if rank >= 80 else "low" if rank <= 20 else "normal"
+    return {"regime": p["regime"], "hurst": p["hurst"], "vr": p["vr"], "returns_autocorr": p["lb_returns"]["structure"],
+            "lb_p": p["lb_returns"]["p"], "vol_clusters": p["lb_squared"]["structure"],
+            "excess_kurtosis": p["jb"]["excess_kurtosis"], "vol20_pct": now, "vol_rank_pct": rank, "vol_state": state,
+            "sessions": p["n"]}
 
 
 def outside_view(ctx: Context, i: int) -> list[dict[str, Any]]:
@@ -614,8 +637,8 @@ def live_record(ctx: Context) -> dict[str, Any] | None:
             if built >= nxt:
                 continue
         briefs += 1
-        for kind in ("intraday", "swing"):
-            for pk in (b.get("picks") or {}).get(kind) or []:
+        for kind, saved_picks in (b.get("picks") or {}).items():
+            for pk in saved_picks or []:
                 if pk["ticker"] not in ctx.p["close"].columns:
                     continue
                 out = resolve(ctx, i, pk["ticker"], pk["plan"])
@@ -627,7 +650,7 @@ def live_record(ctx: Context) -> dict[str, Any] | None:
     done = df[df["resolved"]] if len(df) else df
     risk = float(yaml.safe_load((ROOT / "config" / "risk.yaml").read_text(encoding="utf-8"))["account"]["risk_per_trade_pct"])
     return {"briefs": briefs, "picks": len(df), "resolved": len(done),
-            "by_kind": {k: backtest.trade_stats(done[done["kind"] == k], risk) for k in ("intraday", "swing")}
+            "by_kind": {k: backtest.trade_stats(done[done["kind"] == k], risk) for k in sorted(set(done["kind"]))}
             if len(done) else {},
             "rows": [{"date": r.date.date().isoformat(), "kind": r.kind, "ticker": r.ticker, "resolved": bool(r.resolved),
                       "filled": bool(r.filled), "why": getattr(r, "why", None) if r.resolved else None,
@@ -658,13 +681,13 @@ def build(ctx: Context, date: Any = None, live: bool = False) -> dict[str, Any]:
     from edgewise.brief import picks as pickmod
 
     pk = pickmod.build(ctx, i, r)  # only setups fired by a strategy graded picks.min_grade or better; often none
-    picks: dict[str, list[dict[str, Any]]] = {k: pk[k] for k in ("intraday", "swing")}
+    picks: dict[str, list[dict[str, Any]]] = {k: pk[k] for k in pickmod.PICK_KINDS}
     tiers: dict[str, list[str]] = {}
     for tier in ("priority", "speculative", "wait", "defensive"):
         part = r[r["tier"] == tier].sort_values("flow", ascending=tier == "defensive")
         tiers[tier] = list(part.index[:12])
     watch = [str(w).rpartition(":")[2] for w in (_markets().get("watchlists") or {}).get("idx") or []]
-    order = [p["ticker"] for k in ("intraday", "swing") for p in picks[k]]
+    order = [p["ticker"] for k in pickmod.PICK_KINDS for p in picks[k]]
     order += [w for w in watch if w in ctx.p["close"].columns and np.isfinite(ctx.p["close"][w].iloc[i])]
     order += list(r.sort_values("value20", ascending=False).index)
     seen: list[str] = []
@@ -672,14 +695,14 @@ def build(ctx: Context, date: Any = None, live: bool = False) -> dict[str, Any]:
         if t not in seen:
             seen.append(t)
     cards = [card(ctx, i, t, r) for t in seen[: int(ctx.cfg["cards"])]]
-    for kind in ("intraday", "swing"):  # the position box goes on the pick's own chart
+    for kind in pickmod.PICK_KINDS:  # the position box goes on the pick's own chart
         from edgewise.brief import drawings
         for p in picks[kind]:
             c = next((c for c in cards if c["ticker"] == p["ticker"]), None)
             if c:
                 c["drawings"].append(drawings.position(c["candles"][-1]["t"], p["plan"], c["tick"], kind))
     night = ctx.night.iloc[i]
-    shown = [p for k in ("intraday", "swing") for p in picks[k]]
+    shown = [p for k in pickmod.PICK_KINDS for p in picks[k]]
     passed = bool(shown) and all(p["strategy"]["grade"] in "AB" for p in shown)  # every gate passed for each source
     out = {
         "date": ctx.dates[i].date().isoformat(), "built_at": datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -688,7 +711,7 @@ def build(ctx: Context, date: Any = None, live: bool = False) -> dict[str, Any]:
                    "note": pk["note"] + (" Every pick's strategy passed all backtest gates; a forward test is still "
                                          "the proof. Paper only." if passed else " Paper only.")},
         "pick_rules": {"min_grade": pk["min_grade"], "note": pk["note"], "strategies": pk["strategies"],
-                       "max": {k: int(ctx.cfg["picks"][k]["show_max"]) for k in ("intraday", "swing")}},
+                       "max": {k: int(ctx.cfg["picks"][k]["show_max"]) for k in pickmod.PICK_KINDS}},
         "outlook": outlook.outlook_view(ctx, i),  # the measured daily view: what is predictable and what is not
         "story": _story(ctx, i) if live else None,  # the day in words, levels and scenarios (needs the long driver history)
         "index": index_view(ctx, i), "morning_check": morning_table(ctx, i),

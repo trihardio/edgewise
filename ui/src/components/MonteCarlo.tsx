@@ -3,12 +3,14 @@
 // that reach each drawdown limit in config/risk.yaml. Row 2: outcome histograms and a dot cloud.
 // Plain SVG: the x axis is trade number, not time, which Lightweight Charts cannot draw. Styles live in views/tests.css.
 import { useLayoutEffect, useMemo, useRef, useState, type PointerEvent, type ReactNode } from 'react'
-import { api, useQuery, type Backtest, type MonteCarlo as MC, type Trade } from '../api'
+import { api, useQuery, type Backtest, type McModel, type McOpts, type MonteCarlo as MC, type Trade } from '../api'
 import { fmtDate, fmtNum, fmtPct, fmtSigned } from '../lib/format'
-import { Notice, Seal, Segmented, Skeleton } from './ui'
+import { Info, More, Notice, Seal, Segmented, Skeleton } from './ui'
 
 type Data = Required<MC>
 const SCOPES = ['Out-of-sample', 'All trades'] as const
+const MODELS = ['Bootstrap', 'Streaks', 'Scenario'] as const
+const STRONG = 3 // confluences a trade needs for "strong trades only"
 const FAN = 60 // sample runs drawn in the equity fan; the drawdown panel draws every path the API sends
 const PAD = { l: 8, r: 52, t: 10, b: 22 } // right-hand value axis, as on the chart
 const pctU = (v: number, d = 1) => fmtNum(v, d) + '%' // drawdowns: unsigned
@@ -99,11 +101,12 @@ const polyline = (vs: number[], x: (v: number) => number, y: (v: number) => numb
 
 function Paths({ mc }: { mc: Data }) {
   const [at, setAt] = useState<number | null>(null)
-  const n = mc.trades, h = 300, b = mc.bands
+  const n = mc.bands.p50.length - 1, h = 300, b = mc.bands
+  const rp = (k: number) => mc.real.path[Math.min(k, mc.real.path.length - 1)] // the real run stops at its last trade
   const fan = mc.paths.slice(0, FAN)
   const [lo, hi] = padded(...extent(b.p5, b.p95, mc.real.path, ...fan))
   const i = at ?? n
-  const readout = <>{at === null ? 'End' : `Trade ${at}`} · median <b>{fmtPct(b.p50[i])}</b> · 90%: {fmtPct(b.p5[i])} to {fmtPct(b.p95[i])} · real <b className="mc-real-ink">{fmtPct(mc.real.path[i])}</b></>
+  const readout = <>{at === null ? 'End' : `Trade ${at}`} · median <b>{fmtPct(b.p50[i])}</b> · 90%: {fmtPct(b.p5[i])} to {fmtPct(b.p95[i])} · real <b className="mc-real-ink">{fmtPct(rp(i))}</b></>
   return (
     <Fig cls="mc-half" h={h} title={`Equity paths · ${fan.length} of ${mc.runs.toLocaleString()} runs`} readout={readout}>
       {(w) => {
@@ -147,14 +150,15 @@ function recap(trades: Pick<Trade, 'r'>[]) {
 }
 
 function Drawdown({ mc, bt, tz }: { mc: Data; bt: McSubject; tz: string }) {
-  const h = 300
+  const h = 300, n = mc.bands.p50.length - 1
   const runs = useMemo(() => mc.paths.map(underwater), [mc])
   const real = useMemo(() => underwater(mc.real.path), [mc])
   const deepest = useMemo(() => runs.reduce((k, p, j) => (Math.min(...p) < Math.min(...runs[k]) ? j : k), 0), [runs])
   const [lo] = extent(real, ...runs)
   const floor = Math.min(lo * 1.12, -0.5)
   const offScale = mc.levels.filter((l) => -l.pct < floor)
-  const trades = mc.scope === 'oos' ? bt.trades.filter((t) => bt.cut !== null && t.entry_time >= bt.cut) : bt.trades
+  const scoped = mc.scope === 'oos' ? bt.trades.filter((t) => bt.cut !== null && t.entry_time >= bt.cut) : bt.trades
+  const trades = mc.min_score && mc.filter_available ? scoped.filter((t) => (t.score ?? 0) >= mc.min_score!) : scoped
   const rc = recap([...trades].sort((a, b) => a.entry_time - b.entry_time))
   const end = bt.period.split('→')[1]?.trim() ?? ''
   const from = mc.scope === 'oos' && bt.cut !== null ? fmtDate(bt.cut, tz) : bt.period.split('→')[0]?.trim()
@@ -190,7 +194,7 @@ function Drawdown({ mc, bt, tz }: { mc: Data; bt: McSubject; tz: string }) {
       title={`${mc.runs.toLocaleString()} reshuffles · ${mc.trades} trades · drawdown from peak`}
       readout={<>{runs.length} of {mc.runs.toLocaleString()} runs drawn · <b className="dn">deepest drawn</b>{offScale.length ? ` · limits ${offScale.map((l) => pctU(l.pct, 0)).join(', ')} below scale` : ''}</>}>
       {(w) => {
-        const x = scale(0, mc.trades, PAD.l, w - PAD.r), y = scale(floor, 0, h - PAD.b, PAD.t)
+        const x = scale(0, n, PAD.l, w - PAD.r), y = scale(floor, 0, h - PAD.b, PAD.t)
         return (
           <svg width={w} height={h} role="img"
             aria-label={`Drawdown from peak for ${runs.length} reshuffled runs. ${mc.levels.map((l) => `${fmtNum(l.hit_pct, 1)}% of runs reach the ${l.label} at ${l.pct}%`).join('. ')}.`}>
@@ -202,7 +206,7 @@ function Drawdown({ mc, bt, tz }: { mc: Data; bt: McSubject; tz: string }) {
                 <line x1={PAD.l} x2={w - PAD.r} y1={y(-l.pct)} y2={y(-l.pct)} />
                 <text x={w - PAD.r - 4} y={y(-l.pct) - 5} textAnchor="end">{l.label} {pctU(l.pct, 0)}</text>
               </g>))}
-            <TradeAxis x={x} n={mc.trades} w={w} h={h} />
+            <TradeAxis x={x} n={n} w={w} h={h} />
           </svg>
         )
       }}
@@ -309,20 +313,41 @@ function Figures({ mc }: { mc: Data }) {
 /** What the Monte Carlo reads from a result: a single backtest, or a stocks batch shaped like one (its pooled trades;
  * `cut` is the earliest out-of-sample entry and in-sample trades sit before it). */
 export type McSubject = Pick<Backtest, 'id' | 'ran_at' | 'name' | 'symbol' | 'tf' | 'period' | 'cut' | 'costs'> & {
-  trades: Pick<Trade, 'r' | 'entry_time'>[]
+  trades: (Pick<Trade, 'r' | 'entry_time'> & { score?: number | null })[]
 }
 
-export function MonteCarlo({ bt, tz, load }: { bt: McSubject; tz: string; load?: (scope: 'oos' | 'all') => Promise<MC> }) {
+/** One short line per uncertain input of the scenario model, in plain words. */
+function Inputs({ mc }: { mc: Data }) {
+  const i = mc.inputs
+  if (!i?.win_rate || !i.trades || !i.cost) return null
+  const { win_rate: w, trades: t, cost: c } = i
+  return <>
+    <p className="mc-note mute"><b>Win rate</b> is not known exactly: each run draws one between {fmtNum(w.p5, 0)}% and {fmtNum(w.p95, 0)}% (Beta distribution, from the {w.a - 1} wins and {w.b - 1} losses seen).</p>
+    <p className="mc-note mute"><b>Number of trades</b> is not fixed: each run has {fmtNum(t.p5, 0)} to {fmtNum(t.p95, 0)} trades instead of exactly {t.mean} (Poisson distribution); a run that has fewer stays flat after its last trade.</p>
+    <p className="mc-note mute"><b>Costs</b> may be higher than assumed: each run draws fees and slippage between 1x and 2x today's (triangular, most likely 1x){c.applied ? <>, which takes up to {fmtNum(c.cost_r, 2)}R off every trade</> : <>; this run did not save the cost per trade, so it is not applied</>}. It can only make results worse.</p>
+    <p className="mc-note mute"><b>Each trade</b> is a win or a loss by that win rate, its size copied at random from this strategy's own winning or losing trades. Trades are treated as independent: streaks and market regimes are not modelled. Ranges show uncertainty, they are not tuned to look better.</p>
+  </>
+}
+
+export function MonteCarlo({ bt, tz, load }: { bt: McSubject; tz: string; load?: (o: McOpts) => Promise<MC> }) {
   const [scope, setScope] = useState<(typeof SCOPES)[number]>('Out-of-sample')
+  const [mod, setMod] = useState<(typeof MODELS)[number]>('Bootstrap')
+  const [strong, setStrong] = useState(false)
+  const [seed, setSeed] = useState<number | undefined>(undefined) // undefined: the gate's fixed seed
   const s = scope === 'Out-of-sample' ? 'oos' : 'all'
-  const q = useQuery<MC>(`mc:${bt.id}:${bt.ran_at}:${s}`, () => (load ? load(s) : api.monteCarlo(bt.id, s)))
+  const model: McModel = mod === 'Scenario' ? 'scenario' : mod === 'Streaks' ? 'block' : 'bootstrap'
+  const opts: McOpts = { scope: s, model, minScore: strong ? STRONG : 0, seed }
+  const q = useQuery<MC>(`mc:${bt.id}:${bt.ran_at}:${s}:${model}:${opts.minScore}:${seed ?? 'gate'}`, () => (load ? load(opts) : api.monteCarlo(bt.id, opts)))
   const mc = q.data
+  const filtered = !!mc && !!mc.min_score && !!mc.filter_available
   let body: ReactNode
   if (q.error && !mc) body = <Notice title="Monte Carlo did not load">{q.error.message}</Notice>
   else if (!mc) body = <div className="tests-skel"><Skeleton h={56} /><Skeleton h={300} /><Skeleton h={210} /></div>
+  else if (!mc.runs && filtered) body = <Notice title={mc.trades_kept ? `Only ${mc.trades_kept} trade matched ${STRONG} or more confluences` : `No trade matched ${STRONG} or more confluences`}>{mc.trades_total} {mc.trades_total === 1 ? 'trade was' : 'trades were'} tested; a Monte Carlo needs at least 2 that qualify. Turn off "Strong trades only" to see them all.</Notice>
   else if (!mc.runs) body = <Notice title="Too few trades to reshuffle">This set has {mc.trades} {mc.trades === 1 ? 'trade' : 'trades'}; a Monte Carlo needs at least 2. Try All trades, or a longer test.</Notice>
   else {
     const m = mc as Data
+    const scen = m.model === 'scenario'
     body = <>
       <Figures mc={m} />
       <div className="mc-grid">
@@ -340,24 +365,42 @@ export function MonteCarlo({ bt, tz, load }: { bt: McSubject; tz: string; load?:
           describe={`Histogram of max drawdown across ${m.runs} runs. 95th percentile ${pctU(m.dd.p95)} against a ${pctU(m.dd.limit, 0)} limit.`} />
         <Cloud mc={m} />
       </div>
+      {m.independence && <p className="mc-note mute"><b>Are trades independent?</b> {m.independence.note}{!m.independence.independent && m.model !== 'block' ? ' Switch to Streaks.' : ''}
+        <Info label="Independence test details">Ljung-Box p {fmtNum(m.independence.lb.p, 3)} over {m.independence.lb.lags} lags. Tails: excess kurtosis {fmtNum(m.independence.jb.excess_kurtosis, 1)}, skew {fmtNum(m.independence.jb.skew, 2)}{m.independence.jb.excess_kurtosis > 3 ? ': a few outsized trades carry the result' : ''}.</Info></p>}
+      <More label="How this was run">
       <p className="mc-note mute">
-        {m.runs.toLocaleString()} reshuffles of the {m.trades}{s === 'oos' ? ' out-of-sample' : ''} trades, drawn with replacement,
+        {m.runs.toLocaleString()} {scen ? 'simulated futures' : 'reshuffles'} of the {m.trades}{s === 'oos' ? ' out-of-sample' : ''} trades{scen ? '' : m.model === 'block' ? ', drawn in blocks with replacement' : ', drawn with replacement'},
         risking {fmtNum(m.risk_pct, 2)}% per 1R and compounding{m.risk_from ? <> (risk from <code>{m.risk_from}</code>)</> : <>; the strategy file could not be read, so 1% is assumed</>}.
-        Same method and seed as the Monte Carlo gate. The real trade order had a deeper drawdown than {fmtNum(m.real.dd_rank_pct, 0)}% of runs
+        {!scen && seed === undefined && !filtered && ' Same method and seed as the Monte Carlo gate.'}{seed !== undefined && ` Random seed ${m.seed}.`} The real trade order had a deeper drawdown than {fmtNum(m.real.dd_rank_pct, 0)}% of runs
         {m.real.dd_rank_pct >= 80 ? ', so it was an unlucky sequence' : m.real.dd_rank_pct <= 20 ? ', so it was a lucky sequence: expect worse' : ''}.
         Position caps are ignored here, so drawdowns may read slightly high.{mc.synthetic && <b> Synthetic data.</b>}
       </p>
+      {m.model === 'block' && <p className="mc-note mute"><b>Streaks kept:</b> trades are copied in runs of {m.inputs?.block} in their real order instead of one at a time, so winning and losing streaks survive the reshuffle.</p>}
+      {scen && <Inputs mc={m} />}
+      </More>
     </>
   }
+  const kept = filtered && mc!.runs ? <p className="mc-note mute">Strong trades only: kept {mc!.trades_kept} of {mc!.trades_total} trades ({STRONG}+ confluences matched at entry).{mc!.filter_note ? ' ' + mc!.filter_note : ''}</p> : null
+  const hint = mc && mc.filter_available === false ? mc.filter_note ?? undefined : undefined
   return (
     <div className="mc">
       <div className="mc-bar-top">
-        <Segmented options={SCOPES} value={scope} onChange={setScope} label="Trades to reshuffle" />
+        <div className="mc-ctl">
+          <Segmented options={SCOPES} value={scope} onChange={setScope} label="Trades to reshuffle" />
+          <Segmented options={MODELS} value={mod} onChange={setMod} label="Simulation model" />
+          <label className="mc-toggle" title={hint}>
+            <input type="checkbox" checked={strong} disabled={!!hint} onChange={(e) => setStrong(e.target.checked)} />
+            Strong trades only ({STRONG}+ confluences)
+          </label>
+          <button type="button" className="btn btn-quiet btn-sm" onClick={() => setSeed(Math.floor(Math.random() * 2 ** 31))}>Re-run</button>
+        </div>
         <span className="mc-legend mute" aria-hidden="true">
           <i className="mc-key is-real" />Real order <i className="mc-key is-median" />Median <i className="mc-key is-band" />5–95% <i className="mc-key is-paths" />Sample runs
         </span>
       </div>
+      {hint && <p className="mc-note mute">{hint}</p>}
       {body}
+      {kept}
     </div>
   )
 }

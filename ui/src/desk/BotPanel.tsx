@@ -1,10 +1,14 @@
-// Side panel for the picked bot: who it is, its subagents, the task form, the latest run in short and this session's
-// results. The full answer opens in the report window (desk/Report.tsx).
+// Side panel for the picked bot: who it is, the task form (pickers, quick asks, the editable task), the latest run in
+// short, this session's results and, folded away, its subagents. The full answer opens in the report window
+// (desk/Report.tsx).
 import { ArrowUpRight, Play, X } from 'lucide-react'
-import { useMemo, type CSSProperties } from 'react'
-import type { Bot } from '../api'
+import { useMemo, useState, type CSSProperties } from 'react'
+import type { Bot, Meta } from '../api'
 import { inline } from '../components/DeskMarkdown'
-import { Notice } from '../components/ui'
+import { SymbolInput } from '../components/SymbolInput'
+import { Info, Notice, Segmented } from '../components/ui'
+import { useStore } from '../lib/store'
+import { asksFor, fillAsk, type Ask } from './asks'
 import { parseBlocks } from '../lib/markdown'
 import { parseAnswer } from './answer'
 import { MetricTiles, VerdictChip } from './ReportVisuals'
@@ -58,9 +62,21 @@ function RunOutput({ run }: { run: Run }) {
   )
 }
 
-export function BotPanel({ bot, avatar, onClose }: { bot: Bot; avatar?: string; onClose: () => void }) {
+const FRAMES = ['15m', '1h', '4h', '1d', '1w']
+
+export function BotPanel({ bot, meta, avatar, onClose }: { bot: Bot; meta: Meta; avatar?: string; onClose: () => void }) {
   const { runs, shown, drafts } = useDesk()
   const task = drafts[bot.id] ?? ''
+  const set = asksFor(bot.id)
+  const frames = FRAMES.filter((f) => meta.timeframes.includes(f))
+  const chartSymbol = useStore((s) => s.symbol), chartTf = useStore((s) => s.tf)
+  const [symbol, setSymbol] = useState(chartSymbol) // starts on the symbol open in the app
+  const [tf, setTf] = useState(frames.includes(chartTf) ? chartTf : '1d')
+  const [picked, setPicked] = useState<Ask | null>(null)
+  const setTask = (t: string) => update({ drafts: { ...drafts, [bot.id]: t } })
+  const pick = (a: Ask) => { setPicked(a); setTask(fillAsk(a, symbol, tf)) }
+  // a new symbol or timeframe rewrites the task only while it is still the quick ask as written
+  const retarget = (sym: string, frame: string) => { if (picked && task === fillAsk(picked, symbol, tf)) setTask(fillAsk(picked, sym, frame)) }
   const running = runs.find((r) => r.status === 'running')
   const current = runs.find((r) => r.key === shown && r.bot === bot.id) ?? runs.find((r) => r.bot === bot.id)
   const go = () => { if (task.trim() && !running) startRun(bot, task.trim()) }
@@ -70,36 +86,40 @@ export function BotPanel({ bot, avatar, onClose }: { bot: Bot; avatar?: string; 
       <header className="bp-head">
         <span className="bp-face"><Sprite id={bot.id} scale={2} avatar={avatar} /></span>
         <div className="bp-who">
-          <h2>{bot.name}</h2>
-          <p className="mute">{bot.role}</p>
+          <h2>{bot.name} <Info label={`What ${bot.name} does`}>{bot.role}</Info></h2>
+          <p className="mute clamp-2">{bot.role}</p>
         </div>
         <button type="button" className="tb-btn tb-icon" aria-label="Close panel" onClick={onClose}><X size={18} strokeWidth={1.6} aria-hidden="true" /></button>
       </header>
 
       <div className="bp-scroll">
-        <details className="bp-subs" open>
-          <summary className="label">Subagents <span className="num">{bot.subagents.length}</span></summary>
-          {bot.subagents.length ? (
-            <dl>
-              {bot.subagents.map((s) => (
-                <div key={s.name}><dt className="num">{s.name}</dt><dd className="mute">{s.description}</dd></div>
-              ))}
-            </dl>
-          ) : <p className="mute">This bot works alone, with no subagents.</p>}
-        </details>
-
         <form className="desk-ask" onSubmit={(e) => { e.preventDefault(); go() }}>
+          {set.target && (
+            <div className="desk-target">
+              <label className="field" htmlFor={`ask-sym-${bot.id}`}>
+                <span>Symbol</span>
+                <SymbolInput id={`ask-sym-${bot.id}`} meta={meta} value={symbol} disabled={!!running} onChange={(s) => { retarget(s, tf); setSymbol(s) }} />
+              </label>
+              <div className="field">
+                <span>Timeframe</span>
+                <Segmented options={frames} value={tf} label="Timeframe" onChange={(f) => { retarget(symbol, f); setTf(f) }} />
+              </div>
+            </div>
+          )}
+          <div className="field">
+            <span>Quick asks</span>
+            <div className="desk-asks">
+              {set.asks.map((a) => (
+                <button key={a.label} type="button" className="desk-chip" aria-pressed={picked === a && task === fillAsk(a, symbol, tf)} onClick={() => pick(a)}>{a.label}</button>
+              ))}
+            </div>
+          </div>
           <label className="field">
-            <span>Task for {bot.name}</span>
-            <textarea className="input" rows={4} value={task} placeholder="What should it find out? Name the symbol, the timeframe and what you want back."
-              onChange={(e) => update({ drafts: { ...drafts, [bot.id]: e.target.value } })}
+            <span>Task</span>
+            <textarea className="input" rows={4} value={task} placeholder="Pick a quick ask, or write your own task."
+              onChange={(e) => setTask(e.target.value)}
               onKeyDown={(e) => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); go() } }} />
           </label>
-          <p className="mute">
-            {running && running.bot !== bot.id
-              ? <>{running.botName} is still running. One run at a time.</>
-              : <>A run uses your Claude subscription and can take several minutes. <kbd>⌘</kbd> <kbd>Enter</kbd> runs it.</>}
-          </p>
           <div className="desk-go">
             <button type="submit" className="btn btn-primary btn-block" disabled={!task.trim() || !!running}>
               <Play size={14} strokeWidth={1.6} aria-hidden="true" />
@@ -111,13 +131,15 @@ export function BotPanel({ bot, avatar, onClose }: { bot: Bot; avatar?: string; 
               </button>
             )}
           </div>
+          <p className="mute desk-ask-note">
+            {running && running.bot !== bot.id ? <>{running.botName} is still running. One run at a time.</> : <><kbd>⌘</kbd> <kbd>Enter</kbd> runs it</>}
+            <Info label="What a run costs">A run uses your Claude subscription and can take several minutes. One run at a time. The answer stays here for this session.</Info>
+          </p>
         </form>
 
         <div className="desk-out">
           {current ? <RunOutput run={current} /> : (
-            <Notice title={`No answer from ${bot.name} yet`}>
-              Write a task above and run it. The answer stays here for this session, even if you switch screens.
-            </Notice>
+            <Notice title={`No answer from ${bot.name} yet`}>Pick a quick ask and run it.</Notice>
           )}
           {runs.length > 0 && (
             <section className="desk-history" aria-label="Earlier results">
@@ -136,6 +158,17 @@ export function BotPanel({ bot, avatar, onClose }: { bot: Bot; avatar?: string; 
             </section>
           )}
         </div>
+
+        <details className="bp-subs">
+          <summary className="label">Who does the work <span className="num">{bot.subagents.length}</span></summary>
+          {bot.subagents.length ? (
+            <dl>
+              {bot.subagents.map((s) => (
+                <div key={s.name}><dt className="num">{s.name}</dt><dd className="mute">{s.description}</dd></div>
+              ))}
+            </dl>
+          ) : <p className="mute">This bot works alone, with no subagents.</p>}
+        </details>
       </div>
     </aside>
   )

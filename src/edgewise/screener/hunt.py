@@ -26,6 +26,7 @@ import json
 import math
 import time
 import uuid
+from contextlib import suppress
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
@@ -36,6 +37,7 @@ import pandas as pd
 import yaml
 
 from edgewise.backtest.metrics import BARS_PER_YEAR
+from edgewise.data import breadth
 from edgewise.portfolio import risk as riskmod
 from edgewise.screener import trial
 from edgewise.ta import indicators as ind
@@ -231,6 +233,9 @@ def strategy_signal(spec_path: str, df: pd.DataFrame, side: str, lookback: int) 
     """Did this strategy fire `side` on one of the last `lookback` closed bars? Its own stop and target if so."""
     from edgewise.strategies.spec import build_signals, load_spec, target_distance
     spec = load_spec(ROOT / spec_path)
+    if breadth.used_by(spec.raw):  # a live signal needs today's market breadth (data/breadth.py); stale rows read NaN
+        with suppress(Exception):
+            breadth.ensure(spec.market if spec.market in breadth.TZ else "idx")
     if (side == "long" and spec.long is None) or (side == "short" and spec.short is None):
         return None
     sig = build_signals(spec, df)
@@ -494,10 +499,12 @@ def run(markets: tuple[str, ...] = ("idx", "crypto"), now: float | None = None, 
         fresh = [e for e in entries if (e["symbol"], e["side"], e["signal_t"]) not in seen]
         if fresh:
             learn.append(fresh)
+    sectors = sector_view(cands)
     out = {"run_id": run_id, "t": int(now), "as_of": datetime.fromtimestamp(now, UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
            "paper_only": True, "weights": w, "gate": cfg["gate"], "scan": scans, "errors": errors,
            "summary": {t: sum(c["tier"] == t for c in cands) for t in ("take", "watch", "skip")},
            "book": {"open": len(book["open"]), "drawdown_pct": book["drawdown_pct"], "lost_today_pct": book["lost_today_pct"]},
+           "sectors": sectors,
            "candidates": [{k: v for k, v in c.items() if k not in ("bars", "gate_fail")} for c in cands]}
     RUNS.mkdir(parents=True, exist_ok=True)
     from edgewise.core.jsonsafe import sanitize
@@ -505,6 +512,40 @@ def run(markets: tuple[str, ...] = ("idx", "crypto"), now: float | None = None, 
     path.write_text(json.dumps(sanitize(out), allow_nan=False), encoding="utf-8")
     out["path"] = path.relative_to(ROOT).as_posix() if path.is_relative_to(ROOT) else str(path)
     return out
+
+
+def sector_view(cands: list[dict[str, Any]]) -> dict[str, Any] | None:
+    """Label IDX candidates with their IDX-IC sector and say when the shortlist is one bet (vault: Sector Contribution).
+    A description for sizing: sector moves did not predict the next session out of sample, so nothing is ranked on it.
+    Reads the cached sector map only; a hunt never goes to the network for a label."""
+    from edgewise.quant import sectors as qs
+
+    if not qs.MAP_FILE.exists():
+        return None
+    try:
+        smap = qs.sector_map()
+    except (OSError, ValueError, KeyError):
+        return None
+    from edgewise.data import notations
+
+    live: dict[str, int] = {}
+    for c in cands:
+        if c["market"] != "idx":
+            continue
+        t = c["symbol"].partition(":")[2]
+        c["sector"] = smap.get(t, qs.UNCLASSIFIED)
+        warn = notations.flags(t)  # reads the cached file only; never the network
+        if warn:
+            c["exchange_flags"] = warn  # monitoring board or a special notation: a special situation, not a trend pick
+        if c["tier"] != "skip":
+            live[c["sector"]] = live.get(c["sector"], 0) + 1
+    if not live:
+        return None
+    total = sum(live.values())
+    top, n = max(live.items(), key=lambda kv: kv[1])
+    note = (f"{n} of {total} IDX names on the shortlist are in {top}: treat them as one bet when sizing."
+            if total >= 3 and n / total > 0.5 else "")
+    return {"shortlist": dict(sorted(live.items(), key=lambda kv: -kv[1])), "note": note}
 
 
 def _hunt_market(m: str, rows: list[dict[str, Any]], cfg: dict[str, Any], w: dict[str, float], now: float,
@@ -613,13 +654,13 @@ def decide(run_id: str, symbol: str, call: str, reason: str, now: float | None =
 
 def compact(out: dict[str, Any], limit: int = 15) -> dict[str, Any]:
     """The CLI's view of a run: enough for the final call; the full file is at `path`."""
-    keep = ("symbol", "side", "tf", "tier", "stage", "score", "flags", "grade", "strategy", "thesis", "against",
+    keep = ("symbol", "sector", "exchange_flags", "side", "tf", "tier", "stage", "score", "flags", "grade", "strategy", "thesis", "against",
             "reasons", "plan")
     rows = [{k: c.get(k) for k in keep} for c in out["candidates"] if c["tier"] != "skip"]
     rows += [{k: c.get(k) for k in ("symbol", "side", "tier", "score", "reasons")} for c in out["candidates"]
              if c["tier"] == "skip"][: max(0, limit - len(rows))]
     return {k: out[k] for k in ("run_id", "as_of", "paper_only", "summary", "scan", "book", "errors", "path")} | {
-        "candidates": rows, "note": "Read `path` for every candidate's facts, signals and risk checks."}
+        "sectors": out.get("sectors"), "candidates": rows, "note": "Read `path` for every candidate's facts, signals and risk checks."}
 
 
 def last_run() -> Path | None:

@@ -92,3 +92,10 @@ Crypto: Deribit BTC book on 2026-11-25: RR25 -10.9 vol points (puts richer), 25-
 
 ## Used by
 - [[Options Flow]], [[Put-Call Ratio]], [[VIX Term Structure]], [[VIX]], [[VIX Decomposition]], [[Gamma Exposure (GEX)]]
+
+## Connections (2026-11-27)
+- **The tail is priced here:** skew and the butterfly are the market's price for the tails that [[Fat Tails and Jarque-Bera]] measures in realised returns. Compare the two before calling tails cheap or rich (hypothesis).
+- **Lottery demand:** steep single-stock smirks and the [[MAX Effect (Lottery Stocks)]] both concern investors' taste for tail payoffs. Any link is a hypothesis, not measured in Edgewise.
+- **Trials:** 12 H3 cells and no support. See [[Deflated Sharpe Ratio and Backtest Overfitting]].
+- **Source check (2026-11-27):** the "100 = normal" statement marked unverified above is only partly confirmed. Wikipedia's [SKEW](https://en.wikipedia.org/wiki/SKEW) page says 100 means low perceived risk of outlier returns and higher values mean more tail risk. Cboe's own white paper was not retrieved, so the exact formula is still unchecked.
+- **Use:** context only for US index and BTC options (RR25 on Deribit). Measured here: SKEW top decile gave no edge on SPY or QQQ, and the significant drawdown cells ran the wrong way. It cannot veto or back a trade. No IDX use.

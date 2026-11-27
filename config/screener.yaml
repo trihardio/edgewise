@@ -58,7 +58,7 @@ hunter:
     must_have: [trend, structure]
     min_confirmations: 4           # of the 7 above
     min_score: 6                   # weighted, out of 10 (risk.yaml trade_plan.min_confluence_score if higher)
-    min_grade_take: B              # a paper take needs a strategy that passed every backtest gate on real data
+    min_grade_take: D              # a paper take needs a strategy graded D or better on real data (D = positive OOS expectancy; was B, Rassam 2026-11-27)
 
 # ─────────────────────────────────────────────────────────────
 # Stocks batch filter (Strategy Tester IDX / NASDAQ tabs, `make batch filter=clean|none`), set 2026-11-25 at Rassam's

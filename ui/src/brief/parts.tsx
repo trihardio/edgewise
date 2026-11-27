@@ -1,28 +1,30 @@
 // Small shared pieces of the Brief screen. Cards, tiles and tables come from desk/report.css; layout from views/brief.css.
 import { useState, type CSSProperties, type ReactNode } from 'react'
+import { Info, More } from '../components/ui'
 
 /** A titled card that folds. Open by default; the button on the right of the heading collapses it to its title.
  *  `aria-label` is the title, so a screen reader can jump section to section. A folded panel is not rendered. */
-export function Section({ title, aside, children, bare }: { title: string; aside?: ReactNode; children: ReactNode; bare?: boolean }) {
+export function Section({ title, aside, info, children, bare }: { title: string; aside?: ReactNode; info?: ReactNode; children: ReactNode; bare?: boolean }) {
   const [open, setOpen] = useState(true)
   return (
     // `bare`: no outer card, for sections whose content is already cards (BarChart, Checklist)
     <section className={bare ? 'bf-sec bf-bare' : 'rep-card bf-sec'} aria-label={title} data-open={open}>
       <header className="rep-card-head bf-sec-head">
-        <h2>{title}</h2>
+        <h2>{title}{info ? <Info label={`About ${title}`}>{info}</Info> : null}</h2>
         {aside ? <span className="mute">{aside}</span> : null}
         <button type="button" className="btn btn-quiet btn-sm bf-fold" aria-expanded={open} onClick={() => setOpen(!open)}
-          aria-label={`${open ? 'Collapse' : 'Expand'} ${title}`}>{open ? 'Collapse' : 'Expand'}</button>
+          aria-label={`${open ? 'Collapse' : 'Expand'} ${title}`} title={open ? 'Collapse' : 'Expand'}>{open ? '▾' : '▸'}</button>
       </header>
       {open ? children : null}
     </section>
   )
 }
 
-export function Tile({ label, value, note, tone }: { label: string; value: ReactNode; note?: ReactNode; tone?: '' | 'up' | 'dn' }) {
+/** `note` is one short line; anything longer goes in `info`, an (i) beside the label. */
+export function Tile({ label, value, note, info, tone }: { label: string; value: ReactNode; note?: ReactNode; info?: ReactNode; tone?: '' | 'up' | 'dn' }) {
   return (
     <li className="rep-tile">
-      <span className="rep-tile-label">{label}</span>
+      <span className="rep-tile-label">{label}{info ? <Info label={`About ${label}`}>{info}</Info> : null}</span>
       <b className={`rep-tile-value num ${tone ?? ''}`}>{value}</b>
       {note ? <span className="rep-tile-note">{note}</span> : null}
     </li>
@@ -52,3 +54,14 @@ export function Key({ colour, kind, children }: { colour: string; kind?: 'stop' 
 /** Flow label to a dot tone: accumulation up, distribution down, anything else none. */
 export const flowTone = (label: string): 'up' | 'dn' | undefined =>
   /ACCUMULATION/i.test(label) ? 'up' : /DISTRIBUTION/i.test(label) ? 'dn' : undefined
+
+/** Text budget: the first sentence is shown, the rest sits behind `More`. */
+export function Lead({ text, className = 'sa-do selectable', label = 'More', prefix }: { text: string; className?: string; label?: string; prefix?: ReactNode }) {
+  const m = /^(.+?[.!?])\s+(?=[A-Z“(])([\s\S]+)$/.exec(text)
+  return (
+    <>
+      <p className={className}>{prefix}{m ? m[1] : text}</p>
+      {m ? <More label={label}><p>{m[2]}</p></More> : null}
+    </>
+  )
+}

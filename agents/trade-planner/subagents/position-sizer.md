@@ -4,7 +4,7 @@ description: Sizes the position from risk %, stop distance, lot/tick rules, buck
 model: haiku
 tools: [risk.size, risk.check, quant.range, pf.positions, pf.metrics]
 knowledge:
-  sizing: ["Volatility Estimators", "CAPM and Beta", "Linear Algebra for Trading", "Itô's Lemma", "Stochastic Calculus for Trading"]
+  sizing: ["Volatility Estimators", "CAPM and Beta", "Linear Algebra for Trading", "Itô's Lemma", "Stochastic Calculus for Trading", "Kelly Criterion", "Volatility Targeting and Managed Portfolios", "Fat Tails and Jarque-Bera"]
 ---
 # Position Sizer
 

@@ -1,12 +1,13 @@
-// Brief sections: the picks (only setups fired by a strategy graded C or better; paper only, often none) and the
+// Brief sections: the picks (only setups fired by a strategy graded at the brief's floor or better (config/brief.yaml picks.min_grade, D); paper only, often none) and the
 // priority and risk map.
 // Nothing here places or simulates an order: the plan table is the plan, the position box on the chart is a drawing.
 import { CircleCheck, CircleX } from 'lucide-react'
 import type { Brief, BriefPick, BriefPickStrategy, BriefTier, Grade } from '../api'
+import { Info } from '../components/ui'
 import '../tester/tester.css' // .ts-grade, the Tester's grade box
 import { fmtNum, fmtPrice } from '../lib/format'
 import { dir, KIND_LABEL, pct, rate, scrollToStock, TIER_LABEL } from './fmt'
-import { Chip, flowTone, Section } from './parts'
+import { Chip, flowTone, Lead, Section } from './parts'
 
 /** The out-of-sample record of the strategy behind a pick: the evidence its grade stands on. */
 function Evidence({ s }: { s: BriefPickStrategy }) {
@@ -73,15 +74,15 @@ export function PickCard({ p }: { p: BriefPick }) {
       <table className="rep-table bf-plan">
         <caption className="sr-only">{p.ticker} plan</caption>
         <tbody>
-          {rows.map(([k, v]) => <tr key={k}><th scope="row">{k}</th><td className="num">{v}</td></tr>)}
+          {rows.map(([k, v]) => <tr key={k}><th scope="row">{k}{k === 'Entry' ? <Info label="About the stop and exits">Stop and exits keep these distances from the actual open.{pl.target_from ? ` Last exit: ${pl.target_from}.` : ''}</Info> : null}</th><td className="num">{v}</td></tr>)}
         </tbody>
       </table>
-      <p className="mute bf-fine">Stop and exits keep these distances from the actual open.{pl.target_from ? ` Last exit: ${pl.target_from}.` : ''}</p>
       {p.strategy ? <Evidence s={p.strategy} /> : null}
       <p><b>Hold:</b> {p.hold}</p>
-      <p className="selectable">{p.thesis}</p>
-      {p.invalidation ? <p className="selectable"><b>Invalidation:</b> {p.invalidation}</p> : null}
-      <p className="selectable"><b>Strongest case against:</b> {p.against}</p>
+      <Lead className="selectable" text={p.thesis} label="Thesis, in full" />
+      {/* risk before reward: what would prove the trade wrong, and the best argument against it, stay in view */}
+      {p.invalidation ? <Lead className="selectable" text={p.invalidation} prefix={<b>Invalidation: </b>} label="Invalidation, in full" /> : null}
+      <Lead className="selectable" text={p.against} prefix={<b>Against: </b>} label="The case against, in full" />
       <p className="bf-risk" data-ok={p.risk_ok}>
         {p.risk_ok ? <CircleCheck size={14} strokeWidth={1.8} aria-hidden="true" /> : <CircleX size={14} strokeWidth={1.8} aria-hidden="true" />}
         <span>{p.risk_ok ? 'Risk checks pass' : `A risk check fails${failing.length ? `: ${failing.join('; ')}` : ''}`}</span>
@@ -96,7 +97,7 @@ function Sources({ rules }: { rules: NonNullable<Brief['pick_rules']> }) {
     <section className="rep-card" aria-label="Strategies behind the picks">
       <header className="rep-card-head">
         <h3>Strategies that can make a pick</h3>
-        <span className="mute">grade {rules.min_grade} or better · Strategy Tester grades</span>
+        <span className="mute">Strategy Tester grades</span>
       </header>
       <table className="rep-table bf-sources">
         <thead>
@@ -123,18 +124,19 @@ function Sources({ rules }: { rules: NonNullable<Brief['pick_rules']> }) {
 export function PicksSection({ brief }: { brief: Brief }) {
   const rules = brief.pick_rules
   return (
-    <Section title="Picks" aside={rules ? `only from strategies graded ${rules.min_grade} or better · paper only` : 'a ranked watchlist, not advice'} bare>
-      {rules ? <p className="bf-picknote selectable" role="note">{rules.note}</p>
+    <Section title="Picks" aside={rules ? `grade ${rules.min_grade} or better · paper only` : 'a ranked watchlist, not advice'}
+      info={rules ? `Picks come only from strategies graded ${rules.min_grade} or better. A ranked watchlist, paper only; often none.` : undefined} bare>
+      {rules ? <Lead className="bf-picknote selectable" text={rules.note} label="Why picks are chosen this way" />
         : <p className="bf-picknote selectable" role="note">This brief was saved before picks came from graded strategies. Rebuild it to apply the new rule.</p>}
-      {(['intraday', 'swing'] as const).map((kind) => {
+      {(['intraday', 'swing', 'bagger'] as const).filter((k) => k !== 'bagger' || rules?.max.bagger != null).map((kind) => {
         const list = brief.picks[kind] ?? []
         return (
           <div key={kind} className="bf-group" role="group" aria-label={`${KIND_LABEL[kind]} picks`}>
             <div className="bf-group-head">
               <h3>{KIND_LABEL[kind]} <span className="mute num">{list.length}{rules ? ` of ${rules.max[kind]} max` : ''}</span></h3>
+              {list.length ? null : <span className="mute">None today <Info label="Why none">No {KIND_LABEL[kind].toLowerCase()} setup from a qualifying strategy fired on this close.</Info></span>}
             </div>
-            {list.length ? <div className="bf-picks">{list.map((p) => <PickCard key={p.symbol} p={p} />)}</div>
-              : <p className="mute">None today: no {KIND_LABEL[kind].toLowerCase()} setup from a qualifying strategy fired on this close.</p>}
+            {list.length ? <div className="bf-picks">{list.map((p) => <PickCard key={p.symbol} p={p} />)}</div> : null}
           </div>
         )
       })}
@@ -150,7 +152,7 @@ export function RiskMapSection({ brief }: { brief: Brief }) {
   const pages = new Set(brief.stocks.map((s) => s.ticker))
   const tiers = brief.scorecard?.out_of_sample.tiers
   return (
-    <Section title="Priority and risk map" aside={tiers ? 'out-of-sample 5-session moves from the scorecard' : undefined}>
+    <Section title="Priority and risk map" aside={tiers ? 'out of sample' : undefined} info={tiers ? 'Out-of-sample 5-session moves from the scorecard.' : undefined}>
       <table className="rep-table bf-riskmap">
         <thead>
           <tr>

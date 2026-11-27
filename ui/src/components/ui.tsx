@@ -1,5 +1,6 @@
 // Shared building blocks. Styles live in styles/base.css.
-import { useEffect, useState, type ReactNode } from 'react'
+import { Info as InfoIcon } from 'lucide-react'
+import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
 import type { Gate, Verdict } from '../api'
 import { fmtGate, GATE_LABELS, verdictWord } from '../lib/format'
 
@@ -7,7 +8,8 @@ import { fmtGate, GATE_LABELS, verdictWord } from '../lib/format'
 export function Seal({ on, large, children, delay = 0, instant }: {
   on: boolean; large?: boolean; children?: ReactNode; delay?: number; instant?: boolean
 }) {
-  const style = instant ? { transition: 'none' } : delay ? { transitionDelay: `${delay}ms` } : undefined
+  // the stamp (base.css) lands with the fill, so both take the same delay
+  const style = instant ? { transition: 'none', animation: 'none' } : delay ? { transitionDelay: `${delay}ms`, animationDelay: `${delay}ms` } : undefined
   return (
     <i className={large ? 'seal seal-lg' : 'seal'} data-on={on} style={style} aria-hidden="true">
       {children}
@@ -81,5 +83,46 @@ export function VerdictSeal({ verdict, passed, total, note }: { verdict: Verdict
         {note && <span className="mute">{note}</span>}
       </div>
     </div>
+  )
+}
+
+/**
+ * A small (i) button that keeps a long explanation one click away instead of on the page (method, sources,
+ * caveats). Native popover: light dismiss and Esc come free. Inline content only: it can sit inside a heading,
+ * a paragraph or a table cell.
+ */
+export function Info({ label = 'How to read this', children }: { label?: string; children: ReactNode }) {
+  const id = useId()
+  const btn = useRef<HTMLButtonElement>(null)
+  const pop = useRef<HTMLSpanElement>(null)
+  useEffect(() => {
+    const p = pop.current!
+    const place = (e: Event) => {
+      if ((e as ToggleEvent).newState !== 'open') return
+      const r = btn.current!.getBoundingClientRect()
+      const below = r.bottom + 6
+      p.style.left = `${Math.max(8, Math.min(r.left, window.innerWidth - p.offsetWidth - 8))}px`
+      p.style.top = `${below + p.offsetHeight > window.innerHeight - 8 ? Math.max(8, r.top - p.offsetHeight - 6) : below}px`
+    }
+    p.addEventListener('toggle', place)
+    return () => p.removeEventListener('toggle', place)
+  }, [])
+  return (
+    <>
+      <button ref={btn} type="button" className="info-btn" popoverTarget={id} aria-label={label} title={label}>
+        <InfoIcon size={14} strokeWidth={1.6} aria-hidden="true" />
+      </button>
+      <span ref={pop} id={id} popover="auto" className="info-pop selectable" role="note">{children}</span>
+    </>
+  )
+}
+
+/** Detail most days do not need: closed until asked for, opened in place. */
+export function More({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <details className="more">
+      <summary>{label}</summary>
+      <div className="more-body selectable">{children}</div>
+    </details>
   )
 }

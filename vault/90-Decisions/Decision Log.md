@@ -1539,6 +1539,8 @@ intraday strategies, refined swing strategies, better brief and stock-analysis o
 - **Not done / not testable:** coal, palm oil and nickel (no free daily series); Bank Indonesia dates; the 08:45 call
   measured from the open (Yahoo's open is unreliable before 2025); a rising market for the hourly strategies (Yahoo
   keeps two years); intervals on the by-year figures; a forward test. `ui/dist` was not rebuilt.
+  (Update 2026-11-26 07:34: another tab's `make ui-build` rebuilt `ui/dist`; the bundle contains these screens,
+  checked by text search only, not in a browser.)
 - **Tested:** `tests/test_brief_predict.py` (timing of every feature, no lookahead in the walk-forward, a planted signal
   is found and noise is not, simulation coverage, levels, routes, the hourly filter), 836 tests pass, `make check` 0
   errors, screens checked in a browser on live data.
@@ -1568,3 +1570,419 @@ intraday strategies, refined swing strategies, better brief and stock-analysis o
   pass; `make check` 0 errors; the panel driven in a browser on a scratch build (grouped dropdown, v5 label, two runs
   ticked, New-strategy confirm), no console errors. Not tested: a paid Strategy Lab run with the new task form.
 
+## D-074 · IDX strategies carry a Swing / Intraday / Bagger label, and the label decides their Brief pick list (2026-11-26)
+- **Asked (Rassam):** label the IDX strategies swing, intraday or bagger so they are easier to test and sort, linked to the
+  IDX brief's stock picks. (A mic for the strategy builder was dropped at his word: the Mac app's Electron refuses browser
+  speech recognition, "not-allowed" even with the microphone granted, and no local speech engine is installed.)
+- **The label is the YAML's existing `kind:`** (`spec.trade_kind`, already used by the grade minimums). All 15 IDX files
+  now state it: 7 swing (daily bars), 8 intraday (1-hour bars), none bagger yet. A file without it still falls back to its
+  bars (1d swing, below intraday).
+- **Tester:** the label sits at the start of each IDX and NASDAQ row (Swing grey, Intraday amber, Bagger red), rows of a
+  group are ordered by kind, the Build dropdown shows it beside the timeframe, and the IDX / NASDAQ stocks tab sets its
+  Swing / Intraday / Bagger mode from the picked strategy's label (still changeable by hand).
+- **Brief:** a strategy now feeds the pick list its `kind:` names, not the one its bars imply. A third list, **Bagger
+  picks**, takes `kind: bagger` strategies (`config/brief.yaml → picks.bagger`: at most 3, Rp10B a day and price 100 or
+  more, aiming to double when the strategy has no fixed target, up to 250 sessions when it has no time stop); it shows
+  only on briefs built from now on. The forward test reads every list a saved brief has.
+- **Tested:** `tests/test_brief.py` (a `kind: bagger` daily strategy feeds bagger; no kind falls back to the bars),
+  `tests/test_catalog.py` (rows carry `kind`); 838 Python and 25 UI tests pass; `make check` 0 errors; the labels checked
+  in a browser on a scratch build. Not tested: a brief day with a bagger strategy graded C or better (none exists).
+
+## D-075 · IDX strategy refit: a 3-confluence floor lifts Calm Uptrend to C; 11 strategies stay F and no grade is forced (2026-11-26)
+- **Asked (Rassam, before sleeping):** backtest every IDX strategy graded F or ungraded and improve each to C or better
+  from its backtest history; higher win rate without lowering the return or the Monte Carlo median; drop trades with only
+  1-2 confluences matched; junk filter on; each strategy in its own mode; C strategies: change little and never lower
+  the total. Stop at 95% of the 5-hour usage. "im going to sleep" = the recommended option at each question, logged here.
+- **Found:** 15 IDX strategies: 3 at C (52-Week High Hold v4, v6, Alt v2), 1 at D (Calm Uptrend), 11 at F (Elliott ABC,
+  Elliott Wave 3 v5, Harmonic PRZ, 8 intraday). None ungraded.
+- **Result:** Calm Uptrend v2 is C (job `45f6ed64038e`: 291 OOS trades, +0.170R, PF 1.48, drawdown 22.0%, 5 of 6 gates;
+  v1 was D at +0.128R, 4 of 6). Everything else is unchanged: no confluence floor, exit change or both produced a
+  version that holds out of sample for the other 11. Evidence: [[2026-11-26 IDX strategy refit, confluence floor]].
+- **Choices made for him (sleep rule):**
+  1. *Scope:* only `strategies/idx-*.yaml` (the IHSG priority rule).
+  2. *"1-2 confluences matched" read as:* at least 3 named checks must hold (`min_score: 3` with 3 or more items).
+  3. *Calm Uptrend: replace v1 with v2*, although the pooled return (+117% → +52%) and the Monte Carlo median
+     (+111% → +50%) fall and the win rate stays 19%. Reasons: the grade he asked for (D → C), one more gate, a shallower
+     drawdown, and the demo account (one account under `config/risk.yaml`) rises from +21.4% to +39.0%. v1 is in the
+     Tester archive (`data/cache/strategy-trash/idx-calm-uptrend-20261126-061057.yaml`): restore it if the pooled return
+     matters more to him.
+  4. *52-Week High Hold v4 and v6: untouched.* A 3-check floor cuts their total (about +370% → +275% as a filter
+     estimate), which his rule for C strategies forbids. v6 with a 3-check floor already exists as Alt v2.
+  5. *Elliott Wave 3 v6: written, run, archived.* Worse than v5 on win rate, expectancy and return; v5 stays.
+  6. *The 10 others: no new file.* Seven intraday strategies lose in-sample at every confluence count, so nothing was
+     carried out of sample; Opening Range Break, Elliott ABC and Harmonic PRZ had in-sample candidates that failed
+     out of sample. Writing versions that fail would add files without adding an edge.
+  7. *No subagents were used.* The work was local backtests; nothing needed a paid run.
+- **Rule kept:** confluences were picked from in-sample trades only and each candidate was looked at out of sample at
+  most 3 times. `config/risk.yaml` and `backtest/grade.py` were not touched.
+- **Tested:** `make validate` on both new files; `tests/test_explain.py`; two official All IDX batches (junk filter on);
+  the scratch harness against saved batches (Alt v2: 244 trades at +0.58R vs 246 at +0.57R). **Not tested:** LQ45 runs
+  of v2, tick size, any forward test.
+- **Amended the same day (Rassam, awake):** "this is a main concern. i want high return profits". Choice 3 is reversed:
+  v1 is restored as the main Calm Uptrend file and v2 stays beside it as a variant. From now on a change that lowers the
+  return is not kept as a replacement, whatever it does to the grade.
+
+## D-076 · IDX strategies are re-concepted around market breadth; `breadth(n)` joins the DSL; the Brief takes grade D; Monte Carlo gets a scenario model and a strong-trades filter (2026-11-26)
+- **Asked (Rassam, before sleeping again):** refine the failing strategies until C appears, D if C is not possible, the
+  overall gain may fall but not by a lot, and "gain" means the demo account; the Brief shows D and above; analyse fully
+  why known methods fail (strategy or ranking, IHSG against NQ and BTC) and re-concept them; Monte Carlo: leave out
+  trades with only 1-2 confluences, assign distributions to uncertain inputs, and a re-run option on the IDX backtest
+  tab. Usage cap 95% of the 5-hour window. Agents allowed.
+- **Why they failed** ([[2026-11-26 Why known setups fail on IDX]]): the entry pattern is not the edge on IDX. A long
+  entry pays when more than half of IDX stocks are above their 50-day average and loses under 40%, in sample and out of
+  sample ([[Market Breadth]]). The old designs (tight stops, fixed +4% to +20% targets, short holds) pay the 0.6% round
+  trip many times and sell the few large winners that carry the result. After one session no hourly signal clears costs.
+- **New in the code:** DSL function `breadth(n)` (`src/edgewise/data/breadth.py`, table `data/cache/breadth_idx.csv`,
+  `make breadth`, refreshed by a stocks batch and by the Screener when a day old; daily bars read their own session,
+  hourly bars the session before; `tests/test_breadth.py`). 124 DSL functions.
+- **Strategies** (official All IDX batches, junk filter on):
+  - IDX Elliott Wave 3 Swing: v5 F → v7 D, demo +3.0% → +25.0%, replaced
+  - IDX Elliott ABC Pullback: v1 F → v2 C, demo -3.4% → +15.3%, replaced
+  - IDX Harmonic PRZ Swing: v1 F → v2 C, demo -9.5% → +10.7%, replaced
+  - IDX Intraday Gap-Down Reversal: v1 F → v2 D, demo -19.5% → +10.6%, replaced
+  - IDX Intraday Opening Range Break: v1 F → v2 F, demo -42.9% → +1.4%, replaced
+  - IDX Intraday Prior-Day High Break: v1 F → v2 F, demo -35.1% → -0.5%, replaced
+  - IDX Intraday Squeeze Release: v1 F → v2 F, demo -46.0% → -8.2%, replaced
+  - IDX Intraday Prior-Day Low Sweep: v1 F → v2 F, demo -34.7% → -13.6%, replaced
+  - IDX Intraday ABCD Reversal: v1 - → v2 F, demo n/a → -1.5%, replaced
+  - IDX Intraday VWAP Reclaim: v1 F → v2 F, demo -64.6% → -1.7%, replaced
+  - IDX Intraday RSI-2 Snapback: v1 F → v2 F, demo -46.9% → -7.9%, replaced
+  - IDX Calm Uptrend: v1 D → v2 C, demo +21.4% → +39.0%, replaced (reverses the amendment under D-075: by the demo
+    account v2 is the better one).
+  - 52-Week High Hold v4, v6, Alt v2: untouched (C). A floor lowers their demo return.
+  **Now 6 at C, 2 at D, 7 at F** (was 3, 1, 11). The 7 at F are hourly; see "ranking" below.
+- **Brief:** `config/brief.yaml → picks.min_grade` C → D. A D pick has a positive but unproven record; its grade box says so.
+- **Monte Carlo** (built by one Sonnet subagent, reviewed): batch trades now carry their confluence `score`; both
+  Monte Carlo routes take `model=bootstrap|scenario`, `min_score`, `seed`. Scenario draws the win rate from a Beta, the
+  number of trades from a Poisson and a cost multiplier from a Triangular(1, 1, 2), then resamples the strategy's own
+  winners and losers. The panel has a Bootstrap | Scenario switch, "Strong trades only (3+ confluences)" and Re-run.
+  I corrected one input after review: the cost of a trade is now all-trade expectancy minus the 2x-cost expectancy
+  (the first version compared out-of-sample with all trades, so the cost was never applied). The scenario cannot make
+  a result look better: its median is at or below the bootstrap's (Wave 3 v7: +106% → +86%).
+- **Choices made for him (sleep rule):**
+  1. *"1-2 confluences" in the Monte Carlo* = `min_score=3`. Batches run before today carry no score; the panel says
+     "run the batch again" for those.
+  2. *Elliott ABC v2 counts its three reasons as confluences* (uptrend, bar closes up, breadth over 50%; all 3 must
+     hold). The strength floor on top failed out of sample (-0.27R on 35 trades) and was left out.
+  3. *The seven hourly strategies were replaced although still F.* Each is better on every gate count and on the demo
+     account; the old files are in the Tester archive.
+  4. *Grade rules untouched* (`backtest/grade.py`, `config/risk.yaml`). Two things in them are his to decide: a
+     strategy that stands aside in a falling test window reads F or thin D, and "carried by a few stocks" caps every
+     IDX trend strategy at C.
+  5. *Breadth thresholds:* 50% where it was tested first or is the in-sample finding; 40% for Harmonic v2 and Gap-Down
+     v2, the versions that were run. Not tuned further.
+- **Honesty note:** out-of-sample was looked at once for the swing chassis and twice for the hourly one (40%, then 50%
+  breadth); Elliott Wave 3 used 50% after both were seen. The daily results lean on 2025 (breadth over 50% on 61% of
+  sessions). These are candidates for a forward test, not proven edges. On 2026-11-25 breadth read 15%: every one of
+  these strategies stands aside today.
+- **Tested:** 851 Python tests pass (838 before; the count follows the number of strategy files), `make check` 0 errors, ruff on touched files, 11 official batches, the
+  Monte Carlo routes on real jobs. **Not tested:** the new Monte Carlo controls in a browser (type-check, UI tests and a
+  scratch build only); LQ45 runs; a forward test; tick size.
+
+## D-077 · Six paid reports are read, audited and scored; stock summaries get an earnings-quality test, stress checks and an action table; Quant gets Sectors (2026-11-26)
+- **Asked (Rassam, then "im going to sleep"):** learn from six PDFs (a 2024 swing newsletter, a WIFI report, Fortis
+  BUMI/DSSA, Blockworks TRON, two "Road to Bagger" memos on INOV and VIVA), copy what is worth copying, and improve the
+  IDX stock summaries, the Research Analyst, the Quant tab, the Screener, the bots and the vault. Later messages: learn
+  missing concepts from the web; learn the charts and patterns; learn how sectors contribute to market movement.
+  Usage cap 95% of the 5-hour window. Agents allowed.
+- **The read** ([[Analyst Report Playbook]]): the two memos are the model (their arithmetic was recomputed and matched,
+  except that INOV's 6.2 rating is not the plain average of its eight scores). The WIFI report is not: its macro page
+  prints a Fed funds rate of 5.25-5.50% for March 2026 when the range was 3.50-3.75%, and its wave targets and stop
+  differ between pages. The newsletter is one chart and one story per pick.
+- **The calls were scored, not trusted** ([[2026-11-26 Scorecard of the reference reports' calls]]): 0 of 8 reached the
+  first target inside their own horizon, 5 were stopped on a close, mean -3.8% net against -2.1% for the index. n = 8.
+- **Built, no AI at runtime, free data:** `edgewise.research.quality` (where the profit came from, core P/E, liabilities
+  against market value, debt-adjusted EV/EBITDA, years to repay, interest cover, Altman Z'', a 1-to-5 checklist, an
+  action table by price band from closed bars). It reproduces the VIVA memo from Yahoo's lines (one-off items Rp1.27T,
+  pre-tax without them -Rp141B against the audited -Rp147B). Shown in the Stock analysis tab (Financials, Technical,
+  Summary) and returned by `research.stock`. `edgewise.quant.sectors` and a Quant "Sectors" tab: weights, contribution,
+  variance share, the stocks that move the index, breadth by sector.
+- **Sectors, measured** ([[2026-11-26 IDX sector contribution to index moves]]): the top 5 stocks give 36% of the
+  market's daily variance (BREN 12.8% at a 3.5% weight); Infrastructures and Basic Materials move the market more than
+  their size; no sector's move predicted the next session out of sample; "oil up, energy up" held in sample and
+  reversed out of sample.
+- **Choices made while Rassam slept (the recommended option each time):**
+  1. *The checklist score is shown as a reading aid, never used as a filter or an entry reason.* It cannot be
+     backtested (no point-in-time fundamentals in free data). Undo: drop the score table in `quality.assess`.
+  2. *Equal weights for the checklist*, because the memos' weights are undisclosed.
+  3. *The action table uses fixed windows (60 and 250 sessions, 20 and 50 averages)* and says it is not a trade plan.
+  4. *No change to `strategies/idx-*.yaml` and none to the backtest engine*: another tab re-concepted them today
+     (D-076) and the engine files carry its uncommitted edits. The desks' plan form (stop on a close, buying in steps)
+     is measured as an event study first ([[Scale-In and Stop on Close]]); the engine option waits for that result.
+  5. *Three Sonnet subagents were used* (sector study, call scorecard, stop study), each with its own files; no Opus.
+  6. *No new screen design*: the two new panels reuse the tab's existing section and table components (D-007).
+  7. *The exchange's special-notation and monitoring-board lists are not loaded yet*; the stress checks stand in
+     ([[Special Situations (PKPU)]]). Loading them is on the Dev Board.
+- **The test run on the whole liquid list** ([[2026-11-26 IDX earnings-quality sweep]], 87 of 88 stocks): five reported
+  profits are core losses (TPIA, BRPT, CUAN, INDY, AYAM). The seven stocks that move the index far more than their
+  weight (BREN, TPIA, AMMN, DSSA, BRPT, CUAN, PANI) all fail the checks (no core profit, or 28x to 128x core profit);
+  the banks, TLKM and ASII pass at 7x to 13x. Not a signal: the checklist cannot be backtested.
+- **The desks' plan form, measured** ([[2026-11-26 Stop on close and scale-in on IDX]], 1,926 trades, 2022 to 2026,
+  net of 0.6%): on buy-zone entries a closing stop lost 0.72 points a trade more than a touch stop in sample and 1.20
+  out of sample (worst with breadth under 35%: -3.81 out of sample); on breakouts no difference; buying in steps was
+  worse than one entry on the capital intended in all four cells. **Decision: no `stop_on: close` and no scale-in in
+  the engine;** the action table and the bots' prompts state the measured result. Undo: nothing to undo.
+  The deep-research workflow keeps its steps: a devil's-advocate step would add a paid call to every run, and the
+  chief analyst now does story-against-fact itself.
+- **Bots:** the Research Analyst, its fundamentals, chief-analyst and technicals subagents, the Screener, the Trade
+  Planner, the Strategy Lab and the News desk read the new notes; `quant.sectors` is a tool for research, screener and
+  news. `make map`: 0 errors.
+- **Checked:** `make check` 0 errors; `pytest` 864 passed; `tsc` clean. Not checked: the two new panels were not
+  opened in a browser.
+
+## D-078 · A batch stops when Yahoo refuses, and the error names the real reason (2026-11-26)
+- **Asked (Rassam):** "IDX Intraday ABCD Reversal v2" ended with "No stock could be tested. First error: no data from
+  yfinance for BBCA.JK 1h. Note: intraday history is limited"; fix it and check the other strategies for errors.
+- **Found:** not the strategy and not the date range (start 2024-12-06 is inside Yahoo's 730-day 1h window; the same spec
+  tested 838 stocks at 07:08). Yahoo blocked the machine after about 6,700 1h requests from eight batches in a row; even
+  daily `AAPL` failed while Binance worked. yfinance logs the reason and returns an empty frame, so the old message guessed.
+- **Decided:** `data/market.py` keeps yfinance's logged reason for the ticker; a rate-limit or network reason raises
+  `SourceDown` (a `DataError`). `backtest/batch.py` lets `SourceDown` out of `run_one`, cancels the queued stocks and ends
+  the job with "Stopped after N of M stocks: Yahoo refused …". Why: the block covers the whole machine, so every other
+  request also fails and only prolongs the block. No automatic wait-and-retry: a block lasts minutes to an hour.
+- **Other strategies:** latest runs have no real failures; only 7 new listings with under 200 daily bars and one empty
+  Yahoo answer each for BUMI and LABA. Quirk recorded in [[Data Sources]].
+- **Checked:** `make test` 856 passed; `make check` 0 errors; new tests in `tests/test_batch.py` and
+  `tests/test_stock_market_data.py`. Not checked: the ABCD v2 rerun (Yahoo still blocking); other Yahoo users (Brief,
+  screener) still show the old vague message when blocked.
+
+## D-079 · IDX strategies, round 3: three research agents, new confluences, what B and A need; 11 at C, 4 at D, none at F (2026-11-26)
+- **Asked (Rassam):** find more confluences, refine and improve the strategies, learn what makes an A or B strategy,
+  do not lower the total gain of the previous versions, and use several subagents.
+- **How:** three research agents (trend family on Opus; pullback and hourly families on Sonnet), each in its own scratch
+  folder with a copy of the harness, designing on in-sample trades with out-of-sample looks rationed (two per strategy;
+  one for the hourly family, which had used two) and logged. None edited the repo. The lead wrote the files and ran
+  every candidate as an official All IDX batch (junk filter on). Replace rule: at least as many gates passed AND a
+  demo-account return that is not lower.
+- **What makes B or A** ([[2026-11-26 Why known setups fail on IDX]], "Round 3"): six gates plus half the traded
+  stocks positive and a positive median stock. On IDX about half the stocks trade once, so the share of winning
+  stocks is the win rate; half the stocks winning needs a win rate near 50%. Trend strategies win 25% to 37% of the
+  time, and lifting that by selling winners costs 60% to 80% of the expectancy and about half the demo return. The one
+  shape that clears the cap is a short-hold dip reversal (Gap-Down v3: 65% of stocks positive), which has 51 trades
+  against the 100-trade gate. **No B or A was reached, and none was forced.**
+- **New confluences that held:** hourly: `breadth(20) < 0.65`, ATR rank under 75, no volume climax (all seven
+  strategies). Daily: a 4 ATR trailing exit; `breadth(200) > 0.5`, bands not stretched, 2 of the last 3 closes up
+  (in-sample across five strategies; not adopted as rules where the demo return fell).
+- **Results:**
+  - IDX 52-Week High Hold Alt: v2 C → v3 C, demo +42.1% → +46.3%, replaced
+  - IDX Elliott Wave 3 Swing: v7 D → v8 C, demo +25.0% → +34.4%, replaced
+  - IDX Intraday Gap-Down Reversal: v2 D → v3 C, demo +10.6% → +11.1%, replaced
+  - IDX Intraday VWAP Reclaim: v2 F → v3 C, demo -1.7% → +7.9%, replaced
+  - IDX Intraday Prior-Day High Break: v2 F → v3 C, demo -0.5% → +3.7%, replaced
+  - IDX Intraday RSI-2 Snapback: v2 F → v3 D, demo -7.9% → -1.8%, replaced
+  - IDX Intraday Opening Range Break: v2 F → v3 C, demo +1.4% → +4.5%, replaced
+  - IDX Intraday Squeeze Release: v2 F → v3 D, demo -8.2% → +3.2%, replaced
+  - IDX Intraday Prior-Day Low Sweep: v2 F → v3 D, demo -13.6% → -2.6%, replaced
+  - IDX Intraday ABCD Reversal: v2 F → v3 D, demo -1.5% → +0.8%, replaced
+  - Kept unchanged: 52-Week High Hold v4 and v6 (an eight-check floor lowered the demo return: v6 +98% → +87%, v4
+    +122% → +119%), Calm Uptrend v2 (`breadth(200)` failed out of sample), Elliott ABC v2 and Harmonic v2 (looser
+    versions had more trades and a lower demo return out of sample).
+  **Now 11 at C, 4 at D, 0 at F.** VWAP Reclaim v3 passes all six gates and is held at C by the winning-stock cap.
+- **Choices made for him:**
+  1. *Opening Range Break v3 was run although the agent's own run showed a lower demo return (−2.3% against +1.4%).* The
+     official batch read +4.5%, so it replaced v2. The rule was applied on official figures only.
+  2. *52-Week Alt v3 replaced v2 with a deeper demo drawdown* (15.2% against 10.5%) for a higher return (+46.3% against
+     +42.1%) and expectancy (+0.63R against +0.57R). v2 is in the Tester archive.
+  3. *Grade rules untouched.* Three facts for him to weigh: the cap ties B to the win rate on IDX; the demo account takes
+     same-bar entries in ticker order and moves 20 to 30% on that order alone; in-sample is per stock, so late-listed
+     stocks put out-of-sample months into the in-sample set.
+  4. *No DSL function was added for IHSG's own trend* (`ix_*`): the evidence was mixed across families.
+- **Honesty note:** about 30 hourly conditions were screened to find three; 21 out-of-sample looks were spent across
+  15 strategies in this round, on top of the earlier ones. The hourly test window is seven months of a falling market
+  and several hourly results rest on 50 to 100 trades. These are candidates for a forward test.
+- **Tested:** all Python tests pass, `make check` 0 errors, 10 official batches. **Not tested:** forward test, tick size,
+  LQ45 runs, the demo account under a different tie order.
+
+## D-080 · The three open checks are closed; foreign flow joins the DSL and one new IDX strategy grades C; three ideas and one filter are rejected (2026-11-26)
+- **Asked (Rassam):** check the three things D-077 left unchecked (the new panels in a browser, the TPIA / CUAN / INDY
+  flags against filings, the exchange's notation list), refine the IDX strategies and make new ones if needed, and
+  push to the app.
+- **Browser:** Quant → Sectors and Stock analysis → Financials, Technical, Summary were opened in Chromium on a scratch
+  build with its own API port. All four render with no console error. Fixed: text tables were right-aligned like
+  figures (a `prose` flag on the table now left-aligns them); tiny contributions showed "+0.0 pts".
+- **Filings** (audited FY2025 statements, [[2026-11-26 IDX earnings-quality sweep]]): TPIA, BRPT and CUAN confirmed;
+  **INDY was a false positive** (Yahoo's normalised income a hair under zero; the company reports a small positive core
+  profit). The trap flag now needs a material one-off (a quarter of pre-tax profit) or an operating loss. The sweep
+  lists four traps, not five: this corrects the bullet under D-077.
+- **Exchange marks:** `edgewise.data.notations` loads the listing board and the special notations from www.idx.id
+  (two requests, cached a day): 58 stocks on the monitoring board, 14 with a PKPU petition, 50 with late statements.
+  Stock analysis shows the exchange's warning first; the Screener marks such candidates. Of the 88 liquid stocks only
+  SMGR carries a mark (F, a minor OJK sanction). VIVA carries L (late statements), not a PKPU mark.
+- **New strategy input:** `foreign_net(n)` and `foreign_buy_days(n)` in the DSL (`edgewise.data.foreign`, exchange data
+  from 2021-11-23, own tests plus the engine's causality test). Bars now carry their symbol in `df.attrs` so a
+  per-stock lookup is possible; 126 DSL functions.
+- **Ideas tested before any file was written** ([[2026-11-26 Four new IDX ideas, event study]], parameters fixed in
+  advance, each against a control): foreign accumulation passed weakly (out of sample +2.7% a trade on 345 trades,
+  +4.0% with breadth over 40%; not separated from the control; one month carries it). **Rejected:** washout recovery
+  (-2.9% out of sample), strong sector in a weak market (negative in sample; sector breadth adds nothing over market
+  breadth), leaders that held in a weak market (-6.9%). So there is still no long-only strategy for a market with
+  breadth under 40%; standing aside remains the rule.
+- **New strategy:** [[IDX Foreign Accumulation]] (`strategies/idx-foreign-accumulation.yaml`). Official All IDX batch
+  `38e753967f8e`: grade C, 5 of 6 gates, pooled out-of-sample +0.28R over 851 trades, +0.12R at doubled costs, win
+  rate 25.5%; fails the drawdown gate (41.1% against 25%); demo account +5.9% with 607 signals skipped for no room.
+  A small addition to forward-test, not a replacement for the 52-Week High family.
+- **Rejected refinement** ([[2026-11-26 Foreign flow as a filter on IDX trend entries]]): foreign buying as a filter on
+  the existing trend entries. The sign flips between samples on the one-year-high signal and the 60-day-high result
+  does not survive a 60-session window or smaller stocks. No existing strategy file was changed; the other tab's
+  round 3 (D-079) stands as it is.
+- **Choices made:**
+  1. *"Push to app" was read as making it live in the app*, not a git push: one announced `make ui-build`; the API on
+     port 8000 serves the new bundle and routes. Nothing was committed or pushed; that needs "release".
+  2. *The strategy uses the breadth-over-40% form*, the variant that was positive in sample (+1.8%) as well as out of
+     sample. The three reasons are all required and are listed as its confluences, as Elliott ABC v2 does.
+  3. *One batch only*, started after the other tab's hourly batches ended, to keep Yahoo requests low (D-078).
+  4. *Five Sonnet subagents, no Opus*: browser check, filings check, notation loader, idea study, filter study.
+- **Checked:** `pytest` 881 passed, `make check` 0 errors, ruff on touched files, `tsc` clean.
+  **Not checked:** a forward test; the Mac app window (it was not running; the same `ui/dist` serves it).
+
+## D-081 · The chart gets its own Delta Flow Profile indicator (2026-11-26)
+- **Asked (Rassam):** "create a delta flow profile indicator for the tradingview chart (make one)", with the LuxAlgo
+  indicator's settings panel as the reference.
+- **Read as:** the Edgewise chart, which rebuilds his TradingView setup on Lightweight Charts (D-014). Nothing is added
+  to his TradingView account. A Pine Script version was not written; if he meant that, it is a separate small job.
+- **Built:** `ui/src/chart/deltaflow.ts` (the arithmetic and the chart layer), `DeltaFlowDialog.tsx` (settings),
+  a toggle and a settings item in the Indicators menu, saved with the other chart preferences. Defaults are the values
+  in his screenshot: money flow on, delta off, bar polarity, developing level, 300 bars, 125 rows, width 17%.
+- **Own code, not a copy:** written from the published idea ([[Delta Flow Profile]]). Buying and selling are estimated
+  from each candle and the dialog says so.
+- **Left out:** "Normalized", row text, price labels, horizontal offset.
+- **Tested:** 5 new tests on the arithmetic (30 UI tests pass), type-check, and the indicator and its dialog seen in a
+  browser on a scratch build (BTCUSDT 4h). **Not tested:** IDX symbols by eye, the Mac app window.
+
+## D-082 · The hunt takes paper trades from strategies graded D or better (2026-11-27)
+- **Asked by Rassam:** the hunt's check "A strategy graded B or better" becomes "D or better", like the brief picks (D-076).
+- **Changed:** `config/screener.yaml → gate.min_grade_take: D` (was B); the screener prompt and the final-call subagent say D.
+- **What D means:** positive out-of-sample expectancy, but two or more backtest gates fail. A take backed by a D
+  strategy is a paper trade with a weak record, not a proven edge. Every other hunt gate and `config/risk.yaml` are unchanged.
+
+## D-083 · One motion scale, one tab bar, and the Tester result panel is visible again (2026-11-27)
+- **Asked (Rassam):** improve the whole UI: pleasing, user friendly, no loss of data or graphs, better graphs, keep the
+  blue-black ground with red highlights, smooth and quick animation (large moments under 1s, small ones 0.5s or less),
+  no AI-template look.
+- **Found by measuring the rendered app at 1440x900:** the Tester's result panel had 0px height (`tests.css` set
+  `.tests-main` rows after `tester.css` and won at equal weight), so the equity curve and all four result tabs were off
+  screen. The IDX stocks form overlapped itself (segmented groups wrapped over the strategy picker). The tab style
+  existed three times, each turning bold when selected, which shifted the bar. "Screener" touched both edges of its
+  sidebar button. The News bar had no ground and showed the seam colour.
+- **Decided:** a motion scale in `tokens.css` (140 / 180 / 240 / 320 / 560ms, strong ease-out), with the shared rules in
+  `base.css`: screens and tab panels rise 6px and fade in, menus, popovers and dialogs grow from their top edge, tables
+  and notices fade in where a skeleton stood, gate seals land at 1.4 scale as they fill. One tab bar for every screen in
+  `base.css`. Data never moves for effect ("Still Data Rule" in `DESIGN.md`). This replaces "nothing animates on entry".
+- **Left out on purpose:** hover fades on table rows (a 522-row screener leaves a trail), a sliding tab indicator (needs
+  script or animates layout), any motion on the symbol search (opened from the keyboard all day).
+- **Equity curve:** axis reads 93.9M instead of 93882110, a dashed line marks the starting balance, the curve has a left
+  margin and draws in from the left in 560ms.
+- **Checked:** `tsc` clean; screens re-shot from a private dev server on port 5231; no console errors. Not checked: views
+  whose data comes from Yahoo (Home quotes, Brief, parts of Quant) showed skeletons because Yahoo was still blocking, so
+  their charts were not reviewed; the Mac app window; reduced-motion mode.
+
+## D-084 · Time-series tests and quant anomalies join the app; three IDX strategies gain a 12-month filter (2026-11-27)
+- **Asked (Rassam, before sleeping):** learn ADF, Johansen, Ljung-Box, Jarque-Bera and other quant knowledge for an
+  edge, put it in the app's sections, grow the vault and link it to the strategies and the IDX brief; then list the
+  quant theories the app knows, find new ones that back confluences, grow the known ones, update every desk bot.
+  "im going to sleep" = recommended option at every choice, logged here.
+- **Code:** `quant/diagnostics.py` (ADF, Ljung-Box on volatility-scaled returns, Jarque-Bera, Lo-MacKinlay variance
+  ratio, Hurst, half-life, Engle-Granger, Johansen, trade independence) on statsmodels, added to the `backtest` extra
+  (choice: its MacKinnon and Osterwald-Lenum tables instead of hand-copied ones). API `/api/quant/diagnostics`,
+  `/api/quant/coint`; Quant tab "Tests"; Stock analysis "How the price behaves"; the IHSG section of the brief gets a
+  behaviour line (regime, volatility state, tails); Monte Carlo reports `independence` and gains a "Streaks" model
+  (block bootstrap). DSL: `vratio(x, q, n)`, `autocorr(x, n, lag)` (causality-tested; 128 functions). Tools
+  `quant.diagnostics`, `quant.coint`, `backtest.trade_independence`.
+- **Measured** ([[2026-11-27 Time-series tests on IDX]], [[2026-11-27 Quant anomalies on IDX]]): after volatility
+  scaling IDX returns are close to a random walk; volatility clusters on 98% of liquid stocks; median excess kurtosis
+  6.8. Regime features failed as confluences (22 out-of-sample looks). Pairs broke out of sample (and no retail
+  short). Of ten anomalies, short-term reversal reverses on IDX, MAX / IVOL / Amihud / 52-week nearness / TSMOM /
+  turn-of-month fail out of sample, the high-volume premium holds only as a relative effect. Deflated Sharpe: no IDX
+  strategy survives deflation for the 26-67 variants tried. Vol-managed sizing lowered the demo return: not adopted.
+- **Strategies:** `roc(close, 252) > 26.9` added as one rule to three files, run as real All IDX batches. Demo account
+  (Rp 100M): 52-Week v4 → v8 +122.2% → +156.3%; v6 → v7 +98.2% → +144.6%; Calm Uptrend v2 → v3 +39.0% → +54.6%;
+  drawdowns lower, all six gates pass, still grade C (share of winning stocks under 50%). Parents archived
+  (restorable). Choice: replace, by Rassam's rule that the demo gain comes first. Caveat: the filter was picked after
+  an out-of-sample look; a forward test decides.
+- **Knowledge:** 22 new concept notes (6 tests, 15 anomaly and method notes, Market Data Levels L1 L2 L3), 33 Quant
+  notes gained a Connections section, hubs updated. All 9 desk bots: knowledge wired and a short measured-facts
+  section in each prompt.
+- **Checked:** see the Dev Board line of 2026-11-27. **Not checked:** a forward test; hourly anomalies; tick size.
+
+## D-085 · UI rework, second pass: text moves behind an info button, the bot task form gets quick asks (2026-11-27)
+- **Asked (Rassam, then "im going to sleep", subagents allowed):** the first pass (D-083) "barely changed the ui". He
+  wants a total rework that keeps the look: far less text on screen, organised, nothing lost ("don't overminimize …
+  where you're missing info and data and charts/tables"). Named items: the IHSG Monte Carlo dialog is misaligned; the
+  bot input is confusing; 3D charts drag the wrong way; large empty placeholder blocks look ugly.
+- **Decided while he slept (recommended option each time):**
+  - **Move text, never delete facts.** Two shared pieces in `ui/src/components/ui.tsx`: `Info` (a small button that
+    opens a popover, for method, sources and caveats) and `More` (a closed fold opened in place). Budget: one visible
+    sentence per panel, tiles with a label of at most four words and one short note. Rejected: deleting the notes
+    (he asked to keep the information) and tooltips on hover only (not reachable by keyboard, vanish on touch).
+  - **Bot task form** (`ui/src/desk/BotPanel.tsx`, `ui/src/desk/asks.ts`): symbol and timeframe pickers that start on
+    what is open in the app, then one-click quick asks per bot that write the whole task, which stays editable. The
+    role text is clamped with the full text behind `Info`; the subagent list is folded under "Who does the work".
+    Rejected: a wizard with steps (slower for a daily tool) and hiding the free-text task (he must be able to ask
+    anything). The quick asks follow what each bot's subagents do; they are starter text in the UI, not bot prompts.
+  - **3D drag** (`quant/Surface3D.tsx`, `views/AtlasView.tsx`): the near side follows the pointer. Measured from the
+    projection math: the surface was inverted left-right, the Atlas on both axes. Arrow keys follow the same rule.
+  - **Monte Carlo dialog** (`brief/Call.tsx`, `brief.css`): `* { margin: 0 }` in the reset removed the browser's
+    centring of a modal, so it sat in the top-left corner; `dialog { margin: auto }` restores it for every dialog. A
+    swatch and its word are now one legend item; four tiles sit in one row with short labels.
+  - **Placeholders:** `.skeleton` is half as bright; large slabs are replaced by rows shaped like the content.
+  - **Subagents:** four Sonnet workers, one per screen group (Tester, Quant, Brief, Home/News/Screener/Plan), each with
+    its own file list, dev-server port and the shared brief; Desk, the dialog, 3D and the shared styles stayed with the
+    main session. A network drop stopped all four mid-run; they were resumed from their transcripts.
+- **One correction to a worker:** the Brief worker folded each pick's invalidation and case against behind a click.
+  Restored to visible lines (first sentence shown, the rest one click away): risk comes before reward on every plan.
+- **Checked:** `tsc` clean; `make test` 893 passed; built into `ui/dist`; all ten screens load on port 8000 with no
+  console errors; Home, News, Tester (Backtest, Monte Carlo), Brief (both pages), Quant (Overview, Macro), the bot panel
+  and the Monte Carlo dialog were looked at as rendered at 1440x900 with live data.
+- **Not checked:** the 3D drag by hand (direction derived from the projection math only); the new loading placeholders
+  and error states on screen (data loaded too fast to see them); Quant Calendar and Market map, the Tester's NASDAQ
+  tab, the Trade Plan and Screener after the change, Stock analysis for any ticker but BBRI; the Mac app window; widths
+  other than 1440px; keyboard use of the info buttons; the chart screen and Atlas text were not part of this pass.
+- **Open:** `home/QuotePanel.tsx` and the Scorecard's `Checklist` cards were in no worker's file list and are unchanged.
+  The top bar now reads "Lemma": not changed by this work (it comes from `config/settings.yaml`).
+
+## D-086 · The app is called Lemma, and it opens with an ASCII prism splash (2026-11-27)
+**accepted** · 2026-11-27 · asked by Rassam ("rename the app name to Lemma", plus a written brief for the splash). He went
+to sleep during the work, so the open choices below took the recommended option (see [[Trigger Words]]); each can be undone.
+- **Name.** `config/settings.yaml` → `app.name` is now `Lemma`. The header, the window title and the Mac app's menu read
+  that value. Hard-coded sentences that named the app in the UI were changed by hand (Home quote panel, Atlas title, the
+  Quant texts, the API docs title).
+- **Choice 1: how far the rename goes.** His message said "rename the app name"; his own splash brief said "leave the
+  app-wide rename and dock icon for a separate change". Taken: only what a user reads in the app. Not renamed: the repo
+  folder, the Python package `edgewise`, the `edgewise` answer block, the vault, the bot prompts, the docs, the Dock icon
+  and the packaged `.app` in `desktop/out/` (it shows the old name until `make desktop-app` runs again).
+  *Why:* the wide rename touches imports, paths and every bot prompt, and he asked for it as a separate change.
+  *Undo:* set `app.name` back; the five sentences are in the commit.
+- **Choice 2: the Mac app keeps its storage folder.** Electron names its storage folder after the app, and the UI keeps
+  plans, equity and watchlist additions there. A new name would have opened the app on empty storage. `desktop/main.js`
+  now pins the folder to `~/Library/Application Support/Edgewise`. *Undo:* delete that line (the saved state then stays
+  behind in the old folder).
+- **Splash.** `ui/src/splash/`: `prism.ts` is the timeline (a 26×11 character grid, every glyph with its own on and off
+  time in ms), `Splash.tsx` draws it as one `<span>` per glyph in the Desk's mono font and cell proportions
+  (`AsciiBackdrop`), each with a browser opacity animation (`element.animate`), and `App.tsx` mounts it over the boot
+  screen and the app. Sequence: `Lemma_` alone (0-180 ms), the letters fade and the
+  underscore becomes a line of `=` that travels left (180-280), the prism is drawn and the beam crosses it (280-430),
+  three rays leave the exit point (430-640: ivory level, rose up, coral down), still frame (640-800), fade (800-900).
+  It plays once per window load; the start time and the "played" flag sit at module scope, so view changes and rerenders
+  cannot replay it. Under `prefers-reduced-motion` it shows the still word and leaves when the app can render.
+- **Choice 3: colours.** The brief's own inks and ground (`#130E12`, `#FFF1EB`, `#F3A2AD`, `#FF5C6C`) are used as written,
+  inside `splash.css` and `prism.ts` only. They are not in `tokens.css` and nothing else uses them (the app's look, D-022,
+  is unchanged).
+- **Choice 4: the reference pictures** he attached show a butterfly made of the word "become"; his written brief asks for
+  a prism. The brief was built. The butterfly was not.
+- **Choice 5: spans with browser animations, not a canvas.** The first build redrew a canvas from script each frame. In
+  the Mac window the app's own start-up then blocked drawing for 75 to 417 ms on a first load, and the underscore-to-beam
+  step (215-280 ms) could be skipped whole. Opacity animations run in the browser's compositor and keep playing. Measured:
+  with script blocked for 500 ms from 60 ms in, the screen still showed 20 different frames during the block.
+  *Cost:* about 85 small elements for under a second. *Undo:* the canvas version is described here, not kept in the code.
+- **Checked:** `ui/tests/splash.test.ts` (7 tests on the timeline: each time window of the brief, one glyph per cell,
+  the still frame as text, keyframes equal to the opacity curve); `npm test` 37 of 37; `tsc --noEmit` clean; `make check`
+  0 errors; `make test` 893 passed. In Chromium on a scratch build (own port): three cold loads, splash on screen 933 ms
+  by a per-frame probe at 60 Hz (fade from the 817 ms frame, node removed at 917-933 ms); four view changes did not
+  replay it; frames photographed at 100, 225, 250, 272, 330, 400, 440, 520, 700 and 850 ms by setting the animations'
+  time; a 150 px wide window scales the picture to 118 px; reduced motion shows the still word with no animation and
+  leaves when the backend answers; with a 2.5 s backend the splash is gone at 1.2 s and the plain boot screen is under it.
+  In the Mac window (`make ui-build`, then the unpackaged app as `make desktop` starts it, 1440×891): four reloads, on screen 909 to
+  917 ms, title and header read Lemma, saved storage (3 keys) still visible, the word and the still frame photographed.
+- **Not checked:** the very first paint after the Mac app's cold start (the probe can only be added before a reload);
+  the packaged `.app` (not rebuilt); a 120 Hz timing run in a normal browser. Known behaviour: while the window is
+  hidden or fully covered the browser pauses the animation, and it finishes when the window is shown.

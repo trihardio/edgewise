@@ -6,9 +6,10 @@ import type { Meta } from '../api'
 import { AppMenu } from '../components/AppMenu'
 import { tickerOf } from '../lib/format'
 import { setState } from '../lib/store'
+import { DeltaFlowDialog } from './DeltaFlowDialog'
 import { BarsIcon } from './icons'
 import { Menu } from './Menu'
-import { CHART_TYPES, INDICATORS, prefs, toggleIndicator, type ChartType } from './prefs'
+import { CHART_TYPES, INDICATORS, prefs, setDfp, toggleIndicator, type ChartType } from './prefs'
 import { chartHandle, toast } from './state'
 
 const TYPE_ICON: Record<ChartType, ReactNode> = {
@@ -43,11 +44,13 @@ export function TopBar({ meta, symbol, tf }: { meta: Meta; symbol: string; tf: s
   const type = prefs.use((p) => p.type)
   const volume = prefs.use((p) => p.volume)
   const inds = prefs.use((p) => p.indicators)
+  const dfpOn = prefs.use((p) => p.dfp.on)
+  const [dfpOpen, setDfpOpen] = useState(false)
   const tfs = meta.timeframes
   const shown = tfs.slice(0, INLINE_TFS)
   if (!shown.includes(tf) && tfs.includes(tf)) shown.push(tf)
   const more = tfs.filter((x) => !shown.includes(x))
-  const active = inds.length + (volume ? 1 : 0)
+  const active = inds.length + (volume ? 1 : 0) + (dfpOn ? 1 : 0)
 
   return (
     <header className="cv-top drag-bar">
@@ -79,7 +82,7 @@ export function TopBar({ meta, symbol, tf }: { meta: Meta; symbol: string; tf: s
       </Menu>
       <span className="tb-sep" />
       <Menu label="Indicators" title="Indicators" caret={false} trigger={<><Activity size={18} strokeWidth={1.6} aria-hidden="true" /><span className="cv-ind-label">Indicators</span>{active > 0 && <span className="cv-count num">{active}</span>}</>}>
-        {() => (
+        {(close) => (
           <>
             <button type="button" role="menuitemcheckbox" aria-checked={volume} onClick={() => prefs.set({ volume: !volume })}>
               <Check1 on={volume} />Volume
@@ -91,9 +94,17 @@ export function TopBar({ meta, symbol, tf }: { meta: Meta; symbol: string; tf: s
                 <i className="mi-swatch" style={{ background: `var(${d.color})` }} aria-hidden="true" />{d.label}
               </button>
             ))}
+            <hr />
+            <button type="button" role="menuitemcheckbox" aria-checked={dfpOn} onClick={() => setDfp({ on: !dfpOn })}>
+              <Check1 on={dfpOn} />Delta Flow Profile
+            </button>
+            <button type="button" role="menuitem" onClick={() => { close(); setDfpOpen(true) }}>
+              <Check1 on={false} />Delta Flow Profile settings…
+            </button>
           </>
         )}
       </Menu>
+      <DeltaFlowDialog open={dfpOpen} onClose={() => setDfpOpen(false)} />
       <span className="cv-grow" />
       <button type="button" className="tb-btn tb-icon" onClick={() => void chartHandle.current?.snapshot()} aria-label="Snapshot: copy the chart as an image" title="Snapshot: copy the chart as an image (⌥S)">
         <Camera size={18} strokeWidth={1.6} />

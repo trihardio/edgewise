@@ -22,10 +22,39 @@ One line.
 
 ## Fundamentals / tokenomics
 
+## Earnings quality (run before any P/E)
+| | Latest year | Latest half |
+|---|---|---|
+| Reported profit | | |
+| From operations | | |
+| Associates' share | | |
+| One-off items | | |
+| Core profit, P/E on it | | |
+
+## Balance-sheet stress
+Liabilities ÷ market value · owners' equity (not total equity) · debt-adjusted EV ÷ EBITDA · years to repay debt ·
+interest cover · related-party receivables as % of assets · unhedged foreign-currency debt. Special situation (PKPU,
+going-concern paragraph, monitoring board)? If yes: what must happen, in order.
+
+## Story against fact
+| Tempting claim | The number that tests it | Conclusion |
+|---|---|---|
+
 ## Technical map
 | Level / zone | TF | Type | Notes |
 |---|---|---|---|
 Invalidation:
+
+## Scenarios (each with its condition; no single target)
+| Scenario | Business must show | Chart must show | Level |
+|---|---|---|---|
+| Bear | | | |
+| Base | | | |
+| Bull | | | |
+
+## Action by price band
+| Price | Action | Condition |
+|---|---|---|
 
 ## Sentiment & positioning
 
@@ -37,8 +66,15 @@ Invalidation:
 
 ## What would change my mind
 
+## What to check in the next report
+| Metric | Now | Wanted | Alarm | Source |
+|---|---|---|---|---|
+
 ## Data gaps
 
 ## News log
 ### {{date}}
 -
+
+## Method, limits and sources
+What was read (numbered), what was recomputed, what could not be checked. Form: [[Analyst Report Playbook]].

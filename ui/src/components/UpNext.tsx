@@ -62,7 +62,11 @@ export function UpNext({ tz }: { tz: string }) {
         ? <button key={`${e.start}:${e.title}`} type="button" className="up-item" title={`${when}. Opens the official stream.`}
             onClick={() => window.open(e.url!, '_blank', 'noopener,noreferrer')}>{body}</button>
         : <span key={`${e.start}:${e.title}`} className="up-item" title={when}>{body}</span>}
-      {shown.length > 1 && <span className="up-count mute num" aria-hidden="true">{(i % shown.length) + 1}/{shown.length}</span>}
+      {shown.length > 1 && (
+        <span className="up-dots" role="img" aria-label={`Event ${(i % shown.length) + 1} of ${shown.length}`}>
+          {shown.map((_, k) => <i key={k} data-on={k === i % shown.length} />)}
+        </span>
+      )}
     </div>
   )
 }

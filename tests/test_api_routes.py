@@ -9,7 +9,7 @@ from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
 import edgewise.api.app as api
-from edgewise.backtest import report, service
+from edgewise.backtest import montecarlo, report, service
 from edgewise.core.jsonsafe import sanitize
 from edgewise.data.market import DataError
 
@@ -550,3 +550,52 @@ def test_bot_stream_sends_json_lines_and_checks_the_bot(client, monkeypatch):
     assert r.status_code == 200 and r.headers["content-type"].startswith("application/x-ndjson")
     assert [json.loads(line)["type"] for line in r.text.splitlines()] == ["start", "step", "result"]
     assert client.post("/api/bots/nope/stream", json={"task": "hi"}).status_code == 404
+
+
+def _fake_batch(monkeypatch, scores):
+    """A finished batch with 12 pooled trades; `scores` None = a run saved before scores were kept."""
+    rs = [2.0, -1.0, 1.5, -1.0, -1.0, 3.0, -1.0, 1.0, -1.0, 2.0, -1.0, -1.0]
+    trades = [{"symbol": "IDX:X", "r": r, **({} if scores is None else {"score": s})} for r, s in zip(rs, scores or rs, strict=True)]
+    # the 2x-cost figure covers every trade, so the cost of a trade is all-trade expectancy (0.35) minus it: 0.10R
+    job = {"spec": SPEC, "detail": {"stats": {"is": {"trades": 20, "expectancy_r": 0.40},
+                                              "oos": {"trades": 20, "expectancy_r": 0.30}, "x2_expectancy_r": 0.25}}}
+    monkeypatch.setattr(api.batch_runner, "get_job", lambda _id: job)
+    monkeypatch.setattr(api.batch_runner, "get_trades", lambda _id: {"trades": trades, "is_r": [1.0, -1.0]})
+    return rs
+
+
+def test_batch_monte_carlo_filter_and_models(client, monkeypatch):
+    rs = _fake_batch(monkeypatch, [0, 1, 2, 3, 3, 4, 2, 5, 1, 3, 0, 3])  # 6 trades have score >= 3
+    url = "/api/backtests/batch/abc/monte-carlo?runs=200"
+    base = strict(client.get(url).text)
+    assert (base["model"], base["seed"], base["min_score"]) == ("bootstrap", montecarlo.SEED, 0)
+    assert base["trades_total"] == base["trades_kept"] == base["trades"] == 12 and base["filter_available"] is True
+    assert base["final"] == montecarlo.visual(rs, base["risk_pct"], base["dd"]["limit"], runs=200)["final"]  # unchanged
+    assert client.get(url + "&model=bootstrap&seed=11").json()["final"] == base["final"]
+    strong = strict(client.get(url + "&min_score=3").text)
+    assert (strong["trades_total"], strong["trades_kept"], strong["trades"]) == (12, 6, 6)
+    sc = strict(client.get(url + "&model=scenario&seed=4").text)
+    assert sc["inputs"]["model"] == "scenario" and sc["inputs"]["cost"]["cost_r"] == pytest.approx(0.10)
+    assert sc["seed"] == 4 and sc["final"] != client.get(url + "&model=scenario&seed=5").json()["final"]
+    allin = strict(client.get(url + "&scope=all&min_score=3").text)  # in-sample R carry no score: left out, and said so
+    assert allin["trades_total"] == 12 and "in-sample" in allin["filter_note"]
+    few = strict(client.get(url + "&min_score=6").text)  # nothing passes: the usual empty shape, never an error
+    assert (few["trades"], few["runs"], few["trades_kept"], few["trades_total"]) == (0, 0, 0, 12)
+    assert client.get(url + "&model=x").status_code == 422 and client.get(url + "&seed=-1").status_code == 422
+
+
+def test_batch_monte_carlo_without_saved_scores(client, monkeypatch):
+    _fake_batch(monkeypatch, None)
+    r = client.get("/api/backtests/batch/abc/monte-carlo?runs=200&min_score=3&scope=all")
+    assert r.status_code == 200
+    mc = strict(r.text)
+    assert mc["filter_available"] is False and "run the batch again" in mc["filter_note"]
+    assert mc["trades_kept"] == mc["trades_total"] == mc["trades"] == 14  # nothing dropped, in-sample included
+
+
+def test_backtest_monte_carlo_scenario_and_filter(client, sandbox):
+    full = client.post("/api/backtests", json={"spec": SPEC, "symbol": "SYNTH:demo"}).json()
+    mc = strict(client.get(f"/api/backtests/{BT_ID}/monte-carlo?runs=200&model=scenario&min_score=1").text)
+    oos = [t for t in full["trades"] if t["entry_time"] >= full["cut"]]
+    assert mc["trades_total"] == len(oos) and mc["trades_kept"] == sum((t["score"] or 0) >= 1 for t in oos)
+    assert mc["filter_available"] is True and mc["inputs"]["model"] == "scenario"

@@ -5,7 +5,7 @@ import { Plus, X } from 'lucide-react'
 import { useState } from 'react'
 import { api, ApiError, invalidate, useQuery, type TargetResult, type TargetRule } from '../api'
 import { Select } from '../components/Select'
-import { Seal } from '../components/ui'
+import { Info, Seal } from '../components/ui'
 import { fmtNum } from '../lib/format'
 
 const shown = (v: number | null, unit: string) => (v === null ? 'n/a' : `${fmtNum(v, Math.abs(v) >= 100 ? 0 : 2)}${unit === '%' ? '%' : unit === 'R' ? 'R' : ''}`)
@@ -46,7 +46,7 @@ export function Targets({ spec, results, onSaved }: { spec: string; results: Tar
               </li>
             ))}
           </ul>
-        ) : <p className="side-note mute">No targets for this strategy. Press Edit to add your own pass marks.</p>
+        ) : <p className="side-note mute">No targets yet. Press Edit to add pass marks.</p>
       ) : (
         <div className="tg-edit">
           {edit.map((r, i) => (
@@ -70,8 +70,8 @@ export function Targets({ spec, results, onSaved }: { spec: string; results: Tar
           <div className="tg-actions">
             <button type="button" className="btn btn-primary btn-sm" disabled={busy || edit.some((r) => !Number.isFinite(r.value))} onClick={save}>{busy ? 'Saving…' : 'Save'}</button>
             <button type="button" className="btn btn-quiet btn-sm" disabled={busy} onClick={() => { setEdit(null); setError(null) }}>Cancel</button>
+            <Info label="What targets are">Measured on out-of-sample trades. Targets are your pass marks; the gates above still decide a forward test.</Info>
           </div>
-          <p className="side-note mute">Measured on out-of-sample trades. Targets are your pass marks; the gates above still decide a forward test.</p>
         </div>
       )}
     </section>

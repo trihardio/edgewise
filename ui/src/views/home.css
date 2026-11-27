@@ -10,7 +10,7 @@
 /* panel title row: stays put while the list scrolls */
 .home-sticky { position: sticky; top: 0; z-index: 1; background: var(--bg); }
 .home-head { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); min-height: 40px; padding: 6px var(--s4) 4px; }
-.home-head h2 { font-size: var(--text-xs); }
+.home-head h2 { font-size: var(--text-xs); display: flex; align-items: center; gap: var(--s1); }
 .home-note { font-size: var(--text-xs); color: var(--faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .home-list { list-style: none; padding: 0; }
 .home-list > li { border-bottom: 1px solid var(--line); }
@@ -20,7 +20,7 @@
 .home-pane .notice { padding: var(--s3) var(--s4) var(--s4); }
 .home-pane .notice b { font-size: var(--text); }
 .home-pane .notice p { font-size: var(--text-sm); }
-.home-empty { padding: var(--s3) var(--s4) var(--s4); color: var(--mute); font-size: var(--text-sm); line-height: 1.5; }
+.home-empty { display: flex; align-items: center; gap: var(--s2); padding: var(--s4); color: var(--mute); font-size: var(--text-sm); line-height: 1.5; }
 
 /* a row that opens something */
 .home-open { width: 100%; text-align: left; transition: background var(--fast) var(--ease); }
@@ -67,13 +67,6 @@
 .hc-sym span { font-size: var(--text-xs); font-weight: 400; color: var(--faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .hc-chart { display: grid; min-height: 0; min-width: 0; background: var(--chart-bg); }
 .hc-tabbar { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); padding: 0 var(--s3) 0 var(--s2); border-bottom: 1px solid var(--line); }
-.hc-tabbar [role='tablist'] { display: flex; }
-.hc-tabbar [role='tab'] {
-  height: 36px; padding: 0 var(--s3); font-size: var(--text-sm); color: var(--mute);
-  border-bottom: 2px solid transparent; transition: color var(--fast) var(--ease);
-}
-.hc-tabbar [role='tab']:hover { color: var(--text-1); }
-.hc-tabbar [role='tab'][aria-selected='true'] { color: var(--text-1); border-bottom-color: var(--accent); }
 
 /* trade plan drafts */
 .ct-draft { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s3); align-items: center; padding: var(--s2) var(--s4); }

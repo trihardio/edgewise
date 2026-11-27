@@ -7,7 +7,8 @@ import { fmtNum, fmtPrice } from '../lib/format'
 import { setState } from '../lib/store'
 import { BriefChart } from './BriefChart'
 import { dir, pct, TIER_LABEL } from './fmt'
-import { Chip, flowTone, Section } from './parts'
+import { More } from '../components/ui'
+import { Chip, flowTone, Lead, Section } from './parts'
 
 const prices = (symbol: string, ls: BriefLevel[]) => (ls.length ? ls.map((l) => fmtPrice(symbol, l.price)).join(' • ') : '—')
 
@@ -36,13 +37,15 @@ const StockCard = memo(function StockCard({ s }: { s: BriefStock }) {
           <Chip tone={flowTone(s.flow_label)}>{s.flow_label}</Chip>
           {extra.map((t) => <Chip key={t} tone={flowTone(t)}>{t}</Chip>)}
         </dd>
-        <dt>View</dt><dd className="selectable">{s.view}</dd>
+        <dt>View</dt><dd className="selectable"><Lead className="" text={s.view} /></dd>
         <dt>Support</dt><dd className="num">{prices(s.symbol, s.supports)}</dd>
         <dt>Resistance</dt><dd className="num">{prices(s.symbol, s.resistances)}</dd>
         <dt>Base swing</dt><dd className="num">{s.base_swing ? `${fmtPrice(s.symbol, s.base_swing.low)} – ${fmtPrice(s.symbol, s.base_swing.high)}` : '—'}</dd>
-        <dt>Flow note</dt><dd className="selectable">{s.flow_note}</dd>
-        <dt>Strategy</dt><dd className="selectable">{s.strategy}</dd>
       </dl>
+      <More label="Flow note and strategy">
+        <p><b>Flow note:</b> {s.flow_note}</p>
+        <p><b>Strategy:</b> {s.strategy}</p>
+      </More>
       <div className="bf-stock-foot">
         <button type="button" className="btn btn-quiet btn-sm" onClick={() => setState({ symbol: s.symbol, view: 'chart' })}>
           <ChartCandlestick size={15} strokeWidth={1.6} aria-hidden="true" /> Open in Chart

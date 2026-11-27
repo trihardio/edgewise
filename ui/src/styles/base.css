@@ -19,6 +19,7 @@ a { color: inherit; }
 ::selection { background: var(--accent); color: var(--on-accent); }
 input, textarea { caret-color: var(--accent); user-select: text; }
 .selectable { user-select: text; cursor: text; }
+dialog { margin: auto; } /* the reset above removes the browser's own centring of a modal */
 
 /* scrollbars: thin, in the palette */
 * { scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
@@ -80,6 +81,25 @@ input, textarea { caret-color: var(--accent); user-select: text; }
 .seg button[aria-pressed='true'] { background: var(--active); color: var(--text-1); }
 .seg button:focus-visible { outline-offset: -2px; }
 
+/* tabs: one bar on every screen. The selected tab is marked by its ink and by a red rule that draws in under
+   the word. The weight never changes, so the bar does not shift when the selection moves. */
+[role='tablist'] { display: flex; gap: var(--s1); }
+[role='tab'] {
+  position: relative; flex: none; height: 38px; padding: 0 var(--s3);
+  color: var(--text-2); font-weight: 500; white-space: nowrap;
+  transition: color var(--fast) var(--ease), background var(--fast) var(--ease);
+}
+[role='tab']::after {
+  content: ''; position: absolute; left: var(--s3); right: var(--s3); bottom: 0; height: 2px;
+  background: var(--accent); opacity: 0; transform: scaleX(0.4);
+  transition: transform var(--dur-pop) var(--ease), opacity var(--fast) var(--ease);
+}
+[role='tab']:hover { color: var(--text-1); }
+[role='tab']:active { background: var(--hover); }
+[role='tab'][aria-selected='true'] { color: var(--text-1); }
+[role='tab'][aria-selected='true']::after { opacity: 1; transform: none; }
+[role='tab']:focus-visible { outline-offset: -2px; }
+
 /* fields */
 .field { display: grid; gap: var(--s1); }
 .field > span { font-size: var(--text-xs); color: var(--mute); }
@@ -110,12 +130,16 @@ select.input { appearance: none; padding-right: 28px; background-image: linear-g
 }
 .seal-lg { width: 54px; height: 54px; border-width: 2px; font: 700 var(--text-xs) / 1 var(--font-num); }
 
+/* the stamp: a gate seal lands slightly large and settles as it fills (the sequence is timed in ui.tsx) */
+.gate .seal[data-on='true'] { animation: stamp var(--dur-pane) var(--ease); }
+@keyframes stamp { from { transform: scale(1.4); } }
+
 /* gate rows */
 .gate { display: grid; grid-template-columns: 26px 1fr auto; padding: 4px var(--s4); align-items: center; }
 .gate > span { color: var(--mute); }
 
 /* tables */
-.table { width: 100%; border-collapse: collapse; }
+.table { width: 100%; border-collapse: collapse; animation: fade-in var(--dur-pane) var(--ease); } /* fades in where a skeleton stood; rows never move */
 .table th { font-size: var(--text-sm); font-weight: 400; color: var(--faint); text-align: left; padding: 8px var(--s3); border-bottom: 1px solid var(--line); white-space: nowrap; position: sticky; top: 0; background: var(--bg); }
 .table td { padding: 7px var(--s3); border-bottom: 1px solid var(--line); white-space: nowrap; }
 .table .r { text-align: right; }
@@ -123,13 +147,72 @@ select.input { appearance: none; padding-right: 28px; background-image: linear-g
 .table tbody tr[aria-selected='true'] { background: var(--accent-wash); }
 
 /* notices: error, empty, loading */
-.notice { padding: var(--s5) var(--s4); display: grid; gap: var(--s2); justify-items: start; max-width: 46ch; }
+.notice { padding: var(--s5) var(--s4); display: grid; gap: var(--s2); justify-items: start; max-width: 46ch; animation: fade-in var(--dur-pane) var(--ease); }
 .notice b { font-size: var(--text-lg); font-weight: 600; }
 .notice p { color: var(--mute); line-height: 1.5; user-select: text; }
-.skeleton { background: var(--hover); border-radius: var(--radius); animation: pulse 1.4s ease-in-out infinite; }
+.skeleton { background: color-mix(in srgb, var(--hover) 50%, var(--bg)); border-radius: var(--radius); animation: pulse 1.4s ease-in-out infinite; } /* half-strength: a large placeholder is a quiet block, not a slab */
 @keyframes pulse { 50% { opacity: 0.45; } }
 
+/* ── quiet detail: an explanation is one click away, not on the page ──
+   .info-btn opens .info-pop (method, sources, caveats); .more is a closed disclosure opened in place. */
+.info-btn {
+  display: inline-grid; place-items: center; flex: none; width: 22px; height: 22px; border-radius: 50%;
+  color: var(--faint); vertical-align: -5px;
+  transition: color var(--fast) var(--ease), background var(--fast) var(--ease);
+}
+.info-btn:hover, .info-btn:has(+ .info-pop:popover-open) { color: var(--text-1); background: var(--hover); }
+.info-pop {
+  position: fixed; inset: auto; margin: 0; width: max-content; max-width: min(48ch, calc(100vw - 16px)); padding: 10px 12px;
+  background: var(--raised); color: var(--text-2); border: 1px solid var(--line-strong); border-radius: var(--radius);
+  box-shadow: var(--shadow-pop); transform-origin: top left;
+  font: 400 var(--text-sm) / 1.5 var(--font); letter-spacing: 0; text-transform: none; text-align: left; white-space: normal;
+}
+.info-pop b { color: var(--text-1); font-weight: 600; }
+.more > summary {
+  list-style: none; display: inline-flex; align-items: center; gap: var(--s2); cursor: pointer;
+  padding: 4px 0; font-size: var(--text-sm); color: var(--mute); border-radius: var(--radius);
+  transition: color var(--fast) var(--ease);
+}
+.more > summary::-webkit-details-marker { display: none; }
+.more > summary::before {
+  content: ''; width: 5px; height: 5px; margin: 0 2px; border: solid currentColor; border-width: 0 1.5px 1.5px 0;
+  rotate: -45deg; transition: rotate var(--fast) var(--ease);
+}
+.more[open] > summary::before { rotate: 45deg; }
+.more > summary:hover { color: var(--text-1); }
+.more-body { padding: 2px 0 var(--s2) 17px; color: var(--mute); font-size: var(--text-sm); line-height: 1.55; max-width: 78ch; animation: rise-in var(--dur-pop) var(--ease); }
+.more-body > * + * { margin-top: var(--s2); }
+.clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
 kbd { font: 500 var(--text-xs) / 1 var(--font-num); padding: 3px 5px; border: 1px solid var(--line-strong); border-radius: 3px; color: var(--mute); background: var(--raised); }
+
+/* ── motion (the scale is in tokens.css) ──────────────────────
+   Three jobs only: a pane arriving, something floating in from its trigger, and feedback on a press.
+   Data on screen never moves for effect. */
+@keyframes rise-in { from { opacity: 0; transform: translateY(var(--rise)); } }
+@keyframes fade-in { from { opacity: 0; } }
+@keyframes draw-in { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+/* a tab panel settles in when its tab is chosen (the panel is keyed by its tab, so it mounts again) */
+[role='tabpanel'], .arrive { animation: rise-in var(--dur-pane) var(--ease); }
+.arrive-fade { animation: fade-in var(--dur-pane) var(--ease); }
+
+/* menus, popovers and dialogs grow from their trigger and leave faster than they came. :where() keeps this at
+   zero specificity, so a popover with its own motion (the select list) keeps it. The symbol search is opened
+   from the keyboard all day and stays instant. */
+:where([popover], dialog:not(.ss)) {
+  opacity: 0; transform: scale(0.97); transform-origin: top;
+  transition: opacity var(--fast) var(--ease), transform var(--fast) var(--ease),
+    overlay var(--fast) allow-discrete, display var(--fast) allow-discrete;
+}
+:where([popover]:popover-open) { opacity: 1; transform: none; transition-duration: var(--dur-pop); }
+:where(dialog:not(.ss)[open]) { opacity: 1; transform: none; transition-duration: var(--dur-overlay); }
+@starting-style {
+  :where([popover]:popover-open, dialog:not(.ss)[open]) { opacity: 0; transform: scale(0.97); }
+}
+:where(dialog:not(.ss))::backdrop { opacity: 0; transition: opacity var(--fast) var(--ease), overlay var(--fast) allow-discrete, display var(--fast) allow-discrete; }
+:where(dialog:not(.ss)[open])::backdrop { opacity: 1; transition-duration: var(--dur-overlay); }
+@starting-style { :where(dialog:not(.ss)[open])::backdrop { opacity: 0; } }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }

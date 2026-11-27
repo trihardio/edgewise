@@ -248,3 +248,10 @@ volatility tools, [[Stochastic Calculus for Trading]] for the random-walk model 
 
 Only metadata and abstracts were checked (2026-11-24), except Parkinson's 2½–5× claim, which comes from his
 introduction. The full papers were not read.
+
+## Connections (2026-11-27)
+- **Clustering:** the estimators are useful because volatility clusters. Squared-return Ljung-Box rejects for 98.2% of liquid IDX stocks ([[2026-11-27 Time-series tests on IDX]]). See [[Autocorrelation and Ljung-Box]]. The same note divides returns by an EWMA volatility known before the bar to get clean tests.
+- **Tails make 20-day estimates noisy:** IDX median excess kurtosis is 6.8 ([[2026-11-27 Time-series tests on IDX]]). See [[Fat Tails and Jarque-Bera]].
+- **Bar quality on IDX:** the research note found bars with high = low fell from 34% (2018) to 4% (2026) of stock-days, which feeds the range-estimator bias described here.
+- **Sizing:** the estimators feed [[Volatility Targeting and Managed Portfolios]] and [[Range Forecast]]. [[Idiosyncratic Volatility Puzzle]] uses a different volatility (the residual after beta).
+- **Use:** backs stop and size inputs. IDX and US: yz_vol or gkyz_vol; crypto: gk_vol. Measured here (simulation and six real symbols, forecasting the next 20 days). No strategy uses them yet.

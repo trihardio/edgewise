@@ -14,6 +14,8 @@ risk first, no hype.
 4. `vault/00-System/Roadmap.md`: build order and current phase.
 
 ## Status
+**Name:** the product is called **Lemma** in the app since 2026-11-27 (`config/settings.yaml` → `app.name`, D-086). The repo,
+the Python package, the vault and the bot prompts still say Edgewise; that wider rename waits for Rassam's ask.
 Scaffold + **strategy base** work: YAML strategies → native backtest → vault report (`docs/strategy-dsl.md`).
 Agent runtime runs bots on Rassam's Claude subscription (`make agent`, D-008). Data/research/news/on-chain tools
 are mostly `planned` (see `config/tools.yaml`). Build order: `vault/00-System/Roadmap.md`.

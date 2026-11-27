@@ -4,9 +4,9 @@
     ladder(...)             TP1..TP3 for one plan, spread apart; the last is the full exit
     build(ctx, i, r)        the picks of session `i`: at most `show_max` per kind, none when nothing qualifies
 
-Rules (config/brief.yaml -> picks): a strategy feeds the picks only at grade `min_grade` (C) or better on real data
-(src/edgewise/backtest/grade.py). There is no minimum number of picks. A daily strategy makes swing picks, an
-intraday one makes intraday picks. Entry is the next open; stop, targets and holding time are the strategy's own
+Rules (config/brief.yaml -> picks): a strategy feeds the picks only at grade `min_grade` (D since 2026-11-26, was C) or better on real data
+(src/edgewise/backtest/grade.py). There is no minimum number of picks. A strategy feeds the list its YAML `kind:` names
+(intraday, swing or bagger; without one: swing on daily bars, intraday below). Entry is the next open; stop, targets and holding time are the strategy's own
 exit rules; the size comes from portfolio.risk.plan (config/risk.yaml limits). Signals use bars up to session `i`
 only, so a past day can be replayed with the same code. Paper only: nothing here places an order.
 """
@@ -18,12 +18,15 @@ from typing import Any
 
 import numpy as np
 import pandas as pd
+import yaml
 
 from edgewise.brief import signals
 from edgewise.data.market import ROOT
+from edgewise.strategies.spec import trade_kind
 
 GRADES = "ABCDF"  # best first; there is no E
 SWING_TFS = ("1d", "1w")
+PICK_KINDS = ("intraday", "swing", "bagger")  # one pick list each, from the strategy YAML's `kind:`
 MIN_BARS = 60  # a stock needs this many bars before a strategy is asked about it
 
 
@@ -43,7 +46,7 @@ def strategies(min_grade: str, grades: list[dict[str, Any]] | None = None) -> li
         best = g["results"][0] if g and g.get("results") else {}
         out.append({
             "spec": s["spec"], "name": s["name"], "tf": s["tf"],
-            "kind": "swing" if s["tf"] in SWING_TFS else "intraday",
+            "kind": trade_kind(yaml.safe_load((ROOT / s["spec"]).read_text(encoding="utf-8")) or {}, s["tf"]),
             "grade": g["grade"] if g else None, "score": g["score"] if g else None,
             "eligible": bool(g) and grade_ok(g["grade"], min_grade),
             "tested_on": best.get("symbol"), "oos_trades": best.get("trades"),
@@ -178,7 +181,7 @@ def build(ctx: Any, i: int, r: pd.DataFrame, strats: list[dict[str, Any]] | None
     pcfg = ctx.cfg["picks"]
     floor = str(pcfg.get("min_grade", "C"))
     strats = strategies(floor) if strats is None else strats
-    found: dict[str, dict[str, dict[str, Any]]] = {"intraday": {}, "swing": {}}
+    found: dict[str, dict[str, dict[str, Any]]] = {k: {} for k in PICK_KINDS}
     skipped = 0
     for s in (x for x in strats if x["eligible"]):  # best grade first: a stock keeps its best strategy's plan
         pc = pcfg[s["kind"]]
@@ -197,7 +200,7 @@ def build(ctx: Any, i: int, r: pd.DataFrame, strats: list[dict[str, Any]] | None
             if sig:
                 found[s["kind"]][t] = one(ctx, i, t, s, sig, r.loc[t])
     out: dict[str, Any] = {}
-    for kind in ("intraday", "swing"):
+    for kind in PICK_KINDS:
         rows = sorted(found[kind].values(), key=lambda p: (
             GRADES.index(p["strategy"]["grade"]), -(p["strategy"]["score"] or 0), -(p["confluence"] or 0),
             -float(r.loc[p["ticker"], "value20"])))
@@ -206,7 +209,8 @@ def build(ctx: Any, i: int, r: pd.DataFrame, strats: list[dict[str, Any]] | None
     best = next((s for s in strats if s["grade"]), None)
     if live:
         note = (f"{len(live)} IDX strateg{'y is' if len(live) == 1 else 'ies are'} graded {floor} or better and "
-                f"scanned the liquid stocks: {len(out['intraday'])} intraday and {len(out['swing'])} swing setups fired.")
+                f"scanned the liquid stocks: {len(out['intraday'])} intraday, {len(out['swing'])} swing and "
+                f"{len(out['bagger'])} bagger setups fired.")
     elif best:
         note = (f"No picks: no IDX strategy is graded {floor} or better on real data. The best is {best['name']} at "
                 f"grade {best['grade']} ({best['why']}).")

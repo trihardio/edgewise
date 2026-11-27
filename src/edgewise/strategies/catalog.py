@@ -14,7 +14,7 @@ from typing import Any
 import yaml
 
 from edgewise.backtest import batch, service
-from edgewise.strategies.spec import StrategySpec, load_spec
+from edgewise.strategies.spec import StrategySpec, load_spec, trade_kind
 
 ROOT = Path(__file__).resolve().parents[3]
 STRATEGIES = ROOT / "strategies"
@@ -128,7 +128,7 @@ def catalog() -> list[dict[str, Any]]:
         fam, n = _version(rel)
         rows.append({
             "path": rel, "name": s.name, "market": s.market, "symbols": s.symbols, "timeframe": s.timeframe,
-            "status": s.status,
+            "status": s.status, "kind": trade_kind(s.raw, s.timeframe),  # swing | intraday | bagger: the Tester label
             "summary": " ".join(yaml_summary.split()) if has_summary else auto_summary(s),
             "summary_auto": not has_summary,
             "note": by_file.get(rel) or (by_title.get(title[1]) if title else None),

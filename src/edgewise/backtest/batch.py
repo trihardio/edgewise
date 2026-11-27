@@ -31,6 +31,7 @@ import threading
 import time
 import uuid
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from contextlib import suppress
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from typing import Any
@@ -41,8 +42,8 @@ import yaml
 
 from edgewise.backtest import engine, metrics, pumps, report, service
 from edgewise.core.jsonsafe import sanitize
-from edgewise.data import heatmap
-from edgewise.data.market import load_ohlcv
+from edgewise.data import breadth, heatmap
+from edgewise.data.market import SourceDown, load_ohlcv
 from edgewise.strategies.spec import StrategySpec, load_spec
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -242,6 +243,8 @@ def run_one(spec: StrategySpec, mode: str, symbol: str, name: str, start: str, o
                     "trades": trade_records(t, symbol, row["value_traded"]),
                     "x2": (x2.get("expectancy_r"), int(x2.get("trades") or 0))}
             row |= pct_stats(pct, float(MODES[mode]["min_gain_pct"]))
+    except SourceDown:
+        raise  # the source is down for every stock: _run_job stops the batch
     except Exception as e:  # noqa: BLE001 - providers and the engine raise many types; one stock must not stop the batch
         row["error"] = (str(e) or type(e).__name__)[:240]
     return row, pool
@@ -267,6 +270,7 @@ def trade_records(t: pd.DataFrame, symbol: str, value_traded: float | None) -> l
                     "pct": _num(100 * float(x["pnl"]) / c, 3),
                     "r": _num(float(x["r"]), 3), "bars": int(x["bars"]), "reason": str(x["reason"]),
                     "mfe_r": _num(float(x.get("mfe_r", np.nan)), 3), "mae_r": _num(float(x.get("mae_r", np.nan)), 3),
+                    "score": _num(float(x["score"]), 2) if "score" in x else None,  # confluences matched at entry
                     "value_traded": value_traded})
     return out
 
@@ -672,14 +676,23 @@ def _run_job(job: dict[str, Any], spec: StrategySpec, universe: list[tuple[str, 
     order = {sym: i for i, (sym, _) in enumerate(universe)}
     pools: dict[str, dict[str, Any]] = {}
     skip = pumps.reviewed(job.get("market", "idx")) if job["filter"] == "clean" else {}
+    if job.get("market", "idx") in breadth.TZ and breadth.used_by(spec.raw):
+        with suppress(Exception):  # a failed refresh leaves the old table; bars past its end read NaN and block entries
+            breadth.ensure(job.get("market", "idx"))
 
     def work(sym: str, name: str) -> tuple[dict[str, Any], dict[str, Any]]:
         with _SLOTS:
             return run_one(spec, job["mode"], sym, name, job["start"], job["oos"], job["job_id"], job["filter"], skip)
     try:
         with ThreadPoolExecutor(MAX_WORKERS) as ex:
-            for f in as_completed([ex.submit(work, s, n) for s, n in universe]):
-                row, pool = f.result()
+            futures = [ex.submit(work, s, n) for s, n in universe]
+            for f in as_completed(futures):
+                try:
+                    row, pool = f.result()
+                except SourceDown:
+                    for g in futures:  # stocks not started yet never ask the source
+                        g.cancel()
+                    raise
                 with _LOCK:
                     job["rows"].append(row)
                     job["done"] += 1
@@ -704,6 +717,8 @@ def _run_job(job: dict[str, Any], spec: StrategySpec, universe: list[tuple[str, 
                 job["status"], job["error"] = "error", f"No stock could be tested. First error: {first}"
             else:
                 job["status"] = "done"
+    except SourceDown as e:
+        job["status"], job["error"] = "error", f"Stopped after {job['done']} of {job['total']} stocks: {e}"
     except Exception as e:  # noqa: BLE001 - the job must end in a state the UI can show
         job["status"], job["error"] = "error", f"{type(e).__name__}: {str(e)[:240]}"
     finally:

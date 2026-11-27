@@ -67,6 +67,13 @@ Start free, upgrade only where data quality blocks a decision.
 - **Yahoo gainers price cell is rounded** (crypto shows "0.03"); exact price = `fulldayChange × (1 + 100 / fulldayChangePercent)`
   from the cell's `fin-streamer data-value`s. `?start=0&count=100` returns 100 rows.
 - **Yahoo chart API (query1/query2) answers 429** to plain curl under load; yfinance (cookie + crumb) still works.
+- **Yahoo blocks the whole machine after many requests in a row, and yfinance hides it** (found 2026-11-26). Eight all-IDX
+  1h batches back to back (06:53-07:17, about 6,700 requests) passed; at 07:35 the same ABCD v2 batch failed on all 838
+  stocks in 4-14 s, and minutes later even daily `AAPL` failed while Binance answered. `yf.download` never raises: it logs
+  `['BBCA.JK']: YFRateLimitError(...)` (or `DNSError`) and returns an empty frame. `data/market.py` now reads that log line:
+  a rate-limit or network reason raises `SourceDown`, and a batch stops at once instead of sending the other 837 requests
+  (D-078). Signature: every stock fails within seconds with the same error = source down, not a code or date bug. Wait
+  15-60 minutes; avoid several all-IDX 1h batches in a row.
 - **Benzinga quote pages return HTTP 403** to curl AND to Claude Code's WebFetch (2026-11-23). Google News RSS
   (`news.google.com/rss/search?q=…`) returns 200 with same-day headlines.
 - **Nasdaq's site API** (`api.nasdaq.com`) needs forged browser Origin/Referer headers; blocked as unauthorized access, not used.

@@ -4,7 +4,7 @@
 
 .plan-form { padding-bottom: 0; }
 .plan-fields { display: grid; gap: var(--s3); padding: 4px var(--s4) var(--s2); }
-.plan-label { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s2); font-size: var(--text-xs); color: var(--mute); }
+.plan-label { display: flex; justify-content: space-between; align-items: center; gap: var(--s2); font-size: var(--text-xs); color: var(--mute); }
 .plan-link {
   font-size: var(--text-xs); color: var(--accent); display: inline-flex; align-items: center; gap: 4px;
   text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--accent-wash);

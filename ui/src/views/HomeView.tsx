@@ -7,7 +7,7 @@ import { api, useQuery, type BacktestSummary, type Bot, type Meta, type Quote, t
 import { prefs, toggleGroup } from '../chart/prefs'
 import { removeSymbol, venueOf, watchGroups } from '../chart/state'
 import { PriceChart } from '../components/PriceChart'
-import { Notice, Seal, Segmented, Skeleton } from '../components/ui'
+import { Info, Notice, Seal, Segmented, Skeleton } from '../components/ui'
 import QuotePanel from '../home/QuotePanel'
 import { fmtDate, fmtPct, fmtPrice, fmtR, fmtSigned, priceDecimals, tickerOf, tone, verdictWord } from '../lib/format'
 import { sessions, type Session } from '../lib/sessions'
@@ -61,13 +61,14 @@ function WatchRow({ symbol, meta, quote, spark, loading, selected }: { symbol: s
   } else last = <span className="wl-last num mute">—</span>
 
   const tk = tickerOf(symbol)
+  const venue = venueOf(symbol, meta) // the continuous-contract note stays in the tooltip: the row has no room for it
   return (
     <li className="wl-item">
       <button type="button" className="home-open wl-row" aria-current={selected || undefined} title="Click to show here, double-click for the full chart"
         onClick={() => setState({ symbol })} onDoubleClick={() => setState({ symbol, view: 'chart' })}>
         <b className="wl-tk">{tickerOf(symbol)}</b>
         {last}
-        <span className="wl-venue">{venueOf(symbol, meta)}</span>
+        <span className="wl-venue" title={venue}>{venue.replace(/(, front month| · .*)$/, '')}</span>
         <SparkLine spark={spark} />
         {chg ?? <span className="wl-chg" />}
       </button>
@@ -102,8 +103,7 @@ function Watchlist({ meta, symbol, sess }: { meta: Meta; symbol: string; sess: S
   return (
     <section className="home-pane wl" aria-label="Watchlist">
       <div className="home-head home-sticky">
-        <h2 className="label">Watchlist</h2>
-        <span className="home-note">Change vs previous close</span>
+        <h2 className="label">Watchlist <Info label="What the change shows">Change against the previous close.</Info></h2>
         <button type="button" className="tb-btn tb-icon" aria-label="Add symbol to watchlist" title="Add a stock or coin"
           onClick={() => setState({ searchOpen: true, searchAdd: true })}>
           <Plus size={18} strokeWidth={1.6} aria-hidden="true" />
@@ -156,7 +156,7 @@ function Plans() {
   const plans = useStore((s) => s.plans)
   const drafts = Object.entries(plans).filter(([, p]) => hasContent(p))
   const px = (sym: string, v: string) => { const n = num(v); return n === null ? (v.trim() || '—') : fmtPrice(sym, n) }
-  if (!drafts.length) return <p className="home-empty">No draft plans. A plan you start with "Plan this trade" is kept here until you clear it.</p>
+  if (!drafts.length) return <p className="home-empty">No draft plans yet. <Info label="About draft plans">A plan you start with "Plan this trade" is kept here until you clear it.</Info></p>
   return (
     <ul className="home-list">
       {drafts.map(([sym, p]) => {
@@ -189,9 +189,7 @@ function Tests({ tz }: { tz: string }) {
   if (!list.data && list.loading) return <div className="home-skel">{[0, 1, 2].map((i) => <Skeleton key={i} h={34} />)}</div>
   if (!list.data && list.error) return <Notice title="Saved tests did not load" action={retryBtn(list.refresh)}>{list.error.message}</Notice>
   if (!rows.length) return (
-    <Notice title="No saved tests yet">
-      A test runs a strategy over past bars with fees and slippage, then checks the out-of-sample part against your gates.
-    </Notice>
+    <p className="home-empty">No saved tests yet. <Info label="What a test is">A test runs a strategy over past bars with fees and slippage, then checks the out-of-sample part against your gates.</Info></p>
   )
   return (
     <>
@@ -225,7 +223,7 @@ function Desk() {
   const list: Bot[] | undefined = bots.data?.bots
   if (!list && bots.loading) return <div className="home-skel">{[0, 1, 2, 3].map((i) => <Skeleton key={i} h={34} />)}</div>
   if (!list && bots.error) return <Notice title="The bots did not load" action={retryBtn(bots.refresh)}>{bots.error.message}</Notice>
-  if (!list?.length) return <Notice title="No bots found">Bots are folders in agents/ with an agent.yaml. Add one, run `make map`, then reload.</Notice>
+  if (!list?.length) return <p className="home-empty">No bots found. <Info label="How to add a bot">Bots are folders in agents/ with an agent.yaml. Add one, run `make map`, then reload.</Info></p>
   return (
     <ul className="home-list">
       {list.map((b) => (
@@ -278,7 +276,7 @@ export default function HomeView({ meta }: { meta: Meta }) {
             </div>
             <button type="button" className="btn btn-quiet btn-sm" onClick={() => setState({ view: tab.view })}>{tab.open}</button>
           </div>
-          <div role="tabpanel">
+          <div key={tabId} role="tabpanel">
             {tabId === 'plans' && <Plans />}
             {tabId === 'tests' && <Tests tz={meta.display_timezone} />}
             {tabId === 'desk' && <Desk />}

@@ -4,8 +4,8 @@ description: Attacks the spec — lookahead/repainting, discretion leaks, overfi
 model: opus
 tools: [vault.read, vault.search]
 knowledge:
-  evidence: ["Market Theories", "Strategy Grades", "2026-11-24 IDX Brief day-by-day", "2026-11-25 IDX Brief outlook study"]
-  method: ["Probability and Statistics for Trading", "Stochastic Calculus for Trading"]
+  evidence: ["Market Theories", "Strategy Grades", "2026-11-24 IDX Brief day-by-day", "2026-11-25 IDX Brief outlook study", "2026-11-27 Time-series tests on IDX", "2026-11-27 Quant anomalies on IDX"]
+  method: ["Probability and Statistics for Trading", "Stochastic Calculus for Trading", "Deflated Sharpe Ratio and Backtest Overfitting", "Time-Series Tests for Trading"]
 ---
 # Edge Critic
 

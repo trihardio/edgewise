@@ -104,3 +104,10 @@ Prices (any market); option chains for implied vol and gamma; the VIX family for
 ## Sources
 Wikipedia "Itô's lemma" (read 2026-11-25); Cboe VIX methodology white paper (2025 edition, read 2026-11-25);
 Cboe "The VIX Index Decomposition" (E. Tom, 2025-08-01); measurements: Yahoo daily closes, run 2026-11-25.
+
+## Connections (2026-11-27)
+- **Volatility drag and sizing:** the leveraged-fund decay and -sigma^2/2 drag are the case for [[Volatility Targeting and Managed Portfolios]]. Log growth is also what [[Kelly Criterion]] maximises.
+- **Square-root-of-time scaling:** the pitfall that sqrt(T) needs independent returns is tested with [[Variance Ratio and Hurst]]. In [[2026-11-27 Time-series tests on IDX]], variance ratios say random walk for most liquid IDX stocks and the IHSG, so the scaling is acceptable there. Stale illiquid stocks are the exception.
+- **Constant sigma is wrong:** volatility clusters ([[Autocorrelation and Ljung-Box]]). On volatility-scaled returns the IDX autocorrelation mostly disappears.
+- **Jumps and tails:** the jump form is needed because returns are fat-tailed. See [[Fat Tails and Jarque-Bera]].
+- **Use:** maths behind vol bands, drag and GEX, not a signal. A band from IV x sqrt(N/252) can veto a target that sits outside a plausible move. US measured (82% of days inside VIX/sqrt(252)); IDX has no vol index here.

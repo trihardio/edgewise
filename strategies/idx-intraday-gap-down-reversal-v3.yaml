@@ -1,0 +1,100 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# STRATEGY: IDX Intraday Gap-Down Reversal v3 (intraday, 1h, long only), 2026-11-26.
+# Note: [[IDX Intraday Gap-Down Reversal]]. IMPROVE of v2. ONE change: the exit on a close under the 70-bar EMA is
+# removed. Why (in-sample, All IDX, junk filter): a gap-down reversal is bought under that line, so the exit fired on
+# 61 of 153 trades at -0.42R each. Without it: win rate 34% -> 50%, expectancy +0.05R -> +0.13R, demo account
+# +2.5% -> +22.9%. It is a deletion, not a search result.
+# Out of sample (research run, 2nd of 2 looks on this strategy): 54 trades, win rate 65%, +0.38R, demo +12.8%
+# (v2: 52 trades, 48%, +0.21R, +10.6%). 54 trades in one falling market is not proof: forward test it.
+# A first try (narrower gap band plus a deeper-dip rule) had a lower demo return out of sample and is not here.
+# Entry rules, the breadth filter and the 3-of-6 checks are v2's. Signals on bar CLOSE, fill at NEXT bar's OPEN.
+# ─────────────────────────────────────────────────────────────────────────────
+name: IDX Intraday Gap-Down Reversal v3
+summary: >-
+  IDX stocks on the hourly chart, long only, held days not hours. Only while more than 40% of IDX stocks were above
+  their 50-day average the session before: when a stock opens at least 1.5% below yesterday's close and the 10:00 bar
+  closes back above the day's open, above its 120-bar average, buy if at least 3 of 6 strong-stock checks hold.
+  3 ATR stop, no target and no trend exit: the Tester's intraday rule ends the trade (from 5 sessions, out on the first
+  close in profit; 15 sessions at most).
+spec_note: "[[IDX Intraday Gap-Down Reversal]]"
+status: backtesting
+kind: intraday
+market: idx
+symbols: [IDX:BBRI, IDX:BBCA, IDX:BMRI, IDX:TLKM, IDX:ASII]
+timeframe: 1h
+start: 2025-01-01                  # Yahoo keeps about 2 years of hourly bars
+end: null
+indicators:
+  day_open: prev(open, 1)                   # at the 10:00 bar: the 09:00 bar's open, which is the day's open
+  gap_pct: (day_open / pdc() - 1) * 100    # the opening gap against yesterday's close
+  ma120: sma(close, 120)
+  ema70: ema(close, 70)                     # about 10 sessions
+  ema350: ema(close, 350)                   # about 50 sessions
+long:
+  rules:
+    - hour('Asia/Jakarta') == 10
+    - gap_pct <= -1.5
+    - close > day_open
+    - close > ma120
+    - breadth(50) > 0.4                        # the session before; run `make breadth` if the table is stale
+  confluences:
+    min_score: 3                              # at least 3 of the 6
+    items:
+      - {name: Up more than 7.5% over 35 bars, when: "roc(close, 35) > 7.5", weight: 1}
+      - {name: 6% or more above the 70-bar EMA, when: "close > 1.06 * ema70", weight: 1}
+      - {name: 11% or more above the 350-bar EMA, when: "close > 1.11 * ema350", weight: 1}
+      - {name: 70-bar EMA up 2% in 35 bars, when: "ema70 > 1.02 * prev(ema70, 35)", weight: 1}
+      - {name: Clean trend (efficiency above 0.25), when: "efficiency(close, 35) > 0.25", weight: 1}
+      - {name: Trades more than Rp 12 bn a day, when: "sma(close * volume, 140) * 7 > 12000000000", weight: 1}
+short: null
+exit:
+  stop:   {type: atr, length: 14, mult: 3.0}
+  target: {type: none}
+  time_stop_bars: null             # the Tester's intraday cap applies: from 5 sessions out on the first close in profit, 15 at most
+risk:
+  initial_equity: 100000000
+  risk_per_trade_pct: 1.0
+  max_position_pct: 20               # config/risk.yaml limit
+costs: market
+
+explain:
+  - concept: null
+    role: filter
+    text: >-
+      Market breadth: more than 40% of all IDX stocks closed above their own 50-day average in the session before this bar. When fewer do, long entries on IDX lost in every test, so the strategy stands aside.
+  - concept: time-filter
+    role: rule
+    text: >-
+      The bar is the 10:00 bar, Jakarta time: the second hourly bar, so the bar before it holds the day's open.
+  - concept: null
+    role: rule
+    text: >-
+      The day opened at least 1.5% below yesterday's close, and this bar closes above the day's open: the whole first hour of selling has been taken back.
+  - concept: ma-trend
+    role: filter
+    text: >-
+      The close is above the 120-bar average (about 20 sessions).
+  - concept: null
+    role: confluence
+    text: >-
+      The close is more than 7.5% above the close 35 bars (5 sessions) ago. One of six strong-stock checks; at least 3 must hold.
+  - concept: ma-trend
+    role: confluence
+    text: >-
+      The close is at least 6% above the 70-bar EMA and at least 11% above the 350-bar EMA (two checks), and the 70-bar EMA is 2% higher than 35 bars ago (a third).
+  - concept: efficiency
+    role: confluence
+    text: >-
+      Kaufman efficiency over 35 bars is above 0.25: the move was a trend, not noise. One of six checks.
+  - concept: null
+    role: confluence
+    text: >-
+      The stock trades more than Rp 12 bn a day (140-bar average). One of six checks.
+  - concept: null
+    role: exit
+    text: >-
+      Stop 3 ATR(14) below the entry, no fixed target. Long only.
+  - concept: null
+    role: exit
+    text: >-
+      No trend exit. From 5 sessions on, the Tester sells at the next open after the first close in profit; after 15 sessions it sells whatever the result.

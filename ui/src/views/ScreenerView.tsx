@@ -6,7 +6,7 @@ import { useMemo, useState } from 'react'
 import { api, useQuery, type Meta, type QuickFilter, type ScreenerGroup, type ScreenRow, type ScreenTable, type Venue } from '../api'
 import { Dialog } from '../chart/Dialog'
 import { addSymbol, inWatchlist, removeSymbol } from '../chart/state'
-import { Notice, Segmented, Skeleton } from '../components/ui'
+import { Info, Notice, Segmented, Skeleton } from '../components/ui'
 import { BotPanel } from '../desk/BotPanel'
 import { Report } from '../desk/Report'
 import { update, useDesk } from '../desk/runs'
@@ -203,7 +203,9 @@ export default function ScreenerView({ meta }: { meta: Meta }) {
   let body
   if (!data && q.loading) body = (
     <div className="scr-wait">
-      <p className="mute">Loading {where}. The first load reads every symbol{group === 'crypto' ? ' (about 30 s)' : ' from Yahoo (up to a minute for the S&P 500)'}; after that it opens at once.</p>
+      <p className="mute scr-loading">Loading {where}.
+        <Info label="Why the first load is slow">The first load reads every symbol{group === 'crypto' ? ' (about 30 s)' : ' from Yahoo (up to a minute for the S&P 500)'}; after that it opens at once.</Info>
+      </p>
       {[0, 1, 2, 3, 4, 5].map((i) => <Skeleton key={i} h={30} />)}
     </div>
   )
@@ -220,7 +222,10 @@ export default function ScreenerView({ meta }: { meta: Meta }) {
           <Segmented options={Object.keys(GROUPS)} value={groupLabel} onChange={setGroup} label="Market" />
           {group === 'crypto' && <Segmented options={Object.keys(VENUES)} value={venueLabel} onChange={setVenue} label="Venue" />}
           <span className="scr-src">
-            {data ? <>{data.source}{liveAt ? ` · prices to ${liveAt}` : ''} · updated {asOf}{data.error ? ` · refresh failed, showing the last good table (${data.error})` : data.stale ? ' · refreshing' : ''}</> : where}
+            {data ? <>
+              <Info label="Data source">{data.source}{liveAt ? `. Prices to ${liveAt}.` : ''}{data.error ? ` Refresh error: ${data.error}` : ''}</Info>
+              <span>updated {asOf}{data.error ? ' · refresh failed, showing the last good table' : data.stale ? ' · refreshing' : ''}</span>
+            </> : where}
           </span>
           <button type="button" className="btn btn-quiet btn-sm scr-botbtn" aria-pressed={panelOpen} disabled={!bot}
             title={bot ? 'Ask the Screener bot. A run uses your Claude plan.' : 'The Screener bot did not load'}
@@ -236,7 +241,7 @@ export default function ScreenerView({ meta }: { meta: Meta }) {
         )}
         {body}
       </section>
-      {panelOpen && bot && <BotPanel bot={bot} onClose={() => setPanel(false)} />}
+      {panelOpen && bot && <BotPanel bot={bot} meta={meta} onClose={() => setPanel(false)} />}
       <Dialog open={!!shownReport} onClose={closeReport} label="Screener report" className="rep">
         {shownReport && <Report run={shownReport} bot={bot} onClose={closeReport} />}
       </Dialog>

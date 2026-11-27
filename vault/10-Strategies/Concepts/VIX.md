@@ -125,3 +125,10 @@ Yahoo `^VIX ^VIX9D ^VIX1D ^VIX3M ^VVIX ^VXN ^SKEW ^GSPC ^NDX ^JKSE` (free, daily
 Cboe VIX product pages and specifications (read 2026-11-25); Cboe VIX methodology white paper; Cboe "The VIX Index
 Decomposition" (2025-08-01); SqueezeMetrics "Gamma Exposure" (2017). Investopedia's VIX page refused automated
 reading, so nothing here is taken from it.
+
+## Connections (2026-11-27)
+- **Clustering:** the 34-session half-life is volatility clustering in the index. See [[Autocorrelation and Ljung-Box]]. In [[2026-11-27 Time-series tests on IDX]] the same effect shows on IDX stocks and IHSG (squared-return Ljung-Box rejects).
+- **Tails:** 82% of days inside VIX/sqrt(252) against 68% for a normal curve is a fat-tail fact. See [[Fat Tails and Jarque-Bera]].
+- **Handles are regimes:** the handle table is a hand-made regime map. [[Regime Switching Models]] would estimate it. The note says size must shrink as the handle rises: [[Volatility Targeting and Managed Portfolios]].
+- **Mean reversion:** AR(1) on log VIX is the OU fit. The formal unit-root check ([[Stationarity and Unit Roots]]) was not run in this note.
+- **Use:** US index context and sizing (measured: VIX above later realised vol on 85% of days). For IDX the link is contagion at the Jakarta open (IHSG same-session down 70.3% after a VIX rise of 15%+); the following session shows no rebound edge. Do not port the handles to IDX stocks or crypto.

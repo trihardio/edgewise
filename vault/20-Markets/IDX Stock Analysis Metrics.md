@@ -192,3 +192,26 @@ here). Edgewise should show count, firms, newest date and dispersion beside any 
 | Two aggression totals (−53.5B vs −72.0B) | One stated definition; since no free aggressor data exists, show "not available" or a labelled estimate | none free |
 | Margins labelled "Quarter" equal TTM | Label the period of every ratio | computed |
 | Growth in IDR for a USD reporter | Growth in the reporting currency; IDR only as a converted display with the rate and date | IDX xlsx currency field |
+
+## 12. Earnings quality, stress checks and the action table (added 2026-11-26, D-077)
+The Stock analysis tab now runs the tests the two "Road to Bagger" memos run by hand ([[Analyst Report Playbook]]).
+Code: `edgewise.research.quality`; the fields are `quality` and `bands` in `research.stock`.
+
+| Field | Formula | Read it as |
+|---|---|---|
+| Profit from outside operations | (pre-tax profit - operating profit) / pre-tax profit, newest fiscal year | under 25% is normal; 50% or more means the P/E is not usable |
+| One-off items | Yahoo's "unusual items" line | a debt cancellation, an asset sale; pre-tax profit is shown without them |
+| P/E on core profit | market value / profit without one-off items | "none" when the core profit is a loss |
+| Liabilities / market value | total liabilities / market value | over 2x the share is a thin slice behind the lenders |
+| Cash / short-term bills | cash / current liabilities | under 5% is a flag |
+| Debt-adjusted EV / EBITDA | (market value + debt + minorities - cash) / EBITDA without one-off items | over 15x is a flag |
+| Years to repay debt | total debt / free cash flow | over 10 is a flag |
+| Interest cover | operating profit / interest expense | under 1.5x is a flag |
+| Altman Z'' | 3.25 + 6.56 X1 + 3.26 X2 + 6.72 X3 + 1.05 X4 | distress under 1.1, safe over 2.6; never read alone |
+| Readiness checklist | 1 to 5 per dimension, equal weights | a reading aid; not tested against returns ([[Bagger Readiness Score]]) |
+| Action by price band | 60- and 250-session low and high, 20- and 50-session averages, closed bars | what to do in each price range; not a trade plan ([[Scale-In and Stop on Close]]) |
+
+Quirks: banks have no operating-income line, so the outside-operations and stress checks are skipped for them. Yahoo
+has no statements for some small stocks (INOV on 2026-11-26): the panel is then absent and the tab says so. Yahoo's
+operating income can differ from the company's own figure (VIVA FY2025: Rp5.65B against Rp25.67B in the annual
+report); the one-off figure matched (Rp1.27T).

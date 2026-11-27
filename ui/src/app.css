@@ -47,20 +47,19 @@
   background: var(--chrome); border-radius: 0 var(--radius-panel) 0 0;
 }
 .side > button {
-  width: 44px; height: 46px; border-radius: var(--radius);
+  width: 48px; height: 46px; border-radius: var(--radius); /* 48, not 44: "Screener" needs room either side */
   display: grid; place-items: center; align-content: center; gap: 2px;
   font-size: 9.5px; color: var(--text-2);
-  transition: background var(--fast) var(--ease), color var(--fast) var(--ease);
+  transition: background var(--fast) var(--ease), color var(--fast) var(--ease), transform 120ms var(--ease);
 }
 .side > button:hover { background: var(--hover); color: var(--text-1); }
 .side > button:active { transform: var(--press); }
-.side > button { transition: background var(--fast) var(--ease), color var(--fast) var(--ease), transform 120ms var(--ease); }
 .side > button[aria-current='page'] { background: var(--accent); color: var(--on-accent); font-weight: 600; }
 .side-foot { margin-top: auto; }
 
 /* ── Claude plan usage ring (ported from Lectern) ── */
 .usage-meter {
-  width: 44px; padding: 4px 0 3px; border-radius: var(--radius);
+  width: 48px; padding: 4px 0 3px; border-radius: var(--radius);
   display: grid; justify-items: center; gap: 1px; color: var(--claude);
 }
 .usage-meter:hover { background: var(--hover); }
@@ -94,7 +93,7 @@
 /* positioned + clipped: screen-reader-only text deep in a scrolling pane is absolutely placed, and
    without this it escapes the pane and makes the whole window scrollable by a few pixels */
 .view { min-width: 0; min-height: 0; display: grid; position: relative; overflow: hidden; }
-.view > * { min-width: 0; min-height: 0; }
+.view > * { min-width: 0; min-height: 0; animation: rise-in var(--dur-pane) var(--ease); } /* a screen settles in when its section is chosen */
 
 /* ── ☰ menu (native popover) ─────────────────────────────── */
 .app-menu {

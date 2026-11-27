@@ -101,3 +101,11 @@ whole sample this is a weak, unproven tilt, in a list that is biased toward winn
 **What it means for the screener.** Nothing here supports `relative_strength` (20-bar) as an edge, and it measures a different
 horizon than 12-1. If it stays, keep it as a trend-quality flag with no weight beyond what the Screener's own graded
 learning gives it (`screener/learn.py`), not as a published factor.
+
+## Connections (2026-11-27)
+- **Time series vs cross section:** the own-past-return version is [[Time-Series Momentum]]. Its condition is persistence, which [[Variance Ratio and Hurst]] tests. In [[2026-11-27 Time-series tests on IDX]], variance ratios say random walk for most liquid IDX stocks and the IHSG. Where they reject, trending beats mean-reverting about 3 to 1. Illiquid names look mean-reverting from stale prices.
+- **The skipped month:** the 12-1 skip exists because one-month returns reverse. See [[Short-Term Reversal]]. Same-month autocorrelation is tested with [[Autocorrelation and Ljung-Box]]: on volatility-scaled IDX returns the median lag-1 autocorrelation is +0.009 ([[2026-11-27 Time-series tests on IDX]]).
+- **Relatives:** [[52-Week High Anchoring]] and [[High-Volume Return Premium]] are momentum-like ranks built from price and volume. Edgewise's 52-Week High strategies are the nearest tested form on IDX.
+- **Crashes:** the dynamic version in Daniel and Moskowitz scales exposure by recent volatility. See [[Volatility Targeting and Managed Portfolios]] (hypothesis for Edgewise).
+- **Trials:** momentum is one of many tested factors. See [[Deflated Sharpe Ratio and Backtest Overfitting]].
+- **Use:** a top-quintile rank could back a long, never veto one. Market: US first (strongest there). IDX: measured here as inconclusive (LQ45), and re-measured in [[2026-11-27 Quant anomalies on IDX]] (check it). Crypto: weekly horizon, larger coins only. Do not port.

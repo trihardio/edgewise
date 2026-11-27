@@ -61,7 +61,7 @@ def test_catalog_rows(tree):
     assert list(rows) == ["strategies/x-v2.yaml", "strategies/x.yaml"]  # sorted by path, _template skipped
     x, v2 = rows["strategies/x.yaml"], rows["strategies/x-v2.yaml"]
     assert {"path", "name", "market", "symbols", "timeframe", "status", "summary", "summary_auto", "note", "version",
-            "latest", "latest_batch", "tunable"} == set(x)
+            "latest", "latest_batch", "tunable", "kind"} == set(x)
     assert (x["summary"], x["summary_auto"]) == ("Plain words from the file.", False)  # whitespace folded
     assert v2["summary_auto"] is True and v2["summary"].startswith("BINANCE:BTCUSDT (crypto) on the 1h chart.")
     assert x["note"] == v2["note"] == "vault/10-Strategies/Strategies/Demo Note.md"  # `code:` key, and spec_note

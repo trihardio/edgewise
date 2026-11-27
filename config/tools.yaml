@@ -34,7 +34,7 @@ research.pack:
 research.stock:
   desc: "IDX stock analysis, one stock: verdict and key insights, the exchange's session figures and price limits (ARA/ARB), performance by period, foreign buy/sell/net by session and period, which graded strategies fired, the research pack, company profile, board, shareholders, subsidiaries, bonds, financial statements with computed ratios and cash-backing checks, disclosures and calendar, and the list of panels with no free source; `python -m edgewise stock CODE` (free data, no AI, ~5 s)"
   impl: edgewise.research.stock:build
-  notes: {method: ["IDX Stock Analysis Metrics"], source: ["IDX Stock Analysis Sources"]}
+  notes: {method: ["IDX Stock Analysis Metrics", "Earnings Quality", "Balance Sheet Stress"], context: ["Bagger Readiness Score", "Scale-In and Stop on Close", "Special Situations (PKPU)"], source: ["IDX Stock Analysis Sources"]}
   markets: [idx]
   status: ready
 brief.idx:
@@ -94,6 +94,30 @@ quant.range:
   impl: edgewise.quant.range:forecast
   notes: {sizing: ["Range Forecast"]}
   markets: [us, idx, crypto, commodity]
+  status: ready
+quant.sectors:
+  desc: "IDX sector contribution: cap share per IDX-IC sector by year, each sector's contribution to the cap-weighted market return (full period, by year, last 20 and 60 sessions), its share of the market's daily variance, the 15 stocks that move the index most, beta and best/worst-day behaviour, breadth by sector, and how close the reconstruction is to the real IHSG. Descriptive: sector moves did not predict the next session out of sample. Run: python -m edgewise sectors"
+  impl: edgewise.quant.sectors:build
+  notes: {context: ["Sector Contribution"], evidence: ["2026-11-26 IDX sector contribution to index moves"]}
+  markets: [idx]
+  status: ready
+quant.diagnostics:
+  desc: "Time-series tests on a close series: ADF on log price (unit root = no anchor to fade), Ljung-Box on returns (usable autocorrelation) and squared returns (volatility clustering), Jarque-Bera with excess kurtosis (fat tails), Lo-MacKinlay variance ratios at 2/5/10/20 bars and Hurst -> regime trending / mean-reverting / random walk, each with its trading reading. Also on the Quant tab (Tests), the Stock analysis tab and the IDX brief's IHSG section (vault: Time-Series Tests for Trading)"
+  impl: edgewise.quant.diagnostics:profile
+  notes: {method: ["Time-Series Tests for Trading", "Variance Ratio and Hurst", "Autocorrelation and Ljung-Box"], sizing: ["Fat Tails and Jarque-Bera"], evidence: ["2026-11-27 Time-series tests on IDX"]}
+  markets: [idx, us, crypto, forex, commodity]
+  status: ready
+quant.coint:
+  desc: "Cointegration of 2-12 log price series: Johansen trace and max-eigenvalue (rank = number of stable relations, also reported at lags 1-3 because it is lag-sensitive), first relation's weights, spread half-life and z; Engle-Granger both directions for a pair (EG critical values, not plain ADF). IDX has no retail short selling: only the long leg of a spread trade is takeable there (vault: Cointegration and Pairs)"
+  impl: edgewise.quant.diagnostics:johansen
+  notes: {method: ["Cointegration and Pairs", "Stationarity and Unit Roots"], evidence: ["2026-11-27 Time-series tests on IDX"]}
+  markets: [idx, us, crypto, forex, commodity]
+  status: ready
+backtest.trade_independence:
+  desc: "Whether a strategy's trades may be shuffled by the Monte Carlo: Ljung-Box on the R series in trade order (streaks) and Jarque-Bera on its tails. Every Monte Carlo report carries it as `independence`; the Tester's 'Streaks' model (block bootstrap) keeps streaks when it fails (vault: Autocorrelation and Ljung-Box)"
+  impl: edgewise.quant.diagnostics:trade_series
+  notes: {method: ["Autocorrelation and Ljung-Box", "Fat Tails and Jarque-Bera"]}
+  markets: [idx, us, crypto, forex, commodity]
   status: ready
 quant.gex:
   desc: "Dealer gamma exposure by strike for SPX/NDX/QQQ ($ per 1% move, zero-gamma flip, call/put walls, top OI); estimate under the dealer long-call/short-put assumption (vault: Gamma Exposure (GEX))"

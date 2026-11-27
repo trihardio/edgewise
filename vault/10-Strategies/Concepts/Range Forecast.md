@@ -166,3 +166,10 @@ Yahoo daily OHLC (`NQ=F`, `^NDX`, `ES=F`, `^GSPC`, `RTY=F`, `GC=F`, `CL=F`, `BTC
 - Moreira & Muir (2017). Volatility-Managed Portfolios. *J. Finance* 72(4), 1611–1644.
 - All five checked on 2026-11-26 from abstracts and index records, not the full texts. Mandelbrot (1963) and
   Chou (2005) are cited from memory (unverified).
+
+## Connections (2026-11-27)
+- **Volatility clustering is the premise:** wide days follow wide days. Squared-return Ljung-Box rejects for 98.2% of liquid IDX stocks and the IHSG ([[2026-11-27 Time-series tests on IDX]]). See [[Autocorrelation and Ljung-Box]]. That test is why the size forecast works while direction does not.
+- **A check on the IHSG row:** this note gives IHSG return autocorrelation +0.125 (sample from 2000). [[2026-11-27 Time-series tests on IDX]] gives lag-1 +0.037 for 2018-2026 on raw returns, and Ljung-Box on volatility-scaled IHSG returns passes (p 0.079). Different samples; keep both in mind before using the +0.125 as a direction clue.
+- **Bands and tails:** the band ran slightly narrow on the index futures over the full history (77 to 79% against a nominal 80%, as the note says). Tail shape is in [[Fat Tails and Jarque-Bera]].
+- **Sizing and barriers:** the forecast range feeds [[Volatility Targeting and Managed Portfolios]] and could set the width of the barriers in [[Triple Barrier and Meta-Labeling]] (hypothesis, not built). A state-based version would use [[Regime Switching Models]].
+- **Use:** backs stop width and position size (never direction). Measured on nine assets including IHSG (the gain over naive is significant). No strategy has been tested with it yet.

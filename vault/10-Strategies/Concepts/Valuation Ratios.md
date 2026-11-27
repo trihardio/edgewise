@@ -79,3 +79,8 @@ Point-in-time statements with filing dates, shares outstanding as of filing, pri
 ## Used by
 - `agents/research/subagents/fundamentals.md` (valuation vs own history and peers). Not a signal.
 - Related: [[Earnings Surprise and Drift]], [[IDX Stock Analysis Metrics]], [[US]].
+
+## Connections (2026-11-27)
+- **Trials:** Hou, Xue and Zhang show most published anomalies fail strict thresholds. Any future ratio sort must report trials. See [[Deflated Sharpe Ratio and Backtest Overfitting]].
+- **Persistent series:** a valuation ratio changes slowly. Testing it against returns is the kind of question [[Stationarity and Unit Roots]] raises (spurious fit on persistent series). Not run here (hypothesis).
+- **Use:** a veto on buying a loss-making name on a pure technical signal, and context for how far a trade may run. Status: not tested (no point-in-time data). IDX and US; banks use P/B against ROE.

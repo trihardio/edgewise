@@ -18,7 +18,7 @@ enabled: true
 inputs:
   markets: all            # idx | crypto | all
   learn_first: true       # resolve past calls and refresh the lessons before hunting
-tools: [screen.hunt, screener.decide, screener.learn, strategy.grades, vault.read]
+tools: [screen.hunt, screener.decide, screener.learn, strategy.grades, quant.sectors, vault.read, quant.diagnostics]
 # stock-screener, crypto-screener, setup-scanner and ranker (subagents/) did by hand what the hunt now does in code;
 # their files stay for reference but they are no longer part of the run.
 subagents: [reviewer, hunter, final-call, memecoin-scanner,
@@ -44,7 +44,8 @@ workflow:
 # vault notes this bot reads before it answers, by use (method | context | sizing | evidence | source);
 # the notes of its tools' `notes:` are added on top. Checked by make map.
 knowledge:
-  evidence: ["Market Theories", "Strategy Grades"]
+  evidence: ["Market Theories", "Strategy Grades", "Market Breadth", "2026-11-26 IDX sector contribution to index moves", "2026-11-26 IDX earnings-quality sweep", "2026-11-26 Four new IDX ideas, event study", "2026-11-27 Time-series tests on IDX", "2026-11-27 Quant anomalies on IDX"]
+  context: ["Sector Contribution", "Bagger Readiness Score", "Special Situations (PKPU)", "52-Week High Anchoring", "MAX Effect (Lottery Stocks)", "Amihud Illiquidity", "High-Volume Return Premium", "Short-Term Reversal"]
 
 reads_vault:
   - 50-Journal/Screener Lessons.md

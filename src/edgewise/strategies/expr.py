@@ -18,6 +18,8 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
+from edgewise.data import breadth as br
+from edgewise.data import foreign as fo
 from edgewise.ta import candles as cdl
 from edgewise.ta import harmonic as hm
 from edgewise.ta import indicators as ind
@@ -166,6 +168,8 @@ def build_functions(df: pd.DataFrame) -> dict[str, Callable[..., Any]]:
         "zscore": lambda x, n=20: lib.zscore(s(x), int(n)),
         "pct_rank": lambda x, n=100: lib.percent_rank(s(x), int(n)),
         "efficiency": lambda x, n=10: lib.efficiency_ratio(s(x), int(n)),
+        "vratio": lambda x, q=5, n=250: lib.variance_ratio(s(x), int(q), int(n)),
+        "autocorr": lambda x, n=60, lag=1: lib.autocorr(s(x), int(n), int(lag)),
         "ha_close": lambda: lib.heikin_ashi_close(df),
         # time
         "session": lambda name: ses.session(df.index, name),
@@ -173,6 +177,12 @@ def build_functions(df: pd.DataFrame) -> dict[str, Callable[..., Any]]:
         "weekday": lambda tz="UTC": pd.Series(_local(df.index, tz).weekday, index=df.index),
         "day_high": lambda tz="UTC": lib.day_extreme(df, "high", tz),
         "day_low": lambda tz="UTC": lib.day_extreme(df, "low", tz),
+        # market context: share (0 to 1) of the market's stocks above their own n-day average (data/breadth.py)
+        "breadth": lambda n=50, market="idx": br.for_bars(df, int(n), str(market)),
+        # per-stock context (IDX): foreign net buy over n sessions as a fraction of traded value, and the number of
+        # those sessions with foreign net buying (data/foreign.py; exchange data from 2021-11-23)
+        "foreign_net": lambda n=20: fo.for_bars(df, "share", int(n)),
+        "foreign_buy_days": lambda n=20: fo.for_bars(df, "days", int(n)),
     }
 
 

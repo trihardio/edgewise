@@ -14,6 +14,9 @@ const baked = app.isPackaged ? require(path.join(process.resourcesPath, 'repo-ro
 const repoRoot = baked ? baked.repoRoot : path.resolve(__dirname, '..');
 const appName = baked ? baked.name : readName(repoRoot);
 app.setName(appName);
+// Saved UI state (plans, watchlist, window size) sits in the folder made under the app's first name.
+// Keep using it, so renaming the app does not start from empty storage.
+app.setPath('userData', path.join(app.getPath('appData'), 'Edgewise'));
 
 let child = null;
 let stderrTail = '';

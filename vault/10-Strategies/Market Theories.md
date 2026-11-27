@@ -84,3 +84,6 @@ Sources: `vault/10-Strategies/assets/concepts/learn-{stochastic,capm,optionsflow
 - Let the trial signals collect 30+ resolved paper decisions each, then read their lift in [[Screener Lessons]].
 - Point-in-time fundamentals (SEC EDGAR company facts with filing dates, including delisted names) for value and quality.
 - RSI under 30 on IDX with a survivorship-free universe.
+
+## From the statistical tests (2026-11-27)
+Two new research notes test the classic statistical tests and the published anomalies on IDX data: [[2026-11-27 Time-series tests on IDX]] and [[2026-11-27 Quant anomalies on IDX]]. The results are measured in those notes, not here, so read them before using any claim in this ledger. The concepts behind them are listed in [[Quant]] under "Statistical tests and anomalies (2026-11-27)", starting at [[Time-Series Tests for Trading]]. The second note is still being written.

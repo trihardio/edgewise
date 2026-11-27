@@ -1,13 +1,13 @@
 ---
 type: strategy
-status: spec
+status: backtesting
 market: idx
 symbols: [IDX:BBRI, IDX:BBCA, IDX:TLKM, IDX:ASII, IDX:ADRO]
 timeframe: 1h
-yaml: strategies/idx-intraday-abcd-reversal.yaml
+yaml: strategies/idx-intraday-abcd-reversal-v3.yaml
 tags: [strategy, intraday, idx, harmonic, abcd]
 source: claude
-updated: 2026-11-25
+updated: 2026-11-26
 ---
 # IDX Intraday ABCD Reversal
 
@@ -54,3 +54,37 @@ Change one thing at a time.
 - Pivot size `n` in `abcd` (3 now). Try 4 or 5 for bigger legs.
 - ATR floor: 1.0% now. Try 0.8% or 1.5%.
 - VWAP score: make `close > avwap('D')` a gate instead of a score.
+
+## v2 (2026-11-26): re-concept for IDX (D-076)
+- 2026-11-26 · v2 · the trigger is kept; around it: breadth gate (over 50%, session before), at least 3 of 6 strong-stock checks, 3 ATR stop, no target, exit on a close under the 70-bar EMA. Why: [[2026-11-26 Why known setups fail on IDX]]
+  (the market's breadth decides whether a long entry pays; tight stops and fixed targets sell IDX's few large winners).
+- v1 archived (Tester archive, restorable). All IDX (838 stocks), intraday, junk filter on, OOS = last 30% of each stock.
+
+| Version | Job | OOS trades | Win % | Exp R (OOS / IS) | PF | Pooled DD | Pooled return | MC median | Demo account | 2x costs R | Gates | Grade |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+
+| v2 | `56ab50b4cefa` | 26 | 34.6 | -0.103 / 0.200 | 0.72 | 4.7% | -2.7% | -2.7% | -1.5% | 0.058 | 2/6 | F |
+
+What we learned (v2):
+- Demo account n/a → -1.5% (drawdown 0.0% → 3.5%); out-of-sample expectancy n/aR → -0.103R on n/a → 26 trades; grade none → F.
+- Failed gates now: min_trades, min_profit_factor, min_expectancy_r, min_oos_to_is_ratio. By entry year: 2026 -0.10R (26).
+- Only 26 out-of-sample trades: the market filter keeps it out of a falling market, so the sample is thin. Read the grade with that in mind.
+- Still F: positive in-sample with the new design, at or below zero in the April to November 2026 test window, which had more than half of stocks above their 200-day average on 2% of sessions. The losses are far smaller than v1's; it is not an edge.
+- Held for days, not hours: after one session no hourly signal on IDX clears the 0.6% round trip.
+- Candidate only: the design was chosen with out-of-sample results in view (see the research note). No forward test yet. Tick size not modelled.
+
+## v3 (2026-11-26): round 3 (D-079)
+- 2026-11-26 · v3 · three entry filters shared by all seven hourly strategies: `breadth(20) < 0.65` (not a late-rally entry), ATR rank under 75 (calm volatility), last session's volume under 2x the 20-session average (no volume climax). Entry rules and confluences otherwise as v2. Evidence and the conditions that did
+  not hold: [[2026-11-26 Why known setups fail on IDX]], section "Round 3".
+- v3 replaces v2 (v2 in the Tester archive). All IDX (838 stocks), intraday, junk filter on, OOS = last 30% of each stock.
+
+| Version | Job | OOS trades | Win % | Exp R (OOS / IS) | PF | Pooled DD | Pooled return | MC median | Demo account | Demo DD | 2x costs R | Stocks positive | Gates | Grade |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| v2 | `56ab50b4cefa` | 26 | 34.6 | -0.103 / 0.200 | 0.72 | 4.7% | -2.7% | -2.7% | -1.5% | 3.5% | 0.058 | 37.5% | 2/6 | F |
+| v3 | `7f2a57205763` | 4 | 75.0 | 0.194 / 0.375 | 3.44 | 0.3% | +0.8% | +0.8% | +0.8% | 0.3% | 0.263 | 75.0% | 5/6 | D |
+
+What we learned (v3):
+- Demo account -1.5% → +0.8% (drawdown 3.5% → 0.3%); out-of-sample expectancy -0.103R → 0.194R on 26 → 4 trades; win rate 34.6% → 75.0%; grade F → D.
+- Failed gates: min_trades. Stocks with a positive result: 75.0% (the cap at C lifts at 50% with a positive median stock).
+- 4 out-of-sample trades: under the 100-trade gate, and under 30 the grade rule reads it as too thin to trust.
+- Candidate only: found in-sample by a research agent, looked at out of sample at most twice, then run once as an official batch. No forward test yet.

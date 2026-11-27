@@ -17,7 +17,7 @@ inputs:
   scope: portfolio        # symbol | watchlist | portfolio | market
   lookback: 24h
 
-tools: [vault.read, brief.idx]
+tools: [vault.read, brief.idx, quant.sectors]
 
 subagents: [collector, impact-scorer, calendar, research.fundamentals, summarizer]
 
@@ -37,8 +37,8 @@ workflow:
 # vault notes this bot reads before it answers, by use (method | context | sizing | evidence | source);
 # the notes of its tools' `notes:` are added on top. Checked by make map.
 knowledge:
-  context: ["IDX Daily Brief"]
-  evidence: ["Market Theories"]
+  context: ["IDX Daily Brief", "Sector Contribution", "Turn-of-the-Month Effect"]
+  evidence: ["Market Theories", "2026-11-26 IDX earnings-quality sweep", "2026-11-27 Time-series tests on IDX"]
 
 reads_vault:
   - 60-Portfolio/

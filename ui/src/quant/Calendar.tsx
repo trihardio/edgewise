@@ -3,7 +3,8 @@
 import { useEffect, useMemo, useState } from 'react'
 import { api, useQuery, type CalendarEvent, type QuantCalendar } from '../api'
 import { fmtDate, tzAbbrev } from '../lib/format'
-import { Panel, Pick, Ready } from './charts'
+import { Info } from '../components/ui'
+import { Panel, PanelSkeletons, Pick, Ready } from './charts'
 import { saved } from './format'
 
 const LEVELS = ['High', 'High and medium', 'All'] as const
@@ -48,7 +49,8 @@ function Body({ d, tz }: { d: QuantCalendar; tz: string }) {
         <Pick label="Impact" value={level} onChange={(k) => { setLevel(k); saveLevel(k) }} options={LEVELS.map((x) => ({ key: x, label: x }))} />
       </div>
       <div className="q-grid is-side">
-        <Panel title="This week's releases" aside={<span className="q-src">Times in {tzAbbrev(tz)} · {d.source}</span>}>
+        <Panel title="This week's releases" aside={<span className="q-src">Times in {tzAbbrev(tz)}</span>}
+          info={<Info label="About the calendar">Source: {d.source}. Forecast and previous come from the publisher's weekly export. It carries no actual prints and only the current week, so releases are not scored here after they come out.</Info>}>
           {days.length === 0 ? <p className="q-note">No releases match these filters this week.</p> : (
             <table className="table q-cal">
               <thead><tr><th scope="col">Time</th><th scope="col">Cur</th><th scope="col">Release</th><th scope="col">Impact</th><th scope="col" className="r">Forecast</th><th scope="col" className="r">Previous</th></tr></thead>
@@ -74,7 +76,6 @@ function Body({ d, tz }: { d: QuantCalendar; tz: string }) {
                 <div><dt>Impact</dt><dd>{next.impact}</dd></div>
               </dl>
             </>) : <p className="q-note">Nothing left this week under these filters.</p>}
-          <p className="q-note">Forecast and previous come from the publisher's weekly export. It carries no actual prints and only the current week, so releases are not scored here after they come out.</p>
         </Panel>
       </div>
     </>
@@ -83,5 +84,5 @@ function Body({ d, tz }: { d: QuantCalendar; tz: string }) {
 
 export function Calendar({ tz }: { tz: string }) {
   const q = useQuery('q:calendar', api.quant.calendar, 60 * 60_000)
-  return <Ready q={q} h={420}>{(d) => <Body d={d} tz={tz} />}</Ready>
+  return <Ready q={q} h={420} fallback={<div className="q-grid is-one"><PanelSkeletons n={1} blocks={[160, 100]} /></div>}>{(d) => <Body d={d} tz={tz} />}</Ready>
 }

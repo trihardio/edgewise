@@ -43,3 +43,26 @@ def test_pressure_is_close_location_times_value():
 def test_ihsg_maps_to_yahoo_caret_symbol():
     assert instruments.yahoo_symbol("IDX:COMPOSITE") == "^JKSE"
     assert instruments.yahoo_symbol("IDX:BBRI") == "BBRI.JK"
+
+
+@pytest.mark.parametrize("logged,kind,text", [
+    ("YFRateLimitError('Too Many Requests. Rate limited. Try after a while.')", "SourceDown", "Yahoo refused"),
+    ("DNSError('Failed to perform, curl: (6) Could not resolve host')", "SourceDown", "Yahoo refused"),
+    ("YFPricesMissingError('possibly delisted; no price data found')", "DataError", "possibly delisted"),
+    (None, "DataError", "no data from yfinance for BBCA.JK 1h. Note"),
+])
+def test_yahoo_failure_keeps_the_reason_yfinance_only_logs(monkeypatch, logged, kind, text):
+    import logging
+    import sys
+
+    from edgewise.data import market
+
+    def download(ticker, **_):
+        logging.getLogger("yfinance").error("['OTHER.JK']: YFRateLimitError('a parallel download')")
+        if logged:
+            logging.getLogger("yfinance").error(f"['{ticker}']: {logged}")
+        return pd.DataFrame()
+    monkeypatch.setitem(sys.modules, "yfinance", SimpleNamespace(download=download))
+    with pytest.raises(market.DataError) as e:
+        market._yfinance("BBCA.JK", "1h", "2025-01-01", None)
+    assert type(e.value).__name__ == kind and text in str(e.value)

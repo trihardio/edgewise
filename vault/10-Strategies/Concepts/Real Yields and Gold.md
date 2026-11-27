@@ -67,3 +67,9 @@ FRED `DFII10`. Gold daily bars with real opens (Yahoo `GC=F` from 2008, or the E
 ## Used by
 - Regime context for the gold desk bots. No strategy uses it.
 - Related: [[Yield Curve]], [[Dollar and Emerging Markets]], [[Commodities]].
+
+## Connections (2026-11-27)
+- **A levels relation?** PIMCO's fit of log real gold to the real yield (cited above, vendor source) is a levels claim. Whether two trending levels are linked is a [[Cointegration and Pairs]] question, after checking each with [[Stationarity and Unit Roots]]. Neither was run here; Edgewise tested the forward 28-day return only.
+- **A breaking link:** the vendor correlation that fell from 84% to near zero after 2022 is a regime change claim. See [[Regime Switching Models]] (hypothesis; vendor data, not verified).
+- **Trials:** one cell tested. See [[Deflated Sharpe Ratio and Backtest Overfitting]].
+- **Use:** explains a gold move after it starts (rally against rising real yields = another driver) and cannot back a long. Measured: no edge in the next 28 days. Gold desk only; the futures roll jump applies.

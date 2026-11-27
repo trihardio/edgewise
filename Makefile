@@ -94,6 +94,9 @@ backtest:        ## backtest:  make backtest s=strategies/x.yaml [symbol=IDX:BBR
 batch:           ## one strategy over many IDX or NASDAQ stocks:  make batch s=strategies/x.yaml [universe=idx_all|lq45|ndx100] [filter=clean|none] [mode=swing|intraday] [symbols="IDX:BBRI IDX:TLKM"] [start=…]
 	$(EW) batch $(s) $(if $(universe),--universe $(universe)) $(if $(filter),--filter $(filter)) $(if $(mode),--mode $(mode)) $(if $(symbols),--symbols $(symbols)) $(if $(start),--start $(start))
 
+breadth:         ## no AI: rebuild the IDX market-breadth table the DSL function breadth(n) reads (about 2 minutes)
+	$(EW) breadth
+
 pumps:           ## no AI: list likely IDX pump-and-dumps (input for the pump reviewer):  make pumps [days=120] [top=30]
 	$(EW) pumps $(if $(days),--days $(days)) $(if $(top),--top $(top))
 

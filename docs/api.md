@@ -165,12 +165,24 @@ the first 5 rows of the search, best plateau first, in-sample numbers only (a no
 ### `GET /api/backtests/{id}`
 The full result (below). 404 if the id is unknown.
 
-### `GET /api/backtests/{id}/monte-carlo?scope=oos|all&runs=2000`
+### `GET /api/backtests/{id}/monte-carlo?scope=oos|all&runs=2000&model=bootstrap|scenario&min_score=0&seed=11`
 Bootstrap of a saved result's trades: the R list is resampled with replacement `runs` times (200–10,000, default
 2,000, seed 11) and equity compounds the spec's `risk_per_trade_pct` per 1R. `scope=oos` (default) uses the
 out-of-sample trades, the set the `monte_carlo_dd95_max_pct` gate judges, so `dd.p95` equals the figure in the
 improve report. All values are % of starting equity. Computed on request from the saved JSON (`backtest/montecarlo.py`),
 no cache. 404 if the id is unknown, 422 for a bad `scope` or `runs`.
+Extra query params (the batch route takes the same): `model=bootstrap` (default, the plain resample above) or
+`scenario`, the refined model (`montecarlo.scenario`): per run the win rate is drawn from a Beta(wins+1, losses+1),
+the number of trades from a Poisson around the number seen, every trade is a win or a loss by that win rate with its
+size resampled from the strategy's own wins or losses, and one cost multiplier from a Triangular(1, 1, 2) takes
+`(m-1) x cost_r` off every trade (`cost_r` = expectancy of every trade, in-sample and out-of-sample, at 1x costs minus at 2x costs; 0 when unknown). Runs with
+fewer trades stay flat after their last trade, so `bands`/`paths` are as long as the 99.5th-percentile trade count
++ 1. `min_score` (default 0 = keep every trade) keeps only trades whose confluence `score` reached it; `seed`
+(0..2^31-1, default 11) makes a run repeatable. Extra keys in every response: `model`, `seed`, `min_score`,
+`trades_total` (before the filter), `trades_kept`, `filter_available` (false when the trades carry no score, e.g.
+batches run before 2026-11-26: then `min_score` is ignored and `filter_note` says why), `filter_note`, and `inputs`
+(`{"model": "bootstrap"}`, or for `scenario` the distribution of each uncertain input with its 5/50/95th percentile).
+Fewer than 2 trades left after the filter gives the usual `{"trades": n, "runs": 0}` plus those keys, never an error.
 ```json
 {"scope": "oos", "trades": 26, "runs": 2000, "seed": 11, "risk_pct": 0.5,
  "risk_from": "strategies/x.yaml", "synthetic": false,
@@ -316,9 +328,11 @@ ignores overlapping positions), `stats.x2_expectancy_r` (each stock's 2x-cost ru
 `value`: `[{label, trades, expectancy_r, win_rate_pct, avg_trade_pct}]`) and `r_hist` (`[{lo, hi, trades}]`, R
 clipped to -3..10).
 `GET /api/backtests/batch/{job_id}/trades` → `{"trades": [{symbol, entry_time, exit_time, entry, exit, pct, r, bars,
-reason, mfe_r, mae_r, value_traded}], "is_r": [...]}`, the pooled OOS trades in exit order plus the in-sample R values (stored in
+reason, mfe_r, mae_r, score, value_traded}], "is_r": [...]}`, the pooled OOS trades in exit order plus the in-sample R values (stored in
 `data/results/batch/trades/<job_id>.json`; 404 for older jobs). `GET /api/backtests/batch/{job_id}/monte-carlo
-?scope=oos|all&runs=` is the single-backtest Monte Carlo over those trades (`all` adds the in-sample R values).
+?scope=oos|all&runs=&model=&min_score=&seed=` is the single-backtest Monte Carlo over those trades (`all` adds the
+in-sample R values, which carry no `score`: with `min_score` > 0 only out-of-sample trades are used). `score` is the
+number of confluences matched at entry (null on older batches).
 Trades in every result now carry `mfe_r` / `mae_r`: the best and worst price while open, in R (an intrabar stop or
 target caps its side at the exit price).
 
@@ -730,6 +744,7 @@ plain numbers (2.5 = 2.5%). Code: `src/edgewise/quant/`.
 | `/api/quant/macro` | `items`: net liquidity, high-yield OAS, Baa spread, real 10-year yield, broad dollar, 10y-3m and 10y-2y slope, each as known on the day (publication lag applied) with `last`, `chg_4w`, `chg_13w`, 3-year `lo`/`hi`/`pos` and weekly `series` | FRED (12 h disk cache) | 1 h |
 | `/api/crypto/liquidations?symbol=BTCUSDT&days=30` | ESTIMATED liquidation map: `bins` (USD of longs / shorts per 0.1% price bin within ±10%), five largest `long_clusters` / `short_clusters` with `dist_pct`, `leverage` mix and `mm` assumed, last 288 five-minute `candles`. `symbol` = BTCUSDT, ETHUSDT or SOLUSDT; `days` 7–180 | Bybit public v5 API (5-min open interest and klines), cached in `data/cache/liq/` | 5 min |
 | `/api/quant/countries` | 8 annual indicators for 23 economies since 1995, as `series[iso3][key] = [[year, value], …]` | World Bank open data | 24 h |
+| `/api/quant/sectors` | IDX sectors: cap `weights` by year, `contribution` to the cap-weighted market return (`full`, each year, `last20`, `last60`, with a `market` total), `variance_share` per sector, `top_stocks` that move the index, `beta_updown`, `breadth` by sector, `validation` against the real IHSG. Descriptive, no forecast (vault: Sector Contribution) | www.idx.id daily files and company profiles (IDX-IC sector) | 15 min |
 | `/api/quant/calendar` | this week's releases: title, currency, time (unix s), impact, forecast, previous | Forex Factory weekly export | 1 h |
 
 - **Assets** (`meta.assets`): NQ, ES, RTY, IHSG, XAU, XAG, WTI, DXY, EURUSD, USDJPY, USDIDR, BTC, ETH. Indices are the

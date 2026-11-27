@@ -94,6 +94,24 @@ None in code. If coded: the smoothing window, the equality bands (1.5%, 0.75%), 
 Treat these as best cases, not as win rates. What they do show is the ordering: bottoms ran further than tops fell.
 The market is very likely US stocks, though the lines read did not say so.
 
+## Added 2026-11-26: how six paid reports draw and trade patterns
+Read from the PDFs in [[Analyst Report Playbook]] (charts for RAJA, MEDC, AGII, MAPA, GJTL, WIFI, BUMI, DSSA, INOV, VIVA).
+- **Triangle and falling-line breaks** (RAJA, AGII): the entry is the pullback to the broken line, not the break. The
+  stop sits under the rising line or the base. The target is a Fibonacci extension or the prior high, drawn as an
+  arrow with a percentage and a number of days.
+- **Rising channel** (MEDC, MAPA, WIFI): buy near the lower line. MEDC's chart drew both paths, up 39% and down 11%:
+  a fork, which is more honest than one arrow.
+- **Inverse head and shoulders** (DSSA): higher lows into a neckline at 1,130, measured move of about 13% to 1,280,
+  add on the breakout, stop on a close under the right shoulder.
+- **Fakeout and hammer at a zone** (BUMI): a dip under the 168-173 zone that closed back inside it.
+- **What happened** ([[2026-11-26 Scorecard of the reference reports' calls]]): of the eight scored calls, none
+  reached its first target inside its own horizon and five were stopped out; both October 2026 pattern calls (BUMI,
+  DSSA) were stopped within days. Four of the five May 2024 targets were reached later, three only after the stop.
+  Eight calls cannot grade a pattern. They do show that a well-drawn pattern is not evidence, which is what the
+  measured tables in this note say with far more data.
+- **How to use them here:** as the two memos do: a level table that says where the thesis is wrong, with
+  [[Market Breadth]] deciding whether a long entry is worth taking at all.
+
 ## Pitfalls
 - Recognising a pattern by eye is hindsight: the cup is obvious after the breakout. A detector must fix the shape using
   only confirmed swings, and will find many more failed shapes than a textbook shows.

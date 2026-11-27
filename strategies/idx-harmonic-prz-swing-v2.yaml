@@ -1,0 +1,93 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# STRATEGY: IDX Harmonic PRZ Swing v2 (swing, 1d, long only), 2026-11-26. Note: [[IDX Harmonic PRZ Swing]].
+# Re-concept of v1 for how IDX pays (vault: [[2026-11-26 Why known setups fail on IDX]]). The harmonic zone trigger
+# is kept.
+#   1. Market filter: more than 40% of IDX stocks above their 50-day average.
+#   2. At least 3 of 5 trend-strength checks (was 0 of 1): the zone is only bought in a stock that is already strong.
+#   3. Exit: 3 ATR stop, no fixed target, hold up to 40 sessions (was 2 ATR stop, +15% target).
+# In-sample (All IDX, junk filter): 33 trades, +0.16R. v1 in-sample: 316 trades, -0.03R. Few trades: read it as thin.
+# Signals on bar CLOSE, fill at NEXT bar's OPEN. Swings are confirmed pivots (no lookahead).
+# ─────────────────────────────────────────────────────────────────────────────
+name: IDX Harmonic PRZ Swing v2
+summary: >-
+  IDX stocks, daily, long only. Only while more than 40% of IDX stocks are above their 50-day average: buy when a bar
+  trades into a bullish harmonic completion zone and closes in the upper half of its range, above the 200-day average,
+  if at least 3 of 5 strength checks hold (fast-rising 200-day, price 20% above it, 120-day gain over 30%, a signal
+  bar over 1.4 ATR, volume above 1.3x average). 3 ATR stop, no target, sold after 40 sessions.
+spec_note: "[[IDX Harmonic PRZ Swing]]"
+status: backtesting
+kind: swing                   # swing | intraday | bagger: the label in the Tester and the Brief pick list it feeds
+market: idx
+symbols: [IDX:BBCA, IDX:BBRI, IDX:BMRI, IDX:TLKM, IDX:ASII]
+timeframe: 1d
+start: 2018-01-01
+end: null
+indicators:
+  ma200: sma(close, 200)
+  close_loc: (close - low) / (high - low)
+long:
+  rules:
+    - harmonic_zone('bull', 5)
+    - close_loc > 0.5
+    - close > ma200
+    - breadth(50) > 0.4                        # market filter: run `make breadth` if the table is stale
+  confluences:
+    min_score: 3                              # at least 3 of the 5
+    items:
+      - {name: 200-day average up 3.5% in 20 sessions, when: "ma200 > 1.035 * prev(ma200, 20)", weight: 1}
+      - {name: 20% or more above the 200-day average, when: "close > 1.2 * ma200", weight: 1}
+      - {name: Up more than 30% over 120 sessions, when: "roc(close, 120) > 30", weight: 1}
+      - {name: Signal bar larger than 1.4 ATR, when: "range_norm(14) > 1.4", weight: 1}
+      - {name: Volume above 1.3x average, when: "rvol(20) > 1.3", weight: 1}
+short: null
+exit:
+  stop:   {type: atr, length: 14, mult: 3.0}
+  target: {type: none}
+  time_stop_bars: 40
+risk:
+  initial_equity: 100000000
+  risk_per_trade_pct: 1.0
+  max_position_pct: 20               # config/risk.yaml limit
+costs: market
+
+explain:
+  - concept: null
+    role: filter
+    text: >-
+      Market breadth: more than 40% of all IDX stocks closed above their own 50-day average in this session. When fewer do, long entries on IDX lost in every test, so the strategy stands aside.
+  - concept: ma-trend
+    role: filter
+    text: >-
+      The close is above the 200-day average.
+  - concept: harmonic
+    role: rule
+    text: >-
+      A bar trades into the completion zone (PRZ) of a bullish harmonic pattern that the last four confirmed swings (5 bars each side) still allow, and closes at or above the bottom of that zone.
+  - concept: null
+    role: rule
+    text: >-
+      The close sits in the upper half of the bar's own range ((close - low) / (high - low) above 0.5).
+  - concept: ma-trend
+    role: confluence
+    text: >-
+      The 200-day average is at least 3.5% higher than 20 sessions ago. One of five strength checks; at least 3 must hold to enter.
+  - concept: ma-trend
+    role: confluence
+    text: >-
+      The close is at least 20% above the 200-day average. One of five checks.
+  - concept: null
+    role: confluence
+    text: >-
+      The close is more than 30% above the close 120 sessions ago. One of five checks.
+  - concept: null
+    role: confluence
+    text: >-
+      The signal bar's high-low range is more than 1.4 times ATR(14). One of five checks.
+  - concept: relative-volume
+    role: confluence
+    text: >-
+      Relative volume (20 bars) is above 1.3. One of five checks.
+  - concept: null
+    role: exit
+    text: >-
+      Stop 3 ATR(14) below the entry, no fixed target. Sold at the open after 40 sessions. Long only.

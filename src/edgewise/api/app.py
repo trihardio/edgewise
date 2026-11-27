@@ -19,6 +19,7 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import urlparse
 
+import numpy as np
 import pandas as pd
 import yaml
 from fastapi import FastAPI, HTTPException, Query, Request
@@ -46,6 +47,7 @@ from edgewise.quant import calendar as q_calendar
 from edgewise.quant import cot as q_cot
 from edgewise.quant import countries as q_countries
 from edgewise.quant import data as q_data
+from edgewise.quant import diagnostics as q_diag
 from edgewise.quant import gex as q_gex
 from edgewise.quant import macro as q_macro
 from edgewise.quant import range as q_range
@@ -73,7 +75,7 @@ CANDLES_TTL, QUOTES_TTL, MAX_QUOTE_SYMBOLS = 30, 60, 50
 SPARK_TTL = 300  # the line moves slowly; 15m bars
 NO_BARS = pd.DataFrame(columns=["open", "high", "low", "close", "volume"])
 
-app = FastAPI(title="Edgewise")
+app = FastAPI(title="Lemma")
 # Local-only API. A web page that rebinds its own domain to 127.0.0.1 (DNS rebinding) is "same origin" to the browser
 # and could start paid bot runs or rewrite agent prompts, so only localhost Host headers are served ("testserver" is
 # FastAPI's TestClient), and a state-changing request carrying a foreign Origin is refused (SECURITY.md).
@@ -465,13 +467,25 @@ def batch_trades(job_id: str) -> JSONResponse:
 
 @app.get("/api/backtests/batch/{job_id}/monte-carlo")
 def batch_monte_carlo(job_id: str, scope: str = Query("oos", pattern="^(oos|all)$"),
-                      runs: int = Query(montecarlo.RUNS, ge=200, le=10_000)) -> JSONResponse:
-    """The same bootstrap as a single backtest, over every stock's trades pooled (OOS, or IS + OOS)."""
+                      runs: int = Query(montecarlo.RUNS, ge=200, le=10_000),
+                      model: str = Query("bootstrap", pattern="^(bootstrap|scenario|block)$"),
+                      min_score: float = Query(0, ge=0, le=100),
+                      seed: int = Query(montecarlo.SEED, ge=0, le=2**31 - 1)) -> JSONResponse:
+    """The same bootstrap as a single backtest, over every stock's trades pooled (OOS, or IS + OOS). `model=scenario`
+    is the refined simulation; `min_score` leaves out trades that matched fewer confluences (needs a batch run after
+    the score was saved with each trade)."""
     job, data = _batch_trades(job_id)
-    r = [float(t["r"]) for t in data["trades"] if isinstance(t.get("r"), int | float)]
+    items = [(float(t["r"]), t.get("score")) for t in data["trades"] if isinstance(t.get("r"), int | float)]
+    note = ""
     if scope == "all":
-        r = [float(x) for x in data.get("is_r", [])] + r
-    out = _monte_carlo(r, job["spec"], runs)
+        if min_score > 0 and any(sc is not None for _, sc in items):  # in-sample trades carry no score to filter on
+            note = "Strong-trades filter: the in-sample trades carry no score, so only out-of-sample trades are used. "
+        else:
+            items = [(float(x), None) for x in data.get("is_r", [])] + items
+    st = (job.get("detail") or {}).get("stats") or {}
+    # pooled average cost of one trade in R, measured as the drop in expectancy from 1x to 2x costs
+    cost_r = _cost_r(_all_expectancy(st), st.get("x2_expectancy_r"))
+    out = _monte_carlo(items, job["spec"], runs, model, min_score, seed, cost_r, note)
     out.update(scope=scope, synthetic=False)
     return JSONResponse(sanitize(out))
 
@@ -676,8 +690,12 @@ def get_backtest(bt_id: str) -> JSONResponse:
 
 @app.get("/api/backtests/{bt_id}/monte-carlo")
 def backtest_monte_carlo(bt_id: str, scope: str = Query("oos", pattern="^(oos|all)$"),
-                         runs: int = Query(montecarlo.RUNS, ge=200, le=10_000)) -> JSONResponse:
-    """Bootstrap of a saved result's trades (out-of-sample by default, the set the gate judges)."""
+                         runs: int = Query(montecarlo.RUNS, ge=200, le=10_000),
+                         model: str = Query("bootstrap", pattern="^(bootstrap|scenario|block)$"),
+                         min_score: float = Query(0, ge=0, le=100),
+                         seed: int = Query(montecarlo.SEED, ge=0, le=2**31 - 1)) -> JSONResponse:
+    """Bootstrap of a saved result's trades (out-of-sample by default, the set the gate judges); see the batch route
+    for `model`, `min_score` and `seed`."""
     result = service.read_result(bt_id)
     if result is None:
         raise HTTPException(404, f"No saved backtest with id '{bt_id[:80]}'.")
@@ -685,14 +703,40 @@ def backtest_monte_carlo(bt_id: str, scope: str = Query("oos", pattern="^(oos|al
     trades = sorted(result.get("trades") or [], key=lambda t: t.get("entry_time") or 0)
     if scope == "oos":
         trades = [t for t in trades if cut is not None and (t.get("entry_time") or 0) >= cut]
-    r = [float(t["r"]) for t in trades if isinstance(t.get("r"), int | float)]
-    out = _monte_carlo(r, result["spec"], runs)
+    items = [(float(t["r"]), t.get("score")) for t in trades if isinstance(t.get("r"), int | float)]
+    st = result.get("stats") or {}
+    cost_r = _cost_r(_all_expectancy(st), (st.get("x2") or {}).get("expectancy_r"))
+    out = _monte_carlo(items, result["spec"], runs, model, min_score, seed, cost_r)
     out.update(scope=scope, synthetic=result.get("synthetic", False))
     return JSONResponse(sanitize(out))
 
 
-def _monte_carlo(r: list[float], spec: str, runs: int) -> dict[str, Any]:
-    """montecarlo.visual over R values at the spec's risk per trade, with the account and gate levels drawn in."""
+def _all_expectancy(st: dict[str, Any]) -> float | None:
+    """Expectancy over every trade of the run, in-sample and out-of-sample: the set the 2x-cost run also covers.
+    A single backtest saves it (`all`); a batch saves the two halves, so they are weighted by their trade counts."""
+    e = (st.get("all") or {}).get("expectancy_r")
+    if isinstance(e, int | float):
+        return float(e)
+    parts = [(h.get("trades") or 0, h.get("expectancy_r")) for h in (st.get("is") or {}, st.get("oos") or {})]
+    parts = [(n, x) for n, x in parts if n and isinstance(x, int | float)]
+    n = sum(k for k, _ in parts)
+    return sum(k * x for k, x in parts) / n if n else None
+
+
+def _cost_r(expectancy: Any, x2_expectancy: Any) -> float:
+    """Average cost of one trade in R: the drop in expectancy from 1x to 2x costs over the same trades (the 2x run
+    covers the whole period, so `expectancy` must too: see _all_expectancy). 0 = unknown, not applied."""
+    if isinstance(expectancy, int | float) and isinstance(x2_expectancy, int | float):
+        return max(0.0, float(expectancy) - float(x2_expectancy))
+    return 0.0
+
+
+def _monte_carlo(items: list[tuple[float, float | None]], spec: str, runs: int, model: str = "bootstrap",
+                 min_score: float = 0, seed: int = montecarlo.SEED, cost_r: float = 0.0,
+                 note: str = "") -> dict[str, Any]:
+    """montecarlo.visual (or .scenario) over (R, confluence score) pairs at the spec's risk per trade, with the account
+    and gate levels drawn in. min_score > 0 keeps only trades whose score reached it; trades without a score (older
+    runs) cannot be filtered, so they are all kept and `filter_available` says so."""
     risk_pct, risk_from = 1.0, None  # None: the spec could not be read, so the default 1% is used
     with suppress(Exception):  # a moved or broken spec must not hide a saved result
         risk_pct = float(load_spec(ROOT / spec).risk.get("risk_per_trade_pct", 1.0))
@@ -703,8 +747,19 @@ def _monte_carlo(r: list[float], spec: str, runs: int) -> dict[str, Any]:
     levels = [(label, float(v)) for label, v in (("Drawdown halt", account.get("drawdown_halt_pct")),
                                                  ("Backtest gate", gates.get("max_drawdown_pct")),
                                                  ("Monte Carlo limit", limit)) if v is not None]
-    out = montecarlo.visual(r, risk_pct, limit, runs=runs, levels=levels)
-    out["risk_from"] = risk_from
+    available = any(sc is not None for _, sc in items)
+    if available and min_score > 0:
+        kept = [r for r, sc in items if sc is not None and sc >= min_score]
+    else:
+        kept = [r for r, _ in items]
+        if not available:
+            note += "This run did not save each trade's confluence count: run the batch again to use this filter."
+    if model == "scenario":
+        out = montecarlo.scenario(kept, risk_pct, limit, cost_r=cost_r, runs=runs, seed=seed, levels=levels)
+    else:
+        out = montecarlo.visual(kept, risk_pct, limit, runs=runs, seed=seed, levels=levels, block=model == "block")
+    out |= {"risk_from": risk_from, "model": model, "seed": seed, "min_score": min_score, "trades_total": len(items),
+            "trades_kept": len(kept), "filter_available": available, "filter_note": note.strip() or None}
     return out
 
 
@@ -1122,6 +1177,41 @@ def quant_distribution(asset: str = "NQ") -> JSONResponse:
                   lambda: {"key": k, "name": name, **q_stats.distribution(q_data.closes(yahoo))})
 
 
+@app.get("/api/quant/diagnostics")
+def quant_diagnostics(asset: str = "IHSG") -> JSONResponse:
+    """ADF, Ljung-Box (returns and squared returns), Jarque-Bera and variance ratios on the last 1,500 daily closes,
+    each with its trading reading (quant/diagnostics.py)."""
+    k, name, yahoo = _quant_asset(asset)
+    return _quant(("diag", k), QUANT_TTL["prices"],
+                  lambda: {"key": k, "name": name, **q_diag.profile(q_data.closes(yahoo))})
+
+
+COINT_DEFAULT = "IDX:BBCA,IDX:BBRI,IDX:BMRI,IDX:BBNI"
+
+
+@app.get("/api/quant/coint")
+def quant_coint(symbols: str = COINT_DEFAULT, years: int = 5) -> JSONResponse:
+    """Johansen (and Engle-Granger for a pair) on 2-6 symbols' daily closes over the last `years` years."""
+    syms = list(dict.fromkeys(s.strip().upper() for s in symbols.split(",") if s.strip()))
+    if not 2 <= len(syms) <= 6:
+        raise HTTPException(400, "Give 2 to 6 symbols, comma separated.")
+    years = min(max(years, 2), 15)
+    start = (pd.Timestamp.now(tz="UTC") - pd.DateOffset(years=years)).strftime("%Y-%m-%d")
+
+    def build() -> dict[str, Any]:
+        def one(s: str) -> pd.Series:
+            c = load_ohlcv(s, "1d", start)["close"]
+            c.index = pd.DatetimeIndex(c.index).tz_localize(None).normalize() if c.index.tz else c.index.normalize()
+            return c[~c.index.duplicated(keep="last")]
+        df = pd.concat({s: one(s) for s in syms}, axis=1).dropna()
+        out = {"symbols": syms, "since": str(df.index[0].date()), "asof": str(df.index[-1].date()),
+               **q_diag.johansen(df)}
+        if len(syms) == 2:
+            out["engle_granger"] = q_diag.engle_granger(np.log(df[syms[0]].to_numpy()), np.log(df[syms[1]].to_numpy()))
+        return out
+    return _quant(("coint", ",".join(syms), years), QUANT_TTL["prices"], build)
+
+
 @app.get("/api/quant/returns")
 def quant_returns() -> JSONResponse:
     """Every Quant asset's change over six horizons. An asset Yahoo fails on keeps its row, with null returns."""
@@ -1280,6 +1370,15 @@ def quant_range_size(asset: str = "NQ", equity: float = Query(gt=0), stop_pct: f
         return JSONResponse(sanitize(risk.range_size(fc, equity, stop_pct, contract, risk_pct)))
     except ValueError as e:
         raise HTTPException(422, str(e)) from e
+
+
+@app.get("/api/quant/sectors")
+def quant_sectors() -> JSONResponse:
+    """IDX sector weights, contribution to the cap-weighted market return, share of its daily variance, the stocks that
+    move the index most, beta and breadth by sector. Descriptive (vault: Sector Contribution)."""
+    from edgewise.quant import sectors as q_sectors
+
+    return _quant(("sectors",), QUANT_TTL["range"], q_sectors.build)
 
 
 @app.get("/api/quant/countries")

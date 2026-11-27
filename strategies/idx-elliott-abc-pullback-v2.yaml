@@ -1,0 +1,72 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# STRATEGY: IDX Elliott ABC Pullback v2 (swing, 1d, long only), 2026-11-26. Note: [[IDX Elliott ABC Pullback]].
+# Re-concept of v1 for how IDX pays (vault: [[2026-11-26 Why known setups fail on IDX]]). The AB=CD trigger is kept.
+#   1. Three reasons must all hold besides the pattern (v1 had one optional check): uptrend, a bar that closes up,
+#      and more than half of IDX stocks above their 50-day average. A pullback bought in a weak market kept falling.
+#   2. Exit: 3 ATR stop, no fixed target, hold up to 40 sessions (was 2.5 ATR stop, +15% target). v1 won 43% of the
+#      time at +1.18R against -1.05R: a +15% cap cannot pay for the losers. IDX winners are few and large.
+# In-sample (All IDX, junk filter): 88 trades, +0.17R, win rate 48%. v1 in-sample: 542 trades, -0.09R.
+# A trend-strength floor on top was tested and failed out of sample (35 trades, -0.27R), so it is not here.
+# Signals on bar CLOSE, fill at NEXT bar's OPEN. Swings are confirmed pivots (no lookahead).
+# ─────────────────────────────────────────────────────────────────────────────
+name: IDX Elliott ABC Pullback v2
+summary: >-
+  IDX stocks, daily, long only. Buy when price trades into the AB=CD zone of the last three swings (the end of an
+  A-B-C correction), and all three reasons hold: the 50-day average is above the 200-day, the bar closes up, and more
+  than half of IDX stocks are above their 50-day average. 3 ATR stop, no target, sold after 40 sessions.
+spec_note: "[[IDX Elliott ABC Pullback]]"
+status: backtesting
+kind: swing                   # swing | intraday | bagger: the label in the Tester and the Brief pick list it feeds
+market: idx
+symbols: [IDX:BBCA, IDX:BBRI, IDX:BMRI, IDX:TLKM, IDX:ASII]
+timeframe: 1d
+start: 2018-01-01
+end: null
+indicators:
+  ma50: sma(close, 50)
+  ma200: sma(close, 200)
+long:
+  rules:
+    - abcd('bull', 5)
+  confluences:
+    min_score: 3                              # all 3 must hold
+    items:
+      - {name: Uptrend (50-day above 200-day), when: "ma50 > ma200", weight: 1}
+      - {name: Bar closes above its open, when: "close > open", weight: 1}
+      - {name: Market breadth above 50%, when: "breadth(50) > 0.5", weight: 1}   # run `make breadth` if stale
+short: null
+exit:
+  stop:   {type: atr, length: 14, mult: 3.0}
+  target: {type: none}
+  time_stop_bars: 40
+risk:
+  initial_equity: 100000000
+  risk_per_trade_pct: 1.0
+  max_position_pct: 20               # config/risk.yaml limit
+costs: market
+
+explain:
+  - concept: elliott-abc
+    role: rule
+    text: >-
+      The pullback is read as an A-B-C correction on the last three confirmed swings (5 bars each side): A a high, B a low, C a lower high, with the trend resuming after the next leg down ends.
+  - concept: abcd
+    role: rule
+    text: >-
+      A bar trades into the AB=CD completion zone and closes at or above its bottom: C retraced 0.382 to 0.886 of AB, and D sits where CD is 1.0 to 1.272 times AB below C.
+  - concept: ma-trend
+    role: confluence
+    text: >-
+      The 50-day average is above the 200-day average (an uptrend). One of three reasons; all 3 must hold.
+  - concept: null
+    role: confluence
+    text: >-
+      The bar closes above its open. One of three reasons.
+  - concept: null
+    role: confluence
+    text: >-
+      Market breadth: more than 50% of all IDX stocks closed above their own 50-day average this session. One of three reasons.
+  - concept: null
+    role: exit
+    text: >-
+      Stop 3 ATR(14) below the entry, no fixed target. Sold at the open after 40 sessions. Long only.

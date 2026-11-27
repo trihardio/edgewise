@@ -3,10 +3,10 @@ type: concept
 status: draft
 family: Orderflow
 aliases: ['Delta Profile', 'Volume Delta Profile']
-detector: none (figure code in scripts/concept_figures.py:session)
+detector: none for strategies (figure code in scripts/concept_figures.py:session); chart indicator in ui/src/chart/deltaflow.ts
 tags: [concept, orderflow, volume-profile]
 source: claude
-updated: 2026-11-24
+updated: 2026-11-26
 ---
 # Delta Flow Profile
 
@@ -55,6 +55,20 @@ created. Middle panel:
 
 ## Data required
 Binance klines (free, real split). Other venues: trades, or an estimate.
+
+## On the Edgewise chart (2026-11-26)
+The chart has its own Delta Flow Profile (Indicators menu; `ui/src/chart/deltaflow.ts`, tests in
+`ui/tests/deltaflow.test.ts`). It is Edgewise's own code, built from the idea, not from LuxAlgo's source.
+- Rows: the high-low range of the last N loaded bars (default 300) cut into equal rows (default 125).
+- Money flow of a bar = volume × typical price, spread over the rows its range touches in proportion to the overlap.
+- Buying share of a bar, two methods: **bar polarity** (all buying when it closed at or above its open, else all
+  selling) and **buying / selling pressure** (where the close sits between the low and the high).
+- Drawn against the right edge of the pane, under the candles: grey bars for money flow (heavier = longer and
+  brighter), a green or red bar inside each row for the net, and a line at the heaviest row, either as it moved bar by
+  bar ("developing") or where it ended ("final"). Profile width is a share of the pane.
+- This split is a candle estimate on every market, also on Binance: the chart's candle feed carries no taker volume.
+  The real-volume rule above is still the better measure where the data exists.
+- Left out against the reference: "Normalized" (its formula is not published), row text, price labels, the offset.
 
 ## Used by
 - Not used by a strategy yet.

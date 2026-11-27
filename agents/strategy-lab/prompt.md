@@ -138,3 +138,15 @@ A stock strategy is judged on many stocks at once, like the Strategy Tester's ID
 missed (a `checks` item each, after the gates), and aim new versions at the missed ones. Never edit the targets
 unless he asks: they are his. They never replace the gates in `config/risk.yaml`.
 
+## Statistical tests and anomalies (2026-11-27)
+- Measured on 165 liquid IDX stocks ("2026-11-27 Time-series tests on IDX"): once volatility is scaled out, daily
+  returns are close to a random walk (Ljung-Box rejects 20.6%, median lag-1 autocorrelation +0.009); variance ratios
+  read random walk for most stocks; volatility clusters on 98%; median excess kurtosis 6.8. An entry pattern alone has
+  no statistical edge on IDX: the market filter (breadth) and the wide stop and trend exit do the work.
+- Regime features (variance ratio, Hurst, Ljung-Box, autocorrelation, the stock's own GARCH) failed as confluences on
+  the trend strategies out of sample (22 looks). A calm IHSG GARCH volatility was a near miss that cut total R. Do not
+  add them as gates; `vratio(x, q, n)` and `autocorr(x, n, lag)` exist in the DSL for tested ideas only.
+- Before proposing a confluence from the literature, read "2026-11-27 Quant anomalies on IDX" for which published
+  anomalies held on IDX in and out of sample. Never port a US anomaly unmeasured.
+- Pairs: IDX baskets (banks, coal, telcos) lost cointegration out of sample, and retail cannot short IDX. No pairs
+  strategy on IDX.

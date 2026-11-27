@@ -1,12 +1,13 @@
 // Brief sections about the market as a whole: the IHSG daily view, the morning check against the US night,
 // outside markets and headlines.
-import { useMemo } from 'react'
+import { useMemo, type CSSProperties } from 'react'
 import type { Brief, BriefLevel } from '../api'
 import { cssVar } from '../components/PriceChart'
+import { More } from '../components/ui'
 import { fmtNum } from '../lib/format'
 import { BriefChart, type BriefBand, type BriefLine } from './BriefChart'
 import { dir, longDate, pct, rate, shortDate } from './fmt'
-import { Key, Section, Tile } from './parts'
+import { Key, Lead, Section, Tile } from './parts'
 
 const NF0 = (v: number | null | undefined) => fmtNum(v, 0)
 
@@ -51,9 +52,9 @@ export function IndexSection({ brief }: { brief: Brief }) {
       <ul className="rep-tiles">
         <Tile label="Close" value={fmtNum(ix.close, 2)} note={<span className={`num ${dir(ix.change_pct)}`}>{pct(ix.change_pct)} on the day</span>} />
         <Tile label="Bias" value={<span className="bf-val-sm">{ix.bias}</span>} />
-        <Tile label="Next session, 80% band" value={band(r.low80, r.high80)} note={meaning('80')} />
-        <Tile label="Next session, 50% band" value={band(r.low50, r.high50)} note={meaning('50')} />
-        <Tile label="ATR" value={ix.atr_pct == null ? '—' : `${fmtNum(ix.atr_pct, 2)}%`} note="Average true range over 14 sessions, as % of the close." />
+        <Tile label="Next session, 80% band" value={band(r.low80, r.high80)} note={held('80') ? `held ${rate(held('80')!.both_held, 1)} of ${fmtNum(held('80')!.sessions, 0)}` : undefined} info={meaning('80')} />
+        <Tile label="Next session, 50% band" value={band(r.low50, r.high50)} note={held('50') ? `held ${rate(held('50')!.both_held, 1)} of ${fmtNum(held('50')!.sessions, 0)}` : undefined} info={meaning('50')} />
+        <Tile label="ATR" value={ix.atr_pct == null ? '—' : `${fmtNum(ix.atr_pct, 2)}%`} info="Average true range over 14 sessions, as % of the close." />
       </ul>
       <div className="bf-split">
         <div className="bf-pane">
@@ -81,7 +82,22 @@ export function IndexSection({ brief }: { brief: Brief }) {
               ))}
             </tbody>
           </table>
-          <p className="bf-scenario selectable">{ix.scenario}</p>
+          <Lead className="bf-scenario selectable" text={ix.scenario} />
+          {ix.behaviour && (() => {
+            const b = ix.behaviour
+            return (
+              <>
+                <p className="bf-scenario selectable"><b>How the IHSG behaves</b> (last {b.sessions} sessions): {b.regime}</p>
+                <More label="Autocorrelation, volatility and tails">
+                  <p>
+                    {b.returns_autocorr ? "The index's daily moves carry into the next session more than chance (likely thinly traded members that catch up a day late). " : ''}
+                    {b.vol_clusters && b.vol_state ? `Volatility clusters and is ${b.vol_state} now (${fmtNum(b.vol20_pct, 0)}% annualised over 20 sessions, above ${fmtNum(b.vol_rank_pct ?? 0, 0)}% of the last year)${b.vol_state === 'high' ? ': widen stops or cut size' : ''}. ` : ''}
+                    Tails: excess kurtosis {fmtNum(b.excess_kurtosis, 1)}, so gaps through stops happen far more than a normal curve says.
+                  </p>
+                </More>
+              </>
+            )
+          })()}
         </div>
       </div>
     </Section>
@@ -97,9 +113,8 @@ export function MorningSection({ brief }: { brief: Brief }) {
   const k = brief.night_known
   const hit = k && rows.length === 5 ? nightRow(k.spx_pct) : -1
   return (
-    <Section title="Tomorrow morning check">
+    <Section title="Tomorrow morning check" aside="check before the open" info="This brief is written before the US session. Check this table before the open.">
       <p className="bf-lead">
-        This brief is written before the US session. Check this table before the open.{' '}
         {k ? (
           <b>S&amp;P 500 closed <span className={`num ${dir(k.spx_pct)}`}>{pct(k.spx_pct)}</span> on {longDate(k.bar_date)}.</b>
         ) : (
@@ -140,8 +155,8 @@ export function OutsideSection({ brief, tz }: { brief: Brief; tz: string }) {
   const when = (t: number | null) =>
     t ? new Intl.DateTimeFormat('en-GB', { timeZone: tz, day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date(t * 1000)) : '—'
   return (
-    <Section title="Outside markets" aside="last close final at 16:30 Jakarta">
-      <ul className="rep-tiles bf-mkts">
+    <Section title="Outside markets" aside="final at 16:30" info="Each market's last close, final at 16:30 Jakarta.">
+      <ul className="rep-tiles bf-mkts" style={{ '--cols': [6, 5, 4, 3].find((c) => brief.outside.length % c === 0) ?? 4 } as CSSProperties}>
         {brief.outside.map((o) => (
           <Tile key={o.symbol} label={o.label} value={closeFmt(o.close)}
             note={<span><b className={`num ${dir(o.change_pct)}`}>{pct(o.change_pct)}</b> · <span className="num">{shortDate(o.bar_date)}</span></span>} />

@@ -53,3 +53,10 @@ Aligned return series for each asset.
 
 ## Used by
 - The `risk.yaml` correlation-cluster limit (not yet enforced in code); the Portfolio Manager's risk monitor.
+
+## Connections (2026-11-27)
+- **Hedge ratio and spread:** OLS beta is the hedge ratio, and the eigen-decomposition is behind the Johansen test. See [[Cointegration and Pairs]]. Pair trades failed on IDX in [[2026-11-27 Time-series tests on IDX]].
+- **Effective bets:** 1.4 effective bets in the crypto basket is the breadth in [[Fundamental Law of Active Management]]. More names that move together add no breadth.
+- **Moving covariance:** a covariance that changes over time can be tracked with [[Kalman Filter for Trading]] (hypothesis).
+- **Volatility inputs:** the diagonal of the covariance is a volatility. Scaling it to a target is [[Volatility Targeting and Managed Portfolios]].
+- **Use:** the cluster limit (correlation 0.7, at most 3 per cluster) can veto a fourth correlated position. Measured for 8 large crypto coins (one cluster). Not measured for IDX or US lists, and the limit is not yet enforced in `risk.check` (see the note). Correlations rise in crashes; do not port a calm-period matrix.

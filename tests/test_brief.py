@@ -129,7 +129,7 @@ def test_picks_need_a_graded_strategy_and_carry_a_spread_out_ladder(tmp_path, mo
     ctx = _ctx(tmp_path, monkeypatch, N)
     _graded(tmp_path, monkeypatch, "D")  # below the floor: no picks at all, and the brief says why
     b = build.build(ctx, DAYS[-1])
-    assert b["picks"] == {"intraday": [], "swing": []} and "No picks" in b["pick_rules"]["note"]
+    assert b["picks"] == {"intraday": [], "swing": [], "bagger": []} and "No picks" in b["pick_rules"]["note"]
     assert b["status"]["validated"] is False and b["status"]["paper_only"] is True
     _graded(tmp_path, monkeypatch, "C")
     b = build.build(ctx, DAYS[-1])
@@ -282,3 +282,18 @@ def test_missing_exchange_open_keeps_the_real_range_and_takes_yahoos_open(tmp_pa
     assert (p["high"] == 1040).all().all() and (p["low"] == 990).all().all()
     assert (p["open"]["AAAA"] == 1010).all() and p["open_known"]["AAAA"].all()  # 505 / 510 x 1020
     assert (p["open"]["BBBB"] == 1020).all() and not p["open_known"]["BBBB"].any()  # reference price, flagged
+
+
+def test_a_strategy_feeds_the_pick_list_its_yaml_kind_names(tmp_path, monkeypatch):
+    """`kind: bagger` on daily bars feeds the bagger list, not swing; no kind falls back to the bars (1d swing, 1h intraday)."""
+    from edgewise.screener import hunt
+
+    files = {"a.yaml": "kind: bagger\ntimeframe: 1d\n", "b.yaml": "timeframe: 1d\n", "c.yaml": "timeframe: 1h\n"}
+    for name, text in files.items():
+        (tmp_path / name).write_text(text, encoding="utf-8")
+    monkeypatch.setattr(picks, "ROOT", tmp_path)
+    monkeypatch.setattr(hunt, "strategies_for", lambda market, grades: [
+        {"spec": n, "name": n, "tf": "1h" if n == "c.yaml" else "1d", "grade_info": None} for n in files])
+    kinds = {s["spec"]: s["kind"] for s in picks.strategies("C", grades=[])}
+    assert kinds == {"a.yaml": "bagger", "b.yaml": "swing", "c.yaml": "intraday"}
+    assert picks.PICK_KINDS == ("intraday", "swing", "bagger")

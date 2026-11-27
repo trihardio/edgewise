@@ -49,25 +49,42 @@ export function padded([lo, hi]: [number, number], f = 0.08): [number, number] {
 /** Tick label that never rounds to a wrong value: 2.5 stays 2.5, 20 stays 20. */
 export const tick = (v: number) => String(+v.toFixed(Number.isInteger(v) ? 0 : Number.isInteger(v * 10) ? 1 : 2))
 
-/** A flat panel with its small-caps heading. `aside` sits on the heading's row (a control or a source note). */
-export function Panel({ title, aside, cls = '', children }: { title: string; aside?: ReactNode; cls?: string; children: ReactNode }) {
+/** A flat panel with its small-caps heading. `info` is an <Info> beside the label (method, source, how to read it);
+ *  `aside` sits on the heading's row, right-aligned (a picker or a short reading). */
+export function Panel({ title, aside, info, cls = '', children }: { title: string; aside?: ReactNode; info?: ReactNode; cls?: string; children: ReactNode }) {
   return (
     <section className={`q-panel ${cls}`} aria-label={title}>
-      <header className="q-head"><h3 className="label">{title}</h3>{aside && <div className="q-aside">{aside}</div>}</header>
+      <header className="q-head"><h3 className="label">{title}{info}</h3>{aside && <div className="q-aside">{aside}</div>}</header>
       {children}
     </section>
   )
 }
 
-/** One query's three states: a skeleton while loading, the reason and a retry when it failed, the content when ready. */
-export function Ready<T>({ q, h, failed = 'This did not load', children }: { q: Query<T>; h: number; failed?: string; children: (d: T) => ReactNode }) {
+/** A heading-height row, then blocks no taller than 160px: a loading stand-in shaped like a panel's content. */
+export function Placeholder({ blocks = [140, 140] }: { blocks?: number[] }) {
+  return (
+    <div className="q-ph" aria-hidden="true">
+      <Skeleton w="40%" h={18} />
+      {blocks.map((b, i) => <Skeleton key={i} h={Math.min(b, 160)} />)}
+    </div>
+  )
+}
+
+/** `n` flat panels of placeholders, for a grid that is still loading. */
+export function PanelSkeletons({ n, blocks, cls = '' }: { n: number; blocks?: number[]; cls?: string }) {
+  return <>{Array.from({ length: n }, (_, i) => <section key={i} className={`q-panel ${cls}`} aria-hidden="true"><div className="q-head" /><Placeholder blocks={blocks} /></section>)}</>
+}
+
+/** One query's three states: a placeholder while loading, the reason and a retry when it failed, the content when ready.
+ *  `fallback` is the loading shape; without it a heading row and two short blocks stand in (never one tall slab). */
+export function Ready<T>({ q, h, fallback, failed = 'This did not load', children }: { q: Query<T>; h: number; fallback?: ReactNode; failed?: string; children: (d: T) => ReactNode }) {
   if (q.data) return <>{children(q.data)}</>
   if (q.error) return (
     <Notice title={failed} action={<button type="button" className="btn btn-quiet btn-sm" onClick={q.refresh}>Try again</button>}>
       {q.error.message}
     </Notice>
   )
-  return <Skeleton h={h} />
+  return <>{fallback ?? <Placeholder blocks={h > 300 ? [160, 160, 64] : [140, 80]} />}</>
 }
 
 /** The line under a heading that names what the pointer is on; `idle` shows when it is on nothing. */

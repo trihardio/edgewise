@@ -126,3 +126,11 @@ none), intervals on the errors above, costs (nothing here trades), any trading r
 - Quant → Stochastic (`ui/src/quant/Stochastic.tsx`); the surface itself is Quant → Volatility (`VolDesk.tsx`).
 - Desk tools `quant.option_implied` and `quant.vol_outlook` (risk-monitor, technicals): stops and size, never direction.
 - [[Market Theories]] (ledger rows), [[Implied Volatility Skew]], [[Volatility Estimators]], [[VIX Term Structure]], [[Itô's Lemma]].
+
+## Connections (2026-11-27)
+- **GARCH on IDX:** [[2026-11-27 Time-series tests on IDX]] fits GARCH(1,1) to the IHSG. Calm-IHSG trend trades (annualised volatility under about 11.8%) earned less per trade, but dropping them cut total R, so it is a near miss and not a gate. Measured. Volatility clustering itself is the squared-return Ljung-Box result in [[Autocorrelation and Ljung-Box]].
+- **Jumps and tails:** the jump fit sits beside [[Fat Tails and Jarque-Bera]]. IHSG excess kurtosis is 13.5 in [[2026-11-27 Time-series tests on IDX]].
+- **OU and spreads:** the half-life machinery is shared with [[Cointegration and Pairs]] and needs [[Stationarity and Unit Roots]]. Latent-state versions: [[Kalman Filter for Trading]].
+- **States:** [[Regime Switching Models]] and GARCH are two ways to capture changing volatility (hypothesis).
+- **Sizing:** these models feed stops and size, so see [[Volatility Targeting and Managed Portfolios]].
+- **Use:** sizing and risk bands, never direction. US and BTC (live option surfaces), IHSG (GARCH only). Measured: GARCH beat the simple rule only on gold; on IHSG no difference.

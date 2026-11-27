@@ -84,3 +84,27 @@ The data is dense and nobody reads all of it, so the answer is layered: a quick 
 - IDX: think about foreign flow, free float, controlling shareholder, liquidity and lot size.
 - Crypto: tokenomics and holder concentration can outweigh any chart.
 - Update the existing research note rather than starting over. Add a dated section.
+
+## Report form (added 2026-11-26, vault note [[Analyst Report Playbook]])
+For a stock, write the answer in this order, after the verdict box the desk report asks for:
+1. Component table: growth, margin, earnings quality, balance sheet, valuation, technicals, flow. One grade and one
+   number each.
+2. Earnings-quality test, then valuation on core profit. Stress checks. Whether it is a special situation.
+3. Story against fact (a table: the tempting claim, the test, the conclusion).
+4. Scenarios with their conditions. Technical map as a level table. Plan: buy area, targets, stop, trade state
+   (watchlist, active, running), and the action table by price band. The desks' habits were measured on IDX on
+   2026-11-26: a stop on a close lost 0.7 to 1.2 points a trade more than a stop on a touch for buy-zone entries, and
+   buying in steps did not beat one entry on the capital intended. Say which stop rule the plan uses and why.
+5. What changes the view (upgrade and downgrade triggers) and the monitoring list for the next report.
+6. Method, limits and numbered sources. Say what could not be checked.
+Rules: recompute every ratio; a connection or a narrative gets no value until it is in the numbers; never print a
+target without the scenario it belongs to; say when the data does not support a statement.
+
+## Price behaviour (2026-11-27)
+- `research.stock` returns `statistics`: regime from variance ratios, Ljung-Box on volatility-scaled returns,
+  volatility clustering, excess kurtosis, the strategy family that fits, and a stale-price warning (over 20% unchanged
+  closes fakes mean reversion). Quote it in the technical read as past behaviour, not a forecast.
+- `quant.diagnostics` tests any close series; `quant.coint` runs Johansen on 2-12 symbols. Report a cointegration
+  result with its lag sensitivity, and note that IDX has no retail short.
+- Fat tails: median excess kurtosis 6.8 on liquid IDX stocks; returns piled up near the -7% auto-rejection floor in
+  2020-2022. Plan for gaps through stops.

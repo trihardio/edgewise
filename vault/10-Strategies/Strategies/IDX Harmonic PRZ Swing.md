@@ -1,13 +1,13 @@
 ---
 type: strategy
-status: spec
+status: backtesting
 market: idx
 symbols: [IDX:BBCA, IDX:BBRI, IDX:BMRI, IDX:TLKM, IDX:ASII]
 timeframe: 1d
-yaml: strategies/idx-harmonic-prz-swing.yaml
+yaml: strategies/idx-harmonic-prz-swing-v2.yaml
 tags: [strategy, swing, idx, harmonic]
 source: claude
-updated: 2026-11-25
+updated: 2026-11-26
 ---
 # IDX Harmonic PRZ Swing
 
@@ -58,3 +58,19 @@ Change one thing at a time.
 - Pivot size `n` in `harmonic_zone` (5 now). It sets how big the swings are.
 - Stop: 2 ATR now. Try 1.5 or 3 ATR.
 - Score: make `rsi(close,14) < 40` a gate instead of a score.
+
+## v2 (2026-11-26): re-concept for IDX (D-076)
+- 2026-11-26 · v2 · the trigger is kept; around it: breadth gate (over 40%), at least 3 of 5 strength checks, 3 ATR stop, no target, 40-session hold. Why: [[2026-11-26 Why known setups fail on IDX]]
+  (the market's breadth decides whether a long entry pays; tight stops and fixed targets sell IDX's few large winners).
+- v1 archived (Tester archive, restorable). All IDX (838 stocks), swing, junk filter on, OOS = last 30% of each stock.
+
+| Version | Job | OOS trades | Win % | Exp R (OOS / IS) | PF | Pooled DD | Pooled return | MC median | Demo account | 2x costs R | Gates | Grade |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| v1 | `2e69131f3bea` | 194 | 38.1 | -0.132 / 0.009 | 0.80 | 35.7% | -23.8% | -23.8% | -9.5% | -0.130 | 1/6 | F |
+| v2 | `2f2f1d713963` | 34 | 44.1 | 0.453 / 0.133 | 1.98 | 3.8% | +15.9% | +14.9% | +10.7% | 0.258 | 5/6 | C |
+
+What we learned (v2):
+- Demo account -9.5% → +10.7% (drawdown 17.7% → 3.0%); out-of-sample expectancy -0.132R → 0.453R on 194 → 34 trades; grade F → C.
+- Failed gates now: min_trades. By entry year: 2024 0.36R (5), 2025 0.72R (21), 2026 -0.20R (8).
+- Only 34 out-of-sample trades: the market filter keeps it out of a falling market, so the sample is thin. Read the grade with that in mind.
+- Candidate only: the design was chosen with out-of-sample results in view (see the research note). No forward test yet. Tick size not modelled.

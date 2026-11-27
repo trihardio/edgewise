@@ -28,7 +28,7 @@ workflow: []   # scan (free), review the top 20 (2 searches each), write the fil
 # vault notes this bot reads before it answers, by use (method | context | sizing | evidence | source);
 # the notes of its tools' `notes:` are added on top. Checked by make map.
 knowledge:
-  context: ["IDX"]
+  context: ["IDX", "MAX Effect (Lottery Stocks)", "Amihud Illiquidity", "Fat Tails and Jarque-Bera"]
   method: ["IDX Stock Analysis Metrics"]
 
 reads_vault:

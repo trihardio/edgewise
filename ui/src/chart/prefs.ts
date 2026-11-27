@@ -1,6 +1,7 @@
 // What the trader chose for the chart: chart type, indicators, the open side panel, collapsed watchlist groups.
 // Saved in localStorage under terminal.chart.v1 (drawings have their own key, see drawings.ts).
-import { createStore, readJson, writeJson } from './mini'
+import { DFP_DEFAULTS, DFP_LIMITS, type DfpOpts } from './deltaflow'
+import { createStore, isNum, readJson, writeJson } from './mini'
 
 export type ChartType = 'candles' | 'bars' | 'line' | 'area' | 'baseline'
 export const CHART_TYPES: { id: ChartType; label: string }[] = [
@@ -24,12 +25,25 @@ export interface Prefs {
   type: ChartType
   volume: boolean
   indicators: string[]
+  dfp: DfpOpts // the Delta Flow Profile (deltaflow.ts)
   panel: PanelId | null
   collapsed: string[] // watchlist group labels
 }
 
 const KEY = 'terminal.chart.v1'
-const defaults: Prefs = { type: 'candles', volume: true, indicators: ['ema50', 'ema200'], panel: 'watchlist', collapsed: [] }
+const defaults: Prefs = { type: 'candles', volume: true, indicators: ['ema50', 'ema200'], dfp: DFP_DEFAULTS, panel: 'watchlist', collapsed: [] }
+
+/** Saved or typed settings made safe: unknown values fall back to the default, numbers are rounded into their limits. */
+export function cleanDfp(v: unknown): DfpOpts {
+  const r = (v && typeof v === 'object' ? v : {}) as Partial<Record<keyof DfpOpts, unknown>>
+  const n = (k: keyof typeof DFP_LIMITS) => (isNum(r[k]) ? Math.min(DFP_LIMITS[k][1], Math.max(DFP_LIMITS[k][0], Math.round(r[k] as number))) : DFP_DEFAULTS[k])
+  return {
+    on: r.on === true, money: r.money !== false, delta: r.delta === true,
+    polarity: r.polarity === 'pressure' ? 'pressure' : 'bar',
+    level: r.level === 'off' || r.level === 'final' ? r.level : 'developing',
+    lookback: n('lookback'), rows: n('rows'), width: n('width'),
+  }
+}
 
 function load(): Prefs {
   const raw = readJson(KEY) as Partial<Prefs> | null
@@ -39,6 +53,7 @@ function load(): Prefs {
     type: CHART_TYPES.some((t) => t.id === raw.type) ? raw.type! : defaults.type,
     volume: typeof raw.volume === 'boolean' ? raw.volume : defaults.volume,
     indicators: (strings(raw.indicators) ?? defaults.indicators).filter((id) => INDICATORS.some((d) => d.id === id)),
+    dfp: cleanDfp(raw.dfp),
     panel: raw.panel === null ? null : PANELS.includes(raw.panel as PanelId) ? (raw.panel as PanelId) : defaults.panel,
     collapsed: strings(raw.collapsed) ?? [],
   }
@@ -48,6 +63,8 @@ export const prefs = createStore<Prefs>(load(), (s) => writeJson(KEY, s))
 
 export const toggleIndicator = (id: string) =>
   prefs.set({ indicators: prefs.get().indicators.includes(id) ? prefs.get().indicators.filter((x) => x !== id) : [...prefs.get().indicators, id] })
+
+export const setDfp = (patch: Partial<DfpOpts>) => prefs.set({ dfp: cleanDfp({ ...prefs.get().dfp, ...patch }) })
 
 export const toggleGroup = (label: string) =>
   prefs.set({ collapsed: prefs.get().collapsed.includes(label) ? prefs.get().collapsed.filter((x) => x !== label) : [...prefs.get().collapsed, label] })

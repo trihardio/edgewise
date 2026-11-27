@@ -39,6 +39,11 @@ tuned on, with realistic costs, and the result is checked against luck. In Edgew
 | [[Valuation Ratios]] | P/E, P/B, EV/EBITDA, earnings yield; published evidence, untested here (no free point-in-time data) | Reference |
 | [[Quality and Profitability]] | ROE, ROIC, gross profitability, F-score, accruals; published evidence, untested here | Reference |
 | [[Earnings Surprise and Drift]] | Post-earnings drift; on 30 large Nasdaq names the surprise sign showed none | Reference; [[NASDAQ Gap Drift]] |
+| [[Earnings Quality]] | Where the profit came from: operations, associates, one-off items; core P/E. Coded (`research.quality`), checked on VIVA against the audited figures; not backtestable with free data | Stock analysis tab, Research Analyst |
+| [[Balance Sheet Stress]] | Liabilities against market value, owners' equity, debt-adjusted EV/EBITDA, years to repay, interest cover, Altman Z''. Coded; untested against returns | Stock analysis tab, Research Analyst |
+| [[Bagger Readiness Score]] | Checklist score, 1 to 5 per dimension. A reading aid, never an entry reason | Stock analysis tab |
+| [[Gordon Growth Valuation]] | Perpetuity value and how to audit one in a third-party report | Reference |
+| [[Sector Contribution]] | Which IDX sectors and stocks move the index (top 5 stocks = 36% of daily variance); no next-day prediction out of sample | Quant tab Sectors, `quant.sectors` |
 | [[Stochastic Models]] | Heston, GARCH, Merton jumps, Ornstein-Uhlenbeck fitted to live data, each with an out-of-sample check; SABR, local and rough volatility described | Quant → Stochastic tab; tools `quant.option_implied`, `quant.vol_outlook` (stops and size) |
 
 ## Measured facts these notes rest on (2026-11-24, `scripts/concept_figures.py`)
@@ -55,3 +60,40 @@ tuned on, with realistic costs, and the result is checked against luck. In Edgew
 ## Reading order
 Probability first (it decides whether any result is real), then linear algebra (portfolios), then calculus,
 then stochastic calculus.
+
+## Statistical tests and anomalies (2026-11-27)
+Notes added on 2026-11-27. Tests first, then the theory notes (written by another agent; some may still be drafts), then the data note. Plain rule: a test says "something is there", never "this makes money". Markets move differently, so measure each one before porting an edge.
+
+**Statistical tests** (start at the hub)
+- [[Time-Series Tests for Trading]]: the hub. Which test answers which question, and what a rejection means.
+- [[Stationarity and Unit Roots]]: ADF. Does a series have an anchor to revert to?
+- [[Autocorrelation and Ljung-Box]]: does yesterday predict today? Raw tests are fooled by volatility clustering, so scale returns first.
+- [[Fat Tails and Jarque-Bera]]: how far from a bell curve. Excess kurtosis and skew.
+- [[Variance Ratio and Hurst]]: trend, random walk or mean reversion at a given horizon.
+- [[Cointegration and Pairs]]: two prices tied by a stable spread (Engle-Granger, Johansen).
+
+**Theory and anomaly notes** (link targets; read each note for its own evidence)
+- [[Short-Term Reversal]]: last month's losers tend to beat last month's winners (why 12-1 momentum skips a month).
+- [[MAX Effect (Lottery Stocks)]]: stocks with an extreme best day in the past month tend to earn less afterwards (Bali, Cakici and Whitelaw, JFE 2011, abstract checked).
+- [[Idiosyncratic Volatility Puzzle]]: stocks with high residual volatility have earned low returns.
+- [[Amihud Illiquidity]]: a price-move-per-money-traded measure of stock illiquidity.
+- [[52-Week High Anchoring]]: nearness to the 52-week high predicts returns (George and Hwang, JF 2004, per search results).
+- [[Time-Series Momentum]]: an asset's own past return predicts its own future return.
+- [[Volatility Targeting and Managed Portfolios]]: scale exposure down when volatility is high.
+- [[Kelly Criterion]]: the bet size that maximises log growth, and why estimated inputs over-bet.
+- [[Regime Switching Models]]: let the data pick calm and stormy states instead of fixed cut points.
+- [[Fundamental Law of Active Management]]: skill and the number of independent bets together set the payoff.
+- [[Deflated Sharpe Ratio and Backtest Overfitting]]: how many trials were run decides how good a Sharpe must be.
+- [[Triple Barrier and Meta-Labeling]]: label trades by profit, stop and time barriers; a second model decides whether to take a signal.
+- [[Kalman Filter for Trading]]: track a hidden, changing quantity such as a hedge ratio or a trend.
+- [[High-Volume Return Premium]]: stocks with unusually high volume tend to rise over the next month (Gervais, Kaniel and Mingelgrin, JF 2001).
+- [[Turn-of-the-Month Effect]]: returns around the turn of the month differ from the rest of the month.
+
+**Data**
+- [[Market Data Levels (L1 L2 L3)]]: what top-of-book, depth and order-by-order feeds contain, and which are free.
+
+**Measured on IDX (research notes)**
+- [[2026-11-27 Time-series tests on IDX]]: the six tests run on IDX stocks and the IHSG, and whether any gives the IDX strategies an edge.
+- [[2026-11-27 Quant anomalies on IDX]]: the anomaly notes above tested on IDX (written by another agent; still being written).
+
+Existing Quant notes now carry a `## Connections (2026-11-27)` section that links them to these.

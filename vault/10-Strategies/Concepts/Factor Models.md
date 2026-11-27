@@ -102,3 +102,11 @@ does measure are the price-only pieces, each in its own note:
   the opposite of the published one, once at 95%).
 Result: nothing here gives a reason to wire a factor model into the screener. A factor model is still the right tool to ask
 "is this return just exposure?", and it is cheap to add once a free factor series is chosen.
+
+## Connections (2026-11-27)
+- **Residual and spread:** a factor model's residual is the part that is the stock's own. A pair spread is a two-asset residual. See [[Cointegration and Pairs]]; it failed on IDX in [[2026-11-27 Time-series tests on IDX]].
+- **Count the bets:** loadings on a few factors say how many independent bets a book holds. The idea is in [[Fundamental Law of Active Management]]. [[Linear Algebra for Trading]] measured about 1.4 effective bets in 8 large crypto coins.
+- **Factor zoo:** more factors tried means a higher bar. See [[Deflated Sharpe Ratio and Backtest Overfitting]].
+- **Price-only factors Edgewise can build:** low beta ([[Low-Beta Anomaly]]), residual volatility ([[Idiosyncratic Volatility Puzzle]]), lottery payoff ([[MAX Effect (Lottery Stocks)]]), illiquidity ([[Amihud Illiquidity]]), short-term reversal ([[Short-Term Reversal]]), momentum. IDX versions are tested in [[2026-11-27 Quant anomalies on IDX]] (check it).
+- **Moving loadings:** [[Kalman Filter for Trading]] and [[Regime Switching Models]] are the two usual ways to let loadings change (hypothesis).
+- **Use:** a factor split can veto "alpha" that is only exposure (US, since size and value series exist there). Not wired in; no free IDX or crypto factor series. Do not port stock factors to crypto.

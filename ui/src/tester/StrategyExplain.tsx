@@ -50,7 +50,7 @@ function Head({ n, step, name, also }: { n: number; step: ExplainStep; name?: st
       <span className="sx-n num" aria-hidden="true">{n}</span>
       <span className="sx-what">
         <span className="sx-title"><b>{name ?? ROLE[step.role]}</b><span className="sx-role" data-role={step.role}>{ROLE[step.role]}</span></span>
-        {step.text && <span className="sx-text">{inline(String(step.text))}</span>}
+        {step.text && <span className="sx-text clamp-3" title={String(step.text).replace(/[*`]/g, '')}>{inline(String(step.text))}</span>}
         {also && <span className="sx-text mute">Explained in step {also}.</span>}
       </span>
     </span>

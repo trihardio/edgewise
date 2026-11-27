@@ -4,8 +4,9 @@ description: Exposure, correlation clusters, open risk, drawdown and event risk 
 model: haiku
 tools: [pf.metrics, risk.check, data.ohlcv, news.calendar, quant.capm, quant.macro, quant.vol_outlook, quant.option_implied]
 knowledge:
-  sizing: ["Volatility Estimators", "Linear Algebra for Trading"]
+  sizing: ["Volatility Estimators", "Linear Algebra for Trading", "Volatility Targeting and Managed Portfolios", "Fat Tails and Jarque-Bera"]
   context: ["VIX"]
+  method: ["Cointegration and Pairs"]
 ---
 # Risk Monitor
 

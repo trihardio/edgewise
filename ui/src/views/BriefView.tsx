@@ -61,7 +61,7 @@ export default function BriefView() {
             ? 'Rebuilding the brief from the newest data. This can take up to a minute.'
             : 'Loading the brief. If none is saved yet it is built first, which can take up to a minute.'}
         </p>
-        {[0, 1, 2, 3].map((i) => <Skeleton key={i} h={i ? 120 : 64} />)}
+        {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => <Skeleton key={i} h={i % 4 ? 16 : 28} w={i % 4 ? `${92 - i * 4}%` : '100%'} />)}
       </div>
     )
   } else if (!brief) {
@@ -126,7 +126,7 @@ export default function BriefView() {
             {brief.status.validated
               ? <VerdictChip verdict={brief.status.paper_only ? 'Validated · paper only' : 'Validated'} tone="good" />
               : <VerdictChip verdict="Not validated · paper only" tone="warn" />}
-            <span className="bf-status-note selectable">{brief.status.note}</span>
+            <span className="bf-status-note selectable" title={brief.status.note}>{brief.status.note}</span>
           </p>
         ) : null}
         {body}

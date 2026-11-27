@@ -2,18 +2,20 @@
 .nw { height: 100%; display: grid; grid-template-rows: auto minmax(0, 1fr); min-height: 0; }
 .nw-bar {
   min-height: var(--top-h); padding: 2px var(--s2); display: flex; align-items: center; gap: var(--s3); min-width: 0;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--line); background: var(--bg); /* without a ground of its own the bar showed the seam colour */
 }
 .nw-grp { display: flex; align-items: center; gap: 2px; flex: none; }
 .nw-bar .tb-btn[aria-pressed='true'] { color: var(--text-1); }
-.nw-note { font-size: var(--text-sm); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 .nw-cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); background: var(--ground); min-height: 0; }
-.nw-panel { display: grid; grid-template-rows: auto auto minmax(0, 1fr); min-height: 0; background: var(--bg); }
-.nw-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s3); padding: var(--s3) var(--s4) 2px; }
+.nw-panel { display: grid; grid-template-rows: auto minmax(0, 1fr); min-height: 0; background: var(--bg); }
+.nw-panel:has(> .nw-sources) { grid-template-rows: auto auto minmax(0, 1fr); }
+.nw-head { display: flex; align-items: center; gap: var(--s2); padding: var(--s3) var(--s4); border-bottom: 1px solid var(--line); }
+.nw-head .nw-count { margin-left: auto; }
+.nw-head .nw-count ~ .nw-count { margin-left: 0; }
 .nw-head h2 { font-size: var(--text-lg); font-weight: 600; }
 .nw-head .mute { font-size: var(--text-xs); white-space: nowrap; }
-.nw-sources { padding: 0 var(--s4) var(--s3); font-size: var(--text-xs); border-bottom: 1px solid var(--line); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nw-sources { display: flex; align-items: center; gap: var(--s2); padding: 0 var(--s4) var(--s2); font-size: var(--text-xs); border-bottom: 1px solid var(--line); white-space: nowrap; }
 .nw-down { color: var(--down); }
 .nw-scroll { overflow-y: auto; min-height: 0; }
 .nw-skel { display: grid; gap: var(--s3); padding: var(--s4); }
@@ -65,7 +67,8 @@
 }
 
 /* ── symbol search: pick a headline → list left, summary right (2026-11-25) ── */
-.nw-head-r { flex-wrap: wrap; justify-content: flex-end; }
+.nw-head-r { flex-wrap: wrap; justify-content: flex-end; margin-left: auto; }
+.nw-panel:has(> .nw-sources) .nw-head { border-bottom: 0; padding-bottom: var(--s2); }
 .nw-split { display: grid; grid-template-columns: minmax(0, 1fr); min-height: 0; }
 .nw-split[data-open] { grid-template-columns: minmax(0, 1fr) minmax(340px, 0.85fr); }
 .nw-split > .nw-scroll { min-height: 0; }

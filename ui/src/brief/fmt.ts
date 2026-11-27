@@ -29,7 +29,7 @@ export const TIER_LABEL: Record<BriefTier | 'not liquid', string> = {
   'not liquid': 'Not liquid',
 }
 
-export const KIND_LABEL = { intraday: 'Intraday', swing: 'Swing' } as const
+export const KIND_LABEL = { intraday: 'Intraday', swing: 'Swing', bagger: 'Bagger' } as const
 export const COST_LABEL = { base: 'fees + 1 tick', fees_only: 'fees only', double: 'double costs' } as const
 
 /** "Friday 20 Nov 2026" from "2026-11-20", no time zone shifts. */

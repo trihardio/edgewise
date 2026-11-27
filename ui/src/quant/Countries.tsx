@@ -3,7 +3,8 @@
 import { useState } from 'react'
 import { api, useQuery, type QuantCountries } from '../api'
 import { fmtNum, fmtSigned, tone } from '../lib/format'
-import { LineChart, Panel, Ready, ticks } from './charts'
+import { Info, More } from '../components/ui'
+import { LineChart, Panel, PanelSkeletons, Ready, ticks } from './charts'
 import { fmtCompact, fmtInt, pct, saved } from './format'
 
 type Series = [number, number][]
@@ -63,7 +64,7 @@ function Body({ d }: { d: QuantCountries }) {
       <div className="q-tiles is-eight">
         {d.indicators.map((x) => <Tile key={x.key} ind={x} s={mine[x.key]} newest={newest} />)}
       </div>
-      <Panel title={`${name} in figures`}><p className="q-prose">{outlook(name, mine) || 'The World Bank has published no recent figures for this economy.'}</p></Panel>
+      <div className="q-foot"><More label={`${name} in words`}><p className="q-prose">{outlook(name, mine) || 'The World Bank has published no recent figures for this economy.'}</p></More></div>
       <div className="q-grid is-three">
         {CHARTS.map((k) => {
           const s = mine[k] ?? []
@@ -78,7 +79,7 @@ function Body({ d }: { d: QuantCountries }) {
           )
         })}
       </div>
-      <Panel title="All economies" cls="q-scroll-x" aside={<span className="q-src">Latest published year for each figure</span>}>
+      <Panel title="All economies" cls="q-scroll-x" info={<Info label="About this table">Latest published year for each figure. Hover a cell for its year.</Info>}>
         <table className="table q-econ num">
           <thead><tr><th scope="col">Economy</th>{TABLE.map((k) => <th key={k} scope="col" className="r">{ind(k).label}</th>)}</tr></thead>
           <tbody>
@@ -94,16 +95,18 @@ function Body({ d }: { d: QuantCountries }) {
           </tbody>
         </table>
       </Panel>
-      <p className="q-note is-foot">
+      <div className="q-foot"><More label="Source and method">
+              <p>
         Source: World Bank open data{d.updated ? `, updated ${d.updated}` : ''}. Annual figures, published with a lag of months; a dash means nothing was
         published in the last {STALE_YEARS} years. Debt is central government debt, which is narrower than the general government debt the IMF reports.
         There are no projections here: the IMF's outlook data cannot be fetched without a browser.
       </p>
+      </More></div>
     </>
   )
 }
 
 export function Countries() {
   const q = useQuery('q:countries', api.quant.countries)
-  return <Ready q={q} h={420}>{(d) => <Body d={d} />}</Ready>
+  return <Ready q={q} h={420} fallback={<div className="q-grid"><PanelSkeletons n={3} blocks={[40, 120]} /></div>}>{(d) => <Body d={d} />}</Ready>
 }

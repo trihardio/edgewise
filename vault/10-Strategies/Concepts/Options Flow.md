@@ -116,3 +116,10 @@ test, not capital.**
 
 ## Used by
 - [[Put-Call Ratio]], [[Implied Volatility Skew]], [[VIX Term Structure]], [[Max Pain]], [[Gamma Exposure (GEX)]], [[VIX]], [[Orderflow]]
+
+## Connections (2026-11-27)
+- **Size, not direction:** DVOL predicts the size of tomorrow's move but not its sign. That is volatility clustering, tested by [[Autocorrelation and Ljung-Box]] on squared returns (rejected for 98.2% of liquid IDX stocks in [[2026-11-27 Time-series tests on IDX]]). See also [[Volatility Targeting and Managed Portfolios]].
+- **Trials:** 198 cells, 4 flagged "supports". See [[Deflated Sharpe Ratio and Backtest Overfitting]].
+- **As a go/no-go layer:** the fear and VVIX filters leaned positive. Using them to decide whether to take a primary signal is [[Triple Barrier and Meta-Labeling]] territory (hypothesis; forward test first).
+- **Data levels:** signed flow needs trade-level data. See [[Market Data Levels (L1 L2 L3)]].
+- **Use:** context for US index and BTC trades. Measured: no filter demonstrably improved long entries; the fear and VVIX filters deserve a forward test, not capital. No IDX use.

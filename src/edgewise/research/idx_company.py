@@ -312,7 +312,7 @@ def financials(t: str, snap: dict[str, Any], usd_idr: float | None, bank: bool =
             "notes": notes, "as_of": qcols[-1] if qcols else None, "_about": s["info"].get("longBusinessSummary")}
 
 
-def sections(t: str, snap: dict[str, Any], usd_idr: float | None = None) -> dict[str, Any]:
+def sections(t: str, snap: dict[str, Any], usd_idr: float | None = None, tech: dict[str, Any] | None = None) -> dict[str, Any]:
     out: dict[str, Any] = {"errors": [], "sources": [], "unavailable": [
         {"panel": "Analyst target-price list by firm and date",
          "why": "Free data has only the count and the mean, high and low target (Yahoo).", "needs": "a broker's research feed"},
@@ -338,6 +338,12 @@ def sections(t: str, snap: dict[str, Any], usd_idr: float | None = None) -> dict
         about = fin.pop("_about", None)
         out["financials"] = fin
         out["sources"].append(f"Yahoo Finance financial statements for {t}.JK")
+        from edgewise.research import quality
+
+        s = _statements(t)  # cached by the call above
+        cur = str(s["info"].get("financialCurrency") or "IDR")
+        out["quality"] = quality.assess(s, snap.get("market_cap"), 1.0 if cur == "IDR" else usd_idr if cur == "USD" else None,
+                                        cur, bank=sector.strip().lower() == "keuangan", tech=tech)
         if about and out.get("company"):
             out["company"]["about"] = f"{out['company'].get('about') or ''}. {about}".strip(". ").strip()
     except Exception as e:  # noqa: BLE001

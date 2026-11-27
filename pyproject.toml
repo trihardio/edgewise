@@ -11,7 +11,7 @@ dependencies = [
 
 [project.optional-dependencies]
 data = ["pandas>=2", "numpy", "pyarrow", "duckdb", "httpx", "yfinance", "ccxt"]
-backtest = ["backtesting", "scipy", "matplotlib"]
+backtest = ["backtesting", "scipy", "statsmodels", "matplotlib"]
 agents = ["claude-agent-sdk"]
 api = ["fastapi", "uvicorn[standard]"]
 all = ["edgewise[data,backtest,agents,api]"]

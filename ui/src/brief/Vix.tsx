@@ -1,8 +1,10 @@
 // Brief → US volatility: the VIX as known at the decision time and how the IHSG's next session went at each VIX handle.
 // The table comes from sessions before this brief only (src/edgewise/brief/build.py: vix_view). Reasoning and the
 // 26-year check of the spike row are in the vault note "VIX".
+import type { CSSProperties } from 'react'
 import type { Brief, BriefVixRow } from '../api'
 import { BarChart, LineChart, type Line } from '../quant/charts'
+import { More } from '../components/ui'
 import { fmtNum } from '../lib/format'
 import { dir, longDate, pct, rate, shortDate } from './fmt'
 import { Section, Tile } from './parts'
@@ -18,8 +20,8 @@ export function VixSection({ brief }: { brief: Brief }) {
   const x0 = line[0].pts[0]?.[0] ?? 0, x1 = line[0].pts.at(-1)?.[0] ?? 1
   const day = (t: number) => shortDate(new Date(t * 1000).toISOString().slice(0, 10))
   return (
-    <Section title="US volatility (VIX)" aside="known at 16:30 Jakarta · sessions before this brief">
-      <ul className="rep-tiles bf-mkts">
+    <Section title="US volatility (VIX)" aside="known at 16:30" info="The VIX as known at the decision time, and how the IHSG's next session went at each VIX handle. The table uses sessions before this brief only.">
+      <ul className="rep-tiles bf-mkts" style={{ '--cols': 3 } as CSSProperties}>
         <Tile label="VIX" value={fmtNum(v.close, 2)} note={<span><b className={`num ${dir(v.change_pct)}`}>{pct(v.change_pct)}</b> · <span className="num">{shortDate(v.bar_date)}</span></span>} />
         <Tile label="Handle" value={v.handle} note={v.mood} />
         <Tile label="Last US session" value={v.spike ? 'Spike' : 'No spike'} tone={v.spike ? 'dn' : ''} note="VIX up 15%+ in a day" />
@@ -55,9 +57,11 @@ export function VixSection({ brief }: { brief: Brief }) {
           })}
         </tbody>
       </table>
-      <p className="bf-note mute">Rows with few sessions are noise. Over 2000–2026 a VIX spike of 15%+ was followed by an IHSG
-        down session 70% of the time (212 cases), but that move happens the same day, at the open; the session after it rose
-        59% of the time against 54% for all sessions, which is no edge.</p>
+      <More label="Reading the table">
+        <p>Rows with few sessions are noise. Over 2000–2026 a VIX spike of 15%+ was followed by an IHSG
+          down session 70% of the time (212 cases), but that move happens the same day, at the open; the session after it rose
+          59% of the time against 54% for all sessions, which is no edge.</p>
+      </More>
     </Section>
   )
 }

@@ -4,6 +4,7 @@
 // Yahoo for the Nasdaq 100. Not built: local volatility, dividends and option prices (no free source for the last two).
 import { useCallback, useState } from 'react'
 import { api, useQuery, type QuantVol } from '../api'
+import { Info } from '../components/ui'
 import { fmtNum, fmtSigned } from '../lib/format'
 import { LineChart, Panel, Pick, Ready, ticks, type Line } from './charts'
 import { fmtDay, pct, saved } from './format'
@@ -47,7 +48,7 @@ function Desk({ v, view, axis, flat }: { v: QuantVol; view: View; axis: Axis; fl
     <Surface3D h={520} walls flat={flat} ramp={RAMP} colStep={sig ? 4 : undefined} z={z} cols={cols.map(colText)} rows={v.expiries.map((e) => fmtDay(e.date))}
       colTitle={sig ? 'Sigma' : 'Strike, % of spot'} rowTitle="Term" fmt={fmt}
       label={`Implied volatility of ${v.name} options by strike (${colName}) and expiry, ${v.expiries.length} expiries from ${fmtDay(v.expiries[0].date)} to ${fmtDay(v.expiries[v.expiries.length - 1].date)}.`}
-      idle="Drag to rotate · pinch to zoom · double-click to reset"
+      idle="Drag to rotate · double-click to reset"
       tip={(r, c, iv) => <>{fmtDay(v.expiries[r].date)} ({v.expiries[r].dte} days) · {colText(cols[c])} {sig ? 'sd' : 'of spot'} · <b>{pct(iv, 1)}</b></>} />
   )
 
@@ -81,7 +82,7 @@ function Desk({ v, view, axis, flat }: { v: QuantVol; view: View; axis: Axis; fl
     return (
       <>
         <LineChart lines={lines} h={320} xDomain={[lo, hi]} xTicks={ticks(lo, hi, 6).filter((d) => d > lo && d < hi)} xFmt={(d) => `${fmtNum(d, 0)}d`} yFmt={(y) => fmtNum(y, 0)}
-          zero={false} label={`Implied volatility of ${v.name} by days to expiry`} idle="Implied volatility by days to expiry · hover for a term"
+          zero={false} label={`Implied volatility of ${v.name} by days to expiry`} idle="Implied volatility by days to expiry"
           tip={(x, ys) => <>{fmtNum(x, 0)} days · {names[0]} <b>{pct(ys[0], 1)}</b> · {names[1]} <b>{pct(ys[1], 1)}</b> · {names[2]} <b>{pct(ys[2], 1)}</b></>} />
         <p className="q-keyline" aria-hidden="true"><i className="q-key is-s1" />{names[0]} <i className="q-key is-ink" />{names[1]} <i className="q-key is-s2" />{names[2]}</p>
       </>
@@ -97,7 +98,7 @@ function Desk({ v, view, axis, flat }: { v: QuantVol; view: View; axis: Axis; fl
   return (
     <>
       <LineChart lines={lines} h={320} xDomain={[lo, hi]} xTicks={ticks(lo, hi, 4).filter((x) => x > lo && x < hi)} xFmt={(x) => (sig ? fmtSigned(x, 1) : `${fmtNum(x, 0)}%`)} yFmt={(y) => fmtNum(y, 0)}
-        zero={false} label={`Implied volatility smile of ${v.name} for ${chosen.length} expiries`} idle={`Implied volatility by strike, ${colName} · hover for a strike`}
+        zero={false} label={`Implied volatility smile of ${v.name} for ${chosen.length} expiries`} idle={`Implied volatility by strike, ${colName}`}
         tip={(x, ys) => <>{sig ? `${fmtSigned(x, 2)} sd` : `${fmtNum(x, 0)}% of spot`}{chosen.map((r, n) => <span key={r}> · {v.expiries[r].dte}d <b>{pct(ys[n], 1)}</b></span>)}</>} />
       <p className="q-keyline" aria-hidden="true">{chosen.map((r, n) => <span key={r}><i className={`q-key ${INKS[n]}`} />{fmtDay(v.expiries[r].date)}</span>)}</p>
     </>
@@ -122,19 +123,20 @@ export function VolDesk() {
         return (
           <>
             {m30 && <p className="q-lead"><b className="figure num">{pct(m30.iv, 1)}</b>
-              <span>{v.name} {fmtNum(v.spot)} · at-the-money implied volatility, {m30.dte} days out
+              <span>{v.name} {fmtNum(v.spot)} · at-the-money, {m30.dte} days out
                 {v.skew && <> · {v.skew.dte}-day skew {fmtSigned(v.skew.pts, 1)} pts ({100 - v.skew.pct}% put over {100 + v.skew.pct}% call)</>}
-                {' '}· mid quotes, {v.source} · as of {read} UTC{!v.live && <> (<b>saved</b>: the venue has no quotes now)</>}</span></p>}
+                {!v.live && <> · <b>saved</b>, the venue has no quotes now</>}{' '}
+                <Info label="Quotes and method">Implied volatility from mid quotes. Source: {v.source}. As of {read} UTC.<br />
+                  Sigma puts every expiry on one scale: a strike's distance from the forward in standard deviations,
+                  ln(K / F) ÷ (at-the-money volatility × √T). The left side is puts (protection), the right side calls. Volatility is solved here
+                  from bid/ask midpoints, listed expiries only, {v.expiries[0].dte} to {v.expiries[v.expiries.length - 1].dte} days out; an empty cell
+                  has no two-sided quote. Forwards come from {v.source.startsWith('Deribit') ? "Deribit's own futures curve" : 'put-call parity, so they carry the rate and the dividends the options price'}.</Info></span></p>}
             <div className="q-row">
               <Pick options={VIEWS} value={view} onChange={(k) => { setView(k); saveV(k) }} label="View" />
               {view !== 'fwd' && <Pick options={AXES} value={axis} onChange={(k) => { setAxis(k); saveX(k) }} label="Strike axis" />}
               {view === 'surface' && <button type="button" className="btn btn-quiet btn-sm" aria-pressed={flat} onClick={() => setFlat(!flat)}>Flat</button>}
             </div>
             <Desk v={v} view={view} axis={axis} flat={flat} />
-            <p className="q-note">Sigma puts every expiry on one scale: a strike's distance from the forward in standard deviations,
-              ln(K / F) ÷ (at-the-money volatility × √T). The left side is puts (protection), the right side calls. Volatility is solved here
-              from bid/ask midpoints, listed expiries only, {v.expiries[0].dte} to {v.expiries[v.expiries.length - 1].dte} days out; an empty cell
-              has no two-sided quote. Forwards come from {v.source.startsWith('Deribit') ? "Deribit's own futures curve" : 'put-call parity, so they carry the rate and the dividends the options price'}.</p>
           </>
         )
       }}</Ready>

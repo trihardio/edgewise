@@ -67,3 +67,9 @@ not supported by a source found**. A way to test it free in future: save the cha
 
 ## Used by
 - [[Options Flow]], [[Gamma Exposure (GEX)]], [[Put-Call Ratio]]
+
+## Connections (2026-11-27)
+- **Trials:** if saved snapshots ever allow a test, count every expiry and threshold tried. See [[Deflated Sharpe Ratio and Backtest Overfitting]].
+- **Pinning and short-horizon behaviour:** a real pin would show as mean reversion around expiry, which [[Variance Ratio and Hurst]] could test on an index near expiry (hypothesis).
+- **Related dealer idea:** [[Gamma Exposure (GEX)]] is the better-supported cousin.
+- **Use:** context only for single-stock US monthly expiry. Status: not measured (no OI history), and no source found that tests max pain as a signal. It cannot back or veto a confluence.

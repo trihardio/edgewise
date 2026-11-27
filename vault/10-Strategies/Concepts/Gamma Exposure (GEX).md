@@ -102,3 +102,10 @@ Quant → Volatility tab; [[VIX]]; [[Itô's Lemma]].
 SqueezeMetrics "Gamma Exposure" white paper (read 2026-11-25); Baltussen et al. JFE 2021; Ni, Pearson, Poteshman,
 White RFS 2021; Barbon & Buraschi "Gamma Fragility"; Cboe 0DTE research; SpotGamma and Moomoo GEX explainers
 (levels/conventions); Pan & Poteshman RFS 2006; Chen, Joslin & Ni (PNBO). Search date 2026-11-25.
+
+## Connections (2026-11-27)
+- **Trend or reversion by regime:** the claim is that positive dealer gamma damps moves (reversion) and negative gamma extends them (momentum). The matching tests are [[Variance Ratio and Hurst]] (VR below or above 1) and [[Time-Series Momentum]] (the intraday momentum paper in the table). Edgewise has no history of GEX, so VR by regime is untested.
+- **A regime label:** sign(total GEX) is a two-state regime. See [[Regime Switching Models]]. It is observed from open interest, not estimated, and rests on the sign assumption in this note.
+- **Vol clustering:** negative-gamma states should come with larger moves. Whether volatility clusters is checked with [[Autocorrelation and Ljung-Box]] on squared returns. Sizing from that is [[Volatility Targeting and Managed Portfolios]].
+- **Data quality:** the open-interest sign problem is a data-level problem. See [[Market Data Levels (L1 L2 L3)]] on why side and aggressor matter.
+- **Use:** context for US index trades (SPX, NDX, QQQ) and a possible veto on fading a move when gamma is negative. Status: not backtestable on free data (no OI history); the mechanism has peer-reviewed support, specific levels do not. No IDX or crypto use; Edgewise has no option data for IDX.

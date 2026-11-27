@@ -91,3 +91,10 @@ filter test.
 
 ## Used by
 - [[Options Flow]], [[Implied Volatility Skew]], [[VIX Term Structure]], [[VIX]], [[Mean Reversion Extremes]]
+
+## Connections (2026-11-27)
+- **Level shifts:** the mean equity ratio moved from 0.66 to 0.57 across the two Cboe files, so a fixed threshold fails. This is a non-stationary level, which is why the note ranks it against a trailing window. See [[Stationarity and Unit Roots]].
+- **Trials:** 48 cells, none supported. See [[Deflated Sharpe Ratio and Backtest Overfitting]].
+- **Mood vs reversal:** the contrarian reading ("fear is a buy") is a market-wide reversal idea in the same spirit as [[Short-Term Reversal]] (hypothesis, not tested here).
+- **Data:** the signed version needs trade-level data. See [[Market Data Levels (L1 L2 L3)]].
+- **Use:** US only (Cboe volume). Measured: no tradable edge on SPY or QQQ. It cannot back a confluence. No IDX or crypto use.

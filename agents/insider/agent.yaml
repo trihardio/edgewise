@@ -42,7 +42,7 @@ workflow:
 # vault notes this bot reads before it answers, by use (method | context | sizing | evidence | source);
 # the notes of its tools' `notes:` are added on top. Checked by make map.
 knowledge:
-  context: ["IDX", "US", "Crypto"]
+  context: ["IDX", "US", "Crypto", "Market Data Levels (L1 L2 L3)", "High-Volume Return Premium"]
 
 reads_vault:
   - 30-Research/

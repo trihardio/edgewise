@@ -118,3 +118,10 @@ BTC's return, and the gap is negative with the interval excluding zero in both I
 beta x BTC on the way up. Top minus bottom beta quintile, all weeks: -0.61 (-2.15, +1.24) IS, -0.85 (-2.03, +0.43) OOS: no unconditional
 beta payoff (inconclusive). **Verdict:** beta to BTC works as downside leverage, not upside leverage. That is a statement for
 sizing (do not expect beta x BTC in a rally), not for picking.
+
+## Connections (2026-11-27)
+- **Same object, other name:** H5 (residual volatility quintiles) is the [[Idiosyncratic Volatility Puzzle]]. The lottery pattern it found (higher mean, lower hit rate, skewed payoff) is the [[MAX Effect (Lottery Stocks)]] story. Both notes may say more than this one; read them.
+- **Skewed payoff:** a few big winners and many small losers is a fat right tail. See [[Fat Tails and Jarque-Bera]].
+- **Leverage and sizing:** BAB scales each side to beta 1, which is a form of [[Volatility Targeting and Managed Portfolios]].
+- **Power:** 42 out-of-sample months cannot detect a spread under about 3% a month. See [[Deflated Sharpe Ratio and Backtest Overfitting]].
+- **Use:** could back a calmer long book (US) or veto a high-residual-volatility pick. Measured here: no edge on LQ45 or Nasdaq-100, and the residual-volatility sign was opposite to the published one once at 95%. IDX is re-tested in [[2026-11-27 Quant anomalies on IDX]] (check it). Crypto: beta to BTC works as downside leverage only. Do not port.

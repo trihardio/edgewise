@@ -5,7 +5,7 @@ import { EquityChart } from '../components/EquityChart'
 import { MonteCarlo } from '../components/MonteCarlo'
 import { Select } from '../components/Select'
 import { SymbolInput } from '../components/SymbolInput'
-import { GateList, Notice, Seal, Skeleton, VerdictSeal } from '../components/ui'
+import { GateList, Info, Notice, Seal, Skeleton, VerdictSeal } from '../components/ui'
 import { fmtDate, fmtNum, fmtPct, fmtPrice, fmtQty, fmtSigned, tickerOf, tone, verdictWord } from '../lib/format'
 import { setState, useStore } from '../lib/store'
 import { BuildPanel } from '../tester/BuildPanel'
@@ -347,7 +347,7 @@ function Tabs({ bt, tz }: { bt: Backtest; tz: string }) {
           </button>
         ))}
       </div>
-      <div className={tab === 'Overview' ? 'tests-panel is-overview' : 'tests-panel'} role="tabpanel" id={`tests-panel-${at}`} aria-labelledby={`tests-tab-${at}`} tabIndex={0}>
+      <div key={at} className={tab === 'Overview' ? 'tests-panel is-overview' : 'tests-panel'} role="tabpanel" id={`tests-panel-${at}`} aria-labelledby={`tests-tab-${at}`} tabIndex={0}>
         {tab === 'Overview' ? <><Strip bt={bt} /><EquityChart equity={bt.equity} cut={bt.cut} tz={tz} /></>
           : tab === 'Performance summary' ? <ResultsTable bt={bt} /> : tab === 'Monte Carlo' ? <MonteCarlo bt={bt} tz={tz} /> : <TradesTable bt={bt} tz={tz} />}
       </div>
@@ -370,7 +370,7 @@ function Side({ bt, meta, refresh, spec }: { bt: Backtest | undefined; meta: Met
           </button>
         ))}
       </div>
-      <div id="side-panel" role="tabpanel" aria-labelledby={`side-tab-${tab}`}>
+      <div key={tab} id="side-panel" role="tabpanel" aria-labelledby={`side-tab-${tab}`}>
         {tab === 'strategy' ? <StrategyExplain spec={spec} /> : <Evidence bt={bt} meta={meta} refresh={refresh} />}
       </div>
     </aside>
@@ -397,12 +397,11 @@ function Evidence({ bt, meta, refresh }: { bt: Backtest | undefined; meta: Meta;
         </section>
       )}
       <section>
-        <h2 className="label panel-title">Costs assumed</h2>
+        <h2 className="label panel-title">Costs assumed <Info label="What 2× costs means">The 2× costs column doubles fees and slippage.</Info></h2>
         <div className="kv"><span>Fee per buy</span><b className="num">{fmtNum(c.buy_fee_pct, 2)}%</b></div>
         <div className="kv"><span>Fee per sell</span><b className="num">{fmtNum(c.sell_fee_pct, 2)}%</b></div>
         <div className="kv"><span>Slippage per fill</span><b className="num">{fmtNum(c.slippage_bps, 1)} bps</b></div>
         <div className="kv"><span>Lot size</span><b>{lot}</b></div>
-        <p className="side-note mute">The 2× costs column doubles fees and slippage.</p>
       </section>
       <section>
         <h2 className="label panel-title">Exits, all trades</h2>
@@ -414,7 +413,7 @@ function Evidence({ bt, meta, refresh }: { bt: Backtest | undefined; meta: Meta;
       </section>
       <section>
         <h2 className="label panel-title">Vault report</h2>
-        <p className="side-note selectable num tests-path">{bt.report}</p>
+        <p className="side-note selectable num tests-path" title={bt.report}>{bt.report}</p>
         <p className="side-note mute">Ran {fmtDate(bt.ran_at, meta.display_timezone, true)}</p>
       </section>
     </>

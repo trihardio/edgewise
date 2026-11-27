@@ -4,7 +4,7 @@
 // call appears by itself once the US session has closed.
 import { useEffect, useRef, useState } from 'react'
 import { api, useQuery, type BriefCall, type BriefSimulation, type CallRead } from '../api'
-import { Notice, Skeleton } from '../components/ui'
+import { Info, More, Notice, Skeleton } from '../components/ui'
 import { fmtNum } from '../lib/format'
 import { pct, rate, shortDate } from './fmt'
 import { Chip, Section, Tile } from './parts'
@@ -28,11 +28,14 @@ function Read({ r, label }: { r: CallRead; label: string }) {
     <td>
       <span className="bf-call"><Chip tone={tone(r)}>{r.call}</Chip> <b className="num">{rate(r.p_up)}</b> <span className="mute">chance up</span></span>
       <span className="bf-call-note mute">
-        {r.edge
-          ? <>{label}: right <b>{rate(rec.hit, 1)}</b> of {fmtNum(rec.n, 0)} calls since {rec.from.slice(0, 4)} (always saying up: {rate(rec.always_up, 1)}).
-            {r.tier?.hit != null && <> Calls this sure: <b>{rate(r.tier.hit)}</b> of {fmtNum(r.tier.n, 0)}.</>}</>
-          : <>{label}: <b>no edge</b>. Right {rate(rec.hit, 1)} of {fmtNum(rec.n, 0)}, against {rate(rec.always_up, 1)} for always saying up
-            ({gain >= 0 ? '+' : '−'}{fmtNum(Math.abs(gain), 1)} pts, luck alone reaches {rate(mc.luck_95, 1)}). Treat as a coin flip.</>}
+        {r.edge ? <>Right <b>{rate(rec.hit, 1)}</b> of {fmtNum(rec.n, 0)} calls</> : <b>No edge: coin flip</b>}
+        <Info label={`${label}: the measured record`}>
+          {r.edge
+            ? <>{label}: right <b>{rate(rec.hit, 1)}</b> of {fmtNum(rec.n, 0)} calls since {rec.from.slice(0, 4)} (always saying up: {rate(rec.always_up, 1)}).
+              {r.tier?.hit != null && <> Calls this sure: <b>{rate(r.tier.hit)}</b> of {fmtNum(r.tier.n, 0)}.</>}</>
+            : <>{label}: <b>no edge</b>. Right {rate(rec.hit, 1)} of {fmtNum(rec.n, 0)}, against {rate(rec.always_up, 1)} for always saying up
+              ({gain >= 0 ? '+' : '−'}{fmtNum(Math.abs(gain), 1)} pts, luck alone reaches {rate(mc.luck_95, 1)}). Treat as a coin flip.</>}
+        </Info>
       </span>
     </td>
   )
@@ -75,16 +78,24 @@ function Simulation({ onClose }: { onClose: () => void }) {
     <dialog ref={ref} className="bf-dialog" aria-label="IHSG Monte Carlo simulation" onClose={onClose}
       onClick={(e) => { if (e.target === ref.current) ref.current?.close() }}>
       <header className="bf-dialog-head">
-        <h2>IHSG Monte Carlo simulation</h2>
+        <h2>IHSG Monte Carlo simulation
+          {s && <Info label="How the simulation is built">Each simulated day is a real past IHSG day drawn at random, crash days included, scaled to today's
+            volatility ({fmtNum(s.vol_next_pct, 2)}% a day; usual {fmtNum(s.vol_usual_pct, 2)}%). This sizes risk; it does not call direction: its
+            "closes higher" odds sit near 50% by construction, and rerun on the past its 5-session up-or-down guess was right {rate(s.check.hit)} of the
+            time. A shock with no precedent in the {fmtNum(s.window, 0)} sessions since {s.from.slice(0, 4)} is not in the draw. Method: filtered
+            historical simulation (GARCH volatility, real past days as shocks). "Range held before": on {s.check.n} reruns since {s.check.since.slice(0, 4)}, the
+            close 5 sessions later was inside the 9-in-10 range {rate(s.check.inside90)} of the time (target 90%) and inside the half range {rate(s.check.inside50)} (target 50%).</Info>}
+        </h2>
         <button type="button" className="btn btn-quiet btn-sm" onClick={() => ref.current?.close()}>Close</button>
       </header>
       {!s ? (q.error ? <Notice title="The simulation did not run">{q.error.message}</Notice> : <Skeleton h={320} />) : (
         <>
-          <p className="bf-fine selectable">{fmtNum(s.paths, 0)} possible paths for the next {s.days} sessions from {fmtNum(s.close, 2)} ({shortDate(s.date)}).
-            Each day is a real past IHSG day drawn at random, crash days included, scaled to today's volatility
-            ({fmtNum(s.vol_next_pct, 2)}% a day; usual {fmtNum(s.vol_usual_pct, 2)}%).</p>
+          <p className="mute num selectable">{fmtNum(s.paths, 0)} paths · next {s.days} sessions · from {fmtNum(s.close, 2)} ({shortDate(s.date)})</p>
           <Fan s={s} />
-          <p className="bf-fan-key mute" aria-hidden="true"><i className="is-wide" />9 in 10 paths <i className="is-mid" />half the paths <i className="is-median" />middle path <i className="is-path" />30 single paths</p>
+          <p className="bf-fan-key mute" aria-hidden="true">
+            <span><i className="is-wide" />9 in 10 paths</span><span><i className="is-mid" />Half the paths</span>
+            <span><i className="is-median" />Middle path</span><span><i className="is-path" />30 single paths</span>
+          </p>
           <table className="rep-table">
             <caption className="sr-only">Simulated outcomes by sessions ahead</caption>
             <thead><tr><th scope="col" className="bf-left">Sessions ahead</th><th scope="col">Closes higher</th><th scope="col">9-in-10 range</th>
@@ -95,14 +106,11 @@ function Simulation({ onClose }: { onClose: () => void }) {
                 <td className="num dn">{rate(a.down3)}</td><td className="num up">{rate(a.up3)}</td></tr>))}</tbody>
           </table>
           <ul className="rep-tiles">
-            <Tile label={`Touches −5% within ${s.days} sessions`} value={rate(s.touch.down5)} tone="dn" note={`−10%: ${rate(s.touch.down10)} of paths`} />
-            <Tile label={`Touches +5% within ${s.days} sessions`} value={rate(s.touch.up5)} tone="up" />
-            <Tile label="A single −5% session" value={rate(s.crash_day, 1)} note={`somewhere in the path; worst real day in the sample: ${pct(s.worst_seen_pct, 1)}`} />
-            <Tile label="Checked on the past" value={rate(s.check.inside90)} note={`of ${s.check.n} reruns since ${s.check.since.slice(0, 4)}, the close 5 sessions later was inside the 9-in-10 range (should be 90%); half-range: ${rate(s.check.inside50)} (should be 50%)`} />
+            <Tile label="Touches −5%" value={rate(s.touch.down5)} tone="dn" note={`in ${s.days} sessions · −10%: ${rate(s.touch.down10)}`} />
+            <Tile label="Touches +5%" value={rate(s.touch.up5)} tone="up" note={`in ${s.days} sessions`} />
+            <Tile label="A single −5% day" value={rate(s.crash_day, 1)} note={`worst real day: ${pct(s.worst_seen_pct, 1)}`} />
+            <Tile label="Range held before" value={rate(s.check.inside90)} note={`target 90% · half-range ${rate(s.check.inside50)}`} />
           </ul>
-          <p className="mute bf-fine selectable">This sizes risk; it does not call direction. Its "closes higher" odds sit near 50% by construction, and when rerun on the past
-            its 5-session up-or-down guess was right {rate(s.check.hit)} of the time. A shock with no precedent in the {fmtNum(s.window, 0)} sessions since {s.from.slice(0, 4)} is
-            not in the draw. Method: filtered historical simulation (GARCH volatility, real past days as shocks).</p>
         </>
       )}
     </dialog>
@@ -120,24 +128,30 @@ function Body({ c }: { c: BriefCall }) {
     <>
       <p className="sa-do selectable">
         <b>{HORIZON.next}: {live.call} ({rate(live.p_up)} chance of a higher close than {fmtNum(c.close, 2)}).</b>{' '}
-        {c.night_in
-          ? <>The US session of {shortDate(c.us_bar)} is in. Calls this sure were right {live.tier?.hit != null ? rate(live.tier.hit) : rate(m.hit)} of the time since {m.from.slice(0, 4)}.</>
-          : <>This is the 16:30 reading, which has <b>no measured edge</b>. The call that works comes at 08:45, after the US close; the table below shows what it will say for each kind of US night.</>}
+        <Info label="About this reading">
+          {c.night_in
+            ? <>The US session of {shortDate(c.us_bar)} is in. Calls this sure were right {live.tier?.hit != null ? rate(live.tier.hit) : rate(m.hit)} of the time since {m.from.slice(0, 4)}.</>
+            : <>This is the 16:30 reading, which has <b>no measured edge</b>. The call that works comes at 08:45, after the US close; the table below shows what it will say for each kind of US night.</>}
+        </Info>
       </p>
       <table className="rep-table bf-calls">
         <caption className="sr-only">Direction call by horizon, at 16:30 and at 08:45</caption>
         <thead><tr><th scope="col" className="bf-left">Horizon</th><th scope="col" className="bf-left">At 16:30 (after the IDX close)</th>
-          <th scope="col" className="bf-left">At 08:45 (after the US close){c.night_in ? '' : ' · US session not finished: reads as "no news"'}</th></tr></thead>
+          <th scope="col" className="bf-left">At 08:45 (after the US close){c.night_in ? null : <Info label="US session not finished">The US session has not finished, so this column reads as "no news".</Info>}</th></tr></thead>
         <tbody>{c.horizons.map((h) => (
           <tr key={h.key}><th scope="row" className="bf-left">{HORIZON[h.key]}</th>
             <Read r={h.evening} label="Out-of-sample" /><Read r={h.morning} label="Out-of-sample" /></tr>))}</tbody>
       </table>
       <ul className="rep-tiles">
-        <Tile label="Best honest hit rate" value={rate(m.hit, 1)} note={`next session at 08:45, ${fmtNum(m.n, 0)} calls ${m.from.slice(0, 4)}–${m.to.slice(0, 4)}; Monte Carlo range ${rate(mc.interval[0], 1)} to ${rate(mc.interval[1], 1)}`} />
-        <Tile label="Always saying up" value={rate(m.always_up, 1)} note={`the bar to beat; luck alone reaches ${rate(mc.luck_95, 1)} in 1 run of 20`} />
+        <Tile label="Best honest hit rate" value={rate(m.hit, 1)} note={`at 08:45, ${fmtNum(m.n, 0)} calls`}
+          info={`Next session at 08:45, ${fmtNum(m.n, 0)} calls ${m.from.slice(0, 4)}–${m.to.slice(0, 4)}; Monte Carlo range ${rate(mc.interval[0], 1)} to ${rate(mc.interval[1], 1)}.`} />
+        <Tile label="Always saying up" value={rate(m.always_up, 1)} note="the bar to beat"
+          info={`Luck alone reaches ${rate(mc.luck_95, 1)} in 1 run of 20.`} />
         {m.tiers.filter((t) => t.hit !== null && t.edge >= 0.1).map((t) => (
-          <Tile key={t.edge} label={`When ${fmtNum(50 + t.edge * 100, 0)}% sure or more`} value={rate(t.hit)} note={`${rate(t.share)} of days (${fmtNum(t.n, 0)} calls)`} />))}
-        <Tile label="Days that moved 2% or more" value={rate(m.big_days.hit)} note={`${fmtNum(m.big_days.n, 0)} such days; ${rate(m.big_days.down_share)} of them were falls`} />
+          <Tile key={t.edge} label={`${fmtNum(50 + t.edge * 100, 0)}% sure or more`} value={rate(t.hit)} note={`${rate(t.share)} of days · ${fmtNum(t.n, 0)} calls`}
+            info={`When ${fmtNum(50 + t.edge * 100, 0)}% sure or more: right ${rate(t.hit)} of the time, on ${rate(t.share)} of days (${fmtNum(t.n, 0)} calls).`} />))}
+        <Tile label="Days moving 2%+" value={rate(m.big_days.hit)} note={`${fmtNum(m.big_days.n, 0)} days · ${rate(m.big_days.down_share)} falls`}
+          info={`Days that moved 2% or more: ${fmtNum(m.big_days.n, 0)} such days; ${rate(m.big_days.down_share)} of them were falls.`} />
       </ul>
       {next.if_night && (
         <p className="bf-fine selectable"><b>If the US closes:</b>{' '}
@@ -154,12 +168,13 @@ function Body({ c }: { c: BriefCall }) {
         <p className="mute bf-fine selectable">A shock that starts in Jakarta or mid-session is in no overnight number{miss ? <> ({miss.date}: {pct(miss.move_pct, 1)} with the model at {rate(miss.p_up)} up)</> : null}.
           Falls that start abroad are usually caught.</p>
       </details>
-      <p className="mute bf-fine selectable">
-        A 99% hit rate is not reachable on daily direction, here or anywhere: the model is right about 6 days in 10 at 08:45 and no better than a coin at 16:30, and it says so
-        instead of forcing a call. Method: one logistic model per horizon, refitted yearly on earlier data only; features and settings were chosen on 2010–2019 and the figures
-        above are 2020 onward, read once. The 08:45 call works through the opening gap, so it is knowledge for the open, not a trade from yesterday's close.
-        Not in the model (no free daily data): coal, palm oil, nickel, Bank Indonesia decisions, intraday order flow.
-      </p>
+      <More label="Method and limits">
+        <p>A 99% hit rate is not reachable on daily direction, here or anywhere: the model is right about 6 days in 10 at 08:45 and no better than a coin at 16:30, and it says so
+          instead of forcing a call.</p>
+        <p>Method: one logistic model per horizon, refitted yearly on earlier data only; features and settings were chosen on 2010–2019 and the figures
+          above are 2020 onward, read once. The 08:45 call works through the opening gap, so it is knowledge for the open, not a trade from yesterday's close.</p>
+        <p>Not in the model (no free daily data): coal, palm oil, nickel, Bank Indonesia decisions, intraday order flow.</p>
+      </More>
     </>
   )
 }
@@ -168,10 +183,11 @@ export function CallSection() {
   const q = useQuery<BriefCall>('brief:call', api.briefCall, 15 * 60_000)
   const [sim, setSim] = useState(false)
   return (
-    <Section title="IHSG call" aside={q.data ? `after the ${shortDate(q.data.date)} close · bullish or bearish, with the measured hit rate` : 'bullish or bearish, with the measured hit rate'}>
+    <Section title="IHSG call" aside={q.data ? `after the ${shortDate(q.data.date)} close` : undefined}
+      info="Bullish or bearish for the next session, the one after and the next five, each with the measured out-of-sample hit rate.">
       {q.data ? <Body c={q.data} /> : q.error
         ? <Notice title="The call did not load" action={<button type="button" className="btn btn-quiet btn-sm" onClick={q.refresh}>Try again</button>}>{q.error.message}</Notice>
-        : <Skeleton h={220} />}
+        : <div className="bf-skel">{[0, 1, 2, 3].map((i) => <Skeleton key={i} h={i ? 36 : 28} />)}</div>}
       <p><button type="button" className="btn btn-sm" onClick={() => setSim(true)}>View IHSG Monte Carlo simulation</button></p>
       {sim && <Simulation onClose={() => setSim(false)} />}
     </Section>

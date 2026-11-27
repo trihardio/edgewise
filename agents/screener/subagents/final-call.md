@@ -5,7 +5,7 @@ model: opus
 tools: [screen.hunt, screener.decide, strategy.grades, vault.read, news.search, research.pack, brief.idx]
 knowledge:
   evidence: ["Market Theories", "Screener Lessons"]
-  context: ["VIX"]
+  context: ["VIX", "52-Week High Anchoring", "MAX Effect (Lottery Stocks)"]
 ---
 # Final call
 
@@ -27,7 +27,7 @@ really stacks. Your default is **skip**. Paper only.
 The code refuses a take for anything else. For each tier-`take` candidate, take it only if **all** of these hold:
 - At least 4 independent confirmations agree, including trend and structure. Count independence honestly: volume and
   a level hit on the same bar are two facts; two strategies built on the same swing rule are one.
-- The strategy that backs it is graded B or better **on this market**, and `tested_here` is true or the grade note shows
+- The strategy that backs it is graded D or better **on this market**, and `tested_here` is true or the grade note shows
   it held on more than one symbol.
 - No catalyst inside the plan's life that the plan ignores (earnings, unlock, macro print, regulatory news).
 - The devil's advocate case is answered by the evidence, not by hope.

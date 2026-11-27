@@ -243,3 +243,7 @@
 .tl-emojis button[aria-current='true'] { background: var(--active); }
 .td-box { display: grid; gap: var(--s3); width: min(360px, 86vw); padding: var(--s4); }
 .td-act { display: flex; justify-content: flex-end; gap: var(--s2); }
+.dfp-check { display: flex; align-items: center; gap: var(--s2); }
+.td-box.dfp { width: min(420px, 90vw); }
+.dfp-grid { display: grid; grid-template-columns: 1fr 210px; gap: var(--s2) var(--s3); align-items: center; }
+.dfp-note { font-size: var(--text-sm); }

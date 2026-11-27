@@ -112,6 +112,20 @@ def cmd_backtest(a: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_breadth(a: argparse.Namespace) -> int:
+    """Rebuild the market-breadth table the DSL function `breadth(n)` reads (free daily bars, no AI, about 2 minutes)."""
+    from edgewise.data import breadth
+
+    try:
+        out = breadth.build(a.market)
+    except Exception as e:  # noqa: BLE001 - network and provider errors: say it, leave the old table
+        print(f"breadth: {e}", file=sys.stderr)
+        return 1
+    print(f"{out['file']}: {out['stocks']} stocks, {out['sessions']} sessions, last {out['last']} · above 20-day "
+          f"{out['above20']:.0%} · 50-day {out['above50']:.0%} · 200-day {out['above200']:.0%}")
+    return 0
+
+
 def cmd_pumps(a: argparse.Namespace) -> int:
     """List likely pump-and-dumps from the IDX Brief's cached daily bars and save them for the pump reviewer."""
     from edgewise.backtest import pumps
@@ -236,6 +250,14 @@ def cmd_news(a: argparse.Namespace) -> int:
 def cmd_fundamentals(a: argparse.Namespace) -> int:
     from edgewise.data import fundamentals
     print(json.dumps(fundamentals.get(a.symbol), indent=1, ensure_ascii=False, default=str))
+    return 0
+
+
+def cmd_sectors(a: argparse.Namespace) -> int:
+    """IDX sector weights, contributions to the market return, variance shares and breadth (no AI)."""
+    from edgewise.core.jsonsafe import sanitize
+    from edgewise.quant import sectors
+    print(json.dumps(sanitize(sectors.build()), indent=1, ensure_ascii=False, default=str))
     return 0
 
 
@@ -425,6 +447,10 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("--min-trades", type=int, default=30)
     s.set_defaults(fn=cmd_improve)
 
+    s = sub.add_parser("breadth", help="no AI: rebuild the market-breadth table for the DSL function breadth(n)")
+    s.add_argument("--market", choices=["idx"], default="idx")
+    s.set_defaults(fn=cmd_breadth)
+
     s = sub.add_parser("pumps", help="no AI: the IDX stocks the pump rule flags most (input for the pump reviewer bot)")
     s.add_argument("--days", type=int, default=120)
     s.add_argument("--top", type=int, default=30)
@@ -462,6 +488,8 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("symbol")
     s.set_defaults(fn=cmd_fundamentals)
 
+    s = sub.add_parser("sectors", help="IDX sector contribution to the market: weights, contributions, variance shares, breadth (no AI)")
+    s.set_defaults(fn=cmd_sectors)
     s = sub.add_parser("range", help="next session's high-low range forecast (out of sample, no AI); with --equity, "
                                      "the position size under config/risk.yaml")
     s.add_argument("asset", help="NQ | NDX | ES | SPX | RTY | GC | CL | BTC | IHSG")

@@ -5,7 +5,7 @@ model: sonnet
 tools: [news.search, vault.read, pf.journal]
 knowledge:
   evidence: ["Market Theories", "Strategy Grades", "2026-11-24 IDX Brief day-by-day"]
-  context: ["Inducement", "Exhaustion", "Absorption"]
+  context: ["Inducement", "Exhaustion", "Absorption", "Fat Tails and Jarque-Bera", "Deflated Sharpe Ratio and Backtest Overfitting"]
   method: ["Probability and Statistics for Trading"]
 ---
 # Devil's Advocate

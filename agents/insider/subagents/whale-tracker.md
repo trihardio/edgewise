@@ -4,7 +4,7 @@ description: Large wallets and transfers for a token — who is accumulating or 
 model: haiku
 tools: [onchain.transfers, onchain.wallet, onchain.holders]
 knowledge:
-  context: ["Crypto"]
+  context: ["Crypto", "Market Data Levels (L1 L2 L3)"]
 ---
 # Whale Tracker
 

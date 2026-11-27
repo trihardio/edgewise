@@ -45,6 +45,10 @@ CALLS = [
     "trendline('up', 5)", "trendline('down', 3)",
     # harmonic and AB=CD zones (ta/harmonic.py)
     "harmonic_zone('bull', 3)", "harmonic_zone('bear', 3)", "abcd('bull', 3)", "abcd('bear', 3)",
+    # market context (data/breadth.py; its timing has its own tests in test_breadth.py)
+    "breadth(50)", "vratio(close, 5, 120)", "autocorr(close, 60, 1)",
+    # per-stock context (data/foreign.py; its timing has its own tests in test_foreign.py)
+    "foreign_net(20)", "foreign_buy_days(20)",
 ]
 
 

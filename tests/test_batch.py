@@ -287,6 +287,22 @@ def test_a_job_where_every_stock_fails_ends_in_error(sandbox, monkeypatch):
     assert job["report"] and batch.get_job(job["job_id"])["status"] == "error"  # failures get a note too
 
 
+def test_a_source_outage_stops_the_batch_instead_of_asking_every_stock(sandbox, monkeypatch):
+    from edgewise.data.market import SourceDown
+    asked: list[str] = []
+
+    def load(symbol, tf, start=None, end=None, use_cache=True):
+        asked.append(symbol)
+        time.sleep(0.05)  # a real refusal takes a round trip; the cancel lands inside it
+        raise SourceDown("Yahoo refused or could not be reached (YFRateLimitError)")
+    monkeypatch.setattr(batch, "load_ohlcv", load)
+    universe = [(f"IDX:A{i:03d}", "") for i in range(200)]
+    job = wait(batch.start_job(load_spec(SPEC), "swing", universe, "custom"))
+    assert job["status"] == "error" and job["error"].startswith("Stopped after 0 of 200 stocks: Yahoo refused")
+    assert len(asked) <= 3 * batch.MAX_WORKERS  # the queued stocks were cancelled, not fetched
+    assert job["finished"]
+
+
 def test_a_crash_in_the_worker_is_reported_not_lost(sandbox, monkeypatch):
     feed(monkeypatch, {"IDX:AAA": daily("AAA")})
     monkeypatch.setattr(batch, "summarize", lambda *a, **k: 1 / 0)
@@ -519,3 +535,11 @@ def test_dead_worker_ends_the_job(sandbox):
     assert batch.get_job("bbbbbbbbbbbb")["status"] == "running"
     assert batch.get_job("cccccccccccc")["status"] == "running"
     assert batch.get_job("dddddddddddd")["status"] == "error"
+
+
+def test_trade_records_carry_the_confluence_score_when_present():
+    t = pd.DataFrame({"entry_time": [pd.Timestamp("2025-01-06", tz="UTC")], "exit_time": [pd.Timestamp("2025-01-08", tz="UTC")],
+                      "entry": [100.0], "exit": [105.0], "stop": [97.0], "qty": [100], "pnl": [500.0], "r": [1.6],
+                      "bars": [2], "reason": ["target"], "score": [3.0]})
+    assert batch.trade_records(t, "IDX:X", 1e9)[0]["score"] == 3.0
+    assert batch.trade_records(t.drop(columns="score"), "IDX:X", 1e9)[0]["score"] is None

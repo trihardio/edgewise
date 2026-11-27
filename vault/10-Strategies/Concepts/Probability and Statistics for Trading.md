@@ -75,3 +75,10 @@ Returns or trade lists; any market.
 
 ## Used by
 - Every backtest report (`vault/40-Backtests/`), walk-forward and the Monte Carlo tab.
+
+## Connections (2026-11-27)
+- **The test toolkit:** the shape, memory and trend tests now have their own notes. Start at [[Time-Series Tests for Trading]]: [[Fat Tails and Jarque-Bera]], [[Autocorrelation and Ljung-Box]], [[Stationarity and Unit Roots]], [[Variance Ratio and Hurst]], [[Cointegration and Pairs]].
+- **Fat tails beyond BTC:** the measured table here is BTC only. For IDX, all 165 liquid stocks reject normality (median excess kurtosis 6.8, IHSG 13.5) in [[2026-11-27 Time-series tests on IDX]].
+- **Independence:** the Monte Carlo shuffle assumes trades are independent. In [[2026-11-27 Time-series tests on IDX]], real-order drawdowns sit above the shuffle's 95th percentile for five IDX strategies, so read the block-bootstrap figure and treat it as a floor.
+- **Multiple testing:** the deflated Sharpe ratio is now its own note: [[Deflated Sharpe Ratio and Backtest Overfitting]]. Related: [[Kelly Criterion]], [[Triple Barrier and Meta-Labeling]].
+- **Use:** backs or vetoes every claim in every market through `backtest_gates`. Measured (BTC table here; IDX in [[2026-11-27 Time-series tests on IDX]]).

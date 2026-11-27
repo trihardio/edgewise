@@ -65,3 +65,9 @@ paid up, not what happens next (one case study is not a backtest).
 ## Sources
 Cboe Volatility Insights, "The VIX Index Decomposition", 2025-08-01 (PDF provided by Rassam; web post read
 2026-11-25).
+
+## Connections (2026-11-27)
+- **Wings are the tails:** the downside-convexity factor is the price of far puts, the part of the surface that prices fat tails. See [[Fat Tails and Jarque-Bera]].
+- **One case is not a test:** two worked days are an illustration. A rule built from them would need the checks in [[Deflated Sharpe Ratio and Backtest Overfitting]].
+- **Related:** [[Gamma Exposure (GEX)]] is another dealer-positioning view from the same option surface.
+- **Use:** context for US index reads (who paid up). Status: not reproducible on free data and not measured. It cannot back or veto a trade. No IDX use.

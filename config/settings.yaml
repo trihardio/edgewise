@@ -2,7 +2,7 @@
 # Global settings. Bots read this; edit freely.
 # ─────────────────────────────────────────────────────────────
 app:
-  name: Edgewise
+  name: Lemma
   display_timezone: Asia/Kuala_Lumpur   # what you see; storage is always UTC
   base_currency: IDR                    # portfolio reporting currency (USD assets converted)
 

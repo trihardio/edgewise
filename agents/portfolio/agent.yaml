@@ -33,7 +33,8 @@ workflow:
 # vault notes this bot reads before it answers, by use (method | context | sizing | evidence | source);
 # the notes of its tools' `notes:` are added on top. Checked by make map.
 knowledge:
-  method: ["Portfolio Rules"]
+  method: ["Portfolio Rules", "Cointegration and Pairs"]
+  sizing: ["Volatility Targeting and Managed Portfolios", "Kelly Criterion", "Fat Tails and Jarque-Bera"]
 
 reads_vault:
   - 60-Portfolio/

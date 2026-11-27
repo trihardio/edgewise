@@ -104,3 +104,10 @@ A better dataset would be point-in-time consensus and actual (I/B/E/S), which is
 ## Used by
 - Context for `strategies/nasdaq-gap-drift.yaml` (a PEAD proxy). No detector in the DSL yet.
 - Related: [[Quality and Profitability]], [[Valuation Ratios]].
+
+## Connections (2026-11-27)
+- **Event gaps are tails:** the note's advice (earnings dates are event risk) fits fat tails. See [[Fat Tails and Jarque-Bera]].
+- **Dependence in events:** events in the same quarter share one market, so the test resamples whole quarters. That is a response to the dependence [[Autocorrelation and Ljung-Box]] looks for.
+- **Close relatives:** the reaction-day gap on heavy volume relates to [[High-Volume Return Premium]]. The small 5-day tail after the reaction day (variant C) is a short-horizon continuation, the opposite of [[Short-Term Reversal]] (hypothesis; not measured against it here).
+- **Trials:** 55 cells, one or two significant by chance. See [[Deflated Sharpe Ratio and Backtest Overfitting]].
+- **Use:** the surprise sign cannot back a long on large US stocks (measured: no edge in variants A and B). Use earnings dates as an event veto on holding through a report. Market: US (Nasdaq). IDX has no equivalent test here; do not port.

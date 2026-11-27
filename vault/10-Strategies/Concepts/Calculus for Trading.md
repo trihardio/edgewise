@@ -64,3 +64,9 @@ None for the maths; option chains for real Greeks (Edgewise has no options data 
 
 ## Used by
 - Trade Planner position-sizer (risk per trade, R multiples); future options work.
+
+## Connections (2026-11-27)
+- **Kelly:** the f* formulas here are the base of [[Kelly Criterion]]. The note's own warning is that estimated inputs over-bet, and `risk.yaml` caps risk per trade at 1.0%, which wins over Kelly.
+- **Volatility sizing:** f* = mu / sigma^2 is a leverage rule that falls as volatility rises. That is the idea behind [[Volatility Targeting and Managed Portfolios]]. Whether it adds return is disputed (see [[Range Forecast]]); Edgewise claims better stops, not more return.
+- **Estimation error:** mu is the hard input. [[Probability and Statistics for Trading]] shows BTC's mean day at t = 1.30 after nine years. Plugging that mu into Kelly would be mostly noise.
+- **Use:** Kelly is a ceiling that can veto a large size, never a reason to size up. Any market. Status: the maths is checked (worked example); the sizing rule is not backtested in Edgewise.

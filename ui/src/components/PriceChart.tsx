@@ -12,6 +12,7 @@ import { draw, drawingsOf, resetTransient } from '../chart/drawings'
 import { barAt } from '../chart/geometry'
 import { attachInput } from '../chart/input'
 import { Legend } from '../chart/Legend'
+import { DeltaFlowPrimitive } from '../chart/deltaflow'
 import { INDICATORS, prefs, type ChartType } from '../chart/prefs'
 import { DrawingsPrimitive, readPalette, type Env } from '../chart/primitive'
 import { TvPrimitive } from '../chart/tvdrawings'
@@ -99,6 +100,7 @@ interface Layers {
   markers: ISeriesMarkersPluginApi<Time> | null
   prim: DrawingsPrimitive
   tv: TvPrimitive // the drawings copied from TradingView, read-only, under the trader's own
+  dfp: DeltaFlowPrimitive // the Delta Flow Profile, under the candles
   hlines: Map<string, IPriceLine>
 }
 
@@ -121,6 +123,7 @@ function PriceChartImpl({ meta, symbol, tf }: { meta: Meta; symbol: string; tf: 
   const type = prefs.use((p) => p.type)
   const volumeOn = prefs.use((p) => p.volume)
   const indIds = prefs.use((p) => p.indicators)
+  const dfp = prefs.use((p) => p.dfp)
   const indKey = indIds.join(',')
   const tool = draw.use((s) => s.tool)
   const scale = useUi((u) => u.scale)
@@ -196,7 +199,7 @@ function PriceChartImpl({ meta, symbol, tf }: { meta: Meta; symbol: string; tf: 
     // volume sits in the bottom 20% on its own scale, drawn first so candles and lines stay on top
     const volume = c.addSeries(HistogramSeries, { priceFormat: { type: 'volume' }, priceScaleId: '', lastValueVisible: false, priceLineVisible: false })
     volume.priceScale().applyOptions({ scaleMargins: { top: 0.8, bottom: 0 } })
-    const L: Layers = { chart: c, main: null, volume, inds: new Map(), markers: null, prim: new DrawingsPrimitive(env, readPalette(cssVar)), tv: new TvPrimitive(() => env.candles()), hlines: new Map() }
+    const L: Layers = { chart: c, main: null, volume, inds: new Map(), markers: null, prim: new DrawingsPrimitive(env, readPalette(cssVar)), tv: new TvPrimitive(() => env.candles()), dfp: new DeltaFlowPrimitive(() => env.candles(), { text: cssVar('--text-1'), up: cssVar('--up'), down: cssVar('--down'), accent: cssVar('--accent') }), hlines: new Map() }
     layers.current = L
     document.fonts.ready.then(() => layers.current?.chart.applyOptions({ layout: { fontFamily: font } }))
 
@@ -301,6 +304,7 @@ function PriceChartImpl({ meta, symbol, tf }: { meta: Meta; symbol: string; tf: 
     L.hlines.clear()
     const main = addMain(L.chart, type)
     main.setSeriesOrder(1) // above the volume, below the indicator lines
+    main.attachPrimitive(L.dfp)
     main.attachPrimitive(L.tv)
     main.attachPrimitive(L.prim)
     L.markers = createSeriesMarkers(main, [])
@@ -313,6 +317,9 @@ function PriceChartImpl({ meta, symbol, tf }: { meta: Meta; symbol: string; tf: 
     const d = tvq.data?.symbol === symbol ? tvq.data : null
     layers.current?.tv.set(d?.shapes ?? [], d?.mintick ?? null)
   }, [tvq.data, symbol, gen])
+
+  // ── the Delta Flow Profile follows its settings; the candles are read when it paints ──
+  useEffect(() => { layers.current?.dfp.set(dfp) }, [dfp, gen])
 
   // ── volume on or off ──
   useEffect(() => {

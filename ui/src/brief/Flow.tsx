@@ -1,5 +1,6 @@
 // Brief sections about money: foreign flow (a proxy, filled in later) and market breadth.
 import type { Brief } from '../api'
+import { Info } from '../components/ui'
 import { BarChart } from '../desk/ReportVisuals'
 import { fmtNum } from '../lib/format'
 import { dir, rupiah, shortDate } from './fmt'
@@ -34,8 +35,10 @@ function Brokers({ b }: { b: NonNullable<NonNullable<Brief['foreign']>['brokers'
   return (
     <section className="rep-card" aria-label="Most active brokers">
       <header className="rep-card-head">
-        <h3>Most active brokers</h3>
-        <span className="mute">whole market · buys + sells · {fmtNum(b.firms, 0)} firms</span>
+        <h3>Most active brokers
+          <Info label="What this table is">Not top buys and top sells: the exchange's public file gives each broker one total, buys and sells together.
+            Which side a broker was on, and broker flow per stock, need a broker login or a paid feed.</Info></h3>
+        <span className="mute">whole market · {fmtNum(b.firms, 0)} firms</span>
       </header>
       <table className="rep-table">
         <thead>
@@ -55,10 +58,6 @@ function Brokers({ b }: { b: NonNullable<NonNullable<Brief['foreign']>['brokers'
           ))}
         </tbody>
       </table>
-      <p className="mute bf-fine selectable">
-        Not top buys and top sells: the exchange's public file gives each broker one total, buys and sells together.
-        Which side a broker was on, and broker flow per stock, need a broker login or a paid feed.
-      </p>
     </section>
   )
 }
@@ -76,7 +75,7 @@ export function ForeignSection({ brief }: { brief: Brief }) {
   const recent = [...f.history].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 10)
   const money = (v: number) => rupiah(v, { sign: true, approx: true })
   return (
-    <Section title="Foreign flow" aside="≈ a proxy: foreign shares × close, not broker-reported value" bare>
+    <Section title="Foreign flow" aside="≈ proxy" info="Foreign flow is a proxy: foreign shares × close, not broker-reported value." bare>
       <ul className="rep-tiles">
         <Tile label="Buy" value={rupiah(f.buy, { approx: true })} />
         <Tile label="Sell" value={rupiah(f.sell, { approx: true })} />
@@ -128,7 +127,7 @@ export function BreadthSection({ brief }: { brief: Brief }) {
         <Tile label="Value traded" value={rupiah(b.value)}
           note={`${fmtNum(rel, 2)}× its 20-session average (${rel < 1 ? 'below' : 'above'} average)`} />
         <Tile label="Accumulation vs distribution" value={`${fmtNum(b.accumulation, 0)} vs ${fmtNum(b.distribution, 0)}`}
-          note="stocks by money-flow label, estimated from daily bars" />
+          info="Stocks by money-flow label, estimated from daily bars." />
       </ul>
     </Section>
   )

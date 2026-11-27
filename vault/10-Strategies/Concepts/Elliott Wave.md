@@ -43,6 +43,19 @@ Which wave you are in is the whole debate. Two analysts with the same rules ofte
 counts are revised as price moves. Diagonals, extensions, truncations and complex corrections (flats, triangles,
 combinations) add exceptions.
 
+## Added 2026-11-26: the A-B-C-D-E count in the paid reports
+Three of the reports in [[Analyst Report Playbook]] label swings A to E along a rising support line and buy "D" for a
+move to "E" (GJTL May 2024, WIFI March 2026) or number 1-2-3 with forward arrows (INOV, VIVA). Notes from the read:
+- In Elliott's rules A-B-C-D-E is a **triangle**, a sideways correction of five overlapping legs. The reports use the
+  letters on a trending zigzag with a projected new high at E, which is not that pattern. The labels are a naming of
+  swings, not a rule that can be tested.
+- The WIFI report gave three different values for the same count between pages (D at 2,230 and at 1,945; E at 3,430,
+  4,690 and 2,450). A count that changes between pages gives no level.
+- Outcome: WIFI was stopped out inside its window while the index fell 21%; GJTL was still open and positive at the
+  end of its horizon and stopped later ([[2026-11-26 Scorecard of the reference reports' calls]]).
+- The usable part is the pair the WIFI report did state: a confirmation level (a close above the 50% retracement)
+  and an invalidation level (a close below the wave's start).
+
 ## Pitfalls
 - **Hindsight:** the last pivot is only confirmed once the zigzag reverses by x%. Any "wave 5 complete" signal is late by
   that move.

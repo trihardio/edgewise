@@ -96,3 +96,10 @@ Lead with what decides the trade. Leave out what you did not measure.
 - **Insider & On-chain Desk:** `verdict` on the flow. `metrics`: net flows, holder concentration. `checks`: rug-risk items
   (mint authority, LP lock, dev wallets) or insider rules.
 
+
+## What a stock report must not skip (added 2026-11-26, vault note [[Analyst Report Playbook]])
+- **Where the profit came from** before any P/E: operations, associates, one-off items. A P/E on a one-off is a trap.
+- **Claims ahead of the shareholder**: liabilities against market value, owners' equity (not total equity).
+- **Story against fact**: every tempting claim sits beside the number that tests it.
+- **What changes the view** and **what to check in the next report**, with numbers.
+- A target belongs to a scenario with a condition. A connection is worth nothing until it is in revenue or cash.

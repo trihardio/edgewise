@@ -251,7 +251,7 @@ Panels are square (0px). Controls (buttons, inputs, segmented buttons, pills, ta
 - **Shape:** 4px radius, 34px tall (28px small), 600 weight, 16px side padding.
 - **Primary:** `accent` fill with `on-accent` text. Hover `accent-hover`, press `accent-press`. Disabled falls to `hover` fill and `mute` text.
 - **Quiet:** 1px `line-strong` border, `text-1` text, 500 weight; hover `hover`, press `active`.
-- **Press:** every pressable control scales to 0.97 on press (`--press`). State changes take 140ms on a strong ease-out.
+- **Press:** every pressable control scales to 0.97 on press (`--press`). State changes take 140ms on a strong ease-out. The full motion scale is under Motion below.
 
 ### Segmented control
 - Buttons with 5px by 9px padding, `text-2` text; hover `hover`; pressed (`aria-pressed`) `active` with `text-1`.
@@ -261,7 +261,7 @@ Panels are square (0px). Controls (buttons, inputs, segmented buttons, pills, ta
 - **Focus:** the border turns `accent` (no outline). **Hover:** `line-hover`. **Error:** `down` border via `aria-invalid`.
 
 ### Navigation
-- **Sidebar:** 44 by 46px items, 9.5px labels under icons, `text-2` at rest, `hover` fill on hover. The current section is a solid `accent` block with `on-accent` text. The usage ring in `claude` sits at the foot.
+- **Sidebar:** 48 by 46px items, 9.5px labels under icons, `text-2` at rest, `hover` fill on hover. The current section is a solid `accent` block with `on-accent` text. The usage ring in `claude` sits at the foot.
 - **Top bar:** `chrome` ground, brand disc and name, a 220px search field, 34px toolbar buttons and the "Paper only" badge.
 
 ### Tables
@@ -279,6 +279,22 @@ Panels are square (0px). Controls (buttons, inputs, segmented buttons, pills, ta
 ### Notices and skeletons
 - Notices are left-aligned, 46ch max, a 16px bold heading over `mute` body. Loading uses a pulsing `hover` skeleton.
 
+## Motion
+
+Set by Rassam on 2026-11-27 (Decision Log D-083): smooth and quick, small things at half a second or less, large moments under one second. The scale lives in `ui/src/styles/tokens.css`; the shared rules live in `ui/src/styles/base.css`.
+
+- **Scale:** `--fast` 140ms (hover, press, colour), `--dur-pop` 180ms (menus, popovers, the tab rule), `--dur-pane` 240ms (a screen or a tab panel arriving, tables and notices fading in where a skeleton stood), `--dur-overlay` 320ms (dialogs), `--dur-lead` 560ms (the equity curve drawing in from the left).
+- **Curves:** `--ease` (strong ease-out) for anything that arrives or answers a press; `--ease-in-out` for something that travels. Never ease-in.
+- **Properties:** transform, opacity and clip-path only.
+- **Arrivals:** a screen and a tab panel rise 6px and fade in. Menus, popovers and dialogs grow from 0.97 at their top edge and leave in 140ms. The symbol search opens from the keyboard all day and stays instant.
+- **Tabs:** one tab bar for every screen (`[role='tab']` in `base.css`). The selected tab is marked by its ink and a red rule that draws in under the word; the weight never changes, so the bar does not shift.
+- **Authored moment:** the gate seals stamp in sequence, 90ms apart, each landing at 1.4 scale and settling as it fills.
+
+### Named Rules
+**The Move, Never Delete Rule (D-085).** A panel shows at most one sentence of prose. Method, sources and caveats go behind `Info` (a small button that opens a popover) or `More` (a fold opened in place), both in `ui/src/components/ui.tsx`. A tile has a label of at most four words, its value and one short note. Risk text on a plan (invalidation, the case against) is never folded away entirely.
+
+**The Still Data Rule.** Rows, prices and chart marks never move for effect. Motion belongs to the frame around the data: panes, menus, seals.
+
 ## Do's and Don'ts
 
 ### Do:
@@ -287,7 +303,7 @@ Panels are square (0px). Controls (buttons, inputs, segmented buttons, pills, ta
 - **Do** set up numbers as tabular digits and give each panel one large figure.
 - **Do** pair every seal, pill and colour change with a word.
 - **Do** keep panels flat and square, split by the 1px `ground` seam.
-- **Do** use 140ms on `--ease` for state changes and scale pressables to 0.97 on press. Nothing animates on entry. Reduced motion collapses all of it.
+- **Do** use the motion scale in `tokens.css` (see Motion): 140ms for state changes, 180ms for menus and tab marks, 240ms for a screen or tab panel arriving, 320ms for dialogs, 560ms for the one large moment. Scale pressables to 0.97 on press. Data never moves for effect. Reduced motion collapses all of it.
 
 ### Don't:
 - **Don't** add any control that places, sends or submits an order. Live execution is off.

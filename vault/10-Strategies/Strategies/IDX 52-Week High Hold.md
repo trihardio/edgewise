@@ -118,3 +118,67 @@ Rule set before the test: keep v4 only if it is better in-sample. LQ45, daily, c
 v4 was worse in-sample, so it is rejected (`strategies/idx-52w-high-hold-v4.yaml`, status rejected). Its better
 out-of-sample number is not a reason to keep it: choosing on the out-of-sample period would turn it into in-sample.
 v3 stays the current version: positive out of sample on LQ45, 5 of 6 gates, short of the 100-trade gate (88).
+
+## v5 tried and not kept (2026-11-26)
+Asked: less drawdown and no -30% losers, judged on All IDX (swing). Base v4 on All IDX (job 041dd90441f6, a re-run that
+matched 6f5800824155): 423 OOS trades, +0.41R, PF 1.65, drawdown 27.9% (gate 25%), 5 of 6 gates. Stop-outs average
+-12.7% (170 trades), gaps through the stop -18.9% (18); trades held 1-5 sessions -0.99R (103), 2026 entries -0.26R (150).
+
+| Version | Change | OOS trades | Expectancy | PF | Drawdown | Gates | Job |
+|---|---|---|---|---|---|---|---|
+| v4 | (base) | 423 | +0.41R | 1.65 | 27.9% | 5/6 | 041dd90441f6 |
+| v5a | 20-day value ≥ Rp 5 bn + stop capped at 10% | 238 | +0.22R | n/a | 29.4% | 5/6 | 719f5f0ef0fa |
+| v5 | 20-day value ≥ Rp 5 bn only | 236 | +0.17R | 1.26 | 30.7% | 4/6 | 3b7649ec9ab7 |
+
+What we learned:
+- The batch report's "liquid only (≥ 5 bn)" line (+0.62R) is not a tradeable filter: a causal 20-day value filter at
+  entry gives +0.17R. Do not build filters from that summary line.
+- Capping the stop at 10% raised the share of trades stopped within 5 sessions (24% → 31%): the early losers fail on
+  direction, not on stop width. Smaller % losses need a different entry, not a tighter stop.
+- The drawdown lives in the 2026 entry cluster. The next real test is a market-regime filter (IHSG above its 200-day),
+  which needs a new DSL function for an index series. `strategies/idx-52w-high-hold-v5.yaml` = status rejected.
+- Two OOS looks on All IDX in this round: selection bias applies to anything chosen from them.
+
+## v6: back to v4, skip entries with ATR above 6% of price (2026-11-26)
+`strategies/idx-52w-high-hold-v6.yaml`. Built on v4, not v5. v5 archived (Save: replace;
+`data/cache/strategy-trash/idx-52w-high-hold-v5-20261126-034512.yaml`).
+
+Why v5 failed: the batch's value bucket is each stock's median value traded over its last 60 sessions
+(`src/edgewise/backtest/batch.py:215`), not at entry. Filtering on value at entry dropped small caps that later became
+liquid by rallying: exit-rule trades +13.99% → +6.75% average, 21-60 session holds +1.64R → +0.72R.
+
+One change: `atr_pct <= 6`. In v4's OOS trades all 26 losses worse than -20% had a 3-ATR stop 17-28% below entry;
+7 of 43 winners above +40% did too. Same universe, mode and dates, all re-run 2026-11-26:
+
+| Version | OOS trades | Exp R | PF | Win % | Drawdown | Avg winner | Losses < -20% | Worst | Gates | Job |
+|---|---|---|---|---|---|---|---|---|---|---|
+| v4 | 423 | +0.41 | 1.65 | 31.7 | 27.9% | +39.3% | 26 | -30.8% | 5/6 | 6bc7d5b6f0d4 |
+| v5 | 236 | +0.17 | 1.26 | 30.6 | 30.7% | +32.7% | n/a | n/a | 4/6 | 7e71593026de |
+| v6 | 354 | +0.49 | 1.78 | 32.2 | 22.6% | +37.8% | 3 | -24.5% | 6/6 | 9e72a3c8a265 |
+
+What we learned:
+- Big % losses come from where the stop sits, not from bad entries: cap the volatility at entry, not the stop.
+- 2026 entries are still negative (-0.21R, 120 trades); 2025 carries the pool (+1.22R, 152). Median stock -0.55R.
+- Third OOS look on All IDX in this round: a candidate, not a result. Status: forward test pending. Tick size not modelled.
+
+## v7 and v8: only stocks up more than 26.9% over a year (2026-11-27, D-084)
+Each is its parent plus ONE rule, `roc(close, 252) > 26.9`: v7 = v6 + the rule, v8 = v4 + the rule. The threshold is the
+in-sample tercile cut of the parent's trades ([[2026-11-27 Quant anomalies on IDX]]: the 12-month return was the one
+anomaly that raised out-of-sample expectancy in all five trend strategies as a filter). Real All IDX batches, junk
+filter on, demo account Rp 100M under `config/risk.yaml`:
+
+| Version | Job | OOS trades | OOS expectancy | Gates | Demo return | Demo drawdown | Grade (score) |
+|---|---|---|---|---|---|---|---|
+| v4 (parent) | 6bc7d5b6f0d4 | 423 | +0.41R | 5 of 6 | +122.2% | 10.5% | C (68.8) |
+| **v8** | d6f58457edb3 | 305 | +0.57R | 6 of 6 | **+156.3%** | 9.8% | C (83.2) |
+| v6 (parent) | b656c0efbe8d | 354 | +0.49R | 6 of 6 | +98.2% | 10.7% | C (77.9) |
+| **v7** | 75f414553e53 | 244 | +0.69R | 6 of 6 | **+144.6%** | 9.1% | C (86.8) |
+
+v4 and v6 are archived in the Tester (restorable). Both stay C: about 37% of the traded stocks end positive (80 of
+216 on v8), under the grade's 50% line. Caveats: the filter was picked after looking at out-of-sample trades, so these
+batches are a further out-of-sample look, not a clean test; a forward test decides. The demo account takes same-bar
+entries in ticker order (noise of about 20-30%).
+
+## Changelog
+- 2026-11-26: branch [[IDX 52-Week High Hold Alt]] (2-of-3 confluence gate, aimed at a 55% win rate) was tested and
+  rejected. 341 OOS trades, 32.0% win rate (v6 re-run b656c0efbe8d: 354, 32.2%). The gate filters almost nothing.

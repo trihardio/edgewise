@@ -1,24 +1,50 @@
-// The chart's top bar (TradingView's): menu, symbol, intervals, chart type, indicators on the left;
-// snapshot, fullscreen and the shortcut sheet on the right. No alert, replay or trade buttons: nothing here sends an order.
-import { Activity, Camera, ChartArea, ChartCandlestick, ChartLine, ChartSpline, Check, Keyboard, Maximize, Minimize, Search } from 'lucide-react'
-import { useEffect, useState, type ReactNode } from 'react'
-import type { Meta } from '../api'
+// The chart's top bar, laid out like Rassam's TradingView bar. Left: menu, avatar (notifications), symbol with compare,
+// add symbol, interval (favourites row + all intervals), chart type, indicators and templates, alert, replay, undo / redo.
+// Right: layout name and save, quick search, settings, full screen, snapshot, shortcuts. No buy, sell or order buttons:
+// nothing here sends an order, and replay is paper only.
+import {
+  Activity, AlarmClock, Camera, ChartArea, ChartCandlestick, ChartLine, ChartSpline, Check, GitCompareArrows, Keyboard,
+  Maximize, Minimize, Plus, Redo2, Rewind, Search, Settings, Star, Undo2, Zap,
+} from 'lucide-react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { api, useQuery, type Meta } from '../api'
 import { AppMenu } from '../components/AppMenu'
-import { tfLabel, tickerOf } from '../lib/format'
+import { ago, tfLabel, tickerOf } from '../lib/format'
 import { setState } from '../lib/store'
+import { AlertDialog, alerts, AlertsPanel, markAlertsSeen, openAlertDialog, openAlertsPanel, unseenAlerts } from './AlertDialog'
+import { condText } from './alerts'
+import { ChartSettingsDialog, openChartSettings } from './SettingsDialog'
+import { CompareDialog, openCompare } from './Compare'
 import { DeltaFlowDialog } from './DeltaFlowDialog'
+import { draw, redo, redoAt, undo, undoAt } from './drawings'
 import { BarsIcon } from './icons'
+import { IndicatorDialog } from './IndicatorDialog'
+import { LayoutMenu, NameDialog, TemplatesMenu } from './LayoutMenu'
 import { Menu } from './Menu'
-import { CHART_TYPES, INDICATORS, PANES, prefs, rangeKey, setDfp, setRange, setSmc, setVp, toggleIndicator, togglePane, type ChartType } from './prefs'
-import { chartHandle, setUi, toast } from './state'
+import { createStore, readJson, writeJson } from './mini'
+import { CHART_TYPES, INDICATORS, PANES, prefs, setDfp, setSmc, setVp, toggleIndicator, togglePane, type ChartType } from './prefs'
+import { openQuickSearch, QuickSearch } from './QuickSearch'
+import { replay, ReplayBar, exitReplay, startReplay } from './ReplayBar'
 import { SmcDialog } from './SmcDialog'
+import { chartHandle, setUi, toast, useUi } from './state'
 import { VolumeProfileDialog } from './VolumeProfileDialog'
+import './topbar.css'
 
 const TYPE_ICON: Record<ChartType, ReactNode> = {
   candles: <ChartCandlestick size={18} strokeWidth={1.6} />, bars: <BarsIcon />, line: <ChartLine size={18} strokeWidth={1.6} />,
   area: <ChartArea size={18} strokeWidth={1.6} />, baseline: <ChartSpline size={18} strokeWidth={1.6} />,
 }
-const INLINE_TFS = 11 // TradingView's row: 1m 3m 5m 15m 30m 1h 2h 3h 4h D W
+// the favourites row before any star is changed; the full 11-interval row pushed the right-hand buttons off a 1440 px bar
+const DEFAULT_FAVS = ['1m', '5m', '15m', '1h', '4h', '1d', '1w']
+const USER_INITIAL = 'R' // Rassam
+
+// favourite intervals (the stars in the interval menu), saved; null = the default row
+const FAV_KEY = 'terminal.favtfs.v1'
+const savedFavs = readJson(FAV_KEY)
+const favs = createStore<{ tfs: string[] | null }>(
+  { tfs: Array.isArray(savedFavs) ? savedFavs.filter((x): x is string => typeof x === 'string') : null },
+  (s) => writeJson(FAV_KEY, s.tfs),
+)
 
 function Check1({ on }: { on: boolean }) {
   return <span className="mi-check" aria-hidden="true">{on && <Check size={14} strokeWidth={2} />}</span>
@@ -42,46 +68,130 @@ function Fullscreen() {
   )
 }
 
+// ── avatar: triggered alerts and breaking news since last opened ─────────────────
+const NEWS_SEEN = 'edgewise.breaking.seen' // shared with the site header's bell (components/BreakingNews.tsx)
+function Avatar() {
+  const q = useQuery('breaking', api.breaking, 60_000)
+  const [seen, setSeen] = useState(() => Number(readJson(NEWS_SEEN)) || 0)
+  const list = alerts.use((s) => s.list)
+  const unseen = alerts.use(unseenAlerts)
+  const pop = useRef<HTMLDivElement>(null)
+  const items = q.data?.items ?? []
+  const fresh = items.filter((i) => i.published > seen)
+  const count = unseen + fresh.length
+  const newest = Math.max(0, ...items.map((i) => i.published))
+  useEffect(() => {
+    const el = pop.current!
+    const onToggle = (e: Event) => {
+      if ((e as ToggleEvent).newState !== 'closed') return // marked seen on close, so this opening still shows what is new
+      markAlertsSeen()
+      if (newest) { writeJson(NEWS_SEEN, newest); setSeen(newest) }
+    }
+    el.addEventListener('toggle', onToggle)
+    return () => el.removeEventListener('toggle', onToggle)
+  }, [newest])
+  const fired = list.filter((a) => !a.seen)
+  const now = Date.now()
+  const close = () => pop.current?.hidePopover()
+  return (
+    <>
+      <button type="button" className="tb-btn tb-icon av-btn" popoverTarget="tb-avatar" aria-label={`Account and notifications${count ? `, ${count} new` : ''}`} title="Notifications">
+        <span className="av" aria-hidden="true">{USER_INITIAL}</span>
+        {count > 0 && <b className="av-badge num" aria-hidden="true">{count > 9 ? '9+' : count}</b>}
+      </button>
+      <div id="tb-avatar" ref={pop} popover="auto" className="app-menu cv-menu av-pop" role="menu" aria-label="Notifications">
+        <p className="av-head">Notifications</p>
+        {fired.map((a) => (
+          <button key={a.id} type="button" onClick={() => { close(); openAlertsPanel() }}>
+            <AlarmClock size={15} strokeWidth={1.6} aria-hidden="true" />
+            <span className="av-text"><b className="num">{tickerOf(a.symbol)}</b> {condText(a)}{a.message ? ` · ${a.message}` : ''}</span>
+            <span className="mute num">{ago((a.fired.at(-1) ?? now) / 1000, now)}</span>
+          </button>
+        ))}
+        {fresh.slice(0, 6).map((i) => (
+          <a key={i.id} className="av-news" href={i.url} target="_blank" rel="noopener noreferrer" role="menuitem">
+            <span className="av-text">{i.title}</span><span className="mute num">{ago(i.published, now)}</span>
+          </a>
+        ))}
+        {!fired.length && !fresh.length && <p className="mi-note mute">Nothing new. Triggered alerts and verified breaking news show here.</p>}
+        <hr />
+        <button type="button" onClick={() => { close(); openAlertsPanel() }}>Alerts list</button>
+        <button type="button" onClick={() => { close(); setState({ view: 'news' }) }}>All news</button>
+        <button type="button" onClick={() => { close(); setState({ shortcutsOpen: true }) }}>Keyboard shortcuts</button>
+      </div>
+    </>
+  )
+}
+
+// ── interval: the favourites row, then a menu of every interval with stars ─────────
+function Intervals({ tfs, tf }: { tfs: string[]; tf: string }) {
+  const saved = favs.use((s) => s.tfs)
+  const fav = (saved ?? DEFAULT_FAVS).filter((x) => tfs.includes(x))
+  const row = tfs.filter((x) => fav.includes(x)) // in the app's order
+  const star = (x: string) => favs.set({ tfs: fav.includes(x) ? fav.filter((y) => y !== x) : [...fav, x] })
+  return (
+    <>
+      {row.map((x) => (
+        <button key={x} type="button" className="tb-btn cv-tf num" aria-pressed={x === tf} onClick={() => setState({ tf: x })} title={`${x} bars`}>{tfLabel(x)}</button>
+      ))}
+      <Menu label="Interval" title={`Interval: ${tfLabel(tf)}`} className="cv-tf" trigger={!row.includes(tf) ? <span className="num tb-tfcur">{tfLabel(tf)}</span> : null}>
+        {(close) => tfs.map((x) => (
+          <div key={x} className="lo-row">
+            <button type="button" role="menuitemradio" aria-checked={x === tf} onClick={() => { setState({ tf: x }); close() }}>
+              <Check1 on={x === tf} /><span className="num">{tfLabel(x)}</span>
+            </button>
+            <button type="button" className="lo-del tf-star" aria-pressed={fav.includes(x)} onClick={() => star(x)}
+              aria-label={`${fav.includes(x) ? 'Remove' : 'Add'} ${tfLabel(x)} ${fav.includes(x) ? 'from' : 'to'} favourites`} title={fav.includes(x) ? 'Remove from favourites' : 'Add to favourites'}>
+              <Star size={14} strokeWidth={1.6} fill={fav.includes(x) ? 'currentColor' : 'none'} />
+            </button>
+          </div>
+        ))}
+      </Menu>
+    </>
+  )
+}
+
+function UndoRedo() {
+  draw.use((s) => s.drawings) // the stacks move with the drawings
+  const canUndo = undoAt() > 0, canRedo = redoAt() > 0
+  return (
+    <>
+      <button type="button" className="tb-btn tb-icon" disabled={!canUndo} onClick={() => undo()} aria-label="Undo drawing change" title="Undo drawing change (⌘Z)"><Undo2 size={18} strokeWidth={1.6} /></button>
+      <button type="button" className="tb-btn tb-icon" disabled={!canRedo} onClick={() => redo()} aria-label="Redo drawing change" title="Redo drawing change (⌘⇧Z)"><Redo2 size={18} strokeWidth={1.6} /></button>
+    </>
+  )
+}
+
 export function TopBar({ meta, symbol, tf }: { meta: Meta; symbol: string; tf: string }) {
   const type = prefs.use((p) => p.type)
   const volume = prefs.use((p) => p.volume)
   const inds = prefs.use((p) => p.indicators)
   const dfpOn = prefs.use((p) => p.dfp.on)
-  const [dfpOpen, setDfpOpen] = useState(false)
   const vpOn = prefs.use((p) => p.vp.on)
-  const [vpOpen, setVpOpen] = useState(false)
+  const dlg = useUi((u) => u.indDialog)
   const smcOn = prefs.use((p) => p.smc.on)
-  const [smcOpen, setSmcOpen] = useState(false)
   const panes = prefs.use((p) => p.panes)
-  const rk = rangeKey(symbol, tf)
-  const picked = prefs.use((p) => p.ranges[rk]) ?? null
-  const pickRange = () => { setUi({ rangePick: { key: rk, first: null } }); toast('Click the first candle of the range (Esc cancels)') }
-  const tfs = meta.timeframes
-  const shown = tfs.slice(0, INLINE_TFS)
-  if (!shown.includes(tf) && tfs.includes(tf)) shown.push(tf)
-  const more = tfs.filter((x) => !shown.includes(x))
+  const replayOn = replay.use((r) => r.on)
   const active = inds.length + (volume ? 1 : 0) + (dfpOn ? 1 : 0) + (vpOn ? 1 : 0) + (smcOn ? 1 : 0) + panes.length
 
   return (
     <header className="cv-top drag-bar">
       <AppMenu />
-      <button type="button" className="tb-btn cv-sym" onClick={() => setState({ searchOpen: true })} title="Search symbol (⌘K)" aria-label={`Symbol ${tickerOf(symbol)}. Search another`}>
-        <Search size={16} strokeWidth={1.8} aria-hidden="true" />
-        <b>{tickerOf(symbol)}</b>
+      <Avatar />
+      <span className="tb-pill">
+        <button type="button" className="tb-btn cv-sym" onClick={() => setState({ searchOpen: true })} title="Search symbol (⌘K)" aria-label={`Symbol ${tickerOf(symbol)}. Search another`}>
+          <Search size={16} strokeWidth={1.8} aria-hidden="true" />
+          <b>{tickerOf(symbol)}</b>
+        </button>
+        <button type="button" className="tb-btn tb-icon tb-cmp" onClick={openCompare} aria-label="Compare symbol" title="Compare symbol: draw another symbol over this chart">
+          <GitCompareArrows size={16} strokeWidth={1.6} />
+        </button>
+      </span>
+      <button type="button" className="tb-btn tb-icon" onClick={() => setState({ searchOpen: true, searchAdd: true })} aria-label="Add symbol to the watchlist" title="Add symbol to the watchlist">
+        <Plus size={18} strokeWidth={1.6} />
       </button>
       <span className="tb-sep" />
-      {shown.map((x) => (
-        <button key={x} type="button" className="tb-btn cv-tf num" aria-pressed={x === tf} onClick={() => setState({ tf: x })} title={`${x} bars`}>{tfLabel(x)}</button>
-      ))}
-      {more.length > 0 && (
-        <Menu label="More intervals" trigger={<span className="num">{more.includes(tf) ? tfLabel(tf) : '…'}</span>}>
-          {(close) => more.map((x) => (
-            <button key={x} type="button" role="menuitemradio" aria-checked={x === tf} onClick={() => { setState({ tf: x }); close() }}>
-              <Check1 on={x === tf} /><span className="num">{tfLabel(x)}</span>
-            </button>
-          ))}
-        </Menu>
-      )}
+      <Intervals tfs={meta.timeframes} tf={tf} />
       <span className="tb-sep" />
       <Menu label="Chart type" title={`Chart type: ${CHART_TYPES.find((t) => t.id === type)?.label}`} trigger={TYPE_ICON[type]}>
         {(close) => CHART_TYPES.map((t) => (
@@ -92,7 +202,7 @@ export function TopBar({ meta, symbol, tf }: { meta: Meta; symbol: string; tf: s
       </Menu>
       <span className="tb-sep" />
       <Menu label="Indicators" title="Indicators" caret={false} trigger={<><Activity size={18} strokeWidth={1.6} aria-hidden="true" /><span className="cv-ind-label">Indicators</span>{active > 0 && <span className="cv-count num">{active}</span>}</>}>
-        {(close) => (
+        {() => (
           <>
             <button type="button" role="menuitemcheckbox" aria-checked={volume} onClick={() => prefs.set({ volume: !volume })}>
               <Check1 on={volume} />Volume
@@ -114,44 +224,54 @@ export function TopBar({ meta, symbol, tf }: { meta: Meta; symbol: string; tf: s
             <button type="button" role="menuitemcheckbox" aria-checked={dfpOn} onClick={() => setDfp({ on: !dfpOn })}>
               <Check1 on={dfpOn} />Delta Flow Profile
             </button>
-            <button type="button" role="menuitem" onClick={() => { close(); setDfpOpen(true) }}>
-              <Check1 on={false} />Delta Flow Profile settings…
-            </button>
             <button type="button" role="menuitemcheckbox" aria-checked={smcOn} onClick={() => setSmc({ on: !smcOn })}>
               <Check1 on={smcOn} />Smart Money Concepts (LuxAlgo)
-            </button>
-            <button type="button" role="menuitem" onClick={() => { close(); setSmcOpen(true) }}>
-              <Check1 on={false} />Smart Money Concepts settings…
             </button>
             <button type="button" role="menuitemcheckbox" aria-checked={vpOn} onClick={() => setVp({ on: !vpOn })}>
               <Check1 on={vpOn} />Volume Profile / Fixed Range
             </button>
-            <button type="button" role="menuitem" onClick={() => { close(); setVpOpen(true) }}>
-              <Check1 on={false} />Volume Profile settings…
-            </button>
-            <button type="button" role="menuitem" onClick={() => { close(); pickRange() }}
-              title={`The profiles count only the candles you pick, on ${tf} for ${tickerOf(symbol)}`}>
-              <Check1 on={false} />{picked ? 'Pick another candle range…' : 'Pick a candle range for the profiles…'}
-            </button>
-            {picked && (
-              <button type="button" role="menuitem" onClick={() => { setRange(rk, null); close() }}>
-                <Check1 on={false} />Clear candle range (back to the last bars)
-              </button>
-            )}
           </>
         )}
       </Menu>
-      <DeltaFlowDialog open={dfpOpen} onClose={() => setDfpOpen(false)} />
-      <VolumeProfileDialog open={vpOpen} onClose={() => setVpOpen(false)} />
-      <SmcDialog open={smcOpen} onClose={() => setSmcOpen(false)} />
+      <TemplatesMenu />
+      <span className="tb-sep" />
+      <button type="button" className="tb-btn" onClick={() => openAlertDialog(symbol)} title="Create alert (⌥A)">
+        <AlarmClock size={18} strokeWidth={1.6} aria-hidden="true" /><span className="tb-label">Alert</span>
+      </button>
+      <button type="button" className="tb-btn" aria-pressed={replayOn} onClick={() => (replayOn ? exitReplay() : startReplay())} title={replayOn ? 'Leave bar replay' : 'Bar replay'}>
+        <Rewind size={18} strokeWidth={1.6} aria-hidden="true" /><span className="tb-label">Replay</span>
+      </button>
+      <span className="tb-sep" />
+      <UndoRedo />
+      <DeltaFlowDialog open={dlg === 'dfp'} onClose={() => setUi({ indDialog: null })} symbol={symbol} tf={tf} tz={meta.display_timezone} />
+      <VolumeProfileDialog open={dlg === 'vp'} onClose={() => setUi({ indDialog: null })} symbol={symbol} tf={tf} tz={meta.display_timezone} />
+      <SmcDialog open={dlg === 'smc'} onClose={() => setUi({ indDialog: null })} />
+      {/* every other indicator's settings: double-click its name in the chart legend */}
+      <IndicatorDialog id={dlg} tfs={meta.timeframes} onClose={() => setUi({ indDialog: null })} />
+      <AlertDialog />
+      <AlertsPanel tz={meta.display_timezone} symbol={symbol} />
+      <CompareDialog meta={meta} symbol={symbol} />
+      <NameDialog />
+      <ChartSettingsDialog />
+      <QuickSearch meta={meta} symbol={symbol} />
+      <ReplayBar />
       <span className="cv-grow" />
+      <LayoutMenu tfs={meta.timeframes} />
+      <span className="tb-sep" />
+      <button type="button" className="tb-btn tb-icon" onClick={openQuickSearch} aria-label="Quick search" title="Quick search: find any action">
+        <Zap size={18} strokeWidth={1.6} />
+      </button>
+      <button type="button" className="tb-btn tb-icon" onClick={openChartSettings} aria-label="Chart settings" title="Chart settings">
+        <Settings size={18} strokeWidth={1.6} />
+      </button>
+      <Fullscreen />
       <button type="button" className="tb-btn tb-icon" onClick={() => void chartHandle.current?.snapshot()} aria-label="Snapshot: copy the chart as an image" title="Snapshot: copy the chart as an image (⌥S)">
         <Camera size={18} strokeWidth={1.6} />
       </button>
-      <Fullscreen />
       <button type="button" className="tb-btn tb-icon" onClick={() => setState({ shortcutsOpen: true })} aria-label="Keyboard shortcuts" title="Keyboard shortcuts (⌘/)">
         <Keyboard size={18} strokeWidth={1.6} />
       </button>
     </header>
   )
 }
+

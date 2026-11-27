@@ -3,9 +3,9 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import type { Meta } from '../api'
 import { Dialog } from '../chart/Dialog'
-import { cancel, deleteSelected, setTool, toggleHidden } from '../chart/drawings'
+import { cancel, deleteSelected, redo, setTool, toggleHidden, undo } from '../chart/drawings'
 import { addSymbol, chartHandle, getUi, setUi, toast, useUi, watchOrder } from '../chart/state'
-import { getState, setState, useStore } from './store'
+import { getState, setState } from './store'
 
 export type Group = 'App' | 'Chart' | 'Drawings' | 'Watchlist' | 'Not yet'
 
@@ -37,16 +37,6 @@ function step(meta: Meta, by: 1 | -1) {
   setState({ symbol: next })
 }
 
-// Undo / redo step back and forth through symbol and timeframe changes.
-type Nav = { symbol: string; tf: string }
-const hist = { past: [] as Nav[], future: [] as Nav[], cur: null as Nav | null, applying: false }
-function travel(from: Nav[], to: Nav[], empty: string) {
-  const n = from.pop()
-  if (!n || !hist.cur) { toast(empty); return }
-  to.push(hist.cur)
-  hist.applying = true
-  setState(n)
-}
 
 export const KEYMAP: Shortcut[] = [
   { id: 'sheet', group: 'App', keys: ['⌘ /'], desc: 'Show keyboard shortcuts', global: true,
@@ -62,10 +52,11 @@ export const KEYMAP: Shortcut[] = [
     run: (_, e) => { setUi({ searchSeed: e.key.toUpperCase() }); setState({ searchOpen: true }) } },
   { id: 'interval', group: 'Chart', keys: ['0–9', ','], desc: 'Change interval: type it, for example 4h',
     match: (e) => mods(e) && /^[0-9,]$/.test(e.key), run: (_, e) => setUi({ prompt: 'interval', promptSeed: e.key === ',' ? '' : e.key }) },
-  { id: 'undo', group: 'Chart', keys: ['⌘ Z'], desc: 'Undo: back to the previous symbol or interval',
-    match: (e) => mods(e, '⌘') && e.code === 'KeyZ', run: () => travel(hist.past, hist.future, 'Nothing to undo') },
-  { id: 'redo', group: 'Chart', keys: ['⌘ Y', '⇧ ⌘ Z'], desc: 'Redo',
-    match: (e) => mods(e, '⌘') && e.code === 'KeyY' || mods(e, '⌘⇧') && e.code === 'KeyZ', run: () => travel(hist.future, hist.past, 'Nothing to redo') },
+  // ⌘Z / ⌘⇧Z undo and redo drawing changes only; they never change the symbol or the interval (Rassam, 2026-11-27)
+  { id: 'undo', group: 'Chart', keys: ['⌘ Z'], desc: 'Undo the last drawing change',
+    match: (e) => mods(e, '⌘') && e.code === 'KeyZ', run: () => { if (!undo()) toast('Nothing to undo') } },
+  { id: 'redo', group: 'Chart', keys: ['⇧ ⌘ Z'], desc: 'Redo',
+    match: (e) => mods(e, '⌘⇧') && e.code === 'KeyZ', run: () => { if (!redo()) toast('Nothing to redo') } },
   { id: 'left', group: 'Chart', keys: ['←'], desc: 'Move one bar left', match: key('ArrowLeft'), run: () => chart()?.scrollBars(-1) },
   { id: 'right', group: 'Chart', keys: ['→'], desc: 'Move one bar right', match: key('ArrowRight'), run: () => chart()?.scrollBars(1) },
   { id: 'far-left', group: 'Chart', keys: ['⌘ ←'], desc: 'Move further left', match: key('ArrowLeft', '⌘'), run: () => chart()?.scrollFar(-1) },
@@ -85,8 +76,14 @@ export const KEYMAP: Shortcut[] = [
 
   { id: 'trend', group: 'Drawings', keys: ['⌥ T'], desc: 'Trend line: click twice, or drag', match: alt('KeyT'), run: () => setTool('trend') },
   { id: 'hline', group: 'Drawings', keys: ['⌥ H'], desc: 'Horizontal line: click once', match: alt('KeyH'), run: () => setTool('hline') },
+  { id: 'alert', group: 'Chart', keys: ['⌥ A'], desc: 'Create an alert', match: alt('KeyA'), run: () => window.dispatchEvent(new CustomEvent('lemma:add-alert', { detail: { symbol: getState().symbol } })) },
+  { id: 'hray', group: 'Drawings', keys: ['⌥ J'], desc: 'Horizontal ray: click once', match: alt('KeyJ'), run: () => setTool('hray') },
+  { id: 'vline', group: 'Drawings', keys: ['⌥ V'], desc: 'Vertical line: click once', match: alt('KeyV'), run: () => setTool('vline') },
+  { id: 'crossline', group: 'Drawings', keys: ['⌥ C'], desc: 'Cross line: click once', match: alt('KeyC'), run: () => setTool('crossline') },
+  { id: 'fib', group: 'Drawings', keys: ['⌥ F'], desc: 'Fib retracement: click twice, or drag', match: alt('KeyF'), run: () => setTool('fib') },
+  { id: 'rect', group: 'Drawings', keys: ['⇧ ⌥ R'], desc: 'Rectangle: click twice, or drag', match: (e) => mods(e, '⇧⌥') && e.code === 'KeyR', run: () => setTool('rect') },
   { id: 'hide', group: 'Drawings', keys: ['⌘ ⌥ H'], desc: 'Hide or show all drawings', match: (e) => mods(e, '⌘⌥') && e.code === 'KeyH', run: () => toggleHidden() },
-  { id: 'esc', group: 'Drawings', keys: ['Esc'], desc: 'Back to the cursor; with nothing in progress, deselect', match: key('Escape'), run: () => { if (getUi().rangePick) setUi({ rangePick: null }); else cancel() } },
+  { id: 'esc', group: 'Drawings', keys: ['Esc'], desc: 'Back to the cursor; with nothing in progress, deselect', match: key('Escape'), run: () => cancel() },
   { id: 'del', group: 'Drawings', keys: ['Delete'], desc: 'Remove the selected drawing (a selected position clears the plan levels)',
     match: (e) => key('Delete')(e) || key('Backspace')(e), run: () => { const m = deleteSelected(); if (m) toast(m) } },
   { id: 'tools', group: 'Drawings', keys: ['left bar'], desc: 'Long and short position (they draw the trade plan), measure, magnet: use the left toolbar' },
@@ -96,7 +93,6 @@ export const KEYMAP: Shortcut[] = [
   { id: 'prev', group: 'Watchlist', keys: ['↑', '⇧ Space'], desc: 'Previous symbol',
     match: (e) => key('ArrowUp')(e) || key(' ', '⇧')(e), run: (meta) => step(meta, -1) },
 
-  { id: 'more-draw', group: 'Not yet', keys: ['⌥ V', '⌥ C', '⌥ F', '⇧ ⌥ R'], desc: 'Vertical line, cross line, fib retracement, rectangle', note: 'Not built: this version draws trend lines, horizontals, positions and a measure.' },
   { id: 'settings', group: 'Not yet', keys: ['⌘ ,'], desc: 'Open settings', note: 'No settings screen yet; settings live in config/settings.yaml.' },
   { id: 'multi', group: 'Not yet', keys: ['⇧ ↓', '⇧ ↑'], desc: 'Select next / previous', note: 'The watchlist selects one symbol at a time in this version.' },
   { id: 'all', group: 'Not yet', keys: ['⌘ A'], desc: 'Select all symbols', note: 'Same reason: no multi-select yet.' },
@@ -159,18 +155,8 @@ function Prompts({ meta }: { meta: Meta }) {
 
 /** Registers every bound row of KEYMAP; mounted once by App. Also renders the small prompts and the toast. */
 export function GlobalKeys({ meta }: { meta: Meta }) {
-  const symbol = useStore((s) => s.symbol)
-  const tf = useStore((s) => s.tf)
   const text = useUi((u) => u.toast)
 
-  useEffect(() => {
-    if (hist.applying) hist.applying = false
-    else if (hist.cur && (hist.cur.symbol !== symbol || hist.cur.tf !== tf)) {
-      hist.past = [...hist.past.slice(-49), hist.cur]
-      hist.future = []
-    }
-    hist.cur = { symbol, tf }
-  }, [symbol, tf])
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {

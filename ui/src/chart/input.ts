@@ -5,12 +5,13 @@ import type { IChartApi, ISeriesApi, SeriesType } from 'lightweight-charts'
 import type { Candle } from '../api'
 import { priceDecimals } from '../lib/format'
 import { getState, setPlan } from '../lib/store'
-import { addDrawing, afterDrawing, draw, drawingsOf, findDrawing, openEditor, POSITION, setBox, updateDrawing, type Anchor, type Box, type ShapeTool, type Tool } from './drawings'
+import { addDrawing, afterDrawing, draw, drawingsOf, magnetNow, findDrawing, openEditor, POSITION, setBox, TRENDS, updateDrawing, type Anchor, type Box, type ShapeTool, type Tool } from './drawings'
 import { atr14, barStep, logicalOfTime, roundTo, timeOfLogical } from './geometry'
-import { prefs, setRange } from './prefs'
-import { isShapeTool, SHAPE_POINTS } from './shapes'
+import { prefs, rangeKey, setDfp, setRange } from './prefs'
+import { isImageSrc, isNote } from './drawstyle'
+import { FREEHAND, isShapeTool, OPEN, SHAPE_POINTS } from './shapes'
 import type { DrawingsPrimitive, Hit } from './primitive'
-import { getUi, setUi, toast } from './state'
+import { toast } from './state'
 
 export interface InputEnv {
   el: HTMLElement
@@ -27,8 +28,39 @@ type Gesture =
   | { kind: 'tool'; tool: Tool; down: Pt }
   | { kind: 'drag'; hit: Hit; down: Pt; l0: number; p0: number; orig: Orig }
 
-const TWO_POINT: Tool[] = ['trend', 'measure']
+const TWO_POINT: Tool[] = ['trend', 'measure', 'range', 'infoline', 'extended']
+type TwoPoint = 'trend' | 'measure' | 'range' | 'infoline' | 'extended'
+const draftKind = (t: TwoPoint) => (t === 'infoline' || t === 'extended' ? 'trend' : t) // info and extended lines preview as trend lines
+const WEAK_PX = 12 // the weak magnet snaps only this close to an open, high, low or close
 const num = (v: string) => { const n = Number(v.replace(/,/g, '')); return v.trim() && Number.isFinite(n) && n > 0 ? n : null }
+
+/** Pick a picture from this computer for the Image tool: made smaller until it fits IMAGE_MAX (it is kept in localStorage),
+ * as WebP (PNG where WebP can't be written). Null when nothing was picked or it can't be made to fit. */
+export function pickImage(): Promise<string | null> {
+  return new Promise((done) => {
+    const inp = document.createElement('input')
+    inp.type = 'file'; inp.accept = 'image/png,image/jpeg,image/gif,image/webp'
+    inp.onchange = () => { const f = inp.files?.[0]; if (!f) done(null); else shrink(f).then(done, () => { toast('That image could not be read'); done(null) }) }
+    inp.addEventListener('cancel', () => done(null))
+    inp.click()
+  })
+}
+async function shrink(f: File): Promise<string | null> {
+  const url = URL.createObjectURL(f)
+  try {
+    const img = await new Promise<HTMLImageElement>((ok, bad) => { const i = new Image(); i.onload = () => ok(i); i.onerror = bad; i.src = url })
+    for (const [side, q] of [[1000, 0.85], [800, 0.8], [600, 0.75], [400, 0.7], [300, 0.6]]) {
+      const k = Math.min(1, side / Math.max(1, img.naturalWidth, img.naturalHeight))
+      const cv = document.createElement('canvas')
+      cv.width = Math.max(1, Math.round(img.naturalWidth * k)); cv.height = Math.max(1, Math.round(img.naturalHeight * k))
+      cv.getContext('2d')?.drawImage(img, 0, 0, cv.width, cv.height)
+      const src = cv.toDataURL('image/webp', q)
+      if (isImageSrc(src)) return src
+    }
+    toast('That image is too big to keep on the chart, even made smaller')
+    return null
+  } finally { URL.revokeObjectURL(url) }
+}
 
 export function attachInput(env: InputEnv): () => void {
   const { el, chart } = env
@@ -42,20 +74,24 @@ export function attachInput(env: InputEnv): () => void {
   const roundPrice = (v: number) => roundTo(v, priceDecimals(env.symbol(), v))
   const fmt = (v: number) => String(roundPrice(v))
 
-  /** Pointer -> time and price. With the magnet on, snap to the nearest bar and its nearest O, H, L or C. */
-  function anchorAt(pt: Pt, magnet: boolean): Anchor | null {
+  /** Pointer -> time and price. Magnet (TradingView's): snap to the bar under the pointer and its nearest open, high, low
+   * or close (a wick end or a body edge). Strong always snaps; weak only when that price is within WEAK_PX of the pointer. */
+  function anchorAt(pt: Pt, magnet: 'off' | 'weak' | 'strong'): Anchor | null {
     const c = env.candles()
     const l = ts.coordinateToLogical(pt.x), p = priceAt(pt.y)
     if (!c.length || l === null || p === null) return null
     let lg: number = l, price: number = p
     const i = Math.round(l)
-    if (magnet && i >= 0 && i < c.length) {
-      lg = i
+    if (magnet !== 'off' && i >= 0 && i < c.length) {
       const b = c[i]
-      price = [b.o, b.h, b.l, b.c].reduce((best, v) => (Math.abs(v - p) < Math.abs(best - p) ? v : best))
+      const near = [b.o, b.h, b.l, b.c].reduce((best, v) => (Math.abs(v - p) < Math.abs(best - p) ? v : best))
+      const y = env.series()?.priceToCoordinate(near)
+      if (magnet === 'strong' || (y !== null && y !== undefined && Math.abs(y - pt.y) <= WEAK_PX)) { lg = i; price = near }
     }
     return { t: timeOfLogical(c, lg), p: roundPrice(price) }
   }
+
+  const snapFor = (tool: Tool) => (tool === 'range' ? 'off' : magnetNow()) // the range picks whole candles; prices don't matter
 
   /** Long or short: write entry, stop and target into the plan draft. The stop is 1 ATR(14) away, the target 2R. */
   function placePosition(side: 'long' | 'short', a: Anchor) {
@@ -96,7 +132,7 @@ export function attachInput(env: InputEnv): () => void {
     const sym = env.symbol(), c = env.candles()
     const l = ts.coordinateToLogical(pt.x), p = priceAt(pt.y)
     if (l === null || p === null || !c.length) return
-    const magnet = draw.get().magnet
+    const magnet = magnetNow()
     const dl = l - gs.l0, dp = p - gs.p0
     const step = barStep(c)
     const { part, id } = gs.hit
@@ -127,9 +163,25 @@ export function attachInput(env: InputEnv): () => void {
     }
   }
 
-  function commit(tool: 'trend' | 'measure', a: Anchor, b: Anchor | null) {
+  /** The fixed range: the candles from one click to the other (either order) become the profiles' range; with neither
+   * profile on, the Delta Flow Profile is turned on so the pick shows. */
+  function commitRange(a: Anchor, b: Anchor) {
+    const c = env.candles()
+    if (!c.length) return
+    const step = barStep(c), bar = (t: number) => c[Math.max(0, Math.min(c.length - 1, Math.round(logicalOfTime(c, t, step))))].t
+    const [t1, t2] = [bar(a.t), bar(b.t)]
+    setRange(rangeKey(env.symbol(), getState().tf), { from: Math.min(t1, t2), to: Math.max(t1, t2) })
+    if (!prefs.get().dfp.on && !prefs.get().vp.on) setDfp({ on: true })
+    draw.set({ ...afterDrawing(), draft: null })
+  }
+
+  function commit(tool: TwoPoint, a: Anchor, b: Anchor | null) {
+    if (tool === 'range') { commitRange(a, b ?? a); return }
     if (!b || (a.t === b.t && a.p === b.p)) { draw.set({ ...afterDrawing(), draft: null }); return }
-    if (tool === 'trend') draw.set({ ...afterDrawing(), draft: null, selected: addDrawing(env.symbol(), { kind: 'trend', a, b }) })
+    if (tool === 'trend' || tool === 'infoline' || tool === 'extended') {
+      const preset = TRENDS[tool]
+      draw.set({ ...afterDrawing(), draft: null, selected: addDrawing(env.symbol(), { kind: 'trend', a, b, ...(preset ? { name: preset.name, style: preset.style } : {}) }) })
+    }
     else draw.set({ ...afterDrawing(), draft: null, measure: { a, b }, selected: null })
   }
 
@@ -139,22 +191,36 @@ export function attachInput(env: InputEnv): () => void {
     if (!pts || pts.length < (SHAPE_POINTS[tool] || 2)) { draw.set({ shapeDraft: null, ...afterDrawing() }); return }
     if (tool === 'text') { draw.set({ shapeDraft: null, textAsk: { id: null, anchor: pts[0], value: '' } }); return }
     const text = tool === 'emoji' ? s.emoji : undefined
-    draw.set({ ...afterDrawing(), shapeDraft: null, selected: addDrawing(env.symbol(), { kind: 'shape', shape: tool, pts, ...(text ? { text } : {}) }) })
+    const sym = env.symbol()
+    if (tool === 'image') { // the picture is picked now (the click still counts as the user's gesture for the file dialog)
+      const box = pts
+      draw.set({ shapeDraft: null, ...afterDrawing() })
+      void pickImage().then((src) => { if (src) draw.set({ selected: addDrawing(sym, { kind: 'shape', shape: 'image', pts: box, src }) }) })
+      return
+    }
+    if (tool === 'barspattern') { // the copy lands just after the copied bars, its first open on their first open
+      const c = env.candles(), step = barStep(c), hi = Math.max(pts[0].t, pts[1].t), lo = Math.min(pts[0].t, pts[1].t)
+      const first = c.find((k) => k.t >= lo)
+      pts = [...pts, { t: timeOfLogical(c, logicalOfTime(c, hi, step) + 1, step), p: first?.o ?? pts[0].p }]
+    }
+    const id = addDrawing(sym, { kind: 'shape', shape: tool, pts, ...(text ? { text } : {}) })
+    draw.set({ ...afterDrawing(), shapeDraft: null, selected: id })
+    if (isNote(tool)) openEditor(id, 'text') // like TradingView: a note, callout or card opens for its text at once
   }
 
   function shapeUp(tool: ShapeTool, down: Pt, pt: Pt, clicks: number) {
     const s = draw.get(), sd = s.shapeDraft?.tool === tool ? s.shapeDraft : null
-    const here = anchorAt(pt, s.magnet)
+    const here = anchorAt(pt, magnetNow())
     if (!here) return
-    if (tool === 'brush') { finishShape(tool, sd?.pts ?? null); return }
-    if (tool === 'path') { // a click adds a point, a double-click ends the path
+    if (FREEHAND.includes(tool)) { finishShape(tool, sd?.pts ?? null); return }
+    if (OPEN.includes(tool)) { // a click adds a point, a double-click ends the path
       if (clicks >= 2) finishShape(tool, sd?.pts ?? null)
       else draw.set({ shapeDraft: { tool, pts: [...(sd?.pts ?? []), here], cursor: null } })
       return
     }
     const n = SHAPE_POINTS[tool]
     if (n === 1) { finishShape(tool, [here]); return }
-    const first = sd ? null : anchorAt(down, s.magnet)
+    const first = sd ? null : anchorAt(down, magnetNow())
     if (!sd && !first) return
     const moved = Math.hypot(pt.x - down.x, pt.y - down.y) > 4
     const pts = sd ? [...sd.pts, here] : moved && n === 2 ? [first!, here] : [first!]
@@ -169,18 +235,18 @@ export function attachInput(env: InputEnv): () => void {
     const s = draw.get()
     if (isShapeTool(g.tool)) {
       const tool = g.tool
-      if (tool === 'brush') { // freehand: a point every few pixels
-        const here = anchorAt(pt, s.magnet), first = anchorAt(g.down, s.magnet)
+      if (FREEHAND.includes(tool)) { // freehand: a point every few pixels
+        const here = anchorAt(pt, 'off'), first = anchorAt(g.down, 'off') // freehand: never snapped to bars, like TradingView's brush
         if (here && Math.hypot(pt.x - lastPt.x, pt.y - lastPt.y) > 3) { draw.set({ shapeDraft: { tool, pts: [...(s.shapeDraft?.pts ?? (first ? [first] : [])), here], cursor: null } }); lastPt = pt }
       } else if (SHAPE_POINTS[tool] >= 2 && Math.hypot(pt.x - g.down.x, pt.y - g.down.y) > 4) { // dragging from the first point
-        const first = s.shapeDraft?.pts[0] ?? anchorAt(g.down, s.magnet)
-        if (first) draw.set({ shapeDraft: { tool, pts: s.shapeDraft?.pts ?? [first], cursor: anchorAt(pt, s.magnet) } })
+        const first = s.shapeDraft?.pts[0] ?? anchorAt(g.down, magnetNow())
+        if (first) draw.set({ shapeDraft: { tool, pts: s.shapeDraft?.pts ?? [first], cursor: anchorAt(pt, magnetNow()) } })
       }
       return
     }
     if (TWO_POINT.includes(g.tool) && Math.hypot(pt.x - g.down.x, pt.y - g.down.y) > 4) {
-      const a = s.draft?.a ?? anchorAt(g.down, s.magnet)
-      if (a) draw.set({ draft: { kind: g.tool as 'trend' | 'measure', a, b: anchorAt(pt, s.magnet) } })
+      const snap = snapFor(g.tool), a = s.draft?.a ?? anchorAt(g.down, snap)
+      if (a) draw.set({ draft: { kind: draftKind(g.tool as TwoPoint), a, b: anchorAt(pt, snap) } })
     }
   }
 
@@ -195,26 +261,18 @@ export function attachInput(env: InputEnv): () => void {
     const pt = media(e)
     const moved = Math.hypot(pt.x - gs.down.x, pt.y - gs.down.y) > 4
     if (isShapeTool(gs.tool)) { shapeUp(gs.tool, gs.down, pt, e.detail); return }
-    if (gs.tool === 'trend' || gs.tool === 'measure') {
-      if (s.draft) commit(gs.tool, s.draft.a, anchorAt(pt, s.magnet))
-      else if (moved) { const a = anchorAt(gs.down, s.magnet); if (a) commit(gs.tool, a, anchorAt(pt, s.magnet)) }
-      else { const a = anchorAt(pt, s.magnet); if (a) draw.set({ draft: { kind: gs.tool, a, b: null } }) }
+    if (TWO_POINT.includes(gs.tool)) {
+      const tool = gs.tool as TwoPoint
+      const snap = snapFor(tool)
+      if (s.draft) commit(tool, s.draft.a, anchorAt(pt, snap))
+      else if (moved) { const a = anchorAt(gs.down, snap); if (a) commit(tool, a, anchorAt(pt, snap)) }
+      else { const a = anchorAt(pt, snap); if (a) draw.set({ draft: { kind: draftKind(tool), a, b: tool === 'range' ? a : null } }) }
       return
     }
-    const a = anchorAt(gs.down, s.magnet)
+    const a = anchorAt(gs.down, magnetNow())
     if (!a) return
     if (gs.tool === 'hline') draw.set({ ...afterDrawing(), selected: addDrawing(env.symbol(), { kind: 'hline', p: a.p }) })
     else if (gs.tool === 'long' || gs.tool === 'short') placePosition(gs.tool, a)
-  }
-
-  /** Picking a candle range for the profiles: the first click marks one end, the second the other (either order). */
-  function pickRange(pick: { key: string; first: number | null }, pt: Pt) {
-    const c = env.candles(), l = ts.coordinateToLogical(pt.x)
-    if (!c.length || l === null) return
-    const t = c[Math.max(0, Math.min(c.length - 1, Math.round(l)))].t
-    if (pick.first === null) { setUi({ rangePick: { ...pick, first: t } }); toast('Now click the last candle of the range'); return }
-    setRange(pick.key, { from: Math.min(pick.first, t), to: Math.max(pick.first, t) })
-    setUi({ rangePick: null })
   }
 
   const begin = (next: Gesture) => {
@@ -227,10 +285,9 @@ export function attachInput(env: InputEnv): () => void {
     if (e.button !== 0 || g || !env.series()) return
     const pt = media(e)
     if (!inPane(pt)) return
-    const pick = getUi().rangePick
-    if (pick) { e.stopPropagation(); e.preventDefault(); pickRange(pick, pt); return }
     const s = draw.get()
     if (s.tool !== 'cursor') { e.stopPropagation(); e.preventDefault(); lastPt = pt; begin({ kind: 'tool', tool: s.tool, down: pt }); return }
+    if (e.shiftKey) { e.stopPropagation(); e.preventDefault(); draw.set({ tool: 'measure', measure: null }); begin({ kind: 'tool', tool: 'measure', down: pt }); return } // ⇧ + click: measure, like TradingView
     const hit = s.locked ? null : env.prim.hit(pt.x, pt.y)
     if (!hit) { if (s.selected || s.measure) draw.set({ selected: null, measure: null }); return } // the chart pans
     if (hit.id !== POSITION && findDrawing(hit.id, env.symbol())?.locked) { draw.set({ selected: hit.id, measure: null }); return } // locked: selected, not moved
@@ -245,8 +302,8 @@ export function attachInput(env: InputEnv): () => void {
   const onHover = (e: MouseEvent) => {
     if (g) return
     const pt = media(e), s = draw.get()
-    if (s.draft && inPane(pt)) { const b = anchorAt(pt, s.magnet); if (b) draw.set({ draft: { ...s.draft, b } }); return }
-    if (s.shapeDraft && inPane(pt)) { const b = anchorAt(pt, s.magnet); if (b) draw.set({ shapeDraft: { ...s.shapeDraft, cursor: b } }); return }
+    if (s.draft && inPane(pt)) { const b = anchorAt(pt, snapFor(s.draft.kind)); if (b) draw.set({ draft: { ...s.draft, b } }); return }
+    if (s.shapeDraft && inPane(pt)) { const b = anchorAt(pt, magnetNow()); if (b) draw.set({ shapeDraft: { ...s.shapeDraft, cursor: b } }); return }
     const hit = s.tool === 'cursor' && !s.locked && inPane(pt) ? env.prim.hit(pt.x, pt.y) : null
     el.dataset.hit = !hit ? '' : hit.part === 'stop' || hit.part === 'target' || hit.part === 'hline' ? 'ns' : 'move'
   }
@@ -261,11 +318,22 @@ export function attachInput(env: InputEnv): () => void {
     openEditor(hit.id, d && d.kind === 'shape' && d.shape === 'text' ? 'text' : undefined)
   }
 
+  // ⌘ held flips the magnet (TradingView); mouse events carry the key too, in case a keyup was missed (window switch)
+  const onMeta = (e: KeyboardEvent | MouseEvent) => { if (draw.get().cmdMagnet !== e.metaKey) draw.set({ cmdMagnet: e.metaKey }) }
+  const offMeta = () => { if (draw.get().cmdMagnet) draw.set({ cmdMagnet: false }) }
+  window.addEventListener('keydown', onMeta)
+  window.addEventListener('keyup', onMeta)
+  window.addEventListener('blur', offMeta)
+  el.addEventListener('mousemove', onMeta)
   el.addEventListener('mousedown', onDown, true)
   el.addEventListener('mousemove', onHover)
   el.addEventListener('dblclick', onDouble)
   return () => {
     el.removeEventListener('dblclick', onDouble)
+    window.removeEventListener('keydown', onMeta)
+    window.removeEventListener('keyup', onMeta)
+    window.removeEventListener('blur', offMeta)
+    el.removeEventListener('mousemove', onMeta)
     el.removeEventListener('mousedown', onDown, true)
     el.removeEventListener('mousemove', onHover)
     window.removeEventListener('mousemove', onMove)

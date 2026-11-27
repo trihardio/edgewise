@@ -2093,3 +2093,36 @@ of D-086 (the name and the storage decisions of D-086 stand).
 - **Why:** Rassam reads TradingView all day; the app's chart should read the same, from his own settings, with no
   TradingView call at runtime (free plan).
 
+## D-090 · The chart becomes a full TradingView-style workspace: tools, top bar, alerts, replay, details panel (2026-11-27)
+**accepted** · 2026-11-27
+- **Asked (Rassam, 2026-11-27, in many messages):** every drawing tool of TradingView's toolbar with its own settings
+  and his presets; the indicator legend bar (hide, settings, remove) with settings on a double-click of the name; the
+  top bar (alerts, replay, layouts, settings, compare, quick search); the "+" by the price axis; a live price tag with
+  the bar countdown; the symbol details panel under the watchlist; ⌘Z/⌘⇧Z; magnet with ⌘; resizable panels; MACD and
+  RSI checked on TradingView; all of his TradingView drawings pulled.
+- **Drawing tools:** all of TradingView's flyouts (lines, channels, pitchforks, Fibonacci incl. live preview while
+  placing, Gann, chart patterns, Elliott waves, cycles, forecasting, volume-based incl. anchored VWAP and fixed-range /
+  anchored volume profile, measurers, brushes, arrows, shapes, text and notes, content), each with its settings
+  dialog (Style / Text / Coordinates / Visibility, Template), a ☆ per row for the favourites bar (stored, default = his
+  16 TradingView favourites), magnet weak/strong (⌘ held flips it), ⇧+click measure, undo/redo for drawings only.
+  Code: `ui/src/chart/{paint.ts, primitive.ts, drawstyle.ts, shapes.ts, input.ts, DrawingDialog.tsx, toolitems.tsx}`.
+- **His TradingView data (read-only, via TradingView Desktop CDP):** 45 named drawing templates
+  (`config/tradingview/drawing-templates-2026-11-27.json`), and every saved drawing, 6,133 on 916 symbols, read from
+  TradingView's own chart storage without switching symbols (`drawings-2026-11-27.json`, count equal to its drawings
+  index; ticks filled by `scripts/fill_tradingview_ticks.py`, exchange ticks matched TradingView 13 of 13). All 26
+  imported tool types paint. Factory values checked against his 450 earlier drawings; colour picker against
+  TradingView's CSS scales.
+- **Indicators:** MACD and RSI read on TradingView from the Pine built-ins its Indicators dialog adds (STD;MACD,
+  STD;RSI v47): our colours match; added the RSI-based MA (SMA 14, #fdd835, on by default) and the 70/30 gradient fills.
+  Every indicator has a TradingView-style settings dialog (`IndicatorDialog.tsx`).
+- **Top bar, alerts, replay, layouts, chart settings, compare** (`Toolbar.tsx`, `alerts.ts`, `ReplayBar.tsx`,
+  `layouts.ts`, `SettingsDialog.tsx`, `Compare.tsx`): alerts are local (localStorage), checked against quotes every
+  30 s and the live close, with toast and desktop notification; no order buttons anywhere (paper only).
+- **Symbol details panel** (`SymbolDetails.tsx`, `GET /api/symbol-details`): free sources only (Yahoo, ccxt, CoinGecko
+  public); liquidations, forecast, community and ETFs left out (no free source).
+- **Not confirmed:** Elliott "Show wave" off = no zigzag (his settings have it off); the six rare Elliott degree
+  notations; looks of tools he has never drawn (fib circles/wedge, Gann squares, sector, ellipse); Note/Pin text shows
+  only when selected.
+- **Why:** Rassam reads TradingView all day; the app's chart should work the same, from his own settings and drawings,
+  with no TradingView call at runtime.
+

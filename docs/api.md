@@ -66,6 +66,27 @@ Last price and change against the previous daily close. One bad symbol does not 
              "change_pct": -0.69, "t": 1763870400, "error": null}]}
 ```
 
+### `GET /api/symbol-details?symbol=BINANCE:BTCUSDT`
+The Chart screen's details panel: name, listing, key statistics, EPS history and profile links. Stocks (IDX, US): Yahoo
+via yfinance, cached 1 hour. Crypto: CoinGecko's public API (supply, market cap, fully diluted value, logo, links; cached
+1 hour, links 24 hours, a failure is retried after 5 minutes) and the exchange through ccxt (24h volume, open interest,
+funding rate; cached 60 s). Forex and commodities: name only. A figure no free source gives is `null`; 24h liquidations
+have no free feed and are not returned. A CoinGecko coin whose price differs from the exchange's by 5% or more is not used.
+`stats` keys: stock `market_cap, dividend_yield_pct, pe_ttm, eps_ttm, revenue_ttm, net_margin_pct, shares_outstanding,
+high_52w, low_52w, beta`; crypto `volume_24h, market_cap, fdv, vol_mcap, circulating_supply, open_interest, funding_rate_pct`.
+
+```json
+{"symbol": "BINANCE:BTCUSDT", "kind": "crypto", "ticker": "BTCUSDT", "name": "Bitcoin / TetherUS",
+ "exchange": "Binance", "type_label": "Spot \u2022 Crypto", "sector": null, "industry": null, "currency": "USDT",
+ "logo": "https://coin-images.coingecko.com/...", "base": "BTC",
+ "stats": {"volume_24h": 9.5e8, "market_cap": 1.24e12, "fdv": 1.24e12, "vol_mcap": 0.0008, "circulating_supply": 2.01e7,
+           "open_interest": 6.0e9, "funding_rate_pct": 0.0027},
+ "eps": [], "links": [{"label": "Website", "url": "http://www.bitcoin.org"}], "notes": [],
+ "sources": ["Binance via ccxt", "CoinGecko public API"]}
+```
+`eps` (stocks): `[{"period": "2026-11-02", "actual": 2.1, "estimate": 1.98}]`, the last 8 reported quarters (within 3 years)
+plus the next estimate. 404 for a symbol with no source, 502 when the provider fails.
+
 ### `GET /api/strategies`
 One row per `strategies/**/*.yaml` (files starting with `_` and unreadable files are skipped), sorted by path. No
 backtest runs and no network: it reads the YAML files, the vault notes and the saved results.

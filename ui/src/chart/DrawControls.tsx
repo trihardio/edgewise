@@ -2,7 +2,7 @@
 // TradingView's colour picker (swatches, recent colours, custom colour, opacity), the line width and style picker, and the
 // Template menu (Rassam's TradingView templates, the ones saved here, and the tool's defaults).
 import { Check, ChevronDown, Plus, X } from 'lucide-react'
-import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { DASHES, PALETTE, hexOf, mapTv, parseColor, withAlpha, type Dash, type Style, type StyleKey } from './drawstyle'
 import { deleteTemplate, saveTemplate, templates, type SavedTemplate } from './drawings'
 import { createStore, readJson, writeJson } from './mini'
@@ -18,18 +18,26 @@ export function Pop({ trigger, label, title, className, panelClass, children }: 
   const [open, setOpen] = useState(false)
   useEffect(() => {
     const p = pop.current!
-    const place = (e: Event) => {
-      const on = (e as ToggleEvent).newState === 'open'
-      setOpen(on)
-      if (!on) return
-      const r = btn.current!.getBoundingClientRect()
-      const below = r.bottom + 4 + p.offsetHeight <= window.innerHeight
-      p.style.top = `${below ? r.bottom + 4 : Math.max(4, r.top - 4 - p.offsetHeight)}px`
+    const toggle = (e: Event) => setOpen((e as ToggleEvent).newState === 'open')
+    p.addEventListener('toggle', toggle)
+    return () => p.removeEventListener('toggle', toggle)
+  }, [])
+  // placed once its contents exist (they render only while open), and again when they change size: under the button
+  // when it fits, else above it, always inside the window
+  useLayoutEffect(() => {
+    if (!open) return
+    const p = pop.current!
+    const place = () => {
+      const r = btn.current!.getBoundingClientRect(), h = p.offsetHeight
+      const below = r.bottom + 4 + h <= window.innerHeight - 4
+      p.style.top = `${below ? r.bottom + 4 : Math.max(4, Math.min(r.top - 4 - h, window.innerHeight - h - 4))}px`
       p.style.left = `${Math.max(4, Math.min(r.left, window.innerWidth - p.offsetWidth - 4))}px`
     }
-    p.addEventListener('toggle', place)
-    return () => p.removeEventListener('toggle', place)
-  }, [])
+    place()
+    const ro = new ResizeObserver(place)
+    ro.observe(p)
+    return () => ro.disconnect()
+  }, [open])
   return (
     <>
       <button ref={btn} type="button" className={'tb-btn ' + (className ?? '')} popoverTarget={id} aria-label={label} title={title ?? label} aria-expanded={open}>

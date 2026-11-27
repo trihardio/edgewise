@@ -9,18 +9,26 @@ import { getState, setPlan, useStore } from '../lib/store'
 import { Dialog } from './Dialog'
 import { ColorButton, LineButton, TemplateMenu } from './DrawControls'
 import {
-  CAPS, FONT_SIZES, ruleOf, UNIT_RANGE, UNITS, type HAlign, type Style, type StyleKey, type Unit, type VAlign, type Vis, type VisRule,
+  CAPS, ELLIOTT_DEGREES, FONT_SIZES, isElliott, isFibLike, isNote, isPattern, isPitchfork, isVolumeProfile, ruleOf, UNIT_RANGE, UNITS, type HAlign, type Style, type StyleKey, type Unit, type VAlign, type Vis, type VisRule,
 } from './drawstyle'
 import {
   closeEditor, draw, findDrawing, POSITION, posStyle, setPosStyle, setStyle, styleKey, styleOf, updateDrawing, type Anchor, type Drawing, type EditTab,
 } from './drawings'
 import { logicalOfTime, roundTo, timeOfLogical } from './geometry'
+import { pickImage } from './input'
 import { chartBars } from './primitive'
+import { SHAPE_LABEL } from './shapes'
 
 const TITLE: Record<StyleKey, string> = {
+  ...SHAPE_LABEL,
   trend: 'Trendline', hline: 'Horizontal line', ray: 'Ray', hray: 'Horizontal ray', rect: 'Rectangle', circle: 'Circle', fib: 'Fib retracement',
   channel: 'Parallel channel', path: 'Path', brush: 'Brush', elliott5: 'Elliott impulse wave', elliottabc: 'Elliott correction wave', text: 'Text',
   prange: 'Price range', emoji: 'Icon', long: 'Long position', short: 'Short position',
+  xabcd: 'XABCD pattern', cypher: 'Cypher pattern', hs: 'Head and shoulders', abcd: 'ABCD pattern', tripattern: 'Triangle pattern',
+  threedrives: 'Three drives pattern', elliotttri: 'Elliott triangle wave', elliottwxy: 'Elliott double combo wave',
+  elliottwxyxz: 'Elliott triple combo wave', cyclic: 'Cyclic lines', timecycles: 'Time cycles', sine: 'Sine line',
+  trendangle: 'Trend angle', vline: 'Vertical line', crossline: 'Cross line', regression: 'Regression trend', flatbottom: 'Flat top/bottom',
+  disjoint: 'Disjoint channel', pitchfork: 'Pitchfork', schiff: 'Schiff pitchfork', modschiff: 'Modified Schiff pitchfork', insidepf: 'Inside pitchfork',
 }
 const TAB_LABEL: Record<EditTab, string> = { inputs: 'Inputs', style: 'Style', text: 'Text', coords: 'Coordinates', vis: 'Visibility' }
 const UNIT_LABEL: Record<Unit, string> = { ticks: 'Ticks', seconds: 'Seconds', minutes: 'Minutes', hours: 'Hours', days: 'Days', weeks: 'Weeks', months: 'Months', ranges: 'Ranges' }
@@ -154,17 +162,27 @@ function DrawingBody({ d, tab }: { d: Drawing; tab: EditTab }) {
   const sym = getState().symbol
   const set = (p: Partial<Style>) => setStyle(d.id, p)
   const upd = (p: Partial<Drawing>) => updateDrawing(sym, d.id, p)
-  const tabs = ([k !== 'text' && k !== 'emoji' ? 'style' : null, caps.text ? 'text' : null, caps.coords ? 'coords' : null, 'vis'] as (EditTab | null)[]).filter((t): t is EditTab => t !== null)
+  const inputs = isVolumeProfile(k) || k === 'avwap' // TradingView puts a profile's rows and value area, and the VWAP's bands, on Inputs
+  const tabs = ([inputs ? 'inputs' : null, k !== 'text' && k !== 'emoji' ? 'style' : null, caps.text ? 'text' : null, caps.coords ? 'coords' : null, 'vis'] as (EditTab | null)[]).filter((t): t is EditTab => t !== null)
   const cur = tabs.includes(tab) ? tab : tabs[0]
   return (
     <Shell title={d.name ?? TITLE[k]} onRename={(n) => upd({ name: n.trim() || undefined })} tabs={tabs} tab={cur}
       footLeft={<TemplateMenu k={k} current={st} text={d.text} apply={(style, text) => upd({ style, ...(text ? { text } : {}) })} />}>
+      {cur === 'inputs' && <InputsTab k={k} st={st} set={set} />}
       {cur === 'style' && <StyleTab k={k} st={st} set={set} />}
+      {cur === 'style' && k === 'image' && (
+        <Row label="Picture">
+          <button type="button" className="btn btn-quiet btn-sm" onClick={() => void pickImage().then((src) => { if (src) upd({ src }) })}>{d.src ? 'Change image' : 'Choose image'}</button>
+          <span className="mute">kept on this computer, up to about 300 KB</span>
+        </Row>
+      )}
       {cur === 'text' && (
         <>
           <FontRow label="Text" st={st} set={set} />
-          <textarea className="input dw-text" placeholder="Add text" aria-label="Text" rows={4} maxLength={2000} value={d.text ?? ''} onChange={(e) => upd({ text: e.target.value || undefined })} />
-          {k !== 'text' && (
+          <textarea className="input dw-text" placeholder={k === 'post' ? 'Paste the post link (x.com/…)' : k === 'table' ? 'One row per line, cells split by |' : 'Add text'} aria-label="Text" rows={4} maxLength={2000}
+            value={d.text ?? ''} onChange={(e) => upd({ text: e.target.value || undefined })} />
+          {k === 'idea' && <IdeaFromPlan onText={(text) => upd({ text })} />}
+          {(k === 'trend' || k === 'ray' || k === 'hray' || k === 'hline' || k === 'rect' || k === 'channel' || k === 'arrow') && (
             <Row label="Text alignment">
               <Sel label="Vertical alignment" value={st.vAlign} options={k === 'rect' ? [['middle', 'Inside'], ['top', 'Top'], ['bottom', 'Bottom']] : V} onChange={(v) => set({ vAlign: v })} />
               <Sel label="Horizontal alignment" value={st.hAlign} options={H} onChange={(v) => set({ hAlign: v })} />
@@ -178,8 +196,85 @@ function DrawingBody({ d, tab }: { d: Drawing; tab: EditTab }) {
   )
 }
 
+/** The Idea card can carry this symbol's trade plan thesis (the plan draft in the Trade plan panel), if it has one. */
+function IdeaFromPlan({ onText }: { onText: (t: string) => void }) {
+  const plan = useStore((s) => s.plans[s.symbol])
+  const thesis = plan?.thesis?.trim()
+  if (!thesis) return <p className="mute">No plan thesis for this symbol yet: the card keeps its own note.</p>
+  return <button type="button" className="btn btn-quiet btn-sm" onClick={() => onText(`${plan!.side === 'short' ? 'Short' : 'Long'}: ${thesis}`)}>Use the plan's thesis</button>
+}
+
+/** A level list: on/off, value and colour per level (fibs, fans, Gann, VWAP bands). */
+function Levels({ st, set, label = 'Level' }: { st: Style; set: (p: Partial<Style>) => void; label?: string }) {
+  const lv = (i: number, p: Partial<Style['levels'][number]>) => set({ levels: st.levels.map((l, j) => (j === i ? { ...l, ...p } : l)) })
+  return (
+    <div className="dw-levels">
+      {st.levels.map((l, i) => (
+        <div key={i} className="dw-level" data-off={l.on ? undefined : ''}>
+          <input type="checkbox" aria-label={`${label} ${l.v}`} checked={l.on} onChange={(e) => lv(i, { on: e.target.checked })} />
+          <NumField label={`${label} ${i + 1} value`} value={l.v} onCommit={(v) => lv(i, { v })} className="dw-lv" />
+          <ColorButton label={`${label} ${l.v} colour`} value={l.color} onChange={(c) => lv(i, { color: c })} />
+        </div>
+      ))}
+    </div>
+  )
+}
+const Opacity = ({ st, set, label = 'Background' }: { st: Style; set: (p: Partial<Style>) => void; label?: string }) => (
+  <Row label={<Check label={label} checked={st.fill} onChange={(v) => set({ fill: v })} />}>
+    <input type="range" min={0} max={100} aria-label={`${label} opacity`} value={Math.round(st.bgAlpha * 100)} onChange={(e) => set({ bgAlpha: Number(e.target.value) / 100 })} />
+  </Row>
+)
+
+/** Inputs: a volume profile's rows and value area (TradingView's Volume Profile inputs), the VWAP's band multipliers. */
+function InputsTab({ k, st, set }: { k: StyleKey; st: Style; set: (p: Partial<Style>) => void }) {
+  if (k === 'avwap') return <><p className="mute">Source hlc3, from the anchor bar to the last bar. Bands: standard deviations of price, volume weighted.</p><Levels st={st} set={set} label="Bands multiplier" /></>
+  return (
+    <>
+      <Row label="Rows"><NumField label="Rows" step={1} min={2} max={400} value={st.rows} onCommit={(v) => set({ rows: Math.max(2, Math.min(400, Math.round(v))) })} /></Row>
+      <Row label="Value area volume %"><NumField label="Value area volume" min={10} max={100} value={st.va} onCommit={(v) => set({ va: Math.max(10, Math.min(100, v)) })} /></Row>
+      <p className="mute">{k === 'avp' ? 'From the anchor bar to the last bar.' : 'Over the bars between the two points.'} Each bar's volume is spread over the rows its range touches.</p>
+    </>
+  )
+}
+
 function StyleTab({ k, st, set }: { k: StyleKey; st: Style; set: (p: Partial<Style>) => void }) {
-  if (k === 'fib') return <FibStyle st={st} set={set} />
+  if (isFibLike(k)) return <FibStyle k={k} st={st} set={set} />
+  if (k === 'fibfan') return <><Levels st={st} set={set} /><Row label="Grid"><ColorButton label="Grid colour" value={st.midColor} onChange={(c) => set({ midColor: c })} /></Row><Opacity st={st} set={set} /><Check label="Reverse" checked={st.reverse} onChange={(v) => set({ reverse: v })} /></>
+  if (k === 'pitchfan') return <PitchStyle st={st} set={set} />
+  if (k.startsWith('gann')) {
+    return (
+      <>
+        <Levels st={st} set={set} label={k === 'gannfan' ? 'Angle' : 'Level'} />
+        {k !== 'gannfan' && <Row label="Grid"><ColorButton label="Grid colour" value={st.midColor} onChange={(c) => set({ midColor: c })} /></Row>}
+        <Opacity st={st} set={set} />
+        <Check label="Labels" checked={st.levelLabels} onChange={(v) => set({ levelLabels: v })} />
+      </>
+    )
+  }
+  if (k === 'avwap') return <><Line label="VWAP" st={st} set={set} /><Opacity st={st} set={set} label="Fill bands" /></>
+  if (isVolumeProfile(k)) {
+    return (
+      <>
+        <Row label="Value area up"><ColorButton label="Up volume colour" value={st.upColor} onChange={(c) => set({ upColor: c })} /></Row>
+        <Row label="Value area down"><ColorButton label="Down volume colour" value={st.downColor} onChange={(c) => set({ downColor: c })} /></Row>
+        <Row label="Width (% of box)"><NumField label="Row width" min={5} max={100} value={st.rowWidth} onCommit={(v) => set({ rowWidth: Math.max(5, Math.min(100, v)) })} /></Row>
+        <Line label="POC" st={st} set={set} />
+        <Check label="POC price label" checked={st.prices} onChange={(v) => set({ prices: v })} />
+        <Check label="Range background" checked={st.fill} onChange={(v) => set({ fill: v })} />
+      </>
+    )
+  }
+  if (k === 'barspattern' || k === 'ghostfeed') return <><Line label="Candles" st={st} set={set} /><Row label="Opacity"><input type="range" min={5} max={100} aria-label="Opacity" value={Math.round(st.bgAlpha * 100)} onChange={(e) => set({ bgAlpha: Number(e.target.value) / 100 })} /></Row></>
+  if ((isNote(k) && k !== 'arrowmarker') || k === 'pricenote' || k === 'pricelabel') {
+    return (
+      <>
+        <Row label={k === 'note' || k === 'pin' || k === 'flagmark' ? 'Marker' : 'Border'}><ColorButton label="Marker colour" value={st.color} onChange={(c) => set({ color: c })} /></Row>
+        <Row label={<Check label="Background" checked={st.fill} onChange={(v) => set({ fill: v })} />}><ColorButton label="Background colour" value={st.fillColor} onChange={(c) => set({ fillColor: c })} /></Row>
+      </>
+    )
+  }
+  if (k === 'image') return <Row label={<Check label="Border" checked={st.fill} onChange={(v) => set({ fill: v })} />}><ColorButton label="Border colour" value={st.color} onChange={(c) => set({ color: c })} /></Row>
+  if (k === 'fibspiral' || k === 'highlighter' || k === 'arrowmarker' || k === 'arrowup' || k === 'arrowdown') return <Line label={k === 'highlighter' ? 'Marker' : 'Line'} st={st} set={set} />
   const ends = (
     <>
       <Sel label="Left end" value={st.leftEnd} options={ENDS} onChange={(v) => set({ leftEnd: v })} />
@@ -229,21 +324,87 @@ function StyleTab({ k, st, set }: { k: StyleKey; st: Style; set: (p: Partial<Sty
     )
   }
   if (k === 'channel') return <>{extend}<Line label="Lines" st={st} set={set} />{background}</>
-  if (k === 'circle' || k === 'prange') return <><Line label={k === 'circle' ? 'Border' : 'Line'} st={st} set={set} />{background}</>
-  if (k === 'elliott5' || k === 'elliottabc') return <><FontRow label="Label" st={st} set={set} /><Line label="Border" st={st} set={set} /></>
-  if (k === 'path' || k === 'brush') {
+  if (k === 'circle' || k === 'prange' || k === 'forecast' || k === 'sector' || k === 'daterange' || k === 'dprange' || k === 'rotrect' || k === 'ellipse' || k === 'polyline' || k === 'triangle' || k === 'arc') return <><Line label={k === 'circle' ? 'Border' : 'Line'} st={st} set={set} />{background}</>
+  if (isElliott(k)) { // TradingView's: Degree, the line, Show wave (the zigzag; off leaves only the labels)
     return (
-      <Row label="Line">
-        <ColorButton label="Line colour" value={st.color} onChange={(c) => set({ color: c })} />
-        <LineButton width={st.width} dash={st.dash} onChange={(p) => set(p)} />
-        {ends}
-      </Row>
+      <>
+        <Row label="Degree"><Sel label="Degree" value={st.degree} options={ELLIOTT_DEGREES.map((d, i) => [i, d.name] as [number, string])} onChange={(v) => set({ degree: v })} /></Row>
+        <Line label="Line" st={st} set={set} />
+        <Check label="Show wave" checked={st.wave} onChange={(v) => set({ wave: v })} />
+      </>
+    )
+  }
+  if (isPattern(k)) return <><FontRow label="Label" st={st} set={set} /><Line label="Border" st={st} set={set} />{CAPS(k).fill && background}</>
+  if (k === 'cyclic' || k === 'sine' || k === 'trendangle') return <Line label="Line" st={st} set={set} />
+  if (k === 'vline' || k === 'crossline') return <><Line label="Line" st={st} set={set} /><Check label={k === 'vline' ? 'Time label' : 'Price and time labels'} checked={st.prices} onChange={(v) => set({ prices: v })} /></>
+  if (k === 'flatbottom' || k === 'disjoint') return <><Line label="Line" st={st} set={set} />{background}</>
+  if (k === 'regression') {
+    const mid = (p: { width?: number; dash?: Style['dash'] }) => set({ ...(p.width ? { midWidth: p.width } : {}), ...(p.dash ? { midDash: p.dash } : {}) })
+    return (
+      <>
+        <Row label={<Check label="Upper deviation" checked={st.useUp} onChange={(v) => set({ useUp: v })} />}>
+          <NumField label="Upper deviation" value={st.devUp} min={0} max={50} step={0.1} onCommit={(v) => set({ devUp: Math.max(0, Math.min(50, v)) })} />
+        </Row>
+        <Row label={<Check label="Lower deviation" checked={st.useLow} onChange={(v) => set({ useLow: v })} />}>
+          <NumField label="Lower deviation" value={st.devLow} min={-50} max={0} step={0.1} onCommit={(v) => set({ devLow: Math.min(0, Math.max(-50, v)) })} />
+        </Row>
+        <Row label="Base line">
+          <ColorButton label="Base line colour" value={st.midColor} onChange={(c) => set({ midColor: c })} />
+          <LineButton label="Base line" width={st.midWidth} dash={st.midDash} onChange={mid} />
+        </Row>
+        <Line label="Up and down lines" st={st} set={set} />
+        {extend}
+        <Check label="Pearson's R" checked={st.pearson} onChange={(v) => set({ pearson: v })} />
+      </>
+    )
+  }
+  if (isPitchfork(k)) return <PitchStyle st={st} set={set} />
+  if (k === 'timecycles') return <><Line label="Line" st={st} set={set} />{background}</>
+  if (k === 'path' || k === 'brush' || k === 'arrow' || k === 'curve' || k === 'doublecurve') {
+    return (
+      <>
+        <Row label="Line">
+          <ColorButton label="Line colour" value={st.color} onChange={(c) => set({ color: c })} />
+          <LineButton width={st.width} dash={st.dash} onChange={(p) => set(p)} />
+          {ends}
+        </Row>
+        {(k === 'curve' || k === 'doublecurve') && background}
+        {k === 'arrow' && extend}
+      </>
     )
   }
   return null
 }
 
-function FibStyle({ st, set }: { st: Style; set: (p: Partial<Style>) => void }) {
+/** TradingView's pitchfork Style tab: the median, the levels (each on/off, its value and colour), background, extend. */
+function PitchStyle({ st, set }: { st: Style; set: (p: Partial<Style>) => void }) {
+  const lv = (i: number, p: Partial<Style['levels'][number]>) => set({ levels: st.levels.map((l, j) => (j === i ? { ...l, ...p } : l)) })
+  return (
+    <>
+      <Row label="Median">
+        <ColorButton label="Median colour" value={st.midColor} onChange={(c) => set({ midColor: c })} />
+        <LineButton label="Median" width={st.midWidth} dash={st.midDash} onChange={(p) => set({ ...(p.width ? { midWidth: p.width } : {}), ...(p.dash ? { midDash: p.dash } : {}) })} />
+      </Row>
+      <div className="dw-levels">
+        {st.levels.map((l, i) => (
+          <div key={i} className="dw-level" data-off={l.on ? undefined : ''}>
+            <input type="checkbox" aria-label={`Level ${l.v}`} checked={l.on} onChange={(e) => lv(i, { on: e.target.checked })} />
+            <NumField label={`Level ${i + 1} value`} value={l.v} onCommit={(v) => lv(i, { v })} className="dw-lv" />
+            <ColorButton label={`Level ${l.v} colour`} value={l.color} onChange={(c) => lv(i, { color: c })} />
+          </div>
+        ))}
+      </div>
+      <Row label={<Check label="Background" checked={st.fill} onChange={(v) => set({ fill: v })} />}>
+        <input type="range" min={0} max={100} aria-label="Background opacity" value={Math.round(st.bgAlpha * 100)} onChange={(e) => set({ bgAlpha: Number(e.target.value) / 100 })} />
+      </Row>
+      <Check label="Extend lines" checked={st.extend !== 'none'} onChange={(v) => set({ extend: v ? 'both' : 'none' })} />
+    </>
+  )
+}
+
+/** TradingView's fib Style tab; the time-based and round fibs leave out what they have no use for (prices, extend, log). */
+function FibStyle({ k, st, set }: { k: StyleKey; st: Style; set: (p: Partial<Style>) => void }) {
+  const priced = k === 'fib' || k === 'fibext' || k === 'fibchannel', lined = k === 'fib' || k === 'fibext'
   const lv = (i: number, p: Partial<Style['levels'][number]>) => set({ levels: st.levels.map((l, j) => (j === i ? { ...l, ...p } : l)) })
   const first = st.levels.find((l) => l.on)?.color ?? st.color
   return (
@@ -256,7 +417,7 @@ function FibStyle({ st, set }: { st: Style; set: (p: Partial<Style>) => void }) 
         <LineButton parts="width" label="Levels line width" width={st.width} dash={st.dash} onChange={(p) => set(p)} />
         <LineButton parts="dash" label="Levels line style" width={st.width} dash={st.dash} onChange={(p) => set(p)} />
       </Row>
-      <Row label="Extend"><Sel label="Extend" value={st.extend} options={EXTEND} onChange={(v) => set({ extend: v })} /></Row>
+      {priced && <Row label="Extend"><Sel label="Extend" value={st.extend} options={EXTEND} onChange={(v) => set({ extend: v })} /></Row>}
       <div className="dw-levels">
         {st.levels.map((l, i) => (
           <div key={i} className="dw-level" data-off={l.on ? undefined : ''}>
@@ -273,17 +434,19 @@ function FibStyle({ st, set }: { st: Style; set: (p: Partial<Style>) => void }) 
       <Row label={<Check label="Background" checked={st.fill} onChange={(v) => set({ fill: v })} />}>
         <input type="range" min={0} max={100} aria-label="Background opacity" value={Math.round(st.bgAlpha * 100)} onChange={(e) => set({ bgAlpha: Number(e.target.value) / 100 })} />
       </Row>
-      <Check label="Reverse" checked={st.reverse} onChange={(v) => set({ reverse: v })} />
-      <Check label="Prices" checked={st.prices} onChange={(v) => set({ prices: v })} />
+      {k === 'fib' && <Check label="Reverse" checked={st.reverse} onChange={(v) => set({ reverse: v })} />}
+      {priced && <Check label="Prices" checked={st.prices} onChange={(v) => set({ prices: v })} />}
       <Row label={<Check label="Levels" checked={st.levelLabels} onChange={(v) => set({ levelLabels: v })} />}>
         <Sel label="Levels as" value={st.levelMode} options={[['values', 'Values'], ['percents', 'Percents']]} onChange={(v) => set({ levelMode: v })} />
       </Row>
-      <Row label="Labels">
-        <Sel label="Labels horizontal" value={st.hAlign} options={H} onChange={(v) => set({ hAlign: v })} />
-        <Sel label="Labels vertical" value={st.vAlign} options={V} onChange={(v) => set({ vAlign: v })} />
-      </Row>
+      {lined && (
+        <Row label="Labels">
+          <Sel label="Labels horizontal" value={st.hAlign} options={H} onChange={(v) => set({ hAlign: v })} />
+          <Sel label="Labels vertical" value={st.vAlign} options={V} onChange={(v) => set({ vAlign: v })} />
+        </Row>
+      )}
       <Row label="Font size"><Sel label="Font size" value={st.fontSize} options={sizes} onChange={(v) => set({ fontSize: v })} /></Row>
-      <Check label="Fib levels based on log scale" checked={st.log} onChange={(v) => set({ log: v })} />
+      {k === 'fib' && <Check label="Fib levels based on log scale" checked={st.log} onChange={(v) => set({ log: v })} />}
     </>
   )
 }

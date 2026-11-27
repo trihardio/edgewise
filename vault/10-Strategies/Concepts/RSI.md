@@ -35,4 +35,4 @@ OHLC bars (any timeframe). Measured frequency: n/a (continuous).
 - Not used by a strategy yet.
 
 ## In the app (2026-11-27)
-The Chart's RSI pane follows TradingView's built-in: Wilder's RMA over 14 closes (first value on bar 14; RSI 100 when there are no down moves), dashed 70/50/30 bands and the band fill. The RSI-based moving average is left off until TradingView's default is confirmed. D-089.
+The Chart's RSI pane follows TradingView's built-in: Wilder's RMA over 14 closes (first value on bar 14; RSI 100 when there are no down moves), dashed 70/50/30 bands and the band fill. Checked on TradingView itself (2026-11-27, the Pine built-in STD;RSI its Indicators dialog adds): the yellow RSI-based MA (SMA 14, #fdd835) is on by default and the 70/30 gradient fills are drawn, so the app now shows both. Every input is in its settings (double-click "RSI" in the chart legend). D-089, D-090.

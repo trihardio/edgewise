@@ -5,7 +5,8 @@
 
 type S = (number | null)[]
 
-// Colours and inputs verified where noted; "unconfirmed" = not found in a source, kept from memory of the built-in script.
+// Colours and inputs: checked 2026-11-27 against the Pine built-ins TradingView's Indicators dialog adds (STD;RSI v47, STD;MACD),
+// read from TradingView Desktop: every value in TV_DEFAULTS matches.
 export const TV_DEFAULTS = {
   rsi: {
     length: 14,
@@ -14,8 +15,9 @@ export const TV_DEFAULTS = {
     bands: { upper: 70, middle: 50, lower: 30 },
     bandLine: '#787B86', // middle band: same colour at 50% transparency
     bandFill: 'rgba(126,87,194,0.10)', // color.rgb(126, 87, 194, 90)
-    // unconfirmed: the support page says the smoothing default is "SMA" or "None" per indicator; colour of "RSI-based MA" and the green/red gradient fills not found
-    ma: { type: 'SMA' as 'None' | 'SMA' | 'SMA + Bollinger Bands', length: 14, color: '#FDD835', bbStdDev: 2 },
+    ma: { type: 'SMA' as 'None' | 'SMA' | 'SMA + Bollinger Bands', length: 14, color: '#FDD835', bbStdDev: 2 }, // shown by default
+    // gradient fills between the RSI and the band: green above 70 (opaque at 100), red below 30 (opaque at 0)
+    overbought: 'rgba(76,175,80,1)', oversold: 'rgba(242,54,69,1)',
   },
   macd: {
     fast: 12,
@@ -26,8 +28,8 @@ export const TV_DEFAULTS = {
     hist: { upRising: '#26A69A', upFalling: '#B2DFDB', downRising: '#FFCDD2', downFalling: '#FF5252' },
     // Pine built-in (STD;MACD), what the indicator search adds; the legacy built-in MACD@tv-basicstudies, read from
     // TradingView Desktop 2026-11-27, uses #0094ff / #ff6a00 with one histogram colour #ff006e instead
-    macdLine: '#2962FF', // unconfirmed for the Pine built-in
-    signalLine: '#FF6D00', // unconfirmed for the Pine built-in
+    macdLine: '#2962FF',
+    signalLine: '#FF6D00',
     zeroLine: '#787B86', // at 50% transparency
   },
   volume: {
@@ -113,4 +115,28 @@ export function histColor(hist: S, i: number): HistColor | null {
 }
 
 /** Volume MA: SMA of volume, default length 20. */
+/** A moving average of a series by TradingView's type name (RSI-based MA, MACD's oscillator and signal MAs). */
+export function maOf(src: S, n: number, type: string): S {
+  if (type === 'EMA') return emaSeries(src, n)
+  if (type === 'RMA' || type === 'SMMA (RMA)') return rma(src, n)
+  if (type === 'WMA') {
+    const out: S = src.map(() => null), w = (n * (n + 1)) / 2
+    for (let i = n - 1; i < src.length; i++) {
+      let s = 0, ok = true
+      for (let k = 0; k < n; k++) { const v = src[i - k]; if (v === null) { ok = false; break } s += v * (n - k) }
+      if (ok) out[i] = s / w
+    }
+    return out
+  }
+  return smaSeries(src, n)
+}
+
+/** MACD with TradingView's MA choices for the oscillator and the signal line (EMA / EMA by default = `macd`). */
+export function macdWith(closes: number[], fast: number, slow: number, signal: number, oscMa: string, sigMa: string) {
+  const f = maOf(closes, fast, oscMa), s = maOf(closes, slow, oscMa)
+  const m: S = closes.map((_, i) => (f[i] === null || s[i] === null ? null : f[i]! - s[i]!))
+  const sg = maOf(m, signal, sigMa)
+  return { macd: m, signal: sg, hist: m.map((v, i) => (v === null || sg[i] === null ? null : v - sg[i]!)) }
+}
+
 export const volumeMa = (vol: number[], n = 20): S => smaSeries(vol, n)

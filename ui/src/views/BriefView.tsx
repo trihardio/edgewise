@@ -20,11 +20,12 @@ import { fmtClock, tzAbbrev } from '../lib/format'
 import '../desk/report.css'
 import '../tester/tester.css' // .ts-tabs: the tab strip the Tester uses
 import './brief.css'
+import { takeHandoff } from '../lib/handoff'
 
 export default function BriefView() {
   const meta = useQuery<Meta>('meta', api.meta)
   const tz = meta.data?.display_timezone ?? 'Asia/Jakarta'
-  const [page, setPage] = useState<'brief' | 'stock'>('brief')
+  const [page, setPage] = useState<'brief' | 'stock'>(() => (takeHandoff('brief-page') === 'stock' ? 'stock' : 'brief'))
   const [date, setDate] = useState<string | undefined>() // undefined: the newest saved brief
   const [fresh, setFresh] = useState<Brief | null>(null) // the result of a rebuild, shown in place of the newest brief
   const [rebuilding, setRebuilding] = useState(false)

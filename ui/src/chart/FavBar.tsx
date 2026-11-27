@@ -1,10 +1,11 @@
-// The favourites bar, like TradingView's: Rassam's starred drawing tools in a small bar that floats over the chart and can be
-// dragged anywhere in the window. Where it sits and whether it is open are remembered.
+// The favourites bar, like TradingView's: the starred drawing tools (☆ on a flyout row; Rassam's TradingView set until he
+// changes it, toolitems.tsx favTools) in a small bar that floats over the chart and can be dragged anywhere in the window.
+// Where it sits, whether it is open and which tools it holds are remembered.
 import { GripVertical } from 'lucide-react'
 import { useEffect, useRef, useState, type PointerEvent as RPointerEvent, type RefObject } from 'react'
 import { draw } from './drawings'
 import { createStore, isNum, readJson, writeJson } from './mini'
-import { FAVOURITES } from './toolitems'
+import { favItems, favTools } from './toolitems'
 import { ToolButton } from './Tools'
 
 interface Fav { open: boolean; x: number | null; y: number | null }
@@ -50,6 +51,7 @@ export function FavBar() {
   const x = fav.use((s) => s.x)
   const y = fav.use((s) => s.y)
   const tool = draw.use((s) => s.tool)
+  const ids = favTools.use((s) => s.ids)
   const box = useRef<HTMLDivElement>(null)
   const { moving, down } = useDragBox(box, (p) => fav.set(p))
 
@@ -76,7 +78,8 @@ export function FavBar() {
       <span className="fav-grip" title="Drag to move" aria-label="Drag to move the toolbar" onPointerDown={down}>
         <GripVertical size={16} strokeWidth={1.6} aria-hidden="true" />
       </span>
-      {FAVOURITES.map((item) => <ToolButton key={item.id} item={item} tool={tool} />)}
+      {favItems(ids).map((item) => <ToolButton key={item.id} item={item} tool={tool} />)}
+      {!ids.length && <span className="fav-empty mute">Star a tool in a toolbar flyout to add it here</span>}
     </div>
   )
 }

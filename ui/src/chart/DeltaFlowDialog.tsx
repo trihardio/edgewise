@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import { DFP_DEFAULTS, DFP_LIMITS, type Level, type Polarity } from './deltaflow'
 import { Dialog } from './Dialog'
 import { prefs, setDfp } from './prefs'
+import { RangeRow } from './RangeRow'
 
 function Num({ id, label, field }: { id: string; label: string; field: 'lookback' | 'rows' | 'width' }) {
   const value = prefs.use((p) => p.dfp[field])
@@ -19,7 +20,7 @@ function Num({ id, label, field }: { id: string; label: string; field: 'lookback
   )
 }
 
-export function DeltaFlowDialog({ open, onClose }: { open: boolean; onClose: () => void }) {
+export function DeltaFlowDialog({ open, onClose, symbol, tf, tz }: { open: boolean; onClose: () => void; symbol: string; tf: string; tz: string }) {
   const o = prefs.use((p) => p.dfp)
   return (
     <Dialog open={open} onClose={onClose} label="Delta Flow Profile settings" className="td">
@@ -44,6 +45,7 @@ export function DeltaFlowDialog({ open, onClose }: { open: boolean; onClose: () 
           <Num id="dfp-rows" label="Number of rows" field="rows" />
           <Num id="dfp-width" label="Profile width %" field="width" />
         </div>
+        <RangeRow symbol={symbol} tf={tf} tz={tz} onClose={onClose} />
         <p className="mute dfp-note">Buying and selling are estimated from each candle, not from real trades.</p>
         <div className="td-act">
           <button type="button" className="btn btn-quiet btn-sm" onClick={() => setDfp({ ...DFP_DEFAULTS, on: o.on })}>Reset</button>

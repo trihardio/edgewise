@@ -12,6 +12,7 @@
     "isolatedModules": true,
     "skipLibCheck": true,
     "noEmit": true,
+    "allowImportingTsExtensions": true, // lib/details.ts imports chart/oscillators.ts with its extension so `node --test` can load it
     "types": ["vite/client"]
   },
   "include": ["src", "vite.config.ts"]

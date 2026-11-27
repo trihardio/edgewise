@@ -2,7 +2,8 @@
 // its date-range bar, a widget panel (watchlist, trade plan, evidence) and an icon strip on the right.
 // No site header here: the toolbar is the top bar. Nothing on this screen sends an order.
 import { Flame, FlaskConical, Keyboard, List, Target, type LucideIcon } from 'lucide-react'
-import { useMemo } from 'react'
+import { useMemo, useRef } from 'react'
+import { Splitter } from '../components/Splitter'
 import { api, useQuery, type Meta } from '../api'
 import { BottomBar } from '../chart/BottomBar'
 import { prefs, togglePanel, type PanelId } from '../chart/prefs'
@@ -15,7 +16,8 @@ import { EvidencePanel } from '../components/EvidencePanel'
 import { LiqPanel } from '../components/LiqPanel'
 import { PlanPanel } from '../components/PlanPanel'
 import { PriceChart } from '../components/PriceChart'
-import { SymbolDetails, Watchlist } from '../components/Watchlist'
+import { SymbolDetails } from '../components/SymbolDetails'
+import { Watchlist } from '../components/Watchlist'
 import { setState, useStore } from '../lib/store'
 import './chart.css'
 
@@ -40,8 +42,9 @@ export default function ChartView({ meta }: { meta: Meta }) {
   const quotes = useQuery('quotes:' + syms.join(','), () => api.quotes(syms), 60_000)
   const quote = quotes.data?.quotes.find((q) => q.symbol === symbol)
 
+  const cv = useRef<HTMLDivElement>(null)
   return (
-    <div className="cv" data-panel={panel ? 'on' : 'off'}>
+    <div className="cv" ref={cv} data-panel={panel ? 'on' : 'off'}>
       <TopBar meta={meta} symbol={symbol} tf={tf} />
       <Tools />
       <FavBar />
@@ -75,6 +78,7 @@ export default function ChartView({ meta }: { meta: Meta }) {
           <Keyboard size={20} strokeWidth={1.6} aria-hidden="true" />
         </button>
       </nav>
+      {panel && <Splitter container={cv} pane={() => cv.current?.querySelector('.cv-panel') as HTMLElement | null} edge="left" name="--panel-w" min={220} max={720} label="Side panel width" />}
     </div>
   )
 }

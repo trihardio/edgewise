@@ -6,17 +6,26 @@ import {
   LineSeries, LineStyle, PriceScaleMode, TickMarkType,
   type IChartApi, type IPriceLine, type ISeriesApi, type ISeriesMarkersPluginApi, type SeriesMarker, type SeriesType, type Time, type UTCTimestamp,
 } from 'lightweight-charts'
+import { AlarmClockPlus, Minus, Plus } from 'lucide-react'
 import { memo, useEffect, useMemo, useRef, useState } from 'react'
-import { api, useQuery, type Candle, type Candles, type Meta, type TvDrawings } from '../api'
-import { draw, drawingsOf, isShown, resetTransient, styleOf } from '../chart/drawings'
+import { api, fetchCached, useQuery, type Candle, type Candles, type Meta, type TvDrawings } from '../api'
+import { addDrawing, draw, drawingsOf, isShown, resetTransient, styleOf } from '../chart/drawings'
+import { roundTo } from '../chart/geometry'
 import { hlineOptions } from '../chart/drawstyle'
 import { barAt } from '../chart/geometry'
 import { attachInput } from '../chart/input'
 import { Legend } from '../chart/Legend'
-import { BandFill } from '../chart/bandfill'
+import { BandFill, RsiZones } from '../chart/bandfill'
+import { LastTag } from '../chart/lasttag'
+import { applyChartSettings, chartSettings } from '../chart/chartSettings'
+import { compare } from '../chart/Compare'
+import { feedPrice } from '../chart/AlertDialog'
+import { pickReplayStart, replay, setReplayTimes } from '../chart/ReplayBar'
+import { cutAt } from '../chart/replay'
+import { tfSeconds } from '../chart/ranges'
 import { DeltaFlowPrimitive } from '../chart/deltaflow'
-import { histColor, macd as macdOf, rsi as rsiOf, TV_DEFAULTS } from '../chart/oscillators'
-import { INDICATORS, prefs, rangeKey, type ChartType, type PaneId } from '../chart/prefs'
+import { histColor, macdWith, maOf, rsi as rsiOf, smaSeries, TV_DEFAULTS } from '../chart/oscillators'
+import { IND_DEFAULTS, INDICATORS, prefs, rangeKey, type ChartType, type IndCfg, type PaneId } from '../chart/prefs'
 import { SmcPrimitive } from '../chart/smc'
 import { VolumeProfilePrimitive } from '../chart/volprofile'
 import { DrawingsPrimitive, readPalette, type Env } from '../chart/primitive'
@@ -101,15 +110,41 @@ interface Layers {
   chart: IChartApi
   main: ISeriesApi<SeriesType> | null
   volume: ISeriesApi<'Histogram'>
+  volMa: ISeriesApi<'Line'> // the volume's moving average (Vol settings: off by default, like TradingView)
   inds: Map<string, ISeriesApi<'Line'>>
   markers: ISeriesMarkersPluginApi<Time> | null
   prim: DrawingsPrimitive
   tv: TvPrimitive // the drawings copied from TradingView, read-only, under the trader's own
   dfp: DeltaFlowPrimitive // the Delta Flow Profile, under the candles
   vp: VolumeProfilePrimitive // Volume Profile / Fixed Range
+  lastTag?: LastTag // TradingView's price and countdown tag (stopped before the chart is removed)
   smc: SmcPrimitive // Smart Money Concepts after LuxAlgo
   osc: Map<PaneId, ISeriesApi<SeriesType>[]> // RSI and MACD, each in its own pane under the price
   hlines: Map<string, IPriceLine>
+}
+
+/** The "+" menu: what can be done at a price (TradingView's, without its order lines: Lemma is paper only). */
+function PlusMenu({ at, symbol, dec, right, onClose }: { at: { y: number; price: number }; symbol: string; dec: number; right: number; onClose: () => void }) {
+  const ref = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    ref.current?.querySelector('button')?.focus()
+    const out = (e: MouseEvent) => { if (!ref.current?.contains(e.target as Node)) onClose() }
+    const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose() }
+    window.addEventListener('mousedown', out); window.addEventListener('keydown', esc)
+    return () => { window.removeEventListener('mousedown', out); window.removeEventListener('keydown', esc) }
+  }, [onClose])
+  const p = roundTo(at.price, dec), txt = fmtNum(p, dec), tk = tickerOf(symbol)
+  return (
+    <div ref={ref} className="app-menu pc-plus-menu" role="menu" aria-label={`At ${txt}`} style={{ top: at.y + 14, right }}>
+      <button type="button" role="menuitem" onClick={() => { window.dispatchEvent(new CustomEvent('lemma:add-alert', { detail: { symbol, price: p } })); onClose() }}>
+        <AlarmClockPlus size={18} strokeWidth={1.5} aria-hidden="true" /><span>Add alert on {tk} at {txt}</span><kbd>⌥ A</kbd>
+      </button>
+      <hr />
+      <button type="button" role="menuitem" onClick={() => { addDrawing(symbol, { kind: 'hline', p }); onClose() }}>
+        <Minus size={18} strokeWidth={1.5} aria-hidden="true" /><span>Draw horizontal line at {txt}</span><kbd>⌥ H</kbd>
+      </button>
+    </div>
+  )
 }
 
 function PriceChartImpl({ meta, symbol, tf }: { meta: Meta; symbol: string; tf: string }) {
@@ -124,7 +159,13 @@ function PriceChartImpl({ meta, symbol, tf }: { meta: Meta; symbol: string; tf: 
     const same = hist.key === key
     setHist({ key, live, bars: same ? joinBars(hist.bars, live) : live, done: same && hist.done })
   }
-  const candles = hist.key === key && hist.live === live ? hist.bars : live
+  const allCandles = hist.key === key && hist.live === live ? hist.bars : live
+  // bar replay (ReplayBar.tsx): the chart shows the bars up to the replay bar; alerts keep watching the live close
+  const replayAt = replay.use((r) => r.at)
+  useEffect(() => { if (allCandles) setReplayTimes(allCandles.map((b) => b.t)) }, [allCandles])
+  useEffect(() => { const b = allCandles?.at(-1); if (b) feedPrice(symbol, b.c) }, [allCandles, symbol])
+  const candles = useMemo(() => (allCandles ? cutAt(allCandles, replayAt) : allCandles), [allCandles, replayAt])
+  const allRef = useRef(allCandles); allRef.current = allCandles
   const tz = meta.display_timezone
   const shift = useMemo(() => zoneShift(tz), [tz])
 
@@ -134,6 +175,12 @@ function PriceChartImpl({ meta, symbol, tf }: { meta: Meta; symbol: string; tf: 
   const dfp = prefs.use((p) => p.dfp)
   const vp = prefs.use((p) => p.vp)
   const smcOpts = prefs.use((p) => p.smc)
+  const hiddenKey = prefs.use((p) => p.hidden).join(',') // indicators hidden with the eye on their legend line
+  const indCfg = prefs.use((p) => p.indCfg), indOff = prefs.use((p) => p.indOff) // each one's settings dialog
+  const cfgKey = JSON.stringify(indCfg)
+  const cfg = (id: string): IndCfg => ({ ...IND_DEFAULTS[id], ...indCfg[id] })
+  const visKey = `${hiddenKey}|${JSON.stringify(indOff)}|${tf}` // hidden by the eye, or not shown on this timeframe
+  const indShown = (id: string) => !hiddenKey.split(',').includes(id) && !(indOff[id] ?? []).includes(tf)
   const range = prefs.use((p) => p.ranges[rangeKey(symbol, tf)]) ?? null // the picked candles the profiles count
   const paneIds = prefs.use((p) => p.panes)
   const paneKey = paneIds.join(',')
@@ -145,6 +192,10 @@ function PriceChartImpl({ meta, symbol, tf }: { meta: Meta; symbol: string; tf: 
   const layers = useRef<Layers | null>(null)
   const shown = useRef<{ key: string; candles: Candle[] } | null>(null) // what the chart is drawing now
   const symRef = useRef(symbol); symRef.current = symbol
+  const tfRef = useRef(tf); tfRef.current = tf
+  const [plus, setPlus] = useState<{ y: number; price: number } | null>(null) // the "+" beside the price axis at the crosshair
+  const [plusMenu, setPlusMenu] = useState<{ y: number; price: number } | null>(null)
+  const plusHover = useRef(false)
   const decRef = useRef(2)
   const title = useRef(''); title.current = `${tickerOf(symbol)} · ${tf} · ${venueOf(symbol, meta)}`
   const [hover, setHover] = useState<number | null>(null)
@@ -173,13 +224,18 @@ function PriceChartImpl({ meta, symbol, tf }: { meta: Meta; symbol: string; tf: 
   const closes = useMemo(() => candles?.map((c) => c.c) ?? [], [candles])
   const indVals = useMemo(() => {
     const out: Record<string, (number | null)[]> = {}
-    for (const d of INDICATORS) if (indKey.split(',').includes(d.id)) out[d.id] = (d.kind === 'ema' ? ema : sma)(closes, d.n)
+    for (const d of INDICATORS) if (indKey.split(',').includes(d.id)) out[d.id] = (d.kind === 'ema' ? ema : sma)(closes, Number(cfg(d.id).length) || d.n)
     return out
-  }, [closes, indKey])
-  const oscVals = useMemo(() => ({
-    rsi: paneKey.includes('rsi') ? rsiOf(closes, TV_DEFAULTS.rsi.length) : null,
-    macd: paneKey.includes('macd') ? macdOf(closes, TV_DEFAULTS.macd.fast, TV_DEFAULTS.macd.slow, TV_DEFAULTS.macd.signal) : null,
-  }), [closes, paneKey])
+  }, [closes, indKey, cfgKey])
+  const oscVals = useMemo(() => {
+    const R = cfg('rsi'), M = cfg('macd')
+    const rsi = paneKey.includes('rsi') ? rsiOf(closes, Number(R.length)) : null
+    return {
+    rsi,
+    rsiMa: rsi && R.maType !== 'None' ? maOf(rsi, Number(R.maLength), String(R.maType)) : null, // TradingView's RSI-based MA
+    macd: paneKey.includes('macd') ? macdWith(closes, Number(M.fast), Number(M.slow), Number(M.signal), String(M.oscMa), String(M.sigMa)) : null,
+    }
+  }, [closes, paneKey, cfgKey])
 
   const env = useMemo<Env>(() => ({
     candles: () => shown.current?.candles ?? [],
@@ -216,11 +272,24 @@ function PriceChartImpl({ meta, symbol, tf }: { meta: Meta; symbol: string; tf: 
     // volume sits in the bottom 20% on its own scale, drawn first so candles and lines stay on top
     const volume = c.addSeries(HistogramSeries, { priceFormat: { type: 'volume' }, priceScaleId: '', lastValueVisible: false, priceLineVisible: false })
     volume.priceScale().applyOptions({ scaleMargins: { top: 0.8, bottom: 0 } })
-    const L: Layers = { chart: c, main: null, volume, inds: new Map(), markers: null, prim: new DrawingsPrimitive(env, readPalette(cssVar)), tv: new TvPrimitive(() => env.candles()), dfp: new DeltaFlowPrimitive(() => env.candles(), { text: cssVar('--text-1'), up: cssVar('--up'), down: cssVar('--down'), accent: cssVar('--accent') }), vp: new VolumeProfilePrimitive(() => env.candles()), smc: new SmcPrimitive(() => env.candles()), osc: new Map(), hlines: new Map() }
+    const volMa = c.addSeries(LineSeries, { priceScaleId: '', lineWidth: 1, visible: false, priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false })
+    const L: Layers = { chart: c, main: null, volume, volMa, inds: new Map(), markers: null, prim: new DrawingsPrimitive(env, readPalette(cssVar)), tv: new TvPrimitive(() => env.candles()), dfp: new DeltaFlowPrimitive(() => env.candles(), { text: cssVar('--text-1'), up: cssVar('--up'), down: cssVar('--down'), accent: cssVar('--accent') }), vp: new VolumeProfilePrimitive(() => env.candles()), smc: new SmcPrimitive(() => env.candles()), osc: new Map(), hlines: new Map() }
     layers.current = L
     document.fonts.ready.then(() => layers.current?.chart.applyOptions({ layout: { fontFamily: font } }))
 
-    c.subscribeCrosshairMove((p) => setHover(p.logical === undefined || p.point === undefined ? null : Math.round(p.logical)))
+    // replay: the start bar is picked with a click (by bar index: chart times are shifted to the display zone)
+    c.subscribeClick((p) => {
+      const all = allRef.current
+      if (!replay.get().picking || p.logical === undefined || !all?.length) return
+      const i = Math.max(0, Math.min(all.length - 1, Math.round(p.logical)))
+      pickReplayStart(all[i].t)
+    })
+    c.subscribeCrosshairMove((p) => {
+      setHover(p.logical === undefined || p.point === undefined ? null : Math.round(p.logical))
+      const price = p.point && L.main ? L.main.coordinateToPrice(p.point.y) : null
+      if (p.point && price !== null) setPlus({ y: p.point.y, price })
+      else window.setTimeout(() => { if (!plusHover.current) setPlus(null) }, 250) // the pointer may be on its way to the "+"
+    })
     c.timeScale().subscribeVisibleLogicalRangeChange((r) => { if (r && r.from < 50) wantOlder.current() })
 
     const ts = () => c.timeScale()
@@ -233,6 +302,34 @@ function PriceChartImpl({ meta, symbol, tf }: { meta: Meta; symbol: string; tf: 
     }
     // dragging or wheeling the price axis turns autoscale off inside the library, with no event: look again afterwards
     const lookAgain = () => requestAnimationFrame(syncScale)
+    // dragging the chart up or down turns autoscale off so the price follows the hand, like TradingView
+    let drag: { y: number } | null = null
+    const dragDown = (e: MouseEvent) => { drag = e.button === 0 && draw.get().tool === 'cursor' && !e.shiftKey ? { y: e.clientY } : null }
+    const dragMove = (e: MouseEvent) => {
+      if (!drag || !(e.buttons & 1) || Math.abs(e.clientY - drag.y) < 4) return
+      drag = null
+      if (right().options().autoScale) { right().applyOptions({ autoScale: false }); syncScale() }
+    }
+    const dragUp = () => { drag = null }
+    el.addEventListener('mousedown', dragDown)
+    window.addEventListener('mousemove', dragMove)
+    window.addEventListener('mouseup', dragUp)
+    // ⇧ + scroll zooms the price axis around the price under the pointer, like TradingView (a plain scroll zooms time).
+    // macOS turns a ⇧ + vertical scroll into a horizontal one, so either delta counts.
+    const shiftZoom = (e: WheelEvent) => {
+      if (!e.shiftKey || !L.main) return
+      const ps = right(), r = ps.getVisibleRange()
+      const d = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX
+      if (!r || !d) return
+      e.preventDefault(); e.stopPropagation()
+      const box = el.getBoundingClientRect()
+      const at = L.main.coordinateToPrice(e.clientY - box.top) ?? (r.from + r.to) / 2
+      const k = Math.exp(Math.max(-0.5, Math.min(0.5, d * 0.0025))) // scroll down widens the range (zoom out)
+      ps.setAutoScale(false)
+      ps.setVisibleRange({ from: at - (at - r.from) * k, to: at + (r.to - at) * k })
+      syncScale()
+    }
+    el.addEventListener('wheel', shiftZoom, { capture: true, passive: false })
     el.addEventListener('mouseup', lookAgain)
     el.addEventListener('wheel', lookAgain, { passive: true })
     el.addEventListener('dblclick', lookAgain)
@@ -304,10 +401,15 @@ function PriceChartImpl({ meta, symbol, tf }: { meta: Meta; symbol: string; tf: 
     const detachInput = attachInput({ el, chart: c, series: () => L.main, prim: L.prim, candles: env.candles, symbol: env.symbol })
     return () => {
       detachInput()
+      el.removeEventListener('wheel', shiftZoom, { capture: true })
+      el.removeEventListener('mousedown', dragDown)
+      window.removeEventListener('mousemove', dragMove)
+      window.removeEventListener('mouseup', dragUp)
       el.removeEventListener('mouseup', lookAgain)
       el.removeEventListener('wheel', lookAgain)
       el.removeEventListener('dblclick', lookAgain)
       chartHandle.current = null
+      L.lastTag?.detached() // its timer would ask a removed chart to repaint
       c.remove()
       layers.current = null
     }
@@ -321,6 +423,15 @@ function PriceChartImpl({ meta, symbol, tf }: { meta: Meta; symbol: string; tf: 
     L.hlines.clear()
     const main = addMain(L.chart, type)
     main.setSeriesOrder(1) // above the volume, below the indicator lines
+    main.applyOptions({ lastValueVisible: false }) // the LastTag below draws TradingView's tag: price and the countdown to the bar's close
+    if (L.lastTag) L.lastTag.detached()
+    L.lastTag = new LastTag(() => {
+      const cs = shown.current?.candles, b = cs?.[cs.length - 1]
+      if (!b || !chartSettings.get().lastPrice) return null
+      const secs = tfSeconds(tfRef.current) ?? 0
+      return { price: b.c, text: fmtNum(b.c, decRef.current), up: b.c >= b.o, closeAt: secs && chartSettings.get().countdown ? b.t + secs : null, span: secs }
+    }, { up: cssVar('--up'), down: cssVar('--down'), text: '#ffffff', font: cssVar('--font-num') })
+    main.attachPrimitive(L.lastTag)
     main.attachPrimitive(L.vp)
     main.attachPrimitive(L.smc)
     main.attachPrimitive(L.dfp)
@@ -328,8 +439,35 @@ function PriceChartImpl({ meta, symbol, tf }: { meta: Meta; symbol: string; tf: 
     main.attachPrimitive(L.prim)
     L.markers = createSeriesMarkers(main, [])
     L.main = main
+    applyChartSettings(L.chart, main) // the top bar's chart settings (SettingsDialog.tsx)
     setGen((g) => g + 1)
   }, [type, shift, env, tz])
+
+  useEffect(() => chartSettings.subscribe(() => { const L = layers.current; if (L) applyChartSettings(L.chart, L.main) }), [])
+
+  // ── compare: other symbols as lines on the same scale, in % from the first bar shown, like TradingView ──
+  const cmp = compare.use((s) => s.symbols)
+  const cmpKey = cmp.join(',')
+  useEffect(() => {
+    const L = layers.current
+    if (!L || !cmp.length) return
+    const added: ISeriesApi<'Line'>[] = []
+    let live = true
+    const colors = ['--ind-1', '--ind-2', '--ind-3', '--ind-4', '--accent']
+    L.chart.priceScale('right').applyOptions({ mode: PriceScaleMode.Percentage })
+    cmp.forEach((sym, k) => {
+      const sr = L.chart.addSeries(LineSeries, { color: cssVar(colors[k % colors.length]), lineWidth: 2, priceLineVisible: false, lastValueVisible: true, title: tickerOf(sym) })
+      added.push(sr)
+      fetchCached(candleKey(sym, tf), () => loadCandles(sym, tf))
+        .then((d) => { if (live) sr.setData(d.candles.map((b) => ({ time: shift(b.t) as UTCTimestamp, value: b.c }))) })
+        .catch((e) => toast(`Couldn't load ${tickerOf(sym)} to compare: ${e instanceof Error ? e.message : String(e)}`))
+    })
+    return () => {
+      live = false
+      added.forEach((sr) => L.chart.removeSeries(sr))
+      L.chart.priceScale('right').applyOptions({ mode: PriceScaleMode.Normal })
+    }
+  }, [cmpKey, tf, gen, shift]) // eslint-disable-line react-hooks/exhaustive-deps
 
   // ── drawings copied from TradingView ──
   useEffect(() => {
@@ -338,9 +476,17 @@ function PriceChartImpl({ meta, symbol, tf }: { meta: Meta; symbol: string; tf: 
   }, [tvq.data, symbol, gen])
 
   // ── the Delta Flow Profile follows its settings; the candles are read when it paints ──
-  useEffect(() => { layers.current?.dfp.set(dfp, range) }, [dfp, range, gen])
-  useEffect(() => { layers.current?.vp.set(vp, range) }, [vp, range, gen])
-  useEffect(() => { layers.current?.smc.set(smcOpts) }, [smcOpts, gen])
+  const dfpOn = dfp.on && indShown('dfp'), vpOn = vp.on && indShown('vp'), smcOn = smcOpts.on && indShown('smc')
+  useEffect(() => { layers.current?.dfp.set({ ...dfp, on: dfpOn }, range) }, [dfp, dfpOn, range, gen])
+  useEffect(() => { layers.current?.vp.set({ ...vp, on: vpOn }, range) }, [vp, vpOn, range, gen])
+  useEffect(() => { layers.current?.smc.set({ ...smcOpts, on: smcOn }) }, [smcOpts, smcOn, gen])
+  // hidden with the eye: the series stay (values, scale), only their drawing stops
+  useEffect(() => {
+    const L = layers.current
+    if (!L) return
+    L.inds.forEach((sr, id) => sr.applyOptions({ visible: indShown(id), color: String(cfg(id).color) || cssVar(INDICATORS.find((d) => d.id === id)?.color ?? '--ind-1') }))
+    L.osc.forEach((list, id) => list.forEach((sr) => sr.applyOptions({ visible: indShown(id) })))
+  }, [visKey, cfgKey, indKey, paneKey, gen])
 
   // ── RSI and MACD panes, TradingView's built-in styles (chart/oscillators.ts TV_DEFAULTS) ──
   useEffect(() => {
@@ -356,40 +502,44 @@ function PriceChartImpl({ meta, symbol, tf }: { meta: Meta; symbol: string; tf: 
     want.forEach((id, k) => {
       const pane = k + 1
       if (id === 'rsi') {
-        const R = TV_DEFAULTS.rsi
+        const R = TV_DEFAULTS.rsi, C = cfg('rsi'), hi = Number(C.upper), mid = Number(C.middle), lo = Number(C.lower)
         const line = c.addSeries(LineSeries, {
-          ...base, color: R.line, lineWidth: 1, priceFormat: { type: 'price', precision: 2, minMove: 0.01 },
+          ...base, color: String(C.line), lineWidth: 1, priceFormat: { type: 'price', precision: 2, minMove: 0.01 },
           // TradingView scales the pane to keep the 70 and 30 bands in view
           autoscaleInfoProvider: (orig: () => { priceRange: { minValue: number; maxValue: number } } | null) => {
             const r = orig()
-            return r ? { ...r, priceRange: { minValue: Math.min(r.priceRange.minValue, R.bands.lower), maxValue: Math.max(r.priceRange.maxValue, R.bands.upper) } } : r
+            return r ? { ...r, priceRange: { minValue: Math.min(r.priceRange.minValue, lo), maxValue: Math.max(r.priceRange.maxValue, hi) } } : r
           },
         }, pane)
-        line.createPriceLine({ price: R.bands.upper, color: R.bandLine, ...dashed })
-        line.createPriceLine({ price: R.bands.middle, color: alpha(R.bandLine, 0.5), ...dashed })
-        line.createPriceLine({ price: R.bands.lower, color: R.bandLine, ...dashed })
-        line.attachPrimitive(new BandFill(R.bands.upper, R.bands.lower, R.bandFill))
-        L.osc.set('rsi', [line])
+        line.createPriceLine({ price: hi, color: R.bandLine, ...dashed })
+        line.createPriceLine({ price: mid, color: alpha(R.bandLine, 0.5), ...dashed })
+        line.createPriceLine({ price: lo, color: R.bandLine, ...dashed })
+        line.attachPrimitive(new BandFill(hi, lo, R.bandFill))
+        line.attachPrimitive(new RsiZones(R.overbought, R.oversold))
+        const ma = c.addSeries(LineSeries, { ...base, color: String(C.ma), lineWidth: 1, lastValueVisible: false, priceFormat: { type: 'price', precision: 2, minMove: 0.01 } }, pane)
+        L.osc.set('rsi', [line, ma])
       } else {
-        const M = TV_DEFAULTS.macd
+        const M = TV_DEFAULTS.macd, C = cfg('macd')
         const fmt = { type: 'price' as const, precision: Math.max(2, decRef.current), minMove: 1 / 10 ** Math.max(2, decRef.current) }
         const hist = c.addSeries(HistogramSeries, { ...base, priceFormat: fmt }, pane)
         hist.createPriceLine({ price: 0, color: alpha(M.zeroLine, 0.5), ...dashed })
-        const ml = c.addSeries(LineSeries, { ...base, color: M.macdLine, lineWidth: 1, priceFormat: fmt }, pane)
-        const sl = c.addSeries(LineSeries, { ...base, color: M.signalLine, lineWidth: 1, priceFormat: fmt }, pane)
+        const ml = c.addSeries(LineSeries, { ...base, color: String(C.macdLine), lineWidth: 1, priceFormat: fmt }, pane)
+        const sl = c.addSeries(LineSeries, { ...base, color: String(C.signalLine), lineWidth: 1, priceFormat: fmt }, pane)
         L.osc.set('macd', [hist, ml, sl])
       }
       c.panes()[pane]?.setStretchFactor(0.28) // each oscillator about a quarter of the price pane, like TradingView's default
     })
-  }, [paneKey, shift, env, tz])
+  }, [paneKey, JSON.stringify([indCfg.rsi, indCfg.macd]), shift, env, tz])
 
   // ── volume on or off ──
   useEffect(() => {
     const L = layers.current
     if (!L) return
-    L.volume.applyOptions({ visible: volumeOn })
+    L.volume.applyOptions({ visible: volumeOn && indShown('volume') })
+    const V = cfg('volume')
+    L.volMa.applyOptions({ visible: volumeOn && indShown('volume') && V.maShow === true, color: String(V.maColor) })
     L.chart.priceScale('right').applyOptions({ scaleMargins: { top: 0.08, bottom: volumeOn ? 0.2 : 0.08 } })
-  }, [volumeOn, shift, env, tz])
+  }, [volumeOn, visKey, cfgKey, shift, env, tz])
 
   // ── indicator lines to match the menu ──
   useEffect(() => {
@@ -414,7 +564,7 @@ function PriceChartImpl({ meta, symbol, tf }: { meta: Meta; symbol: string; tf: 
     const c = L.chart
     if (!candles) {
       if (q.error) {
-        L.main.setData([]); L.volume.setData([]); L.inds.forEach((s) => s.setData([])); L.osc.forEach((l) => l.forEach((x) => x.setData([])))
+        L.main.setData([]); L.volume.setData([]); L.volMa.setData([]); L.inds.forEach((s) => s.setData([])); L.osc.forEach((l) => l.forEach((x) => x.setData([])))
         shown.current = null
       }
       return
@@ -437,11 +587,14 @@ function PriceChartImpl({ meta, symbol, tf }: { meta: Meta; symbol: string; tf: 
         ;(L.main as ISeriesApi<'Baseline'>).applyOptions({ baseValue: { type: 'price', price: mid } })
       }
     }
-    const up = cssVar('--chart-up-vol'), dn = cssVar('--chart-down-vol')
-    L.volume.setData(candles.map((b) => ({ time: t(b), value: b.v, color: b.c >= b.o ? up : dn })))
+    const V = cfg('volume'), up = String(V.up) || cssVar('--chart-up-vol'), dn = String(V.down) || cssVar('--chart-down-vol')
+    // TradingView's Vol: a bar is up when it closed at or above its open, or (setting) above the previous close
+    L.volume.setData(candles.map((b, i) => ({ time: t(b), value: b.v, color: (V.prevClose === true && i > 0 ? b.c >= candles[i - 1].c : b.c >= b.o) ? up : dn })))
+    const vma = smaSeries(candles.map((b) => b.v), Number(V.maLength) || 20)
+    L.volMa.setData(candles.flatMap((b, i) => (vma[i] === null ? [] : [{ time: t(b), value: vma[i]! }])))
     const line = (vals: (number | null)[]) => candles.flatMap((b, i) => (vals[i] === null ? [] : [{ time: t(b), value: vals[i]! }]))
     const rsiS = L.osc.get('rsi')
-    if (rsiS && oscVals.rsi) rsiS[0].setData(line(oscVals.rsi))
+    if (rsiS && oscVals.rsi) { rsiS[0].setData(line(oscVals.rsi)); rsiS[1]?.setData(line(oscVals.rsiMa ?? [])) }
     const macdS = L.osc.get('macd'), m = oscVals.macd
     if (macdS && m) {
       const H = TV_DEFAULTS.macd.hist
@@ -471,7 +624,7 @@ function PriceChartImpl({ meta, symbol, tf }: { meta: Meta; symbol: string; tf: 
       c.priceScale('right').applyOptions({ autoScale: true })
     }
     L.prim.update()
-  }, [candles, key, symbol, shift, gen, type, indKey, indVals, oscVals, paneKey, q.error])
+  }, [candles, key, symbol, shift, gen, type, indKey, indVals, oscVals, paneKey, cfgKey, q.error])
 
   // ── horizontal lines are price lines; trend lines and the box repaint on every drawing change ──
   useEffect(() => {
@@ -538,14 +691,28 @@ function PriceChartImpl({ meta, symbol, tf }: { meta: Meta; symbol: string; tf: 
   return (
     <div className="pc" data-tool={tool}>
       <div ref={box} className="pc-canvas" data-dim={!candles && !failed && shown.current !== null} />
+      {/* TradingView's "+" beside the price axis at the crosshair: alert or horizontal line at that price (no orders: paper only) */}
+      {plus && candles && (
+        <button type="button" className="pc-plus" style={{ top: plus.y - 11, right: (layers.current?.chart.priceScale('right').width() ?? 60) + 4 }}
+          onMouseEnter={() => { plusHover.current = true }} onMouseLeave={() => { plusHover.current = false }}
+          onClick={() => setPlusMenu(plus)} aria-label={`Actions at ${fmtNum(plus.price, decRef.current)}`} title="Add alert or horizontal line here">
+          <Plus size={14} strokeWidth={2} />
+        </button>
+      )}
+      {plusMenu && <PlusMenu at={plusMenu} symbol={symbol} dec={decRef.current} right={(layers.current?.chart.priceScale('right').width() ?? 60) + 4} onClose={() => setPlusMenu(null)} />}
       {candles && n > 0 && (
         <Legend meta={meta} symbol={symbol} tf={tf} candles={candles} index={index} volumeOn={volumeOn} inverted={scale.invert}
-          lines={indIds.map((id) => ({ id, values: indVals[id] ?? [] }))}
+          lines={indIds.map((id) => { const d = INDICATORS.find((x) => x.id === id); return { id, values: indVals[id] ?? [], label: `${d?.kind === 'sma' ? 'SMA' : 'EMA'} ${cfg(id).length}`, color: String(cfg(id).color) || undefined } })}
+          overlays={[
+            ...(dfp.on ? [{ id: 'dfp' as const, label: `Delta Flow Profile ${dfp.lookback} ${dfp.rows}` }] : []),
+            ...(vp.on ? [{ id: 'vp' as const, label: `Volume Profile Fixed Range ${vp.bars} ${vp.rows} ${vp.va}` }] : []),
+            ...(smcOpts.on ? [{ id: 'smc' as const, label: `Smart Money Concepts ${smcOpts.mode} ${smcOpts.style} ${smcOpts.swingLength}` }] : []),
+          ]}
           osc={[
-            ...(oscVals.rsi ? [{ id: 'rsi', label: `RSI ${TV_DEFAULTS.rsi.length} close`, parts: [{ color: TV_DEFAULTS.rsi.line, values: oscVals.rsi }] }] : []),
-            ...(oscVals.macd ? [{ id: 'macd', label: `MACD ${TV_DEFAULTS.macd.fast} ${TV_DEFAULTS.macd.slow} close ${TV_DEFAULTS.macd.signal}`, parts: [
-              { color: TV_DEFAULTS.macd.hist.upRising, values: oscVals.macd.hist }, { color: TV_DEFAULTS.macd.macdLine, values: oscVals.macd.macd },
-              { color: TV_DEFAULTS.macd.signalLine, values: oscVals.macd.signal }] }] : []),
+            ...(oscVals.rsi ? (() => { const R = cfg('rsi'); return [{ id: 'rsi', label: `RSI ${R.length} close${R.maType !== 'None' ? ` ${R.maType} ${R.maLength}` : ''}`, parts: [{ color: String(R.line), values: oscVals.rsi! }, ...(oscVals.rsiMa ? [{ color: String(R.ma), values: oscVals.rsiMa }] : [])] }] })() : []),
+            ...(oscVals.macd ? (() => { const M = cfg('macd'), m = oscVals.macd!; return [{ id: 'macd', label: `MACD ${M.fast} ${M.slow} close ${M.signal}`, parts: [
+              { color: TV_DEFAULTS.macd.hist.upRising, values: m.hist }, { color: String(M.macdLine), values: m.macd },
+              { color: String(M.signalLine), values: m.signal }] }] })() : []),
           ]}>
           {tradesHere && (
             <button type="button" className="pc-toggle" aria-pressed={showTrades} onClick={() => setUi({ showTrades: !showTrades })}

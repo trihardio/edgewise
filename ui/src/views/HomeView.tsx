@@ -2,7 +2,8 @@
 // the middle with plans, tests and the Desk underneath; its quote panel on the right (home/QuotePanel.tsx).
 // Every figure is read from the API or from the saved plan drafts; nothing is placed or sent.
 import { ChevronDown, ChevronRight, Pencil, Plus, X } from 'lucide-react'
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { Splitter } from '../components/Splitter'
 import { api, useQuery, type BacktestSummary, type Bot, type Meta, type Quote, type Spark } from '../api'
 import { prefs, toggleGroup } from '../chart/prefs'
 import { removeSymbol, venueOf, watchGroups } from '../chart/state'
@@ -256,9 +257,10 @@ export default function HomeView({ meta }: { meta: Meta }) {
   useEffect(() => { const id = setInterval(() => setNow(new Date()), 30_000); return () => clearInterval(id) }, [])
   const sess = sessions(meta.display_timezone, now)
   const idxOpen = sess.find((s) => s.label === 'IDX')?.open ?? false
+  const home = useRef<HTMLDivElement>(null)
 
   return (
-    <div className="home">
+    <div className="home" ref={home}>
       <Watchlist meta={meta} symbol={symbol} sess={sess} />
       <div className="home-center">
         <header className="home-pane hc-head">
@@ -284,6 +286,10 @@ export default function HomeView({ meta }: { meta: Meta }) {
         </section>
       </div>
       <QuotePanel meta={meta} symbol={symbol} idxOpen={idxOpen} />
+      {/* every panel can be resized by dragging its edge (double-click resets) */}
+      <Splitter container={home} pane={() => home.current?.firstElementChild as HTMLElement | null} edge="right" name="--home-left" min={200} max={560} label="Watchlist width" />
+      <Splitter container={home} pane={() => home.current?.children[2] as HTMLElement | null} edge="left" name="--home-right" min={240} max={640} label="Quote panel width" />
+      <Splitter container={home} pane={() => home.current?.querySelector('.hc-tabs') as HTMLElement | null} edge="top" name="--home-bottom" min={90} max={720} label="Bottom panel height" />
     </div>
   )
 }

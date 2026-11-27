@@ -17,7 +17,8 @@ export function Menu({ trigger, label, title, side = 'below', caret = true, clas
       if ((e as ToggleEvent).newState !== 'open') return
       const r = btn.current!.getBoundingClientRect()
       const left = side === 'right' ? r.right + 4 : r.left
-      p.style.top = `${side === 'right' ? r.top : r.bottom + 2}px`
+      const top = side === 'right' ? r.top : r.bottom + 2
+      p.style.top = `${Math.max(4, Math.min(top, window.innerHeight - p.offsetHeight - 4))}px` // a tall menu (the emoji picker) stays in the window
       p.style.left = `${Math.max(4, Math.min(left, window.innerWidth - p.offsetWidth - 4))}px`
     }
     p.addEventListener('toggle', place)

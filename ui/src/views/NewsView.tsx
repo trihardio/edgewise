@@ -13,6 +13,7 @@ import { ago, fmtDate, tickerOf } from '../lib/format'
 import { setState } from '../lib/store'
 import { NewsDesk } from './NewsDesk'
 import './news.css'
+import { takeHandoff } from '../lib/handoff'
 
 const GROUPS: { id: NewsGroup; label: string }[] = [
   { id: 'us', label: 'US stocks' }, { id: 'idx', label: 'IDX stocks' }, { id: 'crypto', label: 'Crypto' },
@@ -262,7 +263,7 @@ function Results({ symbol, filter, tz, now, onClear, hours, setHours }: {
 
 export default function NewsView({ meta }: { meta: Meta }) {
   const [filter, setFilter] = useState<Filter>('all')
-  const [text, setText] = useState('')
+  const [text, setText] = useState(() => takeHandoff('news-symbol') ?? '')
   const [symbol, setSymbol] = useState('') // the searched symbol: the field holds a full symbol (picked or typed), after a short pause
   useEffect(() => {
     const t = text.trim().toUpperCase()

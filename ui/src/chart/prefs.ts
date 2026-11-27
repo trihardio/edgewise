@@ -40,12 +40,15 @@ export interface Prefs {
   smc: SmcOpts // Smart Money Concepts after LuxAlgo (smc.ts)
   panes: PaneId[]
   ranges: Record<string, CandleRange> // rangeKey -> the candles the profiles count
+  indCfg: Record<string, IndCfg> // each indicator's own settings that differ from IND_DEFAULTS (its settings dialog)
+  indOff: Record<string, string[]> // timeframes an indicator is not shown on (its Visibility tab)
+  hidden: string[] // indicators kept but not drawn (the eye on their legend line): 'volume', indicator ids, 'rsi', 'macd', 'dfp', 'vp', 'smc'
   panel: PanelId | null
   collapsed: string[] // watchlist group labels
 }
 
 const KEY = 'terminal.chart.v1'
-const defaults: Prefs = { type: 'candles', volume: true, indicators: ['ema50', 'ema200'], dfp: DFP_DEFAULTS, vp: VP_DEFAULTS, smc: SMC_DEFAULTS, panes: [], ranges: {}, panel: 'watchlist', collapsed: [] }
+const defaults: Prefs = { type: 'candles', volume: true, indicators: ['ema50', 'ema200'], dfp: DFP_DEFAULTS, vp: VP_DEFAULTS, smc: SMC_DEFAULTS, panes: [], ranges: {}, indCfg: {}, indOff: {}, hidden: [], panel: 'watchlist', collapsed: [] }
 
 /** Saved or typed settings made safe: unknown values fall back to the default, numbers are rounded into their limits. */
 export function cleanDfp(v: unknown): DfpOpts {
@@ -87,6 +90,31 @@ export function cleanSmc(v: unknown): SmcOpts {
   return out as unknown as SmcOpts
 }
 
+/** One indicator's settings (its dialog's Inputs and Style). Colours '' = the chart's own colour for it. */
+export type IndCfg = Record<string, number | string | boolean>
+/** TradingView's defaults for each indicator (oscillators.ts TV_DEFAULTS, read from TradingView 2026-11-27). */
+export const IND_DEFAULTS: Record<string, IndCfg> = {
+  volume: { maLength: 20, prevClose: false, up: '', down: '', maShow: false, maColor: '#2962FF' },
+  ema50: { length: 50, color: '' }, ema200: { length: 200, color: '' }, sma20: { length: 20, color: '' }, sma50: { length: 50, color: '' },
+  rsi: { length: 14, maType: 'SMA', maLength: 14, line: '#7E57C2', ma: '#FDD835', upper: 70, middle: 50, lower: 30 },
+  macd: { fast: 12, slow: 26, signal: 9, oscMa: 'EMA', sigMa: 'EMA', macdLine: '#2962FF', signalLine: '#FF6D00' },
+}
+/** An indicator's settings: its defaults with Rassam's changes on top. */
+export const cfgOf = (p: Prefs, id: string): IndCfg => ({ ...IND_DEFAULTS[id], ...p.indCfg[id] })
+
+/** Saved settings kept only for known indicators and keys with the default's type. */
+function cleanIndCfg(v: unknown): Record<string, IndCfg> {
+  const out: Record<string, IndCfg> = {}
+  for (const [id, raw] of Object.entries(v && typeof v === 'object' ? v as Record<string, unknown> : {})) {
+    const d = IND_DEFAULTS[id]
+    if (!d || !raw || typeof raw !== 'object') continue
+    const c: IndCfg = {}
+    for (const [k, x] of Object.entries(raw as Record<string, unknown>)) if (k in d && typeof x === typeof d[k] && (typeof x !== 'number' || isNum(x))) c[k] = x as number | string | boolean
+    out[id] = c
+  }
+  return out
+}
+
 function cleanRanges(v: unknown): Record<string, CandleRange> {
   if (!v || typeof v !== 'object') return {}
   return Object.fromEntries(Object.entries(v as Record<string, unknown>).flatMap(([k, r]) => {
@@ -108,6 +136,9 @@ function load(): Prefs {
     smc: cleanSmc(raw.smc),
     panes: (strings(raw.panes) ?? []).filter((id): id is PaneId => PANES.some((d) => d.id === id)),
     ranges: cleanRanges(raw.ranges),
+    hidden: strings(raw.hidden) ?? [],
+    indCfg: cleanIndCfg(raw.indCfg),
+    indOff: Object.fromEntries(Object.entries((raw.indOff && typeof raw.indOff === 'object' ? raw.indOff : {}) as Record<string, unknown>).flatMap(([k, v]) => (strings(v) ? [[k, strings(v)!]] : []))),
     panel: raw.panel === null ? null : PANELS.includes(raw.panel as PanelId) ? (raw.panel as PanelId) : defaults.panel,
     collapsed: strings(raw.collapsed) ?? [],
   }
@@ -131,6 +162,30 @@ export function setRange(key: string, r: CandleRange | null) {
   const { [key]: _drop, ...rest } = prefs.get().ranges
   prefs.set({ ranges: r ? { ...rest, [key]: r } : rest })
 }
+
+/** The eye on an indicator's legend line: hide it but keep it, or show it again. */
+export const toggleIndHidden = (id: string) =>
+  prefs.set({ hidden: prefs.get().hidden.includes(id) ? prefs.get().hidden.filter((x) => x !== id) : [...prefs.get().hidden, id] })
+
+/** The trash on an indicator's legend line: take it off the chart. */
+export function removeIndicator(id: string) {
+  prefs.set({ hidden: prefs.get().hidden.filter((x) => x !== id) })
+  if (id === 'volume') prefs.set({ volume: false })
+  else if (id === 'rsi' || id === 'macd') { if (prefs.get().panes.includes(id)) togglePane(id) }
+  else if (id === 'dfp') setDfp({ on: false })
+  else if (id === 'vp') setVp({ on: false })
+  else if (id === 'smc') setSmc({ on: false })
+  else if (prefs.get().indicators.includes(id)) toggleIndicator(id)
+}
+
+/** Change an indicator's settings (applies at once, like TradingView's dialog preview). */
+export const setIndCfg = (id: string, patch: IndCfg) => prefs.set({ indCfg: { ...prefs.get().indCfg, [id]: { ...prefs.get().indCfg[id], ...patch } } })
+/** Put an indicator's settings back: to `saved` (Cancel) or to its defaults (Reset). */
+export function restoreInd(id: string, saved: IndCfg | undefined, off: string[] | undefined) {
+  const { [id]: _c, ...cfg } = prefs.get().indCfg, { [id]: _o, ...offs } = prefs.get().indOff
+  prefs.set({ indCfg: saved ? { ...cfg, [id]: saved } : cfg, indOff: off ? { ...offs, [id]: off } : offs })
+}
+export const setIndOff = (id: string, tfs: string[]) => prefs.set({ indOff: { ...prefs.get().indOff, [id]: tfs } })
 
 export const toggleGroup = (label: string) =>
   prefs.set({ collapsed: prefs.get().collapsed.includes(label) ? prefs.get().collapsed.filter((x) => x !== label) : [...prefs.get().collapsed, label] })

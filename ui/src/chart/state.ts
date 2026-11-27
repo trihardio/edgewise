@@ -16,10 +16,10 @@ export interface ChartUi {
   toast: string | null
   prompt: 'interval' | 'date' | null
   promptSeed: string
-  rangePick: { key: string; first: number | null } | null // picking a candle range for the profiles: the first bar's time once clicked
+  indDialog: string | null // the indicator whose settings dialog is open (its legend line: double-click the name, or the gear) // picking a candle range for the profiles: the first bar's time once clicked
 }
 
-let ui: ChartUi = { scale: { log: false, percent: false, invert: false, auto: true }, pendingRange: null, evidence: null, showTrades: false, searchSeed: '', toast: null, prompt: null, promptSeed: '', rangePick: null }
+let ui: ChartUi = { scale: { log: false, percent: false, invert: false, auto: true }, pendingRange: null, evidence: null, showTrades: false, searchSeed: '', toast: null, prompt: null, promptSeed: '', indDialog: null }
 const listeners = new Set<() => void>()
 const subscribe = (l: () => void) => { listeners.add(l); return () => listeners.delete(l) }
 

@@ -38,6 +38,15 @@ export interface Quote {
   t: number | null
   error: string | null
 }
+/** GET /api/symbol-details: the Chart panel's name, listing, key statistics, EPS history and profile links. A figure no free source gives is null. */
+export interface SymbolDetailsData {
+  symbol: string; kind: 'stock' | 'crypto' | 'macro'; ticker: string; name: string | null; exchange: string | null; type_label: string
+  sector: string | null; industry: string | null; currency: string | null; logo: string | null; etf?: boolean; base?: string
+  stats: Record<string, number | null>
+  eps: { period: string; actual: number | null; estimate: number | null }[]
+  links: { label: string; url: string }[]
+  notes: string[]; sources: string[]
+}
 export interface TvShape { id: string; tool: string; points: { t: number; price: number; interval?: string; offset?: number }[]; props: Record<string, unknown> }
 export interface TvDrawings { symbol: string; pulledAt: string | null; mintick: number | null; shapes: TvShape[] }
 export interface Spark { symbol: string; points: number[]; prev_close: number | null; error: string | null }
@@ -814,6 +823,9 @@ export const api = {
     request<StructureMap>(`/api/structure-map?symbol=${encodeURIComponent(symbol)}&tf=${tf}&bars=${bars}`),
   quotes: (symbols: string[]) =>
     request<{ quotes: Quote[] }>(`/api/quotes?symbols=${encodeURIComponent(symbols.join(','))}`),
+  symbolDetails: (symbol: string) => request<SymbolDetailsData>(`/api/symbol-details?symbol=${encodeURIComponent(symbol)}`),
+  /** the panel's news card: the newest few headlines, no AI */
+  newsLatest: (symbol: string) => request<NewsSearch>(`/api/news/search?symbol=${encodeURIComponent(symbol)}&hours=72&limit=8`),
   tvDrawings: (symbol: string) => request<TvDrawings>(`/api/tv-drawings?symbol=${encodeURIComponent(symbol)}`),
   sparklines: (symbols: string[]) =>
     request<{ sparks: Spark[] }>(`/api/sparklines?symbols=${encodeURIComponent(symbols.join(','))}`),

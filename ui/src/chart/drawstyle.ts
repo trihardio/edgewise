@@ -29,6 +29,13 @@ export interface Style {
   // long / short position (TradingView's risk/reward tool); the levels themselves are the trade plan
   stopColor: string; targetColor: string; compact: boolean
   account: number; lot: number; risk: number; riskMode: 'percent' | 'money'; leverage: number
+  // Elliott waves: TradingView's degree (0 Supermillennium … 7 Intermediate … 14 Miniscule, ELLIOTT_DEGREES) and "Show wave"
+  degree: number; wave: boolean
+  // regression trend: the deviation bands (in standard deviations; lower is negative) and Pearson's R
+  devUp: number; devLow: number; useUp: boolean; useLow: boolean; pearson: boolean
+  // volume profiles (fixed range, anchored): rows, value area %, the longest row's share of the range's width, and the
+  // value area's up and down colours (outside it they are fainter); the POC is the line (color, width), its label `prices`
+  rows: number; va: number; rowWidth: number; upColor: string; downColor: string
 }
 
 export const FONT_SIZES = [10, 11, 12, 14, 16, 20, 24, 28, 32, 40]
@@ -105,7 +112,34 @@ const BASE: Style = {
   textOn: false, textH: 'center', textV: 'middle',
   stopColor: 'rgba(242, 54, 69, 0.2)', targetColor: 'rgba(8, 153, 129, 0.2)', compact: false,
   account: 1000, lot: 1, risk: 25, riskMode: 'percent', leverage: 1,
+  degree: 7, wave: true,
+  devUp: 2, devLow: -2, useUp: true, useLow: true, pearson: true,
+  rows: 24, va: 70, rowWidth: 30, upColor: 'rgba(41, 98, 255, 0.7)', downColor: 'rgba(251, 192, 45, 0.7)',
 }
+// a pitchfork's levels as TradingView's factory (Rassam's one pitchfork has exactly these): 0.5 and 1 on
+const PITCH_FACTORY: Level[] = ([[0.25, '#FFB74D'], [0.382, '#81C784'], [0.5, '#089981'], [0.618, '#089981'], [0.75, '#00BCD4'], [1, '#2962FF'],
+  [1.5, '#9C27B0'], [1.75, '#E91E63'], [2, '#F77C80']] as [number, string][]).map(([v, color]) => ({ v, on: v === 0.5 || v === 1, color, width: 1, dash: 'solid' }))
+const PITCH: Partial<Style> = { levels: PITCH_FACTORY, midColor: '#F23645', midWidth: 1, midDash: 'solid', fill: true, bgAlpha: 0.2, width: 1 }
+// TradingView's chart patterns and cycles. Rassam's export has none of these (settings or drawings, 2026-11-27), so these are
+// TradingView's factory look: line colour, white labels on line-coloured chips, the fill at 85% transparency.
+const pattern = (color: string, fill: boolean): Partial<Style> => ({ color, width: 2, textColor: '#FFFFFF', fontSize: 12, fill, fillColor: withAlpha(color, 0.15) })
+const ELLIOTT: Partial<Style> = { color: '#3D85C6', textColor: '#3D85C6', fontSize: 12, width: 2, degree: 7, wave: true }
+// The rest of TradingView's Fibonacci, Gann, forecasting, volume, shape and note tools. Where Rassam's settings snapshot
+// has the tool (trend-based fib extension, speed resistance fan, pitchfan, triangle, arc) fromTradingView reads his values
+// over these; his drawings give the arrow, arrow mark up and curve looks. The rest are TradingView's factory look as far
+// as known (2026-11-27): the level sets follow TradingView's defaults, colours from its palette; not checked one by one.
+const lv = (list: [number, string, boolean?][]): Level[] => list.map(([v, color, on]) => ({ v, color, on: on !== false }))
+const FIB_GREYS: [number, string][] = [[0, '#787B86'], [0.236, '#F23645'], [0.382, '#FF9800'], [0.5, '#4CAF50'], [0.618, '#089981'], [0.786, '#00BCD4'], [1, '#787B86']]
+const FIB_TIME_ZONES = lv([0, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89].map((v, i) => [v, i === 0 ? '#787B86' : '#2962FF']))
+const FIB_TIME = lv([[0, '#787B86'], [0.382, '#F23645'], [0.5, '#FF9800'], [0.618, '#4CAF50'], [1, '#089981'], [1.382, '#00BCD4'], [1.618, '#2962FF'], [2, '#9C27B0'], [2.618, '#E91E63'], [4.236, '#787B86', false]])
+const FIB_RINGS = lv([[0.236, '#F23645'], [0.382, '#FF9800'], [0.5, '#4CAF50'], [0.618, '#089981'], [0.786, '#00BCD4'], [1, '#787B86'], [1.618, '#2962FF'], [2.618, '#9C27B0', false], [3.618, '#E91E63', false], [4.236, '#F23645', false]])
+const FAN = lv([[0, '#787B86'], [0.25, '#FF9800'], [0.382, '#00BCD4'], [0.5, '#4CAF50'], [0.618, '#089981'], [0.75, '#2962FF'], [1, '#787B86']]) // = Rassam's settings
+const GANN_LEVELS = lv([[0, '#787B86'], [0.25, '#FF9800'], [0.382, '#00BCD4'], [0.5, '#4CAF50'], [0.618, '#089981'], [0.75, '#2962FF'], [1, '#787B86']])
+// the fan's angles as price units per time unit of the 1x1 (the two points): 1x8 … 8x1
+const GANN_FAN = lv([[1 / 8, '#FF9800'], [1 / 4, '#4CAF50'], [1 / 3, '#089981'], [1 / 2, '#00BCD4'], [1, '#2962FF'], [2, '#9C27B0'], [3, '#E91E63'], [4, '#F23645'], [8, '#FF9800']])
+const VWAP_BANDS: Level[] = [1, 2, 3].map((v) => ({ v, on: v === 1, color: '#4CAF50' }))
+const FIBISH = (levels: Level[], extra: Partial<Style> = {}): Partial<Style> => ({ width: 1, levels, fontSize: 12, prices: true, bgAlpha: 0.2, fill: true, trend: true, trendColor: '#787B86', trendWidth: 1, trendDash: 'dashed', ...extra })
+const note = (extra: Partial<Style> = {}): Partial<Style> => ({ color: '#2962FF', width: 1, fill: true, fillColor: 'rgba(41, 98, 255, 0.2)', textColor: '#FFFFFF', fontSize: 14, ...extra })
 // Checked against the full properties of Rassam's 450 TradingView drawings (drawings-2026-11-24.json): for fields his
 // settings never set, the value on his drawings is TradingView's factory value (2026-11-27).
 const FACTORY: Record<StyleKey, Partial<Style>> = {
@@ -116,12 +150,52 @@ const FACTORY: Record<StyleKey, Partial<Style>> = {
   fib: { width: 1, dash: 'dotted', levels: FIB_FACTORY, fontSize: 12, hAlign: 'left', vAlign: 'middle', prices: true, bgAlpha: 0.2, trendWidth: 2, textOn: true },
   channel: { width: 1, fill: true, levels: CHANNEL_FACTORY, fillColor: 'rgba(41, 98, 255, 0.2)', hAlign: 'left' },
   brush: { color: '#FF9800' }, path: { color: '#2962FF', rightEnd: 'arrow' },
-  elliott5: { color: '#3D85C6', textColor: '#3D85C6', fontSize: 12 }, elliottabc: { color: '#3D85C6', textColor: '#3D85C6', fontSize: 12 },
+  elliott5: ELLIOTT, elliottabc: ELLIOTT, elliotttri: ELLIOTT, elliottwxy: ELLIOTT, elliottwxyxz: ELLIOTT, // checked: his imported waves' defaults
+  xabcd: pattern('#2962FF', true), cypher: pattern('#2962FF', true), hs: pattern('#089981', true), abcd: pattern('#089981', false),
+  tripattern: pattern('#673AB7', true), threedrives: pattern('#673AB7', false),
+  trendangle: {}, vline: { width: 1, prices: true }, crossline: { width: 1, prices: true },
+  regression: { color: 'rgba(41, 98, 255, 0.3)', width: 2, midColor: 'rgba(242, 54, 69, 0.3)', midWidth: 1, midDash: 'dashed', bgAlpha: 0.3 }, // his one drawing = factory
+  flatbottom: { fill: true, fillColor: 'rgba(41, 98, 255, 0.2)' }, disjoint: { fill: true, fillColor: 'rgba(41, 98, 255, 0.2)' },
+  pitchfork: PITCH, schiff: PITCH, modschiff: PITCH, insidepf: PITCH,
+  cyclic: { color: '#80CCDB', width: 1 }, timecycles: { color: '#159980', width: 1, fill: true, fillColor: 'rgba(106, 168, 79, 0.5)' }, sine: { color: '#159980', width: 1 },
   text: { textColor: '#2962FF', fontSize: 14, hAlign: 'left', vAlign: 'middle' },
   prange: { width: 1, fill: true, textColor: '#FFFFFF', fontSize: 12, stats: 'values' },
   emoji: { fontSize: 28 },
   long: { color: '#787B86', width: 1, textColor: '#FFFFFF', fontSize: 12, prices: true, leverage: 10000 }, // TradingView's own default, display only
   short: { color: '#787B86', width: 1, textColor: '#FFFFFF', fontSize: 12, prices: true },
+  // Fibonacci and Gann
+  fibext: FIBISH(FIB_FACTORY, { fill: false, hAlign: 'left', width: 2, dash: 'solid', trendWidth: 2, trendColor: '#808080' }), // = his 10 imported ones' factory fields
+  fibchannel: FIBISH(lv(FIB_GREYS), { hAlign: 'left' }),
+  fibtimezone: FIBISH(FIB_TIME_ZONES, { fill: false, prices: false }), fibtime: FIBISH(FIB_TIME, { fill: false, prices: false }),
+  fibfan: FIBISH(FAN, { bgAlpha: 0.1, midColor: 'rgba(21, 56, 153, 0.8)' }), fibarcs: FIBISH(FIB_RINGS, { fill: false }), fibcircles: FIBISH(FIB_RINGS, { fill: false }),
+  fibwedge: FIBISH(lv(FIB_GREYS), { fill: false }), fibspiral: { color: '#F23645', width: 1 },
+  pitchfan: { ...PITCH, midWidth: 2, bgAlpha: 0.05 },
+  gannbox: FIBISH(GANN_LEVELS, { bgAlpha: 0.1, prices: false, midColor: '#787B86' }), gannsquare: FIBISH(GANN_LEVELS, { bgAlpha: 0.1, prices: false, midColor: '#787B86' }),
+  gannfixed: FIBISH(GANN_LEVELS, { bgAlpha: 0.1, prices: false, midColor: '#787B86' }), gannfan: FIBISH(GANN_FAN, { bgAlpha: 0.1, fill: false }),
+  // forecasting, volume, measurers
+  forecast: { color: '#2962FF', width: 1, fill: true, fillColor: 'rgba(41, 98, 255, 0.2)', textColor: '#FFFFFF', fontSize: 12 },
+  barspattern: { color: '#2962FF', width: 1, bgAlpha: 0.5 }, ghostfeed: { color: '#2962FF', width: 1, bgAlpha: 0.5 },
+  sector: { color: '#2962FF', width: 1, fill: true, fillColor: 'rgba(41, 98, 255, 0.2)' },
+  avwap: { color: '#2962FF', width: 1, levels: VWAP_BANDS, fill: true, bgAlpha: 0.05 },
+  frvp: { color: '#F44336', width: 2, prices: true, fill: true }, avp: { color: '#F44336', width: 2, prices: true, fill: true },
+  daterange: { width: 1, fill: true, fillColor: 'rgba(41, 98, 255, 0.15)', textColor: '#FFFFFF', fontSize: 12 },
+  dprange: { width: 1, fill: true, fillColor: 'rgba(41, 98, 255, 0.15)', textColor: '#FFFFFF', fontSize: 12 },
+  // brushes, arrows, shapes
+  highlighter: { color: 'rgba(255, 235, 59, 0.38)', width: 4 }, // drawn 4x wider than its width, so it reads as a marker
+  arrowmarker: { color: '#1E53E5', textColor: '#1E53E5', fontSize: 16, fill: true },
+  arrow: { color: '#2962FF', width: 2, rightEnd: 'arrow', textColor: '#2962FF', fontSize: 14 }, // = his imported arrows
+  arrowup: { color: '#089981', textColor: '#089981', fontSize: 14 }, arrowdown: { color: '#CC2F3C', textColor: '#CC2F3C', fontSize: 14 },
+  rotrect: { width: 1, fill: true, color: '#9C27B0', fillColor: 'rgba(156, 39, 176, 0.2)' }, ellipse: { width: 1, fill: true, color: '#F23645', fillColor: 'rgba(242, 54, 69, 0.2)' },
+  polyline: { width: 1, fill: true, fillColor: 'rgba(41, 98, 255, 0.2)' }, triangle: { width: 2, fill: true, color: '#FF9800', fillColor: 'rgba(255, 152, 0, 0.2)' },
+  arc: { width: 2, fill: true, color: '#E91E63', fillColor: 'rgba(233, 30, 99, 0.2)' }, curve: { width: 2, fillColor: 'rgba(41, 98, 255, 0.2)' }, doublecurve: { width: 2, fillColor: 'rgba(41, 98, 255, 0.2)' },
+  // text and notes, content
+  note: note({ textColor: '#FFFFFF', fillColor: 'rgba(41, 98, 255, 0.9)' }), pricenote: note({ textColor: '#2962FF', fill: false }),
+  pin: note({ color: '#2962FF', fillColor: 'rgba(41, 98, 255, 0.9)' }), table: note({ color: '#787B86', textColor: '#E6EAF3', fillColor: 'rgba(19, 23, 34, 0.9)', fontSize: 12 }),
+  callout: note({ fillColor: 'rgba(41, 98, 255, 0.9)' }), comment: note({ fillColor: 'rgba(41, 98, 255, 0.9)' }),
+  pricelabel: note({ fillColor: 'rgba(41, 98, 255, 0.9)', fontSize: 12 }), signpost: note({ color: '#2962FF', fillColor: 'rgba(41, 98, 255, 0.9)' }),
+  flagmark: note({ color: '#2962FF', fillColor: '#2962FF' }),
+  image: { color: '#787B86', width: 1, fill: false }, post: note({ color: '#787B86', textColor: '#E6EAF3', fillColor: 'rgba(19, 23, 34, 0.95)', fontSize: 12 }),
+  idea: note({ color: '#FF9800', textColor: '#E6EAF3', fillColor: 'rgba(19, 23, 34, 0.95)', fontSize: 12 }),
 }
 export const STYLE_KEYS = Object.keys(FACTORY) as StyleKey[]
 export const factory = (k: StyleKey): Style => ({ ...BASE, ...FACTORY[k] })
@@ -132,6 +206,73 @@ export const TV_TOOL: Record<StyleKey, string | null> = {
   circle: 'LineToolCircle', fib: 'LineToolFibRetracement', channel: 'LineToolParallelChannel', path: 'LineToolPath', brush: 'LineToolBrush',
   elliott5: 'LineToolElliottImpulse', elliottabc: 'LineToolElliottCorrection', prange: 'LineToolPriceRange', text: 'LineToolText',
   emoji: null, long: 'LineToolRiskRewardLong', short: 'LineToolRiskRewardShort',
+  xabcd: 'LineTool5PointsPattern', cypher: 'LineToolCypherPattern', hs: 'LineToolHeadAndShoulders', abcd: 'LineToolABCD',
+  tripattern: 'LineToolTrianglePattern', threedrives: 'LineToolThreeDrivers', elliotttri: 'LineToolElliottTriangle',
+  elliottwxy: 'LineToolElliottDoubleCombo', elliottwxyxz: 'LineToolElliottTripleCombo', cyclic: 'LineToolCircleLines',
+  timecycles: 'LineToolTimeCycles', sine: 'LineToolSineLine', trendangle: 'LineToolTrendAngle', vline: 'LineToolVertLine',
+  crossline: 'LineToolCrossLine', regression: 'LineToolRegressionTrend', flatbottom: 'LineToolFlatBottom', disjoint: 'LineToolDisjointAngle',
+  pitchfork: 'LineToolPitchfork', schiff: 'LineToolSchiffPitchfork', modschiff: 'LineToolSchiffPitchfork2', insidepf: 'LineToolInsidePitchfork',
+  fibext: 'LineToolTrendBasedFibExtension', fibchannel: 'LineToolFibChannel', fibtimezone: 'LineToolFibTimeZone', fibfan: 'LineToolFibSpeedResistanceFan',
+  fibtime: 'LineToolTrendBasedFibTime', fibcircles: 'LineToolFibCircles', fibspiral: 'LineToolFibSpiral', fibarcs: 'LineToolFibSpeedResistanceArcs',
+  fibwedge: 'LineToolFibWedge', pitchfan: 'LineToolPitchfan', gannbox: 'LineToolGannComplex', gannfixed: 'LineToolGannFixed', gannsquare: 'LineToolGannSquare',
+  gannfan: 'LineToolGannFan', forecast: 'LineToolPrediction', barspattern: 'LineToolBarsPattern', ghostfeed: 'LineToolGhostFeed', sector: 'LineToolProjection',
+  avwap: 'LineToolAnchoredVWAP', frvp: 'LineToolFixedRangeVolumeProfile', avp: 'LineToolAnchoredVolumeProfile', daterange: 'LineToolDateRange',
+  dprange: 'LineToolDateAndPriceRange', highlighter: 'LineToolHighlighter', arrowmarker: 'LineToolArrowMarker', arrow: 'LineToolArrow',
+  arrowup: 'LineToolArrowMarkUp', arrowdown: 'LineToolArrowMarkDown', rotrect: 'LineToolRotatedRectangle', ellipse: 'LineToolEllipse', polyline: 'LineToolPolyline',
+  triangle: 'LineToolTriangle', arc: 'LineToolArc', curve: 'LineToolBezierQuadro', doublecurve: 'LineToolBezierCubic', note: 'LineToolNote',
+  pricenote: 'LineToolPriceNote', pin: 'LineToolPin', table: 'LineToolTable', callout: 'LineToolCallout', comment: 'LineToolComment',
+  pricelabel: 'LineToolPriceLabel', signpost: 'LineToolSignpost', flagmark: 'LineToolFlagMark', image: 'LineToolImage', post: 'LineToolTweet', idea: 'LineToolIdea',
+}
+const PITCHFORKS: StyleKey[] = ['pitchfork', 'schiff', 'modschiff', 'insidepf']
+export const isPitchfork = (k: StyleKey) => PITCHFORKS.includes(k)
+/** Tools whose levels are TradingView's fib record (levelN objects in settings, [coeff, colour, visible] on drawings), with a trend line. */
+const FIB_LIKE: StyleKey[] = ['fib', 'fibext', 'fibchannel', 'fibtimezone', 'fibtime', 'fibcircles', 'fibarcs', 'fibwedge']
+export const isFibLike = (k: StyleKey) => FIB_LIKE.includes(k)
+/** Tools that are a box of text (or a card) at their point: placed, then their Text tab opens. */
+const NOTES: StyleKey[] = ['note', 'pin', 'table', 'callout', 'comment', 'signpost', 'flagmark', 'post', 'idea', 'arrowmarker']
+export const isNote = (k: StyleKey) => NOTES.includes(k)
+export const isVolumeProfile = (k: StyleKey) => k === 'frvp' || k === 'avp'
+const PATTERN_KEYS: StyleKey[] = ['xabcd', 'cypher', 'hs', 'abcd', 'tripattern', 'threedrives']
+export const isPattern = (k: StyleKey) => PATTERN_KEYS.includes(k)
+export const isElliott = (k: StyleKey) => k.startsWith('elliott')
+
+// ── Elliott wave labels ──────────────────────────────────────────────────────
+
+/** TradingView's Elliott wave degrees, largest first (its `degree` property, 0..14; 7 Intermediate is the default). Labels:
+ * Grand Supercycle … Subminuette follow the Frost & Prechter notation (Primary and Minute circled); the six rare degrees
+ * (Supermillennium, Millennium, Submillennium, Micro, Submicro, Miniscule) have no standard, so they repeat the bracket
+ * pattern one size up or down. Not checked against TradingView's own glyphs (2026-11-27). */
+export const ELLIOTT_DEGREES: { name: string; num: 'I' | 'i' | '1'; letter: 'A' | 'a'; wrap: '' | '()' | '(())' | 'circle' }[] = [
+  { name: 'Supermillennium', num: 'I', letter: 'A', wrap: '(())' },
+  { name: 'Millennium', num: 'I', letter: 'A', wrap: '()' },
+  { name: 'Submillennium', num: 'I', letter: 'A', wrap: '' },
+  { name: 'Grand Supercycle', num: 'I', letter: 'a', wrap: '(())' },
+  { name: 'Supercycle', num: 'I', letter: 'a', wrap: '()' },
+  { name: 'Cycle', num: 'I', letter: 'a', wrap: '' },
+  { name: 'Primary', num: '1', letter: 'A', wrap: 'circle' },
+  { name: 'Intermediate', num: '1', letter: 'A', wrap: '()' },
+  { name: 'Minor', num: '1', letter: 'A', wrap: '' },
+  { name: 'Minute', num: 'i', letter: 'a', wrap: 'circle' },
+  { name: 'Minuette', num: 'i', letter: 'a', wrap: '()' },
+  { name: 'Subminuette', num: 'i', letter: 'a', wrap: '' },
+  { name: 'Micro', num: '1', letter: 'a', wrap: '(())' },
+  { name: 'Submicro', num: '1', letter: 'a', wrap: '()' },
+  { name: 'Miniscule', num: '1', letter: 'a', wrap: '' },
+]
+const ROMAN = ['I', 'II', 'III', 'IV', 'V']
+/** The waves each Elliott tool names at its turns (point 1 onwards; point 0 is where the wave starts). */
+export const WAVE_NAMES: Record<string, string[]> = {
+  elliott5: ['1', '2', '3', '4', '5'], elliottabc: ['A', 'B', 'C'], elliotttri: ['A', 'B', 'C', 'D', 'E'],
+  elliottwxy: ['W', 'X', 'Y'], elliottwxyxz: ['W', 'X', 'Y', 'X', 'Z'],
+}
+/** One wave's label at a degree: "1" at Intermediate is "(1)", at Minute "i" in a circle. */
+export function waveLabel(name: string, degree: number): { text: string; circle: boolean } {
+  const d = ELLIOTT_DEGREES[Math.max(0, Math.min(14, Math.round(degree)))] ?? ELLIOTT_DEGREES[7]
+  const n = Number(name)
+  const core = Number.isInteger(n) && n >= 1 ? (d.num === '1' ? name : d.num === 'I' ? ROMAN[n - 1] : ROMAN[n - 1].toLowerCase())
+    : d.letter === 'A' ? name.toUpperCase() : name.toLowerCase()
+  if (d.wrap === 'circle') return { text: core, circle: true }
+  return { text: d.wrap === '()' ? `(${core})` : d.wrap === '(())' ? `((${core}))` : core, circle: false }
 }
 
 // ── TradingView properties -> Style ──────────────────────────────────────────
@@ -182,11 +323,12 @@ function levelsOf(p: Props, base: Level[], n: number): Level[] {
  */
 export function mapTv(key: StyleKey, p: Props, base: Style = factory(key)): { style: Style; text?: string } {
   const o: Partial<Style> = {}
-  const line = key === 'text' ? undefined : pick(p, key === 'rect' || key === 'circle' || key.startsWith('elliott') ? ['color', 'linecolor'] : ['linecolor', 'lineColor', 'color'], isColor)
+  const marks = key === 'arrowup' || key === 'arrowdown'
+  const line = key === 'text' ? undefined : pick(p, marks ? ['arrowColor', 'color'] : key === 'rect' || key === 'circle' || key.startsWith('elliott') || isPattern(key) ? ['color', 'linecolor'] : ['linecolor', 'lineColor', 'color'], isColor)
   set(o, 'color', line)
   set(o, 'width', widthOf(pick(p, ['linewidth', 'lineWidth'], isFin)))
   set(o, 'dash', dashOf(pick(p, ['linestyle', 'lineStyle'], isFin)))
-  const l = pick(p, key === 'fib' ? ['extendLinesLeft'] : ['extendLeft'], isBool), r = pick(p, key === 'fib' ? ['extendLines'] : ['extendRight'], isBool)
+  const l = pick(p, isFibLike(key) ? ['extendLinesLeft'] : ['extendLeft'], isBool), r = pick(p, isFibLike(key) ? ['extendLines'] : ['extendRight'], isBool)
   if (l !== undefined || r !== undefined) {
     const L = l ?? (base.extend === 'left' || base.extend === 'both'), R = r ?? (base.extend === 'right' || base.extend === 'both')
     o.extend = L && R ? 'both' : L ? 'left' : R ? 'right' : 'none'
@@ -208,20 +350,20 @@ export function mapTv(key: StyleKey, p: Props, base: Style = factory(key)): { st
   set(o, 'statsAlways', pick(p, ['alwaysShowStats'], isBool))
   set(o, 'fill', pick(p, ['fillBackground'], isBool))
   set(o, 'fillColor', bgOf(p.backgroundColor, p.transparency))
-  set(o, 'textColor', pick(p, key === 'text' ? ['color'] : key === 'channel' ? ['labelTextColor'] : ['textcolor', 'textColor'], isColor) ?? (key.startsWith('elliott') ? line : undefined))
-  set(o, 'fontSize', sizeOf(pick(p, key === 'fib' || key === 'channel' ? ['labelFontSize'] : ['fontsize', 'fontSize'], isFin)))
+  set(o, 'textColor', pick(p, key === 'text' || marks ? ['color'] : key === 'channel' ? ['labelTextColor'] : ['textcolor', 'textColor'], isColor) ?? (key.startsWith('elliott') ? line : undefined))
+  set(o, 'fontSize', sizeOf(pick(p, isFibLike(key) || key === 'channel' ? ['labelFontSize'] : ['fontsize', 'fontSize'], isFin)))
   set(o, 'bold', pick(p, ['bold', 'labelBold'], isBool))
   set(o, 'italic', pick(p, ['italic', 'labelItalic'], isBool))
   set(o, 'hAlign', hOf(p.horzLabelsAlign ?? p.labelHorzAlign))
   set(o, 'vAlign', vOf(p.vertLabelsAlign ?? p.labelVertAlign))
-  if (key === 'fib' || key === 'channel') {
-    o.levels = levelsOf(p, base.levels, key === 'fib' ? 24 : 7)
+  if (isFibLike(key) || key === 'channel') {
+    o.levels = levelsOf(p, base.levels, key === 'channel' ? 7 : 24)
     if (key === 'channel') { // the rails' look is the first visible level's
       const first = o.levels.find((x) => x.on)
       if (first) { o.color = first.color; if (first.width) o.width = first.width; if (first.dash) o.dash = first.dash }
     }
   }
-  if (key === 'fib') {
+  if (isFibLike(key)) {
     if (isObj(p.trendline)) {
       const t = p.trendline
       set(o, 'trend', isBool(t.visible) ? t.visible : undefined)
@@ -249,6 +391,34 @@ export function mapTv(key: StyleKey, p: Props, base: Style = factory(key)): { st
     set(o, 'risk', pick(p, ['risk'], (v): v is number => isFin(v) && v > 0))
     if (p.riskDisplayMode === 'percents' || p.riskDisplayMode === 'money') o.riskMode = p.riskDisplayMode === 'money' ? 'money' : 'percent'
     set(o, 'leverage', pick(p, ['leverage'], (v): v is number => isFin(v) && v > 0))
+  }
+  if (key === 'fibfan') { // TradingView's fan: hlevelN (price) and vlevelN (time); one list here, from the price levels
+    const hl = Object.entries(p).filter(([k, v]) => /^hlevel\d+$/.test(k) && isObj(v)).map(([, v]) => v as Props)
+    if (hl.length) o.levels = hl.filter((v) => isFin(v.coeff) && isColor(v.color)).map((v) => ({ v: v.coeff as number, color: v.color as string, on: v.visible !== false }))
+    if (isObj(p.grid)) { set(o, 'midColor', isColor(p.grid.color) ? p.grid.color : undefined); set(o, 'midWidth', widthOf(p.grid.linewidth)) }
+    if (isFin(p.transparency)) o.bgAlpha = Math.max(0, Math.min(1, Math.round(1000 - p.transparency * 10) / 1000))
+    set(o, 'reverse', pick(p, ['reverse'], isBool))
+  }
+  if (isPitchfork(key) || key === 'pitchfan') { // levels as [coeff, colour, visible, linestyle, linewidth] (settings: objects); the median as its own line
+    const lv = Object.entries(p).filter(([k, v]) => /^level\d+$/.test(k) && (Array.isArray(v) || isObj(v)))
+      .map(([, v]) => (Array.isArray(v) ? v : [(v as Props).coeff, (v as Props).color, (v as Props).visible, (v as Props).linestyle, (v as Props).linewidth]) as unknown[])
+    if (lv.length) o.levels = lv.filter((v) => isFin(v[0]) && isColor(v[1])).map((v) => ({ v: v[0] as number, color: v[1] as string, on: v[2] === true, width: widthOf(v[4]) ?? 1, dash: dashOf(v[3]) ?? 'solid' }))
+    if (isObj(p.median)) { set(o, 'midColor', isColor(p.median.color) ? p.median.color : undefined); set(o, 'midWidth', widthOf(p.median.linewidth)); set(o, 'midDash', dashOf(p.median.linestyle)) }
+    if (isFin(p.transparency)) o.bgAlpha = Math.max(0, Math.min(1, Math.round(1000 - p.transparency * 10) / 1000))
+    if (isBool(p.extendLines)) o.extend = p.extendLines ? 'both' : 'none'
+  }
+  if (key === 'regression' && isObj(p.styles)) {
+    const sty = p.styles, up = isObj(sty.upLine) ? sty.upLine : {}, base = isObj(sty.baseLine) ? sty.baseLine : {}, inp = isObj(p.inputs) ? p.inputs : {}
+    set(o, 'color', isColor(up.color) ? up.color : undefined); set(o, 'width', widthOf(up.linewidth)); set(o, 'dash', dashOf(up.linestyle))
+    set(o, 'midColor', isColor(base.color) ? base.color : undefined); set(o, 'midWidth', widthOf(base.linewidth)); set(o, 'midDash', dashOf(base.linestyle))
+    set(o, 'pearson', isBool(sty.showPearsons) ? sty.showPearsons : undefined)
+    if (isBool(sty.extendLines)) o.extend = sty.extendLines ? 'right' : 'none'
+    set(o, 'devUp', isFin(inp['upper diviation']) ? inp['upper diviation'] : undefined); set(o, 'devLow', isFin(inp['lower diviation']) ? inp['lower diviation'] : undefined)
+    set(o, 'useUp', isBool(inp['use upper diviation']) ? inp['use upper diviation'] : undefined); set(o, 'useLow', isBool(inp['use lower diviation']) ? inp['use lower diviation'] : undefined)
+  }
+  if (isElliott(key)) {
+    set(o, 'degree', pick(p, ['degree'], (v): v is number => isFin(v) && Number.isInteger(v) && v >= 0 && v <= 14))
+    set(o, 'wave', pick(p, ['showWave'], isBool))
   }
   const text = key === 'channel' ? p.labelText : p.text
   return { style: { ...base, ...o }, ...(isStr(text) && text ? { text } : {}) }
@@ -290,9 +460,9 @@ const ENUMS: Partial<Record<keyof Style, readonly string[]>> = {
   stats: ['hidden', 'compact', 'values'], statsPos: ['left', 'center', 'right'], hAlign: ['left', 'center', 'right'], textH: ['left', 'center', 'right'],
   vAlign: ['top', 'middle', 'bottom'], textV: ['top', 'middle', 'bottom'], levelMode: ['values', 'percents'], riskMode: ['percent', 'money'],
 }
-const COLORS: (keyof Style)[] = ['color', 'midColor', 'fillColor', 'textColor', 'trendColor', 'stopColor', 'targetColor']
+const COLORS: (keyof Style)[] = ['color', 'midColor', 'fillColor', 'textColor', 'trendColor', 'stopColor', 'targetColor', 'upColor', 'downColor']
 const WIDTHS: (keyof Style)[] = ['width', 'midWidth', 'trendWidth']
-const BOOLS: (keyof Style)[] = ['middle', 'prices', 'statsAlways', 'fill', 'bold', 'italic', 'trend', 'reverse', 'levelLabels', 'log', 'textOn', 'compact']
+const BOOLS: (keyof Style)[] = ['middle', 'prices', 'statsAlways', 'fill', 'bold', 'italic', 'trend', 'reverse', 'levelLabels', 'log', 'textOn', 'compact', 'wave', 'useUp', 'useLow', 'pearson']
 const POSITIVE: (keyof Style)[] = ['account', 'lot', 'risk', 'leverage']
 
 /** Keeps only the fields that are valid; null when nothing is left. */
@@ -306,6 +476,12 @@ export function cleanStyle(raw: unknown): Partial<Style> | null {
   for (const k of POSITIVE) if (isFin(raw[k]) && (raw[k] as number) > 0) o[k] = raw[k]
   if (FONT_SIZES.includes(raw.fontSize as number)) o.fontSize = raw.fontSize
   if (isFin(raw.bgAlpha) && raw.bgAlpha >= 0 && raw.bgAlpha <= 1) o.bgAlpha = raw.bgAlpha
+  if (Number.isInteger(raw.degree) && (raw.degree as number) >= 0 && (raw.degree as number) <= 14) o.degree = raw.degree
+  if (isFin(raw.devUp) && raw.devUp >= 0 && raw.devUp <= 50) o.devUp = raw.devUp
+  if (isFin(raw.devLow) && raw.devLow <= 0 && raw.devLow >= -50) o.devLow = raw.devLow
+  if (Number.isInteger(raw.rows) && (raw.rows as number) >= 2 && (raw.rows as number) <= 400) o.rows = raw.rows
+  if (isFin(raw.va) && raw.va >= 10 && raw.va <= 100) o.va = raw.va
+  if (isFin(raw.rowWidth) && raw.rowWidth >= 5 && raw.rowWidth <= 100) o.rowWidth = raw.rowWidth
   if (Array.isArray(raw.levels) && raw.levels.length <= 40) {
     const lv = raw.levels.filter((l): l is Level => isObj(l) && isFin(l.v) && isBool(l.on) && isColor(l.color))
       .map((l) => ({ v: l.v, on: l.on, color: l.color, ...(widthOf(l.width) ? { width: widthOf(l.width) } : {}), ...(l.dash && DASHES.includes(l.dash) ? { dash: l.dash } : {}) }))
@@ -403,7 +579,13 @@ export function hlineOptions(price: number, st: Style, selected: boolean, dark: 
 
 // ── saved drawings ───────────────────────────────────────────────────────────
 
-const SHAPE_TOOLS: ShapeTool[] = ['rect', 'circle', 'fib', 'channel', 'ray', 'hray', 'brush', 'path', 'elliott5', 'elliottabc', 'text', 'prange', 'emoji']
+const SHAPE_TOOLS: ShapeTool[] = ['rect', 'circle', 'fib', 'channel', 'ray', 'hray', 'brush', 'path', 'elliott5', 'elliottabc', 'text', 'prange', 'emoji',
+  'xabcd', 'cypher', 'hs', 'abcd', 'tripattern', 'threedrives', 'elliotttri', 'elliottwxy', 'elliottwxyxz', 'cyclic', 'timecycles', 'sine',
+  'trendangle', 'vline', 'crossline', 'regression', 'flatbottom', 'disjoint', 'pitchfork', 'schiff', 'modschiff', 'insidepf',
+  'fibext', 'fibchannel', 'fibtimezone', 'fibfan', 'fibtime', 'fibcircles', 'fibspiral', 'fibarcs', 'fibwedge', 'pitchfan',
+  'gannbox', 'gannfixed', 'gannsquare', 'gannfan', 'forecast', 'barspattern', 'ghostfeed', 'sector', 'avwap', 'frvp', 'avp', 'daterange', 'dprange',
+  'highlighter', 'arrowmarker', 'arrow', 'arrowup', 'arrowdown', 'rotrect', 'ellipse', 'polyline', 'triangle', 'arc', 'curve', 'doublecurve',
+  'note', 'pricenote', 'pin', 'table', 'callout', 'comment', 'pricelabel', 'signpost', 'flagmark', 'image', 'post', 'idea']
 const isAnchor = (a: unknown): a is Anchor => isObj(a) && isFin(a.t) && isFin(a.p)
 
 /** The optional fields, cleaned: anything malformed is dropped, so an old or hand-edited save still loads. */
@@ -416,8 +598,14 @@ export function cleanExtras(x: Props): Extras {
   if (isStr(x.name) && x.name.trim()) o.name = x.name.trim().slice(0, 80)
   if (x.locked === true) o.locked = true
   if (x.hidden === true) o.hidden = true
+  if (isImageSrc(x.src)) o.src = x.src
   return o
 }
+
+/** The Image tool's picture: a data URL of a raster image, at most IMAGE_MAX characters (it is kept in localStorage,
+ * which holds about 5 MB for every drawing on every symbol). */
+export const IMAGE_MAX = 400_000
+export const isImageSrc = (v: unknown): v is string => isStr(v) && v.length <= IMAGE_MAX && /^data:image\/(png|jpeg|gif|webp);base64,[A-Za-z0-9+/=]+$/.test(v)
 
 /** One saved drawing, or null when it can't be drawn. */
 export function cleanDrawing(d: unknown): Drawing | null {
@@ -436,11 +624,28 @@ export const styleKey = (d: Drawing): StyleKey => (d.kind === 'shape' ? d.shape 
 export const resolveStyle = (defaults: Record<StyleKey, Style>, d: Drawing): Style => ({ ...defaults[styleKey(d)], ...d.style })
 
 /** What each kind offers in the bar and the dialog. */
+const FILLS: StyleKey[] = ['rect', 'circle', 'channel', 'prange', 'xabcd', 'cypher', 'hs', 'tripattern', 'timecycles', 'flatbottom', 'disjoint', 'forecast', 'sector',
+  'daterange', 'dprange', 'rotrect', 'ellipse', 'polyline', 'triangle', 'arc', 'curve', 'doublecurve']
+const TEXTS: StyleKey[] = ['trend', 'ray', 'hray', 'hline', 'rect', 'text', 'channel', 'arrow', 'arrowup', 'arrowdown']
 export const CAPS = (k: StyleKey) => ({
-  line: k !== 'text' && k !== 'emoji',
-  text: k === 'trend' || k === 'ray' || k === 'hray' || k === 'hline' || k === 'rect' || k === 'text' || k === 'channel',
-  label: k === 'elliott5' || k === 'elliottabc', // wave labels: colour, size, bold, italic
-  fill: k === 'rect' || k === 'circle' || k === 'channel' || k === 'prange',
-  extend: k === 'trend' || k === 'rect' || k === 'channel' || k === 'fib',
-  coords: k !== 'brush',
+  line: k !== 'text' && k !== 'emoji' && k !== 'image',
+  text: TEXTS.includes(k) || isNote(k),
+  label: isPattern(k), // the pattern's point labels: colour, size, bold, italic (Elliott labels take the line colour, as in TradingView)
+  fill: FILLS.includes(k),
+  extend: k === 'trend' || k === 'rect' || k === 'channel' || k === 'fib' || isPitchfork(k) || k === 'regression' || k === 'fibext' || k === 'fibchannel',
+  coords: k !== 'brush' && k !== 'highlighter',
 })
+
+// ── the favourites bar: which tools it holds (localStorage) ─────────────────
+
+/** Rassam's starred tools in TradingView, in his order (config/tradingview/README.md): the bar's default. */
+export const DEFAULT_FAVS = ['rect', 'trend', 'fib', 'brush', 'channel', 'ray', 'path', 'long', 'short', 'elliott5', 'text', 'elliottabc', 'hline', 'circle', 'hray', 'prange']
+const OTHER_TOOLS = ['trend', 'hline', 'long', 'short', 'measure', 'range', 'infoline', 'extended']
+/** A saved favourites list: known tools only, each once, in order; anything else (not a list) gives the default. */
+export function cleanFavs(raw: unknown): string[] {
+  if (!Array.isArray(raw)) return [...DEFAULT_FAVS]
+  const ok = new Set<string>([...SHAPE_TOOLS, ...OTHER_TOOLS].filter((t) => t !== 'emoji'))
+  return [...new Set(raw.filter((t): t is string => isStr(t) && ok.has(t)))]
+}
+/** Star or unstar a tool: added at the end, or taken out. */
+export const toggleFavIn = (list: string[], id: string): string[] => (list.includes(id) ? list.filter((t) => t !== id) : [...list, id])

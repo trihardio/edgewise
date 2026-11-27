@@ -84,3 +84,11 @@ test('volume MA is a 20-bar SMA', () => {
   near(m[19], 10.5)
   near(m[24], 15.5)
 })
+
+test("RSI-based MA: TradingView's default SMA 14 of the RSI, first value once 14 RSI values exist", () => {
+  const closes = Array.from({ length: 60 }, (_, i) => 100 + Math.sin(i / 3) * 5 + i * 0.1)
+  const r = rsi(closes, 14), m = smaSeries(r, 14)
+  assert.equal(m.findIndex((v) => v !== null), 14 + 13)
+  const want = (r.slice(14, 28) as number[]).reduce((a, b) => a + b, 0) / 14
+  assert.ok(Math.abs((m[27] as number) - want) < 1e-9)
+})

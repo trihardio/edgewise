@@ -149,39 +149,47 @@ export class VolumeProfilePrimitive implements ISeriesPrimitive<Time> {
     const ts = chart.timeScale(), col = o.colors
     const x0 = ts.logicalToCoordinate(p.from as Logical), x1 = ts.logicalToCoordinate(p.to as Logical)
     if (x0 === null || x1 === null || !(x1 > x0)) return
-    target.useMediaCoordinateSpace(({ context: ctx, mediaSize: { height: H } }) => {
-      const full = (x1 - x0) * o.width / 100
-      ctx.save()
-      const yt = series.priceToCoordinate(p.lo + p.up.length * p.step), yl = series.priceToCoordinate(p.lo)
-      if (yt !== null && yl !== null) { ctx.fillStyle = BOX_BG; ctx.fillRect(x0, Math.min(yt, yl), x1 - x0, Math.abs(yl - yt)) }
-      for (let r = 0; r < p.up.length; r++) {
-        const u = p.up[r], d = p.down[r]
-        if (u + d <= 0) continue
-        const ya = series.priceToCoordinate(p.lo + (r + 1) * p.step), yb = series.priceToCoordinate(p.lo + r * p.step)
-        if (ya === null || yb === null) continue
-        const top = Math.min(ya, yb), span = Math.abs(yb - ya)
-        if (top > H || top + span < 0) continue // off-screen row
-        const h = Math.max(1, span > 3 ? span - 1 : span), inVa = r >= p.vaLo && r <= p.vaHi
-        const wu = full * u / p.maxTotal, wd = full * d / p.maxTotal
-        ctx.fillStyle = inVa ? col.vaUp : col.up
-        ctx.fillRect(x0, top, wu, h)
-        ctx.fillStyle = inVa ? col.vaDown : col.down
-        ctx.fillRect(x0 + wu, top, wd, h)
-      }
-      const price = p.lo + (p.poc + 0.5) * p.step, y = series.priceToCoordinate(price)
-      if (y !== null) {
-        const yy = Math.round(y) + (o.pocWidth % 2 ? 0.5 : 0)
-        ctx.strokeStyle = col.poc
-        ctx.lineWidth = o.pocWidth
-        ctx.beginPath(); ctx.moveTo(x0, yy); ctx.lineTo(x1, yy); ctx.stroke()
-        if (o.pocLabel) {
-          ctx.fillStyle = col.poc
-          ctx.font = '11px system-ui, sans-serif'
-          ctx.textAlign = 'right'; ctx.textBaseline = 'bottom'
-          ctx.fillText(series.priceFormatter().format(price), x1 - 3, yy - o.pocWidth / 2 - 1)
-        }
-      }
-      ctx.restore()
+    target.useMediaCoordinateSpace(({ context: ctx }) => {
+      paintVp(ctx, p, x0, x1, (price) => series.priceToCoordinate(price), { width: o.width, pocWidth: o.pocWidth, pocLabel: o.pocLabel, colors: col, box: true }, (v) => series.priceFormatter().format(v))
     })
   }
+}
+
+/** Paints a profile from x0 (rows grow right, the longest `width` % of x1 - x0), the POC line to x1. Shared by the
+ * indicator above and the fixed range / anchored volume profile drawings (paint.ts). */
+export function paintVp(ctx: CanvasRenderingContext2D, p: VProfile, x0: number, x1: number, yOf: (price: number) => number | null,
+  o: { width: number; pocWidth: number; pocLabel: boolean; colors: VpColors; box: boolean }, fmt: (v: number) => string) {
+  const col = o.colors, full = (x1 - x0) * o.width / 100
+  ctx.save()
+  ctx.setLineDash([])
+  const yt = yOf(p.lo + p.up.length * p.step), yl = yOf(p.lo)
+  if (o.box && yt !== null && yl !== null) { ctx.fillStyle = BOX_BG; ctx.fillRect(x0, Math.min(yt, yl), x1 - x0, Math.abs(yl - yt)) }
+  for (let r = 0; r < p.up.length; r++) {
+    const u = p.up[r], d = p.down[r]
+    if (u + d <= 0) continue
+    const ya = yOf(p.lo + (r + 1) * p.step), yb = yOf(p.lo + r * p.step)
+    if (ya === null || yb === null) continue
+    const top = Math.min(ya, yb), span = Math.abs(yb - ya)
+    if (top > 1e4 || top + span < -1e4) continue // far off-screen row
+    const h = Math.max(1, span > 3 ? span - 1 : span), inVa = r >= p.vaLo && r <= p.vaHi
+    const wu = full * u / p.maxTotal, wd = full * d / p.maxTotal
+    ctx.fillStyle = inVa ? col.vaUp : col.up
+    ctx.fillRect(x0, top, wu, h)
+    ctx.fillStyle = inVa ? col.vaDown : col.down
+    ctx.fillRect(x0 + wu, top, wd, h)
+  }
+  const price = p.lo + (p.poc + 0.5) * p.step, y = yOf(price)
+  if (y !== null) {
+    const yy = Math.round(y) + (o.pocWidth % 2 ? 0.5 : 0)
+    ctx.strokeStyle = col.poc
+    ctx.lineWidth = o.pocWidth
+    ctx.beginPath(); ctx.moveTo(x0, yy); ctx.lineTo(x1, yy); ctx.stroke()
+    if (o.pocLabel) {
+      ctx.fillStyle = col.poc
+      ctx.font = '11px system-ui, sans-serif'
+      ctx.textAlign = 'right'; ctx.textBaseline = 'bottom'
+      ctx.fillText(fmt(price), x1 - 3, yy - o.pocWidth / 2 - 1)
+    }
+  }
+  ctx.restore()
 }

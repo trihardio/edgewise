@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import { Dialog } from './Dialog'
 import { prefs, setVp } from './prefs'
+import { RangeRow } from './RangeRow'
 import { VP_DEFAULTS, VP_LIMITS } from './volprofile'
 
 type Field = keyof typeof VP_LIMITS
@@ -22,7 +23,7 @@ function Num({ id, label, field }: { id: string; label: string; field: Field }) 
   )
 }
 
-export function VolumeProfileDialog({ open, onClose }: { open: boolean; onClose: () => void }) {
+export function VolumeProfileDialog({ open, onClose, symbol, tf, tz }: { open: boolean; onClose: () => void; symbol: string; tf: string; tz: string }) {
   const o = prefs.use((p) => p.vp)
   return (
     <Dialog open={open} onClose={onClose} label="Volume Profile / Fixed Range settings" className="td">
@@ -35,6 +36,7 @@ export function VolumeProfileDialog({ open, onClose }: { open: boolean; onClose:
           <Num id="vp-poc" label="POC width (px)" field="pocWidth" />
           <Num id="vp-width" label="Profile width % of the range" field="width" />
         </div>
+        <RangeRow symbol={symbol} tf={tf} tz={tz} onClose={onClose} />
         <label className="dfp-check"><input type="checkbox" checked={o.pocLabel} onChange={(e) => setVp({ pocLabel: e.target.checked })} />Show POC label</label>
         <p className="mute dfp-note">Volume is spread over each candle&apos;s high-low range; TradingView uses lower-timeframe bars, so rows can differ slightly.</p>
         <div className="td-act">

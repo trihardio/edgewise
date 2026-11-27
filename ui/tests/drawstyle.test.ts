@@ -85,7 +85,7 @@ test('every exported TradingView template maps to a valid style', () => {
     }
   }
   const all = Object.values(templateFile.templates as Record<string, object>).reduce((s, l) => s + Object.keys(l).length, 0)
-  assert.equal(n, all - Object.keys(templateFile.templates.LineToolTrendBasedFibExtension ?? {}).length) // no trend-based fib tool here
+  assert.equal(n, all) // every template's tool is drawn here (the trend-based fib extension since 2026-11-27)
   assert.equal(mapTv('trend', tpl.trend!.BOS).text, 'BOS')
   const fvg = mapTv('rect', tpl.rect!.FVG)
   assert.equal(fvg.text, 'FVG')

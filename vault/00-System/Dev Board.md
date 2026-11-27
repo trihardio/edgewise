@@ -49,6 +49,7 @@ tags: [system, dev]
 
 
 ## Done
+- [x] Chart = TradingView workspace (D-090): every drawing tool with settings and favourites, his 6,133 TradingView drawings and 45 templates, indicator legend bar and settings, top bar with alerts/replay/layouts, price-axis "+", live price countdown, symbol details panel, ⌘Z/⌘⇧Z, magnet ⌘, resizable panels
 - [x] Chart like TradingView (D-089): 11 intervals, RSI and MACD panes, Volume Profile / Fixed Range, LuxAlgo SMC (139 of 141 labels match), candle range for the profiles, drawing bar and settings dialogs with Rassam's 45 TradingView templates, redrawn toolbar icons
 - [x] Stock analysis chart draws market structure (D-088): swings, BOS/CHoCH, trend lines, S/R zones, Fibonacci, gaps, averages, volume, each with a switch (`src/edgewise/research/structure_map.py`, `GET /api/structure-map`); report charts load 1000 bars; written answer in two columns and other half-empty panels filled
 - [x] Splash rebuilt as a live ASCII film (D-087): typed `Lemma_`, turning glass prism, spectrum; scene in `ui/src/splash/prism.ts`, drawn by `splash.worker.ts` on a worker canvas (sharp at any size, keeps playing while the app starts), 2.8 s; ChatGPT's baked WebP sheets removed, its study kept in `ui/assets/splash/render_prism.py`

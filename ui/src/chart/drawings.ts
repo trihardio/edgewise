@@ -8,16 +8,39 @@ import { TV_DEFAULTS } from './tvpresets'
 
 export interface Anchor { t: number; p: number } // real bar time (unix s, UTC) and price
 export type ShapeTool = 'rect' | 'circle' | 'fib' | 'channel' | 'ray' | 'hray' | 'brush' | 'path' | 'elliott5' | 'elliottabc' | 'text' | 'prange' | 'emoji'
-/** What every drawing may carry: its look (only what differs from the tool's default), text, timeframes, name, lock. */
-export interface Extras { style?: Partial<Style>; text?: string; vis?: Vis; name?: string; locked?: boolean; hidden?: boolean }
+  | 'xabcd' | 'cypher' | 'hs' | 'abcd' | 'tripattern' | 'threedrives' // TradingView's chart patterns
+  | 'elliotttri' | 'elliottwxy' | 'elliottwxyxz' // its other Elliott waves (impulse and correction are elliott5, elliottabc)
+  | 'cyclic' | 'timecycles' | 'sine' // its cycles
+  | 'trendangle' | 'vline' | 'crossline' | 'regression' | 'flatbottom' | 'disjoint' // its lines and channels
+  | 'pitchfork' | 'schiff' | 'modschiff' | 'insidepf' // its pitchforks
+  | 'fibext' | 'fibchannel' | 'fibtimezone' | 'fibfan' | 'fibtime' | 'fibcircles' | 'fibspiral' | 'fibarcs' | 'fibwedge' | 'pitchfan' // its Fibonacci set
+  | 'gannbox' | 'gannfixed' | 'gannsquare' | 'gannfan' // its Gann set
+  | 'forecast' | 'barspattern' | 'ghostfeed' | 'sector' // its forecasting
+  | 'avwap' | 'frvp' | 'avp' // its volume-based tools
+  | 'daterange' | 'dprange' // its measurers (price range is prange)
+  | 'highlighter' // its brushes (brush is brush)
+  | 'arrowmarker' | 'arrow' | 'arrowup' | 'arrowdown' // its arrows
+  | 'rotrect' | 'ellipse' | 'polyline' | 'triangle' | 'arc' | 'curve' | 'doublecurve' // its shapes
+  | 'note' | 'pricenote' | 'pin' | 'table' | 'callout' | 'comment' | 'pricelabel' | 'signpost' | 'flagmark' // its text and notes
+  | 'image' | 'post' | 'idea' // its content
+/** What every drawing may carry: its look (only what differs from the tool's default), text, timeframes, name, lock;
+ * `src` is the Image tool's picture, a data URL (drawstyle.ts IMAGE_MAX caps it, it lives in localStorage). */
+export interface Extras { style?: Partial<Style>; text?: string; vis?: Vis; name?: string; locked?: boolean; hidden?: boolean; src?: string }
 export type Drawing =
   | ({ id: string; kind: 'trend'; a: Anchor; b: Anchor } & Extras)
   | ({ id: string; kind: 'hline'; p: number } & Extras)
   | ({ id: string; kind: 'shape'; shape: ShapeTool; pts: Anchor[] } & Extras) // see shapes.ts
 export type NewDrawing = Drawing extends infer D ? (D extends Drawing ? Omit<D, 'id'> : never) : never
-export type Tool = 'cursor' | 'trend' | 'hline' | 'long' | 'short' | 'measure' | ShapeTool
+export type Tool = 'cursor' | 'trend' | 'hline' | 'long' | 'short' | 'measure' | 'range' | 'infoline' | 'extended' | ShapeTool // info and extended lines are trend lines (TRENDS)
+/** TradingView's info line and extended line are trend lines with a preset: stats always shown, or extended both ways. */
+export const TRENDS: Partial<Record<Tool, { name: string; style: Partial<Style> }>> = {
+  infoline: { name: 'Info line', style: { stats: 'values', statsAlways: true } },
+  extended: { name: 'Extended line', style: { extend: 'both' } },
+}
+/** The fixed-range tool: two clicks pick the candles the volume and delta flow profiles count (prefs.ts ranges). */
+export const RANGE_TOOL = 'range' satisfies Tool
 export interface Box { t: number; span: number } // left edge time and width in bars
-export interface Draft { kind: 'trend' | 'measure'; a: Anchor; b: Anchor | null }
+export interface Draft { kind: 'trend' | 'measure' | 'range'; a: Anchor; b: Anchor | null }
 export interface ShapeDraft { tool: ShapeTool; pts: Anchor[]; cursor: Anchor | null } // clicks placed so far, and the pointer
 export interface TextAsk { id: string | null; anchor: Anchor; value: string } // the text box open for a new or existing text
 export type EditTab = 'inputs' | 'style' | 'text' | 'coords' | 'vis'
@@ -30,6 +53,8 @@ export interface DrawState {
   drawings: Record<string, Drawing[]> // by symbol
   boxes: Record<string, Box>
   magnet: boolean
+  magnetMode: 'weak' | 'strong' // TradingView's two magnets: weak snaps only near a price, strong always
+  cmdMagnet: boolean // ⌘ held: the magnet is flipped for as long as it is (not saved)
   stay: boolean // keep the tool after a drawing is placed
   locked: boolean // drawings and the plan box can't be dragged
   tool: Tool
@@ -45,9 +70,9 @@ export interface DrawState {
 }
 
 const KEY = 'terminal.drawings.v1'
-function load(): Pick<DrawState, 'drawings' | 'boxes' | 'magnet' | 'stay' | 'locked' | 'pos'> {
-  const raw = readJson(KEY) as { v?: number; drawings?: Record<string, unknown[]>; boxes?: Record<string, Box>; magnet?: boolean; stay?: boolean; locked?: boolean; pos?: Record<string, unknown> } | null
-  const out = { drawings: {} as Record<string, Drawing[]>, boxes: {} as Record<string, Box>, magnet: false, stay: false, locked: false, pos: {} as DrawState['pos'] }
+function load(): Pick<DrawState, 'drawings' | 'boxes' | 'magnet' | 'magnetMode' | 'stay' | 'locked' | 'pos'> {
+  const raw = readJson(KEY) as { v?: number; drawings?: Record<string, unknown[]>; boxes?: Record<string, Box>; magnet?: boolean; magnetMode?: string; stay?: boolean; locked?: boolean; pos?: Record<string, unknown> } | null
+  const out = { drawings: {} as Record<string, Drawing[]>, boxes: {} as Record<string, Box>, magnet: false, magnetMode: 'strong' as DrawState['magnetMode'], stay: false, locked: false, pos: {} as DrawState['pos'] }
   if (!raw || raw.v !== 1) return out
   for (const [sym, list] of Object.entries(raw.drawings ?? {})) {
     if (!Array.isArray(list)) continue
@@ -56,14 +81,15 @@ function load(): Pick<DrawState, 'drawings' | 'boxes' | 'magnet' | 'stay' | 'loc
   for (const [sym, b] of Object.entries(raw.boxes ?? {})) if (b && isNum(b.t) && isNum(b.span) && b.span >= 1) out.boxes[sym] = b
   for (const side of ['long', 'short'] as const) { const st = cleanStyle(raw.pos?.[side]); if (st) out.pos[side] = st }
   out.magnet = raw.magnet === true
+  out.magnetMode = raw.magnetMode === 'weak' ? 'weak' : 'strong'
   out.stay = raw.stay === true
   out.locked = raw.locked === true
   return out
 }
 
 export const draw = createStore<DrawState>(
-  { ...load(), tool: 'cursor', hidden: false, selected: null, draft: null, measure: null, shapeDraft: null, textAsk: null, emoji: '🙂', edit: null },
-  (s) => writeJson(KEY, { v: 1, drawings: s.drawings, boxes: s.boxes, magnet: s.magnet, stay: s.stay, locked: s.locked, pos: s.pos }),
+  { ...load(), cmdMagnet: false, tool: 'cursor', hidden: false, selected: null, draft: null, measure: null, shapeDraft: null, textAsk: null, emoji: '🙂', edit: null },
+  (s) => writeJson(KEY, { v: 1, drawings: s.drawings, boxes: s.boxes, magnet: s.magnet, magnetMode: s.magnetMode, stay: s.stay, locked: s.locked, pos: s.pos }),
 )
 
 // ── style ────────────────────────────────────────────────────────────────────
@@ -110,11 +136,50 @@ export function cancel() {
 }
 
 export const toggleMagnet = () => draw.set({ magnet: !draw.get().magnet })
+/** Pick weak or strong; picking one turns the magnet on, like TradingView. */
+export const setMagnetMode = (magnetMode: DrawState['magnetMode']) => draw.set({ magnetMode, magnet: true })
+/** The snap in force now: the magnet setting, flipped while ⌘ is held. */
+export const magnetNow = (): 'off' | DrawState['magnetMode'] => { const s = draw.get(); return s.magnet !== s.cmdMagnet ? s.magnetMode : 'off' }
 export const toggleStay = () => draw.set({ stay: !draw.get().stay })
 export const toggleLocked = () => draw.set({ locked: !draw.get().locked, selected: null })
 /** What a finished drawing does to the tool: back to the cursor, unless "stay in drawing mode" is on. */
 export const afterDrawing = (): Partial<DrawState> => (draw.get().stay ? {} : { tool: 'cursor' })
 /** Hide or show all drawings. Showing them also brings back the ones hidden one by one (the bar's "Hide"). */
+// ── undo / redo (⌘Z, ⌘⇧Z): snapshots of every symbol's drawings ──────────────────────────────────────────────────────
+// A change within 500 ms of the last one joins its step, so a drag or a live preview in the settings dialog undoes in one go.
+const UNDO_DEPTH = 100
+type Step = { snap: DrawState['drawings']; at: number } // `at`: when it went on the stack, to order it against symbol changes
+const undoStack: Step[] = [], redoStack: Step[] = []
+let lastChange = 0, replaying = false, seen = draw.get().drawings
+draw.subscribe(() => {
+  const cur = draw.get().drawings
+  if (cur === seen) return
+  if (!replaying) {
+    const now = Date.now()
+    if (now - lastChange > 500) { undoStack.push({ snap: seen, at: now }); if (undoStack.length > UNDO_DEPTH) undoStack.shift() }
+    lastChange = now
+    redoStack.length = 0
+  }
+  seen = cur
+})
+function replay(from: Step[], to: Step[]): boolean {
+  const step = from.pop()
+  if (!step) return false
+  to.push({ snap: draw.get().drawings, at: Date.now() })
+  replaying = true
+  draw.set({ drawings: step.snap, selected: null, draft: null, shapeDraft: null })
+  replaying = false
+  lastChange = 0 // the next edit starts a new step
+  return true
+}
+/** Undo the last drawing change (any symbol). False when there is nothing to undo. */
+export const undo = () => replay(undoStack, redoStack)
+/** Redo what undo took back. False when there is nothing to redo. */
+export const redo = () => replay(redoStack, undoStack)
+/** When the newest undo / redo step was made (0 = none), so ⌘Z can pick the newer of a drawing edit and a symbol change. */
+export const undoAt = () => undoStack.at(-1)?.at ?? 0
+export const redoAt = () => redoStack.at(-1)?.at ?? 0
+
 export function toggleHidden() {
   const s = draw.get(), sym = symbol()
   if (!s.hidden) { draw.set({ hidden: true }); return }

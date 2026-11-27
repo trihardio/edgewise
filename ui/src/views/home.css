@@ -3,7 +3,8 @@
 .home {
   height: 100%; min-height: 0;
   display: grid; gap: var(--gap);
-  grid-template-columns: clamp(250px, 20vw, 300px) minmax(0, 1fr) clamp(300px, 23vw, 360px); /* the left column also holds each row's small chart */
+  position: relative; /* the splitters (components/Splitter.tsx) sit over it */
+  grid-template-columns: var(--home-left, clamp(250px, 20vw, 300px)) minmax(0, 1fr) var(--home-right, clamp(300px, 23vw, 360px)); /* the left column also holds each row's small chart */
 }
 .home-pane { background: var(--bg); border-radius: var(--radius-panel); min-height: 0; min-width: 0; overflow-y: auto; }
 
@@ -60,7 +61,7 @@
 .wl-spark .sp-base { stroke: var(--line-strong); stroke-width: 1; stroke-dasharray: 3 3; }
 
 /* ── Centre: header, chart, tabs ─────────────────────────── */
-.home-center { min-width: 0; min-height: 0; display: grid; gap: var(--gap); grid-template-rows: auto minmax(0, 1fr) clamp(170px, 30vh, 280px); }
+.home-center { min-width: 0; min-height: 0; display: grid; gap: var(--gap); grid-template-rows: auto minmax(0, 1fr) var(--home-bottom, clamp(170px, 30vh, 280px)); }
 .hc-head { display: flex; align-items: center; gap: var(--s3); padding: 6px var(--s3) 6px var(--s4); overflow: hidden; }
 .hc-sym { display: flex; align-items: baseline; gap: var(--s2); min-width: 0; margin-right: auto; font-size: var(--text-lg); }
 .hc-sym b { font-weight: 600; }

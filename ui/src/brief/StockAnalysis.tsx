@@ -13,6 +13,7 @@ import { AnalystCard } from './AnalystCard'
 import { dir, KIND_LABEL, longDate, pct, rupiah, shortDate, TIER_LABEL } from './fmt'
 import { Chip, flowTone, Lead, Section, Tile } from './parts'
 import { PickCard } from './Picks'
+import { takeHandoff } from '../lib/handoff'
 
 const TABS = ['Summary', 'Market data', 'Technical', 'Company', 'Ownership', 'Financials', 'Corporate action'] as const
 type Tab = (typeof TABS)[number]
@@ -504,8 +505,8 @@ function Actions({ a }: { a: StockAnalysis }) {
 
 // ── the tab ─────────────────────────────────────────────────────────────────
 export function StockAnalysisTab() {
-  const [ticker, setTicker] = useState('BBRI')
-  const [tab, setTab] = useState<Tab>('Summary')
+  const [ticker, setTicker] = useState(() => takeHandoff('stock-ticker') ?? 'BBRI')
+  const [tab, setTab] = useState<Tab>(() => TABS.find((t) => t === takeHandoff('stock-tab')) ?? 'Summary')
   const q = useQuery<StockAnalysis>(`stock:${ticker}`, () => api.stockAnalysis(`IDX:${ticker}`))
   const bots = useQuery('bots', api.bots)
   const a = q.data && q.data.ticker === ticker ? q.data : undefined

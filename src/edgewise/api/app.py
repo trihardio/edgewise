@@ -38,7 +38,7 @@ from edgewise.brief import daily as brief_daily
 from edgewise.core import agent_files, claude_cli, usage
 from edgewise.core.jsonsafe import sanitize
 from edgewise.core.registry import Registry
-from edgewise.data import heatmap, movers, news, snapshot, symbols
+from edgewise.data import heatmap, movers, news, snapshot, symbol_details, symbols
 from edgewise.data import liquidations as liq
 from edgewise.data.instruments import MARKET_OF_PREFIX
 from edgewise.data.market import CEX, US_EXCHANGES, DataError, load_ohlcv
@@ -295,6 +295,20 @@ def quotes(symbols: str) -> JSONResponse:
         raise HTTPException(422, f"Give between 1 and {MAX_QUOTE_SYMBOLS} comma-separated symbols.")
     with ThreadPoolExecutor(max_workers=min(8, len(syms))) as pool:
         return JSONResponse({"quotes": list(pool.map(_quote, syms))})
+
+
+@app.get("/api/symbol-details")
+def symbol_details_route(symbol: str = Query(..., min_length=3, max_length=40)) -> JSONResponse:
+    """The Chart screen's symbol details panel: name, listing, key statistics, EPS history and profile links.
+    Yahoo (stocks), CoinGecko's public API and the exchange through ccxt (crypto); cached inside the module (1 hour for
+    company and coin data, 60 s for the exchange's volume, open interest and funding). A figure with no source is null."""
+    _source(symbol)  # one place that refuses unknown prefixes and file-like names
+    try:
+        return JSONResponse(sanitize(symbol_details.build(symbol)))
+    except DataError as e:
+        raise HTTPException(404, str(e)[:300]) from e
+    except Exception as e:
+        raise HTTPException(502, f"Could not load details for {symbol}: {str(e)[:200]}.") from e
 
 
 def _session_close(close: pd.Series, tz: str, min_bars: int = 8) -> list[float]:

@@ -1,12 +1,11 @@
-// The watchlist panel: symbols grouped by market with last price, change and change %, and under it the
-// selected symbol's details. Selecting a row sets store.symbol.
+// The watchlist panel: symbols grouped by market with last price, change and change %. Selecting a row sets store.symbol.
+// The selected symbol's details sit under it (components/SymbolDetails.tsx).
 import { ChevronDown, ChevronRight, Plus, X } from 'lucide-react'
 import { useEffect, useRef } from 'react'
 import type { Meta, Query, Quote } from '../api'
-import { marketOpen, useNow } from '../chart/clock'
 import { prefs, toggleGroup } from '../chart/prefs'
-import { addSymbol, prefetchCandles, removeSymbol, venueOf, type WatchGroup } from '../chart/state'
-import { fmtPct, fmtPrice, fmtSigned, marketOf, priceDecimals, tickerOf, tone } from '../lib/format'
+import { prefetchCandles, removeSymbol, venueOf, type WatchGroup } from '../chart/state'
+import { fmtPct, fmtPrice, fmtSigned, priceDecimals, tickerOf, tone } from '../lib/format'
 import { setState, useStore } from '../lib/store'
 import { Skeleton } from './ui'
 
@@ -101,36 +100,6 @@ export function Watchlist({ meta, groups, quotes }: { meta: Meta; groups: WatchG
           )
         })}
       </div>
-    </section>
-  )
-}
-
-/** Under the list: the selected symbol, its last price and change since the previous daily close, and whether its market is open. */
-export function SymbolDetails({ meta, symbol, quote, listed }: { meta: Meta; symbol: string; quote: Quote | undefined; listed: boolean }) {
-  const now = useNow(30_000)
-  const market = marketOf(symbol)
-  const open = marketOpen(symbol, meta.display_timezone, now)
-  const dec = quote?.last != null ? priceDecimals(symbol, quote.last) : 2
-  const t = quote?.error ? '' : tone(quote?.change)
-  return (
-    <section className="sd" aria-label={`${tickerOf(symbol)} details`}>
-      <h2 className="sd-ticker" title={symbol}>{tickerOf(symbol)}</h2>
-      <p className="mute sd-where">{venueOf(symbol, meta)} · {meta.markets[market].name}</p>
-      {quote?.error ? (
-        <p className="mute sd-error" title={quote.error}>No quote: {quote.error}</p>
-      ) : (
-        <>
-          <p className="sd-last"><b className="num">{fmtPrice(symbol, quote?.last)}</b><span className="mute">{meta.markets[market].currency}</span></p>
-          <p className={'sd-chg num ' + t}>{fmtSigned(quote?.change, dec)} <span>{fmtPct(quote?.change_pct)}</span></p>
-        </>
-      )}
-      <p className="sd-open"><i className="dot" data-on={open} aria-hidden="true" />Market {open ? 'open' : 'closed'}</p>
-      <p className="mute sd-ref">vs previous daily close</p>
-      {!listed && (
-        <button type="button" className="btn btn-quiet btn-sm" onClick={() => addSymbol(symbol, meta)}>
-          <Plus size={14} strokeWidth={1.6} aria-hidden="true" />Add to watchlist
-        </button>
-      )}
     </section>
   )
 }

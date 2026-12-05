@@ -46,6 +46,13 @@ guards each one, where the guard is in code, and what to do before adding anythi
   herk-edit-kit video skills (kie.ai / ElevenLabs credits via `.env`). Invoke them deliberately, never from a loop.
 - Interactive sessions pay each enabled plugin's always-on cost every session; see the last audit below.
 
+## Python packages added after a check
+- **`lse-data` 3.0.3 (2026-12-05, D-170):** PyPI wheel byte-for-byte the GitHub source; no `eval`/`exec`/`subprocess`/
+  `pickle`/encoded payload; talks only to `*.londonstrategicedge.com`; key sent in a header or the socket's first
+  message, never a URL, redirects off. SkillSpector `--no-llm` 44/100 MEDIUM, both findings false alarms (`.gitignore`,
+  an unused old address). Pinned in the `data` extra. Its websocket relay (`/api/live/ws`) closes a foreign or `null`
+  Origin before accept, since the HTTP Host guard does not cover websockets (tested in `tests/test_lse.py`).
+
 ## Last audit: 2026-11-25 (Claude, SkillSpector 2.13.7, static only)
 - **Scanned:** 173 skills (user `~/.claude/skills`, this project's `.claude/skills`, every plugin cache). Results: 137 low,
   15 medium, 8 high, 13 critical by score. On reading, every high and critical finding is wording or intended behaviour:
@@ -56,7 +63,7 @@ guards each one, where the guard is in code, and what to do before adding anythi
   bot runs or rewritten agent prompts through `PUT /api/agent-files`. Bots could also run `make agent` or `python -m
   edgewise agent` and start more paid runs. Both are now closed and tested.
 - **Token cost of enabled plugins, always-on per interactive session (measured with `claude plugin details`):** about
-  7,100 tokens in total: caveman ~2.0k, blotato ~1.2k, ui-ux-pro-max ~1.1k, superpowers ~850, ponytail ~640, antislop
+  7,100 tokens in total (2026-11-25; about 11,300 since agent-skills ~4.2k was added on 2026-11-28, D-098): caveman ~2.0k, blotato ~1.2k, ui-ux-pro-max ~1.1k, superpowers ~850, ponytail ~640, antislop
   ~360, superdesign ~190, others < 150 each. Hooks that print text (caveman, ponytail, context-mode, superpowers) add
   more that `plugin details` does not count. Bot runs pay none of this.
 - **MCP servers connected:** context-mode, antislop-contrast (local), `tradingview` (local server that drives TradingView

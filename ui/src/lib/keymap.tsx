@@ -1,6 +1,6 @@
 // Keyboard shortcuts (docs/keyboard-shortcuts.md, TradingView's Mac keys). This one table drives both
 // the bindings and the ⌘/ sheet. Order keys (⇧B, ⇧S, ⇧⌥B, ⇧⌥S) are left unbound on purpose.
-import { useEffect, useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
 import type { Meta } from '../api'
 import { Dialog } from '../chart/Dialog'
 import { cancel, deleteSelected, redo, setTool, toggleHidden, undo } from '../chart/drawings'
@@ -41,6 +41,9 @@ function step(meta: Meta, by: 1 | -1) {
 export const KEYMAP: Shortcut[] = [
   { id: 'sheet', group: 'App', keys: ['⌘ /'], desc: 'Show keyboard shortcuts', global: true,
     match: (e) => mods(e, '⌘') && e.code === 'Slash', run: () => setState((s) => ({ shortcutsOpen: !s.shortcutsOpen })) },
+  { id: 'scan', group: 'App', keys: ['⌘ J'], desc: 'Open or close the Screener popup', global: true,
+    match: (e) => mods(e, '⌘') && e.code === 'KeyJ',
+    run: (_, e) => { if (!e.repeat) setState((s) => ({ scanOpen: !s.scanOpen, scanFocus: null })) } },
   { id: 'reload', group: 'App', keys: ['⌘ R'], desc: 'Reload', note: 'From the app menu' },
   { id: 'close', group: 'App', keys: ['⌘ W'], desc: 'Close window', note: 'From the app menu' },
   { id: 'quit', group: 'App', keys: ['⌘ Q'], desc: 'Quit', note: 'From the app menu' },
@@ -156,18 +159,22 @@ function Prompts({ meta }: { meta: Meta }) {
 /** Registers every bound row of KEYMAP; mounted once by App. Also renders the small prompts and the toast. */
 export function GlobalKeys({ meta }: { meta: Meta }) {
   const text = useUi((u) => u.toast)
-
+  const last = useRef(text) // the toast keeps its words while it fades out
+  if (text) last.current = text
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.isComposing) return
       const s = getState()
-      const modal = s.searchOpen || s.shortcutsOpen || getUi().prompt !== null
+      const other = s.searchOpen || s.shortcutsOpen || getUi().prompt !== null
+      // keys must not reach the chart behind a popup (Delete removes a drawing), and Esc must stay the open
+      // dialog's own (preventDefault here would stop it closing): any modal <dialog> counts
+      const modal = other || s.scanOpen || document.querySelector('dialog:modal') !== null
       const typing = isTyping(e.target)
       for (const sc of KEYMAP) {
         if (!sc.match || !sc.run || !sc.match(e)) continue
         if (!sc.global && (modal || typing || s.view !== 'chart')) return
-        if (sc.global && modal && sc.id !== 'sheet') return
+        if (sc.global && (sc.id === 'scan' ? other : modal) && sc.id !== 'sheet') return
         if (sc.id === 'sheet' && s.searchOpen) return
         if ((sc.id === 'next' || sc.id === 'prev') && e.key === ' ' && ownsSpace(e.target)) return
         e.preventDefault()
@@ -182,7 +189,7 @@ export function GlobalKeys({ meta }: { meta: Meta }) {
   return (
     <>
       <Prompts meta={meta} />
-      <div className="toast" role="status" aria-live="polite" data-on={!!text}>{text}</div>
+      <div className="toast" role="status" aria-live="polite" data-on={!!text}>{text || last.current}</div>
     </>
   )
 }

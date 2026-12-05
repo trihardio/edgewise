@@ -61,3 +61,7 @@ Change one thing at a time.
 - Swing size n: 5 to 3 gives more zones and more noise. 8 gives fewer and larger ones.
 - Stop: 2.0 ATR to 1.5 or 3.0. The note says the stop belongs outside the zone, not inside its noise.
 - RSI: set `min_score: 1` so `rsi(close,14) < 40` must hold, then try 30.
+
+## Concepts used (linked 2026-12-05)
+From the rules' DSL calls, joined to the concept library (`config/concepts.yaml`, `python -m edgewise concepts`).
+- `strategies/nasdaq-harmonic-prz-swing.yaml`: [[Time-Series Momentum]] · [[RSI]]

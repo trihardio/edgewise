@@ -123,3 +123,16 @@ def test_a_link_with_no_note_falls_back_to_a_strategy_yaml_of_that_name(tmp_path
     nodes, edges = _ids(atlas.build(tmp_path))
     assert tuple(sorted(("note:40-Backtests/2026-11-25 v2", "strategy:strategies/rsi-dip-v2.yaml"))) in edges
     assert nodes["note:40-Backtests/2026-11-25 v2"]["links"] == 1  # the embed added nothing
+
+
+def test_a_retired_version_or_labelled_run_links_to_its_strategy_family(tmp_path):
+    """Reports keep `strategy: [[X v2]]` after the v2 YAML is retired; the family note is the real link left."""
+    _repo(tmp_path)
+    _w(tmp_path, "vault/40-Backtests/old.md", '---\nstrategy: "[[RSI Dip v3]]"\n---\n')
+    _w(tmp_path, "vault/40-Backtests/run.md", '---\nstrategy: "[[RSI Dip v4 (round 6 F1)]]"\n---\n')
+    _w(tmp_path, "vault/40-Backtests/gone.md", '---\nstrategy: "[[Nothing v2]]"\n---\n')
+    nodes, edges = _ids(atlas.build(tmp_path))
+    fam = "note:10-Strategies/Strategies/RSI Dip"
+    assert tuple(sorted(("note:40-Backtests/old", fam))) in edges
+    assert tuple(sorted(("note:40-Backtests/run", fam))) in edges
+    assert nodes["note:40-Backtests/gone"]["links"] == 0  # no family either: it stays loose, which is the truth

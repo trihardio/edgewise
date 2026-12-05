@@ -1,0 +1,49 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# STRATEGY: Crypto Basis Fade v1 (crypto, short only, daily, swing), round 7 basis search, finalist 1
+# Built 2026-12-05 in crypto round 7 (vault/30-Research/2026-12-04 Crypto strategies round 7, new sources.md).
+# Idea: a coin that ran up more than 15% in a week while its perp trades at a premium over the index (longs crowded and
+# paying up) during a BTC downtrend gives the run back. Needs the NEW DSL input basis(n) (scripts/research/crypto_round7/
+# basis/lib.py docstring); basis(1 / 24) = the premium of the last closed hour, in %.
+# Generated on 2020-01 to 2022-06 only; picked on 2022-08 to 2024-06 (never 2024-07 on).
+# Test universe: point-in-time top 250 coins by 30-day spot volume, delisted coins included.
+# Signals on bar CLOSE, fill at NEXT bar's OPEN.
+# ─────────────────────────────────────────────────────────────────────────────
+name: Crypto Basis Fade v1 (round 7 F1)
+summary: Binance coins on the daily chart, short only. Short after a day that closes more than 15% above its close a week earlier while the coin's perpetual premium over its index in the day's last hour
+  is above 0.1% and BTC closes at or below its 50-day average. Stop 2.5 ATR above the entry; target 2R; half is closed at 1R and the stop moves to break-even; exit after 7 days.
+status: idea
+kind: swing
+market: crypto
+crypto_tier: alts
+symbols:
+- BINANCE:BTCUSDT
+- BINANCE:ETHUSDT
+- BINANCE:SOLUSDT
+timeframe: 1d
+start: '2018-01-01'
+end: null
+long: null
+short:
+  rules:
+  - basis(1 / 24) > 0.1
+  - roc(close, 7) > 15
+  - btc('close <= sma(close, 50)')
+exit:
+  stop:
+    type: atr
+    length: 14
+    mult: 2.5
+  target:
+    type: rr
+    value: 2.0
+  time_stop_bars: 7
+  manage:
+    partials:
+    - at_r: 1.0
+      pct: 50
+    breakeven_at_r: 1.0
+risk:
+  initial_equity: 10000
+  risk_per_trade_pct: 1.0
+  max_position_pct: 20
+costs: market

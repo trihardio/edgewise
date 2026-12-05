@@ -43,15 +43,18 @@
 /* run bar: one toolbar row where the window allows */
 .tests-run {
   display: grid; gap: var(--s2) var(--s3); align-items: end;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.5fr) 84px 116px 80px auto;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1.3fr) 72px 120px 92px auto; /* a symbol must show whole; a long strategy name ends in an ellipsis */
   padding: var(--s3) var(--s4);
 }
 .tests-f-sym > label { font-size: var(--text-xs); color: var(--mute); }
 .btn.tests-go { height: 34px; }
+.tests-run > *, .tests-run .field { min-width: 0; }
+.tests-run .field { grid-template-columns: minmax(0, 1fr); } /* a long strategy name is cut with an ellipsis, it does not push the symbol field over */
+.tests-run-msg-wrap { grid-column: 1 / -1; }
 .tests-run-msg { grid-column: 1 / -1; line-height: 1.5; user-select: text; }
 .tests-run-msg[role='alert'] { color: var(--down); }
 .tests-pane > .tests-run-msg { padding: 0 var(--s4) var(--s3); }
-@media (max-width: 1599px) {
+@container tt-mid (max-width: 780px) {
   /* two rows on a six-column grid: names get half the bar each; the short fields and the button share the second row */
   .tests-run {
     grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -77,9 +80,7 @@
 .tests-id span { font-size: var(--text-sm); }
 .tests-id-line { display: flex; align-items: center; gap: var(--s2); }
 .tests-head .seal-lg + div { flex: none; }
-.tests-fig { flex: none; margin-left: auto; display: grid; justify-items: end; gap: 6px; text-align: right; }
-.tests-fig .mute { font-size: var(--text-sm); }
-.tests-tag { flex: none; font-size: var(--text-xs); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; padding: 1px 5px; border: 1px solid var(--line-strong); border-radius: 3px; color: var(--text-2); }
+.tests-tag { flex: none; font-size: var(--text-xs); font-weight: 600; padding: 1px 6px; border: 1px solid var(--line-strong); border-radius: 3px; color: var(--text-2); }
 .tests-tag[data-synthetic='true'] { background: var(--active); color: var(--text-1); }
 
 /* tabs: Overview | Performance summary | List of trades */
@@ -116,7 +117,9 @@
 .table.tests-trades th:last-child, .table.tests-trades td:last-child { padding-right: var(--s4); }
 .table.tests-trades td, .table.tests-trades th { white-space: nowrap; }
 .tests-sort { font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; display: inline-flex; gap: 4px; align-items: baseline; padding: 2px 0; }
+.tests-sort { transition: color var(--fast) var(--ease); }
 .tests-sort:hover { color: var(--text-1); }
+.tests-sort:active { color: var(--accent); }
 .tests-sort-dir { font-size: var(--text-xs); color: var(--accent); }
 .tests-path { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 @media (max-width: 1240px) {
@@ -136,7 +139,9 @@
 .mc { display: flex; flex-direction: column; min-width: 0; container-type: inline-size; }
 .mc-bar-top { display: flex; align-items: center; justify-content: space-between; gap: var(--s4); padding: var(--s2) var(--s4); border-bottom: 1px solid var(--line); flex-wrap: wrap; }
 .mc-ctl { display: flex; align-items: center; gap: var(--s2) var(--s4); flex-wrap: wrap; }
-.mc-toggle { display: inline-flex; align-items: center; gap: var(--s2); font-size: var(--text-xs); color: var(--text-2); cursor: pointer; }
+.mc-toggle { display: inline-flex; align-items: center; gap: var(--s2); font-size: var(--text-xs); color: var(--text-2); cursor: pointer; transition: color var(--fast) var(--ease); }
+.mc-toggle:hover { color: var(--text-1); }
+.mc-toggle input { accent-color: var(--accent); }
 .mc-toggle:has(:disabled) { cursor: not-allowed; opacity: 0.6; }
 .mc-legend { display: flex; align-items: center; gap: 6px var(--s3); font-size: var(--text-xs); flex-wrap: wrap; }
 .mc-key { display: inline-block; width: 14px; height: 2px; margin-right: -2px; }
@@ -159,7 +164,7 @@
 }
 .mc-fig { margin: 0; min-width: 0; }
 .mc-fig figcaption { display: grid; gap: 2px; margin-bottom: var(--s2); }
-.mc-title { font-size: var(--text-xs); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-2); }
+.mc-title { font-size: var(--text-sm); font-weight: 600; color: var(--text-2); }
 .mc-sub { display: grid; gap: 2px; margin-top: var(--s2); font: 400 var(--text-xs) / 1.5 var(--font-mono); color: var(--faint); }
 .mc-readout { font-size: var(--text-xs); color: var(--text-2); min-height: 16px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .mc-readout b { color: var(--text-1); font-weight: 600; }
@@ -216,5 +221,37 @@
 .mc-note { padding: 0 var(--s4) var(--s4); font-size: var(--text-xs); line-height: 1.55; max-width: 110ch; }
 .mc-note code { font-family: var(--font-mono); color: var(--text-2); }
 .mc-note b { color: var(--text-1); }
-.mc > .more { padding: 0 var(--s4) var(--s4); }
+.mc-body { display: flex; flex-direction: column; min-width: 0; }
+.mc-body > .more { padding: 0 var(--s4) var(--s4); }
 .more-body .mc-note { padding: 0; max-width: none; }
+
+/* ── Strategy Tester page (D-134): list | strategy and result | rules and gates, in the centred column ───────── */
+.page-body.tt-fill { overflow: hidden; grid-template-rows: minmax(0, 1fr); align-content: stretch; padding-bottom: var(--s3); }
+.tt-grid { display: grid; gap: var(--s3); grid-template-columns: minmax(240px, 280px) minmax(0, 1fr) minmax(280px, 330px); height: 100%; min-height: 0; }
+@media (max-width: 1440px) { .tt-grid { grid-template-columns: 240px minmax(0, 1fr) 270px; } .tt-opt { display: none; } }
+.tt-left { display: grid; grid-template-rows: minmax(0, 1fr) fit-content(40%); gap: var(--s3); min-height: 0; } /* saved tests take what they need, up to 40%; the strategies get the rest */
+.tt-list, .tt-saved-panel, .tt-side, .tt-mid { overflow-y: auto; }
+.tt-list .panel-head, .tt-saved-panel .panel-head { position: sticky; top: 0; z-index: 1; background: var(--bg); }
+.tt-sub { align-items: center; }
+.tt-sub .tt-push { margin-left: auto; }
+.tt-side { padding-bottom: var(--s4); }
+.tt-side .sx-tabs { background: var(--bg); }
+.tt-side section { border-bottom: 1px solid var(--line); padding-bottom: var(--s3); }
+.tt-side section:last-child { border-bottom: 0; }
+.tt-side .sx-head { padding-top: var(--s3); }
+
+/* centre: the strategy and its run row on top, then the result (verdict and tiles first, tabs under them) */
+.tt-mid { display: flex; flex-direction: column; container: tt-mid / inline-size; }
+.tt-mid > .panel-head { flex: none; }
+.tt-top { flex: none; border-bottom: 1px solid var(--line-strong); }
+.tt-top .tests-run { padding: var(--s2) var(--s3) var(--s3); }
+.tt-top .tests-run-msg { padding: 0 var(--s3) var(--s3); }
+.tt-result { flex: 1 0 440px; min-height: 0; }
+.tests-head.tt-lead { display: grid; grid-template-columns: minmax(200px, 270px) minmax(0, 1fr); align-items: center; gap: var(--s4); padding: var(--s3); }
+.tt-verdict { display: grid; gap: var(--s3); min-width: 0; }
+.tt-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.tt-tiles .tile > b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tt-tiles .tile:first-child { border-color: var(--line-hover); }
+@container tt-mid (max-width: 640px) { .tests-head.tt-lead { grid-template-columns: minmax(0, 1fr); } }
+.tt-figs { min-width: 0; display: grid; gap: var(--s1); }
+.tt-cap { font-size: var(--text-xs); color: var(--mute); }

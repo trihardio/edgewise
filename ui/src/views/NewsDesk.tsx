@@ -1,13 +1,15 @@
 // The News Desk bot as a popup on the News screen, only on a click (it uses Rassam's Claude plan, so the forecast shows
 // before Start). With a stock searched: one button researches its news over the chosen range, and the suggestions come
 // from its headlines. Without one: market-wide suggestions. Runs live in the Desk's store, so the Desk lists them too.
-import { Newspaper, Search, X } from 'lucide-react'
-import { useState } from 'react'
+import { ArrowRight, Newspaper, Search, X } from 'lucide-react'
+import { useRef, useState } from 'react'
 import { api, useQuery, type NewsSearch } from '../api'
 import { Dialog } from '../chart/Dialog'
 import { startRun } from '../desk/runs'
 import { tickerOf } from '../lib/format'
+import { Collapse } from '../components/ui'
 import { BotRun } from '../tester/BotRun'
+import { useDialogExit } from '../tester/useDialogExit'
 
 const BOT = 'news'
 const FORECAST = 'Runs the News Desk on your Claude plan: a Haiku lead and Haiku helpers (collector, impact scorer, '
@@ -33,13 +35,16 @@ function suggestions(symbol: string, days: string, data: NewsSearch | undefined)
   return out.slice(0, 4)
 }
 
-export function NewsDesk({ symbol, hours, days, onClose }: { symbol: string; hours: number; days: string; onClose: () => void }) {
+export function NewsDesk({ symbol, hours, days, onClose: leave }: { symbol: string; hours: number; days: string; onClose: () => void }) {
+  const [open, onClose] = useDialogExit(leave)
   const bots = useQuery('bots', api.bots)
   const data = useQuery<NewsSearch>(symbol ? `news-search:${symbol}:${hours}` : null, () => api.newsSearch(symbol, hours)).data
   const [text, setText] = useState('')
   const [pending, setPending] = useState<string | null>(null) // the task waiting for Start
   const [run, setRun] = useState<number | null>(lastRun)
   const [error, setError] = useState<string | null>(null)
+  const lastPending = useRef('')
+  if (pending) lastPending.current = pending // the confirmation keeps its words while it folds shut
   const scope = symbol ? `scope: symbol ${symbol}, lookback ${Math.max(1, Math.round(hours / 24))} days` : 'scope: market, lookback 24h'
   const ask = (q: string) => { if (q.trim().length >= 6) setPending(`News research, ${scope}. ${q.trim()}`) }
 
@@ -51,7 +56,7 @@ export function NewsDesk({ symbol, hours, days, onClose }: { symbol: string; hou
   }
 
   return (
-    <Dialog open onClose={onClose} label="News Desk" className="nwd">
+    <Dialog open={open} onClose={onClose} label="News Desk" className="nwd">
       <header className="nwd-head">
         <h2><Newspaper size={17} strokeWidth={1.7} aria-hidden="true" />News Desk</h2>
         <span className="nwd-scope num">{symbol ? `${tickerOf(symbol)} · last ${days}` : 'Market-wide'}</span>
@@ -71,19 +76,19 @@ export function NewsDesk({ symbol, hours, days, onClose }: { symbol: string; hou
         </form>
         <ul className="nwd-sugg" aria-label="Suggestions">
           {suggestions(symbol, days, data).map((s) => (
-            <li key={s}><button type="button" onClick={() => setText(s)} title={s}>{s}</button></li>
+            <li key={s}><button type="button" onClick={() => setText(s)} title={s}><ArrowRight size={12} strokeWidth={1.8} aria-hidden="true" /><span>{s}</span></button></li>
           ))}
         </ul>
-        {pending && (
+        <Collapse open={pending !== null}>
           <div className="ts-confirm" role="group" aria-label="Start the News Desk">
             <p>{FORECAST}</p>
-            <p className="mute selectable nwd-task">{pending}</p>
+            <p className="mute selectable nwd-task">{pending ?? lastPending.current}</p>
             <div className="ts-actions">
               <button type="button" className="btn btn-primary btn-sm" onClick={start}>Start</button>
               <button type="button" className="btn btn-quiet btn-sm" onClick={() => setPending(null)}>Cancel</button>
             </div>
           </div>
-        )}
+        </Collapse>
         {error && <p role="alert" className="ts-err">{error}</p>}
         {run !== null && <BotRun key={run} runKey={run} bots={bots.data?.bots} />}
       </div>

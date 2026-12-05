@@ -89,7 +89,8 @@ plus the next estimate. 404 for a symbol with no source, 502 when the provider f
 
 ### `GET /api/strategies`
 One row per `strategies/**/*.yaml` (files starting with `_` and unreadable files are skipped), sorted by path. No
-backtest runs and no network: it reads the YAML files, the vault notes and the saved results.
+backtest runs and no network: it reads the YAML files, the vault notes and the saved results. The example names
+(ICT Silver Bullet, BTCUSDT 15m) are illustrative: no kept strategy has that data, and failed strategies are archived.
 
 ```json
 {"strategies": [{"path": "strategies/ict-silver-bullet-v2.yaml", "name": "ICT Silver Bullet v2",
@@ -277,8 +278,12 @@ single backtest's (`oos`, last share of each stock's bars). A bar still forming 
 ```
 `spec` is checked like `POST /api/backtests`. `mode` is `swing` or `intraday` (422 otherwise). `universe` is `lq45`
 (default, IDX, `config/universe/lq45.csv`), `idx_all` (every Jakarta-listed stock on Yahoo's screener, about 840, the
-IDX Brief's weekly cached list; illiquid names included) or `ndx100` (NASDAQ, 101 rows, `config/universe/ndx100.csv`, refreshed by
-`scripts/update_universe.py`); `symbols`, when given, wins: a list of `IDX:XXXX` or `NASDAQ:XXXX`, upper-cased and
+IDX Brief's weekly cached list; illiquid names included), `ndx100` (NASDAQ, 101 rows, `config/universe/ndx100.csv`, refreshed by
+`scripts/update_universe.py`), or crypto: `binance_top` (40 most traded Binance spot coins), `binance_all` / `bybit_all`
+(every live coin USDT perpetual on the venue, about 500 each, `BINANCE:XXXUSDT.P` / `BYBIT:XXXUSDT.P`, Bybit's stock,
+ETF, commodity and FX contracts left out; `data/crypto_universe.perps`, cached a week). A coin runs on its strategy's own
+bars, long and short, with funding charged; the mode sets the start and the holding caps (calendar days, coins trade
+every day). `symbols`, when given, wins: a list of `IDX:XXXX`, `NASDAQ:XXXX`, `BINANCE:`/`BYBIT:` coins, upper-cased and
 de-duplicated, one market only, at most 60 (400 on a bad symbol, a mixed list, an empty list or more than 60). `start` (`YYYY-MM-DD`) defaults to
 2018-01-01 for swing and to 720 days ago for intraday; an older intraday `start` is clamped to 720 days because Yahoo
 serves about 730 days of 1h bars. The spec's own `start` is not used. `oos` is in (0, 1), default 0.3.
@@ -387,6 +392,126 @@ rejected with 422.
 Status codes: 422 for bad input (including unsupported symbol prefixes; `CSV:` is refused), 400 for
 a bad strategy path or a broken strategy file, 404 for an unknown backtest id or bot, 502 when a data
 provider fails, 504 when a bot run passes 30 minutes.
+
+### Insider, live on-chain feeds: `GET /api/onchain?watch=true|false`
+The Insider screen (D-167; `src/edgewise/data/onchain/`, settings `config/onchain.yaml`, vault "On-chain Data Sources").
+Free public sources, no keys, no AI. A read with `watch=true` (the default) starts the live feeds, which stop
+`watch_minutes` (10) after the last such read; `watch=false` only reads (the hub's tile).
+- `sources[]`: `{id, name, via, status: idle|connecting|live|down, last (unix s), note, count}` for `btc_mempool`
+  (blockchain.com socket), `btc_blocks` (mempool.space socket), `eth` (public node), `hyperliquid`, `binance`, `stables`.
+- `btc[]`, `eth[]` (newest first, at most 120 each; `counts` has the 24 h totals): `{chain, asset, id, log?, seen,
+  status: observed|confirmed, block, amount, usd, from, to, shape, flow, ex_in, ex_out, risk}`. `amount` for Bitcoin is
+  BTC moved, change back to an input address excluded; ETH, USDT and USDC rows are $5M or more. `from`/`to`:
+  `{addr, owner, kind, learned, n, times}` (`times` = moves by that wallet in 24 h). `shape`: transfer, consolidation,
+  batch, coinjoin, mint, burn. `flow`: to exchange, from exchange, exchange to exchange, internal, or null.
+- `flows{asset}`: `{in, out, net, moved, labelled, n}` over the rows (labelled = moved amount with any label).
+- `smart`: Hyperliquid top traders `{at, traders, coins[{coin, long_usd, short_usd, n_long, n_short, net_usd}],
+  biggest[], net_usd}`; `smart_events[]`: positions opened, closed, flipped, added or cut by $250k or more.
+- `crowd[]`: Binance `{coin, top_long, top_long_day, accounts_long, accounts_long_day, taker, at}`; `stables`:
+  `{assets[{symbol, supply, d1, d7}], total}`; `blocks[]`; `price{BTC, ETH}`.
+- `core`: the neural core `{desks[{id, name, events}], assets[{id, events}], links[{desk, asset, n}]}`: events seen in
+  24 h by desk (whale, exchange, stables, smart, risk) and asset.
+- `labels`: `{wallets, kinds, learned, commit, fetched, packs}`; `config`: `{btc_min, usd_min, watch_minutes, keep_hours}`.
+CLI for the bots: `python -m edgewise onchain transfers|flows|smart|stables|crowd|labels [--asset X] [--hours 24]`.
+
+### Forward-testing bot: `GET /api/forward-bot?market=`, `PUT /api/forward-bot?market=` `{"running"?, "every_min"?, "kinds"?}`
+`market`: `crypto` (the default) or `idx`; any other is a 422. Each market is its own bot with its own play, pause,
+schedule and checks; the answer carries `market`, and `open` counts only that market's bot trades. The IDX bot (D-163)
+trades in the paper ledger's IDX account, picks with `agents/screener/subagents/forward-picker-idx.md`, has no minimum
+reward:risk (`forward_bot.idx`), no limit plans and no market read, and checks only on weekdays 09:00 to 17:00 Jakarta
+(`next_at` moves to the next open hour; holidays are not known). Everything below holds for both unless it says crypto.
+Crypto, paper only (`src/edgewise/forwardtest/bot.py`, D-124). While it plays, every 30 or 60 minutes it runs a new
+Screener scan for each kind (never an earlier one, D-126), an agent
+(`agents/screener/subagents/forward-picker.md`, at most one Claude call a check) picks, and the code sizes and places
+paper orders. `GET` changes nothing: `stage` (paused, waiting, scanning, picking or placing), `next_at`, the calls a day
+and today, the risk % for each size and its cap, the bot's open trades, and its last 20 checks with every pick. `PUT`
+changes only what it is given (`every_min` 30 or 60; `kinds` intraday, swing or both) and returns the same. Setting
+`running` to true starts the AI calls. Setting it to false stops new orders, even in the middle of a check. Limits:
+`config/screener.yaml → forward_bot`, and risk per trade never above `config/risk.yaml`. Its trades run their
+strategy's own exits (see Paper broker). It never offers the agent a watch-only setup or one whose coin-size group
+failed (`size_test.result` failed, D-128). Rassam's Paper buttons can still open both. It also offers limit plans: the
+best `limit_offer` of each kind per candle, always at the low size, as limit orders at their own prices until they
+expire (D-133). With no candidate of either sort, it calls no agent. Each check in `runs` has `scans`, one for each kind:
+`scanned`, `universe`, `strategies`, `fired`, `offered`, `dropped` (why setups were left out, with counts), `plans` and
+`plans_offered`, or just `error` if that scan failed. Each pick has `order` (market or limit) and `price` (the limit).
+
+### Crypto brief: `GET /api/crypto-brief?key=`, `POST /api/crypto-brief`
+What the next 4 hours may do, and whether Bitcoin and alts are bull, bear or mixed. Rules on free data, no AI
+(`src/edgewise/brief/crypto.py` and `crypto_hourly.py`, settings in `config/crypto_brief.yaml`, D-124 and D-132).
+`GET` returns `{brief, keys}`: the newest brief, or the one named by `key`. `brief` is null when there is none.
+- **Hourly** (`live: true`): made a minute after every 1h close while the app runs, from candles closed by then (`as_of`).
+  The key is that close in Kuala Lumpur time, `YYYY-MM-DDTHH00`. Kept for 72 hours. `POST` makes the current hour's again
+  (about 10 seconds, up to a minute). Older keys that don't end in `00` were made on request before briefs were hourly.
+- **Daily** (`live: false`, key `YYYY-MM-DD`): closed daily candles only, at 00:05 UTC (08:05 Kuala Lumpur), no forecast.
+
+`forecast` (null on daily briefs, or when it could not be made, with the reason in `errors`) has `as_of`, `price`
+(Binance perp), `trained_to`, `candles` (the last 24 closed 1h candles: time, open, high, low, close) and
+`sides.btc` / `sides.alts`. A side can be missing. Its `hours` list has, for each `h` (1 to 4):
+- `p_up`: the chance the close is above the last one. `call`: `up` at 55% or more, `down` at 45% or less, otherwise null.
+- `close`, and for Bitcoin `high` and `low`: the 10% and 90% points, in % from the last close.
+- `test`: the hit rates on 2024-01 to 2026-10 (`hit`, against the best simple rule's `rule_hit`, and the 2026 figures).
+
+`record` is the live 1h score (`n`, `hit_pct`, `calls`, `calls_hit_pct`, `band_pct`), null until one is scored. It comes from
+`data/crypto-forecasts.csv`, where each forecast is kept as first made. The forecast never picks or sizes a trade.
+Each side's verdict has its groups and checks, the case against, what would flip it, and how past verdicts did.
+
+### Forward-test brief: `GET /api/forward/briefs`, `GET /api/forward/brief?period=day|week&key=&refresh=`
+The paper account's day or week, judged by plain rules (`src/edgewise/forwardtest/brief.py`, no AI). `briefs` lists the
+finished ones (`data/forwardtest/`, written within five minutes of midnight in the display timezone, or when the app next
+opens, up to a week back) and the `current` keys. `brief` returns the saved one, or works out the running day or week
+(kept for two minutes; `refresh=1` forces it). Limit trades are judged apart from market trades (`order`), never
+against a backtest, with `fills` (filled, expired, target, cancelled, fill_pct, per_order_r: each expired or
+target-first order counts as 0R). A strategy entered on a buy stop stays in the market group and against its backtest, with `stop_fills` (same keys: how many of its buy stops filled, ran out or were cancelled; null when it has none). `unfilled` lists the period's limit orders that never filled. Keys look like `2026-11-29` and `2026-W48`; 404 when no paper trade was
+open and no limit order ended unfilled in the period, 422 for a bad key.
+
+### Paper broker: `GET /api/paper`, `POST /api/paper/orders`, `DELETE /api/paper/orders/{id}`, `POST /api/paper/positions/{id}/close`, `POST /api/paper/positions/{id}/reverse`, `PATCH /api/paper/positions/{id}`
+Edgewise's own paper broker (`src/edgewise/forwardtest/broker.py`). Paper only: nothing reaches an exchange. The ledger
+is `data/portfolio/paper.json` (git-ignored; delete it to start over). Starting cash per market comes from
+`config/screener.yaml → hunter.paper_equity`.
+
+- `GET /api/paper` walks every pending order and open position through the bars since its last check (1m under 4 days,
+  then 5m, then 1h), then returns `{as_of, accounts: {market: {start, realized, peak, equity, open_pnl, trades, wins,
+  currency}}, positions, orders, trades (newest 50), errors: {symbol: message}}`.
+- `POST /api/paper/orders` body `{"symbol": "IDX:BBRI", "side": "long", "type": "limit", "price": 4300, "stop": 4200,
+  "target": 4500}`. `type` is `market` (fills at the next 1m bar's open), `limit` or `stop`; `price` only for the last
+  two. Size comes from `portfolio.risk.plan`; the order must then pass the per-trade checks in
+  `config/risk.yaml` except the minimum reward:risk (D-108), and fit the account, counting open positions and pending
+  orders. No portfolio limits apply. Returns `{ok, order, checks}`; `ok: false` means a
+  limit refused it and nothing was queued. 422 on bad input: off the IDX tick, or a limit/stop that would fill at once.
+- `POST /api/paper/setups` body `{"items": [{"symbol", "spec", "side", "order"}], "job_id": "<scan id or null>"}` (1 to 60
+  items): the Screener popup's Paper buttons. `order` is `market` (default: a market order at the setup's stop and
+  target, with the strategy's own exits below) or `limit` (the setup's limit plan; or a coin's own plan, with `spec` `limit:intraday` or `limit:swing` and the
+  scan's `job_id`). Every price is read from the saved scan, never from the request, and the setup stays on the trade. A
+  limit plan that has run out is refused. A `market` item whose strategy enters on a buy stop (`entry.stop`, D-165:
+  the saved scan's `plan.entry_stop`) is placed as a stop order at `plan.entry` instead, live for its sessions; one
+  already traded through goes in at market, and one whose sessions have passed is refused. Returns `{results: [{symbol, side, spec, ok,
+  error, refused: [check]}]}` in the same order; one refusal never stops the rest.
+- A market order from a setup runs its strategy's own exits (D-128), as in the backtest: the exit rule (`exit_when` /
+  `exit_short_when`), early profit, time limits (the strategy's own and the batch tests' holding limits), partial
+  take-profits, break-even, SL+ and the trailing stop. Rules checked at a candle's close (exit rule, early profit, time
+  limits, and the moves of the stop) act on the strategy's own candles, from the next paper bar; stops, targets and
+  partials use the paper bars (1m at first). A strategy without a target gives the trade none (`target` null): only
+  the stop, its exits or the Close button end it. It used to be sold at 2R.
+- The stop and target keep their planned distances from the actual fill, and the size uses the same distance. The order
+  is refused (`error`: "Too late") when the price is 0.25R or more from the planned entry, past it or back towards the
+  stop (`config/screener.yaml → forward_bot.late_r`).
+- Each such trade keeps a copy of its strategy's file next to the ledger (`data/portfolio/paper-specs/`, `exits`), so
+  editing or deleting the strategy never changes it. A setup of a deleted strategy is refused. Limit orders, hand-made
+  orders, reversals and trades opened before D-128 have no strategy exits: one stop and one target. The all-coins
+  limit plans (`limit:intraday`, `limit:swing`) have no strategy. A closed trade's `reason` is `stop`, `target`,
+  `manual`, `exit_rule`, `early_profit`, `time_stop` or `soft_time_stop`.
+- A Screener limit order has `expires` (unix seconds). It ends unfilled then, or once a closed bar reaches its target
+  first; the ledger's `unfilled` list keeps these and the cancelled ones for the brief. Hand-placed orders never expire.
+- Each order, position and trade carries `setup` (`how`: recorded, matched or possible; `strategy`, `spec`, `tf`,
+  `grade`, `watch_only`, `size_test`; null when unknown). See `src/edgewise/forwardtest/setups.py`.
+- `DELETE /api/paper/orders/{id}` cancels a pending order. `POST /api/paper/positions/{id}/close` exits at the next bar's
+  open. `POST /api/paper/positions/{id}/reverse` does that and opens the opposite side at the same open, sized and
+  checked like any order (same answer as `POST /api/paper/orders`), with the first stop and target distances mirrored.
+- `PATCH /api/paper/positions/{id}` body `{"stop": 4250}` and/or `{"target": 4600}` moves the stop or target; each must
+  stay on its side of the last price. 404 when the order or position is gone.
+
+Fills: bars that start after the order only; stop checked before target (and partials) on every bar, and only the stop
+on the fill bar; fees per side, slippage on market and stop fills, IDX ticks against the trader, perp funding per 8 hours.
 
 ### `GET /api/bots`
 ```json
@@ -531,7 +656,34 @@ The workflow map's editor (`src/edgewise/core/agent_files.py`). Only `agents/**/
 registry gains no new error (else 422 with `detail.errors`, and the file is restored). After a save it rebuilds the
 Agent Map note and the Agent Canvas, returning `{path, hash, warnings}`.
 
-### `GET /api/screener?group=crypto|idx|us&venue=binance|bybit`
+### `POST /api/screener/scan` · `GET /api/screener/scan/{job_id}` · `GET /api/screener/scan?market=&kind=&venue=`
+The Screener popup's Run (`src/edgewise/screener/scan.py`, no AI, free data). POST `{"market": "idx|us|crypto",
+"kind": "intraday|swing", "venue": "all|binance|bybit"}` (default `all`: Binance and Bybit, each coin once) starts a scan in its own process and returns `{"job_id"}`; a scan of
+the same market, kind and venue still running is reused. GET by id returns the job: `status` (queued, running, done,
+error), `progress` `{done, total, stage}`, and when done `result`: `{market, kind, venue, as_of, what, scanned,
+universe, matches, min_share, strategies: [{spec, name, tf, grade}], note, errors, rows}`. Each row: `symbol, name, side,
+strategy, spec, strategy_grade, tf, fired, share, met, total, missing, plan {entry, stop, targets, target_note, atr_pct,
+value_traded}, hold, flags, pump, bar_time, grade, score, risk, rr, why`, and for crypto `venues` (the exchanges that list the
+coin), `watch_only` and `size_test`: how the strategy did on coins of this size, from the `coin_ranks` of its file
+(`docs/strategy-dsl.md`), or null when it has none. It is `{rank, first, to, result, trades, win_pct, breakeven_pct,
+avg_r, avg_r_without_best_3, period}`; `rank` is the coin's 30-day volume rank among Binance perpetuals (null for a coin only on Bybit), and
+`result` is `supported`, `failed`, `unknown` (a rank no group covers is just `{rank, result: "unknown"}`) or `unavailable` (Binance
+candles are missing from this scan, so the coin could be in another group; the bot skips it). A
+`failed` group caps the trade grade at D. When no crypto strategy of that kind is live, `result.watch_only` is true, the best retired ones are
+used, rows are capped at D and never alert, and `watch_why` says why. With none at all (crypto intraday may have
+none for now), `rows` is empty and `note` says so; the scan still checks every coin. Crypto scans also carry limit-entry plans
+(`src/edgewise/screener/limits.py`, untested): `plan.limit` on each row (null when no level fits) and `coins`, one entry
+per coin: `{symbol, name, venues, tf, price, bar_time, long, short}`, each side a plan or null, with the counts in
+`coins_note`. A plan has `entry, stop, targets, level, zone, rr, expires, size_pct, cost_r, thesis, invalidation,
+against`, plus `grade, score, risk, why, met, total, flags` on coins and `tps` on rows. A row needs at least 70% of one live
+strategy's entry rules and confluences on the last closed bar; `grade` and `risk` come from
+`src/edgewise/screener/tradegrade.py`. The GET with query parameters returns the newest job of that market and kind, or
+`null`. 400/422 on a bad market, kind or venue; 404 for an unknown job.
+
+### `GET /api/screener?group=crypto|idx|us&venue=all|binance|bybit`
+Crypto defaults to `all`: one row per coin with `venues`, `listed` (coins per venue) and `missing_venues`. A coin on both
+keeps Binance's symbol and numbers (Bybit's when Binance had no trades); they are never added up.
+
 The Screener screen's table (`src/edgewise/screener/`, UI `ui/src/views/ScreenerView.tsx`), in the shape of Orion
 Terminal's. Free public data only. Built on demand and then served stale-while-revalidate: the first request waits
 (crypto about 30 s, S&P 500 up to a minute), later ones answer at once and start one background rebuild when the
@@ -639,6 +791,30 @@ The same data is available from the CLI as `python -m edgewise pack SYMBOL [--fu
  "verdict": {"bias": "Constructive, conditional", "score": 8, "max": 10, "decision_level": 555, "risk_line": 434}}
 ```
 
+
+### `GET /api/coin/analysis?symbol=BINANCE:SOLUSDT[&refresh=1]`
+One Binance or Bybit coin for the Brief's Coin analysis tab (`src/edgewise/research/coin.py`, D-166): `summary`
+(bias, score, insights, what is wrong, what to do, what to watch, scenarios), `performance`, `derivatives` (funding,
+perp premium, taker-buy share; null with no Binance perpetual), `market` (Bitcoin against its 200-day and 50-day
+averages), `statistics`, `setups` (every crypto strategy that is not retired, `fired_long` / `fired_short`, plans from
+graded strategies only), `concepts` and `pack`. Closed daily bars only, free public data, no AI. Kept 5 minutes;
+`refresh=1` rebuilds. Stock and coin analysis builds run one at a time (a second request waits, then reads the first
+one's result if it is the same symbol). 422 for a symbol that is not a Binance or Bybit pair, 404 for a coin with under 30 daily bars.
+
+`concepts` (also on `GET /api/stock/analysis`) is the concept spine (`src/edgewise/research/concepts.py`): one row
+per idea in `config/concepts.yaml` with `states` (each `read:` expression on the last closed bar), `active`, `sides`,
+`evidence` (`verdict`, `note`, `quote`, `source`, `basis`, `rows`: what the vault notes state for this market, quoted word
+for word from `config/evidence.yaml`; several results that disagree give `mixed`, and `rows` keeps each one),
+`strategies` that use it with status and grade, `live`, `dropped` and `best_grade` (running strategies only).
+`also` lists the same kind of quoted result for this market where it is about no library idea (anomalies, macro,
+options, exits, sizing).
+
+### `GET /api/avgdown?symbol=IDX:BBRI&avg=4000&lots=10[&cancel=][&stages=50@3600][&targets=4200][&equity=][&gate=]`
+Average-down maths for one losing long on the last closed daily bar (`src/edgewise/portfolio/average_down.py`, the
+figures of `python -m edgewise avgdown`): `position`, `budget`, `stages`, `checks`, `move` (cut, add, trim, wait or
+hold), `why`, `bar`. `lots` are the market's lots (IDX: 100 shares); `shares` overrides. `stages` and `targets`
+repeat. The position is the caller's: nothing is guessed, saved or ordered. 422 with a plain sentence on bad input.
+
 ### `GET /api/brief/call` · `GET /api/brief/simulation?days=21`
 The IHSG direction call and the Monte Carlo market simulation (`src/edgewise/brief/predict.py`, Brief → IHSG call).
 No AI; Yahoo daily bars, cached on disk for 3 hours and in the API for 15 minutes; an unfinished daily bar is never used.
@@ -668,6 +844,16 @@ Everything in a brief was known at 16:30 Jakarta on its date: the same day's US 
 - `foreign`: foreign buy, sell and net from the exchange's daily summary (www.idx.id), in rupiah as shares × close
   (a proxy), 20 sessions of history and the top net buyers and sellers. `null` when those summaries are not loaded.
 - `breadth`: advancers, decliners, share above MA20 and MA50, value traded against its 20-session average.
+- The newest brief's picks are the Screener's own IDX scan (`pick_rules.source: "screener"`, D-113); replays of past
+  days use fired entries from graded strategies (`"strategies"`). Screener picks add `fired` (false = still setting up,
+  never counted in `live`), `met` / `total`, `analysis` (`verdict`, `needs`, `optional`, `wrong`, `reads`, `do`, `bar`)
+  and, for intraday, `chart` (hourly candles in Jakarta time). Daily picks use their `stocks` entry's chart. In the
+  newest brief, `status.validated` also needs at least one pick, every entry on, and every strategy graded A or B.
+- Screener picks also carry `fundamentals` (`research/fundamental.py`, D-159): `answer` (Yes / Partly / No / Not enough
+  data) with `score` (mean of 1-5 checks), `summary`, `outlook` (next months from the newest quarter against a year
+  earlier, next years from the fiscal-year record), `tiles`, `dims`, `flags`, `events`, `rules`, `note`, `sources`,
+  `errors`; or `{error}` when Yahoo has no statements. Today's statements, so replays of past days have none. A
+  reading aid: it never filters, ranks or sizes a pick (D-092).
 - `picks.intraday` / `picks.swing`: each with `plan` (entry reference = the close; the real entry is the next open,
   and `stop_dist` / `target_dist` move with it), lots and loss at the stop from `portfolio.risk.plan`, an estimate
   of the holding time, the thesis and the strongest case against.
@@ -750,6 +936,7 @@ plain numbers (2.5 = 2.5%). Code: `src/edgewise/quant/`.
 | `/api/quant/meta` | asset keys, COT markets, option underlyings, horizons | config in code | no |
 | `/api/quant/distribution?asset=NQ` | histogram of the last 1,500 daily returns, the matching normal curve, σ, skew, excess kurtosis, share beyond 2σ and 3σ, last day's percentile | Yahoo daily closes | 15 min |
 | `/api/quant/returns` | every asset's change over 1D, 1W, 1M, 3M, YTD, 1Y (calendar offsets back from its own last close) | Yahoo daily closes | 15 min |
+| `/api/quant/world-markets` | each economy's main stock index (38, `quant/data.py` MARKET_OF) over the same six horizons, rows keyed by ISO alpha-3 `country`; the World map's Markets layer | Yahoo daily closes | 15 min |
 | `/api/quant/seasonality?asset=ES&years=15` | average by month, month-by-year table, the average year against this year by day of year, weekday averages. `years` 5 to 40 | Yahoo daily closes | 15 min |
 | `/api/quant/cot` | speculators' net position, weekly change and 3-year COT index in 11 futures markets | CFTC public reporting (Socrata) | 6 h |
 | `/api/quant/cot/{key}` | every trader group in the Legacy report and in the market's second report (Traders in Financial Futures, or Disaggregated for gold, silver and oil), plus 156 weeks of net positions | CFTC | 6 h |
@@ -764,7 +951,7 @@ plain numbers (2.5 = 2.5%). Code: `src/edgewise/quant/`.
 | `/api/quant/meanrev?index=VIX` | Ornstein-Uhlenbeck fit on the log of VIX, VIX3M, VVIX or VXN: `half_life_days`, long-run `mean`, `z`, 2 years of `series`, the 63-session `forecast` (`mid`, `lo`, `hi` = 10th to 90th percentile) and `oos` (error in points against 'it stays where it is') | Cboe indices via Yahoo | 15 min |
 | `/api/quant/macro` | `items`: net liquidity, high-yield OAS, Baa spread, real 10-year yield, broad dollar, 10y-3m and 10y-2y slope, each as known on the day (publication lag applied) with `last`, `chg_4w`, `chg_13w`, 3-year `lo`/`hi`/`pos` and weekly `series` | FRED (12 h disk cache) | 1 h |
 | `/api/crypto/liquidations?symbol=BTCUSDT&days=30` | ESTIMATED liquidation map: `bins` (USD of longs / shorts per 0.1% price bin within ±10%), five largest `long_clusters` / `short_clusters` with `dist_pct`, `leverage` mix and `mm` assumed, last 288 five-minute `candles`. `symbol` = BTCUSDT, ETHUSDT or SOLUSDT; `days` 7–180 | Bybit public v5 API (5-min open interest and klines), cached in `data/cache/liq/` | 5 min |
-| `/api/quant/countries` | 8 annual indicators for 23 economies since 1995, as `series[iso3][key] = [[year, value], …]` | World Bank open data | 24 h |
+| `/api/quant/countries` | 8 annual indicators for 173 economies since 1995, as `series[iso3][key] = [[year, value], …]` | World Bank open data | 24 h |
 | `/api/quant/sectors` | IDX sectors: cap `weights` by year, `contribution` to the cap-weighted market return (`full`, each year, `last20`, `last60`, with a `market` total), `variance_share` per sector, `top_stocks` that move the index, `beta_updown`, `breadth` by sector, `validation` against the real IHSG. Descriptive, no forecast (vault: Sector Contribution) | www.idx.id daily files and company profiles (IDX-IC sector) | 15 min |
 | `/api/quant/calendar` | this week's releases: title, currency, time (unix s), impact, forecast, previous | Forex Factory weekly export | 1 h |
 

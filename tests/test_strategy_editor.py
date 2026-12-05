@@ -138,3 +138,21 @@ def test_cli_strategy_archive_moves_only_a_strategy_file(spec_file: Path, monkey
     out = json.loads(capsys.readouterr().out)
     assert not spec_file.exists() and Path(out["trash"]).read_text(encoding="utf-8") == GOOD
     assert [r["spec"] for r in editor.archive()] == ["strategies/zz-edit-test.yaml"]  # listed for restore in the Tester
+
+
+def test_archive_reads_the_strategy_names_once_not_once_per_archived_file(monkeypatch, tmp_path: Path):
+    """2026-12-05: 83 archived files each re-read every strategy YAML, so /api/strategies/archive took 7.8 s per Plan visit."""
+    import json
+
+    monkeypatch.setattr(editor, "TRASH", tmp_path)
+    specs = []
+    for k in range(3):
+        (tmp_path / f"zz-old{k}-20261125-10101{k}.yaml").write_text(GOOD.replace("Edit Me Test", f"ZZ Old {k}"), encoding="utf-8")
+        specs.append(f"strategies/zz-old{k}.yaml")
+    (tmp_path / "deleted.json").write_text(json.dumps(specs), encoding="utf-8")
+    calls = []
+    real = editor._names
+    monkeypatch.setattr(editor, "_names", lambda *a, **k: calls.append(1) or real(*a, **k))
+    rows = editor.archive()
+    assert len(rows) == 3 and all(r["blocked"] == [] for r in rows)
+    assert len(calls) == 1

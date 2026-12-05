@@ -44,6 +44,7 @@ test('bad JSON, a bad symbol or no block never throws', () => {
   assert.equal(bad.body, 'Text')
   assert.deepEqual(parseAnswer('Just text'), { body: 'Just text', report: null })
   assert.equal(toReport({ chart: { symbol: 'CSV:/etc/passwd x', tf: '4h' } }).chart, undefined)
+  assert.equal(toReport({ chart: { symbol: 'BINANCE:哈基米USDT.P', tf: '4h' } }).chart?.symbol, 'BINANCE:哈基米USDT.P')
   assert.equal(toReport({ chart: { symbol: 'BINANCE:BTCUSDT', tf: '3m' } }).chart, undefined)
   assert.throws(() => toReport([1, 2]))
 })
@@ -90,4 +91,25 @@ test('markdown: tables, nested lists with a tail, notes and rules', () => {
 test('futures symbols with "!" pass the symbol check (COMEX:GC1!)', () => {
   assert.deepEqual(toReport({ research: { symbol: 'COMEX:GC1!' } }).research, { symbol: 'COMEX:GC1!' })
   assert.equal(toReport({ chart: { symbol: 'NYMEX:CL1!', tf: '1h' } }).chart?.symbol, 'NYMEX:CL1!')
+})
+
+test('the written answer as graphics: grades, cases, valuation, timeline keep valid fields only', () => {
+  const r = toReport({
+    grades: [{ label: 'Margin', grade: 'falling', tone: 'bad', note: '26.7% to 3.9%' }, { label: 'No grade' }, { label: 'Flow', grade: 'weak', tone: 'odd' }],
+    cases: { bull: [{ point: 'Cash covers the 2027 bonds', value: '213.7%' }, { value: 'no point' }], bear: 'not a list' },
+    valuation: { price: 176, fair: -5, items: [{ label: 'P/B 0.8-1.2x', low: 130, high: 195 }, { label: 'Reversed', low: 300, high: 200 }, { label: 'Zero', low: 0, high: 10 }] },
+    timeline: [{ date: '2027-02-15', label: 'Bonds due', tone: 'warn' }, { date: '', label: 'No date' }, { date: 'Q1 2027', label: 'FY2026 report' }],
+  })
+  assert.deepEqual(r.grades, [{ label: 'Margin', grade: 'falling', tone: 'bad', note: '26.7% to 3.9%' }, { label: 'Flow', grade: 'weak' }])
+  assert.deepEqual(r.cases, { bull: [{ point: 'Cash covers the 2027 bonds', value: '213.7%' }], bear: [] })
+  assert.deepEqual(r.valuation, { price: 176, items: [{ label: 'P/B 0.8-1.2x', low: 130, high: 195 }] }) // bad fair value dropped
+  assert.deepEqual(r.timeline, [{ date: '2027-02-15', label: 'Bonds due', tone: 'warn' }, { date: 'Q1 2027', label: 'FY2026 report' }])
+  assert.equal(hasVisuals(r), true)
+  // no price or no valid range: no chart; empty lists: keys left out
+  const none = toReport({ valuation: { items: [{ label: 'A', low: 1, high: 2 }] }, grades: [], cases: { bull: [], bear: [] }, timeline: [] })
+  assert.equal(none.valuation, undefined)
+  assert.equal(none.grades, undefined)
+  assert.equal(none.cases, undefined)
+  assert.equal(none.timeline, undefined)
+  assert.equal(hasVisuals(none), false)
 })

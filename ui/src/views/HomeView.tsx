@@ -1,18 +1,18 @@
 // Home: Stockbit's layout, rebuilt for Edgewise (2026-11-24). Watchlist on the left; the selected symbol's chart in
 // the middle with plans, tests and the Desk underneath; its quote panel on the right (home/QuotePanel.tsx).
 // Every figure is read from the API or from the saved plan drafts; nothing is placed or sent.
-import { ChevronDown, ChevronRight, Pencil, Plus, X } from 'lucide-react'
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { ChevronDown, FileText, FlaskConical, Pencil, Plus, Users, X, type LucideIcon } from 'lucide-react'
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Splitter } from '../components/Splitter'
 import { api, useQuery, type BacktestSummary, type Bot, type Meta, type Quote, type Spark } from '../api'
 import { prefs, toggleGroup } from '../chart/prefs'
 import { removeSymbol, venueOf, watchGroups } from '../chart/state'
 import { PriceChart } from '../components/PriceChart'
-import { Info, Notice, Seal, Segmented, Skeleton } from '../components/ui'
+import { Collapse, Info, Notice, PageBar, Seal, Segmented, Skeleton, Stat } from '../components/ui'
 import QuotePanel from '../home/QuotePanel'
 import { fmtDate, fmtPct, fmtPrice, fmtR, fmtSigned, priceDecimals, tfLabel, tickerOf, tone, verdictWord } from '../lib/format'
 import { sessions, type Session } from '../lib/sessions'
-import { setState, useStore, type PlanDraft } from '../lib/store'
+import { setState, useStore, type PlanDraft, type View } from '../lib/store'
 import './chart.css'
 import './home.css'
 
@@ -20,6 +20,15 @@ const TESTS_SHOWN = 6
 const GROUP_ORDER = ['IDX', 'US', 'Crypto']
 
 type Retry = () => void
+type Open = { open: string; view: View }
+/** A list with nothing in it yet: a muted icon, a line and the way into the full screen, together and centred in the pane
+ *  (the same action in the tab bar steps aside meanwhile, see .hc-tabs in home.css). */
+const Empty = ({ icon: Icon, tab, children }: { icon: LucideIcon; tab: Open; children: ReactNode }) => (
+  <div className="home-empty">
+    <Icon size={20} strokeWidth={1.5} aria-hidden="true" /><p>{children}</p>
+    <button type="button" className="btn btn-sm" onClick={() => setState({ view: tab.view })}>{tab.open}</button>
+  </div>
+)
 const retryBtn = (retry: Retry) => <button type="button" className="btn btn-quiet btn-sm" onClick={retry}>Try again</button>
 
 // ── Watchlist ────────────────────────────────────────────────────────────────
@@ -102,9 +111,9 @@ function Watchlist({ meta, symbol, sess }: { meta: Meta; symbol: string; sess: S
   const ordered = [...groups].sort((a, b) => GROUP_ORDER.indexOf(a.label) - GROUP_ORDER.indexOf(b.label))
 
   return (
-    <section className="home-pane wl" aria-label="Watchlist">
+    <section className="panel home-pane wl" aria-label="Watchlist">
       <div className="home-head home-sticky">
-        <h2 className="label">Watchlist <Info label="What the change shows">Change against the previous close.</Info></h2>
+        <h2 className="home-title">Watchlist <Info label="What the change shows">Change against the previous close.</Info></h2>
         <button type="button" className="tb-btn tb-icon" aria-label="Add symbol to watchlist" title="Add a stock or coin"
           onClick={() => setState({ searchOpen: true, searchAdd: true })}>
           <Plus size={18} strokeWidth={1.6} aria-hidden="true" />
@@ -122,17 +131,19 @@ function Watchlist({ meta, symbol, sess }: { meta: Meta; symbol: string; sess: S
             <div className="mk-group">
               <h3 className="label">
                 <button type="button" className="mk-toggle" aria-expanded={!shut} onClick={() => toggleGroup(g.label)}>
-                  {shut ? <ChevronRight size={14} strokeWidth={1.8} aria-hidden="true" /> : <ChevronDown size={14} strokeWidth={1.8} aria-hidden="true" />}
+                  <ChevronDown className="mk-chev" size={14} strokeWidth={1.8} aria-hidden="true" />
                   {g.label}{shut && <span className="mk-count num"> {g.rows.length}</span>}
                 </button>
               </h3>
               {s && <span className="mk-sess"><i className="mk-dot" data-on={s.open} aria-hidden="true" />{g.label === 'US' ? 'NYSE ' : ''}{s.state}</span>}
             </div>
-            {!shut && <ul className="home-list">
-              {g.rows.map((r) => (
-                <WatchRow key={r.symbol} symbol={r.symbol} meta={meta} quote={bySymbol.get(r.symbol)} spark={sparkBy.get(r.symbol)} loading={quotes.loading} selected={r.symbol === symbol} />
-              ))}
-            </ul>}
+            <Collapse open={!shut}>
+              <ul className="home-list">
+                {g.rows.map((r) => (
+                  <WatchRow key={r.symbol} symbol={r.symbol} meta={meta} quote={bySymbol.get(r.symbol)} spark={sparkBy.get(r.symbol)} loading={quotes.loading} selected={r.symbol === symbol} />
+                ))}
+              </ul>
+            </Collapse>
           </section>
         )
       })}
@@ -153,11 +164,11 @@ function draftRR(p: PlanDraft): number | null {
   return Math.abs(t - e) / Math.abs(e - s)
 }
 
-function Plans() {
+function Plans({ tab }: { tab: Open }) {
   const plans = useStore((s) => s.plans)
   const drafts = Object.entries(plans).filter(([, p]) => hasContent(p))
   const px = (sym: string, v: string) => { const n = num(v); return n === null ? (v.trim() || '—') : fmtPrice(sym, n) }
-  if (!drafts.length) return <p className="home-empty">No draft plans yet. <Info label="About draft plans">A plan you start with "Plan this trade" is kept here until you clear it.</Info></p>
+  if (!drafts.length) return <Empty icon={FileText} tab={tab}>No draft plans yet. <Info label="About draft plans">A plan you start with "Plan this trade" is kept here until you clear it.</Info></Empty>
   return (
     <ul className="home-list">
       {drafts.map(([sym, p]) => {
@@ -183,14 +194,14 @@ function Plans() {
 
 // ── Strategy tests ───────────────────────────────────────────────────────────
 
-function Tests({ tz }: { tz: string }) {
+function Tests({ tz, tab }: { tz: string; tab: Open }) {
   const list = useQuery('backtests', api.backtests)
   const rows: BacktestSummary[] = [...(list.data?.backtests ?? [])].sort((a, b) => b.ran_at - a.ran_at)
 
   if (!list.data && list.loading) return <div className="home-skel">{[0, 1, 2].map((i) => <Skeleton key={i} h={34} />)}</div>
   if (!list.data && list.error) return <Notice title="Saved tests did not load" action={retryBtn(list.refresh)}>{list.error.message}</Notice>
   if (!rows.length) return (
-    <p className="home-empty">No saved tests yet. <Info label="What a test is">A test runs a strategy over past bars with fees and slippage, then checks the out-of-sample part against your gates.</Info></p>
+    <Empty icon={FlaskConical} tab={tab}>No saved tests yet. <Info label="What a test is">A test runs a strategy over past bars with fees and slippage, then checks the out-of-sample part against your gates.</Info></Empty>
   )
   return (
     <>
@@ -219,12 +230,12 @@ function Tests({ tz }: { tz: string }) {
 
 // ── Desk ─────────────────────────────────────────────────────────────────────
 
-function Desk() {
+function Desk({ tab }: { tab: Open }) {
   const bots = useQuery('bots', api.bots)
   const list: Bot[] | undefined = bots.data?.bots
   if (!list && bots.loading) return <div className="home-skel">{[0, 1, 2, 3].map((i) => <Skeleton key={i} h={34} />)}</div>
   if (!list && bots.error) return <Notice title="The bots did not load" action={retryBtn(bots.refresh)}>{bots.error.message}</Notice>
-  if (!list?.length) return <p className="home-empty">No bots found. <Info label="How to add a bot">Bots are folders in agents/ with an agent.yaml. Add one, run `make map`, then reload.</Info></p>
+  if (!list?.length) return <Empty icon={Users} tab={tab}>No bots found. <Info label="How to add a bot">Bots are folders in agents/ with an agent.yaml. Add one, run `make map`, then reload.</Info></Empty>
   return (
     <ul className="home-list">
       {list.map((b) => (
@@ -259,37 +270,46 @@ export default function HomeView({ meta }: { meta: Meta }) {
   const idxOpen = sess.find((s) => s.label === 'IDX')?.open ?? false
   const home = useRef<HTMLDivElement>(null)
 
+  // same key and fetcher as the quote panel, so this is one request shared by both
+  const snap = useQuery('snapshot:' + symbol, () => api.snapshot(symbol), 60_000).data
+
   return (
-    <div className="home" ref={home}>
-      <Watchlist meta={meta} symbol={symbol} sess={sess} />
-      <div className="home-center">
-        <header className="home-pane hc-head">
-          <h1 className="hc-sym"><b>{tickerOf(symbol)}</b><span>{venueOf(symbol, meta)}</span></h1>
-          <Segmented options={meta.timeframes} value={tf} onChange={setTf} label="Timeframe" show={tfLabel} />
-          <button type="button" className="btn btn-quiet btn-sm" onClick={() => setState({ view: 'chart' })}>Open full chart</button>
-        </header>
-        <div className="hc-chart"><PriceChart meta={meta} symbol={symbol} tf={tf} /></div>
-        <section className="home-pane hc-tabs" aria-label={tab.label}>
-          <div className="hc-tabbar home-sticky">
-            <div role="tablist" aria-label="Home sections">
-              {TABS.map((t) => (
-                <button key={t.id} type="button" role="tab" aria-selected={t.id === tabId} onClick={() => setTab(t.id)}>{t.label}</button>
-              ))}
+    <div className="page home">
+      <PageBar title="Markets" stats={<>
+        <Stat label="Symbol">{tickerOf(symbol)}</Stat>
+        <Stat label="Venue">{venueOf(symbol, meta).replace(/(, front month| · .*)$/, '')}</Stat>
+        <Stat label="Last">{snap ? fmtPrice(symbol, snap.last) : '…'}</Stat>
+        <Stat label="Day">{snap ? <span className={tone(snap.change)}>{fmtPct(snap.change_pct)}</span> : '…'}</Stat>
+      </>}>
+        <Segmented options={meta.timeframes} value={tf} onChange={setTf} label="Timeframe" show={tfLabel} />
+        <button type="button" className="btn btn-quiet btn-sm" onClick={() => setState({ view: 'chart' })}>Open full chart</button>
+      </PageBar>
+      <div className="page-body home-body" ref={home}>
+        <Watchlist meta={meta} symbol={symbol} sess={sess} />
+        <div className="home-center">
+          <div className="panel hc-chart"><PriceChart meta={meta} symbol={symbol} tf={tf} /></div>
+          <section className="panel home-pane hc-tabs" aria-label={tab.label}>
+            <div className="hc-tabbar home-sticky">
+              <div role="tablist" aria-label="Markets sections">
+                {TABS.map((t) => (
+                  <button key={t.id} type="button" role="tab" aria-selected={t.id === tabId} onClick={() => setTab(t.id)}>{t.label}</button>
+                ))}
+              </div>
+              <button type="button" className="btn btn-quiet btn-sm" onClick={() => setState({ view: tab.view })}>{tab.open}</button>
             </div>
-            <button type="button" className="btn btn-quiet btn-sm" onClick={() => setState({ view: tab.view })}>{tab.open}</button>
-          </div>
-          <div key={tabId} role="tabpanel">
-            {tabId === 'plans' && <Plans />}
-            {tabId === 'tests' && <Tests tz={meta.display_timezone} />}
-            {tabId === 'desk' && <Desk />}
-          </div>
-        </section>
+            <div key={tabId} role="tabpanel">
+              {tabId === 'plans' && <Plans tab={tab} />}
+              {tabId === 'tests' && <Tests tz={meta.display_timezone} tab={tab} />}
+              {tabId === 'desk' && <Desk tab={tab} />}
+            </div>
+          </section>
+        </div>
+        <QuotePanel meta={meta} symbol={symbol} idxOpen={idxOpen} />
+        {/* every panel can be resized by dragging its edge (double-click resets) */}
+        <Splitter container={home} pane={() => home.current?.firstElementChild as HTMLElement | null} edge="right" name="--home-left" min={200} max={560} label="Watchlist width" />
+        <Splitter container={home} pane={() => home.current?.children[2] as HTMLElement | null} edge="left" name="--home-right" min={240} max={640} label="Quote panel width" />
+        <Splitter container={home} pane={() => home.current?.querySelector('.hc-tabs') as HTMLElement | null} edge="top" name="--home-bottom" min={90} max={720} label="Bottom panel height" />
       </div>
-      <QuotePanel meta={meta} symbol={symbol} idxOpen={idxOpen} />
-      {/* every panel can be resized by dragging its edge (double-click resets) */}
-      <Splitter container={home} pane={() => home.current?.firstElementChild as HTMLElement | null} edge="right" name="--home-left" min={200} max={560} label="Watchlist width" />
-      <Splitter container={home} pane={() => home.current?.children[2] as HTMLElement | null} edge="left" name="--home-right" min={240} max={640} label="Quote panel width" />
-      <Splitter container={home} pane={() => home.current?.querySelector('.hc-tabs') as HTMLElement | null} edge="top" name="--home-bottom" min={90} max={720} label="Bottom panel height" />
     </div>
   )
 }

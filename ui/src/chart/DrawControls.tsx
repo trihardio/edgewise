@@ -4,6 +4,7 @@
 import { Check, ChevronDown, Plus, X } from 'lucide-react'
 import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { DASHES, PALETTE, hexOf, mapTv, parseColor, withAlpha, type Dash, type Style, type StyleKey } from './drawstyle'
+import { usePresence } from '../components/ui'
 import { deleteTemplate, saveTemplate, templates, type SavedTemplate } from './drawings'
 import { createStore, readJson, writeJson } from './mini'
 import { TV_DEFAULTS, TV_TEMPLATES } from './tvpresets'
@@ -16,6 +17,7 @@ export function Pop({ trigger, label, title, className, panelClass, children }: 
   const btn = useRef<HTMLButtonElement>(null)
   const pop = useRef<HTMLDivElement>(null)
   const [open, setOpen] = useState(false)
+  const shown = usePresence(open) // the contents stay for the popover's 110 ms exit, so it fades whole instead of collapsing to its padding
   useEffect(() => {
     const p = pop.current!
     const toggle = (e: Event) => setOpen((e as ToggleEvent).newState === 'open')
@@ -30,6 +32,7 @@ export function Pop({ trigger, label, title, className, panelClass, children }: 
     const place = () => {
       const r = btn.current!.getBoundingClientRect(), h = p.offsetHeight
       const below = r.bottom + 4 + h <= window.innerHeight - 4
+      p.style.transformOrigin = below ? 'top left' : 'bottom left' // grows from the side its button is on
       p.style.top = `${below ? r.bottom + 4 : Math.max(4, Math.min(r.top - 4 - h, window.innerHeight - h - 4))}px`
       p.style.left = `${Math.max(4, Math.min(r.left, window.innerWidth - p.offsetWidth - 4))}px`
     }
@@ -44,7 +47,7 @@ export function Pop({ trigger, label, title, className, panelClass, children }: 
         {trigger}
       </button>
       <div ref={pop} id={id} popover="auto" className={'app-menu cv-menu dw-pop ' + (panelClass ?? '')} role="dialog" aria-label={label}>
-        {open && children(() => pop.current?.hidePopover())}
+        {shown && children(() => pop.current?.hidePopover())}
       </div>
     </>
   )

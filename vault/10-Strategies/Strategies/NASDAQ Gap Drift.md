@@ -54,3 +54,7 @@ because today's Nasdaq-100 members are the stocks that kept rising. Not an edge 
 
 ## Next
 Run it on the S&P 500 list and from an earlier start to reach 100 or more out-of-sample trades. Then forward test it.
+
+## Concepts used (linked 2026-12-05)
+From the rules' DSL calls, joined to the concept library (`config/concepts.yaml`, `python -m edgewise concepts`).
+- `strategies/nasdaq-gap-drift.yaml`: [[Time-Series Momentum]] · [[High-Volume Return Premium]]

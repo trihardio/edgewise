@@ -37,8 +37,12 @@ export function Select({ value, options, onChange, placeholder = 'Select', disab
       p.style.minWidth = `${r.width}px`
       p.style.maxHeight = `${Math.min(320, Math.max(below, above))}px`
       const h = p.offsetHeight
-      p.style.top = `${h > below && above > below ? r.top - 4 - h : r.bottom + 4}px`
-      p.style.left = `${Math.max(4, Math.min(r.left, window.innerWidth - p.offsetWidth - 4))}px`
+      const flip = h > below && above > below
+      const left = Math.max(4, Math.min(r.left, window.innerWidth - p.offsetWidth - 4))
+      p.style.top = `${flip ? r.top - 4 - h : r.bottom + 4}px`
+      p.style.left = `${left}px`
+      // it grows out of the field it belongs to: from the field's centre line, on the side it faces
+      p.style.transformOrigin = `${Math.min(r.left + r.width / 2 - left, p.offsetWidth)}px ${flip ? '100%' : '0'}`
     }
     p.addEventListener('toggle', onToggle)
     return () => p.removeEventListener('toggle', onToggle)

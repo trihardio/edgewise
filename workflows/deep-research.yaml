@@ -3,11 +3,13 @@
 # ─────────────────────────────────────────────────────────────
 id: deep-research
 name: Deep Research
-description: Research + news + insider/on-chain in parallel, key levels to watch, saved to the vault.
+description: Research + news + insider/on-chain in parallel, key levels to watch, and the average-down check when a position is given.
 trigger: manual
 inputs:
   symbol: required
   horizon: swing
+  avg_price: null   # only when Rassam holds it: the average price of the position as it stands
+  lots: null        # IDX lots (100 shares); shares or coins elsewhere
 
 steps:
   - id: gather
@@ -15,5 +17,9 @@ steps:
   - id: levels
     run: trade-planner.level-mapper
     note: Levels to watch even when there is no trade yet
+  - id: position
+    run: average-down
+    when: avg_price
+    note: Only with a position given, never guessed. Cut, hold or add on the same evidence (D-139)
 
 output: chat   # was also saved to vault/30-Research/{symbol}.md by the removed memory-keeper (D-024)

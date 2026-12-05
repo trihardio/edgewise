@@ -139,3 +139,25 @@ Iterate once, then stop. Test the changes one at a time first (ablation), then c
 ## Changelog
 - 2026-11-23: created. Baseline and tuned backtests recorded. Proposed changes added by Strategy Lab; not yet tested.
 - 2026-11-23 · v1 tuned: OOS −0.15R (277 trades), 0/4 folds positive. v2 (`strategies/ict-sweep-cisd-poi-v2.yaml`, all 3 proposals) tuned: OOS **+0.02R**, PF 1.07, 106 trades, folds +0.02/−0.03/−0.09/+0.34 (2/4), MC dd95 7.7%. Best `sweep_lb` 72 and `min_stop_pct` 1.5 sit on grid edges (no plateau). Fails its pre-set kill rule (OOS < +0.05R, < 3/4 folds).
+
+## Status change (2026-11-28)
+- 2026-11-28: `strategies/ict-sweep-cisd-poi.yaml` set to `status: rejected` ([[Decision Log]] D-094): pooled in-sample -0.20R a trade on the Binance top 40; vault/30-Research/2026-11-28 Crypto strategy lab.md.
+- 2026-11-28: `strategies/ict-sweep-cisd-poi-v2.yaml` set to `status: rejected` ([[Decision Log]] D-094): pooled in-sample -0.09R a trade on the Binance top 40; vault/30-Research/2026-11-28 Crypto strategy lab.md.
+
+## Round 6 (2026-12-04, [[2026-12-04 Crypto strategies round 6, brute force]])
+About 57,800 versions (1h and 4h, BTC/ETH/SOL and the point-in-time top 10, long and short): no finalist. v2-v5 lose on training and validation (-0.02R to -0.33R). The only profit, 4h longs while BTC is strong, matched random entries under the same filter. D-150.
+
+## Concepts used (linked 2026-12-05)
+From the rules' DSL calls, joined to the concept library (`config/concepts.yaml`, `python -m edgewise concepts`).
+- `strategies/ict-sweep-cisd-poi-v2.yaml`: [[Fibonacci Retracement]] · [[Time-Series Momentum]]
+  - Flag: Liquidity sweep is measured as failing in this market: "every sweep strategy so far graded D or F" ([[Liquidity Sweep]])
+  - Flag: Fibonacci retracement is measured as failing in this market: "pullbacks do not stop at Fibonacci levels more often than at nearby ratios" ([[Fibonacci Retracement]])
+- `strategies/ict-sweep-cisd-poi-v3.yaml`: [[Fibonacci Retracement]] · [[Time-Series Momentum]]
+  - Flag: Liquidity sweep is measured as failing in this market: "every sweep strategy so far graded D or F" ([[Liquidity Sweep]])
+  - Flag: Fibonacci retracement is measured as failing in this market: "pullbacks do not stop at Fibonacci levels more often than at nearby ratios" ([[Fibonacci Retracement]])
+- `strategies/ict-sweep-cisd-poi-v4.yaml`: [[Fibonacci Retracement]] · [[Time-Series Momentum]]
+  - Flag: Liquidity sweep is measured as failing in this market: "every sweep strategy so far graded D or F" ([[Liquidity Sweep]])
+  - Flag: Fibonacci retracement is measured as failing in this market: "pullbacks do not stop at Fibonacci levels more often than at nearby ratios" ([[Fibonacci Retracement]])
+- `strategies/ict-sweep-cisd-poi-v5.yaml`: [[Fibonacci Retracement]] · [[Time-Series Momentum]]
+  - Flag: Liquidity sweep is measured as failing in this market: "every sweep strategy so far graded D or F" ([[Liquidity Sweep]])
+  - Flag: Fibonacci retracement is measured as failing in this market: "pullbacks do not stop at Fibonacci levels more often than at nearby ratios" ([[Fibonacci Retracement]])

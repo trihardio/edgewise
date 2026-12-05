@@ -46,7 +46,7 @@ function RunOutput({ run }: { run: Run }) {
         </div>
       )}
       {run.status === 'done' && (
-        <div className="desk-sum">
+        <div className="desk-sum arrive-fade">
           {r?.verdict && <VerdictChip verdict={r.verdict} tone={r.tone} />}
           {lead ? <p className="desk-sum-lead">{inline(lead)}</p> : <p className="mute">The bot returned an empty answer.</p>}
           {r && r.metrics.length > 0 && <MetricTiles metrics={r.metrics.slice(0, 4)} compact />}
@@ -64,7 +64,7 @@ function RunOutput({ run }: { run: Run }) {
 
 const FRAMES = ['15m', '1h', '4h', '1d', '1w']
 
-export function BotPanel({ bot, meta, avatar, onClose }: { bot: Bot; meta: Meta; avatar?: string; onClose: () => void }) {
+export function BotPanel({ bot, meta, avatar, leaving, onClose }: { bot: Bot; meta: Meta; avatar?: string; leaving?: boolean; onClose: () => void }) {
   const { runs, shown, drafts } = useDesk()
   const task = drafts[bot.id] ?? ''
   const set = asksFor(bot.id)
@@ -82,7 +82,7 @@ export function BotPanel({ bot, meta, avatar, onClose }: { bot: Bot; meta: Meta;
   const go = () => { if (task.trim() && !running) startRun(bot, task.trim()) }
 
   return (
-    <aside className="bp" aria-label={bot.name} style={{ '--pill': `var(--pill-${bot.id}, var(--pill-default))` } as CSSProperties}>
+    <aside className="bp" data-leaving={leaving || undefined} inert={leaving} aria-label={bot.name} style={{ '--pill': `var(--pill-${bot.id}, var(--pill-default))` } as CSSProperties}>
       <header className="bp-head">
         <span className="bp-face"><Sprite id={bot.id} scale={2} avatar={avatar} /></span>
         <div className="bp-who">
@@ -159,8 +159,8 @@ export function BotPanel({ bot, meta, avatar, onClose }: { bot: Bot; meta: Meta;
           )}
         </div>
 
-        <details className="bp-subs">
-          <summary className="label">Who does the work <span className="num">{bot.subagents.length}</span></summary>
+        <details className="bp-subs more">
+          <summary>Who does the work <span className="num">{bot.subagents.length}</span></summary>
           {bot.subagents.length ? (
             <dl>
               {bot.subagents.map((s) => (

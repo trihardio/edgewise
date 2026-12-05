@@ -24,7 +24,7 @@ Every function is tested for lookahead (`tests/test_strategy_engine.py::test_eve
 - Math `+ - * / % **` · compare `> >= < <= == !=` (chains like `30 < rsi14 < 70` work)
 - Logic `and or not` · functions below. Nothing else is allowed (sandboxed).
 
-## Functions (128)
+## Functions (130)
 
 **Moving averages & trend**
 `sma(x,n)` `ema(x,n)` `wma(x,n)` `hma(x,n)` `dema(x,n)` `tema(x,n)` · `macd(x,12,26,9)` `macd_signal(x)` `macd_hist(x)` ·
@@ -106,6 +106,30 @@ last bar of a day it is that whole day's range, the "previous 24 hours" at the n
 A daily bar reads its own session; an intraday bar reads the session before it (no lookahead). It reads a local table:
 `make breadth` rebuilds it (free daily bars, about 2 minutes) and a stocks batch refreshes it when it is over a day old.
 Bars past the table's last session read NaN, so a stale table blocks entries. Market filter: `breadth(50) > 0.5`.
+`btc(expr)` (crypto; `strategies/expr.py`): `expr` evaluated on Binance spot BTCUSDT bars of the same bar size (15m, 1h,
+4h or 1d), read at each bar's close from the BTC bar stamped at or before it (closed by then, no lookahead). BTC is the
+market factor for alts: `btc("close > sma(close, 200)")` for alt longs, `btc("close < sma(close, 200)")` for shorts.
+BTCUSDT itself reads its own bars; synthetic bars read an offline BTC path. NaN (rule false) before BTC has history.
+`xrank(expr)` (crypto, 2026-11-28): the rank (1 = highest) of `expr` for this coin among its peer coins at the same bar
+close, for cross-sectional momentum: `xrank("roc(close, 14)") <= 5`. Peers are today's Binance top 40 (live use; a
+research harness may pass a point-in-time membership by month, and a coin outside that month's list reads NaN). Each
+peer is read on its bar with the same stamp; a peer without that bar is left out, never read from a later bar.
+Synthetic bars rank against 5 offline peers. Timing tests: `tests/test_xrank_funding.py`.
+`funding(n)` (crypto, 2026-11-28): the mean funding rate of the coin's Binance USDT-M perpetual over the last `n` days,
+in % per 8 hours (total paid by a long / 3n), from settlements stamped strictly before the bar's close (public
+`fapi/v1/fundingRate`; `BINANCE:PEPEUSDT` reads `1000PEPEUSDT`). NaN with no perp history, so write a filter as
+`not (pct_rank(funding(7), 180) > 90)` to let coins without a perp through. Synthetic bars read an offline path.
+`taker(n)` (crypto, 2026-11-29): the share (0 to 1) of the last `n` bars' volume that was bought at market, weighted by
+volume. Only Binance perpetual candles (`BINANCE:XXXUSDT.P`) carry it. On spot, Bybit and stocks it is NaN, so a rule that
+needs it is never true. Read it against the coin's own normal: `zscore(taker(4), 168) > 0.5`. Synthetic bars use the
+close's place in the bar instead.
+`basis(n)` (crypto, 2026-12-05, round 7): the mean of the hourly premium-index closes of the coin's Binance USDT-M perp
+(its premium over the index, in %) over the hours that closed inside the last `n` days up to the bar's close; flat
+hours (no samples) are skipped. `basis(1 / 24)` is the last closed hour. Public `fapi/v1/premiumIndexKlines`, perps
+mapped as in `funding()`. NaN with no perp or before its history. Not `premium(n)`, which is the range position above.
+`listing_age()` (crypto, 2026-12-05, round 7): whole days since the coin's first Binance spot daily bar (0 on that
+day). A trading halt or token swap does not restart the count. A perp reads its coin's spot pair (public
+`api/v3/klines`, read once a day per coin). NaN with no spot pair. Timing tests: `tests/test_basis_listing_age.py`.
 
 **Per-stock context, IDX** (`data/foreign.py`; note: IDX Foreign Accumulation)
 `foreign_net(n)`: foreign investors' net buy over the last `n` sessions as a fraction (-1 to 1) of the stock's traded value over
@@ -129,10 +153,53 @@ no reading: other markets, a stock the exchange files do not have, synthetic dat
 | `target` | `{type: rr, value: 2}` · `{type: percent, value: 5}` · `{type: atr, mult: 3}` · `{type: none}` |
 | `time_stop_bars` | close after N bars (the hard limit) |
 | `soft_time_stop_bars` | after N bars, close at the next open on the first close in profit (`time_stop_bars` still applies) |
-| `exit_when` / `exit_short_when` | expression; exits at next open when true |
+| `exit_when` / `exit_short_when` | expression; exits at next open when true. `exit_when` closes longs only and `exit_short_when` shorts only, so `validate` refuses `exit_when` on a strategy with no long side |
+| `manage.partials` | partial take-profits: `[{at_r: 1, pct: 50}]` closes 50% at +1R; the rest runs on. `pct` adds up to 100 or less |
+| `manage.breakeven_at_r` | after this many R, the stop moves to the entry price plus costs |
+| `manage.lock` | SL+: `[{at_r: 2, to_r: 1}]` moves the stop to +1R after +2R. Any number of steps; `to_r` below `at_r` |
+| `manage.take_early` | `{long: "rsi(close, 14) > 75", short: "…", min_r: 1}`: exits at the next open when the rule is true on a close at least `min_r` in profit |
+| `manage.trail` | `{length: 14, mult: 3, after_r: 2}`: an ATR stop behind the best price, after `after_r` |
 
 Stop and target are checked inside each bar. If both are touched in the same bar, the **stop** is assumed (conservative).
-Gaps through the stop fill at the open.
+Gaps through the stop fill at the open. Stop moves under `manage` use closed bars and apply from the next bar; partials
+fill inside the bar, after the stop check. An unknown or impossible `manage` setting is refused when the file loads.
+Managing a trade changes its win rate and the size of its wins. It cannot give an edge to an entry that has none.
+
+A paper trade opened from a Screener setup with a market order runs these exits too (D-128): the exit rule, early
+profit, time limits, partials, break-even, SL+ and the trailing stop. Rules checked at a candle's close use the
+strategy's own candles; stops, targets and partials use the finer paper candles. With `target: {type: none}` the trade
+has no target. It keeps a copy of the file, so editing the strategy later does not change it (`docs/api.md`, Paper
+broker).
+
+## Tested list (`universe`)
+Optional. `universe: ndx100` (any batch universe name) limits the Screener's scan to that list, because the strategy was
+tested on no other stocks. A batch run still uses the universe you choose, so test any other list before removing it. With an
+unknown name, the strategy scans nothing and the scan reports it.
+
+## Coin size (`coin_ranks`, crypto)
+Optional. How the strategy did on coins of different size, ranked by the money traded over the last 30 daily bars on
+Binance perpetuals (1 = the most; dead coins included). Groups run from the biggest coins down; each has the last rank
+it covers (`to`, null for all the rest) and a `result`:
+
+```yaml
+coin_ranks:
+  - {to: 40, result: supported, trades: 49, win_pct: 59.2, breakeven_pct: 45.4, avg_r: 0.153, avg_r_without_best_3: 0.006, period: 2025-26}
+  - {to: 200, result: failed, trades: 170, win_pct: 42.4, breakeven_pct: 46.6, avg_r: -0.058, avg_r_without_best_3: -0.107, period: 2025-26}
+  - {to: null, result: unknown, trades: 552, win_pct: 42.2, breakeven_pct: 41.9, avg_r: 0.005, avg_r_without_best_3: -0.022, period: 2025-26}
+```
+`result` is `supported` (the test's rule was met, which is not proof of an edge), `failed` or `unknown`. The scan shows the coin's group as `size_test` on each crypto row (a
+coin without a Binance perpetual, or one past the last group, is `unknown`; `unavailable` means missing Binance candles
+could change its group, and the bot skips it). A `failed` group caps the trade grade at D,
+and the forward-testing bot skips it; Rassam's Paper buttons can still open it. The groups are evidence from a test
+(design period first, then one look at the held-out period): do not write or edit them by hand without a new test. See
+`strategies/crypto-crash-rebound-v2.yaml`.
+
+## Young coins (`min_bars`)
+Optional. The Screener's scan skips a coin with fewer than 60 bars on the strategy's timeframe. A strategy for coins in
+their first weeks sets the fewest bars its rules can read, for example `min_bars: 6` for a 5-day high. See
+`strategies/crypto-listing-decay-short.yaml`. Its batch grade needs a date split, because a share of each coin's
+bars puts every early trade in-sample: `edgewise batch FILE --universe binance_all --oos-from 2024-07-01` makes every trade
+entered from that date out-of-sample.
 
 ## Explain (the Strategy panel)
 
@@ -165,6 +232,86 @@ make backtest-plot s=…                                     # backtesting.py in
 make demo                                                  # offline example on synthetic data
 ```
 In Claude Code (VS Code): `/new-strategy <describe it in words>` writes the YAML for you; `/backtest <file>` runs and critiques it.
+
+## Sniper limit entries (`entry.limit`)
+A signal strategy can enter with a limit order instead of at the next open (D-136):
+
+```yaml
+entry:
+  limit: {at: 0.5, within_bars: 3}   # limit halfway from the signal close to its stop, live for 3 bars
+```
+
+- The stop and the target keep the prices the signal set (from the signal close), so the stop distance shrinks to
+  `(1 - at)` of the signal's and the R:R grows. Size is from the risk at the new, smaller stop.
+- Live from the bar after the signal. Fills at the limit, or at the open when the bar opens through it (no slippage:
+  a resting order). Cancelled when it expires, when a bar opens past the stop, or when the price reaches the target first.
+- The fill bar: its stop side counts (worst case), its target and partials do not (that high or low may have come
+  before the fill), and its best price for break-even and trails is its close.
+- `Result.meta["limit"]` counts placed, filled, expired, ran_to_target and gapped_past_stop.
+- Measured 2026-12-03 on the crypto strategies (BTC, ETH, SOL): worse out of sample on 4 of 5. The exception, Trend
+  Donchian at 0.5×3 (+3.2R vs -0.5R on 15 trades vs 30), lost in sample and its other limit versions lost both. The
+  trades that come back to the limit are mostly the losers; the winners leave without it. See the vault note "2026-12-03 Sniper limit
+  entries and the bot guard".
+- Not in the live scan or paper orders yet: a strategy that uses it would be scanned as a market entry. Wire it there
+  before giving one a forward test.
+
+## Buy-stop entries (`entry.stop`)
+A signal strategy can enter with a stop order above the signal bar instead of at the next open (D-164):
+
+```yaml
+entry:
+  stop: {within_bars: 2}   # buy stop one tick above the signal bar's high, live for 2 bars
+```
+
+- Long: a buy stop at the signal bar's high plus one tick (IDX price bands; other markets: the high itself). Short: a
+  sell stop at its low minus one tick. Live from the bar after the signal for `within_bars` bars. No fill, no trade.
+- Fills at the order's price, or at the open when the bar opens through it, plus slippage (a triggered stop is a
+  market order). The stop and the target keep the signal's distances, measured from the fill.
+- The fill bar: its open came before the fill, so nothing exits at it; its low (long) may have too, and counts as a
+  stop (worst case). Its high counts: the price passed the order on the way there.
+- Nothing else is placed on that symbol while the order is live.
+- `Result.meta["stop"]` counts placed, filled, expired and gap_fills (filled at an open above the order).
+- Measured 2026-12-05 on seven IDX strategies (vault note "2026-12-05 Strategies round 8, new sources and
+  structure", section 5): the account's median return rose on 5 of 7 on 2018-2026, and on 3 of the 4 held-out looks
+  (2015-2017) with win rates 6 to 11 points higher. One extra tick paid on every fill removes most of the design gain.
+- Live since 2026-12-05 (D-165) for IDX strategies on daily bars. The Screener's scan plans the order (`plan.entry` is
+  the order's price, `plan.entry_stop` its sessions), and the Paper button and the IDX forward-testing bot place it as
+  a paper stop order (`forwardtest/broker.py`). It lives `within_bars` trading days after the signal bar's day, counted
+  from the bars, so a holiday costs it no session, then ends unfilled. A setup whose price has already traded through
+  goes in at market, unless the price is `forward_bot.late_r` or more away. The strategy's own exits run on the trade.
+- Still not live on other markets or bar sizes, and never in the Screener hunt (its plan enters at the close): there a
+  strategy that uses it is left out, as with `entry.limit` and `entry.confirm`.
+
+## Lower-timeframe confirmation entries (`entry.confirm`)
+A signal strategy can wait for a confirmation on a lower timeframe before it enters (instead of `entry.limit`, not with it):
+
+```yaml
+entry:
+  confirm:
+    tf: 1h                     # the lower timeframe (Binance spot: 5m to 4h back to each coin's listing)
+    within_bars: 24            # how many of its bars to wait, counted from the signal close
+    trigger: "bos_up(3)"       # a DSL rule on the lower-timeframe bars, true at a bar's close
+    stop: "close - lowest(low, 12) + 0.1 * atr(14)"   # stop distance on those bars: an expression, or like exit.stop
+    trigger_short: "bos_down(3)"                       # required when the spec has a short side
+    stop_short: "highest(high, 12) - close + 0.1 * atr(14)"   # default: stop
+```
+
+- Only lower-timeframe bars that open at or after the signal bar's close count. On the first one whose `trigger` is
+  true at its close, the trade enters at the next lower-timeframe open (with slippage). Its stop is that bar's `stop`
+  distance from the entry, never wider than the signal's own stop; the target keeps the signal's price (none stays none).
+- Cancelled when the signal's stop or target trades first, when the entry open is past either, or after
+  `within_bars` bars without a trigger. Nothing else trades while it waits.
+- The entry bar (signal timeframe) counts only the lower-timeframe bars from the fill on for its stop, target and
+  partials. `entry_time` and funding still start at that bar's open (funding slightly overstated).
+- `Result.meta["confirm"]` counts signals, filled, expired, stopped_out, ran_to_target, gapped_past_stop and no_data
+  (no lower-timeframe bar inside the next bar). `engine.run(..., ltf=bars)` takes the bars; otherwise they load from
+  the symbol.
+- R is the smaller stop, so ΣR and the break-even win rate are not comparable with the plain version: compare the
+  return and drawdown. Measured 2026-12-03 on the crypto strategies (BTC, ETH, SOL; 4h/1h on the daily ones, 15m/5m
+  on ICT): no variant passed the gates. In sample the win rate fell on every daily variant. Each daily variant that
+  made more than plain out of sample also had a deeper drawdown, because a smaller stop buys a bigger position. See
+  the vault note "2026-12-03 Lower-timeframe confirmation entries".
+- Not in the live scan or paper orders yet: wire it there before giving one a forward test.
 
 ## Stop-order strategies (`orders:`)
 For ideas that work with **pending orders** instead of signals on bar close (daily range breakouts, opening-range

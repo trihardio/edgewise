@@ -5,7 +5,8 @@
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
 import { api, useQuery, type Atlas, type AtlasKind, type AtlasNode } from '../api'
 import { HOME, SLOT, dust, layout, project, type Cam } from '../atlas/layout'
-import { Notice } from '../components/ui'
+import { X } from 'lucide-react'
+import { Collapse, Notice, PageBar, Stat } from '../components/ui'
 import './atlas.css'
 
 const KIND: Record<AtlasKind, string> = {
@@ -42,8 +43,9 @@ const lift = (c: [number, number, number], t: number) => c.map((v) => Math.round
 export default function AtlasView() {
   const q = useQuery('atlas', api.atlas, 60_000)
   // a failed refresh keeps the last map (and its camera, pin and filters); only a first load that fails shows the error
-  if (q.error && !q.data) return <div className="atlas atlas-msg"><Notice title="The atlas could not be built">{q.error.message}</Notice></div>
-  if (!q.data) return <div className="atlas atlas-msg"><p className="mute">Mapping the vault, bots, tools and strategies…</p></div>
+  const bar = <div className="page atlas-page"><PageBar title="Brain Atlas" /></div>
+  if (q.error && !q.data) return <div className="atlas atlas-msg">{bar}<Notice title="The atlas could not be built">{q.error.message}</Notice></div>
+  if (!q.data) return <div className="atlas atlas-msg">{bar}<p className="mute arrive-fade">Mapping the vault, bots, tools and strategies…</p></div>
   return <AtlasMap a={q.data} />
 }
 
@@ -251,45 +253,51 @@ function AtlasMap({ a }: { a: Atlas }) {
           onPointerLeave={() => { if (!drag.current) setHoverId(null) }} onDoubleClick={() => setCam(HOME)} />
       </div>
 
-      <p className="atlas-title"><i aria-hidden="true" />Lemma · Atlas · {a.nodes.length} items · {a.edges.length} links · {a.regions.length} regions</p>
+      <div className="page atlas-page">
+        <PageBar title="Brain Atlas" stats={<>
+          <Stat label="Items">{a.nodes.length}</Stat>
+          <Stat label="Links">{a.edges.length}</Stat>
+          <Stat label="Regions">{a.regions.length}</Stat>
+        </>}>
+          <div className="atlas-row">
+            <button type="button" aria-pressed={labels} onClick={() => setLabels((v) => !v)}>Labels</button>
+            <button type="button" onClick={() => setHidden(new Set())}>All</button>
+            <button type="button" onClick={() => setHidden(new Set(a.regions.map((r) => r.key)))}>None</button>
+          </div>
+          <div className="atlas-row">
+            {a.regions.map((r) => (
+              <button key={r.key} type="button" aria-pressed={!hidden.has(r.key)} onClick={() => toggle(r.key)} title={`${r.name}: ${r.sub}`}>
+                {SHORT[r.key] ?? r.key.slice(0, 3).toUpperCase()}
+              </button>
+            ))}
+          </div>
+        </PageBar>
+        <div className="atlas-body">
+          <section className="atlas-legend" aria-label="Regions">
+            <h2>Anatomical regions</h2>
+            {a.regions.map((r) => (
+              <button key={r.key} type="button" aria-pressed={!hidden.has(r.key)} onClick={() => toggle(r.key)}
+                title={hidden.has(r.key) ? `Show ${r.name}` : `Hide ${r.name}`}>
+                <i style={{ background: `var(--atlas-${SLOT[r.key] ?? 1})` }} aria-hidden="true" />
+                <b>{r.name}</b><span>{r.sub}</span><em className="num">{String(r.count).padStart(2, '0')}</em>
+              </button>
+            ))}
+          </section>
 
-      <section className="atlas-legend" aria-label="Regions">
-        <h2>Anatomical regions</h2>
-        {a.regions.map((r) => (
-          <button key={r.key} type="button" aria-pressed={!hidden.has(r.key)} onClick={() => toggle(r.key)}
-            title={hidden.has(r.key) ? `Show ${r.name}` : `Hide ${r.name}`}>
-            <i style={{ background: `var(--atlas-${SLOT[r.key] ?? 1})` }} aria-hidden="true" />
-            <b>{r.name}</b><span>{r.sub}</span><em className="num">{String(r.count).padStart(2, '0')}</em>
-          </button>
-        ))}
-      </section>
+          <p className="atlas-hint">Drag to rotate · Scroll to zoom · Click to pin</p>
 
-      <div className="atlas-tools">
-        <p className="atlas-hint">Drag · rotate · Scroll · zoom · Click · pin</p>
-        <div className="atlas-row">
-          <button type="button" aria-pressed={labels} onClick={() => setLabels((v) => !v)}>Labels</button>
-          <button type="button" onClick={() => setHidden(new Set())}>All</button>
-          <button type="button" onClick={() => setHidden(new Set(a.regions.map((r) => r.key)))}>None</button>
-        </div>
-        <div className="atlas-row">
-          {a.regions.map((r) => (
-            <button key={r.key} type="button" aria-pressed={!hidden.has(r.key)} onClick={() => toggle(r.key)} title={`${r.name}: ${r.sub}`}>
-              {SHORT[r.key] ?? r.key.slice(0, 3).toUpperCase()}
-            </button>
-          ))}
+        {/* read out only what is pinned: announcing every hover would talk over the screen reader */}
+        <aside className="atlas-card" data-pinned={(pinned !== null && focus === pinned) || undefined} aria-live={pinned !== null && focus === pinned ? 'polite' : 'off'}>
+          {shown ? <Card n={shown} region={region(shown.region)} pinned={pinned !== null && focus === pinned} links={near[focus!].map((j) => a.nodes[j])}
+            onPick={(id) => { // a link into a hidden region shows that region again, so the pin is visible
+              const i = index.get(id)
+              if (i !== undefined && hidden.has(a.nodes[i].region)) toggle(a.nodes[i].region)
+              setPinnedId(id)
+            }} onClose={() => setPinnedId(null)} />
+            : <p className="mute">Point at a dot to read it; click to pin it and list its links.</p>}
+        </aside>
         </div>
       </div>
-
-      {/* read out only what is pinned: announcing every hover would talk over the screen reader */}
-      <aside className="atlas-card" aria-live={pinned !== null && focus === pinned ? 'polite' : 'off'}>
-        {shown ? <Card n={shown} region={region(shown.region)} pinned={pinned !== null && focus === pinned} links={near[focus!].map((j) => a.nodes[j])}
-          onPick={(id) => { // a link into a hidden region shows that region again, so the pin is visible
-            const i = index.get(id)
-            if (i !== undefined && hidden.has(a.nodes[i].region)) toggle(a.nodes[i].region)
-            setPinnedId(id)
-          }} onClose={() => setPinnedId(null)} />
-          : <p className="mute">Point at a dot to read it; click to pin it and list its links.</p>}
-      </aside>
     </div>
   )
 }
@@ -304,13 +312,13 @@ function Card({ n, region, pinned, links, onPick, onClose }: {
       <p className="atlas-kind">
         <i style={{ background: `var(--atlas-${SLOT[n.region] ?? 1})` }} aria-hidden="true" />
         {KIND[n.kind] ?? n.kind} · {region?.name ?? n.region}
-        {pinned && <button type="button" className="atlas-x" onClick={onClose} aria-label="Unpin">×</button>}
+        {pinned && <button type="button" className="atlas-x" onClick={onClose} aria-label="Unpin"><X size={14} strokeWidth={1.6} aria-hidden="true" /></button>}
       </p>
       <h3>{n.label}</h3>
       {n.sub && <p className="atlas-sub">{n.sub}</p>}
       {n.path && <p className="atlas-path">{n.path}</p>}
       <p className="atlas-sub num">{n.links} {n.links === 1 ? 'link' : 'links'}</p>
-      {pinned && top.length > 0 && (
+      <Collapse open={pinned && top.length > 0}>
         <ul className="atlas-links">
           {top.slice(0, 12).map((m) => (
             <li key={m.id}><button type="button" onClick={() => onPick(m.id)}>
@@ -319,7 +327,7 @@ function Card({ n, region, pinned, links, onPick, onClose }: {
           ))}
           {top.length > 12 && <li className="mute">+{top.length - 12} more</li>}
         </ul>
-      )}
+      </Collapse>
     </>
   )
 }

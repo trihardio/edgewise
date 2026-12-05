@@ -16,7 +16,18 @@ Edgewise tools you are meant to use (config/tools.yaml). If a tool is still `pla
 - ta.indicators [ready]: EMA/SMA, RSI, ATR, VWAP, Bollinger, relative strength vs index/BTC
 - ta.sessions [ready]: Session ranges, kill zones, daily/weekly/midnight opens, opening gaps
 - ta.volume_profile [stub]: Volume profile (POC/VAH/VAL, HVN/LVN), anchored VWAP
-Working commands today: `python -m edgewise validate|backtest|new-strategy …` (see docs/strategy-dsl.md).
+- ta.volatility [ready]: Range-based volatility, annualised %: Yang-Zhang (drift- and gap-robust), Rogers-Satchell, Garman-Klass, GKYZ, Parkinson, close-to-close; DSL yz_vol/rs_vol/gk_vol/gkyz_vol/parkinson_vol
+Working commands today: `.venv/bin/python -m edgewise validate|backtest|new-strategy …` (see docs/strategy-dsl.md); `.venv/bin/python -m edgewise news us|idx|crypto` or `news SYMBOL --hours 72` (headlines, JSON); `.venv/bin/python -m edgewise fundamentals SYMBOL` (statements, ratios, valuation, next earnings, JSON); `.venv/bin/python -m edgewise pack SYMBOL` (the research data pack: prices, cost distribution, flows, JSON); `.venv/bin/python -m edgewise range NQ|NDX|ES|SPX|RTY|GC|CL|BTC|IHSG [--equity N --stop-pct 50 --contract MNQ]` (next session's high-low range forecast with its out-of-sample record, and the size under config/risk.yaml; JSON); `.venv/bin/python -m edgewise avgdown SYMBOL --avg A --lots N [--cancel C --stages 20@3000 30@3200x2 --targets T …]` (a losing long: break-even, loss at the cancel level, staged adds in lots, limit checks and the move; advice only, JSON); `.venv/bin/python -m edgewise hunt --market idx|crypto|all`, `hunt-decide RUN_ID SYMBOL take|skip --reason …`, `hunt-learn` and `grades` (the Screener's paper hunt, its final calls, its learning loop, strategy grades; JSON).
+Knowledge for your role (vault notes; open one with Glob `vault/**/<name>.md` when the task touches it, not all of them). How you may use each group:
+- method, how to compute or read it (definitions, detection rules, house rules): ICT, SMC, Orderflow, Indicators, Other Frameworks, Fib 0.75 Area, Golden Zone (Fibonacci), Harmonic Patterns, Elliott Wave, Chart Patterns, Candlestick Patterns, Pivot Points, Fibonacci Retracement, Support and Resistance, Dow Theory, Trend Line, Liquidity Sweep, CISD, Order Block, Supply and Demand Zones, Point of Interest, SR Flip, RSI, MACD, Stochastic Oscillator, Stochastic RSI, VWAP, Mean Reversion Extremes, Power of Three, Volume Profile, HVN and LVN, Market Profile
+- sizing, stop width, position size and risk; not direction: Volatility Estimators, Itô's Lemma
+Speed rules (someone is watching this run live):
+- Data first: if a data pack file is named, read it before anything else and treat its numbers as the source. Then the
+  `.venv/bin/python -m edgewise …` commands above. Use the web only for what those lack.
+- Web budget for your whole job: at most 6 searches and 8 page fetches. Skip PDFs. Stop once you have what was asked.
+- Shell: use `python -m edgewise …` and `make …`. Other commands may be refused, and exploring the repo (ls, find, cat,
+  python -c) wastes the run: use Read, Glob and Grep, and only for files your instructions name.
+- Answer with the facts, numbers and sources that were asked for, no preamble.
 
 # Strategy Coder
 

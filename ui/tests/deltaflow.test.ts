@@ -1,7 +1,7 @@
 // `npm test`: the Delta Flow Profile's arithmetic (ui/src/chart/deltaflow.ts), no browser.
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { buyShare, deltaFlow, spanOf } from '../src/chart/deltaflow.ts'
+import { buyShare, deltaFlow, DFP_DEFAULTS, dfpSpan, flowAlpha, spanOf } from '../src/chart/deltaflow.ts'
 
 const bar = (o: number, h: number, l: number, c: number, v: number, t = 0) => ({ t, o, h, l, c, v })
 const sum = (a: Float64Array) => a.reduce((x, y) => x + y, 0)
@@ -65,4 +65,12 @@ test('a picked candle range: times map to bar indices, and only those bars are c
   near(p.lo, 2) // the range's own low and high, not the whole series'
   near(p.lo + 4 * p.step, 9)
   near(sum(p.buy) + sum(p.sell), c.slice(1, 3).reduce((s, b) => s + b.v * (b.h + b.l + b.c) / 3, 0))
+})
+
+test("the place and brightness read from Rassam's TradingView: 51 bars wide, 80 past the last bar", () => {
+  assert.deepEqual(dfpSpan(DFP_DEFAULTS), { bars: 51, right: 80 })
+  assert.equal(dfpSpan({ ...DFP_DEFAULTS, offset: 20 }).right, 87)
+  near(flowAlpha(1, DFP_DEFAULTS.flowColor), 0.97)
+  near(flowAlpha(0, DFP_DEFAULTS.flowColor), 0.27)
+  assert.ok(flowAlpha(0.5, 'rgba(184, 184, 184, 0.3)') < flowAlpha(0.5, DFP_DEFAULTS.flowColor)) // the picked opacity counts
 })

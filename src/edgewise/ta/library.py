@@ -76,7 +76,7 @@ def supertrend(df: pd.DataFrame, n: int = 10, mult: float = 3.0) -> tuple[pd.Ser
 def ichimoku(df: pd.DataFrame, t: int = 9, k: int = 26, s: int = 52) -> dict[str, pd.Series]:
     """Tenkan, kijun and the cloud *as it is displayed at bar t* (spans computed k bars ago).
     Chikou span is omitted on purpose: it is plotted backwards and leaks the future in backtests."""
-    mid = lambda n: (df["high"].rolling(n).max() + df["low"].rolling(n).min()) / 2  # noqa: E731
+    mid = lambda n: (df["high"].rolling(n).max() + df["low"].rolling(n).min()) / 2
     tenkan, kijun = mid(t), mid(k)
     return {"tenkan": tenkan, "kijun": kijun,
             "senkou_a": ((tenkan + kijun) / 2).shift(k), "senkou_b": mid(s).shift(k)}

@@ -7,16 +7,18 @@ import { fmtNum } from '../lib/format'
 import { pct, rate } from './fmt'
 import { Lead, Section, Tile } from './parts'
 
-export function OutlookSection({ brief }: { brief: Brief }) {
+/** `wide`: no column width of its own (the screen stacks it with the risk map). */
+export function OutlookSection({ brief, wide }: { brief: Brief; wide?: boolean }) {
   const o = brief.outlook
   if (!o) return null
   const r = o.range, m = o.morning, h = o.open_habit
   const n = (v: number) => fmtNum(v, 0)
   return (
-    <Section title="Daily view" aside={`known at ${o.decision_time}`}
+    <Section cols={wide ? undefined : 7} title="Daily view" aside={`known at ${o.decision_time}`}
       info="Measured odds only: what is and is not predictable about the next session. No forecast beyond these rates; every rate carries its sample size.">
       <Lead text={o.verdict} />
-      <ul className="rep-tiles">
+      <div className="bf-cq">
+      <ul className="rep-tiles bf-t5">
         <Tile label="Next session, 80% range" value={`${fmtNum(r.low80, 0)} – ${fmtNum(r.high80, 0)}`}
           note={`held ${rate(r.held80.rate)} of ${n(r.held80.sessions)} · ${fmtNum(r.width80_pct, 1)}% wide`} />
         <Tile label="Next session, 50% range" value={`${fmtNum(r.low50, 0)} – ${fmtNum(r.high50, 0)}`}
@@ -31,6 +33,7 @@ export function OutlookSection({ brief }: { brief: Brief }) {
           note={`closed above open, ${n(h.sessions)} sessions`}
           info={`Closed above its open on ${n(h.sessions)} sessions since ${h.since}. Gapped up ${rate(h.gap_up_rate)} of them, then ${pct(h.avg_open_to_close_pct)} on average.`} />
       </ul>
+      </div>
       <dl className="bf-kv bf-read selectable">
         <dt>Size of move</dt><dd><Lead className="" text={o.regime.line} /></dd>
         <dt>Morning</dt><dd><Lead className="" text={m.reading} /></dd>

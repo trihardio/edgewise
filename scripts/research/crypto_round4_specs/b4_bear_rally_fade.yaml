@@ -1,0 +1,29 @@
+# Round 4, B4: fade a bounce inside a 4h downtrend with a wide stop. Research only, not a live strategy.
+name: R4 B4 Bear Rally Fade
+summary: 4h short when RSI(14) falls back under 60, with the coin under its 200 EMA and BTC under its 400-bar average.
+status: spec
+kind: intraday
+market: crypto
+crypto_tier: alts
+symbols: [BINANCE:BTCUSDT.P]
+timeframe: 4h
+start: 2020-01-01
+end: null
+indicators:
+  rsi14: rsi(close, 14)
+  ema200: ema(close, 200)
+long: null
+short:
+  rules:
+    - rsi14 < 60 and prev(rsi14, 1) >= 60
+    - close < ema200
+    - "btc('close < sma(close, 400)')"
+exit:
+  stop:   {type: atr, length: 14, mult: 3.0}
+  target: {type: rr, value: 2}
+  time_stop_bars: 30
+risk:
+  initial_equity: 10000
+  risk_per_trade_pct: 1.0
+  max_position_pct: 20
+costs: market

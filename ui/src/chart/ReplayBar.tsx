@@ -3,6 +3,7 @@
 // while `picking`. Paper only: there are no buy or sell buttons, and nothing is simulated as an order.
 import { ChevronsRight, FastForward, Pause, Play, X } from 'lucide-react'
 import { useEffect } from 'react'
+import { usePresence } from '../components/ui'
 import { Menu } from './Menu'
 import { createStore } from './mini'
 import { delayMs, nextTime, SPEEDS } from './replay'
@@ -40,15 +41,16 @@ export function replayStep(): boolean {
 
 export function ReplayBar() {
   const s = replay.use((r) => r)
+  const shown = usePresence(s.on) // grows in from the bottom edge, leaves faster (base.css .float-in)
   useEffect(() => {
     if (!s.playing) return
     const id = setInterval(() => { if (!replayStep()) clearInterval(id) }, delayMs(s.speed))
     return () => clearInterval(id)
   }, [s.playing, s.speed])
-  if (!s.on) return null
+  if (!shown) return null
   const ready = s.at !== null
   return (
-    <div className="rp-bar" role="toolbar" aria-label="Bar replay">
+    <div className="rp-bar float-in" role="toolbar" aria-label="Bar replay" data-leaving={shown === 'leaving' || undefined}>
       {s.picking
         ? <span className="rp-hint">Click a bar to start replay</span>
         : <span className="rp-hint num">Replay</span>}

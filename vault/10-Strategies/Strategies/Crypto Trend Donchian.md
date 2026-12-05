@@ -61,3 +61,19 @@ the gate. Costs are not the problem: 2x costs barely move the result. The three 
 ## Next
 Get more out-of-sample trades before judging it: more coins that are not just BTC, ETH and SOL, or a longer history. Do
 not tune the channel lengths on a sample this small.
+
+## Pooled batch (2026-11-28, crypto strategy lab)
+The "more coins" test from Next, run by the crypto strategy lab ([[2026-11-28 Crypto strategy lab]]): `edgewise batch
+--universe binance_top --mode swing --end 2026-11-27`, job `c4b5a26c57ea`, 38 of today's 40 most traded Binance coins,
+daily bars from 2018-01-01, costs with funding. In-sample 505 trades +0.84R PF 2.85; out-of-sample 228 trades +0.66R,
+PF 2.35, max DD -18.9% (pooled 1% path), 2x costs +0.70R, demo account +41.3%. 6/6 gates, app grade A (84.4). Report:
+[[2026-11-27 Crypto Trend Donchian BINANCE Binance top 40 swing]]. Caveats: the OOS leans on a few coins that are on
+today's list because they rallied (without ZEC, XLM, XRP and HBAR: +0.09R, PF 1.17). Successor: [[Crypto Trend Donchian v2]]
+(BTC filter, 3-of-5 confluences; higher OOS expectancy and demo return, same 6/6 gates, so this file is kept).
+
+## Round 2 (2026-11-28, survivorship-free)
+- clean holdout (unseen coins and years, point-in-time top 40, delisted included) 498 trades, +0.34R, PF 1.70, demo +76% (DD -32%), grade C; point-in-time 2017-2026 +0.48R, demo +292%. Survivor list to point-in-time: -0.30R. A forward-test candidate. Details: [[2026-11-28 Crypto strategies round 2, survivorship-free]].
+
+## Concepts used (linked 2026-12-05)
+From the rules' DSL calls, joined to the concept library (`config/concepts.yaml`, `python -m edgewise concepts`).
+- `strategies/crypto-trend-donchian.yaml`: [[Time-Series Momentum]] · [[Breakout Entry Timing and Failed Breakouts]]

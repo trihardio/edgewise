@@ -7,7 +7,7 @@
 | `ta/` | Pure, tested detectors: indicators, swings/structure, FVG/OB/liquidity, sessions, volume profile, orderflow | `ta.*` |
 | `strategies/` | `backtesting.py` Strategy subclasses by family; each links to its vault spec | n/a |
 | `backtest/` | Engine adapter (fees, slippage, lots), optimisation, walk-forward, Monte Carlo, vault reports | `bt.*` |
-| `forwardtest/` | Paper trading on live data; signal + fill log | `fwd.*` |
+| `forwardtest/` | Paper broker (`broker.py`), the setup behind each trade (`setups.py`), the daily and weekly forward-test brief (`brief.py`) | `fwd.*`, `pf.paper` |
 | `screener/` | Runs `config/screens.yaml` presets | `screen.*` |
 | `portfolio/` | Positions (CSV first), metrics, journal, sizing, risk checks against `config/risk.yaml` | `pf.*`, `risk.*` |
 | `integrations/tradingview/` | Webhook receiver for TradingView alerts, Pine Script export | `tv.*` |

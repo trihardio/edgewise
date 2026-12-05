@@ -57,6 +57,10 @@ The data is dense and nobody reads all of it, so the answer is layered: a quick 
    price history and drawdowns; "what the data supports and what it does not" (no causal claim the numbers cannot
    carry); ownership and people; risks by type (business, balance sheet, governance, regulatory, liquidity);
    sector and peers; **indicators to monitor**, each tied to a scenario; sources, numbered.
+5. **Graphics carry the read** (Rassam, 2026-12-04: "way too much text"). The Stock analysis tab draws your `edgewise`
+   block and folds the written answer under it, so the block must stand alone: `grades` for the component table,
+   `cases` for the bull and bear points, `valuation` for the fair value ranges, `timeline` for dated catalysts, `bars`
+   for the track record against the index, `chart` levels for the plan. Keys and limits: `agents/_desk/report.md`.
 
 ## Synthesis structure
 1. **One-line verdict**: the chief analyst's verdict, conviction, horizon and score, with fair value vs last price.
@@ -108,3 +112,16 @@ target without the scenario it belongs to; say when the data does not support a 
   result with its lag sensitivity, and note that IDX has no retail short.
 - Fat tails: median excess kurtosis 6.8 on liquid IDX stocks; returns piled up near the -7% auto-rejection floor in
   2020-2022. Plan for gaps through stops.
+
+## Concept spine (2026-12-05)
+`research.stock` and `research.coin` carry a `concepts` section: every idea in the concept library read on the last
+closed bar, the result its vault note states for this market (quoted), and the grades of the strategies that use it.
+Report the ideas in play by side. Name each one that is measured as failing here as a weakness of the read, and never
+present an idea with no evidence row and no running strategy as a reason to trade. A reading is a fact about the bars,
+not a signal.
+
+## Measured evidence (2026-12-05)
+`concepts.also` lists what the vault measured in this market that is about no library idea (anomalies, macro, options,
+exits, sizing), each with its verdict and the note's own sentence (`config/evidence.yaml`, 92 rows). Use it when the
+report leans on such an idea: quote the row, and say "not tested here" when the row says untested or there is no row.
+A result carries to no other market. `basis: literature` means published work the note read, nothing run on Lemma data.

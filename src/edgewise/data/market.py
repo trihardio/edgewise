@@ -25,7 +25,7 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
-from edgewise.data import instruments
+from edgewise.data import binance_budget, instruments
 
 ROOT = Path(__file__).resolve().parents[3]
 CACHE = ROOT / "data" / "cache"
@@ -40,6 +40,8 @@ RESAMPLE = {"3m": ("1m", "3min"), "2h": ("1h", "2h"), "3h": ("1h", "3h"), "4h": 
 MARKETS_TTL = 86_400  # a venue's market list (new listings) is reloaded once a day
 _clients: dict[str, tuple[Any, float]] = {}
 _clients_lock = threading.Lock()
+_building: dict[str, threading.Lock] = {}  # one market-list load per venue at a time (ccxt_client)
+_failed: dict[str, tuple[float, Exception]] = {}  # venue -> (when its last market-list load failed, the error)
 
 
 class DataError(RuntimeError):
@@ -79,10 +81,12 @@ def load_ohlcv(symbol: str, timeframe: str, start: str | None = None, end: str |
         return _clean(pd.read_csv(ROOT / ticker if not Path(ticker).is_absolute() else ticker))
 
     # "|s": cached bars built before session-anchored resampling (2026-11-27) are not reused
-    key = hashlib.md5(f"{symbol}|{tf}|{start}|{end}{'|s' if tf in RESAMPLE else ''}".encode()).hexdigest()[:12]
+    # "|t": Binance perp bars cached before they carried the taker share (2026-11-29) are not reused either
+    flag = ("|s" if tf in RESAMPLE else "") + ("|t" if prefix == "BINANCE" and ticker.upper().endswith(".P") else "")
+    key = hashlib.md5(f"{symbol}|{tf}|{start}|{end}{flag}".encode()).hexdigest()[:12]
     cache_file = CACHE / f"{symbol.replace(':', '-').replace('/', '')}_{tf}_{key}.csv"
     if use_cache and cache_file.exists() and end:  # only cache closed historical windows
-        return _tag(_clean(pd.read_csv(cache_file)), symbol)
+        return _tag(_drop_idx_filler(_clean(pd.read_csv(cache_file)), prefix, tf), symbol)
 
     if prefix == "IDX":
         df = _yfinance(instruments.yahoo_symbol(symbol), tf, start, end, session=True)  # BBRI.JK; IDX:COMPOSITE is ^JKSE
@@ -97,7 +101,17 @@ def load_ohlcv(symbol: str, timeframe: str, start: str | None = None, end: str |
     if use_cache and end:
         CACHE.mkdir(parents=True, exist_ok=True)
         df.reset_index().to_csv(cache_file, index=False)
-    return _tag(df, symbol)
+    return _tag(_drop_idx_filler(df, prefix, tf), symbol)
+
+
+def _drop_idx_filler(df: pd.DataFrame, prefix: str, tf: str) -> pd.DataFrame:
+    """Drop IDX daily/weekly rows with no trade (volume 0 and high == low). Yahoo fills Jakarta holidays and
+    suspensions this way, mostly 2016-2019 (BBRI 2018: 261 rows, 29 of them flat with no volume), and the filler
+    shrank ATR and stretched every n-bar lookback. Intraday bars are left alone: the 09:00 bar has zero volume but
+    real prices (vault IDX note)."""
+    if prefix != "IDX" or tf not in ("1d", "d", "1w", "w") or df.empty:
+        return df
+    return df[~((df["volume"] <= 0) & (df["high"] == df["low"]))]
 
 
 def _tag(df: pd.DataFrame, symbol: str) -> pd.DataFrame:
@@ -112,7 +126,7 @@ def _clean(df: pd.DataFrame) -> pd.DataFrame:
     if tcol is not None:
         df = df.set_index(tcol)
     df.index = pd.to_datetime(df.index, utc=True)
-    df = df[["open", "high", "low", "close", "volume"]].astype(float)
+    df = df[["open", "high", "low", "close", "volume", *(["taker"] if "taker" in df else [])]].astype(float)
     df = df[~df.index.duplicated()].sort_index().dropna(subset=["open", "high", "low", "close"])
     df.index.name = "time"
     return df
@@ -135,15 +149,36 @@ def ccxt_client(venue: str) -> Any:
         hit = _clients.get(venue)
         if hit and time.monotonic() - hit[1] < MARKETS_TTL:
             return hit[0]
-    try:
-        import ccxt
-    except ImportError as e:
-        raise DataError("ccxt not installed: run `make setup`") from e
-    ex = getattr(ccxt, venue)({"enableRateLimit": True})
-    ex.load_markets()
-    with _clients_lock:
-        _clients[venue] = (ex, time.monotonic())
-    return ex
+        building = _building.setdefault(venue, threading.Lock())
+    asked = time.monotonic()
+    # Cold callers wait for one load: 8 paper-fill threads each loading Binance's markets took 6.8-15.2 s, one 1.3 s (2026-12-04)
+    with building:
+        with _clients_lock:
+            hit = _clients.get(venue)
+            if hit and time.monotonic() - hit[1] < MARKETS_TTL:
+                return hit[0]
+            failed = _failed.get(venue)
+        # A load that failed while this caller queued: share its error. Each queued caller retrying the 10 s connect
+        # timeouts in turn hung /api/paper and an API reload for 7+ minutes (2026-12-05). A later caller tries again.
+        if failed and failed[0] >= asked:
+            raise DataError(f"{venue}'s market list did not load: {failed[1]}")
+        try:
+            import ccxt
+        except ImportError as e:
+            raise DataError("ccxt not installed: run `make setup`") from e
+        ex = getattr(ccxt, venue)({"enableRateLimit": True})
+        if venue == "binance":
+            binance_budget.guard(ex)
+        try:
+            ex.load_markets()
+        except Exception as e:
+            with _clients_lock:
+                _failed[venue] = (time.monotonic(), e)
+            raise
+        with _clients_lock:
+            _clients[venue] = (ex, time.monotonic())
+            _failed.pop(venue, None)
+        return ex
 
 
 def ccxt_symbol(ex: Any, ticker: str) -> str:
@@ -172,12 +207,20 @@ def _yfinance(ticker: str, tf: str, start: str | None, end: str | None, session:
     if interval is None:
         raise DataError(f"timeframe '{tf}' not supported for stocks (use 1m..1h, 2h/4h/8h/12h, 1d, 1w)")
     log, grab = logging.getLogger("yfinance"), _YfErrors(ticker)
+    level = log.level
     log.addHandler(grab)
+    # other modules mute yfinance (level CRITICAL) against delisted-ticker noise, which also hid the reason from `grab`:
+    # a rate limit then read as "no data" and batches did not stop (D-078). Listen at ERROR for this call.
+    # shortcut: threads restore each other's saved level, so a parallel batch can leave it at ERROR (more log noise,
+    # never a lost reason); move to a counted lock if that noise shows up
+    if log.getEffectiveLevel() > logging.ERROR:
+        log.setLevel(logging.ERROR)
     try:
         df = yf.download(ticker, start=start, end=end, interval=interval, auto_adjust=True,
                          progress=False, multi_level_index=False)
     finally:
         log.removeHandler(grab)
+        log.setLevel(level)
     if df is None or df.empty:
         if any(k in grab.why for k in _DOWN):
             raise SourceDown(f"Yahoo refused or could not be reached ({grab.why[:140]}). Yahoo throttles after "
@@ -197,17 +240,28 @@ def _ccxt(exchange: str, ticker: str, tf: str, start: str | None, end: str | Non
     since = int(pd.Timestamp(start or "2020-01-01", tz="UTC").timestamp() * 1000)
     until = int(pd.Timestamp(end, tz="UTC").timestamp() * 1000) if end else None
     rows: list[list] = []
+    binance, limit = exchange == "binance", 1000
+    # Binance's own perp candles also say how much was bought at market; ccxt's fetch_ohlcv drops it. Share of volume.
+    perp = ex.market(pair)["id"] if binance and ticker.upper().endswith(".P") else None
     while True:
-        batch = ex.fetch_ohlcv(pair, timeframe=tf, since=since, limit=1000)
+        if binance:  # it charges by the limit asked for, not by the bars returned: ask only for what is left
+            left = (until or time.time() * 1000) - since
+            limit = min(1000, max(2, int(left // (ex.parse_timeframe(tf) * 1000)) + 2))
+        if perp:
+            raw = ex.fapiPublicGetKlines({"symbol": perp, "interval": ex.timeframes[tf], "startTime": since, "limit": limit})
+            batch = [[int(r[0]), *map(float, r[1:6]), float(r[9]) / float(r[5]) if float(r[5]) else float("nan")] for r in raw]
+        else:
+            batch = ex.fetch_ohlcv(pair, timeframe=tf, since=since, limit=limit)
         if not batch:
             break
         rows += batch
         since = batch[-1][0] + 1
-        if (until and since >= until) or len(batch) < 2:
+        # Binance fills every page it can, so a short one is the last; other venues cap pages below 1000
+        if (until and since >= until) or len(batch) < (limit if binance else 2):
             break
     if not rows:
         raise DataError(f"no data from {exchange} for {pair} {tf}")
-    df = pd.DataFrame(rows, columns=["time", "open", "high", "low", "close", "volume"])
+    df = pd.DataFrame(rows, columns=["time", "open", "high", "low", "close", "volume", *(["taker"] if perp else [])])
     df["time"] = pd.to_datetime(df["time"], unit="ms", utc=True)
     df = _clean(df)
     return df[df.index < pd.Timestamp(end, tz="UTC")] if end else df

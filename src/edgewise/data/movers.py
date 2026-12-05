@@ -21,13 +21,14 @@ from typing import Any
 
 import yaml
 
+from edgewise.data.crypto_universe import leveraged
+
 BASE = "https://api.binance.com/api/v3"
 TOP_N = 150
 CHUNK = 100  # the most symbols one rolling-window request may name
 RESPONSE_TTL = 60  # seconds a fetched list counts as fresh
 SYMBOLS_TTL = 86_400
 STABLE_BASES = frozenset({"USDC", "FDUSD", "TUSD", "USDP", "DAI", "EUR", "AEUR", "PAXG", "XAUT"})
-LEVERAGED_SUFFIXES = ("UP", "DOWN", "BULL", "BEAR")  # Binance leveraged tokens, e.g. BTCUPUSDT
 SYMBOL_OK = re.compile(r"[A-Z0-9._-]{1,50}")
 
 
@@ -79,11 +80,11 @@ def _fetch() -> list[dict[str, Any]]:
     symbols = _usdt_symbols()
     tickers = _get("ticker/24hr")
     listed, tagged = _not_crypto()
-    drop = STABLE_BASES | listed | tagged
+    drop, bases = STABLE_BASES | listed | tagged, set(symbols.values())
     # ASCII only: Binance rejects a whole `symbols` list that holds a non-ASCII name (e.g. 牛来USDT) with 400
     keep = [t for t in tickers
             if t["symbol"] in symbols and symbols[t["symbol"]] not in drop
-            and not symbols[t["symbol"]].endswith(LEVERAGED_SUFFIXES) and SYMBOL_OK.fullmatch(t["symbol"])]
+            and not leveraged(symbols[t["symbol"]], bases) and SYMBOL_OK.fullmatch(t["symbol"])]
     keep.sort(key=lambda t: float(t["quoteVolume"]), reverse=True)
     picked = [t["symbol"] for t in keep[:TOP_N]]
     rows: list[dict[str, Any]] = []

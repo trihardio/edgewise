@@ -18,7 +18,7 @@ inputs:
   timeframe: 4h
   style: swing            # scalp | intraday | swing | position
 
-tools: [risk.check, vault.read]
+tools: [risk.check, vault.read, research.stock, research.coin, research.concepts, lse.options_chain]
 
 subagents: [bias-reader, level-mapper, confluence-scorer, devils-advocate, position-sizer]
 
@@ -39,8 +39,8 @@ workflow:
 # the notes of its tools' `notes:` are added on top. Checked by make map.
 knowledge:
   method: ["Portfolio Rules"]
-  evidence: ["Market Theories", "Market Breadth", "2026-11-26 Scorecard of the reference reports' calls", "2026-11-26 Stop on close and scale-in on IDX", "2026-11-26 Four new IDX ideas, event study", "2026-11-27 Time-series tests on IDX"]
-  context: ["Scale-In and Stop on Close"]
+  evidence: ["Market Theories", "Market Breadth", "2026-11-26 Scorecard of the reference reports' calls", "2026-11-26 Stop on close and scale-in on IDX", "2026-11-26 Four new IDX ideas, event study", "2026-11-27 Time-series tests on IDX", "2026-11-28 Crypto strategy lab"]
+  context: ["Scale-In and Stop on Close", "Averaging Down"]
   sizing: ["Kelly Criterion", "Volatility Targeting and Managed Portfolios", "Fat Tails and Jarque-Bera"]
 
 reads_vault:

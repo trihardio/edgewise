@@ -37,7 +37,7 @@ export function Targets({ spec, results, onSaved }: { spec: string; results: Tar
       </div>
       {!edit ? (
         rows.length ? (
-          <ul className="tg-list">
+          <ul className="tg-list arrive-fade">
             {rows.map((r, i) => (
               <li key={i} title={r.note}>
                 {r.pass === null ? <span className="tg-na" aria-label="Not measured">–</span> : <Seal on={r.pass} />}
@@ -48,7 +48,7 @@ export function Targets({ spec, results, onSaved }: { spec: string; results: Tar
           </ul>
         ) : <p className="side-note mute">No targets yet. Press Edit to add pass marks.</p>
       ) : (
-        <div className="tg-edit">
+        <div className="tg-edit arrive-fade">
           {edit.map((r, i) => (
             <div key={i} className="tg-row">
               <Select aria-label={`Target ${i + 1} measure`} value={r.metric} onChange={(v) => set(i, { metric: v })}

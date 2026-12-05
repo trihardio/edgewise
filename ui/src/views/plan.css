@@ -1,9 +1,17 @@
-/* Trade planner. The three-panel frame comes from tests.css; the form gets the full panel width. */
-.tri.plan { grid-template-columns: var(--panel-w) minmax(0, 1fr) var(--panel-w); }
-@media (max-width: 1240px) { .tri.plan { grid-template-columns: 252px minmax(0, 1fr) 288px; } }
+/* Trade planner: the page kit's title strip, then three bordered panels that fill the centred column evenly:
+   the inputs, the sized plan, the checks. Row and list styles (.kv, .gate, .table) come from base.css. */
+.plan-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1fr); align-items: stretch; }
+@media (max-width: 1240px) { .plan-grid { grid-template-columns: 1fr; } }
+.plan-grid > .panel { padding-bottom: var(--s4); min-height: auto; }
+.plan .gate, .plan .kv { padding-inline: var(--s3); }
+.plan .side-note { padding-inline: var(--s3); }
+.plan .notice, .plan .tests-skel { padding-inline: var(--s3); }
 
-.plan-form { padding-bottom: 0; }
-.plan-fields { display: grid; gap: var(--s3); padding: 4px var(--s4) var(--s2); }
+.plan-sub { padding: var(--s4) var(--s3) var(--s1); font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: var(--s2); }
+.plan-form > .plan-sub, .plan-chk > section + section { border-top: 1px solid var(--line); margin-top: var(--s3); }
+
+.plan-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s3); padding: var(--s2) var(--s3); }
+.plan-wide { grid-column: 1 / -1; }
 .plan-label { display: flex; justify-content: space-between; align-items: center; gap: var(--s2); font-size: var(--text-xs); color: var(--mute); }
 .plan-link {
   font-size: var(--text-xs); color: var(--accent); display: inline-flex; align-items: center; gap: 4px;
@@ -14,7 +22,6 @@
 .plan-link:active { color: var(--accent-hover); }
 .plan-link:disabled { color: var(--mute); cursor: wait; text-decoration: none; }
 .plan-err { color: var(--down); font-size: var(--text-sm); line-height: 1.4; user-select: text; }
-.plan-hint { margin-top: -6px; font-size: var(--text-xs); color: var(--mute); }
 .plan-form .seg { width: 100%; }
 .plan-form .seg button { flex: 1; }
 .plan-targets { border: 0; padding: 0; display: grid; gap: 6px; min-width: 0; }
@@ -23,27 +30,28 @@
 .plan-target > span { font-size: var(--text-xs); }
 .btn.plan-icon { width: 34px; height: 34px; padding: 0; }
 .plan-add { justify-self: start; margin-top: 2px; }
-.plan-clear { padding: var(--s3) var(--s4); border-top: 1px solid var(--line); margin-top: var(--s5); position: sticky; bottom: 0; background: var(--bg); }
-.plan-clear p { font-size: var(--text-sm); line-height: 1.5; margin-bottom: var(--s2); }
-.plan-clear-row { display: flex; gap: var(--s2); }
 
-/* centre panel: the symbol line, then the sized plan */
-.plan-main { overflow-y: auto; }
-.plan-head { flex: none; display: flex; align-items: baseline; gap: var(--s3); padding: var(--s3) var(--s4); border-bottom: 1px solid var(--line); }
-.plan-head b { font-size: var(--text); font-weight: 600; }
-.plan-head span { font-size: var(--text-sm); }
-.plan-body { padding: 0 0 var(--s5); }
-.plan-body .panel-title { padding-top: var(--s4); }
-.plan-big { display: flex; align-items: baseline; gap: 10px; padding: var(--s4) var(--s4) var(--s2); }
-.plan-limits { padding: 0 0 var(--s3); border-top: 1px solid var(--line); margin-top: var(--s2); display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
-.plan-limits > h3 { grid-column: 1 / -1; }
-.plan-limits .kv { grid-template-columns: minmax(0, 1fr); gap: 2px; } /* four limits across the panel, name over value, not a half-width list */
-.plan-note { padding: 2px var(--s4) 6px; font-size: var(--text-sm); line-height: 1.5; max-width: 62ch; }
-.plan-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); column-gap: var(--s4); }
+/* Clear plan lives in the title strip; its confirmation opens in the same place */
+.plan-clear { display: flex; align-items: center; gap: var(--s2); font-size: var(--text-sm); }
+
+/* centre panel: the R figure leads, then size, risk, fees, targets and the limits */
+.plan-body, .plan-sized { display: grid; gap: var(--s1); align-content: start; }
+.plan-sized, .plan-list, .plan-summary { transition: opacity var(--fast) var(--ease); }
+.plan [data-stale='true'] { opacity: 0.5; } /* the last sized plan, while a changed number is worked out */
+.plan-big { display: grid; gap: var(--s1); padding: var(--s3) var(--s3) var(--s2); }
+.plan-big .figure { font-size: 72px; line-height: 1; }
+.plan-note { padding: 2px var(--s3) 6px; font-size: var(--text-sm); line-height: 1.5; max-width: 62ch; }
+.plan-main { container: plan-main / inline-size; }
+/* size and fees stack on the left, risk (the one with the note) takes the full height on the right */
+.plan-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: 'size risk' 'fees risk'; grid-template-rows: auto 1fr; column-gap: var(--s4); }
 .plan-cols > section { border-bottom: 1px solid var(--line); padding-bottom: var(--s3); min-width: 0; }
-.plan-targets-sec { padding-bottom: var(--s3); }
-.table.plan-targets-t td, .table.plan-targets-t th { padding-left: var(--s4); }
-.table.plan-targets-t th:last-child, .table.plan-targets-t td:last-child { padding-right: var(--s4); }
+.plan-c-size { grid-area: size; } .plan-c-risk { grid-area: risk; } .plan-c-fees { grid-area: fees; }
+@container plan-main (max-width: 520px) { .plan-cols { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'size' 'risk' 'fees'; } }
+.plan-targets-sec { padding-bottom: var(--s2); }
+.table.plan-targets-t td, .table.plan-targets-t th { padding-left: var(--s3); }
+.table.plan-targets-t th:last-child, .table.plan-targets-t td:last-child { padding-right: var(--s3); }
+.plan-tiles { padding: var(--s2) var(--s3) 0; grid-template-columns: repeat(2, minmax(0, 1fr)); } /* 2 and 2, or all four in a row: never three and an orphan */
+@container plan-main (min-width: 560px) { .plan-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
 /* right panel */
 .plan-list { list-style: none; padding: 0; }
@@ -52,5 +60,7 @@
 .plan-check > span { line-height: 1.4; padding-right: var(--s2); }
 .plan-check .seal { margin-top: 1px; }
 .plan-summary { padding-top: var(--s2); font-weight: 500; }
-.plan-copy { padding: var(--s4) var(--s4) 0; }
+.plan-chk { display: flex; flex-direction: column; }
+.plan-copy { padding: var(--s3) var(--s3) 0; }
+.plan-chk > .plan-copy { margin-top: auto; } /* the one action sits at the panel's foot */
 .plan-copy .side-note { padding: var(--s2) 0 0; }

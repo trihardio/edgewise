@@ -6,7 +6,7 @@ aliases: ['VP', 'Volume at Price', 'POC', 'Value Area', 'VAH', 'VAL']
 detector: edgewise.ta.library:poc (rolling POC; VAH/VAL pending)
 tags: [concept, orderflow, volume-profile]
 source: claude
-updated: 2026-11-24
+updated: 2026-11-29
 ---
 # Volume Profile
 
@@ -74,3 +74,9 @@ Related: [[Delta Flow Profile]] · [[Auction Market Theory]] · [[VWAP]]
 
 ## In the app (2026-11-27)
 The Chart has TradingView's **Volume Profile / Fixed Range**: rows from the left of the range, up and down volume side by side, value area brighter, POC line. Colours and width are TradingView's own defaults read from TradingView Desktop; inputs are Rassam's (150 bars, 24 rows, 70%). Volume is spread over each candle's high-low range, while TradingView uses lower-timeframe bars, so rows can differ slightly. Uses the same picked candle range as [[Delta Flow Profile]]. D-089.
+
+## Settings (2026-11-29)
+The chart's version now has TradingView's Inputs / Style / Visibility tabs with Rassam's settings (150 bars, 24 rows, 70%,
+POC width 2) and colours that can be changed. The colours are blue for up, orange for down and a red POC line, matched to
+the screenshots by eye. They replace the defaults described above. The POC line runs to the right edge, and a blue label
+shows its price. [[Decision Log]] D-116.

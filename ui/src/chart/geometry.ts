@@ -1,17 +1,41 @@
 // Bar index <-> time. Drawings are anchored to a real bar time (unix s, UTC) and a price, so they
 // survive timeframe changes and the backend's sliding window. A time past the last bar (or before the
 // first) is extrapolated with the typical bar length.
-import type { Candle } from '../api'
+import type { ITimeScaleApi, Logical, Time } from 'lightweight-charts'
+import type { Candle, Market } from '../api'
+import type { Box } from './drawings'
+
+/** Only a bar's opening time matters here, so the bars to come (withFuture) work like real ones. */
+type Opens = readonly Pick<Candle, 't'>[]
+
+/** Pane x of a bar index that may be fractional. lightweight-charts 5.3's logicalToCoordinate returns 0 for any
+ *  non-integer logical, so a drawing anchored mid-bar (placed on 1h, seen on 4h) collapsed onto the pane's left edge
+ *  and vanished. Bars are evenly spaced, so the whole bar's x plus the fraction of a bar's spacing is exact. */
+export function xOfLogical(ts: Pick<ITimeScaleApi<Time>, 'logicalToCoordinate' | 'options'>, l: number): number | null {
+  if (!Number.isFinite(l)) return null
+  const i = Math.floor(l), x = ts.logicalToCoordinate(i as Logical)
+  return x === null ? null : x + (l - i) * ts.options().barSpacing
+}
+
+/** A candle range after a drag of `dl` bars. An edge stops at the other edge, the body keeps its length, and neither goes
+ * past the loaded bars (a start older than them stays as it is while the end is dragged). */
+export function dragRange<R extends { from: number; to: number }>(c: Opens, r: R, part: 'from' | 'to' | 'body', dl: number): R {
+  const at = (t: number) => Math.round(logicalOfTime(c, t)), i = at(r.from), j = at(r.to), d = Math.round(dl)
+  const lo = part === 'to' ? i - j : Math.min(0, -i), hi = part === 'from' ? j - i : Math.max(0, c.length - 1 - j)
+  const n = Math.max(lo, Math.min(hi, d))
+  if (!n) return r
+  return { ...r, ...(part === 'to' ? {} : { from: timeOfLogical(c, i + n) }), ...(part === 'from' ? {} : { to: timeOfLogical(c, j + n) }) }
+}
 
 /** Index of the last bar that opened at or before `t`; -1 when `t` is before the first bar. */
-export function barAt(candles: Candle[], t: number): number {
+export function barAt(candles: Opens, t: number): number {
   let lo = 0, hi = candles.length - 1, ans = -1
   while (lo <= hi) { const mid = (lo + hi) >> 1; if (candles[mid].t <= t) { ans = mid; lo = mid + 1 } else hi = mid - 1 }
   return ans
 }
 
 /** Typical bar length in seconds: the median of the last 50 gaps, so weekends do not skew it. */
-export function barStep(c: Candle[]): number {
+export function barStep(c: Opens): number {
   const gaps: number[] = []
   for (let i = Math.max(1, c.length - 50); i < c.length; i++) gaps.push(c[i].t - c[i - 1].t)
   if (!gaps.length) return 3600
@@ -20,7 +44,7 @@ export function barStep(c: Candle[]): number {
 }
 
 /** Fractional bar index of time `t`. */
-export function logicalOfTime(c: Candle[], t: number, step = barStep(c)): number {
+export function logicalOfTime(c: Opens, t: number, step = barStep(c)): number {
   const n = c.length
   if (!n) return NaN
   if (t >= c[n - 1].t) return n - 1 + (t - c[n - 1].t) / step
@@ -30,12 +54,87 @@ export function logicalOfTime(c: Candle[], t: number, step = barStep(c)): number
 }
 
 /** Time of a fractional bar index. */
-export function timeOfLogical(c: Candle[], l: number, step = barStep(c)): number {
+export function timeOfLogical(c: Opens, l: number, step = barStep(c)): number {
   const n = c.length
   if (l >= n - 1) return c[n - 1].t + (l - (n - 1)) * step
   if (l <= 0) return c[0].t + l * step
   const i = Math.floor(l)
   return c[i].t + (l - i) * (c[i + 1].t - c[i].t)
+}
+
+const DAY = 86400, FUTURE = 500 // bars to come; past them every step counts as a bar again
+const LATE = 1800 // how late a feed may bring a bar
+const futures = new WeakMap<Opens, Opens>()
+
+/** The bars, then the opening times of the bars to come, so a time after the last bar sits in the same place on every
+ * timeframe and stays there once its bars are real. The hours come from the bars themselves: each weekday repeats its
+ * fullest whole day of the last four weeks, so a holiday, a half day or today's unfinished session is not copied. With too
+ * few bars for that, a stock repeats the times it has traded at, and forex and commodities trade all day on weekdays.
+ * A bar whose time has passed without it arriving (a half day, a holiday, a stock that stopped trading) is left out.
+ * Crypto never closes and a weekly bar has no hours, so their bars are returned as they are.
+ * shortcut: coming holidays are not known, and a clock change counts only once its bars load. Upgrade with an exchange calendar. */
+export function withFuture(c: Opens, market: Market, step = barStep(c)): Opens {
+  if (market === 'crypto' || c.length < 2 || step >= 7 * DAY) return c
+  const made = futures.get(c)
+  if (made) return made
+  const end = c[c.length - 1].t, dayOf = (t: number) => Math.floor(t / DAY), allDay = market === 'forex' || market === 'commodity'
+  const workday = (d: number) => (d + 3) % 7 < 5 // day 0 (1 Jan 1970) was a Thursday
+  const today = dayOf(end), first = dayOf(c[0].t), days = new Map<number, number[]>()
+  for (let i = c.length - 1; i >= 0 && c[i].t > end - 29 * DAY; i--) {
+    const d = dayOf(c[i].t), times = days.get(d)
+    if (times) times.unshift(c[i].t - d * DAY)
+    else days.set(d, [c[i].t - d * DAY])
+  }
+  const week: number[][] = Array.from({ length: 7 }, () => []), seen = new Set<number>()
+  let usual: number[] = []
+  for (const [d, times] of days) { // newest first: of two equally full days the newer one is kept
+    if (workday(d)) times.forEach((x) => seen.add(x))
+    if (d === today || d === first) continue // may be cut short
+    if (times.length > week[d % 7].length) week[d % 7] = times
+    if (workday(d) && times.length > usual.length) usual = times
+  }
+  if (allDay && usual.length * step < 20 * 3600) usual = Array.from({ length: Math.ceil((DAY - (end % step)) / step) }, (_, i) => (end % step) + i * step)
+  else if (!usual.length) usual = [...seen].sort((a, b) => a - b)
+  const out = [...c], from = Math.max(end, Date.now() / 1000 - step - LATE)
+  for (let d = today; out.length < c.length + FUTURE && d < today + 2 * FUTURE; d++) {
+    const own = week[d % 7]
+    for (const x of workday(d) && own.length < 0.7 * usual.length ? usual : own) if (d * DAY + x > from) out.push({ t: d * DAY + x } as Candle)
+  }
+  futures.set(c, out)
+  return out
+}
+
+/** Bar replay hides bars that are already real, so its bars to come are those, then the full chart's. */
+export function replayFuture(shown: Opens, all: Opens, market: Market) { futures.set(shown, withFuture(all, market)) }
+
+/** Where the long/short box sits on these bars: its edges as times (what is saved) and as bar indexes (what is drawn). One
+ * with no saved place starts at the last bar, 12 bars wide; one saved before 2026-11-29 has its width in bars (`span`). */
+export function placeBox(c: Opens, market: Market, saved?: Box) {
+  const step = barStep(c), bars = withFuture(c, market, step)
+  const t = saved?.t ?? c[c.length - 1].t, l0 = logicalOfTime(bars, t, step)
+  const l1 = saved?.end === undefined ? l0 + (saved?.span ?? 12) : logicalOfTime(bars, saved.end, step)
+  return { t, end: saved?.end ?? timeOfLogical(bars, l1, step), l0, l1 }
+}
+
+/** Time of a bar index, for a box edge: the bars to come count too. */
+export function boxTime(c: Opens, market: Market, l: number) {
+  const step = barStep(c)
+  return timeOfLogical(withFuture(c, market, step), l, step)
+}
+
+/** The box after its right edge, its entry (the left edge) or all of it was dragged by `dl` bars. Edges move by whole bars
+ * and the box keeps 2 bars or more; one already narrower here (placed on a lower timeframe) keeps its own width. An edge
+ * that was not dragged keeps its exact time, so moving only the price never changes the box's times. */
+export function dragBox(c: Opens, market: Market, box: Box, part: 'right' | 'entry' | 'body', dl: number): { t: number; end: number } {
+  const { t, end, l0, l1 } = placeBox(c, market, box), at = (l: number) => boxTime(c, market, l)
+  if (part === 'body') return dl ? { t: at(l0 + dl), end: at(l1 + dl) } : { t, end }
+  const by = Math.round(dl), min = Math.min(2, l1 - l0)
+  if (part === 'right') {
+    const right = Math.max(l0 + min, l1 + by)
+    return { t, end: right === l1 || !by ? end : at(right) }
+  }
+  const left = Math.min(l1 - min, Math.round(l0 + dl))
+  return { t: left === l0 || !by ? t : at(left), end }
 }
 
 export const roundTo = (v: number, dec: number) => Math.round(v * 10 ** dec) / 10 ** dec

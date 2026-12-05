@@ -6,7 +6,7 @@ aliases: ['Trendline', 'Uptrend Line', 'Downtrend Line', 'Ray', 'Info Line', 'Ve
 detector: edgewise.ta.lines:trendline
 tags: [concept, classical, trend]
 source: claude
-updated: 2026-11-25
+updated: 2026-11-28
 ---
 # Trend Line
 
@@ -91,11 +91,34 @@ Reading it: about 7 in 10 first returns close on the line's side, which sounds l
 and for breaks, for support and for resistance. On IDX daily a trend-line touch or break, taken alone, said nothing
 about the next 5 or 10 sessions. No quantitative study of trend-line bounces or breaks was found on the web either.
 
+## Chart drawing rule (2026-11-28, D-091)
+The line the charts draw is no longer "the last two swings". `src/edgewise/ta/chartlines.py` (tests:
+`tests/test_chartlines.py`) picks it the way a hand does. `trendline()` above is unchanged and stays the causal detector
+for the strategy DSL.
+
+- **Anchors:** confirmed swing lows only (5 bars each side), over every bar on disk.
+- **Tangent:** from an anchor, the line to the later swing low with the smallest rise per bar, so every other swing low
+  is on it or above it. A line that runs through a bar between its two anchors is dropped.
+- **Counts as a line:** it rises, and it has three touches at least 20 bars from first to last, or two touches at least
+  60 bars apart. A touch is a swing low within half the typical bar range (the median true range as % of the close).
+- **Broken:** a close more than a quarter of the typical bar range below it. A line broken in the last 30 bars is still
+  drawn, cut at the break, grey and dashed.
+- **Shown:** per side, the holding line with the most touches (then the longest) that is within 8 typical bar ranges of
+  the last close, plus the newest broken one. Resistance is the mirror on the swing highs (falling lines only).
+- **Channel:** the parallel line through the farthest bar on the other side, only if two opposite swings touch it and it
+  is within 8 bar ranges of the price.
+
+The thresholds (0.5, 0.25, 20, 60, 30, 8) were set by eye on 12 IDX charts on 2026-11-28. They are not backtested, and
+the table above still stands: on IDX daily a touch or a break alone said nothing about the next 5 or 10 sessions. The
+line is a reading aid. It can move when a new swing confirms; it never uses an unconfirmed swing.
+
 ## Data required
 OHLC bars, any market.
 
 ## Used by
 - [[IDX Daily Brief]] stock charts draw the same line (`src/edgewise/brief/drawings.py`). No strategy uses `trendline()` yet.
+- Since 2026-11-28 the brief's stock charts, the IHSG chart and the Stock analysis chart draw the line of the chart drawing
+  rule above (`src/edgewise/research/structure_map.py`), not the two-swing line.
 
 ## Sources (opened 2026-11-25)
 - [StockCharts ChartSchool, trend lines](https://chartschool.stockcharts.com/table-of-contents/chart-analysis/trend-lines)

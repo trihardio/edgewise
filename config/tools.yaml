@@ -32,16 +32,40 @@ research.pack:
   markets: [idx, us, crypto]
   status: ready
 research.stock:
-  desc: "IDX stock analysis, one stock: verdict and key insights, the exchange's session figures and price limits (ARA/ARB), performance by period, foreign buy/sell/net by session and period, which graded strategies fired, the research pack, company profile, board, shareholders, subsidiaries, bonds, financial statements with computed ratios and cash-backing checks, disclosures and calendar, and the list of panels with no free source; `python -m edgewise stock CODE` (free data, no AI, ~5 s)"
+  desc: "IDX stock analysis, one stock: verdict and key insights, the exchange's session figures and price limits (ARA/ARB), performance by period, foreign buy/sell/net by session and period, which graded strategies fired, the concept library read on the last closed bar beside what was measured for each idea on IDX (`concepts`), the research pack, company profile, board, shareholders, subsidiaries, bonds, financial statements with computed ratios and cash-backing checks, disclosures and calendar, and the list of panels with no free source; `python -m edgewise stock CODE` (free data, no AI, ~5 s)"
   impl: edgewise.research.stock:build
   notes: {method: ["IDX Stock Analysis Metrics", "Earnings Quality", "Balance Sheet Stress"], context: ["Bagger Readiness Score", "Scale-In and Stop on Close", "Special Situations (PKPU)"], source: ["IDX Stock Analysis Sources"]}
   markets: [idx]
+  status: ready
+research.coin:
+  desc: "Coin analysis, one Binance or Bybit coin (`python -m edgewise coin SYMBOL`): verdict and key insights, performance by period, funding, perp premium and taker-buy share, Bitcoin's trend, time-series tests, every crypto strategy that is not retired checked long and short with its grade, the concept library read on the last closed bar beside what was measured for crypto (`concepts`), and the research pack. The data behind the Brief's Coin analysis tab. Free public data, no AI, closed daily bars only"
+  impl: edgewise.research.coin:build
+  notes: {method: ["Position Cost Distribution"], context: ["Crypto"], evidence: ["Strategy Grades"]}
+  markets: [crypto]
+  status: ready
+research.concepts:
+  desc: "Concept spine (`python -m edgewise concepts`): every strategy against the concept library (config/concepts.yaml): the ideas its rules use, any idea a vault note measured as failing in the strategy's market (config/evidence.yaml, quoted word for word), and strategy notes missing concept links (`--link` appends them). The same join is the `concepts` section of research.stock and research.coin: each idea's reading on the last closed bar, its quoted evidence, and the grades of the strategies that use it (retired ones listed as dropped). No AI, no network"
+  impl: edgewise.research.concepts:audit
+  notes: {method: ["Combining Signals and Confluence"], evidence: ["Strategy Grades", "Market Breadth", "Fibonacci Retracement", "Candlestick Patterns", "Liquidity Sweep"]}
+  markets: [idx, us, crypto]
+  status: ready
+research.company_docs:
+  desc: "The company's own documents, read by plain code (no AI): IDX = its website from the idx.id profile (home page and up to 7 about, business, products, news or investor pages) and the latest annual report filed at idx.id (PDF parts, each line with its page); US = the latest 10-K on SEC EDGAR, then the website. Lines naming revenue, profit, margin, growth, debt, cash flow, dividend, expansion, customers or outlook WITH a figure are marked, and so are risk words (going concern, PKPU, default, related party, impairment, litigation...) and lines saying what the company does. `python -m edgewise company-docs IDX:BUMI` prints them with their address (kept 3 days; --fresh reads again). The LK and website PDFs are not read; a site that refuses a plain request is named, not retried. Marks are words, not a verdict: quote the line and address, and check a decisive figure against the filing. The Research Analyst's run reads them before it starts."
+  impl: edgewise.research.company_docs:read
+  notes: {method: ["Earnings Quality", "Balance Sheet Stress"], source: ["IDX Stock Analysis Sources"]}
+  markets: [idx, us]
   status: ready
 brief.idx:
   desc: "IDX end-of-day brief: IHSG recap and levels, next-session range, the US-night table, foreign flow, breadth, intraday and swing watchlist picks with plans, risk map and chart drawings; `python -m edgewise brief [--update]` (free data, no AI). Its day-by-day backtest: `python -m edgewise brief-backtest`"
   impl: edgewise.brief.build:build
   notes: {method: ["IDX Daily Brief"], evidence: ["2026-11-25 IDX Brief outlook study", "2026-11-24 IDX Brief day-by-day"]}
   markets: [idx]
+  status: ready
+brief.crypto:
+  desc: "The newest crypto brief, made after every 1h close: for Bitcoin and alts, the chance of a higher close and the 80% range 1 to 4 hours ahead (test: the range holds; the direction is right about 53% against 52% for the best simple rule, fading in 2026 and below trading costs, so never use it to pick or size a trade). Also: Bitcoin bull, bear or mixed and alts bull, bear or mixed, each from groups of checks that vote once (trend, structure, breadth, momentum, versus Bitcoin, volume, funding, Fear & Greed), with the case against, what would flip it and how past verdicts did; `python -m edgewise crypto-brief` makes this hour's again (free data, no AI). The bull or bear verdicts describe the market now; they are not a forecast"
+  impl: edgewise.brief.crypto:latest
+  notes: {evidence: ["2026-11-29 Crypto brief bull or bear check", "2026-12-01 Crypto hourly forecast"]}
+  markets: [crypto]
   status: ready
 brief.ihsg_call:
   desc: "IHSG direction call from the walk-forward model: per horizon (next session, the one after, 5 sessions) and decision time (16:30, 08:45) the call, chance of an up close, whether that row has a measured out-of-sample edge, its hit rate against always saying up. Only the 08:45 next-session row has an edge (59% vs 52%, 2020-2026), through the opening gap."
@@ -69,6 +93,36 @@ data.token_info:
   impl: edgewise.data.tokens:info
   markets: [crypto]
   status: planned
+lse.candles:
+  desc: "OHLCV from LSE Data only (US stocks, forex, spot crypto, indices; no IDX), 1s..1w, at most 5,000 bars; a day is stored after it ends, so no bars from today; TradingView front-month futures (GC1!) are not served: LSE's continuous series sits on a later month (gold 1.0%, corn 3.5% apart on 2026-12-04), use data.ohlcv; crypto volume is not Binance's; answers {error} without LSE_API_KEY, then use data.ohlcv. Run: python -m edgewise lse candles symbol=NASDAQ:AAPL timeframe=1d limit=200 (vault: LSE Data)"
+  impl: edgewise.data.lse:lse_candles
+  notes: {source: ["LSE Data"]}
+  markets: [us, crypto, forex, commodity]
+  status: ready
+lse.options_chain:
+  desc: "US options chain from LSE Data: the most traded contracts with premium, volume, implied volatility and Greeks (max_dte 60), plus chain size; {error} without LSE_API_KEY. Run: python -m edgewise lse options-chain underlying=NVDA max_dte=30"
+  impl: edgewise.data.lse:lse_options_chain
+  notes: {source: ["LSE Data"], context: ["Options Flow", "Implied Volatility Skew"]}
+  markets: [us]
+  status: ready
+lse.options_flow:
+  desc: "US options tape from LSE Data, newest first, with premium, venue and Greeks (today UTC by default, empty on a weekend or before the open: pass start=YYYY-MM-DD end=YYYY-MM-DD for a past session; min_premium, max_dte). Context, not a signal; {error} without LSE_API_KEY. Run: python -m edgewise lse options-flow underlying=NVDA min_premium=100000"
+  impl: edgewise.data.lse:lse_options_flow
+  notes: {source: ["LSE Data"], context: ["Options Flow"]}
+  markets: [us]
+  status: ready
+lse.series:
+  desc: "One macro series from LSE Data as (date, value) rows: yields (US10Y) or observation codes (US.core_inflation_rate); cached 1 h; {error} without LSE_API_KEY. Run: python -m edgewise lse series symbol=US10Y"
+  impl: edgewise.data.lse:lse_series
+  notes: {source: ["LSE Data"]}
+  markets: [us, idx, crypto, commodity, forex]
+  status: ready
+lse.economic_calendar:
+  desc: "Macro events (CPI, NFP, rate decisions, GDP) with forecast and actual from LSE Data, by region and event, from today on unless start/end are given; cached 1 h; {error} without LSE_API_KEY. Run: python -m edgewise lse calendar region=US"
+  impl: edgewise.data.lse:lse_economic_calendar
+  notes: {source: ["LSE Data"]}
+  markets: [us, idx, crypto, commodity, forex]
+  status: ready
 
 # ── Technical analysis detectors (shared by ICT/SMC/classical) ──
 ta.indicators:
@@ -86,7 +140,7 @@ ta.volatility:
 quant.vix:
   desc: "VIX regime: VIX/VIX9D/VIX1D/VIX3M/VVIX/VXN/SKEW now, handle and measured S&P outcome by handle, variance risk premium, term structure, implied 1-day moves (vault: VIX)"
   impl: edgewise.quant.vix.build
-  notes: {context: ["VIX", "VIX Term Structure", "VIX Decomposition"]}
+  notes: {context: ["VIX", "VIX Term Structure", "VIX Decomposition", "Gamma scalping"], evidence: ["2026-12-05 Gamma scalping, measured"]}
   markets: [us, idx]
   status: ready
 quant.range:
@@ -154,6 +208,36 @@ quant.vol_outlook:
   impl: edgewise.quant.stochastic:vol_outlook
   notes: {sizing: ["Stochastic Models", "Volatility Estimators"]}
   markets: [us, idx, crypto, commodity, forex]
+  status: ready
+quant.risk_profile:
+  desc: "Risk of one asset from its daily closes: historical and bell-curve VaR and expected shortfall (95/97.5/99%) with a breach count of the rolling 99% VaR (Kupiec p), deepest drawdown and longest time under water, weekly beta to its benchmark (and in the benchmark's worst weeks), HV21 vs EWMA vs GARCH volatility, and the √n random-walk check. Quant asset key (IHSG, ES, NQ, BTC, XAU...) or an IDX stock (IDX:BBRI). Numbers only; nothing here forecasts direction."
+  impl: edgewise.quant.risk:for_asset
+  notes: {sizing: ["Value at Risk and Expected Shortfall", "Maximum Drawdown and Time Under Water", "CAPM and Beta", "Volatility Estimators"], method: ["Random Walk"]}
+  markets: [us, idx, crypto, commodity, forex]
+  status: ready
+quant.garch:
+  desc: "GARCH/GJR volatility read for one asset key (IHSG BBCA BBRI TLKM BTC ETH SPX GOLD EURUSD): lowest-BIC fit, annualised vol now and averaged over a horizon, long-run vol, persistence, half-life, next-day 99% VaR, walk-forward score vs EWMA (it often barely beats it). Volatility, never direction. Also on Quant > Models > GARCH (vault: GARCH)"
+  impl: edgewise.quant.garch:forecast
+  notes: {sizing: ["GARCH"], evidence: ["2026-12-05 GARCH forecasts, measured"]}
+  markets: [idx, us, crypto, forex, commodity]
+  status: ready
+quant.pca:
+  desc: "PCA of daily returns for a basket (IDX LQ45, US large caps, crypto majors, cross-asset, Treasury curve): explained variance, loadings, Marchenko-Pastur noise edge, rolling PC1 share. Describes how much of a basket is one factor; no forecast. Also on Quant > Models > PCA (vault: Principal component analysis)"
+  impl: edgewise.quant.pca:run
+  notes: {method: ["Principal component analysis"], evidence: ["2026-12-05 Factor structure by PCA, measured"]}
+  markets: [idx, us, crypto, forex, commodity]
+  status: ready
+quant.correlation:
+  desc: "Live Pearson correlation of returns across the 30-symbol cross-market set (1m/5m/15m) or the IDX daily set: stats, 12 most correlated and 6 most inverse pairs, cluster order, symbols left out and why (stale or too few bars). The live view leaves shut markets out; mode=session is not live. Also on Quant > Models > Correlation (vault: Pearson Correlation)"
+  impl: edgewise.quant.corr:matrix_tool
+  notes: {context: ["Pearson Correlation"]}
+  markets: [crypto, us, forex, commodity, idx]
+  status: ready
+quant.crossvenue:
+  desc: "Polymarket 'largest company at month end' odds vs a Monte Carlo of six US stocks' market caps: PM YES, model chance, edge pp, z (rolling 240 h) and what followed past |z|>2 signals, in and out of sample. Context only: ignores fees, spread and model error; no edge measured. Also on Quant > Models > Cross-venue (vault: Cross-venue mispricing)"
+  impl: edgewise.quant.crossvenue:snapshot
+  notes: {method: ["Cross-venue mispricing"], evidence: ["2026-12-05 Polymarket vs stock-implied odds, measured"]}
+  markets: [us]
   status: ready
 data.liquidations:
   desc: "ESTIMATED liquidation map for BTC/ETH/SOL perpetuals: Bybit 5-min OI x assumed leverage mix (10/25/50/100x), USD per 0.1% bin, nearest long/short clusters (vault: Liquidation Heatmap). Context only: the stop-hunt reversal tested as no edge"
@@ -248,20 +332,40 @@ onchain.holders:
   markets: [crypto]
   status: planned
 onchain.transfers:
-  desc: Large transfers above a USD threshold
+  desc: "Big on-chain moves recorded by the Insider screen's live feeds (D-167): Bitcoin >= 100 BTC moved (change excluded), ETH, USDT, USDC >= $5M, with owner labels where free data has one, flow (into/out of an exchange), shape (consolidation, batch, CoinJoin) and risk flags; `python -m edgewise onchain transfers [--asset BTC] [--hours 24]` (free, no AI). Only hours the screen was open have rows"
   impl: edgewise.data.onchain:transfers
+  notes: {source: ["On-chain Data Sources"], context: ["Crypto"]}
   markets: [crypto]
-  status: planned
+  status: ready
 onchain.wallet:
   desc: Wallet profile — holdings, realised PnL, labels, history
   impl: edgewise.data.onchain:wallet
   markets: [crypto]
   status: planned
 onchain.exchange_flows:
-  desc: Net CEX inflow/outflow for a token, stablecoin exchange flows
+  desc: "Into and out of labelled exchange wallets, from the recorded big moves, and the share of the moved amount that carried any label (free labels cover few wallets: partial, never a full netflow); `python -m edgewise onchain flows --asset BTC` (free, no AI)"
   impl: edgewise.data.onchain:exchange_flows
+  notes: {source: ["On-chain Data Sources"]}
   markets: [crypto]
-  status: planned
+  status: ready
+onchain.smart_money:
+  desc: "Hyperliquid's top 40 traders by this month's PnL (account over $1M, lifetime PnL above zero): net long or short by coin and their biggest positions, read now (about 40 public calls); `python -m edgewise onchain smart [--asset BTC]` (free, no AI). Positioning, not a measured signal"
+  impl: edgewise.data.onchain:smart_money
+  notes: {source: ["On-chain Data Sources"]}
+  markets: [crypto]
+  status: ready
+onchain.stablecoins:
+  desc: "USDT, USDC and all USD stablecoin supply now, and its change over a day and a week (DefiLlama); `python -m edgewise onchain stables` (free, no AI)"
+  impl: edgewise.data.onchain:stablecoins
+  notes: {source: ["On-chain Data Sources"]}
+  markets: [crypto]
+  status: ready
+onchain.positioning:
+  desc: "Binance futures, 1 h: top traders' long share of positions, all accounts' long share, taker buy/sell, now and a day ago; `python -m edgewise onchain crowd [--asset SOL]` (free, no AI)"
+  impl: edgewise.data.onchain:positioning
+  notes: {source: ["On-chain Data Sources"]}
+  markets: [crypto]
+  status: ready
 onchain.dex_pairs:
   desc: DEX pairs, new launches, liquidity, volume, buys/sells
   impl: edgewise.data.onchain:dex_pairs
@@ -289,6 +393,12 @@ screen.hunt:
   impl: edgewise.screener.hunt:run
   notes: {evidence: ["Screener Lessons", "Market Theories"]}
   markets: [idx, crypto]
+  status: ready
+screener.scan:
+  desc: "The Screener popup's scan: every symbol of a market (idx | us | crypto: every coin perp on Binance and Bybit together) where most (70%+) of a live intraday or swing strategy's conditions hold on the last closed bar, with the strategy's stop and target, a trade grade (A-F, capped one letter above the strategy's backtest grade) and a risk level; `python -m edgewise.screener.scan <market> <intraday|swing> [all|binance|bybit]`; crypto rows marked watch_only come from retired strategies and are never trades; crypto rows carry `size_test` (supported | failed | unknown): how the strategy did on coins of this size (30-day volume rank on Binance perpetuals, from the coin_ranks in its file), and failed caps the grade at D; with no live strategy of the kind (crypto intraday may have none for now) rows is empty and every coin still gets limit plans; `limit` on a crypto row is a limit-entry plan at a level between the price and the stop, for forward testing only: no backtest covers limit entries (no AI, 1 to 4 minutes)"
+  impl: edgewise.screener.scan:scan
+  notes: {evidence: ["Strategy Grades"]}
+  markets: [idx, us, crypto]
   status: ready
 screener.decide:
   desc: "Record the final call for a candidate; a take the gate did not clear is refused in code; `python -m edgewise hunt-decide RUN_ID SYMBOL take|skip --reason …`"
@@ -334,7 +444,7 @@ bt.monte_carlo:
   markets: [idx, us, crypto, forex, commodity]
   status: ready
 bt.batch:
-  desc: "One strategy over many IDX or NASDAQ stocks (All IDX ~840, LQ45, Nasdaq-100 or up to 60 symbols of one market): swing = 1d, hold ≤ 60 days; intraday = 1h, hold ≤ 3 days. Long only, the market's costs; per-stock + pooled OOS figures (R, net % per trade vs Rassam's minimum: swing 10%, intraday 3%; liquid-only expectancy) and a vault report. `make batch s=… universe=idx_all|lq45|ndx100 mode=swing|intraday`"
+  desc: "One strategy over many IDX or NASDAQ stocks or crypto coins (All IDX ~840, LQ45, Nasdaq-100, Binance top 40, All Binance perps ~500, All Bybit perps ~500, or up to 60 symbols of one market; coins run on the strategy's own bars, long and short, funding charged, D-097): swing = 1d, hold ≤ 60 days; intraday = 1h, hold ≤ 3 days. Long only, the market's costs; per-stock + pooled OOS figures (R, net % per trade vs Rassam's minimum: swing 10%, intraday 3%; liquid-only expectancy) and a vault report. `make batch s=… universe=idx_all|lq45|ndx100 mode=swing|intraday`"
   impl: edgewise.backtest.batch:start_job
   markets: [idx, us]
   status: ready
@@ -343,6 +453,12 @@ universe.pumps:
   impl: edgewise.backtest.pumps:scan
   markets: [idx]
   status: ready
+universe.crypto_movers:
+  desc: "No AI: the fastest-moving USDT perps now (Binance or Bybit), ranked by |1h change| x 1h relative volume, each with price, 1h/24h change, funding per hour, OI change, 24h value, a stage (early, extended, dumping, quiet) and the side the 2026-11-28 event study supports (null when nothing held) → data/cache/pump_candidates_crypto.json. Built on the screener's cached table: no new polling. `python -m edgewise pumps --market crypto [--venue bybit]`"
+  impl: edgewise.backtest.pumps:crypto_movers
+  markets: [crypto]
+  status: ready
+  notes: {evidence: ["2026-11-28 Crypto pump and dump study"]}
 strategy.archive:
   desc: "Move a strategy file to the Tester's archive (data/cache/strategy-trash/, restorable; its saved runs and notes stay). The Strategy Lab's Replace mode runs it on the old version once the new -vN validates and passes at least as many gates: `python -m edgewise strategy-archive strategies/<file>.yaml`"
   impl: edgewise.strategies.editor:delete
@@ -357,6 +473,16 @@ bt.report:
   desc: Render stats, equity curve and trades into a vault report note
   impl: edgewise.backtest.report:write
   markets: [idx, us, crypto]
+  status: ready
+fwd.brief:
+  desc: "The newest forward-test brief of the paper account (args: period day or week; no AI): every open position with why it was taken, its conditions at entry, R, best and worst R and a status; every closed trade, each loss with its measured causes and what to backtest; each strategy's whole forward test against its own backtest on the same market and forward_test_gates, with verdict (waiting, early, losing, below_backtest, no_backtest, passed). Limit trades (order: limit) are judged apart from market trades, never against a backtest, with fills: how many orders filled, ran out, missed the move or were cancelled, and R an order with each unfilled one as 0R. Market trades opened from a setup run their strategy's own exits (exit rule, early profit, time limits, partials, break-even, SL+, trailing stop) and each closed trade's reason says which one ended it (stop, target, manual, exit_rule, early_profit, time_stop, soft_time_stop). Causes are ideas to backtest, not findings; only trades with a recorded or matched setup count for a strategy"
+  impl: edgewise.forwardtest.brief:latest
+  markets: [idx, us, crypto, forex, commodity]
+  status: ready
+fwd.bot:
+  desc: "The forward-testing bot's status (read only): playing or paused, its open paper trades and total risk, and its latest checks. Each check has what each scan did (coins, live strategies, setups that fired, why some were left out, limit plans) and each pick with its order (market, or limit: an untested plan with no strategy, always the smallest size, judged apart, D-133), its confluence out of 7, the crypto brief's verdicts at the time (recorded, never used to pick or size), the agent's confidence, risk %, why, the case against, and whether it was placed. It never offers the agent a watch-only setup or one whose coin-size group failed (size_test), and its trades run their strategy's own exits and are refused when the price is 0.25R or more from the planned entry. Only Rassam plays or pauses it, in the Screener tab"
+  impl: edgewise.forwardtest.bot:status
+  markets: [crypto]
   status: ready
 fwd.paper_start:
   desc: Start a paper-trading (forward test) session for a strategy
@@ -387,6 +513,11 @@ pf.positions:
   impl: edgewise.portfolio.positions:load
   markets: [idx, us, crypto]
   status: planned
+pf.paper:
+  desc: "Edgewise's own paper broker, read-only: syncs fills on 1m bars, then the account per market (equity, realized, open P&L), open positions with stop, target and R, pending orders and the last 50 trades. Paper only; orders are placed by Rassam in the chart's Paper panel, never by a bot (D-096)."
+  impl: edgewise.forwardtest.broker:snapshot
+  markets: [idx, us, crypto, forex, commodity]
+  status: ready
 pf.metrics:
   desc: Exposure by market/bucket/sector, correlation clusters, drawdown, open risk
   impl: edgewise.portfolio.metrics:compute
@@ -397,6 +528,12 @@ pf.journal:
   impl: edgewise.portfolio.journal:io
   markets: [idx, us, crypto]
   status: planned
+pf.average_down:
+  desc: "Average-down maths for one losing long (`python -m edgewise avgdown SYMBOL --avg A --lots N --cancel C --stages 20@3000 30@3200x2 20@3500-3720 --targets T1 T2 [--equity] [--gate]`): P&L and the gain that undoes it, break-even, the loss at the cancel level, the no-edge odds of break-even before the cancel, each stage in lots with its own reward:risk and the hit rate it needs, the checks against config/risk.yaml, the next session's lower price limit, and the move: cut, add, trim, wait or hold. A stage written `30@3200x2/3050` raises the cancel level to 3,050 once bought. `flow`: accumulation/distribution over 20 sessions and, on IDX, foreign net buying and the bid queued at the close (context, no measured edge). `--save` keeps the plan; `python -m edgewise avgdown-review` replays every saved plan on the bars since (the desk's forward test). Last closed daily bar only. Advice only, nothing is ordered; free data, no AI"
+  impl: edgewise.portfolio.average_down:build
+  notes: {sizing: ["Averaging Down", "Kelly Criterion"], evidence: ["2026-12-04 Averaging down on IDX", "2026-12-04 Averaging down on US and crypto", "2026-12-04 Scorecard of the average-down plans"]}
+  markets: [idx, us, crypto]
+  status: ready
 risk.size:
   desc: Position size from entry, stop, equity and risk %; lot/tick rounding; bucket caps
   impl: edgewise.portfolio.risk:size

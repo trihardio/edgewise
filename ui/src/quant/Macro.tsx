@@ -6,6 +6,7 @@ import { Info, More } from '../components/ui'
 import { fmtNum, fmtSigned } from '../lib/format'
 import { LineChart, Panel, PanelSkeletons, RangeBar, Ready, type Line } from './charts'
 import { fmtDay } from './format'
+import { Sentiment } from './Sentiment'
 
 type Item = QuantMacro['items'][number]
 interface Copy {
@@ -82,6 +83,8 @@ function Series({ it, full }: { it: Item; full: boolean }) {
 export function Macro() {
   const q = useQuery('q:macro', api.quant.macro, 60 * 60_000)
   return (
+    <>
+    <Sentiment />
     <Ready q={q} h={520} failed="FRED did not answer" fallback={<div className="q-grid"><PanelSkeletons n={3} blocks={[40, 160, 40]} /></div>}>{(m) => (
       <>
         <div className="q-grid">{m.items.map((it, i) => <Series key={it.key} it={it} full={i === m.items.length - 1 && m.items.length % 3 === 1} />)}</div>
@@ -91,5 +94,6 @@ export function Macro() {
             The measurements are from Lemma's own study of 2026-11-25, last 30% of each history held out. These series explain the weather; none earned a place as a trade signal.</p>
         </More></div>
       </>)}</Ready>
+    </>
   )
 }

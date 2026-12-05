@@ -42,7 +42,15 @@ export function StorySection({ brief }: { brief: Brief }) {
   return (
     <Section title="Today in the IHSG" aside="known at 16:30"
       info="What happened, why, the levels and two scenarios. Built by rule from the brief's numbers and known at 16:30 Jakarta; nothing here is a forecast of direction.">
+      <div className="bf-cols">
+      <div className="bf-col">
       <Lead text={s.summary} />
+      <dl className="bf-kv bf-read selectable">
+        <dt>Stance</dt><dd><Chip tone={s.stance.label === 'Bullish' ? 'up' : s.stance.label === 'Bearish' ? 'dn' : undefined}>{s.stance.label}</Chip>{' '}
+          {s.stance.reasons.join(' · ')}.</dd>
+        <dt>Candle</dt><dd><Lead className="" text={`${s.candle.text}${s.candle.patterns.length > 0 ? ` Named pattern: ${s.candle.patterns.join(', ')}.` : ''}`} /></dd>
+        <dt>Structure</dt><dd><Lead className="" text={`The confirmed swings show ${s.structure.dow}. ${s.structure.leg?.text ?? ''} Elliott: ${s.structure.elliott}`} /></dd>
+      </dl>
       {w.rows.length > 0 && (
         <table className="rep-table">
           <caption className="sr-only">What moved with the IHSG today</caption>
@@ -58,13 +66,11 @@ export function StorySection({ brief }: { brief: Brief }) {
       {s.context.length > 0 && (
         <p className="bf-fine selectable"><b>Backdrop:</b> {s.context.map((c) => `${c.label} ${c.unit === '%' ? pct(c.value, 1) : c.unit === 'pts' ? `${c.value > 0 ? '+' : '−'}${fmtNum(Math.abs(c.value), 2)} pts` : fmtNum(c.value, 1)}`).join(' · ')}.
 </p>)}
-      <dl className="bf-kv bf-read selectable">
-        <dt>Stance</dt><dd><Chip tone={s.stance.label === 'Bullish' ? 'up' : s.stance.label === 'Bearish' ? 'dn' : undefined}>{s.stance.label}</Chip>{' '}
-          {s.stance.reasons.join(' · ')}.</dd>
-        <dt>Candle</dt><dd><Lead className="" text={`${s.candle.text}${s.candle.patterns.length > 0 ? ` Named pattern: ${s.candle.patterns.join(', ')}.` : ''}`} /></dd>
-        <dt>Structure</dt><dd><Lead className="" text={`The confirmed swings show ${s.structure.dow}. ${s.structure.leg?.text ?? ''} Elliott: ${s.structure.elliott}`} /></dd>
-      </dl>
+      </div>
+      <div className="bf-col">
       <Levels rows={rows} />
+      </div>
+      </div>
       <div className="bf-scens">
         <Scenario title="If it goes up" s={s.scenarios.up} tone="up" />
         <Scenario title="If it goes down" s={s.scenarios.down} tone="dn" />

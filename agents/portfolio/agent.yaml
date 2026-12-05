@@ -15,7 +15,7 @@ enabled: true
 inputs:
   mode: status            # status | risk | review | rebalance
 
-tools: [pf.positions, vault.read, vault.write]
+tools: [pf.positions, pf.paper, pf.average_down, fwd.brief, vault.read, vault.write]
 
 subagents: [position-tracker, risk-monitor, performance-analyst, coach]
 
@@ -35,6 +35,7 @@ workflow:
 knowledge:
   method: ["Portfolio Rules", "Cointegration and Pairs"]
   sizing: ["Volatility Targeting and Managed Portfolios", "Kelly Criterion", "Fat Tails and Jarque-Bera"]
+  context: ["Averaging Down"]
 
 reads_vault:
   - 60-Portfolio/

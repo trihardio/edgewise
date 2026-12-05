@@ -1,6 +1,7 @@
 /* Movers ticker tape. Colours come from tokens.css only: --chrome, --up/--down (via .up/.dn), --text-1, --mute, --line. */
 .tape {
-  height: 30px;
+  position: relative;
+  height: var(--tape-h);
   box-sizing: border-box;
   display: flex;
   align-items: center;
@@ -13,15 +14,20 @@
 }
 .tape-track {
   display: flex;
+  align-self: stretch; /* every item is the tape's full height, so a hover or press fills it */
   width: max-content;
   animation: tape-scroll linear infinite;
   animation-duration: var(--tape-dur, 60s);
 }
 .tape:hover .tape-track { animation-play-state: paused; }
+/* items slide out under a soft edge instead of being cut by the window */
+.tape::before, .tape::after { content: ''; position: absolute; top: 0; bottom: 0; width: 28px; z-index: 1; pointer-events: none; }
+.tape::before { left: 0; background: linear-gradient(to right, var(--chrome), transparent); }
+.tape::after { right: 0; background: linear-gradient(to left, var(--chrome), transparent); }
 .tape-half { display: flex; flex: none; }
 .tape-item {
   display: inline-flex;
-  align-items: baseline;
+  align-items: center;
   gap: var(--s2);
   padding: 0 var(--s4);
   background: none;
@@ -29,9 +35,11 @@
   font: inherit;
   color: inherit;
   cursor: pointer;
+  transition: background var(--fast) var(--ease);
 }
-.tape-item:hover .tape-sym { text-decoration: underline; }
-.tape-item:focus-visible { outline: 1px solid var(--text-1); outline-offset: -1px; }
+.tape-item:hover { background: var(--hover); }
+.tape-item:active { background: var(--active); }
+.tape-item:focus-visible { outline: 1px solid var(--text-1); outline-offset: -1px; border-radius: 0; }
 .tape-sym { color: var(--text-1); font-weight: 600; }
 .tape-px { color: var(--mute); }
 .tape-msg { padding: 0 var(--s4); color: var(--mute); }
@@ -43,6 +51,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .tape { overflow-x: auto; }
+  .tape::before, .tape::after { display: none; }
   .tape-track { animation: none; }
   .tape-dup { display: none; }
 }

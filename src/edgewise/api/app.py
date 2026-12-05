@@ -4,9 +4,11 @@ Routes are plain `def`: FastAPI runs them in its threadpool, so blocking data ca
 """
 
 import contextlib
+import faulthandler
 import importlib.util
 import json
 import re
+import signal
 import subprocess
 import threading
 import time
@@ -16,7 +18,7 @@ from concurrent.futures import ThreadPoolExecutor
 from contextlib import suppress
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
-from typing import Any
+from typing import Annotated, Any, Literal
 from urllib.parse import urlparse
 
 import numpy as np
@@ -34,15 +36,23 @@ from edgewise.backtest import batch as batch_runner
 from edgewise.backtest import engine, grade, montecarlo, service
 from edgewise.backtest import improve as improver
 from edgewise.brief import build as brief_build
+from edgewise.brief import crypto as crypto_brief
 from edgewise.brief import daily as brief_daily
 from edgewise.core import agent_files, claude_cli, usage
 from edgewise.core.jsonsafe import sanitize
 from edgewise.core.registry import Registry
 from edgewise.data import heatmap, movers, news, snapshot, symbol_details, symbols
 from edgewise.data import liquidations as liq
+from edgewise.data.binance_budget import Busy
 from edgewise.data.instruments import MARKET_OF_PREFIX
 from edgewise.data.market import CEX, US_EXCHANGES, DataError, load_ohlcv
+from edgewise.data.onchain import feed as onchain_feed
+from edgewise.forwardtest import bot as forward_bot
+from edgewise.forwardtest import brief as forward_brief
+from edgewise.forwardtest import broker as paper_broker
+from edgewise.forwardtest import setups as paper_setups
 from edgewise.portfolio import risk
+from edgewise.quant import arb as q_arb
 from edgewise.quant import calendar as q_calendar
 from edgewise.quant import cot as q_cot
 from edgewise.quant import countries as q_countries
@@ -52,6 +62,8 @@ from edgewise.quant import gex as q_gex
 from edgewise.quant import macro as q_macro
 from edgewise.quant import range as q_range
 from edgewise.quant import rates as q_rates
+from edgewise.quant import risk as q_risk
+from edgewise.quant import sentiment as q_sent
 from edgewise.quant import stats as q_stats
 from edgewise.quant import stochastic as q_stoch
 from edgewise.quant import vix as q_vix
@@ -60,19 +72,27 @@ from edgewise.research import pack as research_pack
 from edgewise.research import structure_map
 from edgewise.screener import ScreenerError
 from edgewise.screener import crypto as screener_crypto
+from edgewise.screener import scan as screener_scan
 from edgewise.screener import stocks as screener_stocks
+from edgewise.screener import today as screener_today_log
+from edgewise.screener import watch as setup_watch
 from edgewise.strategies import catalog, targets
 from edgewise.strategies.spec import load_spec, spec_params
 
 ROOT = Path(__file__).resolve().parents[3]
 UI_DIST = ROOT / "ui" / "dist"
+# A stuck request (2026-12-04: one stock analysis took over 4 minutes here, 6 s in a fresh process): `make stacks`
+# sends SIGUSR1 and every thread's stack is appended to this file. A file, because the Mac app keeps 1,500 chars of stderr.
+(ROOT / "data" / "cache").mkdir(parents=True, exist_ok=True)
+STACKS = open(ROOT / "data" / "cache" / "api-stacks.log", "a")  # noqa: SIM115 - faulthandler writes to it for the process's life
+faulthandler.register(signal.SIGUSR1, file=STACKS, all_threads=True)
 # the chart's intervals, TradingView's row (Rassam, 2026-11-27): 1m 3m 5m 15m 30m 1h 2h 3h 4h D W
 TIMEFRAMES = {"1m": 60, "3m": 180, "5m": 300, "15m": 900, "30m": 1_800, "1h": 3_600, "2h": 7_200, "3h": 10_800,
               "4h": 14_400, "1d": 86_400, "1w": 604_800}
 # yfinance only serves this much intraday history, whatever start we ask for. 1m: the last 30 days, at most 8 days
 # per request, so stocks get the last 7 days of 1m and 3m bars (3m is built from 1m) and no older pages.
 YF_MAX_DAYS = {"1m": 7, "3m": 7, "5m": 59, "15m": 59, "30m": 59, "1h": 729, "2h": 729, "3h": 729, "4h": 729}
-SYMBOL_RE = re.compile(r"[A-Za-z0-9]+:[A-Za-z0-9._/=^!-]+")
+SYMBOL_RE = re.compile(r"[A-Za-z0-9]+:[\w./=^!-]+")  # \w: Binance lists coins with Chinese names (哈基米USDT)
 DATE_RE = re.compile(r"\d{4}-\d{2}-\d{2}")
 TF_RE = re.compile(r"\d{1,3}[mhdw]")
 CANDLES_TTL, QUOTES_TTL, MAX_QUOTE_SYMBOLS = 30, 60, 50
@@ -155,6 +175,8 @@ def _load(symbol: str, tf: str, start: str | None, end: str | None = None):
 
 
 def _provider_error(symbol: str, tf: str, e: Exception) -> HTTPException:
+    if isinstance(e, Busy):  # nothing is wrong with the symbol
+        return HTTPException(503, f"{e}. This screen tries again on its own.")
     return HTTPException(502, f"Could not load {tf} data for {symbol}: {str(e)[:200]}. "
                               "Check the symbol or try again in a minute.")
 
@@ -169,7 +191,10 @@ def _start_for(symbol: str, tf: str, bars: int, before: datetime | None = None) 
     now = datetime.now(UTC)
     start = (before or now) - timedelta(days=bars * TIMEFRAMES[tf] * margin / 86_400 + 3)
     if not crypto and tf in YF_MAX_DAYS:
-        start = max(start, now - timedelta(days=YF_MAX_DAYS[tf]))
+        # a day inside the limit: the date string drops the hour and yfinance reads it as midnight in the
+        # exchange's zone (Jakarta is UTC+7), which can sit up to ~1.1 days before `start`; past the limit it
+        # refuses the whole request
+        start = max(start, now - timedelta(days=YF_MAX_DAYS[tf] - 1))
     return start.strftime("%Y-%m-%d")
 
 
@@ -247,7 +272,7 @@ def candles(symbol: str, tf: str = "4h", bars: int = Query(500, ge=50, le=2000),
 
 
 @app.get("/api/structure-map")
-def structure_map_route(symbol: str, tf: str = "1d", bars: int = Query(1000, ge=60, le=2000)) -> JSONResponse:
+def structure_map_route(symbol: str, tf: str = "1d", bars: int = Query(1000, ge=60, le=5000)) -> JSONResponse:
     """The last `bars` bars with the drawings a chartist would add (research/structure_map.py): swings and breaks of
     structure, trend lines, support and resistance zones, Fibonacci, open gaps, and MA20/50/200. One call returns the
     bars and the drawings, so the two always line up. Read-only; nothing goes to TradingView."""
@@ -822,6 +847,164 @@ def plan(body: PlanIn) -> JSONResponse:
     return JSONResponse(sanitize(out))
 
 
+# ── routes: paper broker (forwardtest/broker.py; paper only, nothing reaches an exchange) ──
+class PaperOrderIn(BaseModel):
+    symbol: str = Field(min_length=1, max_length=64)
+    side: Literal["long", "short"]
+    type: Literal["market", "limit", "stop"]
+    price: float | None = None
+    stop: float
+    target: float
+    leverage: float | None = Field(None, ge=1, le=200)  # crypto, forex, commodities; None = the highest past the stop
+
+
+class PaperSetupKey(BaseModel):
+    symbol: str = Field(min_length=1, max_length=64)
+    spec: str = Field(min_length=1, max_length=300)
+    side: Literal["long", "short"]
+    order: Literal["market", "limit"] = "market"  # limit: the setup's limit plan (screener/limits.py)
+
+
+class PaperSetupsIn(BaseModel):
+    items: list[PaperSetupKey] = Field(min_length=1, max_length=60)
+    job_id: str | None = Field(None, pattern="^[0-9a-f]{12}$")  # the scan on screen
+
+
+class PaperAmendIn(BaseModel):
+    stop: float | None = None
+    target: float | None = None
+
+
+def _paper(fn: Callable[[], Any]) -> Any:
+    try:
+        return fn()
+    except KeyError as e:
+        raise HTTPException(404, str(e.args[0])) from e
+    except (ValueError, DataError) as e:
+        raise HTTPException(422, str(e)) from e
+
+
+@app.get("/api/paper")
+def paper_account() -> JSONResponse:
+    """Sync fills against the bars since the last read, then the accounts, positions, orders and recent trades."""
+    return JSONResponse(sanitize(paper_broker.snapshot()))
+
+
+@app.post("/api/paper/orders")
+def paper_place(body: PaperOrderIn) -> JSONResponse:
+    _source(body.symbol)
+    return JSONResponse(sanitize(_paper(lambda: paper_broker.place(body.symbol, body.side, body.type, body.stop,
+                                                                   body.target, body.price, leverage=body.leverage))))
+
+
+@app.post("/api/paper/setups")
+def paper_place_setups(body: PaperSetupsIn) -> JSONResponse:
+    """The Screener popup's Paper buttons: a market order for each setup, or a limit order at its limit plan, with the
+    plan's stop and target and the setup saved on the trade. The levels come from the scan on disk, never from the request."""
+    for it in body.items:
+        _source(it.symbol)
+    keys = [it.model_dump() for it in body.items]
+    found = paper_setups.rows_for(keys, body.job_id, time.time())
+    placed = iter(_paper(lambda: paper_broker.place_setups([f for f in found if f])))
+    gone = {"ok": False, "refused": [], "error": "It is no longer in the last two days' scans. Run the scan again."}
+    return JSONResponse(sanitize({"results": [next(placed) if f else {**k, **gone} for k, f in zip(keys, found, strict=True)]}))
+
+
+@app.delete("/api/paper/orders/{order_id}")
+def paper_cancel(order_id: str) -> dict[str, bool]:
+    _paper(lambda: paper_broker.cancel(order_id))
+    return {"ok": True}
+
+
+@app.post("/api/paper/positions/{position_id}/close")
+def paper_close(position_id: str) -> dict[str, bool]:
+    _paper(lambda: paper_broker.close(position_id))
+    return {"ok": True}
+
+
+@app.post("/api/paper/positions/{position_id}/reverse")
+def paper_reverse(position_id: str) -> JSONResponse:
+    """Close the position and open the opposite one at the next bar's open. Answers like POST /api/paper/orders."""
+    return JSONResponse(sanitize(_paper(lambda: paper_broker.reverse(position_id))))
+
+
+@app.patch("/api/paper/positions/{position_id}")
+def paper_amend(position_id: str, body: PaperAmendIn) -> dict[str, bool]:
+    _paper(lambda: paper_broker.amend(position_id, body.stop, body.target))
+    return {"ok": True}
+
+
+# ── routes: the forward-test brief (forwardtest/brief.py; rules on the paper ledger, no AI) ──
+@app.get("/api/forward/briefs")
+def forward_briefs() -> JSONResponse:
+    """Finished daily and weekly briefs, newest first, and the key of the running day and week."""
+    now = time.time()
+    return JSONResponse(sanitize({"briefs": forward_brief.saved(),
+                                  "current": {p: forward_brief.key_for(p, now) for p in forward_brief.PERIODS}}))
+
+
+@app.get("/api/forward/brief")
+def forward_brief_route(period: Literal["day", "week"] = "day", key: str | None = Query(None, max_length=10),
+                        refresh: bool = False) -> JSONResponse:
+    """One brief: the saved one for a finished day or week, worked out now for the running one (about 10 s for 30 trades)."""
+    out = _paper(lambda: forward_brief.get(period, key, refresh))
+    if out is None:
+        raise HTTPException(404, "No paper trade was open or closed in that period.")
+    return JSONResponse(out)
+
+
+# ── routes: the crypto brief (brief/crypto.py; rules on free data, no AI) ──
+@app.get("/api/crypto-brief")
+def crypto_brief_route(key: str | None = Query(None, max_length=15)) -> JSONResponse:
+    """The newest crypto brief, or the one named by `key`, and the list of saved ones."""
+    brief = crypto_brief.load(key) if key else crypto_brief.latest()
+    if key and brief is None:
+        raise HTTPException(404, "There is no crypto brief with that key.")
+    return JSONResponse(sanitize({"brief": brief, "keys": crypto_brief.keys()}))
+
+
+@app.post("/api/crypto-brief")
+def crypto_brief_build() -> JSONResponse:
+    """Make the hourly brief again, up to the last 1h close, with its forecast (a few seconds, up to a minute)."""
+    try:
+        brief = crypto_brief.build(live=True)
+    except Exception as e:  # network and provider errors: say it, keep the saved briefs
+        raise HTTPException(502, f"The crypto brief could not be made: {str(e)[:200] or type(e).__name__}") from e
+    return JSONResponse(sanitize({"brief": brief, "keys": crypto_brief.keys()}))
+
+
+# ── routes: Insider, live on-chain feeds (data/onchain/, free public sources, no AI) ──
+@app.get("/api/onchain")
+def onchain_route(watch: bool = True) -> JSONResponse:
+    """The Insider screen: large Bitcoin, Ethereum and stablecoin moves with exchange labels, Hyperliquid's top traders,
+    Binance positioning, stablecoin supply and the neural core. Reading with watch (the default) starts the live
+    feeds, which stop config/onchain.yaml watch_minutes after the last read; watch=false only reads (the hub)."""
+    f = onchain_feed.feed()
+    if watch:
+        f.touch()
+    return JSONResponse(sanitize(f.state()))
+
+
+# ── routes: the forward-testing bot (forwardtest/bot.py; paper only, one small Claude call a check while it plays) ──
+class ForwardBotIn(BaseModel):
+    running: bool | None = None
+    every_min: Literal[30, 60] | None = None
+    kinds: list[Literal["intraday", "swing"]] | None = Field(None, min_length=1, max_length=2)
+
+
+@app.get("/api/forward-bot")
+def forward_bot_route(market: Literal["crypto", "idx"] = "crypto") -> JSONResponse:
+    """Play or pause, the current step, the market bot's open paper trades and its latest checks."""
+    return JSONResponse(sanitize(forward_bot.status(market)))
+
+
+@app.put("/api/forward-bot")
+def forward_bot_settings(body: ForwardBotIn, market: Literal["crypto", "idx"] = "crypto") -> JSONResponse:
+    """Play, pause or change a market's bot. Play starts the AI calls; Pause stops new orders, even in the middle of a check."""
+    _paper(lambda: forward_bot.save_settings(body.running, body.every_min, body.kinds, market=market))
+    return JSONResponse(sanitize(forward_bot.status(market)))
+
+
 # ── routes: bots ─────────────────────────────────────────────
 class BotRun(BaseModel):
     task: str = Field(min_length=1, max_length=8000)
@@ -874,7 +1057,7 @@ def run_bot(bot_id: str, body: BotRun) -> dict[str, Any]:
 @app.post("/api/bots/{bot_id}/stream")
 def stream_bot_run(bot_id: str, body: BotRun) -> StreamingResponse:
     """Like /run, but answers as a stream of JSON lines while the bot works: start, step, step_done, think, say, then result
-    (or error). The Desk draws its live view from these. Closing the connection stops the run."""
+    (or error); `doc` carries a company page the run read, with its marked lines. The Desk draws its live view from these. Closing the connection stops the run."""
     bot = Registry.load().bots.get(bot_id)
     if bot is None or not bot.enabled:
         raise HTTPException(404, f"Unknown bot '{bot_id[:40]}'. See GET /api/bots for the list.")
@@ -971,19 +1154,120 @@ def news_route(group: str, limit: int = Query(60, ge=1, le=200)) -> JSONResponse
 
 
 @app.get("/api/screener")
-def screener_route(group: str = "crypto", venue: str = "binance") -> JSONResponse:
-    """The Screener screen's table: crypto perpetuals per venue, or IDX / US stocks. Free data only."""
+def screener_route(group: str = "crypto", venue: str = "all") -> JSONResponse:
+    """The Screener screen's table: crypto perpetuals (Binance and Bybit, or one), or IDX / US stocks. Free data only."""
     if group not in ("idx", "us", "crypto"):
         raise HTTPException(422, "Group must be idx, us or crypto.")
-    if group == "crypto" and venue not in screener_crypto.VENUES:
-        raise HTTPException(422, f"Venue must be one of {', '.join(screener_crypto.VENUES)}.")
+    venues = (screener_crypto.ALL, *screener_crypto.VENUES)
+    if group == "crypto" and venue not in venues:
+        raise HTTPException(422, f"Venue must be one of {', '.join(venues)}.")
     try:
         data = screener_crypto.table(venue) if group == "crypto" else screener_stocks.table(group)
     except ScreenerError as e:
-        where = venue.title() if group == "crypto" else group.upper()
+        where = ("crypto" if venue == "all" else venue.title()) if group == "crypto" else group.upper()
         raise HTTPException(502, f"The {where} screener could not be loaded: {e} Try again in a minute.") from e
     filters = (_yaml("screener").get("quick_filters") or {}).get("crypto" if group == "crypto" else "stocks", [])
     return JSONResponse(sanitize({**data, "group": group, "quick_filters": filters}))
+
+
+class ScanIn(BaseModel):
+    market: str = Field(pattern="^(idx|us|crypto)$")
+    kind: str = Field(pattern="^(intraday|swing)$")
+    venue: str = Field(default="all", pattern="^(all|binance|bybit)$")
+
+
+@app.post("/api/screener/scan")
+def screener_scan_start(body: ScanIn) -> JSONResponse:
+    """The Screener popup's Run: scan a market with its live strategies in a separate process (no AI, free data).
+    Returns the job id; a scan of the same market, kind and venue still running is reused."""
+    try:
+        return JSONResponse({"job_id": screener_scan.start(body.market, body.kind, body.venue)})
+    except screener_scan.ScanError as e:
+        raise HTTPException(400, str(e)) from e
+
+
+@app.get("/api/screener/scan/{job_id}")
+def screener_scan_get(job_id: str) -> JSONResponse:
+    job = screener_scan.get(job_id)
+    if job is None:
+        raise HTTPException(404, "No such scan. Run it again.")
+    return JSONResponse(job)
+
+
+@app.get("/api/screener/movers")
+def screener_movers(venue: str = Query("all", pattern="^(all|binance|bybit)$"), top: int = Query(30, ge=5, le=100)) -> JSONResponse:
+    """The pump bot's live list: the crypto perpetuals moving fastest and hardest now, with a pump stage and a long or
+    short bias from the event study (src/edgewise/backtest/pumps.py crypto_movers). No AI; built on the cached table."""
+    from edgewise.backtest import pumps
+    if not hasattr(pumps, "crypto_movers"):
+        raise HTTPException(503, "The movers scan is not built yet.")
+    try:
+        return JSONResponse(sanitize(pumps.crypto_movers(venue, top=top)))
+    except ScreenerError as e:
+        raise HTTPException(502, f"The {'crypto' if venue == 'all' else venue.title()} table could not be loaded: {e} Try again in a minute.") from e
+
+
+@app.get("/api/screener/scan")
+def screener_scan_latest(market: str = Query(..., pattern="^(idx|us|crypto)$"),
+                         kind: str = Query(..., pattern="^(intraday|swing)$"),
+                         venue: str = Query("all", pattern="^(all|binance|bybit)$")) -> JSONResponse:
+    """The newest scan of this market and kind (null when there is none), so the popup opens on the last result."""
+    return JSONResponse(screener_scan.latest(market, kind, venue if market == "crypto" else None))
+
+
+@app.get("/api/screener/today")
+def screener_today(market: str = Query(..., pattern="^(idx|us|crypto)$"),
+                   kind: str = Query(..., pattern="^(intraday|swing)$"),
+                   venue: str = Query("all", pattern="^(all|binance|bybit)$"),
+                   days_ago: int = Query(0, ge=0, le=screener_today_log.KEEP_DAYS - 1)) -> JSONResponse:
+    """Today's scans of this market and kind and every setup they matched (the popup's Today view; resets at
+    midnight in the display timezone). `days_ago=1`: yesterday's (the Yesterday view)."""
+    return JSONResponse(sanitize(screener_today_log.summary(market, kind, venue if market == "crypto" else None,
+                                                            days_ago=days_ago)))
+
+
+# ── routes: Setup Watch (the notification bell's setups, screener/watch.py) ──
+class WatchSettingsIn(BaseModel):
+    enabled: bool | None = None
+    scans: dict[str, bool] | None = None
+    min_grade: str | None = Field(default=None, pattern="^[ABCD]$")
+    fired_only: bool | None = None
+    sides: list[str] | None = Field(default=None, max_length=2)
+    max_per_scan: int | None = Field(default=None, ge=1, le=30)
+
+
+class WatchReadIn(BaseModel):
+    ids: list[str] | None = Field(default=None, max_length=400)  # none: mark every notification read
+
+
+@app.get("/api/watch")
+def watch_route(limit: int = Query(100, ge=1, le=300)) -> JSONResponse:
+    """The bell: newest setup notifications, the unread count, the alert settings and each watched scan's last run."""
+    items = setup_watch.feed()
+    return JSONResponse(sanitize({"items": items[:limit], "unread": sum(1 for i in items if not i.get("read")),
+                                  "settings": setup_watch.settings(), "status": setup_watch.status(),
+                                  "scans": list(setup_watch.SCANS)}))
+
+
+@app.put("/api/watch/settings")
+def watch_settings_route(body: WatchSettingsIn) -> JSONResponse:
+    """Change what is alerted. Only the fields sent change; unknown scan keys and sides are dropped."""
+    cur = setup_watch.settings()
+    sent = body.model_dump(exclude_none=True)
+    if "scans" in sent:
+        sent["scans"] = cur["scans"] | sent["scans"]
+    return JSONResponse(setup_watch.save_settings(cur | sent))
+
+
+@app.post("/api/watch/read")
+def watch_read_route(body: WatchReadIn) -> dict[str, int]:
+    return {"marked": setup_watch.mark_read(body.ids)}
+
+
+@app.delete("/api/watch")
+def watch_clear_route() -> dict[str, bool]:
+    setup_watch.clear()
+    return {"cleared": True}
 
 
 @app.get("/api/symbols")
@@ -1027,6 +1311,27 @@ def research_pack_route(symbol: str, refresh: bool = False) -> JSONResponse:
 
 
 _stock_hits: dict[str, tuple[float, dict]] = {}
+_coin_hits: dict[str, tuple[float, dict]] = {}
+_analysis_lock = threading.Lock()
+
+
+def _analysis(hits: dict[str, tuple[float, dict]], key: str, refresh: bool, build: Callable[[], Any],
+              read: Callable[[], dict | None]) -> dict:
+    """One stock or coin analysis build at a time, kept 5 minutes. Three builds at once starved every other route
+    (even /health) for about four minutes on 2026-12-05. A request that waited for the lock reads the cache again,
+    so two clicks on one symbol build it once; `refresh` accepts a build that finished while it waited."""
+    hit = hits.get(key)
+    if not refresh and hit and time.time() - hit[0] < 300:
+        return hit[1]
+    asked = time.time()
+    with _analysis_lock:
+        hit = hits.get(key)
+        if hit and (hit[0] >= asked if refresh else time.time() - hit[0] < 300):
+            return hit[1]
+        build()
+        out = read() or {}
+        hits[key] = (time.time(), out)
+        return out
 
 
 @app.get("/api/stock/analysis")
@@ -1040,18 +1345,59 @@ def stock_analysis_route(symbol: str, refresh: bool = False) -> JSONResponse:
         key = stock.ticker_of(symbol)
     except DataError as e:
         raise HTTPException(422, str(e)) from e
-    hit = _stock_hits.get(key)
-    if not refresh and hit and time.time() - hit[0] < 300:
-        return JSONResponse(hit[1])
     try:
-        stock.write(symbol)
+        return JSONResponse(_analysis(_stock_hits, key, refresh, lambda: stock.write(symbol), lambda: stock.saved(symbol)))
     except DataError as e:
         raise HTTPException(404, str(e)) from e
     except Exception as e:  # the exchange's pages and Yahoo fail in many ways; say which
         raise HTTPException(502, f"No stock analysis for {symbol}: {e}") from e
-    out = stock.saved(symbol) or {}
-    _stock_hits[key] = (time.time(), out)
-    return JSONResponse(out)
+
+
+@app.get("/api/coin/analysis")
+def coin_analysis_route(symbol: str, refresh: bool = False) -> JSONResponse:
+    """Everything the Brief's "Coin analysis" page shows for one Binance or Bybit coin: verdict first, then performance,
+    funding and premium, Bitcoin's trend, time-series tests, strategy setups (long and short), the concept library read
+    on the last closed bar, and the research pack. Free public data, no AI. Kept 5 minutes in memory; `refresh=1` rebuilds."""
+    from edgewise.research import coin
+
+    try:
+        key = coin.key_of(symbol)
+    except DataError as e:
+        raise HTTPException(422, str(e)) from e
+    try:
+        return JSONResponse(_analysis(_coin_hits, key, refresh, lambda: coin.write(key), lambda: coin.saved(key)))
+    except DataError as e:
+        raise HTTPException(404, str(e)) from e
+    except Exception as e:  # the exchanges fail in many ways; say which
+        raise HTTPException(502, f"No coin analysis for {symbol}: {e}") from e
+
+
+@app.get("/api/avgdown")
+def avgdown_route(symbol: str, avg: float, lots: float | None = None, shares: float | None = None,
+                  cancel: float | None = None, stages: Annotated[list[str] | None, Query()] = None,
+                  targets: Annotated[list[float] | None, Query()] = None, equity: float | None = None,
+                  gate: float | None = None) -> JSONResponse:
+    """Average-down maths for one losing long on the last closed daily bar (portfolio/average_down.py, the same
+    figures as `python -m edgewise avgdown`): P&L and the gain that undoes it, break-even, the loss at the cancel
+    level, each stage of an add plan, the checks against config/risk.yaml and the move: cut, add, trim, wait or hold.
+    `lots` are the market's lots (IDX: 100 shares); `shares` overrides. The position is the caller's: nothing is
+    guessed, saved or ordered. Free data, no AI."""
+    from edgewise.portfolio import average_down as ad
+    from edgewise.portfolio import risk
+
+    if _source(symbol) == "synthetic":
+        raise HTTPException(422, "The average-down check needs a real market symbol.")
+    if not (shares or lots):
+        raise HTTPException(422, "Give the position size: lots (or shares).")
+    try:
+        lot = float((risk._config()[0].get(risk.market_of(symbol)) or {}).get("lot_size", 0) or 1)
+        out = ad.build(symbol, avg, shares or lots * lot, cancel=cancel, stages=[ad.parse_stage(s) for s in stages or []],
+                       targets=targets or [], equity=equity, index_gate=gate)
+    except (ValueError, DataError) as e:  # a plain sentence about the input or the bars
+        raise HTTPException(422, str(e)) from e
+    except Exception as e:  # the bar sources fail in many ways; say which
+        raise HTTPException(502, f"No average-down check for {symbol}: {e}") from e
+    return JSONResponse(sanitize(out))
 
 
 @app.get("/api/stock/list")
@@ -1070,6 +1416,10 @@ async def _lifespan(_app: FastAPI):  # starts the thread that writes each day's 
     brief_daily.start()
     q_vol.start_watch()  # keeps a saved volatility surface for the hours Yahoo has no option quotes
     q_gex.start_watch()  # same for dealer gamma: Yahoo blanks open interest outside US hours
+    forward_brief.start()  # writes each finished day's and week's forward-test brief
+    setup_watch.start()  # reruns the Screener scan when bars close and fills the notification bell
+    crypto_brief.start()  # makes the crypto brief a minute after every 1h close, and the daily record at 00:05 UTC
+    forward_bot.start()  # the forward-testing bot's loop; it does nothing until Rassam presses Play
     yield
 
 
@@ -1252,26 +1602,42 @@ def quant_coint(symbols: str = COINT_DEFAULT, years: int = 5) -> JSONResponse:
     return _quant(("coint", ",".join(syms), years), QUANT_TTL["prices"], build)
 
 
+def _returns_row(item: tuple[str, tuple[str, str]]) -> dict[str, Any]:
+    """One asset's change over the six horizons; a Yahoo failure keeps the row, with null returns."""
+    k, (name, yahoo) = item
+    try:
+        close = q_data.closes(yahoo)
+        return {"key": k, "name": name, "asof": close.index[-1].date().isoformat(),
+                "returns": q_stats.horizon_returns(close)}
+    except Exception:  # noqa: BLE001 - reported as a row without numbers
+        return {"key": k, "name": name, "asof": None, "returns": None}
+
+
 @app.get("/api/quant/returns")
 def quant_returns() -> JSONResponse:
     """Every Quant asset's change over six horizons. An asset Yahoo fails on keeps its row, with null returns."""
-    def one(item: tuple[str, tuple[str, str]]) -> dict[str, Any]:
-        k, (name, yahoo) = item
-        try:
-            close = q_data.closes(yahoo)
-            return {"key": k, "name": name, "asof": close.index[-1].date().isoformat(),
-                    "returns": q_stats.horizon_returns(close)}
-        except Exception:  # noqa: BLE001 - reported as a row without numbers
-            return {"key": k, "name": name, "asof": None, "returns": None}
 
     def build() -> dict[str, Any]:
         with ThreadPoolExecutor(max_workers=8) as pool:
-            rows = list(pool.map(one, ((k, q_data.ASSETS[k]) for k in q_data.RETURNS)))
+            rows = list(pool.map(_returns_row, ((k, q_data.ASSETS[k]) for k in q_data.RETURNS)))
         if not any(r["returns"] for r in rows):
             raise DataError("Yahoo returned no daily bars for any asset.")
         return {"horizons": list(q_stats.HORIZONS), "rows": rows}
 
     return _quant(("returns",), QUANT_TTL["prices"], build)
+
+
+@app.get("/api/quant/world-markets")
+def quant_world_markets() -> JSONResponse:
+    """Each economy's main stock index over six horizons, for the World map's Markets layer (keyed by ISO alpha-3)."""
+    def build() -> dict[str, Any]:
+        with ThreadPoolExecutor(max_workers=6) as pool:  # 38 Yahoo histories; more at once and Yahoo starts refusing
+            rows = list(pool.map(_returns_row, ((q_data.MARKET_OF[c], q_data.ASSETS[q_data.MARKET_OF[c]]) for c in q_data.MARKET_OF)))
+        if not any(r["returns"] for r in rows):
+            raise DataError("Yahoo returned no daily bars for any stock index.")
+        return {"horizons": list(q_stats.HORIZONS), "rows": [{**r, "country": c} for c, r in zip(q_data.MARKET_OF, rows, strict=True)]}
+
+    return _quant(("world-markets",), QUANT_TTL["prices"], build)
 
 
 @app.get("/api/quant/seasonality")
@@ -1361,6 +1727,55 @@ def quant_models(asset: str = "ES") -> JSONResponse:
     return _quant(("models", k), QUANT_TTL["prices"], build)
 
 
+@app.get("/api/quant/pair")
+def quant_pair(pair: str = "BBCA-BBRI") -> JSONResponse:
+    """A two-leg spread fitted on 2018-2023 and carried forward, with the rolling Engle-Granger p (quant/arb.py)."""
+    if pair not in q_arb.PAIRS:
+        raise HTTPException(400, f"Pick one of {', '.join(q_arb.PAIRS)}.")
+    y, x, label = q_arb.PAIRS[pair]
+    return _quant(("pair", pair), QUANT_TTL["prices"], lambda: {
+        "key": pair, "label": label, "legs": [y, x], **q_arb.pair(q_risk.closes_any(y), q_risk.closes_any(x))})
+
+
+@app.get("/api/quant/credit")
+def quant_credit() -> JSONResponse:
+    """Moody's Baa spread (FRED BAA10Y) against the S&P 500, weekly, with leads and lags (quant/arb.py)."""
+    return _quant(("credit",), QUANT_TTL["rates"], lambda: q_arb.credit(q_macro.fetch_fred("BAA10Y"), q_risk.closes_any("ES")))
+
+
+@app.get("/api/quant/sentiment")
+def quant_sentiment() -> JSONResponse:
+    """Risk-appetite percentiles since 2007 (now, 1 and 3 months ago, 100 = most risk-on) and the realised-vol shock line
+    for the S&P 500 and the IHSG (quant/sentiment.py). Describes today: measured to give no 1-3 month direction."""
+    def build() -> dict[str, Any]:
+        shock = {k: {"name": q_data.ASSETS[k][0], **q_sent.vol_shock(q_data.closes(q_data.ASSETS[k][1]))} for k in ("ES", "IHSG")}
+        for v in shock.values():
+            v["episodes"] = [d for d in v["episodes"] if d >= "2007-01-01"]  # the panel's own window
+        return {**q_sent.percentiles(), "shock": shock}
+    return _quant(("sentiment",), QUANT_TTL["rates"], build)
+
+
+@app.get("/api/quant/risk")
+def quant_risk(asset: str = "IHSG") -> JSONResponse:
+    """VaR and expected shortfall (with a breach count), drawdown and time under water, weekly beta and its drift,
+    three volatility estimators and the random walk's √n rule, for a Quant asset or an IDX stock (quant/risk.py)."""
+    a = asset.strip().upper()
+    if ":" in a:
+        if not re.fullmatch(r"IDX:[A-Z0-9]{2,6}", a):
+            raise HTTPException(400, "Give a Quant asset key or an IDX stock such as IDX:BBRI.")
+        name, bench_key = a, "IHSG"
+    else:
+        k, name, _ = _quant_asset(a)
+        a, bench_key = k, q_risk.BENCH.get(k, "ES")
+
+    def build() -> dict[str, Any]:
+        close = q_risk.closes_any(a)
+        bench = q_data.closes(q_data.ASSETS[bench_key][1])
+        return {"key": a, "name": name, "bench": {"key": bench_key, "name": q_data.ASSETS[bench_key][0]},
+                **q_risk.profile(close, bench)}
+    return _quant(("risk", a), QUANT_TTL["prices"], build)
+
+
 @app.get("/api/quant/meanrev")
 def quant_meanrev(index: str = "VIX") -> JSONResponse:
     """Mean reversion (Ornstein-Uhlenbeck on the log level) of a Cboe volatility index: half-life, long-run level,
@@ -1423,7 +1838,7 @@ def quant_sectors() -> JSONResponse:
 
 @app.get("/api/quant/countries")
 def quant_countries() -> JSONResponse:
-    """Growth, inflation, jobs, debt and external balance for 23 economies (World Bank, annual)."""
+    """Growth, inflation, jobs, debt and external balance for 173 economies (World Bank, annual)."""
     return _quant(("countries",), QUANT_TTL["countries"], q_countries.fetch)
 
 
@@ -1456,6 +1871,14 @@ def atlas_graph() -> dict[str, Any]:
     from edgewise import atlas
 
     return atlas.atlas()
+
+
+# ── LSE Data live relay and the Quant "Models" pages: one router per page, each in its own module ──
+from edgewise.api import lab_corr, lab_crossvenue, lab_gamma, lab_garch, lab_kalman, lab_pca, live
+
+for _router in (live.router, lab_garch.router, lab_pca.router, lab_corr.router, lab_kalman.router, lab_gamma.router,
+                lab_crossvenue.router):
+    app.include_router(_router)
 
 
 def mount_ui(application: FastAPI, dist: Path = UI_DIST) -> None:

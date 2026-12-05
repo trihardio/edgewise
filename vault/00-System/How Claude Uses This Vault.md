@@ -37,6 +37,12 @@ and what failed. Prompts stay short because the knowledge lives here.
    evidence | source) and `make map` shows no "market knowledge no agent reads" warning. A note with no measured edge
    is `context`. A Claude Code hook reminds you when you write one.
 
+9. **Encode what a note measured (added 2026-12-05, D-169).** When a concept note states a result for a market (it
+   holds, it fails, it is inconclusive, or it was not tested), add a row to `config/evidence.yaml` with the note's own
+   sentence as `quote`. `tests/test_concepts.py` checks the quote is in the note word for word. Link the row to a
+   library idea (`concepts:`) only when it tests the same claim as that idea's reading: a linked "fails" flags every
+   running strategy that uses it. A result never carries to another market.
+
 ## Strategy lifecycle
 `idea → spec → backtesting → rejected | forward-testing → live → retired`
 Moving to `forward-testing` requires passing `backtest_gates`. Moving to `live` requires passing

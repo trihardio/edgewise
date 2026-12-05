@@ -97,3 +97,6 @@ Notes added on 2026-11-27. Tests first, then the theory notes (written by anothe
 - [[2026-11-27 Quant anomalies on IDX]]: the anomaly notes above tested on IDX (written by another agent; still being written).
 
 Existing Quant notes now carry a `## Connections (2026-11-27)` section that links them to these.
+
+## Added 2026-12-05 (round 9)
+[[Merger Arbitrage]] · [[Convertible Arbitrage]] · [[Index Rebalancing Effect]] · [[Statistical Arbitrage]] · [[Volatility Arbitrage]] · [[Capital Structure Arbitrage]] · [[Value at Risk and Expected Shortfall]] · [[Maximum Drawdown and Time Under Water]] · [[Random Walk]]

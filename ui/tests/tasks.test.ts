@@ -1,7 +1,7 @@
 // The Build panel's task string: what the Strategy Lab reads (agents/strategy-lab/prompt.md → "From the Build panel").
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { nextVersion, reworkTask } from '../src/tester/tasks.ts'
+import { forwardTask, nextVersion, reworkTask } from '../src/tester/tasks.ts'
 
 const s = { path: 'strategies/idx-52w-high-hold-v3.yaml' } as Parameters<typeof reworkTask>[0]
 
@@ -26,4 +26,12 @@ test('the next version is the next unused number in the file family', () => {
     'strategies/idx-calm-uptrend.yaml']
   assert.equal(nextVersion('strategies/idx-52w-high-hold-v3.yaml', all), 5) // v4 exists: v3 becomes v5, not v4
   assert.equal(nextVersion('strategies/idx-calm-uptrend.yaml', all), 2)
+})
+
+test('a forward-test task names the traded market\'s own backtest, a batch as a batch, and never EXCH:TICKER', () => {
+  const ask = (id: string | null) => forwardTask('strategies/x.yaml', id, 'crypto', '1h', 'Lost on BINANCE:BTCUSDT.')
+  assert.equal(ask('x__BINANCE-BTCUSDT__1h'),
+    'Improve strategy: strategies/x.yaml (latest result x__BINANCE-BTCUSDT__1h). Request: Test only on crypto, 1h. Lost on BINANCE-BTCUSDT.')
+  assert.match(ask('c4b5a26c57ea'), /\(latest result none\)\. Runs to learn from: batch c4b5a26c57ea\. Request:/)
+  assert.match(ask(null), /\(latest result none\)\. Request: Test only on crypto, 1h\./)
 })

@@ -1,6 +1,6 @@
 ---
 type: strategy
-status: backtesting
+status: rejected
 market: crypto
 symbols: [BINANCE:BTCUSDT, BINANCE:ETHUSDT, BINANCE:SOLUSDT]
 timeframe: 4h
@@ -55,3 +55,14 @@ out-of-sample trades per coin, no out-of-sample number means anything.
 
 ## Next
 Loosen one threshold at a time (z at -2.0, or rvol at 2.5), only to get a sample, then re-test. Or drop it.
+
+## Pooled batch (2026-11-28, crypto strategy lab)
+Run by the crypto strategy lab ([[2026-11-28 Crypto strategy lab]]) on today's 40 most traded Binance coins, intraday
+mode (4h bars, about 2 years to 2026-11-27), job `99b414f19693`: in-sample 119 trades +0.05R; out-of-sample 26 trades
++0.37R, PF 2.0, demo account +7.8%. App grade D (under 30 OOS trades). Report:
+[[2026-11-27 Crypto Capitulation Reversal BINANCE Binance top 40 intraday]]. Successor tried:
+[[Crypto Capitulation Reversal v2]] (market-flush rule): better in-sample (+0.24R), worse out of sample (32 trades, +0.14R,
+D), so this file stays.
+
+## Round 2 (2026-11-28, survivorship-free)
+- tested on the full 4h history (2017-2026) for the first time: clean holdout 558 trades, -0.14R, PF 0.65, demo -38%, grade F; positive only in 2024-2026. Rejection recommended to the lead. Details: [[2026-11-28 Crypto strategies round 2, survivorship-free]].

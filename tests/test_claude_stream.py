@@ -43,6 +43,42 @@ def test_normalize_stream_follows_a_run_with_a_teammate():
     assert out[5]["ok"] is True and out[5]["result"] == "done" and out[5]["duration_s"] == 4.6
 
 
+def test_the_live_view_gets_what_each_tool_gave_back():
+    # result formats as Claude Code writes them (checked on real transcripts, 2026-12-04)
+    note = str(cli.ROOT / "vault/20-Markets/IDX.md")
+    links = '[{"title":"BUMI Q3","url":"https://idx.co.id/a"},{"title":"","url":"https://kontan.co.id/b"},{"title":"no url"}]'
+    lines = [
+        ev(type="assistant", message={"content": [{"type": "thinking", "thinking": "  check   the gate\nfirst "}]}),
+        ev(type="assistant", message={"content": [{"type": "thinking", "thinking": ""}]}),
+        ev(type="assistant", message={"content": [
+            {"type": "tool_use", "id": "r", "name": "Read", "input": {"file_path": note}},
+            {"type": "tool_use", "id": "s", "name": "WebSearch", "input": {"query": "BUMI royalty"}},
+            {"type": "tool_use", "id": "g", "name": "Grep", "input": {"pattern": "breadth"}},
+            {"type": "tool_use", "id": "b", "name": "Bash", "input": {"command": "make test"}},
+            {"type": "tool_use", "id": "w", "name": "Write", "input": {"file_path": "vault/x.md", "content": "# Title\nbody"}}]}),
+        ev(type="user", message={"content": [
+            {"type": "tool_result", "tool_use_id": "r", "content": "12\t# IDX\n13\tBreadth gate\n<system-reminder>x</system-reminder>"},
+            {"type": "tool_result", "tool_use_id": "s", "content": f'Web search results for query: "BUMI royalty"\n\nLinks: {links}\n\nSummary'},
+            {"type": "tool_result", "tool_use_id": "g", "content": [{"type": "text", "text": f"Found 2 files\n{note}\nconfig/risk.yaml"}]},
+            {"type": "tool_result", "tool_use_id": "b", "content": "\n".join(f"line {i}" for i in range(20))},
+            {"type": "tool_result", "tool_use_id": "w", "content": "ok", "is_error": True}]}),
+    ]
+    out = list(cli.normalize_stream(lines))
+    assert out[0] == {"type": "think", "sub": None, "text": "check the gate first"}
+    assert out[1] == {"type": "think", "sub": None}  # no text sent: none invented
+    read, search, _grep, _bash, write = out[2:7]
+    assert read["target"] == "vault/20-Markets/IDX.md" and search["target"] == "BUMI royalty"
+    assert write["lines"] == ["# Title", "body"]
+    done = {e["id"]: e for e in out[7:]}
+    assert done["r"]["out"] == {"start": 12, "lines": ["# IDX", "Breadth gate"]}  # the reminder is not a line of the note
+    assert done["s"]["out"] == {"links": [{"title": "BUMI Q3", "url": "https://idx.co.id/a"},
+                                          {"title": "https://kontan.co.id/b", "url": "https://kontan.co.id/b"}]}
+    assert done["g"]["out"]["notes"] == ["vault/20-Markets/IDX.md"]
+    assert done["g"]["out"]["lines"][1] == "vault/20-Markets/IDX.md"
+    assert done["b"]["out"]["lines"] == [f"line {i}" for i in range(6, 20)]  # the end of a command's output
+    assert done["w"] == {"type": "step_done", "id": "w", "ok": False}  # a failed call sends no output
+
+
 def test_a_failed_result_is_not_ok():
     out = list(cli.normalize_stream([ev(type="result", subtype="error_max_turns", is_error=True, result="")]))
     assert out[0]["ok"] is False
@@ -148,6 +184,28 @@ def test_find_symbol_for_forex_and_commodities():
     assert cli.find_symbol("eur/usd outlook") == "FX:EURUSD"
     assert cli.find_symbol("dollar index view TVC:DXY") == "TVC:DXY"
     assert cli.find_symbol("oil stocks on IDX") is None  # another market is named: no macro guess
+
+
+def test_a_research_run_reads_the_company_documents_before_the_bot_starts(monkeypatch):
+    """2026-12-04: the Brief's Stock analysis run shows each company page it read (the Desk draws the marked text) and
+    the bot's brief names the file."""
+    from edgewise.research import company_docs
+
+    _fake_run(monkeypatch, "print('{}')")
+    monkeypatch.setattr(cli, "find_symbol", lambda task: "IDX:ACME")
+    monkeypatch.setattr(cli, "prefetch", lambda task, wait=25.0, symbol=None: (symbol, None, "no pack"))
+    page = {"url": "https://acme.co.id", "title": "Acme", "source": "company website", "lines": ["x"], "hits": [], "found": 3, "tally": {}}
+    monkeypatch.setattr(company_docs, "read", lambda symbol, stop=None: iter([page, {"url": "https://acme.co.id/b", "source": "company website", "error": "HTTP 404"}]))
+    monkeypatch.setattr(company_docs, "note", lambda symbol: "Company documents for IDX:ACME")
+    seen = {}
+    monkeypatch.setattr(cli, "_command", lambda reg, bot, task, model, report, stream, note: seen.update(note=note) or (
+        [__import__("sys").executable, "-c", "print('{}')"], dict(cli.os.environ), {}))
+    ev = list(cli.stream_bot("research", "x", stall=60))
+    docs = [e for e in ev if e.get("id") == "docs"]
+    assert [e["type"] for e in docs] == ["step", "doc", "doc", "step_done"]
+    assert docs[1]["url"] == "https://acme.co.id" and docs[2]["error"] == "HTTP 404"
+    assert docs[-1] == {"type": "step_done", "id": "docs", "ok": True, "detail": "1 page read, 3 lines marked"}
+    assert seen["note"] == "Company documents for IDX:ACME"
 
 
 def test_strategy_lab_runs_skip_the_research_pack(monkeypatch):

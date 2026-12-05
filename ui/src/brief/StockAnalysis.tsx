@@ -3,19 +3,22 @@
 // (Market data, Technical, Company, Ownership, Financials, Corporate action), so every panel has a home. A panel with
 // no free source says so and why; it is never left blank or filled with a guess. The Research Analyst bot is a button:
 // it runs on Rassam's Claude plan, so the forecast is shown first and the click is the go.
-import { useMemo, useState } from 'react'
-import { api, useQuery, type Bot, type StockAction, type StockAnalysis, type StockSection, type StockTable } from '../api'
-import { Info, More, Notice, Segmented, Skeleton } from '../components/ui'
+import { useMemo, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
+import { api, STOCK_WAIT_S, useQuery, type Bot, type StockAction, type StockAnalysis, type StockSection, type StockTable } from '../api'
+import { Info, More, Notice, Segmented, Skeleton, Stat, usePresence } from '../components/ui'
 import { BarChart, VerdictChip } from '../desk/ReportVisuals'
+import { useElapsed } from '../desk/runs'
 import { fmtNum } from '../lib/format'
 import { Flow, ResearchPackView } from '../research/ResearchPack'
 import { AnalystCard } from './AnalystCard'
-import { dir, KIND_LABEL, longDate, pct, rupiah, shortDate, TIER_LABEL } from './fmt'
+import { AverageDown, ConceptsSection } from './Knowledge'
+import { dir, KIND_LABEL, pct, rupiah, shortDate, TIER_LABEL } from './fmt'
 import { Chip, flowTone, Lead, Section, Tile } from './parts'
 import { PickCard } from './Picks'
 import { takeHandoff } from '../lib/handoff'
 
-const TABS = ['Summary', 'Market data', 'Technical', 'Company', 'Ownership', 'Financials', 'Corporate action'] as const
+const TABS = ['Summary', 'Market data', 'Technical', 'Concepts', 'Average down', 'Company', 'Ownership', 'Financials', 'Corporate action'] as const
 type Tab = (typeof TABS)[number]
 const px = (v: number | null | undefined) => (v == null ? '—' : fmtNum(v, Number.isInteger(v) ? 0 : 2))
 
@@ -33,6 +36,9 @@ function Picker({ value, onPick }: { value: string; onPick: (t: string) => void 
     return [...starts, ...names].slice(0, 8)
   }, [list.data, q])
   const go = (t: string) => { setText(t); setOpen(false); onPick(t) }
+  const shown = usePresence(open && hits.length > 0)
+  const kept = useRef(hits) // the matches stay while the list shrinks away
+  if (hits.length) kept.current = hits
   return (
     <form className="sa-pick" role="search" onSubmit={(e) => { e.preventDefault(); if (hits[0] || q) go(hits[0]?.ticker ?? q) }}>
       <label className="sr-only" htmlFor="sa-sym">IDX stock code or company name</label>
@@ -40,9 +46,9 @@ function Picker({ value, onPick }: { value: string; onPick: (t: string) => void 
         value={text} onChange={(e) => { setText(e.target.value); setOpen(true) }} onFocus={() => setOpen(true)}
         onBlur={() => setTimeout(() => setOpen(false), 120)} aria-controls="sa-hits" aria-expanded={open && hits.length > 0} />
       <button type="submit" className="btn btn-quiet btn-sm">Analyse</button>
-      {open && hits.length > 0 && (
-        <ul id="sa-hits" className="sa-hits" role="listbox" aria-label="Matching stocks">
-          {hits.map((s) => (
+      {shown && (
+        <ul id="sa-hits" className="sa-hits float-in" data-leaving={shown === 'leaving' || undefined} role="listbox" aria-label="Matching stocks">
+          {kept.current.map((s) => (
             <li key={s.ticker} role="option" aria-selected={s.ticker === value}>
               <button type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => go(s.ticker)}>
                 <b className="num">{s.ticker}</b><span className="mute bf-ellipsis">{s.name}</span>
@@ -246,7 +252,7 @@ function Brokers({ a }: { a: StockAnalysis }) {
   return (
     <>
       {keys.length ? (
-        <Section title="Foreign vs domestic, this stock" aside="≈ rupiah" info="The exchange's foreign buy and sell for this stock. Session by session in Market data → Foreign flow." bare>
+        <Section cols={5} title="Foreign vs domestic, this stock" aside="≈ rupiah" info="The exchange's foreign buy and sell for this stock. Session by session in Market data → Foreign flow." bare>
           <ul className="rep-tiles">
             {keys.map((k) => {
               const p = f!.periods[k]
@@ -258,7 +264,7 @@ function Brokers({ a }: { a: StockAnalysis }) {
         </Section>
       ) : null}
       {b?.rows.length ? (
-        <Section title="Most active brokers, whole market" aside={`session ${shortDate(b.date)}`} info="All stocks together, not this stock alone." bare>
+        <Section cols={7} title="Most active brokers, whole market" aside={`session ${shortDate(b.date)}`} info="All stocks together, not this stock alone." bare>
           <section className="rep-card" aria-label="Most active brokers">
             <table className="rep-table sa-table">
               <thead><tr><th scope="col" className="bf-left">Code</th><th scope="col" className="bf-left">Broker</th><th scope="col">Value</th><th scope="col">Share</th><th scope="col">Trades</th></tr></thead>
@@ -331,7 +337,7 @@ function Performance({ a }: { a: StockAnalysis }) {
   const lo = Math.min(...p.rows.map((r) => r.low)), hi = Math.max(...p.rows.map((r) => r.high))
   const at = (v: number) => `${((v - lo) / (hi - lo || 1)) * 100}%`
   return (
-    <Section title="Price performance" aside="calendar periods" info="Change from the last close before each period.">
+    <Section cols={7} title="Price performance" aside="calendar periods" info="Change from the last close before each period.">
       <div className="sa-scroll">
         <table className="rep-table sa-table">
           <thead><tr><th scope="col" className="bf-left">Period</th><th scope="col">Change</th><th scope="col">Low</th><th scope="col" className="bf-left sa-rangecol">Range (one scale)</th><th scope="col">High</th></tr></thead>
@@ -422,7 +428,7 @@ function IhsgLink({ a }: { a: StockAnalysis }) {
   if (!k) return null
   const dn = k.ihsg_down, up = k.ihsg_up
   return (
-    <Section title="Link to the IHSG" aside={`last ${fmtNum(k.sessions, 0)} sessions`} info="Past co-movement with the index, not a forecast.">
+    <Section cols={5} title="Link to the IHSG" aside={`last ${fmtNum(k.sessions, 0)} sessions`} info="Past co-movement with the index, not a forecast.">
       <Lead text={`When the IHSG moves 1%, ${a.ticker} has moved ${fmtNum(Math.abs(k.per_1pct), 2)}% ${k.per_1pct >= 0 ? 'the same way' : 'the other way'} on average. The index explains ${fmtNum(k.r2 * 100, 0)}% of its daily moves; the rest is the stock's own (about ±${fmtNum(k.own_noise_pct, 1)}% a day).${k.r2 < 0.15 ? ' The IHSG call says little about this stock.' : k.r2 > 0.4 ? ' The IHSG call matters for this stock.' : ''}`} />
       <ul className="rep-tiles">
         <Tile label="Beta to the IHSG" value={fmtNum(k.beta, 2)} note={`correlation ${fmtNum(k.corr, 2)}`} />
@@ -437,14 +443,14 @@ function IhsgLink({ a }: { a: StockAnalysis }) {
   )
 }
 
-/** Time-series tests on the stock's own closes (quant/diagnostics.py): which kind of strategy its price suits. */
-function Behaviour({ a }: { a: StockAnalysis }) {
-  const s = a.statistics
+/** Time-series tests on the symbol's own closes (quant/diagnostics.py): which kind of strategy its price suits.
+ *  The coin analysis uses it too (no `fits` line there: no crypto family has a running strategy to point at). */
+export function Behaviour({ s, name }: { s: StockAnalysis['statistics']; name: string }) {
   if (!s) return null
   const p = (x: number) => (x < 0.001 ? '<0.001' : fmtNum(x, 3))
   return (
-    <Section title="How the price behaves" aside={`last ${fmtNum(s.sessions, 0)} sessions`} info={`Time-series tests on the stock's own closes, from ${shortDate(s.from)}.`}>
-      <Lead text={`${a.ticker} reads as a ${s.regime} on its own closes; that suits ${s.fits}.${s.stale_warning ? ` ${fmtNum(s.flat_share * 100, 0)}% of its sessions closed unchanged, which fakes reversal in these tests: read them loosely.` : ''}`} />
+    <Section title="How the price behaves" aside={`last ${fmtNum(s.sessions, 0)} sessions`} info={`Time-series tests on its own closes, from ${shortDate(s.from)}.`}>
+      <Lead text={`${name} reads as a ${s.regime} on its own closes${s.fits ? `; that suits ${s.fits}` : ''}.${s.stale_warning ? ` ${fmtNum(s.flat_share * 100, 0)}% of its sessions closed unchanged, which fakes reversal in these tests: read them loosely.` : ''}`} />
       <ul className="rep-tiles">
         <Tile label="Regime" value={s.regime} note={s.hurst !== null ? `Hurst ${fmtNum(s.hurst, 2)}` : undefined} info={`Variance ratio ${s.vr.map((v) => `${v.q}d ${fmtNum(v.vr, 2)}`).join(' · ')}${s.hurst !== null ? ` · Hurst ${fmtNum(s.hurst, 2)}` : ''}`} />
         <Tile label="Moves predict moves?" value={s.lb_returns.structure ? 'Yes' : 'No'} note={`p ${p(s.lb_returns.p)}`} info={`Ljung-Box p ${p(s.lb_returns.p)}, ${s.lb_returns.lags} lags, volatility-scaled.`} />
@@ -462,7 +468,7 @@ function Market({ a }: { a: StockAnalysis }) {
     <>
       <Segmented options={MARKET} value={sub} onChange={setSub} label="Market data" />
       {sub === 'Session' && <Session a={a} />}
-      {sub === 'Price performance' && <><Performance a={a} /><IhsgLink a={a} /><Behaviour a={a} /></>}
+      {sub === 'Price performance' && <><Performance a={a} /><IhsgLink a={a} /><Behaviour s={a.statistics} name={a.ticker} /></>}
       {sub === 'Foreign flow' && <Foreign a={a} />}
       {sub === 'Order book' && <><Instead a={a} i={0} /><Queue a={a} /></>}
       {sub === 'Broker analysis' && <><Instead a={a} i={1} /><Brokers a={a} /></>}
@@ -503,8 +509,21 @@ function Actions({ a }: { a: StockAnalysis }) {
   )
 }
 
+/** Seconds waited so far: a stuck backend shows as a growing number instead of a still skeleton (2026-12-04). */
+function Waiting({ ticker }: { ticker: string }) {
+  const [since] = useState(Date.now)
+  const elapsed = useElapsed(since)
+  return (
+    <div className="bf-wait">
+      <p className="mute">Building the analysis for {ticker}: <span className="num">{elapsed}</span>. Usually 5 to 30 seconds; the tab stops waiting at {STOCK_WAIT_S}s.</p>
+      {[0, 1, 2, 3, 4, 5].map((i) => <Skeleton key={i} h={i % 3 ? 16 : 28} w={i % 3 ? `${90 - i * 5}%` : '100%'} />)}
+    </div>
+  )
+}
+
 // ── the tab ─────────────────────────────────────────────────────────────────
-export function StockAnalysisTab() {
+/** `stats` and `controls` are slots in the screen's title strip (BriefView): the numbers and the picker go up there. */
+export function StockAnalysisTab({ stats, controls }: { stats: HTMLElement | null; controls: HTMLElement | null }) {
   const [ticker, setTicker] = useState(() => takeHandoff('stock-ticker') ?? 'BBRI')
   const [tab, setTab] = useState<Tab>(() => TABS.find((t) => t === takeHandoff('stock-tab')) ?? 'Summary')
   const q = useQuery<StockAnalysis>(`stock:${ticker}`, () => api.stockAnalysis(`IDX:${ticker}`))
@@ -512,29 +531,26 @@ export function StockAnalysisTab() {
   const a = q.data && q.data.ticker === ticker ? q.data : undefined
   return (
     <>
-      <header className="bf-head">
-        <h1>
-          Stock analysis
-          {a ? <span className="bf-when">{a.ticker} · {a.name}</span> : null}
-          {a ? <span className="bf-built num">session {longDate(a.as_of)}</span> : null}
-        </h1>
-        <div className="bf-head-ctl">
+      {stats && a ? createPortal(<><Stat label="Stock">{a.ticker} · {a.name}</Stat><Stat label="Read">{a.summary.bias}</Stat><Stat label="Session">{a.as_of}</Stat></>, stats) : null}
+      {controls ? createPortal(
+        <>
           <Picker value={ticker} onPick={(t) => { setTicker(t.toUpperCase()); setTab('Summary') }} />
           <button type="button" className="btn btn-quiet btn-sm" disabled={q.loading} onClick={q.refresh}>{q.loading ? 'Loading…' : 'Refresh'}</button>
-        </div>
-      </header>
-      {!a && q.loading ? <div className="bf-wait">{[0, 1, 2, 3, 4, 5].map((i) => <Skeleton key={i} h={i % 3 ? 16 : 28} w={i % 3 ? `${90 - i * 5}%` : '100%'} />)}</div>
+        </>, controls) : null}
+      {!a && q.loading ? <Waiting key={ticker} ticker={ticker} />
         : !a ? <Notice title={`No analysis for ${ticker}`} action={<button type="button" className="btn btn-quiet btn-sm" onClick={q.refresh}>Try again</button>}>{q.error?.message ?? 'Pick an IDX stock code.'}</Notice>
         : (
           <>
             {a.stale ? <p className="bf-status" data-tone="warn" role="note">This stock did not trade on the newest session in the cache; figures are from {a.as_of}.</p> : null}
-            <nav className="ts-tabs sa-tabs" role="tablist" aria-label="Stock analysis sections">
+            <nav className="sa-tabs" role="tablist" aria-label="Stock analysis sections">
               {TABS.map((t) => <button key={t} type="button" role="tab" aria-selected={tab === t} onClick={() => setTab(t)}>{t}</button>)}
             </nav>
             <div key={tab} className="sa-body" role="tabpanel" aria-label={tab}>
               {tab === 'Summary' && <Summary a={a} bots={bots.data?.bots} />}
               {tab === 'Market data' && <Market a={a} />}
               {tab === 'Technical' && <>{a.bands ? <Table t={a.bands} prose /> : null}<ResearchPackView symbol={a.symbol} /></>}
+              {tab === 'Concepts' && <ConceptsSection c={a.concepts} />}
+              {tab === 'Average down' && <AverageDown symbol={a.symbol} unit="lots" />}
               {tab === 'Company' && <Laid s={a.company} name="Company" errors={a.errors} />}
               {tab === 'Ownership' && <Laid s={a.ownership} name="Ownership" errors={a.errors} />}
               {tab === 'Financials' && <>{a.quality ? <Laid s={a.quality} name="Earnings quality" errors={a.errors} /> : null}<Laid s={a.financials} name="Financials" errors={a.errors} /></>}

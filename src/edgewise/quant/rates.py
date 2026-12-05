@@ -4,7 +4,10 @@ from Yahoo. FRED is not used: it refuses scripted requests without an API key, s
 from __future__ import annotations
 
 import io
+import json
+import uuid
 from datetime import date
+from pathlib import Path
 from typing import Any
 
 import pandas as pd
@@ -12,9 +15,15 @@ import pandas as pd
 from edgewise.data.market import DataError
 from edgewise.quant.data import closes, get
 
-TSY = ("https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/"
-       "{year}/all?type={kind}&field_tdr_date_value={year}&page&_format=csv")
-NOMINAL, REAL = "daily_treasury_yield_curve", "daily_treasury_real_yield_curve"
+_BASE = "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/"
+# The Treasury retired its old per-year CSV route (it answers 404 now) and serves the files from an archive folder.
+# Both are tried, new first, so the next move of the files degrades to a fallback instead of a dead panel.
+TSY = (_BASE + "daily-treasury-rate-archives/{slug}-{year}.csv",
+       _BASE + "daily-treasury-rates.csv/{year}/all?type={kind}&field_tdr_date_value={year}&page&_format=csv")
+NOMINAL = ("par-yield-curve-rates", "daily_treasury_yield_curve")  # (archive file name, legacy type)
+REAL = ("par-real-yield-curve-rates", "daily_treasury_real_yield_curve")
+MAX_AGE_DAYS = 10  # the Treasury publishes every business day; older than this means a route serves stale files
+CACHE = Path(__file__).resolve().parents[3] / "data" / "cache" / "quant" / "rates.json"  # git-ignored
 # Treasury column → label. The 1.5-month, 2-month and 4-month points are newer and are left out.
 MATURITIES = (("1 Mo", "1M"), ("3 Mo", "3M"), ("6 Mo", "6M"), ("1 Yr", "1Y"), ("2 Yr", "2Y"), ("3 Yr", "3Y"),
               ("5 Yr", "5Y"), ("7 Yr", "7Y"), ("10 Yr", "10Y"), ("20 Yr", "20Y"), ("30 Yr", "30Y"))
@@ -31,13 +40,38 @@ def parse(text: str) -> pd.DataFrame:
     return df.set_index("Date").sort_index().apply(pd.to_numeric, errors="coerce")
 
 
-def fetch(kind: str, years: int = 3, today: date | None = None) -> pd.DataFrame:
-    cur = (today or date.today()).year
-    parts = [parse(get(TSY.format(year=y, kind=kind)).decode("utf-8")) for y in range(cur - years + 1, cur + 1)]
-    df = pd.concat([p for p in parts if len(p)]).sort_index()
-    if df.empty:
-        raise DataError("The US Treasury returned no yield curve rows.")
-    return df[~df.index.duplicated(keep="last")]
+def _year(src: tuple[str, str], year: int) -> pd.DataFrame:
+    """One year of rows from the first route that answers with data."""
+    err: Exception | None = None
+    for url in TSY:
+        try:
+            df = parse(get(url.format(slug=src[0], kind=src[1], year=year)).decode("utf-8"))
+        except Exception as e:  # noqa: BLE001  a 404, a timeout or a changed layout all deserve the next route
+            err = e
+            continue
+        if len(df):
+            return df
+    raise DataError(f"The US Treasury yield curve file for {year} did not load on any of its {len(TSY)} routes"
+                    f" ({type(err).__name__ if err else 'no rows'}).") from err
+
+
+def fetch(src: tuple[str, str], years: int = 3, today: date | None = None) -> pd.DataFrame:
+    today = today or date.today()
+    parts: list[pd.DataFrame] = []
+    for y in range(today.year - years + 1, today.year + 1):
+        try:
+            parts.append(_year(src, y))
+        except DataError:
+            # a missing past year would leave a hole in the curve history; the current year can be absent or empty in
+            # early January, until the first rate is published, so the data before it carries on
+            if y < today.year or not parts:
+                raise
+    df = pd.concat(parts).sort_index()
+    df = df[~df.index.duplicated(keep="last")]
+    late = (pd.Timestamp(today) - df.index[-1]).days
+    if late > MAX_AGE_DAYS:
+        raise DataError(f"The US Treasury yield curve ends {df.index[-1].date()}, {late} days ago.")
+    return df
 
 
 def surface(nominal: pd.DataFrame, weeks: int = 104) -> dict[str, Any]:
@@ -92,7 +126,29 @@ def curve_stats(nominal: pd.DataFrame) -> list[dict[str, Any]]:
     return out
 
 
+def _save(out: dict[str, Any]) -> None:
+    CACHE.parent.mkdir(parents=True, exist_ok=True)
+    tmp = CACHE.with_name(f".{uuid.uuid4().hex}.tmp")  # readers never see a half-written file
+    tmp.write_text(json.dumps(out, allow_nan=False), encoding="utf-8")
+    tmp.replace(CACHE)
+
+
+def _saved() -> dict[str, Any] | None:
+    try:
+        return {**json.loads(CACHE.read_text(encoding="utf-8")), "live": False}
+    except (OSError, ValueError):
+        return None
+
+
 def build() -> dict[str, Any]:
-    nominal, real = fetch(NOMINAL), fetch(REAL)
-    return {"asof": nominal.index[-1].date().isoformat(), "curve": surface(nominal), "stats": curve_stats(nominal),
-            "table": table(nominal, real)}
+    try:
+        nominal, real = fetch(NOMINAL), fetch(REAL)
+        out = {"live": True, "asof": nominal.index[-1].date().isoformat(), "curve": surface(nominal),
+               "stats": curve_stats(nominal), "table": table(nominal, real)}
+    except (DataError, KeyError):  # KeyError: the Treasury renamed a maturity column
+        saved = _saved()  # a daily curve a few days old, marked `live: False`, beats an empty panel
+        if saved is None:
+            raise
+        return saved
+    _save(out)
+    return out

@@ -52,8 +52,12 @@ export const chartHandle: { current: ChartHandle | null } = { current: null }
 // ── candles: one cache key for the chart and the prefetch ────────────────────
 export const BARS = 500
 export const candleKey = (symbol: string, tf: string) => `candles:${symbol}:${tf}:${BARS}`
-export const loadCandles = (symbol: string, tf: string) => api.candles(symbol, tf, BARS)
-export const loadOlder = (symbol: string, tf: string, end: number) => api.candles(symbol, tf, BARS, end)
+/** Cold loads took 0.1-7.7 s (measured 2026-12-04). A request a stuck API worker never answers would keep the chart blank,
+ *  since every refresh shares it (fetchCached), so the chart stops waiting here and shows the error with Try again. */
+const CANDLE_WAIT_MS = 45_000
+const waitLimit = () => ({ signal: AbortSignal.timeout(CANDLE_WAIT_MS) })
+export const loadCandles = (symbol: string, tf: string) => api.candles(symbol, tf, BARS, undefined, waitLimit())
+export const loadOlder = (symbol: string, tf: string, end: number) => api.candles(symbol, tf, BARS, end, waitLimit())
 
 /** `older` then `newer`, dropping older bars at or after newer's first: the live window slides over the history. */
 export const joinBars = <T extends { t: number }>(older: T[], newer: T[]): T[] =>

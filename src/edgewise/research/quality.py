@@ -290,4 +290,5 @@ def assess(s: dict[str, Any], mcap_idr: float | None, fx: float | None, cur: str
     if bank:
         notes.append("Financial-sector company: the balance-sheet stress checks do not apply and are not run.")
     return {"headline": head, "tone": worst, "flags": flags, "tiles": tiles, "tables": tables, "notes": notes, "as_of": b or fy,
-            "score": {"total": total, "max": top, "dimensions": [{"name": n, "score": sc, "why": why} for n, sc, why in dims]}}
+            "score": {"total": total, "max": top, "dimensions": [{"name": n, "score": sc, "why": why} for n, sc, why in dims]},
+            "core_pe": core_pe, "year": year}  # for research/fundamental.py (the Brief pick's read)

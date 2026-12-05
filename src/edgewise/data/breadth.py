@@ -31,7 +31,7 @@ WINDOWS = (20, 50, 200)      # the averages a strategy may ask for
 TZ = {"idx": "Asia/Jakarta"}
 UNIVERSE = {"idx": "idx_all"}
 MIN_STOCKS = 100             # fewer stocks with a value that day: no reading
-START = "2016-06-01"         # 200 sessions of warm-up before 2018, where the daily batches start
+START = "2008-01-01"         # 200 sessions of warm-up before 2009: the long-window batches (round 6, D-102) start there
 STALE_DAYS = 5               # an intraday bar reads the session before it only if that row is at most this old (a long weekend)
 
 
@@ -123,7 +123,9 @@ def for_bars(df: pd.DataFrame, n: int = 50, market: str = "idx", source: pd.Data
     t = table(market) if source is None else source
     if t is None or df.empty:
         return pd.Series(np.nan, index=df.index)
-    days = df.index.tz_convert(TZ[market]).normalize().tz_localize(None)
+    # bars without a timezone (the Brief's panel, the Screener's Yahoo bars) are UTC like every stored time
+    stamps = df.index if df.index.tz is not None else df.index.tz_localize("UTC")
+    days = stamps.tz_convert(TZ[market]).normalize().tz_localize(None)
     col = t[f"above{n}"]
     step = pd.Series(df.index).diff().median()
     if pd.isna(step) or step >= pd.Timedelta(hours=20):

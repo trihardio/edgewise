@@ -6,7 +6,7 @@ aliases: ['Kalman filter', 'State-space model', 'Dynamic hedge ratio', 'Adaptive
 detector: not built (closest DSL idea: ema(x,n), an exponential filter with a fixed gain)
 tags: [concept, quant, filter, pairs, time-series]
 source: claude
-updated: 2026-11-27
+updated: 2026-12-05
 ---
 # Kalman Filter for Trading
 
@@ -65,6 +65,23 @@ Hypothesis only.
 - Function: not built.
 - Who reads it: strategy-lab designer and edge-critic (is the spread stationary: [[Stationarity and Unit Roots]]), backtest validator (the filter
   must use only past data: it does by construction if run forward; smoothing backwards is lookahead), research technicals not needed, screener (pair candidates).
+
+## The Models-tab page and a measured comparison with an EMA (2026-12-05)
+Quant, Models, Kalman filter runs a **local linear trend** (state = level and trend, one noise number Q for how fast they drift, one R for tick noise) on
+log price in basis points, one observation per bar: a 1-second bar for Binance spot (live), otherwise the shortest bar the source has
+(a closed market replays its last session, one bar a second). Q and R are fitted by maximum likelihood on the innovations
+(`src/edgewise/quant/kalman.py`, scipy); the browser continues it per tick with `ui/src/quant/lab/kalmanmath.ts`, checked against Python to 1e-9.
+Checks in `tests/test_kalman.py`: Q and R recovered from a simulated series (n = 2000: Q within 25%, R within 12%; n = 300: 45% and 30%), the steady-state
+gain equals the Riccati solution to 1e-9, no row uses a later observation.
+
+The local linear trend with its steady-state gains is Holt's two-parameter exponential smoothing; the local-level special case is the EMA described above.
+**Measured against an EMA at equal smoothness** (equal variance of the smoothed series' changes), tuned in sample, scored out of sample:
+- On real 1-minute and 1-second prices (10 series) and at heavier smoothing (4 series, 3 more levels) the Kalman level lags **more** than the EMA, not less,
+  and predicts the next tick worse (mean squared error 13 to 44% higher; every bootstrap interval is above 1).
+- It lags less only when the series really has a persistent trend: simulated, delay 0.00 bars against the EMA's 2.07; with no trend in the truth it is
+  equal on delay (1.34 against 1.41) and 8% worse on error.
+Full numbers and method: [[2026-12-05 Kalman filter vs EMA, measured]]. So the adaptive gain is not a free improvement on `ema(close,n)`; the trend term earns its place only
+where trends persist, which 1-minute crypto, forex, futures and stock prices did not show in this sample. No edge is claimed.
 
 ## Sources
 - Kalman 1960: https://www.cs.unc.edu/~welch/kalman/kalmanPaper.html ; https://www.cs.yale.edu/homes/yry/readings/general/Kalman1960.pdf (checked 2026-11-27)

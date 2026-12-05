@@ -42,7 +42,7 @@ function Body({ s }: { s: QuantSeasonality }) {
   return (
     <>
       <Tiles s={s} />
-      <div className="q-grid is-two">
+      <div className="q-grid">
         <Panel title="Typical year vs this year" info={<Info label="About this chart">% change from the previous year's last close. Hover for a date.</Info>}>
           <LineChart h={280} xDomain={[1, 365]} xTicks={MONTH_START} xFmt={(d) => MONTHS[MONTH_START.indexOf(d)]} yFmt={(v) => fmtPct(v, 0)}
             lines={[{ key: 'avg', label: `Average ${span}`, cls: 'is-s1', pts: avg }, { key: 'now', label: String(s.current), cls: 'is-s2', pts: s.path.now }]}
@@ -57,7 +57,13 @@ function Body({ s }: { s: QuantSeasonality }) {
             idle="Hover a month"
             tip={(i) => <>{LONG[i]} · average <b>{fmtPct(s.by_month[i].avg)}</b> · positive in {s.by_month[i].pos} of {s.by_month[i].n} years</>} />
         </Panel>
-        <Panel title="Monthly returns by year, %" cls="q-scroll-x">
+        <Panel title="Day of the week" info={<Info label="About this chart">Average daily move, {span}. Hover a day for how often it closed higher.</Info>}>
+          <BarChart h={280} fmt={(v) => fmtPct(v, 2)} label={`Average daily return of ${s.name} by weekday, ${span}.`}
+            bars={s.dow.map((d) => ({ label: DAYS[d.day], value: d.avg, cls: d.avg >= 0 ? 'is-up' : 'is-dn' }))}
+            idle="Hover a day"
+            tip={(i) => <>{DAYS[s.dow[i].day]} · average <b>{fmtPct(s.dow[i].avg, 3)}</b> · closed higher {pct(s.dow[i].pos, 0)} of {s.dow[i].n.toLocaleString('en-US')} days</>} />
+        </Panel>
+        <Panel title="Monthly returns by year, %" cls="q-scroll-x is-full">
           <table className="table q-heat is-months num">
             <thead><tr><th scope="col">Year</th>{MONTHS.map((m) => <th key={m} scope="col" className="r">{m}</th>)}<th scope="col" className="r">Year</th></tr></thead>
             <tbody>
@@ -69,12 +75,6 @@ function Body({ s }: { s: QuantSeasonality }) {
                 </tr>))}
             </tbody>
           </table>
-        </Panel>
-        <Panel title="Day of the week" info={<Info label="About this chart">Average daily move, {span}. Hover a day for how often it closed higher.</Info>}>
-          <BarChart h={240} fmt={(v) => fmtPct(v, 2)} label={`Average daily return of ${s.name} by weekday, ${span}.`}
-            bars={s.dow.map((d) => ({ label: DAYS[d.day], value: d.avg, cls: d.avg >= 0 ? 'is-up' : 'is-dn' }))}
-            idle="Hover a day"
-            tip={(i) => <>{DAYS[s.dow[i].day]} · average <b>{fmtPct(s.dow[i].avg, 3)}</b> · closed higher {pct(s.dow[i].pos, 0)} of {s.dow[i].n.toLocaleString('en-US')} days</>} />
         </Panel>
       </div>
       <div className="q-foot"><More label="Method and caveats">

@@ -12,6 +12,7 @@ monitor, sources) and Fortis' trading page (structure, flow, buy area, targets, 
     performance   change, low and high per period, with dates
     foreign       foreign buy / sell / net per session and per period, foreign share of turnover
     setups        which Edgewise strategies fired on the last closed bar, with their grades
+    concepts      every idea in the concept library read on the last closed bar, beside what was measured for it on IDX
     pack          the research pack (levels, cost distribution, flow estimate, evidence matrix, scenarios)
     company, ownership, financials, actions   from the exchange's public pages (see idx_company.py)
     unavailable   every panel of the reference app that has no free source, and why
@@ -309,13 +310,13 @@ def market_link(ctx: brief.Context, t: str, i: int, n: int = 250) -> dict[str, A
             "per_1pct": beta, "from": _day(d.index[0])}
 
 
-def statistics(ctx: brief.Context, t: str, i: int, bars: int = 1000) -> dict[str, Any] | None:
-    """Time-series tests on the last `bars` closes up to the as-of session (quant/diagnostics.py): does the stock trend,
-    revert or wander, do its moves cluster, how fat are its tails, and which strategy family that suits. Flat days
-    (no trade, close unchanged) fake negative autocorrelation, so their share is reported beside the reading."""
+def stats_of(close: pd.Series, bars: int = 1000) -> dict[str, Any] | None:
+    """Time-series tests on the last `bars` closes (quant/diagnostics.py): does the price trend, revert or wander, do
+    its moves cluster, how fat are its tails. Flat days (no trade, close unchanged) fake negative autocorrelation, so
+    their share is reported beside the reading. Shared with the coin analysis (research/coin.py)."""
     from edgewise.quant import diagnostics as dg
 
-    c = ctx.p["close"][t].iloc[: i + 1].dropna().iloc[-bars:]
+    c = close.dropna().iloc[-bars:]
     if len(c) < 250:
         return None
     try:
@@ -323,16 +324,23 @@ def statistics(ctx: brief.Context, t: str, i: int, bars: int = 1000) -> dict[str
     except ValueError:
         return None
     flat = float((c.pct_change().dropna() == 0).mean())
-    fits = {"trending": "trend and breakout strategies (52-Week High, Calm Uptrend, Wave 3)",
-            "mean-reverting": "pullback and dip strategies (ABC Pullback, Harmonic PRZ, Gap-Down Reversal)",
-            "random walk": "no family by its own price behaviour: a strategy needs a filter (breadth, foreign flow)"}
     return {"from": _day(c.index[0]), "sessions": len(c), "regime": p["regime"], "hurst": p["hurst"],
             "vr": p["vr"], "lb_returns": p["lb_returns"], "lb_squared": p["lb_squared"], "jb": p["jb"],
-            "adf_price": p["adf_price"], "readings": p["readings"], "fits": fits[p["regime"]],
-            "flat_share": flat, "stale_warning": flat > 0.2}
+            "adf_price": p["adf_price"], "readings": p["readings"], "flat_share": flat, "stale_warning": flat > 0.2}
 
 
-def setups(ctx: brief.Context, t: str, i: int) -> dict[str, Any]:
+def statistics(ctx: brief.Context, t: str, i: int, bars: int = 1000) -> dict[str, Any] | None:
+    """`stats_of` on the closes up to the as-of session, plus which strategy family that behaviour suits."""
+    out = stats_of(ctx.p["close"][t].iloc[: i + 1], bars)
+    if out:
+        out["fits"] = {"trending": "trend and breakout strategies (52-Week High, Calm Uptrend, Wave 3)",
+                       "mean-reverting": "pullback and dip strategies (ABC Pullback, Harmonic PRZ, Gap-Down Reversal)",
+                       "random walk": "no family by its own price behaviour: a strategy needs a filter (breadth, "
+                                      "foreign flow)"}[out["regime"]]
+    return out
+
+
+def setups(ctx: brief.Context, t: str, i: int, grades: list[dict[str, Any]] | None = None) -> dict[str, Any]:
     """Every live IDX strategy against this stock's last closed bar: fired or not, its grade, and a full plan when
     the strategy is graded well enough to make a Brief pick (config/brief.yaml -> picks.min_grade)."""
     from edgewise.screener import hunt
@@ -341,7 +349,7 @@ def setups(ctx: brief.Context, t: str, i: int) -> dict[str, Any]:
     r = brief.day_frame(ctx, i)
     liquid = t in r.index
     rows, plans = [], []
-    for s in picks.strategies(floor):
+    for s in picks.strategies(floor, grades):
         fired, err = None, None
         try:
             df = picks._frame(ctx, i, t, s["tf"]) if s["kind"] == "swing" else None  # intraday: no fetch on a page load
@@ -359,6 +367,17 @@ def setups(ctx: brief.Context, t: str, i: int) -> dict[str, Any]:
     return {"min_grade": floor, "strategies": rows, "plans": plans, "liquid": liquid, "brief": tier,
             "note": ("A plan is shown only when a strategy graded " + floor + " or better fired on the last close. "
                      "Intraday (1-hour) strategies are checked in the Brief's picks, not here.")}
+
+
+def concept_table(ctx: brief.Context, t: str, i: int, st: dict[str, Any],
+                  grades: list[dict[str, Any]] | None = None) -> dict[str, Any]:
+    """Every idea in the concept library on this stock's last closed daily bar, beside what Edgewise measured for it on
+    IDX: the quoted result from its vault note and the grades of the strategies that use it (research/concepts.py)."""
+    from edgewise.research import concepts
+
+    df = picks._frame(ctx, i, t, "1d")
+    fired = {s["spec"] for s in st["strategies"] if s["fired"]}
+    return concepts.table(df if df is not None and len(df) >= picks.MIN_BARS else None, "idx", fired, grades)
 
 
 def summary(out: dict[str, Any]) -> dict[str, Any]:
@@ -399,6 +418,7 @@ def summary(out: dict[str, Any]) -> dict[str, Any]:
     qual, bands = out.get("quality") or {}, out.get("bands") or {}
     wrong += ((out.get("exchange") or {}).get("flags") or [])[:2]  # the exchange's own warning comes first
     wrong += (qual.get("flags") or [])[:2]  # where the profit came from outranks the ratio warnings
+    wrong += ((out.get("concepts") or {}).get("warnings") or [])[:1]  # an idea in play that the vault measured as failing
     wrong += (fin.get("flags") or [])[:3]
     if fin.get("headline"):
         add("Fundamentals", fin["headline"], fin.get("tone", "neutral"))
@@ -441,12 +461,15 @@ def build(symbol: str, with_pack: bool = True, with_company: bool = True) -> dic
     if not ok.any():
         raise DataError(f"IDX:{t} has no traded session in the cached exchange files.")
     i = int(np.flatnonzero(ok.to_numpy())[-1])
+    from edgewise.backtest import grade as grademod
+
+    grades = grademod.strategy_grades()  # read once: the setups and the concepts section both join on it (about 2 s)
     out: dict[str, Any] = {
         "symbol": f"IDX:{t}", "ticker": t, "name": ctx.names.get(t, ""), "as_of": _day(ctx.dates[i]),
         "built_at": datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"), "errors": [],
         "stale": i != len(ctx.dates) - 1,  # the stock did not trade on the newest cached session
         "snapshot": snapshot(ctx, t, i), "performance": performance(ctx, t, i), "foreign": foreign(ctx, t, i),
-        "setups": setups(ctx, t, i), "queue": closing_queue(ctx, t), "pressure": pressure(ctx, t, i),
+        "setups": setups(ctx, t, i, grades), "queue": closing_queue(ctx, t), "pressure": pressure(ctx, t, i),
         "market_link": market_link(ctx, t, i), "statistics": statistics(ctx, t, i),
         "brokers": brokers_today(ctx, i), "pack": None, "company": None, "ownership": None, "financials": None,
         "quality": None, "bands": None, "exchange": None, "actions": None, "unavailable": UNAVAILABLE,
@@ -455,6 +478,11 @@ def build(symbol: str, with_pack: bool = True, with_company: bool = True) -> dic
     from edgewise.data import notations
     from edgewise.research import quality
 
+    try:  # the concept library read on this stock: local bars and saved grades, no request
+        out["concepts"] = concept_table(ctx, t, i, out["setups"], grades)
+    except Exception as e:  # noqa: BLE001 - one section; the analysis stands without it
+        out["concepts"] = None
+        out["errors"].append(f"Concepts: {type(e).__name__}: {str(e)[:160]}")
     try:  # the exchange's listing board and special notations (two small requests, cached a day)
         marks = notations.load()
         out["exchange"] = {"board": (marks.get(t) or {}).get("board"), "notations": (marks.get(t) or {}).get("notations") or [],

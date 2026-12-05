@@ -1,6 +1,6 @@
 ---
 type: strategy
-status: backtesting
+status: rejected
 market: idx
 symbols: [IDX:BBCA, IDX:BBRI, IDX:BMRI, IDX:TLKM, IDX:ASII]
 timeframe: 1d
@@ -72,3 +72,8 @@ What we learned (v2):
 - Failed gates now: min_trades. By entry year: 2024 0.79R (7), 2025 0.48R (52), 2026 -0.72R (18).
 - Only 77 out-of-sample trades: the market filter keeps it out of a falling market, so the sample is thin. Read the grade with that in mind.
 - Candidate only: the design was chosen with out-of-sample results in view (see the research note). No forward test yet. Tick size not modelled.
+
+## Round 6: long window and a clean holdout (2026-11-28)
+Source: [[2026-11-28 IDX strategies round 6, long window]]. v2 on the 2009-2017 holdout: 54 trades, -0.32R, demo -11.5% (2015-2017: 34 trades at
+-0.52R). The pattern needs a real open, so it barely fires before 2015. Holdout batch F; whole-window grade D (was C on
+the 2018 window). Fails on the clean data: recommend reject.

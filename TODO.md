@@ -10,6 +10,7 @@ Tick items as you go; say `/next` in Claude Code to get the next build step.
 - [ ] `make canvas`: look at your bots; tweak a prompt or model in `agents/` and watch it update with `make dev`
 
 ## This week
+- [x] Get the free LSE Data key and put `LSE_API_KEY` in `.env` (steps in `RUN_ALL.md`, D-170)
 - [ ] Write your first real strategy: `/new-strategy <describe your rules and confluences>` → `/backtest`
 - [ ] Set `config/risk.yaml` (risk per trade, buckets, gates) and broker fees in `config/markets.yaml`
 - [ ] Put your real watchlists in `config/markets.yaml`

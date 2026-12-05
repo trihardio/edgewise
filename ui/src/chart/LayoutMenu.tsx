@@ -1,7 +1,7 @@
 // Named chart layouts (the top bar's "Unnamed / Save") and indicator templates (the chevron next to Indicators).
 // A layout keeps the symbol, interval, chart type, compare symbols, indicators and their settings; a template only the
 // indicators and their settings. Both are saved in this browser (terminal.layouts.v1, terminal.indtemplates.v1).
-import { ChevronDown, LayoutTemplate, Square, Trash2 } from 'lucide-react'
+import { ChevronDown, LayoutTemplate, Save, Square, Trash2 } from 'lucide-react'
 import { useEffect, useState, type FormEvent } from 'react'
 import { getState, setState, useStore } from '../lib/store'
 import { compare, setCompare } from './Compare'
@@ -94,7 +94,7 @@ export function NameDialog() {
         {clash && <p className="kp-problem">A layout with this name exists.</p>}
         <div className="td-act">
           <button type="button" className="btn btn-quiet btn-sm" onClick={close}>Cancel</button>
-          <button type="submit" className="btn btn-sm" disabled={!name || clash}>Save</button>
+          <button type="submit" className="btn btn-primary btn-sm" disabled={!name || clash}>Save</button>
         </div>
       </form>
     </Dialog>
@@ -131,7 +131,9 @@ export function LayoutMenu({ tfs }: { tfs: string[] }) {
           </>
         )}
       </Menu>
-      <button type="button" className="tb-btn lo-save" data-dirty={dirty || undefined} onClick={() => saveLayout()} title={dirty ? 'Save layout: unsaved changes' : 'Layout saved'}>Save</button>
+      <button type="button" className="tb-btn lo-save" data-dirty={dirty || undefined} onClick={() => saveLayout()} title={dirty ? 'Save layout: unsaved changes' : 'Layout saved'} aria-label="Save layout">
+        <Save size={16} strokeWidth={1.6} className="lo-save-ico" aria-hidden="true" /><span className="lo-save-txt">Save</span>
+      </button>
     </>
   )
 }

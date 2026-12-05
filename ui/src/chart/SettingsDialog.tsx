@@ -83,7 +83,7 @@ export function ChartSettingsDialog() {
         <div className="td-act cs-act">
           <button type="button" className="btn btn-quiet btn-sm cs-reset" onClick={() => chartSettings.set(SETTINGS_DEFAULTS)}><RotateCcw size={14} strokeWidth={1.6} aria-hidden="true" />Theme defaults</button>
           <button type="button" className="btn btn-quiet btn-sm" onClick={cancel}>Cancel</button>
-          <button type="button" className="btn btn-sm" onClick={close}>Ok</button>
+          <button type="button" className="btn btn-primary btn-sm" onClick={close}>Ok</button>
         </div>
       </div>
     </Dialog>

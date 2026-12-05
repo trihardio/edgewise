@@ -1,0 +1,159 @@
+# Crypto brief (D-124): is Bitcoin bull or bear, and are alts bull or bear, from a confluence of checks. No AI.
+# Code: src/edgewise/brief/crypto.py. History check: scripts/research/crypto_brief_check.py.
+#
+# Every threshold below is a conventional value fixed BEFORE any measurement (2026-11-29). Nothing was tuned: do not
+# change a number after reading `evidence`, and if one is changed, rerun the check script and rewrite `evidence`.
+# `evidence` (last key) is written by `crypto_brief_check.py --write`; do not edit it by hand.
+
+btc:
+  symbol: BINANCE:BTCUSDT
+  history_days: 1500        # daily bars fetched for a live brief (the 21-week average needs a long, settled run)
+  funding_days: 40          # funding settlements fetched for a live brief (the check needs 7 days)
+
+alts:
+  top_n: 50                 # most traded Binance spot USDT coins except Bitcoin (crypto_universe drops stables, wraps, stocks)
+  history_days: 330         # the 200-day basket average needs 200 days plus slack
+  workers: 4                # parallel candle requests
+  min_coins: 10             # a breadth or versus-Bitcoin share on fewer coins than this is null, not a number
+
+thresholds:
+  swing_bars: 5             # daily swing = highest high / lowest low of 5 bars each side, confirmed 5 bars later
+  momentum_pct: 2.0         # 30-day return: above +2% bull, below -2% bear
+  funding_bear: 0.0003      # 7-day average funding per 8 hours above 0.03% = crowded longs = bear
+  funding_bull: 0.0         # below 0 = crowded shorts = bull
+  fng_bull: 20              # Fear & Greed 20 or lower = bull (contrarian)
+  fng_bear: 80              # 80 or higher = bear (contrarian)
+  breadth_bull: 55          # share of coins above their own 50-day average, percent: above this bull
+  breadth_bear: 45          # below this bear
+  beat_btc_bull: 50         # share of coins beating BTC over 30 days, percent: this or more bull
+  beat_btc_bear: 25         # this or less bear
+
+verdict:
+  bull_net: 2               # net = bull groups - bear groups; this or more = bull
+  bear_net: -2              # this or less = bear; in between = mixed
+  min_groups: 3             # fewer groups with a vote than this: no verdict
+
+schedule:
+  utc_hour: 0               # the daily brief is written once the UTC daily candle has closed: from 00:05 UTC (08:05 Kuala Lumpur)
+  utc_minute: 5
+  hour_minute: 1            # the hourly brief is made from this minute after every 1h close
+  keep_hours: 72            # hourly briefs older than this are deleted; daily ones are kept
+  retry_minutes: 5
+
+evidence:
+  btc:
+    result: 'No edge shown: bull days did not clearly beat bear days in both periods.'
+    note: 'Bull minus bear with its 95% range: 7 days, to 2022: +2.47 points (-1.12 to +5.38); 30 days, to 2022: +11.96 points
+      (-0.75 to +23.01); 7 days, 2023 on: +0.43 points (-2.32 to +2.87); 30 days, 2023 on: +0.60 points (-5.02 to +5.80).
+      It counts as an edge only when the range is above zero in both periods. Mean return after each verdict, bought at the
+      next day''s open; all-days baseline: to 2022 7d +1.05% and 30d +5.03%, 2023 on 7d +0.85% and 30d +3.68%; daily windows
+      overlap, so runs shows how few separate stretches there are, and the periods were fixed in advance and nothing was tuned,
+      so 2023 on is a stability check, not an out-of-sample test. Funding exists only from 2020 and Fear & Greed from 2018,
+      so those groups did not vote before.'
+    rows:
+    - period: to 2022
+      verdict: bull
+      days: 591
+      runs: 78
+      next_7d_pct: 3.18
+      up_7d_pct: 57.9
+      next_30d_pct: 13.17
+      up_30d_pct: 60.4
+    - period: to 2022
+      verdict: bear
+      days: 567
+      runs: 95
+      next_7d_pct: 0.71
+      up_7d_pct: 52.7
+      next_30d_pct: 1.2
+      up_30d_pct: 52.7
+    - period: to 2022
+      verdict: mixed
+      days: 754
+      runs: 169
+      next_7d_pct: -0.35
+      up_7d_pct: 47.6
+      next_30d_pct: 1.52
+      up_30d_pct: 43.9
+    - period: 2023 on
+      verdict: bull
+      days: 578
+      runs: 69
+      next_7d_pct: 1.09
+      up_7d_pct: 54.0
+      next_30d_pct: 3.66
+      up_30d_pct: 56.4
+    - period: 2023 on
+      verdict: bear
+      days: 289
+      runs: 54
+      next_7d_pct: 0.67
+      up_7d_pct: 51.2
+      next_30d_pct: 3.07
+      up_30d_pct: 63.9
+    - period: 2023 on
+      verdict: mixed
+      days: 553
+      runs: 119
+      next_7d_pct: 0.68
+      up_7d_pct: 51.5
+      next_30d_pct: 3.98
+      up_30d_pct: 55.0
+  alts:
+    result: 'No edge shown: bull days did not clearly beat bear days in both periods.'
+    note: 'Bull minus bear with its 95% range: 7 days, to 2022: +3.59 points (+0.20 to +6.77); 30 days, to 2022: -4.88 points
+      (-45.73 to +21.58); 7 days, 2023 on: +1.33 points (-0.99 to +3.34); 30 days, 2023 on: -1.46 points (-8.99 to +5.43).
+      It counts as an edge only when the range is above zero in both periods. Mean return after each verdict, bought at the
+      next day''s open; all-days baseline: to 2022 7d +0.94% and 30d +14.54%, 2023 on 7d -0.35% and 30d -0.97%; daily windows
+      overlap, so runs shows how few separate stretches there are, and the periods were fixed in advance and nothing was tuned,
+      so 2023 on is a stability check, not an out-of-sample test. The basket is the point-in-time top 50 by volume each month,
+      delisted coins included.'
+    rows:
+    - period: to 2022
+      verdict: bull
+      days: 741
+      runs: 45
+      next_7d_pct: 3.03
+      up_7d_pct: 61.0
+      next_30d_pct: 12.97
+      up_30d_pct: 57.4
+    - period: to 2022
+      verdict: bear
+      days: 930
+      runs: 54
+      next_7d_pct: -0.56
+      up_7d_pct: 47.5
+      next_30d_pct: 17.85
+      up_30d_pct: 41.1
+    - period: to 2022
+      verdict: mixed
+      days: 217
+      runs: 89
+      next_7d_pct: 0.22
+      up_7d_pct: 51.6
+      next_30d_pct: 5.69
+      up_30d_pct: 50.2
+    - period: 2023 on
+      verdict: bull
+      days: 460
+      runs: 36
+      next_7d_pct: 0.54
+      up_7d_pct: 50.9
+      next_30d_pct: -1.6
+      up_30d_pct: 40.9
+    - period: 2023 on
+      verdict: bear
+      days: 802
+      runs: 62
+      next_7d_pct: -0.79
+      up_7d_pct: 44.0
+      next_30d_pct: -0.15
+      up_30d_pct: 42.7
+    - period: 2023 on
+      verdict: mixed
+      days: 158
+      runs: 87
+      next_7d_pct: -0.69
+      up_7d_pct: 41.8
+      next_30d_pct: -3.17
+      up_30d_pct: 36.7

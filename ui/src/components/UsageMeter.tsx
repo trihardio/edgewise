@@ -2,6 +2,7 @@
 // the ring, the five-hour window one third, both filled by percent USED. Unknown is dashed, never shown as 0%.
 import { useEffect, useRef, useState } from 'react'
 import { api, useQuery, type UsageWindow } from '../api'
+import { usePresence } from './ui'
 
 const R = 15.5
 const point = (deg: number) => [20 + R * Math.cos((deg * Math.PI) / 180), 20 + R * Math.sin((deg * Math.PI) / 180)]
@@ -60,8 +61,9 @@ function Row({ title, w, long }: { title: string; w: UsageWindow | null; long: b
 export function UsageMeter() {
   const q = useQuery('usage', api.usage, 120_000)
   const [open, setOpen] = useState(false)
+  const presence = usePresence(open)
   const btn = useRef<HTMLButtonElement>(null)
-  const [pos, setPos] = useState({ left: 0, bottom: 0 })
+  const [pos, setPos] = useState<{ left?: number; right?: number; top?: number; bottom?: number }>({ left: 0, bottom: 0 })
 
   const refresh = useRef(q.refresh)
   refresh.current = q.refresh
@@ -79,7 +81,8 @@ export function UsageMeter() {
 
   const show = () => {
     const r = btn.current?.getBoundingClientRect()
-    if (r) setPos({ left: r.right + 8, bottom: Math.max(8, window.innerHeight - r.bottom) })
+    // under the meter when it sits in the top bar, beside it in the chart's bottom-left corner
+    if (r) setPos(r.top < window.innerHeight / 2 ? { right: Math.max(8, window.innerWidth - r.right), top: r.bottom + 8 } : { left: r.right + 8, bottom: Math.max(8, window.innerHeight - r.bottom) })
     setOpen(true)
   }
 
@@ -91,8 +94,9 @@ export function UsageMeter() {
         <Ring weekly={weekly} fiveHour={fiveHour} size={30} />
         <span className="usage-label">Claude</span>
       </button>
-      {open && (
-        <div className="usage-card" role="tooltip" style={{ left: pos.left, bottom: pos.bottom }}>
+      {presence && (
+        <div className="usage-card float-in" role="tooltip" data-leaving={presence === 'leaving' || undefined}
+          style={{ ...pos, transformOrigin: pos.top !== undefined ? 'top right' : 'bottom left' }}>
           <div className="uc-head">Claude plan usage</div>
           <Row title="This week" w={weekly} long />
           <Row title="Last 5 hours" w={fiveHour} long={false} />

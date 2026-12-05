@@ -1,0 +1,101 @@
+# idx-52w-high-hold-v9 = idx-52w-high-hold-v8 with ONE change: the stop is 2 ATR(14) instead of 3 (2026-12-05, round 7).
+# Evidence: vault 30-Research '2026-12-05 IDX strategies round 7, trade anatomy'. Same signals. A smaller stop buys a
+# bigger position for the same 1% risk, so the account earns more per trade that works and is stopped more often.
+# Design set (entries 2018-2026): demo +408% -> +1170% (median of 200 same-day reorderings +764%), demo drawdown
+# 16.4% -> 15.0%, win rate 36.5% -> 31.2%. Sized like v8 the same trades make about the same money: the gain is size.
+# Holdout, one look, 2015-2017 entries, medians of 200 reorderings: demo +18.1% vs v8 +13.0%, drawdown 8.1% vs 6.5%
+# (the limit was 1.25 x v8 = 8.1%), win rate 29.7% vs 36.7%, 145 trades. It passed at the edge of its rule.
+# Against it: the same change on the sibling Alt v3 failed its look; the win rate falls 5 to 7 points; stop exits on
+# limit-down days rise from 45 to 60 (design) and may not fill at a locked price; the 20% position cap binds on 10.6%
+# of trades (v8 1.5%).
+# idx-52w-high-hold-v8 = idx-52w-high-hold-v4 + ONE rule: roc(close, 252) > 26.9 (12-month gain above 26.9%), 2026-11-27.
+# Evidence: vault 30-Research '2026-11-27 Quant anomalies on IDX'. Threshold = in-sample tercile cut of the parent's
+# trades; as a filter on the parent's saved trades it raised OOS expectancy and the demo account. Choosing which
+# strategies get it used out-of-sample figures, so this real batch is a further out-of-sample look.
+# ─────────────────────────────────────────────────────────────────────────────
+# STRATEGY: IDX 52-Week High Hold v3 (IDX only, long only, daily): v1 + a trailing exit
+# 2026-11-25. Base = v1 ([[IDX 52-Week High Hold]]), not v2: v2's +15% take-profit cut the big winners.
+# Why (v1 on All IDX, junk filter off, job 4874226e1616): 674 of 1112 OOS trades were stopped out at about -1.1R,
+# and about 200 of them had first been +1R or more (mfe_r in the trades file). The pooled drawdown was 59.9%
+# (gate 25%). One change: a 3-ATR(22) chandelier exit on the close, which trails the highest close of the last
+# 22 sessions. At entry it sits where the 3 ATR stop sits; once the trade runs it locks part of the gain.
+# 22 / 3 are LeBeau's textbook values, not tuned. Signals on bar CLOSE, fill at NEXT bar's OPEN.
+# ─────────────────────────────────────────────────────────────────────────────
+name: IDX 52-Week High Hold v9
+summary: >-
+  IDX stocks on the daily chart, long only. v4 = v3 plus one rule from the same idea: only the FIRST new high after
+  at least 20 sessions without one (a base). Buy a close at a new 250-session (one year) closing high when the 50-day
+  average is above the 200-day and ATR is not in the top third of its past year. Sell when the close falls 3 ATR below
+  the highest close of the last 22 sessions (trailing) or below the 100-day average; 2 ATR stop (v8: 3 ATR); 60-session cap.
+spec_note: "[[IDX 52-Week High Hold]]"
+status: retired   # 2026-12-06 (Rassam: "retire worse strategies", D-171): superseded by v10, which did better on the same one holdout look (2015-17 median demo +26.2% vs v9 +18.1%, v8 +13.0%); not a failure. Was: backtesting. 2026-12-05 round 7: passed its one holdout look at the edge (2015-17 median demo +18.1% vs v8 +13.0%, drawdown at the limit). Rassam, 2026-12-05: keep v8 in the forward test; v9 stays here
+kind: swing                   # swing | intraday | bagger: the label in the Tester and the Brief pick list it feeds
+market: idx
+symbols: [IDX:BBCA, IDX:BBRI, IDX:BMRI, IDX:TLKM, IDX:ASII]
+timeframe: 1d
+start: 2018-01-01
+end: null
+indicators:
+  ma50: sma(close, 50)
+  ma100: sma(close, 100)
+  ma200: sma(close, 200)
+  atr_pct: atr(14) / close * 100
+  year_high: prev(highest(close, 250), 1)     # yesterday's 250-session closing high: today is not in it
+  based: year_high <= prev(highest(close, 250), 21)   # that high had not moved for 20 sessions: price built a base under it
+  trail: highest(close, 22) - 3 * atr(22)     # chandelier exit level, uses closed bars only
+long:
+  rules:
+    - roc(close, 252) > 26.9                  # v-new: 12-month gain above 26.9% (2026-11-27, see header)
+    - close > year_high
+    - based
+    - ma50 > ma200
+    - pct_rank(atr_pct, 250) < 67
+  confluences:
+    min_score: 0
+    items:
+      - {name: Volume above average, when: "rvol(20) > 1.2", weight: 1}
+short: null
+exit:
+  stop:   {type: atr, length: 14, mult: 2.0}   # v9: 2 ATR (v8: 3). The only change
+  target: {type: none}
+  time_stop_bars: 60
+  exit_when: "close < trail or close < ma100"
+risk:
+  initial_equity: 100000000
+  risk_per_trade_pct: 1.0
+  max_position_pct: 20               # config/risk.yaml limit
+costs: market
+
+explain:
+  - concept: null
+    role: rule
+    text: >-
+      The one-year closing high had not been raised in the 20 sessions before today, so this is the first close through it after a base, not the fifth day of a run.
+  - concept: ma-trend
+    role: filter
+    text: >-
+      The 50-day average is above the 200-day average.
+  - concept: volatility-rank
+    role: filter
+    text: >-
+      ATR(14) as a percent of the close ranks below the 67th percentile of its last 250 sessions, so volatility is not in the top third of the past year.
+  - concept: high-52w
+    role: rule
+    text: >-
+      The close is above the highest close of the previous 250 sessions (about one year), excluding today.
+  - concept: relative-volume
+    role: confluence
+    text: >-
+      Relative volume (20 bars) is above 1.2. Adds 1 point; min_score is 0, so it does not gate.
+  - concept: null
+    role: exit
+    text: >-
+      Stop 2 ATR(14) below the entry, no fixed target. Closed after 60 sessions if still open. Long only.
+  - concept: null
+    role: exit
+    text: >-
+      Trailing exit: sells at the next open once a close is more than 3 ATR(22) below the highest close of the last 22 sessions.
+  - concept: ma-trend
+    role: exit
+    text: >-
+      Exits at the next open once a close falls below the 100-day average.

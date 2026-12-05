@@ -29,7 +29,7 @@ MAX_EQUITY_POINTS = 1500
 SUMMARY_KEYS = ("id", "name", "spec", "symbol", "tf", "period", "verdict", "gates_passed",
                 "gates_total", "ran_at", "synthetic", "grade", "score",
                 "grade_reason")  # grade, score, grade_reason (the first reason): computed, not stored
-_ID = re.compile(r"[A-Za-z0-9._-]+")
+_ID = re.compile(r"[\w.-]+")  # \w: coins with Chinese names keep their own file
 BATCH_PREFIX = "batch."
 
 
@@ -43,7 +43,7 @@ def load_data(spec: StrategySpec, symbol: str | None = None, tf: str | None = No
 
 def result_id(spec: StrategySpec, symbol: str) -> str:
     # futures and Yahoo-style symbols carry '!' or '=' (COMEX:GC1!), which read_result()'s id check rejects: map them to '_'
-    safe = re.sub(r"[^A-Za-z0-9._-]", "_", symbol.replace(":", "-").replace("/", ""))
+    safe = re.sub(r"[^\w.-]", "_", symbol.replace(":", "-").replace("/", ""))
     return f"{spec.slug}__{safe}__{spec.timeframe}"
 
 

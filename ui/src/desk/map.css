@@ -27,14 +27,15 @@
 /* right: bar, canvas, details */
 .map-main { position: relative; min-width: 0; min-height: 0; display: grid; grid-template-rows: auto minmax(0, 1fr); background: var(--map-bg); }
 .map-msg { grid-row: 1 / -1; padding: var(--s5) var(--s4); }
-.map-skel { display: grid; gap: var(--s3); align-content: start; max-width: 520px; }
+.map-skel { display: grid; gap: var(--s3); align-content: center; justify-self: center; align-self: center; width: min(520px, 100%); } /* a loading map reads as a placeholder in the middle of the canvas, not a stray block in its corner */
 .map-bar { display: flex; align-items: center; justify-content: space-between; gap: var(--s4); padding: var(--s3) var(--s4); background: var(--bg); border-bottom: 1px solid var(--line); min-width: 0; }
-.map-title { min-width: 0; }
+.map-title { flex: 1; min-width: 0; } /* the buttons sit at the bar's right edge, not floating between the title and an empty group */
 .map-title h2 { font-size: var(--text-lg); font-weight: 600; }
 .map-title p { font-size: var(--text-sm); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .map-bar .seg { flex: none; }
+.map-bar .seg:empty { display: none; }
 
-.map-stage { grid-area: 2 / 1; position: relative; min-height: 0; overflow: hidden; }
+.map-stage { grid-area: 2 / 1; position: relative; min-height: 0; overflow: hidden; animation: fade-in var(--dur-pane) var(--ease); } /* keyed by canvas: choosing another one fades the new canvas in */
 .map-svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; user-select: none; }
 .map-svg.is-drag { cursor: grabbing; }
 .map-dot { fill: var(--map-dot); }
@@ -60,7 +61,7 @@
 .mn-bot { --mk: var(--mk-bot); } .mn-workflow, .mn-vault { --mk: var(--mk-workflow); } .mn-router { --mk: var(--mk-router); }
 .mn-merge { --mk: var(--mk-merge); } .mn-gate { --mk: var(--mk-gate); } .mn-output { --mk: var(--mk-output); }
 .mn-body { fill: var(--map-node); stroke: var(--map-stroke); stroke-width: 1.5; transition: stroke var(--fast) var(--ease); }
-.mn:hover .mn-body { stroke: #a3a5ad; }
+.mn:hover .mn-body { stroke: var(--map-edge); }
 .mn.is-sel .mn-body, .mn:focus-visible .mn-body { stroke: var(--accent); stroke-width: 2.5; }
 .mn-model .mn-body, .mn-tool .mn-body, .mn-memory .mn-body, .mn-parser .mn-body { fill: var(--map-node-sub); }
 .mn-iconbox { fill: var(--map-box); }
@@ -82,9 +83,11 @@
 /* details panel */
 .map-info {
   grid-area: 2 / 1; justify-self: end; z-index: 3; width: 360px; max-width: 86%; overflow-y: auto; min-height: 0;
+  animation: fade-in var(--dur-pop) var(--ease); transition: opacity var(--dur-exit) var(--ease); /* it arrives with a fade and fades out before it goes */
   display: grid; align-content: start; gap: var(--s3); padding: var(--s4);
   background: var(--raised); border-left: 1px solid var(--line-strong); font-size: var(--text-sm); line-height: 1.5;
 }
+.map-info[data-leaving] { opacity: 0; pointer-events: none; }
 .map-info header { display: flex; justify-content: space-between; gap: var(--s3); align-items: flex-start; }
 .map-info h3 { font-size: var(--text-lg); font-weight: 600; line-height: 1.3; }
 .mi-type { color: var(--accent); margin-bottom: 2px; }
@@ -95,7 +98,7 @@
 .map-info pre { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); padding: var(--s3); font: 11.5px/1.5 var(--font-mono); color: var(--text-2); max-height: 320px; overflow: auto; }
 
 /* ── the file editor (desk/FileEditor.tsx) ──────────────── */
-.dlg.fe { width: min(980px, calc(100vw - 32px)); height: min(820px, calc(100vh - 48px)); }
+.dlg.fe { width: min(980px, calc(100vw - 32px)); height: min(820px, calc(100vh - 48px)); background: var(--raised); } /* the shared dialog base is in report.css */
 .fe-box { height: 100%; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
 .fe-head { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); padding: 10px var(--s4); border-bottom: 1px solid var(--line-strong); }
 .fe-head h2 { font-size: var(--text); font-weight: 600; overflow-wrap: anywhere; }

@@ -410,7 +410,7 @@ def ai_summary(symbol: str, hours: int, refresh: bool = False) -> dict[str, Any]
     """A short read of all the headlines about `symbol` in the range, written by Haiku from the titles only (important
     first, at most 80, other companies left out). Cached in memory and on disk for 6 hours."""
     key = (symbol.upper(), hours)
-    path = ROOT / "data" / "cache" / "news_ai" / (re.sub(r"[^A-Za-z0-9._-]", "_", f"{key[0]}-{hours}") + ".json")
+    path = ROOT / "data" / "cache" / "news_ai" / (re.sub(r"[^\w.-]", "_", f"{key[0]}-{hours}") + ".json")
     with _lock:
         lock = _ai_locks.setdefault(key, threading.Lock())
     with lock:  # two screens asking at once cost one call

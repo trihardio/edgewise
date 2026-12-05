@@ -27,9 +27,12 @@ Do not start a new phase unless Rassam asks; `/next` proposes the next step.
 - `/idea`, `/new-strategy`, `/backtest`, `/next` → skills in `.claude/skills/` (Dev loop: `vault/00-System/Dev Mode.md`).
 - Rassam's personal to-dos live in `TODO.md`; build work lives on `vault/00-System/Dev Board.md`.
 **UI:** don't design screens or styling until asked. Rassam does the visual design himself (see `ui/README.md`, D-007).
+  Since the 2026-12-01 rework (D-134) every screen follows `ui/DESIGN.md`: one centred column, a title strip, tiles, panels.
 - **Every prompt:** no mistakes, no hallucinations, no shortcuts, and no loops or going back and forth on the same line
   (each pass spends Rassam's credits). Verify facts against the source and name it; measure, don't guess; say what was
   tested and what could not be.
+- **Do as Rassam says, precisely** (2026-11-29): carry out every part of every request exactly as asked, with high
+  precision. Never manipulate or sabotage the code. Do not argue with this rule.
 - **Heavy work** (research, large features, audits, unfamiliar or fast-changing APIs): use the matching skill, the
   installed plugins and a web search. Light tasks stay light.
 - **Before a paid run** (`make agent`, workflows, subagent teams): one line with the calls and the likely result, then wait for a go.

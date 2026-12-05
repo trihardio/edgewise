@@ -1,6 +1,7 @@
 // Settings of Smart Money Concepts (smc.ts), in the order and wording of LuxAlgo's Inputs tab. Every change shows on
 // the chart at once; numbers apply on blur or Enter.
 import { useEffect, useState } from 'react'
+import { Select } from '../components/Select'
 import { Dialog } from './Dialog'
 import { prefs, setSmc, SMC_OPTIONS } from './prefs'
 import { SMC_DEFAULTS, SMC_LIMITS, type SmcOpts } from './smc'
@@ -45,11 +46,9 @@ function Field({ k, label }: { k: Key; label: string }) {
   if (typeof v === 'boolean') return <label className="dfp-check smc-wide"><input type="checkbox" checked={v} onChange={(e) => setSmc({ [k]: e.target.checked })} />{label}</label>
   return (
     <>
-      <label htmlFor={id} className="label">{label}</label>
+      {opts ? <span className="label">{label}</span> : <label htmlFor={id} className="label">{label}</label>}
       {opts ? (
-        <select id={id} className="input" value={String(v)} onChange={(e) => setSmc({ [k]: e.target.value } as Partial<SmcOpts>)}>
-          {opts.map((x) => <option key={x} value={x}>{x}</option>)}
-        </select>
+        <Select aria-label={label} value={String(v)} options={opts.map((x) => ({ value: x, label: x }))} onChange={(x) => setSmc({ [k]: x } as Partial<SmcOpts>)} />
       ) : <Num id={id} k={k} />}
     </>
   )
@@ -69,7 +68,7 @@ export function SmcDialog({ open, onClose }: { open: boolean; onClose: () => voi
         <p className="mute dfp-note">After LuxAlgo&apos;s Smart Money Concepts (CC BY-NC-SA 4.0). Swings are confirmed bars later, so labels appear back at the swing.</p>
         <div className="td-act">
           <button type="button" className="btn btn-quiet btn-sm" onClick={() => setSmc({ ...SMC_DEFAULTS, on })}>Reset</button>
-          <button type="submit" className="btn btn-sm">Done</button>
+          <button type="submit" className="btn btn-primary btn-sm">Done</button>
         </div>
       </form>
     </Dialog>

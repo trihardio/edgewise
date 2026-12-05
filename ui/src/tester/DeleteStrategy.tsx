@@ -3,8 +3,10 @@
 import { useState } from 'react'
 import { api, ApiError, type Strategy } from '../api'
 import { Dialog } from '../chart/Dialog'
+import { useDialogExit } from './useDialogExit'
 
-export function DeleteStrategy({ s, onClose, onDeleted }: { s: Strategy; onClose: () => void; onDeleted: () => void }) {
+export function DeleteStrategy({ s, onClose: leave, onDeleted }: { s: Strategy; onClose: () => void; onDeleted: () => void }) {
+  const [open, onClose] = useDialogExit(leave)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
   async function remove() {
@@ -19,7 +21,7 @@ export function DeleteStrategy({ s, onClose, onDeleted }: { s: Strategy; onClose
     }
   }
   return (
-    <Dialog open onClose={onClose} label={`Delete ${s.name}`} className="ts-del">
+    <Dialog open={open} onClose={onClose} label={`Delete ${s.name}`} className="ts-del">
       <header className="ts-edit-head"><h2>Delete strategy</h2><span className="mute num">{s.path}</span></header>
       <div className="ts-del-body">
         <p>Delete “{s.name}”? Its file moves to <code>data/cache/strategy-trash/</code>: nothing is erased, and moving it back

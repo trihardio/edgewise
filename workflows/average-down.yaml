@@ -1,0 +1,35 @@
+# ─────────────────────────────────────────────────────────────
+# AVERAGE-DOWN CHECK: "I am under water on this. Cut, hold or add?"
+# Context in parallel → the Average-Down Desk decides → portfolio fit → the same money elsewhere → gate.
+# An add passes the gate only when the desk's checks and the book's limits both hold. Advice only (D-125, D-139).
+# Steps reference a whole bot (`news`) or one subagent (`research.technicals`).
+# ─────────────────────────────────────────────────────────────
+id: average-down
+name: Average-Down Check
+description: >
+  For one losing long: why it fell, what an add does to break-even and to the loss at the cancel level,
+  whether the add passes as a new trade, and the move: cut, trim, hold, wait or add.
+trigger: manual
+inputs:
+  symbol: required
+  avg_price: required     # average price of the position as it stands
+  lots: required          # IDX lots (100 shares); shares or coins elsewhere
+  equity: null            # account equity, for the risk-per-trade and position-size checks
+  plan: null              # cancel level, stages, targets when Rassam already has them
+
+steps:
+  - id: context
+    parallel: [research.technicals, news, insider.idx-ownership]
+    note: the level map, why it fell, and who has been buying or selling it
+  - id: decide
+    run: average-down
+  - id: portfolio-fit
+    run: portfolio.risk-monitor
+    note: the whole position after the add against bucket, cluster and open-risk limits
+  - id: alternatives
+    run: screener.hunter
+    note: the switch test, a live setup from a graded strategy that the same money could take instead
+  - id: gate
+    gate: decide.move != 'add' or (decide.checks_ok and portfolio-fit.ok)
+
+output: chat

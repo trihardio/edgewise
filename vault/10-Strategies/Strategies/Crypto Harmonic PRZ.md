@@ -61,3 +61,6 @@ Change one thing at a time.
 - Swing size n: 5 to 3 gives more zones and more noise. 8 gives fewer and larger ones.
 - RSI level: 40 to 30, or 50. It is the only filter on the dip itself.
 - Trend filter: add `close > ema(close,200)`, as the [[NASDAQ Harmonic PRZ Swing]] twin does with the 200-day average.
+
+## Status change (2026-11-28)
+- 2026-11-28: `strategies/crypto-harmonic-prz.yaml` set to `status: rejected` ([[Decision Log]] D-094): pooled in-sample -0.17R a trade on the Binance top 40; vault/30-Research/2026-11-28 Crypto strategy lab.md.

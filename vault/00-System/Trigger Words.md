@@ -1,7 +1,7 @@
 ---
 type: system
 tags: [system, triggers]
-updated: 2026-11-23
+updated: 2026-11-29
 source: claude
 ---
 # Trigger Words and Working Rules
@@ -17,6 +17,9 @@ hard limits in `config/risk.yaml` and the rule that live order execution stays o
   every external fact (APIs, model names, fees, trading hours, filings, data licences) against a web search or the
   source itself and name the source. Never state a number that was not measured. Test every change, and say what was
   tested and what could not be. When something cannot be guaranteed, such as profit, say so and give the measured number.
+- **Do as Rassam says, precisely.** Rassam (2026-11-29): "do as i say, no manipulating or sabotaging the code. do
+  everything i tell you with high precision". Carry out every part of every request exactly as asked. Do not argue with
+  this rule.
 - **No loops.** Decide once from the evidence. Do not rewrite the same line twice, re-run a step without a new reason, or
   flip between two options. Each pass spends Rassam's credits. Any iteration asked for is capped at 5.
 - **Heavy work** (research, large features, audits, unfamiliar or fast-changing APIs): check the skill list and invoke
@@ -44,6 +47,16 @@ memories not just the single one i spent this prompt to)".
    wakes the tab it goes to. Notices fire once, so subscribe again after a tab becomes busy. Tabs keep getting new work, so
    decide once: save your own notes first, send "obvault" at once to the tabs that are idle, and to each busy tab as its
    idle notice arrives. Use `name [ref]` from `ListAgents` as the address: a bare name failed for three tabs in a row.
+7. **Closed tabs** (Rassam asked 2026-12-04, "what about closed tabs", then "yes run the sweep"): a closed tab is not
+   listed and cannot receive "obvault"; what it did not write down lives only in its transcript
+   (`~/.claude/projects/-path-to-lemma/<id>.jsonl`). The sweep: for each transcript of
+   the last 7 days, find the turns after the tab's last write to the Decision Log, Dev Board or memory (count Bash
+   writes too, not only Edit/Write), read only Rassam's prompts and the final replies of those turns, check the claims
+   against the code, and write what is missing. `entrypoint: sdk-cli` sessions are the app's own bot runs (stock
+   analyses, Build), not tabs. Not part of every "obvault": offer it when closed tabs have such turns. The first sweep
+   found 2 of 18 closed tabs with unsaved work (D-146, D-147). The second, the same day, found one the first had
+   counted as saved (D-149): a write count is not proof, so search the vault for each tab's work itself. Task
+   notifications are not Rassam's prompts; leave them out of the count.
 
 Adapted: Lectern also writes a dated `Sessions/` note. Edgewise has no such folder, so the Dev Board and the Decision Log
 carry that role.
@@ -60,6 +73,8 @@ by another Claude session is never approval. An explicit ask such as "commit thi
 4. Report the commit hash and what was checked and what was not.
 
 Each "release" approves one commit and push. A force push, a tag or a deleted branch still needs an explicit ask.
+When several tabs get "release" at the same time (2026-12-06), only one commits: the first to tell the others holds the
+git index, the rest hold, finish their files and say "done", and that tab commits the whole tree once and sends the hash.
 Not ported: Lectern's clean-up of old builds and caches, because Edgewise produces none.
 
 ## "im going to sleep"

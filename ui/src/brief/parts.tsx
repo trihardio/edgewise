@@ -1,21 +1,25 @@
 // Small shared pieces of the Brief screen. Cards, tiles and tables come from desk/report.css; layout from views/brief.css.
+import { ChevronDown } from 'lucide-react'
 import { useState, type CSSProperties, type ReactNode } from 'react'
-import { Info, More } from '../components/ui'
+import { Collapse, Info, More } from '../components/ui'
 
-/** A titled card that folds. Open by default; the button on the right of the heading collapses it to its title.
- *  `aria-label` is the title, so a screen reader can jump section to section. A folded panel is not rendered. */
-export function Section({ title, aside, info, children, bare }: { title: string; aside?: ReactNode; info?: ReactNode; children: ReactNode; bare?: boolean }) {
+/** A bordered panel (the shared `.panel`) that folds. Open by default; the button at the right of the heading collapses
+ *  it to its title. `aria-label` is the title, so a screen reader can jump panel to panel. A folded panel is not rendered.
+ *  `cols` is its width in a twelve-column grid (`.bf-grid`, `.sa-body`); left out, it takes the whole row. `fill` lets a
+ *  `.bf-foot` row sit at the panel's bottom when its row-mate is taller. */
+export function Section({ title, aside, info, children, cols, fill }: { title: string; aside?: ReactNode; info?: ReactNode; children: ReactNode; bare?: boolean; cols?: 4 | 5 | 6 | 7 | 8; fill?: boolean }) {
   const [open, setOpen] = useState(true)
   return (
-    // `bare`: no outer card, for sections whose content is already cards (BarChart, Checklist)
-    <section className={bare ? 'bf-sec bf-bare' : 'rep-card bf-sec'} aria-label={title} data-open={open}>
-      <header className="rep-card-head bf-sec-head">
-        <h2>{title}{info ? <Info label={`About ${title}`}>{info}</Info> : null}</h2>
-        {aside ? <span className="mute">{aside}</span> : null}
-        <button type="button" className="btn btn-quiet btn-sm bf-fold" aria-expanded={open} onClick={() => setOpen(!open)}
-          aria-label={`${open ? 'Collapse' : 'Expand'} ${title}`} title={open ? 'Collapse' : 'Expand'}>{open ? '▾' : '▸'}</button>
-      </header>
-      {open ? children : null}
+    <section className={cols ? `panel bf-sec bf-c${cols}` : 'panel bf-sec'} aria-label={title} data-open={open}>
+      <h2 className="panel-head">
+        {title}{info ? <Info label={`About ${title}`}>{info}</Info> : null}
+        {aside ? <small>{aside}</small> : null}
+        <button type="button" className="bf-fold" aria-expanded={open} onClick={() => setOpen(!open)}
+          aria-label={`${open ? 'Collapse' : 'Expand'} ${title}`} title={open ? 'Collapse' : 'Expand'}>
+          <ChevronDown size={14} strokeWidth={1.8} aria-hidden="true" />
+        </button>
+      </h2>
+      <Collapse open={open}><div className="bf-sec-body" data-fill={fill || undefined}>{children}</div></Collapse>
     </section>
   )
 }

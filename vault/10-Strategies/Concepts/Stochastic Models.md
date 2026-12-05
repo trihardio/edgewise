@@ -2,7 +2,7 @@
 type: concept
 status: draft
 family: Quant
-aliases: ['Heston', 'Heston Model', 'Stochastic Volatility', 'GARCH', 'Merton Jump Diffusion', 'Jump Diffusion', 'Mean Reversion Half-Life', 'CIR', 'SABR', 'Local Volatility', 'Rough Volatility', 'Hawkes', 'Bates']
+aliases: ['Heston', 'Heston Model', 'Stochastic Volatility', 'GARCH', 'Merton Jump Diffusion', 'Jump Diffusion', 'Mean Reversion Half-Life', 'CIR', 'SABR', 'Local Volatility', 'Rough Volatility', 'Hawkes', 'Bates', 'Poisson Jumps', 'Geometric Brownian Motion']
 detector: edgewise.quant.stochastic:heston, fit_garch, garch_oos, fit_jumps, fit_ou, ou_oos
 tags: [concept, quant, options, volatility, models]
 source: claude
@@ -134,3 +134,4 @@ none), intervals on the errors above, costs (nothing here trades), any trading r
 - **States:** [[Regime Switching Models]] and GARCH are two ways to capture changing volatility (hypothesis).
 - **Sizing:** these models feed stops and size, so see [[Volatility Targeting and Managed Portfolios]].
 - **Use:** sizing and risk bands, never direction. US and BTC (live option surfaces), IHSG (GARCH only). Measured: GARCH beat the simple rule only on gold; on IHSG no difference.
+- **GARCH in depth (2026-12-05):** [[GARCH]] adds GJR leverage, Student-t shocks, standard errors, VaR backtests and a walk-forward score against EWMA. It scores the next-day variance (QLIKE), while the 21-day RMSE test above scores a month ahead with the older fit: the two can disagree, see [[2026-12-05 GARCH forecasts, measured]].

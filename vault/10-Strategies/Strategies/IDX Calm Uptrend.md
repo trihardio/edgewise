@@ -91,3 +91,41 @@ pass (v2: 5 of 6), demo account +54.6% with a 6.5% drawdown (v2: +39.0%, 8.6%). 
 by the share of winning stocks (38 of 140). v2 is archived in the Tester (restorable). The filter was picked after an
 out-of-sample look, so this run is a further look; a forward test decides.
 
+## Round 6: long window and a clean holdout (2026-11-28)
+Source: [[2026-11-28 IDX strategies round 6, long window]]. Design set = entries 2018-2026, holdout = entries 2009-2017 (never used for tuning).
+
+**v4** (`strategies/idx-calm-uptrend-v4.yaml`) = v3 without the 60-session cap (126 sessions, soft exit from 105). Why:
+v3's 52 design trades cut at 60 sessions averaged +7.15R (+84%), while its 709 close-below-50-day exits averaged -0.07R.
+
+| Version | Design trades | Design exp | Design demo | Holdout trades | Holdout exp | Win % | Holdout demo (DD) | Holdout grade | App grade |
+|---|---|---|---|---|---|---|---|---|---|
+| v3 | 796 | +0.354R | +276% | 570 | +0.340R | 32.8 | +128% (10.3%) | D | C |
+| v4 | 783 | +0.403R | +286% | 554 | +0.376R | 32.9 | +154% (9.4%) | C | C |
+
+v4 is better on both sets and on 2015-2017 alone (+0.18R vs +0.13R). Recommended to replace v3 (Rassam's call; v3 is
+left unchanged). A 52-Week-style trailing exit was also tried on the design set (demo +226%): not kept.
+
+## v5: a buy stop above the signal bar's high (2026-12-05, round 8)
+`strategies/idx-calm-uptrend-v5.yaml` = v4 with one change: a buy stop one tick above the signal bar's high, live for
+2 sessions, instead of the next open. Evidence: [[2026-12-05 Strategies round 8, new sources and structure]],
+section 5.
+- **Design (2018-2026):** account +422% against +276%, drawdown 12.8% against 13.9%, 514 trades against 782, win
+  rate 24.9% against 22.1%, +0.571R against +0.405R. With one extra tick on every fill it falls to +363%, just under
+  v4's 75th percentile (+366%).
+- **Holdout, one look, 2015-2017:** account +38.5% against +29.0%, win rate 30.1% against 23.9%, +0.321R against
+  +0.169R, 113 trades against 159, drawdown 3.3% against 5.3%.
+- **Official batch, 2009-2026** (job `620c46fade26`): 235 out-of-sample trades, +0.461R, PF 2.25, win rate 24.3%,
+  6 of 6 gates, demo +106.4% with a 7.6% drawdown (v4: +83.3%, 11.0%), app grade C (77.9) against C (65.5). Still C:
+  it does not pass the "carried by a few stocks" tests, as v4 does not.
+- **Status:** `backtesting`.
+
+### In the live scan since 2026-12-05 (D-165)
+
+- The live scan and the paper broker now place v5's buy stop, so v5 is scanned beside v4. Both stay `backtesting`:
+  the switch Rassam approved named only the 52-Week High Hold pair. Which Calm version keeps running is his call.
+
+## Concepts used (linked 2026-12-05)
+From the rules' DSL calls, joined to the concept library (`config/concepts.yaml`, `python -m edgewise concepts`).
+- `strategies/idx-calm-uptrend-v3.yaml`: [[Time-Series Momentum]]
+- `strategies/idx-calm-uptrend-v4.yaml`: [[Time-Series Momentum]]
+- `strategies/idx-calm-uptrend-v5.yaml`: [[Time-Series Momentum]]

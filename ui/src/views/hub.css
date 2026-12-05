@@ -1,0 +1,37 @@
+/* The hub (HubView.tsx): the map fills the window behind the centred column; the title sits top-left of the column
+   and the tiles along its bottom, as in Rassam's reference. Only the title and the tiles take the pointer, so the
+   map can be dragged everywhere else. */
+.hub { position: relative; height: 100%; overflow: hidden; background: var(--chrome); }
+.hub-canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: none; }
+.hub-canvas:active { cursor: grabbing; }
+.hub-page { position: relative; grid-template-rows: auto minmax(0, 1fr) auto; pointer-events: none; }
+.hub-title { padding-top: 26px; justify-self: start; }
+.hub-title h1 { font-size: 34px; line-height: 1.1; font-weight: 600; letter-spacing: -0.03em; }
+.hub-title p { margin-top: 8px; max-width: 34ch; color: var(--mute); line-height: 1.45; }
+
+.hub-tiles { pointer-events: auto; display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); gap: 16px 14px; padding-bottom: 18px; }
+.hub-tile {
+  display: grid; gap: 2px; align-content: start; min-width: 0; padding-top: 10px; text-align: left;
+  border-top: 1px solid var(--line-strong); color: var(--mute);
+  transition: color var(--fast) var(--ease), border-color var(--fast) var(--ease), transform 120ms var(--ease);
+}
+.hub-tile:active { transform: var(--press-lg); }
+.hub-tile > span { font-size: var(--text-sm); }
+.hub-tile > b { font-weight: 400; font-size: 22px; line-height: 1.15; letter-spacing: -0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hub-tile > small { height: 2.7em; overflow: hidden; font-size: var(--text-xs); line-height: 1.35; color: var(--faint); }
+.hub-tile[aria-current='true'] { color: var(--text-1); border-top-color: var(--text-1); }
+.hub-tile[aria-current='true'] > small { color: var(--mute); }
+.hub-tile:focus-visible { outline-offset: 4px; }
+.hub-viz { display: block; width: 100%; height: 26px; margin-top: 6px; opacity: 0.75; }
+.hub-viz rect { fill: currentColor; opacity: 0.7; }
+.hub-viz .hub-up { fill: var(--up); }
+.hub-viz .hub-dn { fill: var(--down); }
+
+/* a tile whose figure has not come back yet: grey blocks where the number, the line and the picture will be, so it
+   reads as waiting and not as an answer. When the data lands the figure fades in. */
+.hub-tile[data-busy] > b { width: 4.6ch; height: 0.7em; margin-block: 0.22em; border-radius: 2px; background: var(--active); color: transparent; user-select: none; animation: pulse 1.4s ease-in-out infinite; }
+.hub-tile[data-busy] > small { animation: pulse 1.4s ease-in-out infinite; }
+.hub-tile[data-busy] .hub-viz { border-radius: 2px; background: var(--hover); opacity: 0.6; animation: pulse 1.4s ease-in-out infinite; }
+.hub-tile:not([data-busy]) > b, .hub-tile:not([data-busy]) > small, .hub-tile:not([data-busy]) .hub-viz { animation: fade-in var(--dur-pane) var(--ease); }
+
+@media (max-width: 1420px) { .hub-tiles { grid-template-columns: repeat(6, minmax(0, 1fr)); } .hub-tile:last-child { grid-column: span 2; } .hub-title h1 { font-size: 28px; } } /* eleven tiles in six columns: the last takes the spare cell */

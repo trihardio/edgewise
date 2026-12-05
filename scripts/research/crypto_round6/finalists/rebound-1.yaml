@@ -1,0 +1,43 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# STRATEGY: Crypto Crash Rebound v3 (crypto, long only, daily, swing), round 6 rebound search, finalist 1
+# Built 2026-12-04 in crypto round 6 (vault/30-Research/2026-12-04 Crypto strategies round 6, brute force.md).
+# Parent: [[Crypto Crash Rebound]] v2. Same idea (a coin that fell far and fast in a week is oversold), one rule set: a deeper
+# crash trigger (-30% in a week, 2.5 standard deviations under the 20-day mean), no confluences, a quick exit (take-profit at
+# 1 ATR, back at the 10-day mean, or 7 days), half off at 1R with the stop to break-even.
+# Generated and tuned on 2017-08 to 2022-06 only; picked on 2022-08 to 2024-06 (never the 2024-07 on holdout).
+# Test universe: point-in-time top 250 coins by 30-day volume, delisted coins included (validation: 294 trades on 29 entry days).
+# Signals on bar CLOSE, fill at NEXT bar's OPEN.
+# ─────────────────────────────────────────────────────────────────────────────
+name: Crypto Crash Rebound v3 (round 6 F1)
+summary: >-
+  Binance coins on the daily chart, long only. Buy after a day that closes more than 30% below its close a week earlier and more
+  than 2.5 standard deviations under its 20-day average. Stop: the signal day's close minus its low plus 1 ATR, below the entry.
+  Take profit at 1 ATR; exit on a close back at the 10-day average or after 7 days. Half is closed at 1R and the stop moves to
+  break-even.
+spec_note: "[[Crypto Crash Rebound]]"
+status: idea   # round 6 finalist, frozen before any holdout look
+kind: swing
+market: crypto
+crypto_tier: alts
+symbols: [BINANCE:BTCUSDT, BINANCE:ETHUSDT, BINANCE:SOLUSDT]
+timeframe: 1d
+start: 2018-01-01
+end: null
+long:
+  rules:
+    - "roc(close, 7) < -30.0"
+    - "zscore(close, 20) < -2.5"
+short: null
+exit:
+  stop:   {type: expr, value: "close - low + 1.0 * atr(14)"}
+  target: {type: atr, mult: 1.0}
+  exit_when: "close >= sma(close, 10)"
+  time_stop_bars: 7
+  manage:
+    partials: [{at_r: 1.0, pct: 50}]
+    lock: [{at_r: 1.0, to_r: 0.0}]
+risk:
+  initial_equity: 10000
+  risk_per_trade_pct: 1.0
+  max_position_pct: 20
+costs: market

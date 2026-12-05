@@ -89,7 +89,7 @@ export interface BatchJob {
   done: number; total: number; rows: BatchRow[]; summary: Record<string, unknown> | null; report: string | null
   started: number; finished: number | null; error?: string | null
   /** 'idx' or 'us'; jobs saved before NASDAQ have none and were IDX */
-  market?: 'idx' | 'us'; universe?: string; filter?: 'clean' | 'none'
+  market?: 'idx' | 'us' | 'crypto'; universe?: string; filter?: 'clean' | 'none'
   start?: string; costs?: Backtest['costs']
   /** pooled figures, gates and analysis (jobs finished from 2026-11-25 on) */
   detail?: BatchDetail
@@ -225,6 +225,11 @@ export interface QuantDistribution {
 export interface QuantReturns {
   horizons: string[]
   rows: { key: string; name: string; asof: string | null; returns: Record<string, number | null> | null }[]
+}
+/** Each economy's main stock index (World map, Markets layer); `country` is the map's ISO alpha-3 code. */
+export interface QuantWorldMarkets {
+  horizons: string[]
+  rows: (QuantReturns['rows'][number] & { country: string })[]
 }
 export interface QuantSeasonality {
   key: string; name: string; asof: string; years: [number, number]; current: number; month: number
@@ -365,7 +370,58 @@ export interface QuantMeanRev {
   series: [number, number][]; forecast: Record<'mid' | 'lo' | 'hi', [number, number][]>
   oos: { n: number; ou: number; stay: number }
 }
+/** GET /api/quant/risk: VaR/ES, drawdown, beta, volatility estimators and the random walk for one asset (quant/risk.py).
+ *  Points are [unix seconds, value] except `beta.points` ([benchmark %, asset %] weekly) and `cone.path` ([session, %]). */
+type Pts = [number, number][]
+export interface RiskFit { beta: number; alpha: number; corr: number; r2: number; n: number }
+export interface QuantRisk {
+  key: string; name: string; bench: { key: string; name: string }; since: string; asof: string; n: number
+  moves: Pts; worst_day: { date: string; pct: number }; best_day: { date: string; pct: number }
+  var: {
+    mean: number; sigma: number
+    levels: { level: number; var_hist: number; var_normal: number; es_hist: number; es_normal: number }[]
+    breaches: { days: number; hits: number; expected: number; kupiec_p: number; by_year: { year: number; hits: number; days: number }[]; series: Pts; hit_dates: string[] }
+  }
+  drawdown: {
+    max_dd: number; peak: string; trough: string; recovered: string | null; longest_underwater_days: number
+    now: number; now_sessions: number; by_years: { years: number | null; max_dd: number }[]; series: Pts
+  }
+  beta?: { recent: RiskFit; full: RiskFit; since: string; crash: { worst: RiskFit; rest: RiskFit; cut: number }; points: Pts; rolling: Pts; rolling_range: [number, number] }
+  estimators: {
+    ann: number; lambda: number; ewma_memory_days: number
+    garch: { alpha: number; beta: number; persistence: number; half_life_days: number; long_run: number }
+    now: Record<'hv' | 'ewma' | 'garch', number>; biggest_daily_fall: Record<'hv' | 'ewma' | 'garch', number>
+    series: Record<'hv' | 'ewma' | 'garch', Pts>
+  }
+  random_walk: {
+    sigma_daily: number; since: string; rows: { n: number; measured: number; sqrt_rule: number; vr: number }[]
+    cone: { start: string; sigma_then: number; path: Pts; outside_2sd: number; end: number; end_band: number }
+  }
+}
 /** GET /api/quant/macro: FRED series as known on each date (publication lag applied), weekly points, 3 years. */
+export interface QuantPair {
+  key: string; label: string; legs: [string, string]; asof: string
+  beta: number; fit: { from: string; to: string }; p_fit: number; p_after: number | null
+  band: { mean: number; sd: number }; outside_fit: number; outside_after: number | null
+  spread: Pts; p_roll: Pts; roll_sessions: number; share_coint: number; now: { spread: number; z: number }
+}
+export interface QuantCredit {
+  since: string; asof: string; n: number; lags: { k: number; corr: number }[]; band: number
+  now: number; median: number; pct_now: number; peak: { date: string; value: number }; spread: Pts
+}
+export interface SentimentRow {
+  key: string; name: string; group: string; stands_in_for: string; value: number | null; unit: string
+  pct_now: number | null; pct_1m: number | null; pct_3m: number | null; since: string; asof: string
+  source: string; risk_on_when: string; in_average: boolean; note: string
+}
+export interface VolShock {
+  name: string; asof: string | null; rv: number | null; mean: number | null; sd: number | null; line: number | null
+  above: boolean; z: number | null; episodes: string[]; series: [number, number, number, number][]
+}
+export interface QuantSentiment {
+  asof: string; start: string; rows: SentimentRow[]; dropped: { key: string; name: string; reason: string }[]
+  shock: Record<'ES' | 'IHSG', VolShock>
+}
 export interface QuantMacro {
   asof: string
   items: { key: string; last: number; lo: number; hi: number; pos: number | null; chg_4w: number; chg_13w: number; series: [number, number][] }[]
@@ -433,6 +489,8 @@ export interface QuantCountries {
   source: string; updated: string | null; countries: { code: string; name: string }[]
   indicators: { key: string; label: string; unit: string }[]
   series: Record<string, Record<string, [number, number][]>>
+  /** false when the World Bank did not answer and this is the copy saved from the last good read */
+  live?: boolean
 }
 export interface CalendarEvent {
   title: string; currency: string; time: number; impact: 'High' | 'Medium' | 'Low' | 'Holiday'
@@ -553,10 +611,262 @@ export interface SymbolHit { symbol: string; ticker: string; name: string; marke
 // GET /api/screener: the Screener screen's table (docs/api.md). Missing is null, never 0.
 export type ScreenerGroup = 'idx' | 'us' | 'crypto'
 export type Venue = 'binance' | 'bybit'
+/** What a crypto table, scan or movers list covers: both exchanges together, or one (older saved scans). */
+export type VenueScope = 'all' | Venue
+
+// POST /api/screener/scan + GET /api/screener/scan[/{id}]: the Screener popup's Run (src/edgewise/screener/scan.py)
+export type ScanKind = 'intraday' | 'swing'
+export type ScanRisk = 'low' | 'medium' | 'high' | 'very high'
+/** A limit-entry plan (src/edgewise/screener/limits.py). Untested: no backtest covers limit entries. */
+export interface LimitPlan {
+  entry: number; stop: number; targets: number[]; level: string; zone: [number, number]; rr: number
+  /** unix seconds: an unfilled order ends then, or when the price reaches the target first */
+  expires: number
+  /** the position as % of the balance at the normal risk, before the position cap; fees both ways in R */
+  size_pct: number; cost_r: number
+  thesis: string; invalidation: string; against: string
+  tps?: { r: number; pct: number; price: number }[]
+}
+export interface CoinLimit extends LimitPlan { grade: Grade; score: number; risk: ScanRisk; why: string[]; met: number; total: number }
+/** One coin's long and short limit plans: null where no usable level is in reach. No strategy backs them. */
+export interface ScanCoin {
+  symbol: string; name: string; venues?: Venue[] | null; tf: string; price: number; bar_time: number
+  long: CoinLimit | null; short: CoinLimit | null
+}
+/** How a strategy did on coins of this size (volume rank on Binance perps), from its file's coin_ranks. */
+export interface SizeTest {
+  result: 'supported' | 'failed' | 'unknown' | 'unavailable'; rank: number | null; first?: number; to?: number | null
+  trades?: number; win_pct?: number; breakeven_pct?: number; avg_r?: number; avg_r_without_best_3?: number; period?: string
+}
+export interface ScanRow {
+  size_test?: SizeTest | null
+  symbol: string; name: string; side: 'long' | 'short'; strategy: string; spec: string; strategy_grade: Grade | null
+  venues?: Venue[] | null; watch_only?: boolean
+  tf: string; fired: boolean; share: number; met: number; total: number; missing: string[]
+  plan: { limit?: LimitPlan | null; entry: number; stop: number; targets: number[]; tps?: { r: number; pct: number; price: number }[]; manage?: string | null; target_note: string | null; atr_pct: number | null; value_traded: number | null
+    /** the strategy enters on a buy stop at `entry`, live this many sessions after the bar at `bar_time` (D-165) */
+    entry_stop?: { within_bars: number; bar_time: number } | null }
+  hold: string | null; flags: Record<string, boolean>; pump: string | null; bar_time: number
+  /** how often and how fast the strategy's own backtest trades reached this target's R (backtest/timing.py) */
+  eta: { level_r: number; hit_pct: number; median_days: number | null; p25_days: number | null; p75_days: number | null; n: number; unit: 'days' | 'sessions' } | null
+  grade: Grade; score: number; risk: ScanRisk; rr: number | null; why: string[]
+}
+export interface ScanResult {
+  market: ScreenerGroup; kind: ScanKind; venue: VenueScope | null; as_of: string; min_share: number
+  watch_only?: boolean // no live strategy: retired ones were used, so nothing here has a tested edge
+  watch_why?: string | null
+  strategies: { spec: string; name: string; tf: string; grade: Grade | null }[]
+  rows: ScanRow[]; matches?: number; scanned: number; universe: number; what: string; errors: string[]; note: string
+  coins?: ScanCoin[] | null; coins_note?: string | null // crypto scans since D-123
+}
+// The paper broker (src/edgewise/forwardtest/broker.py): paper only, nothing reaches an exchange. Times are unix seconds.
+export type PaperOrderType = 'market' | 'limit' | 'stop'
+/** Where a paper trade came from (src/edgewise/forwardtest/setups.py): `possible` is never counted as evidence. */
+export interface PaperSetup { how: 'recorded' | 'matched' | 'possible'; strategy: string; spec: string; tf: string; grade: Grade | null; watch_only: boolean | null }
+export interface PaperOrder {
+  id: string; symbol: string; market: string; side: Side; type: PaperOrderType; price: number | null; ref: number
+  stop: number; target: number | null; qty: number; lots: number | null; currency: string | null; created: number
+  leverage?: number // D-108: crypto, forex and commodity orders; missing on orders placed before it (1×)
+  expires?: number // Screener limit orders only: when it ends unfilled
+  setup?: PaperSetup | null
+}
+export interface PaperPosition {
+  id: string; symbol: string; market: string; side: Side; type: PaperOrderType; qty: number; lots: number | null
+  /** target null: its strategy has none, so its own exits or the stop close it */
+  entry: number; entry_fee: number; opened: number; stop: number; target: number | null; risk: number; currency: string | null
+  /** D-128: set when the trade follows its strategy's own exits; missing or null on every other trade */
+  exits?: { tf: string } | null
+  parts?: { t: number; price: number; qty: number }[]; qty0?: number; booked?: { pnl: number }
+  /** the stop and target at the fill, before any was moved; missing on the oldest rows */
+  init?: { stop: number; target: number | null }
+  /** set once Close is pressed: the exit fills at the next bar's open */
+  closing: number | null; last: number | null; upnl: number | null; r: number | null
+  /** D-108: leverage, the margin it ties up and the liquidation price (null at 1×); missing on older positions */
+  leverage?: number; margin?: number; liquidation?: number | null
+  setup?: PaperSetup | null
+}
+export type PaperReason = 'stop' | 'target' | 'manual' | 'exit_rule' | 'early_profit' | 'time_stop' | 'soft_time_stop'
+export interface PaperTrade extends Omit<PaperPosition, 'closing' | 'last' | 'upnl'> {
+  exit: number; exit_fee: number; funding: number; closed: number; reason: PaperReason; pnl: number
+}
+export interface PaperAccount {
+  start: number; realized: number; peak: number; equity: number; open_pnl: number; trades: number; wins: number; currency: string | null
+}
+export interface PaperBook {
+  as_of: number; accounts: Record<string, PaperAccount>; positions: PaperPosition[]; orders: PaperOrder[]
+  trades: PaperTrade[]; errors: Record<string, string>
+}
+export interface PaperOrderIn {
+  symbol: string; side: Side; type: PaperOrderType; price: number | null; stop: number; target: number
+  leverage?: number | null // crypto, forex, commodities; null = the highest whose liquidation sits past the stop
+}
+export interface PaperCheck { id: string; label: string; pass: boolean; value: unknown; limit: unknown }
+export interface PaperPlaced { ok: boolean; order: PaperOrder | null; checks: PaperCheck[] }
+/** POST /api/paper/setups: the Screener's Paper buttons. Every price comes from the saved scan on the server. */
+export interface SetupKey { symbol: string; spec: string; side: Side; order?: 'market' | 'limit' }
+/** `type`: the order it became. `stop`: the strategy enters on a buy stop, waiting at `price` (D-165). */
+export interface PaperSetupResult extends SetupKey { ok: boolean; error: string | null; refused: PaperCheck[]; type?: 'market' | 'limit' | 'stop'; price?: number | null }
+
+// GET /api/forward/brief: the paper account's day or week, judged by plain rules (src/edgewise/forwardtest/brief.py)
+export type ForwardPeriod = 'day' | 'week'
+export interface ForwardSetup extends PaperSetup {
+  seen: number; kind: ScanKind | null; strategy_grade: Grade | null; risk: string | null; rr: number | null
+  fired: boolean; met: number; total: number; why: string[] | null; flags: Record<string, boolean> | null
+  /** null: what held at entry is not known */
+  conditions: { name: string; note: string | null; kind: 'rule' | 'confluence'; ok: boolean }[] | null
+  plan: { entry: number | null; stop: number | null; targets: number[] | null; manage: string | null }
+}
+interface ForwardTrade {
+  id: string; symbol: string; market: string; side: Side; qty: number; entry: number; opened: number; currency: string | null
+  order?: 'market' | 'limit' // missing in briefs saved before D-123, like the other fields marked D-123
+  leverage: number | null; stop: number; target: number | null; first_stop: number; first_target: number | null; risk: number
+  rr: number | null; setup: ForwardSetup | null; why: string; crowd: number; late_r: number | null
+  best_r: number | null; worst_r: number | null; r: number | null; pnl: number | null; held: number
+  /** trades from before D-128: the strategy's exit steps the price reached, which paper did not take */
+  steps: string | null
+  managed?: boolean; parts?: { t: number; price: number; qty: number }[] // D-128
+}
+export type ForwardStatus = 'No price' | 'Overdue' | 'Near stop' | 'Near target' | 'Gave back' | 'Working' | 'Losing' | 'Flat'
+export interface ForwardOpen extends ForwardTrade { last: number | null; limit: number | null; status: ForwardStatus; advice: string }
+export interface ForwardClosed extends ForwardTrade {
+  exit: number; closed: number; reason: PaperReason; pnl: number; cost_r: number | null
+  review: { causes: string[]; wrong: string[]; improve: string[]; conclusion: string } | null
+}
+/** How a strategy's Screener limit orders ended. per_order_r counts each unfilled one as 0R (cancelled ones are left out).
+ *  dropped: the forward bot cancelled it because its plan left the scan; counted as unfilled. Missing before 2026-12-04. */
+export interface ForwardFills {
+  filled: number; expired: number; target: number; cancelled: number; dropped?: number; fill_pct: number | null; per_order_r: number | null
+}
+export interface ForwardUnfilled {
+  id: string; symbol: string; market: string; side: Side; price: number; stop: number; target: number
+  created: number; ended: number; reason: 'expired' | 'target' | 'cancelled' | 'dropped'; strategy: string | null; level: string | null
+}
+export interface ForwardStrategy {
+  order?: 'market' | 'limit'; fills?: ForwardFills | null; levels_only?: boolean // D-123
+  /** a strategy entered on a buy stop: how many of its orders filled (target is always 0 here) */
+  stop_fills?: ForwardFills | null
+  spec: string; name: string; market: string; tf: string; grade: Grade | null; exists: boolean; status: string | null
+  retired: boolean; status_note: string | null; summary: string | null
+  closed: number; wins: number; losses: number; win_pct: number | null; net_r: number; avg_r: number | null
+  profit_factor: number | null; days: number; open: number; open_r: number
+  backtest: { id: string; symbol: string; tf: string; expectancy_r: number; trades: number; grade: Grade | null } | null
+  verdict: 'waiting' | 'losing' | 'early' | 'below_backtest' | 'no_backtest' | 'passed'
+  why: string; causes: { id: string; text: string; n: number; fix: string }[]
+  /** what the Strategy Lab is told; only when the strategy keeps losing or trails its backtest */
+  request: string | null
+}
+export interface ForwardBrief {
+  period: ForwardPeriod; key: string; start: number; end: number; as_of: number; made: number; final: boolean; timezone: string
+  headline: string; attention: string[]
+  summary: {
+    closed: number; wins: number; losses: number; win_pct: number | null; net_r: number; avg_r: number | null
+    profit_factor: number | null; open: number; open_r: number; opened: number
+    money: { market: string; currency: string | null; start: number; equity: number; open_pnl: number; pnl: number }[]
+  }
+  days: { day: string; r: number | null }[]
+  strategies: ForwardStrategy[]; open: ForwardOpen[]; closed: ForwardClosed[]; errors: Record<string, string>
+  unfilled?: ForwardUnfilled[] // D-123: limit orders that ended unfilled in this period
+  rules: { losing_trades: number; losing_days: number }
+}
+export interface ForwardList {
+  briefs: { period: ForwardPeriod; key: string; start: number; end: number; closed: number; net_r: number; open: number }[]
+  current: Record<ForwardPeriod, string>
+}
+// GET /api/screener/movers: the pump bot's live list of fast crypto movers (src/edgewise/backtest/pumps.py)
+export interface MoverRow {
+  symbol: string; venues?: Venue[] | null; price: number; chg_1h: number | null; chg_24h: number | null; rvol_1h: number | null
+  vlt_1h: number | null; funding_h: number | null; oi_chg_1h: number | null; value_24h: number | null
+  stage: 'early' | 'extended' | 'dumping' | 'quiet'; bias: 'long' | 'short' | null; why: string
+}
+export interface Movers { as_of: string; venue: VenueScope; rows: MoverRow[]; rules: string }
+/** The scan popup's Today view (src/edgewise/screener/today.py): today's scans and every setup they matched. */
+export interface TodayRow {
+  size_test?: SizeTest | null
+  symbol: string
+  venues?: Venue[] | null
+  watch_only?: boolean
+  name: string
+  side: Side
+  strategy: string
+  spec: string
+  strategy_grade: Grade | null
+  tf: string
+  fired: boolean // at its last sighting
+  ever_fired: boolean
+  met: number
+  total: number
+  grade: Grade
+  risk: string
+  rr: number | null
+  plan: { entry: number | null; stop: number | null; targets: number[] }
+  first: number // unix seconds
+  last: number
+  times: number // scans that listed it today
+  listed_now: boolean // in the newest scan
+}
+
+export interface ScanToday {
+  day: string
+  timezone: string
+  runs: { t: number; job_id: string; strategies: string[]; matches: number; partial: boolean }[]
+  rows: TodayRow[]
+}
+
+/** Setup Watch (src/edgewise/screener/watch.py): a new setup found by the background scan, shown in the bell. */
+export interface SetupNote {
+  id: string
+  type: 'setup'
+  time: number // unix seconds
+  scan: string // 'idx:swing', 'crypto:intraday:binance', …
+  market: ScreenerGroup
+  kind: ScanKind
+  venue: VenueScope | null
+  symbol: string
+  name: string
+  side: Side
+  strategy: string
+  spec: string
+  tf: string
+  fired: boolean
+  met: number
+  total: number
+  grade: Grade
+  risk: string
+  rr: number | null
+  strategy_grade: Grade | null
+  entry: number | null
+  stop: number | null
+  target: number | null
+  targets: number[]
+  read: boolean
+}
+
+export interface WatchSettings {
+  enabled: boolean
+  scans: Record<string, boolean>
+  min_grade: 'A' | 'B' | 'C' | 'D'
+  fired_only: boolean
+  sides: Side[]
+  max_per_scan: number
+}
+
+export interface WatchFeed {
+  items: SetupNote[]
+  unread: number
+  settings: WatchSettings
+  status: Record<string, { started: number | null; finished: number | null; job_id: string | null; error: string | null; found: number | null }>
+  scans: string[]
+}
+
+export interface ScanJob {
+  job_id: string; market: ScreenerGroup; kind: ScanKind; venue: VenueScope | null
+  status: 'queued' | 'running' | 'done' | 'error'; started: number; finished?: number; error?: string
+  progress: { done: number; total: number; stage: string }; result?: ScanResult
+}
 export interface QuickFilter { id: string; label: string; field: string; op: '>=' | '<=' | '>' | '<'; value: number; abs?: boolean; sort: string }
-export type ScreenRow = Record<string, number | string | null> & { symbol: string; last: number; spark: number[] }
+export type ScreenRow = Record<string, number | string | null> & { symbol: string; last: number; spark: number[]; venues?: Venue[] }
 export interface ScreenTable {
-  group: ScreenerGroup; venue?: Venue; market?: string; source: string; universe: number; as_of: string
+  group: ScreenerGroup; venue?: VenueScope; listed?: Partial<Record<Venue, number>>; missing_venues?: Venue[]; market?: string; source: string; universe: number; as_of: string
   rows: ScreenRow[]; quick_filters: QuickFilter[]; stale: boolean; error: string | null
   missing?: string[]; behind?: string[]; session?: number
   /** stocks: time of the newest 1-minute bar in the table (Yahoo, about 10 min behind for IDX), unix s */
@@ -589,17 +899,47 @@ export interface BriefCandle { t: number; o: number; h: number; l: number; c: nu
 export interface BriefPlan { kind: BriefKind; ref: number; atr: number; tick: number; stop_dist: number; target_dist: number; entry: number; stop: number; target: number; rr: number; max_days: number
   // take-profit levels, nearest first; the last one sells everything left. Absent on briefs saved before 2026-11-25
   targets?: BriefTarget[]; rr_blended?: number; target_from?: string }
-export interface BriefTarget { label: string; price: number; gain_pct: number; r: number; lots: number | null; share: number; full_exit: boolean }
+export interface BriefTarget { label: string; price: number; gain_pct: number; r: number; lots: number | null; share: number; full_exit: boolean
+  /** How often and how fast this strategy's backtest trades reached the level (backtest/timing.py); null without data. */
+  timing?: { level_r: number; hit_pct: number; median_days: number | null; p25_days: number | null; p75_days: number | null; n: number } | null }
 /** The strategy a pick came from, with the out-of-sample evidence behind its grade. */
 export interface BriefPickStrategy { spec: string; name: string; tf: string; grade: Grade | null; score: number | null
   tested_on: string | null; oos_trades: number | null; oos_expectancy_r: number | null; oos_profit_factor: number | null }
-export interface BriefStrategyRow extends BriefPickStrategy { kind: BriefKind; eligible: boolean; why: string }
+export interface BriefStrategyRow extends BriefPickStrategy {
+  kind: BriefKind; eligible: boolean; why: string
+  /** This session's scan: stocks checked, setups fired, and the entry rule the fewest stocks met. Absent on older briefs. */
+  today?: { scanned: number; fired: number; rule: string | null; pass: number | null }
+}
 export interface BriefPick {
   symbol: string; ticker: string; name: string; kind: BriefKind; plan: BriefPlan; hold: string
   lots: number | null; position_value: number | null; loss_at_stop: number | null
   risk_ok: boolean; risk_checks: { label: string; pass: boolean }[]
-  tier: BriefTier; flow_label: string; thesis: string; against: string
+  tier: BriefTier | 'not liquid'; flow_label: string; thesis: string; against: string
   strategy?: BriefPickStrategy; confluence?: number | null; invalidation?: string // absent on briefs saved before 2026-11-25
+  // from 2026-11-28: the trade's own grade and risk (screener/tradegrade.py), conditions met, and the stop management
+  trade_grade?: Grade; trade_score?: number; risk?: string; trade_why?: string; conditions_met_pct?: number | null
+  manage?: string | null
+  // from 2026-11-29 (D-113): picked by the Screener's scan. `fired` false = still setting up; `chart` only on hourly picks
+  fired?: boolean; met?: number; total?: number; chart?: BriefPickChart; analysis?: BriefPickAnalysis
+  // from 2026-12-05 (D-159): the stock's fundamental read, live brief only; `error` when Yahoo has no statements
+  fundamentals?: BriefFundamentals | { error: string }
+}
+type Tone = 'good' | 'warn' | 'bad' | 'neutral'
+/** research/fundamental.py: is the company strong, and what its record says about the next months and years. */
+export interface BriefFundamentals {
+  answer: 'Yes' | 'Partly' | 'No' | 'Not enough data'; tone: Tone; score: number | null; summary: string
+  outlook: { horizon: string; label: string; tone: Tone; text: string }[]
+  tiles: { label: string; value: string; note: string }[]
+  dims: { name: string; score: number; why: string }[]
+  flags: string[]; events: { date: string; title: string }[]
+  as_of: string | null; currency: string; rules: string; note: string; sources: string[]; errors: string[]
+}
+/** An hourly pick's own chart, in Jakarta time. A daily pick uses its stock page's chart. */
+export type BriefPickChart = Pick<BriefStock, 'candles' | 'ma20_line' | 'ma50_line' | 'ma200_line' | 'tick' | 'drawings' | 'supports' | 'resistances'>
+/** The computed reading of a pick (brief/analysis.py): no AI, closed bars only. */
+export interface BriefPickAnalysis {
+  verdict: string; needs: string[]; optional: string[]; wrong: string[]; do: string; bar: 'hourly' | 'daily'
+  reads: { label: string; tone: 'up' | 'dn' | null; text: string }[]
 }
 export interface BriefStock {
   symbol: string; ticker: string; name: string; close: number; change_pct: number; rvol: number | null
@@ -608,8 +948,10 @@ export interface BriefStock {
   tier: BriefTier | 'not liquid'; supports: BriefLevel[]; resistances: BriefLevel[]; base_swing: { low: number; high: number } | null
   view: string; strategy: string; flow_note: string
   foreign_net?: number | null; foreign_net_5d?: number // rupiah, a proxy (foreign shares x close); only with the exchange's data
-  candles: BriefCandle[]; ma20_line: (number | null)[]; ma50_line: (number | null)[]; tick: number
-  drawings: TvShape[] // painted by chart/tvdrawings.ts: levels, fib, trend line, XABCD, position box
+  candles: BriefCandle[]; ma20_line: (number | null)[]; ma50_line: (number | null)[]; ma200_line?: (number | null)[]; tick: number
+  // painted by chart/tvdrawings.ts. `layer`: levels (rays, position box), fib, structure, trend, patterns. Briefs saved
+  // before 2026-11-28 carry 130 bars, no layers and no MA200.
+  drawings: (TvShape & { layer?: string })[]
 }
 export interface BriefTradeStats {
   listed?: number; trades?: number; unfilled?: number; win_rate?: number; avg_ret_pct?: number; median_ret_pct?: number
@@ -645,7 +987,8 @@ export interface Brief {
     behaviour?: { regime: string; hurst: number | null; returns_autocorr: boolean; lb_p: number; vol_clusters: boolean; excess_kurtosis: number; vol20_pct: number; vol_rank_pct: number | null; vol_state: "high" | "normal" | "low" | null; sessions: number } | null
     range_next: Record<string, number | null> // low50, high50, low80, high80: bounds for the next session
     up_rate_all: number | null; up_rate_sessions: number
-    candles: BriefCandle[]; ma20_line: (number | null)[]; ma50_line: (number | null)[]
+    candles: BriefCandle[]; ma20_line: (number | null)[]; ma50_line: (number | null)[]; ma200_line?: (number | null)[]
+    drawings?: (TvShape & { layer?: string })[] // fib, structure, trend, patterns (not in briefs saved before 2026-11-28)
   }
   morning_check: { if: string; sessions: number; up_rate: number | null; avg_move_pct: number | null }[]
   night_known: { spx_pct: number; bar_date: string } | null // the US session after this brief, once it has closed
@@ -664,7 +1007,7 @@ export interface Brief {
   story?: BriefStory | null
   picks: Record<BriefKind, BriefPick[]>; risk_map: Record<BriefTier, string[]>; stocks: BriefStock[]
   /** Which strategies may feed the picks (grade `min_grade` or better) and why there are none when there are none. */
-  pick_rules?: { min_grade: Grade; note: string; strategies: BriefStrategyRow[]; max: Record<BriefKind, number> }
+  pick_rules?: { source?: 'screener' | 'strategies'; min_grade: Grade; note: string; strategies: BriefStrategyRow[]; max: Record<BriefKind, number> }
   scorecard: BriefScorecard | null; headlines: { title: string; url: string; source: string; published: number | null }[]
   // the forward test: picks from briefs written before the next open, scored on the bars that came after
   live?: { briefs: number; picks: number; resolved: number; by_kind: Partial<Record<BriefKind, BriefTradeStats>>
@@ -706,11 +1049,13 @@ export interface StockAction { date: string; title: string; kind: string; note?:
 export interface StockLinkSide { days: number; ihsg_avg_pct: number; stock_avg_pct: number; same_way: number }
 export interface StockAnalysis {
   symbol: string; ticker: string; name: string; as_of: string; built_at: string; stale: boolean; errors: string[]; sources: string[]
+  /** the concept library read on the last closed bar (absent on analyses saved before 2026-12-05) */
+  concepts?: ConceptTable | null
   /** How the stock moved with the IHSG over the last 250 sessions (absent on analyses saved before 2026-11-26). */
   /** time-series tests on the stock's own closes (research/stock.py statistics); null under 250 sessions */
   statistics?: { from: string; sessions: number; regime: QuantDiagnostics['regime']; hurst: number | null; vr: QuantDiagnostics['vr']
     lb_returns: QuantDiagnostics['lb_returns']; lb_squared: QuantDiagnostics['lb_squared']; jb: QuantDiagnostics['jb']
-    readings: QuantDiagnostics['readings']; fits: string; flat_share: number; stale_warning: boolean } | null
+    readings: QuantDiagnostics['readings']; fits?: string; flat_share: number; stale_warning: boolean } | null
   market_link?: { sessions: number; beta: number; corr: number; r2: number; own_noise_pct: number; per_1pct: number; from: string
     ihsg_down: StockLinkSide | null; ihsg_up: StockLinkSide | null } | null
   summary: { bias: string; tone: PackTone; score: number | null; max: number | null; insights: { title: string; text: string; tone: PackTone }[]
@@ -763,16 +1108,173 @@ export interface ResearchPack {
   chart: { symbol: string; tf: string; levels: { label: string; price: number; kind: PackLevel['kind'] }[] }
 }
 
+/** GET/POST /api/crypto-brief (src/edgewise/brief/crypto.py): is Bitcoin bull or bear, and are alts. A vote of null means the check had no data: it is not neutral. */
+export type CryptoVote = 'bull' | 'bear' | 'neutral' | null
+export interface CryptoCheck { id: string; label: string; vote: CryptoVote; value: string; why: string }
+export interface CryptoGroup { id: string; label: string; vote: CryptoVote; checks: CryptoCheck[] }
+export interface CryptoEvidenceRow {
+  period: string; verdict: 'bull' | 'bear' | 'mixed'; days: number; runs: number
+  next_7d_pct: number | null; up_7d_pct: number | null; next_30d_pct: number | null; up_30d_pct: number | null
+}
+export interface CryptoSide {
+  verdict: 'bull' | 'bear' | 'mixed' | null; lean: 'bull' | 'bear' | null; net: number; groups_voting: number
+  price: number | null; change_30d_pct: number | null; groups: CryptoGroup[]
+  against: string[]; flips: string[]; since: string | null
+  evidence: { result: string; note: string; rows: CryptoEvidenceRow[] } | null
+}
+/** One hour ahead: the chance its close is above the last one, and 10% to 90% ranges in % from the last close. */
+export interface CryptoHour {
+  h: number; p_up: number; call: 'up' | 'down' | null
+  close: [number, number]; high?: [number, number]; low?: [number, number] // high and low: Bitcoin only
+  test: { hit: number; rule_hit: number; hit_2026: number; rule_hit_2026: number }
+}
+export interface CryptoRecord { n: number; hit_pct: number; calls: number; calls_hit_pct: number | null; band_pct: number }
+export interface CryptoForecast {
+  as_of: number; price: number; trained_to: string
+  candles: [number, number, number, number, number][] // time, open, high, low, close
+  sides: Partial<Record<'btc' | 'alts', { hours: CryptoHour[]; record: CryptoRecord | null }>>
+}
+export interface CryptoBrief {
+  key: string; made_at: number; bar: string; live: boolean; headline: string
+  /** the close it was made from, and the next hours (hourly briefs only); missing on briefs saved before 2026-12-01 */
+  as_of?: number; forecast?: CryptoForecast | null
+  btc: CryptoSide; alts: CryptoSide; sources: string[]; errors: string[]
+}
+export interface CryptoBriefAnswer { brief: CryptoBrief | null; keys: { key: string; made_at: number; live: boolean }[] }
+
+/** GET/PUT /api/forward-bot?market= (src/edgewise/forwardtest): a market's paper bot that scans, lets an agent pick, and
+ * places paper orders. crypto (D-124) or idx (D-163, the ledger's IDX account). */
+export type BotMarket = 'crypto' | 'idx'
+
+/** GET /api/onchain: the Insider screen (src/edgewise/data/onchain, free public sources, no AI). */
+export interface OnchainSide { addr: string | null; owner: string | null; kind: string | null; learned: boolean; n: number; times: number }
+export interface OnchainMove {
+  chain: 'btc' | 'eth'; asset: string; id: string; log?: number | null; seen: number; status: 'observed' | 'confirmed'
+  block: number | null; amount: number; usd: number | null; from: OnchainSide; to: OnchainSide; shape: string
+  flow: 'to exchange' | 'from exchange' | 'exchange to exchange' | 'internal' | null; ex_in: number; ex_out: number; risk: string | null
+}
+export interface OnchainSource { id: string; name: string; via: string; status: 'idle' | 'connecting' | 'live' | 'down'; last: number | null; note: string | null; count: number }
+export interface SmartCoin { coin: string; long_usd: number; short_usd: number; n_long: number; n_short: number; net_usd: number }
+export interface SmartPosition { coin: string; side: 'long' | 'short'; usd: number; entry: number; upnl: number; lev: number | null; liq: number | null; rank: number; addr: string; name: string | null }
+export interface SmartEvent { asset: string; kind: 'opened' | 'closed' | 'flipped' | 'added' | 'cut'; side: 'long' | 'short'; usd: number; rank: number; addr: string; name: string | null; seen: number }
+export interface CrowdRow { coin: string; top_long: number | null; top_long_day: number | null; accounts_long: number | null; accounts_long_day: number | null; taker: number | null; at: number | null }
+export interface StableRow { symbol: string; supply: number; d1: number; d7: number }
+export interface OnchainFlow { in: number; out: number; net: number; moved: number; labelled: number; n: number }
+export interface Onchain {
+  watching: boolean; now: number; sources: OnchainSource[]; price: Record<string, number>
+  blocks: { height: number; id: string; time: number | null; txs: number | null; pool: string | null }[]
+  btc: OnchainMove[]; eth: OnchainMove[]; counts: { btc: number; eth: number }; flows: Record<string, OnchainFlow>
+  smart: { at: number; traders: number; coins: SmartCoin[]; biggest: SmartPosition[]; net_usd: number } | null
+  smart_events: SmartEvent[]; crowd: CrowdRow[] | null; stables: { assets: StableRow[]; total: StableRow } | null
+  core: { desks: { id: string; name: string; events: number }[]; assets: { id: string; events: number }[]; links: { desk: string; asset: string; n: number }[] }
+  labels: { wallets: number; kinds: Record<string, number>; learned: number; commit: string | null; fetched: string | null; packs: number }
+  config: { btc_min: number; usd_min: number; watch_minutes: number; keep_hours: number }
+}
+export type BotKind = 'intraday' | 'swing'
+export type BotStage = 'paused' | 'waiting' | 'scanning' | 'picking' | 'placing'
+export type BotSizeTier = 'high' | 'medium' | 'low'
+export interface BotPick {
+  symbol: string; side: Side; kind: string; strategy: string; strategy_grade: string | null; tf: string; watch_only: boolean
+  rr: number | null; confluence: number; confluence_of: number; points: { label: string; ok: boolean }[]
+  confidence: BotSizeTier; size: BotSizeTier; risk_pct: number; why: string; against: string; ok: boolean; error: string | null
+  /** limit: an untested limit plan with no strategy, waiting at `price` (D-133); missing on picks from before it */
+  order?: 'market' | 'limit'; price?: number | null
+}
+/** What one of a check's scans did: only `kind` and `error` when it failed. `dropped`: why setups were left out, with counts. */
+export interface BotScan {
+  kind: string; error?: string; scanned?: number | null; universe?: number | null; strategies?: number; fired?: number; offered?: number
+  dropped?: Record<string, number>; plans?: number; plans_offered?: number
+}
+/** A limit order the bot cancelled because its plan left this check's scan; ok false: it filled or ran out first. */
+export interface BotCancel { symbol: string; side: Side; kind: string; price: number; ok: boolean; error: string | null }
+export interface BotRunRow {
+  id: string; started: number; finished: number | null; kinds: string[]; found: number; candidates: number
+  market: { btc: string | null; alts: string | null; key: string } | null
+  note: string | null; error: string | null; picks: BotPick[]; scans?: BotScan[]; cancelled?: BotCancel[]
+}
+export interface ForwardBotState {
+  market: BotMarket; running: boolean; every_min: 30 | 60; kinds: string[]; stage: BotStage; stage_note: string | null; next_at: number | null
+  ai: { model: string; calls_per_day: number; calls_today: number; cost_today_usd: number | null }
+  sizes: { high: number; medium: number; low: number; cap: number }
+  open: { positions: number; orders: number; risk_pct: number | null }
+  runs: BotRunRow[]
+}
+export interface ForwardBotPatch { running?: boolean; every_min?: 30 | 60; kinds?: BotKind[] }
+
 export class ApiError extends Error {
   // `errors`: the list some routes add (an agent-file save names each registry error it would cause)
   constructor(message: string, readonly status: number, readonly errors: string[] = []) { super(message) }
 }
 
-async function request<T>(path: string, init?: RequestInit): Promise<T> {
+/** Stock analysis builds took 4-11 s, and 28 s beside the Brief's other first-load requests (measured 2026-12-04);
+ *  one stuck API worker took over 4 minutes, so the tab stops waiting here and offers Try again. */
+// The concept spine (src/edgewise/research/concepts.py): one row per idea in config/concepts.yaml, read on the last
+// closed bar and joined to what was measured for it in this market. On the stock and coin analysis pages.
+export interface ConceptRow {
+  id: string; name: string; note: string | null
+  states: { state: string; side: 'long' | 'short' | null; on: boolean | null; why?: string }[]
+  active: string[]; sides: ('long' | 'short')[]
+  /** what the vault notes state for this idea in this market, quoted word for word (config/evidence.yaml);
+   *  several results that disagree give `mixed`, and `rows` keeps each one */
+  evidence: (MeasuredRow & { rows: MeasuredRow[] }) | null
+  strategies: { spec: string; name: string; status: string; grade: Grade | null; oos_trades: number | null
+    oos_expectancy_r: number | null; tested_on: string | null; fired: boolean | null }[]
+  /** strategies still running / retired or rejected; `best_grade` counts the running ones only */
+  live: number; dropped: number; best_grade: Grade | null
+}
+/** One quoted result. `note` is the concept note it belongs to, `source` the vault note that holds the quote. */
+export interface MeasuredRow { verdict: 'holds' | 'fails' | 'mixed' | 'untested'; note: string; quote: string
+  basis: 'measured' | 'literature'; source: string }
+export interface ConceptTable { market: Market; rows: ConceptRow[]; headline: string | null; warnings: string[]
+  /** results for this market that are about no library concept (anomalies, macro, exits, sizing) */
+  also: MeasuredRow[]
+  counts: { concepts: number; active: number; active_failed: number; active_backed: number }; note: string }
+
+// GET /api/coin/analysis: one Binance or Bybit coin (src/edgewise/research/coin.py). Free public data, no AI.
+export interface CoinSetupRow { spec: string; name: string; tf: string; grade: Grade | null; eligible: boolean; oos_trades: number | null
+  oos_expectancy_r: number | null; tested_on: string | null; fired: boolean | null; fired_long: boolean | null; fired_short: boolean | null; error: string | null }
+export interface CoinPlan { strategy: { name: string; grade: Grade | null; spec: string }; side: 'long' | 'short'; entry: number; stop: number
+  target: number | null; rr: number | null }
+export interface CoinAnalysis {
+  symbol: string; as_of: string; built_at: string; errors: string[]; sources: string[]
+  summary: StockAnalysis['summary']
+  performance: { rows: { period: string; change_pct: number; low: number; low_date: string; high: number; high_date: string }[]
+    last: number; listed_days: number; from_52w_high_pct: number; from_52w_low_pct: number }
+  statistics: StockAnalysis['statistics']
+  /** null when the coin has no Binance perpetual; a single figure is null when its source has no row */
+  derivatives: { funding_7d_pct_8h: number | null; funding_rank_180: number | null; basis_1d_pct: number | null
+    taker_buy_share: number | null; funding_yearly_pct: number | null; note: string } | null
+  market: { btc_above_200d: boolean; btc_above_50d: boolean | null; note: string } | null
+  setups: { min_grade: Grade; strategies: CoinSetupRow[]; plans: CoinPlan[]; retired: number; note: string }
+  concepts: ConceptTable | null
+  pack: ResearchPack | null
+}
+
+// GET /api/avgdown: average-down maths for one losing long (src/edgewise/portfolio/average_down.py). Advice only.
+export interface AvgDownStage { n: number; pct: number; trigger: string; state: string; lots: number; shares: number; value: number
+  avg_after: number; breakeven_after: number; loss_at_cancel_after: number | null; loss_at_cancel_after_pct_equity: number | null
+  tranche: { reward_risk: number | null; needs_hit_rate: number | null } | null }
+export interface AvgDown {
+  symbol: string; market: Market; currency: string; lot_size: number; move: string; why: string[]; not_checked: string[]
+  position: { shares: number; lots: number; avg: number; cost: number; price: number; value: number; pnl: number; pnl_pct: number
+    recovery_gain_pct: number; breakeven: number; rebound_to_breakeven_pct: number; cancel: number | null
+    loss_at_cancel: number | null; loss_at_cancel_pct_equity: number | null; breakeven_odds_no_edge: number | null }
+  checks: { id: string; label: string; pass: boolean | null; value: number | string | null; limit: number | string | null }[]
+  stages: AvgDownStage[]; targets: number[]
+  bar: { date: string; close: number; below_high_52w_pct: number; return_6m_pct: number | null; above_sma20: boolean
+    above_sma200: boolean | null; next_session_floor?: number }
+}
+export interface AvgDownAsk { avg: number; size: number; unit: 'lots' | 'shares'; cancel?: number; equity?: number; stages: string[]; targets: number[] }
+
+export const STOCK_WAIT_S = 90
+
+export async function request<T>(path: string, init?: RequestInit): Promise<T> {
   let res: Response
   try {
     res = await fetch(path, init)
-  } catch {
+  } catch (e) {
+    if (e instanceof DOMException && e.name === 'TimeoutError') // a caller's AbortSignal.timeout ran out
+      throw new ApiError('The backend gave no answer in time; it may be stuck. Try again, or restart it (`make api`, or reopen the app).', 0)
     throw new ApiError('The backend is not answering. Start it with `make api`, or reopen the app.', 0)
   }
   if (!res.ok) {
@@ -817,8 +1319,8 @@ const post = <T,>(path: string, body: unknown) =>
 export const api = {
   meta: () => request<Meta>('/api/meta'),
   /** `end` (unix s, exclusive) asks for the bars before it: scrolling back past the loaded window. */
-  candles: (symbol: string, tf: string, bars = 500, end?: number) =>
-    request<Candles>(`/api/candles?symbol=${encodeURIComponent(symbol)}&tf=${tf}&bars=${bars}${end === undefined ? '' : `&end=${end}`}`),
+  candles: (symbol: string, tf: string, bars = 500, end?: number, init?: RequestInit) =>
+    request<Candles>(`/api/candles?symbol=${encodeURIComponent(symbol)}&tf=${tf}&bars=${bars}${end === undefined ? '' : `&end=${end}`}`, init),
   structureMap: (symbol: string, tf: string, bars = 1000) =>
     request<StructureMap>(`/api/structure-map?symbol=${encodeURIComponent(symbol)}&tf=${tf}&bars=${bars}`),
   quotes: (symbols: string[]) =>
@@ -838,6 +1340,7 @@ export const api = {
     meta: () => request<QuantMeta>('/api/quant/meta'),
     distribution: (asset: string) => request<QuantDistribution>(`/api/quant/distribution?asset=${encodeURIComponent(asset)}`),
     returns: () => request<QuantReturns>('/api/quant/returns'),
+    worldMarkets: () => request<QuantWorldMarkets>('/api/quant/world-markets'),
     seasonality: (asset: string, years: number) =>
       request<QuantSeasonality>(`/api/quant/seasonality?asset=${encodeURIComponent(asset)}&years=${years}`),
     cot: () => request<CotSummary>('/api/quant/cot'),
@@ -855,6 +1358,10 @@ export const api = {
     heston: (asset: string) => request<QuantHeston>(`/api/quant/heston?asset=${encodeURIComponent(asset)}`),
     models: (asset: string) => request<QuantModels>(`/api/quant/models?asset=${encodeURIComponent(asset)}`),
     meanrev: (index: string) => request<QuantMeanRev>(`/api/quant/meanrev?index=${encodeURIComponent(index)}`),
+    risk: (asset: string) => request<QuantRisk>(`/api/quant/risk?asset=${encodeURIComponent(asset)}`),
+    pair: (key: string) => request<QuantPair>(`/api/quant/pair?pair=${encodeURIComponent(key)}`),
+    credit: () => request<QuantCredit>('/api/quant/credit'),
+    sentiment: () => request<QuantSentiment>('/api/quant/sentiment'),
     diagnostics: (asset: string) => request<QuantDiagnostics>(`/api/quant/diagnostics?asset=${encodeURIComponent(asset)}`),
     coint: (symbols: string, years: number) => request<QuantCoint>(`/api/quant/coint?symbols=${encodeURIComponent(symbols)}&years=${years}`),
     macro: () => request<QuantMacro>('/api/quant/macro'),
@@ -896,6 +1403,27 @@ export const api = {
     request<MonteCarlo>(`/api/backtests/batch/${encodeURIComponent(id)}/monte-carlo?${mcQuery(o)}`),
   batchJobs: () => request<{ jobs: BatchListRow[] }>('/api/backtests/batch'),
   plan: (body: PlanRequest) => post<Plan>('/api/plan', body),
+  // reads took 2.9 s warm and 6.2 s cold (27 s before ccxt_client loaded each venue once, 2026-12-04); a read that never
+  // answered kept the panel, the chart's paper lines and the Screener's Paper buttons empty, as they share one request
+  paper: () => request<PaperBook>('/api/paper', { signal: AbortSignal.timeout(60_000) }),
+  paperSetups: (items: SetupKey[], job_id: string | null) => post<{ results: PaperSetupResult[] }>('/api/paper/setups', { items, job_id }),
+  forwardBriefs: () => request<ForwardList>('/api/forward/briefs'),
+  forwardBrief: (period: ForwardPeriod, key: string, refresh = false) =>
+    request<ForwardBrief>(`/api/forward/brief?period=${period}&key=${encodeURIComponent(key)}${refresh ? '&refresh=1' : ''}`),
+  paperOrder: (body: PaperOrderIn) => post<PaperPlaced>('/api/paper/orders', body),
+  forwardBot: (market: BotMarket = 'crypto') => request<ForwardBotState>(`/api/forward-bot?market=${market}`),
+  /** watch=false reads without starting the live feeds (the hub's tile) */
+  onchain: (watch = true) => request<Onchain>(`/api/onchain?watch=${watch}`),
+  forwardBotSet: (patch: ForwardBotPatch, market: BotMarket = 'crypto') =>
+    request<ForwardBotState>(`/api/forward-bot?market=${market}`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(patch) }),
+  cryptoBrief: (key?: string) => request<CryptoBriefAnswer>(`/api/crypto-brief${key ? `?key=${encodeURIComponent(key)}` : ''}`),
+  /** Builds a live (provisional) brief now: up to a minute. */
+  cryptoBriefBuild: () => post<CryptoBriefAnswer>('/api/crypto-brief', {}),
+  paperCancel: (id: string) => request<{ ok: boolean }>(`/api/paper/orders/${encodeURIComponent(id)}`, { method: 'DELETE' }),
+  paperClose: (id: string) => post<{ ok: boolean }>(`/api/paper/positions/${encodeURIComponent(id)}/close`, {}),
+  paperReverse: (id: string) => post<PaperPlaced>(`/api/paper/positions/${encodeURIComponent(id)}/reverse`, {}),
+  paperAmend: (id: string, body: { stop?: number; target?: number }) =>
+    request<{ ok: boolean }>(`/api/paper/positions/${encodeURIComponent(id)}`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }),
   bots: () => request<{ bots: Bot[] }>('/api/bots'),
   workflows: () => request<{ workflows: Flow[] }>('/api/workflows'),
   events: () => request<{ now: number; events: UpcomingEvent[]; error: string | null }>('/api/events'),
@@ -918,15 +1446,41 @@ export const api = {
   /** Type-ahead over free lists: Binance USDT pairs, LQ45, S&P 500. */
   symbols: (q: string, limit = 12) =>
     request<{ results: SymbolHit[] }>(`/api/symbols?q=${encodeURIComponent(q)}&limit=${limit}`),
-  screener: (group: ScreenerGroup, venue: Venue) => request<ScreenTable>(`/api/screener?group=${group}&venue=${venue}`),
+  screener: (group: ScreenerGroup) => request<ScreenTable>(`/api/screener?group=${group}`),
+  scanStart: (market: ScreenerGroup, kind: ScanKind) =>
+    post<{ job_id: string }>('/api/screener/scan', { market, kind }),
+  scanGet: (id: string) => request<ScanJob>(`/api/screener/scan/${id}`),
+  cryptoMovers: () => request<Movers>('/api/screener/movers'),
+  scanLatest: (market: ScreenerGroup, kind: ScanKind) =>
+    request<ScanJob | null>(`/api/screener/scan?market=${market}&kind=${kind}`),
+  scanToday: (market: ScreenerGroup, kind: ScanKind, daysAgo = 0) =>
+    request<ScanToday>(`/api/screener/today?market=${market}&kind=${kind}&days_ago=${daysAgo}`),
+  watch: () => request<WatchFeed>('/api/watch'),
+  watchSettings: (patch: Partial<WatchSettings>) => request<WatchSettings>('/api/watch/settings', {
+    method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(patch),
+  }),
+  watchRead: (ids?: string[]) => post<{ marked: number }>('/api/watch/read', { ids: ids ?? null }),
+  watchClear: () => request<{ cleared: boolean }>('/api/watch', { method: 'DELETE' }),
   snapshot: (symbol: string) => request<Snapshot>(`/api/snapshot?symbol=${encodeURIComponent(symbol)}`),
   briefCall: () => request<BriefCall>('/api/brief/call'),
   briefSimulation: (days = 21) => request<BriefSimulation>(`/api/brief/simulation?days=${days}`),
   brief: (date?: string, refresh = false) =>
     request<Brief>(`/api/brief?${date ? `date=${date}&` : ''}${refresh ? 'refresh=1' : ''}`),
   stockAnalysis: (symbol: string, refresh = false) =>
-    request<StockAnalysis>(`/api/stock/analysis?symbol=${encodeURIComponent(symbol)}${refresh ? '&refresh=1' : ''}`),
+    request<StockAnalysis>(`/api/stock/analysis?symbol=${encodeURIComponent(symbol)}${refresh ? '&refresh=1' : ''}`,
+      { signal: AbortSignal.timeout(STOCK_WAIT_S * 1000) }),
   stockList: () => request<{ stocks: { ticker: string; name: string }[] }>('/api/stock/list'),
+  coinAnalysis: (symbol: string, refresh = false) =>
+    request<CoinAnalysis>(`/api/coin/analysis?symbol=${encodeURIComponent(symbol)}${refresh ? '&refresh=1' : ''}`,
+      { signal: AbortSignal.timeout(STOCK_WAIT_S * 1000) }),
+  avgdown: (symbol: string, a: AvgDownAsk) => {
+    const p = new URLSearchParams({ symbol, avg: String(a.avg), [a.unit]: String(a.size) })
+    if (a.cancel != null) p.set('cancel', String(a.cancel))
+    if (a.equity != null) p.set('equity', String(a.equity))
+    a.stages.forEach((s) => p.append('stages', s))
+    a.targets.forEach((x) => p.append('targets', String(x)))
+    return request<AvgDown>(`/api/avgdown?${p}`, { signal: AbortSignal.timeout(STOCK_WAIT_S * 1000) })
+  },
   researchPack: (symbol: string, refresh = false) =>
     request<ResearchPack>(`/api/research/pack?symbol=${encodeURIComponent(symbol)}${refresh ? '&refresh=1' : ''}`),
 }
@@ -946,6 +1500,9 @@ export function fetchCached<T>(key: string, fn: () => Promise<T>): Promise<T> {
   inflight.set(key, p)
   return p
 }
+
+/** Puts an answer we already hold (a PUT or POST result) in the cache, so the screen shows it without another GET. */
+export function setCached<T>(key: string, value: T) { cache.set(key, value) }
 
 export function invalidate(prefix: string) {
   for (const k of cache.keys()) if (k.startsWith(prefix)) cache.delete(k)
@@ -986,6 +1543,7 @@ export function useQuery<T>(key: string | null, fn: () => Promise<T>, refreshMs?
     data: key === null ? undefined : (cache.get(key) as T | undefined),
     error: state.current.error,
     loading: state.current.loading,
-    refresh: () => { if (key !== null) load(key) },
+    // redraw at the start too: a Try again or Refresh click shows its loading state at once, not when the answer lands
+    refresh: () => { if (key !== null) { load(key); bump((n) => n + 1) } },
   }
 }

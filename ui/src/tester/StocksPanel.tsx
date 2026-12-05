@@ -1,25 +1,38 @@
-// IDX stocks / NASDAQ stocks: one strategy over many stocks of one market (the companies, not the IHSG or Nasdaq
-// index), as a swing test on daily bars or an intraday test on hourly bars. Each stock is its own backtest with its
-// market's costs; the table ranks them and the tiles pool them. Each tab offers only its own market's strategies.
+// IDX stocks / NASDAQ stocks / Crypto coins: one strategy over many stocks or coins of one market (the companies, not
+// the IHSG or Nasdaq index), as a swing test on daily bars or an intraday test on hourly bars; a coin runs on its
+// strategy's own bars. Each symbol is its own backtest with its market's costs; the table ranks them and the tiles pool
+// them. Each tab offers only its own market's strategies.
 // No AI: plain backtests.
 import { Play } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { api, ApiError, useQuery, type BatchJob, type BatchListRow, type BatchMode, type BatchRow, type Strategy } from '../api'
 import { Select } from '../components/Select'
-import { Info, Notice } from '../components/ui'
+import { Collapse, Info, Notice } from '../components/ui'
 import { fmtDate, fmtNum, fmtSigned, tickerOf, tone, verdictWord } from '../lib/format'
 import { BatchDetail } from './BatchDetail'
 import { getJobs, setJobs, useJob, useJobs, type StockMarket } from './jobs'
 
-const MARKETS: Record<StockMarket, { name: string; where: string; universes: [id: string, label: string][]; label: string; prefix: string; example: string; rules: string }> = {
+const MARKETS: Record<StockMarket, { name: string; where: string; unit: 'stocks' | 'coins'; universes: [id: string, label: string][]; label: string; prefix: string; example: string; rules: string }> = {
   idx: {
-    name: 'IDX', where: 'Indonesian', universes: [['idx_all', 'All IDX'], ['lq45', 'LQ45']], label: 'LQ45', prefix: 'IDX', example: 'BBRI TLKM ASII',
+    name: 'IDX', where: 'Indonesian', unit: 'stocks', universes: [['idx_all', 'All IDX'], ['lq45', 'LQ45']], label: 'LQ45', prefix: 'IDX', example: 'BBRI TLKM ASII',
     rules: 'Long only (IDX has no short selling). IDX costs: lots of 100 shares, 0.15% to buy, 0.25% to sell, 10 bps slippage, on a Rp100M account. Tick size is not modelled yet: one tick is wider than 10 bps on every LQ45 stock (median 0.43%), so results lean optimistic.',
   },
   us: {
-    name: 'NASDAQ', where: 'Nasdaq-listed', universes: [['ndx100', 'Nasdaq-100']], label: 'Nasdaq-100', prefix: 'NASDAQ', example: 'AAPL NVDA MSFT',
+    name: 'NASDAQ', where: 'Nasdaq-listed', unit: 'stocks', universes: [['ndx100', 'Nasdaq-100']], label: 'Nasdaq-100', prefix: 'NASDAQ', example: 'AAPL NVDA MSFT',
     rules: 'Long only (borrow fees are not modelled). US costs: shares one at a time, no commission, 2 bps slippage, on a $10k account. Hourly bars cover regular hours only.',
   },
+  // every live coin perpetual on Binance or Bybit (data/crypto_universe.perps, about 500 each; Bybit's stock, ETF,
+  // commodity and FX contracts left out), or the Binance top 40 spot pairs
+  crypto: {
+    name: 'Crypto', where: 'Binance and Bybit', unit: 'coins', universes: [['binance_all', 'All Binance'], ['bybit_all', 'All Bybit'], ['binance_top', 'Binance top 40']],
+    label: 'All Binance', prefix: 'BINANCE', example: 'SOLUSDT.P BYBIT:WIFUSDT.P',
+    rules: 'Long and short. Crypto costs: 0.10% a side, slippage 2 bps on BTC and ETH and 10 bps on other coins, perpetual funding 0.01% every 8 hours on every position (a floor: real funding swings and can run far higher on crowded coins), on a 10,000 USDT account. Bars at the strategy\'s own timeframe, 24/7 in UTC. Only coins trading today (survivorship), so longs lean optimistic and shorts pessimistic. All Binance or All Bybit is about 500 coins and takes roughly 5 to 15 minutes.',
+  },
+}
+/** A coin runs on its strategy's own bars, so the setup only sets the start and the holding limits. */
+const CRYPTO_NOTES: Partial<Record<BatchMode, string>> = {
+  swing: 'From 2018 or the coin\'s listing, on the strategy\'s own bars. Held up to 126 days (about 4 months: coins trade every day); from day 105 it exits on the first close in profit. Your minimum: 10% net a trade.',
+  intraday: 'The last 2 years, on the strategy\'s own bars. Held up to 15 days; from day 5 it exits on the first close in profit. Your minimum: 3% net a trade.',
 }
 const MODES: Record<BatchMode, { label: string; note: string }> = {
   swing: { label: 'Swing', note: 'Daily bars from 2018. Held up to 6 months; from 5 months out on the first close in profit. Your minimum: 10% net a trade.' },
@@ -76,7 +89,7 @@ function Results({ job, label, tz, onOpen, onRefresh }: { job: BatchJob; label: 
         <table className="ts-table num">
           <thead>
             <tr>
-              <th scope="col"><button type="button" onClick={() => setSort({ key: 'symbol', desc: sort.key === 'symbol' ? !sort.desc : false })}>Stock</button></th>
+              <th scope="col"><button type="button" onClick={() => setSort({ key: 'symbol', desc: sort.key === 'symbol' ? !sort.desc : false })}>{job.market === 'crypto' ? 'Coin' : 'Stock'}</button></th>
               {COLS.map((c) => (
                 <th key={c.key} scope="col" aria-sort={sort.key === c.key ? (sort.desc ? 'descending' : 'ascending') : undefined}>
                   <button type="button" title={c.title} onClick={() => setSort({ key: c.key, desc: sort.key === c.key ? !sort.desc : true })}>{c.label}</button>
@@ -115,11 +128,11 @@ function Results({ job, label, tz, onOpen, onRefresh }: { job: BatchJob; label: 
       {job.summary && (
         <section className="ts-batch-sum" aria-label="All stocks together">
           {verdict && <p className="ts-batch-verdict">{verdict}</p>}
-          <dl>
-            {SUMMARY.filter(([k]) => typeof s[k] === 'number').map(([k, label, fmt]) => (
-              <div key={k}><dt>{label}{k === 'liquid_expectancy_r' && <Info label="What liquid means">Stocks that trade at least Rp 5 bn a day.</Info>}</dt><dd className={`num ${k.includes('expectancy') ? tone(s[k] as number) : ''}`}>{fmt(s[k] as number)}</dd></div>
+          <div className="tiles">
+            {SUMMARY.filter(([k]) => typeof s[k] === 'number').map(([k, raw, fmt]) => [k, job.market === 'crypto' ? raw.replace('Stocks', 'Coins').replace('stock', 'coin') : raw, fmt] as const).map(([k, label, fmt]) => (
+              <div className="tile" key={k}><span>{label}{k === 'liquid_expectancy_r' && <Info label="What liquid means">Stocks that trade at least Rp 5 bn a day.</Info>}</span><b className={k.includes('expectancy') ? tone(s[k] as number) : ''}>{fmt(s[k] as number)}</b></div>
             ))}
-          </dl>
+          </div>
         </section>
       )}
       <BatchDetail job={job} label={label} tz={tz} ids={ids} onOpen={onOpen} stocks={stocks} stockCount={rows.length} onRefresh={onRefresh} />
@@ -145,7 +158,7 @@ function History({ rows, spec, market, current, tz }: { rows: BatchListRow[]; sp
         <div className="ts-table-wrap">
           <table className="ts-table num">
             <thead><tr>
-              <th scope="col">Run</th>{all && <th scope="col">Strategy</th>}<th scope="col">Stocks</th><th scope="col">Setup</th>
+              <th scope="col">Run</th>{all && <th scope="col">Strategy</th>}<th scope="col">{market === 'crypto' ? 'Coins' : 'Stocks'}</th><th scope="col">Setup</th>
               <th scope="col">Filter</th><th scope="col">Trades</th><th scope="col">Exp. R</th><th scope="col">Gates</th><th scope="col">Verdict</th>
             </tr></thead>
             <tbody>
@@ -195,7 +208,7 @@ export function StocksPanel({ market, strategies, selected, tz, onOpen }: {
   const path = spec ?? (selected?.market === market ? selected.path : own?.[0]?.path) ?? ''
   // the test mode follows the strategy's label (swing, intraday, bagger); it can still be changed by hand
   const kindOfPath = strategies?.find((s) => s.path === path)?.kind
-  useEffect(() => { if (kindOfPath) setMode(kindOfPath) }, [path, kindOfPath])
+  useEffect(() => { if (kindOfPath) setMode(market === 'crypto' && !CRYPTO_NOTES[kindOfPath] ? 'swing' : kindOfPath) }, [path, kindOfPath, market])
   const symbols = custom.split(/[\s,;]+/).map((t) => t.trim().toUpperCase()).filter(Boolean).map((t) => (t.includes(':') ? t : `${m.prefix}:${t}`))
   const startBad = start.trim() !== '' && !/^\d{4}-\d{2}-\d{2}$/.test(start.trim())
   const running = job.data?.status === 'running' || (batch !== null && !job.data && !job.error)
@@ -210,7 +223,7 @@ export function StocksPanel({ market, strategies, selected, tz, onOpen }: {
   }
 
   return (
-    <div className="ts-idx">
+    <div className="ts-idx arrive">
       <form className="ts-idx-form" onSubmit={(e) => { e.preventDefault(); run() }} aria-label={`Backtest across ${m.name} stocks`}>
         <label className="field ts-idx-strat">
           <span>Strategy</span>
@@ -220,12 +233,12 @@ export function StocksPanel({ market, strategies, selected, tz, onOpen }: {
         </label>
         <fieldset className="ts-seg" disabled={running}>
           <legend>Setup</legend>
-          {(Object.keys(MODES) as BatchMode[]).map((m) => (
-            <button key={m} type="button" aria-pressed={mode === m} onClick={() => setMode(m)}>{MODES[m].label}</button>
+          {(Object.keys(MODES) as BatchMode[]).filter((k) => market !== 'crypto' || CRYPTO_NOTES[k]).map((k) => (
+            <button key={k} type="button" aria-pressed={mode === k} onClick={() => setMode(k)}>{MODES[k].label}</button>
           ))}
         </fieldset>
         <fieldset className="ts-seg" disabled={running}>
-          <legend>Stocks</legend>
+          <legend>{m.unit === 'coins' ? 'Coins' : 'Stocks'}</legend>
           {m.universes.map(([id, label]) => (
             <button key={id} type="button" aria-pressed={universe === id} onClick={() => setUniverse(id)}>{label}</button>
           ))}
@@ -244,33 +257,33 @@ export function StocksPanel({ market, strategies, selected, tz, onOpen }: {
         <span className="ts-idx-gowrap">
           <button type="submit" className="btn btn-primary ts-idx-go"
             disabled={!path || running || startBad || (universe === 'custom' && (symbols.length === 0 || symbols.length > 60))}>
-            <Play size={14} strokeWidth={1.6} aria-hidden="true" />{running ? 'Running…' : `Run on ${m.name} stocks`}
+            <Play size={14} strokeWidth={1.6} aria-hidden="true" />{running ? 'Running…' : `Run on ${m.name} ${m.unit}`}
           </button>
           <Info label="What this run assumes">
-            <b>{MODES[mode].label}.</b> {MODES[mode].note}<br />
+            <b>{MODES[mode].label}.</b> {(market === 'crypto' && CRYPTO_NOTES[mode]) || MODES[mode].note}<br />
             {filter === 'clean' ? 'Junk filter on: no entries while a stock is under the minimum price (config/screener.yaml), thinly traded, suspended or in a pump or its dump, judged with the data known that day, and no stocks the pump reviewer called manipulated. ' : 'Junk filter off: every bar of every stock can trade. '}
             {universe === 'idx_all' && 'All IDX is about 840 stocks, illiquid ones included, and takes several minutes; each row shows its value traded a day. '}<br />
             {m.rules}<br />
-            Each stock gets its own backtest with {m.name === 'IDX' ? 'IDX' : 'US'} costs; the table ranks them and the tiles show whether the idea holds across many names, not just one.
+            Each {m.unit === 'coins' ? 'coin' : 'stock'} gets its own backtest with {m.name === 'IDX' ? 'IDX' : m.name === 'Crypto' ? 'crypto' : 'US'} costs; the table ranks them and the tiles show whether the idea holds across many names, not just one.
           </Info>
         </span>
-        {universe === 'custom' && (
-          <label className="field ts-idx-list">
+        <Collapse open={universe === 'custom'} className="ts-idx-list">
+          <label className="field">
             <span>Tickers ({m.example.split(' ').join(', ')}, … up to 60)</span>
             <input className="input" value={custom} placeholder={m.example} disabled={running} onChange={(e) => setCustom(e.target.value)} />
           </label>
-        )}
+        </Collapse>
         {error && <p role="alert" className="ts-err ts-idx-note">{error}</p>}
       </form>
 
       {batch === null ? (
-        <Notice title={`Test a strategy across ${m.where} stocks`}>
+        <Notice title={`Test a strategy across ${m.where} ${m.unit}`}>
           Pick a {m.name} strategy, a setup and {m.label} or your own list, then press Run.
         </Notice>
       ) : job.error && !job.data ? (
         <Notice title="This run did not load">{job.error.message}</Notice>
       ) : !job.data ? <p className="mute ts-note">Starting…</p> : (
-        <section className="ts-batch" aria-label={`${job.data.name} on ${m.name} stocks`}>
+        <section className="ts-batch arrive-fade" aria-label={`${job.data.name} on ${m.name} ${m.unit}`}>
           <header className="ts-batch-head">
             <b>{job.data.name}</b>
             <span className="mute num">{MODES[job.data.mode]?.label ?? job.data.mode} · {job.data.tf} · junk filter {job.data.filter === 'clean' ? 'on' : 'off'} · started {fmtDate(job.data.started, tz, true)}</span>

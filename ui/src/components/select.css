@@ -6,25 +6,27 @@
 .sel[aria-expanded='true'] > svg { transform: rotate(180deg); }
 .sel-value { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
+/* the list is a native popover: it grows in from the trigger and leaves faster through the shared motion in base.css
+   (scale + fade, display and overlay allow-discrete); Select.tsx sets transform-origin to the trigger's side */
 .sel-list {
   position: fixed; inset: auto; margin: 0; padding: 4px 0; overflow-y: auto; max-width: min(480px, calc(100vw - 8px));
   background: var(--raised); color: var(--text-1);
   border: 1px solid var(--line-strong); border-radius: var(--radius); box-shadow: var(--shadow-pop);
 }
-.sel-list:popover-open { opacity: 1; transform: none; transition: opacity var(--fast) var(--ease), transform var(--fast) var(--ease); }
-@starting-style { .sel-list:popover-open { opacity: 0; transform: translateY(-4px); } }
 
 .sel-opt {
   display: grid; grid-template-columns: 16px minmax(0, 1fr) auto; align-items: center; gap: var(--s2);
   padding: 7px var(--s3) 7px var(--s2); font-size: var(--text-sm); cursor: pointer;
 }
 .sel-opt[data-active='true'] { background: var(--hover); }
+.sel-opt:active { background: var(--active); }
 .sel-opt[aria-selected='true'] { color: var(--accent); }
-.sel-group { padding: 8px var(--s3) 4px; font-size: var(--text-xs); color: var(--mute); text-transform: uppercase; letter-spacing: .04em; }
+.sel-group { padding: 8px var(--s3) 4px; font-size: var(--text-xs); font-weight: 600; color: var(--faint); }
+.sel-group:not(:first-child) { margin-top: 4px; border-top: 1px solid var(--line); }
 .sel-check { display: grid; place-items: center; }
 .sel-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .sel-hint { font-size: var(--text-xs); color: var(--mute); white-space: nowrap; font-variant-numeric: tabular-nums; }
 
 @media (prefers-reduced-motion: reduce) {
-  .sel > svg, .sel-list:popover-open { transition: none; }
+  .sel > svg { transition: none; }
 }

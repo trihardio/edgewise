@@ -1,0 +1,88 @@
+# Hand-checked map: DefiLlama emissions file (slug, gecko id) -> Binance USDT-M perp. Written 2026-12-05 from
+# data/results/research/round8/unlock-cliffs/map_candidates.tsv (every protocol with a >= 2% cliff since 2019-09).
+# Each row: the file's token / labels were read and match the coin traded on the perp; price_check.py then compares
+# DefiLlama's historical CoinGecko price with the perp's daily open on one pre-cut day.
+# Not mapped on purpose: protocols whose ticker has no Binance USDT-M perp with bars before 2024-07-01 (89 by ticker,
+# list in map_candidates.tsv), JUP and W (perp exists but crypto_perp_data's coin filter drops them: 'W' is 1 letter,
+# 'JUP' matches the leveraged-token regex; both cliffs are at their listing day, so no T-14 entry was possible anyway).
+# Renamed tickers fixed by hand: frax-finance (gecko symbol is FRAX today, traded as FXS), polygon-bridge (gecko POL
+# today, traded as MATIC before 2024-09), iota (file's gecko_id 'IOTA' is not a CoinGecko id; token coingecko:iota),
+# omni-network (gecko 'nomina' today, traded as OMNI).
+slug	gecko	perp	note
+aave	aave	AAVEUSDT	ticker
+altlayer	altlayer	ALTUSDT	ticker
+apecoin	apecoin	APEUSDT	ticker
+api3	api3	API3USDT	ticker
+aptos	aptos	APTUSDT	ticker
+arbitrum-foundation	arbitrum	ARBUSDT	ticker
+arkham	arkham	ARKMUSDT	ticker
+avalanche	avalanche-2	AVAXUSDT	ticker
+axelar-network	axelar	AXLUSDT	ticker
+axie-infinity	axie-infinity	AXSUSDT	ticker
+balancer	balancer	BALUSDT	ticker
+big-time	big-time	BIGTIMEUSDT	ticker
+binance-smart-chain	binancecoin	BNBUSDT	ticker
+blur	blur	BLURUSDT	ticker
+celo	celo	CELOUSDT	ticker
+chainlink	chainlink	LINKUSDT	ticker
+compound-finance	compound-governance-token	COMPUSDT	ticker
+convex-finance	convex-finance	CVXUSDT	ticker
+curve-finance	curve-dao-token	CRVUSDT	ticker
+cyberconnect	cyberconnect	CYBERUSDT	ticker
+dodo	dodo	DODOUSDT	ticker
+dydx	dydx-chain	DYDXUSDT	ticker; perp traded ethDYDX (gecko dydx) before the 1:1 chain migration
+dymension	dymension	DYMUSDT	ticker
+ens	ethereum-name-service	ENSUSDT	ticker
+flowswap	flow	FLOWUSDT	ticker; file is the FLOW (Dapper Labs) schedule despite the slug
+gmx	gmx	GMXUSDT	ticker
+hashflow	hashflow	HFTUSDT	ticker
+hedera	hedera-hashgraph	HBARUSDT	ticker
+hyphen	biconomy	BICOUSDT	ticker
+immutablex	immutable-x	IMXUSDT	ticker
+injective-orderbook	injective-protocol	INJUSDT	ticker
+internet-computer	internet-computer	ICPUSDT	ticker
+jito	jito-governance-token	JTOUSDT	ticker
+layerzero	layerzero	ZROUSDT	ticker
+lfj	joe	JOEUSDT	ticker
+liquity	liquity	LQTYUSDT	ticker
+lista-dao	lista	LISTAUSDT	ticker
+manta-pacific	manta-network	MANTAUSDT	ticker
+maverick-protocol	maverick-protocol	MAVUSDT	ticker
+memecoin	memecoin-2	MEMEUSDT	ticker
+metis	metis-token	METISUSDT	ticker
+moonbeam	moonbeam	GLMRUSDT	ticker
+near-protocol	near	NEARUSDT	ticker
+ondo-finance	ondo-finance	ONDOUSDT	ticker
+optimism-foundation	optimism	OPUSDT	ticker
+pancakeswap	pancakeswap-token	CAKEUSDT	ticker
+pendle	pendle	PENDLEUSDT	ticker
+perpetual-protocol	perpetual-protocol	PERPUSDT	ticker
+polkadot-treasury	polkadot	DOTUSDT	ticker
+pyth	pyth-network	PYTHUSDT	ticker
+radiant	radiant-capital	RDNTUSDT	ticker
+raydium	raydium	RAYUSDT	ticker
+renzo	renzo	REZUSDT	ticker
+saga	saga-2	SAGAUSDT	ticker
+sei	sei-network	SEIUSDT	ticker
+solana	solana	SOLUSDT	ticker
+stargate-finance	stargate-finance	STGUSDT	ticker
+starknet-bridge	starknet	STRKUSDT	ticker
+stella	alpha-finance	ALPHAUSDT	ticker; Alpha Finance Lab renamed Stella, ticker ALPHA kept
+stepn	stepn	GMTUSDT	ticker
+sui-foundation	sui	SUIUSDT	ticker
+superfarm	superfarm	SUPERUSDT	ticker
+synthetix	havven	SNXUSDT	ticker
+the-graph	the-graph	GRTUSDT	ticker
+tron	tron	TRXUSDT	ticker
+truefi	truefi	TRUUSDT	ticker
+venus	venus	XVSUSDT	ticker
+woofi	woo-network	WOOUSDT	ticker
+worldcoin	worldcoin-wld	WLDUSDT	ticker
+xai-bridge	xai-blockchain	XAIUSDT	ticker
+yearn	yearn-finance	YFIUSDT	ticker
+zetachain	zetachain	ZETAUSDT	ticker
+zksync-era	zksync	ZKUSDT	ticker
+frax-finance	frax-share	FXSUSDT	by hand: gecko symbol FRAX today, perp FXSUSDT
+polygon-bridge	matic-network	MATICUSDT	by hand: file token is POL's contract, labels are MATIC's 2019 schedule; perp MATICUSDT
+iota	iota	IOTAUSDT	by hand: file gecko_id 'IOTA' (not a CoinGecko id), token coingecko:iota
+omni-network	nomina	OMNIUSDT	by hand: gecko 'nomina' today, perp OMNIUSDT

@@ -102,6 +102,54 @@ def test_yield_curve_weeks_are_dated_by_real_trading_days():
     assert s["maturities"][0] == "1M" and s["maturities"][-1] == "30Y" and s["z"][-1][8] == 5.0
 
 
+def _tsy_get(routes_up, csv=TSY_CSV):
+    """A stand-in for quant.data.get: only URLs containing one of `routes_up` answer, the rest are a 404."""
+    import urllib.error
+
+    def get(url, *a, **k):
+        if any(r in url for r in routes_up):
+            return csv.encode()
+        raise urllib.error.HTTPError(url, 404, "Not Found", None, None)
+    return get
+
+
+def test_yield_curve_survives_the_treasury_moving_its_files(monkeypatch):
+    today = date(2026, 11, 24)
+    for up in ("daily-treasury-rate-archives", "daily-treasury-rates.csv"):  # either route alone is enough
+        monkeypatch.setattr(rates, "get", _tsy_get([up]))
+        assert rates.fetch(rates.NOMINAL, years=1, today=today).index[-1] == pd.Timestamp("2026-11-23")
+    monkeypatch.setattr(rates, "get", _tsy_get([]))  # both routes dead: a clear reason, not a bare HTTPError
+    with pytest.raises(DataError, match="did not load on any of its 2 routes"):
+        rates.fetch(rates.NOMINAL, years=1, today=today)
+
+
+def test_yield_curve_refuses_stale_files_and_past_year_holes(monkeypatch):
+    monkeypatch.setattr(rates, "get", _tsy_get(["daily-treasury-rate-archives"]))
+    with pytest.raises(DataError, match="ends 2026-11-23"):  # a route that serves old files must not look current
+        rates.fetch(rates.NOMINAL, years=1, today=date(2026, 12, 20))
+    monkeypatch.setattr(rates, "get", _tsy_get(["2026"]))  # 2025 missing, 2026 fine: a hole in the history
+    with pytest.raises(DataError, match="for 2025"):
+        rates.fetch(rates.NOMINAL, years=2, today=date(2026, 11, 24))
+    dec = TSY_CSV.replace("11/23", "12/31").replace("11/20", "12/30").replace("11/19", "12/29")
+    monkeypatch.setattr(rates, "get", _tsy_get(["2026"], dec))  # early January: 2027's file is not out yet, 2026 carries on
+    assert rates.fetch(rates.NOMINAL, years=2, today=date(2027, 1, 4)).index[-1] == pd.Timestamp("2026-12-31")
+
+
+def test_yield_curve_panel_serves_the_last_good_copy(monkeypatch, tmp_path):
+    monkeypatch.setattr(rates, "CACHE", tmp_path / "rates.json")
+    monkeypatch.setattr(rates, "table", lambda nominal, real: [])
+    monkeypatch.setattr(rates, "get", _tsy_get([""], TSY_CSV.replace("11/", "12/")))
+    monkeypatch.setattr(rates, "date", type("D", (date,), {"today": staticmethod(lambda: date(2026, 12, 24))}))
+    fresh = rates.build()
+    assert fresh["live"] is True and fresh["asof"] == "2026-12-23"
+    monkeypatch.setattr(rates, "get", _tsy_get([]))  # the source dies: same numbers back, marked not live
+    stale = rates.build()
+    assert stale["live"] is False and stale["asof"] == fresh["asof"] and stale["curve"] == fresh["curve"]
+    (tmp_path / "rates.json").unlink()  # and with nothing saved the reason still reaches the screen
+    with pytest.raises(DataError):
+        rates.build()
+
+
 def test_rate_stat_reads_change_and_range():
     s = pd.Series([2.0, 4.0, 3.0], index=pd.to_datetime(["2026-01-05", "2026-10-23", "2026-11-23"]))
     r = rates.stat("x", "X", s, "%")
@@ -217,6 +265,53 @@ def test_world_bank_parse_sorts_and_drops_gaps():
         countries.parse([{"message": "bad"}])
 
 
+def test_world_bank_fetch_retries_then_falls_back_to_the_last_good_copy(monkeypatch, tmp_path):
+    ok = [{"lastupdated": "2026-11-11"}, [{"countryiso3code": "IDN", "date": "2025", "value": 5.1}]]
+    tries: dict[str, int] = {}  # per indicator: the fetch runs them on four threads at once
+
+    def flaky(url, params=None, timeout=30):
+        tries[url] = tries.get(url, 0) + 1
+        if tries[url] < 3:  # two stalls, then an answer
+            raise TimeoutError("stalled")
+        assert params["per_page"] >= len(countries.COUNTRIES) * 32  # every country's years fit on the one page
+        return ok
+
+    monkeypatch.setattr(countries, "get_json", flaky)
+    monkeypatch.setattr(countries, "CACHE", tmp_path / "countries.json")
+    first = countries.fetch(date(2026, 12, 3))
+    assert first["live"] is True
+    assert len(first["countries"]) == len(countries.COUNTRIES) > 23
+    assert first["series"]["IDN"]["growth"] == [[2025, 5.1]]
+
+    def down(url, params=None, timeout=30):
+        raise TimeoutError("stalled")
+
+    monkeypatch.setattr(countries, "get_json", down)
+    again = countries.fetch(date(2026, 12, 3))  # an old annual copy beats an empty screen, and says it is not live
+    assert again == {**first, "live": False}
+    (tmp_path / "countries.json").unlink()
+    with pytest.raises(DataError):
+        countries.fetch(date(2026, 12, 3))  # nothing to fall back on: say so
+
+
+def test_every_economy_and_index_has_a_place_on_the_world_map():
+    import json
+    from pathlib import Path
+
+    from edgewise.quant import data
+    outline = json.loads((Path(__file__).parents[1] / "ui/src/world/world-110m.json").read_text(encoding="utf-8"))
+    shapes = [c["iso3"] for c in outline["countries"] if c.get("iso3")]
+    assert len(shapes) == len(set(shapes))  # one shape per code, or a pick would open the wrong card
+    off_outline = {"EMU", "SGP", "HKG"}  # WorldView: EURO (Frankfurt) and CITY_STATES markers
+    codes = [c for c, _ in countries.COUNTRIES]
+    assert len(codes) == len(set(codes)) > 150
+    assert set(codes) - off_outline <= set(shapes)
+    assert set(data.MARKET_OF) <= set(codes) | {"TWN"}  # Taiwan: an index and a shape, no World Bank series
+    for c in outline["countries"]:  # a centre on the far side of the date line puts the tag in the wrong ocean
+        assert -180 <= c["c"][0] <= 180 and any(abs(((r[i] - c["c"][0] + 180) % 360) - 180) < 30
+                                                for r in c["rings"] for i in range(0, len(r), 2)), c["name"]
+
+
 def test_calendar_parse_orders_events_and_skips_undated_ones():
     rows = [{"title": " Core PCE ", "country": "usd", "date": "2026-11-25T08:30:00-05:00", "impact": "High",
              "forecast": "0.3%", "previous": ""},
@@ -246,6 +341,10 @@ def test_quant_routes_serve_strict_json_and_name_failures(client, monkeypatch):
     assert d.status_code == 200 and "NaN" not in d.text and d.json()["key"] == "NQ" and d.json()["n"] == 1500
     r = client.get("/api/quant/returns").json()
     assert r["horizons"] == list(stats.HORIZONS) and len(r["rows"]) == len(api.q_data.RETURNS)
+    m = client.get("/api/quant/world-markets").json()  # the World map's Markets layer: one index per economy
+    assert [x["country"] for x in m["rows"]] == list(api.q_data.MARKET_OF)
+    assert all(x["key"] == api.q_data.MARKET_OF[x["country"]] and x["returns"] for x in m["rows"])
+    assert set(api.q_data.MARKET_OF.values()) <= set(api.q_data.ASSETS)
     s = client.get("/api/quant/seasonality", params={"asset": "ES", "years": 5}).json()
     assert len(s["by_month"]) == 12 and len(s["table"]) == 6
     assert client.get("/api/quant/distribution", params={"asset": "ZZZ"}).status_code == 404

@@ -2,14 +2,17 @@
 // candle chart with the levels, bar comparisons, a score breakdown and a checklist. Colours are tokens; text stays in
 // text tokens and status always comes with an icon and words, never colour alone.
 import { CandlestickSeries, createChart, CrosshairMode, HistogramSeries, LineSeries, LineStyle } from 'lightweight-charts'
-import { AlertTriangle, Check, CircleCheck, CircleX, X } from 'lucide-react'
+import { AlertTriangle, Check, CircleCheck, CircleX, TrendingDown, TrendingUp, X } from 'lucide-react'
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { api, useQuery, type Candles, type StructureMap } from '../api'
 import { TvPrimitive } from '../chart/tvdrawings'
 import { cssVar } from '../components/PriceChart'
 import { Info, Notice, Segmented, Skeleton } from '../components/ui'
 import { fmtNum, fmtPct, fmtPrice, priceDecimals, tickerOf } from '../lib/format'
-import { rMultiples, type Bars, type Check as CheckItem, type Level, type Metric, type Scores, type Tone } from './answer'
+import {
+  rMultiples, type Bars, type CasePoint, type Cases, type Catalyst, type Check as CheckItem, type Grade, type Level, type Metric,
+  type Scores, type Tone, type Valuation,
+} from './answer'
 
 const ICON = { size: 14, strokeWidth: 1.8, 'aria-hidden': true } as const
 const TONE_ICON: Record<Tone, ReactNode> = {
@@ -53,15 +56,16 @@ const LEVEL_WORD: Record<Level['kind'], string> = { entry: 'Entry', stop: 'Stop'
 
 // The structure map's layers (research/structure_map.py), plus three the chart draws itself. Each can be switched off.
 const LAYERS = [['levels', 'Levels'], ['structure', 'Structure'], ['trend', 'Trend lines'], ['zones', 'Zones'],
-  ['fib', 'Fibonacci'], ['gaps', 'Gaps'], ['ma', 'Averages'], ['volume', 'Volume']] as const
+  ['fib', 'Fibonacci'], ['patterns', 'Patterns'], ['gaps', 'Gaps'], ['ma', 'Averages'], ['volume', 'Volume']] as const
 const MA_COLOR: Record<string, string> = { '20': '--ind-3', '50': '--ind-2', '200': '--ind-4' }
 const BARS = 1000 // about four years of daily bars: scroll or zoom out to read the older structure
+const MAP_BARS = 5000 // the structure chart asks for every daily bar the source has (about twenty years at most)
 const TREND_WORD = { up: 'Uptrend', down: 'Downtrend', mixed: 'No clear trend', unknown: 'Structure not known yet' }
 
 /** `structure`: also draw the computed structure map (swings, breaks, trend lines, zones, Fibonacci, gaps, averages, volume). */
 export function LevelsChart({ symbol, tf, levels, structure = false }: { symbol: string; tf: string; levels: Level[]; structure?: boolean }) {
   const q = useQuery<Candles | StructureMap>(structure ? `structure-map:${symbol}:${tf}` : `report-candles:${symbol}:${tf}`,
-    () => (structure ? api.structureMap(symbol, tf, BARS) : api.candles(symbol, tf, BARS)))
+    () => (structure ? api.structureMap(symbol, tf, MAP_BARS) : api.candles(symbol, tf, BARS)))
   const box = useRef<HTMLDivElement>(null)
   const candles = q.data?.candles
   const map = q.data && 'drawings' in q.data ? q.data : null
@@ -152,7 +156,8 @@ export function LevelsChart({ symbol, tf, levels, structure = false }: { symbol:
               carry no swing yet and a swing already drawn does not move.<br />
               <b>HH, HL, LH, LL</b>: each swing against the one before it. <b>BOS</b>: a close through the latest swing, with the trend. <b>CHoCH</b>: the
               first close against it.<br />
-              <b>Trend lines</b> join the last two swing lows when they rise and the last two swing highs when they fall; once a close crosses one it stops there, grey and dashed.<br />
+              <b>Trend lines</b>: a support line runs under the swing lows and a resistance line over the swing highs, so no swing sits through it. It counts with three touches (×3), or two touches at least 60 bars apart; a dashed parallel line is its channel. A line broken in the last 30 bars stops at the break, grey and dashed.<br />
+              <b>Patterns</b>: the XABCD on the last five swings, the latest double top or bottom with its neckline and measured target, an RSI divergence on the last two swings, and the newest candlestick pattern of the last three bars. Not backtested: they are reading aids.<br />
               <b>Zones</b>: two or more swings within half an ATR, with the number of touches; the strongest two each side. <b>Fibonacci</b>: the main swing of the last 120 bars.
               <b> Gaps</b>: three-bar imbalances no later bar has filled.<br />
               <b>Averages</b>: MA20 (blue), MA50 (amber), MA200 (lilac).
@@ -220,7 +225,7 @@ export function BarChart({ bars }: { bars: Bars }) {
         <p className="rep-legend"><span className="rep-ref-key" aria-hidden="true" />{bars.refLabel ?? 'Reference'}</p>
       )}
       {view === 'Table' ? (
-        <table className="rep-table">
+        <table className="rep-table arrive-fade">
           <thead><tr><th scope="col">Item</th><th scope="col">Value</th>{hasRef && <><th scope="col">{bars.refLabel ?? 'Reference'}</th><th scope="col">Difference</th></>}</tr></thead>
           <tbody>
             {bars.items.map((it, i) => (
@@ -232,7 +237,7 @@ export function BarChart({ bars }: { bars: Bars }) {
           </tbody>
         </table>
       ) : (
-        <ul className="rep-bars" onMouseLeave={() => setTip(null)}>
+        <ul className="rep-bars arrive-fade" onMouseLeave={() => setTip(null)}>
           {bars.items.map((it, i) => {
             const end = at(it.value), neg = it.value < 0
             const color = signed ? (neg ? 'var(--down)' : 'var(--up)') : 'var(--accent)'
@@ -320,6 +325,140 @@ export function Checklist({ checks }: { checks: CheckItem[] }) {
           </li>
         ))}
       </ul>
+    </section>
+  )
+}
+
+// ── component grades: one 3-step gauge per component ─────────────────────────
+const GAUGE: Record<Tone, number> = { bad: 1, warn: 2, good: 3, neutral: 0 }
+const GRADE_SUM: [Tone, string][] = [['good', 'strong'], ['warn', 'mixed'], ['bad', 'weak']]
+export function GradeCard({ grades }: { grades: Grade[] }) {
+  const sum = GRADE_SUM.flatMap(([t, w]) => { const n = grades.filter((g) => g.tone === t).length; return n ? [`${n} ${w}`] : [] }).join(' · ')
+  return (
+    <section className="rep-card" aria-label="Components">
+      <header className="rep-card-head"><h3>Components</h3>{sum && <span className="mute num">{sum}</span>}</header>
+      <ul className="rep-grades">
+        {grades.map((g, i) => {
+          const tone = g.tone ?? 'neutral'
+          return (
+            <li key={i}>
+              <span className="rep-grade-name">{g.label}{g.note && <span className="mute num selectable">{g.note}</span>}</span>
+              <span className="rep-gauge" data-tone={tone} data-level={GAUGE[tone]} aria-hidden="true"><i /><i /><i /></span>
+              <span className="rep-grade"><span className="rep-tone" data-tone={tone}>{TONE_ICON[tone]}</span>{g.grade}</span>
+            </li>
+          )
+        })}
+      </ul>
+    </section>
+  )
+}
+
+// ── bull and bear case, side by side, each point led by its number ───────────
+export function CaseCard({ cases }: { cases: Cases }) {
+  const side = (title: string, tone: Tone, icon: ReactNode, items: CasePoint[]) => (
+    <div className="rep-case" data-tone={tone}>
+      <h3><span className="rep-tone" data-tone={tone}>{icon}</span>{title}</h3>
+      {items.length ? (
+        <ul>{items.map((p, i) => <li key={i}><b className="num">{p.value ?? ''}</b><span className="selectable">{p.point}</span></li>)}</ul>
+      ) : <p className="mute">None given.</p>}
+    </div>
+  )
+  return (
+    <section className="rep-card rep-cases" aria-label="Bull and bear case">
+      {side('Bull case', 'good', <TrendingUp {...ICON} />, cases.bull)}
+      {side('Bear case', 'bad', <TrendingDown {...ICON} />, cases.bear)}
+    </section>
+  )
+}
+
+// ── valuation ranges against the price (a "football field") ───────────────────
+export function ValuationChart({ v }: { v: Valuation }) {
+  const [view, setView] = useState<'Chart' | 'Table'>('Chart')
+  const [tip, setTip] = useState<{ i: number; x: number; y: number } | null>(null)
+  const all = [v.price, ...(v.fair ? [v.fair] : []), ...v.items.flatMap((i) => [i.low, i.high])]
+  const min = Math.min(...all), max = Math.max(...all), pad = (max - min) * 0.06 || max * 0.05
+  const lo = Math.max(0, min - pad), hi = max + pad
+  const at = (x: number) => ((x - lo) / (hi - lo)) * 100
+  const vs = (x: number) => fmtPct((x / v.price - 1) * 100, 1)
+  const f = (x: number) => fmtValue(x)
+  const tipItem = tip ? v.items[tip.i] : null
+  return (
+    <section className="rep-card" aria-label="Valuation">
+      <header className="rep-card-head">
+        <h3>Valuation</h3>
+        <Segmented options={['Chart', 'Table'] as const} value={view} onChange={setView} label="Valuation: chart or table" />
+      </header>
+      <p className="rep-legend">
+        <span className="rep-ref-key rep-price-key" aria-hidden="true" />Price {f(v.price)}
+        {v.fair !== undefined && <><span className="rep-fair-key" aria-hidden="true" />Fair value {f(v.fair)} ({vs(v.fair)})</>}
+      </p>
+      {view === 'Table' ? (
+        <table className="rep-table arrive-fade">
+          <thead><tr><th scope="col">Method</th><th scope="col">Low</th><th scope="col">High</th><th scope="col">Midpoint vs price</th></tr></thead>
+          <tbody>
+            {v.items.map((it, i) => (
+              <tr key={i}><th scope="row">{it.label}</th><td className="num">{f(it.low)}</td><td className="num">{f(it.high)}</td><td className="num">{vs((it.low + it.high) / 2)}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      ) : (
+        <ul className="rep-bars arrive-fade" onMouseLeave={() => setTip(null)}>
+          {v.items.map((it, i) => (
+            <li key={i} className="rep-bar-row" tabIndex={0}
+              aria-label={`${it.label}: ${f(it.low)} to ${f(it.high)}, midpoint ${vs((it.low + it.high) / 2)} against the price`}
+              onMouseMove={(e) => setTip({ i, x: e.clientX, y: e.clientY })}
+              onFocus={(e) => { const r = e.currentTarget.getBoundingClientRect(); setTip({ i, x: r.left + r.width / 2, y: r.top }) }}
+              onBlur={() => setTip(null)}>
+              <span className="rep-bar-label">{it.label}</span>
+              <span className="rep-bar-track">
+                <span className="rep-range" style={{ left: `${at(it.low)}%`, width: `max(4px, ${at(it.high) - at(it.low)}%)` }} />
+                {v.fair !== undefined && <span className="rep-fair" style={{ left: `${at(v.fair)}%` }} />}
+                <span className="rep-ref rep-price" style={{ left: `${at(v.price)}%` }} />
+              </span>
+              <span className="rep-bar-value num">{f(it.low)}–{f(it.high)}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+      {tip && tipItem && view === 'Chart' && (
+        <div className="rep-tip" role="tooltip" style={{ left: tip.x + 14, top: tip.y + 14 }}>
+          <b>{tipItem.label}</b>
+          <span className="num">{f(tipItem.low)} – {f(tipItem.high)}</span>
+          <span className="mute num">{vs(tipItem.low)} to {vs(tipItem.high)} vs the price ({f(v.price)})</span>
+        </div>
+      )}
+    </section>
+  )
+}
+
+// ── catalysts on a dated line; past ones dimmed ──────────────────────────────
+function dateText(d: string) {
+  const m = /^(\d{4})-(\d{2})(?:-(\d{2}))?$/.exec(d)
+  if (!m) return d // "Q1 2027", "next report": shown as written
+  const t = new Date(Date.UTC(+m[1], +m[2] - 1, m[3] ? +m[3] : 1))
+  return t.toLocaleDateString('en-GB', { timeZone: 'UTC', day: m[3] ? 'numeric' : undefined, month: 'short', year: 'numeric' })
+}
+export function Timeline({ items }: { items: Catalyst[] }) {
+  const today = new Date().toISOString().slice(0, 10)
+  return (
+    <section className="rep-card" aria-label="Catalysts">
+      <header className="rep-card-head"><h3>Catalysts</h3><span className="mute num">{items.length}</span></header>
+      <ol className="rep-timeline">
+        {items.map((c, i) => {
+          const tone = c.tone ?? 'neutral'
+          const past = /^\d{4}-\d{2}/.test(c.date) && c.date < today.slice(0, c.date.length)
+          return (
+            <li key={i} data-tone={tone} data-past={past || undefined}>
+              <span className="num mute">{dateText(c.date)}</span>
+              <i aria-hidden="true" />
+              <span className="selectable">
+                {tone !== 'neutral' && <span className="rep-tone" data-tone={tone}>{TONE_ICON[tone]}<span className="sr-only">{TONE_WORD[tone]}</span></span>}
+                {c.label}{past && <span className="sr-only"> (past)</span>}
+              </span>
+            </li>
+          )
+        })}
+      </ol>
     </section>
   )
 }

@@ -1,0 +1,679 @@
+"""The forward-testing bot (forwardtest/bot.py): what it offers, how it sizes, and when it must not trade. No network,
+no AI and never the real ledger."""
+
+from __future__ import annotations
+
+import fcntl
+import json
+import threading
+from datetime import datetime
+
+import pytest
+
+from edgewise.forwardtest import bot, broker
+from edgewise.portfolio import risk
+from edgewise.screener import hunt, scan
+
+CFG = {"min_rr": 2, "pick_share": 0.6, "max_picks": 20, "late_r": 0.25, "tiers": {"high": 5, "medium": 4},
+       "risk_pct": {"high": 1.0, "medium": 0.6, "low": 0.3}, "limit_offer": 3}
+ALL = dict.fromkeys(bot.CHECKS, True)
+
+
+def row(coin="SOL", side="long", rr=2.0, fired=True, flags=None, grade="C", bar=1, score=50.0, venue="BINANCE"):
+    up = 1 if side == "long" else -1
+    return {"symbol": f"{venue}:{coin}USDT.P", "side": side, "strategy": "S", "spec": "strategies/none.yaml", "tf": "1h",
+            "strategy_grade": grade, "grade": grade, "fired": fired, "rr": rr, "score": score, "bar_time": bar,
+            "risk": "medium", "flags": ALL if flags is None else flags, "missing": [], "total": 3, "met": 3,
+            "plan": {"entry": 100.0, "stop": 100.0 - 5 * up, "targets": [100.0 + 10 * up], "atr_pct": 2.0, "value_traded": 5e6}}
+
+
+def job(rows, kind="intraday", id_="a" * 12, coins=()):
+    return {"job_id": id_, "kind": kind, "status": "done", "started": 1.0, "finished": 10_000.0,
+            "result": {"rows": rows, "coins": list(coins), "scanned": 559, "universe": 559, "strategies": [{"name": "S"}]}}
+
+
+def coin(name, long=50.0, short=None, bar=1, value=5e6, pump=False, flags=None):
+    """A scan's `coins` entry: a limit plan's score for each side, or None for no plan."""
+    def plan(side, score):
+        up = 1 if side == "long" else -1
+        return score is not None and {
+            "entry": 100.0 - 2 * up, "stop": 100.0 - 4 * up, "targets": [100.0 + 2 * up], "level": "support", "zone": [97.0, 98.0],
+            "rr": 2.0, "expires": 4e9, "cost_r": 0.1, "size_pct": 10.0, "grade": "F", "score": score, "risk": "medium",
+            "why": [], "met": 6, "total": 6, "flags": ALL if flags is None else flags, "thesis": "t", "invalidation": "i", "against": "a"} or None
+    return {"symbol": f"BINANCE:{name}USDT.P", "name": f"{name}USDT", "tf": "1h", "price": 100.0, "bar_time": bar,
+            "value_traded": value, "pump": pump, "long": plan("long", long), "short": plan("short", short)}
+
+
+class World:
+    """Fake scans, prices, brief and agent."""
+
+    def __init__(self):
+        self.rows = [row("SOL"), row("ADA"), row("XRP", "short"), row("DOT"), row("BTC")]
+        self.price, self.asked, self.started, self.busy, self.hook = 100.0, [], [], False, None
+        self.status, self.coins = "done", []
+        self.reply = {"note": "ok", "picks": [{"id": i, "confidence": "high", "why": "w", "against": "a"} for i in (1, 2, 3)]}
+
+    def ask(self, prompt, system, *, model):
+        self.asked.append(prompt)
+        if self.hook:
+            self.hook()
+        if isinstance(self.reply, Exception):
+            raise self.reply
+        return {"text": self.reply if isinstance(self.reply, str) else json.dumps(self.reply), "cost_usd": 0.01}
+
+
+@pytest.fixture
+def world(monkeypatch, tmp_path):
+    w = World()
+    monkeypatch.setattr(bot, "DIR", tmp_path / "bot")
+    monkeypatch.setattr(bot, "LEDGER", tmp_path / "paper.json")
+    monkeypatch.setattr(broker, "STORE", tmp_path / "paper.json")  # the ledger lock sits beside it
+    monkeypatch.setattr(bot, "config", lambda: CFG)
+    monkeypatch.setattr(bot, "market_read", lambda: {"btc": "bull", "alts": "bull", "key": "2026-11-29"})
+    monkeypatch.setattr(bot.setups, "conditions", lambda *a: None)
+    monkeypatch.setattr(broker.exits, "freeze", lambda *a: None)  # these rows have no strategy file
+    monkeypatch.setattr(broker, "bars", lambda s, since, now: ([], 60))
+    monkeypatch.setattr(broker, "last_price", lambda s, now: w.price)
+    monkeypatch.setattr(broker.levmod, "brackets", lambda: None)
+    monkeypatch.setattr(broker, "_start_equity", lambda: {"crypto": 100_000.0})
+    monkeypatch.setattr(scan, "latest", lambda *a: None)
+    monkeypatch.setattr(scan, "other_running", lambda *a: w.busy)
+    monkeypatch.setattr(scan, "start", lambda m, kind, v: w.started.append(kind) or "a" * 12)
+    monkeypatch.setattr(scan, "get", lambda i: job(w.rows, coins=w.coins) | {"status": w.status, "error": "boom"})
+    bot.save_settings(running=False, kinds=["intraday"])
+    return w
+
+
+def play(now=10_000.0):
+    bot.save_settings(running=True, now=now)
+
+
+def orders():
+    return broker.load(bot.LEDGER)["orders"]
+
+
+# ── size ─────────────────────────────────────────────────────
+def test_risk_can_go_down_but_never_above_the_limit():
+    args = ("BINANCE:SOLUSDT", "long", 100.0, 90.0, [120.0], 10_000.0)
+    full, small, greedy = (risk.plan(*args, risk_pct=x) for x in (None, 0.3, 5.0))
+    assert small["qty"] == pytest.approx(full["qty"] * 0.3)
+    assert greedy["qty"] == full["qty"] and greedy["risk_per_trade_pct"] == full["risk_per_trade_pct"]
+    for bad in (0, -1, float("nan")):
+        with pytest.raises(ValueError):
+            risk.plan(*args, risk_pct=bad)
+
+
+def test_size_is_the_lower_of_confluence_and_confidence():
+    assert [bot.size_of(n, "high", CFG) for n in (3, 4, 5, 6, 7)] == ["low", "medium", "high", "high", "high"]
+    assert bot.size_of(7, "low", CFG) == "low" and bot.size_of(2, "high", CFG) == "low"
+    assert bot.risk_for("high", {"risk_pct": {"high": 9}}) == bot.cap()
+
+
+def test_the_real_config_is_ordered_and_within_the_limit():
+    cfg = bot.yaml.safe_load((bot.ROOT / "config" / "screener.yaml").read_text())["forward_bot"]
+    r = cfg["risk_pct"]
+    assert 0 < r["low"] < r["medium"] < r["high"] <= bot.cap()
+    assert 0 < cfg["pick_share"] < 1 and cfg["min_rr"] >= 2 and cfg["tiers"]["medium"] < cfg["tiers"]["high"] <= 7
+
+
+def test_confluence_is_the_chart_checks_and_the_strategy_grade():
+    assert [p["ok"] for p in bot.confluence(row())] == [True] * 7
+    assert sum(p["ok"] for p in bot.confluence(row(grade="D"))) == 6
+    assert sum(p["ok"] for p in bot.confluence(row(grade="D", flags={}))) == 0
+
+
+def test_the_brief_is_recorded_but_never_picks_or_sizes(world, monkeypatch, tmp_path):
+    """Its verdicts showed no edge, so a different read must not change the question, the picks or the sizes."""
+    seen = []
+    for i, read in enumerate(({"btc": "bear", "alts": "bear", "key": "k"}, None)):
+        monkeypatch.setattr(bot, "market_read", lambda r=read: r)
+        monkeypatch.setattr(bot, "DIR", tmp_path / f"bot{i}")
+        monkeypatch.setattr(bot, "LEDGER", tmp_path / f"paper{i}.json")
+        bot.save_settings(kinds=["intraday"])
+        play()
+        bot.tick(10_000.0, world.ask)
+        assert bot.status()["runs"][0]["market"] == read
+        assert all(o["setup"]["bot"]["market"] == read for o in orders())
+        seen.append([(o["symbol"], o["qty"]) for o in orders()])
+    assert len(seen[0]) == 3 and seen[0] == seen[1] and world.asked[0] == world.asked[1]
+
+
+# ── what is offered and picked ───────────────────────────────
+def test_only_new_fired_setups_at_2r_on_free_coins_are_offered():
+    rows = [row("A"), row("B", fired=False), row("C", rr=1.9), row("D", rr=None), row("E", venue="BYBIT"), row("F", score=90)]
+    judged = {bot.key_of(row("A"))}
+    found, out = bot.candidates([job(rows)], judged, {"E"}, CFG)
+    assert found == 5 and [c["row"]["symbol"] for c in out] == ["BINANCE:FUSDT.P"]
+    assert bot.candidates([job([row("A", bar=2)])], judged, set(), CFG)[1]  # a new candle is a new setup
+
+
+def test_many_but_never_all():
+    assert [bot.max_picks(n, CFG) for n in (0, 1, 2, 5, 10, 37, 100)] == [0, 1, 1, 3, 6, 20, 20]
+
+
+def test_the_answer_is_checked():
+    cands = bot.candidates([job([row("A", score=9), row("B", score=8, flags={}), row("A", "short", score=7),
+                                 row("C", score=6)])], set(), set(), CFG)[1]
+    picks = [{"id": i, "confidence": c} for i, c in
+             ((2, "high"), (1, "high"), (3, "high"), (4, "medium"), (4, "low"), (0, "high"), (9, "high"), (True, "high"),
+              ("1", "high"), (1, "certain"), (2, ["high"]))] + ["junk", None]
+    got, note = bot.parse("Sure:\n" + json.dumps({"note": " a\n b ", "picks": picks}), cands, 10, CFG)
+    # one pick a coin, the biggest size first
+    assert [(p["row"]["symbol"][8:9], p["row"]["side"], p["size"]) for p in got] == [
+        ("A", "long", "high"), ("C", "long", "medium"), ("B", "long", "low")]
+    assert note == "a b"
+    assert len(bot.parse(json.dumps({"picks": picks}), cands, 1, CFG)[0]) == 1
+    assert bot.parse('{"picks": []}', cands, 3, CFG) == ([], None)
+    for bad in ("no idea", "", '{"note": "x"}', '{"picks": 3}', "[1]"):
+        with pytest.raises(ValueError):
+            bot.parse(bad, cands, 3, CFG)
+
+
+# ── one trade a coin ─────────────────────────────────────────
+@pytest.mark.parametrize(("a", "b", "same"), [
+    ("BINANCE:SOLUSDT", "BINANCE:SOLUSDT.P", True),          # spot and perpetual
+    ("BINANCE:SOLUSDT.P", "BYBIT:SOLUSDT.P", True),          # two exchanges
+    ("BINANCE:PEPEUSDT", "BYBIT:1000PEPEUSDT.P", True),      # a contract of 1,000 coins
+    ("BINANCE:1000SHIBUSDT.P", "BYBIT:SHIB1000USDT.P", True),
+    ("BINANCE:BTCUSDT.P", "BINANCE:BTCUSDC", True),          # another dollar coin
+    ("BINANCE:SOLUSDT.P", "BINANCE:SOLVUSDT.P", False),
+    ("BINANCE:1INCHUSDT", "BINANCE:INCHUSDT", False),
+    ("BINANCE:ETHUSDT", "BINANCE:ETHBTC", False),            # a ratio, not the coin
+    ("DEX:solana:AbC", "DEX:solana:aBc", False),             # addresses are case-sensitive
+    ("IDX:BBRI", "IDX:BBCA", False),
+    ("NASDAQ:AAPL", "NASDAQ:AAPL", True),
+])
+def test_the_same_coin_is_known_under_any_symbol(a, b, same):
+    assert (hunt.asset(a) == hunt.asset(b)) is same
+
+
+@pytest.mark.parametrize("side", ["long", "short"])
+def test_no_order_is_ever_stacked_on_a_coin_either_way(world, side):
+    """Any paper order, by hand or from the Screener: one position or order a coin, whatever its exchange or side."""
+    assert broker.place("BINANCE:SOLUSDT.P", "long", "market", 95.0, 110.0, path=bot.LEDGER)["ok"]
+    stop, target = (95.0, 110.0) if side == "long" else (105.0, 90.0)
+    for symbol in ("BINANCE:SOLUSDT.P", "BYBIT:SOLUSDT.P", "BINANCE:SOLUSDT"):
+        out = broker.place(symbol, side, "market", stop, target, path=bot.LEDGER)
+        assert [c["id"] for c in out["checks"] if not c["pass"]] == ["duplicate"], symbol
+    by_setup = broker.place_setups([{"symbol": "BYBIT:SOLUSDT.P", "side": side, "setup": {
+        "spec": "s", "plan": {"entry": 100.0, "stop": stop, "targets": [target]}}}], path=bot.LEDGER)[0]
+    assert [c["id"] for c in by_setup["refused"]] == ["duplicate"]
+    assert len(orders()) == 1 and broker.place("BINANCE:ADAUSDT.P", side, "market", stop, target, path=bot.LEDGER)["ok"]
+
+
+def test_the_bot_never_offers_a_coin_that_is_held_under_another_symbol(world):
+    assert broker.place("BYBIT:1000PEPEUSDT.P", "short", "market", 105.0, 90.0, path=bot.LEDGER)["ok"]
+    world.rows = [row("PEPE"), row("PEPE", "short", bar=2), row("ADA")]
+    play()
+    bot.tick(10_000.0, world.ask)
+    assert bot.status()["runs"][0]["candidates"] == 1 and "PEPE" not in world.asked[0]
+
+
+def test_a_strategy_that_failed_is_never_offered_and_the_agent_is_not_paid_to_look(world):
+    """Retired (watch only), or failed on coins of this size: all 17 of the first trades came from a retired one."""
+    bad = [row("SOL") | {"watch_only": True}, row("ADA") | {"size_test": {"rank": 150, "result": "failed"}},
+           row("LTC") | {"size_test": {"rank": 26, "result": "unavailable"}}]
+    ok = [row("DOT") | {"size_test": {"rank": 9, "result": "supported"}},
+          row("XRP") | {"size_test": {"rank": None, "result": "unknown"}}, row("BTC") | {"size_test": None}]
+    fired, cands = bot.candidates([job(bad + ok)], set(), set(), CFG)
+    assert fired == 6 and {c["row"]["symbol"] for c in cands} == {f"BINANCE:{c}USDT.P" for c in ("DOT", "XRP", "BTC")}
+    world.rows = bad
+    play()
+    bot.tick(10_000.0, world.ask)
+    run = bot.status()["runs"][0]
+    assert world.asked == [] and run["candidates"] == 0 and not orders()
+    assert "3 setups that fired were left out" in run["note"]
+
+
+def test_the_bot_says_when_no_strategy_of_the_kind_is_live():
+    none, some = job([]), job([], "swing")
+    none["result"]["strategies"], some["result"]["strategies"] = [], [{"name": "S"}]
+    note = bot.why_none([none, some])
+    assert "No crypto intraday strategy is live." in note and "swing" not in note and "left out" not in note
+
+
+def test_one_pick_a_coin_even_when_listed_on_two_exchanges():
+    cands = bot.candidates([job([row("SOL", score=9), row("SOL", "short", venue="BYBIT", score=8)]),
+                            job([row("SOL", bar=5, score=7)], "swing")], set(), set(), CFG)[1]
+    picks = [{"id": i, "confidence": "high"} for i in (1, 2, 3)]
+    assert len(cands) == 3 and len(bot.parse(json.dumps({"picks": picks}), cands, 3, CFG)[0]) == 1
+
+
+def test_a_coin_opened_while_the_agent_thinks_is_not_stacked(world):
+    world.rows = [row("SOL", score=99), row("ADA"), row("DOT")]
+    world.reply = {"picks": [{"id": 1, "confidence": "high"}]}
+    world.hook = lambda: broker.place("BYBIT:SOLUSDT.P", "short", "market", 105.0, 90.0, path=bot.LEDGER)
+    play()
+    bot.tick(10_000.0, world.ask)
+    pick = bot.status()["runs"][0]["picks"][0]
+    assert not pick["ok"] and "same coin" in pick["error"]
+    assert [(o["symbol"], o["side"]) for o in orders()] == [("BYBIT:SOLUSDT.P", "short")]
+
+
+# ── the loop ─────────────────────────────────────────────────
+def test_it_starts_paused_and_does_nothing(world):
+    bot.tick(10_000.0, world.ask)
+    assert not bot.settings()["running"] and not world.started and not world.asked
+    assert bot.status()["stage"] == "paused"
+
+
+def test_a_check_scans_picks_sizes_and_places(world):
+    world.status = "running"
+    play()
+    bot.tick(10_000.0, world.ask)
+    bot.tick(10_015.0, world.ask)
+    assert world.started == ["intraday"] and not world.asked and bot.status()["stage"] == "scanning"
+    world.status = "done"
+    bot.tick(10_030.0, world.ask)
+    run = bot.status()["runs"][0]
+    assert (run["found"], run["candidates"], len(run["picks"]), run["error"]) == (5, 5, 3, None)
+    assert all(p["ok"] and p["risk_pct"] <= bot.cap() for p in run["picks"]) and len(world.asked) == 1
+    placed = orders()
+    assert len(placed) == 3 and all(o["setup"]["bot"]["run"] == run["id"] and o["type"] == "market" for o in placed)
+    for o in placed:  # the size is the risk over the stop distance
+        assert o["qty"] * 5 == pytest.approx(100_000 * o["setup"]["bot"]["risk_pct"] / 100, rel=1e-3)
+    st = bot.status()
+    assert st["open"]["orders"] == 3 and st["stage"] == "waiting" and st["next_at"] == 10_000.0 + 3_600
+    assert (st["ai"]["calls_per_day"], bot._read("state.json", {})["ai"]["calls"]) == (24, 1)
+
+
+def test_setups_already_offered_are_not_offered_again(world):
+    play()
+    bot.tick(10_000.0, world.ask)
+    bot.tick(10_000.0 + 3_599, world.ask)
+    assert len(world.started) == 1
+    bot.tick(10_000.0 + 3_600, world.ask)
+    assert len(world.started) == 2 and len(world.asked) == 1 and len(orders()) == 3
+    assert "not called" in bot.status()["runs"][0]["note"]
+
+
+@pytest.mark.parametrize("reply", [RuntimeError("usage limit"), "I cannot help", '{"note": "no list"}'])
+def test_a_bad_answer_places_nothing_and_the_setups_come_back(world, reply):
+    good, world.reply = world.reply, reply
+    play()
+    bot.tick(10_000.0, world.ask)
+    assert "nothing was placed" in bot.status()["runs"][0]["error"] and not orders()
+    world.reply = good
+    bot.tick(20_000.0, world.ask)
+    assert len(orders()) == 3
+
+
+def test_pausing_while_the_agent_thinks_places_nothing(world):
+    world.hook = lambda: bot.save_settings(running=False)
+    play()
+    bot.tick(10_000.0, world.ask)
+    assert not orders() and "Paused" in bot.status()["runs"][0]["error"]
+
+
+def test_pausing_between_orders_stops_the_rest(world, monkeypatch):
+    real = bot._order
+    monkeypatch.setattr(bot, "_order", lambda *a: (real(*a), bot.save_settings(running=False))[0])
+    play()
+    bot.tick(10_000.0, world.ask)
+    assert len(orders()) == 1
+    assert [p["ok"] for p in bot.status()["runs"][0]["picks"]] == [True, False, False]
+
+
+def test_pausing_during_the_scan_closes_the_check(world):
+    world.status = "running"
+    play()
+    bot.tick(10_000.0, world.ask)
+    bot.save_settings(running=False)
+    world.status = "done"
+    bot.tick(10_015.0, world.ask)
+    assert not world.asked and "Paused" in bot.status()["runs"][0]["error"]
+
+
+@pytest.mark.parametrize("stage", ["picking", "placing"])
+def test_a_check_cut_off_by_a_restart_is_closed_not_repeated(world, stage):
+    play()
+    bot._write("state.json", {"last": 10_000.0, "cycle": {"id": "x", "stage": stage, "stage_note": "", "jobs": {}, "picks": []}})
+    bot.tick(10_015.0, world.ask)
+    bot.tick(10_030.0, world.ask)
+    assert not world.asked and not orders() and "stopped" in bot.status()["runs"][0]["error"]
+
+
+def test_a_failed_scan_is_reported(world):
+    world.status = "error"
+    play()
+    bot.tick(10_000.0, world.ask)
+    assert "boom" in bot.status()["runs"][0]["error"] and not world.asked
+
+
+def test_every_check_runs_its_own_new_scan(world, monkeypatch):
+    """Coins only come from a scan this check ran: never from one that had just finished."""
+    seen = []
+    monkeypatch.setattr(scan, "latest", lambda *a: job([row("OLD")], id_="b" * 12) | {"finished": 9_999.0})
+    monkeypatch.setattr(scan, "get", lambda i: seen.append(i) or job(world.rows))
+    bot.save_settings(every_min=30, kinds=["intraday", "swing"])
+    play()
+    for n in (1, 2, 3):
+        bot.tick(10_000.0 + (n - 1) * 1_800, world.ask)
+        assert world.started == ["intraday", "swing"] * n
+    assert set(seen) == {"a" * 12} and "OLD" not in world.asked[0]
+
+
+@pytest.mark.parametrize("running", ["queued", "running"])
+def test_it_never_joins_a_scan_that_was_already_running(world, monkeypatch, running):
+    earlier = job([row("OLD")], id_="b" * 12) | {"status": running}
+    monkeypatch.setattr(scan, "latest", lambda *a: earlier)
+    play()
+    bot.tick(10_000.0, world.ask)
+    assert not world.started and "then running a new one" in bot.status()["stage_note"]
+    earlier["status"], world.busy = "done", True  # that one has finished, but the other kind's scan is running
+    bot.tick(10_015.0, world.ask)
+    assert not world.started
+    world.busy = False
+    bot.tick(10_030.0, world.ask)
+    assert world.started == ["intraday"] and len(orders()) == 3
+
+
+def test_a_failed_scan_never_falls_back_to_an_older_one(world, monkeypatch):
+    monkeypatch.setattr(scan, "latest", lambda *a: job(world.rows, id_="b" * 12))
+    world.status = "error"
+    play()
+    bot.tick(10_000.0, world.ask)
+    assert world.started == ["intraday"] and not world.asked and not orders()
+    assert "scan failed" in bot.status()["runs"][0]["error"]
+
+
+@pytest.mark.parametrize(("price", "ok"), [(101.2, True), (101.3, False), (98.8, True), (98.7, False)])
+def test_an_entry_is_refused_once_the_price_is_a_quarter_r_away_either_way(world, price, ok):
+    """1.3 above is 0.26R past a long's entry, and 0.26R back towards a short's stop: the backtest has neither trade."""
+    world.price = price
+    play()
+    bot.tick(10_000.0, world.ask)
+    picks = bot.status()["runs"][0]["picks"]
+    assert {p["side"] for p in picks} == {"long", "short"} and all(p["ok"] is ok for p in picks)
+    if not ok:
+        past = "long" if price > 100 else "short"
+        assert all(("past the entry" if p["side"] == past else "back towards the stop") in p["error"] for p in picks)
+
+
+# ── limit plans (Rassam, 2026-12-01: "allow it to run limit positions") ──────────────────────────────────────────
+def check(world, now):
+    """Run one whole check at `now`; returns its record."""
+    for _ in range(3):
+        bot.tick(now, world.ask)
+    return bot.status()["runs"][0]
+
+
+def test_a_limit_plan_is_placed_as_a_limit_order_at_the_smallest_size_and_kept_apart(world):
+    world.rows, world.coins = [], [coin("SOL")]
+    world.reply = {"note": "ok", "picks": [{"id": 1, "confidence": "high", "why": "w", "against": "a"}]}
+    play()
+    run = check(world, 10_000.0)
+    assert run["picks"][0]["ok"], run["picks"][0]["error"]
+    o = orders()[0]
+    assert (o["type"], o["price"], o["stop"], o["target"], o["expires"]) == ("limit", 98.0, 96.0, 102.0, 4e9)
+    assert o["setup"]["order"] == "limit" and o["setup"]["spec"] == "limit:intraday" and o["setup"]["bot"]["run"] == run["id"]
+    assert o["qty"] * (o["price"] - o["stop"]) == pytest.approx(300)  # 0.3% of 100,000; fees come on top, as on every order
+    shown = run["picks"][0]
+    assert shown["order"] == "limit" and shown["size"] == "low" and shown["risk_pct"] == 0.3 and shown["price"] == 98.0
+
+
+def test_the_bot_cancels_its_limit_order_when_the_plan_drops_out_of_the_scan(world, monkeypatch):
+    """Rassam, 2026-12-04: "cancel when the setup drops out of the scan". Only the bot's own orders, only when the new
+    scan planned the coin again without that side; a coin the scan could not plan says nothing."""
+    monkeypatch.setattr(bot, "config", lambda: CFG | {"pick_share": 1.0})
+    world.rows, world.coins = [], [coin(c) for c in ("SOL", "ADA", "XRP")]
+    play()
+    first = check(world, 10_000.0)
+    assert [p["symbol"][8:11] for p in first["picks"] if p["ok"]] == ["SOL", "ADA", "XRP"]
+    broker.place("BINANCE:DOTUSDT.P", "long", "limit", 96.0, 102.0, price=98.0, now=10_500.0, path=bot.LEDGER)  # Rassam's own
+    world.coins = [coin("SOL", long=None), coin("ADA"), coin("DOT", long=None)]  # XRP: its candles could not be read
+    second = check(world, 10_000.0 + 3_600)
+    assert sorted(o["symbol"][8:11] for o in orders()) == ["ADA", "DOT", "XRP"]
+    assert second["cancelled"] == [{"symbol": "BINANCE:SOLUSDT.P", "side": "long", "kind": "intraday", "price": 98.0,
+                                    "ok": True, "error": None}]
+    gone = broker.load(bot.LEDGER)["unfilled"]
+    assert [(u["symbol"], u["reason"]) for u in gone] == [("BINANCE:SOLUSDT.P", "dropped")]
+
+
+def test_a_dropped_plan_counts_as_unfilled_but_a_cancel_by_hand_does_not():
+    from edgewise.forwardtest import brief
+    got = brief.fills(1, [{"reason": r} for r in ("dropped", "expired", "cancelled")], 2.0, 1)
+    assert (got["dropped"], got["cancelled"], got["fill_pct"], got["per_order_r"]) == (1, 1, 100 / 3, 2.0 / 3)
+
+
+def test_a_limit_pick_stays_at_the_smallest_size_whatever_the_evidence_and_confidence():
+    cands = bot.limit_offers([job([], coins=[coin("SOL")])], set(), set(), CFG)
+    strong = [c | {"points": [{"label": str(i), "ok": True} for i in range(7)]} for c in cands]
+    text = json.dumps({"picks": [{"id": 1, "confidence": "high"}]})
+    assert bot.parse(text, strong, 1, CFG)[0][0]["size"] == "low"
+
+
+def test_only_the_best_plans_of_a_candle_are_offered_and_the_list_never_slides_down():
+    coins = [coin(f"C{i}", long=float(i)) for i in range(10)]
+    first = bot.limit_offers([job([], coins=coins)], set(), set(), CFG)
+    assert [c["row"]["symbol"] for c in first] == ["BINANCE:C9USDT.P", "BINANCE:C8USDT.P", "BINANCE:C7USDT.P"]
+    judged, held = {c["key"] for c in first}, {"C9", "C8"}
+    assert bot.limit_offers([job([], coins=coins)], judged, held, CFG) == []  # the same candle: nothing further down
+    newer = [c | {"bar_time": 2} for c in coins]
+    assert [c["row"]["symbol"][8:10] for c in bot.limit_offers([job([], coins=newer)], judged, held, CFG)] == ["C7", "C6", "C5"]
+
+
+def test_each_kind_has_its_own_list():
+    jobs = [job([], kind, coins=[coin(f"{kind[0].upper()}{i}") for i in range(5)]) for kind in ("intraday", "swing")]
+    got = bot.limit_offers(jobs, set(), set(), CFG)
+    assert [c["kind"] for c in got] == ["intraday"] * 3 + ["swing"] * 3
+    assert {c["row"]["spec"] for c in got} == {"limit:intraday", "limit:swing"}
+
+
+def test_a_coin_is_offered_once_on_its_better_side_and_old_candles_or_held_coins_are_not():
+    coins = [coin("BOTH", long=40.0, short=60.0), coin("NONE", long=None), coin("OLD", long=99.0, bar=0), coin("HELD", long=99.0)]
+    got = bot.limit_offers([job([], coins=coins)], set(), {"HELD"}, CFG)
+    assert [(c["row"]["symbol"], c["row"]["side"]) for c in got] == [("BINANCE:BOTHUSDT.P", "short")]
+
+
+def test_equal_scores_put_the_more_traded_coin_first():
+    got = bot.limit_offers([job([], coins=[coin("THIN", value=1e5), coin("DEEP", value=9e7)])], set(), set(), CFG)
+    assert [c["row"]["symbol"] for c in got] == ["BINANCE:DEEPUSDT.P", "BINANCE:THINUSDT.P"]
+
+
+def test_limit_plans_can_be_turned_off_in_the_config():
+    assert bot.limit_offers([job([], coins=[coin("SOL")])], set(), set(), CFG | {"limit_offer": 0}) == []
+
+
+def test_the_agent_is_told_a_candidate_is_an_untested_limit_plan(world):
+    world.rows, world.coins = [row("ADA")], [coin("SOL", pump=True)]
+    play()
+    check(world, 10_000.0)
+    market, limit = [ln for ln in world.asked[0].splitlines() if ln[:2] in ("1.", "2.")]
+    assert "LIMIT" not in market
+    assert "SOLUSDT long" in limit and "LIMIT PLAN, untested, no strategy" in limit and "waits at 98 (support, 2.0% away)" in limit
+    assert "24h volume $5.0M" in limit and "PUMP WARNING" in limit
+
+
+def test_a_strategy_setup_on_the_same_coin_comes_before_its_limit_plan(world):
+    world.rows, world.coins = [row("SOL")], [coin("SOL"), coin("ADA")]
+    world.reply = {"note": "ok", "picks": [{"id": i, "confidence": "low"} for i in (1, 2)]}
+    play()
+    run = check(world, 10_000.0)
+    assert run["candidates"] == 2  # SOL's setup and ADA's plan
+    assert [(p["symbol"], p["order"]) for p in run["picks"]] == [("BINANCE:SOLUSDT.P", "market")]  # at most 60% are taken
+
+
+def test_every_check_keeps_what_each_scan_did_and_why_its_setups_were_left_out(world):
+    world.rows = [row("OK"), row("LOWRR", rr=1.5), row("SIZE") | {"size_test": {"result": "failed"}},
+                  row("UNK") | {"size_test": {"result": "unavailable"}}, row("BAD") | {"watch_only": True}, row("IDLE", fired=False)]
+    world.coins = [coin("PLAN"), coin("PAIR", short=1.0)]
+    play()
+    run = check(world, 10_000.0)
+    assert run["scans"] == [{"kind": "intraday", "scanned": 559, "universe": 559, "strategies": 1, "fired": 5, "offered": 1,
+                             "dropped": {"below 2R": 1, "its strategy failed on coins of this size": 1,
+                                         "the coin's size could not be read": 1, "its strategy failed testing": 1},
+                             "plans": 3, "plans_offered": 2}]
+
+
+def test_setups_offered_before_and_held_coins_are_counted_as_such():
+    rows = [row("SEEN"), row("HELD")]
+    report = bot.scan_report([job(rows)], {bot.key_of(rows[0])}, {"HELD"}, CFG, [], [])
+    assert report[0]["dropped"] == {"already offered on this candle": 1, "the coin already has a trade or order": 1}
+
+
+def test_a_failed_scan_is_shown_beside_the_one_that_worked(world, monkeypatch):
+    bot.save_settings(running=False, kinds=["intraday", "swing"])
+    monkeypatch.setattr(scan, "start", lambda m, kind, v: ("a" if kind == "intraday" else "b") * 12)
+    monkeypatch.setattr(scan, "get", lambda i: job([], "intraday") if i[0] == "a" else
+                        job([], "swing") | {"status": "error", "error": "boom", "result": None})
+    play()
+    run = check(world, 10_000.0)
+    assert [(s["kind"], s.get("error")) for s in run["scans"]] == [("intraday", None), ("swing", "Swing scan failed: boom")]
+
+
+def test_an_unexpected_error_closes_the_check(world, monkeypatch):
+    monkeypatch.setattr(bot, "candidates", lambda *a: 1 / 0)
+    play()
+    for t in (10_000.0, 10_015.0):
+        bot.tick(t, world.ask)
+    assert len(bot.status()["runs"]) == 1 and "ZeroDivisionError" in bot.status()["runs"][0]["error"]
+
+
+def test_only_one_process_runs_the_bot(world):
+    play()
+    bot.DIR.mkdir(parents=True, exist_ok=True)
+    with (bot.DIR / ".lock").open("w") as other:
+        fcntl.flock(other, fcntl.LOCK_EX)
+        bot.tick(10_000.0, world.ask)
+    assert not world.started
+
+
+def test_settings_are_checked_and_only_play_restarts_the_clock(world):
+    for bad in ({"every_min": 5}, {"kinds": []}, {"kinds": ["scalp"]}):
+        with pytest.raises(ValueError):
+            bot.save_settings(**bad)
+    play(50.0)
+    play(99.0)
+    assert bot.settings()["played"] == 50.0  # already playing
+    s = bot.save_settings(every_min=30)
+    assert bot.due_at(s, {"last": 100.0}) == 100.0 + 1_800 and bot.due_at(s, {"last": 10.0}) == 50.0
+
+
+def test_the_picker_file_names_a_model_and_a_prompt():
+    model, prompt = bot.picker()
+    assert model == "haiku" and '"picks"' in prompt and "never all" in prompt
+
+
+def test_the_api_checks_changes_and_refuses_other_sites(world):
+    from fastapi.testclient import TestClient
+
+    from edgewise.api.app import app
+
+    c = TestClient(app)
+    assert c.put("/api/forward-bot", json={"every_min": 30}).json()["ai"]["calls_per_day"] == 48
+    for bad in ({"every_min": 45}, {"kinds": []}, {"kinds": ["scalp"]}):
+        assert c.put("/api/forward-bot", json=bad).status_code == 422
+    assert c.put("/api/forward-bot", json={"running": True}, headers={"origin": "https://evil.example"}).status_code == 403
+    assert not bot.settings()["running"]
+    assert c.put("/api/forward-bot", json={"running": True}).json()["running"]
+    assert c.put("/api/forward-bot", json={"running": False}).json()["stage"] == "paused"
+
+
+# ── the IDX bot (D-163) ──────────────────────────────────────
+MON_10 = datetime(2026, 12, 7, 10, 0, tzinfo=bot.JKT).timestamp()  # a Monday, 10:00 in Jakarta
+
+
+def idx_row(stock="BBRI", rr=1.0, bar=1):
+    """An IDX long at 1,000 (ticks of 5): stop 950, target at `rr`."""
+    return row() | {"symbol": f"IDX:{stock}", "rr": rr, "bar_time": bar, "tf": "1h",
+                    "plan": {"entry": 1000.0, "stop": 950.0, "targets": [1000.0 + 50 * rr], "atr_pct": 2.0, "value_traded": 25e9}}
+
+
+@pytest.fixture
+def idx(world, monkeypatch):
+    world.markets, world.systems, world.price = [], [], 1000.0
+    world.rows = [idx_row(s) for s in ("BBRI", "TLKM", "ASII", "BMRI")]  # 4 x pick_share 0.6: at most 2 picks
+    world.reply = {"note": "ok", "picks": [{"id": i, "confidence": "low", "why": "w", "against": "a"} for i in (1, 2)]}
+    monkeypatch.setattr(bot, "config", lambda: CFG | {"idx": {"min_rr": 0}})
+    monkeypatch.setattr(broker, "_start_equity", lambda: {"crypto": 100_000.0, "idx": 100_000_000.0})
+    monkeypatch.setattr(scan, "start", lambda m, kind, v: world.markets.append(m) or world.started.append(kind) or "a" * 12)
+    ask = world.ask
+    world.ask = lambda prompt, system, *, model: world.systems.append(system) or ask(prompt, system, model=model)
+    bot.save_settings(running=False, kinds=["intraday"], market="idx")
+    return world
+
+
+def test_idx_open_hours_are_weekdays_nine_to_five_jakarta():
+    at = lambda *a: datetime(*a, tzinfo=bot.JKT).timestamp()
+    assert bot.idx_open_at(MON_10) == MON_10
+    assert bot.idx_open_at(at(2026, 12, 7, 8, 0)) == at(2026, 12, 7, 9, 0)      # before the open: that morning
+    assert bot.idx_open_at(at(2026, 12, 7, 17, 0)) == at(2026, 12, 8, 9, 0)     # after 17:00: the next day
+    assert bot.idx_open_at(at(2026, 12, 11, 18, 0)) == at(2026, 12, 14, 9, 0)   # Friday night: Monday
+    assert bot.idx_open_at(at(2026, 12, 12, 11, 0)) == at(2026, 12, 14, 9, 0)   # Saturday: Monday
+
+
+def test_the_idx_bot_scans_idx_takes_any_rr_and_trades_in_the_idx_account(idx):
+    bot.save_settings(running=True, now=MON_10, market="idx")
+    bot.tick(MON_10, idx.ask, market="idx")
+    assert idx.markets == ["idx"] and len(idx.asked) == 1 and "Forward picker, IDX" in idx.systems[0]
+    assert "Open IDX paper trades" in idx.asked[0] and "traded Rp 25.0bn a day" in idx.asked[0]
+    run = bot.status("idx")["runs"][0]
+    assert (run["found"], run["candidates"], run["error"], run["market"]) == (4, 4, None, None)  # 1R setups: no minimum
+    placed = orders()
+    assert [o["market"] for o in placed] == ["idx", "idx"] and all(o["lots"] and o["qty"] % 100 == 0 for o in placed)
+    assert all(o["setup"]["bot"]["run"] == run["id"] for o in placed)
+    # the crypto bot is untouched: its own settings, no run, and none of these orders counted as its trades
+    assert not bot.settings()["running"] and not bot.status()["runs"] and bot.status()["open"]["orders"] == 0
+    assert bot.status("idx")["open"]["orders"] == 2 and bot._dir("idx") != bot._dir("crypto")
+
+
+def test_the_crypto_bot_keeps_its_two_r_minimum(idx):
+    """The IDX block applies to IDX only: the same 1R setup is dropped by the crypto rules."""
+    assert bot.why_not(idx_row(), set(), set(), bot.config_for("crypto")) == "below 2R"
+    assert bot.why_not(idx_row(), set(), set(), bot.config_for("idx")) is None
+
+
+def test_the_idx_bot_waits_for_the_market_to_open(idx):
+    sat = datetime(2026, 12, 12, 11, 0, tzinfo=bot.JKT).timestamp()
+    bot.save_settings(running=True, now=sat, market="idx")
+    bot.tick(sat, idx.ask, market="idx")
+    st = bot.status("idx")
+    assert not idx.started and st["stage"] == "waiting"
+    assert st["next_at"] == datetime(2026, 12, 14, 9, 0, tzinfo=bot.JKT).timestamp()
+    assert st["ai"]["calls_per_day"] == 8  # 09:00 to 17:00, hourly
+
+
+def test_the_real_config_has_no_idx_rr_minimum():
+    cfg = bot.yaml.safe_load((bot.ROOT / "config" / "screener.yaml").read_text())["forward_bot"]
+    assert cfg["idx"] == {"min_rr": 0} and cfg["min_rr"] >= 2
+    assert bot.picker("idx")[0] == bot.picker("crypto")[0] == "haiku"
+
+
+def test_the_api_runs_each_markets_bot_apart(idx):
+    from fastapi.testclient import TestClient
+
+    from edgewise.api.app import app
+
+    c = TestClient(app)
+    out = c.put("/api/forward-bot?market=idx", json={"running": True, "kinds": ["intraday", "swing"]}).json()
+    assert out["market"] == "idx" and out["running"] and out["kinds"] == ["intraday", "swing"]
+    assert not c.get("/api/forward-bot").json()["running"]  # crypto is still paused
+    assert c.get("/api/forward-bot?market=us").status_code == 422
+
+
+# ── the ledger ───────────────────────────────────────────────
+def test_the_ledger_waits_for_another_process(monkeypatch, tmp_path):
+    monkeypatch.setattr(broker, "STORE", tmp_path / "paper.json")
+    got = threading.Event()
+
+    def writer():
+        with broker._lock:
+            got.set()
+
+    with (tmp_path / ".paper.lock").open("w") as other:
+        fcntl.flock(other, fcntl.LOCK_EX)
+        t = threading.Thread(target=writer, daemon=True)
+        t.start()
+        assert not got.wait(0.2)
+    assert got.wait(2)
+    t.join(2)
+
+
+def test_the_agent_is_told_when_a_setup_enters_on_a_buy_stop():
+    r = row("BBRI")
+    r["plan"] |= {"entry": 4010.0, "entry_stop": {"within_bars": 2, "bar_time": 1}}
+    ask = lambda r: bot.question([{"row": r, "points": bot.confluence(r), "order": "market", "kind": "swing"}],
+                                 {"positions": [], "orders": []}, 1, "idx")
+    assert "buy stop at 4010, live 2 sessions" in ask(r)
+    assert "buy stop" not in ask(row("BBRI"))

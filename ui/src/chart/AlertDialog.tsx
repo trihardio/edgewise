@@ -5,6 +5,7 @@
 import { Pencil, RotateCcw, Trash2 } from 'lucide-react'
 import { useEffect, useState, type FormEvent } from 'react'
 import { api } from '../api'
+import { Select } from '../components/Select'
 import { fmtPrice, tickerOf } from '../lib/format'
 import { checkAlert, cleanAlerts, condText, CONDS, type Alert, type AlertCond } from './alerts'
 import { Dialog } from './Dialog'
@@ -147,20 +148,17 @@ export function AlertDialog() {
         <form className="td-box al-form" onSubmit={save}>
           <strong>{d.id ? 'Edit alert' : 'Create alert'} on {tickerOf(d.symbol)}</strong>
           <div className="dfp-grid">
-            <label htmlFor="al-cond" className="label">Condition</label>
-            <select id="al-cond" className="input" value={d.cond} onChange={(e) => patch({ cond: e.target.value as AlertCond })}>
-              {CONDS.map((c) => <option key={c.id} value={c.id}>{c.label}</option>)}
-            </select>
+            <span className="label">Condition</span>
+            <Select aria-label="Condition" value={d.cond} options={CONDS.map((c) => ({ value: c.id, label: c.label }))} onChange={(v) => patch({ cond: v as AlertCond })} />
             {lines.length > 0 && (
               <>
-                <label htmlFor="al-on" className="label">Level</label>
-                <select id="al-on" className="input" value={d.lineId ?? ''} onChange={(e) => {
-                  const l = lines.find((x) => x.id === e.target.value)
-                  patch({ lineId: l ? l.id : null, price: l ? String(l.p) : d.price })
-                }}>
-                  <option value="">Price</option>
-                  {lines.map((l) => <option key={l.id} value={l.id}>Horizontal line {fmtPrice(d.symbol, l.p)}</option>)}
-                </select>
+                <span className="label">Level</span>
+                <Select aria-label="Level" value={d.lineId ?? ''}
+                  options={[{ value: '', label: 'Price' }, ...lines.map((l) => ({ value: l.id, label: `Horizontal line ${fmtPrice(d.symbol, l.p)}` }))]}
+                  onChange={(v) => {
+                    const l = lines.find((x) => x.id === v)
+                    patch({ lineId: l ? l.id : null, price: l ? String(l.p) : d.price })
+                  }} />
               </>
             )}
             <label htmlFor="al-price" className="label">Value</label>
@@ -187,7 +185,7 @@ export function AlertDialog() {
           {problem && <p className="kp-problem" role="alert">{problem}</p>}
           <div className="td-act">
             <button type="button" className="btn btn-quiet btn-sm" onClick={close}>Cancel</button>
-            <button type="submit" className="btn btn-sm">{d.id ? 'Save' : 'Create'}</button>
+            <button type="submit" className="btn btn-primary btn-sm">{d.id ? 'Save' : 'Create'}</button>
           </div>
         </form>
       )}
@@ -227,7 +225,7 @@ export function AlertsPanel({ tz, symbol }: { tz: string; symbol: string }) {
       <div className="al-box">
         <header className="al-head">
           <strong>Alerts</strong>
-          <button type="button" className="btn btn-sm" onClick={() => openAlertDialog(symbol)}>Create alert</button>
+          <button type="button" className="btn btn-primary btn-sm" onClick={() => openAlertDialog(symbol)}>Create alert</button>
         </header>
         <h3 className="al-group">Active · {active.length}</h3>
         {active.length ? <ul className="al-list">{active.map(row)}</ul> : <p className="mute al-empty">No active alerts. ⌥A or the price scale's + adds one.</p>}

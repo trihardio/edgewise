@@ -1,0 +1,30 @@
+/* Quant → Models → PCA. Colours come from styles/tokens.css only; the shared panel, tile and chart classes do the rest. */
+.qm-pca-side { display: flex; flex-direction: column; gap: var(--s3); min-width: 0; }
+
+.qm-pca-sliders { display: grid; gap: var(--s3); }
+.qm-pca-slider { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 2px var(--s3); font-size: var(--text-sm); }
+.qm-pca-slider label { color: var(--text-2); }
+.qm-pca-slider output { font-weight: 600; text-align: right; }
+.qm-pca-slider input[type='range'] { grid-column: 1 / -1; width: 100%; margin: 0; accent-color: var(--accent); }
+
+.qm-pca-list { display: flex; flex-direction: column; align-items: stretch; margin-bottom: var(--s3); }
+.qm-pca-list button { display: flex; justify-content: space-between; gap: var(--s2); text-align: left; }
+.qm-pca-list small { color: var(--faint); font-size: var(--text-xs); }
+.qm-pca-set { display: grid; gap: var(--s2); margin-bottom: var(--s3); }
+.qm-pca-set > span { font-size: var(--text-xs); color: var(--mute); }
+.qm-pca-actions { display: flex; flex-wrap: wrap; gap: var(--s2); margin-top: var(--s3); }
+.qm-pca-syms { display: grid; gap: var(--s2); margin-bottom: var(--s3); }
+.qm-pca-syms .input { width: 100%; }
+.qm-pca-state { margin: var(--s3) 0 0; font-size: var(--text-xs); color: var(--mute); line-height: 1.5; }
+
+.qm-pca-bar { fill: var(--data); opacity: 0.72; transition: opacity var(--fast) var(--ease); }
+.qm-pca-bar.is-noise { fill: var(--faint); }
+.qm-pca-bar[data-on='true'] { opacity: 1; }
+.qm-pca-edge { stroke: var(--text-1); stroke-dasharray: 4 3; }
+.qm-pca-edge-label { fill: var(--text-1); font: 500 10.5px var(--font-num); }
+
+.qm-pca-heat-wrap { max-height: 340px; overflow: auto; }
+.qm-pca-heat th { position: sticky; top: 0; background: var(--bg); z-index: 1; }
+.qm-pca-heat td.qm-pca-cell { text-align: right; background: color-mix(in srgb, var(--c) var(--a), transparent); }
+.qm-pca-heat th small { color: var(--mute); font-weight: 400; margin-left: 4px; }
+.qm-pca-left { margin: var(--s2) 0 0; padding-left: var(--s4); font-size: var(--text-xs); color: var(--mute); }

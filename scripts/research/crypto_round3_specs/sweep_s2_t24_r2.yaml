@@ -1,0 +1,46 @@
+market: crypto
+kind: intraday
+status: idea
+timeframe: 1h
+start: '2020-01-01'
+symbols:
+- BINANCE:BTCUSDT.P
+- BINANCE:ETHUSDT.P
+- BINANCE:SOLUSDT.P
+costs: market
+risk:
+  initial_equity: 10000
+  risk_per_trade_pct: 1.0
+  max_position_pct: 100
+indicators:
+  close_loc: (close - low) / (high - low)
+  flow: zscore(taker(4), 168)
+  lo48: prev(lowest(low, 48), 1)
+long:
+  confluences:
+    items:
+    - name: BTC fell 3% or more in 24h
+      when: btc('roc(close, 24) < -3')
+    - name: RSI 14 below 40
+      when: rsi(close, 14) < 40
+    - name: Close in the top quarter of the bar
+      when: close_loc > 0.75
+    - name: BTC dropping (4h z-score under -1)
+      when: btc('zscore(roc(close, 4), 168) < -1')
+    min_score: 1
+  rules:
+  - low < lo48
+  - close > lo48
+  - close_loc > 0.6
+  - flow > 0.5
+  - atr(14) > 0.015 * close
+name: Crypto Sweep Reclaim Flow [s2_t24_r2]
+exit:
+  stop:
+    type: atr
+    length: 14
+    mult: 2
+  target:
+    type: rr
+    value: 2
+  time_stop_bars: 24

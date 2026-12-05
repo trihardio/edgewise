@@ -1,5 +1,5 @@
 // Number, price and time formatting. One place, so every screen prints figures the same way.
-import type { Market } from '../api'
+import type { Market, PaperReason } from '../api'
 
 const MINUS = '−' // a real minus sign, same width as the digits
 
@@ -11,6 +11,20 @@ export function marketOf(symbol: string): Market {
   if (['COMEX', 'NYMEX', 'CBOT', 'ICEUS', 'CME'].includes(prefix)) return 'commodity'
   return 'us'
 }
+
+/** What a position is really on, as the paper order check reads it (hunt.asset in screener/hunt.py): one coin whatever
+ * its exchange, contract, dollar coin or multiplier. Any other symbol, DEX addresses included, is itself. */
+export function assetOf(symbol: string): string {
+  if (marketOf(symbol) !== 'crypto' || symbol.toUpperCase().startsWith('DEX:')) return symbol
+  const coin = symbol.split(':').slice(-1)[0].toUpperCase().replace(/\.P$/, '').replace(/(?<=.)(USDT|USDC|FDUSD|BUSD|USD)$/, '')
+  return (/^(?:10{2,}|1M)(?=[A-Z])(.+)$/.exec(coin) ?? /^(.+?)10{2,}$/.exec(coin))?.[1] ?? coin
+}
+
+/** Why a paper trade closed. */
+export const PAPER_REASON = {
+  stop: 'Stop', target: 'Target', manual: 'Closed by hand', exit_rule: 'Exit rule', early_profit: 'Early profit',
+  time_stop: 'Time limit', soft_time_stop: 'Time limit, in profit',
+} as const satisfies Record<PaperReason, string>
 
 export const tickerOf = (symbol: string) => symbol.split(':').slice(1).join(':') || symbol
 
@@ -109,3 +123,25 @@ export const ago = (t: number, now: number) => {
 
 /** A timeframe the way TradingView's interval row writes it: 1d is D, 1w is W, intraday as is. */
 export const tfLabel = (tf: string) => (tf === '1d' ? 'D' : tf === '1w' ? 'W' : tf)
+
+/** What a Paper press on the Screener placed, in words. The server says which order each setup became: a strategy
+ *  that enters on a buy stop waits at its price, every other one is bought at market. `limit`: a limit-plan press. */
+export function placedNote(done: { symbol: string; side: 'long' | 'short'; type?: 'market' | 'limit' | 'stop' }[], limit: boolean): string {
+  const names = (rs: { symbol: string }[]) => rs.map((r) => tickerOf(r.symbol)).join(', ')
+  if (limit) return done.length ? `Paper limit order placed for ${names(done)}: it fills if the price reaches the limit before the order runs out.` : ''
+  const stops = done.filter((r) => r.type === 'stop'), rest = done.filter((r) => r.type !== 'stop')
+  return [
+    stops.length ? `Paper ${stops[0].side === 'long' ? 'buy' : 'sell'} ${stops.length === 1 ? 'stop' : 'stops'} placed for ${names(stops)}: ${stops.length === 1 ? 'it fills' : 'they fill'} only if the price trades through the order before it runs out.` : '',
+    rest.length ? `Paper ${rest.length === 1 ? 'order' : 'orders'} placed for ${names(rest)}: ${rest.length === 1 ? 'it fills' : 'they fill'} at the next 1-minute open.` : '',
+  ].filter(Boolean).join(' ')
+}
+
+/** A failed risk check as the paper broker shows it: the rule and the number that broke it (portfolio/risk.py and
+ *  screener/hunt.py send `value` and `limit`). Leverage is a multiple, the bucket-count rule a count, the rest % of equity. */
+export function refusalText(c: { id: string; label: string; value: unknown; limit: unknown }): string {
+  if (c.id === 'liquidation' && typeof c.value === 'number') return `${c.label}: liquidation at ${c.value.toPrecision(4)}, stop at ${c.limit}`
+  if (typeof c.value !== 'number' || c.limit === null || c.limit === undefined) return c.label
+  const unit = c.id === 'cluster' ? '' : c.id.endsWith('_leverage') && c.id !== 'no_leverage' ? '×' : '%'
+  const when = c.id === 'daily_loss' || c.id === 'drawdown_halt' ? 'now' : 'would be' // the halts read the book as it is
+  return `${c.label}: ${when} ${c.value}${unit}, limit ${c.limit}${unit}`
+}

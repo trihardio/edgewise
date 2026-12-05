@@ -399,7 +399,7 @@ export function MonteCarlo({ bt, tz, load }: { bt: McSubject; tz: string; load?:
         </span>
       </div>
       {hint && <p className="mc-note mute">{hint}</p>}
-      {body}
+      <div className="mc-body arrive-fade" key={mc ? 'data' : 'wait'}>{body}</div>
       {kept}
     </div>
   )

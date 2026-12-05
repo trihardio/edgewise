@@ -27,7 +27,9 @@ LAG_DAYS: dict[str, int] = {
     "BAA10Y": 1, "BAMLH0A0HYM2": 1,                    # credit spreads: next day
     "DTWEXBGS": 7,                                     # H.10 broad dollar: weekly release, up to a week late
     "WALCL": 2, "WTREGEN": 2,                          # H.4.1: Wednesday level, out Thursday 16:30 ET, usable Friday
-    "CPIAUCSL": 45, "UNRATE": 45,                      # dated the 1st of the reference month, out 5 to 6 weeks later
+    # CPI: dated the 1st of the reference month; on ALFRED release dates since 2007, 28% came after day 45 (up to
+    # 14 days later, shutdowns) and 235 of 238 within day 52 (round 9, 2026-12-05). UNRATE: not measured.
+    "CPIAUCSL": 52, "UNRATE": 45,
     "USREC": 365,                                      # NBER announces peaks and troughs many months late
 }
 

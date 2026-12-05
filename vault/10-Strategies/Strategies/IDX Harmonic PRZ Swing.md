@@ -1,6 +1,6 @@
 ---
 type: strategy
-status: backtesting
+status: rejected
 market: idx
 symbols: [IDX:BBCA, IDX:BBRI, IDX:BMRI, IDX:TLKM, IDX:ASII]
 timeframe: 1d
@@ -74,3 +74,12 @@ What we learned (v2):
 - Failed gates now: min_trades. By entry year: 2024 0.36R (5), 2025 0.72R (21), 2026 -0.20R (8).
 - Only 34 out-of-sample trades: the market filter keeps it out of a falling market, so the sample is thin. Read the grade with that in mind.
 - Candidate only: the design was chosen with out-of-sample results in view (see the research note). No forward test yet. Tick size not modelled.
+
+## Round 6: long window and a clean holdout (2026-11-28)
+Source: [[2026-11-28 IDX strategies round 6, long window]]. v2 on the 2009-2017 holdout: 21 trades in 9 years across 838 stocks (+0.30R, demo +6.3%);
+design set 69 trades. Holdout batch D (9 out-of-sample trades), whole-window C (41 trades). Too rare to judge, and too rare
+to be useful by Rassam's 2026-11-28 rule (a strategy with few trades is useless).
+
+## Concepts used (linked 2026-12-05)
+From the rules' DSL calls, joined to the concept library (`config/concepts.yaml`, `python -m edgewise concepts`).
+- `strategies/idx-harmonic-prz-swing-v2.yaml`: [[Time-Series Momentum]] · [[High-Volume Return Premium]] · [[Market Breadth]]

@@ -1,0 +1,90 @@
+/* The Forward test tab (ForwardBrief): Two-Block Print look, tokens only. Shared pieces (ts-kv, ts-actions, ts-confirm)
+   are in tester.css. */
+.fw { display: grid; gap: var(--s5); padding: var(--s3) var(--s4) var(--s6); align-content: start; min-width: 0; }
+.fw > section, .fw-body > section { display: grid; gap: var(--s2); min-width: 0; }
+.fw-body { display: grid; gap: var(--s5); min-width: 0; align-content: start; }
+.fw h3.label, .fw h4.label { display: flex; align-items: center; gap: var(--s1); }
+.fw p { line-height: 1.5; }
+.fw-bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s3); font-size: var(--text-sm); }
+.fw-bar .btn, .fw-improve .btn { gap: 6px; }
+.fw-bar .fw-pick { width: 230px; }
+/* one height across the bar: the segmented control, the pick and the button are all 34px */
+.fw-bar .seg button { height: 34px; padding: 0 var(--s3); }
+.fw-bar .btn-sm { height: 34px; padding: 0 var(--s3); }
+.fw-headline { font-size: var(--text-lg); font-weight: 600; line-height: 1.4; max-width: 70ch; text-wrap: balance; }
+
+.fw-tiles { display: flex; flex-wrap: wrap; } /* the tile count varies with the markets traded: the last row stretches, so no tile is left alone beside an empty gap */
+.fw-tiles > .tile { flex: 1 1 160px; min-width: 0; }
+.fw-tiles .tile > small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.fw-chart { display: grid; gap: var(--s2); min-width: 0; }
+.fw-chart ol, .fw-strats, .fw-conds { margin: 0; padding: 0; list-style: none; }
+.fw-chart ol { display: flex; gap: 2px; overflow-x: auto; padding-bottom: var(--s1); }
+.fw-chart li { flex: 1 0 44px; display: grid; gap: 4px; justify-items: center; font-size: var(--text-xs); transition: background var(--fast) var(--ease); } /* the bars share the whole width, so a short run is not a small chart in a corner */
+.fw-chart li:hover { background: var(--hover); }
+.fw-plot { position: relative; width: 100%; height: 96px; }
+.fw-plot::before { content: ''; position: absolute; inset-inline: 0; top: var(--zero); height: 1px; background: var(--line-strong); }
+.fw-plot i { position: absolute; left: 50%; width: 20px; min-height: 2px; translate: -50% 0; background: var(--up); border-radius: 4px 4px 0 0; }
+.fw-plot i[data-down] { background: var(--down); border-radius: 0 0 4px 4px; }
+.fw-name { color: var(--text-2); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.fw-list { display: grid; gap: 6px; padding-left: var(--s4); list-style: disc; line-height: 1.5; max-width: 90ch; }
+.fw-list li::marker { color: var(--faint); }
+.fw-tag {
+  justify-self: start; padding: 1px 7px; border: 1px solid var(--line-strong); border-radius: var(--radius);
+  font-size: var(--text-xs); color: var(--text-2); white-space: nowrap;
+}
+.fw-tag[data-tone='good'] { color: var(--up); border-color: currentColor; }
+.fw-tag[data-tone='bad'] { color: var(--down); border-color: currentColor; }
+.fw-tag[data-tone='warn'] { color: var(--accent); border-color: currentColor; }
+
+.fw-strats { display: grid; }
+.fw-strat { display: grid; gap: var(--s2); padding: var(--s3) 0; border-top: 1px solid var(--line); }
+.fw-strat > header { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); }
+.fw-strat .mute { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.fw-improve { display: grid; gap: var(--s2); }
+
+.fw-trade { border-top: 1px solid var(--line); }
+.fw-trade > summary {
+  position: relative; display: grid; grid-template-columns: minmax(120px, 1.1fr) minmax(120px, 1.4fr) minmax(90px, 1.4fr) 54px 108px; align-items: center;
+  gap: 2px var(--s3); padding: 9px var(--s2) 9px var(--s5); font-size: var(--text-sm); cursor: pointer; list-style: none;
+  transition: background var(--fast) var(--ease);
+}
+.fw-trade > summary::before { /* the folds' chevron (base.css), in the gutter at the left */
+  content: ''; position: absolute; left: var(--s3); top: 17px; width: 5px; height: 5px; border: solid var(--faint); border-width: 0 1.5px 1.5px 0;
+  rotate: -45deg; transition: rotate var(--fast) var(--ease), border-color var(--fast) var(--ease);
+}
+.fw-trade[open] > summary::before { rotate: 45deg; top: 15px; }
+.fw-trade > summary:hover::before { border-color: var(--text-1); }
+.fw-trade > summary::-webkit-details-marker { display: none; }
+.fw-trade > summary:hover, .fw-trade[open] > summary { background: var(--hover); }
+.fw-trade > summary:focus-visible { outline-offset: -2px; }
+.fw-sym, .fw-from { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fw-from { color: var(--text-2); }
+.fw-r { text-align: right; }
+.fw-line { grid-column: 1 / -1; color: var(--faint); font-size: var(--text-xs); line-height: 1.5; }
+.fw-detail { display: grid; gap: var(--s3); padding: var(--s3) var(--s2) var(--s4) var(--s5); font-size: var(--text-sm); }
+.fw-detail > .btn { justify-self: start; }
+.fw-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--s3) var(--s5); }
+.fw-conds { display: grid; gap: 4px; line-height: 1.5; }
+.fw-conds li { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 4px; color: var(--mute); }
+.fw-conds li svg { margin-top: 3px; }
+.fw-conds li[data-ok] { color: var(--text-1); }
+.fw-conds li[data-ok] svg { color: var(--up); }
+.fw-conds code { color: var(--faint); font-size: var(--text-xs); overflow-wrap: anywhere; }
+
+.fw-strip { position: relative; display: block; height: 16px; }
+.fw-strip::before { content: ''; position: absolute; inset-inline: 0; top: 7.5px; height: 1px; background: var(--line-strong); }
+.fw-strip i { position: absolute; }
+.fw-tick { top: 2px; width: 1px; height: 12px; background: var(--faint); }
+.fw-tick[data-kind='stop'] { width: 2px; background: var(--down); }
+.fw-tick[data-kind='target'] { width: 2px; background: var(--up); }
+.fw-range { top: 6px; height: 4px; min-width: 2px; border-radius: 2px; background: var(--faint); opacity: 0.6; }
+.fw-dot { top: 4px; width: 8px; height: 8px; translate: -50% 0; border-radius: 50%; background: var(--text-1); box-shadow: 0 0 0 2px var(--bg); }
+.fw-dot[data-tone='up'] { background: var(--up); }
+.fw-dot[data-tone='dn'] { background: var(--down); }
+
+@media (max-width: 1200px) { /* the side columns leave little room: the strip gets its own line */
+  .fw-trade > summary { grid-template-columns: minmax(0, 1fr) 54px 108px; }
+  .fw-from, .fw-strip { grid-column: 1 / -1; }
+}

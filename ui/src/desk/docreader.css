@@ -1,0 +1,58 @@
+/* The crawler view of a run (desk/DocReader.tsx): a company page with its marked lines, threads from the reader to the
+   marks, and the find bar. Colours are the tokens; risk words take the down colour; motion stops under "reduce motion". */
+.dr { display: grid; gap: var(--s2); min-width: 0; }
+.dr-live { grid-column: 1 / -1; }
+.dr-head { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); min-width: 0; font-size: var(--text-xs); }
+.dr-src { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dr-src b { font-weight: 600; color: var(--text-1); text-transform: capitalize; }
+.dr-count { display: inline-flex; align-items: center; gap: 6px; flex: none; }
+.dr-open { display: inline-flex; color: var(--mute); }
+.dr-open:hover { color: var(--text-1); }
+.dr-tabs { display: flex; gap: 4px; min-width: 0; overflow-x: auto; }
+.dr-tab { flex: none; height: auto; padding: 3px 8px; border: 1px solid var(--line); border-radius: var(--radius); background: none; color: var(--text-2); font: inherit; font-family: var(--font-mono); cursor: pointer; transition: border-color var(--fast) var(--ease), color var(--fast) var(--ease), background var(--fast) var(--ease), transform 120ms var(--ease); }
+.dr-tab::after { content: none; } /* a pill marks its selection with its border: the shared tab underline would be a second mark */
+.dr-tab:hover { border-color: var(--line-hover); }
+.dr-tab:active { background: var(--hover); transform: var(--press); }
+.dr-tab[aria-selected='true'] { border-color: var(--text-1); color: var(--text-1); }
+
+.dr-page { position: relative; height: 240px; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg); }
+.dr:not(.dr-live) .dr-page { height: 320px; }
+.dr-text { position: relative; padding: 30px var(--s4) var(--s4); transition: transform 450ms var(--ease); }
+.dr-line { margin: 0 0 4px; font-size: 11px; line-height: 1.6; color: var(--faint); overflow-wrap: anywhere; }
+.dr-hit { color: var(--text-2); }
+.dr-gap { margin: 2px 0 6px; text-align: center; color: var(--faint); font-size: 11px; letter-spacing: 0.3em; }
+.dr-note { margin: var(--s5) 0; text-align: center; color: var(--mute); font-size: var(--text-sm); }
+.dr-text mark { padding: 0 2px; border-radius: 3px; background: var(--accent-wash); color: var(--text-1); outline: 1px solid var(--accent); animation: dr-pop 260ms var(--ease) both; }
+.dr-text mark[data-tone='-'] { background: var(--down-wash); outline-color: var(--down); }
+.dr-text mark[data-cur] { outline-width: 2px; outline-offset: 1px; }
+@keyframes dr-pop { from { outline-offset: 6px; outline-color: transparent; } }
+
+.dr-hub { position: absolute; z-index: 2; top: 4px; left: 50%; transform: translateX(-50%); max-width: 60%; padding: 2px 10px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  border-radius: 999px; background: var(--text-1); color: var(--bg); font-family: var(--font-mono); font-size: 10px; line-height: 16px; }
+.dr-threads { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.dr-threads line { stroke: var(--accent); stroke-width: 1; stroke-opacity: 0.55; stroke-dasharray: 1; stroke-dashoffset: 0; animation: dr-draw 320ms var(--ease) both; }
+.dr-threads line[data-tone='-'] { stroke: var(--down); }
+.dr-threads line[data-cur] { stroke-width: 1.6; stroke-opacity: 1; }
+@keyframes dr-draw { from { stroke-dashoffset: 1; } }
+
+.dr-find { display: grid; gap: 6px; padding: var(--s2) var(--s3); border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel-2); font-size: var(--text-sm); }
+.dr-find-top { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); min-width: 0; }
+.dr-find-top > span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dr-find-top b { color: var(--text-1); }
+.dr-k { display: inline-flex; align-items: center; gap: 4px; flex: none; color: var(--mute); font-family: var(--font-mono); font-size: var(--text-xs); }
+.dr-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.dr-chip { padding: 1px 8px; border: 1px solid var(--line); border-radius: 999px; background: none; color: var(--text-2); font: inherit; font-size: var(--text-xs); }
+button.dr-chip { cursor: pointer; }
+button.dr-chip:hover:not(:disabled) { border-color: var(--line-hover); }
+.dr-chip[aria-pressed='true'], .dr-chip[data-on] { border-color: var(--text-1); color: var(--text-1); }
+.dr-chip:disabled { opacity: 0.45; cursor: default; }
+.dr-cur { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s3); margin: 0; min-width: 0; }
+.dr-cur-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-1); }
+.dr-tag { flex: none; font-size: 10px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); }
+.dr-tag[data-tone='-'] { color: var(--down); }
+.dr-foot { margin: 0; font-size: var(--text-xs); }
+
+@media (prefers-reduced-motion: reduce) {
+  .dr-text { transition: none; }
+  .dr-text mark, .dr-threads line { animation: none; }
+}

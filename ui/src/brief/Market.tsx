@@ -1,20 +1,63 @@
 // Brief sections about the market as a whole: the IHSG daily view, the morning check against the US night,
 // outside markets and headlines.
-import { useMemo, type CSSProperties } from 'react'
+import { useMemo, type CSSProperties, type ReactNode } from 'react'
 import type { Brief, BriefLevel } from '../api'
 import { cssVar } from '../components/PriceChart'
-import { More } from '../components/ui'
+import { Info, More } from '../components/ui'
 import { fmtNum } from '../lib/format'
 import { BriefChart, type BriefBand, type BriefLine } from './BriefChart'
 import { dir, longDate, pct, rate, shortDate } from './fmt'
 import { Key, Lead, Section, Tile } from './parts'
 
 const NF0 = (v: number | null | undefined) => fmtNum(v, 0)
+const NO_SHAPES: never[] = [] // one array for every render: a new one would rebuild the chart
 
-// ── 2. IHSG daily view ──────────────────────────────────────────────────────
-export function IndexSection({ brief }: { brief: Brief }) {
+type TileRow = { label: string; value: ReactNode; note?: ReactNode; info?: ReactNode }
+
+/** The IHSG's close, bias, next-session bands and ATR. One list, shown as tiles on top (older briefs) or inside the panel. */
+function indexTiles(brief: Brief): TileRow[] {
   const ix = brief.index
   const sc = brief.scorecard
+  const r = ix.range_next
+  const band = (lo: number | null | undefined, hi: number | null | undefined) => (lo == null || hi == null ? '—' : `${NF0(lo)} – ${NF0(hi)}`)
+  const held = (key: '50' | '80') => sc?.out_of_sample.range?.[key]
+  const meaning = (key: '50' | '80') => {
+    const h = held(key)
+    return (
+      <span>
+        Built to hold the next session&apos;s low and high {key}% of the time.
+        {h ? ` Measured out of sample: both held ${rate(h.both_held, 1)} of ${fmtNum(h.sessions, 0)} sessions.` : ''}
+      </span>
+    )
+  }
+  return [
+    { label: 'Close', value: fmtNum(ix.close, 2), note: <span className={`num ${dir(ix.change_pct)}`}>{pct(ix.change_pct)} on the day</span> },
+    { label: 'Bias', value: <span className="bf-val-sm">{ix.bias}</span> },
+    { label: 'Next session, 80% band', value: band(r.low80, r.high80), note: held('80') ? `held ${rate(held('80')!.both_held, 1)} of ${fmtNum(held('80')!.sessions, 0)}` : undefined, info: meaning('80') },
+    { label: 'Next session, 50% band', value: band(r.low50, r.high50), note: held('50') ? `held ${rate(held('50')!.both_held, 1)} of ${fmtNum(held('50')!.sessions, 0)}` : undefined, info: meaning('50') },
+    { label: 'ATR', value: ix.atr_pct == null ? '—' : `${fmtNum(ix.atr_pct, 2)}%`, info: 'Average true range over 14 sessions, as % of the close.' },
+  ]
+}
+
+/** The same figures as `.tiles` on top of the screen, for a past date that has no live call. */
+export function IndexTiles({ brief }: { brief: Brief }) {
+  return (
+    <div className="tiles bf-tiles">
+      {indexTiles(brief).map((t) => (
+        <div key={t.label} className="tile">
+          <span>{t.label}{t.info ? <Info label={`About ${t.label}`}>{t.info}</Info> : null}</span>
+          <b className="num">{t.value}</b>
+          {t.note ? <small>{t.note}</small> : null}
+        </div>
+      ))}
+    </div>
+  )
+}
+
+// ── 2. IHSG daily view ──────────────────────────────────────────────────────
+/** `tiles`: show the figure tiles in the panel (when the screen's top row is the call, not these). */
+export function IndexSection({ brief, tiles = true }: { brief: Brief; tiles?: boolean }) {
+  const ix = brief.index
   const lines = useMemo<BriefLine[]>(() => {
     const up = cssVar('--up'), dn = cssVar('--down')
     return [
@@ -30,18 +73,6 @@ export function IndexSection({ brief }: { brief: Brief }) {
     return out
   }, [ix.range_next])
 
-  const r = ix.range_next
-  const band = (lo: number | null | undefined, hi: number | null | undefined) => (lo == null || hi == null ? '—' : `${NF0(lo)} – ${NF0(hi)}`)
-  const held = (key: '50' | '80') => sc?.out_of_sample.range?.[key]
-  const meaning = (key: '50' | '80') => {
-    const h = held(key)
-    return (
-      <span>
-        Built to hold the next session&apos;s low and high {key}% of the time.
-        {h ? ` Measured out of sample: both held ${rate(h.both_held, 1)} of ${fmtNum(h.sessions, 0)} sessions.` : ''}
-      </span>
-    )
-  }
   const levels: { label: string; l: BriefLevel }[] = [
     ...ix.resistances.map((l, i) => ({ label: `Resistance ${i + 1}`, l })).reverse(),
     ...ix.supports.map((l, i) => ({ label: `Support ${i + 1}`, l })),
@@ -49,24 +80,23 @@ export function IndexSection({ brief }: { brief: Brief }) {
 
   return (
     <Section title="IHSG daily view" aside={ix.name}>
-      <ul className="rep-tiles">
-        <Tile label="Close" value={fmtNum(ix.close, 2)} note={<span className={`num ${dir(ix.change_pct)}`}>{pct(ix.change_pct)} on the day</span>} />
-        <Tile label="Bias" value={<span className="bf-val-sm">{ix.bias}</span>} />
-        <Tile label="Next session, 80% band" value={band(r.low80, r.high80)} note={held('80') ? `held ${rate(held('80')!.both_held, 1)} of ${fmtNum(held('80')!.sessions, 0)}` : undefined} info={meaning('80')} />
-        <Tile label="Next session, 50% band" value={band(r.low50, r.high50)} note={held('50') ? `held ${rate(held('50')!.both_held, 1)} of ${fmtNum(held('50')!.sessions, 0)}` : undefined} info={meaning('50')} />
-        <Tile label="ATR" value={ix.atr_pct == null ? '—' : `${fmtNum(ix.atr_pct, 2)}%`} info="Average true range over 14 sessions, as % of the close." />
-      </ul>
+      {tiles ? (
+        <ul className="rep-tiles">
+          {indexTiles(brief).map((t) => <Tile key={t.label} label={t.label} value={t.value} note={t.note} info={t.info} />)}
+        </ul>
+      ) : null}
       <div className="bf-split">
         <div className="bf-pane">
           <p className="bf-legend">
             <Key colour="var(--ind-2)">MA20</Key>
             <Key colour="var(--ind-3)">MA50</Key>
+            {ix.ma200_line && <Key colour="var(--ind-4)">MA200</Key>}
             <Key colour="var(--up)" kind="level">Support</Key>
             <Key colour="var(--down)" kind="level">Resistance</Key>
             <span className="bf-key"><i className="bf-swatch" aria-hidden="true" />Next-session 80% and 50% bands</span>
           </p>
-          <BriefChart candles={ix.candles} ma20={ix.ma20_line} ma50={ix.ma50_line} shapes={[]} tick={null} symbol="IDX:COMPOSITE"
-            decimals={2} height={360} visible={45} extraLines={lines} bands={bands} label="IHSG daily candles with MA20, MA50, supports, resistances and the next-session range" />
+          <BriefChart candles={ix.candles} ma20={ix.ma20_line} ma50={ix.ma50_line} ma200={ix.ma200_line} shapes={ix.drawings ?? NO_SHAPES} tick={0.01} symbol="IDX:COMPOSITE"
+            decimals={2} height={360} visible={63} controls extraLines={lines} bands={bands} label="IHSG daily candles with its averages, supports, resistances, trend lines, Fibonacci grid, patterns and the next-session range" />
         </div>
         <div className="bf-side">
           <table className="rep-table bf-levels">
@@ -108,12 +138,13 @@ export function IndexSection({ brief }: { brief: Brief }) {
 /** Row of the five-row morning table that a given S&P 500 move falls in. */
 const nightRow = (p: number) => (p <= -1 ? 0 : p <= -0.25 ? 1 : p < 0.25 ? 2 : p < 1 ? 3 : 4)
 
-export function MorningSection({ brief }: { brief: Brief }) {
+/** `wide`: take the whole row (a past date has no call beside it). */
+export function MorningSection({ brief, wide }: { brief: Brief; wide?: boolean }) {
   const rows = brief.morning_check
   const k = brief.night_known
   const hit = k && rows.length === 5 ? nightRow(k.spx_pct) : -1
   return (
-    <Section title="Tomorrow morning check" aside="check before the open" info="This brief is written before the US session. Check this table before the open.">
+    <Section cols={wide ? undefined : 5} title="Tomorrow morning check" aside="check before the open" info="This brief is written before the US session. Check this table before the open.">
       <p className="bf-lead">
         {k ? (
           <b>S&amp;P 500 closed <span className={`num ${dir(k.spx_pct)}`}>{pct(k.spx_pct)}</span> on {longDate(k.bar_date)}.</b>
@@ -155,7 +186,7 @@ export function OutsideSection({ brief, tz }: { brief: Brief; tz: string }) {
   const when = (t: number | null) =>
     t ? new Intl.DateTimeFormat('en-GB', { timeZone: tz, day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date(t * 1000)) : '—'
   return (
-    <Section title="Outside markets" aside="final at 16:30" info="Each market's last close, final at 16:30 Jakarta.">
+    <Section cols={5} title="Outside markets" aside="final at 16:30" info="Each market's last close, final at 16:30 Jakarta.">
       <ul className="rep-tiles bf-mkts" style={{ '--cols': [6, 5, 4, 3].find((c) => brief.outside.length % c === 0) ?? 4 } as CSSProperties}>
         {brief.outside.map((o) => (
           <Tile key={o.symbol} label={o.label} value={closeFmt(o.close)}

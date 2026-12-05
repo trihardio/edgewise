@@ -21,7 +21,7 @@ export function BotRun({ runKey, bots, onDone }: { runKey: number; bots: Bot[] |
     <div className="ts-botrun">
       <Activity run={run} bot={bots?.find((b) => b.id === run.bot)} />
       {run.status !== 'running' && (
-        <div className="ts-answer">
+        <div className="ts-answer arrive-fade">
           {run.status === 'error'
             ? <p role="alert" className="ts-err">{run.error}{run.hint ? ` ${run.hint}` : ''}</p>
             : <div className="ts-answer-text"><AnswerView run={run} /></div>}

@@ -1,3 +1,7 @@
+> **Status (2026-12-01, D-134):** reworked after Rassam's reference screens. A top bar replaces the sidebar, the app
+> opens on a hub (a world map with one live tile per screen), there is a World map screen, and every screen is one
+> centred column with a title strip, tiles and panels. **Rules: `ui/DESIGN.md`.** The older status below is the record.
+>
 > **Status (2026-11-23):** built. Screens: Home, Chart, Heatmap, Strategy Tester, Trade Plan, Desk (bots as
 > pixel-art people plus a workflow map). The look follows Decision Log D-011, which replaced the first
 > "Two-Block Print" look at Rassam's request: TradingView's dark colour scheme, TradingView's font stack

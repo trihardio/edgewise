@@ -63,3 +63,6 @@ Change one thing at a time.
 - Swing size n: 3 to 5 gives fewer and larger legs. Move both uses (`abcd`, `in_fib_zone`) together.
 - Fib band: 0.618-0.786 to the narrow 0.618-0.65 pocket, to see if the narrow zone adds anything.
 - RSI level: set `min_score: 1` so `rsi(close,14) < 40` must hold, then try 30.
+
+## Status change (2026-11-28)
+- 2026-11-28: `strategies/crypto-abcd-golden-zone.yaml` set to `status: rejected` ([[Decision Log]] D-094): pooled in-sample -0.02R a trade on the Binance top 40; vault/30-Research/2026-11-28 Crypto strategy lab.md.

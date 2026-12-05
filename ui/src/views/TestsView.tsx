@@ -1,14 +1,15 @@
-import { Play } from 'lucide-react'
+import { Play, Plus } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react'
 import { api, ApiError, fetchCached, useQuery, type Backtest, type BacktestSummary, type BatchListRow, type Meta, type Strategy, type Trade, type Verdict } from '../api'
 import { EquityChart } from '../components/EquityChart'
 import { MonteCarlo } from '../components/MonteCarlo'
 import { Select } from '../components/Select'
 import { SymbolInput } from '../components/SymbolInput'
-import { GateList, Info, Notice, Seal, Skeleton, VerdictSeal } from '../components/ui'
+import { Collapse, GateList, Info, Notice, PageBar, Panel, Seal, Skeleton, Stat, VerdictSeal } from '../components/ui'
 import { fmtDate, fmtNum, fmtPct, fmtPrice, fmtQty, fmtSigned, tickerOf, tone, verdictWord } from '../lib/format'
 import { setState, useStore } from '../lib/store'
 import { BuildPanel } from '../tester/BuildPanel'
+import { ForwardBrief } from '../tester/ForwardBrief'
 import { getJobs, setJobs, useJobs, type TesterTab } from '../tester/jobs'
 import { StrategyCard } from '../tester/StrategyCard'
 import { StrategyExplain } from '../tester/StrategyExplain'
@@ -51,8 +52,8 @@ function SavedList({ list, selected, loading, error, retry, only, onlyName, runs
       <ul className="tests-rows">
         {stockRuns.map((r) => (
           <li key={r.job_id}>
-            <button type="button" className="tests-row" title={`${r.name}: open this run in the ${r.market === 'us' ? 'NASDAQ' : 'IDX'} stocks tab`}
-              onClick={() => { const m = r.market === 'us' ? 'us' : 'idx'; setJobs({ tab: m, batch: { ...getJobs().batch, [m]: r.job_id } }) }}>
+            <button type="button" className="tests-row" title={`${r.name}: open this run in the ${r.market === 'us' ? 'NASDAQ stocks' : r.market === 'crypto' ? 'Crypto coins' : 'IDX stocks'} tab`}
+              onClick={() => { const m = r.market === 'us' ? 'us' : r.market === 'crypto' ? 'crypto' : 'idx'; setJobs({ tab: m, batch: { ...getJobs().batch, [m]: r.job_id } }) }}>
               <span className="tests-row-sym">
                 <b>{r.universe}</b>
                 <span className="mute">{r.mode} · {fmtDate(r.started, tz, true)}</span>
@@ -108,11 +109,11 @@ function SavedList({ list, selected, loading, error, retry, only, onlyName, runs
   ))
 
   return (
-    <section aria-label="Saved tests" className="ts-saved">
-      <div className="ts-head">
-        <h2 className="label panel-title" title={only && !all && onlyName ? `Saved tests of ${onlyName}` : 'Saved tests of every strategy'}>Saved tests</h2>
+    <section aria-label="Saved tests" className="ts-saved tt-saved">
+      <div className="panel-head tt-sub">
+        <span title={only && !all && onlyName ? `Saved tests of ${onlyName}` : 'Saved tests of every strategy'}>Saved tests</span>
         {only && (
-          <button type="button" className="btn btn-quiet btn-sm" aria-pressed={all} onClick={() => setAll((v) => !v)}>
+          <button type="button" className="btn btn-quiet btn-sm tt-push" aria-pressed={all} onClick={() => setAll((v) => !v)}>
             {all ? 'This strategy' : 'All strategies'}
           </button>
         )}
@@ -125,9 +126,7 @@ function SavedList({ list, selected, loading, error, retry, only, onlyName, runs
 
 // ── run bar ───────────────────────────────────────────────────────────────────
 
-function RunBar({ meta, strategies, onDone }: { meta: Meta; strategies: Strategy[] | undefined; onDone: (b: Backtest) => Promise<void> }) {
-  const picked = useStore((s) => s.strategy)
-  const strat = strategies?.find((s) => s.path === picked) ?? strategies?.[0]
+function RunBar({ meta, strategies, strat, onDone }: { meta: Meta; strategies: Strategy[] | undefined; strat: Strategy | undefined; onDone: (b: Backtest) => Promise<void> }) {
   // null means "the strategy's own default"
   const [symbol, setSymbol] = useState<string | null>(null)
   const [tf, setTf] = useState<string | null>(null)
@@ -149,6 +148,9 @@ function RunBar({ meta, strategies, onDone }: { meta: Meta; strategies: Strategy
   const startBad = start.trim() !== '' && !/^\d{4}-\d{2}-\d{2}$/.test(start.trim())
   const oosBad = !(oosNum > 0 && oosNum < 100)
   const running = started !== null
+  const msg = error ?? (startBad ? 'Start date must look like 2024-01-31, or stay empty to use all the data.' : oosBad ? 'Out-of-sample share must be between 1 and 99 percent.' : '')
+  const lastMsg = useRef('')
+  if (msg) lastMsg.current = msg // the message keeps its words while it folds shut
 
   async function run() {
     if (!strat || running || startBad || oosBad || !sym.trim()) return
@@ -194,12 +196,12 @@ function RunBar({ meta, strategies, onDone }: { meta: Meta; strategies: Strategy
         <Play size={14} strokeWidth={1.6} aria-hidden="true" />
         {running ? <>Running <span className="num">{Math.max(0, Math.round((now - started) / 1000))}s</span></> : 'Run backtest'}
       </button>
-      {(error || startBad || oosBad) && (
-        <p className="tests-run-msg" role="alert">
-          {error ?? (startBad ? 'Start date must look like 2024-01-31, or stay empty to use all the data.' : 'Out-of-sample share must be between 1 and 99 percent.')}
-        </p>
-      )}
-      {running && <p className="tests-run-msg mute" role="status">The engine is fetching bars and running the test. The last result stays on screen until the new one lands.</p>}
+      <Collapse open={!!msg} className="tests-run-msg-wrap">
+        <p className="tests-run-msg" role="alert">{msg || lastMsg.current}</p>
+      </Collapse>
+      <Collapse open={running} className="tests-run-msg-wrap">
+        <p className="tests-run-msg mute" role="status">The engine is fetching bars and running the test. The last result stays on screen until the new one lands.</p>
+      </Collapse>
     </form>
   )
 }
@@ -221,6 +223,10 @@ const ROWS: [key: string, label: string, fmt: Fmt, toned?: boolean][] = [
   ['max_drawdown_pct', 'Max drawdown', (v) => fmtPct(v, 1)],
   ['sharpe', 'Sharpe', (v) => fmtNum(v, 2)],
   ['sortino', 'Sortino', (v) => fmtNum(v, 2)],
+  ['var95_pct', 'VaR 95%, one bar', (v) => (v === null || v === undefined ? '—' : fmtNum(v, 2) + '%')],
+  ['es975_pct', 'Expected shortfall 97.5%', (v) => (v === null || v === undefined ? '—' : fmtNum(v, 2) + '%')],
+  ['max_underwater_days', 'Longest time under water', (v) => (v === null || v === undefined ? '—' : fmtNum(v, 0) + ' d')],
+  ['tail5_r', 'Worst 5% of trades', r2],
   ['exposure_pct', 'Exposure', pct1],
   ['avg_bars_held', 'Average bars held', (v) => fmtNum(v, 1)],
   ['longest_losing_streak', 'Longest losing streak', (v) => fmtNum(v, 0)],
@@ -306,22 +312,27 @@ function TradesTable({ bt, tz }: { bt: Backtest; tz: string }) {
 
 const TABS = ['Overview', 'Performance summary', 'List of trades', 'Monte Carlo'] as const
 
-/** The out-of-sample figures that lead the Overview. Same measures and formats as the Performance summary. */
-const STRIP = ['return_pct', 'max_drawdown_pct', 'trades', 'win_rate_pct', 'profit_factor']
+/** The out-of-sample figures that lead the result, as tiles. Same measures and formats as the Performance summary. */
+const STRIP = ['expectancy_r', 'return_pct', 'max_drawdown_pct', 'win_rate_pct', 'trades', 'profit_factor']
 
-function Strip({ bt }: { bt: Backtest }) {
+function Tiles({ bt }: { bt: Backtest }) {
   return (
-    <section className="tests-strip" aria-label="Out-of-sample figures">
-      <h3 className="label">Out-of-sample</h3>
-      <dl>
-        {STRIP.map((k) => {
-          const [key, label, fmt, toned] = ROWS.find((r) => r[0] === k)!
-          const v = bt.stats.oos[key]
-          const n = typeof v === 'number' ? v : null
-          return <div key={key}><dt>{label}</dt><dd className={`num ${toned ? tone(n) : ''}`}>{fmt(n)}</dd></div>
-        })}
-      </dl>
-    </section>
+    <div className="tt-figs">
+      <p className="tt-cap">Out-of-sample figures</p>
+      <div className="tiles tt-tiles">
+      {STRIP.map((k) => {
+        const [key, label, fmt, toned] = ROWS.find((r) => r[0] === k)!
+        const v = bt.stats.oos[key]
+        const n = typeof v === 'number' ? v : null
+        return (
+          <div className="tile" key={key}>
+            <span>{label}</span>
+            <b className={`${toned ? tone(n) : ''}`}>{fmt(n)}</b>
+          </div>
+        )
+      })}
+      </div>
+    </div>
   )
 }
 
@@ -348,7 +359,7 @@ function Tabs({ bt, tz }: { bt: Backtest; tz: string }) {
         ))}
       </div>
       <div key={at} className={tab === 'Overview' ? 'tests-panel is-overview' : 'tests-panel'} role="tabpanel" id={`tests-panel-${at}`} aria-labelledby={`tests-tab-${at}`} tabIndex={0}>
-        {tab === 'Overview' ? <><Strip bt={bt} /><EquityChart equity={bt.equity} cut={bt.cut} tz={tz} /></>
+        {tab === 'Overview' ? <EquityChart equity={bt.equity} cut={bt.cut} tz={tz} />
           : tab === 'Performance summary' ? <ResultsTable bt={bt} /> : tab === 'Monte Carlo' ? <MonteCarlo bt={bt} tz={tz} /> : <TradesTable bt={bt} tz={tz} />}
       </div>
     </>
@@ -362,7 +373,7 @@ function Side({ bt, meta, refresh, spec }: { bt: Backtest | undefined; meta: Met
   const [tab, setTab] = useState<'strategy' | 'gates'>('strategy')
   const tabs = [['strategy', 'Strategy'], ['gates', 'Gates']] as const
   return (
-    <aside className="tri-side" aria-label="Strategy and evidence">
+    <aside className="panel tt-side" aria-label="Strategy and evidence">
       <div className="ts-tabs sx-tabs" role="tablist" aria-label="Side panel">
         {tabs.map(([id, label]) => (
           <button key={id} type="button" role="tab" id={`side-tab-${id}`} aria-controls="side-panel" aria-selected={tab === id} onClick={() => setTab(id)}>
@@ -421,7 +432,7 @@ function Evidence({ bt, meta, refresh }: { bt: Backtest | undefined; meta: Meta;
 }
 
 const TESTER_TABS: { id: TesterTab; label: string }[] = [
-  { id: 'backtest', label: 'Backtest' }, { id: 'idx', label: 'IDX stocks' }, { id: 'us', label: 'NASDAQ stocks' }, { id: 'build', label: 'Build a strategy' },
+  { id: 'backtest', label: 'Backtest' }, { id: 'idx', label: 'IDX stocks' }, { id: 'us', label: 'NASDAQ stocks' }, { id: 'crypto', label: 'Crypto coins' }, { id: 'forward', label: 'Forward test' }, { id: 'build', label: 'Build a strategy' },
 ]
 
 export default function TestsView({ meta }: { meta: Meta }) {
@@ -437,11 +448,12 @@ export default function TestsView({ meta }: { meta: Meta }) {
   const stored = useStore((s) => s.backtestId)
   const items = list.data?.backtests
   const strats = strategies.data?.strategies
-  const strat = strats?.find((s) => s.path === picked) ?? strats?.[0]
   // a stored id may be a stock of an IDX or NASDAQ run, which the saved list leaves out: open it anyway
   const id = stored ?? (items?.[0]?.id ?? null)
   const detail = useQuery<Backtest>(id ? 'bt:' + id : null, () => api.backtest(id!))
   const bt = detail.data
+  // until one is picked, the strategy is the one whose result is open, so the card, the run bar and the result agree
+  const strat = strats?.find((s) => s.path === picked) ?? strats?.find((s) => s.path === bt?.spec) ?? strats?.[0]
   useEffect(() => { if (stored && detail.error?.status === 404) setState({ backtestId: null }) }, [stored, detail.error])
 
   const refreshAll = useRef(() => {})
@@ -456,7 +468,6 @@ export default function TestsView({ meta }: { meta: Meta }) {
     onChanged()
   }
 
-  const oosExp = bt ? (bt.stats.oos.expectancy_r as number | null) : null
   let main
   if (!id && list.loading) main = <div className="tests-skel"><Skeleton h={54} /><Skeleton h={220} /></div>
   else if (!id) main = (
@@ -468,20 +479,19 @@ export default function TestsView({ meta }: { meta: Meta }) {
   else if (!bt) main = <div className="tests-skel"><Skeleton h={54} /><Skeleton h={220} /><Skeleton h={120} /></div>
   else main = (
     <>
-      <header className="tests-head">
-        <VerdictSeal verdict={bt.verdict} passed={bt.gates_passed} total={bt.gates_total} note={`${bt.gates_passed} of ${bt.gates_total} gates passed`} />
-        <div className="tests-id">
-          <b>{bt.name}</b>
-          <span className="tests-id-line">
-            <span className="num">{bt.symbol} · {bt.tf}</span>
-            <span className="tests-tag" data-synthetic={bt.synthetic}>{bt.synthetic ? 'Synthetic data' : 'Real data'}</span>
-          </span>
-          <span className="num mute" title={bt.period}>{bt.period}</span>
+      <header className="tests-head tt-lead arrive-fade">
+        <div className="tt-verdict">
+          <VerdictSeal verdict={bt.verdict} passed={bt.gates_passed} total={bt.gates_total} note={`${bt.gates_passed} of ${bt.gates_total} gates passed`} />
+          <div className="tests-id">
+            <b>{bt.name}</b>
+            <span className="tests-id-line">
+              <span className="num">{bt.symbol} · {bt.tf}</span>
+              <span className="tests-tag" data-synthetic={bt.synthetic}>{bt.synthetic ? 'Synthetic data' : 'Real data'}</span>
+            </span>
+            <span className="num mute" title={bt.period}>{bt.period}</span>
+          </div>
         </div>
-        <div className="tests-fig">
-          <span className={`figure ${tone(oosExp)}`}>{oosExp === null ? '—' : fmtSigned(oosExp, 2) + 'R'}</span>
-          <span className="mute">Expectancy per trade, out-of-sample</span>
-        </div>
+        <Tiles bt={bt} />
       </header>
       <Tabs bt={bt} tz={tz} />
     </>
@@ -489,44 +499,59 @@ export default function TestsView({ meta }: { meta: Meta }) {
 
   const symbol = strat?.latest?.symbol ?? strat?.symbols[0] ?? ''
   const frame = strat?.latest?.tf ?? strat?.timeframe ?? '1d'
+  const gradeOf = (x: Strategy) => grades.data?.grades.find((g) => g.spec === x.path)?.grade ?? x.latest?.grade ?? null
+  const topGrade = strats && grades.data ? strats.filter((x) => { const g = gradeOf(x); return g === 'A' || g === 'B' }).length : null
+  const tabTitle = TESTER_TABS.find((t) => t.id === tab)?.label ?? ''
   return (
-    <div className="tri">
-      <aside className="tri-left ts-left" aria-label="Strategies and saved tests">
-        <StrategyList list={strats} grades={grades.data?.grades} selected={strat?.path ?? null} error={strategies.error?.message}
-          onPick={pick} onNew={() => setJobs({ tab: 'build' })} onChanged={onChanged}
-          archive={archive.data?.archive} />
-        <SavedList list={items} selected={id} loading={list.loading} error={list.error} retry={list.refresh}
-          only={strat?.path ?? null} onlyName={strat?.name} runs={batches.data?.jobs} tz={tz} />
-      </aside>
-      <section className="tests-main ts-main" aria-label="Strategy Tester">
-        <nav className="tests-pane ts-tabs" role="tablist" aria-label="Tester">
+    <div className="page tt">
+      <PageBar title="Strategy Tester" stats={<>
+        <Stat label="Strategies">{strats ? strats.length : '—'}</Stat>
+        <Stat label="Graded B or better">{topGrade ?? '—'}</Stat>
+        {tab === 'backtest' && bt && <span className="tt-opt"><Stat label="Open result">{verdictWord(bt.verdict)}</Stat></span>}
+      </>}>
+        <div role="tablist" aria-label="Tester">
           {TESTER_TABS.map((t) => (
             <button key={t.id} type="button" role="tab" aria-selected={tab === t.id} onClick={() => setJobs({ tab: t.id })}>{t.label}</button>
           ))}
-        </nav>
-        {tab === 'backtest' && (
-          <>
-            <div className="tests-pane">
-              {strat && <StrategyCard s={strat} bots={bots.data?.bots} symbol={symbol} tf={frame} tz={tz} onOpenResult={openResult} onChanged={onChanged} />}
-              <RunBar meta={meta} strategies={strats} onDone={onDone} />
-              {strategies.error && <p className="tests-run-msg" role="alert">Strategies did not load: {strategies.error.message}</p>}
-            </div>
-            <section className="tests-pane tests-result" aria-label="Result">{main}</section>
-          </>
-        )}
-        {(tab === 'idx' || tab === 'us') && (
-          <section className="tests-pane ts-scroll" aria-label={tab === 'idx' ? 'IDX stocks' : 'NASDAQ stocks'}>
-            {/* keyed: each market keeps its own picks instead of inheriting the other tab's */}
-            <StocksPanel key={tab} market={tab} strategies={strats} selected={strat} tz={tz} onOpen={openResult} />
-          </section>
-        )}
-        {tab === 'build' && (
-          <section className="tests-pane ts-scroll" aria-label="Build a strategy">
-            <BuildPanel bots={bots.data?.bots} strategies={strats} onChanged={onChanged} />
-          </section>
-        )}
-      </section>
-      <Side bt={tab === 'backtest' ? bt : undefined} meta={meta} refresh={detail.refresh} spec={strat?.path} />
+        </div>
+        <button type="button" className="btn btn-sm" onClick={() => setJobs({ tab: 'build' })} title="Describe a strategy and let the Strategy Lab build it">
+          <Plus size={14} strokeWidth={1.6} aria-hidden="true" />New
+        </button>
+      </PageBar>
+      <div className="page-body tt-fill">
+        <div className="tt-grid">
+          <div className="tt-left">
+            <aside className="panel tt-list" aria-label="Strategies">
+              <StrategyList list={strats} grades={grades.data?.grades} selected={strat?.path ?? null} error={strategies.error?.message}
+                onPick={pick} onChanged={onChanged} archive={archive.data?.archive} />
+            </aside>
+            <aside className="panel tt-saved-panel" aria-label="Saved tests">
+              <SavedList list={items} selected={id} loading={list.loading} error={list.error} retry={list.refresh}
+                only={strat?.path ?? null} onlyName={strat?.name} runs={batches.data?.jobs} tz={tz} />
+            </aside>
+          </div>
+          {tab === 'backtest' ? (
+            <section className="panel tt-mid" aria-label="Strategy and result">
+              <div className="tt-top arrive">
+                {strat && <StrategyCard s={strat} bots={bots.data?.bots} symbol={symbol} tf={frame} tz={tz} onOpenResult={openResult} onChanged={onChanged} />}
+                <RunBar meta={meta} strategies={strats} strat={strat} onDone={onDone} />
+                {strategies.error && <p className="tests-run-msg" role="alert">Strategies did not load: {strategies.error.message}</p>}
+              </div>
+              <section className="tests-result tt-result arrive" aria-label="Result">{main}</section>
+            </section>
+          ) : (
+            <Panel title={tabTitle} className="tt-mid">
+              {(tab === 'idx' || tab === 'us' || tab === 'crypto') && (
+                /* keyed: each market keeps its own picks instead of inheriting the other tab's */
+                <StocksPanel key={tab} market={tab} strategies={strats} selected={strat} tz={tz} onOpen={openResult} />
+              )}
+              {tab === 'forward' && <ForwardBrief strategies={strats} bots={bots.data?.bots} tz={tz} onChanged={onChanged} />}
+              {tab === 'build' && <BuildPanel bots={bots.data?.bots} strategies={strats} onChanged={onChanged} />}
+            </Panel>
+          )}
+          <Side bt={tab === 'backtest' ? bt : undefined} meta={meta} refresh={detail.refresh} spec={strat?.path} />
+        </div>
+      </div>
     </div>
   )
 }

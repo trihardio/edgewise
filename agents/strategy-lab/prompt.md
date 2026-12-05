@@ -40,8 +40,8 @@ commands. Result id = `<slug of the YAML name>__<SYMBOL, : as ->__<tf>` (file `d
    - **High win rate.** Win rate and R:R trade against each other. Break-even win rate before costs is 1 / (1 + R): a 0.5R
      target needs 67%, 1R needs 50%, 2R needs 33%. Costs push it up: BTC spot costs about 0.24% per round trip (0.10% fee +
      2 bps slippage each side, `config/markets.yaml`), which is about 0.5R on a 0.5% stop. So pick a 1R target (grid
-     0.8 to 1.5), a stop beyond the sweep, a minimum stop distance (about 1% of price, see `min_stop_pct` in
-     `strategies/ict-sweep-cisd-poi-v2.yaml`) and a `time_stop_bars`. Tell him a high win rate is easy with a small target
+     0.8 to 1.5), a stop beyond the sweep, a minimum stop distance (about 1% of price, so costs stay a small part of
+     1R) and a `time_stop_bars`. Tell him a high win rate is easy with a small target
      and proves nothing: the gates decide. Win rate above 80% with R:R above 2: check lookahead first.
 2. **Concepts:** brief `concept-librarian` with the school's MOC (`vault/10-Strategies/ICT|SMC|Orderflow|Other Frameworks|
    Quant.md`) and the concepts the request needs. Prefer concepts already coded in the DSL (MOC rows marked Coded,
@@ -107,6 +107,9 @@ When the IMPROVE task carries these parts, they change the steps above as follow
   and which show up in one run only; change only what repeats. `none ticked` = use the newest saved run.
 - **`Request: <his words>`**: his priority for what to change. The evidence rules still hold: if the runs argue against
   it, say so and do it anyway only if it cannot break a gate that passes now.
+- **A `Request:` that "comes from its paper forward test"**: `fwd.brief` has the trades behind it. Those causes are ideas
+  to test, not findings: a change must still win on the backtest, with the old version beside it. Never tune on the
+  forward-test trades themselves, or they stop being a test.
 - **`Save: replace`**: step 4 as written (the next `-v<N>`). After step 5, if the new version validated and passes at least
   as many gates out-of-sample as the old one, run `python -m edgewise strategy-archive <old spec path>`: the old file
   moves to the Tester's archive (restorable; its saved runs and notes stay), so the new version takes its place. If the
@@ -118,7 +121,7 @@ When the IMPROVE task carries these parts, they change the steps above as follow
 
 ## IDX and NASDAQ stock strategies: test across stocks
 A stock strategy is judged on many stocks at once, like the Strategy Tester's IDX stocks / NASDAQ stocks tabs.
-1. **Run** `make batch s=strategies/<slug>.yaml universe=<idx_all|lq45|ndx100> mode=<swing|intraday>` as a normal
+1. **Run** `make batch s=strategies/<slug>.yaml universe=<idx_all|lq45|ndx100|binance_top|binance_all|bybit_all> mode=<swing|intraday>` as a normal
    (foreground) Bash call with `timeout: 600000`. All IDX (~840 stocks) takes about 2 minutes. Never `run_in_background`:
    in a bot run nothing waits for a background command, so you would answer without its result. It prints the pooled
    verdict, the job id and the report path.

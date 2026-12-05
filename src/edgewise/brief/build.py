@@ -33,9 +33,9 @@ from edgewise.data.market import ROOT, DataError
 from edgewise.quant.vix import HANDLES, handle
 
 BRIEFS = ROOT / "data" / "briefs"
-CANDLES = 130  # bars sent with each chart
+CHART_LAYERS = ("structure", "trend", "patterns")  # structure-map layers a brief chart carries besides its own levels
 PIVOT_N = 5  # a swing needs 5 bars on each side, so it is only known 5 sessions later
-LOOK = 250  # sessions of history a stock page reads
+LOOK = 250  # sessions of history a stock page's levels and text read; its chart carries every bar on disk
 NIGHT_BUCKETS = ((-9.0, -0.01, "falls 1% or more"), (-0.01, -0.0025, "falls 0.25% to 1%"),
                  (-0.0025, 0.0025, "ends flat (within 0.25%)"), (0.0025, 0.01, "rises 0.25% to 1%"),
                  (0.01, 9.0, "rises 1% or more"))
@@ -349,6 +349,49 @@ def _px(v: float | None) -> str:
     return f"{v:,.0f}" if float(v).is_integer() else f"{v:,.2f}"
 
 
+def _chart(df: pd.DataFrame) -> dict[str, Any]:
+    """One chart's payload from every bar on disk (open, high, low, close and volume when known; index = session):
+    candles, MA20 / MA50 / MA200 bar for bar, and the structure map's drawings (swings and breaks, trend lines,
+    patterns: research/structure_map.py), each tagged with its layer."""
+    from edgewise.research import structure_map  # late: it imports this package's drawings
+
+    df = df.dropna(subset=["high", "low", "close"])
+    df = df.assign(open=df["open"].where(np.isfinite(df["open"]), df["close"]))  # the exchange's index summary has no open
+    sm = structure_map.compute(df, len(df))
+    vol = df["volume"].to_numpy(float) if "volume" in df else None
+    candles = [{"t": int(t.timestamp()), "o": float(x.open), "h": float(x.high), "l": float(x.low), "c": float(x.close)}
+               | ({} if vol is None else {"v": float(vol[k])})
+               for k, (t, x) in enumerate(zip(df.index, df.itertuples(), strict=True))]
+    # without the zigzag path: on a small chart it hides the bars, and the swing names and the XABCD already mark the turns
+    return {"candles": candles, "ma20_line": sm["ma"]["20"], "ma50_line": sm["ma"]["50"], "ma200_line": sm["ma"]["200"],
+            "drawings": [d for d in sm["drawings"] if d["layer"] in CHART_LAYERS and d["id"] != "swings"]}
+
+
+def _hourly_chart(df: pd.DataFrame, plan: dict[str, Any], kind: str, bands: list[dict[str, Any]]) -> dict[str, Any]:
+    """An intraday pick's chart on the bars its scan read: candles in Jakarta time, its own levels and the position box."""
+    from edgewise.brief import drawings
+
+    d = df[["open", "high", "low", "close", "volume"]].copy()
+    d.index = d.index.tz_convert("Asia/Jakarta").tz_localize(None)  # the axis prints the stamp as it is: show WIB
+    h, lo, c = (d[k].to_numpy(float) for k in ("high", "low", "close"))
+
+    def snap(x: float) -> float:
+        t = float(signals.tick(x, bands))
+        return round(x / t) * t
+
+    ch = _chart(d)
+    lv = levels(h[-LOOK:], lo[-LOOK:], c[-LOOK:], {}, snap)
+    for lev in lv["supports"] + lv["resistances"]:  # `levels` names its extremes for daily bars
+        for k, v in lev.items():
+            if isinstance(v, str):
+                lev[k] = v.replace("-session", "-bar")
+    tick = float(signals.tick(float(c[-1]), bands))
+    times = [x["t"] for x in ch["candles"]]
+    ch["drawings"] = [*drawings.for_card(times, h, lo, c, lv, tick), *ch["drawings"],
+                      drawings.position(times[-1], plan, tick, kind, step=3600)]
+    return {**ch, "tick": tick, "supports": lv["supports"], "resistances": lv["resistances"]}
+
+
 def card(ctx: Context, i: int, ticker: str, r: pd.DataFrame | None, with_chart: bool = True) -> dict[str, Any]:
     from edgewise.brief import drawings  # late: drawings imports this module's helpers
 
@@ -415,17 +458,12 @@ def card(ctx: Context, i: int, ticker: str, r: pd.DataFrame | None, with_chart: 
         if np.isfinite(ff):
             out["flow_note"] += f" Foreign net over 5 sessions: {100 * ff:+.1f}% of value traded."
     if with_chart:
-        n = min(CANDLES, len(c))
-        t = [int(pd.Timestamp(d).tz_localize("UTC").timestamp()) for d in dates[-n:]]
-        s20 = pd.Series(c).rolling(20).mean().to_numpy()[-n:]
-        s50 = pd.Series(c).rolling(50).mean().to_numpy()[-n:]
-        out["candles"] = [{"t": t[k], "o": float(o[-n:][k]), "h": float(h[-n:][k]), "l": float(lo[-n:][k]),
-                           "c": float(c[-n:][k]), "v": float(v[-n:][k])} for k in range(n)]
-        out["ma20_line"] = [None if not np.isfinite(x) else float(x) for x in s20]
-        out["ma50_line"] = [None if not np.isfinite(x) else float(x) for x in s50]
+        full = pd.DataFrame({k: b[k][:i + 1] for k in ("open", "high", "low", "close", "volume")},
+                            index=pd.DatetimeIndex(ctx.dates[:i + 1]))
+        ch = _chart(full)
         out["tick"] = float(signals.tick(last, bands))
         times = [int(pd.Timestamp(d).tz_localize("UTC").timestamp()) for d in dates]
-        out["drawings"] = drawings.for_card(times, h, lo, c, lv, out["tick"])
+        out.update(ch, drawings=drawings.for_card(times, h, lo, c, lv, out["tick"]) + ch["drawings"])
     return out
 
 
@@ -448,8 +486,16 @@ def index_view(ctx: Context, i: int) -> dict[str, Any]:
                 + (f" and {r[2]['price']:,.2f}" if len(r) > 2 else "") + ". If it fails there, a retest of "
                 + (f"{s[0]['price']:,.2f}-{s[1]['price']:,.2f}" if len(s) > 1 else f"{s[0]['price']:,.2f}")
                 + " is normal while the first support holds.")
-    n = min(CANDLES, len(ix))
-    cs = ix.iloc[-n:]
+    from edgewise.brief import drawings
+
+    try:  # years before the panel's first session, for the chart only (data.index_history)
+        old = data.index_history()
+        old = old.loc[old.index < ctx.dates[0], ["open", "high", "low", "close"]]
+    except Exception:  # noqa: BLE001 - Yahoo down on the first fetch: the chart keeps the panel's years
+        old = None
+    ch = _chart(ctx.index.iloc[:i + 1] if old is None or old.empty else pd.concat([old, ctx.index.iloc[:i + 1]]))
+    times = [int(pd.Timestamp(d).tz_localize("UTC").timestamp()) for d in ix.index]
+    ch["drawings"] = drawings.for_card(times, h, lo, c, {"supports": [], "resistances": []}, 0.01) + ch["drawings"]
     return {
         "name": "IHSG (Jakarta Composite)", "close": last, "change_pct": 100 * (last / prev - 1),
         "high": float(h[-1]), "low": float(lo[-1]), "ma20": ma20, "ma50": ma50, "bias": bias,
@@ -457,11 +503,7 @@ def index_view(ctx: Context, i: int) -> dict[str, Any]:
         "range_next": {k: (None if not np.isfinite(bd[k]) else float(bd[k])) for k in bd.index if k != "atr_pct"},
         "atr_pct": 100 * float(bd["atr_pct"]) if np.isfinite(bd["atr_pct"]) else None,
         "up_rate_all": float(hist.mean()) if len(hist) else None, "up_rate_sessions": len(hist),
-        "candles": [{"t": int(pd.Timestamp(d).tz_localize("UTC").timestamp()), "o": float(x.open) if np.isfinite(x.open)
-                     else float(x.close), "h": float(x.high), "l": float(x.low), "c": float(x.close)}
-                    for d, x in zip(cs.index, cs.itertuples(), strict=True)],
-        "ma20_line": [None if not np.isfinite(x) else float(x) for x in ix["close"].rolling(20).mean().iloc[-n:]],
-        "ma50_line": [None if not np.isfinite(x) else float(x) for x in ix["close"].rolling(50).mean().iloc[-n:]],
+        **ch,
     }
 
 
@@ -639,8 +681,8 @@ def live_record(ctx: Context) -> dict[str, Any] | None:
         briefs += 1
         for kind, saved_picks in (b.get("picks") or {}).items():
             for pk in saved_picks or []:
-                if pk["ticker"] not in ctx.p["close"].columns:
-                    continue
+                if pk["ticker"] not in ctx.p["close"].columns or pk.get("fired") is False:
+                    continue  # a setup that had not triggered was never a buy at the next open
                 out = resolve(ctx, i, pk["ticker"], pk["plan"])
                 rows.append({"date": day, "kind": kind, "ticker": pk["ticker"], "resolved": out is not None,
                              **(out or {"filled": False})})
@@ -681,6 +723,12 @@ def build(ctx: Context, date: Any = None, live: bool = False) -> dict[str, Any]:
     from edgewise.brief import picks as pickmod
 
     pk = pickmod.build(ctx, i, r)  # only setups fired by a strategy graded picks.min_grade or better; often none
+    bars: dict[tuple[str, str], pd.DataFrame] = {}
+    screener = live and i == ctx.row(ctx.last_date())  # a past day is replayed: the scan only reads the newest session
+    if screener:
+        sc_picks = pickmod.screened(ctx, i, r, pk["strategies"])
+        bars = sc_picks.pop("bars")
+        pk = {**pk, **sc_picks}
     picks: dict[str, list[dict[str, Any]]] = {k: pk[k] for k in pickmod.PICK_KINDS}
     tiers: dict[str, list[str]] = {}
     for tier in ("priority", "speculative", "wait", "defensive"):
@@ -694,23 +742,48 @@ def build(ctx: Context, date: Any = None, live: bool = False) -> dict[str, Any]:
     for t in order:
         if t not in seen:
             seen.append(t)
-    cards = [card(ctx, i, t, r) for t in seen[: int(ctx.cfg["cards"])]]
+    n_picked = len({p["ticker"] for k in pickmod.PICK_KINDS for p in picks[k]})  # every pick gets its page and chart
+    cards = [card(ctx, i, t, r) for t in seen[: max(int(ctx.cfg["cards"]), n_picked)]]
     for kind in pickmod.PICK_KINDS:  # the position box goes on the pick's own chart
         from edgewise.brief import drawings
         for p in picks[kind]:
             c = next((c for c in cards if c["ticker"] == p["ticker"]), None)
-            if c:
+            row = p.pop("scan", None)
+            if row and row["tf"] not in pickmod.SWING_TFS:  # read on hourly bars: its own hourly chart
+                p["chart"] = _hourly_chart(bars[(p["ticker"], row["tf"])], p["plan"], kind, ctx.idx_cfg["tick_size_bands"])
+            elif c:
                 c["drawings"].append(drawings.position(c["candles"][-1]["t"], p["plan"], c["tick"], kind))
+            if row and c:
+                from edgewise.brief import analysis
+                from edgewise.strategies.spec import load_spec
+                p["analysis"] = analysis.analyse(row, load_spec(ROOT / row["spec"]), bars[(p["ticker"], row["tf"])], p,
+                                                 p.get("chart") or c, c)
+    if screener:  # each picked stock's fundamental read (D-159): today's statements, so never on a replayed day
+        from edgewise.research import fundamental
+        from edgewise.research import stock as stockmod
+
+        fx = ctx.outside.get("USDIDR=X")
+        usd = stockmod._f(fx["close"].iloc[i]) if fx is not None else None
+        reads: dict[str, dict[str, Any]] = {}
+        for p in (p for k in pickmod.PICK_KINDS for p in picks[k]):
+            if p["ticker"] not in reads:
+                try:
+                    snap = stockmod.snapshot(ctx, p["ticker"], i)
+                    reads[p["ticker"]] = (fundamental.read(p["ticker"], snap["close"], snap["market_cap"], usd)
+                                          or {"error": "Yahoo's statements have no pre-tax profit line to judge."})
+                except Exception as e:  # noqa: BLE001 - one stock without statements must not stop the brief
+                    reads[p["ticker"]] = {"error": str(e)[:160]}
+            p["fundamentals"] = reads[p["ticker"]]
     night = ctx.night.iloc[i]
     shown = [p for k in pickmod.PICK_KINDS for p in picks[k]]
-    passed = bool(shown) and all(p["strategy"]["grade"] in "AB" for p in shown)  # every gate passed for each source
+    passed = bool(shown) and all(p.get("fired", True) and (p["strategy"]["grade"] or "F") in "AB" for p in shown)  # every gate passed for each source
     out = {
         "date": ctx.dates[i].date().isoformat(), "built_at": datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "decision_time": f"{ctx.cfg['decision_time']} Asia/Jakarta",
         "status": {"validated": passed, "paper_only": True,
                    "note": pk["note"] + (" Every pick's strategy passed all backtest gates; a forward test is still "
                                          "the proof. Paper only." if passed else " Paper only.")},
-        "pick_rules": {"min_grade": pk["min_grade"], "note": pk["note"], "strategies": pk["strategies"],
+        "pick_rules": {"source": "screener" if screener else "strategies", "min_grade": pk["min_grade"], "note": pk["note"], "strategies": pk["strategies"],
                        "max": {k: int(ctx.cfg["picks"][k]["show_max"]) for k in pickmod.PICK_KINDS}},
         "outlook": outlook.outlook_view(ctx, i),  # the measured daily view: what is predictable and what is not
         "story": _story(ctx, i) if live else None,  # the day in words, levels and scenarios (needs the long driver history)

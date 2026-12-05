@@ -1,8 +1,9 @@
 // The drawing tools beyond trend line and horizontal: how many clicks each takes, how it looks (TradingView's defaults, so
 // a drawing made here looks like one imported from there), and where the pointer can grab it. A shape is stored as
 // anchors (bar time and price); at paint time it becomes the same record the TradingView import uses (see tvdrawings.ts).
+import type { TvShape } from '../api'
 import type { Anchor, Drawing, ShapeTool } from './drawings'
-import { extendSeg, factory, fibPrice, isElliott, isFibLike, isNote, isPattern, isPitchfork, isVolumeProfile, TV_DASH, TV_TOOL, type Style } from './drawstyle'
+import { extendSeg, factory, fibPrice, isElliott, isFibLike, isNote, isPattern, isPitchfork, isVolumeProfile, mapTv, STYLE_KEYS, TV_DASH, TV_TOOL, type Style, type StyleKey } from './drawstyle'
 import { anchoredVwap, circleThrough, fanPoints, gannPoint, levelList, pitchfork, rayTo, stretchRay, zoneXs, type Bar, type PtFn, type ShapeLike } from './paint'
 
 export interface Px { x: number; y: number }
@@ -149,6 +150,26 @@ export function toShape(d: { shape: ShapeTool; pts: Anchor[]; text?: string; src
   if (d.shape === 'emoji') props.color = '#FFFFFF'
   if (d.text !== undefined && (d.shape === 'text' || d.shape === 'emoji')) props.text = d.text
   return { tool, points, props }
+}
+
+/** The other way: a copied TradingView drawing as one of the trader's own, holding only what differs from the tool's
+ * default look. Null for what has no drawing of its own here (the long / short positions), too few points, or
+ * a point with no time (one brush stroke in the export). */
+export function fromShape(s: TvShape, defaults: Record<StyleKey, Style>): Drawing | null {
+  const k = STYLE_KEYS.find((x) => TV_TOOL[x] === s.tool)
+  if (!k || k === 'long' || k === 'short') return null
+  const pts: Anchor[] = s.points.map((q) => ({ t: q.t, p: q.price })), need = k === 'hline' ? 1 : k === 'trend' ? 2 : SHAPE_POINTS[k] || 2
+  if (pts.length < need || !pts.every((a) => Number.isFinite(a.t) && Number.isFinite(a.p))) return null
+  const { style, text } = mapTv(k, s.props)
+  // a copy's fib is painted with plain price levels (never log), thin solid lines and no background: it must not move or change
+  if (k === 'fib') Object.assign(style, { log: false, fill: false, dash: 'solid', width: 1 } satisfies Partial<Style>)
+  if (k === 'rect') style.middle = false // nor does a copy show a rectangle's middle line
+  const own = Object.fromEntries(Object.entries(style).filter(([f, v]) => JSON.stringify(v) !== JSON.stringify(defaults[k][f as keyof Style]))) as Partial<Style>
+  const extra = { ...(Object.keys(own).length ? { style: own } : {}), ...(text ? { text } : {}), ...(s.props.frozen === true ? { locked: true } : {}) }
+  const id = `tv:${s.id}`
+  if (k === 'trend') return { id, kind: 'trend', a: pts[0], b: pts[1], ...extra }
+  if (k === 'hline') return { id, kind: 'hline', p: pts[0].p, ...extra }
+  return { id, kind: 'shape', shape: k, pts, ...extra }
 }
 
 // ── hit testing, in pane pixels ──────────────────────────────────────────────

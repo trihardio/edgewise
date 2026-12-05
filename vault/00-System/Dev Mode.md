@@ -76,3 +76,6 @@ Three places, one loop. Everything is files, so every step can pick up where the
   inside the API process (threads, in-memory jobs) dies with it, without a trace. Long jobs belong in their own process
   that writes its progress to disk (stock batches do this since D-066; a 23:13 All IDX run died at 44/838 when another
   tab saved `quant/optionsflow.py`).
+  **Since D-144 (2026-12-04):** `make api` reloads only on `make api-reload`, not on a save. Run it once your backend
+  change is finished, so Rassam's app runs it. A reload waits for every running request (a bot run, a scan), and the
+  API answers nothing meanwhile, so reload once, not after each edit.

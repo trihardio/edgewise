@@ -1,0 +1,74 @@
+name: IDX Foreign Accumulation [r8 E3b]
+summary: IDX stocks on the daily chart, long only. Buy when foreign investors have been net buyers of at least 5% of the stock's traded value over 20 sessions, on at least 12 of those sessions, with the
+  close above the 50-day average, on the first day all of that is true, and only when more than 40% of IDX stocks are above their own 50-day average. Hold until the close falls below the 50-day average;
+  3 ATR stop; 60-session cap.
+spec_note: '[[IDX Foreign Accumulation]]'
+status: backtesting
+kind: swing
+market: idx
+symbols:
+- IDX:BBCA
+- IDX:BBRI
+- IDX:BMRI
+- IDX:TLKM
+- IDX:ASII
+timeframe: 1d
+start: 2022-01-01
+end: null
+indicators:
+  ma50: sma(close, 50)
+  f_share: foreign_net(20)
+  f_days: foreign_buy_days(20)
+  acc: f_share >= 0.05 and f_days >= 12 and close > ma50
+long:
+  rules:
+  - acc
+  - not prev(acc, 1)
+  - breadth(50) > 0.4
+  - volume / prev(sma(volume, 5), 1) > 1.0
+  confluences:
+    min_score: 3
+    items:
+    - name: Foreign net buy is 5% or more of 20-session traded value
+      when: f_share >= 0.05
+      weight: 1
+    - name: Foreign net buying on 12 or more of 20 sessions
+      when: f_days >= 12
+      weight: 1
+    - name: Market breadth above 40%
+      when: breadth(50) > 0.4
+      weight: 1
+short: null
+exit:
+  stop:
+    type: atr
+    length: 14
+    mult: 3.0
+  target:
+    type: none
+  time_stop_bars: 60
+  exit_when: close < ma50
+risk:
+  initial_equity: 100000000
+  risk_per_trade_pct: 1.0
+  max_position_pct: 20
+costs: market
+explain:
+- concept: null
+  role: rule
+  text: Foreign investors bought more than they sold over the last 20 sessions, by at least 5% of everything traded in the stock over those sessions. One of three reasons.
+- concept: null
+  role: rule
+  text: They were net buyers on at least 12 of those 20 sessions, so the buying is steady and not one large block. One of three reasons.
+- concept: ma-trend
+  role: filter
+  text: The close is above the 50-day average.
+- concept: null
+  role: rule
+  text: 'Today is the first session on which all of the above holds: the day before, it did not.'
+- concept: null
+  role: filter
+  text: 'Market breadth: more than 40% of all IDX stocks closed above their own 50-day average this session. One of three reasons.'
+- concept: null
+  role: exit
+  text: Exit when the close falls below the 50-day average, at a stop 3 ATR(14) under the entry, or after 60 sessions. No fixed target.

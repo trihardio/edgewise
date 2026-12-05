@@ -19,9 +19,10 @@ const SettingsGlyph = () => (
 
 /** One indicator's legend line. Hover (or focus) shows TradingView's bar: hide/show, settings, remove and more. */
 function IndRow({ id, name, children }: { id: string; name: ReactNode; children?: ReactNode }) {
-  const hidden = prefs.use((p) => p.hidden.includes(id))
+  const hidden = prefs.use((p) => p.indAllOff || p.hidden.includes(id))
   const showValues = chartSettings.use((x) => x.showIndValues)
-  const open = () => setUi({ indDialog: id }) // its settings, like double-clicking the name in TradingView
+  const settings = true
+  const open = () => { if (settings) setUi({ indDialog: id }) } // its settings, like double-clicking the name in TradingView
   return (
     <div className="lg-row lg-sub lg-ind" data-hidden={hidden || undefined}>
       <span className="lg-name" onDoubleClick={open} title="Double-click for settings">{name}</span>
@@ -30,13 +31,13 @@ function IndRow({ id, name, children }: { id: string; name: ReactNode; children?
         <button type="button" aria-pressed={hidden} aria-label={hidden ? 'Show' : 'Hide'} title={hidden ? 'Show' : 'Hide'} onClick={() => toggleIndHidden(id)}>
           {hidden ? <EyeOff size={16} strokeWidth={1.5} /> : <Eye size={16} strokeWidth={1.5} />}
         </button>
-        <button type="button" aria-label="Settings" title="Settings" onClick={open}><SettingsGlyph /></button>
+        {settings && <button type="button" aria-label="Settings" title="Settings" onClick={open}><SettingsGlyph /></button>}
         <button type="button" aria-label="Remove" title="Remove" onClick={() => removeIndicator(id)}><Trash2 size={16} strokeWidth={1.5} /></button>
         <Menu label="More" caret={false} className="lg-more" trigger={<Ellipsis size={16} strokeWidth={1.5} />}>
           {(close) => (
             <>
               <button type="button" role="menuitem" onClick={() => { toggleIndHidden(id); close() }}>{hidden ? 'Show' : 'Hide'}</button>
-              <button type="button" role="menuitem" onClick={() => { open(); close() }}>Settings…</button>
+              {settings && <button type="button" role="menuitem" onClick={() => { open(); close() }}>Settings…</button>}
               <button type="button" role="menuitem" onClick={() => { removeIndicator(id); close() }}>Remove</button>
             </>
           )}
@@ -52,7 +53,7 @@ export interface IndicatorLine { id: string; values: (number | null)[]; label?: 
 /** An oscillator's legend line: its name, then each plot's value at the crosshair in that plot's colour (TradingView's order). */
 export interface OscLine { id: string; label: string; parts: { color: string; values: (number | null)[] }[] }
 /** An indicator drawn over the price with no value per bar (Delta Flow, Volume Profile, SMC): its name and inputs. */
-export interface OverlayLine { id: 'dfp' | 'vp' | 'smc'; label: string }
+export interface OverlayLine { id: 'dfp' | 'vp' | 'smc' | 'structure'; label: string }
 
 export function Legend({ meta, symbol, tf, candles, index, volumeOn, lines, osc = [], overlays = [], inverted, children }: {
   meta: Meta; symbol: string; tf: string; candles: Candle[]; index: number; volumeOn: boolean

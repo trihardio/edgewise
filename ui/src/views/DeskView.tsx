@@ -1,8 +1,8 @@
 // Desk: your bots on a stage. Pick one to give it a task; the Workflow map shows how they and the workflows connect.
-import { ArrowDown } from 'lucide-react'
-import { useState } from 'react'
+import { ArrowDown, Workflow } from 'lucide-react'
+import { useRef, useState } from 'react'
 import { api, useQuery, type Meta } from '../api'
-import { Notice, Skeleton } from '../components/ui'
+import { Notice, PageBar, Skeleton, Stat, usePresence } from '../components/ui'
 import { Dialog } from '../chart/Dialog'
 import { BotPanel } from '../desk/BotPanel'
 import { Flows } from '../desk/Flows'
@@ -27,6 +27,11 @@ export default function DeskView({ meta }: { meta: Meta }) {
   const avatars = map.data?.avatars ?? {}
   const shownReport = runs.find((r) => r.key === report)
   const closeReport = () => update({ report: null })
+  // the bot panel fades out before it unmounts: keep the last bot for that moment
+  const panel = usePresence(!!bot)
+  const lastBot = useRef(bot)
+  if (bot) lastBot.current = bot
+  const panelBot = bot ?? lastBot.current
 
   if (mode === 'map') return <MapView map={map} onBack={() => setMode('scene')} />
 
@@ -47,16 +52,26 @@ export default function DeskView({ meta }: { meta: Meta }) {
       <div className="desk-main">
         <Scene bots={onStage ?? []} selected={bot?.id ?? null} running={runs.find((r) => r.status === 'running')} avatars={avatars}
           onPick={pick} onMap={() => setMode('map')}>
+          {/* the title strip floats over the scene; the scene's own hint sits under it (desk.css) and its map button is this one */}
+          <div className="page desk-page">
+            <PageBar title="Desk" stats={<>
+              {/* every bot the app has, as the hub counts them: the Screener's works from its own screen, so one fewer stands here */}
+              <Stat label="Bots">{list ? list.length : '…'}</Stat>
+              <Stat label="Subagents">{list ? list.reduce((n, b) => n + b.subagents.length, 0) : '…'}</Stat>
+            </>}>
+              <button type="button" className="btn btn-quiet btn-sm" onClick={() => setMode('map')}><Workflow size={16} strokeWidth={1.6} aria-hidden="true" />Workflow map</button>
+            </PageBar>
+          </div>
           {state && <div className="sc-notice">{state}</div>}
           {list && list.length > 0 && (
-            <button type="button" className="sc-map sc-flows" onClick={() => document.getElementById('desk-flows')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}>
+            <button type="button" className="sc-map sc-flows" onClick={() => document.getElementById('desk-flows')?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' })}>
               <ArrowDown size={16} strokeWidth={1.6} aria-hidden="true" />All bots and workflows
             </button>
           )}
         </Scene>
         {list && list.length > 0 && <Flows bots={list} onPick={pick} />}
       </div>
-      {bot && <BotPanel key={bot.id} bot={bot} meta={meta} avatar={avatars[bot.id]} onClose={() => update({ bot: null })} />}
+      {panel && panelBot && <BotPanel key={panelBot.id} bot={panelBot} meta={meta} avatar={avatars[panelBot.id]} leaving={panel === 'leaving'} onClose={() => update({ bot: null })} />}
       <Dialog open={!!shownReport} onClose={closeReport} label={shownReport ? `${shownReport.botName} report` : 'Report'} className="rep">
         {shownReport && <Report run={shownReport} bot={list?.find((b) => b.id === shownReport.bot)} avatar={avatars[shownReport.bot]} onClose={closeReport} />}
       </Dialog>

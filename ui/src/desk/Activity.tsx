@@ -1,13 +1,19 @@
 // The live view of a bot run: an animated stage for what it is doing right now (a spider crawling a web for a page it
 // reads, a magnifier sweeping results for a search, a beam scanning a note, bars growing for a computation, a letter sent
 // to a teammate...), and under it every step as it happens. The events come from the Claude CLI's own stream, so it shows
-// what the bot really does. Motion stops for people who ask the system for reduced motion.
+// what the bot really does. The bot acts its step out with a prop (Prop.tsx); once a step has content (a note's lines,
+// search results, thinking text), StepView.tsx shows it in place of the scene, and BrainTrail.tsx lights the vault notes
+// the run goes through. Motion stops for people who ask the system for reduced motion.
 import { Brain, Check, FileText, FolderSearch, Globe, ListChecks, PenLine, Search, Terminal, Users, Wrench, X, type LucideIcon } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import type { Bot } from '../api'
-import { current, lanes, phases, prettySub, tally, type Lane, type Phase, type Step, type StepKind } from './live'
+import { current, focusOf, lanes, phases, prettySub, tally, type Lane, type Phase, type Step, type StepKind } from './live'
 import { fmtDuration, stopRun, useNow, type Run } from './runs'
+import { BrainTrail } from './BrainTrail'
+import { DocReader } from './DocReader'
+import { Prop } from './Prop'
 import { Sprite } from './Sprite'
+import { StepView } from './StepView'
 import './activity.css'
 
 const ICON: Record<StepKind, LucideIcon> = {
@@ -338,13 +344,21 @@ function Timeline({ run, list, now }: { run: Run; list: Lane[]; now: number }) {
 
 export function Activity({ run, bot, avatar }: { run: Run; bot?: Bot; avatar?: string }) {
   const now = useNow()
+  const still = useReducedMotion()
   const cur = current(run.steps)
   const kind: StepKind = cur?.kind ?? 'think'
   const sub = cur?.sub
   const team = bot?.subagents.map((s) => s.name) ?? []
   const running = run.status === 'running'
+  const focus = running ? focusOf(run.steps, cur) : undefined
   const idle = running && run.lastAt ? Math.floor((now - run.lastAt) / 1000) : 0
   const laneList = lanes(run.steps, run.bot, team, running)
+  // the company's own pages (Research Analyst runs): they hold the stage from the first page read until the bot's first tool call
+  const docsAt = run.steps.findIndex((s) => s.id === 'docs')
+  const docsStep = docsAt >= 0 && run.steps[docsAt].docs?.length ? run.steps[docsAt] : undefined
+  const reading = running && !!docsStep && !run.steps.slice(docsAt + 1).some((s) => s.kind !== 'think' && s.kind !== 'say')
+  const pagesRead = docsStep?.docs?.filter((d) => !d.error).length ?? 0
+  const marked = docsStep?.docs?.reduce((n, d) => n + (d.found ?? 0), 0) ?? 0
   // once the run has ended the card says so and its clock stops (it used to keep "Writing the answer" and keep counting)
   const endedAt = run.lastAt ?? run.started
   const took = running ? (now - run.started) / 1000 : (run.duration ?? (endedAt - run.started) / 1000)
@@ -355,10 +369,13 @@ export function Activity({ run, bot, avatar }: { run: Run; bot?: Bot; avatar?: s
     <section className="act" aria-label="What the bot is doing right now">
       <div className="act-stage">
         <div className="act-bot">
-          <Sprite id={run.bot} scale={3} avatar={avatar} />
+          <span className="act-actor" data-act={running ? kind : undefined}>
+            <Sprite id={run.bot} scale={3} avatar={avatar} />
+            {running && <Prop kind={kind} />}
+          </span>
           <span className="act-who">{run.botName}</span>
         </div>
-        {running ? <Scene kind={kind} who={cur?.detail || 'a teammate'} /> : (
+        {running ? (focus ? <StepView key={focus.id} step={focus} still={still} /> : <Scene kind={kind} who={cur?.detail || 'a teammate'} />) : (
           <svg className="act-svg act-end" viewBox="0 0 320 180" role="img" aria-hidden="true" data-status={run.status}>
             <circle cx="160" cy="90" r="46" fill="none" stroke="currentColor" strokeWidth="5" />
             {run.status === 'done'
@@ -385,12 +402,20 @@ export function Activity({ run, bot, avatar }: { run: Run; bot?: Bot; avatar?: s
             </button>
           )}
         </div>
+        {reading && docsStep && <DocReader step={docsStep} live />}
       </div>
+      <BrainTrail steps={run.steps} running={running} />
       <PhaseStrip list={phases(run.steps, run.status, team.length > 0)} />
       <Tiles steps={run.steps} />
       {laneList.length > 0 && <Lanes list={laneList} now={now} />}
       {run.steps.length > 0 && <Timeline run={run} list={laneList} now={now} />}
-      <details className="act-log">
+      {docsStep && !reading && marked > 0 && (
+        <details className="act-log more">
+          <summary>Company documents · {pagesRead} page{pagesRead === 1 ? '' : 's'} · {marked} lines marked</summary>
+          <DocReader step={docsStep} live={false} />
+        </details>
+      )}
+      <details className="act-log more">
         <summary>Every step · {run.steps.length}</summary>
         <StepList steps={run.steps} follow />
       </details>

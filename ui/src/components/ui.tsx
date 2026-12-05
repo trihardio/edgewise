@@ -101,8 +101,12 @@ export function Info({ label = 'How to read this', children }: { label?: string;
       if ((e as ToggleEvent).newState !== 'open') return
       const r = btn.current!.getBoundingClientRect()
       const below = r.bottom + 6
-      p.style.left = `${Math.max(8, Math.min(r.left, window.innerWidth - p.offsetWidth - 8))}px`
-      p.style.top = `${below + p.offsetHeight > window.innerHeight - 8 ? Math.max(8, r.top - p.offsetHeight - 6) : below}px`
+      const above = below + p.offsetHeight > window.innerHeight - 8
+      const left = Math.max(8, Math.min(r.left, window.innerWidth - p.offsetWidth - 8))
+      p.style.left = `${left}px`
+      p.style.top = `${above ? Math.max(8, r.top - p.offsetHeight - 6) : below}px`
+      // it grows out of the (i) it came from: above or below, at the button's x
+      p.style.transformOrigin = `${r.left + r.width / 2 - left}px ${above ? '100%' : '0'}`
     }
     p.addEventListener('toggle', place)
     return () => p.removeEventListener('toggle', place)
@@ -117,12 +121,67 @@ export function Info({ label = 'How to read this', children }: { label?: string;
   )
 }
 
+/**
+ * Keeps something React shows and hides on screen long enough to leave: 'open' while shown, 'leaving' for `ms`
+ * after `open` turns false (render it with data-leaving, see .float-in in base.css), then null (unmount).
+ */
+export function usePresence(open: boolean, ms = 110): 'open' | 'leaving' | null {
+  const [shown, setShown] = useState(open)
+  if (open && !shown) setShown(true) // decided in render, so the closing frame never drops the element
+  useEffect(() => {
+    if (open || !shown) return
+    const id = window.setTimeout(() => setShown(false), ms)
+    return () => window.clearTimeout(id)
+  }, [open, shown, ms])
+  return open ? 'open' : shown ? 'leaving' : null
+}
+
+/**
+ * A section React opens and closes in place (a toggle, not a <details>): it grows to its content and shrinks
+ * back. Only a toggle animates it; a section that is open when the screen loads is simply there.
+ */
+export function Collapse({ open, className, children }: { open: boolean; className?: string; children: ReactNode }) {
+  const state = usePresence(open, 180) // --dur-pop, the fold's closing time
+  const toggled = useRef(false)
+  const first = useRef(open)
+  if (open !== first.current) toggled.current = true
+  if (!state) return null
+  return (
+    <div className={className ? `collapse ${className}` : 'collapse'} data-open={state === 'open'} data-enter={toggled.current || undefined} inert={state !== 'open'}>
+      <div className="collapse-in">{children}</div>
+    </div>
+  )
+}
+
 /** Detail most days do not need: closed until asked for, opened in place. */
-export function More({ label, children }: { label: string; children: ReactNode }) {
+export function More({ label, wide, children }: { label: string; wide?: boolean; children: ReactNode }) {
   return (
     <details className="more">
       <summary>{label}</summary>
-      <div className="more-body selectable">{children}</div>
+      <div className={`more-body selectable${wide ? ' wide' : ''}`}>{children}</div>
     </details>
+  )
+}
+
+/** The title strip on top of every screen: its name, a few live numbers (Stat), then its tabs and actions. */
+export function PageBar({ title, stats, children }: { title: string; stats?: ReactNode; children?: ReactNode }) {
+  return (
+    <div className="pagebar">
+      <h1 className="pagebar-title">{title}</h1>
+      {stats && <div className="pagebar-stats">{stats}</div>}
+      {children && <div className="pagebar-end">{children}</div>}
+    </div>
+  )
+}
+export const Stat = ({ label, children }: { label: string; children: ReactNode }) => (
+  <span className="pb-stat"><span>{label}</span><b className="num">{children}</b></span>
+)
+/** A bordered panel with its heading and, at the right of the heading, one short note (a unit, a date, a legend). */
+export function Panel({ title, note, className, children }: { title: string; note?: ReactNode; className?: string; children: ReactNode }) {
+  return (
+    <section className={className ? `panel ${className}` : 'panel'}>
+      <h2 className="panel-head">{title}{note && <small>{note}</small>}</h2>
+      {children}
+    </section>
   )
 }

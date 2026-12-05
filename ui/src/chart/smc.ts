@@ -16,6 +16,7 @@ import type {
   SeriesType, Time,
 } from 'lightweight-charts'
 import type { Candle } from '../api'
+import { fitX } from './labelfit.ts' // with its extension so `node --test` (tests/smc.test.ts) can load it
 
 export type SmcMode = 'Historical' | 'Present'
 export type SmcStyle = 'Colored' | 'Monochrome'
@@ -344,17 +345,18 @@ export class SmcPrimitive implements ISeriesPrimitive<Time> {
         ctx.fillStyle = fill
         ctx.fillRect(xa, Math.min(y1, y2), xb - xa, Math.max(1, Math.abs(y2 - y1)))
       }
-      const text = (s: string, x: number, y: number, color: string, size: SmcSize, below: boolean, align: CanvasTextAlign = 'center') => {
+      // `span`: the visible x range of the zone or line the text names; the text stays on it (paint.ts fitX)
+      const text = (s: string, x: number, y: number, color: string, size: SmcSize, below: boolean, align: CanvasTextAlign = 'center', span?: [number, number]) => {
         ctx.font = `${FONT_PX[size]}px system-ui, sans-serif`
         ctx.fillStyle = color; ctx.textAlign = align; ctx.textBaseline = below ? 'top' : 'bottom'
-        ctx.fillText(s, x, below ? y + 2 : y - 2)
+        ctx.fillText(s, span ? fitX(x, align, ctx.measureText(s).width, span[0], span[1], W) : x, below ? y + 2 : y - 2)
       }
       const line = (a: number, pa: number, b: number, pb: number, color: string, dash: number[]) => {
         const xa = X(a), xb = X(b), ya = Y(pa), yb = Y(pb)
         if (xa === null || xb === null || ya === null || yb === null) return null
         ctx.strokeStyle = color; ctx.lineWidth = 1; ctx.setLineDash(dash)
         ctx.beginPath(); ctx.moveTo(xa, Math.round(ya) + 0.5); ctx.lineTo(xb, Math.round(yb) + 0.5); ctx.stroke()
-        return { x: (xa + xb) / 2, y: (ya + yb) / 2 }
+        return { x: (xa + xb) / 2, y: (ya + yb) / 2, span: [Math.min(xa, xb), Math.max(xa, xb)] as [number, number] }
       }
       const mono = o.style === 'Monochrome', col = SMC_COLORS
       const bull = mono ? col.mono : col.bull, bear = mono ? col.mono : col.bear
@@ -385,13 +387,13 @@ export class SmcPrimitive implements ISeriesPrimitive<Time> {
         if (!inView(s.fromIndex, s.toIndex)) continue
         const css = s.dir === 'bull' ? bull : bear
         const m = line(s.fromIndex, s.price, s.toIndex, s.price, css, s.scope === 'internal' ? [4, 3] : [])
-        if (m) text(s.kind, m.x, m.y, css, s.scope === 'internal' ? o.internalLabel : o.swingLabel, s.dir === 'bear')
+        if (m) text(s.kind, m.x, m.y, css, s.scope === 'internal' ? o.internalLabel : o.swingLabel, s.dir === 'bear', 'center', m.span)
       }
       for (const e of r.equal) {
         if (!inView(e.fromIndex, e.toIndex)) continue
         const css = e.kind === 'EQH' ? bear : bull
         const m = line(e.fromIndex, e.fromPrice, e.toIndex, e.price, css, [1, 2])
-        if (m) text(e.kind, m.x, Y(e.price) ?? m.y, css, o.eqLabel, e.kind === 'EQL')
+        if (m) text(e.kind, m.x, Y(e.price) ?? m.y, css, o.eqLabel, e.kind === 'EQL', 'center', m.span)
       }
       ctx.setLineDash([])
       for (const p of r.swingPoints) {
@@ -402,10 +404,11 @@ export class SmcPrimitive implements ISeriesPrimitive<Time> {
         text(p.kind, x, y, top ? bear : bull, 'small', !top)
       }
       if (r.zones && inView(r.zones.fromIndex, r.zones.toIndex)) {
-        const z = r.zones, xm = X((z.fromIndex + z.toIndex) / 2), xr = X(z.toIndex)
+        const z = r.zones, xm = X((z.fromIndex + z.toIndex) / 2), xl = X(z.fromIndex), xr = X(z.toIndex)
         const yp = Y(z.premium.top), yd = Y(z.discount.bottom), ye = Y((z.equilibrium.top + z.equilibrium.bottom) / 2)
-        if (xm !== null && yp !== null) text('Premium', xm, yp, mono ? col.mono : col.premiumText, 'small', true)
-        if (xm !== null && yd !== null) text('Discount', xm, yd, mono ? col.mono : col.discountText, 'small', false)
+        const zs: [number, number] | undefined = xl !== null && xr !== null ? [xl, xr] : undefined
+        if (xm !== null && yp !== null) text('Premium', xm, yp, mono ? col.mono : col.premiumText, 'small', true, 'center', zs)
+        if (xm !== null && yd !== null) text('Discount', xm, yd, mono ? col.mono : col.discountText, 'small', false, 'center', zs)
         if (xr !== null && ye !== null) text('Equilibrium', xr + 4, ye, col.equilibriumText, 'small', false, 'left')
       }
       if (r.strongWeak) {

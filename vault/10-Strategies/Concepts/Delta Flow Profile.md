@@ -6,7 +6,7 @@ aliases: ['Delta Profile', 'Volume Delta Profile']
 detector: none for strategies (figure code in scripts/concept_figures.py:session); chart indicator in ui/src/chart/deltaflow.ts
 tags: [concept, orderflow, volume-profile]
 source: claude
-updated: 2026-11-26
+updated: 2026-11-29
 ---
 # Delta Flow Profile
 
@@ -63,15 +63,22 @@ The chart has its own Delta Flow Profile (Indicators menu; `ui/src/chart/deltafl
 - Money flow of a bar = volume × typical price, spread over the rows its range touches in proportion to the overlap.
 - Buying share of a bar, two methods: **bar polarity** (all buying when it closed at or above its open, else all
   selling) and **buying / selling pressure** (where the close sits between the low and the high).
-- Drawn against the right edge of the pane, under the candles: grey bars for money flow (heavier = longer and
+- (Until 2026-11-29, see the last section.) Drawn against the right edge of the pane, under the candles: grey bars for money flow (heavier = longer and
   brighter), a green or red bar inside each row for the net, and a line at the heaviest row, either as it moved bar by
   bar ("developing") or where it ended ("final"). Profile width is a share of the pane.
 - This split is a candle estimate on every market, also on Binance: the chart's candle feed carries no taker volume.
   The real-volume rule above is still the better measure where the data exists.
-- Left out against the reference: "Normalized" (its formula is not published), row text, price labels, the offset.
+- (Until 2026-11-29; only "Normalized" is still left out.) Left out against the reference: "Normalized" (its formula is not published), row text, price labels, the offset.
 
 ## Used by
 - Not used by a strategy yet.
 
 ## In the app (2026-11-27)
 Pick a candle range on the chart (Indicators menu → "Pick a candle range for the profiles…", click the first and last candle; saved per symbol and timeframe) and the profile counts only those candles, shaded on the chart. Without a range it uses the lookback. [[Decision Log]] D-089.
+
+## Settings and place (2026-11-29)
+The app now uses Rassam's TradingView settings: 300 bars, 125 rows, width 17, offset 13, grey rows, and only Boxes drawn, so
+there is no level line. The profile sits to the right of the last candle. Its width is a share of the **lookback in bars**
+(17% of 300 = 51), and its right edge is 80 bars past the last candle, as measured on TradingView. TradingView's
+tooltip for Polarity Method: Bar Polarity is up when close > open, and Buying/Selling Pressure is up when
+(close - low) > (high - close); both are all or nothing. Ours differs slightly. [[Decision Log]] D-116.

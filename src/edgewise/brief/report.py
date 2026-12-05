@@ -76,14 +76,21 @@ def brief_note(b: dict[str, Any]) -> Path:
         if not b["picks"][kind]:
             lines.append("None today. " + (b.get("pick_rules") or {}).get("note", ""))
             continue
-        lines += ["| Stock | Strategy (grade) | Entry ref | Stop | Targets | R:R to last | Lots | Tier | Flow |",
-                  "|---|---|---|---|---|---|---|---|---|"]
+        lines += ["| Stock | Status | Strategy (grade) | Entry ref | Stop | Targets | R:R to last | Lots | Tier | Flow |",
+                  "|---|---|---|---|---|---|---|---|---|---|"]
         for p in b["picks"][kind]:
             pl, st = p["plan"], p.get("strategy") or {}
             tps = " / ".join(f"{t['label']} {_n(t['price'], 0)}" for t in pl.get("targets") or []) or _n(pl["target"], 0)
-            lines.append(f"| [[{p['ticker']}]] | {st.get('name', 'n/a')} ({st.get('grade', 'n/a')}) | {_n(pl['entry'], 0)} | "
+            state = "Entry on" if p.get("fired", True) else f"Setting up ({p['met']}/{p['total']})"
+            lines.append(f"| [[{p['ticker']}]] | {state} | {st.get('name', 'n/a')} ({st.get('grade', 'n/a')}) | {_n(pl['entry'], 0)} | "
                          f"{_n(pl['stop'], 0)} | {tps} | {_n(pl['rr'])} | {_n(p['lots'], 0)} | {p['tier']} | "
                          f"{p['flow_label'].title()} |")
+        reads = [(p["ticker"], p["fundamentals"]) for p in b["picks"][kind] if p.get("fundamentals")]
+        if reads:  # research/fundamental.py (D-159): the company's record, a reading aid and never a filter
+            lines += ["", "Fundamentals:"] + [
+                f"- [[{t}]]: no read ({f['error']})" if "error" in f else
+                f"- [[{t}]]: {f['summary']} Next months: {f['outlook'][0]['label'].lower()}; next years: {f['outlook'][1]['label'].lower()}."
+                for t, f in reads]
         lines += ["", f"Holding time: {b['picks'][kind][0]['hold']}",
                   f"Strongest case against: {b['picks'][kind][0]['against']}"]
     lines += ["", "## Priority and risk map", ""]

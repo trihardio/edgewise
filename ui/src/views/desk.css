@@ -2,8 +2,16 @@
 .desk { display: grid; grid-template-columns: minmax(0, 1fr) auto; height: 100%; min-height: 0; }
 .desk > .sc-stage { min-width: 0; }
 
+/* the title strip floats over the full-bleed scene inside the centred column (as World does over its map); only it takes the pointer */
+.desk-page { position: absolute; z-index: 6; top: 0; left: 0; right: 0; height: auto; display: block; pointer-events: none; }
+.desk-page > .pagebar { pointer-events: auto; margin-top: var(--s2); padding-inline: var(--s4); background: color-mix(in srgb, var(--chrome) 86%, transparent); backdrop-filter: blur(10px); border: 1px solid var(--line-strong); }
+.desk-page .btn { gap: var(--s2); }
+.desk .sc-stage > .sc-map:not(.sc-flows) { display: none; } /* replaced by the Workflow map button in the title strip */
+.desk .sc-hint { top: 66px; left: max(var(--page-pad), calc((100% - var(--page-max)) / 2)); padding-left: var(--s4); } /* under the title strip, on the column's left edge */
+
 /* bot panel */
-.bp { width: 380px; display: flex; flex-direction: column; min-height: 0; background: var(--raised); border-left: 1px solid var(--line-strong); }
+.bp { width: 380px; display: flex; flex-direction: column; min-height: 0; background: var(--raised); border-left: 1px solid var(--line-strong); animation: fade-in var(--dur-pane) var(--ease); transition: opacity var(--dur-exit) var(--ease); } /* the panel arrives with a fade (again when another bot is picked) and fades out before it goes */
+.bp[data-leaving] { opacity: 0; pointer-events: none; }
 .bp-head { flex: none; display: flex; align-items: flex-start; gap: var(--s3); padding: var(--s4); border-bottom: 1px solid var(--line); }
 .bp-face { flex: none; width: 64px; height: 64px; border-radius: var(--radius-panel); background: color-mix(in srgb, var(--pill) 16%, var(--bg)); box-shadow: inset 0 0 0 1px var(--pill); overflow: hidden; }
 .bp-who { flex: 1; min-width: 0; }
@@ -12,9 +20,12 @@
 .bp-scroll { flex: 1 1 0; min-height: 0; overflow-y: auto; }
 
 .bp-subs { padding: 0 var(--s4) var(--s3); border-top: 1px solid var(--line); margin-top: var(--s4); } /* folded away under the answer: who works on it matters less than asking */
-.bp-subs summary { cursor: pointer; padding: 14px 0 6px; }
-.bp-subs summary:focus-visible { outline-offset: 2px; }
-.bp-subs dl { display: grid; gap: var(--s3); padding-top: var(--s1); }
+.bp-subs > summary { display: flex; width: 100%; padding: 14px 0 6px; font-weight: 600; color: var(--text-2); } /* the house .more summary (base.css), full width so the count sits at the right */
+.bp-subs > summary:hover { color: var(--text-1); }
+.bp-subs > summary .num { margin-left: auto; font-weight: 400; color: var(--faint); }
+.bp-subs > summary:focus-visible { outline-offset: 2px; }
+.bp-subs dl { display: grid; gap: var(--s3); padding: var(--s1) 0 0 17px; }
+.bp-subs > p { padding-left: 17px; }
 .bp-subs dt { font-size: var(--text-sm); font-weight: 600; }
 .bp-subs dd { margin: 2px 0 0; font-size: var(--text-sm); line-height: 1.5; }
 .bp-subs p { font-size: var(--text-sm); }

@@ -19,7 +19,7 @@ inputs:
   symbol: required
   horizon: swing          # scalp | intraday | swing | position | long-term
 
-tools: [research.pack, research.stock, quant.sectors, data.quote, vault.read, vault.write, quant.diagnostics, quant.coint]
+tools: [research.pack, research.stock, quant.sectors, data.quote, vault.read, vault.write, quant.diagnostics, quant.coint, research.coin, research.concepts, lse.candles, lse.options_chain, lse.options_flow, lse.series]
 
 subagents: [fundamentals, tokenomics, technicals, sentiment, peers, news.collector, chief-analyst]
 
@@ -27,7 +27,8 @@ workflow:
   - step: scope
     run: self
     note: >
-      Identify market, asset type, horizon; load existing research note. IDX stock: run research.stock first
+      Identify market, asset type, horizon; load existing research note. Binance or Bybit coin: run
+      research.coin first (`python -m edgewise coin SYMBOL`), the data behind the Brief's Coin analysis tab. IDX stock: run research.stock first
       (`python -m edgewise stock CODE`), the data behind the Brief's Stock analysis tab, and pass it to every specialist
   - step: gather-stocks
     parallel: [fundamentals, technicals, sentiment, peers, news.collector]

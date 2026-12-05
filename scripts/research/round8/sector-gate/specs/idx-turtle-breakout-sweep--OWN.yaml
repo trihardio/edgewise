@@ -1,0 +1,85 @@
+name: IDX Turtle Breakout After Sweep [r8 sector OWN]
+spec_note: '[[IDX Turtle Breakout Sweep]]'
+summary: IDX Turtle Breakout After Sweep
+status: backtesting
+kind: swing
+market: idx
+symbols:
+- IDX:BBCA
+- IDX:BBRI
+- IDX:BMRI
+- IDX:TLKM
+- IDX:ASII
+timeframe: 1d
+start: '2018-01-01'
+end: null
+indicators:
+  ma50: sma(close, 50)
+  ma200: sma(close, 200)
+  atr_pct: atr(14) / close * 100
+  trail: highest(close, 22) - 3 * atr(22)
+  turtle: close > prev(highest(high, 55), 1)
+  swept: sma(sweep_low(10), 40) > 0
+long:
+  rules:
+  - turtle
+  - breadth(50) > 0.5
+  - close > ma200
+  - r8gate("OWN")
+  confluences:
+    min_score: 4
+    items:
+    - name: Swing low swept and reclaimed in the last 40 sessions
+      when: swept
+      weight: 1
+    - name: 12-month gain over 25%
+      when: roc(close, 252) > 25
+      weight: 1
+    - name: Volume 1.5x average
+      when: rvol(20) > 1.5
+      weight: 1
+    - name: 50-day above 200-day
+      when: ma50 > ma200
+      weight: 1
+    - name: Volatility not in top third
+      when: pct_rank(atr_pct, 250) < 67
+      weight: 1
+short: null
+exit:
+  stop:
+    type: atr
+    length: 14
+    mult: 3.0
+  target:
+    type: none
+  time_stop_bars: 60
+  exit_when: close < trail or close < ma200
+  manage:
+    partials:
+    - at_r: 4
+      pct: 33
+    breakeven_at_r: 2
+risk:
+  initial_equity: 100000000
+  risk_per_trade_pct: 1.0
+  max_position_pct: 20
+costs: market
+explain:
+- concept: null
+  role: entry
+  text: The close is above yesterday's 55-day high (the Turtle breakout), in a market with breadth above 50%, above the 200-day.
+- concept: liquidity-sweep
+  role: confluence
+  text: 'A prior low was swept and reclaimed in the last 40 sessions: the base was flushed before the breakout.'
+- concept: relative-volume
+  role: confluence
+  text: Volume is 1.5 times its 20-day average on the breakout.
+- concept: ma-trend
+  role: confluence
+  text: The 50-day average is above the 200-day.
+- concept: volatility-rank
+  role: confluence
+  text: ATR is not in the top third of its past year.
+- concept: null
+  role: exit
+  text: Stop 3 ATR below the entry; sell a third at +4R and move the stop to break-even after +2R; the rest leaves on the 3 ATR(22) trail or a close below the 200-day; 60-session cap.

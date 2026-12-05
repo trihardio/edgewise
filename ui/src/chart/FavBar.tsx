@@ -3,6 +3,7 @@
 // Where it sits, whether it is open and which tools it holds are remembered.
 import { GripVertical } from 'lucide-react'
 import { useEffect, useRef, useState, type PointerEvent as RPointerEvent, type RefObject } from 'react'
+import { usePresence } from '../components/ui'
 import { draw } from './drawings'
 import { createStore, isNum, readJson, writeJson } from './mini'
 import { favItems, favTools } from './toolitems'
@@ -54,6 +55,10 @@ export function FavBar() {
   const ids = favTools.use((s) => s.ids)
   const box = useRef<HTMLDivElement>(null)
   const { moving, down } = useDragBox(box, (p) => fav.set(p))
+  const shown = usePresence(open) // grows in from its top edge and leaves faster (base.css .float-in)
+  const first = useRef(open)
+  const toggled = useRef(false) // only a click on the star animates it; a bar that is open when the screen loads is simply there
+  if (open !== first.current) toggled.current = true
 
   // a window that got smaller must not leave the bar out of reach
   useEffect(() => {
@@ -69,12 +74,12 @@ export function FavBar() {
     return () => window.removeEventListener('resize', keep)
   }, [open])
 
-  if (!open) return null
+  if (!shown) return null
 
   const at = moving ?? (x !== null && y !== null ? { x, y } : null)
   return (
-    <div ref={box} className="fav" role="toolbar" aria-label="Favorite drawing tools" data-moving={moving ? '' : undefined}
-      style={at ? { left: at.x, top: at.y, transform: 'none' } : undefined}>
+    <div ref={box} className={toggled.current ? 'fav float-in' : 'fav'} role="toolbar" aria-label="Favorite drawing tools" data-moving={moving ? '' : undefined}
+      data-leaving={shown === 'leaving' || undefined} style={at ? { left: at.x, top: at.y, translate: 'none' } : undefined}>
       <span className="fav-grip" title="Drag to move" aria-label="Drag to move the toolbar" onPointerDown={down}>
         <GripVertical size={16} strokeWidth={1.6} aria-hidden="true" />
       </span>

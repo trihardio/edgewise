@@ -90,3 +90,7 @@ What we learned (v3):
 - Demo account -1.7% → +7.9% (drawdown 10.2% → 10.5%); out-of-sample expectancy -0.086R → 0.162R on 746 → 205 trades; win rate 35.7% → 40.0%; grade F → C.
 - Failed gates: none. Stocks with a positive result: 46.4% (the cap at C lifts at 50% with a positive median stock).
 - Candidate only: found in-sample by a research agent, looked at out of sample at most twice, then run once as an official batch. No forward test yet.
+
+## Concepts used (linked 2026-12-05)
+From the rules' DSL calls, joined to the concept library (`config/concepts.yaml`, `python -m edgewise concepts`).
+- `strategies/idx-intraday-vwap-reclaim-v3.yaml`: [[Time-Series Momentum]] · [[Volatility Estimators]] · [[Market Breadth]]

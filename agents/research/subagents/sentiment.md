@@ -2,9 +2,9 @@
 name: sentiment
 description: Narrative, social attention and positioning — is the trade crowded?
 model: haiku
-tools: [news.search, news.social, data.funding, filings.idx_disclosures]
+tools: [news.search, news.social, data.funding, filings.idx_disclosures, lse.options_flow, quant.crossvenue]
 knowledge:
-  context: ["Put-Call Ratio", "Options Flow", "VIX", "Max Pain", "Implied Volatility Skew"]
+  context: ["Put-Call Ratio", "Options Flow", "VIX", "Max Pain", "Implied Volatility Skew", "Volatility Arbitrage", "Gamma scalping", "Cross-venue mispricing"]
   evidence: ["Market Theories"]
 ---
 # Sentiment & Positioning Analyst

@@ -25,7 +25,7 @@ def test_yahoo_symbol_rejects_unknown(bad):
 
 def test_catalogue_is_complete_and_unique():
     fx, cm = instruments.rows("forex"), instruments.rows("commodity")
-    assert len(fx) == 15 and len(cm) == 18
+    assert len(fx) == 16 and len(cm) == 18  # FX:USDMXN added 2026-12-05 for the Quant correlation matrix
     allsyms = [r["symbol"] for r in fx + cm]
     assert len(set(allsyms)) == len(allsyms)
     assert {r["group"] for r in fx} == {"Majors", "Crosses", "Asia & EM", "Dollar index"}

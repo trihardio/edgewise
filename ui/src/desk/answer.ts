@@ -11,6 +11,14 @@ export interface Bars { title: string; unit?: string; refLabel?: string; items: 
 export interface ScoreItem { label: string; value: number; max: number }
 export interface Scores { title: string; min?: number; items: ScoreItem[] }
 export interface Check { label: string; pass: boolean; note?: string }
+// the written answer's sections as graphics (Rassam, 2026-12-04: "way too much text"): component grades, bull and
+// bear case, a valuation range chart and dated catalysts
+export interface Grade { label: string; grade: string; tone?: Tone; note?: string }
+export interface CasePoint { point: string; value?: string }
+export interface Cases { bull: CasePoint[]; bear: CasePoint[] }
+export interface ValRange { label: string; low: number; high: number }
+export interface Valuation { price: number; fair?: number; items: ValRange[] }
+export interface Catalyst { date: string; label: string; tone?: Tone }
 export interface Report {
   headline?: string
   verdict?: string
@@ -21,11 +29,15 @@ export interface Report {
   scores?: Scores
   checks: Check[]
   research?: { symbol: string } // the report draws the research pack for this symbol (research/ResearchPack.tsx)
+  grades?: Grade[]
+  cases?: Cases
+  valuation?: Valuation
+  timeline?: Catalyst[]
 }
 export interface Parsed { body: string; report: Report | null; problem?: string }
 
 const FENCE = /```edgewise[^\n]*\n([\s\S]*?)```/g
-const SYMBOL = /^[A-Za-z0-9]+:[A-Za-z0-9._/=^!-]+$/ // the API's own rule (api/app.py SYMBOL_RE); '!' for futures (COMEX:GC1!)
+const SYMBOL = /^[A-Za-z0-9]+:[\p{L}\p{N}._/=^!-]+$/u // the API's own rule (api/app.py SYMBOL_RE); '!' for futures (COMEX:GC1!)
 const TFS = ['15m', '1h', '4h', '1d', '1w']
 const TONES: Tone[] = ['good', 'bad', 'warn', 'neutral']
 const KINDS: LevelKind[] = ['entry', 'stop', 'target', 'level']
@@ -71,6 +83,24 @@ export function toReport(raw: unknown): Report {
     const value = num(i.value), max = num(i.max), label = str(i.label, 80)
     return label && value !== undefined && max !== undefined && max > 0 && value >= 0 ? [{ label, value: Math.min(value, max), max }] : []
   })
+  const grades = list(r.grades, 8).flatMap((g): Grade[] => {
+    const label = str(g.label, 40), grade = str(g.grade, 24)
+    return label && grade ? [drop({ label, grade, tone: pick(g.tone, TONES), note: str(g.note, 80) })] : []
+  })
+  const points = (v: unknown) => list(v, 4).flatMap((p): CasePoint[] => {
+    const point = str(p.point, 140)
+    return point ? [drop({ point, value: str(p.value, 24) })] : []
+  })
+  const cs = obj(r.cases), bull = points(cs?.bull), bear = points(cs?.bear)
+  const v = obj(r.valuation), price = num(v?.price), fair = num(v?.fair)
+  const ranges = list(v?.items, 6).flatMap((i): ValRange[] => {
+    const label = str(i.label, 40), low = num(i.low), high = num(i.high)
+    return label && low !== undefined && high !== undefined && low > 0 && high >= low ? [{ label, low, high }] : []
+  })
+  const timeline = list(r.timeline, 8).flatMap((t): Catalyst[] => {
+    const date = str(t.date, 24), label = str(t.label, 100)
+    return date && label ? [drop({ date, label, tone: pick(t.tone, TONES) })] : []
+  })
   return drop({
     headline: str(r.headline, 240),
     verdict: str(r.verdict, 16)?.toUpperCase(),
@@ -96,6 +126,11 @@ export function toReport(raw: unknown): Report {
       return label && typeof k.pass === 'boolean' ? [drop({ label, pass: k.pass, note: str(k.note, 80) })] : []
     }),
     research: rs && SYMBOL.test(rs) ? { symbol: rs } : undefined,
+    grades: grades.length ? grades : undefined,
+    cases: bull.length || bear.length ? { bull, bear } : undefined,
+    valuation: price !== undefined && price > 0 && ranges.length
+      ? drop({ price, fair: fair !== undefined && fair > 0 ? fair : undefined, items: ranges }) : undefined,
+    timeline: timeline.length ? timeline : undefined,
   })
 }
 
@@ -110,4 +145,5 @@ export function rMultiples(levels: Level[]): Map<Level, number> | null {
 
 /** True when the report has anything to draw. */
 export const hasVisuals = (r: Report) =>
-  !!(r.metrics.length || r.chart || r.bars.length || r.scores || r.checks.length || r.research)
+  !!(r.metrics.length || r.chart || r.bars.length || r.scores || r.checks.length || r.research
+    || r.grades || r.cases || r.valuation || r.timeline)

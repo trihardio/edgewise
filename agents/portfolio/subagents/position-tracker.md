@@ -15,6 +15,8 @@ knowledge:
 2. Mark to market and convert to base currency (IDR/USD FX).
 3. Per position: unrealised P&L (amount, %, R), distance to stop and targets, days held.
 4. Flag: no stop, no plan note, stop already breached, target hit, or stale thesis (research note older than 30 days).
+5. Flag `under-water-no-cancel` on a losing position that has no stop: it goes to the Average-Down Desk before
+   anything else is decided about it. Never suggest an add yourself.
 
 ## Output (JSON)
 ```json

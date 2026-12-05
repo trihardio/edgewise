@@ -1,8 +1,9 @@
 // The picked strategy in plain words, with the two ways to make it better: Tune (free parameter search, no AI) and
 // Improve with AI (the Strategy Lab writes a -vN file and backtests old against new).
 import { Pencil, Sparkles, SlidersHorizontal, Trash2 } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { api, ApiError, type Bot, type ImproveJob, type Strategy } from '../api'
+import { Collapse } from '../components/ui'
 import { startRun } from '../desk/runs'
 import { fmtDate, fmtNum, fmtSigned, verdictWord } from '../lib/format'
 import { BotRun } from './BotRun'
@@ -45,6 +46,9 @@ export function StrategyCard({ s, bots, symbol, tf, tz, onOpenResult, onChanged 
   const [deleting, setDeleting] = useState(false)
   const [editing, setEditing] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const lastAsked = useRef<'tune' | 'ai'>('tune')
+  if (confirm) lastAsked.current = confirm
+  const asked = confirm ?? lastAsked.current // the question keeps its words while it folds shut
   useEffect(() => { setConfirm(null); setError(null) }, [s.path])
   const tuneId = tune[s.path] ?? null
   const job = useJob<ImproveJob>(tuneId ? 'tune:' + tuneId : null, () => api.improveJob(tuneId!))
@@ -105,22 +109,22 @@ export function StrategyCard({ s, bots, symbol, tf, tz, onOpenResult, onChanged 
         {s.note && <span className="ts-meta-note" title={s.note}>Why: <span className="selectable">{s.note}</span></span>}
       </p>
 
-      {(confirm === 'tune' || confirm === 'ai') && (
-        <div className="ts-confirm" role="dialog" aria-label={confirm === 'tune' ? 'Tune settings' : 'Improve with AI'}>
-          <p>{confirm === 'tune' ? FORECAST.tune : FORECAST.improve}</p>
+      <Collapse open={confirm !== null}>
+        <div className="ts-confirm" role="dialog" aria-label={asked === 'tune' ? 'Tune settings' : 'Improve with AI'}>
+          <p>{asked === 'tune' ? FORECAST.tune : FORECAST.improve}</p>
           <p className="mute num">On {symbol} {tf}.</p>
           <div className="ts-actions">
-            <button type="button" className="btn btn-primary btn-sm" onClick={confirm === 'tune' ? startTune : startAi}>
-              {confirm === 'tune' ? 'Start tuning' : 'Start the Strategy Lab'}
+            <button type="button" className="btn btn-primary btn-sm" onClick={asked === 'tune' ? startTune : startAi}>
+              {asked === 'tune' ? 'Start tuning' : 'Start the Strategy Lab'}
             </button>
             <button type="button" className="btn btn-quiet btn-sm" onClick={() => setConfirm(null)}>Cancel</button>
           </div>
         </div>
-      )}
+      </Collapse>
       {error && <p role="alert" className="ts-err">{error}</p>}
 
       {tuneId && (
-        <div className="ts-tune" aria-live="polite">
+        <div className="ts-tune arrive-fade" aria-live="polite">
           <h3 className="label">Tune (free)</h3>
           {job.error && !job.data ? <p role="alert" className="ts-err">{job.error.message}</p>
             : !job.data || job.data.status === 'running' ? <p className="mute">Searching settings on the in-sample part…</p>
@@ -132,7 +136,7 @@ export function StrategyCard({ s, bots, symbol, tf, tz, onOpenResult, onChanged 
         </div>
       )}
       {runKey !== null && (
-        <div className="ts-ai">
+        <div className="ts-ai arrive-fade">
           <h3 className="label">Improve with AI</h3>
           <BotRun runKey={runKey} bots={bots} onDone={onChanged} />
         </div>

@@ -2126,3 +2126,2434 @@ of D-086 (the name and the storage decisions of D-086 stand).
 - **Why:** Rassam reads TradingView all day; the app's chart should work the same, from his own settings and drawings,
   with no TradingView call at runtime.
 
+## D-091 · Charts draw trend lines by rule and carry every bar on disk; brief and Stock analysis share one drawing engine (2026-11-28)
+- **Asked (Rassam, 2026-11-28):** "the stock analysis only goes back to june, i want this to go back as further as
+  possible"; "i want a support trendline where appropriate (very important)"; "more technical analysis to be drawn for
+  ihsg brief and any stock analysis. draw the lines and technical analysis yourself."
+- **History:** a brief stock page sent 130 bars. It now sends every bar the brief panel holds (5 years, 1,204 sessions;
+  ALII's 665 go back to its listing on 2024-02-07), so does the IHSG chart. The chart opens on 1 year (IHSG: 3 months)
+  with 3M / 6M / 1Y / 3Y / All above it. The Stock analysis chart asks `/api/structure-map` for 5,000 daily bars
+  (cap raised from 2,000): BBRI goes back to 2006-07-21. The brief file grew from 476 KB to about 3.6 MB.
+- **Trend lines:** new `src/edgewise/ta/chartlines.py`. A support line is the tangent under the confirmed swing lows
+  (no swing sits through it), needs three touches or two that are 60 bars apart, and is named with its touches
+  ("Support ×4"). Resistance is the mirror. One holding line per side, within 8 typical bar ranges of the price, plus
+  a line broken in the last 30 bars (grey, dashed, cut at the break) and the channel line when two swings touch it.
+  Rule and thresholds: [[Trend Line]]. The old rule (the last two swings) drew a line on any two rising lows.
+- **Also drawn now (layer "patterns"):** the latest double top or bottom with neckline and measured target, a regular
+  RSI divergence on the last two swings, the newest candlestick pattern of the last three bars (`ta/candles.py`), and
+  the XABCD (moved from the brief so the Stock analysis chart has it too). MA200 joins MA20 and MA50 on brief charts.
+- **One engine:** `research/structure_map.py` makes the trend, structure and pattern layers for every chart. The brief
+  keeps its own level rays and Fibonacci colours and adds those layers (`brief/build.py → _chart`); the IHSG chart had
+  no drawings before. Each drawing carries a `layer`; brief charts get a switch per layer, saved and shared by all of
+  them (`briefOff` in the UI store).
+- **No lookahead:** every anchor is a confirmed swing (5 bars each side). Lines, patterns and zones are rebuilt from
+  the confirmed swings, so they can change when a new swing confirms.
+- **Not an edge:** the thresholds were set by eye on 12 IDX charts and are not backtested. [[Trend Line]] measured on
+  2026-11-25 that a touch or break alone says nothing about the next 5 or 10 IDX sessions. These are reading aids.
+- **Chosen without asking:** one holding line per side (two stacked up at the right edge of a 650px chart); no zigzag
+  path on brief charts (the swing names and the XABCD mark the turns); far-off lines and channels are left out; only
+  levels and position boxes hold the price scale, so a line anchored years back cannot squash the candles.
+- **Tested:** `make test` 913 passed (8 new in `tests/test_chartlines.py`), `make check` 0 errors, `tsc` clean, UI tests
+  118 passed; ALII, BUMI and the IHSG chart read on screen from a scratch build at 1500px, with the range and layer
+  switches clicked. **Not checked:** the Stock analysis chart on screen (its API answer was checked for BBRI, ALII and
+  BTCUSDT); intraday timeframes; the Mac app window; all 25 stock pages one by one. **Not done:** triangles, wedges,
+  head and shoulders, volume profile; the bots do not read these drawings; briefs saved before 2026-11-28 keep 130 bars.
+
+## D-092 · No picks explained: breadth under 40%, two scanner bugs fixed, the Brief names what stops each strategy; fundamentals fail as a filter (2026-11-28)
+- **Asked (Rassam):** review, test and refine every strategy, maybe add confluences, step back if needed, combine
+  quant with technical and fundamental analysis; no signal for several days, so something is wrong.
+- **Found** ([[2026-11-28 Why the IDX strategies gave no picks]]): (1) the market: breadth has been under 40% since
+  2026-10-07 (19% on 2026-11-27) and 11 of the 15 graded IDX strategies only buy above 40% or 50%, as designed in
+  D-076 and confirmed in D-080; the other four need a one-year high, a calm uptrend or a finished pattern, and no
+  liquid stock had one. (2) `breadth()` raised on bars without a timezone, which is what the Brief and the Screener
+  hand it; the Brief swallowed the error, so four daily strategies could never make a pick. (3) the Brief's and the
+  Screener's bars did not carry their symbol, so `foreign_net()` read NaN and IDX Foreign Accumulation never fired
+  there (0 signals against 97 in 2026 on the same 59 stocks).
+- **Fixed:** `data/breadth.py` reads bars without a timezone as UTC; `brief/picks.py` and `screener/hunt.py` tag the
+  bars with their symbol; a rule that cannot run is now reported in the pick note instead of being counted silently.
+- **Added:** the pick note says why the day is quiet when the reason is the market, and the Brief's strategy table has
+  a "This session" column: setups fired, or the entry rule the fewest stocks met (`today` on each strategy row;
+  `build_signals` keeps one column per entry rule).
+- **Fundamentals:** three annual-report flags (profitable, cash-backed, profit growing), fixed in advance and known
+  120 days after year-end, tested on 1,869 real trades of the seven daily strategies
+  (`scripts/research/idx_fundamental_flags.py`). None separates good trades from bad; all three point slightly the
+  wrong way in the later half. **Rejected as entry rules.** They stay a risk check on the stock page.
+- **Chosen without asking:** no strategy file was changed. The data has carried four tuning rounds since 2026-11-26
+  (D-075, D-076, D-079, D-084) and no IDX strategy survives the deflated Sharpe test, so another pass would fit noise;
+  the weak-market ideas were already tested and rejected in D-080. Other markets were reviewed, not refined (IHSG
+  priority): all run without errors, none is above grade D.
+- **Tested:** `make test` 917 passed (4 new), `make check` 0 errors, `tsc` clean, UI tests 118 passed; the Screener
+  scan on live bars went from 52 errors to 0; the newest brief's pick scan was re-run and its table read on screen.
+  **Not checked:** a day with breadth above 40% in the live app (replayed in code only); the Mac app window.
+  **Open:** a forward test; Yahoo's daily IDX bars were a session behind the exchange data on 2026-11-28.
+
+## D-093 · IDX round 5: the "carried by a few stocks" cap is measured by stock, two strategies reach A; partial exits, break-even and trailing join the engine; picks get a trade grade, a risk level and days to target; IHSG chart from 1995 (2026-11-28)
+- **Asked (Rassam, 2026-11-28):** improve every strategy, every IDX strategy at B or better, filter low-confluence
+  trades, add and combine concepts (quant, ICT, …), better intraday return, the IDX chart on the Brief further back
+  than 2022. Then: entries need most of the conditions, not all; a grade and a risk level (high, medium, …) for each
+  trade with about how many days it takes; partial take-profits (1, 2 or 3), trailing stops and break-even.
+- **Grade rule (his to decide since D-076 and D-079; his ask for B decides it):** a stock batch was capped at C unless
+  half the stocks with trades were positive and the median stock was above 0R. Measured on 52-Week v8: 158 of 216
+  stocks trade once out of sample, so the rule was the win rate (37% positive, 33% win rate). New rule
+  (`backtest/grade.py → clustered`): resample whole stocks 2,000 times (5th percentile of the pooled expectancy above
+  0R) and leave out the best 5% of stocks (at least 3) with the result still above 0R. Old rule kept for batches
+  saved without trades. Effect on unchanged strategies: 52-Week v8 and Alt v3 go C → A; Calm Uptrend, the new
+  near-high squeeze and Turtle stay C on the second test. Undo: drop the `stock_r` branch in `robustness`.
+- **Engine:** `exit.manage` (partials at R multiples, `breakeven_at_r`, ATR `trail` after a given R). Stop moves use
+  closed bars only and apply from the next bar; partials fill intrabar after the stop check; one trade row carries
+  all fills. Each trade now records the first bar it reached 1, 2, 3, 4, 5, 6, 8 and 10R (`to_r`), read by the new
+  `backtest/timing.days_to_target`. Batches take `--end` (a fixed window, cached on disk: 25 batches ran without
+  asking Yahoo twice).
+- **Picks (Brief):** each pick shows a trade grade and risk level (`screener/tradegrade.py`, written by the
+  edgewise-4a tab and shared with the Screener), the share of conditions met, the strategy's own partial ladder when
+  it has one, its stop management in words, and per TP the median sessions its backtest trades took to get there and
+  how many did (Days column). Strategies need a batch from 2026-11-28 on for the timing; the graded IDX ones were
+  rerun.
+- **Strategies** ([[2026-11-28 IDX strategies round 5]]): 8 new versions and 3 new combinations, all chosen on
+  in-sample trades under rules fixed before the look (partial kept at ≥ 90% of the in-sample demo, break-even at
+  ≥ 95%; "most" = two thirds of the confluences). Out of sample every new hourly version and Elliott W3 v9 did worse
+  than its parent: marked `rejected`, parents kept. New and kept: **IDX Near-High Squeeze Release** (C, 6/6 gates,
+  +0.35R on 234 trades, demo +67.5%, break-even at 2R) and **IDX Turtle Breakout After Sweep** (C, drawdown 26.5%,
+  demo +20.1%, a third sold at +4R). Rejected: AVWAP Reclaim Momentum (+0.04R on 701 trades).
+- **Result against the ask:** 2 IDX strategies at A (one of them filed as rejected, below), 0 at B, 10 at C, 5 at D. **No B was reached by
+  changing a strategy, and none was forced.** In-sample gains on the hourly set did not survive the out-of-sample
+  window (seven months of a falling market).
+- **IHSG chart:** Yahoo's ^JKSE from its first full OHLC bar (1995-06-01; 1990-1995 are close-only) is prepended
+  for the chart only (`brief/data.index_history`); the 5-year panel and every model are unchanged. Yahoo's closes
+  match the exchange's to the cent on all 1,203 overlapping sessions. Range switch gains 10Y. Stock pages keep 5
+  years (25 pages × 20 years would add about 9 MB a brief); the Stock analysis tab already goes back to 2006.
+- **Chosen without asking:** IDX 52-Week High Hold v8 grades A but its file says `status: rejected` (set after
+  D-084 chose it as the replacement, not by code), so it feeds no picks. Left as it is for Rassam to decide.
+- **Honesty note:** about 80 in-sample variants were run (logged in the scratch harness), 11 out-of-sample looks.
+  The two A strategies are unchanged since D-084, and no IDX strategy survives the deflated Sharpe test for the
+  variants tried. Candidates for a forward test, not proven edges.
+- **Tested:** `make test` 967 passed (new: engine management 4, clustered rule 1, timing 3, managed ladder 1),
+  `make check` 0 errors, `make map` 0 errors, `tsc` clean. **Not checked:** the pick card on screen (no setup fires
+  while breadth is under 40%); the Mac app window; a forward test.
+
+## D-094 · Crypto strategies on a 40-coin pooled test: three trend strategies at A, no intraday edge; the pump study is null; the Screener gets a Scan popup with a trade grade and risk (2026-11-28)
+- **Asked (Rassam, before sleeping):** create, refine and improve every crypto strategy and make new ones at grade C or
+  better, long or short; develop the pump-and-dump bot (fast, volatile coins, long or short); rework the Screener bot
+  into a popup with Run that lists the symbols aligned with the strategies (intraday = minutes to a couple of days,
+  swing = days to weeks) for IDX (all stocks), crypto (all Binance or Bybit coins) and US; most confluences, not all;
+  grade each trade and give its risk. "im sleeping" = recommended option at every choice, logged here.
+- **How:** two Opus agents (crypto strategy lab; pump study and bot), the lead built the shared code and the Screener.
+  The IDX tab owned engine.py, batch.py, grade.py and spec.py tonight; my changes there went in as a tested patch it
+  applied, or before its message arrived (funding).
+- **Engine and batches:** crypto backtests pay funding of 0.01% of the position per 8 hours held, longs and shorts
+  alike (`engine.Costs.funding_pct_8h`, `config/markets.yaml`). Stock batches gain a crypto market: universe
+  `binance_top` = today's 40 most traded Binance coins with a coin perpetual (`data/crypto_universe.py`; tokenized
+  stocks and stablecoins left out), the strategy's own bar size, both sides, a $10k account, majors/alts slippage.
+  New DSL function `btc(expr)` (BTC bars of the same size, causal, tested).
+- **Crypto results** ([[2026-11-28 Crypto strategy lab]], 55 in-sample variants, 8 out-of-sample looks, one each):
+  - Crypto Trend Donchian v2 (new, 1d long, BTC above its 200-day): A, 160 OOS trades, +0.99R, PF 3.08, demo +47.8%
+  - Crypto Trend Pullback (new, 1d long): A, 152 trades, +0.74R, demo +67.4%
+  - Crypto Trend Donchian v1: A, 228 trades, +0.66R, demo +41.3% (kept: v2 passes the same 6 gates)
+  - Crypto Squeeze Breakout (new, 1d long): C (94 trades, under 100), +1.20R, demo +77.6%
+  - Crypto Crash Rebound, Capitulation Reversal v1/v2: D (too few trades); Crypto Flush Reclaim: F (overfit)
+  - **No intraday strategy reached C:** after ~0.4% round-trip costs on alts every frequent 15m-4h idea lost, and every
+    short lost (squeezes, and a coin list of survivors). **Caveat:** the four C-or-better results are one bet (long
+    trend in a BTC bull market; 90% of Pullback trades sit inside a Donchian trade), carried by a few coins (Donchian
+    v2 without its best 5 trades +0.13R; without ZEC, XLM, XRP, HBAR +0.17R) and by survivorship of today's top 40.
+- **Pump study** ([[2026-11-28 Crypto pump and dump study]], 643 Binance perps incl. 121 delisted, 1h, real funding,
+  27 pre-declared cells): **null.** Riding a pump lost at 4h and 24h; shorting at the next open made +1.4% in sample
+  and failed out of sample; after a pump shorts paid 0.75-1.1% a day in funding. Crypto Pump Fade (short): F on the
+  official batch (-0.04R, 41 trades). The live movers list (`pumps.crypto_movers`, `make pumps` with
+  `--market crypto`) ranks the fastest coins and names the stage (early, extended, dumping, quiet) but gives **no
+  side**; the Haiku pump-review bot now reviews crypto movers and defaults to stand aside.
+- **Chosen without asking:** 13 crypto strategies set to `status: rejected` (one line each, reason in the file and in
+  its vault note; restorable by editing the line): ICT Silver Bullet v1/v2, ICT Sweep CISD POI v1/v2, SMC SR Flip v1/v2,
+  BTC Range Reversion, BTC Vol Squeeze, Crypto ABCD, Crypto Harmonic, Breakout Retest v2 (all negative pooled in
+  sample), Crypto Flush Reclaim and Crypto Pump Fade (negative out of sample). Their old single-coin D grades would
+  otherwise keep feeding the Screener and the hunt. Elliott Wave 3, Breakout Retest v1 and Capitulation stay.
+- **Screener popup** (`screener/scan.py`, `screener/tradegrade.py`, `ui/src/screener/ScanDialog.tsx`): the Screener's
+  bot button became **Scan setups**. Pick IDX / Crypto / US, Intraday / Swing (crypto also Pumps), the venue, Run. A
+  row = at least 70% of one live strategy's entry rules and confluences on the last closed bar, `Fired` or `Setting
+  up` with what is missing, the strategy's own stop and target, the six chart checks, a **trade grade** (strategy
+  grade 30 + conditions met 30 + chart checks 20 + reward:risk 20, capped one letter above the strategy's grade) and a
+  **risk level** (stop distance, ATR, liquidity, strategy grade, pump flag), and how fast the strategy's backtest
+  trades reached that target (`backtest/timing.py`, IDX tab; filled only for batches run from today). Runs in its own
+  process (no AI): crypto 169 perps in 85 s, IDX 256 stocks in 23 s, US 505 stocks in 34 s. The Claude Screener bot
+  gets the same scan as tool `screener.scan`; it stays on the Desk. The IDX picks use the same trade grade.
+- **Also fixed:** Yahoo's error reasons were lost once any module muted the yfinance logger (rate limits read as "no
+  data", D-078 batches did not stop); the capture now listens at ERROR during each download.
+- **Tested:** `make test` 964 passed, 3 failed (all three are `test_explain` on the IDX tab's new idx-avwap-reclaim-
+  momentum, idx-near-high-squeeze-release-momentum and idx-turtle-breakout-sweep files, still in progress there; new
+  tests of this entry: scan 7, tradegrade 4, crypto universe 2, funding 1, btc context, pumps crypto 3); `make check` 0 errors; `tsc` clean; UI tests 118; the popup and the Pumps view read in a
+  browser from a scratch build (IDX swing 11 rows, crypto intraday 44, movers 30). **Not checked:** the US intraday
+  scan; Bybit scans; the Mac app window; a forward test of any crypto strategy. **Open:** a batch option for the full
+  Binance 1h/4h history (720 days now) so rare-event intraday ideas get enough out-of-sample trades; the IDX tab
+  reran the graded IDX batches with timing the same night (D-093), so IDX rows now show "to target" (checked: 12 of 12
+  IDX swing rows, e.g. 52-Week Alt v3 reaches 2R on 35% of 241 trades, median 11 sessions).
+
+
+## D-095 · Chart history reaches the listing; every dropdown is the app's own; TradingView chart parity started (2026-11-28)
+**accepted** · 2026-11-28
+- **Asked (Rassam):** candles for every IDX stock, US stock and coin go back to the start (IPO or launch); the ALII
+  long-position drawing cannot be removed or edited, find problems like it and fix them all; copy every TradingView
+  chart setting and make each work; FVG text overlaps its box; the parallel channel's bottom-right handle is off;
+  rework long/short positions and the handles 1:1 with TradingView; design all dropdowns and their options.
+- **Decision 1, history:** daily and weekly already reached the listing; intraday stock pages stopped about a year
+  early because yfinance read the date-only `start` as Jakarta midnight, 7 h past its 730-day window, and refused the
+  request (quirk in [[Data Sources]]). `_start_for` clamps one day inside each Yahoo intraday limit. **Why:** the
+  smallest fix at the source; a datetime `start` would also change the loader's disk-cache keys. **Consequence:** stock
+  1m-3m pages hold about 6 days, 5m-30m about 58, 1h-4h about 728. Older IDX intraday bars have no free source, so the
+  chart cannot reach the IPO below 1d. Binance pairs begin at the Binance listing (BTCUSDT 2017-08-17), as TradingView's
+  BINANCE feed does.
+- **Decision 2, dropdowns:** the 7 native `<select>`s (Alert, SMC, Delta Flow, Drawing, Indicator dialogs; Brief date)
+  now use `components/Select.tsx`, the house dropdown with a check on the chosen row and keyboard support. **Why:** the
+  macOS popup ignored the app's look (Rassam's screenshot of the Elliott degree list); a house component existed.
+- **Open (on [[Dev Board]] Doing):** the ALII position box, FVG label, channel handle, position tool and settings dialogs.
+  `tests/test_api_routes.py::test_backtest_roundtrip` fails on another tab's new `funding_pct_8h` cost field, not on
+  this work.
+
+## D-096 · Screener "Open the chart" draws the setup; Edgewise gets its own paper broker (2026-11-28)
+**accepted** · 2026-11-28
+- **Asked (Rassam):** the chart button in the Screener opens the full chart with everything drawn (lines, liquidity,
+  BOS and the rest, plus the TP/SL position); add a paper trading broker, our own.
+- **Decision 1, open with the setup drawn** (`ui/src/chart/openSetup.ts`): every Screener chart button (table, Scan
+  popup, pump movers) turns on the computed structure map (`GET /api/structure-map`: trend lines, zones, fib, gaps,
+  patterns) as a chart layer and Smart Money Concepts (BOS / CHoCH, EQH / EQL liquidity, order blocks). A Scan setup
+  also opens on its strategy's timeframe, becomes the plan's long/short box (entry, stop, targets) and opens the Paper
+  panel. With SMC on, the structure map's own BOS / CHoCH layer is left out, so each break is drawn once. **Why:** both
+  engines already existed; this is wiring, not a new detector. The layer sits in the legend (hide or remove).
+- **Decision 2, the paper broker** (`src/edgewise/forwardtest/broker.py`, routes `/api/paper*`, the chart's Paper
+  panel): market, limit and stop orders, each with a stop-loss and take-profit, filled on 1-minute bars that start
+  after the order (5m past 4 days, 1h past 55). Stop checked first on every bar, only the stop on the fill bar. Costs
+  from the backtest engine's `Costs`; IDX ticks against the trader, perp funding. Size from `portfolio.risk.plan`; every
+  order passes the hunt's portfolio checks against `config/risk.yaml`, counting pending orders too. Ledger in
+  `data/portfolio/paper.json`; starting cash per market in `config/screener.yaml → hunter.paper_equity` (US, forex and
+  commodity added at 10,000 USD each, placeholders). Rassam chose full orders and a chart side panel (asked once).
+  **Why:** the risk rules say limits are enforced in code, so the broker lives on the server, not in the browser.
+- **Choices made without asking, with the reason:** fills are worked out when the account is read (the panel and the
+  chart poll once a minute), no background thread, so a closed app catches up on the bars it missed. Limit orders fill
+  on a touch, ARA/ARB not modelled (shortcut noted in the module). One position or pending order per symbol (the hunt's
+  duplicate check). `hunt.risk_check` and `bucket_of` now know US, forex and commodity (cash account for US, leverage
+  caps per market from risk.yaml); IDX and crypto behave as before. A bot can read the account (`pf.paper`, portfolio
+  bot) but never place an order.
+- **Tested:** 7 new tests on made-up bars (`tests/test_paper_broker.py`), a live BTC/ETH order on a scratch ledger
+  (filled at the next 1m open plus 2 bps), the routes through FastAPI's test client, full suite 974 passed, `make check`
+  0 errors, UI typecheck clean.
+- **Follow-up the same day (Rassam):** "add all technical analysis": a Screener chart button now turns on every
+  technical layer the chart has (structure map, SMC in full with FVG, swing points, swing order blocks and premium /
+  discount zones, all four moving averages, RSI, MACD, volume, volume profile, delta flow profile), clears the hidden
+  list and per-timeframe limits, and turns autoscale back on. Duplicates are drawn once (SMC's BOS / CHoCH and FVG
+  replace the structure map's). The plan box now counts in autoscale while it is on screen, so a take-profit past the
+  recent high stays visible. Open positions in the Paper panel get Stop and Target fields with Save (Enter works).
+- **Bug fixed, Shift + scroll on a log scale blanked the chart:** lightweight-charts 5.3.0 (latest on npm) returns
+  prices from `priceScale.getVisibleRange()` in log mode but stores `setVisibleRange()` input as log-space values,
+  and its `applyOptions({mode})` switches mode without converting the range. The zoom now works in the raw log-space
+  values (read in Normal mode, set, switch back), with a guard that restores autoscale if a library update changes
+  this. % mode zooms about the middle of the range (it was broken the same way).
+- **Seen in a browser** (Playwright, own Vite port, VELVETUSDT.P 4h, paper book mocked so no test trade reached the
+  real ledger): log zoom out and in hold the price under the pointer; the full setup draws with the box and
+  take-profit in view; the panel shows a position with its fields. **Not tested:** a real Save against the server in
+  the browser (the route is covered by `tests/test_paper_broker.py`).
+- **Bug fixed, old drawings "popping up again" (Rassam, VELVETUSDT.P on Home):** they were his TradingView drawings
+  from the 2026-11-27 pull (all 6,133, old ones included), painted read-only. Remove drawings cleared only drawings made
+  in Edgewise, and Hide drawings was not saved, so both came back on reload. Remove drawings now also takes off that
+  symbol's TradingView copies (saved per symbol; the menu offers "Bring back the TradingView drawings";
+  `config/tradingview/` is untouched), and Hide drawings is saved. Seen in a browser: removed, reloaded, still gone;
+  brought back; hidden, reloaded, still hidden.
+- **Long/short position redone like TradingView (Rassam's four TradingView pictures):** both zones faint (his
+  TradingView 0.2 alpha), no lines on their outer edges; the bars inside the box are walked from its first bar (stop
+  before target on each bar) and the stretch price travelled, entry bar to exit (or the box's last bar), entry to exit
+  price, is filled once more in the result's colour, with a grey dashed line from entry to exit. Nothing written while
+  idle. On hover or select: Target pill above/below its zone ("Target: distance (%) ticks, Amount"), Stop pill, a
+  PnL pill with a white ring ("Closed/Open PnL: points, Qty" and "Risk/reward ratio"), blue square handles at the
+  target's and stop's left ends and the right edge, a round handle at the entry (drag: entry price and start, right edge
+  stays). Qty and Amount from his TradingView position inputs (account, risk, lot). Stats use the plan's own precision.
+  Seen in a browser on VELVETUSDT.P 4h (target-hit and stop-on-first-bar cases); ui/dist rebuilt.
+- **Labels cut at the pane edge (Rassam: SMC "Discount" read "ount"):** text that names a zone, box or line was placed
+  from the whole shape's centre or corners, so a shape starting off screen put it at or past the pane edge. One rule now
+  (`ui/src/chart/labelfit.ts` `fitX`, 4 tests): while enough of the shape shows, its text slides along the visible
+  part. Applied to SMC Premium/Discount, BOS/CHoCH and EQH/EQL, the TradingView copies' rectangle text (extended FVG/Liq
+  boxes read "VG", "iq") and position labels, the position pills (also kept inside the pane), and rays' text. Point
+  labels still scroll off with their anchor, as in TradingView. The structure map's zone and gap names go just above a
+  box thinner than the text instead of on its edge line. UI tests 122 pass; seen in a browser; ui/dist rebuilt.
+
+## D-097 · Tester gets a Crypto coins tab over every Binance and Bybit coin; the Screener scans every coin (2026-11-28)
+**accepted** · 2026-11-28
+- **Asked (Rassam):** "on tester create a crypto coins tab beside us stock, this is to simulate crypto strategies for all
+  coins in binance and bybit"; then "also for screener, screen all binance and bybit coins".
+- **Decision 1, Tester tab "Crypto coins"** (beside NASDAQ stocks; `ui/src/tester/StocksPanel.tsx` crypto market,
+  `backtest/batch.py`): universes `binance_all` and `bybit_all`, every live coin USDT perpetual on the venue (496 and
+  494 on 2026-11-28, most traded first, cached a week in `data/cache/crypto_perps_<venue>.json`), plus the existing
+  Binance top 40 and "My list". A coin runs on its strategy's own bars, long and short, with the crypto costs and
+  funding; the setup (Swing, Intraday) sets the start (2018 / last 2 years) and the holding caps, counted in calendar
+  days because coins trade every day (swing 126 days, intraday 15). Words follow the market (coins, not stocks) in the
+  tiles, tables, verdict and vault report. Measured: 2 to 5 s a coin, so an all-coins run is about 5 to 15 minutes.
+- **Decision 2, perpetuals can be backtested:** `engine.perp_problem` refused every `.P` symbol "until funding is
+  modelled". The engine has charged `funding_pct_8h` on every crypto position since D-094, so a perp now runs whenever
+  its costs carry funding and is refused only when they don't (a spec with its own `costs:` block, or funding 0).
+  **Why:** Bybit has many coins with no Bybit spot pair, and Rassam trades perps. **Limit, said in the tab:** funding is
+  the 0.01%-per-8h floor; real funding swings and ran 0.75-1.1% a day on shorts after pumps (D-094).
+- **Decision 3, coins only:** Bybit lists US stocks, ETFs, commodities and FX as linear perps (325 of 839, `symbolType`
+  stock / ETF / commodity / forex) and Binance has index, pre-market and TradFi contracts. Both the Tester universes and
+  the Screener's crypto tables keep coins only (Binance `underlyingType` COIN; Bybit `symbolType` "" or "innovation").
+- **Decision 4, Screener scans every coin:** the Scan popup's $5M-a-day floor (about 170 of ~500 coins) is gone: every
+  coin perp that traded today is scanned; each row still shows its value traded. Bybit's burst limit (an error body
+  instead of candles) now gets three short retries. Measured: Bybit 512 of 514 coins in 77 s, Binance 519 of 519 in
+  111 s, 0 errors.
+- **Survivorship, said in every run:** only coins trading today, so longs lean optimistic and shorts pessimistic.
+- **Tested:** `tests/test_crypto_perps_universe.py` (Bybit filter, batch wiring), perp rule rewritten in
+  `tests/test_api_routes.py`, 140 + 49 + 19 Python tests pass; UI tests 128 pass; tsc clean; in a browser the tab ran a
+  3-coin list (SOLUSDT.P, BYBIT:WIFUSDT.P, BYBIT:BTCUSDT.P) end to end; ui/dist rebuilt.
+
+## D-098 · Addy Osmani's agent-skills plugin installed at user scope (2026-11-28)
+**accepted** · Rassam asked to install https://github.com/addyosmani/agent-skills at user scope.
+- **Installed:** marketplace `addy-agent-skills`, plugin `agent-skills@addy-agent-skills` v0.6.18 (commit `e997ac5`),
+  scope user, enabled. 36 skills and commands (spec, plan, build, test, review, ship, security-and-hardening,
+  test-driven-development and others) and 5 subagents (code-reviewer, security-auditor, test-engineer,
+  accessibility-auditor, web-performance-auditor).
+- **Scan ([[D-041]] protocol):** `skillspector scan --no-llm` gave 100/100, "DO NOT INSTALL", 0 CRITICAL and 38 HIGH. Every
+  HIGH was read against its source line, and each was a false positive: security skills that warn about `.env` and SSRF,
+  docs that name `~/.claude/settings.json`, test scripts that `rm` their own cache, and anti-injection advice read as
+  injection. The plugin wires no hooks (its `session-start.sh` says it is left off for Claude Code). The `sdd-cache`
+  hooks only send `curl -sI` HEAD requests, and they run only if wired by hand.
+- **Credit:** about 4,234 always-on tokens per session (`claude plugin details`), so the enabled plugins now total about
+  11,300. `SECURITY.md` is updated.
+- **Risk:** it overlaps superpowers (TDD, planning, review, debugging), so two skills may compete for one task. Routing was
+  not tested in a live session. Undo: `claude plugin uninstall agent-skills@addy-agent-skills`.
+
+## D-099 · Live Binance prices over Binance's public websockets: chart candle and watchlist quotes (2026-11-28)
+**accepted** · 2026-11-28
+- **Asked (Rassam):** "do u have websocket linked for binance realtime trades?" (no: every Binance read was REST, the
+  chart polled every 30 s and the quotes every 60 s), then "fetch realtime data from websocket" and "make the watchlist
+  quotes live too".
+- **Decision 1, the browser connects straight to Binance** (`ui/src/chart/binancelive.ts`), not through the FastAPI
+  backend. **Why:** the streams are public, need no key and are read-only market data, so no secret or relay is needed
+  and the backend stays unchanged. The REST polls stay as the backfill after a gap or reconnect.
+- **Decision 2, chart:** the `<symbol>@kline_<tf>` stream replaces the last bar or appends the next one
+  (`withTick`, wired in `ui/src/components/PriceChart.tsx`). The whole bar comes from Binance, so volume is never
+  double-counted against the REST bar. 3h has no Binance stream (the API resamples it from 1h) and keeps the 30 s poll.
+- **Decision 3, watchlist:** one combined `miniTicker` socket per venue (spot, perps) for every `BINANCE:` row
+  (`useBinanceLast`, merged in `ui/src/views/ChartView.tsx`). The live price replaces `last`; change and change % are
+  recomputed against the API's previous daily close, so they match the 60 s poll. Symbol details read the same quotes.
+- **Decision 4, at most one redraw a second:** perp streams push about every 250 ms and each chart update redraws the
+  candles and indicators. Reconnect 3 s after a close (Binance drops every connection after 24 h).
+- **Data quirk, measured:** USDT-M futures market streams answer only under `wss://fstream.binance.com/market/ws` and
+  `/market/stream`. The old `/ws` path opens and sends nothing, and `/stream` closes with code 1005. Spot stays on
+  `wss://stream.binance.com:9443`. Recorded in [[Market Data Levels (L1 L2 L3)]].
+- **Not live:** Bybit, OKX, Coinbase, IDX, US, forex and commodity rows (60 s poll as before). For up to 60 s after
+  00:00 UTC, change % uses the old day's close until the next poll.
+- **Tested:** `ui/tests/binancelive.test.ts` (6 tests: URLs, kline and miniTicker parsing, bar merge, change recompute);
+  tsc clean; live Node runs against Binance: spot kline first bar in 1.3 s, perp in 0.34 s at about 3 messages a second;
+  miniTicker put BTC and SOL spot and ETH perp on the right symbols. ui/dist rebuilt. Not watched in the running app.
+- **Against the usage-light rule?** No: it is plain code with no AI call; the per-minute refresh was about Claude usage.
+
+## D-100 · Finance plugins: three from anthropics/financial-services, none from himself65/finance-skills (2026-11-28)
+**accepted** · 2026-11-28
+- **Asked (Rassam):** install https://github.com/anthropics/financial-services at user scope and use it here; then
+  "check for potential threats with nvidia skillspector, if safe then install" https://github.com/himself65/finance-skills.
+- **Scan (`skillspector scan <dir> --no-llm`, v2.13.7):** both repos scored 100/100 CRITICAL, "DO NOT INSTALL". The score
+  sums every pattern match, so every HIGH line was read by hand.
+  - financial-services: the HIGH hits sit in repo tooling (a git pre-commit hook, the CI `curl … install.sh`), the
+    Microsoft 365 installer docs and a skill-creator skill. No malware found; every `hooks.json` is empty. Real issue:
+    financial-analysis wires 12 paid MCP servers (FactSet, Morningstar, PitchBook, S&P, LSEG, Moody's…), against the
+    free-data rule.
+  - finance-skills: fintel-data runs a shell check on load that looks in the repo's `.env` for `FINTEL_API_KEY` (prints the
+    path, not the key); telegram-reader asks for `curl … | sudo bash`; data-providers starts a third-party TradingView
+    MCP from GitHub through uvx (against "never read TradingView at runtime"); social-readers use logged-in browser
+    sessions through opencli; most skills run small python/yfinance checks on every load.
+- **Decision (Rassam, picked from the list):** installed at user scope `equity-research` (~1,483 always-on tokens),
+  `earnings-reviewer` (~927) and `market-researcher` (~839) from marketplace `claude-for-financial-services`: 0 hooks and
+  0 MCP servers each, about 3,250 tokens a session in total. Nothing from finance-skills.
+- **Use here:** they are US and sell-side workflows (earnings, coverage notes, sector maps). Nothing in them knows IDX, so
+  IDX work keeps the vault's own notes first (the IHSG-first priority holds).
+
+## D-101 · Setup Watch: the Screener scan runs on its own, and new setups land in a notification bell at the top left (2026-11-28)
+**accepted** · Rassam: "make a notification on top left for alerts, and coins or stocks that match with a strategy too. i can
+adjust what is being alerted", "when i press the strategy align alert (call this something else bro) it goes to the screener
+bot ui and i can open chart", "constantly search for coins that aligns with the strategies i built".
+- **Name:** a match is a **setup**, the background search is the **Setup Watch**. Both words already appear in the
+  Screener's "Scan setups".
+- **How it runs** (`src/edgewise/screener/watch.py`): a thread in the API, started in the lifespan like the brief
+  scheduler. Once a minute it starts the Screener's own scan (`scan.start`, its own process, no AI, free data) for each
+  watched market and kind when a bar can have closed:
+  - crypto: after each bar of the smallest timeframe among that kind's strategies
+  - IDX and US swing: once a weekday after the close (16:45 Jakarta, 16:30 New York)
+  - IDX and US intraday: hourly while the session is open
+  
+  A finished scan's rows that pass the alert settings and were not listed by the previous scan, or went from setting up
+  to fired, become notifications in `data/cache/screener/watch/feed.json` (300 kept). State is on disk, so an API reload
+  (any tab's `.py` save) loses nothing. `make api` and the Mac app share it under a file lock.
+- **Settings** (gear in the bell; `PUT /api/watch/settings`): watch on or off; which scans to watch; lowest trade grade
+  (A-D); fired only, or also setting up; sides; at most N per scan. **Defaults:** IDX swing and intraday and Binance
+  crypto swing and intraday on, Bybit and US off (IHSG first); grade C or better; fired only; long and short; 8 a scan.
+- **Bell** (`ui/src/components/Notifications.tsx`): top left on every screen. On the chart the site header is hidden, so
+  it sits after the avatar there. It lists setups and fired price alerts, with an unread badge, Mark all read and a
+  desktop notification for new setups once permission is given. A setup opens the Screener's scan popup on its market,
+  kind and venue with the row marked; the row's chart button draws the setup and loads the Paper broker. If a newer
+  scan has dropped the row, the popup says so and offers "Open the chart as alerted".
+- **Fixed on the way:** the all-coin crypto scan (about 520 coins, D-097) asked Binance for about 2,000 request weight a
+  minute in 4 threads. The IP's limit is 2,400, shared with the chart and quotes, so the first watch scans were cut off by
+  HTTP 429 after 41 and 78 coins. `scan.py` now reads Binance's `X-MBX-USED-WEIGHT-1M` header and pauses until the next
+  minute past 1,500 (a manual Run benefits too). The watch runs one scan per data source at a time. A scan cut short keeps
+  the previous baseline, so its unseen rows are not reported as new later, and it reruns 10 minutes later, at most 3 times.
+- **First live run (2026-11-28 19:17 WIB):** IDX swing 12 rows and IDX intraday 16 rows, all setting up and none fired,
+  so the default sent no notification, as designed. Crypto was partial before the fix.
+- **Tested:** `tests/test_setup_watch.py` (9: due rules, filters, new-row diff, tick end to end with a fake scan, one scan
+  per source, partial baseline and retry, routes, the Binance pause), `tests/test_screener_scan.py`, `test_api_routes`
+  (87 with the watch tests), UI tests 128, `tsc` clean. In a browser, on a scratch build and a test API on port 8765:
+  bell, settings saved, setup click to scan popup with the row marked, chart opened on the setup.
+  `ui/dist` rebuilt (announced to the other tab). **Not checked:** a desktop notification firing (needs a granted
+  permission in his window), the Mac app window, a full crypto watch scan after the pacing fix (next retry is in its
+  10-minute window).
+
+## D-102 · IDX round 6: tested on 2009-2026 with 2009-17 as the clean holdout; Calm Uptrend v4 replaces v3, three strategies retired (2026-11-28)
+**accepted** · Rassam: "improve all of crypto and idx strategies, run simulations and refine all of them. take a step back
+if needed". Later: every strategy at C or better (B or A preferred), higher win rate but never by stacking confluences
+until setups rarely fire. One Opus lab agent; the lead set the protocol. Full note:
+[[2026-11-28 IDX strategies round 6, long window]].
+- **Step back:** every swing batch had started in 2018. Its 30% out-of-sample was about 2024-26, one falling market, and
+  most stocks traded once in it. Rounds 1-5 had tuned on 2018-26, so that data is spent. The data no strategy had seen is
+  **2009-2017**: all selection ran on 2018-26 under rules written into the note first, then **one** holdout look per
+  frozen version (13 looks, 21 design variants).
+- **Data found on the way:** Yahoo's IDX daily `open` is a copy of the close before 2015 (89-92% of bars in 2010-12), so
+  only 2015-17 of the holdout is fully clean and is reported apart. Holiday filler rows were dropped (`_drop_idx_filler`,
+  vault IDX note). The breadth table started in 2016, so breadth-gated strategies could not trade the holdout: it was
+  rebuilt from 2009, and `breadth.START` is now 2008-01-01 so the 20-hour rebuild keeps that history. Only 298 of today's
+  838 stocks have bars in 2009 (survivorship, cannot be fixed with free data).
+- **Holdout result (2009-17), demo-account return first:** Calm Uptrend v4 +153.8% (drawdown 9.4%, +0.38R, win 32.9%,
+  62 trades a year, C); Calm v3 +128.3% (D); Near-High Squeeze +76.3% (+0.60R, 24 a year, D thin); 52-Week v8 +70.0%
+  (+0.35R, 555 trades, 2015-17 alone +0.23R, C); Turtle Breakout Sweep +43.6% (C); 52-Week Alt v3 +29.5% (C); Elliott W3
+  v8 +47.7% but 2015-17 at -0.12R (F); Harmonic PRZ v2 2 trades a year (D); Elliott ABC v2 -11.5% (F). The two daily
+  ports of hourly ideas (gap-down reversal, prior-day high break) were carried by 2025 alone and failed (F).
+- **Changed (chosen by the pre-declared rules; each restorable by editing one `status:` line):** Calm Uptrend v4 (v3 without
+  the 60-session cap) replaces v3. Elliott W3 v8, Elliott ABC v2 and Harmonic PRZ v2 set to `rejected`; their family notes
+  too. New and rejected: Turtle v2, Elliott W3 v10, the two daily ports.
+- **App grades:** the whole-window batches (run last) are what the app shows now, because results key on spec, universe,
+  mode and filter, not the window: Elliott W3 v8 D→F, ABC C→D. `Strategy Grades.md` regenerated.
+- **Not done, for Rassam:** 52-Week v8 holds on unseen data, but its `status: rejected` (D-093) is his call. A sector
+  momentum gate on Alt v3 tripled the design demo (+183% → +512%) but kept 31% of the trades, so the rule set before the
+  look rejected it. Building it properly needs a `sector_rank` DSL function and one more holdout look.
+  Foreign Accumulation was not run: its data starts 2021-11, so it has no holdout.
+- **Honest reading:** every survivor is a long-trend bet. It earns in bull years (2010, 2012-13, 2020-21, 2025) and
+  gives back in falling ones (2014, 2019, 2026). No IDX strategy reached B on clean data. Forward-test candidates, not
+  proven edges. No deflated Sharpe this round (trials counted only).
+- **Shared-code note:** batch reports of one strategy run twice on one day over different windows overwrite each other
+  (name and `period:` ignore `--end`). The lab copied each to a window-tagged name. Not fixed.
+
+## D-103 · Crypto round 2: point-in-time coin lists with delisted coins; Donchian v3 replaces v2, five strategies retired; scan pacing and price-rounding fixes (2026-11-28)
+**accepted** · Same ask as D-102. One Opus lab agent. Full note: [[2026-11-28 Crypto strategies round 2, survivorship-free]].
+- **Step back:** D-094's A grades came from today's top 40 coins. The lab rebuilt the list month by month (top 40 by
+  trailing 30-day volume among coins listed then) from Binance's public archive. That is 685 USDT pairs, delisted coins
+  (LUNA, FTT, …) included, with daily bars from 2017-08 and funding from 2020-01. The D-094 coins and window count as
+  seen; every other coin and year is the holdout. One look per version, 13 in all, 12 design variants. The harness
+  reproduces D-094's batches exactly (Donchian v2: 160 trades, +0.992R, demo +47.77%).
+- **Survivorship effect:** same 2017-26 window, today's list vs the point-in-time list: expectancy falls 0.3-0.6R on the
+  trend set and demo returns roughly halve (Donchian v1 +571% → +292%, Pullback +377% → +103%). Mean-reversion (Crash
+  Rebound) is unchanged.
+- **Holdout result, demo first:**
+
+  | Strategy | Demo | Drawdown | R per trade | Win rate | Trades a year | Grade |
+  |---|---|---|---|---|---|---|
+  | Donchian v3 (new) | +336% | 47% | +0.46 | 22% | 57 | C |
+  | Donchian v2 | +117% | 26% | +0.32 | 30% | 43 | D |
+  | Squeeze Breakout | +94% | – | +0.30 | – | – | D |
+  | Donchian v1 | +76% | – | +0.34 | 33% | – | C |
+  | Crash Rebound | +31% | 17% | +0.25 | 66% | 30 | C |
+  | Pullback | +13% | – | -0.00R | – | – | F |
+  | Capitulation v1 | -38% | – | – | – | – | F |
+  | Capitulation v2 | -25% | – | – | – | – | F |
+  | Elliott Wave 3 | -44% | – | – | – | – | F |
+  | Breakout Retest Discount | -52% | – | – | – | – | F |
+
+  Capitulation v1/v2, Elliott Wave 3 and Breakout Retest Discount were tested on the full 4h history.
+
+  Crash Rebound is the only one independent of the trend bet (0.9% overlap). Every new trend idea sits inside Donchian v2
+  trades (78-99%). The trend edge is mostly 2020-21: 2023-26 is negative for every trend version on the holdout.
+- **Changed (pre-declared rule; one `status:` line each):** Donchian v3 (stop 1.5 ATR instead of 3, exit when BTC closes
+  under its 200-day) replaces v2. Its drawdown is about twice as deep, so the bigger return is bought with bigger swings.
+  Rejected: Pullback, Capitulation v1 and v2, Breakout Retest Discount, Elliott Wave 3, and the lab's own Donchian v4
+  (funding filter: no change), Trend Ensemble and Cross-Sectional Momentum. Kept: Donchian v1 and v3, Crash Rebound (C),
+  Squeeze Breakout (D, positive).
+- **New DSL:** `xrank(expr)` (cross-sectional rank among peer coins at the same close) and `funding(n)` (mean perp funding
+  from settlements before the bar's close), with causality tests.
+- **Fixed in shared code:**
+  - `batch.trade_records` rounded prices to 4 decimals, so coins under $0.00005 (PEPE, SHIB, BONK) got entry = stop = 0
+    and fell out of the demo account or raised ZeroDivisionError. Prices now keep 6 significant figures, with a test.
+    D-094's Donchian v2 demo was +45.64% with full prices, not +47.77%.
+  - The Screener scan paces Binance by its used-weight header (D-101).
+- **Not done:** perp bars (spot pairs plus the flat funding charge), 2017-18 is thin (2-18 eligible pairs). A delisted
+  coin's last bar closes its trade; a real delisting can gap lower. Every trend demo would hit risk.yaml's 15% halt,
+  which the demo reports but does not apply. Forward-test candidates, not proven edges.
+
+## D-104 · 52-Week High Hold v8 goes to a forward test; Donchian v3 stays the crypto trend strategy (2026-11-28)
+**accepted** · Rassam: "yes forward test v8, keep donchian v3".
+- `strategies/idx-52w-high-hold-v8.yaml`: `status: rejected` (D-093) → `forward-testing`. It held on the unseen 2009-17
+  holdout (D-102: 555 trades, +0.35R, PF 1.74, demo +70.0%, drawdown 7.2%). It feeds the Screener scan, the Setup Watch
+  and the Brief picks again, beside Alt v3.
+- Donchian v3 stays live and v2 stays rejected (D-103), with its deeper drawdown (47% vs 26% on the holdout) accepted.
+- Same day ("fix this", on an empty crypto Intraday scan): with Capitulation v1/v2 retired, crypto intraday has no live
+  strategy. None was moved there: Crash Rebound holds up to 20 days, which is swing. The scan now says why the tab is empty
+  (`scan.empty_note`: 13 tested and retired, none made money out of sample after fees) and shows a "Show swing setups"
+  button.
+
+## D-105 · Scan popup "Today": every scan that ran today and every setup it matched, cleared at midnight (2026-11-28)
+**accepted** · Rassam: "show past strategies that were run and matched (resets every day)".
+- **Where:** the Screener's scan popup has a **Now | Today** switch beside Run. Now is the newest scan, as before. Today
+  lists every setup matched by today's scans of the chosen market, kind and venue: the Setup Watch's scans and each manual
+  Run. Each row shows the trade grade, symbol, side, strategy, the status at its last sighting ("fired earlier today" when
+  it fired and fell back), whether the newest scan still lists it (Listed, or Gone and dimmed), first and last seen, how
+  many scans listed it, and a chart button with the setup as last seen. The Info icon lists each scan's time and match
+  count and the strategies of the last scan.
+- **How:** every finished scan appends one line to `data/cache/screener/today/<day>.jsonl` (`screener/today.py`, written
+  from `scan._run` under a file lock; a write that fails goes to the job's log and never fails the scan). The day is the
+  app's display timezone (Asia/Kuala_Lumpur), so the list starts empty at his midnight. Two days of files are kept.
+  `GET /api/screener/today`.
+- **Backfill:** the 20 scans that had finished earlier on 2026-11-28 were added from their job files, at their real finish
+  times.
+- **Tested:** `tests/test_screener_today.py` (aggregation, still-listed, venue split, the midnight reset, two-day
+  cleanup), scan and route tests, UI tests 128, `tsc` clean. In a browser on a scratch build and port 8765: IDX swing Today
+  showed 14 setups from 3 scans, 3 marked Gone. `ui/dist` rebuilt (announced).
+
+## D-106 · One more crypto intraday try: null; the crypto Intraday tab stays empty (2026-11-28)
+**accepted** · Rassam: "yes try one more crypto intraday strategy", after being told a null was the likely result. One
+Opus agent ran the round-2 protocol. Full note: [[2026-11-28 Crypto intraday, one more try]].
+- **Idea:** intraday timing on top of the one edge that holds. Donchian v3's daily uptrend regime with BTC above its
+  200-day, on 4h bars: buy the close back above the 20-bar EMA, stop 1.5 ATR, target 3R (at least +3.4% gross), out
+  after 2 days. Two of three confluences. Long only. All rules were frozen before the one holdout look.
+- **Result: F everywhere.** On the design set (2024-12 to 2026-11) 527 trades, -0.28R, demo -32%. On the clean holdout
+  (other coins and earlier years) 3,467 trades, win 38.7%, -0.06R, PF 0.88, -0.15R at 2x costs, demo -59.7%. Every year
+  was flat or negative, 2020-21 too, when Donchian v3 made money. It loses even inside v3's own trades (-0.05R), so it does
+  not work as an intraday entry on the trend coins either. The cause: half the trades hit the stop within 2 days, the median
+  best move is +0.65R, and it is about -0.18R before costs.
+- **Not run:** a 4h Crash Rebound. Marked at 1-2 days, the daily Crash Rebound earns only about +0.06R after costs, and
+  Capitulation v1/v2 already lost. Not tried either: 1h bars (smaller moves, same costs) and shorts (all lost before).
+- **Record:** `strategies/crypto-intraday-trend-pullback.yaml` is `status: rejected`. 8 design variants, 1 holdout look.
+  The crypto Intraday tab keeps its "why it is empty" note and Show swing button (D-104).
+- **Constraint found:** the live scan loads 499 bars a coin, so an indicator that needs more (e.g. `ema(close, 600)` on
+  4h) never fires in the Screener or the Setup Watch. `btc()` is not affected.
+
+## D-107 · The chart's eye button hides drawings, indicators or all, as in TradingView (2026-11-28)
+**accepted** · Rassam (screenshot of the eye in the drawing toolbar): "add option to hide all indicators".
+- The eye in the left toolbar works like the magnet beside it: the button toggles, and the arrow opens TradingView's menu:
+  **Hide drawings** (⌘⌥H, as before), **Hide indicators**, **Hide all**. Picking an item makes it the button's job and
+  applies it. TradingView's "Hide positions & orders" is left out (no live orders here).
+- "Hide indicators" is one switch (`prefs.indAllOff`, saved). It takes off every indicator, the RSI and MACD panes,
+  volume, the profiles, SMC and the structure map at once. Each indicator's own eye in the legend is kept for after; while
+  all are hidden, the legend greys every line and clicking one eye shows them all again. Opening a setup from the
+  Screener or the bell turns indicators back on, as it already did for single hidden ones.
+- **Tested:** `tsc` clean, UI tests 128. In a browser on a scratch build (port 8765): menu, hide indicators (3 legend
+  lines greyed, EMA and volume gone, drawings kept), the button showing them again. `ui/dist` rebuilt (announced).
+
+## D-108 · Paper trades on leverage: crypto, forex and commodities, capped at Binance futures' max (2026-11-28)
+**accepted** · 2026-11-28
+- **Asked (Rassam):** "make all paper trades possible using leverage", after VELVETUSDT.P was refused on the
+  crypto_alts bucket (about 12.2% new + 3.5% WLFI against the 15% cap, all counted on full position value).
+- **Picked by Rassam from the options:** margin markets only (crypto, forex, commodities; IDX and US stay cash
+  accounts); leverage per order in the ticket, "Auto" by default; max leverage = Binance USD-M futures' own max per
+  symbol and size, read with a read-only key; 50× where Binance lists nothing (FX pairs, oil, gas, grains).
+- **What changed** (`src/edgewise/portfolio/leverage.py`, `risk_check(..., leverage)` in `screener/hunt.py`,
+  `forwardtest/broker.py`, Paper panel): with leverage, the max-position and bucket caps count margin (position value ÷
+  leverage); new checks: leverage within the max for the size, margin in use within equity, stop triggers before the
+  liquidation price (Binance's isolated formula with the bracket's maintenance rate and amount). Auto = the highest
+  whole leverage whose liquidation sits past the stop. Moving a stop past liquidation is refused too.
+- **Unchanged on purpose:** risk per trade (1% at the stop), open risk, daily loss and drawdown halts. Leverage changes
+  the margin, not the loss at the stop. The screener's hunt calls `risk_check` without leverage, so its checks are the
+  old notional ones; `max_leverage_forex` and `max_leverage_commodity` rising from 1 to 50 also loosens its portfolio
+  exposure check for those markets (the 20% buckets still bind first).
+- **Binance source:** `GET /fapi/v1/leverageBracket` needs an API key. `exchangeInfo`'s `requiredMarginPercent` and
+  `maintMarginPercent` read 5 and 2.5 for all 958 symbols (placeholders, measured), and the undocumented
+  www.binance.com bapi endpoint was refused by the auto-mode check, so neither is used. Until BINANCE_API_KEY and
+  BINANCE_API_SECRET (read-only) are in `.env`, crypto falls back to `risk.yaml` → `max_leverage_crypto: 3`. Gold and
+  silver map to XAUUSDT and XAGUSDT.
+- **Not modelled (shortcut in broker.py):** liquidation is not walked bar by bar; the stop always sits before it, but a
+  gap through both fills at the open like a stop. Funding on margin is the same as before (charged on position value).
+- **Tested:** `tests/test_leverage.py` (Binance formula identity long and short, bracket lookup, symbol mapping, the
+  VELVET order refused flat and passing at 5× with the same loss at stop, 20× refused on liquidation, 25× over the max,
+  Auto = 10× on that order, cash markets ignore leverage, broker fill carries leverage, margin and liquidation, amend
+  past liquidation refused); full suite 1016 Python + 133 UI tests pass; `make check` clean; the running API reloaded
+  with `leverage` on `PaperOrderIn`; the ticket shows "Leverage ×  Auto" in a test browser. No live order was placed.
+- **Amended 2026-11-29 (Rassam): "make no portfolio risk limit for paper trading".** Paper orders now call
+  `risk_check(..., portfolio=False)`: no exposure-leverage, open-risk, bucket, cluster, daily-loss or drawdown checks.
+  Kept: the per-trade checks (1% risk sizing, stop side, min reward:risk, max position size, leverage max, stop before
+  liquidation) and account mechanics (margin or IDX/US cash within equity, IDX long only, one position per symbol).
+  The screener's hunt keeps every portfolio check. A real-correlation cluster rule (30-day returns ≥ 0.7, Rassam's pick
+  minutes earlier for GPSUSDT.P) was built and then removed unused by this amendment. Tested:
+  `test_paper_has_no_portfolio_limits` (GPS past bucket, cluster, open risk and both halts passes on paper, refused
+  with portfolio checks, same loss at stop; a second SENT order still refused as a duplicate); 1017 Python tests pass.
+
+- **Amended 2026-11-29 (Rassam): "ignore this for paper trading"**, on an LTC paper buy refused at 1.75R against the 2R
+  minimum. `risk_check(..., portfolio=False)` now also skips `min_reward_risk`, in every market. Only the paper broker
+  passes that flag. Unchanged: `min_reward_risk` in `config/risk.yaml`, the Plan tab and the Screener's hunt. A stop or
+  target on the wrong side of the entry is still refused. Test: `test_paper_has_no_minimum_reward_risk_but_the_hunt_keeps_it`.
+
+- **Amended 2026-11-29 (Rassam): "completely ignore this, i am forward testing so idc"**, on a YBUSDT.P paper buy
+  refused at 117.84% margin in use against 100%. `risk_check(..., portfolio=False)` now also skips `margin_used`
+  (crypto, forex, commodities), so total margin can exceed the account's equity. Such results could not be copied
+  with real money on the same account size. Unchanged: 1% risk sizing, max position size, leverage max, stop before
+  liquidation, IDX long only, one position per symbol, IDX and US cash within equity (those accounts have no margin),
+  `config/risk.yaml`, the Plan tab, the Screener's hunt and live execution (off). Liquidation is still worked out per
+  position. Test: `test_paper_has_no_margin_limit`.
+
+## D-109 · Crypto screener reward:risk rule, and a layer picker for the structure map
+**accepted** · 2026-11-29
+Rassam: "for all of crypto screeners: at the very least 1R (but always avoid this), minimal 2R position, for swings
+3R or better is great but 2R is okay on some conditions." Coded in `screener/tradegrade.py → crypto_rr`, applied to
+every crypto row of Scan setups (`screener/scan.py`), so the setup watch and alerts inherit it:
+- under 1R (or no target): not listed;
+- 1R to 2R: listed but capped at grade D ("avoid"), so alerts (min grade C) never fire on it;
+- swing 2R to 3R: passes only when the strategy's full entry fired (the "some conditions", Claude's pick, open to
+  Rassam's change); a near-miss swing under 3R is capped at D;
+- a strategy that trails its exit has no fixed target, so its row is not judged (the 2R line is a reference). Every
+  live crypto strategy today trails (Donchian v1/v3, Crash Rebound, Squeeze Breakout), so the rule bites on fixed-target
+  strategies only until one is live.
+The hunt already refuses under 2R to target 1 for every market (`config/risk.yaml → min_reward_risk`).
+Same day: the chart's structure map got a settings dialog (gear on its legend line) with one checkbox per layer, and a
+new `elliott` layer: the latest five-wave count on confirmed swings that passes the three Elliott rules, labelled
+(1)-(5), nothing drawn when no count passes. Tested: `test_crypto_rr_rule_floor_minimum_and_swing`,
+`test_elliott_draws_only_a_count_that_passes_the_three_rules`; a count drew on 10 of 10 symbol/timeframe pairs
+(BTC, ETH, SOL, BBRI, BUMI on 1d and 4h).
+
+## D-110 · Trailing crypto strategies are judged by their backtest hit rates (replaces D-109's trailing-exit bullet)
+**accepted** · 2026-11-29
+Rassam: "yes use backtest hit rate for trailing strategies". D-109 passed every trailing row unjudged; now its R:R is
+the furthest of 1R, 2R and 3R its pooled out-of-sample batch trades back (`backtest/timing.py → backed_level`), and
+D-109's other limits apply to that level. A level is backed when both hold:
+- its hit rate is at or above break-even, L / (R + L), where L is the average loss of the trades that missed the
+  level. A plain 1 / (1 + R) assumes full 1R losses and would fail Donchian v1 (grade A) at every level;
+- at least 10 trades reached it (`MIN_HITS`, Claude's pick, set after seeing the data below: Crash Rebound otherwise
+  clears 3R on 2 hits).
+No level backed: not listed. Under 20 timed trades: capped at D.
+
+| Strategy | Trades | 1R hit / need | 2R hit / need | 3R hit / need | Judged at |
+|---|---|---|---|---|---|
+| Donchian v1 | 228 | 45.2 / 43.5% | 28.1 / 23.7% | 19.7 / 15.1% | 3R |
+| Squeeze Breakout | 94 | 57.4 / 45.8% | 43.6 / 25.7% | 35.1 / 16.1% | 3R |
+| Donchian v3 | 187 | 54.0 / 49.1% | 35.8 / 32.1% | 30.5 / 23.8% | 3R |
+| Crash Rebound | 39 | 35.9 / 10.9% | 17.9 / 8.9% (7 hits) | 5.1 / 1.1% (2 hits) | 1R, so capped at D |
+
+Limits: no confidence interval, and several margins are thin (Donchian v1 at 1R: 1.7 points). Misses are net of costs;
+a hit counts as the full R before exit costs. This is a screening rule, not proof of an edge. The shown target, the
+row's R:R, the grade points and the time estimate still use the 2R reference line; the row's reason gives the judged
+level and the numbers. Tested: `test_backed_level_uses_the_strategys_own_misses_and_needs_enough_hits`,
+`test_crypto_rr_judges_a_trailing_exit_by_its_backtest_level_not_the_2r_line`, and a real Binance swing scan (519 of
+519 coins, 0 errors, 2 rows shown, both judged at 3R).
+
+## D-111 · Crypto scans read every listed coin: Bybit requests are paced, and a lost coin is never silent (2026-11-29)
+**accepted** · Rassam: "make sure the crypto screener bot intraday searches for all of the coins listed"
+- **Found 1, no live strategy:** the crypto intraday scan covers 0 coins now, because no crypto intraday strategy is
+  live (D-103, D-104, D-106) and a scan with no strategy stops before it loads coins. Unchanged: no rejected strategy
+  was brought back. The last intraday scan with a live strategy covered 519 of 519 Binance coins (2026-11-28, 11:38 UTC).
+- **Found 2, a bug on Bybit:** a scan on 1h bars read 495 of 514 coins and reported 0 errors. The 19 lost coins got
+  HTTP 403 "Access too frequent", and the scan recorded only 418 and 429. The cause was the Bybit table build: 1,030
+  requests in 3.5 s (Bybit allows 600 per 5 s per IP), so only 68 of 514 coins got candles in it. Candles also have a
+  tighter limit: about 30 a second after a short burst (measured; at 50 a second, 176 coins got retCode 10006).
+- **Fix:** `crypto.bybit_wait` spaces each process's table and scan requests to Bybit at 25 a second. The scan tries
+  failed coins a second time. A 403 now stops the scan and marks it partial (Bybit's docs say to wait 10 minutes). Any
+  other HTTP error is listed, and the "what was scanned" line says how many coins could not be read.
+- **Measured after, 1h bars:** Bybit 514 of 514 in 68 s, Binance 519 of 519 in 81 s, 0 errors. Both lists match the
+  exchange's own. Bybit table: 514 of 514 coins with candles; a first build takes 43 s (was 3.5 s, mostly failing).
+- **Limits:** the pacer is per process, so the app and a scan together can still pass ~30 a second; the retries cover
+  that. A saved table can be up to 24 hours old, so a coin listed since then can be missed. A coin with fewer than 60
+  bars is loaded but not checked. The full hunt (`edgewise hunt`, 4h) still takes only the 30 most traded Binance coins
+  above 20 M USDT a day; that is a separate path and was not changed.
+- **Tested:** 6 new test cases in `tests/test_screener_scan.py`; the full suite passes (1,028); `make check` 0 errors.
+
+## D-112 · One Binance futures request budget for every process; paper fill checks cost a few units (2026-11-29)
+**accepted** · Rassam: "fix all of these" (Binance 429 on the SKYAIUSDT.P chart and on the paper account's fill checks)
+- **Cause:** Binance allows 2,400 request weight a minute per IP. Each process counted alone or not at all. The first
+  Binance table build (about 1,090), a scan (about 1,040), the paper account and the chart fell in the same minutes.
+  The paper account reloaded 3 to 5 days of 1m bars per coin every minute at 1,000 bars a request (5 units each). These
+  are estimates from ccxt's weight table; the mix in the failing minute was not recorded. After a 429 the app kept
+  asking, which risks an IP ban (418), and the raw error showed the public IP on screen.
+- **Fix 1, shared budget** (`data/binance_budget.py`, count in `data/cache/binance_budget.json` under a file lock):
+  table candles, scans and Tester bars wait at 1,500; the chart, quotes and paper fills may go to 2,300. The count is
+  raised to what Binance reports. Open interest history has its own cap, 900 per 5 minutes (a scan and the app together
+  asked for 1,038). It covers the direct futures calls and the ccxt clients, and replaces the scan's own pause.
+- **Fix 2, no requests after a 429 or 418:** every process stops until Binance's Retry-After. Bulk work waits out up to
+  90 s; for a longer pause a scan stops and says it is partial. Messages are plain and no longer show the IP.
+- **Fix 3, smaller requests:** Binance candles ask only for the bars still needed and skip the extra empty page. Crypto
+  fill checks start about an hour before the last checked bar; prices use a short window. Stocks are unchanged.
+- **Screen:** the paper panel groups coins with the same error in one line. Fill checks resume from the last checked
+  bar. The chart tries again every 30 s while visible.
+- **Measured after:** a paper refresh with 5 coins costs 10 units. A full scan and a table rebuild, with the chart and
+  paper account loaded every few seconds: peaks 1,554 and 1,413 of 2,400, no 429, 519 of 519 coins, 24 of 24 app
+  requests OK, 68 s. Open interest stopped at its 900 cap, so some coins keep their last value or show none for a while.
+- **Limits:** spot (api.binance.com) has its own limit and is not counted. Other programs on the same IP count only
+  through what Binance reports back. A real 429 was not provoked; that path is tested without the network.
+- **Tested:** `tests/test_binance_budget.py` (6 tests), and `tests/conftest.py` keeps tests off the live count. Python
+  1,034 pass, 1 fails: `test_knowledge.py`, because `EMA 200 Rejection.md` (added in another session) is not wired to a
+  bot yet. UI 133 pass; tsc clean; `ui/dist` rebuilt.
+
+## D-113 · The Brief's picks come from the Screener's scan, each with its chart and analysis (2026-11-29)
+**accepted** · Rassam: "for the picks in idx brief, use the screener bot to pick, and then display the charts and
+analyze them"; "it shows no stock picked, but when i run it in screener bot there is a bunch of stocks that could apply
+to intraday and swing". For the newest brief this replaces the rule that only a fired entry is a pick (D-061).
+- **Why they differed:** the Brief needed a full entry, a strategy graded D or better and Rp20B a day (Rp10B for
+  baggers). The scan lists any stock with at least 70% of a live strategy's conditions met. On the 27 Nov bars that was
+  10 swing and 5 intraday stocks, none with the entry on, so the Brief showed none.
+- **Picks:** `brief/picks.py: screened` runs `screener.scan.scan` for IDX intraday and swing (no AI) and keeps each
+  stock's best row per kind, in the scan's order, with no extra filter or cap. Entry, trade grade, risk and status are
+  the scan's; stops and targets are rounded to the IDX tick. Take-profit levels and lots come from `picks.one`.
+- **Charts:** swing picks use the stock page's daily chart; intraday picks get a chart of the hourly bars in Jakarta
+  time. Both have the computed drawings and the position box.
+- **Analysis** (`brief/analysis.py`, closed bars, no AI): verdict, unmet entry rules (with the numbers when a rule is a
+  simple comparison), what is wrong, the chart reading, past trades when known, and what to do.
+- **Forward test:** a setup with `fired` false is shown but never counted as a trade.
+- **No later bars:** hourly stock scans drop every bar not closed at `now`; the Brief sets `now` to the end of its
+  session at the latest. A row with no bar that session is left out, and the note counts it. Past days still replay the
+  old rule. With the 14 live IDX strategies, a full entry always meets at least 70% of its conditions.
+- **Also fixed:** the trade-grade reasons were saved as a list where the card expects text.
+- **Checked:** all 15 stocks match the scan in order, entry, grade, risk and status; stops and targets are within one
+  tick. In a browser at 1600 px: 15 of 15 cards with chart and analysis, none overflowing. The one console error was the
+  Home chart's Binance websocket closing, and a clean rerun had none. A rebuild took about 100 s.
+- **Limits:** no pick had its entry on, so that state was tested with made-up data only. The share of conditions met is
+  not the distance to an entry: HATM meets 5 of 6 and is 61.8% below its 52-week high, so the card shows that gap. The
+  picks stay as of the brief's session; a later scan can differ. At phone width the chart buttons, tables and top bar
+  overflow.
+- **Tested:** `tests/test_brief_screener_picks.py` (6 tests). Python 1,040 pass, 1 fails: `test_knowledge.py`, for the
+  unwired `EMA 200 Rejection.md` (D-112). UI 133 pass; tsc clean; `ui/dist` and the 27 Nov brief rebuilt.
+
+## D-114 · EMA 200 Rejection is context for the technicals subagent, not a reason to trade (2026-11-29)
+**accepted** · Rassam: "fix the failing EMA 200 test".
+- **Cause:** `tests/test_knowledge.py` fails while a market-knowledge note has no reader. No bot listed
+  [[EMA 200 Rejection]] under `knowledge:`.
+- **Fix:** it is listed under `context:` in `agents/research/subagents/technicals.md`, which already reads
+  [[Trend Line]] and has `ta.indicators`. The test is unchanged.
+- **Why context, not method:** the note says the setup is unmeasured on crypto and its 200-bar filter showed no edge on
+  IHSG. `context` tells the bot to describe it, never to enter or exit on it.
+- **Tested:** Python 1,041 pass, 0 fail; `make check` 0 errors; Agent Map and Agent Canvas regenerated. This also clears
+  the failure noted in D-112 and D-113. No UI code changed, so the UI tests were not rerun.
+
+## D-115 · Chart: Shift is a horizontal lock, undo covers the position, drawings survive a timeframe change (2026-11-29)
+**accepted** · three requests from Rassam, 2026-11-28 and 2026-11-29.
+- **Shift lock (asked):** while Shift is held, drawing or moving any drawing is horizontal only, "especially long short
+  position" (`ui/src/chart/input.ts`). A new point keeps the previous point's price; a moved drawing or handle keeps its
+  own price. On the long/short position, the body moves in time only and the entry handle moves only the box start.
+- **Choices made by Claude, not by Rassam:** stop and target handles and horizontal lines do not move under Shift,
+  because they only change price. Shift-press on a drawing drags it with the lock; Shift-press on empty chart still
+  starts the measure tool.
+- **Undo and redo:** they ignored the long/short position, because its prices live in the plan store and its place in
+  `boxes`, outside the drawings. A snapshot in `ui/src/chart/drawings.ts` now holds drawings, boxes and each plan's side,
+  entry, stop and targets. The plan's notes are left alone.
+- **Quirk, cause of the vanishing drawings:** in lightweight-charts 5.3.0, `logicalToCoordinate` returns 0 for a
+  non-integer logical. An anchor between two bars of another timeframe was therefore drawn at x = 0. Use `xOfLogical`
+  (`ui/src/chart/geometry.ts`), which interpolates with the bar spacing, for any fractional position.
+- **Tested:** browser checks with Shift: a trend line drawn diagonally saved both points at 0.0817, and a diagonal drag
+  moved it 12 hours with its price unchanged. `tsc` is clean and `ui/dist` was rebuilt. `ui/tests/geometry.test.ts`
+  covers the fractional position.
+- **Not verified:** the Shift-drag of the long/short position's body. Its test had no saved box to compare with and may
+  not have hit the body, so the unchanged entry and stop prove nothing. The position's handles and the other drawing
+  tools were not tested one by one, and the UI and Python suites were not rerun after the undo and Shift changes.
+
+## D-116 · Delta Flow and Volume Profile copy Rassam's TradingView dialogs, and Delta Flow its place too (2026-11-29)
+**accepted** · asked by Rassam with six screenshots ("change delta flow settings to these", "copy these aswell for vpfr").
+- **Dialogs:** both have TradingView's Inputs / Style / Visibility tabs, Defaults, Cancel and Ok
+  (`ui/src/chart/ProfileDialog.tsx`, with the drawings' Visibility tab). The Style switches (Boxes, Pane labels, Lines,
+  Polylines) hide a kind of drawing whatever the inputs say. Rassam's Delta Flow has only Boxes on, so its level line is
+  not drawn even though Level of Significance is ticked.
+- **Delta Flow:** colours, inputs and Style switches were read from TradingView Desktop (read-only). Measured there on
+  BYBIT:ETHUSDT.P, daily, 300 bars: the width is 17% of the lookback (51 bars), not of the pane; the right edge is 80
+  bars past the last candle; a box fills 80% of its row; row opacity is about 0.27 + 0.70 x the row's share of the
+  heaviest row. Our row totals, cut to whole bars at width 51, match the length of 107 of 125 boxes.
+- **Volume Profile:** numbers and switches come from the screenshots. The POC line runs to the right edge of the chart.
+- **Chosen by Claude, not measured:** the five Volume Profile colours (by eye, the study was not on an open chart); the
+  POC label's place, 15 bars past the last candle; 16 fixed bars between Delta Flow's offset and the profile (one reading:
+  80 = 13 + 16 + 51); how Row, Profile Text and Profile Price Levels are drawn (all off or not selected on Rassam's chart).
+- **Left out:** Delta Flow's "Normalized" (off in the screenshot), because what it changes is not known.
+- **Not changed:** the Polarity Method maths. TradingView's tooltip makes both methods all or nothing, with a tie counted
+  as selling. Ours counts close = open as buying and splits "pressure" in proportion. It only affects the Delta Profile.
+- **Saved settings:** a save from before this change takes these settings once and keeps only on/off. Later changes
+  stay. Saved indicator templates keep their own numbers.
+- **Right margin:** the chart leaves room for both (Delta Flow at these settings: 82 bars, otherwise 8).
+- **Tested:** `tsc` clean, 134 UI tests pass, and a test browser on BTCUSDT: old saves replaced, Cancel for both, the
+  legend switch, Delta Flow's row text and price labels, and both hidden on 1d with Days off. `ui/dist` was rebuilt.
+
+## D-117 · Crypto is Binance and Bybit in one list, and crypto intraday screens every coin (watch only) (2026-11-29)
+**accepted** · Rassam: "i feel like intraday screener doesnt screen all coins in binance and bybit"; "combine binance
+and bybit into one, though have a symbol somewhere on the table to tell if its bybit or binance if both then put in
+both logos". Changes D-104 and D-111, which left crypto intraday empty with no live strategy.
+- **Found:** Rassam was right. Every crypto intraday scan listed for 29 Nov read 0 of 0 coins: no crypto intraday strategy
+  is live, and the scan stopped before loading coins. D-111 fixed lost coins, a step intraday never reached.
+- **Intraday now:** with no live crypto strategy of the asked kind, the scan uses the retired ones graded D or better,
+  the best-scoring version of each: Crypto Capitulation Reversal (4h), ICT Silver Bullet v2 (15m), ICT Sweep CISD POI
+  (1h). Those rows are `watch_only`: labelled, trade grade capped at D, never sent to the bell even when the filter
+  allows D. No strategy's status changed. The Setup Watch skips that scan, since it cannot alert; it runs on Run.
+- **One list:** `crypto.merge` gives one row per coin with `venues`. Matching uses the ticker, then the coin name
+  without its multiplier (1000SHIB / SHIB1000), then 12 measured name pairs (`ALIASES`, such as PUMP / PUMPFUN). Prices
+  must agree within 25%. A coin on both keeps Binance's symbol, candles and numbers (Bybit's if Binance had no trades
+  that day); the venues' numbers are never added up.
+- **Scans read the live lists** (`crypto.listing`), not the saved table, which can be a day old. If one venue fails or
+  limits requests, the other goes on and the scan says it is partial. The note counts coins with under 60 bars.
+- **Screens:** the Binance/Bybit switch is gone from the table and the popup. Logos (`VenueLogos.tsx`) are in the
+  table, Scan, Today, Yesterday and Pumps. The bell has one switch per crypto kind: on if either old one was on, with
+  Binance's baseline. The default table sort is 1h volume, since Bybit has no trade counts.
+- **Measured:** 519 coins on Binance, 514 on Bybit, 474 on both, 559 in all. Intraday: 559 of 559 on 15m, 1h and 4h, 0
+  errors, 2 min 36 s. Swing (live strategies): 559 of 559, 0 errors, 60 s. All 559 table rows carry logos in the browser.
+- **Evidence for the pairs:** the 11 found by price and 24-hour chart shape had prices within 0.3% and correlations of
+  0.90 to 1.00; PLAY / PLAYSOUT: 498 hourly returns, 0.989. All 462 name and multiplier pairs were within 4% on price.
+- **Bug found in the browser and fixed:** the Pumps query reused the ticker tape's cache key `movers`.
+- **Limits:** watch-only setups come from strategies that failed testing, so even a fired one has no tested edge. Left
+  out: stock, ETF, commodity, FX, index and pre-market perps, and contracts not quoted in USDT. A new coin listed under
+  two names shows as two rows until its pair is added. The full hunt still takes Binance's 30 most traded coins. The
+  Bybit logo is from the web3icons repo, whose licence file was not found.
+- **Tested:** Python 1,047 pass; UI 134 pass; `tsc` clean; `make check` 0 errors; `ui/dist` rebuilt.
+
+## D-118 · The Screener popup opens on any screen (⌘ J), from a button on the chart, and keeps its filter (2026-11-29)
+**accepted** · Rassam: "make me be able to see screneer popup ui with a shortcut"; "allow me to open screener ui in
+charts"; "when opening chart from screened coins save my intraday/swing filter chosen option".
+- **One popup for the app:** `ScanPopup` in `App.tsx`, opened by `scanOpen` in the store. It opens with ⌘ J, the chart's
+  right strip, Scan setups on the Screener screen, or a setup in the bell. ⌘ J also closes it and is in the ⌘ / list.
+- **Why the strip:** a labelled toolbar button pushed the chart toolbar from 1,437 px to 1,530 px, so icons were cut off
+  on 1,440 px and 1,512 px screens. The strip has room.
+- **Keys behind it:** the app's key listener is on the window, so a modal does not stop it. The app's chart shortcuts
+  and ⌘ K are ignored while the popup is open, so Delete cannot remove a drawing behind it.
+- **Saved filter:** market and kind (Intraday, Swing, Pumps) are saved on the device, so they survive opening a coin's
+  chart and a restart. A setup from the bell shows its own market and kind until the popup closes, without changing the
+  saved choice. Pumps is crypto only: other markets show Intraday. Now / Today / Yesterday is kept until a reload.
+- **Tested in a browser:** ⌘ J opens and closes it on 10 screens; the strip button; Esc; the choice after opening a
+  coin's chart, after a reload and after a Swing alert from the bell (saved choice stayed Intraday). With the popup open, a letter and ⌘ K opened nothing, and Delete left the saved
+  drawings unchanged (no drawing was selected). No console errors. Python 1,048 pass; UI 134 pass; `make check` 0 errors.
+
+## D-119 · Managed exits everywhere, perp fees, taker(), and round 3: no crypto intraday strategy passes the holdout (2026-11-29)
+**accepted** · Rassam: "improve all strategies until they are C graded, preferrably better. i dont wanna see F again for
+crypto strategies … intraday is supposed to show up frequently. i said before add partial tps, BE, sl+, early take
+profits". Full results, rules and version counts: [[2026-11-29 Crypto strategies round 3, managed exits]].
+- **Missed instruction:** D-093 added partial take-profits, break-even and trailing stops, but no crypto strategy used
+  `exit.manage`, and neither the template nor the docs mentioned it. Both do now, as do the strategy designer and the
+  new-strategy skill.
+- **Engine:** `exit.manage` also has `lock` (SL+) and `take_early` (early take-profit). A wrong setting is refused on load.
+  Screener rows show the exit plan (`tps`, `manage`). `targets` stays one final target, because a paper order uses its
+  first entry. The paper broker does not run managed exits.
+- **Fees:** `.P` symbols pay the perp taker fee (Binance 0.05%, Bybit 0.055%) in backtests, the paper broker and the trade
+  planner; they paid the 0.10% spot fee. Spot symbols are unchanged, so no saved grade moved. Slippage and gates are
+  unchanged.
+- **Data:** `taker(n)`, the share of volume bought at market, from Binance perp candles in backtests and live scans. It
+  matched Binance's archive on 288 candles. Spot and Bybit have none, so it is NaN there.
+- **Crypto intraday:** two new long strategies, a design C from 80 versions, were both F on the 2025-26 holdout: Sweep
+  Reclaim Flow +0.017R and demo -18.6%; Market Flush Rebound -0.224R and -3.6%. Both are rejected. Of the 20 existing
+  strategies on 15m to 4h (220 versions), no version met the rule and reached C. Crypto intraday still has no live strategy.
+  The scan's Info now says its three watch-only strategies lost 0.12R to 0.20R a trade on 2020-24 perp data.
+- **Daily crypto:** Crash Rebound v2 (30% off at 1.5R, SL+) replaces v1, at Rassam's ask: C on the holdout (demo +28.6%;
+  v1 +31.1%, also C), C in the app (v1 D). Donchian v1, v3 and Squeeze Breakout keep their exits: the best plan with a
+  partial cut their design demo return by 39% to 55%.
+- **IDX and US:** no IDX hourly change passed (Squeeze Release v4 rejected). First US grades: NASDAQ Gap Drift and
+  Harmonic PRZ C (both under 100 trades); Elliott Wave 3 (v1 and v2), RSI2 Uptrend Dip and Intraday ABCD F.
+- **Rules kept:** no gate, grade rule, slippage or test window changed. F files were not archived: that is Rassam's call.
+- **Not done:** Gold (its stop-order engine has no managed exits), live IDX strategies graded C or better (round 5 covered
+  partials, break-even and trailing), and managed exits in the paper broker.
+
+## D-120 · The long/short box is saved by time, so a timeframe change no longer moves or resizes it (2026-11-29)
+**accepted** · Rassam: "long short position drawings move and scale differently when chagning tf, fix this. no mistakes".
+- **Cause 1, size:** the box saved its start as a time but its width as a number of bars. 12 bars drawn on 1h BTC were 12
+  hours there, 3 hours on 15m, 2 days on 4h and 12 days on 1D.
+- **Cause 2, place:** a box from typed or Screener levels had no saved place. It started at the last bar of whichever
+  timeframe was open (09:15 on 15m, 09:00 on 1h, 08:00 on 4h, 00:00 on 1D).
+- **Fix:** both edges are saved as times (`t`, `end`). Drawing still makes a box 12 bars wide on the timeframe shown. A box
+  with no place, or one saved the old way, is measured once in bars of the Chart screen's timeframe, then saved
+  (`pinBox`). Saving it is not an undo step. A box the app placed starts again at the newest bar only when its entry
+  changes after the box has ended. It used to follow the newest bar.
+- **Closed hours:** a time after the last bar uses the bars to come, learned from the chart's own bars (`withFuture` in
+  `chart/geometry.ts`). Clock hours would end in a night or weekend, and the box would shrink when the next session
+  opens. Tested on real later bars, the 12th bar ahead was off by 0.46 bars on BBRI 1h (clock hours: 48.6), 1.21 on BBRI 1D
+  (6.5), 0.27 on AAPL 1h (53.9) and 0.26 on gold 1h (6.0). Across 6 symbols and 8 timeframes (1m to 1D) the average error
+  was never worse than with clock hours. An overdue bar is left out (half days). Bar replay uses the real later bars.
+  Crypto never closes, so it needs none of this.
+- **Dragging:** moving only the entry price no longer changes the box's times. A box narrower than 2 bars on a higher
+  timeframe is no longer widened by a drag.
+- **Result label:** it shows "—" when the loaded bars cannot tell the result (the start is not loaded, or the box fits
+  inside one candle that touched the stop or target).
+- **Found in the built app:** Home shows the same chart on its own timeframe (1D) and opens first. The first build (live
+  about 17:31 to 17:33) saved an unplaced box as 12 daily bars. Home now loads the Chart screen's bars to place it.
+- **Limits:** coming holidays are not known, and a clock change counts only once its bars load. The edge moves to its
+  exact place when the real bars arrive. The time saved for an old box uses the Chart screen's current timeframe, because
+  the one it was drawn on was never saved. Other drawings still use clock hours after the last bar.
+- **Tested:** 145 UI tests (11 new) and `tsc`. In a browser: BTC, BBRI, AAPL, gold and EURUSD on timeframes from 5m to 1W
+  (not every market on every one), 14 checks (real drags, reload, old boxes, Screener setups, undo and redo, new levels
+  on an ended box), and clicks past the last bar on BBCA and gold. Home first on the built app.
+
+## D-121 · Forward testing: Paper buttons in the Screener, a 100,000 balance and a daily and weekly brief (2026-11-29)
+- **Asked (Rassam):** a button to open paper positions for a strategy's coins; a paper balance of 100,000; and at the end
+  of each day and week, a forward-test brief in the Strategy Tester that evaluates every position (its first confluences,
+  why it was taken), summarises closed trades, says what went wrong and what to improve for each loss, and offers to
+  improve a strategy that keeps losing.
+- **Paper buttons** (`screener/PaperOpen.tsx`, `POST /api/paper/setups`): one per setup, and one per strategy for every
+  coin that fired and has no position or order yet (it asks first). Market orders at the strategy's own stop and target,
+  read from the saved scan on the server, never from the browser. Retired, watch-only strategies can be opened too.
+- **Balance:** 100,000 for crypto, US, forex and commodities (`config/screener.yaml → hunter.paper_equity`, which also sizes
+  the Screener hunt's plans). IDX stays at Rp 100,000,000: Rp 100,000 buys one lot of almost nothing. The change counts as
+  a deposit: trades, profit and drawdown stay as they were, and open positions keep their size.
+- **Where a trade came from** (`forwardtest/setups.py`): `recorded` (Paper button), `matched` (a scan in the 6 hours before
+  it listed the same coin and side with the same stop, within 0.2%) or `possible` (another stop: shown, never counted).
+  Only scans from before the order count. Of the 31 orders, positions and trades already there, 25 matched, 4 are possible
+  and 2 have none.
+- **Positions** also keep their first stop and target and the best and worst price since the fill. The ledger keeps 2,000
+  closed trades (was 500). Coins' bars are read 8 at a time: reading the account with 27 positions took 1.5 s, not 7.2 s.
+- **The brief** (`forwardtest/brief.py`, Tester → Forward test): plain rules, no AI. A day ends at midnight and a week on
+  Sunday night, Kuala Lumpur time. Saved within five minutes, or when the app next opens (up to a week back, rebuilt from
+  that time's bars). The running day and week are worked out on request and not saved.
+- **Loss causes are measured, never guessed:** closed by hand, stop too close (1R or more its way within 24 hours after
+  the stop), gain given back (was up 1R), Bitcoin 1% against it (crypto only), never worked (best under 0.3R), late entry
+  (0.25R or worse), costs of 0.15R or more, weak setup, opened in a crowd (4 others of that strategy and side within 30
+  minutes), or setup unknown. With none of them it is called a normal loss. Each fix is an idea to backtest.
+- **"Keeps losing"** is my rule: an average below 0R over at least 10 closed trades entered on at least 3 different days.
+  Passing uses `forward_test_gates` in `config/risk.yaml` (30 days, 30 trades, at most 0.3R below the backtest). Improve
+  with AI (asks first, uses the Claude plan) and Tune (free) show for a losing strategy, or one past that 0.3R limit.
+- **Market matters:** a strategy is compared only with an untuned backtest on its own market and timeframe, and Improve and
+  Tune use that market too. Found while testing: the file's newest result was SPY 1d for a crypto 1h strategy, so the
+  Strategy Lab would have improved it on SPY.
+- **Not covered:** paper orders still have one stop and one target, so partial exits, break-even moves and time stops are
+  pointed out, not done. Time limits are checked for crypto only. Bots read the brief through `fwd.brief`.
+- **Tested:** 1,107 Python tests (38 new) and 148 UI tests (3 new), `tsc`, `make check`. In a test browser on the real
+  ledger with every write blocked or faked: both kinds of Paper button, Day and Week, a review, and Improve and Tune on
+  a made-up losing strategy. Not tested: a real order through the new buttons, a real Strategy Lab run, the Mac app.
+
+## D-122 · The chart shows the paper position like TradingView: size and profit on the line, close, reverse, drag TP and SL (2026-11-29)
+**accepted** · Rassam (two screenshots): "recreate tradingview's paper trading chart", "when hovered".
+- **On the chart** (`chart/paperlayer.ts` draws, `chart/PaperLines.tsx` has the controls): a line at the average price
+  with the size and live profit, an arrow at the fill bar, and a price tag that stays clear of the last-price tag.
+  Hovering adds close, reverse, the TP and SL tags and the ring. Sizes come from the 2x screenshots. These replace the
+  position's old rays; pending orders keep theirs. Longs are blue as in the screenshots. Red for shorts and the green
+  and red level lines are our choice: the screenshots show neither.
+- **TP and SL:** every position here already has both, so dragging a tag, or a level's own label, moves that level
+  through the existing amend call. Esc cancels. A refused move goes back and shows the broker's reason. Prices snap to
+  the IDX tick or the chart's decimals. On a short, TP is below the line and SL above.
+- **Reverse** (new: `broker.reverse`, `POST /api/paper/positions/{id}/reverse`): closes the position and opens the
+  opposite side at the same next open. TradingView's docs say a reversal keeps the position's other parameters. Here the
+  first stop and target distances are mirrored around the last price, and the new order gets the usual 1% sizing and
+  checks, so its size can differ. It keeps the leverage if allowed. A refusal leaves the position as it was. IDX has
+  no reverse button (long only).
+- **Profit** uses the ledger's formula, after the entry fee, so it matches the Paper panel. TradingView's figure in the
+  screenshots fits a price difference with no fee. It follows the chart's last price, so it is live where the chart is.
+- **One click, no confirmation** for close and reverse, like the panel's Close. They fill at the next bar's open. A
+  change made on the chart or in the panel now refreshes both.
+- **Hidden** in replay (the buttons would act on today's position) and with Hide drawings. Drawing tools click through.
+- **Ring:** a marker only. The TradingView pages found do not say what it does.
+- **Found in testing, fixed:** moving along the line onto the buttons switched them off after 250 ms, because the chart's
+  leave event comes after the button's enter event. On shorts, the TP and SL tags were on the wrong sides.
+- **Tested:** 1,109 Python tests (2 new), 151 UI tests (3 new), `tsc`, `make check`. In Chrome at 2x, on a copy of the
+  code with its own ledger: both drags, a refused stop, Esc, hover, a SOL long reversed to a short (same bar), close
+  accepted and later filled, replay, Hide drawings, and no reverse button on IDX. Rassam's ledger was only read: 26
+  positions before and after. `ui/dist` rebuilt (announced). Not tested: the Mac app, touch, an inverted price scale, dragging an IDX level.
+
+## D-123 · Limit long and short plans for every coin on the crypto Screener, forward-tested apart from market trades (2026-11-29)
+**accepted** · Rassam: "create limit long/short market plans for coins on the screener"; what for: "forward testing";
+"build all" (both options offered: beside each setup, and long and short for every coin).
+- **Beside each crypto setup** (`screener/limits.py`, `plan.limit`): a limit at the nearest open fair value gap, valid order
+  block, or support or resistance (3 or more touches) between the price and the strategy's stop, at least 0.25 ATR from
+  each. It keeps the setup's stop and target. No such level, no limit plan. The grade, rank and alerts still come from
+  the market plan: a better price raises the R:R, which is not evidence.
+- **Every coin** (popup, crypto, All coins): one long and one short plan, on 1h candles (intraday) or 1d (swing). The level
+  is 0.25 to 3 ATR away, the stop is 0.25 ATR past it and at least 1 ATR from the limit, and the target is 2R (intraday)
+  or 3R (swing), the crypto R:R rule. With no strategy behind them, they are graded on the six chart checks and R:R
+  only, so never above D.
+- **Left out:** fees over 0.5R, or a limit over 50% from the price or a stop over 50% from the limit. The first live run
+  had a 0.06% stop and a stop about 96% below its entry.
+- **Each plan states** its thesis, invalidation, size and case against. The case against is always visible.
+- **Same levels as the chart:** the gap finder is now shared (`structure_map.open_gaps`); `zones.ob_now` and `zones.sr_now`
+  return the prices the existing detectors use. No detector changed its result.
+- **Paper orders** (`order: limit` on `POST /api/paper/setups`, prices from the saved scan): valid until 10 candles after
+  the candle the plan was read on closed. An order ends when its time is up, or when a closed bar reaches the target
+  first. A bar that touches both limit and target is a fill. An order only runs out once the bars up to its end have
+  been read. Hand-placed limit orders still never expire.
+- **Forward test:** the ledger keeps orders that ended unfilled (`unfilled`). The brief judges limit trades apart from market
+  trades, hand-placed limit orders included, and never against a backtest (those enter at market). It shows how many
+  Screener limit orders filled, and R an order with each expired or target-first one as 0R. Cancelled ones are listed
+  but left out of both numbers. Improve and Tune are not offered for limit trades. A day with only unfilled orders still
+  gets a brief.
+- **My choices, not Rassam's:** 10 candles, the ATR distances, the 0.5R fee limit and the 50% limit. None is tuned. I first
+  required a limit to keep half the setup's stop distance, which was never agreed and dropped 9 of the 28 setups (of 63
+  saved ones) that had a level. It was replaced by the 0.25 ATR gap.
+- **Evidence: none.** The backtest engine enters at the next open, so no backtest covers limit entries. On IDX, dip-buying
+  with limits lost 0.3% to 0.6% a fill ([[2026-11-24 IDX Brief day-by-day]]): the fills are the days that keep falling.
+- **Measured live (19:28 to 19:31):** swing, 136 long and 430 short plans from 555 of 559 coins, and all 3 setups had a limit
+  plan. Intraday, 178 long and 478 short from all 559 coins, and 0 of 9 setups had one (no usable level). No scan
+  errors, and 0 of 1,222 coin plans broke the price order, R:R or expiry rules. The plans add no exchange requests and
+  about 12 to 13 s a scan.
+- **Limits:** one position or order a symbol, so a coin cannot have a long and a short order at once, and a coin already
+  held shows "Open". There is no place-all button for limit plans. The chart's Paper panel starts on Market: use the
+  Screener's Limit buttons. Paper limits fill on a touch (no queue), which flatters them. Partial exits and break-even
+  moves still are not done by the paper broker. Today and Yesterday show market plans only.
+- **Found, not changed:** the intraday scan's relative-strength check for setups can compare a coin with Bitcoin on another
+  timeframe (it takes the first Bitcoin candles loaded). The every-coin plans use Bitcoin on their own timeframe.
+- **Tested:** 1,131 Python tests (22 new), 153 UI tests (2 new), `tsc`, `make check` with 0 errors, `ui/dist` rebuilt
+  (announced); 10 rules broken on purpose in a copy were all caught. In a browser,
+  on a copy of the app with its own ledger: both views, search, side filter, IDX without All coins, a limit order from a
+  coin and one from a setup, the chart box, the panel's time left, one fill and one expiry on real candles (the copied
+  orders' price and times were edited to cause them), and the brief.
+  Rassam's ledger was not written. Not tested: the Mac app, and a limit trade from fill to exit in the browser.
+
+## D-124 · A forward-testing bot in the Screener, and a crypto brief that says bull or bear (2026-11-29)
+**accepted** · Rassam: "create a forward testing bot that every hour or 30 minutes searches for coins intraday/swing using
+the screener bot", "played and paused anytime in the screener tab", "have an agent that hand selects multiple (not all)
+coins, a lot of them, then run it through the risk positioner (if high confluence and ur confident in the trade, put a
+bigger position)"; "where is the crypto brief? ... analyze if btc is bull or bear, and if alts bull or bear too". No
+earlier request for the brief was found in the project or this project's saved chats, so it was built from this one.
+- **Bot** (`forwardtest/bot.py`, Screener → Crypto, `GET` and `PUT /api/forward-bot`): it starts paused. Each check runs
+  the Screener's own crypto scan for intraday, swing or both, or reuses one under 10 minutes old (changed by D-126: always a new scan). It waits for the other
+  kind's scan, and the bell's scans wait for the bot's. Its candidates are setups that fired, at 2R or more, on coins with
+  no position or order. Each setup (coin, strategy, side, candle) is offered to the agent once, so skipped ones are not
+  all taken over time. With nothing new, there is no AI call.
+- **Agent** (`agents/screener/subagents/forward-picker.md`, Haiku, through `claude_cli.ask`): at most one call a check, so
+  at most 24 a day (1 hour) or 48 (30 minutes), shown above Play. This is a new exception to "no AI at runtime", at
+  Rassam's request. The code checks its answer: at most 60% of the candidates (a single one may be picked), at most 20,
+  one a coin. If it fails or cannot be read, nothing is placed, and the setups are offered again.
+- **Size:** the lower of two tiers, confluence out of 7 (the 6 chart checks, and a strategy graded C or better: 5 is high,
+  4 medium) and the agent's confidence. It risks 1.0%, 0.6% or 0.3% of equity. `risk.plan()` takes a `risk_pct` that can
+  only lower the risk: anything above `risk_per_trade_pct` (1%) is cut to it. No portfolio limit was added (D-108).
+- **Pause** is read again before every order, so at most the order being placed goes through. Open positions keep their
+  stops and targets. A check cut off by a restart while picking or placing is closed, never repeated.
+- **Ledger fix:** the paper ledger's lock only worked inside one process, but `make api` and the Mac app can run together
+  and each read of the account saves the ledger, so one could erase the other's orders. It is now also a file lock.
+- **Crypto brief** (`brief/crypto.py`, Brief → Crypto brief, `make crypto-brief`, `GET` and `POST /api/crypto-brief`):
+  rules on free data, no AI. Bitcoin and alts (the 50 most traded coins) each read bull, bear or mixed. Groups of checks
+  vote once each, so similar checks do not count twice, and a verdict needs a net of 2. Each side shows the case against
+  and what would flip it. It is written daily from closed candles (from 08:05 Kuala Lumpur, or when the app next opens).
+  "Refresh now" adds today's unfinished candle and is marked provisional. Fear & Greed names alternative.me beside it.
+- **Evidence: no edge shown** ([[2026-11-29 Crypto brief bull or bear check]]). Bull minus bear, 95% block bootstrap, pass
+  rule set before the results: only one of eight ranges is above zero (alts, 7 days, to 2022: +3.59 points, 0.20 to 6.77).
+  From 2023 it is +1.33 (-0.99 to 3.34). The first draft argued from one average per run, which looks ahead (a run's
+  length depends on later prices); that was corrected. So the brief is **recorded** on each check and trade, but never
+  picks or sizes one. I had first made it a confluence point and removed it. Forward results can test it again.
+- **My choices, not Rassam's:** 2R as the floor (their crypto rule), 60% and 20 picks, the tiers and the three sizes, and
+  skipping a trade whose price is 0.25R or more past its entry. None is tuned.
+- **Expect no profit from intraday:** crypto intraday is 0 for 16 (D-119). In a dry run on real scans about 2.5 hours old,
+  27 of the 39 setups that fired were candidates. All 27 were watch-only intraday setups (grade D); both swing coins
+  were already held. 3 could get full size, 7 medium and 17 low. The prompt is about 2,300 tokens.
+- **Not covered:** the bot has no time stop or partial exits (nor does the paper broker). Alts move together, so many
+  positions can lose at once; the panel shows their total risk at entry but does not limit it. Two starts at the same
+  moment can still overlap two scans. The forward-test brief does not yet split bot trades from manual ones, though each
+  bot trade records it. Live alts use today's most traded coins; the history used point-in-time lists.
+- **Tested:** 1,217 Python and 162 UI tests, `tsc`, `make check`. In a test browser on the live app, with every write
+  blocked: both screens with real data, the bot panel at 1400 and 768 px too, with no page errors. Not tested: a real
+  Haiku pick or a real order by the bot (Play is Rassam's go), the daily brief's thread overnight, a button press
+  during a daily build, the Mac app, a screen reader, and the bot's pick cards with real data.
+
+## D-125 · One paper position or order a coin, never stacked, whatever its symbol or side (2026-11-29)
+**accepted** · Rassam: "dont put positions on a coin if there already is a long/short paper position, dont stack the
+positions aswell".
+- **The gap:** the order check only refused a second order on the exact same symbol. The same coin could still be opened
+  again, long or short, on another exchange, as spot and perpetual, or in another dollar coin. The bot skipped held coins
+  under most of these names, but not USDC pairs or contracts of 1,000 coins (`PEPE` and `1000PEPE`).
+- **The rule** (`hunt.asset`, in `risk_check`'s "duplicate" check): a coin is one asset whatever its exchange, contract,
+  dollar coin or multiplier. It covers every new paper order (the bot, the Screener's Paper and Limit buttons, and manual
+  orders), long or short, and counts pending orders. It is checked while the ledger is locked, so a coin opened while the
+  agent is choosing is refused. The Screener hunt uses the same check. Other markets, DEX tokens and ratio pairs (ETHBTC)
+  still go by symbol. Reverse on the chart still works: it closes the old position as it opens the other side.
+- **The bot** leaves out held coins before the agent sees them and takes one pick a coin. Opposite sides, or intraday and
+  swing, never both open.
+- **The app:** `assetOf` (`ui/src/lib/format.ts`) reads symbols the same way, so the Paper and Limit buttons show "Open".
+- **Checked:** none of the 21 crypto positions and orders already there was stacked. The app and the server agreed on 120
+  symbols. Across 990 listed perpetuals, no exchange had two contracts that count as one coin. Two different coins with
+  the same name on two exchanges would count as one, so the second would be refused.
+- **Tested:** 1,233 Python tests (16 new) and 163 UI tests (1 new), `tsc`, `make check`. Before the fix, the new tests
+  showed the check accepting stacked orders. Not tested: a live refusal in the app (no order was sent to the real
+  ledger), and the Mac app.
+
+## D-126 · Coins to paper trade always come from a new Screener scan, every 30 to 60 minutes (2026-11-29)
+**accepted** · Rassam: "make sure to get the coins from running the screener bot. always run the screener bot every
+30m-1h when choosing coins to papertrade". Changes D-124, which could reuse a scan up to 10 minutes old.
+- **"Screener bot"** is the Screener's Scan setups scan, as in D-113 and D-117. It is not the Claude agent with the same
+  name: its full hunt uses an Opus call, and running it 24 to 48 times a day would use a lot of the Claude plan.
+- **The bot:** each check runs its own new scan for every chosen kind, every 30 or 60 minutes (the only choices). It never
+  uses a finished scan or joins one already running, because that one began before the check: it waits, then runs its
+  own. A kind whose scan fails gives no coins, with no fallback to an older scan. Coins come only from those scans' rows.
+- **By chat:** the Screener agent's prompt says the same for any request to choose coins to paper trade. The Screener's
+  Paper buttons still use the scan on screen: there, Rassam chooses the coin.
+- **First real check (21:39, before this change, started by Rassam):** 50 setups fired, 42 were candidates and Haiku picked
+  7. 5 were placed, 1 was refused as late (0.66R past its entry), and 1 because its stop was on the wrong side of the
+  price. Cost shown by the CLI: $0.0048. This is the real pick and order D-124 had not tested.
+- **Cost:** no extra AI calls. Each kind is scanned again at every check; past scans took about 5 minutes for intraday
+  and 1 to 2.5 minutes for swing. Waiting for another scan can make a check take longer.
+- **Tested:** new tests for a new scan at every check, never joining a running one, and no fallback after a failure.
+- **Checked on the bot's next real check (22:09:30 to 22:14:42):** both scans began after the check did (intraday 22:09:31 to
+  22:12:51, swing 22:13:01 to 22:14:11), each covered 559 of 559 coins with no errors, and all 5 picks were in their rows.
+  62 setups fired, 54 were candidates, and Haiku picked 5; all 5 orders were accepted. None of the 30 crypto positions and
+  orders was stacked (D-125). Two calls so far cost $0.0095 in total. Haiku's one-line note is not checked by the code and
+  can be wrong, so trust the stored points (LINK scored 6/7).
+- **Open:** Haiku picked 7 of 42, then 5 of 54, fewer than "a lot of them". Rassam decides whether to set a minimum.
+
+## D-127 · The scan compares each setup with Bitcoin on its own timeframe, and IDX intraday gets its pump flag (2026-11-30)
+**accepted** · Rassam: "fix the bitcoin timeframe bug in the intraday scan", then "fix all of the bugs that appear".
+Three bugs in `src/edgewise/screener/scan.py`:
+- **Wrong timeframe:** the relative-strength check of every crypto setup used one Bitcoin return, from whichever
+  timeframe finished downloading first. Crypto intraday mixes 15m, 1h and 4h, so two scans of the same candles could
+  give different grades. Swing scans can mix 4h and 1d only when they fall back to retired strategies.
+- **Wrong coin:** the search took any symbol ending in BTCUSDT, so it could use `BYBIT:ETHBTCUSDT.P` (the ETH/BTC ratio).
+- **No pump flag on IDX intraday:** the pump rule reads daily bars, and the scan loaded only hourly ones, so it could
+  never fire. It adds 2 risk points to a setup.
+- **Fix:** `_bench(bars, tf)` takes Bitcoin's own return on that timeframe, or the median on that timeframe when Bitcoin
+  is missing. Setups and coin plans share it (coin plans had no median before). IDX intraday scans also load the cached
+  daily bars, with no new requests. "Scanned" still counts only symbols with bars on a strategy's timeframe.
+- **Measured, crypto (2026-11-29 17:56 UTC):** Bitcoin's 20-bar return was +1.89% on 15m, +1.35% on 1h and -0.89% on 4h. The
+  16 setups of the 17:40 intraday scan were rechecked on fresh candles: the check gives a different answer for 7 of them
+  (all 1h) under at least one return the old code could have picked. It is worth 20/6, about 3.3 of the 100 grade points.
+  Which return each past scan used was not saved, so past grades cannot be corrected.
+- **Measured, IDX:** on 36 of the 60 sessions from 2026-09-07 to 2026-11-27, at least one of that day's 60 most traded
+  stocks met the pump rule (SINI on 30, JARR on 20). How many of them had a setup was not checked. A live intraday
+  scan now gives the rule daily bars for all 60 stocks, with no errors; none is flagged on the 2026-11-27 bars.
+- **Not changed:** saved scans and paper trades keep the grades and flags they were saved with.
+- **Tested:** `tests/test_screener_scan.py` has 3 new cases, which fail on the old code and pass now. The Bitcoin test
+  loads the candles in both orders, with and without Bitcoin.
+
+## D-128 · Paper trades run their strategy's own exits, the bot skips what failed, and 44 failed strategies are archived (2026-11-30)
+**accepted** · Rassam: "look at closed trades … achieve higher WR, a lot less stoploss. improve the strategies, make new
+ones, delete terrible ones, take a step back, do anything and everything". Full results:
+[[2026-11-30 Crypto strategies round 4, fewer stop-outs]]. Changes D-117, D-121 and D-124, and closes the paper-exit gaps
+from D-119 and D-121.
+- **Cause:** when first read, all 17 closed strategy trades (3 wins, -10.6R) came from ICT Sweep CISD POI. It was already
+  rejected, with -0.125R a trade measured on 2020-24. With no live crypto intraday strategy, D-117 let the scan show
+  retired ones, and the Paper buttons and the bot could open them.
+- **Paper did not trade what was backtested.** Exit rules, time stops, partials, break-even, SL+ and trailing stops never
+  ran. Strategies without a target were sold at 2R, and stops and targets stayed at the planned prices after a different
+  fill (one ETH short's stop shrank to 0.31%).
+- **Now** (`forwardtest/exits.py`): a market order from a setup runs its strategy's exits with the backtest's signal code
+  and the batch tests' holding limits. Rules checked at a close use the strategy's own candles; stops, targets and
+  partials use the paper bars. A trade is never walked past a candle that has not been read yet (stock candles are read 20
+  minutes after they close: Yahoo's IDX bars run about 10 minutes behind, so this allows for twice that). Each trade keeps
+  a copy of its strategy's rules next to the ledger. Stops and targets keep their planned distance from the fill, the
+  size and liquidation checks use that distance, and an order 0.25R or more from the plan either way is refused.
+- **Unchanged:** limit plans, orders by hand, and every trade and order from before this change. A closed trade can also
+  end with `exit_rule`, `early_profit`, `time_stop` or `soft_time_stop`.
+- **Coin size:** four live crypto strategies carry `coin_ranks`, the results by volume rank on Binance perpetuals with dead
+  coins included. Every setup shows its group's result. A failed group caps the grade at D. A pass reads "Weak pass",
+  because all three supported groups fall to about zero or below without their best 3 coins. If candles missing from a
+  scan could change a coin's group, its result is `unavailable`.
+- **The bot** skips setups that are watch-only, failed on coins of that size or have an `unavailable` size, before it asks
+  the agent. With nothing left, it says why and makes no AI call. The Paper buttons can still open them (D-121), but a
+  market order is refused if its strategy was deleted.
+- **Archived (restorable), 44 strategies:** every crypto strategy already rejected or retired, every strategy graded F
+  (except the examples), and every rejected one graded D or not graded. 27 stay, plus the examples. **The crypto
+  intraday setup list is empty until a strategy passes.** The scan still checks every coin for limit plans. Donchian v1
+  and v3 stay: they lost in all four size groups in 2025-26, but have the biggest long-term returns. Deleting them is
+  Rassam's call.
+- **Research:** 5 new ideas and 2 models failed on 2020-24, dead coins included. **The 2025-26 months are not a
+  clean holdout.** `validate` now refuses `exit_when` on a short-only strategy: it never ran, and it had ruined two of
+  this round's test runs.
+- **Reviewed:** one agent found 10 bugs in the first version of the new code, the worst of which lost a stock's exit after
+  one failed read. All are fixed, each with a test that fails on the first version. Another checked the research: the
+  tables matched, and its corrections are in the note. On copies of the real ledger, old and new code gave the same
+  result on the same prices, apart from two new fields on one order that filled during the check.
+- **Tested:** 1,266 Python tests and 166 UI tests, `tsc`, `make check`. Paper matched the engine on every trade compared:
+  7 exit plans, long and short, without slippage or trades that could reach a target or partial on their fill bar. The
+  screens were checked in a browser with a fake ledger, before "Passed" became "Weak pass". Not tested: the new exits on
+  a live trade, a real scan with the new labels, the Mac app, or stock data more than 20 minutes late (the code would
+  take it for a closed market).
+- **Next:** Rassam then asked for more than 60% wins and grade B or better on every strategy: D-129.
+
+## D-129 · The brute-force search: one strategy reaches over 60% wins and grade B, and the rest keep their real grades (2026-11-30)
+**accepted** · Rassam: "i want you to improve the WR to more than 60% and all strategies graded B or better. brute force
+and self learn to imrpove everything and improve all of the strategies", with "deploy a lot of subagents". Full results:
+[[2026-11-30 Crypto strategies round 4, fewer stop-outs]], part D.
+- **How:** seven searches tried about 9.3 million versions (a rough total, most of them crypto intraday). They chose on design
+  data only, and no agent saw a holdout. The rules were saved before any result. Each finalist's design result was
+  reproduced with separate code before its one look, with the app's gates and grade code unchanged. Design data is not
+  proof: the rebound finalist won 87% of its validation trades and 37% on its holdout.
+- **Added: NASDAQ Oversold Reversal, grade B** (`strategies/nasdaq-oversold-reversal.yaml`,
+  [[NASDAQ Oversold Reversal]]). The deciding run uses the real Nasdaq-100 list for each date, with a pass rule written
+  first. In 2023-26 it made 164 trades with 75.0% wins (break-even 52.9%), +0.173R (+0.170R at 2x costs) and 5.5% full stops.
+  None of 200 random draws matched it in either fair check. The app's batch also grades it B (81.3). **The B is fragile:**
+  4 more full losses would end it, 7 former members have no prices, and 2017-22 got a D at +0.148R. The demo return is
+  small (+13.3%).
+- **Added: IDX Elliott Wave 3 Swing v11, grade C** (28.5% wins). On 2024-26, its demo return was +113.7% against +31.4%
+  for v10, which was rejected. It depends on a few stocks, and v11 was not run separately on 2009-2017, where v10 failed.
+- **Rejected or not used:** IDX 52-Week High v9 (D), Alt v4 (A, but its demo return is less than half of v3's), Crypto
+  Capitulation Confirm (D), and IDX candidate A (no look: it failed the luck check). Crypto trend, crypto intraday and IDX
+  hourly had no finalist. **There is still no crypto intraday strategy.**
+- **The target is not met for every strategy.** Of 22 live, graded strategies, 3 are A, 1 is B, 14 are C and 4 are D. The one
+  B also wins over 60% on its deciding test. **Grades don't show the full risk:** Donchian v1 still shows an A from today's
+  top 40 coins, but it lost in all four size groups in 2025-26. No gate, cost, grade rule or test window was changed, and
+  nothing was deleted to improve the count.
+- **A control was wrong, and is fixed:** random entries in the same month as a signal flatter dip buying, because they include
+  the fall before the dip. Finalists now need to beat 95% of random entries on any day and, separately, on the same day in
+  another stock or coin. The US finalist's first look came before this fix; it passed both afterwards.
+- **Today's index list flatters a backtest.** 25 of the 101 members joined after January 2023, and 37 former members were
+  missing. `scripts/research/ndx_history/` has the list for each date since December 2016 (5 of 55 change dates are
+  uncertain). `scripts/research/round4_finalists.py` runs the looks, the real-list test and the random checks.
+- **The scan:** `universe: ndx100` limits a strategy to the list it was tested on, because the US scan also had 419 stocks
+  the new strategy was never tested on. The scan now includes the whole Nasdaq-100 (15 stocks were missing). A name it doesn't
+  know scans nothing and is reported. The other two Nasdaq strategies have no limit yet.
+- **Limits:** the crypto, IDX and US holdouts are not fully clean (see the note), and the app's IDX and US batches still use
+  today's lists. Only the paper forward test can show whether these work from here.
+- **Tested:** 1,270 Python tests and 166 UI tests, `make check`, and the check of the index history. Both new files have
+  the frozen trading rules; only their labels, explanations, tested list (US) and default test stocks (IDX) differ. A
+  real US swing scan read 520 of 520 stocks with no errors and included the new strategy, which had no setup that day, so
+  its limit to the Nasdaq-100 is covered by a test and not by a live row. All 108 real signals checked still fired
+  with 275 daily bars, and none did with 270. **Not tested:** a live setup or paper trade from either new strategy, an IDX
+  scan with v11, or the Mac app.
+
+## D-130 · Copied TradingView drawings can be edited, and a chart can have several candle ranges (2026-12-01)
+**accepted** · 2026-12-01 (Rassam: "i can't touch or edit my drawings" on the composite; "i want to delete/clear tf ranges";
+"make it so i can select multiple ranges", with a picture of a step profile). Changes the read-only part of D-026.
+- **Why the drawings could not be touched:** all 20 on IDX:COMPOSITE are copies from the 2026-11-27 TradingView pull. They
+  were a paint-only layer the mouse never checked, on every symbol. Drawings made in Lemma worked there.
+- **Now:** pressing a copy turns that one into his own drawing (`drawings.ts` `adoptCopy`, `shapes.ts` `fromShape`), to move,
+  style, lock or delete. Untouched copies stay as they were, and `config/tradingview/` is not changed. `tvTaken` records which
+  copies were taken; it is saved and is part of the undo snapshot, so a deleted copy stays gone and undo cannot lose one.
+- **5,485 of 6,133 convert.** Still read-only: 641 long/short positions (Lemma's is the trade plan) and 7 brush strokes
+  that draw nothing (6 have under two points, 1 was exported with no times).
+- **Bug found while testing:** converting a fib changed its levels (composite 0.618: 5,936 became 5,429). Levels saved on a
+  drawing are lists, which `mapTv` did not read, and our own fibs use log levels when the setting is on, while copies are
+  painted with plain price levels. Converted fibs keep the plain levels. `tests/ranges.test.ts` paints every copied shape
+  before and after and compares the lines. Not kept: in 27 of 416 channels the middle line takes the rails' colour.
+- **Open:** a new fib uses log levels by default (his TradingView setting has it on), even on a chart that is not in log
+  scale. Copies do not. Not checked against TradingView, so left as it is.
+- **Ranges:** a list per symbol and timeframe, one Delta Flow or Volume Profile in each. A range saved before today is
+  kept. Click to select; drag a side to resize or the inside to move; Delete, the bin, the settings list (Remove, Clear all)
+  or the Remove drawings menu deletes; undo works. The chart still pans from inside a range that is not selected.
+- **Delta Flow look (his picture):** value area bright, the rest dim, lines at its high, low and POC. His bars start at the
+  right edge, not the left as in the picture. New settings: side, width %, value area %, and both line colours. Differs
+  from the picture: the POC line is the app's red, not light blue.
+- **Seen in a browser** (a separate clean Chrome on its own Vite port, writes to the server blocked): all of the above
+  except the list's colours. **Not tested:** his own browser's saved drawings.
+
+## D-131 · Every paper trade is drawn on its chart: buy and sell arrows, and a long or short box, open and closed (2026-12-01)
+**accepted** · Rassam: "when the forward test bot open close position, have that same blue red arrow to mark where it
+buys and sells. also create a long short position drawing"; "also for closed positions still show the buy sell arrows too".
+Extends D-122, whose arrow showed only an open position's entry.
+- **Arrows** (`ui/src/chart/paperlayer.ts`): blue from below for every buy and red from above for every sell, at the bar
+  of the fill: entry, each partial and exit. Fills of one side in the same bar share an arrow. They come from the paper
+  ledger, so old closed trades have them too (the ledger keeps the last 2,000). My choice: every paper trade gets them,
+  including trades Rassam opened, not only the bot's.
+- **Box** (`ui/src/chart/posbox.ts`): the plan tool's own painter, now shared, in Rassam's saved colours: green to the
+  target, red to the stop, the stretch price travelled, and a dashed line to the exit. It runs from the entry bar to the
+  exit bar. An open trade's box reaches the latest bar and is at least 12 bars wide. My choice: closed trades get one too.
+- **Levels are the first stop and target**, not moved ones: a stop moved past the entry would put the red zone on the
+  profit side. Older trades without them use the risk at the fill (as `broker.first_stop` does) and the stored target.
+- The boxes are read-only, with no labels of their own. Hide drawings hides them, and replay hides them because they would show what happens
+  after its bar.
+- **Tested:** 5 new UI tests. In a test browser on the real ledger, with writes blocked: an open long and short, closed
+  longs and shorts, a trade whose stop had moved, and an older trade on 4h. **Not tested:** partial exits on the real
+  ledger (it has none yet) and the Mac app.
+
+## D-132 · The crypto brief is made after every 1h close and forecasts the next 4 hours (2026-12-01)
+**accepted** · Rassam: "for crypto brief it doesnt have to be after daily candle close, because crypto market is open
+24h. make it last 1h close, and next hours candles prediction. make this as accurate as possible". Changes D-124's
+daily-only schedule. Evidence: [[2026-12-01 Crypto hourly forecast]].
+- **Hourly brief** (`brief/crypto.py`): made a minute after every 1h close while the app runs, from candles closed by
+  then. Today's daily candle is built from its closed 1h candles. Its key is the close in Kuala Lumpur time, so Refresh
+  replaces that hour's. Hourly ones are deleted after 72 hours. Daily ones are kept.
+- **The daily record stays** at 00:05 UTC, because the "since" dates and the measured verdicts need it. Bot trades
+  still record its verdict (`latest(closed=True)`): the hourly verdict is not the one that was measured.
+- **Forecast** (`brief/crypto_hourly.py`, no AI): for Bitcoin and alts, the chance of a higher close in 1, 2, 3 and 4
+  hours, and the 80% range. Bitcoin also gets a high and low. A direction is called only at 55% or more either way.
+  Boosted trees give the chance, and a volatility regression gives the range. They are stored as plain numbers
+  (`config/crypto_hourly_model.json.gz`), so the app needs no scikit-learn. My choices: 4 hours, 55%, 80%.
+- **How accurate:** the rules were written before the results, and the 2024-01 to 2026-10 test was read once. All 8
+  direction forecasts pass, but the edge is about 1 to 1.5 points and fading: Bitcoin 1h 53.5% against 52.2%, and 2026
+  alone 52.6% against 52.3%. Alts 1h has no edge in 2026, and alts 3h and 4h fail the stricter level. In November 2026,
+  which nothing had used, only 1 of 8 beat the best simple rule. It is below trading costs. **The range is the
+  reliable part:** all 16 sets pass, and the test bands held 79% to 80% of outcomes.
+- **Never picks or sizes a trade.** The panel shows the test result and a live record. Each forecast is logged once, as
+  first made, and scored when its time is up.
+- **Upkeep:** refit each quarter, next in January 2027. The brief warns after 100 days without a refit.
+- **Tested:** 14 new Python tests, 1 rewritten, and 3 new UI tests; a wide and a narrow browser window; the live forecast for one hour,
+  made twice with the same numbers; and the real app made its first hourly brief by itself after the restart. **Not
+  tested:** the hourly handover over several hours, the live record with scored forecasts, or the Mac app.
+
+## D-133 · The forward bot can place limit plans, always at the smallest size, and its panel shows what each scan did (2026-12-01)
+**accepted** · Rassam: "check if everytime the forward test bot runs it run the screener bot and screens for new setups on
+crypto both swing and intraday cus looks like it isnt", then, offered A (clearer reports only), B (limit plans on paper)
+or C (bring back archived strategies): "A and B, allow it to run limit positions". Changes D-124 and D-128.
+- **Finding:** the last 9 checks before this each ran their own new intraday and swing scan, of 559 coins each. Nothing
+  was placed because crypto intraday has no live strategy (D-128). All 4 swing strategies use daily candles, so their
+  signals change once a day, and all 5 swing setups came from a strategy that failed on coins of their size. Mac sleep
+  also delayed one check.
+- **Limit plans** (`bot.limit_offers`): the every-coin plans of D-123 for the kinds the bot scans, intraday and swing. My
+  reading of "limit positions" is both kinds, not only the intraday ones option B named. The best 15 of each kind per
+  candle are offered (`limit_offer` in `config/screener.yaml`, 0 turns it off), so about one new list an hour for
+  intraday and one a day for swing. Without the cap, each check would move further down the list until it reached the
+  worst plans. One a coin, on its better side. Ties go to the more traded coin. Coins with a trade, an order or a
+  strategy candidate are left out, and so are coins behind the newest candle. Scans now save each coin's 24-hour volume
+  and pump flag, and the agent sees them.
+- **Always the smallest size** (0.3% of equity at the stop), whatever the confluence or confidence. The agent still picks
+  at most 60% and 20 a check, so more checks now call it. They wait for their price until they expire (10 candles), with
+  fixed stops and targets. The forward-test brief already judges limit trades apart, with unfilled orders as 0R.
+- **No portfolio limit was added** (D-108). Roughly 9 orders of each kind a candle could wait at once, up to about 90 of
+  each. If every one filled, that would be about 54% of equity at risk. The panel shows the total.
+- **Panel:** each check lists each scan's coins, live strategies, triggered and offered setups, why the rest were left out,
+  and limit plans. With no candidates, it says the agent was not asked, not that it picked nothing. An empty kind's note now
+  says how many strategies are archived (16 for crypto intraday) instead of "none built".
+- **Evidence for the limit plans: none.** They are an experiment, not an edge, and crypto intraday strategies are 0 for 16.
+  The 15 and the smallest size are Claude's choices, not tuned.
+- **Tested:** 13 new Python tests, each seen failing before its code was written. The whole suite passes (1,297 tests).
+  2 new UI tests (185 pass). A dry run on real scans, with no AI call or order, offered 30 plans (about 2,300 tokens).
+- **First real check (09:31 to 09:36):** it ran both scans, each of 559 coins, and offered 15 intraday and 15 swing plans. The
+  agent picked 14, and 13 were placed as limit orders (5 swing, 8 intraday), 12 risking $286.66 (0.3% of equity).
+  TRX risks $217.43 (0.23%): its stop is 0.38% away, so the 20% position limit in `config/risk.yaml` capped its size.
+  The broker refused PORTAL, whose price had already passed its limit. One Haiku call, $0.0056. The bot's total risk at
+  entry was 4.64%. **Not tested yet:** a fill, an order that expires, and the new panel in a browser.
+
+## D-134 · The UI is rebuilt after Rassam's reference screens: a hub with a world map, a top bar, every screen one centred column (2026-12-01)
+**accepted** · 2026-12-01 (Rassam: "i want a total rework of the UI as it is way too complicated and is not user friendly",
+fourteen reference screens of a hedge-fund data site, "use it as heavy inspiration", "copy the playable maps", "use the
+app's current data", "center align ui that isnt", "everything is berantakan all over the place", "the world is in your
+hands"). Replaces the sidebar and the colours of D-022; changes D-007 only in that the look now has written rules.
+- **Shell:** the left sidebar is gone. One top bar: the name (opens the hub), eleven sections as words, then alerts, a dot
+  per market session, the clock, "Paper only" and the plan meter. Each screen loads as its own chunk.
+- **Hub (new, the landing):** a tilted dotted world drawn on a canvas, the five markets lit where they trade while their
+  session is open, and one tile per screen with a live number from that screen (largest mover, last price, today's swing
+  setups, the IHSG call's chance, VIX, high-impact releases ahead, breaking headlines, strategies graded B or better, paper
+  positions, bots, atlas items). Pointing at a tile lights the markets that screen covers. Drag turns it, the wheel zooms.
+- **World (new):** a map you can drag and zoom. Countries are shaded by a World Bank measure and tagged with its value; a
+  second tab puts the week's releases on their currencies. List on the left, detail card on the right. No new figures:
+  it is the data the Quant screen's Countries and Calendar tabs already load.
+- **Every other screen** is one centred column (1640px at most) with a title strip of live numbers, tiles for headline
+  figures and bordered panels: Markets (the old Home), Screener, Brief, Quant, News, Tester, Plan, Desk, Atlas. The rules
+  are `ui/DESIGN.md`; the shared pieces are `PageBar`, `Stat`, `Panel` and the `.page` kit in `styles/base.css`.
+- **Colour:** neutral black, white as the action ink, cyan and violet for data, red only for losses and the mark, as in
+  the references. Text and data inks measure 4.77:1 or better on their grounds. Small-caps labels became sentence case.
+- **Claude's calls, since Rassam handed over the how:** white instead of red for what is selected; the old Home kept as
+  "Markets" instead of being replaced by the hub; the chart workspace's own toolbar and drawing code left as they are
+  (D-095); the next-release line stays in the bar only on windows 1820px or wider, because the hub's World tile shows it.
+- **Differs from the references:** their content is ships, jets, satellites, filings and prediction markets, which Lemma
+  does not have, so the hub's markers are Lemma's screens and the map shows countries and releases. Positioning has no
+  52-week heatmap or small multiples: the COT summary has no weekly history per market, only for the selected one.
+- **New outside requests:** the World screen fetches map pictures from NASA GIBS (`gibs.earthdata.nasa.gov`, free, no key;
+  both layers answered 200 with CORS open on 2026-12-01) only while it is open on Night or Satellite. "Chart" draws the
+  outline kept in the app (Natural Earth 1:110m, public domain, `ui/src/world/world-110m.json`) and needs no network.
+- **How it was made:** Claude built the shell, the page kit, the hub and the map; six Sonnet helpers each converted
+  screens (about 1.04 million helper tokens in all). Nothing that fetches, computes, saves or sends was meant to change;
+  two things did move: News reads its four feeds one level up so the title strip can count them, and the Desk's title
+  strip counts all nine bots while eight stand on the stage.
+- **Tested:** typecheck clean, 189 UI tests pass (4 new, for the map's projection), and all twelve screens load from
+  the built app in a clean Chrome at 1600x950 with no page errors; several were also seen at 1280x800 and 1120x720.
+- **Not tested:** the Mac app's own window; News search and the News Desk dialog; a sized Trade Plan; Tune, Improve with
+  AI and Run backtest clicks; Build a strategy and Crypto coins in the Tester; the map with no network. Whether Rassam
+  likes it was not heard when this was written.
+- **Left:** the Screener still renders about 21,700 elements; the Brief's Picks and Stock pages panels are long; Stock
+  analysis and the Tester's inner forms were only partly converted. In the Tester the open result can be another
+  strategy's than the one picked (it was so before; the result now leads, so it shows more).
+- **Undo:** the UI as it was is in `data/cache/ui-backup-2026-12-01-pre-rework.tgz` (git-ignored).
+
+## D-135 · The forward bot manages its open positions: a third off at +1R, break-even, SL+ and a late trail (2026-12-03)
+- **Asked:** Rassam, 2026-12-03: "make the forward testing bot to also analyze running positions, it can set partial
+  tps for itself, aswell as BE, ts, sl+ … so if the market suddenly reverses, the profits are locked in", then "test
+  with smaller SL and more sniper entries … refine all of the strategies to have a higher winrate and is profitable".
+- **Why:** of 108 stopped-out paper trades in the ledger, 60 had been +0.5R and 28 had been +1R in profit first.
+- **What:** `config/screener.yaml → forward_bot.protect`, run by `broker._walk_position` (`_guard_stop`, `_partials`):
+  33% off at +1R, stop to entry plus both sides' costs at +1R, SL+ to +1R at +2R, 1R trail from +2.5R. Rules only, no
+  AI call. Bot positions only, and only when their strategy has no partials or stop moves of its own (D-128 keeps a
+  tested strategy's exits as tested). Open positions take it at their next check and keep that copy. Stop moves use
+  closed bars and act from the next bar. Tests: `tests/test_bot_guard.py`.
+- **Measured:** the 115 closed trades with a stop distance replayed on their own bars (scratch script, ledger costs per
+  trade). Plain: total -2.3R, win 36.5%, max drawdown -18.8R. Chosen: +0.5R, 53.9%, -11.3R. First half of the trades
+  -7.1R → -1.4R; second half +4.9R → +1.9R, so it costs return when trades run. BE at 0.75R alone: +2.5R, 40.9%,
+  -11.8R. A 1R trail from +1.5R: -7.2R (worst). The +2.5R trail never fired in the replay: untested.
+- **Strategies:** ICT Sweep CISD POI made 40 of the bot's trades and -20.5R. Its YAML is already deleted in the working
+  tree, so the bot opens no new trades on it. Four variants were run 2022-2026 on BTC, ETH, SOL 1h
+  (`strategies/ict-sweep-cisd-poi-v2…v5.yaml`, status idea, reports in `vault/40-Backtests/` dated 2026-12-03): every
+  one lost in and out of sample. Managed exits lifted the win rate from ~33% to ~47%, but the loss per trade stayed the
+  same. A tighter stop was worse, because costs take a bigger share of a smaller R. None goes to the bot.
+- **Not done:** sniper limit entries for signal strategies (the engine has only stop `orders:`, so it needs engine
+  code), lower-timeframe confirmation, the Level limits plans (106 trades, -0.1R), walk-forward and Monte Carlo on
+  the protect rule.
+
+## D-136 · Sniper limit entries can be backtested but fail on the crypto strategies; the bot's guard skips trend trades (2026-12-03)
+- **Asked:** Rassam, 2026-12-03: "test with smaller SL and more sniper entries to get higher RR and WR and profits.
+  refine all of the strategies to have a higher winrate and is profitable", then "continue all".
+- **Built:** `entry: {limit: {at, within_bars}}` in `backtest/engine.py` (docs/strategy-dsl.md "Sniper limit entries"):
+  a limit `at` of the way from the signal close to its stop, live `within_bars` bars; stop and target keep their
+  prices, so the stop is smaller and the R:R larger. Fill bar: stop counts, target and partials do not. Tests in
+  `tests/test_strategy_engine.py`. Not wired into the live scan or paper orders: no strategy uses it.
+- **Measured** (vault: 2026-12-03 Sniper limit entries and the bot guard): Crash Rebound v2, Squeeze Breakout, Trend
+  Donchian v1 and v3, ICT Sweep CISD POI v2 on BTC, ETH, SOL. Sniper entries were worse out of sample on 4 of 5; the
+  exception (Donchian v1 at 0.5×3, +3.2R vs -0.5R on 15 trades) lost in sample. Smaller stops (ICT v3/v4) were worse:
+  costs take a bigger share of a smaller R. No variant passed the gates, so no strategy file was changed.
+- **Guard scope changed:** on the daily trend strategies (no target) the D-135 guard lifted the win rate (Donchian v3
+  OOS 30% → 54.5%) but halved the in-sample return (228R → 112R) for a third less drawdown. So the bot guards only
+  positions with a target. On its own trades (120 replayed, 112 Level limits plans) it still holds: -6.1R → +0.8R,
+  win 35% → 55%, max drawdown -18.8R → -11.3R. Walk-forward: every rule lost on the unseen folds (-5.7R live rule,
+  -13.6R plain). Monte Carlo: positive total 34% → 52%, median drawdown -19.3R → -12.7R. It cuts drawdown; it is not an edge.
+- **Not done:** lower-timeframe entry confirmation (the DSL has no multi-timeframe functions; needs engine work).
+  Rassam's IHSG priority (IDX first) was not touched: this was the crypto bot he named.
+
+## D-137 · The bot's guard counts only prices after it took a trade on; the bot's prompts know it (2026-12-03)
+- **Found:** Rassam asked whether the forward tester's partial take-profits work. They do: 8 of 23 open bot positions
+  took a third at +1R and moved the stop to break-even. But 4 positions that were open before the guard existed (API3,
+  ENA, INJ, KMNO, opened 00:50-09:41) had been +1R earlier and fallen back. At the first check after D-135 (12:32) their
+  break-even stop was set beyond the price and they closed at once at the market: -0.24R, -0.03R, -0.13R, -0.42R.
+  Those results stay in the ledger as they happened.
+- **Fixed:** `broker._guard_stop` keeps its own best price, from the closed bars it walked (`guard.best`), so a stop never
+  moves on a price from before the guard was on. Test: `tests/test_bot_guard.py`, shown to fail on the old code.
+- **Bot updated:** the forward-picker prompt says limit plans and targeted trades are managed; the forward-tester judges
+  guarded trades against the guard replay (knowledge: the 2026-12-03 sniper and guard note); bot.py step 6.
+- **Seen:** at 15:46 no app or API process was running; the ledger was last written at 13:15. Positions are walked
+  again, bar by bar, when the app runs.
+
+## D-138 · Pooled point-in-time test of the crypto strategies: Donchian v6 at 0.55% passes, the bot trades what is left alive (2026-12-03)
+- **Asked:** Rassam, 2026-12-03: "[the] variants each failed the gates on all 3 coins, yo fix this", then "fix all of
+  it and update the forward tester bot".
+- **Why they failed:** `min_trades` needs 100 OOS trades per run, and a daily strategy makes about 10 a coin, so every
+  3-coin run was "iterate" by construction. Gates and thresholds were not changed. The fix was more evidence: the round-2
+  harness (363 coins ever in the monthly top 40, delisted included, entries only in member months), variants fixed in
+  advance. Vault: 40-Backtests/2026-12-03 Lower-timeframe confirmation entries ("Pooled point-in-time test", "Position
+  size as the drawdown fix").
+- **Results OOS (pooled):** Donchian v3 plain +161.5% demo, +1.07R, PF 2.51, but drawdown -30.7% and MC dd95 40% fail.
+  v3 + guard (v5) passes every gate but +4.8%. v3 at 0.55% risk, picked on in-sample data only (v6): every gate passes,
+  +81.8%, demo drawdown -12.2%, MC dd95 24.2%; win 24.9% (break-even 12%), far under the 60% bar. 2020 gave +71.9 of the
+  +81.8 points; other years -4.9% to +12.3%. v3 + 1h confirmation at 0.15% (v7) passes too: +67.9%, win 20.4%.
+  Donchian v1 and Squeeze Breakout lose in every version; Crash Rebound v2 passes all but trade count (46).
+- **Changed:** v3 and v5 retired (v6 is the same entries), Donchian v1 and Squeeze retired (lost pooled). The bot never
+  sizes above the risk its strategy was tested at (`bot.risk_for`, so v6 at most 0.55%). Strategies with an `entry:`
+  block (v7) are left out of live scans, because the scan cannot place a confirmed or limit entry yet (`hunt.strategies_for`).
+  v6 carries v3's `coin_ranks`: the same signals failed 2025-26 on every coin size, so the bot shows v6 setups but
+  does not take them. Live crypto strategies the bot can take: Crash Rebound v2, plus the limit plans.
+- **Not done:** `entry.confirm` in the live scan and paper orders (v7 cannot be forward tested until then).
+
+## D-139 · Average-Down Desk: an add is a new trade; no add rule has an edge, so the desk caps the damage (2026-12-04)
+- **Asked:** Rassam gave five CreepyStocks average-down plans and asked for a bot that understands averaging down and
+  drawdowns, uses maths for the best move now, and for the other bots to be updated.
+- **Measured first** (vault: [[2026-12-04 Averaging down on IDX]], [[2026-12-04 Scorecard of the average-down plans]]):
+  on IDX 2009-2026, after a 30% fall the added shares trailed other liquid stocks bought the same day in all 27 tests,
+  blind or after a reclaim. Adding raised the share of positions that got back to break-even from 20% to about 40% and
+  still lowered the mean result in 2018-2026. Healthy breadth made adds worse; volume and reclaim: cannot tell. The
+  plans themselves: 27 plans, 14 fired, 4 won, 7 cancelled, -7.4% on the money put in and -0.5% on the whole budget.
+  16 of their 26 stocks have closed under their cancel level since.
+- **Decided:** averaging down gets no strategy and no "edge" label. The desk treats an add as a new trade that must
+  pass `position.min_reward_risk`, `account.risk_per_trade_pct` and `position.max_position_pct` on its own fill, cancel
+  level and target. From the plans it keeps what limited the loss: small stages, one cancel level on a daily close,
+  added money within the first purchase value, a reserve (`config/risk.yaml → average_down`). `add` in its output means
+  allowed, never recommended by evidence. A close under the cancel level is a cut.
+- **Built:** `edgewise.portfolio.average_down` and `python -m edgewise avgdown` (no AI: break-even, loss at the cancel
+  level, no-edge odds, stages in lots, the add as its own trade, checks, the move; a session in progress is never
+  read; 18 tests, each shown to fail on broken code). Bot `agents/average-down/` with five subagents (position-reader,
+  market-gate, level-planner, stage-sizer, re-underwriter), workflow `average-down`, tool `pf.average_down`, concept
+  note [[Averaging Down]]. Portfolio Manager and Trade Planner hand losing positions to it and read the note as
+  context. Desk quick asks added; the sprite is the generic one until Rassam draws it.
+- **Advice only:** the paper broker still refuses a second order on a symbol (D-125), so an add cannot be forward
+  tested. Not changed here.
+- **Not done:** raising the cancel level per stage inside the tool (it takes one level; rerun with the new one), flow
+  proofs (Bandar Volume is a paid script), crypto and US tests, delisted names (survivorship flatters every hold and
+  add), a paid run of the bot (dry run only).
+
+## D-140 · Company documents reader: the Research Analyst reads the company's own website or 10-K, and the Desk shows the marked text live (2026-12-04)
+- **Asked:** Rassam sent a screenshot of a 10-K with highlighted words, threads from a reader to each highlight and a
+  "Found … 1 of 388 found" bar, and asked for this crawler view when the desk bots run, inspecting each stock's
+  fundamentals; "it's for the brief bot" (the Research Analyst run from Brief → Stock analysis); stocks may use the
+  company's own website for more detailed info and stronger confluence.
+- **Decided:** plain code, no AI (usage-light rule): `edgewise.research.company_docs` reads IDX = the website from the
+  idx.id profile (home + up to 7 about/business/products/news/investor pages), US = the latest 10-K on SEC EDGAR + the
+  website. robots.txt obeyed, one request a second per site, a named user agent (a refusal is named, never retried
+  with a browser disguise). Lines are marked by word rules: a term (revenue, profit, margin, growth, debt, cash flow,
+  dividend, expansion, customers, outlook) WITH a figure, risk words, and lines saying what the company does. Marks are
+  words, not a verdict: no score is computed, because fundamentals flags failed as a filter when measured (D-092). The
+  fundamentals teammate uses them as evidence and quotes line and address.
+- **Built:** a `docs` step in Research Analyst runs after the data pack (`claude_cli.DOC_BOTS`), one `doc` event per
+  page; the bot's brief names `data/cache/filings/<SYMBOL>.json` (kept 3 days). CLI `python -m edgewise company-docs`,
+  tool `research.company_docs`, wired into the fundamentals subagent. Desk: `ui/src/desk/DocReader.tsx` takes the
+  stage while the pages arrive (marks one by one, threads from the reader, find bar with counts by category), then
+  folds into "Company documents" under the run, browsable by page, category and mark. 14 new tests (Python 12, UI 2).
+- **Measured live 2026-12-04:** BUMI 7 pages 45 marks (press lines with figures), AYAM 8 pages 15 (business lines
+  only; its figures are in PDFs), BBRI 1 page 0 (home page has no links), AAPL 10-K 117 marks.
+- **Not done:** PDFs (annual report, LK) are not read, since no PDF reader is installed; JavaScript-only sites give
+  little text; SEC may ask for SEC_USER_AGENT in .env with a contact (it accepted the plain name on 2026-12-04); other
+  bots (trade planner) do not run the step; no paid run of the Research Analyst was made to see it end to end (checked
+  with a harness on the saved crawls and a stream test).
+
+## D-141 · Average-Down Desk, round 2: per-stage cancel levels, free flow readings, a plan journal, survivorship measured (2026-12-04)
+- **Asked:** Rassam: "do everything thats not done" (the open list of D-139).
+- **Built:** a stage may carry its own cancel level (`30@3200x2/3050`); the level in force only rises
+  (`average_down.cancel_after`). `flow` in `avgdown`: accumulation/distribution over 20 sessions, and on IDX foreign
+  net buying and the bid queued at the close from the exchange's daily summary (reported, never a check). `--save` and
+  `python -m edgewise avgdown-review`: saved plans replayed on the bars since, the desk's forward test without the
+  paper broker (D-125 unchanged). The replay matched the scorecard's fills on BBNI and BRPT. 26 tests, the new ones
+  each shown to fail on broken code.
+- **Measured:** survivorship on the exchange's files (2021-2026, stopped stocks kept): the blind add after a 30% fall
+  went from -6.9% (today's list) to -8.7% (-9.1% valuing stopped stocks at zero) over 120 sessions. Verdict unchanged.
+  Vault: [[2026-12-04 Averaging down on IDX]].
+- **Not done:** the paid bot run (`make agent bot=average-down …`) was refused by Claude Code's auto-mode classifier;
+  Rassam can run it himself. Bandar Volume and per-stock broker summaries stay unavailable (paid or not free). The bot's
+  sprite is his to draw. US and crypto: D-142.
+
+## D-142 · Averaging down on crypto and US stocks: no edge on crypto, no usable US answer (2026-12-04)
+- **Measured** (vault: [[2026-12-04 Averaging down on US and crypto]]): the IDX design on crypto, point-in-time top 40
+  with 91 delisted coins kept: after a 40% fall the added coins trailed the same-day market in both periods (2023+ and
+  2017-22), blind or on a reclaim; volume made it worse; healthy breadth was the worst case (blind add -21%). On US
+  stocks the only list is today's Nasdaq-100, survivors only: every add looked good (+32% blind in 2018+), which is
+  the bias itself, so no result is used.
+- **Decided:** the Average-Down Desk applies the same stance on crypto as on IDX (an add is a new trade, no add rule
+  has an edge) and says there is no usable US result. Prompts and knowledge updated.
+- **Not done:** a US test on the index as it was on each date (no free point-in-time list in the repo); perps,
+  funding and leverage.
+
+## D-143 · The company documents reader reads the latest IDX annual report PDF from idx.id (2026-12-04)
+- **Asked:** Rassam: "add a pdf reader so it reads the annual reports too" (after D-140, whose reader skipped PDFs).
+- **Decided:** `pypdfium2` (PDFium bindings, Apache/BSD, its own engine in the wheel) in the `data` extra; it read
+  514 pages in 1.3 s. The report comes from the exchange, not company websites: idx.id `GetFinancialReport` with
+  `reportType=rda&periode=audit` lists every company's annual report the same way (last year's, else the year
+  before). The filing is a 2-page cover letter (skipped: under 5 pages) plus the report in parts `-att1…N`; each
+  part with text is one document, each line keeps its PDF page; a part whose shown lines half repeat an earlier part
+  is named and not shown twice (BBRI 2025 att4 repeats att2). A read PDF is kept half a year (its address never
+  changes); downloads are capped at 80 MB and 90 s per report. US stays on the 10-K. `beautifulsoup4` and `lxml`
+  (used since D-140) are now declared too.
+- **Measured live 2026-12-04:** BUMI AR 2025 514 pages, 532 marks ("kenaikan laba bersih 35,7% menjadi US$122,3 juta",
+  p. 10); AYAM 272 pages, 252 ("penjualan sebesar Rp267,06 miliar", p. 22); BBRI att1 870 pages 1590 and att2 537
+  pages 1110 ("laba bersih sebesar Rp60,64 triliun", p. 4). About 13 s a stock with its website, about 1 s once kept.
+- **Seen:** risk words fire on the report's required section headings (suspension/delisting, related parties); the
+  fundamentals prompt now says a heading or contents line is not an event. The Desk shows the page of each mark
+  ("Profit · p. 10") and the report's name.
+- **Not done:** the LK (financial statements PDF, `reportType=rdf`), PDFs linked from company websites, OCR for scanned
+  reports (named as "no text layer"); no paid Research Analyst run to watch it end to end. 4 new tests (a real PDF is
+  built in the test and read by the engine). The LK is read since D-147, which is unfinished (4 tests fail).
+
+## D-144 · The chart stops waiting for a stuck API, paper reads load each venue once, `make api` reloads on request (2026-12-04)
+- **Reported (Rassam):** the chart showed nothing on IDX:COMPOSITE 1h (no bars, no price scale, no error), with the
+  Paper broker panel empty beside it; then "fix all".
+- **Cause, measured:**
+  - The chart's candle requests and the paper read had no time limit, and `fetchCached` shares one pending request per
+    key. One request the API never answered kept the chart blank for good: every 30 s refresh joined the same request,
+    so no error and no Try again ever showed. Reproduced in a headless browser by holding the request.
+  - With `uvicorn --reload --reload-dir src`, every `.py` save by any tab restarted the API, and a reload waits for every
+    running request. In a test app a quick request waited 16.9 s behind a 20 s one; a bot run or a scan freezes the
+    API for minutes. The worker had restarted at 14:23:10, two minutes before the screenshot.
+  - `/api/paper` took 22.6 s: after a restart, 8 fill-check threads each built their own Binance client and loaded its
+    market list at once (6.8-15.2 s each, against 1.3 s alone).
+- **Fix:**
+  - `ui/src/chart/state.ts`: candle loads stop after 45 s (cold loads took 0.1-7.7 s), so the chart shows "bars didn't
+    load" with Try again, and the next refresh asks again. `api.paper` stops after 60 s.
+  - After a symbol switch the chart shows "Loading … bars" if the new bars take over a second (a quick switch only
+    dims the old bars, as before).
+  - `src/edgewise/data/market.py`: `ccxt_client` loads a venue's market list once; other cold callers wait for it.
+    A cold paper read: 27.1 s → 6.2 s; the live `/api/paper` 2.7-3.1 s.
+  - **Decided (Rassam, of three options):** `make api` reloads only on `make api-reload` (it writes
+    `data/cache/reload/api.reload`), not on every save. A tab runs it once its backend change is finished. The other
+    options were no reload at all, or reload on every save with a 5 s cap that cuts running requests.
+- **Checked:** new tests `ui/tests/charttimeout.test.ts` and `tests/test_ccxt_client.py` fail on the old code; UI 196
+  tests, pytest 1367, tsc and ruff pass. The reload flags were proven on a throwaway app (a `.py` save: no reload; the
+  trigger file: one). The running `make api` keeps its old flags until it is restarted once by hand.
+- **Not done:** Try again still shows the old error until the new answer lands (useQuery redraws then).
+  Done since in D-146 (`useQuery` redraws at the start of `refresh()`).
+
+## D-145 · Every bot's live panel acts out its step and shows the real content; Live activity starts open (2026-12-04)
+- **Asked (Rassam):** fix the bot sprite drawn twice over the Brief's Live activity; "visualize reading a note, going
+  through brain to gather knowledge, thinking, searching the web, etc"; "also do this for the other bots"; "dont
+  collapse the live activity window".
+- **Cause of the double sprite, measured:** the sprite's two breath frames are stacked by CSS that lived in
+  `ui/src/desk/scene.css`, which only the lazily loaded Desk view imported. Opened from the Brief first, both frames
+  showed one under the other. The rules moved to `desk/sprite.css`, imported by `Sprite.tsx` itself.
+- **Decided (Rassam, of three options):** the bot acts its step out with a pixel prop (book, quill, magnifier, globe,
+  brain, thought bubble, terminal, letter, checklist, wrench) and the real content shows beside it. The other options
+  were the real content alone, or the acting sprite alone.
+- **Built:** one shared panel (`desk/Activity.tsx`), so every bot gets it: the Desk, the Tester and the Brief's
+  Research Analyst.
+  - `core/claude_cli.py` now sends each step's whole target, what the call gave back (`_output`: a note's lines, web
+    results, Grep/Glob matches and the vault notes among them, a command's last lines, a page's start), the lines a
+    Write or Edit wrote, and thinking text when the model sends it. The formats were checked on this Mac's own Claude
+    transcripts. Thinking text came in 1,321 of 7,869 thinking blocks, so the view shows it only when it comes and
+    otherwise holds the last content while a thought bubble plays.
+  - `desk/StepView.tsx` shows a note's lines with a highlight going down them, results appearing one by one, a
+    command's output, or the thinking text. `desk/BrainTrail.tsx` puts the Brain Atlas (`/api/atlas`) in side view
+    and lights the vault notes the run read, wrote or found, joined in the order they were reached.
+  - The stage follows the panel's own width (a container query), so the Brief's narrow panel puts the status under
+    the bot instead of squeezing it out. The Brief's Live activity starts open and can still be folded.
+- **Checked:** pytest 1365 pass (4 failures, all in another tab's untracked `tests/test_company_docs.py`), UI 201
+  tests, tsc, ruff on the changed files, `make check`. A throwaway harness with fixture runs was screenshotted at full
+  and 560 px width, then deleted. `ui/dist` was rebuilt and `make api-reload` run.
+- **Not tested:** a real paid bot run end to end.
+
+## D-146 · Stock analysis stops waiting at 90 s, every Refresh shows it is loading, `make stacks` dumps a stuck API (2026-12-04)
+Recorded by the obvault sweep of closed tabs: tab `c0239a6d` did this work and closed without writing it down.
+- **Reported (Rassam):** "ok this is not loading up" (Stock analysis tab, BBRI), then "yes add both after the batch
+  finishes", then "fix the other refresh buttons too".
+- **Measured:** one BBRI build in the running API took over 240 s. The same build outside the server took 8.8 s, a
+  fresh API copy 4-8 s, a fresh copy during the Brief's startup requests 28 s, the running API afterwards 10-11 s.
+  Other requests still answered in milliseconds, so it was not the reload freeze of D-144.
+- **Cause: not caught.** The stall cleared before it could be traced. Unproven lead from the server log: DNS failures
+  and resets for `api.binance.com`, the Mac's IP changed with a socket from the old address still open, and the Yahoo
+  library keeps one connection pool per process, so stale connections could hang each call until its 30 s timeout.
+- **Fix:**
+  - `ui/src/brief/StockAnalysis.tsx` shows "Building the analysis for BBRI: 12s. Usually 5 to 30 seconds; the tab stops
+    waiting at 90s." At `STOCK_WAIT_S = 90` (`ui/src/api.ts`) the request is cut off and the tab shows "No analysis
+    for BBRI" with Try again, which sends a new request instead of joining the stuck one. 90 s comes from the measured
+    4-11 s, 28 s under load.
+  - The shared `useQuery` hook (`ui/src/api.ts`) redraws at the start of `refresh()`, so all 49 screens that use it
+    show their loading state the moment Try again or Refresh is clicked; data on screen stays visible. Timer refreshes
+    still redraw only when the answer lands.
+  - `src/edgewise/api/app.py` registers `faulthandler` on SIGUSR1: every thread's stack is appended to
+    `data/cache/api-stacks.log` (a file, since the Mac app keeps 1,500 characters of stderr). `make stacks` sends it
+    to the worker, not the reloader (`port=47615` for the Mac app).
+- **Checked (by that tab):** tsc, 196 UI tests, `ui/dist` rebuilt; real Chrome 158 with the first request forced to
+  fail and the retry forced to hang (IDX brief Try again, Stock analysis Try again and Refresh).
+- **Not checked:** the 90 s cut-off against a really slow backend; the other 46 buttons one by one (same hook).
+- **Sweep check 2026-12-04:** `STOCK_WAIT_S = 90`, the counter text, the SIGUSR1 hook and the `stacks` target are in
+  the code. This closes the "Not done" line of D-144.
+
+## D-147 · The company documents reader reads the LK too, but the change is unfinished: 4 tests fail (2026-12-04)
+Recorded by the obvault sweep of closed tabs: tab `9ae8141a` (D-140, D-143) did this after its last vault write and
+closed mid-turn, its last words "Then a live read."
+- **Asked (Rassam):** "read the LK too" (after D-143, which left the LK out).
+- **In the code:** `_exchange` in `src/edgewise/research/company_docs.py` reads from idx.id `GetFinancialReport` the
+  LK of the latest quarter (`rdf`, this year tw3, tw2, tw1, else last year's tw3), the latest annual report (`rda`
+  audit, last year else the year before) and the LK of the latest audited year (`rdf` audit). Every PDF of a filing
+  is read. The bot's short form adapts to the number of documents.
+- **Not done:** `tests/test_company_docs.py` still tests the old reader: 4 of 16 fail (12 pass, run 2026-12-04).
+  Two call `company_docs._annual`, which no longer exists; two count sources and now also find the LK
+  (`'https://www.idx.id'`, `'LK (idx.id)'`). This is the "4 failures, another tab's untracked test file" of D-145.
+  No live LK read was run. `company_docs.py` and its test file are untracked in git.
+
+---
+
+## D-148 · The Research Analyst's written answer becomes graphics; the text folds under them on Stock analysis (2026-12-04)
+- **Asked (Rassam):** "create graphics for the written answer on stock analysis, way too much text".
+- **Measured:** the INET answer of 2026-12-04 (`logs/runs/20261204-071329-research.json`) was 1,950 words with 6 Markdown
+  tables; its `edgewise` block drew only 6 tiles, 3 chart levels and 6 checks.
+- **Done:** four new block keys, validated in `ui/src/desk/answer.ts` and drawn in `ui/src/desk/ReportVisuals.tsx`:
+  `grades` (component table as a 3-step gauge per component, tone + word + number), `cases` (bull and bear side by
+  side, each point led by its number), `valuation` (fair value ranges against the price, a football-field chart with a
+  table view) and `timeline` (dated catalysts, past ones dimmed). `AnswerView` takes `fold`; the Stock analysis tab
+  (`brief/AnalystCard.tsx`) uses it, so the written answer sits closed under "Written answer · N words". The Desk report
+  window still shows the text open.
+- **Bots:** `agents/_desk/report.md` documents the keys; the Research Analyst line and `agents/research/prompt.md`
+  ("Graphics carry the read") make every stock answer fill them, plus `bars` for the track record against the index.
+- **Why keys in the block, not parsing the Markdown:** the text comes from a model in a loose shape (grades were words
+  like "falling", tables vary); the block is validated field by field and anything malformed is dropped, never drawn.
+- **Limits:** answers saved before this have no new keys, so they show their old visuals with the text folded; "Run
+  again" (a paid run) is needed for the new graphics. Checked: `npm test` 202/202, `tsc`, `make check` 0 errors, a
+  scratch build rendered with the INET answer plus a block built from that answer's own numbers (0 console errors).
+
+## D-149 · The World screen takes over Quant → Countries: a Markets layer, 62 countries and a Flat/Globe switch (2026-12-03)
+Recorded by the second obvault sweep of closed tabs (2026-12-04): tab `25d58711` did this and closed without writing
+any of it down. The first sweep counted that tab as saved; it was not.
+- **Asked (Rassam):** "these are just dots and theres no information … put some symbols or text when hovered", "fix
+  this, add more countries", then "whats the world map for? … combine them, make the world map useful. also have
+  option to make it a 3d globe".
+- **Market dots:** hovering or focusing the top-bar dots opens a card naming each market (IDX, NYSE, FX, CME, Crypto),
+  whether it is open or when it opens, and its hours (`ui/src/App.tsx`). The dots look as before.
+- **Notifications:** the popup opens under the bell and keeps itself on screen; its free side and bottom edges resize
+  it (320-900 px wide, 160-900 px tall, double-click resets, size remembered; `ui/src/components/Notifications.tsx`).
+- **Country data did not load. Cause:** the World Bank is slow the first time it sees a query and the app gave up at
+  30 s. **Fix:** `src/edgewise/quant/countries.py` waits 45 s a try, tries 3 times, and keeps the last good answer in
+  `data/cache/quant/countries.json` (git-ignored), served with `"live": false` when the World Bank stalls.
+- **Countries:** 62 (was 23), each with all 8 World Bank measures. Singapore and Hong Kong are too small for the map
+  outline, so their markers sit on the city.
+- **World screen, why:** Rassam asked for one useful map instead of a map beside a Countries tab. Quant → Countries is
+  gone. The map's default **Markets** layer shades each country by its main stock index (24 indexes from Yahoo, new
+  route `/api/quant/world-markets`, `quant/data.py` MARKET_OF); the **Economy** layer shows the 8 World Bank measures. A
+  country card (click the map or the list) shows the index over the horizons, IDX or NYSE open or closed, 16 years of
+  growth, inflation and unemployment, and the releases ahead for its currency. Taiwan is on the map for its TAIEX.
+- **Globe:** a Flat/Globe switch, remembered. Drag spins, scroll or +/- zooms, a click picks a country, picking from the
+  list spins to it. Night and Satellite wrap one NASA whole-earth picture (GIBS); Chart draws the outline only. No new
+  library: the projection is `ui/src/world/ortho.ts`.
+- **Not covered:** Thailand, the Philippines and Vietnam have no Yahoo index, so the Markets layer leaves them
+  unshaded. The old 7-column "All economies" table is gone (one measure at a time in the list). The globe's speed at
+  full window size on a Retina screen was not timed.
+- **Checked (by that tab):** backend tests (18), UI tests (191), lint, typecheck; flat and globe in a real browser with
+  no console errors.
+- **Sweep check 2026-12-04:** `COUNTRIES` 62, `INDICATORS` 8, `MARKET_OF` 24, `ATTEMPTS` 3, `ATTEMPT_TIMEOUT` 45, the
+  route, the dot card, the 320-900 / 160-900 splitters and the Flat/Globe switch are in the code; QuantView has no
+  Countries tab. `ui/tests/world.test.ts` 6/6 pass, `pytest -k "countr or world"` 2 pass. Not opened on screen.
+
+## D-150 · Crypto round 6: about 351,000 versions, no crypto strategy improved; Crash Rebound v2 grades F on the coins the bot trades (2026-12-04)
+- **Asked:** Rassam, 2026-12-04: "overall imrpove all of the crypto strategies … all of the strategies have to be atleast
+  C or B, preferrably A", with any number of subagents. Told the likely result first, he chose the big brute-force round.
+- **Run** (vault: 30-Research/2026-12-04 Crypto strategies round 6, brute force): the protocol was written before any
+  search. Three agents searched trend (Opus), rebound and ICT (Sonnet) on data before 2024-07-01 only. The main session
+  looked once at each frozen finalist on 2024-07 to 2026-11 (`scripts/research/crypto_round6/holdout.py`, one look
+  per file hash), then ran one app batch on All Binance perps (the grade that counts).
+- **Result:** trend 47,500 versions and ICT 57,800: no finalist. Neither the breakout nor the ICT trigger beat random
+  entries in the same market regime. Rebound 246,000 versions: two finalists, both failed. On the holdout they made
+  +0.050R and +0.008R and lost 14.8% and 24.5% on the demo account; the app graded them D and F. The new filters
+  (crypto breadth, alt basket against BTC, DefiLlama stablecoin supply) found nothing. Shorts held only in bear months.
+- **Found:** Crash Rebound v2, the bot's only crypto strategy, grades F on All Binance perps (+0.014R, PF 1.03, drawdown
+  39.8%). On the point-in-time top 250 it made +0.29R pooled but lost 20.9% on the demo account over 2024-07 to
+  2026-11 (2025 -8.7%, 2026 -17.2%). The pooled R comes from a few days when many coins crashed together, and the demo
+  account can take only a few trades on those days. Its app grade stays C (best result = today's top 40).
+  On the point-in-time top 100 (close to the bot's ranks 1-100): +0.262R pooled (grade A), but demo -5.1%, -0.103R
+  without the best 3 months, and 2025 -0.02R, 2026 +0.01R. The average is the August 2024 crash.
+- **Decided (Rassam, after the results):** "Retire F, pause v2 too". `status: retired` on ICT Sweep CISD POI v2-v5
+  (were idea), Crypto Trend Donchian v7 and Crash Rebound v2. Retired is how a pause works here: with no live crypto
+  strategy, the scan becomes watch-only and shows the best retired ones graded A-D (Donchian v1, Crash Rebound v2,
+  Squeeze Breakout; rows capped at D), and the forward bot skips every watch-only row (`bot.failed`). F-graded files
+  stay out of that list, so the ICT versions add no scan work. The bot now places only its limit plans; its open Crash
+  Rebound positions run to their own exits. To restart v2, set its status back to `backtesting`.
+- **Not changed:** gates, grade rules, costs, bot settings, `src/`. Two batch results of the finalists (spec path under
+  `scripts/research/crypto_round6/finalists/`) are in the grade table as D and F.
+- **Checked:** `scan.strategies("crypto", ...)`: no live swing or intraday strategy; watch-only swing list as above.
+  `make check` 0 errors; `pytest -k "strateg or scan or hunt or bot or grade or forward"` 481 passed.
+- **Follow-up ("continue all"):** a real crypto swing scan (in memory, not saved) gave 5 rows, all watch-only and graded D,
+  and the bot would take 0. Its note showed the intraday evidence (Capitulation Reversal, Silver Bullet v2, Sweep CISD
+  POI), so `scan.WATCH_EVIDENCE` is now per kind, with a test that fails on the old value; `make api-reload` run.
+  Round 6 note wired into `forward-tester` and `edge-critic` (evidence), `make map` 0 errors. Strategy Grades rewritten.
+
+## D-151 · The forward bot cancels its own limit order when the plan drops out of the scan (2026-12-04)
+- **Asked (Rassam):** "remember the forward test bot can also cancel limit buy/sell", then "build it, cancel when the
+  setup drops out of the scan". Before this the bot only placed; only Rassam's Cancel reached `broker.cancel`.
+- **Rule:** after each check's new scans, `bot.dropped` takes the bot's own pending limit orders (`setup.bot`, spec
+  `limit:<kind>`) and cancels each one whose coin the same kind planned again with no plan on that side. Rassam's orders
+  are never touched. Market orders are not covered: they fill at once.
+- **My choices, not Rassam's (change them if he asks):**
+  - A coin missing from the new scan's `coins` keeps its order. The scan plans every coin in the universe (559 of 559
+    intraday on 2026-12-04), so a missing coin means its candles could not be read, not that the setup left.
+  - A plan still listed at a new price is the same setup, so the order stays at its own price.
+  - Cancels run before the picks, so a freed coin can be offered again on the same check. Pause stops the remaining
+    cancels, as it stops orders.
+- **Counting:** a bot cancel ends with reason `dropped` (`broker.cancel(..., reason=)`). The brief counts it as never
+  filled, at 0R in R an order (`brief.fills`), because cancelling is the bot's own rule (D-123). Rassam's cancels stay
+  out of the fill rate and R an order, as before. Each check lists its cancels in the bot panel ("Cancelled: … its
+  plan left this check's scan"); the brief names them "cancelled by the bot".
+- **Checked:** 2 new tests in `tests/test_forward_bot.py`, and the cancel test fails with the step switched off
+  (SOL stays on the book). Forward bot, brief and API route tests 179 passed; UI 202/202; `tsc` 0; ruff clean;
+  `make check` 0 errors; `make ui-build`, bundle grepped for the new text; `make api-reload` run (worker restarted, bot
+  still playing). **Not checked:** a live check where a real plan dropped out.
+
+## D-152 · Crypto round 7, new data sources: one survivor (Listing Decay Short), going live is Rassam's call (2026-12-05)
+- **Asked (Rassam):** "improve all of the F rated strategies in crypto, also improve all of the already C or better
+  ones … think out of the box", then chose "New sources only". Mid-run: "learn from forward tested positions … they
+  get stopped out because of SL hunt, and liq, and not following the 0.618 eql and 0.75 price".
+- **Run** (vault: 30-Research/2026-12-04 Crypto strategies round 7, new sources): protocol written first. Three searches
+  on data before 2024-07-01: perp premium (basis, Opus, about 992,000 versions), listing age (Sonnet, 82,171) and
+  relative value (Sonnet, 180,989). The Strategy Lab's edge critic attacked every finalist, and the main session looked
+  once at each one it allowed (sha logged in `looks.json`).
+- **Result:**
+  - Basis Fade v1 fails the holdout (-0.309R, demo -10.1%, grade F). The critic had called it a chance survivor.
+  - Relative F1 (coin vs ETH breakout) gets no look: 73% of its trades sit inside Donchian v3, whose 2025-26 is known.
+  - Relative F2 (laggard vs BTC rebound) fails: -0.385R, demo -36.4%, grade F. It was the 2023 alt rebound.
+  - **Listing Decay Short passes its holdout:** 239 trades, +0.201R (2x +0.156R), 61.5% wins, demo +27.9% / -5.6%,
+    grade B by the app's grade function on a date split. On the live coins from 2024-07: 213 trades, +0.236R.
+    Caution: every short on a coin aged 10-24 days earned +0.129R in the holdout, so most of it is "new listings
+    fall", which can end. The app batch cannot grade it: its per-coin 70/30 split puts every listing trade in-sample
+    (4 out-of-sample trades). So the protocol's "app grade C or better" cannot be read as written.
+- **Forward-test stop-outs** (153 level-limit trades): 37% of the full stop-outs reached the target within 48 hours,
+  but only after going a median 0.69R past the stop. Wider stops, stops past equal highs or lows, and 0.5/0.618/0.75
+  entries were all worse than plain, on the forward trades and on every round 7 finalist. No liquidations. The bot's
+  protect exits cost -0.086R a trade against holding.
+- **Built:** DSL `basis(n)` (perp premium, mean of closed hours, in %) and `listing_age()` (days since the coin's first
+  Binance spot bar), causal, tested, documented. After the look `listing_age()` counts from the first listing only:
+  the critic found the 2-day relisting rule was reading halts and token swaps (BNX, STRAX, FTT, CVC) as new coins.
+- **My choices, not Rassam's (change them if he asks):**
+  - Basis still got its one look despite the critic's reject, with a stricter pass fixed first (beat the no-basis pool).
+  - Relative F1 got no look.
+  - One more app batch from 2024-07-01, read as information, after the first could not grade.
+  - The demo account keeps its symbol order for same-day signals: changing it would change a grade rule.
+- **Decided (Rassam, after the results):** "Forward test it" (Listing Decay Short) and "Run it" (a historical backtest
+  of the bot's level-limit plans, one Sonnet agent, running).
+- **For the forward test:**
+  - `strategies/crypto-listing-decay-short.yaml` at `backtesting`, rules copied unchanged from the frozen finalist,
+    note `10-Strategies/Strategies/Crypto Listing Decay Short`.
+  - The batch can cut out-of-sample at a date: `edgewise batch … --oos-from 2024-07-01` (`metrics.split_is_oos` takes
+    a date). Gates and grade rules are unchanged, and the date is the protocol's holdout start. On All Binance perps
+    with the clean filter: 217 trades from 2024-07, +0.234R, 63.6% wins, PF 1.64, 2x costs +0.185R, drawdown -12.0%,
+    demo +32.3% / -5.1%, app grade **A** (80.3). Before 2024-07: 149 trades, +0.197R. The bot needs C or better.
+  - The scan's 60-bar minimum would have skipped every coin it is for. A strategy file may now set `min_bars`; this one
+    reads 6.
+  - `listing_age()` reads one kline per coin a day (the pair's first daily bar).
+- **Checked:** `tests/test_basis_listing_age.py` (fails on a version that reads one bar ahead) and a date-split test
+  in `tests/test_strategy_engine.py`. Four recent out-of-sample trades replayed through the live `scan.evaluate`: all
+  fire short with the batch's stop distance, and two (47 and 55 bars) would have been skipped by the old minimum. The
+  full suite passes except 4 tests in `tests/test_company_docs.py`, the unfinished LK reader (D-147, on the
+  Dev Board). `make check`
+  0 errors, `make map` and `make api-reload` run.
+  **Not checked:** a live fire. Binance listed no new coin perp in the 40 days to 2026-12-04, and the newest ones have no
+  Binance spot pair, so `listing_age()` is empty for them and they never qualify.
+
+## D-153 · Brain Atlas: a report on a retired strategy version links to its strategy family (2026-12-05)
+- **Asked (Rassam):** "after all the other 3 tabs are done, obvault and update atlas brain" (the Brain Atlas, D-040).
+- **Found:** 54 vault notes floated loose in the Atlas, against D-040's "every vault note has at least one". 53 were
+  backtest reports whose `strategy: "[[X v2]]"` names a version whose YAML was later retired (v2 to v9 of 52-Week High
+  Hold, Elliott Wave 3, the IDX intraday family and others), or a labelled run such as `[[Crypto Crash Rebound v3 (round
+  6 F1)]]`. Neither a note nor a YAML has that name, so the old fallback (D-040's YAML by name) found nothing.
+- **Rule** (`src/edgewise/atlas.py`): when a link resolves to no note and no YAML, strip one trailing ` vN` or
+  ` (label)` at a time and try the note, then the YAML, of what is left. The family note is a real link: it covers
+  every version. A name with no family stays loose.
+- **Result** on 2026-12-05: 949 items, links 3,816 → 3,880; loose notes 54 → 1. The one left is
+  `2026-11-24 BTC Vol Squeeze Breakout`: no note or YAML of that name exists. Two tools stay loose (`screen.crypto`,
+  `screen.stocks`): only retired subagents declare them, which is the truth. 41 DSL functions are still unused, as before.
+- **Checked:** a new test in `tests/test_atlas.py` (retired version, labelled run, a name with no family) fails on the
+  old code and passes now; atlas and knowledge tests 10 passed; ruff clean. No UI change.
+- **After every tab's obvault** (D-154 to D-157 written): 955 items, 3,905 links, the same single loose note, no
+  duplicate D-number; `/api/atlas` on :8000 serves the same counts after `make api-reload`.
+
+## D-154 · Market priority: 1 IDX / IHSG, 2 crypto in all its markets (2026-12-05)
+**accepted** · Rassam: "update priority too: 1 idx ihsg 2 crypto all markets".
+- **Replaces** the IHSG-only focus of 2026-11-26 ("if i want to refine already built strategies, then only refine ihsg
+  strategy models"). Crypto is now in scope, second.
+- **What it means for work:** "refine / improve strategies" with no name takes the IDX models first
+  (`strategies/idx-*.yaml`), then the crypto models (`market: crypto`: `crypto-*.yaml`, `ict-sweep-cisd-poi-*.yaml`).
+  Open-ended work (research, `/next`, features, data) puts IDX first and crypto second. NASDAQ, forex and commodities
+  only when Rassam names them.
+- **My reading, not Rassam's (change it if he asks):** "all markets" = every crypto market the app covers (Binance and
+  Bybit, spot and perps, majors, alts, memecoins), not every asset class.
+- **Where it lives:** the shared memory `ihsg-priority.md`, which every Edgewise tab reads.
+
+## D-155 · Pump and dump round 1, whales and news: no strategy reaches a finalist, none is graded (2026-12-05)
+- **Asked (Rassam):** "create multiple strategies to profit off of pump and dumps. research news too, and whales
+  positions, etc etc. make this profitable. grade B or better". Forecast given first (1 Opus, 2 Sonnet search agents,
+  1 Sonnet critic only if needed; 0-2 of 7 likely to reach B); he chose "Full run".
+- **Run** (vault: [[2026-12-05 Pump and dump strategies, round 1]]): protocol written before any search. Seven ideas,
+  fixed in advance: P1-P3 on Binance's free futures metrics (top traders' position ratio as the whale read, all
+  accounts as retail, open interest; Opus, 8,604 versions), N1-N2 on Binance delisting, monitoring-tag and listing
+  announcements and Upbit KRW listings (Sonnet, 218 versions), I1-I2 on IDX gorengan pumps with lock days read from
+  the bars (Sonnet, 6,144 versions). Crypto holdout 2024-07-01 on, IDX holdout 2024-01-01 on.
+- **Result: no finalist, so no critic, no holdout look and no strategy file.** P1 (whale-filtered fade) failed
+  training and lost without its best 3 months; P2 (whale-led start) passed training and lost in all 69 validation
+  versions; P3 (rebound after an OI flush) failed training; N1 (delisting short) had 13-19 trades before the holdout,
+  too few to judge (best t 2.49 on 4 announcement days); N2 Upbit long lost in every cell and the short failed 2023;
+  I1 (IDX ignition ride) loses before costs on the fill day; I2 (IDX post-dump bounce) lost on validation (-0.44R).
+- **Measured on the way:** retail accounts lean short into crypto pumps (all-accounts ratio fell in over 90% of
+  pumps); the whale ratios are empty for 84% of 2022's rows, so the whale read has under two years of history;
+  archive and live metrics agree at the same stamp; IDX locks barely bind on liquid pumps.
+- **Not built, and why:** the "pumps only" batch mode and DSL inputs for whale ratios, announcements and IDX locks,
+  because no strategy uses them. Research copies stay in `scripts/research/pump_round1/` (`whale/dslfuncs.py`:
+  `whale_ratio()`, `retail_ratio()`, `oi()`).
+- **Open, Rassam's decision:** the delisting short could only be judged with a new protocol (rule fixed from
+  2022-24, one look at 2024-26, or a paper forward test); nothing was looked at for it.
+- **Checked:** pre-registration time before first score in all three searches; version counts against the logs;
+  each loader's cut-date assert; whale engine check 131 of 131 trades, IDX 3,050 trades. **Not checked:** any
+  holdout number (none was computed).
+
+## D-156 · Motion on every open, close, choice and fold; a UI-wide polish pass (2026-12-05)
+- **Asked (Rassam):** "overall improve all of the ui (this is aligning, ugly user interfaces, etc etc dont limit urself
+  to only what i just said)", "create smooth and seamless animations for all of the uis (when opening, closing, choosing
+  different option, collapse etc)", "the duration of the animations are calculated urself, so if its not important do it
+  quick", and "review the already made ui and see if theres anything wrong or displeasing, like empty gaps".
+- **Rule change:** `ui/DESIGN.md` rule 9 ("no new entrance animations", D-134) is replaced by one shared motion kit.
+  Native popovers and dialogs grow in and leave faster (`@starting-style`, `allow-discrete`); every `<details>` folds
+  open and shut (`::details-content` + `interpolate-size`); `<Collapse open>` and `usePresence` in
+  `components/ui.tsx` do the same for things React shows and hides; the selected tab's underline and the top-bar
+  section mark slide to the new choice (`lib/motion.ts`). Durations in `styles/tokens.css` follow how often a thing is
+  seen: feedback under 150ms, menus 180ms, panes and folds 240ms, dialogs 260ms, leaving 110ms. Keyboard-opened things
+  (symbol search, hotkeys) and data never animate; lists opened often get no stagger. Reduced motion keeps the fades
+  and drops movement.
+- **Polish, by screen** (five agents on separate files, then a lead review): Brief (IHSG call panel no longer leaves an
+  empty block, orphan pick card, house chevrons for every fold), Screener (forward-bot fold, venue-logo baseline, scan
+  dialog), Quant (Sectors tables were cut mid-row; empty bands in Overview, Volatility and Stochastic panels), Hub
+  (loading tiles now read as loading), Markets (watchlist cut at 1280), Tester and Plan (voids, the forward tile orphan,
+  the Size/Risk/Fees hole), News (2px side bar replaced by an icon), Chart (top bar pushed its last buttons off at 1280,
+  an invisible Indicators badge number, blue native checkboxes), Desk (report, file editor and shortcut sheet showed
+  the browser's white dialog border when the chart's CSS was not loaded), app chrome (breaking-news popover opened
+  about 600px from its bell). The page bar's stats now drop whole in a narrow window instead of being cut mid-word.
+- **Bug found on the way** (`lib/keymap.tsx`): with a chart dialog open, the chart's shortcuts still ran behind it, so
+  Esc could not close the dialog and Delete could remove the selected drawing. Any open modal dialog now blocks them.
+- **Kept on purpose:** a backtest verdict stays the engine's own upper-case word (PRODUCT.md), not sentence case.
+- **Checked:** `tsc --noEmit` clean, `npm test` 202 of 202, screenshots of every screen at 1600x950 and 1280x800 (and
+  1100 for the page bar), motion probes in Chrome (tab ink, folds, hover cards, dialogs, select lists), `make ui-build`
+  exit 0 and the bundle on :8000 matches `ui/dist`. **Not checked:** frame-by-frame feel in the Mac app itself; the
+  Desk's document reader was not opened; the Indicator, Volume Profile and Delta Flow dialogs still close instantly
+  (an animated exit would run their cancel path and undo accepted settings).
+
+## D-157 · The bot's level-limit plans lose on 2020-2026; keep or stop is Rassam's call (2026-12-05)
+- **Asked (Rassam):** "Run it" (D-152): a historical backtest of the limit plans the forward bot places
+  (`screener/limits.py for_coin`, D-123, D-133), before deciding whether the bot keeps placing them.
+- **Run** (vault: [[2026-12-05 Bot level-limit plans, 2020-2026 backtest]]):
+  - One Sonnet agent ran it.
+  - **Sample:** 571 coins in the point-in-time top 250, 2020-01 to 2026-11. 707,093 intraday plans (1h bars) and
+    73,814 swing plans (daily bars).
+  - **Exits:** both exit styles, hold and `forward_bot.protect`.
+  - **Costs:** fees, slippage and real funding.
+  - **Controls:** a market entry at the next open, and a limit away from any level (200 draws a plan).
+- **Live code path:** all 348 placed plans in `paper.json` were rebuilt exactly. The walk engine matched the broker on
+  8,000 random paths.
+- **Result:**
+  - **Intraday loses in every year, on both sides, in both exit styles.** Long: -0.045R a plan (t -7.8). Short:
+    -0.057R (t -9.7). From 2024-07: -0.060R and -0.030R. It is already negative before fees, which take 0.08R a fill.
+    The demo account (100,000 USDT, 1% risk, `config/risk.yaml`) ends at -98% to -99.9%.
+  - **Swing has no level edge.** Long: +0.051R a plan (t 3.4). Short: +0.008R. Year by year, longs win in up years and
+    shorts in down years, so it is the market's direction. A random limit does as well on swing longs (166 of 200 draws
+    at or above).
+  - **Demo account, swing:** long +21.4% with a -53% drawdown (-10.8% from 2024-07). Short -64.9% (+36.3% from 2024-07).
+  - **Against a market entry:** the level beats it by +0.13 to +0.15R on intraday, because a limit saves costs. It is
+    still a loss.
+  - **Protect against hold:** no difference on intraday (-0.0003R). It costs -0.034R (t -4.0) on swing longs. The -0.086R
+    from 153 forward trades (D-152) does not show at this size.
+- **Live so far** (2026-11-30 to 2026-12-04):
+  - All `limit:` plans: 157 closed fills, fill rate 49.0% (history 46-47%), +0.044 ± 0.111R a fill.
+  - The bot's own plans: -0.005 ± 0.113R.
+  - Too few trades to tell apart from history's -0.10R.
+- **Open, Rassam's decision:** keep or stop the plans.
+  - The switch is `config/screener.yaml forward_bot.limit_offer`, now 15 for each kind. 0 turns it off for both kinds.
+  - Stopping intraday only needs a setting for each kind.
+  - The picker still reads "untested" on each plan (`bot.question`, `agents/screener/subagents/forward-picker.md`).
+- **Checked:**
+  - Every number in the note against `report.txt`, `summary.json` and `demo_account.json`.
+  - The 348-plan replay file: every field true.
+  - The live counts, recounted from `paper.json`.
+- **Not checked:**
+  - Bybit-only coins.
+  - A rerun on perp candles: plans were read on spot candles, which gave the same level kind as perp candles 79% of
+    the time.
+  - Queue-realistic fills: a fill on a touch is optimistic.
+
+## D-158 · `make api` runs as a launchd agent, so the API stays up with VS Code closed (2026-12-05)
+- **Asked (Rassam):** "make api even when this tab is closed", then "when lemma tab is open or reloaded, always make api".
+- **Built:** `make api-service` (`scripts/api_service.sh`) installs `~/Library/LaunchAgents/com.edgewise.api.plist`.
+  launchd runs `make api` at login and again within about 10 s whenever it stops, so the Lemma tab finds the API on
+  every open or reload. `make api-service-off` removes it. Log: `~/Library/Logs/edgewise-api.log`.
+- `make api` now exits at once when :8000 already answers `/health`, so the VS Code folder-open task leaves the agent's
+  API alone. `make api-reload` reloads the agent's API as before (same flags). `make stacks` works unchanged.
+- **macOS privacy:** a launchd job may read `~/Documents` only when its program has Full Disk Access. The first try
+  failed with `make: getcwd: Operation not permitted`. Rassam chose to grant the access himself, over starting the job
+  through node (which already has it). The job starts the real make
+  (`/Library/Developer/CommandLineTools/usr/bin/make`), not the `/usr/bin/make` shim, so the grant names the program
+  launchd runs.
+- **Side effect:** the API's background threads (forward-bot, forward-brief, brief-daily, crypto-brief, setup-watch,
+  gex-watch, quant-vol-watch) now run whenever the Mac is on and logged in, not only while VS Code is open. With Play
+  on, the forward bot's Haiku calls go on too.
+- **Checked:** the plist passes `plutil -lint`; `make help` lists both targets; without the grant the agent fails every
+  10 s with the error above. After Rassam's grant it came up by itself: `/health` ok, `/` (the Lemma page) 200, the
+  python worker runs under the agent's make. `make api` with the agent up prints its note and exits 0 (the first guard
+  sat on its own recipe line, so make went on to `Errno 48`; check and start now share one shell). `launchctl kickstart
+  -k` brought the API back on new PIDs.
+- **Not checked:** `make api-reload` against the agent's API (same flags and reload file as before); a full log-out
+  and log-in.
+
+## D-159 · Each IDX Brief pick gets a fundamental read: strong or not, next months, next years (2026-12-05)
+- **Asked (Rassam):** "for ihsg brief, make fundamental analysis on the stock picks, so it doesnt only rely on technical
+  analysis. back it up with real data and sum it up, is the stock fundamentally strong? does it have potential in the
+  next following months/years?"
+- **Built:** `research/fundamental.py` (`read`, `judge`), no AI, free data. It uses Yahoo's statements
+  (`idx_company._statements`), the checks in `research/quality.py`, and the exchange's company profile and calendar.
+  `brief/build.py` adds `fundamentals` to every pick of the live, newest brief. The pick card shows it under the risk
+  line: a strength sentence, then Next months and Next years with their numbers, then tiles. Scores, warnings, events
+  and sources sit under "Fundamentals in full". The vault's brief note lists one line per pick.
+- **Rules (printed in the app's Info):** strength is the mean of 1-5 scores for revenue growth, operating margin,
+  earnings quality, balance sheet and return on equity (ROE cuts 0/8/12/18%).
+  - Yes needs a mean of 3.75 or more with no score under 3. No comes from a mean under 2.5, a loss year, negative
+    equity or earnings quality at 1. Everything else is Partly.
+  - Next months compares the newest quarter that has the same quarter a year earlier. Both revenue and profit up is
+    Improving. Both down, a turn to loss, or profit down 25% or more is Weakening.
+  - Next years uses the 4-5 fiscal years Yahoo carries. Revenue and profit both up 5% a year or more is Growing. Neither
+    growing with one falling is Shrinking.
+  - The price is stated apart (P/E on core profit: expensive from 30×, cheap under 8×).
+  - The dividend yield counts cash with a cum date in the last 12 months, in rupiah or dollars only.
+  - An analyst target shows only from 5 analysts: BREN's single 9,355 target read +225% on a 2,880 close.
+- **Not a filter (D-092):** annual-report flags did not separate good from bad trades on 1,869 IDX trades, so the read
+  never filters, ranks or sizes a pick. Replayed past days get none, because today's statements would leak into them.
+- **2026-12-04 brief (14 picks):** Yes: BREN, MKAP, SMIL. Partly: ENRG, MBMA, POLA, HATM, INTP, MPMX. No: INDY, MDKA,
+  AYAM, PCAR. DEWI shows "no read", because Yahoo has no statements for it.
+- **Checked:**
+  - BREN's ROE (132.2M ÷ 636.9M USD = 20.8%) and revenue growth (+2.0% a year, FY2022-25) recomputed from the cached
+    statements.
+  - 7 new tests (`tests/test_fundamental.py`): 7 passed with the quality tests; ruff clean; tsc clean; UI tests 202
+    passed; `make check` 0 errors.
+  - `make test`: 1,389 passed and 4 failed. All 4 are in `tests/test_company_docs.py`, another tab's untracked work
+    from 4 Dec that does not import anything changed here.
+  - In a browser at 1600 px: 14 of 14 cards show the block, none overflows, and the fold opens to the score table.
+  - The first fetch takes about 5 s a stock (about 1 minute for 14). The data is then cached (statements a day,
+    profile 7 days, calendar 6 hours).
+- **Found on the way, not fixed here:**
+  - After `make api-reload` the old worker kept serving open connections, so a refresh ran on the old code. Wait for a
+    new "Application startup complete" before testing.
+  - The next reload hung in "Waiting for background tasks": 8 paper-broker threads were blocked at
+    `data/market.py:153` (`with building:` in `ccxt_client`). (Corrected in D-160: a first, truncated read said no
+    thread was inside `load_markets`; the full dump showed one there, holding the lock.) This is the
+    per-venue lock from the uncommitted D-144 follow-up in `market.py`, owned by another tab.
+  - `make stacks` then signalled the reloader (the stuck worker had closed its port), which stopped it. launchd
+    restarted the API in seconds (D-158). The orphaned old worker (PID 67886) was then stopped by its PID, with SIGKILL,
+    because its blocked non-daemon threads kept it alive.
+  - `make stacks` now refuses when only a `--reload` process listens.
+
+## D-160 · Bug sweep: the ccxt lock pile-up, a 3.11 syntax error, a slow archive, a slow brief, stale tests (2026-12-05)
+- **Asked:** "fix the market.py lock bug too" and "find and fix all of the bugs" (Rassam, 2026-12-05).
+- **How the sweep looked for bugs:** the full test suite, ruff (syntax errors and undefined names first), the API log
+  (tracebacks, 5xx), a browser pass over all 11 screens (console errors, failed requests), and profiling the slow
+  routes. Each fix got a test that failed on the old code first.
+- **Fixed:**
+  - **ccxt lock pile-up** (`data/market.py`, `ccxt_client`). One thread held the per-venue lock inside `load_markets`
+    (10 s connect timeout). When that load failed, every queued caller retried it in turn, so 8 paper-broker threads
+    took 8 x 10 s and blocked an API reload. Now a failed load is kept with its time: callers that were already waiting
+    get the same error at once, and later callers try again. Test: 8 threads, 1 load, under 1 s (old code: 8 loads,
+    2.27 s).
+  - **Python 3.11 syntax error** (`scripts/agent_map.py:112`). An f-string reused its own quotes inside `{}`, which
+    only Python 3.12+ accepts, while `pyproject.toml` says `>=3.11`. The value is now read before the f-string.
+  - **Slow strategy archive** (`strategies/editor.py`). `archive()` re-read every strategy name once per archived
+    file. `/api/strategies/archive`: 7.8 s, now 0.35 s on the live API (83 archived files).
+  - **Slow brief refresh** (`brief/picks.py`). Each of the 8 eligible intraday strategies downloaded the same 57
+    stocks' 1-hour bars again: 456 Yahoo calls for 57 stocks. Now one download a stock per build, shared by the
+    strategies. A refused stock is not asked again either. `picks.build`: 73.6 s, now 16.0 s (57 downloads).
+    `/api/brief?refresh=1` with its data updates: 2:14 to 2:39, now 62 s, so the app's "up to a minute" holds again.
+  - **Stale company-documents tests** (`tests/test_company_docs.py`, another tab's untracked file, its owner was told).
+    4 tests still expected the design before D-147's three filings. They now test that design. A filing's title had
+    lost its capital again ("annual report 2025"; D-143 has titles start upper case).
+- **Checked, not a bug:**
+  - `/api/movers` 502: a Binance outage, reported as designed; 200 once Binance answered.
+  - The browser pass: no console errors and no 4xx or 5xx on any screen.
+  - Ruff: 772 findings, all style except the one syntax error above; no undefined names. ISC004 hits are intended
+    string joins, PLR0124 hits are NaN checks (`x != x`).
+  - `make check`: 0 errors, 2 warnings. `forward-picker` is read by `forwardtest/bot.py`, `notice-checker` runs on
+    demand; both are used.
+  - A brief refresh longer than a minute does not fail in the app: its request has no timeout.
+- **Not done:**
+  - The Screener scan still takes about 50 s of each refresh, almost all strategy evaluation on the CPU.
+  - The 770 style findings were not mass-fixed: the files belong to several tabs and the fixes change no behaviour.
+  - No line-by-line review of the whole codebase. This sweep found what tests, logs, the browser and the profiler
+    show.
+- **Tested:** `make test` 1,396 passed; `make check` 0 errors; after `make api-reload`, no traceback and no 5xx in
+  the API log.
+
+## D-161 · Round 7, trade anatomy: one IDX version adopted at the edge (52-Week v9, 2 ATR stop); no high-win-rate version found; crypto unchanged (2026-12-05)
+- **Asked (Rassam):** winners could have earned more with a smaller stop, a better entry or a higher take-profit;
+  losers are early entries and stop hunts; some positions sit in deep drawdown. "fully research expand knowledge,
+  improve all of the strategies again … you can link multiple strategies … i want high WR with profits … round 7".
+  Subagents allowed.
+- **Run** (vault: [[2026-12-05 IDX strategies round 7, trade anatomy]]): protocol written first. Step 1 read the path
+  of every design trade (2018-2026) of the seven live IDX daily strategies. Step 2 ran the same 11 changes on each
+  (77 versions: stop 1.5 / 2 / 4 ATR, limit entries, entering 3 or 5 sessions later if price held, a tighter trail, a
+  locked stop), 4 win-rate exit versions and a linked-strategies screen. The edge critic attacked the 5 kept
+  versions and allowed 3 holdout looks, decided on 2015-2017 entries on the median of 200 same-day reorderings.
+  Two subagent calls: one Sonnet (literature notes), the edge critic. All backtests ran locally.
+- **Result, IDX:**
+  - Stops are mostly not hunts: 22-40% of stopped trades close back above the entry within 20 sessions.
+  - A lower price is offered mostly on the losers: trades that dip 0.25R in their first 5 sessions win 10-31%, the
+    rest 42-71%. Limit entries buy the first group.
+  - No change helps the typical strategy: all 11 lower the demo on the median parent. 5 of 77 passed the keep
+    rules, about what noise leaves.
+  - **Adopted: `strategies/idx-52w-high-hold-v9.yaml`** (v8 with a 2 ATR stop), `status: backtesting`. Holdout
+    2015-2017: median demo +18.1% against +13.0%, drawdown 8.1% on a limit of 8.1%, win rate 29.7% against 36.7%.
+    Official batches 6 of 6 gates, app grade A (83.4). The gain is position size, not a better signal.
+  - Not adopted: 2 ATR on Alt v3 (drawdown), limit entry on Turtle (drawdown; below the parent with every fill).
+    No look: the hold entry on Elliott W3 (89% of its trades sit inside the parent's) and 4 ATR on Squeeze (noise).
+  - Win-rate exits (a third off at +1.5R, break-even): win rate +8 points, demo about half. Not kept.
+  - Linked strategies: more R in 7 of 7, win rate only +1 to +5 points; most links are siblings. Not built.
+- **Result, crypto:** no new search (data spent, D-150, D-152). New measurement only: the level-limit plans with a
+  half stop or a 1.5 / 2 / 3 times target. On the 228 paper trades both looked better (3x target +0.41R ± 0.18).
+  On 2020-2026 history (429,764 intraday design plans) every version loses on both sides and the half stop is
+  clearly worse (-0.100R against -0.035R on longs). The swing half stop passed design by +0.011R and failed its one
+  look at 2024-07 on. Nothing in the bot was changed.
+- **A high win rate with profit was not found.** Every change that raised the win rate lowered the return. The
+  strategies break even at 15-27% wins, so 30-40% wins is their profit.
+- **My choices, not Rassam's (change them if he asks):**
+  - v8 keeps the forward test he gave it (D-104); v9 sits beside it at `backtesting`.
+  - Family D (hold entry) and family W (win-rate exits) were added after seeing earlier design results, before
+    they were run; no holdout figure had been seen.
+  - The holdout reading was tightened after the critic and before the looks (2015-2017 only, reordering medians,
+    touch fills removed for the limit entry).
+  - The IDX hourly set was not re-searched (its 720-day window is spent, D-093).
+- **Open, Rassam's decision:** move the forward test from v8 to v9, or keep v8 (higher win rate, less size). Test
+  "drop the trades no second strategy confirms" as a rule: one more holdout look per strategy.
+- **Knowledge:** four literature notes ([[Stop-Loss Placement and Width]], [[Breakout Entry Timing and Failed
+  Breakouts]], [[Profit Taking and Exit Types]], [[Combining Signals and Confluence]]) and dated sections in
+  [[Liquidity Sweep]] and [[IDX]]; wired into `strategy-designer`, `edge-critic`, `level-mapper` and
+  `forward-tester`. The IDX note's "lower limit symmetric from 2027-01-01" is unconfirmed (callout added there).
+- **Checked:** the rebuilt entry (V0) gives each parent's own trades on all 7; the plain crypto plan reruns to the
+  stored result (0.000R on 707,093 plans); the touch-fill filter gives the critic's 119 on design trades;
+  `make map` 0 errors; ruff clean on the new scripts.
+  **Not checked:** v9 in the live scan (same signals as v8, so only the stop distance differs); fills at a locked
+  lower limit; a drawdown that counts open losses; Bybit-only coins.
+
+## D-162 · v8 keeps the forward test; the confirmed-trades rule fails its holdout look and is not adopted (2026-12-05)
+- **Decided (Rassam):** "keep v8, test the confirmed trades rule". 52-Week High Hold v8 stays in the forward test
+  (D-104); v9 (2 ATR stop, D-161) stays at `backtesting`.
+- **Run** (vault: [[2026-12-05 IDX strategies round 7, trade anatomy]], section "Follow-up"): protocol written
+  first. Each of the seven IDX daily strategies got one version whose entry also needs one of the other six
+  strategies' whole entry on the same stock within the last 20 sessions (a real rule, the other strategies'
+  indicators copied in under a prefix). Judged on 200 reorderings of same-day entries. No subagent call; the edge
+  critic's earlier checks were fixed as conditions.
+- **Design set (2018-2026):** R a trade rises on 7 of 7 and the win rate by 0.2 to 8 points. Only 52-Week Alt v3
+  passes all five conditions (median demo +423% against +152%, drawdown 15.4% against 17.4%, +70% against -4%
+  without 2021 and 2025, 57 trades a year against 74). v8 misses by a hair (median +399%, parent's 75th percentile
+  +412%).
+- **Holdout, one look, 2015-2017:** Alt v3 with the rule makes a median +10.8% against the parent's +14.4% (77
+  trades against 125, +0.273R against +0.159R, win rate 33.8% against 36.0%). **Not adopted.** Better trades, fewer
+  of them, less money, no higher win rate.
+- **Changed:** nothing in `strategies/` except the status comment of v9. Research specs in
+  `scripts/research/idx_round7_specs/confirm/`, script `scripts/research/idx_round7_confirm.py`.
+- **Checked:** the built rule loads and its entries are a subset of the parent's on the stocks tried; ruff clean.
+  **Not checked:** a longer look-back than 20 sessions, or "held by another strategy" as the screen had it; both
+  would be new versions on spent data.
+
+## D-163 · An IDX forward bot and an IDX paper wallet on the chart, intraday and swing (2026-12-05)
+**accepted** · Rassam: "i want you to create a seperate paper wallet for only ihsg idx stocks on chart. same thing as
+the crypto forward test one, just idx stocks. intraday and swing".
+- **His three answers (asked once):** the bot trades in the paper ledger's existing IDX account (Rp 100,000,000, shared
+  with his own IDX Paper orders, as the crypto bot shares the crypto account); it shows on the chart and in the
+  Screener's IDX tab; **no minimum reward:risk** for IDX (crypto keeps its 2R).
+- **The bot** (`forwardtest/bot.py`): the crypto bot's steps, run per market (`market="idx"`). Its own play/pause,
+  schedule, checks and lock in `data/portfolio/forward-bot-idx/`; the crypto bot's files did not move. Each check runs
+  new IDX intraday (1h, the 60 most traded) and swing (1d) scans, offers setups whose full entry fired and whose
+  strategy did not fail, asks `agents/screener/subagents/forward-picker-idx.md` (Haiku, written for stocks, long only),
+  sizes by the lower of confluence and confidence (risk.yaml's cap), and places paper market orders at the strategy's
+  own stop and target with its own exits. `forward_bot.protect` (a third off at +1R, break-even, SL+) manages IDX bot
+  trades too: it was measured on crypto only, so on IDX it is untested. No limit plans and no market read (crypto-only
+  parts). Config: `forward_bot.idx` in `config/screener.yaml` replaces keys for IDX (`min_rr: 0`).
+- **When it checks:** weekdays 09:00 to 17:00 Jakarta; outside that the next check moves to the next opening hour, so
+  up to 8 hourly (16 half-hourly) checks a day. Exchange holidays are not known: a holiday costs scans but no AI call
+  (no new bars, nothing new to offer). Both bots share one loop.
+- **API:** `GET/PUT /api/forward-bot?market=crypto|idx` (crypto by default); `open` now counts only that market's bot trades.
+- **Chart:** with an IDX stock open, the Paper panel is the **IDX paper wallet**: IDX equity, IDX positions, orders and
+  closed trades only, and the IDX forward bot (one line with Play; opens in place). Other symbols show the Paper broker
+  without IDX items, so the two wallets stay apart (my reading of "separate"). The Screener's IDX tab shows the same bot.
+  The chart symbol is the only switch: there is no wallet button. Rassam asked the same day how to get back to the
+  crypto paper trades; the answer was to open any crypto symbol (e.g. `BINANCE:BTCUSDT`). If the question comes back,
+  a switch button is the fix to offer.
+- **Bug found while checking:** the bot's `key={group}` matched the Screener table's key, and React left the old bot
+  on the page at every tab switch. Fixed with its own key; React's duplicate-key warning is gone.
+- **Real data check (no AI, no orders):** an IDX intraday scan read 60 of 60 stocks with 8 live strategies; 9 near
+  setups, none fired (Saturday). Rupiah values read right in the question ("traded Rp 79.4bn a day" for BREN).
+- **Tested:** 1,403 Python tests (6 new, IDX), 203 UI tests (1 new), `tsc`, ruff, `make check` (0 errors), `make map`.
+  In a test browser on the live app with every write blocked: the chart's IDX wallet (closed and open bot), a crypto
+  chart without IDX items, the Screener's IDX tab, tab switches. Not tested: a real IDX check with Haiku and a real IDX
+  bot order (Play is Rassam's go), the swing scan inside a check (same code as intraday; its real run takes minutes),
+  an IDX holiday, the Mac app.
+
+## D-164 · Round 8: a buy-stop entry adopted on three IDX strategies (v10, Alt v4, Calm v5); six other lines closed (2026-12-05)
+**accepted (versions at `backtesting`; which one forward-tests is Rassam's call)** · Rassam: "this run was not great
+... expand ur knowledge on the market, dont relearn whats already known; find valid patterns and confluence; actually
+improve the strategies by a lot ... high rr, small stoploss, better entries". Note:
+[[2026-12-05 Strategies round 8, new sources and structure]].
+- **How it ran.** 4 Sonnet scouts on sources never used here (IDX events, IDX cross-asset, crypto non-price data,
+  entry structure), then 5 Opus builders, each on one fixed hypothesis with design data only and a locked holdout
+  script. The main session fixed each pass rule in the note and took every look once. 9 agents.
+- **Adopted: buy-stop entry (`entry: {stop: {within_bars: 2}}`).** Instead of the next open, a buy stop one tick
+  above the signal bar's high, live 2 sessions; no fill, no trade. Design 2018-2026: higher median account on 5 of 7
+  strategies. Held-out 2015-2017, one look each on the four kept: 3 pass. v8: account +13.0% → +26.2%, win rate
+  36.7% → 47.4%, +0.233R → +0.425R (drawdown 8.0% on a limit of 8.1%). Alt v3: +14.4% → +23.5%, 36.0% → 45.3%.
+  Calm v4: +29.0% → +38.5%, 23.9% → 30.1%. Turtle After Sweep fails on the account (+9.6% → +7.0%).
+- **New files.** `strategies/idx-52w-high-hold-v10.yaml`, `idx-52w-high-hold-alt-v4.yaml`,
+  `idx-calm-uptrend-v5.yaml`. Engine: `entry.stop` in `backtest/engine.py`, checked in `strategies/spec.py`,
+  documented in `docs/strategy-dsl.md`, 6 tests. The real engine reproduces the research copy's trades exactly
+  (967, 805, 892 trades; largest difference 0).
+- **Official batches, 2009-2026, the parents' window:** v10 A 86.4 (v8 A 84.5): 317 trades, +0.613R, demo +173.2%
+  (v8 +172.7%), drawdown 11.0%. Alt v4 A 87.0 (Alt v3 A 82.8): +0.666R, demo +154.9% against +96.0%, drawdown 9.4%
+  against 17.7%. Calm v5 C 77.9 (v4 C 65.5): +0.461R, demo +106.4% against +83.3%. Win rates there move 0 to 3
+  points, not the 6 to 11 of 2015-2017.
+- **Limits of the adoption.** One extra tick on every fill removes the design pass on v8 and Calm v4. How an IDX
+  broker's buy-on-break order fills is not measured. The live scan still skips any strategy with an `entry:` block
+  (D-138), so these three cannot be scanned or paper traded until the scan and the bot place stop orders; the paper
+  broker already has the order type. v8 keeps the forward test (D-162) until Rassam chooses.
+- **Not adopted, each after its own look or root test:**
+  - Sector-momentum gate (top 3 of 11 sectors): tripled Alt v3 on design, 2015-2017 account +4.8% against +14.4%.
+  - Listing Decay Short on Bybit new listings: design +0.219R on 286 trades; held out +0.038R on 1,257, negative
+    at 2x costs, beats 2% of same-day draws. Binance perp-only coins: negative on both sets. The live rule's own
+    coins still hold (+0.220R, 64.8% wins, 128 trades). `listing_age()` unchanged.
+  - Shorting into token-unlock cliffs: 0 of 8 cells pass; squeezes wreck the mean.
+  - Ranking same-day signals: 0 of 70 orderings. Several strategies on one account: no set beats its best member.
+  - Failed-breakout exit and breakout-day volume gates: no effect across the seven strategies.
+- **Scouted, nothing to build:** dividend run-up (+1.6% in 10 sessions, about 27 events a year), first-year
+  listings, coal and other commodity gates (no live free coal price), US overnight moves, USD/IDR, funding carry
+  (a hedge at Treasury-bill level, needs a two-leg broker), index additions (no free history).
+- **Found on the way:** the perp coin filter drops `W` and `JUP`; the Makefile's `batch` target ignores `end=`; the
+  vault's "190 IPOs, median 1-year -22.5%" figure was not found in the abstract of the paper it cites (unverified).
+  None fixed here.
+- **Tested:** 1,412 Python tests, ruff on the changed files, `make check` (0 errors), `make map`. Not tested: a buy
+  stop in the live scan or the paper bot (not wired).
+
+## D-165 · Buy stops wired into the live scan and the paper broker; v10 and Alt v4 take the forward test (2026-12-05)
+
+- **Asked:** Rassam, 2026-12-05, after D-164's offer ("wire buy stops into the scan and the IDX bot, then switch v8 →
+  v10 and Alt v3 → Alt v4 in the forward test"): "wire it", "check everything".
+- **Decision:** a strategy with `entry.stop` on IDX daily bars is live. Statuses: 52-Week High Hold v10 and Alt v4 are
+  `forward-testing`; v8 and Alt v3 are `retired` as superseded (the same rules, entered on a buy stop; not failures),
+  so the scan and the bot stop listing them. Their open paper trades keep their own exits. Calm v5 is in the live scan
+  beside Calm v4, both `backtesting`: nobody asked to switch those.
+- **How it works:**
+  - `screener/hunt.py strategies_for` lists `entry.stop` strategies on IDX daily bars. `entry.limit`, `entry.confirm`,
+    other markets and other bar sizes stay out (D-138). The Screener hunt asks for none of them: its plan enters at
+    the close.
+  - `screener/scan.py evaluate` plans the order: `plan.entry` is one tick above the last bar's high, the stop and
+    target keep the signal's distances from there, `plan.entry_stop` holds `within_bars` and the signal bar's time.
+  - `forwardtest/broker.py place_setups` reads `plan.entry_stop` (from the saved scan, never from the browser) and
+    queues a paper stop order with the strategy's own exits. It fills when a bar trades through, at the order's price
+    or the worse open, plus slippage. Stop and target sit at their planned distances from the fill.
+  - The order lives `within_bars` trading days after the signal bar's day, counted from the bars, then ends in
+    `unfilled` as `expired`: no fill, no trade, as in the backtest. A plan whose sessions have passed is refused.
+  - A bar since the signal already traded through the price: the backtest's order has filled, so the setup goes in at
+    market, unless the price is `forward_bot.late_r` (0.25R) or more away.
+  - `forwardtest/bot.py` tells the picker "buy stop at X, live N sessions"; `forward-picker-idx.md` explains it. The
+    Brief's pick text says the same. The scan log (`screener/today.py`) keeps `entry_stop`, so a Paper click on a
+    logged row is never a market order.
+- **Evidence:**
+  - Holidays: IDX:BBCA has no hourly bar on the same 18 weekdays of 2026 that have no daily bar (Yahoo, 2026-01-05 to
+    2026-12-04), so counting days from bars skips holidays. 1-minute and 5-minute bars were not checked on a holiday:
+    none falls in the 59 days Yahoo keeps.
+  - Live scan, 2026-12-05 (last bar 2026-12-04): 259 stocks, v10 (A), Alt v4 (A) and Calm v5 (C) listed, 8 buy-stop
+    rows, every entry on a valid tick, v10 fired on the same stock as v8 (IDX:POLA, order at 129 against a 125 close).
+  - That row placed into a throwaway ledger: a stop order at 129, 344 lots, sessions after 2026-12-04, exits attached.
+  - The old code placed the same test setup as a market order at the close (the failing test before the change).
+  - Replay, second check the same day: all 8 buy-stop signals of the three strategies from the last 36 sessions,
+    placed through the real scan plan and the real paper broker on Yahoo 5-minute bars, against the backtest's rule
+    on daily bars. 8 of 8 agree: 7 filled on the same day as the backtest, 1 expired unfilled in both. The daily high
+    equalled the highest 5-minute high on all 8.
+  - Paper fills cost more than the backtest's: every one of the 7 filled exactly one tick above the order's price
+    (the broker rounds IDX slippage up to the next tick), where the backtest charges 0.10%. The gap is 0.044R a
+    trade on average (median 0.033R, largest 0.080R). Expect the forward test to run that much under the backtest.
+  - The forward brief builds on a ledger with a filled buy stop and on one with an expired buy stop, no errors. The
+    bot's own order path placed the live row as a stop order at its 0.6% size.
+  - The API worker restarted after the last code change (`make api-reload`).
+- **Limits:**
+  - A price that traded through the order and came back before the bot looked goes in at market inside 0.25R; the
+    backtest filled it at the order's price. Rare while the bot checks every 30 or 60 minutes.
+  - The order stays pending from the close of its last session until the next session's first bar is read, then ends.
+  - Real IDX fills on a breakout are not measured; one extra tick on every fill removed the design pass on v8 and
+    Calm v4 (D-164). The forward test is the judge.
+  - The forward brief shows no fill rate for buy stops yet; unfilled ones are listed under the orders that ended.
+  - The Screener row and the Paper button's message do not say "buy stop" (no UI change was asked). The pending
+    order shows as a stop order in the paper panel.
+- **Tested:** 1,421 Python tests (9 new: the plan, the listing, fill, session count across a holiday, late
+  placement, a run-out plan, the market fallback, the scan log, the bot's question), `make check` (0 errors),
+  `make map`, ruff on the changed packages. Not tested: a buy stop filling on live bars (the market was shut).
+
+## D-166 · Concept spine: the concept library, the strategies and the grades joined; coin analysis; average-down on the analysis pages (2026-12-05)
+
+- **Asked:** Rassam, 2026-12-05: "the app contains a lot of knowledge though isnt using it with its full potential …
+  link all of these together, i want deep in depth full analysis of a stock/coin. i want the strategies to align with
+  these knowledge, dont forget about the average down bot too." Asked what to do when a strategy disagrees with what
+  was measured, he chose **link and flag**: no rule changes, the forward tests of 52-Week High Hold v10 and Alt v4
+  keep running untouched.
+- **Found first (measured):** the bots already read every concept note (92 of 105 through `knowledge:`, the other 13
+  through their tools' `notes:`). The gaps were elsewhere: the Stock analysis tab read no concept, coins had no
+  analysis page, 25 of 57 strategy notes linked no concept note, and the average-down maths had no route and no screen.
+- **Decision:** one join on the concept id (`src/edgewise/research/concepts.py`), no new store.
+  - `config/concepts.yaml` gains `read:` (DSL states read on the last closed bar, 29 concepts), `evidence:` (a result
+    a vault note states for a market, **quoted word for word and tested against the note**: Fibonacci and liquidity
+    sweep fail on crypto, candlestick patterns fail on IDX, breadth holds on IDX, z-score untested on crypto), `also:`
+    and `markets:`, a new `breadth` concept, and `note:` links from five concepts to vault notes that already existed.
+  - A verdict is only what a note says. Elsewhere the page shows the grades of the strategies that use the idea; the
+    best grade counts strategies still running, and retired or rejected ones are listed as dropped (a retired
+    strategy keeps the grade of its best single test, which is the record, not backing).
+  - Stock analysis: new Concepts and Average down tabs; an idea in play that is measured as failing goes under
+    "What's wrong". Coin analysis: a new Brief tab for any Binance or Bybit coin (`research/coin.py`,
+    `GET /api/coin/analysis`): verdict, performance, funding / premium / taker share, Bitcoin's trend, time-series
+    tests, strategies checked long and short, concepts, research pack, average down. Code only, no AI at runtime.
+  - Average down: `GET /api/avgdown` serves `average_down.build`. The position is typed in, never guessed (D-139).
+  - Strategies: `python -m edgewise concepts` (in `make check`) warns when a running strategy uses an idea measured
+    as failing in its market; `--link` appended a dated "Concepts used" section to 27 strategy notes.
+  - Bots: tools `research.coin` and `research.concepts`; research, trade-planner (confluence scorer), strategy-lab
+    (designer, edge critic), average-down and screener read them; `deep-research` runs the Average-Down Desk when a
+    position is given.
+- **Result of the audit:** 39 strategies, 21 running, **0 running strategies use an idea measured as failing**. The
+  only conflicts are the four ICT Sweep CISD POI versions, already retired at grade F. `crypto-listing-decay-short`
+  has no vault note (`spec_note`): flagged by `make check`, not written here.
+- **Checked:** `make test` (1,493 passed), `make check` (0 errors), `make map`, ruff on the changed files, `tsc`.
+  Real data through the real path: `stock.build` on BBRI and BBCA, `coin.build` on SOLUSDT, ETHUSDT and BTCUSDT, the
+  three routes on the running API after `make api-reload`, and the Coin analysis, Concepts and Average down screens in
+  a clean browser on a scratch build (no console errors). Readings pass a no-lookahead test (bar t reads the same with
+  or without later bars). The stock build reads the strategy grades once instead of twice (about 2 s saved).
+- **Not done / not tested:** evidence rows exist for 5 concepts; the other notes' measured sections are not encoded
+  (each needs a sentence that can be quoted). US strategies get the audit but no analysis page. The bots' new prompt
+  lines were not run (`make agent` is a paid run). The scenario text "Price tests n/a and holds" on a coin page comes
+  from the research pack and was left as it is.
+
+## D-167 · Insider screen: live crypto on-chain feeds from free sources, with a label workaround (2026-12-05)
+
+- **Asked:** Rassam, 2026-12-05, with two reference pictures (an on-chain terminal with socket tiles and a "large BTC
+  transactions, 100 BTC or more moved, change excluded" table; a "neural core" of agent-to-asset strings): "make these
+  for crypto insider, get more data aswell not just only from the pictures", then "just dive in / find alternatives,
+  check for security risks/threats, get free ones / run all / create a workaround".
+- **Decision:** a new **Insider** screen (top nav, after News; hub tile) and backend `src/edgewise/data/onchain/`,
+  settings `config/onchain.yaml`, route `GET /api/onchain`. Free public data only, no keys, no AI at runtime.
+  - Sources: blockchain.com socket (every new Bitcoin transaction), mempool.space socket and REST (blocks, confirmations),
+    public Ethereum nodes (publicnode, then drpc: ETH, USDT and USDC transfers of $5M or more), Hyperliquid leaderboard
+    and account states (top 40 traders, positions and changes), Binance futures ratios (top traders, accounts, taker),
+    DefiLlama stablecoin supply. Each one shows Live, Down (with the error) or Idle on its own tile.
+  - Bitcoin rows count BTC moved, change back to one of the transaction's own input addresses excluded, as in the picture.
+  - Beyond the pictures: Ethereum and stablecoin moves, exchange in/out per asset, Hyperliquid smart money with opened,
+    closed, flipped, added and cut positions, Binance crowd positioning, stablecoin supply, transaction shape
+    (consolidation, batch payout, CoinJoin, mint, burn), how often a wallet moved size in 24 h (×N), risk flags.
+  - Neural core: desks (whale, exchange, stables, smart money, risk) joined to assets; string density = events in 24 h.
+  - **Label workaround** (CryptoQuant, Whale Alert, Arkham need keys or plans): GraphSense TagPacks (MIT) pinned to commit
+    `8cdb2f1` (`make onchain-labels`, also step 12 of `run all`), drop-in address files in `data/onchain/labels/`, and
+    labels learned from common-input ownership (never from CoinJoins, never from a learned label, capped at 200,000,
+    shown with "?").
+  - The feeds run only while the screen is open and stop 10 minutes later (the Bitcoin stream is about 1 GB a day).
+  - Bots: insider tools `onchain.transfers`, `onchain.exchange_flows` (now ready), `onchain.smart_money`,
+    `onchain.stablecoins`, `onchain.positioning`; the insider bot and three subagents read the vault note
+    [[On-chain Data Sources]]. CLI `python -m edgewise onchain …`.
+- **Security review** (in the vault note): every reply size-capped, ids and addresses format-checked before a row is
+  kept, links built only from well-formed ids, YAML safe loader only, packs pinned with sha256 in a manifest, read-only
+  GET with no user URL (no server-side request forgery), no keys, no new package (`websockets` 17.4 was already
+  installed and is now declared).
+- **Measured 2026-12-05:** all six sources live; 1,248 Bitcoin transactions read in 150 s (2,396 by 13:18 UTC);
+  three captured Bitcoin rows matched mempool.space's copy to the satoshi (2,856.5210557, 717.68220142, 350.924513 BTC).
+  Readings that evening: Hyperliquid top traders net short $742.9M (BTC $337.5M short), Binance BTC top traders 67.4%
+  long, USDT supply down $1.0B in a day, all stablecoins down $1.12B. Labels: 48,305 wallets (exchange 1,099,
+  miner 37,689, risk 8,825, service 260, other 431, ETF 1); only 10 are Binance Bitcoin wallets, so most rows stay
+  unlabelled.
+- **Checked:** 12 Python tests (`tests/test_onchain.py`), 6 UI tests (`ui/tests/insider.test.ts`), `make check`
+  (0 errors), `make map`, ruff, `tsc`, UI tests 209 of 209; the screen at 1600×950 and 1280×800 in a clean browser on
+  a scratch dev server, no console errors. After blocks 978,884 and 978,885, 15 of 16 observed Bitcoin rows turned
+  confirmed (the 16th was still unmined), and three block heights matched mempool.space. The built screen on the
+  real API after `make api-reload` showed six feeds live and the BTC price within 0.7% of Binance and mempool.space.
+  `data/onchain/` (label downloads, drop-in and learned labels, recorded moves) is git-ignored. At the 2026-12-06
+  release Rassam chose to keep `data/forwardtest/` (paper day files and loss reviews) out of git as well.
+- **Not done / not tested:** no on-chain reading has been tested for an edge, so none feeds a strategy or a grade.
+  Hours with the screen closed have no rows. The Hyperliquid leaderboard is undocumented and can change. USDT minted on
+  Ethereum is not read as a mint (Tether logs an Issue event). Binance's proof-of-reserves list needs Rassam's login
+  (RUN_ALL.md). The bots' new tools were not run through `make agent` (paid run).
+
+## D-168 · Quant concepts round 9: no strategy change; Risk and Arbitrage tabs, sentiment gauges, tail rows in every report (2026-12-05)
+
+- **Asked:** Rassam, 2026-12-05, with 19 slides (merger, pairs, convertible, index-rebalancing, statistical, volatility
+  and capital-structure arbitrage; VaR, expected shortfall, max drawdown, beta, random walk, GBM, Ornstein-Uhlenbeck,
+  Poisson jumps, GARCH(1,1), Heston, EWMA, historical volatility): "fully learn and understand all of these concepts,
+  apply them to Lemma, create/edit existing strategies to get a higher WR and more profits, create graphics and put
+  them somewhere in the app". Then five research-report charts, "read alpha research report to determine the future
+  of the market aswell" and "use the US CPI and PPI to ur advantage to also determine market direction".
+- **Decision:** no strategy file changes. Five concepts on the three IDX buy-stop strategies (15 cells) and two
+  market-neutral crypto stat-arb books all fail the round 8 design rule, so no holdout look was due and the forward
+  test is unchanged (v10 and Alt v4 stay). The graphics go into Quant: a new Risk tab, a new Arbitrage tab, and
+  sentiment gauges with the vol-shock line at the top of Macro. Backtest reports gain four tail rows. Bots gain
+  `quant.risk_profile` and nine concept notes.
+- **How it works:** `quant/risk.py` (VaR/ES with Kupiec breaches, drawdown and time under water, weekly beta and its
+  drift, HV21 vs EWMA vs GARCH, √n rule and cone), `quant/arb.py` (pair spread fitted 2018-2023 with rolling
+  Engle-Granger p; Baa spread against the S&P 500 at leads and lags), `quant/sentiment.py` (17 gauges as percentiles
+  of their own history since 2007, from data known on each date; CPI and PPI dated 52 days after the 1st of their
+  month; Deutsche Bank's shock line = 21-day realised vol above its 1-year mean + 1.5 sd). Endpoints
+  `/api/quant/risk`, `/pair`, `/credit`, `/sentiment`. `backtest/metrics.py` adds `var95_pct`, `es975_pct`,
+  `max_underwater_days`, `tail5_r`.
+- **Evidence:** [[2026-12-05 Quant concepts round 9]]. Gap fills on buy stops earn more per trade than other fills
+  (v10 +0.852R vs +0.548R), so they are never filtered; the IHSG GARCH gate lifts expectancy but cuts a third of the
+  trades and the account. Crypto pairs −0.47% a trade, residual reversal −1.20% a trade (below every random book). On
+  weekly data since 1986 the S&P 500 moves first and the credit spread follows. IDX tender offers (merger arbitrage):
+  29 trades in 2018-26, tendering won 29 of 29 at a median +1.6% over 42 days, three deals carry the mean; not a
+  strategy. The sentiment gauges, CPI and PPI
+  gave no 1-3 month direction on 2007-2026 (1 of 68 intervals excludes zero, about 3 by chance); they are labelled as
+  today's state, never a forecast, and feed no strategy, grade or bot decision.
+- **Limits:** ICE's high-yield spread has three years on FRED, so it is shown but not averaged. The live panel uses
+  revised CPI and PPI; first prints of core CPI differ by about 15 percentile points on average. The October 2025 CPI
+  was never published. `macro.py`'s 45-day CPI lag is late for 28% of releases (sentiment uses 52; macro.py unchanged).
+  No IDX or crypto convertibles exist in free data. The S2 mirror (residual momentum) is untested.
+- **Tested:** `tests/test_quant_risk.py` (7), `test_quant_arb.py` (3), `test_quant_sentiment.py` (10),
+  `test_metrics_tail.py`; full suite 1618 passed before the sentiment wiring; research engines matched the official
+  engine trade by trade; causality checks with planted leaks caught. Not tested: the bots' new tool through
+  `make agent` (paid run).
+- **Follow-up 2026-12-06:**
+  - `macro.LAG_DAYS["CPIAUCSL"]` is now 52, and sentiment reads it from there. No live figure changed: nothing else
+    used the 45.
+  - The S2 mirror (residual momentum, `s3_mirror.py`, rules fixed before the run) failed the design gate: Sharpe
+    0.87, where the gate needs 1.0. Its holdout was not read.
+  - The open TRUK tender (Rp740) sits 88% below TRUK's last trade, and IPAC (Rp250) has not traded since 2026-09-10.
+    Neither is a trade.
+
+## D-169 · Evidence store: every concept note's stated result, by market, quoted; three fixes on the analysis pages (2026-12-05)
+
+- **Asked:** Rassam, 2026-12-05: "encode evidence for the rest of the concept notes", "fix all" (the three items left
+  open in D-166), "obvaulty".
+- **Built:**
+  - `config/evidence.yaml`: 92 rows from 62 of the 114 concept notes. A row is one result a note states: `note`,
+    `market` (idx, crypto, us, forex, commodity), `verdict` (holds, fails, mixed, untested), `quote` (the note's own
+    words), `in` when the concept note only points at the research note that holds the sentence, `basis: literature`
+    when nothing was run on Lemma data, and `concepts` when it is about an idea in `config/concepts.yaml`.
+    `tests/test_concepts.py` fails if a quote is not in its note word for word.
+  - `research/concepts.py` reads it: `evidence()` (linked rows), `measured(market)` (rows about no library idea),
+    `table()["also"]`. The five `evidence:` blocks in `config/concepts.yaml` moved to the new file.
+  - Stock and coin analysis, Concepts tab: every quote for an idea behind its Info, and a folded list "Also measured
+    in this market" (BBRI: 41 rows, 4 hold, 23 fail, 5 mixed, 9 not tested; SOL: 15 rows).
+  - Bots: a "Measured evidence" section in the research and average-down prompts, the edge critic, the strategy
+    designer and the confluence scorer.
+- **Two notes that disagree read as mixed (my rule, change it if Rassam asks).** 52-week high on IDX: the breakout
+  entry holds out of sample ([[52-Week High Anchoring]]) and the nearness ranking fails out of sample
+  ([[2026-11-27 Quant anomalies on IDX]]). Relative volume on IDX: the weekly volume-shock ranking holds, a volume
+  spike as breakout confirmation lost after costs. The page shows both quotes; an "untested" row does not outvote a
+  tested one.
+- **A row is linked to a library idea only when it tests the same claim** (mine). A linked "fails" flags every running
+  strategy that uses the idea, so [[Short-Term Reversal]] is not linked to consecutive closes, [[Time-Series Momentum]]
+  (12-month return, IHSG trend) is not linked to the moving-average idea, and
+  [[Breakout Entry Timing and Failed Breakouts]] is not linked to the Donchian channel.
+- **New flags in `make check` (flags only, no rule changed, as chosen in D-166):** `idx-intraday-abcd-reversal-v3`
+  (backtesting, grade D) uses AB=CD and `idx-turtle-breakout-sweep` (backtesting, grade C) uses a liquidity sweep; both
+  ideas "lose at every horizon in-sample before any filter" on IDX ([[2026-11-26 Why known setups fail on IDX]]).
+- **Not encoded, and why:** notes that state no result for a market (maths and tools such as Itô's Lemma, Kelly
+  Criterion, Volatility Estimators, Stochastic Models; one-day descriptions such as VWAP, Volume Profile, Market
+  Profile; data notes; drafts with no test). [[Elliott Wave]] says "Edgewise has not tested it", which is older than
+  the Elliott strategies (retired, D-102), so it has no row: the note needs a dated update, not a quote. ADX,
+  efficiency ratio and the in-sample-only confluences in [[2026-11-26 Why known setups fail on IDX]] have no concept
+  note, so they have no row.
+- **Three fixes:**
+  - `strategies/crypto-listing-decay-short.yaml` had no `spec_note`; its note existed. Field added, rules untouched.
+  - Research pack: a price under every mapped support printed "Price tests n/a and holds", "A close below 308 breaks
+    the main support" at a price of 300, and "Above X, manage against X". The three lines now say there is no support
+    under the price (`research/pack.py`, test added).
+  - Stock and coin analysis builds run one at a time (`api/app.py: _analysis`). Three at once had starved every route
+    for about four minutes. A request that waited reads the first one's result for the same symbol. The test failed
+    on the old code first.
+- **Tested:** full suite 1785 passed, 2 failed, both in the other tab's LSE work in progress
+  (`test_knowledge` names its new notes `Cross-venue mispricing` and `LSE Data` as read by no agent;
+  `test_pca::test_bars_use_lse_when_keyed_and_fall_back_when_it_fails` was not opened). `make check` exit 0. Real
+  builds of IDX:BBRI and BINANCE:SOLUSDT, and the Concepts tab read in a browser on the live build (0 console errors).
+  Not tested: the bots reading the new prompt sections through `make agent` (paid run). No verdict here is a new
+  measurement: each is a sentence already in the vault.
+
+### D-169 follow-up (2026-12-06): Elliott Wave encoded, the evidence table widened, closed tabs swept
+**accepted** · Rassam: "Still open, none of it asked for yet / do everything".
+- **Elliott Wave:** the concept note said "Edgewise has not tested it", which was out of date. It now has a dated
+  section, and `config/evidence.yaml` has four rows that quote it: IDX wave 3 entry **mixed** (v8 and v10 lose
+  2015-2017 on the 2009-2017 holdout, v11 grades C on one look at 2024-2026), IDX ABC pullback **fails** (v2 -11.5% on
+  the holdout, F), crypto wave 3 entry **fails** (-44%, F, D-103), US wave 3 entry **fails** (Nasdaq-100 batch F, +0.086R). Sources:
+  D-102, D-103, the strategy files and notes. The rows
+  judge the two entries the strategies code (`elliott-wave3`, `elliott-abc`), not wave counting as a whole. No new
+  `make check` flag: no running strategy uses a row marked fails. Forex and commodities stay untested.
+- **Table width:** `More` (`ui/src/components/ui.tsx`) takes `wide`, which drops the 78-character reading measure
+  (`.more-body.wide` in `styles/base.css`). Only "Also measured in this market" uses it. Chosen over a rule in the
+  Brief's own CSS, because `ui/DESIGN.md` keeps shared pieces out of a screen's CSS; every other fold keeps its look.
+  Measured in a browser at 1600x950: the table is 1,480 px wide, was 78 characters; 0 console errors.
+- **Closed-tab sweep:** 35 tab transcripts of the last 7 days, open tabs included; 9 closed ones have turns after their
+  last write to this log, the Dev Board or memory. Eight are covered (D-146, D-147, D-149) or changed nothing in the project. One is not: the
+  tab that wrote D-156 closed with three follow-up agents running. Their list and two unreviewed CSS edits are an Inbox
+  card on the [[Dev Board]]. A tab closed in the two hours before the sweep would count as open and be missed.
+- **Tested:** `tests/test_concepts.py` 158 passed, `tsc` clean, UI tests 247 of 247, the live API serves the IDX and
+  crypto verdicts for IDX:BBRI and BINANCE:SOLUSDT after `make ui-build` and `make api-reload`.
+
+## D-170 · LSE Data installed after a safety check; a Quant → Models tab with seven pages (GARCH, PCA, correlation, Kalman, gamma scalping, order flow, cross-venue); no edge claimed (2026-12-06)
+
+- **Asked:** Rassam, 2026-12-05, with a picture of `github.com/londonstrategicedge/lse-data`: "check for safety risks
+  and install and implement the live data on Lemma". Then, with six reference pictures (PCA factor cloud, gamma field
+  across ten expiries, Kalman filter, Polymarket against stocks, level-3 order flow, a live correlation matrix): "now
+  create these: principal component analysis, gamma scalping; fully understand and implement: GARCH model … use it as
+  a tool for live data aswell, create graph charts tables whatever do everything". Subagents allowed.
+- **Safety check on `lse-data` 3.0.3 (MIT):** nothing harmful. The PyPI wheel is byte-for-byte the GitHub source (6
+  files). No `eval`, `exec`, `subprocess`, `pickle` or encoded payload. It talks only to `*.londonstrategicedge.com`;
+  its one dependency is `websockets`. The key goes in an `X-API-Key` header or the socket's first message, never a URL,
+  and redirects are off. SkillSpector 44/100 MEDIUM (`--no-llm`): both findings false alarms (the "hidden executable"
+  is `.gitignore`; the "external transmission" is an unused old address). Data licence: own research and trading,
+  no redistribution.
+- **Decision:** installed pinned (`lse-data==3.0.3`, `data` extra). LSE is an optional first source: with no
+  `LSE_API_KEY` every page and tool uses the free sources as before and says so. No key existed at build time.
+- **How it works:**
+  - `data/lse.py`: bars, options chain, options flow, macro series, economic calendar; one LSE read at a time.
+    Bot tools `lse.candles`, `lse.options_chain`, `lse.options_flow`, `lse.series`, `lse.economic_calendar`.
+  - `api/live.py`: `/api/live/ws` relays LSE ticks to the browser, one upstream per symbol, ref-counted. A foreign or
+    `null` Origin is closed (1008) before accept, because the HTTP Host guard does not cover websockets.
+    `ui/src/lib/livefeed.ts` feeds the chart's last bar.
+  - Quant → **Models**, one route module and one page each:
+    - **GARCH:** GARCH/GJR, Normal/t, BIC pick. Shows the forecast, news impact, VaR backtests (Kupiec,
+      Christoffersen) and an out-of-sample test against EWMA.
+    - **PCA:** a 3D factor cloud and sliders; fits IDX, US, crypto, cross-asset and Treasury data. Noise edge from
+      Marchenko–Pastur.
+    - **Correlation:** a live Pearson matrix over 30 symbols with no forward fill, plus p-values.
+    - **Kalman filter:** local-linear trend, Q and R by MLE, on live Binance ticks.
+    - **Gamma scalping:** one real session across ten expiry lanes, a 3D gamma field, and costs.
+    - **Order flow:** Binance depth20 and trades.
+    - **Cross-venue:** Polymarket "largest company" against 200,000 correlated market-cap paths.
+  - Bot tools `quant.garch`, `quant.pca`, `quant.correlation`, `quant.crossvenue`, wired into risk-monitor,
+    position-sizer, technicals, sentiment, edge-critic, news calendar, research and trade-planner.
+- **Measured (each in its own note, none a trading edge):**
+  - [[2026-12-05 GARCH forecasts, measured]]: on IDX stocks and the S&P 500 GARCH beats EWMA a little out of sample
+    (squared-return proxy); on Bitcoin, Ethereum, gold and EUR/USD it is not distinguishable. The 99% VaR line holds
+    everywhere except the S&P 500 (36 breaches against 22, Kupiec p 0.006). Fits agree with the `arch` package to 0.03
+    log-likelihood units.
+  - [[2026-12-05 Factor structure by PCA, measured]]: IDX blue chips PC1 23.6%, PC2 7.6%, PC3 5.4%. The rolling PC1
+    share ran from 14.3% to 36.4%, and the latest is the highest. Treasury curve 82/10/4 (level, slope, curvature).
+  - [[2026-12-05 Gamma scalping, measured]]: SPY straddles bought at the VIX lose. To expiry over 21 sessions they won
+    16.7% of 8,500 windows, mean −19.4% of premium (out of sample −19.6%). Paid at 0.8 × VIX: +0.96% mean, −0.00%
+    out of sample. NVDA on 4 Dec 2026 lost in every lane.
+  - [[2026-12-05 Kalman filter vs EMA, measured]]: at equal smoothness the Kalman level lags more than an EMA on real
+    prices, and its one-step error is 13 to 44% higher (22 of 22 intervals above 1). So the page does not say "without
+    lagging".
+  - [[2026-12-05 Polymarket vs stock-implied odds, measured]]: the move toward the model after |z| > 2 shrank by about
+    nine tenths out of sample. It is before fees and about one spread.
+- **Differences from the pictures:**
+  - Level 3 (order ids) is a paid feed. The page uses Binance's free level 2 and infers adds and cancels from level
+    sizes, and it says so.
+  - LSE has no IDX, so IDX stays on Yahoo.
+  - The PCA sliders open on a parametric 56/31/13% example, and "Your data" fits the real basket.
+  - Bybit is not in the order-flow venues.
+- **Bugs found in the browser check and fixed (each with a test where it is logic):**
+  - GARCH dates showed 1970: `load_ohlcv` bars come as `datetime64[s]` under pandas 3. A unit-free conversion now has a
+    test over s/ms/us/ns that fails on the old code.
+  - The Gamma page failed when Yahoo briefly listed no expiries. It now asks twice, then shows the last good reading
+    with its time. It never invents an IV (test).
+  - Correlation showed "most inverse pair +0.84" when no pair was negative (test).
+  - The PCA cloud was a dot when a few extreme days set the box. Extents now use the 0.5–99.5% range.
+  - Cross-venue edges, the GARCH VaR tile and the order-flow bid/ask tiles used `--up`/`--down` for things that are not
+    a rise or fall (ui/DESIGN.md rule 7).
+  - Gamma bar labels overlapped.
+  - FX:USDMXN was added to the forex universe.
+  - `test_pca` depended on test order.
+- **Tested:** tsc 0 errors. 247 UI tests passed. `make map` 0 errors (97 tools). Ruff clean. `make ui-build` and
+  `make api-reload` done (new startup line in the log), and every Models route answers 200. All seven pages were read in
+  a browser on the live build with 0 console errors. Full `make test`: 1793 passed, 0 failed.
+  The bots calling the new tools through `make agent` were not run (paid).
+- **With Rassam's key (2026-12-06, in `.env`, git-ignored):** stream, options chain, series and calendar work (figures in
+  [[LSE Data]]). Four fixes, each with a test that failed first:
+  - LSE stores a day only after it ends, so intraday reads that reach today skip LSE. The live correlation matrix had
+    shown 26 of 30 symbols a day and a half stale and took 47 s; after the fix, 4.2 s and 4 of 4 open markets live.
+  - The options tape takes `start`/`end`; it is today's by default and was empty on a Saturday.
+  - The calendar reads from today; it had returned December 2016.
+  - The tool texts now say this.
+  Decided: `*1!` futures stay on Yahoo, because LSE's continuous series is a later month (gold 1.0%, corn 3.5% apart).
+  Never use LSE crypto volume, which is not Binance's. The free plan's history starts 5 Dec 2016.

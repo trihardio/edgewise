@@ -26,7 +26,7 @@ export function TextDialog() {
         <input id="td-input" className="input" autoFocus autoComplete="off" spellCheck={false} maxLength={120} value={value} onChange={(e) => setValue(e.target.value)} />
         <div className="td-act">
           <button type="button" className="btn btn-quiet btn-sm" onClick={close}>Cancel</button>
-          <button type="submit" className="btn btn-sm" disabled={!value.trim()}>{ask?.id ? 'Save' : 'Add'}</button>
+          <button type="submit" className="btn btn-primary btn-sm" disabled={!value.trim()}>{ask?.id ? 'Save' : 'Add'}</button>
         </div>
       </form>
     </Dialog>

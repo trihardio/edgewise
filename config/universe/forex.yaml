@@ -20,4 +20,5 @@ rows:
   - {symbol: "FX:EURCHF", yahoo: "EURCHF=X", name: "EUR/CHF", group: "Crosses", tier: crosses, aliases: [eurchf]}
   - {symbol: "FX:USDIDR", yahoo: "USDIDR=X", name: "USD/IDR", group: "Asia & EM", tier: exotics, aliases: [usdidr, rupiah, idr]}
   - {symbol: "FX:USDSGD", yahoo: "USDSGD=X", name: "USD/SGD", group: "Asia & EM", tier: exotics, aliases: [usdsgd, sgd]}
+  - {symbol: "FX:USDMXN", yahoo: "MXN=X", name: "USD/MXN", group: "Asia & EM", tier: exotics, aliases: [usdmxn, peso, mxn]}
   - {symbol: "TVC:DXY", yahoo: "DX-Y.NYB", name: "US Dollar Index", group: "Dollar index", tier: majors, aliases: [dxy, dollar index, us dollar index, usdx]}

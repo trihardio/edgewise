@@ -1,0 +1,43 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# STRATEGY: Crypto Laggard vs BTC Rebound (round 7 R2) (crypto, long only, daily, swing), round 7 relative search, finalist 2
+# Built 2026-12-04 in crypto round 7, relative search (vault/30-Research/2026-12-04 Crypto strategies round 7, new sources.md).
+# Idea: relative value against BTC. A coin whose price in BTC is more than 2 standard deviations under its own 180-day average is a
+# laggard; when BTC is above its 50-day average and the coin closes strong, buy it for the reversion of the ratio.
+# Uses only existing DSL: close / btc("close"). BTCUSDT itself has ratio 1 (z-score NaN), so it never trades.
+# Generated and tuned on 2017-08 to 2022-06 only; picked on 2022-08 to 2024-06 (never the 2024-07 on holdout).
+# Test universe: point-in-time top 250 coins by 30-day spot volume, delisted coins included.
+# Signals on bar CLOSE, fill at NEXT bar's OPEN.
+# ─────────────────────────────────────────────────────────────────────────────
+name: Crypto Laggard vs BTC Rebound (round 7 R2)
+summary: >-
+  Binance coins on the daily chart, long only. Buy a coin whose price in BTC is more than 2 standard deviations under its 180-day
+  average, when BTC closes above its 50-day average and the coin closes in the top 40% of the day's range.
+  Stop 12% under the entry, target 2R. Exit when the BTC ratio z-score is back above 0.5, or after 30 days.
+spec_note: "[[Crypto Relative Value]]"
+status: idea   # round 7 relative search, frozen before any holdout look
+kind: swing
+market: crypto
+crypto_tier: alts
+symbols: [BINANCE:BTCUSDT, BINANCE:ETHUSDT, BINANCE:SOLUSDT]
+timeframe: 1d
+start: 2018-01-01
+end: null
+long:
+  rules:
+    - "zscore(close / btc(\"close\"), 180) < -2.0"
+  confluences:
+    min_score: 2
+    items:
+      - {name: "C1", when: "btc('close > sma(close, 50)')", weight: 1}
+      - {name: "C2", when: "(close - low) / (high - low) > 0.6", weight: 1}
+short: null
+exit:
+  stop:   {type: percent, value: 12}
+  target: {type: rr, value: 2.0}
+  exit_when: "zscore(close / btc(\"close\"), 180) > 0.5"
+  time_stop_bars: 30
+risk:
+  initial_equity: 10000
+  risk_per_trade_pct: 1.0
+  max_position_pct: 20
+costs: market

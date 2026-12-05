@@ -1,9 +1,9 @@
 // App state shared across views: which view, which symbol, the plan drafts. Saved in localStorage.
 import { useSyncExternalStore } from 'react'
-import type { Market, Side } from '../api'
+import type { Market, ScanKind, ScreenerGroup, Side } from '../api'
 
-export type View = 'home' | 'chart' | 'heatmap' | 'screener' | 'brief' | 'news' | 'tests' | 'plan' | 'desk' | 'atlas'
-export const VIEWS: View[] = ['home', 'chart', 'heatmap', 'screener', 'brief', 'news', 'tests', 'plan', 'desk', 'atlas']
+export type View = 'hub' | 'world' | 'home' | 'chart' | 'heatmap' | 'screener' | 'brief' | 'news' | 'insider' | 'tests' | 'plan' | 'desk' | 'atlas'
+export const VIEWS: View[] = ['hub', 'world', 'home', 'chart', 'heatmap', 'screener', 'brief', 'news', 'insider', 'tests', 'plan', 'desk', 'atlas']
 
 /** A trade plan as typed. Numbers stay strings until they are sent to /api/plan. */
 export interface PlanDraft {
@@ -21,6 +21,17 @@ export const EMPTY_PLAN: PlanDraft = {
   side: 'long', entry: '', stop: '', targets: [''], thesis: '', invalidation: '', against: '', confluence: '',
 }
 
+/** A setup picked in the notification bell: the scan popup opens on it (not saved). */
+export interface ScanFocus {
+  market: ScreenerGroup
+  kind: ScanKind
+  symbol: string
+  spec: string
+  side: Side
+  tf: string
+  plan: { entry: number | null; stop: number | null; targets: number[] }
+}
+
 export interface State {
   view: View
   symbol: string
@@ -35,15 +46,21 @@ export interface State {
   backtestId: string | null // result open in the Tests view
   extraSymbols: string[] // symbols added to the watchlist from the app
   hiddenSymbols: string[] // symbols from config/markets.yaml that were removed from the watchlist in the app
+  briefOff: string[] // drawing layers switched off on the brief's charts (levels, structure, trend, fib, patterns)
+  scanOpen: boolean // the Screener popup, over any screen (⌘ J; not saved)
+  scanFocus: ScanFocus | null
+  scanMarket: string // the popup's last chosen market and kind (Intraday, Swing or Pumps), as labelled there; saved
+  scanKind: string
 }
 
 const KEY = 'terminal.v1'
-// `view` is not saved: the app always opens on Home.
-const SAVED: (keyof State)[] = ['symbol', 'tf', 'plans', 'equity', 'strategy', 'backtestId', 'extraSymbols', 'hiddenSymbols']
+// `view` is not saved: the app always opens on the hub.
+const SAVED: (keyof State)[] = ['symbol', 'tf', 'plans', 'equity', 'strategy', 'backtestId', 'extraSymbols', 'hiddenSymbols', 'briefOff', 'scanMarket', 'scanKind']
 
 const defaults: State = {
-  view: 'home', symbol: 'BINANCE:BTCUSDT', tf: '4h', searchOpen: false, searchAdd: false, searchReplace: null, shortcutsOpen: false,
-  plans: {}, equity: { idx: '', us: '', crypto: '', forex: '', commodity: '' }, strategy: null, backtestId: null, extraSymbols: [], hiddenSymbols: [],
+  view: 'hub', symbol: 'BINANCE:BTCUSDT', tf: '4h', searchOpen: false, searchAdd: false, searchReplace: null, shortcutsOpen: false,
+  plans: {}, equity: { idx: '', us: '', crypto: '', forex: '', commodity: '' }, strategy: null, backtestId: null, extraSymbols: [], hiddenSymbols: [], briefOff: [],
+  scanOpen: false, scanFocus: null, scanMarket: 'Crypto', scanKind: 'Swing',
 }
 
 function load(): State {
@@ -54,7 +71,7 @@ function load(): State {
     // `equity` is merged one level down: state saved before forex and commodities existed has no key for them, and
     // reading `equity.commodity` then broke the chart's plan panel and the Plan tab (2026-11-24)
     return { ...defaults, ...saved, equity: { ...defaults.equity, ...(saved?.equity ?? {}) },
-      view: defaults.view, searchOpen: false, searchAdd: false, searchReplace: null, shortcutsOpen: false }
+      view: defaults.view, searchOpen: false, searchAdd: false, searchReplace: null, shortcutsOpen: false, scanOpen: false, scanFocus: null }
   } catch {
     return defaults // private window or blocked storage: run without persistence
   }
@@ -76,7 +93,7 @@ export function setState(patch: Partial<State> | ((s: State) => Partial<State>))
 
 export const getState = () => state
 
-const subscribe = (l: () => void) => { listeners.add(l); return () => listeners.delete(l) }
+export const subscribe = (l: () => void) => { listeners.add(l); return () => listeners.delete(l) } // also chart/drawings.ts (undo)
 
 /** Subscribe to one slice; the component re-renders only when that slice changes. */
 export function useStore<T>(pick: (s: State) => T): T {

@@ -12,9 +12,12 @@ position:
   max_position_pct: 20.0         # of portfolio value
   require_stop: true
   min_reward_risk: 2.0
-  max_leverage_crypto: 3
-  max_leverage_forex: 1          # PLACEHOLDER: no leverage until Rassam sets a real value
-  max_leverage_commodity: 1      # PLACEHOLDER: no leverage until Rassam sets a real value
+  # Max leverage per position for paper margin trades (D-108). Crypto, gold and silver use Binance USD-M futures'
+  # own max for the position's size (needs a read-only BINANCE_API_KEY / BINANCE_API_SECRET in .env); these numbers
+  # apply where Binance has no bracket: no key yet, a coin not on Binance futures, FX pairs, oil, gas, grains.
+  max_leverage_crypto: 3         # fallback only, until the Binance key is in .env
+  max_leverage_forex: 50         # Rassam, 2026-11-28
+  max_leverage_commodity: 50     # Rassam, 2026-11-28
 
 buckets:                         # max % of portfolio per bucket
   idx_stocks: 60
@@ -29,6 +32,14 @@ correlation:
   max_positions_same_cluster: 3  # e.g. 3 IDX banks, or 3 Solana memecoins
   cluster_threshold: 0.7
 
+# Average-down limits (D-139). An add is a new trade, so it also has to meet position.min_reward_risk,
+# account.risk_per_trade_pct and position.max_position_pct. These four are the rules of the five average-down plans
+# Rassam gave on 2026-12-04 (vault: Averaging Down); none has a measured edge, they only cap the damage.
+average_down:
+  max_adds_to_initial: 1.0       # all money added to one stock ≤ its first purchase value
+  reserve_pct: 25                # of the add budget that no stage may use
+  weak_volume_ratio: 1.2         # a stage that fires on less than this × the 20-session average volume…
+  weak_volume_stage_pct: 10      # …is cut to this % of the add budget
 trade_plan:
   min_confluence_score: 6        # out of 10, see agents/trade-planner/subagents/confluence-scorer.md
 

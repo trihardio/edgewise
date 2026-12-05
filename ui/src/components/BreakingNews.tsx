@@ -2,7 +2,7 @@
 // verification rules (config/news.yaml, `breaking:`) arrive here; each row opens its article in a new tab. The badge counts
 // stories newer than the last time the list was opened. Native popover: light dismiss and Esc come free.
 import { Bell } from 'lucide-react'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { api, useQuery, type BreakingItem, type NewsGroup } from '../api'
 import { ago } from '../lib/format'
 import './breaking.css'
@@ -18,6 +18,16 @@ export function BreakingNews() {
   const q = useQuery('breaking', api.breaking, 60_000)
   const [seen, setSeen] = useState(() => Number(localStorage.getItem(SEEN)) || 0)
   const pop = useRef<HTMLDivElement>(null)
+  const bell = useRef<HTMLButtonElement>(null)
+  const [style, setStyle] = useState<CSSProperties>({})
+  // hangs under its own bell (not the window's corner) and grows out of the point below it
+  const place = () => {
+    const r = bell.current?.getBoundingClientRect()
+    if (!r) return
+    const w = Math.min(460, window.innerWidth - 24)
+    const left = Math.max(8, Math.min(r.right - w, window.innerWidth - w - 8))
+    setStyle({ top: r.bottom + 6, left, right: 'auto', transformOrigin: `${r.left + r.width / 2 - left}px top` })
+  }
   const items = q.data?.items ?? []
   const newest = Math.max(0, ...items.map((i) => i.published))
   const fresh = items.filter((i) => i.published > seen).length
@@ -38,12 +48,12 @@ export function BreakingNews() {
   const now = Date.now()
   return (
     <>
-      <button type="button" className="bk-btn" popoverTarget="breaking-news" aria-label={`Breaking news${fresh ? `, ${fresh} new` : ''}`}
+      <button ref={bell} type="button" className="bk-btn" popoverTarget="breaking-news" onClick={place} aria-label={`Breaking news${fresh ? `, ${fresh} new` : ''}`}
         title="Breaking news that can move your markets">
         <Bell size={16} strokeWidth={1.6} aria-hidden="true" />
         {fresh > 0 && <b className="bk-badge num" aria-hidden="true">{fresh > 9 ? '9+' : fresh}</b>}
       </button>
-      <div id="breaking-news" ref={pop} popover="auto" className="bk-pop" role="dialog" aria-label="Breaking news">
+      <div id="breaking-news" ref={pop} popover="auto" className="bk-pop" role="dialog" aria-label="Breaking news" style={style}>
         <header className="bk-head">
           <h2>Breaking news</h2>
           <span className="mute num">{q.data ? `last ${q.data.hours} h · all markets` : ''}</span>

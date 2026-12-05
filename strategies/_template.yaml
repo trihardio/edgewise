@@ -44,8 +44,26 @@ exit:
   stop:   {type: atr, length: 14, mult: 1.5}   # atr | percent {value} | expr {value: "close - swing_low(3)"}
   target: {type: rr, value: 2.0}               # rr | percent | atr {mult} | none
   time_stop_bars: null                         # close after N bars (optional)
-  exit_when: null                              # e.g. "close < ema_slow" (long early exit)
-  exit_short_when: null
+  exit_when: null                              # e.g. "close < ema_slow" (long early exit; refused if there is no long side)
+  exit_short_when: null                        # the same for shorts
+  # Managed exits (Rassam's rule: test them on every strategy, beside the version without them; docs/strategy-dsl.md).
+  # manage:
+  #   partials: [{at_r: 1, pct: 50}]                        # partial take-profits
+  #   breakeven_at_r: 1                                     # stop to break-even
+  #   lock: [{at_r: 2, to_r: 1}]                            # SL+: stop into profit
+  #   take_early: {long: "rsi(close, 14) > 75", min_r: 1}   # early take-profit (short: "…")
+  #   trail: {length: 14, mult: 3, after_r: 2}
+
+# ── Coin size (crypto, optional; docs/strategy-dsl.md) ───────────────────────
+# Written only from a test, never by hand: the groups are evidence. `to` = the group's last rank by 30-day volume on
+# Binance perps; result: supported | failed | unknown. A failed group caps the trade grade at D and the bot skips it.
+# coin_ranks:
+#   - {to: 40, result: supported, trades: 49, win_pct: 59.2, breakeven_pct: 45.4, avg_r: 0.153, avg_r_without_best_3: 0.006, period: 2025-26}
+#   - {to: null, result: unknown, trades: 552, win_pct: 42.2, breakeven_pct: 41.9, avg_r: 0.005, avg_r_without_best_3: -0.022, period: 2025-26}
+
+# ── Young coins (optional; docs/strategy-dsl.md) ────────────────────────────
+# The scan skips coins with under 60 bars; a strategy for new listings sets the fewest bars its rules read.
+# min_bars: 6
 
 # ── Risk & costs ─────────────────────────────────────────────────────────────
 risk:

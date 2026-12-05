@@ -1,6 +1,6 @@
 ---
 type: strategy
-status: spec
+status: rejected
 market: crypto
 symbols: [BINANCE:BTCUSDT, BINANCE:ETHUSDT, BINANCE:SOLUSDT]
 timeframe: 4h
@@ -68,3 +68,6 @@ Change one thing at a time.
   three uses (`in_fib_zone`, `bos_up`, `swing_low`) together.
 - Trend filter: EMA 200 to EMA 100 (the length [[Crypto Trend Donchian]] uses), or drop it.
 - Volume: set `min_score: 1` so `rvol(20) > 1.3` must hold.
+
+## Round 2 (2026-11-28, survivorship-free)
+- clean holdout 1,942 trades, +0.01R, PF 1.03, 2x costs -0.03R, demo -44%, grade F. Rejection recommended to the lead. Details: [[2026-11-28 Crypto strategies round 2, survivorship-free]].

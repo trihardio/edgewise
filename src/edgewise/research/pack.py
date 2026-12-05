@@ -423,7 +423,7 @@ def _verdict(price, levels, pcd, fl, broken, hi, lo, targets, px, money, unit, l
         confirm.append("Large-tier flow stays positive")
         needs.append("positive large-tier flow")
         keeps.append("flow")
-    zone = f"{px(s1['low'])}-{px(s1['price'])}" if s1 and s1.get("low") else px(s1["price"]) if s1 else "n/a"
+    zone = f"{px(s1['low'])}-{px(s1['price'])}" if s1 and s1.get("low") else px(s1["price"]) if s1 else None
     mid = (s1["price"] + s1["low"]) / 2 if s1 and s1.get("low") else s1["price"] if s1 else None
     scenarios = [
         {"name": "Breakout holds" if broken else "Confirmed breakout", "tone": "good",
@@ -437,10 +437,16 @@ def _verdict(price, levels, pcd, fl, broken, hi, lo, targets, px, money, unit, l
          "trigger": f"Price tests {zone} and holds" + (f"; the middle, {px(mid)}, is {100 * (mid / close - 1):+.2f}% "
                                                          "from the last price." if mid else "."),
          "route": f"Reclaim {px(close)}, then retest {px(hi)}.",
-         "risk": f"A close below {px(s1.get('low') or s1['price']) if s1 else 'support'} opens "
-                 f"{px(s2['price']) if s2 else 'the range low'}."},
+         "risk": f"A close below {px(s1.get('low') or s1['price'])} opens "
+                 f"{px(s2['price']) if s2 else 'the range low'}."} if s1 else
+        # price under every mapped level (a new 6-month low): there is nothing to retest, so say that
+        {"name": "Constructive retest", "tone": "neutral",
+         "trigger": f"No support is mapped under {px(close)} inside the 6-month range, so there is no level to retest.",
+         "route": f"A retest needs a low that holds first; until then only a close above {px(hi)} confirms.",
+         "risk": f"The earlier 6-month low, {px(lo)}, is now above the price."},
         {"name": "Risk-off / invalidation", "tone": "bad",
-         "trigger": f"A close below {px(risk['price']) if risk else px(lo)} breaks the main support.",
+         "trigger": f"A close below {px(risk['price']) if risk else px(lo)} breaks the main support."
+                    if risk or close >= lo else f"Price is already under the 6-month low, {px(lo)}: the main support is broken.",
          "route": (f"Next checkpoint: {after[0]}" + (f", then {after[1]}." if len(after) > 1 else ".")) if after
                   else "No mapped support below it inside the 6-month range.",
          "risk": (f"From {px(close)} to {px(risk['price'])} is {risk['pct']:+.2f}%." if risk else "")
@@ -454,6 +460,8 @@ def _verdict(price, levels, pcd, fl, broken, hi, lo, targets, px, money, unit, l
                   + (f" Below {px(risk['price'])} the structure weakens." if risk else ""))
     rule = (f"Between {px(s1['price'])} and {px(hi)}, wait for a breakout close{' and positive flow' if fl else ''}."
             if s1 and not broken
+            else f"No support is mapped under the price: wait for a low that holds, or a close above {px(hi)}."
+            if not broken
             else f"Above {px(hi)}, manage against {px(s1['price']) if s1 else px(hi)}.")
     return {"verdict": {"bias": bias, "tone": tone, "score": score, "max": 10, "decision_level": hi,
                         "risk_line": risk["price"] if risk else None, "confirm": confirm, "matrix": rows,

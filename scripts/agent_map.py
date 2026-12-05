@@ -13,13 +13,22 @@ from __future__ import annotations
 import argparse
 import re
 import sys
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from edgewise.core.registry import FAMILIES, KNOWLEDGE_USES, SELF, Bot, Registry, Workflow, knowledge_family, step_refs  # noqa: E402
+from edgewise.core.registry import (
+    FAMILIES,
+    KNOWLEDGE_USES,
+    SELF,
+    Bot,
+    Registry,
+    Workflow,
+    knowledge_family,
+    step_refs,
+)
 
 OUT = ROOT / "vault" / "00-System" / "Agent Map.md"
 
@@ -109,7 +118,8 @@ def bot_flow(bot: Bot) -> list[str]:
             elif step.get("run") == SELF:
                 out.append(f"  {sid}({q(f'{name} · lead{when}')})")
             else:
-                out.append(f"  {sid}[{q(f'{name}: {step.get('run')}{when}')}]")
+                run = step.get("run")  # outside the f-string: reusing its quote parses only on Python 3.12+
+                out.append(f"  {sid}[{q(f'{name}: {run}{when}')}]")
             nodes.append(sid)
         for prev in stage_nodes[-1]:
             for node in nodes:
@@ -187,7 +197,7 @@ def knowledge_map(reg: Registry) -> list[str]:
 
 
 def render(reg: Registry, issues: list) -> str:
-    now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+    now = datetime.now(UTC).strftime("%Y-%m-%d %H:%M UTC")
     n_sub = sum(len(b.subagents) for b in reg.bots.values())
     L: list[str] = [
         "---",
@@ -220,8 +230,8 @@ def render(reg: Registry, issues: list) -> str:
     L += ["", "## Full map", *full_map(reg), "", "## Knowledge map", "", *knowledge_map(reg), "", "## Bots", ""]
 
     for bot in reg.bots.values():
-        L += [f"### {bot.name}", "", f"`{bot.id}` · model **{bot.model}** · "
-              f"{'enabled' if bot.enabled else '**disabled**'}", "", f"> {bot.role}", ""]
+        L += [f"### {bot.name}", "", (f"`{bot.id}` · model **{bot.model}** · "
+              f"{'enabled' if bot.enabled else '**disabled**'}"), "", f"> {bot.role}", ""]
         if bot.inputs:
             L.append("**Inputs:** " + ", ".join(f"`{k}`={v}" for k, v in bot.inputs.items()))
             L.append("")

@@ -1,9 +1,10 @@
 // An indicator's settings, TradingView's dialog: Inputs / Style / Visibility, Defaults, Cancel and Ok. Opened by
 // double-clicking the indicator's name in the chart legend (or its gear). Changes show on the chart at once; Cancel puts
-// back what was there when the dialog opened. Delta Flow, Volume Profile and SMC keep their own dialogs (Toolbar.tsx).
+// back what was there when the dialog opened. Delta Flow (the same three tabs), Volume Profile and SMC keep their own dialogs (Toolbar.tsx).
 import { X } from 'lucide-react'
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { cssVar } from '../components/PriceChart'
+import { Select } from '../components/Select'
 import { tfLabel } from '../lib/format'
 import { ColorButton } from './DrawControls'
 import { Dialog } from './Dialog'
@@ -69,9 +70,7 @@ function Row({ id, f, c }: { id: string; f: Field; c: IndCfg }) {
       <div className="dw-ctl">
         {f.kind === 'int' && <Num id={id} f={f} value={Number(v)} />}
         {f.kind === 'select' && (
-          <select className="input" value={String(v)} aria-label={f.label} onChange={(e) => setIndCfg(id, { [f.k]: e.target.value })}>
-            {f.options!.map((o) => <option key={o} value={o}>{o}</option>)}
-          </select>
+          <Select value={String(v)} aria-label={f.label} options={f.options!.map((o) => ({ value: o, label: o }))} onChange={(o) => setIndCfg(id, { [f.k]: o })} />
         )}
         {f.kind === 'color' && <ColorButton value={String(v) || fallback(id, f.k)} onChange={(col) => setIndCfg(id, { [f.k]: col })} label={f.label} />}
       </div>
@@ -81,21 +80,25 @@ function Row({ id, f, c }: { id: string; f: Field; c: IndCfg }) {
 
 export function IndicatorDialog({ id, tfs, onClose }: { id: string | null; tfs: string[]; onClose: () => void }) {
   const open = hasIndicatorDialog(id)
-  const c = prefs.use((p) => (id ? p.indCfg[id] : undefined))
-  const off = prefs.use((p) => (id ? p.indOff[id] : undefined))
+  const lastId = useRef(id) // `id` is null while the dialog fades out: the last one drawn stays until it has left
+  if (open) lastId.current = id
+  const sid = lastId.current
+  const c = prefs.use((p) => (sid ? p.indCfg[sid] : undefined))
+  const off = prefs.use((p) => (sid ? p.indOff[sid] : undefined))
   const [tab, setTab] = useState<'Inputs' | 'Style' | 'Visibility'>('Inputs')
   const saved = useRef<{ c?: IndCfg; off?: string[] }>({})
   // what Cancel puts back: the settings as they were when the dialog opened
   useEffect(() => { if (open) { saved.current = { c: prefs.get().indCfg[id!], off: prefs.get().indOff[id!] }; setTab('Inputs') } }, [open, id])
   const tabs = useRef<Record<string, HTMLButtonElement | null>>({})
   const [ink, setInk] = useState({ left: 0, width: 0 })
-  useLayoutEffect(() => { const b = tabs.current[tab]; if (b) setInk({ left: b.offsetLeft, width: b.offsetWidth }) }, [tab, open])
-  if (!open) return null
-  const spec = SPECS[id], all = cfgOf(prefs.get(), id), offTfs = off ?? []
+  // not a layout effect: the tabs have no width until Dialog's own effect has opened the <dialog>
+  useEffect(() => { const b = tabs.current[tab]; if (b) setInk({ left: b.offsetLeft, width: b.offsetWidth }) }, [tab, open])
+  if (!hasIndicatorDialog(sid)) return null
+  const spec = SPECS[sid], all = cfgOf(prefs.get(), sid), offTfs = off ?? []
   void c // re-render on any change to this indicator's settings
-  const cancel = () => { restoreInd(id, saved.current.c, saved.current.off); onClose() }
+  const cancel = () => { restoreInd(sid, saved.current.c, saved.current.off); onClose() }
   return (
-    <Dialog open onClose={cancel} label={`${spec.title} settings`} className="dw-dlg">
+    <Dialog open={open} onClose={cancel} label={`${spec.title} settings`} className="dw-dlg">
       <form className="dw-box" onKeyDown={(e) => e.stopPropagation()} onSubmit={(e) => { e.preventDefault(); (document.activeElement as HTMLElement | null)?.blur(); onClose() }}>
         <header className="dw-head">
           <h2 className="dw-title">{spec.title}</h2>
@@ -109,11 +112,11 @@ export function IndicatorDialog({ id, tfs, onClose }: { id: string | null; tfs: 
           <span className="dw-ink" style={{ transform: `translateX(${ink.left}px)`, width: ink.width }} aria-hidden="true" />
         </div>
         <div className="dw-panel" role="tabpanel">
-          {tab === 'Inputs' && spec.inputs.map((f) => <Row key={f.k} id={id} f={f} c={all} />)}
-          {tab === 'Style' && spec.style.map((f) => <Row key={f.k} id={id} f={f} c={all} />)}
+          {tab === 'Inputs' && spec.inputs.map((f) => <Row key={f.k} id={sid} f={f} c={all} />)}
+          {tab === 'Style' && spec.style.map((f) => <Row key={f.k} id={sid} f={f} c={all} />)}
           {tab === 'Visibility' && tfs.map((t) => (
             <label key={t} className="dfp-check">
-              <input type="checkbox" checked={!offTfs.includes(t)} onChange={(e) => setIndOff(id, e.target.checked ? offTfs.filter((x) => x !== t) : [...offTfs, t])} />
+              <input type="checkbox" checked={!offTfs.includes(t)} onChange={(e) => setIndOff(sid, e.target.checked ? offTfs.filter((x) => x !== t) : [...offTfs, t])} />
               {tfLabel(t)}
             </label>
           ))}
@@ -121,12 +124,12 @@ export function IndicatorDialog({ id, tfs, onClose }: { id: string | null; tfs: 
         <footer className="dw-foot">
           <Menu label="Defaults" title="Defaults" className="btn btn-quiet btn-sm" trigger={<span>Defaults</span>}>
             {(close) => (
-              <button type="button" role="menuitem" onClick={() => { setIndCfg(id, { ...IND_DEFAULTS[id] }); setIndOff(id, []); close() }}>Reset settings</button>
+              <button type="button" role="menuitem" onClick={() => { setIndCfg(sid, { ...IND_DEFAULTS[sid] }); setIndOff(sid, []); close() }}>Reset settings</button>
             )}
           </Menu>
           <span className="dw-grow" />
           <button type="button" className="btn btn-quiet btn-sm" onClick={cancel}>Cancel</button>
-          <button type="submit" className="btn btn-sm">Ok</button>
+          <button type="submit" className="btn btn-primary btn-sm">Ok</button>
         </footer>
       </form>
     </Dialog>

@@ -1,0 +1,1801 @@
+[
+ {
+  "effective": "2016-12-19",
+  "added": [
+   {
+    "ticker": "CTAS",
+    "name": "Cintas"
+   },
+   {
+    "ticker": "HAS",
+    "name": "Hasbro"
+   },
+   {
+    "ticker": "HOLX",
+    "name": "Hologic"
+   },
+   {
+    "ticker": "KLAC",
+    "name": "KLA-Tencor"
+   }
+  ],
+  "removed": [
+   {
+    "ticker": "BBBY",
+    "name": "Bed Bath & Beyond",
+    "why": "ranking",
+    "later_ticker": "BBBY"
+   },
+   {
+    "ticker": "NTAP",
+    "name": "NetApp",
+    "why": "ranking",
+    "later_ticker": "NTAP"
+   },
+   {
+    "ticker": "SRCL",
+    "name": "Stericycle",
+    "why": "ranking",
+    "later_ticker": "SRCL"
+   },
+   {
+    "ticker": "WFM",
+    "name": "Whole Foods Market",
+    "why": "ranking",
+    "later_ticker": "WFM"
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=Nasdaq-100&oldid=759207943",
+   "https://ir.nasdaq.com/news-releases/news-release-details/annual-changes-nasdaq-100-index-5",
+   "https://en.wikipedia.org/wiki/Historical_components_of_the_Nasdaq-100",
+   "https://financhle.com/nasdaq100-additions-and-removals"
+  ],
+  "confidence": "two_sources"
+ },
+ {
+  "effective": "2017-02-07",
+  "added": [
+   {
+    "ticker": "JBHT",
+    "name": "J.B. Hunt"
+   }
+  ],
+  "removed": [
+   {
+    "ticker": "NXPI",
+    "name": "NXP Semiconductors",
+    "why": "other",
+    "later_ticker": "NXPI",
+    "note": "removed ahead of pending Qualcomm merger; rejoined 2018-11-05"
+   }
+  ],
+  "sources": [
+   "https://stockhouse.com/news/press-releases/2017/01/30/j-b-hunt-transport-services-inc-to-join-the-nasdaq-100-index-beginning-february",
+   "https://mondovisione.com/news/jb-hunt-transport-services-inc-to-join-the-nasdaq-100-index-beginning-februa-2017131",
+   "https://en.wikipedia.org/wiki/Historical_components_of_the_Nasdaq-100",
+   "https://financhle.com/nasdaq100-additions-and-removals"
+  ],
+  "confidence": "two_sources"
+ },
+ {
+  "effective": "2017-03-20",
+  "added": [
+   {
+    "ticker": "IDXX",
+    "name": "Idexx Laboratories"
+   }
+  ],
+  "removed": [
+   {
+    "ticker": "SBAC",
+    "name": "SBA Communications",
+    "why": "reclassified",
+    "later_ticker": "SBAC",
+    "note": "converted to a REIT"
+   }
+  ],
+  "sources": [
+   "https://sites.google.com/site/unofficialnasdaq100site/index-of-changes",
+   "https://ir.nasdaq.com/news-releases/news-release-details/idexx-laboratories-inc-join-nasdaq-100-index-beginning-march-20",
+   "https://en.wikipedia.org/wiki/Historical_components_of_the_Nasdaq-100",
+   "https://financhle.com/nasdaq100-additions-and-removals"
+  ],
+  "confidence": "two_sources"
+ },
+ {
+  "effective": "2017-04-24",
+  "added": [
+   {
+    "ticker": "WYNN",
+    "name": "Wynn Resorts"
+   }
+  ],
+  "removed": [
+   {
+    "ticker": "TRIP",
+    "name": "TripAdvisor",
+    "why": "ranking",
+    "later_ticker": "TRIP"
+   }
+  ],
+  "sources": [
+   "https://globenewswire.com/news-release/2017/04/14/960377/0/en/Wynn-Resorts-Limited-to-Join-the-NASDAQ-100-Index-Beginning-April-24-2017.doc",
+   "https://mondovisione.com/news/wynn-resorts-limited-to-join-the-nasdaq-100-index-beginning-april-24-2017-2017414",
+   "https://en.wikipedia.org/wiki/Historical_components_of_the_Nasdaq-100",
+   "https://financhle.com/nasdaq100-additions-and-removals"
+  ],
+  "confidence": "two_sources"
+ },
+ {
+  "effective": "2017-06-19",
+  "added": [
+   {
+    "ticker": "MELI",
+    "name": "MercadoLibre"
+   }
+  ],
+  "removed": [
+   {
+    "ticker": "YHOO",
+    "name": "Yahoo! Inc.",
+    "why": "other",
+    "later_ticker": "AABA",
+    "note": "Yahoo operating business sold to Verizon; remainder Altaba (AABA), closed-end fund"
+   }
+  ],
+  "sources": [
+   "https://www.benzinga.com/node/9592438",
+   "https://fortune.com/2017/06/19/altaba-yahoo-nasdaq",
+   "https://en.wikipedia.org/wiki/Historical_components_of_the_Nasdaq-100",
+   "https://financhle.com/nasdaq100-additions-and-removals"
+  ],
+  "confidence": "two_sources"
+ },
+ {
+  "effective": "2017-10-23",
+  "added": [
+   {
+    "ticker": "ALGN",
+    "name": "Align Technology"
+   }
+  ],
+  "removed": [
+   {
+    "ticker": "MAT",
+    "name": "Mattel",
+    "why": "ranking",
+    "later_ticker": "MAT"
+   }
+  ],
+  "sources": [
+   "https://ir.nasdaq.com/news-releases/news-release-details/align-technology-inc-join-nasdaq-100-index-beginning-october-23",
+   "https://mondovisione.com/news/align-technology-inc-to-join-the-nasdaq-100-index-beginning-october-23-2017-20171014/",
+   "https://en.wikipedia.org/wiki/Historical_components_of_the_Nasdaq-100",
+   "https://financhle.com/nasdaq100-additions-and-removals"
+  ],
+  "confidence": "two_sources"
+ },
+ {
+  "effective": "2017-12-18",
+  "added": [
+   {
+    "ticker": "ASML",
+    "name": "ASML Holding"
+   },
+   {
+    "ticker": "CDNS",
+    "name": "Cadence Design Systems"
+   },
+   {
+    "ticker": "SNPS",
+    "name": "Synopsys"
+   },
+   {
+    "ticker": "TTWO",
+    "name": "Take-Two Interactive"
+   },
+   {
+    "ticker": "WDAY",
+    "name": "Workday"
+   }
+  ],
+  "removed": [
+   {
+    "ticker": "AKAM",
+    "name": "Akamai Technologies",
+    "why": "ranking",
+    "later_ticker": "AKAM"
+   },
+   {
+    "ticker": "DISCA",
+    "name": "Discovery Communications Series A",
+    "why": "ranking",
+    "later_ticker": "WBD",
+    "note": "Discovery became Warner Bros. Discovery (WBD) 2022-04-11"
+   },
+   {
+    "ticker": "DISCK",
+    "name": "Discovery Communications Series C",
+    "why": "ranking",
+    "later_ticker": "WBD",
+    "note": "Discovery became Warner Bros. Discovery (WBD) 2022-04-11"
+   },
+   {
+    "ticker": "NCLH",
+    "name": "Norwegian Cruise Line Holdings",
+    "why": "moved_exchange",
+    "later_ticker": "NCLH",
+    "note": "Norwegian Cruise Line moved its listing to NYSE (per Wikipedia)"
+   },
+   {
+    "ticker": "TSCO",
+    "name": "Tractor Supply",
+    "why": "ranking",
+    "later_ticker": "TSCO"
+   },
+   {
+    "ticker": "VIAB",
+    "name": "Viacom",
+    "why": "ranking",
+    "later_ticker": "PSKY",
+    "note": "Viacom B -> ViacomCBS VIAC (2019-12) -> PARA (2022-02) -> PSKY (2025-08)"
+   }
+  ],
+  "sources": [
+   "https://mondovisione.com/news/annual-changes-to-the-nasdaq-100-index-6-2017129",
+   "https://www.benzinga.com/node/10894255",
+   "https://sites.google.com/site/unofficialnasdaq100site/index-of-changes",
+   "https://en.wikipedia.org/wiki/Historical_components_of_the_Nasdaq-100",
+   "https://financhle.com/nasdaq100-additions-and-removals"
+  ],
+  "confidence": "two_sources"
+ },
+ {
+  "effective": "2018-03-09",
+  "added": [],
+  "removed": [
+   {
+    "ticker": "LVNTA",
+    "name": "Liberty Ventures Series A",
+    "why": "delisted",
+    "later_ticker": null,
+    "note": "redeemed for GCI Liberty (GLIBA) in split-off; Liberty Interactive delisted LVNTA/LVNTB"
+   }
+  ],
+  "sources": [
+   "https://financhle.com/nasdaq100-additions-and-removals",
+   "https://investors.qvcgrp.com/investors/sec-filings/pre-split-liberty-interactive/content/0001104659-18-017857/a18-8242_18k.htm",
+   "https://www.nasdaqtrader.com/TraderNews.aspx?id=ECA2018-36",
+   "https://en.wikipedia.org/w/index.php?title=Nasdaq-100&oldid=819525486"
+  ],
+  "confidence": "uncertain",
+  "note": "uncertain date: financhle lists 2018-03-08 (=effective 03-09 in its convention); the split-off completed after close 2018-03-09 and Liberty requested delisting from 2018-03-09, so true effective date is 2018-03-09 or 2018-03-12. Not in Wikipedia's table (found by snapshot diff + financhle)."
+ },
+ {
+  "effective": "2018-07-23",
+  "added": [
+   {
+    "ticker": "PEP",
+    "name": "PepsiCo"
+   }
+  ],
+  "removed": [
+   {
+    "ticker": "DISH",
+    "name": "Dish Network",
+    "why": "ranking",
+    "later_ticker": "DISH"
+   }
+  ],
+  "sources": [
+   "https://mondovisione.com/news/pepsico-inc-to-join-the-nasdaq-100-index-beginning-july-23-2018-2018717",
+   "https://www.streetinsider.com/Insider+Trades/PepsiCo+%28PEP%29+to+Join+NASDAQ-100%2C+Replacing+DISH+%28DISH%29/14404415.html",
+   "https://en.wikipedia.org/wiki/Historical_components_of_the_Nasdaq-100",
+   "https://financhle.com/nasdaq100-additions-and-removals"
+  ],
+  "confidence": "two_sources"
+ },
+ {
+  "effective": "2018-11-05",
+  "added": [
+   {
+    "ticker": "NXPI",
+    "name": "NXP Semiconductors"
+   }
+  ],
+  "removed": [
+   {
+    "ticker": "CA",
+    "name": "CA Inc.",
+    "why": "acquired",
+    "later_ticker": null,
+    "note": "CA Inc acquired by Broadcom; NXP rejoined"
+   }
+  ],
+  "sources": [
+   "https://sites.google.com/site/unofficialnasdaq100site/index-of-changes",
+   "https://en.wikipedia.org/wiki/Historical_components_of_the_Nasdaq-100",
+   "https://financhle.com/nasdaq100-additions-and-removals"
+  ],
+  "confidence": "two_sources"
+ },
+ {
+  "effective": "2018-11-19",
+  "added": [
+   {
+    "ticker": "XEL",
+    "name": "Xcel Energy"
+   }
+  ],
+  "removed": [
+   {
+    "ticker": "XRAY",
+    "name": "Dentsply Sirona",
+    "why": "ranking",
+    "later_ticker": "XRAY"
+   }
+  ],
+  "sources": [
+   "https://www.benzinga.com/node/12675061",
+   "https://mondovisione.com/news/xcel-energy-inc-to-join-the-nasdaq-100-index-beginning-november-19-2018-20181110",
+   "https://en.wikipedia.org/wiki/Historical_components_of_the_Nasdaq-100",
+   "https://financhle.com/nasdaq100-additions-and-removals"
+  ],
+  "confidence": "two_sources"
+ },
+ {
+  "effective": "2018-12-24",
+  "added": [
+   {
+    "ticker": "AMD",
+    "name": "Advanced Micro Devices"
+   },
+   {
+    "ticker": "LULU",
+    "name": "lululemon Athletica"
+   },
+   {
+    "ticker": "NTAP",
+    "name": "NetApp"
+   },
+   {
+    "ticker": "UAL",
+    "name": "United Continental Holdings"
+   },
+   {
+    "ticker": "VRSN",
+    "name": "Verisign"
+   },
+   {
+    "ticker": "WLTW",
+    "name": "Willis Towers Watson"
+   }
+  ],
+  "removed": [
+   {
+    "ticker": "ESRX",
+    "name": "Express Scripts",
+    "why": "ranking",
+    "later_ticker": null,
+    "note": "Express Scripts acquired by Cigna (closed Dec 2018, not verified here)"
+   },
+   {
+    "ticker": "HOLX",
+    "name": "Hologic",
+    "why": "ranking",
+    "later_ticker": "HOLX"
+   },
+   {
+    "ticker": "QRTEA",
+    "name": "Qurate Retail",
+    "why": "ranking",
+    "later_ticker": "QVCGA",
+    "note": "Qurate (ex Liberty Interactive QVCA) became QVC Group QVCGA 2025-02-24; OTC since 2026-04"
+   },
+   {
+    "ticker": "SHPG",
+    "name": "Shire PLC",
+    "why": "ranking",
+    "later_ticker": null,
+    "note": "Shire acquired by Takeda (Jan 2019, not verified here)"
+   },
+   {
+    "ticker": "STX",
+    "name": "Seagate Technology",
+    "why": "ranking",
+    "later_ticker": "STX"
+   },
+   {
+    "ticker": "VOD",
+    "name": "Vodafone",
+    "why": "ranking",
+    "later_ticker": "VOD"
+   }
+  ],
+  "sources": [
+   "https://ir.nasdaq.com/node/99731",
+   "https://mondovisione.com/news/annual-changes-to-the-nasdaq-100-index-7-20181215",
+   "https://stockhouse.com/news/press-releases/2018/12/14/annual-changes-to-the-nasdaq-100-index",
+   "https://sites.google.com/site/unofficialnasdaq100site/index-of-changes",
+   "https://en.wikipedia.org/wiki/Historical_components_of_the_Nasdaq-100",
+   "https://financhle.com/nasdaq100-additions-and-removals"
+  ],
+  "confidence": "two_sources"
+ },
+ {
+  "effective": "2019-11-21",
+  "added": [
+   {
+    "ticker": "EXC",
+    "name": "Exelon"
+   }
+  ],
+  "removed": [
+   {
+    "ticker": "CELG",
+    "name": "Celgene",
+    "why": "acquired",
+    "later_ticker": null,
+    "note": "acquired by Bristol-Myers Squibb"
+   }
+  ],
+  "sources": [
+   "https://mondovisione.com/news/media-and-resources/news/exelon-corporation-to-join-the-nasdaq-100-index-beginning-november-21-2019-20191119",
+   "https://en.wikipedia.org/wiki/Historical_components_of_the_Nasdaq-100",
+   "https://financhle.com/nasdaq100-additions-and-removals"
+  ],
+  "confidence": "two_sources"
+ },
+ {
+  "effective": "2019-12-23",
+  "added": [
+   {
+    "ticker": "ANSS",
+    "name": "Ansys"
+   },
+   {
+    "ticker": "CDW",
+    "name": "CDW"
+   },
+   {
+    "ticker": "CPRT",
+    "name": "Copart"
+   },
+   {
+    "ticker": "CSGP",
+    "name": "CoStar Group"
+   },
+   {
+    "ticker": "SGEN",
+    "name": "Seattle Genetics"
+   },
+   {
+    "ticker": "SPLK",
+    "name": "Splunk"
+   }
+  ],
+  "removed": [
+   {
+    "ticker": "HAS",
+    "name": "Hasbro",
+    "why": "ranking",
+    "later_ticker": "HAS"
+   },
+   {
+    "ticker": "HSIC",
+    "name": "Henry Schein",
+    "why": "ranking",
+    "later_ticker": "HSIC"
+   },
+   {
+    "ticker": "JBHT",
+    "name": "J.B. Hunt",
+    "why": "ranking",
+    "later_ticker": "JBHT"
+   },
+   {
+    "ticker": "MYL",
+    "name": "Mylan",
+    "why": "ranking",
+    "later_ticker": "VTRS",
+    "note": "Mylan became Viatris (VTRS) 2020-11-17"
+   },
+   {
+    "ticker": "NLOK",
+    "name": "NortonLifeLock",
+    "why": "ranking",
+    "later_ticker": "GEN",
+    "note": "NortonLifeLock (ex-Symantec SYMC) became Gen Digital (GEN) 2022-11-08"
+   },
+   {
+    "ticker": "WYNN",
+    "name": "Wynn Resorts",
+    "why": "ranking",
+    "later_ticker": "WYNN"
+   }
+  ],
+  "sources": [
+   "https://www.nasdaq.com/press-release/annual-changes-to-the-nasdaq-100-index-2019-12-13",
+   "https://www.globenewswire.com/news-release/2019/12/14/1960629/0/en/annual-changes-to-the-nasdaq-100-index.html",
+   "https://en.wikipedia.org/wiki/Historical_components_of_the_Nasdaq-100",
+   "https://financhle.com/nasdaq100-additions-and-removals"
+  ],
+  "confidence": "two_sources",
+  "note": "Wikipedia/financhle show MYL as VTRS and NLOK; tickers at the time: MYL, NLOK."
+ },
+ {
+  "effective": "2020-04-20",
+  "added": [
+   {
+    "ticker": "DXCM",
+    "name": "Dexcom"
+   }
+  ],
+  "removed": [
+   {
+    "ticker": "AAL",
+    "name": "American Airlines",
+    "why": "ranking",
+    "later_ticker": "AAL"
+   }
+  ],
+  "sources": [
+   "https://www.nasdaq.com/press-release/dexcom-inc.-to-join-the-nasdaq-100-index-beginning-april-20-2020-2020-04-10",
+   "https://en.wikipedia.org/wiki/Historical_components_of_the_Nasdaq-100",
+   "https://financhle.com/nasdaq100-additions-and-removals"
+  ],
+  "confidence": "two_sources"
+ },
+ {
+  "effective": "2020-04-30",
+  "added": [
+   {
+    "ticker": "ZM",
+    "name": "Zoom Video Communications"
+   }
+  ],
+  "removed": [
+   {
+    "ticker": "WLTW",
+    "name": "Willis Towers Watson",
+    "why": "ranking",
+    "later_ticker": "WLTW"
+   }
+  ],
+  "sources": [
+   "https://www.nasdaq.com/press-release/zoom-video-communications-inc.-to-join-the-nasdaq-100-index-beginning-april-30-2020",
+   "https://en.wikipedia.org/wiki/Historical_components_of_the_Nasdaq-100",
+   "https://financhle.com/nasdaq100-additions-and-removals"
+  ],
+  "confidence": "two_sources"
+ },
+ {
+  "effective": "2020-06-22",
+  "added": [
+   {
+    "ticker": "DOCU",
+    "name": "DocuSign"
+   }
+  ],
+  "removed": [
+   {
+    "ticker": "UAL",
+    "name": "United Airlines Holdings",
+    "why": "ranking",
+    "later_ticker": "UAL"
+   }
+  ],
+  "sources": [
+   "https://www.nasdaq.com/press-release/docusign-inc.-to-join-the-nasdaq-100-index-beginning-june-22-2020-2020-06-12",
+   "https://en.wikipedia.org/wiki/Historical_components_of_the_Nasdaq-100",
+   "https://financhle.com/nasdaq100-additions-and-removals"
+  ],
+  "confidence": "two_sources"
+ },
+ {
+  "effective": "2020-07-20",
+  "added": [
+   {
+    "ticker": "MRNA",
+    "name": "Moderna"
+   }
+  ],
+  "removed": [
+   {
+    "ticker": "CSGP",
+    "name": "CoStar Group",
+    "why": "reclassified",
+    "later_ticker": "CSGP",
+    "note": "Nasdaq release: ICB reclassification (Wikipedia says min weight); CoStar re-added 2022-12, removed 2026-05"
+   }
+  ],
+  "sources": [
+   "https://www.globenewswire.com/news-release/2020/07/13/2061339/0/en/Moderna-Inc-to-Join-the-NASDAQ-100-Index-Beginning-July-20-2020.html",
+   "https://en.wikipedia.org/wiki/Historical_components_of_the_Nasdaq-100",
+   "https://financhle.com/nasdaq100-additions-and-removals"
+  ],
+  "confidence": "two_sources"
+ },
+ {
+  "effective": "2020-08-24",
+  "added": [
+   {
+    "ticker": "PDD",
+    "name": "Pinduoduo"
+   }
+  ],
+  "removed": [
+   {
+    "ticker": "NTAP",
+    "name": "NetApp",
+    "why": "ranking",
+    "later_ticker": "NTAP"
+   }
+  ],
+  "sources": [
+   "https://www.nasdaq.com/press-release/pinduoduo-inc.-to-join-the-nasdaq-100-index-beginning-august-24-2020-2020-08-14",
+   "https://en.wikipedia.org/wiki/Historical_components_of_the_Nasdaq-100",
+   "https://financhle.com/nasdaq100-additions-and-removals"
+  ],
+  "confidence": "two_sources"
+ },
+ {
+  "effective": "2020-10-19",
+  "added": [
+   {
+    "ticker": "KDP",
+    "name": "Keurig Dr Pepper"
+   }
+  ],
+  "removed": [
+   {
+    "ticker": "WDC",
+    "name": "Western Digital",
+    "why": "ranking",
+    "later_ticker": "WDC"
+   }
+  ],
+  "sources": [
+   "https://m.mondovisione.com/news/keurig-dr-pepper-inc-to-join-the-nasdaq-100-index-beginning-october-19-2020-20201010",
+   "https://en.wikipedia.org/wiki/Historical_components_of_the_Nasdaq-100",
+   "https://financhle.com/nasdaq100-additions-and-removals"
+  ],
+  "confidence": "two_sources"
+ },
+ {
+  "effective": "2020-12-21",
+  "added": [
+   {
+    "ticker": "AEP",
+    "name": "American Electric Power"
+   },
+   {
+    "ticker": "MRVL",
+    "name": "Marvell Technology"
+   },
+   {
+    "ticker": "MTCH",
+    "name": "Match Group"
+   },
+   {
+    "ticker": "OKTA",
+    "name": "Okta"
+   },
+   {
+    "ticker": "PTON",
+    "name": "Peloton"
+   },
+   {
+    "ticker": "TEAM",
+    "name": "Atlassian"
+   }
+  ],
+  "removed": [
+   {
+    "ticker": "BMRN",
+    "name": "BioMarin Pharmaceutical",
+    "why": "ranking",
+    "later_ticker": "BMRN"
+   },
+   {
+    "ticker": "CTXS",
+    "name": "Citrix Systems",
+    "why": "ranking",
+    "later_ticker": "CTXS"
+   },
+   {
+    "ticker": "EXPE",
+    "name": "Expedia",
+    "why": "ranking",
+    "later_ticker": "EXPE"
+   },
+   {
+    "ticker": "LBTYA",
+    "name": "Liberty Global",
+    "why": "ranking",
+    "later_ticker": "LBTYA"
+   },
+   {
+    "ticker": "LBTYK",
+    "name": "Liberty Global",
+    "why": "ranking",
+    "later_ticker": "LBTYK"
+   },
+   {
+    "ticker": "TTWO",
+    "name": "Take-Two Interactive",
+    "why": "ranking",
+    "later_ticker": "TTWO"
+   },
+   {
+    "ticker": "ULTA",
+    "name": "Ulta Beauty",
+    "why": "ranking",
+    "later_ticker": "ULTA"
+   }
+  ],
+  "sources": [
+   "https://www.globenewswire.com/news-release/2020/12/12/2144096/0/en/annual-changes-to-the-nasdaq-100-index.html",
+   "https://www.nasdaq.com/press-release/annual-changes-to-the-nasdaq-100-index-2020-12-11",
+   "https://en.wikipedia.org/wiki/Historical_components_of_the_Nasdaq-100",
+   "https://financhle.com/nasdaq100-additions-and-removals"
+  ],
+  "confidence": "two_sources"
+ },
+ {
+  "effective": "2021-07-21",
+  "added": [
+   {
+    "ticker": "HON",
+    "name": "Honeywell"
+   }
+  ],
+  "removed": [
+   {
+    "ticker": "ALXN",
+    "name": "Alexion Pharmaceuticals",
+    "why": "acquired",
+    "later_ticker": null,
+    "note": "acquired by AstraZeneca"
+   }
+  ],
+  "sources": [
+   "https://www.benzinga.com/node/21989984",
+   "https://en.wikipedia.org/wiki/Historical_components_of_the_Nasdaq-100",
+   "https://financhle.com/nasdaq100-additions-and-removals"
+  ],
+  "confidence": "two_sources"
+ },
+ {
+  "effective": "2021-08-26",
+  "added": [
+   {
+    "ticker": "CRWD",
+    "name": "Crowdstrike"
+   }
+  ],
+  "removed": [
+   {
+    "ticker": "MXIM",
+    "name": "Maxim Integrated Products",
+    "why": "acquired",
+    "later_ticker": null,
+    "note": "acquired by Analog Devices"
+   }
+  ],
+  "sources": [
+   "https://www.globenewswire.com/news-release/2021/08/24/2285158/0/en/CrowdStrike-Holdings-Inc-to-Join-the-NASDAQ-100-Index-Beginning-August-26-2021.html",
+   "https://en.wikipedia.org/wiki/Historical_components_of_the_Nasdaq-100",
+   "https://financhle.com/nasdaq100-additions-and-removals"
+  ],
+  "confidence": "two_sources"
+ },
+ {
+  "effective": "2021-12-20",
+  "added": [
+   {
+    "ticker": "ABNB",
+    "name": "Airbnb"
+   },
+   {
+    "ticker": "FTNT",
+    "name": "Fortinet"
+   },
+   {
+    "ticker": "PANW",
+    "name": "Palo Alto Networks"
+   },
+   {
+    "ticker": "LCID",
+    "name": "Lucid Group"
+   },
+   {
+    "ticker": "ZS",
+    "name": "Zscaler"
+   },
+   {
+    "ticker": "DDOG",
+    "name": "Datadog"
+   }
+  ],
+  "removed": [
+   {
+    "ticker": "CDW",
+    "name": "CDW",
+    "why": "ranking",
+    "later_ticker": "CDW"
+   },
+   {
+    "ticker": "FOXA",
+    "name": "Fox Corporation",
+    "why": "ranking",
+    "later_ticker": "FOXA",
+    "note": "ticker was reused: pre-2019-03-19 FOXA is Twenty-First Century Fox, after is Fox Corp"
+   },
+   {
+    "ticker": "FOX",
+    "name": "Fox Corporation",
+    "why": "ranking",
+    "later_ticker": "FOX",
+    "note": "ticker was reused: pre-2019-03-19 FOX is Twenty-First Century Fox, after is Fox Corp"
+   },
+   {
+    "ticker": "CERN",
+    "name": "Cerner",
+    "why": "ranking",
+    "later_ticker": null,
+    "note": "annual re-ranking; Oracle acquisition closed 2022-06"
+   },
+   {
+    "ticker": "CHKP",
+    "name": "Check Point",
+    "why": "ranking",
+    "later_ticker": "CHKP"
+   },
+   {
+    "ticker": "TCOM",
+    "name": "Trip.com",
+    "why": "ranking",
+    "later_ticker": "TCOM",
+    "note": "Trip.com Group (ADR ticker TCOM)"
+   },
+   {
+    "ticker": "INCY",
+    "name": "Incyte",
+    "why": "ranking",
+    "later_ticker": "INCY"
+   }
+  ],
+  "sources": [
+   "https://mondovisione.com/news/annual-changes-to-the-nasdaq-100-index-10-20211211/",
+   "https://stockhouse.com/news/press-releases/2021/12/10/annual-changes-to-the-nasdaq-100-index-xae",
+   "https://en.wikipedia.org/wiki/Historical_components_of_the_Nasdaq-100",
+   "https://financhle.com/nasdaq100-additions-and-removals"
+  ],
+  "confidence": "two_sources"
+ },
+ {
+  "effective": "2022-01-24",
+  "added": [
+   {
+    "ticker": "ODFL",
+    "name": "Old Dominion Freight Line"
+   }
+  ],
+  "removed": [
+   {
+    "ticker": "PTON",
+    "name": "Peloton",
+    "why": "ranking",
+    "later_ticker": "PTON"
+   }
+  ],
+  "sources": [
+   "https://mondovisione.com/news/old-dominion-freight-line-inc-to-join-the-nasdaq-100-index-beginning-january-2-2022114",
+   "https://www.streetinsider.com/Index+Changes/Old+Dominion+Freight+Line+%28ODFL%29+to+Join+NASDAQ+100+Index+on+January+24th%2C+2022/19460782.html",
+   "https://en.wikipedia.org/wiki/Historical_components_of_the_Nasdaq-100",
+   "https://financhle.com/nasdaq100-additions-and-removals"
+  ],
+  "confidence": "two_sources"
+ },
+ {
+  "effective": "2022-02-02",
+  "added": [
+   {
+    "ticker": "CEG",
+    "name": "Constellation Energy"
+   }
+  ],
+  "removed": [],
+  "sources": [
+   "https://finance.yahoo.com/news/constellation-energy-corp-joined-nasdaq-010000704.html",
+   "https://en.wikipedia.org/wiki/Historical_components_of_the_Nasdaq-100",
+   "https://financhle.com/nasdaq100-additions-and-removals"
+  ],
+  "confidence": "two_sources"
+ },
+ {
+  "effective": "2022-02-22",
+  "added": [
+   {
+    "ticker": "AZN",
+    "name": "AstraZeneca"
+   }
+  ],
+  "removed": [
+   {
+    "ticker": "XLNX",
+    "name": "Xilinx",
+    "why": "acquired",
+    "later_ticker": null,
+    "note": "acquired by AMD"
+   }
+  ],
+  "sources": [
+   "https://mondovisione.com/news/astrazeneca-plc-adr-to-join-the-nasdaq-100-index-beginning-february-22-2022-2022211",
+   "https://www.barchart.com/story/news/7268147/astrazeneca-plc-adr-to-join-the-nasdaq-100-index-beginning-february-22-2022",
+   "https://en.wikipedia.org/wiki/Historical_components_of_the_Nasdaq-100",
+   "https://financhle.com/nasdaq100-additions-and-removals"
+  ],
+  "confidence": "two_sources"
+ },
+ {
+  "effective": "2022-11-21",
+  "added": [
+   {
+    "ticker": "ENPH",
+    "name": "Enphase Energy"
+   }
+  ],
+  "removed": [
+   {
+    "ticker": "OKTA",
+    "name": "Okta",
+    "why": "ranking",
+    "later_ticker": "OKTA"
+   }
+  ],
+  "sources": [
+   "https://www.globenewswire.com/news-release/2022/11/12/2554432/6948/en/Enphase-Energy-Inc-to-Join-the-NASDAQ-100-Index-Beginning-November-21-2022.html",
+   "https://mondovisione.com/news/enphase-energy-inc-to-join-the-nasdaq-100-index-beginning-november-21-2022-20221112",
+   "https://en.wikipedia.org/wiki/Historical_components_of_the_Nasdaq-100",
+   "https://financhle.com/nasdaq100-additions-and-removals"
+  ],
+  "confidence": "two_sources"
+ },
+ {
+  "effective": "2022-12-19",
+  "added": [
+   {
+    "ticker": "CSGP",
+    "name": "CoStar Group"
+   },
+   {
+    "ticker": "RIVN",
+    "name": "Rivian Automotive"
+   },
+   {
+    "ticker": "WBD",
+    "name": "Warner Bros. Discovery"
+   },
+   {
+    "ticker": "GFS",
+    "name": "GlobalFoundries"
+   },
+   {
+    "ticker": "BKR",
+    "name": "Baker Hughes"
+   },
+   {
+    "ticker": "FANG",
+    "name": "Diamondback Energy"
+   }
+  ],
+  "removed": [
+   {
+    "ticker": "VRSN",
+    "name": "VeriSign",
+    "why": "ranking",
+    "later_ticker": "VRSN"
+   },
+   {
+    "ticker": "SWKS",
+    "name": "Skyworks",
+    "why": "ranking",
+    "later_ticker": "SWKS"
+   },
+   {
+    "ticker": "NTES",
+    "name": "NetEase",
+    "why": "ranking",
+    "later_ticker": "NTES"
+   },
+   {
+    "ticker": "SPLK",
+    "name": "Splunk",
+    "why": "ranking",
+    "later_ticker": "SPLK"
+   },
+   {
+    "ticker": "BIDU",
+    "name": "Baidu",
+    "why": "ranking",
+    "later_ticker": "BIDU"
+   },
+   {
+    "ticker": "MTCH",
+    "name": "Match Group",
+    "why": "ranking",
+    "later_ticker": "MTCH"
+   },
+   {
+    "ticker": "DOCU",
+    "name": "DocuSign",
+    "why": "ranking",
+    "later_ticker": "DOCU"
+   }
+  ],
+  "sources": [
+   "https://www.streetinsider.com/Press+Releases/Annual+Changes+to+the+Nasdaq-100+Index/20954729.html",
+   "https://mondovisione.com/news/annual-changes-to-the-nasdaq-100-index-11-20221210",
+   "https://www.foxbusiness.com/markets/rivian-warner-bros-discovery-join-nasdaq-100-rebalancing",
+   "https://en.wikipedia.org/wiki/Historical_components_of_the_Nasdaq-100",
+   "https://financhle.com/nasdaq100-additions-and-removals"
+  ],
+  "confidence": "two_sources"
+ },
+ {
+  "effective": "2023-06-07",
+  "added": [
+   {
+    "ticker": "GEHC",
+    "name": "GE HealthCare"
+   }
+  ],
+  "removed": [
+   {
+    "ticker": "FISV",
+    "name": "Fiserv",
+    "why": "moved_exchange",
+    "later_ticker": "FISV",
+    "note": "moved to NYSE as FI on 2023-06-07, back to Nasdaq as FISV 2025-11-11"
+   }
+  ],
+  "sources": [
+   "https://mondovisione.com/news/ge-healthcare-technologies-inc-to-join-the-nasdaq-100-index-beginning-june-7-2023531",
+   "https://finance.yahoo.com/news/ge-healthcare-technologies-inc-join-000000473.html",
+   "https://en.wikipedia.org/wiki/Historical_components_of_the_Nasdaq-100",
+   "https://financhle.com/nasdaq100-additions-and-removals"
+  ],
+  "confidence": "two_sources"
+ },
+ {
+  "effective": "2023-06-20",
+  "added": [
+   {
+    "ticker": "ON",
+    "name": "Onsemi"
+   }
+  ],
+  "removed": [
+   {
+    "ticker": "RIVN",
+    "name": "Rivian Automotive",
+    "why": "ranking",
+    "later_ticker": "RIVN"
+   }
+  ],
+  "sources": [
+   "https://mondovisione.com/news/onsemi-to-join-the-nasdaq-100-index-beginning-june-20-2023-2023610",
+   "https://electrek.co/2023/06/13/rivian-rivn-will-lose-spot-nasdaq-100-index/",
+   "https://en.wikipedia.org/wiki/Historical_components_of_the_Nasdaq-100",
+   "https://financhle.com/nasdaq100-additions-and-removals"
+  ],
+  "confidence": "two_sources"
+ },
+ {
+  "effective": "2023-07-17",
+  "added": [
+   {
+    "ticker": "TTD",
+    "name": "The Trade Desk"
+   }
+  ],
+  "removed": [
+   {
+    "ticker": "ATVI",
+    "name": "Activision Blizzard",
+    "why": "acquired",
+    "later_ticker": null,
+    "note": "removed ahead of the pending Microsoft acquisition; deal closed later (Oct 2023, not verified here)"
+   }
+  ],
+  "sources": [
+   "https://www.globenewswire.com/news-release/2023/07/13/2704032/0/en/The-Trade-Desk-Inc-to-Join-the-Nasdaq-100-Index-Beginning-July-17th-2023.html",
+   "https://shacknews.com/article/136250/activision-blizzard-atvi-removed-from-nasdaq-100-indexes",
+   "https://en.wikipedia.org/wiki/Historical_components_of_the_Nasdaq-100",
+   "https://financhle.com/nasdaq100-additions-and-removals"
+  ],
+  "confidence": "two_sources"
+ },
+ {
+  "effective": "2023-12-18",
+  "added": [
+   {
+    "ticker": "CDW",
+    "name": "CDW"
+   },
+   {
+    "ticker": "CCEP",
+    "name": "Coca-Cola Europacific Partners"
+   },
+   {
+    "ticker": "DASH",
+    "name": "DoorDash"
+   },
+   {
+    "ticker": "MDB",
+    "name": "MongoDB"
+   },
+   {
+    "ticker": "ROP",
+    "name": "Roper Technologies"
+   },
+   {
+    "ticker": "SPLK",
+    "name": "Splunk"
+   },
+   {
+    "ticker": "TTWO",
+    "name": "Take-Two Interactive"
+   }
+  ],
+  "removed": [
+   {
+    "ticker": "ALGN",
+    "name": "Align Technology",
+    "why": "ranking",
+    "later_ticker": "ALGN"
+   },
+   {
+    "ticker": "EBAY",
+    "name": "EBay",
+    "why": "ranking",
+    "later_ticker": "EBAY"
+   },
+   {
+    "ticker": "ENPH",
+    "name": "Enphase Energy",
+    "why": "ranking",
+    "later_ticker": "ENPH"
+   },
+   {
+    "ticker": "JD",
+    "name": "JD.com",
+    "why": "ranking",
+    "later_ticker": "JD"
+   },
+   {
+    "ticker": "LCID",
+    "name": "Lucid Group",
+    "why": "ranking",
+    "later_ticker": "LCID"
+   },
+   {
+    "ticker": "ZM",
+    "name": "Zoom Video Communications",
+    "why": "ranking",
+    "later_ticker": "ZM"
+   },
+   {
+    "ticker": "SGEN",
+    "name": "Seagen Inc.",
+    "why": "acquired",
+    "later_ticker": null,
+    "note": "acquired by Pfizer (closed 2023-12-14); index removal 2023-12-18"
+   }
+  ],
+  "sources": [
+   "https://mondovisione.com/news/annual-changes-to-the-nasdaq-100-index-12-2023129",
+   "https://finance.yahoo.com/news/annual-changes-nasdaq-100-index-010000080.html",
+   "https://www.nasdaq.com/press-release/update:-annual-changes-to-the-nasdaq-100r-index-2023-12-12",
+   "https://www.tipranks.com/news/the-fly/take-two-to-be-added-to-nasdaq-100-index-seagen-to-be-removed-at-open-on-12-18",
+   "https://sites.google.com/site/unofficialnasdaq100site/index-of-changes",
+   "https://en.wikipedia.org/wiki/Historical_components_of_the_Nasdaq-100",
+   "https://financhle.com/nasdaq100-additions-and-removals"
+  ],
+  "confidence": "two_sources",
+  "note": "SGEN/TTWO swap folded in (Wikipedia dates it 2023-12-14). 7 added, 7 removed."
+ },
+ {
+  "effective": "2024-03-18",
+  "added": [
+   {
+    "ticker": "LIN",
+    "name": "Linde"
+   }
+  ],
+  "removed": [
+   {
+    "ticker": "SPLK",
+    "name": "Splunk",
+    "why": "acquired",
+    "later_ticker": null,
+    "note": "acquired by Cisco"
+   }
+  ],
+  "sources": [
+   "https://www.globenewswire.com/news-release/2024/03/09/2843370/6948/en/Linde-plc-to-Join-the-Nasdaq-100-Index-Beginning-March-18-2024.html",
+   "https://mondovisione.com/news/linde-plc-to-join-the-nasdaq-100-index-beginning-march-18-2024-202439",
+   "https://en.wikipedia.org/wiki/Historical_components_of_the_Nasdaq-100",
+   "https://financhle.com/nasdaq100-additions-and-removals"
+  ],
+  "confidence": "two_sources"
+ },
+ {
+  "effective": "2024-06-24",
+  "added": [
+   {
+    "ticker": "ARM",
+    "name": "Arm Holdings"
+   }
+  ],
+  "removed": [
+   {
+    "ticker": "SIRI",
+    "name": "SiriusXM",
+    "why": "ranking",
+    "later_ticker": "SIRI"
+   }
+  ],
+  "sources": [
+   "https://www.barchart.com/story/news/26826663/arm-holdings-to-replace-sirius-xm-in-nasdaq-100-index",
+   "https://benzinga.com/z/39324969",
+   "https://en.wikipedia.org/wiki/Historical_components_of_the_Nasdaq-100",
+   "https://financhle.com/nasdaq100-additions-and-removals"
+  ],
+  "confidence": "two_sources"
+ },
+ {
+  "effective": "2024-07-22",
+  "added": [
+   {
+    "ticker": "SMCI",
+    "name": "Supermicro"
+   }
+  ],
+  "removed": [
+   {
+    "ticker": "WBA",
+    "name": "Walgreens Boots Alliance",
+    "why": "ranking",
+    "later_ticker": null,
+    "note": "Walgreens later taken private (not verified here)"
+   }
+  ],
+  "sources": [
+   "https://www.nasdaq.com/press-release/super-micro-computer-inc-join-nasdaq-100-indexr-beginning-july-22-2024-2024-07-12",
+   "https://mondovisione.com/news/super-micro-computer-inc-to-join-the-nasdaq-100-index-beginning-july-22-2024-2024713",
+   "https://en.wikipedia.org/wiki/Historical_components_of_the_Nasdaq-100",
+   "https://financhle.com/nasdaq100-additions-and-removals"
+  ],
+  "confidence": "two_sources"
+ },
+ {
+  "effective": "2024-11-18",
+  "added": [
+   {
+    "ticker": "APP",
+    "name": "AppLovin"
+   }
+  ],
+  "removed": [
+   {
+    "ticker": "DLTR",
+    "name": "Dollar Tree",
+    "why": "ranking",
+    "later_ticker": "DLTR"
+   }
+  ],
+  "sources": [
+   "https://mondovisione.com/news/applovin-corporation-to-join-the-nasdaq-100-index-beginning-november-18-2024-2024119",
+   "https://manilatimes.net/2024/11/09/tmt-newswire/globenewswire/applovin-corporation-to-join-the-nasdaq-100-index-beginningnovember-18-2024/2000966",
+   "https://en.wikipedia.org/wiki/Historical_components_of_the_Nasdaq-100",
+   "https://financhle.com/nasdaq100-additions-and-removals"
+  ],
+  "confidence": "two_sources"
+ },
+ {
+  "effective": "2024-12-23",
+  "added": [
+   {
+    "ticker": "PLTR",
+    "name": "Palantir Technologies"
+   },
+   {
+    "ticker": "MSTR",
+    "name": "MicroStrategy"
+   },
+   {
+    "ticker": "AXON",
+    "name": "Axon Enterprise"
+   }
+  ],
+  "removed": [
+   {
+    "ticker": "ILMN",
+    "name": "Ilumina",
+    "why": "ranking",
+    "later_ticker": "ILMN"
+   },
+   {
+    "ticker": "MRNA",
+    "name": "Moderna",
+    "why": "ranking",
+    "later_ticker": "MRNA"
+   },
+   {
+    "ticker": "SMCI",
+    "name": "Supermicro",
+    "why": "ranking",
+    "later_ticker": "SMCI"
+   }
+  ],
+  "sources": [
+   "https://www.nasdaq.com/press-release/annual-changes-nasdaq-100-indexr-2024-12-13",
+   "https://www.barchart.com/story/news/30052190/nasdaq-announces-annual-reconstitution-of-the-nasdaq-100-index-adding-palantir-microstrategy-and-axon",
+   "https://en.wikipedia.org/wiki/Historical_components_of_the_Nasdaq-100",
+   "https://financhle.com/nasdaq100-additions-and-removals"
+  ],
+  "confidence": "two_sources"
+ },
+ {
+  "effective": "2025-05-19",
+  "added": [
+   {
+    "ticker": "SHOP",
+    "name": "Shopify"
+   }
+  ],
+  "removed": [
+   {
+    "ticker": "MDB",
+    "name": "MongoDB",
+    "why": "ranking",
+    "later_ticker": "MDB"
+   }
+  ],
+  "sources": [
+   "https://www.globenewswire.com/news-release/2025/05/10/3078600/6948/en/index.html",
+   "https://www.nasdaq.com/articles/shopify-inc-added-nasdaq-100-index-and-related-indices-replacing-mongodb-inc",
+   "https://en.wikipedia.org/wiki/Historical_components_of_the_Nasdaq-100",
+   "https://financhle.com/nasdaq100-additions-and-removals"
+  ],
+  "confidence": "two_sources"
+ },
+ {
+  "effective": "2025-07-17",
+  "added": [],
+  "removed": [
+   {
+    "ticker": "ANSS",
+    "name": "Ansys",
+    "why": "acquired",
+    "later_ticker": null,
+    "note": "acquired by Synopsys; Thomson Reuters added 2025-07-28 as the replacement"
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Historical_components_of_the_Nasdaq-100",
+   "https://financhle.com/nasdaq100-additions-and-removals",
+   "https://seekingalpha.com/news/4469081-thomson-reuters-to-join-nasdaq-100-index-replacing-ansys"
+  ],
+  "confidence": "two_sources",
+  "note": "Ansys removed 2025-07-17 (deal close); Thomson Reuters added 2025-07-28 (separate change), so the index held 1 fewer name in between."
+ },
+ {
+  "effective": "2025-07-28",
+  "added": [
+   {
+    "ticker": "TRI",
+    "name": "Thomson Reuters"
+   }
+  ],
+  "removed": [],
+  "sources": [
+   "https://www.barchart.com/story/news/33505943/thomson-reuters-corp-to-join-the-nasdaq-100-index-beginning-july-28-2025",
+   "https://m.mondovisione.com/news/thomson-reuters-corp-to-join-the-nasdaq-100-index-beginning-july-28-2025-2025721",
+   "https://en.wikipedia.org/wiki/Historical_components_of_the_Nasdaq-100",
+   "https://financhle.com/nasdaq100-additions-and-removals"
+  ],
+  "confidence": "two_sources"
+ },
+ {
+  "effective": "2025-10-30",
+  "added": [
+   {
+    "ticker": "SOLS",
+    "name": "Solstice Advanced Materials"
+   }
+  ],
+  "removed": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Historical_components_of_the_Nasdaq-100",
+   "https://financhle.com/nasdaq100-additions-and-removals",
+   "https://www.nasdaq.com/articles/global-indexes/2025-nasdaq-100-reconstitution-and-performance-highlights"
+  ],
+  "confidence": "uncertain",
+  "note": "uncertain: Wikipedia and financhle say added 2025-10-30 / removed 2025-11-06; a search summary of Nasdaq's own reconstitution page reported 'added 2025-10-20, removed 2025-11-10' (page refused my read, 403, so I could not check)."
+ },
+ {
+  "effective": "2025-11-06",
+  "added": [],
+  "removed": [
+   {
+    "ticker": "SOLS",
+    "name": "Solstice Advanced Materials",
+    "why": "ranking",
+    "later_ticker": "SOLS",
+    "note": "spin-off stub removed for min weight; date uncertain, Nasdaq page reportedly says 2025-11-10"
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Historical_components_of_the_Nasdaq-100",
+   "https://financhle.com/nasdaq100-additions-and-removals",
+   "https://www.nasdaq.com/articles/global-indexes/2025-nasdaq-100-reconstitution-and-performance-highlights"
+  ],
+  "confidence": "uncertain",
+  "note": "uncertain: see 2025-10-30 note (removal 2025-11-06 vs 2025-11-10)."
+ },
+ {
+  "effective": "2025-12-22",
+  "added": [
+   {
+    "ticker": "ALNY",
+    "name": "Alnylam Pharmaceuticals"
+   },
+   {
+    "ticker": "FER",
+    "name": "Ferrovial SE"
+   },
+   {
+    "ticker": "INSM",
+    "name": "Insmed Incorporated"
+   },
+   {
+    "ticker": "MPWR",
+    "name": "Monolithic Power Systems"
+   },
+   {
+    "ticker": "STX",
+    "name": "Seagate Technology Holdings"
+   },
+   {
+    "ticker": "WDC",
+    "name": "Western Digital"
+   }
+  ],
+  "removed": [
+   {
+    "ticker": "BIIB",
+    "name": "Biogen",
+    "why": "ranking",
+    "later_ticker": "BIIB"
+   },
+   {
+    "ticker": "CDW",
+    "name": "CDW Corporation",
+    "why": "ranking",
+    "later_ticker": "CDW"
+   },
+   {
+    "ticker": "GFS",
+    "name": "GlobalFoundries",
+    "why": "ranking",
+    "later_ticker": "GFS"
+   },
+   {
+    "ticker": "LULU",
+    "name": "Lululemon Athletica",
+    "why": "ranking",
+    "later_ticker": "LULU"
+   },
+   {
+    "ticker": "ON",
+    "name": "ON Semiconductor",
+    "why": "ranking",
+    "later_ticker": "ON"
+   },
+   {
+    "ticker": "TTD",
+    "name": "Trade Desk (The)",
+    "why": "ranking",
+    "later_ticker": "TTD"
+   }
+  ],
+  "sources": [
+   "https://www.nasdaq.com/press-release/annual-changes-nasdaq-100-indexr-2025-12-13",
+   "https://mondovisione.com/news/annual-changes-to-the-nasdaq-100-index-20251213/",
+   "https://en.wikipedia.org/wiki/Historical_components_of_the_Nasdaq-100",
+   "https://financhle.com/nasdaq100-additions-and-removals"
+  ],
+  "confidence": "two_sources"
+ },
+ {
+  "effective": "2026-01-05",
+  "added": [
+   {
+    "ticker": "VSNT",
+    "name": "Versant"
+   }
+  ],
+  "removed": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Historical_components_of_the_Nasdaq-100",
+   "https://financhle.com/nasdaq100-additions-and-removals",
+   "https://www.marketscreener.com/news/versant-media-group-inc-nasdaqgs-vsnt-added-to-nasdaq-100-index-ce7e59dfd888f52d",
+   "https://sites.google.com/site/unofficialnasdaq100site/index-of-changes"
+  ],
+  "confidence": "uncertain",
+  "note": "Versant spun off from Comcast; removal date uncertain (see 2026-01-09)."
+ },
+ {
+  "effective": "2026-01-09",
+  "added": [],
+  "removed": [
+   {
+    "ticker": "VSNT",
+    "name": "Versant",
+    "why": "ranking",
+    "later_ticker": "VSNT",
+    "note": "spin-off stub removed for min weight; date uncertain, one site says 2026-01-20"
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Historical_components_of_the_Nasdaq-100",
+   "https://financhle.com/nasdaq100-additions-and-removals",
+   "https://sites.google.com/site/unofficialnasdaq100site/index-of-changes"
+  ],
+  "confidence": "uncertain",
+  "note": "uncertain: Wikipedia and financhle say 2026-01-09; unofficial site says 2026-01-20."
+ },
+ {
+  "effective": "2026-01-20",
+  "added": [
+   {
+    "ticker": "WMT",
+    "name": "Walmart"
+   }
+  ],
+  "removed": [
+   {
+    "ticker": "AZN",
+    "name": "AstraZeneca",
+    "why": "moved_exchange",
+    "later_ticker": "AZN",
+    "note": "replaced by Walmart; AstraZeneca moved its US listing to NYSE (ordinary shares)"
+   }
+  ],
+  "sources": [
+   "https://ir.nasdaq.com/node/109851",
+   "https://www.nasdaq.com/articles/walmart-join-nasdaq-100-index-astrazeneca-exits-january-2026-reshuffle",
+   "https://en.wikipedia.org/wiki/Historical_components_of_the_Nasdaq-100",
+   "https://financhle.com/nasdaq100-additions-and-removals",
+   "https://sites.google.com/site/unofficialnasdaq100site/index-of-changes"
+  ],
+  "confidence": "two_sources"
+ },
+ {
+  "effective": "2026-04-20",
+  "added": [
+   {
+    "ticker": "SNDK",
+    "name": "Sandisk"
+   }
+  ],
+  "removed": [
+   {
+    "ticker": "TEAM",
+    "name": "Atlassian",
+    "why": "ranking",
+    "later_ticker": "TEAM"
+   }
+  ],
+  "sources": [
+   "https://www.barchart.com/story/news/1251220/sandisk-corporation-to-join-the-nasdaq-100-index-beginning-april-20-2026",
+   "https://ir.nasdaq.com/node/110296/pdf",
+   "https://en.wikipedia.org/wiki/Historical_components_of_the_Nasdaq-100",
+   "https://financhle.com/nasdaq100-additions-and-removals"
+  ],
+  "confidence": "two_sources"
+ },
+ {
+  "effective": "2026-05-18",
+  "added": [
+   {
+    "ticker": "LITE",
+    "name": "Lumentum"
+   }
+  ],
+  "removed": [
+   {
+    "ticker": "CSGP",
+    "name": "CoStar Group",
+    "why": "ranking",
+    "later_ticker": "CSGP"
+   }
+  ],
+  "sources": [
+   "https://www.barchart.com/story/news/1819683/lumentum-holdings-inc-to-join-the-nasdaq-100-index-beginning-may-18-2026",
+   "https://mondovisione.com/news/lumentum-holdings-inc-to-join-the-nasdaq-100-index-beginning-may-18-2026-2026511/",
+   "https://en.wikipedia.org/wiki/Historical_components_of_the_Nasdaq-100",
+   "https://financhle.com/nasdaq100-additions-and-removals"
+  ],
+  "confidence": "two_sources"
+ },
+ {
+  "effective": "2026-06-22",
+  "added": [
+   {
+    "ticker": "ALAB",
+    "name": "Astera Labs"
+   },
+   {
+    "ticker": "CRWV",
+    "name": "CoreWeave"
+   },
+   {
+    "ticker": "NBIS",
+    "name": "Nebius Group"
+   },
+   {
+    "ticker": "RKLB",
+    "name": "Rocket Lab"
+   },
+   {
+    "ticker": "TER",
+    "name": "Teradyne"
+   }
+  ],
+  "removed": [
+   {
+    "ticker": "CHTR",
+    "name": "Charter Communications",
+    "why": "ranking",
+    "later_ticker": "CHTR"
+   },
+   {
+    "ticker": "CTSH",
+    "name": "Cognizant",
+    "why": "ranking",
+    "later_ticker": "CTSH"
+   },
+   {
+    "ticker": "INSM",
+    "name": "Insmed Incorporated",
+    "why": "ranking",
+    "later_ticker": "INSM"
+   },
+   {
+    "ticker": "VRSK",
+    "name": "Verisk Analytics",
+    "why": "ranking",
+    "later_ticker": "VRSK"
+   },
+   {
+    "ticker": "ZS",
+    "name": "Zscaler",
+    "why": "ranking",
+    "later_ticker": "ZS"
+   }
+  ],
+  "sources": [
+   "https://www.globenewswire.com/news-release/2026/06/12/3310860/6948/en/nasdaq-100-index-june-2026-quarterly-changes.html",
+   "https://ir.nasdaq.com/node/110541",
+   "https://mondovisione.com/news/nasdaq-100-index-june-2026-quarterly-changes-2026612/",
+   "https://en.wikipedia.org/wiki/Historical_components_of_the_Nasdaq-100",
+   "https://financhle.com/nasdaq100-additions-and-removals"
+  ],
+  "confidence": "two_sources"
+ },
+ {
+  "effective": "2026-06-29",
+  "added": [
+   {
+    "ticker": "HONA",
+    "name": "Honeywell Aerospace"
+   }
+  ],
+  "removed": [],
+  "sources": [
+   "https://honeywell.com/us/en/news/press-releases/2026/06/honeywell-aerospace-completes-spin-off-from-honeywell-technologies-and-begins-trading-on-nasdaq",
+   "https://en.wikipedia.org/wiki/Historical_components_of_the_Nasdaq-100",
+   "https://financhle.com/nasdaq100-additions-and-removals"
+  ],
+  "confidence": "one_source",
+  "note": "Honeywell Technologies kept HON after a 1-for-2 reverse split; HONA added with no removal. No Nasdaq announcement found; listing facts from Honeywell release. Present in today's list."
+ },
+ {
+  "effective": "2026-07-07",
+  "added": [
+   {
+    "ticker": "SPCX",
+    "name": "SpaceX"
+   }
+  ],
+  "removed": [],
+  "sources": [
+   "https://aljazeera.com/economy/2026/7/7/spacex-shares-slide-as-it-joins-the-tech-heavy-nasdaq-100",
+   "https://www.rttnews.com/3663388/spacex-joins-nasdaq-100-less-than-a-month-after-going-public.aspx?type=ipo",
+   "https://en.wikipedia.org/wiki/Historical_components_of_the_Nasdaq-100",
+   "https://financhle.com/nasdaq100-additions-and-removals"
+  ],
+  "confidence": "two_sources"
+ },
+ {
+  "effective": "2026-08-04",
+  "added": [],
+  "removed": [
+   {
+    "ticker": "EA",
+    "name": "Electronic Arts",
+    "why": "acquired",
+    "later_ticker": null,
+    "note": "taken private (PIF consortium), no replacement added"
+   }
+  ],
+  "sources": [
+   "https://www.gameinformer.com/2026/08/04/electronic-arts-has-been-fully-acquired-by-trio-of-investor-groups-and-is-now-private",
+   "https://en.wikipedia.org/wiki/Historical_components_of_the_Nasdaq-100",
+   "https://financhle.com/nasdaq100-additions-and-removals"
+  ],
+  "confidence": "two_sources",
+  "note": "EA taken private 2026-08-04; no replacement. KHC (09-14) also no replacement."
+ },
+ {
+  "effective": "2026-09-14",
+  "added": [],
+  "removed": [
+   {
+    "ticker": "KHC",
+    "name": "Kraft Heinz",
+    "why": "moved_exchange",
+    "later_ticker": "KHC",
+    "note": "moved to NYSE, same ticker"
+   }
+  ],
+  "sources": [
+   "https://www.sec.gov/Archives/edgar/data/0001637459/000163745926000057/khc-20260824.htm",
+   "https://www.webull.com/news/15576711924499456",
+   "https://en.wikipedia.org/wiki/Historical_components_of_the_Nasdaq-100",
+   "https://financhle.com/nasdaq100-additions-and-removals"
+  ],
+  "confidence": "two_sources"
+ },
+ {
+  "effective": "2026-10-09",
+  "added": [
+   {
+    "ticker": "MRNA",
+    "name": "Moderna"
+   }
+  ],
+  "removed": [
+   {
+    "ticker": "WBD",
+    "name": "Warner Bros. Discovery",
+    "why": "acquired",
+    "later_ticker": null,
+    "note": "merged into Paramount Skydance; combined entity listed on NYSE"
+   }
+  ],
+  "sources": [
+   "https://ir.nasdaq.com/node/111076",
+   "https://www.globenewswire.com/news-release/2026/10/02/3373491/6948/en/index.html",
+   "https://en.wikipedia.org/wiki/Historical_components_of_the_Nasdaq-100"
+  ],
+  "confidence": "two_sources",
+  "note": "financhle (cached earlier) does not yet list this change; Nasdaq release 2026-10-01 does."
+ }
+]

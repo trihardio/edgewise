@@ -13,7 +13,7 @@ import { ago, fmtClock, fmtPct, fmtPrice, fmtSigned, marketOf, priceDecimals, ti
 import { handOff } from '../lib/handoff'
 import { setState } from '../lib/store'
 import { EpsChart, Gauge, PerfTiles, SeasonalChart } from './DetailsCharts'
-import { Skeleton } from './ui'
+import { Collapse, Skeleton, usePresence } from './ui'
 import './symbol-details.css'
 
 const NOTES_KEY = 'terminal.notes.v1'
@@ -44,6 +44,7 @@ function Logo({ symbol, url }: { symbol: string; url: string | null }) {
 /** A button with a dropdown under it; closes on an outside press or Esc. */
 function Dropdown({ label, icon, children, active }: { label: string; icon: ReactNode; children: (close: () => void) => ReactNode; active?: boolean }) {
   const [open, setOpen] = useState(false)
+  const shown = usePresence(open) // the menu grows in from its button's corner and leaves faster (base.css .float-in)
   const box = useRef<HTMLDivElement>(null)
   useEffect(() => {
     if (!open) return
@@ -56,7 +57,7 @@ function Dropdown({ label, icon, children, active }: { label: string; icon: Reac
   return (
     <div className="sd-dd" ref={box}>
       <button type="button" className="tb-btn tb-icon" aria-label={label} title={label} aria-expanded={open} aria-haspopup="menu" data-active={active} onClick={() => setOpen(!open)}>{icon}</button>
-      {open && <div className="sd-menu" role="menu">{children(() => setOpen(false))}</div>}
+      {shown && <div className="sd-menu float-in" data-leaving={shown === 'leaving' || undefined} role="menu">{children(() => setOpen(false))}</div>}
     </div>
   )
 }
@@ -186,10 +187,10 @@ export function SymbolDetails({ meta, symbol, quote, listed }: { meta: Meta; sym
           )}
         </Dropdown>
       </header>
-      {noteOpen && (
+      <Collapse open={noteOpen}>
         <textarea className="sd-note" value={note} rows={4} placeholder={`Note on ${tickerOf(symbol)} (saved on this Mac)`} aria-label={`Note on ${tickerOf(symbol)}`}
           onChange={(e) => { setNote(e.target.value); writeNote(symbol, e.target.value) }} />
-      )}
+      </Collapse>
 
       <div className="sd-block sd-id">
         {det.loading && !d ? <Skeleton w={190} h={14} /> : <p className="sd-name selectable">{d?.name ?? venueOf(symbol, meta)}</p>}
@@ -232,7 +233,7 @@ export function SymbolDetails({ meta, symbol, quote, listed }: { meta: Meta; sym
       <div className="sd-block" data-sec="news">
         <h3 className="sd-h">Latest news</h3>
         {news.loading && !news.data ? <Skeleton h={44} /> : news3.length ? (
-          <ul className="sd-news">
+          <ul className="sd-news arrive-fade">
             {news3.map((n) => (
               <li key={n.id}>
                 <a href={n.url} target="_blank" rel="noopener noreferrer">{n.title}</a>
@@ -248,10 +249,18 @@ export function SymbolDetails({ meta, symbol, quote, listed }: { meta: Meta; sym
         <div className="sd-block" data-sec="stats">
           <h3 className="sd-h">Key stats</h3>
           {det.error && !d ? <p className="mute sd-empty">Details did not load: {det.error.message}</p> : (
-            <dl className="sd-rows">
-              {rows.map(([l, v, hint]) => <Row key={l} label={l} value={v} hint={hint} />)}
-              {isStock && more && stockMore.map(([l, v, hint]) => <Row key={l} label={l} value={v} hint={hint} />)}
-            </dl>
+            <>
+              <dl className="sd-rows">
+                {rows.map(([l, v, hint]) => <Row key={l} label={l} value={v} hint={hint} />)}
+              </dl>
+              {isStock && (
+                <Collapse open={more}>
+                  <dl className="sd-rows sd-rows-more">
+                    {stockMore.map(([l, v, hint]) => <Row key={l} label={l} value={v} hint={hint} />)}
+                  </dl>
+                </Collapse>
+              )}
+            </>
           )}
           {isStock && (
             <button type="button" className="sd-more" aria-expanded={more} onClick={() => setMore(!more)}>
@@ -286,7 +295,7 @@ export function SymbolDetails({ meta, symbol, quote, listed }: { meta: Meta; sym
         <h3 className="sd-h">Technicals</h3>
         {daily.loading && !bars ? <Skeleton h={80} /> : (
           <>
-            <div className="sd-gauges">
+            <div className="sd-gauges arrive-fade">
               <Gauge title="Oscillators" g={tech?.osc ?? null} />
               <Gauge title="Summary" g={tech?.all ?? null} big />
               <Gauge title="Moving averages" g={tech?.ma ?? null} />

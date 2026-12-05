@@ -15,7 +15,7 @@ summary: >-
   if at least 3 of 5 strength checks hold (fast-rising 200-day, price 20% above it, 120-day gain over 30%, a signal
   bar over 1.4 ATR, volume above 1.3x average). 3 ATR stop, no target, sold after 40 sessions.
 spec_note: "[[IDX Harmonic PRZ Swing]]"
-status: backtesting
+status: rejected   # 2026-11-28: too rare to trade: 2 trades a year on the holdout, grade D (D-102); vault/30-Research/2026-11-28 IDX strategies round 6, long window.md
 kind: swing                   # swing | intraday | bagger: the label in the Tester and the Brief pick list it feeds
 market: idx
 symbols: [IDX:BBCA, IDX:BBRI, IDX:BMRI, IDX:TLKM, IDX:ASII]

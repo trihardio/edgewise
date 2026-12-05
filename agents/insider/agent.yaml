@@ -18,7 +18,7 @@ inputs:
   symbol: required
   lookback: 30d
 
-tools: [vault.read]
+tools: [vault.read, onchain.transfers, onchain.exchange_flows, onchain.smart_money, onchain.stablecoins, onchain.positioning]
 
 subagents: [sec-insiders, idx-ownership, whale-tracker, exchange-flows, holder-analyst, smart-money]
 
@@ -43,6 +43,7 @@ workflow:
 # the notes of its tools' `notes:` are added on top. Checked by make map.
 knowledge:
   context: ["IDX", "US", "Crypto", "Market Data Levels (L1 L2 L3)", "High-Volume Return Premium"]
+  source: ["On-chain Data Sources"]
 
 reads_vault:
   - 30-Research/

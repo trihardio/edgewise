@@ -45,14 +45,14 @@ function Body({ d, tz }: { d: QuantCalendar; tz: string }) {
   return (
     <>
       <div className="q-tools" role="toolbar" aria-label="Calendar controls">
-        <Pick label="Currency" value={cur} onChange={(k) => { setCur(k); saveCur(k) }} options={['All', ...d.currencies].map((c) => ({ key: c, label: c }))} />
+        <Pick label="Currency" value={cur} onChange={(k) => { setCur(k); saveCur(k) }} options={['All', ...d.currencies].map((c) => ({ key: c, label: c === 'All' ? 'Every currency' : c }))} />
         <Pick label="Impact" value={level} onChange={(k) => { setLevel(k); saveLevel(k) }} options={LEVELS.map((x) => ({ key: x, label: x }))} />
       </div>
       <div className="q-grid is-side">
         <Panel title="This week's releases" aside={<span className="q-src">Times in {tzAbbrev(tz)}</span>}
           info={<Info label="About the calendar">Source: {d.source}. Forecast and previous come from the publisher's weekly export. It carries no actual prints and only the current week, so releases are not scored here after they come out.</Info>}>
           {days.length === 0 ? <p className="q-note">No releases match these filters this week.</p> : (
-            <table className="table q-cal">
+            <table key={`${cur}|${level}`} className="table q-cal">
               <thead><tr><th scope="col">Time</th><th scope="col">Cur</th><th scope="col">Release</th><th scope="col">Impact</th><th scope="col" className="r">Forecast</th><th scope="col" className="r">Previous</th></tr></thead>
               {days.map((g) => (
                 <tbody key={g.day}>

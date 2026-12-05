@@ -133,6 +133,10 @@ def test_candles_asks_provider_for_enough_history_and_caches(client, monkeypatch
     client.get("/api/candles", params={"symbol": "IDX:BBRI", "tf": "4h", "bars": 2000})
     days = (pd.Timestamp.now(tz="UTC").normalize() - pd.Timestamp(calls[0][2], tz="UTC")).days
     assert 700 < days <= 730  # clamped to what yfinance serves for hourly data
+    # yfinance reads the date as midnight in the exchange's zone (Jakarta, UTC+7): that instant must still be inside
+    # its 730-day hourly window, or it refuses the whole request and older 4h pages come back empty (ALII, 2026-11-28)
+    first = pd.Timestamp(calls[0][2], tz="Asia/Jakarta")
+    assert pd.Timestamp.now(tz="UTC") - first < pd.Timedelta(days=730)
 
 
 def test_candles_end_pages_back_without_gaps_or_overlap(client):
@@ -233,14 +237,16 @@ def test_backtest_roundtrip(client, sandbox):
     assert set(full["stats"]) == {"all", "is", "oos", "x2"}
     assert {"threshold", "value", "pass"} == set(full["gates"]["min_trades"])
     assert full["oos_frac"] == 0.3 and isinstance(full["cut"], int)
-    assert set(full["costs"]) == {"buy_fee_pct", "sell_fee_pct", "slippage_bps", "lot_size"}
+    assert set(full["costs"]) == {"buy_fee_pct", "sell_fee_pct", "slippage_bps", "lot_size", "funding_pct_8h"}
     eq = full["equity"]
     assert 0 < len(eq) <= 1500 and eq[0].keys() == {"t", "v"}
     assert [p["t"] for p in eq] == sorted(p["t"] for p in eq)
     t = full["trades"]
     assert len(t) > 0
+    from edgewise.backtest.engine import R_LEVELS
     assert set(t[0]) == {"entry_time", "exit_time", "side", "entry", "exit", "stop", "target", "qty",
-                         "pnl", "r", "bars", "reason", "score", "mfe_r", "mae_r"}
+                         "pnl", "r", "bars", "reason", "score", "mfe_r", "mae_r",
+                         "funding", "partials", "exit_stop", *(f"bars_{k}r" for k in R_LEVELS)}
     assert isinstance(t[0]["entry_time"], int)
     # the vault report and the saved result went to the sandbox, nowhere else
     assert list((sandbox / "vault").glob("*.md")) and full["report"].startswith(str(sandbox))
@@ -442,12 +448,16 @@ def test_bots_list_and_run(client, monkeypatch):
     assert seen == [(bot_id, "look at BBRI", {"report": True})]  # Desk runs ask for the report format
 
 
-def test_backtest_refuses_perpetuals_until_funding_is_modelled(client, monkeypatch):
-    monkeypatch.setattr(api.service, "load_data", lambda *a, **k: pytest.fail("should not fetch bars"))
-    r = client.post("/api/backtests", json={"spec": SPEC, "symbol": "BYBIT:BTCUSDT.P"})
-    assert r.status_code == 422 and "funding" in r.json()["detail"] and "BYBIT:BTCUSDT" in r.json()["detail"]
+def test_perpetuals_run_when_funding_is_charged_and_are_refused_without_it(client, monkeypatch):
     from edgewise.backtest import engine
     assert engine.perp_problem("BINANCE:BTCUSDT") is None
+    assert engine.perp_problem("BYBIT:BTCUSDT.P") is None  # config/markets.yaml charges crypto funding (D-096)
+    no_funding = engine.Costs(0.1, 0.1, 5, 0, 0.0)
+    assert "funding" in engine.perp_problem("BYBIT:BTCUSDT.P", no_funding)
+    monkeypatch.setattr(api.service, "load_data", lambda *a, **k: pytest.fail("should not fetch bars"))
+    monkeypatch.setattr(engine, "perp_problem", lambda s, c=None: "no funding")
+    r = client.post("/api/backtests", json={"spec": SPEC, "symbol": "BYBIT:BTCUSDT.P"})
+    assert r.status_code == 422
 
 
 def test_report_format_only_on_desk_runs():
@@ -599,3 +609,11 @@ def test_backtest_monte_carlo_scenario_and_filter(client, sandbox):
     oos = [t for t in full["trades"] if t["entry_time"] >= full["cut"]]
     assert mc["trades_total"] == len(oos) and mc["trades_kept"] == sum((t["score"] or 0) >= 1 for t in oos)
     assert mc["filter_available"] is True and mc["inputs"]["model"] == "scenario"
+
+
+def test_source_accepts_chinese_coin_names_but_no_paths():
+    """哈基米USDT.P is a live Binance perp; its chart was refused as an unsupported symbol (2026-11-29)."""
+    assert api._source("BINANCE:哈基米USDT.P") == api._source("BINANCE:BTCUSDT.P")
+    for bad in ("哈基米USDT.P", "CSV:哈基米", "BINANCE:哈基米 USDT", "BINANCE:哈基米\\x", "BINANCE:哈基米\n", "BINANCE:哈基米?a=1&b"):
+        with pytest.raises(api.HTTPException):
+            api._source(bad)

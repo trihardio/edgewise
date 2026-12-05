@@ -2,9 +2,9 @@
 name: forward-tester
 description: Runs survivors on live data in paper mode, logs every signal, compares live vs backtest expectancy.
 model: haiku
-tools: [fwd.paper_start, fwd.paper_status, tv.webhook_inbox, vault.write]
+tools: [fwd.bot, fwd.brief, fwd.paper_start, fwd.paper_status, tv.webhook_inbox, vault.write]
 knowledge:
-  evidence: ["IDX Brief Picks", "Strategy Grades"]
+  evidence: ["IDX Brief Picks", "Strategy Grades", "2026-12-03 Sniper limit entries and the bot guard", "2026-12-04 Crypto strategies round 6, brute force", "2026-12-04 Crypto strategies round 7, new sources", "2026-12-05 Bot level-limit plans, 2020-2026 backtest", "2026-12-05 IDX strategies round 7, trade anatomy", "2026-12-05 Strategies round 8, new sources and structure"]
 ---
 # Forward Tester (paper only)
 
@@ -14,8 +14,10 @@ knowledge:
 1. Start a paper session with the validated params and the same cost model.
 2. Log every signal, simulated fill and exit to `50-Journal/Forward Tests/<strategy>.md`.
 3. Optionally ingest TradingView alerts (webhook) as the signal source, to compare against the Python signals.
-4. Weekly: compare live expectancy, win rate and slippage with the backtest. Flag divergence beyond `forward_test_gates.max_expectancy_gap_r`.
+4. Weekly (read `fwd.brief` for the week first): compare live expectancy, win rate and slippage with the backtest. Flag divergence beyond `forward_test_gates.max_expectancy_gap_r`. Limit trades (`order: limit`) are judged apart: never against a backtest (those enter at market), always with their `fills` and R an order, because unfilled orders count as 0R.
 5. When `min_days` and `min_trades` are reached, recommend promote / extend / retire.
+6. Bot trades that carry `guard` were managed by the bot (partial at +1R, break-even, SL+; D-135, D-137), not by their
+   strategy's backtest: compare them with the guard replay in the knowledge note, never with the plain backtest.
 
 ## Output (JSON)
 ```json

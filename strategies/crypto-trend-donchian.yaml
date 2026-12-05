@@ -15,10 +15,17 @@ summary: >-
   BTC, ETH and SOL on the daily chart, long only. Buy a close above the prior 20-day high while price is above its
   100-day EMA. Sell on a close below the prior 10-day low; 3 ATR stop; no target, no time stop (trends are left to run).
 spec_note: "[[Crypto Trend Donchian]]"
-status: backtesting
+status: retired   # 2026-12-03 (D-138): pooled point-in-time test, every version lost OOS (plain demo -6.8%, 6 of 7 gates failed)
+kind: swing
 market: crypto
 crypto_tier: majors
 symbols: [BINANCE:BTCUSDT, BINANCE:ETHUSDT, BINANCE:SOLUSDT]
+coin_ranks:   # 30-day volume rank on Binance perps (dead coins included). Rule: design 2020-24 must pass, then one look at
+  # 2025-01 to 2026-10, whose figures these are (2026-11-30, crypto round 4, part C). `to`: the group's last rank.
+  - {to: 40, result: failed, trades: 226, win_pct: 26.5, breakeven_pct: 36.2, avg_r: -0.192, avg_r_without_best_3: -0.273, period: 2025-26}
+  - {to: 100, result: failed, trades: 299, win_pct: 19.4, breakeven_pct: 33.5, avg_r: -0.331, avg_r_without_best_3: -0.39, period: 2025-26}
+  - {to: 200, result: failed, trades: 518, win_pct: 19.1, breakeven_pct: 37.3, avg_r: -0.365, avg_r_without_best_3: -0.414, period: 2025-26}
+  - {to: null, result: failed, trades: 1276, win_pct: 18.0, breakeven_pct: 20.3, avg_r: -0.09, avg_r_without_best_3: -0.261, period: 2025-26}
 timeframe: 1d
 start: 2019-01-01
 end: null

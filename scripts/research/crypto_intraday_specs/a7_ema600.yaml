@@ -1,0 +1,58 @@
+# design-set variant of scripts/research/crypto_intraday_specs/a0_base.yaml: [('long.rules', ['highest(close > hi20, 60) > 0', 'close > lo10', 'close > ema(close, 600)', "btc('close > sma(close, 1200)')", 'crosses_above(close, ema20)', '4.5 * atr(14) > 0.034 * close'])]
+name: Crypto Intraday Trend Pullback [a7_ema600]
+summary: Binance coins on the 4h chart, long only. While a coin is in a fresh 20-day
+  breakout (a 4h close above the prior 20-day high in the last 10 days, still above
+  the prior 10-day low and its 50-day EMA) and BTC is above its 200-day average, buy
+  when the 4h close reclaims the 4h EMA 20 after a dip under it, with at least 2 of
+  3 confluences. Stop 1.5 ATR(14), target 3R, exit after 12 bars (2 days).
+status: research
+kind: intraday
+market: crypto
+crypto_tier: alts
+symbols:
+- BINANCE:BTCUSDT
+- BINANCE:ETHUSDT
+- BINANCE:SOLUSDT
+timeframe: 4h
+start: 2018-01-01
+end: null
+indicators:
+  hi20: prev(donchian_upper(120), 1)
+  lo10: prev(donchian_lower(60), 1)
+  ema20: ema(close, 20)
+  close_loc: (close - low) / (high - low)
+long:
+  rules:
+  - highest(close > hi20, 60) > 0
+  - close > lo10
+  - close > ema(close, 600)
+  - btc('close > sma(close, 1200)')
+  - crosses_above(close, ema20)
+  - 4.5 * atr(14) > 0.034 * close
+  confluences:
+    min_score: 2
+    items:
+    - name: Volume above its 20-bar average
+      when: rvol(20) > 1.0
+      weight: 1
+    - name: Strong close (top 40% of the bar)
+      when: close_loc > 0.6
+      weight: 1
+    - name: BTC 4h above its EMA 20
+      when: btc('close > ema(close, 20)')
+      weight: 1
+short: null
+exit:
+  stop:
+    type: atr
+    length: 14
+    mult: 1.5
+  target:
+    type: rr
+    value: 3
+  time_stop_bars: 12
+risk:
+  initial_equity: 10000
+  risk_per_trade_pct: 1.0
+  max_position_pct: 20
+costs: market

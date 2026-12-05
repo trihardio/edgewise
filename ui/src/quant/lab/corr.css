@@ -1,0 +1,35 @@
+/* Quant → Models → Correlation. Colours come from styles/tokens.css only. */
+.qm-corr { display: flex; flex-direction: column; gap: var(--s3); min-width: 0; }
+.qm-corr-main { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s3); min-width: 0; }
+.qm-corr .tile { min-height: 78px; }
+.qm-corr-window { font-size: var(--text-xs); color: var(--mute); }
+.qm-corr-empty { margin: var(--s4) 0; color: var(--mute); font-size: var(--text-sm); }
+
+/* heat map: a real table, so a screen reader gets row and column names */
+.qm-corr-scroll { overflow-x: auto; padding-bottom: var(--s1); }
+.qm-corr-table { width: 100%; min-width: 760px; table-layout: fixed; border-collapse: separate; border-spacing: 1px; }
+.qm-corr-table thead td:first-child, .qm-corr-table .qm-corr-row { width: 92px; }
+.qm-corr-col { height: 58px; padding: 0 0 4px; vertical-align: bottom; font-weight: 400; font-size: 10.5px; color: var(--mute); }
+.qm-corr-col span { display: inline-block; writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; }
+.qm-corr-row { padding: 0 var(--s2) 0 0; text-align: left; font-weight: 400; font-size: 11px; color: var(--text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.qm-corr-col[data-on='true'], .qm-corr-row[data-on='true'] { color: var(--text-1); }
+.qm-corr-cell { height: 25px; padding: 0; text-align: center; font-size: 10.5px; line-height: 25px; overflow: hidden; background: var(--bg); }
+.qm-corr-cell[data-self='true'] { background: var(--panel-2); color: var(--faint); }
+.qm-corr-blank { color: var(--faint); }
+.qm-corr-cell[data-on='true'] { outline: 1px solid var(--accent-rule); outline-offset: -1px; }
+.qm-corr-table tr[data-out='true'] > *, .qm-corr-col[data-out='true'] { opacity: 0.5; }
+.qm-corr-dot { display: inline-block; width: 6px; height: 6px; margin-right: 6px; border-radius: 50%; vertical-align: 1px; background: var(--line-strong); }
+.qm-corr-dot[data-state='live'] { background: var(--data); }
+.qm-corr-dot[data-state='stale'] { background: transparent; box-shadow: inset 0 0 0 1px var(--faint); }
+
+.qm-corr-legend { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); margin-top: var(--s2); font-size: var(--text-xs); color: var(--mute); }
+.qm-corr-legend small { flex: 1 1 320px; font-size: var(--text-xs); color: var(--faint); }
+.qm-corr-ramp { display: inline-block; width: 160px; height: 8px; border: 1px solid var(--line-strong); background: linear-gradient(90deg, var(--data-2), var(--bg), var(--data)); }
+.qm-corr-src { margin-top: var(--s2); }
+.qm-corr-src td, .qm-corr-src th { white-space: normal; }
+
+/* tape */
+.qm-corr-tape { max-height: 300px; overflow-y: auto; }
+.qm-corr-tape-table th, .qm-corr-tape-table td { padding: 5px var(--s3); font-size: var(--text-sm); }
+.qm-corr-status { font-size: var(--text-xs); color: var(--mute); }
+.qm-corr-status[data-status='live'] { color: var(--data); }

@@ -113,6 +113,24 @@ def _download(symbols: list[str], period: str) -> dict[str, pd.DataFrame]:
     return out
 
 
+def index_history(refresh: bool = False) -> pd.DataFrame:
+    """The composite's daily bars from Yahoo's first full OHLC bar (1995; 1990-1995 are close-only), for the IHSG
+    chart only: the panel and every model keep YEARS. Old bars do not change, so they are fetched once and kept
+    (`refresh` asks again). Yahoo's closes match the exchange's to the cent on 2021-11 to 2026-11 (1,203 sessions)."""
+    path = CACHE / "index_history.parquet"
+    if path.exists() and not refresh:
+        return pd.read_parquet(path)
+    got = _download([INDEX], "max").get(INDEX)
+    if got is None or got.empty:
+        return pd.read_parquet(path) if path.exists() else pd.DataFrame(columns=list(FIELDS))
+    got.index = _dates(got.index)
+    got = got[~got.index.duplicated(keep="last")]
+    got = got.loc[(got["high"] > got["low"]).idxmax():]
+    CACHE.mkdir(parents=True, exist_ok=True)
+    got.to_parquet(path)
+    return got
+
+
 def _dates(idx: pd.Index) -> pd.DatetimeIndex:
     """Bar dates as plain dates (Yahoo stamps daily bars at local midnight, with or without a zone)."""
     i = pd.DatetimeIndex(idx)

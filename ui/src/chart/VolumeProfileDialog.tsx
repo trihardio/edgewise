@@ -1,49 +1,39 @@
-// Settings of Volume Profile / Fixed Range (volprofile.ts), the Inputs of TradingView's own dialog. Every change shows on
-// the chart at once; numbers apply on blur or Enter. Colours are fixed to the defaults (VP_DEFAULTS.colors).
-import { useEffect, useState } from 'react'
-import { Dialog } from './Dialog'
+// Settings of Volume Profile / Fixed Range (volprofile.ts), in TradingView's dialog (ProfileDialog.tsx). "Profile width"
+// and the candle range are the app's own.
+import { ColorButton } from './DrawControls'
 import { prefs, setVp } from './prefs'
+import { Check, Num, ProfileDialog, Row } from './ProfileDialog'
 import { RangeRow } from './RangeRow'
-import { VP_DEFAULTS, VP_LIMITS } from './volprofile'
-
-type Field = keyof typeof VP_LIMITS
-
-function Num({ id, label, field }: { id: string; label: string; field: Field }) {
-  const value = prefs.use((p) => p.vp[field])
-  const [text, setText] = useState(String(value))
-  useEffect(() => { setText(String(value)) }, [value])
-  const [min, max] = VP_LIMITS[field]
-  const commit = () => { const n = Number(text); if (text.trim() && Number.isFinite(n)) setVp({ [field]: n }); else setText(String(value)) }
-  return (
-    <>
-      <label htmlFor={id} className="label">{label}</label>
-      <input id={id} className="input num" type="number" inputMode="numeric" min={min} max={max} step={1} value={text}
-        onChange={(e) => setText(e.target.value)} onBlur={commit} />
-    </>
-  )
-}
+import { VP_DEFAULTS, VP_LIMITS, type VpColors } from './volprofile'
 
 export function VolumeProfileDialog({ open, onClose, symbol, tf, tz }: { open: boolean; onClose: () => void; symbol: string; tf: string; tz: string }) {
   const o = prefs.use((p) => p.vp)
+  const num = (label: string, k: keyof typeof VP_LIMITS) => <Num label={label} value={o[k]} limits={VP_LIMITS[k]} onCommit={(n) => setVp({ [k]: n })} />
+  const color = (label: string, k: keyof VpColors) => <ColorButton label={label} value={o.colors[k]} onChange={(c) => setVp({ colors: { ...o.colors, [k]: c } })} />
+  const check = (label: string, k: 'pocLabel' | 'boxes' | 'labels' | 'lines' | 'statusInputs', title?: string) => (
+    <Check label={label} on={o[k]} set={(on) => setVp({ [k]: on })} title={title} />
+  )
   return (
-    <Dialog open={open} onClose={onClose} label="Volume Profile / Fixed Range settings" className="td">
-      <form className="td-box dfp" onSubmit={(e) => { e.preventDefault(); (document.activeElement as HTMLElement | null)?.blur(); onClose() }}>
-        <strong>Volume Profile / Fixed Range</strong>
-        <div className="dfp-grid">
-          <Num id="vp-bars" label="Number of Bars (no range picked)" field="bars" />
-          <Num id="vp-rows" label="Row Size" field="rows" />
-          <Num id="vp-va" label="Value Area Volume %" field="va" />
-          <Num id="vp-poc" label="POC width (px)" field="pocWidth" />
-          <Num id="vp-width" label="Profile width % of the range" field="width" />
-        </div>
+    <ProfileDialog open={open} id="vp" title="Volume Profile / Fixed Range" vis={o.vis} onVis={(vis) => setVp({ vis })} onClose={onClose}
+      onReset={() => setVp({ ...VP_DEFAULTS, on: o.on, vis: undefined })}
+      inputs={<>
+        <Row label="Number of Bars">{num('Number of Bars', 'bars')}</Row>
+        <Row label="Row Size">{num('Row Size', 'rows')}</Row>
+        <Row label="Value Area Volume %">{num('Value Area Volume %', 'va')}</Row>
+        <Row label="POC Color">{color('POC Color', 'poc')}<span className="dw-lbl">Width</span>{num('POC width', 'pocWidth')}</Row>
+        <Row label="Value Area Up">{color('Value Area Up', 'vaUp')}</Row>
+        <Row label="Value Area Down">{color('Value Area Down', 'vaDown')}</Row>
+        <Row label="UP Volume">{color('UP Volume', 'up')}</Row>
+        <Row label="Down Volume">{color('Down Volume', 'down')}</Row>
+        {check('Show POC Label', 'pocLabel', 'Needs Pane labels (Style tab)')}
+        <Row label="Profile width % of the range">{num('Profile width % of the range', 'width')}</Row>
         <RangeRow symbol={symbol} tf={tf} tz={tz} onClose={onClose} />
-        <label className="dfp-check"><input type="checkbox" checked={o.pocLabel} onChange={(e) => setVp({ pocLabel: e.target.checked })} />Show POC label</label>
-        <p className="mute dfp-note">Volume is spread over each candle&apos;s high-low range; TradingView uses lower-timeframe bars, so rows can differ slightly.</p>
-        <div className="td-act">
-          <button type="button" className="btn btn-quiet btn-sm" onClick={() => setVp({ ...VP_DEFAULTS, on: o.on })}>Reset</button>
-          <button type="submit" className="btn btn-sm">Done</button>
-        </div>
-      </form>
-    </Dialog>
+      </>}
+      style={<>
+        {check('Boxes', 'boxes')}
+        {check('Pane labels', 'labels')}
+        {check('Lines', 'lines')}
+        {check('Inputs in status line', 'statusInputs')}
+      </>} />
   )
 }

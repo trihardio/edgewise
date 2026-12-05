@@ -75,3 +75,11 @@ What we learned (v3):
 - Failed gates: min_trades, min_profit_factor, min_expectancy_r, min_oos_to_is_ratio. Stocks with a positive result: 39.1% (the cap at C lifts at 50% with a positive median stock).
 - 50 out-of-sample trades: under the 100-trade gate.
 - Candidate only: found in-sample by a research agent, looked at out of sample at most twice, then run once as an official batch. No forward test yet.
+
+## v4: SL+ rejected (2026-11-29, [[2026-11-29 Crypto strategies round 3, managed exits]])
+SL+ looked better in sample (demo +56.2% against +52.9%, win rate 49.5% against 37.4%) and worse out of sample: +0.010R and
+demo -2.8%, against +0.103R and +2.9% for v3, on 51 trades each. v3 stays (D).
+
+## Concepts used (linked 2026-12-05)
+From the rules' DSL calls, joined to the concept library (`config/concepts.yaml`, `python -m edgewise concepts`).
+- `strategies/idx-intraday-squeeze-release-v3.yaml`: [[Time-Series Momentum]] · [[MACD]] · [[Volatility Estimators]] · [[Market Breadth]]

@@ -2,10 +2,10 @@
 // (its summary, its latest result, its saved tests, the IDX or NASDAQ run). Grades are the A–F strategy grades from
 // /api/strategies/grades. A strategy with no grade (never tested on real data, or only on a hand-picked stock list)
 // goes in its own "Not graded" group at the bottom, so the market groups hold only strategies that can be ranked.
-import { ChevronDown, ChevronRight, Pencil, Plus, RotateCcw, Trash2 } from 'lucide-react'
-import { useState } from 'react'
+import { ChevronDown, Pencil, RotateCcw, Trash2 } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
 import { api, ApiError, type ArchivedStrategy, type Grade, type Market, type Strategy, type StrategyGrade } from '../api'
-import { Notice, Skeleton } from '../components/ui'
+import { Collapse, Notice, Skeleton } from '../components/ui'
 import { ago, verdictWord } from '../lib/format'
 import { DeleteStrategy } from './DeleteStrategy'
 import { EditStrategy } from './EditStrategy'
@@ -43,10 +43,10 @@ function Archive({ rows, onChanged }: { rows: ArchivedStrategy[]; onChanged: () 
     <section aria-label="Deleted strategies">
       <button type="button" className="wl-group" aria-expanded={open} onClick={() => setOpen(!open)}
         title="Deleted strategies. Nothing is erased: restore puts the file back where it was.">
-        {open ? <ChevronDown size={14} strokeWidth={1.8} aria-hidden="true" /> : <ChevronRight size={14} strokeWidth={1.8} aria-hidden="true" />}
+        <ChevronDown size={14} strokeWidth={1.8} aria-hidden="true" />
         Archive<span className="num"> {rows.length}</span>
       </button>
-      {open && (
+      <Collapse open={open}>
         <ul className="tests-rows">
           {rows.map((r) => (
             <li key={r.file} className="ts-arch">
@@ -62,14 +62,14 @@ function Archive({ rows, onChanged }: { rows: ArchivedStrategy[]; onChanged: () 
             </li>
           ))}
         </ul>
-      )}
+      </Collapse>
     </section>
   )
 }
 
-export function StrategyList({ list, grades, selected, error, onPick, onNew, onChanged, archive }: {
+export function StrategyList({ list, grades, selected, error, onPick, onChanged, archive }: {
   list: Strategy[] | undefined; grades: StrategyGrade[] | undefined; selected: string | null; error?: string
-  onPick: (s: Strategy) => void; onNew: () => void; onChanged: () => void; archive?: ArchivedStrategy[]
+  onPick: (s: Strategy) => void; onChanged: () => void; archive?: ArchivedStrategy[]
 }) {
   const [shut, setShut] = useState<string[]>([])
   const [editing, setEditing] = useState<Strategy | null>(null)
@@ -82,14 +82,14 @@ export function StrategyList({ list, grades, selected, error, onPick, onNew, onC
   if (ungraded.length) groups.push({ market: 'ungraded', label: 'Not graded', rows: byKind(ungraded) })
   const marketLabel = (m: Market) => GROUPS.find((g) => g.market === m)?.label ?? m
   const toggle = (m: string) => setShut((v) => (v.includes(m) ? v.filter((x) => x !== m) : [...v, m]))
+  // a result opened from History or Saved tests selects a strategy that may sit below the fold of this list: bring its row into view
+  const box = useRef<HTMLElement>(null)
+  useEffect(() => {
+    box.current?.querySelector('.ts-strat[aria-current="true"]')?.scrollIntoView({ block: 'nearest' })
+  }, [selected, !!list])
   return (
-    <section className="ts-strats" aria-label="Strategies">
-      <div className="ts-head">
-        <h2 className="label panel-title">Strategies{list && <span className="num mute"> {list.length}</span>}</h2>
-        <button type="button" className="btn btn-quiet btn-sm ts-new" onClick={onNew} title="Describe a strategy and let the Strategy Lab build it">
-          <Plus size={14} strokeWidth={1.6} aria-hidden="true" />New
-        </button>
-      </div>
+    <section className="ts-strats" aria-label="Strategies" ref={box}>
+      <h2 className="panel-head">Strategies{list && <small className="num">{list.length}</small>}</h2>
       {!list && error ? <Notice title="Strategies did not load">{error}</Notice>
         : !list ? <div className="tests-skel">{[0, 1, 2].map((i) => <Skeleton key={i} h={30} />)}</div>
         : groups.map((g) => {
@@ -97,23 +97,26 @@ export function StrategyList({ list, grades, selected, error, onPick, onNew, onC
           return (
             <section key={g.market} aria-label={`${g.label} strategies`}>
               <button type="button" className="wl-group" aria-expanded={!closed} onClick={() => toggle(g.market)}>
-                {closed ? <ChevronRight size={14} strokeWidth={1.8} aria-hidden="true" /> : <ChevronDown size={14} strokeWidth={1.8} aria-hidden="true" />}
+                <ChevronDown size={14} strokeWidth={1.8} aria-hidden="true" />
                 {g.label}<span className="num"> {g.rows.length}</span>
               </button>
-              {!closed && (
+              <Collapse open={!closed}>
                 <ul className="tests-rows ts-strat-rows">
                   {g.rows.map((s) => {
                     const gr = gradeOf(s)
+                    // the line under the name: one line, cut with an ellipsis; the tooltip keeps all of it
+                    const line = `${g.market === 'ungraded' ? `${marketLabel(s.market)} · ` : ''}${s.timeframe}${s.latest ? ` · ${verdictWord(s.latest.verdict)}`
+                      : s.latest_batch ? ` · ${s.latest_batch.verdict_word ? verdictWord(s.latest_batch.verdict_word) : 'tested'} on ${s.latest_batch.universe}${s.latest_batch.gates_total ? ` · ${s.latest_batch.gates_passed}/${s.latest_batch.gates_total}` : ''}`
+                      : ' · not tested'}`
+                    const lead = `${showsKind(s) ? `${KIND_LABEL[s.kind!]} · ` : ''}${line}.`
                     return (
                       <li key={s.path}>
                         <button type="button" className="tests-row ts-strat" aria-current={s.path === selected ? 'true' : undefined} onClick={() => onPick(s)}
-                          title={gr ? s.summary ?? s.path
-                            : `Not graded: a grade needs a test on real data (a stock batch on LQ45, All IDX or Nasdaq-100, or a single-symbol backtest). ${s.summary ?? s.path}`}>
+                          title={gr ? `${lead} ${s.summary ?? s.path}`
+                            : `${lead} Not graded: a grade needs a test on real data (a stock batch on LQ45, All IDX or Nasdaq-100, or a single-symbol backtest). ${s.summary ?? s.path}`}>
                           <span className="tests-row-sym">
                             <b>{s.name}</b>
-                            <span className="mute">{showsKind(s) && <span className="ts-kind" data-kind={s.kind}>{KIND_LABEL[s.kind!]}</span>}{g.market === 'ungraded' ? `${marketLabel(s.market)} · ` : ''}{s.timeframe}{s.latest ? ` · ${verdictWord(s.latest.verdict)}`
-                              : s.latest_batch ? ` · ${s.latest_batch.verdict_word ? verdictWord(s.latest_batch.verdict_word) : 'tested'} on ${s.latest_batch.universe}${s.latest_batch.gates_total ? ` · ${s.latest_batch.gates_passed}/${s.latest_batch.gates_total}` : ''}`
-                              : ' · not tested'}</span>
+                            <span className="mute">{showsKind(s) && <span className="ts-kind" data-kind={s.kind}>{KIND_LABEL[s.kind!]}</span>}{line}</span>
                           </span>
                           <span className="ts-grade" data-grade={gr ?? undefined} aria-label={gr ? `Grade ${gr}` : 'Not graded'}>{gr ?? '–'}</span>
                         </button>
@@ -130,7 +133,7 @@ export function StrategyList({ list, grades, selected, error, onPick, onNew, onC
                     )
                   })}
                 </ul>
-              )}
+              </Collapse>
             </section>
           )
         })}

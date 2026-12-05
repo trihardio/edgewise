@@ -2,9 +2,11 @@
 (ui/src/chart/tvdrawings.ts: tool name, points as bar time + price, props). They go on Edgewise's own charts only;
 nothing is ever written to TradingView.
 
-for_card(): support and resistance rays, a Fibonacci retracement of the last 120 sessions' main swing, the trend line
-through the last two confirmed swing lows (or highs), and the XABCD pattern on the last five confirmed swings.
+for_card(): support and resistance rays and a Fibonacci retracement of the last 120 sessions' main swing.
+xabcd(): the XABCD pattern on the last five confirmed swings.
 position(): the long position box for a pick (entry, stop, target, R:R).
+Trend lines, structure and the other patterns come from research/structure_map.py, which every chart shares.
+Each drawing carries a `layer` the chart can switch off.
 
 Every swing used here is confirmed (5 bars on each side), so a drawing made today does not move when new bars arrive.
 """
@@ -71,34 +73,34 @@ def for_card(times: list[int], h: np.ndarray, lo: np.ndarray, c: np.ndarray, lv:
     for k, r in enumerate(lv["resistances"][:2]):
         out.append(_shape(f"r{k + 1}", "LineToolHorzRay", [(start, r["price"])],
                           {"linecolor": RED, "linewidth": 1, "linestyle": 0, "textcolor": RED, "text": f"R{k + 1}"}))
+    out = [{**s, "layer": "levels"} for s in out]
     f = fib(times, h, lo, 120)
     if f:
-        out.append(f)
-    ph, pl = lv["pivot_highs"], lv["pivot_lows"]
-    if len(pl) >= 2 and lo[pl[-1]] > lo[pl[-2]]:  # rising lows: the support trend line
-        out.append(_shape("trend", "LineToolTrendLine", [(times[pl[-2]], lo[pl[-2]]), (times[pl[-1]], lo[pl[-1]])],
-                          {"linecolor": GREY, "linewidth": 1, "linestyle": 0, "extendRight": True}))
-    elif len(ph) >= 2 and h[ph[-1]] < h[ph[-2]]:  # falling highs: the resistance trend line
-        out.append(_shape("trend", "LineToolTrendLine", [(times[ph[-2]], h[ph[-2]]), (times[ph[-1]], h[ph[-1]])],
-                          {"linecolor": GREY, "linewidth": 1, "linestyle": 0, "extendRight": True}))
-    zz = zigzag(h, lo, ph, pl)
-    if len(zz) >= 5:
-        five = zz[-5:]
-        hm = harmonic([p[1] for p in five])
-        if hm["ratios"]:
-            out.append(_shape("xabcd", "LineTool5PointsPattern", [(times[j], price) for j, price, _ in five],
-                              {"color": BLUE, "linewidth": 1, "textcolor": "#ffffff", "fontsize": 11,
-                               "backgroundColor": "rgba(41, 98, 255, 0.10)", "fillBackground": True,
-                               "name": _label(hm), "ratios": {k: round(v, 3) for k, v in hm["ratios"].items()}}))
+        out.append({**f, "layer": "fib"})
     return out
 
 
-def position(last_t: int, plan: dict[str, Any], tick: float, kind: str) -> dict[str, Any]:
+def xabcd(times: list[int], zz: list[tuple[int, float, str]]) -> dict[str, Any] | None:
+    """The XABCD pattern on the last five confirmed swings, with its leg ratios and its name when the ratios fit one."""
+    if len(zz) < 5:
+        return None
+    five = zz[-5:]
+    hm = harmonic([p[1] for p in five])
+    if not hm["ratios"]:
+        return None
+    return _shape("xabcd", "LineTool5PointsPattern", [(times[j], price) for j, price, _ in five],
+                  {"color": BLUE, "linewidth": 1, "textcolor": "#ffffff", "fontsize": 11,
+                   "backgroundColor": "rgba(41, 98, 255, 0.10)", "fillBackground": True,
+                   "name": _label(hm), "ratios": {k: round(v, 3) for k, v in hm["ratios"].items()}})
+
+
+def position(last_t: int, plan: dict[str, Any], tick: float, kind: str, step: int = DAY) -> dict[str, Any]:
     """Long position box from the session after the brief: entry at the reference close, stop and target as planned."""
     span = 16  # bars wide: room for the labels. The holding time is in the pick's text, not in this width
-    return _shape(f"position-{kind}", "LineToolRiskRewardLong",
-                  [(last_t + 3 * DAY, plan["entry"]), (last_t + (span + 3) * DAY, plan["entry"])],
-                  {"stopLevel": round(plan["stop_dist"] / tick), "profitLevel": round(plan["target_dist"] / tick),
-                   "linecolor": GREY, "linewidth": 1, "textcolor": "#ffffff", "fontsize": 10,
-                   "profitBackground": "rgba(8, 153, 129, 0.22)", "stopBackground": "rgba(242, 54, 69, 0.22)",
-                   "showPriceLabels": True})
+    box = _shape(f"position-{kind}", "LineToolRiskRewardLong",
+                 [(last_t + 3 * step, plan["entry"]), (last_t + (span + 3) * step, plan["entry"])],
+                 {"stopLevel": round(plan["stop_dist"] / tick), "profitLevel": round(plan["target_dist"] / tick),
+                  "linecolor": GREY, "linewidth": 1, "textcolor": "#ffffff", "fontsize": 10,
+                  "profitBackground": "rgba(8, 153, 129, 0.22)", "stopBackground": "rgba(242, 54, 69, 0.22)",
+                  "showPriceLabels": True})
+    return {**box, "layer": "levels"}

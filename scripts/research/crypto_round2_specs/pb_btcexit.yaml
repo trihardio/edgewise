@@ -1,0 +1,95 @@
+# design-set variant of strategies/crypto-trend-pullback.yaml: [('exit.exit_when', "close < lo10 or btc('close < sma(close, 200)')")]
+name: Crypto Trend Pullback [pb_btcexit]
+summary: Binance coins on the daily chart, long only. After a close above the prior
+  20-day high in the last 10 days, buy the day a dip to the 10-day EMA turns back
+  up (close above the prior day's high), while the coin is above its 100-day EMA and
+  BTC above its 200-day average, with 3 of 5 confluences. Stop under the 5-day low;
+  exit on a close below the prior 10-day low or after 60 days.
+spec_note: '[[Crypto Trend Pullback]]'
+status: research
+kind: swing
+market: crypto
+crypto_tier: alts
+symbols:
+- BINANCE:BTCUSDT
+- BINANCE:ETHUSDT
+- BINANCE:SOLUSDT
+timeframe: 1d
+start: 2018-01-01
+end: null
+indicators:
+  hi20: prev(donchian_upper(20), 1)
+  lo10: prev(donchian_lower(10), 1)
+  ema10: ema(close, 10)
+  ema100: ema(close, 100)
+  close_loc: (close - low) / (high - low)
+long:
+  rules:
+  - highest(close > hi20, 10) > 0
+  - close > ema100
+  - btc('close > sma(close, 200)')
+  - lowest(low - ema10, 3) <= 0
+  - close > prev(high, 1)
+  confluences:
+    min_score: 3
+    items:
+    - name: Volume (RVOL 20 > 1.2)
+      when: rvol(20) > 1.2
+      weight: 1
+    - name: Strong close (top 40% of the bar)
+      when: close_loc > 0.6
+      weight: 1
+    - name: Trend strength (ADX 14 > 25)
+      when: adx(14) > 25
+      weight: 1
+    - name: BTC 20-day momentum up
+      when: btc('roc(close, 20) > 0')
+      weight: 1
+    - name: Clean trend (efficiency 20 > 0.3)
+      when: efficiency(close, 20) > 0.3
+      weight: 1
+short: null
+exit:
+  stop:
+    type: expr
+    value: close - lowest(low, 5) + 0.5 * atr(14)
+  target:
+    type: none
+  exit_when: close < lo10 or btc('close < sma(close, 200)')
+  time_stop_bars: 60
+risk:
+  initial_equity: 10000
+  risk_per_trade_pct: 1.0
+  max_position_pct: 20
+costs: market
+explain:
+- concept: donchian
+  role: rule
+  text: A close above the prior 20-day high happened in the last 10 days (a fresh
+    breakout).
+- concept: ma-trend
+  role: rule
+  text: A low touched the 10-day EMA in the last 3 days, and the coin closes above
+    its 100-day EMA.
+- concept: null
+  role: entry
+  text: 'Today closes above yesterday''s high: the dip has turned back up.'
+- concept: null
+  role: filter
+  text: BTC closes above its own 200-day average (btc() reads the BTC daily bar that
+    closed with this one).
+- concept: relative-volume
+  role: confluence
+  text: Volume above 1.2 times its 20-day average. One of five confluences; at least
+    3 must hold.
+- concept: adx
+  role: confluence
+  text: ADX(14) above 25; the day closes in the top 40% of its range; BTC up over
+    20 days.
+- concept: efficiency
+  role: confluence
+  text: Kaufman efficiency ratio (20) above 0.3.
+- concept: donchian
+  role: exit
+  text: Exits at the next open on a close below the prior 10-day low, or after 60
+    days. Stop 0.5 ATR(14) under the 5-day low.

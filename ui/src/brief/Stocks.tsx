@@ -1,5 +1,6 @@
-// Brief section 9: one page per stock, like the deck's pages. The chart carries the backend's computed drawings
-// (level rays, Fibonacci grid, XABCD pattern, and for a pick a position box right of the last bar), all read-only.
+// Brief section 9: one page per stock, like the deck's pages. The chart carries every bar on disk and the backend's
+// computed drawings (level rays, Fibonacci grid, trend lines, structure, patterns, and for a pick a position box
+// right of the last bar), all read-only.
 import { ChartCandlestick } from 'lucide-react'
 import { memo } from 'react'
 import type { BriefLevel, BriefStock } from '../api'
@@ -29,8 +30,8 @@ const StockCard = memo(function StockCard({ s }: { s: BriefStock }) {
       <p className="bf-fine mute num">
         {TIER_LABEL[s.tier]} · ATR {fmtNum(s.atr_pct, 1)}% · relative volume {s.rvol == null ? '—' : `${fmtNum(s.rvol, 2)}×`} · MA20 {fmtPrice(s.symbol, s.ma20)} · MA50 {fmtPrice(s.symbol, s.ma50)}
       </p>
-      <BriefChart candles={s.candles} ma20={s.ma20_line} ma50={s.ma50_line} shapes={s.drawings} tick={s.tick} symbol={s.symbol}
-        height={400} visible={100} label={`${s.ticker} daily candles with its support and resistance, Fibonacci grid and pattern`} />
+      <BriefChart candles={s.candles} ma20={s.ma20_line} ma50={s.ma50_line} ma200={s.ma200_line} shapes={s.drawings} tick={s.tick} symbol={s.symbol}
+        height={340} visible={250} controls label={`${s.ticker} daily candles with its support and resistance, trend lines, Fibonacci grid and patterns`} />
       <dl className="bf-kv">
         <dt>Flow</dt>
         <dd className="bf-chips">

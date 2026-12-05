@@ -77,3 +77,16 @@ trend filter" at least as well as "anchoring".
 - Kurniawan 2019: https://atlantis-press.com/proceedings/icbmr-18/55914322 (checked 2026-11-27)
 - McLean and Pontiff 2016: https://econpapers.repec.org/RePEc:bla:jfinan:v:71:y:2016:i:1:p:5-32 (checked 2026-11-27)
 - Vault: [[IDX 52-Week High Hold]], strategies/idx-52w-high-hold-v4.yaml (read 2026-11-27)
+
+
+## 2026-12-05 evidence review: the first days after a new high
+- George and Hwang (2004), *Journal of Finance* 59(5), 2145-2176: abstract wording confirmed again (nearness to the 52-week high explains a large part
+  of momentum profits, beats past returns for individual and industry stocks, no long-run reversal). The monthly profit figure is still not read: the
+  author's PDF could not be parsed here. The paper ranks stocks by nearness; it does not test entry timing after the break.
+- Huddart, Lang and Yetman (2009), *Management Science* 55(1), 16-31: volume spikes in the week price crosses a 52-week high or low, stays high for several
+  weeks, then fades. A CXO summary (2008-09-15) gives about 0.6% four-factor abnormal return in the next week after a high for the smallest-cap quartile
+  (2,000 stocks, 1982 to 2006). Unverified against the paper.
+- No study found of what happens in the first sessions after a new high on IDX.
+- Entry-timing evidence (buy the break, wait for a pullback, wait for follow-through), failed-breakout counts and limit-order adverse selection are in
+  [[Breakout Entry Timing and Failed Breakouts]].
+- Sources: https://econpapers.repec.org/RePEc:inm:ormnsc:v:55:y:2009:i:1:p:16-31 ; https://www.cxoadvisory.com/technical-trading/trading-after-52-week-highs-and-lows/ (read 2026-12-05)

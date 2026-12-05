@@ -1,24 +1,27 @@
 // Chart pieces shared by the Quant groups. Plain SVG and CSS, coloured from styles/tokens.css through the
 // classes in views/quant.css. Every plot has a hover readout line above it instead of a floating tooltip.
-import { useLayoutEffect, useRef, useState, type PointerEvent, type ReactNode } from 'react'
+import { useLayoutEffect, useRef, useState, type CSSProperties, type PointerEvent, type ReactNode } from 'react'
 import type { Query } from '../api'
 import { Notice, Skeleton } from '../components/ui'
 
 export const PAD = { l: 8, r: 48, t: 10, b: 22 } // value axis on the right, as on the price chart
 export const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 
+/** Width of the element, and its height (a chart in a panel that is stretched to its row grows into the spare height). */
 export function useWidth() {
   const ref = useRef<HTMLDivElement>(null)
-  const [w, setW] = useState(0)
+  const [box, setBox] = useState({ w: 0, h: 0 })
   useLayoutEffect(() => {
     const el = ref.current
     if (!el) return
-    const ro = new ResizeObserver(([e]) => setW(Math.floor(e.contentRect.width)))
+    const ro = new ResizeObserver(([e]) => setBox({ w: Math.floor(e.contentRect.width), h: Math.floor(e.contentRect.height) }))
     ro.observe(el)
     return () => ro.disconnect()
   }, [])
-  return [ref, w] as const
+  return [ref, box.w, box.h] as const
 }
+/** The style that lets a plot grow past `h` when its panel has spare height (quant.css: `.q-plot.is-grow`). */
+export const grow = (h: number): CSSProperties => ({ height: h, ['--h' as string]: `${h}px` })
 
 /** Round-number ticks between lo and hi. */
 export function ticks(lo: number, hi: number, count = 5): number[] {
@@ -49,12 +52,12 @@ export function padded([lo, hi]: [number, number], f = 0.08): [number, number] {
 /** Tick label that never rounds to a wrong value: 2.5 stays 2.5, 20 stays 20. */
 export const tick = (v: number) => String(+v.toFixed(Number.isInteger(v) ? 0 : Number.isInteger(v * 10) ? 1 : 2))
 
-/** A flat panel with its small-caps heading. `info` is an <Info> beside the label (method, source, how to read it);
- *  `aside` sits on the heading's row, right-aligned (a picker or a short reading). */
+/** A bordered panel (the shared `.panel` look) with its heading. `info` is an <Info> beside the heading (method, source, how
+ *  to read it); `aside` sits on the heading's row, right-aligned (a picker or a short reading). */
 export function Panel({ title, aside, info, cls = '', children }: { title: string; aside?: ReactNode; info?: ReactNode; cls?: string; children: ReactNode }) {
   return (
-    <section className={`q-panel ${cls}`} aria-label={title}>
-      <header className="q-head"><h3 className="label">{title}{info}</h3>{aside && <div className="q-aside">{aside}</div>}</header>
+    <section className={`panel q-panel ${cls}`} aria-label={title}>
+      <header className="q-head"><h2 className="panel-head">{title}{info}</h2>{aside && <div className="q-aside">{aside}</div>}</header>
       {children}
     </section>
   )
@@ -72,7 +75,7 @@ export function Placeholder({ blocks = [140, 140] }: { blocks?: number[] }) {
 
 /** `n` flat panels of placeholders, for a grid that is still loading. */
 export function PanelSkeletons({ n, blocks, cls = '' }: { n: number; blocks?: number[]; cls?: string }) {
-  return <>{Array.from({ length: n }, (_, i) => <section key={i} className={`q-panel ${cls}`} aria-hidden="true"><div className="q-head" /><Placeholder blocks={blocks} /></section>)}</>
+  return <>{Array.from({ length: n }, (_, i) => <section key={i} className={`panel q-panel ${cls}`} aria-hidden="true"><div className="q-head" /><Placeholder blocks={blocks} /></section>)}</>
 }
 
 /** One query's three states: a placeholder while loading, the reason and a retry when it failed, the content when ready.
@@ -92,12 +95,20 @@ export const Readout = ({ children }: { children: ReactNode }) => <p className="
 
 export interface Line { key: string; label: string; cls: string; pts: [number, number][] }
 
+/** The x domain of some lines and three ticks at 10%, 50% and 90% of it. */
+export function xAxis(lines: Line[]) {
+  const xs = lines.flatMap((l) => l.pts.map((p) => p[0]))
+  const lo = Math.min(...xs), hi = Math.max(...xs), span = hi - lo
+  return { xDomain: [lo, hi] as [number, number], xTicks: [0.1, 0.5, 0.9].map((f) => lo + f * span) }
+}
+
 /** Lines on one shared y axis, with a crosshair. `tip` gets the hovered x and each line's value there (or null). */
-export function LineChart({ lines, h, xDomain, xTicks, xFmt, yFmt, idle, tip, label, zero = true }: {
+export function LineChart({ lines, h: h0, xDomain, xTicks, xFmt, yFmt, idle, tip, label, zero = true }: {
   lines: Line[]; h: number; xDomain: [number, number]; xTicks: number[]; xFmt: (x: number) => string; yFmt: (y: number) => string
   idle: ReactNode; tip: (x: number, ys: (number | null)[]) => ReactNode; label: string; zero?: boolean
 }) {
-  const [ref, w] = useWidth()
+  const [ref, w, bh] = useWidth()
+  const h = Math.max(h0, bh)
   const [at, setAt] = useState<number | null>(null)
   const [y0, y1] = padded(extent(lines.flatMap((l) => l.pts.map((p) => p[1]))))
   const x = scale(xDomain[0], xDomain[1], PAD.l, w - PAD.r), y = scale(y0, y1, h - PAD.b, PAD.t)
@@ -116,14 +127,14 @@ export function LineChart({ lines, h, xDomain, xTicks, xFmt, yFmt, idle, tip, la
   return (
     <>
       <Readout>{at === null ? idle : tip(at, hits.map((p) => (p ? p[1] : null)))}</Readout>
-      <div ref={ref} className="q-plot" style={{ height: h }}>
+      <div ref={ref} className="q-plot is-grow" style={grow(h0)}>
         {w > 0 && (
           <svg width={w} height={h} role="img" aria-label={label} onPointerMove={move} onPointerLeave={() => setAt(null)}>
             <g className="q-axis">
               {ticks(y0, y1, 5).map((v) => (
                 <g key={v}><line className="q-gl" x1={PAD.l} x2={w - PAD.r} y1={y(v)} y2={y(v)} />
                   <text x={w - PAD.r + 6} y={y(v)} dy="0.32em">{yFmt(v)}</text></g>))}
-              {xTicks.map((v) => <text key={v} x={x(v)} y={h - 6} textAnchor="middle">{xFmt(v)}</text>)}
+              {xTicks.map((v) => <text key={v} x={x(v)} y={h - 6} textAnchor={v === xDomain[0] ? 'start' : 'middle'}>{xFmt(v)}</text>)}
             </g>
             {zero && y0 < 0 && y1 > 0 && <line className="q-zero" x1={PAD.l} x2={w - PAD.r} y1={y(0)} y2={y(0)} />}
             {lines.map((l) => (
@@ -140,10 +151,11 @@ export function LineChart({ lines, h, xDomain, xTicks, xFmt, yFmt, idle, tip, la
 export interface Bar { label: string; value: number | null; cls: string; mark?: string }
 
 /** Vertical bars from a zero baseline. Twelve or fewer carry their value; `mark` puts a word over one bar. */
-export function BarChart({ bars, h, fmt, idle, tip, label }: {
+export function BarChart({ bars, h: h0, fmt, idle, tip, label }: {
   bars: Bar[]; h: number; fmt: (v: number) => string; idle: ReactNode; tip: (i: number) => ReactNode; label: string
 }) {
-  const [ref, w] = useWidth()
+  const [ref, w, bh] = useWidth()
+  const h = Math.max(h0, bh)
   const [at, setAt] = useState<number | null>(null)
   const [lo, hi] = extent(bars.map((b) => b.value))
   const [y0, y1] = padded([Math.min(lo, 0), Math.max(hi, 0)], 0.16)
@@ -152,7 +164,7 @@ export function BarChart({ bars, h, fmt, idle, tip, label }: {
   return (
     <>
       <Readout>{at === null ? idle : tip(at)}</Readout>
-      <div ref={ref} className="q-plot" style={{ height: h }}>
+      <div ref={ref} className="q-plot is-grow" style={grow(h0)}>
         {w > 0 && (
           <svg width={w} height={h} role="img" aria-label={label} onPointerLeave={() => setAt(null)}>
             <g className="q-axis">

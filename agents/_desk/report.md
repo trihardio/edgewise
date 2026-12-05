@@ -76,6 +76,25 @@ Keys (all optional):
   report then draws the pack itself above your answer: price maths, key levels, cost distribution, flow by size
   tier, scenarios and the evidence matrix. Don't repeat those numbers in `metrics` or `chart`; use them for what
   the pack doesn't hold (valuation, fair value, news).
+- The written answer's sections as graphics (2026-12-04; Brief → Stock analysis folds the text under them):
+  - `grades`: up to 8 components, each `{"label", "grade", "tone", "note"}`. `grade` is a word or two ("strong",
+    "falling", "weak"), `tone` sets the gauge (good = 3 of 3, warn = 2, bad = 1), `note` holds the number behind it.
+  - `cases`: `{"bull": [...], "bear": [...]}`, up to 4 points a side, each `{"point", "value"}`: the claim in a few
+    words and the one number that carries it ("-Rp11.9B", "163.6x").
+  - `valuation`: `{"price", "fair", "items": [{"label", "low", "high"}]}`: the last price, your fair value (optional)
+    and up to 6 ranges (one per method or scenario), drawn against the price. Leave it out with no fair value work.
+  - `timeline`: up to 8 dated catalysts in date order, each `{"date", "label", "tone"}`. `date` is `YYYY-MM-DD`,
+    `YYYY-MM` or a plain period ("Q1 2027"); `tone` is the likely effect on the price.
+
+```edgewise
+{
+  "grades": [{"label": "Margin", "grade": "falling", "tone": "bad", "note": "net 26.7% to 3.9%"}],
+  "cases": {"bull": [{"point": "Cash covers the 2027 bonds", "value": "213.7%"}],
+            "bear": [{"point": "Large holders are selling", "value": "-Rp11.9B"}]},
+  "valuation": {"price": 176, "fair": 160, "items": [{"label": "P/B 0.8-1.2x", "low": 130, "high": 195}]},
+  "timeline": [{"date": "2027-02-15", "label": "Rp406bn bonds and sukuk due", "tone": "warn"}]
+}
+```
 
 ### What each bot puts in the data block
 Lead with what decides the trade. Leave out what you did not measure.
@@ -87,10 +106,18 @@ Lead with what decides the trade. Leave out what you did not measure.
 - **Trade Planner:** `verdict` BUY, SELL, WAIT or NO TRADE. `metrics`: R:R, risk % of the account, size, confluence score.
   `chart` with entry, stop and targets. `scores`: the confluence checklist. `checks`: the `risk.check` limits.
 - **Research Analyst:** `research` with the symbol. `metrics`: valuation against peers, upside to your fair value, trend,
-  the single biggest risk. `checks`: the conditions the thesis needs.
+  the single biggest risk. `checks`: the conditions the thesis needs. Every stock answer also fills `grades` (the
+  component table), `cases` (What's wrong as `bear`, Why it could work as `bull`), `valuation` when there is a fair
+  value, `timeline` (catalysts and report dates) and `bars` with the track record by horizon against the index (`ref`).
+  On the Stock analysis tab these graphics are all Rassam sees before he opens the text.
 - **Screener:** `verdict` like "3 setups worth a look". `bars`: score per candidate. `metrics`: names that passed, best R:R.
 - **Portfolio Manager:** `verdict` on the book's risk. `metrics`: open risk %, drawdown, largest exposure, positions
   without a stop. `bars`: exposure per cluster. `checks`: the `config/risk.yaml` limits.
+- **Average-Down Desk:** `verdict` CUT, TRIM, HOLD, WAIT or ADD. `metrics`: P&L %, the rebound needed to break even,
+  the loss at the cancel level as % of the account (hold → after the add in `note`), the add's own R:R and the hit rate
+  it needs. `chart` with the average price (`level`), the cancel level (`stop`), each stage (`entry`) and the targets.
+  `bars`: the no-edge odds of break-even before the cancel, hold against each stage. `checks`: every row of `avgdown`'s
+  `checks`, a check that was not run marked as such.
 - **News Desk:** `verdict`: what matters for his positions today. `bars`: expected impact per holding. `checks`: "already
   priced in?" per item.
 - **Insider & On-chain Desk:** `verdict` on the flow. `metrics`: net flows, holder concentration. `checks`: rug-risk items

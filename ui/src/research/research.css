@@ -13,10 +13,11 @@
 .rp-score b { font-size: calc(var(--text-lg) * 1.5); font-weight: 600; color: var(--text-1); }
 .rp-score .mute { font-size: var(--text-sm); margin-left: 4px; }
 .rp-list { margin: 0; padding-left: 18px; display: grid; gap: 4px; font-size: var(--text-sm); }
-.rp-wide { grid-column: 1 / -1; line-height: 1.5; max-width: 90ch; }
+.rp-wide { grid-column: 1 / span 2; line-height: 1.5; max-width: 90ch; } /* two columns, not the whole auto-fit row: empty tracks would otherwise keep the two blocks narrow */
+@media (max-width: 520px) { .rp-wide { grid-column: 1; } }
 
 /* two-up rows that stack on narrow windows */
-.rp-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: var(--s4); align-items: start; }
+.rp-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: var(--s4); align-items: stretch; }
 .rp-stack { display: grid; gap: var(--s3); min-width: 0; }
 .rp-stack .rep-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
@@ -52,6 +53,8 @@
 .rp-key-cost { color: var(--ind-2); }
 
 /* scenarios */
+.rp-scen-wrap { display: grid; gap: var(--s3); min-width: 0; }
+.rp-scen-wrap > .rp-wide { grid-column: auto; }
 .rp-scen { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--s4); }
 .rp-scen-card h3 { font-size: var(--text); font-weight: 600; display: flex; align-items: center; gap: 8px; }
 .rp-scen-card h3::before { content: ''; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--ind-3); }

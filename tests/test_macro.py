@@ -41,11 +41,11 @@ def test_fetch_fred_caches_then_falls_back_to_stale_cache(tmp_path):
 def test_known_on_shifts_by_the_release_lag():
     cpi = pd.Series([100.0, 101.0], index=pd.to_datetime(["2020-01-01", "2020-02-01"]))
     idx = pd.date_range("2020-01-01", "2020-04-01", freq="D")
-    k = macro.known_on(cpi, idx, macro.LAG_DAYS["CPIAUCSL"])  # 45 days
-    assert pd.isna(k["2020-02-14"])  # January CPI is not public until 2020-02-15
-    assert k["2020-02-15"] == 100.0
-    assert k["2020-03-16"] == 100.0  # February CPI (dated 02-01) appears on 03-17, not 02-01
-    assert k["2020-03-17"] == 101.0
+    k = macro.known_on(cpi, idx, macro.LAG_DAYS["CPIAUCSL"])  # 52 days: 235 of 238 releases since 2007 came by then
+    assert pd.isna(k["2020-02-21"])  # January CPI is not counted as public until 2020-02-22
+    assert k["2020-02-22"] == 100.0
+    assert k["2020-03-23"] == 100.0  # February CPI (dated 02-01) appears on 03-24, not 02-01
+    assert k["2020-03-24"] == 101.0
 
 
 def test_known_on_never_uses_a_later_value_when_history_is_extended():

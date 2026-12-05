@@ -1,7 +1,8 @@
 // Brief → Stock analysis → Summary: the Research Analyst. A paid run (Rassam's Claude plan), so the forecast is shown
-// and the click is the go. While it works: one status line, the live activity behind a toggle. When it lands: its
-// verdict, figures and written answer, without the research pack (the Technical tab already has it). The answer is
-// saved per stock (brief/analyst.ts) and comes back after a tab switch or a reload, with its date.
+// and the click is the go. While it works: one status line, the live activity open under it (Rassam, 2026-12-04; it
+// still folds). When it lands: its verdict and graphics, the written answer folded under them (Rassam, 2026-12-04:
+// "way too much text"), without the research pack (the Technical tab already has it). The answer is saved per stock (brief/analyst.ts) and comes back after a tab switch or a reload,
+// with its date.
 import { useState } from 'react'
 import type { Bot, StockAnalysis } from '../api'
 import { Info } from '../components/ui'
@@ -31,7 +32,7 @@ function Working({ run, bots }: { run: Run; bots: Bot[] | undefined }) {
           {run.stopping ? 'Stopping…' : 'Stop'}
         </button>
       </p>
-      <details className="sa-ai-live"><summary>Live activity</summary><Activity run={run} bot={bots?.find((b) => b.id === run.bot)} /></details>
+      <details className="sa-ai-live" open><summary>Live activity</summary><Activity run={run} bot={bots?.find((b) => b.id === run.bot)} /></details>
     </div>
   )
 }
@@ -81,7 +82,7 @@ export function AnalystCard({ a, bots }: { a: StockAnalysis; bots: Bot[] | undef
               {run?.status !== 'running' && runBtn('Run again', false)}
             </span>
           </div>
-          <div className="sa-ai-answer"><AnswerView run={answer} pack={false} /></div>
+          <div className="sa-ai-answer"><AnswerView run={answer} pack={false} fold /></div>
         </>
       ) : !run ? (
         <div className="sa-ai-empty">

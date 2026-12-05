@@ -1,9 +1,13 @@
 // Drawing state: trend lines and horizontals per symbol (saved), the position box's place (saved), and what is
 // in progress right now (tool, first click, selection, measure; not saved).
 // The long/short position IS the trade plan draft in lib/store.ts: this file only remembers where its box sits.
-import { getState, setPlan } from '../lib/store'
+import type { Candle } from '../api'
+import { marketOf } from '../lib/format'
+import { EMPTY_PLAN, getState, setPlan, subscribe as onStore, type PlanDraft } from '../lib/store'
 import { cleanDrawing, cleanStyle, resolveStyle, shownOn, styleKey, type Style, type StyleKey, type Vis } from './drawstyle'
-import { createStore, isNum, readJson, writeJson } from './mini'
+import { placeBox } from './geometry'
+import { createStore, isNum, newId, readJson, writeJson } from './mini'
+import { prefs, rangeKey, rangesShown, setRanges, type CandleRange } from './prefs'
 import { TV_DEFAULTS } from './tvpresets'
 
 export interface Anchor { t: number; p: number } // real bar time (unix s, UTC) and price
@@ -39,7 +43,10 @@ export const TRENDS: Partial<Record<Tool, { name: string; style: Partial<Style> 
 }
 /** The fixed-range tool: two clicks pick the candles the volume and delta flow profiles count (prefs.ts ranges). */
 export const RANGE_TOOL = 'range' satisfies Tool
-export interface Box { t: number; span: number } // left edge time and width in bars
+/** Where the long/short box sits. Both edges are times, so it is the same on every timeframe (geometry.ts placeBox). A box
+ * saved before 2026-11-29 has `span`, its width in bars, until a chart shows it (pinBox). `auto` is on a box the app placed
+ * for levels that were typed or came from the Screener: the entry it was placed for. Drawing or dragging the box drops it. */
+export interface Box { t: number; end?: number; span?: number; auto?: string }
 export interface Draft { kind: 'trend' | 'measure' | 'range'; a: Anchor; b: Anchor | null }
 export interface ShapeDraft { tool: ShapeTool; pts: Anchor[]; cursor: Anchor | null } // clicks placed so far, and the pointer
 export interface TextAsk { id: string | null; anchor: Anchor; value: string } // the text box open for a new or existing text
@@ -48,6 +55,7 @@ export type EditTab = 'inputs' | 'style' | 'text' | 'coords' | 'vis'
 export interface Edit { id: string; tab: EditTab; orig: Drawing | null; origPos: Partial<Style> | null; origPlan?: { entry: string; stop: string; targets: string[] } }
 
 export const POSITION = 'position' // the selection id of the plan's box
+export const RANGE_SEL = 'range:' // a selected candle range is this and its id (prefs.ts ranges)
 
 export interface DrawState {
   drawings: Record<string, Drawing[]> // by symbol
@@ -58,8 +66,13 @@ export interface DrawState {
   stay: boolean // keep the tool after a drawing is placed
   locked: boolean // drawings and the plan box can't be dragged
   tool: Tool
-  hidden: boolean
+  hidden: boolean // the toolbar's Hide drawings (saved: it used to come back on with every reload)
+  /** symbols whose copied TradingView drawings were taken off by Remove drawings (config/tradingview/ is not touched) */
+  tvGone: Record<string, boolean>
+  /** the copied TradingView drawings that became the trader's own (adoptCopy), by symbol: those copies are not painted */
+  tvTaken: Record<string, string[]>
   selected: string | null
+  hover: string | null // what the pointer is over (not saved): the position box shows its stats and handles on hover, like TradingView
   draft: Draft | null // first click placed, second pending
   measure: { a: Anchor; b: Anchor } | null // the finished measurement, until the next click
   shapeDraft: ShapeDraft | null
@@ -70,26 +83,30 @@ export interface DrawState {
 }
 
 const KEY = 'terminal.drawings.v1'
-function load(): Pick<DrawState, 'drawings' | 'boxes' | 'magnet' | 'magnetMode' | 'stay' | 'locked' | 'pos'> {
+function load(): Pick<DrawState, 'drawings' | 'boxes' | 'magnet' | 'magnetMode' | 'stay' | 'locked' | 'pos' | 'hidden' | 'tvGone' | 'tvTaken'> {
   const raw = readJson(KEY) as { v?: number; drawings?: Record<string, unknown[]>; boxes?: Record<string, Box>; magnet?: boolean; magnetMode?: string; stay?: boolean; locked?: boolean; pos?: Record<string, unknown> } | null
-  const out = { drawings: {} as Record<string, Drawing[]>, boxes: {} as Record<string, Box>, magnet: false, magnetMode: 'strong' as DrawState['magnetMode'], stay: false, locked: false, pos: {} as DrawState['pos'] }
+  const out = { drawings: {} as Record<string, Drawing[]>, boxes: {} as Record<string, Box>, magnet: false, magnetMode: 'strong' as DrawState['magnetMode'], stay: false, locked: false, hidden: false, tvGone: {} as Record<string, boolean>, tvTaken: {} as Record<string, string[]>, pos: {} as DrawState['pos'] }
   if (!raw || raw.v !== 1) return out
   for (const [sym, list] of Object.entries(raw.drawings ?? {})) {
     if (!Array.isArray(list)) continue
     out.drawings[sym] = list.flatMap((d) => cleanDrawing(d) ?? [])
   }
-  for (const [sym, b] of Object.entries(raw.boxes ?? {})) if (b && isNum(b.t) && isNum(b.span) && b.span >= 1) out.boxes[sym] = b
+  for (const [sym, b] of Object.entries(raw.boxes ?? {})) if (b && isNum(b.t) && (isNum(b.end) ? b.end > b.t : isNum(b.span) && b.span >= 1)) out.boxes[sym] = b
   for (const side of ['long', 'short'] as const) { const st = cleanStyle(raw.pos?.[side]); if (st) out.pos[side] = st }
   out.magnet = raw.magnet === true
   out.magnetMode = raw.magnetMode === 'weak' ? 'weak' : 'strong'
   out.stay = raw.stay === true
   out.locked = raw.locked === true
+  const r = raw as { hidden?: unknown; tvGone?: Record<string, unknown>; tvTaken?: Record<string, unknown> }
+  out.hidden = r.hidden === true
+  for (const [sym, v] of Object.entries(r.tvGone ?? {})) if (v === true) out.tvGone[sym] = true
+  for (const [sym, v] of Object.entries(r.tvTaken ?? {})) if (Array.isArray(v)) out.tvTaken[sym] = v.filter((x): x is string => typeof x === 'string')
   return out
 }
 
 export const draw = createStore<DrawState>(
-  { ...load(), cmdMagnet: false, tool: 'cursor', hidden: false, selected: null, draft: null, measure: null, shapeDraft: null, textAsk: null, emoji: '🙂', edit: null },
-  (s) => writeJson(KEY, { v: 1, drawings: s.drawings, boxes: s.boxes, magnet: s.magnet, magnetMode: s.magnetMode, stay: s.stay, locked: s.locked, pos: s.pos }),
+  { ...load(), cmdMagnet: false, tool: 'cursor', selected: null, hover: null, draft: null, measure: null, shapeDraft: null, textAsk: null, emoji: '🙂', edit: null },
+  (s) => writeJson(KEY, { v: 1, drawings: s.drawings, boxes: s.boxes, magnet: s.magnet, magnetMode: s.magnetMode, stay: s.stay, locked: s.locked, pos: s.pos, hidden: s.hidden, tvGone: s.tvGone, tvTaken: s.tvTaken }),
 )
 
 // ── style ────────────────────────────────────────────────────────────────────
@@ -108,7 +125,6 @@ export function setStyle(id: string, patch: Partial<Style>) {
 }
 
 const symbol = () => getState().symbol
-const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7)
 
 export const drawingsOf = (s: DrawState, sym: string): Drawing[] => s.drawings[sym] ?? []
 
@@ -145,15 +161,28 @@ export const toggleLocked = () => draw.set({ locked: !draw.get().locked, selecte
 /** What a finished drawing does to the tool: back to the cursor, unless "stay in drawing mode" is on. */
 export const afterDrawing = (): Partial<DrawState> => (draw.get().stay ? {} : { tool: 'cursor' })
 /** Hide or show all drawings. Showing them also brings back the ones hidden one by one (the bar's "Hide"). */
-// ── undo / redo (⌘Z, ⌘⇧Z): snapshots of every symbol's drawings ──────────────────────────────────────────────────────
+// ── undo / redo (⌘Z, ⌘⇧Z): snapshots of every symbol's drawings, long/short position and candle ranges ──────────────────────────────
 // A change within 500 ms of the last one joins its step, so a drag or a live preview in the settings dialog undoes in one go.
+// The position is the plan draft's side and prices (lib/store.ts) plus where its box sits (`boxes`); the plan's notes
+// (thesis, invalidation…) are not drawings and stay out of undo.
 const UNDO_DEPTH = 100
-type Step = { snap: DrawState['drawings']; at: number } // `at`: when it went on the stack, to order it against symbol changes
+type Pos = Pick<PlanDraft, 'side' | 'entry' | 'stop' | 'targets'>
+// tvTaken goes with the drawings: a copy must show again wherever the drawing made from it is undone
+type Snap = Pick<DrawState, 'drawings' | 'boxes' | 'tvTaken'> & { ranges: Record<string, CandleRange[]>; pos: Record<string, Pos>; key: string }
+type Step = { snap: Snap; at: number } // `at`: when it went on the stack, to order it against symbol changes
 const undoStack: Step[] = [], redoStack: Step[] = []
-let lastChange = 0, replaying = false, seen = draw.get().drawings
-draw.subscribe(() => {
-  const cur = draw.get().drawings
-  if (cur === seen) return
+function snap(): Snap {
+  const pos: Record<string, Pos> = {}
+  for (const [sym, p] of Object.entries(getState().plans)) {
+    if (p.entry || p.stop || p.targets.some(Boolean)) pos[sym] = { side: p.side, entry: p.entry, stop: p.stop, targets: p.targets }
+  }
+  const { drawings, boxes, tvTaken } = draw.get()
+  return { drawings, boxes, tvTaken, ranges: prefs.get().ranges, pos, key: JSON.stringify(pos) }
+}
+let lastChange = 0, replaying = false, seen = snap()
+function onChange() {
+  const cur = snap()
+  if (cur.drawings === seen.drawings && cur.boxes === seen.boxes && cur.tvTaken === seen.tvTaken && cur.ranges === seen.ranges && cur.key === seen.key) return
   if (!replaying) {
     const now = Date.now()
     if (now - lastChange > 500) { undoStack.push({ snap: seen, at: now }); if (undoStack.length > UNDO_DEPTH) undoStack.shift() }
@@ -161,16 +190,51 @@ draw.subscribe(() => {
     redoStack.length = 0
   }
   seen = cur
-})
+}
+draw.subscribe(onChange)
+prefs.subscribe(onChange)
+onStore(onChange)
 function replay(from: Step[], to: Step[]): boolean {
   const step = from.pop()
   if (!step) return false
-  to.push({ snap: draw.get().drawings, at: Date.now() })
+  to.push({ snap: snap(), at: Date.now() })
   replaying = true
-  draw.set({ drawings: step.snap, selected: null, draft: null, shapeDraft: null })
+  prefs.set({ ranges: step.snap.ranges })
+  draw.set({ drawings: step.snap.drawings, boxes: step.snap.boxes, tvTaken: step.snap.tvTaken, selected: null, draft: null, shapeDraft: null })
+  const { side, entry, stop, targets } = EMPTY_PLAN // a symbol with no position in the step: its prices emptied
+  for (const sym of new Set([...Object.keys(seen.pos), ...Object.keys(step.snap.pos)])) setPlan(sym, step.snap.pos[sym] ?? { side, entry, stop, targets })
   replaying = false
   lastChange = 0 // the next edit starts a new step
   return true
+}
+/** A box with no fixed place yet, or one the app placed (`auto`) whose entry has changed since. */
+export const unplaced = (b: Box | undefined, entry: string) => b?.end === undefined || (b.auto !== undefined && b.auto !== entry)
+/** Save where the chart shows a box that has no fixed place yet, so changing the timeframe no longer moves or resizes it.
+ * An `auto` box starts again at the newest bar when its entry changes after it ended. This is not an undo step, and the
+ * steps that hold the unplaced box get its place too: ⌘Z would otherwise bring it back to be placed again somewhere else. */
+export function pinBox(sym: string, c: Candle[], entry: string) {
+  const old = draw.get().boxes[sym], changed = old?.auto !== undefined && old.auto !== entry
+  if (!unplaced(old, entry)) return
+  const fresh = !old || (changed && (old.end ?? 0) < c[c.length - 1].t)
+  const { t, end } = placeBox(c, marketOf(sym), fresh ? undefined : old)
+  const box: Box = { t, end, ...(fresh || changed ? { auto: entry } : {}) }
+  for (const st of [...undoStack, ...redoStack]) {
+    if (st.snap.boxes[sym] === old && st.snap.pos[sym]?.entry === entry) st.snap = { ...st.snap, boxes: { ...st.snap.boxes, [sym]: box } }
+  }
+  replaying = true
+  setBox(sym, box)
+  replaying = false
+}
+/** A copied TradingView drawing becomes the trader's own, so it can be moved, styled and deleted. It goes under their other
+ * drawings, where the copy was. Nothing changes on the chart, so this is not an undo step. */
+export function adoptCopy(sym: string, d: Drawing) {
+  const s = draw.get()
+  replaying = true
+  draw.set({
+    drawings: { ...s.drawings, [sym]: [d, ...drawingsOf(s, sym)] },
+    tvTaken: { ...s.tvTaken, [sym]: [...(s.tvTaken[sym] ?? []), d.id.slice('tv:'.length)] },
+  })
+  replaying = false
 }
 /** Undo the last drawing change (any symbol). False when there is nothing to undo. */
 export const undo = () => replay(undoStack, redoStack)
@@ -269,10 +333,21 @@ export function clearDrawings(withPlan: boolean): number {
   const sym = symbol()
   const n = drawingsOf(draw.get(), sym).length
   const { [sym]: _gone, ...rest } = draw.get().drawings
-  draw.set({ drawings: rest, draft: null, measure: null, shapeDraft: null, selected: null })
+  // the copies of TradingView drawings go too: read-only, they used to stay and looked like deleted drawings coming back
+  draw.set({ drawings: rest, tvGone: { ...draw.get().tvGone, [sym]: true }, draft: null, measure: null, shapeDraft: null, selected: null })
   if (withPlan) clearPlanLevels(sym)
   return n
 }
+
+/** Put this symbol's copied TradingView drawings back on the chart, except the ones that are now the trader's own. */
+export function restoreTv(sym = symbol()) {
+  const s = draw.get(), { [sym]: _back, ...rest } = s.tvGone, own = new Set(drawingsOf(s, sym).map((d) => d.id))
+  draw.set({ tvGone: rest, tvTaken: { ...s.tvTaken, [sym]: (s.tvTaken[sym] ?? []).filter((id) => own.has(`tv:${id}`)) } })
+}
+
+/** The candle range selected on this chart, or null: not one of another timeframe, nor while no profile draws it. */
+export const selectedRange = (sel = draw.get().selected): CandleRange | null =>
+  (sel?.startsWith(RANGE_SEL) ? rangesShown(prefs.get(), symbol(), getState().tf).find((r) => RANGE_SEL + r.id === sel) ?? null : null)
 
 export function clearPlanLevels(sym: string) {
   setPlan(sym, { entry: '', stop: '', targets: [''] })
@@ -280,10 +355,16 @@ export function clearPlanLevels(sym: string) {
   draw.set({ boxes })
 }
 
-/** Delete: the selected line, or the plan's levels when the box is selected. */
+/** Delete: the selected line or candle range, or the plan's levels when the box is selected. */
 export function deleteSelected(): string | null {
   const s = draw.get(), sym = symbol()
   if (!s.selected) return null
+  if (s.selected.startsWith(RANGE_SEL)) {
+    const r = selectedRange(), key = rangeKey(sym, getState().tf)
+    if (r) setRanges(key, prefs.get().ranges[key].filter((x) => x.id !== r.id))
+    draw.set({ selected: null })
+    return r && 'Range removed'
+  }
   if (s.selected === POSITION) { clearPlanLevels(sym); draw.set({ selected: null }); return 'Plan levels cleared' }
   draw.set({ drawings: { ...s.drawings, [sym]: drawingsOf(s, sym).filter((d) => d.id !== s.selected) }, selected: null })
   return 'Drawing removed'

@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import { api, ApiError, type Strategy } from '../api'
 import { Dialog } from '../chart/Dialog'
+import { useDialogExit } from './useDialogExit'
 
 /** The text with its top-level `name:` line set to `name` (the server does the same; quotes keep a colon safe). */
 const withName = (text: string, name: string) => {
@@ -10,7 +11,8 @@ const withName = (text: string, name: string) => {
   return /^name:.*$/m.test(text) ? text.replace(/^name:.*$/m, line) : `${line}\n${text}`
 }
 
-export function EditStrategy({ s, onClose, onSaved }: { s: Strategy; onClose: () => void; onSaved: () => void }) {
+export function EditStrategy({ s, onClose: leave, onSaved }: { s: Strategy; onClose: () => void; onSaved: () => void }) {
+  const [open, onClose] = useDialogExit(leave)
   const [text, setText] = useState<string | null>(null)
   const [name, setName] = useState(s.name)
   const [saving, setSaving] = useState(false)
@@ -35,7 +37,7 @@ export function EditStrategy({ s, onClose, onSaved }: { s: Strategy; onClose: ()
   }
 
   return (
-    <Dialog open onClose={onClose} label={`Edit ${s.name}`} className="ts-edit">
+    <Dialog open={open} onClose={onClose} label={`Edit ${s.name}`} className="ts-edit">
       <header className="ts-edit-head">
         <h2>Edit strategy</h2>
         <span className="mute num">{s.path}</span>

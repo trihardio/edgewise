@@ -63,6 +63,24 @@ def test_yahoo_failure_keeps_the_reason_yfinance_only_logs(monkeypatch, logged, 
             logging.getLogger("yfinance").error(f"['{ticker}']: {logged}")
         return pd.DataFrame()
     monkeypatch.setitem(sys.modules, "yfinance", SimpleNamespace(download=download))
-    with pytest.raises(market.DataError) as e:
-        market._yfinance("BBCA.JK", "1h", "2025-01-01", None)
+    log = logging.getLogger("yfinance")
+    old = log.level
+    log.setLevel(logging.CRITICAL)  # the screener, the brief and the heatmap mute yfinance's noise like this
+    try:
+        with pytest.raises(market.DataError) as e:
+            market._yfinance("BBCA.JK", "1h", "2025-01-01", None)
+        assert log.level == logging.CRITICAL  # muted again afterwards
+    finally:
+        log.setLevel(old)
     assert type(e.value).__name__ == kind and text in str(e.value)
+
+
+def test_idx_daily_drops_no_trade_filler_rows_only():
+    from edgewise.data.market import _drop_idx_filler
+    idx = pd.date_range("2018-06-11", periods=4, freq="D", tz="UTC")
+    df = pd.DataFrame({"open": [100, 101, 101, 103], "high": [102, 101, 101, 104], "low": [99, 101, 100, 102],
+                       "close": [101, 101, 101, 103], "volume": [5e6, 0, 0, 4e6]}, index=idx)
+    out = _drop_idx_filler(df, "IDX", "1d")
+    assert list(out.index) == [idx[0], idx[2], idx[3]]  # flat + no volume goes; zero volume with a range stays
+    assert len(_drop_idx_filler(df, "IDX", "1h")) == 4  # intraday untouched (09:00 bars have prices, no volume)
+    assert len(_drop_idx_filler(df, "BINANCE", "1d")) == 4

@@ -1,0 +1,105 @@
+name: IDX Calm Uptrend v4 [r7 B40]
+summary: IDX stocks on the daily chart, long only. Buy when price closes back above its 20-day average inside an uptrend (50-day above 200-day, close above the 50-day), no more than 3% above the 20-day
+  average, with ATR in the calmer half of its past year, and only when at least 3 of 6 strength checks hold (20% above the 200-day, 120-day gain over 30%, fast-rising 200-day, Bollinger width off its lows,
+  up 1.6% on the day, money flow positive). Hold until the close falls below the 50-day average; 3 ATR stop; held at most 126 sessions (from 105 it leaves on the first close in profit).
+spec_note: '[[IDX Calm Uptrend]]'
+status: backtesting
+kind: swing
+market: idx
+symbols:
+- IDX:BBCA
+- IDX:BBRI
+- IDX:BMRI
+- IDX:TLKM
+- IDX:ASII
+timeframe: 1d
+start: 2018-01-01
+end: null
+indicators:
+  ma20: sma(close, 20)
+  ma50: sma(close, 50)
+  ma200: sma(close, 200)
+  atr_pct: atr(14) / close * 100
+  uptrend: ma50 > ma200 and close > ma50
+  calm: pct_rank(atr_pct, 250) < 50
+  not_stretched: (close / ma20 - 1) * 100 < 3
+long:
+  rules:
+  - roc(close, 252) > 26.9
+  - uptrend
+  - crosses_above(close, ma20)
+  - calm
+  - not_stretched
+  confluences:
+    min_score: 3
+    items:
+    - name: Money flowing in (CMF 20 > 0)
+      when: cmf(20) > 0
+      weight: 1
+    - name: 20% or more above the 200-day average
+      when: close > 1.2 * ma200
+      weight: 1
+    - name: Up more than 30% over 120 sessions
+      when: roc(close, 120) > 30
+      weight: 1
+    - name: 200-day average up 3.5% in 20 sessions
+      when: ma200 > 1.035 * prev(ma200, 20)
+      weight: 1
+    - name: Bollinger width above the lowest quarter of its year
+      when: pct_rank(bb_width(close, 20, 2), 250) > 25
+      weight: 1
+    - name: Up more than 1.6% on the day
+      when: close > 1.016 * prev(close, 1)
+      weight: 1
+short: null
+exit:
+  stop:
+    type: atr
+    length: 14
+    mult: 4.0
+  target:
+    type: none
+  time_stop_bars: 126
+  exit_when: close < ma50
+risk:
+  initial_equity: 100000000
+  risk_per_trade_pct: 1.0
+  max_position_pct: 20
+costs: market
+explain:
+- concept: ma-trend
+  role: filter
+  text: 'Uptrend: the 50-day average is above the 200-day average and the close is above the 50-day average.'
+- concept: volatility-rank
+  role: filter
+  text: ATR(14) as a percent of the close ranks below the 50th percentile of its last 250 sessions, so volatility is in the calmer half of the past year.
+- concept: ma-trend
+  role: filter
+  text: The close is less than 3% above the 20-day average, so price is not stretched.
+- concept: ma-trend
+  role: rule
+  text: 'The close crosses above the 20-day average: the day before it was at or below, today it is above.'
+- concept: cmf
+  role: confluence
+  text: Chaikin money flow (20) is above 0. One of six strength checks; at least 3 must hold to enter.
+- concept: ma-trend
+  role: confluence
+  text: The close is at least 20% above the 200-day average. One of six checks.
+- concept: null
+  role: confluence
+  text: The close is more than 30% above the close 120 sessions ago. One of six checks.
+- concept: ma-trend
+  role: confluence
+  text: The 200-day average is at least 3.5% higher than 20 sessions ago. One of six checks.
+- concept: volatility-rank
+  role: confluence
+  text: Bollinger band width (20, 2) ranks above the 25th percentile of its last 250 sessions. One of six checks.
+- concept: null
+  role: confluence
+  text: The close is more than 1.6% above the previous close. One of six checks.
+- concept: null
+  role: exit
+  text: Stop 3 ATR(14) below the entry, no fixed target. Closed after 126 sessions if still open (from 105 on the first close in profit). Long only.
+- concept: ma-trend
+  role: exit
+  text: Exits at the next open once a close falls below the 50-day average.

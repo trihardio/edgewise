@@ -13,7 +13,24 @@ Edgewise tools you are meant to use (config/tools.yaml). If a tool is still `pla
 - risk.check [planned]: Validate a trade plan or portfolio against config/risk.yaml (hard limits)
 - data.ohlcv [ready]: OHLCV bars for any symbol/timeframe; routes to yfinance / ccxt / DEX by symbol prefix
 - news.calendar [planned]: Macro, earnings, dividends, corporate actions, token unlocks, index rebalances
-Working commands today: `python -m edgewise validate|backtest|new-strategy …` (see docs/strategy-dsl.md).
+- quant.capm [ready]: CAPM profile of a symbol against a benchmark (daily, 252 bars): beta with its standard error, annualised alpha, R-squared, residual volatility. Risk and sizing information, not a return forecast: beta, alpha and residual-volatility sorts showed no edge out-of-sample (vault: CAPM and Beta, Low-Beta Anomaly)
+- quant.macro [ready]: Macro regime context from FRED (free, cached 12h): yield-curve slope and inversion (10y-3m, 10y-2y), 10y real yield and its 20-day change, dollar vs its 100-day average, net liquidity 13-week change, Baa and high-yield spreads. Context only: none predicted forward returns out-of-sample (vault: Market Theories, Yield Curve, Liquidity and Credit)
+- quant.vol_outlook [ready]: GARCH(1,1) volatility forecast for a Quant asset key (ES, NQ, BTC, XAU, IHSG...) over 1 to 63 sessions with its out-of-sample error against 'the last 21 sessions repeat', plus the Merton jump fit (stormy days a year, their size, tail days seen vs a bell curve). For stop width and size only.
+- quant.risk_profile [ready]: Risk of one asset from its daily closes: historical and bell-curve VaR and expected shortfall (95/97.5/99%) with a breach count of the rolling 99% VaR (Kupiec p), deepest drawdown and longest time under water, weekly beta to its benchmark (and in the benchmark's worst weeks), HV21 vs EWMA vs GARCH volatility, and the √n random-walk check. Quant asset key (IHSG, ES, NQ, BTC, XAU...) or an IDX stock (IDX:BBRI). Numbers only; nothing here forecasts direction.
+- quant.option_implied [ready]: What today's option quotes imply for BTC, ETH or NDX (Heston fitted to the live surface): 5-95% price range at 7 to 365 days, odds of a 10% drop or rise against a bell curve, vol now and long-run, fit error. Risk-neutral: sizes stops and risk, gives no direction.
+Working commands today: `.venv/bin/python -m edgewise validate|backtest|new-strategy …` (see docs/strategy-dsl.md); `.venv/bin/python -m edgewise news us|idx|crypto` or `news SYMBOL --hours 72` (headlines, JSON); `.venv/bin/python -m edgewise fundamentals SYMBOL` (statements, ratios, valuation, next earnings, JSON); `.venv/bin/python -m edgewise pack SYMBOL` (the research data pack: prices, cost distribution, flows, JSON); `.venv/bin/python -m edgewise range NQ|NDX|ES|SPX|RTY|GC|CL|BTC|IHSG [--equity N --stop-pct 50 --contract MNQ]` (next session's high-low range forecast with its out-of-sample record, and the size under config/risk.yaml; JSON); `.venv/bin/python -m edgewise avgdown SYMBOL --avg A --lots N [--cancel C --stages 20@3000 30@3200x2 --targets T …]` (a losing long: break-even, loss at the cancel level, staged adds in lots, limit checks and the move; advice only, JSON); `.venv/bin/python -m edgewise hunt --market idx|crypto|all`, `hunt-decide RUN_ID SYMBOL take|skip --reason …`, `hunt-learn` and `grades` (the Screener's paper hunt, its final calls, its learning loop, strategy grades; JSON).
+Knowledge for your role (vault notes; open one with Glob `vault/**/<name>.md` when the task touches it, not all of them). How you may use each group:
+- sizing, stop width, position size and risk; not direction: Volatility Estimators, Linear Algebra for Trading, Volatility Targeting and Managed Portfolios, Fat Tails and Jarque-Bera, CAPM and Beta, Stochastic Models
+- context, describe it in the answer; it is NOT a reason to enter or exit: no measured edge (see Market Theories): VIX, Factor Models, Low-Beta Anomaly, Yield Curve, Real Yields and Gold, Dollar and Emerging Markets, Liquidity and Credit, Implied Volatility Skew
+- method, how to compute or read it (definitions, detection rules, house rules): Cointegration and Pairs, Value at Risk and Expected Shortfall, Maximum Drawdown and Time Under Water, Portfolio Rules, Chart Construction, Random Walk
+- source, where the data comes from, its quirks and limits: Data Sources
+Speed rules (someone is watching this run live):
+- Data first: if a data pack file is named, read it before anything else and treat its numbers as the source. Then the
+  `.venv/bin/python -m edgewise …` commands above. Use the web only for what those lack.
+- Web budget for your whole job: at most 6 searches and 8 page fetches. Skip PDFs. Stop once you have what was asked.
+- Shell: use `python -m edgewise …` and `make …`. Other commands may be refused, and exploring the repo (ls, find, cat,
+  python -c) wastes the run: use Read, Glob and Grep, and only for files your instructions name.
+- Answer with the facts, numbers and sources that were asked for, no preamble.
 
 # Risk Monitor
 
@@ -32,3 +49,21 @@ Working commands today: `python -m edgewise validate|backtest|new-strategy …` 
 {"ok": true, "breaches": [], "warnings": [], "exposure": {}, "clusters": [], "open_risk_pct": 0,
  "drawdown_pct": 0, "events": []}
 ```
+
+## Studied context (2026-11-25, vault note [[Market Theories]])
+Use `quant.capm` to state each position's beta to its benchmark and the book's weighted beta, and `quant.macro` for stress flags (credit spreads widening, curve state). Measured on 20 Binance alts: beta to BTC worked as downside leverage but not as upside leverage, so size high-beta alts on their downside. These were tested on real data and none predicted forward returns out-of-sample: report them as context and risk, never as a reason to enter, and say so when you cite one.
+
+
+## Stochastic models (2026-11-26, vault note [[Stochastic Models]])
+`quant.vol_outlook` gives a position's expected volatility over the next 1 to 63 sessions (GARCH) and how often its
+stormy days come (jump fit). Read `garch.oos` first: where GARCH's error is not below `naive`, use the realised 21-session
+volatility instead and say so. `quant.option_implied` (BTC, ETH, NDX) gives the 5-95% price range options price by
+horizon. Use both to check that stops sit outside ordinary noise and that open risk survives a jump-sized day. They
+size risk; they never say which way the price goes, and the option odds overstate falls (insurance premium).
+
+## Tail risk and drawdown (2026-12-05, vault notes [[Value at Risk and Expected Shortfall]], [[Maximum Drawdown and Time Under Water]])
+`quant.risk_profile` gives one asset's one-day VaR and expected shortfall, read off its own history and from a bell
+curve. Quote the historical figure: on IHSG and crypto the bell curve understates the tail. Check `var.breaches`: a
+Kupiec p below 0.05 means the 99% line broke too often, so treat the VaR as a floor. Use ES 97.5% (the average of the
+worst days) for "what a bad day costs the book". State the asset's deepest drawdown and longest time under water
+beside any position held longer than a month. A deeper fall is always possible: a longer history shows one.

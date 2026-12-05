@@ -182,3 +182,67 @@ entries in ticker order (noise of about 20-30%).
 ## Changelog
 - 2026-11-26: branch [[IDX 52-Week High Hold Alt]] (2-of-3 confluence gate, aimed at a 55% win rate) was tested and
   rejected. 341 OOS trades, 32.0% win rate (v6 re-run b656c0efbe8d: 354, 32.2%). The gate filters almost nothing.
+
+## Round 6: long window and a clean holdout (2026-11-28)
+Source: [[2026-11-28 IDX strategies round 6, long window]]. v8 unchanged on the 2009-2017 holdout (no round saw it): 555 trades, +0.35R, PF 1.74, win
+41.4%, demo +70.0% with a 7.2% drawdown; 2015-2017 alone 139 trades at +0.23R, PF 1.49. Holdout batch C (carried by a few
+stocks in its 2015-2017 slice); whole-window batch A (84.5), demo +173% on mid-2021-2026. Design set (2018-2026): 806 trades,
++0.53R, demo +408%, but 2021 and 2025 carry 343 of its 424R.
+
+Tried on the design set and not kept: no 60-session cap (demo +186%), sector gate (+197%), continuity gate (+149%). The
+`status: rejected` is still open for Rassam; on this evidence v8 is the strongest broad IDX strategy and a forward-test
+candidate.
+
+## v9: a 2 ATR stop (2026-12-05, round 7)
+Source: [[2026-12-05 IDX strategies round 7, trade anatomy]]. `strategies/idx-52w-high-hold-v9.yaml` = v8 with the stop
+at 2 ATR(14) instead of 3. Same signals, same exits. `status: backtesting`. Rassam, 2026-12-05: v8 keeps the
+forward test (D-104, D-162); v9 stays beside it.
+
+| | v8 | v9 |
+|---|---|---|
+| Design set 2018-2026: demo (median of 200 same-day reorderings) | +378% | +764% |
+| Design: win rate | 36.5% | 31.2% |
+| Design: average win, average loss, break-even win rate | 2.96R, 0.87R, 22.8% | 4.40R, 1.01R, 18.6% |
+| Holdout 2015-2017 (one look): median demo | +13.0% | +18.1% |
+| Holdout 2015-2017: median drawdown | 6.5% | 8.1% (limit 8.1%) |
+| Holdout 2015-2017: win rate, trades | 36.7%, 139 | 29.7%, 145 |
+
+- Why it earns more: the stop is a third closer, so 1% risk buys a position half as large again. Sized like v8 the
+  same trades make about the same money (median +398% against +378%). It is the same idea with more size.
+- What it costs: about 6 points of win rate, more stop-outs, the 20% position cap binding on 10.6% of trades (v8 1.5%),
+  and more stop exits on limit-down days (45 to 60 on the design set), which may not fill at a locked price.
+- Weak points: it passed its rule exactly on the drawdown limit; the same change on Alt v3 failed its look; 145
+  holdout trades.
+- Not kept on v8 in the same round: stop 1.5 or 4 ATR, limit entries, entering 3 or 5 sessions later, a tighter trail
+  after +3R, a locked stop, partial exits at +1.5R or +2R (win rate +8 points, demo about half).
+
+## v10: a buy stop above the signal bar's high (2026-12-05, round 8)
+`strategies/idx-52w-high-hold-v10.yaml` = v8 with one change: the entry is a buy stop one tick above the signal bar's
+high, live for 2 sessions, instead of the next open (`entry: {stop: {within_bars: 2}}`). No fill, no trade; about a
+quarter of v8's signals never fill. Evidence: [[2026-12-05 Strategies round 8, new sources and structure]], section 5.
+- **Design (2018-2026, median of 200 reorderings):** account +453% against v8 +377%, drawdown 10.8% against 16.3%,
+  602 trades against 806, win rate 37.0% against 36.5%, +0.637R against +0.526R.
+- **Holdout, one look, 2015-2017:** account +26.2% against +13.0%, win rate 47.4% against 36.7%, +0.425R against
+  +0.233R, 95 trades against 139, drawdown 8.0% against 6.5% (the limit was 8.1%: a pass at the edge).
+- **Official batch, 2009-2026** (job `00d4c3698ecf`): 317 out-of-sample trades, +0.613R, PF 2.06, win rate 33.4%,
+  6 of 6 gates, demo +173.2% with an 11.0% drawdown, app grade A (86.4). v8 on the same window: 426 trades, +0.529R,
+  demo +172.7%, A (84.5).
+- **Against it:** one extra tick on every fill takes the design account to +400%, under v8's 75th percentile (+412%);
+  it is worse than v8 in 2019 and 2026; 31% of fills are gaps above the order and those win less often; how an IDX
+  broker's buy-on-break order fills is not measured.
+- **Status:** `backtesting`. v8 keeps the forward test until Rassam says otherwise (D-162). The live scan and the
+  paper bot cannot place a buy stop for a strategy yet.
+
+### Live since 2026-12-05 (D-165): v10 takes the forward test
+
+- Rassam: "wire it". The live scan and the paper broker now place v10's buy stop, so v10 is `forward-testing` and v8
+  is `retired` as superseded (not a failure). v9 stays `backtesting` beside it.
+- A v10 setup is a paper stop order one tick above the signal bar's high, live for 2 trading days, then dropped
+  unfilled. Details and limits: [[Decision Log]] D-165.
+- First live row: IDX:POLA, signal bar 2026-12-04, order at 129 against a 125 close.
+
+## Concepts used (linked 2026-12-05)
+From the rules' DSL calls, joined to the concept library (`config/concepts.yaml`, `python -m edgewise concepts`).
+- `strategies/idx-52w-high-hold-v10.yaml`: [[Time-Series Momentum]] · [[High-Volume Return Premium]] · [[52-Week High Anchoring]]
+- `strategies/idx-52w-high-hold-v8.yaml`: [[Time-Series Momentum]] · [[High-Volume Return Premium]] · [[52-Week High Anchoring]]
+- `strategies/idx-52w-high-hold-v9.yaml`: [[Time-Series Momentum]] · [[High-Volume Return Premium]] · [[52-Week High Anchoring]]

@@ -4,10 +4,10 @@
 // Headlines of a high-impact kind (earnings, deals, legal, hacks, listings, macro…; rules in config/news.yaml) carry a
 // label and a rule, and the "Important" filter keeps only those. The search box finds news for one stock or coin
 // (GET /api/news/search), picked from the same type-ahead as the chart.
-import { ExternalLink, Newspaper, X } from 'lucide-react'
+import { ExternalLink, Newspaper, X, Zap } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
-import { api, useQuery, type Meta, type NewsAiSummary, type NewsFeed, type NewsGroup, type NewsItem, type NewsSearch, type NewsStory } from '../api'
-import { Info, Notice, Skeleton } from '../components/ui'
+import { api, useQuery, type Meta, type NewsAiSummary, type NewsFeed, type NewsGroup, type NewsItem, type NewsSearch, type NewsStory, type Query } from '../api'
+import { Info, Notice, PageBar, Panel, Skeleton, Stat } from '../components/ui'
 import { SymbolInput } from '../components/SymbolInput'
 import { ago, fmtDate, tickerOf } from '../lib/format'
 import { setState } from '../lib/store'
@@ -42,6 +42,7 @@ function Headline({ it, tz, now, fresh, onPick, picked }: {
         {it.about === false && <span className="nw-other" title="Names neither the ticker nor the company: probably another company">other company?</span>}
         {it.important && <span className="sr-only">important</span>}
         {fresh && <span className="sr-only">new</span>}
+        {it.important && <Zap className="nw-imp" size={11} strokeWidth={2} aria-hidden="true" />}
       </p>
       {onPick
         ? <p className="nw-title-row">
@@ -69,8 +70,8 @@ function Headline({ it, tz, now, fresh, onPick, picked }: {
 
 const keep = (i: NewsItem, filter: Filter) => filter === 'all' || (filter === 'important' ? i.important : i.tags.length > 0)
 
-function Panel({ group, label, filter, tz, now }: { group: NewsGroup; label: string; filter: Filter; tz: string; now: number }) {
-  const q = useQuery<NewsFeed>(`news:${group}`, () => api.news(group), 60_000)
+/** One market's list: its heading carries the count, the age of the last refresh and the sources (the (i)); one scroll area. */
+function Column({ q, label, filter, tz, now }: { q: Query<NewsFeed>; label: string; filter: Filter; tz: string; now: number }) {
   const data = q.data
   // ids seen before this refresh: anything else that lands is "new" until the next one
   const seen = useRef<Set<string> | null>(null)
@@ -84,19 +85,19 @@ function Panel({ group, label, filter, tz, now }: { group: NewsGroup; label: str
 
   const items = (data?.items ?? []).filter((i) => keep(i, filter))
   const down = data?.sources.filter((s) => s.error) ?? []
+  const note = data && (
+    <>
+      <span className="num">{items.length}<span className="nw-age"> · updated {ago(data.fetched_at, now)}</span></span>
+      {down.length > 0 && <span className="nw-down"> · {down.length} not answering</span>}
+      <Info label={`${label} sources`}>
+        Updated {ago(data.fetched_at, now) === 'now' ? 'just now' : `${ago(data.fetched_at, now)} ago`}.<br />
+        {data.sources.map((s) => s.name).join(' · ')}
+        {down.length > 0 && <><br /><span className="nw-down">{down.map((s) => `${s.name}: ${s.error}`).join('; ')}</span></>}
+      </Info>
+    </>
+  )
   return (
-    <section className="nw-panel" aria-labelledby={`nw-${group}`}>
-      <header className="nw-head">
-        <h2 id={`nw-${group}`}>{label}</h2>
-        {data && (
-          <Info label={`${label} sources`}>
-            {data.sources.map((s) => s.name).join(' · ')}
-            {down.length > 0 && <><br /><span className="nw-down">{down.map((s) => `${s.name}: ${s.error}`).join('; ')}</span></>}
-          </Info>
-        )}
-        <span className="mute num nw-count">{data ? `${items.length} · updated ${ago(data.fetched_at, now)}` : ''}</span>
-        {down.length > 0 && <span className="nw-down nw-count">{down.length} not answering</span>}
-      </header>
+    <Panel title={label} note={note} className="nw-col">
       <div className="nw-scroll" aria-live="polite">
         {!data && q.error && (
           <Notice title={`${label} news didn't load`} action={<button type="button" className="btn btn-quiet btn-sm" onClick={q.refresh}>Try again</button>}>
@@ -109,12 +110,12 @@ function Panel({ group, label, filter, tz, now }: { group: NewsGroup; label: str
             : filter === 'important' ? 'Nothing important right now.' : 'No headlines from these feeds right now.'}</p>
         )}
         {items.length > 0 && (
-          <ol className="nw-list">
+          <ol className="nw-list nw-feed">
             {items.map((it) => <Headline key={it.id} it={it} tz={tz} now={now} fresh={fresh.has(it.id)} />)}
           </ol>
         )}
       </div>
-    </section>
+    </Panel>
   )
 }
 
@@ -134,6 +135,7 @@ function Stories({ stories, current, now, onPick }: { stories: NewsStory[]; curr
               <span className="nw-meta">
                 {st.labels.slice(0, 2).map((l) => <span key={l} className="nw-label">{l}</span>)}
                 <span className="num">{st.count > 1 ? `${st.count} outlets · ` : ''}{when(st)}</span>
+                {st.important && <><span className="sr-only">important</span><Zap className="nw-imp" size={11} strokeWidth={2} aria-hidden="true" /></>}
               </span>
               <span className="nw-dg-st">{st.title}</span>
             </button>
@@ -154,7 +156,7 @@ function AiSummary({ data, symbol, hours, tz, now, onPick }: {
   const redo = async () => { setAgain(true); try { await api.newsSummary(symbol, hours, true) } finally { setAgain(false); q.refresh() } }
   const s = q.data
   return (
-    <aside className="nw-digest" aria-label="Summary of all the news" aria-busy={!s && !q.error}>
+    <aside className="nw-digest arrive-fade" aria-label="Summary of all the news" aria-busy={!s && !q.error}>
       <h3 className="label">What's happening · last {range(hours)}</h3>
       {!s && q.error && <Notice title="The AI summary didn't load" action={<button type="button" className="btn btn-quiet btn-sm" onClick={q.refresh}>Try again</button>}>{q.error.message}</Notice>}
       {!s && !q.error && <div className="nw-skel"><p className="mute">Haiku is reading the headlines…</p>{[0, 1, 2].map((i) => <Skeleton key={i} h={18} />)}</div>}
@@ -181,7 +183,7 @@ function Digest({ data, picked, tz, now, onPick, onClose }: {
   const g = data.digest
   const same = g?.stories.find((st) => st.ids.includes(picked.id))
   return (
-    <aside className="nw-digest" aria-label="Summary">
+    <aside className="nw-digest arrive-fade" aria-label="Summary">
       <div className="nw-dg-head">
         <p className="nw-meta">
           {picked.published && <time className="num" title={fmtDate(picked.published, tz, true)}>{ago(picked.published, now)}</time>}
@@ -210,28 +212,24 @@ function Digest({ data, picked, tz, now, onPick, onClose }: {
 
 /** News about one stock or coin: Google News plus the group feeds, up to 3 months back, newest first. Picking a
  *  headline splits the panel: the list stays on the left, the summary of all of it opens on the right. */
-function Results({ symbol, filter, tz, now, onClear, hours, setHours }: {
-  symbol: string; filter: Filter; tz: string; now: number; onClear: () => void; hours: number; setHours: (h: number) => void
+function Results({ q, symbol, filter, tz, now, onClear, hours, setHours }: {
+  q: Query<NewsSearch>; symbol: string; filter: Filter; tz: string; now: number; onClear: () => void; hours: number; setHours: (h: number) => void
 }) {
   const [pick, setPick] = useState<string | null>(null)
   const [shown, setShown] = useState(PAGE)
   useEffect(() => { setPick(null); setShown(PAGE) }, [symbol, hours])
-  const q = useQuery<NewsSearch>(`news-search:${symbol}:${hours}`, () => api.newsSearch(symbol, hours), 300_000)
   const items = (q.data?.items ?? []).filter((i) => filter !== 'important' || i.important) // search results name no watchlist symbol
   const picked = pick ? q.data?.items.find((i) => i.id === pick) : undefined
   const choose = (id: string) => { setPick(id); requestAnimationFrame(() => document.getElementById(`nw-${id}`)?.scrollIntoView({ block: 'nearest' })) }
   return (
-    <section className="nw-panel" aria-labelledby="nw-search-h">
-      <header className="nw-head">
-        <h2 id="nw-search-h">News for <span className="num">{tickerOf(symbol)}</span></h2>
-        <span className="nw-head-r">
-          <span className="nw-grp" role="group" aria-label="How far back">
-            {RANGES.map((r) => <button key={r.h} type="button" className="tb-btn" aria-pressed={hours === r.h} onClick={() => setHours(r.h)}>{r.label}</button>)}
-          </span>
-          <span className="mute num">{q.data ? `${items.length} in the last ${range(hours)}` : ''}</span>
-          <button type="button" className="btn btn-quiet btn-sm" onClick={onClear} aria-label="Clear search" title="Clear search"><X size={14} strokeWidth={1.8} aria-hidden="true" /></button>
+    <Panel className="nw-col nw-search-panel" title={`News for ${tickerOf(symbol)}`} note={
+      <span className="nw-head-r">
+        <span className="nw-grp" role="group" aria-label="How far back">
+          {RANGES.map((r) => <button key={r.h} type="button" className="tb-btn" aria-pressed={hours === r.h} onClick={() => setHours(r.h)}>{r.label}</button>)}
         </span>
-      </header>
+        <span className="num">{q.data ? `${items.length} in the last ${range(hours)}` : ''}</span>
+        <button type="button" className="btn btn-quiet btn-sm" onClick={onClear} aria-label="Clear search" title="Clear search"><X size={14} strokeWidth={1.8} aria-hidden="true" /></button>
+      </span>}>
       <p className="nw-sources mute">
         <span className="num">{symbol}</span>
         <Info label="Where these headlines come from">
@@ -257,7 +255,7 @@ function Results({ symbol, filter, tz, now, onClear, hours, setHours }: {
           ? <Digest data={q.data} picked={picked} tz={tz} now={now} onPick={choose} onClose={() => setPick(null)} />
           : <AiSummary data={q.data} symbol={symbol} hours={hours} tz={tz} now={now} onPick={choose} />)}
       </div>
-    </section>
+    </Panel>
   )
 }
 
@@ -273,30 +271,48 @@ export default function NewsView({ meta }: { meta: Meta }) {
   const now = useNow(30_000)
   const [hours, setHours] = useState(2160) // the searched stock's range, shared with the News Desk
   const [desk, setDesk] = useState(false)
+  // the feeds are read here so the title strip can sum them up; the same requests the panels made before (none while a symbol is searched)
+  const feeds = [
+    useQuery<NewsFeed>(symbol ? null : 'news:us', () => api.news('us'), 60_000),
+    useQuery<NewsFeed>(symbol ? null : 'news:idx', () => api.news('idx'), 60_000),
+    useQuery<NewsFeed>(symbol ? null : 'news:crypto', () => api.news('crypto'), 60_000),
+    useQuery<NewsFeed>(symbol ? null : 'news:macro', () => api.news('macro'), 60_000),
+  ]
+  const search = useQuery<NewsSearch>(symbol ? `news-search:${symbol}:${hours}` : null, () => api.newsSearch(symbol, hours), 300_000)
+  const shown = symbol
+    ? (search.data?.items ?? []).filter((i) => filter !== 'important' || i.important) // search results name no watchlist symbol
+    : feeds.flatMap((f) => (f.data?.items ?? []).filter((i) => keep(i, filter)))
+  const sources = symbol ? search.data?.sources ?? [] : feeds.flatMap((f) => f.data?.sources ?? [])
+  const loaded = symbol ? !!search.data : feeds.some((f) => f.data)
+  const newest = shown.reduce((m, i) => Math.max(m, i.published ?? 0), 0)
   return (
-    <div className="nw" data-desk={desk || undefined}>
-      <div className="nw-bar" role="toolbar" aria-label="News controls">
-        <div className="nw-grp" role="group" aria-label="Show">
-          <button type="button" className="tb-btn" aria-pressed={filter === 'all'} onClick={() => setFilter('all')}>All</button>
-          <button type="button" className="tb-btn" aria-pressed={filter === 'important'} onClick={() => setFilter('important')}
+    <div className="page nw">
+      <PageBar title="News" stats={loaded && <>
+        <Stat label="Headlines">{shown.length}</Stat>
+        {newest > 0 && <Stat label="Newest">{ago(newest, now)}</Stat>}
+        {sources.length > 0 && <Stat label="Sources answering">{sources.filter((x) => !x.error).length}/{sources.length}</Stat>}
+      </>}>
+        <div role="tablist" aria-label="Show">
+          <button type="button" role="tab" aria-selected={filter === 'all'} onClick={() => setFilter('all')}>All</button>
+          <button type="button" role="tab" aria-selected={filter === 'important'} onClick={() => setFilter('important')}
             title="Earnings, deals, legal action, hacks, listings, halts, macro and leadership changes (rules in config/news.yaml)">Important</button>
-          <button type="button" className="tb-btn" aria-pressed={filter === 'watchlist'} onClick={() => setFilter('watchlist')}
+          <button type="button" role="tab" aria-selected={filter === 'watchlist'} onClick={() => setFilter('watchlist')}
             title="Only headlines that name a symbol in config/markets.yaml watchlists">Watchlist</button>
         </div>
         <div className="nw-search">
           <label className="sr-only" htmlFor="nw-sym">Search news for a stock or coin</label>
           <SymbolInput id="nw-sym" meta={meta} value={text} onChange={setText} />
         </div>
-        <button type="button" className="tb-btn nw-desk-btn" aria-pressed={desk} onClick={() => setDesk((v) => !v)}
+        <button type="button" className="btn btn-quiet btn-sm nw-desk-btn" aria-pressed={desk} onClick={() => setDesk((v) => !v)}
           title="Ask the News Desk bot (runs only when you press Start, on your Claude plan)">
           <Newspaper size={15} strokeWidth={1.7} aria-hidden="true" />News Desk
         </button>
         <Info label="About this screen">Free feeds, refreshed every minute. Labels come from keyword rules (no AI). A stock search adds a short Haiku summary, saved 6 hours.</Info>
-      </div>
-      <div className="nw-cols" data-single={symbol ? true : undefined}>
+      </PageBar>
+      <div className="page-body nw-body" data-single={symbol ? true : undefined}>
         {symbol
-          ? <Results symbol={symbol} filter={filter} tz={meta.display_timezone} now={now} onClear={() => { setText(''); setSymbol('') }} hours={hours} setHours={setHours} />
-          : GROUPS.map((g) => <Panel key={g.id} group={g.id} label={g.label} filter={filter} tz={meta.display_timezone} now={now} />)}
+          ? <Results q={search} symbol={symbol} filter={filter} tz={meta.display_timezone} now={now} onClear={() => { setText(''); setSymbol('') }} hours={hours} setHours={setHours} />
+          : GROUPS.map((g, i) => <Column key={g.id} q={feeds[i]} label={g.label} filter={filter} tz={meta.display_timezone} now={now} />)}
       </div>
       {desk && <NewsDesk symbol={symbol} hours={hours} days={range(hours)} onClose={() => setDesk(false)} />}
     </div>

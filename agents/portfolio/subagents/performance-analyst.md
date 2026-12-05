@@ -4,7 +4,7 @@ description: Journal statistics — expectancy, R-multiples, by strategy/market/
 model: haiku
 tools: [pf.journal, pf.metrics]
 knowledge:
-  method: ["Probability and Statistics for Trading", "Autocorrelation and Ljung-Box", "Deflated Sharpe Ratio and Backtest Overfitting"]
+  method: ["Probability and Statistics for Trading", "Autocorrelation and Ljung-Box", "Deflated Sharpe Ratio and Backtest Overfitting", "Maximum Drawdown and Time Under Water"]
 ---
 # Performance Analyst
 

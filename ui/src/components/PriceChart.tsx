@@ -8,11 +8,12 @@ import {
 } from 'lightweight-charts'
 import { AlarmClockPlus, Minus, Plus } from 'lucide-react'
 import { memo, useEffect, useMemo, useRef, useState } from 'react'
-import { api, fetchCached, useQuery, type Candle, type Candles, type Meta, type TvDrawings } from '../api'
-import { addDrawing, draw, drawingsOf, isShown, resetTransient, styleOf } from '../chart/drawings'
+import { api, fetchCached, useQuery, type Candle, type Candles, type Meta, type PaperBook, type StructureMap, type TvDrawings } from '../api'
+import { withTick } from '../chart/binancelive'
+import { addDrawing, draw, drawingsOf, isShown, pinBox, posStyle, resetTransient, styleOf, unplaced, type Drawing } from '../chart/drawings'
 import { roundTo } from '../chart/geometry'
-import { hlineOptions } from '../chart/drawstyle'
-import { barAt } from '../chart/geometry'
+import { hlineOptions, shownOn } from '../chart/drawstyle'
+import { barAt, replayFuture } from '../chart/geometry'
 import { attachInput } from '../chart/input'
 import { Legend } from '../chart/Legend'
 import { BandFill, RsiZones } from '../chart/bandfill'
@@ -23,17 +24,23 @@ import { feedPrice } from '../chart/AlertDialog'
 import { pickReplayStart, replay, setReplayTimes } from '../chart/ReplayBar'
 import { cutAt } from '../chart/replay'
 import { tfSeconds } from '../chart/ranges'
-import { DeltaFlowPrimitive } from '../chart/deltaflow'
+import { DeltaFlowPrimitive, dfpSpan } from '../chart/deltaflow'
 import { histColor, macdWith, maOf, rsi as rsiOf, smaSeries, TV_DEFAULTS } from '../chart/oscillators'
-import { IND_DEFAULTS, INDICATORS, prefs, rangeKey, type ChartType, type IndCfg, type PaneId } from '../chart/prefs'
+import { IND_DEFAULTS, INDICATORS, NO_RANGES, prefs, rangeKey, STRUCTURE_LAYERS, type ChartType, type IndCfg, type PaneId } from '../chart/prefs'
+import { fromShape } from '../chart/shapes'
+import { TV_DEFAULTS as DRAW_DEFAULTS } from '../chart/tvpresets'
 import { SmcPrimitive } from '../chart/smc'
-import { VolumeProfilePrimitive } from '../chart/volprofile'
-import { DrawingsPrimitive, readPalette, type Env } from '../chart/primitive'
+import { VolumeProfilePrimitive, VP_LABEL_BARS } from '../chart/volprofile'
+import { boxLevels, DrawingsPrimitive, readPalette, type Env } from '../chart/primitive'
 import { TvPrimitive } from '../chart/tvdrawings'
+import { paperRev, paperShapes } from '../chart/paper'
+import { PaperLines } from '../chart/PaperLines'
+import { PaperLayer } from '../chart/paperlayer'
 import { chartHandle, candleKey, getUi, joinBars, loadCandles, loadOlder, setUi, toast, useUi, venueOf } from '../chart/state'
-import { fmtDate, fmtNum, fmtSigned, priceDecimals, tickerOf } from '../lib/format'
+import { fmtDate, fmtNum, fmtSigned, marketOf, priceDecimals, tickerOf } from '../lib/format'
+import { useLiveBar } from '../lib/livefeed'
 import { getState, planFor, useStore } from '../lib/store'
-import { Notice } from './ui'
+import { Notice, usePresence } from './ui'
 
 /** Exponential moving average seeded with the simple average of the first `n` closes. Causal. */
 export function ema(closes: number[], n: number): (number | null)[] {
@@ -106,6 +113,8 @@ function addMain(c: IChartApi, type: ChartType): ISeriesApi<SeriesType> {
   }
 }
 
+const RIGHT_MARGIN = 8 // empty bars right of the last candle
+
 interface Layers {
   chart: IChartApi
   main: ISeriesApi<SeriesType> | null
@@ -114,6 +123,7 @@ interface Layers {
   inds: Map<string, ISeriesApi<'Line'>>
   markers: ISeriesMarkersPluginApi<Time> | null
   prim: DrawingsPrimitive
+  paper: PaperLayer // the open paper position's lines (PaperLines.tsx has its buttons)
   tv: TvPrimitive // the drawings copied from TradingView, read-only, under the trader's own
   dfp: DeltaFlowPrimitive // the Delta Flow Profile, under the candles
   vp: VolumeProfilePrimitive // Volume Profile / Fixed Range
@@ -124,7 +134,7 @@ interface Layers {
 }
 
 /** The "+" menu: what can be done at a price (TradingView's, without its order lines: Lemma is paper only). */
-function PlusMenu({ at, symbol, dec, right, onClose }: { at: { y: number; price: number }; symbol: string; dec: number; right: number; onClose: () => void }) {
+function PlusMenu({ at, symbol, dec, right, leaving, onClose }: { at: { y: number; price: number }; symbol: string; dec: number; right: number; leaving: boolean; onClose: () => void }) {
   const ref = useRef<HTMLDivElement>(null)
   useEffect(() => {
     ref.current?.querySelector('button')?.focus()
@@ -135,7 +145,7 @@ function PlusMenu({ at, symbol, dec, right, onClose }: { at: { y: number; price:
   }, [onClose])
   const p = roundTo(at.price, dec), txt = fmtNum(p, dec), tk = tickerOf(symbol)
   return (
-    <div ref={ref} className="app-menu pc-plus-menu" role="menu" aria-label={`At ${txt}`} style={{ top: at.y + 14, right }}>
+    <div ref={ref} className="app-menu pc-plus-menu float-in" data-leaving={leaving || undefined} role="menu" aria-label={`At ${txt}`} style={{ top: at.y + 14, right }}>
       <button type="button" role="menuitem" onClick={() => { window.dispatchEvent(new CustomEvent('lemma:add-alert', { detail: { symbol, price: p } })); onClose() }}>
         <AlarmClockPlus size={18} strokeWidth={1.5} aria-hidden="true" /><span>Add alert on {tk} at {txt}</span><kbd>⌥ A</kbd>
       </button>
@@ -151,6 +161,16 @@ function PriceChartImpl({ meta, symbol, tf }: { meta: Meta; symbol: string; tf: 
   const key = candleKey(symbol, tf)
   const q = useQuery<Candles>(key, () => loadCandles(symbol, tf), 30_000)
   const tvq = useQuery<TvDrawings>('tv:' + symbol, () => api.tvDrawings(symbol))
+  const structure = prefs.use((p) => p.structure)
+  const tvTaken = draw.use((s) => s.tvTaken[symbol]) // the copies that are now the trader's own drawings
+  const copies = useRef<Drawing[]>([]) // the rest, as the drawings they become when pressed
+  const tvGone = draw.use((s) => !!s.tvGone[symbol]) // Remove drawings took this symbol's TradingView copies off
+  // the computed structure map for this symbol and timeframe (research/structure_map.py); its own cache key, since the
+  // Desk's report charts ask for a different number of bars
+  const smq = useQuery<StructureMap>(structure ? `chart-structure:${symbol}:${tf}` : null, () => api.structureMap(symbol, tf, 1000), 300_000)
+  const paperq = useQuery<PaperBook>('paper', api.paper, 60_000) // the paper broker's position (PaperLines) and pending orders (rays)
+  const paperN = paperRev.use((r) => r.n)
+  useEffect(() => { if (paperN) paperq.refresh() }, [paperN]) // eslint-disable-line react-hooks/exhaustive-deps
   const live = q.data?.candles
   // older bars loaded by scrolling left stay for this symbol and timeframe; each live refresh joins onto their end.
   // Adjusted during render (React's "storing information from previous renders"), so no frame shows the bare window.
@@ -159,12 +179,20 @@ function PriceChartImpl({ meta, symbol, tf }: { meta: Meta; symbol: string; tf: 
     const same = hist.key === key
     setHist({ key, live, bars: same ? joinBars(hist.bars, live) : live, done: same && hist.done })
   }
-  const allCandles = hist.key === key && hist.live === live ? hist.bars : live
+  const polled = hist.key === key && hist.live === live ? hist.bars : live
+  // the last bar moves between refreshes: BINANCE: symbols with Binance's kline socket; US stocks, forex, futures and
+  // indices with the LSE relay's ticks when LSE_API_KEY is set (lib/livefeed.ts); anything else waits for the refresh
+  const tick = useLiveBar(symbol, tf, polled?.at(-1))
+  const allCandles = useMemo(() => (polled && tick ? withTick(polled, tick) : polled), [polled, tick])
   // bar replay (ReplayBar.tsx): the chart shows the bars up to the replay bar; alerts keep watching the live close
   const replayAt = replay.use((r) => r.at)
   useEffect(() => { if (allCandles) setReplayTimes(allCandles.map((b) => b.t)) }, [allCandles])
   useEffect(() => { const b = allCandles?.at(-1); if (b) feedPrice(symbol, b.c) }, [allCandles, symbol])
-  const candles = useMemo(() => (allCandles ? cutAt(allCandles, replayAt) : allCandles), [allCandles, replayAt])
+  const candles = useMemo(() => {
+    const cut = allCandles && cutAt(allCandles, replayAt)
+    if (cut && cut !== allCandles && cut.length) replayFuture(cut, allCandles, marketOf(symbol)) // the long/short box keeps its place in replay
+    return cut
+  }, [allCandles, replayAt, symbol])
   const allRef = useRef(allCandles); allRef.current = allCandles
   const tz = meta.display_timezone
   const shift = useMemo(() => zoneShift(tz), [tz])
@@ -175,17 +203,20 @@ function PriceChartImpl({ meta, symbol, tf }: { meta: Meta; symbol: string; tf: 
   const dfp = prefs.use((p) => p.dfp)
   const vp = prefs.use((p) => p.vp)
   const smcOpts = prefs.use((p) => p.smc)
-  const hiddenKey = prefs.use((p) => p.hidden).join(',') // indicators hidden with the eye on their legend line
+  const allOff = prefs.use((p) => p.indAllOff) // the toolbar eye's "Hide indicators"
+  const hiddenKey = (allOff ? '*,' : '') + prefs.use((p) => p.hidden).join(',') // and each one's own eye on its legend line
   const indCfg = prefs.use((p) => p.indCfg), indOff = prefs.use((p) => p.indOff) // each one's settings dialog
   const cfgKey = JSON.stringify(indCfg)
   const cfg = (id: string): IndCfg => ({ ...IND_DEFAULTS[id], ...indCfg[id] })
   const visKey = `${hiddenKey}|${JSON.stringify(indOff)}|${tf}` // hidden by the eye, or not shown on this timeframe
-  const indShown = (id: string) => !hiddenKey.split(',').includes(id) && !(indOff[id] ?? []).includes(tf)
-  const range = prefs.use((p) => p.ranges[rangeKey(symbol, tf)]) ?? null // the picked candles the profiles count
+  const indShown = (id: string) => !allOff && !hiddenKey.split(',').includes(id) && !(indOff[id] ?? []).includes(tf)
+  const ranges = prefs.use((p) => p.ranges[rangeKey(symbol, tf)]) ?? NO_RANGES // the picked candles the profiles count
   const paneIds = prefs.use((p) => p.panes)
   const paneKey = paneIds.join(',')
   const indKey = indIds.join(',')
   const tool = draw.use((s) => s.tool)
+  const drawHidden = draw.use((s) => s.hidden) // Hide drawings takes the paper lines too, as before
+  const paperPos = paperq.data?.positions.find((p) => p.symbol === symbol) // one per symbol (the broker's rule)
   const scale = useUi((u) => u.scale)
 
   const box = useRef<HTMLDivElement>(null)
@@ -195,6 +226,9 @@ function PriceChartImpl({ meta, symbol, tf }: { meta: Meta; symbol: string; tf: 
   const tfRef = useRef(tf); tfRef.current = tf
   const [plus, setPlus] = useState<{ y: number; price: number } | null>(null) // the "+" beside the price axis at the crosshair
   const [plusMenu, setPlusMenu] = useState<{ y: number; price: number } | null>(null)
+  const plusShown = usePresence(!!plusMenu) // the "+" menu stays for its exit
+  const lastPlus = useRef(plusMenu)
+  if (plusMenu) lastPlus.current = plusMenu
   const plusHover = useRef(false)
   const decRef = useRef(2)
   const title = useRef(''); title.current = `${tickerOf(symbol)} · ${tf} · ${venueOf(symbol, meta)}`
@@ -242,6 +276,8 @@ function PriceChartImpl({ meta, symbol, tf }: { meta: Meta; symbol: string; tf: 
     symbol: () => symRef.current,
     decimals: () => decRef.current,
     plan: () => planFor(getState(), symRef.current),
+    // checked against the store, not the last render: a copy is never taken twice
+    copies: () => { const gone = draw.get().tvTaken[symRef.current]; return gone ? copies.current.filter((d) => !gone.includes(d.id.slice('tv:'.length))) : copies.current },
   }), [])
 
   // ── create once ──
@@ -259,7 +295,7 @@ function PriceChartImpl({ meta, symbol, tf }: { meta: Meta; symbol: string; tf: 
       grid: { vertLines: { color: grid, style: LineStyle.Solid }, horzLines: { color: grid, style: LineStyle.Solid } },
       rightPriceScale: { borderColor: line, scaleMargins: { top: 0.08, bottom: 0.2 } },
       timeScale: {
-        borderColor: line, timeVisible: true, secondsVisible: false, rightOffset: 8,
+        borderColor: line, timeVisible: true, secondsVisible: false, rightOffset: RIGHT_MARGIN,
         tickMarkFormatter: (t: Time, type: TickMarkType) => {
           const d = new Date((t as number) * 1000)
           return type === TickMarkType.Year ? fYear.format(d) : type === TickMarkType.Month ? fMonth.format(d)
@@ -273,7 +309,7 @@ function PriceChartImpl({ meta, symbol, tf }: { meta: Meta; symbol: string; tf: 
     const volume = c.addSeries(HistogramSeries, { priceFormat: { type: 'volume' }, priceScaleId: '', lastValueVisible: false, priceLineVisible: false })
     volume.priceScale().applyOptions({ scaleMargins: { top: 0.8, bottom: 0 } })
     const volMa = c.addSeries(LineSeries, { priceScaleId: '', lineWidth: 1, visible: false, priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false })
-    const L: Layers = { chart: c, main: null, volume, volMa, inds: new Map(), markers: null, prim: new DrawingsPrimitive(env, readPalette(cssVar)), tv: new TvPrimitive(() => env.candles()), dfp: new DeltaFlowPrimitive(() => env.candles(), { text: cssVar('--text-1'), up: cssVar('--up'), down: cssVar('--down'), accent: cssVar('--accent') }), vp: new VolumeProfilePrimitive(() => env.candles()), smc: new SmcPrimitive(() => env.candles()), osc: new Map(), hlines: new Map() }
+    const L: Layers = { chart: c, main: null, volume, volMa, inds: new Map(), markers: null, prim: new DrawingsPrimitive(env, readPalette(cssVar)), tv: new TvPrimitive(() => env.candles()), dfp: new DeltaFlowPrimitive(() => env.candles(), { text: cssVar('--text-1'), accent: cssVar('--accent'), font }), vp: new VolumeProfilePrimitive(() => env.candles()), smc: new SmcPrimitive(() => env.candles()), paper: new PaperLayer(() => env.candles(), () => L.lastTag?.rect ?? null, (v) => fmtNum(v, decRef.current), cssVar('--font-num'), posStyle), osc: new Map(), hlines: new Map() }
     layers.current = L
     document.fonts.ready.then(() => layers.current?.chart.applyOptions({ layout: { fontFamily: font } }))
 
@@ -287,6 +323,7 @@ function PriceChartImpl({ meta, symbol, tf }: { meta: Meta; symbol: string; tf: 
     c.subscribeCrosshairMove((p) => {
       setHover(p.logical === undefined || p.point === undefined ? null : Math.round(p.logical))
       const price = p.point && L.main ? L.main.coordinateToPrice(p.point.y) : null
+      L.paper.hover(p.point && (p.paneIndex ?? 0) === 0 ? p.point.y : null)
       if (p.point && price !== null) setPlus({ y: p.point.y, price })
       else window.setTimeout(() => { if (!plusHover.current) setPlus(null) }, 250) // the pointer may be on its way to the "+"
     })
@@ -323,10 +360,27 @@ function PriceChartImpl({ meta, symbol, tf }: { meta: Meta; symbol: string; tf: 
       if (!r || !d) return
       e.preventDefault(); e.stopPropagation()
       const box = el.getBoundingClientRect()
-      const at = L.main.coordinateToPrice(e.clientY - box.top) ?? (r.from + r.to) / 2
+      const mode = ps.options().mode
       const k = Math.exp(Math.max(-0.5, Math.min(0.5, d * 0.0025))) // scroll down widens the range (zoom out)
+      // the price under the pointer; in % mode the range is in percent, so zoom about its middle instead
+      // shortcut: % mode zooms about the middle, not the pointer; upgrade if Rassam zooms in % mode often
+      const priced = mode !== PriceScaleMode.Percentage && mode !== PriceScaleMode.IndexedTo100
+      const at = (priced ? L.main.coordinateToPrice(e.clientY - box.top) : null) ?? (r.from + r.to) / 2
       ps.setAutoScale(false)
-      ps.setVisibleRange({ from: at - (at - r.from) * k, to: at + (r.to - at) * k })
+      if (mode === PriceScaleMode.Logarithmic) {
+        // lightweight-charts 5.3.0 (latest): in log mode getVisibleRange() returns prices but setVisibleRange() stores
+        // its input as log-space values unconverted, which blanked the chart (Rassam, 2026-11-28). Its applyOptions()
+        // also changes the mode without converting the range. So in Normal mode the range and coordinateToPrice() read
+        // the raw log-space values: zoom there (straight in log space = about the pointer), then switch back.
+        ps.applyOptions({ mode: PriceScaleMode.Normal })
+        const u = ps.getVisibleRange(), uAt = L.main.coordinateToPrice(e.clientY - box.top)
+        if (u && uAt !== null) ps.setVisibleRange({ from: uAt - (uAt - u.from) * k, to: uAt + (u.to - uAt) * k })
+        ps.applyOptions({ mode: PriceScaleMode.Logarithmic })
+        const after = ps.getVisibleRange() // a library that starts converting would land here with nonsense: start over
+        if (!after || !(after.from > 0) || !(after.to > after.from) || !Number.isFinite(after.to)) ps.setAutoScale(true)
+      } else {
+        ps.setVisibleRange({ from: at - (at - r.from) * k, to: at + (r.to - at) * k })
+      }
       syncScale()
     }
     el.addEventListener('wheel', shiftZoom, { capture: true, passive: false })
@@ -391,14 +445,14 @@ function PriceChartImpl({ meta, symbol, tf }: { meta: Meta; symbol: string; tf: 
         if (!data?.length) return 'There are no bars loaded yet.'
         if (span === 'all') { ts().fitContent(); return null }
         const from = data.findIndex((b) => b.t >= data[data.length - 1].t - span)
-        ts().setVisibleLogicalRange({ from: Math.max(0, from) - 0.5, to: data.length - 1 + 8 })
+        ts().setVisibleLogicalRange({ from: Math.max(0, from) - 0.5, to: data.length - 1 + ts().options().rightOffset })
         return data[0].t > data[data.length - 1].t - span
           ? `Only ${data.length} bars are loaded, from ${fmtDate(data[0].t, tz)}. Scroll left to load older bars.`
           : null
       },
     }
     chartHandle.current = handle
-    const detachInput = attachInput({ el, chart: c, series: () => L.main, prim: L.prim, candles: env.candles, symbol: env.symbol })
+    const detachInput = attachInput({ el, chart: c, series: () => L.main, prim: L.prim, candles: env.candles, symbol: env.symbol, copies: env.copies })
     return () => {
       detachInput()
       el.removeEventListener('wheel', shiftZoom, { capture: true })
@@ -437,6 +491,7 @@ function PriceChartImpl({ meta, symbol, tf }: { meta: Meta; symbol: string; tf: 
     main.attachPrimitive(L.dfp)
     main.attachPrimitive(L.tv)
     main.attachPrimitive(L.prim)
+    main.attachPrimitive(L.paper) // after lastTag: its axis tags keep clear of that one
     L.markers = createSeriesMarkers(main, [])
     L.main = main
     applyChartSettings(L.chart, main) // the top bar's chart settings (SettingsDialog.tsx)
@@ -469,17 +524,39 @@ function PriceChartImpl({ meta, symbol, tf }: { meta: Meta; symbol: string; tf: 
     }
   }, [cmpKey, tf, gen, shift]) // eslint-disable-line react-hooks/exhaustive-deps
 
-  // ── drawings copied from TradingView ──
-  useEffect(() => {
-    const d = tvq.data?.symbol === symbol ? tvq.data : null
-    layers.current?.tv.set(d?.shapes ?? [], d?.mintick ?? null)
-  }, [tvq.data, symbol, gen])
-
   // ── the Delta Flow Profile follows its settings; the candles are read when it paints ──
-  const dfpOn = dfp.on && indShown('dfp'), vpOn = vp.on && indShown('vp'), smcOn = smcOpts.on && indShown('smc')
-  useEffect(() => { layers.current?.dfp.set({ ...dfp, on: dfpOn }, range) }, [dfp, dfpOn, range, gen])
-  useEffect(() => { layers.current?.vp.set({ ...vp, on: vpOn }, range) }, [vp, vpOn, range, gen])
+  const dfpOn = dfp.on && indShown('dfp') && shownOn(dfp.vis, tf), vpOn = vp.on && indShown('vp') && shownOn(vp.vis, tf), smcOn = smcOpts.on && indShown('smc')
+  const currency = meta.markets[marketOf(symbol)]?.currency ?? ''
+  useEffect(() => { layers.current?.dfp.set({ ...dfp, on: dfpOn }, ranges, currency) }, [dfp, dfpOn, ranges, currency, gen])
+  // with no ranges, Delta Flow sits to the right of the last candle (so does the POC label, with at most one): make room
+  const margin = Math.max(RIGHT_MARGIN, dfpOn && !ranges.length ? dfpSpan(dfp).right + (dfp.priceLevels && dfp.labels ? 12 : 2) : 0, vpOn && vp.pocLabel && vp.labels && ranges.length < 2 ? VP_LABEL_BARS + 10 : 0)
+  useEffect(() => {
+    const ts = layers.current?.chart.timeScale()
+    if (ts && ts.options().rightOffset !== margin) ts.applyOptions({ rightOffset: margin }) // setting it also scrolls to the last bar
+  }, [margin, gen])
+  useEffect(() => { layers.current?.vp.set({ ...vp, on: vpOn }, ranges) }, [vp, vpOn, ranges, gen])
+  useEffect(() => { layers.current?.prim.update() }, [ranges, dfpOn, vpOn, gen]) // the ranges' outlines and handles
   useEffect(() => { layers.current?.smc.set({ ...smcOpts, on: smcOn }) }, [smcOpts, smcOn, gen])
+
+  // ── drawings copied from TradingView (until one is pressed: adoptCopy), the structure map and the paper broker's
+  // levels: one read-only painter ──
+  const structOn = structure && indShown('structure')
+  const structOff = prefs.use((p) => p.structureOff)
+  useEffect(() => {
+    const d = tvq.data?.symbol === symbol && !tvGone ? tvq.data : null
+    copies.current = (d?.shapes ?? []).flatMap((s) => (s.props.visible === false ? [] : fromShape(s, DRAW_DEFAULTS) ?? []))
+    const sm = structOn && smq.data?.symbol === symbol && smq.data.tf === tf
+      // with SMC on, its BOS / CHoCH are the structure and its FVG boxes the gaps: each drawn once
+      ? smq.data.drawings.filter((x) => !structOff.includes(x.layer) && !(smcOn && (x.layer === 'structure' || (smcOpts.fvg && x.layer === 'gaps'))))
+      : []
+    layers.current?.tv.set([...(d?.shapes ?? []).filter((s) => !tvTaken?.includes(s.id)), ...sm, ...paperShapes(paperq.data, symbol)], d?.mintick ?? null)
+  }, [tvq.data, tvGone, tvTaken, smq.data, paperq.data, structOn, structOff, smcOn, smcOpts.fvg, symbol, tf, gen])
+  // the paper trades' boxes and arrows, open and closed. Not in replay: they would show what comes after its bar
+  const tradesOn = !!candles && replayAt === null && !drawHidden
+  useEffect(() => {
+    const book = tradesOn ? paperq.data : undefined
+    layers.current?.paper.setTrades(book ? [...book.trades, ...book.positions].filter((p) => p.symbol === symbol) : [])
+  }, [paperq.data, tradesOn, symbol, gen])
   // hidden with the eye: the series stay (values, scale), only their drawing stops
   useEffect(() => {
     const L = layers.current
@@ -655,6 +732,14 @@ function PriceChartImpl({ meta, symbol, tf }: { meta: Meta; symbol: string; tf: 
   // the plan's box follows the plan draft
   const plan = useStore((st) => planFor(st, symbol))
   useEffect(() => { layers.current?.prim.update() }, [plan, gen, symbol])
+  // and is saved by time as soon as it shows, so every timeframe draws it in the same place and length. Its 12 bars are the
+  // Chart screen's: Home shows this chart on its own timeframe and opens first, so it loads that timeframe's bars for this.
+  const planBox = draw.use((s) => s.boxes[symbol])
+  const chartTf = useStore((st) => st.tf)
+  const place = !!boxLevels(plan) && unplaced(planBox, plan.entry)
+  const placeq = useQuery<Candles>(place && tf !== chartTf ? candleKey(symbol, chartTf) : null, () => loadCandles(symbol, chartTf))
+  const placeOn = tf === chartTf ? candles : placeq.data?.candles
+  useEffect(() => { if (place && placeOn?.length) pinBox(symbol, placeOn, plan.entry) }, [place, placeOn, plan, symbol])
 
   // ── the shown backtest's trades as markers ──
   const evidence = useUi((u) => u.evidence)
@@ -691,6 +776,10 @@ function PriceChartImpl({ meta, symbol, tf }: { meta: Meta; symbol: string; tf: 
   return (
     <div className="pc" data-tool={tool}>
       <div ref={box} className="pc-canvas" data-dim={!candles && !failed && shown.current !== null} />
+      {/* not in replay: the buttons would act on today's position from a past bar */}
+      {paperPos && layers.current && candles && replayAt === null && !drawHidden && (
+        <PaperLines key={paperPos.id} layer={layers.current.paper} pos={paperPos} last={allCandles?.at(-1)?.c ?? null} dec={decRef.current} />
+      )}
       {/* TradingView's "+" beside the price axis at the crosshair: alert or horizontal line at that price (no orders: paper only) */}
       {plus && candles && (
         <button type="button" className="pc-plus" style={{ top: plus.y - 11, right: (layers.current?.chart.priceScale('right').width() ?? 60) + 4 }}
@@ -699,14 +788,15 @@ function PriceChartImpl({ meta, symbol, tf }: { meta: Meta; symbol: string; tf: 
           <Plus size={14} strokeWidth={2} />
         </button>
       )}
-      {plusMenu && <PlusMenu at={plusMenu} symbol={symbol} dec={decRef.current} right={(layers.current?.chart.priceScale('right').width() ?? 60) + 4} onClose={() => setPlusMenu(null)} />}
+      {plusShown && lastPlus.current && <PlusMenu at={lastPlus.current} symbol={symbol} dec={decRef.current} right={(layers.current?.chart.priceScale('right').width() ?? 60) + 4} leaving={plusShown === 'leaving'} onClose={() => setPlusMenu(null)} />}
       {candles && n > 0 && (
         <Legend meta={meta} symbol={symbol} tf={tf} candles={candles} index={index} volumeOn={volumeOn} inverted={scale.invert}
           lines={indIds.map((id) => { const d = INDICATORS.find((x) => x.id === id); return { id, values: indVals[id] ?? [], label: `${d?.kind === 'sma' ? 'SMA' : 'EMA'} ${cfg(id).length}`, color: String(cfg(id).color) || undefined } })}
           overlays={[
-            ...(dfp.on ? [{ id: 'dfp' as const, label: `Delta Flow Profile ${dfp.lookback} ${dfp.rows}` }] : []),
-            ...(vp.on ? [{ id: 'vp' as const, label: `Volume Profile Fixed Range ${vp.bars} ${vp.rows} ${vp.va}` }] : []),
+            ...(dfp.on ? [{ id: 'dfp' as const, label: dfp.statusInputs ? `Delta Flow Profile ${dfp.lookback} ${dfp.rows} ${dfp.width} ${dfp.offset}` : 'Delta Flow Profile' }] : []),
+            ...(vp.on ? [{ id: 'vp' as const, label: `Volume Profile Fixed Range${vp.statusInputs ? ` ${vp.bars} ${vp.rows} ${vp.va}` : ''}` }] : []),
             ...(smcOpts.on ? [{ id: 'smc' as const, label: `Smart Money Concepts ${smcOpts.mode} ${smcOpts.style} ${smcOpts.swingLength}` }] : []),
+            ...(structure ? [{ id: 'structure' as const, label: smq.error ? `Structure map: ${smq.error.message}` : `Structure map: ${STRUCTURE_LAYERS.filter((l) => !structOff.includes(l.id)).map((l) => l.short).join(', ') || 'every layer off'}` }] : []),
           ]}
           osc={[
             ...(oscVals.rsi ? (() => { const R = cfg('rsi'); return [{ id: 'rsi', label: `RSI ${R.length} close${R.maType !== 'None' ? ` ${R.maType} ${R.maLength}` : ''}`, parts: [{ color: String(R.line), values: oscVals.rsi! }, ...(oscVals.rsiMa ? [{ color: String(R.ma), values: oscVals.rsiMa }] : [])] }] })() : []),
@@ -723,18 +813,19 @@ function PriceChartImpl({ meta, symbol, tf }: { meta: Meta; symbol: string; tf: 
           {q.error && <span className="mute">Not refreshed: {q.error.message}</span>}
         </Legend>
       )}
-      {!candles && !failed && shown.current === null && (
-        <p className="pc-wait mute" role="status">Loading {tickerOf(symbol)} {tf} bars…</p>
+      {/* after a switch the old bars stay dimmed; the line shows only if the new ones take over a second (chart.css) */}
+      {!candles && !failed && (
+        <p className="pc-wait mute" role="status" data-late={shown.current !== null}>Loading {tickerOf(symbol)} {tf} bars…</p>
       )}
       {failed && (
-        <div className="pc-over">
+        <div className="pc-over arrive-fade">
           <Notice title={`${tickerOf(symbol)} ${tf} bars didn't load`} action={<button type="button" className="btn btn-quiet btn-sm" onClick={q.refresh}>Try again</button>}>
             {q.error!.message}
           </Notice>
         </div>
       )}
       {empty && (
-        <div className="pc-over">
+        <div className="pc-over arrive-fade">
           <Notice title={`No ${tf} bars for ${symbol}`}>The data source returned nothing for this timeframe. Try a longer timeframe, or check the symbol.</Notice>
         </div>
       )}

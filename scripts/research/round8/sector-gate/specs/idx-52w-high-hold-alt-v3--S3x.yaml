@@ -1,0 +1,94 @@
+name: IDX 52-Week High Hold Alt v3 [r8 sector S3x]
+summary: 'IDX stocks on the daily chart, long only. Buy the first close at a new one-year closing high after at least 20 sessions without one, in an uptrend (50-day above 200-day), with calm volatility
+  (ATR(14) at most 6% of price and not in the top third of its year), and only when all 3 breakout checks hold: volume above 1.2x average, a close in the top half of the day''s range, a rising 50-day average.
+  Stop 3 ATR below entry; sell when the close falls 4 ATR below the 22-session high close or below the 100-day average; 60-session cap.'
+spec_note: '[[IDX 52-Week High Hold Alt]]'
+status: backtesting
+kind: swing
+market: idx
+symbols:
+- IDX:BBCA
+- IDX:BBRI
+- IDX:BMRI
+- IDX:TLKM
+- IDX:ASII
+timeframe: 1d
+start: 2018-01-01
+end: null
+indicators:
+  ma50: sma(close, 50)
+  ma100: sma(close, 100)
+  ma200: sma(close, 200)
+  atr_pct: atr(14) / close * 100
+  year_high: prev(highest(close, 250), 1)
+  based: year_high <= prev(highest(close, 250), 21)
+  trail: highest(close, 22) - 4 * atr(22)
+long:
+  rules:
+  - close > year_high
+  - based
+  - ma50 > ma200
+  - pct_rank(atr_pct, 250) < 67
+  - atr_pct <= 6
+  - r8gate("S3x")
+  confluences:
+    min_score: 3
+    items:
+    - name: Volume above average
+      when: rvol(20) > 1.2
+      weight: 1
+    - name: Strong close (top half of the day)
+      when: close >= low + 0.5 * (high - low)
+      weight: 1
+    - name: 50-day average rising
+      when: ma50 > prev(ma50, 20)
+      weight: 1
+short: null
+exit:
+  stop:
+    type: atr
+    length: 14
+    mult: 3.0
+  target:
+    type: none
+  time_stop_bars: 60
+  exit_when: close < trail or close < ma100
+risk:
+  initial_equity: 100000000
+  risk_per_trade_pct: 1.0
+  max_position_pct: 20
+costs: market
+explain:
+- concept: null
+  role: rule
+  text: The one-year closing high had not been raised in the 20 sessions before today, so this is the first close through it after a base, not the fifth day of a run.
+- concept: ma-trend
+  role: filter
+  text: The 50-day average is above the 200-day average.
+- concept: volatility-rank
+  role: filter
+  text: ATR(14) as a percent of the close ranks below the 67th percentile of its last 250 sessions, so volatility is not in the top third of the past year.
+- concept: null
+  role: filter
+  text: ATR(14) is at most 6% of the close, so the 3-ATR stop sits no more than about 18% below the entry.
+- concept: high-52w
+  role: rule
+  text: The close is above the highest close of the previous 250 sessions (about one year), excluding today.
+- concept: relative-volume
+  role: confluence
+  text: Relative volume (20 bars) is above 1.2. One of three breakout checks; all 3 must hold to enter.
+- concept: null
+  role: confluence
+  text: 'The close is in the top half of the day''s high-low range: buyers held the breakout into the close. One of three checks.'
+- concept: ma-trend
+  role: confluence
+  text: The 50-day average is higher than 20 sessions ago. One of three checks.
+- concept: null
+  role: exit
+  text: Stop 3 ATR(14) below the entry, no fixed target. Closed after 60 sessions if still open. Long only.
+- concept: null
+  role: exit
+  text: 'Trailing exit: sells at the next open once a close is more than 4 ATR(22) below the highest close of the last 22 sessions.'
+- concept: ma-trend
+  role: exit
+  text: Exits at the next open once a close falls below the 100-day average.

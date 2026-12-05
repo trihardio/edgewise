@@ -5,17 +5,46 @@ tags: [system, dev]
 ---
 
 ## Inbox
+- [ ] UI polish follow-up, cut off (found by the closed-tab sweep, 2026-12-06): the tab that wrote D-156 closed on
+  2026-12-05 03:21 with three follow-up agents still running, so nobody reviewed their work. Two of group B's edits are
+  in the tree unreviewed: `ui/src/views/news.css` (the headline summary floats over the row below on hover) and
+  `ui/src/views/quant.css` (the side card is as tall as its content). The list they were given, not confirmed fixed:
+  empty space in the Brief's scorecard card and the Crypto brief, pick-card charts ending at different heights,
+  overlapping chart labels, the sparse Key levels table, the Forward bot cutting its last line, the tile label wrapping
+  at 1280; tall empty panels and the cut-off strategy name in the Tester, Plan's column balance, overlapping map
+  labels, the Calendar's empty "Next release" box, the Markets trade-plans empty state; the Indicator, Volume Profile
+  and Delta Flow dialogs animating closed without undoing accepted settings, the chart top bar at 1100px, the watchlist
+  row hidden under its header.
 
+- [ ] Crypto R:R rule reads the scan's linked batch job: [[Crypto Crash Rebound]] is judged on 39 trades (job
+  `bc100ac2f1e2`, grade D, capped at D), not on its 277-trade round 2 holdout (grade C). Check whether that holdout
+  has timed trades and which job the scan should use; not investigated yet (D-110)
+  Update 2026-11-29, after D-119: v2 is live (grade C, job `5966d3e9c03e`) and still has 39 trades: 14 reached 1R, 7
+  reached 2R, 2 reached 3R. It is judged at 1R and capped at D. Its 30% partial at 1.5R and its stop locks raise the
+  result of some misses, so its break-even (2.1% at 2R) is too lenient; the 10-hit minimum is what fails it.
+  Donchian v1, v3 and Squeeze Breakout still read the same saved jobs as in D-110: re-measure them once those are re-run
+  Update 2026-12-04 (D-150): v2 is paused (retired), so no live crypto strategy uses this rule now; watch-only rows are
+  capped at D anyway. On hold until a crypto strategy is live again.
 - [ ] Breaker blocks detector (order blocks done: `in_ob_bull/bear` in `ta/zones.py`)
 - [ ] Volume-profile VAH/VAL (POC exists)
 - [ ] True delta/CVD from crypto trade data
 - [ ] Hurst / half-life / cointegration for pairs
 - [ ] Drawing style dialog: colour, width and text size cannot be changed after drawing; fib trend extension is not drawn (D-026)
-- [ ] **Pump-and-dump profit mode (Rassam, 2026-11-25: "I will be doing that later")**: a third batch filter mode "pumps only" (entries only while `pumps.pump_expr` is true, or only stocks `pump_review.json` calls manipulated) and a strategy that rides or fades pumps, with IDX limit locks (ARA/ARB) modelled on exit. Build on `src/edgewise/backtest/pumps.py`; do not remove the rule or the review file (D-048)
+- [ ] **Pump-and-dump profit mode (Rassam, 2026-11-25: "I will be doing that later")**: a third batch filter mode "pumps only" (entries only while `pumps.pump_expr` is true, or only stocks `pump_review.json` calls manipulated) and a strategy that rides or fades pumps, with IDX limit locks (ARA/ARB) modelled on exit. Build on `src/edgewise/backtest/pumps.py`; do not remove the rule or the review file (D-048). Round 1 (D-155, 2026-12-05): 7 ideas (whale ratios, listing and delisting news, IDX ignition and post-dump bounce), no finalist; "pumps only" mode not built because no strategy needs it
 - [ ] Home watchlists: IDX rows between INET and MDKA (and any after WIFI) were off screen in Rassam's Stockbit screenshots; the US list is still the placeholder (D-023)
 
 
 ## Next
+- [ ] Bot call path for `quant.garch`, `quant.pca`, `quant.correlation`, `quant.crossvenue` (found 2026-12-06, D-170):
+  bots see them in their tool list but no command they are told about runs them (the `lse.*` tools have
+  `python -m edgewise lse …`). Give them a `python -m edgewise` command, then a paid `make agent` check on Rassam's go.
+- [ ] Buy stops, after D-165 (not asked yet): say "buy stop" on the Screener row and the Paper message (UI, his design);
+  a fill rate for buy stops in the forward brief; check 1-minute and 5-minute bars on the next IDX holiday (Yahoo's
+  hourly bars were checked); watch Monday 2026-12-07 for the first live fill.
+- [ ] Found in round 8, not fixed: the perp coin filter drops `W` and `JUP`; the Makefile `batch` target ignores `end=`;
+  `make lint` fails repo-wide (research scripts; holdout scripts have pinned hashes, so no blind `--fix`).
+- [ ] Refit the crypto hourly forecast in January 2027, then every quarter (steps at the top of
+  `scripts/research/crypto_hourly_study.py`; D-132).
 - [ ] Forward-test [[IDX Foreign Accumulation]] on paper once `breadth(50)` is back above 40%; re-run the two foreign-flow studies after another year of exchange data
 - [ ] Foreign distribution (20-session net selling of 5%+ of traded value) looked much worse on one-year-high entries in both samples but on 6 and 8 trades: revisit when there are 30+
 - [ ] Backfill IDX closing bid/offer for the 1,201 stored sessions (~40 min of requests; awaiting Rassam's go and his review of `www.idx.id` terms) (D-051)
@@ -45,10 +74,176 @@ tags: [system, dev]
 
 - [ ] TradingView: SOL (2 Fibs) and TAO (3 Fibs) may overlap but the API gives no coordinates for them; LINK, ZEC, LTC, SUI, HYPE, ADA, DOGE not scanned (awaiting Rassam's go to delete the older Fibs)
 ## Doing
+- [ ] Verify Shift-drag on the long/short position (D-115): save a box first, drag its body diagonally, and check that
+  entry, stop and targets stay while the box's time moves. Check its handles too, then rerun the UI tests.
+- [ ] Chart TradingView parity, asked 2026-11-28 (D-095), still open: the ALII long-position box cannot be selected,
+  edited or removed (box is the plan draft `plans[sym]` + `boxes[sym]`; hit test and delete path read fine, cause not
+  found yet); FVG label text sits on the box's top line; parallel channel's bottom-right handle is drawn off the line
+  end; (long/short position look done, D-096); chart Settings dialog with all TradingView tabs (Symbol, Status line, Scales and
+  lines, Canvas, Trading, Alerts, Events) where each switch works; Trendline dialog tabs (Style: line ends, Extend,
+  Middle point, Price labels, Stats, Stats position, Always show stats; Text; Coordinates; Visibility).
+- [ ] Company documents reader reads the LK (D-147), left unfinished by a closed tab: update
+  `tests/test_company_docs.py` (4 of 16 fail: two call the removed `_annual`, two count sources without the LK), run
+  one live LK read, then decide on committing the untracked `company_docs.py`.
 
 
 
 ## Done
+- [x] Evidence store follow-up (D-169 follow-up, 2026-12-06, Rassam: "do everything"): [[Elliott Wave]] has a dated
+  section with what was measured and four rows in `config/evidence.yaml` (IDX wave 3 mixed, IDX ABC fails, crypto
+  and US wave 3 fail); the "Also measured in this market" table uses the full panel width (`More` takes `wide`); closed-tab
+  sweep run, 9 closed tabs read, one unsaved item (the Inbox card on the UI polish follow-up).
+- [x] LSE Data and Quant → Models (D-170, 2026-12-06, Rassam: "check for safety risks and install and implement the
+  live data", "PCA, gamma scalping, GARCH … do everything"): `lse-data` 3.0.3 checked and installed (optional source,
+  key set 2026-12-06), `/api/live/ws` relay with an Origin check, five `lse.*` and four `quant.*` bot tools, and seven
+  Models pages: GARCH, PCA, Correlation, Kalman filter, Gamma scalping, Order flow, Cross-venue. Five research notes,
+  no edge in any. All seven pages read in the browser, 0 console errors. With the key: stream, options, series and
+  calendar verified; four fixes (intraday reads that reach today skip LSE, since a day is stored only after it ends;
+  flow takes start/end; calendar reads from today; tool texts); `*1!` futures stay on Yahoo. Full suite 1802 passed.
+- [x] Quant concepts round 9 (D-168, 2026-12-05, Rassam's 19 slides + 5 report charts + "use the US CPI and PPI"):
+  Quant → Risk tab (VaR/ES with breaches, drawdown, beta, HV vs EWMA vs GARCH, √n cone), Quant → Arbitrage tab (pairs
+  and rolling cointegration, credit vs equity leads and lags, convertible payoff, family table), sentiment gauges and
+  the vol-shock line on top of Macro; four tail rows in every backtest report; `quant.risk_profile` for the bots.
+  No strategy change: 0 of 15 IDX concept cells and 0 of 2 crypto stat-arb books pass; gauges, CPI and PPI give no
+  1-3 month direction. IDX tender offers: 29 trades, median +1.6%, not a strategy. Note: [[2026-12-05 Quant concepts round 9]].
+- [x] Round 9 follow-up (D-168, 2026-12-06, "continue everything"): CPI lag 52 days at the source (`macro.LAG_DAYS`);
+  the S2 mirror (residual momentum, `s3_mirror.py`) fails its design gate (Sharpe 0.87, holdout unread); the open TRUK
+  and IPAC tenders checked, neither is a trade.
+- [x] Evidence store (D-169, 2026-12-05, Rassam: "encode evidence for the rest of the concept notes", "fix all"):
+  `config/evidence.yaml`, 92 quoted results from 62 concept notes by market; two notes that disagree read as mixed;
+  "Also measured in this market" on the stock and coin Concepts tabs; bots' prompts read it. Fixes: `spec_note` on
+  Listing Decay Short, the research pack's "n/a" lines for a price under every support, analysis builds one at a time.
+  `make check` now flags `idx-intraday-abcd-reversal-v3` and `idx-turtle-breakout-sweep` (flags only).
+- [x] Concept spine (D-166, 2026-12-05, Rassam: "link all of these together … deep in depth full analysis of a
+  stock/coin … dont forget about the average down bot"): concept library, strategies and grades joined
+  (`research/concepts.py`, `python -m edgewise concepts`, part of `make check`); Coin analysis page; Concepts and
+  Average down tabs on stock and coin analysis; 27 strategy notes linked to their concept notes. Link and flag, no
+  rule changed.
+- [x] Insider screen, live crypto on-chain feeds (D-167, 2026-12-05, Rassam: "make these for crypto insider, get
+  more data aswell"): big Bitcoin, ETH and stablecoin moves, exchange flows, Hyperliquid smart money, Binance crowd,
+  stablecoin supply and the neural core, from free sources only; GraphSense labels pinned + drop-ins + learned labels as
+  the workaround; security review in [[On-chain Data Sources]]. No edge tested.
+- [x] IDX forward bot and IDX paper wallet (D-163, 2026-12-05, Rassam: "a seperate paper wallet for only ihsg idx stocks
+  on chart. same thing as the crypto forward test one"): the bot code takes a market, IDX keeps its own state folder,
+  trades in the paper ledger's IDX account, no R:R minimum, checks weekdays 09:00-17:00 Jakarta, picks with
+  `forward-picker-idx.md` (Haiku). Chart's Paper panel shows the IDX wallet and bot when an IDX stock is open; the
+  Screener IDX tab has the bot. Paused until Rassam presses Play. Not tested: a real Haiku pick or IDX bot order,
+  holidays, the protect rule on IDX.
+- [x] Buy stops live on IDX daily strategies (D-165, 2026-12-05, Rassam: "wire it", "check everything"): the scan plans
+  the order (`plan.entry_stop`), the Paper button and the IDX bot place a paper stop order that lives the strategy's
+  sessions, counted from the bars. v10 and Alt v4 are `forward-testing`; v8 and Alt v3 `retired` as superseded. Replay
+  of the last 36 sessions: 8 of 8 signals match the backtest rule; paper fills cost 0.044R a trade more (one tick).
+  Open, Rassam's call: retire v9 and Calm v4 too, or let them run beside v10 and Calm v5.
+- [x] Strategies round 8 (D-164, 2026-12-05): one change held on 2015-2017, a buy stop one tick above the signal bar's
+  high, live 2 sessions (new engine entry `entry.stop`): v10 A 86.4, Alt v4 A 87.0, Calm v5 C 77.9. Failed: sector gate,
+  Bybit and perp-only listings, unlock cliffs, ranking, strategy sets, failed-breakout exit, volume gates. Note:
+  [[2026-12-05 Strategies round 8, new sources and structure]]
+- [x] IDX round 7, trade anatomy (D-161, D-162, 2026-12-05): only 52-Week v9 (2 ATR stop) adopted, at the edge; no
+  high-win-rate version; the confirmed-trades rule failed its holdout look. Note:
+  [[2026-12-05 IDX strategies round 7, trade anatomy]]
+- [x] Backtest of the bot's level-limit plans, 2020-2026 (D-157, 2026-12-05): 707,093 intraday and 73,814 swing plans,
+  all 348 live plans rebuilt exactly. Intraday loses every year on both sides and both exits (-0.045R and -0.057R a
+  plan). Swing follows the market's direction, with no level edge. Open, Rassam's call: keep or stop
+  (`forward_bot.limit_offer`, 0 = off). Note: [[2026-12-05 Bot level-limit plans, 2020-2026 backtest]]
+- [x] UI-wide polish and motion (D-156, 2026-12-05): every open, close, choice and fold animates from one kit (`styles/base.css`,
+  `components/ui.tsx` Collapse + usePresence, `lib/motion.ts` sliding tab ink), durations by how often a thing is seen;
+  gaps, orphans, cut text and stray dialog borders fixed on every screen; Esc/Delete no longer reach the chart behind a
+  dialog. Open: Indicator/Volume Profile/Delta Flow dialogs close instantly, Desk doc reader untested.
+- [x] Pump and dump round 1 (D-155, 2026-12-05): 7 pre-declared ideas on new free data (Binance top-trader and all-account ratios and open interest, Binance delisting/listing and Upbit listing announcements, IDX lock days read from the bars), about 15,000 versions by 1 Opus and 2 Sonnet agents: no finalist, no holdout look, no strategy file. Delisting short unjudged (too few events before 2024-07), Rassam's call. Note: [[2026-12-05 Pump and dump strategies, round 1]]
+- [x] Brain Atlas update (D-153, 2026-12-05): backtest reports on retired strategy versions (`[[X v2]]`, `[[X (round 6
+  F1)]]`) now link to their strategy family; loose notes 54 → 1, links 3,816 → 3,880.
+- [x] Crypto round 7, new sources (D-152, 2026-12-05): perp premium, listing age and relative value searched before
+  2024-07, edge critic, one holdout look each. Basis Fade and the BTC-laggard rebound failed (grade F); Listing Decay
+  Short passed (+0.156R at 2x, demo +27.9%); Rassam: forward test it, now live in the bot at `backtesting` (app grade
+  A via `--oos-from 2024-07-01`, scan `min_bars`). New DSL `basis(n)` and `listing_age()`.
+  Rassam's stop-hunt levels (past EQL/EQH, 0.618/0.75) measured on the forward trades and every finalist: no help.
+- [x] Forward bot cancels its own limit order when the plan drops out of the scan (D-151, 2026-12-04): reason
+  `dropped`, counted as unfilled at 0R in the brief; Rassam's orders untouched; listed on each check in the bot panel.
+- [x] Crypto round 6 brute force (D-150, 2026-12-04): about 351,000 versions (trend, rebound, ICT), designed before
+  2024-07, one holdout look; nothing passed, two rebound finalists graded D and F. Rassam chose "retire F, pause v2":
+  ICT v2-v5, Donchian v7 and Crash Rebound v2 retired; no live crypto strategy, the scan is watch-only and the bot
+  trades limit plans only. Holdout script `scripts/research/crypto_round6/holdout.py` (one look per file hash).
+- [x] World screen: Markets layer from 24 stock indexes, 62 countries with a cached World Bank answer, a Flat/Globe
+  switch; Quant → Countries folded into it; hover cards on the market dots; resizable notifications (D-149, 2026-12-03).
+  Found by the second obvault sweep of closed tabs.
+- [x] World map, more countries (2026-12-05): 173 economies (every one the 1:110m outline draws, Kosovo as XKX) and
+  38 stock indexes (+14 European and Turkish ones Yahoo carries); euro list now 20 shapes (Bulgaria since 2026-01-01);
+  Fiji and Russia tag centres fixed (they sat across the date line). Still missing: about 40 small states with no shape
+  (Malta, Bahrain, Mauritius…), and indexes Yahoo has no history for (Poland, Saudi Arabia, Chile, Thailand and others).
+- [x] Stock analysis: the Research Analyst's answer as graphics (component gauges, bull/bear, valuation ranges,
+  catalyst timeline) with the written answer folded under them; bots told to fill the new block keys (D-148).
+- [x] Stock analysis stops waiting at 90 s with Try again, every `useQuery` Refresh/Try again shows loading on click
+  (49 screens), `make stacks` dumps every thread of a stuck API to `data/cache/api-stacks.log` (D-146). The BBRI
+  stall's cause was not caught. Found by the obvault sweep of closed tabs.
+- [x] Average-Down Desk (D-139): `python -m edgewise avgdown` (break-even, loss at the cancel level, staged adds in
+  lots, limit checks, the move), bot `average-down` with five subagents, workflow `average-down`, note
+  [[Averaging Down]]. Measured: no add rule has an edge on IDX; the desk caps the damage. Round 2 (D-141): per-stage
+  cancel levels, flow readings, plan journal and `avgdown-review`, survivorship measured. Left: a paid run of the bot
+  (classifier refused it from Claude), his sprite.
+- [x] UI rebuilt after Rassam's reference screens (D-134): hub with a world map and a live tile per screen, a World
+  map screen, a top bar instead of the sidebar, every screen one centred column with a title strip, tiles and panels
+  (`ui/DESIGN.md`). Left: Screener's element count, Brief's long Picks panel, parts of Stock analysis and the Tester.
+- [x] The forward bot can place limit plans (smallest size, best 15 of each kind per candle), and its panel shows what
+  each scan did and why setups were left out (D-133).
+- [x] Crypto brief after every 1h close, with the next 4 hours' direction and 80% range and a live record. The range
+  holds, and the direction edge is small and below costs (D-132).
+- [x] Paper trades on the chart: buy and sell arrows and a long or short box, for open and closed trades (D-131).
+- [x] Scan fixes: each setup is compared with Bitcoin on its own timeframe (it could use another timeframe or the ETH/BTC
+  ratio), and IDX intraday setups get their pump flag (D-127).
+- [x] Forward-testing bot in the Screener (Play/Pause, a Haiku agent picks, size by confluence and confidence, capped at 1%)
+  and a daily or on-request crypto brief (Bitcoin and alts, bull or bear; no edge shown, so only recorded on trades) (D-124); one paper position or
+  order a coin, never stacked (D-125); a new scan at every check (D-126).
+- [x] Limit long and short plans on the crypto Screener: beside each setup with a usable level, and for every coin with one in reach (All coins).
+  Limit buttons place paper orders that expire; the brief judges limit trades apart and counts unfilled orders (D-123).
+- [x] Forward testing: Paper buttons in the Screener (per setup and per strategy), a 100,000 paper balance (IDX stays at
+  Rp 100 million) and a daily and weekly brief in the Tester with loss reviews and Improve for losing strategies (D-121).
+- [x] Coins with Chinese names (哈基米USDT.P, 牛来USDT and others) open on the chart: the API's symbol check only allowed
+  Latin letters. Saved backtests and news summaries keep the name, so two such coins never share a file. These charts
+  update on the normal refresh: their Binance streams sent nothing in an 8-second test (2026-11-29).
+- [x] Paper orders skip the margin-in-use limit (D-108 amendment, 2026-11-29).
+- [x] Round 3: SL+ and early take-profit, perp fees, `taker()`, exit plans in the Screener, 11 exit plans tested on crypto
+  (8 on daily), IDX and US. Crash Rebound v2 live; two new crypto intraday strategies failed the holdout (D-119).
+- [x] Long/short box saved by time: the same place and length on every timeframe, closed hours skipped (D-120).
+- [x] Screener popup on any screen with ⌘ J, a button on the chart, and a saved market and Intraday/Swing choice (D-118);
+  paper orders no longer need the 2R minimum (D-108).
+- [x] Crypto Screener: Binance and Bybit in one list with each exchange's logo, and crypto intraday screens all 559
+  coins, watch only while no intraday strategy is live (D-117).
+- [x] Several candle ranges per chart for Delta Flow and Volume Profile (select, move, resize, delete, undo), and
+  copied TradingView drawings can be edited: pressing one makes it his own (D-130).
+- [x] Delta Flow and Volume Profile / Fixed Range: TradingView's three settings tabs with Rassam's settings, and Delta Flow
+  drawn where TradingView draws it (D-116).
+- [x] Shift locks drawing and moving to horizontal, on every drawing tool and the long/short position; undo and redo
+  cover the position; drawings no longer vanish on a timeframe change (D-115). The Shift-drag of the position's body is
+  built but not verified (see Doing).
+- [x] Paper trades: leverage per order on crypto, forex and commodities, no portfolio risk limits (per-trade checks
+  stay), and refusals that name the limit and its units (D-108 and its amendment). The panel lists closed trades.
+- [x] The Screener's scan window can show yesterday's results (`days_ago` on `/api/screener/today`).
+- [x] Crypto Scan setups follow Rassam's R:R rule (under 1R not listed, under 2R capped at D, near-miss swings need 3R);
+  trailing exits are judged by their backtest hit rates (D-109, D-110). The chart's structure map has a settings dialog
+  with one checkbox per layer and a new Elliott layer (D-109; the dialog was not clicked through in a browser).
+- [x] [[EMA 200 Rejection]] wired to the technicals subagent as context, which fixes the failing knowledge test (D-114).
+- [x] IDX Brief picks come from the Screener's scan (intraday and swing), each with a chart and a computed analysis;
+  setups without a full entry are labelled and never counted as trades (D-113).
+- [x] One shared Binance futures request budget, with smaller candle and fill-check requests (D-112).
+- [x] Crypto scans read every listed coin: Bybit requests are paced and any coin that cannot be read is named (D-111).
+- [x] Live Binance prices over Binance's public websockets (D-099): the chart's last candle moves with the kline stream,
+  and watchlist rows and symbol details tick with a combined miniTicker stream (spot and perps), at most once a second.
+  Other venues keep the REST poll. Finance plugins (D-100): equity-research, earnings-reviewer and market-researcher
+  installed at user scope after a SkillSpector `--no-llm` scan; nothing from himself65/finance-skills.
+- [x] Addy Osmani's agent-skills plugin installed at user scope after a SkillSpector `--no-llm` scan: 38 HIGH
+  findings read, all false positives; about 4,234 always-on tokens per session (D-098).
+- [x] Tester "Crypto coins" tab over every Binance (496) and Bybit (494) coin perpetual, perps backtestable now that
+  funding is charged, Screener scans every coin (no $5M floor), coins-only lists on both venues (D-097). Same day (D-096):
+  long/short box redone like TradingView, labels kept on their boxes, Shift+scroll log fix, Remove drawings takes the
+  TradingView copies, paper broker SL/TP fields, all TA on Screener chart buttons.
+- [x] Screener chart button draws the setup, and Edgewise's own paper broker (D-096): structure map + SMC layers and
+  the scan's plan box on open; market/limit/stop orders with SL/TP on 1m bars, risk.yaml checks, chart Paper panel,
+  rays for open positions; then all TA layers on open, SL/TP fields per position, Shift+scroll log-scale fix (seen in
+  a browser). Next ideas: equity curve, feed the hunt's takes into the broker once a strategy is graded B+.
+- [x] Chart history to the listing (D-095): IDX/US intraday pages no longer stop a year early (yfinance date read in
+  Jakarta time crossed its 730-day limit; `_start_for` clamps a day inside, test in `tests/test_api_routes.py`). ALII 4h
+  page 2 went from 0 to 422 bars back to 2024-11-29. Every dropdown is the app's own `Select` (7 native `<select>`s in
+  the Alert, SMC, Delta Flow, Drawing and Indicator dialogs and the Brief date): no macOS popup left.
 - [x] Chart = TradingView workspace (D-090): every drawing tool with settings and favourites, his 6,133 TradingView drawings and 45 templates, indicator legend bar and settings, top bar with alerts/replay/layouts, price-axis "+", live price countdown, symbol details panel, ⌘Z/⌘⇧Z, magnet ⌘, resizable panels
 - [x] Chart like TradingView (D-089): 11 intervals, RSI and MACD panes, Volume Profile / Fixed Range, LuxAlgo SMC (139 of 141 labels match), candle range for the profiles, drawing bar and settings dialogs with Rassam's 45 TradingView templates, redrawn toolbar icons
 - [x] Stock analysis chart draws market structure (D-088): swings, BOS/CHoCH, trend lines, S/R zones, Fibonacci, gaps, averages, volume, each with a switch (`src/edgewise/research/structure_map.py`, `GET /api/structure-map`); report charts load 1000 bars; written answer in two columns and other half-empty panels filled
@@ -56,6 +251,9 @@ tags: [system, dev]
 - [x] UI rework: one motion scale and one tab bar; Tester result panel visible again; text moved behind `Info` / `More` on Home, News, Screener, Plan, Tester, Brief and Quant with every figure kept; bot task form with symbol, timeframe and quick asks; IHSG Monte Carlo dialog centred and aligned; 3D drag follows the pointer; quieter loading placeholders (D-083, D-085)
 - [x] App name is Lemma and it opens with an ASCII prism splash (D-086): `config/settings.yaml` `app.name`, `ui/src/splash/` (timeline `prism.ts`, browser animations in `Splash.tsx`, test `ui/tests/splash.test.ts`), mounted in `App.tsx`; the Mac app keeps its storage folder (`desktop/main.js`). Measured: on screen 933 ms in Chromium and 909-917 ms in the Mac window, keeps playing while app start-up blocks script, plays once per window load. Repo, package, vault and bot prompts keep the name Edgewise
 - [x] Time-series tests and quant anomalies (D-084): `quant/diagnostics.py` (ADF, Ljung-Box on volatility-scaled returns, Jarque-Bera, variance ratio, Johansen), Quant tab Tests, Stock analysis "How the price behaves", IHSG behaviour line in the brief, Monte Carlo independence check + Streaks model, DSL `vratio` `autocorr`; 22 new concept notes, 33 grown, all 9 bots wired; [[2026-11-27 Time-series tests on IDX]], [[2026-11-27 Quant anomalies on IDX]]; 52-Week v7/v8 and Calm Uptrend v3 replace v6/v4/v2 (demo +144.6%, +156.3%, +54.6%). Checked: pytest 893 passed, make check 0 errors, tsc clean, UI tests 30 pass, Tests tab and Stock analysis seen in a browser.
+- [x] Trend lines by rule and full chart history (D-091): `ta/chartlines.py` (tangent support/resistance with touch counts, broken lines, channels, double tops/bottoms, RSI divergence), brief stock pages and IHSG carry every bar (3M to All), layer switches, Stock analysis to 5,000 bars. Checked: 913 tests, ALII/BUMI/IHSG on screen. Not checked: intraday, all 25 pages
+- [x] No-picks review (D-092): `breadth()` reads bars without a timezone, the Brief's and the Screener's bars carry their symbol, the Brief's pick note and a "This session" column say what stopped each strategy; fundamentals tested as a filter and rejected (`scripts/research/idx_fundamental_flags.py`). Checked: 917 tests, Screener scan 52 errors to 0, table read on screen. Not checked: a live day with breadth above 40%
+- [x] Crypto lab + pump study + Screener Scan popup (D-094): crypto batches (`binance_top`, both sides, funding), Donchian v2 / Pullback / Donchian at A and Squeeze at C (one long-trend bet), no intraday edge, pump study null; `screener/scan.py` + `tradegrade.py` + `ScanDialog.tsx`; 13 dead crypto strategies rejected. Checked: 964 tests, popup and Pumps view in a browser. Not checked: US intraday and Bybit scans, a forward test
 - [x] New IDX strategy [[IDX Foreign Accumulation]] (grade C, 5 of 6 gates, pooled out-of-sample +0.28R over 851 trades, demo +5.9%); DSL gets `foreign_net(n)` and `foreign_buy_days(n)`; three weak-market ideas and the foreign-flow filter on trend entries tested and rejected; new panels checked in a browser; TPIA/BRPT/CUAN flags confirmed in filings, INDY flag removed and the rule tightened (D-080)
 - [x] Exchange listing board and special notations load from www.idx.id (`data/notations.py`, cached a day): 58 stocks on the monitoring board, 14 with a PKPU petition; Stock analysis shows the warning first and the Screener marks such candidates. Of the 88 liquid stocks only SMGR carries a mark (F, a minor OJK sanction) (D-080)
 - [x] Earnings-quality sweep of the 88 liquid IDX stocks ([[2026-11-26 IDX earnings-quality sweep]]): 5 P/E traps (TPIA, BRPT, CUAN, INDY, AYAM); the stocks that move the index far beyond their weight are the ones with no or thin core profit (`scripts/research/idx_quality_sweep.py`, D-077)
@@ -140,6 +338,7 @@ tags: [system, dev]
 - [x] Chart loads older history as you scroll left: 500-bar pages via `/api/candles?end=`, joined onto the live window without gaps (D-021)
 - [x] Left drawing toolbar copied from Rassam's TradingView screenshot: same slots and groups, hover flyouts (horizontal line, short), stay in drawing mode, lock drawings, zoom in (D-021)
 - [x] Desk report window: verdict, stat tiles, candle chart with levels, bar comparisons, score, checks, typeset answer; bots add an `edgewise` JSON block on Desk runs (`agents/_desk/report.md`, D-016)
+- [x] IDX round 5: stock-clustered grade cap (52-Week v8 and Alt v3 at A), `exit.manage` partials / break-even / ATR trail, picks with trade grade, risk, Days per TP, IHSG chart from 1995, two new swing strategies at C; every new hourly version failed out of sample (D-093)
 
 ## Parked
 

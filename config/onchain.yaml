@@ -1,0 +1,54 @@
+# ─────────────────────────────────────────────────────────────
+# Insider screen: live on-chain feeds for crypto (src/edgewise/data/onchain/, D-167). Free public data, no keys.
+# Rassam, 2026-12-05: "make these for crypto insider, get more data aswell", then "find alternatives, check for
+# security risks/threats, get free ones ... create a workaround". Sources, limits and the label workaround are in the
+# vault note "On-chain Data Sources".
+# ─────────────────────────────────────────────────────────────
+btc_min: 100              # BTC moved, after change back to one of the transaction's own input addresses
+usd_min: 5000000          # Ethereum and stablecoin transfers, in USD
+watch_minutes: 10         # the live feeds run while the Insider screen is open, and stop this long after it closes
+keep_hours: 24            # rows kept on screen and counted in the 24 h totals
+eth_rpc:                  # public Ethereum nodes, tried in order (checked 2026-12-05: llamarpc, Cloudflare and Ankr refused)
+  - https://ethereum-rpc.publicnode.com
+  - https://eth.drpc.org
+eth_max_blocks: 10        # blocks read per minute at most; after a gap the feed skips ahead instead of catching up
+hyperliquid:
+  top: 40                 # traders whose positions are read every refresh (one call each, weight 2 of 1,200 a minute)
+  min_account: 1000000    # account value, USD
+  refresh_s: 300
+  leaders_hours: 6        # the leaderboard file (about 40 MB) is downloaded at most this often
+  min_change_usd: 250000  # a position change smaller than this is not an event
+crowd: [BTC, ETH, SOL]    # Binance futures top-trader and crowd ratios, 1 h
+labels:                   # GraphSense TagPacks (MIT). Pinned: bump the commit on purpose, never follow master
+  repo: graphsense/graphsense-tagpacks
+  commit: 8cdb2f1992de66144844f546b566e7b26864ce01   # master on 2026-12-05
+  packs:                  # pack: what its wallets are (auto = each wallet's own category in the pack)
+    exchange-wallets-binance: exchange
+    exchange-wallets-bitfinexcom: exchange
+    exchange-wallets-bybit: exchange
+    exchange-wallets-cryptocom: exchange
+    exchange-wallets-deribit: exchange
+    exchange-wallets-huobi: exchange
+    exchange-wallets-kucoin: exchange
+    exchange-wallets-okx: exchange
+    exchange-wallets-swissborg: exchange
+    binance: exchange
+    etherscan-wordcloud-exchange: exchange
+    walletexplorer: auto
+    richest_addresses: auto
+    hacks: auto
+    service-wallets-checksig: service
+    BITB_etf: etf
+    miners: miner
+    miners_additional: miner
+  risk:                   # packs whose wallets are flagged; the reason shown is the pack's own label or title
+    - ofac
+    - lazarus
+    - lazarus2
+    - ransomware
+    - ransomwhere
+    - usdt_blacklist
+    - tornado_cash
+    - ronin_bridge
+    - binance_hack
+    - plustoken

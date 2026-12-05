@@ -79,6 +79,14 @@ export const ASKS: Record<string, AskSet> = {
       { label: 'New pairs', task: 'Scan new DEX pairs for liquidity, momentum and safety, and exclude anything with rug risk.' },
     ],
   },
+  'average-down': {
+    target: true,
+    asks: [
+      { label: 'Cut, hold or add?', task: 'I am under water on {symbol}. My average price is ___ and I hold ___ lots. Cut, hold or add? Show the maths: break-even, the loss at the cancel level, and the add judged as its own trade.' },
+      { label: 'Build an add plan', task: 'Build a staged add plan for {symbol} (average price ___, ___ lots, account equity ___): one cancel level, two or three stages with their triggers, the targets, lots per stage. Refuse any stage under 2:1.' },
+      { label: 'Check my plan', task: 'Check this average-down plan for {symbol} (average price ___, ___ lots): cancel on a close under ___, stages ___, targets ___. Which stages pass as trades of their own, and what is the move today?' },
+    ],
+  },
   'pump-review': {
     target: true,
     asks: [

@@ -242,14 +242,14 @@ export default function HeatmapView({ meta }: { meta: Meta }) {
         )}
         {empty && <div className="hm-state"><Notice title="Nothing to draw">The heatmap came back without any symbol that has a size, so there are no tiles.</Notice></div>}
         {scene && data && !empty && (
-          <>
+          <div className="hm-scene arrive-fade" key={market}>
             {scene.labels.map((l) => (
               <div key={l.name} className="hm-glabel" style={{ left: l.x, top: l.y, width: l.w, height: l.h }} title={l.name}>
                 <span>{l.name}</span><ChevronRight size={12} strokeWidth={2} aria-hidden="true" />
               </div>
             ))}
             <Tiles drawn={scene.drawn} onEnter={onEnter} onLeave={onLeave} onFocusTile={onFocusTile} onOpen={onOpen} />
-          </>
+          </div>
         )}
         {hover && data && <Tip tile={hover} data={data} multiGroup={multiGroup} tipRef={tipRef} />}
       </div>

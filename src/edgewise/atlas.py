@@ -45,6 +45,7 @@ SKIP_DIRS = {".obsidian", ".trash", "_templates", "assets"}
 WIKILINK = re.compile(r"(!?)\[\[([^\]|#]+)(?:#[^\]|]*)?(?:\|[^\]]*)?\]\]")
 DECISION = re.compile(r"^## (D-\d{3}) · (.+?)\s*$", re.MULTILINE)
 IDENT = re.compile(r"\b([a-z_][a-z0-9_]*)\s*\(")
+LABEL = re.compile(r"\s+(?:v\d+|\([^)]*\))\s*$")  # a version or run label at the end of a strategy link
 
 _lock = threading.Lock()
 _cache: dict[str, Any] = {"sig": None, "graph": None}
@@ -238,8 +239,12 @@ def build(root: Path = ROOT) -> dict[str, Any]:
         if y in yaml_ids:
             g.edge(nid, yaml_ids[y])
     for src, target in unresolved:  # [[SMC SR Flip POI v2]] in a backtest report: no note, but a YAML of that name
-        if target in yaml_names:
-            g.edge(src, yaml_names[target])
+        dst, base = yaml_names.get(target), target
+        while dst is None and LABEL.search(base):  # [[X v2]] whose YAML was retired, [[X (round 6 F1)]]: the family
+            base = LABEL.sub("", base)
+            dst = resolve(base) or yaml_names.get(base)
+        if dst:
+            g.edge(src, dst)
 
     # ── news feeds ───────────────────────────────────────────
     sources_note = by_name.get("data sources")

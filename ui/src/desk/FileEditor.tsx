@@ -10,7 +10,8 @@ import { Skeleton } from '../components/ui'
 export const editable = (path: unknown): path is string =>
   typeof path === 'string' && !path.includes('_schema') && /^(agents\/.+\.(yaml|md)|workflows\/[^/]+\.yaml)$/.test(path)
 
-export function FileEditor({ path, onClose, onSaved }: { path: string; onClose: () => void; onSaved: () => void }) {
+/** `open` false shuts the window but keeps the editor mounted, so the window can leave with its motion (the caller remounts it with a new key for the next file). */
+export function FileEditor({ path, open = true, onClose, onSaved }: { path: string; open?: boolean; onClose: () => void; onSaved: () => void }) {
   const [file, setFile] = useState<AgentFile | null>(null)
   const [text, setText] = useState('')
   const [problem, setProblem] = useState<ApiError | null>(null)
@@ -44,7 +45,7 @@ export function FileEditor({ path, onClose, onSaved }: { path: string; onClose: 
   }
 
   return (
-    <Dialog open onClose={close} label={`Edit ${path}`} className="fe">
+    <Dialog open={open} onClose={() => { if (open) close() }} label={`Edit ${path}`} className="fe">
       <div className="fe-box" onKeyDown={onKey}>
         <header className="fe-head">
           <div>

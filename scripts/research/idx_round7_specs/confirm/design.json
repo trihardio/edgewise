@@ -1,0 +1,224 @@
+{
+ "idx-52w-high-hold-v8": {
+  "P": {
+   "trades": 806,
+   "per_year": 90.6,
+   "win": 36.5,
+   "exp_r": 0.526,
+   "pf": 1.95,
+   "robust": true,
+   "demo_med": 376.775,
+   "demo_p25": 328.06,
+   "demo_p75": 411.64,
+   "dd_med": 16.3,
+   "calm_med": 58.16
+  },
+  "G": {
+   "trades": 679,
+   "per_year": 76.3,
+   "win": 37.6,
+   "exp_r": 0.55,
+   "pf": 2.0,
+   "robust": true,
+   "demo_med": 399.435,
+   "demo_p25": 368.88,
+   "demo_p75": 429.94,
+   "dd_med": 12.75,
+   "calm_med": 124.765
+  },
+  "G2": {
+   "trades": 549,
+   "per_year": 61.7,
+   "win": 38.1,
+   "exp_r": 0.536,
+   "pf": 1.98,
+   "robust": true,
+   "demo_med": 275.925,
+   "demo_p25": 259.02,
+   "demo_p75": 297.11,
+   "dd_med": 11.6,
+   "calm_med": 82.37
+  }
+ },
+ "idx-52w-high-hold-alt-v3": {
+  "P": {
+   "trades": 662,
+   "per_year": 74.4,
+   "win": 34.1,
+   "exp_r": 0.799,
+   "pf": 2.24,
+   "robust": true,
+   "demo_med": 152.265,
+   "demo_p25": 134.38,
+   "demo_p75": 171.66,
+   "dd_med": 17.4,
+   "calm_med": -3.9450000000000003
+  },
+  "G": {
+   "trades": 507,
+   "per_year": 57.0,
+   "win": 35.7,
+   "exp_r": 1.044,
+   "pf": 2.68,
+   "robust": true,
+   "demo_med": 422.705,
+   "demo_p25": 408.57,
+   "demo_p75": 436.96,
+   "dd_med": 15.4,
+   "calm_med": 69.78
+  },
+  "G2": {
+   "trades": 380,
+   "per_year": 42.7,
+   "win": 36.8,
+   "exp_r": 0.96,
+   "pf": 2.53,
+   "robust": true,
+   "demo_med": 424.19,
+   "demo_p25": 417.98,
+   "demo_p75": 432.73,
+   "dd_med": 11.8,
+   "calm_med": 45.724999999999994
+  }
+ },
+ "idx-calm-uptrend-v4": {
+  "P": {
+   "trades": 783,
+   "per_year": 88.0,
+   "win": 22.1,
+   "exp_r": 0.403,
+   "pf": 2.23,
+   "robust": true,
+   "demo_med": 298.63,
+   "demo_p25": 238.86,
+   "demo_p75": 371.87,
+   "dd_med": 13.9,
+   "calm_med": 68.32
+  },
+  "G": {
+   "trades": 298,
+   "per_year": 33.5,
+   "win": 25.8,
+   "exp_r": 0.637,
+   "pf": 2.75,
+   "robust": false,
+   "demo_med": 90.05000000000001,
+   "demo_p25": 86.59,
+   "demo_p75": 93.72,
+   "dd_med": 10.9,
+   "calm_med": 7.62
+  }
+ },
+ "idx-elliott-wave3-swing-v11": {
+  "P": {
+   "trades": 501,
+   "per_year": 56.3,
+   "win": 29.7,
+   "exp_r": 0.768,
+   "pf": 2.43,
+   "robust": true,
+   "demo_med": 624.175,
+   "demo_p25": 567.73,
+   "demo_p75": 696.03,
+   "dd_med": 10.4,
+   "calm_med": 136.01
+  },
+  "G": {
+   "trades": 307,
+   "per_year": 34.5,
+   "win": 33.9,
+   "exp_r": 1.033,
+   "pf": 2.85,
+   "robust": true,
+   "demo_med": 693.8199999999999,
+   "demo_p25": 685.59,
+   "demo_p75": 702.57,
+   "dd_med": 7.5,
+   "calm_med": 95.965
+  }
+ },
+ "idx-foreign-accumulation": {
+  "P": {
+   "trades": 1509,
+   "per_year": 169.6,
+   "win": 24.7,
+   "exp_r": 0.184,
+   "pf": 1.49,
+   "robust": false,
+   "demo_med": 15.94,
+   "demo_p25": 5.02,
+   "demo_p75": 29.31,
+   "dd_med": 15.45,
+   "calm_med": -13.690000000000001
+  },
+  "G": {
+   "trades": 289,
+   "per_year": 32.5,
+   "win": 32.9,
+   "exp_r": 0.347,
+   "pf": 1.8,
+   "robust": true,
+   "demo_med": 68.155,
+   "demo_p25": 59.83,
+   "demo_p75": 74.3,
+   "dd_med": 8.8,
+   "calm_med": 7.035
+  }
+ },
+ "idx-near-high-squeeze-release-momentum": {
+  "P": {
+   "trades": 466,
+   "per_year": 52.4,
+   "win": 38.0,
+   "exp_r": 0.404,
+   "pf": 1.78,
+   "robust": true,
+   "demo_med": 106.5,
+   "demo_p25": 94.93,
+   "demo_p75": 121.68,
+   "dd_med": 10.6,
+   "calm_med": 67.75999999999999
+  },
+  "G": {
+   "trades": 289,
+   "per_year": 32.5,
+   "win": 39.1,
+   "exp_r": 0.504,
+   "pf": 1.9,
+   "robust": true,
+   "demo_med": 83.88499999999999,
+   "demo_p25": 71.79,
+   "demo_p75": 91.34,
+   "dd_med": 14.2,
+   "calm_med": 42.75
+  }
+ },
+ "idx-turtle-breakout-sweep": {
+  "P": {
+   "trades": 868,
+   "per_year": 97.5,
+   "win": 38.5,
+   "exp_r": 0.395,
+   "pf": 1.74,
+   "robust": true,
+   "demo_med": 68.02000000000001,
+   "demo_p25": 54.14,
+   "demo_p75": 80.97,
+   "dd_med": 13.1,
+   "calm_med": 38.875
+  },
+  "G": {
+   "trades": 607,
+   "per_year": 68.2,
+   "win": 38.7,
+   "exp_r": 0.455,
+   "pf": 1.85,
+   "robust": true,
+   "demo_med": 75.41,
+   "demo_p25": 62.3,
+   "demo_p75": 87.82,
+   "dd_med": 11.25,
+   "calm_med": 43.205
+  }
+ }
+}

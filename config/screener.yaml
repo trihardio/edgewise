@@ -32,7 +32,7 @@ quick_filters:
 # Hard limits stay in config/risk.yaml and are checked in code; nothing in this block can loosen them.
 # ─────────────────────────────────────────────────────────────
 hunter:
-  paper_equity: {idx: 100000000, crypto: 10000}   # paper account per market (IDR, USDT): sizes plans, tracks drawdown
+  paper_equity: {idx: 100000000, us: 100000, crypto: 100000, forex: 100000, commodity: 100000}  # paper account per market (IDR, USD, USDT): sizes plans, tracks drawdown; the paper broker (forwardtest/broker.py) starts from these too
   crypto_venue: binance
   liquidity:                       # scan step: anything below never reaches the hunt
     idx_min_value: 5000000000      # 20-day average traded value, Rp 5 bn a day
@@ -59,6 +59,42 @@ hunter:
     min_confirmations: 4           # of the 7 above
     min_score: 6                   # weighted, out of 10 (risk.yaml trade_plan.min_confluence_score if higher)
     min_grade_take: D              # a paper take needs a strategy graded D or better on real data (D = positive OOS expectancy; was B, Rassam 2026-11-27)
+
+# ─────────────────────────────────────────────────────────────
+# Forward-testing bot (Screener tab, crypto, paper only; src/edgewise/forwardtest/bot.py, D-124). While it plays, each
+# check scans, agents/screener/subagents/forward-picker.md picks, and the code sizes and places. Confluence is out of
+# 7: the 6 chart checks and a strategy graded C or better. The crypto brief is not a point: it showed no edge.
+# The IDX bot (Screener IDX tab and the chart's Paper panel, D-163) uses the same rules with `idx:` on top, trades in
+# the paper ledger's IDX account, and picks with forward-picker-idx.md.
+# ─────────────────────────────────────────────────────────────
+forward_bot:
+  min_rr: 2                       # Rassam's crypto rule: 2R minimum for a position
+  pick_share: 0.6                 # at most this share of the candidates: many, never all (one candidate may be picked)
+  max_picks: 20                   # per check
+  limit_offer: 15                 # limit plans (every coin, no strategy, untested) offered to the agent: the best this many
+                                  # of each kind per candle, always at the low size (Rassam, 2026-12-01). 0 = off
+  late_r: 0.25                    # skipped once the price is this much of the risk past the entry (the brief's "late entry")
+  tiers: {high: 5, medium: 4}     # confluence points needed; below medium is low
+  risk_pct: {high: 1.0, medium: 0.6, low: 0.3}   # % of equity at the stop, by the lower of confluence and the agent's
+                                  # confidence. risk.yaml's risk_per_trade_pct is the most it can ever be
+  protect:                        # the bot manages its open positions (Rassam, 2026-12-03, D-135): rules, no AI calls.
+                                  # Only bot positions with a target whose strategy has no partials or stop moves of its
+                                  # own; open ones take it at their next check. Trend trades (no target) ride on their own
+                                  # stop: on the daily trend strategies it halved the return (D-136). Stop moves use
+                                  # closed bars and act from the next bar.
+                                  # Replayed on 115 closed paper trades: win rate 36.5% -> 53.9%, max drawdown -18.8R ->
+                                  # -11.3R, total -2.3R -> +0.5R (better in the first half, worse in the second).
+    partials: [[1.0, 33]]         # [at R, % of the first size]: a third off at +1R
+    breakeven_at_r: 1.0           # at +1R the stop goes to the entry plus both sides' costs
+    lock: [[2.0, 1.0]]            # SL+ [at R, to R]: at +2R the stop goes to +1R
+    trail: [2.5, 1.0]             # from +2.5R, 1R behind the best price. Never fired in the replay: untested.
+                                  # A 1R trail from +1.5R lost 4.9R more than plain there, so it starts late.
+                                  # Delete the block to switch it off. It manages IDX bot trades too: the replay
+                                  # above was crypto only, so on IDX it is untested.
+  idx:                            # the IDX bot (Rassam, 2026-12-05: "same thing as the crypto forward test one, just
+                                  # idx stocks. intraday and swing"); keys here replace the ones above for IDX only
+    min_rr: 0                     # no minimum reward:risk (Rassam's answer, 2026-12-05): any setup whose full entry
+                                  # fired, at its strategy's own stop and target
 
 # ─────────────────────────────────────────────────────────────
 # Stocks batch filter (Strategy Tester IDX / NASDAQ tabs, `make batch filter=clean|none`), set 2026-11-25 at Rassam's

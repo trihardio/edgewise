@@ -1,29 +1,39 @@
-import { Component, useEffect, useState, type ReactNode } from 'react'
+import { Component, lazy, Suspense, useEffect, useRef, useState, type ReactNode } from 'react'
 import { api, useQuery, type Meta } from './api'
-import { AppMark, ATLAS, SECTIONS } from './components/AppMenu'
+import { AppMark, HUB, NAV } from './components/AppMenu'
 import { UsageMeter } from './components/UsageMeter'
 import { ShortcutSheet } from './components/ShortcutSheet'
+import { ScanDialog } from './screener/ScanDialog'
 import { TickerTape } from './components/TickerTape'
 import { BreakingNews } from './components/BreakingNews'
+import { Notifications } from './components/Notifications'
 import { UpNext } from './components/UpNext'
 import { SymbolSearch } from './components/SymbolSearch'
-import { Notice } from './components/ui'
+import { Notice, usePresence } from './components/ui'
 import { fmtClock, tzAbbrev } from './lib/format'
 import { GlobalKeys } from './lib/keymap'
 import { sessions } from './lib/sessions'
 import { setState, useStore, type View } from './lib/store'
 import { Splash } from './splash/Splash'
-import ChartView from './views/ChartView'
-import DeskView from './views/DeskView'
-import QuantView from './views/QuantView'
-import ScreenerView from './views/ScreenerView'
-import BriefView from './views/BriefView'
-import HomeView from './views/HomeView'
-import NewsView from './views/NewsView'
-import PlanView from './views/PlanView'
-import TestsView from './views/TestsView'
-import AtlasView from './views/AtlasView'
 import './app.css'
+
+// Each screen is its own chunk: the window opens on the hub without loading the chart or the tables behind it,
+// and a screen that fails to load shows its own message (ViewBoundary) instead of taking the app down.
+const SCREENS: Record<View, ReturnType<typeof lazy<(p: { meta: Meta }) => ReactNode>>> = {
+  hub: lazy(() => import('./views/HubView')),
+  home: lazy(() => import('./views/HomeView')),
+  chart: lazy(() => import('./views/ChartView')),
+  heatmap: lazy(() => import('./views/QuantView')),
+  world: lazy(() => import('./views/WorldView')),
+  screener: lazy(() => import('./views/ScreenerView')),
+  brief: lazy(() => import('./views/BriefView')),
+  news: lazy(() => import('./views/NewsView')),
+  insider: lazy(() => import('./views/InsiderView')),
+  tests: lazy(() => import('./views/TestsView')),
+  plan: lazy(() => import('./views/PlanView')),
+  desk: lazy(() => import('./views/DeskView')),
+  atlas: lazy(() => import('./views/AtlasView')),
+}
 
 // The Mac app hides the title bar; whichever bar is on top leaves room for the window buttons (.drag-bar).
 const isDesktop = navigator.userAgent.includes('Electron')
@@ -37,54 +47,93 @@ function useNow(everyMs: number) {
   return now
 }
 
-/** Left sidebar on every screen except the chart (whose drawing toolbar takes this column): sections on top,
- *  the Brain Atlas and Claude plan usage pinned to the bottom-left corner. */
-function Sidebar() {
-  const view = useStore((s) => s.view)
+// Regular hours as lib/sessions.ts models them (New York times for FX and CME).
+const MARKET_INFO: Record<string, [name: string, hours: string]> = {
+  IDX: ['Indonesia Stock Exchange', 'Mon–Fri 09:00–16:00 Jakarta'],
+  NYSE: ['New York Stock Exchange', 'Mon–Fri 09:30–16:00 New York'],
+  FX: ['Forex', 'Sun 17:00 to Fri 17:00 New York'],
+  CME: ['CME metals and energy', 'Sun 18:00 to Fri 17:00 New York, halt 17:00–18:00'],
+  Crypto: ['Crypto', 'Always open'],
+}
+
+/** The market dots and the clock. Hovering or focusing them opens a card naming each market, its state and its hours
+ *  (fixed-position: the top bar clips overflow). */
+function Sessions({ tz, now }: { tz: string; now: Date }) {
+  const ul = useRef<HTMLUListElement>(null)
+  const [pos, setPos] = useState<{ right: number; top: number }>({ right: 8, top: 52 })
+  const [open, setOpen] = useState(false)
+  const presence = usePresence(open)
+  const show = () => {
+    const r = ul.current?.getBoundingClientRect()
+    if (r) { setPos({ right: Math.max(8, window.innerWidth - r.right), top: r.bottom + 8 }); setOpen(true) }
+  }
+  const list = sessions(tz, now)
   return (
-    <nav className="side" aria-label="Sections">
-      {SECTIONS.map(({ view: v, label, icon: Icon }) => (
-        <button key={v} type="button" aria-current={v === view ? 'page' : undefined} onClick={() => setState({ view: v })} title={label}>
-          <Icon size={20} strokeWidth={1.6} aria-hidden="true" />
-          <span>{label.split(' ').pop()}</span>
-        </button>
-      ))}
-      <button type="button" className="side-atlas" aria-current={view === ATLAS.view ? 'page' : undefined}
-        onClick={() => setState({ view: ATLAS.view })} title={ATLAS.label}>
-        <ATLAS.icon size={20} strokeWidth={1.6} aria-hidden="true" />
-        <span>Atlas</span>
-      </button>
-      <div className="side-foot"><UsageMeter /></div>
-    </nav>
+    <>
+      <ul ref={ul} className="site-sessions" tabIndex={0} aria-label="Market sessions"
+        onMouseEnter={show} onMouseLeave={() => setOpen(false)} onFocus={show} onBlur={() => setOpen(false)}
+        onKeyDown={(e) => { if (e.key === 'Escape') setOpen(false) }}>
+        {list.map((s) => (
+          <li key={s.label}>
+            <i className="dot" data-on={s.open} aria-hidden="true" />
+            <span>{s.label}</span><span className="sr-only"> {s.state}</span>
+          </li>
+        ))}
+        <li className="num"><b>{fmtClock(tz, now)}</b> <span>{tzAbbrev(tz, now)}</span></li>
+      </ul>
+      {presence && (
+        <div className="sess-card float-in" role="tooltip" style={pos} data-leaving={presence === 'leaving' || undefined}>
+          {list.map((s) => (
+            <div key={s.label} className="sess-row" data-on={s.open}>
+              <i className="dot" data-on={s.open} aria-hidden="true" />
+              <b>{s.label}</b>
+              <span>{s.state}</span>
+              <small>{MARKET_INFO[s.label]?.join(' · ')}</small>
+            </div>
+          ))}
+          <small className="sess-foot">Regular weekday hours. Holidays and the IDX lunch break are not accounted for.</small>
+        </div>
+      )}
+    </>
   )
 }
 
-/** Site header on every screen except the chart, which has TradingView's chart toolbar instead. */
-function SiteHeader({ meta }: { meta: Meta }) {
+/** The one bar on every screen except the chart (which has TradingView's toolbar): the name (back to the hub), the
+ *  sections, then the clock, the markets' sessions and the alerts. */
+function TopBar({ meta }: { meta: Meta }) {
+  const view = useStore((s) => s.view)
   const now = useNow(15_000)
   const tz = meta.display_timezone
   return (
     <header className="site drag-bar">
-      <button type="button" className="site-brand" onClick={() => setState({ view: 'home' })} title="Home">
+      <button type="button" className="site-brand" aria-current={view === HUB.view ? 'page' : undefined} onClick={() => setState({ view: HUB.view })} title="Hub: every screen at a glance">
         <AppMark />
         <span>{meta.name}</span>
       </button>
-      <UpNext tz={tz} />
-      <BreakingNews />
-      <ul className="site-sessions" title="Regular weekday hours. Holidays and the IDX lunch break are not accounted for.">
-        {sessions(tz, now).map((s) => (
-          <li key={s.label}>
-            <i className="dot" data-on={s.open} aria-hidden="true" />
-            {s.label} <b>{s.state}</b>
-          </li>
+      <nav className="site-nav" aria-label="Sections">
+        {NAV.map(({ view: v, label, short }) => (
+          <button key={v} type="button" aria-current={v === view ? 'page' : undefined} onClick={() => setState({ view: v })} title={label}>{short}</button>
         ))}
-        <li className="num"><b>{fmtClock(tz, now)}</b> {tzAbbrev(tz, now)}</li>
-      </ul>
-      {!meta.execution.live_enabled && (
-        <span className="site-paper" title="Live order execution is off. Nothing in this app sends an order.">Paper only</span>
-      )}
+      </nav>
+      <div className="site-end">
+        <UpNext tz={tz} />
+        <BreakingNews />
+        <Notifications />
+        <Sessions tz={tz} now={now} />
+        {!meta.execution.live_enabled && (
+          <span className="site-paper" title="Live order execution is off. Nothing in this app sends an order.">Paper only</span>
+        )}
+        <UsageMeter />
+      </div>
     </header>
   )
+}
+
+/** The Screener popup, over any screen: ⌘ J, the chart's Screener button, the Screener's Scan setups, or the bell. */
+function ScanPopup({ meta }: { meta: Meta }) {
+  const open = useStore((s) => s.scanOpen)
+  const focus = useStore((s) => s.scanFocus) // a setup picked in the notification bell
+  return <ScanDialog open={open} onClose={() => setState({ scanOpen: false, scanFocus: null })} meta={meta} focus={focus} />
 }
 
 /** A crash inside one view shows a message there instead of a blank window. */
@@ -128,27 +177,21 @@ export default function App() {
 
   const m = meta.data
   const chart = view === 'chart'
+  const Screen = SCREENS[view]
   return (
     <>
-    <div className={['app', chart ? 'is-chart' : '', isDesktop ? 'is-desktop' : ''].filter(Boolean).join(' ')}>
-      {!chart && <SiteHeader meta={m} />}
-      {!chart && <Sidebar />}
+    <div className={['app', chart ? 'is-chart' : '', isDesktop ? 'is-desktop' : ''].filter(Boolean).join(' ')} data-view={view}>
+      {!chart && <TopBar meta={m} />}
       <main className="view">
         <ViewBoundary view={view}>
-          {view === 'home' && <HomeView meta={m} />}
-          {view === 'chart' && <ChartView meta={m} />}
-          {view === 'heatmap' && <QuantView meta={m} />}
-          {view === 'screener' && <ScreenerView meta={m} />}
-          {view === 'brief' && <BriefView />}
-          {view === 'news' && <NewsView meta={m} />}
-          {view === 'tests' && <TestsView meta={m} />}
-          {view === 'plan' && <PlanView meta={m} />}
-          {view === 'desk' && <DeskView meta={m} />}
-          {view === 'atlas' && <AtlasView />}
+          <Suspense fallback={<div className="view-wait" aria-busy="true" />}>
+            <Screen meta={m} />
+          </Suspense>
         </ViewBoundary>
       </main>
       <TickerTape />
       <SymbolSearch meta={m} />
+      <ScanPopup meta={m} />
       <ShortcutSheet />
       <GlobalKeys meta={m} />
     </div>

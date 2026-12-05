@@ -1,0 +1,82 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# STRATEGY: IDX Daily Prior-Day High Break (IDX only, long only, DAILY bars, short hold), 2026-11-28 (round 6).
+# Note: [[IDX Daily Prior-Day High Break]]. NEW: the daily form of the hourly idea in
+# strategies/idx-intraday-prior-day-high-break-v3.yaml (~720 days of 1h bars only). "Intraday" in Rassam's words is a
+# trade of days to ~3 weeks (D-064), so the hold is capped at 15 sessions. Rules ported, not tuned: the close crosses
+# above the prior day's high, uptrend (close > 50-day > 200-day), breadth over 50%, 2 of 3 confluences.
+# Design set (entries 2018-01-01 to 2026-11-27, All IDX, junk filter): with the D-064 soft exit +0.063R, PF 1.21, demo
+# -3.7%; without it (hard 15 sessions only, this file) +0.185R, PF 1.47, win 43.6%, 3,292 trades, demo +21.6% (demo
+# drawdown 8.8%; the pooled 1%-risk path of 3,292 trades falls 62%, so the drawdown gate fails). Two variants tried.
+# Then ONE look at the 2009-2017 holdout. Vault: 30-Research '2026-11-28 IDX strategies round 6, long window'.
+# kind stays swing: the Tester maps kind intraday to hourly bars. Signals on bar CLOSE, fill at NEXT bar's OPEN.
+# ─────────────────────────────────────────────────────────────────────────────
+name: IDX Daily Prior-Day High Break
+summary: >-
+  IDX stocks on the daily chart, long only, short hold. Buy the next open after the close crosses above the prior
+  day's high, in an uptrend (close above the 50-day, 50-day above the 200-day), when more
+  than half of IDX stocks are above their 50-day average and at least 2 of 3 checks hold (volume above 1.2x, 12-month
+  gain over 25%, volatility not in the top third of its year). 3 ATR stop, no target, out after 15 sessions.
+spec_note: "[[IDX Daily Prior-Day High Break]]"
+status: rejected              # 2026-11-28 round 6: holdout 2009-2017 +0.131R over 1,948 trades but 2015-2017 +0.05R, demo +36%; holdout batch F (verdict reject); design result came from 2025
+kind: swing                   # swing | intraday | bagger: the Tester maps intraday to 1h bars, so a daily file stays swing
+market: idx
+symbols: [IDX:BBRI, IDX:BBCA, IDX:TLKM, IDX:ASII, IDX:BMRI]
+timeframe: 1d
+start: 2009-01-01
+end: null
+indicators:
+  ma50: sma(close, 50)
+  ma200: sma(close, 200)
+  atr_pct: atr(14) / close * 100
+long:
+  rules:
+    - crosses_above(close, prev(high, 1))     # first close above the prior day's high
+    - close > ma50
+    - ma50 > ma200
+    - breadth(50) > 0.5
+  confluences:
+    min_score: 2                              # two of three ("most, not all")
+    items:
+      - {name: Volume above 1.2x average, when: "rvol(20) > 1.2", weight: 1}
+      - {name: 12-month gain over 25%, when: "roc(close, 252) > 25", weight: 1}
+      - {name: Volatility not in top third, when: "pct_rank(atr_pct, 250) < 67", weight: 1}
+short: null
+exit:
+  stop:   {type: atr, length: 14, mult: 3.0}
+  target: {type: none}
+  time_stop_bars: 15
+  soft_time_stop_bars: 0      # off: the soft exit sold at the first tiny profit (+0.06R with it, +0.19R without)
+risk:
+  initial_equity: 100000000
+  risk_per_trade_pct: 1.0
+  max_position_pct: 20               # config/risk.yaml limit
+costs: market
+explain:
+  - concept: null
+    role: entry
+    text: >-
+      The close crosses above the prior day's high: buyers took out yesterday's sellers.
+  - concept: ma-trend
+    role: rule
+    text: >-
+      The close is above the 50-day average and the 50-day is above the 200-day: a break inside an uptrend.
+  - concept: null
+    role: rule
+    text: >-
+      More than half of IDX stocks are above their 50-day average (market breadth): long entries on IDX paid only then.
+  - concept: relative-volume
+    role: confluence
+    text: >-
+      Volume is above 1.2 times its 20-day average.
+  - concept: null
+    role: confluence
+    text: >-
+      The stock is up more than 25% over 12 months.
+  - concept: volatility-rank
+    role: confluence
+    text: >-
+      ATR is not in the top third of its past year.
+  - concept: null
+    role: exit
+    text: >-
+      Stop 3 ATR(14) below the entry, no target; out at the open after 15 sessions if neither has happened.

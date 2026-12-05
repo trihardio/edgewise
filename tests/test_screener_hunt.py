@@ -94,7 +94,12 @@ def test_run_journals_once_per_setup_and_refuses_untested_takes(tmp_path, monkey
         return rows, {"universe": 4, "liquid": 4, "shortlisted": 4}
 
     monkeypatch.setattr(hunt, "scan_idx", fake_scan)
+    tags = []  # the bars a strategy is handed name their stock: foreign_net() looks it up by that tag
+    real_signal = hunt.strategy_signal
+    monkeypatch.setattr(hunt, "strategy_signal", lambda spec, df, side, look: (
+        tags.append(df.attrs.get("symbol")), real_signal(spec, df, side, look))[1])
     out = hunt.run(("idx",), now=datetime(2027, 1, 1, tzinfo=UTC).timestamp())
+    assert all(t in {f"IDX:S{i}" for i in range(4)} for t in tags)
     assert out["paper_only"] and len(out["candidates"]) == 4
     assert all(c["side"] == "long" for c in out["candidates"])  # IDX hunts longs only
     assert out["summary"]["take"] == 0  # no strategy is graded: nothing can be taken
@@ -117,3 +122,15 @@ def test_run_journals_once_per_setup_and_refuses_untested_takes(tmp_path, monkey
     assert entry["final"]["call"] == "skip" and entry["stage"] == "final"
     with pytest.raises(ValueError):
         hunt.decide(out["run_id"], sym, "maybe", "x")
+
+
+def test_live_scans_list_a_daily_idx_buy_stop_strategy_and_skip_every_other_entry_order(tmp_path, monkeypatch):
+    """entry.stop on IDX daily bars can be placed on paper (D-165); the hunt's own plan still enters at the close."""
+    (tmp_path / "strategies").mkdir()
+    for name, tf, entry in (("Plain", "1d", ""), ("Stop", "1d", "entry:\n  stop: {within_bars: 2}\n"),
+                            ("Hourly stop", "1h", "entry:\n  stop: {within_bars: 2}\n"),
+                            ("Limit", "1d", "entry:\n  limit: {atr_back: 0.5, within_bars: 3}\n")):
+        (tmp_path / "strategies" / f"{name}.yaml").write_text(f"name: {name}\nmarket: idx\ntimeframe: {tf}\nstatus: backtesting\n{entry}")
+    monkeypatch.setattr(hunt, "ROOT", tmp_path)
+    assert [s["name"] for s in hunt.strategies_for("idx", [])] == ["Plain", "Stop"]
+    assert [s["name"] for s in hunt.strategies_for("idx", [], stop_entries=False)] == ["Plain"]

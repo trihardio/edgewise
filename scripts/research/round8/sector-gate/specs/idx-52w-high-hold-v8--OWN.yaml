@@ -1,0 +1,79 @@
+name: IDX 52-Week High Hold v8 [r8 sector OWN]
+summary: 'IDX stocks on the daily chart, long only. v4 = v3 plus one rule from the same idea: only the FIRST new high after at least 20 sessions without one (a base). Buy a close at a new 250-session (one
+  year) closing high when the 50-day average is above the 200-day and ATR is not in the top third of its past year. Sell when the close falls 3 ATR below the highest close of the last 22 sessions (trailing)
+  or below the 100-day average; 3 ATR stop; 60-session cap.'
+spec_note: '[[IDX 52-Week High Hold]]'
+status: forward-testing
+kind: swing
+market: idx
+symbols:
+- IDX:BBCA
+- IDX:BBRI
+- IDX:BMRI
+- IDX:TLKM
+- IDX:ASII
+timeframe: 1d
+start: 2018-01-01
+end: null
+indicators:
+  ma50: sma(close, 50)
+  ma100: sma(close, 100)
+  ma200: sma(close, 200)
+  atr_pct: atr(14) / close * 100
+  year_high: prev(highest(close, 250), 1)
+  based: year_high <= prev(highest(close, 250), 21)
+  trail: highest(close, 22) - 3 * atr(22)
+long:
+  rules:
+  - roc(close, 252) > 26.9
+  - close > year_high
+  - based
+  - ma50 > ma200
+  - pct_rank(atr_pct, 250) < 67
+  - r8gate("OWN")
+  confluences:
+    min_score: 0
+    items:
+    - name: Volume above average
+      when: rvol(20) > 1.2
+      weight: 1
+short: null
+exit:
+  stop:
+    type: atr
+    length: 14
+    mult: 3.0
+  target:
+    type: none
+  time_stop_bars: 60
+  exit_when: close < trail or close < ma100
+risk:
+  initial_equity: 100000000
+  risk_per_trade_pct: 1.0
+  max_position_pct: 20
+costs: market
+explain:
+- concept: null
+  role: rule
+  text: The one-year closing high had not been raised in the 20 sessions before today, so this is the first close through it after a base, not the fifth day of a run.
+- concept: ma-trend
+  role: filter
+  text: The 50-day average is above the 200-day average.
+- concept: volatility-rank
+  role: filter
+  text: ATR(14) as a percent of the close ranks below the 67th percentile of its last 250 sessions, so volatility is not in the top third of the past year.
+- concept: high-52w
+  role: rule
+  text: The close is above the highest close of the previous 250 sessions (about one year), excluding today.
+- concept: relative-volume
+  role: confluence
+  text: Relative volume (20 bars) is above 1.2. Adds 1 point; min_score is 0, so it does not gate.
+- concept: null
+  role: exit
+  text: Stop 3 ATR(14) below the entry, no fixed target. Closed after 60 sessions if still open. Long only.
+- concept: null
+  role: exit
+  text: 'Trailing exit: sells at the next open once a close is more than 3 ATR(22) below the highest close of the last 22 sessions.'
+- concept: ma-trend
+  role: exit
+  text: Exits at the next open once a close falls below the 100-day average.

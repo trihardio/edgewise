@@ -1,0 +1,30 @@
+# Round 4, B1: Crypto Trend Donchian v1 mirrored to the short side. Research only, not a live strategy.
+name: R4 B1 Bear Breakdown
+summary: Daily short of a close under the prior 20-day low while BTC is under its 200-day average.
+status: spec
+kind: swing
+market: crypto
+crypto_tier: alts
+symbols: [BINANCE:BTCUSDT.P]
+timeframe: 1d
+start: 2020-01-01
+end: null
+indicators:
+  lo20: prev(donchian_lower(20), 1)
+  hi10: prev(donchian_upper(10), 1)
+  ema100: ema(close, 100)
+long: null
+short:
+  rules:
+    - close < lo20
+    - close < ema100
+    - "btc('close < sma(close, 200)')"
+exit:
+  stop:   {type: atr, length: 14, mult: 3.0}
+  target: {type: none}
+  exit_short_when: "close > hi10"
+risk:
+  initial_equity: 10000
+  risk_per_trade_pct: 1.0
+  max_position_pct: 20
+costs: market

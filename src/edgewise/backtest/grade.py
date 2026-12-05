@@ -23,7 +23,12 @@ CRITICAL = ("must_survive_2x_costs", "min_expectancy_r")  # one failure here is 
 # An average win under it caps the grade at B: the strategy may be positive but its wins are not worth the trade.
 MIN_WIN_PCT = {"swing": 10.0, "intraday": 3.0, "bagger": 100.0}
 TOP_TRADES = 3       # single test: the result must stay positive without its best 3 out-of-sample trades, else C at most
-MIN_BREADTH = 50.0   # stock batch: at least half the stocks with trades positive, and the median stock too, else C at most
+MIN_BREADTH = 50.0   # old stock-batch rule (half the stocks positive, median stock > 0); used only without saved trades
+# Stock batch, 2026-11-28 (D-093): on IDX most stocks trade once out of sample, so "half the stocks positive" was the
+# win rate under another name. A batch is carried by a few stocks when (a) resampling whole stocks puts the pooled
+# expectancy at or below 0R in more than 5% of draws, or (b) it is at or below 0R without its best 5% of stocks.
+TOP_STOCKS = 0.05    # share of stocks (by summed out-of-sample R) left out in test (b), at least TOP_TRADES stocks
+DRAWS = 2000         # stock-clustered bootstrap draws for test (a); fixed seed so a grade does not flicker
 
 _WHY = {
     "min_trades": lambda v, t: f"Only {v:g} out-of-sample trades; the gate needs {t:g}",
@@ -54,7 +59,18 @@ def robustness(full: dict[str, Any], kind: str) -> dict[str, Any]:
     single test, whether it stays positive without its best trades. Also the average winning trade in % against
     Rassam's minimum for the kind. `share` (0 to 1) feeds the score; `cap` is the best grade it allows."""
     out: dict[str, Any] = {"cap": "A", "share": None, "why": [], "avg_win_pct": None, "min_win_pct": MIN_WIN_PCT[kind]}
-    if full.get("batch"):
+    if full.get("batch") and full.get("stock_r"):
+        out["avg_win_pct"] = (full.get("summary") or {}).get("pooled_avg_win_pct")
+        c = clustered(full["stock_r"])
+        out |= {"p05_r": c["p05_r"], "without_top_r": c["without_top_r"]}
+        if c["exp_r"] > 0:
+            out["share"] = _ramp(c["without_top_r"] / c["exp_r"], 0, 0.7)
+        if kind != "bagger" and (c["p05_r"] <= 0 or c["without_top_r"] <= 0):
+            out["cap"] = "C"
+            out["why"].append(f"Carried by a few stocks: resampling whole stocks gives {c['p05_r']:+.2f}R at the 5th "
+                              f"percentile and the {c['dropped']} best stocks left out give {c['without_top_r']:+.2f}R; "
+                              f"both must stay above 0R")
+    elif full.get("batch"):
         s = full.get("summary") or {}
         pos, med = s.get("positive_share_pct"), s.get("median_expectancy_r")
         out["avg_win_pct"] = s.get("pooled_avg_win_pct")
@@ -84,6 +100,23 @@ def robustness(full: dict[str, Any], kind: str) -> dict[str, Any]:
         out["why"].append(f"The average winning trade is +{w:.1f}% net, under your +{out['min_win_pct']:g}% minimum for "
                           f"a {kind} trade")
     return out
+
+
+def clustered(stock_r: dict[str, list[float]], draws: int = DRAWS, seed: int = 0) -> dict[str, Any]:
+    """Pooled out-of-sample expectancy (R per trade) of a stock batch, its 5th percentile when whole stocks are
+    resampled with replacement, and its value without the best TOP_STOCKS of stocks by summed R."""
+    import numpy as np
+
+    rs = [list(v) for v in stock_r.values() if v]
+    sums, counts = np.array([sum(v) for v in rs]), np.array([len(v) for v in rs])
+    if not len(rs):
+        return {"exp_r": 0.0, "p05_r": 0.0, "without_top_r": 0.0, "dropped": 0}
+    pick = np.random.default_rng(seed).integers(0, len(rs), size=(draws, len(rs)))
+    boot = sums[pick].sum(axis=1) / counts[pick].sum(axis=1)
+    k = min(len(rs) - 1, max(TOP_TRADES, round(TOP_STOCKS * len(rs))))
+    keep = np.argsort(sums)[:len(rs) - k]
+    return {"exp_r": float(sums.sum() / counts.sum()), "p05_r": round(float(np.percentile(boot, 5)), 3),
+            "without_top_r": round(float(sums[keep].sum() / max(1, counts[keep].sum())), 3), "dropped": k}
 
 
 def _kind_of(full: dict[str, Any]) -> str:
@@ -207,9 +240,20 @@ def batch_results() -> list[dict[str, Any]]:
         out.append({"id": j["job_id"], "spec": j["spec"], "name": j.get("name") or "", "tf": j.get("tf"),
                     "symbol": f"{j['universe']} · {j.get('done') or 0} stocks" + (", junk filter" if clean else ""),
                     "gates": d["gates"], "verdict": d.get("verdict"), "batch": True, "stocks": j.get("done") or 0,
-                    "mode": j.get("mode"), "summary": j.get("summary") or {},
+                    "mode": j.get("mode"), "summary": j.get("summary") or {}, "stock_r": _stock_r(j["job_id"]),
                     "stats": {"is": st.get("is") or {}, "oos": st.get("oos") or {},
                               "x2": {"expectancy_r": st.get("x2_expectancy_r")}}})
+    return out
+
+
+def _stock_r(job_id: str) -> dict[str, list[float]]:
+    """A batch's out-of-sample R values by stock, from its saved trades ({} for jobs saved without them)."""
+    from edgewise.backtest.batch import get_trades
+
+    out: dict[str, list[float]] = {}
+    for t in (get_trades(job_id) or {}).get("trades") or []:
+        if t.get("r") is not None:
+            out.setdefault(t["symbol"], []).append(float(t["r"]))
     return out
 
 
@@ -304,9 +348,10 @@ _RULES = """\
 | F | Out-of-sample expectancy is zero or negative, or the verdict is reject |
 
 **Caps (2026-11-25), so an average cannot hide a weak typical trade:**
-- *Carried by a few stocks* (stock batch): under half of the stocks with trades are positive, or the median stock is at or
-  below 0R. Capped at C. Example: IDX 52-Week High Hold v3 on All IDX, pooled +0.56R but 38% of stocks positive and
-  the median stock −0.49R.
+- *Carried by a few stocks* (stock batch, rule of 2026-11-28): resampling whole stocks 2,000 times puts the pooled
+  out-of-sample expectancy at or below 0R at the 5th percentile, or leaving out the best 5% of stocks (at least 3)
+  does. Capped at C. The rule before it (half the stocks positive and a positive median stock) measured the win rate
+  on IDX, where most stocks trade once out of sample; it still applies to batches saved without their trades.
 - *Depends on its best 3 trades* (single test): the other out-of-sample trades net 0R or less. Capped at C.
 - *Wins too small for the kind*: the average winning trade is under Rassam's minimum net gain, +10% for a swing, +3% for
   an intraday trade (held up to 3 weeks), +100% for a bagger. Capped at B.
@@ -320,8 +365,9 @@ after seeing results is selection, not a test. A rerun of the same universe repl
 Tuned runs of the same spec file count as results of that strategy. The score runs 0 to 100 and only orders
 strategies inside a letter: out-of-sample expectancy 25 (full at 0.5R), profit factor 15 (1 to 2), drawdown 15
 (40% to 10%), out-of-sample to in-sample ratio 10 (0 to 1), expectancy at 2x costs 10 (full at 0.15R), trade count 10
-(full at the gate minimum), robustness 15 (stock batch: 30% to 70% of stocks positive; single test: the share of net R
-left without the best 3 trades, 0 to 70%; half marks when there are too few trades to say)."""
+(full at the gate minimum), robustness 15 (stock batch: the pooled expectancy kept without the best 5% of stocks,
+0 to 70%; single test: the share of net R left without the best 3 trades, 0 to 70%; half marks when there are too few
+trades to say)."""
 
 
 def write_note(grades: list[dict[str, Any]] | None = None) -> Path:

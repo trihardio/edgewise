@@ -32,7 +32,7 @@ def snapshot(dirs: list[str]) -> dict[Path, float]:
 
 
 def run(cmd: list[str]) -> None:
-    r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True,
+    r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, check=False,
                        env={"PYTHONPATH": str(ROOT / "src"), **__import__("os").environ})
     out = (r.stdout + r.stderr).strip().splitlines()
     print("   " + "\n   ".join(out[-6:]) if out else "   ok")

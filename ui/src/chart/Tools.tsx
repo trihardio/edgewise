@@ -7,13 +7,15 @@ import { setState } from '../lib/store'
 import { DrawingBar } from './DrawingBar'
 import { EmojiPicker } from './EmojiPicker'
 import { DrawingDialog } from './DrawingDialog'
-import { clearDrawings, draw, setMagnetMode, setTool, toggleHidden, toggleLocked, toggleMagnet, toggleStay, type Tool } from './drawings'
+import { clearDrawings, draw, restoreTv, setMagnetMode, setTool, toggleHidden, toggleLocked, toggleMagnet, toggleStay, type Tool } from './drawings'
 import { fav, toggleFav } from './FavBar'
 import {
   FavStarIcon, FlyoutIcon, HideIcon, LockIcon, MagnetIcon, StarIcon, StayIcon, StrongMagnetIcon, TrashIcon, ZoomInIcon,
 } from './icons'
 import { Menu } from './Menu'
+import { HIDE_MODES, NO_RANGES, prefs, rangeKey, setIndAllOff, setRanges, type HideMode } from './prefs'
 import { chartHandle, toast } from './state'
+import { useStore } from '../lib/store'
 import {
   ABCD, BRUSH, CHANNEL, CIRCLE, CROSS, CYCLIC, CYPHER, ELLIOTT5, ELLIOTTABC, ELLIOTTTRI, ELLIOTTWXY, ELLIOTTWXYXZ, FIB, HLINE, HRAY, HS, LONG,
   MEASURE, PATH, PRANGE, RANGE, RAY, RECT, SHORT, SINE, TEXT, THREEDRIVES, TIMECYCLES, TREND, TRIPATTERN, XABCD, INFOLINE, EXTENDED, TRENDANGLE,
@@ -154,6 +156,43 @@ function MagnetSlot() {
   )
 }
 
+// TradingView's eye in the drawing toolbar: what it hides is picked from the menu beside it, the button toggles that
+const HIDE_LABEL: Record<HideMode, string> = { drawings: 'drawings', indicators: 'indicators', all: 'all' }
+
+function HideSlot() {
+  const drawOff = draw.use((s) => s.hidden)
+  const indOff = prefs.use((p) => p.indAllOff)
+  const mode = prefs.use((p) => p.hideMode)
+  const isOn = (m: HideMode) => (m === 'drawings' ? drawOff : m === 'indicators' ? indOff : drawOff && indOff)
+  const apply = (m: HideMode, v: boolean) => {
+    if (m !== 'indicators' && draw.get().hidden !== v) toggleHidden()
+    if (m !== 'drawings') setIndAllOff(v)
+  }
+  const on = isOn(mode)
+  const label = `${on ? 'Show' : 'Hide'} ${HIDE_LABEL[mode]}`
+  return (
+    <div className="tl-slot">
+      <button type="button" className="tb-btn tl-btn" aria-pressed={on} onClick={() => apply(mode, !on)} aria-label={label}
+        title={tip(label, mode === 'drawings' ? '⌘⌥H' : undefined)}>
+        <HideIcon off={on} />
+      </button>
+      <Menu label="What the eye hides" caret={false} side="right" className="tl-more" trigger={<FlyoutIcon />}>
+        {(close) => (
+          <>
+            {HIDE_MODES.map((m) => (
+              <button key={m} type="button" role="menuitemradio" aria-checked={mode === m}
+                onClick={() => { prefs.set({ hideMode: m }); apply(m, !isOn(m)); close() }}>
+                <HideIcon off={isOn(m)} /><span>{isOn(m) ? 'Show' : 'Hide'} {HIDE_LABEL[m]}</span>
+              </button>
+            ))}
+            <p className="mi-note mute">Hidden indicators keep their settings, and each one's eye in the legend still works.</p>
+          </>
+        )}
+      </Menu>
+    </div>
+  )
+}
+
 const Toggle = ({ on, onClick, label, keys, icon }: { on: boolean; onClick: () => void; label: string; keys?: string; icon: ReactNode }) => (
   <button type="button" className="tb-btn tl-btn" aria-pressed={on} onClick={onClick} aria-label={label} title={tip(label, keys)}>{icon}</button>
 )
@@ -162,13 +201,15 @@ export function Tools() {
   const tool = draw.use((s) => s.tool)
   const stay = draw.use((s) => s.stay)
   const locked = draw.use((s) => s.locked)
-  const hidden = draw.use((s) => s.hidden)
+  const sym = useStore((s) => s.symbol)
+  const tvGone = draw.use((s) => !!s.tvGone[sym])
+  const key = rangeKey(sym, useStore((s) => s.tf)), ranges = prefs.use((p) => p.ranges[key]) ?? NO_RANGES
   const favOpen = fav.use((s) => s.open)
 
   const remove = (withPlan: boolean) => {
     const n = clearDrawings(withPlan)
     const what = `${n} drawing${n === 1 ? '' : 's'}`
-    toast(withPlan ? (n ? `Removed ${what} and the plan levels` : 'Plan levels cleared') : n ? `Removed ${what}` : 'No drawings to remove')
+    toast(withPlan ? `Removed ${what}, the TradingView copies and the plan levels` : `Removed ${what} and the TradingView copies`)
   }
 
   return (
@@ -195,14 +236,16 @@ export function Tools() {
       <MagnetSlot />
       <Toggle on={stay} onClick={toggleStay} label="Stay in drawing mode" icon={<StayIcon />} />
       <Toggle on={locked} onClick={toggleLocked} label={locked ? 'Unlock drawings' : 'Lock drawings'} icon={<LockIcon shut={locked} />} />
-      <Toggle on={hidden} onClick={toggleHidden} label={hidden ? 'Show drawings' : 'Hide drawings'} keys="⌘⌥H" icon={<HideIcon off={hidden} />} />
+      <HideSlot />
       <hr className="tl-sep" />
       <Menu label="Remove drawings" caret={false} side="right" className="tl-btn" trigger={<TrashIcon />}>
         {(close) => (
           <>
             <button type="button" role="menuitem" onClick={() => { remove(false); close() }}>Remove drawings</button>
             <button type="button" role="menuitem" onClick={() => { remove(true); close() }}>Remove drawings and the plan levels</button>
-            <p className="mi-note mute">Clearing the plan levels empties entry, stop and targets. The thesis and the rest of the plan stay.</p>
+            {ranges.length > 0 && <button type="button" role="menuitem" onClick={() => { setRanges(key, []); toast('Candle ranges removed'); close() }}>Remove this timeframe’s candle ranges ({ranges.length})</button>}
+            {tvGone && <button type="button" role="menuitem" onClick={() => { restoreTv(); toast('TradingView drawings are back'); close() }}>Bring back the TradingView drawings</button>}
+            <p className="mi-note mute">Also takes off the drawings copied from TradingView (your TradingView is not touched). Clearing the plan levels empties entry, stop and targets; the thesis stays.</p>
           </>
         )}
       </Menu>

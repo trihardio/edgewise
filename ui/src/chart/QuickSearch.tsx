@@ -37,6 +37,7 @@ function actions(meta: Meta, symbol: string): Action[] {
     { id: 'dlg-dfp', group: 'Settings', label: 'Delta Flow Profile settings…', run: () => setUi({ indDialog: 'dfp' }) },
     { id: 'dlg-vp', group: 'Settings', label: 'Volume Profile settings…', run: () => setUi({ indDialog: 'vp' }) },
     { id: 'dlg-smc', group: 'Settings', label: 'Smart Money Concepts settings…', run: () => setUi({ indDialog: 'smc' }) },
+    { id: 'dlg-structure', group: 'Settings', label: 'Structure map settings…', run: () => setUi({ indDialog: 'structure' }) },
     { id: 'tpl', group: 'Indicators', label: 'Save indicator template…', run: () => layouts.set({ ask: { kind: 'template', name: '' } }) },
     { id: 'alert', group: 'Alerts', label: 'Create alert…', run: () => openAlertDialog(symbol) },
     { id: 'alerts', group: 'Alerts', label: 'Alerts list', run: openAlertsPanel },

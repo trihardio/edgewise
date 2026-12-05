@@ -8,7 +8,7 @@ import { fmtPct, tone } from '../lib/format'
 // ── performance ────────────────────────────────────────────────────────────────────────
 export function PerfTiles({ rows }: { rows: { key: (typeof PERF_KEYS)[number]; ret: number | null }[] }) {
   return (
-    <div className="sd-perf">
+    <div className="sd-perf arrive-fade">
       {rows.map(({ key, ret }) => (
         <div key={key} className={'sd-tile ' + (ret == null ? '' : tone(ret))} data-flat={ret != null && Math.abs(ret) < 0.005}>
           <b className="num">{ret == null ? '—' : fmtPct(ret, 2)}</b>
@@ -43,7 +43,7 @@ export function SeasonalChart({ lines }: { lines: SeasonLine[] }) {
   }
   const now = lines[lines.length - 1]
   return (
-    <div className="sd-season">
+    <div className="sd-season arrive-fade">
       <ul className="sd-legend">
         {[...lines].reverse().map((l, k) => {
           const i = lines.length - 1 - k
@@ -65,9 +65,9 @@ export function SeasonalChart({ lines }: { lines: SeasonLine[] }) {
             opacity={i === lines.length - 1 ? 1 : 0.85} points={l.points.map(([d, v]) => `${x(d).toFixed(1)},${y(v).toFixed(1)}`).join(' ')} />
         ))}
         {hover != null && <line x1={x(hover)} x2={x(hover)} y1={PAD.t} y2={H - PAD.b} className="sd-cursor" />}
+        {hover != null && <text x={W - PAD.r} y={H - 3} textAnchor="end" className="sd-axis sd-hint">{dayLabel(hover)}</text>}
         {hover == null && now && <circle cx={x(now.points[now.points.length - 1][0])} cy={y(now.points[now.points.length - 1][1])} r={2.6} fill={colour(lines.length - 1)} />}
       </svg>
-      {hover != null && <p className="sd-hint mute">{dayLabel(hover)}</p>}
     </div>
   )
 }
@@ -86,7 +86,7 @@ export function EpsChart({ rows, currency }: { rows: SymbolDetailsData['eps']; c
   const y = (v: number) => 10 + (1 - (v - lo + span * 0.1) / (span * 1.2)) * 82
   const f = (v: number | null) => (v == null ? '—' : v.toFixed(2))
   return (
-    <div className="sd-eps">
+    <div className="sd-eps arrive-fade">
       <ul className="sd-legend">
         <li><i className="sd-dot" data-kind="beat" aria-hidden="true" />Reported</li>
         <li><i className="sd-dot" data-kind="est" aria-hidden="true" />Estimate</li>

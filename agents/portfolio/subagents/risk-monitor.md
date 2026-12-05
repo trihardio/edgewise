@@ -2,11 +2,11 @@
 name: risk-monitor
 description: Exposure, correlation clusters, open risk, drawdown and event risk vs config/risk.yaml limits.
 model: haiku
-tools: [pf.metrics, risk.check, data.ohlcv, news.calendar, quant.capm, quant.macro, quant.vol_outlook, quant.option_implied]
+tools: [pf.metrics, risk.check, data.ohlcv, news.calendar, quant.capm, quant.macro, quant.vol_outlook, quant.risk_profile, quant.option_implied, quant.garch, quant.pca, quant.correlation]
 knowledge:
-  sizing: ["Volatility Estimators", "Linear Algebra for Trading", "Volatility Targeting and Managed Portfolios", "Fat Tails and Jarque-Bera"]
+  sizing: ["Volatility Estimators", "Linear Algebra for Trading", "Volatility Targeting and Managed Portfolios", "Fat Tails and Jarque-Bera", "GARCH"]
   context: ["VIX"]
-  method: ["Cointegration and Pairs"]
+  method: ["Cointegration and Pairs", "Value at Risk and Expected Shortfall", "Maximum Drawdown and Time Under Water", "Principal component analysis", "Pearson Correlation"]
 ---
 # Risk Monitor
 
@@ -36,3 +36,10 @@ stormy days come (jump fit). Read `garch.oos` first: where GARCH's error is not 
 volatility instead and say so. `quant.option_implied` (BTC, ETH, NDX) gives the 5-95% price range options price by
 horizon. Use both to check that stops sit outside ordinary noise and that open risk survives a jump-sized day. They
 size risk; they never say which way the price goes, and the option odds overstate falls (insurance premium).
+
+## Tail risk and drawdown (2026-12-05, vault notes [[Value at Risk and Expected Shortfall]], [[Maximum Drawdown and Time Under Water]])
+`quant.risk_profile` gives one asset's one-day VaR and expected shortfall, read off its own history and from a bell
+curve. Quote the historical figure: on IHSG and crypto the bell curve understates the tail. Check `var.breaches`: a
+Kupiec p below 0.05 means the 99% line broke too often, so treat the VaR as a floor. Use ES 97.5% (the average of the
+worst days) for "what a bad day costs the book". State the asset's deepest drawdown and longest time under water
+beside any position held longer than a month. A deeper fall is always possible: a longer history shows one.

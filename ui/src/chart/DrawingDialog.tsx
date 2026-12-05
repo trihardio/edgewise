@@ -4,6 +4,7 @@
 // The position box edits the trade plan draft (entry, stop, target), the same values as dragging it. Nothing is sent.
 import { Pencil, X } from 'lucide-react'
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
+import { Select } from '../components/Select'
 import { priceDecimals } from '../lib/format'
 import { getState, setPlan, useStore } from '../lib/store'
 import { Dialog } from './Dialog'
@@ -45,9 +46,8 @@ const Check = ({ label, checked, onChange }: { label: string; checked: boolean; 
 )
 function Sel<T extends string | number>({ label, value, options, onChange }: { label: string; value: T; options: [T, string][]; onChange: (v: T) => void }) {
   return (
-    <select className="input dw-sel" aria-label={label} value={String(value)} onChange={(e) => onChange(options.find(([v]) => String(v) === e.target.value)![0])}>
-      {options.map(([v, l]) => <option key={String(v)} value={String(v)}>{l}</option>)}
-    </select>
+    <Select className="dw-sel" aria-label={label} value={String(value)} options={options.map(([v, l]) => ({ value: String(v), label: l }))}
+      onChange={(s) => onChange(options.find(([v]) => String(v) === s)![0])} />
   )
 }
 const Toggle = ({ label, on, onChange, children }: { label: string; on: boolean; onChange: (v: boolean) => void; children: ReactNode }) => (
@@ -132,7 +132,7 @@ function Shell({ title, onRename, tabs, tab, footLeft, children }: {
         {footLeft}
         <span className="dw-grow" />
         <button type="button" className="btn btn-quiet btn-sm" onClick={() => closeEditor(false)}>Cancel</button>
-        <button type="submit" className="btn btn-sm dw-ok">Ok</button>
+        <button type="submit" className="btn btn-primary btn-sm">Ok</button>
       </footer>
     </form>
   )
@@ -476,7 +476,7 @@ function CoordsTab({ d }: { d: Drawing }) {
 }
 
 /** TradingView's Visibility tab: per unit a checkbox and, where it has one, a from–to range. Our 1m…30m are Minutes, 1h…4h Hours. */
-function VisTab({ vis, onChange }: { vis: Vis | undefined; onChange: (v: Vis | undefined) => void }) {
+export function VisTab({ vis, onChange }: { vis: Vis | undefined; onChange: (v: Vis | undefined) => void }) {
   const put = (u: Unit, r: VisRule) => {
     const next: Vis = { ...vis, [u]: r }
     const plain = UNITS.every((x) => { const q = ruleOf(next, x), full = UNIT_RANGE[x]; return q.on && (!full || (q.min === full[0] && q.max === full[1])) })

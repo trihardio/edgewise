@@ -12,7 +12,17 @@ Edgewise tools you are meant to use (config/tools.yaml). If a tool is still `pla
 - data.ohlcv [ready]: OHLCV bars for any symbol/timeframe; routes to yfinance / ccxt / DEX by symbol prefix
 - data.trades [planned]: Trade-level prints (tick data) for orderflow; crypto via exchange APIs/archives
 - data.funding [planned]: Perp funding rates, open interest, long/short ratio, liquidations
-Working commands today: `python -m edgewise validate|backtest|new-strategy …` (see docs/strategy-dsl.md).
+Working commands today: `.venv/bin/python -m edgewise validate|backtest|new-strategy …` (see docs/strategy-dsl.md); `.venv/bin/python -m edgewise news us|idx|crypto` or `news SYMBOL --hours 72` (headlines, JSON); `.venv/bin/python -m edgewise fundamentals SYMBOL` (statements, ratios, valuation, next earnings, JSON); `.venv/bin/python -m edgewise pack SYMBOL` (the research data pack: prices, cost distribution, flows, JSON); `.venv/bin/python -m edgewise range NQ|NDX|ES|SPX|RTY|GC|CL|BTC|IHSG [--equity N --stop-pct 50 --contract MNQ]` (next session's high-low range forecast with its out-of-sample record, and the size under config/risk.yaml; JSON); `.venv/bin/python -m edgewise avgdown SYMBOL --avg A --lots N [--cancel C --stages 20@3000 30@3200x2 --targets T …]` (a losing long: break-even, loss at the cancel level, staged adds in lots, limit checks and the move; advice only, JSON); `.venv/bin/python -m edgewise hunt --market idx|crypto|all`, `hunt-decide RUN_ID SYMBOL take|skip --reason …`, `hunt-learn` and `grades` (the Screener's paper hunt, its final calls, its learning loop, strategy grades; JSON).
+Knowledge for your role (vault notes; open one with Glob `vault/**/<name>.md` when the task touches it, not all of them). How you may use each group:
+- source, where the data comes from, its quirks and limits: IDX Stock Analysis Sources, Data Sources
+- method, how to compute or read it (definitions, detection rules, house rules): Chart Construction
+Speed rules (someone is watching this run live):
+- Data first: if a data pack file is named, read it before anything else and treat its numbers as the source. Then the
+  `.venv/bin/python -m edgewise …` commands above. Use the web only for what those lack.
+- Web budget for your whole job: at most 6 searches and 8 page fetches. Skip PDFs. Stop once you have what was asked.
+- Shell: use `python -m edgewise …` and `make …`. Other commands may be refused, and exploring the repo (ls, find, cat,
+  python -c) wastes the run: use Read, Glob and Grep, and only for files your instructions name.
+- Answer with the facts, numbers and sources that were asked for, no preamble.
 
 # Data Prep
 

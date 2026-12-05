@@ -3,6 +3,7 @@
 import type { Candle } from '../api'
 import { alphaOf, isColor, waveLabel, WAVE_NAMES, withAlpha } from './drawstyle'
 import { fmtSpan } from './geometry'
+import { fitX } from './labelfit'
 import { paintVp, resolveSpan, volumeProfile } from './volprofile'
 
 export type Props = Record<string, unknown>
@@ -23,9 +24,19 @@ function stroke(ctx: Ctx, p: Props, c = ['linecolor', 'lineColor', 'color'], w =
   ctx.setLineDash(DASH[number(p, s, 0)] ?? [])
 }
 
+export { fitX }
+
+const fontFor = (size: number, pr?: Props) => `${pr?.italic === true ? 'italic ' : ''}${pr?.bold === true ? 'bold ' : ''}${FONT.replace('12px', `${size}px`)}`
+
+/** `label`, kept on the visible part of [L, R] (see fitX). */
+function labelIn(ctx: Ctx, text: string, col: string, x: number, y: number, size: number, align: CanvasTextAlign, L: number, R: number, W: number, pr?: Props) {
+  ctx.font = fontFor(size, pr)
+  label(ctx, text, col, fitX(x, align, ctx.measureText(text).width, L, R, W), y, size, align, pr)
+}
+
 function label(ctx: Ctx, text: string, col: string, x: number, y: number, size = 12, align: CanvasTextAlign = 'left', pr?: Props) {
   ctx.setLineDash([])
-  ctx.font = `${pr?.italic === true ? 'italic ' : ''}${pr?.bold === true ? 'bold ' : ''}${FONT.replace('12px', `${size}px`)}`
+  ctx.font = fontFor(size, pr)
   ctx.fillStyle = col
   ctx.textAlign = align
   ctx.textBaseline = 'middle'
@@ -157,12 +168,14 @@ export function paintShape(ctx: Ctx, s: ShapeLike, pt: PtFn, W: number, dec: num
       stroke(ctx, pr, ['color'], ['linewidth'], ['linestyle'])
       ctx.strokeRect(x0, y0, x1 - x0, y1 - y0)
       const size = number(pr, ['fontSize', 'fontsize'], 12)
-      if (text && pr.textRight === true) label(ctx, text, color(pr, 'textColor', 'textcolor'), Math.min(x1, W) - 6, y0 + 9, size, 'right') // Edgewise's zones: named at the pane's right edge, clear of the bars
+      // Edgewise's zones: named at the pane's right edge, clear of the bars; inside the top when the box is tall enough,
+      // else just above it (in a thin gap box the name used to sit on the box's edge line)
+      if (text && pr.textRight === true) labelIn(ctx, text, color(pr, 'textColor', 'textcolor'), Math.min(x1, W) - 6, y1 - y0 >= size + 6 ? y0 + 9 : y0 - size * 0.7 - 2, size, 'right', x0, x1, W)
       else if (text) { // TradingView's alignment: Left / Center / Right inside the box; Top above it, Middle in it, Bottom below it
         const L = Math.min(a.x, b.x), R = Math.max(a.x, b.x), h = pr.horzLabelsAlign // the box's own corners, not the pane edge: the text scrolls off with the box, as in TradingView
         const tx = h === 'left' ? L + 6 : h === 'right' ? R - 6 : (L + R) / 2
         const ty = pr.vertLabelsAlign === 'top' ? y0 - size * 0.7 - 3 : pr.vertLabelsAlign === 'bottom' ? y1 + size * 0.7 + 3 : (y0 + y1) / 2
-        label(ctx, text, color(pr, 'textColor', 'textcolor'), tx, ty, size, h === 'left' ? 'left' : h === 'right' ? 'right' : 'center')
+        labelIn(ctx, text, color(pr, 'textColor', 'textcolor'), tx, ty, size, h === 'left' ? 'left' : h === 'right' ? 'right' : 'center', x0, x1, W)
       }
       return
     }
@@ -225,9 +238,9 @@ export function paintShape(ctx: Ctx, s: ShapeLike, pt: PtFn, W: number, dec: num
         const col = color(pr, 'textcolor'), size = number(pr, ['fontsize'], 12)
         const pct = (price: number) => `${price >= entry ? '+' : '-'}${(Math.abs(price - entry) / entry * 100).toFixed(2)}%`
         const tP = entry + sgn * profitTicks * tick, sP = entry - sgn * stopTicks * tick
-        label(ctx, `Target ${tP.toFixed(dec)} (${pct(tP)})`, col, x0 + w / 2, yT + (yT < a.y ? 10 : -10), size, 'center')
-        label(ctx, `Stop ${sP.toFixed(dec)} (${pct(sP)})`, col, x0 + w / 2, yS + (yS < a.y ? 10 : -10), size, 'center')
-        if (stopTicks) label(ctx, `R:R ${(profitTicks / stopTicks).toFixed(2)}`, col, x0 + w / 2, a.y + (yS > a.y ? -9 : 9), size, 'center')
+        labelIn(ctx, `Target ${tP.toFixed(dec)} (${pct(tP)})`, col, x0 + w / 2, yT + (yT < a.y ? 10 : -10), size, 'center', x0, x1, W)
+        labelIn(ctx, `Stop ${sP.toFixed(dec)} (${pct(sP)})`, col, x0 + w / 2, yS + (yS < a.y ? 10 : -10), size, 'center', x0, x1, W)
+        if (stopTicks) labelIn(ctx, `R:R ${(profitTicks / stopTicks).toFixed(2)}`, col, x0 + w / 2, a.y + (yS > a.y ? -9 : 9), size, 'center', x0, x1, W)
       }
       return
     }

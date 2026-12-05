@@ -33,10 +33,10 @@ class EditError(ValueError):
         self.problems = problems
 
 
-def _names(skip: Path) -> dict[str, Path]:
+def _names(skip: Path | None = None) -> dict[str, Path]:
     out = {}
     for p in (ROOT / "strategies").rglob("*.yaml"):
-        if p.name.startswith("_") or p.resolve() == skip.resolve():
+        if p.name.startswith("_") or (skip is not None and p.resolve() == skip.resolve()):
             continue
         try:
             n = (yaml.safe_load(p.read_text(encoding="utf-8")) or {}).get("name")
@@ -132,14 +132,14 @@ def _name_of(path: Path) -> str:
         return path.stem
 
 
-def _blocked(spec: str, name: str) -> list[str]:
-    """Why this archived strategy cannot go back to its place now, or []."""
+def _blocked(spec: str, name: str, names: dict[str, Path] | None = None) -> list[str]:
+    """Why this archived strategy cannot go back to its place now, or []. `names`: `_names()` read once by the caller."""
     dest = (ROOT / spec).resolve()
     if not dest.is_relative_to((ROOT / "strategies").resolve()):
         return [f"{spec[:80]} is not inside strategies/."]
     if dest.exists():
         return [f"{spec} exists again: a newer file took its place. Rename or delete that one first."]
-    other = _names(dest).get(name.lower())
+    other = (_names(dest) if names is None else names).get(name.lower())  # dest does not exist here, so skipping it is moot
     if other is not None:
         return [f"Another strategy is now named \"{name}\" ({other.relative_to(ROOT).as_posix()}). Rename it first."]
     return []
@@ -148,6 +148,7 @@ def _blocked(spec: str, name: str) -> list[str]:
 def archive() -> list[dict[str, Any]]:
     """Deleted strategies still in the trash, newest first, each with `blocked`: why a restore would be refused now."""
     rows = []
+    names = _names()  # once: per archived file it re-read every strategy, 7.8 s for 83 files (2026-12-05)
     for e in _index():
         f = TRASH / e["file"] if e.get("file") else None
         if f is None or not f.is_file():
@@ -158,7 +159,7 @@ def archive() -> list[dict[str, Any]]:
         except ValueError:
             deleted_at = None
         rows.append({"spec": e["spec"], "file": f.name, "name": name, "deleted_at": deleted_at,
-                     "targets": len(e.get("targets") or []), "blocked": _blocked(e["spec"], name)})
+                     "targets": len(e.get("targets") or []), "blocked": _blocked(e["spec"], name, names)})
     return sorted(rows, key=lambda r: r["deleted_at"] or 0, reverse=True)
 
 

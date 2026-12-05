@@ -10,10 +10,10 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-data = ["pandas>=2", "numpy", "pyarrow", "duckdb", "httpx", "yfinance", "ccxt"]
+data = ["pandas>=2", "numpy", "pyarrow", "duckdb", "httpx", "yfinance", "ccxt", "beautifulsoup4", "lxml", "pypdfium2>=5", "lse-data==3.0.3"]
 backtest = ["backtesting", "scipy", "statsmodels", "matplotlib"]
 agents = ["claude-agent-sdk"]
-api = ["fastapi", "uvicorn[standard]"]
+api = ["fastapi", "uvicorn[standard]", "websockets>=12"]  # websockets: the Insider screen's live feeds (sync client)
 all = ["edgewise[data,backtest,agents,api]"]
 dev = ["pytest", "ruff"]
 
@@ -27,6 +27,10 @@ packages = ["src/edgewise"]
 [tool.ruff]
 line-length = 100
 target-version = "py311"
+# Finished research rounds are records of what was run: their holdout scripts pin each other's sha256 and log one look
+# per file hash, so a style fix would break the proof. They stay as written and out of the lint (2026-12-06).
+extend-exclude = ["scripts/research/crypto_round6", "scripts/research/crypto_round7", "scripts/research/round8",
+                  "scripts/research/round9", "scripts/research/pump_round1"]
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]

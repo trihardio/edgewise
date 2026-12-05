@@ -34,6 +34,7 @@ CALLS = [
     "in_fib_zone(0.5, 0.618, 5)", "golden_zone(5)", "fib75(5, 'down')", "poi_bull(3)", "poi_bear(3, 10)",
     "aoi_bull()", "aoi_bear()",
     # range-based volatility (ta/volatility.py)
+    "taker(4)", "zscore(taker(4), 50)",
     "parkinson_vol(20)", "gk_vol(20)", "rs_vol(20)", "gkyz_vol(20)", "yz_vol(20, 8760)",
     # candlesticks and trend lines (ta/candles.py, ta/lines.py)
     "candle('dark_cloud')", "candle('doji')", "candle('dragonfly_doji')", "candle('engulfing_bear')",
@@ -49,6 +50,12 @@ CALLS = [
     "breadth(50)", "vratio(close, 5, 120)", "autocorr(close, 60, 1)",
     # per-stock context (data/foreign.py; its timing has its own tests in test_foreign.py)
     "foreign_net(20)", "foreign_buy_days(20)",
+    # crypto market factor (strategies/expr.py _btc; its BTC-side timing has its own tests in test_btc_context.py)
+    "btc('close > sma(close, 50)')", "btc('rsi(close, 14)')",
+    # cross-sectional rank and perp funding (crypto round 2; real-source timing in test_xrank_funding.py)
+    "xrank('roc(close, 14)')", "funding(7)",
+    # perp premium and listing age (crypto round 7; real-source timing in test_basis_listing_age.py)
+    "basis(1)", "basis(1 / 24)", "listing_age()",
 ]
 
 
@@ -204,6 +211,18 @@ def test_oos_equity_leaves_out_a_trade_entered_in_sample():
     assert e_oos2.index[0] == idx[8] and e_is2.index[-1] == idx[7]
 
 
+def test_a_date_puts_every_trade_entered_from_it_out_of_sample():
+    """--oos-from: the cut is the date, not a share of the bars, so a coin whose trades sit early in its history still
+    gets out-of-sample trades; a date before the first bar leaves nothing in-sample."""
+    idx = pd.date_range("2024-01-01", periods=10, freq="D", tz="UTC")
+    equity = pd.Series([100.0] * 10, index=idx)
+    trades = pd.DataFrame({"entry_time": [idx[1], idx[3]], "exit_time": [idx[2], idx[4]], "pnl": [1.0, 1.0], "r": [1.0, 1.0]})
+    (t_is, _), (t_oos, _), cut = metrics.split_is_oos(trades, equity, "2024-01-03")
+    assert cut == idx[2] and list(t_is["entry_time"]) == [idx[1]] and list(t_oos["entry_time"]) == [idx[3]]
+    (t_is, _), (t_oos, e_oos), _ = metrics.split_is_oos(trades, equity, "2023-06-01")
+    assert t_is.empty and len(t_oos) == 2 and e_oos.index[0] == idx[0]
+
+
 def test_abcd_zone_fires_where_cd_equals_ab():
     """A 110 high, B 100 low, C 106 high (0.6 of AB), then a fall: the bullish D zone is 106 - 10 x (1.0..1.272) =
     93.28..96. It must fire only once price trades into that band, and only after C is a confirmed swing."""
@@ -226,3 +245,281 @@ def test_trades_carry_mfe_and_mae_in_r():
     assert (t["mfe_r"] >= -1e-9).all() and (t["mae_r"] <= 1e-9).all()
     stops = t[t["reason"] == "stop"]
     assert len(stops) == 0 or (stops["mae_r"] >= -1 - 1e-9).all()
+
+
+def test_crypto_trades_pay_funding_for_the_hours_they_are_held():
+    """Perpetuals pay funding every 8 hours. The engine charges `funding_pct_8h` of the position's notional per 8 hours
+    held, to longs and shorts alike (conservative: real funding often pays shorts), so a crypto result cannot leave
+    the cost out. Without the charge the same trades are unchanged."""
+    spec = load_spec("strategies/examples/ema-pullback.yaml")
+    df = synthetic("fund", "4h", n=1500)
+    free = engine.run(spec, df, "SYNTH:fund", costs=engine.Costs(0, 0, 0, 0)).trades
+    paid = engine.run(spec, df, "SYNTH:fund", costs=engine.Costs(0, 0, 0, 0, funding_pct_8h=0.01)).trades
+    assert len(free) == len(paid) > 5 and (free["funding"] == 0).all()
+    hours = (paid["exit_time"] - paid["entry_time"]).dt.total_seconds() / 3600
+    want = paid["entry"] * paid["qty"] * 0.0001 * hours / 8
+    d = np.where(paid["side"] == "long", 1, -1)
+    gross = d * (paid["exit"] - paid["entry"]) * paid["qty"]  # no fees or slippage here: only funding separates them
+    assert np.allclose(paid["funding"], want, rtol=1e-9) and np.allclose(paid["pnl"], gross - want, rtol=1e-9, atol=1e-9)
+    assert engine.Costs(0.1, 0.1, 2, 0, funding_pct_8h=0.01).scaled(2).funding_pct_8h == 0.02
+
+
+# ── exit.manage: partial take-profits, break-even, ATR trail (2026-11-28) ─────────────────────────────────────────
+def _run_up_then_back(**manage):
+    df = _toy(12)
+    df.loc[df.index[5], "close"] = 101                                     # signal on bar 5 → entry at bar 6 open
+    df.loc[df.index[6], ["open", "high", "low", "close"]] = [102, 103, 101, 102]
+    df.loc[df.index[7], ["open", "high", "low", "close"]] = [102, 109, 101.5, 108]   # reaches +1R (stop 5% away)
+    df.loc[df.index[8], ["open", "high", "low", "close"]] = [108, 108, 100, 100]     # falls back through entry
+    spec = _spec(rule="close > 100.5", manage=manage)
+    spec.exit["target"] = {"type": "none"}
+    return engine.run(spec, df, "SYNTH:t").trades.iloc[0]
+
+
+def test_partial_then_breakeven_keeps_half_a_r():
+    t = _run_up_then_back(partials=[{"at_r": 1, "pct": 50}], breakeven_at_r=1)
+    assert t["partials"] == 1
+    assert t["reason"] == "stop" and t["exit"] == pytest.approx(t["entry"])        # the rest left at break-even
+    assert t["r"] == pytest.approx(0.5, abs=1e-6)                                  # half the size took +1R
+
+
+def test_without_management_the_same_trade_loses():
+    t = _run_up_then_back()
+    assert t["partials"] == 0 and t["r"] < 0
+
+
+def test_breakeven_moves_only_from_the_next_bar():
+    # bar 7 reaches +1R and its low stays above the first stop: the stop is still the first one on bar 7
+    t = _run_up_then_back(breakeven_at_r=1)
+    assert t["exit_time"] == _toy(12).index[8]
+
+
+def test_lock_moves_the_stop_into_profit_from_the_next_bar():
+    t = _run_up_then_back(lock=[{"at_r": 1, "to_r": 0.5}])                         # SL+: +1R reached, +0.5R kept
+    assert t["reason"] == "stop" and t["r"] == pytest.approx(0.5, abs=1e-6)
+    assert t["exit_time"] == _toy(12).index[8]                                     # never on the bar that reached +1R
+    steps = _run_up_then_back(lock=[{"at_r": 1, "to_r": 0.5}, {"at_r": 3, "to_r": 2}])
+    assert steps["r"] == pytest.approx(0.5, abs=1e-6)                              # +3R never came: the first step holds
+    both = _run_up_then_back(partials=[{"at_r": 1, "pct": 50}], lock=[{"at_r": 1, "to_r": 0.5}])
+    assert both["partials"] == 1 and both["r"] == pytest.approx(0.75, abs=1e-6)    # half at +1R, half at +0.5R
+
+
+def test_take_early_closes_a_winner_at_the_next_open_only():
+    t = _run_up_then_back(take_early={"long": "close > 107", "min_r": 0.5})        # true on bar 7's close (+1.19R)
+    assert t["reason"] == "early_profit" and t["exit_time"] == _toy(12).index[8] and t["exit"] == pytest.approx(108)
+    assert _run_up_then_back(take_early={"long": "close > 107", "min_r": 2})["reason"] != "early_profit"
+    loser = _run_up_then_back(take_early={"long": "close < 1000", "min_r": 0.5})   # always true: waits for +0.5R
+    assert loser["exit_time"] == _toy(12).index[8]
+
+
+def test_managed_shorts_lock_and_take_early_mirror_longs():
+    df = _toy(12)
+    df.loc[df.index[5], "close"] = 99
+    df.loc[df.index[6], ["open", "high", "low", "close"]] = [98, 99, 97, 98]
+    df.loc[df.index[7], ["open", "high", "low", "close"]] = [98, 98.5, 91, 92]     # past +1R (stop 5% away)
+    df.loc[df.index[8], ["open", "high", "low", "close"]] = [92, 100, 92, 100]
+
+    def run(**manage):
+        spec = _spec(rule="close > 100.5", manage=manage)
+        spec.long, spec.short = None, Side(rules=["close < 99.5"], confluences=[], min_score=0.0)
+        spec.exit["target"] = {"type": "none"}
+        return engine.run(spec, df, "SYNTH:t").trades.iloc[0]
+    assert run(lock=[{"at_r": 1, "to_r": 0.5}])["r"] == pytest.approx(0.5, abs=1e-6)
+    early = run(take_early={"short": "close < 93", "min_r": 0.5})
+    assert early["side"] == "short" and early["reason"] == "early_profit" and early["exit"] == pytest.approx(92)
+
+
+@pytest.mark.parametrize("bad", [{"break_even": 1}, {"partials": [{"at_r": 1, "pct": 60}, {"at_r": 2, "pct": 60}]},
+                                 {"lock": [{"at_r": 1, "to_r": 1}]}, {"lock": [{"at_r": 1}]}, {"take_early": {"min_r": 1}}])
+def test_a_wrong_manage_block_is_refused(bad, tmp_path):
+    import yaml
+    d = yaml.safe_load(Path("strategies/examples/ema-pullback.yaml").read_text())
+    d["exit"]["manage"] = bad
+    f = tmp_path / "x.yaml"
+    f.write_text(yaml.safe_dump(d))
+    with pytest.raises(ValueError, match="exit.manage"):
+        load_spec(f)
+
+
+def test_taker_is_a_volume_weighted_share_and_nan_without_order_flow(df):
+    d = df[["open", "high", "low", "close", "volume"]].copy()
+    d.attrs["symbol"] = "BYBIT:SOLUSDT.P"
+    assert Evaluator(d).eval("taker(2)").isna().all()                      # no data: never a made-up value
+    assert not Evaluator(d).eval_bool("zscore(taker(4), 50) > 0.5").any()  # and a rule that needs it never fires
+    d["taker"], d["volume"] = 0.25, 1.0
+    d.iloc[10, d.columns.get_loc("taker")], d.iloc[10, d.columns.get_loc("volume")] = 1.0, 3.0
+    t = Evaluator(d).eval("taker(2)")
+    assert t.iloc[9] == pytest.approx(0.25) and t.iloc[10] == pytest.approx((0.25 + 3) / 4) and t.iloc[12] == pytest.approx(0.25)
+
+
+def test_perpetuals_pay_the_perp_fee_and_spot_keeps_the_spot_fee():
+    spec = load_spec("strategies/examples/ema-pullback.yaml")
+    fee = {}
+    for sym in ("BINANCE:SOLUSDT", "BINANCE:SOLUSDT.P", "BYBIT:SOLUSDT.P"):
+        spec.market, spec.symbols, spec.costs = "crypto", [sym], "market"
+        c = engine.Costs.from_spec(spec)
+        fee[sym] = (c.buy_fee_pct, c.sell_fee_pct, c.funding_pct_8h)
+    assert fee == {"BINANCE:SOLUSDT": (0.1, 0.1, 0.01), "BINANCE:SOLUSDT.P": (0.05, 0.05, 0.01),
+                   "BYBIT:SOLUSDT.P": (0.055, 0.055, 0.01)}
+
+
+def test_atr_trail_lifts_the_stop():
+    t = _run_up_then_back(trail={"length": 3, "mult": 1, "after_r": 0})
+    assert t["exit_stop"] > t["stop"]
+
+
+def test_exit_when_on_a_short_only_strategy_is_reported(tmp_path):
+    """The engine reads `exit_when` for longs only: crypto round 4's first two short tests ran without their exit rule."""
+    import yaml
+
+    from edgewise.strategies.spec import validate
+    d = {"name": "Short", "market": "crypto", "symbols": ["SYNTH:demo"], "timeframe": "1h", "long": None,
+         "short": {"rules": ["close < open"]}, "exit": {"stop": {"type": "percent", "value": 2}, "exit_when": "close > open"}}
+    path, df = tmp_path / "s.yaml", synthetic("demo", "1h")
+    path.write_text(yaml.safe_dump(d))
+    assert any("exit_short_when" in x for x in validate(load_spec(path), df))
+    d["exit"]["exit_short_when"] = d["exit"].pop("exit_when")
+    path.write_text(yaml.safe_dump(d))
+    assert validate(load_spec(path), df) == []
+
+
+# ── entry.limit: a sniper limit between the signal close and its stop (D-136) ─────────────────────────────────────
+def _limit_run(bars: dict[int, list[float]], at=0.5, within=3):
+    df = _toy(12)
+    df.loc[df.index[5], "close"] = 101                     # signal: stop 5.05 below at 95.95, target 2R = 111.1
+    for i, ohlc in bars.items():
+        df.loc[df.index[i], ["open", "high", "low", "close"]] = ohlc
+    spec = _spec(rule="close > 100.5")
+    spec.raw["entry"] = {"limit": {"at": at, "within_bars": within}}
+    return engine.run(spec, df, "SYNTH:t")
+
+
+def test_a_limit_fills_at_its_price_and_keeps_the_signals_stop_and_target():
+    res = _limit_run({6: [100, 101, 98, 99], 7: [99, 112, 99, 111]})
+    t = res.trades.iloc[0]
+    assert t["entry"] == pytest.approx(98.475) and t["stop"] == pytest.approx(95.95)
+    assert t["reason"] == "target" and t["r"] == pytest.approx(5.0)    # 12.625 won over 2.525 risked
+    assert res.meta["limit"]["filled"] == 1
+
+
+def test_the_limit_is_never_filled_by_the_signal_bar_itself():
+    res = _limit_run({5: [100, 101, 90, 101]})
+    assert res.trades.empty and res.meta["limit"]["expired"] == 1
+
+
+def test_no_target_on_the_fill_bar_its_high_may_have_come_first():
+    res = _limit_run({6: [100, 112, 98, 99]})
+    t = res.trades.iloc[0]
+    assert t["entry_time"] == _toy(12).index[6] and t["reason"] == "end_of_data"   # held, not sold at 112 on bar 6
+
+
+def test_the_stop_still_counts_on_the_fill_bar():
+    res = _limit_run({6: [100, 101, 95, 96]})
+    t = res.trades.iloc[0]
+    assert t["reason"] == "stop" and t["r"] == pytest.approx(-1.0)
+
+
+def test_an_unfilled_limit_expires_or_is_dropped_when_the_price_runs_to_the_target():
+    assert _limit_run({8: [100, 101, 98, 99]}, within=2).meta["limit"]["expired"] == 1
+    res = _limit_run({6: [100, 112, 99.5, 111]})
+    assert res.trades.empty and res.meta["limit"]["ran_to_target"] == 1
+
+
+# ── entry.stop: a buy stop above the signal bar's high (D-164) ─────────────────────────────────────────────────────
+def _stop_run(bars: dict[int, list[float]], within=2, symbol="SYNTH:t"):
+    df = _toy(12)
+    bars = {5: [100, 103, 99, 101], **bars}                # signal: high 103 = the order, stop distance 5.05, target 2R
+    for i, ohlc in bars.items():
+        df.loc[df.index[i], ["open", "high", "low", "close"]] = ohlc
+    spec = _spec(rule="close > 100.5")
+    spec.raw["entry"] = {"stop": {"within_bars": within}}
+    return engine.run(spec, df, symbol)
+
+
+def test_a_buy_stop_fills_at_the_signal_high_and_measures_stop_and_target_from_the_fill():
+    res = _stop_run({6: [100, 104, 99.5, 100], 7: [100, 114, 100, 100]})
+    t = res.trades.iloc[0]
+    assert t["entry"] == pytest.approx(103) and t["stop"] == pytest.approx(97.95)
+    assert t["reason"] == "target" and t["r"] == pytest.approx(2.0)
+    assert res.meta["stop"] == {"placed": 1, "filled": 1, "expired": 0, "gap_fills": 0}
+
+
+def test_a_buy_stop_fills_at_the_open_when_the_bar_gaps_above_it():
+    res = _stop_run({6: [105, 106, 104, 100]})
+    assert res.trades.iloc[0]["entry"] == pytest.approx(105) and res.meta["stop"]["gap_fills"] == 1
+
+
+def test_a_buy_stop_no_price_reaches_expires_and_makes_no_trade():
+    res = _stop_run({8: [100, 110, 99, 100]})              # bar 8 is after its 2 live bars (6 and 7)
+    assert res.trades.empty and res.meta["stop"]["expired"] == 1
+
+
+def test_the_stop_loss_counts_on_a_buy_stops_fill_bar_but_its_open_does_not():
+    t = _stop_run({6: [97, 104, 96.5, 100]}).trades.iloc[0]   # opened below the stop loss, before the fill
+    assert t["reason"] == "stop" and t["r"] == pytest.approx(-1.0)
+
+
+def test_an_idx_buy_stop_sits_one_tick_above_the_high():
+    bars = {6: [100, 103.5, 99.5, 100]}                    # reaches 103, not 103 + the 1-rupiah tick
+    assert not _stop_run(bars).trades.empty and _stop_run(bars, symbol="IDX:T").trades.empty
+
+
+def test_entry_stop_is_checked():
+    from edgewise.strategies.spec import check_entry
+
+    assert check_entry({"stop": {"within_bars": 2}}) == []
+    assert check_entry({"stop": {"within_bars": 0}}) != [] and check_entry({"stop": {"within_bars": 2, "at": 1}}) != []
+    assert check_entry({"stop": {"within_bars": 2}, "limit": {"at": 0.5, "within_bars": 3}}) != []
+
+
+# ── entry.confirm: a lower-timeframe confirmation after the signal closes ─────────────────────────────────────────
+def _confirm_run(ltf_bars: dict[int, list[float]], trig=99, within=8, rule_short=False):
+    """1h signal on bar 5 (close 101: signal stop 95.95, target 2R = 111.1); 15m bars, 4 per hour, flat at 100.
+    The trigger is true on the 15m bar(s) whose close equals `trig`."""
+    df = _toy(12)
+    df.loc[df.index[5], "close"] = 101
+    idx = pd.date_range(df.index[0], periods=48, freq="15min", tz="UTC")
+    ltf = pd.DataFrame({"open": 100.0, "high": 100.5, "low": 99.5, "close": 100.0, "volume": 1.0}, index=idx)
+    for k, ohlc in ltf_bars.items():
+        ltf.loc[ltf.index[k], ["open", "high", "low", "close"]] = ohlc
+    spec = _spec(rule="close > 100.5")
+    spec.raw["entry"] = {"confirm": {"tf": "15m", "within_bars": within, "trigger": f"close == {trig}",
+                                     "stop": "close - lowest(low, 2)"}}
+    return engine.run(spec, df, "SYNTH:t", ltf=ltf)
+
+
+def test_confirm_enters_at_the_next_lower_open_with_its_smaller_stop_and_the_signals_target():
+    # 15m bar 25 (06:15) closes at 99 = trigger; bar 26 opens at 99.2 -> entry; stop 99.2 - (99 - 98.5) = 98.7
+    res = _confirm_run({25: [100, 100.2, 98.5, 99], 26: [99.2, 100, 99, 99.5]})
+    t = res.trades.iloc[0]
+    assert t["entry"] == pytest.approx(99.2) and t["stop"] == pytest.approx(98.7)
+    assert t["target"] == pytest.approx(111.1) and t["entry_time"] == _toy(12).index[6]
+    assert res.meta["confirm"]["filled"] == 1
+
+
+def test_confirm_never_fills_on_a_trigger_before_the_signal_close():
+    """Causality: the trigger fires only on 15m bars inside the signal bar (05:00-05:45), never after its close."""
+    res = _confirm_run({21: [100, 100.2, 98.5, 99], 23: [100, 100.2, 98.5, 99]})
+    assert res.trades.empty and res.meta["confirm"]["expired"] == 1
+
+
+def test_confirm_fill_bar_counts_only_the_lower_bars_after_the_fill():
+    # a low of 97 at 06:00 (before the trigger) must not stop the trade whose stop is 98.7, set at 06:30
+    res = _confirm_run({24: [100, 100.2, 97, 100], 25: [100, 100.2, 98.5, 99], 26: [99.2, 100, 99, 99.5]})
+    assert res.trades.iloc[0]["reason"] == "end_of_data"
+
+
+def test_confirm_is_dropped_when_the_signals_stop_trades_first_or_it_expires():
+    res = _confirm_run({24: [100, 100.2, 95, 99]})               # under 95.95 before any trigger
+    assert res.trades.empty and res.meta["confirm"]["stopped_out"] == 1
+    res = _confirm_run({25: [100, 100.2, 98.5, 99]}, within=1)  # trigger on the 2nd bar, only 1 allowed
+    assert res.trades.empty and res.meta["confirm"]["expired"] == 1
+
+
+def test_confirm_spec_is_checked():
+    from edgewise.strategies.spec import check_entry
+    ok = {"confirm": {"tf": "1h", "within_bars": 24, "trigger": "bos_up(3)", "stop": "close - lowest(low, 12)"}}
+    assert check_entry(ok) == []
+    assert any("trigger_short" in x for x in check_entry(ok, short=True))
+    assert check_entry({"confirm": {"tf": "1h", "within_bars": 0, "trigger": "x", "stop": "y"}}) != []
+    assert check_entry({"confirm": ok["confirm"], "limit": {"at": 0.5, "within_bars": 3}}) != []

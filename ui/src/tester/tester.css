@@ -9,13 +9,15 @@
 .ts-new { gap: 4px; }
 .ts-strats { border-bottom: 1px solid var(--line-strong); flex: 3 1 0; min-height: 160px; overflow-y: auto; }
 .tests-row.ts-strat { grid-template-columns: minmax(0, 1fr) auto; }
+.ts-strat .tests-row-sym > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } /* one line under the name; the whole line is in the tooltip */
 .ts-strat .ts-grade { justify-self: end; }
 /* row actions (edit, delete): hidden until the row is hovered or focused, then laid over the grade badge */
 .ts-strat-rows li { position: relative; }
-.ts-strat-acts { position: absolute; top: 0; bottom: 1px; right: 0; display: none; align-items: center; gap: 2px; padding: 0 var(--s2) 0 var(--s4);
-  background: linear-gradient(to right, transparent, var(--hover) var(--s4)); }
-.ts-strat-rows li:hover .ts-strat-acts, .ts-strat-rows li:focus-within .ts-strat-acts { display: flex; }
-.ts-strat-rows li:hover .ts-grade, .ts-strat-rows li:focus-within .ts-grade { visibility: hidden; }
+.ts-strat-acts { position: absolute; top: 0; bottom: 1px; right: 0; display: flex; align-items: center; gap: 2px; padding: 0 var(--s2) 0 var(--s4);
+  background: linear-gradient(to right, transparent, var(--hover) var(--s4)); opacity: 0; pointer-events: none; transition: opacity var(--fast) var(--ease); }
+.ts-strat-rows li:hover .ts-strat-acts, .ts-strat-rows li:focus-within .ts-strat-acts { opacity: 1; pointer-events: auto; }
+.ts-strat .ts-grade { transition: opacity var(--fast) var(--ease); }
+.ts-strat-rows li:hover .ts-grade, .ts-strat-rows li:focus-within .ts-grade { opacity: 0; }
 .ts-strat-rows li:has(.ts-strat[aria-current='true']) .ts-strat-acts { background: linear-gradient(to right, transparent, var(--accent-wash) var(--s4)); }
 .ts-strat-acts .tb-icon { width: 28px; height: 28px; }
 .ts-arch { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s2); align-items: center; padding: 7px var(--s4); border-bottom: 1px solid var(--line); }
@@ -76,6 +78,7 @@
 .ts-build { padding: var(--s4); display: grid; gap: var(--s4); align-content: start; }
 .ts-build-form { display: grid; gap: var(--s3); max-width: 90ch; }
 .ts-build-form { counter-reset: step; }
+.ts-build-form-in { display: grid; gap: var(--s3); }
 .ts-step { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: var(--s3); align-items: start; }
 .ts-step:not(.ts-step-sub)::before {
   counter-increment: step; content: counter(step); width: 20px; height: 20px; display: grid; place-items: center; margin-top: 22px;
@@ -117,13 +120,14 @@
 .ts-seg legend { font-size: var(--text-xs); color: var(--mute); padding: 0 0 var(--s1); width: 100%; }
 .ts-seg button {
   height: 34px; padding: 0 var(--s3); border: 1px solid var(--line-strong); color: var(--text-2); background: var(--raised);
-  font-weight: 500; transition: background var(--fast) var(--ease), color var(--fast) var(--ease);
+  font-weight: 500; transition: background var(--fast) var(--ease), color var(--fast) var(--ease), border-color var(--fast) var(--ease), transform 120ms var(--ease);
 }
 .ts-seg button + button { border-left: 0; }
 .ts-seg button:first-of-type { border-radius: var(--radius) 0 0 var(--radius); }
 .ts-seg button:last-of-type { border-radius: 0 var(--radius) var(--radius) 0; }
 .ts-seg button:hover { background: var(--hover); color: var(--text-1); }
-.ts-seg button[aria-pressed='true'] { background: var(--text-1); color: var(--chart-bg); border-color: var(--text-1); }
+.ts-seg button[aria-pressed='true'] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.ts-seg button:disabled { color: var(--mute); cursor: not-allowed; }
 
 .ts-batch { display: grid; gap: var(--s3); }
 .ts-batch-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s3); }
@@ -133,10 +137,6 @@
 .ts-progress span { position: relative; display: block; text-align: center; font-size: var(--text-xs); line-height: 18px; }
 .ts-batch-sum { display: grid; gap: var(--s2); }
 .ts-batch-verdict { font-weight: 600; line-height: 1.5; }
-.ts-batch-sum dl { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
-.ts-batch-sum dl > div { display: grid; grid-template-rows: 1fr auto; padding: var(--s2) var(--s3); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.ts-batch-sum dt { font-size: var(--text-xs); color: var(--mute); }
-.ts-batch-sum dd { font-size: var(--text-lg); font-weight: 600; margin-top: 2px; }
 .ts-table-wrap { overflow-x: auto; border: 1px solid var(--line); }
 .ts-table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
 .ts-table th, .ts-table td { padding: 6px var(--s3); border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
@@ -154,7 +154,7 @@
 .bd-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--s3); }
 .bd-wide { grid-column: 1 / -1; }
 .bd-pair { display: grid; grid-template-columns: minmax(240px, 2fr) minmax(320px, 3fr); gap: var(--s3); align-items: start; }
-@media (max-width: 900px) { .bd-pair { grid-template-columns: 1fr; } .ts-batch-sum dl { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 900px) { .bd-pair { grid-template-columns: 1fr; } }
 .bd-card { margin: 0; padding: var(--s2) var(--s3); border: 1px solid var(--line); border-radius: var(--radius); min-width: 0; }
 .bd-card figcaption { font-size: var(--text-sm); margin-bottom: var(--s2); }
 .bd-card [data-sign='up'] { --sign: var(--up); }
@@ -218,9 +218,16 @@
 .sx-head .side-note { font-size: var(--text); line-height: 1.5; padding-bottom: var(--s2); }
 .sx-steps { list-style: none; padding: 0; }
 .sx-step { border-bottom: 1px solid var(--line); }
-.sx-step > .sx-sum, .sx-card > summary { padding: var(--s2) var(--s4) var(--s2) var(--s3); }
+.sx-step > .sx-sum, .sx-card > summary { padding: var(--s2) 34px var(--s2) var(--s3); } /* both keep the right 34px: the chevron's place, so the role words line up */
 .sx-card > summary { list-style: none; cursor: pointer; transition: background var(--fast) var(--ease); }
 .sx-card > summary::-webkit-details-marker { display: none; }
+.sx-card > summary { position: relative; }
+.sx-card > summary::after { /* the same chevron as the folds in base.css, at the right edge */
+  content: ''; position: absolute; right: var(--s4); top: 17px; width: 5px; height: 5px; border: solid var(--faint); border-width: 0 1.5px 1.5px 0;
+  rotate: 45deg; transition: rotate var(--fast) var(--ease), border-color var(--fast) var(--ease);
+}
+.sx-card[open] > summary::after { rotate: -135deg; top: 20px; }
+.sx-card > summary:hover::after { border-color: var(--text-1); }
 .sx-card > summary:hover { background: var(--hover); }
 .sx-card > summary:focus-visible { outline-offset: -2px; }
 .sx-card[open] > summary { background: var(--accent-wash); }
@@ -265,3 +272,13 @@
 .tests-row-sym .ts-kind { display: inline; margin-right: 6px; padding: 0 5px; border: 1px solid var(--line-strong); border-radius: var(--radius); font-size: var(--text-xs); font-weight: 500; color: var(--mute); vertical-align: 1px; }
 .tests-row-sym .ts-kind[data-kind='intraday'] { color: var(--ind-2); border-color: color-mix(in srgb, var(--ind-2) 50%, transparent); }
 .tests-row-sym .ts-kind[data-kind='bagger'] { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 50%, transparent); }
+
+/* ── Strategy Tester page (D-134): the lists now sit inside bordered panels that scroll as a whole ── */
+.tt-list > .ts-strats, .tt-saved-panel > .ts-saved { flex: none; min-height: 0; overflow: visible; border-bottom: 0; padding-bottom: var(--s2); }
+.tt-top .ts-card { max-height: 36vh; border-bottom: 0; padding: var(--s1) var(--s3) var(--s2); }
+.tt-top .ts-card-head h2 { font-size: var(--text-lg); }
+.tt-list .wl-group { text-transform: none; letter-spacing: 0; }
+/* the group chevron turns instead of swapping, in step with the fold under it */
+.tt-list .wl-group > svg { flex: none; transition: rotate var(--fast) var(--ease); }
+.tt-list .wl-group[aria-expanded='false'] > svg { rotate: -90deg; }
+.tt-list .wl-group:active { color: var(--text-1); }

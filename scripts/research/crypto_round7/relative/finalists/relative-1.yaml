@@ -1,0 +1,45 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# STRATEGY: Crypto Relative Strength Breakout vs ETH (round 7 R1) (crypto, long only, daily, swing), round 7 relative search, finalist 1
+# Built 2026-12-04 in crypto round 7, relative search (vault/30-Research/2026-12-04 Crypto strategies round 7, new sources.md).
+# Idea: a coin that makes a new 100-day high against ETH while it also closes within 3% of its own 20-day high is leading both
+# ways; buy it. The ETH ratio is a filter on a plain breakout: same R a trade on validation, a third of the trades.
+# NEEDS A NEW DSL INPUT: pair("ETHUSDT", "close") = ETHUSDT spot close of the same bar size, read at each bar's close from the
+# bar stamped at or before it (daily: the same date, no lookahead); NaN on every bar when the coin IS ETHUSDT and before ETH has
+# bars. Free public source: Binance spot klines (same as btc()).
+# Generated and tuned on 2017-08 to 2022-06 only; picked on 2022-08 to 2024-06 (never the 2024-07 on holdout).
+# Test universe: point-in-time top 250 coins by 30-day spot volume, delisted coins included.
+# Signals on bar CLOSE, fill at NEXT bar's OPEN.
+# ─────────────────────────────────────────────────────────────────────────────
+name: Crypto Relative Strength Breakout vs ETH (round 7 R1)
+summary: >-
+  Binance coins on the daily chart, long only. Buy after a close where the coin's price in ETH is at its highest of the last 100
+  days and the coin itself closes within 3% of its 20-day high, with the close in the upper half of the day's range.
+  Stop 4 ATR under the entry, target 2R. Exit when the ETH ratio drops 20% under its 50-day high, or after 30 days.
+spec_note: "[[Crypto Relative Value]]"
+status: idea   # round 7 relative search, frozen before any holdout look
+kind: swing
+market: crypto
+crypto_tier: alts
+symbols: [BINANCE:BTCUSDT, BINANCE:ETHUSDT, BINANCE:SOLUSDT]
+timeframe: 1d
+start: 2018-01-01
+end: null
+long:
+  rules:
+    - "(close / pair(\"ETHUSDT\", \"close\")) / highest(close / pair(\"ETHUSDT\", \"close\"), 100) - 1 > -0.0005"
+    - "close / highest(high, 20) - 1 > -0.03"
+  confluences:
+    min_score: 1
+    items:
+      - {name: "C1", when: "(close - low) / (high - low) > 0.5", weight: 1}
+short: null
+exit:
+  stop:   {type: atr, length: 14, mult: 4.0}
+  target: {type: rr, value: 2.0}
+  exit_when: "(close / pair(\"ETHUSDT\", \"close\")) / highest(close / pair(\"ETHUSDT\", \"close\"), 50) - 1 < -0.2"
+  time_stop_bars: 30
+risk:
+  initial_equity: 10000
+  risk_per_trade_pct: 1.0
+  max_position_pct: 20
+costs: market

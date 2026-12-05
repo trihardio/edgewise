@@ -103,3 +103,10 @@ Bybit / Binance / OKX public API checks (2026-11-25); TradingView open-source li
 descriptions); Glassnode Research "Pressure Points: Liquidation Heatmaps & Market Bias"; Elliptic on leverage and
 cascades; LuxAlgo "Liquidation Clusters"; arXiv 2608.03616 (cascade branching); Garcia Seuma preprint via CryptoSlate.
 Search date 2026-11-25.
+
+
+## 2026-12-05 evidence review: cascades in the literature
+Liquidation cascades are forced margin closes, not resting stop orders. Preprints on the 10 October 2025 event and on seven perpetual-futures cascades
+(arXiv 2602.15182, 2512.01112, 2607.27070) and the stop-clustering evidence from FX (Osler 2003, 2005) are summarised in [[Liquidity Sweep]], section
+2026-12-05. None of it shows that a stop placed beyond a liquidation level earns more. Early-warning signals were found to differ from event to event
+(Garcia Seuma, arXiv 2607.27070, abstract title only).

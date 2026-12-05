@@ -7,7 +7,7 @@ import { DeskMarkdown } from '../components/DeskMarkdown'
 import { Activity, StepList } from './Activity'
 import { ResearchPackView } from '../research/ResearchPack'
 import { parseAnswer } from './answer'
-import { BarChart, Checklist, LevelsChart, MetricTiles, ScoreCard, VerdictChip } from './ReportVisuals'
+import { BarChart, CaseCard, Checklist, GradeCard, LevelsChart, MetricTiles, ScoreCard, Timeline, ValuationChart, VerdictChip } from './ReportVisuals'
 import { fmtDuration, useElapsed, type Run } from './runs'
 import { Sprite } from './Sprite'
 import './report.css'
@@ -34,11 +34,13 @@ function CopyButton({ text }: { text: string }) {
 /** A finished run's answer: verdict and headline (unless the caller draws them), the research pack, tiles, charts and
  * checklist from the ```edgewise block, then the written answer as Markdown. The Desk report and the Strategy Tester
  * both draw answers with this, so a bot's answer reads the same everywhere. */
-/** `pack: false` leaves the research pack out where the page already shows it (Brief → Stock analysis → Technical). */
-export function AnswerView({ run, lead = true, pack = true }: { run: Run; lead?: boolean; pack?: boolean }) {
+/** `pack: false` leaves the research pack out where the page already shows it (Brief → Stock analysis → Technical).
+ * `fold` closes the written answer under its graphics (Brief → Stock analysis: "way too much text", 2026-12-04). */
+export function AnswerView({ run, lead = true, pack = true, fold = false }: { run: Run; lead?: boolean; pack?: boolean; fold?: boolean }) {
   const parsed = useMemo(() => (run.result ? parseAnswer(run.result) : null), [run.result])
   if (!parsed) return null
   const r = parsed.report
+  const text = parsed.body ? <DeskMarkdown source={parsed.body} /> : <p className="mute">The bot returned an empty answer.</p>
   // the research pack (numbers from code) leads a Research Analyst answer; older answers only named the chart symbol
   const packSymbol = r?.research?.symbol ?? (run.bot === 'research' ? r?.chart?.symbol : undefined)
   return (
@@ -52,19 +54,30 @@ export function AnswerView({ run, lead = true, pack = true }: { run: Run; lead?:
       {pack && packSymbol && <ResearchPackView symbol={packSymbol} />}
       {r && r.metrics.length > 0 && <MetricTiles metrics={r.metrics} />}
       {r?.chart && <LevelsChart symbol={r.chart.symbol} tf={r.chart.tf} levels={r.chart.levels} />}
-      {r && (r.bars.length > 0 || r.scores || r.checks.length > 0) && (
+      {r?.cases && <CaseCard cases={r.cases} />}
+      {r?.valuation && <ValuationChart v={r.valuation} />}
+      {r && (r.grades || r.bars.length > 0 || r.scores || r.checks.length > 0 || r.timeline) && (
         <div className="rep-grid">
+          {r.grades && <GradeCard grades={r.grades} />}
           {r.bars.map((b, i) => <BarChart key={i} bars={b} />)}
           {r.scores && <ScoreCard scores={r.scores} />}
           {r.checks.length > 0 && <Checklist checks={r.checks} />}
+          {r.timeline && <Timeline items={r.timeline} />}
         </div>
       )}
       {parsed.problem && <p className="rep-problem mute" role="note">{parsed.problem} The written answer is below.</p>}
       {!r && !parsed.problem && <p className="rep-problem mute" role="note">This answer came without chart data, so only the written answer is shown.</p>}
-      <section className="rep-text" aria-label="Written answer">
-        <h3 className="label">Written answer</h3>
-        {parsed.body ? <DeskMarkdown source={parsed.body} /> : <p className="mute">The bot returned an empty answer.</p>}
-      </section>
+      {fold ? (
+        <details className="rep-card sa-more">
+          <summary>Written answer <span className="mute num">{parsed.body.split(/\s+/).filter(Boolean).length} words</span></summary>
+          <section className="rep-text" aria-label="Written answer">{text}</section>
+        </details>
+      ) : (
+        <section className="rep-text" aria-label="Written answer">
+          <h3 className="label">Written answer</h3>
+          {text}
+        </section>
+      )}
     </>
   )
 }
@@ -107,15 +120,15 @@ export function Report({ run, bot, avatar, onClose }: { run: Run; bot?: Bot; ava
           <div className="desk-error" role="alert">
             <p className="selectable">{run.error}</p>
             <p className="mute">{run.hint}</p>
-            {run.steps.length > 0 && <details className="rep-steps"><summary>What the bot did before it stopped · {run.steps.length} steps</summary><StepList steps={run.steps} /></details>}
+            {run.steps.length > 0 && <details className="rep-steps more"><summary>What the bot did before it stopped · {run.steps.length} steps</summary><StepList steps={run.steps} /></details>}
           </div>
         )}
 
         {run.status === 'done' && parsed && (
-          <>
+          <div className="rep-done arrive-fade">
             <AnswerView run={run} lead={false} />
-            {run.steps.length > 0 && <details className="rep-steps"><summary>What the bot did · {run.steps.length} step{run.steps.length === 1 ? '' : 's'}</summary><StepList steps={run.steps} /></details>}
-          </>
+            {run.steps.length > 0 && <details className="rep-steps more"><summary>What the bot did · {run.steps.length} step{run.steps.length === 1 ? '' : 's'}</summary><StepList steps={run.steps} /></details>}
+          </div>
         )}
       </div>
     </div>

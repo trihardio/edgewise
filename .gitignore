@@ -28,6 +28,12 @@ data/results/
 # the Screener's paper journal, learned weights and run files (a personal trading record)
 data/screener/
 data/briefs/
+data/crypto-briefs/
+data/crypto-forecasts.csv
+# Insider screen (D-167): label packs (make onchain-labels), drop-in and learned labels, recorded moves
+data/onchain/
+# paper forward-test day files and loss reviews (a personal trading record; Rassam, 2026-12-06 release)
+data/forwardtest/
 *.html
 !ui/**/*.html
 !docs/*.html

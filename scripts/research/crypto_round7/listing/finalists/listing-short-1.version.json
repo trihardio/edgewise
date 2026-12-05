@@ -1,0 +1,29 @@
+{
+ "id": "-1-11-12967-3",
+ "v": {
+  "side": -1,
+  "clock": "spot",
+  "a": 10,
+  "w": 14,
+  "trig": "lower_close",
+  "stop": [
+   "swing",
+   5,
+   0.0
+  ],
+  "hold": 60,
+  "tgt": [
+   "rr",
+   2
+  ],
+  "man": {
+   "partials": [
+    {
+     "at_r": 1,
+     "pct": 50
+    }
+   ],
+   "breakeven_at_r": 1
+  }
+ }
+}

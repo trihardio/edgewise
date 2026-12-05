@@ -9,6 +9,8 @@ import type {
   SeriesType, Time,
 } from 'lightweight-charts'
 import type { Candle } from '../api'
+import type { Vis } from './drawstyle'
+import { xOfLogical } from './geometry.ts'
 
 export interface VpColors { up: string; down: string; vaUp: string; vaDown: string; poc: string }
 export interface VpOpts {
@@ -20,17 +22,27 @@ export interface VpOpts {
   pocLabel: boolean
   width: number       // % of the range's pixel width taken by the longest row
   colors: VpColors
+  // TradingView's Style tab: switches off a kind of drawing whatever the inputs say
+  boxes: boolean
+  labels: boolean
+  lines: boolean
+  statusInputs: boolean // the numbers after the name in the chart legend
+  vis?: Vis           // the timeframes it shows on; absent: all
 }
-// Numbers: Rassam's TradingView screenshot. Colours, width and the range box: TradingView's own defaults for this tool
-// (VbPFixed@tv-volumebyprice metainfo, read from TradingView Desktop 2026-11-27): up #2962ff and down #fbc02d at 75%
-// transparency outside the value area and 30% inside, POC #f44336 width 2, rows 30% of the box wide, box #37a6ef at 94%.
+// Numbers and switches: Rassam's TradingView screenshots of 2026-11-29. Colours: matched to them by eye (TradingView's
+// palette: red, and blue and orange at 70% inside the value area and 25% outside). Width and the range box: TradingView's own defaults for this tool
+// (VbPFixed@tv-volumebyprice metainfo, read from TradingView Desktop 2026-11-27): rows 30% of the box
+// wide, box #37a6ef at 94% transparency.
 export const VP_DEFAULTS: VpOpts = {
   on: false, bars: 150, rows: 24, va: 70, pocWidth: 2, pocLabel: true, width: 30,
   colors: {
-    up: 'rgba(41,98,255,0.25)', down: 'rgba(251,192,45,0.25)',
-    vaUp: 'rgba(41,98,255,0.7)', vaDown: 'rgba(251,192,45,0.7)', poc: '#f44336',
+    up: 'rgba(41, 98, 255, 0.25)', down: 'rgba(255, 152, 0, 0.25)',
+    vaUp: 'rgba(41, 98, 255, 0.7)', vaDown: 'rgba(255, 152, 0, 0.7)', poc: '#FF0000',
   },
+  boxes: true, labels: true, lines: true, statusInputs: true,
 }
+export const VP_LABEL_BARS = 15 // the POC label sits this many bars past the last candle (placed by eye)
+const LABEL = { bg: '#2962FF', ink: '#131722' }
 const BOX_BG = 'rgba(55,166,239,0.06)' // TradingView's histBoxBg behind the picked range
 export const VP_LIMITS = { bars: [2, 5000], rows: [2, 400], va: [10, 100], pocWidth: [1, 6], width: [5, 100] } as const
 
@@ -109,14 +121,14 @@ export function resolveSpan(candles: Candle[], from: number, to: number): Span |
   return first <= last ? { from: first, to: last } : null
 }
 
-/** Paints the profile from the range's left edge, under the candles. Reads the candles at paint time. */
+/** Paints a profile from each range's left edge, under the candles. Reads the candles at paint time. */
 export class VolumeProfilePrimitive implements ISeriesPrimitive<Time> {
   private chart: IChartApi | null = null
   private series: ISeriesApi<SeriesType> | null = null
   private request: (() => void) | null = null
   private opts: VpOpts = VP_DEFAULTS
-  private range: { from: number; to: number } | null = null
-  private memo: { candles: Candle[]; key: string; profile: VProfile | null } | null = null
+  private ranges: { from: number; to: number }[] = []
+  private memo: { candles: Candle[]; byKey: Map<string, VProfile | null> } | null = null
   private readonly candles: () => Candle[]
   private readonly view: IPrimitivePaneView
 
@@ -130,41 +142,48 @@ export class VolumeProfilePrimitive implements ISeriesPrimitive<Time> {
   updateAllViews() {}
   paneViews() { return [this.view] }
 
-  /** `range`: unix seconds of the first and last bar (Candle.t); null = the last `opts.bars` bars. */
-  set(opts: VpOpts, range: { from: number; to: number } | null) { this.opts = opts; this.range = range; this.request?.() }
+  /** `ranges`: unix seconds of each one's first and last bar (Candle.t); none = the last `opts.bars` bars. */
+  set(opts: VpOpts, ranges: { from: number; to: number }[]) { this.opts = opts; this.ranges = ranges; this.request?.() }
 
-  private profile(): VProfile | null {
+  /** Dragging one range works out only that one again; a range with no loaded bar is skipped. */
+  private profiles(): VProfile[] {
     const c = this.candles(), o = this.opts
-    const span = this.range ? resolveSpan(c, this.range.from, this.range.to) : { from: Math.max(0, c.length - o.bars), to: c.length - 1 }
-    const key = `${span?.from}|${span?.to}|${o.rows}|${o.va}`
-    if (this.memo?.candles !== c || this.memo.key !== key) this.memo = { candles: c, key, profile: span ? volumeProfile(c, span, o.rows, o.va) : null }
-    return this.memo.profile
+    const spans = this.ranges.length ? this.ranges.flatMap((r) => resolveSpan(c, r.from, r.to) ?? []) : [{ from: Math.max(0, c.length - o.bars), to: c.length - 1 }]
+    const old = this.memo?.candles === c ? this.memo.byKey : null, byKey = new Map<string, VProfile | null>()
+    for (const span of spans) {
+      const key = `${span.from}|${span.to}|${o.rows}|${o.va}`, known = old?.get(key)
+      byKey.set(key, known !== undefined ? known : volumeProfile(c, span, o.rows, o.va))
+    }
+    this.memo = { candles: c, byKey }
+    return [...byKey.values()].filter((p) => p !== null)
   }
 
   private paint(target: Parameters<IPrimitivePaneRenderer['draw']>[0]) {
     const chart = this.chart, series = this.series, o = this.opts
     if (!chart || !series || !o.on) return
-    const p = this.profile()
-    if (!p) return
     const ts = chart.timeScale(), col = o.colors
-    const x0 = ts.logicalToCoordinate(p.from as Logical), x1 = ts.logicalToCoordinate(p.to as Logical)
-    if (x0 === null || x1 === null || !(x1 > x0)) return
-    target.useMediaCoordinateSpace(({ context: ctx }) => {
-      paintVp(ctx, p, x0, x1, (price) => series.priceToCoordinate(price), { width: o.width, pocWidth: o.pocWidth, pocLabel: o.pocLabel, colors: col, box: true }, (v) => series.priceFormatter().format(v))
-    })
+    target.useMediaCoordinateSpace(({ context: ctx, mediaSize: { width: W } }) => { for (const p of this.profiles()) {
+      const x0 = ts.logicalToCoordinate(p.from as Logical), x1 = ts.logicalToCoordinate(p.to as Logical)
+      if (x0 === null || x1 === null || !(x1 > x0)) continue
+      // with several ranges each POC line and its label stay inside their own range, or they would all pile up on the right
+      const one = this.ranges.length < 2, callout = one ? xOfLogical(ts, this.candles().length - 1 + VP_LABEL_BARS) ?? undefined : undefined
+      paintVp(ctx, p, x0, x1, (price) => series.priceToCoordinate(price),
+        { width: o.width, pocWidth: o.pocWidth, pocLabel: o.pocLabel && o.labels, colors: col, box: o.boxes, rows: o.boxes, line: o.lines, lineTo: one ? W : undefined, callout }, (v) => series.priceFormatter().format(v))
+    } })
   }
 }
 
 /** Paints a profile from x0 (rows grow right, the longest `width` % of x1 - x0), the POC line to x1. Shared by the
- * indicator above and the fixed range / anchored volume profile drawings (paint.ts). */
+ * indicator above and the fixed range / anchored volume profile drawings (paint.ts). Only the indicator sends the last
+ * four: `rows` and `line` false hide them, `lineTo` runs the POC line further, `callout` puts the label there (x). */
 export function paintVp(ctx: CanvasRenderingContext2D, p: VProfile, x0: number, x1: number, yOf: (price: number) => number | null,
-  o: { width: number; pocWidth: number; pocLabel: boolean; colors: VpColors; box: boolean }, fmt: (v: number) => string) {
+  o: { width: number; pocWidth: number; pocLabel: boolean; colors: VpColors; box: boolean; rows?: boolean; line?: boolean; lineTo?: number; callout?: number }, fmt: (v: number) => string) {
   const col = o.colors, full = (x1 - x0) * o.width / 100
   ctx.save()
   ctx.setLineDash([])
   const yt = yOf(p.lo + p.up.length * p.step), yl = yOf(p.lo)
   if (o.box && yt !== null && yl !== null) { ctx.fillStyle = BOX_BG; ctx.fillRect(x0, Math.min(yt, yl), x1 - x0, Math.abs(yl - yt)) }
-  for (let r = 0; r < p.up.length; r++) {
+  for (let r = 0; o.rows !== false && r < p.up.length; r++) {
     const u = p.up[r], d = p.down[r]
     if (u + d <= 0) continue
     const ya = yOf(p.lo + (r + 1) * p.step), yb = yOf(p.lo + r * p.step)
@@ -181,10 +200,22 @@ export function paintVp(ctx: CanvasRenderingContext2D, p: VProfile, x0: number, 
   const price = p.lo + (p.poc + 0.5) * p.step, y = yOf(price)
   if (y !== null) {
     const yy = Math.round(y) + (o.pocWidth % 2 ? 0.5 : 0)
-    ctx.strokeStyle = col.poc
-    ctx.lineWidth = o.pocWidth
-    ctx.beginPath(); ctx.moveTo(x0, yy); ctx.lineTo(x1, yy); ctx.stroke()
-    if (o.pocLabel) {
+    if (o.line !== false) {
+      ctx.strokeStyle = col.poc
+      ctx.lineWidth = o.pocWidth
+      ctx.beginPath(); ctx.moveTo(x0, yy); ctx.lineTo(o.lineTo ?? x1, yy); ctx.stroke()
+    }
+    if (o.pocLabel && o.callout !== undefined) { // TradingView's "label down": a box over the line, pointing at it
+      const text = `POC: ${fmt(price)}`, x = o.callout, bottom = yy - 8
+      ctx.font = '12px system-ui, sans-serif'
+      const w = ctx.measureText(text).width + 16
+      ctx.fillStyle = LABEL.bg
+      ctx.beginPath(); ctx.roundRect(x - w / 2, bottom - 24, w, 24, 3); ctx.fill()
+      ctx.beginPath(); ctx.moveTo(x - 8, bottom); ctx.lineTo(x + 8, bottom); ctx.lineTo(x, yy); ctx.fill()
+      ctx.fillStyle = LABEL.ink
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle'
+      ctx.fillText(text, x, bottom - 12)
+    } else if (o.pocLabel) {
       ctx.fillStyle = col.poc
       ctx.font = '11px system-ui, sans-serif'
       ctx.textAlign = 'right'; ctx.textBaseline = 'bottom'

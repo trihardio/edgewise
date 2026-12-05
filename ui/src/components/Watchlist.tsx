@@ -1,13 +1,13 @@
 // The watchlist panel: symbols grouped by market with last price, change and change %. Selecting a row sets store.symbol.
 // The selected symbol's details sit under it (components/SymbolDetails.tsx).
-import { ChevronDown, ChevronRight, Plus, X } from 'lucide-react'
+import { ChevronDown, Plus, X } from 'lucide-react'
 import { useEffect, useRef } from 'react'
 import type { Meta, Query, Quote } from '../api'
 import { prefs, toggleGroup } from '../chart/prefs'
 import { prefetchCandles, removeSymbol, venueOf, type WatchGroup } from '../chart/state'
 import { fmtPct, fmtPrice, fmtSigned, priceDecimals, tickerOf, tone } from '../lib/format'
 import { setState, useStore } from '../lib/store'
-import { Skeleton } from './ui'
+import { Collapse, Skeleton } from './ui'
 
 export function Watchlist({ meta, groups, quotes }: { meta: Meta; groups: WatchGroup[]; quotes: Query<{ quotes: Quote[] }> }) {
   const symbol = useStore((s) => s.symbol)
@@ -26,7 +26,15 @@ export function Watchlist({ meta, groups, quotes }: { meta: Meta; groups: WatchG
     if (i >= 0) [syms[i - 1], syms[i + 1]].forEach((s) => s && prefetchCandles(s, tf))
     const el = list.current
     const on = el?.querySelector<HTMLButtonElement>('[aria-current="true"]')
+    const was = el?.scrollTop
     on?.scrollIntoView({ block: 'nearest' }) // the selected row stays visible when the details block squeezes the list
+    if (el && el.scrollTop !== was) { // only when that scroll moved the list: a click on a visible row must not shift it
+      // the pinned group header covers the list's top; a row it cuts in half scrolls wholly out from under it (a selected one wholly into view)
+      const top = el.getBoundingClientRect().top
+      const pinned = Math.max(top, ...[...el.querySelectorAll('.wl-group')].map((h) => h.getBoundingClientRect()).filter((r) => r.top <= top + 1).map((r) => r.bottom))
+      const cut = [...el.querySelectorAll<HTMLElement>('.wl-row')].find((r) => { const b = r.getBoundingClientRect(); return b.top < pinned - 0.5 && b.bottom > pinned + 0.5 })
+      if (cut) el.scrollTop += cut === on?.closest('.wl-row') ? cut.getBoundingClientRect().top - pinned : cut.getBoundingClientRect().bottom - pinned
+    }
     if (el && el.contains(document.activeElement) && document.activeElement?.classList.contains('wl-pick')) on?.focus()
   }, [symbol, tf, orderKey])
 
@@ -55,10 +63,10 @@ export function Watchlist({ meta, groups, quotes }: { meta: Meta; groups: WatchG
           return (
             <section key={g.label} aria-label={g.label}>
               <button type="button" className="wl-group" aria-expanded={!shut} onClick={() => toggleGroup(g.label)}>
-                {shut ? <ChevronRight size={14} strokeWidth={1.8} aria-hidden="true" /> : <ChevronDown size={14} strokeWidth={1.8} aria-hidden="true" />}
+                <ChevronDown size={14} strokeWidth={1.8} aria-hidden="true" />{/* turns to point right when the group is shut (chart.css) */}
                 {g.label}
               </button>
-              {!shut && (
+              <Collapse open={!shut}>
                 <ul>
                   {g.rows.map(({ symbol: s, removable }) => {
                     const q = bySymbol.get(s)
@@ -95,7 +103,7 @@ export function Watchlist({ meta, groups, quotes }: { meta: Meta; groups: WatchG
                     )
                   })}
                 </ul>
-              )}
+              </Collapse>
             </section>
           )
         })}

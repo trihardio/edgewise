@@ -81,3 +81,38 @@ What we learned (v3):
 - Demo account +42.1% → +46.3% (drawdown 10.5% → 15.2%); out-of-sample expectancy 0.570R → 0.630R on 246 → 242 trades; win rate 31.7% → 31.8%; grade C → C.
 - Failed gates: none. Stocks with a positive result: 36.7% (the cap at C lifts at 50% with a positive median stock).
 - Candidate only: found in-sample by a research agent, looked at out of sample at most twice, then run once as an official batch. No forward test yet.
+
+## Round 6: long window and a clean holdout (2026-11-28)
+Source: [[2026-11-28 IDX strategies round 6, long window]]. Alt v3 unchanged on the 2009-2017 holdout: 476 trades, +0.25R, PF 1.44, win 38.2%, demo
++29.5% (DD 14.6%); 2015-2017 alone +0.16R, PF 1.30. Holdout batch C, whole-window batch A (82.8). It holds up, but below
+52-Week v8 on every window, and it is the same family.
+
+Not kept: no 60-session cap (design demo +183% → +135%). The sector gate (top 3 of 11 IDX-IC sectors by 126-session return)
+raised the design demo to +512% but kept 31% of the trades, so the pre-declared trade rule rejected it before any holdout
+look; it is an open question for Rassam.
+
+## Alt v4: a buy stop above the signal bar's high (2026-12-05, round 8)
+`strategies/idx-52w-high-hold-alt-v4.yaml` = Alt v3 with one change: a buy stop one tick above the signal bar's high,
+live for 2 sessions, instead of the next open. Evidence: [[2026-12-05 Strategies round 8, new sources and
+structure]], section 5.
+- **Design (2018-2026):** account +378% against +152%, drawdown 14.3% against 17.4%, 483 trades against 662, win
+  rate 36.4% against 34.1%, +0.980R against +0.799R. It keeps its pass with one extra tick on every fill (+337%).
+- **Holdout, one look, 2015-2017:** account +23.5% against +14.4%, win rate 45.3% against 36.0%, +0.321R against
+  +0.159R, 86 trades against 125, drawdown 7.2% against 7.9%.
+- **Official batch, 2009-2026** (job `c8c83c5493ce`): 257 out-of-sample trades, +0.666R, PF 2.03, win rate 32.7%,
+  6 of 6 gates, demo +154.9% with a 9.4% drawdown (Alt v3: +96.0%, 17.7%, and it hit the 15% halt), app grade
+  A (87.0) against A (82.8).
+- **Context:** two other rules tripled Alt v3 on 2018-2026 and failed 2015-2017 (the confirmed-trades rule, D-162,
+  and the sector gate, round 8 section 1). This one held on the unseen years.
+- **Status:** `backtesting`.
+
+### Live since 2026-12-05 (D-165): Alt v4 takes the forward test
+
+- Rassam: "wire it". Alt v4 is `forward-testing`; Alt v3 is `retired` as superseded (not a failure).
+- An Alt v4 setup is a paper stop order one tick above the signal bar's high, live for 2 trading days, then dropped
+  unfilled. Details and limits: [[Decision Log]] D-165.
+
+## Concepts used (linked 2026-12-05)
+From the rules' DSL calls, joined to the concept library (`config/concepts.yaml`, `python -m edgewise concepts`).
+- `strategies/idx-52w-high-hold-alt-v3.yaml`: [[Time-Series Momentum]] · [[High-Volume Return Premium]] · [[Volatility Estimators]] · [[52-Week High Anchoring]]
+- `strategies/idx-52w-high-hold-alt-v4.yaml`: [[Time-Series Momentum]] · [[High-Volume Return Premium]] · [[Volatility Estimators]] · [[52-Week High Anchoring]]

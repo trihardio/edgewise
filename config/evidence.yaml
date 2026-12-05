@@ -1,0 +1,251 @@
+# What the vault's concept notes say was measured, one row per result (2026-12-05, D-169).
+#
+# Read by src/edgewise/research/concepts.py: the analysis pages' Concepts section, the concept audit
+# (`python -m edgewise concepts`, part of `make check`) and the bots' research.stock / research.coin packs.
+#
+#   note      the concept note (vault/10-Strategies/Concepts/<note>.md) the result belongs to
+#   market    idx | crypto | us | forex | commodity: where it was measured. Nothing carries to another market.
+#   verdict   holds | fails | mixed | untested
+#               holds     the note reports the effect in sample and out of sample (or as a measured fact)
+#               fails     tested, and no edge after costs or out of sample
+#               mixed     inconclusive, or it holds in one form and fails in another
+#               untested  the note says it was not measured here
+#   quote     the note's own words. tests/test_concepts.py fails if the quote is not in the note, word for word
+#             (bold markers and line breaks aside), so a verdict cannot drift from what was written down.
+#   in        the vault note that holds the quote, when the concept note only points to it ("Measured on IDX: see …")
+#   basis     measured (default: Lemma's own data) | literature (published work the note read; nothing run here)
+#   concepts  ids in config/concepts.yaml this result is about. Link one only when the result tests the same claim as
+#             the concept's reading: a linked "fails" flags every running strategy that uses the concept.
+#             Several rows for one concept and market: all the same verdict gives that verdict (untested rows aside),
+#             otherwise mixed.
+#
+# Notes with no row state no result for a market: maths and tools (Itô's Lemma, Kelly Criterion, Volatility
+# Estimators, Stochastic Models…), one-day descriptions (VWAP, Volume Profile, Market Profile), data notes
+# (Special Situations, Market Data Levels) and drafts with no test (Absorption, Exhaustion, Inducement…).
+
+evidence:
+  # ---- technical concepts the DSL can read ------------------------------------------------------------------------
+  - {note: "52-Week High Anchoring", market: idx, verdict: holds, concepts: [high-52w],
+     quote: "v4, All IDX out-of-sample 423 trades: +0.41R, PF 1.65"}
+  - {note: "52-Week High Anchoring", market: idx, verdict: fails, concepts: [high-52w],
+     in: "2026-11-27 Quant anomalies on IDX",
+     quote: "IS near-high quintile +2.75% at 60 sessions (t 2.1). OOS +0.12% (t 0.1). Fails OOS."}
+  - {note: "Market Breadth", market: idx, verdict: holds, concepts: [breadth],
+     quote: "gain the most when breadth is high and lose the most when it is low"}
+  - {note: "High-Volume Return Premium", market: idx, verdict: fails, concepts: [relative-volume],
+     quote: "breakouts of 5 to 40 sessions with a volume spike lost after IDX costs"}
+  - {note: "High-Volume Return Premium", market: idx, verdict: holds, concepts: [relative-volume],
+     in: "2026-11-27 Quant anomalies on IDX",
+     quote: "The high-volume quintile beats the universe by +0.33% (t 1.9) IS and +0.31% (t 1.9) OOS"}
+  - {note: "Candlestick Patterns", market: idx, verdict: fails, concepts: [candlestick],
+     quote: "No bullish pattern beat its comparison on IDX daily."}
+  - {note: "Candlestick Patterns", market: crypto, verdict: fails, concepts: [candlestick],
+     quote: "BTC 4h shows nothing"}
+  - {note: "Fibonacci Retracement", market: crypto, verdict: fails, concepts: [fibonacci],
+     quote: "pullbacks do not stop at Fibonacci levels more often than at nearby ratios"}
+  - {note: "Liquidity Sweep", market: crypto, verdict: fails, concepts: [liquidity-sweep],
+     quote: "every sweep strategy so far graded D or F"}
+  - {note: "Liquidity Sweep", market: idx, verdict: fails, concepts: [liquidity-sweep],
+     in: "2026-11-26 Why known setups fail on IDX",
+     quote: "AB=CD, harmonic zones and liquidity sweeps lose at every horizon in-sample before any filter."}
+  - {note: "Harmonic Patterns", market: idx, verdict: fails, concepts: [harmonic],
+     quote: "An effect that is there in one period and gone in the next is not something to trade."}
+  - {note: "Harmonic Patterns", market: idx, verdict: fails, concepts: [harmonic, abcd],
+     in: "2026-11-26 Why known setups fail on IDX",
+     quote: "AB=CD, harmonic zones and liquidity sweeps lose at every horizon in-sample before any filter."}
+  - {note: "Harmonic Patterns", market: crypto, verdict: untested, concepts: [harmonic, abcd],
+     quote: "On BTC the samples are too small to say anything"}
+  - {note: "Mean Reversion Extremes", market: crypto, verdict: untested, concepts: [zscore],
+     quote: "Not measured yet on BTC 15m-4h."}
+  - {note: "Elliott Wave", market: idx, verdict: mixed, concepts: [elliott-wave3],
+     quote: "On the 2009-2017 holdout v8 and v10 lose in the clean years 2015-2017 (-0.12R and -0.07R), and v11 grades C on one look at 2024-2026 (+0.72R, 228 trades)."}
+  - {note: "Elliott Wave", market: idx, verdict: fails, concepts: [elliott-abc],
+     quote: "Elliott ABC v2 lost 11.5% on the demo account over the 2009-2017 holdout, grade F, and was rejected."}
+  - {note: "Elliott Wave", market: crypto, verdict: fails, concepts: [elliott-wave3],
+     quote: "On point-in-time coin lists with delisted coins, Elliott Wave 3 lost 44% on the demo account over the full 4h history, grade F, and was rejected."}
+  - {note: "Elliott Wave", market: us, verdict: fails, concepts: [elliott-wave3],
+     quote: "On the Nasdaq-100 the first batch grades F: 347 out-of-sample trades, +0.086R, demo +6.8%"}
+
+  # ---- chart reading, not in the concept library --------------------------------------------------------------------
+  - {note: "Breakout Entry Timing and Failed Breakouts", market: idx, verdict: holds,
+     quote: "win rate up 6 to 11 points on all four"}
+  - {note: "Support and Resistance", market: idx, verdict: fails,
+     quote: "It has not shown a tradable edge on daily IDX bars in Edgewise's tests."}
+  - {note: "Trend Line", market: idx, verdict: fails,
+     quote: "said nothing about the next 5 or 10 sessions"}
+  - {note: "Pivot Points", market: idx, verdict: fails,
+     quote: "The classical pivot formula does not mark a price where reversals are more likely"}
+  - {note: "Pivot Points", market: crypto, verdict: fails,
+     quote: "The classical pivot formula does not mark a price where reversals are more likely"}
+  - {note: "EMA 200 Rejection", market: idx, verdict: mixed,
+     quote: 'the "only above the 200-bar average" filter showed no edge there'}
+  - {note: "EMA 200 Rejection", market: crypto, verdict: untested,
+     quote: "Unmeasured on crypto."}
+  - {note: "Stochastic Oscillator", market: idx, verdict: fails,
+     quote: "Verdict: no edge shown for stochastic crosses in oversold."}
+  - {note: "Stochastic Oscillator", market: crypto, verdict: fails,
+     quote: "Verdict: no edge shown for stochastic crosses in oversold."}
+  - {note: "Stochastic Oscillator", market: us, verdict: fails,
+     quote: "Verdict: no edge shown for stochastic crosses in oversold."}
+  - {note: "Stochastic RSI", market: idx, verdict: fails,
+     quote: "None of the seven is the declared StochRSI cross at 20."}
+  - {note: "Stochastic RSI", market: crypto, verdict: fails,
+     quote: "None of the seven is the declared StochRSI cross at 20."}
+  - {note: "Stochastic RSI", market: us, verdict: fails,
+     quote: "None of the seven is the declared StochRSI cross at 20."}
+  - {note: "Chart Patterns", market: us, verdict: mixed, basis: literature,
+     quote: "little or no support for the profitability of a stand-alone trading strategy"}
+  - {note: "Power of Three", market: crypto, verdict: fails,
+     quote: "the shape is not an edge by itself"}
+  - {note: "HVN and LVN", market: crypto, verdict: fails,
+     quote: 'Treat it as "no effect".'}
+  - {note: "Liquidation Heatmap", market: crypto, verdict: mixed,
+     quote: "Hypothesis, not an edge"}
+
+  # ---- entries, stops, exits, adding ---------------------------------------------------------------------------------
+  - {note: "Averaging Down", market: idx, verdict: fails,
+     quote: "an add trailed other liquid stocks bought the same day in all 27 tests, blind or after a reclaim"}
+  - {note: "Averaging Down", market: crypto, verdict: fails,
+     quote: "no add rule beat the same-day market and healthy breadth was again the worst case"}
+  - {note: "Averaging Down", market: us, verdict: untested,
+     quote: "so its strong add results are not usable"}
+  - {note: "Scale-In and Stop on Close", market: idx, verdict: fails,
+     quote: "a close stop is worse than a touch stop by 0.72 pp per trade in sample"}
+  - {note: "Stop-Loss Placement and Width", market: idx, verdict: fails, basis: literature,
+     quote: "Nothing found supports a smaller stop as a way to earn more per trade"}
+  - {note: "Profit Taking and Exit Types", market: idx, verdict: mixed, basis: literature,
+     quote: "Partial profits should be expected to lift win rate and lower expectancy"}
+  - {note: "Volatility Targeting and Managed Portfolios", market: idx, verdict: fails,
+     in: "2026-11-27 Quant anomalies on IDX",
+     quote: "Under the 1% ceiling the scaling only shrinks trades."}
+  - {note: "Bagger Readiness Score", market: idx, verdict: untested,
+     quote: "Two stocks are an anecdote, not a test."}
+
+  # ---- anomalies and factors -------------------------------------------------------------------------------------------
+  - {note: "Short-Term Reversal", market: idx, verdict: fails,
+     in: "2026-11-27 Quant anomalies on IDX",
+     quote: "IDX losers keep losing."}
+  - {note: "Time-Series Momentum", market: idx, verdict: holds,
+     in: "2026-11-27 Quant anomalies on IDX",
+     quote: "OOS expectancy rose in all five strategies, with 25-30% fewer trades."}
+  - {note: "Time-Series Momentum", market: idx, verdict: fails,
+     in: "2026-11-27 Quant anomalies on IDX",
+     quote: "IHSG momentum is no confluence."}
+  - {note: "Cross-Sectional Momentum", market: idx, verdict: mixed,
+     quote: "Verdict: inconclusive, not a tested edge."}
+  - {note: "Cross-Sectional Momentum", market: us, verdict: mixed,
+     quote: "Verdict: inconclusive, not a tested edge."}
+  - {note: "MAX Effect (Lottery Stocks)", market: idx, verdict: fails,
+     in: "2026-11-27 Quant anomalies on IDX",
+     quote: "IS agrees with Bali et al.: high MAX lags by -0.83% over 20 sessions (t -2.0). OOS flips to +1.20% (t 1.3). Fails OOS."}
+  - {note: "Idiosyncratic Volatility Puzzle", market: idx, verdict: fails,
+     in: "2026-11-27 Quant anomalies on IDX",
+     quote: "IS high IVOL lags at 60 sessions (-2.18%, t -1.8). OOS flips (+1.57%, t 0.6). Fails."}
+  - {note: "Amihud Illiquidity", market: idx, verdict: fails,
+     in: "2026-11-27 Quant anomalies on IDX",
+     quote: "no illiquidity premium inside the liquid set"}
+  - {note: "Turn-of-the-Month Effect", market: idx, verdict: fails,
+     in: "2026-11-27 Quant anomalies on IDX",
+     quote: "Turn of the month and weekday: fails."}
+  - {note: "Low-Beta Anomaly", market: idx, verdict: mixed,
+     quote: "Verdict: no edge. Neither confirms nor refutes the published anomaly"}
+  - {note: "Low-Beta Anomaly", market: us, verdict: mixed,
+     quote: "Verdict: no edge. Neither confirms nor refutes the published anomaly"}
+  - {note: "Low-Beta Anomaly", market: crypto, verdict: mixed,
+     quote: "beta to BTC works as downside leverage, not upside leverage."}
+  - {note: "CAPM and Beta", market: idx, verdict: mixed,
+     quote: "no edge, inconclusive"}
+  - {note: "CAPM and Beta", market: us, verdict: mixed,
+     quote: "no edge, inconclusive"}
+  - {note: "Factor Models", market: idx, verdict: untested,
+     quote: "No factor regression was run."}
+  - {note: "Factor Models", market: us, verdict: untested,
+     quote: "No factor regression was run."}
+  - {note: "Index Rebalancing Effect", market: idx, verdict: untested,
+     quote: "scout only, 2018 on, nothing built"}
+
+  # ---- time-series tests ---------------------------------------------------------------------------------------------
+  - {note: "Random Walk", market: idx, verdict: holds,
+     quote: "So IDX is close to a random walk after volatility scaling, with a trending minority among liquid stocks."}
+  - {note: "Autocorrelation and Ljung-Box", market: idx, verdict: fails,
+     in: "2026-11-27 Time-series tests on IDX",
+     quote: "Yesterday's return does not predict today's in any tradable way."}
+  - {note: "Variance Ratio and Hurst", market: idx, verdict: fails,
+     in: "2026-11-27 Time-series tests on IDX",
+     quote: "Variance ratios say random walk for most liquid stocks and for the IHSG."}
+  - {note: "Cointegration and Pairs", market: idx, verdict: fails,
+     in: "2026-11-27 Time-series tests on IDX",
+     quote: "Pairs do not work on IDX."}
+  - {note: "Statistical Arbitrage", market: idx, verdict: fails,
+     quote: "IDX: fails and has no short leg."}
+  - {note: "Statistical Arbitrage", market: crypto, verdict: fails,
+     quote: "Crypto, one leg: failed in round 7."}
+  - {note: "Statistical Arbitrage", market: crypto, verdict: fails,
+     quote: "Crypto, two legs: failed in round 9"}
+  - {note: "Merger Arbitrage", market: idx, verdict: mixed,
+     quote: "Tendering at the offer won 29 of 29 at a median +1.6% over 42 days"}
+  - {note: "Deflated Sharpe Ratio and Backtest Overfitting", market: idx, verdict: fails,
+     in: "2026-11-27 Quant anomalies on IDX",
+     quote: "no strategy reaches DSR 0.95 once the trials actually run are counted (26 to 67)."}
+  - {note: "Linear Algebra for Trading", market: crypto, verdict: holds,
+     quote: "a watchlist of these 8 coins is roughly one trade"}
+  - {note: "Range Forecast", market: idx, verdict: holds,
+     quote: "The range model still works on it (18.1%)"}
+  - {note: "Range Forecast", market: us, verdict: holds,
+     quote: "Every gain is significant"}
+  - {note: "Range Forecast", market: crypto, verdict: holds,
+     quote: "Every gain is significant"}
+  - {note: "Range Forecast", market: commodity, verdict: holds,
+     quote: "Every gain is significant"}
+  - {note: "Regime Switching Models", market: idx, verdict: untested, basis: literature,
+     quote: "None gives a trading result net of costs."}
+
+  # ---- macro, options, sector ------------------------------------------------------------------------------------------
+  - {note: "Sector Contribution", market: idx, verdict: fails,
+     quote: "Sector return today does not predict the IHSG next day or week"}
+  - {note: "Dollar and Emerging Markets", market: idx, verdict: fails,
+     quote: "no interval excludes zero, the OOS signs are mixed"}
+  - {note: "Dollar and Emerging Markets", market: crypto, verdict: fails,
+     quote: "A trend in a bull market is not a dollar effect."}
+  - {note: "VIX", market: idx, verdict: fails,
+     quote: "no rebound edge"}
+  - {note: "VIX", market: us, verdict: mixed,
+     quote: "The VIX describes the recent past better than it forecasts."}
+  - {note: "VIX Term Structure", market: us, verdict: mixed,
+     quote: "no demonstrated edge in term structure or VVIX"}
+  - {note: "Put-Call Ratio", market: us, verdict: fails,
+     quote: "no tradable edge found in the daily put/call ratio for SPY or QQQ."}
+  - {note: "Options Flow", market: us, verdict: mixed,
+     quote: "no filter demonstrably improves long entries"}
+  - {note: "Options Flow", market: crypto, verdict: fails,
+     quote: "Direction after DVOL extremes: no edge at 1, 3, 7 days."}
+  - {note: "Max Pain", market: us, verdict: untested,
+     quote: "untested here and not supported by a source found"}
+  - {note: "Gamma Exposure (GEX)", market: us, verdict: mixed, basis: literature,
+     quote: "none of the sources found publishes a validation of them"}
+  - {note: "Yield Curve", market: us, verdict: fails,
+     quote: "16 cells in all, none supported"}
+  - {note: "Liquidity and Credit", market: us, verdict: mixed,
+     quote: "The OOS values are higher than IS, so OOS is not a clean confirmation of anything."}
+  - {note: "Liquidity and Credit", market: crypto, verdict: mixed,
+     quote: "The OOS values are higher than IS, so OOS is not a clean confirmation of anything."}
+  - {note: "Real Yields and Gold", market: commodity, verdict: mixed,
+     quote: "The sign matches theory in both periods, which is a hint and not a result."}
+
+  # ---- fundamentals ----------------------------------------------------------------------------------------------------
+  - {note: "Earnings Surprise and Drift", market: us, verdict: fails,
+     quote: "This is not a standalone edge."}
+  - {note: "Valuation Ratios", market: idx, verdict: untested,
+     quote: "IDX has no free point-in-time filings feed."}
+  - {note: "Valuation Ratios", market: us, verdict: untested, basis: literature,
+     quote: "None of it says a ratio helps for a days-to-weeks trade."}
+  - {note: "Quality and Profitability", market: idx, verdict: untested,
+     quote: "no free point-in-time fundamentals and no point-in-time universe"}
+  - {note: "Quality and Profitability", market: us, verdict: untested,
+     quote: "no free point-in-time fundamentals and no point-in-time universe"}
+  - {note: "Earnings Quality", market: idx, verdict: untested,
+     quote: "Their link to later price returns is untested."}
+  - {note: "Balance Sheet Stress", market: idx, verdict: untested,
+     quote: "Not tested against later returns here (no point-in-time fundamentals in free data)."}
+  - {note: "Gordon Growth Valuation", market: idx, verdict: untested,
+     quote: "a checklist from one report (WIFI), not measured on returns"}

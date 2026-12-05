@@ -19,10 +19,11 @@ export function searchOptions(text: string, known: string[]): { options: Option[
     const [prefix, rest] = [t.slice(0, t.indexOf(':')), t.slice(t.indexOf(':') + 1)]
     if (!PREFIXES.includes(prefix)) problem = `${prefix}: is not a supported prefix. Use ${PREFIXES.slice(0, 6).map((p) => p + ':').join(', ')} or SYNTH:.`
     else if (rest && !known.includes(t)) extra.push({ symbol: t, known: false, note: 'Open as typed' })
-  } else if (/^[A-Z0-9.\-]+$/.test(t)) {
+  } else if (/^[\p{L}\p{N}.\-]+$/u.test(t)) {
     const perp = t.endsWith('.P'), base = perp ? t.slice(0, -2) : t
     const coin = (base.endsWith('USDT') ? base : base + 'USDT') + (perp ? '.P' : '') // sol.p -> SOLUSDT.P
     const guesses = perp ? [[`BINANCE:${coin}`, 'Binance perpetual']]
+      : !/^[A-Z0-9.\-]+$/.test(t) ? [[`BINANCE:${coin}.P`, 'Binance perpetual'], [`BINANCE:${coin}`, 'Binance pair']] // only Binance lists names like 牛来
       : [[`IDX:${t}`, 'Indonesia stock'], [`US:${t}`, 'US stock'], [`BINANCE:${coin}`, 'Binance pair'], ...(/^[A-Z]{6}$/.test(t) ? [[`FX:${t}`, 'Forex pair']] : [])]
     for (const [symbol, note] of guesses) {
       if (!known.includes(symbol)) extra.push({ symbol, known: false, note })

@@ -1,0 +1,54 @@
+# ─────────────────────────────────────────────────────────────
+# AVERAGE-DOWN DESK: one losing long at a time.
+# read the position + the market → plan levels → size the add and argue against it → CUT / TRIM / HOLD / WAIT / ADD.
+# Advice only: the paper broker never stacks a second order on a symbol (D-125) and live execution is off.
+# ─────────────────────────────────────────────────────────────
+id: average-down
+name: Average-Down Desk
+role: >
+  For a long position in drawdown: cut, trim, hold, wait or add in stages. Does the maths first (break-even,
+  the loss at the cancel level, the add judged as a trade of its own), then the plan's triggers, the index gate
+  and the case against. An add is never a reason in itself; no add rule has a measured edge (D-139).
+model: sonnet
+prompt: prompt.md
+avatar: ui/assets/bots/average-down.png   # your pixel-art sprite (shown on the Agent Canvas once it exists)
+enabled: true
+
+inputs:
+  symbol: required
+  avg_price: null         # average price of the position as it stands; read from the paper broker when missing
+  lots: null              # IDX lots (100 shares); shares or coins on other markets
+  equity: null            # account equity: turns on the risk-per-trade and position-size checks
+  plan: null              # cancel level, stages and targets when Rassam already has them (e.g. from a desk's plan)
+
+tools: [pf.average_down, pf.paper, research.stock, brief.idx, vault.read, vault.write, research.coin]
+
+subagents: [position-reader, market-gate, level-planner, stage-sizer, re-underwriter]
+
+workflow:
+  - step: read
+    parallel: [position-reader, market-gate]
+  - step: plan
+    run: level-planner
+    note: when the task carries a cancel level, stages and targets, check them instead of replacing them
+  - step: judge
+    parallel: [stage-sizer, re-underwriter]
+  - step: decide
+    run: self
+    note: the move is `avgdown`'s; you may make it more careful, never bolder, and never above its lots
+
+# vault notes this bot reads before it answers, by use (method | context | sizing | evidence | source);
+# the notes of its tools' `notes:` are added on top. Checked by make map.
+knowledge:
+  sizing: ["Averaging Down", "Kelly Criterion", "Portfolio Rules"]
+  evidence: ["2026-12-04 Averaging down on IDX", "2026-12-04 Averaging down on US and crypto", "2026-12-04 Scorecard of the average-down plans", "2026-11-26 Stop on close and scale-in on IDX", "Market Breadth"]
+  context: ["Scale-In and Stop on Close", "Short-Term Reversal", "Cross-Sectional Momentum"]
+
+reads_vault:
+  - 10-Strategies/Concepts/Averaging Down.md
+  - 30-Research/
+  - 60-Portfolio/Portfolio Rules.md
+
+outputs:
+  - chat: the move for one position, with the maths
+  - vault: 50-Journal/Plans/{date} {symbol} average-down.md     # only when Rassam asks to keep the plan

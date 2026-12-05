@@ -98,17 +98,19 @@ export function ResearchPackView({ symbol }: { symbol: string }) {
       {p.cost && <CostProfile p={p} px={px} />}
 
       {/* 5 · scenarios */}
-      <section className="rp-scen" aria-label="Scenario map">
-        {p.scenarios.map((s) => (
-          <article key={s.name} className="rep-card rp-scen-card" data-tone={s.tone}>
-            <h3>{s.name}</h3>
-            <dl>
-              <dt className="label">Trigger</dt><dd>{s.trigger}</dd>
-              <dt className="label">Route</dt><dd>{s.route}</dd>
-              <dt className="label">Risk</dt><dd>{s.risk}</dd>
-            </dl>
-          </article>
-        ))}
+      <section className="rp-scen-wrap" aria-label="Scenario map">
+        <div className="rp-scen">
+          {p.scenarios.map((s) => (
+            <article key={s.name} className="rep-card rp-scen-card" data-tone={s.tone}>
+              <h3>{s.name}</h3>
+              <dl>
+                <dt className="label">Trigger</dt><dd>{s.trigger}</dd>
+                <dt className="label">Route</dt><dd>{s.route}</dd>
+                <dt className="label">Risk</dt><dd>{s.risk}</dd>
+              </dl>
+            </article>
+          ))}
+        </div>
         <p className="rp-wide rp-rule"><span className="label">Execution rule</span>{v.rule}</p>
       </section>
 

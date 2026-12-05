@@ -18,7 +18,7 @@ summary: >-
   average is above the 200-day and ATR is not in the top third of its past year. Sell when the close falls 3 ATR below
   the highest close of the last 22 sessions (trailing) or below the 100-day average; 3 ATR stop; 60-session cap.
 spec_note: "[[IDX 52-Week High Hold]]"
-status: rejected
+status: retired   # 2026-12-05 (Rassam: "wire it", D-165): superseded by v10, the same rules entered on a buy stop; not a failure. Was: forward-testing since 2026-11-28 (Rassam, D-104): held on the unseen 2009-17 holdout, 555 trades, +0.35R, PF 1.74 (D-102)
 kind: swing                   # swing | intraday | bagger: the label in the Tester and the Brief pick list it feeds
 market: idx
 symbols: [IDX:BBCA, IDX:BBRI, IDX:BMRI, IDX:TLKM, IDX:ASII]

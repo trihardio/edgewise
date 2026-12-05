@@ -1,137 +1,116 @@
-// Animated ASCII landscape for the Desk: snowy peaks, a mist band and firs (Rassam's photo, 2026-11-24), drawn with
-// code characters. The picture is baked into mountainArt.ts (ui/assets/desk/gen_mountains.py); each cell holds a density
-// level 0-5 that picks a glyph set and one of the three grey inks. Glyphs shimmer in place and a little snow drifts down.
-// Each frame only redraws the cells that changed. Static under prefers-reduced-motion; paused while the tab is hidden.
 import { useLayoutEffect, useRef } from 'react'
 import { MOUNTAIN_ART } from './mountainArt'
+import { inkAt, marbling, paintMarbling } from './marbling'
 
-const FPS = 12
-const MAIN = ['', '.', ':', '/', '+', '#'] // by density level: one glyph per level keeps the shapes readable
-const GLYPHS = ['', '\'`', ';,', '\\|', '=*', '%&@'] // rare variants that shimmer in
-const TONE = [0, 0, 0, 1, 2, 2] // level -> ink (--asc-1 faint, --asc-2, --asc-3)
-const SNOW = '.*+\'`'
-const ART_ASPECT = (MOUNTAIN_ART[0].length * 11 * 0.62) / (MOUNTAIN_ART.length * 11 * 1.05) // width / height in pixels
+const GLYPHS = [' .', '.,', ':;', '/|', '+*', '#%']
+const ART_ASPECT = (MOUNTAIN_ART[0].length * 0.62) / (MOUNTAIN_ART.length * 1.05)
 
-type Cell = { ch: string; tone: number; kind: number } // kind = density level, 0 empty
-
-function rng(seed: number) {
-  let s = seed
-  return () => (s = (s * 16807) % 2147483647) / 2147483647
-}
+type Cell = { glyph: string; glyphs: string; ink: string }
 
 export function AsciiBackdrop() {
-  const ref = useRef<HTMLCanvasElement>(null)
+  const marbled = useRef<HTMLCanvasElement>(null)
+  const glyphs = useRef<HTMLCanvasElement>(null)
 
   useLayoutEffect(() => {
-    const cv = ref.current
-    const host = cv?.parentElement
-    if (!cv || !host) return
-    const ctx = cv.getContext('2d')
-    if (!ctx) return
-    const still = window.matchMedia('(prefers-reduced-motion: reduce)')
-    let raf = 0, last = 0
-    let w = 0, h = 0, cols = 0, rows = 0, cw = 0, lh = 0
-    let grid: Cell[] = []
-    let drops: { col: number; row: number; speed: number; len: number }[] = []
-    let ink: string[] = [], bg = ''
-    let clear: (i: number) => boolean = () => false // cells kept empty: under the caption and along the left edge
-    const r = rng(11)
-    const pick = (set: string) => set[Math.floor(r() * set.length)]
-    const glyph = (kind: number) => (r() < 0.88 ? MAIN[kind] : pick(GLYPHS[kind]))
+    const plate = marbled.current
+    const canvas = glyphs.current
+    const host = canvas?.parentElement
+    const ctx = canvas?.getContext('2d')
+    if (!plate || !canvas || !host || !ctx) return
 
-    const drawCell = (i: number, override?: { ch: string; tone: number }) => {
-      if (clear(i)) return
-      const c = override ?? grid[i]
-      const x = (i % cols) * cw, y = Math.floor(i / cols) * lh
-      ctx.fillStyle = bg
-      ctx.fillRect(x, y, cw, lh)
-      if (c.ch !== ' ') { ctx.fillStyle = ink[c.tone]; ctx.fillText(c.ch, x, y) }
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    let animation = 0
+    let last = 0
+    let cols = 0, cellWidth = 0, cellHeight = 0
+    let grid: Cell[] = []
+
+    const draw = (index: number, clear = false) => {
+      const cell = grid[index]
+      const x = index % cols * cellWidth
+      const y = Math.floor(index / cols) * cellHeight
+      if (clear) ctx.clearRect(x, y, cellWidth, cellHeight)
+      if (cell.glyph === ' ') return
+      ctx.fillStyle = cell.ink
+      ctx.fillText(cell.glyph, x + cellWidth / 2, y + cellHeight / 2)
     }
 
     const build = () => {
-      w = host.clientWidth; h = host.clientHeight
-      const dpr = window.devicePixelRatio || 1
-      cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr)
-      const css = getComputedStyle(cv)
-      ink = ['--asc-1', '--asc-2', '--asc-3'].map((v) => css.getPropertyValue(v).trim() || '#777')
-      bg = getComputedStyle(host).backgroundColor || '#0e1424'
-      const fs = 11; cw = fs * 0.62; lh = fs * 1.05
+      const width = host.clientWidth
+      const height = host.clientHeight
+      if (!width || !height) return
+      const dpr = Math.min(window.devicePixelRatio || 1, 2)
+      paintMarbling(plate, width, height, dpr)
+      canvas.width = Math.round(width * dpr)
+      canvas.height = Math.round(height * dpr)
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
-      ctx.font = `${fs}px ${css.getPropertyValue('--sc-mono') || 'monospace'}`
-      ctx.textBaseline = 'top'
-      cols = Math.ceil(w / cw); rows = Math.ceil(h / lh)
-      // keep the caption legible: no glyphs inside its box (+12px) or within 16px of the left edge
-      const cap = host.querySelector('.sc-hint')?.getBoundingClientRect(), box = host.getBoundingClientRect()
-      // the caption renders after the bots load, so a box sized for it is kept clear even before it exists
-      const capR = cap ? Math.max(cap.right - box.left + 12, 330) : Math.min(w * 0.62, 440), capB = cap ? Math.max(48, cap.bottom - box.top + 12) : 48
-      clear = (i) => { const x = (i % cols) * cw, y = Math.floor(i / cols) * lh; return x < 16 || (y < capB && x < capR) }
-      // cover the stage with the picture: a wide stage crops the sky (bottom kept), a narrow one crops the sides (centre kept)
-      const k = (w / h) / ART_ASPECT
-      const artRows = MOUNTAIN_ART.length, artCols = MOUNTAIN_ART[0].length
-      grid = new Array(cols * rows)
+      const font = getComputedStyle(host).getPropertyValue('--sc-mono').trim() || 'monospace'
+      ctx.font = `11px ${font}`
+      ctx.textBaseline = 'middle'
+      ctx.textAlign = 'center'
+      cellWidth = Math.ceil(ctx.measureText('#').width) + 1
+      cellHeight = 12
+      cols = Math.ceil(width / cellWidth)
+      const rows = Math.ceil(height / cellHeight)
+      // Keep the lower slopes in frame while the ink covers the whole stage.
+      const cover = (width / height) / ART_ASPECT
+      grid = []
+      let seed = 11
+      const random = () => (seed = seed * 16807 % 2147483647) / 2147483647
+
       for (let row = 0; row < rows; row++) {
         const v = (row + 0.5) / rows
-        const av = k > 1 ? 1 - (1 - v) / k : v
-        const line = MOUNTAIN_ART[Math.min(artRows - 1, Math.max(0, Math.floor(av * artRows)))]
+        const artV = cover > 1 ? 1 - (1 - v) / cover : v
+        const ridge = MOUNTAIN_ART[Math.floor(artV * MOUNTAIN_ART.length)]
         for (let col = 0; col < cols; col++) {
           const u = (col + 0.5) / cols
-          const au = k < 1 ? 0.5 + (u - 0.5) * k : u
-          const kind = Number(line[Math.min(artCols - 1, Math.max(0, Math.floor(au * artCols)))])
-          grid[row * cols + col] = kind ? { ch: glyph(kind), tone: TONE[kind], kind } : { ch: ' ', tone: 0, kind: 0 }
+          const artU = cover < 1 ? 0.5 + (u - 0.5) * cover : u
+          const rock = Number(ridge[Math.floor(artU * ridge.length)])
+          const field = marbling(u, v)
+          const contour = Math.abs(Math.sin(field * 9 * Math.PI))
+          const dust = random()
+          const level = Math.max(rock, contour < 0.19 ? 2 : 0)
+          const choices = GLYPHS[level]
+          const glyph = dust < (level === 0 ? 0.82 : 0.08) ? ' ' : choices[Math.floor(random() * choices.length)]
+          const tint = inkAt(field).map((channel) => Math.round(145 + channel * 0.65))
+          const headerFade = Math.min(1, 0.24 + v * 4.7)
+          const opacity = (0.10 + level * 0.052 + (contour < 0.19 ? 0.10 : 0)) * headerFade
+          grid.push({ glyph, glyphs: glyph === ' ' ? ' ' : choices, ink: `rgba(${tint.join(',')},${opacity.toFixed(3)})` })
         }
       }
-      drops = Array.from({ length: Math.max(8, Math.round(cols / 10)) }, () => ({
-        col: Math.floor(r() * cols), row: Math.floor(r() * rows), speed: 0.12 + r() * 0.35, len: 1 + Math.floor(r() * 3),
-      }))
-      ctx.fillStyle = bg
-      ctx.fillRect(0, 0, w, h)
-      for (let i = 0; i < grid.length; i++) if (grid[i].ch !== ' ') drawCell(i)
+      grid.forEach((_, index) => draw(index))
     }
 
-    const step = () => {
-      // shimmer: a few cells per frame swap glyphs within their own density level
-      const n = Math.round(grid.length * 0.004)
-      for (let k = 0; k < n; k++) {
-        const i = Math.floor(r() * grid.length), c = grid[i]
-        if (c.kind === 0) continue
-        c.ch = glyph(c.kind)
-        drawCell(i)
-      }
-      // snow: each flake's head writes a glyph over sky and mist, its tail cell is restored to the landscape;
-      // a flake lands (and is erased) when it meets rock or firs
-      for (const d of drops) {
-        const prev = Math.floor(d.row)
-        d.row += d.speed
-        const head = Math.floor(d.row)
-        for (let row = prev + 1; row <= head; row++) {
-          const i = row * cols + d.col
-          if (row >= 0 && row < rows && grid[i].kind < 3) drawCell(i, { ch: pick(SNOW), tone: 2 })
-          const tail = (row - d.len) * cols + d.col
-          if (row - d.len >= 0 && row - d.len < rows) drawCell(tail)
-        }
-        const i = head * cols + d.col
-        if (head >= rows || (grid[i] && grid[i].kind >= 3)) {
-          for (let k = 0; k <= d.len; k++) { const t = (head - k) * cols + d.col; if (head - k >= 0 && head - k < rows) drawCell(t) }
-          d.col = Math.floor(r() * cols); d.row = -d.len; d.speed = 0.12 + r() * 0.35
-        }
+    const tick = (time: number) => {
+      animation = requestAnimationFrame(tick)
+      if (time - last < 100 || document.hidden) return
+      last = time
+      for (let i = 0; i < grid.length * 0.002; i++) {
+        const index = Math.floor(Math.random() * grid.length)
+        const cell = grid[index]
+        if (cell.glyphs.length < 2) continue
+        cell.glyph = cell.glyphs[Math.floor(Math.random() * cell.glyphs.length)]
+        draw(index, true)
       }
     }
 
-    const loop = (t: number) => {
-      raf = requestAnimationFrame(loop)
-      if (document.hidden || t - last < 1000 / FPS) return
-      last = t
-      step()
+    const updateMotion = () => {
+      cancelAnimationFrame(animation)
+      if (!motion.matches) animation = requestAnimationFrame(tick)
+      else build()
     }
-
-    build()
-    if (!still.matches) raf = requestAnimationFrame(loop)
-    const ro = new ResizeObserver(() => build())
-    ro.observe(host)
-    const onMotion = () => { cancelAnimationFrame(raf); build(); if (!still.matches) raf = requestAnimationFrame(loop) }
-    still.addEventListener('change', onMotion)
-    return () => { cancelAnimationFrame(raf); ro.disconnect(); still.removeEventListener('change', onMotion) }
+    const observer = new ResizeObserver(build)
+    observer.observe(host)
+    updateMotion()
+    motion.addEventListener('change', updateMotion)
+    return () => {
+      cancelAnimationFrame(animation)
+      observer.disconnect()
+      motion.removeEventListener('change', updateMotion)
+    }
   }, [])
 
-  return <canvas ref={ref} className="sc-ascii" aria-hidden="true" />
+  return <>
+    <canvas ref={marbled} className="sc-marbling" aria-hidden="true" />
+    <canvas ref={glyphs} className="sc-ascii" aria-hidden="true" />
+  </>
 }

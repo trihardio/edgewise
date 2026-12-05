@@ -167,8 +167,8 @@ export default function QuotePanel({ meta, symbol, idxOpen }: { meta: Meta; symb
   )
 
   return (
-    <aside className="home-pane qp" aria-label={`${tickerOf(symbol)} quote`}>
-      <div className="qp-scroll">{body}</div>
+    <aside className="panel home-pane qp" aria-label={`${tickerOf(symbol)} quote`}>
+      <div className="qp-scroll"><div className="arrive-fade" key={`${symbol}:${s ? 'ready' : 'wait'}`}>{body}</div></div>
       <div className="qp-foot">
         <button type="button" className="btn btn-primary" onClick={() => setState({ view: 'plan' })}>Plan this trade</button>
         <span>Paper only: Lemma sends no orders.</span>

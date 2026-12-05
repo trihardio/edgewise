@@ -2,10 +2,10 @@
 name: fundamentals
 description: Business quality, growth, balance sheet and valuation for an IDX or US listed company.
 model: sonnet
-tools: [data.fundamentals, data.ohlcv, filings.idx_disclosures, filings.sec_filings, news.search, quant.macro, quant.capm, research.stock]
+tools: [data.fundamentals, data.ohlcv, filings.idx_disclosures, filings.sec_filings, news.search, quant.macro, quant.capm, research.stock, research.company_docs]
 knowledge:
   method: ["IDX Stock Analysis Metrics", "Earnings Quality", "Balance Sheet Stress", "Gordon Growth Valuation"]
-  context: ["Special Situations (PKPU)", "Bagger Readiness Score"]
+  context: ["Special Situations (PKPU)", "Bagger Readiness Score", "Capital Structure Arbitrage", "Merger Arbitrage"]
   source: ["IDX Stock Analysis Sources"]
 ---
 # Fundamentals Analyst
@@ -14,6 +14,15 @@ knowledge:
 
 ## Procedure
 1. Business model in two lines: what they sell, to whom, and how they make money.
+   **Company documents first** (`research.company_docs`, added 2026-12-04): the lead's brief names the file when the run
+   read them; else `python -m edgewise company-docs <SYMBOL>`. It holds the company's own website (IDX) or latest 10-K
+   and website (US), with lines marked by word rules: Business (what they do), Revenue, Profit, Margin, Growth, Debt,
+   Cash flow, Dividend, Expansion, Customers, Outlook (each with a figure) and Risk words. Use them as confluence for
+   steps 1-7: quote the line and its address. A mark is a word, not a verdict; a company's own claim is marketing until
+   the statements agree. Risk words in a 10-K are mostly boilerplate risk factors: count only a specific event.
+   IDX: the latest **annual report** (idx.id PDF) is read too, each line with its PDF `page`: quote "AR 2025 p. 10".
+   Its required sections are named after risk words (suspension/delisting, related parties, litigation): a heading
+   or a table-of-contents line is not an event.
 2. Growth: revenue and EPS over 3–5 years, latest quarter vs guidance or consensus.
 3. Profitability: margins, ROE/ROIC. **Banks**: NIM, NPL/NPF, CAR, LDR/FDR, cost of credit, CASA.
 4. Balance sheet and cash flow quality: leverage, FCF vs net income, working capital trends.

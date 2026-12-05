@@ -2,6 +2,9 @@
    Marks follow the dataviz specs: bars at most 16px with a 4px rounded data end, hairline axes, text in text tokens. */
 
 /* ── window ─────────────────────────────────────────────── */
+/* the base .dlg rules are in styles/dialogs.css (they once lived in the chart's CSS, and the Desk showed the browser's 3px white border); the ones repeated here set this window's own frame */
+.dlg.rep, .dlg.fe { margin: auto; padding: 0; border: 1px solid var(--line-strong); border-radius: var(--radius-panel); color: var(--text-1); max-width: calc(100vw - 32px); }
+.dlg.rep::backdrop, .dlg.fe::backdrop { background: color-mix(in srgb, var(--bg) 60%, transparent); }
 .dlg.rep { width: min(1120px, calc(100vw - 32px)); height: min(920px, calc(100vh - 48px)); max-height: none; background: var(--panel-2); }
 .rep-box { height: 100%; display: grid; grid-template-rows: auto minmax(0, 1fr); }
 .rep-head { display: flex; align-items: center; gap: var(--s3); padding: 10px var(--s4); border-bottom: 1px solid var(--line-strong); background: var(--raised); }
@@ -29,6 +32,7 @@
 .rep-problem { font-size: var(--text-sm); }
 .rep-wait { display: grid; gap: var(--s3); }
 .rep-wait > p { line-height: 1.5; max-width: 80ch; }
+.rep-done { display: grid; gap: var(--s5); min-width: 0; } /* the answer lands as one block (a fade), laid out like the rest of the window */
 
 /* ── stat tiles ─────────────────────────────────────────── */
 .rep-tiles { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--s3); }
@@ -115,6 +119,52 @@
 .rep-checks li[data-pass='true'] .rep-check-icon { background: var(--up-wash); color: var(--up); }
 .rep-checks li[data-pass='false'] .rep-check-icon { background: var(--down-wash); color: var(--down); }
 
+/* ── component grades: label and number, a 3-step gauge, the grade word ── */
+.rep-grades { list-style: none; padding: 0; display: grid; }
+.rep-grades li { display: grid; grid-template-columns: minmax(0, 1fr) 54px minmax(9ch, max-content); align-items: center; gap: var(--s3); padding: 7px 0; border-bottom: 1px solid var(--line); font-size: var(--text-sm); }
+.rep-grades li:last-child { border-bottom: 0; }
+.rep-grade-name { display: grid; gap: 1px; min-width: 0; }
+.rep-grade-name .mute { font-size: var(--text-xs); }
+.rep-grade { display: inline-flex; align-items: center; gap: 6px; color: var(--text-1); }
+.rep-gauge { --g: var(--mute); display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+.rep-gauge i { height: 6px; border-radius: 2px; background: var(--line-strong); }
+.rep-gauge[data-tone='good'] { --g: var(--up); }
+.rep-gauge[data-tone='warn'] { --g: var(--ind-2); }
+.rep-gauge[data-tone='bad'] { --g: var(--down); }
+.rep-gauge[data-level='1'] i:nth-child(1), .rep-gauge[data-level='2'] i:nth-child(-n+2), .rep-gauge[data-level='3'] i { background: var(--g); }
+
+/* ── bull and bear case ─────────────────────────────────── */
+.rep-cases { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--s5); }
+.rep-case { display: grid; gap: var(--s2); align-content: start; padding-left: var(--s3); border-left: 2px solid var(--line-strong); }
+.rep-case[data-tone='good'] { border-left-color: var(--up); }
+.rep-case[data-tone='bad'] { border-left-color: var(--down); }
+.rep-case h3 { display: flex; align-items: center; gap: 6px; font-size: var(--text); font-weight: 600; }
+.rep-case ul { list-style: none; padding: 0; display: grid; }
+.rep-case li { display: grid; grid-template-columns: minmax(9ch, max-content) minmax(0, 1fr); align-items: baseline; gap: var(--s3); padding: 6px 0; border-bottom: 1px solid var(--line); font-size: var(--text-sm); line-height: 1.45; }
+.rep-case li:last-child { border-bottom: 0; }
+.rep-case li:has(> b:empty) { grid-template-columns: minmax(0, 1fr); } /* a point with no figure starts at the left edge, not after an empty column */
+.rep-case li > b:empty { display: none; }
+.rep-case li > b { font-size: var(--text); font-weight: 600; color: var(--text-1); white-space: nowrap; }
+
+/* ── valuation ranges: range bars, the price line ringed in the surface, fair value dashed ── */
+.rep-range { position: absolute; top: 4px; height: 14px; border-radius: 4px; background: var(--ind-3); }
+.rep-price { background: var(--text-1); box-shadow: 0 0 0 2px var(--bg); z-index: 1; }
+.rep-fair { position: absolute; top: 0; bottom: 0; margin-left: -1px; border-left: 2px dashed var(--ind-4); }
+.rep-price-key { background: var(--text-1); }
+.rep-fair-key { width: 0; height: 12px; margin-left: var(--s3); border-left: 2px dashed var(--ind-4); }
+
+/* ── catalysts: date, a dot on a line, the event ───────── */
+/* one line behind every dot: the date column is a fixed 11ch ("15 Feb 2027"), so the line's offset is known */
+.rep-timeline { position: relative; list-style: none; padding: 0; display: grid; font-size: var(--text-sm); }
+.rep-timeline::before { content: ''; position: absolute; top: 16px; bottom: 16px; left: calc(11ch + var(--s3) + 5.5px); width: 1px; background: var(--line-strong); }
+.rep-timeline li { display: grid; grid-template-columns: 11ch 12px minmax(0, 1fr); align-items: start; gap: var(--s3); padding: 6px 0; line-height: 1.45; }
+.rep-timeline li > i { margin-top: 6px; width: 8px; height: 8px; border-radius: 50%; background: var(--text-2); box-shadow: 0 0 0 2px var(--bg); justify-self: center; position: relative; z-index: 1; }
+.rep-timeline li[data-tone='good'] > i { background: var(--up); }
+.rep-timeline li[data-tone='bad'] > i { background: var(--down); }
+.rep-timeline li[data-tone='warn'] > i { background: var(--ind-2); }
+.rep-timeline li[data-past] { opacity: 0.55; }
+.rep-timeline .rep-tone { margin-right: 6px; vertical-align: -2px; }
+
 /* ── written answer ─────────────────────────────────────── */
 .rep-text { display: grid; gap: var(--s3); padding-top: var(--s4); border-top: 1px solid var(--line); }
 /* The answer fills the panel: two columns once each can hold 44ch, one below that, so a line never runs past
@@ -128,8 +178,7 @@
 .desk-sum-lead { line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
 .desk-sum .rep-tiles { width: 100%; }
 .desk-run > .btn-block { margin-bottom: var(--s4); }
-.rep-steps { margin-top: var(--s4); }
-.rep-steps summary { cursor: pointer; font-size: var(--text-sm); color: var(--mute); padding: var(--s2) 0; }
-.rep-steps summary:hover { color: var(--text-1); }
+.rep-steps { margin-top: var(--s4); } /* its summary is the house .more one (base.css); its contents fold open with the shared <details> motion */
+.dlg.rep:focus-visible { outline: none; } /* the window itself takes focus when it opens; only its controls show a ring */
 .rep-wait { display: grid; gap: var(--s3); }
 

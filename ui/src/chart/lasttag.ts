@@ -17,6 +17,7 @@ export function countdown(closeAt: number | null, now = Date.now() / 1000, span 
 export class LastTag implements ISeriesPrimitive<Time> {
   private series: ISeriesApi<SeriesType> | null = null
   private timer = 0
+  rect: { top: number; bottom: number } | null = null // where it was drawn, so other tags keep clear of it
   private readonly view: IPrimitivePaneView
   constructor(private readonly info: () => (LastInfo & { span: number }) | null, private readonly colors: { up: string; down: string; text: string; font: string }) {
     this.view = { zOrder: () => 'top', renderer: () => ({ draw: (t) => this.paint(t) } satisfies IPrimitivePaneRenderer) }
@@ -31,12 +32,14 @@ export class LastTag implements ISeriesPrimitive<Time> {
   priceAxisPaneViews() { return [this.view] }
   private paint(target: Parameters<IPrimitivePaneRenderer['draw']>[0]) {
     const s = this.series, i = this.info()
+    this.rect = null
     if (!s || !i) return
     const y = s.priceToCoordinate(i.price)
     if (y === null) return
     const left = countdown(i.closeAt, Date.now() / 1000, i.span)
     target.useMediaCoordinateSpace(({ context: ctx, mediaSize: { width, height } }) => {
       const h = left ? 34 : 20, top = Math.max(0, Math.min(height - h, y - 10))
+      this.rect = { top, bottom: top + h }
       ctx.fillStyle = i.up ? this.colors.up : this.colors.down
       ctx.fillRect(0, top, width, h)
       ctx.fillStyle = this.colors.text; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'

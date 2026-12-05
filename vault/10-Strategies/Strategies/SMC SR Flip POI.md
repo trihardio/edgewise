@@ -137,3 +137,7 @@ Iterate once. IS is the closest of the four to break-even (-0.02R, plateau -0.05
 ## Changelog
 - 2026-11-23: created. Baseline and tuned backtests recorded. Proposed changes added by Strategy Lab; not yet tested.
 - 2026-11-23 · v1 tuned: OOS −0.16R (288 trades), 1/4 folds, MC dd95 39.4%. v2 (`strategies/smc-sr-flip-poi-v2.yaml`): OOS **−0.06R**, PF 0.90, 51 trades, folds −0.06/−0.14/+0.29/−0.32 (1/4), MC dd95 10.2%. Fails its kill rule (OOS < +0.05R, < 100 trades, < 3/4 folds).
+
+## Status change (2026-11-28)
+- 2026-11-28: `strategies/smc-sr-flip-poi.yaml` set to `status: rejected` ([[Decision Log]] D-094): BTC out of sample -0.18R over 288 trades (grade F); vault/30-Research/2026-11-28 Crypto strategy lab.md.
+- 2026-11-28: `strategies/smc-sr-flip-poi-v2.yaml` set to `status: rejected` ([[Decision Log]] D-094): pooled in-sample -0.06R a trade on the Binance top 40; vault/30-Research/2026-11-28 Crypto strategy lab.md.

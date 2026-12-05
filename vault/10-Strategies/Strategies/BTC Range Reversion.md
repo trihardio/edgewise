@@ -41,3 +41,6 @@ A win rate between 55% and 59% does not pay for losers that are bigger than the 
 average win, and the 2 ATR stop takes the full loss whenever a range turns into a trend. Not optimised: tuning 4 parameters
 on a PF of 0.6 to 0.8 would be curve-fitting. Next: an HTF trend filter (fade only with the 4h EMA200 slope) or a stop
 beyond the sweep extreme. Change one thing at a time.
+
+## Status change (2026-11-28)
+- 2026-11-28: `strategies/btc-range-reversion.yaml` set to `status: rejected` ([[Decision Log]] D-094): pooled in-sample -0.16R a trade on the Binance top 40; vault/30-Research/2026-11-28 Crypto strategy lab.md.

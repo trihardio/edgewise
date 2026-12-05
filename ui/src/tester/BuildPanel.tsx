@@ -2,10 +2,10 @@
 // picks how to save it (replace: the next -vN takes the old file's place; new: a separate strategy, the old file kept)
 // and ticks which of its saved runs the Lab should learn from. A paid run, so the forecast line shows before the go.
 import { Hammer } from 'lucide-react'
-import { useMemo, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import { api, useQuery, type Bot, type Strategy } from '../api'
 import { Select } from '../components/Select'
-import { Info } from '../components/ui'
+import { Collapse, Info } from '../components/ui'
 import { startRun } from '../desk/runs'
 import { verdictWord } from '../lib/format'
 import { BotRun } from './BotRun'
@@ -38,6 +38,9 @@ export function BuildPanel({ bots, strategies, onChanged }: {
   const batches = useQuery('batches', api.batchJobs)
   const bot = bots?.find((b) => b.id === BUILD_BOT)
   const base = strategies?.find((s) => s.path === from)
+  const lastBase = useRef<Strategy | undefined>(undefined)
+  if (base) lastBase.current = base
+  const shownBase = base ?? lastBase.current // the "from a strategy" steps keep their words while they fold shut
 
   const options = useMemo(() => [
     { value: '', label: 'Nothing: describe a new strategy' },
@@ -48,13 +51,13 @@ export function BuildPanel({ bots, strategies, onChanged }: {
 
   // every saved run of the picked file, newest first: single backtests and stock batches
   const runs = useMemo<RunRow[]>(() => {
-    if (!base) return []
-    const one = (singles.data?.backtests ?? []).filter((b) => b.spec === base.path).map((b) => ({
+    if (!shownBase) return []
+    const one = (singles.data?.backtests ?? []).filter((b) => b.spec === shownBase.path).map((b) => ({
       kind: 'backtest' as const, id: b.id, at: b.ran_at,
       label: `${b.symbol} ${b.tf}${b.synthetic ? ' (synthetic data)' : ''}`,
       detail: `${verdictWord(b.verdict)} · ${b.gates_passed}/${b.gates_total} gates${b.grade ? ` · grade ${b.grade}` : ''} · ${day(b.ran_at)}`,
     }))
-    const many = (batches.data?.jobs ?? []).filter((j) => j.spec === base.path && j.status === 'done').map((j) => ({
+    const many = (batches.data?.jobs ?? []).filter((j) => j.spec === shownBase.path && j.status === 'done').map((j) => ({
       kind: 'batch' as const, id: j.job_id, at: j.started,
       label: `${j.universe} · ${j.mode}${j.filter && j.filter !== 'none' ? ` · ${j.filter} filter` : ''}`,
       detail: [j.verdict_word ? verdictWord(j.verdict_word) : null, j.gates_total ? `${j.gates_passed}/${j.gates_total} gates` : null,
@@ -63,13 +66,13 @@ export function BuildPanel({ bots, strategies, onChanged }: {
         .filter(Boolean).join(' · '),
     }))
     return [...one, ...many].sort((a, b) => b.at - a.at)
-  }, [base, singles.data, batches.data])
+  }, [shownBase, singles.data, batches.data])
 
   const picked = ticked ?? runs.slice(0, 1).map((r) => r.id)
   const chosen = runs.filter((r) => picked.includes(r.id))
   const tooShort = !base && text.trim().length < 12
   const toggle = (id: string) => setTicked(picked.includes(id) ? picked.filter((x) => x !== id) : [...picked, id])
-  const nextV = base ? nextVersion(base.path, (strategies ?? []).map((s) => s.path)) : 2
+  const nextV = shownBase ? nextVersion(shownBase.path, (strategies ?? []).map((s) => s.path)) : 2
 
   function go() {
     setConfirm(false); setError(null)
@@ -78,7 +81,7 @@ export function BuildPanel({ bots, strategies, onChanged }: {
   }
 
   return (
-    <div className="ts-build">
+    <div className="ts-build arrive">
       <form className="ts-build-form" onSubmit={(e) => { e.preventDefault(); if (!tooShort) setConfirm(true) }}>
         <div className="ts-step">
         <label className="field">
@@ -89,24 +92,24 @@ export function BuildPanel({ bots, strategies, onChanged }: {
         </label>
         </div>
 
-        {base && (
-          <>
+        <Collapse open={!!base}>
+          <div className="ts-build-form-in">
             <div className="ts-step">
             <fieldset className="ts-save">
               <legend>Save the result as</legend>
               <label><input type="radio" name="ts-save" checked={save === 'replace'} onChange={() => { setSave('replace'); setConfirm(false) }} />
                 <span><b>Replace it</b> with v{nextV}. <Info label="What replace does">The old file moves to the archive (restorable under “Deleted strategies”); its saved runs stay.</Info></span></label>
               <label><input type="radio" name="ts-save" checked={save === 'new'} onChange={() => { setSave('new'); setConfirm(false) }} />
-                <span><b>New strategy</b> built from it. {base.name} stays as it is.</span></label>
+                <span><b>New strategy</b> built from it. {shownBase?.name} stays as it is.</span></label>
             </fieldset>
             </div>
-            {save === 'new' && (
+            <Collapse open={save === 'new'}>
               <div className="ts-step ts-step-sub"><label className="field">
                 <span>Name of the new strategy (optional)</span>
                 <input className="input" value={name} maxLength={80} placeholder="The Lab picks one if empty"
                   onChange={(e) => { setName(e.target.value); setConfirm(false) }} />
               </label></div>
-            )}
+            </Collapse>
             <div className="ts-step">
             <fieldset className="ts-runs">
               <legend>
@@ -134,8 +137,8 @@ export function BuildPanel({ bots, strategies, onChanged }: {
                 )}
             </fieldset>
             </div>
-          </>
-        )}
+          </div>
+        </Collapse>
 
         <div className="ts-step">
         <label className="field">
@@ -146,12 +149,12 @@ export function BuildPanel({ bots, strategies, onChanged }: {
             onChange={(e) => { setText(e.target.value); setConfirm(false) }} />
         </label>
         </div>
-        {!base && (
+        <Collapse open={!base}>
           <div className="ts-chips ts-step-sub" aria-label="Examples">
             {EXAMPLES.map((x) => <button key={x} type="button" className="ts-chip" onClick={() => { setText(x); setConfirm(false) }}>{x}</button>)}
           </div>
-        )}
-        {!confirm && (
+        </Collapse>
+        <Collapse open={!confirm}>
           <div className="ts-step ts-step-sub ts-build-act">
             <button type="submit" className="btn btn-primary ts-build-go" disabled={tooShort}>
               <Hammer size={14} strokeWidth={1.6} aria-hidden="true" />
@@ -159,8 +162,8 @@ export function BuildPanel({ bots, strategies, onChanged }: {
             </button>
             <Info label="Where the result appears">The new or replaced strategy appears in the list on the left when the Strategy Lab finishes, with its backtests saved.</Info>
           </div>
-        )}
-        {confirm && (
+        </Collapse>
+        <Collapse open={confirm}>
           <div className="ts-confirm" role="dialog" aria-label="Start the Strategy Lab">
             <p>{base ? FORECAST.rework(save, chosen.length) : FORECAST.build}</p>
             <div className="ts-actions">
@@ -168,7 +171,7 @@ export function BuildPanel({ bots, strategies, onChanged }: {
               <button type="button" className="btn btn-quiet btn-sm" onClick={() => setConfirm(false)}>Cancel</button>
             </div>
           </div>
-        )}
+        </Collapse>
         {error && <p role="alert" className="ts-err">{error}</p>}
       </form>
       {build !== null

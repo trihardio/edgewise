@@ -1,0 +1,110 @@
+[
+ {
+  "old": "PCLN",
+  "new": "BKNG",
+  "date": "2018-02-27",
+  "source": "https://www.sec.gov/Archives/edgar/data/0001075531/000107553118000008/ex991namechangepressrelease.htm"
+ },
+ {
+  "old": "QVCA",
+  "new": "QRTEA",
+  "date": "2018-03-12",
+  "source": "https://www.qvcgrp.com/newsroom/pressrelease/liberty-interactive-change-name-qurate-retail-group/ (date approximate: tied to GCI Liberty split-off 2018-03-09, exact first day not confirmed)"
+ },
+ {
+  "old": "SYMC",
+  "new": "NLOK",
+  "date": "2019-11-05",
+  "source": "https://www.benzinga.com/node/14720494"
+ },
+ {
+  "old": "CTRP",
+  "new": "TCOM",
+  "date": "2019-11-05",
+  "source": "https://www.miaxglobal.com/sites/default/files/alert-files/CTRP_Symbol_Name___45919.pdf"
+ },
+ {
+  "old": "MYL",
+  "new": "VTRS",
+  "date": "2020-11-17",
+  "source": "https://www.nasdaq.com/articles/pfizer-completes-combination-of-upjohn-and-mylan-viatris-to-begin-trading-on-nov.-17-2020"
+ },
+ {
+  "old": "WLTW",
+  "new": "WTW",
+  "date": "2022-01-10",
+  "source": "https://www.sec.gov/Archives/edgar/data/1140536/000119312522004045/d267396d8k.htm"
+ },
+ {
+  "old": "FB",
+  "new": "META",
+  "date": "2022-06-09",
+  "source": "https://investor.atmeta.com/investor-news/press-release-details/2022/Meta-Platforms-Inc.-to-Change-Ticker-Symbol-to-META-on-June-9/default.aspx"
+ },
+ {
+  "old": "NLOK",
+  "new": "GEN",
+  "date": "2022-11-08",
+  "source": "https://www.sec.gov/Archives/edgar/data/849399/000110465922115277/tm2229813d1_8k.htm"
+ },
+ {
+  "old": "YHOO",
+  "new": "AABA",
+  "date": "2017-06-19",
+  "source": "https://www.benzinga.com/node/9623739"
+ },
+ {
+  "old": "DISCA",
+  "new": "WBD",
+  "date": "2022-04-11",
+  "source": "https://en.wikipedia.org/wiki/Warner_Bros._Discovery (date from memory, not re-verified here; DISCK also converted into WBD)"
+ },
+ {
+  "old": "VIAB",
+  "new": "VIAC",
+  "date": "2019-12-04",
+  "source": "https://www.wikipedia.org/wiki/ViacomCBS (not re-verified: date from memory)"
+ },
+ {
+  "old": "VIAC",
+  "new": "PARA",
+  "date": "2022-02-16",
+  "source": "https://www.wikipedia.org/wiki/ViacomCBS (name change date 2022-02-16 verified, PARA symbol not confirmed in text read)"
+ },
+ {
+  "old": "PARA",
+  "new": "PSKY",
+  "date": "2025-08-07",
+  "source": "https://ir.paramount.com/news-releases/news-release-details/skydance-media-and-paramount-global-complete-merger-creating"
+ },
+ {
+  "old": "FISV",
+  "new": "FI",
+  "date": "2023-06-07",
+  "source": "https://investors.fiserv.com/newsroom/detail/2872/terms-of-use.html (Fiserv release 2025-10-29 says ticker changes from FI back to FISV; the 2023 move itself rests on Wikipedia/financhle)"
+ },
+ {
+  "old": "FI",
+  "new": "FISV",
+  "date": "2025-11-11",
+  "source": "https://investors.fiserv.com/newsroom/detail/2872/terms-of-use.html"
+ },
+ {
+  "old": "QRTEA",
+  "new": "QVCGA",
+  "date": "2025-02-24",
+  "source": "https://www.businesswire.com/news/home/20250221613275/en"
+ },
+ {
+  "old": "FOXA",
+  "new": "FOXA",
+  "date": "2019-03-19",
+  "source": "ticker reused by a different company: Twenty-First Century Fox (acquired by Disney) -> Fox Corp. Not re-verified here; matters for price history."
+ },
+ {
+  "old": "FOX",
+  "new": "FOX",
+  "date": "2019-03-19",
+  "source": "same: ticker reused by Fox Corp after the Disney deal"
+ }
+]

@@ -11,6 +11,7 @@ Notes
 
 from __future__ import annotations
 
+import math
 from pathlib import Path
 from typing import Any
 
@@ -56,7 +57,7 @@ def run_backtestingpy(spec: StrategySpec, df: pd.DataFrame, symbol: str, costs, 
             if self.position:
                 return
             price, dist = float(self.data.Close[-1]), float(self.data.StopDist[-1])
-            if not dist or dist != dist or dist <= 0:
+            if not dist or math.isnan(dist) or dist <= 0:
                 return
             frac = min(0.99, risk_pct * price / dist)
             tdist = target_distance(tgt, dist, price)

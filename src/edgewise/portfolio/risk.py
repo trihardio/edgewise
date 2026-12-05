@@ -45,18 +45,25 @@ def _floor(x: float, step: float) -> float:
     return round(math.floor(x / step + 1e-9) * step, 6)  # 1e-9 absorbs float noise on exact multiples
 
 
-def _fees(market: str, m: dict[str, Any]) -> tuple[float, float]:
+def _fees(market: str, m: dict[str, Any], symbol: str = "") -> tuple[float, float]:
     """(buy_pct, sell_pct) per side from config/markets.yaml."""
     f = m.get("fees") or {}
     if market == "idx":
         return float(f.get("buy_pct", 0)), float(f.get("sell_pct", 0))
-    pct = float(f.get("spot_taker_pct" if market == "crypto" else "pct", 0) or 0)
+    if market == "crypto":
+        from edgewise.backtest.engine import crypto_fee
+        pct = crypto_fee(symbol, f)
+    else:
+        pct = float(f.get("pct", 0) or 0)
     return pct, pct
 
 
 def plan(symbol: str, side: str, entry: float, stop: float, targets: list[float],
-         equity: float) -> dict[str, Any]:
-    """Size the trade and run the checks. Raises ValueError (plain sentence) on bad input."""
+         equity: float, leverage: float = 1.0, risk_pct: float | None = None) -> dict[str, Any]:
+    """Size the trade and run the checks. Raises ValueError (plain sentence) on bad input. With `leverage` (paper
+    margin trades, portfolio/leverage.py) the max position size counts the margin, position value ÷ leverage.
+    `risk_pct` (the forward-testing bot) may be lower than `risk_per_trade_pct` in config/risk.yaml; a higher value
+    is cut to that limit."""
     side = str(side).strip().lower()
     if side not in ("long", "short"):
         raise ValueError("Side must be 'long' or 'short'.")
@@ -76,16 +83,19 @@ def plan(symbol: str, side: str, entry: float, stop: float, targets: list[float]
     acct, pos = limits["account"], limits["position"]
     lot = float(m.get("lot_size", 0) or 0)
     step = lot if lot >= 1 else CRYPTO_STEP
-    risk_pct, max_pct, min_rr = (float(acct["risk_per_trade_pct"]), float(pos["max_position_pct"]),
-                                 float(pos["min_reward_risk"]))
+    limit, max_pct, min_rr = (float(acct["risk_per_trade_pct"]), float(pos["max_position_pct"]),
+                              float(pos["min_reward_risk"]))
+    risk_pct = limit if risk_pct is None else min(_positive("Risk %", risk_pct), limit)
 
     risk_amount = equity * risk_pct / 100
     dist = abs(entry - stop)
-    qty = _floor(min(risk_amount / dist, equity * max_pct / 100 / entry), step)
+    lev = max(1.0, float(leverage))
+    qty = _floor(min(risk_amount / dist, equity * max_pct / 100 * lev / entry), step)
     value = qty * entry
     value_pct = 100 * value / equity
+    margin_pct = value_pct / lev
 
-    buy_pct, sell_pct = _fees(market, m)
+    buy_pct, sell_pct = _fees(market, m, symbol)
     entry_pct, exit_pct = (buy_pct, sell_pct) if side == "long" else (sell_pct, buy_pct)
     entry_fee, exit_fee = value * entry_pct / 100, qty * stop * exit_pct / 100
     stop_ok = (stop - entry) * d < 0
@@ -104,7 +114,7 @@ def plan(symbol: str, side: str, entry: float, stop: float, targets: list[float]
         check("min_reward_risk", "First target meets the minimum reward:risk",
               first_rr is not None and first_rr >= min_rr - 1e-9, first_rr, min_rr),
         check("max_position_pct", "Position fits the max position size",
-              value_pct <= max_pct + 1e-9, value_pct, max_pct),
+              margin_pct <= max_pct + 1e-9, margin_pct, max_pct),
         check("size_nonzero", "Size is at least one tradable unit", qty > 0, qty, step),
     ]
     out = {

@@ -108,3 +108,7 @@ high in a broad market it passed on the letter (+0.4 points out of sample, inter
 
 **Next:** forward test on paper when `breadth(50)` is back above 40% (it read about 15% on 2026-11-25, so the
 strategy stands aside now). Re-run both studies after another year of exchange data.
+
+## Concepts used (linked 2026-12-05)
+From the rules' DSL calls, joined to the concept library (`config/concepts.yaml`, `python -m edgewise concepts`).
+- `strategies/idx-foreign-accumulation.yaml`: [[Time-Series Momentum]]

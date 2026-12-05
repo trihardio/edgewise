@@ -32,13 +32,25 @@ ASSETS: dict[str, tuple[str, str]] = {
     "SMI": ("SMI (Switzerland)", "^SSMI"), "IBEX": ("IBEX 35 (Spain)", "^IBEX"),
     "TSX": ("S&P/TSX (Canada)", "^GSPTSE"), "BOVESPA": ("Bovespa (Brazil)", "^BVSP"), "IPC": ("IPC (Mexico)", "^MXX"),
     "TA125": ("TA-125 (Israel)", "^TA125.TA"), "JSE40": ("JSE Top 40 (South Africa)", "^JN0U.JO"),
+    # added 2026-12-05 for the World map, each checked on Yahoo that day for daily bars to 2026-12-03 or later. History
+    # starts: OMXS30 2008, OMXC25 2016, OMXH25 2013, PSI 2013, Baltic indexes 2013 (Riga 2019), the rest 1997 or earlier.
+    # Still no usable history: Poland, Czechia, Hungary, Saudi Arabia, Qatar, UAE, Egypt, Chile, Argentina, Thailand,
+    # Philippines, Vietnam, Pakistan, Colombia, Peru, Russia.
+    "FTSEMIB": ("FTSE MIB (Italy)", "FTSEMIB.MI"), "OMXS30": ("OMX Stockholm 30 (Sweden)", "^OMX"),
+    "OBX": ("OBX (Norway)", "OBX.OL"), "OMXC25": ("OMX Copenhagen 25 (Denmark)", "^OMXC25"),
+    "OMXH25": ("OMX Helsinki 25 (Finland)", "^OMXH25"), "BEL20": ("BEL 20 (Belgium)", "^BFX"),
+    "ATX": ("ATX (Austria)", "^ATX"), "ISEQ": ("ISEQ All-Share (Ireland)", "^ISEQ"), "PSI": ("PSI (Portugal)", "PSI20.LS"),
+    "ATHEX": ("Athens General (Greece)", "GD.AT"), "BIST100": ("BIST 100 (Turkey)", "XU100.IS"),
+    "OMXT": ("OMX Tallinn (Estonia)", "^OMXTGI"), "OMXR": ("OMX Riga (Latvia)", "^OMXRGI"),
+    "OMXV": ("OMX Vilnius (Lithuania)", "^OMXVGI"),
 }
 # Display groups (Seasonality's picker): every asset in exactly one, checked by tests/test_quant.py.
 GROUPS: dict[str, list[str]] = {
     "US indexes": ["NQ", "ES", "RTY"],
     "Asia-Pacific": ["IHSG", "NIKKEI", "SHANGHAI", "HSI", "KOSPI", "TAIEX", "SENSEX", "NIFTY", "ASX200", "STI", "KLCI",
                      "NZX50"],
-    "Europe": ["FTSE", "DAX", "CAC", "STOXX50", "AEX", "SMI", "IBEX"],
+    "Europe": ["FTSE", "DAX", "CAC", "STOXX50", "AEX", "SMI", "IBEX", "FTSEMIB", "OMXS30", "OBX", "OMXC25", "OMXH25",
+               "BEL20", "ATX", "ISEQ", "PSI", "ATHEX", "BIST100", "OMXT", "OMXR", "OMXV"],
     "Americas": ["TSX", "BOVESPA", "IPC"],
     "Middle East & Africa": ["TA125", "JSE40"],
     "Commodities": ["XAU", "XAG", "WTI"],
@@ -49,6 +61,16 @@ GROUP_OF = {k: g for g, keys in GROUPS.items() for k in keys}
 # The Overview returns table: the original 13. With the 23 world indexes its first load took 44 s and Yahoo dropped
 # XAG (measured 2026-11-26); the world indexes stay in Seasonality and the distribution picker.
 RETURNS = ["NQ", "ES", "RTY", "IHSG", "XAU", "XAG", "WTI", "DXY", "EURUSD", "USDJPY", "USDIDR", "BTC", "ETH"]
+# The World map's Markets layer: one stock index per economy, keyed by the map's ISO 3166 alpha-3 code
+# (EMU = euro area). India has two; Nifty 50 is the one traded more. Thailand, Philippines, Vietnam: no Yahoo history.
+MARKET_OF: dict[str, str] = {
+    "USA": "ES", "IDN": "IHSG", "JPN": "NIKKEI", "CHN": "SHANGHAI", "HKG": "HSI", "KOR": "KOSPI", "TWN": "TAIEX",
+    "IND": "NIFTY", "AUS": "ASX200", "SGP": "STI", "MYS": "KLCI", "NZL": "NZX50", "GBR": "FTSE", "DEU": "DAX",
+    "FRA": "CAC", "EMU": "STOXX50", "NLD": "AEX", "CHE": "SMI", "ESP": "IBEX", "CAN": "TSX", "BRA": "BOVESPA",
+    "MEX": "IPC", "ISR": "TA125", "ZAF": "JSE40",
+    "ITA": "FTSEMIB", "SWE": "OMXS30", "NOR": "OBX", "DNK": "OMXC25", "FIN": "OMXH25", "BEL": "BEL20", "AUT": "ATX",
+    "IRL": "ISEQ", "PRT": "PSI", "GRC": "ATHEX", "TUR": "BIST100", "EST": "OMXT", "LVA": "OMXR", "LTU": "OMXV",
+}
 CLOSES_TTL = 900  # daily bars: 15 minutes is fresh enough and keeps Yahoo calls rare
 _memo: dict[str, tuple[float, pd.Series]] = {}
 _lock = threading.Lock()

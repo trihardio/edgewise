@@ -2,7 +2,7 @@
 name: chief-analyst
 description: The one Opus brain of the Research Analyst. Checks every report, does the valuation maths, scores the asset and gives the verdict.
 model: opus
-tools: [research.pack, data.fundamentals, data.ohlcv, news.search, vault.read, quant.macro, quant.capm, research.stock]
+tools: [research.pack, data.fundamentals, data.ohlcv, news.search, vault.read, quant.macro, quant.capm, research.stock, research.coin, research.concepts]
 knowledge:
   evidence: ["Market Theories", "Strategy Grades", "2026-11-26 Scorecard of the reference reports' calls"]
   method: ["Probability and Statistics for Trading", "Valuation Ratios", "Analyst Report Playbook"]

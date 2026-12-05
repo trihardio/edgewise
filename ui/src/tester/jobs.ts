@@ -11,12 +11,12 @@ export function useJob<T extends { status: string }>(key: string | null, fn: () 
   return q
 }
 
-export type TesterTab = 'backtest' | 'idx' | 'us' | 'build'
-export type StockMarket = 'idx' | 'us'
+export type TesterTab = 'backtest' | 'idx' | 'us' | 'crypto' | 'forward' | 'build'
+export type StockMarket = 'idx' | 'us' | 'crypto'
 interface Jobs { tab: TesterTab; tune: Record<string, string>; improve: Record<string, number>; build: number | null; batch: Partial<Record<StockMarket, string>> }
 
 const read = (): TesterTab => {
-  try { const t = localStorage.getItem('ew.tester.tab'); return t === 'idx' || t === 'us' || t === 'build' ? t : 'backtest' } catch { return 'backtest' }
+  try { const t = localStorage.getItem('ew.tester.tab'); return t === 'idx' || t === 'us' || t === 'crypto' || t === 'forward' || t === 'build' ? t : 'backtest' } catch { return 'backtest' }
 }
 let jobs: Jobs = { tab: read(), tune: {}, improve: {}, build: null, batch: {} }
 const listeners = new Set<() => void>()

@@ -1,6 +1,6 @@
 ---
 type: strategy
-status: backtesting        # idea | spec | backtesting | rejected | forward-testing | live | retired
+status: rejected           # idea | spec | backtesting | rejected | forward-testing | live | retired
 family: Classical
 markets: [crypto]
 timeframes: [4h]
@@ -116,3 +116,9 @@ Keep iterating: it is the only one of the four with positive OOS and positive IS
 ## Changelog
 - 2026-11-23: created. Baseline and tuned backtests recorded. Proposed changes added by Strategy Lab; not yet tested.
 - 2026-11-23 · v1 tuned: OOS +0.07R on 39 trades (2/4 folds). v2 (`strategies/breakout-retest-discount-v2.yaml`, ADX floor + 21-EMA trailing exit, run per symbol): BTC +0.03R (42), ETH −0.09R (28), SOL +0.20R (26) OOS → pooled **+0.04R on 96 trades**. Best `n` = 12 on all three = the new grid edge, which the proposal named as falsifying. Not proven; below the 100-trade gate.
+
+## Status change (2026-11-28)
+- 2026-11-28: `strategies/breakout-retest-discount-v2.yaml` set to `status: rejected` ([[Decision Log]] D-094): pooled in-sample -0.15R a trade on the Binance top 40; vault/30-Research/2026-11-28 Crypto strategy lab.md.
+
+## Round 2 (2026-11-28, survivorship-free)
+- crypto, 4h, point-in-time top 40: clean holdout 6,217 trades, -0.18R, PF 0.76, grade F; stop-gap trades of -106R to -168R (stop can sit 0.1 ATR from the swing low). Rejection for crypto recommended to the lead. Details: [[2026-11-28 Crypto strategies round 2, survivorship-free]].

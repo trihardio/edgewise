@@ -20,6 +20,8 @@ from __future__ import annotations
 import contextlib
 import json
 import math
+import re
+import threading
 import time
 import urllib.parse
 import urllib.request
@@ -31,23 +33,49 @@ import pandas as pd
 import yaml
 
 from edgewise.backtest.metrics import BARS_PER_YEAR
+from edgewise.data import binance_budget
 from edgewise.data.heatmap import ROOT
-from edgewise.screener import Lazy
+from edgewise.screener import Lazy, ScreenerError
 from edgewise.ta.volatility import yang_zhang
 
 VENUES = ("binance", "bybit")
+ALL = "all"  # both venues in one list, one row per coin
+# Bybit's name -> Binance's for the same coin. Measured 2026-11-29: prices within 0.3%, and 24 h of price moves
+# correlate 0.90 or more (PLAYSOUT: 498 hourly returns, 0.99). same_coin still checks the price each time.
+ALIASES = {"BEAM": "BEAMX", "BROCCOLI": "BROCCOLI714", "DATA": "DATAIP", "SOLAYER": "LAYER", "NEIROCTO": "NEIRO",
+           "OROCHI": "ON", "PUMPFUN": "PUMP", "RAYDIUM": "RAYSOL", "SKYAI1": "SKYAI", "PLAYSOUT": "PLAY",
+           "NIULAI": "牛来", "LONGXIA": "龙虾"}
+SAME_PRICE = 1.25  # the two tables can be minutes apart (hours after a restart), so a coin's two prices can differ
 BARS = 289  # 24 h of 5-minute candles plus the one forming
 STEP_MS = 300_000
 OI_EVERY = 300.0
 DAY = 86_400.0
-WORKERS = 20  # ~60 req/s: inside Bybit 600 per 5 s and Binance 2,400 weight per minute
+WORKERS = 20  # threads, not a rate: Bybit's rate is capped by bybit_wait
+BYBIT_RATE = 25.0  # requests a second per process: Bybit's candles refill at ~30 a second after a short burst
+# (measured 2026-11-29: at 50 a second, 176 of 514 coins got retCode 10006), well inside its documented 600 per 5 s
 SPARK = 48
 
 
+_bybit_lock = threading.Lock()
+_bybit_next = 0.0  # monotonic time of the next free request slot
+
+
+def bybit_wait() -> None:
+    """Wait for this process's next Bybit request slot. Unpaced, a table build sent 1,030 requests in 3.5 s (2026-11-29):
+    68 of 514 coins got candles, and the scan after it lost coins to HTTP 403."""
+    global _bybit_next
+    with _bybit_lock:
+        at = max(time.monotonic(), _bybit_next)
+        _bybit_next = at + 1 / BYBIT_RATE
+    time.sleep(max(0.0, at - time.monotonic()))
+
+
 def _get(url: str, **params: Any) -> Any:
+    if url.startswith(Bybit.base):
+        bybit_wait()
     if params:
         url += "?" + urllib.parse.urlencode(params)
-    with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Edgewise"}), timeout=15) as r:
+    with binance_budget.urlopen(urllib.request.Request(url, headers={"User-Agent": "Edgewise"}), timeout=15) as r:
         return json.load(r)
 
 
@@ -67,7 +95,8 @@ class Binance:
     def perps(self) -> list[str]:
         info = _get(f"{self.base}/fapi/v1/exchangeInfo")
         return [s["symbol"] for s in info["symbols"] if s.get("contractType") == "PERPETUAL"
-                and s.get("quoteAsset") == "USDT" and s.get("status") == "TRADING"]
+                and s.get("quoteAsset") == "USDT" and s.get("status") == "TRADING"
+                and s.get("underlyingType", "COIN") == "COIN"]  # coins only: no index, pre-market or TradFi contracts
 
     def tickers(self) -> dict[str, dict[str, float | None]]:
         """last, chg_1d (%), vol_1d (quote), funding_h (%), oi (None: Binance has no all-symbol OI)."""
@@ -104,7 +133,9 @@ class Bybit:
         while True:
             page = _get(f"{self.base}/v5/market/instruments-info", category="linear", limit=1000, cursor=cursor)["result"]
             out += [i["symbol"] for i in page["list"] if i.get("status") == "Trading" and i.get("quoteCoin") == "USDT"
-                    and i.get("contractType") == "LinearPerpetual"]
+                    and i.get("contractType") == "LinearPerpetual"
+                    # coins only: Bybit lists US stocks, ETFs, commodities and FX as perps too (325 of 839 on 2026-11-28)
+                    and i.get("symbolType", "") in ("", "innovation") and not i.get("marketRegion")]
             cursor = page.get("nextPageCursor") or ""
             if not cursor or not page["list"]:
                 return out
@@ -148,7 +179,8 @@ class Book:
         have = self.bars.get(sym) or []
         n = BARS if not have else min(BARS, int((now_ms - have[-1][0]) // STEP_MS) + 2)
         try:
-            new = self.api.candles(sym, n)
+            with binance_budget.bulk():
+                new = self.api.candles(sym, n)
         except Exception:  # noqa: BLE001 — one symbol failing keeps its old candles
             return
         merged = {r[0]: r for r in have}
@@ -223,8 +255,87 @@ def _ttl() -> float:
     return float((cfg.get("refresh_s") or {}).get("crypto", 60))
 
 
-_tables = {v: Lazy(Book(api).build, _ttl(), name=v) for v, api in (("binance", Binance()), ("bybit", Bybit()))}
+_apis = {"binance": Binance(), "bybit": Bybit()}
+_tables = {v: Lazy(Book(api).build, _ttl(), name=v) for v, api in _apis.items()}
+
+
+def coin(ticker: str) -> tuple[str, int]:
+    """(coin, contract multiplier): 1000SHIBUSDT and SHIB1000USDT -> ("SHIB", 1000), 1MBABYDOGEUSDT -> 1,000,000."""
+    b = ticker.removesuffix("USDT")
+    if m := re.match(r"^(10{2,}|1M)(?=[A-Z])(.+)$", b):
+        return m[2], 1_000_000 if m[1] == "1M" else int(m[1])
+    if m := re.match(r"^(.+?)(10{2,})$", b):
+        return m[1], int(m[2])
+    return b, 1
+
+
+def same_coin(a: dict[str, Any], b: dict[str, Any]) -> bool:
+    """Two rows named alike are one coin only when the price of one coin (not of one contract) agrees too."""
+    x, y = a["last"] / coin(a["ticker"])[1], b["last"] / coin(b["ticker"])[1]
+    return x > 0 and y > 0 and max(x, y) / min(x, y) <= SAME_PRICE
+
+
+def merge(binance: list[dict[str, Any]], bybit: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """One row per coin, with the venues that list it. A coin on both keeps Binance's row (symbol and numbers), or
+    Bybit's when Binance had no trades today. Numbers are never added up: the venues do not measure the same fields."""
+    by_coin: dict[str, dict[str, Any]] = {}
+    for r in bybit:
+        name = coin(r["ticker"])[0]
+        by_coin.setdefault(name, r)
+        by_coin.setdefault(ALIASES.get(name, name), r)
+    by_ticker = {r["ticker"]: r for r in bybit}
+    out, used = [], set()
+    for a in binance:
+        b = next((x for x in (by_ticker.get(a["ticker"]), by_coin.get(coin(a["ticker"])[0]))
+                  if x and x["symbol"] not in used and same_coin(a, x)), None)
+        if b is None:
+            out.append({**a, "venues": ["binance"]})
+            continue
+        used.add(b["symbol"])
+        main = a if (a.get("vol_1d") or 0) > 0 or not (b.get("vol_1d") or 0) > 0 else b
+        out.append({**main, "venues": list(VENUES)})
+    return out + [{**b, "venues": ["bybit"]} for b in bybit if b["symbol"] not in used]
+
+
+def listing(venue: str) -> tuple[list[dict[str, Any]], dict[str, int], dict[str, str]]:
+    """(coins, {venue: coins listed}, {venue: error}) read from the exchanges now, without candles. Scans use this: the
+    saved table can be a day old and miss a coin listed since."""
+    got: dict[str, list[dict[str, Any]]] = {}
+    errors: dict[str, str] = {}
+    for v in VENUES if venue == ALL else (venue,):
+        try:
+            with binance_budget.bulk():
+                ticks = _apis[v].tickers()
+                got[v] = [{"ticker": s, "symbol": f"{v.upper()}:{s}.P", "last": ticks[s]["last"], "vol_1d": ticks[s]["vol_1d"]}
+                          for s in _apis[v].perps() if s in ticks and ticks[s]["last"]]
+        except Exception as e:  # noqa: BLE001 - one venue that cannot be read must not stop the other
+            errors[v] = f"{type(e).__name__}: {str(e)[:120]}"
+    if not got:
+        raise ScreenerError("; ".join(f"{v.title()}: {e}" for v, e in errors.items()))
+    return merge(got.get("binance", []), got.get("bybit", [])), {v: len(r) for v, r in got.items()}, errors
 
 
 def table(venue: str) -> dict[str, Any]:
-    return _tables[venue].get()
+    """One venue's table, or ALL: both merged. If one venue cannot be read, ALL shows the other and says so in `error`."""
+    if venue != ALL:
+        t = _tables[venue].get()
+        return {**t, "rows": [{**r, "venues": [venue]} for r in t["rows"]]}
+
+    def read(v: str) -> dict[str, Any] | ScreenerError:
+        try:
+            return _tables[v].get()
+        except ScreenerError as e:
+            return e
+
+    with ThreadPoolExecutor(len(VENUES)) as pool:  # a first build takes up to a minute: build both at once
+        got = dict(zip(VENUES, pool.map(read, VENUES), strict=True))
+    ok = {v: t for v, t in got.items() if isinstance(t, dict)}
+    errors = [f"{v.title()}: {t if isinstance(t, ScreenerError) else t['error']}" for v, t in got.items()
+              if isinstance(t, ScreenerError) or t.get("error")]
+    if not ok:
+        raise ScreenerError("; ".join(errors))
+    rows = merge(*(ok[v]["rows"] if v in ok else [] for v in VENUES))
+    return {"venue": ALL, "source": " + ".join(t["source"] for t in ok.values()), "universe": len(rows),
+            "listed": {v: len(t["rows"]) for v, t in ok.items()}, "missing_venues": [v for v in VENUES if v not in ok],
+            "as_of": min(t["as_of"] for t in ok.values()), "rows": rows,
+            "stale": any(t.get("stale") for t in ok.values()), "error": "; ".join(errors) or None}

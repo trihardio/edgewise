@@ -1,0 +1,23 @@
+/* Quant > Models > Cross-venue. Colours come from styles/tokens.css only; panels, tiles, tables and charts use the shared looks. */
+.qm-xv-event { margin: 0 0 var(--s3); font-size: var(--text-sm); color: var(--mute); }
+.qm-xv-event b { color: var(--text-1); font-weight: 600; }
+.qm-xv-link { color: var(--text-2); text-decoration: underline; text-underline-offset: 2px; }
+.qm-xv-link:hover { color: var(--text-1); }
+.qm-xv .tiles + .tiles { margin-top: var(--s2); }
+.qm-xv-co .tile { cursor: pointer; }
+.qm-xv-days { display: flex; justify-content: flex-end; margin: var(--s3) 0 var(--s2); }
+
+/* one ink per company; the three dashed ones carry the dash from the shared is-s3 class */
+.qm-xv .qm-xv-nvda { --c: var(--data); }
+.qm-xv .qm-xv-msft { --c: var(--ind-2); }
+.qm-xv .qm-xv-aapl { --c: var(--text-1); }
+.qm-xv .qm-xv-googl { --c: var(--data-2); }
+.qm-xv .qm-xv-amzn { --c: var(--ind-1); }
+.qm-xv .qm-xv-tsla { --c: var(--ind-3); }
+.qm-xv .q-line.qm-xv-l { stroke-width: 1.3; opacity: 0.8; }
+.qm-xv .q-line.is-sel { stroke-width: 2.6; }
+.qm-xv .q-line.qm-xv-band { --c: var(--faint); stroke-width: 1; stroke-dasharray: 2 4; }
+.qm-xv-tipsel { color: var(--text-1); font-weight: 600; }
+
+.qm-xv-table .r, .qm-xv-table th.r { text-align: right; }
+.qm-xv-table tfoot th, .qm-xv-table tfoot td { color: var(--mute); font-weight: 400; }

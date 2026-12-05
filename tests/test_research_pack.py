@@ -109,3 +109,15 @@ def test_route_serves_the_saved_pack(tmp_path, monkeypatch):
     assert r.status_code == 200 and r.json()["verdict"]["score"] == 8 and (tmp_path / "IDX-AYAM.json").exists()
     assert c.get("/api/research/pack", params={"symbol": "SYNTH:demo"}).status_code == 422
     assert c.get("/api/research/pack", params={"symbol": "../etc"}).status_code == 422
+
+
+def test_no_support_under_the_price_is_said_in_words():
+    """A close at a new 6-month low has no support mapped under it: the retest case says so, never "n/a"."""
+    d = daily([*np.linspace(500, 310, 139), 300.0])  # the last close is under every earlier low
+    p = pack.compute("IDX:TEST", pack.Inputs(daily=d, minutes=None, shares=None, currency="IDR"), CFG, built_at="t")
+    assert not any(lv["key"].startswith("support") for lv in p["levels"])
+    text = " ".join(f"{s['trigger']} {s['route']} {s['risk']}" for s in p["scenarios"])
+    assert len(p["scenarios"]) == 3 and "n/a" not in text and "below support" not in text
+    assert "No support is mapped" in p["scenarios"][1]["trigger"]
+    assert "already under the 6-month low" in p["scenarios"][2]["trigger"]  # 300 is under 308: nothing left to break
+    assert p["verdict"]["rule"].startswith("No support is mapped") and p["verdict"]["risk_line"] is None

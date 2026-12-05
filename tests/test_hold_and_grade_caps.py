@@ -1,5 +1,6 @@
 """The soft time stop (exit on the first close in profit after N bars) and the 2026-11-25 grading caps."""
 import pandas as pd
+import pytest
 
 from edgewise.backtest import engine
 from edgewise.backtest.grade import grade_result
@@ -86,3 +87,15 @@ def test_batch_carried_by_a_few_stocks_is_capped_at_c():
     assert g["grade"] == "C" and "carried by a few stocks" in g["reasons"][0] and g["kind"] == "swing"
     b["summary"] |= {"positive_share_pct": 62.0, "median_expectancy_r": 0.1}
     assert grade_result(b)["grade"] == "A"
+
+
+def test_clustered_rule_ignores_win_rate_but_catches_one_stock_carrying_all():
+    from edgewise.backtest.grade import clustered
+    # 200 stocks, one trade each, 30% win at +4R: a trend profile the old "half the stocks positive" rule capped
+    trend = {f"S{i}": [4.0 if i % 10 < 3 else -1.0] for i in range(200)}
+    c = clustered(trend)
+    assert c["exp_r"] == pytest.approx(0.5) and c["p05_r"] > 0 and c["without_top_r"] > 0
+    # the same pooled +0.5R, but all of it from 3 stocks
+    lucky = {f"S{i}": [-1.0] for i in range(197)} | {"A": [100.0], "B": [100.0], "C": [97.0]}
+    c = clustered(lucky)
+    assert c["exp_r"] == pytest.approx(0.5) and c["without_top_r"] < 0

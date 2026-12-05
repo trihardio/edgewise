@@ -35,8 +35,9 @@ def _series(values: np.ndarray, df: pd.DataFrame) -> pd.Series:
 
 
 # ── order blocks ────────────────────────────────────────────────────────────────────────────────────────────────
-def _order_block(df: pd.DataFrame, n: int, lookback: int, max_age: int, bull: bool) -> pd.Series:
-    """Bullish OB: the last down-close candle within `lookback` bars before a bullish break of structure (bos_up).
+def _ob_scan(df: pd.DataFrame, n: int, lookback: int, max_age: int,
+             bull: bool) -> tuple[np.ndarray, tuple[float, float] | None]:
+    """The flag per bar, and the (low, high) of the block still valid on the last bar. Bullish OB: the last down-close candle within `lookback` bars before a bullish break of structure (bos_up).
     Zone = that candle's high..low, known at the break bar. True on bars after the break that trade into the zone
     and close inside or above it; a close through the far side (below the low) invalidates it. Mirror for bearish."""
     o, h, lo, c, _ = _arrays(df)
@@ -61,7 +62,16 @@ def _order_block(df: pd.DataFrame, n: int, lookback: int, max_age: int, bull: bo
                 if (c[j] < o[j]) if bull else (c[j] > o[j]):
                     top, bot, born = h[j], lo[j], t
                     break
-    return _series(out, df)
+    return out, (float(bot), float(top)) if born >= 0 and len(c) - 1 - born <= max_age else None
+
+
+def _order_block(df: pd.DataFrame, n: int, lookback: int, max_age: int, bull: bool) -> pd.Series:
+    return _series(_ob_scan(df, n, lookback, max_age, bull)[0], df)
+
+
+def ob_now(df: pd.DataFrame, bull: bool, n: int = 3, lookback: int = 10, max_age: int = 50) -> tuple[float, float] | None:
+    """(low, high) of the order block in_ob_bull / in_ob_bear is watching on the last bar."""
+    return _ob_scan(df, n, lookback, max_age, bull)[1]
 
 
 def in_ob_bull(df: pd.DataFrame, n: int = 3, lookback: int = 10, max_age: int = 50) -> pd.Series:
@@ -159,6 +169,14 @@ def _sr_levels(df: pd.DataFrame, n: int, tol: float, touches: int):
         sup[t] = max(below) if below else np.nan
         res[t] = min(above) if above else np.nan
     return _series(sup, df), _series(res, df)
+
+
+def sr_now(df: pd.DataFrame, n: int = 10, tol: float = 0.15, touches: int = 3) -> list[float]:
+    """Every support / resistance price on the last bar (the levels support() and resistance() pick the nearest of)."""
+    levels: list[list[float]] = []
+    for _, levels in _sr_scan(df, n, tol):
+        pass
+    return [lv[0] for lv in levels if lv[1] >= touches]
 
 
 def support(df: pd.DataFrame, n: int = 10, tol: float = 0.15, touches: int = 3) -> pd.Series:

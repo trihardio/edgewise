@@ -124,3 +124,13 @@ def test_route_caps_limit_at_50(fake_binance):
     assert TestClient(api.app).get("/api/movers?limit=51").status_code == 422
     body = TestClient(api.app).get("/api/movers?limit=5").json()
     assert body["movers"][0]["symbol"] == "BINANCE:BLESSUSDT"
+
+
+def test_a_coin_that_only_ends_like_a_leveraged_token_stays_in_the_movers(monkeypatch):
+    import sys
+    me = sys.modules[__name__]
+    monkeypatch.setattr(me, "INFO", {"symbols": INFO["symbols"] + [
+        {"symbol": "JUPUSDT", "baseAsset": "JUP", "quoteAsset": "USDT", "status": "TRADING"}]})
+    monkeypatch.setattr(me, "TICKERS", TICKERS + [{"symbol": "JUPUSDT", "quoteVolume": "7000"}])
+    monkeypatch.setattr(me, "ROLLING", ROLLING | {"JUPUSDT": (5.0, 0.21)})
+    assert {m["ticker"] for m in movers.get(limit=50)["movers"]} == {"BLESSUSDT", "BTCUSDT", "EVAAUSDT", "JUPUSDT"}

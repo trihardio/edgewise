@@ -26,7 +26,8 @@ tiers:                          # the deck's "priority & risk map"
 
 # Picks come only from strategies graded min_grade or better on real data (src/edgewise/brief/picks.py, grades in
 # vault/40-Backtests/Strategy Grades.md). No minimum: when no graded strategy fires, the brief shows none.
-picks:
+picks:                          # the newest brief shows the Screener's scan instead (D-113): show_max, min_grade,
+                                # min_value and min_price below apply to replays of past days and the strategy table
   min_grade: D                  # D = positive out-of-sample expectancy but 2+ gates fail, a critical one fails, or under 30 trades;
                                 # C = exactly one non-critical gate fails; B = every gate passes. Lowered from C to D by Rassam
                                 # on 2026-11-26 (D-076): a D pick has a positive but unproven record, so read its grade box.

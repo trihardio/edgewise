@@ -47,7 +47,7 @@ workflow:
 # the notes of its tools' `notes:` are added on top. Checked by make map.
 knowledge:
   source: ["Data Sources"]
-  evidence: ["Market Theories", "2026-11-27 Time-series tests on IDX", "2026-11-27 Quant anomalies on IDX"]
+  evidence: ["Market Theories", "2026-11-27 Time-series tests on IDX", "2026-11-27 Quant anomalies on IDX", "2026-11-28 Crypto strategy lab"]
   method: ["Time-Series Tests for Trading", "Deflated Sharpe Ratio and Backtest Overfitting", "Autocorrelation and Ljung-Box", "Fat Tails and Jarque-Bera"]
 
 reads_vault:

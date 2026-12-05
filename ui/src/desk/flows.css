@@ -14,13 +14,14 @@
 .desk-go > .btn-block { flex: 1 1 0; min-width: 0; width: auto; }
 .desk-go > .btn:not(.btn-block) { flex: none; }
 
-.fl { padding: var(--s5) var(--s5) var(--s6); display: grid; gap: var(--s4); }
+.fl { width: 100%; max-width: calc(var(--page-max) + 2 * var(--page-pad)); margin-inline: auto; padding: var(--s5) var(--page-pad) var(--s6); display: grid; gap: var(--s4); } /* the centred column every screen uses */
 .fl-h { font-size: var(--text-lg); font-weight: 600; margin-top: var(--s2); }
 .fl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: var(--s4); }
-.fl-card { display: grid; gap: var(--s3); padding: var(--s4); background: var(--raised); border: 1px solid var(--line); border-radius: var(--radius-panel); min-width: 0; }
+.fl-card { display: flex; flex-direction: column; gap: var(--s3); padding: var(--s4); background: var(--raised); border: 1px solid var(--line); border-radius: var(--radius-panel); min-width: 0; }
 .fl-card header { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s3); }
 .fl-name { font-size: 15px; font-weight: 600; text-align: left; }
-button.fl-name { color: var(--text-1); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
+button.fl-name { color: var(--text-1); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; transition: text-decoration-color var(--fast) var(--ease), color var(--fast) var(--ease); }
+button.fl-name:active { color: var(--text-2); }
 button.fl-name:hover { text-decoration-color: var(--accent); }
 .fl-model { font-size: var(--text-xs); white-space: nowrap; }
 .fl-role { font-size: var(--text-sm); line-height: 1.5; }
@@ -35,5 +36,5 @@ button.fl-name:hover { text-decoration-color: var(--accent); }
 .fl-why { font-size: var(--text-xs); line-height: 1.45; overflow-wrap: anywhere; }
 .fl-gate { font-size: var(--text-sm); line-height: 1.45; overflow-wrap: anywhere; }
 .fl-chip { font-size: var(--text-xs); padding: 2px 8px; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--bg); color: var(--text-1); overflow-wrap: anywhere; }
-.fl-subs { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: var(--text-xs); padding-top: var(--s2); border-top: 1px solid var(--line); }
+.fl-subs { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: var(--text-xs); margin-top: auto; padding-top: var(--s3); border-top: 1px solid var(--line); } /* the subagents sit on the card's bottom edge, so a row of cards lines up */
 .fl-subs > .mute { margin-right: var(--s1); }

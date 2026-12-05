@@ -68,14 +68,18 @@ crypto:
   cex_venues: [binance, bybit, okx, coinbase]   # ccxt ids
   dex_chains: [solana, ethereum, base, bsc]
   quote_currency: USDT
-  fees:                         # PLACEHOLDER: taker fees
-    spot_taker_pct: 0.10
-    perp_taker_pct: 0.05
+  fees:                         # taker fees, regular users, checked 2026-11-29 (yours can differ by account and region)
+    spot_taker_pct: 0.10        # spot symbols (not re-checked)
+    perp_taker_pct: 0.05        # Binance .P symbols (binance.com/en/support/faq/360033544231)
+    perp_taker_pct_bybit: 0.055 # Bybit .P symbols (bybit.com help center, Trading Fee Structure)
     dex_swap_pct: 0.30
   slippage_bps:
     majors: 2
     alts: 10
     memecoins: 100              # thin liquidity; backtests must be pessimistic
+  # perpetual funding, % of notional per 8 hours held, charged to longs and shorts in backtests (engine.Costs). 0.01 is
+  # Binance's and Bybit's base rate; real funding swings with positioning and often pays shorts, so this is a floor.
+  funding_pct_8h: 0.01
 
 forex:
   name: Forex

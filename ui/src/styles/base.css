@@ -1,11 +1,12 @@
 /* Reset, browser surfaces and the shared component classes used by every view. */
 @import './tokens.css';
+@import './dialogs.css';
 
 *, *::before, *::after { box-sizing: border-box; }
 * { margin: 0; }
 html, body, #root { height: 100%; }
 body {
-  background: var(--ground);
+  background: var(--chrome);
   color: var(--text-1);
   font: 400 var(--text) / 1.4 var(--font);
   -webkit-font-smoothing: antialiased;
@@ -38,18 +39,16 @@ dialog { margin: auto; } /* the reset above removes the browser's own centring o
 .r { text-align: right; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-/* panel heading: small caps label, more space above than below */
+/* panel heading: sentence case, as written (the small caps went with the 2026-12-01 rework) */
 .label {
-  font-size: var(--text-xs);
+  font-size: var(--text-sm);
   font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--faint);
+  color: var(--text-2);
 }
 .panel-title { padding: 18px var(--s4) 6px; }
 
 /* the one large figure in a panel */
-.figure { font: 600 var(--figure) / 1 var(--font-num); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+.figure { font: 400 var(--figure) / 1 var(--font-num); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
 
 /* key / value rows */
 .kv { display: grid; grid-template-columns: 1fr auto; gap: var(--s3); padding: 5px var(--s4); align-items: baseline; }
@@ -75,8 +74,8 @@ dialog { margin: auto; } /* the reset above removes the browser's own centring o
 
 /* segmented control */
 .seg { display: inline-flex; gap: 2px; }
-.seg button { padding: 5px 9px; border-radius: var(--radius); color: var(--text-2); transition: background var(--fast) var(--ease), color var(--fast) var(--ease); }
-.seg button:active { background: var(--active); }
+.seg button { padding: 5px 9px; border-radius: var(--radius); color: var(--text-2); transition: background var(--fast) var(--ease), color var(--fast) var(--ease), transform 120ms var(--ease); }
+.seg button:active { background: var(--active); transform: var(--press); }
 .seg button:hover { color: var(--text-1); background: var(--hover); }
 .seg button[aria-pressed='true'] { background: var(--active); color: var(--text-1); }
 .seg button:focus-visible { outline-offset: -2px; }
@@ -161,6 +160,7 @@ select.input { appearance: none; padding-right: 28px; background-image: linear-g
   transition: color var(--fast) var(--ease), background var(--fast) var(--ease);
 }
 .info-btn:hover, .info-btn:has(+ .info-pop:popover-open) { color: var(--text-1); background: var(--hover); }
+.info-btn:active { transform: var(--press); }
 .info-pop {
   position: fixed; inset: auto; margin: 0; width: max-content; max-width: min(48ch, calc(100vw - 16px)); padding: 10px 12px;
   background: var(--raised); color: var(--text-2); border: 1px solid var(--line-strong); border-radius: var(--radius);
@@ -180,40 +180,101 @@ select.input { appearance: none; padding-right: 28px; background-image: linear-g
 }
 .more[open] > summary::before { rotate: 45deg; }
 .more > summary:hover { color: var(--text-1); }
-.more-body { padding: 2px 0 var(--s2) 17px; color: var(--mute); font-size: var(--text-sm); line-height: 1.55; max-width: 78ch; animation: rise-in var(--dur-pop) var(--ease); }
+.more-body { padding: 2px 0 var(--s2) 17px; color: var(--mute); font-size: var(--text-sm); line-height: 1.55; max-width: 78ch; } /* the fold itself animates (motion, below) */
 .more-body > * + * { margin-top: var(--s2); }
+.more-body.wide { max-width: none; } /* a table in the fold: the 78ch measure is for prose */
 .clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 
 kbd { font: 500 var(--text-xs) / 1 var(--font-num); padding: 3px 5px; border: 1px solid var(--line-strong); border-radius: 3px; color: var(--mute); background: var(--raised); }
 
 /* ── motion (the scale is in tokens.css) ──────────────────────
-   Three jobs only: a pane arriving, something floating in from its trigger, and feedback on a press.
+   Five jobs: a pane arriving, something floating in from its trigger and leaving faster, a fold opening and
+   closing in place, the selection ink sliding to the chosen tab (lib/motion.ts), and feedback on a press.
    Data on screen never moves for effect. */
 @keyframes rise-in { from { opacity: 0; transform: translateY(var(--rise)); } }
 @keyframes fade-in { from { opacity: 0; } }
 @keyframes draw-in { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes pop-in { from { opacity: 0; transform: var(--pop-from); } }
+@keyframes pop-out { to { opacity: 0; transform: var(--pop-from); } }
 
 /* a tab panel settles in when its tab is chosen (the panel is keyed by its tab, so it mounts again) */
 [role='tabpanel'], .arrive { animation: rise-in var(--dur-pane) var(--ease); }
 .arrive-fade { animation: fade-in var(--dur-pane) var(--ease); }
 
+/* a card or menu React draws itself (not a native popover): it grows in from its trigger, and with usePresence
+   (ui.tsx) it stays for its exit, marked data-leaving. Zero specificity: the component sets its own origin. */
+:where(.float-in) { animation: pop-in var(--dur-pop) var(--ease); transform-origin: top; }
+:where(.float-in[data-leaving]) { animation: pop-out var(--dur-exit) var(--ease) forwards; pointer-events: none; }
+
 /* menus, popovers and dialogs grow from their trigger and leave faster than they came. :where() keeps this at
-   zero specificity, so a popover with its own motion (the select list) keeps it. The symbol search is opened
-   from the keyboard all day and stays instant. */
+   zero specificity, so a popover with its own motion (the select list) keeps it. A modal is not tied to a
+   trigger, so it grows from its centre. The symbol search is opened from the keyboard all day and stays instant. */
 :where([popover], dialog:not(.ss)) {
-  opacity: 0; transform: scale(0.97); transform-origin: top;
-  transition: opacity var(--fast) var(--ease), transform var(--fast) var(--ease),
-    overlay var(--fast) allow-discrete, display var(--fast) allow-discrete;
+  opacity: 0; transform: var(--pop-from); transform-origin: top;
+  transition: opacity var(--dur-exit) var(--ease), transform var(--dur-exit) var(--ease),
+    overlay var(--dur-exit) allow-discrete, display var(--dur-exit) allow-discrete;
 }
+:where(dialog:not(.ss)) { transform-origin: center; }
 :where([popover]:popover-open) { opacity: 1; transform: none; transition-duration: var(--dur-pop); }
 :where(dialog:not(.ss)[open]) { opacity: 1; transform: none; transition-duration: var(--dur-overlay); }
 @starting-style {
-  :where([popover]:popover-open, dialog:not(.ss)[open]) { opacity: 0; transform: scale(0.97); }
+  :where([popover]:popover-open, dialog:not(.ss)[open]) { opacity: 0; transform: var(--pop-from); }
 }
-:where(dialog:not(.ss))::backdrop { opacity: 0; transition: opacity var(--fast) var(--ease), overlay var(--fast) allow-discrete, display var(--fast) allow-discrete; }
+:where(dialog:not(.ss))::backdrop { opacity: 0; transition: opacity var(--dur-exit) var(--ease), overlay var(--dur-exit) allow-discrete, display var(--dur-exit) allow-discrete; }
 :where(dialog:not(.ss)[open])::backdrop { opacity: 1; transition-duration: var(--dur-overlay); }
 @starting-style { :where(dialog:not(.ss)[open])::backdrop { opacity: 0; } }
 
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+/* folds: every <details> grows to its content and shrinks back, closing faster than it opened. The content is
+   clipped top to bottom only, so a wide table inside still scrolls sideways. */
+details { interpolate-size: allow-keywords; }
+details::details-content {
+  block-size: 0; overflow-y: clip; overflow-clip-margin: 4px; opacity: 0;
+  transition: block-size var(--dur-pop) var(--ease), opacity var(--dur-exit) var(--ease), content-visibility var(--dur-pop) allow-discrete;
 }
+details[open]::details-content {
+  block-size: auto; opacity: 1;
+  transition: block-size var(--dur-pane) var(--ease), opacity var(--dur-pane) var(--ease), content-visibility var(--dur-pane) allow-discrete;
+}
+/* the same fold for a section React opens and closes (Collapse in ui.tsx); it only animates once toggled */
+.collapse {
+  display: grid; grid-template-rows: 1fr; opacity: 1;
+  transition: grid-template-rows var(--dur-pane) var(--ease), opacity var(--dur-pane) var(--ease);
+}
+.collapse > .collapse-in { min-height: 0; overflow-y: clip; overflow-clip-margin: 4px; }
+.collapse[data-open='false'] { grid-template-rows: 0fr; opacity: 0; transition-duration: var(--dur-pop), var(--dur-exit); }
+@starting-style { .collapse[data-enter] { grid-template-rows: 0fr; opacity: 0; } }
+
+/* reduced motion: movement goes (no rise, no grow, no press, folds snap), the fades that say "this changed" stay */
+@media (prefers-reduced-motion: reduce) {
+  :root { --rise: 0px; --press: none; --press-lg: none; --pop-from: none; }
+  *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+  details::details-content, .collapse { transition-property: opacity, content-visibility !important; }
+}
+
+/* ── page kit (D-134): every screen is one centred column with a title strip on top and bordered panels under it ── */
+.page {
+  width: 100%; max-width: calc(var(--page-max) + 2 * var(--page-pad)); margin-inline: auto; padding-inline: var(--page-pad);
+  display: grid; grid-template-rows: auto minmax(0, 1fr); min-height: 0; height: 100%;
+}
+.page-body { min-height: 0; overflow-y: auto; padding-block: var(--s3) var(--s5); display: grid; gap: var(--s3); align-content: start; }
+.pagebar { display: flex; align-items: center; gap: var(--s4); min-height: 48px; min-width: 0; border-bottom: 1px solid var(--line-strong); }
+.pagebar-title { font-size: 18px; font-weight: 600; letter-spacing: -0.01em; white-space: nowrap; }
+/* one line of stats; in a narrow window the ones that do not fit wrap onto a hidden second line, so a stat is
+   shown whole or not at all, never cut mid-word */
+.pagebar-stats { display: flex; flex-wrap: wrap; align-items: center; min-width: 0; height: 22px; overflow: hidden; white-space: nowrap; color: var(--mute); font-size: var(--text-sm); }
+.pb-stat { display: inline-flex; align-items: baseline; gap: 8px; height: 22px; line-height: 22px; padding: 0 var(--s4); border-left: 1px solid var(--line-strong); }
+.pb-stat b { color: var(--text-1); font-weight: 500; font-size: var(--text); }
+.pagebar-end { margin-left: auto; display: flex; align-items: center; gap: var(--s3); flex: none; }
+.panel { background: var(--bg); border: 1px solid var(--line-strong); min-width: 0; min-height: 0; }
+.panel-head { display: flex; align-items: baseline; gap: var(--s2); padding: 10px var(--s3) 6px; font-size: 13px; font-weight: 600; }
+.panel-head::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--data); align-self: center; flex: none; }
+.panel-head > small { margin-left: auto; font-weight: 400; font-size: var(--text-xs); color: var(--faint); }
+/* a row of headline numbers: name, the number, one line under it */
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: var(--s2); }
+.tile { background: var(--bg); border: 1px solid var(--line-strong); padding: 10px var(--s3); display: grid; gap: 2px; align-content: start; text-align: left; min-width: 0; }
+.tile > span { font-size: var(--text-xs); color: var(--mute); }
+.tile > b { font: 400 26px / 1.1 var(--font-num); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+.tile > small { font-size: var(--text-xs); color: var(--faint); }
+button.tile { transition: border-color var(--fast) var(--ease), background var(--fast) var(--ease), transform 120ms var(--ease); }
+button.tile:active { transform: var(--press-lg); }
+button.tile:hover, .tile[aria-pressed='true'], .tile[aria-current='true'] { border-color: var(--line-hover); background: var(--panel-2); }

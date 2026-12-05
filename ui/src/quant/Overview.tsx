@@ -158,7 +158,7 @@ function YieldCurve({ q }: { q: ReturnType<typeof useQuery<QuantRates>> }) {
 function Positioning({ q, onOpen }: { q: ReturnType<typeof useQuery<CotSummary>>; onOpen: (key: string) => void }) {
   const [at, setAt] = useState<string | null>(null)
   return (
-    <Panel title="COT positioning" info={<Info label="About COT positioning">CFTC, speculators, 3-year index: where their net position sits in its own 3-year range. Green is the upper third, red the lower third, grey the middle. An extreme is 90 or more, or 10 or less.</Info>}>
+    <Panel title="COT positioning" cls="is-fill" info={<Info label="About COT positioning">CFTC, speculators, 3-year index: where their net position sits in its own 3-year range. Green is the upper third, red the lower third, grey the middle. An extreme is 90 or more, or 10 or less.</Info>}>
       <Ready q={q} h={300}>{(c) => {
         const m = c.markets.find((x) => x.key === at)
         const crowded = c.markets.filter((x) => x.index_3y !== null && (x.index_3y >= 90 || x.index_3y <= 10))
@@ -198,7 +198,7 @@ const rateVal = (v: number, unit: string) => (unit === '%' ? pct(v) : unit === '
 
 function Rates({ q }: { q: ReturnType<typeof useQuery<QuantRates>> }) {
   return (
-    <Panel title="Rates and volatility" info={<Info label="Sources">US Treasury and Yahoo.</Info>}>
+    <Panel title="Rates and volatility" cls="is-fill" info={<Info label="Sources">US Treasury and Yahoo.</Info>}>
       <Ready q={q} h={300}>{(r) => (
         <table className="table q-rates">
           <thead><tr><th scope="col">Indicator</th><th scope="col" className="r">Last</th><th scope="col" className="r">1 month</th><th scope="col">1-year range</th></tr></thead>

@@ -14,6 +14,22 @@ BARS_PER_YEAR = {"1m": 525_600, "3m": 175_200, "5m": 105_120, "15m": 35_040, "30
                  "4h": 2_190, "8h": 1_095, "12h": 730, "1d": 365, "1w": 52}
 
 
+def underwater_days(equity: pd.Series) -> float:
+    """Longest spell below a prior peak, from the peak to the recovery (or the last bar), in days; bars without dates."""
+    n = len(equity)
+    if n < 2:
+        return 0.0
+    peaks = np.flatnonzero((equity >= equity.cummax()).to_numpy())  # bar 0 is always a peak
+    ends = np.append(peaks[1:], n - 1)
+    under = np.append(np.diff(peaks) > 1, peaks[-1] < n - 1)  # a spell needs at least one bar below the peak
+    if not under.any():
+        return 0.0
+    idx = equity.index
+    t = (np.asarray((idx - idx[0]) / pd.Timedelta(days=1), dtype=float) if isinstance(idx, pd.DatetimeIndex)
+         else np.arange(n, dtype=float))
+    return float((t[ends] - t[peaks])[under].max())
+
+
 def stats(trades: pd.DataFrame, equity: pd.Series, timeframe: str, equity0: float) -> dict[str, Any]:
     n = len(trades)
     out: dict[str, Any] = {"trades": n}
@@ -29,6 +45,10 @@ def stats(trades: pd.DataFrame, equity: pd.Series, timeframe: str, equity0: floa
             "max_drawdown_pct": 100 * float(dd.min()) if len(dd) else 0.0,
             "sharpe": float(r.mean() / r.std() * np.sqrt(bpy)) if r.std() > 0 else 0.0,
             "sortino": float(r.mean() / r[r < 0].std() * np.sqrt(bpy)) if (r < 0).sum() > 1 else 0.0,
+            # tail risk of one bar of the account (historical, no normal assumption), as positive loss %
+            "var95_pct": -100 * float(r.quantile(0.05)) if len(r) else 0.0,
+            "es975_pct": -100 * float(r[r <= r.quantile(0.025)].mean()) if len(r) else 0.0,
+            "max_underwater_days": underwater_days(equity),
         })
     if n == 0:
         return out
@@ -45,6 +65,7 @@ def stats(trades: pd.DataFrame, equity: pd.Series, timeframe: str, equity0: floa
         "avg_loss_r": float(losses["r"].mean()) if len(losses) else 0.0,
         "expectancy_r": float(rr.mean()),
         "profit_factor": float(gross_win / gross_loss) if gross_loss > 0 else float("inf"),
+        "tail5_r": float(rr.nsmallest(max(1, int(np.ceil(0.05 * n)))).mean()),  # expected shortfall of trades: worst 5%
         "avg_bars_held": float(trades["bars"].mean()),
         "longest_losing_streak": int(longest),
         "exposure_pct": 100 * float(trades["bars"].sum()) / max(len(equity), 1) if equity is not None else None,
@@ -53,8 +74,13 @@ def stats(trades: pd.DataFrame, equity: pd.Series, timeframe: str, equity0: floa
     return out
 
 
-def split_is_oos(trades: pd.DataFrame, equity: pd.Series, oos_frac: float):
-    cut = equity.index[int(len(equity) * (1 - oos_frac))] if len(equity) else None
+def split_is_oos(trades: pd.DataFrame, equity: pd.Series, oos_frac: float | str):
+    # oos_frac: the last share of the bars, or a date (YYYY-MM-DD): every trade entered from it is out of sample. The
+    # date serves rules whose trades sit at the start of a coin's history (listing age), which a share puts in-sample.
+    if isinstance(oos_frac, str):
+        cut = pd.Timestamp(oos_frac, tz=equity.index.tz) if len(equity) else None
+    else:
+        cut = equity.index[int(len(equity) * (1 - oos_frac))] if len(equity) else None
     if cut is None or trades.empty:
         return (trades, equity), (trades.iloc[0:0], equity.iloc[0:0]), cut
     t_is, t_oos = trades[trades["entry_time"] < cut], trades[trades["entry_time"] >= cut]

@@ -1,0 +1,47 @@
+/* Dialogs every screen opens: the .dlg base (chart/Dialog.tsx and every dialog built on it), the symbol search (.ss),
+   the interval and date prompts (.kp), the shortcut sheet (.ks) and the toast. Loaded with base.css, so they are styled
+   on every screen: they used to live in the chart screen's CSS, which only loads with the chart (D-156). */
+.dlg {
+  margin: auto; padding: 0; border: 1px solid var(--line-strong); border-radius: var(--radius-panel);
+  background: var(--raised); color: var(--text-1); max-width: calc(100vw - 32px);
+}
+dialog.dlg:not([open]) { display: none; } /* a variant that sets its own display (.dlg.scn) must not show while shut; this is the same value the browser gives, so the kit's 110 ms exit (display allow-discrete) still runs */
+.dlg::backdrop { background: color-mix(in srgb, var(--bg) 60%, transparent); }
+.dlg input[type='checkbox'], .dlg input[type='radio'], .dlg input[type='range'] { accent-color: var(--accent); } /* the browser's blue is not in the palette */
+.ss { margin-top: 12vh; width: 560px; }
+.ss-box { display: grid; }
+.ss-input { height: 44px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; font-size: var(--text-lg); padding: 0 var(--s4); }
+.ss-list { list-style: none; padding: 4px 0; max-height: 50vh; overflow-y: auto; }
+.ss-list:empty { display: none; }
+.ss-opt { display: grid; grid-template-columns: auto 1fr; gap: var(--s3); align-items: baseline; padding: 8px var(--s4); cursor: pointer; }
+.ss-opt[aria-selected='true'] { background: var(--accent-wash); box-shadow: inset 0 0 0 1px var(--accent); }
+.ss-opt b { font-weight: 500; }
+.ss-msg { padding: 10px var(--s4); line-height: 1.5; }
+.ss-foot { display: flex; flex-wrap: wrap; gap: 6px var(--s4); padding: 10px var(--s4); border-top: 1px solid var(--line); font-size: var(--text-xs); }
+
+.kp { margin: auto auto 18vh; width: 340px; }
+.kp-box { display: grid; gap: var(--s2); padding: var(--s4); }
+.kp-box p { font-size: var(--text-sm); line-height: 1.5; }
+.kp-problem { color: var(--down); }
+.kp input[type='date'] { color-scheme: dark; }
+
+.ks { width: 820px; max-height: calc(100vh - 64px); }
+.ks-box { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; max-height: calc(100vh - 66px); }
+.ks-head { display: flex; justify-content: space-between; align-items: center; padding: 12px var(--s4); border-bottom: 1px solid var(--line); }
+.ks-cols { overflow-y: auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--s5); align-items: start; padding: 0 var(--s4) var(--s4); }
+.ks-group { padding: 18px 0 6px; }
+.ks-row { display: grid; grid-template-columns: 112px 1fr; gap: var(--s3); padding: 4px 0; align-items: baseline; break-inside: avoid; }
+.ks-row dt { display: flex; flex-wrap: wrap; gap: 4px; }
+.ks-row dd { line-height: 1.45; }
+.ks-foot { padding: 10px var(--s4); border-top: 1px solid var(--line); font-size: var(--text-sm); }
+.ks-row dd > .mute { display: block; font-size: var(--text-sm); } /* a note sits under the action it explains, not run on after it */
+@media (max-width: 760px) { .ks-cols { grid-template-columns: minmax(0, 1fr); } }
+
+.toast {
+  position: fixed; left: 50%; bottom: 24px; z-index: 50; max-width: min(560px, calc(100vw - 32px));
+  padding: 8px 14px; border: 1px solid var(--line-strong); border-radius: var(--radius);
+  background: var(--active); color: var(--text-1); font-size: var(--text-sm); line-height: 1.45;
+  opacity: 0; translate: -50% var(--rise); pointer-events: none; visibility: hidden; /* keeps its last words while fading out (keymap.tsx), hidden from screen readers once gone */
+  transition: opacity var(--dur-exit) var(--ease), translate var(--dur-exit) var(--ease), visibility var(--dur-exit);
+}
+.toast[data-on='true'] { opacity: 1; translate: -50% 0; visibility: visible; transition-duration: var(--dur-pop); }

@@ -1,14 +1,17 @@
-// Screener: Orion Terminal's screener table, in three groups (IDX · US · Crypto, with Binance or Bybit for crypto).
+// Screener: Orion Terminal's screener table, in three groups (IDX · US · Crypto). Crypto is Binance and Bybit
+// together, one row per coin with the logos of the exchanges that list it.
 // Free public data only (GET /api/screener); the server refreshes once a minute for crypto and every 5 minutes for
 // stocks, and only while this screen is open. The Screener bot lives here (it left the Desk scene, 2026-11-24).
-import { Bot as BotIcon, ChartCandlestick, Star } from 'lucide-react'
+import { ArrowDown, ArrowUp, ChartCandlestick, ChevronsUpDown, ScanSearch, Star } from 'lucide-react'
 import { useMemo, useState } from 'react'
-import { api, useQuery, type Meta, type QuickFilter, type ScreenerGroup, type ScreenRow, type ScreenTable, type Venue } from '../api'
+import { api, useQuery, type Meta, type QuickFilter, type ScreenerGroup, type ScreenRow, type ScreenTable } from '../api'
 import { Dialog } from '../chart/Dialog'
+import { openSetup } from '../chart/openSetup'
 import { addSymbol, inWatchlist, removeSymbol } from '../chart/state'
-import { Info, Notice, Segmented, Skeleton } from '../components/ui'
-import { BotPanel } from '../desk/BotPanel'
+import { Info, Notice, PageBar, Skeleton, Stat } from '../components/ui'
 import { Report } from '../desk/Report'
+import { ForwardBot } from '../screener/ForwardBot'
+import { VenueLogos } from '../screener/VenueLogos'
 import { update, useDesk } from '../desk/runs'
 import { fmtNum, fmtPrice, tickerOf } from '../lib/format'
 import { setState, useStore } from '../lib/store'
@@ -17,7 +20,6 @@ import './desk.css'
 import './screener.css'
 
 const GROUPS: Record<string, ScreenerGroup> = { IDX: 'idx', US: 'us', Crypto: 'crypto' }
-const VENUES: Record<string, Venue> = { Binance: 'binance', Bybit: 'bybit' }
 const NF = new Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: 2 })
 
 type Num = number | null | undefined
@@ -86,7 +88,7 @@ function Table({ meta, data, group }: { meta: Meta; data: ScreenTable; group: Sc
   const extras = useStore((s) => s.extraSymbols)
   const hidden = useStore((s) => s.hiddenSymbols)
   const cols = useMemo(() => columns(group), [group])
-  const defaultSort = group === 'crypto' ? (data.venue === 'binance' ? 'trd_15m' : 'vol_1h') : 'value'
+  const defaultSort = group === 'crypto' ? 'vol_1h' : 'value'
   const [sort, setSort] = useState<{ key: string; desc: boolean; abs?: boolean }>({ key: defaultSort, desc: true })
   const [chips, setChips] = useState<string[]>([])
   const [q, setQ] = useState('')
@@ -118,7 +120,9 @@ function Table({ meta, data, group }: { meta: Meta; data: ScreenTable; group: Sc
     return (
       <th key={key} scope="col" title={title} aria-sort={on ? (sort.desc ? 'descending' : 'ascending') : 'none'}>
         <button type="button" onClick={() => setSort(on ? { key, desc: !sort.desc, abs: sort.abs } : { key, desc: key !== 'symbol' })}>
-          {label}<span className="scr-arrow" data-on={on}>{on ? (sort.desc ? '▼' : '▲') : '▲▼'}</span>
+          {label}<span className="scr-arrow" data-on={on} aria-hidden="true">
+            {on ? (sort.desc ? <ArrowDown size={11} strokeWidth={2} /> : <ArrowUp size={11} strokeWidth={2} />) : <ChevronsUpDown size={11} strokeWidth={1.8} />}
+          </span>
         </button>
       </th>
     )
@@ -128,7 +132,7 @@ function Table({ meta, data, group }: { meta: Meta; data: ScreenTable; group: Sc
     <>
       <div className="scr-bar">
         <input className="input scr-search" placeholder="Search…" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search symbols" />
-        <span className="scr-count num">{shown.length}/{data.rows.length} Symbols</span>
+        <span className="scr-count num">{shown.length}/{data.rows.length} symbols</span>
         <div className="scr-chips" role="group" aria-label="Quick filters">
           {data.quick_filters.map((f) => (
             <button key={f.id} type="button" className="scr-chip" aria-pressed={chips.includes(f.id)}
@@ -151,7 +155,7 @@ function Table({ meta, data, group }: { meta: Meta; data: ScreenTable; group: Sc
           <tbody>
             {shown.map((r) => {
               const watched = inWatchlist(r.symbol, meta, extras, hidden)
-              const open = () => setState({ symbol: r.symbol, view: 'chart' })
+              const open = () => openSetup(r.symbol)
               return (
                 <tr key={r.symbol} onDoubleClick={open}>
                   <td className="scr-act">
@@ -169,6 +173,7 @@ function Table({ meta, data, group }: { meta: Meta; data: ScreenTable; group: Sc
                     <div>
                       <span className="scr-mono" aria-hidden="true">{String(r.ticker).replace(/^\d+/, '').slice(0, 2)}</span>
                       <b>{r.ticker}</b>
+                      {group === 'crypto' && <VenueLogos venues={r.venues} symbol={r.symbol} />}
                       {r.name ? <span className="scr-name">{r.name}</span> : null}
                     </div>
                   </td>
@@ -186,53 +191,59 @@ function Table({ meta, data, group }: { meta: Meta; data: ScreenTable; group: Sc
 
 export default function ScreenerView({ meta }: { meta: Meta }) {
   const [groupLabel, setGroup] = useState('Crypto')
-  const [venueLabel, setVenue] = useState('Binance')
-  const group = GROUPS[groupLabel], venue = VENUES[venueLabel]
-  const q = useQuery(`screener:${group}:${group === 'crypto' ? venue : ''}`, () => api.screener(group, venue), group === 'crypto' ? 60_000 : 300_000)
+  const [botState, setBotState] = useState<string | null>(null)
+  const group = GROUPS[groupLabel]
+  const q = useQuery(`screener:${group}`, () => api.screener(group), group === 'crypto' ? 60_000 : 300_000)
   const data = q.data
 
   const bots = useQuery('bots', api.bots)
   const bot = bots.data?.bots.find((b) => b.id === 'screener')
   const { runs, report } = useDesk()
-  const [panel, setPanel] = useState(false) // local, so opening it here does not open a panel on the Desk
   const shownReport = runs.find((r) => r.key === report && r.bot === 'screener')
   const closeReport = () => update({ report: null })
-  const panelOpen = panel && !!bot
 
-  const where = group === 'crypto' ? `${venueLabel} USDT perpetuals` : group === 'idx' ? 'LQ45 + your IDX watchlist' : 'S&P 500 + your US watchlist'
+  const where = group === 'crypto' ? 'Binance and Bybit USDT perpetuals' : group === 'idx' ? 'LQ45 + your IDX watchlist' : 'S&P 500 + your US watchlist'
   let body
   if (!data && q.loading) body = (
     <div className="scr-wait">
       <p className="mute scr-loading">Loading {where}.
-        <Info label="Why the first load is slow">The first load reads every symbol{group === 'crypto' ? ' (about 30 s)' : ' from Yahoo (up to a minute for the S&P 500)'}; after that it opens at once.</Info>
+        <Info label="Why the first load is slow">The first load reads every symbol{group === 'crypto' ? ' (up to a minute)' : ' from Yahoo (up to a minute for the S&P 500)'}; after that it opens at once.</Info>
       </p>
       {[0, 1, 2, 3, 4, 5].map((i) => <Skeleton key={i} h={30} />)}
     </div>
   )
   else if (!data) body = <Notice title="The screener did not load" action={<button type="button" className="btn btn-quiet btn-sm" onClick={q.refresh}>Try again</button>}>{q.error?.message}</Notice>
-  else body = <Table key={group + venue} meta={meta} data={data} group={group} />
+  else body = <Table key={group} meta={meta} data={data} group={group} />
 
   const asOf = data ? new Date(data.as_of).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: meta.display_timezone }) : null
   const behind = data?.behind?.length ?? 0
   const liveAt = data?.live_at ? new Date(data.live_at * 1000).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: meta.display_timezone }) : null
   return (
-    <div className="scr" data-panel={panelOpen}>
-      <section className="scr-main" aria-label="Screener">
-        <header className="scr-top">
-          <Segmented options={Object.keys(GROUPS)} value={groupLabel} onChange={setGroup} label="Market" />
-          {group === 'crypto' && <Segmented options={Object.keys(VENUES)} value={venueLabel} onChange={setVenue} label="Venue" />}
-          <span className="scr-src">
-            {data ? <>
-              <Info label="Data source">{data.source}{liveAt ? `. Prices to ${liveAt}.` : ''}{data.error ? ` Refresh error: ${data.error}` : ''}</Info>
-              <span>updated {asOf}{data.error ? ' · refresh failed, showing the last good table' : data.stale ? ' · refreshing' : ''}</span>
-            </> : where}
-          </span>
-          <button type="button" className="btn btn-quiet btn-sm scr-botbtn" aria-pressed={panelOpen} disabled={!bot}
-            title={bot ? 'Ask the Screener bot. A run uses your Claude plan.' : 'The Screener bot did not load'}
-            onClick={() => { if (!panelOpen) update({ shown: runs.find((r) => r.bot === 'screener')?.key ?? null }); setPanel(!panelOpen) }}>
-            <BotIcon size={15} strokeWidth={1.6} aria-hidden="true" /> Screener bot
-          </button>
-        </header>
+    <div className="page scr">
+      <PageBar title="Screener" stats={<>
+        {data && <Stat label="Symbols">{data.rows.length}</Stat>}
+        {data && <Stat label="Updated">
+          {asOf}{data.error ? ' · refresh failed' : data.stale ? ' · refreshing' : ''}
+          <Info label="Data source">{data.source}.{group === 'crypto' ? ` One row per coin: ${Object.entries(data.listed ?? {}).map(([v, n]) => `${n} on ${v === 'bybit' ? 'Bybit' : 'Binance'}`).join(', ')}. A coin on both shows Binance's price, volume, open interest and funding (Bybit's when Binance has no trades); the two are never added together. Stocks, indexes and pre-market contracts are left out.` : ''}{liveAt ? ` Prices to ${liveAt}.` : ''}{data.error ? ` Refresh error: ${data.error}` : ''} Showing {where}.</Info>
+        </Stat>}
+        {(group === 'crypto' || group === 'idx') && botState && <Stat label="Bot">{botState}</Stat>}
+      </>}>
+        <div role="tablist" aria-label="Market">
+          {Object.keys(GROUPS).map((g) => (
+            <button key={g} type="button" role="tab" aria-selected={g === groupLabel} onClick={() => setGroup(g)}>{g}</button>
+          ))}
+        </div>
+        <button type="button" className="btn btn-quiet btn-sm scr-botbtn" aria-haspopup="dialog" onClick={() => setState({ scanOpen: true })}
+          title="Scan a market for setups (⌘J). Free data, no AI.">
+          <ScanSearch size={15} strokeWidth={1.6} aria-hidden="true" /> Scan setups
+        </button>
+      </PageBar>
+      <div className="page-body scr-body">
+        {/* not key={group}: the Table below has that key, and a shared key left the old bot on the page */}
+        {(group === 'crypto' || group === 'idx') && <ForwardBot key={`bot-${group}`} market={group} tz={meta.display_timezone} onState={setBotState} />}
+        {!!data?.missing_venues?.length && (
+          <p className="scr-note">{data.missing_venues.map((v) => (v === 'bybit' ? 'Bybit' : 'Binance')).join(' and ')} did not load, so coins only listed there are missing. It tries again every minute.</p>
+        )}
         {behind > 0 && data?.session && (
           <p className="scr-note">
             Yahoo has no close yet for the {new Date(data.session * 1000).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' })} session
@@ -240,8 +251,7 @@ export default function ScreenerView({ meta }: { meta: Meta }) {
           </p>
         )}
         {body}
-      </section>
-      {panelOpen && bot && <BotPanel bot={bot} meta={meta} onClose={() => setPanel(false)} />}
+      </div>
       <Dialog open={!!shownReport} onClose={closeReport} label="Screener report" className="rep">
         {shownReport && <Report run={shownReport} bot={bot} onClose={closeReport} />}
       </Dialog>

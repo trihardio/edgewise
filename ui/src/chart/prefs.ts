@@ -1,9 +1,10 @@
 // What the trader chose for the chart: chart type, indicators, the open side panel, collapsed watchlist groups.
 // Saved in localStorage under terminal.chart.v1 (drawings have their own key, see drawings.ts).
 import { DFP_DEFAULTS, DFP_LIMITS, type DfpOpts } from './deltaflow'
+import { cleanVis, isColor, shownOn } from './drawstyle'
 import { SMC_DEFAULTS, SMC_LIMITS, type SmcOpts } from './smc'
-import { VP_DEFAULTS, VP_LIMITS, type VpOpts } from './volprofile'
-import { createStore, isNum, readJson, writeJson } from './mini'
+import { VP_DEFAULTS, VP_LIMITS, type VpColors, type VpOpts } from './volprofile'
+import { createStore, isNum, newId, readJson, writeJson } from './mini'
 
 export type ChartType = 'candles' | 'bars' | 'line' | 'area' | 'baseline'
 export const CHART_TYPES: { id: ChartType; label: string }[] = [
@@ -24,12 +25,13 @@ export const INDICATORS: IndicatorDef[] = [
 export type PaneId = 'rsi' | 'macd'
 export const PANES: { id: PaneId; label: string }[] = [{ id: 'rsi', label: 'Relative Strength Index (14)' }, { id: 'macd', label: 'MACD (12, 26, 9)' }]
 
-/** A picked candle range: the first and last bar's time (unix seconds), per symbol and timeframe. */
-export interface CandleRange { from: number; to: number }
+/** A picked candle range: the first and last bar's time (unix seconds). A chart (symbol and timeframe) can have several. */
+export interface CandleRange { id: string; from: number; to: number }
+export const NO_RANGES: CandleRange[] = [] // one stable empty list, for hooks
 export const rangeKey = (symbol: string, tf: string) => `${symbol}|${tf}`
 
-export type PanelId = 'watchlist' | 'plan' | 'evidence' | 'liq'
-const PANELS: PanelId[] = ['watchlist', 'plan', 'evidence', 'liq']
+export type PanelId = 'watchlist' | 'plan' | 'paper' | 'evidence' | 'liq'
+const PANELS: PanelId[] = ['watchlist', 'plan', 'paper', 'evidence', 'liq']
 
 export interface Prefs {
   type: ChartType
@@ -38,34 +40,85 @@ export interface Prefs {
   dfp: DfpOpts // the Delta Flow Profile (deltaflow.ts)
   vp: VpOpts // Volume Profile / Fixed Range (volprofile.ts)
   smc: SmcOpts // Smart Money Concepts after LuxAlgo (smc.ts)
+  structure: boolean // the computed structure map (GET /api/structure-map): trend lines, zones, BOS / CHoCH, fib, gaps, patterns, Elliott
+  structureOff: string[] // structure map layers unticked in its settings (STRUCTURE_LAYERS ids)
   panes: PaneId[]
-  ranges: Record<string, CandleRange> // rangeKey -> the candles the profiles count
+  ranges: Record<string, CandleRange[]> // rangeKey -> the candles the profiles count, one profile each
   indCfg: Record<string, IndCfg> // each indicator's own settings that differ from IND_DEFAULTS (its settings dialog)
   indOff: Record<string, string[]> // timeframes an indicator is not shown on (its Visibility tab)
-  hidden: string[] // indicators kept but not drawn (the eye on their legend line): 'volume', indicator ids, 'rsi', 'macd', 'dfp', 'vp', 'smc'
+  hidden: string[] // indicators kept but not drawn (the eye on their legend line): 'volume', indicator ids, 'rsi', 'macd', 'dfp', 'vp', 'smc', 'structure'
   panel: PanelId | null
   collapsed: string[] // watchlist group labels
+  indAllOff: boolean // the toolbar eye's "Hide indicators": every indicator off at once; each one's own eye is kept for after
+  hideMode: HideMode // what the toolbar eye hides when pressed (TradingView's menu next to it)
 }
 
+/** The structure map's layers (research/structure_map.py LAYERS), each a checkbox in its settings. */
+export const STRUCTURE_LAYERS = [
+  { id: 'structure', short: 'swings', label: 'Swings and BOS / CHoCH' },
+  { id: 'trend', short: 'trend lines', label: 'Trend lines' },
+  { id: 'elliott', short: 'Elliott', label: 'Elliott wave count' },
+  { id: 'zones', short: 'zones', label: 'Support and resistance zones' },
+  { id: 'fib', short: 'fib', label: 'Fibonacci retracement' },
+  { id: 'gaps', short: 'gaps', label: 'Open gaps' },
+  { id: 'patterns', short: 'patterns', label: 'Patterns (XABCD, double top/bottom, divergence, candles)' },
+] as const
+
+export type HideMode = 'drawings' | 'indicators' | 'all'
+export const HIDE_MODES: HideMode[] = ['drawings', 'indicators', 'all']
+
 const KEY = 'terminal.chart.v1'
-const defaults: Prefs = { type: 'candles', volume: true, indicators: ['ema50', 'ema200'], dfp: DFP_DEFAULTS, vp: VP_DEFAULTS, smc: SMC_DEFAULTS, panes: [], ranges: {}, indCfg: {}, indOff: {}, hidden: [], panel: 'watchlist', collapsed: [] }
+const defaults: Prefs = { type: 'candles', volume: true, indicators: ['ema50', 'ema200'], dfp: DFP_DEFAULTS, vp: VP_DEFAULTS, smc: SMC_DEFAULTS, structure: false, structureOff: [], panes: [], ranges: {}, indCfg: {}, indOff: {}, hidden: [], panel: 'watchlist', collapsed: [], indAllOff: false, hideMode: 'drawings' }
 
 /** Saved or typed settings made safe: unknown values fall back to the default, numbers are rounded into their limits. */
 export function cleanDfp(v: unknown): DfpOpts {
   const r = (v && typeof v === 'object' ? v : {}) as Partial<Record<keyof DfpOpts, unknown>>
   const n = (k: keyof typeof DFP_LIMITS) => (isNum(r[k]) ? Math.min(DFP_LIMITS[k][1], Math.max(DFP_LIMITS[k][0], Math.round(r[k] as number))) : DFP_DEFAULTS[k])
+  const flag = (k: 'money' | 'delta' | 'levelOn' | 'currency' | 'priceLevels' | 'boxes' | 'labels' | 'lines' | 'polylines' | 'statusInputs' | 'rangeVaOn') =>
+    (typeof r[k] === 'boolean' ? (r[k] as boolean) : DFP_DEFAULTS[k])
+  const color = (k: 'flowColor' | 'upColor' | 'downColor' | 'levelColor' | 'rangeVaColor' | 'rangePocColor') => (isColor(r[k]) ? (r[k] as string) : DFP_DEFAULTS[k])
+  const pick = <K extends 'polarity' | 'level' | 'text' | 'priceSize' | 'rangeSide'>(k: K, ok: DfpOpts[K][]) =>
+    (ok.includes(r[k] as DfpOpts[K]) ? (r[k] as DfpOpts[K]) : DFP_DEFAULTS[k])
   return {
-    on: r.on === true, money: r.money !== false, delta: r.delta === true,
-    polarity: r.polarity === 'pressure' ? 'pressure' : 'bar',
-    level: r.level === 'off' || r.level === 'final' ? r.level : 'developing',
-    lookback: n('lookback'), rows: n('rows'), width: n('width'),
+    on: r.on === true, money: flag('money'), delta: flag('delta'),
+    polarity: pick('polarity', ['bar', 'pressure']),
+    // saved before 2026-11-29: the level could be 'off', and 'level' was called 'final'
+    levelOn: r.level === 'off' ? false : flag('levelOn'),
+    level: r.level === 'final' ? 'level' : pick('level', ['developing', 'level', 'row']),
+    flowColor: color('flowColor'), upColor: color('upColor'), downColor: color('downColor'), levelColor: color('levelColor'),
+    lookback: n('lookback'), rows: n('rows'), width: n('width'), offset: n('offset'),
+    text: pick('text', ['auto', 'tiny', 'small', 'none']), currency: flag('currency'),
+    priceLevels: flag('priceLevels'), priceSize: pick('priceSize', ['tiny', 'small', 'normal']),
+    boxes: flag('boxes'), labels: flag('labels'), lines: flag('lines'), polylines: flag('polylines'), statusInputs: flag('statusInputs'),
+    rangeSide: pick('rangeSide', ['right', 'left']), rangeWidth: n('rangeWidth'), rangeVaOn: flag('rangeVaOn'), rangeVa: n('rangeVa'),
+    rangeVaColor: color('rangeVaColor'), rangePocColor: color('rangePocColor'),
+    vis: cleanVis(r.vis) ?? undefined,
   }
+}
+
+/** The saved settings, except that a save from before 2026-11-29 (it has no offset) takes Rassam's TradingView settings
+ * once, keeping only whether the profile was on. */
+export function loadDfp(v: unknown): DfpOpts {
+  const old = !!v && typeof v === 'object' && !('offset' in v)
+  return old ? { ...DFP_DEFAULTS, on: (v as Partial<DfpOpts>).on === true } : cleanDfp(v)
 }
 
 export function cleanVp(v: unknown): VpOpts {
   const r = (v && typeof v === 'object' ? v : {}) as Partial<Record<keyof VpOpts, unknown>>
   const n = (k: keyof typeof VP_LIMITS) => (isNum(r[k]) ? Math.min(VP_LIMITS[k][1], Math.max(VP_LIMITS[k][0], Math.round(r[k] as number))) : VP_DEFAULTS[k])
-  return { on: r.on === true, pocLabel: r.pocLabel !== false, bars: n('bars'), rows: n('rows'), va: n('va'), pocWidth: n('pocWidth'), width: n('width'), colors: VP_DEFAULTS.colors }
+  const flag = (k: 'pocLabel' | 'boxes' | 'labels' | 'lines' | 'statusInputs') => (typeof r[k] === 'boolean' ? (r[k] as boolean) : VP_DEFAULTS[k])
+  // saves from before 2026-11-29 (no `boxes`) hold colours that could not be changed then: they take today's
+  const c = ('boxes' in r && r.colors && typeof r.colors === 'object' ? r.colors : {}) as Partial<Record<keyof VpColors, unknown>>
+  const color = (k: keyof VpColors) => (isColor(c[k]) ? (c[k] as string) : VP_DEFAULTS.colors[k])
+  return { on: r.on === true, pocLabel: flag('pocLabel'), bars: n('bars'), rows: n('rows'), va: n('va'), pocWidth: n('pocWidth'), width: n('width'),
+    colors: { up: color('up'), down: color('down'), vaUp: color('vaUp'), vaDown: color('vaDown'), poc: color('poc') },
+    boxes: flag('boxes'), labels: flag('labels'), lines: flag('lines'), statusInputs: flag('statusInputs'), vis: cleanVis(r.vis) ?? undefined }
+}
+
+/** As loadDfp: a save from before 2026-11-29 (no `boxes`) takes Rassam's TradingView settings once. */
+export function loadVp(v: unknown): VpOpts {
+  const old = !!v && typeof v === 'object' && !('boxes' in v)
+  return old ? { ...VP_DEFAULTS, on: (v as Partial<VpOpts>).on === true } : cleanVp(v)
 }
 
 /** The choices of each Smart Money Concepts select, LuxAlgo's labels. */
@@ -115,11 +168,15 @@ function cleanIndCfg(v: unknown): Record<string, IndCfg> {
   return out
 }
 
-function cleanRanges(v: unknown): Record<string, CandleRange> {
+export function cleanRanges(v: unknown): Record<string, CandleRange[]> {
   if (!v || typeof v !== 'object') return {}
-  return Object.fromEntries(Object.entries(v as Record<string, unknown>).flatMap(([k, r]) => {
-    const x = r as Partial<CandleRange> | null
-    return x && isNum(x.from) && isNum(x.to) && x.from <= x.to ? [[k, { from: x.from, to: x.to }]] : []
+  return Object.fromEntries(Object.entries(v as Record<string, unknown>).flatMap(([k, saved]) => {
+    // saved before 2026-12-01: one range per chart, not a list
+    const list = (Array.isArray(saved) ? saved : [saved]).flatMap((r) => {
+      const x = r as Partial<CandleRange> | null
+      return x && isNum(x.from) && isNum(x.to) && x.from <= x.to ? [{ id: typeof x.id === 'string' && x.id ? x.id : newId(), from: x.from, to: x.to }] : []
+    })
+    return list.length ? [[k, list]] : []
   }))
 }
 
@@ -131,9 +188,11 @@ function load(): Prefs {
     type: CHART_TYPES.some((t) => t.id === raw.type) ? raw.type! : defaults.type,
     volume: typeof raw.volume === 'boolean' ? raw.volume : defaults.volume,
     indicators: (strings(raw.indicators) ?? defaults.indicators).filter((id) => INDICATORS.some((d) => d.id === id)),
-    dfp: cleanDfp(raw.dfp),
-    vp: cleanVp(raw.vp),
+    dfp: loadDfp(raw.dfp),
+    vp: loadVp(raw.vp),
     smc: cleanSmc(raw.smc),
+    structure: raw.structure === true,
+    structureOff: (strings(raw.structureOff) ?? []).filter((id) => STRUCTURE_LAYERS.some((l) => l.id === id)),
     panes: (strings(raw.panes) ?? []).filter((id): id is PaneId => PANES.some((d) => d.id === id)),
     ranges: cleanRanges(raw.ranges),
     hidden: strings(raw.hidden) ?? [],
@@ -141,6 +200,8 @@ function load(): Prefs {
     indOff: Object.fromEntries(Object.entries((raw.indOff && typeof raw.indOff === 'object' ? raw.indOff : {}) as Record<string, unknown>).flatMap(([k, v]) => (strings(v) ? [[k, strings(v)!]] : []))),
     panel: raw.panel === null ? null : PANELS.includes(raw.panel as PanelId) ? (raw.panel as PanelId) : defaults.panel,
     collapsed: strings(raw.collapsed) ?? [],
+    indAllOff: raw.indAllOff === true,
+    hideMode: HIDE_MODES.includes(raw.hideMode as HideMode) ? (raw.hideMode as HideMode) : defaults.hideMode,
   }
 }
 
@@ -158,14 +219,36 @@ export const setSmc = (patch: Partial<SmcOpts>) => prefs.set({ smc: cleanSmc({ .
 export const togglePane = (id: PaneId) =>
   prefs.set({ panes: prefs.get().panes.includes(id) ? prefs.get().panes.filter((x) => x !== id) : [...prefs.get().panes, id] })
 
-export function setRange(key: string, r: CandleRange | null) {
+export function setRanges(key: string, list: CandleRange[]) {
   const { [key]: _drop, ...rest } = prefs.get().ranges
-  prefs.set({ ranges: r ? { ...rest, [key]: r } : rest })
+  prefs.set({ ranges: list.length ? { ...rest, [key]: list } : rest })
+}
+/** Add a range and return its id; the same candles picked again are the range already there. */
+export function addRange(key: string, r: { from: number; to: number }): string {
+  const list = prefs.get().ranges[key] ?? NO_RANGES, same = list.find((x) => x.from === r.from && x.to === r.to)
+  if (same) return same.id
+  const id = newId()
+  setRanges(key, [...list, { id, ...r }])
+  return id
+}
+/** Is this profile drawn on this timeframe: on, not hidden by an eye, and ticked in its Visibility tab? */
+export const profileShown = (p: Prefs, id: 'dfp' | 'vp', tf: string) =>
+  p[id].on && !p.indAllOff && !p.hidden.includes(id) && !(p.indOff[id] ?? []).includes(tf) && shownOn(p[id].vis, tf)
+/** The ranges on the chart now: this symbol and timeframe's, while a profile draws them. */
+export function rangesShown(p: Prefs, symbol: string, tf: string): CandleRange[] {
+  return profileShown(p, 'dfp', tf) || profileShown(p, 'vp', tf) ? p.ranges[rangeKey(symbol, tf)] ?? NO_RANGES : NO_RANGES
 }
 
-/** The eye on an indicator's legend line: hide it but keep it, or show it again. */
-export const toggleIndHidden = (id: string) =>
-  prefs.set({ hidden: prefs.get().hidden.includes(id) ? prefs.get().hidden.filter((x) => x !== id) : [...prefs.get().hidden, id] })
+/** The eye on an indicator's legend line: hide it but keep it, or show it again. While every indicator is hidden from
+ *  the toolbar eye, it shows them all again, this one included. */
+export function toggleIndHidden(id: string) {
+  const { hidden, indAllOff } = prefs.get()
+  if (indAllOff) { prefs.set({ indAllOff: false, hidden: hidden.filter((x) => x !== id) }); return }
+  prefs.set({ hidden: hidden.includes(id) ? hidden.filter((x) => x !== id) : [...hidden, id] })
+}
+
+/** The toolbar eye's "Hide indicators": all off, or back to each indicator's own eye. */
+export const setIndAllOff = (on: boolean) => prefs.set({ indAllOff: on })
 
 /** The trash on an indicator's legend line: take it off the chart. */
 export function removeIndicator(id: string) {
@@ -175,6 +258,7 @@ export function removeIndicator(id: string) {
   else if (id === 'dfp') setDfp({ on: false })
   else if (id === 'vp') setVp({ on: false })
   else if (id === 'smc') setSmc({ on: false })
+  else if (id === 'structure') prefs.set({ structure: false })
   else if (prefs.get().indicators.includes(id)) toggleIndicator(id)
 }
 

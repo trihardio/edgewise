@@ -1,5 +1,6 @@
 """Strategy catalog (GET /api/strategies), summaries, and the free Improve job routes (improve() monkeypatched)."""
 
+import shutil
 import threading
 import time
 from pathlib import Path
@@ -100,10 +101,22 @@ def client():
     api.IMPROVE_JOBS.clear()
 
 
-SPEC = "strategies/ict-silver-bullet.yaml"  # has a params: block
+SPEC, OTHER = "strategies/tuned.yaml", "strategies/tuned-too.yaml"  # made by the `tuned` fixture, with a params: block
 OUT = {"ranked": [{"combo": {"rr": r}, "score": s, "plateau": s, "trades": 40}
                   for r, s in ((2, 0.2), (3, 0.1), (1.5, float("-inf")), (4, 0.0), (5, 0.0), (6, 0.0))],
        "best": {"combo": {"rr": 2}, "score": 0.2, "plateau": 0.2, "trades": 40}, "report": ROOT / "vault/x improve.md"}
+
+
+@pytest.fixture
+def tuned(tmp_path, monkeypatch):
+    """A tiny repo with two strategies that have a params: block, plus the real template and examples."""
+    shutil.copytree(ROOT / "strategies" / "examples", tmp_path / "strategies" / "examples")
+    shutil.copy(ROOT / "strategies" / "_template.yaml", tmp_path / "strategies")
+    for spec in (SPEC, OTHER):
+        _write(tmp_path / spec, BASE | {"params": {"rr": {"default": 2, "grid": [1.5, 2, 3, 4, 5, 6]}},
+                                        "exit": BASE["exit"] | {"target": {"type": "rr", "value": "{rr}"}}})
+    monkeypatch.setattr(api, "ROOT", tmp_path)
+    monkeypatch.setitem(OUT, "report", tmp_path / "vault/x improve.md")
 
 
 def _wait(client, job_id, status="done"):
@@ -122,14 +135,14 @@ def test_strategies_route_returns_catalog(client):
     assert row["name"] == "EMA Pullback (example)" and row["summary_auto"] is False and "version" in row
 
 
-def test_improve_job_done(client, monkeypatch):
+def test_improve_job_done(client, tuned, monkeypatch):
     calls = []
     monkeypatch.setattr(api.improver, "improve", lambda path, **kw: calls.append((path.name, kw)) or OUT)
     r = client.post("/api/strategies/improve", json={"spec": SPEC, "symbol": "BINANCE:ETHUSDT", "tf": "1h",
                                                      "start": "2025-01-01"})
     assert r.status_code == 200
     job = _wait(client, r.json()["job_id"])
-    assert calls == [("ict-silver-bullet.yaml", {"symbol": "BINANCE:ETHUSDT", "tf": "1h", "start": "2025-01-01"})]
+    assert calls == [("tuned.yaml", {"symbol": "BINANCE:ETHUSDT", "tf": "1h", "start": "2025-01-01"})]
     assert (job["spec"], job["symbol"], job["tf"], job["error"]) == (SPEC, "BINANCE:ETHUSDT", "1h", None)
     assert job["finished"] >= job["started"]
     assert job["best"] == {"combo": {"rr": 2}, "is_expectancy_r": 0.2, "plateau_r": 0.2, "is_trades": 40}
@@ -138,7 +151,7 @@ def test_improve_job_done(client, monkeypatch):
     assert job["report"] == "vault/x improve.md" and job["result_id"] is None
 
 
-def test_improve_job_full_view_with_saved_result(client, monkeypatch):
+def test_improve_job_full_view_with_saved_result(client, tuned, monkeypatch):
     run = {"gates": {"a": {"pass": True}, "b": {"pass": False}}, "verdict": "iterate", "full": {"id": "ict-tuned__X__1h"},
            "stats": {"oos": {"trades": 30, "win_rate_pct": 40.0, "expectancy_r": 0.1, "profit_factor": 1.2,
                              "max_drawdown_pct": 9.0, "extra": 1}}}
@@ -154,7 +167,7 @@ def test_improve_job_full_view_with_saved_result(client, monkeypatch):
     assert job["best"]["monte_carlo"] == {"dd95_pct": 20.0, "dd95_max_pct": 35, "pass": True}
 
 
-def test_improve_job_error_and_no_best(client, monkeypatch):
+def test_improve_job_error_and_no_best(client, tuned, monkeypatch):
     def boom(path, **kw):
         raise ValueError("no bars")
     monkeypatch.setattr(api.improver, "improve", boom)
@@ -165,13 +178,13 @@ def test_improve_job_error_and_no_best(client, monkeypatch):
     assert job["best"] is None and len(job["ranked_top"]) == 5
 
 
-def test_improve_second_job_for_same_spec_is_409(client, monkeypatch):
+def test_improve_second_job_for_same_spec_is_409(client, tuned, monkeypatch):
     gate = threading.Event()
     monkeypatch.setattr(api.improver, "improve", lambda path, **kw: gate.wait(5) and OUT)
     first = client.post("/api/strategies/improve", json={"spec": SPEC})
     try:
         assert client.post("/api/strategies/improve", json={"spec": SPEC}).status_code == 409
-        other = client.post("/api/strategies/improve", json={"spec": "strategies/smc-sr-flip-poi.yaml"})
+        other = client.post("/api/strategies/improve", json={"spec": OTHER})
         assert other.status_code == 200  # a different spec is fine
     finally:
         gate.set()
@@ -183,9 +196,9 @@ def test_improve_second_job_for_same_spec_is_409(client, monkeypatch):
 @pytest.mark.parametrize("body,code", [
     ({"spec": "../../etc/passwd"}, 400), ({"spec": "strategies/_template.yaml"}, 400),
     ({"spec": "strategies/examples/ema-pullback.yaml"}, 422),  # no params: block, nothing to tune
-    ({"spec": SPEC, "symbol": "nope"}, 422), ({"spec": SPEC, "symbol": "BINANCE:BTCUSDT.P"}, 422),
+    ({"spec": SPEC, "symbol": "nope"}, 422),
     ({"spec": SPEC, "tf": "weekly"}, 422), ({"spec": SPEC, "start": "last year"}, 422)])
-def test_improve_rejects_bad_input(client, monkeypatch, body, code):
+def test_improve_rejects_bad_input(client, tuned, monkeypatch, body, code):
     monkeypatch.setattr(api.improver, "improve", lambda path, **kw: pytest.fail("must not run"))
     assert client.post("/api/strategies/improve", json=body).status_code == code
     assert not api.IMPROVE_JOBS

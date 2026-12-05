@@ -1,0 +1,42 @@
+/* Quant > Models > Order flow. Colours come from styles/tokens.css only; the shared panel, tile and key looks are not restyled. */
+.qm-flow-bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s5); margin: 0 0 var(--s3); }
+.qm-flow-state { display: inline-flex; align-items: center; gap: 6px; font-size: var(--text-sm); color: var(--mute); }
+.qm-flow-state::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--faint); }
+.qm-flow-state[data-state='live']::before { background: var(--up); }
+.qm-flow-state[data-state='reconnecting']::before { background: var(--glow); }
+.qm-flow-state[data-state='blocked']::before { background: var(--down); }
+
+.qm-flow-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s3); margin-top: var(--s3); }
+.qm-flow-grid > div { display: flex; flex-direction: column; min-width: 0; }
+.qm-flow-grid > div > .q-panel { flex: 1; }
+.qm-flow-tape { grid-column: span 4; }
+.qm-flow-lad { grid-column: span 3; }
+.qm-flow-chg { grid-column: span 5; }
+.qm-flow-book { grid-column: 1 / -1; }
+@media (max-width: 1100px) { .qm-flow-grid > div { grid-column: 1 / -1; } }
+
+/* tape and book changes: a fixed number of rows, so nothing jumps when a trade arrives */
+.qm-flow-t { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
+.qm-flow-t th { padding: 4px var(--s2); font-weight: 400; color: var(--faint); text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.qm-flow-t td { height: 22px; padding: 0 var(--s2); white-space: nowrap; }
+.qm-flow-t .r { text-align: right; }
+.qm-flow-t [data-kind='add'] { color: var(--text-2); }
+.qm-flow-t [data-kind='cancel'] { color: var(--mute); }
+.qm-flow-t [data-kind='fill'] { color: var(--text-1); }
+.qm-flow-sum { margin: var(--s2) 0 0; font-size: var(--text-xs); color: var(--faint); }
+
+.qm-flow-ladder { font-size: var(--text-sm); }
+.qm-flow-lhead, .qm-flow-lrow, .qm-flow-lmid { display: flex; justify-content: space-between; align-items: center; height: 22px; padding: 0 var(--s2); }
+.qm-flow-lhead { color: var(--faint); border-bottom: 1px solid var(--line); }
+.qm-flow-lrow { position: relative; }
+.qm-flow-lrow > span { position: relative; }
+.qm-flow-lrow > i { position: absolute; top: 2px; bottom: 2px; right: 0; opacity: 0.22; border-radius: 2px; }
+.qm-flow-lrow.is-ask > i { background: var(--down); }
+.qm-flow-lrow.is-bid > i { background: var(--up); }
+.qm-flow-lmid { justify-content: center; color: var(--text-2); border-block: 1px solid var(--line-strong); }
+
+.qm-flow-heat { position: relative; width: 100%; }
+.qm-flow-heat canvas { display: block; }
+.q-key.qm-flow-ramp { width: 44px; height: 8px; vertical-align: -1px; background: linear-gradient(90deg, var(--bg), var(--data-2), var(--data)); border: 1px solid var(--line-strong); }
+.q-key.is-box.qm-flow-buy { --c: var(--up); }
+.q-key.is-box.qm-flow-sell { --c: var(--down); }

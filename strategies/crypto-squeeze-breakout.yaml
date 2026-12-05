@@ -1,0 +1,98 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# STRATEGY: Crypto Squeeze Breakout (crypto, long only, daily, swing)
+# Built 2026-11-28 in the crypto strategy lab (vault/30-Research/2026-11-28 Crypto strategy lab.md).
+# Note: [[Crypto Squeeze Breakout]]. Daily-bar successor idea to [[BTC Vol Squeeze Breakout]] (1h, BTC only, failed).
+# Hypothesis: crypto volatility clusters. A quiet spell (Bollinger Bands inside the Keltner Channel) stores orders on
+# both sides; the first close beyond the 20-day range after it starts the next volatile leg. Long only, and only while
+# BTC is above its 200-day average (the market factor).
+# Caveat measured in-sample: about two thirds of its trades fall inside a [[Crypto Trend Donchian v2]] trade on the same
+# coin, so the two are not independent bets. The squeeze filter keeps the breakouts that came out of a quiet range.
+# Signals on bar CLOSE, fill at NEXT bar's OPEN.
+# ─────────────────────────────────────────────────────────────────────────────
+name: Crypto Squeeze Breakout
+summary: >-
+  Binance coins on the daily chart, long only. After a squeeze (Bollinger Bands inside the Keltner Channel at some
+  point in the last 10 days), buy a close above the prior 20-day high while BTC is above its 200-day average, with at
+  least 3 of 5 confluences. Sell on a close below the prior 10-day low or after 60 days; 2.5 ATR stop; no target.
+spec_note: "[[Crypto Squeeze Breakout]]"
+status: retired   # 2026-12-03 (D-138): pooled point-in-time test, every version lost or failed OOS (plain demo -9.4%, 4 gates failed)
+kind: swing
+market: crypto
+crypto_tier: alts
+symbols: [BINANCE:BTCUSDT, BINANCE:ETHUSDT, BINANCE:SOLUSDT]
+coin_ranks:   # 30-day volume rank on Binance perps (dead coins included). Rule: design 2020-24 must pass, then one look at
+  # 2025-01 to 2026-10, whose figures these are (2026-11-30, crypto round 4, part C). `to`: the group's last rank.
+  - {to: 40, result: supported, trades: 109, win_pct: 33.0, breakeven_pct: 28.2, avg_r: 0.115, avg_r_without_best_3: -0.097, period: 2025-26}
+  - {to: 100, result: failed, trades: 187, win_pct: 21.4, breakeven_pct: 32.1, avg_r: -0.265, avg_r_without_best_3: -0.365, period: 2025-26}
+  - {to: 200, result: failed, trades: 291, win_pct: 21.0, breakeven_pct: 28.3, avg_r: -0.19, avg_r_without_best_3: -0.281, period: 2025-26}
+  - {to: null, result: unknown, trades: 671, win_pct: 24.3, breakeven_pct: 22.4, avg_r: 0.064, avg_r_without_best_3: -0.055, period: 2025-26}
+timeframe: 1d
+start: 2018-01-01
+end: null
+indicators:
+  squeezed: highest(prev(squeeze(20), 1), 10) > 0   # the squeeze was on in at least one of the 10 days before today
+  hi20: prev(donchian_upper(20), 1)
+  lo10: prev(donchian_lower(10), 1)
+  close_loc: (close - low) / (high - low)
+long:
+  rules:
+    - squeezed
+    - close > hi20
+    - "btc('close > sma(close, 200)')"
+  confluences:
+    min_score: 3
+    items:
+      - {name: Breakout volume (RVOL 20 > 1.5), when: "rvol(20) > 1.5", weight: 1}
+      - {name: Strong close (top 40% of the bar), when: "close_loc > 0.6", weight: 1}
+      - {name: Coin above its 100-day EMA, when: "close > ema(close, 100)", weight: 1}
+      - {name: Bands widening, when: "bb_width(close) > prev(bb_width(close), 1)", weight: 1}
+      - {name: BTC 20-day momentum up, when: "btc('roc(close, 20) > 0')", weight: 1}
+short: null
+exit:
+  stop:   {type: atr, length: 14, mult: 2.5}
+  target: {type: none}
+  exit_when: "close < lo10"
+  time_stop_bars: 60
+risk:
+  initial_equity: 10000
+  risk_per_trade_pct: 1.0
+  max_position_pct: 20
+costs: market
+
+explain:
+  - concept: squeeze
+    role: rule
+    text: >-
+      The Bollinger Bands (20, 2) sat inside the Keltner Channel on at least one of the 10 days before today.
+  - concept: donchian
+    role: rule
+    text: >-
+      The close is above the prior 20-day high.
+  - concept: null
+    role: filter
+    text: >-
+      BTC closes above its own 200-day average (btc() reads the BTC daily bar that closed with this one).
+  - concept: relative-volume
+    role: confluence
+    text: >-
+      Volume above 1.5 times its 20-day average. One of five confluences; at least 3 must hold.
+  - concept: null
+    role: confluence
+    text: >-
+      The day closes in the top 40% of its range.
+  - concept: ma-trend
+    role: confluence
+    text: >-
+      The coin closes above its 100-day EMA.
+  - concept: bollinger
+    role: confluence
+    text: >-
+      The Bollinger Band width is larger than yesterday's: the range is opening up.
+  - concept: null
+    role: confluence
+    text: >-
+      BTC is up over the last 20 days.
+  - concept: donchian
+    role: exit
+    text: >-
+      Exits at the next open on a close below the prior 10-day low, or after 60 days. Stop 2.5 ATR(14) below the entry.

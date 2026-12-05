@@ -1,15 +1,15 @@
 // Read-only layer for the drawings copied once from Rassam's TradingView (config/tradingview/drawings-*.json, served by
 // /api/tv-drawings). They are painted at paint time from raw points (unix time, price), so they stay put across
-// timeframes the way the trader's own drawings do. Nothing here can be dragged or edited, and the toolbar's
-// "hide drawings" switch hides them too. Tools with no case in paintShape are skipped.
+// timeframes the way the trader's own drawings do. Pressing a copied drawing turns it into the trader's own (drawings.ts
+// adoptCopy) and takes it off this layer. The toolbar's "hide drawings" switch hides these too. Tools with no case in paintShape are skipped.
 import type {
-  IChartApi, IPrimitivePaneRenderer, IPrimitivePaneView, ISeriesApi, ISeriesPrimitive, ISeriesPrimitiveAxisView, Logical, SeriesAttachedParameter,
+  IChartApi, IPrimitivePaneRenderer, IPrimitivePaneView, ISeriesApi, ISeriesPrimitive, ISeriesPrimitiveAxisView, SeriesAttachedParameter,
   SeriesType, Time,
 } from 'lightweight-charts'
 import type { Candle, TvShape } from '../api'
 import { draw } from './drawings'
 import { inkOn, withAlpha } from './drawstyle'
-import { barStep, decimalsOf, logicalOfTime } from './geometry'
+import { barStep, decimalsOf, logicalOfTime, xOfLogical } from './geometry'
 import { color, paintShape, type P, type Props } from './paint'
 
 export { openArrow, paintShape, smoothPath, stretchRay, type PtFn, type ShapeLike } from './paint'
@@ -57,7 +57,7 @@ export class TvPrimitive implements ISeriesPrimitive<Time> {
     target.useMediaCoordinateSpace(({ context: ctx, mediaSize: { width: W } }) => {
       const pt = (q: { t: number; price: number } | undefined): P | null => {
         if (!q) return null
-        const x = ts.logicalToCoordinate(logicalOfTime(c, q.t, step) as Logical), y = series.priceToCoordinate(q.price)
+        const x = xOfLogical(ts, logicalOfTime(c, q.t, step)), y = series.priceToCoordinate(q.price)
         return x === null || y === null ? null : { x, y }
       }
       ctx.save()

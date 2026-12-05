@@ -1,4 +1,4 @@
-// The Desk scene: a monochrome ASCII landscape with the bots from /api/bots standing on it in two rows.
+// The Desk scene: a marbled ASCII landscape with the bots from /api/bots standing on it in two rows.
 import { Workflow } from 'lucide-react'
 import { useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import type { Bot } from '../api'
@@ -9,7 +9,6 @@ import { stopRun, useElapsed, type Run } from './runs'
 
 // back row first; ids not listed here (a new bot) go after them
 const ORDER = ['research', 'news', 'insider', 'screener', 'strategy-lab', 'backtest', 'trade-planner', 'portfolio']
-const HORIZON = 0.46 // where the floor starts, as a fraction of the stage height
 const FEET = { back: 0.6, front: 0.86 } // where each row's feet touch the floor
 
 export function arrange(bots: Bot[]) {
@@ -81,7 +80,7 @@ export function Scene({ bots, selected, running, avatars, onPick, onMap, childre
   })
 
   return (
-    <div className="sc-stage" ref={stage} style={{ '--horizon': `${HORIZON * 100}%` } as CSSProperties}>
+    <div className="sc-stage" ref={stage}>
       <AsciiBackdrop />
       {bots.length > 0 && <p className="sc-hint" aria-live="polite">{running ? <RunningNote run={running} /> : 'Your bots. Pick one to give it a task.'}</p>}
       <button type="button" className="sc-map" onClick={onMap}><Workflow size={16} strokeWidth={1.6} aria-hidden="true" />Workflow map</button>

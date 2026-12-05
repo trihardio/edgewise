@@ -20,14 +20,22 @@ import argparse
 import base64
 import json
 import sys
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from edgewise.core.registry import FAMILIES, KNOWLEDGE_USES, SELF, Bot, Registry, Workflow, knowledge_family  # noqa: E402
+from edgewise.core.registry import (
+    FAMILIES,
+    KNOWLEDGE_USES,
+    SELF,
+    Bot,
+    Registry,
+    Workflow,
+    knowledge_family,
+)
 
 TEMPLATE = ROOT / "scripts" / "templates" / "agent_canvas.html"
 OUT = ROOT / "docs" / "agent-canvas.html"
@@ -391,7 +399,7 @@ def build_payload(abs_root: str = str(ROOT)) -> dict[str, Any]:
         if b.avatar and p.is_file() and p.suffix.lower() in {".png", ".gif", ".webp"}:
             mime = "image/" + p.suffix.lower().lstrip(".")
             avatars[b.id] = f"data:{mime};base64," + base64.b64encode(p.read_bytes()).decode()
-    return {"generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
+    return {"generated_at": datetime.now(UTC).strftime("%Y-%m-%d %H:%M UTC"),
             "root": abs_root, "canvases": canvases, "avatars": avatars}
 
 

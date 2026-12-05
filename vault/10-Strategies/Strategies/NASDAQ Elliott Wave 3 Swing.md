@@ -65,3 +65,7 @@ Change one thing at a time.
   (`in_fib_zone`, `bos_up`, `swing_low`) together.
 - Trend filter: swap `ma50 > ma200` for `close > ma200`, or drop it, to see how much it matters.
 - Volume: set `min_score: 1` so `rvol(20) > 1.3` must hold.
+
+## First grade, and v2 rejected (2026-11-29, [[2026-11-29 Crypto strategies round 3, managed exits]])
+First Nasdaq-100 batch: F (347 out-of-sample trades, +0.086R, demo +6.8%). v2, break-even after 1R, was better in sample
+(demo +73.4% against +67.9%) and worse out of sample: +0.076R, demo +1.5%, F.

@@ -71,6 +71,18 @@ The brief places no order.
 
 ## Filters (news, volatility regime, liquidity)
 Liquidity floors above. News is not a filter (old headlines cannot be replayed without look-ahead).
+Fundamentals are not a filter either. Three annual-report flags did not separate good from bad trades on 1,869 IDX
+trades (D-092). Since 2026-12-05 (D-159) each pick in the newest brief carries a **fundamental read**
+(`research/fundamental.py`, field `fundamentals`), shown next to the chart and the trade plan:
+- **Fundamentally strong?** Yes / Partly / No, from 1-5 scores on revenue growth, operating margin, earnings quality,
+  balance sheet and return on equity. A loss year, negative equity or earnings quality at 1 always means No. The
+  price is stated apart (P/E on core profit), because a strong company can still cost too much.
+- **Next months:** the newest quarter against the same quarter a year earlier (Improving / Mixed / Weakening).
+- **Next years:** the fiscal-year record Yahoo carries, about four years (Growing / Uneven / Shrinking).
+- Tiles: revenue and profit growth a year, latest quarter profit, return on equity, P/E on core profit, net cash or
+  net debt, dividend yield, and an analyst target only when at least 5 analysts give one.
+Read it as the company's record, not a forecast. It never filters, ranks or sizes a pick. Past days have no read,
+because today's statements would leak into them.
 
 ## Parameters
 | Name | Default | Range tested | Why |
@@ -138,6 +150,7 @@ The backtest note reports no walk-forward for these rules. A max drawdown near 1
 
 ## Changelog
 - 2026-11-24: created. Rules frozen after the in-sample comparison of ten ranking families; out-of-sample run once. Status rejected, picks kept as a paper watchlist (D-038).
+- 2026-12-05: each pick in the newest brief gets a fundamental read (D-159). It is a reading aid, not a filter.
 
 ## Correction 2026-11-25: bars were flattened where the exchange published no opening price
 Found while measuring candlestick patterns ([[Candlestick Patterns]]). The exchange's daily summary leaves `OpenPrice`

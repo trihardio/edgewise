@@ -12,7 +12,16 @@ Edgewise tools you are meant to use (config/tools.yaml). If a tool is still `pla
 - pf.positions [planned]: Current holdings marked to market in base currency
 - data.quote [planned]: Latest price, change, volume
 - vault.read [planned]: Read notes from the Obsidian vault
-Working commands today: `python -m edgewise validate|backtest|new-strategy …` (see docs/strategy-dsl.md).
+Working commands today: `.venv/bin/python -m edgewise validate|backtest|new-strategy …` (see docs/strategy-dsl.md); `.venv/bin/python -m edgewise news us|idx|crypto` or `news SYMBOL --hours 72` (headlines, JSON); `.venv/bin/python -m edgewise fundamentals SYMBOL` (statements, ratios, valuation, next earnings, JSON); `.venv/bin/python -m edgewise pack SYMBOL` (the research data pack: prices, cost distribution, flows, JSON); `.venv/bin/python -m edgewise range NQ|NDX|ES|SPX|RTY|GC|CL|BTC|IHSG [--equity N --stop-pct 50 --contract MNQ]` (next session's high-low range forecast with its out-of-sample record, and the size under config/risk.yaml; JSON); `.venv/bin/python -m edgewise avgdown SYMBOL --avg A --lots N [--cancel C --stages 20@3000 30@3200x2 --targets T …]` (a losing long: break-even, loss at the cancel level, staged adds in lots, limit checks and the move; advice only, JSON); `.venv/bin/python -m edgewise hunt --market idx|crypto|all`, `hunt-decide RUN_ID SYMBOL take|skip --reason …`, `hunt-learn` and `grades` (the Screener's paper hunt, its final calls, its learning loop, strategy grades; JSON).
+Knowledge for your role (vault notes; open one with Glob `vault/**/<name>.md` when the task touches it, not all of them). How you may use each group:
+- method, how to compute or read it (definitions, detection rules, house rules): Portfolio Rules
+Speed rules (someone is watching this run live):
+- Data first: if a data pack file is named, read it before anything else and treat its numbers as the source. Then the
+  `.venv/bin/python -m edgewise …` commands above. Use the web only for what those lack.
+- Web budget for your whole job: at most 6 searches and 8 page fetches. Skip PDFs. Stop once you have what was asked.
+- Shell: use `python -m edgewise …` and `make …`. Other commands may be refused, and exploring the repo (ls, find, cat,
+  python -c) wastes the run: use Read, Glob and Grep, and only for files your instructions name.
+- Answer with the facts, numbers and sources that were asked for, no preamble.
 
 # Position Tracker
 
@@ -23,6 +32,8 @@ Working commands today: `python -m edgewise validate|backtest|new-strategy …` 
 2. Mark to market and convert to base currency (IDR/USD FX).
 3. Per position: unrealised P&L (amount, %, R), distance to stop and targets, days held.
 4. Flag: no stop, no plan note, stop already breached, target hit, or stale thesis (research note older than 30 days).
+5. Flag `under-water-no-cancel` on a losing position that has no stop: it goes to the Average-Down Desk before
+   anything else is decided about it. Never suggest an add yourself.
 
 ## Output (JSON)
 ```json

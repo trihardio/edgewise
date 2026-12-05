@@ -5,12 +5,42 @@ export type StepKind = LiveKind | 'think' | 'say'
 
 export type LiveEvent =
   | { type: 'start'; bot: string; model: string; team: string[]; run_id?: string }
-  | { type: 'step'; id: string; tool: string; kind: LiveKind; label: string; detail: string; sub: string | null }
-  | { type: 'step_done'; id: string; ok: boolean; detail?: string }
-  | { type: 'think'; sub: string | null }
+  | { type: 'step'; id: string; tool: string; kind: LiveKind; label: string; detail: string; sub: string | null; target?: string; lines?: string[] }
+  | { type: 'step_done'; id: string; ok: boolean; detail?: string; out?: StepOut }
+  | ({ type: 'doc'; id: string } & DocPage)
+  | { type: 'think'; sub: string | null; text?: string }
   | { type: 'say'; chars: number; sub: string | null }
   | { type: 'result'; ok: boolean; result: string; duration_s: number; cost_usd: number | null }
   | { type: 'error'; status: number; message: string }
+
+/** A line the backend's word rules marked (research/company_docs.py): `line` indexes DocPage.lines, start-end the word. */
+export interface DocHit { line: number; start: number; end: number; cat: string; tone: '' | '+' | '-' }
+
+/** One company page a run read: its marked lines with a line either side (null where text was left out), or why it was
+ * not read. `found` counts every mark on the page; `hits` are the ones sent (at most 40). */
+export interface DocPage {
+  url: string
+  source: string
+  title?: string
+  lines?: (string | null)[]
+  hits?: DocHit[]
+  found?: number
+  tally?: Record<string, number>
+  pages?: (number | null)[] // a PDF: the page each shown line is on
+  pdf_pages?: number
+  error?: string
+  cached?: string // when the copy being replayed was read
+}
+
+/** What a finished tool call gave back (core/claude_cli.py _output), cut down: a note's lines from line `start`, a web
+ * search's results, the matches or files of a vault search (`notes`: the vault notes among them), a command's last
+ * lines. For a Write or Edit, the lines it wrote. Real text from the run's stream, never invented. */
+export interface StepOut {
+  lines?: string[]
+  start?: number
+  links?: { title: string; url: string }[]
+  notes?: string[]
+}
 
 export interface Step {
   id: string
@@ -21,7 +51,16 @@ export interface Step {
   status: 'running' | 'done' | 'failed'
   at: number
   end?: number
+  docs?: DocPage[] // the company pages read so far (the `docs` step)
+  target?: string // the whole file, query, address, pattern or command it works on (`detail` is cut short)
+  out?: StepOut
+  text?: string // thinking: the newest 700 characters, when the model sends its thinking
 }
+
+const THOUGHT = 700
+const addThought = (had: string | undefined, text: string) => (had ? `${had} ${text}` : text).slice(-THOUGHT)
+
+export const hostOf = (url: string) => { try { return new URL(url).hostname.replace(/^www\./, '') } catch { return url } }
 
 const quiet = (k: StepKind) => k === 'think' || k === 'say'
 
@@ -34,20 +73,29 @@ function settle(steps: Step[], now: number): Step[] {
 export function applyEvent(steps: Step[], ev: LiveEvent, now: number): Step[] {
   switch (ev.type) {
     case 'step':
-      return [...settle(steps, now), { id: ev.id, kind: ev.kind, label: ev.label, detail: ev.detail, sub: ev.sub, status: 'running', at: now }]
+      return [...settle(steps, now), {
+        id: ev.id, kind: ev.kind, label: ev.label, detail: ev.detail, sub: ev.sub, status: 'running', at: now,
+        ...(ev.target ? { target: ev.target } : {}), ...(ev.lines?.length ? { out: { lines: ev.lines } } : {}),
+      }]
+    case 'doc': {
+      const { type: _type, id, ...page } = ev
+      return steps.map((s) => (s.id === id ? { ...s, docs: [...(s.docs ?? []), page], detail: hostOf(page.url) } : s))
+    }
     case 'step_done':
       return steps.map((s) => (s.id === ev.id && s.status === 'running'
-        ? { ...s, status: ev.ok ? 'done' : 'failed', end: now, ...(ev.detail ? { detail: ev.detail } : {}) } : s))
+        ? { ...s, status: ev.ok ? 'done' : 'failed', end: now, ...(ev.detail ? { detail: ev.detail } : {}), ...(ev.out ? { out: ev.out } : {}) } : s))
     case 'think':
     case 'say': {
       const kind: StepKind = ev.type === 'think' ? 'think' : 'say'
       const last = steps[steps.length - 1]
       if (last && last.kind === kind && last.status === 'running' && last.sub === ev.sub) {
-        return ev.type === 'say' ? [...steps.slice(0, -1), { ...last, detail: `${ev.chars} characters` }] : steps
+        if (ev.type === 'say') return [...steps.slice(0, -1), { ...last, detail: `${ev.chars} characters` }]
+        return ev.text ? [...steps.slice(0, -1), { ...last, text: addThought(last.text, ev.text) }] : steps
       }
       return [...settle(steps, now), {
         id: `${kind}-${steps.length}`, kind, label: kind === 'think' ? 'Thinking it through' : 'Writing the answer',
         detail: ev.type === 'say' ? `${ev.chars} characters` : '', sub: ev.sub, status: 'running', at: now,
+        ...(ev.type === 'think' && ev.text ? { text: addThought(undefined, ev.text) } : {}),
       }]
     }
     default:
@@ -77,6 +125,7 @@ export function tally(steps: Step[]): Tally {
   const t: Tally = { search: 0, crawl: 0, read: 0, compute: 0, write: 0, failed: 0 }
   for (const s of steps) {
     if (s.id === 'pack') continue
+    if (s.docs) { t.crawl += s.docs.filter((d) => !d.error).length; continue } // one step, many pages
     if (s.kind === 'search') t.search++
     else if (s.kind === 'crawl') t.crawl++
     else if (s.kind === 'read' || s.kind === 'scan') t.read++
@@ -128,21 +177,22 @@ export interface Phase { id: 'pack' | 'plan' | 'team' | 'answer'; label: string;
 export function phases(steps: Step[], status: 'running' | 'done' | 'error', hasTeam: boolean): Phase[] {
   const running = status !== 'done' // a failed run keeps the phase it failed in
   const pack = steps.find((s) => s.id === 'pack')
+  const docs = steps.find((s) => s.id === 'docs') // the company's own pages: part of the data pack
   const briefs = steps.filter((s) => s.kind === 'delegate' && !s.sub)
   const done = briefs.filter((b) => b.status !== 'running').length
   const last = steps[steps.length - 1]
   const list: Omit<Phase, 'status'>[] = [
-    ...(pack ? [{ id: 'pack' as const, label: 'Data pack', note: pack.status === 'failed' ? 'not available' : '' }] : []),
+    ...(pack || docs ? [{ id: 'pack' as const, label: 'Data pack', note: pack?.status === 'failed' ? 'not available' : '' }] : []),
     { id: 'plan', label: hasTeam ? 'Planning' : 'Working', note: '' },
     ...(hasTeam ? [{ id: 'team' as const, label: 'Team at work', note: briefs.length ? `${done} of ${briefs.length} done` : '' }] : []),
     { id: 'answer', label: 'Writing the answer', note: '' },
   ]
   let cur: Phase['id'] | null = null
   if (running) {
-    if (pack?.status === 'running') cur = 'pack'
+    if (pack?.status === 'running' || docs?.status === 'running') cur = 'pack'
     else if (hasTeam && done < briefs.length) cur = 'team'
     else if (hasTeam && briefs.length) cur = 'answer'
-    else if (!hasTeam && last && !last.sub && last.kind === 'say' && last.status === 'running' && steps.some((s) => s.kind !== 'say' && s.kind !== 'think' && s.id !== 'pack')) cur = 'answer'
+    else if (!hasTeam && last && !last.sub && last.kind === 'say' && last.status === 'running' && steps.some((s) => s.kind !== 'say' && s.kind !== 'think' && s.id !== 'pack' && s.id !== 'docs')) cur = 'answer'
     else cur = 'plan'
   }
   const at = cur ? list.findIndex((p) => p.id === cur) : list.length
@@ -151,4 +201,36 @@ export function phases(steps: Step[], status: 'running' | 'done' | 'error', hasT
     if (p.id === 'team' && status === 'done' && !briefs.length) return { ...p, status: 'pending', note: 'not used' }
     return { ...p, status: i < at ? 'done' : i > at ? 'pending' : status === 'error' ? 'failed' : 'active' }
   })
+}
+
+// ── the content view and the brain (Activity's StepView and BrainTrail) ──────
+
+const VIEWED: StepKind[] = ['read', 'write', 'search', 'crawl', 'scan', 'compute']
+/** A step whose content the live view can show: a note, a search, a page, matches, a command, or thinking text. */
+export const hasView = (s: Step) => (s.kind === 'think' ? !!s.text : VIEWED.includes(s.kind) && !!(s.out || s.target))
+
+/** What the content view shows: the step under way when it has content; while the bot thinks without sending its
+ * thoughts, the last step that had some (what it is thinking about); otherwise nothing (the animated scene plays). */
+export function focusOf(steps: Step[], cur: Step | null): Step | undefined {
+  if (!cur) return undefined
+  if (hasView(cur)) return cur
+  if (cur.kind !== 'think') return undefined
+  for (let i = steps.length - 1; i >= 0; i--) if (hasView(steps[i])) return steps[i]
+  return undefined
+}
+
+export interface Touch { path: string; how: 'read' | 'wrote' | 'found' }
+/** The vault notes a run went through, in the order it reached them: read, written, or found by a vault search. A
+ * note found first and read later moves to where it was read. */
+export function notesTouched(steps: Step[]): Touch[] {
+  const seen = new Map<string, Touch>()
+  for (const s of steps) {
+    const path = s.target
+    if ((s.kind === 'read' || s.kind === 'write') && path?.startsWith('vault/') && path.endsWith('.md')) {
+      const had = seen.get(path)
+      if (!had || had.how === 'found') { seen.delete(path); seen.set(path, { path, how: s.kind === 'read' ? 'read' : 'wrote' }) }
+    }
+    for (const n of s.out?.notes ?? []) if (!seen.has(n)) seen.set(n, { path: n, how: 'found' })
+  }
+  return [...seen.values()]
 }

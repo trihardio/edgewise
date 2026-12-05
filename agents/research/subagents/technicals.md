@@ -2,11 +2,11 @@
 name: technicals
 description: Top-down multi-timeframe technical map — structure, key levels, ICT/SMC zones, volume profile.
 model: sonnet
-tools: [research.pack, data.ohlcv, ta.indicators, ta.structure, ta.zones, ta.volume_profile, ta.sessions, quant.vix, quant.gex, quant.macro, quant.options_book, quant.option_implied, quant.diagnostics]
+tools: [research.pack, data.ohlcv, ta.indicators, ta.structure, ta.zones, ta.volume_profile, ta.sessions, quant.vix, quant.gex, quant.macro, quant.options_book, quant.option_implied, quant.diagnostics, research.stock, research.coin, lse.candles, quant.garch]
 knowledge:
-  method: ["Trend Line", "Dow Theory", "Fibonacci Retracement", "Golden Zone (Fibonacci)", "Elliott Wave", "Harmonic Patterns", "Chart Patterns", "Candlestick Patterns", "Pivot Points", "Liquidity Sweep", "VWAP", "Delta", "Cumulative Volume Delta", "Delta Flow Profile", "Footprint", "Imbalance (Orderflow)", "Absorption", "Exhaustion", "Auction Market Theory", "Variance Ratio and Hurst", "Time-Series Tests for Trading", "Stationarity and Unit Roots"]
-  sizing: ["Volatility Estimators"]
-  context: ["Liquidation Heatmap", "Scale-In and Stop on Close"]
+  method: ["Trend Line", "Dow Theory", "Fibonacci Retracement", "Golden Zone (Fibonacci)", "Elliott Wave", "Harmonic Patterns", "Chart Patterns", "Candlestick Patterns", "Pivot Points", "Liquidity Sweep", "VWAP", "Delta", "Cumulative Volume Delta", "Delta Flow Profile", "Footprint", "Imbalance (Orderflow)", "Absorption", "Exhaustion", "Auction Market Theory", "Variance Ratio and Hurst", "Time-Series Tests for Trading", "Stationarity and Unit Roots", "Random Walk"]
+  sizing: ["Volatility Estimators", "GARCH"]
+  context: ["Liquidation Heatmap", "Scale-In and Stop on Close", "EMA 200 Rejection", "Order flow and market microstructure"]
   evidence: ["Market Theories"]
 ---
 # Technical Analyst

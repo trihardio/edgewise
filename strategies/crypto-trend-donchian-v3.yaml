@@ -1,0 +1,101 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# STRATEGY: Crypto Trend Donchian v3 (crypto, long only, daily, swing)
+# Built 2026-11-28 in crypto strategies round 2 (vault/30-Research/2026-11-28 Crypto strategies round 2,
+# survivorship-free.md). Note: [[Crypto Trend Donchian v3]]. Parent: [[Crypto Trend Donchian v2]] (unchanged entry).
+# Two changes, both chosen on the design set (the D-094 coins in the months they were in the point-in-time top 40):
+# a 1.5 ATR stop instead of 3 ATR, and an exit when BTC closes under its own 200-day average. The tighter stop is a
+# sizing change as much as an exit: at 1% risk a trade, a stop half as far buys a position twice as big, so the demo
+# account (5% max open risk = about 5 trades) puts more of its balance to work. Design set: demo +220% to +450%,
+# demo max drawdown -14.7% to -19.9%, win rate 37% to 27%, trades a year 45 to 57 (8 variants tried, this one kept).
+# Clean holdout (one look): +0.46R, demo +336%, demo max drawdown -47%, grade C. Drawdown is about double v2's.
+# Signals on bar CLOSE, fill at NEXT bar's OPEN.
+# ─────────────────────────────────────────────────────────────────────────────
+name: Crypto Trend Donchian v3
+summary: >-
+  Binance coins on the daily chart, long only. Buy a close above the prior 20-day high while the coin is above its
+  100-day EMA and BTC closes above its own 200-day average, with at least 3 of 5 confluences (ADX, volume, strong
+  close, clean trend, BTC 20-day momentum). Sell on a close below the prior 10-day low or when BTC closes under its
+  200-day average; 1.5 ATR stop; no target.
+spec_note: "[[Crypto Trend Donchian v3]]"
+status: retired   # 2026-12-03 (D-138): superseded by v6, the same rules at 0.55% risk. At 1% the pooled point-in-time test failed the drawdown gates (demo -30.7%, MC dd95 40%)
+kind: swing
+market: crypto
+crypto_tier: alts
+symbols: [BINANCE:BTCUSDT, BINANCE:ETHUSDT, BINANCE:SOLUSDT]
+coin_ranks:   # 30-day volume rank on Binance perps (dead coins included). Rule: design 2020-24 must pass, then one look at
+  # 2025-01 to 2026-10, whose figures these are (2026-11-30, crypto round 4, part C). `to`: the group's last rank.
+  - {to: 40, result: failed, trades: 160, win_pct: 23.1, breakeven_pct: 26.0, avg_r: -0.104, avg_r_without_best_3: -0.334, period: 2025-26}
+  - {to: 100, result: failed, trades: 205, win_pct: 15.6, breakeven_pct: 22.9, avg_r: -0.307, avg_r_without_best_3: -0.438, period: 2025-26}
+  - {to: 200, result: failed, trades: 350, win_pct: 13.1, breakeven_pct: 29.0, avg_r: -0.54, avg_r_without_best_3: -0.628, period: 2025-26}
+  - {to: null, result: failed, trades: 816, win_pct: 12.5, breakeven_pct: 18.6, avg_r: -0.324, avg_r_without_best_3: -0.447, period: 2025-26}
+timeframe: 1d
+start: 2018-01-01
+end: null
+indicators:
+  hi20: prev(donchian_upper(20), 1)   # donchian_upper includes today's high, so compare with yesterday's channel
+  lo10: prev(donchian_lower(10), 1)
+  ema100: ema(close, 100)
+  close_loc: (close - low) / (high - low)
+long:
+  rules:
+    - close > hi20
+    - close > ema100
+    - "btc('close > sma(close, 200)')"
+  confluences:
+    min_score: 3
+    items:
+      - {name: Trend strength (ADX 14 > 20), when: "adx(14) > 20", weight: 1}
+      - {name: Breakout volume (RVOL 20 > 1.5), when: "rvol(20) > 1.5", weight: 1}
+      - {name: Strong close (top 40% of the bar), when: "close_loc > 0.6", weight: 1}
+      - {name: Clean trend (efficiency 20 > 0.3), when: "efficiency(close, 20) > 0.3", weight: 1}
+      - {name: BTC 20-day momentum up, when: "btc('roc(close, 20) > 0')", weight: 1}
+short: null
+exit:
+  stop:   {type: atr, length: 14, mult: 1.5}
+  target: {type: none}
+  exit_when: "close < lo10 or btc('close < sma(close, 200)')"
+risk:
+  initial_equity: 10000
+  risk_per_trade_pct: 1.0
+  max_position_pct: 20
+costs: market
+
+explain:
+  - concept: donchian
+    role: rule
+    text: >-
+      The close is above the prior 20-day high (the channel up to yesterday, not counting today).
+  - concept: ma-trend
+    role: filter
+    text: >-
+      The coin closes above its 100-day EMA.
+  - concept: null
+    role: filter
+    text: >-
+      BTC closes above its own 200-day average (btc() reads the BTC daily bar that closed with this one). BTC is the
+      market factor: alt breakouts against a falling BTC are skipped.
+  - concept: adx
+    role: confluence
+    text: >-
+      ADX(14) above 20. One of five confluences; at least 3 must hold.
+  - concept: relative-volume
+    role: confluence
+    text: >-
+      Volume above 1.5 times its 20-day average on the breakout day.
+  - concept: null
+    role: confluence
+    text: >-
+      The day closes in the top 40% of its range.
+  - concept: efficiency
+    role: confluence
+    text: >-
+      Kaufman efficiency ratio (20) above 0.3: a clean trend, not noise.
+  - concept: null
+    role: confluence
+    text: >-
+      BTC is up over the last 20 days.
+  - concept: donchian
+    role: exit
+    text: >-
+      Exits at the next open on a close below the prior 10-day low, or when BTC closes under its own 200-day
+      average. Stop 1.5 ATR(14) below the entry, no target.

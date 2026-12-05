@@ -1,6 +1,6 @@
 // Brief sections about money: foreign flow (a proxy, filled in later) and market breadth.
 import type { Brief } from '../api'
-import { Info } from '../components/ui'
+import { Info, More } from '../components/ui'
 import { BarChart } from '../desk/ReportVisuals'
 import { fmtNum } from '../lib/format'
 import { dir, rupiah, shortDate } from './fmt'
@@ -66,7 +66,7 @@ export function ForeignSection({ brief }: { brief: Brief }) {
   const f = brief.foreign
   if (!f) {
     return (
-      <Section title="Foreign flow">
+      <Section cols={7} title="Foreign flow">
         <p className="mute selectable">{brief.notes[0] ?? 'Foreign flow is not loaded.'}</p>
       </Section>
     )
@@ -75,7 +75,7 @@ export function ForeignSection({ brief }: { brief: Brief }) {
   const recent = [...f.history].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 10)
   const money = (v: number) => rupiah(v, { sign: true, approx: true })
   return (
-    <Section title="Foreign flow" aside="≈ proxy" info="Foreign flow is a proxy: foreign shares × close, not broker-reported value." bare>
+    <Section cols={7} title="Foreign flow" aside="≈ proxy" info="Foreign flow is a proxy: foreign shares × close, not broker-reported value." bare>
       <ul className="rep-tiles">
         <Tile label="Buy" value={rupiah(f.buy, { approx: true })} />
         <Tile label="Sell" value={rupiah(f.sell, { approx: true })} />
@@ -83,17 +83,15 @@ export function ForeignSection({ brief }: { brief: Brief }) {
         <Tile label="Net 5 sessions" value={money(f.net_5d)} tone={dir(f.net_5d) as 'up' | 'dn' | ''} />
         <Tile label="Net 20 sessions" value={money(f.net_20d)} tone={dir(f.net_20d) as 'up' | 'dn' | ''} />
       </ul>
+      <BarChart bars={{
+        title: `Net foreign flow, last ${recent.length} sessions (Rp billion, ≈)`, unit: 'bn',
+        items: recent.map((h) => ({ label: shortDate(h.date), value: h.net / 1e9 })),
+      }} />
       <div className="bf-two">
-        <BarChart bars={{
-          title: `Net foreign flow, last ${recent.length} sessions (Rp billion, ≈)`, unit: 'bn',
-          items: recent.map((h) => ({ label: shortDate(h.date), value: h.net / 1e9 })),
-        }} />
-        <div className="bf-stack-col">
-          <Ranking title="Top net buy" rows={f.top_buy} />
-          <Ranking title="Top net sell" rows={f.top_sell} />
-        </div>
+        <Ranking title="Top net buy" rows={f.top_buy} />
+        <Ranking title="Top net sell" rows={f.top_sell} />
       </div>
-      {f.brokers ? <Brokers b={f.brokers} /> : (
+      {f.brokers ? <More label={`Most active brokers, whole market · ${fmtNum(f.brokers.firms, 0)} firms`}><Brokers b={f.brokers} /></More> : (
         <p className="mute bf-fine selectable">Broker activity is not loaded for this session. “Rebuild with latest data” fetches it for recent sessions.</p>
       )}
     </Section>
@@ -101,7 +99,8 @@ export function ForeignSection({ brief }: { brief: Brief }) {
 }
 
 // ── 6. breadth ──────────────────────────────────────────────────────────────
-export function BreadthSection({ brief }: { brief: Brief }) {
+/** `wide`: no column width of its own (the screen puts it in a stack or on a row alone). */
+export function BreadthSection({ brief, wide }: { brief: Brief; wide?: boolean }) {
   const b = brief.breadth
   const total = b.advancers + b.decliners + b.unchanged || 1
   const share = (n: number) => `${fmtNum((n / total) * 100, 0)}%`
@@ -112,7 +111,7 @@ export function BreadthSection({ brief }: { brief: Brief }) {
   ] as const
   const rel = b.value_vs_20d
   return (
-    <Section title="Breadth" aside={`${fmtNum(b.stocks, 0)} stocks`}>
+    <Section cols={wide ? undefined : 5} title="Breadth" aside={`${fmtNum(b.stocks, 0)} stocks`}>
       <div className="bf-stack" role="img" aria-label={parts.map((p) => `${p.n} ${p.word.toLowerCase()}`).join(', ')}>
         {parts.map((p) => <span key={p.k} data-k={p.k} style={{ flexGrow: p.n }} />)}
       </div>

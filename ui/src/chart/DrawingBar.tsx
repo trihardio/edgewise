@@ -7,12 +7,14 @@ import { getState, useStore } from '../lib/store'
 import { ColorButton, LineButton, TemplateMenu } from './DrawControls'
 import { CAPS, type Style } from './drawstyle'
 import {
-  cloneDrawing, deleteSelected, draw, findDrawing, hideDrawing, isShown, openEditor, POSITION, reorder, setStyle, styleKey, styleOf,
+  cloneDrawing, deleteSelected, draw, findDrawing, hideDrawing, isShown, openEditor, POSITION, reorder, selectedRange, setStyle, styleKey, styleOf,
   toggleDrawingLock, updateDrawing,
 } from './drawings'
 import { clamp, useDragBox } from './FavBar'
+import { openRangeSettings } from './input'
 import { Menu } from './Menu'
 import { createStore, isNum, readJson, writeJson } from './mini'
+import { prefs } from './prefs'
 import { toast } from './state'
 
 const KEY = 'terminal.drawbar.v1'
@@ -22,11 +24,11 @@ const place = createStore<{ x: number | null; y: number | null }>(
 )
 
 /** Until it is dragged, the bar sits centred near the top of the chart pane. */
-function home(): { left: number; top: number; transform: string } {
+function home(): { left: number; top: number; translate: string } {
   const r = document.querySelector('.pc-canvas')?.getBoundingClientRect()
   const fav = document.querySelector('.fav:not(.dw-bar-box)')?.getBoundingClientRect() // the favourites bar: sit under it, not on it
   const top = (r?.top ?? 56) + 8
-  return { left: r ? r.left + r.width / 2 : window.innerWidth / 2, top: fav && fav.top < top + 46 && fav.bottom > top ? fav.bottom + 6 : top, transform: 'translateX(-50%)' }
+  return { left: r ? r.left + r.width / 2 : window.innerWidth / 2, top: fav && fav.top < top + 46 && fav.bottom > top ? fav.bottom + 6 : top, translate: '-50% 0' }
 }
 
 export function DrawingBar() {
@@ -42,21 +44,22 @@ export function DrawingBar() {
 
   const d = selected && selected !== POSITION ? findDrawing(selected, symbol) : null
   const plan = selected === POSITION ? getState().plans[symbol] : null
-  if (hiddenAll || editing || (!d && !plan) || (d && !isShown(d, tf))) return null
+  const range = prefs.use(() => selectedRange(selected)) // belongs to a profile, so Hide drawings leaves it
+  if (editing || (!range && (hiddenAll || (!d && !plan) || (d && !isShown(d, tf))))) return null
 
   const at = moving ?? (x !== null && y !== null ? { x: clamp(x, 0, window.innerWidth - 40), y: clamp(y, 0, window.innerHeight - 40) } : null)
-  const style = at ? { left: at.x, top: at.y, transform: 'none' } : home()
+  const style = at ? { left: at.x, top: at.y, translate: 'none' } : home()
 
   return (
-    <div ref={box} className="fav dw-bar-box" role="toolbar" aria-label={d ? 'Drawing toolbar' : 'Position toolbar'} data-moving={moving ? '' : undefined} style={style}
+    <div ref={box} className="fav dw-bar-box" role="toolbar" aria-label={range ? 'Candle range toolbar' : d ? 'Drawing toolbar' : 'Position toolbar'} data-moving={moving ? '' : undefined} style={style}
       onKeyDown={(e) => { if (e.key === 'Escape') e.stopPropagation() /* Esc closes a popover; it shouldn't also drop the selection */ }}>
       <span className="fav-grip" title="Drag to move" aria-label="Drag to move the toolbar" onPointerDown={down}>
         <GripVertical size={16} strokeWidth={1.6} aria-hidden="true" />
       </span>
       {d ? <DrawingControls id={d.id} /> : (
         <>
-          <button type="button" className="tb-btn tl-btn" aria-label="Position settings" title="Settings" onClick={() => openEditor(POSITION)}><Settings size={18} strokeWidth={1.6} aria-hidden="true" /></button>
-          <button type="button" className="tb-btn tl-btn" aria-label="Clear the plan levels" title="Remove (clears the plan levels)" onClick={() => { const m = deleteSelected(); if (m) toast(m) }}><Trash2 size={18} strokeWidth={1.6} aria-hidden="true" /></button>
+          <button type="button" className="tb-btn tl-btn" aria-label={range ? 'Profile settings' : 'Position settings'} title="Settings" onClick={() => (range ? openRangeSettings() : openEditor(POSITION))}><Settings size={18} strokeWidth={1.6} aria-hidden="true" /></button>
+          <button type="button" className="tb-btn tl-btn" aria-label={range ? 'Remove this range' : 'Clear the plan levels'} title={range ? 'Remove' : 'Remove (clears the plan levels)'} onClick={() => { const m = deleteSelected(); if (m) toast(m) }}><Trash2 size={18} strokeWidth={1.6} aria-hidden="true" /></button>
         </>
       )}
     </div>

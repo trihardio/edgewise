@@ -41,6 +41,16 @@ def test_daily_bar_reads_its_own_session_and_nothing_later():
     assert np.isnan(breadth.for_bars(later, 50, source=t).iloc[0])  # a session the table does not have: no value
 
 
+def test_bars_without_a_timezone_read_the_same_sessions():
+    # the Brief's panel and the Screener's Yahoo bars carry plain session dates; they used to raise, and the Brief
+    # counted the error as "cannot run on this stock", so breadth-gated daily strategies never gave a pick
+    days = pd.date_range("2025-03-03", periods=10, freq="B")
+    t = _table(days)
+    aware = breadth.for_bars(_bars(pd.DatetimeIndex(days).tz_localize("UTC")), 50, source=t)
+    naive = breadth.for_bars(_bars(pd.DatetimeIndex(days)), 50, source=t)
+    assert list(naive) == list(aware)
+
+
 def test_intraday_bar_reads_the_session_before_its_own():
     days = pd.date_range("2025-03-03", periods=5, freq="B")  # Mon..Fri
     t = _table(days)

@@ -150,6 +150,77 @@ def test_picks_need_a_graded_strategy_and_carry_a_spread_out_ladder(tmp_path, mo
     assert b["foreign"] and b["foreign"]["net"] == pytest.approx(b["foreign"]["buy"] - b["foreign"]["sell"])
 
 
+def test_the_bars_a_strategy_sees_name_their_stock_and_a_failing_rule_is_reported(tmp_path, monkeypatch):
+    ctx = _ctx(tmp_path, monkeypatch, N)
+    t = ctx.p["close"].columns[0]
+    # foreign_net() finds the stock by this tag; without it the rule read NaN and the strategy never gave a pick
+    assert picks._frame(ctx, len(ctx.dates) - 1, t, "1d").attrs["symbol"] == f"IDX:{t}"
+    _graded(tmp_path, monkeypatch, "C")
+    from edgewise.screener import hunt
+    from edgewise.strategies.expr import ExprError
+
+    def broken(*a, **k):
+        raise ExprError("breadth() failed in 'breadth(50) > 0.5': boom")
+
+    monkeypatch.setattr(hunt, "strategy_signal", broken)
+    note = build.build(ctx, DAYS[-1])["pick_rules"]["note"]
+    assert "could not run" in note and "breadth() failed" in note  # an error is never shown as a quiet day
+
+
+def test_a_quiet_day_names_the_rule_that_stopped_each_strategy(tmp_path, monkeypatch):
+    ctx = _ctx(tmp_path, monkeypatch, N)
+    _graded(tmp_path, monkeypatch, "C")
+    from edgewise.screener import hunt
+
+    def quiet(spec, df, side, look, state=None):
+        state["rules"] = [("close > ma50", True), ("breadth(50) > 0.4", False)]
+
+    monkeypatch.setattr(hunt, "strategy_signal", quiet)
+    rules = build.build(ctx, DAYS[-1])["pick_rules"]
+    live = [s for s in rules["strategies"] if s["eligible"]]
+    assert live and all(s["today"]["fired"] == 0 and s["today"]["pass"] == 0 and s["today"]["scanned"] > 0
+                        and s["today"]["rule"] == "breadth(50) > 0.4" for s in live)
+    assert rules["note"].startswith("No picks") and "market breadth" in rules["note"] and "40%" in rules["note"]
+
+
+def test_hourly_bars_are_fetched_once_per_stock_not_once_per_intraday_strategy(tmp_path, monkeypatch):
+    # 2026-12-05: 8 intraday strategies x 57 stocks made 456 Yahoo downloads of 57 stocks' bars (~45 s of a 134 s brief)
+    ctx = _ctx(tmp_path, monkeypatch, N)
+    _graded(tmp_path, monkeypatch, "C")
+    row = picks.strategies("C")[0]
+    rows = [{**row, "name": n, "tf": "1h", "kind": "intraday"} for n in ("A", "B", "C")]
+    monkeypatch.setattr(picks, "strategies", lambda floor, grades=None: rows)
+    from edgewise.data import market
+    from edgewise.screener import hunt
+
+    calls: list[str] = []
+    hours = pd.date_range(end=DAYS[-1], periods=picks.MIN_BARS + 10, freq="h", tz="UTC")
+
+    def fetch(symbol, tf, *a, **k):
+        calls.append(symbol)
+        return pd.DataFrame({"open": 1000.0, "high": 1010.0, "low": 990.0, "close": 1000.0, "volume": 1e6}, index=hours)
+
+    def quiet(spec, df, side, look, state=None):
+        state["rules"] = [("close > ma", False)]
+
+    monkeypatch.setattr(market, "load_ohlcv", fetch)
+    monkeypatch.setattr(hunt, "strategy_signal", quiet)
+    out = picks.build(ctx, len(DAYS) - 1, build.day_frame(ctx, len(DAYS) - 1))
+    assert calls and len(calls) == len(set(calls)), f"{len(calls)} downloads of {len(set(calls))} stocks"
+    assert all(s["today"]["scanned"] == len(set(calls)) for s in out["strategies"])  # every strategy still saw each stock
+
+
+def test_signals_keep_each_entry_rule_so_a_quiet_bar_can_be_explained():
+    from edgewise.strategies.spec import build_signals, load_spec
+    spec = load_spec(build.ROOT / "strategies" / "idx-52w-high-hold-v8.yaml")  # v7 was deleted in the app on 2026-11-28
+    df = pd.DataFrame({"open": 100.0, "high": 101.0, "low": 99.0, "close": 100.0, "volume": 1e6},
+                      index=pd.date_range("2024-01-01", periods=300, freq="B", tz="UTC"))
+    sig = build_signals(spec, df)
+    cols = [c for c in sig.columns if c.startswith("long_rule::")]
+    assert len(cols) == len(spec.long.rules)
+    assert bool(sig[cols].all(axis=1).iloc[-1]) == bool(sig["long_setup"].iloc[-1])
+
+
 def test_ladder_keeps_small_targets_whole_and_caps_at_three():
     bands, tc = IDX["tick_size_bands"], {"max": 3, "min_gap_pct": 8}
     assert [t["label"] for t in picks.ladder(1000, 50, 120, 10, bands, tc)] == ["TP1"]         # +12%: one exit
@@ -297,3 +368,10 @@ def test_a_strategy_feeds_the_pick_list_its_yaml_kind_names(tmp_path, monkeypatc
     kinds = {s["spec"]: s["kind"] for s in picks.strategies("C", grades=[])}
     assert kinds == {"a.yaml": "bagger", "b.yaml": "swing", "c.yaml": "intraday"}
     assert picks.PICK_KINDS == ("intraday", "swing", "bagger")
+
+
+def test_managed_ladder_follows_the_strategys_partials():
+    bands = IDX["tick_size_bands"]
+    tps = picks.managed_ladder(1000, 50, 300, 10, bands, [{"at_r": 2, "pct": 33}, {"at_r": 4, "pct": 33}])
+    assert [round(t["r"]) for t in tps] == [2, 4, 6] and [t["lots"] for t in tps] == [3, 3, 4]
+    assert tps[-1]["full_exit"] and sum(t["lots"] for t in tps) == 10

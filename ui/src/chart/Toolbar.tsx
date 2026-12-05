@@ -4,13 +4,14 @@
 // nothing here sends an order, and replay is paper only.
 import {
   Activity, AlarmClock, Camera, ChartArea, ChartCandlestick, ChartLine, ChartSpline, Check, GitCompareArrows, Keyboard,
-  Maximize, Minimize, Plus, Redo2, Rewind, Search, Settings, Star, Undo2, Zap,
+  Ellipsis, Maximize, Minimize, Plus, Redo2, Rewind, Search, Settings, Star, Undo2, Zap,
 } from 'lucide-react'
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react'
 import { api, useQuery, type Meta } from '../api'
 import { AppMenu } from '../components/AppMenu'
+import { Notifications } from '../components/Notifications'
 import { ago, tfLabel, tickerOf } from '../lib/format'
-import { setState } from '../lib/store'
+import { setState, useStore } from '../lib/store'
 import { AlertDialog, alerts, AlertsPanel, markAlertsSeen, openAlertDialog, openAlertsPanel, unseenAlerts } from './AlertDialog'
 import { condText } from './alerts'
 import { ChartSettingsDialog, openChartSettings } from './SettingsDialog'
@@ -26,6 +27,7 @@ import { CHART_TYPES, INDICATORS, PANES, prefs, setDfp, setSmc, setVp, toggleInd
 import { openQuickSearch, QuickSearch } from './QuickSearch'
 import { replay, ReplayBar, exitReplay, startReplay } from './ReplayBar'
 import { SmcDialog } from './SmcDialog'
+import { StructureDialog } from './StructureDialog'
 import { chartHandle, setUi, toast, useUi } from './state'
 import { VolumeProfileDialog } from './VolumeProfileDialog'
 import './topbar.css'
@@ -50,7 +52,7 @@ function Check1({ on }: { on: boolean }) {
   return <span className="mi-check" aria-hidden="true">{on && <Check size={14} strokeWidth={2} />}</span>
 }
 
-function Fullscreen() {
+function useFullscreen() {
   const [on, setOn] = useState(!!document.fullscreenElement)
   useEffect(() => {
     const f = () => setOn(!!document.fullscreenElement)
@@ -61,10 +63,44 @@ function Fullscreen() {
     const p = document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()
     p.catch((e: unknown) => toast(`Couldn't change full screen: ${e instanceof Error ? e.message : String(e)}`))
   }
+  return [on, flip] as const
+}
+
+function Fullscreen() {
+  const [on, flip] = useFullscreen()
   return (
     <button type="button" className="tb-btn tb-icon" aria-pressed={on} onClick={flip} aria-label="Full screen" title="Full screen">
       {on ? <Minimize size={18} strokeWidth={1.6} /> : <Maximize size={18} strokeWidth={1.6} />}
     </button>
+  )
+}
+
+const snapshot = () => void chartHandle.current?.snapshot()
+const openShortcuts = () => setState({ shortcutsOpen: true })
+
+/** At 1280 px and narrower the bar (1100 px at the least, the Mac app's minimum window) would scroll, so its rarely used buttons (compare, quick search, full screen, snapshot, shortcuts) fold into one menu, as in TradingView. */
+const NARROW = '(max-width: 1280px)'
+const useNarrow = () => useSyncExternalStore(
+  (cb) => { const m = matchMedia(NARROW); m.addEventListener('change', cb); return () => m.removeEventListener('change', cb) },
+  () => matchMedia(NARROW).matches,
+)
+
+function MoreMenu() {
+  const [full, flip] = useFullscreen()
+  return (
+    <Menu label="More" title="More: quick search, compare symbol, full screen, snapshot, shortcuts" caret={false} className="tb-icon" trigger={<Ellipsis size={18} strokeWidth={1.6} aria-hidden="true" />}>
+      {(close) => (
+        <>
+          <button type="button" role="menuitem" onClick={() => { close(); openQuickSearch() }}><Zap size={16} strokeWidth={1.6} aria-hidden="true" />Quick search</button>
+          <button type="button" role="menuitem" onClick={() => { close(); openCompare() }}><GitCompareArrows size={16} strokeWidth={1.6} aria-hidden="true" />Compare symbol</button>
+          <button type="button" role="menuitem" onClick={() => { close(); flip() }}>
+            {full ? <Minimize size={16} strokeWidth={1.6} aria-hidden="true" /> : <Maximize size={16} strokeWidth={1.6} aria-hidden="true" />}{full ? 'Exit full screen' : 'Full screen'}
+          </button>
+          <button type="button" role="menuitem" onClick={() => { close(); snapshot() }}><Camera size={16} strokeWidth={1.6} aria-hidden="true" />Snapshot: copy the chart<kbd>⌥S</kbd></button>
+          <button type="button" role="menuitem" onClick={() => { close(); openShortcuts() }}><Keyboard size={16} strokeWidth={1.6} aria-hidden="true" />Keyboard shortcuts<kbd>⌘/</kbd></button>
+        </>
+      )}
+    </Menu>
   )
 }
 
@@ -152,7 +188,7 @@ function Intervals({ tfs, tf }: { tfs: string[]; tf: string }) {
 }
 
 function UndoRedo() {
-  draw.use((s) => s.drawings) // the stacks move with the drawings
+  draw.use((s) => s.drawings); draw.use((s) => s.boxes); useStore((s) => s.plans) // the stacks move with drawings and the position
   const canUndo = undoAt() > 0, canRedo = redoAt() > 0
   return (
     <>
@@ -169,6 +205,7 @@ export function TopBar({ meta, symbol, tf }: { meta: Meta; symbol: string; tf: s
   const dfpOn = prefs.use((p) => p.dfp.on)
   const vpOn = prefs.use((p) => p.vp.on)
   const dlg = useUi((u) => u.indDialog)
+  const narrow = useNarrow()
   const smcOn = prefs.use((p) => p.smc.on)
   const panes = prefs.use((p) => p.panes)
   const replayOn = replay.use((r) => r.on)
@@ -178,14 +215,17 @@ export function TopBar({ meta, symbol, tf }: { meta: Meta; symbol: string; tf: s
     <header className="cv-top drag-bar">
       <AppMenu />
       <Avatar />
+      <Notifications />
       <span className="tb-pill">
         <button type="button" className="tb-btn cv-sym" onClick={() => setState({ searchOpen: true })} title="Search symbol (⌘K)" aria-label={`Symbol ${tickerOf(symbol)}. Search another`}>
           <Search size={16} strokeWidth={1.8} aria-hidden="true" />
           <b>{tickerOf(symbol)}</b>
         </button>
-        <button type="button" className="tb-btn tb-icon tb-cmp" onClick={openCompare} aria-label="Compare symbol" title="Compare symbol: draw another symbol over this chart">
-          <GitCompareArrows size={16} strokeWidth={1.6} />
-        </button>
+        {narrow ? null : (
+          <button type="button" className="tb-btn tb-icon tb-cmp" onClick={openCompare} aria-label="Compare symbol" title="Compare symbol: draw another symbol over this chart">
+            <GitCompareArrows size={16} strokeWidth={1.6} />
+          </button>
+        )}
       </span>
       <button type="button" className="tb-btn tb-icon" onClick={() => setState({ searchOpen: true, searchAdd: true })} aria-label="Add symbol to the watchlist" title="Add symbol to the watchlist">
         <Plus size={18} strokeWidth={1.6} />
@@ -246,6 +286,7 @@ export function TopBar({ meta, symbol, tf }: { meta: Meta; symbol: string; tf: s
       <DeltaFlowDialog open={dlg === 'dfp'} onClose={() => setUi({ indDialog: null })} symbol={symbol} tf={tf} tz={meta.display_timezone} />
       <VolumeProfileDialog open={dlg === 'vp'} onClose={() => setUi({ indDialog: null })} symbol={symbol} tf={tf} tz={meta.display_timezone} />
       <SmcDialog open={dlg === 'smc'} onClose={() => setUi({ indDialog: null })} />
+      <StructureDialog open={dlg === 'structure'} onClose={() => setUi({ indDialog: null })} />
       {/* every other indicator's settings: double-click its name in the chart legend */}
       <IndicatorDialog id={dlg} tfs={meta.timeframes} onClose={() => setUi({ indDialog: null })} />
       <AlertDialog />
@@ -258,19 +299,25 @@ export function TopBar({ meta, symbol, tf }: { meta: Meta; symbol: string; tf: s
       <span className="cv-grow" />
       <LayoutMenu tfs={meta.timeframes} />
       <span className="tb-sep" />
-      <button type="button" className="tb-btn tb-icon" onClick={openQuickSearch} aria-label="Quick search" title="Quick search: find any action">
-        <Zap size={18} strokeWidth={1.6} />
-      </button>
+      {narrow ? null : (
+        <button type="button" className="tb-btn tb-icon" onClick={openQuickSearch} aria-label="Quick search" title="Quick search: find any action">
+          <Zap size={18} strokeWidth={1.6} />
+        </button>
+      )}
       <button type="button" className="tb-btn tb-icon" onClick={openChartSettings} aria-label="Chart settings" title="Chart settings">
         <Settings size={18} strokeWidth={1.6} />
       </button>
-      <Fullscreen />
-      <button type="button" className="tb-btn tb-icon" onClick={() => void chartHandle.current?.snapshot()} aria-label="Snapshot: copy the chart as an image" title="Snapshot: copy the chart as an image (⌥S)">
-        <Camera size={18} strokeWidth={1.6} />
-      </button>
-      <button type="button" className="tb-btn tb-icon" onClick={() => setState({ shortcutsOpen: true })} aria-label="Keyboard shortcuts" title="Keyboard shortcuts (⌘/)">
-        <Keyboard size={18} strokeWidth={1.6} />
-      </button>
+      {narrow ? <MoreMenu /> : (
+        <>
+          <Fullscreen />
+          <button type="button" className="tb-btn tb-icon" onClick={snapshot} aria-label="Snapshot: copy the chart as an image" title="Snapshot: copy the chart as an image (⌥S)">
+            <Camera size={18} strokeWidth={1.6} />
+          </button>
+          <button type="button" className="tb-btn tb-icon" onClick={openShortcuts} aria-label="Keyboard shortcuts" title="Keyboard shortcuts (⌘/)">
+            <Keyboard size={18} strokeWidth={1.6} />
+          </button>
+        </>
+      )}
     </header>
   )
 }

@@ -2,7 +2,7 @@
 name: bias-reader
 description: Higher-timeframe directional bias and draw on liquidity.
 model: haiku
-tools: [data.ohlcv, ta.structure, ta.zones, ta.sessions, quant.vix, quant.gex, quant.macro, quant.options_book, brief.idx, brief.ihsg_call]
+tools: [brief.crypto, data.ohlcv, ta.structure, ta.zones, ta.sessions, quant.vix, quant.gex, quant.macro, quant.options_book, brief.idx, brief.ihsg_call]
 knowledge:
   method: ["Dow Theory", "Auction Market Theory", "Market Profile"]
   context: ["IDX Daily Brief", "Regime Switching Models"]

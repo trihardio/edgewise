@@ -1,0 +1,96 @@
+# NASDAQ Oversold Reversal (Fri/Mon) (swing, 1d, long only), 2026-11-30. Note: [[NASDAQ Oversold Reversal]].
+# Found by a search (round 4, part D: about 101,000 training versions and 180 validation runs on 2010-22). Frozen file sha256
+# 26f65fe36fc4..., the same rules as here. It had ONE look at 2023-01-01 to 2026-11-27: B, 76.8% wins, +0.188R.
+# The same dates were then run on the Nasdaq-100 as it really was on each date, with its pass rule written first. THAT
+# RESULT REPLACES THE FIRST: grade B, 164 trades (42 a year), 75.0% wins (break-even 52.9%), +0.173R (+0.170R at 2x
+# costs), profit factor 2.67, 5.5% full stops, every year positive, day t 2.98, demo +13.3% with a 2.7% drawdown.
+# 0 of 200 random draws matched it in both fair checks (same stock on any day +0.013R; another stock that day +0.088R).
+# WEAK POINTS: the B is fragile. Four more full losses would take it under the 0.15R gate, and 7 stocks with no prices
+# (3.3% of member days, Walgreens among them) would have made about 6 trades. The real list gave +0.148R and a D in
+# 2017-22. About half its average comes from the days, when many stocks bounce. Without its 3 best stocks and months:
+# +0.079R. The Friday/Monday rule may be data-mined. The average win is +6.9% (Rassam's swing minimum is +10%). The demo
+# return is small. US costs are only 2 bps slippage, with no fees. Not proof of an edge: the forward test decides.
+# Signals on bar CLOSE, fill at NEXT bar's OPEN. It needs 275 daily bars or more (the scan loads 2 years).
+# ─────────────────────────────────────────────────────────────────────────────
+name: NASDAQ Oversold Reversal (Fri/Mon)
+summary: Nasdaq stocks, daily, long only. After a close in the bottom tenth of its day range, 20-day z-score under -1.5, CCI(20) under -150, RSI(14) under 40, 20-day volatility in the top 40% of its past
+  year, on a Friday or Monday, buy the next open. Stop 5 ATR(14) under entry, target 3 ATR over, exit at the next open when the close is back over the 20-day average, 126-session cap.
+spec_note: "[[NASDAQ Oversold Reversal]]"
+status: backtesting   # 2026-11-30, round 4 part D: B on the real index list, 2023-26 (75.0% wins, +0.173R); forward test next
+kind: swing
+market: us
+universe: ndx100   # tested on the Nasdaq-100 only, so the Screener scans only those stocks
+symbols:
+- NASDAQ:AAPL
+- NASDAQ:MSFT
+- NASDAQ:NVDA
+- NASDAQ:AMZN
+- NASDAQ:GOOGL
+timeframe: 1d
+start: '2010-01-01'
+end: null
+long:
+  rules:
+  - (close - low) / (high - low) < 0.1
+  - cci(20) < -150
+  - pct_rank(hist_vol(close, 20, 252), 252) > 60
+  - rsi(close, 14) < 40
+  - (weekday('UTC') == 4 or weekday('UTC') == 0)
+  - zscore(close, 20) < -1.5
+  confluences:
+    min_score: 0
+    items: []
+short: null
+exit:
+  stop:
+    type: atr
+    length: 14
+    mult: 5.0
+  target:
+    type: atr
+    mult: 3.0
+  time_stop_bars: 126
+  exit_when: close > sma(close, 20)
+risk:
+  initial_equity: 10000
+  risk_per_trade_pct: 1.0
+  max_position_pct: 20
+costs: market
+
+explain:
+  - concept: null
+    role: filter
+    text: >-
+      Only stocks in the Nasdaq-100, the list this strategy was tested on.
+  - concept: null
+    role: rule
+    text: >-
+      The close is in the bottom tenth of the day's range, so sellers were still in control at the close.
+  - concept: zscore
+    role: rule
+    text: >-
+      The close is more than 1.5 standard deviations under its 20-day average.
+  - concept: rsi
+    role: rule
+    text: >-
+      RSI(14) is under 40.
+  - concept: null
+    role: rule
+    text: >-
+      CCI(20) is under -150, a second sign of a fast, stretched fall.
+  - concept: volatility-rank
+    role: rule
+    text: >-
+      The stock's 20-day volatility ranks above 60% of its last 252 days.
+  - concept: time-filter
+    role: rule
+    text: >-
+      The signal day is a Friday or a Monday. This added about 0.06R in the search's validation and has no known reason, so it may be luck.
+  - concept: null
+    role: exit
+    text: >-
+      Stop 5 ATR(14) below the entry, target 3 ATR(14) above it. The wide stop gives the rebound room. Closed after 126 sessions if still open (from 105 on the first close in profit). Long only.
+  - concept: ma-trend
+    role: exit
+    text: >-
+      Sells at the next open once a close is back above the 20-day average. Most trades end this way.

@@ -1,0 +1,123 @@
+# idx-calm-uptrend-v4 = idx-calm-uptrend-v3 + ONE change: no 60-session cap (time_stop_bars 126 = the swing maximum, soft exit from 105), 2026-11-28 (round 6).
+# Chosen on the design set only (entries 2018-01-01 to 2026-11-27, All IDX, junk filter, bars from 2009 so every
+# indicator is warm): the 52 trades cut at 60 sessions averaged +7.15R (+84%) while the close < 50-day exits averaged -0.07R;
+# without the cap: demo +276% -> +286%, expectancy +0.354R -> +0.403R, 796 -> 783 trades. Then ONE look at the 2009-2017 holdout. Vault: 30-Research
+# '2026-11-28 IDX strategies round 6, long window'. Signals on bar CLOSE, fill at NEXT bar's OPEN.
+# ─────────────────────────────────────────────────────────────────────────────
+# idx-calm-uptrend-v3 = idx-calm-uptrend-v2 + ONE rule: roc(close, 252) > 26.9 (12-month gain above 26.9%), 2026-11-27.
+# Evidence: vault 30-Research '2026-11-27 Quant anomalies on IDX'. Threshold = in-sample tercile cut of the parent's
+# trades; as a filter on the parent's saved trades it raised OOS expectancy and the demo account. Choosing which
+# strategies get it used out-of-sample figures, so this real batch is a further out-of-sample look.
+# ─────────────────────────────────────────────────────────────────────────────
+# STRATEGY: IDX Calm Uptrend v2 (IDX only, long only, daily), 2026-11-26. Note: [[IDX Calm Uptrend]].
+# IMPROVE of strategies/idx-calm-uptrend.yaml. Asked: drop trades with only 1-2 confluences matched, raise the grade.
+# Evidence (All IDX batch 1db5ebd8c189, filter=clean, and the same run rebuilt with entry-bar features):
+#   v1 out of sample: 714 trades, +0.128R (gate 0.15R), drawdown 29.7% (limit 25%): grade D, 4 of 6 gates.
+#   In-sample only (1,403 trades), expectancy by check: stock 20%+ above its 200-day +0.42R vs +0.03R without;
+#   120-day gain above 30% +0.41R vs +0.03R; 200-day up 3.5% in 20 sessions +0.37R vs +0.05R; Bollinger width not in
+#   the lowest quarter of its year +0.33R vs +0.06R; up 1.6%+ on the day +0.24R vs -0.02R; CMF above 0 +0.26R vs +0.08R.
+#   In-sample by checks matched: 0-2 of 6 = 787 trades at about +0.02R; 3 or more = 616 trades at +0.34R.
+# ONE change: five checks join the CMF one and at least 3 of the 6 must hold (min_score 0 -> 3). Rules and exits = v1.
+# The thresholds are the in-sample tercile cuts, rounded; they were not tuned on out-of-sample trades.
+# Signals on bar CLOSE, fill at NEXT bar's OPEN.
+# ─────────────────────────────────────────────────────────────────────────────
+name: IDX Calm Uptrend v4
+summary: >-
+  IDX stocks on the daily chart, long only. Buy when price closes back above its 20-day average inside an uptrend
+  (50-day above 200-day, close above the 50-day), no more than 3% above the 20-day average, with ATR in the calmer half
+  of its past year, and only when at least 3 of 6 strength checks hold (20% above the 200-day, 120-day gain over 30%,
+  fast-rising 200-day, Bollinger width off its lows, up 1.6% on the day, money flow positive). Hold until the close
+  falls below the 50-day average; 3 ATR stop; held at most 126 sessions (from 105 it leaves on the first close in profit).
+spec_note: "[[IDX Calm Uptrend]]"
+status: retired   # 2026-12-06 (Rassam: "retire worse strategies", D-171): superseded by Calm v5, the same rules entered on a buy stop (2015-17 holdout median demo +38.5% vs v4 +29.0%, drawdown 3.3% vs 5.3%); not a failure. Was: backtesting
+kind: swing                   # swing | intraday | bagger: the label in the Tester and the Brief pick list it feeds
+market: idx
+symbols: [IDX:BBCA, IDX:BBRI, IDX:BMRI, IDX:TLKM, IDX:ASII]
+timeframe: 1d
+start: 2018-01-01
+end: null
+indicators:
+  ma20: sma(close, 20)
+  ma50: sma(close, 50)
+  ma200: sma(close, 200)
+  atr_pct: atr(14) / close * 100
+  uptrend: ma50 > ma200 and close > ma50
+  calm: pct_rank(atr_pct, 250) < 50            # avoid signal: high ATR did worse on IDX
+  not_stretched: (close / ma20 - 1) * 100 < 3  # avoid signal: far above MA20 did worse on IDX
+long:
+  rules:
+    - roc(close, 252) > 26.9                  # v-new: 12-month gain above 26.9% (2026-11-27, see header)
+    - uptrend
+    - crosses_above(close, ma20)
+    - calm
+    - not_stretched
+  confluences:
+    min_score: 3                              # v2: at least 3 of the 6 (v1: 0, the one check did not gate)
+    items:
+      - {name: Money flowing in (CMF 20 > 0), when: "cmf(20) > 0", weight: 1}
+      - {name: 20% or more above the 200-day average, when: "close > 1.2 * ma200", weight: 1}
+      - {name: Up more than 30% over 120 sessions, when: "roc(close, 120) > 30", weight: 1}
+      - {name: 200-day average up 3.5% in 20 sessions, when: "ma200 > 1.035 * prev(ma200, 20)", weight: 1}
+      - {name: Bollinger width above the lowest quarter of its year, when: "pct_rank(bb_width(close, 20, 2), 250) > 25", weight: 1}
+      - {name: Up more than 1.6% on the day, when: "close > 1.016 * prev(close, 1)", weight: 1}
+short: null
+exit:
+  stop:   {type: atr, length: 14, mult: 3.0}
+  target: {type: none}
+  time_stop_bars: 126
+  exit_when: "close < ma50"
+risk:
+  initial_equity: 100000000
+  risk_per_trade_pct: 1.0
+  max_position_pct: 20               # config/risk.yaml limit
+costs: market
+
+explain:
+  - concept: ma-trend
+    role: filter
+    text: >-
+      Uptrend: the 50-day average is above the 200-day average and the close is above the 50-day average.
+  - concept: volatility-rank
+    role: filter
+    text: >-
+      ATR(14) as a percent of the close ranks below the 50th percentile of its last 250 sessions, so volatility is in the calmer half of the past year.
+  - concept: ma-trend
+    role: filter
+    text: >-
+      The close is less than 3% above the 20-day average, so price is not stretched.
+  - concept: ma-trend
+    role: rule
+    text: >-
+      The close crosses above the 20-day average: the day before it was at or below, today it is above.
+  - concept: cmf
+    role: confluence
+    text: >-
+      Chaikin money flow (20) is above 0. One of six strength checks; at least 3 must hold to enter.
+  - concept: ma-trend
+    role: confluence
+    text: >-
+      The close is at least 20% above the 200-day average. One of six checks.
+  - concept: null
+    role: confluence
+    text: >-
+      The close is more than 30% above the close 120 sessions ago. One of six checks.
+  - concept: ma-trend
+    role: confluence
+    text: >-
+      The 200-day average is at least 3.5% higher than 20 sessions ago. One of six checks.
+  - concept: volatility-rank
+    role: confluence
+    text: >-
+      Bollinger band width (20, 2) ranks above the 25th percentile of its last 250 sessions. One of six checks.
+  - concept: null
+    role: confluence
+    text: >-
+      The close is more than 1.6% above the previous close. One of six checks.
+  - concept: null
+    role: exit
+    text: >-
+      Stop 3 ATR(14) below the entry, no fixed target. Closed after 126 sessions if still open (from 105 on the first close in profit). Long only.
+  - concept: ma-trend
+    role: exit
+    text: >-
+      Exits at the next open once a close falls below the 50-day average.

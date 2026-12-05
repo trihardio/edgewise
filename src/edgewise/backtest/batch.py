@@ -42,7 +42,7 @@ import yaml
 
 from edgewise.backtest import engine, metrics, pumps, report, service
 from edgewise.core.jsonsafe import sanitize
-from edgewise.data import breadth, heatmap
+from edgewise.data import binance_budget, breadth, heatmap
 from edgewise.data.market import SourceDown, load_ohlcv
 from edgewise.strategies.spec import StrategySpec, load_spec
 
@@ -74,10 +74,21 @@ MARKETS: dict[str, dict[str, Any]] = {
             "equity": 100_000_000},  # the specs' 10,000 is a dollar figure: it cannot buy one 100-share lot
     "us": {"prefix": "NASDAQ", "universe": "ndx100", "label": "Nasdaq-100", "symbol": re.compile(r"NASDAQ:[A-Z]{1,5}"),
            "tz": "America/New_York", "close": (16, 30), "currency": "USD", "equity": 10_000},
+    # crypto (2026-11-28): Binance spot pairs, long AND short, 24/7 bars in UTC, a $10k account. The bar size is the
+    # strategy's own timeframe (crypto strategies run 15m to 1d). Costs: spot taker fee (perp fee for .P), slippage tier and
+    # perpetual funding (config/markets.yaml crypto, engine.Costs.funding_pct_8h).
+    "crypto": {"prefix": "BINANCE", "universe": "binance_top", "label": "Binance top 40",
+               # Binance spot pairs, and every Binance and Bybit USDT perpetual (`.P`, D-096): funding is charged
+               "symbol": re.compile(r"(BINANCE|BYBIT):[A-Z0-9]{2,20}USDT(\.P)?"), "tz": "UTC", "close": (0, 0), "currency": "USDT",
+               "equity": 10_000},
 }
+CRYPTO_TOP = 40                                   # coins in the binance_top universe (data/crypto_universe.py)
 # name -> (market, label). idx_all is every Jakarta-listed stock Yahoo's screener lists (about 840; the IDX Brief's
 # cached list, refreshed weekly), illiquid names included; each row carries its traded value so they can be told apart.
-UNIVERSES = {"lq45": ("idx", "LQ45"), "idx_all": ("idx", "All IDX"), "ndx100": ("us", "Nasdaq-100")}
+UNIVERSES = {"lq45": ("idx", "LQ45"), "idx_all": ("idx", "All IDX"), "ndx100": ("us", "Nasdaq-100"),
+             "binance_top": ("crypto", "Binance top 40"),
+             # every live coin perpetual on the venue, most traded first (data/crypto_universe.perps), about 500 each
+             "binance_all": ("crypto", "All Binance perps"), "bybit_all": ("crypto", "All Bybit perps")}
 LIQUID_VALUE = {"idx": float(yaml.safe_load((ROOT / "config" / "screener.yaml").read_text(encoding="utf-8"))
                              ["hunter"]["liquidity"]["idx_min_value"])}  # Rp 5 bn a day
 IDX_EQUITY = MARKETS["idx"]["equity"]
@@ -98,10 +109,23 @@ class BatchInputError(ValueError):
 
 # ── inputs ───────────────────────────────────────────────────
 def market_of(symbol: str) -> str:
+    if symbol.startswith(("BINANCE:", "BYBIT:")):
+        return "crypto"
     return "us" if symbol.startswith("NASDAQ:") else "idx"
 
 
+def crypto_tier(symbol: str) -> str:
+    """The slippage tier: BTC and ETH are majors on any venue, spot or perp; every other coin is an alt."""
+    return "majors" if re.sub(r"USDT(\.P)?$", "", symbol.partition(":")[2]) in {"BTC", "ETH"} else "alts"
+
+
 def universe_rows(name: str = "lq45") -> list[tuple[str, str]]:
+    if name == "binance_top":  # today's most traded Binance coins that also have a coin perpetual, cached a week
+        from edgewise.data import crypto_universe
+        return [(r["symbol"], r["base"]) for r in crypto_universe.top(CRYPTO_TOP)]
+    if name in ("binance_all", "bybit_all"):
+        from edgewise.data import crypto_universe
+        return [(r["symbol"], r["base"]) for r in crypto_universe.perps(name.split("_")[0])]
     if name == "idx_all":
         from edgewise.brief.data import universe  # Yahoo screener, exchange JKT, cached a week
         return [(f"IDX:{u['ticker'].upper()}", (u.get("name") or "").strip()) for u in universe()
@@ -118,8 +142,8 @@ def resolve_universe(universe: str | None, symbols: list[str] | None) -> tuple[l
         for raw in symbols:
             s = str(raw).strip().upper()
             if not any(m["symbol"].fullmatch(s) for m in MARKETS.values()):
-                raise BatchInputError(f"'{str(raw)[:40]}' is not an IDX or NASDAQ symbol. "
-                                      "Write it like IDX:BBRI or NASDAQ:AAPL.")
+                raise BatchInputError(f"'{str(raw)[:40]}' is not an IDX, NASDAQ, Binance or Bybit symbol. "
+                                      "Write it like IDX:BBRI, NASDAQ:AAPL, BINANCE:SOLUSDT or BYBIT:SOLUSDT.P.")
             if s not in out:
                 out.append(s)
         if not out:
@@ -136,7 +160,7 @@ def resolve_universe(universe: str | None, symbols: list[str] | None) -> tuple[l
     name = (universe or "lq45").lower()
     if name not in UNIVERSES:
         raise BatchInputError(f"Unknown universe '{str(universe)[:40]}'. Use 'lq45' or 'idx_all' (IDX), 'ndx100' "
-                              "(NASDAQ), or pass symbols.")
+                              "(NASDAQ), 'binance_top', 'binance_all' or 'bybit_all' (crypto), or pass symbols.")
     return universe_rows(name), UNIVERSES[name][1]
 
 
@@ -150,6 +174,11 @@ def effective_start(mode: str, start: str | None, today: date | None = None) -> 
 
 
 # ── one stock ────────────────────────────────────────────────
+def bar_tf(spec: StrategySpec, mode: str, symbol: str) -> str:
+    """The bar size a symbol runs on: the mode's for stocks, the strategy's own for crypto (15m to 1d)."""
+    return str(spec.timeframe) if market_of(symbol) == "crypto" and spec.timeframe else str(MODES[mode]["tf"])
+
+
 def stock_spec(spec: StrategySpec, mode: str, symbol: str, cap_bars: int | None, rules: list[str] | None = None,
                soft_bars: int | None = None) -> StrategySpec:
     """A copy of `spec` for one stock: its market's costs and account, the mode's bar size, long only, time stop
@@ -167,7 +196,9 @@ def stock_spec(spec: StrategySpec, mode: str, symbol: str, cap_bars: int | None,
     m = market_of(symbol)
     long = dataclasses.replace(spec.long, rules=[*spec.long.rules, *rules]) if rules and spec.long else spec.long
     return dataclasses.replace(
-        spec, market=m, symbols=[symbol], timeframe=str(MODES[mode]["tf"]), long=long, short=None, costs="market",
+        spec, market=m, symbols=[symbol], timeframe=bar_tf(spec, mode, symbol), long=long,
+        short=spec.short if m == "crypto" else None, costs="market",
+        raw={**spec.raw, "crypto_tier": crypto_tier(symbol)} if m == "crypto" else spec.raw,
         exit={**spec.exit, "time_stop_bars": stop, "soft_time_stop_bars": soft}, risk={**spec.risk, "initial_equity": MARKETS[m]["equity"]})
 
 
@@ -182,8 +213,8 @@ def closed_bars(df: pd.DataFrame, tf: str, now: pd.Timestamp | None = None, mark
     """Drop the last bar while it is still forming: signals may only use bars closed at decision time."""
     now = now if now is not None else pd.Timestamp.now(tz="UTC")
     last = df.index[-1]
-    if tf == "1h":  # conservative: a bar counts as open until an hour after its stamp
-        forming = last + pd.Timedelta(hours=1) > now
+    if tf != "1d":  # conservative: a bar counts as open until one bar length after its stamp
+        forming = last + pd.Timedelta(tf.replace("m", "min") if tf.endswith("m") else tf) > now
     else:  # a daily bar is stamped 00:00 UTC on its trading date
         local = now.tz_convert(MARKETS[market]["tz"])
         forming = last.date() == local.date() and (local.hour, local.minute) < MARKETS[market]["close"]
@@ -195,10 +226,11 @@ def _num(x: Any, nd: int) -> float | None:
 
 
 def run_one(spec: StrategySpec, mode: str, symbol: str, name: str, start: str, oos: float,
-            job_id: str, filter_: str = "none", skip: dict[str, dict[str, Any]] | None = None
-            ) -> tuple[dict[str, Any], dict[str, Any]]:
+            job_id: str, filter_: str = "none", skip: dict[str, dict[str, Any]] | None = None,
+            end: str | None = None) -> tuple[dict[str, Any], dict[str, Any]]:
     """(row, pool). Never raises: a stock that cannot be tested gets an `error` row and the batch goes on.
-    `pool` holds the out-of-sample R values and win count for the pooled summary."""
+    `pool` holds the out-of-sample R values and win count for the pooled summary. `end` (exclusive) fixes the window,
+    so the bars are cached on disk and a rerun reads them instead of asking Yahoo again."""
     row: dict[str, Any] = dict.fromkeys(ROW_KEYS)
     row |= {"symbol": symbol, "name": name, "bars": 0, "trades": 0}
     pool: dict[str, Any] = {"r": [], "wins": 0, "pct": [], "trades": [], "is_r": [], "x2": (None, 0)}
@@ -208,8 +240,9 @@ def run_one(spec: StrategySpec, mode: str, symbol: str, name: str, start: str, o
                         f"{why.get('reason') or 'no reason given'}")[:240]
         return row, pool
     try:
-        tf, m = str(MODES[mode]["tf"]), MARKETS[market_of(symbol)]
-        df = closed_bars(load_ohlcv(symbol, tf, start), tf, market=market_of(symbol))
+        tf, m = bar_tf(spec, mode, symbol), MARKETS[market_of(symbol)]
+        with binance_budget.bulk():
+            df = closed_bars(load_ohlcv(symbol, tf, start, end), tf, market=market_of(symbol))
         row["bars"] = len(df)
         per_day = 1 if tf == "1d" else bars_per_day(df, m["tz"])
         day_value = (df["close"] * df["volume"]).tail(60 * per_day).groupby(df.index[-60 * per_day:].date).sum()
@@ -223,7 +256,8 @@ def run_one(spec: StrategySpec, mode: str, symbol: str, name: str, start: str, o
         full = service.full_result(out)
         full["id"] = f"{service.BATCH_PREFIX}{job_id}.{full['id']}"
         full["batch"] = {"job_id": job_id, "mode": mode, "time_stop_bars": s.exit["time_stop_bars"],
-                         "long_only": True, "initial_equity": m["equity"], "currency": m["currency"]}
+                         "long_only": market_of(symbol) != "crypto", "initial_equity": m["equity"],
+                         "currency": m["currency"]}
         service._save(full)
         is_, o = out["stats"]["is"], out["stats"]["oos"]
         g = out["gates"]
@@ -257,6 +291,12 @@ def trade_pct(t: pd.DataFrame) -> list[float]:
     return [float(x) for x in (100 * t["pnl"] / cost.where(cost > 0)).dropna()]
 
 
+def _px(v: float) -> float | None:
+    """A price to 6 significant figures. Four decimals made coins under $0.00005 (PEPE, SHIB, BONK) entry = stop = 0,
+    so the demo account dropped them or divided by zero, and mis-sized coins under about $0.01 (crypto round 2)."""
+    return float(f"{v:.6g}") if np.isfinite(v) else None
+
+
 def trade_records(t: pd.DataFrame, symbol: str, value_traded: float | None) -> list[dict[str, Any]]:
     """Out-of-sample trades for the pooled views: times as epoch seconds, net % on the money put in, R, MFE/MAE."""
     cost = (t["entry"] * t["qty"]).abs()
@@ -265,12 +305,16 @@ def trade_records(t: pd.DataFrame, symbol: str, value_traded: float | None) -> l
         if not c:
             continue
         out.append({"symbol": symbol, "entry_time": int(x["entry_time"].timestamp()),
-                    "exit_time": int(x["exit_time"].timestamp()), "entry": _num(float(x["entry"]), 4),
-                    "exit": _num(float(x["exit"]), 4), "stop": _num(float(x["stop"]), 4),
+                    "exit_time": int(x["exit_time"].timestamp()), "entry": _px(float(x["entry"])),
+                    "exit": _px(float(x["exit"])), "stop": _px(float(x["stop"])),
                     "pct": _num(100 * float(x["pnl"]) / c, 3),
                     "r": _num(float(x["r"]), 3), "bars": int(x["bars"]), "reason": str(x["reason"]),
+                    "side": str(x.get("side", "long")),
                     "mfe_r": _num(float(x.get("mfe_r", np.nan)), 3), "mae_r": _num(float(x.get("mae_r", np.nan)), 3),
                     "score": _num(float(x["score"]), 2) if "score" in x else None,  # confluences matched at entry
+                    # first bar each R level was reached (engine.R_LEVELS); timing.days_to_target reads these
+                    "to_r": {str(k): int(x[f"bars_{k}r"]) for k in engine.R_LEVELS
+                             if f"bars_{k}r" in x and np.isfinite(x[f"bars_{k}r"])},
                     "value_traded": value_traded})
     return out
 
@@ -285,7 +329,7 @@ def pct_stats(pct: list[float], min_gain: float) -> dict[str, float | None]:
 # ── summary ──────────────────────────────────────────────────
 def summarize(rows: list[dict[str, Any]], pools: dict[str, dict[str, Any]],
               gates: dict[str, Any] | None = None, min_gain: float | None = None,
-              liquid: float | None = None) -> dict[str, Any]:
+              liquid: float | None = None, unit: str = "stocks") -> dict[str, Any]:
     """Aggregates over the stocks that ran. The pooled figures use every out-of-sample trade of every stock.
     `min_gain` (% per trade) adds how many trades reached it; `liquid` (traded value a day) adds the pooled
     expectancy of the stocks at or above it, since illiquid fills are the least believable."""
@@ -315,11 +359,11 @@ def summarize(rows: list[dict[str, Any]], pools: dict[str, dict[str, Any]],
         "min_profit_factor": {"threshold": min_pf, "value": _num(pf, 2), "pass": pf is not None and pf >= min_pf},
         "min_expectancy_r": {"threshold": min_exp, "value": _num(exp, 3), "pass": exp is not None and exp >= min_exp}}
     if not ok:
-        verdict = f"no stock could be tested: all {len(rows)} failed (see the errors)"
+        verdict = f"no {unit[:-1]} could be tested: all {len(rows)} failed (see the errors)"
     elif n == 0:
-        verdict = f"the rules never fired out of sample on any of {len(ok)} stocks: nothing to judge"
+        verdict = f"the rules never fired out of sample on any of {len(ok)} {unit}: nothing to judge"
     else:
-        head = (f"works on {len(positive)} of {len(traded)} stocks with trades ({len(ok)} tested); "
+        head = (f"works on {len(positive)} of {len(traded)} {unit} with trades ({len(ok)} tested); "
                 f"pooled OOS expectancy {exp:+.2f}R over {n} trades")
         if exp <= 0:
             verdict = f"{head}: no edge" + (f" (thin sample, the gate needs {min_n} trades)" if n < min_n else "")
@@ -358,8 +402,8 @@ def summarize(rows: list[dict[str, Any]], pools: dict[str, dict[str, Any]],
 HOLD = {"swing": [(1, 5), (6, 20), (21, 60), (61, 105), (106, None)],  # 106+: the 5-6 month exit window
         "bagger": [(1, 20), (21, 60), (61, 120), (121, 250), (251, 500), (501, None)],
         "intraday": [(1, 7), (8, 35), (36, 70), (71, 105), (106, None)]}
-PRICE = {"idx": [200, 500, 2000], "us": [20, 100, 500]}                 # IDR / USD band edges
-VALUE = {"idx": [1e9, 5e9, 20e9], "us": [1e8, 1e9, 1e10]}               # traded a day
+PRICE = {"idx": [200, 500, 2000], "us": [20, 100, 500], "crypto": [0.1, 1, 100]}       # IDR / USD / USDT edges
+VALUE = {"idx": [1e9, 5e9, 20e9], "us": [1e8, 1e9, 1e10], "crypto": [1e7, 1e8, 1e9]}  # traded a day
 R_BINS = [-3, -2, -1.5, -1, -0.5, 0, 0.5, 1, 1.5, 2, 3, 5, 10]
 WEEKDAY = ("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
 
@@ -411,8 +455,12 @@ def demo_account(trades: list[dict[str, Any]], equity0: float, lot: int, market:
     max_open = float(acct.get("max_open_risk_pct", 100)) / 100
     halt = acct.get("drawdown_halt_pct")
     max_pos = float(pos.get("max_position_pct", 100)) / 100
-    bucket = float(risk.get("buckets", {}).get(f"{market}_stocks", 100)) / 100
-    ts = [t for t in trades if t.get("stop") is not None and t["entry"] > t["stop"]]  # batches are long only
+    b = risk.get("buckets", {})
+    # shortcut: crypto uses majors + alts as one cap (the account does not track buckets per coin); split it if a
+    # crypto batch ever leans on the cap
+    bucket = (float(b.get("crypto_majors", 100)) + float(b.get("crypto_alts", 0)) if market == "crypto"
+              else float(b.get(f"{market}_stocks", 100))) / 100
+    ts = [t for t in trades if t.get("stop") is not None and t["entry"] != t["stop"]]  # crypto trades both sides
     if not ts:
         return None
     ts.sort(key=lambda t: (t["entry_time"], t["symbol"]))
@@ -439,12 +487,12 @@ def demo_account(trades: list[dict[str, Any]], equity0: float, lot: int, market:
 
     for t in ts:
         close_until(t["entry_time"], inclusive=False)  # an exit at this same open frees its cash after the entry
-        per_share = t["entry"] - t["stop"]
+        per_share = abs(t["entry"] - t["stop"])
         used = sum(p["cost"] for p in open_)
         risk_room = max_open * balance - sum(p["risk"] for p in open_)
         qty = min(risk_frac * balance, risk_room) / per_share
         qty = min(qty, max_pos * balance / t["entry"], (min(bucket * balance, balance) - used) / t["entry"])
-        qty = np.floor(max(qty, 0) / lot) * lot
+        qty = np.floor(max(qty, 0) / lot) * lot if lot >= 1 else max(qty, 0)  # lot 0: fractional coins
         if qty <= 0:
             skipped += 1
             continue
@@ -521,7 +569,8 @@ def detail(rows: list[dict[str, Any]], pools: dict[str, dict[str, Any]], mode: s
     }
     return ({"stats": {"is": is_, "oos": oos, "x2_expectancy_r": _num(x2_exp, 3) if x2_exp is not None else None},
              "gates": g, "verdict": metrics.verdict(g), "risk_pct": risk_pct, "equity": equity,
-             "demo": demo_account(trades, MARKETS[market]["equity"], max(int(lot), 1), market),
+             "demo": demo_account(trades, MARKETS[market]["equity"], 0 if market == "crypto" else max(int(lot), 1),
+                                  market),
              "breakdown": breakdown, "r_hist": [{"lo": R_BINS[i], "hi": R_BINS[i + 1], "trades": int(c)}
                                                 for i, c in enumerate(hist)]}, trades, is_r)
 
@@ -540,15 +589,18 @@ def write_report(job: dict[str, Any]) -> str:
     title = f"{day} {safe} {m['prefix']} {job['universe']} {job['mode']}"
     rows = [r for r in job["rows"] if not r["error"]]
     errs = [r for r in job["rows"] if r["error"]]
-    stop = (f"min(strategy's own time stop, {job['cap_days']} trading days)" if job.get("cap_days")
+    days = "days (coins trade every day)" if job.get("market") == "crypto" else "trading days"
+    stop = (f"min(strategy's own time stop, {job['cap_days']} {days})" if job.get("cap_days")
             else "the strategy's own time stop only (no cap)")
     if job.get("soft_days"):
-        stop += f"; from {job['soft_days']} trading days it exits on the first close in profit"
+        stop += f"; from {job['soft_days']} {days.split(' ')[0]} it exits on the first close in profit"
     head = (f"Spec `{job['spec']}` · {job['mode']} mode ({job['tf']} bars, holding capped at {stop}) · universe "
-            f"{job['universe']}, {job['total']} stocks · data from {job['start']} (Yahoo, dividend-adjusted) · costs: "
+            f"{job['universe']}, {job['total']} {'coins' if mk == 'crypto' else 'stocks'} · data from {job['start']} "
+            f"({'the exchange public candles, funding charged' if mk == 'crypto' else 'Yahoo, dividend-adjusted'}) · costs: "
             f"buy {c['buy_fee_pct']}% / sell {c['sell_fee_pct']}% / slippage {c['slippage_bps']} bps · lot "
-            f"{c['lot_size']:g} · long only · account {m['currency']} {m['equity']:,} · out-of-sample = last "
-            f"{int(job['oos'] * 100)}% of each stock's bars.")
+            f"{c['lot_size']:g} · {'long and short' if mk == 'crypto' else 'long only'} · account {m['currency']} {m['equity']:,} · out-of-sample = "
+            + (f"every trade entered from {job['oos']}." if isinstance(job["oos"], str)
+               else f"last {int(job['oos'] * 100)}% of each stock's bars."))
     L = ["---", "type: backtest", f'strategy: "[[{job["name"]}]]"', f"symbols: [{m['prefix']} {job['universe']}]",
          f"timeframe: {job['tf']}", f"period: {job['start']} → latest closed bar", "engine: native batch",
          f"verdict: {(s or {}).get('verdict_word', 'iterate')}", f"tags: [backtest, {mk}, batch]", "source: edgewise",
@@ -622,6 +674,16 @@ def write_report(job: dict[str, Any]) -> str:
                f"{job['tf']} bars (they count bars, not days)."),
               ("- **No auto-rejection (ARA/ARB), suspensions or liquidity limits** are modelled; a fill is assumed at "
                "any size.")]
+    elif mk == "crypto":
+        L += [("- **Spot bars stand in for perpetuals.** Costs: the tested symbol's taker fee each side (spot, or the perp fee for `.P`), slippage 2 bps on BTC and "
+               "ETH and 10 bps on every other coin, and funding of 0.01% of the position per 8 hours held, charged to "
+               "longs and shorts alike (Binance's base rate; real funding swings and often pays shorts, but a squeeze "
+               "can charge them far more)."),
+              ("- **Long and short.** Both sides of the strategy trade. Leverage is not modelled: a position is sized "
+               "by `config/risk.yaml` (1% risk, 20% max position) on an unlevered $10,000 account."),
+              ("- **Survivorship.** The coins are today's 40 most traded Binance coins with a coin perpetual. Coins that "
+               "died or were delisted are missing from the past, which flatters longs and hurts shorts."),
+              f"- **Bars**: {job['tf']} bars, 24/7 in UTC; the rule windows count bars."]
     else:
         L += [("- **Costs are thin.** `config/markets.yaml` charges no US commission (a placeholder; most US brokers "
                "charge none, the small SEC/FINRA sell fees are not charged) and 2 bps slippage per fill."),
@@ -682,7 +744,8 @@ def _run_job(job: dict[str, Any], spec: StrategySpec, universe: list[tuple[str, 
 
     def work(sym: str, name: str) -> tuple[dict[str, Any], dict[str, Any]]:
         with _SLOTS:
-            return run_one(spec, job["mode"], sym, name, job["start"], job["oos"], job["job_id"], job["filter"], skip)
+            return run_one(spec, job["mode"], sym, name, job["start"], job["oos"], job["job_id"], job["filter"], skip,
+                           job.get("end"))
     try:
         with ThreadPoolExecutor(MAX_WORKERS) as ex:
             futures = [ex.submit(work, s, n) for s, n in universe]
@@ -702,7 +765,8 @@ def _run_job(job: dict[str, Any], spec: StrategySpec, universe: list[tuple[str, 
                     saved = time.monotonic()
         rows = sorted(job["rows"], key=lambda r: order[r["symbol"]])
         summary = summarize(rows, pools, min_gain=float(MODES[job["mode"]]["min_gain_pct"]),
-                            liquid=LIQUID_VALUE.get(job.get("market", "idx")))
+                            liquid=LIQUID_VALUE.get(job.get("market", "idx")),
+                            unit="coins" if job.get("market") == "crypto" else "stocks")
         risk_pct = float(spec.risk.get("risk_per_trade_pct", 1.0))
         info, trades, is_r = detail(rows, pools, job["mode"], job.get("market", "idx"), risk_pct,
                                     int(job["costs"].get("lot_size") or 1))
@@ -730,8 +794,9 @@ def _run_job(job: dict[str, Any], spec: StrategySpec, universe: list[tuple[str, 
 
 
 def start_job(spec: StrategySpec, mode: str, universe: list[tuple[str, str]], label: str,
-              start: str | None = None, oos: float = 0.3, filter_: str = "clean") -> str:
-    """Start a batch in the background and return its id."""
+              start: str | None = None, oos: float | str = 0.3, filter_: str = "clean", end: str | None = None) -> str:
+    """Start a batch in the background and return its id. `end` (YYYY-MM-DD, exclusive): see run_one. `oos`: the last
+    share of each stock's bars, or a date (YYYY-MM-DD) from which every entry is out of sample (metrics.split_is_oos)."""
     if mode not in MODES:
         raise BatchInputError(f"mode must be one of {', '.join(MODES)}.")
     if filter_ not in ("clean", "none"):
@@ -739,8 +804,8 @@ def start_job(spec: StrategySpec, mode: str, universe: list[tuple[str, str]], la
     probe = stock_spec(spec, mode, universe[0][0], None)
     job_id = uuid.uuid4().hex[:12]
     job = {"job_id": job_id, "spec": spec.path.relative_to(ROOT).as_posix() if spec.path else "", "name": spec.name,
-           "market": probe.market, "mode": mode, "filter": filter_, "tf": MODES[mode]["tf"], "universe": label,
-           "start": effective_start(mode, start),
+           "market": probe.market, "mode": mode, "filter": filter_, "tf": probe.timeframe, "universe": label,
+           "start": effective_start(mode, start), "end": end,
            "oos": oos, "cap_days": MODES[mode]["cap_days"], "soft_days": MODES[mode]["soft_days"], "costs": dataclasses.asdict(engine.Costs.from_spec(probe)),
            "status": "running", "done": 0, "total": len(universe), "rows": [], "summary": None, "report": None,
            "error": None, "started": int(time.time()), "finished": None}

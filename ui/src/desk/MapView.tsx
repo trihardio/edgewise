@@ -2,7 +2,7 @@
 import { ArrowLeft, Maximize, Minus, Pencil, Plus, X } from 'lucide-react'
 import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import type { AgentMap, MapCanvas, MapNode, Query } from '../api'
-import { Notice, Skeleton } from '../components/ui'
+import { Notice, Skeleton, usePresence } from '../components/ui'
 import { editable, FileEditor } from './FileEditor'
 import { bounds, edgePath, layerKey, outPort } from './mapGeometry'
 import { NodeView, wiringOf } from './MapNode'
@@ -214,13 +214,13 @@ function Field({ title, children }: { title: string; children: ReactNode }) {
   return <section className="mi-field"><h4 className="label">{title}</h4>{children}</section>
 }
 
-function Info({ node, canvases, onOpen, onClose, onEdit }: { node: MapNode; canvases: MapCanvas[]; onOpen: (id: string) => void; onClose: () => void; onEdit: (path: string) => void }) {
+function Info({ node, canvases, leaving, onOpen, onClose, onEdit }: { node: MapNode; canvases: MapCanvas[]; leaving?: boolean; onOpen: (id: string) => void; onClose: () => void; onEdit: (path: string) => void }) {
   const i = node.info
   // the API types `inputs` as a list, but bot nodes send a name -> default object; take both
   const inputs = Array.isArray(i.inputs) ? i.inputs.map((v) => [String(v), ''] as const) : Object.entries((i.inputs ?? {}) as Record<string, unknown>).map(([k, v]) => [k, v === null || v === undefined ? '' : String(v)] as const)
   const target = i.link ? canvases.find((c) => c.id === i.link) : undefined
   return (
-    <aside className="map-info selectable" aria-label={`${node.label} details`}>
+    <aside className="map-info selectable" data-leaving={leaving || undefined} inert={leaving} aria-label={`${node.label} details`}>
       <header>
         <div>
           <p className="mi-type label">{i.type ?? node.kind}</p>
@@ -262,10 +262,17 @@ export function MapView({ map, onBack }: { map: Query<AgentMap>; onBack: () => v
   const [sel, setSel] = useState<string | null>(null)
   // tools start hidden, as in docs/agent-canvas.html: a bot has up to 18, and their edges bury the flow
   const [hidden, setHidden] = useState<ReadonlySet<string>>(new Set(['tool']))
-  const [editing, setEditing] = useState<string | null>(null) // the map file open in the editor
+  // the map file in the editor: kept after it shuts so the window can leave, and a new key per opening gives a fresh editor
+  const [ed, setEd] = useState<{ path: string; n: number; open: boolean } | null>(null)
+  const startEdit = (path: string) => setEd((e) => ({ path, n: (e?.n ?? 0) + 1, open: true }))
 
   const canvas = data?.canvases.find((c) => c.id === canvasId) ?? data?.canvases[0]
   const node = canvas?.nodes.find((n) => n.id === sel)
+  // the details panel fades out before it goes: keep the last node for that moment
+  const infoState = usePresence(!!node)
+  const lastNode = useRef(node)
+  if (node) lastNode.current = node
+  const infoNode = node ?? lastNode.current
   const open = (id: string) => { setCanvasId(id); setSel(null) }
   const toggle = (k: string) => setHidden((h) => { const n = new Set(h); if (!n.delete(k)) n.add(k); return n })
 
@@ -300,7 +307,7 @@ export function MapView({ map, onBack }: { map: Query<AgentMap>; onBack: () => v
           {canvas.subtitle && <p className="mute">{canvas.subtitle}</p>}
         </div>
         {editable(canvas.file) && (
-          <button type="button" className="btn btn-quiet btn-sm" onClick={() => setEditing(canvas.file)} title={`Edit the steps in ${canvas.file}`}>
+          <button type="button" className="btn btn-quiet btn-sm" onClick={() => startEdit(canvas.file)} title={`Edit the steps in ${canvas.file}`}>
             <Pencil size={14} strokeWidth={1.6} aria-hidden="true" />Edit workflow
           </button>
         )}
@@ -311,7 +318,7 @@ export function MapView({ map, onBack }: { map: Query<AgentMap>; onBack: () => v
         </div>
       </header>
       <Stage key={canvas.id} canvas={canvas} hidden={hidden} sel={sel} onSel={setSel} avatars={data.avatars ?? {}} />
-      {node && <Info node={node} canvases={data.canvases} onOpen={open} onClose={() => setSel(null)} onEdit={setEditing} />}
+      {infoState && infoNode && <Info node={infoNode} canvases={data.canvases} leaving={infoState === 'leaving'} onOpen={open} onClose={() => setSel(null)} onEdit={startEdit} />}
     </>
   )
 
@@ -336,7 +343,7 @@ export function MapView({ map, onBack }: { map: Query<AgentMap>; onBack: () => v
         {data && <p className="map-gen mute num">Built {data.generated_at}</p>}
       </nav>
       <section className="map-main" aria-label="Workflow map">{main}</section>
-      {editing && <FileEditor path={editing} onClose={() => setEditing(null)} onSaved={map.refresh} />}
+      {ed && <FileEditor key={ed.n} path={ed.path} open={ed.open} onClose={() => setEd((e) => e && { ...e, open: false })} onSaved={map.refresh} />}
     </div>
   )
 }

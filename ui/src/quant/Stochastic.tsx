@@ -7,7 +7,7 @@ import { api, useQuery, type QuantHeston, type QuantMeanRev, type QuantMeta, typ
 import { Select } from '../components/Select'
 import { Info, More } from '../components/ui'
 import { fmtNum, fmtPct, fmtSigned } from '../lib/format'
-import { LineChart, Panel, PanelSkeletons, Pick, Ready, type Line } from './charts'
+import { LineChart, Panel, PanelSkeletons, Pick, Ready, xAxis, type Line } from './charts'
 import { fmtCompact, fmtDay, fmtInt, pct, saved } from './format'
 import { Surface3D } from './Surface3D'
 
@@ -20,12 +20,6 @@ const isStr = (v: unknown): v is string => typeof v === 'string'
 const day = (t: number) => fmtDay(new Date(t * 1000).toISOString().slice(0, 10))
 const DENSITY_RAMP = ['--ind-4', '--ind-3', '--up'] // low lilac, high green
 const PARAM: Record<string, string> = { kappa: 'the pull-back speed', theta: 'the long-run level', sigma: 'the vol of vol', rho: 'the correlation', v0: "today's variance" }
-
-function xAxis(lines: Line[]) {
-  const xs = lines.flatMap((l) => l.pts.map((p) => p[0]))
-  const lo = Math.min(...xs), hi = Math.max(...xs), span = hi - lo
-  return { xDomain: [lo, hi] as [number, number], xTicks: [0.1, 0.5, 0.9].map((f) => lo + f * span) }
-}
 
 // ── Heston ──────────────────────────────────────────────────────────────────
 
@@ -129,7 +123,7 @@ function Jumps({ m }: { m: QuantModels }) {
   const far = j.tails[j.tails.length - 1]
   const per = (v: number) => (v >= 0.67 ? `${fmtNum(v, 1)} a year` : v > 1e-6 ? `1 in ${fmtInt(1 / v)} years` : 'never')
   return (
-    <Panel title="Jumps (Merton)" info={<Info label="About the jump model">{m.name}, {fmtInt(m.n)} days to {fmtDay(m.asof)}. Each jump adds a move of typically ±{pct(j.sd, 1)} (average {fmtPct(j.mean, 2)}).
+    <Panel title="Jumps (Merton)" cls="is-fill" info={<Info label="About the jump model">{m.name}, {fmtInt(m.n)} days to {fmtDay(m.asof)}. Each jump adds a move of typically ±{pct(j.sd, 1)} (average {fmtPct(j.mean, 2)}).
       Without jumps the asset runs at {pct(j.vol_diffusive, 1)} a year.</Info>}>
       <p className="q-lead"><b className="figure num">{pct(j.share_of_variance, 0)}</b>
         <span>of the variance comes from jump days: about {fmtNum(j.per_year, 0)} a year</span></p>

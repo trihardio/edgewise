@@ -1,34 +1,34 @@
 ---
 name: Edgewise
-description: Two-Block Print, reworked. A blue-black terminal for research and paper trading, with red as the single brand and action ink.
+description: A neutral black terminal for research and paper trading (D-134, 2026-12-01). White is the action ink, cyan and violet are the data inks, red is for losses and the mark. Screens are built by the rules in ui/DESIGN.md.
 colors:
-  chrome: "#04070e"
-  bg: "#070b15"
-  panel-2: "#0a1020"
-  raised: "#0d1426"
-  ground: "#16213a"
-  hover: "#121b31"
-  active: "#1a2540"
-  line: "#121a2e"
-  line-strong: "#1f2b46"
-  line-hover: "#2f4066"
-  text-1: "#e6eaf3"
-  text-2: "#b9c1d3"
-  mute: "#8e99b1"
-  faint: "#77829b"
-  accent: "#ff5c6c"
-  accent-hover: "#ff7d89"
-  accent-press: "#e8404f"
-  accent-wash: "#1f1020"
-  accent-rule: "#5c2234"
-  on-accent: "#19050a"
-  up: "#7cc9a8"
-  up-soft: "#9ad6bc"
-  up-wash: "#0c1f22"
-  up-vol: "#2c4a3e"
-  on-up: "#0d1a14"
+  chrome: "#050506"
+  bg: "#08090b"
+  panel-2: "#0b0c0f"
+  raised: "#0f1114"
+  ground: "#1a1c21"
+  hover: "#14161a"
+  active: "#1c1f25"
+  line: "#15171b"
+  line-strong: "#24272e"
+  line-hover: "#3b404b"
+  text-1: "#eceef2"
+  text-2: "#b9bdc7"
+  mute: "#8d929d"
+  faint: "#7b808b"
+  accent: "#eceef2"
+  accent-hover: "#ffffff"
+  accent-press: "#c8cbd2"
+  accent-wash: "#16181d"
+  accent-rule: "#4b505b"
+  on-accent: "#0a0b0d"
+  up: "#45cf9b"
+  up-soft: "#8be0bf"
+  up-wash: "#0b1c16"
+  up-vol: "#1f4a3a"
+  on-up: "#06140f"
   down: "#f23645"
-  down-wash: "#240d15"
+  down-wash: "#260d11"
   down-vol: "#6b2228"
   chart-bg: "#05080f"
   chart-up: "#d4d4d4"
@@ -42,18 +42,22 @@ colors:
   ind-3: "#86c3d6"
   ind-4: "#c9b6e4"
   claude: "#e69a74"
+  brand: "#ff5c6c"
+  data: "#56c8f5"
+  data-2: "#9d8cf0"
+  glow: "#f2c27a"
 typography:
   figure-lead:
     fontFamily: "-apple-system, BlinkMacSystemFont, 'Trebuchet MS', Roboto, Ubuntu, sans-serif"
     fontSize: "36px"
-    fontWeight: 600
+    fontWeight: 400
     lineHeight: 1
     letterSpacing: "-0.02em"
     fontFeature: "tnum"
   figure:
     fontFamily: "-apple-system, BlinkMacSystemFont, 'Trebuchet MS', Roboto, Ubuntu, sans-serif"
     fontSize: "32px"
-    fontWeight: 600
+    fontWeight: 400
     lineHeight: 1
     letterSpacing: "-0.02em"
     fontFeature: "tnum"
@@ -148,6 +152,13 @@ components:
     rounded: "{rounded.control}"
     height: "18px"
 ---
+
+> **2026-12-01, D-134: the look changed.** Rassam asked for a total rework after fourteen reference screens. The
+> colours above are the new ones (read from `ui/src/styles/tokens.css`): a neutral black ground, white as the action
+> ink, cyan and violet for data, red only for losses and the mark. The sidebar is gone: a top bar holds the sections,
+> the app opens on a hub with a world map, and every screen is one centred column with a title strip, tiles and
+> panels. **The rules every screen follows are in `ui/DESIGN.md`.** Where the text below says blue-black, red action
+> ink, sidebar or small-caps labels, it describes the look before that day and is kept as the record.
 
 # Design System: Edgewise
 

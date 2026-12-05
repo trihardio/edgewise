@@ -23,6 +23,8 @@ from typing import Any
 
 import yaml
 
+from edgewise.data import binance_budget
+
 ROOT = Path(__file__).resolve().parents[3]
 UNIVERSE = ROOT / "config" / "universe"
 META_CACHE = ROOT / "data" / "cache" / "heatmap"
@@ -121,6 +123,7 @@ def fetch_binance_tickers() -> list[dict[str, Any]]:
     import ccxt
 
     ex = ccxt.binance({"enableRateLimit": True})
+    binance_budget.guard(ex)
     tickers = ex.fetch_tickers()
     out = []
     for sym, t in tickers.items():

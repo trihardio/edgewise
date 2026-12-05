@@ -1,0 +1,73 @@
+/* The Screener's forward bot panel (screener/ForwardBot.tsx): one flat block above the table, tokens only. Every class starts with fb-.
+   The chip look (.scr-chip) comes from views/screener.css. State is always words or an icon next to its colour. */
+.fb { flex: none; min-width: 0; background: var(--bg); border: 1px solid var(--line-strong); }
+.fb-top { display: flex; align-items: center; flex-wrap: wrap; gap: var(--s2) var(--s3); padding: var(--s1) var(--s3); font-size: var(--text); font-weight: 600; }
+.fb-toggle { display: inline-flex; align-items: center; gap: var(--s1); padding: 6px 0; font-weight: 600; color: var(--text-1); transition: color var(--fast) var(--ease), transform 120ms var(--ease); }
+.fb-toggle:hover { color: var(--accent); }
+.fb-toggle:active { transform: var(--press); }
+.fb-chev { transition: rotate var(--dur-pop) var(--ease); }
+.fb-toggle[aria-expanded='true'] .fb-chev { rotate: 90deg; }
+.fb-state { display: inline-flex; align-items: center; gap: 6px; padding: 1px 8px; font-size: var(--text-xs); font-weight: 500; color: var(--text-2); border: 1px solid var(--line-strong); border-radius: var(--radius); }
+.fb-state[data-on='true'] { color: var(--up); border-color: currentColor; }
+.fb-state-plan { font-size: var(--text-xs); font-weight: 400; color: var(--text-2); }
+.fb-sum { font-size: var(--text-sm); font-weight: 400; color: var(--mute); }
+.fb-end { margin-left: auto; display: flex; align-items: center; flex-wrap: wrap; gap: var(--s2) var(--s3); }
+.fb-end .btn { gap: 6px; min-width: 96px; justify-content: center; }
+.fb-end .fb-err { font-size: var(--text-xs); }
+
+.fb-body { display: grid; gap: var(--s2); align-content: start; padding: var(--s2) var(--s3) var(--s3); border-top: 1px solid var(--line-strong); max-height: 48vh; overflow-y: auto; min-width: 0; }
+.fb-body > * { min-width: 0; }
+.fb-body p { line-height: 1.5; }
+.fb-body h3.label { display: flex; align-items: center; gap: var(--s1); margin-top: var(--s2); }
+.fb-wait { display: grid; gap: var(--s2); }
+
+.fb-plan { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1) var(--s2); font-size: var(--text-sm); padding: var(--s2) var(--s3); background: var(--accent-wash); border: 1px solid var(--accent-rule); border-radius: var(--radius); }
+.fb-plan svg { flex: none; color: var(--accent); }
+.fb-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s3); }
+.fb-ctl .btn { gap: 6px; min-width: 96px; justify-content: center; height: 28px; font-size: var(--text-sm); }
+.fb-ctl .seg button { height: 28px; padding-block: 0; font-size: var(--text-sm); } /* Pause, the interval and the chips share one control height */
+.fb-kinds { display: flex; flex-wrap: wrap; gap: 6px; }
+.fb-kinds .scr-chip { display: inline-flex; align-items: center; gap: 4px; }
+.fb-kinds .scr-chip:disabled, .fb-ctl .seg button:disabled { opacity: 0.6; cursor: not-allowed; }
+.fb-hint { font-size: var(--text-xs); color: var(--faint); }
+.fb-stage { font-size: var(--text-sm); }
+.fb-next, .fb-pause { font-size: var(--text-sm); }
+.fb-err { font-size: var(--text-sm); color: var(--down); }
+
+.fb-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 170px)); gap: var(--s2) var(--s4); padding: var(--s2) 0; border-block: 1px solid var(--line); }
+.fb-tiles dt { font-size: var(--text-xs); color: var(--mute); }
+.fb-tiles dd:not(.mute) { font-size: var(--text-lg); font-weight: 600; line-height: 1.3; }
+.fb-tiles dd.mute { font-size: var(--text-xs); }
+
+.fb-run { display: grid; gap: var(--s2); min-width: 0; }
+.fb-run-head { font-size: var(--text-xs); color: var(--mute); }
+.fb-note { font-size: var(--text-sm); max-width: 90ch; }
+.fb-scans { margin: 0; padding-left: var(--s4); display: grid; gap: 2px; list-style: disc; font-size: var(--text-sm); line-height: 1.5; color: var(--text-2); max-width: 100ch; }
+.fb-earlier { display: grid; gap: var(--s1); }
+
+.fb-picks { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: var(--s2); }
+.fb-pick { display: grid; gap: var(--s1); align-content: start; padding: var(--s2) var(--s3); background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); min-width: 0; font-size: var(--text-sm); }
+.fb-pick[data-state='refused'] { border-style: dashed; }
+.fb-pick header { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.fb-coin { font-size: var(--text); margin-right: var(--s1); }
+.fb-tag { display: inline-flex; align-items: center; gap: 4px; padding: 1px 7px; border: 1px solid var(--line-strong); border-radius: var(--radius); font-size: var(--text-xs); color: var(--text-2); white-space: nowrap; }
+.fb-tag[data-tone='good'] { color: var(--up); border-color: currentColor; }
+.fb-tag[data-tone='bad'] { color: var(--down); border-color: currentColor; }
+.fb-tag[data-tone='warn'] { color: var(--accent); border-color: currentColor; }
+.fb-refused { color: var(--down); }
+.fb-watch { color: var(--accent); }
+.fb-facts { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s4); margin: 0; }
+.fb-facts dt { font-size: var(--text-xs); color: var(--mute); }
+.fb-facts dd { margin: 0; }
+.fb-why, .fb-against { overflow-wrap: anywhere; }
+.fb-against { padding-left: var(--s2); border-left: 2px solid var(--line-strong); }
+.fb-points { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.fb-points li { display: flex; align-items: flex-start; gap: 6px; }
+.fb-points svg { flex: none; margin-top: 2px; }
+.fb-points li[data-ok='true'] svg { color: var(--up); }
+.fb-points li[data-ok='false'] svg { color: var(--down); }
+
+@media (max-width: 640px) {
+  .fb-body { max-height: 70vh; }
+}
+@media (prefers-reduced-motion: reduce) { .fb-chev { transition: none; } }

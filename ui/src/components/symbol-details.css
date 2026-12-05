@@ -7,7 +7,9 @@
 .sd-empty { font-size: var(--text-sm); line-height: 1.45; }
 .sd-more { justify-self: start; display: inline-flex; align-items: center; gap: 2px; padding: 2px 0; font-size: var(--text-sm); color: var(--text-2); }
 .sd-more:hover { color: var(--text-1); }
-.sd-more svg[data-open='true'] { transform: rotate(180deg); }
+.sd-more { transition: color var(--fast) var(--ease); }
+.sd-more svg { transition: rotate var(--fast) var(--ease); }
+.sd-more svg[data-open='true'] { rotate: 180deg; }
 
 /* header */
 .sd-head { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 2px; padding: var(--s2) var(--s2) var(--s2) var(--s4); background: var(--bg); }
@@ -16,7 +18,7 @@
 .sd-logo { width: 24px; height: 24px; border-radius: 50%; flex: none; object-fit: cover; display: grid; place-items: center; font-size: var(--text-sm); font-weight: 600; color: var(--text-1); background: var(--raised); }
 .sd-head .tb-btn[data-active='true'], .sd-head .tb-btn[aria-pressed='true'] { color: var(--accent); }
 .sd-dd { position: relative; }
-.sd-menu { position: absolute; right: 0; top: calc(100% + 2px); z-index: 5; min-width: 190px; padding: 6px 0; background: var(--raised); border: 1px solid var(--line-strong); box-shadow: var(--shadow-pop); }
+.sd-menu { position: absolute; right: 0; top: calc(100% + 2px); transform-origin: top right; z-index: 5; min-width: 190px; padding: 6px 0; background: var(--raised); border: 1px solid var(--line-strong); box-shadow: var(--shadow-pop); }
 .sd-menu > button, .sd-menu > a { width: 100%; height: 32px; padding: 0 14px; display: flex; align-items: center; gap: 8px; text-align: left; font-size: var(--text); color: var(--text-1); }
 .sd-menu > button:hover, .sd-menu > a:hover { background: var(--hover); }
 .sd-menu > a svg { margin-left: auto; color: var(--faint); }
@@ -35,8 +37,7 @@
 .sd-last span { font-size: var(--text-sm); }
 .sd-chg { font-size: var(--text-lg); }
 .sd-chg span { margin-left: var(--s2); }
-.sd-open { display: flex; align-items: center; font-size: var(--text-sm); color: var(--text-2); }
-.sd-open span { margin-left: var(--s1); }
+.sd-open { display: flex; align-items: center; gap: 6px; font-size: var(--text-sm); color: var(--text-2); }
 .sd-error { line-height: 1.5; }
 .sd-flash { animation: sd-flash 1.8s var(--ease) forwards; }
 .sd-flash.up { --flash: var(--up); }
@@ -63,6 +64,8 @@
 .sd-rows { display: grid; }
 .sd-row { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s3); padding: 7px 0; border-bottom: 1px solid var(--line); }
 .sd-row:last-child { border-bottom: 0; }
+.sd-rows-more { border-top: 1px solid var(--line); } /* the rows "More stats" folds open continue the list */
+.sd-block > .collapse { margin-top: calc(-1 * var(--s2)); } /* a fold inside a block takes no gap of its own */
 .sd-row dt { font-size: var(--text-sm); color: var(--mute); }
 .sd-row dd { font-size: var(--text); color: var(--text-1); text-align: right; }
 
@@ -83,7 +86,7 @@
 .sd-zero { stroke: var(--line-strong); stroke-dasharray: 3 3; }
 .sd-cursor { stroke: var(--faint); stroke-width: 1; }
 .sd-axis { font-size: 9px; fill: var(--faint); }
-.sd-hint { font-size: var(--text-xs); }
+.sd-season .sd-hint { fill: var(--text-2); } /* the date under the cursor sits on the axis row: nothing below the chart appears and moves it */
 
 /* EPS dots: reported filled (green beat, red miss), estimate hollow */
 .sd-dot { border: 1.5px solid var(--faint); background: transparent; }
@@ -106,7 +109,9 @@
 /* profile and sources */
 .sd-links { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s2); }
 .sd-links a { display: inline-flex; align-items: center; gap: 4px; padding: 5px 10px; font-size: var(--text-sm); color: var(--text-1); background: var(--raised); border: 1px solid var(--line-strong); border-radius: 14px; }
+.sd-links a { transition: background var(--fast) var(--ease), border-color var(--fast) var(--ease), transform var(--fast) var(--ease); }
 .sd-links a:hover { background: var(--hover); border-color: var(--line-hover); }
+.sd-links a:active { transform: var(--press); }
 .sd-links a svg { color: var(--faint); }
 .sd-src { padding: var(--s2) var(--s4) 0; font-size: var(--text-xs); line-height: 1.45; }
 

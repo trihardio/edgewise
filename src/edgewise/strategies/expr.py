@@ -18,6 +18,7 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
+from edgewise.data import binance_budget
 from edgewise.data import breadth as br
 from edgewise.data import foreign as fo
 from edgewise.ta import candles as cdl
@@ -183,12 +184,375 @@ def build_functions(df: pd.DataFrame) -> dict[str, Callable[..., Any]]:
         # those sessions with foreign net buying (data/foreign.py; exchange data from 2021-11-23)
         "foreign_net": lambda n=20: fo.for_bars(df, "share", int(n)),
         "foreign_buy_days": lambda n=20: fo.for_bars(df, "days", int(n)),
+        # crypto market factor (crypto strategy lab, 2026-11-28): `expr` evaluated on Binance BTCUSDT bars of this
+        # frame's bar size, read at each bar's close. Alt filter: btc("close > sma(close, 200)"). See _btc below.
+        "btc": lambda expr: _btc(df, str(expr)),
+        # crypto strategies round 2 (2026-11-28): cross-sectional rank among peer coins and perp funding. See below.
+        "xrank": lambda expr: _xrank(df, str(expr)),
+        "funding": lambda n=7: _funding(df, float(n)),
+        "taker": lambda n=1: _taker(df, int(n)),
+        # crypto round 7 (2026-12-05): the perp's premium over its index, and days since the coin's spot listing
+        "basis": lambda n=1: _basis(df, float(n)),
+        "listing_age": lambda: _listing_age(df),
     }
 
 
 def _local(index: pd.DatetimeIndex, tz: str) -> pd.DatetimeIndex:
     idx = index if index.tz is not None else index.tz_localize("UTC")
     return idx.tz_convert(tz)
+
+
+# ── btc(): the BTC market factor for crypto strategies (crypto strategy lab, 2026-11-28) ──────────────────────
+_BTC_TF = {pd.Timedelta("15min"): "15m", pd.Timedelta("1h"): "1h", pd.Timedelta("4h"): "4h", pd.Timedelta("1D"): "1d"}
+# earliest bars asked for (Binance BTCUSDT spot starts 2017-08-17); one fixed start per bar size shares one cache file
+_BTC_FLOOR = {"15m": "2024-06-01", "1h": "2024-01-01", "4h": "2017-08-01", "1d": "2017-08-01"}
+_BTC_MEMO: dict[tuple[str, str, str | None], tuple[pd.DataFrame, float]] = {}
+
+
+def _btc_bars(tf: str, start: str, end: str | None) -> pd.DataFrame:
+    """Binance spot BTCUSDT bars, kept per process (a batch asks once per coin). An open window (end None, live
+    use) is reloaded after 10 minutes."""
+    import time
+
+    from edgewise.data.market import load_ohlcv
+
+    hit = _BTC_MEMO.get((tf, start, end))
+    if hit and (end or time.monotonic() - hit[1] < 600):
+        return hit[0]
+    ref = load_ohlcv("BINANCE:BTCUSDT", tf, start, end)
+    _BTC_MEMO[(tf, start, end)] = (ref, time.monotonic())
+    return ref
+
+
+def _btc(df: pd.DataFrame, expr: str) -> pd.Series:
+    """`expr` on BTCUSDT bars of the same size, aligned so bar t reads the BTC bar stamped at or before t: that bar
+    has closed by the time bar t closes (no lookahead). BTCUSDT itself reads its own bars; synthetic or unnamed bars
+    (tests, demos) read an offline BTC path fixed from their first bar. NaN (a rule reads false) before BTC has data."""
+    if len(df) < 2:
+        return pd.Series(np.nan, index=df.index)
+    step = pd.Series(df.index).diff().median()
+    tf = _BTC_TF.get(step)
+    if tf is None:
+        raise ExprError(f"btc() needs 15m, 1h, 4h or 1d bars, not {step}")
+    sym = str(df.attrs.get("symbol") or "").upper()
+    if sym == "BINANCE:BTCUSDT":
+        ref = df
+    elif not sym or sym.startswith("SYNTH:"):
+        from edgewise.data.market import synthetic
+
+        # shortcut: 20,000 offline bars cover the tests and demos; a longer synthetic frame reads the last value
+        ref = synthetic("BTCUSDT", tf, n=20_000, start=str(df.index[0]))
+    else:
+        first = df.index[0] - 400 * step  # warm-up for a 200-bar average
+        floor = pd.Timestamp(_BTC_FLOOR[tf], tz="UTC")
+        start = (floor if first >= floor else first.normalize()).strftime("%Y-%m-%d")
+        close = df.index[-1] + step  # the last bar's close; the window ends on that day (exclusive), or the next
+        end = close.normalize() + (pd.Timedelta(0) if close == close.normalize() else pd.Timedelta("1D"))
+        ref = _btc_bars(tf, start, None if end > pd.Timestamp.now(tz="UTC") else end.strftime("%Y-%m-%d"))
+    val = Evaluator(ref).eval(expr)
+    val = val if isinstance(val, pd.Series) else pd.Series(val, index=ref.index)
+    return val.reindex(df.index, method="ffill")
+
+
+# ── xrank() and funding(): crypto strategies round 2 (2026-11-28) ────────────────────────────────────────────
+# xrank(expr): rank (1 = highest) of `expr` for this coin among peer coins at the same bar close, for cross-sectional
+# momentum (Liu, Tsyvinski and Wu 2022). Peers: today's Binance top 40 for live use (`_peer_set`); a research harness
+# may patch `_peer_set` to return a point-in-time membership {"YYYY-MM": [symbols]}, and then a coin outside that
+# month's list reads NaN. Each peer's value is the one on its bar with the same stamp (same bar size, closed at the
+# same time): a peer with no such bar is left out, never read from a later bar.
+_XR_MEMO: dict[tuple[str, str, str, str, str | None], tuple[pd.Series, float]] = {}
+
+
+def _peer_set(df: pd.DataFrame, tf: str) -> list[str] | dict[str, list[str]]:
+    from edgewise.data import crypto_universe
+
+    return [r["symbol"] for r in crypto_universe.top(40)]
+
+
+def _peer_bars(symbol: str, tf: str, start: str, end: str | None) -> pd.DataFrame | None:
+    from edgewise.data.market import load_ohlcv
+
+    try:
+        return load_ohlcv(symbol, tf, start, end)
+    except Exception:  # noqa: BLE001 - a peer that cannot load is left out of the ranking, it must not stop the coin
+        return None
+
+
+def _window(df: pd.DataFrame) -> tuple[pd.Timedelta, str, str | None]:
+    """(bar step, start, end) of the context window btc() also uses: 400 bars of warm-up, end = the last close."""
+    step = pd.Series(df.index).diff().median()
+    start = (df.index[0] - 400 * step).normalize().strftime("%Y-%m-%d")
+    close = df.index[-1] + step
+    end = close.normalize() + (pd.Timedelta(0) if close == close.normalize() else pd.Timedelta("1D"))
+    return step, start, None if end > pd.Timestamp.now(tz="UTC") else end.strftime("%Y-%m-%d")
+
+
+def _xrank(df: pd.DataFrame, expr: str) -> pd.Series:
+    import time
+
+    if len(df) < 2:
+        return pd.Series(np.nan, index=df.index)
+    step = pd.Series(df.index).diff().median()
+    tf = _BTC_TF.get(step)
+    if tf is None:
+        raise ExprError(f"xrank() needs 15m, 1h, 4h or 1d bars, not {step}")
+    sym = str(df.attrs.get("symbol") or "").upper()
+    own = Evaluator(df).eval(expr)
+    own = own if isinstance(own, pd.Series) else pd.Series(own, index=df.index)
+    members: dict[str, list[str]] | None = None
+    if not sym or sym.startswith("SYNTH:"):
+        from edgewise.data.market import synthetic
+
+        # shortcut: 5 offline peers of 20,000 bars for tests and demos, fixed from the frame's first bar
+        peers = {f"SYNTH:P{i}": synthetic(f"P{i}", tf, n=20_000, start=str(df.index[0])) for i in range(5)}
+        vals = {p: Evaluator(b).eval(expr) for p, b in peers.items()}
+    else:
+        got = _peer_set(df, tf)
+        members = got if isinstance(got, dict) else None
+        names = sorted({s for v in got.values() for s in v} if members else set(got)) if got else []
+        _, start, end = _window(df)
+        vals = {}
+        for p in names:
+            if p.upper() == sym:
+                continue
+            key = (p, tf, expr, start, end)
+            hit = _XR_MEMO.get(key)
+            if hit and (end or time.monotonic() - hit[1] < 600):
+                vals[p] = hit[0]
+                continue
+            bars = _peer_bars(p, tf, start, end)
+            if bars is None or bars.empty:
+                continue
+            v = Evaluator(bars).eval(expr)
+            v = v if isinstance(v, pd.Series) else pd.Series(v, index=bars.index)
+            _XR_MEMO[key] = (v, time.monotonic())
+            vals[p] = v
+    mat = pd.DataFrame({p: v.reindex(df.index) for p, v in vals.items()}, index=df.index)
+    if members is not None:
+        month = df.index.strftime("%Y-%m")
+        mem = {m: set(v) for m, v in members.items()}
+        mat = mat.where(np.array([[p in mem.get(m, ()) for p in mat.columns] for m in month], dtype=bool)
+                        if len(mat.columns) else mat)
+        own = own.where([sym in mem.get(m, ()) for m in month])
+    rank = 1 + mat.gt(own.astype(float), axis=0).sum(axis=1).astype(float)  # NaN peers compare False: left out
+    return rank.where(own.notna())
+
+
+# funding(n): mean funding rate of the coin's Binance USDT-M perpetual over the last n days, in % per 8 hours (total
+# paid by a long over the window / (3 n)), read at each bar's close from settlements stamped strictly before that close.
+# NaN when the coin has no perp history yet (a rule reads false; write filters as `not (...)` to let those through).
+_FUND_MEMO: dict[tuple[str, str, str | None], tuple[pd.Series | None, float]] = {}
+FAPI_FUNDING = "https://fapi.binance.com/fapi/v1/fundingRate"
+
+
+def _funding_rates(symbol: str, start: str, end: str | None) -> pd.Series | None:
+    """Settlements (rate as a fraction, indexed by settlement time UTC) of the coin's USDT-M perp, from Binance's
+    public API (no key). BINANCE:PEPEUSDT reads 1000PEPEUSDT; a `.P` symbol reads itself. None: no perp."""
+    import json
+    import urllib.error
+    import urllib.request
+
+    base = symbol.partition(":")[2].removesuffix(".P").removesuffix("USDT")
+    t1 = int(pd.Timestamp(end, tz="UTC").timestamp() * 1000) if end else None
+    for perp in (f"{base}USDT", f"1000{base}USDT", f"1000000{base}USDT", f"1M{base}USDT"):
+        rows: list[tuple[int, float]] = []
+        since = int(pd.Timestamp(start, tz="UTC").timestamp() * 1000)
+        try:
+            while True:
+                url = f"{FAPI_FUNDING}?symbol={perp}&startTime={since}&limit=1000" + (f"&endTime={t1}" if t1 else "")
+                with binance_budget.urlopen(urllib.request.Request(url, headers={"User-Agent": "edgewise/0.1"}),
+                                            timeout=20) as r:
+                    got = json.loads(r.read().decode("utf-8"))
+                rows += [(int(x["fundingTime"]), float(x["fundingRate"])) for x in got]
+                if len(got) < 1000:
+                    break
+                since = rows[-1][0] + 1
+        except (urllib.error.URLError, TimeoutError, ValueError, KeyError, binance_budget.Busy):
+            rows = []
+        if rows:
+            s = pd.Series([r for _, r in rows], index=pd.to_datetime([t for t, _ in rows], unit="ms", utc=True))
+            return s[~s.index.duplicated()].sort_index()
+    return None
+
+
+def _taker(df: pd.DataFrame, n: int) -> pd.Series:
+    """Share of the volume of the last `n` bars that was bought at market (0 to 1; 0.5 = balanced). Binance perpetuals
+    only: other bars carry no such figure, so it is NaN there and a rule that needs it is never true."""
+    if "taker" in df:
+        share = df["taker"]
+    elif not (sym := str(df.attrs.get("symbol") or "").upper()) or sym.startswith("SYNTH:"):
+        # shortcut: tests and demos have no order flow, so the close's place in its bar stands in for it
+        share = (df["close"] - df["low"]) / (df["high"] - df["low"]).where(df["high"] > df["low"])
+    else:
+        return pd.Series(np.nan, index=df.index)
+    vol = df["volume"].where(share.notna())
+    return (share * vol).rolling(n).sum() / vol.rolling(n).sum().where(lambda x: x > 0)
+
+
+def _funding(df: pd.DataFrame, n: float) -> pd.Series:
+    import time
+
+    if len(df) < 2:
+        return pd.Series(np.nan, index=df.index)
+    step = pd.Series(df.index).diff().median()
+    sym = str(df.attrs.get("symbol") or "").upper()
+    if not sym or sym.startswith("SYNTH:"):
+        # shortcut: an offline funding path for tests and demos, fixed from the frame's first bar
+        t = pd.date_range(df.index[0].floor("8h"), periods=20_000, freq="8h")  # fixed length: a prefix never changes
+        rng = np.random.default_rng(int(df.index[0].timestamp()) % 2**32)
+        rates = pd.Series(0.0001 + 0.0003 * np.sin(np.arange(len(t)) / 30) + 0.0001 * rng.standard_normal(len(t)), index=t)
+    else:
+        _, start, end = _window(df)
+        hit = _FUND_MEMO.get((sym, start, end))
+        if hit and (end or time.monotonic() - hit[1] < 600):
+            rates = hit[0]
+        else:
+            rates = _funding_rates(sym, start, end)
+            _FUND_MEMO[(sym, start, end)] = (rates, time.monotonic())
+        if rates is None or rates.empty:
+            return pd.Series(np.nan, index=df.index)
+    cum = rates.cumsum()
+    close = df.index + step
+    # settlements strictly before each close: searchsorted 'left' counts those stamped < close
+    k = np.searchsorted(rates.index.values, close.values, side="left")
+    k0 = np.searchsorted(rates.index.values, (close - pd.Timedelta(days=n)).values, side="left")
+    c = np.concatenate([[0.0], cum.to_numpy()])
+    total = c[k] - c[k0]
+    out = pd.Series(100 * total / (3 * n), index=df.index)
+    first = rates.index[0]
+    return out.where(close - pd.Timedelta(days=n) >= first)  # a window that starts before the perp listed: NaN
+
+
+# basis(n) (crypto round 7, 2026-12-05): mean of the hourly premium-index closes of the coin's Binance USDT-M perp (the
+# perp's premium over its index, in %) over the hours that closed inside (bar close - n days, bar close]. Flat hours
+# (high = low: no samples, a halted or delisted perp) are skipped. basis(1 / 24) = the last closed hour. NaN with no
+# perp, or while the window starts before the perp's first premium hour. Research twin and check:
+# scripts/research/crypto_round7/basis/lib.py `basis_series`, test_basis.py.
+_PREM_MEMO: dict[tuple[str, str, str | None], tuple[pd.Series | None, float]] = {}
+FAPI_PREMIUM = "https://fapi.binance.com/fapi/v1/premiumIndexKlines"
+
+
+def _premium_closes(symbol: str, start: str, end: str | None) -> pd.Series | None:
+    """Hourly premium-index closes (a fraction, indexed by the hour's open time UTC) of the coin's USDT-M perp from
+    Binance's public API (no key), flat hours dropped. Symbols map to perps as in funding(). None: no perp."""
+    import json
+    import urllib.error
+    import urllib.request
+
+    base = symbol.partition(":")[2].removesuffix(".P").removesuffix("USDT")
+    t1 = int(pd.Timestamp(end, tz="UTC").timestamp() * 1000) if end else None
+    for perp in (f"{base}USDT", f"1000{base}USDT", f"1000000{base}USDT", f"1M{base}USDT"):
+        rows: list[tuple[int, float, float, float]] = []
+        since = int(pd.Timestamp(start, tz="UTC").timestamp() * 1000)
+        try:
+            while True:
+                url = (f"{FAPI_PREMIUM}?symbol={perp}&interval=1h&startTime={since}&limit=1500"
+                       + (f"&endTime={t1}" if t1 else ""))
+                with binance_budget.urlopen(urllib.request.Request(url, headers={"User-Agent": "edgewise/0.1"}),
+                                            timeout=20) as r:
+                    got = json.loads(r.read().decode("utf-8"))
+                rows += [(int(k[0]), float(k[2]), float(k[3]), float(k[4])) for k in got]
+                if len(got) < 1500:
+                    break
+                since = rows[-1][0] + 1
+        except (urllib.error.URLError, TimeoutError, ValueError, KeyError, IndexError, binance_budget.Busy):
+            rows = []
+        if rows:
+            t, hi, lo, c = zip(*rows, strict=True)
+            s = pd.Series(c, index=pd.to_datetime(t, unit="ms", utc=True))[np.asarray(hi) > np.asarray(lo)]
+            return s[~s.index.duplicated()].sort_index()
+    return None
+
+
+def _basis(df: pd.DataFrame, n: float) -> pd.Series:
+    import time
+
+    if len(df) < 2:
+        return pd.Series(np.nan, index=df.index)
+    step = pd.Series(df.index).diff().median()
+    sym = str(df.attrs.get("symbol") or "").upper()
+    if not sym or sym.startswith("SYNTH:"):
+        # shortcut: an offline premium path for tests and demos, fixed from the frame's first bar
+        t = pd.date_range(df.index[0].floor("1h"), periods=60_000, freq="1h")  # fixed length: a prefix never changes
+        rng = np.random.default_rng(int(df.index[0].timestamp()) % 2**32)
+        prem = pd.Series(0.0003 * np.sin(np.arange(len(t)) / 200) + 0.0005 * rng.standard_normal(len(t)), index=t)
+    else:
+        _, start, end = _window(df)
+        hit = _PREM_MEMO.get((sym, start, end))
+        if hit and (end or time.monotonic() - hit[1] < 600):
+            prem = hit[0]
+        else:
+            prem = _premium_closes(sym, start, end)
+            _PREM_MEMO[(sym, start, end)] = (prem, time.monotonic())
+        if prem is None or prem.empty:
+            return pd.Series(np.nan, index=df.index)
+    close = df.index + step
+    ct = (prem.index + pd.Timedelta("1h")).values  # each hour's close
+    cum = np.concatenate([[0.0], np.cumsum(prem.to_numpy())])
+    hi = np.searchsorted(ct, close.values, side="right")  # hours closed at or before the bar's close
+    lo = np.searchsorted(ct, (close - pd.Timedelta(days=n)).values, side="right")
+    cnt = hi - lo
+    with np.errstate(invalid="ignore", divide="ignore"):
+        out = pd.Series(100 * (cum[hi] - cum[lo]) / np.where(cnt > 0, cnt, np.nan), index=df.index)
+    return out.where(close - pd.Timedelta(days=n) >= prem.index[0])
+
+
+# listing_age() (crypto round 7, 2026-12-05): whole days from the first Binance spot daily bar of the coin to this bar's
+# day (0 on that day), NaN before it or with no spot pair. A perp (`.P`, `1000PEPE`) reads its coin's spot pair.
+# Source: the pair's first daily kline (`api/v3/klines`, public), read once a day per coin. Research twin:
+# scripts/research/crypto_round7/listing/lib.py `install_listing_age`, which also restarted the count after a gap of
+# more than 2 days. The edge critic found those restarts were halts and token swaps on old coins (BNX, STRAX, FTT, CVC;
+# 15 gaps in the spot archive, only LUNA 2.0 a new token), so after the holdout look the count runs from the first
+# spot bar only.
+_LISTINGS: dict[str, tuple[np.ndarray | None, float]] = {}
+SPOT_KLINES = "https://api.binance.com/api/v3/klines"
+
+
+def _spot_start(symbol: str) -> np.ndarray | None:
+    """[the day (datetime64[ns], UTC) of the first daily bar of the coin's spot USDT pair]. None: no pair."""
+    import json
+    import time
+    import urllib.error
+    import urllib.request
+
+    base = symbol.partition(":")[2].removesuffix(".P").removesuffix("USDT")
+    for prefix in ("1000000", "1000", "1M"):
+        if base.startswith(prefix) and len(base) > len(prefix):
+            base = base.removeprefix(prefix)
+            break
+    pair = f"{base}USDT"
+    hit = _LISTINGS.get(pair)
+    if hit and time.monotonic() - hit[1] < 86_400:
+        return hit[0]
+    try:
+        url = f"{SPOT_KLINES}?symbol={pair}&interval=1d&startTime=0&limit=1"
+        with binance_budget.urlopen(urllib.request.Request(url, headers={"User-Agent": "edgewise/0.1"}), timeout=20) as r:
+            days = [int(k[0]) for k in json.loads(r.read().decode("utf-8"))]
+    except urllib.error.HTTPError as e:  # 400: Binance has no such spot pair, an answer worth keeping
+        if e.code != 400:
+            return None
+        days = []
+    except (urllib.error.URLError, TimeoutError, ValueError, KeyError, IndexError, binance_budget.Busy):
+        return None  # not kept: the next read asks again
+    out = (np.asarray(days[:1], dtype="int64") * 1_000_000).astype("datetime64[ns]") if days else None  # ms to ns
+    _LISTINGS[pair] = (out, time.monotonic())
+    return out
+
+
+def _listing_age(df: pd.DataFrame) -> pd.Series:
+    sym = str(df.attrs.get("symbol") or "").upper()
+    if len(df) == 0:
+        return pd.Series(np.nan, index=df.index)
+    # shortcut: tests and demos have no listing, so the frame's first bar stands in for it
+    starts = (np.asarray([df.index[0].normalize().tz_localize(None)], dtype="datetime64[ns]")
+              if not sym or sym.startswith("SYNTH:") else _spot_start(sym))
+    if starts is None or not len(starts):
+        return pd.Series(np.nan, index=df.index)
+    day = df.index.normalize()
+    day = (day.tz_convert("UTC").tz_localize(None) if day.tz is not None else day).values.astype("datetime64[ns]")
+    k = np.searchsorted(starts, day, side="right") - 1  # the listing each day falls in
+    age = (day - starts[np.clip(k, 0, None)]) / np.timedelta64(1, "D")
+    return pd.Series(np.where(k >= 0, age, np.nan), index=df.index)
 
 
 _BIN = {ast.Add: operator.add, ast.Sub: operator.sub, ast.Mult: operator.mul,

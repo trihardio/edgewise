@@ -124,7 +124,7 @@ function Perf({ job }: { job: BatchJob }) {
 type TKey = 'symbol' | 'entry_time' | 'exit_time' | 'pct' | 'r' | 'mfe_r' | 'mae_r' | 'bars' | 'reason'
 const PAGE = 200
 
-function Trades({ trades, tz, ids, onOpen }: { trades: BatchTrade[]; tz: string; ids: Map<string, string>; onOpen: (id: string) => void }) {
+function Trades({ trades, tz, ids, onOpen, coins = false }: { trades: BatchTrade[]; tz: string; ids: Map<string, string>; onOpen: (id: string) => void; coins?: boolean }) {
   const [sort, setSort] = useState<{ key: TKey; dir: 1 | -1 }>({ key: 'exit_time', dir: 1 })
   const [shown, setShown] = useState(PAGE)
   const rows = useMemo(() => [...trades].sort((a, b) => {
@@ -147,7 +147,7 @@ function Trades({ trades, tz, ids, onOpen }: { trades: BatchTrade[]; tz: string;
       <table className="table tests-trades">
         <thead>
           <tr>
-            {head('symbol', 'Stock', false)}{head('entry_time', 'Entry time', false)}{head('exit_time', 'Exit time', false)}
+            {head('symbol', coins ? 'Coin' : 'Stock', false)}{head('entry_time', 'Entry time', false)}{head('exit_time', 'Exit time', false)}
             {head('pct', 'Net %')}{head('r', 'R')}{head('mfe_r', 'MFE R')}{head('mae_r', 'MAE R')}{head('bars', 'Bars')}{head('reason', 'Exit reason', false)}
           </tr>
         </thead>
@@ -323,7 +323,7 @@ export function BatchDetail({ job, label, tz, ids, onOpen, stocks, stockCount, o
         {TABS.map((t, i) => (
           <button key={t} ref={(el) => { refs.current[i] = el }} type="button" role="tab" id={`bd-tab-${i}`} aria-controls={`bd-panel-${i}`}
             aria-selected={tab === t} tabIndex={tab === t ? 0 : -1} onClick={() => setTab(t)}>
-            {t}{t === 'List of trades' && <span className="num mute"> {fmtNum(n, 0)}</span>}{t === 'Stocks' && <span className="num mute"> {stockCount}</span>}
+            {t === 'Stocks' && job.market === 'crypto' ? 'Coins' : t}{t === 'List of trades' && <span className="num mute"> {fmtNum(n, 0)}</span>}{t === 'Stocks' && <span className="num mute"> {stockCount}</span>}
           </button>
         ))}
       </div>
@@ -333,7 +333,7 @@ export function BatchDetail({ job, label, tz, ids, onOpen, stocks, stockCount, o
           : tab === 'Performance summary' ? <Perf job={job} />
           : tab === 'Stocks' ? stocks
           : loading ? <div className="tests-skel"><Skeleton h={54} /><Skeleton h={260} /></div>
-          : tab === 'List of trades' ? <Trades trades={tq.data!.trades} tz={tz} ids={ids} onOpen={onOpen} />
+          : tab === 'List of trades' ? <Trades trades={tq.data!.trades} tz={tz} ids={ids} onOpen={onOpen} coins={job.market === 'crypto'} />
           : tab === 'Monte Carlo' ? <MonteCarlo bt={subject!} tz={tz} load={(o) => api.batchMonteCarlo(job.job_id, o)} />
           : <Analysis job={job} trades={tq.data?.trades} />}
       </div>

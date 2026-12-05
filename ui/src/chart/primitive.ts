@@ -7,14 +7,19 @@ import type {
   Logical, SeriesAttachedParameter, SeriesType, Time,
 } from 'lightweight-charts'
 import type { Candle } from '../api'
-import { fmtNum, fmtSigned } from '../lib/format'
+import { fmtNum, fmtSigned, marketOf } from '../lib/format'
 import { getState, type PlanDraft } from '../lib/store'
-import { draw, drawingsOf, isShown, POSITION, posStyle, styleOf, type Anchor } from './drawings'
+import { spanOf } from './deltaflow'
+import { draw, drawingsOf, isShown, POSITION, posStyle, RANGE_SEL, styleOf, type Anchor, type Drawing } from './drawings'
 import { DASH_PX, extendSeg, fibPrice, inkOn, segDist, withAlpha, type HAlign, type Level, type Style, type VAlign } from './drawstyle'
-import { barStep, fmtSpan, logicalOfTime } from './geometry'
+import { barStep, fmtSpan, logicalOfTime, placeBox, xOfLogical } from './geometry'
 import { handlePoints, shapeHit, toShape, type ShapeDrawing } from './shapes'
-import { imageLoaded, openArrow, paintShape, type PtFn, type ShapeLike } from './paint'
+import { fitX, imageLoaded, openArrow, paintShape, type PtFn, type ShapeLike } from './paint'
+import { paintPosition, type PosBox } from './posbox'
+import { prefs, rangesShown } from './prefs'
 
+const TV_FONT = "-apple-system, BlinkMacSystemFont, 'Trebuchet MS', Roboto, Ubuntu, sans-serif" // TradingView's chart font
+const HANDLE = '#2962FF' // TradingView's handle blue
 export interface Palette {
   accent: string; up: string; down: string; text1: string; bg: string; raised: string; lineStrong: string; font: string
 }
@@ -28,18 +33,23 @@ export interface Env {
   symbol(): string
   decimals(): number
   plan(): PlanDraft
+  copies(): Drawing[] // the copied TradingView drawings that can become the trader's own (shapes.ts fromShape)
 }
 
 /** The chart's bars, for the settings dialog's bar index (one chart on screen). */
 export const chartBars: { candles: () => Candle[] } = { candles: () => [] }
 
-export type Part = 'a' | 'b' | 'line' | 'hline' | 'stop' | 'target' | 'right' | 'body' | `p${number}`
+export type Part = 'a' | 'b' | 'line' | 'hline' | 'stop' | 'target' | 'right' | 'entry' | 'body' | 'from' | 'to' | `p${number}`
 export interface Hit { id: string; part: Part }
 
 interface Px { x: number; y: number }
-interface BoxShape {
-  x0: number; x1: number; yE: number; yS: number | null; yT: number | null; extra: { y: number; text: string }[]
-  tText: string | null; sText: string | null; rr: number | null; selected: boolean; st: Style
+/** The long/short position, drawn like TradingView's: both zones faint, the stretch price actually travelled (entry bar
+ * to exit, entry to exit price) filled again in the result's colour, a dashed line from entry to exit; the Target, Stop
+ * and PnL pills and the handles only on hover or select. */
+interface BoxShape extends PosBox {
+  extra: { y: number; text: string }[]
+  tText: string | null; sText: string | null; pnl: [string, string]; long: boolean
+  selected: boolean; hover: boolean; st: Style
 }
 interface TrendShape { k: 'trend'; id: string; a: Px; b: Px; l: Px; r: Px; st: Style; text: string; selected: boolean; handles: boolean; stats: string[] | null }
 interface FibLine { y: number; price: number; level: Level }
@@ -52,15 +62,22 @@ interface Shapes {
   measure: { a: Px; b: Px; lines: string[]; up: boolean } | null
   box: BoxShape | null
   range: { x0: number; x1: number } | null // the fixed-range tool's bars, while it is being placed
+  ranges: { id: string; x0: number; x1: number; y0: number; y1: number; selected: boolean; hover: boolean }[] // the picked candle ranges, high to low
 }
 const MEASURE_UP = '#2962ff' // TradingView's measure colour for a rise
 const compactNum = (v: number) => new Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: 2 }).format(v)
 const TEXT_PAD = 6 // px between a line and text set in its middle (beside an end, or in a break of the line)
-const EMPTY: Shapes = { items: [], project: null, dec: 2, hlines: [], measure: null, box: null, range: null }
+const EMPTY: Shapes = { items: [], project: null, dec: 2, hlines: [], measure: null, box: null, range: null, ranges: [] }
 const FONT = '-apple-system, BlinkMacSystemFont, "Trebuchet MS", Roboto, sans-serif' // tvdrawings.ts, TradingView's
 const fontOf = (st: Pick<Style, 'bold' | 'italic' | 'fontSize'>) => `${st.italic ? 'italic ' : ''}${st.bold ? 'bold ' : ''}${st.fontSize}px ${FONT}`
 
 const num = (v: string) => { const n = Number(v.replace(/,/g, '')); return v.trim() && Number.isFinite(n) && n > 0 ? n : null }
+
+/** The plan's prices when there is a box to draw: an entry with a stop or a target. */
+export function boxLevels(plan: PlanDraft) {
+  const entry = num(plan.entry), stop = num(plan.stop), targets = plan.targets.flatMap((t) => num(t) ?? [])
+  return entry !== null && (stop !== null || targets.length) ? { entry, stop, targets } : null
+}
 
 /** Reward to risk from the plan's own numbers; null when the stop or target sits on the wrong side. */
 export function rewardRisk(side: 'long' | 'short', entry: number, stop: number | null, target: number | null): number | null {
@@ -80,6 +97,13 @@ function statsOf(st: Style, a: Anchor, b: Anchor, pa: Px, pb: Px, c: Candle[], s
     `Range ${fmtSigned(dp, dec)}`, `Change ${fmtSigned(pct, 2)}%`, `${fmtSigned(Math.round(dp * 10 ** dec), 0)} ticks`,
     `${bars} bars`, span, `Distance ${Math.round(Math.hypot(pb.x - pa.x, pb.y - pa.y))} px`, `Angle ${fmtNum(angle, 1)}°`,
   ]
+}
+
+/** Where a trend line is grabbed: an end, or anywhere along it and its extension (l to r). */
+function trendHit(p: Px, a: Px, b: Px, l: Px, r: Px): Part | null {
+  if (Math.hypot(p.x - a.x, p.y - a.y) <= 8) return 'a'
+  if (Math.hypot(p.x - b.x, p.y - b.y) <= 8) return 'b'
+  return segDist(p, l, r) <= 6 ? 'line' : null
 }
 
 export class DrawingsPrimitive implements ISeriesPrimitive<Time> {
@@ -127,19 +151,28 @@ export class DrawingsPrimitive implements ISeriesPrimitive<Time> {
   timeAxisViews() { return this.timeAxis }
   priceAxisPaneViews() { return [this.priceBand] }
   timeAxisPaneViews() { return [this.timeBand] }
+  /** Autoscale keeps the plan box's entry, stop and targets in view while the box is on screen (a Screener setup's
+   * take-profit often sits past the recent high); a box scrolled out of view does not squeeze the chart. */
+  autoscaleInfo(from: Logical, to: Logical) {
+    const c = this.env.candles(), plan = this.env.plan(), s = draw.get()
+    const xs = [plan.entry, plan.stop, ...plan.targets].flatMap((v) => num(v) ?? [])
+    if (s.hidden || !c.length || num(plan.entry) === null || xs.length < 2) return null
+    const sym = this.env.symbol(), { l0, l1 } = placeBox(c, marketOf(sym), s.boxes[sym])
+    return l1 < from || l0 > to ? null : { priceRange: { minValue: Math.min(...xs), maxValue: Math.max(...xs) } }
+  }
 
   private compute(): Shapes {
     const chart = this.chart, series = this.series
     const c = this.env.candles()
     if (!chart || !series || !c.length) { this.axis = []; this.timeAxis = []; this.span = null; return EMPTY }
     const step = barStep(c), ts = chart.timeScale(), W = chart.paneSize().width
-    const x = (l: number) => ts.logicalToCoordinate(l as Logical)
+    const x = (l: number) => xOfLogical(ts, l)
     const px = (a: Anchor): Px | null => {
       const px = x(logicalOfTime(c, a.t, step)), py = series.priceToCoordinate(a.p)
       return px === null || py === null ? null : { x: px, y: py }
     }
     const s = draw.get(), sym = this.env.symbol(), dec = this.env.decimals(), tf = getState().tf
-    const out: Shapes = { items: [], project: (q) => (q ? px({ t: q.t, p: q.price }) : null), dec, hlines: [], measure: null, box: null, range: null }
+    const out: Shapes = { items: [], project: (q) => (q ? px({ t: q.t, p: q.price }) : null), dec, hlines: [], measure: null, box: null, range: null, ranges: [] }
     const text = (v: number) => fmtNum(v, dec)
     const axis: ISeriesPrimitiveAxisView[] = []
     const label = (price: number, y: number | null, color: string, ink = this.pal.text1): ISeriesPrimitiveAxisView => ({
@@ -198,6 +231,14 @@ export class DrawingsPrimitive implements ISeriesPrimitive<Time> {
       const xa = x(Math.min(la, lb)), xb = x(Math.max(la, lb)), half = ts.options().barSpacing / 2 // whole bars (half-bar logicals don't map to x here)
       if (xa !== null && xb !== null) out.range = { x0: xa - half, x1: xb + half }
     }
+    for (const r of rangesShown(prefs.get(), sym, tf)) {
+      const span = spanOf(c, r), x0 = span && x(span.from - 0.5), x1 = span && x(span.to + 0.5)
+      if (!span || x0 === null || x1 === null) continue
+      let hi = -Infinity, lo = Infinity
+      for (let i = span.from; i <= span.to; i++) { hi = Math.max(hi, c[i].h); lo = Math.min(lo, c[i].l) }
+      const y0 = series.priceToCoordinate(hi), y1 = series.priceToCoordinate(lo), id = RANGE_SEL + r.id
+      if (y0 !== null && y1 !== null) out.ranges.push({ id, x0, x1, y0: Math.min(y0, y1), y1: Math.max(y0, y1), selected: s.selected === id, hover: s.hover === id })
+    }
     const sd = s.shapeDraft
     if (sd) { // the shape being drawn: the clicks so far and the pointer
       const anchors = [...sd.pts, ...(sd.cursor ? [sd.cursor] : [])]
@@ -224,23 +265,46 @@ export class DrawingsPrimitive implements ISeriesPrimitive<Time> {
     }
 
     // the plan's box: drawn whenever the plan draft has an entry (hidden drawings hide it too)
-    const plan = this.env.plan()
-    const entry = num(plan.entry), stop = num(plan.stop), targets = plan.targets.flatMap((t) => num(t) ?? [])
-    if (!s.hidden && entry !== null && (stop !== null || targets.length)) {
-      const saved = s.boxes[sym]
-      const l0 = logicalOfTime(c, saved?.t ?? c[c.length - 1].t, step)
-      const x0 = x(l0), x1 = x(l0 + (saved?.span ?? 12))
+    const plan = this.env.plan(), levels = boxLevels(plan)
+    if (!s.hidden && levels) {
+      const { entry, stop, targets } = levels
+      const { l0, l1 } = placeBox(c, marketOf(sym), s.boxes[sym])
+      const x0 = x(l0), x1 = x(l1)
       const yE = series.priceToCoordinate(entry)
       const yS = stop === null ? null : series.priceToCoordinate(stop)
       const yT = targets.length ? series.priceToCoordinate(targets[0]) : null
       if (x0 !== null && x1 !== null && yE !== null) {
-        const st = posStyle(plan.side)
-        const pct = (v: number) => fmtSigned(((v - entry) / entry) * 100, 2) + '%'
+        const st = posStyle(plan.side), long = plan.side === 'long', d = long ? 1 : -1
+        // the stats use the finer of the chart's decimals and the plan's own prices (VELVET moves in 0.00001, shown in 4)
+        const pdec = Math.min(8, Math.max(dec, ...[plan.entry, plan.stop, ...plan.targets].map((v) => (v.trim().split('.')[1] ?? '').length)))
+        const tgt = targets[0] ?? null, tick = Math.pow(10, -pdec), ptext = (v: number) => fmtNum(v, pdec)
+        // TradingView's account inputs (the position's settings): risk in money or % of the account, qty from the stop
+        const riskAmt = st.riskMode === 'money' ? st.risk : (st.account * st.risk) / 100
+        const sDist = stop === null ? null : Math.abs(entry - stop), tDist = tgt === null ? null : Math.abs(tgt - entry)
+        const qty = sDist ? riskAmt / sDist / (st.lot || 1) : 0
+        const stat = (name: string, dist: number, amount: number) =>
+          `${name}: ${ptext(dist)} (${fmtNum((dist / entry) * 100, 3)}%) ${fmtNum(Math.round(dist / tick), 0)}, Amount: ${fmtNum(amount, 2)}`
+        // walk the bars inside the box from its first bar: the stop is checked before the target on each bar
+        const hit = (b: Candle) => (stop !== null && (long ? b.l <= stop : b.h >= stop) ? stop : tgt !== null && (long ? b.h >= tgt : b.l <= tgt) ? tgt : null)
+        const last = c.length - 1, i0 = Math.ceil(l0 - 1e-6), iEnd = Math.min(last, Math.floor(l1 + 1e-6))
+        const loaded = l0 > -1e-6 // a box that starts before the loaded bars has no known result until they load
+        let exit: { i: number; p: number } | null = null
+        for (let i = Math.max(0, i0); loaded && i <= iEnd && !exit; i++) { const p = hit(c[i]); if (p !== null) exit = { i, p } }
+        const closed = exit !== null || l1 <= last // hit, or the box ended before the newest bar: closed at its last close
+        // a lower timeframe's box can fit inside one candle here. Part of that candle's range is from outside the box, so its
+        // close counts only when the range reached neither level; otherwise the result can't be told on this timeframe.
+        const whole = loaded && iEnd > l0 - 1 && (i0 <= iEnd || hit(c[iEnd]) === null)
+        const at = exit ?? (whole ? { i: iEnd, p: c[iEnd].c } : null)
+        const pts = at ? d * (at.p - entry) : 0, known = at !== null || l0 >= last + 1 // a box that has not started yet is at 0
+        const xb = at ? x(at.i) : null, yb = at ? series.priceToCoordinate(at.p) : null
+        const rr = rewardRisk(plan.side, entry, stop, tgt)
         out.box = {
-          x0, x1, yE, yS, yT, selected: s.selected === POSITION, st,
-          rr: rewardRisk(plan.side, entry, stop, targets[0] ?? null),
-          tText: targets.length ? `Target ${text(targets[0])} (${pct(targets[0])})` : null,
-          sText: stop !== null ? `Stop ${text(stop)} (${pct(stop)})` : null,
+          x0, x1, yE, yS, yT, long, selected: s.selected === POSITION, hover: s.hover === POSITION, st,
+          tText: tDist !== null ? stat('Target', tDist, riskAmt * (tDist / (sDist || tDist))) : null,
+          sText: sDist !== null ? stat('Stop', sDist, riskAmt) : null,
+          pnl: [`${closed ? 'Closed' : 'Open'} PnL: ${known ? ptext(pts) : '—'}, Qty: ${fmtNum(qty, qty >= 100 ? 0 : 3)}`, `Risk/reward ratio: ${rr === null ? '—' : fmtNum(rr, 2)}`],
+          up: pts >= 0,
+          path: at && xb !== null && yb !== null ? { xa: x0, xb: Math.max(x0, xb), yb } : null,
           extra: targets.slice(1).flatMap((t, i) => { const y = series.priceToCoordinate(t); return y === null ? [] : [{ y, text: `Target ${i + 2} ${text(t)}` }] }),
         }
         if (st.prices) {
@@ -282,7 +346,24 @@ export class DrawingsPrimitive implements ISeriesPrimitive<Time> {
     return out
   }
 
-  /** What is under the pointer (pane coordinates), for selecting and dragging. The topmost drawing wins, then horizontals, then the box. */
+  /** What is under the pointer on a copied TradingView drawing. */
+  private hitCopy(d: Drawing, project: PtFn, p: Px, W: number): Part | null {
+    const px = (a: Anchor) => project({ t: a.t, price: a.p })
+    if (d.kind === 'hline') { const y = this.series?.priceToCoordinate(d.p); return typeof y === 'number' && Math.abs(p.y - y) <= 5 ? 'hline' : null }
+    if (d.kind === 'trend') { const a = px(d.a), b = px(d.b); return a && b ? trendHit(p, a, b, ...extendSeg(a, b, styleOf(d).extend, W)) : null }
+    const pts = d.pts.map(px)
+    return pts.every((q): q is Px => q !== null) ? shapeHit(d.shape, toShape(d, false, styleOf(d)), pts, project, p.x, p.y, W, this.env.candles()) as Part | null : null
+  }
+
+  /** The candle range under the pointer, for a click to select; the selected one wins, then the newest. */
+  rangeAt(x: number, y: number): string | null {
+    const on = this.shapes.ranges.filter((r) => x >= r.x0 && x <= r.x1 && y >= r.y0 - 6 && y <= r.y1 + 6)
+    return (on.find((r) => r.selected) ?? on.at(-1))?.id ?? null
+  }
+
+  /** What is under the pointer (pane coordinates), for selecting and dragging. The topmost drawing wins, then horizontals,
+   * the copied TradingView drawings, the box, then the candle ranges: an edge, or the inside of the selected one (the
+   * chart pans from inside the others, which can fill it). */
   hit(x: number, y: number): Hit | null {
     const sh = (this.shapes = this.compute())
     const p = { x, y }
@@ -290,24 +371,33 @@ export class DrawingsPrimitive implements ISeriesPrimitive<Time> {
     for (const o of [...sh.items].reverse()) {
       if (o.id === 'draft') continue
       if (o.k === 'trend') {
-        if (Math.hypot(x - o.a.x, y - o.a.y) <= 8) return { id: o.id, part: 'a' }
-        if (Math.hypot(x - o.b.x, y - o.b.y) <= 8) return { id: o.id, part: 'b' }
-        if (segDist(p, o.l, o.r) <= 6) return { id: o.id, part: 'line' } // along the extension too
+        const part = trendHit(p, o.a, o.b, o.l, o.r)
+        if (part) return { id: o.id, part }
       } else if (sh.project) {
         const part = shapeHit(o.shape, o.like, o.pts, sh.project, x, y, W, this.env.candles())
         if (part) return { id: o.id, part: part as Part }
       }
     }
     for (const h of sh.hlines) if (Math.abs(y - h.y) <= 5) return { id: h.id, part: 'hline' }
+    if (sh.project && !draw.get().hidden) {
+      for (const d of [...this.env.copies()].reverse()) { const part = this.hitCopy(d, sh.project, p, W); if (part) return { id: d.id, part } }
+    }
     const b = sh.box
     if (b) {
       const inX = x >= b.x0 - 4 && x <= b.x1 + 4
       if (inX && b.yS !== null && Math.abs(y - b.yS) <= 5) return { id: POSITION, part: 'stop' }
       if (inX && b.yT !== null && Math.abs(y - b.yT) <= 5) return { id: POSITION, part: 'target' }
       if (Math.abs(x - b.x1) <= 6 && Math.abs(y - b.yE) <= 9) return { id: POSITION, part: 'right' }
+      if (Math.hypot(x - b.x0, y - b.yE) <= 8) return { id: POSITION, part: 'entry' }
       const ys = [b.yE, b.yS, b.yT].filter((v): v is number => v !== null)
       if (x >= b.x0 && x <= b.x1 && y >= Math.min(...ys) && y <= Math.max(...ys)) return { id: POSITION, part: 'body' }
     }
+    const ranges = sh.ranges.filter((r) => y >= r.y0 - 6 && y <= r.y1 + 6).sort((r, q) => Number(q.selected) - Number(r.selected)) // two can share an edge
+    for (const r of ranges) {
+      if (Math.abs(x - r.x1) <= 5) return { id: r.id, part: 'to' }
+      if (Math.abs(x - r.x0) <= 5) return { id: r.id, part: 'from' }
+    }
+    if (ranges[0]?.selected && x > ranges[0].x0 && x < ranges[0].x1) return { id: ranges[0].id, part: 'body' }
     return null
   }
 
@@ -321,19 +411,9 @@ export class DrawingsPrimitive implements ISeriesPrimitive<Time> {
       const base = () => { ctx.font = `12px ${pal.font}`; ctx.textBaseline = 'middle'; ctx.setLineDash([]); ctx.globalAlpha = 1 }
       base()
 
-      const pill = (text: string, cx: number, cy: number) => {
-        const w = ctx.measureText(text).width + 14, h = 20
-        ctx.fillStyle = pal.raised; ctx.strokeStyle = pal.lineStrong; ctx.lineWidth = 1
-        ctx.beginPath(); ctx.roundRect(cx - w / 2, cy - h / 2, w, h, 4); ctx.fill(); ctx.stroke()
-        ctx.fillStyle = pal.text1; ctx.textAlign = 'center'; ctx.fillText(text, cx, cy + 0.5)
-      }
       const dot = (p: Px) => {
         ctx.setLineDash([]); ctx.fillStyle = pal.bg; ctx.strokeStyle = pal.accent; ctx.lineWidth = 2
         ctx.beginPath(); ctx.arc(p.x, p.y, 5, 0, Math.PI * 2); ctx.fill(); ctx.stroke()
-      }
-      const square = (px: number, py: number, color: string) => {
-        ctx.fillStyle = pal.bg; ctx.strokeStyle = color; ctx.lineWidth = 2
-        ctx.beginPath(); ctx.rect(px - 4, py - 4, 8, 8); ctx.fill(); ctx.stroke()
       }
       const pen = (color: string, width: number, dash: Style['dash']) => {
         ctx.strokeStyle = color; ctx.lineWidth = width; ctx.setLineDash(DASH_PX[dash].map((v) => v * Math.max(1, width * 0.75)))
@@ -389,7 +469,8 @@ export class DrawingsPrimitive implements ISeriesPrimitive<Time> {
       }
       const across = (text: string, x0: number, x1: number, y: number, st: Style) => { // horizontal line or ray
         if (!text) return
-        const x = st.hAlign === 'left' ? x0 + 6 : st.hAlign === 'right' ? x1 - 6 : (x0 + x1) / 2
+        const L = Math.max(x0, 0), R = Math.min(x1, W) // a ray starting off screen: its text still sits on the part shown
+        const x = st.hAlign === 'left' ? L + 6 : st.hAlign === 'right' ? R - 6 : (L + R) / 2
         if (st.vAlign === 'middle') knock(text.split('\n'), x, y, st.hAlign, st) // never struck through by its line
         block(text.split('\n'), x, y + (st.vAlign === 'top' ? -4 : st.vAlign === 'bottom' ? 4 : 0), st.hAlign, st.vAlign, st, st.textColor)
       }
@@ -461,7 +542,10 @@ export class DrawingsPrimitive implements ISeriesPrimitive<Time> {
             if (o.text) { // Top and Bottom sit outside the box, Inside (middle) in it; at the box's own corners even when it is extended
               const L = Math.min(a.x, b.x), R = Math.max(a.x, b.x)
               const tx = st.hAlign === 'left' ? L + 6 : st.hAlign === 'right' ? R - 6 : (L + R) / 2
-              block(o.text.split('\n'), tx, st.vAlign === 'top' ? y0 - 4 : st.vAlign === 'bottom' ? y1 + 4 : (y0 + y1) / 2, st.hAlign, st.vAlign, st, st.textColor)
+              const lines = o.text.split('\n')
+              ctx.font = fontOf(st)
+              const wide = Math.max(...lines.map((t) => ctx.measureText(t).width)) // on a box partly off screen, the text stays on the part that shows
+              block(lines, fitX(tx, st.hAlign, wide, x0, x1, W), st.vAlign === 'top' ? y0 - 4 : st.vAlign === 'bottom' ? y1 + 4 : (y0 + y1) / 2, st.hAlign, st.vAlign, st, st.textColor)
             }
           }
           if ((o.shape === 'ray' || o.shape === 'channel') && a && b) along(o.text, a, b, st)
@@ -475,35 +559,54 @@ export class DrawingsPrimitive implements ISeriesPrimitive<Time> {
       const b = sh.box
       if (b) {
         const w = b.x1 - b.x0, st = b.st
-        const zone = (y: number | null, color: string) => {
-          if (y === null) return
-          ctx.fillStyle = color
-          ctx.fillRect(b.x0, Math.min(b.yE, y), w, Math.abs(y - b.yE))
-          ctx.strokeStyle = withAlpha(color, 1); ctx.lineWidth = 1
-          ctx.beginPath(); ctx.moveTo(b.x0, y); ctx.lineTo(b.x1, y); ctx.stroke()
-        }
-        zone(b.yT, st.targetColor)
-        zone(b.yS, st.stopColor)
-        ctx.strokeStyle = st.color; ctx.lineWidth = st.width
-        ctx.beginPath(); ctx.moveTo(b.x0, b.yE); ctx.lineTo(b.x1, b.yE); ctx.stroke()
-        ctx.setLineDash([4, 3]); ctx.strokeStyle = withAlpha(st.targetColor, 1); ctx.lineWidth = 1
+        const solid = (c: string) => withAlpha(c, 1)
+        paintPosition(ctx, b)
+        ctx.setLineDash([4, 3]); ctx.strokeStyle = solid(st.targetColor); ctx.lineWidth = 1
         for (const e of b.extra) { ctx.beginPath(); ctx.moveTo(b.x0, e.y); ctx.lineTo(b.x1, e.y); ctx.stroke() }
         ctx.setLineDash([])
-        ctx.font = fontOf({ ...st, bold: false, italic: false }); ctx.fillStyle = st.textColor; ctx.textAlign = 'left'
-        if (!st.compact || b.selected || st.statsAlways) {
-          if (b.tText && b.yT !== null && Math.abs(b.yT - b.yE) > 28) ctx.fillText(b.tText, b.x0 + 8, b.yT + (b.yT < b.yE ? 11 : -11))
-          if (b.sText && b.yS !== null && Math.abs(b.yS - b.yE) > 28) ctx.fillText(b.sText, b.x0 + 8, b.yS + (b.yS < b.yE ? 11 : -11))
-          for (const e of b.extra) ctx.fillText(e.text, b.x0 + 8, e.y - 9)
+        const show = b.hover || b.selected || st.statsAlways
+        if (show) {
+          ctx.font = `12px ${TV_FONT}`; ctx.textBaseline = 'middle'; ctx.textAlign = 'center'
+          // a filled pill with white text; `ring` adds TradingView's white border (the PnL pill)
+          const tag = (lines: string[], cx: number, edgeY: number, above: boolean, fill: string, ring = false) => {
+            const lh = 16, h = lines.length * lh + 10, wd = Math.max(...lines.map((t) => ctx.measureText(t).width)) + 18
+            const top = above ? edgeY - h : edgeY
+            // on the box's visible part while it fits there, and never past the pane's edges
+            cx = fitX(fitX(cx, 'center', wd, b.x0, b.x1, W), 'center', wd, 0, W, W)
+            ctx.fillStyle = fill; ctx.beginPath(); ctx.roundRect(cx - wd / 2, top, wd, h, 6); ctx.fill()
+            if (ring) { ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.5; ctx.stroke() }
+            ctx.fillStyle = '#ffffff'; lines.forEach((t, i) => ctx.fillText(t, cx, top + 5 + lh * (i + 0.5)))
+          }
+          const cx = b.x0 + w / 2
+          for (const e of b.extra) { ctx.fillStyle = st.textColor; ctx.textAlign = 'left'; ctx.fillText(e.text, b.x0 + 8, e.y - 9); ctx.textAlign = 'center' }
+          if (b.tText && b.yT !== null) tag([b.tText], cx, b.yT < b.yE ? b.yT - 8 : b.yT + 8, b.yT < b.yE, solid(st.targetColor))
+          if (b.sText && b.yS !== null) tag([b.sText], cx, b.yS < b.yE ? b.yS - 8 : b.yS + 8, b.yS < b.yE, solid(st.stopColor))
+          // the PnL pill sits on the target side, just off the entry line
+          const tUp = b.yT !== null ? b.yT < b.yE : b.long
+          tag(b.pnl, cx, tUp ? b.yE - 26 : b.yE + 26, tUp, solid(b.up ? st.targetColor : st.stopColor), true)
+          // handles: squares at the target's and stop's left ends and the right edge, a circle at the entry's left end
+          const hs = (px: number, py: number) => {
+            ctx.fillStyle = pal.bg; ctx.strokeStyle = HANDLE; ctx.lineWidth = 1.5
+            ctx.beginPath(); ctx.roundRect(px - 6, py - 6, 12, 12, 3); ctx.fill(); ctx.stroke()
+          }
+          if (b.yT !== null) hs(b.x0, b.yT)
+          if (b.yS !== null) hs(b.x0, b.yS)
+          hs(b.x1, b.yE)
+          ctx.fillStyle = pal.bg; ctx.strokeStyle = HANDLE; ctx.lineWidth = 1.5
+          ctx.beginPath(); ctx.arc(b.x0, b.yE, 6, 0, Math.PI * 2); ctx.fill(); ctx.stroke()
         }
-        ctx.font = `12px ${pal.font}`
-        pill(b.rr === null ? 'R:R —' : `R:R ${fmtNum(b.rr, 2)}`, b.x0 + w / 2, b.yE)
-        if (b.selected) {
-          square(b.x1, b.yE, pal.accent)
-          if (b.yS !== null) square(b.x1, b.yS, pal.down)
-          if (b.yT !== null) square(b.x1, b.yT, pal.up)
-        }
+        base()
       }
 
+      for (const r of sh.ranges) { // its outline while hovered or selected, with a handle on each side edge when selected
+        if (!r.selected && !r.hover) continue
+        const w = r.x1 - r.x0, h = Math.max(1, r.y1 - r.y0)
+        if (r.selected) { ctx.fillStyle = withAlpha(pal.accent, 0.07); ctx.fillRect(r.x0, r.y0, w, h) }
+        ctx.strokeStyle = withAlpha(pal.accent, r.selected ? 1 : 0.5); ctx.lineWidth = 1
+        ctx.strokeRect(r.x0, r.y0, w, h)
+        if (r.selected) { dot({ x: r.x0, y: r.y0 + h / 2 }); dot({ x: r.x1, y: r.y0 + h / 2 }) }
+        base()
+      }
       if (sh.range) {
         const { x0, x1 } = sh.range
         ctx.fillStyle = withAlpha(pal.accent, 0.14); ctx.fillRect(x0, 0, x1 - x0, mediaSize.height)

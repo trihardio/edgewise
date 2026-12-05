@@ -1,0 +1,74 @@
+/* World (WorldView.tsx): the map fills the window; the title strip, the list on the left and the card on the right
+   float over it inside the centred column, as on the map screens of Rassam's references. Only those take the
+   pointer: everywhere else the map is dragged. */
+.world { position: relative; height: 100%; overflow: hidden; background: var(--chrome); }
+.world-map { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: none; }
+.world-map:active { cursor: grabbing; }
+.world-page { position: relative; pointer-events: none; }
+.world-page > .pagebar, .world-list, .world-card, .world-foot > * {
+  pointer-events: auto; background: color-mix(in srgb, var(--chrome) 86%, transparent); backdrop-filter: blur(10px);
+  border: 1px solid var(--line-strong);
+}
+.world-page > .pagebar { margin-top: var(--s2); padding-inline: var(--s4); }
+.world-body { position: relative; min-height: 0; }
+
+.world-list { position: absolute; left: 0; top: var(--s2); bottom: 46px; width: 340px; display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; }
+.world-list > [role='tablist'] { padding-inline: var(--s2); border-bottom: 1px solid var(--line-strong); }
+.world-list > [role='tablist'] > [role='tab'] { flex: 1; }
+.world-pick { display: flex; align-items: center; gap: var(--s3); padding: var(--s2) var(--s3); }
+.world-pick > :first-child { flex: 1; min-width: 0; }
+.world-scale { flex: none; width: 64px; height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--data-2), var(--data)); }
+.world-scale[data-diverge] { background: linear-gradient(90deg, var(--down), color-mix(in srgb, var(--text-2) 30%, transparent), var(--up)); }
+.world-rows { min-height: 0; overflow-y: auto; }
+.world-rows .table th { background: var(--chrome); }
+.world-rows tbody tr { cursor: pointer; }
+.world-rows tbody tr[aria-selected='true'] { box-shadow: inset 2px 0 0 var(--data); }
+.world-title { max-width: 150px; overflow: hidden; text-overflow: ellipsis; }
+.world-none, .world-src { padding: var(--s2) var(--s3); font-size: var(--text-xs); line-height: 1.45; }
+.world-src { border-top: 1px solid var(--line); }
+.world-impact { display: inline-block; width: 7px; height: 7px; margin-right: 7px; border-radius: 50%; border: 1.5px solid var(--faint); }
+.world-impact[data-impact='High'] { background: var(--text-1); border-color: var(--text-1); }
+.world-impact[data-impact='Medium'] { border-color: var(--text-1); }
+
+.world-card { position: absolute; right: 0; top: var(--s2); width: 340px; max-height: calc(100% - 54px); overflow-y: auto; padding: var(--s3) var(--s4) var(--s4); transform-origin: top right; }
+.world-card-in { display: grid; gap: var(--s3); align-content: start; } /* keyed on the pick: choosing another economy fades the new figures in */
+.world-card-in > header { position: relative; display: grid; gap: 2px; font-size: var(--text-sm); }
+.world-card h2 { font-size: 22px; font-weight: 600; letter-spacing: -0.02em; }
+.world-card h3 { font-size: 13px; font-weight: 600; padding-top: var(--s2); border-top: 1px solid var(--line-strong); }
+.world-x { position: absolute; right: -6px; top: -4px; width: 28px; height: 28px; display: grid; place-items: center; border-radius: var(--radius); color: var(--mute); transition: background var(--fast) var(--ease), color var(--fast) var(--ease), transform 120ms var(--ease); }
+.world-x:hover { background: var(--hover); color: var(--text-1); }
+.world-x:active { transform: var(--press); }
+.world-big { display: flex; align-items: baseline; gap: var(--s3); padding-block: var(--s2); border-block: 1px solid var(--line-strong); }
+.world-big b { font: 400 40px / 1 var(--font-num); letter-spacing: -0.03em; color: var(--data); }
+.world-big b.up { color: var(--up); }
+.world-big b.dn { color: var(--down); }
+.world-big span { font-size: var(--text-sm); line-height: 1.35; }
+.world-years { display: grid; gap: 4px; }
+.world-years svg { display: block; width: 100%; height: 56px; }
+.world-years rect { fill: var(--glow); opacity: 0.85; }
+.world-years rect.neg { fill: var(--down); }
+.world-years figcaption { display: flex; justify-content: space-between; font-size: var(--text-xs); }
+.world-years-head { display: flex; justify-content: space-between; align-items: baseline; font-size: var(--text-sm); color: var(--mute); }
+.world-years-head b { color: var(--text-1); font-weight: 500; }
+.world-card h3 small { font-weight: 400; margin-left: 6px; }
+/* the index over six horizons: three across, the move coloured */
+.world-perf { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.world-perf > div { display: grid; gap: 2px; padding: 6px 8px; background: color-mix(in srgb, var(--chrome) 92%, transparent); }
+.world-perf dt { font-size: var(--text-xs); color: var(--mute); }
+.world-perf dd { font-size: var(--text); font-weight: 500; }
+.world-words { line-height: 1.5; color: var(--text-2); }
+.world-kv { display: grid; gap: 1px; }
+.world-kv > div { display: flex; justify-content: space-between; gap: var(--s3); padding: 5px 0; border-bottom: 1px solid var(--line); font-size: var(--text-sm); }
+.world-kv dt { color: var(--mute); }
+.world-kv small { color: var(--faint); }
+.world-events { list-style: none; padding: 0; display: grid; gap: 6px; font-size: var(--text-sm); }
+.world-events li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: baseline; gap: 2px; }
+.world-events li > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.world-events time { margin-left: var(--s3); font-size: var(--text-xs); }
+.world-card-in > p { font-size: var(--text-sm); }
+
+.world-foot { position: absolute; left: 352px; right: 0; bottom: var(--s2); display: flex; align-items: center; justify-content: space-between; gap: var(--s3); pointer-events: none; font-size: var(--text-xs); color: var(--text-2); }
+.world-foot > span { display: inline-flex; align-items: center; gap: 6px; padding: 5px 9px; }
+.world-foot > .world-zoom { padding: 3px; gap: 3px; }
+.world-foot .info-btn { width: 18px; height: 18px; }
+.world-body > .notice { position: absolute; left: 352px; top: var(--s2); pointer-events: auto; background: var(--raised); border: 1px solid var(--line-strong); }

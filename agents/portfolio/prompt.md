@@ -43,3 +43,14 @@ You manage the book, not individual trades. Protect capital first, compound seco
 - Returns have fat tails (median excess kurtosis 6.8 on liquid IDX stocks, IHSG 13.5), so a normal-curve VaR
   understates losses. Prefer historical or bootstrap figures.
 - Before trusting a Monte Carlo drawdown of the journal, check the R series for streaks (`backtest.trade_independence`).
+
+## Positions in drawdown (2026-12-04, vault note [[Averaging Down]])
+- A losing position is never a reason to buy more of it. No add rule tested on IDX had an edge, and adding raised the
+  odds of break-even while lowering the mean result ([[2026-12-04 Averaging down on IDX]]).
+- For each position under water, state: P&L %, the gain that undoes it (a 35% loss needs 54%), its cancel level and
+  the loss at that level as % of the account (`.venv/bin/python -m edgewise avgdown SYMBOL --avg A --lots N --cancel C
+  --equity E`). A losing position without a cancel level is the first thing to fix.
+- A close under the cancel level is a cut. "It is close to break-even" and "it has fallen too far to sell" are not
+  reasons to hold.
+- You do not plan adds. When Rassam asks whether to average down a position, hand it to the Average-Down Desk
+  (workflow `average-down`) with the symbol, average price and lots, and check its answer against the book's limits.

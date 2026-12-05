@@ -74,6 +74,8 @@ Rule from Rassam: **free data only. A figure that is paid-only gets a free subst
 | Crypto | L2 snapshot | Binance Spot REST `GET /api/v3/depth`, security type NONE (no key), limit up to 7,500 | Free | 2026-11-27 |
 | Crypto | L2 stream | Binance Spot websocket `<symbol>@depth<5/10/20>[@100ms]` and diff stream `<symbol>@depth[@100ms]`, base `wss://stream.binance.com` or market-data-only `wss://data-stream.binance.vision` | Free, no key | 2026-11-27 |
 | Crypto | Tape with side | Binance `<symbol>@aggTrade`, real time; field `m` = buyer is the maker (so `m=true` is a taker sell). REST `GET /api/v3/aggTrades`. | Free | 2026-11-27 |
+| Crypto | L1 stream, in use | Binance Spot `<symbol>@kline_<tf>` (chart candle, about every 2 s) and combined `/stream?streams=<a>@miniTicker/<b>@miniTicker` (watchlist last price, about 1 s), base `wss://stream.binance.com:9443`. Edgewise UI reads both (D-099). | Free, no key | 2026-11-28 |
+| Crypto | Perp streams | Binance USDT-M futures market streams answer only under `wss://fstream.binance.com/market/ws/...` and `/market/stream?streams=...`. Measured: the old `/ws` path opens and sends nothing; `/stream` closes with code 1005. Kline about every 250 ms. | Free, no key | 2026-11-28 |
 | Crypto | L2, batched | Coinbase Exchange websocket `level2_batch` (every 50 ms) | Free, no authentication | 2026-11-27 |
 | Crypto | L3 / full | Coinbase Exchange `full` and `level3` channels, and plain `level2` | **Authentication required** (not anonymous). API key needed. Whether a read-only key is enough: not checked (unverified). | 2026-11-27 |
 | US stocks | L1, delayed | yfinance (Yahoo), already used by Edgewise | Free; the project says Yahoo's API is personal use only. Unofficial, can break. | 2026-11-27 |
@@ -134,6 +136,7 @@ IEX delayed or IEX-only.
 - Built: a Delta Flow Profile chart indicator (`ui/src/chart/deltaflow.ts`, per the [[Delta Flow Profile]] note). How it
   splits volume for each market was not re-read for this note.
 - None of the time-series test functions in [[Time-Series Tests for Trading]] need depth data.
+- Built 2026-12-05: Quant > Models > Order flow reads Binance's free depth20@100ms and aggTrade sockets in the browser (spot and USDT-M futures): trade tape, price ladder, top-10 imbalance, book changes inferred by diffing snapshots against the trades between them, and a depth heat map. Nothing is stored. Rules, parameters and a 20 s measurement are in [[Order flow and market microstructure]]. Still no order ids, so still not Level 3.
 - Bots: this note is context for the screener, research and strategy-lab bots (what data a feature may use). Wiring to
   be done by the other session.
 

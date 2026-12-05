@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -24,7 +24,9 @@ def _fmt(v: Any) -> str:
 ROWS = [("trades", "Trades"), ("win_rate_pct", "Win rate %"), ("avg_win_r", "Avg win (R)"),
         ("avg_loss_r", "Avg loss (R)"), ("expectancy_r", "Expectancy (R)"), ("profit_factor", "Profit factor"),
         ("return_pct", "Return %"), ("cagr_pct", "CAGR %"), ("max_drawdown_pct", "Max drawdown %"),
-        ("sharpe", "Sharpe"), ("sortino", "Sortino"), ("exposure_pct", "Exposure %"),
+        ("sharpe", "Sharpe"), ("sortino", "Sortino"), ("var95_pct", "VaR 95%, one bar %"),
+        ("es975_pct", "Expected shortfall 97.5%, one bar %"), ("max_underwater_days", "Longest time under water (days)"),
+        ("tail5_r", "Worst 5% of trades, mean (R)"), ("exposure_pct", "Exposure %"),
         ("avg_bars_held", "Avg bars held"), ("longest_losing_streak", "Longest losing streak")]
 
 
@@ -64,8 +66,8 @@ def _orders_lines(spec: Any, res: Any) -> list[str]:
 def write(run: dict[str, Any]) -> dict[str, str]:
     """`run` is the dict built by edgewise.cli.backtest (spec, symbol, stats, gates, verdict, result…)."""
     spec, res = run["spec"], run["result"]
-    date = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-    stamp = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
+    date = datetime.now(UTC).strftime("%Y-%m-%d")
+    stamp = datetime.now(UTC).strftime("%Y%m%d-%H%M%S")
     sym_safe = run["symbol"].replace(":", "-").replace("/", "")
     title = f"{date} {spec.name} {sym_safe} {spec.timeframe}"
     VAULT_BT.mkdir(parents=True, exist_ok=True)
@@ -103,9 +105,9 @@ def write(run: dict[str, Any]) -> dict[str, str]:
         f"timeframe: {spec.timeframe}", f"period: {run['period']}", f"engine: {run['engine']}",
         f"verdict: {run['verdict']}", "tags: [backtest]", "source: edgewise", f"updated: {date}", "---",
         f"# {title}", "",
-        f"**Verdict: {run['verdict'].upper()}** · spec `{spec.path.relative_to(ROOT) if spec.path else ''}` · "
-        f"costs: buy {res.costs.buy_fee_pct}% / sell {res.costs.sell_fee_pct}% / slippage "
-        f"{res.costs.slippage_bps} bps · lot {res.costs.lot_size or 'fractional'}", "",
+        (f"**Verdict: {run['verdict'].upper()}** · spec `{spec.path.relative_to(ROOT) if spec.path else ''}` · "
+         f"costs: buy {res.costs.buy_fee_pct}% / sell {res.costs.sell_fee_pct}% / slippage "
+         f"{res.costs.slippage_bps} bps · lot {res.costs.lot_size or 'fractional'}"), "",
     ]
     if chart_rel:
         lines += [f"![[{chart_rel}]]", ""]

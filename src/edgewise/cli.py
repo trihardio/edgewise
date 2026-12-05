@@ -21,7 +21,7 @@ import json
 import re
 import shutil
 import sys
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -40,7 +40,7 @@ def _print_table(rows: dict[str, dict]) -> None:
         vals = []
         for k in keys:
             v = s.get(k)
-            vals.append(f"{v:>15.2f}" if isinstance(v, float) and v != float("inf") else f"{str(v):>15}")
+            vals.append(f"{v:>15.2f}" if isinstance(v, float) and v != float("inf") else f"{v!s:>15}")
         print(f"{label:16}" + "".join(vals))
 
 
@@ -55,7 +55,7 @@ def cmd_new_strategy(a: argparse.Namespace) -> int:
     tpl = (ROOT / "strategies" / "_template.yaml").read_text(encoding="utf-8")
     ydst.write_text(tpl.replace("__NAME__", name), encoding="utf-8")
     if not ndst.exists():
-        today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+        today = datetime.now(UTC).strftime("%Y-%m-%d")
         note = (ROOT / "vault" / "_templates" / "Strategy.md").read_text(encoding="utf-8")
         note = note.replace("{{title}}", name).replace("{{date}}", today)
         note = note.replace("code:               # src/edgewise/strategies/<family>/<name>.py",
@@ -112,6 +112,34 @@ def cmd_backtest(a: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_crypto_brief(a: argparse.Namespace) -> int:
+    """The crypto brief up to the last 1h close, with the forecast for the next 4 hours (free data, no AI)."""
+    from edgewise.brief import crypto
+
+    try:
+        b = crypto.build(live=not a.closed)
+    except Exception as e:  # noqa: BLE001 - network and provider errors: say it, keep the saved briefs
+        print(f"crypto-brief: {e}", file=sys.stderr)
+        return 1
+    print(f"{b['key']} ({'up to the last 1h close' if b['live'] else 'closed daily candles'}): {b['headline']}")
+    for name, side in ((b["forecast"] or {}).get("sides") or {}).items():
+        print(f"\n{name.upper()} next hours (80% range, % from the last close):")
+        for r in side["hours"]:
+            lo, hi = r["close"]
+            print(f"  {r['h']}h: {r['p_up']:.0%} chance of a higher close, {r['call'] or 'no clear lean'}; close {lo:+.2f}% to {hi:+.2f}%")
+    for name in ("btc", "alts"):
+        s = b[name]
+        print(f"\n{name.upper()}: {s['verdict'] or 'not enough data'}"
+              f"{', leaning ' + s['lean'] if s['lean'] else ''} (net {s['net']:+d} of {s['groups_voting']} groups)")
+        for g in s["groups"]:
+            print(f"  {g['label']}: {g['vote'] or 'no data'}")
+            for c in g["checks"]:
+                print(f"    {c['label']}: {c['vote'] or 'no data'} · {c['value']}")
+    for e in b["errors"]:
+        print(f"missing: {e}", file=sys.stderr)
+    return 0
+
+
 def cmd_breadth(a: argparse.Namespace) -> int:
     """Rebuild the market-breadth table the DSL function `breadth(n)` reads (free daily bars, no AI, about 2 minutes)."""
     from edgewise.data import breadth
@@ -130,6 +158,15 @@ def cmd_pumps(a: argparse.Namespace) -> int:
     """List likely pump-and-dumps from the IDX Brief's cached daily bars and save them for the pump reviewer."""
     from edgewise.backtest import pumps
 
+    if a.market == "crypto":  # the live fast movers on USDT perps, staged by the 2026-11-28 event study
+        out = pumps.crypto_movers(a.venue, a.top)
+        pumps.MOVERS_CANDIDATES.parent.mkdir(parents=True, exist_ok=True)
+        pumps.MOVERS_CANDIDATES.write_text(json.dumps(out, indent=1), encoding="utf-8")
+        print(f"{len(out['rows'])} movers on {a.venue} at {out['as_of']} → "
+              f"{pumps.MOVERS_CANDIDATES.relative_to(pumps.ROOT)}\n{out['rules']}")
+        for r in out["rows"]:
+            print(f"{r['symbol']:<22} {r['stage']:<9} {r['bias'] or '-':<5} {r['why']}")
+        return 0
     try:
         rows = pumps.scan(a.days, a.top)
     except OSError as e:
@@ -151,7 +188,7 @@ def cmd_batch(a: argparse.Namespace) -> int:
 
     try:
         universe, label = batch.resolve_universe(None if a.symbols else a.universe, a.symbols or None)
-        job_id = batch.start_job(load_spec(a.spec), a.mode, universe, label, a.start, a.oos, a.filter)
+        job_id = batch.start_job(load_spec(a.spec), a.mode, universe, label, a.start, a.oos_from or a.oos, a.filter, a.end)
     except batch.BatchInputError as e:
         print(f"batch: {e}")
         return 2
@@ -253,6 +290,35 @@ def cmd_fundamentals(a: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_onchain(a: argparse.Namespace) -> int:
+    from edgewise.data import onchain
+    from edgewise.data.onchain import labels
+
+    if a.what == "labels":
+        print(json.dumps(labels.fetch(), indent=1))
+        return 0
+    run = {"transfers": lambda: onchain.transfers(a.asset, a.hours), "flows": lambda: onchain.exchange_flows(a.asset or "BTC", a.hours),
+           "smart": lambda: onchain.smart_money(a.asset), "stables": onchain.stablecoins,
+           "crowd": lambda: onchain.positioning([a.asset.upper()] if a.asset else None)}[a.what]
+    print(json.dumps(run(), indent=1, default=str))
+    return 0
+
+
+def cmd_lse(a: argparse.Namespace) -> int:
+    from edgewise.data import lse
+
+    return lse.main(a.args)
+
+
+def cmd_company_docs(a: argparse.Namespace) -> int:
+    from edgewise.research import company_docs
+    docs = list(company_docs.read(a.symbol, fresh=a.fresh))
+    read_at = (docs[0].get("cached") if docs else None) or "now"
+    print(json.dumps(company_docs.summary({"symbol": a.symbol.upper(), "read_at": read_at, "docs": docs}),
+                     indent=1, ensure_ascii=False))
+    return 0
+
+
 def cmd_sectors(a: argparse.Namespace) -> int:
     """IDX sector weights, contributions to the market return, variance shares and breadth (no AI)."""
     from edgewise.core.jsonsafe import sanitize
@@ -298,6 +364,88 @@ def cmd_stock(a: argparse.Namespace) -> int:
         if out.get("actions"):
             out["actions"]["history"] = out["actions"]["history"][:25]
     print(json.dumps({"file": str(path), **out}, ensure_ascii=False, indent=1))
+    return 0
+
+
+def cmd_avgdown(a: argparse.Namespace) -> int:
+    """Average-down maths for one losing long: the position, each stage of the add plan, the checks and the move on the
+    last closed daily bar (free data, no AI; advice only, nothing is ordered)."""
+    import warnings
+
+    from edgewise.portfolio import average_down as ad
+    from edgewise.portfolio import risk
+
+    warnings.simplefilter("ignore")  # yfinance's pandas notes would bury the JSON a bot reads
+    symbol = a.symbol if ":" in a.symbol else f"IDX:{a.symbol}"
+    try:
+        lot = float((risk._config()[0].get(risk.market_of(symbol)) or {}).get("lot_size", 0) or 1)
+        out = ad.build(symbol, a.avg, a.shares or a.lots * lot, cancel=a.cancel, stages=[ad.parse_stage(s) for s in a.stages],
+                       targets=a.targets, filled=a.filled, added=a.added, budget=a.budget, equity=a.equity,
+                       hit_rate=a.hit_rate, index_gate=a.gate)
+        if a.save:
+            out["saved"] = ad.save({"symbol": symbol, "avg": a.avg, "shares": out["position"]["shares"], "cancel": a.cancel,
+                                    "stages": a.stages, "targets": a.targets, "filled": a.filled, "bar_date": out["bar"]["date"],
+                                    "move": out["move"]})
+    except Exception as e:  # noqa: BLE001 - a CLI prints the reason and exits non-zero
+        print(f"error: {e}", file=sys.stderr)
+        return 1
+    print(json.dumps(out, ensure_ascii=False, indent=1))
+    return 0
+
+
+def cmd_coin(a: argparse.Namespace) -> int:
+    """Coin analysis for one Binance or Bybit coin: the JSON behind the Brief's Coin analysis tab (free data, no AI)."""
+    import warnings
+
+    from edgewise.research import coin
+
+    warnings.simplefilter("ignore")
+    try:
+        path = coin.write(a.symbol if ":" in a.symbol else f"BINANCE:{a.symbol}")
+    except Exception as e:  # noqa: BLE001 - a CLI prints the reason and exits non-zero
+        print(f"error: {e}", file=sys.stderr)
+        return 1
+    out = json.loads(path.read_text(encoding="utf-8"))
+    if not a.full and out.get("pack"):  # the bots read this: drop the long series, keep every figure a report cites
+        out["pack"] = {k: out["pack"].get(k) for k in ("as_of", "price", "levels", "verdict", "scenarios", "notes")}
+    print(json.dumps({"file": str(path), **out}, ensure_ascii=False, indent=1))
+    return 0
+
+
+def cmd_concepts(a: argparse.Namespace) -> int:
+    """Strategies against the concept library: what each uses, and what the vault measured for it (no AI)."""
+    from edgewise.research import concepts
+
+    if a.link:
+        done = concepts.link_notes(datetime.now().strftime("%Y-%m-%d"))
+        print(f"linked {len(done)} strategy notes" + (": " + ", ".join(done) if done else ""))
+        return 0
+    rows = concepts.audit()
+    live = [r for r in rows if r["status"] not in ("rejected", "retired", "idea")]
+    for r in rows:
+        dead = r["status"] in ("rejected", "retired")
+        for c in r["conflicts"]:  # a failed idea inside a strategy already retired is the record, not a problem
+            if dead and a.check:
+                continue
+            print(f"[{'INFO' if dead else 'WARNING'}] {r['spec']} ({r['status']}, grade {r['grade']}): uses {c['name']}, "
+                  f"measured as failing in {r['market']}: \"{c['quote']}\" (vault: {c['source']})")
+        if not r["has_note"] and not dead:
+            print(f"[WARNING] {r['spec']}: no vault note (spec_note)")
+        if r["unlinked"] and not a.check:
+            print(f"[INFO] {r['spec']}: note does not link {', '.join(r['unlinked'])} (python -m edgewise concepts --link)")
+    print(f"{len(rows)} strategies · {len(live)} live · {sum(bool(r['conflicts']) for r in live)} live with a failed concept · "
+          f"{sum(bool(r['unlinked']) for r in rows)} notes missing concept links")
+    return 0
+
+
+def cmd_avgdown_review(a: argparse.Namespace) -> int:
+    """Every plan saved with `avgdown --save`, replayed on the closed bars since (free data, no AI)."""
+    import warnings
+
+    from edgewise.portfolio import average_down as ad
+
+    warnings.simplefilter("ignore")
+    print(json.dumps(ad.review(), ensure_ascii=False, indent=1))
     return 0
 
 
@@ -447,13 +595,20 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("--min-trades", type=int, default=30)
     s.set_defaults(fn=cmd_improve)
 
+    s = sub.add_parser("crypto-brief", help="no AI: is Bitcoin bull or bear, and are alts, and the next 4 hours (saves a crypto brief)")
+    s.add_argument("--closed", action="store_true", help="closed candles only, as the daily brief does (rewrites today's)")
+    s.set_defaults(fn=cmd_crypto_brief)
+
     s = sub.add_parser("breadth", help="no AI: rebuild the market-breadth table for the DSL function breadth(n)")
     s.add_argument("--market", choices=["idx"], default="idx")
     s.set_defaults(fn=cmd_breadth)
 
-    s = sub.add_parser("pumps", help="no AI: the IDX stocks the pump rule flags most (input for the pump reviewer bot)")
+    s = sub.add_parser("pumps", help="no AI: the IDX stocks the pump rule flags most, or with --market crypto the live "
+                                     "fast movers on USDT perps (input for the pump reviewer bot)")
     s.add_argument("--days", type=int, default=120)
     s.add_argument("--top", type=int, default=30)
+    s.add_argument("--market", choices=["idx", "crypto"], default="idx")  # crypto: live movers on USDT perps
+    s.add_argument("--venue", choices=["all", "binance", "bybit"], default="all")
     s.set_defaults(fn=cmd_pumps)
 
     s = sub.add_parser("batch", help="one strategy over many IDX or NASDAQ stocks (a universe or --symbols)")
@@ -464,7 +619,9 @@ def main(argv: list[str] | None = None) -> int:
                    help="clean: skip cheap, illiquid, suspended and pumped bars and reviewed pump-and-dumps (default)")
     s.add_argument("--symbols", nargs="*", help="IDX:BBRI IDX:TLKM or NASDAQ:AAPL … (one market, max 60); wins over --universe")
     s.add_argument("--start")
+    s.add_argument("--end", help="YYYY-MM-DD, exclusive: a fixed window, cached on disk so reruns skip Yahoo")
     s.add_argument("--oos", type=float, default=0.3)
+    s.add_argument("--oos-from", help="YYYY-MM-DD: every trade entered from this date is out of sample (wins over --oos)")
     s.set_defaults(fn=cmd_batch)
 
     s = sub.add_parser("demo")
@@ -488,6 +645,12 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("symbol")
     s.set_defaults(fn=cmd_fundamentals)
 
+    s = sub.add_parser("company-docs", help="the company's own website (IDX), or its latest 10-K and website (US): lines on "
+                                            "revenue, profit, debt, risk... marked by word rules (no AI)")
+    s.add_argument("symbol", help="IDX:BUMI or NASDAQ:AAPL")
+    s.add_argument("--fresh", action="store_true", help="read again instead of the copy under 3 days old")
+    s.set_defaults(fn=cmd_company_docs)
+
     s = sub.add_parser("sectors", help="IDX sector contribution to the market: weights, contributions, variance shares, breadth (no AI)")
     s.set_defaults(fn=cmd_sectors)
     s = sub.add_parser("range", help="next session's high-low range forecast (out of sample, no AI); with --equity, "
@@ -504,10 +667,55 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("symbol", help="IDX code, e.g. BBRI or IDX:BBRI")
     s.add_argument("--full", action="store_true", help="print every series (long)")
     s.set_defaults(fn=cmd_stock)
+    s = sub.add_parser("avgdown", help="average-down maths for a losing long: break-even, staged adds in lots, loss at the "
+                                       "cancel level, checks against config/risk.yaml and the move (no AI, advice only)")
+    s.add_argument("symbol", help="IDX code or a full symbol, e.g. BBNI or NASDAQ:AAPL")
+    s.add_argument("--avg", type=float, required=True, help="average price of the position as it stands")
+    g = s.add_mutually_exclusive_group(required=True)
+    g.add_argument("--lots", type=float, help="size in lots (IDX: 100 shares)")
+    g.add_argument("--shares", type=float, help="size in shares or coins")
+    s.add_argument("--cancel", type=float, help="a daily close under this level ends the plan")
+    s.add_argument("--stages", nargs="*", default=[], metavar="PCT@LEVEL",
+                   help="20@3000 = 20%% of the add budget on a close above 3000; 30@3200x2 = the next close must hold it; "
+                        "20@3500-3720 = a retest of that zone; /3050 at the end raises the cancel level once the stage is bought")
+    s.add_argument("--targets", nargs="*", type=float, default=[], help="prices where an add is sold")
+    s.add_argument("--filled", type=int, default=0, help="stages already bought")
+    s.add_argument("--added", type=float, default=0.0, help="money already added under this plan")
+    s.add_argument("--budget", type=float, help="add budget, if lower than the first purchase value")
+    s.add_argument("--equity", type=float, help="account equity; turns on the risk-per-trade and position-size checks")
+    s.add_argument("--hit-rate", type=float, help="measured share of such adds that reach their target (0-1); adds expectancy and half Kelly")
+    s.add_argument("--gate", type=float, help="IDX only: the composite must close at or above this level")
+    s.add_argument("--save", action="store_true", help="keep the plan in data/portfolio/avgdown_plans.json for avgdown-review")
+    s.set_defaults(fn=cmd_avgdown)
+    sub.add_parser("avgdown-review", help="replay every plan saved with avgdown --save on the bars since (forward test, "
+                                          "no AI)").set_defaults(fn=cmd_avgdown_review)
+    s = sub.add_parser("coin", help="coin analysis: verdict, performance, funding, Bitcoin's trend, setups long and short, "
+                                    "concepts, research pack (free data, no AI)")
+    s.add_argument("symbol", help="Binance or Bybit pair, e.g. SOLUSDT or BYBIT:SOLUSDT.P")
+    s.add_argument("--full", action="store_true", help="print every series (long)")
+    s.set_defaults(fn=cmd_coin)
+    s = sub.add_parser("concepts", help="strategies against the concept library: ideas used, ideas the vault measured as "
+                                        "failing, notes missing links (no AI)")
+    s.add_argument("--link", action="store_true", help="append a dated Concepts used section to strategy notes missing links")
+    s.add_argument("--check", action="store_true", help="warnings only (make check)")
+    s.set_defaults(fn=cmd_concepts)
     s = sub.add_parser("pack", help="research pack: price maths, cost distribution, flow, scenarios (free data, no AI)")
     s.add_argument("symbol", help="IDX:AYAM, NASDAQ:NVDA, BINANCE:BTCUSDT.P")
     s.add_argument("--full", action="store_true", help="include the cost-distribution rows")
     s.set_defaults(fn=cmd_pack)
+
+    s = sub.add_parser("onchain", help="crypto on-chain data from free public sources: big moves, exchange flows, Hyperliquid "
+                                       "top traders, stablecoin supply, Binance positioning (no AI)")
+    s.add_argument("what", choices=["transfers", "flows", "smart", "stables", "crowd", "labels"],
+                   help="labels = fetch the GraphSense label packs (make onchain-labels)")
+    s.add_argument("--asset", help="BTC, ETH, USDT or USDC (transfers, flows); a coin such as SOL (smart, crowd)")
+    s.add_argument("--hours", type=float, default=24, help="transfers and flows: how far back (only hours the feeds ran)")
+    s.set_defaults(fn=cmd_onchain)
+
+    s = sub.add_parser("lse", help="LSE Data (needs LSE_API_KEY): candles, options-chain, options-flow, series, calendar "
+                                   "with key=value arguments, JSON out (no AI)")
+    s.add_argument("args", nargs=argparse.REMAINDER, help="e.g. candles symbol=NASDAQ:AAPL timeframe=1d limit=50")
+    s.set_defaults(fn=cmd_lse)
 
     s = sub.add_parser("brief", help="IDX end-of-day brief: IHSG recap, next-session range, picks (free data, no AI)")
     s.add_argument("--date", help="YYYY-MM-DD of a past session (default: the newest one in the cache)")
@@ -549,7 +757,7 @@ def main(argv: list[str] | None = None) -> int:
     a = p.parse_args(argv)
     try:
         return a.fn(a)
-    except Exception as e:  # noqa: BLE001 — friendly CLI errors
+    except Exception as e:
         if "--debug" in sys.argv:
             raise
         print(f"error: {e}", file=sys.stderr)

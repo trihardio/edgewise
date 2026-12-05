@@ -228,7 +228,8 @@ def test_job_lifecycle_saves_results_report_and_survives_a_reload(sandbox, monke
 
     assert job["status"] == "done" and job["error"] is None and (job["done"], job["total"]) == (4, 4)
     assert (job["mode"], job["tf"], job["start"], job["oos"]) == ("swing", "1d", "2018-01-01", 0.3)
-    assert job["costs"] == {"buy_fee_pct": 0.15, "sell_fee_pct": 0.25, "slippage_bps": 10.0, "lot_size": 100.0}
+    assert job["costs"] == {"buy_fee_pct": 0.15, "sell_fee_pct": 0.25, "slippage_bps": 10.0, "lot_size": 100.0,
+                           "funding_pct_8h": 0.0}  # funding is a crypto perpetual cost: none on IDX
     rows = {r["symbol"]: r for r in job["rows"]}
     assert [r["symbol"] for r in job["rows"]] == ["IDX:AAA", "IDX:BBB", "IDX:CCC", "IDX:DDD"]  # universe order
     assert rows["IDX:CCC"]["error"] == "no data from yfinance" and rows["IDX:CCC"]["result_id"] is None
@@ -321,7 +322,7 @@ def test_route_rejects_bad_input(client):
     for spec in ("strategies/nope.yaml", "../pyproject.toml", "/etc/passwd", "strategies/_template.yaml"):
         assert client.post("/api/backtests/batch", json={**ok, "spec": spec}).status_code == 400
     assert client.post("/api/backtests/batch", json={**ok, "symbols": ["BBRI"]}).status_code == 400
-    assert client.post("/api/backtests/batch", json={**ok, "symbols": ["BINANCE:BTCUSDT"]}).status_code == 400
+    assert client.post("/api/backtests/batch", json={**ok, "symbols": ["FX:EURUSD"]}).status_code == 400  # forex has no batch market
     assert client.post("/api/backtests/batch", json={**ok, "symbols": []}).status_code == 400
     r = client.post("/api/backtests/batch", json={**ok, "symbols": [f"IDX:A{i:03d}" for i in range(61)]})
     assert r.status_code == 400 and "too many" in r.json()["detail"]
@@ -543,3 +544,15 @@ def test_trade_records_carry_the_confluence_score_when_present():
                       "bars": [2], "reason": ["target"], "score": [3.0]})
     assert batch.trade_records(t, "IDX:X", 1e9)[0]["score"] == 3.0
     assert batch.trade_records(t.drop(columns="score"), "IDX:X", 1e9)[0]["score"] is None
+
+
+def test_trade_records_keep_sub_cent_prices():
+    import pandas as pd
+
+    from edgewise.backtest import batch
+    t = pd.DataFrame([{"entry_time": pd.Timestamp("2026-01-01", tz="UTC"), "exit_time": pd.Timestamp("2026-01-05", tz="UTC"),
+                       "entry": 0.00001234, "exit": 0.00001500, "stop": 0.00001100, "qty": 1e9, "pnl": 2.5,
+                       "r": 1.9, "bars": 4, "reason": "target"}])
+    rec = batch.trade_records(t, "BINANCE:PEPEUSDT.P", None)[0]
+    assert (rec["entry"], rec["exit"], rec["stop"]) == (0.00001234, 0.000015, 0.000011)
+    assert batch._px(6300.0) == 6300.0 and batch._px(float("nan")) is None

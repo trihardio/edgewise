@@ -4,10 +4,10 @@ status: backtesting
 market: idx
 symbols: [IDX:BBCA, IDX:BBRI, IDX:BMRI, IDX:TLKM, IDX:ASII]
 timeframe: 1d
-yaml: strategies/idx-elliott-wave3-swing-v8.yaml
+yaml: strategies/idx-elliott-wave3-swing-v11.yaml
 tags: [strategy, swing, idx, elliott, fibonacci]
 source: claude
-updated: 2026-11-26
+updated: 2026-11-30
 ---
 # IDX Elliott Wave 3 Swing
 
@@ -178,3 +178,44 @@ What we learned (v8):
 - Demo account +25.0% → +34.4% (drawdown 8.1% → 5.5%); out-of-sample expectancy 0.215R → 0.262R on 477 → 459 trades; win rate 24.9% → 28.5%; grade D → C.
 - Failed gates: max_drawdown_pct. Stocks with a positive result: 33.8% (the cap at C lifts at 50% with a positive median stock).
 - Candidate only: found in-sample by a research agent, looked at out of sample at most twice, then run once as an official batch. No forward test yet.
+
+## Round 6: long window and a clean holdout (2026-11-28)
+Source: [[2026-11-28 IDX strategies round 6, long window]]. v8 on the 2009-2017 holdout: 309 trades, +0.25R, demo +47.7%, but all of it from 2009-2014
+(fills at the next close there: Yahoo's open is a copy of the close); 2015-2017 alone 70 trades at -0.12R. Holdout batch
+F; the whole-window batch (now the app grade) is F as well (was D on the 2018 window).
+
+v10 (`strategies/idx-elliott-wave3-swing-v10.yaml`, no 60-session cap) won on the design set (demo +57% → +67%) and lost
+on the holdout (+47.7% → +39.9%, 2015-2017 -0.07R): `status: rejected`. Recommendation: retire the strategy or keep it as
+an F watch; no version holds up on the clean years.
+
+## v11 (2026-11-30): grade C
+
+`strategies/idx-elliott-wave3-swing-v11.yaml` has v10's wave pattern, confluences and exits. It drops the market-breadth
+gate and adds trend and calm filters: the price and the 50-day average above a rising 200-day average, a 12-month gain
+over 40%, and ATR% in the lower half of its last 250 days. It was found by a search of about 41,000 versions of several IDX
+strategies on entries from 2015 to 2023, and its rules were frozen before its one look at 2024-26.
+Full results: [[2026-11-30 Crypto strategies round 4, fewer stop-outs]], part D.
+
+| | v11 | v10 (rejected) |
+|---|---|---|
+| **Look at 2024-01 to 2026-11:** grade, trades a year | C, 78.4 | C, 181.2 |
+| Win rate (break-even) | 28.5% (15.3%) | 26.8% (18.0%) |
+| Average (2x costs) | +0.721R (+0.658R) | +0.411R (+0.365R) |
+| Demo account, drawdown | **+113.7%**, 9.6% | +31.4%, 6.4% |
+| **App batch, 2009-2026, all IDX, last 30% out of sample:** grade (score) | **C (76.2)** | C (44.8) |
+| Out-of-sample average, trades | +0.60R, 251 | +0.27R, 477 |
+| Gates | 6 of 6 | drawdown fails (48.1%, the limit is 25%) |
+
+**Why not a B:** it depends on a few stocks. Without its 9 best ones, the app batch's out-of-sample average is -0.17R. Over
+2024-26, it makes -0.01R without its 3 best stocks and 3 best months, and it lost 0.09R a trade in 2026. It wins about
+28% of its trades, well below Rassam's 60% target (2026-11-30).
+
+**What is not clean:** v10 was tuned on 2018-26, so neither test is on unseen data. The batch's out-of-sample part also
+includes years used to choose v11 (2019-23). v10 failed its separate 2009-2017 test, and v11 has had no such test: those
+years are only in the batch's in-sample part, where many 2010-14 bars have an open equal to their close. The list holds
+only companies listed today. A forward test decides.
+
+## Concepts used (linked 2026-12-05)
+From the rules' DSL calls, joined to the concept library (`config/concepts.yaml`, `python -m edgewise concepts`).
+- `strategies/idx-elliott-wave3-swing-v10.yaml`: [[Time-Series Momentum]] · [[High-Volume Return Premium]] · [[Market Breadth]]
+- `strategies/idx-elliott-wave3-swing-v11.yaml`: [[Time-Series Momentum]] · [[High-Volume Return Premium]] · [[Volatility Estimators]]

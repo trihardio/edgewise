@@ -129,3 +129,7 @@ Retire. Win rate of 20.7% against a 52% break-even, 0 of 4 folds, a result that 
 ## Changelog
 - 2026-11-23: created. Baseline and tuned backtests recorded. Proposed changes added by Strategy Lab; recommendation: retire.
 - 2026-11-23 · v1 tuned: OOS −0.54R, 0/4 folds. v2 final test (`strategies/ict-silver-bullet-v2.yaml`): OOS **+0.05R**, PF 1.12, only 31 trades, folds −0.38/−0.19/+0.11/−0.16 (1/4). Fails its kill rule (< 3/4 folds positive) → retire, as proposed.
+
+## Status change (2026-11-28)
+- 2026-11-28: `strategies/ict-silver-bullet.yaml` set to `status: rejected` ([[Decision Log]] D-094): pooled in-sample -0.33R a trade on the Binance top 40; vault/30-Research/2026-11-28 Crypto strategy lab.md.
+- 2026-11-28: `strategies/ict-silver-bullet-v2.yaml` set to `status: rejected` ([[Decision Log]] D-094): pooled in-sample -0.30R a trade on the Binance top 40; vault/30-Research/2026-11-28 Crypto strategy lab.md.

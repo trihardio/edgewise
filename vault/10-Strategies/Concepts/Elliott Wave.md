@@ -6,7 +6,7 @@ aliases: ['Elliott Wave Principle', 'EW', 'Impulse', 'ABC Correction']
 detector: none (zigzag pivots in scripts/concept_figures.py:zigzag)
 tags: [concept, classical, elliott]
 source: claude
-updated: 2026-11-24
+updated: 2026-12-06
 ---
 # Elliott Wave
 
@@ -70,3 +70,25 @@ OHLCV, any market.
 - Rassam's own TradingView script "Fib + Elliott Wave Strategy" (not exported: copy its Pine source into
   `config/tradingview/pine/` to port it, see `config/tradingview/README.md`).
 - Not used by an Edgewise strategy yet.
+- The chart's structure map, `elliott` layer (2026-11-29, D-109): `research/structure_map.py:elliott` draws the latest
+  six confirmed swings that pass the three rules, labelled (1) to (5). Impulses only, no A-B-C. It searches back
+  through the loaded bars, so the count can be an old one. A reading, not a tested signal.
+
+## Added 2026-12-06: what Edgewise measured
+Two lines above are out of date: the Pitfalls line "Edgewise has not tested it" and the Used by line "Not used by an
+Edgewise strategy yet". Edgewise has no wave counter. Its strategies write wave 3 as a pullback of 50-78.6% of the last
+up-leg, then a close above the last swing high, and the ABC pullback as AB=CD in an uptrend (`config/concepts.yaml`,
+ids `elliott-wave3` and `elliott-abc`). So these results judge those two entries, not wave counting as a whole.
+- **IDX, wave 3 entry: mixed.** On the 2009-2017 holdout v8 and v10 lose in the clean years 2015-2017 (-0.12R and
+  -0.07R), and v11 grades C on one look at 2024-2026 (+0.72R, 228 trades). v11's own file says this is not proof of an
+  edge: it was not run on 2009-2014, and without its 3 best stocks and 3 best months it makes -0.01R. Sources:
+  [[2026-11-28 IDX strategies round 6, long window]], [[IDX Elliott Wave 3 Swing]], [[Decision Log]] D-102,
+  `strategies/idx-elliott-wave3-swing-v11.yaml`.
+- **IDX, ABC pullback: fails.** Elliott ABC v2 lost 11.5% on the demo account over the 2009-2017 holdout, grade F, and
+  was rejected. Source: [[Decision Log]] D-102.
+- **Crypto, wave 3 entry: fails.** On point-in-time coin lists with delisted coins, Elliott Wave 3 lost 44% on the demo
+  account over the full 4h history, grade F, and was rejected. Sources:
+  [[2026-11-28 Crypto strategies round 2, survivorship-free]], [[Decision Log]] D-103.
+- **US, wave 3 entry: fails.** On the Nasdaq-100 the first batch grades F: 347 out-of-sample trades, +0.086R, demo
+  +6.8%; v2 with break-even after 1R was worse out of sample. Source: [[NASDAQ Elliott Wave 3 Swing]].
+- Forex and commodities: not tested.

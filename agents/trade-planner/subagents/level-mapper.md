@@ -6,6 +6,7 @@ tools: [data.ohlcv, data.orderbook, ta.structure, ta.zones, ta.volume_profile, t
 knowledge:
   method: ["Pivot Points", "VWAP", "Area of Interest", "Fib 0.75 Area", "Golden Zone (Fibonacci)", "Untested Area After Breakout", "Position Cost Distribution", "Inducement"]
   sizing: ["Volatility Estimators"]
+  context: ["Stop-Loss Placement and Width", "Breakout Entry Timing and Failed Breakouts", "Profit Taking and Exit Types"]
 ---
 # Level Mapper
 

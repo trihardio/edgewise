@@ -54,6 +54,16 @@ export function reworkTask(s: Strategy, save: SaveMode, runs: RunRef[], request 
     + (ask ? ` Request: ${ask}` : '')
 }
 
+/** From the forward-test brief (agents/strategy-lab/prompt.md → IMPROVE). The Lab takes its symbol and timeframe from the
+ *  result it is given, so this is the brief's backtest on the traded market, never the file's newest result: that one can
+ *  be another market's (a crypto strategy whose last run was SPY). A 12-hex id is a batch, anything else one backtest. */
+export function forwardTask(spec: string, backtestId: string | null, market: string, tf: string, findings: string) {
+  const batch = backtestId !== null && /^[0-9a-f]{12}$/.test(backtestId)
+  return `Improve strategy: ${spec} (latest result ${backtestId && !batch ? backtestId : 'none'}).`
+    + (batch ? ` Runs to learn from: batch ${backtestId}.` : '')
+    + ` Request: Test only on ${market}, ${tf}. ${dashSymbols(findings)}`
+}
+
 /** "-v3" in the file name → 3; a file without one is version 1. */
 const versionOf = (path: string) => Number(/-v(\d+)\.yaml$/.exec(path)?.[1] ?? 1)
 const baseOf = (path: string) => path.replace(/(-v\d+)?\.yaml$/, '')

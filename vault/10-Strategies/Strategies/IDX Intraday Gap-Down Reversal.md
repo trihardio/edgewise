@@ -75,3 +75,8 @@ What we learned (v3):
 - Failed gates: min_trades. Stocks with a positive result: 64.6% (the cap at C lifts at 50% with a positive median stock).
 - 51 out-of-sample trades: under the 100-trade gate.
 - Candidate only: found in-sample by a research agent, looked at out of sample at most twice, then run once as an official batch. No forward test yet.
+
+## Concepts used (linked 2026-12-05)
+From the rules' DSL calls, joined to the concept library (`config/concepts.yaml`, `python -m edgewise concepts`).
+- `strategies/idx-intraday-gap-down-reversal-v3.yaml`: [[Time-Series Momentum]] · [[Market Breadth]]
+- `strategies/idx-intraday-gap-down-reversal-v4.yaml`: [[Time-Series Momentum]] · [[Market Breadth]]

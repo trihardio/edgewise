@@ -23,7 +23,7 @@ summary: >-
   fast-rising 200-day, Bollinger width off its lows, up 1.6% on the day, money flow positive). Hold until the close
   falls below the 50-day average; 3 ATR stop; 60-session cap.
 spec_note: "[[IDX Calm Uptrend]]"
-status: backtesting
+status: rejected   # 2026-11-28: replaced by idx-calm-uptrend-v4 (holdout 2009-17 demo +153.8% vs +128.3%, grade C vs D, D-102); vault/30-Research/2026-11-28 IDX strategies round 6, long window.md
 kind: swing                   # swing | intraday | bagger: the label in the Tester and the Brief pick list it feeds
 market: idx
 symbols: [IDX:BBCA, IDX:BBRI, IDX:BMRI, IDX:TLKM, IDX:ASII]

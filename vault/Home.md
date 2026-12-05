@@ -1,7 +1,7 @@
 ---
 type: moc
 tags: [home]
-updated: 2026-11-24
+updated: 2026-11-29
 ---
 # Edgewise: Second Brain
 
@@ -16,17 +16,25 @@ Claude reads it before planning and writes back what it learns.
 - [[Roadmap]] · [[Decision Log]] · [[Prompt Library]] · [[Trigger Words]]
 
 ## Knowledge
-- **Strategy frameworks:** [[ICT]] · [[SMC]] · [[Orderflow]] · [[Other Frameworks]] · [[Indicators|Indicator library]]
+- **Strategy frameworks:** [[ICT]] · [[SMC]] · [[Orderflow]] · [[Other Frameworks]] · [[Indicators|Indicator library]] · [[EMA 200 Rejection]] (draft, context only)
 - **Quant maths:** [[Quant]] (probability and statistics, linear algebra, calculus, stochastic calculus, Itô's lemma, volatility: [[VIX]], [[Gamma Exposure (GEX)]], [[Range Forecast]]) · [[Stochastic Models]] (Heston, GARCH, jumps, mean reversion: fitted and checked)
 - **Strategy rules** live in `strategies/*.yaml` (language: `docs/strategy-dsl.md`); each belongs to one market (IDX, US, crypto…), with your own pass marks in `config/targets.yaml`. Notes: `10-Strategies/Strategies/` (e.g. [[IDX 52-Week High Hold]], [[NASDAQ Gap Drift]], [[Crypto Trend Donchian]])
 - **Markets:** [[IDX]] · [[US]] · [[Crypto]] · [[Forex]] · [[Commodities]] · [[CFD|CFDs]]
 - **Volatility:** [[Volatility Estimators]] (Yang-Zhang, GK-YZ, Garman-Klass, Rogers-Satchell, Parkinson, measured) · [[Range Forecast]] (tomorrow's high-low range, out of sample; stop width and position size, not a signal)
-- **IDX strategy design:** [[2026-11-26 Why known setups fail on IDX]] (what pays on IDX, what the grades can and cannot show) · [[Market Breadth]] (the market filter, `breadth(n)`) · [[2026-11-26 IDX strategy refit, confluence floor]] (the first pass)
-- **Screener hunter:** [[Strategy Grades]] (A–F from real-data backtests) · [[Screener Lessons]] (what its calls got wrong)
+- **Risk and arbitrage (round 9):** [[2026-12-05 Quant concepts round 9]] (no strategy change; report gauges, CPI and PPI give no 1-3 month direction) · [[Value at Risk and Expected Shortfall]] · [[Maximum Drawdown and Time Under Water]] · [[Random Walk]] · arbitrage: [[Merger Arbitrage]] · [[Statistical Arbitrage]] · [[Convertible Arbitrage]] · [[Index Rebalancing Effect]] · [[Volatility Arbitrage]] · [[Capital Structure Arbitrage]] (in the app: Quant → Risk, Quant → Arbitrage, top of Quant → Macro)
+- **IDX strategy design:** [[2026-11-28 IDX strategies round 5]] (grade cap measured by stock, partials and break-even measured, which new versions held out of sample) · [[2026-11-26 Why known setups fail on IDX]] (what pays on IDX, what the grades can and cannot show) · [[Market Breadth]] (the market filter, `breadth(n)`) · [[2026-11-26 IDX strategy refit, confluence floor]] (the first pass) · [[2026-12-05 IDX strategies round 7, trade anatomy]] (stops, entries and targets measured; no high-win-rate version) · [[2026-12-05 Strategies round 8, new sources and structure]] (the buy-stop entry that held; six lines that failed; live since D-165)
+- **Crypto strategy design:** [[2026-11-28 Crypto strategy lab]] (what holds on 40 coins: long daily trend with a BTC filter; what fails: intraday and shorts after costs) · [[2026-11-28 Crypto pump and dump study]] (null: no pump side held out of sample) · [[2026-12-05 Pump and dump strategies, round 1]] (whale ratios, listing and delisting news, IDX gorengan: no finalist, D-155) · [[2026-12-04 Crypto strategies round 6, brute force]] (about 351,000 versions, nothing passed; no live crypto strategy since D-150) · [[2026-12-04 Crypto strategies round 7, new sources]] (perp premium, listing age, relative value: only Listing Decay Short passed, forward test since D-152) · [[2026-12-05 Bot level-limit plans, 2020-2026 backtest]] (the bot's limit plans: intraday loses every year, swing follows the market, D-157)
+- **Screener hunter:** [[Strategy Grades]] (A–F from real-data backtests) · [[Screener Lessons]] (what its calls got wrong) · the Scan popup (`screener/scan.py`, D-094): trade grade and risk for every aligned symbol; crypto rows follow the R:R rule (D-109, D-110)
+- **Why no picks:** [[2026-11-28 Why the IDX strategies gave no picks]] (breadth gate, two scanner bugs, fundamentals fail as a filter)
 - **IDX daily brief:** [[IDX Daily Brief]] (how to read it, what is accurate) · [[IDX Brief Picks]] (its pick rules, failed backtest) · [[2026-11-24 IDX Brief day-by-day]] (the day-by-day test) · [[2026-11-25 IDX Brief outlook study]] (what predicts the next session, measured) · [[2026-11-26 IHSG direction model]] (the IHSG call: honest hit rates, Monte Carlo, which levels hold) · daily notes in `50-Journal/Briefs/`
 - **Charting basics (CreepyStocks modules, measured):** [[Candlestick Patterns]] · [[Trend Line]] · [[Pivot Points]] · [[Support and Resistance]] · [[Harmonic Patterns]] · [[Chart Patterns]] · [[Dow Theory]]
 - **IDX stock analysis:** [[IDX Stock Analysis Metrics]] (how to read each panel) · [[IDX Stock Analysis Sources]] (what is free, endpoints, quirks)
 - **What Edgewise believes, and on what evidence:** [[Market Theories]] (the ledger; read before trusting any signal)
+- **Crypto on-chain (Insider screen):** [[On-chain Data Sources]] (free feeds, the label workaround, security review;
+  context only, no edge tested, D-167)
+- **Quant → Models (D-170):** [[GARCH]] · [[Principal component analysis]] · [[Pearson Correlation]] · [[Kalman Filter for Trading]]
+  · [[Gamma scalping]] · [[Order flow and market microstructure]] · [[Cross-venue mispricing]], each measured in a
+  2026-12-05 research note, no edge in any · [[LSE Data]] (live US, forex and options source; its limits, measured with the key)
 - [[Data Sources]] · [[Portfolio Rules]]
 
 ## Working folders

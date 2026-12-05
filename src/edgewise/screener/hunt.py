@@ -24,6 +24,7 @@ from __future__ import annotations
 
 import json
 import math
+import re
 import time
 import uuid
 from contextlib import suppress
@@ -38,8 +39,10 @@ import yaml
 
 from edgewise.backtest.metrics import BARS_PER_YEAR
 from edgewise.data import breadth
+from edgewise.portfolio import leverage as levmod
 from edgewise.portfolio import risk as riskmod
 from edgewise.screener import trial
+from edgewise.screener.crypto import coin
 from edgewise.ta import indicators as ind
 from edgewise.ta import structure as st
 from edgewise.ta import volatility as vol
@@ -214,23 +217,37 @@ def confirmations(df: pd.DataFrame, side: str, cfg: dict[str, Any], bench_ret: f
     }
 
 
-def strategies_for(market: str, grades: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    """Strategy specs for this market that are still alive (not idea, rejected or retired), with their grade."""
+def strategies_for(market: str, grades: list[dict[str, Any]], retired: bool = False,
+                   stop_entries: bool = True) -> list[dict[str, Any]]:
+    """Strategy specs for this market that are still alive (not idea, rejected or retired), with their grade.
+    `retired`: the rejected and retired ones instead (only the scan's watch-only list reads these).
+    `stop_entries` False: leave out buy-stop strategies too, for a caller whose plan can only enter at the close."""
     by_spec = {g["spec"]: g for g in grades}
     out = []
     for p in sorted((ROOT / "strategies").glob("*.yaml")):
         if p.name.startswith("_"):
             continue
         d = yaml.safe_load(p.read_text(encoding="utf-8")) or {}
-        if d.get("market") != market or d.get("status") in ("idea", "rejected", "retired"):
+        dead = d.get("status") in ("rejected", "retired")
+        if d.get("market") != market or d.get("status") == "idea" or dead != retired:
+            continue
+        # shortcut: entry.limit / entry.confirm run only in the backtest; scanned here they would fire as plain market
+        # entries, so a strategy with an `entry:` block is left out of live scans until the scan can place them (D-138)
+        # Since D-165 one kind is placed: entry.stop on IDX daily bars (scan.evaluate plans the order, the paper broker
+        # carries it and counts its sessions). Other markets and bar sizes wait until their session count is checked.
+        entry = d.get("entry")
+        placed = stop_entries and market == "idx" and d.get("timeframe") == "1d" and set(entry or {}) == {"stop"}
+        if entry and not placed and not retired:
             continue
         rel = p.relative_to(ROOT).as_posix()
         out.append({"spec": rel, "name": d.get("name", p.stem), "tf": d.get("timeframe"), "grade_info": by_spec.get(rel)})
     return out
 
 
-def strategy_signal(spec_path: str, df: pd.DataFrame, side: str, lookback: int) -> dict[str, Any] | None:
-    """Did this strategy fire `side` on one of the last `lookback` closed bars? Its own stop and target if so."""
+def strategy_signal(spec_path: str, df: pd.DataFrame, side: str, lookback: int,
+                    state: dict[str, Any] | None = None) -> dict[str, Any] | None:
+    """Did this strategy fire `side` on one of the last `lookback` closed bars? Its own stop and target if so.
+    `state`, when given, receives `rules`: each entry rule with whether it holds on the last bar."""
     from edgewise.strategies.spec import build_signals, load_spec, target_distance
     spec = load_spec(ROOT / spec_path)
     if breadth.used_by(spec.raw):  # a live signal needs today's market breadth (data/breadth.py); stale rows read NaN
@@ -239,6 +256,8 @@ def strategy_signal(spec_path: str, df: pd.DataFrame, side: str, lookback: int) 
     if (side == "long" and spec.long is None) or (side == "short" and spec.short is None):
         return None
     sig = build_signals(spec, df)
+    if state is not None:
+        state["rules"] = [(r, bool(sig[f"{side}_rule::{k}"].iloc[-1])) for k, r in enumerate(getattr(spec, side).rules)]
     fired = sig[f"{side}_entry"].iloc[-lookback:].fillna(False).astype(bool)
     if not fired.any():
         return None
@@ -311,6 +330,10 @@ BUCKET_MAJORS = {"BTC", "ETH"}
 def bucket_of(symbol: str, market: str) -> str:
     if market == "idx":
         return "idx_stocks"
+    if market in ("us", "forex"):
+        return {"us": "us_stocks", "forex": "forex"}[market]
+    if market == "commodity":
+        return "commodities"
     base = symbol.partition(":")[2].removesuffix(".P")
     for q in ("USDT", "USDC", "USD"):
         base = base.removesuffix(q)
@@ -345,47 +368,89 @@ def open_book(entries: list[dict[str, Any]], equity: dict[str, float], now: floa
     return {"open": opened, "drawdown_pct": dd, "lost_today_pct": day}
 
 
+def asset(symbol: str) -> str:
+    """What a position is really on. A coin is one asset whatever its exchange, contract, dollar coin or multiplier:
+    BINANCE:PEPEUSDT and BYBIT:1000PEPEUSDT.P are both PEPE. Any other symbol, DEX addresses included, is itself."""
+    if riskmod.market_of(symbol) != "crypto" or symbol.upper().startswith("DEX:"):
+        return symbol
+    ticker = symbol.split(":")[-1].upper().removesuffix(".P")
+    return coin(re.sub(r"(?<=.)(USDT|USDC|FDUSD|BUSD|USD)$", "", ticker))[0]
+
+
 def risk_check(c: dict[str, Any], side: str, plan: dict[str, Any], equity: float, book: dict[str, Any],
-               taken: list[dict[str, Any]], limits: dict[str, Any]) -> dict[str, Any]:
-    """Per-trade checks from portfolio.risk.plan, then the portfolio checks against config/risk.yaml."""
-    sized = riskmod.plan(c["symbol"], side, plan["entry"], plan["stop"], plan["targets"], equity)
-    checks = list(sized["checks"])
-    acct, pos, buckets = limits["account"], limits["position"], limits.get("buckets") or {}
+               taken: list[dict[str, Any]], limits: dict[str, Any], leverage: float | None = None,
+               portfolio: bool = True, risk_pct: float | None = None) -> dict[str, Any]:
+    """Per-trade checks from portfolio.risk.plan, then the portfolio checks against config/risk.yaml.
+
+    `leverage` (the paper broker's margin trades, D-108): the position-size and bucket caps count margin (value ÷
+    leverage), the leverage must be within the max for its size (portfolio/leverage.py), the margin in use must fit
+    the equity, and the stop must trigger before liquidation. None keeps the notional checks (the screener's hunt).
+    `portfolio=False` (the paper broker, Rassam 2026-11-29, D-108): no portfolio limits (exposure leverage, open risk,
+    buckets, clusters, daily-loss and drawdown halts), no minimum reward:risk and no limit on the margin in use. The
+    other per-trade checks and the account mechanics stay: the size, stop, leverage and liquidation, IDX and US cash
+    within equity, and one position or order per coin or symbol (never stacked, either side). `risk_pct` sizes the trade below the per-trade limit, never above it."""
     m = c["market"]
+    x = float(leverage) if leverage and m in levmod.MARGIN_MARKETS else 1.0  # IDX and US stay cash accounts
+    sized = riskmod.plan(c["symbol"], side, plan["entry"], plan["stop"], plan["targets"], equity, x, risk_pct)
+    sized["margin"] = sized["position_value"] / x
+    checks = [k for k in sized["checks"] if portfolio or k["id"] != "min_reward_risk"]
+    acct, pos, buckets = limits["account"], limits["position"], limits.get("buckets") or {}
     peers = [e for e in book["open"] if e["market"] == m] + [t for t in taken if t["market"] == m]
+    margined = leverage is not None and m in levmod.MARGIN_MARKETS  # IDX and US stay cash accounts whatever is asked
+    size = "margin" if margined else "position_value"  # what the bucket cap counts
 
     def add(id_: str, label: str, ok: bool, value: Any = None, limit: Any = None) -> None:
         checks.append({"id": id_, "label": label, "pass": bool(ok), "value": value, "limit": limit})
 
-    if m == "idx":
-        add("idx_long_only", "IDX trades are long only", side == "long")
-        idx_value = sum(p["plan"].get("position_value", 0) for p in peers) + sized["position_value"]
-        add("no_leverage", "IDX exposure stays within equity (no margin)", idx_value <= equity + 1e-6,
-            round(100 * idx_value / equity, 2), 100)
-    else:
-        lev = (sum(p["plan"].get("position_value", 0) for p in peers) + sized["position_value"]) / equity
-        add("crypto_leverage", "Crypto exposure within max leverage", lev <= float(pos.get("max_leverage_crypto", 1)) + 1e-9,
-            round(lev, 2), pos.get("max_leverage_crypto"))
+    exposure = sum(p["plan"].get("position_value", 0) for p in peers) + sized["position_value"]
+    liq = None
+    if margined:
+        tier = levmod.tier(c["symbol"], m, sized["position_value"], limits)
+        add("max_leverage", f"Leverage within the {tier['source']} max for this size", x <= tier["max"] + 1e-9,
+            x, tier["max"])
+        liq = levmod.liquidation(side, plan["entry"], sized["qty"], x, tier["mmr"], tier["cum"])
+        add("liquidation", "Stop triggers before liquidation", levmod.stop_before_liquidation(side, plan["stop"], liq),
+            liq, plan["stop"])
+        if portfolio:
+            used = sum(p["plan"].get("margin", p["plan"].get("position_value", 0)) for p in peers) + sized["margin"]
+            add("margin_used", "Margin in use within equity", used <= equity + 1e-6, round(100 * used / equity, 2), 100)
+    elif m in ("idx", "us"):  # cash accounts: no margin
+        if m == "idx":
+            add("idx_long_only", "IDX trades are long only", side == "long")
+        add("no_leverage", f"{m.upper()} exposure stays within equity (no margin)", exposure <= equity + 1e-6,
+            round(100 * exposure / equity, 2), 100)
+    elif portfolio:
+        lev_cap = pos.get(f"max_leverage_{m}", 1)
+        add(f"{m}_leverage", f"{m.capitalize()} exposure within max leverage", exposure / equity <= float(lev_cap) + 1e-9,
+            round(exposure / equity, 2), lev_cap)
+    add("duplicate", "No open paper position or order on the same coin or symbol",
+        all(asset(p["symbol"]) != asset(c["symbol"]) for p in peers))
+    if not portfolio:
+        return _risk_out(checks, sized, x, liq)
     open_risk = sum(p["plan"].get("loss_at_stop", 0) for p in peers) + sized["loss_at_stop"]
     add("max_open_risk_pct", "Open risk across positions", 100 * open_risk / equity <= float(acct["max_open_risk_pct"]) + 1e-9,
         round(100 * open_risk / equity, 2), acct["max_open_risk_pct"])
     b = bucket_of(c["symbol"], m)
     same = [p for p in peers if bucket_of(p["symbol"], p["market"]) == b]
-    b_value = sum(p["plan"].get("position_value", 0) for p in same) + sized["position_value"]
+    b_value = sum(p["plan"].get(size, p["plan"].get("position_value", 0)) for p in same) + sized[size]
     if b in buckets:
         add("bucket", f"Bucket {b} within its cap", 100 * b_value / equity <= float(buckets[b]) + 1e-9,
             round(100 * b_value / equity, 2), buckets[b])
     # shortcut: the cluster is the bucket, not a correlation cluster; upgrade once pf.metrics computes correlations
     cap = int((limits.get("correlation") or {}).get("max_positions_same_cluster", 3))
     add("cluster", "Positions in the same bucket", len(same) + 1 <= cap, len(same) + 1, cap)
-    add("duplicate", "No open paper position in this symbol", all(p["symbol"] != c["symbol"] for p in peers))
     add("daily_loss", "Daily paper loss under the halt", book["lost_today_pct"].get(m, 0) < float(acct["max_daily_loss_pct"]),
         book["lost_today_pct"].get(m, 0), acct["max_daily_loss_pct"])
     add("drawdown_halt", "Paper drawdown under the halt", book["drawdown_pct"].get(m, 0) < float(acct["drawdown_halt_pct"]),
         book["drawdown_pct"].get(m, 0), acct["drawdown_halt_pct"])
-    return {"ok": all(x["pass"] for x in checks), "checks": checks, "qty": sized["qty"], "lots": sized["lots"],
+    return _risk_out(checks, sized, x, liq)
+
+
+def _risk_out(checks: list[dict[str, Any]], sized: dict[str, Any], x: float, liq: float | None) -> dict[str, Any]:
+    return {"ok": all(c["pass"] for c in checks), "checks": checks, "qty": sized["qty"], "lots": sized["lots"],
             "position_value": sized["position_value"], "position_pct": sized["position_pct"],
-            "loss_at_stop": sized["loss_at_stop"], "currency": sized["currency"]}
+            "loss_at_stop": sized["loss_at_stop"], "currency": sized["currency"],
+            "leverage": x, "margin": sized["margin"], "liquidation": liq}
 
 
 # ── 5. gate + run ────────────────────────────────────────────
@@ -556,7 +621,7 @@ def _hunt_market(m: str, rows: list[dict[str, Any]], cfg: dict[str, Any], w: dic
     from edgewise.backtest import grade as gr
     look = int(cfg.get("signal_lookback_bars", 2))
     grades, limits = gr.strategy_grades(), _limits()
-    strats = strategies_for(m, grades)
+    strats = strategies_for(m, grades, stop_entries=False)  # build_plan enters at the close: a buy stop is the scan's
     if m == "crypto":
         bench = next((r for r in rows if r["symbol"].partition(":")[2] in ("BTCUSDT",)), None)
         bdf = bench["bars"] if bench else _bars_crypto("BINANCE:BTCUSDT", rows[0]["tf"], 400, now)
@@ -570,6 +635,7 @@ def _hunt_market(m: str, rows: list[dict[str, Any]], cfg: dict[str, Any], w: dic
     for r in rows:
         df = r["bars"]
         df.attrs["ppy"] = 242 if m == "idx" else BARS_PER_YEAR[r["tf"]]  # IDX trades ~242 days a year
+        df.attrs["symbol"] = r["symbol"]  # like data.market.load_ohlcv: per-stock rules (foreign_net) look it up
         for side in (("long",) if m == "idx" else ("long", "short")):
             try:
                 conf = confirmations(df, side, cfg, bench_ret)

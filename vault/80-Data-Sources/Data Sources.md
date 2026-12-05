@@ -1,7 +1,7 @@
 ---
 type: system
 tags: [data]
-updated: 2026-11-23
+updated: 2026-12-01
 ---
 # Data Sources
 
@@ -15,15 +15,37 @@ Start free, upgrade only where data quality blocks a decision.
 | IDX broker summary | Broker platforms / paid vendors | Often unavailable via API. Bandarmology depends on it. |
 | Crypto CEX OHLCV, trades, order book, funding | ccxt (Binance, Bybit, OKX, Coinbase); Binance public data archive | Trade-level data enables real orderflow |
 | DEX pairs / new launches | DexScreener; GeckoTerminal; Birdeye | Memecoin scanner |
-| On-chain holders / transfers / wallets | Etherscan-family; Helius (Solana); Dune; Arkham/Nansen (paid labels) | Wallet labels are the expensive part |
+| On-chain holders / transfers / wallets | Etherscan-family; Helius (Solana); Dune; Arkham/Nansen (paid labels) | Wallet labels are the expensive part ; free stack in use since 2026-12-05: [[On-chain Data Sources]] (D-167) |
 | Contract risk | On-chain reads (mint/freeze authority, LP), honeypot checkers | Combine sources |
 | News | NewsAPI; Finnhub news; CryptoPanic; RSS from primary sources | Dedupe aggressively |
 | US filings | SEC EDGAR (Form 4, 13F, 8-K) | Free; User-Agent required |
 | Macro / calendar | Central bank sites; economic calendar providers; earnings calendars | Bank Indonesia + Fed first |
 | Charts in UI | TradingView Lightweight Charts | Open source |
 | TradingView signals | TradingView alerts → webhook | See D-003 |
+| Maps in the UI (D-134) | NASA GIBS tiles: `VIIRS_Black_Marble` (2016) and `BlueMarble_ShadedRelief_Bathymetry`; Natural Earth 1:110m outline | GIBS is free with no key; both layers answered 200 with CORS open on 2026-12-01. Fetched only while the World screen shows Night or Satellite. The outline is public domain and kept in the app (via world-atlas 2.0.2). Pictures, not market data. |
+| Live prices (US, forex, futures, indices), US options with IV and Greeks, macro, economic calendar (2026-12-05) | [[LSE Data]] (London Strategic Edge, `lse-data` 3.0.3), free plan with a key | Off until `LSE_API_KEY` is set; no IDX; 60 calls a minute, one download at a time, 12.5M rows a day, ten years; CME and Nasdaq TotalView are paid. Personal use only, no redistribution. Live relay `/api/live/ws`, bot tools `lse_*`. Backtests do not read it. |
+| Prediction-market odds (2026-12-05) | Polymarket public APIs: `gamma-api.polymarket.com` (events), `clob.polymarket.com/prices-history` | Free, no key; plain "Edgewise" client. Quant > Models > Cross-venue and the `quant.crossvenue` tool. See the quirk below and [[Cross-venue mispricing]]. |
+| Crypto order book and trades (2026-12-05) | Binance public websockets: spot `wss://stream.binance.com:9443/stream?streams=<sym>@depth20@100ms/<sym>@aggTrade`; USDT-M futures depth on `fstream.binance.com/public`, trades on `fstream.binance.com/market` | Free, in the browser. Top 20 levels as whole snapshots (not deltas), no order ids: Level 3 for stocks needs a paid feed. Quant > Models > Order flow ([[Order flow and market microstructure]]). |
 
 ## Known quirks (append as you find them)
+- **yfinance reads a date-only `start` as midnight in the exchange's zone and refuses the whole request past its window**
+  (found 2026-11-28, D-095): asking IDX 1h/4h from `now - 729 days` as `YYYY-MM-DD` became 00:00 Jakarta (17:00 UTC
+  the day before), 730 days + 7 h back, and Yahoo answered "The requested range must be within the last 730 days" with
+  0 bars. The chart's older-bars page read that as "no history" and stopped: ALII 4h ended at 2025-11-04 although Yahoo
+  has 1h bars from 2024-11-29. `api/app.py _start_for` now clamps one day inside each intraday limit. Daily and
+  weekly go back to the listing (checked: BBRI 2003-11-10, AAPL 1980-12-12, ALII 2024-02-07); Binance pairs start at
+  the Binance listing (BTCUSDT 2017-08-17, 1d and 4h), not the coin's launch. Stock bars under 1d stop at Yahoo's
+  limits (≈729 days for 1h-4h, ≈58 for 5m-30m, ≈6 for 1m-3m); no free source serves older IDX intraday bars.
+- **Muting the `yfinance` logger hid Yahoo's error reasons** (found 2026-11-28, D-094): `data/market.py` reads why a
+  download failed from yfinance's log, and the Screener, the Brief and the heatmap set that logger to CRITICAL against
+  delisted-ticker noise. After any of them ran, a rate limit read as "no data" and batches did not stop (D-078). The
+  capture now lowers the logger to ERROR for the length of each download.
+- **Binance spot lists tokenized stocks and yield coins as USDT pairs** (2026-11-28): NVDAB, MSTRB, SOXLB, SPCXB, RWUSD
+  ranked in the top 40 by volume. Coins are told apart by having a Binance USDT-M perpetual with `underlyingType` COIN
+  (`fapi/v1/exchangeInfo`; INDEX and PREMARKET contracts exist too). Futures name some coins in thousands (1000PEPE =
+  PEPE on spot). `data/crypto_universe.py`.
+- **Two names for one coin in Edgewise:** the crypto table and charts use the perpetual (`BINANCE:BTCUSDT.P`), batches
+  and the movers list the spot pair (`BINANCE:BTCUSDT`); strip `.P` before matching (screener/scan.py pump flags).
 - **Per-stock analysis sources (2026-11-25):** 19 `www.idx.id` endpoints checked live (company profile, financial-report
   xlsx, calendar, special notation, monitoring board, UMA, suspension, >1%/>5% holder files, free-float files, index
   constituents, broker list) plus Yahoo quirks for USD reporters (BUMI: `priceToBook` 30,999, no `Operating Cash Flow` row
@@ -176,3 +198,27 @@ Start free, upgrade only where data quality blocks a decision.
   - **Intraday history limits (`GC=F`; `EURUSD=X` similar):** 1m accepted for 8 days, refused for 60d (0 bars); 5m accepted for 60d (13,690 bars from 2026-09-15), refused for 90d; 1h accepted for 730d (13,764 bars from 2024-07-03), refused for 800d. `EURUSD=X` 1h for 730d gave 17,294 bars. Deeper history needs another source.
   - **Daily bar quality by year (Yahoo, counted 2026-11-26 for [[Range Forecast]]).** Flat bars (High = Low) carry no range and are dropped, never read as zero range. `GC=F`: 90 to 121 flat bars a year from 2001 to 2007, 1 to 38 a year from 2008 to 2017, 35 in 2018, 28 in 2019, 2 in 2020, none from 2021, so gold starts 2020. `^JKSE`: every bar flat from 1990 to 1994 and 103 of 246 in 1995, so IHSG starts 1996. `^GSPC`: every bar flat from 1928 to at least 1938 (the count I read stopped there; the first clean year was not pinned down); Edgewise uses it from 1990, where the check found no bad year. `CL=F`: 2 bars in 2020 with a price at or below zero (the negative-oil days), dropped. `NQ=F`: 6 bars in 2003 with High or Low inside the open-close span. `ES=F`, `RTY=F`, `^NDX`, `BTC-USD`: clean. Yahoo's last `^JKSE` daily bar was one session behind on 2026-11-26 01:15 WITA (last bar 2026-11-24).
   - **Crypto venues list gold and silver perps.** Binance and Bybit list `XAUUSDT.P` and `XAGUSDT.P` perpetuals that track spot gold and silver, with real volume and funding (listing seen in exchange product lists, not re-checked here: unverified). A 24/7 proxy for spot XAU/XAG; funding applies.
+  - **Bybit's linear perps are not all coins (checked 2026-11-28, D-097).** `GET /v5/market/instruments-info?category=linear`
+    returned 839 trading USDT perpetuals: 404 coins (`symbolType` ""), 110 "innovation" coins, 251 US stocks (`stock`,
+    `marketRegion` US: AAPL, AAL…), 66 ETFs (`ETF`: SOXL, ARKK…), 4 commodities (XAU, XAG, CL, BZ) and 4 FX (EURUSD, USDJPY…).
+    Keep coins with `symbolType` in ("", "innovation") and no `marketRegion`. Binance's USDT-M list does the same through
+    `underlyingType` (keep COIN; drop INDEX, PREMARKET and TradFi contracts).
+  - **Bybit answers a burst with an error body, not an HTTP error.** Scanning ~500 coins at 4 requests at once, 27 kline
+    calls came back without `result.list` (rate limit, retCode 10006); the same symbol loaded fine alone. Retry after a
+    short wait (`screener/scan.py crypto_bars`: 0.5 s, 1.5 s, 3 s) instead of treating it as no data.
+  - **Charting library, not data, but it bites the same way: lightweight-charts 5.3.0 (latest on npm, 2026-11-28).** In log
+    mode `priceScale.getVisibleRange()` returns prices but `setVisibleRange()` stores its input as log-space values without
+    converting, and `applyOptions({mode})` switches mode without converting the range. Setting a price range on a log scale
+    blanked the chart (Shift + scroll). Work in the raw log-space values (read in Normal mode, set, switch back), as
+    `components/PriceChart.tsx` does, and re-check when the library is upgraded.
+  - **LSE Data (2026-12-05, from its docs; no key yet, so nothing measured live).** A daily candle's `timestamp` is its
+    first traded minute (AAPL 1 Oct 2026 reads 04:02, pre-market); use its `date` column for the session. US candles and
+    ticks may include extended hours (Yahoo's do not). LSE adjusts for splits only, Yahoo also for dividends. Forex and
+    commodities are priced from quotes (no trade slice). The stream's forex spelling and the meaning of a tick's
+    `volume` are unverified. The client's own `connect()` reconnects at once after a clean close. Details: [[LSE Data]].
+  - **Polymarket (2026-12-05, measured).** In `gamma-api.polymarket.com/events?slug=…`, `outcomes`, `outcomePrices` and
+    `clobTokenIds` are JSON text inside the JSON; YES is the outcome named "Yes"; unfunded placeholder markets have no
+    price. `clob.polymarket.com/prices-history?market=<yesToken>&startTs&endTs&fidelity=60`: `interval=max` returns only
+    about the last 30 days unless fidelity ≥ 720; a 30-day startTs/endTs window is refused with 400, 14-day windows
+    work; a response can append a stray present-time point. 174 requests, 8 in parallel, drew no 429. Whether `p` is a
+    midpoint or the last trade is unverified.

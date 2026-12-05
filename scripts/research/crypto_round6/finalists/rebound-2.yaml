@@ -1,0 +1,38 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# STRATEGY: Crypto Crash Rebound v3 (crypto, long only, daily, swing), round 6 rebound search, finalist 2
+# Built 2026-12-04 in crypto round 6 (vault/30-Research/2026-12-04 Crypto strategies round 6, brute force.md).
+# Parent: [[Crypto Crash Rebound]] v2. A slower trigger than the weekly crash: a coin 60% or more under its 60-day high with
+# RSI(14) under 30 that closes in the upper 60% of the day. No confluences. Exit when RSI(14) closes above 45 or after 10 days.
+# Generated and tuned on 2017-08 to 2022-06 only; picked on 2022-08 to 2024-06 (never the 2024-07 on holdout).
+# Test universe: point-in-time top 250 coins by 30-day volume, delisted coins included (validation: 126 trades on 62 entry days).
+# Signals on bar CLOSE, fill at NEXT bar's OPEN.
+# ─────────────────────────────────────────────────────────────────────────────
+name: Crypto Crash Rebound v3 (round 6 F2)
+summary: >-
+  Binance coins on the daily chart, long only. Buy after a day that closes at least 60% under its 60-day high with RSI(14)
+  below 30, in the upper 60% of the day's range. Stop 2 ATR under the entry. Exit when RSI(14) closes above 45 or after 10 days.
+spec_note: "[[Crypto Crash Rebound]]"
+status: idea   # round 6 finalist, frozen before any holdout look
+kind: swing
+market: crypto
+crypto_tier: alts
+symbols: [BINANCE:BTCUSDT, BINANCE:ETHUSDT, BINANCE:SOLUSDT]
+timeframe: 1d
+start: 2018-01-01
+end: null
+long:
+  rules:
+    - "close / highest(high, 60) - 1 < -0.6"
+    - "rsi(close, 14) < 30.0"
+    - "(close - low) / (high - low) > 0.4"
+short: null
+exit:
+  stop:   {type: atr, length: 14, mult: 2.0}
+  target: {type: none}
+  exit_when: "rsi(close, 14) > 45.0"
+  time_stop_bars: 10
+risk:
+  initial_equity: 10000
+  risk_per_trade_pct: 1.0
+  max_position_pct: 20
+costs: market

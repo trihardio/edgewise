@@ -2,9 +2,9 @@
 // the out-of-sample record that says how far to trust it (GET /api/brief/call, src/edgewise/brief/predict.py), and a
 // button that opens the Monte Carlo market simulation (GET /api/brief/simulation). Fetched live, so the morning
 // call appears by itself once the US session has closed.
-import { useEffect, useRef, useState } from 'react'
-import { api, useQuery, type BriefCall, type BriefSimulation, type CallRead } from '../api'
-import { Info, More, Notice, Skeleton } from '../components/ui'
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { api, useQuery, type Query, type BriefCall, type BriefSimulation, type CallRead } from '../api'
+import { Info, More, Notice, Skeleton, usePresence } from '../components/ui'
 import { fmtNum } from '../lib/format'
 import { pct, rate, shortDate } from './fmt'
 import { Chip, Section, Tile } from './parts'
@@ -69,10 +69,15 @@ function Fan({ s }: { s: BriefSimulation }) {
   )
 }
 
-function Simulation({ onClose }: { onClose: () => void }) {
+function Simulation({ open, onClose }: { open: boolean; onClose: () => void }) {
   const ref = useRef<HTMLDialogElement>(null)
   const q = useQuery<BriefSimulation>('brief:sim', () => api.briefSimulation(21))
-  useEffect(() => { ref.current?.showModal() }, [])
+  useEffect(() => { // stays mounted for the dialog's exit (base.css fades it out), so open and close are driven from here
+    const d = ref.current
+    if (!d) return
+    if (open && !d.open) d.showModal()
+    if (!open && d.open) d.close()
+  }, [open])
   const s = q.data
   return (
     <dialog ref={ref} className="bf-dialog" aria-label="IHSG Monte Carlo simulation" onClose={onClose}
@@ -119,21 +124,54 @@ function Simulation({ onClose }: { onClose: () => void }) {
 
 // ── the panel ────────────────────────────────────────────────────────────────
 
+/** The live reading for the next session: the 08:45 one once the US session is in, else the 16:30 one. */
+const liveRead = (c: BriefCall) => {
+  const next = c.horizons.find((h) => h.key === 'next')!
+  return c.night_in ? next.morning : next.evening
+}
+/** The call in a few words, for the title strip. */
+export const callWords = (c: BriefCall) => { const l = liveRead(c); return `${l.call} ${rate(l.p_up)}` }
+
+const T = ({ label, value, note, info, tone, className }: { label: string; value: ReactNode; note?: ReactNode; info?: ReactNode; tone?: string; className?: string }) => (
+  <div className={className ? `tile ${className}` : 'tile'}>
+    <span>{label}{info ? <Info label={`About ${label}`}>{info}</Info> : null}</span>
+    <b className={`num ${tone ?? ''}`}>{value}</b>
+    {note ? <small>{note}</small> : null}
+  </div>
+)
+
+/** The day's answer as tiles: the next-session call with its chance, then the measured hit rates that back it. */
+export function CallTiles({ c }: { c: BriefCall }) {
+  const next = c.horizons.find((h) => h.key === 'next')!
+  const live = liveRead(c)
+  const m = next.morning.record, mc = next.morning.monte_carlo
+  const tiers = m.tiers.filter((t) => t.hit !== null && t.edge >= 0.1)
+  return (
+    <div className="tiles bf-tiles bf-tiles-n" style={{ '--n': 5 + tiers.length, '--m': 4 + tiers.length } as CSSProperties /* the call tile is two cells wide on wide screens (--n cells), one on the middle ones (--m): every row is full */}>
+      <T className="bf-tile-call" label={HORIZON.next} value={live.call} tone={tone(live)} note={`${rate(live.p_up)} chance of a higher close than ${fmtNum(c.close, 2)}`}
+        info={c.night_in
+          ? <>The US session of {shortDate(c.us_bar)} is in. Calls this sure were right {live.tier?.hit != null ? rate(live.tier.hit) : rate(m.hit)} of the time since {m.from.slice(0, 4)}.</>
+          : <>This is the 16:30 reading, which has <b>no measured edge</b>. The call that works comes at 08:45, after the US close; the table below shows what it will say for each kind of US night.</>} />
+      <T label="Best honest hit rate" value={rate(m.hit, 1)} note={`at 08:45, ${fmtNum(m.n, 0)} calls`}
+        info={`Next session at 08:45, ${fmtNum(m.n, 0)} calls ${m.from.slice(0, 4)}–${m.to.slice(0, 4)}; Monte Carlo range ${rate(mc.interval[0], 1)} to ${rate(mc.interval[1], 1)}.`} />
+      <T label="Always saying up" value={rate(m.always_up, 1)} note="the bar to beat" info={`Luck alone reaches ${rate(mc.luck_95, 1)} in 1 run of 20.`} />
+      {tiers.map((t) => (
+        <T key={t.edge} label={`${fmtNum(50 + t.edge * 100, 0)}% sure or more`} value={rate(t.hit)} note={`${rate(t.share)} of days · ${fmtNum(t.n, 0)} calls`}
+          info={`When ${fmtNum(50 + t.edge * 100, 0)}% sure or more: right ${rate(t.hit)} of the time, on ${rate(t.share)} of days (${fmtNum(t.n, 0)} calls).`} />))}
+      <T label="Days moving 2%+" value={rate(m.big_days.hit)} note={`${fmtNum(m.big_days.n, 0)} days · ${rate(m.big_days.down_share)} falls`}
+        info={`Days that moved 2% or more: ${fmtNum(m.big_days.n, 0)} such days; ${rate(m.big_days.down_share)} of them were falls.`} />
+    </div>
+  )
+}
+
 function Body({ c }: { c: BriefCall }) {
   const next = c.horizons.find((h) => h.key === 'next')!
-  const live = c.night_in ? next.morning : next.evening
-  const m = next.morning.record, mc = next.morning.monte_carlo
+  const live = liveRead(c)
   const miss = c.largest_moves.find((x) => !x.called && x.move_pct < 0) // the largest fall the model did not see coming
+  const drivers = live.drivers.filter((d) => Math.abs(d.push) >= 0.02)
   return (
     <>
-      <p className="sa-do selectable">
-        <b>{HORIZON.next}: {live.call} ({rate(live.p_up)} chance of a higher close than {fmtNum(c.close, 2)}).</b>{' '}
-        <Info label="About this reading">
-          {c.night_in
-            ? <>The US session of {shortDate(c.us_bar)} is in. Calls this sure were right {live.tier?.hit != null ? rate(live.tier.hit) : rate(m.hit)} of the time since {m.from.slice(0, 4)}.</>
-            : <>This is the 16:30 reading, which has <b>no measured edge</b>. The call that works comes at 08:45, after the US close; the table below shows what it will say for each kind of US night.</>}
-        </Info>
-      </p>
+      <div className="bf-scroll">
       <table className="rep-table bf-calls">
         <caption className="sr-only">Direction call by horizon, at 16:30 and at 08:45</caption>
         <thead><tr><th scope="col" className="bf-left">Horizon</th><th scope="col" className="bf-left">At 16:30 (after the IDX close)</th>
@@ -142,23 +180,22 @@ function Body({ c }: { c: BriefCall }) {
           <tr key={h.key}><th scope="row" className="bf-left">{HORIZON[h.key]}</th>
             <Read r={h.evening} label="Out-of-sample" /><Read r={h.morning} label="Out-of-sample" /></tr>))}</tbody>
       </table>
-      <ul className="rep-tiles">
-        <Tile label="Best honest hit rate" value={rate(m.hit, 1)} note={`at 08:45, ${fmtNum(m.n, 0)} calls`}
-          info={`Next session at 08:45, ${fmtNum(m.n, 0)} calls ${m.from.slice(0, 4)}–${m.to.slice(0, 4)}; Monte Carlo range ${rate(mc.interval[0], 1)} to ${rate(mc.interval[1], 1)}.`} />
-        <Tile label="Always saying up" value={rate(m.always_up, 1)} note="the bar to beat"
-          info={`Luck alone reaches ${rate(mc.luck_95, 1)} in 1 run of 20.`} />
-        {m.tiers.filter((t) => t.hit !== null && t.edge >= 0.1).map((t) => (
-          <Tile key={t.edge} label={`${fmtNum(50 + t.edge * 100, 0)}% sure or more`} value={rate(t.hit)} note={`${rate(t.share)} of days · ${fmtNum(t.n, 0)} calls`}
-            info={`When ${fmtNum(50 + t.edge * 100, 0)}% sure or more: right ${rate(t.hit)} of the time, on ${rate(t.share)} of days (${fmtNum(t.n, 0)} calls).`} />))}
-        <Tile label="Days moving 2%+" value={rate(m.big_days.hit)} note={`${fmtNum(m.big_days.n, 0)} days · ${rate(m.big_days.down_share)} falls`}
-          info={`Days that moved 2% or more: ${fmtNum(m.big_days.n, 0)} such days; ${rate(m.big_days.down_share)} of them were falls.`} />
-      </ul>
+      </div>
       {next.if_night && (
-        <p className="bf-fine selectable"><b>If the US closes:</b>{' '}
-          {next.if_night.map((g) => <span key={g.night_pct} className="bf-ifnight">{g.night_pct > 0 ? '+' : g.night_pct < 0 ? '−' : ''}{fmtNum(Math.abs(g.night_pct), 0)}% → {g.call} ({rate(g.p_up)})</span>)}</p>)}
-      <p className="bf-fine selectable"><b>What is pushing {c.night_in ? 'the 08:45' : 'the 16:30'} call:</b>{' '}
-        {live.drivers.filter((d) => Math.abs(d.push) >= 0.02).map((d) => `${NAME[d.key] ?? d.key} (${d.push > 0 ? 'up' : 'down'})`).join(' · ') || 'nothing of size'}.</p>
+        <div className="bf-night selectable" role="group" aria-label="If the US closes">
+          <b className="bf-night-title">If the US closes</b>
+          <ul>{next.if_night.map((g) => (
+            <li key={g.night_pct}><span className="num">{g.night_pct > 0 ? '+' : g.night_pct < 0 ? '−' : ''}{fmtNum(Math.abs(g.night_pct), 0)}%</span>
+              <b>{g.call}</b><span className="num mute">{rate(g.p_up)} up</span></li>))}</ul>
+        </div>)}
+      <div className="bf-push selectable">
+        <b className="bf-night-title">What is pushing {c.night_in ? 'the 08:45' : 'the 16:30'} call</b>
+        {drivers.length
+          ? <ul className="bf-chips">{drivers.map((d) => <li key={d.key}><Chip tone={d.push > 0 ? 'up' : 'dn'}>{NAME[d.key] ?? d.key}<span className="mute">{d.push > 0 ? 'up' : 'down'}</span></Chip></li>)}</ul>
+          : <span className="mute bf-fine">Nothing of size.</span>}
+      </div>
       <details className="sa-sources"><summary>The 12 largest moves since {c.test_from.slice(0, 4)}, and what the 08:45 model said</summary>
+        <div className="sa-fold">
         <table className="rep-table">
           <thead><tr><th scope="col" className="bf-left">Session</th><th scope="col">IHSG</th><th scope="col">Model's chance up</th><th scope="col" className="bf-left">Called</th></tr></thead>
           <tbody>{c.largest_moves.map((x) => (
@@ -167,6 +204,7 @@ function Body({ c }: { c: BriefCall }) {
         </table>
         <p className="mute bf-fine selectable">A shock that starts in Jakarta or mid-session is in no overnight number{miss ? <> ({miss.date}: {pct(miss.move_pct, 1)} with the model at {rate(miss.p_up)} up)</> : null}.
           Falls that start abroad are usually caught.</p>
+        </div>
       </details>
       <More label="Method and limits">
         <p>A 99% hit rate is not reachable on daily direction, here or anywhere: the model is right about 6 days in 10 at 08:45 and no better than a coin at 16:30, and it says so
@@ -179,17 +217,18 @@ function Body({ c }: { c: BriefCall }) {
   )
 }
 
-export function CallSection() {
-  const q = useQuery<BriefCall>('brief:call', api.briefCall, 15 * 60_000)
+/** `q` is the one live fetch of the call (GET /api/brief/call), made by the screen so the title strip and the tiles share it. */
+export function CallSection({ q }: { q: Query<BriefCall> }) {
   const [sim, setSim] = useState(false)
+  const simShown = usePresence(sim)
   return (
-    <Section title="IHSG call" aside={q.data ? `after the ${shortDate(q.data.date)} close` : undefined}
+    <Section cols={7} fill title="IHSG call" aside={q.data ? `after the ${shortDate(q.data.date)} close` : undefined}
       info="Bullish or bearish for the next session, the one after and the next five, each with the measured out-of-sample hit rate.">
       {q.data ? <Body c={q.data} /> : q.error
         ? <Notice title="The call did not load" action={<button type="button" className="btn btn-quiet btn-sm" onClick={q.refresh}>Try again</button>}>{q.error.message}</Notice>
         : <div className="bf-skel">{[0, 1, 2, 3].map((i) => <Skeleton key={i} h={i ? 36 : 28} />)}</div>}
-      <p><button type="button" className="btn btn-sm" onClick={() => setSim(true)}>View IHSG Monte Carlo simulation</button></p>
-      {sim && <Simulation onClose={() => setSim(false)} />}
+      <div className="bf-foot"><button type="button" className="btn btn-quiet btn-sm" onClick={() => setSim(true)}>View IHSG Monte Carlo simulation</button></div>
+      {simShown && <Simulation open={sim} onClose={() => setSim(false)} />}
     </Section>
   )
 }

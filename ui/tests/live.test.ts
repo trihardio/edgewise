@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { applyEvent, current, finishAll, lanes, phases, tally, type LiveEvent, type Step } from '../src/desk/live.ts'
+import { applyEvent, current, finishAll, focusOf, lanes, notesTouched, phases, tally, type LiveEvent, type Step } from '../src/desk/live.ts'
 
 const run = (events: LiveEvent[]) => events.reduce<Step[]>((steps, ev, i) => applyEvent(steps, ev, 1000 + i), [])
 const step = (id: string, kind: 'read' | 'crawl' = 'read', sub: string | null = null): LiveEvent =>
@@ -84,4 +84,68 @@ test('a failed run marks the phase it failed in, and a teammate briefed twice ke
   assert.equal(l.end, undefined)
   assert.deepEqual(phases(s, 'error', true).map((p) => p.status), ['done', 'failed', 'pending'])
   assert.equal(phases([], 'done', true).find((p) => p.id === 'team')?.note, 'not used')
+})
+
+test('a company page attaches to its step, shows its site as the detail, and counts as a page fetched', () => {
+  const page = { url: 'https://www.acme.co.id/tentang', source: 'company website', lines: ['Laba naik 30%'], hits: [], found: 1 }
+  const s = run([
+    { type: 'step', id: 'docs', tool: 'docs', kind: 'crawl', label: 'Reading', detail: 'website', sub: null },
+    { type: 'doc', id: 'docs', ...page },
+    { type: 'doc', id: 'docs', url: 'https://www.acme.co.id/b', source: 'company website', error: 'HTTP 404' },
+    { type: 'doc', id: 'nope', ...page },
+  ])
+  assert.equal(s[0].docs?.length, 2)
+  assert.equal(s[0].docs?.[0].url, page.url)
+  assert.equal(s[0].detail, 'acme.co.id')
+  assert.equal(tally(s).crawl, 1) // the page not read is not counted
+})
+
+test('reading the company pages is part of the data pack phase', () => {
+  const s = run([{ type: 'step', id: 'docs', tool: 'docs', kind: 'crawl', label: 'Reading', detail: '', sub: null }])
+  const ph = phases(s, 'running', true)
+  assert.equal(ph[0].id, 'pack')
+  assert.equal(ph[0].status, 'active')
+})
+
+test('a step keeps its whole target and what the tool gave back; a Write keeps the lines it wrote', () => {
+  const s = run([
+    { type: 'step', id: 'r', tool: 'Read', kind: 'read', label: 'Reading a note', detail: 'vault/…', sub: null, target: 'vault/a/Long Note.md' },
+    { type: 'step_done', id: 'r', ok: true, out: { start: 5, lines: ['x', 'y'] } },
+    { type: 'step', id: 'w', tool: 'Write', kind: 'write', label: 'Writing a note', detail: '', sub: null, target: 'vault/b.md', lines: ['# B'] },
+  ])
+  assert.equal(s[0].target, 'vault/a/Long Note.md')
+  assert.deepEqual(s[0].out, { start: 5, lines: ['x', 'y'] })
+  assert.deepEqual(s[1].out, { lines: ['# B'] })
+})
+
+test('thinking text gathers in one step and keeps only its newest 700 characters', () => {
+  const long = 'a'.repeat(690)
+  const s = run([{ type: 'think', sub: null, text: 'first' }, { type: 'think', sub: null }, { type: 'think', sub: null, text: long + ' end' }])
+  assert.equal(s.length, 1)
+  assert.equal(s[0].text?.length, 700)
+  assert.ok(s[0].text?.endsWith(' end'))
+  assert.equal(run([{ type: 'think', sub: null }])[0].text, undefined) // no text sent, none shown
+})
+
+test('the content view follows the step under way, and holds the last content while the bot thinks in silence', () => {
+  const s = run([
+    { type: 'step', id: 'r', tool: 'Read', kind: 'read', label: 'r', detail: '', sub: null, target: 'vault/a.md' },
+    { type: 'step_done', id: 'r', ok: true, out: { lines: ['x'] } },
+    { type: 'think', sub: null },
+  ])
+  assert.equal(focusOf(s, current(s))?.id, 'r')
+  const t = run([{ type: 'think', sub: null, text: 'hm' }])
+  assert.equal(focusOf(t, current(t))?.kind, 'think')
+  const d = run([step('a'), { type: 'step', id: 'p', tool: 'TodoWrite', kind: 'plan', label: 'p', detail: '', sub: null }])
+  assert.equal(focusOf(d, current(d)), undefined) // a plan has no content: its scene plays
+})
+
+test('the brain lists vault notes in the order the run reached them; a found note moves to where it is read', () => {
+  const s = run([
+    { type: 'step', id: 'g', tool: 'Grep', kind: 'scan', label: 'g', detail: '', sub: null, target: 'gate' },
+    { type: 'step_done', id: 'g', ok: true, out: { lines: [], notes: ['vault/b.md', 'vault/c.md'] } },
+    { type: 'step', id: 'r', tool: 'Read', kind: 'read', label: 'r', detail: '', sub: null, target: 'vault/b.md' },
+    { type: 'step', id: 'x', tool: 'Read', kind: 'read', label: 'x', detail: '', sub: null, target: 'config/risk.yaml' },
+  ])
+  assert.deepEqual(notesTouched(s), [{ path: 'vault/c.md', how: 'found' }, { path: 'vault/b.md', how: 'read' }])
 })

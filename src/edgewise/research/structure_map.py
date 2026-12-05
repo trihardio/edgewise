@@ -3,15 +3,18 @@
 Layers, each a list of drawings in the format Edgewise's chart paints (ui/src/chart/tvdrawings.ts):
 - structure: the zigzag through confirmed swings, each swing named HH / HL / LH / LL, and the last breaks of
   structure (a close through the latest confirmed swing: BOS with the trend, CHoCH against it)
-- trend: the line through the last two swing lows when they rise and through the last two swing highs when they
-  fall; once a close has gone through one it stops at that bar, dashed and grey
+- trend: support and resistance trend lines with their touch count (rules: ta/chartlines.py), the parallel channel
+  line when swings touch it, and a line broken in the last 30 bars, cut at the break, dashed and grey
 - zones: support and resistance zones, where two or more swings turned within half an ATR of each other
 - fib: retracement of the main swing of the last 120 bars
 - gaps: fair value gaps (three-bar imbalances) that later bars have not filled
+- patterns: the XABCD pattern on the last five swings, the latest double top or bottom with its neckline and
+  measured target, a regular RSI divergence on the last two swings, and candlestick patterns on the last three bars
+- elliott: the latest five-wave count on the confirmed swings that passes the three Elliott rules, labelled (1)-(5)
 
 No lookahead: a swing needs N bars on each side, so it exists only from N bars after it printed, and a swing or a
-break drawn today does not move when new bars arrive. The newest N bars can therefore hold no swing yet. Trend lines
-and zones are rebuilt from the latest swings, so those do change as new swings confirm.
+break drawn today does not move when new bars arrive. The newest N bars can therefore hold no swing yet. Trend lines,
+zones and patterns are rebuilt from the confirmed swings, so those do change as new swings confirm.
 Drawings go on Edgewise's own charts only; nothing is written to TradingView.
 """
 
@@ -22,7 +25,10 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
-from edgewise.brief.drawings import _shape, fib, zigzag
+from edgewise.brief.drawings import _shape, fib, xabcd, zigzag
+from edgewise.ta import chartlines as tl
+from edgewise.ta.candles import patterns as candle_patterns
+from edgewise.ta.indicators import rsi
 
 N = 5  # bars each side that confirm a swing
 WINDOW = 120  # bars searched for the Fibonacci swing and for open gaps
@@ -30,7 +36,13 @@ NEAR = 250  # a zone must touch the price range of this many latest bars: older 
 MA = (20, 50, 200)
 UP, DOWN, MUTE, AMBER, LILAC = "#7cc9a8", "#f23645", "#8e99b1", "#e3b46a", "#c9b6e4"  # ui/src/styles/tokens.css
 FIB = ((0, MUTE), (0.236, AMBER), (0.382, AMBER), (0.5, AMBER), (0.618, AMBER), (0.786, AMBER), (1, MUTE))
-LAYERS = ("structure", "trend", "zones", "fib", "gaps")
+LAYERS = ("structure", "trend", "zones", "fib", "gaps", "patterns", "elliott")
+# candlestick patterns worth a label, strongest first (ta/candles.py): name, label, +1 bullish / -1 bearish
+CANDLES = (("morning_star", "Morning star", 1), ("evening_star", "Evening star", -1),
+           ("three_white_soldiers", "Three white soldiers", 1), ("three_black_crows", "Three black crows", -1),
+           ("engulfing_bull", "Bullish engulfing", 1), ("engulfing_bear", "Bearish engulfing", -1),
+           ("piercing", "Piercing line", 1), ("dark_cloud", "Dark cloud cover", -1),
+           ("hammer", "Hammer", 1), ("shooting_star", "Shooting star", -1))
 
 
 def _rgba(hex_: str, alpha: float) -> str:
@@ -77,17 +89,73 @@ def _atr(h: np.ndarray, lo: np.ndarray, c: np.ndarray, n: int = 14) -> float:
     return float(tr[-n:].mean())
 
 
-def _trend_line(id_: str, a: tuple[int, float, str], b: tuple[int, float, str], c: np.ndarray, times: list[int],
-                support: bool) -> dict[str, Any]:
-    """The line through two swings, run on to the right. Once a close crosses it, it stops at that bar, grey and dashed."""
-    slope = (b[1] - a[1]) / (b[0] - a[0])
-    at = lambda k: b[1] + slope * (k - b[0])
-    cut = next((k for k in range(b[0] + 1, len(c)) if (c[k] < at(k) if support else c[k] > at(k))), None)
-    if cut is None:
-        return _shape(id_, "LineToolTrendLine", [(times[a[0]], a[1]), (times[b[0]], b[1])],
-                      {"linecolor": UP if support else DOWN, "linewidth": 1, "linestyle": 0, "extendRight": True})
-    return _shape(id_, "LineToolTrendLine", [(times[a[0]], a[1]), (times[cut], at(cut))],
-                  {"linecolor": MUTE, "linewidth": 1, "linestyle": 2, "text": "broken", "textcolor": MUTE})
+def _trend_lines(times: list[int], h: np.ndarray, lo: np.ndarray, c: np.ndarray, ph: list[int],
+                 pl: list[int]) -> list[dict[str, Any]]:
+    """Support lines under the swing lows and resistance lines over the swing highs (ta/chartlines.py), each named
+    with its touches; the first line of a side also gets its channel line; a broken line stops at its break."""
+    n, frac, last = len(c), tl.range_frac(h, lo, c), float(c[-1])
+    out: list[dict[str, Any]] = []
+    for support, x, piv, opp in ((True, lo, pl, ph), (False, h, ph, pl)):
+        word, col = ("Support", UP) if support else ("Resistance", DOWN)
+        text = {"horzLabelsAlign": "right", "vertLabelsAlign": "bottom" if support else "top", "fontsize": 10}
+        for k, ln in enumerate(tl.choose(tl.trend_lines(x, c, piv, frac, support), n, frac, last)):
+            id_, start = f"trend-{word.lower()}-{k + 1}", (times[ln["a"]], ln["p0"])
+            if ln["cut"] is not None:
+                out.append(_shape(id_, "LineToolTrendLine", [start, (times[ln["cut"]], tl.at(ln, ln["cut"]))],
+                                  {"linecolor": MUTE, "linewidth": 1, "linestyle": 2, "textcolor": MUTE,
+                                   "text": f"Broken {word.lower()}", **text}))
+                continue
+            out.append(_shape(id_, "LineToolTrendLine", [start, (times[-1], tl.at(ln, n - 1))],
+                              {"linecolor": col, "linewidth": 2 if len(ln["touches"]) >= 3 else 1, "linestyle": 0,
+                               "extendRight": True, "textcolor": col, "text": f"{word} ×{len(ln['touches'])}", **text}))
+            ch = tl.channel(ln, h, lo, opp, frac, support) if k == 0 else None
+            if ch:
+                out.append(_shape(f"channel-{word.lower()}", "LineToolTrendLine",
+                                  [(times[ch["a"]], ch["p0"]), (times[-1], tl.at(ch, n - 1))],
+                                  {"linecolor": col, "linewidth": 1, "linestyle": 2, "extendRight": True, "textcolor": col,
+                                   "text": "Channel", **text, "vertLabelsAlign": "top" if support else "bottom"}))
+    return out
+
+
+def _patterns(times: list[int], d: pd.DataFrame, zz: list[tuple[int, float, str]]) -> list[dict[str, Any]]:
+    """XABCD, the latest double top or bottom, an RSI divergence and the last bars' candlestick patterns."""
+    h, lo, c = (d[k].to_numpy(float) for k in ("high", "low", "close"))
+    n, frac = len(c), tl.range_frac(h, lo, c)
+    out = [x for x in [xabcd(times, zz)] if x]
+    text = {"horzLabelsAlign": "right", "fontsize": 10}
+    found = [p for p in (tl.double(zz, c, frac, True), tl.double(zz, c, frac, False)) if p]
+    if found:
+        p = max(found, key=lambda p: p["second"][0])  # the later one: both at once is a range
+        top = p["kind"] == "double top"
+        col, (jm, pm), done = (DOWN if top else UP), p["neck"], p["confirmed"] is not None
+        out.append(_shape("double", "LineToolTrendLine", [(times[p["first"][0]], p["first"][1]), (times[p["second"][0]], p["second"][1])],
+                          {"linecolor": col, "linewidth": 2, "linestyle": 0, "textcolor": col, "text": p["kind"].capitalize(),
+                           "horzLabelsAlign": "center", "vertLabelsAlign": "top" if top else "bottom", "fontsize": 10}))
+        out.append(_shape("double-neck", "LineToolTrendLine", [(times[jm], pm), (times[-1], pm)],
+                          {"linecolor": col, "linewidth": 1, "linestyle": 2, "extendRight": True, "textcolor": col,
+                           "text": "Neckline broken" if done else "Neckline", **text, "vertLabelsAlign": "bottom" if top else "top"}))
+        if done and p["target"] > 0:
+            out.append(_shape("double-target", "LineToolTrendLine", [(times[p["confirmed"]], p["target"]), (times[-1], p["target"])],
+                              {"linecolor": col, "linewidth": 1, "linestyle": 1, "extendRight": True, "textcolor": col,
+                               "text": "Measured target", **text, "vertLabelsAlign": "bottom" if top else "top"}))
+    dv = tl.divergence(zz, rsi(d["close"]).to_numpy(), n)
+    if dv:
+        bull = dv["kind"] == "bullish"
+        out.append(_shape("divergence", "LineToolTrendLine", [(times[dv["first"][0]], dv["first"][1]), (times[dv["second"][0]], dv["second"][1])],
+                          {"linecolor": LILAC, "linewidth": 2, "linestyle": 0, "textcolor": LILAC,
+                           "text": f"{'Bullish' if bull else 'Bearish'} RSI divergence", "horzLabelsAlign": "center",
+                           "vertLabelsAlign": "bottom" if bull else "top", "fontsize": 10}))
+    tail = d.tail(60)  # enough for the patterns' ATR and trend test; only the last three bars are read
+    fired = candle_patterns(tail) if len(tail) >= 30 else {}
+    for back in range(1, min(3, len(tail)) + 1):
+        hit = next(((label, sign) for name, label, sign in CANDLES if bool(fired[name]().iloc[-back])), None) if fired else None
+        if hit:
+            j = n - back
+            out.append(_shape(f"candle-{j}", "LineToolText", [(times[j], lo[j] if hit[1] > 0 else h[j])],
+                              {"text": hit[0], "color": UP if hit[1] > 0 else DOWN, "fontsize": 10, "align": "center",
+                               "dy": 12 if hit[1] > 0 else -12}))
+            break  # one label: the newest bar that shows a pattern
+    return out
 
 
 def _zones(h: np.ndarray, lo: np.ndarray, ph: list[int], pl: list[int], close: float, tol: float,
@@ -133,8 +201,10 @@ def _zones(h: np.ndarray, lo: np.ndarray, ph: list[int], pl: list[int], close: f
     return shapes, [{k: z[k] for k in ("low", "high", "touches", "side", "flip")} for z in keep]
 
 
-def _gaps(h: np.ndarray, lo: np.ndarray, close: float, atr: float, times: list[int]) -> list[dict[str, Any]]:
-    """Three-bar imbalances of at least a quarter ATR, cut down to the part no later bar has traded into."""
+def open_gaps(h: np.ndarray, lo: np.ndarray, atr: float) -> list[tuple[int, float, float]]:
+    """(bar, bottom, top) of each three-bar imbalance of at least a quarter ATR, cut down to the part no later bar has
+    traded into, so a bullish gap is always below the price and a bearish one above it. The chart draws these and limit
+    plans (screener/limits.py) enter at them."""
     n, found = len(h), []
     for i in range(max(2, n - WINDOW), n):
         later_lo = lo[i + 1:].min() if i + 1 < n else np.inf
@@ -146,12 +216,39 @@ def _gaps(h: np.ndarray, lo: np.ndarray, close: float, atr: float, times: list[i
         else:
             continue
         if top > bottom:
-            found.append((abs((top + bottom) / 2 - close), i, bottom, top))
+            found.append((i, bottom, top))
+    return found
+
+
+def _gaps(h: np.ndarray, lo: np.ndarray, close: float, atr: float, times: list[int]) -> list[dict[str, Any]]:
+    """The four open gaps nearest the close, as drawings."""
+    found = [(abs((top + bottom) / 2 - close), i, bottom, top) for i, bottom, top in open_gaps(h, lo, atr)]
     return [_shape(f"gap{k + 1}", "LineToolRectangle", [(times[i - 1], top), (times[-1], bottom)],
                    {"color": _rgba(LILAC, 0.5), "linewidth": 1, "backgroundColor": _rgba(LILAC, 0.10),
                     "fillBackground": True, "extendRight": True, "text": "Gap", "textColor": LILAC, "fontSize": 10,
                     "textRight": True})
             for k, (_, i, bottom, top) in enumerate(sorted(found)[:4])]
+
+
+def elliott(zz: list[tuple[int, float, str]], times: list[int]) -> list[dict[str, Any]]:
+    """The latest six alternating swings that pass the three Elliott rules as a five-wave move (the same check as
+    brief/story.py): wave 2 keeps wave 1's start, wave 3 is not the shortest, wave 4 stays out of wave 1. Most charts
+    hold no clean count; then nothing is drawn rather than a forced one. A reading, not a tested signal."""
+    for k in range(len(zz) - 6, -1, -1):
+        w = zz[k:k + 6]
+        p = [x[1] for x in w]
+        s = 1 if w[0][2] == "L" else -1
+        w1, w3, w5 = s * (p[1] - p[0]), s * (p[3] - p[2]), s * (p[5] - p[4])
+        if w1 > 0 and w3 > 0 and w5 > 0 and s * (p[2] - p[0]) > 0 and w3 >= min(w1, w5) and s * (p[4] - p[1]) > 0:
+            col = UP if s > 0 else DOWN
+            out = [_shape(f"elliott-{w[0][0]}", "LineToolPath", [(times[j], q) for j, q, _ in w],
+                          {"linecolor": _rgba(col, 0.8), "linewidth": 2, "linestyle": 0})]
+            for n, (j, q, kind) in enumerate(w[1:], 1):
+                out.append(_shape(f"elliott-{j}-w{n}", "LineToolText", [(times[j], q)],
+                                  {"text": f"({n})", "color": col, "fontsize": 11, "align": "center",
+                                   "dy": -11 if kind == "H" else 11}))
+            return out
+    return []
 
 
 def compute(df: pd.DataFrame, bars: int = 1000) -> dict[str, Any]:
@@ -193,11 +290,12 @@ def compute(df: pd.DataFrame, bars: int = 1000) -> dict[str, Any]:
                                 {"linecolor": col, "linewidth": 1, "linestyle": 2, "text": e["kind"], "textcolor": col}))
 
     lows, highs = [p for p in zz if p[2] == "L"], [p for p in zz if p[2] == "H"]
-    # the two classic lines only: rising lows (an uptrend's support) and falling highs (a downtrend's resistance)
-    if len(lows) >= 2 and lows[-1][1] > lows[-2][1]:
-        add("trend", _trend_line("trend-lows", lows[-2], lows[-1], c, times, support=True))
-    if len(highs) >= 2 and highs[-1][1] < highs[-2][1]:
-        add("trend", _trend_line("trend-highs", highs[-2], highs[-1], c, times, support=False))
+    for s in _trend_lines(times, h, lo, c, ph, pl):
+        add("trend", s)
+    for s in _patterns(times, d, zz):
+        add("patterns", s)
+    for s in elliott(zz, times):
+        add("elliott", s)
 
     atr = _atr(h, lo, c)
     zone_shapes, zones = _zones(h, lo, ph, pl, close, atr / 2, times)

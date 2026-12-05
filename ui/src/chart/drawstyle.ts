@@ -301,7 +301,8 @@ const set = <K extends keyof Style>(o: Partial<Style>, k: K, v: Style[K] | undef
 function levelsOf(p: Props, base: Level[], n: number): Level[] {
   const out = base.length ? base.map((l) => ({ ...l })) : []
   for (let i = 0; i < n; i++) {
-    const raw = p[`level${i + 1}`]
+    const saved = p[`level${i + 1}`] // an object in settings; on a drawing, a list: [coeff, colour, visible, …]
+    const raw = Array.isArray(saved) ? { coeff: saved[0], color: saved[1], visible: saved[2], linestyle: saved[3], linewidth: saved[4] } as Props : saved
     if (!isObj(raw)) continue
     const prev = out[i] ?? { v: 0, on: false, color: '#787B86' }
     out[i] = {

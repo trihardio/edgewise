@@ -60,7 +60,7 @@ function Basket() {
       <form className="q-tools" onSubmit={submit} aria-label="Basket to test">
         <input className="input q-basket-in" aria-label="Symbols, comma separated" value={text} onChange={(e) => setText(e.target.value)} />
         <Pick label="Years" value={years} onChange={setYears} options={YEARS.map((y) => ({ key: y, label: `${y}y` }))} />
-        <button type="submit" className="btn btn-sm">Test</button>
+        <button type="submit" className="btn btn-quiet btn-sm">Test</button>
       </form>
       <Ready q={q} h={160} failed="The basket did not load" fallback={<Placeholder blocks={[60, 100]} />}>{(c) => <Coint c={c} />}</Ready>
     </Panel>

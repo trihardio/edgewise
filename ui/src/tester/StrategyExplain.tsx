@@ -5,7 +5,7 @@ import { useState } from 'react'
 import { api, useQuery, type Concept, type ExplainRole, type ExplainStep } from '../api'
 import { BriefChart } from '../brief/BriefChart'
 import { inline } from '../components/DeskMarkdown'
-import { Notice, Skeleton } from '../components/ui'
+import { Notice, Skeleton, usePresence } from '../components/ui'
 import { ConceptSketch } from './ConceptSketch'
 
 const NONE: (number | null)[] = [] // stable, so the chart is not rebuilt on every render
@@ -49,7 +49,7 @@ function Head({ n, step, name, also }: { n: number; step: ExplainStep; name?: st
     <span className="sx-sum">
       <span className="sx-n num" aria-hidden="true">{n}</span>
       <span className="sx-what">
-        <span className="sx-title"><b>{name ?? ROLE[step.role]}</b><span className="sx-role" data-role={step.role}>{ROLE[step.role]}</span></span>
+        <span className="sx-title"><b>{name ?? ROLE[step.role]}</b>{name && <span className="sx-role" data-role={step.role}>{ROLE[step.role]}</span>}</span>
         {step.text && <span className="sx-text clamp-3" title={String(step.text).replace(/[*`]/g, '')}>{inline(String(step.text))}</span>}
         {also && <span className="sx-text mute">Explained in step {also}.</span>}
       </span>
@@ -59,11 +59,12 @@ function Head({ n, step, name, also }: { n: number; step: ExplainStep; name?: st
 
 function Card({ n, step, c }: { n: number; step: ExplainStep; c: Concept }) {
   const [open, setOpen] = useState(false)
+  const shown = usePresence(open, 180) // the body stays mounted while the card folds shut (--dur-pop)
   const ex = c.example
   return (
     <details className="sx-card" onToggle={(e) => setOpen(e.currentTarget.open)}>
       <summary><Head n={n} step={step} name={c.name} /></summary>
-      {open && ( // the chart mounts only when the card opens: a closed card costs nothing
+      {shown && ( // the chart mounts only when the card opens and leaves after it has shut: a closed card costs nothing
         <div className="sx-body">
           <ConceptSketch sketch={c.sketch} name={c.name} />
           <h3 className="label sx-h">What it is</h3>

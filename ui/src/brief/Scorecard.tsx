@@ -174,10 +174,12 @@ export function ScorecardSection({ brief }: { brief: Brief }) {
   }
   return (
     <Section title="Scorecard" aside={`built ${sc.built_at.slice(0, 10)}`} bare>
-      <Calibration sc={sc} />
-      <PickRecords sc={sc} />
+      <div className="bf-two">
+        <Calibration sc={sc} />
+        <Forward live={brief.live} />
+      </div>
       <Gates sc={sc} />
-      <Forward live={brief.live} />
+      <More label="Pick records by cost model"><PickRecords sc={sc} /></More>
       {notes}
       <p className="mute bf-fine">Data: {sc.data.source}, {sc.data.first} to {sc.data.last}, {fmtNum(sc.data.stocks, 0)} stocks.</p>
     </Section>

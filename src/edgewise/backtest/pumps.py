@@ -14,6 +14,9 @@ or untraded ones, and pump-and-dump schemes. Two layers:
 
 The same pump rule, inverted, is the starting point for the pump-and-dump strategy Rassam plans to build later
 (memory: pump-profit-mode-later).
+
+3. **Crypto movers** (`crypto_movers`, 2026-11-28): the fastest USDT perps now, from the screener's cached table, with
+   a stage and the side the event study supports (vault: "2026-11-28 Crypto pump and dump study").
 """
 
 from __future__ import annotations
@@ -121,3 +124,71 @@ def scan(days: int = 120, top: int = 30, panel: pd.DataFrame | None = None) -> l
                                       "rule": pump_expr(config("idx")), "stocks": rows}), indent=1, allow_nan=False),
                           encoding="utf-8")
     return rows
+
+
+# ── crypto movers (no AI): the perps moving fastest right now, staged by the 2026-11-28 event study ──
+# Stages put the study's events (scripts/research/crypto_pump_study.py) on the live screener table's fields:
+#   dumping   chg_1h <= -10% on rvol_1h >= 5 (study event DROP1), or a coin up 30%+ in 24 h now down 5%+ in the hour
+#   early     chg_1h >= +10% on rvol_1h >= 5 (study event SPIKE1) and under +30% in 24 h
+#   extended  chg_24h >= +30% (study event PUMP24's price leg; the table has no 7-day volume baseline to test its 3x)
+#   quiet     none of these
+STUDY_NOTE = "2026-11-28 Crypto pump and dump study"
+MOVERS_CANDIDATES = ROOT / "data" / "cache" / "pump_candidates_crypto.json"
+MIN_VALUE_24H = 1e6  # the study's floor: under $1M a day the fills it priced are not credible
+# The side the study supports per stage, or None. Only cells that held in sample AND out of sample may set one; on
+# 2026-11-28 none did (27 cells, looks 1 and 2 in the study note), so every bias is None.
+STAGE_BIAS: dict[str, str | None] = {"early": None, "extended": None, "dumping": None}
+STAGE_EVIDENCE: dict[str, str] = {  # what the study measured for the stage, net per trade, quoted in `why`
+    "early": "shorting the next open made +1.5% over 24 h in sample but +0.2% out of sample, riding it lost",
+    "extended": "shorting the next open made +1.4% over 24 h in sample but +0.7% out of sample, riding it lost",
+    "dumping": "neither the rebound long nor the continuation short held",
+}
+
+
+def _stage(chg_1h: float, rvol: float, chg_24h: float | None) -> str:
+    up_day = chg_24h is not None and chg_24h >= 30
+    if (chg_1h <= -10 and rvol >= 5) or (up_day and chg_1h <= -5):
+        return "dumping"
+    if chg_1h >= 10 and rvol >= 5 and not up_day:
+        return "early"
+    return "extended" if up_day else "quiet"
+
+
+def _why(stage: str, chg_1h: float, rvol: float, chg_24h: float | None) -> str:
+    day = "" if chg_24h is None else f", {chg_24h:+.0f}% in 24 h"
+    move = f"{chg_1h:+.1f}% in the last hour on {rvol:.1f}x volume{day}"
+    if stage == "quiet":
+        return f"{move[0].upper()}{move[1:]}: no pump or dump stage."
+    bias, ev = STAGE_BIAS.get(stage), STAGE_EVIDENCE.get(stage, STUDY_NOTE)
+    if bias is None:
+        return f"{move[0].upper()}{move[1:]}: {stage}; stand aside, no side held out of sample in the study ({ev})."
+    return f"{move[0].upper()}{move[1:]}: {stage}; {bias} per the study ({ev})."
+
+
+def crypto_movers(venue: str = "binance", top: int = 30) -> dict[str, Any]:
+    """The fastest-moving USDT perps now, ranked by |chg_1h| x rvol_1h, with a stage and the side the event study
+    supports. Built on the screener's cached table (screener/crypto.py): no new requests, no AI."""
+    from edgewise.screener import crypto
+
+    t = crypto.table(venue)
+    rows = []
+    for r in t.get("rows", []):
+        chg, rvol, value = r.get("chg_1h"), r.get("rvol_1h"), r.get("vol_1d")
+        if chg is None or rvol is None or r.get("last") is None or not value or value < MIN_VALUE_24H:
+            continue
+        stage = _stage(chg, rvol, r.get("chg_1d"))
+        rows.append({"symbol": str(r["symbol"]).removesuffix(".P"), "venues": r.get("venues"), "price": r["last"],
+                     "chg_1h": chg,
+                     "chg_24h": r.get("chg_1d"), "rvol_1h": rvol, "vlt_1h": r.get("vlt_1h"),
+                     "funding_h": r.get("funding_h"), "oi_chg_1h": r.get("oi_chg_1h"), "value_24h": value,
+                     "stage": stage, "bias": STAGE_BIAS.get(stage), "why": _why(stage, chg, rvol, r.get("chg_1d")),
+                     "_speed": abs(chg) * rvol})
+    rows.sort(key=lambda x: -x["_speed"])
+    for x in rows:
+        del x["_speed"]
+    return {"as_of": t.get("as_of") or datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"), "venue": venue,
+            "rows": rows[:top],
+            "rules": ("Ranked by |1h change| x 1h relative volume, coins under $1M a day left out; dumping = down 10%+ "
+                      "in the hour on 5x volume or a 30%+ day coin falling 5%+ in the hour, early = up 10%+ in the hour "
+                      "on 5x volume and under 30% on the day, extended = up 30%+ on the day; bias only where the "
+                      f"event study ({STUDY_NOTE}) held in and out of sample, which no stage did.")}

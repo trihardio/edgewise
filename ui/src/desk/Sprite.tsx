@@ -2,6 +2,7 @@
 // An avatar PNG from the API (ui/assets/bots/<id>.png) replaces the code-drawn sprite when it exists.
 import { useEffect, useRef } from 'react'
 import { PALETTE, SPRITES } from './sprites'
+import './sprite.css'
 
 const SIZE = 32
 const rowsOf = (id: string) => SPRITES[id] ?? SPRITES._generic
@@ -46,7 +47,7 @@ function Frame({ id, scale, frame }: { id: string; scale: number; frame: 0 | 1 }
 export function Sprite({ id, scale, avatar, idle = true }: { id: string; scale: number; avatar?: string; idle?: boolean }) {
   const px = SIZE * scale
   return (
-    <span className="sprite" style={{ width: px, height: px }}>
+    <span className="sprite" data-idle={idle && !avatar || undefined} style={{ width: px, height: px }}>
       {avatar
         ? <img src={avatar} width={px} height={px} alt="" />
         : <><Frame id={id} scale={scale} frame={0} />{idle && <Frame id={id} scale={scale} frame={1} />}</>}

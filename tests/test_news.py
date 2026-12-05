@@ -229,6 +229,9 @@ def test_ai_summary_feeds_titles_once_and_caches(tmp_path, monkeypatch):
     assert a["text"] == "In short: deal." and not a["cached"] and b["cached"] and len(calls) == 1
     assert "Akuisisi" in calls[0] and "Atsiri" not in calls[0]  # other companies never reach the model
     assert nw.ai_summary("IDX:BUMI", 2160, refresh=True)["cached"] is False and len(calls) == 2
+    for coin in ("牛来", "龙虾"):  # two Chinese names of the same length must not share a cache file
+        nw.ai_summary(f"BINANCE:{coin}USDT.P", 2160)
+    assert len(list((tmp_path / "data" / "cache" / "news_ai").glob("BINANCE_*"))) == 2
 
 
 def test_ai_summary_route_is_post_only_and_blocks_foreign_pages(monkeypatch):

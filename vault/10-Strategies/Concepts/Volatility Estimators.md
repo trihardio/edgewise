@@ -2,7 +2,7 @@
 type: concept
 status: draft
 family: Quant
-aliases: ['Range-based volatility', 'Yang-Zhang', 'Parkinson volatility', 'Garman-Klass', 'Rogers-Satchell', 'Historical volatility']
+aliases: ['Range-based volatility', 'Yang-Zhang', 'Parkinson volatility', 'Garman-Klass', 'Rogers-Satchell', 'Historical volatility', 'EWMA', 'Historical Volatility', 'RiskMetrics']
 detector: edgewise.ta.volatility (close_to_close, parkinson, garman_klass, rogers_satchell, gkyz, yang_zhang)
 tags: [concept, quant, volatility]
 source: claude
@@ -255,3 +255,4 @@ introduction. The full papers were not read.
 - **Bar quality on IDX:** the research note found bars with high = low fell from 34% (2018) to 4% (2026) of stock-days, which feeds the range-estimator bias described here.
 - **Sizing:** the estimators feed [[Volatility Targeting and Managed Portfolios]] and [[Range Forecast]]. [[Idiosyncratic Volatility Puzzle]] uses a different volatility (the residual after beta).
 - **Use:** backs stop and size inputs. IDX and US: yz_vol or gkyz_vol; crypto: gk_vol. Measured here (simulation and six real symbols, forecasting the next 20 days). No strategy uses them yet.
+- **GARCH vs these estimators (2026-12-05):** the next-day variance forecast of [[GARCH]] is scored against EWMA and the 21-day window in [[2026-12-05 GARCH forecasts, measured]], with the Parkinson range as one of the two proxies for realised variance.

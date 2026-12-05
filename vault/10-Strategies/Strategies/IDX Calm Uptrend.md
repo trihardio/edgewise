@@ -124,6 +124,11 @@ section 5.
 - The live scan and the paper broker now place v5's buy stop, so v5 is scanned beside v4. Both stay `backtesting`:
   the switch Rassam approved named only the 52-Week High Hold pair. Which Calm version keeps running is his call.
 
+## v4 retired (2026-12-06, D-171)
+Rassam: "retire worse strategies". v4 is out of the live scans as superseded by v5, the same rules entered on a buy
+stop: 2015-17 holdout, median demo account +38.5% against +29.0%, drawdown 3.3% against 5.3%. Not a failure; its YAML
+and results stay.
+
 ## Concepts used (linked 2026-12-05)
 From the rules' DSL calls, joined to the concept library (`config/concepts.yaml`, `python -m edgewise concepts`).
 - `strategies/idx-calm-uptrend-v3.yaml`: [[Time-Series Momentum]]

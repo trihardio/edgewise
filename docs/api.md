@@ -485,7 +485,8 @@ is `data/portfolio/paper.json` (git-ignored; delete it to start over). Starting 
   limit plan that has run out is refused. A `market` item whose strategy enters on a buy stop (`entry.stop`, D-165:
   the saved scan's `plan.entry_stop`) is placed as a stop order at `plan.entry` instead, live for its sessions; one
   already traded through goes in at market, and one whose sessions have passed is refused. Returns `{results: [{symbol, side, spec, ok,
-  error, refused: [check]}]}` in the same order; one refusal never stops the rest.
+  error, refused: [check], type, price}]}` in the same order; one refusal never stops the rest. `type` is the order it
+  became (`market`, `limit` or `stop`) and `price` where it waits (null at market); both are missing on an item that failed before it was placed.
 - A market order from a setup runs its strategy's own exits (D-128), as in the backtest: the exit rule (`exit_when` /
   `exit_short_when`), early profit, time limits (the strategy's own and the batch tests' holding limits), partial
   take-profits, break-even, SL+ and the trailing stop. Rules checked at a candle's close (exit rule, early profit, time

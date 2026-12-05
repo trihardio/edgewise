@@ -4557,3 +4557,45 @@ improve the strategies by a lot ... high rr, small stoploss, better entries". No
   - The tool texts now say this.
   Decided: `*1!` futures stay on Yahoo, because LSE's continuous series is a later month (gold 1.0%, corn 3.5% apart).
   Never use LSE crypto volume, which is not Binance's. The free plan's history starts 5 Dec 2016.
+
+## D-171 · v9 and Calm v4 retired; the six buy-stop and round 8 follow-ups closed (2026-12-06)
+
+- **Asked:** Rassam, 2026-12-06: "retire worse strategies btw", and on the six open follow-ups of D-164 and D-165
+  ("buy stop" label, buy-stop fill rate, holiday check of 1m/5m bars, `W`/`JUP` filter, Makefile `batch end=`, lint):
+  "do all of this".
+- **Retired, as superseded and not as failures:** `idx-52w-high-hold-v9` and `idx-calm-uptrend-v4`. Read as: the two
+  versions that ran beside a better version of the same rule. The comparison is the one holdout look each had, 2015-17
+  entries, median demo account: v10 +26.2%, v9 +18.1%, v8 +13.0%; Calm v5 +38.5% against v4 +29.0%, drawdown 3.3%
+  against 5.3% (the YAML headers of v9, v10 and Calm v5). Stored grades: v10 A 86.4, v9 A 83.4, Calm v5 C 77.9,
+  Calm v4 C 65.5. Against it: v9's batch shows more R a trade (+0.73R on 434 trades) than v10's (+0.61R on 317), but
+  v9 risks 2 ATR and v10 3 ATR, so the R is not the same unit; the account figure decided ([[IDX 52-Week High Hold]]).
+  No D-graded intraday strategy was touched: "worse" was read as the pair named in the question before it.
+- **Buy stop named in the app.** The Screener row shows "buy stop" under the entry of a strategy that enters on one
+  (`plan.entry_stop`); the Paper button's tooltip says so; the message after a press names the order the server placed
+  (`POST /api/paper/setups` now answers `type` and `price` per item). The forward brief gives each such strategy
+  `stop_fills`: how many of its buy stops filled, ran out or were cancelled. The verdict is unchanged, because an
+  order that runs out is no trade in the backtest either.
+- **Coin filter.** The leveraged-token rule dropped every coin whose name ends in UP, DOWN, BULL or BEAR, and the
+  length rule every one-letter coin. Binance's own list on 2026-12-06: 15 live coin perps were missing (`JUP`, `SYRUP`
+  and 13 one-letter names: `4 A B C F G H M O Q S T W`), not two. A leveraged token is now a name whose part before
+  the suffix is itself a listed coin of 3 letters or more (every Binance one measured fits: BTCUP, 1INCHDOWN,
+  ETHBULL). One rule in `data/crypto_universe.py`, used by the spot list, the perp lists and the movers. Saved lists
+  refreshed: Binance perps 496 to 511, Bybit 494 to 509 (14 from the fix, `FET` from the refresh).
+- **`make batch` passes `end=`** to `--end` (it took `start=` only).
+- **`make lint` passes.** 1,112 failures: 1,079 sat in finished research rounds (`crypto_round6`, `crypto_round7`,
+  `round8`, `round9`, `pump_round1`), whose holdout scripts pin each other's sha256 and log one look per file hash. A
+  style fix there would break that proof, so `pyproject.toml` leaves those five folders out of ruff. The other 33
+  were fixed (19 by ruff's safe fixes, the rest by hand, no behaviour change; one `noqa` on a false positive).
+- **Holiday check: half done, on purpose.** No IDX holiday falls inside Yahoo's 5-minute window (BBCA: 40 sessions,
+  40 daily bars, 2026-10-12 to 2026-12-04), so the IDX case cannot be measured before 2026-12-25. Same source on
+  NASDAQ: Thanksgiving 2026-11-26 has no 1-minute and no 5-minute bar (AAPL: 390, 390, 0, 210 one-minute bars on 24 to
+  27 November). Found on the way: a US daily bar is stamped the evening before in New York, so the broker's session
+  count would start a day early there. Buy stops are placed for IDX only (D-165); a comment in `broker._session` says
+  to fix this before they go further.
+- **Tested:** every code change had a failing test first (3 for the filter, 1 fill rate, 1 Paper answer, 2 UI message).
+  `make test` 1,805 passed, `make check` exit 0, `make lint` clean, UI 249 of 249, `tsc` clean. Real data: the forward
+  brief built on the eight replayed signals of D-165 (throwaway ledger) reads 7 filled, 1 ran out, as the replay did;
+  a scan through the reloaded API (259 stocks, 0 errors) lists v10, Alt v4 and Calm v5 without v9 or Calm v4, with 11
+  buy-stop rows.
+- **Not checked:** the "buy stop" label and the two messages were not looked at in a browser (bundle and types only);
+  an IDX holiday; the first live fill (market opens Monday 2026-12-07).

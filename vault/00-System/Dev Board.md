@@ -38,11 +38,10 @@ tags: [system, dev]
 - [ ] Bot call path for `quant.garch`, `quant.pca`, `quant.correlation`, `quant.crossvenue` (found 2026-12-06, D-170):
   bots see them in their tool list but no command they are told about runs them (the `lse.*` tools have
   `python -m edgewise lse …`). Give them a `python -m edgewise` command, then a paid `make agent` check on Rassam's go.
-- [ ] Buy stops, after D-165 (not asked yet): say "buy stop" on the Screener row and the Paper message (UI, his design);
-  a fill rate for buy stops in the forward brief; check 1-minute and 5-minute bars on the next IDX holiday (Yahoo's
-  hourly bars were checked); watch Monday 2026-12-07 for the first live fill.
-- [ ] Found in round 8, not fixed: the perp coin filter drops `W` and `JUP`; the Makefile `batch` target ignores `end=`;
-  `make lint` fails repo-wide (research scripts; holdout scripts have pinned hashes, so no blind `--fix`).
+- [ ] Buy stops, left after D-171: check 1-minute and 5-minute bars on the next IDX holiday (2026-12-25; NASDAQ's
+  Thanksgiving had none); watch Monday 2026-12-07 for the first live fill; look at the "buy stop" label and the Paper
+  message in the app (built and typed, not seen in a browser); fix `broker._session` for US daily bars before buy stops
+  go beyond IDX.
 - [ ] Refit the crypto hourly forecast in January 2027, then every quarter (steps at the top of
   `scripts/research/crypto_hourly_study.py`; D-132).
 - [ ] Forward-test [[IDX Foreign Accumulation]] on paper once `breadth(50)` is back above 40%; re-run the two foreign-flow studies after another year of exchange data
@@ -89,6 +88,10 @@ tags: [system, dev]
 
 
 ## Done
+- [x] v9 and Calm v4 retired, six follow-ups closed (D-171, 2026-12-06, Rassam: "retire worse strategies", "do all of
+  this"): "buy stop" on the Screener row, the Paper tooltip and message; `stop_fills` in the forward brief; coin filter
+  fixed (15 Binance perps were missing, `JUP`, `SYRUP` and 13 one-letter coins); `make batch end=`; `make lint` passes
+  (finished research rounds left out, 33 failures fixed); holiday check done on NASDAQ only.
 - [x] Evidence store follow-up (D-169 follow-up, 2026-12-06, Rassam: "do everything"): [[Elliott Wave]] has a dated
   section with what was measured and four rows in `config/evidence.yaml` (IDX wave 3 mixed, IDX ABC fails, crypto
   and US wave 3 fail); the "Also measured in this market" table uses the full panel width (`More` takes `wide`); closed-tab

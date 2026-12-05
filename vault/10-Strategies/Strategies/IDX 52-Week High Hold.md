@@ -241,6 +241,12 @@ quarter of v8's signals never fill. Evidence: [[2026-12-05 Strategies round 8, n
   unfilled. Details and limits: [[Decision Log]] D-165.
 - First live row: IDX:POLA, signal bar 2026-12-04, order at 129 against a 125 close.
 
+## v9 retired (2026-12-06, D-171)
+Rassam: "retire worse strategies". v9 is out of the live scans as superseded by v10, not as a failure. Same holdout
+look, 2015-17, median demo account: v10 +26.2%, v9 +18.1%, v8 +13.0%. v9's batch has more R a trade (+0.73R against
++0.61R), but its stop is 2 ATR and v10's is 3 ATR, so the R is a smaller unit; the account figure decided. Its YAML
+and results stay.
+
 ## Concepts used (linked 2026-12-05)
 From the rules' DSL calls, joined to the concept library (`config/concepts.yaml`, `python -m edgewise concepts`).
 - `strategies/idx-52w-high-hold-v10.yaml`: [[Time-Series Momentum]] · [[High-Volume Return Premium]] · [[52-Week High Anchoring]]

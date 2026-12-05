@@ -220,3 +220,11 @@ open against 8,320.56 on 28 Jan close) is a high-stress regime for any stop-gap 
   have no daily bar (2026-01-05 to 2026-12-04). A stock that does not trade for a whole session has no bars either.
   So trading days can be counted from the bars, in the backtest and on paper alike. Not checked for 1-minute and
   5-minute bars: no holiday falls inside the 59 days Yahoo keeps.
+
+## 2026-12-06: intraday bars on a closed day, measured where it could be (D-171)
+- No IDX holiday sits inside Yahoo's 5-minute window (BBCA, 2026-10-12 to 2026-12-04: 40 sessions, 40 daily bars), so
+  the 1-minute and 5-minute check on an IDX holiday waits for 2026-12-25.
+- Same source, NASDAQ: Thanksgiving 2026-11-26 has no 1-minute and no 5-minute bar (AAPL). The day after is a half day
+  with 210 one-minute bars.
+- A daily bar is stamped 00:00 UTC. That is the same day in Jakarta and the evening before in New York, so counting
+  sessions from a daily bar's stamp is right for IDX and a day early for US stocks.

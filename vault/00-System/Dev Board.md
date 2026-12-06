@@ -88,6 +88,11 @@ tags: [system, dev]
 
 
 ## Done
+- [x] Forward bot: no check while the lid is shut, scans timed on awake time (D-172, 2026-12-06, Rassam: "what happened
+  here", "fix this too", "skip checks when the lid is closed", "check all"). Lid shut overnight: dark wakes started
+  scans that froze, were called stopped and piled up, then filled Binance's limit at wake. `scan.py` awake-time
+  `beat` and one rerun after a sleep, `watch.py` wall rule removed, `bot.py` reads `AppleClamshellState`. Open: one
+  real lid-shut night on the new code.
 - [x] v9 and Calm v4 retired, six follow-ups closed (D-171, 2026-12-06, Rassam: "retire worse strategies", "do all of
   this"): "buy stop" on the Screener row, the Paper tooltip and message; `stop_fills` in the forward brief; coin filter
   fixed (15 Binance perps were missing, `JUP`, `SYRUP` and 13 one-letter coins); `make batch end=`; `make lint` passes

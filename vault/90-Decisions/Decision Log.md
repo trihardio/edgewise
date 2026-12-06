@@ -4599,3 +4599,29 @@ improve the strategies by a lot ... high rr, small stoploss, better entries". No
   buy-stop rows.
 - **Not checked:** the "buy stop" label and the two messages were not looked at in a browser (bundle and types only);
   an IDX holiday; the first live fill (market opens Monday 2026-12-07).
+
+## D-172 · No forward-bot check while the lid is shut; scans timed on awake time (2026-12-06)
+
+- **Asked:** Rassam, 2026-12-06, on a run that failed with "Intraday scan failed: The scan stopped without finishing" and
+  a chart that said "Binance's request limit is full": "what happened here", "fix this too", then "skip checks when the
+  lid is closed" and "check all".
+- **Cause, measured:** the lid was shut 03:11:41 to 14:01:06 (`pmset -g log`, powerd `lidopen`). macOS dark-woke every
+  15-18 minutes for 2-20 s, 268 s awake in 10.8 hours. The bot's checks at 03:56, 07:14, 10:17 and 13:20 started their
+  scans in those seconds; each froze, `scan.get` called it stopped after 15 wall minutes, and the bot started another
+  on top. At the full wake five old crypto scans resumed together (done 14:02:19 to 14:04:41), filled the shared
+  Binance budget, and the chart and paper fill checks were refused. At 14:07:45 there were 0 fill errors again.
+- **Changed:** `screener/scan.py` writes `beat` = `time.monotonic()` on every job write and calls a job stopped after
+  15 minutes of awake time (`mach_absolute_time` stops in sleep: 36.3 h of 70.6 h uptime missing). A scan the Mac slept
+  through more than 60 s runs once more; slept through twice, it ends with that reason. `screener/watch.py` lost its own
+  30-minute wall rule. `forwardtest/bot.py` starts no check while `ioreg` reads `"AppleClamshellState" = Yes`; a check
+  that fell due starts when the lid opens. A check already running when the lid shuts goes on. Both markets' bots.
+- **Tested:** each change had a failing test first (2 scan, 1 bot). `make test` 1,808 passed, `make check` exit 0, ruff
+  clean on the changed files. Replay of the four failed checks on the real power log: the old rule said stopped
+  (2,709-10,343 wall s), the awake rule says running (57-322 awake s), and the lid rule would not have started them.
+  Through the reloaded API: the 14:36 check's scans wrote `beat` and finished, run ok; after the reload at 15:03:32 the
+  15:06:20 check started with the lid open. The forward brief built twice on ledger copies: 9 open, 5 closed, 14
+  unfilled; the first build had 21 bar errors and the second 0 (reason not caught).
+- **Against it:** while the lid is shut nothing checks fills or cancels the bot's limit orders whose plan left the
+  scan; fills are caught up bar by bar when the lid opens, so a limit can fill in those hours. A Mac run lid shut on
+  an external screen would also skip checks (only the built-in screen was attached on 2026-12-06).
+- **Not checked:** a real lid-shut night on the new code; the `Yes` reading of `ioreg` (seen only as `No`, lid open).

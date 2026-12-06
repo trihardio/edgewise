@@ -51,6 +51,7 @@ import json
 import logging
 import math
 import os
+import subprocess
 import threading
 import time
 import uuid
@@ -550,6 +551,17 @@ def _pick_and_place(st: dict[str, Any], now: float, ask: Callable[..., dict[str,
     _finish(st, market=market)
 
 
+def lid_closed() -> bool:
+    """The Mac's lid is shut. macOS then dark-wakes for a few seconds every 15-18 minutes, and a check started in one froze
+    mid-scan (2026-12-06, Rassam: skip checks when the lid is closed). False when it cannot be read (not a Mac)."""
+    try:
+        out = subprocess.run(["ioreg", "-r", "-k", "AppleClamshellState", "-d", "1"], capture_output=True, text=True,
+                             timeout=5, check=False).stdout
+    except (OSError, subprocess.SubprocessError):
+        return False
+    return '"AppleClamshellState" = Yes' in out
+
+
 def tick(now: float | None = None, ask: Callable[..., dict[str, Any]] | None = None, market: str = "crypto") -> None:
     """Move the market's bot along by one step. `ask` defaults to one small Claude call (tests pass a fake)."""
     now = time.time() if now is None else now
@@ -566,7 +578,7 @@ def tick(now: float | None = None, ask: Callable[..., dict[str, Any]] | None = N
                 _finish(st, error=f"Paused before any {'stock' if market == 'idx' else 'coin'} was picked.", market=market)
             return
         if not cyc:
-            if now < due_at(s, st, market):
+            if now < due_at(s, st, market) or lid_closed():  # a due check starts once the lid opens
                 return
             cyc = {"id": uuid.uuid4().hex[:10], "started": now, "finished": None, "kinds": s["kinds"], "found": 0,
                    "candidates": 0, "market": None, "note": None, "error": None, "picks": [], "cancelled": [],

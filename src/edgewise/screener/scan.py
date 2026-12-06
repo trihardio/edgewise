@@ -75,7 +75,8 @@ WATCH_EVIDENCE = {
     "swing": "In crypto round 6 (4 Dec 2026, D-150) no version of about 351,000 passed its 2024-07 to 2026-11 holdout, "
              "and Crash Rebound v2 grades F on all Binance perps.",
 }
-STALE_RUN = 900            # a job file not written for this long while "running" is reported as stopped
+STALE_RUN = 900            # a job file not written for this long while "running" is reported as stopped (awake time)
+SLEPT = 60                 # a scan the Mac slept through for longer than this read out-of-date bars: it runs again
 KEEP_JOBS = 30
 
 
@@ -677,7 +678,8 @@ def _path(job_id: str) -> Path:
 def _write(job: dict[str, Any]) -> None:
     JOBS.mkdir(parents=True, exist_ok=True)
     tmp = _path(job["job_id"]).with_suffix(".tmp")
-    tmp.write_text(json.dumps(sanitize(job), ensure_ascii=False), encoding="utf-8")
+    # beat: awake time, the same clock in every process since boot; time.monotonic (mach_absolute_time) stops while the Mac sleeps
+    tmp.write_text(json.dumps(sanitize(job | {"beat": time.monotonic()}), ensure_ascii=False), encoding="utf-8")
     tmp.replace(_path(job["job_id"]))
 
 
@@ -686,8 +688,11 @@ def get(job_id: str) -> dict[str, Any] | None:
         job = json.loads(_path(job_id).read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return None
-    if job["status"] in ("queued", "running") and time.time() - job.get("updated", job["started"]) > STALE_RUN:
-        job |= {"status": "error", "error": "The scan stopped without finishing. Run it again."}
+    if job["status"] in ("queued", "running"):
+        # a scan frozen while the Mac sleeps is not stopped; after a reboot the beat is ahead (negative) or ages out
+        idle = time.monotonic() - job["beat"] if "beat" in job else time.time() - job.get("updated", job["started"])
+        if not 0 <= idle <= STALE_RUN:
+            job |= {"status": "error", "error": "The scan stopped without finishing. Run it again."}
     return job
 
 
@@ -743,7 +748,15 @@ def _run(job_id: str) -> None:
                           "progress": {"done": done, "total": total, "stage": stage}})
 
     try:
-        out = scan(job["market"], job["kind"], job.get("venue") or "all", progress)
+        for again in (True, False):  # bars read before a sleep are hours old by the end: scan once more, fresh
+            wall, awake = time.time(), time.monotonic()
+            out = scan(job["market"], job["kind"], job.get("venue") or "all", progress)
+            slept = time.time() - wall - (time.monotonic() - awake)
+            if slept <= SLEPT:
+                break
+            if not again:
+                raise ScanError(f"The Mac slept {slept / 60:.0f} minutes into this scan and the one before it, so their "
+                                "bars were out of date. Run it again.")
         _write(job | {"status": "done", "updated": time.time(), "finished": time.time(), "result": out,
                       "progress": {"done": out["universe"], "total": out["universe"], "stage": "done"}})
     except Exception as e:  # noqa: BLE001 - the job file carries the reason to the screen

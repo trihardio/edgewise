@@ -101,6 +101,15 @@ Start free, upgrade only where data quality blocks a decision.
 - **Nasdaq's site API** (`api.nasdaq.com`) needs forged browser Origin/Referer headers; blocked as unauthorized access, not used.
 - **Binance asset tags**: the product list behind binance.com's markets page tags bStocks / tCommodities / stablecoins
   (undocumented endpoint, cached daily, hand-kept fallback list in `config/universe/crypto.yaml`).
+- **The Mac's lid closed is not "the app is off"** (found 2026-12-06). With the lid shut, macOS dark-wakes every 15-18
+  minutes for 2-20 s (`pmset -g log`); the app's timers fire in those seconds, so the forward bot started scans that froze
+  mid-run. A wall-clock "not written for 15 minutes" rule called them stopped, new scans started on top, and at the full
+  wake (14:01) five old crypto scans resumed at once, filled the shared Binance budget and the chart and paper fill checks
+  were refused. `time.monotonic()` on macOS is `mach_absolute_time()`: it stops during sleep (measured: 36.3 h missing of
+  70.6 h uptime) and is one clock for every process, so `screener/scan.py` times stale jobs on it, and a scan the Mac slept
+  through more than 60 s runs once more because its first bars are hours old. The forward bot starts no check while
+  `ioreg -r -k AppleClamshellState` reads `Yes` ([[Decision Log]] D-172). Signature: runs fail with "The scan stopped
+  without finishing" while `pmset -g log` shows Clamshell sleep, and the same jobs later finish as done.
 - **TradingView Desktop + CDP**: launching any Electron app from a Claude Code shell needs `env -u ELECTRON_RUN_AS_NODE`,
   or it starts as Node ("bad option: --remote-debugging-port"). TradingView quits on its own now and then; the debug port
   is gone until it is relaunched with the flag. Its eval tool does not await promises (store results on `window`, read back).

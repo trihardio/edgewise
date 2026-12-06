@@ -1,7 +1,7 @@
 ---
 type: system
 generated: true
-generated_at: 2026-12-05 18:59 UTC
+generated_at: 2026-12-06 12:17 UTC
 tags: [system, agents]
 ---
 # Agent Map

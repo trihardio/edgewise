@@ -1,5 +1,6 @@
 """screener/scan.py: a symbol is listed when most of a strategy's conditions hold, with the strategy's own plan."""
 import json
+import time
 from typing import ClassVar
 
 import numpy as np
@@ -105,6 +106,38 @@ def test_a_job_runs_and_a_second_start_while_running_is_reused(tmp_path, monkeyp
     with pytest.raises(scan.ScanError):
         scan.start("fx", "swing")
     assert scan.get("../../etc") is None  # a bad id never reaches the file system
+
+
+def test_a_scan_the_mac_slept_through_is_running_not_stopped(tmp_path, monkeypatch):
+    # 2026-12-06: lid closed, the bot started scans in seconds-long dark wakes; each froze, was reported "stopped" after
+    # 15 wall minutes, a new one started on top, and on wake they all ran at once and filled Binance's request limit
+    monkeypatch.setattr(scan, "JOBS", tmp_path)
+    t = time.time() - 8 * 3600
+    scan._write({"job_id": "a" * 12, "status": "running", "started": t, "updated": t})  # beat = awake time now
+    assert scan.get("a" * 12)["status"] == "running"
+    path = tmp_path / f"{'a' * 12}.json"
+    path.write_text(json.dumps(json.loads(path.read_text()) | {"beat": time.monotonic() - scan.STALE_RUN - 1}))
+    assert scan.get("a" * 12)["error"] == "The scan stopped without finishing. Run it again."  # awake and silent
+    path.write_text(json.dumps({"job_id": "a" * 12, "status": "running", "started": t, "updated": t}))
+    assert scan.get("a" * 12)["status"] == "error"  # a file from before the awake clock: wall time, as before
+
+
+def test_a_scan_the_mac_slept_through_runs_again(tmp_path, monkeypatch):
+    monkeypatch.setattr(scan, "JOBS", tmp_path)
+    real, slept, naps, calls = time.time, {"s": 0.0}, [], []
+    monkeypatch.setattr(time, "time", lambda: real() + slept["s"])  # wall time runs on while the awake clock stands
+
+    def fake(m, k, v, progress=None):
+        calls.append(k)
+        if naps:
+            slept["s"] += naps.pop()
+        return {"rows": [], "universe": 3, "market": m}
+    monkeypatch.setattr(scan, "scan", fake)
+    naps[:] = [3600]  # slept once: the second, fresh scan is the result
+    assert scan.get(scan.start("crypto", "swing", "all", detach=False))["status"] == "done" and calls == ["swing"] * 2
+    naps[:], calls[:] = [3600, 3600], []  # slept through both: out-of-date bars are never a result
+    job = scan.get(scan.start("crypto", "intraday", "all", detach=False))
+    assert job["status"] == "error" and "slept" in job["error"] and calls == ["intraday"] * 2
 
 
 def test_routes_start_read_and_reject(tmp_path, monkeypatch):

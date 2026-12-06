@@ -42,7 +42,6 @@ TICK = 60                  # seconds between checks
 DELAY = 60                 # seconds after a crypto bar ends before it is scanned (the venue's candle is final by then)
 MAX_FEED = 300             # notifications kept
 MAX_RUNNING = 2            # watch scans at once (each is its own process), never two on one data source
-STALE_JOB = 1800           # a job still "running" after this long is treated as stopped
 RETRY, MAX_RETRIES = 600, 3  # a scan cut short by a request limit is run again 10 minutes later, at most 3 times
 
 # key -> (market, kind, venue). The labels are what the bell's settings show.
@@ -273,7 +272,7 @@ def tick(now: float | None = None, start: Any = None, get: Any = None) -> list[d
             if key not in SCANS or not jid or st.get("collected") == jid:
                 continue
             job = get(jid)
-            if job is None or (job.get("status") in ("queued", "running") and now - st.get("started", now) > STALE_JOB):
+            if job is None:  # a stopped scan comes back from get() as an error, timed on awake time
                 st |= {"collected": jid, "error": "the scan stopped without finishing"}
                 continue
             if job.get("status") == "error":

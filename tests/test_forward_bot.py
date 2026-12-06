@@ -50,7 +50,7 @@ class World:
     def __init__(self):
         self.rows = [row("SOL"), row("ADA"), row("XRP", "short"), row("DOT"), row("BTC")]
         self.price, self.asked, self.started, self.busy, self.hook = 100.0, [], [], False, None
-        self.status, self.coins = "done", []
+        self.status, self.coins, self.lid = "done", [], False
         self.reply = {"note": "ok", "picks": [{"id": i, "confidence": "high", "why": "w", "against": "a"} for i in (1, 2, 3)]}
 
     def ask(self, prompt, system, *, model):
@@ -78,6 +78,7 @@ def world(monkeypatch, tmp_path):
     monkeypatch.setattr(broker, "_start_equity", lambda: {"crypto": 100_000.0})
     monkeypatch.setattr(scan, "latest", lambda *a: None)
     monkeypatch.setattr(scan, "other_running", lambda *a: w.busy)
+    monkeypatch.setattr(bot, "lid_closed", lambda: w.lid)  # never the test machine's own lid
     monkeypatch.setattr(scan, "start", lambda m, kind, v: w.started.append(kind) or "a" * 12)
     monkeypatch.setattr(scan, "get", lambda i: job(w.rows, coins=w.coins) | {"status": w.status, "error": "boom"})
     bot.save_settings(running=False, kinds=["intraday"])
@@ -285,6 +286,17 @@ def test_setups_already_offered_are_not_offered_again(world):
     bot.tick(10_000.0 + 3_600, world.ask)
     assert len(world.started) == 2 and len(world.asked) == 1 and len(orders()) == 3
     assert "not called" in bot.status()["runs"][0]["note"]
+
+
+def test_no_check_starts_while_the_lid_is_closed(world):
+    """2026-12-06: lid shut, macOS dark-wakes for seconds every 15-18 minutes and checks started there froze mid-scan."""
+    play()
+    world.lid = True
+    bot.tick(10_000.0, world.ask)
+    assert not world.started and "cycle" not in bot._read("state.json", {}) and bot.status()["stage"] == "waiting"
+    world.lid = False  # opened: the check that was due starts at once
+    bot.tick(10_015.0, world.ask)
+    assert world.started == ["intraday"] and len(orders()) == 3
 
 
 @pytest.mark.parametrize("reply", [RuntimeError("usage limit"), "I cannot help", '{"note": "no list"}'])

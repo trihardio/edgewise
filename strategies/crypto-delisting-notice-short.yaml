@@ -1,0 +1,64 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# STRATEGY: Crypto Delisting Notice Short (crypto, short only, 1h, intraday)
+# Built 2026-12-07 from crypto round 10 (scripts/research/crypto_round10/event_shorts/, D-173).
+# Note: [[Crypto Delisting Notice Short]]. In the paper forward test at Rassam's ask (2026-12-07: "add the delisting
+# short to the forward test bot"). It has NOT passed a backtest gate.
+# Hypothesis: when Binance says it will delist a coin (spot or USDT-M perp), holders must sell before the date and
+# market makers leave, so the perp keeps falling for days after the first minutes.
+# Evidence: the tested rule also shorted Monitoring Tag notices. Design (notices before 2025): 59 trades on 28 days,
+# +1.00R, day-clustered t 2.17, +0.02R without the best 5 days. One holdout look, 2025-01 to 2026-10: 182 trades on
+# 59 days, +0.53R (2x costs +0.29R), win rate 30.8% against 21.5% break-even, profit factor 1.63, t 1.83 (the pass
+# rule asked 2.5, so it FAILED). Tags there made -0.00R on 76 trades and the delisting notices +0.69R to +1.45R on 106,
+# a split chosen after the look: "delistings only" is untested, and December 2026 onward is its first clean data.
+# Differences from the research rule: tags are left out, and the live scan enters when it next runs, up to an hour
+# after the research entry (the open of the next hourly bar). Checked 2026-12-07 on the research's 106 held-out
+# delisting trades: this file fires on the same entry bar for all 106, with the same stop distance.
+# Caution: about a third of trades win; most stop out within a day. A short on a delisted coin can gap far past its
+# stop (ANC, 2022-05-13: -112% of the position with no stop). Funding on a falling coin is often paid by the short.
+# Signals on bar CLOSE, fill at NEXT bar's OPEN.
+# ─────────────────────────────────────────────────────────────────────────────
+name: Crypto Delisting Notice Short
+summary: Binance perpetual coins on the 1h chart, short only. Sell at the first hourly open at least 5 minutes after
+  Binance announces it will delist the coin (spot or perpetual), with a stop 2 ATR above the entry and no target; the
+  trade closes after 72 hours.
+status: backtesting
+kind: intraday
+market: crypto
+crypto_tier: alts
+spec_note: "[[Crypto Delisting Notice Short]]"
+symbols:
+- BINANCE:BTCUSDT
+timeframe: 1h
+start: '2022-03-01'
+end: null
+indicators: {}
+long: null
+short:
+  rules:
+  - delisting_notice()  # Binance announced the delisting at least 5 minutes before this bar closed
+exit:
+  stop:
+    type: expr
+    # twice the mean true range of the 24 hourly bars that had closed when the notice came
+    value: 2 * notice_atr(24)
+  target: {type: none}  # a missing target would mean 2R: the tested rule has none
+  time_stop_bars: 72
+risk:
+  initial_equity: 100000
+  risk_per_trade_pct: 0.5
+  max_position_pct: 50
+costs:
+  fee_pct: 0.05
+  slippage_bps: 30
+  lot_size: 0
+explain:
+  - concept: null
+    role: rule
+    text: >-
+      Binance announced that it will delist the coin's spot pairs or its USDT perpetual (delisting_notice). The signal
+      is the hourly bar that closes at least 5 minutes after the notice; Monitoring Tag notices do not count.
+  - concept: null
+    role: exit
+    text: >-
+      Stop 2 ATR above the entry, the ATR being the mean true range of the 24 hourly bars that had closed when the
+      notice came (notice_atr). No target: whatever is left closes after 72 hours.

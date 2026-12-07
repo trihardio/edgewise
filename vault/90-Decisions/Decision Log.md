@@ -4625,3 +4625,97 @@ improve the strategies by a lot ... high rr, small stoploss, better entries". No
   scan; fills are caught up bar by bar when the lid opens, so a limit can fill in those hours. A Mac run lid shut on
   an external screen would also skip checks (only the built-in screen was attached on 2026-12-06).
 - **Not checked:** a real lid-shut night on the new code; the `Yes` reading of `ioreg` (seen only as `No`, lid open).
+
+## D-173 · Crypto Delisting Notice Short goes into the paper forward test without a passed gate (2026-12-07)
+
+- **Asked:** Rassam, 2026-12-07, after the round 10 event-short result: "add the delisting short to the forward test
+  bot".
+- **What it is:** [[Crypto Delisting Notice Short]], `strategies/crypto-delisting-notice-short.yaml`, status
+  `backtesting`. Short a Binance USDT perp at the first hourly open at least 5 minutes after Binance announces it will
+  delist the coin (spot or perp); stop 2 ATR above the entry (mean true range of the 24 hourly bars closed when the
+  notice came); no target; out after 72 hours. Tested at 0.5% risk.
+- **Evidence, and why it is not a pass:** crypto round 10, `scripts/research/crypto_round10/event_shorts/`. The tested
+  rule also shorted Monitoring Tag notices. Design (before 2025): 59 trades on 28 days, +1.00R, day-clustered t 2.17
+  against a gate of 2.5, +0.02R without the best 5 days. The lead spent the one holdout look anyway, with the reason
+  and the pass rule frozen first: the design sample can never grow and the window was unread. Holdout 2025-01 to
+  2026-10: 182 trades on 59 days, +0.53R (2x costs +0.29R), win rate 30.8% against 21.5% break-even, profit factor
+  1.63, margin over volume-matched coins +0.75R (t 2.67), +0.13R without the best 5 days, t 1.83: **failed on t
+  only**. Tags made -0.00R on 76 trades; delisting notices +0.69R to +1.45R on 106. Leaving the tags out was chosen
+  after the look, so "delistings only" is untested. Its first clean data is the forward test from 2026-12.
+- **Built:** `src/edgewise/data/binance_notices.py` reads Binance's announcement feed (catalog 161, plain client, at
+  most once a minute, notice texts kept on disk, a refusal sent as HTTP 200 never stored) and names the coins of each
+  delisting notice with the research parser. DSL: `delisting_notice()` and `notice_atr(n)` in `strategies/expr.py`,
+  documented in `docs/strategy-dsl.md`. No change to the scan, the bot or the broker: the intraday scan lists it like
+  any strategy, the bot offers it to its picker, and the broker opens it with no target and its own 72-hour exit.
+- **Found on the way:** the research filter took any title holding "BUSD" for a BUSD contract, so it dropped two
+  notices whose contracts end in "BUSDT" (2024-03-25 ANT, DGB, CTK; 2026-10-21 PTB, MITO). The live parser reads
+  them; the research tables do not include them. A strategy file with no `target` means 2R, not "none": this file
+  says `target: {type: none}`.
+- **Tested:** 22 new tests in `tests/test_delisting_notice.py` plus the two functions in the DSL causality list;
+  two deliberately wrong versions (no 5-minute delay, signal one bar early) fail them. `make test` 1,833 passed,
+  `make check` exit 0, ruff clean on the changed files. The live parser against the research list: all 245 of its
+  coin-notices are in the research set and all 150 tradable research events are covered. The strategy file against
+  the research trades: same entry bar and same stop distance on all 106 held-out and all 43 design delisting trades.
+  A pretend notice for DOGE through the real intraday scan, the bot's candidate rules and the paper broker on a
+  throwaway ledger: listed as fired, offered, placed at 0.3% risk, opened short with no target, and the broker's own
+  exit code closed a copy of it at exactly 72 hours. The live feed answered a plain request and the two missed
+  notices were read.
+- **Consequences Rassam should know:** (1) the crypto intraday scan now has a live strategy, so its list no longer
+  falls back to the retired watch-only strategies (D-117's rule); the every-coin limit plans are unchanged. (2) The
+  setup shows grade D with no strategy grade until an app batch test is run. (3) The bot enters when its scan next
+  runs, up to an hour after the research entry; one bar earlier scored +3.15R against +0.53R, so timing matters and a
+  late entry will do worse. (4) About 58 delisting trades a year at the 2025-26 rate, so the 30-trade forward gate
+  takes about half a year.
+- **Not checked:** a real notice end to end (none has come since the build); the picker agent's choice on such a
+  setup; real funding, which the paper broker does not charge; Bybit perps (the function answers Binance perps only,
+  as tested).
+
+## D-174 · Crypto round 10: 164 versions in four families, none passes; the bot's limit plans lose in every cell (2026-12-07)
+
+- **Asked:** Rassam, 2026-12-06: "im still very disappointed in the forward testing results ... rethink and
+  restrategize everything, create new strategies that actually work in the crypto market ... improve ALL of the
+  current strategies on crypto ... achieve a higher WR, high profit. the forward test bot can also early close
+  positions ... experiment with everything", with as many subagents as needed.
+- **How it ran:** told the likely result first (most ideas fail after nine rounds). Three Sonnet scouts (a ledger of
+  everything already tested, the data and harness map, a web search for published effects), then four Opus testers
+  under one protocol: design rows only, a frozen file before any look, one look, real funding, 1x and 2x costs,
+  day-clustered t, random controls, a leak check. Full account: [[2026-12-07 Crypto strategies round 10]].
+- **Not re-run, because the ledger shows it was done:** partial take-profits, break-even, trailing, smaller and
+  bigger stops and targets, time stops, sniper limits and lower-timeframe entries on Donchian, Crash Rebound, Squeeze
+  and ICT (round 3: 292 exit re-runs; round 6: about 351,000 versions; D-136, D-138, D-161).
+- **Results:**
+  - Event shorts (18): none passes design. One holdout look by the lead's decision: +0.53R on 182 trades, t 1.83
+    against 2.5, failed. Delisting part in the paper forward test (D-173).
+  - The bot's level-limit plans, by market direction, level type, 6 of 6 checks and four early-close rules (109):
+    none passes. Intraday loses in all 42 cells (plain long -0.085R, short -0.147R a fill). Swing longs in an up
+    market are +0.196R with 60% wins but no better than a random limit on the same bar. The December pattern (shorts
+    in a bear market, order blocks, 6 of 6) lost in 2022 and 2025-26.
+  - Weekly funding tilt and momentum baskets (12): none passes. The closest (Sharpe 1.15 and 1.35) rest on about ten
+    large coins and fall to 0.24 and 0.58 without them. No holdout look.
+  - Existing strategies with stop-order entries, `take_early`, a trail, a loss-side early close, other bar sizes and
+    a short mirror (25): none improves its parent. Six raise the win rate while lowering R a trade.
+- **Decision:** no strategy is adopted on history and no existing one is changed. The bot is unchanged except for
+  D-173.
+- **Open, Rassam's call:** stop the intraday every-coin limit plans (`forward_bot.limit_offer: 0`). Measured reason
+  above; they are 173 of the bot's 193 closed trades. If any are kept, the least-bad measured rule is no longs while
+  BTC and breadth both read bear (it would have blocked all 100 December longs); on history that still loses.
+- **Against this round:** the lead overrode its own design gate to spend the event-short holdout look; that window is
+  now used. The research event list missed two notices. Limit plans before a coin had a perp paid spot costs, as in
+  D-157 (a perp-only check did not change a verdict). Size was ranked by 30-day volume, not market cap.
+- **Not tested:** Bybit-only coins, a 30-second announcement poll, liquidation and open-interest signals (no free
+  history), memecoin and DEX rules.
+
+## D-175 · The forward bot stops taking intraday limit plans; swing ones stay (2026-12-07)
+
+- **Asked:** Rassam, 2026-12-07: "stop the intraday limit plans", after D-174's open question.
+- **Why:** on history they lose in all 42 cells of round 10 (plain long -0.085R, short -0.147R a fill), with every
+  market-direction gate, level type and early-close rule tried ([[2026-12-07 Crypto strategies round 10]]).
+- **What changed:** `config/screener.yaml` → `forward_bot.limit_offer: {intraday: 0, swing: 15}`. The setting took one
+  number for both kinds, so `forwardtest/bot.py` now reads a number for each kind (`limit_offer(cfg, kind)`); one number
+  alone still sets every kind. Test in `tests/test_forward_bot.py`.
+- **Not changed:** swing limit plans (15 a candle, as before; on history they equal a random limit on the same bar).
+  The Screener still shows intraday limit plans and their Paper buttons. Orders and positions already in the ledger
+  were left alone: 19 pending intraday limit orders that lapse within about 9 hours, and 14 open positions that run
+  their own exits.
+- **Checked:** `make test` 1,834 passed, `make check` clean, API worker restarted 01:47 and the bot answers; the
+  loaded settings read intraday 0, swing 15.

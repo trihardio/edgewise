@@ -130,6 +130,13 @@ mapped as in `funding()`. NaN with no perp or before its history. Not `premium(n
 `listing_age()` (crypto, 2026-12-05, round 7): whole days since the coin's first Binance spot daily bar (0 on that
 day). A trading halt or token swap does not restart the count. A perp reads its coin's spot pair (public
 `api/v3/klines`, read once a day per coin). NaN with no spot pair. Timing tests: `tests/test_basis_listing_age.py`.
+`delisting_notice()` (crypto, 2026-12-07, round 10): true on the one bar whose close is the first bar close at least
+5 minutes after Binance announced it will delist the coin's spot pairs or its USDT-M perp, so the next open is the
+first one a trader can act on. Binance perps only (`BINANCE:XUSDT.P`); false on other venues, without a notice, and
+when the notices cannot be read. Monitoring Tag notices do not count. Source: Binance's announcement feed, catalog
+161 (`data/binance_notices.py`; notices from 2022-02-17, read once a minute, texts kept on disk).
+`notice_atr(n=24)`: on that bar, the mean true range of the `n` bars that had closed when the notice came, so the
+notice's own bar never widens a stop; NaN on every other bar. Timing tests: `tests/test_delisting_notice.py`.
 
 **Per-stock context, IDX** (`data/foreign.py`; note: IDX Foreign Accumulation)
 `foreign_net(n)`: foreign investors' net buy over the last `n` sessions as a fraction (-1 to 1) of the stock's traded value over

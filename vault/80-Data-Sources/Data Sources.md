@@ -26,6 +26,7 @@ Start free, upgrade only where data quality blocks a decision.
 | Live prices (US, forex, futures, indices), US options with IV and Greeks, macro, economic calendar (2026-12-05) | [[LSE Data]] (London Strategic Edge, `lse-data` 3.0.3), free plan with a key | Off until `LSE_API_KEY` is set; no IDX; 60 calls a minute, one download at a time, 12.5M rows a day, ten years; CME and Nasdaq TotalView are paid. Personal use only, no redistribution. Live relay `/api/live/ws`, bot tools `lse_*`. Backtests do not read it. |
 | Prediction-market odds (2026-12-05) | Polymarket public APIs: `gamma-api.polymarket.com` (events), `clob.polymarket.com/prices-history` | Free, no key; plain "Edgewise" client. Quant > Models > Cross-venue and the `quant.crossvenue` tool. See the quirk below and [[Cross-venue mispricing]]. |
 | Crypto order book and trades (2026-12-05) | Binance public websockets: spot `wss://stream.binance.com:9443/stream?streams=<sym>@depth20@100ms/<sym>@aggTrade`; USDT-M futures depth on `fstream.binance.com/public`, trades on `fstream.binance.com/market` | Free, in the browser. Top 20 levels as whole snapshots (not deltas), no order ids: Level 3 for stocks needs a paid feed. Quant > Models > Order flow ([[Order flow and market microstructure]]). |
+| Binance delisting notices (2026-12-07, D-173) | Binance announcement feed, undocumented public CMS API: `www.binance.com/bapi/composite/v1/public/cms/article/list/query?type=1&catalogId=161` (list) and `.../article/detail/query?articleCode=<code>` (text) | Free, no key; answers a plain client. Catalog 161 ("Delisting") starts 2022-02-17; 447 notices on 2026-12-07. `data/binance_notices.py`, read at most once a minute; feeds `delisting_notice()`. Rate limit unknown. See the quirk below |
 
 ## Known quirks (append as you find them)
 - **yfinance reads a date-only `start` as midnight in the exchange's zone and refuses the whole request past its window**
@@ -231,3 +232,11 @@ Start free, upgrade only where data quality blocks a decision.
     about the last 30 days unless fidelity ≥ 720; a 30-day startTs/endTs window is refused with 400, 14-day windows
     work; a response can append a stray present-time point. 174 requests, 8 in parallel, drew no 429. Whether `p` is a
     midpoint or the last trade is unverified.
+
+- **Binance announcement feed (2026-12-07, D-173).** The list's `releaseDate` and a notice's own `publishDate` differ by
+  up to 36 s on 15 of 130 notices; the later one is used. Notice bodies come as a JSON node tree (new) or HTML (old).
+  A perp delisting can hide inside a spot notice ("Binance Futures will close all positions ... settlement on ..."),
+  and some futures notices list one contract a line. A title filter on "BUSD" also matches USDT contracts whose coin
+  ends in B (PTBUSDT, DGBUSDT): match `BUSD(?!T)`. Monitoring Tag notices are in catalog 49 (28 of the 29 titles on 2026-12-05), not 161. A spot delisting
+  notice moves the price about 15% in its first minute (59 notices before 2025, perp 1m bars), so polling cannot
+  catch that part.

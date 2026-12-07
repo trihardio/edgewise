@@ -71,8 +71,10 @@ forward_bot:
   min_rr: 2                       # Rassam's crypto rule: 2R minimum for a position
   pick_share: 0.6                 # at most this share of the candidates: many, never all (one candidate may be picked)
   max_picks: 20                   # per check
-  limit_offer: 15                 # limit plans (every coin, no strategy, untested) offered to the agent: the best this many
-                                  # of each kind per candle, always at the low size (Rassam, 2026-12-01). 0 = off
+  limit_offer: {intraday: 0, swing: 15}   # limit plans (every coin, no strategy) offered to the agent: the best this
+                                  # many of each kind per candle, always at the low size (Rassam, 2026-12-01). 0 = off.
+                                  # Intraday off (Rassam, 2026-12-07: "stop the intraday limit plans", D-175): they
+                                  # lose in all 42 cells of round 10 (D-174). One number alone sets every kind.
   late_r: 0.25                    # skipped once the price is this much of the risk past the entry (the brief's "late entry")
   tiers: {high: 5, medium: 4}     # confluence points needed; below medium is low
   risk_pct: {high: 1.0, medium: 0.6, low: 0.3}   # % of equity at the stop, by the lower of confluence and the agent's

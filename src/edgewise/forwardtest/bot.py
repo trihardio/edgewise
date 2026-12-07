@@ -13,7 +13,8 @@ One check:
 2. Candidates: setups whose full entry fired, at 2R or more, on a coin with no position or order. Each setup (coin,
    strategy, side, candle) is offered to the agent once: offering the rest again each check would end up taking them all.
    Limit plans too (Rassam, 2026-12-01: "allow it to run limit positions", D-133): each kind's best `limit_offer` per
-   candle. No strategy is behind them, and nothing has tested them.
+   candle. No strategy is behind them. Intraday ones are off since 2026-12-07 (D-175): they lose in every cell of
+   round 10. `limit_offer` takes one number, or a number for each kind.
 3. Pick: agents/screener/subagents/forward-picker.md, one small Claude call, and none when there is no new candidate.
    Its answer is checked here: known ids only, one pick a coin, at most `pick_share` of the candidates.
 4. Size: the lower of the confluence tier (counted here, out of 7) and the agent's confidence sets the risk % at the
@@ -139,6 +140,13 @@ def config_for(market: str) -> dict[str, Any]:
     """The bot's rules for a market: forward_bot, with that market's own block (forward_bot.idx) on top."""
     cfg = config()
     return cfg if market == "crypto" else {**cfg, **(cfg.get(market) or {})}
+
+
+def limit_offer(cfg: dict[str, Any], kind: str) -> int:
+    """How many limit plans of this kind a candle may offer: one number for every kind, or a number for each kind
+    (a kind left out gets none)."""
+    n = cfg["limit_offer"]
+    return int(n.get(kind, 0) if isinstance(n, dict) else n)
 
 
 def cap() -> float:
@@ -303,7 +311,7 @@ def limit_offers(jobs: list[dict[str, Any]], judged: set[str], held: set[str], c
                     best[name] = {"key": key_of(row), "kind": job["kind"], "seen": job.get("finished") or job["started"],
                                   "row": row, "points": confluence(row), "order": "limit"}
         ranked = sorted(best.values(), key=lambda c: (-c["row"]["score"], -(c["row"]["value_traded"] or 0)))
-        out += ranked[:max(0, int(cfg["limit_offer"]) - len(offered))]
+        out += ranked[:max(0, limit_offer(cfg, job["kind"]) - len(offered))]
     return out
 
 
@@ -516,7 +524,7 @@ def _pick_and_place(st: dict[str, Any], now: float, ask: Callable[..., dict[str,
     if not cands:
         return _finish(st, note=why_none(jobs, market) + (
             " There was no new limit plan either: the best ones on this candle were already offered, or their coins are taken."
-            if any(r.get("plans") for r in cyc["scans"]) and cfg["limit_offer"] else ""), market=market)
+            if any(r.get("plans") and limit_offer(cfg, r["kind"]) for r in cyc["scans"]) else ""), market=market)
     limit = max_picks(len(cands), cfg)
     cyc |= {"stage": "picking", "stage_note": f"The agent is choosing from {len(cands)} candidates"}
     model, prompt = picker(market)

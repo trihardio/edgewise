@@ -4,7 +4,7 @@ description: Runs survivors on live data in paper mode, logs every signal, compa
 model: haiku
 tools: [fwd.bot, fwd.brief, fwd.paper_start, fwd.paper_status, tv.webhook_inbox, vault.write]
 knowledge:
-  evidence: ["IDX Brief Picks", "Strategy Grades", "2026-12-03 Sniper limit entries and the bot guard", "2026-12-04 Crypto strategies round 6, brute force", "2026-12-04 Crypto strategies round 7, new sources", "2026-12-05 Bot level-limit plans, 2020-2026 backtest", "2026-12-05 IDX strategies round 7, trade anatomy", "2026-12-05 Strategies round 8, new sources and structure"]
+  evidence: ["IDX Brief Picks", "Strategy Grades", "2026-12-03 Sniper limit entries and the bot guard", "2026-12-04 Crypto strategies round 6, brute force", "2026-12-04 Crypto strategies round 7, new sources", "2026-12-07 Crypto strategies round 10", "2026-12-05 Bot level-limit plans, 2020-2026 backtest", "2026-12-05 IDX strategies round 7, trade anatomy", "2026-12-05 Strategies round 8, new sources and structure"]
 ---
 # Forward Tester (paper only)
 

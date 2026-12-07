@@ -1,0 +1,130 @@
+name: R10 SQZ-G1-stop3
+summary: Binance coins on the daily chart, long only. After a squeeze (Bollinger Bands
+  inside the Keltner Channel at some point in the last 10 days), buy a close above
+  the prior 20-day high while BTC is above its 200-day average, with at least 3 of
+  5 confluences. Sell on a close below the prior 10-day low or after 60 days; 2.5
+  ATR stop; no target.
+spec_note: '[[Crypto Squeeze Breakout]]'
+status: idea
+kind: swing
+market: crypto
+crypto_tier: alts
+symbols:
+- BINANCE:BTCUSDT
+- BINANCE:ETHUSDT
+- BINANCE:SOLUSDT
+coin_ranks:
+- to: 40
+  result: supported
+  trades: 109
+  win_pct: 33.0
+  breakeven_pct: 28.2
+  avg_r: 0.115
+  avg_r_without_best_3: -0.097
+  period: 2025-26
+- to: 100
+  result: failed
+  trades: 187
+  win_pct: 21.4
+  breakeven_pct: 32.1
+  avg_r: -0.265
+  avg_r_without_best_3: -0.365
+  period: 2025-26
+- to: 200
+  result: failed
+  trades: 291
+  win_pct: 21.0
+  breakeven_pct: 28.3
+  avg_r: -0.19
+  avg_r_without_best_3: -0.281
+  period: 2025-26
+- to: null
+  result: unknown
+  trades: 671
+  win_pct: 24.3
+  breakeven_pct: 22.4
+  avg_r: 0.064
+  avg_r_without_best_3: -0.055
+  period: 2025-26
+timeframe: 1d
+start: 2018-01-01
+end: null
+indicators:
+  squeezed: highest(prev(squeeze(20), 1), 10) > 0
+  hi20: prev(donchian_upper(20), 1)
+  lo10: prev(donchian_lower(10), 1)
+  close_loc: (close - low) / (high - low)
+long:
+  rules:
+  - squeezed
+  - close > hi20
+  - btc('close > sma(close, 200)')
+  confluences:
+    min_score: 3
+    items:
+    - name: Breakout volume (RVOL 20 > 1.5)
+      when: rvol(20) > 1.5
+      weight: 1
+    - name: Strong close (top 40% of the bar)
+      when: close_loc > 0.6
+      weight: 1
+    - name: Coin above its 100-day EMA
+      when: close > ema(close, 100)
+      weight: 1
+    - name: Bands widening
+      when: bb_width(close) > prev(bb_width(close), 1)
+      weight: 1
+    - name: BTC 20-day momentum up
+      when: btc('roc(close, 20) > 0')
+      weight: 1
+short: null
+exit:
+  stop:
+    type: atr
+    length: 14
+    mult: 2.5
+  target:
+    type: none
+  exit_when: close < lo10
+  time_stop_bars: 60
+risk:
+  initial_equity: 10000
+  risk_per_trade_pct: 1.0
+  max_position_pct: 20
+costs: market
+explain:
+- concept: squeeze
+  role: rule
+  text: The Bollinger Bands (20, 2) sat inside the Keltner Channel on at least one
+    of the 10 days before today.
+- concept: donchian
+  role: rule
+  text: The close is above the prior 20-day high.
+- concept: null
+  role: filter
+  text: BTC closes above its own 200-day average (btc() reads the BTC daily bar that
+    closed with this one).
+- concept: relative-volume
+  role: confluence
+  text: Volume above 1.5 times its 20-day average. One of five confluences; at least
+    3 must hold.
+- concept: null
+  role: confluence
+  text: The day closes in the top 40% of its range.
+- concept: ma-trend
+  role: confluence
+  text: The coin closes above its 100-day EMA.
+- concept: bollinger
+  role: confluence
+  text: 'The Bollinger Band width is larger than yesterday''s: the range is opening
+    up.'
+- concept: null
+  role: confluence
+  text: BTC is up over the last 20 days.
+- concept: donchian
+  role: exit
+  text: Exits at the next open on a close below the prior 10-day low, or after 60
+    days. Stop 2.5 ATR(14) below the entry.
+entry:
+  stop:
+    within_bars: 3

@@ -56,6 +56,8 @@ CALLS = [
     "xrank('roc(close, 14)')", "funding(7)",
     # perp premium and listing age (crypto round 7; real-source timing in test_basis_listing_age.py)
     "basis(1)", "basis(1 / 24)", "listing_age()",
+    # Binance delisting notices (crypto round 10; real-source timing in test_delisting_notice.py)
+    "delisting_notice()", "notice_atr(24)",
 ]
 
 

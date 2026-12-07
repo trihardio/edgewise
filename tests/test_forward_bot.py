@@ -487,6 +487,15 @@ def test_limit_plans_can_be_turned_off_in_the_config():
     assert bot.limit_offers([job([], coins=[coin("SOL")])], set(), set(), CFG | {"limit_offer": 0}) == []
 
 
+def test_limit_offer_can_be_set_for_each_kind():
+    # Rassam, 2026-12-07: "stop the intraday limit plans" (D-175); swing ones stay
+    jobs = [job([], coins=[coin("SOL")], kind=k) for k in ("intraday", "swing")]
+    got = bot.limit_offers(jobs, set(), set(), CFG | {"limit_offer": {"intraday": 0, "swing": 3}})
+    assert [c["kind"] for c in got] == ["swing"]
+    assert bot.limit_offer({"limit_offer": {"swing": 3}}, "intraday") == 0  # a kind left out gets none
+    assert bot.limit_offer(bot.config(), "intraday") == 0 and bot.limit_offer(bot.config(), "swing") > 0
+
+
 def test_the_agent_is_told_a_candidate_is_an_untested_limit_plan(world):
     world.rows, world.coins = [row("ADA")], [coin("SOL", pump=True)]
     play()

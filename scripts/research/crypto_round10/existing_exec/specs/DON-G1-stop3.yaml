@@ -1,0 +1,99 @@
+name: R10 DON-G1-stop3
+summary: Binance coins on the daily chart, long only. Buy a close above the prior
+  20-day high while the coin is above its 100-day EMA and BTC closes above its own
+  200-day average, with at least 3 of 5 confluences (ADX, volume, strong close, clean
+  trend, BTC 20-day momentum). Sell on a close below the prior 10-day low or when
+  BTC closes under its 200-day average; no target. Entry waits up to 24 hours for
+  a 1h bullish CISD; stop under the 12-bar 1h low, never wider than 1.5 ATR from the
+  signal close.
+spec_note: '[[Crypto Trend Donchian v7]]'
+status: idea
+kind: swing
+market: crypto
+crypto_tier: alts
+symbols:
+- BINANCE:BTCUSDT
+- BINANCE:ETHUSDT
+- BINANCE:SOLUSDT
+timeframe: 1d
+start: 2018-01-01
+end: null
+indicators:
+  hi20: prev(donchian_upper(20), 1)
+  lo10: prev(donchian_lower(10), 1)
+  ema100: ema(close, 100)
+  close_loc: (close - low) / (high - low)
+long:
+  rules:
+  - close > hi20
+  - close > ema100
+  - btc('close > sma(close, 200)')
+  confluences:
+    min_score: 3
+    items:
+    - name: Trend strength (ADX 14 > 20)
+      when: adx(14) > 20
+      weight: 1
+    - name: Breakout volume (RVOL 20 > 1.5)
+      when: rvol(20) > 1.5
+      weight: 1
+    - name: Strong close (top 40% of the bar)
+      when: close_loc > 0.6
+      weight: 1
+    - name: Clean trend (efficiency 20 > 0.3)
+      when: efficiency(close, 20) > 0.3
+      weight: 1
+    - name: BTC 20-day momentum up
+      when: btc('roc(close, 20) > 0')
+      weight: 1
+short: null
+entry:
+  stop:
+    within_bars: 3
+exit:
+  stop:
+    type: atr
+    length: 14
+    mult: 1.5
+  target:
+    type: none
+  exit_when: close < lo10 or btc('close < sma(close, 200)')
+risk:
+  initial_equity: 10000
+  risk_per_trade_pct: 0.15
+  max_position_pct: 20
+costs: market
+explain:
+- concept: donchian
+  role: rule
+  text: The close is above the prior 20-day high (the channel up to yesterday, not
+    counting today).
+- concept: ma-trend
+  role: filter
+  text: The coin closes above its 100-day EMA.
+- concept: null
+  role: filter
+  text: 'BTC closes above its own 200-day average (btc() reads the BTC daily bar that
+    closed with this one). BTC is the market factor: alt breakouts against a falling
+    BTC are skipped.'
+- concept: adx
+  role: confluence
+  text: ADX(14) above 20. One of five confluences; at least 3 must hold.
+- concept: relative-volume
+  role: confluence
+  text: Volume above 1.5 times its 20-day average on the breakout day.
+- concept: null
+  role: confluence
+  text: The day closes in the top 40% of its range.
+- concept: efficiency
+  role: confluence
+  text: 'Kaufman efficiency ratio (20) above 0.3: a clean trend, not noise.'
+- concept: null
+  role: confluence
+  text: BTC is up over the last 20 days.
+- concept: donchian
+  role: exit
+  text: Exits at the next open on a close below the prior 10-day low, or when BTC
+    closes under its own 200-day average. Entry at the next 1h open after a 1h bullish
+    CISD (within 24 hours of the signal close); stop under the 12-bar 1h low, never
+    wider than 1.5 ATR(14) from the signal close; no target.

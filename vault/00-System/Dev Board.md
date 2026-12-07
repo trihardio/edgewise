@@ -5,6 +5,7 @@ tags: [system, dev]
 ---
 
 ## Inbox
+- [ ] Delisting short, forward test too slow (Rassam, 2026-12-07: "way too long" on 30 trades ≈ half a year; Binance gives about 58 delisting trades a year). Three options offered, no answer yet: (1) add Bybit and OKX delisting notices, measured on history first, feeds not yet checked (recommended); (2) a lower trade gate for this strategy; (3) Monitoring Tags back in (0R on 76 held-out trades). Nothing changed. Also open: cancel the 19 pending intraday limit orders or let them lapse (D-175).
 - [ ] UI polish follow-up, cut off (found by the closed-tab sweep, 2026-12-06): the tab that wrote D-156 closed on
   2026-12-05 03:21 with three follow-up agents still running, so nobody reviewed their work. Two of group B's edits are
   in the tree unreviewed: `ui/src/views/news.css` (the headline summary floats over the row below on hover) and
@@ -88,6 +89,9 @@ tags: [system, dev]
 
 
 ## Done
+- [x] Forward bot: intraday limit plans off, swing kept (D-175, 2026-12-07, Rassam: "stop the intraday limit plans"). `forward_bot.limit_offer` now takes a number for each kind.
+- [x] Crypto round 10 (D-174, 2026-12-07, Rassam: "rethink and restrategize everything ... experiment with everything"). 164 pre-declared versions in four families (event shorts, the bot's limit plans, weekly baskets, untested entries and exits on the existing strategies): none passes. Limit plans lose in every cell; stopping them is Rassam's call. Note: [[2026-12-07 Crypto strategies round 10]].
+- [x] Crypto Delisting Notice Short in the paper forward test (D-173, 2026-12-07, Rassam: "add the delisting short to the forward test bot"). `data/binance_notices.py` + DSL `delisting_notice()` and `notice_atr()` + the strategy file; no scan, bot or broker change. Not a passed gate: round 10 holdout +0.53R on 182 trades, t 1.83 against 2.5, and "delistings only" was chosen after the look. Same entry bar and stop as the research on 149 of 149 trades.
 - [x] Forward bot: no check while the lid is shut, scans timed on awake time (D-172, 2026-12-06, Rassam: "what happened
   here", "fix this too", "skip checks when the lid is closed", "check all"). Lid shut overnight: dark wakes started
   scans that froze, were called stopped and piled up, then filled Binance's limit at wake. `scan.py` awake-time

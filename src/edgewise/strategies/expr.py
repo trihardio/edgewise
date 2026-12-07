@@ -194,6 +194,9 @@ def build_functions(df: pd.DataFrame) -> dict[str, Callable[..., Any]]:
         # crypto round 7 (2026-12-05): the perp's premium over its index, and days since the coin's spot listing
         "basis": lambda n=1: _basis(df, float(n)),
         "listing_age": lambda: _listing_age(df),
+        # crypto round 10 (2026-12-07): the bar after which a Binance delisting notice for this coin can first be traded
+        "delisting_notice": lambda: _delisting_notice(df),
+        "notice_atr": lambda n=24: _notice_atr(df, int(n)),
     }
 
 
@@ -553,6 +556,57 @@ def _listing_age(df: pd.DataFrame) -> pd.Series:
     k = np.searchsorted(starts, day, side="right") - 1  # the listing each day falls in
     age = (day - starts[np.clip(k, 0, None)]) / np.timedelta64(1, "D")
     return pd.Series(np.where(k >= 0, age, np.nan), index=df.index)
+
+
+# delisting_notice() (crypto round 10, 2026-12-07): True on the one bar whose close is the first bar close at least
+# NOTICE_DELAY after Binance announced it will delist this coin (spot or USDT-M perp; data/binance_notices.py), so the
+# next bar's open is the research entry: "the first 1h bar that starts at least 5 minutes after the announcement"
+# (scripts/research/crypto_round10/event_shorts/events.py `entry_hour`). Binance perps only, as tested. False without
+# a notice, on other venues, and when the notices cannot be read.
+NOTICE_DELAY = 300  # seconds
+
+
+def _notice_times(symbol: str) -> list[float]:
+    """When Binance announced a delisting of this Binance perp's coin (UTC seconds). Tests replace this."""
+    venue, _, pair = symbol.partition(":")
+    if venue != "BINANCE" or not pair.endswith("USDT.P"):
+        return []
+    from edgewise.data import binance_notices
+    return binance_notices.delistings().get(binance_notices.coin(pair.removesuffix(".P")), [])
+
+
+def _notice_bars(df: pd.DataFrame) -> list[tuple[int, int]]:
+    """[(signal bar, bars closed when the notice came)] for each delisting notice of this frame's coin."""
+    times = _notice_times(str(df.attrs.get("symbol") or "").upper()) if len(df) > 1 else []
+    if not times:
+        return []
+    opens = df.index.as_unit("ns").asi8 / 1e9
+    step = float(np.median(np.diff(opens)))
+    out = []
+    for t in times:
+        i = int(np.searchsorted(opens, t + NOTICE_DELAY, side="left")) - 1  # the last bar that opened before then
+        if i >= 0 and t + NOTICE_DELAY <= opens[i] + step:  # and closes at or after it: a gap in the bars is no signal
+            out.append((i, int(np.searchsorted(opens, t - step, side="right"))))
+    return out
+
+
+def _delisting_notice(df: pd.DataFrame) -> pd.Series:
+    out = np.zeros(len(df), dtype=bool)
+    out[[i for i, _ in _notice_bars(df)]] = True
+    return pd.Series(out, index=df.index)
+
+
+def _notice_atr(df: pd.DataFrame, n: int) -> pd.Series:
+    """On a delisting_notice() bar: the mean true range of the n bars that had closed when the notice came, so the
+    notice's own bar never widens the stop (research `lib.Coin.atr24`). NaN on every other bar and with too few bars."""
+    out = np.full(len(df), np.nan)
+    hits = _notice_bars(df)
+    if hits:
+        tr = ind.true_range(df).to_numpy(float)
+        for i, j in hits:
+            if j > n:  # n bars and the close before the first of them
+                out[i] = tr[j - n:j].mean()
+    return pd.Series(out, index=df.index)
 
 
 _BIN = {ast.Add: operator.add, ast.Sub: operator.sub, ast.Mult: operator.mul,

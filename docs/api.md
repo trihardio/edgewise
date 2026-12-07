@@ -431,7 +431,7 @@ changes only what it is given (`every_min` 30 or 60; `kinds` intraday, swing or 
 strategy's own exits (see Paper broker). It never offers the agent a watch-only setup or one whose coin-size group
 failed (`size_test.result` failed, D-128). Rassam's Paper buttons can still open both. It also offers limit plans: the
 best `limit_offer` of each kind per candle, always at the low size, as limit orders at their own prices until they
-expire (D-133). With no candidate of either sort, it calls no agent. Each check in `runs` has `scans`, one for each kind:
+expire (D-133). Since D-175 `limit_offer` is a number for each kind and intraday is 0: swing limit plans only. With no candidate of either sort, it calls no agent. Each check in `runs` has `scans`, one for each kind:
 `scanned`, `universe`, `strategies`, `fired`, `offered`, `dropped` (why setups were left out, with counts), `plans` and
 `plans_offered`, or just `error` if that scan failed. Each pick has `order` (market or limit) and `price` (the limit).
 

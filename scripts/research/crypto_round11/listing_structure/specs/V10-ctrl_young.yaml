@@ -1,0 +1,50 @@
+name: Crypto Listing Decay Short
+summary: Binance perpetual coins on the daily chart, short only, in the first weeks
+  after the coin's Binance spot listing. Sell a down day (close under the prior close)
+  when the coin is 10 to 24 days old, with a 2R target, a stop above the 5-day high
+  (at least 5% away), half off at 1R with the stop to break-even, and a 60-day time
+  stop.
+status: backtesting
+kind: swing
+market: crypto
+crypto_tier: alts
+spec_note: '[[Crypto Listing Decay Short]]'
+min_bars: 6
+symbols:
+- BINANCE:BTCUSDT
+- BINANCE:ETHUSDT
+- BINANCE:SOLUSDT
+timeframe: 1d
+start: '2018-01-01'
+end: null
+indicators: {}
+long: null
+short:
+  rules:
+  - listing_age() >= 10
+  - listing_age() <= 24
+exit:
+  time_stop_bars: 90
+  stop:
+    type: expr
+    value: max(highest(high, 10) - close, 0.05 * close)
+  target:
+    type: none
+risk:
+  initial_equity: 10000
+  risk_per_trade_pct: 1.0
+  max_position_pct: 20
+costs: market
+explain:
+- concept: null
+  role: rule
+  text: The coin is 10 to 24 days past its first Binance spot daily bar (listing_age).
+    A trading halt or token swap does not restart the count; coins with no Binance
+    spot pair never qualify.
+- concept: null
+  role: rule
+  text: 'A down day: the close is under the previous close.'
+- concept: null
+  role: exit
+  text: Stop above the 5-day high, at least 5% from the entry. Target 2R; half is
+    closed at 1R and the stop moves to break-even; anything left exits after 60 days.

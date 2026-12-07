@@ -98,6 +98,8 @@
 .q-zero { stroke: var(--line-strong); stroke-dasharray: 3 3; }
 .q-zero.is-base { stroke-dasharray: none; }
 .q-cursor { stroke: var(--chart-crosshair); stroke-dasharray: 4 4; pointer-events: none; }
+.q-band { fill: var(--accent); opacity: 0.09; pointer-events: none; } /* LineChart's shaded x window */
+.is-s4 { --c: var(--ind-1); }
 .q-hit { fill: transparent; }
 .is-s1 { --c: var(--ind-3); }
 .is-s2 { --c: var(--ind-2); }

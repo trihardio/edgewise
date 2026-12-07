@@ -4719,3 +4719,107 @@ improve the strategies by a lot ... high rr, small stoploss, better entries". No
   their own exits.
 - **Checked:** `make test` 1,834 passed, `make check` clean, API worker restarted 01:47 and the bot answers; the
   loaded settings read intraday 0, swing 15.
+
+## D-176 · Brief → World week: a weekly cross-market report, a measured next-week call, and the World Desk bots (2026-12-08)
+
+- **Asked:** Rassam, 2026-12-08: a "this week on world markets" page on the Brief tab that analyses all the quant
+  data with real charts and tables and a summary of each (his example: oil down and gold up, what does that mean), a
+  very accurate prediction of next week's direction from confluences across markets and sectors, and a workflow map
+  of the best agents for it. Five reference pictures of a research site set the form; subagents allowed.
+- **Built:** `src/edgewise/brief/week.py` (55 markets, Friday close to Friday close): eight sections each with what
+  happened and what it means, 13 cross-market pairings with their textbook reading and what followed in history, nine
+  risk gauges, positioning, sentiment, IDX sectors and foreign flow, the week's calendar, and a call for 19 markets.
+  `GET /api/brief/week`, `python -m edgewise week`, tool `brief.week`. Page: Brief → World week
+  (`ui/src/brief/WorldWeek.tsx`), numbered rail, charts and tables first. No AI at runtime.
+- **Measured, and the answer to "very accurate":** one walk-forward model, 18 features fixed before any result, no
+  tuning. Hit rates 50.0% to 55.9% out of sample; 6 of 19 beat the commoner side; Hang Seng and USD/JPY pass a 5%
+  shuffle test and about 1 of 19 passes by chance. Last 12 weeks: 47% of 228 leans right. The 80% range held 78% to
+  81% of weeks in every market. No pairing and no gauge score was followed by a week that differs from an ordinary
+  one. So the page prints each lean with its record and "no measured edge", and leads with the range
+  ([[2026-12-08 Weekly direction model]]). Same finding as D-072 and D-168.
+- **Written view:** bot `world` (World Desk: rates and currencies, commodities, equities, crypto, positioning,
+  strategist, red team) and workflow `world-week` write `vault/30-Research/World Week/<week> World week.md`; the page
+  shows it under "Written thesis". Views are opinions with a conviction and an invalidation, scored the week after.
+  The first note (2026-W49) was written in this Claude Code session by the specialists as subagents, not through
+  `make agent`.
+- **Found by the specialists and fixed:** Yahoo's USD/IDR had bad ticks (a 0.2% week read as 1.8%), so USD/IDR and
+  USD/CNY now come from ECB reference rates; the Brent series' −4.0% was the January to February contract roll, so
+  the commodities paragraph flags a 3-point gap between the two crudes; IDX sector moves are labelled as weighted by
+  full market value; a failed side source keeps the earlier build's copy.
+- **Differences from the reference pictures:** Lemma's black palette and system font (no serif, no cream page), the
+  app's own chart kit, no PDF viewer, no search box, no downloads.
+- **Not done:** the bots were not run through `make agent`; the workflow's gate is described, not enforced (cross-bot
+  runtime is not built); the first thesis has no scored record; the model was not tuned per market.
+- **Checked:** `make test` 1,849 passed; `make check` clean; the page read in a browser against the live API.
+
+## D-177 · Crypto round 11: 43 versions in five families, none passes; size measured at 1%; four coins unhidden from `listing_age()` (2026-12-08)
+
+- **Asked:** Rassam, 2026-12-08: "im really not impressed by the round 10, it barely changed anything ... do another
+  round, though maybe strategize better and take different steps than before ... find a workaround, fully deep
+  research analysis and understand everything. use all of the knowledge and find new ones", with as many subagents as
+  needed.
+- **How it ran:** the likely result was told first (most families fail; about 1 in 4 that one rule passes). Four Sonnet
+  scouts (a ledger of everything tested, a data map with live probes, academic and practitioner evidence), five Opus
+  testers under one written protocol (`scripts/research/crypto_round11/PROTOCOL.md`), one Opus checker. Full account:
+  [[2026-12-08 Crypto strategies round 11]]; tables: [[2026-12-08 Crypto round 11 design and holdout]].
+- **Different steps, on purpose:** each family starts from who is forced to trade, not from a chart rule; 43
+  pre-declared versions, not a search; new data (Binance open interest and long/short ratio files, Bybit daily open
+  interest and account ratios, Upbit notice timestamps); replication looks on published claims declared in the
+  protocol before any run; position size measured; an independent checker; a standing ledger ([[Crypto research
+  ledger]]) so no later round rebuilds it.
+- **Results:**
+  - Korean notices (11): the Upbit listing short fails its holdout look. 112 trades, +2.34% at 1x, -5.08% at 2x, 73%
+    wins against a 69% break-even, t 0.78. The fade is real before costs (gross median +14.7%); shorts paid 6.6% of
+    position a trade in funding and 5% were liquidated.
+  - Listing structure (10): no filter or exit beats [[Crypto Listing Decay Short]] on the same listings. The edge is
+    "young listings fall"; the down-day trigger adds little.
+  - Positioning (10): top-trader continuation loses in every form; the published rule's holdout look gives Sharpe 0.43
+    (2x -0.20). The ratios rank coins like momentum and funding do (rho 0.98 between top-trader and all accounts).
+  - Baskets (12): round 10's funding tilt fails its first holdout look (Sharpe 0.65 and 1.26, -0.64 and -0.75 without
+    the ten best coins). The dilution book (long BTC or old coins, short alts or young coins) fails design: every
+    version loses in 2021.
+  - Size and book: the listing short is not undersized. Every signal at 1%, marked daily, made +19.3% a year with a
+    -14.1% drawdown and up to 19% of equity at risk at once; the note's -5.6% came from a demo that skipped 80 of 239
+    trades. With the edge halved the 95th-percentile drawdown is 23.6% at 1% and 33.9% at 1.5%.
+- **Decision:** no strategy is adopted on history and no rule, size or bot setting is changed. Four holdout windows
+  are now spent (Upbit listing short, funding tilt, tilt + momentum, daily top-trader deciles).
+- **Fixed (code):** `_spot_start` in `src/edgewise/strategies/expr.py` stripped a "1000" or "1M" prefix before asking
+  Binance, so `listing_age()` never fired on 1000SATS, 1000CAT, 1000CHEEMS and 1MBABYDOGE, whose spot pairs carry the
+  prefix. Round 7's test traded them (7 of 239 holdout trades). It now asks the perp's own name first. A failed request
+  for that name no longer blocks the coin's own pair (found by the checker). Test in
+  `tests/test_basis_listing_age.py`, failing on the old code both times.
+- **Found, not a bug:** the paper ledger's 259 closed crypto trades hold no Listing Decay Short and no Delisting Notice
+  Short trade. Binance listed no spot coin between PREDICT (2026-10-29) and Monad (2026-12-02), so no coin has been 10
+  to 24 days old since the rule went live on 2026-12-05. MON is in the window 2026-12-12 to 2026-12-26. The forward
+  test so far measured intraday limit plans (196, stopped by D-175) and ICT Sweep (44, retired by D-150).
+- **Open, Rassam's call** (on the [[Dev Board]] Inbox): cut the delisting short from 0.5% to 0.25% risk (recommended);
+  let the bot take every Listing Decay signal at a flat 1%, outside the picker and size tiers, so the forward test
+  measures the tested rule (recommended); keep or drop the paper exemption from the 5% open-risk limit for it.
+- **Against this round:** the windows other than the new data's were read by earlier rules; the lead's brief to the
+  baskets tester misquoted two figures (the tester corrected them); one tester sentence about ALPACA was wrong as
+  worded and was corrected by the checker; the 1% size rests on one 29-month holdout in which 2025 made most of the
+  return, and falls outside the 25% line if only weeks with entries are resampled (26.7%).
+- **Not tested:** see the note's last section (wide stop or funding exit on Korean shorts, the daily funding tilt,
+  positioning outside the top 100, market cap and float history, liquidation history).
+- **Checked:** `make test` 1,850 passed; `make check` 0 errors and no "market knowledge no agent reads" warning (both
+  notes are listed as evidence for the edge critic and the forward tester); the listing-age test fails on the old code;
+  a live read through the fixed function returns a first spot day for all four coins; API reloaded.
+- **Brain Atlas** (Rassam: "update ... atlas"): before the round 1,046 items, 4,855 links, 44 loose; after 1,053 items,
+  4,901 links, the same 44 loose (41 unused DSL functions, 2 tools only retired subagents declare, the one
+  `2026-11-24 BTC Vol Squeeze Breakout` report with no family). The three new notes carry 16, 11 and 4 links. No new
+  loose item, so `atlas.py` needed no change. `/api/atlas` serves the same counts after the reload.
+
+
+## D-178 · The IDX brief catches up a session the Mac slept through (2026-12-08)
+
+- **Asked:** Rassam, 2026-12-08: "the idx brief for 7 dec is not here?"
+- **Why it was missing:** the auto-build in `brief/daily.py` ran only between 16:35 and 21:00 Jakarta on the same day.
+  The Mac slept from about 16:00 on 7 Dec to 00:48 on 8 Dec (`pmset -g log`), so the window passed and nothing went
+  back for the day. The Brief kept showing 4 Dec with no warning.
+- **What changed:** outside the evening window the scheduler now builds the newest finished session once when its
+  brief is not on disk (`_owed`). Once per session and per API start, so a holiday is not fetched all day. The evening
+  window keeps its retry every 20 minutes. Test in `tests/test_brief.py`.
+- **Checked:** after `make api-reload` the new path built the 7 Dec brief by itself: 944 stocks from the exchange,
+  IHSG 5,357.995, −0.97%, the same as the press.
+- **Not done:** older missed days are not backfilled (none are missing since 20 Nov). The Brief still does not say
+  when a newer session exists than the one it shows.

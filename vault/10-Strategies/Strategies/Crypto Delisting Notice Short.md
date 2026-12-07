@@ -82,3 +82,11 @@ trades, the strategy file fires on the same entry bar with the same stop distanc
 Running from 2026-12-07 on paper. Gate: 30 days and 30 trades (`config/risk.yaml` → `forward_test_gates`). The held-out
 22 months had 106 delisting trades, about 58 a year, so 30 trades may take about half a year.
 Rassam, 2026-12-07: "way too long". Options are on the [[Dev Board]] Inbox; no choice yet, gate unchanged.
+
+### Size, measured 2026-12-08 (round 11, D-177)
+On the 182 held-out trades no pre-declared size keeps the 95th-percentile drawdown within 25% once the edge is halved:
+0.5% (this file's size) gives 30.1%, with a 30.8% win rate and long losing runs. 0.25%, run after the results, gives
+16.3%. Halving the edge by shrinking only the winners keeps 0.5% at 24.3%, so the cut may be too cautious. Cutting to
+0.25% until this forward test passes is an open call on the [[Dev Board]]; nothing was changed. No trade has come from
+this strategy yet (ledger read 2026-12-08). Source: [[2026-12-08 Crypto strategies round 11]], section 5.
+

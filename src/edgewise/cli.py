@@ -112,6 +112,19 @@ def cmd_backtest(a: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_week(a: argparse.Namespace) -> int:
+    """This week in world markets: every market's week, cross-market signals and next week's calls (free data, no AI)."""
+    from edgewise.brief import week
+
+    try:
+        out = week.latest(a.date, refresh=a.update)
+    except Exception as e:  # noqa: BLE001 - network and provider errors: say it, keep the saved reports
+        print(f"week: {e}", file=sys.stderr)
+        return 1
+    print(json.dumps(out) if a.json else week.digest(out))
+    return 0
+
+
 def cmd_crypto_brief(a: argparse.Namespace) -> int:
     """The crypto brief up to the last 1h close, with the forecast for the next 4 hours (free data, no AI)."""
     from edgewise.brief import crypto
@@ -721,6 +734,13 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("--date", help="YYYY-MM-DD of a past session (default: the newest one in the cache)")
     s.add_argument("--update", action="store_true", help="fetch the newest bars first, then write the newest brief")
     s.set_defaults(fn=cmd_brief)
+
+    s = sub.add_parser("week", help="this week in world markets: every market's week, cross-market signals, next week's "
+                                    "calls with their measured record (free data, no AI)")
+    s.add_argument("--date", help="the Friday (YYYY-MM-DD) of a saved week (default: the last finished week)")
+    s.add_argument("--update", action="store_true", help="fetch the newest bars and rebuild the report")
+    s.add_argument("--json", action="store_true", help="print the whole report as JSON")
+    s.set_defaults(fn=cmd_week)
 
     s = sub.add_parser("brief-backtest", help="replay the brief day by day and score it (writes the scorecard)")
     s.add_argument("--compare", action="store_true", help="in-sample only: compare every ranking family")

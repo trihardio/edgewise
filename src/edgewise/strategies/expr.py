@@ -518,27 +518,36 @@ def _spot_start(symbol: str) -> np.ndarray | None:
     import urllib.error
     import urllib.request
 
-    base = symbol.partition(":")[2].removesuffix(".P").removesuffix("USDT")
+    name = symbol.partition(":")[2].removesuffix(".P").removesuffix("USDT")
+    # The perp's own name is asked first: four spot pairs carry the prefix themselves (1000SATS, 1000CAT, 1000CHEEMS,
+    # 1MBABYDOGE), and stripping it first hid them from listing_age() (crypto round 11, 2026-12-08).
+    bases = [name]
     for prefix in ("1000000", "1000", "1M"):
-        if base.startswith(prefix) and len(base) > len(prefix):
-            base = base.removeprefix(prefix)
+        if name.startswith(prefix) and len(name) > len(prefix):
+            bases.append(name.removeprefix(prefix))
             break
-    pair = f"{base}USDT"
-    hit = _LISTINGS.get(pair)
-    if hit and time.monotonic() - hit[1] < 86_400:
-        return hit[0]
-    try:
-        url = f"{SPOT_KLINES}?symbol={pair}&interval=1d&startTime=0&limit=1"
-        with binance_budget.urlopen(urllib.request.Request(url, headers={"User-Agent": "edgewise/0.1"}), timeout=20) as r:
-            days = [int(k[0]) for k in json.loads(r.read().decode("utf-8"))]
-    except urllib.error.HTTPError as e:  # 400: Binance has no such spot pair, an answer worth keeping
-        if e.code != 400:
-            return None
-        days = []
-    except (urllib.error.URLError, TimeoutError, ValueError, KeyError, IndexError, binance_budget.Busy):
-        return None  # not kept: the next read asks again
-    out = (np.asarray(days[:1], dtype="int64") * 1_000_000).astype("datetime64[ns]") if days else None  # ms to ns
-    _LISTINGS[pair] = (out, time.monotonic())
+    out = None
+    for base in bases:
+        pair = f"{base}USDT"
+        hit = _LISTINGS.get(pair)
+        if hit and time.monotonic() - hit[1] < 86_400:
+            out = hit[0]
+        else:
+            try:
+                url = f"{SPOT_KLINES}?symbol={pair}&interval=1d&startTime=0&limit=1"
+                req = urllib.request.Request(url, headers={"User-Agent": "edgewise/0.1"})
+                with binance_budget.urlopen(req, timeout=20) as r:
+                    days = [int(k[0]) for k in json.loads(r.read().decode("utf-8"))]
+            except urllib.error.HTTPError as e:  # 400: Binance has no such spot pair, an answer worth keeping
+                if e.code != 400:
+                    continue  # not kept: the next read asks again; the other name may already be known
+                days = []
+            except (urllib.error.URLError, TimeoutError, ValueError, KeyError, IndexError, binance_budget.Busy):
+                continue  # not kept, as above
+            out = (np.asarray(days[:1], dtype="int64") * 1_000_000).astype("datetime64[ns]") if days else None  # ms to ns
+            _LISTINGS[pair] = (out, time.monotonic())
+        if out is not None:
+            break
     return out
 
 

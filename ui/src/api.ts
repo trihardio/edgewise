@@ -1316,6 +1316,45 @@ async function streamBotRun(id: string, task: string, onEvent: (e: LiveEvent) =>
 const post = <T,>(path: string, body: unknown) =>
   request<T>(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
 
+// Brief → World week (GET /api/brief/week, src/edgewise/brief/week.py). A move is in the unit of its `kind`.
+export type WeekKind = 'pct' | 'bp' | 'pts'
+export interface WeekRow { key: string; name: string; kind: WeekKind; last: number; wk: number | null; m1: number | null; m3: number | null; ytd: number | null; z: number | null; pos52: number | null }
+export interface WeekSection {
+  id: string; title: string; what: string; means: string; rows: WeekRow[]
+  chart: { mode: 'rebased' | 'level'; lines: { key: string; label: string; pts: [number, number][] }[]; week: [number, number] }
+}
+/** What the subject market did the week after earlier weeks like this one, against every week of the same span. */
+export interface WeekAfter { n: number; weeks: number; kind: WeekKind; from: string | null; mean?: number; up?: number; base_mean?: number; base_up?: number; t?: number; differs?: boolean }
+export interface WeekTheme {
+  id: string; tag: string; title: string; what: string; means: string; strength: number; subject: string; after: WeekAfter
+  legs: { key: string; name: string; move: number; kind: WeekKind; z: number }[]
+}
+export interface WeekCall {
+  key: string; name: string; group: string; kind: WeekKind; last: number; p_up: number; side: 'up' | 'down'; call: 'Up' | 'Down' | 'No call'; strength: number
+  record: { n: number; from?: string; to?: string; hit?: number; always_up?: number; base?: number; p_value?: number | null; edge?: boolean
+    sure?: { n: number; share: number; hit: number | null } | null; since?: { n: number; hit: number; always_up: number } | null }
+  drivers: { label: string; z: number; push: number }[]
+  range: { lo: number; hi: number; lo_level: number; hi_level: number; n: number; inside: number | null }
+  sofar: { move: number; last: number; asof: string } | null
+  past: { week: string; p_up: number; move: number; hit: boolean }[]
+}
+export interface WorldWeek {
+  week: { end: string; start: string; iso: string; next_start: string; next_end: string }
+  built_at: string; headline: string; sections: WeekSection[]; themes: WeekTheme[]; calls: WeekCall[]
+  regime: { score: number; label: string; on: number; off: number; of: number; history: [number, number][]
+    gauges: { name: string; move: number | null; kind: WeekKind; z: number | null; vote: number | null }[]
+    after: (WeekAfter & { bucket: string; now: boolean })[] }
+  scoreboard: { weeks: string[]; n: number; hit: number | null; edge_markets: string[]; by_chance: number }
+  positioning?: { asof: string; what: string; means: string; rows: { key: string; label: string; net: number | null; net_chg: number | null; net_pct_oi: number | null; index_6m: number | null; index_3y: number | null }[] }
+  sentiment?: { asof: string; what: string; means: string; rows: { key: string; name: string; group: string; value: number | null; unit: string; pct_now: number | null; pct_1m: number | null }[] }
+  curve?: { maturities: string[]; rows: { label: string; date: string; yields: (number | null)[] }[] }
+  calendar?: { source: string; events: { title: string; currency: string; time: number; impact: string; forecast: string | null; previous: string | null }[] }
+  idx?: { days: number; sectors: { name: string; wk: number; weight: number }[]; foreign?: { date: string; net: number }[]; foreign_week?: number }
+  missing: string[]; sources: string[]; dates: string[]
+  method: { min_train: number; refit: number; ridge: number; thresh: number; features: string[]; test_from: string; band: [number, number] }
+  thesis: { markdown: string; path: string; saved_at: string } | null
+}
+
 export const api = {
   meta: () => request<Meta>('/api/meta'),
   /** `end` (unix s, exclusive) asks for the bars before it: scrolling back past the loaded window. */
@@ -1463,6 +1502,8 @@ export const api = {
   watchClear: () => request<{ cleared: boolean }>('/api/watch', { method: 'DELETE' }),
   snapshot: (symbol: string) => request<Snapshot>(`/api/snapshot?symbol=${encodeURIComponent(symbol)}`),
   briefCall: () => request<BriefCall>('/api/brief/call'),
+  worldWeek: (date?: string, refresh = false) =>
+    request<WorldWeek>(`/api/brief/week?${date ? `date=${date}&` : ''}${refresh ? 'refresh=1' : ''}`),
   briefSimulation: (days = 21) => request<BriefSimulation>(`/api/brief/simulation?days=${days}`),
   brief: (date?: string, refresh = false) =>
     request<Brief>(`/api/brief?${date ? `date=${date}&` : ''}${refresh ? 'refresh=1' : ''}`),

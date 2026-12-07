@@ -1,0 +1,111 @@
+/* Brief → World week (brief/WorldWeek.tsx). Colours from styles/tokens.css only; panels, tiles and tables are the shared ones. */
+.ww { display: grid; gap: var(--s3); min-width: 0; }
+
+/* the lead block: what the week was, in one paragraph, with the standing caveat beside it */
+.ww-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 380px); gap: var(--s6); padding: var(--s5); background: var(--bg); border: 1px solid var(--line-strong); }
+.ww-kicker { display: flex; align-items: baseline; gap: var(--s2); font-size: var(--text-xs); color: var(--mute); }
+.ww-kicker .num { color: var(--faint); }
+.ww-title { font: 400 44px / 1.05 var(--font); letter-spacing: -0.02em; margin: var(--s2) 0 var(--s3); }
+.ww-lead { max-width: 78ch; font-size: var(--text-lg); line-height: 1.5; color: var(--text-1); }
+.ww-meta { margin-top: var(--s3); font-size: var(--text-xs); color: var(--faint); }
+.ww-note { display: grid; gap: var(--s2); align-content: start; padding-left: var(--s4); border-left: 2px solid var(--accent-rule); font-size: var(--text-sm); line-height: 1.5; color: var(--text-2); }
+.ww-note > b { color: var(--text-1); }
+.ww-small { font-size: var(--text-xs); color: var(--faint); }
+.ww .tile > b.ww-word { font-size: 20px; line-height: 1.3; letter-spacing: -0.01em; } /* a label, not a figure: it must fit one line */
+
+/* a numbered rail of the report's parts beside the reading column */
+.ww-layout { display: grid; grid-template-columns: 196px minmax(0, 1fr); gap: var(--s5); align-items: start; }
+.ww-nav { position: sticky; top: 0; display: grid; gap: var(--s2); padding-top: var(--s2); }
+.ww-nav ol { list-style: none; margin: 0; padding: 0; display: grid; }
+.ww-nav button { display: flex; gap: var(--s2); width: 100%; padding: 5px 0; text-align: left; font-size: var(--text-sm); color: var(--text-2); transition: color var(--fast) var(--ease); }
+.ww-nav button:hover { color: var(--text-1); }
+.ww-nav button > span { min-width: 18px; font-size: var(--text-xs); color: var(--faint); }
+.ww-main { display: grid; gap: var(--s3); min-width: 0; }
+.ww-main > div { min-width: 0; scroll-margin-top: var(--s3); }
+.ww-main > div:empty { display: none; }
+
+/* the map: one card per cross-market signal */
+.ww-map { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: var(--s2); }
+.ww-map button { display: grid; gap: 4px; align-content: start; width: 100%; height: 100%; padding: var(--s3); text-align: left; background: var(--bg); border: 1px solid var(--line-strong); transition: background var(--fast) var(--ease); }
+.ww-map button:hover { background: var(--hover); }
+.ww-map button:active { transform: var(--press-lg); }
+.ww-map span { font-size: var(--text-xs); color: var(--mute); }
+.ww-map b { font-size: var(--text); font-weight: 500; line-height: 1.3; }
+
+/* what happened beside what it means */
+.ww-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s5); }
+.ww-two h4, .ww-detail h4 { margin: 0 0 var(--s1); font-size: var(--text-sm); font-weight: 600; color: var(--text-1); }
+.ww-two h4:not(:first-child), .ww-detail h4 { margin-top: var(--s3); }
+.ww-two p { max-width: 78ch; line-height: 1.55; color: var(--text-2); }
+.ww-theme { display: grid; gap: var(--s2); padding: var(--s4) 0; border-top: 1px solid var(--line); scroll-margin-top: var(--s5); }
+.ww-theme:first-child { padding-top: 0; border-top: 0; }
+.ww-theme:last-child { padding-bottom: 0; }
+.ww-theme-title { font: 400 26px / 1.15 var(--font); letter-spacing: -0.02em; }
+
+/* rows of name, bar from a centre line, value */
+.ww-legs, .ww-push { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.ww-legs li, .ww-push li, .ww-glance-row { display: grid; grid-template-columns: minmax(0, 1fr) 96px 72px; align-items: center; gap: var(--s2); min-height: 22px; font-size: var(--text-sm); }
+.ww-legs li > b, .ww-glance-row > b { text-align: right; font-weight: 500; }
+.ww-legs em { font-style: normal; font-size: var(--text-xs); color: var(--mute); white-space: nowrap; }
+.ww-legs em[data-vote='1'] { color: var(--up); }
+.ww-legs em[data-vote='-1'] { color: var(--down); }
+.ww-push li { grid-template-columns: minmax(0, 1fr) 80px 36px; color: var(--text-2); }
+.ww-push li > b { text-align: right; font-size: var(--text-xs); font-weight: 500; }
+.ww-z { position: relative; display: block; height: 10px; }
+.ww-z::before { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: var(--line-strong); }
+.ww-z i { position: absolute; top: 2px; bottom: 2px; border-radius: 1px; background: var(--faint); }
+.ww-z i.up { background: var(--up); }
+.ww-z i.dn { background: var(--down); }
+.ww-glance { columns: 3 260px; column-gap: var(--s5); }
+.ww-glance-group { display: grid; break-inside: avoid; margin-bottom: var(--s3); }
+.ww-glance-group > h3 { margin-bottom: var(--s1); }
+.ww-glance-row { width: 100%; padding: 0 var(--s1); text-align: left; color: var(--text-2); transition: background var(--fast) var(--ease); }
+.ww-glance-row:hover { background: var(--hover); color: var(--text-1); }
+.ww-glance-row > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ww-score { display: flex; align-items: baseline; gap: var(--s3); margin-bottom: var(--s3); }
+.ww-score > span { color: var(--text-2); }
+
+/* a chart beside its table */
+.ww-split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s4); align-items: start; }
+.ww-split.is-even { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ww-chart, .ww-split > * { min-width: 0; }
+.ww-scroll { min-width: 0; overflow-x: auto; }
+.ww-rows th[scope='row'] { white-space: nowrap; }
+.ww .rep-table tr[data-now] > * { background: var(--accent-wash); }
+
+/* next week */
+.ww-verdict { max-width: none; padding: var(--s3); line-height: 1.5; color: var(--text-2); background: var(--accent-wash); border-left: 2px solid var(--accent-rule); }
+.ww-verdict b { color: var(--text-1); }
+.ww-calls { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 360px); gap: var(--s4); align-items: start; }
+.ww-calltable tbody tr:not(.ww-group) { cursor: pointer; }
+.ww-calltable tbody tr:not(.ww-group) > * { transition: background var(--fast) var(--ease); }
+.ww-calltable tbody tr:not(.ww-group):hover > * { background: var(--hover); }
+.ww-calltable tr[data-on] > * { background: var(--accent-wash); }
+.ww-calltable th button { font: inherit; color: inherit; text-align: left; }
+.ww .ww-group th { text-align: left; padding-top: var(--s3); font-size: var(--text-xs); font-weight: 500; color: var(--faint); }
+.ww-detail { position: sticky; top: var(--s3); display: grid; gap: var(--s1); padding: var(--s3); font-size: var(--text-sm); background: var(--panel-2); border: 1px solid var(--line-strong); }
+.ww-detail h3 { font-size: var(--text); font-weight: 600; }
+.ww-detail p { line-height: 1.5; color: var(--text-2); }
+.ww-detail p b { color: var(--text-1); }
+.ww-dots { display: flex; gap: 4px; }
+.ww-dots i, .ww-mark { display: inline-block; box-sizing: border-box; width: 10px; height: 10px; border: 1.5px solid var(--faint); border-radius: 50%; }
+.ww-dots i[data-hit='true'], .ww-mark[data-hit='true'] { background: var(--data); border-color: var(--data); }
+.ww-board td { text-align: center; }
+.ww-board td:last-child { text-align: right; }
+.ww-board thead th { white-space: nowrap; }
+
+.ww-cal { list-style: none; margin: 0; padding: 0; display: grid; }
+.ww-cal li { display: grid; grid-template-columns: 150px 40px minmax(0, 1fr) auto; align-items: baseline; gap: var(--s3); padding: 6px 0; font-size: var(--text-sm); border-bottom: 1px solid var(--line); }
+.ww-cal em { font-style: normal; color: var(--mute); }
+.ww-cal b { font-weight: 500; }
+
+@media (max-width: 1100px) {
+  .ww-layout, .ww-hero, .ww-two, .ww-split, .ww-split.is-even, .ww-calls { grid-template-columns: minmax(0, 1fr); }
+  .ww-nav { display: none; }
+  .ww-detail { position: static; }
+  .ww-title { font-size: 32px; }
+}
+
+/* the thesis note is hard-wrapped in the vault: let its paragraphs reflow to the column */
+.ww .md p { white-space: normal; }
+.ww .md-table th { white-space: nowrap; }

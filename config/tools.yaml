@@ -73,6 +73,12 @@ brief.ihsg_call:
   notes: {evidence: ["2026-11-26 IHSG direction model", "2026-11-25 IDX Brief outlook study"], context: ["IDX Daily Brief"]}
   markets: [idx]
   status: ready
+brief.week:
+  desc: "This week in world markets, Friday close to Friday close: every market's week (stocks, rates and credit, the dollar, commodities, crypto, volatility, US and IDX sectors, Indonesia) with its 4-week, 13-week and year-to-date moves; cross-market signals (two markets moving together or apart) with what the subject did after every earlier week like it; nine risk gauges; speculator positioning, sentiment percentiles, the calendar; and next week's lean for 19 markets from a walk-forward model with each one's out-of-sample hit rate and 80% range. `python -m edgewise week [--update] [--json]` (free data, no AI). The direction leans have no measured edge for 17 of 19 markets (2 pass, about 1 would by chance): quote the record with any lean, never present one as a forecast. The 80% ranges held 78 to 81% of weeks out of sample"
+  impl: edgewise.brief.week:latest
+  notes: {method: ["World Week Report"], evidence: ["2026-12-08 Weekly direction model"]}
+  markets: [idx, us, crypto, forex, commodity]
+  status: ready
 data.orderbook:
   desc: L2 order book snapshot
   impl: edgewise.data.market:orderbook

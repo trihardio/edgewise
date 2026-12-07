@@ -375,3 +375,18 @@ def test_managed_ladder_follows_the_strategys_partials():
     tps = picks.managed_ladder(1000, 50, 300, 10, bands, [{"at_r": 2, "pct": 33}, {"at_r": 4, "pct": 33}])
     assert [round(t["r"]) for t in tps] == [2, 4, 6] and [t["lots"] for t in tps] == [3, 3, 4]
     assert tps[-1]["full_exit"] and sum(t["lots"] for t in tps) == 10
+
+
+def test_a_session_the_mac_slept_through_is_owed_until_its_brief_exists(monkeypatch, tmp_path):
+    from datetime import datetime
+
+    from edgewise.brief import daily
+
+    monkeypatch.setattr(build, "BRIEFS", tmp_path)
+    at = lambda s: datetime.fromisoformat(s).replace(tzinfo=daily.JKT)
+    assert daily._owed(at("2026-12-07 23:48")) == "2026-12-07"   # woke after the 21:00 window: Monday is still owed
+    assert daily._owed(at("2026-12-08 10:00")) == "2026-12-07"   # Tuesday before the close: still Monday
+    assert daily._owed(at("2026-12-08 16:20")) == "2026-12-08"   # after the close it is Tuesday's
+    assert daily._owed(at("2026-12-06 12:00")) == "2026-12-04"   # a Sunday owes Friday
+    (tmp_path / "2026-12-07.json").write_text("{}")
+    assert daily._owed(at("2026-12-08 10:00")) is None

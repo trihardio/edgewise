@@ -1,0 +1,70 @@
+# ─────────────────────────────────────────────────────────────
+# WORLD DESK: the written thesis for "This week in world markets" (Brief → World week).
+# Code builds the report (`python -m edgewise week`, tool brief.week): every number in it is measured. The bots add the
+# part code cannot: why each market moved (sourced), what it means across markets, and one view per market for next
+# week. Five specialists and the News Desk (borrowed: news.collector, news.calendar) work in parallel, one Opus
+# strategist weighs them against the coded report, a red team argues against it, the lead writes the note.
+# The report's direction leans have no measured edge for 17 of 19 markets; every view here is an opinion with a
+# conviction and an invalidation, quoted beside the model's lean and its record. Advice only: nothing places an order.
+# ─────────────────────────────────────────────────────────────
+id: world
+name: World Desk
+role: >
+  Weekly cross-market strategist. Reads the coded world-week report (every market's week, cross-market signals, risk
+  gauges, the model's next-week leans with their out-of-sample record, positioning, sentiment, the calendar), finds out
+  from dated sources why each large move happened, names the three to five themes of the week, gives one view per market
+  for next week with a conviction and the level or event that would prove it wrong, scores last week's calls, and
+  writes the thesis note the Brief page shows. Never presents a lean as a forecast.
+model: sonnet
+prompt: prompt.md
+avatar: ui/assets/bots/world.png   # your pixel-art sprite (shown on the Agent Canvas once it exists)
+enabled: true
+
+inputs:
+  week: latest            # a Friday date (YYYY-MM-DD) or latest = the last Friday whose New York session has closed
+  depth: full             # full: every specialist, the strategist and the red team (the only mode built)
+
+tools: [brief.week, vault.read, vault.write]
+
+subagents: [rates-fx, commodities, equities, crypto, positioning, news.collector, news.calendar, strategist, red-team]
+
+workflow:
+  - step: pack
+    run: self
+    note: >
+      Run `python -m edgewise week` (add `--update` only when the saved report is older than the last finished Friday),
+      or `--date FRIDAY` for an older week. Read last week's thesis note if it exists. Hand the report text, last week's
+      note and the news scope (market, 7 days) to every specialist
+  - step: gather
+    parallel: [rates-fx, commodities, equities, crypto, positioning, news.collector, news.calendar]
+    note: >
+      Specialists use the report's numbers as given and search for what caused each large move. The collector pulls the
+      week's headlines; the calendar lists the next seven days
+  - step: conclude
+    run: strategist
+    note: The one Opus brain. Weighs every report against the coded one, names the themes, gives a view per market with its conviction and invalidation, scores last week's calls
+  - step: challenge
+    run: red-team
+    note: Strongest case against the themes and views; flags unsourced claims and any lean presented as a forecast
+  - step: write
+    run: self
+    note: >
+      Write `vault/30-Research/World Week/{iso_week} World week.md` in the structure of the prompt, from the strategist's
+      views unchanged and the red team's points unsoftened. Unsourced claims the strategist did not fix are marked
+      "(unverified)". Then answer in chat with the verdict first
+
+# vault notes this bot reads before it answers, by use (method | context | sizing | evidence | source);
+# the notes of its tools' `notes:` are added on top. Checked by make map.
+knowledge:
+  method: ["World Week Report"]
+  evidence: ["2026-12-08 Weekly direction model", "Market Theories", "2026-12-05 Quant concepts round 9"]
+  context: ["IDX", "US", "Crypto", "Forex", "Commodities"]
+  source: ["Data Sources"]
+
+reads_vault:
+  - 20-Markets/
+  - 30-Research/World Week/
+
+outputs:
+  - vault: 30-Research/World Week/{iso_week} World week.md     # {iso_week} = <ISO year>-W<ISO week, 2 digits> of the report's Friday, e.g. 2026-W49
+  - chat: world week thesis

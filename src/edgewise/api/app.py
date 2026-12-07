@@ -1457,6 +1457,24 @@ def brief_call() -> JSONResponse:
     return _quant(("brief-call",), 900, predict.call_view)
 
 
+@app.get("/api/brief/week")
+def brief_week(date: str | None = None, refresh: bool = False) -> JSONResponse:
+    """This week in world markets (brief/week.py): every market's week with charts, cross-market signals with what
+    followed them before, nine risk gauges, next week's call for 19 markets with each one's out-of-sample record and 80%
+    range, positioning, sentiment, the calendar and the written thesis when one is saved. Built once a week from free
+    data and saved; `refresh=1` rebuilds it (10 to 60 seconds). No AI."""
+    from edgewise.brief import week
+
+    if date is not None and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", date):
+        raise HTTPException(422, "date must look like 2026-12-04.")
+    if refresh:
+        try:
+            return JSONResponse(sanitize(week.latest(refresh=True)))
+        except Exception as e:  # Yahoo fails in many ways; say which
+            raise HTTPException(502, f"The weekly report could not be rebuilt: {e}") from e
+    return _quant(("brief-week", date), 300, lambda: week.latest(date))
+
+
 @app.get("/api/brief/simulation")
 def brief_simulation(days: int = Query(21, ge=5, le=63)) -> JSONResponse:
     """Monte Carlo simulation of the IHSG for the next `days` sessions (filtered historical simulation, 5,000 paths):

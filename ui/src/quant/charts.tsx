@@ -103,9 +103,11 @@ export function xAxis(lines: Line[]) {
 }
 
 /** Lines on one shared y axis, with a crosshair. `tip` gets the hovered x and each line's value there (or null). */
-export function LineChart({ lines, h: h0, xDomain, xTicks, xFmt, yFmt, idle, tip, label, zero = true }: {
+export function LineChart({ lines, h: h0, xDomain, xTicks, xFmt, yFmt, idle, tip, label, zero = true, band }: {
   lines: Line[]; h: number; xDomain: [number, number]; xTicks: number[]; xFmt: (x: number) => string; yFmt: (y: number) => string
   idle: ReactNode; tip: (x: number, ys: (number | null)[]) => ReactNode; label: string; zero?: boolean
+  /** an x window to shade, for example the week a report is about */
+  band?: [number, number]
 }) {
   const [ref, w, bh] = useWidth()
   const h = Math.max(h0, bh)
@@ -136,6 +138,7 @@ export function LineChart({ lines, h: h0, xDomain, xTicks, xFmt, yFmt, idle, tip
                   <text x={w - PAD.r + 6} y={y(v)} dy="0.32em">{yFmt(v)}</text></g>))}
               {xTicks.map((v) => <text key={v} x={x(v)} y={h - 6} textAnchor={v === xDomain[0] ? 'start' : 'middle'}>{xFmt(v)}</text>)}
             </g>
+            {band && <rect className="q-band" x={x(band[0])} y={PAD.t} width={Math.max(2, x(band[1]) - x(band[0]))} height={h - PAD.t - PAD.b} />}
             {zero && y0 < 0 && y1 > 0 && <line className="q-zero" x1={PAD.l} x2={w - PAD.r} y1={y(0)} y2={y(0)} />}
             {lines.map((l) => (
               <polyline key={l.key} className={`q-line ${l.cls}`} points={l.pts.map((p) => `${x(p[0]).toFixed(1)},${y(p[1]).toFixed(1)}`).join(' ')} />))}

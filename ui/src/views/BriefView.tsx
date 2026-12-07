@@ -15,6 +15,7 @@ import { CoinAnalysisTab } from '../brief/CoinAnalysis'
 import { StocksSection } from '../brief/Stocks'
 import { StorySection } from '../brief/Story'
 import { VixSection } from '../brief/Vix'
+import { WorldWeekTab } from '../brief/WorldWeek'
 import { Select } from '../components/Select'
 import { Notice, PageBar, Skeleton, Stat } from '../components/ui'
 import { VerdictChip } from '../desk/ReportVisuals'
@@ -26,7 +27,7 @@ import { takeHandoff } from '../lib/handoff'
 export default function BriefView() {
   const meta = useQuery<Meta>('meta', api.meta)
   const tz = meta.data?.display_timezone ?? 'Asia/Jakarta'
-  const [page, setPage] = useState<'brief' | 'stock' | 'coin' | 'crypto'>(() => (takeHandoff('brief-page') === 'stock' ? 'stock' : 'brief'))
+  const [page, setPage] = useState<'brief' | 'stock' | 'coin' | 'crypto' | 'week'>(() => (takeHandoff('brief-page') === 'stock' ? 'stock' : 'brief'))
   const [date, setDate] = useState<string | undefined>() // undefined: the newest saved brief
   const [fresh, setFresh] = useState<Brief | null>(null) // the result of a rebuild, shown in place of the newest brief
   const [rebuilding, setRebuilding] = useState(false)
@@ -128,6 +129,7 @@ export default function BriefView() {
           <button type="button" role="tab" aria-selected={page === 'stock'} onClick={() => setPage('stock')}>Stock analysis</button>
           <button type="button" role="tab" aria-selected={page === 'coin'} onClick={() => setPage('coin')}>Coin analysis</button>
           <button type="button" role="tab" aria-selected={page === 'crypto'} onClick={() => setPage('crypto')}>Crypto brief</button>
+          <button type="button" role="tab" aria-selected={page === 'week'} onClick={() => setPage('week')}>World week</button>
         </nav>
       </PageBar>
       <div className="page-body">
@@ -135,6 +137,7 @@ export default function BriefView() {
         {page === 'stock' ? <StockAnalysisTab stats={statsSlot} controls={ctlSlot} />
           : page === 'coin' ? <CoinAnalysisTab stats={statsSlot} controls={ctlSlot} />
           : page === 'crypto' ? <CryptoBriefTab tz={tz} stats={statsSlot} controls={ctlSlot} />
+          : page === 'week' ? <WorldWeekTab tz={tz} stats={statsSlot} controls={ctlSlot} />
             : <>
               {problem ? <p className="bf-problem" role="alert">The brief could not be rebuilt: {problem}</p> : null}
               {brief ? (

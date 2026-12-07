@@ -124,15 +124,27 @@ def test_the_listing_day_is_the_spot_pairs_first_bar(monkeypatch):
 
     def fake(req, timeout):
         asked.append(req.full_url)
-        if "NOPEUSDT" in req.full_url:
+        if "NOPEUSDT" in req.full_url or "symbol=1000PEPEUSDT&" in req.full_url:
             raise urllib.error.HTTPError(req.full_url, 400, "Invalid symbol.", None, None)
+        if "symbol=1000BONKUSDT&" in req.full_url:
+            raise urllib.error.URLError("busy")
         return _Reply(json.dumps([[first, "1", "1", "1", "1"]]).encode())
 
     monkeypatch.setattr(ex.binance_budget, "urlopen", fake)
-    got = ex._spot_start("BINANCE:1000PEPEUSDT.P")
-    assert "symbol=PEPEUSDT&" in asked[0] and "startTime=0&limit=1" in asked[0] and len(asked) == 1
+    got = ex._spot_start("BINANCE:1000PEPEUSDT.P")  # no spot pair of that name, so the coin's own pair is asked next
+    assert "symbol=1000PEPEUSDT&" in asked[0] and "symbol=PEPEUSDT&" in asked[1] and len(asked) == 2
+    assert "startTime=0&limit=1" in asked[1]
     assert list(got) == list(_starts(pd.Timestamp(first, unit="ms")))
-    assert ex._spot_start("BINANCE:PEPEUSDT") is got and len(asked) == 1  # read once a day
+    assert ex._spot_start("BINANCE:PEPEUSDT") is got and len(asked) == 2  # read once a day
+    assert ex._spot_start("BINANCE:1000PEPEUSDT.P") is got and len(asked) == 2  # "no such pair" is kept too
     assert ex._spot_start("BINANCE:NOPEUSDT.P") is None and ex._spot_start("BINANCE:NOPEUSDT") is None
     assert sum("NOPEUSDT" in u for u in asked) == 1
+    # A spot pair that carries the prefix itself (1000SATS, 1000CAT, 1000CHEEMS, 1MBABYDOGE) is found under its own
+    # name: stripping the prefix first asked for SATSUSDT, which Binance does not list (crypto round 11).
+    sats = ex._spot_start("BINANCE:1000SATSUSDT.P")
+    assert list(sats) == list(got) and "symbol=1000SATSUSDT&" in asked[-1]
+    assert not any("symbol=SATSUSDT&" in u for u in asked)
+    # A failed request for the perp's own name is not an answer: the coin's own pair still gives the day.
+    bonk = ex._spot_start("BINANCE:BONKUSDT")
+    assert ex._spot_start("BINANCE:1000BONKUSDT.P") is bonk and "1000BONKUSDT" not in str(list(ex._LISTINGS))
     ex._LISTINGS.clear()

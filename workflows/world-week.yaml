@@ -1,0 +1,39 @@
+# ─────────────────────────────────────────────────────────────
+# WORLD WEEK: "What happened in the world's markets this week, and what do we expect next week?"
+# After the Friday New York close: the coded report (`python -m edgewise week`) → specialists in parallel (plus the News
+# Desk's collector and calendar) → one Opus strategist → red team → gate → the thesis note in
+# vault/30-Research/World Week/<ISO year>-W<ISO week> World week.md, shown on Brief → World week.
+# The direction leans in the report have no measured edge for 17 of 19 markets (2026-12-08 study): views here are
+# opinions with a conviction and an invalidation, quoted beside the model's record. Advice only; nothing places an order.
+# Steps reference a whole bot (`world`) or one subagent (`world.strategist`, `news.collector`).
+# ─────────────────────────────────────────────────────────────
+id: world-week
+name: World Week
+description: >
+  Weekly cross-market thesis: why each market moved (sourced), the themes, one view per market for next week with
+  conviction and invalidation, last week's calls scored, and the case against.
+trigger: schedule
+schedule: "Sat 09:00 Asia/Kuala_Lumpur"   # after the Friday New York close
+inputs:
+  week: latest      # a Friday date (YYYY-MM-DD) or latest
+  depth: full
+
+steps:
+  - id: gather
+    parallel: [world.rates-fx, world.commodities, world.equities, world.crypto, world.positioning, news.collector, news.calendar]
+    note: Every specialist reads the coded report first (`python -m edgewise week`); the collector takes the week's headlines, the calendar the next seven days
+  - id: conclude
+    run: world.strategist
+    note: The one Opus brain. Weighs every report against the coded one, names the themes, gives a view per market with conviction and invalidation, scores last week's calls
+  - id: challenge
+    run: world.red-team
+    note: Strongest case against the themes and views; lists unsourced claims and any lean presented as a forecast
+  - id: gate
+    gate: challenge.unsourced_claims == [] and challenge.leans_as_forecast == []
+    on_fail: conclude
+    note: Send back to the strategist once, never twice (each pass spends credits); a claim still unsourced after that is dropped or marked (unverified)
+  - id: write
+    run: world
+    note: The lead's own write step (the steps above are the bot's gather, conclude and challenge). Writes vault/30-Research/World Week/{iso_week} World week.md from the strategist's views unchanged and the red team's points unsoftened
+
+output: vault/30-Research/World Week/{iso_week} World week.md   # {iso_week} = <ISO year>-W<ISO week> of the report's Friday, e.g. 2026-W49

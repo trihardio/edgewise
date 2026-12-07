@@ -58,11 +58,23 @@ def refresh(force: bool = False, live: bool = True) -> dict[str, Any]:
         return {"date": date, "path": str(path), "wrote": True, "official": off, "yahoo": yh}
 
 
+def _owed(now: datetime) -> str | None:
+    """The newest finished session when its brief is not on disk: the Mac slept through that evening's window."""
+    days = _recent_weekdays(now)
+    last = days[-1].date().isoformat() if days else None
+    return last if last and not build.path_for(last).exists() else None
+
+
 def _loop() -> None:
+    tried = None  # outside the evening window a missing session is asked for once, so a holiday is not fetched all day
     while True:
         now = datetime.now(JKT)
         due = now.weekday() < 5 and (16, 35) <= (now.hour, now.minute) <= (21, 0)
-        if due and not build.path_for(now.date().isoformat()).exists():
+        owed = _owed(now)
+        catch_up = not due and owed is not None and owed != tried
+        if catch_up:
+            tried = owed
+        if (due and not build.path_for(now.date().isoformat()).exists()) or catch_up:
             try:
                 out = refresh()
                 log.info("brief refresh: %s wrote=%s", out["date"], out["wrote"])

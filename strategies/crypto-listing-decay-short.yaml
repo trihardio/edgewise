@@ -9,6 +9,8 @@
 # 2026-11 on the point-in-time top 250 (239 trades, +0.201R, 2x costs +0.156R, demo +27.9% / -5.6%).
 # Caution: in the holdout every short on a coin aged 10-24 days earned +0.13R, so most of the edge is "new listings
 # fall", which can end when the listing market turns. Forward test only (Rassam, 2026-12-05).
+# Size (round 11, D-177): the demo's -5.6% skipped 80 of 239 trades under the open-risk limit. Every signal at 1%, marked
+# daily: +19.3% a year, -14.1% drawdown, up to 19% of equity at risk at once. 1% is the measured limit; do not raise it.
 # listing_age() counts from the coin's first Binance spot daily bar; a halt or token swap does not restart it.
 # min_bars: the scan's usual 60-bar minimum would skip every coin this strategy is for; it reads a 5-day high.
 # Signals on bar CLOSE, fill at NEXT bar's OPEN.

@@ -1,0 +1,231 @@
+"""This week in world markets: the week's clock, units, no-lookahead rules and the report's shape on made-up data (no network)."""
+
+import numpy as np
+import pandas as pd
+import pytest
+from fastapi.testclient import TestClient
+
+import edgewise.api.app as api
+from edgewise.brief import week
+
+
+def prices(n=3400, seed=3, end="2026-12-07"):
+    """Random-walk daily closes for every asset on business days ending on a Monday (so the last week is unfinished)."""
+    rng = np.random.default_rng(seed)
+    idx = pd.bdate_range(end=end, periods=n)
+    px = pd.DataFrame({k: 100 * np.exp(np.cumsum(rng.normal(0, 0.01, n))) for k in week.ASSETS}, index=idx)
+    for k, (_, _, kind) in week.ASSETS.items():
+        if kind == "bp":  # a yield in percent: a slow walk around 4
+            px[k] = 4 + np.cumsum(rng.normal(0, 0.03, n)) / 10
+    return px
+
+
+END = pd.Timestamp("2026-12-04")
+
+
+def test_the_week_ends_on_the_last_friday_new_york_has_closed():
+    at = lambda s: week.week_end(pd.Timestamp(s, tz="America/New_York").tz_convert("UTC"))
+    assert at("2026-12-08 09:00") == END                           # a Tuesday: last Friday
+    assert at("2026-12-05 10:00") == END                           # the Saturday after
+    assert at("2026-12-04 16:59") == pd.Timestamp("2026-11-27")   # Friday before the close: the week is not finished
+    assert at("2026-12-04 17:00") == END
+
+
+def test_a_move_is_in_the_unit_of_its_kind():
+    c = pd.Series([100.0, 102.0])
+    assert week.change(c, 1, "pct").iloc[-1] == pytest.approx(2.0)
+    assert week.change(pd.Series([4.00, 4.09]), 1, "bp").iloc[-1] == pytest.approx(9.0)
+    assert week.change(pd.Series([20.0, 22.5]), 1, "pts").iloc[-1] == pytest.approx(2.5)
+    assert week.fm(-1.234) == "−1.2%" and week.fm(9.4, "bp") == "+9 bp" and week.fm(None) == "n/a"
+    assert week.fm(-0.004) == "0.0%" and week.fm(0.3, "bp") == "0 bp"   # no sign on a move that rounds to zero
+
+
+def test_the_unfinished_week_is_left_out_and_a_week_is_friday_to_friday():
+    px = prices()
+    w = week.weekly(px, END)
+    assert w.index[-1] == END and (w.index.dayofweek == 4).all()
+    assert w["ES"].iloc[-1] == px["ES"].loc[END]                   # Monday 7 December is not in it
+    hol = px.drop(index=pd.Timestamp("2026-11-27"))                # a Friday holiday: Thursday's close stands for the week
+    assert week.weekly(hol, END)["ES"].loc["2026-11-27"] == px["ES"].loc["2026-11-26"]
+
+
+def test_a_week_is_sized_by_the_weeks_before_it_only():
+    w = week.weekly(prices(), END)
+    m = week.moves(w)
+    z = week.zscores(m)
+    t = z.index[-5]
+    assert z.at[t, "ES"] == pytest.approx(m.at[t, "ES"] / m["ES"].loc[:t].iloc[-157:-1].std())
+    assert m["CURVE"].iloc[-1] == pytest.approx(m["US30Y"].iloc[-1] - m["US5Y"].iloc[-1])
+    bumped = w.copy()
+    bumped.iloc[-1] *= 1.5                                         # a wild last week changes no earlier reading
+    pd.testing.assert_frame_equal(week.zscores(week.moves(bumped)).iloc[:-1], z.iloc[:-1])
+
+
+def test_features_never_see_a_later_week():
+    w = week.weekly(prices(), END)
+    f = week.features(w, "XAU")
+    t = f.index[-40]
+    assert f.at[t, "y"] == pytest.approx((w["XAU"].shift(-1).at[t] / w["XAU"].at[t] - 1) * 100)
+    assert np.isnan(f["y"].iloc[-1])                               # the newest week has no outcome yet
+    later = w.copy()
+    later.loc[later.index > t] *= 1.3
+    g = week.features(later, "XAU")
+    pd.testing.assert_series_equal(f.loc[t, list(week.FEATURES)], g.loc[t, list(week.FEATURES)])
+    y = week.features(w, "US10Y")
+    assert y.at[t, "y"] == pytest.approx((w["US10Y"].shift(-1).at[t] - w["US10Y"].at[t]) * 100)  # a yield: basis points
+
+
+def test_the_walk_forward_learns_a_real_link_and_only_from_the_past():
+    rng = np.random.default_rng(5)
+    idx = pd.date_range("2005-01-07", periods=900, freq="W-FRI")
+    f = pd.DataFrame(rng.normal(size=(900, len(week.FEATURES))), index=idx, columns=list(week.FEATURES))
+    f["y"] = f["o_r1"] * 1.5 + rng.normal(size=900)                # next week follows this week's first feature
+    f.loc[idx[-1], "y"] = np.nan
+    wf = week.walk_forward(f)
+    assert wf["p"].iloc[: week.MIN_TRAIN].isna().all() and wf["p"].iloc[week.MIN_TRAIN:].notna().all()
+    d = wf.dropna()
+    assert ((d["p"] > 0.5) == (d["y"] > 0)).mean() > 0.7
+    noise = f.copy()
+    noise["y"] = rng.normal(size=900)
+    n = week.walk_forward(noise).dropna()
+    assert 0.42 < ((n["p"] > 0.5) == (n["y"] > 0)).mean() < 0.58   # nothing to learn: a coin flip
+    changed = f.copy()
+    changed.loc[idx[700:], "y"] = -changed.loc[idx[700:], "y"]     # the future turned upside down
+    pd.testing.assert_series_equal(week.walk_forward(changed)["p"].iloc[:676], wf["p"].iloc[:676])
+
+
+def test_the_range_holds_about_eight_weeks_in_ten_and_is_known_in_advance():
+    rng = np.random.default_rng(9)
+    idx = pd.date_range("2005-01-07", periods=1100, freq="W-FRI")
+    close = pd.Series(100 * np.exp(np.cumsum(rng.normal(0, 0.02, 1100))), index=idx)
+    f = pd.DataFrame({"close": close, "y": week.change(close, 1, "pct").shift(-1)})
+    b = week.band(f, "pct").dropna()
+    assert 0.76 < ((b["y"] >= b["lo"]) & (b["y"] <= b["hi"])).mean() < 0.84
+    cut = f.copy()
+    cut.loc[idx[800:], "close"] *= 2                               # later prices do not move an earlier band
+    pd.testing.assert_frame_equal(week.band(cut, "pct")[["lo", "hi"]].iloc[:800], week.band(f, "pct")[["lo", "hi"]].iloc[:800])
+
+
+def test_a_theme_fires_only_when_both_legs_moved_and_reports_what_followed():
+    w = week.weekly(prices(), END)
+    m = week.moves(w)
+    z = week.zscores(m)
+    z.iloc[-1] = 0.0
+    assert week.themes(m, z) == []                                 # a quiet week has no signals
+    z.loc[z.index[-1], ["WTI", "XAU"]] = [-1.2, 0.9]
+    (t,) = week.themes(m, z)
+    assert t["id"] == "oil-gold" and t["title"] == "Oil fell while gold rose" and t["strength"] == pytest.approx(0.9)
+    same = ((z["WTI"] <= -week.THRESH) & (z["XAU"] >= week.THRESH)).iloc[:-1]
+    assert t["after"]["n"] == int((same & m["XAU"].shift(-1).iloc[:-1].notna()).sum())
+    assert t["after"]["up"] == pytest.approx((m["XAU"].shift(-1).iloc[:-1][same] > 0).mean())
+
+
+def test_every_theme_has_all_four_quadrants_and_known_legs():
+    for t in week.THEMES:
+        assert set(t["quads"]) == {(1, 1), (1, -1), (-1, 1), (-1, -1)}
+        for k in (t["a"], t["b"], t["subject"]):
+            assert k in week.ASSETS or k in week.SPREADS
+    assert set(week.TARGETS) == set(week.GROUP) and all(k in week.ASSETS for k in week.TARGETS)
+    assert all(k in week.ASSETS for _, keys, chart, _ in week.SECTIONS.values() for k in keys + chart)
+
+
+def test_the_gauges_vote_with_their_sign():
+    w = week.weekly(prices(), END)
+    m = week.moves(w)
+    z = week.zscores(m)
+    z.iloc[-1] = 0.0
+    z.loc[z.index[-1], ["ES", "VIX", "DXY"]] = [1.0, 1.0, -1.0]    # stocks up (+1), VIX up (-1), dollar down (+1)
+    r = week.regime(m, z)
+    votes = {g["name"]: g["vote"] for g in r["gauges"]}
+    assert votes["S&P 500"] == 1 and votes["VIX"] == -1 and votes["Dollar index"] == 1 and votes["Bitcoin"] == 0
+    assert r["score"] == 1 and r["label"] == "Mixed" and sum(b["now"] for b in r["after"]) == 1
+
+
+@pytest.fixture
+def offline(monkeypatch, tmp_path):
+    px = prices()
+    monkeypatch.setattr(week, "download", lambda refresh=False, ttl_hours=3: px)
+    monkeypatch.setattr(week, "WEEKS", tmp_path / "week")
+    monkeypatch.setattr(week, "THESES", tmp_path / "theses")
+    monkeypatch.setattr(week, "TARGETS", ["ES", "XAU", "US10Y"])
+    for name in ("_positioning", "_sentiment", "_calendar"):
+        monkeypatch.setattr(week, name, lambda: (_ for _ in ()).throw(OSError("offline")))
+    for name in ("_curve", "_idx"):
+        monkeypatch.setattr(week, name, lambda end: (_ for _ in ()).throw(OSError("offline")))
+    return pd.Timestamp("2026-12-08 12:00", tz="UTC")
+
+
+def test_the_report_builds_saves_and_says_what_is_missing(offline, tmp_path):
+    out = week.build(now=offline)
+    assert out["week"] == {"end": "2026-12-04", "start": "2026-11-30", "iso": "2026-W49", "next_start": "2026-12-07", "next_end": "2026-12-11"}
+    assert [s["id"] for s in out["sections"]] == list(week.SECTIONS) and all(s["what"] and s["rows"] for s in out["sections"])
+    assert len(out["missing"]) == 5 and "positioning" not in out   # a side source that fails is named, not hidden
+    c = {x["key"]: x for x in out["calls"]}
+    assert set(c) == {"ES", "XAU", "US10Y"} and c["US10Y"]["kind"] == "bp"
+    assert c["ES"]["sofar"]["asof"] == "2026-12-07" and len(c["ES"]["past"]) == 12
+    assert c["ES"]["range"]["lo"] < 0 < c["ES"]["range"]["hi"] and 0.7 < c["ES"]["range"]["inside"] < 0.9
+    assert not c["ES"]["record"]["edge"] or c["ES"]["record"]["p_value"] < 0.05  # random walks: an edge needs the shuffle test
+    assert out["scoreboard"]["n"] == 36 and week.saved()["week"]["end"] == "2026-12-04" and week.dates() == ["2026-12-04"]
+    assert "Next week's calls" in week.digest(out) and "Missing this week" in week.digest(out)
+    (tmp_path / "week" / "2026-12-04.json").write_text('{"calendar": {"events": ["FOMC"]}}', encoding="utf-8")
+    again = week.build(now=offline)                                # a source that fails keeps the earlier build's copy
+    assert again["calendar"] == {"events": ["FOMC"]} and "positioning" not in again
+    assert any(x.startswith("calendar (kept from an earlier build of this week)") for x in again["missing"])
+
+
+def test_the_written_thesis_is_read_without_its_frontmatter(offline, tmp_path):
+    week.build(now=offline)
+    assert week.latest("2026-12-04")["thesis"] is None
+    (tmp_path / "theses").mkdir()
+    (tmp_path / "theses" / "2026-W49 World week.md").write_text("---\ntype: research\n---\n# World week\n\nBody.", encoding="utf-8")
+    week.data.ROOT, keep = tmp_path, week.data.ROOT
+    try:
+        th = week.latest("2026-12-04")["thesis"]
+    finally:
+        week.data.ROOT = keep
+    assert th["markdown"] == "# World week\n\nBody." and th["path"] == "theses/2026-W49 World week.md"
+    with pytest.raises(week.DataError):
+        week.latest("2020-01-03")
+
+
+def test_the_route_checks_the_date_and_serves_a_saved_week(offline):
+    week.build(now=offline)
+    client = TestClient(api.app)
+    assert client.get("/api/brief/week?date=last-week").status_code == 422
+    r = client.get("/api/brief/week?date=2026-12-04")
+    assert r.status_code == 200 and r.json()["week"]["iso"] == "2026-W49" and r.json()["dates"] == ["2026-12-04"]
+    assert client.get("/api/brief/week?date=2020-01-03").status_code == 502
+
+
+def test_the_rupiah_and_yuan_come_from_ecb_reference_rates_crossed_through_the_euro(monkeypatch):
+    import io
+    import zipfile
+
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w") as z:
+        z.writestr("eurofxref-hist.csv", "Date,USD,IDR,CNY,\n2026-12-04,1.05,19320,N/A,\n2026-12-03,1.0,18400,7.0,\n")
+
+    class Reply:
+        content = buf.getvalue()
+        raise_for_status = staticmethod(lambda: None)
+
+    monkeypatch.setattr("requests.get", lambda url, timeout: Reply())
+    fx = week._ecb()
+    assert list(fx.index) == [pd.Timestamp("2026-12-03"), pd.Timestamp("2026-12-04")]      # oldest first
+    assert fx["USDIDR"].tolist() == pytest.approx([18400.0, 18400.0]) and fx.at[pd.Timestamp("2026-12-03"), "USDCNY"] == 7.0
+    assert np.isnan(fx.at[pd.Timestamp("2026-12-04"), "USDCNY"])                            # "N/A" is a gap, not a zero
+
+
+def test_a_wide_gap_between_the_two_crudes_is_flagged_as_a_possible_contract_change():
+    px = prices()
+    w = week.weekly(px, END)
+
+    def said(brent):
+        w.loc[END, ["BRENT", "WTI"]] = [w["BRENT"].iloc[-2] * brent, w["WTI"].iloc[-2] * 1.001]
+        m = week.moves(w)
+        return next(x for x in week.sections(px, w, m, week.zscores(m), END) if x["id"] == "commodities")
+
+    s = said(0.96)
+    assert "Brent and WTI moved 4.1 points apart" in s["what"] and "change of contract" in s["what"]
+    s = said(1.01)
+    assert "points apart" not in s["what"]

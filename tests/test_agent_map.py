@@ -14,7 +14,7 @@ def test_agent_map_matches_the_registry():
     assert "overview" in by_id
     assert {f"bot:{b}" for b in reg.bots} <= set(by_id)
     workflows = [c for c in data["canvases"] if c["id"].startswith("workflow:")]
-    assert len(workflows) == len(reg.workflows) == 6
+    assert len(workflows) == len(reg.workflows) == 7
 
 
 def test_every_workflow_step_ref_resolves_and_is_drawn():

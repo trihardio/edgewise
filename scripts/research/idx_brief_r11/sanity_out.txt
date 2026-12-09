@@ -1,0 +1,95 @@
+  wk = days[days.dt.dayofweek < 5]
+  wk = days[days.dt.dayofweek < 5]
+  wk = days[days.dt.dayofweek < 5]
+  wk = days[days.dt.dayofweek < 5]
+  wk = days[days.dt.dayofweek < 5]
+  wk = days[days.dt.dayofweek < 5]
+  wk = days[days.dt.dayofweek < 5]
+  wk = days[days.dt.dayofweek < 5]
+  wk = days[days.dt.dayofweek < 5]
+  wk = days[days.dt.dayofweek < 5]
+  wk = days[days.dt.dayofweek < 5]
+  f" by weekday {ch.groupby(ch.index.dayofweek).size().to_dict()}; last five {[(str(t.date()), v) for t, v in ch.tail(5).items()]}")
+^N225: years 2004 on, 5609 bars
+  2004-2007 bars  984 open0   0 open=prev    0 ( 0.0%, worst 2004) flat   0 same_close   0 spike_back  0 median|gap|  44.2 bp
+  2008-2011 bars  975 open0   0 open=prev    0 ( 0.0%, worst 2008) flat   0 same_close   0 spike_back  6 median|gap|  64.8 bp
+  2012-2015 bars  981 open0   0 open=prev    0 ( 0.0%, worst 2012) flat   0 same_close   0 spike_back  0 median|gap|  50.6 bp
+  2016-2019 bars  979 open0   0 open=prev    0 ( 0.0%, worst 2016) flat   1 same_close   1 spike_back  2 median|gap|  39.9 bp
+  2020-2023 bars  977 open0   0 open=prev    0 ( 0.0%, worst 2020) flat   0 same_close   0 spike_back  1 median|gap|  50.4 bp
+  2024-2026 bars  713 open0   0 open=prev    0 ( 0.0%, worst 2024) flat   0 same_close   0 spike_back  5 median|gap|  54.2 bp
+^KS11: years 2004 on, 5653 bars
+  2004-2007 bars  990 open0   0 open=prev    1 ( 0.1%, worst 2004) flat   0 same_close   1 spike_back  0 median|gap|  38.5 bp
+  2008-2011 bars  999 open0   0 open=prev    0 ( 0.0%, worst 2008) flat   0 same_close   1 spike_back  3 median|gap|  57.5 bp
+  2012-2015 bars  988 open0   0 open=prev    2 ( 0.2%, worst 2012) flat   0 same_close   0 spike_back  0 median|gap|  30.6 bp
+  2016-2019 bars  977 open0   0 open=prev    0 ( 0.0%, worst 2016) flat   0 same_close   1 spike_back  0 median|gap|  27.4 bp
+  2020-2023 bars  985 open0   0 open=prev    3 ( 0.3%, worst 2022) flat   0 same_close   0 spike_back  3 median|gap|  44.2 bp
+  2024-2026 bars  714 open0   0 open=prev    0 ( 0.0%, worst 2024) flat   2 same_close   0 spike_back 11 median|gap|  47.8 bp
+^AXJO: years 2004 on, 5798 bars
+  2004-2007 bars 1015 open0   0 open=prev    1 ( 0.1%, worst 2005) flat   0 same_close   4 spike_back  0 median|gap|   9.2 bp
+  2008-2011 bars 1007 open0   0 open=prev    9 ( 0.9%, worst 2009) flat   1 same_close   0 spike_back  1 median|gap|  20.6 bp
+  2012-2015 bars 1010 open0   0 open=prev  770 (76.2%, worst 2015) flat   0 same_close   0 spike_back  0 median|gap|   0.0 bp
+  2016-2019 bars 1009 open0   0 open=prev  925 (91.7%, worst 2016) flat   0 same_close   1 spike_back  0 median|gap|   0.0 bp
+  2020-2023 bars 1012 open0   0 open=prev  334 (33.0%, worst 2020) flat   0 same_close   1 spike_back  3 median|gap|   6.3 bp
+  2024-2026 bars  745 open0   0 open=prev  685 (91.9%, worst 2026) flat   2 same_close   1 spike_back  0 median|gap|   0.0 bp
+^TWII: years 2004 on, 5615 bars
+  2004-2007 bars  987 open0   0 open=prev    0 ( 0.0%, worst 2004) flat   0 same_close   0 spike_back  0 median|gap|  40.8 bp
+  2008-2011 bars  993 open0   0 open=prev    1 ( 0.1%, worst 2011) flat   0 same_close   0 spike_back  0 median|gap|  50.3 bp
+  2012-2015 bars  982 open0   0 open=prev    1 ( 0.1%, worst 2014) flat   0 same_close   1 spike_back  0 median|gap|  24.2 bp
+  2016-2019 bars  971 open0   0 open=prev    0 ( 0.0%, worst 2016) flat   0 same_close   1 spike_back  0 median|gap|  19.1 bp
+  2020-2023 bars  973 open0   0 open=prev    6 ( 0.6%, worst 2023) flat   0 same_close   0 spike_back  1 median|gap|  26.0 bp
+  2024-2026 bars  709 open0   0 open=prev    1 ( 0.1%, worst 2025) flat   0 same_close   0 spike_back  2 median|gap|  32.7 bp
+^HSI: years 2004 on, 5651 bars
+  2004-2007 bars  989 open0   0 open=prev    0 ( 0.0%, worst 2004) flat   0 same_close   0 spike_back  0 median|gap|  31.8 bp
+  2008-2011 bars  989 open0   0 open=prev    1 ( 0.1%, worst 2010) flat   0 same_close   0 spike_back  4 median|gap|  76.1 bp
+  2012-2015 bars  984 open0   0 open=prev    0 ( 0.0%, worst 2012) flat   0 same_close   0 spike_back  0 median|gap|  40.7 bp
+  2016-2019 bars  983 open0   0 open=prev    0 ( 0.0%, worst 2016) flat   0 same_close   0 spike_back  0 median|gap|  42.2 bp
+  2020-2023 bars  984 open0   0 open=prev    0 ( 0.0%, worst 2020) flat   0 same_close   0 spike_back  3 median|gap|  51.8 bp
+  2024-2026 bars  722 open0   0 open=prev    0 ( 0.0%, worst 2024) flat   0 same_close   0 spike_back  0 median|gap|  47.6 bp
+000001.SS: years 2004 on, 5564 bars
+  2004-2007 bars  968 open0   0 open=prev    1 ( 0.1%, worst 2006) flat   0 same_close   0 spike_back  2 median|gap|  10.8 bp
+  2008-2011 bars  975 open0   0 open=prev    1 ( 0.1%, worst 2011) flat   0 same_close   0 spike_back  4 median|gap|  30.1 bp
+  2012-2015 bars  969 open0   0 open=prev    0 ( 0.0%, worst 2012) flat   0 same_close   0 spike_back  2 median|gap|  18.0 bp
+  2016-2019 bars  973 open0   0 open=prev    0 ( 0.0%, worst 2016) flat   0 same_close   0 spike_back  0 median|gap|  17.4 bp
+  2020-2023 bars  970 open0   0 open=prev    0 ( 0.0%, worst 2020) flat   0 same_close   0 spike_back  0 median|gap|  20.4 bp
+  2024-2026 bars  709 open0   0 open=prev    2 ( 0.3%, worst 2025) flat   0 same_close   0 spike_back  1 median|gap|  16.2 bp
+ES=F: years 2004 on, 5785 bars
+  2004-2007 bars 1020 open0   0 open=prev  273 (26.8%, worst 2004) flat   0 same_close  19 spike_back  0 median|gap|   2.0 bp
+  2008-2011 bars 1009 open0   0 open=prev  161 (16.0%, worst 2011) flat   0 same_close  13 spike_back  7 median|gap|   4.2 bp
+  2012-2015 bars 1006 open0   0 open=prev  123 (12.2%, worst 2012) flat   0 same_close  13 spike_back  0 median|gap|   4.3 bp
+  2016-2019 bars 1004 open0   0 open=prev   77 ( 7.7%, worst 2017) flat   0 same_close  11 spike_back  1 median|gap|   4.7 bp
+  2020-2023 bars 1007 open0   0 open=prev   25 ( 2.5%, worst 2021) flat   0 same_close   1 spike_back  4 median|gap|   8.4 bp
+  2024-2026 bars  739 open0   0 open=prev   14 ( 1.9%, worst 2024) flat   0 same_close   1 spike_back  0 median|gap|   7.2 bp
+NQ=F: years 2004 on, 5785 bars
+  2004-2007 bars 1020 open0   0 open=prev  186 (18.2%, worst 2005) flat   0 same_close  16 spike_back  0 median|gap|   3.2 bp
+  2008-2011 bars 1009 open0   0 open=prev   94 ( 9.3%, worst 2009) flat   0 same_close   7 spike_back  6 median|gap|   4.6 bp
+  2012-2015 bars 1006 open0   0 open=prev   64 ( 6.4%, worst 2014) flat   0 same_close   6 spike_back  0 median|gap|   5.2 bp
+  2016-2019 bars 1004 open0   0 open=prev   38 ( 3.8%, worst 2016) flat   0 same_close   0 spike_back  1 median|gap|   5.2 bp
+  2020-2023 bars 1007 open0   0 open=prev    9 ( 0.9%, worst 2022) flat   0 same_close   0 spike_back  4 median|gap|   9.3 bp
+  2024-2026 bars  739 open0   0 open=prev   10 ( 1.4%, worst 2025) flat   0 same_close   0 spike_back  1 median|gap|   9.3 bp
+CPO=F: years 2004 on, 4002 bars
+  2008-2011 bars  405 open0   0 open=prev   14 ( 3.5%, worst 2011) flat 284 same_close  15 spike_back  0 median|gap|  87.7 bp
+  2012-2015 bars  979 open0   0 open=prev   75 ( 7.7%, worst 2012) flat 959 same_close  78 spike_back  0 median|gap|  86.5 bp
+  2016-2019 bars  875 open0   0 open=prev   94 (10.7%, worst 2019) flat 855 same_close  88 spike_back  0 median|gap|  36.2 bp
+  2020-2023 bars 1006 open0   0 open=prev   67 ( 6.7%, worst 2021) flat 1000 same_close  66 spike_back  0 median|gap|  65.6 bp
+  2024-2026 bars  737 open0   0 open=prev   49 ( 6.6%, worst 2025) flat 732 same_close  50 spike_back  0 median|gap|  35.2 bp
+MTF=F: years 2004 on, 3677 bars
+  2008-2011 bars  262 open0   0 open=prev   42 (16.0%, worst 2010) flat 261 same_close  42 spike_back  0 median|gap|  16.4 bp
+  2012-2015 bars  920 open0   0 open=prev  147 (16.0%, worst 2015) flat 911 same_close 141 spike_back  0 median|gap|  17.8 bp
+  2016-2019 bars  991 open0   0 open=prev  107 (10.8%, worst 2016) flat 975 same_close  98 spike_back  0 median|gap|  36.5 bp
+  2020-2023 bars 1004 open0   0 open=prev   56 ( 5.6%, worst 2020) flat 987 same_close  57 spike_back  9 median|gap|  75.1 bp
+  2024-2026 bars  500 open0   0 open=prev   31 ( 6.2%, worst 2025) flat 485 same_close  29 spike_back  0 median|gap|  53.2 bp
+LSE SP500 futures 1h: 58972 bars 2016-12-11 23:00:00+00:00 to 2026-12-07 21:00:00+00:00
+  2016 bars   322 weekdays  15 with a 00:00 UTC bar  14 zero-volume   0 flat   0 max|1h move| 0.69% moves>3% 0
+  2017 bars  5881 weekdays 259 with a 00:00 UTC bar 257 zero-volume   0 flat   0 max|1h move| 1.01% moves>3% 0
+  2018 bars  5895 weekdays 260 with a 00:00 UTC bar 258 zero-volume   0 flat   1 max|1h move| 2.62% moves>3% 0
+  2019 bars  5899 weekdays 260 with a 00:00 UTC bar 258 zero-volume   0 flat   0 max|1h move| 2.03% moves>3% 0
+  2020 bars  5926 weekdays 260 with a 00:00 UTC bar 259 zero-volume   0 flat  11 max|1h move| 5.77% moves>3% 15
+  2021 bars  5924 weekdays 259 with a 00:00 UTC bar 259 zero-volume   0 flat   1 max|1h move| 1.56% moves>3% 0
+  2022 bars  5904 weekdays 259 with a 00:00 UTC bar 258 zero-volume   0 flat   1 max|1h move| 2.98% moves>3% 0
+  2023 bars  5893 weekdays 260 with a 00:00 UTC bar 258 zero-volume   0 flat   0 max|1h move| 1.62% moves>3% 0
+  2024 bars  5920 weekdays 261 with a 00:00 UTC bar 259 zero-volume   0 flat   0 max|1h move| 1.71% moves>3% 0
+  2025 bars  5880 weekdays 260 with a 00:00 UTC bar 258 zero-volume   0 flat   0 max|1h move| 6.72% moves>3% 2
+  2026 bars  5528 weekdays 243 with a 00:00 UTC bar 242 zero-volume   0 flat   0 max|1h move| 2.03% moves>3% 0
+  1h moves over 3%: [('2020-03-02 20:00', 3.03), ('2020-03-08 22:00', -4.17), ('2020-03-12 01:00', -3.82), ('2020-03-13 04:00', 4.14), ('2020-03-13 19:00', 5.48), ('2020-03-15 22:00', -3.65), ('2020-03-16 13:00', -4.6), ('2020-03-16 19:00', -3.87), ('2020-03-17 10:00', 3.47), ('2020-03-17 13:00', -3.01), ('2020-03-19 02:00', -3.95), ('2020-03-22 22:00', -4.06), ('2020-03-23 12:00', 5.77), ('2020-03-23 16:00', 3.11)]
+BIS policy rate, Indonesia: 5237 days 2005-07-05 to 2026-11-30, 90 changes; by weekday {0: 1, 1: 24, 2: 16, 3: 43, 4: 6}; last five [('2025-09-17', -0.25), ('2026-05-20', 0.5), ('2026-06-09', 0.25), ('2026-06-18', 0.25), ('2026-11-18', 0.25)]
+  changes per year: {2005: 5, 2006: 7, 2007: 7, 2008: 7, 2009: 8, 2011: 3, 2012: 1, 2013: 5, 2014: 3, 2015: 1, 2016: 7, 2017: 2, 2018: 6, 2019: 4, 2020: 5, 2021: 1, 2022: 5, 2023: 2, 2024: 2, 2025: 5, 2026: 4}

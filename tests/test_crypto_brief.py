@@ -367,6 +367,7 @@ def fake(store, monkeypatch):
 
     monkeypatch.setattr(crypto, "_bars", bars)
     monkeypatch.setattr(crypto.crypto_hourly, "forecast", lambda now: {"as_of": now, "sides": {}, "errors": ["a forecast note"]})
+    monkeypatch.setattr(crypto.crypto_daily, "forecast", lambda now: {"as_of": now, "sides": {}, "errors": ["a daily note"]})
     monkeypatch.setattr(crypto, "_fetch_funding", lambda days: pd.Series(0.0001, index=pd.date_range("2026-10-01", periods=200, freq="8h", tz="UTC")))
     monkeypatch.setattr(crypto, "fng_series", lambda limit: pd.Series([30.0] * 6, index=pd.date_range("2026-11-24", periods=6, freq="D", tz="UTC")))
     from edgewise.data import crypto_universe
@@ -399,6 +400,7 @@ def test_hourly_brief_stops_at_the_last_1h_close(fake):
     assert late["key"] == on_time["key"] == "2026-11-29T2000" and late["as_of"] == NOW
     assert late["btc"]["price"] == on_time["btc"]["price"] and late["alts"]["change_30d_pct"] == on_time["alts"]["change_30d_pct"]
     assert late["forecast"]["as_of"] == NOW + 47 * 60 and "a forecast note" in late["errors"]
+    assert late["forecast_daily"]["as_of"] == NOW + 47 * 60 and "a daily note" in late["errors"]
 
 
 def test_a_missing_hour_fails_and_the_first_hour_of_the_day_uses_closed_days(fake):
@@ -415,15 +417,17 @@ def test_a_failing_forecast_leaves_the_brief(fake, monkeypatch):
     def boom(now):
         raise RuntimeError("no model")
     monkeypatch.setattr(crypto.crypto_hourly, "forecast", boom)
+    monkeypatch.setattr(crypto.crypto_daily, "forecast", boom)
     b = crypto.build(live=True, now=NOW)
     assert b["forecast"] is None and "hourly forecast: no model" in b["errors"] and b["btc"]["verdict"] is not None
+    assert b["forecast_daily"] is None and "daily forecast: no model" in b["errors"]
 
 
 def test_brief_matches_the_contract_and_is_strict_json(fake):
     b = crypto.build(live=False, now=NOW)
     json.dumps(b, allow_nan=False)
-    assert set(b) == {"key", "made_at", "as_of", "forecast", "bar", "live", "headline", "btc", "alts", "sources", "errors"}
-    assert b["forecast"] is None  # the daily record has none
+    assert set(b) == {"key", "made_at", "as_of", "forecast", "forecast_daily", "bar", "live", "headline", "btc", "alts", "sources", "errors"}
+    assert b["forecast"] is None and b["forecast_daily"] is None  # the daily record has none
     for s in (b["btc"], b["alts"]):
         assert set(s) == {"verdict", "lean", "net", "groups_voting", "price", "change_30d_pct", "groups", "against", "flips", "since", "evidence"}
         assert s["verdict"] in ("bull", "bear", "mixed", None)

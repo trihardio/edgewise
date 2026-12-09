@@ -4,18 +4,19 @@ What it is: a regularised logistic regression per horizon, refitted once a year 
 (walk-forward), on the IHSG's own state, same-day Asian closes, and the last US session, dollar, rupiah, rates, credit
 and commodities that were public at the decision time. Two decision times:
   evening  16:30 Jakarta on session D: US bars dated before D, Asian bars dated D, currency bars dated before D
-  morning  08:45 Jakarta before session T (the one after D): the same plus everything dated before T, i.e. the US night
+  morning  08:45 Jakarta before session T (the one after D): the same plus everything dated before T, i.e. the US night,
+           and for the next-session call the opening prints of Tokyo, Seoul and Taipei on T (public by 08:20 Jakarta)
 Yahoo's daily bars carry no clock time, so the rule is by date and errs on the late side (a bar dated D is never used
 on the evening of D unless its market closes before 16:30 Jakarta).
 
 What it is not: certain. A fitted probability near 50% is a coin flip and is shown as one. `evaluate` reports the
 out-of-sample hit rate against "always up" and against "tomorrow repeats today"; `monte_carlo` says how far luck alone
-moves a hit rate of that length. Measured results: vault/40-Backtests/2026-11-26 IHSG direction model.md.
+moves a hit rate of that length. Measured results: vault/40-Backtests/2026-11-26 IHSG direction model.md; the Asian
+opening gap was added after one pre-registered test (vault/40-Backtests/2026-12-09 IDX brief backtest.md).
 """
 
 from __future__ import annotations
 
-import time
 from typing import Any
 
 import numpy as np
@@ -41,6 +42,10 @@ FINAL = {INDEX: ("Asia/Jakarta", "16:15"), "^N225": ("Asia/Tokyo", "15:30"), "^H
          "000001.SS": ("Asia/Shanghai", "15:00"), "^KS11": ("Asia/Seoul", "15:30"), "^TWII": ("Asia/Taipei", "13:30"),
          "^AXJO": ("Australia/Sydney", "16:10"), "IDR=X": ("Europe/London", "23:59"), "BTC-USD": ("UTC", "23:59")}
 US_FINAL = ("America/New_York", "17:00")  # futures settle at 17:00; indexes and ETFs are final earlier
+# Markets whose opening print on the morning of T feeds the 08:45 call. Tokyo and Seoul open 07:00 Jakarta (Seoul 08:00
+# on its two late-open days a year), Taipei 08:00; Yahoo shows them about 20 minutes late, so all are public by 08:20.
+ASIA_OPEN = ("^N225", "^KS11", "^TWII")
+OPEN_SEEN = ("Asia/Jakarta", "08:20")
 LABEL = {"spx": "S&P 500", "ndx": "Nasdaq", "eem": "Emerging-market stocks (EEM)", "eido": "Indonesia ETF in New York (EIDO)",
          "hyg": "US high-yield bonds (HYG)", "wti": "Oil (WTI)", "gold": "Gold", "copper": "Copper", "dxy": "Dollar index",
          "vix": "VIX", "us10y": "US 10-year yield", "move": "Bond volatility (MOVE)", "usdidr": "USD/IDR (rupiah weaker when up)",
@@ -54,6 +59,9 @@ REFIT = 250            # sessions between refits (about a year)
 COMPACT = ["e_ihsg_r1", "e_ihsg_r5", "e_ihsg_d20", "e_ihsg_d200", "e_ihsg_vol20", "e_asia_r1", "e_ihsg_vs_asia", "e_spx_r1",
            "e_spx_r5", "e_vix_lvl", "e_vix_r5", "e_usdidr_r5", "e_dxy_r5", "e_us10y_r5", "e_eem_r5", "e_wti_r5"]
 NIGHT = ["m_spx", "m_ndx", "m_eem", "m_eido", "m_vix", "m_usdidr", "m_dxy", "m_wti", "m_us10y"]
+# Added to the 08:45 next-session model only, the one model it was tested in: it passed the design rule on 2010-2019
+# and one read of 2020 to Dec 2026 (61.3% against 59.1% without it, same 1,671 days, McNemar p = 0.016).
+OPEN = ["m_asia_open"]
 RIDGE = {"evening": 0.1, "morning": 0.02}  # L2 penalty on standardised weights
 TIERS = (0.05, 0.10, 0.15, 0.20)  # distance of the probability from 50% that earns a call its label
 HORIZONS = {"next": 1, "after": 2, "week": 5}
@@ -63,8 +71,8 @@ TEST_FROM = "2020-01-01"  # forecasts before this were used to choose features a
 # ── data ─────────────────────────────────────────────────────
 def download(refresh: bool = False, ttl_hours: float = 3) -> pd.DataFrame:
     """Daily closes of the IHSG and every driver, full history, cached on disk. Columns: Yahoo symbols, plus
-    `^JKSE:high` and `^JKSE:low`. A stale cache is used when Yahoo fails."""
-    if PRICES.exists() and not refresh and time.time() - PRICES.stat().st_mtime < ttl_hours * 3600:
+    `^JKSE:high`, `^JKSE:low` and `<symbol>:open` for the ASIA_OPEN markets. A stale cache is used when Yahoo fails."""
+    if PRICES.exists() and not refresh and _fresh(ttl_hours):
         return pd.read_parquet(PRICES)
     try:
         import yfinance as yf
@@ -73,6 +81,9 @@ def download(refresh: bool = False, ttl_hours: float = 3) -> pd.DataFrame:
                           progress=False)
         px = pd.DataFrame({s: raw[s]["Close"] for s in SYMBOLS if s in raw.columns.get_level_values(0)})
         px[f"{INDEX}:high"], px[f"{INDEX}:low"] = raw[INDEX]["High"], raw[INDEX]["Low"]
+        for s in ASIA_OPEN:
+            if s in px:
+                px[f"{s}:open"] = raw[s]["Open"]
         px.index = pd.DatetimeIndex(px.index).tz_localize(None).normalize()
         old = pd.read_parquet(PRICES) if PRICES.exists() else None
         for sym in SYMBOLS:  # Yahoo drops a symbol from a batch now and then: ask again alone, then keep the saved history
@@ -84,7 +95,13 @@ def download(refresh: bool = False, ttl_hours: float = 3) -> pd.DataFrame:
                 one = old[sym].dropna()
             px = px.reindex(px.index.union(one.index))
             px[sym] = one[~one.index.duplicated(keep="last")]
-        px = finished(px[~px.index.duplicated(keep="last")].sort_index())
+        px = px[~px.index.duplicated(keep="last")].sort_index()
+        if old is not None:
+            # Yahoo serves yesterday's Asian bars with no close from their local midnight until some time the next day
+            # (seen 2026-12-09 06:02 and 06:54 Jakarta, all six indexes): keep the finished values saved the evening before
+            new = px.index[-7:]
+            px.loc[new] = px.loc[new].combine_first(old.reindex(index=new, columns=px.columns))
+        px = finished(px)
         if px[INDEX].notna().sum() < MIN_TRAIN:
             raise DataError("Yahoo returned too little IHSG history.")
         PRICES.parent.mkdir(parents=True, exist_ok=True)
@@ -96,15 +113,23 @@ def download(refresh: bool = False, ttl_hours: float = 3) -> pd.DataFrame:
         raise DataError(f"The driver history did not download ({type(e).__name__}).") from e
 
 
+def _fresh(ttl_hours: float) -> bool:
+    """The cache is young enough, and was not written before today's Asian opens became public."""
+    made, now = pd.Timestamp(PRICES.stat().st_mtime, unit="s", tz="UTC"), pd.Timestamp.now(tz="UTC")
+    seen = (now.tz_convert(OPEN_SEEN[0]).normalize() + pd.Timedelta(f"{OPEN_SEEN[1]}:00")).tz_convert("UTC")
+    return bool(now - made < pd.Timedelta(hours=ttl_hours) and not made < seen <= now)
+
+
 def finished(px: pd.DataFrame, now: pd.Timestamp | None = None) -> pd.DataFrame:
-    """The same frame with each symbol's newest bar blanked while its market has not closed that day."""
+    """The same frame with each symbol's newest bar blanked while its market has not closed that day (an opening
+    print: while it is not public yet)."""
     now = pd.Timestamp.now(tz="UTC") if now is None else now
     px = px.copy()
     for col in px.columns:
         s = px[col].dropna()
         if s.empty:
             continue
-        tz, hhmm = FINAL.get(col.split(":")[0], US_FINAL)
+        tz, hhmm = OPEN_SEEN if col.endswith(":open") else FINAL.get(col.split(":")[0], US_FINAL)
         done = (s.index[-1] + pd.Timedelta(f"{hhmm}:00")).tz_localize(tz).tz_convert("UTC")
         if now < done:
             px.loc[s.index[-1], col] = np.nan
@@ -165,6 +190,14 @@ def features(px: pd.DataFrame, close: pd.Series | None = None) -> pd.DataFrame:
         with np.errstate(all="ignore"):
             f["e_asia_r1"] = np.nan_to_num(np.nanmean(np.array(asia_today), axis=0))
         f["e_ihsg_vs_asia"] = f["e_ihsg_r1"] - f["e_asia_r1"]
+    if all(f"{s}:open" in px for s in ASIA_OPEN):  # the opening print on the morning of T against that market's last close
+        gaps = []
+        for sym in ASIA_OPEN:
+            o = px[f"{sym}:open"].dropna()
+            o = o[o > 0]
+            gaps.append((o / _asof(px[sym], pd.DatetimeIndex(o.index), strict=True)[0] - 1).reindex(nxt).to_numpy())
+        with np.errstate(all="ignore"):
+            f["m_asia_open"] = np.nan_to_num(np.nanmean(np.array(gaps), axis=0))  # a market shut on T is left out; none open: 0
 
     def late(sym: str, name: str, level: bool) -> None:
         if sym not in px:
@@ -214,15 +247,37 @@ def _z(a: np.ndarray, mu: np.ndarray, sd: np.ndarray) -> np.ndarray:
     return np.clip(np.nan_to_num((a - mu) / sd), -5, 5)
 
 
-def columns(f: pd.DataFrame, when: str) -> list[str]:
-    return [k for k in COMPACT + (NIGHT if when == "morning" else []) if k in f.columns]
+def columns(f: pd.DataFrame, when: str, horizon: str = "next", opens: bool = True) -> list[str]:
+    """The model's columns. The Asian opening gap is in the 08:45 next-session model only; `opens` False gives that
+    model without it, for the hours before the opens are in."""
+    extra = NIGHT + (OPEN if horizon == "next" and opens else []) if when == "morning" else []
+    return [k for k in COMPACT + extra if k in f.columns]
+
+
+def asia_open_in(px: pd.DataFrame, last: pd.Timestamp) -> bool:
+    """True when the opening gap for the session after `last` can be trusted: at least one ASIA_OPEN market has printed
+    its open for that date, and each that has also has its close of the weekday before (a gap measured from an older
+    close, after a holiday there or a hole in Yahoo's bars, is left to the model without the opens)."""
+    day = last + pd.tseries.offsets.BDay(1)
+    seen = 0
+    for sym in ASIA_OPEN:
+        if f"{sym}:open" not in px:
+            return False
+        if not px[f"{sym}:open"].get(day, np.nan) > 0:
+            continue
+        before = px[sym].dropna().index
+        before = before[before < day]
+        if not len(before) or before[-1] != day - pd.tseries.offsets.BDay(1):
+            return False
+        seen += 1
+    return seen > 0
 
 
 def walk_forward(f: pd.DataFrame, when: str = "evening", horizon: str = "next", cols: list[str] | None = None,
                  ridge: float | None = None) -> pd.DataFrame:
     """Probability of an up move for every session, each from a model that saw only earlier, finished outcomes.
     Returns columns `p` (NaN before MIN_TRAIN sessions) and `y`; attrs: the last model, for today's reading."""
-    cols = cols or columns(f, when)
+    cols = cols or columns(f, when, horizon)
     ridge = RIDGE[when] if ridge is None else ridge
     h = HORIZONS[horizon]
     x_all, y_all = f[cols].to_numpy(float), f[f"y_{horizon}"].to_numpy(float)
@@ -340,14 +395,16 @@ def call_view(px: pd.DataFrame | None = None, close: pd.Series | None = None) ->
     last = f.index[-1]
     spx = px["^GSPC"].dropna()
     night_in = bool(spx.index[-1] >= last)
+    opens_in = asia_open_in(px, last)  # until then the 08:45 next-session row is the model without the Asian opens
     r1 = f["e_ihsg_r1"]
     out: dict[str, Any] = {"date": last.date().isoformat(), "close": float(f["close"].iloc[-1]), "night_in": night_in,
-                           "us_bar": spx.index[-1].date().isoformat(), "test_from": TEST_FROM, "horizons": []}
+                           "asia_open_in": opens_in, "us_bar": spx.index[-1].date().isoformat(), "test_from": TEST_FROM,
+                           "horizons": []}
     for key, sessions in HORIZONS.items():
         step = 5 if key == "week" else 1
         row: dict[str, Any] = {"key": key, "sessions": sessions}
         for when in ("evening", "morning"):
-            wf = walk_forward(f, when, key)
+            wf = walk_forward(f, when, key, cols=columns(f, when, key, opens_in))
             m = wf.attrs["model"]
             rec = evaluate(wf, r1, since=TEST_FROM, step=step)
             mc = monte_carlo(wf, since=TEST_FROM, step=step)
@@ -362,7 +419,7 @@ def call_view(px: pd.DataFrame | None = None, close: pd.Series | None = None) ->
                 "drivers": [{"key": m["cols"][j], "push": float(push[j]), "value": None if not np.isfinite(x[j]) else float(x[j])} for j in order],
                 "trained_to": m["trained_to"].date().isoformat(), "rows": m["rows"],
             }
-            if when == "morning" and key == "next":
+            if when == "morning" and key == "next" and not opens_in:  # a what-if for the US night; moot once Asia has opened
                 grid = []
                 for night in (-0.02, -0.01, 0.0, 0.01, 0.02):  # what the morning model would say after such a US night
                     xs = x.copy()
@@ -375,7 +432,7 @@ def call_view(px: pd.DataFrame | None = None, close: pd.Series | None = None) ->
                     grid.append({"night_pct": night * 100, **_label(pn, rec)})
                 row["if_night"] = grid
         out["horizons"].append(row)
-    wf = walk_forward(f, "morning", "next")
+    wf = walk_forward(f, "morning", "next", cols=columns(f, "morning", "next", opens_in))
     d = wf.dropna()
     d = d[d.index >= TEST_FROM]
     big = d.reindex(d["y"].abs().sort_values(ascending=False).index[:12])
@@ -469,6 +526,6 @@ def call_brief() -> dict[str, Any]:
                          "call": r["call"], "p_up": round(r["p_up"], 3), "has_edge": r["edge"],
                          "hit_rate": round(r["record"]["hit"], 3), "always_up": round(r["record"]["always_up"], 3),
                          "calls": r["record"]["n"], "hit_when_this_sure": None if not r["tier"] else r["tier"]["hit"]})
-    return {"date": v["date"], "close": v["close"], "us_night_in": v["night_in"], "rows": rows,
+    return {"date": v["date"], "close": v["close"], "us_night_in": v["night_in"], "asia_open_in": v["asia_open_in"], "rows": rows,
             "note": "Only the 08:45 next-session call has a measured edge, and it works through the opening gap. "
                     "Rows with has_edge false are coin flips: report them as such, never as a bias."}

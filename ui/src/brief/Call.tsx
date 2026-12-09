@@ -13,6 +13,7 @@ const HORIZON = { next: 'Next session', after: 'The session after', week: 'Next 
 const NAME: Record<string, string> = {
   m_spx: 'S&P 500 overnight', m_ndx: 'Nasdaq overnight', m_eem: 'Emerging-market stocks overnight', m_eido: 'Indonesia ETF (EIDO) overnight',
   m_vix: 'VIX overnight', m_usdidr: 'USD/IDR overnight', m_dxy: 'Dollar index overnight', m_wti: 'Oil overnight', m_us10y: 'US 10-year yield overnight',
+  m_asia_open: 'Tokyo, Seoul and Taipei opening gap',
   e_ihsg_r1: "IHSG's move today", e_ihsg_r5: "IHSG's last 5 sessions", e_ihsg_d20: 'IHSG against its MA20', e_ihsg_d200: 'IHSG against its MA200',
   e_ihsg_vol20: "IHSG's volatility", e_asia_r1: 'Asian markets today', e_ihsg_vs_asia: 'IHSG against Asia today', e_spx_r1: 'S&P 500, last session',
   e_spx_r5: 'S&P 500, 5 sessions', e_vix_lvl: 'VIX level', e_vix_r5: 'VIX, 5 sessions', e_usdidr_r5: 'USD/IDR, 5 sessions', e_dxy_r5: 'Dollar index, 5 sessions',
@@ -175,7 +176,8 @@ function Body({ c }: { c: BriefCall }) {
       <table className="rep-table bf-calls">
         <caption className="sr-only">Direction call by horizon, at 16:30 and at 08:45</caption>
         <thead><tr><th scope="col" className="bf-left">Horizon</th><th scope="col" className="bf-left">At 16:30 (after the IDX close)</th>
-          <th scope="col" className="bf-left">At 08:45 (after the US close){c.night_in ? null : <Info label="US session not finished">The US session has not finished, so this column reads as "no news".</Info>}</th></tr></thead>
+          <th scope="col" className="bf-left">At 08:45 (after the US close){!c.night_in ? <Info label="US session not finished">The US session has not finished, so this column reads as "no news".</Info>
+            : c.asia_open_in ? null : <Info label="Asian opens not in">Tokyo, Seoul and Taipei have not opened yet (public by 08:20 Jakarta), so this is the model without them.</Info>}</th></tr></thead>
         <tbody>{c.horizons.map((h) => (
           <tr key={h.key}><th scope="row" className="bf-left">{HORIZON[h.key]}</th>
             <Read r={h.evening} label="Out-of-sample" /><Read r={h.morning} label="Out-of-sample" /></tr>))}</tbody>

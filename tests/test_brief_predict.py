@@ -15,7 +15,13 @@ def prices(n=3000, seed=1, start="2010-01-04"):
     idx = pd.bdate_range(start, periods=n)
     px = pd.DataFrame({s: 100 * np.exp(np.cumsum(rng.normal(0, 0.01, n))) for s in predict.SYMBOLS}, index=idx)
     px[f"{predict.INDEX}:high"], px[f"{predict.INDEX}:low"] = px[predict.INDEX] * 1.006, px[predict.INDEX] * 0.994
+    for s in predict.ASIA_OPEN:  # each morning's opening print: the close before it and a gap
+        px[f"{s}:open"] = px[s].shift(1) * (1 + rng.normal(0, 0.004, n))
     return px
+
+
+def at(day, hhmm, tz="Asia/Jakarta"):
+    return (day + pd.Timedelta(f"{hhmm}:00")).tz_localize(tz).tz_convert("UTC")
 
 
 def test_an_unfinished_bar_is_never_read_as_a_close():
@@ -55,6 +61,54 @@ def test_each_feature_uses_only_what_was_public_at_its_time():
     override = px[predict.INDEX].copy()
     override.iloc[-1] *= 1.02  # the exchange's own close wins over Yahoo's
     assert predict.features(px, override)["close"].iloc[-1] == pytest.approx(override.iloc[-1])
+
+
+def test_asian_opening_gap_is_read_only_once_it_is_public():
+    px = prices(900)
+    f = predict.features(px)
+    d, t = f.index[600], f.index[601]
+    want = np.mean([px[f"{s}:open"].at[t] / px[s].at[d] - 1 for s in predict.ASIA_OPEN])
+    assert f.at[d, "m_asia_open"] == pytest.approx(want)  # row D: the opens of the next session T against the closes of D
+    shut = px.copy()
+    shut.loc[t, ["^N225", "^N225:open"]] = np.nan  # Tokyo shut on T: left out, the other two carry the gap
+    two = np.mean([px[f"{s}:open"].at[t] / px[s].at[d] - 1 for s in predict.ASIA_OPEN[1:]])
+    assert predict.features(shut).at[d, "m_asia_open"] == pytest.approx(two)
+    assert "m_asia_open" not in predict.features(px.drop(columns="^TWII:open"))  # one market's opens missing: no column
+    # the morning of T: an open is blank until 08:20 Jakarta; its close stays blank until that market shuts
+    opens = [f"{s}:open" for s in predict.ASIA_OPEN]
+    early, ready = predict.finished(px.loc[:t], now=at(t, "08:19")), predict.finished(px.loc[:t], now=at(t, "08:45"))
+    assert early[opens].iloc[-1].isna().all() and predict.features(early).at[d, "m_asia_open"] == 0.0
+    assert predict.features(ready).at[d, "m_asia_open"] == pytest.approx(want) and ready[list(predict.ASIA_OPEN)].iloc[-1].isna().all()
+    assert predict.asia_open_in(ready, d) and not predict.asia_open_in(early, d)
+    hole = ready.copy()
+    hole.loc[d, "^KS11"] = np.nan  # Yahoo lost yesterday's Seoul close: its gap would span two sessions
+    assert not predict.asia_open_in(hole, d)
+    # the column belongs to the 08:45 next-session model and to no other
+    assert "m_asia_open" in predict.columns(f, "morning", "next") and "m_asia_open" not in predict.columns(f, "morning", "next", opens=False)
+    assert not any("m_asia_open" in predict.columns(f, w, h) for w, h in (("evening", "next"), ("morning", "after"), ("morning", "week")))
+
+
+def test_walk_forward_finds_a_signal_planted_on_the_asian_open_and_none_from_the_day_after(monkeypatch):
+    monkeypatch.setattr(predict, "MIN_TRAIN", 400)
+    monkeypatch.setattr(predict, "REFIT", 200)
+    f = predict.features(prices(1600, seed=5))
+    rng = np.random.default_rng(0)
+    f["y_next"] = 0.004 * np.sign(f["m_asia_open"]) + rng.normal(0, 0.006, len(f))
+    found = predict.evaluate(predict.walk_forward(f, "morning", "next"))
+    blind = predict.evaluate(predict.walk_forward(f, "morning", "next", cols=predict.columns(f, "morning", "next", opens=False)))
+    assert found["hit"] > 0.65 and abs(blind["hit"] - 0.5) < 0.06
+    f["y_next"] = 0.004 * np.sign(f["m_asia_open"].shift(-1).fillna(0)) + rng.normal(0, 0.006, len(f))  # tomorrow's opens
+    assert abs(predict.evaluate(predict.walk_forward(f, "morning", "next"))["hit"] - 0.5) < 0.06
+
+
+def test_call_switches_to_the_model_with_the_asian_opens_when_they_are_in():
+    px = prices(3000)
+    t = px.index[-1]
+    morning = predict.finished(px, now=at(t, "08:45"))
+    v = predict.call_view(morning, morning[predict.INDEX].dropna())
+    nxt = v["horizons"][0]
+    assert v["asia_open_in"] is True and v["date"] == px.index[-2].date().isoformat() and "if_night" not in nxt
+    assert nxt["morning"]["record"]["n"] > 100 and 0 < nxt["morning"]["p_up"] < 1
 
 
 def test_walk_forward_learns_a_real_signal_and_finds_none_in_noise(monkeypatch):

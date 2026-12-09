@@ -10,7 +10,7 @@ import { Select } from '../components/Select'
 import { Info, Notice, Skeleton, Stat } from '../components/ui'
 import { VerdictChip } from '../desk/ReportVisuals'
 import { fmtClock, fmtNum, fmtPct, tzAbbrev } from '../lib/format'
-import { CryptoForecastPanel } from './CryptoForecast'
+import { CryptoDailyPanel, CryptoForecastPanel } from './CryptoForecast'
 import { Section } from './parts'
 import { evMove, evShare, keyLabel, netText, sinceText, tally, verdictView, voteView, type VerdictKind, type VoteKind } from './verdicts'
 import './cryptobrief.css'
@@ -199,6 +199,7 @@ export function CryptoBriefTab({ tz, stats, controls }: { tz: string; stats: HTM
         <p className="cb-legend mute">▲ bull · ▼ bear · – neutral · ? no data. One mark per group of checks.</p>
         <div className="bf-grid">
           {brief.forecast && Object.keys(brief.forecast.sides).length > 0 && <CryptoForecastPanel f={brief.forecast} tz={tz} />}
+          {brief.forecast_daily && Object.keys(brief.forecast_daily.sides).length > 0 && <CryptoDailyPanel f={brief.forecast_daily} tz={tz} />}
           {SIDES.map((s) => <SidePanel key={s.key} name={s.name} side={brief[s.key]} />)}
         </div>
       </>

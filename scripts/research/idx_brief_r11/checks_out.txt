@@ -1,0 +1,49 @@
+1. timing: the last input of each column against its decision time (UTC)
+   m_asia_open  rows  5550 smallest gap between the print and the decision: 0 days 00:45:00
+   m_es_post    rows  5562 smallest gap between the print and the decision: 0 days 03:45:00
+   e_cpo_r5     rows  4006 smallest gap between the print and the decision: 0 days 11:30:00
+   m_cpo        rows  4013 smallest gap between the print and the decision: 0 days 03:45:00
+   e_bi_chg     rows  5194 smallest gap between the print and the decision: 0 days 01:30:00
+   e_bi_chg60   rows  5194 smallest gap between the print and the decision: 0 days 01:30:00
+   m_es_asia    rows  2405 smallest gap between the print and the decision: 0 days 00:45:00
+   o_gap        rows  5562 smallest gap between the print and the decision: 0 days 00:05:00
+2. future-proof: sources changed after session k must not move earlier rows
+   cut 2026-09-16 m_asia_open  rows up to 2026-09-15 unchanged; 58 later rows moved
+   cut 2026-09-16 m_es_post    rows up to 2026-09-15 unchanged; 59 later rows moved
+   cut 2026-09-16 e_cpo_r5     rows up to 2026-09-16 unchanged; 59 later rows moved
+   cut 2026-09-16 m_cpo        rows up to 2026-09-15 unchanged; 58 later rows moved
+   cut 2026-09-16 e_bi_chg     rows up to 2026-09-16 unchanged; 1 later rows moved
+   cut 2026-09-16 e_bi_chg60   rows up to 2026-09-16 unchanged; 59 later rows moved
+   cut 2026-09-16 m_es_asia    rows up to 2026-09-15 unchanged; 58 later rows moved
+   cut 2026-09-16 o_gap        rows up to 2026-09-15 unchanged; 59 later rows moved
+   cut 2025-04-11 m_asia_open  rows up to 2025-04-10 unchanged; 398 later rows moved
+   cut 2025-04-11 m_es_post    rows up to 2025-04-10 unchanged; 389 later rows moved
+   cut 2025-04-11 e_cpo_r5     rows up to 2025-04-11 unchanged; 399 later rows moved
+   cut 2025-04-11 m_cpo        rows up to 2025-04-10 unchanged; 388 later rows moved
+   cut 2025-04-11 e_bi_chg     rows up to 2025-04-11 unchanged; 1 later rows moved
+   cut 2025-04-11 e_bi_chg60   rows up to 2025-04-11 unchanged; 60 later rows moved
+   cut 2025-04-11 m_es_asia    rows up to 2025-04-10 unchanged; 398 later rows moved
+   cut 2025-04-11 o_gap        rows up to 2025-04-10 unchanged; 399 later rows moved
+   cut 2020-09-16 m_asia_open  rows up to 2020-09-15 unchanged; 1492 later rows moved
+   cut 2020-09-16 m_es_post    rows up to 2020-09-15 unchanged; 1456 later rows moved
+   cut 2020-09-16 e_cpo_r5     rows up to 2020-09-16 unchanged; 1499 later rows moved
+   cut 2020-09-16 m_cpo        rows up to 2020-09-15 unchanged; 1456 later rows moved
+   cut 2020-09-16 e_bi_chg     rows up to 2020-09-16 unchanged; 1 later rows moved
+   cut 2020-09-16 e_bi_chg60   rows up to 2020-09-16 unchanged; 60 later rows moved
+   cut 2020-09-16 m_es_asia    rows up to 2020-09-15 unchanged; 1495 later rows moved
+   cut 2020-09-16 o_gap        rows up to 2020-09-15 unchanged; 461 later rows moved
+3. shuffled dates (design rows only): the rule must not pass a group whose rows are permuted
+   morning G1 Asia opening gap                  dBrier -0.00015 boot5 -0.00040 survives False
+   morning G2 S&P futures after the cash close  dBrier -0.00031 boot5 -0.00073 survives False
+   morning G3 Palm oil                          dBrier -0.00023 boot5 -0.00039 survives False
+   morning G4 Bank Indonesia policy rate        dBrier -0.00023 boot5 -0.00075 survives False
+   evening G3 Palm oil                          dBrier -0.00010 boot5 -0.00020 survives False
+   evening G4 Bank Indonesia policy rate        dBrier +0.00026 boot5 -0.00026 survives False
+4. planted signal (design rows only): found when planted on the column, not when planted on the next session's value
+   m_asia_open  planted: hit 0.698 on 2387 days | planted one session ahead: hit 0.531 (the column's own lag-1 correlation +0.02)
+   m_es_post    planted: hit 0.691 on 2329 days | planted one session ahead: hit 0.517 (the column's own lag-1 correlation +0.13)
+   e_cpo_r5     planted: hit 0.673 on 2297 days | planted one session ahead: hit 0.616 (the column's own lag-1 correlation +0.77)
+   m_cpo        planted: hit 0.673 on 1994 days | planted one session ahead: hit 0.524 (the column's own lag-1 correlation -0.07)
+   e_bi_chg     planted: hit 0.562 on 32 days | planted one session ahead: hit 0.562 (the column's own lag-1 correlation -0.00)
+   e_bi_chg60   planted: hit 0.702 on 1095 days | planted one session ahead: hit 0.705 (the column's own lag-1 correlation +0.99)
+all checks passed

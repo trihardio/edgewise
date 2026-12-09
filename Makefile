@@ -42,8 +42,8 @@ api-service-off: ## remove the launchd API agent and stop its API
 	@scripts/api_service.sh uninstall
 
 # With --reload the reloader and its worker both hold the port; SIGUSR1 to the reloader would stop the API (no handler
-# there), so this picks the child. The Mac app's single process (port=47615) is used as it is.
-stacks:          ## API stuck? append every thread's stack to data/cache/api-stacks.log (port=47615 for the Mac app)
+# there), so this picks the child. The Mac app runs `make api` too (D-181), so :8000 covers it; a single process is used as it is.
+stacks:          ## API stuck? append every thread's stack to data/cache/api-stacks.log (port=… for another server)
 	@port=$(or $(port),8000); pids="$$(lsof -tiTCP:$$port -sTCP:LISTEN | tr '\n' ' ')"; \
 	[ -n "$$pids" ] || { echo "Nothing listens on port $$port."; exit 1; }; \
 	w=; for p in $$pids; do case " $$pids " in *" $$(ps -o ppid= -p $$p | tr -d ' ') "*) w=$$p;; esac; done; \

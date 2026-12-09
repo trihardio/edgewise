@@ -23,7 +23,7 @@ async function main() {
       out: path.join(__dirname, 'out'),
       name,
       platform: 'darwin',
-      arch: 'arm64',
+      arch: process.arch, // arm64 or x64: the Mac it is built on
       icon,
       appBundleId: `local.terminal.${slug}`,
       extraResource: [rootFile],

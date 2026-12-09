@@ -304,7 +304,8 @@ export interface CallRead {
   drivers: { key: string; push: number; value: number | null }[]
 }
 export interface BriefCall {
-  date: string; close: number; night_in: boolean; us_bar: string; test_from: string
+  /** `asia_open_in`: the 08:45 next-session row includes the opening gaps of Tokyo, Seoul and Taipei (false before they print). */
+  date: string; close: number; night_in: boolean; asia_open_in?: boolean; us_bar: string; test_from: string
   horizons: { key: 'next' | 'after' | 'week'; sessions: number; evening: CallRead; morning: CallRead
     if_night?: { night_pct: number; call: string; side: string; p_up: number }[] }[]
   largest_moves: { date: string | null; move_pct: number; p_up: number; called: boolean }[]
@@ -1134,10 +1135,22 @@ export interface CryptoForecast {
   candles: [number, number, number, number, number][] // time, open, high, low, close
   sides: Partial<Record<'btc' | 'alts', { hours: CryptoHour[]; record: CryptoRecord | null }>>
 }
+/** The next UTC daily candle (src/edgewise/brief/crypto_daily.py). Ranges are 10% to 90%, in % from `price`. `call` is set
+ *  only when the direction passed its test (`gate`); `test` is that one read of 2024-01 to 2026-11. */
+export interface CryptoDaySide {
+  p_up: number; call: 'up' | 'down' | null; gate: 'passed' | 'failed'; note: string | null
+  close: [number, number]; high?: [number, number]; low?: [number, number] // high and low: Bitcoin only
+  record: { n: number; hit_pct: number; band_pct: number } | null
+  test: { n: number; hit: number; rule: string; rule_hit: number; shuffle_p: number; hit_2026: number; base_2026: number
+    bands: Partial<Record<'close' | 'high' | 'low', { cover: number; n: number; gate: string }>> }
+}
+export interface CryptoDaily { as_of: number; target_close: number; made_at: number; price: number; trained_to: string; sides: Partial<Record<'btc' | 'alts', CryptoDaySide>> }
 export interface CryptoBrief {
   key: string; made_at: number; bar: string; live: boolean; headline: string
   /** the close it was made from, and the next hours (hourly briefs only); missing on briefs saved before 2026-12-01 */
   as_of?: number; forecast?: CryptoForecast | null
+  /** the next daily candle, made once after 00:00 UTC (hourly briefs from 2026-12-09) */
+  forecast_daily?: CryptoDaily | null
   btc: CryptoSide; alts: CryptoSide; sources: string[]; errors: string[]
 }
 export interface CryptoBriefAnswer { brief: CryptoBrief | null; keys: { key: string; made_at: number; live: boolean }[] }
@@ -1339,7 +1352,9 @@ export interface WeekCall {
   past: { week: string; p_up: number; move: number; hit: boolean }[]
 }
 export interface WorldWeek {
-  week: { end: string; start: string; iso: string; next_start: string; next_end: string }
+  /** `sofar`: the running week. Then `asof` is the newest close most markets have, `behind` names those not there yet,
+   *  `prior` is the Friday the moves start from, and the calls are the finished week's, made for this week. */
+  week: { end: string; start: string; iso: string; next_start: string; next_end: string; sofar?: boolean; prior?: string; asof?: string; behind?: string[] }
   built_at: string; headline: string; sections: WeekSection[]; themes: WeekTheme[]; calls: WeekCall[]
   regime: { score: number; label: string; on: number; off: number; of: number; history: [number, number][]
     gauges: { name: string; move: number | null; kind: WeekKind; z: number | null; vote: number | null }[]
@@ -1502,8 +1517,9 @@ export const api = {
   watchClear: () => request<{ cleared: boolean }>('/api/watch', { method: 'DELETE' }),
   snapshot: (symbol: string) => request<Snapshot>(`/api/snapshot?symbol=${encodeURIComponent(symbol)}`),
   briefCall: () => request<BriefCall>('/api/brief/call'),
+  /** `date`: a saved Friday, 'sofar' for the running week, or nothing for the last finished week. */
   worldWeek: (date?: string, refresh = false) =>
-    request<WorldWeek>(`/api/brief/week?${date ? `date=${date}&` : ''}${refresh ? 'refresh=1' : ''}`),
+    request<WorldWeek>(`/api/brief/week?${date === 'sofar' ? 'sofar=1&' : date ? `date=${date}&` : ''}${refresh ? 'refresh=1' : ''}`),
   briefSimulation: (days = 21) => request<BriefSimulation>(`/api/brief/simulation?days=${days}`),
   brief: (date?: string, refresh = false) =>
     request<Brief>(`/api/brief?${date ? `date=${date}&` : ''}${refresh ? 'refresh=1' : ''}`),

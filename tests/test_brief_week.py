@@ -1,5 +1,7 @@
 """This week in world markets: the week's clock, units, no-lookahead rules and the report's shape on made-up data (no network)."""
 
+import json
+
 import numpy as np
 import pandas as pd
 import pytest
@@ -186,6 +188,49 @@ def test_the_written_thesis_is_read_without_its_frontmatter(offline, tmp_path):
     assert th["markdown"] == "# World week\n\nBody." and th["path"] == "theses/2026-W49 World week.md"
     with pytest.raises(week.DataError):
         week.latest("2020-01-03")
+
+
+def test_a_bar_counts_only_once_its_session_has_closed():
+    px = prices()                                                  # every market's newest bar is Monday 7 December
+    monday = pd.Timestamp("2026-12-07")
+    early = week.finished(px, pd.Timestamp("2026-12-07 22:30", tz="UTC")).loc[monday]   # 17:30 New York, 05:30 Jakarta
+    assert early[["ES", "IHSG", "NIKKEI", "DAX", "USDIDR", "TLT"]].notna().all()
+    assert early[["XAU", "WTI", "DXY", "EURUSD", "BTC"]].isna().all()                   # dated by the calendar day: still live
+    assert week.finished(px, pd.Timestamp("2026-12-08 00:01", tz="UTC")).loc[monday][["EURUSD", "BTC"]].notna().all()
+    late = week.finished(px, pd.Timestamp("2026-12-08 05:00", tz="UTC"))                # midnight in New York
+    assert late.loc[monday].notna().all() and late.iloc[:-1].equals(px.iloc[:-1])
+    assert week.finished(px, pd.Timestamp("2026-12-07 09:00", tz="UTC")).loc[monday, "IHSG"] != px.loc[monday, "IHSG"]  # 16:00 Jakarta
+
+
+def test_the_week_so_far_runs_from_fridays_close_and_carries_the_finished_weeks_calls(offline, tmp_path):
+    px = week.download()
+    out = week.so_far(now=offline)
+    assert out["week"] == {"end": "2026-12-11", "start": "2026-12-07", "iso": "2026-W50", "next_start": "2026-12-07",
+                           "next_end": "2026-12-11", "sofar": True, "prior": "2026-12-04", "asof": "2026-12-07", "behind": []}
+    es = {r["key"]: r for s in out["sections"] for r in s["rows"]}["ES"]
+    assert es["wk"] == pytest.approx((px["ES"].iloc[-1] / px["ES"].loc["2026-12-04"] - 1) * 100)
+    assert out["headline"].startswith("The week so far") and out["thesis"] is None
+    assert len(out["missing"]) == 5 and "calendar" not in out
+    assert week.dates() == ["2026-12-04"] and out["dates"] == ["2026-12-04"]            # only the finished week is saved
+    c = {x["key"]: x for x in out["calls"]}
+    assert c == {x["key"]: x for x in week.saved("2026-12-04")["calls"]} and c["ES"]["sofar"]["asof"] == "2026-12-07"
+    (tmp_path / "week" / "2026-12-04.json").write_text(json.dumps(week.saved("2026-12-04") | {"calendar": {"events": ["FOMC"]}, "idx": {"days": 5}}), encoding="utf-8")
+    early = week.so_far(now=pd.Timestamp("2026-12-07 22:30", tz="UTC"))                 # New York has closed, gold has not
+    assert early["calendar"] == {"events": ["FOMC"]} and "idx" not in early           # a failed source: the finished week's copy, never its IDX week
+    assert any(x.startswith("calendar (kept from the last finished week's report)") for x in early["missing"])
+    rows = {r["key"] for s in early["sections"] for r in s["rows"]}
+    assert "ES" in rows and "XAU" not in rows and "Gold" in early["week"]["behind"]
+    assert next(s for s in early["sections"] if s["id"] == "fx")["what"] == "A market this reading needs has no close this week."
+    for before in ("2026-12-07 10:00", "2026-12-05 12:00"):                             # Monday in Asia, and the weekend
+        with pytest.raises(week.DataError, match="New York has not finished"):
+            week.so_far(now=pd.Timestamp(before, tz="UTC"))
+
+
+def test_the_route_serves_the_week_so_far(monkeypatch):
+    monkeypatch.setattr(week, "so_far", lambda refresh=False: {"week": {"sofar": True}, "refreshed": refresh})
+    client = TestClient(api.app)
+    assert client.get("/api/brief/week?sofar=1").json() == {"week": {"sofar": True}, "refreshed": False}
+    assert client.get("/api/brief/week?sofar=1&refresh=1").json()["refreshed"] is True
 
 
 def test_the_route_checks_the_date_and_serves_a_saved_week(offline):

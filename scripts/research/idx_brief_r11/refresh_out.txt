@@ -1,0 +1,9 @@
+evening next  test n 1671 hit 0.5296 always_up 0.5224 MC 0.510-0.549 edge +0.007 [+0.000,+0.014] p 0.032 | to 2026-11-25: n 1662 hit 0.5295 | after: n 9 hits 5 up days 4
+evening after test n 1670 hit 0.5263 always_up 0.5222 MC 0.507-0.546 edge +0.004 [-0.001,+0.010] p 0.104 | to 2026-11-25: n 1662 hit 0.5277 | after: n 8 hits 2 up days 3
+evening week  test n 334 hit 0.5419 always_up 0.5419 MC 0.497-0.587 edge +0.000 [-0.009,+0.009] p 0.627 | to 2026-11-25: n 333 hit 0.5435 | after: n 5 hits 3 up days 3
+morning next  test n 1671 hit 0.5907 always_up 0.5224 MC 0.572-0.609 edge +0.068 [+0.045,+0.091] p 0.000 | to 2026-11-25: n 1662 hit 0.5897 | after: n 9 hits 7 up days 4
+   tiers [(0.05, 1180, 0.617), (0.1, 767, 0.635), (0.15, 456, 0.689), (0.2, 248, 0.722)]
+   by year [(2020, 242, 0.624, 0.529), (2021, 247, 0.567, 0.53), (2022, 246, 0.598, 0.52), (2023, 239, 0.573, 0.552), (2024, 237, 0.557, 0.511), (2025, 236, 0.61, 0.559), (2026, 224, 0.607, 0.451)]
+   big days {'n': 113, 'hit': 0.6460176991150443, 'down_share': 0.5663716814159292}
+morning after test n 1670 hit 0.5293 always_up 0.5222 MC 0.510-0.549 edge +0.007 [-0.006,+0.021] p 0.063 | to 2026-11-25: n 1662 hit 0.5307 | after: n 8 hits 2 up days 3
+morning week  test n 334 hit 0.5719 always_up 0.5419 MC 0.527-0.617 edge +0.030 [-0.003,+0.063] p 0.021 | to 2026-11-25: n 333 hit 0.5736 | after: n 5 hits 3 up days 3

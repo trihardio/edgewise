@@ -44,7 +44,7 @@ import numpy as np
 import pandas as pd
 import yaml
 
-from edgewise.brief import crypto_hourly
+from edgewise.brief import crypto_daily, crypto_hourly
 from edgewise.core.jsonsafe import sanitize
 from edgewise.data import market
 from edgewise.ta import structure
@@ -533,7 +533,7 @@ def _make(live: bool, now: float) -> dict[str, Any]:
            "net": int(bv.loc[day, "net"]), "groups_voting": int(bv.loc[day, "groups_voting"]),
            "price": float(daily["close"].iloc[-1]), "change_30d_pct": float(bc["momentum"].loc[day, "n1"])}
 
-    forecast = None
+    forecast = daily_forecast = None
     if live:
         try:
             forecast = crypto_hourly.forecast(now)
@@ -543,13 +543,21 @@ def _make(live: bool, now: float) -> dict[str, Any]:
         except Exception as e:
             log.exception("crypto hourly forecast failed")
             errors.append(f"hourly forecast: {e}")
+        try:  # the next UTC daily candle: made once after 00:00 UTC and logged, read from the log by the later hours
+            daily_forecast = crypto_daily.forecast(now)
+            errors += daily_forecast.pop("errors")
+            sources.append("Next-day forecast: Binance USDT-M futures candles and statistics, DefiLlama stablecoin supply, "
+                           "Yahoo closes of the last US session, Fear & Greed")
+        except Exception as e:
+            log.exception("crypto daily forecast failed")
+            errors.append(f"daily forecast: {e}")
 
     key = hour_key(now) if live else daily_key(now)
     ev = cfg.get("evidence") or {}
     for name, side in (("btc", btc), ("alts", alts)):
         side["since"] = _since(name, side["verdict"], today)
         side["evidence"] = ev.get(name) or None
-    return {"key": key, "made_at": float(now), "as_of": (end if live else today).timestamp(), "forecast": forecast, "bar": f"{closed.index[-1]:%Y-%m-%d}", "live": bool(live),
+    return {"key": key, "made_at": float(now), "as_of": (end if live else today).timestamp(), "forecast": forecast, "forecast_daily": daily_forecast, "bar": f"{closed.index[-1]:%Y-%m-%d}", "live": bool(live),
             "headline": f"Bitcoin is {_word(btc['verdict'], btc['lean'])} and alts are {_word(alts['verdict'], alts['lean'])}.",
             "btc": btc, "alts": alts, "sources": sources, "errors": errors}
 

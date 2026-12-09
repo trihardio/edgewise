@@ -3,7 +3,7 @@
 // map of the week's cross-market signals, each signal as "what happened / what it means" with what followed it before,
 // then one section per market with a chart and a table, then next week's leans beside their measured record, the
 // scoreboard and the written thesis when the World Desk bots have saved one. A lean with no measured edge says so.
-import { useState, type ReactNode } from 'react'
+import { useRef, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { api, invalidate, useQuery, type WeekAfter, type WeekCall, type WeekKind, type WeekSection, type WeekTheme, type WorldWeek } from '../api'
 import { DeskMarkdown } from '../components/DeskMarkdown'
@@ -31,7 +31,10 @@ const share = (v: Num, d = 0) => (ok(v) ? `${fmtNum(v * 100, d)}%` : '—')
 const level = (v: number, kind: WeekKind) =>
   kind === 'bp' ? `${fmtNum(v, 2)}%` : fmtNum(v, v >= 1000 ? 0 : v >= 20 ? 2 : v >= 2 ? 3 : 4)
 const day = (ms: number) => shortDate(new Date(ms).toISOString().slice(0, 10))
-const span = (a: string, b: string) => `${shortDate(a)} to ${shortDate(b)} ${b.slice(0, 4)}`
+const span = (a: string, b: string) => (a === b ? `${shortDate(a)} ${a.slice(0, 4)}` : `${shortDate(a)} to ${shortDate(b)} ${b.slice(0, 4)}`)
+const SOFAR = 'sofar' // the running week, in place of a saved Friday
+/** The last day the report covers: the newest close most markets have in a running week, else the Friday. */
+const through = (w: WorldWeek) => (w.week.sofar && w.week.asof ? w.week.asof : w.week.end)
 const go = (id: string) => document.getElementById(`ww-${id}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
 const SHORT: Record<string, string> = {
   'Basic Materials': 'Materials', 'Consumer Cyclicals': 'Cyclicals', 'Consumer Non-Cyclicals': 'Staples', Infrastructures: 'Infra',
@@ -210,7 +213,7 @@ function Bars({ rows, label, idle }: { rows: { label: string; name: string; valu
 function Market({ s, w, n }: { s: WeekSection; w: WorldWeek; n: number }) {
   const idx = s.id === 'indonesia' ? w.idx : undefined
   return (
-    <Section title={`${String(n).padStart(2, '0')} · ${s.title}`} aside={`week to ${shortDate(w.week.end)}`}>
+    <Section title={`${String(n).padStart(2, '0')} · ${s.title}`} aside={`${w.week.sofar ? 'week so far, to' : 'week to'} ${shortDate(through(w))}`}>
       <div className="ww-two">
         <div><h4>What happened</h4><p className="selectable">{s.what}</p></div>
         <div><h4>What it means</h4><p className="selectable">{s.means || 'No reading this week.'}</p></div>
@@ -319,7 +322,7 @@ function Calls({ w }: { w: WorldWeek }) {
   const sb = w.scoreboard
   if (!cur) return null
   return (
-    <Section title={`Next week: ${span(w.week.next_start, w.week.next_end)}`} aside={`${w.calls.length} markets, from the close of ${shortDate(w.week.end)}`}
+    <Section title={`${w.week.sofar ? 'This week' : 'Next week'}: ${span(w.week.next_start, w.week.next_end)}`} aside={`${w.calls.length} markets, from the close of ${shortDate(w.week.prior ?? w.week.end)}`}
       info={<><p>One walk-forward logistic model per market on {w.method.features.length} cross-market readings known at Friday's close, refitted every {w.method.refit} weeks on everything before. The feature list was fixed before any result was read.</p>
         <p>"Record" is every out-of-sample week; "base" is always saying the commoner side. An edge needs a hit rate above the base and a shuffle test under 5%. With {w.calls.length} markets about {sb.by_chance} passes by chance.</p></>}>
       <p className="ww-verdict selectable">
@@ -329,7 +332,7 @@ function Calls({ w }: { w: WorldWeek }) {
       <div className="ww-calls">
         <div className="ww-scroll">
           <table className="rep-table ww-calltable">
-            <caption className="sr-only">Next week's lean, record and range by market. Select a row for the detail.</caption>
+            <caption className="sr-only">{w.week.sofar ? 'This' : 'Next'} week's lean, record and range by market. Select a row for the detail.</caption>
             <thead><tr><th scope="col">Market</th><th scope="col">Lean</th><th scope="col">Chance up</th><th scope="col">Record</th><th scope="col">Base</th><th scope="col">Edge</th><th scope="col">80% range</th><th scope="col">So far</th></tr></thead>
             {groups.map((g) => (
               <tbody key={g}>
@@ -414,25 +417,27 @@ function Thesis({ w, tz }: { w: WorldWeek; tz: string }) {
 function Body({ w, tz }: { w: WorldWeek; tz: string }) {
   const by = new Map(w.sections.flatMap((s) => s.rows.map((r) => [r.key, r] as const)))
   const calls = new Map(w.calls.map((c) => [c.key, c]))
+  const sf = !!w.week.sofar, behind = w.week.behind ?? []
   const tiles = ['ES', 'US10Y', 'DXY', 'XAU', 'WTI', 'BTC', 'IHSG'].flatMap((k) => (by.get(k) ? [by.get(k)!] : []))
   const nav: [string, string][] = [['glance', 'The week at a glance'], ['themes', 'Cross-market signals'], ['regime', 'Risk gauges'],
-    ...w.sections.map((s) => [s.id, s.title] as [string, string]), ['mood', 'Positioning and sentiment'], ['calls', 'Next week'],
+    ...w.sections.map((s) => [s.id, s.title] as [string, string]), ['mood', 'Positioning and sentiment'], ['calls', sf ? 'This week\'s leans' : 'Next week'],
     ['calendar', 'What can move it'], ['score', 'How the leans played out'], ['thesis', 'Written thesis']]
   return (
     <>
       <header className="ww-hero">
         <div>
-          <p className="ww-kicker">This week in world markets<span className="num">{w.week.iso.replace('-W', ' · week ')}</span></p>
-          <h2 className="ww-title">{span(w.week.start, w.week.end)}</h2>
+          <p className="ww-kicker">{sf ? 'This week so far' : 'This week in world markets'}<span className="num">{w.week.iso.replace('-W', ' · week ')}</span></p>
+          <h2 className="ww-title">{span(w.week.start, through(w))}</h2>
           <p className="ww-lead selectable">{w.headline}</p>
-          <p className="ww-meta num">{w.sections.length} market sections · {w.themes.length} cross-market signals · {w.calls.length} leans for {span(w.week.next_start, w.week.next_end)} · Friday close to Friday close</p>
+          <p className="ww-meta num">{w.sections.length} market sections · {w.themes.length} cross-market signals · {w.calls.length} leans for {span(w.week.next_start, w.week.next_end)} · {sf ? 'Friday close to each market\'s newest finished close' : 'Friday close to Friday close'}</p>
         </div>
         <aside className="ww-note">
           <b>Research, not a trade.</b>
-          <p>Tables, charts and readings describe the week from free data. The next-week leans carry their measured record; most have no edge. Nothing here places or sizes an order.</p>
+          <p>Tables, charts and readings describe the week from free data. The {sf ? 'leans for this week' : 'next-week leans'} carry their measured record; most have no edge. Nothing here places or sizes an order.</p>
           <More label="Sources and method" wide>
             <ul>{w.sources.map((s) => <li key={s}>{s}</li>)}</ul>
             <p>Model: logistic regression per market, penalty {w.method.ridge}, first forecast after {w.method.min_train} weeks, refit every {w.method.refit}. Readings: {w.method.features.join('; ')}.</p>
+            {sf ? <p>A part week: signals and gauges weigh the move so far against full weeks, so they can change by Friday. The leans are the ones made at last Friday's close. A bar counts once its session had closed when the prices were fetched; futures, currencies and crypto close their day at midnight.</p> : null}
           </More>
         </aside>
       </header>
@@ -441,10 +446,16 @@ function Body({ w, tz }: { w: WorldWeek; tz: string }) {
         <button type="button" className="tile" onClick={() => go('regime')}><span>Risk gauges</span><b className="ww-word">{w.regime.label}</b><small>{w.regime.on} risk-on, {w.regime.off} risk-off of {w.regime.of}</small></button>
         {tiles.map((r) => { const c = calls.get(r.key); return (
           <button type="button" className="tile" key={r.key} onClick={() => go('calls')}><span>{r.name}</span><b className={`num ${tone(r.wk)}`}>{mv(r.wk, r.kind)}</b>
-            <small>{c ? `Next week: ${lean(c).toLowerCase()} ${share(c.p_up)}, ${c.record.edge ? 'measured edge' : 'no edge'}` : level(r.last, r.kind)}</small></button>
+            <small>{c ? `${sf ? 'This week' : 'Next week'}: ${lean(c).toLowerCase()} ${share(c.p_up)}, ${c.record.edge ? 'measured edge' : 'no edge'}` : level(r.last, r.kind)}</small></button>
         ) })}
       </div>
 
+      {sf ? (
+        <Notice title="A part week">
+          Moves run from the close of {shortDate(w.week.prior ?? w.week.start)} to each market's newest finished close, {shortDate(through(w))} for most
+          {behind.length ? `; not there yet: ${behind.length > 6 ? `${behind.length} markets` : behind.join(', ')}` : ''}.
+        </Notice>
+      ) : null}
       {w.missing.length ? <Notice title="Some data did not load this week">{w.missing.join(' · ')}</Notice> : null}
 
       <div className="ww-layout">
@@ -475,21 +486,23 @@ function Body({ w, tz }: { w: WorldWeek; tz: string }) {
 }
 
 export function WorldWeekTab({ tz, stats, controls }: { tz: string; stats: HTMLElement | null; controls: HTMLElement | null }) {
-  const [date, setDate] = useState<string | undefined>() // undefined: the last finished week
+  const [date, setDate] = useState<string | undefined>() // undefined: the last finished week; SOFAR: the running week
   const [fresh, setFresh] = useState<WorldWeek | null>(null)
   const [busy, setBusy] = useState(false)
   const [problem, setProblem] = useState<string | null>(null)
   const q = useQuery<WorldWeek>(`world-week:${date ?? 'latest'}`, () => api.worldWeek(date))
-  const w = date === undefined && fresh ? fresh : q.data
+  const w = (date === undefined || date === SOFAR) && fresh ? fresh : q.data
+  const dates = useRef<string[]>([]) // kept so the week can still be changed when the running week is not ready
+  if (w) dates.current = w.dates
 
   const rebuild = async () => {
     setBusy(true)
     setProblem(null)
     try {
-      const b = await api.worldWeek(undefined, true) // fetches the newest closes and rewrites the last finished week: up to a minute
+      const b = await api.worldWeek(date === SOFAR ? SOFAR : undefined, true) // fetches the newest closes and rebuilds the week shown (a saved older week: the last finished one): up to a minute
       invalidate('world-week:')
       setFresh(b)
-      setDate(undefined)
+      setDate(date === SOFAR ? SOFAR : undefined)
     } catch (e) {
       setProblem(e instanceof Error ? e.message : String(e))
     } finally {
@@ -501,17 +514,19 @@ export function WorldWeekTab({ tz, stats, controls }: { tz: string; stats: HTMLE
   if (!w && (q.loading || busy)) {
     body = <div className="bf-wait"><p className="mute">Loading the week. The first build of a week takes up to a minute.</p>{[0, 1, 2, 3, 4, 5].map((i) => <Skeleton key={i} h={i % 3 ? 16 : 28} w={i % 3 ? `${90 - i * 5}%` : '100%'} />)}</div>
   } else if (!w) {
-    body = <Notice title="The weekly report did not load" action={<button type="button" className="btn btn-quiet btn-sm" onClick={q.refresh}>Try again</button>}>{q.error?.message}</Notice>
+    body = <Notice title={date === SOFAR ? 'The week so far is not ready' : 'The weekly report did not load'} action={<button type="button" className="btn btn-quiet btn-sm" onClick={q.refresh}>Try again</button>}>{q.error?.message}</Notice>
   } else {
     body = <Body w={w} tz={tz} />
   }
   return (
     <div className="ww" aria-busy={busy || undefined}>
-      {stats && w ? createPortal(<><Stat label="Week">{span(w.week.start, w.week.end)}</Stat><Stat label="Risk gauges">{w.regime.label}</Stat></>, stats) : null}
+      {stats && w ? createPortal(<><Stat label={w.week.sofar ? 'Week so far' : 'Week'}>{span(w.week.start, through(w))}</Stat><Stat label="Risk gauges">{w.regime.label}</Stat></>, stats) : null}
       {controls ? createPortal(
         <>
-          {w && w.dates.length > 1 ? <Select className="bf-date num" aria-label="Week" value={w.week.end} disabled={busy} options={w.dates.map((d) => ({ value: d, label: `Week to ${shortDate(d)}` }))} onChange={(d) => { setFresh(null); setDate(d === w.dates[0] ? undefined : d) }} /> : null}
-          <button type="button" className="btn btn-quiet btn-sm" disabled={busy} onClick={rebuild} title="Fetches the newest closes and rebuilds the last finished week. Up to a minute.">{busy ? 'Rebuilding…' : 'Rebuild'}</button>
+          {dates.current.length ? <Select className="bf-date num" aria-label="Week" value={date === SOFAR ? SOFAR : w?.week.end ?? dates.current[0]} disabled={busy}
+            options={[{ value: SOFAR, label: 'This week so far' }, ...dates.current.map((d) => ({ value: d, label: `Week to ${shortDate(d)}` }))]}
+            onChange={(d) => { setFresh(null); setDate(d === SOFAR ? SOFAR : d === dates.current[0] ? undefined : d) }} /> : null}
+          <button type="button" className="btn btn-quiet btn-sm" disabled={busy} onClick={rebuild} title={`Fetches the newest closes and rebuilds the ${date === SOFAR ? 'week so far' : 'last finished week'}. Up to a minute.`}>{busy ? 'Rebuilding…' : 'Rebuild'}</button>
         </>, controls) : null}
       {problem ? <p className="bf-problem" role="alert">The weekly report could not be rebuilt: {problem}</p> : null}
       {body}

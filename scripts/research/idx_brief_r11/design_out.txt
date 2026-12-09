@@ -1,0 +1,8 @@
+morning G1 Asia opening gap                  n 2389 dBrier +0.00540 (2010-14 +0.00721, 2015-19 +0.00365) boot5 +0.00381 hit 0.633 -> 0.648 survives True
+morning G2 S&P futures after the cash close  n 2389 dBrier -0.00013 (2010-14 -0.00025, 2015-19 -0.00001) boot5 -0.00024 hit 0.633 -> 0.633 survives False
+morning G3 Palm oil                          n 2389 dBrier +0.00003 (2010-14 +0.00010, 2015-19 -0.00004) boot5 -0.00020 hit 0.633 -> 0.633 survives False
+morning G4 Bank Indonesia policy rate        n 2389 dBrier -0.00006 (2010-14 +0.00003, 2015-19 -0.00015) boot5 -0.00017 hit 0.633 -> 0.634 survives False
+evening G3 Palm oil                          n 2389 dBrier +0.00003 (2010-14 +0.00013, 2015-19 -0.00006) boot5 -0.00015 hit 0.550 -> 0.550 survives False
+evening G4 Bank Indonesia policy rate        n 2389 dBrier -0.00004 (2010-14 +0.00003, 2015-19 -0.00012) boot5 -0.00011 hit 0.550 -> 0.550 survives False
+short   S1 S&P futures in Asian hours        design 2016-12-09 to 2022-11-22 (1444 of 2407), scored on its second half (722): dBrier +0.00870 boot5 +0.00441 hit 0.604 -> 0.643 (always up 0.533) survives True
+short   S2 call at 09:05                     design 2024-12-30 to 2026-03-02 (276 of 461), scored on its second half (138): dBrier +0.00703 boot5 -0.01049 hit 0.623 -> 0.630 (always up 0.543) survives False

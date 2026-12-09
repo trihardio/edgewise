@@ -62,15 +62,15 @@ brief.idx:
   markets: [idx]
   status: ready
 brief.crypto:
-  desc: "The newest crypto brief, made after every 1h close: for Bitcoin and alts, the chance of a higher close and the 80% range 1 to 4 hours ahead (test: the range holds; the direction is right about 53% against 52% for the best simple rule, fading in 2026 and below trading costs, so never use it to pick or size a trade). Also: Bitcoin bull, bear or mixed and alts bull, bear or mixed, each from groups of checks that vote once (trend, structure, breadth, momentum, versus Bitcoin, volume, funding, Fear & Greed), with the case against, what would flip it and how past verdicts did; `python -m edgewise crypto-brief` makes this hour's again (free data, no AI). The bull or bear verdicts describe the market now; they are not a forecast"
+  desc: "The newest crypto brief, made after every 1h close: for Bitcoin and alts, the chance of a higher close and the 80% range 1 to 4 hours ahead (test: the range holds; the direction is right about 53% against 52% for the best simple rule, fading in 2026 and below trading costs, so never use it to pick or size a trade). `forecast_daily`: the 80% range of the next UTC daily candle (it held 79% to 80% of 1,065 test days); its direction failed its test (Bitcoin 50.4% against 51.4% for the best simple rule), so it is never a call. Also: Bitcoin bull, bear or mixed and alts bull, bear or mixed, each from groups of checks that vote once (trend, structure, breadth, momentum, versus Bitcoin, volume, funding, Fear & Greed), with the case against, what would flip it and how past verdicts did; `python -m edgewise crypto-brief` makes this hour's again (free data, no AI). The bull or bear verdicts describe the market now; they are not a forecast"
   impl: edgewise.brief.crypto:latest
-  notes: {evidence: ["2026-11-29 Crypto brief bull or bear check", "2026-12-01 Crypto hourly forecast"]}
+  notes: {evidence: ["2026-11-29 Crypto brief bull or bear check", "2026-12-01 Crypto hourly forecast", "2026-12-09 Crypto brief backtest"]}
   markets: [crypto]
   status: ready
 brief.ihsg_call:
   desc: "IHSG direction call from the walk-forward model: per horizon (next session, the one after, 5 sessions) and decision time (16:30, 08:45) the call, chance of an up close, whether that row has a measured out-of-sample edge, its hit rate against always saying up. Only the 08:45 next-session row has an edge (59% vs 52%, 2020-2026), through the opening gap."
   impl: edgewise.brief.predict:call_brief
-  notes: {evidence: ["2026-11-26 IHSG direction model", "2026-11-25 IDX Brief outlook study"], context: ["IDX Daily Brief"]}
+  notes: {evidence: ["2026-11-26 IHSG direction model", "2026-12-09 IDX brief backtest", "2026-11-25 IDX Brief outlook study"], context: ["IDX Daily Brief"]}
   markets: [idx]
   status: ready
 brief.week:

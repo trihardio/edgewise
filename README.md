@@ -7,6 +7,11 @@ tracking, screening, strategy design (ICT / SMC / orderflow / classical / quant)
 > Status: **Phase 0, scaffold only.** See `vault/00-System/Roadmap.md`.
 
 ## Quick start
+**Only the app:** double-click **`Lemma.command`** in this folder. It asks before installing anything missing (Python,
+Claude Code; Node.js gets its download page), signs you in to Claude, builds the Mac app for this folder and opens it.
+The app runs `make api` itself on every launch. Details: `desktop/README.md`.
+
+**The whole workspace:**
 1. Unzip, double-click **`Edgewise.code-workspace`** (opens VS Code), accept the recommended extensions.
 2. In Claude Code (VS Code), say **`run all`**, or in the terminal: `make run-all`.
    It installs everything, runs 88 tests, does a demo + real-data backtest, and links the private GitHub repo.

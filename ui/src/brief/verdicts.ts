@@ -1,7 +1,7 @@
 // The crypto brief's words and rules, kept apart from CryptoBrief.tsx so node can test them.
 // A verdict is a reading of the checks so far, never a forecast; the next hours have their own words at the end. A vote
 // of null (no data) is not a neutral vote.
-import type { CryptoForecast, CryptoGroup, CryptoHour, CryptoRecord, CryptoSide, CryptoVote } from '../api'
+import type { CryptoDaySide, CryptoForecast, CryptoGroup, CryptoHour, CryptoRecord, CryptoSide, CryptoVote } from '../api'
 
 export type VerdictKind = 'bull' | 'bear' | 'mixed' | 'none'
 export interface VerdictView { kind: VerdictKind; title: string; sub: string }
@@ -60,6 +60,14 @@ export function edgeText(f: Pick<CryptoForecast, 'sides'>): string {
   if (!t) return 'No test result for this forecast.'
   return `Trust the range more than the direction: tested on 2024-01 to 2026-10, the ${f.sides.btc ? 'Bitcoin' : 'alts'} 1h direction was right ${pc(t.hit)} of the time, `
     + `against ${pc(t.rule_hit)} for the best simple rule (2026 alone: ${pc(t.hit_2026)} against ${pc(t.rule_hit_2026)}). That is too little to cover trading costs.`
+}
+
+/** The next-day direction's one test, and how the range held in it. */
+export function dailyEdgeText(name: string, s: CryptoDaySide): string {
+  const t = s.test, band = t.bands.close
+  return `${name}: tested once on ${t.n.toLocaleString('en-US')} days from 2024-01 to 2026-11, the direction was right ${pc(t.hit)} against ${pc(t.rule_hit)} for the best simple rule`
+    + ` (2026 alone: ${pc(t.hit_2026)} against ${pc(t.base_2026)}), ${s.gate === 'passed' ? 'which passed its test' : 'so it has no measured edge and is not shown as a call'}.`
+    + (band ? ` The close landed inside the range on ${pc(band.cover)} of those days.` : '')
 }
 
 /** The 1-hour forecasts made live and scored since. */

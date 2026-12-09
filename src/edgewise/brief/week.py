@@ -193,6 +193,10 @@ SOURCES = ["Yahoo Finance daily closes (indexes, futures front month, currencies
 
 
 # ── data ─────────────────────────────────────────────────────
+# Yahoo's daily close can stay blank for hours after a non-US index shuts (seen 2026-12-08: open present, close blank).
+# For these two the day's last hourly bar equalled the daily close on every session of September to December 2026 (64
+# and 62 days), so it fills the gap. For the other seven indexes it did not (closing auctions, up to 1.3% apart).
+HOURLY_CLOSE = ("IHSG", "HSI")
 ECB = "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.zip"
 ECB_FX = {"USDIDR": "IDR", "USDCNY": "CNY"}
 
@@ -236,6 +240,15 @@ def download(refresh: bool = False, ttl_hours: float = 3) -> pd.DataFrame:
             px = px.reindex(px.index.union(one.index))
             px[k] = one[~one.index.duplicated(keep="last")]
         px = px[~px.index.duplicated(keep="last")].sort_index()
+        for k in HOURLY_CLOSE:
+            try:
+                h = yf.Ticker(syms[k]).history(period="5d", interval="1h", auto_adjust=False)["Close"].dropna()
+                day = h.groupby(pd.DatetimeIndex(h.index).tz_localize(None).normalize()).last()
+                day = day[day.index > px[k].dropna().index[-1]]
+                px = px.reindex(px.index.union(day.index))
+                px.loc[day.index, k] = day
+            except Exception:  # noqa: BLE001, S112 - no hourly bars: the market stays a session behind and the page says so
+                continue
         try:
             fx = _ecb()
         except Exception:  # noqa: BLE001 - the ECB file is one more source that may be down: keep its last good columns
@@ -263,6 +276,48 @@ def week_end(now: pd.Timestamp | None = None) -> pd.Timestamp:
     if back == 0 and now.hour < 17:
         back = 7
     return d - pd.Timedelta(days=back)
+
+
+# When a market's daily bar is final: (timezone, hours after its date begins), a few minutes after the local close.
+LOCAL_FINAL = {"NIKKEI": ("Asia/Tokyo", "15:45"), "HSI": ("Asia/Hong_Kong", "16:25"), "SHANGHAI": ("Asia/Shanghai", "15:15"),
+               "KOSPI": ("Asia/Seoul", "15:45"), "NIFTY": ("Asia/Kolkata", "15:45"), "IHSG": ("Asia/Jakarta", "16:30"),
+               "STOXX50": ("Europe/Berlin", "17:50"), "DAX": ("Europe/Berlin", "17:50"), "FTSE": ("Europe/London", "16:50")}
+
+
+def _final(key: str) -> tuple[str, str]:
+    """Yahoo dates futures and the dollar index by the New York calendar day and currencies and crypto by the UTC day, so
+    their newest bar is a live price until midnight (seen 2026-12-08 18:37 New York: gold's daily close was its 18:00
+    hourly bar). An ECB reference rate is final once published."""
+    sym = ASSETS[key][1]
+    if key in LOCAL_FINAL:
+        return LOCAL_FINAL[key]
+    if key in ECB_FX:
+        return "UTC", "00:00"
+    if sym.endswith("=F") or sym == "DX-Y.NYB":
+        return "America/New_York", "24:00"
+    if sym.endswith("=X"):
+        return "Europe/London", "24:00"
+    if sym.endswith("-USD"):
+        return "UTC", "24:00"
+    return "America/New_York", "17:00"
+
+
+def finished(px: pd.DataFrame, at: pd.Timestamp) -> pd.DataFrame:
+    """The same frame with each market's newest bar blanked unless its session had closed by `at`."""
+    px = px.copy()
+    for k in px.columns:
+        s = px[k].dropna()
+        if s.empty or k not in ASSETS:
+            continue
+        tz, hhmm = _final(k)
+        if at < (s.index[-1] + pd.Timedelta(f"{hhmm}:00")).tz_localize(tz).tz_convert("UTC"):
+            px.loc[s.index[-1], k] = np.nan
+    return px
+
+
+def _fetched() -> pd.Timestamp:
+    """When the cached prices were downloaded: a bar that was still trading then is not a close, whatever the time is now."""
+    return pd.Timestamp(PRICES.stat().st_mtime, unit="s", tz="UTC") if PRICES.exists() else pd.Timestamp.now(tz="UTC")
 
 
 def weekly(px: pd.DataFrame, end: pd.Timestamp) -> pd.DataFrame:
@@ -465,7 +520,10 @@ def sections(px: pd.DataFrame, w: pd.DataFrame, m: pd.DataFrame, z: pd.DataFrame
         rows = [x for x in (_row(k, w, m, z, end) for k in keys) if x]
         if len(rows) < 2:
             continue
-        what, means = _lead(sid, rows, m, w)
+        try:
+            what, means = _lead(sid, rows, m, w)
+        except KeyError:  # a part week, or a market shut all week
+            what, means = "A market this reading needs has no close this week.", ""
         out.append({"id": sid, "title": title, "what": what, "means": means, "rows": rows, "chart": _chart(chart, px, end, mode)})
     return out
 
@@ -742,37 +800,55 @@ def thesis(end: pd.Timestamp) -> dict[str, Any] | None:
 
 
 # ── the report ───────────────────────────────────────────────
-def _headline(ths: list[dict[str, Any]], secs: list[dict[str, Any]], reg: dict[str, Any]) -> str:
+def _headline(ths: list[dict[str, Any]], secs: list[dict[str, Any]], reg: dict[str, Any], running: bool = False) -> str:
     rows = [r for s in secs if s["id"] != "sectors" for r in s["rows"] if r["z"] is not None]
     seen: set[str] = set()
     big = [r for r in sorted(rows, key=lambda r: -abs(r["z"])) if not (r["key"] in seen or seen.add(r["key"]))][:2]
     parts = [f"{r['name']} {fm(r['wk'], r['kind'])} ({abs(r['z']):.1f} times its usual week)" for r in big]
-    lead = f"The week's largest moves for their size: {' and '.join(parts)}. " if parts else ""
+    opener = "The week so far, its" if running else "The week's"
+    lead = f"{opener} largest moves for their size: {' and '.join(parts)}. " if parts else ""
     return f"{lead}{reg['on']} of {reg['of']} risk gauges voted risk-on and {reg['off']} risk-off: {reg['label'].lower()}." + \
            (f" The clearest cross-market signal: {ths[0]['title'].lower()}." if ths else "")
 
 
-def build(refresh: bool = False, now: pd.Timestamp | None = None, save: bool = True) -> dict[str, Any]:
-    """Build the report for the last finished week and save it to data/briefs/week/<Friday>.json."""
-    end = week_end(now)
-    px = download(refresh)
-    if px["ES"].dropna().index[-1] < end:
+def build(refresh: bool = False, now: pd.Timestamp | None = None, save: bool = True, running: bool = False) -> dict[str, Any]:
+    """Build the report for the last finished week and save it to data/briefs/week/<Friday>.json.
+    `running`: the week so far instead, from last Friday's close to each market's newest finished close. It is never
+    saved, and its calls are the finished week's (they were made for this week), each with its move so far."""
+    prior = end = week_end(now)
+    px = download(refresh, ttl_hours=1 if running else 3)
+    if running:
+        end = prior + pd.Timedelta(days=7)
+        px = finished(px, _fetched() if now is None else now)
+    elif px["ES"].dropna().index[-1] < end:
         px = download(True)
     w = weekly(px, end)
     if w.index[-1] != end or pd.isna(w["ES"].iloc[-1]):
-        raise DataError(f"No closes yet for the week ending {end.date()}.")
+        raise DataError("New York has not finished a session yet this week: the week so far starts after Monday's US close."
+                        if running else f"No closes yet for the week ending {end.date()}.")
     m = moves(w)
     z = zscores(m)
     secs = sections(px, w, m, z, end)
     ths = themes(m, z)
     reg = regime(m, z)
-    cs = calls(w, px, end)
+    if running:
+        try:
+            cs = (saved(prior.date().isoformat()) or build(False, now))["calls"]
+        except Exception:  # noqa: BLE001 - the finished week cannot be built: the week so far still stands, without calls
+            cs = []
+        for c in cs:
+            c["sofar"] = sofar(px, c["key"], c["kind"], c["last"], prior)
+    else:
+        cs = calls(w, px, end)
     side: dict[str, Any] = {}
     missing: list[str] = []
     jobs = {"positioning": _positioning, "sentiment": _sentiment, "curve": lambda: _curve(end), "calendar": _calendar,
             "idx": lambda: _idx(end)}
     f = WEEKS / f"{end.date().isoformat()}.json"
     prev = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+    if running:  # nothing is saved for a part week: a source that fails falls back on the finished week's copy, except the week's own IDX moves
+        prev = {k: v for k, v in (saved(prior.date().isoformat()) or {}).items() if k != "idx"}
+    kept = " (kept from the last finished week's report)" if running else " (kept from an earlier build of this week)"
     with ThreadPoolExecutor(max_workers=5) as pool:
         futures = {k: pool.submit(fn) for k, fn in jobs.items()}
         for k, fu in futures.items():
@@ -781,13 +857,21 @@ def build(refresh: bool = False, now: pd.Timestamp | None = None, save: bool = T
             except Exception as e:  # noqa: BLE001 - a side source is down: say so on the page, do not fail the report
                 if k in prev:  # a rebuild must not lose what an earlier build of the same week fetched
                     side[k] = prev[k]
-                missing.append(f"{k}{' (kept from an earlier build of this week)' if k in prev else ''}: {type(e).__name__}: {str(e)[:120]}")
+                missing.append(f"{k}{kept if k in prev else ''}: {type(e).__name__}: {str(e)[:120]}")
     iso = end.isocalendar()
     start, nxt = end - pd.Timedelta(days=4), end + pd.Timedelta(days=3)
+    wk = {"end": end.date().isoformat(), "start": start.date().isoformat(), "iso": f"{iso.year}-W{iso.week:02d}",
+          "next_start": nxt.date().isoformat(), "next_end": (end + pd.Timedelta(days=7)).date().isoformat()}
+    if running:  # the calls are for this week; `asof` is the newest close most markets have, `behind` those not there yet
+        last = {k: px[k][:end].dropna().index[-1] for k in px.columns if k in ASSETS and px[k][:end].notna().any()}
+        asof = pd.Series([d for k, d in last.items() if d > prior]).mode().max()
+        wk |= {"next_start": wk["start"], "next_end": wk["end"], "sofar": True, "prior": prior.date().isoformat(),
+               "asof": asof.date().isoformat(), "behind": [ASSETS[k][0] for k, d in last.items() if d < asof]}
+        for s in secs:
+            s["what"] = s["what"].replace("the same Friday-to-Friday week", "the same days")
     out = {
-        "week": {"end": end.date().isoformat(), "start": start.date().isoformat(), "iso": f"{iso.year}-W{iso.week:02d}",
-                 "next_start": nxt.date().isoformat(), "next_end": (end + pd.Timedelta(days=7)).date().isoformat()},
-        "built_at": pd.Timestamp.now(tz="UTC").isoformat(), "headline": _headline(ths, secs, reg),
+        "week": wk,
+        "built_at": pd.Timestamp.now(tz="UTC").isoformat(), "headline": _headline(ths, secs, reg, running),
         "sections": secs, "themes": ths, "regime": reg, "calls": cs, "scoreboard": scoreboard(cs), **side,
         "missing": missing, "sources": SOURCES,
         "method": {"min_train": MIN_TRAIN, "refit": REFIT, "ridge": RIDGE, "thresh": THRESH, "features": list(FEATURES.values()),
@@ -830,13 +914,21 @@ def latest(date: str | None = None, refresh: bool = False) -> dict[str, Any]:
     if out is None:
         raise DataError(f"No weekly report saved for {date}.")
     end_ts = pd.Timestamp(out["week"]["end"])
-    try:  # the week after keeps moving once the report is saved: read its moves fresh
-        px = download()
+    try:  # the week after keeps moving once the report is saved: read its moves fresh, from finished sessions only
+        px = finished(download(), _fetched())
         for c in out["calls"]:
             c["sofar"] = sofar(px, c["key"], c["kind"], c["last"], end_ts)
     except Exception:  # noqa: BLE001, S110 - Yahoo is down: the saved moves stay
         pass
     out["thesis"] = thesis(end_ts)
+    out["dates"] = dates()
+    return out
+
+
+def so_far(refresh: bool = False, now: pd.Timestamp | None = None) -> dict[str, Any]:
+    """This week so far, built on every call and never saved (the route caches it for five minutes)."""
+    out = build(refresh, now, save=False, running=True)
+    out["thesis"] = thesis(pd.Timestamp(out["week"]["end"]))
     out["dates"] = dates()
     return out
 

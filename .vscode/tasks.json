@@ -35,7 +35,7 @@
     },
     {
       "label": "Edgewise: Mac app (build UI, open window)",
-      "detail": "Builds ui/dist, then opens the Electron window; it starts its own backend on :47615.",
+      "detail": "Builds ui/dist, then opens the Electron window; it runs make api (:8000), or uses the API already there.",
       "type": "shell",
       "command": "make ui-build && make desktop",
       "problemMatcher": []

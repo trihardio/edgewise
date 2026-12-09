@@ -1,0 +1,162 @@
+{
+ "read_at": "2026-12-09T06:48:03.252651+07:00",
+ "full": {
+  "morning": {
+   "survivors": [
+    "G1 Asia opening gap"
+   ],
+   "columns": [
+    "e_ihsg_r1",
+    "e_ihsg_r5",
+    "e_ihsg_d20",
+    "e_ihsg_d200",
+    "e_ihsg_vol20",
+    "e_asia_r1",
+    "e_ihsg_vs_asia",
+    "e_spx_r1",
+    "e_spx_r5",
+    "e_vix_lvl",
+    "e_vix_r5",
+    "e_usdidr_r5",
+    "e_dxy_r5",
+    "e_us10y_r5",
+    "e_eem_r5",
+    "e_wti_r5",
+    "m_spx",
+    "m_ndx",
+    "m_eem",
+    "m_eido",
+    "m_vix",
+    "m_usdidr",
+    "m_dxy",
+    "m_wti",
+    "m_us10y",
+    "m_asia_open"
+   ],
+   "n": 1671,
+   "hit_new": 0.6128067025733094,
+   "hit_base": 0.5906642728904847,
+   "always_up": 0.5224416517055656,
+   "base_wrong_new_right": 131,
+   "base_right_new_wrong": 94,
+   "p": 0.016204908419174574,
+   "by_year": [
+    {
+     "year": 2020,
+     "n": 242,
+     "hit_new": 0.628099173553719,
+     "hit_base": 0.6239669421487604,
+     "always_up": 0.5289256198347108
+    },
+    {
+     "year": 2021,
+     "n": 247,
+     "hit_new": 0.611336032388664,
+     "hit_base": 0.5668016194331984,
+     "always_up": 0.5303643724696356
+    },
+    {
+     "year": 2022,
+     "n": 246,
+     "hit_new": 0.6463414634146342,
+     "hit_base": 0.5975609756097561,
+     "always_up": 0.5203252032520326
+    },
+    {
+     "year": 2023,
+     "n": 239,
+     "hit_new": 0.6192468619246861,
+     "hit_base": 0.5732217573221757,
+     "always_up": 0.5523012552301255
+    },
+    {
+     "year": 2024,
+     "n": 237,
+     "hit_new": 0.5780590717299579,
+     "hit_base": 0.5569620253164557,
+     "always_up": 0.510548523206751
+    },
+    {
+     "year": 2025,
+     "n": 236,
+     "hit_new": 0.614406779661017,
+     "hit_base": 0.6101694915254238,
+     "always_up": 0.559322033898305
+    },
+    {
+     "year": 2026,
+     "n": 224,
+     "hit_new": 0.5892857142857143,
+     "hit_base": 0.6071428571428571,
+     "always_up": 0.45089285714285715
+    }
+   ],
+   "gate": true
+  },
+  "evening": {
+   "survivors": [],
+   "gate": false,
+   "note": "nothing reached the test"
+  }
+ },
+ "short": {
+  "S1 S&P futures in Asian hours": {
+   "test_from": "2022-11-23",
+   "test_to": "2026-12-04",
+   "weights": [
+    0.7385996827274415,
+    0.44092973940281954,
+    -0.07799864346791613
+   ],
+   "n": 963,
+   "hit_new": 0.5846313603322949,
+   "hit_base": 0.5794392523364486,
+   "always_up": 0.5160955347871236,
+   "base_wrong_new_right": 93,
+   "base_right_new_wrong": 88,
+   "p": 0.766320094442948,
+   "by_year": [
+    {
+     "year": 2022,
+     "n": 28,
+     "hit_new": 0.42857142857142855,
+     "hit_base": 0.35714285714285715,
+     "always_up": 0.39285714285714285
+    },
+    {
+     "year": 2023,
+     "n": 239,
+     "hit_new": 0.5732217573221757,
+     "hit_base": 0.5732217573221757,
+     "always_up": 0.5523012552301255
+    },
+    {
+     "year": 2024,
+     "n": 237,
+     "hit_new": 0.5611814345991561,
+     "hit_base": 0.5569620253164557,
+     "always_up": 0.510548523206751
+    },
+    {
+     "year": 2025,
+     "n": 236,
+     "hit_new": 0.597457627118644,
+     "hit_base": 0.6101694915254238,
+     "always_up": 0.559322033898305
+    },
+    {
+     "year": 2026,
+     "n": 223,
+     "hit_new": 0.6278026905829597,
+     "hit_base": 0.6053811659192825,
+     "always_up": 0.452914798206278
+    }
+   ],
+   "gate": false
+  },
+  "S2 call at 09:05": {
+   "gate": false,
+   "note": "did not survive its design 60%; its test 40% was not read"
+  }
+ }
+}

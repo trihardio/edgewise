@@ -1,16 +1,32 @@
 # Mac app
 
-A Mac app with its own window and Dock icon. It starts the backend by itself and shows the web UI, so there is no terminal command to remember.
+A Mac app with its own window and Dock icon. On every launch it runs `make api` and shows the web UI, so there is no terminal command to remember. It also checks that Claude Code is signed in and offers the sign-in when it is not (D-181).
 
-## The three commands
+## First launch: double-click `Lemma.command`
+
+`Lemma.command` sits in the repo folder. Double-click it in Finder after cloning or downloading the repo. It opens Terminal and:
+
+1. asks before installing anything missing: Apple's Command Line Tools, Python 3.11+ (through uv), Claude Code. Node.js 22.12+ gets its download page, because its installer is a macOS package;
+2. signs in to Claude (`claude auth login`, a browser page) when Claude Code is not signed in;
+3. runs `make setup`, `make ui-setup` + `make ui-build`, `make desktop-setup` + `make desktop-app`, each only when it is missing or older than its code;
+4. opens the app.
+
+Run it again after a `git pull`: it rebuilds only what changed. If macOS refuses to open it (a downloaded zip), right-click it and choose Open.
+
+## What the app does on each launch
+
+- **`make api`**: it runs `make api` in the repo folder. When an API already answers on :8000 (`make api-service`, or a VS Code task), `make api` stops at once and the app uses that API; the app then leaves it running when it quits. An API the app started stops when the app quits.
+- **Claude login**: it runs `claude auth status`. When Claude Code is missing or not signed in, a dialog offers "Sign in to Claude", which opens `scripts/claude-login.command` in Terminal. The bots and the AI news summary need it; everything else works without it.
+
+Until 2026-12-09 the app ran its own backend on port 47615. The UI keeps plans, drawings and alerts in browser storage per address, so what was saved in the app on :47615 does not show on :8000.
+
+## The commands behind it
 
 Run these in the repo folder.
 
 - `make desktop-setup`: installs the tooling. Needed once (and again if `desktop/node_modules` is deleted).
 - `make desktop`: opens the app straight from the code, without building anything. Use it to try changes. The Dock shows a generic icon in this mode.
-- `make desktop-app`: builds the real app into `desktop/out/`. The path of the `.app` is printed at the end. Drag it to `/Applications` and keep it in the Dock.
-
-The backend needs the Python environment from `make setup`. If it is missing, the app says so and tells you what to run.
+- `make desktop-app`: builds the real app into `desktop/out/`, for the Mac it runs on (Apple silicon or Intel). The path of the `.app` is printed at the end. Drag it to `/Applications` and keep it in the Dock.
 
 ## Rename the app
 
@@ -22,7 +38,7 @@ The app shows whatever is in `ui/dist/`. After the UI changes, run `make ui-buil
 
 ## Limitation
 
-The app does not contain the code. It runs the backend from this repo folder, from the place where it was built. If you move or delete the folder, the app stops working until you run `make desktop-app` again from the new place.
+The app does not contain the code. It runs `make api` in this repo folder, the place where it was built. If you move or delete the folder, the app stops working until you double-click `Lemma.command` (or run `make desktop-app`) in the new place.
 
 ## Changing the icon
 

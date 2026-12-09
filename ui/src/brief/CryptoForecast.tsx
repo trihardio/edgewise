@@ -1,10 +1,10 @@
 // The crypto brief's next 4 hours (src/edgewise/brief/crypto_hourly.py): Bitcoin's last 24 closed 1h candles with the 80%
 // range ahead, then each hour's call and range for Bitcoin and alts. The table repeats every number the chart shows.
-import type { CryptoForecast } from '../api'
+import type { CryptoDaily, CryptoForecast } from '../api'
 import { More } from '../components/ui'
 import { Section } from './parts'
 import { fmtClock, fmtNum, fmtPct, tzAbbrev } from '../lib/format'
-import { callView, edgeText, recordText, reachedPrice } from './verdicts'
+import { callView, dailyEdgeText, edgeText, recordText, reachedPrice } from './verdicts'
 
 const W = 760, TOP = 12, BOTTOM = 178, HEIGHT = 204, RIGHT = 72 // px in the drawing's own units
 const SIDES = [{ key: 'btc', name: 'Bitcoin' }, { key: 'alts', name: 'Alts' }] as const
@@ -97,6 +97,49 @@ export function CryptoForecastPanel({ f, tz }: { f: CryptoForecast; tz: string }
       <p className="cf-edge">{edgeText(f)}</p>
       <More label="How it has done so far"><p className="mute num">{shown.map((s) => recordText(s.name, f.sides[s.key]!.record)).join(' ')}</p></More>
     </div>
+    </Section>
+  )
+}
+
+/** The next UTC daily candle: the 80% ranges first, and the direction only as a chance unless it passed its test. */
+export function CryptoDailyPanel({ f, tz }: { f: CryptoDaily; tz: string }) {
+  const shown = SIDES.filter((s) => f.sides[s.key])
+  const to = new Date(f.target_close * 1000)
+  const range = (key: 'btc' | 'alts', [a, b]: [number, number]) =>
+    key === 'btc' ? `${fmtNum(reachedPrice(f.price, a), 0)} to ${fmtNum(reachedPrice(f.price, b), 0)}` : `${fmtPct(a, 1)} to ${fmtPct(b, 1)}`
+  return (
+    <Section title="Next day" aside={<span className="num">the daily candle that closes {fmtClock(tz, to)} {tzAbbrev(tz, to)}</span>}
+      info={`Made once after the 00:00 UTC daily close, from data closed by then: price and volatility, market buying, funding, premium, open interest, long/short ratio, stablecoin supply, the last US session and the weekday. A direction is shown as a call only if it passed its test. Range: 8 days in 10, the value should land inside it. Last fitted on data to ${f.trained_to.slice(0, 10)}. Each forecast is kept as first made and scored when the candle closes. It never picks or sizes a trade. Full results: the vault note "2026-12-09 Crypto brief backtest".`}>
+      <div className="cf">
+        <div className="cb-scroll">
+          <table className="rep-table cf-table num">
+            <caption className="sr-only">The next daily candle: chance of a higher close and the 80% ranges of its close, high and low</caption>
+            <thead><tr><th scope="col">By {fmtClock(tz, to)}</th><th scope="col">Close</th><th scope="col">High</th><th scope="col">Low</th></tr></thead>
+            <tbody>
+              {shown.map((s) => {
+                const d = f.sides[s.key]!, v = callView(d)
+                return (
+                  <tr key={s.key}>
+                    <th scope="row">{s.name}</th>
+                    <td>
+                      <span className="cb-vote" data-kind={v.kind}><span aria-hidden="true">{v.mark}</span>{d.call ? v.word : 'No measured edge'}</span>
+                      <span className="cf-sub">{v.chance}</span>
+                      <b>{range(s.key, d.close)}</b>
+                    </td>
+                    <td>{d.high ? <b>{range(s.key, d.high)}</b> : <span className="mute">—</span>}</td>
+                    <td>{d.low ? <b>{range(s.key, d.low)}</b> : <span className="mute">—</span>}</td>
+                  </tr>
+                )
+              })}
+            </tbody>
+          </table>
+        </div>
+        <p className="cf-edge">Trust the range, not the direction.</p>
+        <More label="How it was tested and has done so far">
+          <p className="mute num">{shown.map((s) => dailyEdgeText(s.name, f.sides[s.key]!)).join(' ')}</p>
+          <p className="mute num">{shown.map((s) => { const r = f.sides[s.key]!.record; return r ? `${s.name} live: right ${Math.round(r.hit_pct)}% of ${r.n} days, close inside the range ${Math.round(r.band_pct)}%.` : `${s.name}: no live next-day forecast has been scored yet.` }).join(' ')}</p>
+        </More>
+      </div>
     </Section>
   )
 }

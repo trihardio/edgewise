@@ -157,7 +157,8 @@ Choices made while building the API and the desktop shell, with their reasons:
   response; missing windows are null, not zero.
 - **`/api/agent-map` reuses `build_payload` from `scripts/agent_canvas.py`**, so the canvas and the Desk map cannot drift.
 - **The Mac app asks for port 47615 every launch**, because the UI keeps plans and watchlists in browser storage, which is
-  tied to the port. It starts its own backend and kills only the process group it spawned.
+  tied to the port. It starts its own backend and kills only the process group it spawned. *(Superseded 2026-12-09 by
+  D-181: the app runs `make api` on :8000.)*
 - **`make setup` falls back to a uv-managed Python** (`uv python find --system '>=3.11,<3.14'`), because the Mac's
   `python3` is 3.9.6. 3.14 is untested.
 
@@ -4823,3 +4824,114 @@ improve the strategies by a lot ... high rr, small stoploss, better entries". No
   IHSG 5,357.995, −0.97%, the same as the press.
 - **Not done:** older missed days are not backfilled (none are missing since 20 Nov). The Brief still does not say
   when a newer session exists than the one it shows.
+
+## D-179 · IDX and crypto brief backtest: the 08:45 IHSG call reads Asia's opening gaps; a next-day crypto range with no direction call (2026-12-09)
+
+- **Asked:** Rassam, 2026-12-09: "backtest idx and crypto brief using all tools available and all the knowledge and all
+  confluence ... nearly accurate and predicts tomorrow perfectly ... you are allowed to spawn as many subagents."
+- **Answer to "perfectly":** not reachable, and nothing here claims it. Both test periods were already read once (D-072,
+  D-132), so each brief got one pre-registered look at data sources it did not use, chosen on the older design years,
+  with the test read once. Two research agents ran the two tracks; their key figures were rerun from the app's code.
+- **IDX, the saved briefs scored** ([[2026-12-09 IDX brief backtest]]): 13 briefs since 20 Nov, 12 with an outcome. The
+  80% range held 12 of 12. The brief prints no up or down call, so the D-072 model was recomputed for those days: 08:45
+  right 9 of 12, 16:30 right 7 of 12. Too few to judge. Picks in the 7 briefs written before the open: 0 of 33 intraday
+  fired, 3 of 69 swing fired, none closed.
+- **IDX, the model refreshed** to 7 Dec 2026: 08:45 59.1% of 1,671 sessions against 52.2% for always up; 16:30 53.0%,
+  no edge. Same finding as D-072.
+- **IDX, new drivers** (`scripts/research/idx_brief_r11/PREREG.md`). Candidates: the opening gaps of Tokyo, Seoul and
+  Taipei on the morning of the call, S&P futures after the cash close, palm oil, the Bank Indonesia rate, S&P futures in
+  Asian hours, a 09:05 call. Only the Asian opening gap survived design on 2010-2019 and its one test: **61.3% against
+  59.1%** on the same 1,671 sessions (McNemar 131 against 94, p = 0.016). Rerun from `predict.py`: the same, and two
+  placebo versions (yesterday's gap, a shuffled gap) add nothing. On the 396 days the gap and the S&P night pointed
+  opposite ways the IHSG followed the gap 55.8% of the time.
+  **Adopted** as `m_asia_open`, in the 08:45 next-session model only, used once `asia_open_in` is true (opens public by
+  08:20 Jakarta); before that the row is the older model with its own record.
+  **Caveats:** two of four registered gates were read (p times two 0.032, times four 0.065); in 2026 alone it is worse
+  than the old model (58.9% against 60.7%); over the 9 sessions since 26 Nov it was right 5 times against 7; it has no
+  live record. Nothing new survived design at 16:30, so that test was not read.
+- **IDX picks:** the brief's simulator, unchanged, out of sample June 2025 to Dec 2026: intraday −0.33R over 1,841
+  trades, swing −0.34R over 919. It replays the older ranking rules, not the Screener picks the brief shows since D-113.
+- **Crypto, the live log scored** ([[2026-12-09 Crypto brief backtest]]): 944 hourly forecasts over 8 days, 1 to 9 Dec,
+  a falling week. Direction right 44% to 51% by horizon; the 80% bands held 64% to 77%, under the test's 79% to 80%.
+  The daily bull or bear verdict: 10 records, Bitcoin bear 9 days and right 5. Eight days is one sample, not a verdict.
+- **Crypto, next day** (`brief/crypto_daily.py`, `scripts/research/crypto_daily/PREREG.md`): made once after the 00:00
+  UTC close for the candle that closes 24 hours later, from price, flow, funding, premium, open interest, long/short,
+  stablecoin supply, the last US session and the weekday. Designed on 2021-2023; test 2024-01 to 2026-11 read once.
+  **Direction fails every gate**: Bitcoin 50.4% of 1,065 days against 51.4% for the best simple rule (shuffle p 0.48),
+  alts 49.4% against 50.7%. **The 80% ranges pass**: close 79.7% and 79.2%, Bitcoin's high 80.2% and low 78.3%.
+  The brief gains `forecast_daily` and the page a "Next day" panel that shows the ranges and "No measured edge"; it can
+  never show a call while the gate is failed. Logged once a day in `data/crypto-daily-forecasts.csv`. No AI at runtime.
+- **Wired:** `brief.ihsg_call` and `brief.crypto` notes in `config/tools.yaml`, the bias-reader's IHSG paragraph, the
+  call panel's label for the new driver and a note while the Asian opens are not in. `make map` clean.
+- **Data faults found:** Yahoo's daily feed leaves yesterday's Asian closes blank in the Jakarta morning (the morning
+  call then read "no Asian news"; `predict.download` now keeps the evening cache's values). Binance's archive stamps a
+  week of open-interest rows 5 minutes earlier than its API. One "Too many open files" in a saved brief.
+- **Not done / not tested:** a live morning with `asia_open_in` true; coal and nickel; spot ETF flows (no free source
+  with history); the pick simulator on the Screener's own picks; the "US closes" what-if table is hidden once the Asian
+  opens are in. The 2020+ IHSG test and the 2024-2026 crypto test are now spent for these questions.
+- **Checked:** `make test` 1,875 passed; `make check` 0 errors; both panels read in a browser on a scratch build.
+- **Update, 9 Dec 08:29 Jakarta, the first live morning:** after `make ui-build` and `make api-reload` the running API
+  set `asia_open_in` true by itself. Yahoo had no bar at all for 8 Dec on the three markets; the closes came from the
+  evening cache as designed (Nikkei 60,012.3, KOSPI 5,328.4, TAIEX 38,976.8) and the opens of 9 Dec had printed. Gaps:
+  −0.76%, −1.64%, −0.57%, lower than on 94% of test mornings. The 08:45 row moved from 55.2% up (without the opens, at
+  07:18) to 31.2% up, "Bearish", for the session of 9 Dec. Hourly bars give the same sign for all three. One call, not
+  yet scored. The crypto brief remade through the real API carries `forecast_daily`, and neither log gained a
+  duplicate row.
+
+## D-180 · Brief → World week: "This week so far" (2026-12-09)
+
+- **Asked:** Rassam, 2026-12-09: "for world week make option for brief so far (so rn its monday-wed)".
+- **Built:** the week picker lists "This week so far" first (`week.so_far()`, `GET /api/brief/week?sofar=1`). It runs
+  from last Friday's close to each market's newest finished close: sections, cross-market signals and risk gauges on
+  the part week, and last Friday's calls (made for this week) with each one's move so far. Never saved; rebuilt on
+  request, cached 15 minutes. The calls are not remade mid-week: a model fed part of a week was never measured.
+- **Finished bars only.** Yahoo dates futures, the dollar index, currencies and crypto by calendar day, so their newest
+  daily bar is a live price until midnight (seen 8 Dec 18:37 New York: gold's daily close was its 18:00 hourly bar). A
+  bar counts only if its session had closed when the prices were fetched (`week.finished`); the finished week's
+  "So far" column now follows the same rule.
+- **Yahoo's lag for non-US indexes.** Hours after the close the daily bar had an open and no close. The day's last
+  hourly bar fills it for the IHSG and the Hang Seng, where it matched the daily close on all 64 and 62 sessions of
+  September to December 2026. For the other seven indexes it did not (up to 1.3% apart), so they stay a session behind
+  and the page counts them as "not there yet".
+- **Before New York's Monday close and at weekends** there is no part week: the page says so and the picker still works.
+  A reading that needs a market with no close yet says that instead of failing.
+- **Not done:** no `--sofar` flag on `python -m edgewise week`; the World Desk bots read only the finished week.
+- **Checked:** 3 new tests in `tests/test_brief_week.py`; on 9 Dec 06:50 Jakarta the page read 7 Dec to 8 Dec, IHSG −1.1%
+  at 5,352.6, and switched back to the finished week.
+
+## D-181 · One double-click starts Lemma; the Mac app runs `make api` and checks the Claude login (2026-12-09)
+- **Asked (Rassam):** "i wanna update so anyone can launch the app immediately, and when launched it auto 'make api' from
+  their computer and claude login. make no errors no mistakes". Asked which launch: he chose both (a launcher file and the
+  Mac app itself), and "ask, then install" for missing tools.
+- **Built:** `Lemma.command` in the repo folder (logic in `scripts/launch.sh`). Double-clicked, it asks before installing
+  a missing tool (Apple's Command Line Tools through `xcode-select --install`; Python 3.13 through uv's official
+  installer; Claude Code through `curl -fsSL https://claude.ai/install.sh | bash`; Node.js 22.12+ gets its download page,
+  because its installer is a macOS package), runs `claude auth login --claudeai` when `claude auth status` says signed
+  out, runs `make setup`, `make ui-setup` + `make ui-build`, `make desktop-setup` + `make desktop-app` only when each is
+  missing or older than its code, then opens the app. Run again after a `git pull`, it rebuilds only what changed.
+- **The Mac app** (`desktop/main.js`) now runs `make api` on every launch instead of its own uvicorn on :47615. When an
+  API already answers on :8000 (the launchd agent of D-158, a VS Code task), `make api` exits at once, the app uses that
+  API and leaves it running on quit; an API the app started stops with it (the whole process group, killed after 3 s).
+  After the window shows it runs `claude auth status` (with `ANTHROPIC_API_KEY` removed, as bot runs do) and, when Claude
+  Code is missing or signed out, offers "Sign in to Claude", which opens `scripts/claude-login.command` in Terminal. A
+  startup error offers "Run Lemma.command". `make desktop-app` builds for the Mac it runs on (`process.arch`), so Intel
+  Macs work too.
+- **Why `make api` and :8000:** one backend for the app and a browser tab. Before, opening the app beside the launchd
+  agent ran two backends, each with its own background threads (forward bots, briefs, watchers).
+- **Side effect:** the UI keeps plans, drawings and alerts in browser storage per address. What was saved in the Mac app
+  on :47615 (last used 27 Nov) does not show on :8000. This replaces the :47615 line of the desktop-shell decisions above.
+- **Bugs found while testing, fixed:** `app="$(…)"` with `pipefail` ended the launcher when no `.app` was built yet; and
+  with nothing to stop, `app.quit()` right after `will-quit`'s `preventDefault()` was dropped, so the app stayed open on
+  quit (the error dialog's Quit too). It now calls `app.exit(0)` once the backend is stopped.
+- **Checked:** a fresh `git clone` in the scratchpad, with the port changed to 8765 in that copy only (Rassam's :8000 API
+  kept running): the launcher installed `.venv` and built the UI in 93 s, then stopped at the first bug below; after the
+  fix the next run built and opened the app in 9 s; the app's own
+  `make api` answered in 4 s and the page connected; quitting stopped the whole group in about 3.2 s. With an API already
+  up, the app reused it, quit in about 1.2 s and left it running. A second launcher run skipped every finished step and
+  rebuilt the app when `main.js` was newer. `claude auth status` reads: signed in → in, an empty `CLAUDE_CONFIG_DIR` → out,
+  no `claude` on PATH → missing. `launch.sh login` with no Claude Code and the answer "n" installs nothing.
+- **Not checked:** the install branches themselves (this Mac has every tool), `claude auth login` (it would open a sign-in
+  page on Rassam's account), the sign-in dialog on screen (no accessibility access to read windows), an Intel Mac,
+  a zip download (macOS may ask for right-click → Open), and the launcher in this repo (its first run reinstalls the
+  Python packages once into the live `.venv` and rebuilds `desktop/out/Lemma-darwin-arm64`, still the :47615 build).
+  `shellcheck` could not run: downloading it was refused.

@@ -35,4 +35,8 @@ call alone (right 59% of 1,662 sessions since 2020 against 52% for always saying
 more). It works through the opening gap, so it tells you what the open is likely to do, not what to buy at yesterday's
 close. Every other row (anything at 16:30, the session after, the week) is a coin flip: say "no measured bias" for it.
 The model missed the largest falls that began in Jakarta (16 Oct 2026, −11.6%); it is not a crash warning.
+Since 2026-12-09 ([[2026-12-09 IDX brief backtest]]) that row also reads the opening gaps of Tokyo, Seoul and Taipei once
+`asia_open_in` is true (public by 08:20 Jakarta): right 61.3% of 1,671 sessions against 59.1% without them, 72% on the
+23% of days it is 70% sure or more. It was worse than the old model in 2026 alone (58.9% against 60.7%) and has no live
+record yet: quote the row's own `hit`, and while `asia_open_in` is false the row is the older model.
 

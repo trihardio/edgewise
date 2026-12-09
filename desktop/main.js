@@ -1,11 +1,11 @@
-// Electron main process: starts the local backend, shows its web UI in one window.
+// Electron main process: runs `make api` (D-181), shows its web UI in one window, checks the Claude login.
 const { app, BrowserWindow, Menu, dialog, screen, shell } = require('electron');
 const { spawn, execFile } = require('child_process');
 const fs = require('fs');
 const http = require('http');
-const net = require('net');
 const path = require('path');
 const readName = require('./app-name');
+const claudeStatus = require('./claude-login');
 
 const HEALTH_TIMEOUT_MS = 40000;
 
@@ -31,33 +31,26 @@ app.on('second-instance', () => {
   win.focus();
 });
 
-// The UI keeps plans, equity and watchlist additions in browser storage, which is tied to the
-// origin (host + port). So the app asks for the same port every launch and only falls back to a
-// random one when that port is taken; in that run the saved state is not visible.
-const HOME_PORT = 47615;
+// `make api` serves on :8000 and exits at once when an API already answers there (the launchd agent of D-158, or a
+// VS Code task), so the app and a browser tab share one backend. The UI's saved state (plans, drawings, alerts) lives in
+// browser storage per origin: the app's own state from :47615 (before D-181) does not show on :8000.
+const API_PORT = 8000;
 
-function listenOn(port) {
-  return new Promise((resolve, reject) => {
-    const srv = net.createServer();
-    srv.once('error', reject);
-    srv.listen(port, '127.0.0.1', () => {
-      const { port: got } = srv.address();
-      srv.close(() => resolve(got));
+// Finder launches get a minimal PATH; `make api` and the `claude` CLI need the user's. ~/.local/bin is where
+// Anthropic's installer puts `claude` (Lemma.command may have just installed it).
+function loginShellPath() {
+  return new Promise((resolve) => {
+    execFile(process.env.SHELL || '/bin/zsh', ['-ilc', 'echo -n "$PATH"'], { timeout: 5000 }, (err, out) => {
+      const p = (err ? '' : out.split('\n').pop().trim()) || process.env.PATH || '/usr/bin:/bin';
+      resolve(`${p}:${path.join(app.getPath('home'), '.local', 'bin')}`);
     });
   });
 }
 
-function freePort() {
-  return listenOn(HOME_PORT).catch(() => listenOn(0));
-}
-
-// Finder launches get a minimal PATH; the backend needs the user's (for the `claude` CLI).
-function loginShellPath() {
-  return new Promise((resolve) => {
-    execFile(process.env.SHELL || '/bin/zsh', ['-ilc', 'echo -n "$PATH"'], { timeout: 5000 }, (err, out) => {
-      const p = err ? '' : out.split('\n').pop().trim();
-      resolve(p || process.env.PATH || '/usr/bin:/bin');
-    });
+// Lemma.command (or the login part of it) in a Terminal window: it asks before installing anything.
+function openInTerminal(file) {
+  execFile('open', ['-a', 'Terminal', file], (err) => {
+    if (err) dialog.showErrorBox('Terminal did not open.', `Open this file by hand:\n${file}\n\n${err.message}`);
   });
 }
 
@@ -72,11 +65,12 @@ function healthy(port) {
   });
 }
 
-async function waitForBackend(port) {
+// Exit code 0 means `make api` found an API already answering (it may be slow to answer this check), so keep asking.
+async function waitForBackend() {
   const deadline = Date.now() + HEALTH_TIMEOUT_MS;
   while (Date.now() < deadline) {
-    if (child.exitCode !== null || child.signalCode) return 'exited';
-    if (await healthy(port)) return 'ok';
+    if (await healthy(API_PORT)) return 'ok';
+    if (child.signalCode || (child.exitCode !== null && child.exitCode !== 0)) return 'exited';
     await new Promise((r) => setTimeout(r, 250));
   }
   return 'timeout';
@@ -85,17 +79,27 @@ async function waitForBackend(port) {
 async function fail(message, detail) {
   console.error(`${message}\n${detail}`);
   await stopBackend(); // the dialog blocks signal handling, so nothing may be left running behind it
-  await dialog.showMessageBox({ type: 'error', buttons: ['Quit'], message, detail });
+  const launcher = path.join(repoRoot, 'Lemma.command');
+  const canSetUp = fs.existsSync(launcher);
+  const { response } = await dialog.showMessageBox({
+    type: 'error', buttons: canSetUp ? ['Run Lemma.command', 'Quit'] : ['Quit'], defaultId: 0, message,
+    detail: canSetUp ? `${detail}\n\nLemma.command installs what is missing (it asks first) and opens the app again.` : detail,
+  });
+  if (canSetUp && response === 0) openInTerminal(launcher);
   app.quit();
 }
 
+// Stops only a `make api` this app started: when make exited at once, the API belongs to someone else (launchd, VS Code).
+// make dies before its uvicorn, so this waits until the whole process group is gone, and kills it after 3 s.
 function stopBackend() {
   return new Promise((resolve) => {
     if (!child || child.exitCode !== null || child.signalCode) return resolve();
-    const signal = (s) => { try { process.kill(-child.pid, s); } catch { /* group already gone */ } };
-    child.once('exit', resolve);
+    const signal = (s) => { try { process.kill(-child.pid, s); return true; } catch { return false; /* group gone */ } };
+    const started = Date.now();
     signal('SIGTERM');
-    setTimeout(() => signal('SIGKILL'), 3000).unref();
+    const tick = setInterval(() => {
+      if (!signal(0)) { clearInterval(tick); resolve(); } else if (Date.now() - started > 3000) signal('SIGKILL');
+    }, 100);
   });
 }
 
@@ -104,7 +108,9 @@ app.on('will-quit', (e) => {
   if (stopping) return;
   stopping = true;
   e.preventDefault();
-  stopBackend().then(() => app.quit());
+  // exit, not quit: with nothing to stop, a quit right after this preventDefault was dropped and the app stayed open
+  // (2026-12-09). Windows are closed by now, so exit skips nothing.
+  stopBackend().then(() => app.exit(0));
 });
 process.on('SIGTERM', () => app.quit());
 process.on('SIGINT', () => app.quit());
@@ -157,19 +163,32 @@ function openWindow(port) {
   else win.loadFile(path.join(__dirname, 'missing-ui.html'));
 }
 
+// Once the window shows: not signed in (or no claude command) → offer the sign-in, which runs in Terminal.
+async function askClaude(status) {
+  const state = await status;
+  if ((state !== 'out' && state !== 'missing') || !win) return;
+  const { response } = await dialog.showMessageBox(win, {
+    type: 'info', buttons: ['Sign in to Claude', 'Later'], defaultId: 0, cancelId: 1,
+    message: state === 'missing' ? 'Claude Code is not installed.' : 'Claude is not signed in.',
+    detail: 'The bots and the AI news summary run on the claude command, on your Claude subscription. '
+      + (state === 'missing' ? 'Sign in to Claude opens Terminal: it asks before installing Claude Code, then opens the sign-in page.'
+        : 'Sign in to Claude opens Terminal and the sign-in page in your browser.')
+      + ' Everything else works without it.',
+  });
+  if (response === 0) openInTerminal(path.join(repoRoot, 'scripts', 'claude-login.command'));
+}
+
 async function start() {
-  const python = process.env.DESKTOP_PYTHON || path.join(repoRoot, '.venv', 'bin', 'python');
-  const cmd = `  cd "${repoRoot}"\n  make setup`;
-  const fix = `Open Terminal and run:\n\n${cmd}`;
-  if (!fs.existsSync(python)) {
-    return fail('The backend is not installed yet.', `Python was not found at:\n${python}\n\n${fix}`);
+  const where = `Folder:\n${repoRoot}`;
+  if (!fs.existsSync(path.join(repoRoot, '.venv', 'bin', 'python'))) {
+    return fail('The backend is not installed yet.', `The Python environment (.venv) is missing.\n\n${where}`);
   }
 
-  const port = await freePort();
   const PATH = await loginShellPath();
-  child = spawn(python, ['-m', 'uvicorn', 'edgewise.api.app:app', '--host', '127.0.0.1', '--port', String(port)], {
+  const claude = claudeStatus(PATH); // asked while the backend starts
+  child = spawn('make', ['api'], {
     cwd: repoRoot,
-    env: { ...process.env, PATH, PYTHONPATH: path.join(repoRoot, 'src') },
+    env: { ...process.env, PATH },
     detached: true, // own process group, so the whole tree can be killed on quit
     stdio: ['ignore', 'ignore', 'pipe'],
   });
@@ -177,20 +196,21 @@ async function start() {
   child.on('error', (err) => { stderrTail += `\n${err.message}`; });
   const closed = new Promise((resolve) => child.once('close', resolve)); // stdio fully drained
 
-  const state = await waitForBackend(port);
+  const state = await waitForBackend();
   if (state === 'exited') {
     await Promise.race([closed, new Promise((r) => setTimeout(r, 1000))]);
     const how = child.signalCode ? `It was stopped by signal ${child.signalCode}.` : `It exited with code ${child.exitCode}.`;
     const output = stderrTail.trim();
     const detail = child.signalCode && !output
-      ? `${how}\n\nIt printed nothing, so it was stopped from outside, most likely by another copy of the app or a test quitting. Reopening the app should work.\n\nIf it keeps happening, open Terminal and run:\n\n${cmd}`
-      : `${how}\n\nLast backend output:\n${output || '(nothing)'}\n\n${fix}`;
-    return fail('The backend stopped right after starting.', detail);
+      ? `${how}\n\nIt printed nothing, so it was stopped from outside, most likely by another copy of the app or a test quitting. Reopening the app should work.\n\n${where}`
+      : `${how}\n\nLast output of make api:\n${output || '(nothing)'}\n\n${where}`;
+    return fail('make api stopped right after starting.', detail);
   }
   if (state === 'timeout') {
-    return fail(`The backend did not answer within ${HEALTH_TIMEOUT_MS / 1000} seconds.`, `Last backend output:\n${stderrTail.trim() || '(nothing)'}\n\n${fix}`);
+    return fail(`make api did not answer within ${HEALTH_TIMEOUT_MS / 1000} seconds.`, `Last output of make api:\n${stderrTail.trim() || '(nothing)'}\n\n${where}`);
   }
-  openWindow(port);
+  openWindow(API_PORT);
+  win.once('show', () => askClaude(claude));
 }
 
 app.whenReady().then(() => {

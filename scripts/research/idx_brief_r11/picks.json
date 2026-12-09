@@ -1,0 +1,728 @@
+{
+ "data": {
+  "first": "2021-11-23",
+  "last": "2026-12-08",
+  "source": "IDX daily summaries (www.idx.id)",
+  "stocks": 982
+ },
+ "rules": {
+  "picks": {
+   "min_grade": "D",
+   "targets": {
+    "max": 3,
+    "min_gap_pct": 8
+   },
+   "intraday": {
+    "show_max": 6,
+    "min_gain_pct": 3,
+    "min_value": 20000000000,
+    "min_price": 200,
+    "max_days": 1,
+    "max": 5,
+    "score": "weak_close_flow",
+    "stop_atr": 0.75,
+    "target_atr": 1.5
+   },
+   "swing": {
+    "show_max": 5,
+    "min_gain_pct": 10,
+    "min_value": 20000000000,
+    "min_price": 200,
+    "max_days": 10,
+    "max": 3,
+    "score": "priority_flow",
+    "stop_atr": 1.5,
+    "target_atr": 3.0
+   },
+   "bagger": {
+    "show_max": 3,
+    "min_gain_pct": 100,
+    "min_value": 10000000000,
+    "min_price": 100,
+    "max_days": 250
+   }
+  },
+  "in_sample": [
+   "2022-06-01",
+   "2025-05-31"
+  ],
+  "out_of_sample_from": "2025-06-01",
+  "costs": {
+   "buy_pct": 0.15,
+   "sell_pct": 0.25,
+   "slippage_ticks": 1
+  }
+ },
+ "in_sample": {
+  "from": "2022-06-01",
+  "to": "2025-05-31",
+  "sessions": 718,
+  "direction": {
+   "up_rate": 0.532033426183844,
+   "always_up_accuracy": 0.532033426183844,
+   "follow_us_night": {
+    "sessions": 515,
+    "accuracy": 0.574757281553398
+   },
+   "median_abs_move_pct": 0.48318794907029616
+  },
+  "range": {
+   "50": {
+    "target": 0.5,
+    "sessions": 703,
+    "low_held": 0.7453769559032717,
+    "high_held": 0.7539118065433855,
+    "both_held": 0.5021337126600285
+   },
+   "80": {
+    "target": 0.8,
+    "sessions": 703,
+    "low_held": 0.8933143669985776,
+    "high_held": 0.8947368421052632,
+    "both_held": 0.7880512091038406
+   }
+  },
+  "picks": {
+   "intraday": {
+    "base": {
+     "listed": 3590,
+     "trades": 3515,
+     "unfilled": 75,
+     "win_rate": 0.24722617354196302,
+     "avg_ret_pct": -1.4644286168605583,
+     "median_ret_pct": -1.4999600047442718,
+     "expectancy_r": -0.46735573066191666,
+     "profit_factor": 0.21992125798522957,
+     "max_drawdown_pct": 99.99999368640093,
+     "median_days": 1.0,
+     "exits": {
+      "time": 0.6654338549075391,
+      "stop": 0.29871977240398295,
+      "target": 0.03584637268847795
+     },
+     "by_year": {
+      "2022": {
+       "trades": 742,
+       "win_rate": 0.24932614555256064,
+       "expectancy_r": -0.46795800237602947
+      },
+      "2023": {
+       "trades": 1153,
+       "win_rate": 0.2419774501300954,
+       "expectancy_r": -0.47143591503825494
+      },
+      "2024": {
+       "trades": 1166,
+       "win_rate": 0.2332761578044597,
+       "expectancy_r": -0.5003661293773704
+      },
+      "2025": {
+       "trades": 454,
+       "win_rate": 0.29295154185022027,
+       "expectancy_r": -0.3712291599570515
+      }
+     },
+     "mc_dd95_pct": 99.99999680343726
+    },
+    "fees_only": {
+     "listed": 3590,
+     "trades": 3515,
+     "unfilled": 75,
+     "win_rate": 0.37923186344238974,
+     "avg_ret_pct": -0.6358467480116272,
+     "median_ret_pct": -0.6715336830819374,
+     "expectancy_r": -0.24387624689507917,
+     "profit_factor": 0.48687770667846514,
+     "max_drawdown_pct": 99.98410107433624,
+     "median_days": 1.0,
+     "exits": {
+      "time": 0.6654338549075391,
+      "stop": 0.29871977240398295,
+      "target": 0.03584637268847795
+     },
+     "by_year": {
+      "2022": {
+       "trades": 742,
+       "win_rate": 0.37331536388140163,
+       "expectancy_r": -0.2449147507434918
+      },
+      "2023": {
+       "trades": 1153,
+       "win_rate": 0.38074588031222895,
+       "expectancy_r": -0.23833748122868806
+      },
+      "2024": {
+       "trades": 1166,
+       "win_rate": 0.3730703259005146,
+       "expectancy_r": -0.26920543700383687
+      },
+      "2025": {
+       "trades": 454,
+       "win_rate": 0.4008810572687225,
+       "expectancy_r": -0.1911929678003993
+      }
+     },
+     "mc_dd95_pct": 99.99261632144871
+    },
+    "double": {
+     "listed": 3590,
+     "trades": 3515,
+     "unfilled": 75,
+     "win_rate": 0.13314366998577526,
+     "avg_ret_pct": -2.675375785417851,
+     "median_ret_pct": -2.717653491139471,
+     "expectancy_r": -0.7491896346451205,
+     "profit_factor": 0.08262913118288145,
+     "max_drawdown_pct": 99.99999999969904,
+     "median_days": 1.0,
+     "exits": {
+      "time": 0.6654338549075391,
+      "stop": 0.29871977240398295,
+      "target": 0.03584637268847795
+     },
+     "by_year": {
+      "2022": {
+       "trades": 742,
+       "win_rate": 0.1293800539083558,
+       "expectancy_r": -0.7546373964205922
+      },
+      "2023": {
+       "trades": 1153,
+       "win_rate": 0.13096270598438856,
+       "expectancy_r": -0.7566431815906789
+      },
+      "2024": {
+       "trades": 1166,
+       "win_rate": 0.12006861063464837,
+       "expectancy_r": -0.7914252272286868
+      },
+      "2025": {
+       "trades": 454,
+       "win_rate": 0.17841409691629956,
+       "expectancy_r": -0.6128837319621527
+      }
+     },
+     "mc_dd95_pct": 99.99999999984209
+    }
+   },
+   "swing": {
+    "base": {
+     "listed": 2029,
+     "trades": 1984,
+     "unfilled": 45,
+     "win_rate": 0.3094758064516129,
+     "avg_ret_pct": -1.5977333512976084,
+     "median_ret_pct": -3.45263692926972,
+     "expectancy_r": -0.39547262545684736,
+     "profit_factor": 0.447365009225385,
+     "max_drawdown_pct": 99.96631096883,
+     "median_days": 7.0,
+     "exits": {
+      "stop": 0.5307459677419355,
+      "time": 0.3311491935483871,
+      "target": 0.1381048387096774
+     },
+     "by_year": {
+      "2022": {
+       "trades": 453,
+       "win_rate": 0.3068432671081678,
+       "expectancy_r": -0.38080513440404373
+      },
+      "2023": {
+       "trades": 682,
+       "win_rate": 0.2961876832844575,
+       "expectancy_r": -0.4220065793161013
+      },
+      "2024": {
+       "trades": 676,
+       "win_rate": 0.3269230769230769,
+       "expectancy_r": -0.3720421092672693
+      },
+      "2025": {
+       "trades": 173,
+       "win_rate": 0.30057803468208094,
+       "expectancy_r": -0.42083242811039384
+      }
+     },
+     "mc_dd95_pct": 99.98443601843357
+    },
+    "fees_only": {
+     "listed": 2029,
+     "trades": 1984,
+     "unfilled": 45,
+     "win_rate": 0.3472782258064516,
+     "avg_ret_pct": -0.9218496169782592,
+     "median_ret_pct": -2.847163680708448,
+     "expectancy_r": -0.2526545310241924,
+     "profit_factor": 0.6131091444533778,
+     "max_drawdown_pct": 99.4644992089113,
+     "median_days": 7.0,
+     "exits": {
+      "stop": 0.5307459677419355,
+      "time": 0.3311491935483871,
+      "target": 0.1381048387096774
+     },
+     "by_year": {
+      "2022": {
+       "trades": 453,
+       "win_rate": 0.3576158940397351,
+       "expectancy_r": -0.23769800116788983
+      },
+      "2023": {
+       "trades": 682,
+       "win_rate": 0.32697947214076245,
+       "expectancy_r": -0.26725780345852895
+      },
+      "2024": {
+       "trades": 676,
+       "win_rate": 0.36538461538461536,
+       "expectancy_r": -0.22884039023815403
+      },
+      "2025": {
+       "trades": 173,
+       "win_rate": 0.32947976878612717,
+       "expectancy_r": -0.3273032905389292
+      }
+     },
+     "mc_dd95_pct": 99.75522925952177
+    },
+    "double": {
+     "listed": 2029,
+     "trades": 1984,
+     "unfilled": 45,
+     "win_rate": 0.2620967741935484,
+     "avg_ret_pct": -2.658643906741307,
+     "median_ret_pct": -4.351157391810872,
+     "expectancy_r": -0.6069878567037797,
+     "profit_factor": 0.2778039053693811,
+     "max_drawdown_pct": 99.99948683056337,
+     "median_days": 7.0,
+     "exits": {
+      "stop": 0.5307459677419355,
+      "time": 0.3311491935483871,
+      "target": 0.1381048387096774
+     },
+     "by_year": {
+      "2022": {
+       "trades": 453,
+       "win_rate": 0.271523178807947,
+       "expectancy_r": -0.6007969122601222
+      },
+      "2023": {
+       "trades": 682,
+       "win_rate": 0.23900293255131966,
+       "expectancy_r": -0.6418637578125341
+      },
+      "2024": {
+       "trades": 676,
+       "win_rate": 0.28106508875739644,
+       "expectancy_r": -0.5843841407174837
+      },
+      "2025": {
+       "trades": 173,
+       "win_rate": 0.2543352601156069,
+       "expectancy_r": -0.5740355173022915
+      }
+     },
+     "mc_dd95_pct": 99.99975539972516
+    }
+   }
+  },
+  "tiers": {
+   "defensive": {
+    "fwd5": {
+     "mean_pct": -0.3574889193295323,
+     "down_rate": 0.5135313843102064,
+     "stock_days": 42346
+    },
+    "fwd10": {
+     "mean_pct": -0.6032517213579968,
+     "down_rate": 0.5378784300760402,
+     "stock_days": 42346
+    }
+   },
+   "priority": {
+    "fwd5": {
+     "mean_pct": -0.30508263116506873,
+     "down_rate": 0.5174708818635607,
+     "stock_days": 8414
+    },
+    "fwd10": {
+     "mean_pct": -0.7132671231656067,
+     "down_rate": 0.5461136201568814,
+     "stock_days": 8414
+    }
+   },
+   "speculative": {
+    "fwd5": {
+     "mean_pct": -0.20372005268366392,
+     "down_rate": 0.5210098715820739,
+     "stock_days": 11447
+    },
+    "fwd10": {
+     "mean_pct": -0.5303447926660315,
+     "down_rate": 0.544160041932384,
+     "stock_days": 11447
+    }
+   },
+   "wait": {
+    "fwd5": {
+     "mean_pct": -0.13531280829842662,
+     "down_rate": 0.5059211042271194,
+     "stock_days": 12751
+    },
+    "fwd10": {
+     "mean_pct": -0.1560257968336954,
+     "down_rate": 0.5179985883460121,
+     "stock_days": 12751
+    }
+   }
+  }
+ },
+ "out_of_sample": {
+  "from": "2025-06-01",
+  "to": "2026-12-08",
+  "sessions": 369,
+  "direction": {
+   "up_rate": 0.4905149051490515,
+   "always_up_accuracy": 0.5094850948509485,
+   "follow_us_night": {
+    "sessions": 266,
+    "accuracy": 0.6127819548872181
+   },
+   "median_abs_move_pct": 0.7780424836916433
+  },
+  "range": {
+   "50": {
+    "target": 0.5,
+    "sessions": 369,
+    "low_held": 0.7560975609756098,
+    "high_held": 0.7642276422764228,
+    "both_held": 0.5257452574525745
+   },
+   "80": {
+    "target": 0.8,
+    "sessions": 369,
+    "low_held": 0.9051490514905149,
+    "high_held": 0.924119241192412,
+    "both_held": 0.8292682926829268
+   }
+  },
+  "picks": {
+   "intraday": {
+    "base": {
+     "listed": 1845,
+     "trades": 1841,
+     "unfilled": 4,
+     "win_rate": 0.2786529060293319,
+     "avg_ret_pct": -1.3916694588762804,
+     "median_ret_pct": -1.4262111986659165,
+     "expectancy_r": -0.32768344157781504,
+     "profit_factor": 0.3418257637518707,
+     "max_drawdown_pct": 99.77432396055137,
+     "median_days": 1.0,
+     "exits": {
+      "time": 0.7153720803910918,
+      "stop": 0.2390005431830527,
+      "target": 0.045627376425855515
+     },
+     "by_year": {
+      "2025": {
+       "trades": 723,
+       "win_rate": 0.29737206085753803,
+       "expectancy_r": -0.29201203396555975
+      },
+      "2026": {
+       "trades": 1118,
+       "win_rate": 0.26654740608228983,
+       "expectancy_r": -0.35075180267232364
+      }
+     },
+     "mc_dd95_pct": 99.86579546113647
+    },
+    "fees_only": {
+     "listed": 1845,
+     "trades": 1841,
+     "unfilled": 4,
+     "win_rate": 0.3862031504617056,
+     "avg_ret_pct": -0.5894426556879703,
+     "median_ret_pct": -0.6642961090279509,
+     "expectancy_r": -0.15454043326025965,
+     "profit_factor": 0.6187500786505614,
+     "max_drawdown_pct": 94.55138797540981,
+     "median_days": 1.0,
+     "exits": {
+      "time": 0.7153720803910918,
+      "stop": 0.2390005431830527,
+      "target": 0.045627376425855515
+     },
+     "by_year": {
+      "2025": {
+       "trades": 723,
+       "win_rate": 0.3900414937759336,
+       "expectancy_r": -0.11657226411155185
+      },
+      "2026": {
+       "trades": 1118,
+       "win_rate": 0.38372093023255816,
+       "expectancy_r": -0.17909408826429885
+      }
+     },
+     "mc_dd95_pct": 96.97453193914178
+    },
+    "double": {
+     "listed": 1845,
+     "trades": 1841,
+     "unfilled": 4,
+     "win_rate": 0.17381857686040195,
+     "avg_ret_pct": -2.5767818878971784,
+     "median_ret_pct": -2.6154520731000663,
+     "expectancy_r": -0.5611540735591943,
+     "profit_factor": 0.15822370478146164,
+     "max_drawdown_pct": 99.99697550097024,
+     "median_days": 1.0,
+     "exits": {
+      "time": 0.7153720803910918,
+      "stop": 0.2390005431830527,
+      "target": 0.045627376425855515
+     },
+     "by_year": {
+      "2025": {
+       "trades": 723,
+       "win_rate": 0.18810511756569848,
+       "expectancy_r": -0.5306556952620333
+      },
+      "2026": {
+       "trades": 1118,
+       "win_rate": 0.16457960644007155,
+       "expectancy_r": -0.5808770856422422
+      }
+     },
+     "mc_dd95_pct": 99.99816283591521
+    }
+   },
+   "swing": {
+    "base": {
+     "listed": 919,
+     "trades": 919,
+     "unfilled": 0,
+     "win_rate": 0.3471164309031556,
+     "avg_ret_pct": -1.5980290749604573,
+     "median_ret_pct": -3.8260270145240804,
+     "expectancy_r": -0.3358608748178,
+     "profit_factor": 0.5391398910360733,
+     "max_drawdown_pct": 95.93070963908097,
+     "median_days": 6.0,
+     "exits": {
+      "stop": 0.5244831338411317,
+      "time": 0.3068552774755169,
+      "target": 0.16866158868335146
+     },
+     "by_year": {
+      "2025": {
+       "trades": 402,
+       "win_rate": 0.3880597014925373,
+       "expectancy_r": -0.18592449826690918
+      },
+      "2026": {
+       "trades": 517,
+       "win_rate": 0.3152804642166344,
+       "expectancy_r": -0.45244583298696456
+      }
+     },
+     "mc_dd95_pct": 97.71811887638911
+    },
+    "fees_only": {
+     "listed": 919,
+     "trades": 919,
+     "unfilled": 0,
+     "win_rate": 0.36670293797606096,
+     "avg_ret_pct": -1.0235448187894496,
+     "median_ret_pct": -3.245132301547682,
+     "expectancy_r": -0.2295734926041743,
+     "profit_factor": 0.6669341328351427,
+     "max_drawdown_pct": 89.76795607224929,
+     "median_days": 6.0,
+     "exits": {
+      "stop": 0.5244831338411317,
+      "time": 0.3068552774755169,
+      "target": 0.16866158868335146
+     },
+     "by_year": {
+      "2025": {
+       "trades": 402,
+       "win_rate": 0.40298507462686567,
+       "expectancy_r": -0.07521341939397204
+      },
+      "2026": {
+       "trades": 517,
+       "win_rate": 0.33849129593810445,
+       "expectancy_r": -0.3495981530113335
+      }
+     },
+     "mc_dd95_pct": 94.28063601774227
+    },
+    "double": {
+     "listed": 919,
+     "trades": 919,
+     "unfilled": 0,
+     "win_rate": 0.3068552774755169,
+     "avg_ret_pct": -2.559388442406721,
+     "median_ret_pct": -4.691367467623875,
+     "expectancy_r": -0.5104985755171021,
+     "profit_factor": 0.37826683939021066,
+     "max_drawdown_pct": 99.16272382052762,
+     "median_days": 6.0,
+     "exits": {
+      "stop": 0.5244831338411317,
+      "time": 0.3068552774755169,
+      "target": 0.16866158868335146
+     },
+     "by_year": {
+      "2025": {
+       "trades": 402,
+       "win_rate": 0.3482587064676617,
+       "expectancy_r": -0.3698180458523642
+      },
+      "2026": {
+       "trades": 517,
+       "win_rate": 0.2746615087040619,
+       "expectancy_r": -0.6198865308850413
+      }
+     },
+     "mc_dd95_pct": 99.51884347598198
+    }
+   }
+  },
+  "tiers": {
+   "defensive": {
+    "fwd5": {
+     "mean_pct": -0.5200046134170629,
+     "down_rate": 0.5222918201915991,
+     "stock_days": 27140
+    },
+    "fwd10": {
+     "mean_pct": -0.9660613084352457,
+     "down_rate": 0.5400683913172762,
+     "stock_days": 26904
+    }
+   },
+   "priority": {
+    "fwd5": {
+     "mean_pct": -0.21862168792491357,
+     "down_rate": 0.5225130890052356,
+     "stock_days": 2865
+    },
+    "fwd10": {
+     "mean_pct": -0.27998347151332803,
+     "down_rate": 0.5440340909090909,
+     "stock_days": 2816
+    }
+   },
+   "speculative": {
+    "fwd5": {
+     "mean_pct": 0.3190812439840659,
+     "down_rate": 0.5270790174607872,
+     "stock_days": 10137
+    },
+    "fwd10": {
+     "mean_pct": 0.22240071695533853,
+     "down_rate": 0.5483197454762379,
+     "stock_days": 10058
+    }
+   },
+   "wait": {
+    "fwd5": {
+     "mean_pct": 0.015454276894648379,
+     "down_rate": 0.5173416004650262,
+     "stock_days": 5161
+    },
+    "fwd10": {
+     "mean_pct": 0.25272960408533457,
+     "down_rate": 0.537661828167909,
+     "stock_days": 5098
+    }
+   }
+  }
+ },
+ "gates": {
+  "intraday": {
+   "min_trades": {
+    "value": 1841,
+    "threshold": 100,
+    "pass": true
+   },
+   "min_profit_factor": {
+    "value": 0.3418257637518707,
+    "threshold": 1.3,
+    "pass": false
+   },
+   "max_drawdown_pct": {
+    "value": 99.77432396055137,
+    "threshold": 25,
+    "pass": false
+   },
+   "min_expectancy_r": {
+    "value": -0.32768344157781504,
+    "threshold": 0.15,
+    "pass": false
+   },
+   "min_oos_to_is_ratio": {
+    "value": null,
+    "threshold": 0.5,
+    "pass": false
+   },
+   "must_survive_2x_costs": {
+    "value": -0.5611540735591943,
+    "threshold": "> 0",
+    "pass": false
+   },
+   "monte_carlo_dd95_max_pct": {
+    "value": 99.86579546113647,
+    "threshold": 35,
+    "pass": false
+   }
+  },
+  "swing": {
+   "min_trades": {
+    "value": 919,
+    "threshold": 100,
+    "pass": true
+   },
+   "min_profit_factor": {
+    "value": 0.5391398910360733,
+    "threshold": 1.3,
+    "pass": false
+   },
+   "max_drawdown_pct": {
+    "value": 95.93070963908097,
+    "threshold": 25,
+    "pass": false
+   },
+   "min_expectancy_r": {
+    "value": -0.3358608748178,
+    "threshold": 0.15,
+    "pass": false
+   },
+   "min_oos_to_is_ratio": {
+    "value": null,
+    "threshold": 0.5,
+    "pass": false
+   },
+   "must_survive_2x_costs": {
+    "value": -0.5104985755171021,
+    "threshold": "> 0",
+    "pass": false
+   },
+   "monte_carlo_dd95_max_pct": {
+    "value": 97.71811887638911,
+    "threshold": 35,
+    "pass": false
+   }
+  }
+ },
+ "gates_passed_by_kind": {
+  "intraday": false,
+  "swing": false
+ }
+}

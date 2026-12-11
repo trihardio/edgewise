@@ -397,7 +397,11 @@ def _pdf_doc(f: _Fetcher, url: str, title: str, source: str, until: float) -> di
 
     keep = CACHE / "pdf" / (hashlib.sha1(url.encode()).hexdigest() + ".json")  # sha1 names the file; it guards nothing
     if keep.exists() and time.time() - keep.stat().st_mtime < PDF_TTL:
-        return json.loads(keep.read_text(encoding="utf-8"))
+        try:
+            if isinstance(kept := json.loads(keep.read_text(encoding="utf-8")), dict):
+                return kept
+        except ValueError:
+            pass  # a damaged file (an old build left `null`): read the PDF again and overwrite it
     lines, pages, n = _pdf_lines(f.pdf(url, until))
     if not lines:
         doc: dict[str, Any] = {"url": url, "source": source, "error": f"{n} page{'' if n == 1 else 's'} with no text layer (scanned images): not read"}

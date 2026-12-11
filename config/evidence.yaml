@@ -249,3 +249,7 @@ evidence:
      quote: "Not tested against later returns here (no point-in-time fundamentals in free data)."}
   - {note: "Gordon Growth Valuation", market: idx, verdict: untested,
      quote: "a checklist from one report (WIFI), not measured on returns"}
+  - {note: "Triple Barrier and Meta-Labeling", market: idx, verdict: fails,
+     quote: "On IDX the meta-model failed its pre-registered rule: +0.065R a trade and +3.8 win-rate points, but 30% less total R and a bootstrap interval that includes zero."}
+  - {note: "Earnings Surprise and Drift", market: idx, verdict: mixed,
+     quote: "On IDX the announcement-return drift beat its control out of sample but stayed below the gates: +0.148R a trade and profit factor 1.23 on 535 held-out trades, +0.081R with one tick of slippage."}

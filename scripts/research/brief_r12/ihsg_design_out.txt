@@ -1,0 +1,8 @@
+evening rupiah_ecb   n=2389  Brier 0.24726 -> 0.24715 (-0.00011)  hit 0.5504 -> 0.5467  admitted True
+evening nickel_coal  n=2389  Brier 0.24726 -> 0.24702 (-0.00024)  hit 0.5504 -> 0.5492  admitted True
+evening bagged       n=2389  Brier 0.24726 -> 0.24724 (-0.00002)  hit 0.5504 -> 0.5500  admitted True
+evening regime       n=2389  Brier 0.24726 -> 0.24719 (-0.00007)  hit 0.5504 -> 0.5488  admitted True
+morning rupiah_ecb   n=2389  Brier 0.21790 -> 0.21790 (-0.00000)  hit 0.6480 -> 0.6450  admitted True
+morning nickel_coal  n=2389  Brier 0.21790 -> 0.21832 (+0.00042)  hit 0.6480 -> 0.6459  admitted False
+morning bagged       n=2389  Brier 0.21790 -> 0.22008 (+0.00218)  hit 0.6480 -> 0.6438  admitted False
+morning regime       n=2389  Brier 0.21790 -> 0.21848 (+0.00059)  hit 0.6480 -> 0.6409  admitted False

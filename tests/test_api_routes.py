@@ -237,7 +237,7 @@ def test_backtest_roundtrip(client, sandbox):
     assert set(full["stats"]) == {"all", "is", "oos", "x2"}
     assert {"threshold", "value", "pass"} == set(full["gates"]["min_trades"])
     assert full["oos_frac"] == 0.3 and isinstance(full["cut"], int)
-    assert set(full["costs"]) == {"buy_fee_pct", "sell_fee_pct", "slippage_bps", "lot_size", "funding_pct_8h"}
+    assert set(full["costs"]) == {"buy_fee_pct", "sell_fee_pct", "slippage_bps", "lot_size", "funding_pct_8h", "slippage_ticks"}
     eq = full["equity"]
     assert 0 < len(eq) <= 1500 and eq[0].keys() == {"t", "v"}
     assert [p["t"] for p in eq] == sorted(p["t"] for p in eq)

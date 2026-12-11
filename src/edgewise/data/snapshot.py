@@ -46,16 +46,27 @@ def _on_grid(p: float, bands: list[dict[str, Any]], down: bool) -> float:
     return (math.floor(q) if down else math.ceil(q)) * t
 
 
+def active_auto_rejection(ar: dict[str, Any], today: str | None = None) -> dict[str, Any]:
+    """The ARA/ARB rule set in force on `today` (ISO date): `ar` itself, or `ar["next"]` from its `valid_from`.
+    shortcut: the date is UTC, so on the eve of a switch date "next session" limits still use the old set."""
+    today = today or datetime.now(UTC).date().isoformat()
+    nxt = ar.get("next")
+    cur = nxt if nxt and today >= str(nxt["valid_from"]) else ar
+    return {"bands": cur["bands"], "valid_until": str(cur.get("valid_until") or ""),
+            "provisional": bool(cur.get("provisional"))}
+
+
 def idx_limits(ref: float, idx_cfg: dict[str, Any], today: str | None = None) -> dict[str, Any]:
     """ARA / ARB for a session whose reference price (previous close) is `ref`."""
-    ar, ticks = idx_cfg["auto_rejection"], idx_cfg["tick_size_bands"]
+    today = today or datetime.now(UTC).date().isoformat()
+    ar, ticks = active_auto_rejection(idx_cfg["auto_rejection"], today), idx_cfg["tick_size_bands"]
     band = next(b for b in ar["bands"] if b["max"] is None or ref <= b["max"])
     ara = ref * (1 + band["ara_pct"] / 100) if "ara_pct" in band else ref + band["ara_rp"]
     arb = ref * (1 - band["arb_pct"] / 100) if "arb_pct" in band else ref - band["arb_rp"]
-    valid = str(ar["valid_until"])  # YAML reads it as a date
+    valid = ar["valid_until"]  # "" = no end date announced
     return {"ref": ref, "ara": _on_grid(ara, ticks, down=True), "arb": max(1.0, _on_grid(arb, ticks, down=False)),
-            "tick": idx_tick(ref, ticks), "valid_until": valid,
-            "stale": (today or datetime.now(UTC).date().isoformat()) > valid}
+            "tick": idx_tick(ref, ticks), "valid_until": valid, "provisional": ar["provisional"],
+            "stale": bool(valid) and today > valid}
 
 
 # ── levels ───────────────────────────────────────────────────

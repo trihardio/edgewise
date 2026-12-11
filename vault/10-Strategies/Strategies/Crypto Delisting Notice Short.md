@@ -8,7 +8,7 @@ timeframe: 1h
 yaml: strategies/crypto-delisting-notice-short.yaml
 tags: [strategy, short, crypto, delisting, event]
 source: claude
-updated: 2026-12-07
+updated: 2026-12-10
 ---
 # Crypto Delisting Notice Short
 
@@ -89,4 +89,13 @@ On the 182 held-out trades no pre-declared size keeps the 95th-percentile drawdo
 16.3%. Halving the edge by shrinking only the winners keeps 0.5% at 24.3%, so the cut may be too cautious. Cutting to
 0.25% until this forward test passes is an open call on the [[Dev Board]]; nothing was changed. No trade has come from
 this strategy yet (ledger read 2026-12-08). Source: [[2026-12-08 Crypto strategies round 11]], section 5.
+
+### Bybit and OKX notices, measured 2026-12-10 (round 12)
+The Dev Board option "use other exchanges' notices to speed the test" was run: this file's rule, unchanged, on every
+Bybit (2022-08 to 2026-12-09) and OKX (2024-01 to 2026-12-09) coin delisting notice their public APIs return, shorting
+the Binance perp. 159 independent trades (no Binance notice within 7 days) on 85 days: +0.41R (2x +0.16R), win 35.8%
+against 26.8% break-even, profit factor 1.53, day t 1.47, -0.10R without the best 5 days. It **fails** the rule written
+before the look (t 2.5). 2025 made +0.80R on 90 trades; 2026 lost -0.25R on 53. OKX notices +0.72R, Bybit notices
++0.06R. These events do not shorten the Binance forward test, and their 2026 is a warning. Source:
+[[2026-12-10 Crypto strategies round 12]], section 5; [[2026-12-10 Crypto round 12 design and holdout]].
 

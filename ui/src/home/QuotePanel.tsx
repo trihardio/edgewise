@@ -64,6 +64,7 @@ function Limits({ s, l, today }: { s: Snapshot; l: IdxLimits; today: boolean }) 
           ARB <b className="num dn">{fmtPrice(s.symbol, l.arb)}</b> <small className="num">{fmtPct(pct(l.arb - s.last, s.last))}</small>
         </span>
         <span title="Fraksi harga: the price step at the reference price">Tick <b className="num">{fmtNum(l.tick, 0)}</b></span>
+        {l.provisional && <span className="qp-prov" title="These limits are provisional: BEI has not confirmed this rule set yet. Check the exchange's notice before relying on them.">provisional</span>}
       </div>
       {l.stale && <p className="qp-warn">These BEI bands were set to expire on {l.valid_until}. Update them in config/markets.yaml.</p>}
     </div>

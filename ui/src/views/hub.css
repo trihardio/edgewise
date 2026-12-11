@@ -9,7 +9,7 @@
 .hub-title h1 { font-size: 34px; line-height: 1.1; font-weight: 600; letter-spacing: -0.03em; }
 .hub-title p { margin-top: 8px; max-width: 34ch; color: var(--mute); line-height: 1.45; }
 
-.hub-tiles { pointer-events: auto; display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); gap: 16px 14px; padding-bottom: 18px; }
+.hub-tiles { pointer-events: auto; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px 14px; padding-bottom: 18px; }
 .hub-tile {
   display: grid; gap: 2px; align-content: start; min-width: 0; padding-top: 10px; text-align: left;
   border-top: 1px solid var(--line-strong); color: var(--mute);
@@ -34,4 +34,5 @@
 .hub-tile[data-busy] .hub-viz { border-radius: 2px; background: var(--hover); opacity: 0.6; animation: pulse 1.4s ease-in-out infinite; }
 .hub-tile:not([data-busy]) > b, .hub-tile:not([data-busy]) > small, .hub-tile:not([data-busy]) .hub-viz { animation: fade-in var(--dur-pane) var(--ease); }
 
-@media (max-width: 1420px) { .hub-tiles { grid-template-columns: repeat(6, minmax(0, 1fr)); } .hub-tile:last-child { grid-column: span 2; } .hub-title h1 { font-size: 28px; } } /* eleven tiles in six columns: the last takes the spare cell */
+@media (min-width: 1600px) { .hub-tiles { grid-template-columns: repeat(12, minmax(0, 1fr)); } } /* twelve screens (NAV): one row where each tile keeps about 115px, else two rows of six. Eleven columns left Atlas alone on a second row */
+@media (max-width: 1420px) { .hub-title h1 { font-size: 28px; } }

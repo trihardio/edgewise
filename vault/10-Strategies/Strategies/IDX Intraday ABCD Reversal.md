@@ -7,7 +7,7 @@ timeframe: 1h
 yaml: strategies/idx-intraday-abcd-reversal-v3.yaml
 tags: [strategy, intraday, idx, harmonic, abcd]
 source: claude
-updated: 2026-11-26
+updated: 2026-12-11
 ---
 # IDX Intraday ABCD Reversal
 
@@ -92,3 +92,11 @@ What we learned (v3):
 ## Concepts used (linked 2026-12-05)
 From the rules' DSL calls, joined to the concept library (`config/concepts.yaml`, `python -m edgewise concepts`).
 - `strategies/idx-intraday-abcd-reversal-v3.yaml`: [[Time-Series Momentum]] · [[Volatility Estimators]] · [[Market Breadth]]
+
+## Round 13 (2026-12-11): replay on bars it was never tuned on (D-186)
+`strategies/idx-intraday-abcd-reversal-v3.yaml`, unchanged, on IDX hourly bars 2020-04-16 to 2023-01-06 (the app's own hourly
+cache starts 2024-12, where this rule was designed), the live scan's top 60 rebuilt for each day, fees plus one tick a
+fill: 25 trades, 16.0% wins against a 15.2% break-even, +0.023R a trade, profit factor 1.06, demo account +0.5%, −0.19R at 2× costs; positive inside the noise of 25 trades: the day-clustered 5th percentile is −0.41R and it is negative without its best 5% of stocks. **It fails**
+the rule set before the run (mean R above 0, day-clustered 5th percentile above 0, profit factor 1.3 or more, positive
+at 2× costs). A limit 0.5 ATR below the signal filled the worse trades (W2). Status not changed: whether the
+hourly strategies stay in the scan is Rassam's call. [[2026-12-11 Strategies round 13]]

@@ -150,7 +150,7 @@ def summarise(res: dict[str, Any], lo: str | None, hi: str | None, risk_pct: flo
         for b in sorted({c[3:] if c.startswith("low") else c[4:] for c in days.columns if c[:3] in ("low", "hig")}):
             lo_ok, hi_ok = days[f"low{b}"].dropna().astype(bool), days[f"high{b}"].dropna().astype(bool)
             both = (days[f"low{b}"].astype("boolean") & days[f"high{b}"].astype("boolean")).dropna()
-            rng[b] = {"target": float(int(b) / 100), "sessions": len(both), "low_held": float(lo_ok.mean()),
+            rng[b] = {"target": float(int(b.split("_")[0]) / 100), "sessions": len(both), "low_held": float(lo_ok.mean()),
                       "high_held": float(hi_ok.mean()), "both_held": float(both.mean())}
         out["range"] = rng
     pk = _period(res["picks"], lo, hi)

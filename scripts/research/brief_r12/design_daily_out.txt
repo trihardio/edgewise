@@ -1,0 +1,7 @@
+daily design base0.0    cover 0.8039  err 4.24pt  worst 10.63pt  width x1.000  iscore 11.2009
+daily design qt  0.01   cover 0.8009  err 3.08pt  worst 6.87pt  width x0.997  iscore 11.2200
+daily design qt  0.03   cover 0.7995  err 2.20pt  worst 4.73pt  width x1.007  iscore 11.2741
+daily design qt  0.1    cover 0.8000  err 1.08pt  worst 2.53pt  width x1.049  iscore 11.4747
+daily design aci 0.005  cover 0.7984  err 3.86pt  worst 8.56pt  width x1.002  iscore 11.2403
+daily design aci 0.02   cover 0.7982  err 2.56pt  worst 5.69pt  width x1.009  iscore 11.2849
+daily choice: qt:0.1

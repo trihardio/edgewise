@@ -7,6 +7,7 @@ import { api, useQuery, type Query, type BriefCall, type BriefSimulation, type C
 import { Info, More, Notice, Skeleton, usePresence } from '../components/ui'
 import { fmtNum } from '../lib/format'
 import { pct, rate, shortDate } from './fmt'
+import { ModelScore } from './ModelScore'
 import { Chip, Section, Tile } from './parts'
 
 const HORIZON = { next: 'Next session', after: 'The session after', week: 'Next 5 sessions' } as const
@@ -183,6 +184,10 @@ function Body({ c }: { c: BriefCall }) {
             <Read r={h.evening} label="Out-of-sample" /><Read r={h.morning} label="Out-of-sample" /></tr>))}</tbody>
       </table>
       </div>
+      <div className="ms-pair">
+        <ModelScore title="08:45 next-session call" t={next.morning.tournament} />
+        <ModelScore title="16:30 next-session call" t={next.evening.tournament} />
+      </div>
       {next.if_night && (
         <div className="bf-night selectable" role="group" aria-label="If the US closes">
           <b className="bf-night-title">If the US closes</b>
@@ -213,7 +218,9 @@ function Body({ c }: { c: BriefCall }) {
           instead of forcing a call.</p>
         <p>Method: one logistic model per horizon, refitted yearly on earlier data only; features and settings were chosen on 2010–2019 and the figures
           above are 2020 onward, read once. The 08:45 call works through the opening gap, so it is knowledge for the open, not a trade from yesterday's close.</p>
-        <p>Not in the model (no free daily data): coal, palm oil, nickel, Bank Indonesia decisions, intraday order flow.</p>
+        <p>Not in the model (no free daily data): coal, palm oil, Bank Indonesia decisions, intraday order flow. Since round 12 a nickel ETC and a
+          coal producer, the ECB's rupiah rate and two new model classes run in shadow beside it and are scored live; one takes over only by the rule
+          shown with the live record. The 08:45 chance is calibrated on 2010–2019 (it read too close to 50%); no call changed side.</p>
       </More>
     </>
   )

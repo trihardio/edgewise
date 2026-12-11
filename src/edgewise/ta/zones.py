@@ -1,4 +1,4 @@
-"""Zone and level detectors: order blocks, supply/demand, support/resistance, SR flips, CISD, breakout retests,
+"""Zone and level detectors: order blocks, breaker blocks, supply/demand, support/resistance, SR flips, CISD, breakout retests,
 swing-leg Fibonacci zones (golden pocket, 0.75), POI and AOI. Vault notes: vault/10-Strategies/Concepts/.
 
 Lookahead rule (same as structure.py): the value at bar t uses bars <= t only. Zones are created at the bar where
@@ -35,6 +35,14 @@ def _series(values: np.ndarray, df: pd.DataFrame) -> pd.Series:
 
 
 # ── order blocks ────────────────────────────────────────────────────────────────────────────────────────────────
+def _ob_candle(o: np.ndarray, c: np.ndarray, t: int, lookback: int, bull: bool) -> int:
+    """Index of the last down-close (bull) or up-close (bear) candle within `lookback` bars before bar t, else -1."""
+    for j in range(t - 1, max(-1, t - 1 - lookback), -1):
+        if (c[j] < o[j]) if bull else (c[j] > o[j]):
+            return j
+    return -1
+
+
 def _ob_scan(df: pd.DataFrame, n: int, lookback: int, max_age: int,
              bull: bool) -> tuple[np.ndarray, tuple[float, float] | None]:
     """The flag per bar, and the (low, high) of the block still valid on the last bar. Bullish OB: the last down-close candle within `lookback` bars before a bullish break of structure (bos_up).
@@ -57,11 +65,8 @@ def _ob_scan(df: pd.DataFrame, n: int, lookback: int, max_age: int,
                     born = -1
                 elif t - born <= max_age and h[t] >= bot and c[t] <= top:
                     out[t] = True
-        if brk[t]:
-            for j in range(t - 1, max(-1, t - 1 - lookback), -1):
-                if (c[j] < o[j]) if bull else (c[j] > o[j]):
-                    top, bot, born = h[j], lo[j], t
-                    break
+        if brk[t] and (j := _ob_candle(o, c, t, lookback, bull)) >= 0:
+            top, bot, born = h[j], lo[j], t
     return out, (float(bot), float(top)) if born >= 0 and len(c) - 1 - born <= max_age else None
 
 
@@ -80,6 +85,46 @@ def in_ob_bull(df: pd.DataFrame, n: int = 3, lookback: int = 10, max_age: int = 
 
 def in_ob_bear(df: pd.DataFrame, n: int = 3, lookback: int = 10, max_age: int = 50) -> pd.Series:
     return _order_block(df, n, lookback, max_age, False)
+
+
+# ── breaker blocks ──────────────────────────────────────────────────────────────────────────────────────────────
+def _breaker_scan(df: pd.DataFrame, n: int, lookback: int, max_age: int, bull: bool) -> np.ndarray:
+    """Bullish breaker: a bearish order block (as `in_ob_bear`: the last up candle within `lookback` bars before a
+    bearish break of structure) that a bar then CLOSES above. The block failed, so its zone flips to support. True on
+    later bars that trade back into the zone from above (low <= top) and close at or above its bottom, until a close
+    below the bottom kills it or `max_age` bars pass. A block still unbroken `max_age` bars after its break is dropped.
+    The flip is known at the closing bar and can only be touched from the next bar on. Mirror for the bearish breaker
+    (a bullish block closed below, retested from below). shortcut: the textbook breaker also asks for a shift in
+    structure after the flip; here the close through the block is the only test."""
+    o, h, lo, c, _ = _arrays(df)
+    brk = (bos_down(df, n) if bull else bos_up(df, n)).to_numpy()  # the block that fails is the opposite side's
+    out = np.zeros(len(c), bool)
+    top = bot = np.nan   # the block that may still fail
+    born = -1
+    ztop = zbot = np.nan  # the flipped zone
+    flipped = -1
+    for t in range(len(c)):
+        if flipped >= 0 and t > flipped:
+            if t - flipped > max_age or (c[t] < zbot if bull else c[t] > ztop):
+                flipped = -1
+            elif lo[t] <= ztop if bull else h[t] >= zbot:
+                out[t] = True
+        if born >= 0 and t > born:
+            if t - born > max_age:
+                born = -1
+            elif c[t] > top if bull else c[t] < bot:
+                ztop, zbot, flipped, born = top, bot, t, -1
+        if brk[t] and (j := _ob_candle(o, c, t, lookback, not bull)) >= 0:
+            top, bot, born = h[j], lo[j], t
+    return out
+
+
+def breaker_bull(df: pd.DataFrame, n: int = 3, lookback: int = 10, max_age: int = 50) -> pd.Series:
+    return _series(_breaker_scan(df, n, lookback, max_age, True), df)
+
+
+def breaker_bear(df: pd.DataFrame, n: int = 3, lookback: int = 10, max_age: int = 50) -> pd.Series:
+    return _series(_breaker_scan(df, n, lookback, max_age, False), df)
 
 
 # ── supply / demand ─────────────────────────────────────────────────────────────────────────────────────────────

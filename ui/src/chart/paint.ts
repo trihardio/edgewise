@@ -29,14 +29,27 @@ export { fitX }
 const fontFor = (size: number, pr?: Props) => `${pr?.italic === true ? 'italic ' : ''}${pr?.bold === true ? 'bold ' : ''}${FONT.replace('12px', `${size}px`)}`
 
 /** `label`, kept on the visible part of [L, R] (see fitX). */
-function labelIn(ctx: Ctx, text: string, col: string, x: number, y: number, size: number, align: CanvasTextAlign, L: number, R: number, W: number, pr?: Props) {
+function labelIn(ctx: Ctx, text: string, col: string, x: number, y: number, size: number, align: CanvasTextAlign, L: number, R: number, W: number, pr?: Props, clear = false) {
   ctx.font = fontFor(size, pr)
-  label(ctx, text, col, fitX(x, align, ctx.measureText(text).width, L, R, W), y, size, align, pr)
+  label(ctx, text, col, fitX(x, align, ctx.measureText(text).width, L, R, W), y, size, align, pr, clear)
 }
 
-function label(ctx: Ctx, text: string, col: string, x: number, y: number, size = 12, align: CanvasTextAlign = 'left', pr?: Props) {
+/** Boxes of the zone and level names placed so far in this paint pass (see `label`'s `clear`). */
+const placed: { x0: number; x1: number; y0: number; y1: number }[] = []
+/** Call at the start of each pass that paints shapes: names are only kept apart from the ones painted before them in the same pass. */
+export const resetLabels = () => { placed.length = 0 }
+
+/** `clear`: when the name would land on one painted before it (a zone's "R x9 flip" and a fib level at the same price), step it up or down
+ * by a line until it is free; the number in the name still says which level it is. Only for names Edgewise adds, never a drawing's own text. */
+function label(ctx: Ctx, text: string, col: string, x: number, y: number, size = 12, align: CanvasTextAlign = 'left', pr?: Props, clear = false) {
   ctx.setLineDash([])
   ctx.font = fontFor(size, pr)
+  if (clear) {
+    const w = ctx.measureText(text).width, h = size + 2, x0 = align === 'right' || align === 'end' ? x - w : align === 'center' ? x - w / 2 : x
+    const free = (yy: number) => !placed.some((r) => x0 < r.x1 && x0 + w > r.x0 && yy - h / 2 < r.y1 && yy + h / 2 > r.y0)
+    y = [0, h, -h, 2 * h, -2 * h].map((d) => y + d).find(free) ?? y
+    placed.push({ x0, x1: x0 + w, y0: y - h / 2, y1: y + h / 2 })
+  }
   ctx.fillStyle = col
   ctx.textAlign = align
   ctx.textBaseline = 'middle'
@@ -170,7 +183,7 @@ export function paintShape(ctx: Ctx, s: ShapeLike, pt: PtFn, W: number, dec: num
       const size = number(pr, ['fontSize', 'fontsize'], 12)
       // Edgewise's zones: named at the pane's right edge, clear of the bars; inside the top when the box is tall enough,
       // else just above it (in a thin gap box the name used to sit on the box's edge line)
-      if (text && pr.textRight === true) labelIn(ctx, text, color(pr, 'textColor', 'textcolor'), Math.min(x1, W) - 6, y1 - y0 >= size + 6 ? y0 + 9 : y0 - size * 0.7 - 2, size, 'right', x0, x1, W)
+      if (text && pr.textRight === true) labelIn(ctx, text, color(pr, 'textColor', 'textcolor'), Math.min(x1, W) - 6, y1 - y0 >= size + 6 ? y0 + 9 : y0 - size * 0.7 - 2, size, 'right', x0, x1, W, undefined, true)
       else if (text) { // TradingView's alignment: Left / Center / Right inside the box; Top above it, Middle in it, Bottom below it
         const L = Math.min(a.x, b.x), R = Math.max(a.x, b.x), h = pr.horzLabelsAlign // the box's own corners, not the pane edge: the text scrolls off with the box, as in TradingView
         const tx = h === 'left' ? L + 6 : h === 'right' ? R - 6 : (L + R) / 2
@@ -198,7 +211,7 @@ export function paintShape(ctx: Ctx, s: ShapeLike, pt: PtFn, W: number, dec: num
           const edge = right ? pr.extendLines === true : pr.extendLinesLeft === true // an extended level's label sits inside the pane edge
           const lx = right ? (edge ? W - 4 : x1 + 4) : edge ? 4 : x0 - 4
           const al: CanvasTextAlign = right ? (edge ? 'right' : 'left') : edge ? 'left' : 'right'
-          label(ctx, t, col, lx, pr.vertLabelsAlign === 'top' ? y - 7 : pr.vertLabelsAlign === 'bottom' ? y + 7 : y, 11, al)
+          label(ctx, t, col, lx, pr.vertLabelsAlign === 'top' ? y - 7 : pr.vertLabelsAlign === 'bottom' ? y + 7 : y, 11, al, undefined, true)
         }
       }
       return
@@ -511,17 +524,17 @@ export function paintShape(ctx: Ctx, s: ShapeLike, pt: PtFn, W: number, dec: num
       }
       if (!c3) return
       const xs = [a.x, b.x, c3.x], x0 = pr.extendLinesLeft === true ? -50 : Math.min(...xs), x1 = pr.extendLines === true ? W + 50 : Math.max(...xs)
-      const lw = number((pr.levelsStyle ?? {}) as Props, ['linewidth'], 1)
+      const ls = (pr.levelsStyle ?? {}) as Props, lw = number(ls, ['linewidth'], 1), lDash = DASH[number(ls, ['linestyle'], 0)] ?? []
       for (const [k, v] of Object.entries(pr)) {
         if (!/^level\d+$/.test(k) || !Array.isArray(v) || v[2] === false) continue
         const [coeff, col] = v as [number, string]
         const price = pts[2].price + (pts[1].price - pts[0].price) * coeff, y = pt({ t: pts[2].t, price })?.y
         if (y === undefined) continue
-        ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.setLineDash([]); line({ x: x0, y }, { x: x1, y })
+        ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.setLineDash(lDash); line({ x: x0, y }, { x: x1, y })
         if (pr.showCoeffs !== false || pr.showPrices !== false) {
           const t = `${pr.showCoeffs === false ? '' : coeff}${pr.showPrices === false ? '' : ` (${price.toFixed(dec)})`}`.trim()
           const right = pr.horzLabelsAlign === 'right'
-          label(ctx, t, col, right ? x1 + 4 : x0 - 4, y, number(pr, ['labelFontSize'], 11), right ? 'left' : 'right')
+          label(ctx, t, col, right ? x1 + 4 : x0 - 4, y, number(pr, ['labelFontSize'], 11), right ? 'left' : 'right', undefined, true)
         }
       }
       return

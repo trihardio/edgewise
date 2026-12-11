@@ -172,7 +172,7 @@ export interface Backtest extends BacktestSummary {
   gates: Record<string, Gate>
   cut: number | null
   oos_frac: number
-  costs: { buy_fee_pct: number; sell_fee_pct: number; slippage_bps: number; lot_size: number }
+  costs: { buy_fee_pct: number; sell_fee_pct: number; slippage_bps: number; lot_size: number; slippage_ticks?: number }
   equity: { t: number; v: number }[]
   trades: Trade[]
   report: string
@@ -302,6 +302,8 @@ export interface CallRead {
   monte_carlo: { n: number; hit: number; interval: [number, number]; edge_over_base: number; edge_interval: [number, number]
     luck_mean: number; luck_95: number; p_value: number; runs: number }
   drivers: { key: string; push: number; value: number | null }[]
+  /** next session only (round 12): the live record against shadow challengers; `model` makes the call */
+  tournament?: Tournament; model?: string
 }
 export interface BriefCall {
   /** `asia_open_in`: the 08:45 next-session row includes the opening gaps of Tokyo, Seoul and Taipei (false before they print). */
@@ -686,9 +688,11 @@ export interface PaperPosition {
   leverage?: number; margin?: number; liquidation?: number | null
   setup?: PaperSetup | null
 }
-export type PaperReason = 'stop' | 'target' | 'manual' | 'exit_rule' | 'early_profit' | 'time_stop' | 'soft_time_stop'
+export type PaperReason = 'stop' | 'target' | 'manual' | 'exit_rule' | 'early_profit' | 'time_stop' | 'soft_time_stop' | 'early'
 export interface PaperTrade extends Omit<PaperPosition, 'closing' | 'last' | 'upnl'> {
   exit: number; exit_fee: number; funding: number; closed: number; reason: PaperReason; pnl: number
+  /** reason 'early': the early-exit rule and its numbers (forwardtest/early.py) */
+  detail?: string | null
 }
 export interface PaperAccount {
   start: number; realized: number; peak: number; equity: number; open_pnl: number; trades: number; wins: number; currency: string | null
@@ -730,7 +734,7 @@ interface ForwardTrade {
 export type ForwardStatus = 'No price' | 'Overdue' | 'Near stop' | 'Near target' | 'Gave back' | 'Working' | 'Losing' | 'Flat'
 export interface ForwardOpen extends ForwardTrade { last: number | null; limit: number | null; status: ForwardStatus; advice: string }
 export interface ForwardClosed extends ForwardTrade {
-  exit: number; closed: number; reason: PaperReason; pnl: number; cost_r: number | null
+  exit: number; closed: number; reason: PaperReason; detail?: string | null; pnl: number; cost_r: number | null
   review: { causes: string[]; wrong: string[]; improve: string[]; conclusion: string } | null
 }
 /** How a strategy's Screener limit orders ended. per_order_r counts each unfilled one as 0R (cancelled ones are left out).
@@ -875,7 +879,7 @@ export interface ScreenTable {
 }
 
 // GET /api/snapshot: the Home quote panel, from free daily bars only (no order book, broker or foreign-flow data).
-export interface IdxLimits { ref: number; ara: number; arb: number; tick: number; valid_until: string; stale: boolean }
+export interface IdxLimits { ref: number; ara: number; arb: number; tick: number; valid_until: string; stale: boolean; provisional?: boolean } // provisional: the rule set is not yet confirmed by BEI (the 2027 symmetric bands)
 export interface Level { price: number; label: string; dist_pct: number }
 export interface Snapshot {
   symbol: string; market: Market; t: number
@@ -1021,7 +1025,9 @@ export interface BriefOutlook {
   date: string; decision_time: string; verdict: string; source: string; not_tested: string[]
   base: { sessions: number; up_rate: number; avg_move_pct: number; avg_abs_pct: number }
   range: { method: string; low50: number; high50: number; low80: number; high80: number; width50_pct: number; width80_pct: number
-    held50: OutlookHeld; held80: OutlookHeld; finding: string }
+    held50: OutlookHeld; held80: OutlookHeld; finding: string
+    /** round 12: the model's own band before the live correction (`low80`/`high80` are corrected) */
+    held50_model?: OutlookHeld; held80_model?: OutlookHeld; low80_model?: number; high80_model?: number }
   regime: { line: string; checked: number; conditions: { key: string; if: string; sessions: number; up_rate: number; avg_move_pct: number; avg_abs_pct: number; thin: boolean }[] }
   direction_at_close: { edge: boolean; up_rate: number; sessions: number; finding: string }
   morning: { at: string; reading: string; range_by_night_finding: string
@@ -1125,7 +1131,8 @@ export interface CryptoSide {
 }
 /** One hour ahead: the chance its close is above the last one, and 10% to 90% ranges in % from the last close. */
 export interface CryptoHour {
-  h: number; p_up: number; call: 'up' | 'down' | null
+  h: number; p_up: number; call: 'up' | 'down' | null; model?: string
+  close_model?: [number, number] // round 12: the model's band before the live correction (`close` is corrected)
   close: [number, number]; high?: [number, number]; low?: [number, number] // high and low: Bitcoin only
   test: { hit: number; rule_hit: number; hit_2026: number; rule_hit_2026: number }
 }
@@ -1133,16 +1140,33 @@ export interface CryptoRecord { n: number; hit_pct: number; calls: number; calls
 export interface CryptoForecast {
   as_of: number; price: number; trained_to: string
   candles: [number, number, number, number, number][] // time, open, high, low, close
-  sides: Partial<Record<'btc' | 'alts', { hours: CryptoHour[]; record: CryptoRecord | null }>>
+  sides: Partial<Record<'btc' | 'alts', { hours: CryptoHour[]; record: CryptoRecord | null; bands_live?: BandLive[]; tournament?: Tournament }>>
 }
 /** The next UTC daily candle (src/edgewise/brief/crypto_daily.py). Ranges are 10% to 90%, in % from `price`. `call` is set
  *  only when the direction passed its test (`gate`); `test` is that one read of 2024-01 to 2026-11. */
 export interface CryptoDaySide {
   p_up: number; call: 'up' | 'down' | null; gate: 'passed' | 'failed'; note: string | null
+  p_up_model?: number; model?: string; bands_live?: BandLive[]; tournament?: Tournament // round 12
   close: [number, number]; high?: [number, number]; low?: [number, number] // high and low: Bitcoin only
   record: { n: number; hit_pct: number; band_pct: number } | null
   test: { n: number; hit: number; rule: string; rule_hit: number; shuffle_p: number; hit_2026: number; base_2026: number
     bands: Partial<Record<'close' | 'high' | 'low', { cover: number; n: number; gate: string }>> }
+}
+/** Round 12 (src/edgewise/brief/tournament.py): a call's champion and its shadow challengers, scored live. Fractions. */
+export interface ModelShare { n: number; hit: number | null; ci: [number, number] | null }
+export interface Challenger extends ModelShare {
+  model: string; champion_hit: number | null; commoner: number | null; right_where_champion_wrong: number; wrong_where_champion_right: number
+  p: number; p_holm: number; passes: boolean; status: 'shadow' | 'promoted'; since: number
+  history: { design?: Record<string, unknown>; spent?: { label: string; n: number; hit_champion: number; hit_challenger: number; p_times_looks: number } } | null
+}
+export interface Tournament {
+  family: string; target: string; min_n: number; rule: string; logged: number; promoted: string | null
+  champion: (ModelShare & { up_share: number | null }) | null; challengers: Challenger[]; not_admitted: string[]; shadow: string[]
+}
+/** Round 12 (src/edgewise/brief/conformal.py): a band's live share held, the model's own and the corrected one. */
+export interface BandLive {
+  h?: number; what?: string; n: number; q: number; model_held: number | null; adjusted_held: number | null
+  model_ci: [number, number] | null; adjusted_ci: [number, number] | null
 }
 export interface CryptoDaily { as_of: number; target_close: number; made_at: number; price: number; trained_to: string; sides: Partial<Record<'btc' | 'alts', CryptoDaySide>> }
 export interface CryptoBrief {
@@ -1189,7 +1213,8 @@ export type BotSizeTier = 'high' | 'medium' | 'low'
 export interface BotPick {
   symbol: string; side: Side; kind: string; strategy: string; strategy_grade: string | null; tf: string; watch_only: boolean
   rr: number | null; confluence: number; confluence_of: number; points: { label: string; ok: boolean }[]
-  confidence: BotSizeTier; size: BotSizeTier; risk_pct: number; why: string; against: string; ok: boolean; error: string | null
+  /** flat: a strategy taken on every signal at a fixed risk, without the agent (bot.FLAT, D-177) */
+  confidence: BotSizeTier | 'flat'; size: BotSizeTier | 'flat'; risk_pct: number; why: string; against: string; ok: boolean; error: string | null
   /** limit: an untested limit plan with no strategy, waiting at `price` (D-133); missing on picks from before it */
   order?: 'market' | 'limit'; price?: number | null
 }
@@ -1211,8 +1236,10 @@ export interface ForwardBotState {
   sizes: { high: number; medium: number; low: number; cap: number }
   open: { positions: number; orders: number; risk_pct: number | null }
   runs: BotRunRow[]
+  /** early exits: the switch, how many bot trades closed early, and the rules config/screener.yaml runs (only measured ones) */
+  early?: { on: boolean; closed: number; rules: { id: string; label: string; groups: string[]; on: boolean }[] }
 }
-export interface ForwardBotPatch { running?: boolean; every_min?: 30 | 60; kinds?: BotKind[] }
+export interface ForwardBotPatch { running?: boolean; every_min?: 30 | 60; kinds?: BotKind[]; early?: boolean; early_rules?: Record<string, boolean> }
 
 export class ApiError extends Error {
   // `errors`: the list some routes add (an agent-file save names each registry error it would cause)

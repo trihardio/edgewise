@@ -35,12 +35,17 @@ US_LEVEL = {"^VIX": "vix", "^TNX": "us10y", "^MOVE": "move"}
 FX = {"IDR=X": "usdidr"}
 ASIA = {"^N225": "nikkei", "^HSI": "hsi", "000001.SS": "shanghai", "^KS11": "kospi", "^TWII": "taiex", "^AXJO": "asx"}
 CRYPTO = {"BTC-USD": "btc"}
-SYMBOLS = [INDEX, *US_RET, *US_LEVEL, *FX, *ASIA, *CRYPTO]
+# Round 12 challenger inputs only (brief/challengers.py); the champion never reads them. Nickel: WisdomTree Nickel ETC in
+# London (from 2008). Coal: Alliance Resource Partners, a US coal producer, as a proxy: no free coal price runs past
+# 2025-12-26 (Yahoo MTF=F). ECB:USDIDR is the ECB's reference rate crossed through the euro (brief/week._ecb).
+EXTRA = {"NICK.L": "nickel", "ARLP": "coal", "ECB:USDIDR": "usdidr_ecb"}
+SYMBOLS = [INDEX, *US_RET, *US_LEVEL, *FX, *ASIA, *CRYPTO, "NICK.L", "ARLP"]
 # When a daily bar is final, local time. Yahoo serves today's unfinished bar under today's date; `finished` drops it,
 # so a half-traded US session is never read as that day's close.
 FINAL = {INDEX: ("Asia/Jakarta", "16:15"), "^N225": ("Asia/Tokyo", "15:30"), "^HSI": ("Asia/Hong_Kong", "16:10"),
          "000001.SS": ("Asia/Shanghai", "15:00"), "^KS11": ("Asia/Seoul", "15:30"), "^TWII": ("Asia/Taipei", "13:30"),
-         "^AXJO": ("Australia/Sydney", "16:10"), "IDR=X": ("Europe/London", "23:59"), "BTC-USD": ("UTC", "23:59")}
+         "^AXJO": ("Australia/Sydney", "16:10"), "IDR=X": ("Europe/London", "23:59"), "BTC-USD": ("UTC", "23:59"),
+         "NICK.L": ("Europe/London", "16:35"), "ECB": ("Europe/Berlin", "16:00")}
 US_FINAL = ("America/New_York", "17:00")  # futures settle at 17:00; indexes and ETFs are final earlier
 # Markets whose opening print on the morning of T feeds the 08:45 call. Tokyo and Seoul open 07:00 Jakarta (Seoul 08:00
 # on its two late-open days a year), Taipei 08:00; Yahoo shows them about 20 minutes late, so all are public by 08:20.
@@ -66,6 +71,10 @@ RIDGE = {"evening": 0.1, "morning": 0.02}  # L2 penalty on standardised weights
 TIERS = (0.05, 0.10, 0.15, 0.20)  # distance of the probability from 50% that earns a call its label
 HORIZONS = {"next": 1, "after": 2, "week": 5}
 TEST_FROM = "2020-01-01"  # forecasts before this were used to choose features and the penalty; after it, read once
+# Round 12 calibration (scripts/research/brief_r12/ihsg_calib_out.txt): on 2010-2019 the 08:45 next-session model with the
+# Asian opens was under-confident (expected calibration error 4.7 points, one bin 8.4 points off), so its chance is
+# sharpened as sigmoid(a x logit p), fitted there. Symmetric: no call changes side; only how sure it reads.
+TEMPERATURE = {("morning", "next"): 1.195}
 
 
 # ── data ─────────────────────────────────────────────────────
@@ -96,6 +105,15 @@ def download(refresh: bool = False, ttl_hours: float = 3) -> pd.DataFrame:
             px = px.reindex(px.index.union(one.index))
             px[sym] = one[~one.index.duplicated(keep="last")]
         px = px[~px.index.duplicated(keep="last")].sort_index()
+        try:  # a challenger input only: when the ECB is down, the saved history stays
+            from edgewise.brief import week
+
+            ecb = week._ecb()["USDIDR"].dropna()
+            px = px.reindex(px.index.union(ecb.index))
+            px["ECB:USDIDR"] = ecb
+        except Exception:  # noqa: BLE001
+            if old is not None and "ECB:USDIDR" in old:
+                px["ECB:USDIDR"] = old["ECB:USDIDR"]
         if old is not None:
             # Yahoo serves yesterday's Asian bars with no close from their local midnight until some time the next day
             # (seen 2026-12-09 06:02 and 06:54 Jakarta, all six indexes): keep the finished values saved the evening before
@@ -218,7 +236,7 @@ def features(px: pd.DataFrame, close: pd.Series | None = None) -> pd.DataFrame:
         late(sym, name, False)
     for sym, name in US_LEVEL.items():
         late(sym, name, True)
-    for sym, name in (FX | CRYPTO).items():
+    for sym, name in (FX | CRYPTO | EXTRA).items():
         late(sym, name, False)
 
     for key, h in HORIZONS.items():
@@ -283,6 +301,7 @@ def walk_forward(f: pd.DataFrame, when: str = "evening", horizon: str = "next", 
     x_all, y_all = f[cols].to_numpy(float), f[f"y_{horizon}"].to_numpy(float)
     p = np.full(len(f), np.nan)
     model: dict[str, Any] = {}
+    temp = TEMPERATURE.get((when, horizon), 1.0) if OPEN[0] in cols else 1.0  # measured with the opens only
     for start in range(MIN_TRAIN, len(f), REFIT):
         end = start - h  # rows whose outcome is final by the first forecast of this block
         tx, ty = x_all[:end], y_all[:end]
@@ -292,8 +311,8 @@ def walk_forward(f: pd.DataFrame, when: str = "evening", horizon: str = "next", 
         ok = np.isfinite(ty) & (ty != 0)
         w = _fit(_z(tx[ok], mu, sd), (ty[ok] > 0).astype(float), ridge)
         block = slice(start, min(start + REFIT, len(f)))
-        p[block] = 1 / (1 + np.exp(-(np.c_[_z(x_all[block], mu, sd), np.ones(block.stop - block.start)] @ w)))
-        model = {"w": w, "mu": mu, "sd": sd, "cols": cols, "trained_to": f.index[end - 1], "rows": int(ok.sum())}
+        p[block] = 1 / (1 + np.exp(-temp * (np.c_[_z(x_all[block], mu, sd), np.ones(block.stop - block.start)] @ w)))
+        model = {"w": w * temp, "mu": mu, "sd": sd, "cols": cols, "trained_to": f.index[end - 1], "rows": int(ok.sum())}
     out = pd.DataFrame({"p": p, "y": y_all}, index=f.index)
     out.attrs["model"] = model
     return out
@@ -432,6 +451,7 @@ def call_view(px: pd.DataFrame | None = None, close: pd.Series | None = None) ->
                     grid.append({"night_pct": night * 100, **_label(pn, rec)})
                 row["if_night"] = grid
         out["horizons"].append(row)
+    _tournament(out["horizons"][0], f, last)
     wf = walk_forward(f, "morning", "next", cols=columns(f, "morning", "next", opens_in))
     d = wf.dropna()
     d = d[d.index >= TEST_FROM]
@@ -440,6 +460,25 @@ def call_view(px: pd.DataFrame | None = None, close: pd.Series | None = None) ->
     out["largest_moves"] = [{"date": nxt[i].date().isoformat() if i in nxt else None, "move_pct": float(100 * r.y), "p_up": float(r.p),
                              "called": bool((r.p > 0.5) == (r.y > 0))} for i, r in big.iterrows()]
     return out
+
+
+def _tournament(row: dict[str, Any], f: pd.DataFrame, last: pd.Timestamp) -> None:
+    """Round 12: the live record of the next-session champion and its shadow challengers (brief/tournament.py). A
+    challenger that has passed the live promotion rule makes the call; its probability is the one logged for today."""
+    from edgewise.brief import challengers, tournament
+
+    try:
+        log, y = tournament.read(), challengers.outcomes(f)
+        for when in ("evening", "morning"):
+            st = tournament.standings(challengers.FAMILY[when], "next", y, log)
+            row[when]["tournament"] = st
+            row[when]["model"] = "champion"
+            mine = log[(log["family"] == st["family"]) & (log["as_of"] == challengers.epoch(last)) & (log["model"] == st["promoted"])]
+            if st["promoted"] and len(mine):
+                p = float(mine["p_up"].iloc[0])
+                row[when].update({**_label(p, {}), "model": st["promoted"]})  # no history tier: its record is the live one
+    except Exception:  # noqa: BLE001 - the call still shows without its scorecard
+        return
 
 
 # ── Monte Carlo market simulation ────────────────────────────

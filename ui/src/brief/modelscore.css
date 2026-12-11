@@ -1,0 +1,20 @@
+/* The live scorecard (brief/ModelScore.tsx). Tokens only. Every class starts with ms-. A dot is always beside its number
+   in the tooltip and the tiles, so colour is never the only signal. */
+.ms { display: grid; gap: var(--s2); min-width: 0; }
+.ms-tiles { grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); }
+.ms-plots { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: var(--s3); }
+.ms-plots figure { margin: 0; display: grid; gap: var(--s1); min-width: 0; }
+.ms-plots figcaption { font-size: var(--text-xs); color: var(--text-2); display: flex; align-items: center; gap: var(--s1); }
+.ms-title { margin: 0; font-size: var(--text-sm); font-weight: 600; }
+/* never drawn larger than its own size, so the 11px labels stay 11px in a wide panel */
+.ms-plot { width: 100%; max-width: 360px; height: auto; display: block; }
+.ms-plot text { fill: var(--text-2); font-size: 11px; }
+.ms-plot .ms-none { fill: var(--mute); font-style: italic; }
+.ms-grid { stroke: var(--line); stroke-width: 1; }
+.ms-mark { stroke: var(--text-2); stroke-width: 1.5; stroke-dasharray: 3 3; }
+.ms-ci { stroke: var(--text-1); stroke-width: 2; stroke-linecap: round; }
+.ms-dot { fill: var(--text-1); }
+g[data-tag='champion'] .ms-dot { fill: var(--ind-3); }
+g[data-tag='promoted'] .ms-dot { fill: var(--up); }
+.ms-ghost { fill: none; stroke: var(--mute); stroke-width: 1.5; }
+.ms-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: var(--s3); }

@@ -1,0 +1,10 @@
+hourly_btc_1   n=24835  ECE 1.57pt  worst bin (100+ rows) 3.12pt  a=0.76  off=False
+hourly_btc_2   n=24833  ECE 1.01pt  worst bin (100+ rows) 1.27pt  a=0.81  off=False
+hourly_btc_3   n=24825  ECE 1.05pt  worst bin (100+ rows) 1.13pt  a=0.78  off=False
+hourly_btc_4   n=24831  ECE 1.20pt  worst bin (100+ rows) 2.38pt  a=0.75  off=False
+hourly_alts_1  n=24837  ECE 1.26pt  worst bin (100+ rows) 2.36pt  a=0.69  off=False
+hourly_alts_2  n=24835  ECE 1.60pt  worst bin (100+ rows) 1.99pt  a=0.64  off=False
+hourly_alts_3  n=24833  ECE 1.62pt  worst bin (100+ rows) 2.05pt  a=0.70  off=False
+hourly_alts_4  n=24831  ECE 1.75pt  worst bin (100+ rows) 2.36pt  a=0.65  off=False
+daily_btc      n=1065   ECE 2.05pt  worst bin (100+ rows) 2.28pt  a=0.20  off=True
+daily_alts     n=1065   ECE 5.40pt  worst bin (100+ rows) 4.93pt  a=0.31  off=True

@@ -215,6 +215,19 @@ includes years used to choose v11 (2019-23). v10 failed its separate 2009-2017 t
 years are only in the batch's in-sample part, where many 2010-14 bars have an open equal to their close. The list holds
 only companies listed today. A forward test decides.
 
+## Round 12 (2026-12-10): no rule change
+Measured in [[2026-12-10 IDX strategies round 12]] (tables: [[2026-12-10 IDX round 12 meta-labeling, exits and new families]]).
+- **Managed exits** (entries 2018-2026, beside the plain version): none kept. A third off at +1R with break-even raises
+  the win rate from 29.7% to 46.3% (break-even 31.1%) but cuts the trade from +0.757R to +0.387R and
+  the demo account from 692.04% to 137.77%. A 20-session soft time stop: 41.4% wins, +0.447R, demo 363.01%.
+- **One IDX tick of slippage a side** instead of 10 bps (median tick 57.4 bps of price), entries 2018-2026:
+  +0.749R becomes +0.660R, win 29.5% becomes 28.1%, demo 692.52% becomes
+  584.51%; whole-window gates still pass with ticks. Only stocks the live scan lists (Rp 1 bn a day):
+  397 trades, +0.612R with ticks.
+- **Meta-model filter** (walk-forward 2013-2026, failed overall): here +0.771R on 609 trades against
+  +1.121R on the 282 it would take; demo 1517.66% against 990.68%. Not wired.
+- **Entries in 2026** (closed by 2026-11-27): 77 trades, 13.0% wins, -0.094R a trade.
+
 ## Concepts used (linked 2026-12-05)
 From the rules' DSL calls, joined to the concept library (`config/concepts.yaml`, `python -m edgewise concepts`).
 - `strategies/idx-elliott-wave3-swing-v10.yaml`: [[Time-Series Momentum]] · [[High-Volume Return Premium]] · [[Market Breadth]]

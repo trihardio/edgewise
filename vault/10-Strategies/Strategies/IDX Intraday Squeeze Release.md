@@ -7,7 +7,7 @@ timeframe: 1h
 yaml: strategies/idx-intraday-squeeze-release-v3.yaml
 tags: [strategy, intraday, idx, volatility]
 source: claude
-updated: 2026-11-26
+updated: 2026-12-11
 ---
 # IDX Intraday Squeeze Release
 
@@ -83,3 +83,11 @@ demo -2.8%, against +0.103R and +2.9% for v3, on 51 trades each. v3 stays (D).
 ## Concepts used (linked 2026-12-05)
 From the rules' DSL calls, joined to the concept library (`config/concepts.yaml`, `python -m edgewise concepts`).
 - `strategies/idx-intraday-squeeze-release-v3.yaml`: [[Time-Series Momentum]] · [[MACD]] · [[Volatility Estimators]] · [[Market Breadth]]
+
+## Round 13 (2026-12-11): replay on bars it was never tuned on (D-186)
+`strategies/idx-intraday-squeeze-release-v3.yaml`, unchanged, on IDX hourly bars 2020-04-16 to 2023-01-06 (the app's own hourly
+cache starts 2024-12, where this rule was designed), the live scan's top 60 rebuilt for each day, fees plus one tick a
+fill: 75 trades, 34.7% wins against a 32.2% break-even, +0.075R a trade, profit factor 1.12, demo account +15.1%, −0.17R at 2× costs; positive inside the noise of 75 trades: the day-clustered 5th percentile is −0.37R, it is −0.16R without its best 5% of stocks, and 15% of same-stock random draws do as well. **It fails**
+the rule set before the run (mean R above 0, day-clustered 5th percentile above 0, profit factor 1.3 or more, positive
+at 2× costs). A limit 0.5 ATR below the signal filled the worse trades (W2). Status not changed: whether the
+hourly strategies stay in the scan is Rassam's call. [[2026-12-11 Strategies round 13]]

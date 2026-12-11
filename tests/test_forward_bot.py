@@ -698,3 +698,35 @@ def test_the_agent_is_told_when_a_setup_enters_on_a_buy_stop():
                                  {"positions": [], "orders": []}, 1, "idx")
     assert "buy stop at 4010, live 2 sessions" in ask(r)
     assert "buy stop" not in ask(row("BBRI"))
+
+
+# ── D-177's two recommended calls ────────────────────────────
+LISTING = "strategies/crypto-listing-decay-short.yaml"
+
+
+def test_the_delisting_short_is_capped_at_a_quarter_percent_until_its_forward_test_passes():
+    assert bot.risk_for("high", CFG, "strategies/crypto-delisting-notice-short.yaml") == 0.25
+    assert bot.risk_for("low", CFG, "strategies/crypto-delisting-notice-short.yaml") == 0.25
+    assert bot.risk_for("high", CFG, "strategies/none.yaml") == min(1.0, bot.cap())
+
+
+def test_every_listing_decay_signal_is_taken_at_a_flat_1pct_without_asking_the_agent(world):
+    world.rows = [row("SOL", "short") | {"spec": LISTING}]
+    play()
+    bot.tick(10_000.0, world.ask)
+    run = bot.status()["runs"][0]
+    assert not world.asked and run["candidates"] == 0
+    assert [(p["confidence"], p["size"], p["risk_pct"], p["ok"]) for p in run["picks"]] == [("flat", "flat", min(1.0, bot.cap()), True)]
+    (o,) = orders()
+    assert o["setup"]["bot"]["risk_pct"] == min(1.0, bot.cap()) and o["setup"]["spec"] == LISTING
+    bot.tick(10_000.0 + 3_600, world.ask)  # the same signal is not taken twice
+    assert len(orders()) == 1 and not world.asked
+
+
+def test_the_agent_still_picks_the_rest_beside_a_flat_signal(world):
+    world.rows = [row("SOL", "short") | {"spec": LISTING}, row("ADA")]
+    play()
+    bot.tick(10_000.0, world.ask)
+    run = bot.status()["runs"][0]
+    assert len(world.asked) == 1 and run["candidates"] == 1 and "SOL" not in world.asked[0]
+    assert sorted(p["size"] for p in run["picks"]) == ["flat", "high"] and len(orders()) == 2

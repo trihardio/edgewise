@@ -13,8 +13,8 @@ import { spanOf } from './deltaflow'
 import { draw, drawingsOf, isShown, POSITION, posStyle, RANGE_SEL, styleOf, type Anchor, type Drawing } from './drawings'
 import { DASH_PX, extendSeg, fibPrice, inkOn, segDist, withAlpha, type HAlign, type Level, type Style, type VAlign } from './drawstyle'
 import { barStep, fmtSpan, logicalOfTime, placeBox, xOfLogical } from './geometry'
-import { handlePoints, shapeHit, toShape, type ShapeDrawing } from './shapes'
-import { fitX, imageLoaded, openArrow, paintShape, type PtFn, type ShapeLike } from './paint'
+import { handlePoints, positionOf, shapeHit, toShape, type ShapeDrawing } from './shapes'
+import { fitX, imageLoaded, openArrow, paintShape, resetLabels, type PtFn, type ShapeLike } from './paint'
 import { paintPosition, type PosBox } from './posbox'
 import { prefs, rangesShown } from './prefs'
 
@@ -34,7 +34,11 @@ export interface Env {
   decimals(): number
   plan(): PlanDraft
   copies(): Drawing[] // the copied TradingView drawings that can become the trader's own (shapes.ts fromShape)
+  positions(): PositionCopy[] // the copied TradingView long/short positions, which become the plan's box when pressed
 }
+/** A copied TradingView position: its shape id and what it stands for (shapes.ts positionOf). */
+export interface PositionCopy { id: string; pos: NonNullable<ReturnType<typeof positionOf>> }
+export const TV_POS = 'tvpos:' // the hit id of a copied position
 
 /** The chart's bars, for the settings dialog's bar index (one chart on screen). */
 export const chartBars: { candles: () => Candle[] } = { candles: () => [] }
@@ -368,21 +372,31 @@ export class DrawingsPrimitive implements ISeriesPrimitive<Time> {
     const sh = (this.shapes = this.compute())
     const p = { x, y }
     const W = this.chart?.paneSize().width ?? 0
-    for (const o of [...sh.items].reverse()) {
+    const probe = (o: (typeof sh.items)[number]) => (o.k === 'trend' ? trendHit(p, o.a, o.b, o.l, o.r) : sh.project ? (shapeHit(o.shape, o.like, o.pts, sh.project, x, y, W, this.env.candles()) as Part | null) : null)
+    const items = [...sh.items].reverse()
+    // the selected drawing's handles come first, as in TradingView: another drawing's line passing over one must not take the grab
+    for (const o of items) {
+      if (!o.selected || o.id === 'draft') continue
+      const part = probe(o)
+      if (part && part !== 'body' && part !== 'line') return { id: o.id, part }
+    }
+    for (const o of items) {
       if (o.id === 'draft') continue
-      if (o.k === 'trend') {
-        const part = trendHit(p, o.a, o.b, o.l, o.r)
-        if (part) return { id: o.id, part }
-      } else if (sh.project) {
-        const part = shapeHit(o.shape, o.like, o.pts, sh.project, x, y, W, this.env.candles())
-        if (part) return { id: o.id, part: part as Part }
-      }
+      const part = probe(o)
+      if (part) return { id: o.id, part }
     }
     for (const h of sh.hlines) if (Math.abs(y - h.y) <= 5) return { id: h.id, part: 'hline' }
     if (sh.project && !draw.get().hidden) {
       for (const d of [...this.env.copies()].reverse()) { const part = this.hitCopy(d, sh.project, p, W); if (part) return { id: d.id, part } }
     }
     const b = sh.box
+    if (!b && sh.project && !draw.get().hidden) { // a copied TradingView position, only while the plan has no box of its own to press instead
+      for (const { id, pos } of this.env.positions()) {
+        const at = (price: number, t = pos.t) => sh.project!({ t, price })
+        const l = at(pos.entry), r = at(pos.entry, pos.end), s = at(pos.stop), g = at(pos.target)
+        if (l && r && s && g && x >= Math.min(l.x, r.x) - 4 && x <= Math.max(l.x, r.x) + 4 && y >= Math.min(s.y, g.y, l.y) - 3 && y <= Math.max(s.y, g.y, l.y) + 3) return { id: TV_POS + id, part: 'body' }
+      }
+    }
     if (b) {
       const inX = x >= b.x0 - 4 && x <= b.x1 + 4
       if (inX && b.yS !== null && Math.abs(y - b.yS) <= 5) return { id: POSITION, part: 'stop' }
@@ -408,6 +422,7 @@ export class DrawingsPrimitive implements ISeriesPrimitive<Time> {
       ctx.save()
       ctx.setTransform(hr, 0, 0, vr, 0, 0)
       const W = mediaSize.width
+      resetLabels()
       const base = () => { ctx.font = `12px ${pal.font}`; ctx.textBaseline = 'middle'; ctx.setLineDash([]); ctx.globalAlpha = 1 }
       base()
 

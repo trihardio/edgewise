@@ -178,7 +178,8 @@ def _range(ctx: Any, f: pd.DataFrame, i: int) -> dict[str, Any]:
     bd, past, close = ctx.bands.iloc[i], f.iloc[:i], float(f["close"].iat[i])
     hist = ctx.bands.iloc[:i]
     lo, hi = past["close"] * (1 + past["y_lo"]), past["close"] * (1 + past["y_hi"])
-    out: dict[str, Any] = {"method": "ATR-scaled empirical quantiles (the brief's own band, kept)",
+    out: dict[str, Any] = {"method": ("ATR-scaled empirical quantiles, then an online conformal correction that keeps "
+                                      "the stated share (round 12); the model's own band is `*_model`"),
                            **{k: _num(bd[k], 2) for k in cols}}
     for b in sorted({k[3:] for k in cols if k.startswith("low")}):
         lk, hk = f"low{b}", f"high{b}"

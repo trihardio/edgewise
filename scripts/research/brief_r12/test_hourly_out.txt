@@ -1,0 +1,35 @@
+hourly test base   base       cover 0.7947  err 1.71pt  worst 5.25pt  width x1.000  iscore 2.5978
+    btc_close1     n=24671  cover 0.789  err 2.19pt  worst 6.3pt (2024-02)  periods >5pt low 2/34  width x1.000
+    btc_close2     n=24669  cover 0.787  err 2.43pt  worst 8.4pt (2024-02)  periods >5pt low 4/34  width x1.000
+    btc_close3     n=24667  cover 0.787  err 2.14pt  worst 8.5pt (2024-07)  periods >5pt low 2/34  width x1.000
+    btc_close4     n=24665  cover 0.786  err 2.17pt  worst 8.1pt (2024-07)  periods >5pt low 2/34  width x1.000
+    btc_high1      n=24671  cover 0.796  err 1.19pt  worst 3.9pt (2024-02)  periods >5pt low 0/34  width x1.000
+    btc_low1       n=24671  cover 0.796  err 1.35pt  worst 4.0pt (2025-02)  periods >5pt low 0/34  width x1.000
+    btc_high2      n=24669  cover 0.799  err 1.21pt  worst 4.1pt (2025-02)  periods >5pt low 0/34  width x1.000
+    btc_low2       n=24669  cover 0.796  err 1.55pt  worst 3.8pt (2024-03)  periods >5pt low 0/34  width x1.000
+    btc_high3      n=24667  cover 0.798  err 1.30pt  worst 3.6pt (2026-04)  periods >5pt low 0/34  width x1.000
+    btc_low3       n=24667  cover 0.799  err 1.74pt  worst 4.7pt (2024-03)  periods >5pt low 0/34  width x1.000
+    btc_high4      n=24665  cover 0.802  err 1.31pt  worst 4.1pt (2025-02)  periods >5pt low 0/34  width x1.000
+    btc_low4       n=24665  cover 0.798  err 1.65pt  worst 5.0pt (2025-02)  periods >5pt low 0/34  width x1.000
+    alts_close1    n=24670  cover 0.795  err 1.93pt  worst 6.0pt (2024-02)  periods >5pt low 1/34  width x1.000
+    alts_close2    n=24668  cover 0.797  err 1.54pt  worst 4.3pt (2025-12)  periods >5pt low 0/34  width x1.000
+    alts_close3    n=24666  cover 0.795  err 1.67pt  worst 4.6pt (2024-07)  periods >5pt low 0/34  width x1.000
+    alts_close4    n=24664  cover 0.795  err 1.94pt  worst 4.7pt (2024-07)  periods >5pt low 0/34  width x1.000
+hourly test chosen qt:0.03    cover 0.8001  err 0.33pt  worst 1.10pt  width x1.050  iscore 2.6341
+    btc_close1     n=24671  cover 0.800  err 0.32pt  worst 1.0pt (2025-04)  periods >5pt low 0/34  width x1.071
+    btc_close2     n=24669  cover 0.800  err 0.33pt  worst 1.0pt (2024-03)  periods >5pt low 0/34  width x1.076
+    btc_close3     n=24667  cover 0.800  err 0.40pt  worst 1.1pt (2026-07)  periods >5pt low 0/34  width x1.094
+    btc_close4     n=24665  cover 0.800  err 0.46pt  worst 1.5pt (2024-03)  periods >5pt low 0/34  width x1.107
+    btc_high1      n=24671  cover 0.800  err 0.20pt  worst 0.6pt (2026-04)  periods >5pt low 0/34  width x1.016
+    btc_low1       n=24671  cover 0.800  err 0.27pt  worst 0.7pt (2024-09)  periods >5pt low 0/34  width x1.021
+    btc_high2      n=24669  cover 0.800  err 0.24pt  worst 0.7pt (2026-02)  periods >5pt low 0/34  width x1.011
+    btc_low2       n=24669  cover 0.800  err 0.25pt  worst 0.8pt (2024-09)  periods >5pt low 0/34  width x1.027
+    btc_high3      n=24667  cover 0.800  err 0.27pt  worst 1.3pt (2026-02)  periods >5pt low 0/34  width x1.022
+    btc_low3       n=24667  cover 0.800  err 0.28pt  worst 1.1pt (2026-02)  periods >5pt low 0/34  width x1.036
+    btc_high4      n=24665  cover 0.800  err 0.39pt  worst 1.3pt (2026-02)  periods >5pt low 0/34  width x1.028
+    btc_low4       n=24665  cover 0.800  err 0.33pt  worst 1.1pt (2026-02)  periods >5pt low 0/34  width x1.046
+    alts_close1    n=24670  cover 0.800  err 0.30pt  worst 1.0pt (2026-01)  periods >5pt low 0/34  width x1.042
+    alts_close2    n=24668  cover 0.800  err 0.36pt  worst 1.4pt (2026-01)  periods >5pt low 0/34  width x1.058
+    alts_close3    n=24666  cover 0.800  err 0.48pt  worst 1.5pt (2026-01)  periods >5pt low 0/34  width x1.067
+    alts_close4    n=24664  cover 0.800  err 0.39pt  worst 1.6pt (2026-01)  periods >5pt low 0/34  width x1.073
+hourly ships: True

@@ -6,7 +6,7 @@ aliases: ['PEAD', 'Post-earnings announcement drift', 'Earnings surprise', 'SUE'
 detector: scripts/learn_fundamentals.py (run_earnings); no DSL function yet
 tags: [concept, quant, fundamentals, earnings, nasdaq]
 source: claude
-updated: 2026-11-25
+updated: 2026-12-10
 ---
 # Earnings Surprise and Drift
 ## Definition
@@ -111,3 +111,15 @@ A better dataset would be point-in-time consensus and actual (I/B/E/S), which is
 - **Close relatives:** the reaction-day gap on heavy volume relates to [[High-Volume Return Premium]]. The small 5-day tail after the reaction day (variant C) is a short-horizon continuation, the opposite of [[Short-Term Reversal]] (hypothesis; not measured against it here).
 - **Trials:** 55 cells, one or two significant by chance. See [[Deflated Sharpe Ratio and Backtest Overfitting]].
 - **Use:** the surprise sign cannot back a long on large US stocks (measured: no edge in variants A and B). Use earnings dates as an event veto on holding through a report. Market: US (Nasdaq). IDX has no equivalent test here; do not port.
+
+## Measured on IDX (2026-12-10, round 12)
+First IDX test, with filing dates from www.idx.id `GetFinancialReport` (23,470 quarterly and annual reports, report
+years 2019-2026; the earliest upload time of each) and the announcement return as the surprise (no point-in-time
+consensus exists in free data). Rules fixed before the run (`scripts/research/idx_round12/PREREG.md`, N2): buy at the
+next open when the two-day return after the filing beats IHSG by a threshold, 3 ATR stop, out after a fixed hold;
+IDX fees and slippage; stocks trading Rp 1 bn a day.
+On IDX the announcement-return drift beat its control out of sample but stayed below the gates: +0.148R a trade and profit factor 1.23 on 535 held-out trades, +0.081R with one tick of slippage.
+Design (d1 2019-07 to 2023): 1 of 9 cells passed, a 3% beat held 60 sessions (690 trades, 37.8% wins against a
+31.6% break-even, +0.175R, profit factor 1.32). Holdout (2024-01 to 2026-11, one look): 535 trades, 31.0% wins
+(break-even 26.8%), +0.72% a trade against +0.25% for the filings below the threshold. Not a strategy. Tables:
+[[2026-12-10 IDX round 12 meta-labeling, exits and new families]]; story: [[2026-12-10 IDX strategies round 12]].

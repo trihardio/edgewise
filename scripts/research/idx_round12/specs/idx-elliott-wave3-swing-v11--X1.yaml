@@ -1,0 +1,124 @@
+# Round 12 research spec (scripts/research/idx_round12/PREREG.md, part 3): idx-elliott-wave3-swing-v11 with exit X1.
+name: IDX Elliott Wave 3 Swing v11 X1
+summary: 'Round 12 exit version X1 of idx-elliott-wave3-swing-v11 (research only):
+  {"manage": {"partials": [{"at_r": 1, "pct": 33}], "breakeven_at_r": 1}}'
+spec_note: '[[IDX Elliott Wave 3 Swing]]'
+status: idea
+kind: swing
+market: idx
+symbols:
+- IDX:ITMG
+- IDX:BRPT
+- IDX:ANTM
+- IDX:MDKA
+- IDX:PTBA
+timeframe: 1d
+start: 2018-01-01
+end: null
+indicators:
+  ma20: sma(close, 20)
+  ma50: sma(close, 50)
+  ma100: sma(close, 100)
+  ma200: sma(close, 200)
+  atr_pct: atr(14) / close * 100
+  wave2: highest(in_fib_zone(0.5, 0.786, 5), 15) > 0
+  trail: highest(close, 22) - 4 * atr(22)
+long:
+  rules:
+  - wave2
+  - bos_up(5)
+  - close > 1 * ma200
+  - roc(close, 252) > 40
+  - ma50 > ma200
+  - ma200 > prev(ma200, 20)
+  - pct_rank(atr_pct, 250) < 50
+  confluences:
+    min_score: 3
+    items:
+    - name: 200-day average up 3.5% in 20 sessions
+      when: ma200 > 1.035 * prev(ma200, 20)
+      weight: 1
+    - name: 20% or more above the 200-day average
+      when: close > 1.2 * ma200
+      weight: 1
+    - name: Up more than 30% over 120 sessions
+      when: roc(close, 120) > 30
+      weight: 1
+    - name: Signal bar larger than 1.4 ATR
+      when: range_norm(14) > 1.4
+      weight: 1
+    - name: Volume above 1.3x average
+      when: rvol(20) > 1.3
+      weight: 1
+short: null
+exit:
+  stop:
+    type: atr
+    length: 14
+    mult: 3
+  target:
+    type: none
+  time_stop_bars: 126
+  exit_when: close < trail or close < ma100
+  manage:
+    partials:
+    - at_r: 1
+      pct: 33
+    breakeven_at_r: 1
+risk:
+  initial_equity: 100000000
+  risk_per_trade_pct: 1.0
+  max_position_pct: 20
+costs: market
+explain:
+- concept: elliott-wave3
+  role: rule
+  text: Wave 1 is the last confirmed up-leg (swing low to swing high, 5 bars each
+    side). Wave 3 is the break that follows a wave-2 pullback of that leg.
+- concept: fibonacci
+  role: rule
+  text: 'Wave 2: on at least one of the last 15 bars, price had pulled back 50% to
+    78.6% of that up-leg.'
+- concept: bos
+  role: rule
+  text: 'Wave 3 starts: this bar closes above the last confirmed swing high (5 bars
+    each side) after the bar before did not.'
+- concept: ma-trend
+  role: rule
+  text: 'The long trend is up: the close and the 50-day average are above the 200-day
+    average, and that average is higher than 20 sessions ago.'
+- concept: null
+  role: rule
+  text: The close is more than 40% above the close 252 sessions (about a year) ago.
+- concept: volatility-rank
+  role: rule
+  text: ATR(14) as a share of price ranks below 50% of its last 250 days, so the stock
+    is calm for its own history.
+- concept: ma-trend
+  role: confluence
+  text: The 200-day average is at least 3.5% higher than 20 sessions ago. One of five
+    strength checks; at least 3 must hold to enter.
+- concept: ma-trend
+  role: confluence
+  text: The close is at least 20% above the 200-day average. One of five checks.
+- concept: null
+  role: confluence
+  text: The close is more than 30% above the close 120 sessions ago. One of five checks.
+- concept: null
+  role: confluence
+  text: The signal bar's high-low range is more than 1.4 times ATR(14). One of five
+    checks.
+- concept: relative-volume
+  role: confluence
+  text: Relative volume (20 bars) is above 1.3. One of five checks.
+- concept: null
+  role: exit
+  text: Stop 3 ATR(14) below the entry, no fixed target. Closed after 126 sessions
+    if still open (from 105 on the first close in profit). Long only.
+- concept: ma-trend
+  role: exit
+  text: 'Trailing exit: sells at the next open once a close is more than 4 ATR(22)
+    below the highest close of the last 22 sessions.'
+- concept: ma-trend
+  role: exit
+  text: Exits at the next open once a close falls below the 100-day average.

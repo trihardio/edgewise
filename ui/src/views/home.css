@@ -137,6 +137,7 @@
 .qp-lim { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s4); padding: 0 var(--s4); font-size: var(--text-sm); color: var(--faint); }
 .qp-lim b { font-weight: 600; margin-left: 2px; }
 .qp-lim small { font-size: var(--text-xs); color: var(--faint); }
+.qp-prov { font-size: var(--text-xs); color: var(--accent); } /* the limits are the rule set BEI has not confirmed yet */
 .qp-warn { margin: var(--s2) var(--s4) 0; font-size: var(--text-xs); color: var(--accent); line-height: 1.45; }
 
 .qp-range { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--s2); padding: 0 var(--s4); font-size: var(--text-xs); color: var(--mute); }

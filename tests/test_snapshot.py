@@ -26,7 +26,21 @@ def test_idx_limits_match_bei_bands(ref, ara, arb):
 
 
 def test_idx_limits_flag_stale_rules():
-    assert snapshot.idx_limits(1000, IDX, today="2027-01-02")["stale"] is True
+    no_next = {**IDX, "auto_rejection": {k: v for k, v in IDX["auto_rejection"].items() if k != "next"}}
+    assert snapshot.idx_limits(1000, no_next, today="2027-01-02")["stale"] is True
+
+
+@pytest.mark.parametrize(("ref", "ara", "arb"), [
+    (5675, 6800, 4540),  # 20% both ways above Rp5,000 (Katadata 2026-09-21 table, Kep-00136/BEI/09-2026)
+    (1000, 1250, 750),   # 25% both ways up to Rp5,000
+    (100, 135, 65),      # 35% both ways up to Rp200 (the Katadata worked example: Rp100 -> 135 / 65)
+    (10, 11, 9),         # Rp1-10: Rp1 each way, unchanged
+])
+def test_idx_limits_switch_to_symmetric_bands_on_2027_01_01(ref, ara, arb):
+    got = snapshot.idx_limits(ref, IDX, today="2027-01-01")
+    assert (got["ara"], got["arb"]) == (ara, arb)
+    assert got["stale"] is False and got["provisional"] is True and got["valid_until"] == ""
+    assert snapshot.idx_limits(ref, IDX, today="2026-12-31")["provisional"] is False
 
 
 def test_idx_tick_bands():

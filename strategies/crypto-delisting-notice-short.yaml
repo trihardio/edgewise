@@ -13,6 +13,8 @@
 # Differences from the research rule: tags are left out, and the live scan enters when it next runs, up to an hour
 # after the research entry (the open of the next hourly bar). Checked 2026-12-07 on the research's 106 held-out
 # delisting trades: this file fires on the same entry bar for all 106, with the same stop distance.
+# Round 12 (2026-12-10): the same rule on 159 independent Bybit and OKX delisting notices (Binance perp) made +0.41R,
+# day t 1.47, 2026 -0.25R: FAILED its pre-declared rule; it does not shorten this forward test.
 # Caution: about a third of trades win; most stop out within a day. A short on a delisted coin can gap far past its
 # stop (ANC, 2022-05-13: -112% of the position with no stop). Funding on a falling coin is often paid by the short.
 # Signals on bar CLOSE, fill at NEXT bar's OPEN.

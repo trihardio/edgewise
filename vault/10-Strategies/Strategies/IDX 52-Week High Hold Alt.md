@@ -112,6 +112,19 @@ structure]], section 5.
 - An Alt v4 setup is a paper stop order one tick above the signal bar's high, live for 2 trading days, then dropped
   unfilled. Details and limits: [[Decision Log]] D-165.
 
+## Round 12 (2026-12-10): no rule change
+Measured in [[2026-12-10 IDX strategies round 12]] (tables: [[2026-12-10 IDX round 12 meta-labeling, exits and new families]]).
+- **Managed exits** (entries 2018-2026, beside the plain version): none kept. A third off at +1R with break-even raises
+  the win rate from 36.5% to 53.2% (break-even 34.5%) but cuts the trade from +0.984R to +0.558R and
+  the demo account from 381.4% to 171.32%. A 20-session soft time stop: 47.3% wins, +0.469R, demo 251.17%.
+- **One IDX tick of slippage a side** instead of 10 bps (median tick 48.5 bps of price), entries 2018-2026:
+  +0.982R becomes +0.894R, win 36.4% becomes 36.0%, demo 381.4% becomes
+  300.3%; whole-window gates still pass with ticks. Only stocks the live scan lists (Rp 1 bn a day):
+  406 trades, +0.766R with ticks.
+- **Meta-model filter** (walk-forward 2013-2026, failed overall): here +0.785R on 651 trades against
+  +0.817R on the 460 it would take; demo 440.35% against 525.57%. Not wired.
+- **Entries in 2026** (closed by 2026-11-27): 58 trades, 15.5% wins, -0.604R a trade.
+
 ## Concepts used (linked 2026-12-05)
 From the rules' DSL calls, joined to the concept library (`config/concepts.yaml`, `python -m edgewise concepts`).
 - `strategies/idx-52w-high-hold-alt-v3.yaml`: [[Time-Series Momentum]] · [[High-Volume Return Premium]] · [[Volatility Estimators]] · [[52-Week High Anchoring]]

@@ -85,3 +85,10 @@ export function placedSince(prev: ReadonlySet<string> | null, bot: ForwardBotSta
   for (const r of bot.runs) for (const p of r.picks) if (p.ok) keys.add(pickKey(r.id, p))
   return { keys, fresh: prev !== null && [...keys].some((k) => !prev.has(k)) }
 }
+
+/** The line beside the early-exit switch: off, no measured rule yet, or how many trades it has closed. */
+export function earlyLine(e: NonNullable<ForwardBotState['early']>): string {
+  if (!e.on) return 'Off: only the stop, the target and the protect rules close a trade.'
+  if (!e.rules.length) return 'On, but no rule has passed its test yet, so none closes a trade early.'
+  return `${e.closed} ${e.closed === 1 ? 'trade' : 'trades'} closed early so far.`
+}

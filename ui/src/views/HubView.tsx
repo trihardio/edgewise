@@ -129,8 +129,10 @@ function Scene({ active, covers, tz, foot, onPoint, onOpen }: { active: View | n
   useEffect(() => {
     const cv = ref.current!, g = cv.getContext('2d')!
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches
-    const ink = Object.fromEntries(['--text-1', '--text-2', '--faint', '--up', ...INKS].map((t) => [t, inkOf(cv, t)])) as Record<string, [number, number, number]>
+    const ink = Object.fromEntries(['--text-1', '--text-2', '--faint', '--up', '--chrome', ...INKS].map((t) => [t, inkOf(cv, t)])) as Record<string, [number, number, number]>
     const font = getComputedStyle(cv).fontFamily
+    // a label sits over land dots and light beams: a dark outline under the text keeps it readable
+    const label = (txt: string, x: number, y: number) => { g.lineJoin = 'round'; g.lineWidth = 3.5; g.strokeStyle = rgba(ink['--chrome'], 0.85); g.strokeText(txt, x, y); g.fillText(txt, x, y) }
     const rnd = mulberry(7), stars = Array.from({ length: 280 }, () => ({ x: rnd(), y: rnd(), a: 0.15 + rnd() * 0.6, f: 0.4 + rnd() * 1.4, big: rnd() > 0.95 }))
     let raf = 0, last = 0
 
@@ -199,9 +201,9 @@ function Scene({ active, covers, tz, foot, onPoint, onOpen }: { active: View | n
         g.beginPath(); g.arc(x, y, 1.8, 0, Math.PI * 2); g.fill()
         g.font = `${hot ? 600 : 400} 11.5px ${font}`; g.textAlign = p.left ? 'right' : 'left'; g.textBaseline = 'middle'
         g.fillStyle = rgba(ink['--text-1'], hot ? 1 : 0.62)
-        g.fillText(p.name, x + (p.left ? -16 : 16) * k, y + 14 * k)
+        label(p.name, x + (p.left ? -16 : 16) * k, y + 14 * k)
         g.fillStyle = rgba(ink['--text-2'], hot ? 0.9 : 0.5)
-        g.fillText(s ? s.state : '', x + (p.left ? -16 : 16) * k, y + 28 * k)
+        label(s ? s.state : '', x + (p.left ? -16 : 16) * k, y + 28 * k)
       }
 
       // the screens: a small ringed marker each; the lit one sends its light down to the markets it covers
@@ -235,7 +237,7 @@ function Scene({ active, covers, tz, foot, onPoint, onOpen }: { active: View | n
         g.restore()
         g.font = `${hot ? 600 : 400} ${hot ? 14 : 12.5}px ${font}`; g.textAlign = 'left'; g.textBaseline = 'middle'
         g.fillStyle = rgba(ink['--text-1'], hot ? 1 : 0.42)
-        g.fillText(n.short, x + (hot ? 28 : 20), y + 1)
+        label(n.short, x + (hot ? 28 : 20), y + 1)
       })
       live.current.spots = spots
     }

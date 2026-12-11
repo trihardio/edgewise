@@ -20,7 +20,8 @@ export function OutlookSection({ brief, wide }: { brief: Brief; wide?: boolean }
       <div className="bf-cq">
       <ul className="rep-tiles bf-t5">
         <Tile label="Next session, 80% range" value={`${fmtNum(r.low80, 0)} – ${fmtNum(r.high80, 0)}`}
-          note={`held ${rate(r.held80.rate)} of ${n(r.held80.sessions)} · ${fmtNum(r.width80_pct, 1)}% wide`} />
+          note={`held ${rate(r.held80.rate)} of ${n(r.held80.sessions)} · ${fmtNum(r.width80_pct, 1)}% wide`}
+          info={r.held80_model ? `Corrected live since round 12: widened after misses, narrowed after hits, so it keeps holding about 80%. The model's own band, ${fmtNum(r.low80_model ?? NaN, 0)} – ${fmtNum(r.high80_model ?? NaN, 0)}, held ${rate(r.held80_model.rate)} of the same ${n(r.held80_model.sessions)} sessions.` : undefined} />
         <Tile label="Next session, 50% range" value={`${fmtNum(r.low50, 0)} – ${fmtNum(r.high50, 0)}`}
           note={`held ${rate(r.held50.rate)} of ${n(r.held50.sessions)}`} />
         <Tile label="Direction at the close" value={o.direction_at_close.edge ? 'Edge found' : 'No edge'}

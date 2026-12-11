@@ -168,11 +168,15 @@ function WorldMap({ world, base, proj, fills, diverge, tags, selected, tz, fly, 
       hits = []
       const order = [...L.tags].sort((a, b) => Number(b.code === L.selected) - Number(a.code === L.selected) || b.rank - a.rank)
       g.font = `500 11.5px ${font}`; g.textBaseline = 'middle'; g.textAlign = 'left'
+      // the list and the card lie over the map: a tag that would run in under them is a dot, not a label cut off at their edge
+      const cr = cv.getBoundingClientRect()
+      const over = [...(cv.parentElement?.querySelectorAll('.world-list, .world-card') ?? [])].map((e) => { const r = e.getBoundingClientRect(); return { x0: r.left - cr.left, y0: r.top - cr.top, x1: r.right - cr.left, y1: r.bottom - cr.top } })
       for (const tg of order) for (const [x, y] of at(tg.lon, tg.lat)) {
         if (x < -60 || x > w + 60 || y < -20 || y > h + 20) continue
         const sel = tg.code === L.selected, wn = g.measureText(tg.name).width, wv = g.measureText(tg.value).width
         const box = { code: tg.code, x0: x + 9, y0: y - 11, x1: x + 9 + wn + wv + 20, y1: y + 11 }
-        const clash = hits.some((b) => box.x0 < b.x1 + 4 && box.x1 > b.x0 - 4 && box.y0 < b.y1 + 2 && box.y1 > b.y0 - 2)
+        const under = over.some((b) => box.x0 < b.x1 && box.x1 > b.x0 && box.y0 < b.y1 && box.y1 > b.y0)
+        const clash = under || hits.some((b) => box.x0 < b.x1 + 4 && box.x1 > b.x0 - 4 && box.y0 < b.y1 + 2 && box.y1 > b.y0 - 2)
         g.save(); g.translate(x, y); g.rotate(Math.PI / 4)
         g.fillStyle = rgba(sel ? ink['--data'] : ink['--chrome'], 1); g.strokeStyle = rgba(ink['--text-1'], 0.95); g.lineWidth = 1.2
         g.fillRect(-3.6, -3.6, 7.2, 7.2); g.strokeRect(-3.6, -3.6, 7.2, 7.2)

@@ -200,6 +200,7 @@ def span(seconds: float) -> str:
 # ── reviewing a loss ─────────────────────────────────────────
 CONCLUSION = {
     "manual": "Closed by hand before its stop, so it says little about the strategy.",
+    "early": "The bot closed it early, before its stop, on an early-exit rule.",
     "stopped_early": "The direction was right, but the stop was too close.",
     "gave_back": "The entry worked, but nothing protected the gain.",
     "market": "Bitcoin moved against it while it was open.",
@@ -211,12 +212,13 @@ CONCLUSION = {
     "no_setup": "Its setup is unknown, so it cannot be judged against a strategy.",
 }
 CAUSE = {  # the short form the strategy table counts
-    "manual": "closed by hand", "stopped_early": "stop too close", "gave_back": "gain given back",
+    "manual": "closed by hand", "early": "closed early by a rule", "stopped_early": "stop too close", "gave_back": "gain given back",
     "market": "Bitcoin against it", "no_follow": "never worked", "late": "late entry", "costs": "high costs",
     "weak": "weak setup", "crowd": "opened in a crowd", "no_setup": "setup unknown",
 }
 FIX = {
     "manual": "Let the stop or the target close it, so the result tests the strategy.",
+    "early": "Compare it with where its stop or target would have closed it; switch the rule off if that keeps winning.",
     "stopped_early": "Backtest a wider stop. The size shrinks with it, so the risk stays the same.",
     "gave_back": "Backtest taking part off at 1R, or a break-even stop at 1R, against the plain exit. Both also cut winners short.",
     "market": "Backtest a Bitcoin filter: no new longs while Bitcoin falls and no new shorts while it rises.",
@@ -235,6 +237,8 @@ def review(v: dict[str, Any]) -> dict[str, Any]:
     best, found = v["best_r"], {}
     if v["reason"] == "manual":
         found["manual"] = f"You closed it at {v['r']:+.1f}R."
+    if v["reason"] == "early":
+        found["early"] = f"Closed at {v['r']:+.1f}R by the early exit: {v.get('detail') or 'rule not recorded'}."
     if v["after_r"] is not None and v["after_r"] >= 1:
         hit = f", past its {v['rr']:.1f}R target" if v["rr"] and v["after_r"] >= v["rr"] else ""
         found["stopped_early"] = f"In the {span(v['after_h'] * 3_600)} after the stop the price reached {v['after_r']:+.1f}R from the entry{hit}."
@@ -346,7 +350,7 @@ def closed_view(t: dict[str, Any], peers: list[dict[str, Any]], errors: dict[str
             high, low = max(high, t["exit"]), min(low, t["exit"])
     v = _view(t, high, low, peers)
     costs = t["entry_fee"] + t["exit_fee"] + t["funding"]
-    return v | {"exit": t["exit"], "closed": t["closed"], "reason": t["reason"], "pnl": t["pnl"], "r": t["r"],
+    return v | {"exit": t["exit"], "closed": t["closed"], "reason": t["reason"], "detail": t.get("detail"), "pnl": t["pnl"], "r": t["r"],
                 "held": t["closed"] - t["opened"], "cost_r": costs / t["risk"] if t["risk"] else None,
                 "steps": None if t.get("exits") else exit_steps(_evidence(t), v["best_r"]), "after_r": None, "after_h": None, "btc_pct": None,
                 "review": None}

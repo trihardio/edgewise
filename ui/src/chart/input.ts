@@ -5,12 +5,12 @@ import type { IChartApi, ISeriesApi, SeriesType } from 'lightweight-charts'
 import type { Candle } from '../api'
 import { marketOf, priceDecimals } from '../lib/format'
 import { getState, setPlan } from '../lib/store'
-import { addDrawing, adoptCopy, afterDrawing, draw, drawingsOf, magnetNow, findDrawing, openEditor, POSITION, RANGE_SEL, selectedRange, setBox, TRENDS, updateDrawing, type Anchor, type Box, type Drawing, type ShapeTool, type Tool } from './drawings'
+import { addDrawing, adoptCopy, adoptPosition, afterDrawing, draw, drawingsOf, magnetNow, findDrawing, openEditor, POSITION, RANGE_SEL, selectedRange, setBox, TRENDS, updateDrawing, type Anchor, type Box, type Drawing, type ShapeTool, type Tool } from './drawings'
 import { atr14, barStep, boxTime, dragBox, dragRange, logicalOfTime, placeBox, roundTo, timeOfLogical } from './geometry'
 import { addRange, prefs, profileShown, rangeKey, setDfp, setRanges, type CandleRange } from './prefs'
 import { isImageSrc, isNote } from './drawstyle'
 import { FREEHAND, isShapeTool, OPEN, SHAPE_POINTS } from './shapes'
-import type { DrawingsPrimitive, Hit } from './primitive'
+import { TV_POS, type DrawingsPrimitive, type Hit, type PositionCopy } from './primitive'
 import { setUi, toast } from './state'
 
 export interface InputEnv {
@@ -21,6 +21,7 @@ export interface InputEnv {
   candles(): Candle[]
   symbol(): string
   copies(): Drawing[] // the copied TradingView drawings that can become the trader's own
+  positions(): PositionCopy[] // the copied TradingView long/short positions
 }
 
 interface Pt { x: number; y: number }
@@ -160,7 +161,8 @@ export function attachInput(env: InputEnv): () => void {
     const target = drawingsOf(draw.get(), sym).find((x) => x.id === id)
     if (target?.kind === 'shape') { // a shape made with the drawing tools: drag a handle to move one point, the line to move all
       if (part === 'body' && gs.orig.pts) updateDrawing(sym, id, { pts: gs.orig.pts.map((a) => ({ t: timeOfLogical(c, logicalOfTime(c, a.t, step) + dl, step), p: roundPrice(a.p + dp) })) })
-      else if (part.startsWith('p') && snapped) { const k = Number(part.slice(1)), to = lock(snapped, gs.orig.pts?.[k])!; updateDrawing(sym, id, { pts: target.pts.map((a, j) => (j === k ? to : a)) }) }
+      // a channel's third handle sits under its second point (shapes.ts handlePoints), so it moves up and down only
+      else if (part.startsWith('p') && snapped) { const k = Number(part.slice(1)), at = lock(snapped, gs.orig.pts?.[k])!, to = target.shape === 'channel' && k === 2 ? { ...at, t: target.pts[1].t } : at; updateDrawing(sym, id, { pts: target.pts.map((a, j) => (j === k ? to : a)) }) }
       return
     }
     if (part === 'a' || part === 'b') { if (snapped) updateDrawing(sym, id, { [part]: lock(snapped, gs.orig[part]) }) }
@@ -318,9 +320,13 @@ export function attachInput(env: InputEnv): () => void {
     shift = e.shiftKey
     if (s.tool !== 'cursor') { e.stopPropagation(); e.preventDefault(); lastPt = pt; begin({ kind: 'tool', tool: s.tool, down: pt }); return }
     shift = e.shiftKey
-    const hit = s.locked ? null : env.prim.hit(pt.x, pt.y) // ⇧ + press on a drawing: a horizontally locked drag
-    if (e.shiftKey && !hit) { e.stopPropagation(); e.preventDefault(); draw.set({ tool: 'measure', measure: null }); begin({ kind: 'tool', tool: 'measure', down: pt }); return } // ⇧ + click on the chart: measure, like TradingView
-    if (!hit) { if (!s.locked) pressed = pt; if (s.selected || s.measure) draw.set({ selected: null, measure: null }); return } // the chart pans
+    const found = s.locked ? null : env.prim.hit(pt.x, pt.y) // ⇧ + press on a drawing: a horizontally locked drag
+    if (e.shiftKey && !found) { e.stopPropagation(); e.preventDefault(); draw.set({ tool: 'measure', measure: null }); begin({ kind: 'tool', tool: 'measure', down: pt }); return } // ⇧ + click on the chart: measure, like TradingView
+    if (!found) { if (!s.locked) pressed = pt; if (s.selected || s.measure) draw.set({ selected: null, measure: null }); return } // the chart pans
+    // a copied TradingView position becomes the plan's box, and this press is on that box
+    const own = found.id.startsWith(TV_POS) ? env.positions().find((c) => TV_POS + c.id === found.id) : undefined
+    if (found.id.startsWith(TV_POS) && !(own && adoptPosition(env.symbol(), own.id, own.pos, fmt))) return
+    const hit: Hit = found.id.startsWith(TV_POS) ? { id: POSITION, part: 'body' } : found
     const copy = env.copies().find((d) => d.id === hit.id)
     if (copy) adoptCopy(env.symbol(), copy)
     if (hit.id !== POSITION && findDrawing(hit.id, env.symbol())?.locked) { draw.set({ selected: hit.id, measure: null }); return } // locked: selected, not moved

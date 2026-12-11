@@ -71,7 +71,10 @@ def test_time_stop_is_the_smaller_of_the_strategy_and_the_mode_cap():
 def test_every_stock_gets_idx_costs_long_only_on_an_idr_account_and_the_spec_is_untouched():
     spec = dataclasses.replace(load_spec(SPEC), costs={"fee_pct": 0.5, "slippage_bps": 99, "lot_size": 0})
     s = batch.stock_spec(spec, "swing", "IDX:BBRI", 60)
-    assert engine.Costs.from_spec(s) == engine.Costs(0.15, 0.25, 10.0, 100.0)
+    assert engine.Costs.from_spec(s) == engine.Costs(0.15, 0.25, 10.0, 100.0, 0.0, 1.0)  # one tick a side (D-182)
+    c = engine.Costs.from_spec(s)
+    assert c.slip(6325.0) == 25 / 6325 and c.slip(300.0) == 2 / 300  # the tick of each price band, not 10 bps
+    assert c.scaled(2).slip(6325.0) == 50 / 6325
     assert (s.market, s.symbols, s.timeframe, s.short) == ("idx", ["IDX:BBRI"], "1d", None)
     assert batch.stock_spec(spec, "intraday", "IDX:BBRI", 21).timeframe == "1h"
     assert s.risk["initial_equity"] == batch.IDX_EQUITY
@@ -229,7 +232,7 @@ def test_job_lifecycle_saves_results_report_and_survives_a_reload(sandbox, monke
     assert job["status"] == "done" and job["error"] is None and (job["done"], job["total"]) == (4, 4)
     assert (job["mode"], job["tf"], job["start"], job["oos"]) == ("swing", "1d", "2018-01-01", 0.3)
     assert job["costs"] == {"buy_fee_pct": 0.15, "sell_fee_pct": 0.25, "slippage_bps": 10.0, "lot_size": 100.0,
-                           "funding_pct_8h": 0.0}  # funding is a crypto perpetual cost: none on IDX
+                           "funding_pct_8h": 0.0, "slippage_ticks": 1.0}  # no funding on IDX; one tick a side
     rows = {r["symbol"]: r for r in job["rows"]}
     assert [r["symbol"] for r in job["rows"]] == ["IDX:AAA", "IDX:BBB", "IDX:CCC", "IDX:DDD"]  # universe order
     assert rows["IDX:CCC"]["error"] == "no data from yfinance" and rows["IDX:CCC"]["result_id"] is None
@@ -256,8 +259,8 @@ def test_job_lifecycle_saves_results_report_and_survives_a_reload(sandbox, monke
     note = next((sandbox / "vault").glob("*.md"))
     assert job["report"] == str(note) and note.name.endswith(" EMA Pullback (example) IDX custom swing.md")
     text = note.read_text(encoding="utf-8")
-    assert "Survivorship bias" in text and "Tick size (fraksi harga) is not modelled" in text
-    assert "buy 0.15% / sell 0.25% / slippage 10.0 bps" in text and "IDX:CCC: no data from yfinance" in text
+    assert "Survivorship bias" in text and "Slippage is 1 tick (fraksi harga) a fill" in text
+    assert "buy 0.15% / sell 0.25% / slippage 1 tick" in text and "IDX:CCC: no data from yfinance" in text
     assert len(list((sandbox / "vault").glob("*.md"))) == 1
 
     batch._JOBS.clear()  # a server reload: the finished job comes back from disk

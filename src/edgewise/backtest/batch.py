@@ -597,7 +597,8 @@ def write_report(job: dict[str, Any]) -> str:
     head = (f"Spec `{job['spec']}` · {job['mode']} mode ({job['tf']} bars, holding capped at {stop}) · universe "
             f"{job['universe']}, {job['total']} {'coins' if mk == 'crypto' else 'stocks'} · data from {job['start']} "
             f"({'the exchange public candles, funding charged' if mk == 'crypto' else 'Yahoo, dividend-adjusted'}) · costs: "
-            f"buy {c['buy_fee_pct']}% / sell {c['sell_fee_pct']}% / slippage {c['slippage_bps']} bps · lot "
+            f"buy {c['buy_fee_pct']}% / sell {c['sell_fee_pct']}% / slippage "
+            f"{format(c['slippage_ticks'], 'g') + ' tick' if c.get('slippage_ticks') else str(c['slippage_bps']) + ' bps'} · lot "
             f"{c['lot_size']:g} · {'long and short' if mk == 'crypto' else 'long only'} · account {m['currency']} {m['equity']:,} · out-of-sample = "
             + (f"every trade entered from {job['oos']}." if isinstance(job["oos"], str)
                else f"last {int(job['oos'] * 100)}% of each stock's bars."))
@@ -666,7 +667,10 @@ def write_report(job: dict[str, Any]) -> str:
           (f"- **Do not pick winners from the table.** The best 5 of {job['total']} are partly luck. A strategy is "
            "not an edge until it passes the gates and a forward test.")]
     if mk == "idx":
-        L += [("- **Tick size (fraksi harga) is not modelled.** Fills are open ± 10 bps, not rounded to the exchange "
+        L += [(f"- **Slippage is {format(c['slippage_ticks'], 'g')} tick (fraksi harga) a fill**, the tick of the "
+               "price's band (a median 48-61 bps of price on 2018-2026 entries). Yahoo's dividend-adjusted prices are "
+               "not tick-aligned, so fills are not rounded to the tick.") if c.get("slippage_ticks") else  # D-182
+              ("- **Tick size (fraksi harga) is not modelled.** Fills are open ± 10 bps, not rounded to the exchange "
                "tick, and Yahoo's dividend-adjusted prices are not tick-aligned. One tick was wider than 10 bps for all "
                "45 LQ45 stocks at the prices of 2026-11-24 (median 0.43% of price, GOTO 3.7%), so real spreads cost "
                "more than this run charges."),

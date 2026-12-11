@@ -7,7 +7,7 @@ timeframe: 1h
 yaml: strategies/idx-intraday-prior-day-high-break-v3.yaml
 tags: [strategy, intraday, idx, breakout]
 source: claude
-updated: 2026-11-26
+updated: 2026-12-11
 ---
 # IDX Intraday Prior-Day High Break
 
@@ -79,3 +79,11 @@ What we learned (v3):
 ## Concepts used (linked 2026-12-05)
 From the rules' DSL calls, joined to the concept library (`config/concepts.yaml`, `python -m edgewise concepts`).
 - `strategies/idx-intraday-prior-day-high-break-v3.yaml`: [[Time-Series Momentum]] · [[Volatility Estimators]] · [[Market Breadth]]
+
+## Round 13 (2026-12-11): replay on bars it was never tuned on (D-186)
+`strategies/idx-intraday-prior-day-high-break-v3.yaml`, unchanged, on IDX hourly bars 2020-04-16 to 2023-01-06 (the app's own hourly
+cache starts 2024-12, where this rule was designed), the live scan's top 60 rebuilt for each day, fees plus one tick a
+fill: 121 trades, 30.6% wins against a 41.8% break-even, −0.282R a trade, profit factor 0.61, demo account −8.8%, −0.52R at 2× costs; it loses on its own design window too (−0.248R on 86 trades). **It fails**
+the rule set before the run (mean R above 0, day-clustered 5th percentile above 0, profit factor 1.3 or more, positive
+at 2× costs). `pdh()` was empty on Mondays and after holidays until D-186; with that fixed (diagnostic) signals rise and the replay is still −0.165R. A limit 0.5 ATR below the signal filled the worse trades (W2). Status not changed: whether the
+hourly strategies stay in the scan is Rassam's call. [[2026-12-11 Strategies round 13]]

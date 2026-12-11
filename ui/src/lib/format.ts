@@ -23,7 +23,7 @@ export function assetOf(symbol: string): string {
 /** Why a paper trade closed. */
 export const PAPER_REASON = {
   stop: 'Stop', target: 'Target', manual: 'Closed by hand', exit_rule: 'Exit rule', early_profit: 'Early profit',
-  time_stop: 'Time limit', soft_time_stop: 'Time limit, in profit',
+  time_stop: 'Time limit', soft_time_stop: 'Time limit, in profit', early: 'Early exit',
 } as const satisfies Record<PaperReason, string>
 
 export const tickerOf = (symbol: string) => symbol.split(':').slice(1).join(':') || symbol

@@ -172,6 +172,20 @@ export function fromShape(s: TvShape, defaults: Record<StyleKey, Style>): Drawin
   return { id, kind: 'shape', shape: k, pts, ...extra }
 }
 
+/** A long or short position copied from TradingView (LineToolRiskRewardLong / Short) as the plan it stands for: entry, stop and
+ * first target from its distances in ticks (as paint.ts draws them), and the two times of its box. Null without a tick size,
+ * without a stop and a target, or with a box that has no width. It has no drawing of its own: pressing it makes it the plan. */
+export function positionOf(s: TvShape, tick: number | null): { side: 'long' | 'short'; entry: number; stop: number; target: number; t: number; end: number } | null {
+  const long = s.tool === 'LineToolRiskRewardLong'
+  if (!long && s.tool !== 'LineToolRiskRewardShort') return null
+  const [a, b] = s.points, stopTicks = s.props.stopLevel, profitTicks = s.props.profitLevel
+  if (!tick || !a || !b || typeof stopTicks !== 'number' || typeof profitTicks !== 'number' || !(stopTicks > 0) || !(profitTicks > 0)) return null
+  const dir = long ? 1 : -1, entry = a.price, stop = entry - dir * stopTicks * tick, target = entry + dir * profitTicks * tick
+  const t = Math.min(a.t, b.t), end = Math.max(a.t, b.t)
+  if (![entry, stop, target, t, end].every(Number.isFinite) || end <= t || stop <= 0 || target <= 0) return null
+  return { side: long ? 'long' : 'short', entry, stop, target, t, end }
+}
+
 // ── hit testing, in pane pixels ──────────────────────────────────────────────
 
 const near = (a: number, b: number, tol: number) => Math.abs(a - b) <= tol
@@ -185,7 +199,7 @@ const onPolyline = (p: Px, pts: Px[], tol = 6) => pts.some((q, i) => i > 0 && se
 /** What part of a shape is under (x, y): "p<i>" for a point's handle, "body" for the shape itself, or null. */
 export function shapeHit(shape: ShapeTool, like: ShapeLike, pts: Px[], project: PtFn, x: number, y: number, W: number, bars?: Bar[]): string | null {
   const p = { x, y }
-  const handles = FREEHAND.includes(shape) ? [] : pts
+  const handles = handlePoints(shape, pts)
   for (let i = 0; i < handles.length; i++) if (Math.hypot(x - handles[i].x, y - handles[i].y) <= 8) return `p${i}`
   const [a, b] = pts
   switch (shape) {
@@ -341,4 +355,11 @@ function moreHit(shape: ShapeTool, like: ShapeLike, pts: Px[], project: PtFn, p:
 }
 
 /** Points that get a handle when the shape is selected. */
-export const handlePoints = (shape: ShapeTool, pts: Px[]) => (FREEHAND.includes(shape) ? [] : pts)
+/** Where a shape's handles are drawn and picked up. A channel's third point is wherever the second rail was clicked, so its handle
+ * is shown at that rail's right end, under the second point (input.ts drags it straight up and down). */
+export function handlePoints(shape: ShapeTool, pts: Px[]): Px[] {
+  if (FREEHAND.includes(shape)) return []
+  if (shape !== 'channel' || pts.length < 3 || pts[1].x === pts[0].x) return pts
+  const [a, b, c] = pts
+  return [a, b, { x: b.x, y: b.y + (c.y - (a.y + ((b.y - a.y) / (b.x - a.x)) * (c.x - a.x))) }]
+}

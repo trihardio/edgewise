@@ -1,0 +1,90 @@
+# Round 12 research spec (scripts/research/idx_round12/PREREG.md, part 3): idx-near-high-squeeze-release-momentum with exit X5.
+name: IDX Near-High Squeeze Release Momentum X5
+spec_note: '[[IDX Near-High Squeeze Release]]'
+summary: 'Round 12 exit version X5 of idx-near-high-squeeze-release-momentum (research
+  only): {"soft_time_stop_bars": 20}'
+status: idea
+kind: swing
+market: idx
+symbols:
+- IDX:BBCA
+- IDX:BBRI
+- IDX:BMRI
+- IDX:TLKM
+- IDX:ASII
+timeframe: 1d
+start: '2018-01-01'
+end: null
+indicators:
+  ma50: sma(close, 50)
+  ma200: sma(close, 200)
+  atr_pct: atr(14) / close * 100
+  trail: highest(close, 22) - 3 * atr(22)
+  hi250: highest(close, 250)
+  released: prev(squeeze(20), 1) and not squeeze(20)
+long:
+  rules:
+  - released
+  - close >= 0.9 * hi250
+  - breadth(50) > 0.5
+  - close > ma50
+  - roc(close, 252) > 25
+  confluences:
+    min_score: 2.0
+    items:
+    - name: 50-day above 200-day
+      when: ma50 > ma200
+      weight: 1
+    - name: Volume 1.5x average
+      when: rvol(20) > 1.5
+      weight: 1
+    - name: Close above the 20-day high
+      when: close > prev(highest(close, 20), 1)
+      weight: 1
+    - name: Volatility not in top third
+      when: pct_rank(atr_pct, 250) < 67
+      weight: 1
+short: null
+exit:
+  stop:
+    type: atr
+    length: 14
+    mult: 3.0
+  target:
+    type: none
+  time_stop_bars: 60
+  exit_when: close < trail or close < ma200
+  manage:
+    breakeven_at_r: 2
+  soft_time_stop_bars: 20
+risk:
+  initial_equity: 100000000
+  risk_per_trade_pct: 1.0
+  max_position_pct: 20
+costs: market
+explain:
+- concept: null
+  role: rule
+  text: 'Market breadth above 50% and a 12-month gain above 25%: only stocks already
+    in a rising market and a rising year.'
+- concept: squeeze
+  role: entry
+  text: 'The Bollinger bands were inside the Keltner channel yesterday and are outside
+    today: the coil has released.'
+- concept: null
+  role: rule
+  text: The close is within 10% of the one-year high and above the 50-day average.
+- concept: ma-trend
+  role: confluence
+  text: 'The 50-day average is above the 200-day: the longer trend is up.'
+- concept: relative-volume
+  role: confluence
+  text: 'Volume is 1.5 times its 20-day average: the release has buyers behind it.'
+- concept: volatility-rank
+  role: confluence
+  text: 'ATR is not in the top third of its past year: not a stock already swinging
+    wildly.'
+- concept: null
+  role: exit
+  text: Stop 3 ATR below the entry; out on a close 3 ATR(22) below the 22-day closing
+    high or below the 200-day; stop to break-even after +2R; 60-session cap.

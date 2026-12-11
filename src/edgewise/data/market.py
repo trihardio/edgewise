@@ -85,7 +85,9 @@ def load_ohlcv(symbol: str, timeframe: str, start: str | None = None, end: str |
     flag = ("|s" if tf in RESAMPLE else "") + ("|t" if prefix == "BINANCE" and ticker.upper().endswith(".P") else "")
     key = hashlib.md5(f"{symbol}|{tf}|{start}|{end}{flag}".encode()).hexdigest()[:12]
     cache_file = CACHE / f"{symbol.replace(':', '-').replace('/', '')}_{tf}_{key}.csv"
-    if use_cache and cache_file.exists() and end:  # only cache closed historical windows
+    # only closed historical windows are cached: one that ends after today's start is still growing (a copy would freeze it)
+    closed = _is_closed(end)
+    if use_cache and cache_file.exists() and closed:
         return _tag(_drop_idx_filler(_clean(pd.read_csv(cache_file)), prefix, tf), symbol)
 
     if prefix == "IDX":
@@ -98,10 +100,18 @@ def load_ohlcv(symbol: str, timeframe: str, start: str | None = None, end: str |
         df = _ccxt(CEX[prefix], ticker, tf, start, end)
     else:
         raise DataError(f"unknown symbol prefix '{prefix}' in {symbol}")
-    if use_cache and end:
+    if use_cache and closed:
         CACHE.mkdir(parents=True, exist_ok=True)
         df.reset_index().to_csv(cache_file, index=False)
     return _tag(_drop_idx_filler(df, prefix, tf), symbol)
+
+
+def _is_closed(end: Any) -> bool:
+    """True when the window ends no later than the start of today (UTC): every bar in it is final."""
+    if not end:
+        return False
+    t = pd.Timestamp(end)
+    return (t.tz_localize("UTC") if t.tzinfo is None else t) <= pd.Timestamp.now(tz="UTC").floor("D")
 
 
 def _drop_idx_filler(df: pd.DataFrame, prefix: str, tf: str) -> pd.DataFrame:

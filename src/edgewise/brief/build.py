@@ -178,6 +178,29 @@ def _range_bands(ix: pd.DataFrame, rc: dict[str, Any]) -> pd.DataFrame:
         q = (1 - float(b)) / 2
         out[f"low{int(b * 100)}"] = ix["close"] * (1 + lo.rolling(n, min_periods=n // 2).quantile(q) * atrp)
         out[f"high{int(b * 100)}"] = ix["close"] * (1 + hi.rolling(n, min_periods=n // 2).quantile(1 - q) * atrp)
+    return _conformal(ix, out, rc["bands"])
+
+
+def _conformal(ix: pd.DataFrame, out: pd.DataFrame, levels: list[float]) -> pd.DataFrame:
+    """Round 12 (scripts/research/brief_r12/PREREG.md): each band widened after misses and narrowed after hits so it
+    keeps holding its stated share (brief/conformal.py). Row i's correction uses outcomes up to session i only. The
+    model's own band stays as `low80_model` / `high80_model`. Measured on 2020-2026 (Yahoo ^JKSE): the quarter-by-quarter
+    miss of the stated rate fell from 6.6 to 2.2 points for 6.4% more width."""
+    from edgewise.brief import conformal
+
+    cfg, c = conformal.config(), ix["close"]
+    t = np.arange(len(ix), dtype=float)
+    for b in levels:
+        k = int(float(b) * 100)
+        got = cfg.get(f"ihsg:ihsg{k}")
+        if not got:
+            continue
+        lo, hi = out[f"low{k}"] / c - 1, out[f"high{k}"] / c - 1
+        s = conformal.scores(lo, hi, ix["low"].shift(-1) / c - 1, ix["high"].shift(-1) / c - 1)
+        q, _ = conformal.track(t, t + 1, s, got["level"], got["method"], got["param"], got.get("window", 250))
+        alo, ahi = conformal.adjust(lo, hi, q)
+        out[f"low{k}_model"], out[f"high{k}_model"] = out[f"low{k}"], out[f"high{k}"]
+        out[f"low{k}"], out[f"high{k}"] = c * (1 + alo), c * (1 + ahi)
     return out
 
 

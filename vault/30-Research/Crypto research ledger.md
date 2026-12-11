@@ -5,7 +5,7 @@ markets: [crypto]
 status: reference
 tags: [research, crypto, ledger, rounds]
 source: claude
-updated: 2026-12-08
+updated: 2026-12-11
 ---
 
 # Crypto research ledger
@@ -18,6 +18,38 @@ unread. Add the new round's rows at the top when a round ends.
   from the vault notes for [[2026-12-08 Crypto strategies round 11]]. Figures are quoted from the notes; "unread" is
   what the notes state and was not checked against the raw look logs.
 - Round 11's own rows are below, written by the lead from the family reports.
+- Round 12's rows (2026-12-10) were added by its tester; rules in `scripts/research/crypto_round12/PREREG.md`.
+- Round 13's rows (2026-12-11) were written by the lead from W4's report; rules in `scripts/research/crypto_round13/PREREG.md`.
+
+## Round 13 (2026-12-11, D-186): rows added after the round
+
+| ID | Idea | Side | Data | Windows read | Headline numbers | Verdict | Source |
+|---|---|---|---|---|---|---|---|
+| R13-1 | M1 US macro releases (CPI 82, FOMC 55, NFP 62 events): follow or fade the first 5-15 minutes for 1-4 hours, BTC and ETH perps | both | Binance perp 1m bars 2020-2026 (3,651,840 rows each); Federal Reserve calendar; CPI dates from round 9's ALFRED file; NFP dates placed by the BLS convention and confirmed by release-minute volume | Design 2020-01 to 2023-12; validation 2024-01 to 2025-03; holdout NOT read | Design mean R −0.07 to −0.18 in all 8 cells; best validation cell +0.08R (t 0.45, −0.04R at 2x); fades −0.17 to −0.30R; 4.6 trades a month | fails at design | [[2026-12-11 Strategies round 13]] W4 |
+| R13-2 | M2 CME weekend gap on BTC and ETH perps, gap 1% or more, follow or fade, 24 h | both | as R13-1; CME holidays | Design, validation, and ONE holdout look 2025-04-01 to 2026-11-27 (finalist: follow, 24 h); forward 2026-11-28 to 12-10 (3 trades) | Follow: design +0.216R (204 trades), validation +0.398R (74), holdout −0.071R (94 trades, win 35.1% vs 37.8%, PF 0.89, t −0.43, 2x −0.20R); by year 2022 +0.43, 2023 +0.57, 2024 +0.56, 2025 −0.15, 2026 0.00; fade loses in every cell | fails holdout (8 of 8 items) | W4 |
+| R13-3 | M3 US session momentum into the NYSE close, majors | both | as R13-1 | Design, validation; holdout NOT read | Design −0.03 to −0.09R; validation −0.09 to −0.11R (t −2.7 to −6.7), negative before costs | fails | W4 |
+| R13-4 | M4 moves around the funding stamps conditional on funding sign and size, majors (0.14% round trip) | both | as R13-1; 7,609 funding stamps | Design, validation; holdout NOT read | Design −0.06 to −0.08R in all 6 cells (t −2.5 to −4.5); best validation cell +0.11R on 49 trades (t 0.83) | fails | W4 |
+| R13-5 | M5 Listing Decay Short with a sell limit 2% or 4% above the signal close (1h execution) | short | round 11 listing panel; perp 1h bars | Design, validation (paired against the parent on its own signals); holdout NOT read (the listing holdout was spent in rounds 10-11) | Fill rate 70-73% (+2%), 51-52% (+4%); paired R a signal −0.068 / −0.112 (+2%) and −0.161 / −0.194 (+4%); parent re-simulated +0.254R (design, 62.7% wins) and +0.229R (validation, 58.8%) | fails; a higher entry misses the coins that fall at once | W4 |
+
+Not run in round 13, with the reason: options expiry (no free strike or open-interest history); aggTrades and
+bookDepth order flow (effects of seconds against 0.14% costs, not downloaded); Coinbase or Upbit premium and generic
+hour or weekday effects (rows A14, A65 and round 11 cover them); M1 to M4 on alts (about 0.4% round-trip costs).
+Windows still unread after round 13: the 2025-04 to 2026-11 holdout for M1, M3 and M4 (each failed before it).
+
+## Round 12 (2026-12-10): rows added after the round
+
+| ID | Idea | Side | Data | Windows read | Headline numbers | Verdict | Source |
+|---|---|---|---|---|---|---|---|
+| R12-1 | Paper ledger forensics: 264 closed crypto trades, 269 unfilled, by side, kind, grade, checks, level, venue, liquidity, confidence, BTC read; MFE/MAE on 1m bars | both | `data/portfolio/paper.json` read 2026-12-09 21:45 UTC; Binance/Bybit perp 1m and 1h bars | Paper 2026-11-28 to 2026-12-09 (hypothesis source, not a test) | Intraday limit 200 trades +0.104R on 7 days, day t 1.10, bootstrap 95% -0.054 to +0.278; shorts +28.0R all on 12-02 to 12-04 while BTC fell 27.8%; 77 of 128 stops were +0.5R first | descriptive | [[2026-12-10 Crypto strategies round 12]] sec. 1 |
+| R12-2 | Replay of every paper limit plan through D-157's engine, 1h and 1m bars | both | ledger plans; 1m and 1h perp bars | none new | Sim R a paper fill +0.130 (1h protect), +0.126 (1m protect) vs paper +0.109; fill agreement 98.3% / 99.8% | simulator not the cause | sec. 2 |
+| R12-3 | The paper's plan mix re-weighted on history; history split by BTC's next 72 h | both | round 10 walk of 707,093 D-157 plans | 2020-01 to 2026-11-27 (all read before; nothing chosen) | Paper mix on history -0.116R a fill (-0.127R with regime); short fills +0.311R when BTC fell 10%+ in 72 h, -0.108R flat; 3.9% of weeks reach the paper shorts' +0.319R | paper = one crash week; D-175 should stand | sec. 3 |
+| R12-4 | ICT Sweep CISD POI paper trades against backtests | both | 44 paper trades, 1m bars | none new | 44 trades on one day, -0.307R (SE 0.23); replay with 48 h time stop -0.327R; backtests -0.09 to -0.20R | normal draw of a losing rule | sec. 4 |
+| R12-5 | F1 meta-labeling of intraday limit plans: logistic per side, 23 plan-time facts, M2 with regime interactions | both | as R12-3 plus spot 1h returns and volume | Train 2020-01 to 2022-12; validation 2023-01 to 2024-06; holdout 2024-07 to 2026-11-27, one look (long only; read before for plain plans by D-157 and round 10) | Validation long top 10% +0.069R on 1,579 fills; shorts best -0.082R (no look). Holdout long -0.025R (2x -0.101R), win 51.5% vs 52.8%, PF 0.95, t -0.82; beats random same days by 0.09R | fail | sec. 5, [[2026-12-10 Crypto round 12 design and holdout]] |
+| R12-6 | F2 learned cross-sectional ranker, weekly perps, ridge on 12 ranked features; X1 neutral, X2 regime-conditional two-sided | both | round 11 panel, round 10 simulator with liquidation | Walk-forward design 2022-01 to 2024-06 only; no look | X1 Sharpe -0.66, -42.6%, 12 liquidations; X2 Sharpe 0.07, 2022 +74%, 2023 -56%, drawdown -83% | fail (design); holdout 2024-07 on unread for these rules | sec. 5 |
+| R12-7 | F3 frozen D-173 delisting short on Bybit and OKX notices | short | Bybit v5 and OKX v5 announcement APIs (515 and 146 notices); Binance perp bars; Bybit perp bars | One look over every notice the APIs return (2022-08 to 2026-12-09) | Independent 159 trades / 85 days +0.41R (2x +0.16R), win 35.8% vs 26.8%, PF 1.53, t 1.47, -0.10R without best 5 days; 2026 -0.25R; Bybit's own perp +0.07R on 303 | fail; these notices are spent for this rule | sec. 5 |
+
+Data found usable in round 12: Bybit v5 and OKX v5 announcement APIs (public, no key; OKX serves no candles for
+delisted swaps, Bybit does).
 
 ## Round 11 (2026-12-08, D-177): rows added after the round
 

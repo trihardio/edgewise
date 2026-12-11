@@ -347,6 +347,14 @@ def forecast(now: float) -> dict[str, Any]:
     record = _log(end, sides, ret)
     for side, s in sides.items():
         s["record"] = record.get(side)
+    try:  # round 12: the logged model bands first, then the live correction on top
+        _conformal(end, sides, b)
+    except Exception as e:  # noqa: BLE001 - the model's bands still show
+        errors.append(f"hourly forecast: the live band correction failed ({type(e).__name__}), so the model's bands show")
+    try:  # round 12: the next hour's champion against its shadow challenger, logged and scored live
+        _shadow(end, sides, groups, b)
+    except Exception as e:  # noqa: BLE001 - the champion's call still shows
+        errors.append(f"hourly forecast: the challenger record failed ({type(e).__name__})")
     return {"as_of": end.timestamp(), "price": price, "trained_to": m["trained_to"], "sides": sides, "errors": errors,
             "candles": [[t.timestamp(), *map(float, v)] for t, v in
                         zip(b.index[-24:], b[["open", "high", "low", "close"]].iloc[-24:].to_numpy(), strict=True)]}
@@ -380,6 +388,94 @@ def _log(end: pd.Timestamp, sides: dict[str, Any], ret: dict[str, pd.Series]) ->
         log.to_csv(f, index=False)
     os.replace(tmp, LOG)
     return score_log(log)
+
+
+REACH = ROOT / "data" / "crypto-hourly-reach.csv"  # Bitcoin's high and low bands, which LOG does not keep (round 12)
+REACH_COLS = ["as_of", "h", "what", "lo", "hi", "y"]  # log moves from the close at `as_of`, as LOG
+
+
+def _save(df: pd.DataFrame, path: Path) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp = tempfile.mkstemp(dir=path.parent, suffix=".tmp")
+    with os.fdopen(fd, "w", encoding="utf-8") as f:
+        df.to_csv(f, index=False)
+    os.replace(tmp, path)
+
+
+def _reach(end: pd.Timestamp, sides: dict[str, Any], b: pd.DataFrame) -> pd.DataFrame:
+    """Add this hour's Bitcoin high and low bands to REACH (the first row kept), fill the outcomes now known from the
+    candles in memory (the last WARMUP hours) and save."""
+    try:
+        log = pd.read_csv(REACH)
+    except (OSError, pd.errors.EmptyDataError):
+        log = pd.DataFrame(columns=REACH_COLS)
+    new = pd.DataFrame([[int(end.timestamp()), r["h"], w, *np.log1p(np.array(r[w]) / 100), np.nan]
+                        for r in sides.get("btc", {}).get("hours", []) for w in ("high", "low") if w in r], columns=REACH_COLS)
+    log = new if log.empty else pd.concat([log, new], ignore_index=True)
+    log = log.drop_duplicates(["as_of", "h", "what"], keep="first").reset_index(drop=True)
+    for i in log.index[log["y"].isna()]:
+        t, h = pd.Timestamp(log.at[i, "as_of"], unit="s", tz="UTC"), int(log.at[i, "h"])
+        part, before = b.reindex(pd.date_range(t, periods=h, freq="h")), b["close"].get(t - H, np.nan)
+        if t + h * H <= end and part[["high", "low"]].notna().all().all() and np.isfinite(before):
+            ext = part["high"].max() if log.at[i, "what"] == "high" else part["low"].min()
+            log.at[i, "y"] = np.log(ext / before)
+    _save(log, REACH)
+    return log
+
+
+def _conformal(end: pd.Timestamp, sides: dict[str, Any], b: pd.DataFrame) -> None:
+    """Round 12 (brief/conformal.py): each 80% band widened after misses and narrowed after hits, from the history
+    state replayed over the live logs. The model's own band stays as `close_model` (`high_model`, `low_model`); each
+    side gets `bands_live`: per hour ahead, the live share held by the model's close band and by the adjusted one."""
+    from edgewise.brief import conformal
+
+    if not conformal.config():
+        return
+    log, reach, now = pd.read_csv(LOG), _reach(end, sides, b), end.timestamp()
+    for side, s in sides.items():
+        rec = []
+        for r in s["hours"]:
+            for w in ("close", "high", "low"):
+                if w not in r:
+                    continue
+                src = log[(log["side"] == side) & (log["h"] == r["h"])] if w == "close" else reach[(reach["what"] == w) & (reach["h"] == r["h"])]
+                band, got = conformal.from_log(f"hourly:{side}_{w}{r['h']}", src, r["h"], now, r[w])
+                # the highest high cannot sit below the last close, nor the lowest low above it
+                band = [band[0], min(band[1], 0.0)] if w == "low" else [max(band[0], 0.0), band[1]] if w == "high" else band
+                if got is not None:
+                    r[f"{w}_model"], r[w] = r[w], band
+                    if w == "close":
+                        rec.append({"h": r["h"], **{k: got[k] for k in ("n", "q", "model_held", "adjusted_held", "model_ci", "adjusted_ci")}})
+        s["bands_live"] = rec
+
+
+def _shadow(end: pd.Timestamp, sides: dict[str, Any], groups: dict[str, Any], b: pd.DataFrame) -> None:
+    """Round 12 (brief/tournament.py): log the champion's next-hour chance beside each admitted challenger's (DVOL, from
+    Deribit), score both on LOG's outcomes and attach `tournament` to each side. A promoted challenger makes the call."""
+    from edgewise.brief import challengers, tournament
+
+    cfg, key = tournament.config().get("crypto_1h", {}), int(end.timestamp())
+    extra = None
+    if any(v.get("admitted") for v in cfg.values()):
+        try:
+            extra = challengers.dvol_hourly(challengers.dvol(end - 30 * H, end), np.log(b["close"]).diff())
+        except Exception:  # noqa: BLE001 - Deribit did not answer: the champion is still logged and scored
+            extra = None
+    log = pd.read_csv(LOG)
+    for side, s in sides.items():
+        first, c = s["hours"][0], cfg.get(side) or {}
+        probs = {"champion": first["p_up"]}
+        if c.get("admitted") and extra is not None:
+            x = feature_frame(groups[side]).join(extra)[c["cols"]].iloc[-1].to_numpy(float)
+            probs[c["name"]] = challengers.chance(c, x)
+        # the champion is logged even without a challenger, so its live scorecard runs on every side
+        tournament.record("crypto_1h", side, key, probs, pd.Timestamp.now(tz="UTC").timestamp())
+        y = log[(log["side"] == side) & (log["h"] == 1)].set_index("as_of")["y"]
+        st = tournament.standings("crypto_1h", side, y)
+        name, p = tournament.pick(probs, st)
+        if name != "champion":
+            first.update(p_up=p, call=call_of(p))
+        first["model"], s["tournament"] = name, st
 
 
 def score_log(log: pd.DataFrame) -> dict[str, Any]:

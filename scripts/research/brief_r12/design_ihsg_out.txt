@@ -1,0 +1,7 @@
+ihsg design base0.0    cover 0.6522  err 5.21pt  worst 12.84pt  width x1.000  iscore 3.5924
+ihsg design qt  0.01   cover 0.6503  err 4.66pt  worst 13.06pt  width x1.014  iscore 3.6013
+ihsg design qt  0.03   cover 0.6503  err 2.87pt  worst 11.42pt  width x1.029  iscore 3.6138
+ihsg design qt  0.1    cover 0.6503  err 1.76pt  worst 5.07pt  width x1.057  iscore 3.6537
+ihsg design aci 0.005  cover 0.6507  err 5.28pt  worst 14.45pt  width x1.020  iscore 3.6084
+ihsg design aci 0.02   cover 0.6503  err 3.97pt  worst 13.06pt  width x1.035  iscore 3.6186
+ihsg choice: qt:0.1

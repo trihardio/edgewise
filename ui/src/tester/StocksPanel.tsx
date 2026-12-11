@@ -15,7 +15,7 @@ import { getJobs, setJobs, useJob, useJobs, type StockMarket } from './jobs'
 const MARKETS: Record<StockMarket, { name: string; where: string; unit: 'stocks' | 'coins'; universes: [id: string, label: string][]; label: string; prefix: string; example: string; rules: string }> = {
   idx: {
     name: 'IDX', where: 'Indonesian', unit: 'stocks', universes: [['idx_all', 'All IDX'], ['lq45', 'LQ45']], label: 'LQ45', prefix: 'IDX', example: 'BBRI TLKM ASII',
-    rules: 'Long only (IDX has no short selling). IDX costs: lots of 100 shares, 0.15% to buy, 0.25% to sell, 10 bps slippage, on a Rp100M account. Tick size is not modelled yet: one tick is wider than 10 bps on every LQ45 stock (median 0.43%), so results lean optimistic.',
+    rules: 'Long only (IDX has no short selling). IDX costs: lots of 100 shares, 0.15% to buy, 0.25% to sell, one tick of slippage a fill at the price\'s band (since 2026-12-10, D-182; jobs run before charged 10 bps and lean optimistic by about 0.09R a trade), on a Rp100M account.',
   },
   us: {
     name: 'NASDAQ', where: 'Nasdaq-listed', unit: 'stocks', universes: [['ndx100', 'Nasdaq-100']], label: 'Nasdaq-100', prefix: 'NASDAQ', example: 'AAPL NVDA MSFT',

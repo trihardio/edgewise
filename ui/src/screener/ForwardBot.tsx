@@ -8,7 +8,7 @@ import { api, ApiError, setCached, useQuery, type BotKind, type BotMarket, type 
 import { paperChanged } from '../chart/paper'
 import { Collapse, Info, More, Notice, Segmented, Skeleton } from '../components/ui'
 import { fmtDate, fmtNum, fmtPrice, fmtR, tickerOf } from '../lib/format'
-import { callsLine, callsToday, confluenceText, countdown, emptyText, KINDS, modelName, pickState, placedSince, refreshMs, runCounts, scanLine, stageView, toggleKind, WATCH_WORDS } from './botLogic'
+import { callsLine, callsToday, confluenceText, countdown, earlyLine, emptyText, KINDS, modelName, pickState, placedSince, refreshMs, runCounts, scanLine, stageView, toggleKind, WATCH_WORDS } from './botLogic'
 import './forwardbot.css'
 
 const keyOf = (m: BotMarket) => (m === 'crypto' ? 'forward-bot' : `forward-bot-${m}`)
@@ -56,7 +56,7 @@ function PickCard({ p }: { p: BotPick }) {
       <dl className="fb-facts num">
         <div><dt>Strategy</dt><dd>{p.order === 'limit' ? 'None: an untested limit plan' : `${p.strategy} · ${p.strategy_grade ? `grade ${p.strategy_grade}` : 'not graded'}`}</dd></div>
         <div><dt>Confluence</dt><dd>{confluenceText(p)}</dd></div>
-        <div><dt>Confidence</dt><dd>{cap(p.confidence)}</dd></div>
+        <div><dt>Confidence</dt><dd>{p.confidence === 'flat' ? 'None: every signal is taken' : cap(p.confidence)}</dd></div>
         <div><dt>Risk</dt><dd>{fmtNum(p.risk_pct, 2)}%{p.size !== p.confidence ? ` (${p.size} size)` : ''}</dd></div>
         <div><dt>R:R</dt><dd>{fmtR(p.rr, 1)}</dd></div>
       </dl>
@@ -192,6 +192,27 @@ export function ForwardBot({ tz, onState, market = 'crypto' }: { tz: string; onS
           </div>
           <span className="fb-hint">At least one stays on.</span>
         </div>
+        {bot.early && (
+          <div className="fb-ctl fb-kinds" role="group" aria-label="Early exits">
+            <button type="button" className="scr-chip" aria-pressed={bot.early.on} disabled={busy} onClick={() => save({ early: !bot.early!.on })}>
+              {bot.early.on && <Check {...ICON} />}Early exits
+            </button>
+            {bot.early.rules.map((r) => (
+              <button key={r.id} type="button" className="scr-chip" aria-pressed={r.on} disabled={busy || !bot.early!.on}
+                onClick={() => save({ early_rules: { [r.id]: !r.on } })}>
+                {r.on && <Check {...ICON} />}{r.label}
+              </button>
+            ))}
+            <span className="fb-hint">{earlyLine(bot.early)}</span>
+            <Info label="About early exits">
+              A rule closes a bot trade before its stop when a closed candle of its setup shows the trade's reason is gone; it
+              never moves the stop. Tested 2026-12-10: none passed, out of 20 rules on 218,719 history fills of the bot's
+              limit plans and 6 on 574 IDX strategy trades. One runs anyway as a paper forward test, gate not passed
+              (D-182): Stale trade on crypto swing plans, closing a plan still under 0R at its 3rd daily close. On history
+              it added R and cut drawdown at a lower win rate (vault: 2026-12-10 Forward bot early exits).
+            </Info>
+          </div>
+        )}
         {problem && <p className="fb-err" role="alert">Not saved: {problem}</p>}
         <p className="fb-stage" role="status">
           <b>{stage!.label}</b>{bot.stage_note ? ` · ${bot.stage_note}` : ''}

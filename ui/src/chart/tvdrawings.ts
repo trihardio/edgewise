@@ -10,7 +10,7 @@ import type { Candle, TvShape } from '../api'
 import { draw } from './drawings'
 import { inkOn, withAlpha } from './drawstyle'
 import { barStep, decimalsOf, logicalOfTime, xOfLogical } from './geometry'
-import { color, paintShape, type P, type Props } from './paint'
+import { color, paintShape, resetLabels, type P, type Props } from './paint'
 
 export { openArrow, paintShape, smoothPath, stretchRay, type PtFn, type ShapeLike } from './paint'
 
@@ -61,6 +61,7 @@ export class TvPrimitive implements ISeriesPrimitive<Time> {
         return x === null || y === null ? null : { x, y }
       }
       ctx.save()
+      resetLabels()
       for (const s of this.shapes) {
         const pr = s.props ?? {}
         if (pr.visible === false || !s.points.length) continue

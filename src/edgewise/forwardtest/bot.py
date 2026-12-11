@@ -19,7 +19,8 @@ One check:
    Its answer is checked here: known ids only, one pick a coin, at most `pick_share` of the candidates.
 4. Size: the lower of the confluence tier (counted here, out of 7) and the agent's confidence sets the risk % at the
    stop. risk.plan() caps it at config/risk.yaml's risk_per_trade_pct, which no agent can raise. Limit plans always
-   get the smallest size.
+   get the smallest size. Crypto Listing Decay Short skips the agent and the tiers: every signal at 1% (FLAT, D-177);
+   Crypto Delisting Notice Short is capped at 0.25% until its forward test passes (RISK_CAP, D-177).
 5. Place: paper market orders through the broker, at the strategy's own stop and target, and limit orders at their
    plan's prices until they expire. The forward-test brief judges limit trades apart, unfilled ones as 0R.
    A setup whose strategy enters on a buy stop (entry.stop, D-165) becomes that stop order: the broker reads it from
@@ -27,6 +28,8 @@ One check:
 6. Manage: the broker walks every open bot trade with a target whose strategy has no exits of its own through
    config/screener.yaml forward_bot.protect (a third off at +1R, break-even at +1R, +1R locked at +2R; D-135, D-137),
    from the prices after it took the trade on. Trend trades without a target keep their own stop (D-136).
+   Early exits (early.py, 2026-12-10): each bot's settings has a switch, on by default, for the rules in
+   config/screener.yaml forward_bot.early that close a trade before its stop. None has passed its test yet, so none runs.
 Each check keeps what every scan did: coins, strategies, setups that fired and why some were left out, and limit plans.
 The crypto brief's verdicts are recorded on each check and trade but never pick or size one: they showed no edge
 (vault: 2026-11-29 Crypto brief bull or bear check). Forward results can show whether agreeing with it helps.
@@ -67,7 +70,7 @@ from zoneinfo import ZoneInfo
 import yaml
 
 from edgewise.core.registry import split_frontmatter
-from edgewise.forwardtest import broker, setups
+from edgewise.forwardtest import broker, early, setups
 from edgewise.portfolio import risk as riskmod
 from edgewise.screener import limits, scan
 from edgewise.screener.hunt import asset
@@ -91,7 +94,14 @@ LEVELS = ("low", "medium", "high")
 KEEP_RUNS, KEEP_JUDGED = 20, 5_000
 CHECKS = {"trend": "Trend", "structure": "Structure", "volume": "Volume", "level": "At a key level",
           "relative_strength": "Relative strength", "volatility": "Normal volatility"}
-DEFAULTS: dict[str, Any] = {"running": False, "every_min": 60, "kinds": list(KINDS), "played": 0.0}
+DEFAULTS: dict[str, Any] = {"running": False, "every_min": 60, "kinds": list(KINDS), "played": 0.0,
+                            "early": True, "early_rules": {}}  # early exits on by default (Rassam, 2026-12-10)
+# Every signal of these strategies is taken at this risk %, outside the picker and the size tiers (D-177, open call 2,
+# recommended): the forward test then measures the rule as it was tested (all 239 holdout signals at 1%).
+FLAT = {"strategies/crypto-listing-decay-short.yaml": 1.0}
+# Risk % caps until the strategy's forward test passes (D-177, open call 1, recommended): at 0.5% the 95th-percentile
+# drawdown with the edge halved was 30.1%, at 0.25% 16.3%.
+RISK_CAP = {"strategies/crypto-delisting-notice-short.yaml": 0.25}
 _started = False
 
 
@@ -159,10 +169,19 @@ def settings(market: str = "crypto") -> dict[str, Any]:
 
 
 def save_settings(running: bool | None = None, every_min: int | None = None, kinds: list[str] | None = None,
-                  now: float | None = None, market: str = "crypto") -> dict[str, Any]:
+                  now: float | None = None, market: str = "crypto", early: bool | None = None,
+                  early_rules: dict[str, bool] | None = None) -> dict[str, Any]:
     """Change only what is given. Pressing Play makes the first check due at once (IDX: at its next open hour).
+    `early`: the early-exit switch; `early_rules`: {rule: on}, only rules forward_bot.early runs in this market.
     Raises ValueError on bad input."""
     s = settings(market)
+    if early is not None:
+        s["early"] = bool(early)
+    if early_rules is not None:
+        known = early_rules_of(market)
+        if bad := [k for k in early_rules if k not in known]:
+            raise ValueError(f"No early rule {', '.join(bad)} runs on the {NAME[market]} bot.")
+        s["early_rules"] = {**(s.get("early_rules") or {}), **{k: bool(v) for k, v in early_rules.items()}}
     if every_min is not None:
         if every_min not in EVERY:
             raise ValueError("The bot checks every 30 or 60 minutes.")
@@ -178,6 +197,15 @@ def save_settings(running: bool | None = None, every_min: int | None = None, kin
         s["running"] = running
     _write("settings.json", s, market)
     return s
+
+
+def early_rules_of(market: str) -> dict[str, list[str]]:
+    """{rule: the trade groups it runs on} in config/screener.yaml forward_bot.early for this market."""
+    out: dict[str, list[str]] = {}
+    for g, rules in ((broker.early_cfg() or {}).get(market) or {}).items():
+        for r in rules or {}:
+            out.setdefault(r, []).append(g)
+    return out
 
 
 def idx_open_at(t: float) -> float:
@@ -224,7 +252,7 @@ def size_of(points: int, confidence: str, cfg: dict[str, Any]) -> str:
 def risk_for(size: str, cfg: dict[str, Any], spec: str | None = None) -> float:
     """The size tier's risk, never above risk.yaml's cap nor the risk its strategy was tested at (D-138: Donchian v6 passed
     the gates at 0.55%, not 1%). `spec`: the setup's strategy file; limit plans have none."""
-    return min(float(cfg["risk_pct"][size]), cap(), tested_risk(spec))
+    return min(float(cfg["risk_pct"][size]), cap(), tested_risk(spec), RISK_CAP.get(spec or "", math.inf))
 
 
 def tested_risk(spec: str | None) -> float:
@@ -520,7 +548,12 @@ def _pick_and_place(st: dict[str, Any], now: float, ask: Callable[..., dict[str,
     reports = failed_scans | {r["kind"]: r for r in scan_report(jobs, set(judged), held, cfg, cands, plans)}
     cyc["scans"] = [reports[k] for k in cyc["kinds"] if k in reports]
     cands += plans
+    flat = [c for c in cands if c["row"].get("spec") in FLAT]
+    cands = [c for c in cands if c not in flat]
     cyc |= {"candidates": len(cands), "market": read}
+    if flat:
+        _place_flat(st, flat, judged, market)
+        judged = list(st["judged"])
     if not cands:
         return _finish(st, note=why_none(jobs, market) + (
             " There was no new limit plan either: the best ones on this candle were already offered, or their coins are taken."
@@ -557,6 +590,27 @@ def _pick_and_place(st: dict[str, Any], now: float, ask: Callable[..., dict[str,
         cyc["picks"].append(_shown(p, why))
         _write("state.json", st, market)
     _finish(st, market=market)
+
+
+def _place_flat(st: dict[str, Any], flat: list[dict[str, Any]], judged: list[str], market: str) -> None:
+    """Every signal of a FLAT strategy, at its fixed risk, without asking the agent. Pause stops the rest."""
+    cyc, cfg = st["cycle"], config_for(market)
+    st["judged"] = (judged + [c["key"] for c in flat])[-KEEP_JUDGED:]
+    for c in flat:
+        spec = c["row"]["spec"]
+        p = {**c, "confidence": "flat", "confluence": sum(x["ok"] for x in c["points"]), "size": "flat",
+             "risk_pct": min(FLAT[spec], cap()), "against": str(c["row"].get("against") or "")[:200],
+             "why": f"Taken on every signal at {min(FLAT[spec], cap()):g}%, outside the picker, so the forward test "
+                    "measures the rule as it was tested (D-177)."}
+        if not settings(market)["running"]:
+            why: str | None = "Paused before this order."
+        else:
+            try:
+                why = _order(p, cyc, cfg)
+            except Exception as e:  # noqa: BLE001 - one coin without a price or a plan never stops the rest
+                why = str(e)[:200] or type(e).__name__
+        cyc["picks"].append(_shown(p, why))
+        _write("state.json", st, market)
 
 
 def lid_closed() -> bool:
@@ -625,6 +679,9 @@ def status(market: str = "crypto") -> dict[str, Any]:
         "ai": {"model": picker(market)[0], "calls_per_day": hours * 60 // s["every_min"],
                "calls_today": ai["calls"] if ai else 0, "cost_today_usd": round(ai["cost"], 4) if ai else None},
         "sizes": {k: risk_for(k, cfg) for k in LEVELS} | {"cap": cap()},
+        "early": {"on": s["early"], "closed": sum(1 for t in mine(ledger["trades"]) if t["reason"] == "early"),
+                  "rules": [{"id": r, "label": early.LABELS.get(r, r), "groups": g,
+                             "on": (s.get("early_rules") or {}).get(r, True)} for r, g in early_rules_of(market).items()]},
         "open": {"positions": len(pos), "orders": len(orders),
                  "risk_pct": round(100 * total / (equity["start"] + equity["realized"]), 2)},
         "runs": st.get("runs") or []}

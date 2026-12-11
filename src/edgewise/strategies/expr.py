@@ -81,6 +81,8 @@ def build_functions(df: pd.DataFrame) -> dict[str, Callable[..., Any]]:
         # zones and levels (ta/zones.py; vault/10-Strategies/Concepts/)
         "in_ob_bull": lambda n=3, lookback=10, max_age=50: zn.in_ob_bull(df, int(n), int(lookback), int(max_age)),
         "in_ob_bear": lambda n=3, lookback=10, max_age=50: zn.in_ob_bear(df, int(n), int(lookback), int(max_age)),
+        "breaker_bull": lambda n=3, lookback=10, max_age=50: zn.breaker_bull(df, int(n), int(lookback), int(max_age)),
+        "breaker_bear": lambda n=3, lookback=10, max_age=50: zn.breaker_bear(df, int(n), int(lookback), int(max_age)),
         "in_demand": lambda k=1.5, base=3, max_age=100, fresh=1: zn.in_demand(df, k, base, max_age, fresh),
         "in_supply": lambda k=1.5, base=3, max_age=100, fresh=1: zn.in_supply(df, k, base, max_age, fresh),
         "support": lambda n=10, tol=0.15, touches=3: zn.support(df, int(n), tol, int(touches)),
@@ -154,6 +156,8 @@ def build_functions(df: pd.DataFrame) -> dict[str, Callable[..., Any]]:
         "bar_delta": lambda: lib.bar_delta(df),
         "cvd": lambda n=0: lib.cvd(df, int(n) or None),
         "poc": lambda n=100, bins=30: lib.poc(df, int(n), int(bins)),
+        "vah": lambda n=100, bins=30, pct=70: lib.vah(df, int(n), int(bins), float(pct)),
+        "val": lambda n=100, bins=30, pct=70: lib.val(df, int(n), int(bins), float(pct)),
         # levels: liquidity, pivots, fibonacci
         "pdh": lambda: lib.prior_period(df, "D")["high"],
         "pdl": lambda: lib.prior_period(df, "D")["low"],
@@ -171,6 +175,8 @@ def build_functions(df: pd.DataFrame) -> dict[str, Callable[..., Any]]:
         "efficiency": lambda x, n=10: lib.efficiency_ratio(s(x), int(n)),
         "vratio": lambda x, q=5, n=250: lib.variance_ratio(s(x), int(q), int(n)),
         "autocorr": lambda x, n=60, lag=1: lib.autocorr(s(x), int(n), int(lag)),
+        "hurst": lambda x, n=250, max_lag=100: lib.hurst(s(x), int(n), int(max_lag)),
+        "half_life": lambda x, n=100: lib.half_life(s(x), int(n)),
         "ha_close": lambda: lib.heikin_ashi_close(df),
         # time
         "session": lambda name: ses.session(df.index, name),

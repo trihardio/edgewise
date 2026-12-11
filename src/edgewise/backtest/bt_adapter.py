@@ -69,7 +69,7 @@ def run_backtestingpy(spec: StrategySpec, df: pd.DataFrame, symbol: str, costs, 
             except ValueError:
                 pass  # gap made SL/TP invalid relative to the fill; skip like a missed trade
 
-    commission = (costs.buy_fee_pct + costs.sell_fee_pct) / 200 + costs.slippage_bps / 10_000
+    commission = (costs.buy_fee_pct + costs.sell_fee_pct) / 200 + costs.slippage_bps / 10_000  # shortcut: IDX tick slippage (Costs.slip) not modelled in this chart adapter; engine.run is the reference
     bt = Backtest(data, YamlStrategy, cash=NOTIONAL_CASH, commission=commission,
                   exclusive_orders=True)
     stats = bt.run()

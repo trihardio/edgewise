@@ -23,12 +23,12 @@ CALLS = [
     "adx(14)", "plus_di()", "supertrend()", "supertrend_dir()", "tenkan()", "kijun()", "senkou_a()",
     "senkou_b()", "donchian_upper(20)", "linreg_slope(close,20)", "stoch_k()", "stoch_d()", "stoch_rsi_k(close)", "stoch_rsi_d(close)", "cci()",
     "williams_r()", "roc(close)", "keltner_upper()", "hist_vol(close)", "bb_width(close)", "squeeze()",
-    "obv()", "mfi()", "cmf()", "avwap('D')", "rvol()", "bar_delta()", "cvd()", "poc(60,20)", "pdh()",
+    "obv()", "mfi()", "cmf()", "avwap('D')", "rvol()", "bar_delta()", "cvd()", "poc(60,20)", "vah(60,20)", "val(60,20,80)", "pdh()",
     "pdl()", "pwh()", "pivot('r1')", "fib(0.618, 100)", "fib_ext(1.618, 100)", "equal_highs()",
     "equal_lows()", "zscore(close,20)", "pct_rank(close,50)", "efficiency(close,10)", "ha_close()",
     "session('london')", "hour('Asia/Jakarta')", "day_high()", "day_low('America/New_York')",
     # zones and levels (ta/zones.py)
-    "in_ob_bull(3)", "in_ob_bear(3)", "in_demand(1.2)", "in_supply(1.2)", "support(5)", "resistance(5)",
+    "in_ob_bull(3)", "in_ob_bear(3)", "breaker_bull(3)", "breaker_bear(3)", "in_demand(1.2)", "in_supply(1.2)", "support(5)", "resistance(5)",
     "near_support(5)", "near_resistance(5)", "sr_flip_bull(5)", "sr_flip_bear(5)", "breakout_retest_bull(3)",
     "breakout_retest_bear(3)", "cisd_bull()", "cisd_bear(2)", "fib_retrace(5)", "fib_retrace(5, 'down')",
     "in_fib_zone(0.5, 0.618, 5)", "golden_zone(5)", "fib75(5, 'down')", "poi_bull(3)", "poi_bear(3, 10)",
@@ -47,7 +47,8 @@ CALLS = [
     # harmonic and AB=CD zones (ta/harmonic.py)
     "harmonic_zone('bull', 3)", "harmonic_zone('bear', 3)", "abcd('bull', 3)", "abcd('bear', 3)",
     # market context (data/breadth.py; its timing has its own tests in test_breadth.py)
-    "breadth(50)", "vratio(close, 5, 120)", "autocorr(close, 60, 1)",
+    "breadth(50)", "vratio(close, 5, 120)", "autocorr(close, 60, 1)", "hurst(close, 120)",
+    "half_life(close - sma(close, 50), 100)",
     # per-stock context (data/foreign.py; its timing has its own tests in test_foreign.py)
     "foreign_net(20)", "foreign_buy_days(20)",
     # crypto market factor (strategies/expr.py _btc; its BTC-side timing has its own tests in test_btc_context.py)
@@ -525,3 +526,47 @@ def test_confirm_spec_is_checked():
     assert any("trigger_short" in x for x in check_entry(ok, short=True))
     assert check_entry({"confirm": {"tf": "1h", "within_bars": 0, "trigger": "x", "stop": "y"}}) != []
     assert check_entry({"confirm": ok["confirm"], "limit": {"at": 0.5, "within_bars": 3}}) != []
+
+
+def _stock_hours(days: list[str], first_volume: float = 1000.0) -> pd.DataFrame:
+    """Three hourly bars a session (02:00-04:00 UTC = 09:00-11:00 Jakarta) on the given dates, rising by 1 a bar."""
+    idx = pd.DatetimeIndex([pd.Timestamp(f"{d} {h:02d}:00", tz="UTC") for d in days for h in (2, 3, 4)])
+    close = 100.0 + np.arange(len(idx))
+    vol = np.where(idx.hour == 2, first_volume, 1000.0)
+    return pd.DataFrame({"open": close - 0.5, "high": close + 1, "low": close - 1, "close": close, "volume": vol}, index=idx)
+
+
+def test_prior_day_levels_skip_days_with_no_bars():
+    """Round 13, W1: the prior day's high, low and close were empty on every Monday and after a holiday, because the
+    shift counted calendar days. Friday 2026-12-04, then Monday 12-07, then Wednesday 12-09 (Tuesday shut)."""
+    from edgewise.ta import library as lib
+    df = _stock_hours(["2026-12-04", "2026-12-07", "2026-12-09"])
+    p = lib.prior_period(df, "D")
+    fri, mon = df.loc["2026-12-04"], df.loc["2026-12-07"]
+    assert p.loc["2026-12-04"].isna().all().all()                       # no day before the first one
+    assert (p.loc["2026-12-07", "high"] == fri["high"].max()).all()     # Monday reads Friday
+    assert (p.loc["2026-12-07", "close"] == fri["close"].iloc[-1]).all()
+    assert (p.loc["2026-12-09", "low"] == mon["low"].min()).all()       # the day after a holiday reads the last session
+    wk = _stock_hours(["2026-11-25", "2026-12-02", "2026-12-03", "2026-12-16"])   # three weeks, then one with no bars
+    week = lib.prior_period(wk, "W")
+    assert (week.loc["2026-12-03", "high"] == wk.loc["2026-11-25", "high"].max()).all()   # mid-week reads LAST week,
+    assert (week.loc["2026-12-16", "high"] == wk.loc["2026-12-02":"2026-12-03", "high"].max()).all()  # not the one before
+    month = lib.prior_period(_stock_hours(["2026-10-30", "2026-11-02", "2026-12-01"]), "M")
+    assert (month.loc["2026-12-01", "close"] == 105.0).all() and (month.loc["2026-11-02", "close"] == 102.0).all()
+
+
+def test_day_vwap_has_a_value_when_the_first_bar_has_no_volume():
+    """Round 13, W1: Yahoo gives the first hourly bar of an IDX session volume 0 on most days, which left the day's
+    VWAP empty on that bar. With nothing traded yet the VWAP is the bar's own typical price."""
+    from edgewise.ta import library as lib
+    df = _stock_hours(["2026-12-07", "2026-12-08"], first_volume=0.0)
+    vw = lib.anchored_vwap(df, "D")
+    tp = (df["high"] + df["low"] + df["close"]) / 3
+    assert vw.notna().all()
+    first = df.index.hour == 2
+    assert (vw[first] == tp[first]).all()
+    day = df.loc["2026-12-07"]                                          # later bars: only bars that carry volume count
+    want = (tp[day.index[1:]] * 1000.0).cumsum() / np.array([1000.0, 2000.0])
+    assert np.allclose(vw[day.index[1:]], want)
+    full = _stock_hours(["2026-12-07"])                                 # a normal day is unchanged
+    assert np.allclose(lib.anchored_vwap(full, "D"), (((full["high"] + full["low"] + full["close"]) / 3) * 1000).cumsum() / (1000 * np.arange(1, 4)))

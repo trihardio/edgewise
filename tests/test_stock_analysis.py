@@ -14,10 +14,16 @@ IDX = yaml.safe_load((ROOT / "config" / "markets.yaml").read_text(encoding="utf-
 
 
 def test_price_limits_match_the_exchange_bands():
-    lim = stock.limits(129, IDX)  # BUMI, 2026-11-24 close: a broker app showed ARA 174 / ARB 120 for the next session
+    # BUMI, 2026-11-24 close: a broker app showed ARA 174 / ARB 120 for the next session
+    lim = stock.limits(129, IDX, today="2026-11-24")
     assert (lim["ara"], lim["arb"]) == (174, 120)
-    lim = stock.limits(5675, IDX)  # BBCA: 20% up, 7% down, on a 25-rupiah tick
+    lim = stock.limits(5675, IDX, today="2026-11-24")  # BBCA: 20% up, 7% down, on a 25-rupiah tick
     assert (lim["ara"], lim["arb"]) == (6800, 5300)
+
+
+def test_price_limits_follow_the_2027_symmetric_bands():
+    lim = stock.limits(5675, IDX, today="2027-01-04")  # 20% each way above Rp5,000
+    assert (lim["ara"], lim["arb"]) == (6800, 4540) and lim["provisional"] is True
 
 
 def test_ticker_must_be_an_idx_code():

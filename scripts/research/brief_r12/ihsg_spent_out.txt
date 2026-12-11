@@ -1,0 +1,5 @@
+evening rupiah_ecb   n=1672  hit 0.5293 -> 0.5287  (always up 0.5221)  +6/-7  p 0.709, x3 1.000
+evening nickel_coal  n=1672  hit 0.5293 -> 0.5281  (always up 0.5221)  +15/-17  p 0.702, x3 1.000
+evening bagged       n=1672  hit 0.5293 -> 0.5233  (always up 0.5221)  +17/-27  p 0.952, x3 1.000
+evening regime       n=1672  hit 0.5293 -> 0.5203  (always up 0.5221)  +18/-33  p 0.988, x3 1.000
+morning rupiah_ecb   n=1672  hit 0.6130 -> 0.6136  (always up 0.5221)  +14/-13  p 0.500, x3 1.000

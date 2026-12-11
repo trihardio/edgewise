@@ -1,7 +1,7 @@
 /* Brief: the daily IDX report (views/BriefView.tsx, brief/*). Cards, tiles and tables come from desk/report.css;
    this file only lays them out. Tokens only (styles/tokens.css); every class starts with bf-. */
 .bf { min-width: 0; }
-.bf-view { display: grid; gap: var(--s3); align-content: start; min-width: 0; }
+.bf-view { display: grid; grid-template-columns: minmax(0, 1fr); /* a nowrap status line must not widen the column past the page */ gap: var(--s3); align-content: start; min-width: 0; }
 .bf-slot { display: contents; } /* title-strip slots the Stock analysis and Crypto brief tabs fill (BriefView) */
 .bf .pagebar-end { flex-wrap: nowrap; }
 
@@ -89,6 +89,7 @@
 .bf-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 400px); gap: var(--s4); align-items: start; }
 .bf-pane, .bf-side { min-width: 0; display: grid; gap: var(--s2); align-content: start; }
 .bf-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s3); } /* panels in a row share one height: no ragged holes under the short one */
+.bf-two > .rep-card[aria-label='Forward test'] { align-self: start; } /* a few scored picks: the card is as tall as its tables, not a box with a hole */
 .bf-stack-col { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; gap: var(--s3); min-width: 0; } /* two panels stacked beside a taller one: both columns end together */
 .bf-chart { width: 100%; min-width: 0; overflow: hidden; }
 .bf-chart-bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s1) var(--s3); font-size: var(--text-xs); }

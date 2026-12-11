@@ -3,10 +3,10 @@ type: concept
 status: draft
 family: Quant
 aliases: ['Triple-barrier method', 'Meta-labeling', 'Meta labels', 'Barrier labels', 'López de Prado labeling']
-detector: not built (the exits it labels already exist: stop, target, time_stop_bars in the strategy DSL)
+detector: src/edgewise/quant/metalabel.py (labels, purged walk-forward, L2 logistic, model file; 2026-12-10). The barriers are the strategy exits (stop, target, time_stop_bars)
 tags: [concept, quant, labeling, machine-learning, exits]
 source: claude
-updated: 2026-11-27
+updated: 2026-12-10
 ---
 # Triple Barrier and Meta-Labeling
 
@@ -63,10 +63,22 @@ Risks: features known at the entry bar only (no lookahead); the gate counts, so 
 too few to fit anything.
 
 ## In Edgewise
-- Function: not built. The barriers are the exit block of the strategy YAML; trade files record the exit reason.
+- Function: `src/edgewise/quant/metalabel.py` (2026-12-10; was "not built"). The barriers are the exit block of the strategy YAML; trade files record the exit reason. The IDX test failed (section above), so no model file is wired into the scan.
 - Who reads it: backtest validator (label outcomes by barrier, check the confluence score has predictive power), strategy-lab designer
   (state primary rule and meta-filter separately) and edge-critic (is the filter a fit to in-sample?), trade-planner (confluence score as the
   skip decision), research technicals not needed.
+
+## Measured on IDX (2026-12-10, round 12)
+Built as `src/edgewise/quant/metalabel.py` (labels, purged and embargoed walk-forward, L2 logistic, calibration, the
+JSON model file; market-agnostic) and tested once with rules fixed before the run
+(`scripts/research/idx_round12/PREREG.md`): the six alive IDX daily strategies pooled, 23 features at the signal bar
+plus the strategy, walk-forward test years 2013-2026, take the top 60% by the model's probability.
+On IDX the meta-model failed its pre-registered rule: +0.065R a trade and +3.8 win-rate points, but 30% less total R and a bootstrap interval that includes zero.
+Detail: 4,436 out-of-sample trades; taken 2,770 at +0.600R and 39.0% wins against +0.535R and 35.2% for all; the
+5th percentile of the month-block bootstrap of the difference is -0.018R; Brier 0.2265 against 0.2293 for the base
+rate. The penalty chosen inside every training window was the strongest or second strongest (100 or 1000), so the
+features carry little that a regularised model can use. No model file is wired. Tables:
+[[2026-12-10 IDX round 12 meta-labeling, exits and new families]]; story: [[2026-12-10 IDX strategies round 12]].
 
 ## Sources
 - López de Prado 2018 chapter 3 (table of contents): https://www.oreilly.com/library/view/advances-in-financial/9781119482086/c03.xhtml ; https://toc.uni.li/FLMF049641.pdf (checked 2026-11-27)

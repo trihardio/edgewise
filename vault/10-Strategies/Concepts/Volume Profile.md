@@ -3,10 +3,10 @@ type: concept
 status: draft
 family: Orderflow
 aliases: ['VP', 'Volume at Price', 'POC', 'Value Area', 'VAH', 'VAL']
-detector: edgewise.ta.library:poc (rolling POC; VAH/VAL pending)
+detector: edgewise.ta.library:poc, vah, val (rolling POC and value area; HVN/LVN pending)
 tags: [concept, orderflow, volume-profile]
 source: claude
-updated: 2026-11-29
+updated: 2026-12-10
 ---
 # Volume Profile
 
@@ -29,7 +29,12 @@ A histogram of traded volume by price over a range: a session, a fixed range, th
 4. HVN / LVN (draft): local maxima / minima of the profile smoothed over 3 rows, with prominence ≥ 20% of POC volume.
 
 Edgewise has `poc(n, bins)` today: a rolling POC over the last n bars, binning typical price × volume, causal.
-VAH/VAL/HVN/LVN are pending (`config/tools.yaml → ta.volume_profile: stub`).
+HVN/LVN are pending (`config/tools.yaml → ta.volume_profile: stub`).
+
+Added 2026-12-10: `vah(n, bins, pct=70)` and `val(...)` (`ta/library.py`, DSL functions) give the rolling value area over
+the same histogram as `poc`, grown by the *1-row step* (the heavier neighbour bin, a tie goes up) until pct % of the volume
+is inside. VAL is the lower edge of the lowest bin, VAH the upper edge of the highest. NaN with no volume (FX bars carry
+0). No edge is claimed: they are levels, not a measured signal.
 
 ## Parameters
 | Name | Default | Notes |

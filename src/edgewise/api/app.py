@@ -7,6 +7,7 @@ import contextlib
 import faulthandler
 import importlib.util
 import json
+import logging
 import re
 import signal
 import subprocess
@@ -990,6 +991,8 @@ class ForwardBotIn(BaseModel):
     running: bool | None = None
     every_min: Literal[30, 60] | None = None
     kinds: list[Literal["intraday", "swing"]] | None = Field(None, min_length=1, max_length=2)
+    early: bool | None = None  # early exits (forwardtest/early.py)
+    early_rules: dict[str, bool] | None = None  # {rule: on}, rules the market's bot runs
 
 
 @app.get("/api/forward-bot")
@@ -1001,7 +1004,8 @@ def forward_bot_route(market: Literal["crypto", "idx"] = "crypto") -> JSONRespon
 @app.put("/api/forward-bot")
 def forward_bot_settings(body: ForwardBotIn, market: Literal["crypto", "idx"] = "crypto") -> JSONResponse:
     """Play, pause or change a market's bot. Play starts the AI calls; Pause stops new orders, even in the middle of a check."""
-    _paper(lambda: forward_bot.save_settings(body.running, body.every_min, body.kinds, market=market))
+    _paper(lambda: forward_bot.save_settings(body.running, body.every_min, body.kinds, market=market, early=body.early,
+                                             early_rules=body.early_rules))
     return JSONResponse(sanitize(forward_bot.status(market)))
 
 
@@ -1411,8 +1415,30 @@ def stock_list_route() -> JSONResponse:
 
 
 # ── routes: IDX end-of-day brief ─────────────────────────────
+FILE_LIMIT = 4096
+
+
+def _raise_file_limit() -> int:
+    """launchd starts the API with macOS's soft limit of 256 open files; on 2026-12-10 the worker reached it after 22 hours
+    (pipes and sockets grew all day, yfinance's cache opens a handle per thread under load) and refused every request,
+    the forward bots' checks included. Returns the soft limit now in force.
+    shortcut: more headroom, not a fix for the slow pipe and socket growth; find that cause if it comes back."""
+    import resource
+
+    soft, hard = resource.getrlimit(resource.RLIMIT_NOFILE)
+    want = FILE_LIMIT if hard == resource.RLIM_INFINITY else min(FILE_LIMIT, hard)
+    if soft != resource.RLIM_INFINITY and soft < want:
+        try:
+            resource.setrlimit(resource.RLIMIT_NOFILE, (want, hard))
+        except (ValueError, OSError):  # a system cap below `want`: keep what there is
+            return soft
+        return want
+    return soft
+
+
 @contextlib.asynccontextmanager
 async def _lifespan(_app: FastAPI):  # starts the thread that writes each day's brief after the close
+    logging.getLogger("uvicorn.error").info("Open-file limit: %s", _raise_file_limit())
     brief_daily.start()
     q_vol.start_watch()  # keeps a saved volatility surface for the hours Yahoo has no option quotes
     q_gex.start_watch()  # same for dealer gamma: Yahoo blanks open interest outside US hours

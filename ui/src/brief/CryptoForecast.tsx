@@ -2,6 +2,7 @@
 // range ahead, then each hour's call and range for Bitcoin and alts. The table repeats every number the chart shows.
 import type { CryptoDaily, CryptoForecast } from '../api'
 import { More } from '../components/ui'
+import { ModelScore } from './ModelScore'
 import { Section } from './parts'
 import { fmtClock, fmtNum, fmtPct, tzAbbrev } from '../lib/format'
 import { callView, dailyEdgeText, edgeText, recordText, reachedPrice } from './verdicts'
@@ -95,6 +96,7 @@ export function CryptoForecastPanel({ f, tz }: { f: CryptoForecast; tz: string }
       </div>
       </div>
       <p className="cf-edge">{edgeText(f)}</p>
+      <div className="ms-pair">{shown.map((s) => <ModelScore key={s.key} title={`${s.name}, next hour`} t={f.sides[s.key]!.tournament} bands={f.sides[s.key]!.bands_live} />)}</div>
       <More label="How it has done so far"><p className="mute num">{shown.map((s) => recordText(s.name, f.sides[s.key]!.record)).join(' ')}</p></More>
     </div>
     </Section>
@@ -135,6 +137,7 @@ export function CryptoDailyPanel({ f, tz }: { f: CryptoDaily; tz: string }) {
           </table>
         </div>
         <p className="cf-edge">Trust the range, not the direction.</p>
+        <div className="ms-pair">{shown.map((s) => <ModelScore key={s.key} title={`${s.name}, next day`} t={f.sides[s.key]!.tournament} bands={f.sides[s.key]!.bands_live} />)}</div>
         <More label="How it was tested and has done so far">
           <p className="mute num">{shown.map((s) => dailyEdgeText(s.name, f.sides[s.key]!)).join(' ')}</p>
           <p className="mute num">{shown.map((s) => { const r = f.sides[s.key]!.record; return r ? `${s.name} live: right ${Math.round(r.hit_pct)}% of ${r.n} days, close inside the range ${Math.round(r.band_pct)}%.` : `${s.name}: no live next-day forecast has been scored yet.` }).join(' ')}</p>

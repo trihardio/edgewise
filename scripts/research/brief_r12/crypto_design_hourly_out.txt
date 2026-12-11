@@ -1,0 +1,27 @@
+hourly btc   ridge 0.01  n=24109  log-loss gain e-4: without +59.62  with DVOL +56.88 [41.82 71.8 ]  hit 0.5461 -> 0.5433  (best simple rule reverse 0.5338)
+hourly btc   ridge 0.1   n=24109  log-loss gain e-4: without +62.91  with DVOL +62.23 [50.22 74.31]  hit 0.5463 -> 0.5465  (best simple rule reverse 0.5338)
+hourly btc   ridge 1.0   n=24109  log-loss gain e-4: without +47.29  with DVOL +47.22 [40.45 54.24]  hit 0.5440 -> 0.5439  (best simple rule reverse 0.5338)
+hourly alts  ridge 0.01  n=24120  log-loss gain e-4: without +43.67  with DVOL +43.14 [29.95 55.84]  hit 0.5436 -> 0.5452  (best simple rule always up 0.5281)
+hourly alts  ridge 0.1   n=24120  log-loss gain e-4: without +46.63  with DVOL +46.82 [36.69 57.  ]  hit 0.5427 -> 0.5420  (best simple rule always up 0.5281)
+hourly alts  ridge 1.0   n=24120  log-loss gain e-4: without +32.36  with DVOL +32.35 [27.02 37.67]  hit 0.5330 -> 0.5329  (best simple rule always up 0.5281)
+hourly alts: ridge 0.1 admitted True
+hourly btc: ridge 0.1 admitted False
+        8.46 real         6.40 user         1.02 sys
+           701775872  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              243535  page reclaims
+                1073  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                1036  voluntary context switches
+               54710  involuntary context switches
+         75500472649  instructions retired
+         26053355034  cycles elapsed
+          2150304312  peak memory footprint
+EXIT 0

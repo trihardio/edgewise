@@ -236,6 +236,18 @@ export function adoptCopy(sym: string, d: Drawing) {
   })
   replaying = false
 }
+/** A copied TradingView long/short position becomes the plan's box (the plan draft's side and prices, and the two times of
+ * the box), so it can be selected, dragged, edited and cleared like one drawn here. It is taken off the copied layer. Only for
+ * a symbol with no plan of its own: it never writes over one. Nothing changes on the chart, so this is not an undo step. */
+export function adoptPosition(sym: string, id: string, pos: { side: 'long' | 'short'; entry: number; stop: number; target: number; t: number; end: number }, fmt: (v: number) => string): boolean {
+  const s = draw.get(), plan = getState().plans[sym]
+  if (plan && plan.entry.trim()) return false
+  replaying = true
+  setPlan(sym, { side: pos.side, entry: fmt(pos.entry), stop: fmt(pos.stop), targets: [fmt(pos.target)] })
+  draw.set({ boxes: { ...s.boxes, [sym]: { t: pos.t, end: pos.end } }, tvTaken: { ...s.tvTaken, [sym]: [...(s.tvTaken[sym] ?? []), id] } })
+  replaying = false
+  return true
+}
 /** Undo the last drawing change (any symbol). False when there is nothing to undo. */
 export const undo = () => replay(undoStack, redoStack)
 /** Redo what undo took back. False when there is nothing to redo. */

@@ -5,7 +5,7 @@ import { Copy, Ellipsis, GripVertical, LayoutTemplate, Lock, LockOpen, Pencil, S
 import { useRef } from 'react'
 import { getState, useStore } from '../lib/store'
 import { ColorButton, LineButton, TemplateMenu } from './DrawControls'
-import { CAPS, type Style } from './drawstyle'
+import { CAPS, isFibLike, type Style } from './drawstyle'
 import {
   cloneDrawing, deleteSelected, draw, findDrawing, hideDrawing, isShown, openEditor, POSITION, reorder, selectedRange, setStyle, styleKey, styleOf,
   toggleDrawingLock, updateDrawing,
@@ -71,15 +71,16 @@ function DrawingControls({ id }: { id: string }) {
   const k = styleKey(d), st = styleOf(d), caps = CAPS(k)
   const set = (patch: Partial<Style>) => setStyle(id, patch)
   const fibColor = st.levels.find((l) => l.on)?.color ?? st.color
-  const lineColor = k === 'fib' ? fibColor : st.color
-  const setLine = (c: string) => (k === 'fib' ? set({ levels: st.levels.map((l) => ({ ...l, color: c })) }) : set({ color: c }))
+  const levelled = isFibLike(k) // the fib family colours its levels one by one: this button sets them all, as TradingView's does
+  const lineColor = levelled ? fibColor : st.color
+  const setLine = (c: string) => (levelled ? set({ levels: st.levels.map((l) => ({ ...l, color: c })) }) : set({ color: c }))
   const textual = caps.label || (caps.text && (k === 'text' || !!d.text))
   const icon = (I: typeof Pencil) => <I size={18} strokeWidth={1.6} aria-hidden="true" />
   return (
     <>
       <TemplateMenu k={k} current={st} text={d.text} icon={icon(LayoutTemplate)}
         apply={(style, text) => updateDrawing(getState().symbol, id, { style, ...(text ? { text } : {}) })} />
-      {caps.line && <ColorButton label={k === 'fib' ? 'Levels colour' : 'Line colour'} value={lineColor} onChange={setLine} icon={icon(Pencil)} />}
+      {caps.line && <ColorButton label={levelled ? 'Levels colour' : 'Line colour'} value={lineColor} onChange={setLine} icon={icon(Pencil)} />}
       {textual && <ColorButton label="Text colour" value={st.textColor} onChange={(c) => set({ textColor: c })} icon={icon(Type)} />}
       {caps.line && <LineButton parts="width" width={st.width} dash={st.dash} onChange={(p) => set(p)} label="Line width" />}
       {caps.line && <LineButton parts="dash" width={st.width} dash={st.dash} onChange={(p) => set(p)} label="Line style" />}

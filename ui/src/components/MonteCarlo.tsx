@@ -165,7 +165,7 @@ function Drawdown({ mc, bt, tz }: { mc: Data; bt: McSubject; tz: string }) {
   const c = bt.costs
   const sub = <p className="mc-sub">
     <span>{bt.name} · {bt.symbol} {bt.tf} · {from} → {end} · {mc.scope === 'oos' ? 'out-of-sample' : 'all trades'}</span>
-    <span>fees {fmtNum(c.buy_fee_pct, 2)}% / {fmtNum(c.sell_fee_pct, 2)}% · slippage {fmtNum(c.slippage_bps, 1)} bps · {fmtNum(mc.risk_pct, 2)}% risk per R · drawn with replacement</span>
+    <span>fees {fmtNum(c.buy_fee_pct, 2)}% / {fmtNum(c.sell_fee_pct, 2)}% · slippage {c.slippage_ticks ? `${fmtNum(c.slippage_ticks, 0)} tick` : `${fmtNum(c.slippage_bps, 1)} bps`} · {fmtNum(mc.risk_pct, 2)}% risk per R · drawn with replacement</span>
   </p>
   const foot = <>
     {sub}

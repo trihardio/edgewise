@@ -207,3 +207,15 @@ test('every drawing in Rassam\'s 2026-11-27 TradingView export, of every tool ty
   assert.equal(total, 6133)
   assert.equal(Object.keys(seen).length, 26) // every tool type in the export
 })
+
+test('a channel shows its third handle at the end of the second rail, under the second point', async () => {
+  const { handlePoints, shapeHit } = await import('../src/chart/shapes.ts')
+  const a = { x: 100, y: 300 }, b = { x: 300, y: 200 }, c = { x: 180, y: 290 } // c is on the lower rail, which runs 30px under the first one (the first is at y=260 at x=180)
+  const h = handlePoints('channel', [a, b, c])
+  assert.deepEqual(h.slice(0, 2), [a, b])
+  assert.deepEqual(h[2], { x: 300, y: 230 }) // the first rail's end (y=200) plus the 30px gap
+  const project = (p: { t: number; p: number }) => ({ x: p.t, y: p.p })
+  assert.equal(shapeHit('channel', { props: {} } as never, [a, b, c], project as never, 300, 230, 900), 'p2')
+  assert.deepEqual(handlePoints('rect', [a, b]), [a, b])
+  assert.deepEqual(handlePoints('brush', [a, b]), [])
+})

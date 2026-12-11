@@ -80,6 +80,14 @@ def _loop() -> None:
                 log.info("brief refresh: %s wrote=%s", out["date"], out["wrote"])
             except Exception:
                 log.exception("brief refresh failed")
+        try:  # round 12: the IHSG call's champion and challengers, logged before the next open (brief/challengers.py)
+            from edgewise.brief import challengers
+
+            got = challengers.log_ihsg()
+            if got:
+                log.info("IHSG shadow calls logged: %s", ", ".join(got))
+        except Exception:
+            log.exception("IHSG shadow log failed")
         time.sleep(20 * 60)
 
 

@@ -93,6 +93,24 @@ forward_bot:
                                   # A 1R trail from +1.5R lost 4.9R more than plain there, so it starts late.
                                   # Delete the block to switch it off. It manages IDX bot trades too: the replay
                                   # above was crypto only, so on IDX it is untested.
+  early:                          # early exits (Rassam, 2026-12-10: "make forward bot be able to close early without
+                                  # having to hit SL"): rules that close a bot trade before its stop, by market and
+                                  # trade group (limit:intraday, limit:swing, strategy), as {rule: params}
+                                  # (src/edgewise/forwardtest/early.py). Decided on the setup's own closed bars, acting
+                                  # at the next bar; the stop and target stay. Only rules that passed
+                                  # scripts/research/early_exits/PREREG.md go here, and none has (vault: 2026-12-10
+                                  # Forward bot early exits): of 20 rules on 218,719 history fills (2020-24), only a
+                                  # 3-day stale exit on swing plans passed design (+0.010R a fill), and it failed the
+                                  # 2024-26 holdout (+0.002R, CI -0.011 to +0.016, shorts -0.013R). On the 52w IDX trades
+                                  # none of 6 passed. Each bot's settings has the on/off switch (on by default).
+                                  # 2026-12-10 (lead, while Rassam slept, D-182): B1 runs on crypto swing plans as a
+                                  # paper forward test with its gate NOT passed (as D-173 did for the delisting short):
+                                  # in both periods it raised total R and cut drawdown (design +716.4R -> +927.2R,
+                                  # drawdown 342.8R -> 217.6R; holdout +415.6R -> +449.8R, 286.9R -> 255.1R) at a lower win rate
+                                  # (holdout 51.7% -> 46.4%, break-even 44.7%). Delete the limit:swing line to undo.
+    crypto:
+      "limit:swing": {stale: {bars: 3, min_r: 0}}
+    idx: {}
   idx:                            # the IDX bot (Rassam, 2026-12-05: "same thing as the crypto forward test one, just
                                   # idx stocks. intraday and swing"); keys here replace the ones above for IDX only
     min_rr: 0                     # no minimum reward:risk (Rassam's answer, 2026-12-05): any setup whose full entry

@@ -326,7 +326,7 @@ function Tiles({ bt }: { bt: Backtest }) {
         const n = typeof v === 'number' ? v : null
         return (
           <div className="tile" key={key}>
-            <span>{label}</span>
+            <span title={label}>{key === 'expectancy_r' ? 'Expectancy' : label}</span>
             <b className={`${toned ? tone(n) : ''}`}>{fmt(n)}</b>
           </div>
         )
@@ -411,7 +411,7 @@ function Evidence({ bt, meta, refresh }: { bt: Backtest | undefined; meta: Meta;
         <h2 className="label panel-title">Costs assumed <Info label="What 2× costs means">The 2× costs column doubles fees and slippage.</Info></h2>
         <div className="kv"><span>Fee per buy</span><b className="num">{fmtNum(c.buy_fee_pct, 2)}%</b></div>
         <div className="kv"><span>Fee per sell</span><b className="num">{fmtNum(c.sell_fee_pct, 2)}%</b></div>
-        <div className="kv"><span>Slippage per fill</span><b className="num">{fmtNum(c.slippage_bps, 1)} bps</b></div>
+        <div className="kv"><span>Slippage per fill</span><b className="num">{c.slippage_ticks ? `${fmtNum(c.slippage_ticks, 0)} tick` : `${fmtNum(c.slippage_bps, 1)} bps`}</b></div>
         <div className="kv"><span>Lot size</span><b>{lot}</b></div>
       </section>
       <section>

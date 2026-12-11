@@ -247,6 +247,19 @@ look, 2015-17, median demo account: v10 +26.2%, v9 +18.1%, v8 +13.0%. v9's batch
 +0.61R), but its stop is 2 ATR and v10's is 3 ATR, so the R is a smaller unit; the account figure decided. Its YAML
 and results stay.
 
+## Round 12 (2026-12-10): no rule change
+Measured in [[2026-12-10 IDX strategies round 12]] (tables: [[2026-12-10 IDX round 12 meta-labeling, exits and new families]]).
+- **Managed exits** (entries 2018-2026, beside the plain version): none kept. A third off at +1R with break-even raises
+  the win rate from 37.0% to 54.2% (break-even 38.7%) but cuts the trade from +0.634R to +0.384R and
+  the demo account from 458.64% to 225.74%. A 20-session soft time stop: 45.8% wins, +0.394R, demo 368.22%.
+- **One IDX tick of slippage a side** instead of 10 bps (median tick 54.3 bps of price), entries 2018-2026:
+  +0.632R becomes +0.549R, win 36.9% becomes 35.9%, demo 458.64% becomes
+  348.19%; whole-window gates still pass with ticks. Only stocks the live scan lists (Rp 1 bn a day):
+  480 trades, +0.490R with ticks.
+- **Meta-model filter** (walk-forward 2013-2026, failed overall): here +0.573R on 773 trades against
+  +0.577R on the 541 it would take; demo 568.46% against 427.49%. Not wired.
+- **Entries in 2026** (closed by 2026-11-27): 87 trades, 17.2% wins, -0.336R a trade.
+
 ## Concepts used (linked 2026-12-05)
 From the rules' DSL calls, joined to the concept library (`config/concepts.yaml`, `python -m edgewise concepts`).
 - `strategies/idx-52w-high-hold-v10.yaml`: [[Time-Series Momentum]] · [[High-Volume Return Premium]] · [[52-Week High Anchoring]]

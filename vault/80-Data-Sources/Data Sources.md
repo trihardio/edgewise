@@ -1,7 +1,7 @@
 ---
 type: system
 tags: [data]
-updated: 2026-12-01
+updated: 2026-12-11
 ---
 # Data Sources
 
@@ -26,6 +26,7 @@ Start free, upgrade only where data quality blocks a decision.
 | Live prices (US, forex, futures, indices), US options with IV and Greeks, macro, economic calendar (2026-12-05) | [[LSE Data]] (London Strategic Edge, `lse-data` 3.0.3), free plan with a key | Off until `LSE_API_KEY` is set; no IDX; 60 calls a minute, one download at a time, 12.5M rows a day, ten years; CME and Nasdaq TotalView are paid. Personal use only, no redistribution. Live relay `/api/live/ws`, bot tools `lse_*`. Backtests do not read it. |
 | Prediction-market odds (2026-12-05) | Polymarket public APIs: `gamma-api.polymarket.com` (events), `clob.polymarket.com/prices-history` | Free, no key; plain "Edgewise" client. Quant > Models > Cross-venue and the `quant.crossvenue` tool. See the quirk below and [[Cross-venue mispricing]]. |
 | Crypto order book and trades (2026-12-05) | Binance public websockets: spot `wss://stream.binance.com:9443/stream?streams=<sym>@depth20@100ms/<sym>@aggTrade`; USDT-M futures depth on `fstream.binance.com/public`, trades on `fstream.binance.com/market` | Free, in the browser. Top 20 levels as whole snapshots (not deltas), no order ids: Level 3 for stocks needs a paid feed. Quant > Models > Order flow ([[Order flow and market microstructure]]). |
+| IDX hourly and 1-minute history (2026-12-11, D-186) | Kaggle `muamkh/ihsgstockdata` (Yahoo-sourced, CC BY-NC 4.0, no login: `kaggle.com/api/v1/datasets/download/muamkh/ihsgstockdata?fileName=hourly/BBCA.csv` redirects to a signed file) | Hourly 2020-04-16 to 2023-01-06 (806 stocks), minutes 2021-11-01 to 2023-01-06 (787), unadjusted daily 2001-2023 (not fetched). Research only, in `data/cache/kaggle_ihsg/` (3.5 GB, not in git); fetch with `scripts/research/idx_round13/fetch_kaggle.py`, load with `kaggle_bars.py`. Not adjusted for dividends. The list is the January 2023 listing (no delisted names). |
 | Binance delisting notices (2026-12-07, D-173) | Binance announcement feed, undocumented public CMS API: `www.binance.com/bapi/composite/v1/public/cms/article/list/query?type=1&catalogId=161` (list) and `.../article/detail/query?articleCode=<code>` (text) | Free, no key; answers a plain client. Catalog 161 ("Delisting") starts 2022-02-17; 447 notices on 2026-12-07. `data/binance_notices.py`, read at most once a minute; feeds `delisting_notice()`. Rate limit unknown. See the quirk below |
 
 ## Known quirks (append as you find them)
@@ -240,3 +241,14 @@ Start free, upgrade only where data quality blocks a decision.
   ends in B (PTBUSDT, DGBUSDT): match `BUSD(?!T)`. Monitoring Tag notices are in catalog 49 (28 of the 29 titles on 2026-12-05), not 161. A spot delisting
   notice moves the price about 15% in its first minute (59 notices before 2025, perp 1m bars), so polling cannot
   catch that part.
+
+- **IDX intraday bars from Yahoo (2026-12-11, D-186, [[2026-12-11 Strategies round 13]]).** (1) The first hourly bar
+  of a session (09:00 Jakarta) has volume 0 on most days although it traded: 79% of 09:00 bars in the 2020-2023 Kaggle
+  set, 91% of BBCA's in the live cache. Never build a rule on that bar's volume. (2) The Kaggle files hold a fixed grid
+  of 8 rows a day; the 12:00 and 16:00 rows are filler, and a few prints are bad (a low of 1 in the 15:00 bar of
+  2022-06-24 on 128 stocks; rows of zeros on illiquid names in December 2022). `kaggle_bars.py` drops them. (3) From
+  2020-03-30 to 2023-01-06 the bars show the pandemic clock: trades 09:00-11:29 and 13:30 to about 14:49, closing print
+  at 15:00, on all five weekdays (6 hourly bars a day). The live cache has 7 and a 16:00 closing bar. (4) **Daily opens
+  are unreliable:** the app's Yahoo daily open differs from the first traded minute by more than one tick on 21-23% of
+  stock-days in 2021-11 to 2023-01 (BBCA 16 of 293 days, TLKM 34 of 277); 39% of the mismatches on liquid names are
+  copies of the prior close. Daily highs are off by more than a tick on 8% of liquid days.

@@ -8,3 +8,13 @@ from edgewise.data import binance_budget
 def _own_binance_budget(tmp_path, monkeypatch):
     """Tests never touch the request count the running app shares."""
     monkeypatch.setattr(binance_budget, "STATE", tmp_path / "binance_budget.json")
+
+
+@pytest.fixture(autouse=True)
+def _own_brief_logs(tmp_path, monkeypatch):
+    """Tests never append to the live brief logs. On 2026-12-10 the round 12 shadow log and Bitcoin's band log gained
+    rows from tests/test_crypto_daily.py and test_crypto_hourly.py, whose forecasts log the champion through these paths."""
+    from edgewise.brief import crypto_hourly, tournament
+
+    monkeypatch.setattr(tournament, "LOG", tmp_path / "brief-shadow.csv")
+    monkeypatch.setattr(crypto_hourly, "REACH", tmp_path / "crypto-hourly-reach.csv")

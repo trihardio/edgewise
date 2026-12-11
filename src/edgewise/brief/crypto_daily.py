@@ -41,6 +41,10 @@ DAYS = (1, 2, 3, 5, 7, 14, 30)
 # Yahoo symbol -> (name, True for a return, False for a change in level)
 MACRO = {"^IXIC": ("ndx", True), "DX-Y.NYB": ("dxy", True), "GC=F": ("gold", True), "^VIX": ("vix", False), "^TNX": ("us10y", False)}
 US_FINAL = ("America/New_York", "17:00")  # as brief/predict.py: every US bar dated D is final by then
+# Round 12 calibration (scripts/research/brief_r12/crypto_calib_out.txt, the 2024-26 test outputs, look 2): the chance was
+# overconfident (expected calibration error 2.1 points for Bitcoin, 5.4 for alts), so the SHOWN chance is pulled to 50% as
+# sigmoid(a x logit p); the log keeps the model's own. a = 0.2 is the search's floor: the chance carries almost nothing.
+TEMPERATURE = {"btc": 0.2, "alts": 0.31}
 
 
 # ── features (the study and the live forecast) ──────────────────────────────────────────────────────────────────
@@ -287,11 +291,14 @@ def forecast(now: float) -> dict[str, Any]:
         if c.empty:
             errors.append(f"daily forecast: none for {side} today")
             continue
-        p, passed = float(c.at["close", "p_up"]), sm["gate"] == "passed"
-        sides[side] = {"p_up": p, "call": hourly.call_of(p) if passed else None, "gate": sm["gate"],
+        raw, passed = float(c.at["close", "p_up"]), sm["gate"] == "passed"
+        p = float(1 / (1 + np.exp(-TEMPERATURE.get(side, 1.0) * np.log(raw / (1 - raw)))))
+        sides[side] = {"p_up": p, "p_up_model": raw, "call": hourly.call_of(p) if passed else None, "gate": sm["gate"],
                        "note": None if passed else "no measured edge",
                        **{w: [float(np.expm1(v)) * 100 for v in (c.at[w, "lo"], c.at[w, "hi"])] for w in c.index},
                        "test": sm["test"], "record": record.get(side)}
+        _conformal(sides[side], side, log, now, errors)
+        _standings(sides[side], side, log, end)
     price = rows.loc[rows["side"] == "btc", "price"]
     return {"as_of": end.timestamp(), "target_close": (end + DAY).timestamp(), "made_at": float(rows["made_at"].iloc[0]),
             "price": float(price.iloc[0]) if len(price) else None, "trained_to": m["trained_to"], "sides": sides, "errors": errors}
@@ -329,6 +336,7 @@ def _make(end: pd.Timestamp, now: float, m: dict[str, Any], log: pd.DataFrame) -
             errors.append(f"daily forecast: not enough recent candles for {side}")
             continue
         p = chance(sm["direction"], x.to_numpy(float))
+        _shadow(end, now, side, p, groups[side], d, errors)
         price = float(d["close"].iloc[-1]) if side == "btc" else np.nan
         new += [[int(end.timestamp()), float(now), side, what, price, p if what == "close" else np.nan,
                  *hourly.band(mm, v.to_numpy(float)), np.nan] for what, mm in sm["range"].items()]
@@ -351,6 +359,62 @@ def _make(end: pd.Timestamp, now: float, m: dict[str, Any], log: pd.DataFrame) -
         log.to_csv(f, index=False)
     os.replace(tmp, LOG)
     return log, errors
+
+
+def _shadow(end: pd.Timestamp, now: float, side: str, p: float, groups: dict[str, Any], d: pd.DataFrame, errors: list[str]) -> None:
+    """Round 12 (brief/tournament.py): the champion's chance beside the admitted DVOL challenger's, logged once a day."""
+    from edgewise.brief import challengers, tournament
+
+    c = tournament.config().get("crypto_1d", {}).get(side) or {}
+    probs = {"champion": p}  # the champion is logged even without a challenger, so its live scorecard always runs
+    if c.get("admitted"):
+        try:
+            extra = challengers.dvol_daily(challengers.dvol(end - 45 * DAY, end, "1D"), np.log(d["close"]).diff())
+            x = hourly.feature_frame(groups).join(extra)[c["cols"]].iloc[-1].to_numpy(float)
+            probs[c["name"]] = challengers.chance(c, x)
+        except Exception as e:  # noqa: BLE001 - the forecast and the champion are still logged
+            errors.append(f"daily forecast: the {side} challenger was not logged ({type(e).__name__})")
+    tournament.record("crypto_1d", side, int(end.timestamp()), probs, now)
+
+
+def _standings(s: dict[str, Any], side: str, log: pd.DataFrame, end: pd.Timestamp) -> None:
+    """The live record of the champion and the challenger; a promoted challenger makes a call (the champion has none)."""
+    from edgewise.brief import tournament
+
+    try:
+        y = log[(log["side"] == side) & (log["what"] == "close")].set_index("as_of")["y"]
+        st = tournament.standings("crypto_1d", side, y)
+        s["tournament"], s["model"] = st, "champion"
+        mine = tournament.read()
+        mine = mine[(mine["family"] == "crypto_1d") & (mine["target"] == side) & (mine["as_of"] == int(end.timestamp()))]
+        probs = dict(zip(mine["model"], mine["p_up"], strict=True))
+        if st["promoted"] and st["promoted"] in probs:
+            p = float(probs[st["promoted"]])
+            s.update(p_up=p, call=hourly.call_of(p), model=st["promoted"], note=None)
+    except Exception:  # noqa: BLE001 - the forecast still shows without its scorecard
+        return
+
+
+def _conformal(s: dict[str, Any], side: str, log: pd.DataFrame, now: float, errors: list[str]) -> None:
+    """Round 12 (brief/conformal.py): each 80% band corrected live from the history state replayed over LOG. The model's
+    band stays as `<what>_model`; `bands_live` holds the live share held by the model's band and the adjusted one."""
+    from edgewise.brief import conformal
+
+    rec = []
+    try:
+        for w in ("close", "high", "low"):
+            if w not in s:
+                continue
+            src = log[(log["side"] == side) & (log["what"] == w)]
+            band, got = conformal.from_log(f"daily:{side}_{w}", src, 24, now, s[w])
+            # shortcut: the day's low cannot sit above its open (about the last close), nor its high below it
+            band = [band[0], min(band[1], 0.0)] if w == "low" else [max(band[0], 0.0), band[1]] if w == "high" else band
+            if got is not None:
+                s[f"{w}_model"], s[w] = s[w], band
+                rec.append({"what": w, **{k: got[k] for k in ("n", "q", "model_held", "adjusted_held", "model_ci", "adjusted_ci")}})
+    except Exception as e:  # noqa: BLE001 - the model's bands still show
+        errors.append(f"daily forecast: the live band correction failed ({type(e).__name__}), so the model's bands show")
+    s["bands_live"] = rec
 
 
 def score_log(log: pd.DataFrame) -> dict[str, Any]:

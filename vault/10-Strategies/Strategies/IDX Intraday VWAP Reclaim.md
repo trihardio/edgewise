@@ -7,7 +7,7 @@ timeframe: 1h
 yaml: strategies/idx-intraday-vwap-reclaim-v3.yaml
 tags: [strategy, intraday, idx, vwap]
 source: claude
-updated: 2026-11-26
+updated: 2026-12-11
 ---
 # IDX Intraday VWAP Reclaim
 
@@ -94,3 +94,11 @@ What we learned (v3):
 ## Concepts used (linked 2026-12-05)
 From the rules' DSL calls, joined to the concept library (`config/concepts.yaml`, `python -m edgewise concepts`).
 - `strategies/idx-intraday-vwap-reclaim-v3.yaml`: [[Time-Series Momentum]] · [[Volatility Estimators]] · [[Market Breadth]]
+
+## Round 13 (2026-12-11): replay on bars it was never tuned on (D-186)
+`strategies/idx-intraday-vwap-reclaim-v3.yaml`, unchanged, on IDX hourly bars 2020-04-16 to 2023-01-06 (the app's own hourly
+cache starts 2024-12, where this rule was designed), the live scan's top 60 rebuilt for each day, fees plus one tick a
+fill: 400 trades, 32.2% wins against a 41.1% break-even, −0.198R a trade, profit factor 0.68, demo account −30.0%, −0.45R at 2× costs; +0.05R in 2020, −0.24R in 2021, −0.55R in 2022. **It fails**
+the rule set before the run (mean R above 0, day-clustered 5th percentile above 0, profit factor 1.3 or more, positive
+at 2× costs). `avwap('D')` was empty on a zero-volume 09:00 bar until D-186, so the rule could not fire on the 10:00 bar on 88% of live days. A limit 0.5 ATR below the signal filled the worse trades (W2). Status not changed: whether the
+hourly strategies stay in the scan is Rassam's call. [[2026-12-11 Strategies round 13]]

@@ -7,7 +7,7 @@ timeframe: 1h
 yaml: strategies/idx-intraday-gap-down-reversal-v3.yaml
 tags: [strategy, intraday, idx, gap]
 source: claude
-updated: 2026-11-26
+updated: 2026-12-11
 ---
 # IDX Intraday Gap-Down Reversal
 
@@ -80,3 +80,11 @@ What we learned (v3):
 From the rules' DSL calls, joined to the concept library (`config/concepts.yaml`, `python -m edgewise concepts`).
 - `strategies/idx-intraday-gap-down-reversal-v3.yaml`: [[Time-Series Momentum]] · [[Market Breadth]]
 - `strategies/idx-intraday-gap-down-reversal-v4.yaml`: [[Time-Series Momentum]] · [[Market Breadth]]
+
+## Round 13 (2026-12-11): replay on bars it was never tuned on (D-186)
+`strategies/idx-intraday-gap-down-reversal-v3.yaml`, unchanged, on IDX hourly bars 2020-04-16 to 2023-01-06 (the app's own hourly
+cache starts 2024-12, where this rule was designed), the live scan's top 60 rebuilt for each day, fees plus one tick a
+fill: 105 trades, 39.0% wins against a 59.2% break-even, −0.359R a trade, profit factor 0.44, demo account −23.8%, −0.52R at 2× costs; negative in every year of the window. **It fails**
+the rule set before the run (mean R above 0, day-clustered 5th percentile above 0, profit factor 1.3 or more, positive
+at 2× costs). A 3R target with the soft time stop removed (W2) qualified on design and failed its held-back look (−0.44R on 31 trades). `pdc()` was empty on Mondays and after holidays until D-186; with that fixed (diagnostic) the replay is still −0.199R. A limit 0.5 ATR below the signal filled the worse trades (W2). Status not changed: whether the
+hourly strategies stay in the scan is Rassam's call. [[2026-12-11 Strategies round 13]]

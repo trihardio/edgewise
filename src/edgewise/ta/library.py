@@ -175,13 +175,16 @@ def cmf(df: pd.DataFrame, n: int = 20) -> pd.Series:
 
 
 def anchored_vwap(df: pd.DataFrame, anchor: str = "D") -> pd.Series:
-    """VWAP reset each period: 'D' day, 'W' week, 'M' month (UTC)."""
+    """VWAP reset each period: 'D' day, 'W' week, 'M' month (UTC). While nothing has traded yet in the period the
+    value is the bar's own typical price: Yahoo gives the first hourly bar of an IDX session volume 0 on most days
+    (D-186), and 0/0 left the VWAP empty there. That bar's hidden volume stays out of the later bars' VWAP."""
     tp = (df["high"] + df["low"] + df["close"]) / 3
     idx = df.index.tz_convert(None) if df.index.tz is not None else df.index
     key = {"D": idx.floor("D"), "W": idx.to_period("W").start_time,
            "M": idx.to_period("M").start_time}[anchor.upper()]
     key = np.asarray(key)
-    return (tp * df["volume"]).groupby(key).cumsum() / df["volume"].groupby(key).cumsum()
+    traded = df["volume"].groupby(key).cumsum()
+    return ((tp * df["volume"]).groupby(key).cumsum() / traded).where(traded > 0, tp)
 
 
 def rel_volume(df: pd.DataFrame, n: int = 20) -> pd.Series:
@@ -213,15 +216,60 @@ def poc(df: pd.DataFrame, n: int = 100, bins: int = 30) -> pd.Series:
     return pd.Series(out, index=df.index)
 
 
+def _value_area(hist: np.ndarray, edges: np.ndarray, pct: float) -> tuple[float, float]:
+    """(VAL, VAH) of a volume histogram: start at the POC bin and add whichever neighbour bin is heavier (a tie goes
+    up) until the bins hold `pct` % of the volume; the edges are the lower edge of the lowest bin and the upper edge
+    of the highest. shortcut: the one-bin-at-a-time rule (CQG's Market Profile Value Areas study); the textbook
+    rule adds the heavier PAIR of bins, so edges differ by up to a bin between platforms."""
+    lo = hi = int(hist.argmax())
+    acc, target = float(hist[lo]), float(hist.sum()) * pct / 100 * (1 - 1e-12)
+    while acc < target:
+        up = float(hist[hi + 1]) if hi + 1 < len(hist) else -1.0
+        dn = float(hist[lo - 1]) if lo > 0 else -1.0
+        if up >= dn:
+            hi += 1
+            acc += up
+        else:
+            lo -= 1
+            acc += dn
+    return float(edges[lo]), float(edges[hi + 1])
+
+
+def value_area(df: pd.DataFrame, n: int = 100, bins: int = 30, pct: float = 70.0) -> pd.DataFrame:
+    """Rolling volume-profile value area over the last n bars (typical price x volume, as `poc`): columns val, vah.
+    NaN until n bars exist and when the window has no volume."""
+    tp = ((df["high"] + df["low"] + df["close"]) / 3).to_numpy()
+    vol = df["volume"].to_numpy()
+    out = np.full((len(tp), 2), np.nan)
+    for i in range(n - 1, len(tp)):
+        hist, edges = np.histogram(tp[i - n + 1:i + 1], bins=bins, weights=vol[i - n + 1:i + 1])
+        if hist.sum() > 0:
+            out[i] = _value_area(hist, edges, pct)
+    return pd.DataFrame(out, index=df.index, columns=["val", "vah"])
+
+
+def vah(df: pd.DataFrame, n: int = 100, bins: int = 30, pct: float = 70.0) -> pd.Series:
+    """Value area high: the top of the price range holding `pct` % of the last n bars' volume around the POC."""
+    return value_area(df, n, bins, pct)["vah"]
+
+
+def val(df: pd.DataFrame, n: int = 100, bins: int = 30, pct: float = 70.0) -> pd.Series:
+    """Value area low: the bottom of the price range holding `pct` % of the last n bars' volume around the POC."""
+    return value_area(df, n, bins, pct)["val"]
+
+
 # ── Levels: liquidity, pivots, Fibonacci ─────────────────────
 
 
 def prior_period(df: pd.DataFrame, period: str = "D") -> pd.DataFrame:
-    """Previous completed day/week high, low, close, forward-filled onto intraday bars."""
-    idx = df.index.tz_convert("UTC") if df.index.tz is not None else df.index
-    rule = {"D": "1D", "W": "W-SUN", "M": "MS"}[period.upper()]
-    agg = df.set_axis(idx).resample(rule).agg({"high": "max", "low": "min", "close": "last"}).shift(1)
-    return agg.reindex(idx, method="ffill").set_axis(df.index)
+    """High, low and close of the previous completed day, week (Monday to Sunday) or month in UTC, on every bar of
+    the current one. "Previous" is the last period that has bars. Two faults fixed in D-186: a calendar-day shift
+    left every Monday and every session after a holiday empty, and week rows labelled by their last day made a
+    mid-week bar read the week before last."""
+    idx = df.index.tz_convert("UTC").tz_localize(None) if df.index.tz is not None else df.index
+    key = idx.to_period({"D": "D", "W": "W-SUN", "M": "M"}[period.upper()])
+    agg = df.set_axis(key).groupby(level=0).agg({"high": "max", "low": "min", "close": "last"}).shift(1)
+    return agg.reindex(key).set_axis(df.index)
 
 
 def day_extreme(df: pd.DataFrame, kind: str, tz: str = "UTC") -> pd.Series:
@@ -303,6 +351,32 @@ def autocorr(x: pd.Series, n: int = 60, lag: int = 1) -> pd.Series:
     """Rolling autocorrelation of 1-bar returns at `lag` over the last n bars (vault: Autocorrelation and Ljung-Box)."""
     r = x.pct_change()
     return r.rolling(n).corr(r.shift(lag))
+
+
+def hurst(x: pd.Series, n: int = 250, max_lag: int = 100) -> pd.Series:
+    """Rolling Hurst exponent of log price over the last n bars: the slope of log(spread of k-bar changes) on log(k)
+    for 20 lags from 2 to min(max_lag, n/4), the same estimate as quant.diagnostics.hurst. Above 0.5 = moves persist,
+    below = they reverse (vault: Variance Ratio and Hurst). NaN while a window holds a price at or below zero or a
+    flat lag. shortcut: the variance-scaling estimate is biased on short windows and very noisy bar to bar."""
+    lx = np.log(x.where(x > 0))
+    lags = np.unique(np.linspace(2, min(max_lag, n // 4), 20).astype(int))
+    sd = np.column_stack([lx.diff(k).rolling(n - k).std(ddof=0).to_numpy() for k in lags])
+    with np.errstate(divide="ignore", invalid="ignore"):
+        y = np.log(np.where(sd > 0, sd, np.nan))
+    k = np.log(lags)
+    return pd.Series(((k - k.mean()) * (y - y.mean(axis=1, keepdims=True))).sum(axis=1) / ((k - k.mean()) ** 2).sum(),
+                     index=x.index)
+
+
+def half_life(x: pd.Series, n: int = 100) -> pd.Series:
+    """Rolling mean-reversion half-life in bars of a level (a spread, `close - sma(close, 50)`, `zscore(...)`): fit
+    x[t] = a + b x[t-1] over the last n bars, ln(0.5) / ln(b) when 0 < b < 1, else NaN. NaN too when it is longer than
+    n/2 bars: that is drift, not a pull (as quant.diagnostics.half_life). Needs n of 30 or more."""
+    z = x.shift(1)
+    b = x.rolling(n - 1).cov(z) / z.rolling(n - 1).var()
+    with np.errstate(divide="ignore", invalid="ignore"):
+        hl = np.log(0.5) / np.log(b.where((b > 0) & (b < 1)))
+    return hl.where(hl <= n / 2)
 
 
 def heikin_ashi_close(df: pd.DataFrame) -> pd.Series:

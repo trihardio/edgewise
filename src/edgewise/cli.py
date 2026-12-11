@@ -355,6 +355,25 @@ def cmd_range(a: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_quant(a: argparse.Namespace) -> int:
+    """Quant > Models tools for the bots (config/tools.yaml quant.garch, quant.pca, quant.correlation, quant.crossvenue): JSON, no AI."""
+    from edgewise.core.jsonsafe import sanitize
+    from edgewise.data.market import DataError
+    from edgewise.quant import corr, crossvenue, garch, pca
+    try:
+        out = {"garch": lambda: garch.forecast(a.asset, a.horizon), "pca": lambda: pca.run(a.basket, a.method),
+               "correlation": lambda: corr.matrix_tool(a.preset, a.tf, a.n, a.mode),
+               "crossvenue": crossvenue.snapshot}[a.tool]()
+    except (DataError, ValueError) as e:
+        out = {"error": str(e)[:300]}
+    if a.tool == "pca" and "scores" in out:  # the plot series are ~50 KB; a bot needs the figures, not the series
+        ab = out.get("absorption") or {}
+        out = {**{k: v for k, v in out.items() if k not in ("dates", "scores")},
+               "absorption": {**ab, **{k: ab[k][-12:] for k in ("dates", "pc1") if k in ab}}}
+    print(json.dumps(sanitize(out), indent=1, ensure_ascii=False, default=str))
+    return 1 if "error" in out else 0
+
+
 def cmd_stock(a: argparse.Namespace) -> int:
     """Stock analysis for one IDX stock: the JSON behind the Brief's Stock analysis tab (free data, no AI)."""
     import warnings
@@ -674,6 +693,22 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("--contract", help="e.g. MNQ; default: the asset's first contract")
     s.add_argument("--risk-pct", type=float, help="risk per trade, at most the limit in config/risk.yaml (the default)")
     s.set_defaults(fn=cmd_range)
+
+    s = sub.add_parser("quant", help="Quant > Models reads as JSON (no AI): garch, pca, correlation, crossvenue")
+    qs = s.add_subparsers(dest="tool", required=True)
+    q = qs.add_parser("garch", help="GARCH/GJR volatility read for one asset")
+    q.add_argument("asset", help="IHSG | BBCA | BBRI | TLKM | BTC | ETH | SPX | GOLD | EURUSD")
+    q.add_argument("--horizon", type=int, default=21, help="days for the averaged vol (default 21)")
+    q = qs.add_parser("pca", help="PCA of daily returns for a basket")
+    q.add_argument("basket", help="idx | us | crypto | cross | curve")
+    q.add_argument("--method", choices=["corr", "cov"], default="corr")
+    q = qs.add_parser("correlation", help="Pearson correlation of returns across a symbol set")
+    q.add_argument("preset", nargs="?", default="cross", help="cross (30 symbols, minute bars) | idx (daily)")
+    q.add_argument("--tf", default="1m", help="1m | 5m | 15m (ignored for idx)")
+    q.add_argument("--n", type=int, default=120, help="window: 60 | 120 | 250 bars")
+    q.add_argument("--mode", choices=["live", "session"], default="live")
+    qs.add_parser("crossvenue", help="Polymarket 'largest company' odds vs a market-cap Monte Carlo")
+    s.set_defaults(fn=cmd_quant)
 
     s = sub.add_parser("stock", help="IDX stock analysis: verdict, session, performance, foreign flow, setups, company, "
                                      "ownership, financials, corporate actions (free data, no AI)")

@@ -257,3 +257,13 @@ def test_the_bot_reads_lines_with_a_figure_first():
            "lines": ["Transactions with Related Parties 112", "Laba bersih naik 30% menjadi Rp 5 miliar."],
            "hits": [{"line": 0, "cat": "Risk"}, {"line": 1, "cat": "Profit"}]}
     assert [x["line"] for x in cd.summary({"docs": [doc]})["docs"][0]["lines"]] == [doc["lines"][1], doc["lines"][0]]
+
+
+def test_a_damaged_pdf_cache_file_is_read_again_not_trusted(monkeypatch, tmp_path):
+    """data/cache/filings/pdf held `null` files (2026-12-04) and every read of BBRI died with 'NoneType has no get'."""
+    fetched = fake_filing(monkeypatch, tmp_path, {"AnnualReport2025-ACME.pdf": make_pdf(REPORT)})
+    exchange()
+    for f in (tmp_path / "pdf").glob("*.json"):
+        f.write_text("null", encoding="utf-8")
+    docs = exchange()
+    assert len(fetched) == 2 and any(d.get("pdf_pages") == 5 for d in docs)

@@ -27,11 +27,11 @@ import { tfSeconds } from '../chart/ranges'
 import { DeltaFlowPrimitive, dfpSpan } from '../chart/deltaflow'
 import { histColor, macdWith, maOf, rsi as rsiOf, smaSeries, TV_DEFAULTS } from '../chart/oscillators'
 import { IND_DEFAULTS, INDICATORS, NO_RANGES, prefs, rangeKey, STRUCTURE_LAYERS, type ChartType, type IndCfg, type PaneId } from '../chart/prefs'
-import { fromShape } from '../chart/shapes'
+import { fromShape, positionOf } from '../chart/shapes'
 import { TV_DEFAULTS as DRAW_DEFAULTS } from '../chart/tvpresets'
 import { SmcPrimitive } from '../chart/smc'
 import { VolumeProfilePrimitive, VP_LABEL_BARS } from '../chart/volprofile'
-import { boxLevels, DrawingsPrimitive, readPalette, type Env } from '../chart/primitive'
+import { boxLevels, DrawingsPrimitive, readPalette, type Env, type PositionCopy } from '../chart/primitive'
 import { TvPrimitive } from '../chart/tvdrawings'
 import { paperRev, paperShapes } from '../chart/paper'
 import { PaperLines } from '../chart/PaperLines'
@@ -164,6 +164,7 @@ function PriceChartImpl({ meta, symbol, tf }: { meta: Meta; symbol: string; tf: 
   const structure = prefs.use((p) => p.structure)
   const tvTaken = draw.use((s) => s.tvTaken[symbol]) // the copies that are now the trader's own drawings
   const copies = useRef<Drawing[]>([]) // the rest, as the drawings they become when pressed
+  const positionCopies = useRef<PositionCopy[]>([]) // the copied long/short positions: the plan's box when pressed (adoptPosition)
   const tvGone = draw.use((s) => !!s.tvGone[symbol]) // Remove drawings took this symbol's TradingView copies off
   // the computed structure map for this symbol and timeframe (research/structure_map.py); its own cache key, since the
   // Desk's report charts ask for a different number of bars
@@ -278,6 +279,7 @@ function PriceChartImpl({ meta, symbol, tf }: { meta: Meta; symbol: string; tf: 
     plan: () => planFor(getState(), symRef.current),
     // checked against the store, not the last render: a copy is never taken twice
     copies: () => { const gone = draw.get().tvTaken[symRef.current]; return gone ? copies.current.filter((d) => !gone.includes(d.id.slice('tv:'.length))) : copies.current },
+    positions: () => { const gone = draw.get().tvTaken[symRef.current]; return gone ? positionCopies.current.filter((c) => !gone.includes(c.id)) : positionCopies.current },
   }), [])
 
   // ── create once ──
@@ -452,7 +454,7 @@ function PriceChartImpl({ meta, symbol, tf }: { meta: Meta; symbol: string; tf: 
       },
     }
     chartHandle.current = handle
-    const detachInput = attachInput({ el, chart: c, series: () => L.main, prim: L.prim, candles: env.candles, symbol: env.symbol, copies: env.copies })
+    const detachInput = attachInput({ el, chart: c, series: () => L.main, prim: L.prim, candles: env.candles, symbol: env.symbol, copies: env.copies, positions: env.positions })
     return () => {
       detachInput()
       el.removeEventListener('wheel', shiftZoom, { capture: true })
@@ -545,6 +547,7 @@ function PriceChartImpl({ meta, symbol, tf }: { meta: Meta; symbol: string; tf: 
   useEffect(() => {
     const d = tvq.data?.symbol === symbol && !tvGone ? tvq.data : null
     copies.current = (d?.shapes ?? []).flatMap((s) => (s.props.visible === false ? [] : fromShape(s, DRAW_DEFAULTS) ?? []))
+    positionCopies.current = (d?.shapes ?? []).flatMap((s) => { const pos = s.props.visible === false ? null : positionOf(s, d?.mintick ?? null); return pos ? [{ id: s.id, pos }] : [] })
     const sm = structOn && smq.data?.symbol === symbol && smq.data.tf === tf
       // with SMC on, its BOS / CHoCH are the structure and its FVG boxes the gaps: each drawn once
       ? smq.data.drawings.filter((x) => !structOff.includes(x.layer) && !(smcOn && (x.layer === 'structure' || (smcOpts.fvg && x.layer === 'gaps'))))

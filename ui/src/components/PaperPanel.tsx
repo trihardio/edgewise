@@ -166,6 +166,7 @@ function PaperPanelImpl({ symbol, tz }: { symbol: string; tz: string }) {
           <span className="pa-sub num mute">
             {fmtQty(t.qty)}{t.leverage && t.leverage > 1 ? ` · ${fmtNum(t.leverage, 0)}×` : ''} · {fmtPrice(t.symbol, t.entry)} → {fmtPrice(t.symbol, t.exit)}
             {' · '}{when(t.opened, tz)} → {when(t.closed, tz)} · fees {fmtNum(t.entry_fee + t.exit_fee + t.funding, 2)}
+            {t.reason === 'early' && t.detail ? ` · ${t.detail}` : ''}
           </span>
         </div>
       ))}

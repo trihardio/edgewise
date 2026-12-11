@@ -5,9 +5,17 @@ tags: [system, dev]
 ---
 
 ## Inbox
+- [ ] **Round 13, Rassam's call (D-186, 2026-12-11): the 8 IDX hourly strategies.** All 8 fail on the 2020-2023 hourly bars they were never tuned on (6 lose money; ABCD and Squeeze are positive inside the noise), and the live scan has fired none of them since 2026-09-24 because `breadth(50) > 0.5` is shut. Options: (1) set all 8 to `rejected`, which leaves the IDX intraday scan with no strategy (recommended: the evidence is a clean out-of-sample fail); (2) keep them scanning behind the breadth gate as they are; (3) keep only ABCD and Squeeze. Nothing was changed.
+- [ ] IDX daily opens from Yahoo are wrong on 21-23% of stock-days (round 13, W5, recounted by the lead on 12 stocks): more than one tick away from the first traded minute; in 2021-11 to 2023-01 the engine recorded 8 buy-stop fills that never triggered and missed 19 of 115 that did. Every IDX daily backtest with an open or gap fill carries it. To do: measure the effect in R on v10, Alt v4 and Calm v5 over the minute-bar window (the trades are in `data/results/research/idx_round13/w5_minutes/`), then decide between a second daily source and a stated caveat.
+- [ ] `engine.Costs.slip` reads the IDX tick band from the split-adjusted price, so a stock sits one band low before a split (BBCA before 2021). Measured about 0.01R a trade (round 13, W3 and W5). Needs raw prices in the engine; the Kaggle unadjusted daily set (2001-2023, not fetched) could supply them.
+- [ ] WIKA and PTPP are missing from `universe_rows('idx_all')` and from the round 12 panel (round 13, W3); cause not checked.
+- [ ] `data/results/research/round8/scout-idx-events/lq45_evaluations_2018plus.csv` lists 30-34 LQ45 members instead of 45 from 2021-07 (round 13, W3): the changes file built from it is unreliable after that date.
+- [ ] Round 13 leftovers, each needs its own prereg: the closing-auction markdown reversal (the only gross edge found, +0.49% a trade before costs, smaller than fees plus a tick; needs proof that post-closing orders fill); the minute-bar holdout 2022-07 to 2023-01 is still unread (353 daily-strategy signals, 5,512 sub-hourly trades).
 - [ ] Crypto round 11, three open calls (D-177, 2026-12-08; nothing was changed). (1) Delisting short risk 0.5% → 0.25% until its forward test passes: at 0.5% the 95th-percentile drawdown with the edge halved is 30.1%, at 0.25% 16.3% (recommended). (2) Forward bot takes every Listing Decay Short signal at a flat 1%, outside the picker and the size tiers, so the forward test measures the rule that was tested; today it picks at most 60% and sizes 0.3 to 1% (recommended). (3) Open risk on paper: the listing short at 1% ran up to 19% of equity at risk; keep the paper exemption (D-108) knowing that, or cap at `risk.yaml`'s 5% (then a third of the trades are skipped). Note: [[2026-12-08 Crypto strategies round 11]].
+  Update 2026-12-10 (D-182, Rassam asleep, recommended options): calls (1) and (2) applied (`bot.RISK_CAP`, `bot.FLAT`). Call (3) still open.
 - [ ] Delisting short, forward test too slow (Rassam, 2026-12-07: "way too long" on 30 trades ≈ half a year; Binance gives about 58 delisting trades a year). Three options offered, no answer yet: (1) add Bybit and OKX delisting notices, measured on history first, feeds not yet checked (recommended); (2) a lower trade gate for this strategy; (3) Monitoring Tags back in (0R on 76 held-out trades). Nothing changed. Also open: cancel the 19 pending intraday limit orders or let them lapse (D-175).
-- [ ] UI polish follow-up, cut off (found by the closed-tab sweep, 2026-12-06): the tab that wrote D-156 closed on
+  Update 2026-12-10 (D-184): option (1) measured: Bybit and OKX notices, 159 trades, +0.41R, t 1.47, −0.10R without the best 5 days, −0.25R in 2026: fails, so it does not shorten the test. Options (2) and (3) still Rassam's.
+- [x] UI polish follow-up, cut off (found by the closed-tab sweep, 2026-12-06): the tab that wrote D-156 closed on
   2026-12-05 03:21 with three follow-up agents still running, so nobody reviewed their work. Two of group B's edits are
   in the tree unreviewed: `ui/src/views/news.css` (the headline summary floats over the row below on hover) and
   `ui/src/views/quant.css` (the side card is as tall as its content). The list they were given, not confirmed fixed:
@@ -17,6 +25,7 @@ tags: [system, dev]
   labels, the Calendar's empty "Next release" box, the Markets trade-plans empty state; the Indicator, Volume Profile
   and Delta Flow dialogs animating closed without undoing accepted settings, the chart top bar at 1100px, the watchlist
   row hidden under its header.
+  Done 2026-12-10 (D-185): both CSS edits reviewed and kept; every listed item fixed or checked fine in a browser. Left as designed: the IDX brief's right column stretching to the left one's height.
 
 - [ ] Crypto R:R rule reads the scan's linked batch job: [[Crypto Crash Rebound]] is judged on 39 trades (job
   `bc100ac2f1e2`, grade D, capped at D), not on its 277-trade round 2 holdout (grade C). Check whether that holdout
@@ -27,23 +36,30 @@ tags: [system, dev]
   Donchian v1, v3 and Squeeze Breakout still read the same saved jobs as in D-110: re-measure them once those are re-run
   Update 2026-12-04 (D-150): v2 is paused (retired), so no live crypto strategy uses this rule now; watch-only rows are
   capped at D anyway. On hold until a crypto strategy is live again.
-- [ ] Breaker blocks detector (order blocks done: `in_ob_bull/bear` in `ta/zones.py`)
-- [ ] Volume-profile VAH/VAL (POC exists)
+- [x] Breaker blocks detector (order blocks done: `in_ob_bull/bear` in `ta/zones.py`): `breaker_bull/bear`, 2026-12-10 (D-185)
+- [x] Volume-profile VAH/VAL (POC exists): `vah`/`val`, 2026-12-10 (D-185)
 - [ ] True delta/CVD from crypto trade data
-- [ ] Hurst / half-life / cointegration for pairs
-- [ ] Drawing style dialog: colour, width and text size cannot be changed after drawing; fib trend extension is not drawn (D-026)
+- [ ] Hurst / half-life / cointegration for pairs (Hurst and half-life done as DSL functions 2026-12-10, D-185; cointegration open)
+- [x] Drawing style dialog: colour, width and text size cannot be changed after drawing; fib trend extension is not drawn (D-026). 2026-12-10 (D-185): the dialog works and the extension is drawn; the fib family's colour button and the extension's dash were the real gaps, fixed
 - [ ] **Pump-and-dump profit mode (Rassam, 2026-11-25: "I will be doing that later")**: a third batch filter mode "pumps only" (entries only while `pumps.pump_expr` is true, or only stocks `pump_review.json` calls manipulated) and a strategy that rides or fades pumps, with IDX limit locks (ARA/ARB) modelled on exit. Build on `src/edgewise/backtest/pumps.py`; do not remove the rule or the review file (D-048). Round 1 (D-155, 2026-12-05): 7 ideas (whale ratios, listing and delisting news, IDX ignition and post-dump bounce), no finalist; "pumps only" mode not built because no strategy needs it
 - [ ] Home watchlists: IDX rows between INET and MDKA (and any after WIFI) were off screen in Rassam's Stockbit screenshots; the US list is still the placeholder (D-023)
 
 
 ## Next
-- [ ] Bot call path for `quant.garch`, `quant.pca`, `quant.correlation`, `quant.crossvenue` (found 2026-12-06, D-170):
+- [ ] Rerun the saved IDX batch jobs that grade the live scan's strategies (v10, Alt v4, Calm v5 and the rest) with one tick of slippage, so the Screener's grades match the engine since D-182 (about 0.09R a trade less; five of six still pass in round 12)
+- [ ] Watch B1, the early exit on crypto swing plans (D-182): it runs on paper with its gate not passed; read its closed trades against the same plans' stop-and-target result once there are 30
+- [ ] API open files (D-185): the limit is 4096 now, but pipes and sockets grew all day before 2026-12-10; count the worker's pipes, sockets and yfinance handles after a day up and find the cause if they climb
+- [ ] Brief challengers in shadow (D-183): the 08:45 IHSG log needs the Mac awake from about 08:20 to 09:00; a challenger promotes itself only after 120 live calls (720 a side hourly) and a Holm-corrected McNemar win; reopen the hourly refit early if its hit rate is under 50% at 720 live calls
+- [ ] IDX 2026 entries lose on all six IDX strategies (12-28% wins, −0.09R to −0.60R a trade, round 12, D-182): look again with the forward test's own trades before any change
+- [ ] Breadth table: no `above50` reading on up to 30% of a year's sessions in 2009-2018, which blocks Squeeze and Turtle entries on those days (round 12, D-182); rebuild needs Rassam's go
+- [ ] `risk.yaml` keys read nowhere (`correlation.cluster_threshold`, `position.require_stop`) and `risk._config()` cached until a restart (D-185): wire them or drop them, Rassam's call
+- [x] Bot call path for `quant.garch`, `quant.pca`, `quant.correlation`, `quant.crossvenue` (found 2026-12-06, D-170): `python -m edgewise quant …` built 2026-12-10 (D-185); the paid `make agent` check is still Rassam's go.
   bots see them in their tool list but no command they are told about runs them (the `lse.*` tools have
   `python -m edgewise lse …`). Give them a `python -m edgewise` command, then a paid `make agent` check on Rassam's go.
 - [ ] Buy stops, left after D-171: check 1-minute and 5-minute bars on the next IDX holiday (2026-12-25; NASDAQ's
   Thanksgiving had none); watch Monday 2026-12-07 for the first live fill; look at the "buy stop" label and the Paper
   message in the app (built and typed, not seen in a browser); fix `broker._session` for US daily bars before buy stops
-  go beyond IDX.
+  go beyond IDX. (`broker._session` for daily bars fixed 2026-12-10, D-182.)
 - [ ] Refit the crypto hourly forecast in January 2027, then every quarter (steps at the top of
   `scripts/research/crypto_hourly_study.py`; D-132).
 - [ ] Forward-test [[IDX Foreign Accumulation]] on paper once `breadth(50)` is back above 40%; re-run the two foreign-flow studies after another year of exchange data
@@ -66,7 +82,8 @@ tags: [system, dev]
 - [ ] Import Rassam's 2 TradingView watchlists (Bybit perps, forex need loader support)
 - [ ] One real Desk run (e.g. Trade Planner) to check bots fill the `edgewise` chart block, and to watch the live activity view on a real stream (`/api/bots/{id}/stream` was only tested with a captured sample and a scripted stream) (paid, awaiting go) (D-016, D-027)
 - [ ] Strategies: Rassam's real Binance fee tier, spot vs perps, then model funding before more tests; retire SR Flip + Silver Bullet? (awaiting Rassam, D-017)
-- [ ] IDX ARA/ARB bands expire 2026-12-31: set BEI's symmetric 2027 bands in `config/markets.yaml`
+- [x] IDX ARA/ARB bands expire 2026-12-31: set BEI's symmetric 2027 bands in `config/markets.yaml` (done 2026-12-10, D-185, provisional)
+- [ ] Before 2027-01-01: check whether BEI extended the 7% ARB (Kep-00158/BEI/10-2026 said it would evaluate); if so, edit `auto_rejection.next` in `config/markets.yaml` (D-185)
 - [ ] Premarket gappers: catalyst source Benzinga → Google News RSS (awaiting Rassam)
 
 - [ ] Phase 1: data layer hardening (cache to parquet, data-quality checks, IDX corporate actions)
@@ -75,21 +92,26 @@ tags: [system, dev]
 
 - [ ] TradingView: SOL (2 Fibs) and TAO (3 Fibs) may overlap but the API gives no coordinates for them; LINK, ZEC, LTC, SUI, HYPE, ADA, DOGE not scanned (awaiting Rassam's go to delete the older Fibs)
 ## Doing
-- [ ] Verify Shift-drag on the long/short position (D-115): save a box first, drag its body diagonally, and check that
+- [x] Verify Shift-drag on the long/short position (D-115): save a box first, drag its body diagonally, and check that
   entry, stop and targets stay while the box's time moves. Check its handles too, then rerun the UI tests.
+  Done 2026-12-10 (D-185): seen in a browser, 820/745/1215 kept while the times moved.
 - [ ] Chart TradingView parity, asked 2026-11-28 (D-095), still open: the ALII long-position box cannot be selected,
   edited or removed (box is the plan draft `plans[sym]` + `boxes[sym]`; hit test and delete path read fine, cause not
   found yet); FVG label text sits on the box's top line; parallel channel's bottom-right handle is drawn off the line
   end; (long/short position look done, D-096); chart Settings dialog with all TradingView tabs (Symbol, Status line, Scales and
   lines, Canvas, Trading, Alerts, Events) where each switch works; Trendline dialog tabs (Style: line ends, Extend,
   Middle point, Price labels, Stats, Stats position, Always show stats; Text; Coordinates; Visibility).
-- [ ] Company documents reader reads the LK (D-147), left unfinished by a closed tab: update
+  Update 2026-12-10 (D-185): the ALII box is fixed (a TradingView-copied position was painted but was never a drawing), the FVG label was already above thin boxes, the channel's handle sits on the lower rail. Left: the Settings dialog tabs and the Trendline dialog tabs.
+- [x] Company documents reader reads the LK (D-147), left unfinished by a closed tab: update
   `tests/test_company_docs.py` (4 of 16 fail: two call the removed `_annual`, two count sources without the LK), run
   one live LK read, then decide on committing the untracked `company_docs.py`.
+  Done 2026-12-10 (D-185): the tests already passed at HEAD and the file is committed; the live read crashed on damaged cache files, fixed, then read 14 documents of IDX:BBRI.
 
 
 
 ## Done
+- [x] Round 13 (D-186), 2026-12-11: five agents (1 Sonnet 5.5, 4 Opus 5.5) on Rassam's ask for higher R:R, lower entries, intraday picks and a high win rate, IDX and crypto. Nothing passed and no strategy file changed. The 8 IDX hourly strategies fail on 2020-2023 hourly bars from a new free data set (Kaggle `muamkh/ihsgstockdata`, hourly and 1-minute). Fixed: `prior_period()` (empty on Mondays and after holidays; prior week read the week before last) and `anchored_vwap()` (empty on a zero-volume first bar), with tests that fail on the old code. Note [[2026-12-11 Strategies round 13]]; open items are in the Inbox.
+- [x] Round 12 overnight (D-182 to D-185, 2026-12-10, Rassam: "improve all of the models ... make forward bot be able to close early without having to hit SL ... improve idx and crypto prediction on brief ... improve the rest of the app", then "i want it to have a lot and huge changes"). Six agents. Early-exit layer for both bots (`forwardtest/early.py`): no rule passed, B1 runs on crypto swing plans as an unpassed paper test; D-177 calls 1-2 applied; protect-guard and daily-session fixes. IDX round 12 (meta-labeling built, exits, two new families): nothing passed; IDX backtests now charge one tick of slippage. Crypto round 12: nothing passed; the paper limit-plan profit was one crash week, D-175 stands. Brief: conformal bands live (hourly coverage 72.4% → 79.4%), challengers in shadow with an automatic promotion rule, calibrated chances, January refit kept. App: 2027 ARA/ARB (provisional), quant CLI, VAH/VAL, breakers, Hurst and half-life, a stale-cache bug, the ALII box and a dozen UI fixes, the API's file limit raised after it ran out, tests kept out of live logs.
 - [x] One double-click starts Lemma (D-181, 2026-12-09, Rassam: "anyone can launch the app immediately, and when launched it auto 'make api' from their computer and claude login"). `Lemma.command` → `scripts/launch.sh`: asks before installing missing tools, signs in to Claude, builds `.venv`, UI and Mac app only when missing or stale, opens the app. The Mac app runs `make api` (:8000, reuses a running one) instead of its own :47615 backend and offers "Sign in to Claude" when signed out. Tested on a fresh clone (port 8765 in that copy). Left: install branches, the sign-in dialog on screen, an Intel Mac.
 - [x] World week: "This week so far" (D-180, 2026-12-09, Rassam: "make option for brief so far"). Week picker option, `week.so_far()`, `GET /api/brief/week?sofar=1`; finished bars only; last Friday's calls with their moves so far. Left: CLI flag, World Desk bots.
 - [x] IDX and crypto brief backtest (D-179, 2026-12-09, Rassam: "backtest idx and crypto brief ... predicts tomorrow"). IHSG 08:45 call 61.3% with Asia's opening gaps against 59.1% (one pre-registered test, caveats in the entry); 16:30 no edge. Crypto next-day forecast: ranges hold 78% to 80%, direction fails, page shows "No measured edge". Left: a live morning with the opens in, the pick simulator on Screener picks.

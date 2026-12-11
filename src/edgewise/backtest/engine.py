@@ -48,6 +48,17 @@ class Costs:
     # crypto perpetuals: % of the position's notional per 8 hours held, charged to longs and shorts alike (conservative:
     # real funding often pays shorts, but a squeeze can charge them far more). 0 elsewhere.
     funding_pct_8h: float = 0.0
+    # IDX: slippage in whole ticks of the price's band (config idx.slippage_ticks, D-182); 0 = the flat slippage_bps.
+    # One tick is a median 48-61 bps of an IDX price, against the 10 bps charged before (round 12, 2026-12-10).
+    slippage_ticks: float = 0.0
+
+    def slip(self, price: float) -> float:
+        """Slippage as a fraction of `price`: whole IDX ticks at that price when set, else the flat bps."""
+        if self.slippage_ticks and price > 0:
+            from edgewise.screener.hunt import idx_tick  # hunt imports this module
+
+            return self.slippage_ticks * idx_tick(price) / price
+        return self.slippage_bps / 10_000
 
     @classmethod
     def from_spec(cls, spec: StrategySpec) -> Costs:
@@ -60,7 +71,7 @@ class Costs:
         fees, slip = m.get("fees", {}) or {}, m.get("slippage_bps", m.get("slippage_ticks", 5))
         if spec.market == "idx":
             return cls(float(fees.get("buy_pct", 0.15)), float(fees.get("sell_pct", 0.25)), 10.0,
-                       float(m.get("lot_size", 100)))
+                       float(m.get("lot_size", 100)), 0.0, float(m.get("slippage_ticks", 1)))
         if spec.market == "crypto":
             tier = spec.raw.get("crypto_tier", "majors")
             slip = (m.get("slippage_bps") or {}).get(tier, 5)
@@ -79,7 +90,7 @@ class Costs:
 
     def scaled(self, k: float) -> Costs:
         return Costs(self.buy_fee_pct * k, self.sell_fee_pct * k, self.slippage_bps * k, self.lot_size,
-                     self.funding_pct_8h * k)
+                     self.funding_pct_8h * k, self.slippage_ticks * k)
 
 
 def crypto_fee(symbol: str, fees: dict[str, Any]) -> float:
@@ -183,7 +194,7 @@ def run(spec: StrategySpec, df: pd.DataFrame, symbol: str, costs: Costs | None =
     sd = sig["stop_dist"].to_numpy(float)
     sd_short = sig["stop_dist_short"].to_numpy(float) if "stop_dist_short" in sig else sd
     lscore, sscore = sig["long_score"].to_numpy(float), sig["short_score"].to_numpy(float)
-    slip = costs.slippage_bps / 10_000
+    slip = costs.slip  # a fraction of the fill price (whole ticks on IDX)
     idx = df.index
     # entry.limit (D-136): a sniper limit `at` of the way from the signal close to its stop, live `within_bars` bars.
     # The stop and the target keep the prices the signal set, so the stop distance shrinks and the R:R grows.
@@ -220,7 +231,7 @@ def run(spec: StrategySpec, df: pd.DataFrame, symbol: str, costs: Costs | None =
     def take_part(i: int, price: float, q: float) -> None:
         nonlocal cash
         d = pos["dir"]
-        fill = price * (1 - slip) if d == 1 else price * (1 + slip)
+        fill = price * (1 - slip(price)) if d == 1 else price * (1 + slip(price))
         fee = abs(fill * q) * ((costs.sell_fee_pct if d == 1 else costs.buy_fee_pct) / 100)
         held_h = (idx[i] - idx[pos["i"]]).total_seconds() / 3600
         fund = abs(pos["entry"] * q) * costs.funding_pct_8h / 100 * held_h / 8
@@ -273,7 +284,7 @@ def run(spec: StrategySpec, df: pd.DataFrame, symbol: str, costs: Costs | None =
             sdl = lt["sd"][d][k]
             if not (lt["trig"][d][k] and np.isfinite(sdl) and sdl > 0 and k + 1 < nl):
                 continue
-            e = lo_[k + 1] * (1 + d * slip)
+            e = lo_[k + 1] * (1 + d * slip(lo_[k + 1]))
             if (e <= sig_stop) if d == 1 else (e >= sig_stop):
                 return stop_here(k, "gapped_past_stop")
             if np.isfinite(target) and ((e >= target) if d == 1 else (e <= target)):
@@ -289,7 +300,7 @@ def run(spec: StrategySpec, df: pd.DataFrame, symbol: str, costs: Costs | None =
     def close_pos(i: int, price: float, reason: str) -> None:
         nonlocal cash, pos
         d = pos["dir"]
-        fill = price * (1 - slip) if d == 1 else price * (1 + slip)
+        fill = price * (1 - slip(price)) if d == 1 else price * (1 + slip(price))
         fee = abs(fill * pos["qty"]) * ((costs.sell_fee_pct if d == 1 else costs.buy_fee_pct) / 100)
         held_h = (idx[i] - idx[pos["i"]]).total_seconds() / 3600
         funding = abs(pos["entry"] * pos["qty"]) * costs.funding_pct_8h / 100 * held_h / 8
@@ -335,7 +346,7 @@ def run(spec: StrategySpec, df: pd.DataFrame, symbol: str, costs: Costs | None =
                             "until": i + int(stp["within_bars"])}
                     counts["placed"] += 1
                 else:
-                    entry = o[i] * (1 + slip) if d == 1 else o[i] * (1 - slip)
+                    entry = o[i] * (1 + slip(o[i])) if d == 1 else o[i] * (1 - slip(o[i]))
                     open_pos(i, d, entry, entry - d * dist, entry + d * tdist if np.isfinite(tdist) else np.nan, score)
         if cf and pend is not None and i >= pend["at"]:
             p, pend = pend, None
@@ -358,7 +369,7 @@ def run(spec: StrategySpec, df: pd.DataFrame, symbol: str, costs: Costs | None =
             if (h[i] >= sp) if d == 1 else (l[i] <= sp):
                 p, pend = pend, None
                 raw = max(o[i], sp) if d == 1 else min(o[i], sp)  # a triggered stop is a market order: slippage
-                entry = raw * (1 + d * slip)
+                entry = raw * (1 + d * slip(raw))
                 tg = entry + d * p["tdist"] if np.isfinite(p["tdist"]) else np.nan
                 if open_pos(i, d, entry, entry - d * p["dist"], tg, p["score"]):
                     # the bar's open came before the fill (no exit at it); its far side may have too: a stop (worst case)
@@ -382,7 +393,7 @@ def run(spec: StrategySpec, df: pd.DataFrame, symbol: str, costs: Costs | None =
             d, e0, R = pos["dir"], pos["entry"], pos["dist"]
             reached = d * (pos["best"] - e0) / R  # best price up to the previous bar, in R
             if be_r is not None and reached >= be_r:
-                be = e0 * (1 + d * (costs.buy_fee_pct + costs.sell_fee_pct) / 100 + d * 2 * slip)  # costs covered
+                be = e0 * (1 + d * (costs.buy_fee_pct + costs.sell_fee_pct) / 100 + d * 2 * slip(e0))  # costs covered
                 pos["stop"] = max(pos["stop"], be) if d == 1 else min(pos["stop"], be)
             for at, to in locks:
                 if reached >= at:

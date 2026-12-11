@@ -23,6 +23,9 @@ Nothing here reaches an exchange or a broker. Orders fill against the bars the c
 - Bars: 1m while the oldest open item is under 4 days old, then 5m (yfinance keeps 59 days), then 1h. Coarser bars
   make the stop-first rule bite more often. Fills happen when the account is read (the app polls while the panel is
   open), so a closed laptop catches up on the next read by walking the bars it missed.
+- Early exits (early.py, 2026-12-10): a bot trade can close before its stop when a rule in config/screener.yaml
+  forward_bot.early decides on a closed bar of its setup that its reason is gone; it closes at the next bar's open with
+  reason "early" and a `detail`. Only rules measured to help are listed, and each bot's settings can switch them off.
 - Each order keeps the Screener setup it came from (setups.py), and each position its first stop and target and the
   best and worst price since the fill: the forward-test brief (brief.py) reviews trades from these.
 - An account's start follows config/screener.yaml: changing it there moves the balance and keeps every trade.
@@ -63,9 +66,10 @@ import yaml
 from edgewise.backtest import batch
 from edgewise.backtest.engine import Costs
 from edgewise.data.market import CEX, load_ohlcv
-from edgewise.forwardtest import exits, setups
+from edgewise.forwardtest import early, exits, setups
 from edgewise.portfolio import leverage as levmod
 from edgewise.portfolio import risk as riskmod
+from edgewise.screener import scan
 from edgewise.screener.hunt import _tick, bucket_of, idx_tick, risk_check
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -303,7 +307,8 @@ def _close(state: dict[str, Any], p: dict[str, Any], t: float, price: float, rea
              "qty": p.get("qty0", p["qty"]), "lots": p.get("lots0", p["lots"]),
              **({"margin": p["margin0"]} if "margin0" in p else {}),
              "exit": price, "exit_fee": exit_fee, "funding": funding, "closed": t, "reason": reason, "pnl": pnl,
-             "r": pnl / p["risk"] if p["risk"] else None}
+             "r": pnl / p["risk"] if p["risk"] else None,
+             **({"detail": p["early"]["detail"]} if reason == "early" else {})}
     state["positions"].remove(p)
     state["trades"] = (state["trades"] + [trade])[-KEEP_TRADES:]
     acct = account(state, p["market"])
@@ -346,6 +351,19 @@ def _breakeven(p: dict[str, Any], c: Costs) -> float:
 def guard_cfg(path: Path = ROOT / "config" / "screener.yaml") -> dict[str, Any] | None:
     """forward_bot.protect: how the bot manages its own open positions (D-135). None when the block is gone."""
     return (yaml.safe_load(path.read_text(encoding="utf-8")).get("forward_bot") or {}).get("protect")
+
+
+def early_cfg(path: Path = ROOT / "config" / "screener.yaml") -> dict[str, Any] | None:
+    """forward_bot.early: the early-exit rules measured to help, by market and trade group (early.py)."""
+    return (yaml.safe_load(path.read_text(encoding="utf-8")).get("forward_bot") or {}).get("early")
+
+
+def _early_rules(p: dict[str, Any], cfg: dict[str, Any] | None) -> dict[str, Any]:
+    """The early rules this position runs: a bot trade, its bot's switch on, rules in forward_bot.early."""
+    if not cfg or not early.group(p):
+        return {}
+    from edgewise.forwardtest import bot  # bot imports this module
+    return early.rules_for(p, cfg, bot.settings(p["market"])) if p["market"] in bot.MARKETS else {}
 
 
 def _own_management(p: dict[str, Any]) -> bool:
@@ -417,6 +435,9 @@ def _walk_position(state: dict[str, Any], p: dict[str, Any], rows: list[tuple[fl
         if p["closing"] is not None and t >= p["closing"]:  # Close button: a market exit at the next bar's open
             _close(state, p, t, slipped(op, not long, c, p["market"]), "manual", c)
             return
+        if (p.get("early") or {}).get("t") is not None and t >= p["early"]["t"]:  # early.py: its reason is gone
+            _close(state, p, t, slipped(op, not long, c, p["market"]), "early", c)
+            return
         if managed and _strategy_exit(state, p, t, op, c):
             return
         # shortcut: liquidation is not walked; every order and amend keeps the stop before it, so the stop always hits
@@ -443,12 +464,12 @@ def _walk_position(state: dict[str, Any], p: dict[str, Any], rows: list[tuple[fl
         p.setdefault("low", p["entry"])
 
 
-def _session(t: float, market: str) -> str:
-    """The trading day a bar belongs to, in its exchange's own time."""
-    # shortcut: right for intraday bars anywhere and for IDX daily bars (stamped 00:00 UTC = 07:00 Jakarta, the same
-    # day). A US daily bar's stamp is the evening before in New York (measured 2026-12-06), so a buy stop's
-    # `sessions.after` would be a day early there: fix this before buy stops are placed outside IDX.
-    return datetime.fromtimestamp(t, ZoneInfo(batch.MARKETS[market]["tz"])).date().isoformat()
+def _session(t: float, market: str, daily: bool = False) -> str:
+    """The trading day a bar belongs to, in its exchange's own time. `daily`: `t` is a daily bar's stamp, the start of
+    its day in UTC (Yahoo, Binance) or in the exchange's time. Read as it is, 00:00 UTC is the evening before in New
+    York (SPY's 2021-12-06 bar, a Monday, read as Sunday), so a daily stamp is read 12 hours on: inside its own day
+    under either convention, for any exchange within 12 hours of UTC."""
+    return datetime.fromtimestamp(t + (DAY / 2 if daily else 0), ZoneInfo(batch.MARKETS[market]["tz"])).date().isoformat()
 
 
 def _ends(o: dict[str, Any], rows: list[tuple[float, ...]]) -> float:
@@ -509,7 +530,8 @@ def sync(state: dict[str, Any], now: float | None = None, path: Path = STORE) ->
             t = min(t, x["sessions"]["from"])
         since[x["symbol"]] = min(t, since.get(x["symbol"], t))
     got = _each(lambda s: bars(s, since[s], now), sorted(since))
-    guard = guard_cfg() if state["positions"] else None
+    guard = guard_cfg() if state["positions"] or state["orders"] else None  # an order can fill and be walked in one sync
+    ecfg = early_cfg() if state["positions"] or state["orders"] else None  # an order can fill and be walked in one sync
     for sym in sorted(since):
         if isinstance(got[sym], Exception):  # keep the ledger as it is, say why
             errors[sym] = str(got[sym])[:200]
@@ -527,6 +549,14 @@ def sync(state: dict[str, Any], now: float | None = None, path: Path = STORE) ->
                 except Exception as e:  # noqa: BLE001 - say why, and walk only as far as its exits are known
                     errors[sym] = f"its strategy's exits: {e}"[:200]
                     known = exits.due(p)
+            if rules := _early_rules(p, ecfg):
+                try:
+                    known = min(known, early.check(p, now, rules, c.funding_pct_8h))
+                except Exception as e:  # noqa: BLE001 - say why, and walk only as far as its rules are decided
+                    errors[sym] = f"its early exits: {e}"[:200]
+                    known = min(known, early.due(p))
+            else:  # switched off (or no rule): nothing closes it early, and it starts afresh if one comes back on
+                p.pop("early", None)
             _walk_position(state, p, rows, step, now, c, known, guard)
     return errors
 
@@ -691,7 +721,8 @@ def place_setups(rows: list[dict[str, Any]], now: float | None = None, path: Pat
                         mkt, d = riskmod.market_of(symbol), 1 if side == "long" else -1
                         if mkt == "idx":  # onto a valid price, against the trader
                             entry = anchor["entry"] = _tick(entry, idx_tick(entry), down=d == -1)
-                        waits = {"after": _session(es["bar_time"], mkt), "n": int(es["within_bars"]), "from": es["bar_time"]}
+                        waits = {"after": _session(es["bar_time"], mkt, daily=scan.TF_SECONDS.get(r["setup"].get("tf") or "", 0) >= DAY),
+                                 "n": int(es["within_bars"]), "from": es["bar_time"]}
                         seen, _ = bars(symbol, es["bar_time"], now)
                         if _ends({"sessions": waits, "market": mkt}, seen) < math.inf:
                             raise ValueError("This buy-stop plan has run out. Run the scan again for a new one.")

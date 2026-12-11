@@ -146,7 +146,7 @@ def run_orders(spec: StrategySpec, df: pd.DataFrame, symbol: str, costs: Costs) 
     risk_pct = float(risk.get("risk_per_trade_pct", 1.0)) / 100
     max_pos = float(risk.get("max_position_pct", 100)) / 100
     tgt = spec.exit.get("target", {"type": "rr", "value": 2})
-    slip = costs.slippage_bps / 10_000
+    slip = costs.slip  # a fraction of the fill price (whole ticks on IDX)
     atr14 = atr_fn(df, 14).to_numpy()
     o, h, l, c = (df[k].to_numpy(float) for k in ("open", "high", "low", "close"))
     lv, when = _levels(spec, df, cfg)
@@ -163,7 +163,7 @@ def run_orders(spec: StrategySpec, df: pd.DataFrame, symbol: str, costs: Costs) 
     def close_leg(leg: dict[str, Any], i: int, price: float, reason: str) -> None:
         nonlocal cash
         d = leg["dir"]
-        fill = price * (1 - slip) if d == 1 else price * (1 + slip)
+        fill = price * (1 - slip(price)) if d == 1 else price * (1 + slip(price))
         fee = abs(fill * leg["qty"]) * ((costs.sell_fee_pct if d == 1 else costs.buy_fee_pct) / 100)
         pnl = d * (fill - leg["entry"]) * leg["qty"] - leg["entry_fee"] - fee
         cash += d * (fill - leg["entry"]) * leg["qty"] - fee
@@ -227,7 +227,7 @@ def run_orders(spec: StrategySpec, df: pd.DataFrame, symbol: str, costs: Costs) 
                     if not (gap or touched):
                         continue
                     raw = o[i] if gap else lvl
-                    entry = raw * (1 + slip) if d == 1 else raw * (1 - slip)
+                    entry = raw * (1 + slip(raw)) if d == 1 else raw * (1 - slip(raw))
                     dist = d * (entry - leg["stop"])
                     if not (np.isfinite(dist) and dist > 0):
                         leg["state"] = "done"

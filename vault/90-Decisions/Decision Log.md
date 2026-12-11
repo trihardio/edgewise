@@ -4935,3 +4935,277 @@ improve the strategies by a lot ... high rr, small stoploss, better entries". No
   a zip download (macOS may ask for right-click → Open), and the launcher in this repo (its first run reinstalls the
   Python packages once into the live `.venv` and rebuilds `desktop/out/Lemma-darwin-arm64`, still the :47615 build).
   `shellcheck` could not run: downloading it was refused.
+
+## D-182 · Round 12 overnight: forward-bot early exits (one rule on paper, unpassed), IDX strategies unchanged, IDX backtests charge one tick of slippage (2026-12-10)
+
+- **Asked:** Rassam, 2026-12-10, before sleeping: "improve all of the models ... improve all strategies and make all of them
+  profitable with high win rate. look at all positions, all profits and losses, look at chart move and confluences ...
+  make forward bot be able to close early without having to hit SL - improve idx and crypto prediction on brief - improve
+  the rest of the app ... you are allowed to use as many subagents ... im going to sleep. when done obvault", then "idc how
+  you approach the previous prompt i want it to have a lot and huge changes from previous models".
+- **How it ran:** six agents in parallel (four Opus: early exits, IDX strategies, crypto strategies, brief models; two
+  Sonnet: backend upkeep, UI bugs), each with its own files and a pre-registration before any test read. The sleep
+  trigger applied: every choice below took the recommended option and can be undone. "Profitable with high win rate" is
+  the target, not a label: what passed and what failed is written as measured.
+- **The paper record read first** (`data/portfolio/paper.json`, 28 Nov to 9 Dec): 264 closed crypto trades, 0 closed IDX.
+  Stop 177, target 86, manual 1. Level limits intraday 200 trades, 93 wins, +20.9R; ICT Sweep CISD POI 44 trades, 10 wins,
+  −13.5R; Level limits swing 5 trades, +0.24R. Of the 177 stop-outs, 101 had been +0.5R or better and 56 +1R or better
+  first.
+
+### Early exits for the forward bots
+- **Built:** `src/edgewise/forwardtest/early.py` (one `Tracker`, the same code in the research walk and the bot). Rules
+  are decided on a close of the setup's own bar (1h intraday, 1d swing) and act at the next bar; they only ever close a
+  trade, never move its stop. A closed trade gets reason `early` and a `detail` naming the rule and its numbers. Each bot
+  has one switch (on by default) and one per rule; the Forward bot panel shows them, loss reviews know the reason.
+  Only bot trades of a listed group (`limit:intraday`, `limit:swing`, `strategy`) run rules, from
+  `config/screener.yaml → forward_bot.early`.
+- **Measured** (`scripts/research/early_exits/PREREG.md`; [[2026-12-10 Forward bot early exits]]): 20 rules on 218,719
+  history fills of the bot's limit plans (design 2020-01 to 2024-06) and 6 on 235 IDX trades of 52w v10 and Alt v4. No
+  rule passed. Intraday: none of 10 (thesis exit −0.0065R a fill, give-back lock −0.0050R, both with the whole CI under
+  0). Swing: only B1 (close a plan still under 0R at its 3rd daily close) passed design (+0.0102R a fill; total +716.4R
+  → +927.2R; drawdown 342.8R → 217.6R; wins 53.1% → 48.0% against break-even 45.5%) and failed its one holdout look
+  2024-07 to 2026-11 (+0.0024R, CI −0.011 to +0.016, shorts −0.0125R; total +415.6R → +449.8R, drawdown 286.9R → 255.1R,
+  wins 51.7% → 46.4% against 44.7%). IDX: none of 6; the IHSG regime flip cost −0.43R a trade. On the bot's own 190
+  intraday trades the give-back lock would have added +0.083R a trade (CI −0.028 to +0.185): twelve days of one market
+  against 198,106 history fills where it lost. Not adopted.
+- **Decided (lead, recommended option):** B1 runs on crypto swing plans as a paper forward test with its gate not passed,
+  the way D-173 put the delisting short on paper. Why: Rassam asked for a bot that closes early, the layer with no rule
+  would never do it, and B1 raised total R and cut drawdown in both periods at a lower win rate. Undo: delete the
+  `"limit:swing"` line under `forward_bot.early.crypto`. Every other rule stays off; IDX runs none.
+  `tests/test_paper_early.py` pins the config to exactly this.
+- **Also applied (D-177's open calls 1 and 2, the recommended options):** Crypto Delisting Notice Short risk 0.25%
+  until its forward test passes (`bot.RISK_CAP`); every Crypto Listing Decay Short signal is taken at a flat 1%, outside
+  the picker and the size tiers, with no agent call (`bot.FLAT`). Call 3 (paper exemption from the 5% open risk) left
+  as it is.
+- **Bugs fixed:** `broker._session(daily=True)` read a daily bar's stamp as the previous day in New York (SPY's Monday
+  2021-12-06 read as Sunday); it now reads the stamp 12 hours later in the exchange's timezone. The protect guard (D-135)
+  was loaded only when a position existed before the sync, so a trade that filled and was walked in the same sync
+  skipped its partial and break-even; it now loads when orders exist too (`test_the_protect_guard_runs_on_an_order_that_
+  fills_in_the_same_sync`, which fails on the old line).
+
+### IDX strategies, round 12: nothing passed, nothing changed
+- [[2026-12-10 IDX strategies round 12]], `scripts/research/idx_round12/PREREG.md`. 39,803 trades from one engine pass
+  over 830 stocks, 2009 to 2026-11, six strategies × seven exit versions.
+- **Anatomy** (5,490 plain trades, 36.6% wins against a 21.8% break-even, +0.536R): the runners are the edge (844 trades
+  reaching +4R made +4,619R, more than the book's +2,944R). Stocks up 100%+ in 12 months +0.779R; top-fifth sector
+  +0.766R against +0.275R for the bottom fifth; IHSG above its 200-day +0.569R, below +0.327R. The scan's chart
+  confirmations do not rank trades (5-6 flags +0.494R, 3 flags +0.594R). **2026 entries lose on all six strategies**
+  (12-28% wins, −0.09R to −0.60R a trade).
+- **Meta-labeling, first build** (`src/edgewise/quant/metalabel.py`, market-agnostic, 7 tests): walk-forward 2013-2026,
+  4,436 out-of-sample trades; the model's top 60% made +0.600R and 39.0% wins against +0.535R and 35.2%, but the
+  bootstrap 5th percentile of the gain is −0.018R and total R falls 30%. Fails; no model file written, nothing wired.
+- **Managed exits, 36 versions:** none kept (a third off at +1R with break-even lifts v10 from 37.0% to 54.2% wins but
+  cuts +0.634R to +0.384R and the demo return from +459% to +226%, the trade-off D-119 found).
+- **New families:** a weekly top-10 ridge book (CAGR 11.9% against 6.7%, Sharpe 0.80, drawdown 34.8%) fails; earnings-
+  announcement drift on 23,470 idx.id filing dates passed 1 of 9 design cells and missed the gates on its one holdout
+  look 2024-2026 (535 trades, +0.148R, profit factor 1.23, +0.081R with tick slippage).
+- **No status change:** v10 and Alt v4 keep the forward test (D-165).
+
+### IDX backtests charge one tick of slippage
+- **Found by two agents:** `config/markets.yaml → idx.slippage_ticks: 1` was never read; the engine charged a flat 10 bps
+  on IDX. One tick is a median 48-61 bps of price on 2018-2026 entries, and CLAUDE.md requires tick size in every
+  backtest. Paper fills already paid about a tick (D-165: 0.044R a trade more than the backtest).
+- **Decided (recommended option):** `engine.Costs.slip(price)` charges whole ticks of the price's band on IDX (others keep
+  their bps); the 2× stress charges two ticks. Every engine and `orders:` fill site uses it; reports, the Tester's cost
+  line, the Monte Carlo caption and the stocks panel say "1 tick". Jobs run before keep their 10 bps and their old
+  caveat.
+- **Effect** (round 12, entries 2018-2026): 0.08-0.09R a trade less. v10 +0.632R → +0.549R, Alt v4 +0.982R → +0.894R,
+  Calm v5 +0.563R → +0.476R, Elliott W3 +0.749R → +0.660R, Squeeze +0.409R → +0.318R, Turtle +0.392R → +0.301R. Five of six
+  still pass the whole-window gates; Turtle fails on drawdown at either cost. The live scan's grades come from saved
+  jobs and change only when a job is rerun.
+- **Not changed:** the paper broker (it already rounds fills to the tick against the trader); the backtesting.py chart
+  adapter (commission approximation, marked as a shortcut).
+
+### Not done
+- The opposite-setup early rule (history plans do not keep the scan's side score); IDX early rules on the 2025-26 test
+  years; partial early closes; the meta-model as a sizer; exits on the intraday IDX strategies.
+- The breadth table has no `above50` reading on up to 30% of a year's sessions in 2009-2018, which blocks Squeeze and
+  Turtle entries on those days; not rebuilt (Dev Board).
+
+## D-183 · Brief models round 12: conformal range bands live, challengers in shadow, calibrated chances; the January refit stays (2026-12-10)
+
+- **Asked:** the "improve idx and crypto prediction on brief" part of D-182's request. Direction tests on 2020+ IHSG and
+  2024-26 crypto were spent (D-072, D-132, D-179), so a new driver can only prove itself live.
+- **Range bands, shipped** (`brief/conformal.py`, `config/brief_conformal.json`; `scripts/research/brief_r12/PREREG.md`;
+  [[2026-12-10 Brief conformal bands]]): an online quantile-tracking correction on every 80% band (IHSG, crypto hourly,
+  crypto next day). Mean coverage error per period, design → test: IHSG 6.59 → 2.17 points, crypto next day 3.49 → 1.06,
+  crypto hourly 1.71 → 0.33. Bands are 5-7% wider on average; the interval score is slightly worse in all three (IHSG
+  4.123 → 4.171). On the live hourly log 1-9 Dec the 80% bands held 72.4% before and 79.4% after (1,084 outcomes);
+  Bitcoin's widen most (×1.17 to ×1.36). The IHSG band is narrower today (about 0.68× the model's), and it held 80.1% on
+  the brief history. The page shows the corrected band and the model's beside it.
+- **Champion and challengers** (`brief/challengers.py`, `brief/tournament.py`, `config/brief_challengers.json`,
+  [[2026-12-10 Brief challengers and calibration]]): challengers that passed design run in shadow and log every call to
+  `data/brief-shadow.csv`: IHSG 16:30 rupiah (ECB), nickel and coal (NICK.L, ARLP: no free coal or LME series), a bagged
+  model and a regime model; IHSG 08:45 the rupiah only; crypto Deribit DVOL on alts hourly and both next-day sides
+  (Bitcoin hourly not admitted). On the spent 2020-26 years (look 3) none beat the champion (every p×3 = 1.0): history,
+  not an edge. **Promotion rule, automatic:** at least 120 live calls (IHSG, crypto next day) or 720 a side (hourly), a
+  one-sided McNemar p < 0.05 after Holm across challengers, and a hit rate above the commoner side. Until then the call
+  is the champion's and the brief marks the rest "shadow".
+- **Calibration:** the IHSG 08:45 chance was off (expected calibration error 4.69, worst bin 8.41) and is sharpened with a
+  temperature of 1.195; crypto next day was off (2.05 Bitcoin, 5.40 alts) and is shrunk (0.2, 0.31). IHSG 16:30 and
+  crypto hourly were fine and are unchanged. None of these can flip a side; the logs keep the raw chance.
+- **Scorecard:** a model scorecard on the IHSG call and the crypto forecast panels (`ui/src/brief/ModelScore.tsx`): hit
+  rate with its interval, band coverage, calls so far, champion against challengers.
+- **January 2027 hourly refit kept:** the live hourly direction was right 44.2% of 138 hours for Bitcoin and alts against
+  53.5% and 53.0% in the test (one-sided p 0.018 and 0.024). 138 hours would not move a fit on about 24,000 rows; the
+  part that was broken, band coverage, is fixed above. Reopen early if the hit rate is still under 50% at 720 live calls.
+- **Data:** Yahoo IDR=X is more than 2% from the ECB rate on 141 of 5,526 days; the challenger uses ECB.
+- **Not tested:** Deribit skew, liquidations, ETF flows, Newcastle coal, LME nickel, broker summaries (no free history);
+  no challenger has a live record yet; the 08:45 log needs the Mac awake from about 08:20 to 09:00.
+
+## D-184 · Crypto round 12: nothing passes; the paper profit on limit plans was one crash week, so D-175 stands (2026-12-10)
+
+- **Asked:** the crypto part of D-182's request ("look at all positions, all profits and losses ... make the trades a lot
+  better"). [[2026-12-10 Crypto strategies round 12]], `scripts/research/crypto_round12/PREREG.md` (written before any test
+  read), tables in [[2026-12-10 Crypto round 12 design and holdout]], ledger rows R12-1 to R12-7.
+- **The paper record, taken apart** (ledger read 2026-12-09 21:45 UTC): the 200 intraday limit-plan trades (+0.104R) all
+  fell on 7 days, 30 Nov to 6 Dec. Clustered by day, t = 1.10; the day-block bootstrap 95% range is −0.054R to +0.278R.
+  Longs 112 trades −0.064R, shorts 88 trades +0.319R, and all of the shorts' +28.0R came on 2 to 4 Dec, while Bitcoin fell
+  from 59,668 to 43,061 (−27.8%). Grade (every plan F), R:R (every plan 2.0), venue, liquidity and the bot's confidence did
+  not separate winners from losers; longs with 6 of 6 checks made −0.208R, with 5 of 6 +0.045R.
+- **The simulator is right:** all 458 intraday paper plans replayed through D-157's engine agree on 98.3% of fills on 1h
+  bars and 99.8% on 1m, at +0.130R and +0.126R a fill against the paper's +0.109R. **The picker's choice is not an edge:**
+  the paper's mix of cells, weighted over 327,597 history fills 2020-2026, makes −0.116R a fill; historical short fills
+  make +0.311R only in the 2.2% of cases where Bitcoin falls 10% or more within 72 hours, and only 3.9% of 361 history
+  weeks reached the paper shorts' +0.319R. **Decided (recommended):** D-175 stands; the bot takes no intraday limit plans.
+- **ICT Sweep CISD POI's −0.31R:** all 44 trades opened on 29 Nov (one standard error 0.23R); its backtests are −0.20R,
+  −0.09R and −0.125R. A normal draw from a losing rule; the missing 48-hour time stop changes little (−0.264R without,
+  −0.327R with, 1m replay).
+- **New models, none passes** (holdout bar t 2.5 for four possible looks): meta-labeling the limit plans (logistic per
+  side on 23 facts known when the plan is made): shorts failed validation, longs passed it (+0.069R on 1,579 fills) and
+  failed their one holdout look 2024-07 to 2026-11 (−0.025R a fill, −0.101R at 2× costs, 51.5% wins against a 52.8%
+  break-even, 1,500 fills a year); it picks better than chance (+0.09R against random picks on the same days) from a pool
+  that loses. A learned cross-sectional ranker on weekly perps failed design (market neutral Sharpe −0.66; regime two-
+  sided Sharpe 0.07 with an 83% drawdown); no look spent.
+- **The delisting short on Bybit and OKX notices** (the Dev Board's recommended option to shorten its forward test): 159
+  independent trades on 85 days, +0.41R (+0.16R at 2× costs), 35.8% wins against 26.8%, profit factor 1.53, t 1.47,
+  −0.10R without its best 5 days, −0.25R on 53 trades in 2026. Fails. The tester's "+0.10R without the best 5 days" was
+  recomputed by daily sums as −0.10R. **Decided:** the delisting short stays on paper at D-182's 0.25%; the other
+  exchanges' notices do not shorten its test.
+- **No status change:** no crypto strategy goes to forward testing. The forward picker's prompt now states the measured
+  history of limit plans instead of "nothing has tested them".
+- **Not tested:** 5-minute bars, memecoin and DEX data, market-cap ranks (no free history); a fresh window (the only bars
+  after 27 Nov are the paper week, which supplied the hypotheses).
+
+## D-185 · The rest of the app: 2027 ARA/ARB bands, a quant command for the bots, four new DSL detectors, a stale-cache bug, the ALII box and a dozen UI fixes, the API out of file handles (2026-12-10)
+
+- **Asked:** the "improve the rest of the app" part of D-182's request. Taken from the Dev Board items that needed no go,
+  plus a correctness read of the engine, the risk checks and the data cache.
+- **ARA/ARB from 2027-01-01** (`config/markets.yaml → auto_rejection.next`, `data/snapshot.active_auto_rejection`):
+  BEI's Kep-00136/BEI/09-2026 (announced 2026-09-21) makes ARB equal ARA from 2027-01-01: Rp1-10 stays Rp1, Rp11-200
+  35%, to Rp5,000 25%, above 20% (sources: katadata.co.id and emitennews.com, 2026-09-23, quoting BEI's trading director).
+  The 7% ARB of Kep-00158/BEI/10-2026 runs to 2026-12-31 "to be evaluated"; no extension was found by 2026-12-10, and
+  BEI's own text on idx.id was not read. The new set switches on by itself and is marked **provisional** (API field and a
+  mark in the quote panel). Check before 2027-01-01 whether BEI extended the 7%: if so, edit `next:`. The switch uses the
+  UTC date, so on the evening of 31 Dec the next-session limits still show the old set (a marked shortcut).
+- **Quant tools callable by the bots:** `python -m edgewise quant garch|pca|correlation|crossvenue` (`cli.cmd_quant`,
+  7 tests); the four tool notes in `config/tools.yaml` end with their "Run:" line. Closes the D-170 gap. No paid bot run.
+- **New DSL functions** (each with a causality test and a row in `docs/strategy-dsl.md`; no edge claimed):
+  `vah`/`val` (value area, one heavier neighbour bin at a time as CQG does; the textbook pair rule can differ by a bin),
+  `breaker_bull`/`breaker_bear` (an order block a bar closes through, true on its retest; the structure shift after it is
+  not checked), `hurst` and `half_life` (equal to the Quant tab's own formulas).
+- **Bug: frozen bars in the data cache.** `load_ohlcv` cached any window that had an `end`, even one ending in the future,
+  so its bars stopped at the first read. Now only windows that end by today 00:00 UTC are cached or read from cache
+  (`tests/test_market_cache.py`, failing first).
+- **Bug: the company documents reader crashed** on IDX:BBRI (`'NoneType' object has no attribute 'get'`): five PDF cache
+  files held the text `null` from an older build. A damaged cache file is now read again (test failing first). Live
+  read after the fix: 14 documents in 7.9 s, the Q3 2026 and FY 2025 LK included; two LK PDFs have no text layer and are
+  reported as such. The Dev Board's "4 of 16 tests fail" was stale: they passed at HEAD.
+- **Read and found correct:** the engine's stop-first order, gap fills, fees per side, lots, partials, funding and R; the
+  risk checks and sizing. Unused config keys found: `risk.yaml → correlation.cluster_threshold` and
+  `position.require_stop` are read nowhere; `risk._config()` is cached, so the API sees a `risk.yaml` edit only after a
+  restart.
+- **UI, fixed and seen in a browser:** the ALII long-position box (and any TradingView-copied position) can be selected,
+  adopted as the plan and removed: it was painted but was never a drawing, so the hit test never saw it; the parallel
+  channel's third handle sits on the lower rail and moves up and down only; a selected drawing's handles win over another
+  drawing's line; the fib family's "Line colour" sets every level colour and the fib extension's dash is drawn;
+  overlapping fib and zone labels step apart; the Brief no longer runs 1774 px wide at 1280 and its Forward test card
+  leaves no hole; the Key levels table is capped at 560 px; Tester names wrap to two lines and "Expectancy" stays on one;
+  the hub uses 6 columns (12 from 1600 px), map labels have a halo and tags under the side card become dots; the chart's
+  favourites bar is centred over the chart pane at 1100-1280 px. The two unreviewed CSS edits of D-156 (news, quant)
+  were reviewed and kept. Shift-drag on a position keeps entry, stop and targets (seen). Checked and already fine: the
+  style dialog, the fib trend extension, the FVG label, the three indicator dialogs (Escape undoes, Ok keeps).
+  Left as designed: the IDX brief's right column stretching to the left one's height.
+- **The live API ran out of file handles.** At about 22:15 UTC on 9 Dec its worker (up 22 hours) held 448 open files (117 pipes, 74
+  sockets, about 60 yfinance cache handles) and refused every connection; the log had 94 "Too many open files" errors, the
+  latest on both forward bots' lock files, so their checks had been failing. After the brief and forward tests passed
+  on the tree, `make api-reload` started a fresh worker (247 files). The cause is not found yet: pipes and sockets
+  grew over the day, and yfinance's per-thread sqlite handles spike under load and fall back. lsof also lists loaded
+  libraries, so the real handles were about 246 of its 448 entries, against launchd's soft limit of 256.
+  **Decided:** the API raises its own soft limit to 4096 at start (`api._raise_file_limit`, test; the log says
+  "Open-file limit: 4096"). It is headroom, not a fix: in 20 minutes on a fresh worker pipes held at 7 to 27 and yfinance
+  handles moved between 4 and 85 under load, so the slow pipe growth was not caught. If it comes back, find the cause.
+- **Tests wrote into two live logs.** The round 12 brief code logs the champion's call on every forecast, and
+  `tests/test_crypto_daily.py` and `test_crypto_hourly.py` run forecasts, so 11 test rows went into
+  `data/brief-shadow.csv` and 8 into `data/crypto-hourly-reach.csv` (as_of 2026-06-10, 2026-06-11 and 2026-11-20 12:00,
+  the tests' own dates, p 0.7 and 0.5987). Removed (backups kept in the session scratchpad); `tests/conftest.py` now
+  points both logs at a temporary folder for every test, and a run of the brief tests left the live files unchanged.
+- **Checked:** the agents' targeted tests, `make check`, `make map`, ruff on touched files, `tsc`, the UI node tests
+  (254), and the full suite (1,958 passed, after the live-log fix; it left the live logs unchanged).
+
+## D-186 · Round 13: nothing passes; the 8 IDX hourly strategies fail on bars they never saw; three detector faults fixed; a new IDX intraday data set (2026-12-11)
+
+- **Asked:** Rassam, 2026-12-11: "another round of improving strategies, backtest, learning from closed trades and current
+  positions. i want: higher RR per trade; better entries at lower prices; intraday picks. this is a must. you must both
+  improve the current ones, make new ones; overall improve all strategies so when forward test it makes profit; high
+  Winrate on all strategies; focus on idx and crypto", "you are allowed to spawn as many subagents for this prompt", then,
+  after the first two agents had started on the session's model, "stop, do all subagents in opus 5.5 or sonnet 5.5
+  model" (both were stopped before writing anything and the round restarted on those models), then "when done, obvault
+  and release".
+- **How it ran:** five agents in parallel, each with its own folder and a `PREREG.md` written before any result: W1
+  (Sonnet 5.5) a frozen replay of the 8 hourly strategies; W2 (Opus 5.5) new hourly families and changes to the 8; W3
+  (Opus 5.5) IDX daily event families; W4 (Opus 5.5) crypto intraday; W5 (Opus 5.5) minute bars. Shared rules:
+  `scripts/research/idx_round13/BRIEF_COMMON.md`. Note: [[2026-12-11 Strategies round 13]]. The lead reran W1 on 8 stocks
+  (43 of 43 trades identical), recounted both held-back looks from the saved trades, and recounted W5's daily-open
+  finding stock by stock.
+- **New data:** Kaggle `muamkh/ihsgstockdata` (Yahoo-sourced, CC BY-NC 4.0, no login), IDX hourly bars 2020-04-16 to
+  2023-01-06 (806 stocks) and 1-minute bars 2021-11-01 to 2023-01-06 (787), in `data/cache/kaggle_ihsg/` (3.5 GB, not in
+  git), fetched by `scripts/research/idx_round13/fetch_kaggle.py` and read through `kaggle_bars.py` (filler rows, bad
+  prints, split-like gaps handled; the clock of that window measured from the minute bars). The app's hourly cache
+  starts 2024-12-03, so these were the first IDX intraday bars no rule had been tuned on. Research use only.
+- **The forward test, read first:** crypto 270 closed trades, realized −0.66%, open +1.02%; IDX no closed trade, one
+  open. The IDX bot fired no setup on any check of 2026-12-08 and 12-09 because `breadth(50) > 0.5` has been false
+  since 2026-09-24 (5-18% of stocks above their 50-day average from 2026-10-19 to 11-27).
+- **Result: nothing passed, no strategy file changed.**
+  - The 8 hourly strategies, unchanged, on 2020-04 to 2023-01: six lose (RSI-2 −0.318R on 367 trades, VWAP Reclaim
+    −0.198R on 400, Gap-Down −0.359R, Opening Range Break −0.280R, Prior-Day High Break −0.282R, Prior-Day Low Sweep
+    −0.143R); ABCD (+0.023R, 25 trades) and Squeeze (+0.075R, 75 trades) are positive inside the noise and negative at 2×
+    costs. All 8 fail the rule set before the run.
+  - New IDX hourly families: 5 families, 19 versions, all lose on 2024-26; none reached the held-back bars. Changes to
+    the 8: a limit below the signal fills the worse trades in 16 of 16 cells; a 3R target failed its held-back look.
+  - Minute bars: no entry variant for the seven daily strategies beats the baseline (a limit at the trigger saves 2
+    ticks and misses 9 of 47 runners); three sub-hourly families lose; the held-back months were not read.
+  - IDX daily events: MSCI review drift passed design and validation (+0.30R, +0.48R on 57 trades) and failed its
+    held-back look (−0.141R on 31); washout rebound, lower-limit lock rebound and the holiday run-up fail.
+  - Crypto intraday: macro releases, the US close and funding stamps fail on design; the CME weekend gap passed design
+    and validation and failed its held-back look (−0.071R on 94 trades; the edge was 2022-2024 only); a higher sell
+    limit makes Listing Decay Short worse.
+  - No version reached a win rate above 60% with reward:risk of 2 or more and a profit.
+- **Fixed (`src/edgewise/ta/library.py`; `tests/test_strategy_engine.py`, two tests that fail on the old code):**
+  1. `prior_period()` shifted by calendar day: `pdh()`, `pdl()`, `pdc()` and daily pivots were empty on every Monday and
+     after every holiday (24% of IDX hourly bars). It now reads the last period that has bars.
+  2. The same function labelled a week by its last day, so `pwh()` and `pwl()` read the week before last (BTC: 64,603
+     returned, true prior-week high 61,500). No strategy file uses them.
+  3. `anchored_vwap()` was empty on the first bar of a day whose volume is 0 (Yahoo gives the 09:00 IDX bar volume 0
+     on most days), so VWAP Reclaim could not fire on the 10:00 bar on 88% of live days. With nothing traded yet the
+     VWAP is the bar's typical price.
+  Saved grades of strategies that use these calls predate the fix and change only when a job is rerun. The fix does
+  not rescue any of them: with it the replay of the three prior-day strategies stays negative.
+- **Not decided (Rassam's call, on the Dev Board):** the status of the 8 hourly strategies. They stay `backtesting` and
+  in the scan behind the breadth gate. The recommended option is `rejected` for all 8, which leaves the IDX intraday
+  scan with no strategy until a rule passes.
+- **Found, not fixed (Dev Board):** the app's Yahoo daily open is more than one tick away from the first traded minute
+  on 21-23% of stock-days in 2021-11 to 2023-01 (in that window the engine recorded 8 buy-stop fills that never
+  triggered and let 19 of 115 expire that did trigger); `engine.Costs.slip` reads the tick band from the split-adjusted
+  price (about 0.01R); WIKA and PTPP are missing from the IDX list; round 8's LQ45 evaluations file is short from
+  2021-07.
+- **Wired:** the note is `evidence` for the strategy designer and the edge critic; ledger rows R13-1 to R13-5; a dated
+  section in each of the 8 hourly strategy notes; [[Data Sources]] (the new set and four Yahoo intraday quirks).
+- **Memory:** subagents never inherit the session's Fable model: every one gets `opus` or `sonnet` explicitly.
+- **Also fixed on the way to the release:** `tests/test_paper_early.py` read the live paper ledger (`bot.LEDGER` is bound at
+  import, the fixture patched only `broker.STORE`), so it failed once the real bot had closed two trades early; the
+  fixture now points `bot.LEDGER` at its own file. `data/brief-shadow.csv` and `data/crypto-hourly-reach.csv` (round 12's
+  live logs) are git-ignored like the other forecast logs.
+- **Checked:** `make map` (0 errors, no unwired-knowledge warning), `make check` (exit 0), `make security` (4 passed),
+  ruff on the touched files, the full suite (1,960 passed). Not checked: the UI (not touched), `make lint` over the
+  round's research scripts (style findings left as the agents wrote them, so the hashes in their look files stay true).

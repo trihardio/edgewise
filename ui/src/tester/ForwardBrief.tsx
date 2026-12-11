@@ -166,7 +166,7 @@ function ClosedTrade({ v, tz }: { v: ForwardClosed; tz: string }) {
   return (
     <details className="fw-trade" open={rv !== null}>
       <TradeHead v={v} now={v.r} tag={PAPER_REASON[v.reason]} tagTone={v.pnl > 0 ? 'good' : v.pnl < 0 ? 'bad' : undefined}
-        line={rv ? rv.conclusion : `Closed ${fmtDate(v.closed, tz, true)} after ${held(v.held)}.`} />
+        line={rv ? rv.conclusion : `Closed ${fmtDate(v.closed, tz, true)} after ${held(v.held)}${v.detail ? ` by the early exit: ${v.detail}` : ''}.`} />
       <Detail v={v} tz={tz}>
         {rv && (
           <div className="fw-cols">

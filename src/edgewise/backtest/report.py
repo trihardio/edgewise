@@ -107,7 +107,8 @@ def write(run: dict[str, Any]) -> dict[str, str]:
         f"# {title}", "",
         (f"**Verdict: {run['verdict'].upper()}** · spec `{spec.path.relative_to(ROOT) if spec.path else ''}` · "
          f"costs: buy {res.costs.buy_fee_pct}% / sell {res.costs.sell_fee_pct}% / slippage "
-         f"{res.costs.slippage_bps} bps · lot {res.costs.lot_size or 'fractional'}"), "",
+         + (f"{res.costs.slippage_ticks:g} tick" if res.costs.slippage_ticks else f"{res.costs.slippage_bps} bps")
+         + f" · lot {res.costs.lot_size or 'fractional'}"), "",
     ]
     if chart_rel:
         lines += [f"![[{chart_rel}]]", ""]

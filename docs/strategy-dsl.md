@@ -48,7 +48,7 @@ because they miss the overnight move.
 
 **Volume & flow**
 `vwap(n)` (rolling) · `avwap('D'|'W'|'M')` (anchored, resets each period) · `obv()` `mfi(n)` `cmf(n)` `rvol(n)` ·
-`poc(n,bins)` (rolling volume-profile point of control) ·
+`poc(n,bins)` (rolling volume-profile point of control) · `vah(n,bins,pct=70)` `val(...)` (value area high / low: the range around the POC holding pct % of the last n bars' volume, grown one heavier neighbour bin at a time; NaN with no volume; platforms differ by up to a bin) ·
 `bar_delta()` `cvd(n)`: **estimates** from OHLCV (close location × volume). Real delta/CVD needs trade data (`data.trades`, Phase 3).
 
 **Market structure & liquidity (ICT / SMC)**
@@ -85,6 +85,7 @@ Elliott waves have no detector; write them from these pieces, e.g. wave 2 then 3
 
 **Zones & levels** (`ta/zones.py`; notes in `vault/10-Strategies/Concepts/`)
 `in_ob_bull(n,lookback,max_age)` `in_ob_bear(...)`: price back in the order block (last opposite candle before a BOS) ·
+`breaker_bull(n,lookback,max_age)` `breaker_bear(...)`: a bearish (bullish) order block that a bar closed above (below) is now support (resistance); true on later bars that retest it from above (below) and close back on its side, until a close through the far side or max_age bars. Only the close through the block is tested, not a following shift in structure ·
 `in_demand(k,base,max_age,fresh)` `in_supply(...)`: base left by an impulse ≥ k×ATR (fresh = first touch only) ·
 `support(n,tol,touches)` `resistance(...)` (level value) · `near_support(...)` `near_resistance(...)` ·
 `sr_flip_bull(n,tol,touches,within)` `sr_flip_bear(...)`: broken level retested from the other side ·
@@ -147,7 +148,7 @@ no reading: other markets, a stock the exchange files do not have, synthetic dat
 
 **Statistics (quant)**
 `zscore(x,n)` `pct_rank(x,n)` `efficiency(x,n)` (Kaufman ER: 1 = clean trend, 0 = noise) · `ha_close()`
-`vratio(x,q=5,n=250)` (variance ratio of q-bar log changes over n bars: above 1 = moves persist, below 1 = they reverse; see vault: Variance Ratio and Hurst) · `autocorr(x,n=60,lag=1)` (rolling autocorrelation of 1-bar returns)
+`vratio(x,q=5,n=250)` (variance ratio of q-bar log changes over n bars: above 1 = moves persist, below 1 = they reverse; see vault: Variance Ratio and Hurst) · `autocorr(x,n=60,lag=1)` (rolling autocorrelation of 1-bar returns) · `hurst(x,n=250,max_lag=100)` (rolling Hurst exponent of log price: above 0.5 = moves persist, below = they reverse; the estimate is biased on short windows and noisy bar to bar, the Quant tab's `hurst` is the same number) · `half_life(x,n=100)` (bars for a level `x`, e.g. `close - sma(close, 50)`, to close half its gap to the mean; NaN when it does not revert or the half-life is over n/2)
 
 **Helpers**
 `crosses_above(a,b)` `crosses_below(a,b)` `rising(x,n)` `falling(x,n)` `prev(x,n)` `highest(x,n)` `lowest(x,n)`

@@ -1,0 +1,24 @@
+# Reconciliation spec only (round 13 W4): the engine and lib.walk on the same BTCUSDT perp 1h bars and entries.
+name: R13 reconcile BTC 1h
+status: research
+kind: intraday
+market: crypto
+crypto_tier: majors
+symbols: [BINANCE:BTCUSDT.P]
+timeframe: 1h
+indicators: {}
+long:
+  rules:
+  - close > prev(highest(high, 24), 1)
+short:
+  rules:
+  - close < prev(lowest(low, 24), 1)
+exit:
+  stop: {type: atr, length: 14, mult: 1.5}
+  target: {type: rr, value: 2}
+  time_stop_bars: 6
+risk:
+  initial_equity: 10000
+  risk_per_trade_pct: 1.0
+  max_position_pct: 1000
+costs: market

@@ -6,7 +6,7 @@ aliases: ['Variance ratio', 'Lo-MacKinlay', 'VR test', 'Hurst exponent', 'Random
 detector: edgewise.quant.diagnostics:variance_ratio, hurst, regime
 tags: [concept, quant, statistics, trend, mean-reversion]
 source: claude
-updated: 2026-11-27
+updated: 2026-12-10
 ---
 # Variance Ratio and Hurst
 
@@ -83,6 +83,11 @@ same data.
 - `hurst(logp, max_lag=100)` returns the slope or None.
 - `regime(profile)` returns trending / mean-reverting / random walk.
 - `profile(close)` runs all of them on the last 1,500 closes (needs 120).
+- DSL, rolling and causal (added 2026-12-10, `ta/library.py`): `hurst(x, n=250, max_lag=100)` is the same estimate as
+  `hurst` above on the last n log prices (NaN with a price at or below zero), and `half_life(x, n=100)` is the bars a level
+  `x` (a spread, `close - sma(close, 50)`, a z-score) needs to close half its gap to the mean, from `x[t] = a + b x[t-1]`:
+  ln(0.5) / ln(b) when 0 < b < 1, NaN otherwise or past n/2 bars (same rule as `half_life` in `quant/diagnostics.py`).
+  Bar-to-bar they are noisy; no filter built on them has been tested, so they are context until a backtest says more.
 
 ## Parameters
 $q$ values (2, 5, 10, 20 by default), `max_lag` for Hurst, sample length.

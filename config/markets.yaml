@@ -30,7 +30,16 @@ idx:
   # 2026-10-20 change that set ARB to Rp1 for Rp11–Rp14 (market.bisnis.com, ajaib.co.id). Cross-checked with
   # Stockbit for BBCA at 5,675: ARA 6,800 and ARB 5,300. The watch-list board (full call auction) has other
   # limits and is not covered. `max` is inclusive (null = no upper edge); a limit is `_pct` or `_rp`.
-  # From 2027-01-01 BEI makes ARB symmetric with ARA: update these bands then. The app flags them as stale after valid_until.
+  # 2027 (checked 2026-12-10): both October decisions limit the 7% ARB to 2026-12-31 and say BEI will re-evaluate whether
+  # it continues (bcasekuritas.co.id, "BEI sesuaikan kembali batas bawah auto rejection", Kep-00158/BEI/10-2026 of
+  # 2026-10-20; emitennews.com/news/bei-tetapkan-arb-7-persen). The 2027 rule on record is BEI's own announcement
+  # of 2026-09-21 (Kep-00136/BEI/09-2026, quoted by katadata.co.id "BEI Ubah Aturan Auto Rejection, Batas ARB Makin
+  # Lebar Jadi 35% mulai 2027" and by BEI's trading director on emitennews.com, 2026-09-23): from 2027-01-01 ARB equals
+  # ARA in every band (Rp1-10 Rp1, Rp11-200 35%, to Rp5,000 25%, above 20%). No extension of the 7% was found by
+  # 2026-12-10, so `next` carries the symmetric bands, `provisional: true`. The primary BEI text (idx.id) was not read:
+  # re-check before 2027-01-01 and edit `next` if BEI extends the 7%. Rp11-14: the published table gives 35% ARB (the
+  # Rp1 ARB there is the 2026-10-20 interim rule); that cell is unconfirmed for 2027. `next` applies from `valid_from`
+  # (data/snapshot.py active_auto_rejection); an end date goes in `valid_until` once BEI states one.
   auto_rejection:
     valid_until: 2026-12-31
     bands:
@@ -39,11 +48,19 @@ idx:
       - {max: 200, ara_pct: 35, arb_pct: 7}
       - {max: 5000, ara_pct: 25, arb_pct: 7}
       - {max: null, ara_pct: 20, arb_pct: 7}
+    next:
+      valid_from: 2027-01-01
+      provisional: true
+      bands:
+        - {max: 10, ara_rp: 1, arb_rp: 1}
+        - {max: 200, ara_pct: 35, arb_pct: 35}
+        - {max: 5000, ara_pct: 25, arb_pct: 25}
+        - {max: null, ara_pct: 20, arb_pct: 20}
   short_selling: false          # effectively long-only for retail; verify with broker
   fees:                         # Stockbit's rates (help.stockbit.com, updated 2026-10-16): sell includes the 0.1% final tax.
     buy_pct: 0.15               # Other brokers differ (Indo Premier 0.19 / 0.29, Mandiri 0.18 / 0.28): set yours here
     sell_pct: 0.25
-  slippage_ticks: 1
+  slippage_ticks: 1               # one tick of the price band a market or stop fill; the backtest engine reads it since 2026-12-10 (D-182, Costs.slip), the paper broker rounds to the tick
 
 us:
   name: US Equities

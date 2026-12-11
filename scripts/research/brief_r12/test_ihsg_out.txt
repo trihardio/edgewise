@@ -1,0 +1,7 @@
+ihsg test base   base       cover 0.6513  err 6.59pt  worst 21.52pt  width x1.000  iscore 4.1232
+    ihsg50         n=1672   cover 0.500  err 7.53pt  worst 28.4pt (2025Q2)  periods >5pt low 9/28  width x1.000
+    ihsg80         n=1672   cover 0.803  err 5.64pt  worst 14.6pt (2024Q2)  periods >5pt low 6/28  width x1.000
+ihsg test chosen qt:0.1     cover 0.6501  err 2.17pt  worst 6.94pt  width x1.064  iscore 4.1713
+    ihsg50         n=1672   cover 0.501  err 2.06pt  worst 6.9pt (2020Q2)  periods >5pt low 0/28  width x1.047
+    ihsg80         n=1672   cover 0.800  err 2.28pt  worst 7.0pt (2020Q1)  periods >5pt low 1/28  width x1.080
+ihsg ships: True

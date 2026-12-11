@@ -266,7 +266,7 @@ comes from the symbols or the universe, one market per job. Two modes:
 3 trading days (21 bars: the median bars per exchange day is measured from the data, 7 for IDX 1h bars, one of them
 the closing auction, and 7 for US regular hours). The cap is `min(strategy's own time_stop_bars, cap)` on a copy of the
 spec; the YAML is never edited. Every stock runs with its market's costs whatever the spec says: IDX lot 100, buy 0.15%
-/ sell 0.25%, 10 bps slippage, on a 100,000,000 IDR account (the specs' 10,000 cannot buy one lot); US lot 1, no
+/ sell 0.25%, one tick of slippage a fill (10 bps before 2026-12-10, D-182), on a 100,000,000 IDR account (the specs' 10,000 cannot buy one lot); US lot 1, no
 commission (placeholder), 2 bps slippage, on a 10,000 USD account. Long only in both (IDX retail cannot short; US
 borrow fees are not modelled). The OOS split is the
 single backtest's (`oos`, last share of each stock's bars). A bar still forming when the job starts is dropped.
@@ -734,7 +734,9 @@ foreign-flow data: those need a paid exchange feed. Cached 60 s.
   is the last bar's volume against it (a session still trading reads low). `atr_14` uses Wilder smoothing.
 - `limits` (IDX only): ARA / ARB from `config/markets.yaml → idx.auto_rejection` and `tick_size_bands`, snapped to
   the price grid (ARA down, ARB up). `session` uses the previous close as reference (for while the last bar's
-  session trades), `next` the last close (for once it has closed). `stale` is true after `valid_until`.
+  session trades), `next` the last close (for once it has closed). `stale` is true after `valid_until`. From the
+  date in `auto_rejection.next.valid_from` (2027-01-01) the `next` rule set applies; `provisional` is true while that
+  set rests on BEI's announced plan, not on a confirmed decision, and `valid_until` is `""` when no end date is known.
 - `levels`: day, previous day, 5-day, 20-day and 52-week highs and lows, plus confirmed daily swing points
   (3 bars each side) from the last 120 bars. Levels within 0.15% merge into one row. At most 6 per side, each side
   highest price first. `dist_pct` is against the last close.

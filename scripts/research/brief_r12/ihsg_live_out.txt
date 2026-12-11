@@ -1,0 +1,10 @@
+ctx 50%: n=1073 2022-06-23..2026-12-08 adjusted 0.501 model 0.510 width x1.008
+   last 250: adjusted 0.504 model 0.532
+ctx 80%: n=1073 2022-06-23..2026-12-08 adjusted 0.801 model 0.802 width x1.064
+   last 250: adjusted 0.804 model 0.836
+briefs all saved 50%: n=13 adjusted 8/13 model 8/13
+briefs written before open 50%: n=7 adjusted 5/7 model 5/7
+briefs all saved 80%: n=13 adjusted 11/13 model 13/13
+briefs written before open 80%: n=7 adjusted 7/7 model 7/7
+q now {50: 0.7, 80: 0.68}
+{'atr_pct': 0.0, 'low50': 5200.7, 'high50': 5307.7, 'low80': 5161.1, 'high80': 5318.6, 'low50_model': 5177.7, 'high50_model': 5330.7, 'low80_model': 5124.0, 'high80_model': 5355.6}

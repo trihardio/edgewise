@@ -1,0 +1,7 @@
+hourly design base0.0    cover 0.7980  err 2.44pt  worst 8.33pt  width x1.000  iscore 3.4037
+hourly design qt  0.01   cover 0.7998  err 0.52pt  worst 1.86pt  width x1.024  iscore 3.4071
+hourly design qt  0.03   cover 0.7999  err 0.30pt  worst 0.96pt  width x1.045  iscore 3.4408
+hourly design qt  0.1    cover 0.8000  err 0.19pt  worst 0.60pt  width x1.116  iscore 3.5852
+hourly design aci 0.005  cover 0.8000  err 0.64pt  worst 1.99pt  width x1.028  iscore 3.4118
+hourly design aci 0.02   cover 0.7999  err 0.33pt  worst 1.00pt  width x1.057  iscore 3.4613
+hourly choice: qt:0.03

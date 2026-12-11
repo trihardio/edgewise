@@ -22,6 +22,7 @@
 .rp-stack .rep-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
 /* levels table */
+.rep-card[aria-label='Key levels'] .rep-table { width: min(100%, 560px); } /* three short columns: across the whole card the level and its distance sat 1000px apart */
 .rep-table tr[data-kind='entry'] th, .rep-table tr[data-kind='entry'] td { color: var(--text-1); font-weight: 600; }
 .rep-table tr[data-kind='target'] th { color: var(--up); }
 .rep-table tr[data-kind='stop'] th { color: var(--down); }

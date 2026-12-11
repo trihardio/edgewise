@@ -11,6 +11,8 @@
 .tests-row.ts-strat { grid-template-columns: minmax(0, 1fr) auto; }
 .ts-strat .tests-row-sym > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } /* one line under the name; the whole line is in the tooltip */
 .ts-strat .ts-grade { justify-self: end; }
+/* the name wraps to two lines: "IDX 52-Week High Hold v8", "… v9", "… Alt v4" must not all end in the same ellipsis */
+.ts-strat .tests-row-sym > b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; white-space: normal; overflow-wrap: anywhere; }
 /* row actions (edit, delete): hidden until the row is hovered or focused, then laid over the grade badge */
 .ts-strat-rows li { position: relative; }
 .ts-strat-acts { position: absolute; top: 0; bottom: 1px; right: 0; display: flex; align-items: center; gap: 2px; padding: 0 var(--s2) 0 var(--s4);

@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import type { BotPick, BotScan, ForwardBotState } from '../src/api.ts'
-import { callsLine, confluenceText, countdown, emptyText, pickState, placedSince, refreshMs, runCounts, scanLine, stageView, toggleKind } from '../src/screener/botLogic.ts'
+import { callsLine, confluenceText, countdown, earlyLine, emptyText, pickState, placedSince, refreshMs, runCounts, scanLine, stageView, toggleKind } from '../src/screener/botLogic.ts'
 
 const ai = (n: number, model = 'claude-haiku-4-5') => ({ model, calls_per_day: n, calls_today: 3, cost_today_usd: null })
 const pick = (o: Partial<BotPick> = {}): BotPick => ({
@@ -98,4 +98,12 @@ test('with no candidates the panel says the agent was not asked, not that it pic
   assert.match(emptyText({ finished: 2, candidates: 0 }), /agent was not asked/)
   assert.match(emptyText({ finished: 2, candidates: 4 }), /agent picked nothing/)
   assert.equal(emptyText({ finished: null, candidates: 0 }), 'No picks yet.')
+})
+
+test('the early-exit line says when no measured rule runs', () => {
+  assert.match(earlyLine({ on: false, closed: 0, rules: [] }), /^Off/)
+  assert.match(earlyLine({ on: true, closed: 0, rules: [] }), /no rule has passed/)
+  const rules = [{ id: 'stale', label: 'Stale trade', groups: ['limit:swing'], on: true }]
+  assert.equal(earlyLine({ on: true, closed: 1, rules }), '1 trade closed early so far.')
+  assert.equal(earlyLine({ on: true, closed: 3, rules }), '3 trades closed early so far.')
 })

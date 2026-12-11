@@ -209,6 +209,9 @@ def live(tmp_path, monkeypatch):
     monkeypatch.setattr(cd, "LOG", tmp_path / "crypto-daily-forecasts.csv")
     monkeypatch.setattr(cd, "model", small_model)
     monkeypatch.setattr(cd, "live_inputs", lambda end: asked.append(end) or {"failed": [], **cut(world(), end)})
+    # the model's own chance and bands; the round 12 calibration and conformal correction have their own tests
+    monkeypatch.setattr(cd, "TEMPERATURE", {})
+    monkeypatch.setattr("edgewise.brief.conformal.config", dict)
     return asked
 
 
@@ -217,12 +220,20 @@ def test_the_forecast_is_made_once_a_day_and_read_from_the_log_afterwards(live):
     assert live == [END] and first["as_of"] == END.timestamp() and first["target_close"] == (END + DAY).timestamp()
     assert first["made_at"] == END.timestamp() + 90 and first["price"] == pytest.approx(cut(world(), END)["b"]["close"].iloc[-1])
     btc, alts = first["sides"]["btc"], first["sides"]["alts"]
-    assert btc["p_up"] == pytest.approx(0.7) and set(btc) == {"p_up", "call", "gate", "note", "close", "high", "low", "test", "record"}
+    assert btc["p_up"] == pytest.approx(0.7) and set(btc) == {"p_up", "p_up_model", "call", "gate", "note", "close", "high", "low", "test", "record",
+                                                     "bands_live", "tournament", "model"}
     assert btc["close"] == pytest.approx([(math.exp(-0.02) - 1) * 100, (math.exp(0.02) - 1) * 100]) and "high" not in alts
     saved = cd.LOG.read_bytes()
     later = cd.forecast(END.timestamp() + 9 * 3600)  # the 09:00 brief: nothing is fetched, nothing is written
     assert live == [END] and cd.LOG.read_bytes() == saved
     assert later == {**first, "errors": []}
+
+
+def test_the_shown_chance_is_calibrated_and_the_log_keeps_the_models(live, monkeypatch):
+    monkeypatch.setattr(cd, "TEMPERATURE", {"btc": 0.2})  # round 12: overconfident, pulled to 50% (D-183)
+    btc = cd.forecast(END.timestamp() + 90)["sides"]["btc"]
+    assert btc["p_up_model"] == pytest.approx(0.7) and btc["p_up"] == pytest.approx(1 / (1 + (0.3 / 0.7) ** 0.2))
+    assert btc["call"] is None  # the gate failed: no side, calibrated or not
 
 
 def test_no_direction_is_called_when_the_gate_failed_whatever_the_chance(live, monkeypatch):

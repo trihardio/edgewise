@@ -1,0 +1,119 @@
+name: IDX Intraday Prior-Day Low Sweep v3
+summary: 'IDX stocks on the hourly chart, long only, held days not hours. Only while
+  more than half of IDX stocks were above their 50-day average the session before,
+  fewer than 65% above their 20-day average, volatility out of its top quarter and
+  no volume climax: buy when a bar dips under yesterday''s low and closes back above
+  it, above the 120-bar average, if at least 3 of 6 strong-stock checks hold (5-session
+  gain over 7.5%, price 6% above the 70-bar EMA and 11% above the 350-bar EMA, a rising
+  70-bar EMA, a clean trend, Rp 12 bn traded a day). 3 ATR stop, no target; sell on
+  a close under the 70-bar EMA or at the 15-session cap.'
+spec_note: '[[IDX Intraday Prior-Day Low Sweep]]'
+status: backtesting
+kind: intraday
+market: idx
+symbols:
+- IDX:BBRI
+- IDX:BBCA
+- IDX:BMRI
+- IDX:TLKM
+- IDX:ASII
+timeframe: 1h
+start: 2025-01-01
+end: null
+indicators:
+  y_low: pdl()
+  ma120: sma(close, 103)
+long:
+  rules:
+  - low < y_low
+  - close > y_low
+  - close > ma120
+  - breadth(50) > 0.5
+  - breadth(20) < 0.65
+  - pct_rank(atr(12) / close * 100, 300) < 75
+  - sma(volume, 6) / sma(volume, 120) < 2
+  confluences:
+    min_score: 3
+    items:
+    - name: Up more than 7.5% over 35 bars
+      when: roc(close, 30) > 7.5
+      weight: 1
+    - name: 6% or more above the 70-bar EMA
+      when: close > 1.06 * ema(close, 60)
+      weight: 1
+    - name: 11% or more above the 350-bar EMA
+      when: close > 1.11 * ema(close, 300)
+      weight: 1
+    - name: 70-bar EMA up 2% in 35 bars
+      when: ema(close, 60) > 1.02 * prev(ema(close, 60), 30)
+      weight: 1
+    - name: Clean trend (efficiency above 0.25)
+      when: efficiency(close, 30) > 0.25
+      weight: 1
+    - name: Trades more than Rp 12 bn a day
+      when: sma(close * volume, 120) * 6 > 12000000000
+      weight: 1
+short: null
+exit:
+  stop:
+    type: atr
+    length: 12
+    mult: 3.0
+  target:
+    type: none
+  time_stop_bars: null
+  exit_when: close < ema(close, 60)
+risk:
+  initial_equity: 100000000
+  risk_per_trade_pct: 1.0
+  max_position_pct: 20
+costs: market
+explain:
+- concept: null
+  role: filter
+  text: 'Market breadth: more than 50% of all IDX stocks closed above their own 50-day
+    average in the session before this bar. When fewer do, long entries on IDX lost
+    in every test, so the strategy stands aside.'
+- concept: null
+  role: rule
+  text: 'The bar''s low is below yesterday''s low and its close is back above it:
+    stops under yesterday''s low were hit and the price did not stay there.'
+- concept: ma-trend
+  role: filter
+  text: 'The close is above the 120-bar average (about 20 sessions): the dip is inside
+    a larger uptrend.'
+- concept: null
+  role: filter
+  text: 'Short-term breadth is not overheated: fewer than 65% of IDX stocks closed
+    above their own 20-day average in the session before. Entries late in a broad
+    rally were the losers.'
+- concept: volatility-rank
+  role: filter
+  text: 'Calm volatility: ATR(14) as a percent of the close ranks below the 75th percentile
+    of its last 350 hourly bars (about 50 sessions).'
+- concept: null
+  role: filter
+  text: 'No volume climax: the last session''s average hourly volume is under 2 times
+    the 20-session average.'
+- concept: null
+  role: confluence
+  text: The close is more than 7.5% above the close 35 bars (5 sessions) ago. One
+    of six strong-stock checks; at least 3 must hold.
+- concept: ma-trend
+  role: confluence
+  text: The close is at least 6% above the 70-bar EMA and at least 11% above the 350-bar
+    EMA (two checks), and the 70-bar EMA is 2% higher than 35 bars ago (a third).
+- concept: efficiency
+  role: confluence
+  text: 'Kaufman efficiency over 35 bars is above 0.25: the move was a trend, not
+    noise. One of six checks.'
+- concept: null
+  role: confluence
+  text: The stock trades more than Rp 12 bn a day (140-bar average). One of six checks.
+- concept: null
+  role: exit
+  text: Stop 3 ATR(14) below the entry, no fixed target. Long only.
+- concept: ma-trend
+  role: exit
+  text: Exits at the next open once an hourly close falls below the 70-bar EMA (about
+    10 sessions); otherwise the Tester's 15-session cap closes it.

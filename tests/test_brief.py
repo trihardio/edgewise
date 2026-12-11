@@ -309,7 +309,9 @@ def test_backtest_runs_on_the_brief_code_and_scores_it(tmp_path, monkeypatch):
     base = s["picks"]["intraday"]["base"]
     assert s["sessions"] > 40 and base["trades"] > 40 and 0 <= base["win_rate"] <= 1
     assert s["picks"]["intraday"]["double"]["expectancy_r"] < s["picks"]["intraday"]["fees_only"]["expectancy_r"]
-    assert set(s["range"]) == {"50", "80"} and 0 <= s["range"]["80"]["both_held"] <= 1
+    # the shown bands carry the round 12 live correction; the model's own bands are scored beside them
+    assert set(s["range"]) == {"50", "80", "50_model", "80_model"} and 0 <= s["range"]["80"]["both_held"] <= 1
+    assert s["range"]["80_model"]["target"] == 0.8
     g = backtest.gates(s["picks"]["intraday"], s["picks"]["intraday"], {"min_trades": 100, "min_profit_factor": 1.3,
                        "max_drawdown_pct": 25, "min_expectancy_r": 0.15, "min_oos_to_is_ratio": 0.5,
                        "monte_carlo_dd95_max_pct": 35})

@@ -58,19 +58,19 @@ research.company_docs:
 brief.idx:
   desc: "IDX end-of-day brief: IHSG recap and levels, next-session range, the US-night table, foreign flow, breadth, intraday and swing watchlist picks with plans, risk map and chart drawings; `python -m edgewise brief [--update]` (free data, no AI). Its day-by-day backtest: `python -m edgewise brief-backtest`"
   impl: edgewise.brief.build:build
-  notes: {method: ["IDX Daily Brief"], evidence: ["2026-11-25 IDX Brief outlook study", "2026-11-24 IDX Brief day-by-day"]}
+  notes: {method: ["IDX Daily Brief"], evidence: ["2026-11-25 IDX Brief outlook study", "2026-11-24 IDX Brief day-by-day", "2026-12-10 Brief conformal bands"]}
   markets: [idx]
   status: ready
 brief.crypto:
   desc: "The newest crypto brief, made after every 1h close: for Bitcoin and alts, the chance of a higher close and the 80% range 1 to 4 hours ahead (test: the range holds; the direction is right about 53% against 52% for the best simple rule, fading in 2026 and below trading costs, so never use it to pick or size a trade). `forecast_daily`: the 80% range of the next UTC daily candle (it held 79% to 80% of 1,065 test days); its direction failed its test (Bitcoin 50.4% against 51.4% for the best simple rule), so it is never a call. Also: Bitcoin bull, bear or mixed and alts bull, bear or mixed, each from groups of checks that vote once (trend, structure, breadth, momentum, versus Bitcoin, volume, funding, Fear & Greed), with the case against, what would flip it and how past verdicts did; `python -m edgewise crypto-brief` makes this hour's again (free data, no AI). The bull or bear verdicts describe the market now; they are not a forecast"
   impl: edgewise.brief.crypto:latest
-  notes: {evidence: ["2026-11-29 Crypto brief bull or bear check", "2026-12-01 Crypto hourly forecast", "2026-12-09 Crypto brief backtest"]}
+  notes: {evidence: ["2026-11-29 Crypto brief bull or bear check", "2026-12-01 Crypto hourly forecast", "2026-12-09 Crypto brief backtest", "2026-12-10 Brief conformal bands", "2026-12-10 Brief challengers and calibration"], context: ["2026-12-10 Brief models round 12"]}
   markets: [crypto]
   status: ready
 brief.ihsg_call:
   desc: "IHSG direction call from the walk-forward model: per horizon (next session, the one after, 5 sessions) and decision time (16:30, 08:45) the call, chance of an up close, whether that row has a measured out-of-sample edge, its hit rate against always saying up. Only the 08:45 next-session row has an edge (59% vs 52%, 2020-2026), through the opening gap."
   impl: edgewise.brief.predict:call_brief
-  notes: {evidence: ["2026-11-26 IHSG direction model", "2026-12-09 IDX brief backtest", "2026-11-25 IDX Brief outlook study"], context: ["IDX Daily Brief"]}
+  notes: {evidence: ["2026-11-26 IHSG direction model", "2026-12-09 IDX brief backtest", "2026-11-25 IDX Brief outlook study", "2026-12-10 Brief challengers and calibration"], context: ["IDX Daily Brief", "2026-12-10 Brief models round 12"]}
   markets: [idx]
   status: ready
 brief.week:
@@ -222,25 +222,25 @@ quant.risk_profile:
   markets: [us, idx, crypto, commodity, forex]
   status: ready
 quant.garch:
-  desc: "GARCH/GJR volatility read for one asset key (IHSG BBCA BBRI TLKM BTC ETH SPX GOLD EURUSD): lowest-BIC fit, annualised vol now and averaged over a horizon, long-run vol, persistence, half-life, next-day 99% VaR, walk-forward score vs EWMA (it often barely beats it). Volatility, never direction. Also on Quant > Models > GARCH (vault: GARCH)"
+  desc: "GARCH/GJR volatility read for one asset key (IHSG BBCA BBRI TLKM BTC ETH SPX GOLD EURUSD): lowest-BIC fit, annualised vol now and averaged over a horizon, long-run vol, persistence, half-life, next-day 99% VaR, walk-forward score vs EWMA (it often barely beats it). Volatility, never direction. Run: python -m edgewise quant garch IHSG [--horizon 21]. Also on Quant > Models > GARCH (vault: GARCH)"
   impl: edgewise.quant.garch:forecast
   notes: {sizing: ["GARCH"], evidence: ["2026-12-05 GARCH forecasts, measured"]}
   markets: [idx, us, crypto, forex, commodity]
   status: ready
 quant.pca:
-  desc: "PCA of daily returns for a basket (IDX LQ45, US large caps, crypto majors, cross-asset, Treasury curve): explained variance, loadings, Marchenko-Pastur noise edge, rolling PC1 share. Describes how much of a basket is one factor; no forecast. Also on Quant > Models > PCA (vault: Principal component analysis)"
+  desc: "PCA of daily returns for a basket (IDX LQ45, US large caps, crypto majors, cross-asset, Treasury curve): explained variance, loadings, Marchenko-Pastur noise edge, rolling PC1 share. Describes how much of a basket is one factor; no forecast. Run: python -m edgewise quant pca idx|us|crypto|cross|curve [--method corr|cov] (plot series left out). Also on Quant > Models > PCA (vault: Principal component analysis)"
   impl: edgewise.quant.pca:run
   notes: {method: ["Principal component analysis"], evidence: ["2026-12-05 Factor structure by PCA, measured"]}
   markets: [idx, us, crypto, forex, commodity]
   status: ready
 quant.correlation:
-  desc: "Live Pearson correlation of returns across the 30-symbol cross-market set (1m/5m/15m) or the IDX daily set: stats, 12 most correlated and 6 most inverse pairs, cluster order, symbols left out and why (stale or too few bars). The live view leaves shut markets out; mode=session is not live. Also on Quant > Models > Correlation (vault: Pearson Correlation)"
+  desc: "Live Pearson correlation of returns across the 30-symbol cross-market set (1m/5m/15m) or the IDX daily set: stats, 12 most correlated and 6 most inverse pairs, cluster order, symbols left out and why (stale or too few bars). The live view leaves shut markets out; mode=session is not live. Run: python -m edgewise quant correlation cross|idx [--tf 1m|5m|15m] [--n 60|120|250] [--mode live|session]. Also on Quant > Models > Correlation (vault: Pearson Correlation)"
   impl: edgewise.quant.corr:matrix_tool
   notes: {context: ["Pearson Correlation"]}
   markets: [crypto, us, forex, commodity, idx]
   status: ready
 quant.crossvenue:
-  desc: "Polymarket 'largest company at month end' odds vs a Monte Carlo of six US stocks' market caps: PM YES, model chance, edge pp, z (rolling 240 h) and what followed past |z|>2 signals, in and out of sample. Context only: ignores fees, spread and model error; no edge measured. Also on Quant > Models > Cross-venue (vault: Cross-venue mispricing)"
+  desc: "Polymarket 'largest company at month end' odds vs a Monte Carlo of six US stocks' market caps: PM YES, model chance, edge pp, z (rolling 240 h) and what followed past |z|>2 signals, in and out of sample. Context only: ignores fees, spread and model error; no edge measured. Run: python -m edgewise quant crossvenue. Also on Quant > Models > Cross-venue (vault: Cross-venue mispricing)"
   impl: edgewise.quant.crossvenue:snapshot
   notes: {method: ["Cross-venue mispricing"], evidence: ["2026-12-05 Polymarket vs stock-implied odds, measured"]}
   markets: [us]
@@ -259,13 +259,13 @@ ta.structure:
   status: ready
 ta.zones:
   desc: FVG/IFVG, order blocks, breakers, liquidity pools (EQH/EQL), premium/discount, OTE
-  impl: edgewise.ta.structure (FVG, premium/discount; order blocks pending)
+  impl: edgewise.ta.structure (FVG, premium/discount), edgewise.ta.zones (order blocks, breaker blocks)
   notes: {method: ["Order Block", "Supply and Demand Zones", "Point of Interest", "SR Flip"]}
   markets: [idx, us, crypto]
   status: stub
 ta.volume_profile:
   desc: Volume profile (POC/VAH/VAL, HVN/LVN), anchored VWAP
-  impl: edgewise.ta.library:poc (VAH/VAL pending)
+  impl: edgewise.ta.library:poc, vah, val (HVN/LVN pending)
   notes: {method: ["Volume Profile", "HVN and LVN", "Market Profile"]}
   markets: [idx, us, crypto]
   status: stub

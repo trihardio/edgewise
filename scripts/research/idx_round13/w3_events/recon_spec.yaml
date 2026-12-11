@@ -1,0 +1,19 @@
+name: W3 reconcile (drop day, 5-session time exit)
+status: idea
+market: idx
+symbols: [IDX:BBRI]
+timeframe: 1d
+start: 2015-01-01
+end: null
+indicators: {}
+long:
+  rules:
+    - close < prev(close, 1) * 0.96
+  confluences: {min_score: 0, items: []}
+short: null
+exit:
+  stop: {type: atr, length: 14, mult: 2.5}
+  target: {type: none}
+  time_stop_bars: 5
+risk: {initial_equity: 1000000000, risk_per_trade_pct: 1.0, max_position_pct: 100}
+costs: market

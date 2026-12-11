@@ -37,6 +37,7 @@ from edgewise.brief import data as bdata
 from edgewise.brief import picks, signals
 from edgewise.core.jsonsafe import sanitize
 from edgewise.data.market import ROOT, DataError
+from edgewise.data.snapshot import active_auto_rejection
 
 OUT = ROOT / "data" / "cache" / "stock"
 OFFSETS = {"1W": pd.DateOffset(weeks=1), "1M": pd.DateOffset(months=1), "3M": pd.DateOffset(months=3),
@@ -98,16 +99,17 @@ def _day(d: Any) -> str:
     return pd.Timestamp(d).date().isoformat()
 
 
-def limits(ref: float, cfg_idx: dict[str, Any]) -> dict[str, Any]:
+def limits(ref: float, cfg_idx: dict[str, Any], today: str | None = None) -> dict[str, Any]:
     """Upper and lower auto-rejection prices (ARA / ARB) for a reference price, on the tick grid."""
-    bands, ticks = cfg_idx["auto_rejection"], cfg_idx["tick_size_bands"]
+    bands, ticks = active_auto_rejection(cfg_idx["auto_rejection"], today), cfg_idx["tick_size_bands"]
     b = next(x for x in bands["bands"] if x["max"] is None or ref <= x["max"])
     up = ref + b["ara_rp"] if "ara_rp" in b else ref * (1 + b["ara_pct"] / 100)
     dn = ref - b["arb_rp"] if "arb_rp" in b else ref * (1 - b["arb_pct"] / 100)
     tk_up, tk_dn = float(signals.tick(up, ticks)), float(signals.tick(dn, ticks))
     up, dn = float(np.floor(round(up / tk_up, 9)) * tk_up), float(np.ceil(round(dn / tk_dn, 9)) * tk_dn)
     return {"ara": up, "arb": dn, "ara_pct": 100 * (up / ref - 1), "arb_pct": 100 * (dn / ref - 1),
-            "valid_until": str(bands.get("valid_until") or ""), "tick": float(signals.tick(ref, ticks)),
+            "valid_until": bands["valid_until"], "provisional": bands["provisional"],
+            "tick": float(signals.tick(ref, ticks)),
             "note": "Regular board. A stock on the watch-list board (full call auction) has other limits."}
 
 

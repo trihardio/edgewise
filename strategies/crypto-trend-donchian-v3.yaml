@@ -17,7 +17,7 @@ summary: >-
   close, clean trend, BTC 20-day momentum). Sell on a close below the prior 10-day low or when BTC closes under its
   200-day average; 1.5 ATR stop; no target.
 spec_note: "[[Crypto Trend Donchian v3]]"
-status: retired   # 2026-12-03 (D-138): superseded by v6, the same rules at 0.55% risk. At 1% the pooled point-in-time test failed the drawdown gates (demo -30.7%, MC dd95 40%)
+status: retired   # 2026-12-03 (D-138): superseded by v6, the same rules at 0.55% risk. At 1% the pooled point-in-time test failed the drawdown gates (demo -30.7%, MC dd95 40%); round 15 W4: regime, fast-bear and volatility gates remove under 3% of its trades; validation 2022-26 +0.116R
 kind: swing
 market: crypto
 crypto_tier: alts

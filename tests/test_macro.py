@@ -103,3 +103,26 @@ def test_snapshot_runs_offline_on_synthetic_series():
     snap = macro.snapshot(idx, fetch=fake)
     assert snap["asof"] == "2026-11-24" and isinstance(snap["inverted_10y3m"], bool)
     assert snap["net_liquidity_bn"] is not None
+
+
+def test_policy_rate_helpers_units():
+    idx = pd.bdate_range("2026-01-01", periods=3)
+    up, lo = pd.Series([4.25] * 3, idx), pd.Series([4.0] * 3, idx)
+    effr, sofr, bill = pd.Series([4.14] * 3, idx), pd.Series([4.15, 4.30, 4.10], idx), pd.Series([3.9] * 3, idx)
+    assert macro.policy_mid(up, lo).iloc[0] == 4.125
+    assert macro.funding_gap_bp(sofr, effr).round(6).tolist() == [1.0, 16.0, -4.0]
+    assert round(macro.priced_move(bill, effr).iloc[0], 6) == -0.24  # bills below fed funds: cuts priced
+
+
+def test_board_carries_the_policy_rate_panels():
+    idx = pd.bdate_range(end=pd.Timestamp.today().normalize(), periods=2600)
+    rng = np.random.default_rng(7)
+
+    def fake(sid):
+        base = {"WALCL": 7e6, "WTREGEN": 9e5, "RRPONTSYD": 50.0, "DTWEXBGS": 120.0}.get(sid, 3.0)
+        return pd.Series(base + np.cumsum(rng.normal(0, 0.01, len(idx))) * (base / 3), idx)
+
+    keys = [it["key"] for it in macro.board(fetch=fake)["items"]]
+    assert {"policy", "effr", "sofr", "funding_gap", "priced_1y"} <= set(keys)
+    snap = macro.snapshot(idx, fetch=fake)
+    assert snap["effr_pct"] is not None and snap["sofr_minus_effr_bp"] is not None

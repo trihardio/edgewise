@@ -15,7 +15,7 @@ summary: >-
   BTC, ETH and SOL on the daily chart, long only. Buy a close above the prior 20-day high while price is above its
   100-day EMA. Sell on a close below the prior 10-day low; 3 ATR stop; no target, no time stop (trends are left to run).
 spec_note: "[[Crypto Trend Donchian]]"
-status: retired   # 2026-12-03 (D-138): pooled point-in-time test, every version lost OOS (plain demo -6.8%, 6 of 7 gates failed)
+status: retired   # 2026-12-03 (D-138): pooled point-in-time test, every version lost OOS (plain demo -6.8%, 6 of 7 gates failed); round 15 W4: regime, fast-bear and volatility gates remove under 3% of its trades; validation 2022-26 +0.006R
 kind: swing
 market: crypto
 crypto_tier: majors

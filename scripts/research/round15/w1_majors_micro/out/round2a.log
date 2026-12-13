@@ -1,0 +1,9 @@
+V21 F3c 1 E1 n 317 fill 1.0 mR 0.055 2x -0.141 pf 1.08 b5 -0.081 win 0.42 ca95 None pass False
+V22 F3c 1 E1 n 320 fill 1.0 mR 0.052 2x -0.151 pf 1.1 b5 -0.086 win 0.24 ca95 None pass False
+V23 F3c 1 E1 n 224 fill 1.0 mR 0.198 2x 0.016 pf 1.33 b5 0.027 win 0.46 ca95 [-0.19278419468793312, -0.034603364107260205] pass True
+V24 F3c 1 E1 n 215 fill 1.0 mR -0.021 2x -0.238 pf 0.97 b5 -0.188 win 0.4 ca95 None pass False
+V25 F1 -1 E1 n 218 fill 1.0 mR -0.111 2x -0.217 pf 0.76 b5 -0.228 win 0.39 ca95 None pass False
+V26 F2 -1 E1 n 192 fill 1.0 mR -0.096 2x -0.21 pf 0.73 b5 -0.195 win 0.45 ca95 None pass False
+V27 F3c 1 E1 n 304 fill 1.0 mR 0.126 2x 0.031 pf 1.28 b5 0.007 win 0.47 ca95 [-0.08761759851013924, 0.01574000853985406] pass True
+V28 F3f 1 E1 n 304 fill 1.0 mR -0.098 2x -0.186 pf 0.77 b5 -0.192 win 0.49 ca95 None pass False
+V29 F3f -1 E1 n 226 fill 1.0 mR -0.072 2x -0.159 pf 0.81 b5 -0.169 win 0.48 ca95 None pass False

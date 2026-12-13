@@ -1,0 +1,76 @@
+{
+ "spot1d": {
+  "symbols": 489,
+  "with_bars": 489,
+  "bars": 10758,
+  "seconds": 14,
+  "bad": [],
+  "n_bad": 0
+ },
+ "newcoins": {
+  "trading_usdt": 540,
+  "not_in_cache": 51,
+  "with_bars": 49,
+  "seconds": 15,
+  "bad": [
+   {
+    "url": "https://api.binance.com/api/v3/klines?symbol=\u5e01\u5b89\u4eba\u751fUSDT&interval=1d&startTime=1501545600000&endTime=1797033599999&limit=1000",
+    "error": "'ascii' codec can't encode characters in position 26-29: ordinal not in range(128)"
+   },
+   {
+    "url": "https://api.binance.com/api/v3/klines?symbol=\u725b\u6765USDT&interval=1d&startTime=1501545600000&endTime=1797033599999&limit=1000",
+    "error": "'ascii' codec can't encode characters in position 26-27: ordinal not in range(128)"
+   }
+  ],
+  "n_bad": 2
+ },
+ "spot1h": {
+  "symbols": 323,
+  "with_bars": 320,
+  "bars": 121280,
+  "seconds": 10,
+  "bad": [],
+  "n_bad": 0
+ },
+ "funding": {
+  "perps": 311,
+  "with_rows": 297,
+  "rows": 36597,
+  "seconds": 8,
+  "bad": [],
+  "n_bad": 0
+ },
+ "perp1h": {
+  "perps": 311,
+  "with_rows": 301,
+  "rows": 309127,
+  "seconds": 31,
+  "bad": [
+   {
+    "url": "https://fapi.binance.com/fapi/v1/klines?symbol=SCRUSDT&interval=1h&startTime=1793404800000&endTime=1797101999999&limit=1500",
+    "error": "HTTP Error 429: Too Many Requests"
+   },
+   {
+    "url": "https://fapi.binance.com/fapi/v1/klines?symbol=SEIUSDT&interval=1h&startTime=1793404800000&endTime=1797101999999&limit=1500",
+    "error": "HTTP Error 429: Too Many Requests"
+   },
+   {
+    "url": "https://fapi.binance.com/fapi/v1/klines?symbol=SANDUSDT&interval=1h&startTime=1793404800000&endTime=1797101999999&limit=1500",
+    "error": "HTTP Error 429: Too Many Requests"
+   },
+   {
+    "url": "https://fapi.binance.com/fapi/v1/klines?symbol=SCUSDT&interval=1h&startTime=1793404800000&endTime=1797101999999&limit=1500",
+    "error": "HTTP Error 429: Too Many Requests"
+   },
+   {
+    "url": "https://fapi.binance.com/fapi/v1/klines?symbol=SHELLUSDT&interval=1h&startTime=1793404800000&endTime=1797101999999&limit=1500",
+    "error": "HTTP Error 429: Too Many Requests"
+   },
+   {
+    "url": "https://fapi.binance.com/fapi/v1/klines?symbol=SENTUSDT&interval=1h&startTime=1793404800000&endTime=1797101999999&limit=1500",
+    "error": "HTTP Error 429: Too Many Requests"
+   }
+  ],
+  "n_bad": 6
+ }
+}

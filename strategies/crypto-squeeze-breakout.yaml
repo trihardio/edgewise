@@ -15,7 +15,7 @@ summary: >-
   point in the last 10 days), buy a close above the prior 20-day high while BTC is above its 200-day average, with at
   least 3 of 5 confluences. Sell on a close below the prior 10-day low or after 60 days; 2.5 ATR stop; no target.
 spec_note: "[[Crypto Squeeze Breakout]]"
-status: retired   # 2026-12-03 (D-138): pooled point-in-time test, every version lost or failed OOS (plain demo -9.4%, 4 gates failed)
+status: retired   # 2026-12-03 (D-138): pooled point-in-time test, every version lost or failed OOS (plain demo -9.4%, 4 gates failed); round 15 W4: regime, fast-bear and volatility gates remove under 3% of its trades; validation 2022-26 +0.119R (day-clustered 5th pct -0.13R)
 kind: swing
 market: crypto
 crypto_tier: alts

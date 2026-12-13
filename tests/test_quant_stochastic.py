@@ -176,7 +176,8 @@ def test_macro_board_uses_only_published_values():
     days = pd.Series(np.arange(len(idx), dtype=float), index=idx)  # each series = its own day count
     b = macro.board(fetch=lambda sid: days * (1000 if sid in ("WALCL", "WTREGEN") else 1))
     items = {i["key"]: i for i in b["items"]}
-    assert set(items) == {"liquidity", "hy_oas", "baa", "real10y", "dollar", "slope_10y3m", "slope_10y2y"}
+    assert set(items) == {"liquidity", "hy_oas", "baa", "real10y", "dollar", "slope_10y3m", "slope_10y2y",
+                          "policy", "effr", "sofr", "funding_gap", "priced_1y"}  # Fed rows since D-189
     last_bday = pd.bdate_range(end=today, periods=1)[0]
     newest = float(days[last_bday])
     assert items["real10y"]["last"] == newest - 1 and items["dollar"]["last"] == newest - 7  # 1 and 7 days of lag

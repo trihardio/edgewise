@@ -1,0 +1,59 @@
+{
+ "criterion": {
+  "S": {
+   "design_lag": 31.8,
+   "eligible": false,
+   "d1": -28.05,
+   "d2": -27.83
+  },
+  "L1": {
+   "design_lag": 17.1,
+   "eligible": true,
+   "d1": 0.94,
+   "d2": 1.46
+  },
+  "L2": {
+   "design_lag": 13.7,
+   "eligible": true,
+   "d1": -5.65,
+   "d2": -5.16
+  },
+  "L3": {
+   "design_lag": 13.1,
+   "eligible": true,
+   "d1": 4.17,
+   "d2": 4.26
+  },
+  "L4": {
+   "design_lag": 32.0,
+   "eligible": false,
+   "d1": -9.8,
+   "d2": -9.66
+  },
+  "L5": {
+   "design_lag": 20.7,
+   "eligible": true,
+   "d1": 1.36,
+   "d2": 1.68
+  },
+  "L6": {
+   "design_lag": 27.0,
+   "eligible": true,
+   "d1": -23.58,
+   "d2": -23.21
+  },
+  "L7": {
+   "design_lag": 19.3,
+   "eligible": true,
+   "d1": -3.54,
+   "d2": -3.34
+  },
+  "L8": {
+   "design_lag": 21.9,
+   "eligible": true,
+   "d1": -5.69,
+   "d2": -5.47
+  }
+ },
+ "chosen": "L3"
+}

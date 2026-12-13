@@ -1,0 +1,5 @@
+# downloaded caches (re-fetchable with fetch.py / fund_fill.py / partB.py); keep events.csv and perp_first_1h.json
+m1/
+funding/
+spot1d/
+*.log

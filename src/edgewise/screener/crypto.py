@@ -34,6 +34,7 @@ import yaml
 
 from edgewise.backtest.metrics import BARS_PER_YEAR
 from edgewise.data import binance_budget
+from edgewise.data import crypto_universe as cu
 from edgewise.data.heatmap import ROOT
 from edgewise.screener import Lazy, ScreenerError
 from edgewise.ta.volatility import yang_zhang
@@ -312,6 +313,10 @@ def listing(venue: str) -> tuple[list[dict[str, Any]], dict[str, int], dict[str,
             errors[v] = f"{type(e).__name__}: {str(e)[:120]}"
     if not got:
         raise ScreenerError("; ".join(f"{v.title()}: {e}" for v, e in errors.items()))
+    # stablecoins, gold tokens and ratio contracts (USDE, PAXG, ETHBTC) are not coins to trade (D-194)
+    base = lambda r: r["ticker"].removesuffix("USDT")
+    bases = {base(r) for rows in got.values() for r in rows}
+    got = {v: [r for r in rows if not cu.not_a_coin(base(r), bases)] for v, rows in got.items()}
     return merge(got.get("binance", []), got.get("bybit", [])), {v: len(r) for v, r in got.items()}, errors
 
 

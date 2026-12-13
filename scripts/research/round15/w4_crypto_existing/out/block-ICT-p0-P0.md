@@ -1,0 +1,11 @@
+### I0 ICT v2 managed parent  (ICT p0 P0)
+
+- design: 43847 tr, 47.6%/52.8% win/BE, -0.098R (2x -0.219), PF 0.813, b5 -0.117
+- validation: 78205 tr, 46.8%/54.3% win/BE, -0.142R (2x -0.293), PF 0.741, b5 -0.155; ex best 3 coins + 10 days -0.152
+- controls design: rand {'mean': -0.1682, 'max': -0.1638, 'n': 3}, shift {'mean': -0.1914, 'max': -0.1888, 'n': 3}
+- controls validation: rand {'mean': -0.22, 'max': -0.2179, 'n': 3}, shift {'mean': -0.234, 'max': -0.2316, 'n': 3}
+- per year (trades, mean R): 2020: 5699, -0.107; 2021: 18653, -0.075; 2022: 19495, -0.118; 2023: 20555, -0.187; 2024: 20667, -0.109; 2025: 20243, -0.123; 2026: 16740, -0.150
+- by shared label: bear: D 22007 tr, 47.4%/53.2% win/BE, -0.109R (2x -0.240), PF 0.796 / V 22203 tr, 46.3%/54.9% win/BE, -0.161R (2x -0.324), PF 0.71 || bull: D 16351 tr, 48.1%/52.3% win/BE, -0.079R (2x -0.190), PF 0.847 / V 45559 tr, 47.0%/54.0% win/BE, -0.136R (2x -0.283), PF 0.753 || mixed: D 5489 tr, 46.6%/52.6% win/BE, -0.114R (2x -0.221), PF 0.786 / V 10443 tr, 47.4%/54.4% win/BE, -0.131R (2x -0.273), PF 0.754
+- by fast-bear: 0: D 34517 tr, 47.9%/52.8% win/BE, -0.093R (2x -0.219), PF 0.824 / V 73347 tr, 46.8%/54.3% win/BE, -0.144R (2x -0.297), PF 0.738 || 1: D 9330 tr, 46.4%/52.7% win/BE, -0.119R (2x -0.218), PF 0.776 / V 4858 tr, 48.0%/54.0% win/BE, -0.111R (2x -0.229), PF 0.785
+- pass items: ok D: n>=30 (or 20 days), NO D: mean>0, b5>0, NO D: PF>=1.2, NO D: 2x>0, ok D: beats rand+shift, ok V: n>=30 (or 20 days), NO V: mean>0, NO V: 2x>0, NO V: PF>=1.1, NO V: ex best 3 coins+10 days>0, ok V: beats rand, NO V: >=3 years positive (years with 10+ trades) => no pass
+- demo 100,000 (final %, max DD %, taken/skipped): P 1.0% 1x: -100.0% [-100,-100] dd -100.0 (122052/0); P 1.0% 2x: -100.0% [-100,-100] dd -100.0 (125038/0); L 1.0% 1x: -100.0% [-100,-100] dd -100.0 (20867/101185); L 1.0% 2x: -100.0% [-100,-100] dd -100.0 (18021/107017); P 0.25% 1x: -100.0% [-100,-100] dd -100.0 (122052/0); P 0.25% 2x: -100.0% [-100,-100] dd -100.0 (125038/0); L 0.25% 1x: -100.0% [-100,-100] dd -100.0 (44008/78044); L 0.25% 2x: -100.0% [-100,-100] dd -100.0 (36180/88858)

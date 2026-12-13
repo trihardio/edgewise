@@ -1,0 +1,8 @@
+./.venv/lib/python3.13/site-packages/numpy/lib/_nanfunctions_impl.py:1998: RuntimeWarning: Degrees of freedom <= 0 for slice.
+  var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+split  design  validation
+ver                      
+V13     15146       26815
+V14     17651       32349
+V15     15448       27298
+V16     14679       26745

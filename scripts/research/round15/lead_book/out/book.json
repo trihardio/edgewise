@@ -1,0 +1,117 @@
+{
+ "window": [
+  "2024-07-01",
+  "2026-10-31"
+ ],
+ "risk": {
+  "LDS": 0.01,
+  "DNS": 0.0025,
+  "V36": 0.0025
+ },
+ "uncapped": {
+  "r1": {
+   "total_pct": 105.2,
+   "maxdd_pct": -10.5
+  },
+  "r2": {
+   "total_pct": 63.1,
+   "maxdd_pct": -14.4
+  }
+ },
+ "capped_orders": {
+  "total_pct_min_med_max": [
+   30.6,
+   45.2,
+   53.8
+  ],
+  "taken_of": [
+   308,
+   468
+  ]
+ },
+ "1x": {
+  "total_pct": 45.4,
+  "maxdd_pct": -8.7,
+  "mc": {
+   "total_pct_5_50_95": [
+    7.3,
+    45.2,
+    95.8
+   ],
+   "maxdd_pct_5_50_95": [
+    -18.1,
+    -9.7,
+    -5.6
+   ],
+   "p_loss": 0.021
+  },
+  "parts": {
+   "DNS": {
+    "trades": 97,
+    "mean_r": 0.806,
+    "total_pct": 21.0,
+    "maxdd_pct": -4.3
+   },
+   "LDS": {
+    "trades": 121,
+    "mean_r": 0.135,
+    "total_pct": 17.0,
+    "maxdd_pct": -8.3
+   },
+   "V36": {
+    "trades": 90,
+    "mean_r": 0.118,
+    "total_pct": 2.7,
+    "maxdd_pct": -0.8
+   }
+  },
+  "years": {
+   "2024": 1.9,
+   "2025": 15.3,
+   "2026": 23.7
+  }
+ },
+ "2x": {
+  "total_pct": 26.2,
+  "maxdd_pct": -10.6,
+  "mc": {
+   "total_pct_5_50_95": [
+    -7.1,
+    26.1,
+    70.6
+   ],
+   "maxdd_pct_5_50_95": [
+    -22.8,
+    -12.0,
+    -6.7
+   ],
+   "p_loss": 0.105
+  },
+  "parts": {
+   "DNS": {
+    "trades": 97,
+    "mean_r": 0.564,
+    "total_pct": 14.1,
+    "maxdd_pct": -5.6
+   },
+   "LDS": {
+    "trades": 121,
+    "mean_r": 0.067,
+    "total_pct": 7.7,
+    "maxdd_pct": -10.0
+   },
+   "V36": {
+    "trades": 90,
+    "mean_r": 0.118,
+    "total_pct": 2.7,
+    "maxdd_pct": -0.8
+   }
+  },
+  "years": {
+   "2024": 0.5,
+   "2025": 9.4,
+   "2026": 14.8
+  }
+ },
+ "trades": 308
+}

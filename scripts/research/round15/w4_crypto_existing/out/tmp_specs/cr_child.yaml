@@ -1,0 +1,134 @@
+name: Crypto Crash Rebound v2
+summary: Binance coins on the daily chart, long only. Buy after a day that closes
+  more than 2 standard deviations under its 20-day average, more than 20% below its
+  close a week earlier and not at the very low of the day, with at least 3 of 5 confluences
+  (volume, BTC flush, RSI, BTC uptrend, lower wick). Stop 0.5 ATR under the day's
+  low; exit on a close back at the 20-day average or after 20 days.
+spec_note: '[[Crypto Crash Rebound]]'
+status: retired
+kind: swing
+market: crypto
+crypto_tier: alts
+symbols:
+- BINANCE:BTCUSDT
+- BINANCE:ETHUSDT
+- BINANCE:SOLUSDT
+coin_ranks:
+- to: 40
+  result: supported
+  trades: 49
+  win_pct: 59.2
+  breakeven_pct: 45.4
+  avg_r: 0.153
+  avg_r_without_best_3: 0.006
+  period: 2025-26
+- to: 100
+  result: supported
+  trades: 87
+  win_pct: 43.7
+  breakeven_pct: 42.1
+  avg_r: 0.024
+  avg_r_without_best_3: -0.063
+  period: 2025-26
+- to: 200
+  result: failed
+  trades: 170
+  win_pct: 42.4
+  breakeven_pct: 46.6
+  avg_r: -0.058
+  avg_r_without_best_3: -0.107
+  period: 2025-26
+- to: null
+  result: unknown
+  trades: 552
+  win_pct: 42.2
+  breakeven_pct: 41.9
+  avg_r: 0.005
+  avg_r_without_best_3: -0.022
+  period: 2025-26
+timeframe: 1d
+start: 2018-01-01
+end: null
+indicators:
+  mid: sma(close, 20)
+  close_loc: (close - low) / (high - low)
+long:
+  rules:
+  - zscore(close, 20) < -2.0
+  - close_loc > 0.4
+  - roc(close, 7) < -20
+  - btc('close <= sma(close, 200) or sma(close, 50) <= sma(close, 200)')
+  confluences:
+    min_score: 3
+    items:
+    - name: Selling volume (RVOL 20 > 1.5)
+      when: rvol(20) > 1.5
+      weight: 1
+    - name: BTC flush (BTC down 8% in a week)
+      when: btc('roc(close, 7) < -8')
+      weight: 1
+    - name: RSI 14 below 30
+      when: rsi(close, 14) < 30
+      weight: 1
+    - name: BTC above its 200-day average
+      when: btc('close > sma(close, 200)')
+      weight: 1
+    - name: Lower wick (40% of the range)
+      when: (min(open, close) - low) > 0.4 * (high - low)
+      weight: 1
+short: null
+exit:
+  stop:
+    type: expr
+    value: close - low + 0.5 * atr(14)
+  target:
+    type: none
+  exit_when: close >= mid
+  time_stop_bars: 20
+  manage:
+    partials:
+    - at_r: 1.5
+      pct: 30
+    lock:
+    - at_r: 1.5
+      to_r: 0.25
+    - at_r: 3
+      to_r: 1.5
+risk:
+  initial_equity: 10000
+  risk_per_trade_pct: 1.0
+  max_position_pct: 20
+costs: market
+explain:
+- concept: zscore
+  role: rule
+  text: The close is more than 2 standard deviations below its 20-day average.
+- concept: null
+  role: rule
+  text: The close is more than 20% below the close 7 days earlier, and in the upper
+    60% of the day's range (not at the low).
+- concept: relative-volume
+  role: confluence
+  text: Volume above 1.5 times its 20-day average. One of five confluences; at least
+    3 must hold.
+- concept: null
+  role: confluence
+  text: BTC is down more than 8% over the same week (a market-wide flush, not one
+    coin's bad news).
+- concept: rsi
+  role: confluence
+  text: RSI(14) below 30.
+- concept: null
+  role: confluence
+  text: BTC closes above its 200-day average (the flush happens inside a bull market).
+- concept: null
+  role: confluence
+  text: 'The lower wick is at least 40% of the day''s range: buyers took the low back.'
+- concept: ma-trend
+  role: exit
+  text: Exits at the next open once a day closes at or above the 20-day average, or
+    after 20 days. Stop 0.5 ATR(14) under the signal day's low.
+- concept: null
+  role: exit
+  text: 'Managed exits: 30% is closed at 1.5R. SL+ moves the stop to +0.25R after
+    1.5R, and to +1.5R after 3R.'

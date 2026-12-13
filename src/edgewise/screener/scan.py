@@ -5,8 +5,12 @@
     get(job_id), latest(...)    the job file: progress while running, rows when done
 
 Markets and bars (closed bars only; a bar still forming is dropped):
-- idx: every IDX stock in the Brief's daily panel trading at least IDX_MIN_VALUE a day (swing); the IDX_INTRADAY_TOP
-  most traded on 1h bars (intraday).
+- idx: every IDX stock in the Brief's daily panel that traded on any of the last IDX_TRADED sessions, on daily bars
+  (swing) and on 1h bars (intraday) (Rassam, 2026-12-13: "all ihsg stocks", about 840 of 983). A stock with no trade
+  on its last bar is skipped: the panel fills a missed day with a flat zero-volume bar, and an hourly series that ends
+  before the others is halted or late. The relative-strength benchmark stays the median of stocks trading at least
+  IDX_LIQUID a day, as config/screener.yaml describes it. Every row whose entry fired is kept past MAX_ROWS, so the
+  IDX forward bot sees all of them.
 - us: the S&P 500, the Nasdaq-100 + the US watchlist on daily bars (swing); the US_INTRADAY_TOP most traded on 1h bars (intraday).
 - crypto: every coin USDT perpetual on Binance and Bybit together ("all", the default; or one of them) that traded
   today, from the exchanges' live lists. A coin on both is checked once, on one venue's candles (crypto.merge), on each
@@ -16,7 +20,7 @@ Kinds: intraday = strategies labelled intraday (lower timeframes, short holds); 
 
 A symbol is listed when MOST of a strategy's conditions hold on the last closed bar: at least MIN_SHARE of its entry
 rules and confluences together (Rassam, 2026-11-28: "dont have to align with all of the confluences, just most of
-them"). `fired` marks the rows where the strategy's full entry is true; the others show what is missing. Each row
+them"); crypto at CRYPTO_MIN_SHARE (60% since 2026-12-13), its event rules only when they fire. `fired` marks the rows where the strategy's full entry is true; the others show what is missing. Each row
 carries the strategy's own stop and target, the six chart checks of the Screener hunt, and a trade grade and risk level
 (tradegrade.py). Crypto rows follow the R:R rule in tradegrade.crypto_rr: under 1R never listed, under 2R (or a
 near-miss swing under 3R) capped at D; a trailing exit is judged by its backtest hit rates at 1R, 2R and 3R. Paper only: nothing here places an order.
@@ -61,19 +65,23 @@ ROOT = Path(__file__).resolve().parents[3]
 JOBS = CACHE / "scans"
 MARKETS, KINDS, VENUES = ("idx", "us", "crypto"), ("intraday", "swing"), ("all", "binance", "bybit")
 MIN_SHARE = 0.7            # "most" of a strategy's conditions
+CRYPTO_MIN_SHARE = 0.6     # crypto: 60% (Rassam, 2026-12-13: the 70% list was empty on most days)
+# event rules: a near miss (a coin that is not a new listing, no delisting notice) can never fire, so list them fired only
+EVENT_RULES = {"strategies/crypto-listing-decay-short.yaml", "strategies/crypto-delisting-notice-short.yaml"}
 MAX_ROWS, PER_SYMBOL = 60, 2
-IDX_MIN_VALUE = 1e9        # Rp a day (median of 20 sessions): below this a stock is not tradeable in size
-IDX_INTRADAY_TOP, US_INTRADAY_TOP = 60, 80
+IDX_TRADED = 20            # sessions: a stock that traded on any of them is scanned (every IHSG stock, 2026-12-13)
+IDX_LIQUID = 1e9           # Rp a day (median of 20 sessions): the relative-strength benchmark's stocks
+US_INTRADAY_TOP = 80
 BARS = 499                 # candles per crypto request (Binance weight 2 under 500)
 TF_SECONDS = {"5m": 300, "15m": 900, "30m": 1800, "1h": 3600, "2h": 7200, "4h": 14_400, "1d": 86_400}
 BYBIT_TF = {"5m": "5", "15m": "15", "30m": "30", "1h": "60", "2h": "120", "4h": "240", "1d": "D"}
 # what the point-in-time perp test found for the watch-only strategies used on 2026-11-29 (D-119)
 # Why the watch-only list is watch only, by kind (it is a different set of retired strategies for each).
 WATCH_EVIDENCE = {
-    "intraday": "On perp data from 2020 to 2024, with basic exits, the three used on 29 Nov 2026 (Capitulation Reversal, "
-                "Silver Bullet v2 and Sweep CISD POI) each lost 0.12R to 0.20R a trade after costs.",
-    "swing": "In crypto round 6 (4 Dec 2026, D-150) no version of about 351,000 passed its 2024-07 to 2026-11 holdout, "
-             "and Crash Rebound v2 grades F on all Binance perps.",
+    "intraday": "ICT Sweep CISD POI v2 on perp data 2020 to Oct 2026 (round 15, 122,052 trades) lost 0.10R a trade in "
+                "2020-22 and 0.14R in 2023-26 after costs; no regime, hour or volatility gate turned it positive.",
+    "swing": "Round 15 (13 Dec 2026): Crash Rebound v2 made +0.405R a trade on 2022-26 daily bars, but ten market-wide "
+             "crash days carry all of it; Donchian and Squeeze made +0.01R to +0.12R. None passes the paper-route rule.",
 }
 STALE_RUN = 900            # a job file not written for this long while "running" is reported as stopped (awake time)
 SLEPT = 60                 # a scan the Mac slept through for longer than this read out-of-date bars: it runs again
@@ -136,7 +144,8 @@ def tested_tickers(universe: str) -> set[str]:
 def strategies(market: str, kind: str, grades: list[dict[str, Any]] | None = None,
                retired: bool = False) -> list[dict[str, Any]]:
     """Live strategies of this market and kind with their backtest grade (None when untested). `retired`: instead the
-    rejected ones graded D or better, the best-scoring version of each (for the watch-only list)."""
+    rejected ones graded D or better (or, when none is, all of them), the best-scoring version of each (for the
+    watch-only list)."""
     from edgewise.backtest import grade as gr
     from edgewise.screener import hunt
     from edgewise.strategies.spec import load_spec, trade_kind
@@ -157,7 +166,10 @@ def strategies(market: str, kind: str, grades: list[dict[str, Any]] | None = Non
                     "job": job if len(job) == 12 and all(c in "0123456789abcdef" for c in job) else None})
     if retired:
         best_of: dict[str, dict[str, Any]] = {}
-        for s in sorted((s for s in out if s["grade"] in tuple("ABCD")), key=lambda s: -(s["score"] or 0)):
+        # none graded D or better (crypto intraday since round 6): the best of the rest, F included, still watch only
+        # (Rassam, 2026-12-13: "Show it, labelled F")
+        keep = [s for s in out if s["grade"] in tuple("ABCD")] or out
+        for s in sorted(keep, key=lambda s: -(s["score"] or 0)):
             best_of.setdefault(re.sub(r"-v\d+$", "", Path(s["spec"]).stem), s)
         out = list(best_of.values())
     return sorted(out, key=lambda s: ("ABCDF".index(s["grade"]) if s["grade"] in tuple("ABCDF") else 9, s["name"]))
@@ -232,10 +244,10 @@ def eta(trades: list[dict[str, Any]], rr: float | None, tf: str, market: str) ->
         | {"unit": "days"}
 
 
-def evaluate(spec: Any, df: pd.DataFrame, sides: tuple[str, ...]) -> list[dict[str, Any]]:
+def evaluate(spec: Any, df: pd.DataFrame, sides: tuple[str, ...], min_share: float = MIN_SHARE) -> list[dict[str, Any]]:
     """For each side the strategy trades: the share of its conditions (entry rules + confluences) that hold on the last
     bar, what is missing, whether the full entry fired, and the plan from its own stop and target. Only sides with
-    at least MIN_SHARE of their conditions met and a usable stop are returned."""
+    at least `min_share` of their conditions met and a usable stop are returned."""
     from edgewise.screener.hunt import idx_tick
     from edgewise.strategies.spec import build_signals, manage_text, target_distance
     from edgewise.ta import indicators as ind
@@ -257,7 +269,7 @@ def evaluate(spec: Any, df: pd.DataFrame, sides: tuple[str, ...]) -> list[dict[s
         met = sum(ok for _, ok in conds)
         share = met / len(conds)
         dist = float(sig["stop_dist" if side == "long" else "stop_dist_short"].iloc[-1])
-        if share < MIN_SHARE or not (math.isfinite(dist) and dist > 0 and close > 0):
+        if share < min_share or not (math.isfinite(dist) and dist > 0 and close > 0) or (side == "long" and dist >= close):
             continue
         sgn = 1 if side == "long" else -1
         tdist = target_distance(spec.exit.get("target", {}), dist, close, atr if math.isfinite(atr) else None)
@@ -329,8 +341,9 @@ def coin_plans(uni: list[dict[str, Any]], bars: dict[tuple[str, str], pd.DataFra
     return out, note
 
 
-def rank(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    """Best trade first: trade grade, then fired before near-misses, then score; at most PER_SYMBOL rows a symbol."""
+def rank(rows: list[dict[str, Any]], all_fired: bool = False) -> list[dict[str, Any]]:
+    """Best trade first: trade grade, then fired before near-misses, then score; at most PER_SYMBOL rows a symbol.
+    `all_fired`: rows whose entry fired are kept past MAX_ROWS too, after the others (IDX: the bot takes every one)."""
     rows = sorted(rows, key=lambda r: ("ABCDF".index(r["grade"]), not r["fired"], -r["score"], -r["share"]))
     seen: dict[str, int] = {}
     out = []
@@ -338,7 +351,7 @@ def rank(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
         if seen.get(r["symbol"], 0) < PER_SYMBOL:
             seen[r["symbol"]] = seen.get(r["symbol"], 0) + 1
             out.append(r)
-    return out[:MAX_ROWS]
+    return out[:MAX_ROWS] + ([r for r in out[MAX_ROWS:] if r["fired"]] if all_fired else [])
 
 
 # ── bars ─────────────────────────────────────────────────────
@@ -443,18 +456,16 @@ def _universe(market: str, kind: str, venue: str, tfs: list[str], now: float, er
         from edgewise.brief import build, picks
         ctx = build.Context.load()
         i = ctx.row(ctx.last_date())
-        value = ctx.f["value20"].iloc[i].dropna()
-        value = value[value >= IDX_MIN_VALUE].sort_values(ascending=False)
-        if kind == "intraday":
-            value = value.head(IDX_INTRADAY_TOP)
+        traded = (ctx.p["raw_volume"].iloc[max(0, i - IDX_TRADED + 1):i + 1].fillna(0) > 0).any()
+        value = ctx.f["value20"].iloc[i].reindex(traded.index).fillna(0)[traded].sort_values(ascending=False)
         uni = [{"symbol": f"IDX:{t}", "name": ctx.names.get(t, ""), "value": float(v)} for t, v in value.items()]
         for u in uni:  # intraday too: _pump_flags reads daily bars
             bars[(u["symbol"], "1d")] = picks._frame(ctx, i, u["symbol"][4:], "1d")
+        every = f"every IDX stock that traded in the last {IDX_TRADED} sessions ({len(uni)})"
         if kind == "swing":
-            return uni, bars, (f"IDX stocks trading at least Rp {IDX_MIN_VALUE / 1e9:g} bn a day, daily bars to "
-                               f"{ctx.dates[i].date()}")
+            return uni, bars, f"{every}, daily bars to {ctx.dates[i].date()}"
         _stock_hourly(uni, tfs, now, bars, errors)
-        return uni, bars, f"the {len(uni)} most traded IDX stocks on hourly bars"
+        return uni, bars, f"{every}, on hourly bars"
 
     from edgewise.backtest.batch import universe_rows
     from edgewise.screener import stocks
@@ -564,13 +575,17 @@ def scan(market: str, kind: str, venue: str = "all", progress: Any = None, now: 
     now = now or time.time()
     errors: list[str] = []
     strats = strategies(market, kind)
-    watch_only = market == "crypto" and not strats  # Rassam, 2026-11-29: crypto intraday must screen every coin
-    if watch_only:
-        strats = strategies(market, kind, retired=True)
-        watch_only = bool(strats)
+    share_min = CRYPTO_MIN_SHARE if market == "crypto" else MIN_SHARE
+    # Crypto screens every coin (Rassam, 2026-11-29) and must not come back empty (2026-12-13: "i dont want the
+    # screener to filter so much coins that it doesnt detect any at all"): the best retired strategies always run
+    # beside the live ones, whose event rules (new listings, delisting notices) fire only a few days a month. Their
+    # rows are watch only: capped at D, never an alert, never taken by the bot.
+    watch = [s | {"watch": True} for s in strategies(market, kind, retired=True)] if market == "crypto" else []
+    watch_only = bool(watch) and not strats
+    strats = strats + watch
     base = {"watch_only": watch_only, "watch_why": f"{empty_note(market, kind)} {WATCH_EVIDENCE[kind]}" if watch_only else None, "market": market, "kind": kind, "venue": venue if market == "crypto" else None,
-            "as_of": datetime.fromtimestamp(now, UTC).isoformat(timespec="seconds"), "min_share": MIN_SHARE,
-            "strategies": [{k: s[k] for k in ("spec", "name", "tf", "grade")} for s in strats]}
+            "as_of": datetime.fromtimestamp(now, UTC).isoformat(timespec="seconds"), "min_share": share_min,
+            "strategies": [{k: s[k] for k in ("spec", "name", "tf", "grade")} | {"watch": bool(s.get("watch"))} for s in strats]}
     if not strats and market != "crypto":  # crypto still makes its limit plans for every coin
         return base | {"rows": [], "scanned": 0, "universe": 0, "what": "", "errors": [], "note": empty_note(market, kind)}
     tfs = sorted({s["tf"] for s in strats} | ({limits.PLAN_TF[kind]} if market == "crypto" else set()))
@@ -579,7 +594,11 @@ def scan(market: str, kind: str, venue: str = "all", progress: Any = None, now: 
     uni, bars, what = _universe(market, kind, venue, tfs, now, errors, progress)
     sides = ("long",) if market == "idx" else ("long", "short")  # IDX retail cannot short
     cfg = hunt.config()
-    bench = {tf: _bench(bars, tf) for tf in tfs}
+    liquid = {u["symbol"] for u in uni if u["value"] >= IDX_LIQUID} if market == "idx" else None
+    bench = {tf: _bench({k: d for k, d in bars.items() if liquid is None or k[0] in liquid}, tf) for tf in tfs}
+    newest = {tf: max((d.index[-1] for (_, t), d in bars.items() if t == tf and d is not None and len(d)), default=None)
+              for tf in tfs} if market == "idx" else {}
+    quiet: set[str] = set()  # IDX stocks with no trade on their last bar
     ranked = volume_ranks(uni, bars) if market == "crypto" else None
     only: dict[str, set[str]] = {}
     for s in strats:
@@ -594,6 +613,9 @@ def scan(market: str, kind: str, venue: str = "all", progress: Any = None, now: 
     from edgewise.backtest.timing import backed_level
     jobs = {s["spec"]: ((batch.get_trades(s["job"]) or {}).get("trades") or []) if s["job"] else [] for s in strats}
     backed = {spec: backed_level(tr) for spec, tr in jobs.items()} if market == "crypto" else {}
+    # crypto: a stop wider than the widest its strategy's backtest took is outside what was tested (D-194)
+    widest = {spec: max((abs(x["entry"] - x["stop"]) / x["entry"] for x in tr if x.get("stop") and x.get("entry")), default=None)
+              for spec, tr in jobs.items()} if market == "crypto" else {}
     rows: list[dict[str, Any]] = []
     for n, u in enumerate(uni):
         if progress and n % 10 == 0:
@@ -603,14 +625,23 @@ def scan(market: str, kind: str, venue: str = "all", progress: Any = None, now: 
             # min_bars: a strategy on young coins (listing age) says how few bars it can read; 60 otherwise
             if df is None or len(df) < (s.get("min_bars") or 60) or (s["spec"] in only and u["symbol"].split(":")[-1] not in only[s["spec"]]):
                 continue
+            # daily: the panel's flat filler bar; hourly: no volume test, Yahoo's 09:00 bar always reads 0
+            if market == "idx" and (df["volume"].iloc[-1] <= 0 if s["tf"] == "1d" else df.index[-1] < newest[s["tf"]]):
+                quiet.add(u["symbol"])
+                continue
             df.attrs["ppy"] = 242 if market == "idx" and s["tf"] == "1d" else 365 * 86_400 / TF_SECONDS.get(s["tf"], 86_400)
             try:
-                found = evaluate(s["parsed"], df, sides)
+                found = evaluate(s["parsed"], df, sides, share_min)
             except Exception as e:  # noqa: BLE001 - one strategy that cannot run on one symbol is reported, not fatal
                 if len(errors) < 40:
                     errors.append(f"{u['symbol']} {s['name']}: {type(e).__name__}: {str(e)[:90]}")
                 continue
             for c in found:
+                if s["spec"] in EVENT_RULES and not c["fired"]:
+                    continue
+                far = widest.get(s["spec"])
+                if far is not None and abs(c["plan"]["entry"] - c["plan"]["stop"]) / c["plan"]["entry"] > far + 1e-9:
+                    continue
                 try:
                     conf = hunt.confirmations(df, c["side"], cfg, bench[s["tf"]])
                 except Exception:  # noqa: BLE001 - too few bars for a chart check: no chart points
@@ -626,7 +657,7 @@ def scan(market: str, kind: str, venue: str = "all", progress: Any = None, now: 
                         g["grade"] = "D"
                     if why:
                         g["why"].append(why)
-                if watch_only and "ABCDF".index(g["grade"]) < 3:
+                if s.get("watch") and "ABCDF".index(g["grade"]) < 3:
                     g["grade"] = "D"
                     g["why"].append("capped at D: its strategy failed testing and was retired, so watch only")
                 size = size_test(s.get("coin_ranks"), u["symbol"], ranked) if market == "crypto" else None
@@ -637,13 +668,14 @@ def scan(market: str, kind: str, venue: str = "all", progress: Any = None, now: 
                                     f"averaged {size['avg_r']:+.2f}R in the {size['period']} test")
                 if market == "crypto":
                     try:
-                        plan["limit"] = limits.beside(u["symbol"], df, c["side"], plan, _ends(df, s["tf"]), s["name"], watch_only)
+                        plan["limit"] = limits.beside(u["symbol"], df, c["side"], plan, _ends(df, s["tf"]), s["name"],
+                                                      bool(s.get("watch")))
                     except Exception as e:  # noqa: BLE001 - the setup stands without its limit plan
                         plan["limit"] = None
                         if len(errors) < 40:
                             errors.append(f"{u['symbol']} limit plan: {type(e).__name__}: {str(e)[:90]}")
                 rows.append({"symbol": u["symbol"], "name": u["name"], "venues": u.get("venues"),
-                             "watch_only": watch_only, "size_test": size, "side": c["side"], "strategy": s["name"],
+                             "watch_only": bool(s.get("watch")), "size_test": size, "side": c["side"], "strategy": s["name"],
                              "spec": s["spec"], "strategy_grade": s["grade"], "tf": s["tf"], "fired": c["fired"],
                              "share": c["share"], "met": c["met"], "total": c["total"], "missing": c["missing"],
                              "plan": plan, "hold": hold_text(s["parsed"], market, s["tf"]), "flags": conf["flags"],
@@ -653,8 +685,10 @@ def scan(market: str, kind: str, venue: str = "all", progress: Any = None, now: 
     coins, coins_note = coin_plans(uni, bars, kind, cfg, pumped, errors, progress) if market == "crypto" else (None, None)
     if progress:
         progress(len(uni), len(uni), "ranking")
-    ranked = rank(rows)
+    ranked = rank(rows, all_fired=market == "idx")
     scanned = len({s for s, t in bars if t in tfs})  # not the daily bars loaded only for the IDX pump rule
+    if quiet:
+        what += f"; {len(quiet)} skipped: no trade on their last bar"
     base |= {"coins": coins, "coins_note": coins_note}
     if not strats:
         return base | {"rows": [], "matches": 0, "scanned": scanned, "universe": len(uni), "what": what,
@@ -662,10 +696,13 @@ def scan(market: str, kind: str, venue: str = "all", progress: Any = None, now: 
     return base | {"rows": ranked, "matches": len(rows), "scanned": scanned, "universe": len(uni),
                    "what": what, "errors": errors[:40],
                    "note": (f"Watch only, no tested edge: no crypto {kind} strategy is live, so {scanned} of {len(uni)} coins were "
-                            f"checked against the {len(strats)} best retired ones. " if watch_only else "") +
-                           (f"{len(rows)} setups meet at least {MIN_SHARE:.0%} of a strategy's conditions"
+                            f"checked against the {len(strats)} best retired ones. " if watch_only else
+                            f"{len(watch)} retired {'strategy runs' if len(watch) == 1 else 'strategies run'} beside the live ones, "
+                            "watch only (capped at D, no alerts). "
+                            if watch else "") +
+                           (f"{len(rows)} setups meet at least {share_min:.0%} of a strategy's conditions"
                             f"{'' if len(rows) <= len(ranked) else f'; the best {len(ranked)} are shown'}."
-                            if rows else f"No symbol meets {MIN_SHARE:.0%} of any {kind} strategy's conditions now.")}
+                            if rows else f"No symbol meets {share_min:.0%} of any {kind} strategy's conditions now.")}
 
 
 # ── jobs (own process) ───────────────────────────────────────

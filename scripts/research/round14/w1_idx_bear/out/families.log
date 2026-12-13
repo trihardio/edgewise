@@ -1,0 +1,13 @@
+loaded 838 stocks in 2s
+CAP-B25-H10 design 220 -0.3731 valid 360 -0.1575 False 6s
+CAP-B25-H20 design 172 -0.5392 valid 274 -0.2294 False 11s
+CAP-B30-H10 design 340 -0.1737 valid 620 -0.1821 False 18s
+CAP-B30-H20 design 265 -0.2293 valid 489 -0.2098 False 25s
+THR-H20 design 80 -0.259 valid 80 0.0749 False 27s
+THR-H40 design 68 -0.0129 valid 80 0.1147 False 28s
+FX-T1-H10 design 204 -0.2217 valid 260 -0.1756 False 35s
+FX-T1-H20 design 147 -0.1314 valid 201 -0.1301 False 43s
+FX-T2-H10 design 159 -0.0622 valid 209 -0.197 False 50s
+FX-T2-H20 design 114 -0.0494 valid 169 -0.3554 False 57s
+DIV-Y design 159 -0.0292 valid 308 -0.0595 False 59s
+DIV-YB design 26 -0.1962 valid 205 -0.0232 False 61s

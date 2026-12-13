@@ -1,0 +1,17 @@
+coin,tenor,leg,n,ratio_med,ivgap_med
+BTC,7,C-short,104,0.982,0.561
+BTC,7,C-wing,75,1.083,1.203
+BTC,7,P-short,98,1.023,0.656
+BTC,7,P-wing,65,1.217,1.686
+BTC,28,C-short,15,1.057,2.064
+BTC,28,C-wing,10,1.189,1.515
+BTC,28,P-short,16,0.996,-0.319
+BTC,28,P-wing,11,0.933,-1.213
+ETH,7,C-short,75,0.992,0.745
+ETH,7,C-wing,57,1.122,2.101
+ETH,7,P-short,75,1.123,2.238
+ETH,7,P-wing,45,1.133,0.446
+ETH,28,C-short,8,1.053,1.289
+ETH,28,C-wing,6,0.776,-2.792
+ETH,28,P-short,14,1.022,-0.004
+ETH,28,P-wing,4,0.962,-1.943

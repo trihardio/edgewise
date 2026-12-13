@@ -1,0 +1,3 @@
+rule trades 2448, errors 0, 20s
+n1-40 pass 37s
+n1-80 pass 62s

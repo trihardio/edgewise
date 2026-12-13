@@ -23,6 +23,7 @@ import dataclasses
 import json
 import math
 import os
+import random
 import re
 import statistics
 import subprocess
@@ -65,6 +66,7 @@ MAX_SYMBOLS, MAX_WORKERS = 60, 4
 # two pools of MAX_WORKERS Yahoo requests.
 DETACH, PROGRESS_SECONDS, STARTUP_SECONDS = True, 2.0, 120
 MIN_BARS = 200               # fewer bars cannot hold warm-up plus a 70/30 split
+ORDERS = 50                  # demo account: seeded orders of same-time entries, the median run is shown (round 14.5)
 RANK_MIN_TRADES = 3          # best/worst lists skip stocks with fewer OOS trades: one lucky trade is not a ranking
 # Per market: the default universe file, the symbol form, the exchange clock and the account. `close` is the local time
 # after which today's daily bar counts as closed (IDX post-closing ends 16:15 Jakarta; US closes 16:00, +30 min margin).
@@ -448,7 +450,10 @@ def demo_account(trades: list[dict[str, Any]], equity0: float, lot: int, market:
     (open positions cannot cost more than the balance). Each position is sized on the realized balance at its entry,
     rounded down to whole lots, and earns the trade's own net % (fees and slippage in). A trade that does not fit is
     skipped. Not modelled: the daily-loss stop and the same-cluster limit; the 15% drawdown halt is reported, not
-    applied. Same-time entries go in symbol order. None when no trade carries its stop (jobs saved before this)."""
+    applied. Which of several same-time entries gets the room changes the result a lot (round 14.5: one IDX book read
+    +190% in symbol order, +117% at the median of 50 orders), so the account runs ORDERS seeded orders of same-time
+    entries and returns the median run, with the 5th and 95th percentile return and drawdown beside it. None when no
+    trade carries its stop (jobs saved before this)."""
     risk = risk if risk is not None else yaml.safe_load((ROOT / "config" / "risk.yaml").read_text(encoding="utf-8"))
     acct, pos = risk.get("account", {}), risk.get("position", {})
     risk_frac = float(acct.get("risk_per_trade_pct", 1.0)) / 100
@@ -463,7 +468,23 @@ def demo_account(trades: list[dict[str, Any]], equity0: float, lot: int, market:
     ts = [t for t in trades if t.get("stop") is not None and t["entry"] != t["stop"]]  # crypto trades both sides
     if not ts:
         return None
-    ts.sort(key=lambda t: (t["entry_time"], t["symbol"]))
+    ts.sort(key=lambda t: (t["entry_time"], t["exit_time"], t["pct"], t["entry"], t["stop"]))  # never by name
+    runs = []
+    for seed in range(ORDERS):
+        rng = random.Random(seed)
+        runs.append(_walk(sorted(ts, key=lambda t: (t["entry_time"], rng.random())), equity0, lot, market, risk_frac,
+                          max_open, halt, max_pos, bucket))
+    runs.sort(key=lambda r: r["return_pct"])
+    out = runs[len(runs) // 2]
+    rets, dds = [r["return_pct"] for r in runs], [r["max_drawdown_pct"] for r in runs]
+    return out | {"orders": ORDERS, "return_p5": _num(float(np.percentile(rets, 5)), 2),
+                  "return_p95": _num(float(np.percentile(rets, 95)), 2),
+                  "drawdown_p5": _num(float(np.percentile(dds, 5)), 1), "drawdown_p95": _num(float(np.percentile(dds, 95)), 1)}
+
+
+def _walk(ts: list[dict[str, Any]], equity0: float, lot: int, market: str, risk_frac: float, max_open: float,
+          halt: Any, max_pos: float, bucket: float) -> dict[str, Any]:
+    """One account through `ts` in the order given (see demo_account)."""
     balance, peak, max_dd, halt_at = equity0, equity0, 0.0, None
     open_: list[dict[str, Any]] = []
     curve: list[dict[str, float]] = []

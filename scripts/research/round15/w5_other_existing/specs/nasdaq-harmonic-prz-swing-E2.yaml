@@ -1,0 +1,65 @@
+name: NASDAQ Harmonic PRZ Swing
+summary: Nasdaq stocks, daily, long only, aiming for +12%. Buy when a bar trades into
+  a bullish harmonic completion zone and closes in the upper half of its range, above
+  the 200-day average. 2 ATR stop; take profit +12%; 60-session cap.
+spec_note: '[[NASDAQ Harmonic PRZ Swing]]'
+status: spec
+market: us
+symbols:
+- NASDAQ:AAPL
+- NASDAQ:MSFT
+- NASDAQ:NVDA
+- NASDAQ:AMZN
+- NASDAQ:GOOGL
+timeframe: 1d
+start: 2018-01-01
+end: null
+indicators:
+  ma200: sma(close, 200)
+  close_loc: (close - low) / (high - low)
+long:
+  rules:
+  - harmonic_zone('bull', 5)
+  - close_loc > 0.5
+  - close > ma200
+  confluences:
+    min_score: 0
+    items:
+    - name: RSI 14 under 40
+      when: rsi(close, 14) < 40
+      weight: 1
+short: null
+exit:
+  stop:
+    type: atr
+    length: 14
+    mult: 3.0
+  target:
+    type: percent
+    value: 12
+  time_stop_bars: 60
+risk:
+  initial_equity: 10000
+  risk_per_trade_pct: 1.0
+  max_position_pct: 20
+costs: market
+explain:
+- concept: ma-trend
+  role: filter
+  text: The close is above the 200-day average.
+- concept: harmonic
+  role: rule
+  text: A bar trades into the completion zone (PRZ) of a bullish harmonic pattern
+    that the last four confirmed swings (5 bars each side) still allow, and closes
+    at or above the bottom of that zone.
+- concept: null
+  role: rule
+  text: The close sits in the upper half of the bar's own range ((close - low) / (high
+    - low) above 0.5).
+- concept: rsi
+  role: confluence
+  text: RSI(14) is under 40. Adds 1 point; min_score is 0, so it does not gate.
+- concept: null
+  role: exit
+  text: Stop 2 ATR(14) below the entry, target 12% above it. Closed after 60 sessions
+    if neither is hit. Long only.

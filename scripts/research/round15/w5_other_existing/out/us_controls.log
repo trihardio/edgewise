@@ -1,0 +1,13 @@
+design {"real": {"U": {"n": 221, "mean_r": 0.207}, "E2": {"n": 220, "mean_r": 0.377}, "E4": {"n": 210, "mean_r": 0.951}}, "uplift_real": {"E2": 0.17, "E4": 0.743}, "a": {"U_mean_r": 0.297, "E2_mean_r": 0.485, "E4_mean_r": 0.891, "E2_uplift_mean": 0.188, "E2_uplift_p5_p95": [-0.091, 0.444], "E2_share_seeds_uplift_ge_real": 0.575, "E2_share_seeds_mean_ge_real": 0.625, "E4_uplift_mean": 0.594, "E4_uplift_p5_p95": [-0.014, 1.399], "E4_share_seeds_uplift_ge_real": 0.35, "E4_share_seeds_mean_ge_real": 0.45}, "b": {"U_mean_r": 0.243, "E2_mean_r": 0.412, "E4_mean_r": 0.76, "E2_uplift_mean": 0.17, "E2_uplift_p5_p95": [-0.065, 0.435], "E2_share_seeds_uplift_ge_real": 0.5, "E2_share_seeds_mean_ge_real": 0.45, "E4_uplift_mean": 0.518, "E4_uplift_p5_p95": [-0.055, 1.183], "E4_share_seeds_uplift_ge_real": 0.3, "E4_share_seeds_mean_ge_real": 0.35}}
+validation {"real": {"U": {"n": 231, "mean_r": 0.54}, "E2": {"n": 229, "mean_r": 0.87}, "E4": {"n": 218, "mean_r": 1.168}}, "uplift_real": {"E2": 0.33, "E4": 0.628}, "a": {"U_mean_r": 0.366, "E2_mean_r": 0.561, "E4_mean_r": 0.894, "E2_uplift_mean": 0.194, "E2_uplift_p5_p95": [-0.288, 0.52], "E2_share_seeds_uplift_ge_real": 0.375, "E2_share_seeds_mean_ge_real": 0.25, "E4_uplift_mean": 0.528, "E4_uplift_p5_p95": [-0.068, 1.22], "E4_share_seeds_uplift_ge_real": 0.35, "E4_share_seeds_mean_ge_real": 0.325}, "b": {"U_mean_r": 0.331, "E2_mean_r": 0.462, "E4_mean_r": 0.74, "E2_uplift_mean": 0.131, "E2_uplift_p5_p95": [-0.123, 0.63], "E2_share_seeds_uplift_ge_real": 0.175, "E2_share_seeds_mean_ge_real": 0.15, "E4_uplift_mean": 0.41, "E4_uplift_p5_p95": [-0.166, 1.296], "E4_share_seeds_uplift_ge_real": 0.225, "E4_share_seeds_mean_ge_real": 0.225}}
+Traceback (most recent call last):
+  File "./scripts/research/round15/w5_other_existing/us_controls.py", line 149, in <module>
+    main()
+    ~~~~^^
+  File "./scripts/research/round15/w5_other_existing/us_controls.py", line 142, in main
+    c5[f"{v}_{per}"] = {"n": int(mm.sum()), "mean_r": round(float(a[mm].r.mean()), 3), "mean_pct": round(float(a[mm].pct.mean()), 2)}
+                                                                                                               ^^^^^^^^^
+  File "./.venv/lib/python3.13/site-packages/pandas/core/generic.py", line 6434, in __getattr__
+    return object.__getattribute__(self, name)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AttributeError: 'DataFrame' object has no attribute 'pct'

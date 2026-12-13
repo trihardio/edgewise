@@ -21,6 +21,7 @@ import pandas as pd
 from edgewise.data import binance_budget
 from edgewise.data import breadth as br
 from edgewise.data import foreign as fo
+from edgewise.data import regime as rg
 from edgewise.ta import candles as cdl
 from edgewise.ta import harmonic as hm
 from edgewise.ta import indicators as ind
@@ -186,6 +187,8 @@ def build_functions(df: pd.DataFrame) -> dict[str, Callable[..., Any]]:
         "day_low": lambda tz="UTC": lib.day_extreme(df, "low", tz),
         # market context: share (0 to 1) of the market's stocks above their own n-day average (data/breadth.py)
         "breadth": lambda n=50, market="idx": br.for_bars(df, int(n), str(market)),
+        # market regime from the index's SMA50/SMA200 (data/regime.py, D-188): +1 bull, 0 mixed, -1 bear
+        "regime": lambda market="idx": rg.for_bars(df, str(market)),
         # per-stock context (IDX): foreign net buy over n sessions as a fraction of traded value, and the number of
         # those sessions with foreign net buying (data/foreign.py; exchange data from 2021-11-23)
         "foreign_net": lambda n=20: fo.for_bars(df, "share", int(n)),
@@ -587,7 +590,8 @@ def _notice_times(symbol: str) -> list[float]:
     if venue != "BINANCE" or not pair.endswith("USDT.P"):
         return []
     from edgewise.data import binance_notices
-    return binance_notices.delistings().get(binance_notices.coin(pair.removesuffix(".P")), [])
+    contract, d = pair.removesuffix(".P"), binance_notices.delistings()
+    return sorted(set(d.get(contract, []) + d.get(binance_notices.coin(contract), [])))  # its own notice + its coin's
 
 
 def _notice_bars(df: pd.DataFrame) -> list[tuple[int, int]]:

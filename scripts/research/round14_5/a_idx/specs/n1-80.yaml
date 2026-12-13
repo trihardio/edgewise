@@ -1,0 +1,34 @@
+# Round 14.5 A research spec (PREREG.md, versions 23-24): recovery leaders. A regime-filtered child of the 52-Week
+# High family (parent v10, forward-testing); relative of the failed "strong stock + breadth < 40%" breakouts.
+name: R14.5 A N1-80 Recovery leaders
+summary: >-
+  Research only. In the 80 sessions after the shared IHSG label was last bear, and while it is not bear now, buy a stock
+  that closes above its one-year closing high and its 50-day average. 3 ATR stop, exit on a close under the 50-day
+  average, 60-session cap.
+status: idea
+market: idx
+symbols: [IDX:BBRI]
+timeframe: 1d
+start: 2000-01-01
+end: null
+indicators:
+  ma50: sma(close, 50)
+  year_high: prev(highest(close, 250), 1)
+long:
+  rules:
+    - regime("idx") >= 0
+    - lowest(regime("idx"), 80) < 0
+    - close > year_high
+    - close > ma50
+  confluences: {min_score: 0, items: []}
+short: null
+exit:
+  stop:   {type: atr, length: 14, mult: 3.0}
+  target: {type: none}
+  time_stop_bars: 60
+  exit_when: "close < ma50"
+risk:
+  initial_equity: 100000000
+  risk_per_trade_pct: 1.0
+  max_position_pct: 20
+costs: market

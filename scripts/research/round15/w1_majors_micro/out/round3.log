@@ -1,0 +1,4 @@
+V30 val n 328 mR -0.007 2x -0.159 pass False
+V30_nogate val n 781 mR -0.032
+V23 val n 367 mR -0.026 2x -0.306 pass False
+V23_nogate val n 850 mR -0.092

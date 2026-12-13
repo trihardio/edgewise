@@ -257,7 +257,7 @@ function StrategyRow({ s, children }: { s: ForwardStrategy; children?: ReactNode
     <li className="fw-strat">
       <header>
         <b>{s.name}</b>
-        <span className="mute">{MARKET[s.market] ?? s.market} · {s.tf}{s.order === 'limit' ? ' · limit entries' : ''}{s.retired ? ' · retired' : ''}</span>
+        <span className="mute">{MARKET[s.market] ?? s.market} · {s.tf}{s.order === 'limit' ? ' · limit entries' : s.order === 'near_miss' ? ' · near-miss entries, untested' : ''}{s.retired ? ' · retired' : ''}</span>
         <span className="fw-tag" data-tone={bad ? 'bad' : s.verdict === 'passed' ? 'good' : undefined}>{VERDICT[s.verdict]}</span>
       </header>
       <dl className="ts-kv num">

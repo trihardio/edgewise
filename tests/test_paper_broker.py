@@ -23,7 +23,9 @@ def test_market_order_fills_next_open_then_target(feed):
     rows, path = feed
     rows[SYM] = [(T - 60, 100, 101, 99, 100)]
     out = broker.place(SYM, "long", "market", stop=95, target=115, now=T - 30, path=path)
-    assert out["ok"] and out["order"]["qty"] == 200  # 1% of 100,000 USDT over a 5-point stop, capped at 20% of equity
+    # 1% of 100,000 USDT over the 5-point stop plus 0.10% fees on 100 and on 95 (the loss at the stop, D-190 audit);
+    # under the 20% cap of 200
+    assert out["ok"] and out["order"]["qty"] == pytest.approx(1000 / (5 + 0.195), abs=1e-6)
     assert broker.load(path)["orders"], "nothing fills before the next bar opens"
 
     rows[SYM] += [(T, 100.5, 101, 96, 100), (T + 60, 100, 116, 99, 115)]
@@ -32,8 +34,9 @@ def test_market_order_fills_next_open_then_target(feed):
     tr = snap["trades"][0]
     entry = 100.5 * 1.0002
     assert tr["reason"] == "target" and tr["entry"] == pytest.approx(entry) and tr["exit"] == 115
-    fees = 200 * entry * 0.001 + 200 * 115 * 0.001
-    assert tr["pnl"] == pytest.approx(200 * (115 - entry) - fees)
+    q = out["order"]["qty"]
+    fees = q * entry * 0.001 + q * 115 * 0.001
+    assert tr["pnl"] == pytest.approx(q * (115 - entry) - fees)
     assert snap["accounts"]["crypto"]["realized"] == pytest.approx(tr["pnl"])
 
 

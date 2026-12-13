@@ -31,6 +31,7 @@ indicators:
   trail: highest(close, 22) - 4 * atr(22)
 long:
   rules:
+    - regime("idx") > 0                    # round 14.5 G2 (D-190): new entries only while IHSG is in the bull regime
     - wave2
     - bos_up(5)
     - close > 1 * ma200
@@ -59,6 +60,10 @@ risk:
 costs: market
 
 explain:
+  - concept: null
+    role: filter
+    text: >-
+      New entries only while IHSG is in the bull regime (close above its 200-day average and the 50-day above the 200-day); round 14.5, D-190.
   - concept: elliott-wave3
     role: rule
     text: >-

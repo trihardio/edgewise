@@ -186,9 +186,9 @@ quant.gex:
   markets: [us]
   status: ready
 quant.macro:
-  desc: "Macro regime context from FRED (free, cached 12h): yield-curve slope and inversion (10y-3m, 10y-2y), 10y real yield and its 20-day change, dollar vs its 100-day average, net liquidity 13-week change, Baa and high-yield spreads. Context only: none predicted forward returns out-of-sample (vault: Market Theories, Yield Curve, Liquidity and Credit)"
+  desc: "Macro regime context from FRED (free, cached 12h): yield-curve slope and inversion (10y-3m, 10y-2y), 10y real yield and its 20-day change, dollar vs its 100-day average, net liquidity 13-week change, Baa and high-yield spreads, Fed funds target range, EFFR, SOFR, the SOFR-EFFR funding gap (bp) and the priced Fed move (1-year bill minus EFFR; points; negative = cuts priced). Context only: none predicted forward returns out-of-sample (vault: Market Theories, Yield Curve, Liquidity and Credit)"
   impl: edgewise.quant.macro:snapshot
-  notes: {context: ["Yield Curve", "Real Yields and Gold", "Dollar and Emerging Markets", "Liquidity and Credit"]}
+  notes: {context: ["Yield Curve", "Real Yields and Gold", "Dollar and Emerging Markets", "Liquidity and Credit", "Fed Policy Rates and Funding"]}
   markets: [us, idx, crypto, commodity, forex]
   status: ready
 quant.capm:

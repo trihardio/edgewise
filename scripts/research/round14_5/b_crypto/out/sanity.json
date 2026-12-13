@@ -1,0 +1,109 @@
+{
+ "spot_1d": {
+  "files": 538,
+  "rows": 38714,
+  "overlap_rows": 3912,
+  "overlap_mismatch": 0,
+  "flat": 0,
+  "zero_vol": 0,
+  "zero_open": 0,
+  "gaps": 2,
+  "gap_examples": [
+   "TUSDUSDT",
+   "USDCUSDT"
+  ],
+  "mismatch_examples": []
+ },
+ "spot_1h": {
+  "files": 320,
+  "rows": 121280,
+  "overlap_rows": 7680,
+  "overlap_mismatch": 0,
+  "flat": 124,
+  "zero_vol": 4,
+  "zero_open": 0,
+  "gaps": 0,
+  "gap_examples": [],
+  "mismatch_examples": []
+ },
+ "perp_1h": {
+  "files": 301,
+  "rows": 309127,
+  "overlap_rows": 7224,
+  "overlap_mismatch": 0,
+  "flat": 9243,
+  "zero_vol": 9243,
+  "zero_open": 0,
+  "gaps": 0,
+  "gap_examples": [],
+  "mismatch_examples": []
+ },
+ "funding": {
+  "files": 297,
+  "rows": 36597,
+  "overlap_rows": 12756,
+  "overlap_mismatch": 0,
+  "flat": 0,
+  "zero_vol": 0,
+  "zero_open": 0,
+  "gaps": 0,
+  "gap_examples": [],
+  "mismatch_examples": []
+ },
+ "new_pairs_by_year(rows,flat,zero_vol,zero_open)": {
+  "2026": [
+   9427,
+   0,
+   0,
+   0
+  ],
+  "2025": [
+   6555,
+   0,
+   0,
+   0
+  ],
+  "2024": [
+   4195,
+   0,
+   0,
+   0
+  ],
+  "2020": [
+   1222,
+   0,
+   0,
+   0
+  ],
+  "2021": [
+   1460,
+   0,
+   0,
+   0
+  ],
+  "2022": [
+   1578,
+   0,
+   0,
+   0
+  ],
+  "2023": [
+   2557,
+   0,
+   0,
+   0
+  ],
+  "2018": [
+   232,
+   0,
+   0,
+   0
+  ],
+  "2019": [
+   730,
+   0,
+   0,
+   0
+  ]
+ }
+}

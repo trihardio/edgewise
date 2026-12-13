@@ -90,13 +90,14 @@ def plan(symbol: str, side: str, entry: float, stop: float, targets: list[float]
     risk_amount = equity * risk_pct / 100
     dist = abs(entry - stop)
     lev = max(1.0, float(leverage))
-    qty = _floor(min(risk_amount / dist, equity * max_pct / 100 * lev / entry), step)
+    buy_pct, sell_pct = _fees(market, m, symbol)
+    entry_pct, exit_pct = (buy_pct, sell_pct) if side == "long" else (sell_pct, buy_pct)
+    per_unit = dist + entry * entry_pct / 100 + stop * exit_pct / 100  # fees too: risk.yaml's limit is the loss at the stop
+    qty = _floor(min(risk_amount / per_unit, equity * max_pct / 100 * lev / entry), step)
     value = qty * entry
     value_pct = 100 * value / equity
     margin_pct = value_pct / lev
 
-    buy_pct, sell_pct = _fees(market, m, symbol)
-    entry_pct, exit_pct = (buy_pct, sell_pct) if side == "long" else (sell_pct, buy_pct)
     entry_fee, exit_fee = value * entry_pct / 100, qty * stop * exit_pct / 100
     stop_ok = (stop - entry) * d < 0
     # no reward:risk when the stop is on the winning side: there is no loss to measure against

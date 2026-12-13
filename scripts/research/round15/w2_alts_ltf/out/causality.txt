@@ -1,0 +1,5 @@
+F1 SOLUSDT 2022-12-05 00:30:00+00:00: features equal=True, signal fires on truncated data=True -> PASS
+F2 SOLUSDT 2020-12-15 03:00:00+00:00: features equal=True, signal fires on truncated data=True -> PASS
+SOLUSDT 2021-05-19 14:00: panel equals truncated recompute=True, funding=True -> PASS
+DOGEUSDT 2022-06-13 03:00: panel equals truncated recompute=True, funding=True -> PASS
+AXSUSDT 2021-07-20 09:00: panel equals truncated recompute=True, funding=True -> PASS

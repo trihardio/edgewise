@@ -1,0 +1,1 @@
+../../../../.venv/bin/python -I run_plateau.py > out/run_plateau.log 2>&1  17.16s user 0.39s system 94% cpu 18.636 total

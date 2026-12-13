@@ -58,3 +58,15 @@ forward_test_gates:
   min_days: 30
   min_trades: 30
   max_expectancy_gap_r: 0.3      # live vs backtest expectancy
+
+# Paper route (Rassam, 2026-12-11, D-188): a NEW rule that passed design and validation on history, but has no
+# held-back look, goes to paper as an unpassed forward test. A strategy joins it with `paper_route: {since: <date>}`
+# in its YAML; the forward bot then takes every signal at risk_pct, outside the picker, and stops taking them at the
+# kill rule. Promotion is flagged, never automatic. Rules that already failed a held-back look stay out.
+paper_route:
+  risk_pct: 0.25
+  kill_total_r: -5.0             # stop once its closed paper trades sum to -5R or worse
+  kill_after_trades: 30          # or once it has 30+ closed trades averaging below kill_mean_r
+  kill_mean_r: 0.0
+  promote_after_trades: 30       # promotion due at 30+ closed trades averaging promote_mean_r or better
+  promote_mean_r: 0.15

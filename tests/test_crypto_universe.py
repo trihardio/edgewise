@@ -27,3 +27,9 @@ def test_a_coin_whose_name_ends_like_a_leveraged_token_or_has_one_letter_is_kept
         ("BTCUSDT", 9e9), ("BTCUPUSDT", 8e9), ("BTCDOWNUSDT", 7e9), ("JUPUSDT", 6e9), ("SYRUPUSDT", 5e9), ("WUSDT", 4e9),
         ("SUSDT", 3e9), ("ETHUSDT", 2e9), ("ETHBULLUSDT", 1e9))]
     assert [r["base"] for r in cu._rank(t, 20)] == ["BTC", "JUP", "SYRUP", "W", "S", "ETH"]
+
+
+def test_stablecoins_gold_tokens_and_ratio_contracts_are_not_coins():
+    # D-194: the crypto Screener listed USDE, PAXG and ETHBTC as coins; S (one letter) makes SBTC no ratio contract
+    bases = {"BTC", "ETH", "SOL", "S", "ETHBTC", "USDE", "PAXG", "XAUT", "USD1", "JUP", "SBTC"}
+    assert [b for b in sorted(bases) if cu.not_a_coin(b, bases)] == ["ETHBTC", "PAXG", "USD1", "USDE", "XAUT"]

@@ -349,7 +349,7 @@ export function ScanDialog({ open, onClose, meta, focus }: {
               {res.note}
               <Info label="What was scanned">
                 {res.watch_why ? `${res.watch_why} These rows never ring the bell. ` : ''}{res.what}, {res.scanned} symbols, as of {asOf}. A row needs at least {fmtNum(res.min_share * 100, 0)}% of a
-                strategy's entry rules and confluences. Strategies: {res.strategies.map((s) => `${s.name} (${s.tf}, grade ${s.grade ?? 'none'})`).join('; ') || 'none'}.
+                strategy's entry rules and confluences. Strategies: {res.strategies.map((s) => `${s.name} (${s.tf}, grade ${s.grade ?? 'none'}${s.watch ? ', retired, watch only' : ''})`).join('; ') || 'none'}.
                 {res.errors.length ? ` ${res.errors.length} symbols or rules could not be read: ${res.errors.slice(0, 3).join('; ')}.` : ''}
                 {' '}The trade grade is capped one letter above the strategy's backtest grade; risk comes from the stop distance, volatility, liquidity, the strategy's grade and pump flags.
               </Info>

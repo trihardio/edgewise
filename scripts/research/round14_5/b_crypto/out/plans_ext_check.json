@@ -1,0 +1,14 @@
+{
+ "stored_final_plans": 1882,
+ "found_in_new": 1882,
+ "same_prices": 1882,
+ "filled_compared": 839,
+ "prot1_maxdiff": 0.0,
+ "prot1_n_over_1e-6": 0,
+ "prot2_maxdiff": 0.0,
+ "prot2_n_over_1e-6": 0,
+ "new_plans_before_old_end": 1996,
+ "stored_plans_before_old_end": 1992,
+ "coins": 341,
+ "plans": 2555
+}

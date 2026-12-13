@@ -1,0 +1,12 @@
+### C1 Crash Rebound v2, bear + mixed only  (CR c1 C1)
+
+- design: 215 tr, 74.9%/50.2% win/BE, +0.360R (2x +0.338), PF 2.963, b5 +0.039
+- validation: 351 tr, 71.5%/44.9% win/BE, +0.466R (2x +0.436), PF 3.083, b5 +0.185; ex best 3 coins + 10 days -0.4508
+- controls design: rand {'mean': 0.0495, 'max': 0.059, 'n': 3}, shift {'mean': 0.2205, 'max': 0.4305, 'n': 3}
+- controls validation: rand {'mean': -0.0673, 'max': -0.0368, 'n': 3}, shift {'mean': 0.2352, 'max': 0.2764, 'n': 3}
+- per year (trades, mean R): 2018: 17, -0.714; 2019: 44, +0.258; 2020: 65, +0.263; 2021: 89, +0.688; 2022: 190, +0.454; 2023: 23, +0.169; 2024: 75, +0.866; 2025: 25, +0.117; 2026: 38, +0.149
+- by shared label: bear: D 90 tr, 66.7%/50.0% win/BE, +0.306R (2x +0.282), PF 2.001 / V 233 tr, 68.7%/45.8% win/BE, +0.407R (2x +0.373), PF 2.598 || mixed: D 125 tr, 80.8%/44.9% win/BE, +0.400R (2x +0.379), PF 5.167 / V 118 tr, 77.1%/42.4% win/BE, +0.584R (2x +0.560), PF 4.574
+- by fast-bear: 0: D 84 tr, 71.4%/48.5% win/BE, +0.421R (2x +0.397), PF 2.656 / V 127 tr, 61.4%/47.2% win/BE, +0.240R (2x +0.209), PF 1.78 || 1: D 131 tr, 77.1%/50.3% win/BE, +0.322R (2x +0.301), PF 3.323 / V 224 tr, 77.2%/43.7% win/BE, +0.595R (2x +0.565), PF 4.377
+- pass items: ok D: n>=30 (or 20 days), ok D: mean>0, b5>0, ok D: PF>=1.2, ok D: 2x>0, NO D: beats rand+shift, ok V: n>=30 (or 20 days), ok V: mean>0, ok V: 2x>0, ok V: PF>=1.1, NO V: ex best 3 coins+10 days>0, ok V: beats rand, ok V: >=3 years positive (years with 10+ trades) => no pass
+- demo 100,000 (final %, max DD %, taken/skipped): P 1.0% 1x: +634.4% [+634,+634] dd -16.6 (566/0); P 1.0% 2x: +543.5% [+544,+544] dd -17.0 (566/0); L 1.0% 1x: +7.1% [-1,+13] dd -13.6 (131/435); L 1.0% 2x: +1.1% [-4,+10] dd -13.9 (130/436); P 0.25% 1x: +77.2% [+77,+77] dd -4.4 (566/0); P 0.25% 2x: +70.8% [+71,+71] dd -4.5 (566/0); L 0.25% 1x: +26.9% [+24,+30] dd -4.3 (326/240); L 0.25% 2x: +23.3% [+21,+26] dd -4.4 (325/241)
+- Monte Carlo (5,000 day-clustered draws): {'mean_R': [0.231, 0.423, 0.572], 'total_R': [96.785, 237.646, 403.831], 'maxdd_R': [9.375, 16.997, 32.749], 'maxdd_pct_0.25': [2.344, 4.249, 8.187], 'maxdd_pct_1': [9.375, 16.997, 32.749], 'p_minus5R_first': np.float64(0.334)}

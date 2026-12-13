@@ -1,0 +1,377 @@
+{
+ "2000-10-30..2001-06-11": {
+  "ihsg_pct": 0.1,
+  "CAP-B25-H10 (best CAP, not passed)": null,
+  "THR-H40 (best THR, not passed)": null,
+  "FX-T1-H20 (best FX, not passed)": null,
+  "DIV-YB (best DIV, not passed)": {
+   "return_pct": -1.03,
+   "max_drawdown_pct": -1.0,
+   "taken": 1,
+   "skipped": 0
+  },
+  "rsl-m30-e2 (best RSL, not passed)": null,
+  "idx-52w-high-hold-v10 (forward-testing, bear trades)": null,
+  "idx-52w-high-hold-alt-v4 (forward-testing, bear trades)": null
+ },
+ "2001-10-30..2002-01-09": {
+  "ihsg_pct": 3.5,
+  "CAP-B25-H10 (best CAP, not passed)": null,
+  "THR-H40 (best THR, not passed)": null,
+  "FX-T1-H20 (best FX, not passed)": null,
+  "DIV-YB (best DIV, not passed)": null,
+  "rsl-m30-e2 (best RSL, not passed)": null,
+  "idx-52w-high-hold-v10 (forward-testing, bear trades)": null,
+  "idx-52w-high-hold-alt-v4 (forward-testing, bear trades)": null
+ },
+ "2002-09-03..2003-04-04": {
+  "ihsg_pct": -5.7,
+  "CAP-B25-H10 (best CAP, not passed)": null,
+  "THR-H40 (best THR, not passed)": null,
+  "FX-T1-H20 (best FX, not passed)": null,
+  "DIV-YB (best DIV, not passed)": null,
+  "rsl-m30-e2 (best RSL, not passed)": null,
+  "idx-52w-high-hold-v10 (forward-testing, bear trades)": null,
+  "idx-52w-high-hold-alt-v4 (forward-testing, bear trades)": null
+ },
+ "2008-04-28..2009-04-28": {
+  "ihsg_pct": -29.2,
+  "CAP-B25-H10 (best CAP, not passed)": {
+   "return_pct": -9.15,
+   "max_drawdown_pct": -12.2,
+   "taken": 26,
+   "skipped": 54
+  },
+  "THR-H40 (best THR, not passed)": null,
+  "FX-T1-H20 (best FX, not passed)": {
+   "return_pct": -17.13,
+   "max_drawdown_pct": -17.8,
+   "taken": 40,
+   "skipped": 15
+  },
+  "DIV-YB (best DIV, not passed)": {
+   "return_pct": 0.52,
+   "max_drawdown_pct": -0.5,
+   "taken": 4,
+   "skipped": 0
+  },
+  "rsl-m30-e2 (best RSL, not passed)": {
+   "return_pct": -6.24,
+   "max_drawdown_pct": -6.2,
+   "taken": 15,
+   "skipped": 0
+  },
+  "idx-52w-high-hold-v10 (forward-testing, bear trades)": {
+   "return_pct": 2.71,
+   "max_drawdown_pct": -3.6,
+   "taken": 4,
+   "skipped": 0
+  },
+  "idx-52w-high-hold-alt-v4 (forward-testing, bear trades)": {
+   "return_pct": 4.21,
+   "max_drawdown_pct": -1.1,
+   "taken": 3,
+   "skipped": 0
+  }
+ },
+ "2013-08-21..2014-02-14": {
+  "ihsg_pct": 6.9,
+  "CAP-B25-H10 (best CAP, not passed)": {
+   "return_pct": 2.78,
+   "max_drawdown_pct": -3.6,
+   "taken": 14,
+   "skipped": 26
+  },
+  "THR-H40 (best THR, not passed)": {
+   "return_pct": 0.24,
+   "max_drawdown_pct": -4.1,
+   "taken": 11,
+   "skipped": 37
+  },
+  "FX-T1-H20 (best FX, not passed)": {
+   "return_pct": 2.04,
+   "max_drawdown_pct": -9.0,
+   "taken": 37,
+   "skipped": 22
+  },
+  "DIV-YB (best DIV, not passed)": {
+   "return_pct": -0.15,
+   "max_drawdown_pct": -5.1,
+   "taken": 17,
+   "skipped": 2
+  },
+  "rsl-m30-e2 (best RSL, not passed)": {
+   "return_pct": 1.12,
+   "max_drawdown_pct": -3.0,
+   "taken": 10,
+   "skipped": 0
+  },
+  "idx-52w-high-hold-v10 (forward-testing, bear trades)": null,
+  "idx-52w-high-hold-alt-v4 (forward-testing, bear trades)": {
+   "return_pct": -2.3,
+   "max_drawdown_pct": -2.3,
+   "taken": 2,
+   "skipped": 0
+  }
+ },
+ "2015-06-22..2016-02-04": {
+  "ihsg_pct": -5.9,
+  "CAP-B25-H10 (best CAP, not passed)": {
+   "return_pct": -18.26,
+   "max_drawdown_pct": -18.3,
+   "taken": 33,
+   "skipped": 67
+  },
+  "THR-H40 (best THR, not passed)": {
+   "return_pct": -0.1,
+   "max_drawdown_pct": -1.2,
+   "taken": 7,
+   "skipped": 13
+  },
+  "FX-T1-H20 (best FX, not passed)": {
+   "return_pct": -3.49,
+   "max_drawdown_pct": -4.6,
+   "taken": 19,
+   "skipped": 4
+  },
+  "DIV-YB (best DIV, not passed)": {
+   "return_pct": -1.04,
+   "max_drawdown_pct": -1.0,
+   "taken": 1,
+   "skipped": 0
+  },
+  "rsl-m30-e2 (best RSL, not passed)": {
+   "return_pct": -1.69,
+   "max_drawdown_pct": -1.7,
+   "taken": 4,
+   "skipped": 0
+  },
+  "idx-52w-high-hold-v10 (forward-testing, bear trades)": {
+   "return_pct": 0.17,
+   "max_drawdown_pct": -0.7,
+   "taken": 2,
+   "skipped": 0
+  },
+  "idx-52w-high-hold-alt-v4 (forward-testing, bear trades)": {
+   "return_pct": 4.69,
+   "max_drawdown_pct": 0.0,
+   "taken": 2,
+   "skipped": 0
+  }
+ },
+ "2018-05-23..2018-11-28": {
+  "ihsg_pct": 3.4,
+  "CAP-B25-H10 (best CAP, not passed)": {
+   "return_pct": 1.15,
+   "max_drawdown_pct": -0.7,
+   "taken": 7,
+   "skipped": 13
+  },
+  "THR-H40 (best THR, not passed)": null,
+  "FX-T1-H20 (best FX, not passed)": {
+   "return_pct": -10.8,
+   "max_drawdown_pct": -13.8,
+   "taken": 24,
+   "skipped": 17
+  },
+  "DIV-YB (best DIV, not passed)": {
+   "return_pct": 5.18,
+   "max_drawdown_pct": -3.0,
+   "taken": 19,
+   "skipped": 0
+  },
+  "rsl-m30-e2 (best RSL, not passed)": {
+   "return_pct": -8.49,
+   "max_drawdown_pct": -10.6,
+   "taken": 34,
+   "skipped": 10
+  },
+  "idx-52w-high-hold-v10 (forward-testing, bear trades)": {
+   "return_pct": -0.67,
+   "max_drawdown_pct": -1.1,
+   "taken": 3,
+   "skipped": 0
+  },
+  "idx-52w-high-hold-alt-v4 (forward-testing, bear trades)": {
+   "return_pct": -2.23,
+   "max_drawdown_pct": -2.2,
+   "taken": 3,
+   "skipped": 0
+  }
+ },
+ "2019-09-17..2020-11-04": {
+  "ihsg_pct": -18.1,
+  "CAP-B25-H10 (best CAP, not passed)": {
+   "return_pct": -10.01,
+   "max_drawdown_pct": -10.9,
+   "taken": 33,
+   "skipped": 87
+  },
+  "THR-H40 (best THR, not passed)": {
+   "return_pct": 1.74,
+   "max_drawdown_pct": -1.0,
+   "taken": 7,
+   "skipped": 13
+  },
+  "FX-T1-H20 (best FX, not passed)": {
+   "return_pct": 2.02,
+   "max_drawdown_pct": -10.7,
+   "taken": 41,
+   "skipped": 20
+  },
+  "DIV-YB (best DIV, not passed)": {
+   "return_pct": -2.99,
+   "max_drawdown_pct": -5.4,
+   "taken": 13,
+   "skipped": 0
+  },
+  "rsl-m30-e2 (best RSL, not passed)": {
+   "return_pct": 9.1,
+   "max_drawdown_pct": -6.1,
+   "taken": 41,
+   "skipped": 12
+  },
+  "idx-52w-high-hold-v10 (forward-testing, bear trades)": {
+   "return_pct": -2.12,
+   "max_drawdown_pct": -5.5,
+   "taken": 17,
+   "skipped": 0
+  },
+  "idx-52w-high-hold-alt-v4 (forward-testing, bear trades)": {
+   "return_pct": 3.19,
+   "max_drawdown_pct": -10.2,
+   "taken": 19,
+   "skipped": 0
+  }
+ },
+ "2022-12-07..2023-07-18": {
+  "ihsg_pct": 0.2,
+  "CAP-B25-H10 (best CAP, not passed)": {
+   "return_pct": 6.95,
+   "max_drawdown_pct": -0.3,
+   "taken": 14,
+   "skipped": 26
+  },
+  "THR-H40 (best THR, not passed)": null,
+  "FX-T1-H20 (best FX, not passed)": {
+   "return_pct": -3.13,
+   "max_drawdown_pct": -5.4,
+   "taken": 18,
+   "skipped": 12
+  },
+  "DIV-YB (best DIV, not passed)": {
+   "return_pct": 9.21,
+   "max_drawdown_pct": -3.2,
+   "taken": 27,
+   "skipped": 29
+  },
+  "rsl-m30-e2 (best RSL, not passed)": {
+   "return_pct": -3.46,
+   "max_drawdown_pct": -14.3,
+   "taken": 53,
+   "skipped": 7
+  },
+  "idx-52w-high-hold-v10 (forward-testing, bear trades)": {
+   "return_pct": 1.11,
+   "max_drawdown_pct": -8.2,
+   "taken": 15,
+   "skipped": 5
+  },
+  "idx-52w-high-hold-alt-v4 (forward-testing, bear trades)": {
+   "return_pct": 2.81,
+   "max_drawdown_pct": -6.6,
+   "taken": 13,
+   "skipped": 1
+  }
+ },
+ "2025-01-03..2025-07-11": {
+  "ihsg_pct": -1.6,
+  "CAP-B25-H10 (best CAP, not passed)": {
+   "return_pct": -6.49,
+   "max_drawdown_pct": -6.5,
+   "taken": 16,
+   "skipped": 24
+  },
+  "THR-H40 (best THR, not passed)": {
+   "return_pct": 6.05,
+   "max_drawdown_pct": -0.1,
+   "taken": 9,
+   "skipped": 11
+  },
+  "FX-T1-H20 (best FX, not passed)": {
+   "return_pct": 7.5,
+   "max_drawdown_pct": -4.1,
+   "taken": 13,
+   "skipped": 8
+  },
+  "DIV-YB (best DIV, not passed)": {
+   "return_pct": -3.78,
+   "max_drawdown_pct": -5.9,
+   "taken": 25,
+   "skipped": 25
+  },
+  "rsl-m30-e2 (best RSL, not passed)": {
+   "return_pct": -3.09,
+   "max_drawdown_pct": -7.6,
+   "taken": 52,
+   "skipped": 16
+  },
+  "idx-52w-high-hold-v10 (forward-testing, bear trades)": {
+   "return_pct": 17.14,
+   "max_drawdown_pct": -2.1,
+   "taken": 10,
+   "skipped": 0
+  },
+  "idx-52w-high-hold-alt-v4 (forward-testing, bear trades)": {
+   "return_pct": 3.48,
+   "max_drawdown_pct": -3.1,
+   "taken": 5,
+   "skipped": 0
+  }
+ },
+ "2026-04-07..2026-12-11": {
+  "ihsg_pct": -25.5,
+  "CAP-B25-H10 (best CAP, not passed)": {
+   "return_pct": 0.54,
+   "max_drawdown_pct": -5.7,
+   "taken": 54,
+   "skipped": 86
+  },
+  "THR-H40 (best THR, not passed)": {
+   "return_pct": -2.26,
+   "max_drawdown_pct": -5.4,
+   "taken": 16,
+   "skipped": 24
+  },
+  "FX-T1-H20 (best FX, not passed)": {
+   "return_pct": -14.78,
+   "max_drawdown_pct": -14.8,
+   "taken": 22,
+   "skipped": 16
+  },
+  "DIV-YB (best DIV, not passed)": {
+   "return_pct": -4.8,
+   "max_drawdown_pct": -5.5,
+   "taken": 31,
+   "skipped": 26
+  },
+  "rsl-m30-e2 (best RSL, not passed)": {
+   "return_pct": -14.93,
+   "max_drawdown_pct": -14.9,
+   "taken": 83,
+   "skipped": 46
+  },
+  "idx-52w-high-hold-v10 (forward-testing, bear trades)": {
+   "return_pct": -4.35,
+   "max_drawdown_pct": -8.2,
+   "taken": 20,
+   "skipped": 7
+  },
+  "idx-52w-high-hold-alt-v4 (forward-testing, bear trades)": {
+   "return_pct": -0.44,
+   "max_drawdown_pct": -3.5,
+   "taken": 12,
+   "skipped": 6
+  }
+ }
+}

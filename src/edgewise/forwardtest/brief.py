@@ -105,8 +105,11 @@ def _evidence(x: dict[str, Any]) -> dict[str, Any] | None:
 
 
 def _order(x: dict[str, Any]) -> str:
-    """Limit entries are judged apart from the rest: another price, and only some of them ever fill."""
-    return "limit" if x.get("type") == "limit" else "market"
+    """Limit entries are judged apart from the rest: another price, and only some of them ever fill. So are the IDX
+    bot's near-misses (bot.py, 2026-12-13): bought before the strategy's entry fired, so they are not its trades."""
+    if x.get("type") == "limit":
+        return "limit"
+    return "near_miss" if (x.get("setup") or {}).get("near_miss") else "market"
 
 
 def _at(x: dict[str, Any], until: float) -> dict[str, Any]:
@@ -152,6 +155,8 @@ def why(su: dict[str, Any] | None) -> str:
     text += f", {su['rr']:.1f}R to the target." if su.get("rr") else "."
     if su.get("order") == "limit":
         text += f" Entered with a limit at the {su['level']}."
+    if su.get("near_miss"):
+        text += " A near-miss the IDX bot bought at market before the entry fired: untested, judged apart."
     if su["how"] == "possible":
         return (f"Not sure: the Screener listed this coin and side before the trade, but with another stop. That setup: {text}")
     return text
@@ -455,7 +460,8 @@ def _strategies(closed: list[dict[str, Any]], opened: list[dict[str, Any]], open
         s, info = stats(g["closed"]), strategy_file(spec)
         days = len({today.day_of(t["opened"]) for t in g["closed"]})
         is_limit, levels_only = order == "limit", spec.startswith(limits.SPEC)
-        bt = None if is_limit else backtest_of(grades, spec, market, su["tf"])  # every backtest enters at market
+        # every backtest enters at market when the entry fires: neither limit nor near-miss entries have one
+        bt = None if order != "market" else backtest_of(grades, spec, market, su["tf"])
         first = min([x["opened"] for x in both] + [u["created"] for u in g["unfilled"]])
         verdict, text = judge(s, days, (until - first) / DAY, bt, gates)
         fill = None
@@ -465,6 +471,8 @@ def _strategies(closed: list[dict[str, Any]], opened: list[dict[str, Any]], open
                          sum(1 for t in g["closed"] if t["setup"].get("order") == "limit"))
             if verdict == "no_backtest":
                 text = f"{s['avg_r']:+.2f}R a trade, but no backtest covers limit entries, so there is nothing to compare with."
+        if order == "near_miss" and verdict == "no_backtest":
+            text = f"{s['avg_r']:+.2f}R a trade, but no backtest covers entries before the strategy fires, so there is nothing to compare with."
         # a strategy entered on a buy stop (D-165): its orders that ran out are no trade, in the backtest too, so the
         # verdict above is unchanged; this only says how many filled
         stops = [x for x in both if x.get("type") == "stop"]
@@ -478,8 +486,8 @@ def _strategies(closed: list[dict[str, Any]], opened: list[dict[str, Any]], open
         retired = info["status"] in ("rejected", "retired")
         bt_text = f"; its backtest made {bt['expectancy_r']:+.2f}R a trade ({bt['symbol']}, {bt['trades']} trades)" if bt else ""
         ask = None
-        # never for limit trades: Improve would rework a strategy whose market entries may be fine
-        if verdict in ("losing", "below_backtest") and info["exists"] and not is_limit:
+        # never for limit or near-miss trades: Improve would rework a strategy whose own entries may be fine
+        if verdict in ("losing", "below_backtest") and info["exists"] and order == "market":
             ask = (f"This comes from its paper forward test on {market}, {su['tf']}: {s['closed']} closed trades entered on "
                    f"{days} different days, {s['win_pct']:.0f}% won, {s['avg_r']:+.2f}R a trade after costs{bt_text}. "
                    + (f"Causes counted in its {len(losses)} reviewed losses: " + ", ".join(f"{c['text']} {c['n']}" for c in causes)

@@ -17,7 +17,7 @@ summary: >-
   5 confluences (volume, BTC flush, RSI, BTC uptrend, lower wick). Stop 0.5 ATR under the day's low; exit on a close
   back at the 20-day average or after 20 days.
 spec_note: "[[Crypto Crash Rebound]]"
-status: retired   # 2026-12-04 (D-150), paused at Rassam's ask: F on All Binance perps, flat since 2025 (PIT top 100 demo -5.1% over 2024-07 to 2026-11); the scan still shows it watch-only and the bot skips it. Was: 2026-11-29 holdout C, +0.237R, 65.7% wins, demo +28.6% (v1: +0.252R, 65.7%, +31.1%)
+status: retired   # 2026-12-04 (D-150), paused at Rassam's ask: F on All Binance perps, flat since 2025 (PIT top 100 demo -5.1% over 2024-07 to 2026-11); the scan still shows it watch-only and the bot skips it. Was: 2026-11-29 holdout C, +0.237R, 65.7% wins, demo +28.6% (v1: +0.252R, 65.7%, +31.1%); round 15 W4 (2026-12-13): validation 2022-26 +0.405R (587 trades, 2x +0.379R), 2025 +0.019R, 2026 +0.091R, but 10 market-wide crash days carry 252R of the 237R total (-0.07R without its best 3 coins and 10 days); a bull-off gate fails the paper-route rule; stays retired
 kind: swing
 market: crypto
 crypto_tier: alts

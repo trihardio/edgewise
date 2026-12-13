@@ -1,0 +1,39 @@
+{
+ "last_session": "2026-12-11",
+ "stocks_scanned": 833,
+ "errors": 0,
+ "label_on_last_session": -1.0,
+ "rows": 2,
+ "fired_rows": 0,
+ "by_spec": {
+  "strategies/idx-recovery-leaders.yaml": {
+   "rows": 2,
+   "fired": 0,
+   "rows_missing_the_gate": 2,
+   "rows_missing_only_the_gate": 2,
+   "stocks_missing_only_the_gate": 2
+  }
+ },
+ "bot_candidates": {
+  "fired": 0,
+  "offered": 2,
+  "near_miss_offered": 2,
+  "near_miss_only_gate_missing": 2,
+  "near_miss_by_spec": {
+   "strategies/idx-recovery-leaders.yaml": 2
+  }
+ },
+ "bot_candidates_near_miss_off": {
+  "offered": 0
+ },
+ "stale_sessions": {
+  "count_since_2000": 36,
+  "since_2020": 10,
+  "dates_since_2024": [
+   "2024-04-16",
+   "2025-01-30",
+   "2025-04-08",
+   "2026-03-25"
+  ]
+ }
+}

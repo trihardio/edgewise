@@ -1,0 +1,29 @@
+name: W2 F1.1 bear rally-fade short (reconciliation spec, research only)
+summary: Round 14 W2 family F1, version F1.1, written in the DSL only to reconcile the W2 daily simulator with the engine.
+status: research
+kind: swing
+market: crypto
+crypto_tier: alts
+symbols: [BINANCE:ADAUSDT]
+timeframe: 1d
+start: '2017-08-01'
+end: null
+indicators:
+  s20: sma(close, 20)
+  s50: sma(close, 50)
+long: null
+short:
+  rules:
+    - btc("close < sma(close, 200)")
+    - btc("sma(close, 50) < sma(close, 200)")
+    - close < s50
+    - s20 < s50
+    - high >= s20
+    - close < s20
+    - close < open
+exit:
+  stop: {type: expr, value: "highest(high, 3) + 0.5 * atr(14) - close"}
+  target: {type: rr, value: 2}
+  time_stop_bars: 10
+risk: {initial_equity: 10000, risk_per_trade_pct: 1.0, max_position_pct: 20}
+costs: market

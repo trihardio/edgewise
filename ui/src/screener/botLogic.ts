@@ -67,7 +67,8 @@ export function scanLine(s: BotScan, market: BotMarket = 'crypto'): string {
   const why = Object.entries(s.dropped ?? {}).map(([reason, k]) => `${k}, ${reason}`).join('; ')
   return (`${s.kind.charAt(0).toUpperCase() + s.kind.slice(1)}: ${s.scanned ?? '?'} of ${s.universe ?? '?'} ${market === 'idx' ? 'stocks' : 'coins'}, `
     + (s.strategies
-      ? `${s.strategies} live ${s.strategies === 1 ? 'strategy' : 'strategies'}. ${n(s.fired, 'setup')} triggered, ${s.offered ?? 0} offered${why ? ` (left out: ${why})` : ''}. `
+      ? `${s.strategies} live ${s.strategies === 1 ? 'strategy' : 'strategies'}. ${n(s.fired, 'setup')} triggered, ${s.offered ?? 0} offered`
+        + `${s.near_misses ? `, ${s.near_misses} of them ${s.near_misses === 1 ? 'a near-miss' : 'near-misses'}` : ''}${why ? ` (left out: ${why})` : ''}. `
       : 'no live strategy, so no setups. ')
     + (market === 'idx' ? '' : `${n(s.plans, 'limit plan')}, ${s.plans_offered ?? 0} offered.`)).trimEnd()
 }

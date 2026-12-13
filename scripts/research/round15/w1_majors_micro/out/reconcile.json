@@ -1,0 +1,26 @@
+{
+ "vs_round13_walk": {
+  "compared": 400,
+  "max_abs_gap_R": 2.220446049250313e-16,
+  "same_exit_reason": 1.0,
+  "meanR_mine": -0.20013990483769084,
+  "meanR_r13": -0.2001399048376909
+ },
+ "vs_engine_1h_2024": {
+  "trades": 423,
+  "compared": 423,
+  "engine_meanR": -0.033249253052685876,
+  "mine_meanR": -0.03324925305221729,
+  "max_abs_gap": 2.1591617382910044e-12,
+  "share_gap_lt_0.01R": 1.0
+ },
+ "toy": {
+  "limit_touch_only_filled": false,
+  "limit_fill_entry": 99.1,
+  "limit_fill_min": 4,
+  "limit_fee": 0.000719896,
+  "stop_entry_price": 101.0202,
+  "stop_fill_min": 6,
+  "stop_why": "target"
+ }
+}

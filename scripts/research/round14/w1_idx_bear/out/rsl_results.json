@@ -1,0 +1,414 @@
+{
+ "dropped": {
+  "entry_up_locked": 0,
+  "end_of_data": 50
+ },
+ "rsl-m10-e1": {
+  "design": {
+   "trades": 145,
+   "days": 117,
+   "symbols": 62,
+   "mean_r": -0.0321,
+   "win_pct": 28.3,
+   "be_win_pct": 30.5,
+   "pf": 0.898,
+   "mean_net_pct": -0.712,
+   "hit3_pct": 17.2,
+   "boot_p5": -0.1564,
+   "wo_best5": -0.1381,
+   "mean_r_2x": -0.1762
+  },
+  "validation": {
+   "trades": 913,
+   "days": 455,
+   "symbols": 270,
+   "mean_r": -0.1207,
+   "win_pct": 15.4,
+   "be_win_pct": 22.2,
+   "pf": 0.639,
+   "mean_net_pct": -1.759,
+   "hit3_pct": 10.5,
+   "boot_p5": -0.1953,
+   "wo_best5": -0.2366,
+   "mean_r_2x": -0.2284
+  },
+  "episodes": {
+   "2008-04-28..2009-04-28": {
+    "trades": 36,
+    "days": 33,
+    "mean_r": -0.136
+   },
+   "2013-08-21..2014-02-14": {
+    "trades": 45,
+    "days": 33,
+    "mean_r": -0.018
+   },
+   "2015-06-22..2016-02-04": {
+    "trades": 43,
+    "days": 37,
+    "mean_r": -0.128
+   },
+   "2018-05-23..2018-11-28": {
+    "trades": 95,
+    "days": 62,
+    "mean_r": -0.251
+   },
+   "2019-09-17..2020-11-04": {
+    "trades": 162,
+    "days": 98,
+    "mean_r": -0.094
+   },
+   "2022-12-07..2023-07-18": {
+    "trades": 180,
+    "days": 97,
+    "mean_r": -0.22
+   },
+   "2025-01-03..2025-07-11": {
+    "trades": 172,
+    "days": 76,
+    "mean_r": 0.175
+   },
+   "2026-04-07..2026-12-11": {
+    "trades": 291,
+    "days": 118,
+    "mean_r": -0.226
+   },
+   "other": {
+    "trades": 34,
+    "days": 18,
+    "mean_r": 0.314
+   }
+  },
+  "ctrl": {
+   "design": {
+    "a": -0.0287,
+    "b": -0.0024
+   },
+   "validation": {
+    "a": -0.0827,
+    "b": -0.1105
+   }
+  },
+  "verdict": {
+   "pass": false,
+   "fails": [
+    "design mean/p5",
+    "design PF",
+    "design 2x",
+    "design controls",
+    "validation mean",
+    "validation 2x",
+    "validation PF",
+    "validation w/o best 5%",
+    "validation control a",
+    "validation episodes"
+   ]
+  }
+ },
+ "rsl-m10-e2": {
+  "design": {
+   "trades": 94,
+   "days": 87,
+   "symbols": 47,
+   "mean_r": -0.0555,
+   "win_pct": 27.7,
+   "be_win_pct": 30.8,
+   "pf": 0.858,
+   "mean_net_pct": -1.207,
+   "hit3_pct": 22.3,
+   "boot_p5": -0.213,
+   "wo_best5": -0.17,
+   "mean_r_2x": -0.2022
+  },
+  "validation": {
+   "trades": 597,
+   "days": 342,
+   "symbols": 228,
+   "mean_r": -0.059,
+   "win_pct": 18.4,
+   "be_win_pct": 21.3,
+   "pf": 0.837,
+   "mean_net_pct": -0.86,
+   "hit3_pct": 13.6,
+   "boot_p5": -0.1686,
+   "wo_best5": -0.214,
+   "mean_r_2x": -0.1657
+  },
+  "episodes": {
+   "2008-04-28..2009-04-28": {
+    "trades": 29,
+    "days": 25,
+    "mean_r": -0.445
+   },
+   "2013-08-21..2014-02-14": {
+    "trades": 27,
+    "days": 26,
+    "mean_r": 0.062
+   },
+   "2015-06-22..2016-02-04": {
+    "trades": 27,
+    "days": 26,
+    "mean_r": -0.131
+   },
+   "2018-05-23..2018-11-28": {
+    "trades": 62,
+    "days": 44,
+    "mean_r": -0.219
+   },
+   "2019-09-17..2020-11-04": {
+    "trades": 96,
+    "days": 62,
+    "mean_r": 0.046
+   },
+   "2022-12-07..2023-07-18": {
+    "trades": 124,
+    "days": 74,
+    "mean_r": -0.195
+   },
+   "2025-01-03..2025-07-11": {
+    "trades": 113,
+    "days": 63,
+    "mean_r": 0.35
+   },
+   "2026-04-07..2026-12-11": {
+    "trades": 191,
+    "days": 95,
+    "mean_r": -0.224
+   },
+   "other": {
+    "trades": 22,
+    "days": 14,
+    "mean_r": 0.495
+   }
+  },
+  "ctrl": {
+   "design": {
+    "a": 0.0677,
+    "b": -0.0377
+   },
+   "validation": {
+    "a": -0.0384,
+    "b": -0.1113
+   }
+  },
+  "verdict": {
+   "pass": false,
+   "fails": [
+    "design mean/p5",
+    "design PF",
+    "design 2x",
+    "design controls",
+    "validation mean",
+    "validation 2x",
+    "validation PF",
+    "validation w/o best 5%",
+    "validation control a",
+    "validation episodes"
+   ]
+  }
+ },
+ "rsl-m30-e1": {
+  "design": {
+   "trades": 58,
+   "days": 53,
+   "symbols": 36,
+   "mean_r": -0.0072,
+   "win_pct": 34.5,
+   "be_win_pct": 35.0,
+   "pf": 0.979,
+   "mean_net_pct": -0.437,
+   "hit3_pct": 19.0,
+   "boot_p5": -0.2233,
+   "wo_best5": -0.1209,
+   "mean_r_2x": -0.1523
+  },
+  "validation": {
+   "trades": 549,
+   "days": 322,
+   "symbols": 212,
+   "mean_r": -0.0884,
+   "win_pct": 16.0,
+   "be_win_pct": 20.5,
+   "pf": 0.74,
+   "mean_net_pct": -1.641,
+   "hit3_pct": 11.8,
+   "boot_p5": -0.2077,
+   "wo_best5": -0.2372,
+   "mean_r_2x": -0.1865
+  },
+  "episodes": {
+   "2008-04-28..2009-04-28": {
+    "trades": 16,
+    "days": 16,
+    "mean_r": 0.05
+   },
+   "2013-08-21..2014-02-14": {
+    "trades": 20,
+    "days": 16,
+    "mean_r": -0.023
+   },
+   "2015-06-22..2016-02-04": {
+    "trades": 10,
+    "days": 10,
+    "mean_r": -0.398
+   },
+   "2018-05-23..2018-11-28": {
+    "trades": 64,
+    "days": 48,
+    "mean_r": -0.231
+   },
+   "2019-09-17..2020-11-04": {
+    "trades": 80,
+    "days": 57,
+    "mean_r": 0.018
+   },
+   "2022-12-07..2023-07-18": {
+    "trades": 85,
+    "days": 56,
+    "mean_r": -0.175
+   },
+   "2025-01-03..2025-07-11": {
+    "trades": 111,
+    "days": 62,
+    "mean_r": 0.307
+   },
+   "2026-04-07..2026-12-11": {
+    "trades": 200,
+    "days": 95,
+    "mean_r": -0.294
+   },
+   "other": {
+    "trades": 21,
+    "days": 15,
+    "mean_r": 0.359
+   }
+  },
+  "ctrl": {
+   "design": {
+    "a": 0.0285,
+    "b": -0.0195
+   },
+   "validation": {
+    "a": -0.0799,
+    "b": -0.1112
+   }
+  },
+  "verdict": {
+   "pass": false,
+   "fails": [
+    "design mean/p5",
+    "design PF",
+    "design 2x",
+    "design controls",
+    "validation mean",
+    "validation 2x",
+    "validation PF",
+    "validation w/o best 5%",
+    "validation control a",
+    "validation episodes"
+   ]
+  }
+ },
+ "rsl-m30-e2": {
+  "design": {
+   "trades": 34,
+   "days": 33,
+   "symbols": 26,
+   "mean_r": -0.0827,
+   "win_pct": 29.4,
+   "be_win_pct": 34.0,
+   "pf": 0.81,
+   "mean_net_pct": -1.461,
+   "hit3_pct": 23.5,
+   "boot_p5": -0.3413,
+   "wo_best5": -0.2684,
+   "mean_r_2x": -0.2022
+  },
+  "validation": {
+   "trades": 362,
+   "days": 246,
+   "symbols": 177,
+   "mean_r": -0.0101,
+   "win_pct": 20.2,
+   "be_win_pct": 20.6,
+   "pf": 0.972,
+   "mean_net_pct": -0.48,
+   "hit3_pct": 14.4,
+   "boot_p5": -0.1703,
+   "wo_best5": -0.2002,
+   "mean_r_2x": -0.1074
+  },
+  "episodes": {
+   "2008-04-28..2009-04-28": {
+    "trades": 15,
+    "days": 14,
+    "mean_r": -0.432
+   },
+   "2013-08-21..2014-02-14": {
+    "trades": 10,
+    "days": 10,
+    "mean_r": 0.115
+   },
+   "2015-06-22..2016-02-04": {
+    "trades": 4,
+    "days": 4,
+    "mean_r": -0.426
+   },
+   "2018-05-23..2018-11-28": {
+    "trades": 44,
+    "days": 34,
+    "mean_r": -0.244
+   },
+   "2019-09-17..2020-11-04": {
+    "trades": 53,
+    "days": 41,
+    "mean_r": 0.211
+   },
+   "2022-12-07..2023-07-18": {
+    "trades": 60,
+    "days": 44,
+    "mean_r": -0.121
+   },
+   "2025-01-03..2025-07-11": {
+    "trades": 68,
+    "days": 49,
+    "mean_r": 0.599
+   },
+   "2026-04-07..2026-12-11": {
+    "trades": 129,
+    "days": 74,
+    "mean_r": -0.305
+   },
+   "other": {
+    "trades": 13,
+    "days": 9,
+    "mean_r": 0.461
+   }
+  },
+  "ctrl": {
+   "design": {
+    "a": 0.2931,
+    "b": -0.0977
+   },
+   "validation": {
+    "a": -0.0015,
+    "b": -0.0336
+   }
+  },
+  "verdict": {
+   "pass": false,
+   "fails": [
+    "design mean/p5",
+    "design PF",
+    "design 2x",
+    "design controls",
+    "validation mean",
+    "validation 2x",
+    "validation PF",
+    "validation w/o best 5%",
+    "validation control a",
+    "validation episodes"
+   ]
+  }
+ }
+}

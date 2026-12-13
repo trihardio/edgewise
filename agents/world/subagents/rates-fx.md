@@ -6,7 +6,7 @@ tools: [brief.week, quant.macro, lse.series, lse.economic_calendar, news.search,
 knowledge:
   method: ["World Week Report"]
   evidence: ["2026-12-08 Weekly direction model", "Market Theories"]
-  context: ["Yield Curve", "Real Yields and Gold", "Dollar and Emerging Markets", "Liquidity and Credit", "Forex"]
+  context: ["Yield Curve", "Real Yields and Gold", "Dollar and Emerging Markets", "Liquidity and Credit", "Fed Policy Rates and Funding", "Forex"]
   source: ["LSE Data", "Data Sources"]
 ---
 # Rates and FX analyst

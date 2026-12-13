@@ -82,7 +82,9 @@ function Demo({ demo, tz }: { demo: BatchDemo; tz: string }) {
     <section aria-label="Demo account">
       <MetricTiles metrics={[
         { label: 'Demo balance', value: money(demo.currency, demo.end), tone: up ? 'good' : 'bad', note: `from ${money(demo.currency, demo.start)}` },
-        { label: 'Return', value: sgn(demo.return_pct, 2, '%'), tone: up ? 'good' : 'bad', note: `${fmtDate(demo.first, tz)} to ${fmtDate(demo.last, tz)}` },
+        { label: 'Return', value: sgn(demo.return_pct, 2, '%'), tone: up ? 'good' : 'bad',
+          note: demo.orders ? `${sgn(demo.return_p5, 0, '%')} to ${sgn(demo.return_p95, 0, '%')} over ${demo.orders} orders`
+            : `${fmtDate(demo.first, tz)} to ${fmtDate(demo.last, tz)}` },
         { label: 'Max drawdown', value: `${num(demo.max_drawdown_pct, 1)}%`,
           tone: demo.halt_at ? 'bad' : 'neutral', note: demo.halt_at ? `hit the ${demo.halt_pct}% halt on ${fmtDate(demo.halt_at, tz)}` : undefined },
         { label: 'Trades taken', value: String(demo.taken), note: demo.skipped ? `${demo.skipped} skipped, no room` : 'none skipped' },
@@ -91,7 +93,9 @@ function Demo({ demo, tz }: { demo: BatchDemo; tz: string }) {
       <p className="mute ts-note">One account, out-of-sample trades of every stock in time order.
         <Info label="How the demo account works">One account starting at {money(demo.currency, demo.start)}, taking the out-of-sample trades of every stock in time order under config/risk.yaml:
         1% risk a trade, 20% max position, 5% max open risk, the stock bucket cap and no borrowing. Sized on the balance at entry in whole lots; a trade with no room left is skipped.
-        Not modelled: the daily loss stop and the same-cluster limit. The drawdown halt is shown, not applied.</Info></p>
+        Not modelled: the daily loss stop and the same-cluster limit. The drawdown halt is shown, not applied.
+        When several stocks enter at once and only some fit, which ones get the room changes the result a lot, so the account is run in {demo.orders ?? 1} random orders of those entries:
+        the figures are the median run, the Return note gives the 5th to 95th percentile. Jobs run before 2026-12-13 took them in ticker order.</Info></p>
     </section>
   )
 }

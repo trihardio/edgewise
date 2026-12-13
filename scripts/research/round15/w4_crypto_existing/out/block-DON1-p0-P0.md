@@ -1,0 +1,11 @@
+### D0 Donchian v1 parent  (DON1 p0 P0)
+
+- design: 904 tr, 42.9%/13.4% win/BE, +1.608R (2x +1.465), PF 4.845, b5 +1.245
+- validation: 1564 tr, 27.5%/27.3% win/BE, +0.006R (2x -0.055), PF 1.011, b5 -0.131; ex best 3 coins + 10 days -0.2044
+- controls design: rand {'mean': 0.8244, 'max': 0.889, 'n': 3}, shift {'mean': 1.4188, 'max': 1.4629, 'n': 3}
+- controls validation: rand {'mean': -0.0117, 'max': 0.0039, 'n': 3}, shift {'mean': -0.0274, 'max': -0.0105, 'n': 3}
+- per year (trades, mean R): 2017: 3, +0.749; 2018: 16, -0.583; 2019: 92, +0.096; 2020: 393, +1.977; 2021: 400, +1.687; 2022: 191, -0.561; 2023: 450, +0.345; 2024: 408, +0.221; 2025: 253, -0.384; 2026: 262, -0.123
+- by shared label: bear: D 160 tr, 58.1%/16.3% win/BE, +1.439R (2x +1.336), PF 7.114 / V 430 tr, 24.2%/32.4% win/BE, -0.185R (2x -0.216), PF 0.667 || bull: D 595 tr, 41.3%/11.3% win/BE, +2.023R (2x +1.849), PF 5.524 / V 808 tr, 25.4%/26.1% win/BE, -0.019R (2x -0.091), PF 0.964 || mixed: D 146 tr, 32.2%/27.6% win/BE, +0.122R (2x +0.056), PF 1.243 / V 326 tr, 37.1%/25.9% win/BE, +0.319R (2x +0.248), PF 1.691 || none: D 3 tr, 66.7%/38.5% win/BE, +0.749R (2x +0.699), PF 3.19 / V 0 trades
+- by fast-bear: 0: D 878 tr, 43.3%/13.3% win/BE, +1.663R (2x +1.517), PF 4.985 / V 1520 tr, 27.8%/27.3% win/BE, +0.015R (2x -0.046), PF 1.029 || 1: D 26 tr, 30.8%/50.6% win/BE, -0.253R (2x -0.294), PF 0.435 / V 44 tr, 15.9%/32.3% win/BE, -0.333R (2x -0.350), PF 0.397
+- pass items: ok D: n>=30 (or 20 days), ok D: mean>0, b5>0, ok D: PF>=1.2, ok D: 2x>0, ok D: beats rand+shift, ok V: n>=30 (or 20 days), ok V: mean>0, NO V: 2x>0, NO V: PF>=1.1, NO V: ex best 3 coins+10 days>0, NO V: beats rand, NO V: >=3 years positive (years with 10+ trades) => no pass
+- demo 100,000 (final %, max DD %, taken/skipped): P 1.0% 1x: +1021.2% [+1021,+1021] dd -90.8 (2468/0); P 1.0% 2x: +259.8% [+260,+260] dd -95.1 (2469/0); L 1.0% 1x: +92.2% [+69,+125] dd -39.4 (410/2058); L 1.0% 2x: +70.0% [+45,+90] dd -39.4 (404/2065); P 0.25% 1x: +548.1% [+548,+548] dd -37.7 (2468/0); P 0.25% 2x: +341.0% [+341,+341] dd -41.9 (2469/0); L 0.25% 1x: +183.6% [+171,+201] dd -20.6 (1175/1293); L 0.25% 2x: +140.8% [+133,+151] dd -23.2 (1165/1304)

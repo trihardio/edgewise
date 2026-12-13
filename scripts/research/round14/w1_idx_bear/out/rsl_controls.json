@@ -1,0 +1,42 @@
+{
+ "rsl-m10-e1": {
+  "a": {
+   "design": -0.0287,
+   "validation": -0.0827
+  },
+  "b": {
+   "design": -0.0024,
+   "validation": -0.1105
+  }
+ },
+ "rsl-m10-e2": {
+  "a": {
+   "design": 0.0677,
+   "validation": -0.0384
+  },
+  "b": {
+   "design": -0.0377,
+   "validation": -0.1113
+  }
+ },
+ "rsl-m30-e1": {
+  "a": {
+   "design": 0.0285,
+   "validation": -0.0799
+  },
+  "b": {
+   "design": -0.0195,
+   "validation": -0.1112
+  }
+ },
+ "rsl-m30-e2": {
+  "a": {
+   "design": 0.2931,
+   "validation": -0.0015
+  },
+  "b": {
+   "design": -0.0977,
+   "validation": -0.0336
+  }
+ }
+}

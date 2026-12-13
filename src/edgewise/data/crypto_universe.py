@@ -39,6 +39,13 @@ def leveraged(base: str, bases: set[str]) -> bool:
     return bool(m and m.group(1) in bases)
 
 
+def not_a_coin(base: str, bases: set[str]) -> bool:
+    """A stablecoin, fiat, gold or wrapped token (NOT_COINS), a leveraged token, or a ratio contract (ETHBTC: one coin
+    priced in another, both in the same list), so nothing a coin scan should trade."""
+    ratio = len(base) >= 6 and any(base.endswith(q) and base[:-3] in bases for q in ("BTC", "ETH"))
+    return base in NOT_COINS or leveraged(base, bases) or ratio
+
+
 def _get(url: str) -> Any:
     req = urllib.request.Request(url, headers={"User-Agent": "edgewise/0.1"})
     with binance_budget.urlopen(req, timeout=20) as r:
@@ -59,7 +66,7 @@ def _rank(tickers: list[dict[str, Any]], n: int, perps: set[str] | None = None) 
         if not sym.endswith("USDT"):
             continue
         base = sym[:-4]
-        if not base or base in NOT_COINS or leveraged(base, bases) or not re.fullmatch(r"[A-Z0-9]{1,15}", base):
+        if not base or not_a_coin(base, bases) or not re.fullmatch(r"[A-Z0-9]{1,15}", base):
             continue
         if perps is not None and base not in perps:
             continue
@@ -124,7 +131,7 @@ def _perp_rows(venue: str) -> list[dict[str, Any]]:
     for sym in live:
         base = _base(sym)
         # {1,20}: one-letter coins are real (W, S, A, ...: 13 live Binance perps on 2026-12-06)
-        if not sym.endswith("USDT") or base in NOT_COINS or leveraged(base, bases) \
+        if not sym.endswith("USDT") or not_a_coin(base, bases) \
                 or not re.fullmatch(r"[A-Z0-9]{1,20}", sym[:-4]) or vol.get(sym, 0) <= 0:
             continue  # stablecoins, gold tokens, odd ids, and contracts with no trading today
         rows.append({"symbol": f"{venue.upper()}:{sym}.P", "base": base, "quote_volume_24h": vol[sym]})

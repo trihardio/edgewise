@@ -1,0 +1,12 @@
+### I6 ICT v2, ATR% >= 20x cost  (ICT i6 I6)
+
+- design: 441 tr, 55.1%/48.5% win/BE, +0.102R (2x +0.056), PF 1.304, b5 -0.009
+- validation: 751 tr, 50.3%/51.9% win/BE, -0.025R (2x -0.065), PF 0.939, b5 -0.079; ex best 3 coins + 10 days -0.0989
+- controls design: rand {'mean': -0.0717, 'max': -0.0375, 'n': 3}, shift {'mean': -0.0777, 'max': 0.0201, 'n': 3}
+- controls validation: rand {'mean': -0.0432, 'max': -0.0185, 'n': 3}, shift {'mean': -0.049, 'max': -0.0317, 'n': 3}
+- per year (trades, mean R): 2020: 39, -0.026; 2021: 316, +0.143; 2022: 86, +0.009; 2023: 21, +0.163; 2024: 53, -0.048; 2025: 212, +0.012; 2026: 465, -0.048
+- by shared label: bear: D 95 tr, 51.6%/49.0% win/BE, +0.037R (2x -0.013), PF 1.107 / V 432 tr, 50.9%/52.9% win/BE, -0.032R (2x -0.071), PF 0.926 || bull: D 247 tr, 55.1%/49.6% win/BE, +0.080R (2x +0.029), PF 1.243 / V 217 tr, 47.0%/49.0% win/BE, -0.031R (2x -0.067), PF 0.925 || mixed: D 99 tr, 58.6%/46.5% win/BE, +0.220R (2x +0.191), PF 1.629 / V 102 tr, 54.9%/53.9% win/BE, +0.014R (2x -0.033), PF 1.04
+- by fast-bear: 0: D 255 tr, 52.2%/51.2% win/BE, +0.014R (2x -0.048), PF 1.039 / V 611 tr, 50.9%/50.4% win/BE, +0.009R (2x -0.032), PF 1.021 || 1: D 186 tr, 59.1%/45.3% win/BE, +0.222R (2x +0.199), PF 1.749 / V 140 tr, 47.9%/59.6% win/BE, -0.174R (2x -0.210), PF 0.621
+- pass items: ok D: n>=30 (or 20 days), NO D: mean>0, b5>0, ok D: PF>=1.2, ok D: 2x>0, ok D: beats rand+shift, ok V: n>=30 (or 20 days), NO V: mean>0, NO V: 2x>0, NO V: PF>=1.1, NO V: ex best 3 coins+10 days>0, NO V: beats rand, NO V: >=3 years positive (years with 10+ trades) => no pass
+- demo 100,000 (final %, max DD %, taken/skipped): P 1.0% 1x: +15.8% [+16,+16] dd -30.6 (1192/0); P 1.0% 2x: -29.5% [-30,-30] dd -50.3 (1193/0); L 1.0% 1x: -18.1% [-20,-14] dd -30.4 (961/231); L 1.0% 2x: -42.0% [-47,-40] dd -44.2 (941/252); P 0.25% 1x: +5.9% [+6,+6] dd -8.1 (1192/0); P 0.25% 2x: -6.6% [-7,-7] dd -15.5 (1193/0); L 0.25% 1x: -0.1% [-1,-0] dd -9.3 (1162/30); L 0.25% 2x: -11.6% [-12,-12] dd -16.4 (1140/53)
+- Monte Carlo (5,000 day-clustered draws): {'mean_R': [-0.036, 0.019, 0.081], 'total_R': [-41.682, 22.828, 99.72], 'maxdd_R': [17.993, 33.209, 66.778], 'maxdd_pct_0.25': [4.498, 8.302, 16.695], 'maxdd_pct_1': [17.993, 33.209, 66.778], 'p_minus5R_first': np.float64(0.505)}

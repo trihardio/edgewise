@@ -58,6 +58,36 @@ const COPY: Record<string, Copy> = {
     what: "The desk's favourite slope: it moves with what the market expects the Fed to do over two years.",
     tested: 'Not tested separately from 10y − 3m.',
   },
+  policy: {
+    title: 'Fed funds target range', src: 'FOMC target range, upper and lower limit', val: (v) => `${fmtNum(v - 0.125, 2)}–${fmtNum(v + 0.125, 2)}%`, chg: pp,
+    up: 'Raised in the last 13 weeks: borrowing got dearer.', down: 'Cut, or held, over the last 13 weeks.',
+    what: 'The range the Fed sets for overnight lending between banks. Every other dollar rate is priced off it.',
+    tested: 'Not a signal: it moves only at FOMC meetings, and markets price the move before it happens (see Priced Fed move).',
+  },
+  effr: {
+    title: 'Effective fed funds rate', src: 'New York Fed, EFFR', val: (v) => `${fmtNum(v, 2)}%`, chg: pp,
+    up: 'Overnight bank lending got dearer.', down: 'Overnight bank lending got cheaper.',
+    what: 'The rate banks actually paid each other overnight. It should sit inside the target range; drifting to the top means reserves are getting scarce.',
+    tested: 'Not tested by Lemma. Read it against the target range above.',
+  },
+  sofr: {
+    title: 'SOFR', src: 'New York Fed, secured overnight financing rate', val: (v) => `${fmtNum(v, 2)}%`, chg: pp,
+    up: 'Overnight cash against Treasuries got dearer.', down: 'Overnight cash against Treasuries got cheaper.',
+    what: 'The cost of borrowing cash overnight with Treasuries as collateral. Most US loans and derivatives are priced off it.',
+    tested: 'Not tested by Lemma. Read it with the funding gap beside it.',
+  },
+  funding_gap: {
+    title: 'Funding gap, SOFR − EFFR', src: 'SOFR minus EFFR', val: (v) => `${fmtSigned(v, 0)} bp`, chg: (v) => `${fmtSigned(v, 0)} bp`,
+    up: 'Repo dearer against fed funds than 13 weeks ago: cash is tighter.', down: 'Repo cheaper against fed funds than 13 weeks ago.',
+    what: 'Secured cash should cost less than unsecured. SOFR above EFFR means collateralised cash is scarce; month and quarter ends spike on their own.',
+    tested: 'Not tested by Lemma. A strain flag, read over weeks, not on one month-end day.',
+  },
+  priced_1y: {
+    title: 'Priced Fed move, 1 year', src: '1-year Treasury bill − EFFR', val: (v) => pp(v), chg: pp,
+    up: 'Fewer cuts, or more hikes, priced than 13 weeks ago.', down: 'More cuts priced than 13 weeks ago.',
+    what: 'What the bill market expects the policy rate to average over the next year, against today. Negative = cuts priced. A free proxy for FOMC pricing; fed funds futures are not free.',
+    tested: 'Against the EFFR that followed, 2001-2025, weekly: correlation 0.79; when it priced 0.25 points or more, the direction was right 86% of the time (549 weeks, overlapping, about 25 independent years). It forecasts the Fed, not stocks.',
+  },
 }
 const day = (t: number) => fmtDay(new Date(t * 1000).toISOString().slice(0, 10))
 
@@ -90,7 +120,7 @@ export function Macro() {
         <div className="q-grid">{m.items.map((it, i) => <Series key={it.key} it={it} full={i === m.items.length - 1 && m.items.length % 3 === 1} />)}</div>
         <div className="q-foot"><More label="Source and method">
           <p className="q-note">Source: FRED (Federal Reserve Bank of St. Louis), free, read at most twice a day. Each value is placed on the day a trader could first
-            have seen it, as of {fmtDay(m.asof)}: yields and spreads the next business day, the Fed balance sheet two days after its Wednesday, the dollar index up to a week late.
+            have seen it, as of {fmtDay(m.asof)}: yields, spreads, the Fed target and the New York Fed rates the next business day, the Fed balance sheet two days after its Wednesday, the dollar index up to a week late.
             The measurements are from Lemma's own study of 2026-11-25, last 30% of each history held out. These series explain the weather; none earned a place as a trade signal.</p>
         </More></div>
       </>)}</Ready>

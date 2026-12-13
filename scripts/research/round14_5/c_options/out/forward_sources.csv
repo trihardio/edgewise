@@ -1,0 +1,6 @@
+source,fridays,trades,trades_per_week,meanR,sd,win%,boot_p5,boot_p95,worst
+"S1 engine M validation 2023-2026, 1x costs",205,167,0.815,0.0598,0.475,71.3,-0.0099,0.1275,-1.001
+"S2 engine P prints 2024-11..2026-12, 1x costs",107,86,0.804,0.118,0.424,77.9,0.0283,0.1994,-1.001
+"S3 engine M validation, 2x costs",205,167,0.815,0.0083,0.452,70.1,-0.0582,0.0725,-1.002
+"S4 engine M validation, combo fee (E1)",205,167,0.815,0.0718,0.481,72.5,0.0011,0.1405,-1.001
+"S5 engine P prints, 2x costs",107,86,0.804,0.0693,0.406,76.7,-0.0163,0.1471,-1.002

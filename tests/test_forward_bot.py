@@ -27,6 +27,17 @@ def row(coin="SOL", side="long", rr=2.0, fired=True, flags=None, grade="C", bar=
             "plan": {"entry": 100.0, "stop": 100.0 - 5 * up, "targets": [100.0 + 10 * up], "atr_pct": 2.0, "value_traded": 5e6}}
 
 
+REAL_NOTICE_DUE = bot.notice_due
+
+
+@pytest.fixture(autouse=True)
+def _no_live_btc(monkeypatch):
+    """The fast-bear gate (D-190) reads live BTC bars and notice_due live Binance notices: off here unless a test
+    turns them on."""
+    monkeypatch.setattr(bot, "fast_bear", lambda: False)
+    monkeypatch.setattr(bot, "notice_due", lambda last, now: False)
+
+
 def job(rows, kind="intraday", id_="a" * 12, coins=()):
     return {"job_id": id_, "kind": kind, "status": "done", "started": 1.0, "finished": 10_000.0,
             "result": {"rows": rows, "coins": list(coins), "scanned": 559, "universe": 559, "strategies": [{"name": "S"}]}}
@@ -271,8 +282,8 @@ def test_a_check_scans_picks_sizes_and_places(world):
     assert all(p["ok"] and p["risk_pct"] <= bot.cap() for p in run["picks"]) and len(world.asked) == 1
     placed = orders()
     assert len(placed) == 3 and all(o["setup"]["bot"]["run"] == run["id"] and o["type"] == "market" for o in placed)
-    for o in placed:  # the size is the risk over the stop distance
-        assert o["qty"] * 5 == pytest.approx(100_000 * o["setup"]["bot"]["risk_pct"] / 100, rel=1e-3)
+    for o in placed:  # the size is the risk over the stop distance plus the 0.05% perp fees on 100 and 95 (D-190 audit)
+        assert o["qty"] * (5 + 195 * 0.0005) == pytest.approx(100_000 * o["setup"]["bot"]["risk_pct"] / 100, rel=1e-3)
     st = bot.status()
     assert st["open"]["orders"] == 3 and st["stage"] == "waiting" and st["next_at"] == 10_000.0 + 3_600
     assert (st["ai"]["calls_per_day"], bot._read("state.json", {})["ai"]["calls"]) == (24, 1)
@@ -297,6 +308,28 @@ def test_no_check_starts_while_the_lid_is_closed(world):
     world.lid = False  # opened: the check that was due starts at once
     bot.tick(10_015.0, world.ask)
     assert world.started == ["intraday"] and len(orders()) == 3
+
+
+def test_a_delisting_notice_starts_a_check_before_the_next_one_is_due(world, monkeypatch):
+    """Round 15 W3: waiting for the next check cost the delisting short -0.36R a trade on validation."""
+    play()
+    bot.tick(10_000.0, world.ask)
+    seen = len(world.started)
+    bot.tick(10_100.0, world.ask)
+    assert len(world.started) == seen  # the next check is an hour away
+    monkeypatch.setattr(bot, "notice_due", lambda last, now: last < 10_200.0 <= now)
+    bot.tick(10_200.0, world.ask)
+    assert len(world.started) == seen + 1
+
+
+def test_notice_due_is_the_first_hourly_open_five_minutes_after_the_notice(monkeypatch):
+    from edgewise.data import binance_notices as bn
+    monkeypatch.setattr(bn, "delistings", lambda: {"ABCUSDT": [10 * 3_600.0 + 3_400.0]})  # 10:56:40, entry 12:00
+    assert not REAL_NOTICE_DUE(0.0, 11 * 3_600.0 + 1)  # 11:00: the signal bar is still open
+    assert REAL_NOTICE_DUE(11 * 3_600.0 + 1, 12 * 3_600.0 + 15)
+    assert not REAL_NOTICE_DUE(12 * 3_600.0 + 15, 12 * 3_600.0 + 30)  # once only
+    monkeypatch.setattr(bn, "delistings", lambda: 1 / 0)
+    assert not REAL_NOTICE_DUE(0.0, 1e10)  # an unreadable feed leaves the regular check
 
 
 @pytest.mark.parametrize("reply", [RuntimeError("usage limit"), "I cannot help", '{"note": "no list"}'])
@@ -419,7 +452,8 @@ def test_a_limit_plan_is_placed_as_a_limit_order_at_the_smallest_size_and_kept_a
     o = orders()[0]
     assert (o["type"], o["price"], o["stop"], o["target"], o["expires"]) == ("limit", 98.0, 96.0, 102.0, 4e9)
     assert o["setup"]["order"] == "limit" and o["setup"]["spec"] == "limit:intraday" and o["setup"]["bot"]["run"] == run["id"]
-    assert o["qty"] * (o["price"] - o["stop"]) == pytest.approx(300)  # 0.3% of 100,000; fees come on top, as on every order
+    # 0.3% of 100,000 lost at the stop, the 0.05% perp fees on entry and stop included (D-190 audit)
+    assert o["qty"] * (o["price"] - o["stop"] + (o["price"] + o["stop"]) * 0.0005) == pytest.approx(300)
     shown = run["picks"][0]
     assert shown["order"] == "limit" and shown["size"] == "low" and shown["risk_pct"] == 0.3 and shown["price"] == 98.0
 
@@ -487,6 +521,18 @@ def test_limit_plans_can_be_turned_off_in_the_config():
     assert bot.limit_offers([job([], coins=[coin("SOL")])], set(), set(), CFG | {"limit_offer": 0}) == []
 
 
+def test_no_swing_limit_longs_while_btc_is_in_a_fast_bear(monkeypatch):
+    # round 14.5 B (D-190): BTC >15% below its close 30 days ago -> swing longs off, shorts and intraday untouched
+    coins = [coin("SOL", long=90.0, short=40.0), coin("ADA", long=60.0)]
+    jobs = [job([], coins=coins, kind=k) for k in ("intraday", "swing")]
+    cfg = CFG | {"limit_offer": {"intraday": 5, "swing": 5}}
+    monkeypatch.setattr(bot, "fast_bear", lambda: True)
+    got = [(c["kind"], c["row"]["symbol"][8:11], c["row"]["side"]) for c in bot.limit_offers(jobs, set(), set(), cfg)]
+    assert got == [("intraday", "SOL", "long"), ("intraday", "ADA", "long"), ("swing", "SOL", "short")]
+    monkeypatch.setattr(bot, "fast_bear", lambda: False)
+    assert [c["row"]["side"] for c in bot.limit_offers(jobs[1:], set(), set(), cfg)] == ["long", "long"]
+
+
 def test_limit_offer_can_be_set_for_each_kind():
     # Rassam, 2026-12-07: "stop the intraday limit plans" (D-175); swing ones stay
     jobs = [job([], coins=[coin("SOL")], kind=k) for k in ("intraday", "swing")]
@@ -524,7 +570,7 @@ def test_every_check_keeps_what_each_scan_did_and_why_its_setups_were_left_out(w
     assert run["scans"] == [{"kind": "intraday", "scanned": 559, "universe": 559, "strategies": 1, "fired": 5, "offered": 1,
                              "dropped": {"below 2R": 1, "its strategy failed on coins of this size": 1,
                                          "the coin's size could not be read": 1, "its strategy failed testing": 1},
-                             "plans": 3, "plans_offered": 2}]
+                             "near_misses": 0, "plans": 3, "plans_offered": 2}]  # IDLE: crypto takes no near-miss
 
 
 def test_setups_offered_before_and_held_coins_are_counted_as_such():
@@ -657,8 +703,79 @@ def test_the_idx_bot_waits_for_the_market_to_open(idx):
 
 def test_the_real_config_has_no_idx_rr_minimum():
     cfg = bot.yaml.safe_load((bot.ROOT / "config" / "screener.yaml").read_text())["forward_bot"]
-    assert cfg["idx"] == {"min_rr": 0} and cfg["min_rr"] >= 2
+    # 2026-12-13: the IDX bot takes every setup and the Brief's near-misses; the crypto bot does neither
+    assert cfg["idx"] == {"min_rr": 0, "take_all": True, "near_miss": True} and cfg["min_rr"] >= 2
+    assert not cfg.get("take_all") and not cfg.get("near_miss")
     assert bot.picker("idx")[0] == bot.picker("crypto")[0] == "haiku"
+
+
+ALL_IDX = {"idx": {"min_rr": 0, "take_all": True, "near_miss": True}}
+
+
+def test_the_idx_bot_takes_every_setup_and_the_agent_only_rates_them(idx, monkeypatch):
+    """Rassam, 2026-12-13: all picks. One the agent leaves out is still taken, at the low size."""
+    monkeypatch.setattr(bot, "config", lambda: CFG | ALL_IDX)
+    idx.reply = {"note": "ok", "picks": [{"id": 1, "confidence": "high", "why": "w", "against": "a"}]}
+    bot.save_settings(running=True, now=MON_10, market="idx")
+    bot.tick(MON_10, idx.ask, market="idx")
+    assert idx.asked[0].startswith("Rate every one of these 4: all of them are taken")
+    picks = bot.status("idx")["runs"][0]["picks"]
+    assert len(picks) == len(orders()) == 4 and all(p["ok"] for p in picks)
+    assert sorted(p["confidence"] for p in picks) == ["high", "low", "low", "low"]
+    assert sum(p["why"].startswith("Not rated by the agent") for p in picks) == 3
+    assert bot.max_picks(37, bot.config_for("idx")) == 37 and bot.max_picks(37, bot.config_for("crypto")) == 20
+
+
+def test_near_misses_are_offered_one_a_stock_and_never_beside_a_setup_that_fired():
+    cfg = {**CFG, **ALL_IDX["idx"]}
+    spec = lambda r, s: r | {"spec": f"strategies/{s}.yaml"}
+    rows = [spec(idx_row("BBRI"), "a"), spec(idx_row("BBRI") | {"fired": False}, "b"),   # BBRI fired: no near-miss
+            spec(idx_row("TLKM") | {"fired": False}, "a"), spec(idx_row("TLKM") | {"fired": False}, "b"),
+            spec(idx_row("ASII") | {"fired": False}, "a")]
+    found, cands = bot.candidates([job(rows)], set(), set(), cfg)
+    got = sorted((bot.asset(c["row"]["symbol"]), c["row"]["spec"], c["order"]) for c in cands)
+    assert found == 1 and got == [("IDX:ASII", "strategies/a.yaml", "near_miss"), ("IDX:BBRI", "strategies/a.yaml", "market"),
+                                  ("IDX:TLKM", "strategies/a.yaml", "near_miss")]  # each stock's first row in scan order
+    assert [c["order"] for c in bot.candidates([job(rows)], set(), set(), {**CFG, "min_rr": 0})[1]] == ["market"]
+    _, held = bot.candidates([job(rows)], set(), {bot.asset("IDX:TLKM")}, cfg)
+    assert bot.asset("IDX:TLKM") not in {bot.asset(c["row"]["symbol"]) for c in held}
+
+
+def test_a_near_miss_is_bought_at_market_at_the_low_size_and_judged_apart(idx, monkeypatch):
+    """Even when its strategy enters on a buy stop: Rassam chose market entries for the Brief's picks."""
+    from edgewise.forwardtest import brief
+    monkeypatch.setattr(bot, "config", lambda: CFG | ALL_IDX)
+    monkeypatch.setattr(bot, "route", lambda spec, root=bot.ROOT: "2026-12-13")  # a paper-route strategy: not FLAT
+    r = idx_row("BBRI") | {"fired": False, "met": 4, "total": 5}
+    r["plan"] = r["plan"] | {"entry_stop": {"within_bars": 2, "bar_time": 1}}
+    idx.rows = [r]
+    idx.reply = {"note": "ok", "picks": [{"id": 1, "confidence": "high", "why": "w", "against": "a"}]}
+    bot.save_settings(running=True, now=MON_10, market="idx")
+    bot.tick(MON_10, idx.ask, market="idx")
+    assert "NEAR-MISS, untested: its entry has not fired (4 of 5 conditions hold)" in idx.asked[0]
+    assert "buy stop at" not in idx.asked[0]
+    (o,) = orders()
+    assert o["type"] == "market" and o["setup"]["near_miss"] and o["setup"]["plan"]["entry_stop"] is None
+    assert (o["setup"]["bot"]["size"], o["setup"]["bot"]["risk_pct"]) == ("low", CFG["risk_pct"]["low"])
+    assert bot.status("idx")["runs"][0]["picks"][0]["order"] == "near_miss"
+    assert brief._order(o) == "near_miss" and brief._order({"setup": {"fired": False}}) == "market"
+    assert "near-miss the IDX bot bought at market" in brief.why(o["setup"] | {"how": "recorded", "grade": "B"})
+
+
+def test_the_agent_sees_how_thin_a_stock_is():
+    """Most IDX stocks trade under Rp 1bn a day; a median of 0 is known, not unknown."""
+    assert [bot._traded(v, "idx") for v in (25e9, 2e8, 0.0, None)] == [
+        "traded Rp 25.0bn a day", "traded Rp 200m a day", "traded Rp 0m a day", "volume unknown"]
+    assert bot._traded(5e6, "crypto") == "24h volume $5.0M"
+
+
+def test_a_near_miss_never_counts_for_its_strategys_paper_route():
+    spec, since = "strategies/x.yaml", "2026-12-13"
+    t = datetime(2026, 12, 14).timestamp()
+    trades = [{"setup": {"spec": spec}, "opened": t, "r": 2.0},
+              {"setup": {"spec": spec, "near_miss": True}, "opened": t, "r": -1.0}]
+    rec = bot.route_record(spec, since, {"trades": trades})
+    assert (rec["trades"], rec["total_r"]) == (1, 2.0)
 
 
 def test_the_api_runs_each_markets_bot_apart(idx):
@@ -730,3 +847,59 @@ def test_the_agent_still_picks_the_rest_beside_a_flat_signal(world):
     run = bot.status()["runs"][0]
     assert len(world.asked) == 1 and run["candidates"] == 1 and "SOL" not in world.asked[0]
     assert sorted(p["size"] for p in run["picks"]) == ["flat", "high"] and len(orders()) == 2
+
+
+# ── D-188: the paper route ───────────────────────────────────
+ROUTE = "strategies/r14-test-route.yaml"
+
+
+def test_route_reads_its_since_date_and_nothing_else(tmp_path):
+    (tmp_path / "strategies").mkdir()
+    (tmp_path / ROUTE).write_text("name: x\npaper_route: {since: 2026-12-12}\n")
+    (tmp_path / "strategies/plain.yaml").write_text("name: y\n")
+    assert bot.route(ROUTE, tmp_path) == "2026-12-12"
+    assert bot.route("strategies/plain.yaml", tmp_path) is None
+    assert bot.route("strategies/missing.yaml", tmp_path) is None and bot.route(None, tmp_path) is None
+
+
+def _trades(rs, spec=ROUTE, opened=1_800_000_000.0):
+    return {"trades": [{"setup": {"spec": spec}, "opened": opened, "r": r} for r in rs]}
+
+
+def test_route_record_applies_risk_yamls_kill_and_promote_rule():
+    since = "2026-12-12"  # 1,765,497,600 UTC; every trade below opens after it unless said
+    assert bot.route_record(ROUTE, since, _trades([-1.0] * 4))["state"] == "running"
+    assert bot.route_record(ROUTE, since, _trades([-1.0] * 5))["state"] == "killed"         # -5R total
+    assert bot.route_record(ROUTE, since, _trades([0.3, -0.31] * 15))["state"] == "killed"  # 30 trades, mean < 0
+    assert bot.route_record(ROUTE, since, _trades([0.1] * 30))["state"] == "running"        # positive, under +0.15R
+    rec = bot.route_record(ROUTE, since, _trades([0.2] * 30))
+    assert (rec["state"], rec["trades"], rec["risk_pct"]) == ("promote", 30, 0.25)
+    old = _trades([-1.0] * 9, opened=1_700_000_000.0)["trades"] + _trades([-1.0] * 9, spec="strategies/other.yaml")["trades"]
+    assert bot.route_record(ROUTE, since, {"trades": old})["trades"] == 0  # before `since`, or another strategy
+
+
+def test_a_paper_route_signal_is_taken_flat_until_its_kill_rule_fires(world, monkeypatch):
+    monkeypatch.setattr(bot, "route", lambda spec, root=None: "2026-12-12" if spec == ROUTE else None)
+    world.rows = [row("SOL", "short") | {"spec": ROUTE}]
+    play()
+    bot.tick(10_000.0, world.ask)
+    (p,) = bot.status()["runs"][0]["picks"]
+    assert not world.asked and (p["size"], p["risk_pct"], p["ok"]) == ("flat", min(0.25, bot.cap()), True)
+    led = broker.load(bot.LEDGER)
+    broker.save(led | _trades([-1.0] * 5), bot.LEDGER)
+    world.rows = [row("ADA", "short") | {"spec": ROUTE}]
+    bot.tick(10_000.0 + 3_600, world.ask)
+    (p,) = bot.status()["runs"][0]["picks"]
+    assert not p["ok"] and "paper route is stopped" in p["error"] and len(orders()) == 1
+
+
+def test_a_paper_route_typo_stops_the_strategy_from_loading(tmp_path):
+    from edgewise.strategies.spec import check_route, load_spec
+
+    assert check_route(None) == [] and check_route({"since": "2026-12-12"}) == []
+    assert check_route({"since": "soon"}) and check_route({"since": "2026-12-12", "risk_pct": 1}) and check_route("x")
+    f = tmp_path / "s.yaml"
+    f.write_text("name: s\nmarket: crypto\nsymbols: [BINANCE:BTCUSDT]\ntimeframe: 1d\nlong: {rules: ['close > 0']}\n"
+                 "paper_route: {since: 2026-12-12, risk_pct: 1.0}\n")
+    with pytest.raises(ValueError, match="paper_route"):
+        load_spec(f)

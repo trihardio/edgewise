@@ -1,0 +1,1148 @@
+[
+ {
+  "v": {
+   "id": "V30",
+   "fam": "F3c",
+   "side": 1,
+   "entry": "E1",
+   "z": 2.0,
+   "k": 0.0,
+   "hold": 480,
+   "S_atr": 1.5,
+   "S_min": 0.006,
+   "tR": 2.0,
+   "be": false,
+   "regimes": [
+    "bear",
+    "mixed"
+   ],
+   "parent": "V13",
+   "step": "c_regime+e_wide"
+  },
+  "s1": {
+   "signals": 328,
+   "n": 328,
+   "fill": 1.0,
+   "days": 228,
+   "win": 0.4329268292682927,
+   "be_win": 0.4364798608508517,
+   "meanR": -0.007140747568612126,
+   "meanR_filled": -0.007140747568612126,
+   "pf": 0.985645245904117,
+   "net_pct": -0.047521327254094844,
+   "S_pct": 1.263790132933319,
+   "boot5": -0.12053988269122788,
+   "noTop10d": -0.14324849302796963,
+   "by_sym": {
+    "BTC": 0.029940464021503972,
+    "ETH": -0.04955389808018282
+   },
+   "per_year": 83.60223307745987,
+   "why": {
+    "time": 134,
+    "stop": 132,
+    "target": 62
+   }
+  },
+  "s2": {
+   "signals": 329,
+   "n": 329,
+   "fill": 1.0,
+   "days": 228,
+   "win": 0.39209726443769,
+   "be_win": 0.4705350519338605,
+   "meanR": -0.15948455425909802,
+   "meanR_filled": -0.15948455425909802,
+   "pf": 0.7257799181997233,
+   "net_pct": -0.20228896983538355,
+   "S_pct": 1.2625569300793993,
+   "boot5": -0.2764111643812343,
+   "noTop10d": -0.29672293282467777,
+   "by_sym": {
+    "BTC": -0.16163884000098427,
+    "ETH": -0.15700642164098044
+   },
+   "per_year": 83.85711793440335,
+   "why": {
+    "stop": 136,
+    "time": 134,
+    "target": 59
+   }
+  },
+  "cells": {
+   "regime": {
+    "bear": {
+     "n": 220,
+     "meanR": 0.0067
+    },
+    "mixed": {
+     "n": 108,
+     "meanR": -0.0353
+    }
+   },
+   "fast": {
+    "0.0": {
+     "n": 261,
+     "meanR": -0.0173
+    },
+    "1.0": {
+     "n": 67,
+     "meanR": 0.0326
+    }
+   },
+   "year": {
+    "2023": {
+     "n": 55,
+     "meanR": 0.1081
+    },
+    "2024": {
+     "n": 49,
+     "meanR": -0.2122
+    },
+    "2025": {
+     "n": 79,
+     "meanR": 0.0119
+    },
+    "2026": {
+     "n": 145,
+     "meanR": 0.0081
+    }
+   }
+  },
+  "ctrl_a_mean_p95": [
+   -0.1230954863279376,
+   -0.04571612251134425
+  ],
+  "ctrl_b_mean_p95": [
+   -0.13811763825623805,
+   -0.0562076005200198
+  ],
+  "check": {
+   "trades>=30_or_days>=20": true,
+   "meanR>0": false,
+   "2x>0": false,
+   "pf>=1.1": false,
+   "without_best_coin>0": false,
+   "without_best_10_days>0": false,
+   "beats_ctrl_a": true,
+   "years_positive>=3_of_traded": true,
+   "years": {
+    "2023": 0.1081,
+    "2024": -0.2122,
+    "2025": 0.0119,
+    "2026": 0.0081
+   },
+   "PASS": false
+  },
+  "mc_design": {
+   "draws": 5000,
+   "meanR_5_50_95": [
+    0.0686,
+    0.2248,
+    0.3774
+   ],
+   "totalR_5_50_95": [
+    13.5916,
+    45.7944,
+    78.942
+   ],
+   "maxDD_pct_0.25_5_50_95": [
+    -4.4674,
+    -2.4606,
+    -1.4686
+   ],
+   "maxDD_pct_1_5_50_95": [
+    -16.9028,
+    -9.5864,
+    -5.7787
+   ],
+   "P(-5R before +5R)": 0.1896,
+   "P(+5R before -5R)": 0.8104,
+   "P(neither)": 0.0
+  },
+  "mc_validation": {
+   "draws": 5000,
+   "meanR_5_50_95": [
+    -0.1225,
+    -0.0065,
+    0.1095
+   ],
+   "totalR_5_50_95": [
+    -39.5423,
+    -2.1042,
+    36.142
+   ],
+   "maxDD_pct_0.25_5_50_95": [
+    -11.7454,
+    -6.2686,
+    -3.2034
+   ],
+   "maxDD_pct_1_5_50_95": [
+    -40.0402,
+    -23.342,
+    -12.443
+   ],
+   "P(-5R before +5R)": 0.5218,
+   "P(+5R before -5R)": 0.4782,
+   "P(neither)": 0.0
+  },
+  "demo": {
+   "design_k1_risk0.25": {
+    "trades": 204,
+    "skipped_by_limits": 0,
+    "total_pct": 12.04,
+    "cagr_pct": 7.54,
+    "max_dd_pct": -1.93,
+    "trades_per_year": 130.4,
+    "drawdown_halt_15pct_hit": null,
+    "leverage_median": 0.16,
+    "share_trades_leverage_gt_3x": 0.0,
+    "max_dd_pct_sameday_shuffle_p5_worst": -1.93,
+    "max_dd_pct_exit_order_no_limits": -1.93
+   },
+   "design_k1_risk1.0": {
+    "trades": 204,
+    "skipped_by_limits": 0,
+    "total_pct": 55.55,
+    "cagr_pct": 32.63,
+    "max_dd_pct": -7.53,
+    "trades_per_year": 130.4,
+    "drawdown_halt_15pct_hit": null,
+    "leverage_median": 0.64,
+    "share_trades_leverage_gt_3x": 0.0,
+    "max_dd_pct_sameday_shuffle_p5_worst": -7.53,
+    "max_dd_pct_exit_order_no_limits": -7.53
+   },
+   "design_k2_risk0.25": {
+    "trades": 204,
+    "skipped_by_limits": 0,
+    "total_pct": 6.78,
+    "cagr_pct": 4.28,
+    "max_dd_pct": -2.22,
+    "trades_per_year": 130.4,
+    "drawdown_halt_15pct_hit": null,
+    "leverage_median": 0.16,
+    "share_trades_leverage_gt_3x": 0.0
+   },
+   "design_k2_risk1.0": {
+    "trades": 204,
+    "skipped_by_limits": 0,
+    "total_pct": 28.42,
+    "cagr_pct": 17.34,
+    "max_dd_pct": -8.65,
+    "trades_per_year": 130.4,
+    "drawdown_halt_15pct_hit": null,
+    "leverage_median": 0.64,
+    "share_trades_leverage_gt_3x": 0.0
+   },
+   "validation_k1_risk0.25": {
+    "trades": 328,
+    "skipped_by_limits": 0,
+    "total_pct": -0.74,
+    "cagr_pct": -0.19,
+    "max_dd_pct": -3.76,
+    "trades_per_year": 83.6,
+    "drawdown_halt_15pct_hit": null,
+    "leverage_median": 0.22,
+    "share_trades_leverage_gt_3x": 0.0,
+    "max_dd_pct_sameday_shuffle_p5_worst": -3.76,
+    "max_dd_pct_exit_order_no_limits": -3.76
+   },
+   "validation_k1_risk1.0": {
+    "trades": 328,
+    "skipped_by_limits": 0,
+    "total_pct": -4.76,
+    "cagr_pct": -1.24,
+    "max_dd_pct": -14.43,
+    "trades_per_year": 83.6,
+    "drawdown_halt_15pct_hit": null,
+    "leverage_median": 0.88,
+    "share_trades_leverage_gt_3x": 0.0,
+    "max_dd_pct_sameday_shuffle_p5_worst": -14.44,
+    "max_dd_pct_exit_order_no_limits": -14.44
+   },
+   "validation_k2_risk0.25": {
+    "trades": 329,
+    "skipped_by_limits": 0,
+    "total_pct": -12.44,
+    "cagr_pct": -3.33,
+    "max_dd_pct": -12.53,
+    "trades_per_year": 83.9,
+    "drawdown_halt_15pct_hit": null,
+    "leverage_median": 0.22,
+    "share_trades_leverage_gt_3x": 0.0
+   },
+   "validation_k2_risk1.0": {
+    "trades": 327,
+    "skipped_by_limits": 2,
+    "total_pct": -41.49,
+    "cagr_pct": -12.77,
+    "max_dd_pct": -41.72,
+    "trades_per_year": 83.3,
+    "drawdown_halt_15pct_hit": "2024-08-24",
+    "leverage_median": 0.88,
+    "share_trades_leverage_gt_3x": 0.0
+   }
+  }
+ },
+ {
+  "v": {
+   "id": "V30_nogate",
+   "fam": "F3c",
+   "side": 1,
+   "entry": "E1",
+   "z": 2.0,
+   "k": 0.0,
+   "hold": 480,
+   "S_atr": 1.5,
+   "S_min": 0.006,
+   "tR": 2.0,
+   "be": false,
+   "regimes": null,
+   "parent": "V13",
+   "step": "c_regime+e_wide"
+  },
+  "s1": {
+   "signals": 781,
+   "n": 781,
+   "fill": 1.0,
+   "days": 559,
+   "win": 0.4084507042253521,
+   "be_win": 0.423760736168751,
+   "meanR": -0.03206718562370028,
+   "meanR_filled": -0.03206718562370028,
+   "pf": 0.9389248642766205,
+   "net_pct": -0.059425623423467855,
+   "S_pct": 1.229420098238571,
+   "boot5": -0.10561769293703849,
+   "noTop10d": -0.08867435968036808,
+   "by_sym": {
+    "BTC": 0.024907858738614636,
+    "ETH": -0.0943884137733638
+   },
+   "per_year": 199.06507327285414,
+   "why": {
+    "stop": 320,
+    "time": 304,
+    "target": 157
+   }
+  },
+  "s2": {
+   "signals": 782,
+   "n": 782,
+   "fill": 1.0,
+   "days": 559,
+   "win": 0.3721227621483376,
+   "be_win": 0.45598223002008526,
+   "meanR": -0.17900163401100253,
+   "meanR_filled": -0.17900163401100253,
+   "pf": 0.7070932061979782,
+   "net_pct": -0.20800681639238636,
+   "S_pct": 1.2289452213789231,
+   "boot5": -0.2534114117238276,
+   "noTop10d": -0.2361099725714825,
+   "by_sym": {
+    "BTC": -0.14867501257740617,
+    "ETH": -0.21225522158832405
+   },
+   "per_year": 199.3199581297976,
+   "why": {
+    "stop": 329,
+    "time": 302,
+    "target": 151
+   }
+  },
+  "cells": {
+   "regime": {
+    "bear": {
+     "n": 220,
+     "meanR": 0.0067
+    },
+    "bull": {
+     "n": 453,
+     "meanR": -0.0501
+    },
+    "mixed": {
+     "n": 108,
+     "meanR": -0.0353
+    }
+   },
+   "fast": {
+    "0.0": {
+     "n": 711,
+     "meanR": -0.0351
+    },
+    "1.0": {
+     "n": 70,
+     "meanR": -0.0016
+    }
+   },
+   "year": {
+    "2023": {
+     "n": 164,
+     "meanR": 0.0079
+    },
+    "2024": {
+     "n": 220,
+     "meanR": -0.1038
+    },
+    "2025": {
+     "n": 228,
+     "meanR": -0.0487
+    },
+    "2026": {
+     "n": 169,
+     "meanR": 0.045
+    }
+   }
+  },
+  "ctrl_a_mean_p95": [
+   -0.14468086963203752,
+   -0.08548716153768789
+  ],
+  "ctrl_b_mean_p95": [
+   -0.15661897150787354,
+   -0.096794718233248
+  ],
+  "check": {
+   "trades>=30_or_days>=20": true,
+   "meanR>0": false,
+   "2x>0": false,
+   "pf>=1.1": false,
+   "without_best_coin>0": false,
+   "without_best_10_days>0": false,
+   "beats_ctrl_a": true,
+   "years_positive>=3_of_traded": false,
+   "years": {
+    "2023": 0.0079,
+    "2024": -0.1038,
+    "2025": -0.0487,
+    "2026": 0.045
+   },
+   "PASS": false
+  },
+  "mc_design": {
+   "draws": 5000,
+   "meanR_5_50_95": [
+    0.0068,
+    0.1257,
+    0.2447
+   ],
+   "totalR_5_50_95": [
+    2.0252,
+    38.3555,
+    76.077
+   ],
+   "maxDD_pct_0.25_5_50_95": [
+    -6.4771,
+    -3.4761,
+    -2.0611
+   ],
+   "maxDD_pct_1_5_50_95": [
+    -23.8834,
+    -13.3765,
+    -8.0993
+   ],
+   "P(-5R before +5R)": 0.291,
+   "P(+5R before -5R)": 0.709,
+   "P(neither)": 0.0
+  },
+  "mc_validation": {
+   "draws": 5000,
+   "meanR_5_50_95": [
+    -0.105,
+    -0.0315,
+    0.0417
+   ],
+   "totalR_5_50_95": [
+    -80.9808,
+    -24.4871,
+    32.9306
+   ],
+   "maxDD_pct_0.25_5_50_95": [
+    -21.5184,
+    -12.0051,
+    -5.996
+   ],
+   "maxDD_pct_1_5_50_95": [
+    -63.2677,
+    -41.51,
+    -22.5652
+   ],
+   "P(-5R before +5R)": 0.5588,
+   "P(+5R before -5R)": 0.4412,
+   "P(neither)": 0.0
+  },
+  "demo": {
+   "design_k1_risk0.25": {
+    "trades": 304,
+    "skipped_by_limits": 0,
+    "total_pct": 9.9,
+    "cagr_pct": 4.27,
+    "max_dd_pct": -2.64,
+    "trades_per_year": 134.6,
+    "drawdown_halt_15pct_hit": null,
+    "leverage_median": 0.16,
+    "share_trades_leverage_gt_3x": 0.0,
+    "max_dd_pct_sameday_shuffle_p5_worst": -2.64,
+    "max_dd_pct_exit_order_no_limits": -2.64
+   },
+   "design_k1_risk1.0": {
+    "trades": 304,
+    "skipped_by_limits": 0,
+    "total_pct": 43.35,
+    "cagr_pct": 17.28,
+    "max_dd_pct": -10.38,
+    "trades_per_year": 134.6,
+    "drawdown_halt_15pct_hit": null,
+    "leverage_median": 0.66,
+    "share_trades_leverage_gt_3x": 0.0,
+    "max_dd_pct_sameday_shuffle_p5_worst": -10.38,
+    "max_dd_pct_exit_order_no_limits": -10.38
+   },
+   "design_k2_risk0.25": {
+    "trades": 304,
+    "skipped_by_limits": 0,
+    "total_pct": 2.22,
+    "cagr_pct": 0.97,
+    "max_dd_pct": -4.05,
+    "trades_per_year": 134.6,
+    "drawdown_halt_15pct_hit": null,
+    "leverage_median": 0.16,
+    "share_trades_leverage_gt_3x": 0.0
+   },
+   "design_k2_risk1.0": {
+    "trades": 304,
+    "skipped_by_limits": 0,
+    "total_pct": 7.32,
+    "cagr_pct": 3.17,
+    "max_dd_pct": -16.11,
+    "trades_per_year": 134.6,
+    "drawdown_halt_15pct_hit": "2021-05-29",
+    "leverage_median": 0.66,
+    "share_trades_leverage_gt_3x": 0.0
+   },
+   "validation_k1_risk0.25": {
+    "trades": 781,
+    "skipped_by_limits": 0,
+    "total_pct": -6.43,
+    "cagr_pct": -1.68,
+    "max_dd_pct": -10.1,
+    "trades_per_year": 199.1,
+    "drawdown_halt_15pct_hit": null,
+    "leverage_median": 0.23,
+    "share_trades_leverage_gt_3x": 0.0,
+    "max_dd_pct_sameday_shuffle_p5_worst": -10.08,
+    "max_dd_pct_exit_order_no_limits": -10.08
+   },
+   "validation_k1_risk1.0": {
+    "trades": 777,
+    "skipped_by_limits": 4,
+    "total_pct": -28.53,
+    "cagr_pct": -8.2,
+    "max_dd_pct": -36.65,
+    "trades_per_year": 198.0,
+    "drawdown_halt_15pct_hit": "2023-03-13",
+    "leverage_median": 0.91,
+    "share_trades_leverage_gt_3x": 0.0,
+    "max_dd_pct_sameday_shuffle_p5_worst": -36.59,
+    "max_dd_pct_exit_order_no_limits": -36.29
+   },
+   "validation_k2_risk0.25": {
+    "trades": 782,
+    "skipped_by_limits": 0,
+    "total_pct": -29.81,
+    "cagr_pct": -8.63,
+    "max_dd_pct": -29.88,
+    "trades_per_year": 199.3,
+    "drawdown_halt_15pct_hit": "2024-08-23",
+    "leverage_median": 0.23,
+    "share_trades_leverage_gt_3x": 0.0
+   },
+   "validation_k2_risk1.0": {
+    "trades": 774,
+    "skipped_by_limits": 8,
+    "total_pct": -77.59,
+    "cagr_pct": -31.7,
+    "max_dd_pct": -77.68,
+    "trades_per_year": 197.3,
+    "drawdown_halt_15pct_hit": "2023-03-11",
+    "leverage_median": 0.91,
+    "share_trades_leverage_gt_3x": 0.0
+   }
+  }
+ },
+ {
+  "v": {
+   "id": "V23",
+   "fam": "F3c",
+   "side": 1,
+   "entry": "E1",
+   "z": 2.0,
+   "k": 0.0,
+   "hold": 480,
+   "S_atr": 0.75,
+   "S_min": 0.003,
+   "tR": 2.0,
+   "be": false,
+   "regimes": [
+    "bear",
+    "mixed"
+   ],
+   "parent": "V13",
+   "step": "c_regime"
+  },
+  "s1": {
+   "signals": 367,
+   "n": 367,
+   "fill": 1.0,
+   "days": 228,
+   "win": 0.4032697547683924,
+   "be_win": 0.41255632210242316,
+   "meanR": -0.02617495823748725,
+   "meanR_filled": -0.02617495823748725,
+   "pf": 0.9622780691417407,
+   "net_pct": -0.03515223577515191,
+   "S_pct": 0.6247115277099025,
+   "boot5": -0.15448812512916757,
+   "noTop10d": -0.16704678389947822,
+   "by_sym": {
+    "BTC": -0.0585940436050833,
+    "ETH": 0.013513861424660654
+   },
+   "per_year": 93.54274249825541,
+   "why": {
+    "stop": 203,
+    "target": 136,
+    "time": 28
+   }
+  },
+  "s2": {
+   "signals": 368,
+   "n": 368,
+   "fill": 1.0,
+   "days": 228,
+   "win": 0.38315217391304346,
+   "be_win": 0.4916414319758376,
+   "meanR": -0.3062307291635424,
+   "meanR_filled": -0.3062307291635424,
+   "pf": 0.6422659941837794,
+   "net_pct": -0.17693517348331966,
+   "S_pct": 0.6248353220036496,
+   "boot5": -0.439477733223168,
+   "noTop10d": -0.44881280984275873,
+   "by_sym": {
+    "BTC": -0.3470690949705938,
+    "ETH": -0.2565358502899016
+   },
+   "per_year": 93.79762735519888,
+   "why": {
+    "stop": 210,
+    "target": 131,
+    "time": 27
+   }
+  },
+  "cells": {
+   "regime": {
+    "bear": {
+     "n": 252,
+     "meanR": 0.0229
+    },
+    "mixed": {
+     "n": 115,
+     "meanR": -0.1336
+    }
+   },
+   "fast": {
+    "0.0": {
+     "n": 293,
+     "meanR": -0.0891
+    },
+    "1.0": {
+     "n": 74,
+     "meanR": 0.223
+    }
+   },
+   "year": {
+    "2023": {
+     "n": 59,
+     "meanR": 0.2815
+    },
+    "2024": {
+     "n": 52,
+     "meanR": -0.1535
+    },
+    "2025": {
+     "n": 86,
+     "meanR": -0.1478
+    },
+    "2026": {
+     "n": 170,
+     "meanR": -0.0324
+    }
+   }
+  },
+  "ctrl_a_mean_p95": [
+   -0.2689672469159548,
+   -0.1462125109817582
+  ],
+  "ctrl_b_mean_p95": [
+   -0.31500400234009956,
+   -0.21391259204541999
+  ],
+  "check": {
+   "trades>=30_or_days>=20": true,
+   "meanR>0": false,
+   "2x>0": false,
+   "pf>=1.1": false,
+   "without_best_coin>0": false,
+   "without_best_10_days>0": false,
+   "beats_ctrl_a": true,
+   "years_positive>=3_of_traded": false,
+   "years": {
+    "2023": 0.2815,
+    "2024": -0.1535,
+    "2025": -0.1478,
+    "2026": -0.0324
+   },
+   "PASS": false
+  },
+  "mc_design": {
+   "draws": 5000,
+   "meanR_5_50_95": [
+    0.0309,
+    0.1944,
+    0.3609
+   ],
+   "totalR_5_50_95": [
+    6.7974,
+    43.5027,
+    82.7522
+   ],
+   "maxDD_pct_0.25_5_50_95": [
+    -6.2108,
+    -3.3793,
+    -2.0424
+   ],
+   "maxDD_pct_1_5_50_95": [
+    -22.9927,
+    -13.0298,
+    -8.004
+   ],
+   "P(-5R before +5R)": 0.2638,
+   "P(+5R before -5R)": 0.7362,
+   "P(neither)": 0.0
+  },
+  "mc_validation": {
+   "draws": 5000,
+   "meanR_5_50_95": [
+    -0.1549,
+    -0.0267,
+    0.1016
+   ],
+   "totalR_5_50_95": [
+    -56.1919,
+    -9.665,
+    37.8154
+   ],
+   "maxDD_pct_0.25_5_50_95": [
+    -16.019,
+    -8.6923,
+    -4.4198
+   ],
+   "maxDD_pct_1_5_50_95": [
+    -51.2193,
+    -31.4139,
+    -16.9552
+   ],
+   "P(-5R before +5R)": 0.5418,
+   "P(+5R before -5R)": 0.4582,
+   "P(neither)": 0.0
+  },
+  "demo": {
+   "design_k1_risk0.25": {
+    "trades": 224,
+    "skipped_by_limits": 0,
+    "total_pct": 11.55,
+    "cagr_pct": 7.24,
+    "max_dd_pct": -3.29,
+    "trades_per_year": 143.2,
+    "drawdown_halt_15pct_hit": null,
+    "leverage_median": 0.32,
+    "share_trades_leverage_gt_3x": 0.0,
+    "max_dd_pct_sameday_shuffle_p5_worst": -3.29,
+    "max_dd_pct_exit_order_no_limits": -3.29
+   },
+   "design_k1_risk1.0": {
+    "trades": 224,
+    "skipped_by_limits": 0,
+    "total_pct": 51.68,
+    "cagr_pct": 30.52,
+    "max_dd_pct": -12.68,
+    "trades_per_year": 143.2,
+    "drawdown_halt_15pct_hit": null,
+    "leverage_median": 1.28,
+    "share_trades_leverage_gt_3x": 0.04,
+    "max_dd_pct_sameday_shuffle_p5_worst": -12.67,
+    "max_dd_pct_exit_order_no_limits": -12.67
+   },
+   "design_k2_risk0.25": {
+    "trades": 223,
+    "skipped_by_limits": 0,
+    "total_pct": 0.71,
+    "cagr_pct": 0.46,
+    "max_dd_pct": -4.65,
+    "trades_per_year": 142.6,
+    "drawdown_halt_15pct_hit": null,
+    "leverage_median": 0.32,
+    "share_trades_leverage_gt_3x": 0.0
+   },
+   "design_k2_risk1.0": {
+    "trades": 223,
+    "skipped_by_limits": 0,
+    "total_pct": 0.92,
+    "cagr_pct": 0.59,
+    "max_dd_pct": -17.7,
+    "trades_per_year": 142.6,
+    "drawdown_halt_15pct_hit": "2022-05-23",
+    "leverage_median": 1.28,
+    "share_trades_leverage_gt_3x": 0.04
+   },
+   "validation_k1_risk0.25": {
+    "trades": 367,
+    "skipped_by_limits": 0,
+    "total_pct": -2.63,
+    "cagr_pct": -0.68,
+    "max_dd_pct": -7.25,
+    "trades_per_year": 93.5,
+    "drawdown_halt_15pct_hit": null,
+    "leverage_median": 0.45,
+    "share_trades_leverage_gt_3x": 0.0,
+    "max_dd_pct_sameday_shuffle_p5_worst": -7.21,
+    "max_dd_pct_exit_order_no_limits": -7.21
+   },
+   "validation_k1_risk1.0": {
+    "trades": 365,
+    "skipped_by_limits": 2,
+    "total_pct": -13.43,
+    "cagr_pct": -3.61,
+    "max_dd_pct": -28.3,
+    "trades_per_year": 93.0,
+    "drawdown_halt_15pct_hit": "2025-04-10",
+    "leverage_median": 1.78,
+    "share_trades_leverage_gt_3x": 0.128,
+    "max_dd_pct_sameday_shuffle_p5_worst": -27.91,
+    "max_dd_pct_exit_order_no_limits": -27.91
+   },
+   "validation_k2_risk0.25": {
+    "trades": 368,
+    "skipped_by_limits": 0,
+    "total_pct": -24.76,
+    "cagr_pct": -6.99,
+    "max_dd_pct": -24.98,
+    "trades_per_year": 93.8,
+    "drawdown_halt_15pct_hit": "2026-01-13",
+    "leverage_median": 0.45,
+    "share_trades_leverage_gt_3x": 0.0
+   },
+   "validation_k2_risk1.0": {
+    "trades": 362,
+    "skipped_by_limits": 6,
+    "total_pct": -66.96,
+    "cagr_pct": -24.59,
+    "max_dd_pct": -67.35,
+    "trades_per_year": 92.3,
+    "drawdown_halt_15pct_hit": "2023-09-12",
+    "leverage_median": 1.78,
+    "share_trades_leverage_gt_3x": 0.128
+   }
+  }
+ },
+ {
+  "v": {
+   "id": "V23_nogate",
+   "fam": "F3c",
+   "side": 1,
+   "entry": "E1",
+   "z": 2.0,
+   "k": 0.0,
+   "hold": 480,
+   "S_atr": 0.75,
+   "S_min": 0.003,
+   "tR": 2.0,
+   "be": false,
+   "regimes": null,
+   "parent": "V13",
+   "step": "c_regime"
+  },
+  "s1": {
+   "signals": 850,
+   "n": 850,
+   "fill": 1.0,
+   "days": 560,
+   "win": 0.38588235294117645,
+   "be_win": 0.4182015494190573,
+   "meanR": -0.09182207876308796,
+   "meanR_filled": -0.09182207876308796,
+   "pf": 0.8741586583161057,
+   "net_pct": -0.06239322300597599,
+   "S_pct": 0.612285070362994,
+   "boot5": -0.1768809826041262,
+   "noTop10d": -0.15497225598455056,
+   "by_sym": {
+    "BTC": -0.11140400786017846,
+    "ETH": -0.0695833050146334
+   },
+   "per_year": 216.65212840195395,
+   "why": {
+    "stop": 496,
+    "target": 300,
+    "time": 54
+   }
+  },
+  "s2": {
+   "signals": 852,
+   "n": 852,
+   "fill": 1.0,
+   "days": 560,
+   "win": 0.357981220657277,
+   "be_win": 0.4962386966009493,
+   "meanR": -0.39385199072554244,
+   "meanR_filled": -0.39385199072554244,
+   "pf": 0.5660394359358595,
+   "net_pct": -0.21657695944099017,
+   "S_pct": 0.6133914526978271,
+   "boot5": -0.4793190242454291,
+   "noTop10d": -0.45766822122802475,
+   "by_sym": {
+    "BTC": -0.4388630819261873,
+    "ETH": -0.3429894576688136
+   },
+   "per_year": 217.1618981158409,
+   "why": {
+    "stop": 518,
+    "target": 282,
+    "time": 52
+   }
+  },
+  "cells": {
+   "regime": {
+    "bear": {
+     "n": 252,
+     "meanR": 0.0229
+    },
+    "bull": {
+     "n": 483,
+     "meanR": -0.1417
+    },
+    "mixed": {
+     "n": 115,
+     "meanR": -0.1336
+    }
+   },
+   "fast": {
+    "0.0": {
+     "n": 773,
+     "meanR": -0.1179
+    },
+    "1.0": {
+     "n": 77,
+     "meanR": 0.1705
+    }
+   },
+   "year": {
+    "2023": {
+     "n": 175,
+     "meanR": 0.032
+    },
+    "2024": {
+     "n": 233,
+     "meanR": -0.1554
+    },
+    "2025": {
+     "n": 245,
+     "meanR": -0.1402
+    },
+    "2026": {
+     "n": 197,
+     "meanR": -0.0664
+    }
+   }
+  },
+  "ctrl_a_mean_p95": [
+   -0.2870654386261578,
+   -0.2105297881648007
+  ],
+  "ctrl_b_mean_p95": [
+   -0.292423137103948,
+   -0.23390012683689132
+  ],
+  "check": {
+   "trades>=30_or_days>=20": true,
+   "meanR>0": false,
+   "2x>0": false,
+   "pf>=1.1": false,
+   "without_best_coin>0": false,
+   "without_best_10_days>0": false,
+   "beats_ctrl_a": true,
+   "years_positive>=3_of_traded": false,
+   "years": {
+    "2023": 0.032,
+    "2024": -0.1554,
+    "2025": -0.1402,
+    "2026": -0.0664
+   },
+   "PASS": false
+  },
+  "mc_design": {
+   "draws": 5000,
+   "meanR_5_50_95": [
+    -0.0596,
+    0.0783,
+    0.2102
+   ],
+   "totalR_5_50_95": [
+    -19.0976,
+    25.9745,
+    70.7552
+   ],
+   "maxDD_pct_0.25_5_50_95": [
+    -9.9608,
+    -5.2198,
+    -3.0313
+   ],
+   "maxDD_pct_1_5_50_95": [
+    -35.0759,
+    -19.7321,
+    -11.7417
+   ],
+   "P(-5R before +5R)": 0.4004,
+   "P(+5R before -5R)": 0.5996,
+   "P(neither)": 0.0
+  },
+  "mc_validation": {
+   "draws": 5000,
+   "meanR_5_50_95": [
+    -0.1743,
+    -0.091,
+    -0.0066
+   ],
+   "totalR_5_50_95": [
+    -146.3965,
+    -77.0252,
+    -5.6521
+   ],
+   "maxDD_pct_0.25_5_50_95": [
+    -32.8504,
+    -21.6164,
+    -10.5423
+   ],
+   "maxDD_pct_1_5_50_95": [
+    -80.8122,
+    -64.187,
+    -37.9443
+   ],
+   "P(-5R before +5R)": 0.622,
+   "P(+5R before -5R)": 0.378,
+   "P(neither)": 0.0
+  },
+  "demo": {
+   "design_k1_risk0.25": {
+    "trades": 330,
+    "skipped_by_limits": 0,
+    "total_pct": 6.52,
+    "cagr_pct": 2.83,
+    "max_dd_pct": -6.56,
+    "trades_per_year": 146.1,
+    "drawdown_halt_15pct_hit": null,
+    "leverage_median": 0.33,
+    "share_trades_leverage_gt_3x": 0.0,
+    "max_dd_pct_sameday_shuffle_p5_worst": -6.68,
+    "max_dd_pct_exit_order_no_limits": -6.55
+   },
+   "design_k1_risk1.0": {
+    "trades": 330,
+    "skipped_by_limits": 0,
+    "total_pct": 25.2,
+    "cagr_pct": 10.46,
+    "max_dd_pct": -24.41,
+    "trades_per_year": 146.1,
+    "drawdown_halt_15pct_hit": "2021-05-21",
+    "leverage_median": 1.31,
+    "share_trades_leverage_gt_3x": 0.045,
+    "max_dd_pct_sameday_shuffle_p5_worst": -24.77,
+    "max_dd_pct_exit_order_no_limits": -24.39
+   },
+   "design_k2_risk0.25": {
+    "trades": 329,
+    "skipped_by_limits": 0,
+    "total_pct": -10.6,
+    "cagr_pct": -4.84,
+    "max_dd_pct": -12.88,
+    "trades_per_year": 145.6,
+    "drawdown_halt_15pct_hit": null,
+    "leverage_median": 0.33,
+    "share_trades_leverage_gt_3x": 0.0
+   },
+   "design_k2_risk1.0": {
+    "trades": 329,
+    "skipped_by_limits": 0,
+    "total_pct": -37.82,
+    "cagr_pct": -18.97,
+    "max_dd_pct": -43.4,
+    "trades_per_year": 145.6,
+    "drawdown_halt_15pct_hit": "2020-12-31",
+    "leverage_median": 1.31,
+    "share_trades_leverage_gt_3x": 0.046
+   },
+   "validation_k1_risk0.25": {
+    "trades": 850,
+    "skipped_by_limits": 0,
+    "total_pct": -18.21,
+    "cagr_pct": -4.99,
+    "max_dd_pct": -20.56,
+    "trades_per_year": 216.6,
+    "drawdown_halt_15pct_hit": "2025-09-18",
+    "leverage_median": 0.45,
+    "share_trades_leverage_gt_3x": 0.0,
+    "max_dd_pct_sameday_shuffle_p5_worst": -20.53,
+    "max_dd_pct_exit_order_no_limits": -20.53
+   },
+   "validation_k1_risk1.0": {
+    "trades": 844,
+    "skipped_by_limits": 6,
+    "total_pct": -60.31,
+    "cagr_pct": -20.98,
+    "max_dd_pct": -62.91,
+    "trades_per_year": 215.1,
+    "drawdown_halt_15pct_hit": "2023-03-14",
+    "leverage_median": 1.82,
+    "share_trades_leverage_gt_3x": 0.124,
+    "max_dd_pct_sameday_shuffle_p5_worst": -62.65,
+    "max_dd_pct_exit_order_no_limits": -62.65
+   },
+   "validation_k2_risk0.25": {
+    "trades": 852,
+    "skipped_by_limits": 0,
+    "total_pct": -57.05,
+    "cagr_pct": -19.38,
+    "max_dd_pct": -57.17,
+    "trades_per_year": 217.1,
+    "drawdown_halt_15pct_hit": "2024-02-05",
+    "leverage_median": 0.45,
+    "share_trades_leverage_gt_3x": 0.0
+   },
+   "validation_k2_risk1.0": {
+    "trades": 835,
+    "skipped_by_limits": 17,
+    "total_pct": -96.81,
+    "cagr_pct": -58.43,
+    "max_dd_pct": -96.84,
+    "trades_per_year": 212.8,
+    "drawdown_halt_15pct_hit": "2023-03-02",
+    "leverage_median": 1.81,
+    "share_trades_leverage_gt_3x": 0.122
+   }
+  }
+ }
+]

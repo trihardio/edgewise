@@ -559,3 +559,14 @@ def test_trade_records_keep_sub_cent_prices():
     rec = batch.trade_records(t, "BINANCE:PEPEUSDT.P", None)[0]
     assert (rec["entry"], rec["exit"], rec["stop"]) == (0.00001234, 0.000015, 0.000011)
     assert batch._px(6300.0) == 6300.0 and batch._px(float("nan")) is None
+
+
+def test_demo_account_does_not_depend_on_ticker_names():
+    # round 14.5 audit: same-time entries were taken in symbol order, so a book read +190% where 50 orders gave +117%
+    def book(names):  # four entries on one day, room for three (1% stops, 20% each, 60% bucket)
+        return [_demo_trade(f"IDX:{n}", 2, 9, 1000.0, 990.0, pct) for n, pct in zip(names, (-30.0, -10.0, 10.0, 30.0))]
+    a = batch.demo_account(book("ABCD"), 100_000_000, 100, "idx", RISK)
+    z = batch.demo_account(book("DCBA"), 100_000_000, 100, "idx", RISK)
+    assert {k: v for k, v in a.items()} == {k: v for k, v in z.items()}
+    assert a["orders"] == batch.ORDERS and a["return_p5"] < a["return_pct"] < a["return_p95"]
+    assert (a["taken"], a["skipped"]) == (3, 1)

@@ -1,0 +1,64 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# STRATEGY: IDX Recovery Leaders (IDX only, long only, daily). Round 14.5 workstream A, 2026-12-13 (D-190).
+# Why: stocks that make a new one-year closing high soon after the IHSG bear regime ends lead the recovery.
+# Evidence: scripts/research/round14_5/a_idx/report.md (26 versions tried, 2 in this family; engine trades).
+#   Design 2002-2017: 99 trades, +0.668R (+0.501R at 2x costs), bootstrap p5 +0.345, PF 2.57.
+#   Validation 2018-2026: 353 trades, +0.917R (+0.748R at 2x), PF 2.81, positive after all 4 bear episodes.
+# Against it: random entries in the same 40-session window already earn +0.62R (validation), so the window carries
+#   most of the edge; without 2025 it is +0.521R; median trade -0.39R; win rate 40.8% (break-even 19.7%).
+# Paper route (D-188): an UNPASSED forward test at config/risk.yaml paper_route risk (0.25%), every signal, killed at
+#   -5R or 30 trades below 0R. It cannot fire while IHSG is labelled bear (as on 2026-12-13).
+# `lowest(regime("idx"), 40)` counts the stock's own bars, not IHSG sessions (as tested).
+# ─────────────────────────────────────────────────────────────────────────────
+name: IDX Recovery Leaders
+summary: >-
+  In the 40 sessions after the IHSG regime label was last bear, while it is not bear now, buy a stock that closes
+  above its one-year closing high and its 50-day average. 3 ATR stop, exit on a close under the 50-day average,
+  60-session cap. Round 14.5, paper route (unpassed forward test).
+spec_note: "[[IDX Recovery Leaders]]"
+status: backtesting
+paper_route: {since: 2026-12-13}
+kind: swing
+market: idx
+symbols: [IDX:BBCA, IDX:BBRI, IDX:BMRI, IDX:TLKM, IDX:ASII]
+timeframe: 1d
+start: 2018-01-01
+end: null
+indicators:
+  ma50: sma(close, 50)
+  year_high: prev(highest(close, 250), 1)   # yesterday's 250-session closing high: today is not in it
+long:
+  rules:
+    - regime("idx") >= 0                    # IHSG not in the bear regime today
+    - lowest(regime("idx"), 40) < 0         # but it was within the last 40 bars
+    - close > year_high
+    - close > ma50
+  confluences: {min_score: 0, items: []}
+short: null
+exit:
+  stop:   {type: atr, length: 14, mult: 3.0}
+  target: {type: none}
+  time_stop_bars: 60
+  exit_when: "close < ma50"
+risk:
+  initial_equity: 100000000
+  risk_per_trade_pct: 1.0
+  max_position_pct: 20
+costs: market
+explain:
+  - concept: null
+    role: filter
+    text: >-
+      The IHSG regime is not bear today but was bear within the last 40 sessions: the market has just come out of a fall.
+  - concept: high-52w
+    role: rule
+    text: >-
+      The stock closes above its highest close of the past year: it leads the recovery instead of lagging it.
+  - concept: ma-trend
+    role: rule
+    text: >-
+      The close is above the 50-day average.
+  - concept: null
+    role: exit
+    text: >-
+      Out on a close under the 50-day average, at a stop 3 ATR below the entry, or after 60 sessions.

@@ -46,6 +46,7 @@ function PickCard({ p }: { p: BotPick }) {
         <span className="fb-tag">{long ? <ArrowUp {...ICON} /> : <ArrowDown {...ICON} />}{long ? 'Long' : 'Short'}</span>
         <span className="fb-tag">{cap(p.kind)} · {p.tf}</span>
         {p.order === 'limit' && <span className="fb-tag num">Limit {fmtPrice(p.symbol, p.price)}</span>}
+        {p.order === 'near_miss' && <span className="fb-tag" data-tone="warn">Near-miss, untested</span>}
         {state === 'placed'
           ? <span className="fb-tag" data-tone="good"><CircleCheck {...ICON} />Placed</span>
           : <span className="fb-tag" data-tone="bad"><CircleX {...ICON} />Refused</span>}

@@ -63,9 +63,14 @@ trades, the strategy file fires on the same entry bar with the same stop distanc
 - It fades: 2026 is about half of 2025, and +0.12R at doubled costs.
 - About a third of trades win and 124 of 182 stopped out, most within a day (median hold 14.5 hours). This is the
   opposite of a high-win-rate strategy.
-- Speed: a spot delisting notice falls about 15% in its first minute. The research entered at the next hourly open;
-  the bot enters when its scan next runs, up to an hour later. Entering one bar earlier scored +3.15R against +0.53R,
-  so the result is sensitive to timing, and a late entry will do worse than the table.
+- Speed: a spot delisting notice falls about 15% in its first minute. The research entered at the next hourly open.
+  The bot entered when its scan next ran, up to an hour later; round 15 W3 measured that late entry at +0.50R against
+  +0.86R for the tested entry (validation 2023-26, 142 trades, 55 days; the gap is not significant, bootstrap 5th
+  percentile -0.87R). Since round 15 the bot starts a check at the tested entry and takes every signal outside the
+  picker at 0.25%. One minute after the notice scored +1.37R, but that version failed its design check (14 trades,
+  one event, YFII 2022-04-04, decides it). The older "+3.15R one bar earlier" figure was a lookahead leak: round 10
+  entered at the open of the hour that holds the notice, before the notice was public
+  (`scripts/research/round15/w3_events/report.md`).
 - A short on a delisted coin can gap far past its stop. With no stop, ANC on 2022-05-13 lost 112% of the position.
 - Funding on a falling coin is often paid by the short. The paper broker charges a flat rate, not the real one.
 - The research list missed two notices (2024-03-25 ANT, DGB, CTK; 2026-10-21 PTB, MITO): its filter took a contract

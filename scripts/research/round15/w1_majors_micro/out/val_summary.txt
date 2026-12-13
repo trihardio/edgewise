@@ -1,0 +1,52 @@
+V30 n 328 days 228 win 0.433 bewin 0.436 mR -0.007 2x -0.159 pf 0.99 net% -0.048 boot5 -0.121 noTop10d -0.143 BTC 0.03 ETH -0.05 peryr 84 why {'time': 134, 'stop': 132, 'target': 62}
+  yr {'2023': (55, 0.1081), '2024': (49, -0.2122), '2025': (79, 0.0119), '2026': (145, 0.0081)} reg {'bear': (220, 0.0067), 'mixed': (108, -0.0353)} fast {'0.0': (261, -0.0173), '1.0': (67, 0.0326)}
+  ctrl a [-0.123, -0.046] ctrl b [-0.138, -0.056] fails ['meanR>0', '2x>0', 'pf>=1.1', 'without_best_coin>0', 'without_best_10_days>0']
+   mc_design meanR [0.0686, 0.2248, 0.3774] totR [13.5916, 45.7944, 78.942] dd0.25 [-4.4674, -2.4606, -1.4686] dd1 [-16.9028, -9.5864, -5.7787] P-5 0.19 P+5 0.81
+   mc_validation meanR [-0.1225, -0.0065, 0.1095] totR [-39.5423, -2.1042, 36.142] dd0.25 [-11.7454, -6.2686, -3.2034] dd1 [-40.0402, -23.342, -12.443] P-5 0.522 P+5 0.478
+   design_k1_risk0.25 {'trades': 204, 'total_pct': 12.04, 'max_dd_pct': -1.93, 'trades_per_year': 130.4, 'drawdown_halt_15pct_hit': None, 'share_trades_leverage_gt_3x': 0.0} -1.93
+   design_k1_risk1.0 {'trades': 204, 'total_pct': 55.55, 'max_dd_pct': -7.53, 'trades_per_year': 130.4, 'drawdown_halt_15pct_hit': None, 'share_trades_leverage_gt_3x': 0.0} -7.53
+   design_k2_risk0.25 {'trades': 204, 'total_pct': 6.78, 'max_dd_pct': -2.22, 'trades_per_year': 130.4, 'drawdown_halt_15pct_hit': None, 'share_trades_leverage_gt_3x': 0.0} 
+   design_k2_risk1.0 {'trades': 204, 'total_pct': 28.42, 'max_dd_pct': -8.65, 'trades_per_year': 130.4, 'drawdown_halt_15pct_hit': None, 'share_trades_leverage_gt_3x': 0.0} 
+   validation_k1_risk0.25 {'trades': 328, 'total_pct': -0.74, 'max_dd_pct': -3.76, 'trades_per_year': 83.6, 'drawdown_halt_15pct_hit': None, 'share_trades_leverage_gt_3x': 0.0} -3.76
+   validation_k1_risk1.0 {'trades': 328, 'total_pct': -4.76, 'max_dd_pct': -14.43, 'trades_per_year': 83.6, 'drawdown_halt_15pct_hit': None, 'share_trades_leverage_gt_3x': 0.0} -14.44
+   validation_k2_risk0.25 {'trades': 329, 'total_pct': -12.44, 'max_dd_pct': -12.53, 'trades_per_year': 83.9, 'drawdown_halt_15pct_hit': None, 'share_trades_leverage_gt_3x': 0.0} 
+   validation_k2_risk1.0 {'trades': 327, 'total_pct': -41.49, 'max_dd_pct': -41.72, 'trades_per_year': 83.3, 'drawdown_halt_15pct_hit': '2024-08-24', 'share_trades_leverage_gt_3x': 0.0} 
+V30_nogate n 781 days 559 win 0.408 bewin 0.424 mR -0.032 2x -0.179 pf 0.94 net% -0.059 boot5 -0.106 noTop10d -0.089 BTC 0.025 ETH -0.094 peryr 199 why {'stop': 320, 'time': 304, 'target': 157}
+  yr {'2023': (164, 0.0079), '2024': (220, -0.1038), '2025': (228, -0.0487), '2026': (169, 0.045)} reg {'bear': (220, 0.0067), 'bull': (453, -0.0501), 'mixed': (108, -0.0353)} fast {'0.0': (711, -0.0351), '1.0': (70, -0.0016)}
+  ctrl a [-0.145, -0.085] ctrl b [-0.157, -0.097] fails ['meanR>0', '2x>0', 'pf>=1.1', 'without_best_coin>0', 'without_best_10_days>0', 'years_positive>=3_of_traded']
+   mc_design meanR [0.0068, 0.1257, 0.2447] totR [2.0252, 38.3555, 76.077] dd0.25 [-6.4771, -3.4761, -2.0611] dd1 [-23.8834, -13.3765, -8.0993] P-5 0.291 P+5 0.709
+   mc_validation meanR [-0.105, -0.0315, 0.0417] totR [-80.9808, -24.4871, 32.9306] dd0.25 [-21.5184, -12.0051, -5.996] dd1 [-63.2677, -41.51, -22.5652] P-5 0.559 P+5 0.441
+   design_k1_risk0.25 {'trades': 304, 'total_pct': 9.9, 'max_dd_pct': -2.64, 'trades_per_year': 134.6, 'drawdown_halt_15pct_hit': None, 'share_trades_leverage_gt_3x': 0.0} -2.64
+   design_k1_risk1.0 {'trades': 304, 'total_pct': 43.35, 'max_dd_pct': -10.38, 'trades_per_year': 134.6, 'drawdown_halt_15pct_hit': None, 'share_trades_leverage_gt_3x': 0.0} -10.38
+   design_k2_risk0.25 {'trades': 304, 'total_pct': 2.22, 'max_dd_pct': -4.05, 'trades_per_year': 134.6, 'drawdown_halt_15pct_hit': None, 'share_trades_leverage_gt_3x': 0.0} 
+   design_k2_risk1.0 {'trades': 304, 'total_pct': 7.32, 'max_dd_pct': -16.11, 'trades_per_year': 134.6, 'drawdown_halt_15pct_hit': '2021-05-29', 'share_trades_leverage_gt_3x': 0.0} 
+   validation_k1_risk0.25 {'trades': 781, 'total_pct': -6.43, 'max_dd_pct': -10.1, 'trades_per_year': 199.1, 'drawdown_halt_15pct_hit': None, 'share_trades_leverage_gt_3x': 0.0} -10.08
+   validation_k1_risk1.0 {'trades': 777, 'total_pct': -28.53, 'max_dd_pct': -36.65, 'trades_per_year': 198.0, 'drawdown_halt_15pct_hit': '2023-03-13', 'share_trades_leverage_gt_3x': 0.0} -36.59
+   validation_k2_risk0.25 {'trades': 782, 'total_pct': -29.81, 'max_dd_pct': -29.88, 'trades_per_year': 199.3, 'drawdown_halt_15pct_hit': '2024-08-23', 'share_trades_leverage_gt_3x': 0.0} 
+   validation_k2_risk1.0 {'trades': 774, 'total_pct': -77.59, 'max_dd_pct': -77.68, 'trades_per_year': 197.3, 'drawdown_halt_15pct_hit': '2023-03-11', 'share_trades_leverage_gt_3x': 0.0} 
+V23 n 367 days 228 win 0.403 bewin 0.413 mR -0.026 2x -0.306 pf 0.96 net% -0.035 boot5 -0.154 noTop10d -0.167 BTC -0.059 ETH 0.014 peryr 94 why {'stop': 203, 'target': 136, 'time': 28}
+  yr {'2023': (59, 0.2815), '2024': (52, -0.1535), '2025': (86, -0.1478), '2026': (170, -0.0324)} reg {'bear': (252, 0.0229), 'mixed': (115, -0.1336)} fast {'0.0': (293, -0.0891), '1.0': (74, 0.223)}
+  ctrl a [-0.269, -0.146] ctrl b [-0.315, -0.214] fails ['meanR>0', '2x>0', 'pf>=1.1', 'without_best_coin>0', 'without_best_10_days>0', 'years_positive>=3_of_traded']
+   mc_design meanR [0.0309, 0.1944, 0.3609] totR [6.7974, 43.5027, 82.7522] dd0.25 [-6.2108, -3.3793, -2.0424] dd1 [-22.9927, -13.0298, -8.004] P-5 0.264 P+5 0.736
+   mc_validation meanR [-0.1549, -0.0267, 0.1016] totR [-56.1919, -9.665, 37.8154] dd0.25 [-16.019, -8.6923, -4.4198] dd1 [-51.2193, -31.4139, -16.9552] P-5 0.542 P+5 0.458
+   design_k1_risk0.25 {'trades': 224, 'total_pct': 11.55, 'max_dd_pct': -3.29, 'trades_per_year': 143.2, 'drawdown_halt_15pct_hit': None, 'share_trades_leverage_gt_3x': 0.0} -3.29
+   design_k1_risk1.0 {'trades': 224, 'total_pct': 51.68, 'max_dd_pct': -12.68, 'trades_per_year': 143.2, 'drawdown_halt_15pct_hit': None, 'share_trades_leverage_gt_3x': 0.04} -12.67
+   design_k2_risk0.25 {'trades': 223, 'total_pct': 0.71, 'max_dd_pct': -4.65, 'trades_per_year': 142.6, 'drawdown_halt_15pct_hit': None, 'share_trades_leverage_gt_3x': 0.0} 
+   design_k2_risk1.0 {'trades': 223, 'total_pct': 0.92, 'max_dd_pct': -17.7, 'trades_per_year': 142.6, 'drawdown_halt_15pct_hit': '2022-05-23', 'share_trades_leverage_gt_3x': 0.04} 
+   validation_k1_risk0.25 {'trades': 367, 'total_pct': -2.63, 'max_dd_pct': -7.25, 'trades_per_year': 93.5, 'drawdown_halt_15pct_hit': None, 'share_trades_leverage_gt_3x': 0.0} -7.21
+   validation_k1_risk1.0 {'trades': 365, 'total_pct': -13.43, 'max_dd_pct': -28.3, 'trades_per_year': 93.0, 'drawdown_halt_15pct_hit': '2025-04-10', 'share_trades_leverage_gt_3x': 0.128} -27.91
+   validation_k2_risk0.25 {'trades': 368, 'total_pct': -24.76, 'max_dd_pct': -24.98, 'trades_per_year': 93.8, 'drawdown_halt_15pct_hit': '2026-01-13', 'share_trades_leverage_gt_3x': 0.0} 
+   validation_k2_risk1.0 {'trades': 362, 'total_pct': -66.96, 'max_dd_pct': -67.35, 'trades_per_year': 92.3, 'drawdown_halt_15pct_hit': '2023-09-12', 'share_trades_leverage_gt_3x': 0.128} 
+V23_nogate n 850 days 560 win 0.386 bewin 0.418 mR -0.092 2x -0.394 pf 0.87 net% -0.062 boot5 -0.177 noTop10d -0.155 BTC -0.111 ETH -0.07 peryr 217 why {'stop': 496, 'target': 300, 'time': 54}
+  yr {'2023': (175, 0.032), '2024': (233, -0.1554), '2025': (245, -0.1402), '2026': (197, -0.0664)} reg {'bear': (252, 0.0229), 'bull': (483, -0.1417), 'mixed': (115, -0.1336)} fast {'0.0': (773, -0.1179), '1.0': (77, 0.1705)}
+  ctrl a [-0.287, -0.211] ctrl b [-0.292, -0.234] fails ['meanR>0', '2x>0', 'pf>=1.1', 'without_best_coin>0', 'without_best_10_days>0', 'years_positive>=3_of_traded']
+   mc_design meanR [-0.0596, 0.0783, 0.2102] totR [-19.0976, 25.9745, 70.7552] dd0.25 [-9.9608, -5.2198, -3.0313] dd1 [-35.0759, -19.7321, -11.7417] P-5 0.4 P+5 0.6
+   mc_validation meanR [-0.1743, -0.091, -0.0066] totR [-146.3965, -77.0252, -5.6521] dd0.25 [-32.8504, -21.6164, -10.5423] dd1 [-80.8122, -64.187, -37.9443] P-5 0.622 P+5 0.378
+   design_k1_risk0.25 {'trades': 330, 'total_pct': 6.52, 'max_dd_pct': -6.56, 'trades_per_year': 146.1, 'drawdown_halt_15pct_hit': None, 'share_trades_leverage_gt_3x': 0.0} -6.68
+   design_k1_risk1.0 {'trades': 330, 'total_pct': 25.2, 'max_dd_pct': -24.41, 'trades_per_year': 146.1, 'drawdown_halt_15pct_hit': '2021-05-21', 'share_trades_leverage_gt_3x': 0.045} -24.77
+   design_k2_risk0.25 {'trades': 329, 'total_pct': -10.6, 'max_dd_pct': -12.88, 'trades_per_year': 145.6, 'drawdown_halt_15pct_hit': None, 'share_trades_leverage_gt_3x': 0.0} 
+   design_k2_risk1.0 {'trades': 329, 'total_pct': -37.82, 'max_dd_pct': -43.4, 'trades_per_year': 145.6, 'drawdown_halt_15pct_hit': '2020-12-31', 'share_trades_leverage_gt_3x': 0.046} 
+   validation_k1_risk0.25 {'trades': 850, 'total_pct': -18.21, 'max_dd_pct': -20.56, 'trades_per_year': 216.6, 'drawdown_halt_15pct_hit': '2025-09-18', 'share_trades_leverage_gt_3x': 0.0} -20.53
+   validation_k1_risk1.0 {'trades': 844, 'total_pct': -60.31, 'max_dd_pct': -62.91, 'trades_per_year': 215.1, 'drawdown_halt_15pct_hit': '2023-03-14', 'share_trades_leverage_gt_3x': 0.124} -62.65
+   validation_k2_risk0.25 {'trades': 852, 'total_pct': -57.05, 'max_dd_pct': -57.17, 'trades_per_year': 217.1, 'drawdown_halt_15pct_hit': '2024-02-05', 'share_trades_leverage_gt_3x': 0.0} 
+   validation_k2_risk1.0 {'trades': 835, 'total_pct': -96.81, 'max_dd_pct': -96.84, 'trades_per_year': 212.8, 'drawdown_halt_15pct_hit': '2023-03-02', 'share_trades_leverage_gt_3x': 0.122} 

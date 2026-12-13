@@ -1,0 +1,80 @@
+name: NASDAQ Oversold Reversal (Fri/Mon)
+summary: Nasdaq stocks, daily, long only. After a close in the bottom tenth of its
+  day range, 20-day z-score under -1.5, CCI(20) under -150, RSI(14) under 40, 20-day
+  volatility in the top 40% of its past year, on a Friday or Monday, buy the next
+  open. Stop 5 ATR(14) under entry, target 3 ATR over, exit at the next open when
+  the close is back over the 20-day average, 126-session cap.
+spec_note: '[[NASDAQ Oversold Reversal]]'
+status: backtesting
+kind: swing
+market: us
+universe: ndx100
+symbols:
+- NASDAQ:AAPL
+- NASDAQ:MSFT
+- NASDAQ:NVDA
+- NASDAQ:AMZN
+- NASDAQ:GOOGL
+timeframe: 1d
+start: '2010-01-01'
+end: null
+long:
+  rules:
+  - (close - low) / (high - low) < 0.1
+  - cci(20) < -150
+  - pct_rank(hist_vol(close, 20, 252), 252) > 60
+  - rsi(close, 14) < 40
+  - (weekday('UTC') == 4 or weekday('UTC') == 0)
+  - zscore(close, 20) < -1.5
+  confluences:
+    min_score: 0
+    items: []
+short: null
+exit:
+  stop:
+    type: atr
+    length: 14
+    mult: 3.0
+  target:
+    type: atr
+    mult: 3.0
+  time_stop_bars: 126
+  exit_when: close > sma(close, 20)
+risk:
+  initial_equity: 10000
+  risk_per_trade_pct: 1.0
+  max_position_pct: 20
+costs: market
+explain:
+- concept: null
+  role: filter
+  text: Only stocks in the Nasdaq-100, the list this strategy was tested on.
+- concept: null
+  role: rule
+  text: The close is in the bottom tenth of the day's range, so sellers were still
+    in control at the close.
+- concept: zscore
+  role: rule
+  text: The close is more than 1.5 standard deviations under its 20-day average.
+- concept: rsi
+  role: rule
+  text: RSI(14) is under 40.
+- concept: null
+  role: rule
+  text: CCI(20) is under -150, a second sign of a fast, stretched fall.
+- concept: volatility-rank
+  role: rule
+  text: The stock's 20-day volatility ranks above 60% of its last 252 days.
+- concept: time-filter
+  role: rule
+  text: The signal day is a Friday or a Monday. This added about 0.06R in the search's
+    validation and has no known reason, so it may be luck.
+- concept: null
+  role: exit
+  text: Stop 5 ATR(14) below the entry, target 3 ATR(14) above it. The wide stop gives
+    the rebound room. Closed after 126 sessions if still open (from 105 on the first
+    close in profit). Long only.
+- concept: ma-trend
+  role: exit
+  text: Sells at the next open once a close is back above the 20-day average. Most
+    trades end this way.

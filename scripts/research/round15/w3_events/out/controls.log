@@ -1,0 +1,8 @@
+V5|1x|a {'events': 95, 'event_mean': 0.01, 'control_mean': -0.052, 'draws': 471, 'margin': 0.061, 'margin_boot5': -0.043}
+V5|1x|b {'events': 98, 'event_mean': 0.03, 'control_mean': -0.043, 'draws': 294, 'margin': 0.073, 'margin_boot5': -0.04}
+V5|2x|a {'events': 95, 'event_mean': -0.021, 'control_mean': -0.1, 'draws': 471, 'margin': 0.079, 'margin_boot5': -0.026}
+V5|2x|b {'events': 98, 'event_mean': 0.0, 'control_mean': -0.101, 'draws': 294, 'margin': 0.101, 'margin_boot5': -0.012}
+V12|1x|a {'events': 90, 'event_mean': 0.391, 'control_mean': -0.303, 'draws': 432, 'margin': 0.683, 'margin_boot5': 0.25}
+V12|1x|b {'events': 92, 'event_mean': 0.392, 'control_mean': -0.055, 'draws': 276, 'margin': 0.447, 'margin_boot5': -0.011}
+V12|2x|a {'events': 90, 'event_mean': 0.154, 'control_mean': -0.559, 'draws': 432, 'margin': 0.703, 'margin_boot5': 0.308}
+V12|2x|b {'events': 92, 'event_mean': 0.158, 'control_mean': -0.245, 'draws': 276, 'margin': 0.403, 'margin_boot5': -0.016}

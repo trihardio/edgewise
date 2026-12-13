@@ -1,0 +1,206 @@
+{
+ "n1-40": {
+  "design": {
+   "trades": 99,
+   "days": 80,
+   "symbols": 59,
+   "mean_r": 0.6678,
+   "win_pct": 48.5,
+   "be_win_pct": 26.8,
+   "pf": 2.566,
+   "mean_net_pct": 6.597,
+   "hit3_pct": 43.4,
+   "boot_p5": 0.3446,
+   "wo_best5": 0.4722,
+   "mean_r_2x": 0.5008,
+   "ctrl_a": 0.3288,
+   "ctrl_b": 0.1242
+  },
+  "validation": {
+   "trades": 353,
+   "days": 176,
+   "symbols": 227,
+   "mean_r": 0.9168,
+   "win_pct": 40.8,
+   "be_win_pct": 19.7,
+   "pf": 2.813,
+   "mean_net_pct": 12.249,
+   "hit3_pct": 35.4,
+   "boot_p5": 0.5854,
+   "wo_best5": 0.2861,
+   "mean_r_2x": 0.748,
+   "by_episode": {
+    "after 2018-05-23..2018-11-28": [
+     31,
+     0.681
+    ],
+    "after 2019-09-17..2020-11-04": [
+     91,
+     0.737
+    ],
+    "after 2022-12-07..2023-07-18": [
+     139,
+     0.494
+    ],
+    "after 2025-01-03..2025-07-11": [
+     92,
+     1.813
+    ]
+   },
+   "by_year": {
+    "2018": [
+     11,
+     -0.168
+    ],
+    "2019": [
+     18,
+     0.187
+    ],
+    "2020": [
+     76,
+     0.836
+    ],
+    "2021": [
+     1,
+     -1.184
+    ],
+    "2023": [
+     54,
+     0.345
+    ],
+    "2024": [
+     73,
+     0.535
+    ],
+    "2025": [
+     120,
+     1.684
+    ]
+   },
+   "ctrl_a": 0.6237,
+   "ctrl_b": 0.2134
+  },
+  "design_checks": {
+   "n>=30": true,
+   "days>=20": true,
+   "mean>0": true,
+   "p5>0": true,
+   "pf>=1.2": true,
+   "2x>0": true,
+   "beats a": true,
+   "beats b": true
+  },
+  "validation_checks": {
+   "n>=30": true,
+   "mean>0": true,
+   "2x>0": true,
+   "pf>=1.1": true,
+   "wo_best5>0": true,
+   "beats a": true,
+   "half episodes": true
+  },
+  "pass": true
+ },
+ "n1-80": {
+  "design": {
+   "trades": 195,
+   "days": 159,
+   "symbols": 89,
+   "mean_r": 0.8259,
+   "win_pct": 50.3,
+   "be_win_pct": 25.3,
+   "pf": 2.98,
+   "mean_net_pct": 8.718,
+   "hit3_pct": 44.1,
+   "boot_p5": 0.5356,
+   "wo_best5": 0.5645,
+   "mean_r_2x": 0.6605,
+   "ctrl_a": 0.4345,
+   "ctrl_b": 0.1889
+  },
+  "validation": {
+   "trades": 568,
+   "days": 280,
+   "symbols": 280,
+   "mean_r": 0.5669,
+   "win_pct": 32.7,
+   "be_win_pct": 20.0,
+   "pf": 1.948,
+   "mean_net_pct": 7.464,
+   "hit3_pct": 28.5,
+   "boot_p5": 0.2834,
+   "wo_best5": 0.0308,
+   "mean_r_2x": 0.4132,
+   "by_episode": {
+    "after 2018-05-23..2018-11-28": [
+     58,
+     -0.206
+    ],
+    "after 2019-09-17..2020-11-04": [
+     134,
+     0.222
+    ],
+    "after 2022-12-07..2023-07-18": [
+     201,
+     0.211
+    ],
+    "after 2025-01-03..2025-07-11": [
+     175,
+     1.496
+    ]
+   },
+   "by_year": {
+    "2018": [
+     11,
+     -0.168
+    ],
+    "2019": [
+     47,
+     -0.214
+    ],
+    "2020": [
+     66,
+     0.199
+    ],
+    "2021": [
+     52,
+     -0.149
+    ],
+    "2023": [
+     77,
+     0.105
+    ],
+    "2024": [
+     112,
+     0.207
+    ],
+    "2025": [
+     203,
+     1.464
+    ]
+   },
+   "ctrl_a": 0.2384,
+   "ctrl_b": 0.0782
+  },
+  "design_checks": {
+   "n>=30": true,
+   "days>=20": true,
+   "mean>0": true,
+   "p5>0": true,
+   "pf>=1.2": true,
+   "2x>0": true,
+   "beats a": true,
+   "beats b": true
+  },
+  "validation_checks": {
+   "n>=30": true,
+   "mean>0": true,
+   "2x>0": true,
+   "pf>=1.1": true,
+   "wo_best5>0": true,
+   "beats a": true,
+   "half episodes": true
+  },
+  "pass": true
+ }
+}

@@ -43,6 +43,7 @@ indicators:
   trail: highest(close, 22) - 3 * atr(22)     # chandelier exit level, uses closed bars only
 long:
   rules:
+    - regime("idx") > 0                    # round 14.5 G2 (D-190): new entries only while IHSG is in the bull regime
     - roc(close, 252) > 26.9                  # v-new: 12-month gain above 26.9% (2026-11-27, see header)
     - close > year_high
     - based
@@ -67,6 +68,10 @@ risk:
 costs: market
 
 explain:
+  - concept: null
+    role: filter
+    text: >-
+      New entries only while IHSG is in the bull regime (close above its 200-day average and the 50-day above the 200-day); round 14.5, D-190.
   - concept: null
     role: rule
     text: >-

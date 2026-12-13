@@ -8,6 +8,8 @@ One check:
 1. Scan: every check runs a new Screener scan (the Scan setups scan) for each chosen kind, one at a time (Rassam,
    2026-11-29: "always run the screener bot every 30m-1h when choosing coins to papertrade"). Coins never come from an
    earlier scan: a scan already running is left to finish first, and a kind whose scan fails gives no coins.
+   A crypto check also starts early, at the first hourly open 5 minutes or more after a new Binance delisting notice
+   (notice_due, round 15 W3): the short's tested entry; waiting for the next check cost -0.36R a trade on validation.
    Then the bot cancels its own pending limit orders whose plan left the scan (Rassam, 2026-12-04: "cancel when the
    setup drops out of the scan"): the coin was planned again, without that side. Its orders only, never Rassam's.
 2. Candidates: setups whose full entry fired, at 2R or more, on a coin with no position or order. Each setup (coin,
@@ -20,7 +22,10 @@ One check:
 4. Size: the lower of the confluence tier (counted here, out of 7) and the agent's confidence sets the risk % at the
    stop. risk.plan() caps it at config/risk.yaml's risk_per_trade_pct, which no agent can raise. Limit plans always
    get the smallest size. Crypto Listing Decay Short skips the agent and the tiers: every signal at 1% (FLAT, D-177);
-   Crypto Delisting Notice Short is capped at 0.25% until its forward test passes (RISK_CAP, D-177).
+   Crypto Delisting Notice Short too, at 0.25% until its forward test passes (FLAT since round 15, so the picker can no
+   longer decline it; RISK_CAP still caps it should it ever reach the picker, D-177). A strategy with
+   `paper_route: {since: …}` in its YAML is an unpassed forward test (D-188): every signal at config/risk.yaml's
+   paper_route.risk_pct, outside the agent, until that block's kill rule stops it.
 5. Place: paper market orders through the broker, at the strategy's own stop and target, and limit orders at their
    plan's prices until they expire. The forward-test brief judges limit trades apart, unfilled ones as 0R.
    A setup whose strategy enters on a buy stop (entry.stop, D-165) becomes that stop order: the broker reads it from
@@ -39,7 +44,14 @@ as the crypto forward test one, just idx stocks. intraday and swing"): the same 
 account (Rp 100m), with its own play/pause, schedule, checks and picker (forward-picker-idx.md). Its differences: no
 minimum reward:risk (Rassam's answer, 2026-12-05; forward_bot.idx in config/screener.yaml), long only (the scan lists only
 longs), no limit plans and no market read (the crypto scan and brief make those), and checks only on weekdays 09:00 to
-17:00 Jakarta, when IDX bars can be new.
+17:00 Jakarta, when IDX bars can be new. Since 2026-12-13 (Rassam: "improve idx forward test to all ihsg stocks and
+picks") its scans cover every IDX stock (scan.py) and two IDX keys change steps 2 and 3:
+- take_all: every candidate is taken. The agent only rates each one; its confidence still sets the size, and one it
+  leaves out is taken at the low size. One trade a stock still holds.
+- near_miss: the scan's rows that have not fired, the ones the Brief lists as picks still setting up, are candidates
+  too: each stock's first row in scan order, only for stocks with no setup that fired. Bought at market at the low
+  size (even when the strategy enters on a buy stop), marked `near_miss` in the setup, and judged apart in the
+  forward-test brief. They never count for the strategy, its paper route or a FLAT rule.
 
 It starts paused: Play is Rassam's go for the AI calls. Pause is read again before every order, so it stops a check that
 is already running; open positions keep their stops and targets. State is on disk, so a restart carries on. `make api`
@@ -70,6 +82,7 @@ from zoneinfo import ZoneInfo
 import yaml
 
 from edgewise.core.registry import split_frontmatter
+from edgewise.data import regime
 from edgewise.forwardtest import broker, early, setups
 from edgewise.portfolio import risk as riskmod
 from edgewise.screener import limits, scan
@@ -98,11 +111,38 @@ DEFAULTS: dict[str, Any] = {"running": False, "every_min": 60, "kinds": list(KIN
                             "early": True, "early_rules": {}}  # early exits on by default (Rassam, 2026-12-10)
 # Every signal of these strategies is taken at this risk %, outside the picker and the size tiers (D-177, open call 2,
 # recommended): the forward test then measures the rule as it was tested (all 239 holdout signals at 1%).
-FLAT = {"strategies/crypto-listing-decay-short.yaml": 1.0}
+FLAT = {"strategies/crypto-listing-decay-short.yaml": 1.0,
+        "strategies/crypto-delisting-notice-short.yaml": 0.25}  # round 15 W3: every signal, as tested
 # Risk % caps until the strategy's forward test passes (D-177, open call 1, recommended): at 0.5% the 95th-percentile
 # drawdown with the edge halved was 30.1%, at 0.25% 16.3%.
 RISK_CAP = {"strategies/crypto-delisting-notice-short.yaml": 0.25}
 _started = False
+
+
+# ── paper route (D-188) ──────────────────────────────────────
+def route(spec: str | None, root: Path = ROOT) -> str | None:
+    """The date a strategy joined the paper route (its YAML's `paper_route.since`), or None when it is not on it."""
+    path = root / spec if spec and spec.endswith(".yaml") else None
+    if path is None or not path.is_file():
+        return None
+    since = ((yaml.safe_load(path.read_text(encoding="utf-8")) or {}).get("paper_route") or {}).get("since")
+    return str(since) if since else None
+
+
+def route_record(spec: str, since: str, ledger: dict[str, Any]) -> dict[str, Any]:
+    """Its closed paper trades opened on or after `since`, and the verdict of config/risk.yaml's paper_route rule:
+    killed (stop taking signals), promote (flag for Rassam, never automatic) or running."""
+    rule = riskmod._config()[1]["paper_route"]
+    t0 = datetime.fromisoformat(since).replace(tzinfo=ZoneInfo("UTC")).timestamp()
+    rs = [float(x.get("r") or 0) for x in ledger["trades"]  # a near-miss is not the strategy's own trade
+          if (x.get("setup") or {}).get("spec") == spec and not x["setup"].get("near_miss")
+          and float(x.get("opened") or 0) >= t0]
+    n, total = len(rs), sum(rs)
+    mean = total / n if n else 0.0
+    killed = total <= rule["kill_total_r"] or (n >= rule["kill_after_trades"] and mean < rule["kill_mean_r"])
+    promote = n >= rule["promote_after_trades"] and mean >= rule["promote_mean_r"]
+    return {"trades": n, "total_r": round(total, 2), "mean_r": round(mean, 3),
+            "state": "killed" if killed else "promote" if promote else "running", "risk_pct": float(rule["risk_pct"])}
 
 
 # ── files ────────────────────────────────────────────────────
@@ -227,6 +267,20 @@ def due_at(s: dict[str, Any], st: dict[str, Any], market: str = "crypto") -> flo
     return idx_open_at(due) if market == "idx" else due
 
 
+def notice_due(last: float, now: float) -> bool:
+    """True when a Binance delisting notice's tested entry, the first hourly open 5 minutes or more after it (the
+    signal bar of delisting_notice() then closes), fell after the last check. A failed read is False: the regular
+    check still comes."""
+    from edgewise.data import binance_notices
+    from edgewise.strategies.expr import NOTICE_DELAY
+    try:
+        times = [t for ts in binance_notices.delistings().values() for t in ts]
+    except Exception:
+        log.exception("delisting notices unreadable")
+        return False
+    return any(last < math.ceil((t + NOTICE_DELAY) / 3600) * 3600 <= now for t in times)
+
+
 # ── confluence and size ──────────────────────────────────────
 def market_read() -> dict[str, Any] | None:
     """The daily crypto record's verdicts (not the hourly brief's), or None when there is none from the last day."""
@@ -304,12 +358,32 @@ def why_none(jobs: list[dict[str, Any]], market: str = "crypto") -> str:
 
 def candidates(jobs: list[dict[str, Any]], judged: set[str], held: set[str],
                cfg: dict[str, Any]) -> tuple[int, list[dict[str, Any]]]:
-    """(setups that fired, the ones to offer). Each is {key, kind, seen, row, points}, best score first."""
+    """(setups that fired, the ones to offer). Each is {key, kind, seen, row, points, order}, best score first.
+    With `near_miss` on (IDX), rows that have not fired are offered too (order "near_miss"): each stock's first row in
+    scan order, as the Brief lists its picks, and only for a stock with no setup that fired."""
     fired = [(job, r) for job in jobs for r in (job.get("result") or {}).get("rows") or [] if r.get("fired")]
+    pairs = [(job, r, "market") for job, r in fired]
+    if cfg.get("near_miss"):
+        taken = {asset(r["symbol"]) for _, r in fired}
+        for job in jobs:
+            for r in (job.get("result") or {}).get("rows") or []:
+                if not r.get("fired") and (name := asset(r["symbol"])) not in taken:
+                    taken.add(name)
+                    pairs.append((job, r, "near_miss"))
     out = [{"key": key_of(r), "kind": job["kind"], "seen": job.get("finished") or job["started"], "row": r,
-            "points": confluence(r), "order": "market"}
-           for job, r in fired if why_not(r, judged, held, cfg) is None]
+            "points": confluence(r), "order": order}
+           for job, r, order in pairs if why_not(r, judged, held, cfg) is None]
     return len(fired), sorted(out, key=lambda c: -(c["row"].get("score") or 0))
+
+
+def fast_bear() -> bool:
+    """BTC more than 15% below its close 30 days ago (data/regime.py, round 14.5, D-190): no new swing limit longs.
+    Validation 2022-26: swing longs on those days -0.148R a fill, the book +6.93 pp. No reading: no gate."""
+    try:
+        return regime.fast_bear_now("crypto")
+    except Exception:  # a failed BTC load must not stop the offers
+        log.exception("fast bear label failed; swing longs not gated")
+        return False
 
 
 def limit_offers(jobs: list[dict[str, Any]], judged: set[str], held: set[str], cfg: dict[str, Any]) -> list[dict[str, Any]]:
@@ -322,6 +396,7 @@ def limit_offers(jobs: list[dict[str, Any]], judged: set[str], held: set[str], c
         coins = (job.get("result") or {}).get("coins") or []
         newest = max((c["bar_time"] for c in coins), default=None)
         spec = limits.SPEC + job["kind"]
+        sides = ("short",) if job["kind"] == "swing" and coins and fast_bear() else ("long", "short")
         seen = [k.split("|") for k in judged]
         offered = {k[0] for k in seen if k[1::2] == [spec, str(newest)]}
         best: dict[str, dict[str, Any]] = {}
@@ -329,7 +404,7 @@ def limit_offers(jobs: list[dict[str, Any]], judged: set[str], held: set[str], c
             name = asset(c["symbol"])
             if c["bar_time"] != newest or name in held or name in offered:
                 continue
-            for side in ("long", "short"):
+            for side in sides:
                 row = limits.row_for(c, side, job["kind"])
                 if row is None or row["rr"] < cfg["min_rr"] - 1e-9:
                     continue
@@ -371,12 +446,15 @@ def scan_report(jobs: list[dict[str, Any]], judged: set[str], held: set[str], cf
         out.append({"kind": kind, "scanned": res.get("scanned"), "universe": res.get("universe"),
                     "strategies": len(res.get("strategies") or []), "fired": len(fired),
                     "offered": sum(c["kind"] == kind for c in cands), "dropped": dict(dropped),
+                    "near_misses": sum(c["kind"] == kind and c["order"] == "near_miss" for c in cands),
                     "plans": sum(bool(c[s]) for c in res.get("coins") or [] for s in ("long", "short")),
                     "plans_offered": sum(c["kind"] == kind for c in plans)})
     return out
 
 
 def max_picks(n: int, cfg: dict[str, Any]) -> int:
+    if cfg.get("take_all"):
+        return n
     return min(int(cfg["max_picks"]), max(1, int(n * float(cfg["pick_share"])))) if n else 0
 
 
@@ -388,14 +466,18 @@ def picker(market: str = "crypto") -> tuple[str, str]:
 
 
 def _traded(value: float | None, market: str) -> str:
-    if not value:
+    if value is None:  # a known 0 is shown: it is the thinnest IDX stock, not an unknown one
         return "volume unknown"
-    return f"traded Rp {value / 1e9:.1f}bn a day" if market == "idx" else f"24h volume ${value / 1e6:.1f}M"
+    if market == "idx":
+        return f"traded Rp {value / 1e9:.1f}bn a day" if value >= 1e9 else f"traded Rp {value / 1e6:,.0f}m a day"
+    return f"24h volume ${value / 1e6:.1f}M"
 
 
-def question(cands: list[dict[str, Any]], ledger: dict[str, Any], limit: int, market: str = "crypto") -> str:
+def question(cands: list[dict[str, Any]], ledger: dict[str, Any], limit: int, market: str = "crypto",
+             take_all: bool = False) -> str:
     book = [x["side"] for x in ledger["positions"] + ledger["orders"] if x["market"] == market]
-    lines = [f"Pick at most {limit} of these {len(cands)}.",
+    lines = [f"Rate every one of these {len(cands)}: all of them are taken, and your confidence sets each size."
+             if take_all else f"Pick at most {limit} of these {len(cands)}.",
              f"Open {NAME[market]} paper trades and orders: {book.count('long')} long, {book.count('short')} short.", "",
              "Candidates:"]
     for i, c in enumerate(cands, 1):
@@ -409,9 +491,11 @@ def question(cands: list[dict[str, Any]], ledger: dict[str, Any], limit: int, ma
             f"LIMIT PLAN, untested, no strategy: waits at {lim['entry']:g} ({lim['level']}, "
             f"{abs(lim['entry'] / r['price'] - 1):.1%} away)" if lim else
             f"{r['strategy']} (grade {r.get('strategy_grade') or 'none'}{', watch-only' if r.get('watch_only') else ''})",
+            *([(f"NEAR-MISS, untested: its entry has not fired ({r['met']} of {r['total']} conditions hold); "
+                "bought at market at the low size")] if c["order"] == "near_miss" else []),
             # its strategy enters on a buy stop (entry.stop): the broker places that order, not a market one
             *([f"buy stop at {plan['entry']:g}, live {plan['entry_stop']['within_bars']} sessions"]
-              if not lim and plan.get("entry_stop") else []),
+              if not lim and plan.get("entry_stop") and c["order"] != "near_miss" else []),
             f"confluence {len(yes)}/{len(c['points'])}", f"for: {', '.join(yes) or 'none'}",
             f"missing: {', '.join(no) or 'none'}", f"R:R {r['rr']:.1f}", f"risk {r.get('risk')}",
             f"ATR {atr:.1f}%" if atr else "ATR unknown", _traded(value, market),
@@ -420,23 +504,30 @@ def question(cands: list[dict[str, Any]], ledger: dict[str, Any], limit: int, ma
 
 
 def parse(text: str, cands: list[dict[str, Any]], limit: int, cfg: dict[str, Any]) -> tuple[list[dict[str, Any]], str | None]:
-    """The agent's picks, checked: known ids, a valid confidence, one a coin, best first, at most `limit`.
-    Raises ValueError when the answer is not the JSON it was asked for."""
+    """The agent's picks, checked: known ids, a valid confidence, one a coin, best first, at most `limit`; with
+    `take_all`, every candidate. Raises ValueError when the answer is not the JSON it was asked for."""
     data = json.loads(text[text.find("{"):text.rfind("}") + 1])
     if not isinstance(data, dict) or not isinstance(data.get("picks"), list):
         raise ValueError("no list of picks")  # noqa: TRY004 - one error for any unreadable answer; an empty list is fine
     short = lambda v, n: " ".join(str(v or "").split())[:n]
-    out = []
+
+    def pick(c: dict[str, Any], conf: str, why: Any, against: Any) -> dict[str, Any]:
+        points = sum(x["ok"] for x in c["points"])
+        # nothing has tested limit plans or near-miss entries, so they always get the smallest size
+        return {**c, "confidence": conf, "confluence": points,
+                "size": "low" if c.get("order") in ("limit", "near_miss") else size_of(points, conf, cfg),
+                "why": short(why, 200), "against": short(against, 200)}
+
+    out, rated = [], set()
     for p in data["picks"]:
         i, conf = (p.get("id"), p.get("confidence")) if isinstance(p, dict) else (None, None)
         if type(i) is not int or not 1 <= i <= len(cands) or conf not in LEVELS:
             continue
-        c = cands[i - 1]
-        points = sum(x["ok"] for x in c["points"])
-        # nothing has tested limit plans, so they always get the smallest size
-        out.append({**c, "confidence": conf, "confluence": points,
-                    "size": "low" if c.get("order") == "limit" else size_of(points, conf, cfg),
-                    "why": short(p.get("why"), 200), "against": short(p.get("against"), 200)})
+        rated.add(i)
+        out.append(pick(cands[i - 1], conf, p.get("why"), p.get("against")))
+    if cfg.get("take_all"):  # the IDX bot takes every candidate: one the agent left out goes in at the low size
+        out += [pick(c, "low", "Not rated by the agent; taken at the low size, as the IDX bot takes every setup.", "")
+                for i, c in enumerate(cands, 1) if i not in rated]
     out.sort(key=lambda c: (-LEVELS.index(c["size"]), -c["confluence"], -(c["row"].get("score") or 0)))
     coins: set[str] = set()
     best = [c for c in out if not ((b := asset(c["row"]["symbol"])) in coins or coins.add(b))]
@@ -449,6 +540,8 @@ def _order(p: dict[str, Any], run: dict[str, Any], cfg: dict[str, Any]) -> str |
     row = p["row"]
     record = setups.record(row, p["seen"], p["kind"], "recorded", p["order"]) | {"bot": {
         "run": run["id"], "market": run["market"], **{k: p[k] for k in ("confidence", "confluence", "size", "risk_pct", "why", "against")}}}
+    if p["order"] == "near_miss":  # at market even when the strategy enters on a buy stop; brief.py judges it apart
+        record |= {"near_miss": True, "plan": {**record["plan"], "entry_stop": None}}
     res = broker.place_setups([{"symbol": row["symbol"], "side": row["side"], "setup": record,
                                 "risk_pct": p["risk_pct"]}], path=LEDGER)[0]
     if res["ok"]:
@@ -548,7 +641,7 @@ def _pick_and_place(st: dict[str, Any], now: float, ask: Callable[..., dict[str,
     reports = failed_scans | {r["kind"]: r for r in scan_report(jobs, set(judged), held, cfg, cands, plans)}
     cyc["scans"] = [reports[k] for k in cyc["kinds"] if k in reports]
     cands += plans
-    flat = [c for c in cands if c["row"].get("spec") in FLAT]
+    flat = [c for c in cands if c["order"] != "near_miss" and (c["row"].get("spec") in FLAT or route(c["row"].get("spec")))]
     cands = [c for c in cands if c not in flat]
     cyc |= {"candidates": len(cands), "market": read}
     if flat:
@@ -564,7 +657,7 @@ def _pick_and_place(st: dict[str, Any], now: float, ask: Callable[..., dict[str,
     _count_call(st, now)
     _write("state.json", st, market)
     try:
-        out = ask(question(cands, ledger, limit, market), prompt, model=model)
+        out = ask(question(cands, ledger, limit, market, bool(cfg.get("take_all"))), prompt, model=model)
     except Exception as e:  # noqa: BLE001 - no answer: nothing is placed, and the same setups are offered next time
         return _finish(st, error=f"The agent did not answer, so nothing was placed: {str(e)[:200] or type(e).__name__}",
                        market=market)
@@ -593,17 +686,25 @@ def _pick_and_place(st: dict[str, Any], now: float, ask: Callable[..., dict[str,
 
 
 def _place_flat(st: dict[str, Any], flat: list[dict[str, Any]], judged: list[str], market: str) -> None:
-    """Every signal of a FLAT strategy, at its fixed risk, without asking the agent. Pause stops the rest."""
+    """Every signal of a FLAT or paper-route strategy, at its fixed risk, without asking the agent. Pause stops the
+    rest; a paper-route strategy whose kill rule has fired is shown and skipped (D-188)."""
     cyc, cfg = st["cycle"], config_for(market)
     st["judged"] = (judged + [c["key"] for c in flat])[-KEEP_JUDGED:]
     for c in flat:
         spec = c["row"]["spec"]
+        since = None if spec in FLAT else route(spec)
+        rec = route_record(spec, since, broker.load(LEDGER)) if since else None
+        risk = min(FLAT[spec] if rec is None else rec["risk_pct"], cap())
         p = {**c, "confidence": "flat", "confluence": sum(x["ok"] for x in c["points"]), "size": "flat",
-             "risk_pct": min(FLAT[spec], cap()), "against": str(c["row"].get("against") or "")[:200],
-             "why": f"Taken on every signal at {min(FLAT[spec], cap()):g}%, outside the picker, so the forward test "
-                    "measures the rule as it was tested (D-177)."}
-        if not settings(market)["running"]:
-            why: str | None = "Paused before this order."
+             "risk_pct": risk, "against": str(c["row"].get("against") or "")[:200],
+             "why": f"Taken on every signal at {risk:g}%, outside the picker, so the forward test measures the rule "
+                    "as it was tested " + ("(D-177)." if rec is None else
+                    f"(paper route since {since}, unpassed: {rec['trades']} closed trades, {rec['total_r']:+g}R, D-188).")}
+        if rec and rec["state"] == "killed":
+            why: str | None = (f"Not taken: its paper route is stopped ({rec['trades']} closed trades, "
+                               f"{rec['total_r']:+g}R, mean {rec['mean_r']:+g}R; config/risk.yaml paper_route).")
+        elif not settings(market)["running"]:
+            why = "Paused before this order."
         else:
             try:
                 why = _order(p, cyc, cfg)
@@ -640,7 +741,9 @@ def tick(now: float | None = None, ask: Callable[..., dict[str, Any]] | None = N
                 _finish(st, error=f"Paused before any {'stock' if market == 'idx' else 'coin'} was picked.", market=market)
             return
         if not cyc:
-            if now < due_at(s, st, market) or lid_closed():  # a due check starts once the lid opens
+            due = now >= due_at(s, st, market) or (
+                market == "crypto" and notice_due(float(st.get("last") or 0), now))
+            if not due or lid_closed():  # a due check starts once the lid opens
                 return
             cyc = {"id": uuid.uuid4().hex[:10], "started": now, "finished": None, "kinds": s["kinds"], "found": 0,
                    "candidates": 0, "market": None, "note": None, "error": None, "picks": [], "cancelled": [],
@@ -661,6 +764,8 @@ def tick(now: float | None = None, ask: Callable[..., dict[str, Any]] | None = N
 # ── for the Screener panel and the chart's Paper panel ───────
 def status(market: str = "crypto") -> dict[str, Any]:
     """Play or pause, the current step, the market bot's open trades and its latest checks."""
+    from edgewise.forwardtest import options  # here, not at the top: options imports this module
+
     s, st, cfg = settings(market), _read("state.json", {}, market), config_for(market)
     cyc = st.get("cycle")
     ledger = broker.load(LEDGER)
@@ -684,16 +789,23 @@ def status(market: str = "crypto") -> dict[str, Any]:
                              "on": (s.get("early_rules") or {}).get(r, True)} for r, g in early_rules_of(market).items()]},
         "open": {"positions": len(pos), "orders": len(orders),
                  "risk_pct": round(100 * total / (equity["start"] + equity["realized"]), 2)},
-        "runs": st.get("runs") or []}
+        "runs": st.get("runs") or [],
+        "options": options.status() if market == "crypto" else None}  # V36 condor on paper, D-188
 
 
 def _loop() -> None:
+    from edgewise.forwardtest import options  # here, not at the top: options imports this module
+
     while True:
         for market in MARKETS:
             try:
                 tick(market=market)
             except Exception:  # one bad look must not end the bot, nor stop the other market's
                 log.exception("forward bot tick failed (%s)", market)
+        try:
+            options.tick()  # V36 on paper (D-188): it checks Play and the lid itself, and never raises on a failed call
+        except Exception:
+            log.exception("options paper job failed")
         time.sleep(TICK)
 
 

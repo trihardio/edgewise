@@ -192,8 +192,9 @@ def _body(art: dict[str, Any], fetch: bool) -> dict[str, Any] | None:
 
 
 def delistings(now: float | None = None, fetch: bool = True) -> dict[str, list[float]]:
-    """{coin: [when Binance announced its delisting, UTC seconds, oldest first]}. The later of the list's time and the
-    notice's own is used (they differ by up to 36 s). Kept for REFRESH seconds. A notice whose text cannot be read
+    """{coin, or the USDT contract a futures notice names: [when Binance announced its delisting, UTC seconds, oldest
+    first]}. A futures notice is kept by its contract, as BOBUSDT is not 1000000BOBUSDT (round 15 W3). The later of
+    the list's time and the notice's own is used (they differ by up to 36 s). Kept for REFRESH seconds. A notice whose text cannot be read
     yet is left out until it can: no signal is safer than a guessed coin list."""
     clock = time.monotonic() if now is None else now
     if clock - _memo["at"] < REFRESH:
@@ -209,9 +210,8 @@ def delistings(now: float | None = None, fetch: bool = True) -> dict[str, list[f
         if d is None:
             continue
         at = max(int(art["releaseDate"]), int(d.get("publishDate") or 0)) / 1000
-        for _, name in classify(art["title"], text_of(d["body"])):
-            c = coin(name)
-            if c not in NOT_COIN and name.removesuffix("USDT") not in NOT_COIN:
-                out.setdefault(c, set()).add(at)
+        for kind, name in classify(art["title"], text_of(d["body"])):
+            if coin(name) not in NOT_COIN and name.removesuffix("USDT") not in NOT_COIN:
+                out.setdefault(name if kind == "perp" else coin(name), set()).add(at)
     _memo.update(at=clock, out={c: sorted(ts) for c, ts in out.items()})
     return _memo["out"]

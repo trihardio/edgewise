@@ -1,0 +1,108 @@
+{
+ "cuts": {
+  "-0.1": {
+   "design": [
+    2.79,
+    3.01,
+    8.7,
+    9.43
+   ],
+   "validation": [
+    15.94,
+    14.57,
+    9.14,
+    12.21
+   ]
+  },
+  "-0.15": {
+   "design": [
+    4.17,
+    4.26,
+    8.12,
+    9.02
+   ],
+   "validation": [
+    6.93,
+    5.84,
+    9.14,
+    12.89
+   ]
+  },
+  "-0.2": {
+   "design": [
+    4.27,
+    4.29,
+    8.11,
+    9.25
+   ],
+   "validation": [
+    1.07,
+    0.3,
+    10.36,
+    16.76
+   ]
+  }
+ },
+ "lds": {
+  "design bear": [
+   5,
+   0.332,
+   0.312
+  ],
+  "design not": [
+   57,
+   0.192,
+   0.128
+  ],
+  "validation bear": [
+   26,
+   -0.07,
+   -0.109
+  ],
+  "validation not": [
+   345,
+   0.236,
+   0.179
+  ]
+ },
+ "dns": {
+  "validation bear": [
+   25,
+   0.084,
+   -0.164
+  ],
+  "validation not": [
+   126,
+   1.126,
+   0.862
+  ]
+ },
+ "live_swing": {
+  "long": {
+   "plans": 73,
+   "fills": 34,
+   "open_at_end": 24,
+   "mean_R_fill": 0.173
+  },
+  "short": {
+   "plans": 250,
+   "fills": 94,
+   "open_at_end": 54,
+   "mean_R_fill": -0.196
+  }
+ },
+ "fast_episode_swing": {
+  "long": {
+   "plans": 257,
+   "fills": 165,
+   "open_at_end": 33,
+   "mean_R_fill": -0.411
+  },
+  "short": {
+   "plans": 735,
+   "fills": 264,
+   "open_at_end": 67,
+   "mean_R_fill": 0.4
+  }
+ }
+}

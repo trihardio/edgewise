@@ -107,6 +107,10 @@ last bar of a day it is that whole day's range, the "previous 24 hours" at the n
 A daily bar reads its own session; an intraday bar reads the session before it (no lookahead). It reads a local table:
 `make breadth` rebuilds it (free daily bars, about 2 minutes) and a stocks batch refreshes it when it is over a day old.
 Bars past the table's last session read NaN, so a stale table blocks entries. Market filter: `breadth(50) > 0.5`.
+`regime(market)` (`data/regime.py`, round 14, D-188): +1 bull, 0 mixed, -1 bear for `"idx"` (IHSG) or `"crypto"`
+(BTCUSDT daily). bull = close > SMA200 and SMA50 > SMA200, bear = both below, else mixed; NaN before 200 sessions.
+Same timing as `breadth` (daily bar: its own session; intraday bar: the session before its day) and the same
+labels as `scripts/research/round14/regimes.py`. Bear-only rule: `regime("idx") < 0`; not in bear: `regime("crypto") >= 0`.
 `btc(expr)` (crypto; `strategies/expr.py`): `expr` evaluated on Binance spot BTCUSDT bars of the same bar size (15m, 1h,
 4h or 1d), read at each bar's close from the BTC bar stamped at or before it (closed by then, no lookahead). BTC is the
 market factor for alts: `btc("close > sma(close, 200)")` for alt longs, `btc("close < sma(close, 200)")` for shorts.

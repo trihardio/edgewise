@@ -5209,3 +5209,234 @@ improve the strategies by a lot ... high rr, small stoploss, better entries". No
 - **Checked:** `make map` (0 errors, no unwired-knowledge warning), `make check` (exit 0), `make security` (4 passed),
   ruff on the touched files, the full suite (1,960 passed). Not checked: the UI (not touched), `make lint` over the
   round's research scripts (style findings left as the agents wrote them, so the hashes in their look files stay true).
+
+## D-187 · The 8 IDX hourly strategies stay in the scan after failing round 13's replay (2026-12-11)
+**accepted** · 2026-12-11 · Rassam's choice.
+- **Asked:** D-186 left one call open: set the 8 hourly strategies (`strategies/idx-intraday-*-v3.yaml`) to `rejected`
+  (recommended, because all 8 fail on the 2020-2023 hourly bars they were never tuned on), or keep them. Rassam:
+  "Keep them scanning".
+- **Decided:** nothing changes. All 8 stay `backtesting` and in the IDX intraday scan behind `breadth(50) > 0.5`, and
+  the IDX forward bot may take their setups on paper when the gate opens.
+- **What to read their paper trades against:** the replay, not the design-window grades: six lose (−0.14R to −0.36R a
+  trade), ABCD and Squeeze are positive inside the noise ([[2026-12-11 Strategies round 13]]). Since D-186 the
+  prior-day and VWAP calls are fixed, so three of them (Prior-Day High Break, Prior-Day Low Sweep, Gap-Down Reversal)
+  now also fire on Mondays and VWAP Reclaim on the 10:00 bar: more signals than their saved backtests show.
+- **Undo:** set `status: rejected` in the 8 YAMLs and their vault notes.
+
+## D-188 · Round 14 is regime-first, and a new rule may reach paper without a held-back look on history (2026-12-11)
+**accepted** · 2026-12-11 · Rassam's choice.
+- **Asked:** Rassam, after round 13 (D-186): "im very disappointed in the previous round of improving the strategies,
+  absolutely nothing changed, you have to do better. you need to rethink about how you are going to approach this,
+  different approaches, different ways that fail before and change them and restrategize everything", with 3 Opus and
+  any number of Sonnet subagents allowed.
+- **Diagnosis given before any run (measured 2026-12-11):** IHSG 5,194, −39% over 252 sessions and under its SMA200
+  (6,352); BTC 46,819, −44% in 63 days and under its SMA200 (70,036). The two forward-testing IDX strategies are
+  long-only breakouts and the IDX scan has fired nothing since `breadth(50) > 0.5` last held (2026-09-24). Crypto
+  paper, 271 closed trades: longs −0.098R a trade (148), shorts +0.129R (123); intraday level-limit shorts +0.333R (89).
+  Rounds 10-13 searched the same 2018-2026 bars, averaged every rule over all regimes, and could land a change only by
+  passing a held-back look on that spent history.
+- **Decided (Rassam picked the recommended option on both questions):**
+  1. Round 14 runs three changes: (A) every rule is scored inside regimes (one shared label, `scripts/research/round14/
+     regimes.py`: bull = close > SMA200 and SMA50 > SMA200, bear = both below, else mixed; IHSG for IDX, BTCUSDT for
+     crypto), so the bots can run a bull book and a bear book; (B) profit sources that are not entry timing: defined-risk
+     BTC/ETH option spreads on Deribit (never tested here; DVOL was above the next 30 days' realized vol on 71% of days
+     2021-2026, 57% in 2026) and the IDX closing-auction markdown; (C) the paper route below.
+  2. **Paper route:** a NEW rule that passes design and validation on history goes to paper as an unpassed forward test
+     at 0.25% risk a trade, every signal taken outside the picker; it stops at −5R total or after 30 closed trades
+     averaging below 0R; promotion is due at 30+ closed trades averaging +0.15R or better (flagged, never automatic). A
+     rule that already failed a held-back look stays out. Grades and `backtest_gates` are unchanged: a paper-route rule
+     is not "passed".
+- **Built:** `config/risk.yaml → paper_route` (the numbers); a strategy joins with `paper_route: {since: <date>}`
+  (checked at load by `spec.check_route`, a typo stops the file loading); `forwardtest/bot.py` `route()` and
+  `route_record()` take every signal at 0.25% and skip it once the kill rule fires (4 tests in
+  `tests/test_forward_bot.py`, failing on the old code).
+- **Undo:** remove the `paper_route:` block from a strategy, or the block in `config/risk.yaml` and the two functions.
+
+## D-189 · Fed policy rates, funding and a priced Fed move join Quant → Macro (2026-12-12)
+**accepted** · 2026-12-12 · Rassam's ask.
+- **Asked:** Rassam shared a "macro in 60 seconds" explainer (Fed target range, EFFR, SOFR, Treasury yields, FOMC
+  pricing, curve spreads, overnight funding) and asked to apply it to the project, then said "Yes, add it" to the panel.
+- **Already there:** Treasury yields and the full curve (`quant/rates.py`), 10y−3m and 10y−2y slopes, net liquidity,
+  credit spreads (`quant/macro.py`).
+- **Added:** FRED `DFEDTARU`, `DFEDTARL`, `EFFR`, `SOFR`, `DGS1` (lag 1 day each); `macro.policy_mid`,
+  `funding_gap_bp` (SOFR−EFFR), `priced_move` (1-year bill − EFFR, a free proxy for FOMC pricing: fed funds futures
+  are not free). Five new panels in Quant → Macro, six new `quant.macro` snapshot fields for the rates-fx bot, the
+  concept note [[Fed Policy Rates and Funding]] in its knowledge. Tests: 2 in `tests/test_macro.py`.
+- **Measured:** the priced move against the EFFR that followed, 2001-2025, weekly: correlation 0.79, direction right
+  85.6% when it priced 0.25 points or more (549 overlapping weeks, about 25 independent years). It forecasts the Fed,
+  not stocks; no return link was tested. Context only, like the rest of the board (D-168).
+- **Undo:** drop the five ids from `macro.SERIES`, the five board keys and the COPY entries in `ui/src/quant/Macro.tsx`.
+
+## D-190 · Rounds 14 and 14.5: IDX daily rules trade only in the bull regime, no crypto swing longs in a fast BTC bear, the V36 option condor and IDX Recovery Leaders on paper (2026-12-13)
+**accepted** · 2026-12-13 · Rassam's ask ("do round 14.5 ... improve everything from the last round of testing. i
+want results too"); the paper-route entries follow D-188, which he chose.
+- **Round 14 results (2026-12-11, not logged before):** W1 IDX bear book, 16 versions, none passes, cash is the bear
+  book; W2 crypto bear book, 32 versions, none passes, because the BTC SMA200 label lags (BTC already down 10-47% in
+  the 60 days before each bear label); W3 options, 38 versions, **V36 passes the paper route** (weekly 0.30/0.10 iron
+  condor on BTC and ETH when DVOL is at or above its 365-day median: validation 2023-26 +0.060R on 167 trades,
+  prints-priced +0.118R on 86); W4 IDX closing-auction markdown, 18 versions, none passes design (validation unread).
+- **Round 14.5 (2026-12-13), four agents, each change measured on the live book:**
+  1. **IDX G2 gate, wired:** `regime("idx") > 0` added to the 7 daily IDX rules (v10, Alt v4, Calm v5, Elliott v11,
+     Near-High Squeeze, Turtle, Foreign Accumulation). Fixed before any result. Book (Rp 100 m, 1%, risk.yaml limits),
+     validation 2018-26: +263.8% / +230.7% at 1x / 2x costs against +190.2% / +102.3%, drawdown −27.6% against −34.6%;
+     design 2002-17: +262.5% / +144.6% against +220.9% / +85.4%; beats the unchanged book in 100% of 50 random
+     same-day orders in design, 76% / 92% in validation. No clean holdout: round 14 had read these rules' regime
+     cells. No new IDX daily entries while IHSG is not in bull (it is bear on 2026-12-13).
+  2. **Crypto fast-bear gate, wired:** no new swing limit LONGS while BTC's close is more than 15% below its close 30
+     days earlier (`regime.fast_bear`, `bot.fast_bear`, `limit_offers`). Chosen from 8 pre-registered labels on 2020-21
+     data only. Book (100,000), validation 2022-26: +114.11% against +107.18% (+6.93 pp; +5.84 pp at 2x); design
+     +4.17 pp. Swing longs on those days lose (−0.148R a fill, 1,203 fills), shorts earn (+0.113R, 2,116). Against it:
+     drawdown 0.77 pp deeper at 2x; −0.32 pp in the live shared-bear week. On since 2026-11-13.
+  3. **V36 on paper:** `forwardtest/options.py`, called from the bot loop while crypto Play is on; Friday 08:05-09:00
+     UTC entry, settlement at Deribit's delivery price, 0.25% risk, paper-route kill and promotion rule; ledger
+     `data/portfolio/forward-bot/options.json`; API `GET /api/forward-bot` → `options`. Plateau check: all 10
+     neighbouring versions positive at 1x, none clearly positive at 2x. Odds after 30 trades (validation pricing):
+     promotion due 18%, stopped 26%, still running 56%; about 37 weeks to 30 trades.
+  4. **IDX Recovery Leaders on paper:** `strategies/idx-recovery-leaders.yaml`, [[IDX Recovery Leaders]], paper route
+     since 2026-12-13: a new one-year closing high above the 50-day average in the 40 bars after IHSG leaves bear.
+     Design 99 trades +0.668R, validation 353 trades +0.917R (+0.748R at 2x); random entries in the same window earn
+     +0.62R, so the window carries most of it. Cannot fire while IHSG is bear.
+- **Measured and not wired:** W1's in-sample switch-offs (G2 beats them in design); faster IHSG label, drawdown
+  labels, breadth floors, regime exit, equity throttle, volatility sizing (hurt or no effect); W2's switch calls
+  (−24.7 pp in design); crypto longs-only/shorts-only by label (−26 pp); V36 neighbours (validation already seen);
+  the hourly IDX calls (in-sample; D-187 is Rassam's choice to keep them scanning: Kaggle 2020-23 book −39.0% as is,
+  +11.9% with W1's calls).
+- **Faults found:** `batch.demo_account` breaks same-day ties by symbol, so the app's IDX demo returns depend on the
+  alphabet (baseline +190% in symbol order, median of 50 random orders +117%); the shared crypto symbol list lacks
+  23 coins (JUP, W, G, T …) since 2024; Deribit lists no iron-condor combo book today; the paper route's kill rule
+  ("30 trades averaging below 0R", checked from trade 30 on) stops a true +0.06R edge in 41% of runs by trade 60.
+- **Evidence:** `scripts/research/round14/` (w1-w4 reports), `scripts/research/round14_5/` (a_idx, b_crypto, c_options
+  reports and changes), [[2026-12-13 Strategies rounds 14 and 14.5]].
+- **Undo:** remove the `regime("idx") > 0` line from the 7 YAMLs; `bot.fast_bear` returning False; delete
+  `forwardtest/options.py` and its two calls in `bot.py`; delete `strategies/idx-recovery-leaders.yaml`.
+
+## D-191 · Audit fixes: the demo account is the median of 50 entry orders, trades are sized with fees inside the risk limit, an old option expiry still settles (2026-12-13)
+**accepted** · 2026-12-13 · Rassam's ask ("fix 1, 2 and 3" after the repo audit).
+- **Demo account (`batch.demo_account`):** same-time entries were taken in ticker order, so the result depended on
+  the alphabet (round 14.5: one IDX book +190% in ticker order, +117% at the median of 50 orders). It now runs
+  `batch.ORDERS` = 50 seeded orders and shows the median run, with the 5th-95th percentile return in the Tester's
+  Return note. Saved jobs keep their old figure until rerun. Replayed on 8 saved IDX jobs: v10 +173.2% → +175.2%
+  (band +165 to +181%), v9 +319.3% → +352.6% (+298 to +430%), Alt v4 +154.9% → +150.6% (+129 to +172%).
+- **Sizing (`risk.plan`):** the quantity was risk ÷ stop distance, with fees on top, so a stop lost more than
+  `risk_per_trade_pct` ("% of equity lost if stop is hit"): IDX:BBRI 1000/950 on Rp 100 m lost 1.08% at a 1% limit.
+  It is now risk ÷ (stop distance + entry fee + exit fee a unit). Every paper order, the bot's included, is a little
+  smaller: IDX fees are 0.4% of the price, so about 8% fewer shares on a 5% stop and 4% on a 10% stop (before lot
+  rounding); crypto perps 0.1%, about 2% fewer on a 5% stop. Slippage is still not in it.
+- **V36 settlement (`options.delivery`):** Deribit returns at most 100 delivery prices a call; the reader asked for
+  the newest 60, so an expiry left unsettled more than 60 days (Play off) would never close and block that coin. It
+  now pages to the expiry day.
+- **Tests:** a name-swap test for the demo account, a fees-in-the-limit test on four markets, a 400-day delivery
+  test; each fails on the old code. 2008 tests pass.
+
+## D-192 · The crypto Screener no longer comes back empty: the retired watch list always runs, a 60% bar for crypto, event rules only when they fire (2026-12-13)
+**accepted** · 2026-12-13 · Rassam's ask and his two picks.
+- **Asked:** "i dont want the screener to filter so much coins that it doesnt detect any at all (this is a problem).
+  that it makes so specific filters and confluence to follow because of the high win rate and profit chance, it
+  barely has any coins to choose for screener. this needs to be fixed".
+- **Measured cause (latest real scans, 557 coins each):** 0 setups on swing and on intraday. Not the confluences or
+  the R:R rule (it dropped 0 setups): each crypto kind's only live strategy is an event rule (Listing Decay Short,
+  D-152; Delisting Notice Short, D-173), and `scan.scan` ran the retired watch list only when no strategy was live.
+- **Changed (`screener/scan.py`):** (1) crypto always runs the best retired strategies beside the live ones; their
+  rows are watch only per row (capped at D, no alerts, never taken by the bot). (2) A kind with no retired strategy
+  graded D or better uses the best of any grade (intraday: ICT Sweep CISD POI v2 managed, F, which lost −0.48R a
+  trade short and −0.12R long on paper): Rassam picked "Show it, labelled F". (3) Crypto lists a setup at 60% of a
+  strategy's conditions (`CRYPTO_MIN_SHARE`; IDX and US keep 70%): Rassam picked "60%, event rules excluded". (4)
+  The two event rules list only when they fire (`EVENT_RULES`): their near misses can never fire.
+- **Result, real scans 2026-12-13:** swing 0 → 45 setups at 60%+ (Donchian, watch only, 5 fired); intraday 0 → 18
+  setups on 18 coins (8 fired). Every new row is watch only: none has a tested edge.
+- **Tests:** two in `tests/test_screener_scan.py` (retired beside live; 60% bar, event rules fired only, F fallback),
+  both failing on the old code; 2010 tests pass.
+- **Undo:** in `scan.scan`, run `strategies(..., retired=True)` only when `strats` is empty; `CRYPTO_MIN_SHARE` = 0.7;
+  empty `EVENT_RULES`; drop the `or out` fallback in `strategies()`.
+
+## D-193 · The IDX forward bot scans every IHSG stock, takes every setup and also buys the Brief's near-misses (2026-12-13)
+**accepted** · 2026-12-13 · Rassam's ask ("improve idx forward test to all ihsg stocks and picks"), his three answers:
+"Both" (every fired setup taken, and the Brief's picks still setting up bought too), "Every traded stock, both
+kinds", "Same scan everywhere".
+- **Why:** the IDX bot ran 20 checks on 9-11 Dec and placed nothing: 0 setups fired in any of them. The scan covered 247
+  of 983 IDX stocks for swing (Rp 1 bn a day median floor) and the 60 most traded for intraday. On 11 Dec bars a scan of
+  all 835 stocks with a nonzero median still fired 0 and listed 22 near-misses; 18 of them missed only
+  `regime("idx") > 0` (D-190: IHSG is bear). A wider universe alone does not make trades while IHSG is bear.
+- **Scan (`screener/scan.py`, one scan for the bot, the Screener IDX tab and the Brief picks):** every stock in the
+  Brief's panel that traded on any of the last 20 sessions (843 on 11 Dec), on daily bars (swing) and hourly bars
+  (intraday, no most-traded cap). A stock with no trade on its last bar is skipped and counted in the scan's line
+  (the panel fills a missed day with a flat zero-volume bar; an hourly series that ends early is halted or late):
+  9 daily, 129 hourly on 11 Dec. The relative-strength benchmark stays the median of stocks at Rp 1 bn a day or more.
+  Rows whose entry fired are kept past the 60-row cap. Measured: swing 66 s, intraday 94 s, 0 Yahoo errors.
+- **Bot (`forwardtest/bot.py`, `config/screener.yaml` → `forward_bot.idx`):** `take_all: true` makes every candidate a
+  trade: the agent (forward-picker-idx.md, now a rater) only gives confidence, which still sets the size; one it leaves
+  out goes in at the low size. `near_miss: true` offers the scan rows that have not fired, as the Brief lists its picks:
+  each stock's first row, only where no setup fired, bought at market at the low size (0.3%), also for buy-stop
+  strategies, marked `near_miss` in the setup. One trade a stock still holds. Crypto is unchanged.
+- **Judged apart:** the forward-test brief groups near-misses as their own entry type (no backtest, never an Improve
+  request); they never count for a strategy's paper route (`route_record`) and never take the FLAT path.
+- **Dry run on real data (11 Dec bars, no agent, no orders):** 0 fired, 19 candidates, all near-misses (13 swing, 6
+  intraday), 19 taken. Against it: these trades skip the strategy's own entry, including the bull-regime gate that
+  D-190 measured, and most of the new stocks trade under Rp 1 bn a day, where the backtests call fills unbelievable.
+- **Tests:** 8 new in `tests/test_forward_bot.py` and `tests/test_screener_scan.py`; 3 updated (the new report field,
+  the config, a fake panel without volume); 2018 tests passed before the last small change, the 181 bot, scan, brief and broker tests after it.
+- **Undo:** delete `take_all` and `near_miss` from `forward_bot.idx`; in `scan._universe` filter `value20 >= 1e9` and cap
+  intraday at 60 again.
+
+## D-194 · The crypto scan drops stablecoins, gold tokens, ratio contracts, negative stops and stops wider than any tested (2026-12-13)
+**accepted** · 2026-12-13 · Rassam: "fix all", after the first scan under D-192 listed POWERUSDT with a stop of
+−0.0143, USDE, ETHBTC, and stops 56-93% from entry.
+- **Coins:** the Screener's own coin listing (`screener/crypto.listing`) had no stablecoin filter; the batch list
+  did. One rule, `crypto_universe.not_a_coin` (NOT_COINS, leveraged tokens, and ratio contracts such as ETHBTC),
+  now serves both. Today it removed USDC, USD1, USDE, PAXG, XAUT and ETHBTC: 557 → 551 coins.
+- **Negative stop:** `scan.evaluate` no longer lists a long whose stop distance is as big as the price (any market).
+- **Stop cap:** a crypto setup is not listed when its stop is wider than the widest stop of its strategy's own backtest
+  trades (Donchian 47.5% over 224 trades, Squeeze Breakout 32.0% over 92, Crash Rebound v2 81.2% over 39). A
+  strategy without saved trades (ICT Sweep CISD POI v2) has no cap; its stops are 0.6-14% today.
+- **Result, real scans 2026-12-12 22:37 UTC:** swing 27 setups (5 fired; widest stop 44.5%), intraday 23 (12 fired);
+  no stablecoin, ratio contract or negative stop. Tests: 4 new, each failing on the old code; 2023 pass.
+
+## D-195 · Round 15: no new crypto low-timeframe rule passes; the delisting short enters at its tested time, outside the picker; Claude's forced-flow book (2026-12-13)
+**accepted** · 2026-12-13 · Rassam: "create multiple strategies, multiple entries for crypto trading in low time frame.
+This is minutes to hours max ... Monte Carlo simulations ... improve all of the existing strategies ... make your own
+strategy from the knowledge gained". Five workstreams (3 Opus, 2 Sonnet), brief `scripts/research/round15/BRIEF.md`.
+- **Result:** 154 versions (130 on crypto), each with a prereg, a design split (before 2023), one validation read per
+  finalist (2023-26, by year), two controls, a 5,000-draw Monte Carlo and the demo account at 1x and 2x costs. None
+  passes the paper-route rule (D-188). Several new signals beat random entries but carry less gross edge than the
+  round trip: BTC/ETH open-interest breakout +0.091R gross against 0.098R costs, alt lead-lag +0.15-0.26% against 0.30%,
+  ICT Sweep +0.07R over random against 0.12-0.15R. Existing rules: no gate, entry or exit change passes either.
+- **Bot, delisting short (`forwardtest/bot.py`):** `notice_due()` starts a crypto check at the first hourly open 5+
+  minutes after a new Binance delisting notice (the tested entry); before, the bot waited for its next check, up to an
+  hour (validation 2023-26, 142 trades: +0.86R tested entry against +0.50R the late entry; the gap is not significant,
+  bootstrap 5th percentile -0.87R). The short is now in `FLAT` at 0.25%: every signal, outside the picker. The
+  1-minute entry (+1.37R) failed its design check (14 trades) and is not wired.
+- **Notices (`data/binance_notices.py`, `strategies/expr.py`):** a futures notice is kept by the contract it names, so
+  a BOBUSDT notice no longer shorts 1000000BOBUSDT.
+- **Screener:** `scan.WATCH_EVIDENCE` shows round 15's measured numbers for the watch-only rows (Crash Rebound v2's
+  +0.405R over 2022-26 was hidden behind "F on all perps"). Round 15 notes appended to the status lines of Crash
+  Rebound v2, Donchian v1/v3 and Squeeze (all stay retired).
+- **Claude's own strategy, [[Crypto Forced-Flow Book]]:** the three crypto rules that pass, together, under the 5%
+  open-risk limit: 2024-07 to 2026-10, +45.4% at 1x (max drawdown -8.7%, Monte Carlo 5th percentile +7.3%, chance of a
+  loss 2.1%), +26.2% at 2x. Uncapped (as paper runs it, D-108) +105.2% with open risk up to 20.5%. No new switch: all
+  three parts already run.
+- **Corrected:** round 10's "+3.15R one bar earlier" was a lookahead leak (entry at the open of the hour holding the
+  notice); fixed in the strategy note and ledger List F item 13.
+- **Tests:** 3 new (early check, notice_due timing, contract match), 1 updated; the bot, notice and scan tests pass.
+- **Evidence:** [[2026-12-13 Strategies round 15]], [[2026-12-13 Round 15 backtests]], ledger rows R15-1 to R15-16.
+- **Undo:** remove the delisting entry from `FLAT`, the `notice_due` clause in `tick`, and key `delistings()` by
+  `coin(name)` again.
+
+## D-196 · Calls taken while Rassam slept, round 15 (2026-12-13)
+**accepted (sleep trigger)** · 2026-12-13 · Rassam: "im going to sleep". Each call is the recommended option; each can be undone.
+- **Paper-route kill rule kept** (open from D-190: it stops a true +0.06R edge in 41% of runs by trade 60). It lives in
+  `config/risk.yaml` and Rassam approved it (D-188); a risk limit is not loosened while he sleeps. Revisit when the
+  first paper-route rule reaches 30 trades.
+- **The 8 hourly IDX rules keep scanning** (D-187 is Rassam's choice). Round 15 W5 measured them on corrected detectors:
+  no regime gate makes them profitable. The one gate that survived its own test (Sweep Reclaim, mixed label only) is not
+  wired: it lowers the 1x demo return (+9.0% against +11.3%) and rests on two rebounds. Line, if wanted:
+  `- regime("idx") == 0` in `strategies/idx-intraday-sweep-reclaim-v3.yaml`.
+- **No options panel in the app** (open from D-190): Rassam designs screens (D-007); `bot.status()` already returns the
+  V36 block.
+- **The IDX bot's near-misses still skip the regime gate:** D-193 chose this knowingly ("these trades skip the
+  strategy's own entry, including the bull-regime gate"); they are judged apart.
+- **Gap Drift keeps its 20-bar hold.** 40 bars lifts validation from +0.54R to +0.87R, but random entries in the same
+  stocks gain +0.19R from the same change (today's Nasdaq-100 list: survivorship). Line, if wanted:
+  `time_stop_bars: 40` in `strategies/nasdaq-gap-drift.yaml`.
+- **No Rp 5 bn liquidity floor in the IDX YAMLs:** it would undo D-193's every-stock universe; the tested book is
+  Rp 5 bn, and the thinner names' fills are the least believable.
+- **`regime("idx")` NaN after a closure of 6+ days left as is:** a gated hourly rule skips about 2 sessions a year.

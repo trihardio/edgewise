@@ -1,0 +1,5 @@
+{"question": "Listing Decay Short signals 2026-10-09..2026-12-11 (after round 11's last entry)",
+ "method": "every spot USDT pair (shared cache + 49 pairs fetched from exchangeInfo) whose first daily bar is on or after 2026-09-10; perp from fapi/v1/exchangeInfo",
+ "coin_listings": {"MONUSDT": "first spot bar 2026-12-02, perp since 2025-10-10: age 10 first reached 2026-12-12, after the data end", "PREDICTUSDT": "first spot bar 2026-12-11"},
+ "other_new_pairs": "tokenized stocks with a B suffix (ANTB, ARTYB, FRHCB, IBITB, IGVB, SOXXB, TTWOB, MINIMAXB, TENCENTB, ZHIPUB, COSTB, XIAOMIB, ZHONGJIB): no USDT-M perp",
+ "result": "0 LDS signals in the live stretch; the paper book also holds no LDS trade"}

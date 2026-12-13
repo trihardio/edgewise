@@ -30,6 +30,7 @@ indicators:
   swept: sma(sweep_low(10), 40) > 0
 long:
   rules:
+  - regime("idx") > 0                    # round 14.5 G2 (D-190): new entries only while IHSG is in the bull regime
   - turtle
   - breadth(50) > 0.5
   - close > ma200
@@ -72,6 +73,10 @@ risk:
   max_position_pct: 20
 costs: market
 explain:
+  - concept: null
+    role: filter
+    text: >-
+      New entries only while IHSG is in the bull regime (close above its 200-day average and the 50-day above the 200-day); round 14.5, D-190.
   - concept: null
     role: entry
     text: >-

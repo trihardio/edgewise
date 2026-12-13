@@ -1,0 +1,60 @@
+{
+ "ICT": {
+  "coins": 565,
+  "totals": {
+   "n": 13095297,
+   "flat": 11,
+   "zero_open": 0,
+   "zero_vol": 0,
+   "bad_hl": 0,
+   "gap2025": 6,
+   "gap2026": 1,
+   "gap2d_2025": 6,
+   "gap2d_2026": 1,
+   "gap2023": 2,
+   "gap2024": 276,
+   "gap2d_2023": 2,
+   "gap2d_2024": 0,
+   "gap2022": 1,
+   "gap2d_2022": 1,
+   "gap2021": 4,
+   "gap2d_2021": 0,
+   "gap2020": 0,
+   "gap2d_2020": 0
+  },
+  "coins_with_flat": 9,
+  "coins_missing": 0
+ },
+ "CR": {
+  "coins": 534,
+  "totals": {
+   "n": 749398,
+   "flat": 3,
+   "zero_open": 0,
+   "zero_vol": 8,
+   "bad_hl": 0,
+   "gap2025": 0,
+   "gap2026": 0,
+   "gap2d_2025": 0,
+   "gap2d_2026": 0,
+   "gap2023": 5,
+   "gap2024": 1,
+   "gap2d_2023": 5,
+   "gap2d_2024": 1,
+   "gap2020": 0,
+   "gap2021": 4,
+   "gap2022": 2,
+   "gap2d_2020": 0,
+   "gap2d_2021": 4,
+   "gap2d_2022": 2,
+   "gap2018": 1,
+   "gap2019": 0,
+   "gap2d_2018": 1,
+   "gap2d_2019": 0,
+   "gap2017": 0,
+   "gap2d_2017": 0
+  },
+  "coins_with_flat": 2,
+  "coins_missing": 0
+ }
+}

@@ -70,7 +70,7 @@ hunter:
 forward_bot:
   min_rr: 2                       # Rassam's crypto rule: 2R minimum for a position
   pick_share: 0.6                 # at most this share of the candidates: many, never all (one candidate may be picked)
-  max_picks: 20                   # per check
+  max_picks: 20                   # per check (the IDX bot takes all: idx.take_all below)
   limit_offer: {intraday: 0, swing: 15}   # limit plans (every coin, no strategy) offered to the agent: the best this
                                   # many of each kind per candle, always at the low size (Rassam, 2026-12-01). 0 = off.
                                   # Intraday off (Rassam, 2026-12-07: "stop the intraday limit plans", D-175): they
@@ -115,6 +115,11 @@ forward_bot:
                                   # idx stocks. intraday and swing"); keys here replace the ones above for IDX only
     min_rr: 0                     # no minimum reward:risk (Rassam's answer, 2026-12-05): any setup whose full entry
                                   # fired, at its strategy's own stop and target
+    # Rassam, 2026-12-13: "improve idx forward test to all ihsg stocks and picks". The IDX scan covers every stock that
+    # traded in the last 20 sessions (screener/scan.py). Delete a line to switch it off.
+    take_all: true                # every candidate is taken; the agent only rates it (its confidence sets the size)
+    near_miss: true               # the Brief's picks still setting up (scan rows not fired) are bought at market too,
+                                  # at the low size, one a stock, judged apart in the forward-test brief: untested
 
 # ─────────────────────────────────────────────────────────────
 # Stocks batch filter (Strategy Tester IDX / NASDAQ tabs, `make batch filter=clean|none`), set 2026-11-25 at Rassam's

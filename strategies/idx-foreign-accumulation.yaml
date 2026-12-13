@@ -33,6 +33,7 @@ indicators:
   acc: f_share >= 0.05 and f_days >= 12 and close > ma50     # the accumulation state
 long:
   rules:
+    - regime("idx") > 0                    # round 14.5 G2 (D-190): new entries only while IHSG is in the bull regime
     - acc                                  # foreigners accumulating and price above its 50-day average
     - not prev(acc, 1)                     # first day of the state: a fresh signal, not day 9 of the same one
     - breadth(50) > 0.4                    # market filter; run `make breadth` if stale
@@ -55,6 +56,10 @@ risk:
 costs: market
 
 explain:
+  - concept: null
+    role: filter
+    text: >-
+      New entries only while IHSG is in the bull regime (close above its 200-day average and the 50-day above the 200-day); round 14.5, D-190.
   - concept: null
     role: rule
     text: >-

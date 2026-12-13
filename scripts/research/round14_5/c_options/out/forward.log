@@ -1,0 +1,22 @@
+                                       source  fridays  trades  trades_per_week  meanR    sd  win%  boot_p5  boot_p95  worst
+   S1 engine M validation 2023-2026, 1x costs      205     167            0.815 0.0598 0.475  71.3  -0.0099    0.1275 -1.001
+S2 engine P prints 2024-11..2026-12, 1x costs      107      86            0.804 0.1180 0.424  77.9   0.0283    0.1994 -1.001
+             S3 engine M validation, 2x costs      205     167            0.815 0.0083 0.452  70.1  -0.0582    0.0725 -1.002
+       S4 engine M validation, combo fee (E1)      205     167            0.815 0.0718 0.481  72.5   0.0011    0.1405 -1.001
+                 S5 engine P prints, 2x costs      107      86            0.804 0.0693 0.406  76.7  -0.0163    0.1471 -1.002
+                                       source   mode  P_stop_-5R_by_30  P_stop_avg<0_at_30  P_promo_at_30  P_running_at_30  weeks_to_30_med
+   S1 engine M validation 2023-2026, 1x costs    iid             0.032               0.230          0.180            0.559             37.0
+   S1 engine M validation 2023-2026, 1x costs block8             0.011               0.246          0.174            0.568             37.0
+   S1 engine M validation 2023-2026, 1x costs nested             0.042               0.236          0.200            0.522             37.0
+S2 engine P prints 2024-11..2026-12, 1x costs    iid             0.008               0.089          0.379            0.524             37.0
+S2 engine P prints 2024-11..2026-12, 1x costs block8             0.002               0.094          0.388            0.515             41.0
+S2 engine P prints 2024-11..2026-12, 1x costs nested             0.020               0.114          0.409            0.457             37.0
+             S3 engine M validation, 2x costs    iid             0.061               0.382          0.056            0.500             37.0
+             S3 engine M validation, 2x costs block8             0.033               0.433          0.058            0.475             37.0
+             S3 engine M validation, 2x costs nested             0.076               0.373          0.065            0.485             37.0
+       S4 engine M validation, combo fee (E1)    iid             0.027               0.202          0.218            0.553             37.0
+       S4 engine M validation, combo fee (E1) block8             0.010               0.206          0.207            0.577             37.0
+       S4 engine M validation, combo fee (E1) nested             0.040               0.204          0.246            0.511             37.0
+                 S5 engine P prints, 2x costs    iid             0.015               0.186          0.168            0.632             37.0
+                 S5 engine P prints, 2x costs block8             0.008               0.195          0.187            0.611             41.0
+                 S5 engine P prints, 2x costs nested             0.033               0.191          0.208            0.568             37.0

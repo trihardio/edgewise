@@ -1,0 +1,48 @@
+{
+ "250": {
+  "months_equal": 111,
+  "months": 111,
+  "differ": [],
+  "dec_n": 250,
+  "dec_new_vs_nov": 44
+ },
+ "100": {
+  "months_equal": 111,
+  "months": 111,
+  "differ": [],
+  "dec_n": 100,
+  "dec_new_vs_nov": 25
+ },
+ "40": {
+  "months_equal": 111,
+  "months": 111,
+  "differ": [],
+  "dec_n": 40,
+  "dec_new_vs_nov": 7
+ },
+ "coins_missing_from_shared_symbols": [
+  "ANTBUSDT",
+  "ARTYBUSDT",
+  "COSTBUSDT",
+  "EWJBUSDT",
+  "EWTBUSDT",
+  "EWZBUSDT",
+  "EWZSBUSDT",
+  "FRHCBUSDT",
+  "IBITBUSDT",
+  "IGVBUSDT",
+  "IWMBUSDT",
+  "JUPUSDT",
+  "MELIBUSDT",
+  "MINIMAXBUSDT",
+  "MONUSDT",
+  "NUBUSDT",
+  "PREDICTUSDT",
+  "SOXXBUSDT",
+  "TENCENTBUSDT",
+  "TTWOBUSDT",
+  "XIAOMIBUSDT",
+  "ZHIPUBUSDT",
+  "ZHONGJIBUSDT"
+ ]
+}

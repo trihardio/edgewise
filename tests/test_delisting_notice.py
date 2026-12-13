@@ -114,7 +114,7 @@ def test_delistings_by_coin_at_the_later_of_the_two_times_and_bodies_read_once(f
             1_790_500_000_000, "an automatic settlement on the 1000ABCUSDT perpetual contract at 2026-11-02 09:00 (UTC)")
     _notice(feed, 3, "cc", "Notice of Removal of Spot Trading Pairs - 2026-11-20", 1_790_600_000_000, "ABC/BTC")
     got = bn.delistings(now=0.0)
-    assert got == {"ABC": [1_790_000_030.0, 1_790_500_000.0], "XYZ": [1_790_000_030.0]}
+    assert got == {"ABC": [1_790_000_030.0], "1000ABCUSDT": [1_790_500_000.0], "XYZ": [1_790_000_030.0]}
     assert sum("detail/query" in u for u in feed["calls"]) == 2  # the pair-removal notice is never opened
     assert bn.delistings(now=30.0) is got and len(feed["calls"]) == 3  # kept for a minute
     bn.delistings(now=100.0)
@@ -222,3 +222,11 @@ def test_notice_atr_is_empty_off_the_signal_bar_and_with_too_few_bars(monkeypatc
     monkeypatch.setattr(ex, "_notice_times", lambda s: [_at(df, "2026-10-01 20:20"), _at(df, "2026-10-05 10:20")])
     got = Evaluator(df).eval("notice_atr(24)")
     assert list(df.index[got.notna().to_numpy()]) == [pd.Timestamp("2026-10-05 10:00", tz=df.index.tz)]
+
+
+def test_a_futures_notice_reaches_only_the_contract_it_names(monkeypatch):
+    """Round 15 W3: the 2026-04 notice named BOBUSDT; 1000000BOBUSDT is another contract."""
+    monkeypatch.setattr(bn, "delistings", lambda: {"BOBUSDT": [5.0], "PEPE": [7.0]})
+    assert ex._notice_times("BINANCE:BOBUSDT.P") == [5.0]
+    assert ex._notice_times("BINANCE:1000000BOBUSDT.P") == []
+    assert ex._notice_times("BINANCE:1000PEPEUSDT.P") == [7.0]  # a spot notice reaches its coin's perps

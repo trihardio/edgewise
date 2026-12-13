@@ -1,0 +1,21 @@
+[
+ {
+  "id": "V30",
+  "fam": "F3c",
+  "side": 1,
+  "entry": "E1",
+  "z": 2.0,
+  "k": 0.0,
+  "hold": 480,
+  "S_atr": 1.5,
+  "S_min": 0.006,
+  "tR": 2.0,
+  "be": false,
+  "regimes": [
+   "bear",
+   "mixed"
+  ],
+  "parent": "V13",
+  "step": "c_regime+e_wide"
+ }
+]

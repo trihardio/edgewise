@@ -1,0 +1,35 @@
+name: w2 reconcile
+summary: reconcile
+status: idea
+market: crypto
+timeframe: 15m
+symbols:
+- BINANCE:SOLUSDT
+start: '2022-01-01'
+end: null
+indicators:
+  vavg: sma(volume, 96)
+long:
+  rules:
+  - close > open
+  - volume > 3 * vavg
+short:
+  rules:
+  - close < open
+  - volume > 3 * vavg
+exit:
+  stop:
+    type: percent
+    value: 1
+  target:
+    type: rr
+    value: 2.0
+  time_stop_bars: 16
+risk:
+  initial_equity: 100000
+  risk_per_trade_pct: 0.5
+  max_position_pct: 10000
+costs:
+  fee_pct: 0.05
+  slippage_bps: 10
+  lot_size: 0

@@ -1,0 +1,25 @@
+name: W2 F2.7 bear flush long (reconciliation spec, research only)
+summary: Round 14 W2 family F2, version F2.7 without its rank filter, written in the DSL only to reconcile the simulator's long side and exit rule with the engine.
+status: research
+kind: swing
+market: crypto
+crypto_tier: alts
+symbols: [BINANCE:ADAUSDT]
+timeframe: 1d
+start: '2017-08-01'
+end: null
+indicators: {}
+long:
+  rules:
+    - btc("close < sma(close, 200)")
+    - btc("sma(close, 50) < sma(close, 200)")
+    - btc("roc(close, 3) <= -10")
+    - roc(close, 7) <= -20
+short: null
+exit:
+  stop: {type: expr, value: "close - low + 0.5 * atr(14)"}
+  target: {type: none}
+  exit_when: "close >= sma(close, 10)"
+  time_stop_bars: 7
+risk: {initial_equity: 10000, risk_per_trade_pct: 1.0, max_position_pct: 20}
+costs: market

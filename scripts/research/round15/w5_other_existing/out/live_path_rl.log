@@ -1,0 +1,1 @@
+{"stocks_scanned": 833, "rows": 2, "fired_rows": 0, "bot_candidates": {"fired": 0, "offered": 2, "near_miss_offered": 2, "near_miss_only_gate_missing": 2, "near_miss_by_spec": {"strategies/idx-recovery-leaders.yaml": 2}}, "bot_candidates_near_miss_off": {"offered": 0}} 28s

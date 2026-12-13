@@ -1,0 +1,12 @@
+### C0 Crash Rebound v2 parent  (CR p0 P0)
+
+- design: 372 tr, 58.3%/50.6% win/BE, +0.121R (2x +0.097), PF 1.37, b5 -0.135
+- validation: 587 tr, 68.3%/41.9% win/BE, +0.405R (2x +0.379), PF 2.994, b5 +0.224; ex best 3 coins + 10 days -0.0722
+- controls design: rand {'mean': 0.0103, 'max': 0.0455, 'n': 3}, shift {'mean': 0.1162, 'max': 0.1426, 'n': 3}
+- controls validation: rand {'mean': -0.1064, 'max': -0.0772, 'n': 3}, shift {'mean': 0.2008, 'max': 0.2338, 'n': 3}
+- per year (trades, mean R): 2018: 21, -0.685; 2019: 81, -0.174; 2020: 110, +0.070; 2021: 160, +0.410; 2022: 190, +0.454; 2023: 79, +0.591; 2024: 166, +0.595; 2025: 112, +0.019; 2026: 40, +0.091
+- by shared label: bear: D 90 tr, 66.7%/50.0% win/BE, +0.306R (2x +0.282), PF 2.001 / V 233 tr, 68.7%/45.8% win/BE, +0.407R (2x +0.373), PF 2.598 || bull: D 171 tr, 40.4%/48.3% win/BE, -0.134R (2x -0.162), PF 0.723 / V 236 tr, 63.6%/38.2% win/BE, +0.313R (2x +0.293), PF 2.822 || mixed: D 108 tr, 80.6%/42.4% win/BE, +0.385R (2x +0.368), PF 5.635 / V 118 tr, 77.1%/42.4% win/BE, +0.584R (2x +0.560), PF 4.574 || none: D 3 tr, 33.3%/55.7% win/BE, -0.409R (2x -0.429), PF 0.398 / V 0 trades
+- by fast-bear: 0: D 181 tr, 57.5%/48.0% win/BE, +0.179R (2x +0.153), PF 1.465 / V 359 tr, 63.0%/41.9% win/BE, +0.293R (2x +0.269), PF 2.355 || 1: D 191 tr, 59.2%/53.9% win/BE, +0.065R (2x +0.044), PF 1.241 / V 228 tr, 76.8%/44.1% win/BE, +0.580R (2x +0.551), PF 4.191
+- pass items: ok D: n>=30 (or 20 days), NO D: mean>0, b5>0, ok D: PF>=1.2, ok D: 2x>0, NO D: beats rand+shift, ok V: n>=30 (or 20 days), ok V: mean>0, ok V: 2x>0, ok V: PF>=1.1, NO V: ex best 3 coins+10 days>0, ok V: beats rand, ok V: >=3 years positive (years with 10+ trades) => no pass
+- demo 100,000 (final %, max DD %, taken/skipped): P 1.0% 1x: +866.4% [+866,+866] dd -35.4 (959/0); P 1.0% 2x: +679.9% [+680,+680] dd -36.3 (959/0); L 1.0% 1x: +12.1% [-0,+20] dd -23.9 (255/704); L 1.0% 2x: +4.4% [-6,+12] dd -24.8 (255/704); P 0.25% 1x: +94.6% [+95,+95] dd -10.0 (959/0); P 0.25% 2x: +83.6% [+84,+84] dd -10.3 (959/0); L 0.25% 1x: +27.4% [+26,+30] dd -11.0 (584/375); L 0.25% 2x: +23.2% [+20,+25] dd -11.5 (584/375)
+- Monte Carlo (5,000 day-clustered draws): {'mean_R': [0.145, 0.291, 0.429], 'total_R': [118.075, 277.975, 463.277], 'maxdd_R': [15.931, 28.323, 53.301], 'maxdd_pct_0.25': [3.983, 7.081, 13.325], 'maxdd_pct_1': [15.931, 28.323, 53.301], 'p_minus5R_first': np.float64(0.388)}

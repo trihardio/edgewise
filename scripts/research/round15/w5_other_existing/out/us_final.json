@@ -1,0 +1,1926 @@
+{
+ "gap-drift": {
+  "unchanged|design": {
+   "trades": 221,
+   "per_year": 27.0,
+   "win": 0.434,
+   "be_win": 0.36,
+   "mean_r": 0.207,
+   "pf": 1.37,
+   "mean_pct": 0.47,
+   "p5": 0.002,
+   "days": 200,
+   "mean_r_2x": 0.199,
+   "mean_r_wo_top5pct_sym": 0.066,
+   "mc": {
+    "n": 221,
+    "mean_r": [
+     -0.001,
+     0.203,
+     0.415
+    ],
+    "total_r": [
+     -0.167,
+     44.769,
+     92.024
+    ],
+    "max_dd": [
+     -0.274,
+     -0.154,
+     -0.092
+    ],
+    "p_minus5_before_plus5": 0.342,
+    "share_neither": 0.0
+   },
+   "account": {
+    "1x": {
+     "return_pct": 14.3,
+     "max_drawdown_pct": -19.2,
+     "taken": 199,
+     "skipped": 22,
+     "return_p5": 12.29,
+     "return_p95": 17.21,
+     "drawdown_p5": -19.3,
+     "drawdown_p95": -19.0
+    },
+    "2x": {
+     "return_pct": 13.21,
+     "max_drawdown_pct": -19.5,
+     "taken": 200,
+     "skipped": 21,
+     "return_p5": 11.2,
+     "return_p95": 16.06,
+     "drawdown_p5": -19.6,
+     "drawdown_p95": -19.3
+    }
+   },
+   "by_year": {
+    "2009": {
+     "n": 13,
+     "mean_r": 0.756
+    },
+    "2010": {
+     "n": 17,
+     "mean_r": 0.105
+    },
+    "2011": {
+     "n": 25,
+     "mean_r": 0.207
+    },
+    "2012": {
+     "n": 19,
+     "mean_r": -0.476
+    },
+    "2013": {
+     "n": 27,
+     "mean_r": -0.194
+    },
+    "2014": {
+     "n": 30,
+     "mean_r": 0.331
+    },
+    "2015": {
+     "n": 26,
+     "mean_r": -0.103
+    },
+    "2016": {
+     "n": 29,
+     "mean_r": 0.036
+    },
+    "2017": {
+     "n": 35,
+     "mean_r": 1.002
+    }
+   },
+   "by_regime": {
+    "bull": {
+     "n": 196,
+     "mean_r": 0.249
+    },
+    "mixed": {
+     "n": 10,
+     "mean_r": 0.203
+    },
+    "bear": {
+     "n": 15,
+     "mean_r": -0.336
+    }
+   }
+  },
+  "unchanged|validation": {
+   "trades": 231,
+   "per_year": 26.0,
+   "win": 0.476,
+   "be_win": 0.306,
+   "mean_r": 0.54,
+   "pf": 2.06,
+   "mean_pct": 3.13,
+   "p5": 0.299,
+   "days": 210,
+   "mean_r_2x": 0.533,
+   "mean_r_wo_top5pct_sym": 0.365,
+   "mc": {
+    "n": 231,
+    "mean_r": [
+     0.298,
+     0.533,
+     0.798
+    ],
+    "total_r": [
+     68.765,
+     123.346,
+     185.245
+    ],
+    "max_dd": [
+     -0.172,
+     -0.102,
+     -0.067
+    ],
+    "p_minus5_before_plus5": 0.161,
+    "share_neither": 0.0
+   },
+   "account": {
+    "1x": {
+     "return_pct": 102.36,
+     "max_drawdown_pct": -10.1,
+     "taken": 209,
+     "skipped": 22,
+     "return_p5": 97.61,
+     "return_p95": 104.81,
+     "drawdown_p5": -10.1,
+     "drawdown_p95": -10.1
+    },
+    "2x": {
+     "return_pct": 100.27,
+     "max_drawdown_pct": -10.2,
+     "taken": 209,
+     "skipped": 22,
+     "return_p5": 95.4,
+     "return_p95": 102.75,
+     "drawdown_p5": -10.2,
+     "drawdown_p95": -10.2
+    }
+   },
+   "by_year": {
+    "2018": {
+     "n": 26,
+     "mean_r": 0.385
+    },
+    "2019": {
+     "n": 32,
+     "mean_r": 0.796
+    },
+    "2020": {
+     "n": 25,
+     "mean_r": 0.298
+    },
+    "2021": {
+     "n": 23,
+     "mean_r": 0.226
+    },
+    "2022": {
+     "n": 18,
+     "mean_r": -0.088
+    },
+    "2023": {
+     "n": 29,
+     "mean_r": -0.053
+    },
+    "2024": {
+     "n": 35,
+     "mean_r": 1.541
+    },
+    "2025": {
+     "n": 20,
+     "mean_r": 0.28
+    },
+    "2026": {
+     "n": 23,
+     "mean_r": 0.879
+    }
+   },
+   "by_regime": {
+    "bull": {
+     "n": 190,
+     "mean_r": 0.547
+    },
+    "mixed": {
+     "n": 19,
+     "mean_r": 0.524
+    },
+    "bear": {
+     "n": 22,
+     "mean_r": 0.493
+    }
+   }
+  },
+  "gate|design": {
+   "trades": 206,
+   "per_year": 25.1,
+   "win": 0.432,
+   "be_win": 0.345,
+   "mean_r": 0.247,
+   "pf": 1.45,
+   "mean_pct": 0.59,
+   "p5": 0.032,
+   "days": 185,
+   "mean_r_2x": 0.238,
+   "mean_r_wo_top5pct_sym": 0.099,
+   "mc": {
+    "n": 206,
+    "mean_r": [
+     0.032,
+     0.244,
+     0.476
+    ],
+    "total_r": [
+     6.697,
+     50.302,
+     98.387
+    ],
+    "max_dd": [
+     -0.247,
+     -0.14,
+     -0.084
+    ],
+    "p_minus5_before_plus5": 0.328,
+    "share_neither": 0.0
+   },
+   "account": {
+    "1x": {
+     "return_pct": 20.04,
+     "max_drawdown_pct": -19.9,
+     "taken": 185,
+     "skipped": 21,
+     "return_p5": 18.01,
+     "return_p95": 22.4,
+     "drawdown_p5": -20.1,
+     "drawdown_p95": -19.9
+    },
+    "2x": {
+     "return_pct": 18.92,
+     "max_drawdown_pct": -20.3,
+     "taken": 183,
+     "skipped": 23,
+     "return_p5": 16.95,
+     "return_p95": 21.27,
+     "drawdown_p5": -20.3,
+     "drawdown_p95": -20.1
+    }
+   },
+   "by_year": {
+    "2009": {
+     "n": 10,
+     "mean_r": 0.901
+    },
+    "2010": {
+     "n": 15,
+     "mean_r": 0.351
+    },
+    "2011": {
+     "n": 19,
+     "mean_r": 0.268
+    },
+    "2012": {
+     "n": 19,
+     "mean_r": -0.476
+    },
+    "2013": {
+     "n": 27,
+     "mean_r": -0.194
+    },
+    "2014": {
+     "n": 30,
+     "mean_r": 0.331
+    },
+    "2015": {
+     "n": 24,
+     "mean_r": -0.028
+    },
+    "2016": {
+     "n": 27,
+     "mean_r": 0.054
+    },
+    "2017": {
+     "n": 35,
+     "mean_r": 1.002
+    }
+   },
+   "by_regime": {
+    "bull": {
+     "n": 196,
+     "mean_r": 0.249
+    },
+    "mixed": {
+     "n": 10,
+     "mean_r": 0.203
+    },
+    "bear": {
+     "n": 0,
+     "mean_r": null
+    }
+   }
+  },
+  "gate|validation": {
+   "trades": 209,
+   "per_year": 23.5,
+   "win": 0.478,
+   "be_win": 0.307,
+   "mean_r": 0.545,
+   "pf": 2.07,
+   "mean_pct": 3.26,
+   "p5": 0.296,
+   "days": 189,
+   "mean_r_2x": 0.538,
+   "mean_r_wo_top5pct_sym": 0.357,
+   "mc": {
+    "n": 209,
+    "mean_r": [
+     0.29,
+     0.538,
+     0.82
+    ],
+    "total_r": [
+     60.273,
+     112.659,
+     171.311
+    ],
+    "max_dd": [
+     -0.163,
+     -0.098,
+     -0.064
+    ],
+    "p_minus5_before_plus5": 0.158,
+    "share_neither": 0.0
+   },
+   "account": {
+    "1x": {
+     "return_pct": 85.69,
+     "max_drawdown_pct": -10.8,
+     "taken": 190,
+     "skipped": 19,
+     "return_p5": 81.92,
+     "return_p95": 89.93,
+     "drawdown_p5": -10.8,
+     "drawdown_p95": -10.8
+    },
+    "2x": {
+     "return_pct": 84.1,
+     "max_drawdown_pct": -10.9,
+     "taken": 190,
+     "skipped": 19,
+     "return_p5": 80.6,
+     "return_p95": 88.25,
+     "drawdown_p5": -10.9,
+     "drawdown_p95": -10.9
+    }
+   },
+   "by_year": {
+    "2018": {
+     "n": 26,
+     "mean_r": 0.385
+    },
+    "2019": {
+     "n": 29,
+     "mean_r": 0.768
+    },
+    "2020": {
+     "n": 20,
+     "mean_r": 0.067
+    },
+    "2021": {
+     "n": 23,
+     "mean_r": 0.226
+    },
+    "2022": {
+     "n": 4,
+     "mean_r": -0.779
+    },
+    "2023": {
+     "n": 29,
+     "mean_r": -0.053
+    },
+    "2024": {
+     "n": 35,
+     "mean_r": 1.541
+    },
+    "2025": {
+     "n": 20,
+     "mean_r": 0.28
+    },
+    "2026": {
+     "n": 23,
+     "mean_r": 0.879
+    }
+   },
+   "by_regime": {
+    "bull": {
+     "n": 190,
+     "mean_r": 0.547
+    },
+    "mixed": {
+     "n": 19,
+     "mean_r": 0.524
+    },
+    "bear": {
+     "n": 0,
+     "mean_r": null
+    }
+   }
+  },
+  "exit E2|design": {
+   "trades": 220,
+   "per_year": 26.8,
+   "win": 0.373,
+   "be_win": 0.275,
+   "mean_r": 0.377,
+   "pf": 1.57,
+   "mean_pct": 1.22,
+   "p5": 0.103,
+   "days": 199,
+   "mean_r_2x": 0.368,
+   "mean_r_wo_top5pct_sym": 0.203,
+   "mc": {
+    "n": 220,
+    "mean_r": [
+     0.108,
+     0.365,
+     0.655
+    ],
+    "total_r": [
+     23.795,
+     80.378,
+     144.381
+    ],
+    "max_dd": [
+     -0.273,
+     -0.162,
+     -0.103
+    ],
+    "p_minus5_before_plus5": 0.338,
+    "share_neither": 0.0
+   },
+   "account": {
+    "1x": {
+     "return_pct": 41.21,
+     "max_drawdown_pct": -14.2,
+     "taken": 184,
+     "skipped": 36,
+     "return_p5": 38.29,
+     "return_p95": 45.66,
+     "drawdown_p5": -14.5,
+     "drawdown_p95": -14.1
+    },
+    "2x": {
+     "return_pct": 39.78,
+     "max_drawdown_pct": -14.4,
+     "taken": 185,
+     "skipped": 35,
+     "return_p5": 36.85,
+     "return_p95": 44.17,
+     "drawdown_p5": -14.8,
+     "drawdown_p95": -14.2
+    }
+   },
+   "by_year": {
+    "2009": {
+     "n": 13,
+     "mean_r": 1.165
+    },
+    "2010": {
+     "n": 17,
+     "mean_r": 0.864
+    },
+    "2011": {
+     "n": 25,
+     "mean_r": -0.18
+    },
+    "2012": {
+     "n": 19,
+     "mean_r": -0.254
+    },
+    "2013": {
+     "n": 27,
+     "mean_r": 0.073
+    },
+    "2014": {
+     "n": 29,
+     "mean_r": 0.498
+    },
+    "2015": {
+     "n": 26,
+     "mean_r": 0.106
+    },
+    "2016": {
+     "n": 29,
+     "mean_r": 0.062
+    },
+    "2017": {
+     "n": 35,
+     "mean_r": 1.184
+    }
+   },
+   "by_regime": {
+    "bull": {
+     "n": 195,
+     "mean_r": 0.402
+    },
+    "mixed": {
+     "n": 10,
+     "mean_r": 0.683
+    },
+    "bear": {
+     "n": 15,
+     "mean_r": -0.158
+    }
+   }
+  },
+  "exit E2|validation": {
+   "trades": 229,
+   "per_year": 25.7,
+   "win": 0.402,
+   "be_win": 0.218,
+   "mean_r": 0.87,
+   "pf": 2.4,
+   "mean_pct": 4.75,
+   "p5": 0.483,
+   "days": 208,
+   "mean_r_2x": 0.863,
+   "mean_r_wo_top5pct_sym": 0.592,
+   "mc": {
+    "n": 229,
+    "mean_r": [
+     0.494,
+     0.862,
+     1.263
+    ],
+    "total_r": [
+     112.573,
+     197.157,
+     292.614
+    ],
+    "max_dd": [
+     -0.206,
+     -0.126,
+     -0.083
+    ],
+    "p_minus5_before_plus5": 0.23,
+    "share_neither": 0.0
+   },
+   "account": {
+    "1x": {
+     "return_pct": 229.79,
+     "max_drawdown_pct": -9.4,
+     "taken": 195,
+     "skipped": 34,
+     "return_p5": 213.66,
+     "return_p95": 246.23,
+     "drawdown_p5": -9.4,
+     "drawdown_p95": -9.4
+    },
+    "2x": {
+     "return_pct": 227.1,
+     "max_drawdown_pct": -9.5,
+     "taken": 196,
+     "skipped": 33,
+     "return_p5": 210.93,
+     "return_p95": 243.68,
+     "drawdown_p5": -9.5,
+     "drawdown_p95": -9.5
+    }
+   },
+   "by_year": {
+    "2018": {
+     "n": 25,
+     "mean_r": 0.73
+    },
+    "2019": {
+     "n": 32,
+     "mean_r": 0.811
+    },
+    "2020": {
+     "n": 25,
+     "mean_r": 1.056
+    },
+    "2021": {
+     "n": 22,
+     "mean_r": 0.34
+    },
+    "2022": {
+     "n": 18,
+     "mean_r": -0.113
+    },
+    "2023": {
+     "n": 29,
+     "mean_r": 0.119
+    },
+    "2024": {
+     "n": 35,
+     "mean_r": 1.945
+    },
+    "2025": {
+     "n": 20,
+     "mean_r": 1.575
+    },
+    "2026": {
+     "n": 23,
+     "mean_r": 0.875
+    }
+   },
+   "by_regime": {
+    "bull": {
+     "n": 188,
+     "mean_r": 0.91
+    },
+    "mixed": {
+     "n": 19,
+     "mean_r": 0.317
+    },
+    "bear": {
+     "n": 22,
+     "mean_r": 1.007
+    }
+   }
+  },
+  "gate+exit E2|design": {
+   "trades": 205,
+   "per_year": 25.0,
+   "win": 0.371,
+   "be_win": 0.265,
+   "mean_r": 0.416,
+   "pf": 1.63,
+   "mean_pct": 1.38,
+   "p5": 0.134,
+   "days": 184,
+   "mean_r_2x": 0.406,
+   "mean_r_wo_top5pct_sym": 0.231,
+   "mc": {
+    "n": 205,
+    "mean_r": [
+     0.13,
+     0.41,
+     0.719
+    ],
+    "total_r": [
+     26.352,
+     83.989,
+     147.826
+    ],
+    "max_dd": [
+     -0.263,
+     -0.15,
+     -0.094
+    ],
+    "p_minus5_before_plus5": 0.312,
+    "share_neither": 0.0
+   },
+   "account": {
+    "1x": {
+     "return_pct": 44.71,
+     "max_drawdown_pct": -15.6,
+     "taken": 169,
+     "skipped": 36,
+     "return_p5": 41.35,
+     "return_p95": 48.91,
+     "drawdown_p5": -15.7,
+     "drawdown_p95": -15.2
+    },
+    "2x": {
+     "return_pct": 43.3,
+     "max_drawdown_pct": -15.8,
+     "taken": 170,
+     "skipped": 35,
+     "return_p5": 39.98,
+     "return_p95": 47.45,
+     "drawdown_p5": -15.9,
+     "drawdown_p95": -15.3
+    }
+   },
+   "by_year": {
+    "2009": {
+     "n": 10,
+     "mean_r": 1.141
+    },
+    "2010": {
+     "n": 15,
+     "mean_r": 1.205
+    },
+    "2011": {
+     "n": 19,
+     "mean_r": -0.222
+    },
+    "2012": {
+     "n": 19,
+     "mean_r": -0.254
+    },
+    "2013": {
+     "n": 27,
+     "mean_r": 0.073
+    },
+    "2014": {
+     "n": 29,
+     "mean_r": 0.498
+    },
+    "2015": {
+     "n": 24,
+     "mean_r": 0.198
+    },
+    "2016": {
+     "n": 27,
+     "mean_r": 0.083
+    },
+    "2017": {
+     "n": 35,
+     "mean_r": 1.184
+    }
+   },
+   "by_regime": {
+    "bull": {
+     "n": 195,
+     "mean_r": 0.402
+    },
+    "mixed": {
+     "n": 10,
+     "mean_r": 0.683
+    },
+    "bear": {
+     "n": 0,
+     "mean_r": null
+    }
+   }
+  },
+  "gate+exit E2|validation": {
+   "trades": 207,
+   "per_year": 23.3,
+   "win": 0.401,
+   "be_win": 0.22,
+   "mean_r": 0.855,
+   "pf": 2.38,
+   "mean_pct": 4.89,
+   "p5": 0.464,
+   "days": 187,
+   "mean_r_2x": 0.849,
+   "mean_r_wo_top5pct_sym": 0.555,
+   "mc": {
+    "n": 207,
+    "mean_r": [
+     0.468,
+     0.842,
+     1.277
+    ],
+    "total_r": [
+     95.897,
+     174.063,
+     266.927
+    ],
+    "max_dd": [
+     -0.203,
+     -0.123,
+     -0.081
+    ],
+    "p_minus5_before_plus5": 0.223,
+    "share_neither": 0.0
+   },
+   "account": {
+    "1x": {
+     "return_pct": 190.26,
+     "max_drawdown_pct": -10.0,
+     "taken": 175,
+     "skipped": 32,
+     "return_p5": 177.53,
+     "return_p95": 205.94,
+     "drawdown_p5": -10.0,
+     "drawdown_p95": -10.0
+    },
+    "2x": {
+     "return_pct": 188.34,
+     "max_drawdown_pct": -10.1,
+     "taken": 174,
+     "skipped": 33,
+     "return_p5": 175.5,
+     "return_p95": 203.78,
+     "drawdown_p5": -10.1,
+     "drawdown_p95": -10.1
+    }
+   },
+   "by_year": {
+    "2018": {
+     "n": 25,
+     "mean_r": 0.73
+    },
+    "2019": {
+     "n": 29,
+     "mean_r": 0.827
+    },
+    "2020": {
+     "n": 20,
+     "mean_r": 0.314
+    },
+    "2021": {
+     "n": 22,
+     "mean_r": 0.34
+    },
+    "2022": {
+     "n": 4,
+     "mean_r": -0.525
+    },
+    "2023": {
+     "n": 29,
+     "mean_r": 0.119
+    },
+    "2024": {
+     "n": 35,
+     "mean_r": 1.945
+    },
+    "2025": {
+     "n": 20,
+     "mean_r": 1.575
+    },
+    "2026": {
+     "n": 23,
+     "mean_r": 0.875
+    }
+   },
+   "by_regime": {
+    "bull": {
+     "n": 188,
+     "mean_r": 0.91
+    },
+    "mixed": {
+     "n": 19,
+     "mean_r": 0.317
+    },
+    "bear": {
+     "n": 0,
+     "mean_r": null
+    }
+   }
+  },
+  "exit E4 (D7)|design": {
+   "trades": 210,
+   "per_year": 25.6,
+   "win": 0.295,
+   "be_win": 0.157,
+   "mean_r": 0.951,
+   "pf": 2.25,
+   "mean_pct": 3.74,
+   "p5": 0.51,
+   "days": 191,
+   "mean_r_2x": 0.943,
+   "mean_r_wo_top5pct_sym": 0.591,
+   "mc": {
+    "n": 210,
+    "mean_r": [
+     0.503,
+     0.938,
+     1.437
+    ],
+    "total_r": [
+     105.887,
+     197.595,
+     301.148
+    ],
+    "max_dd": [
+     -0.257,
+     -0.157,
+     -0.104
+    ],
+    "p_minus5_before_plus5": 0.297,
+    "share_neither": 0.0
+   },
+   "account": {
+    "1x": {
+     "return_pct": 73.71,
+     "max_drawdown_pct": -9.0,
+     "taken": 149,
+     "skipped": 61,
+     "return_p5": 69.37,
+     "return_p95": 77.69,
+     "drawdown_p5": -9.4,
+     "drawdown_p95": -8.8
+    },
+    "2x": {
+     "return_pct": 72.73,
+     "max_drawdown_pct": -9.0,
+     "taken": 150,
+     "skipped": 60,
+     "return_p5": 68.39,
+     "return_p95": 76.67,
+     "drawdown_p5": -9.5,
+     "drawdown_p95": -8.8
+    }
+   },
+   "by_year": {
+    "2009": {
+     "n": 12,
+     "mean_r": 1.987
+    },
+    "2010": {
+     "n": 17,
+     "mean_r": 0.303
+    },
+    "2011": {
+     "n": 25,
+     "mean_r": 0.501
+    },
+    "2012": {
+     "n": 18,
+     "mean_r": 0.265
+    },
+    "2013": {
+     "n": 27,
+     "mean_r": 1.013
+    },
+    "2014": {
+     "n": 26,
+     "mean_r": 0.766
+    },
+    "2015": {
+     "n": 25,
+     "mean_r": -0.364
+    },
+    "2016": {
+     "n": 26,
+     "mean_r": 1.158
+    },
+    "2017": {
+     "n": 34,
+     "mean_r": 2.503
+    }
+   },
+   "by_regime": {
+    "bull": {
+     "n": 185,
+     "mean_r": 0.964
+    },
+    "mixed": {
+     "n": 10,
+     "mean_r": 0.866
+    },
+    "bear": {
+     "n": 15,
+     "mean_r": 0.84
+    }
+   }
+  },
+  "exit E4 (D7)|validation": {
+   "trades": 218,
+   "per_year": 24.5,
+   "win": 0.298,
+   "be_win": 0.143,
+   "mean_r": 1.168,
+   "pf": 2.55,
+   "mean_pct": 7.92,
+   "p5": 0.589,
+   "days": 196,
+   "mean_r_2x": 1.162,
+   "mean_r_wo_top5pct_sym": 0.667,
+   "mc": {
+    "n": 218,
+    "mean_r": [
+     0.573,
+     1.143,
+     1.802
+    ],
+    "total_r": [
+     124.285,
+     249.471,
+     395.924
+    ],
+    "max_dd": [
+     -0.274,
+     -0.169,
+     -0.109
+    ],
+    "p_minus5_before_plus5": 0.328,
+    "share_neither": 0.0
+   },
+   "account": {
+    "1x": {
+     "return_pct": 351.98,
+     "max_drawdown_pct": -10.5,
+     "taken": 173,
+     "skipped": 45,
+     "return_p5": 338.81,
+     "return_p95": 384.24,
+     "drawdown_p5": -10.5,
+     "drawdown_p95": -10.4
+    },
+    "2x": {
+     "return_pct": 349.19,
+     "max_drawdown_pct": -10.5,
+     "taken": 175,
+     "skipped": 43,
+     "return_p5": 336.33,
+     "return_p95": 381.14,
+     "drawdown_p5": -10.6,
+     "drawdown_p95": -10.4
+    }
+   },
+   "by_year": {
+    "2018": {
+     "n": 23,
+     "mean_r": 0.358
+    },
+    "2019": {
+     "n": 30,
+     "mean_r": 1.849
+    },
+    "2020": {
+     "n": 23,
+     "mean_r": 1.755
+    },
+    "2021": {
+     "n": 23,
+     "mean_r": -0.229
+    },
+    "2022": {
+     "n": 18,
+     "mean_r": 0.102
+    },
+    "2023": {
+     "n": 28,
+     "mean_r": 0.361
+    },
+    "2024": {
+     "n": 32,
+     "mean_r": 1.606
+    },
+    "2025": {
+     "n": 19,
+     "mean_r": 4.149
+    },
+    "2026": {
+     "n": 22,
+     "mean_r": 0.626
+    }
+   },
+   "by_regime": {
+    "bull": {
+     "n": 177,
+     "mean_r": 1.101
+    },
+    "mixed": {
+     "n": 19,
+     "mean_r": 1.571
+    },
+    "bear": {
+     "n": 22,
+     "mean_r": 1.361
+    }
+   }
+  }
+ },
+ "oversold-reversal": {
+  "unchanged|design": {
+   "trades": 305,
+   "per_year": 37.2,
+   "win": 0.833,
+   "be_win": 0.403,
+   "mean_r": 0.276,
+   "pf": 7.38,
+   "mean_pct": 4.1,
+   "p5": 0.213,
+   "days": 105,
+   "mean_r_2x": 0.273,
+   "mean_r_wo_top5pct_sym": 0.266,
+   "mc": {
+    "n": 305,
+    "mean_r": [
+     0.212,
+     0.276,
+     0.328
+    ],
+    "total_r": [
+     53.525,
+     83.218,
+     117.68
+    ],
+    "max_dd": [
+     -0.028,
+     -0.017,
+     -0.011
+    ],
+    "p_minus5_before_plus5": 0.0,
+    "share_neither": 0.0
+   },
+   "account": {
+    "1x": {
+     "return_pct": 41.1,
+     "max_drawdown_pct": -2.2,
+     "taken": 187,
+     "skipped": 118,
+     "return_p5": 37.77,
+     "return_p95": 44.04,
+     "drawdown_p5": -2.2,
+     "drawdown_p95": -2.2
+    },
+    "2x": {
+     "return_pct": 40.38,
+     "max_drawdown_pct": -2.2,
+     "taken": 190,
+     "skipped": 115,
+     "return_p5": 37.06,
+     "return_p95": 43.3,
+     "drawdown_p5": -2.2,
+     "drawdown_p95": -2.2
+    }
+   },
+   "by_year": {
+    "2010": {
+     "n": 17,
+     "mean_r": 0.095
+    },
+    "2011": {
+     "n": 72,
+     "mean_r": 0.334
+    },
+    "2012": {
+     "n": 13,
+     "mean_r": -0.001
+    },
+    "2013": {
+     "n": 14,
+     "mean_r": 0.229
+    },
+    "2014": {
+     "n": 68,
+     "mean_r": 0.331
+    },
+    "2015": {
+     "n": 61,
+     "mean_r": 0.353
+    },
+    "2016": {
+     "n": 39,
+     "mean_r": 0.136
+    },
+    "2017": {
+     "n": 21,
+     "mean_r": 0.287
+    }
+   },
+   "by_regime": {
+    "bull": {
+     "n": 155,
+     "mean_r": 0.219
+    },
+    "mixed": {
+     "n": 101,
+     "mean_r": 0.306
+    },
+    "bear": {
+     "n": 49,
+     "mean_r": 0.397
+    }
+   }
+  },
+  "unchanged|validation": {
+   "trades": 514,
+   "per_year": 57.8,
+   "win": 0.73,
+   "be_win": 0.533,
+   "mean_r": 0.148,
+   "pf": 2.36,
+   "mean_pct": 3.31,
+   "p5": 0.079,
+   "days": 176,
+   "mean_r_2x": 0.145,
+   "mean_r_wo_top5pct_sym": 0.132,
+   "mc": {
+    "n": 514,
+    "mean_r": [
+     0.082,
+     0.148,
+     0.204
+    ],
+    "total_r": [
+     37.779,
+     75.238,
+     118.048
+    ],
+    "max_dd": [
+     -0.154,
+     -0.085,
+     -0.032
+    ],
+    "p_minus5_before_plus5": 0.09,
+    "share_neither": 0.0
+   },
+   "account": {
+    "1x": {
+     "return_pct": 16.33,
+     "max_drawdown_pct": -6.1,
+     "taken": 267,
+     "skipped": 247,
+     "return_p5": 13.03,
+     "return_p95": 19.41,
+     "drawdown_p5": -6.7,
+     "drawdown_p95": -3.9
+    },
+    "2x": {
+     "return_pct": 15.26,
+     "max_drawdown_pct": -5.0,
+     "taken": 274,
+     "skipped": 240,
+     "return_p5": 11.86,
+     "return_p95": 18.15,
+     "drawdown_p5": -7.2,
+     "drawdown_p95": -4.5
+    }
+   },
+   "by_year": {
+    "2018": {
+     "n": 132,
+     "mean_r": 0.224
+    },
+    "2019": {
+     "n": 24,
+     "mean_r": 0.119
+    },
+    "2020": {
+     "n": 49,
+     "mean_r": 0.031
+    },
+    "2021": {
+     "n": 24,
+     "mean_r": 0.141
+    },
+    "2022": {
+     "n": 131,
+     "mean_r": 0.104
+    },
+    "2023": {
+     "n": 11,
+     "mean_r": 0.09
+    },
+    "2024": {
+     "n": 35,
+     "mean_r": 0.143
+    },
+    "2025": {
+     "n": 53,
+     "mean_r": 0.244
+    },
+    "2026": {
+     "n": 55,
+     "mean_r": 0.115
+    }
+   },
+   "by_regime": {
+    "bull": {
+     "n": 241,
+     "mean_r": 0.108
+    },
+    "mixed": {
+     "n": 162,
+     "mean_r": 0.21
+    },
+    "bear": {
+     "n": 111,
+     "mean_r": 0.144
+    }
+   }
+  },
+  "exit E1|design": {
+   "trades": 305,
+   "per_year": 37.2,
+   "win": 0.83,
+   "be_win": 0.41,
+   "mean_r": 0.279,
+   "pf": 6.99,
+   "mean_pct": 4.2,
+   "p5": 0.21,
+   "days": 105,
+   "mean_r_2x": 0.276,
+   "mean_r_wo_top5pct_sym": 0.27,
+   "mc": {
+    "n": 305,
+    "mean_r": [
+     0.208,
+     0.278,
+     0.338
+    ],
+    "total_r": [
+     53.055,
+     83.907,
+     120.603
+    ],
+    "max_dd": [
+     -0.03,
+     -0.018,
+     -0.013
+    ],
+    "p_minus5_before_plus5": 0.0,
+    "share_neither": 0.0
+   },
+   "account": {
+    "1x": {
+     "return_pct": 38.31,
+     "max_drawdown_pct": -2.2,
+     "taken": 189,
+     "skipped": 116,
+     "return_p5": 34.34,
+     "return_p95": 40.91,
+     "drawdown_p5": -2.2,
+     "drawdown_p95": -2.2
+    },
+    "2x": {
+     "return_pct": 37.66,
+     "max_drawdown_pct": -2.2,
+     "taken": 188,
+     "skipped": 117,
+     "return_p5": 33.63,
+     "return_p95": 40.16,
+     "drawdown_p5": -2.2,
+     "drawdown_p95": -2.2
+    }
+   },
+   "by_year": {
+    "2010": {
+     "n": 17,
+     "mean_r": 0.095
+    },
+    "2011": {
+     "n": 72,
+     "mean_r": 0.33
+    },
+    "2012": {
+     "n": 13,
+     "mean_r": 0.002
+    },
+    "2013": {
+     "n": 14,
+     "mean_r": 0.229
+    },
+    "2014": {
+     "n": 68,
+     "mean_r": 0.317
+    },
+    "2015": {
+     "n": 61,
+     "mean_r": 0.388
+    },
+    "2016": {
+     "n": 39,
+     "mean_r": 0.139
+    },
+    "2017": {
+     "n": 21,
+     "mean_r": 0.279
+    }
+   },
+   "by_regime": {
+    "bull": {
+     "n": 155,
+     "mean_r": 0.206
+    },
+    "mixed": {
+     "n": 101,
+     "mean_r": 0.336
+    },
+    "bear": {
+     "n": 49,
+     "mean_r": 0.396
+    }
+   }
+  },
+  "exit E1|validation": {
+   "trades": 514,
+   "per_year": 57.8,
+   "win": 0.73,
+   "be_win": 0.53,
+   "mean_r": 0.151,
+   "pf": 2.39,
+   "mean_pct": 3.37,
+   "p5": 0.08,
+   "days": 176,
+   "mean_r_2x": 0.148,
+   "mean_r_wo_top5pct_sym": 0.136,
+   "mc": {
+    "n": 514,
+    "mean_r": [
+     0.084,
+     0.151,
+     0.208
+    ],
+    "total_r": [
+     38.907,
+     76.726,
+     120.217
+    ],
+    "max_dd": [
+     -0.154,
+     -0.085,
+     -0.032
+    ],
+    "p_minus5_before_plus5": 0.089,
+    "share_neither": 0.0
+   },
+   "account": {
+    "1x": {
+     "return_pct": 16.43,
+     "max_drawdown_pct": -4.2,
+     "taken": 270,
+     "skipped": 244,
+     "return_p5": 13.36,
+     "return_p95": 19.48,
+     "drawdown_p5": -6.7,
+     "drawdown_p95": -4.2
+    },
+    "2x": {
+     "return_pct": 15.27,
+     "max_drawdown_pct": -4.7,
+     "taken": 273,
+     "skipped": 241,
+     "return_p5": 12.14,
+     "return_p95": 18.26,
+     "drawdown_p5": -7.3,
+     "drawdown_p95": -4.7
+    }
+   },
+   "by_year": {
+    "2018": {
+     "n": 132,
+     "mean_r": 0.229
+    },
+    "2019": {
+     "n": 24,
+     "mean_r": 0.114
+    },
+    "2020": {
+     "n": 49,
+     "mean_r": 0.027
+    },
+    "2021": {
+     "n": 24,
+     "mean_r": 0.141
+    },
+    "2022": {
+     "n": 131,
+     "mean_r": 0.108
+    },
+    "2023": {
+     "n": 11,
+     "mean_r": 0.088
+    },
+    "2024": {
+     "n": 35,
+     "mean_r": 0.149
+    },
+    "2025": {
+     "n": 53,
+     "mean_r": 0.251
+    },
+    "2026": {
+     "n": 55,
+     "mean_r": 0.112
+    }
+   },
+   "by_regime": {
+    "bull": {
+     "n": 241,
+     "mean_r": 0.111
+    },
+    "mixed": {
+     "n": 162,
+     "mean_r": 0.215
+    },
+    "bear": {
+     "n": 111,
+     "mean_r": 0.144
+    }
+   }
+  }
+ },
+ "harmonic-prz": {
+  "unchanged|design": {
+   "trades": 226,
+   "per_year": 27.6,
+   "win": 0.469,
+   "be_win": 0.304,
+   "mean_r": 0.598,
+   "pf": 2.02,
+   "mean_pct": 2.52,
+   "p5": 0.375,
+   "days": 184,
+   "mean_r_2x": 0.588,
+   "mean_r_wo_top5pct_sym": 0.484,
+   "mc": {
+    "n": 226,
+    "mean_r": [
+     0.372,
+     0.598,
+     0.821
+    ],
+    "total_r": [
+     83.107,
+     134.8,
+     186.299
+    ],
+    "max_dd": [
+     -0.18,
+     -0.111,
+     -0.072
+    ],
+    "p_minus5_before_plus5": 0.143,
+    "share_neither": 0.0
+   },
+   "account": {
+    "1x": {
+     "return_pct": 75.95,
+     "max_drawdown_pct": -14.2,
+     "taken": 183,
+     "skipped": 43,
+     "return_p5": 71.7,
+     "return_p95": 78.83,
+     "drawdown_p5": -14.2,
+     "drawdown_p95": -14.2
+    },
+    "2x": {
+     "return_pct": 75.27,
+     "max_drawdown_pct": -13.2,
+     "taken": 177,
+     "skipped": 48,
+     "return_p5": 71.61,
+     "return_p95": 77.39,
+     "drawdown_p5": -13.2,
+     "drawdown_p95": -13.1
+    }
+   },
+   "by_year": {
+    "2009": {
+     "n": 6,
+     "mean_r": 1.396
+    },
+    "2010": {
+     "n": 26,
+     "mean_r": 0.585
+    },
+    "2011": {
+     "n": 25,
+     "mean_r": -0.297
+    },
+    "2012": {
+     "n": 25,
+     "mean_r": 0.268
+    },
+    "2013": {
+     "n": 22,
+     "mean_r": 1.354
+    },
+    "2014": {
+     "n": 31,
+     "mean_r": 1.158
+    },
+    "2015": {
+     "n": 22,
+     "mean_r": -0.608
+    },
+    "2016": {
+     "n": 38,
+     "mean_r": 0.758
+    },
+    "2017": {
+     "n": 31,
+     "mean_r": 1.008
+    }
+   },
+   "by_regime": {
+    "bull": {
+     "n": 200,
+     "mean_r": 0.668
+    },
+    "mixed": {
+     "n": 21,
+     "mean_r": 0.145
+    },
+    "bear": {
+     "n": 5,
+     "mean_r": -0.294
+    }
+   }
+  },
+  "unchanged|validation": {
+   "trades": 293,
+   "per_year": 32.9,
+   "win": 0.451,
+   "be_win": 0.366,
+   "mean_r": 0.244,
+   "pf": 1.42,
+   "mean_pct": 1.37,
+   "p5": 0.07,
+   "days": 216,
+   "mean_r_2x": 0.244,
+   "mean_r_wo_top5pct_sym": 0.12,
+   "mc": {
+    "n": 293,
+    "mean_r": [
+     0.067,
+     0.246,
+     0.425
+    ],
+    "total_r": [
+     20.056,
+     71.864,
+     122.862
+    ],
+    "max_dd": [
+     -0.268,
+     -0.156,
+     -0.096
+    ],
+    "p_minus5_before_plus5": 0.284,
+    "share_neither": 0.0
+   },
+   "account": {
+    "1x": {
+     "return_pct": 46.08,
+     "max_drawdown_pct": -11.6,
+     "taken": 229,
+     "skipped": 64,
+     "return_p5": 40.88,
+     "return_p95": 50.83,
+     "drawdown_p5": -12.0,
+     "drawdown_p95": -10.5
+    },
+    "2x": {
+     "return_pct": 46.11,
+     "max_drawdown_pct": -11.7,
+     "taken": 229,
+     "skipped": 64,
+     "return_p5": 40.81,
+     "return_p95": 50.92,
+     "drawdown_p5": -12.1,
+     "drawdown_p95": -10.3
+    }
+   },
+   "by_year": {
+    "2018": {
+     "n": 37,
+     "mean_r": 0.044
+    },
+    "2019": {
+     "n": 19,
+     "mean_r": 0.543
+    },
+    "2020": {
+     "n": 36,
+     "mean_r": 0.016
+    },
+    "2021": {
+     "n": 44,
+     "mean_r": 0.552
+    },
+    "2022": {
+     "n": 18,
+     "mean_r": -0.483
+    },
+    "2023": {
+     "n": 36,
+     "mean_r": 0.131
+    },
+    "2024": {
+     "n": 40,
+     "mean_r": 0.274
+    },
+    "2025": {
+     "n": 34,
+     "mean_r": 0.514
+    },
+    "2026": {
+     "n": 29,
+     "mean_r": 0.354
+    }
+   },
+   "by_regime": {
+    "bull": {
+     "n": 255,
+     "mean_r": 0.265
+    },
+    "mixed": {
+     "n": 23,
+     "mean_r": -0.047
+    },
+    "bear": {
+     "n": 15,
+     "mean_r": 0.341
+    }
+   }
+  },
+  "exit E2|design": {
+   "trades": 213,
+   "per_year": 26.0,
+   "win": 0.573,
+   "be_win": 0.385,
+   "mean_r": 0.497,
+   "pf": 2.14,
+   "mean_pct": 3.04,
+   "p5": 0.324,
+   "days": 175,
+   "mean_r_2x": 0.48,
+   "mean_r_wo_top5pct_sym": 0.414,
+   "mc": {
+    "n": 213,
+    "mean_r": [
+     0.327,
+     0.497,
+     0.665
+    ],
+    "total_r": [
+     68.747,
+     105.662,
+     143.267
+    ],
+    "max_dd": [
+     -0.124,
+     -0.075,
+     -0.049
+    ],
+    "p_minus5_before_plus5": 0.073,
+    "share_neither": 0.0
+   },
+   "account": {
+    "1x": {
+     "return_pct": 70.36,
+     "max_drawdown_pct": -15.0,
+     "taken": 173,
+     "skipped": 40,
+     "return_p5": 63.1,
+     "return_p95": 76.81,
+     "drawdown_p5": -15.6,
+     "drawdown_p95": -15.0
+    },
+    "2x": {
+     "return_pct": 66.36,
+     "max_drawdown_pct": -15.4,
+     "taken": 172,
+     "skipped": 40,
+     "return_p5": 59.22,
+     "return_p95": 71.28,
+     "drawdown_p5": -15.6,
+     "drawdown_p95": -15.1
+    }
+   },
+   "by_year": {
+    "2009": {
+     "n": 6,
+     "mean_r": 0.881
+    },
+    "2010": {
+     "n": 24,
+     "mean_r": 0.736
+    },
+    "2011": {
+     "n": 24,
+     "mean_r": -0.096
+    },
+    "2012": {
+     "n": 23,
+     "mean_r": 0.302
+    },
+    "2013": {
+     "n": 20,
+     "mean_r": 1.458
+    },
+    "2014": {
+     "n": 30,
+     "mean_r": 0.746
+    },
+    "2015": {
+     "n": 22,
+     "mean_r": -0.561
+    },
+    "2016": {
+     "n": 35,
+     "mean_r": 0.513
+    },
+    "2017": {
+     "n": 29,
+     "mean_r": 0.726
+    }
+   },
+   "by_regime": {
+    "bull": {
+     "n": 189,
+     "mean_r": 0.523
+    },
+    "mixed": {
+     "n": 19,
+     "mean_r": 0.328
+    },
+    "bear": {
+     "n": 5,
+     "mean_r": 0.135
+    }
+   }
+  },
+  "exit E2|validation": {
+   "trades": 283,
+   "per_year": 31.8,
+   "win": 0.53,
+   "be_win": 0.451,
+   "mean_r": 0.177,
+   "pf": 1.37,
+   "mean_pct": 1.36,
+   "p5": 0.036,
+   "days": 211,
+   "mean_r_2x": 0.174,
+   "mean_r_wo_top5pct_sym": 0.083,
+   "mc": {
+    "n": 283,
+    "mean_r": [
+     0.034,
+     0.175,
+     0.322
+    ],
+    "total_r": [
+     9.686,
+     49.291,
+     90.741
+    ],
+    "max_dd": [
+     -0.243,
+     -0.138,
+     -0.082
+    ],
+    "p_minus5_before_plus5": 0.278,
+    "share_neither": 0.0
+   },
+   "account": {
+    "1x": {
+     "return_pct": 43.31,
+     "max_drawdown_pct": -11.7,
+     "taken": 228,
+     "skipped": 55,
+     "return_p5": 39.31,
+     "return_p95": 47.88,
+     "drawdown_p5": -11.8,
+     "drawdown_p95": -10.7
+    },
+    "2x": {
+     "return_pct": 42.45,
+     "max_drawdown_pct": -11.2,
+     "taken": 224,
+     "skipped": 59,
+     "return_p5": 38.39,
+     "return_p95": 46.99,
+     "drawdown_p5": -11.9,
+     "drawdown_p95": -10.8
+    }
+   },
+   "by_year": {
+    "2018": {
+     "n": 32,
+     "mean_r": 0.15
+    },
+    "2019": {
+     "n": 19,
+     "mean_r": 0.216
+    },
+    "2020": {
+     "n": 36,
+     "mean_r": -0.072
+    },
+    "2021": {
+     "n": 44,
+     "mean_r": 0.397
+    },
+    "2022": {
+     "n": 18,
+     "mean_r": -0.181
+    },
+    "2023": {
+     "n": 36,
+     "mean_r": 0.158
+    },
+    "2024": {
+     "n": 37,
+     "mean_r": 0.314
+    },
+    "2025": {
+     "n": 32,
+     "mean_r": 0.197
+    },
+    "2026": {
+     "n": 29,
+     "mean_r": 0.202
+    }
+   },
+   "by_regime": {
+    "bull": {
+     "n": 245,
+     "mean_r": 0.205
+    },
+    "mixed": {
+     "n": 23,
+     "mean_r": -0.163
+    },
+    "bear": {
+     "n": 15,
+     "mean_r": 0.238
+    }
+   }
+  }
+ }
+}

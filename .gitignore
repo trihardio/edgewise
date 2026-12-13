@@ -69,3 +69,7 @@ node_modules/
 # scanner output (premarket_gappers.sh)
 premarket_gappers_*.json
 crypto_gappers_*.json
+
+# research: pickles (up to 180 MB; GitHub refuses files over 100 MB) and raw metric zips stay local (round 15)
+scripts/research/**/*.pkl
+scripts/research/round15/w1_majors_micro/data/raw_metrics/

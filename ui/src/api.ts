@@ -136,6 +136,7 @@ export interface BatchDemo {
   start: number; end: number; currency: string; return_pct: number; max_drawdown_pct: number
   taken: number; skipped: number; halt_pct: number | null; halt_at: number | null; first: number; last: number
   curve: { t: number; v: number }[]
+  orders?: number; return_p5?: number; return_p95?: number  // median of seeded same-time orders (jobs from 2026-12-13)
 }
 export interface BatchTrade {
   symbol: string; entry_time: number; exit_time: number; entry: number; exit: number; pct: number; r: number
@@ -658,7 +659,7 @@ export interface ScanResult {
   market: ScreenerGroup; kind: ScanKind; venue: VenueScope | null; as_of: string; min_share: number
   watch_only?: boolean // no live strategy: retired ones were used, so nothing here has a tested edge
   watch_why?: string | null
-  strategies: { spec: string; name: string; tf: string; grade: Grade | null }[]
+  strategies: { spec: string; name: string; tf: string; grade: Grade | null; watch?: boolean }[]
   rows: ScanRow[]; matches?: number; scanned: number; universe: number; what: string; errors: string[]; note: string
   coins?: ScanCoin[] | null; coins_note?: string | null // crypto scans since D-123
 }
@@ -723,7 +724,7 @@ export interface ForwardSetup extends PaperSetup {
 }
 interface ForwardTrade {
   id: string; symbol: string; market: string; side: Side; qty: number; entry: number; opened: number; currency: string | null
-  order?: 'market' | 'limit' // missing in briefs saved before D-123, like the other fields marked D-123
+  order?: 'market' | 'limit' | 'near_miss' // missing in briefs saved before D-123, like the other fields marked D-123
   leverage: number | null; stop: number; target: number | null; first_stop: number; first_target: number | null; risk: number
   rr: number | null; setup: ForwardSetup | null; why: string; crowd: number; late_r: number | null
   best_r: number | null; worst_r: number | null; r: number | null; pnl: number | null; held: number
@@ -747,7 +748,7 @@ export interface ForwardUnfilled {
   created: number; ended: number; reason: 'expired' | 'target' | 'cancelled' | 'dropped'; strategy: string | null; level: string | null
 }
 export interface ForwardStrategy {
-  order?: 'market' | 'limit'; fills?: ForwardFills | null; levels_only?: boolean // D-123
+  order?: 'market' | 'limit' | 'near_miss'; fills?: ForwardFills | null; levels_only?: boolean // D-123
   /** a strategy entered on a buy stop: how many of its orders filled (target is always 0 here) */
   stop_fills?: ForwardFills | null
   spec: string; name: string; market: string; tf: string; grade: Grade | null; exists: boolean; status: string | null
@@ -1215,13 +1216,16 @@ export interface BotPick {
   rr: number | null; confluence: number; confluence_of: number; points: { label: string; ok: boolean }[]
   /** flat: a strategy taken on every signal at a fixed risk, without the agent (bot.FLAT, D-177) */
   confidence: BotSizeTier | 'flat'; size: BotSizeTier | 'flat'; risk_pct: number; why: string; against: string; ok: boolean; error: string | null
-  /** limit: an untested limit plan with no strategy, waiting at `price` (D-133); missing on picks from before it */
-  order?: 'market' | 'limit'; price?: number | null
+  /** limit: an untested limit plan with no strategy, waiting at `price` (D-133); missing on picks from before it.
+   * near_miss: an IDX setup that had not fired, bought at market at the low size (2026-12-13) */
+  order?: 'market' | 'limit' | 'near_miss'; price?: number | null
 }
 /** What one of a check's scans did: only `kind` and `error` when it failed. `dropped`: why setups were left out, with counts. */
 export interface BotScan {
   kind: string; error?: string; scanned?: number | null; universe?: number | null; strategies?: number; fired?: number; offered?: number
   dropped?: Record<string, number>; plans?: number; plans_offered?: number
+  /** IDX: offered setups that had not fired, bought at market as near-misses (2026-12-13) */
+  near_misses?: number
 }
 /** A limit order the bot cancelled because its plan left this check's scan; ok false: it filled or ran out first. */
 export interface BotCancel { symbol: string; side: Side; kind: string; price: number; ok: boolean; error: string | null }

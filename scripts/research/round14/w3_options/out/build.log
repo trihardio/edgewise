@@ -1,0 +1,2 @@
+engine M trades 106104 engine P trades 2820
+.venv/bin/python -I scripts/research/round14/w3_options/run.py build  714.09s user 8.56s system 496% cpu 2:25.53 total

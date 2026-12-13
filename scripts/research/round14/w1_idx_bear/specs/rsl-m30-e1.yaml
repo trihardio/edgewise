@@ -1,0 +1,35 @@
+# Round 14 W1 research spec (PREREG.md, F3 RSL): relative-strength leader in an IDX bear, reclaim of the 20-day.
+name: W1 RSL M30 E1
+summary: >-
+  Research only. While IHSG is in a bear regime (shared round 14 label), buy a stock that holds a rising 200-day
+  average and a 120-session gain above 30% when it closes back above its 20-day average. 3 ATR stop, exit on a
+  close under the 50-day average, 40-session cap.
+status: idea
+market: idx
+symbols: [IDX:BBRI]
+timeframe: 1d
+start: 2000-01-01
+end: null
+indicators:
+  ma20: sma(close, 20)
+  ma50: sma(close, 50)
+  ma200: sma(close, 200)
+long:
+  rules:
+    - regime("idx") < 0
+    - close > ma200
+    - ma200 > prev(ma200, 20)
+    - roc(close, 120) > 30
+    - crosses_above(close, ma20)
+  confluences: {min_score: 0, items: []}
+short: null
+exit:
+  stop:   {type: atr, length: 14, mult: 3.0}
+  target: {type: none}
+  time_stop_bars: 40
+  exit_when: "close < ma50"
+risk:
+  initial_equity: 100000000
+  risk_per_trade_pct: 1.0
+  max_position_pct: 20
+costs: market

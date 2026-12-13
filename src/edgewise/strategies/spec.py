@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass, field
+from datetime import date
 from pathlib import Path
 from typing import Any
 
@@ -113,7 +114,8 @@ def load_spec(path: str | Path, overrides: dict[str, Any] | None = None) -> Stra
             raise ValueError(f"{path}: missing required field '{key}'")
     if not d.get("long") and not d.get("short") and not d.get("orders"):
         raise ValueError(f"{path}: define at least one of long: / short: / orders:")
-    if bad := check_manage((d.get("exit") or {}).get("manage")) + check_entry(d.get("entry"), bool(d.get("short"))):
+    if bad := (check_manage((d.get("exit") or {}).get("manage")) + check_entry(d.get("entry"), bool(d.get("short")))
+               + check_route(d.get("paper_route"))):
         raise ValueError(f"{path}: {'; '.join(bad)}")
     return StrategySpec(
         name=d["name"], path=path, market=d["market"],
@@ -183,6 +185,19 @@ def check_manage(man: Any) -> list[str]:
     except (KeyError, TypeError, ValueError) as e:
         out.append(f"exit.manage: missing or non-numeric value ({e})")
     return out
+
+
+def check_route(route: Any) -> list[str]:
+    """Problems in `paper_route` (D-188). Only `since` is set per strategy; its limits live in config/risk.yaml."""
+    if route is None:
+        return []
+    if not isinstance(route, dict) or set(route) != {"since"}:
+        return ["paper_route takes exactly one key, since: <YYYY-MM-DD> (its limits are in config/risk.yaml)"]
+    try:
+        date.fromisoformat(str(route["since"]))
+    except ValueError:
+        return [f"paper_route.since must be a date like 2026-12-12, not {route['since']!r}"]
+    return []
 
 
 def manage_text(manage: dict[str, Any] | None, entry: float, stop_dist: float, px: Any, side: str = "long") -> str | None:

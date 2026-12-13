@@ -1,0 +1,36 @@
+P00 check {'pct_ok n/val': (47, 167), 'pct>=.5 n/val': (47, 167), 'val meanR pct_ok': np.float64(0.0598), 'val meanR pct>=.5': np.float64(0.0598)}
+P00 val bootstrap p5 -0.0098
+ id engine     period   n  win   be  meanR    PF
+P00      M     design  47 83.0 38.1 0.2566  7.93
+P00      M validation 167 71.3 64.9 0.0598  1.34
+P00      P     prints  86 77.9 64.9 0.1180  1.91
+P01      M     design  47 91.5 19.4 0.1591 44.66
+P01      M validation 167 76.6 72.1 0.0308  1.27
+P01      P     prints  75 85.3 68.6 0.0935  2.66
+P02      M     design  47 87.2 34.1 0.2151 13.22
+P02      M validation 167 75.4 71.5 0.0370  1.22
+P02      P     prints  86 81.4 73.1 0.0761  1.61
+P03      M     design  47 83.0 54.7 0.1973  4.03
+P03      M validation 167 74.3 73.0 0.0136  1.07
+P03      P     prints  86 77.9 70.7 0.0706  1.46
+P04      M     design  47 85.1 27.1 0.1846 15.33
+P04      M validation 167 75.4 69.1 0.0454  1.37
+P04      P     prints  75 84.0 64.0 0.1202  2.95
+P05      M     design  47 83.0 52.8 0.2761  4.35
+P05      M validation 167 68.9 64.0 0.0522  1.24
+P05      P     prints  86 75.6 62.0 0.1430  1.90
+P06      M     design  47 83.0 30.0 0.2126 11.37
+P06      M validation 167 73.1 65.4 0.0558  1.43
+P06      P     prints  74 83.8 60.4 0.1480  3.38
+P07      M     design  47 83.0 40.7 0.2982  7.09
+P07      M validation 167 69.5 60.7 0.0837  1.47
+P07      P     prints  85 76.5 59.4 0.1575  2.22
+P08      M     design  47 83.0 51.1 0.3483  4.66
+P08      M validation 167 66.5 58.8 0.0859  1.39
+P08      P     prints  85 75.3 58.2 0.1904  2.19
+P09      M     design  53 79.2 49.1 0.2054  3.95
+P09      M validation 186 68.3 66.2 0.0200  1.10
+P09      P     prints  95 74.7 66.1 0.0812  1.52
+P10      M     design  37 81.1 40.4 0.2426  6.31
+P10      M validation 146 72.6 63.6 0.0833  1.52
+P10      P     prints  76 80.3 65.8 0.1342  2.12

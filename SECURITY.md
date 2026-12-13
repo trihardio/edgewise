@@ -66,6 +66,13 @@ guards each one, where the guard is in code, and what to do before adding anythi
   7,100 tokens in total (2026-11-25; about 11,300 since agent-skills ~4.2k was added on 2026-11-28, D-098): caveman ~2.0k, blotato ~1.2k, ui-ux-pro-max ~1.1k, superpowers ~850, ponytail ~640, antislop
   ~360, superdesign ~190, others < 150 each. Hooks that print text (caveman, ponytail, context-mode, superpowers) add
   more that `plugin details` does not count. Bot runs pay none of this.
+- **Rechecked 2026-12-12: ponytail 5.3.3** (commit `ebd8654`, installed copy identical to the marketplace clone).
+  SkillSpector `--no-llm` 100/100 CRITICAL (1 critical, 36 high), all false alarms on reading: the critical is a
+  hand-run benchmark (`benchmarks/agentic/judge.py`) calling `api.anthropic.com` with a key from the plugin's own
+  `.env`, which does not exist; the highs are `.env.example` docs, tests that inject "Ignore previous instructions" to
+  prove the hook strips it, and OpenCode loader files. What runs: three node hooks (mode flag, statusline copy in
+  `~/.claude`, `git ls-files` map) and the band module, which writes a local CSV to `~/.config/ponytail/band/` and
+  sends a webhook only when `webhookUrl` is set (it is not). Nothing deleted, plugin kept.
 - **MCP servers connected:** context-mode, antislop-contrast (local), `tradingview` (local server that drives TradingView
   Desktop over CDP; no Edgewise feature needs it, D-014), claude.ai Claude Docs and Gmail (connected), TradingView MCP
   (needs sign-in).

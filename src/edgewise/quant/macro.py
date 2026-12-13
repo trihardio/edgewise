@@ -22,7 +22,9 @@ FRED_CACHE = CACHE / "learn" / "fundamentals"
 
 # Calendar days from the reference date to the day a trader could first use the value. Conservative on purpose.
 LAG_DAYS: dict[str, int] = {
-    "DGS10": 1, "DGS2": 1, "DGS3MO": 1, "DFII10": 1,  # H.15 yields: posted the next business day
+    "DGS10": 1, "DGS2": 1, "DGS3MO": 1, "DFII10": 1, "DGS1": 1,  # H.15 yields: posted the next business day
+    "DFEDTARU": 1, "DFEDTARL": 1,                      # Fed target range: set at the FOMC, effective the next day
+    "EFFR": 1, "SOFR": 1,                              # New York Fed reference rates: published 08:00-09:00 ET next day
     "RRPONTSYD": 1,                                    # New York Fed operations: next morning
     "BAA10Y": 1, "BAMLH0A0HYM2": 1,                    # credit spreads: next day
     "DTWEXBGS": 7,                                     # H.10 broad dollar: weekly release, up to a week late
@@ -120,7 +122,25 @@ def expanding_top(x: pd.Series, q: float = 0.8, min_periods: int = 250) -> pd.Se
     return (x > cut).fillna(False)
 
 
-SERIES = ("DGS10", "DGS2", "DGS3MO", "DFII10", "DTWEXBGS", "WALCL", "WTREGEN", "RRPONTSYD", "BAA10Y", "BAMLH0A0HYM2")
+def policy_mid(upper: pd.Series, lower: pd.Series) -> pd.Series:
+    """Midpoint of the Fed funds target range, in percent."""
+    return (upper + lower) / 2
+
+
+def funding_gap_bp(sofr: pd.Series, effr: pd.Series) -> pd.Series:
+    """SOFR minus EFFR in basis points. Repo above fed funds means collateralised cash is scarce: funding strain."""
+    return (sofr - effr) * 100
+
+
+def priced_move(yield_1y: pd.Series, effr: pd.Series) -> pd.Series:
+    """1-year Treasury bill yield minus EFFR, in points: what the bill market expects the policy rate to average over
+    the next year against today. Negative = cuts priced. A proxy: bills carry their own spread to fed funds (roughly
+    +-0.1 points), so moves under 0.25 points do not tell a cut from noise. Fed funds futures are not free to read."""
+    return yield_1y - effr
+
+
+SERIES = ("DGS10", "DGS2", "DGS3MO", "DFII10", "DTWEXBGS", "WALCL", "WTREGEN", "RRPONTSYD", "BAA10Y", "BAMLH0A0HYM2",
+          "DFEDTARU", "DFEDTARL", "EFFR", "SOFR", "DGS1")
 
 
 def snapshot(index: pd.DatetimeIndex | None = None, fetch: Callable[[str], pd.Series] = fetch_fred) -> dict:
@@ -145,6 +165,10 @@ def snapshot(index: pd.DatetimeIndex | None = None, fetch: Callable[[str], pd.Se
         "net_liquidity_bn": last(liq), "net_liquidity_chg_13w_bn": last(change_days(liq, 91)),
         "baa_spread_pp": last(baa), "baa_spread_chg_20d_pp": last(change_days(baa, 28)),
         "hy_oas_pct": last(k["BAMLH0A0HYM2"]),
+        "fed_target_lo_pct": last(k["DFEDTARL"]), "fed_target_hi_pct": last(k["DFEDTARU"]),
+        "effr_pct": last(k["EFFR"]), "sofr_pct": last(k["SOFR"]),
+        "sofr_minus_effr_bp": last(funding_gap_bp(k["SOFR"], k["EFFR"])),
+        "priced_1y_move_pp": last(priced_move(k["DGS1"], k["EFFR"])),
     }
 
 
@@ -158,6 +182,8 @@ def board(fetch: Callable[[str], pd.Series] = fetch_fred, years: int = 3) -> dic
         "liquidity": net_liquidity(k["WALCL"], k["WTREGEN"], k["RRPONTSYD"]), "hy_oas": k["BAMLH0A0HYM2"],
         "baa": k["BAA10Y"], "real10y": k["DFII10"], "dollar": k["DTWEXBGS"],
         "slope_10y3m": curve_slope(k["DGS10"], k["DGS3MO"]), "slope_10y2y": curve_slope(k["DGS10"], k["DGS2"]),
+        "policy": policy_mid(k["DFEDTARU"], k["DFEDTARL"]), "effr": k["EFFR"], "sofr": k["SOFR"],
+        "funding_gap": funding_gap_bp(k["SOFR"], k["EFFR"]), "priced_1y": priced_move(k["DGS1"], k["EFFR"]),
     }
     items = []
     for key, full in series.items():

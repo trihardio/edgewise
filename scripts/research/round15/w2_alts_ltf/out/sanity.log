@@ -1,0 +1,51 @@
+./scripts/research/round15/w2_alts_ltf/sanity.py:58: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  j = a.join(h[["open", "high", "low", "close", "quote_volume"]], rsuffix="_h", how="inner").dropna()
+./scripts/research/round15/w2_alts_ltf/sanity.py:58: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  j = a.join(h[["open", "high", "low", "close", "quote_volume"]], rsuffix="_h", how="inner").dropna()
+./scripts/research/round15/w2_alts_ltf/sanity.py:58: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  j = a.join(h[["open", "high", "low", "close", "quote_volume"]], rsuffix="_h", how="inner").dropna()
+./scripts/research/round15/w2_alts_ltf/sanity.py:58: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  j = a.join(h[["open", "high", "low", "close", "quote_volume"]], rsuffix="_h", how="inner").dropna()
+./scripts/research/round15/w2_alts_ltf/sanity.py:58: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  j = a.join(h[["open", "high", "low", "close", "quote_volume"]], rsuffix="_h", how="inner").dropna()
+./scripts/research/round15/w2_alts_ltf/sanity.py:58: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  j = a.join(h[["open", "high", "low", "close", "quote_volume"]], rsuffix="_h", how="inner").dropna()
+./scripts/research/round15/w2_alts_ltf/sanity.py:58: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  j = a.join(h[["open", "high", "low", "close", "quote_volume"]], rsuffix="_h", how="inner").dropna()
+./scripts/research/round15/w2_alts_ltf/sanity.py:58: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  j = a.join(h[["open", "high", "low", "close", "quote_volume"]], rsuffix="_h", how="inner").dropna()
+./scripts/research/round15/w2_alts_ltf/sanity.py:58: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  j = a.join(h[["open", "high", "low", "close", "quote_volume"]], rsuffix="_h", how="inner").dropna()
+./scripts/research/round15/w2_alts_ltf/sanity.py:58: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  j = a.join(h[["open", "high", "low", "close", "quote_volume"]], rsuffix="_h", how="inner").dropna()
+./scripts/research/round15/w2_alts_ltf/sanity.py:58: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  j = a.join(h[["open", "high", "low", "close", "quote_volume"]], rsuffix="_h", how="inner").dropna()
+./scripts/research/round15/w2_alts_ltf/sanity.py:58: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  j = a.join(h[["open", "high", "low", "close", "quote_volume"]], rsuffix="_h", how="inner").dropna()
+./scripts/research/round15/w2_alts_ltf/sanity.py:58: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  j = a.join(h[["open", "high", "low", "close", "quote_volume"]], rsuffix="_h", how="inner").dropna()
+./scripts/research/round15/w2_alts_ltf/sanity.py:58: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  j = a.join(h[["open", "high", "low", "close", "quote_volume"]], rsuffix="_h", how="inner").dropna()
+./scripts/research/round15/w2_alts_ltf/sanity.py:58: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  j = a.join(h[["open", "high", "low", "close", "quote_volume"]], rsuffix="_h", how="inner").dropna()
+./scripts/research/round15/w2_alts_ltf/sanity.py:58: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  j = a.join(h[["open", "high", "low", "close", "quote_volume"]], rsuffix="_h", how="inner").dropna()
+./scripts/research/round15/w2_alts_ltf/sanity.py:58: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  j = a.join(h[["open", "high", "low", "close", "quote_volume"]], rsuffix="_h", how="inner").dropna()
+./scripts/research/round15/w2_alts_ltf/sanity.py:58: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  j = a.join(h[["open", "high", "low", "close", "quote_volume"]], rsuffix="_h", how="inner").dropna()
+./scripts/research/round15/w2_alts_ltf/sanity.py:58: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  j = a.join(h[["open", "high", "low", "close", "quote_volume"]], rsuffix="_h", how="inner").dropna()
+./scripts/research/round15/w2_alts_ltf/sanity.py:58: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  j = a.join(h[["open", "high", "low", "close", "quote_volume"]], rsuffix="_h", how="inner").dropna()
+         bars  filled_pct  flat_pct  zero_open  taker_nan
+time                                                     
+2020   489312       0.000       0.0          0          0
+2021  3231272       0.008       0.0          0          0
+2022  3361570       0.009       0.0          0          0
+2023  3429614       0.000       0.0          0          0
+2024  3429997       0.011       0.0          0          0
+2025  3404467       0.000       0.0          0          0
+2026  2855091       0.000       0.0          0          0
+no data: 1 member months missing: 0 / 6937
+rec mismatches close/high: 0 0 of 281462

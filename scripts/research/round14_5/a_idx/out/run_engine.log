@@ -1,0 +1,11 @@
+G1: 9084 trades, 0 errors, 126s
+W1-ALL-OFF: 7091 trades, 0 errors, 74s
+G2: 8305 trades, 0 errors, 88s
+G3-FAST: 9505 trades, 0 errors, 114s
+G4-DD15: 9713 trades, 0 errors, 82s
+G5-DD20: 9901 trades, 0 errors, 69s
+G6-B50: 2157 trades, 0 errors, 43s
+G7-B40: 3178 trades, 0 errors, 41s
+X1: 9142 trades, 0 errors, 69s
+X2: 9627 trades, 0 errors, 69s
+D1: 8226 trades, 0 errors, 77s

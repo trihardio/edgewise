@@ -28,6 +28,7 @@ indicators:
   released: prev(squeeze(20), 1) and not squeeze(20)
 long:
   rules:
+  - regime("idx") > 0                    # round 14.5 G2 (D-190): new entries only while IHSG is in the bull regime
   - released
   - close >= 0.9 * hi250
   - breadth(50) > 0.5
@@ -66,6 +67,10 @@ risk:
   max_position_pct: 20
 costs: market
 explain:
+  - concept: null
+    role: filter
+    text: >-
+      New entries only while IHSG is in the bull regime (close above its 200-day average and the 50-day above the 200-day); round 14.5, D-190.
   - concept: null
     role: rule
     text: >-

@@ -84,6 +84,78 @@ def test_rank_puts_the_best_trade_first_and_caps_rows_per_symbol(monkeypatch):
     assert [(r["symbol"], r["grade"], r["fired"]) for r in scan.rank(rows)] == [("A", "B", True), ("B", "B", False)]
 
 
+def test_rank_keeps_every_fired_row_past_the_cap_only_when_asked(monkeypatch):
+    """The IDX forward bot takes every setup that fired (2026-12-13), so the IDX scan never cuts one off."""
+    monkeypatch.setattr(scan, "MAX_ROWS", 2)
+    rows = [{"symbol": s, "grade": g, "fired": f, "score": 50, "share": 0.8}
+            for s, g, f in (("A", "A", False), ("B", "B", False), ("C", "D", True), ("D", "C", False), ("E", "F", True))]
+    assert [r["symbol"] for r in scan.rank(rows)] == ["A", "B"]
+    assert [r["symbol"] for r in scan.rank(rows, all_fired=True)] == ["A", "B", "C", "E"]
+
+
+def test_the_idx_scan_covers_every_stock_that_traded_in_the_last_20_sessions(monkeypatch):
+    from edgewise.brief import build, picks
+    dates = pd.date_range("2026-11-02", periods=25, freq="B")
+    names = {"AAAA": "a", "BBBB": "b", "CCCC": "c", "DDDD": "d"}
+    vol = pd.DataFrame(0.0, index=dates, columns=list(names))
+    vol["AAAA"] = 1e6                                # every session
+    vol.iloc[-3, vol.columns.get_loc("BBBB")] = 100  # once, three sessions ago: in, though its median is 0
+    vol.iloc[-21, vol.columns.get_loc("CCCC")] = 1e6  # 21 sessions ago: out
+    value = pd.DataFrame({"AAAA": 5e9, "BBBB": 0.0, "CCCC": 0.0, "DDDD": np.nan}, index=dates)
+
+    class Ctx:
+        def __init__(self):
+            self.dates, self.names, self.p, self.f = dates, names, {"raw_volume": vol}, {"value20": value}
+
+        def last_date(self):
+            return dates[-1]
+
+        def row(self, d):
+            return len(dates) - 1
+
+    monkeypatch.setattr(build.Context, "load", classmethod(lambda cls: Ctx()))
+    monkeypatch.setattr(picks, "_frame", lambda ctx, i, t, tf: pd.DataFrame())
+    hourly: list[int] = []
+    monkeypatch.setattr(scan, "_stock_hourly", lambda uni, *a: hourly.append(len(uni)))
+    for kind in ("swing", "intraday"):
+        uni, _, what = scan._universe("idx", kind, "all", ["1d"], 0.0, [])
+        assert [(u["symbol"], u["value"]) for u in uni] == [("IDX:AAAA", 5e9), ("IDX:BBBB", 0.0)]
+        assert "every IDX stock that traded in the last 20 sessions (2)" in what
+    assert hourly == [2]  # intraday: every one of them on hourly bars, no most-traded cap
+
+
+@pytest.mark.parametrize(("tf", "quiet"), [("1d", "volume"), ("1h", "late")])
+def test_an_idx_stock_with_no_trade_on_its_last_bar_is_skipped(monkeypatch, tf, quiet):
+    """Daily: the panel fills a missed session with a flat zero-volume bar. Hourly: a series that ends early is halted
+    or late. The relative-strength benchmark keeps to the liquid stocks."""
+    idx = pd.date_range("2026-01-01", periods=80, freq="1D" if tf == "1d" else "1h", tz="UTC")
+    df = pd.DataFrame({"open": 100.0, "high": 101.0, "low": 99.0, "close": 100.0, "volume": 1e6}, index=idx)
+    odd = df.copy()
+    if quiet == "volume":
+        odd.iloc[-1, odd.columns.get_loc("volume")] = 0.0
+    else:
+        odd = odd.iloc[:-1]
+    uni = [{"symbol": "IDX:LIQ", "name": "", "value": 5e9}, {"symbol": "IDX:THIN", "name": "", "value": 1e8},
+           {"symbol": "IDX:ODD", "name": "", "value": 5e9}]
+    bars = {("IDX:LIQ", tf): df, ("IDX:THIN", tf): df.copy(), ("IDX:ODD", tf): odd}
+    benched: list[set] = []
+    monkeypatch.setattr(scan, "strategies", lambda m, k, retired=False: [
+        {"spec": "strategies/t.yaml", "name": "T", "tf": tf, "grade": "B", "parsed": None, "job": None}])
+    monkeypatch.setattr(scan, "_universe", lambda *a: (uni, bars, "x"))
+    monkeypatch.setattr(scan, "_bench", lambda b, t: benched.append({s for s, _ in b}) or None)
+    monkeypatch.setattr(scan, "_pump_flags", lambda *a: {})
+    monkeypatch.setattr(scan, "hold_text", lambda *a: "")
+    monkeypatch.setattr(scan, "eta", lambda *a: None)
+    monkeypatch.setattr(scan.tradegrade, "grade_trade", lambda *a: {"grade": "B", "score": 80.0, "risk": "low", "rr": 2.0, "why": []})
+    monkeypatch.setattr(scan, "evaluate", lambda spec, d, sides, min_share=0.7: [
+        {"side": "long", "fired": True, "share": 1.0, "met": 5, "total": 5, "missing": [],
+         "plan": {"entry": 100.0, "stop": 95.0, "targets": [110.0], "atr_pct": 1.0}}])
+    out = scan.scan("idx", "swing" if tf == "1d" else "intraday")
+    assert sorted(r["symbol"] for r in out["rows"]) == ["IDX:LIQ", "IDX:THIN"]
+    assert out["what"] == "x; 1 skipped: no trade on their last bar"
+    assert benched == [{"IDX:LIQ", "IDX:ODD"}]  # stocks trading at least Rp 1 bn a day
+
+
 def test_hold_text_reads_the_time_stop():
     class S:
         exit: ClassVar[dict] = {"time_stop_bars": 48}
@@ -345,7 +417,7 @@ def test_crypto_intraday_with_no_live_strategy_screens_every_coin_watch_only(mon
     monkeypatch.setattr(scan, "_universe", lambda m, k, v, tfs, *a: (uni, {(uni[0]["symbol"], tf): df.copy() for tf in tfs}, "x"))
     monkeypatch.setattr(scan, "_pump_flags", lambda *a: {})
     plan = {"entry": 100.0, "stop": 99.0, "targets": [103.0], "atr_pct": 1.0}
-    monkeypatch.setattr(scan, "evaluate", lambda spec, d, sides: [
+    monkeypatch.setattr(scan, "evaluate", lambda spec, d, sides, min_share=0.7: [
         {"side": "long", "fired": True, "share": 1.0, "met": 5, "total": 5, "missing": [], "plan": plan}])
     out = scan.scan("crypto", "intraday")
     assert out["scanned"] == 1 and out["watch_only"] and out["note"].startswith("Watch only, no tested edge")
@@ -421,7 +493,7 @@ def test_a_setup_is_capped_at_d_only_on_coins_of_a_size_its_strategy_failed_on(m
     monkeypatch.setattr(scan, "eta", lambda *a: None)
     monkeypatch.setattr(scan, "coin_plans", lambda *a: ([], ""))
     monkeypatch.setattr(scan.tradegrade, "grade_trade", lambda *a: {"grade": "A", "score": 90.0, "risk": "low", "rr": 3.0, "why": []})
-    monkeypatch.setattr(scan, "evaluate", lambda spec, d, sides: [
+    monkeypatch.setattr(scan, "evaluate", lambda spec, d, sides, min_share=0.7: [
         {"side": "long", "fired": True, "share": 1.0, "met": 5, "total": 5, "missing": [],
          "plan": {"entry": 100.0, "stop": 95.0, "targets": [115.0], "atr_pct": 1.0}}])
     rows = {r["symbol"]: r for r in scan.scan("crypto", "swing")["rows"]}
@@ -444,7 +516,7 @@ def test_a_strategy_tested_on_one_list_is_scanned_on_that_list_only(monkeypatch)
     monkeypatch.setattr(scan, "_pump_flags", lambda *a: {})
     monkeypatch.setattr(scan, "hold_text", lambda *a: "")
     monkeypatch.setattr(scan, "eta", lambda *a: None)
-    monkeypatch.setattr(scan, "evaluate", lambda spec, d, sides: [
+    monkeypatch.setattr(scan, "evaluate", lambda spec, d, sides, min_share=0.7: [
         {"side": "long", "fired": True, "share": 1.0, "met": 5, "total": 5, "missing": [],
          "plan": {"entry": 100.0, "stop": 95.0, "targets": [115.0], "atr_pct": 1.0}}])
     got = {(r["strategy"], r["symbol"]) for r in scan.scan("us", "swing")["rows"]}
@@ -508,7 +580,7 @@ def test_each_setup_is_compared_with_bitcoin_on_its_own_timeframe(monkeypatch, w
     monkeypatch.setattr(scan, "strategies", lambda m, k, retired=False: strats if retired else [])
     monkeypatch.setattr(scan, "_pump_flags", lambda *a: {})
     plan = {"entry": 100.0, "stop": 99.0, "targets": [103.0], "atr_pct": 1.0}
-    monkeypatch.setattr(scan, "evaluate", lambda spec, d, sides: [
+    monkeypatch.setattr(scan, "evaluate", lambda spec, d, sides, min_share=0.7: [
         {"side": "long", "fired": True, "share": 1.0, "met": 5, "total": 5, "missing": [], "plan": plan}])
     monkeypatch.setattr(scan, "hold_text", lambda *a: None)
     seen: dict[str, set[float]] = {}
@@ -532,7 +604,8 @@ def test_idx_intraday_setups_get_the_daily_pump_flag(monkeypatch):
     from edgewise.brief import build, picks
     days = pd.date_range("2026-08-01", periods=90, freq="D")
     ctx = SimpleNamespace(dates=days, names={}, last_date=lambda: days[-1], row=lambda d: 89,
-                          f={"value20": pd.DataFrame({t: np.full(90, 1e12) for t in ("PUMP", "CALM", "GONE")}, index=days)})
+                          f={"value20": pd.DataFrame({t: np.full(90, 1e12) for t in ("PUMP", "CALM", "GONE")}, index=days)},
+                          p={"raw_volume": pd.DataFrame({t: np.full(90, 1e6) for t in ("PUMP", "CALM", "GONE")}, index=days)})
     monkeypatch.setattr(build.Context, "load", classmethod(lambda cls: ctx))
     monkeypatch.setattr(picks, "_frame", lambda c, i, t, tf: _path(1.5 if t == "PUMP" else 0.02, 90, "1D"))
 
@@ -553,3 +626,110 @@ def test_the_watch_only_evidence_is_about_the_strategies_of_its_own_kind():
     assert set(scan.WATCH_EVIDENCE) == set(scan.KINDS)
     assert "Capitulation Reversal" not in scan.WATCH_EVIDENCE["swing"]
     assert "Crash Rebound" in scan.WATCH_EVIDENCE["swing"]
+
+
+def test_crypto_runs_the_best_retired_strategies_beside_a_live_one_watch_only(monkeypatch, tmp_path):
+    # Rassam, 2026-12-13: the screener came back empty because each crypto kind's only live strategy is an event rule;
+    # the retired ones (D or better) now always run beside it, and only their rows are watch only
+    _retired_only(monkeypatch, tmp_path, {"old": ("C", 60.0), "bad": ("F", 90.0)})
+    from edgewise.screener import hunt
+    (tmp_path / "strategies/live.yaml").write_text(
+        "name: live\nmarket: crypto\nsymbols: [BINANCE:BTCUSDT]\ntimeframe: 1h\nkind: intraday\nstatus: backtesting\n"
+        "long: {rules: ['close > open']}\nexit: {stop: {type: percent, value: 2}, target: {type: rr, value: 2}}\n")
+    old = hunt.strategies_for("crypto", [], True)
+    live = [{"spec": "strategies/live.yaml", "name": "live", "tf": "1h", "grade_info": {"grade": "B", "score": 70.0}}]
+    monkeypatch.setattr(hunt, "strategies_for", lambda market, grades, retired=False: old if retired else live)
+    rng = np.random.default_rng(1)
+    close = 100 + np.cumsum(rng.normal(0, 1, 300))
+    idx = pd.date_range("2026-01-01", periods=300, freq="1h", tz="UTC")
+    df = pd.DataFrame({"open": close, "high": close + 1, "low": close - 1, "close": close, "volume": 1e6}, index=idx)
+    uni = [{"symbol": "BYBIT:AAAUSDT.P", "name": "AAAUSDT", "value": 1e9, "venues": ["bybit"]}]
+    monkeypatch.setattr(scan, "_universe", lambda m, k, v, tfs, *a: (uni, {(uni[0]["symbol"], tf): df.copy() for tf in tfs}, "x"))
+    monkeypatch.setattr(scan, "_pump_flags", lambda *a: {})
+    plan = {"entry": 100.0, "stop": 99.0, "targets": [103.0], "atr_pct": 1.0}
+    monkeypatch.setattr(scan, "evaluate", lambda spec, d, sides, min_share=0.7: [
+        {"side": "long", "fired": True, "share": 1.0, "met": 5, "total": 5, "missing": [], "plan": plan}])
+    out = scan.scan("crypto", "intraday")
+    assert not out["watch_only"] and [(s["name"], s["watch"]) for s in out["strategies"]] == [("live", False), ("old", True)]
+    by = {r["strategy"]: r for r in out["rows"]}
+    assert set(by) == {"live", "old"} and not by["live"]["watch_only"] and by["old"]["watch_only"]
+    assert by["old"]["grade"] in "DF" and "retired strategy runs beside the live ones" in out["note"]
+
+
+def test_crypto_lists_at_60_percent_and_an_event_rule_only_when_it_fires(monkeypatch, tmp_path):
+    # Rassam, 2026-12-13: "60%, event rules excluded"; IDX and US keep 70%
+    _retired_only(monkeypatch, tmp_path, {"old": ("F", 40.0), "older-v2": ("F", 20.0), "older": ("F", 30.0)})
+    from edgewise.screener import hunt
+    retired = scan.strategies("crypto", "intraday", retired=True)
+    assert [(s["name"], s["grade"]) for s in retired] == [("old", "F"), ("older", "F")]  # none D or better: the best of the rest
+    (tmp_path / "strategies/event.yaml").write_text(
+        "name: event\nmarket: crypto\nsymbols: [BINANCE:BTCUSDT]\ntimeframe: 1h\nkind: intraday\nstatus: backtesting\n"
+        "long: {rules: ['close > open']}\nexit: {stop: {type: percent, value: 2}, target: {type: rr, value: 2}}\n")
+    old = hunt.strategies_for("crypto", [], True)
+    live = [{"spec": "strategies/event.yaml", "name": "event", "tf": "1h", "grade_info": {"grade": "B", "score": 70.0}}]
+    monkeypatch.setattr(hunt, "strategies_for", lambda market, grades, retired=False: old if retired else live)
+    monkeypatch.setattr(scan, "EVENT_RULES", {"strategies/event.yaml"})
+    idx = pd.date_range("2026-01-01", periods=300, freq="1h", tz="UTC")
+    close = 100 + np.cumsum(np.random.default_rng(1).normal(0, 1, 300))
+    df = pd.DataFrame({"open": close, "high": close + 1, "low": close - 1, "close": close, "volume": 1e6}, index=idx)
+    uni = [{"symbol": "BYBIT:AAAUSDT.P", "name": "AAAUSDT", "value": 1e9, "venues": ["bybit"]}]
+    monkeypatch.setattr(scan, "_universe", lambda m, k, v, tfs, *a: (uni, {(uni[0]["symbol"], tf): df.copy() for tf in tfs}, "x"))
+    monkeypatch.setattr(scan, "_pump_flags", lambda *a: {})
+    plan = {"entry": 100.0, "stop": 99.0, "targets": [103.0], "atr_pct": 1.0}
+    bars = []
+    monkeypatch.setattr(scan, "evaluate", lambda spec, d, sides, min_share=0.7: bars.append(min_share) or [
+        {"side": "long", "fired": False, "share": 0.6, "met": 3, "total": 5, "missing": ["a", "b"], "plan": plan}])
+    out = scan.scan("crypto", "intraday")
+    assert set(bars) == {0.6} and out["min_share"] == 0.6
+    assert [r["strategy"] for r in out["rows"]] == ["old", "older"] and all(r["watch_only"] for r in out["rows"])
+    assert [r["strategy_grade"] for r in out["rows"]] == ["F", "F"]  # an F strategy stays F, labelled
+
+
+def test_a_long_whose_stop_would_sit_at_or_under_zero_is_not_listed(tmp_path):
+    # D-194: POWERUSDT was listed with a stop of -0.0143; a stop distance as big as the price is no stop
+    p = tmp_path / "s.yaml"
+    p.write_text(YAML.replace("stop: {type: atr, length: 14, mult: 1.0}", "stop: {type: percent, value: 120}"))
+    assert scan.evaluate(load_spec(p), _bars(), ("long",)) == []
+    p.write_text(YAML.replace("stop: {type: atr, length: 14, mult: 1.0}", "stop: {type: percent, value: 60}"))
+    assert [c["side"] for c in scan.evaluate(load_spec(p), _bars(), ("long",))] == ["long"]
+
+
+def test_the_crypto_listing_leaves_out_stablecoins_gold_and_ratio_contracts(monkeypatch):
+    from edgewise.screener import crypto
+
+    class Api:
+        def tickers(self):
+            return {s: {"last": 1.0, "vol_1d": 1e6} for s in ("BTCUSDT", "ETHUSDT", "ETHBTCUSDT", "USDEUSDT", "PAXGUSDT", "JUPUSDT")}
+
+        def perps(self):
+            return list(self.tickers())
+    monkeypatch.setattr(crypto, "_apis", {"binance": Api(), "bybit": Api()})
+    rows, counts, _errors = crypto.listing("all")
+    assert sorted(r["ticker"] for r in rows) == ["BTCUSDT", "ETHUSDT", "JUPUSDT"] and counts == {"binance": 3, "bybit": 3}
+
+
+def test_a_crypto_stop_wider_than_any_its_backtest_took_is_not_listed(monkeypatch, tmp_path):
+    # D-194: Donchian near misses came with 56-93% stops; its 224 backtest trades never had one wider than 47.5%
+    _retired_only(monkeypatch, tmp_path, {})
+    from edgewise.backtest import batch
+    from edgewise.screener import hunt
+    (tmp_path / "strategies/live.yaml").write_text(
+        "name: live\nmarket: crypto\nsymbols: [BINANCE:BTCUSDT]\ntimeframe: 1h\nkind: intraday\nstatus: backtesting\n"
+        "long: {rules: ['close > open']}\nshort: {rules: ['close < open']}\n"
+        "exit: {stop: {type: percent, value: 2}, target: {type: rr, value: 2}}\n")
+    live = [{"spec": "strategies/live.yaml", "name": "live", "tf": "1h",
+             "grade_info": {"grade": "B", "score": 70.0, "results": [{"id": "a" * 12}]}}]
+    monkeypatch.setattr(hunt, "strategies_for", lambda market, grades, retired=False: [] if retired else live)
+    monkeypatch.setattr(batch, "get_trades", lambda job: {"trades": [{"entry": 100.0, "stop": 90.0}, {"entry": 50.0, "stop": 48.0}]})
+    idx = pd.date_range("2026-01-01", periods=300, freq="1h", tz="UTC")
+    close = 100 + np.cumsum(np.random.default_rng(1).normal(0, 1, 300))
+    df = pd.DataFrame({"open": close, "high": close + 1, "low": close - 1, "close": close, "volume": 1e6}, index=idx)
+    uni = [{"symbol": "BYBIT:AAAUSDT.P", "name": "AAAUSDT", "value": 1e9, "venues": ["bybit"]}]
+    monkeypatch.setattr(scan, "_universe", lambda m, k, v, tfs, *a: (uni, {(uni[0]["symbol"], tf): df.copy() for tf in tfs}, "x"))
+    monkeypatch.setattr(scan, "_pump_flags", lambda *a: {})
+    near, far = ({"entry": 100.0, "stop": s, "targets": [100 + 3 * (100 - s)], "atr_pct": 1.0} for s in (90.0, 89.0))
+    monkeypatch.setattr(scan, "evaluate", lambda spec, d, sides, min_share=0.7: [
+        {"side": "long", "fired": True, "share": 1.0, "met": 1, "total": 1, "missing": [], "plan": near},
+        {"side": "long", "fired": True, "share": 1.0, "met": 1, "total": 1, "missing": [], "plan": far}])
+    rows = scan.scan("crypto", "intraday")["rows"]
+    assert [r["plan"]["stop"] for r in rows] == [90.0]  # a 10% stop was tested; 11% never was

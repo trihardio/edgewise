@@ -1,0 +1,3 @@
+V36 ('IC', 0.3, 0.1, 7, 'F2', 'hold') -> PASS; no_best10wk=0.0150; episodes positive 0.83; failed: 
+V21 ('IC', 0.2, 0.05, 7, 'F2', 'hold') -> FAIL; no_best10wk=-0.0042; episodes positive 0.83; failed: V 2x costs>0, V no best 10 weeks>0
+V22 ('IC', 0.2, 0.05, 28, 'F2', 'hold') -> FAIL; no_best10wk=0.0000; episodes positive 0.80; failed: V each coin>0

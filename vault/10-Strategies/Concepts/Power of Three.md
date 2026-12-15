@@ -6,7 +6,7 @@ aliases: ['AMD', 'PO3', 'Accumulation Manipulation Distribution', 'Judas Swing']
 detector: none (measurement in scripts/concept_figures.py:amd)
 tags: [concept, ict]
 source: claude
-updated: 2026-11-24
+updated: 2026-12-13
 ---
 # Power of Three (AMD)
 
@@ -63,3 +63,5 @@ OHLCV (1h or finer), New York time.
 
 ## Used by
 - [[ICT Silver Bullet]] and [[ICT Sweep CISD POI]] use the sweep-then-shift idea it describes.
+- [[LIT AMD Inducement]] (2026-12-13): the LIT reading of AMD (inducement re-sweep in the distribution leg), tested
+  on NQ, forex and crypto 1m; no version passes ([[2026-12-13 LIT AMD research]]).

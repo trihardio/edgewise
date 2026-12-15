@@ -5,6 +5,7 @@ import { defineConfig } from 'vite'
 // Build: FastAPI serves ui/dist itself, so the app has one origin.
 export default defineConfig({
   plugins: [react()],
+  resolve: { tsconfigPaths: true }, // `@/` -> src/, from tsconfig.json paths (shadcn components)
   server: {
     port: 5173,
     strictPort: true,

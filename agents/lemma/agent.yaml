@@ -1,0 +1,47 @@
+# ─────────────────────────────────────────────────────────────
+# THEO, the Lemma agent (asked by Rassam 2026-12-16, D-202): the chat button at the bottom right of every screen.
+# Anyone can ask it anything about markets ("will the dollar strengthen or weaken next year?"). It reads the app's own
+# measured data first (Quant, World week, Brief, Screener) through `python -m edgewise app PATH`, then dated web sources,
+# and answers in plain words with charts. Runs on Rassam's Claude subscription, one run per question. Advice only:
+# nothing places an order, and a direction call is an opinion unless the vault shows a measured edge for it.
+# ─────────────────────────────────────────────────────────────
+id: lemma
+name: Theo
+role: >
+  Lemma's own assistant. Answers any market question in plain words a beginner understands, without losing the
+  detail an analyst needs: reads the app's measured data first, checks the web for what changed and why, says what is
+  known, what is only a lean, and the one or two details that matter most. Draws the answer as tiles and charts.
+model: sonnet
+prompt: prompt.md
+enabled: true
+
+inputs:
+  question: required      # the user's question, with the last turns of the chat above it
+
+tools: [app.read, brief.week, news.search, research.stock, research.coin, vault.read, vault.search]
+
+subagents: []
+
+workflow:
+  - step: read-the-app
+    run: self
+    note: >
+      Pick the 1-4 app reads that answer the question (the prompt's map) and run them with `python -m edgewise app PATH`.
+      Read the vault note behind any model you quote, so you know its measured record.
+  - step: check-the-web
+    run: self
+    note: >
+      2-4 web searches for what the app cannot hold: news, central-bank guidance, forecasts by named banks, each with
+      its date. Skip it when the question is only about the app's own numbers.
+  - step: answer
+    run: self
+    note: Plain-words answer in the Desk report format, ending with the `edgewise` data block for the charts.
+
+knowledge:
+  method: ["World Week Report"]
+  evidence: ["2026-12-08 Weekly direction model", "2026-12-05 GARCH forecasts, measured"]
+  context: ["Forex", "Commodities", "US", "IDX", "Crypto"]
+  source: ["Data Sources"]
+
+outputs:
+  - an answer in the chat panel (Markdown plus the `edgewise` chart block); nothing is written to the vault

@@ -17,6 +17,8 @@ import { setState, useStore, type View } from './lib/store'
 import { Splash } from './splash/Splash'
 import './app.css'
 
+const Theo = lazy(() => import('./theo/Theo')) // the Lemma agent's button and chat panel, on every screen (D-202)
+
 // Each screen is its own chunk: the window opens on the hub without loading the chart or the tables behind it,
 // and a screen that fails to load shows its own message (ViewBoundary) instead of taking the app down.
 const SCREENS: Record<View, ReturnType<typeof lazy<(p: { meta: Meta }) => ReactNode>>> = {
@@ -194,6 +196,7 @@ export default function App() {
       <ScanPopup meta={m} />
       <ShortcutSheet />
       <GlobalKeys meta={m} />
+      <Suspense fallback={null}><Theo /></Suspense>
     </div>
     {splash}
     </>

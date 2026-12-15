@@ -49,7 +49,7 @@ workflow:
 # vault notes this bot reads before it answers, by use (method | context | sizing | evidence | source);
 # the notes of its tools' `notes:` are added on top. Checked by make map.
 knowledge:
-  evidence: ["Market Theories", "Strategy Grades", "Market Breadth", "2026-11-26 Why known setups fail on IDX", "2026-11-26 Stop on close and scale-in on IDX", "2026-11-26 Four new IDX ideas, event study", "2026-11-27 Time-series tests on IDX", "2026-11-27 Quant anomalies on IDX", "2026-11-28 Why the IDX strategies gave no picks", "2026-11-28 Crypto strategy lab", "2026-12-05 Quant concepts round 9"]
+  evidence: ["Market Theories", "Strategy Grades", "Market Breadth", "2026-11-26 Why known setups fail on IDX", "2026-11-26 Stop on close and scale-in on IDX", "2026-11-26 Four new IDX ideas, event study", "2026-11-27 Time-series tests on IDX", "2026-11-27 Quant anomalies on IDX", "2026-11-28 Why the IDX strategies gave no picks", "2026-11-28 Crypto strategy lab", "2026-12-05 Quant concepts round 9", "2026-12-13 LIT AMD research"]
   method: ["Quant", "Time-Series Tests for Trading", "Deflated Sharpe Ratio and Backtest Overfitting", "Triple Barrier and Meta-Labeling", "Fundamental Law of Active Management", "Regime Switching Models"]
   context: ["Scale-In and Stop on Close", "Sector Contribution"]
 

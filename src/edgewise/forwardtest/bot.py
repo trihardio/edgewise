@@ -764,7 +764,10 @@ def tick(now: float | None = None, ask: Callable[..., dict[str, Any]] | None = N
 # ── for the Screener panel and the chart's Paper panel ───────
 def status(market: str = "crypto") -> dict[str, Any]:
     """Play or pause, the current step, the market bot's open trades and its latest checks."""
-    from edgewise.forwardtest import options  # here, not at the top: options imports this module
+    from edgewise.forwardtest import (  # here, not at the top: both import this module
+        lit_nq,
+        options,
+    )
 
     s, st, cfg = settings(market), _read("state.json", {}, market), config_for(market)
     cyc = st.get("cycle")
@@ -790,11 +793,15 @@ def status(market: str = "crypto") -> dict[str, Any]:
         "open": {"positions": len(pos), "orders": len(orders),
                  "risk_pct": round(100 * total / (equity["start"] + equity["realized"]), 2)},
         "runs": st.get("runs") or [],
-        "options": options.status() if market == "crypto" else None}  # V36 condor on paper, D-188
+        "options": options.status() if market == "crypto" else None,  # V36 condor on paper, D-188
+        "lit_nq": lit_nq.status() if market == "crypto" else None}  # LIT NQ on paper, D-198 (runs under crypto Play)
 
 
 def _loop() -> None:
-    from edgewise.forwardtest import options  # here, not at the top: options imports this module
+    from edgewise.forwardtest import (  # here, not at the top: both import this module
+        lit_nq,
+        options,
+    )
 
     while True:
         for market in MARKETS:
@@ -806,6 +813,10 @@ def _loop() -> None:
             options.tick()  # V36 on paper (D-188): it checks Play and the lid itself, and never raises on a failed call
         except Exception:
             log.exception("options paper job failed")
+        try:
+            lit_nq.tick()  # LIT NQ on paper (D-198): the same guards, one LSE read at most per call
+        except Exception:
+            log.exception("LIT NQ paper job failed")
         time.sleep(TICK)
 
 

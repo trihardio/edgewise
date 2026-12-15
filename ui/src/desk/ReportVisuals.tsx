@@ -383,10 +383,10 @@ export function ValuationChart({ v }: { v: Valuation }) {
   const f = (x: number) => fmtValue(x)
   const tipItem = tip ? v.items[tip.i] : null
   return (
-    <section className="rep-card" aria-label="Valuation">
+    <section className="rep-card" aria-label={v.title ?? 'Valuation'}>
       <header className="rep-card-head">
-        <h3>Valuation</h3>
-        <Segmented options={['Chart', 'Table'] as const} value={view} onChange={setView} label="Valuation: chart or table" />
+        <h3>{v.title ?? 'Valuation'}</h3>
+        <Segmented options={['Chart', 'Table'] as const} value={view} onChange={setView} label={`${v.title ?? 'Valuation'}: chart or table`} />
       </header>
       <p className="rep-legend">
         <span className="rep-ref-key rep-price-key" aria-hidden="true" />Price {f(v.price)}

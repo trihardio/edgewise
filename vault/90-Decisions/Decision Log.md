@@ -5440,3 +5440,199 @@ strategy from the knowledge gained". Five workstreams (3 Opus, 2 Sonnet), brief 
 - **No Rp 5 bn liquidity floor in the IDX YAMLs:** it would undo D-193's every-stock universe; the tested book is
   Rp 5 bn, and the thinner names' fills are the least believable.
 - **`regime("idx")` NaN after a closure of 6+ days left as is:** a gated hourly rule skips about 2 sessions a year.
+
+## D-197 · LIT AMD inducement tested on NQ, forex and crypto: nothing passes; calls taken while Rassam slept (2026-12-13)
+**accepted** · 2026-12-13 · Claude, in sleep mode. Rassam asked for the LIT AMD strategy in restnnn's TikTok video to be
+understood, built, improved, and backtested on NQ, crypto (majors, alts, memecoins) and forex, then said "im going to
+sleep".
+- **Result** ([[2026-12-13 LIT AMD research]], [[2026-12-13 LIT AMD Inducement NQ FX crypto 1m]], [[LIT AMD Inducement]]):
+  - All 30 literal versions lose on design data. Before costs they make about 0R.
+  - One NQ version (E2 F-BOS in the NY AM window, POI, break-even at +1R, costs ≤10% of risk) made +0.164R on
+    2023-26 validation: 75 trades, PF 1.35, 4 of 4 years positive, both controls beaten.
+  - It fails the D-188 paper-route rule on 2 of 13 items: design bootstrap 5th percentile −0.133R, and −0.147R
+    without its best 10 days.
+  - Forex, BTC/ETH, alts and memecoins fail on design.
+- **Calls (recommended option each; undo by asking):**
+  1. **Transcribed the video locally** (WhisperX), not through a cloud backend.
+     - Undo: rerun the watch skill with `--whisper groq`.
+  2. **Kept the house costs:** memecoins 100 bps a side, forex 1 bp a fill (`markets.yaml` placeholders), NQ 1 tick +
+     $2.25 a side (placeholder broker figure).
+     - Undo: name your broker's costs and the harness reruns them (`scripts/research/lit_amd/lib.py`).
+  3. **NQ stack not put on paper**, because it failed its preregistered rule.
+     - Undo: say "put LIT NQ on paper". That needs an `inducement_*` DSL function with a causality test, a live NQ 1m
+       feed and an NQ account in the forward bot.
+  4. **No strategy YAML and no DSL change.** The status stays `backtesting` for NQ, and the forex and crypto versions
+     are rejected in the strategy note.
+  5. **Used 12.5M rows of LSE Data's free daily quota** to fetch NQ, ES and four forex pairs at 1m for 2017-2026 (now
+     cached, git-ignored). The app's LSE reads fell back to Yahoo until 00:00 UTC.
+  6. **One Opus reviewer subagent** (read-only) before the validation read. Its eight fixes are in
+     `scripts/research/lit_amd/DEVIATIONS.md` D2. BTC/ETH used 17 versions against a cap of 16 (D3).
+
+## D-198 · LIT NQ goes on paper as an unpassed forward test, judged each evening from LSE Data (2026-12-13)
+**accepted** · 2026-12-13 · Rassam's ask ("put LIT NQ on paper"), undoing D-197 call 3.
+- **What runs:** the NQ stack of [[LIT AMD Inducement]] exactly as round 3 tested it. It is the E2 F-BOS entry with
+  the sweep in 08:30-11:00 New York, plus a POI, break-even at +1R, costs at most 10% of the risk, and 1 tick + $2.25 a
+  side. Every signal is taken at `config/risk.yaml → paper_route` (0.25% of the commodity paper account). It stops at
+  −5R total or after 30 trades averaging below 0R. Promotion is due at 30+ trades averaging +0.15R or better (flagged,
+  never automatic).
+- **Built:**
+  - `src/edgewise/forwardtest/lit_nq.py` copies the research rule unchanged (`scripts/research/lit_amd/` rules,
+    levers, sim).
+  - It judges each New York session once, from 00:30 UTC the next day, on LSE Data `futures/NASDAQ100` 1m bars. The
+    bars run from 12:00 New York of the weekday before to 12:00 of the weekday after.
+  - Ledger: `data/portfolio/forward-bot/lit_nq.json`, under the bot's lock.
+  - It is called from the bot loop beside V36 and runs only while the crypto bot plays and the lid is open.
+  - API: `GET /api/forward-bot` → `lit_nq`. No UI panel, as V36 has none.
+  - First session: Monday 2026-12-14.
+- **How this differs from what D-197 said it would need, and why:**
+  1. **No DSL function or strategy YAML.** The Screener scan runs every 30-60 minutes and the paper broker fills a
+     market order at the bar after it is placed. On a rule whose median hold is 12 minutes, that would trade late,
+     so it would not measure the tested rule. V36 (D-190) set the pattern: a paper module carrying the research code,
+     with tests that tie the two together.
+  2. **Not a live feed.** Yahoo `NQ=F` 1m, the only free live source, was measured against LSE on 2026-12-07..11:
+     - 36% of bars equal to the tick, 77% within one tick, up to 26 points apart;
+     - 72 of 82 events and 19 of 20-21 entry signals shared.
+     LSE is the backtest's own source. Its candles read returned the research download exactly (1,680 of 1,680 bars).
+     It keeps ten years, so a session missed while the app is shut is read later and the record has no holes.
+     The cost: LSE stores a day only after it ends, so trades appear the evening after, never live.
+  3. **No new account.** Sizing reads the commodity paper account (100,000 USD), as V36 reads the crypto one. P&L is
+     R × the risk in dollars (fractional contracts, like the research demo account). The broker ledger is not touched.
+- **Checked:**
+  - Day by day over 2017-2026 on the cached LSE bars, the module gave round 3's trades exactly: design 74 of 74,
+    validation 75 of 75, largest R difference 0.0 (mean +0.1108R and +0.1643R).
+  - 37 tests in `tests/test_lit_nq.py`:
+    - each stage against the research code on synthetic bars;
+    - every exit type, both sides;
+    - one session at a time against the full-history run;
+    - a cut at each decision bar gives the same signal;
+    - the job's timing, retries, the kill rule mid-day, the API block, and the live files untouched.
+  - Three deliberate mistakes each fail them: a 1.4 ATR leg, a touch-only target, no exit at the halt.
+  - The real path, run in a throwaway folder from 2026-12-07: five full sessions (1,380 bars each) read from LSE,
+    no New York-window signal. The research code finds none that week either.
+- **Against it:** it failed 2 of 13 paper-route items (D-197): −0.147R without its best 10 days, design bootstrap 5th
+  percentile −0.133R. About 19 trades a year, so 30 trades take about 1.5 years. CPI/NFP/FOMC days scored −0.60R a
+  trade in validation and are not filtered (no filter was chosen after the look).
+- **Undo:** delete `forwardtest/lit_nq.py`, its two calls in `bot.py` and `tests/test_lit_nq.py`.
+
+## D-199 · React Bits registry and the shadcn MCP server for the UI (2026-12-13)
+**accepted** · 2026-12-13 · Rassam's ask: add the React Bits registry to `components.json`, then run
+`npx shadcn@latest mcp init --client claude`.
+- **Built:**
+  - `ui/components.json` (new; the UI had none). It holds `registries → @react-bits: https://reactbits.dev/r/{name}.json`.
+    The other fields are required by the shadcn schema and set to match the app: Vite (`rsc: false`), TSX, lucide
+    icons. The app has no Tailwind and no `@/` import alias, so `tailwind.css` points at `src/app.css` and the `@/…`
+    aliases do not resolve yet.
+  - `shadcn ^4.24.1` as a devDependency in `ui/`, which `mcp init` installs. The lockfile gained 220 packages; no
+    existing version changed and none was removed.
+  - `.mcp.json` at the repo root runs `sh -c "cd ui && exec npx shadcn@latest mcp"`. `mcp init` wrote `ui/.mcp.json`,
+    but Claude Code reads the root file. The server's tools read `components.json` from `process.cwd()` (its `-c`
+    flag only loads env files), so it has to start inside `ui/`.
+- **Checked:**
+  - SkillSpector 2.13.7 `--no-llm` on shadcn 4.24.1: 100/100 CRITICAL with 3 highs, each intended behaviour on reading.
+    `.env.local` is written only when an added item declares env vars; `add` writes project files; the Codex text is
+    printed setup help for `~/.codex/config.toml`, not a read. No install scripts. Hosts in the code: ui.shadcn.com,
+    github.com, opencode.ai.
+  - The server, started from the repo root as Claude Code starts it, lists `@shadcn` and `@react-bits` and finds
+    React Bits items. 7 tools, 4,492 characters of definitions (about 1.1k tokens, deferred until used).
+  - `shadcn search @react-bits` returns 1,294 items. All 68 folders under React Bits' `src/content/Backgrounds` are in
+    it, each in 4 variants (JS or TS, CSS or Tailwind).
+- **Against it:** without Tailwind only the `-CSS` variants fit. `shadcn add` writes imports with the `@/` alias, which
+  needs `paths` in `ui/tsconfig.json` and `resolve.alias` in `vite.config.ts` before the first add.
+  `npx shadcn@latest` fetches the newest CLI at each start, unpinned. The look stays Rassam's (D-007, D-134): nothing
+  was added to a screen.
+- **Undo:** delete `ui/components.json` and `.mcp.json`, then `npm uninstall shadcn` in `ui/`.
+
+## D-200 · Graphify MCP connected: a hosted code graph of the GitHub repos, for interactive sessions only (2026-12-13)
+**accepted** · 2026-12-13 · Rassam's ask: "Set up Graphify for me", then (same day) "from now on, all current and future
+windows read obsidian vault and graphify to better help understand and achieve its goal".
+- **Built:**
+  - `claude mcp add --transport http --scope user graphify https://api.graphify.com/mcp` (in `~/.claude.json`, all
+    projects). Rassam signed in with OAuth in a terminal session and installed the Graphify GitHub app on trihardio.
+  - `setup_status`: workspace `trihardio-s-workspace` ready; `trihardio/edgewise` and `trihardio/lectern` indexed,
+    `trihardio/flow` indexing.
+  - The rule to read the vault and Graphify went into `~/.claude/CLAUDE.md` (every project) and this repo's `CLAUDE.md`
+    (Read first, step 5), and was sent to the open tabs.
+- **Checked:**
+  - Before sign-in: the endpoint answers 401 with OAuth metadata (PKCE S256, scopes `graphify:query`, `openid`,
+    `offline_access`, endpoints on api.graphify.com). A hosted server has no source for SkillSpector to scan, so the
+    check was the OAuth setup plus a read of its tool descriptions as data.
+  - Edgewise graph: 17,055 nodes, 43,032 edges at commit `1dec381`, equal to local `HEAD` that day.
+    `graphify_find("max_picks")` returned `src/edgewise/forwardtest/bot.py` L455, as on disk.
+  - Always-on cost: the server instructions, 2,561 characters (about 640 tokens) in every session; the 24 tools are
+    deferred, names only, until used.
+  - `graphify_help` failed twice ("output schema but did not return structured content"); the resource
+    `graphify://docs/repositories` works, `graphify://docs/plan` does not exist, so the plan's limits are unknown.
+- **Against it:** Graphify reads and stores a graph of the private edgewise repo on its servers (strategy rules, research scripts,
+  vault notes, agent prompts). The GitHub app grant covers the repos chosen at install; indexing covers only repos
+  enabled in app.graphify.com. It sees only pushed code, so uncommitted work is missing until "release"; answers
+  carry `commitSha`, and files changed since that commit must be read from disk. `remember`, `save_wiki_page` and
+  `run_repository_starter_task` write to Graphify: call them only on Rassam's ask. Bot runs never load it
+  (`--strict-mcp-config`, see SECURITY.md).
+- **Undo:** `claude mcp remove graphify -s user`, then uninstall the app in GitHub → Settings → Applications.
+
+## D-201 · Aurora background on the hub (2026-12-13)
+**accepted** · 2026-12-13 · Rassam's ask: "add the Aurora background to the hub".
+- **Built:**
+  - `ui/src/components/Aurora.tsx` and `Aurora.css`, added with `npx shadcn@latest add @react-bits/Aurora-TS-CSS`
+    from the registry set up in D-199. The files are byte for byte the registry's. It is WebGL2 with no npm package,
+    and its own code pauses when the hub is off screen, when the tab is hidden, and under reduced motion.
+  - The hub (`HubView.tsx`, `hub.css`) draws it as a full-size layer under the map, with React Bits' default colours,
+    speed and intro. The layer takes no pointer (the component reads the cursor from window events), so the map
+    keeps its drag and zoom.
+  - The `@/` alias that D-199 left open: `paths` in `ui/tsconfig.json`, read by Vite with `resolve.tsconfigPaths`.
+    Without it, `shadcn add` wrote to a literal `@/components/` folder (seen in a dry run).
+- **Checked:** `tsc` clean and 254 of 254 UI tests pass. The `ui/dist` rebuild is served on :8000. In a 1440×900
+  browser the aurora shows behind the map with no console errors, and the map canvas is the top element at three
+  points.
+- **Against it:** the hub was neutral black (D-134), and the default purple and green aurora now sits behind the
+  title and the map labels. The grey subtitle is harder to read over its bright band. Colours are one prop
+  (`colorStops`, plus `opacity`, `brightness`, `amplitude`) for Rassam to set.
+- **Undo:** remove the `hub-aurora` line in `HubView.tsx` and its rule in `hub.css`, then delete the two Aurora files.
+
+## D-202 · Theo, the Lemma agent: a chat button on every screen (2026-12-16)
+**accepted** · 2026-12-16 · Rassam's ask: a "lemma agent" with a name, always at the bottom right, that answers anything
+("is the US dollar going to strengthen or weaken in the next year?"), pulls the app's data (Quant tab, dollar and gold),
+shows graphics, reads the internet, runs on the Claude subscription, and is "super smart" but understandable by anyone.
+- **Name:** Theo (a lemma is the step that proves a theorem). Claude's pick; one constant `NAME` in `ui/src/theo/Theo.tsx`
+  and `name:` in `agents/lemma/agent.yaml`.
+- **Built:**
+  - Bot `agents/lemma/` (id `lemma`, Sonnet, no subagents: one fast run per question). Its prompt maps questions to app
+    reads, then 2-4 dated web searches, then a plain-words answer in the Desk report format. For a year or longer it
+    gives the measured volatility range (price × e^(±σ√T), σ = GARCH long-run vol) and the drivers, and never presents
+    a lean as a forecast. It quotes the vault's record: direction models have no measured edge (D-176, D-168).
+  - Tool `app.read` = `python -m edgewise app PATH` (`src/edgewise/core/app_read.py`): GET only, paths under /api/ on
+    the local API, `/api/bots` and `/api/agents` refused (a bot must not start a bot), answers cut at 30k characters.
+    Every AI call behind the API is a POST, so a GET read cannot spend credits.
+  - UI `ui/src/theo/` (lazy chunk, mounted in `App.tsx` under every screen): a pill button above the movers tape, and a
+    chat panel with examples, live step line, Stop, new chat, and a wide toggle. Answers draw with the Desk's
+    `AnswerView` (tiles, weekly price chart with levels, ranges, cases, timeline, then text). The last 3 answers (1,200
+    characters each) go with a new question, so a follow-up like "and gold?" works. The chat lasts until the window
+    reloads.
+  - The `valuation` block takes an optional `title` ("Gold: 1-year range"), in `answer.ts`, `ReportVisuals.tsx` and
+    `agents/_desk/report.md`.
+  - `tests/test_registry.py` lets a bot have no subagents when every workflow step is `run: self`.
+- **Exception to usage-light (no AI at runtime):** each question is one Sonnet run on Rassam's subscription, started
+  only by his click. Nothing runs in the background.
+- **Checked:** `tests/test_app_read.py` (9) and the registry test pass. Full suite: 2071 pass before the test fix,
+  and the one failure was that test. UI: `tsc` is clean, 254 of 254 UI tests pass, `ui/dist` is rebuilt and served on
+  :8000, and `make check` shows 0 errors. In the browser the button opens the panel with no console errors. Live
+  `app` reads were tried on `/api/quant/range?asset=GC` and `/api/quant/models?asset=DXY`. Candles load for TVC:DXY,
+  COMEX:GC1!, FX:EURUSD and FX:USDIDR.
+- **First live run (2026-12-16, Rassam's go):** "Will the US dollar strengthen or weaken over the next year?" took
+  about 70 s. Verdict NO EDGE: a low-confidence lean, firmer in H1 2027 and weaker by year-end. It drew 4 tiles, the
+  DXY weekly chart with levels, the bull and bear case, a "Dollar index: 1-year range" card and 2 catalysts. Its maths
+  check out: 104.63 × e^(±0.0771) = 96.9 to 113.0. Its long-run volatility (7.71%) matches Quant → Models.
+  Faults found and fixed:
+  1. It priced the range off a 9 Dec web quote (104.63), not the app's last close (105.73), so the range sat 1% low.
+     The prompt now takes the last price from `/api/candles` only.
+  2. The macro (35k characters) and World week (145k) reads were cut before today's values. `app.read` now trims
+     long series to their newest 60 points (a ranked list keeps its first 60) and cuts at 40k. World week is read
+     from `python -m edgewise week` (14k of text).
+  3. It called a widening high-yield spread "credit loosening up". The prompt now says to read a gauge's direction
+     first.
+  Its current-volatility figure (5.77%) differs slightly from the app's next-day 5.74%. The second run (same day, about 2.5 min) confirms the fixes. It used
+  105.75 (the app's 15 Dec close) as the base. Its ranges were 97.9 to 114.2 at 1 year and 94.8 to 117.9 at 2 years
+  (σ√2), and the maths checks. It read the macro screen: the US minus euro rate gap of 1.63 points, a 2.79% real yield
+  and a priced Fed move of 0.55 points. It called the wider credit spread "stress". Verdict LEAN WEAKER (low
+  confidence), wrong above about 108 (its own judgement, not a tested level).
+- **Undo:** remove the `Theo` lines in `App.tsx`, then delete `ui/src/theo/` and `agents/lemma/`.

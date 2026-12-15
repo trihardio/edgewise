@@ -88,8 +88,8 @@ def main() -> None:
     OUT.mkdir(exist_ok=True)
     full = parts()
     res: dict = {"window": [str(START.date()), str((END - pd.Timedelta(days=1)).date())], "risk": RISK,
-                 "uncapped": {c: dict(zip(("total_pct", "maxdd_pct"), (round(100 * x, 1) for x in curve(full, c))))
-                              for c in ("r1", "r2")}}
+                 "uncapped": {c: {**dict(zip(("total_pct", "maxdd_pct"), (round(100 * x, 1) for x in curve(full, c)))),
+                                  "mc": bootstrap(full, c)} for c in ("r1", "r2")}}
     runs = [capped(full, s) for s in range(50)]
     tot = [curve(x, "r1")[0] for x in runs]
     med = int(np.argsort(tot)[len(tot) // 2])

@@ -83,6 +83,8 @@ Keys (all optional):
     words and the one number that carries it ("-Rp11.9B", "163.6x").
   - `valuation`: `{"price", "fair", "items": [{"label", "low", "high"}]}`: the last price, your fair value (optional)
     and up to 6 ranges (one per method or scenario), drawn against the price. Leave it out with no fair value work.
+    Optional `title` (up to 80 characters) replaces the card's "Valuation" heading, e.g. "Gold: 1-year range"
+    for a volatility range or outside forecasts (Theo, D-202).
   - `timeline`: up to 8 dated catalysts in date order, each `{"date", "label", "tone"}`. `date` is `YYYY-MM-DD`,
     `YYYY-MM` or a plain period ("Q1 2027"); `tone` is the likely effect on the price.
 

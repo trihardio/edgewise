@@ -2,9 +2,11 @@
 // shows one live number from its screen. Pointing at a tile, or at its marker over the map, lights the markets that
 // screen covers; a click opens it. The five markets sit where they trade and are lit while their session is open.
 // Drag turns the map, the wheel zooms it, a double-click puts it back. Drawn on a 2D canvas: no 3D library.
+// Behind the map runs the React Bits Aurora (components/Aurora.tsx, from the @react-bits registry; Rassam's ask, D-201).
 import { useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from 'react'
 import { api, useQuery, type Market, type Meta } from '../api'
 import { NAV } from '../components/AppMenu'
+import Aurora from '../components/Aurora'
 import { fmtNum, fmtSigned, marketOf, priceDecimals, tickerOf } from '../lib/format'
 import { sessions } from '../lib/sessions'
 import { setState, useStore, type View } from '../lib/store'
@@ -296,6 +298,7 @@ export default function HubView({ meta }: { meta: Meta }) {
 
   return (
     <div className="hub">
+      <div className="hub-aurora"><Aurora /></div>
       <Scene active={active} covers={covers} tz={meta.display_timezone} foot={foot} onPoint={setMark} onOpen={open} />
       <div className="page hub-page">
         <header className="hub-title">

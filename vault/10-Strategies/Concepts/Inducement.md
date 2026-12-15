@@ -6,7 +6,7 @@ aliases: ['IDM']
 detector: none (needs edgewise.ta.structure swing_high / swing_low at two fractal sizes)
 tags: [concept, smc]
 source: claude
-updated: 2026-11-24
+updated: 2026-12-13
 ---
 # Inducement (IDM)
 
@@ -47,3 +47,20 @@ OHLCV, any market.
 ## Used by
 - The typical SMC sequence in [[SMC]]: HTF POI → inducement swept → LTF CHoCH → entry.
 - Confluence item 3 in the trade planner ("Liquidity taken first (sweep / inducement)").
+
+## The LIT / AMD reading (restnnn, TikTok, 2026-12-10; added 2026-12-13)
+"LIT" traders (the video names Arctic, Mulani, Hunnyu, Walter and restnnn as its "LIT/AMD demigods") use inducement in
+the *distribution* leg, not before a POI: after an impulse leg, price re-accumulates and leaves "a high in the middle of
+the range"; the trade is the re-sweep of that high, taken in the leg's direction toward the "draw on liquidity" (the
+leg's low or an older low), with the stop above the protected high. "Inducement leads to another inducement": each
+sweep's target is the next minor extreme. Entries: a limit at the swept level, an "F-BOS" (structure break after the
+sweep) or an exhaustion candle; levels: the daily open, 1m/15m order blocks, hourly FVG, break-and-retest (MSNR)
+levels; SMT with ES ("divs hold accumulation"); CPI/FOMC days. Codified in [[LIT AMD Inducement]].
+
+## Measured (2026-12-13, [[2026-12-13 LIT AMD research]])
+The codified LIT inducement trade (5m structure, 1m entries; 1h/15m for alts and memes) was tested on NQ 2017-2026,
+four forex majors 2017-2026, BTC/ETH 2020-2026 and the point-in-time top-100 Binance perps 2020-2026. Before costs the
+literal rule makes about 0R or less in every market (design data, six versions each: NQ -0.11 to -0.02R, forex -0.09 to
++0.09R, BTC/ETH -0.02 to +0.07R, alts -0.08 to +0.01R, memecoins -0.17 to +0.05R); after costs every one of the 30
+literal versions loses on design data (NQ -0.17 to -0.30R; memecoins down to -3.7R). Sweeping a mid-range
+inducement does not, on its own, tell you the leg will continue.

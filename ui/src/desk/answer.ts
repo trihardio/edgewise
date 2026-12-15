@@ -17,7 +17,7 @@ export interface Grade { label: string; grade: string; tone?: Tone; note?: strin
 export interface CasePoint { point: string; value?: string }
 export interface Cases { bull: CasePoint[]; bear: CasePoint[] }
 export interface ValRange { label: string; low: number; high: number }
-export interface Valuation { price: number; fair?: number; items: ValRange[] }
+export interface Valuation { price: number; fair?: number; items: ValRange[]; title?: string } // title: e.g. "Gold: 1-year range" (Theo)
 export interface Catalyst { date: string; label: string; tone?: Tone }
 export interface Report {
   headline?: string
@@ -129,7 +129,7 @@ export function toReport(raw: unknown): Report {
     grades: grades.length ? grades : undefined,
     cases: bull.length || bear.length ? { bull, bear } : undefined,
     valuation: price !== undefined && price > 0 && ranges.length
-      ? drop({ price, fair: fair !== undefined && fair > 0 ? fair : undefined, items: ranges }) : undefined,
+      ? drop({ price, fair: fair !== undefined && fair > 0 ? fair : undefined, items: ranges, title: str(v?.title, 80) }) : undefined,
     timeline: timeline.length ? timeline : undefined,
   })
 }

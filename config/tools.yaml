@@ -221,6 +221,11 @@ quant.risk_profile:
   notes: {sizing: ["Value at Risk and Expected Shortfall", "Maximum Drawdown and Time Under Water", "CAPM and Beta", "Volatility Estimators"], method: ["Random Walk"]}
   markets: [us, idx, crypto, commodity, forex]
   status: ready
+app.read:
+  desc: "Any Lemma screen's data as compact JSON from the running API: `python -m edgewise app PATH` (GET only, paths under /api/, no AI, long series trimmed to their newest 60 points, cut at 40k characters). Last price: /api/candles?symbol=TVC:DXY&tf=1d&bars=50. Use it to quote what the app shows: /api/quant/meta (asset keys), /api/quant/models?asset=DXY (GARCH vol, jumps), /api/quant/range?asset=GC (next-session range), /api/quant/macro, /api/quant/rates, /api/quant/cot, /api/quant/sentiment, /api/quant/risk, /api/quant/world-markets."
+  impl: edgewise.core.app_read:read
+  markets: [idx, us, crypto, forex, commodity]
+  status: ready
 quant.garch:
   desc: "GARCH/GJR volatility read for one asset key (IHSG BBCA BBRI TLKM BTC ETH SPX GOLD EURUSD): lowest-BIC fit, annualised vol now and averaged over a horizon, long-run vol, persistence, half-life, next-day 99% VaR, walk-forward score vs EWMA (it often barely beats it). Volatility, never direction. Run: python -m edgewise quant garch IHSG [--horizon 21]. Also on Quant > Models > GARCH (vault: GARCH)"
   impl: edgewise.quant.garch:forecast

@@ -1,21 +1,46 @@
-# Edgewise
+# Lemma (Edgewise)
 
-A personal analyst desk for **IDX stocks, US stocks and crypto**: research, news, insider and on-chain
-tracking, screening, strategy design (ICT / SMC / orderflow / classical / quant), backtesting with
-`backtesting.py`, forward testing, trade planning (entry / stop / targets / confluence) and portfolio management.
+Your own trading terminal for **IDX stocks, US stocks, crypto, forex and commodities**. It does research, screening,
+backtesting and paper trading. **Theo**, the assistant behind the button at the bottom right, answers any market
+question from the app's own data and the web. Everything runs on your Mac and your own Claude subscription.
 
-> Status: **Phase 0, scaffold only.** See `vault/00-System/Roadmap.md`.
+## Set it up (about 10 minutes)
 
-## Quick start
-**Only the app:** double-click **`Lemma.command`** in this folder. It asks before installing anything missing (Python,
-Claude Code; Node.js gets its download page), signs you in to Claude, builds the Mac app for this folder and opens it.
-The app runs `make api` itself on every launch. Details: `desktop/README.md`.
+**You need:** a Mac, an internet connection, and a Claude **Pro or Max** plan (the bots and Theo run on it; no API key).
 
-**The whole workspace:**
-1. Unzip, double-click **`Edgewise.code-workspace`** (opens VS Code), accept the recommended extensions.
-2. In Claude Code (VS Code), say **`run all`**, or in the terminal: `make run-all`.
-   It installs everything, runs 88 tests, does a demo + real-data backtest, and links the private GitHub repo.
-3. Read **`TODO.md`** (your list) and `vault/00-System/Dev Mode.md` (how ideas ⇄ Claude ⇄ app connect).
+1. **Get the folder.** The repo is private, so you need access. On GitHub, click **Code → Download ZIP** and unzip it, or run
+   `git clone https://github.com/trihardio/edgewise.git`.
+2. **Double-click `Lemma.command`** in the folder. If macOS blocks it, right-click it → **Open** → **Open**.
+3. **Say yes to what it asks.** Before it installs anything, it asks:
+   - **Python 3.13**, installed with uv.
+   - **Claude Code**: Anthropic's installer, then a sign-in to your Claude account in the browser.
+   - **Apple's command-line tools**: macOS opens its own installer.
+   - **Node.js**: it opens the download page. Install the LTS version, then double-click `Lemma.command` again.
+
+   It then builds the app and opens **Lemma**. Next time, open Lemma from the Dock.
+4. **Use it.** The app starts its own server on every launch. In a browser, the same app is at
+   **http://127.0.0.1:8000/**. Press **Theo** at the bottom right and ask, for example, *"Will the US dollar strengthen
+   or weaken over the next year?"*
+
+**Good to know**
+- **Paper only.** Live trading is off. Nothing places a real order.
+- **Your Claude plan pays for AI.** A Theo question or a bot run is one Claude run, about 1-3 minutes, and only when
+  you press a button. The screens themselves use no AI.
+- **Something wrong?** Run `make doctor` in Terminal from the folder. Full details on the Mac app: `desktop/README.md`.
+
+---
+
+# Everything else: details for building on it
+
+> Status: the app is called **Lemma** (D-086). Paper trading and forward tests run; live execution is off.
+> Build order: `vault/00-System/Roadmap.md` · work in progress: `vault/00-System/Dev Board.md`.
+
+## The full workspace (for development)
+1. Double-click **`Edgewise.code-workspace`** (it opens VS Code) and accept the recommended extensions.
+2. In Claude Code (VS Code), say **`run all`**, or in the terminal run `make run-all`.
+   It installs everything, runs the test suite (2,071 tests on 2026-12-16), does a demo backtest and a real-data
+   backtest, and links the private GitHub repo.
+3. Read **`TODO.md`** (your list) and `vault/00-System/Dev Mode.md` (how ideas, Claude and the app connect).
 
 ### Build a strategy in 3 commands
 ```bash
@@ -43,13 +68,24 @@ Run `make map` after every change. It validates references and regenerates:
 - **Agent Map** (`vault/00-System/Agent Map.md`): Mermaid version that renders inside Obsidian.
 
 ## Bots
-`research` · `news` · `insider` · `screener` · `backtest` · `trade-planner` · `portfolio` · `strategy-lab`.
+`research` · `news` · `insider` · `screener` · `backtest` · `trade-planner` · `portfolio` · `strategy-lab` · `world` ·
+`average-down` · `pump-review` · `lemma` (Theo, the chat button: `agents/lemma/`, D-202).
 Each bot runs its own subagents; workflows chain them. The full map is in the vault.
 
 ## Agents on your Claude subscription
 Bots run through Claude Code (`claude -p`) on your Pro/Max login, with no API key (D-008, personal use only):
 `make agent bot=research task="Deep dive IDX:BBRI"` (`dry=1` shows the exact command). They're also available
 as Claude Code subagents in VS Code after `make sync-claude`.
+
+## Forward testing (paper only)
+`src/edgewise/forwardtest/` holds the paper broker and two forward bots, crypto and IDX. While **Play** is on in the
+Screener, they trade its setups on paper.
+- Strategies that have not passed their gates but earned a trial run as **paper-route tests** (D-188): every signal at
+  0.25% risk, stopped at −5R or after 30 trades below 0R. Promotion is flagged, never automatic.
+- Two such tests run as their own modules: the V36 BTC/ETH option condor (`options.py`, D-190) and LIT NQ
+  (`lit_nq.py`, D-198). LIT NQ is judged each evening from LSE Data 1m bars.
+- Results: the bots' trades are in the forward-test brief. V36 and LIT NQ are shown only by `GET /api/forward-bot`
+  (`options` and `lit_nq`).
 
 ## Safety
 Live execution is disabled by design. Exchange and broker keys should be **read-only**. Outputs are

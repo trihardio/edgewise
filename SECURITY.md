@@ -76,3 +76,11 @@ guards each one, where the guard is in code, and what to do before adding anythi
 - **MCP servers connected:** context-mode, antislop-contrast (local), `tradingview` (local server that drives TradingView
   Desktop over CDP; no Edgewise feature needs it, D-014), claude.ai Claude Docs and Gmail (connected), TradingView MCP
   (needs sign-in).
+- **Added 2026-12-13: `shadcn` MCP server** (project `.mcp.json`, local stdio, started inside `ui/`, D-199). SkillSpector
+  `--no-llm` on shadcn 4.24.1: 100/100 CRITICAL, 3 highs, all intended behaviour on reading. 7 tools, 4,492 characters
+  of definitions (about 1.1k tokens), deferred until used, so the always-on cost is the tool names only.
+- **Added 2026-12-13: `graphify` MCP server** (user scope, hosted at https://api.graphify.com/mcp, OAuth, D-200). Hosted,
+  so no source to scan; checked the OAuth metadata and read its tool descriptions as data. It stores a code graph of the
+  GitHub repos enabled in app.graphify.com (edgewise is private; lectern and flow are public). Always-on: its server instructions,
+  2,561 characters (about 640 tokens); 24 tools deferred. `remember`, `save_wiki_page` and
+  `run_repository_starter_task` write to Graphify: only on Rassam's ask. Bot runs never load it.

@@ -1,7 +1,7 @@
 ---
 type: moc
 tags: [home]
-updated: 2026-12-13
+updated: 2026-12-16
 ---
 # Edgewise: Second Brain
 
@@ -14,6 +14,7 @@ Claude reads it before planning and writes back what it learns.
 - Agent Canvas: n8n-style visual of every bot. Open `docs/agent-canvas.html` (or run `make canvas`)
 - [[Dev Mode]]: how ideas, Claude and the app connect · [[Dev Board]] · [[Ideas|Ideas inbox]]
 - [[Roadmap]] · [[Decision Log]] · [[Prompt Library]] · [[Trigger Words]]
+- **Theo, the Lemma agent (D-202):** the chat button at the bottom right of every screen. It answers any market question from the app's data (`python -m edgewise app PATH`) and the web, with charts, on the Claude subscription. Bot: `agents/lemma/`
 
 ## Knowledge
 - **Strategy frameworks:** [[ICT]] · [[SMC]] · [[Orderflow]] · [[Other Frameworks]] · [[Indicators|Indicator library]] · [[EMA 200 Rejection]] (draft, context only)
@@ -29,6 +30,7 @@ Claude reads it before planning and writes back what it learns.
 - **Round 13 (2026-12-11, D-186):** [[2026-12-11 Strategies round 13]] (nothing passes; the 8 IDX hourly strategies fail on 2020-23 bars they never saw; lower entries fill the losers on minute and hourly bars; MSCI drift and the CME gap fail their held-back looks; three detector faults fixed; new IDX hourly and minute data)
 - **Rounds 14 and 14.5 (2026-12-13, D-190):** [[2026-12-13 Strategies rounds 14 and 14.5]] (IDX daily rules trade only in the bull regime; no crypto swing longs in a fast BTC bear; V36 option condor and IDX Recovery Leaders on paper).
 - **Round 15 (2026-12-13, D-195, D-196):** [[2026-12-13 Strategies round 15]] (no crypto low-timeframe rule passes: real signals sit below costs; the delisting short enters at its tested time; Claude's own [[Crypto Forced-Flow Book]]).
+- **LIT AMD inducement (2026-12-13, D-197, D-198):** [[LIT AMD Inducement]] · [[2026-12-13 LIT AMD research]] · [[2026-12-13 LIT AMD Inducement NQ FX crypto 1m]] (restnnn's TikTok model on NQ, forex and crypto 1m: nothing passes; the NQ stack runs on paper as an unpassed test, judged each evening from LSE Data).
 - **Round 12 (2026-12-10, D-182 to D-185):** [[2026-12-10 Forward bot early exits]] (no rule passed; one runs on paper) · [[2026-12-10 IDX strategies round 12]] (meta-labeling, exits, new families: none passed; tick slippage) · [[2026-12-10 Crypto strategies round 12]] (the paper profit was one crash week) · [[2026-12-10 Brief models round 12]] (conformal bands live, challengers in shadow)
 - **Why no picks:** [[2026-11-28 Why the IDX strategies gave no picks]] (breadth gate, two scanner bugs, fundamentals fail as a filter)
 - **IDX daily brief:** [[IDX Daily Brief]] (how to read it, what is accurate) · [[IDX Brief Picks]] (its pick rules, failed backtest) · [[2026-11-24 IDX Brief day-by-day]] (the day-by-day test) · [[2026-11-25 IDX Brief outlook study]] (what predicts the next session, measured) · [[2026-11-26 IHSG direction model]] (the IHSG call: honest hit rates, Monte Carlo, which levels hold) · daily notes in `50-Journal/Briefs/` · [[2026-12-09 IDX brief backtest]] (round 11: the 08:45 call with Asia's opening gaps, 61.3% against 59.1%) · [[2026-12-09 Crypto brief backtest]] (next-day forecast: range holds, direction has no edge)

@@ -5,7 +5,7 @@ markets: [crypto]
 status: reference
 tags: [research, crypto, ledger, rounds]
 source: claude
-updated: 2026-12-11
+updated: 2026-12-13
 ---
 
 # Crypto research ledger
@@ -20,6 +20,18 @@ unread. Add the new round's rows at the top when a round ends.
 - Round 11's own rows are below, written by the lead from the family reports.
 - Round 12's rows (2026-12-10) were added by its tester; rules in `scripts/research/crypto_round12/PREREG.md`.
 - Round 13's rows (2026-12-11) were written by the lead from W4's report; rules in `scripts/research/crypto_round13/PREREG.md`.
+
+## LIT AMD inducement (2026-12-13, D-197): rows added after the test
+
+From restnnn's TikTok "LIT" breakdown, codified in `scripts/research/lit_amd/PREREG.md`. Split: design = before
+2023-01-01, validation = 2023-01-01 on (validation not read for any crypto row: all failed on design). The NQ and forex
+rows of the same test are in [[2026-12-13 LIT AMD Inducement NQ FX crypto 1m]].
+
+| ID | Idea | Side | Data | Windows read | Headline numbers | Verdict | Source |
+|---|---|---|---|---|---|---|---|
+| LIT-1 | Inducement re-sweep after a 1.5 ATR leg (limit / F-BOS / exhaustion, any hour or NY AM), BTC/ETH, 5m structure 1m entries | both | perp 1m 2020-26 | design | 6 literal versions −0.41 to −1.67R; gross −0.02 to +0.07R; median cost 0.29-1.35R a trade; best lever cost ≤10% of risk +0.043R on 93 trades; stack POI + 15m structure −0.333R | fails on design | [[LIT AMD Inducement]] |
+| LIT-2 | Same, alts (PIT top-100, no BTC/ETH/memes), 1h structure 15m entries | both | 15m 2020-26 | design | literal −0.16 to −0.47R; gross −0.08 to +0.01R; stack cost cap + 4h structure −0.079R on 8,034 trades | fails on design | [[LIT AMD Inducement]] |
+| LIT-3 | Same, memecoins (CoinGecko meme category in the PIT top-100) | both | 15m 2020-26 | design | 3 coins in design; literal −0.82 to −3.75R; gross −0.17 to +0.05R; median cost 0.73-3.23R at 100 bps a side | fails on design | [[LIT AMD Inducement]] |
 
 ## Round 15 (2026-12-13, D-195): rows added after the round
 

@@ -43,6 +43,10 @@ exit, compounded; Monte Carlo = 5,000 draws of calendar weeks with replacement.
 | 5% cap, 1x costs | 308 of 468 | **+45.4%** | -8.7% | +7.3 / +45.2 / +95.8% | -18.1 / -9.7 / -5.6% | 2.1% |
 | 5% cap, 2x costs | 308 of 468 | +26.2% | -10.6% | -7.1 / +26.1 / +70.6% | -22.8 / -12.0 / -6.7% | 10.5% |
 | No cap (as paper runs it), 1x | 468 | +105.2% | -10.5% | +32.7 / +104.7 / +220.0% | -20.5 / -11.5 / -7.1% | 0.5% |
+| No cap (as paper runs it), 2x | 468 | +63.1% | -14.4% | +6.4 / +62.4 / +152.0% | -24.8 / -13.7 / -8.2% | 2.9% |
+
+The no-cap Monte Carlo rows are in `book.json` under `uncapped.r1.mc` and `uncapped.r2.mc` (same 5,000 weekly draws,
+seed 15) since 2026-12-13.
 
 - With the cap, the total depends on which same-time trade comes first: +30.6% to +53.8% over 50 orders (median shown).
 - By part (5% cap, 1x): delisting short 97 trades +0.806R, +21.0%; listing short 121 trades +0.135R, +17.0%; V36 90

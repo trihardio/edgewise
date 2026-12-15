@@ -13,7 +13,8 @@
     "skipLibCheck": true,
     "noEmit": true,
     "allowImportingTsExtensions": true, // lib/details.ts imports chart/oscillators.ts with its extension so `node --test` can load it
-    "types": ["vite/client"]
+    "types": ["vite/client"],
+    "paths": { "@/*": ["./src/*"] } // shadcn's `@/` aliases (components.json); vite.config.ts reads it with resolve.tsconfigPaths
   },
   "include": ["src", "vite.config.ts"]
 }

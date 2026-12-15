@@ -355,6 +355,17 @@ def cmd_range(a: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_app(a: argparse.Namespace) -> int:
+    """Any screen's data from the running API, GET only (tool app.read): what the bots see of the app."""
+    from edgewise.core import app_read
+    try:
+        print(app_read.read(a.path, a.limit))
+    except ValueError as e:
+        print(f"error: {e}", file=sys.stderr)
+        return 2
+    return 0
+
+
 def cmd_quant(a: argparse.Namespace) -> int:
     """Quant > Models tools for the bots (config/tools.yaml quant.garch, quant.pca, quant.correlation, quant.crossvenue): JSON, no AI."""
     from edgewise.core.jsonsafe import sanitize
@@ -693,6 +704,12 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("--contract", help="e.g. MNQ; default: the asset's first contract")
     s.add_argument("--risk-pct", type=float, help="risk per trade, at most the limit in config/risk.yaml (the default)")
     s.set_defaults(fn=cmd_range)
+
+    s = sub.add_parser("app", help="read any screen's data from the running API as JSON (GET only, no AI), "
+                                   "e.g. /api/quant/models?asset=DXY")
+    s.add_argument("path", help="an API path under /api/ (query string allowed)")
+    s.add_argument("--limit", type=int, default=40_000, help="characters kept (default 40000)")
+    s.set_defaults(fn=cmd_app)
 
     s = sub.add_parser("quant", help="Quant > Models reads as JSON (no AI): garch, pca, correlation, crossvenue")
     qs = s.add_subparsers(dest="tool", required=True)

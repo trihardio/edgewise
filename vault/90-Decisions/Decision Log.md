@@ -5660,6 +5660,10 @@ shows graphics, reads the internet, runs on the Claude subscription, and is "sup
   stayed open. Quitting it stopped its backend. A second launch answered in 9 s. Two faults were found and fixed: closing
   the set-up window quit the app, and new uncommitted files were left out of the bundle. 2,074 tests pass, including a
   new lock test.
+- **Release v2026.12.16** (https://github.com/trihardio/edgewise/releases/tag/v2026.12.16), built by the workflow:
+  Lemma-mac-arm64.zip (145 MB), Lemma-mac-x64.zip (155 MB) and Lemma-windows-x64.zip (186 MB). The first run failed
+  because GitHub no longer offers `macos-14`; the workflow now uses `macos-latest`. The Windows zip holds Lemma.exe,
+  `resources/bin/uv.exe`, the code and the built UI (listed after download).
 - **Not checked:** Windows itself (no Windows machine here; the code paths are written to the docs, not run). A cold
   first launch (the test had a warm uv cache, about 1 minute). Gatekeeper on a downloaded copy. Intel Mac.
 - **Against it:** the zip holds the whole vault, including decisions, research and journal notes. The repo and its

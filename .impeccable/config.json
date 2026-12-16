@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "pulsing-dot",
+        "value": "*",
+        "files": [
+          "desktop/setup.html"
+        ],
+        "createdAt": "2026-12-16T07:56:19.585Z",
+        "reason": "Claude: the dot sits beside the live install step text and shows the uv install is still running (a real, ongoing process), not decorative liveness"
+      }
+    ]
+  }
+}

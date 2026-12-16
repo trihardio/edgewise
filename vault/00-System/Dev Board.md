@@ -97,6 +97,8 @@ tags: [system, dev]
 
 - [ ] TradingView: SOL (2 Fibs) and TAO (3 Fibs) may overlap but the API gives no coordinates for them; LINK, ZEC, LTC, SUI, HYPE, ADA, DOGE not scanned (awaiting Rassam's go to delete the older Fibs)
 ## Doing
+- [ ] **App downloads, Mac and Windows** (asked 2026-12-16, D-203): built. The Mac arm64 zip was tested on this Mac.
+  Open: run the Windows zip on a real Windows PC (setup, API, Theo, Claude sign-in), a cold first launch, and an Intel Mac.
 - [x] **Lemma agent "Theo"** (asked 2026-12-16, D-202): built and tested live twice. The button at the bottom right of
   every screen, bot `agents/lemma`, tool `app.read` (`python -m edgewise app PATH`). The second run used the app's
   close as its base and read the macro screen. Open: Theo on the Chart screen and at small window sizes is not

@@ -149,7 +149,7 @@ def _clean_env(cfg: dict[str, Any]) -> dict[str, str]:
     if cfg.get("backend", "claude-subscription") == "claude-subscription":
         for k in ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN"):
             env.pop(k, None)
-    venv = ROOT / ".venv" / "bin"
+    venv = ROOT / ".venv" / ("Scripts" if os.name == "nt" else "bin")
     if venv.is_dir():  # so the prompts' `python -m edgewise …` is the project's Python (the API's PATH may have no python)
         env["PATH"] = f"{venv}{os.pathsep}{env.get('PATH', '')}"
     return env

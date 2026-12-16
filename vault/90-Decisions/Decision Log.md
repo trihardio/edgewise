@@ -5636,3 +5636,33 @@ shows graphics, reads the internet, runs on the Claude subscription, and is "sup
   and a priced Fed move of 0.55 points. It called the wider credit spread "stress". Verdict LEAN WEAKER (low
   confidence), wrong above about 108 (its own judgement, not a tested level).
 - **Undo:** remove the `Theo` lines in `App.tsx`, then delete `ui/src/theo/` and `agents/lemma/`.
+
+## D-203 · App downloads for Mac and Windows (2026-12-16)
+**accepted** · 2026-12-16 · Rassam's ask: "make an app download too for mac and windows".
+- **Built:**
+  - **Download mode** in the desktop app (`desktop/main.js`). The zip carries the code (the work tree minus
+    `scripts/research`, about 1,020 files), the built UI, the pinned library versions (`desktop/constraints.txt`, from
+    `.venv`) and uv 0.13.9, checked against Astral's sha256. The first launch, and the first after an update, copies
+    the code to app data (`Edgewise/code`), installs Python 3.13 and the libraries with uv behind a "Setting up"
+    window, then runs uvicorn on :8000. When an API already answers on :8000, it uses that one. The dev build
+    (`make desktop-app`, `make api` in the repo) is unchanged.
+  - **Windows support:** the backend's 6 `import fcntl` now go through `edgewise/core/fcntl_compat.py` (msvcrt on
+    Windows, locking a byte past the end of the file). The open-file limit and the SIGUSR1 stack dump are skipped on
+    Windows. The bots' PATH uses `.venv/Scripts`, and the backend runs with `PYTHONUTF8=1`. The app quits its backend
+    with `taskkill /T`. Claude sign-in opens PowerShell, which asks before running Anthropic's installer.
+  - **Builds:** `make desktop-dist` builds the zip for this Mac. `.github/workflows/desktop.yml` builds Mac arm64,
+    Mac x64 and Windows x64 on GitHub and attaches them to a Release. The Windows icon is `desktop/icon/icon.ico`
+    (`build-icon.sh` makes it).
+  - The README opens with "Download the app". The apps are not signed: the first open needs right-click → Open on a
+    Mac, and More info → Run anyway on Windows.
+- **Checked:** the Mac arm64 zip was built (147 MB) and its ad-hoc signature verifies. It was unzipped and run from
+  an empty home folder on a spare port. Set-up finished, the API answered, it served the UI and the bots, and the app
+  stayed open. Quitting it stopped its backend. A second launch answered in 9 s. Two faults were found and fixed: closing
+  the set-up window quit the app, and new uncommitted files were left out of the bundle. 2,074 tests pass, including a
+  new lock test.
+- **Not checked:** Windows itself (no Windows machine here; the code paths are written to the docs, not run). A cold
+  first launch (the test had a warm uv cache, about 1 minute). Gatekeeper on a downloaded copy. Intel Mac.
+- **Against it:** the zip holds the whole vault, including decisions, research and journal notes. The repo and its
+  Releases are private, so only people with access can download it.
+- **Undo:** delete `.github/workflows/desktop.yml`, `desktop/setup.html` and the download branches in `main.js`. The
+  backend changes are harmless on a Mac and can stay.

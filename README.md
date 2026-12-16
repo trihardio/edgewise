@@ -4,7 +4,29 @@ Your own trading terminal for **IDX stocks, US stocks, crypto, forex and commodi
 backtesting and paper trading. **Theo**, the assistant behind the button at the bottom right, answers any market
 question from the app's own data and the web. Everything runs on your Mac and your own Claude subscription.
 
-## Set it up (about 10 minutes)
+## Download the app (Mac or Windows)
+
+**You need:** a Claude **Pro or Max** plan, an internet connection, and access to this private repo.
+
+1. Open **[Releases](https://github.com/trihardio/edgewise/releases/latest)** and download the zip for your computer:
+   - Mac with Apple silicon (M1 and later): `Lemma-mac-arm64.zip`.
+   - Older Intel Mac: `Lemma-mac-x64.zip`.
+   - Windows 10 or 11: `Lemma-windows-x64.zip`.
+2. **Unzip it.** On a Mac, drag **Lemma** to Applications. On Windows, move the `Lemma-win32-x64` folder where you
+   like and open **Lemma.exe**.
+3. **Open it the first time.** The app is not signed, so the system warns you once.
+   - **Mac:** right-click Lemma → **Open** → **Open**. On newer macOS: System Settings → Privacy & Security → **Open
+     Anyway**.
+   - **Windows:** on "Windows protected your PC", click **More info** → **Run anyway**.
+4. **Wait for "Setting up".** The first launch installs Python and the libraries: a few minutes, with the internet on.
+   Later launches start in about 10 seconds.
+5. **Sign in to Claude** when the app asks. It installs Claude Code if it is missing (it asks first). Windows also needs
+   [Git for Windows](https://git-scm.com/downloads/win) for Claude Code.
+
+Your data stays in the app's folder: `~/Library/Application Support/Edgewise` on a Mac, `%APPDATA%\Edgewise` on Windows.
+An update is a new zip. The next launch sets up again and keeps your data.
+
+## Or run it from this folder (about 10 minutes)
 
 **You need:** a Mac, an internet connection, and a Claude **Pro or Max** plan (the bots and Theo run on it; no API key).
 

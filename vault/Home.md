@@ -14,6 +14,7 @@ Claude reads it before planning and writes back what it learns.
 - Agent Canvas: n8n-style visual of every bot. Open `docs/agent-canvas.html` (or run `make canvas`)
 - [[Dev Mode]]: how ideas, Claude and the app connect · [[Dev Board]] · [[Ideas|Ideas inbox]]
 - [[Roadmap]] · [[Decision Log]] · [[Prompt Library]] · [[Trigger Words]]
+- **App downloads (D-203):** Mac and Windows zips on GitHub Releases (workflow `Desktop downloads`), set up on first launch. Details: `desktop/README.md`
 - **Theo, the Lemma agent (D-202):** the chat button at the bottom right of every screen. It answers any market question from the app's data (`python -m edgewise app PATH`) and the web, with charts, on the Claude subscription. Bot: `agents/lemma/`
 
 ## Knowledge

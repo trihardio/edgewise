@@ -62,7 +62,6 @@ Paper only: nothing here reaches an exchange.
 from __future__ import annotations
 
 import contextlib
-import fcntl
 import json
 import logging
 import math
@@ -81,6 +80,7 @@ from zoneinfo import ZoneInfo
 
 import yaml
 
+from edgewise.core import fcntl_compat as fcntl  # Windows too (D-203)
 from edgewise.core.registry import split_frontmatter
 from edgewise.data import regime
 from edgewise.forwardtest import broker, early, setups

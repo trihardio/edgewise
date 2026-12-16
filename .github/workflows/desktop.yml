@@ -1,0 +1,60 @@
+# Builds the Lemma download for Mac (Apple silicon and Intel) and Windows, and attaches the zips to a GitHub Release
+# (D-203). Run it from the Actions tab ("Run workflow", give a tag such as v2026.12.16), or push a tag that starts with v.
+# Each zip carries the code, the built UI and uv; the app installs Python and the libraries on its first launch.
+name: Desktop downloads
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to create or update (e.g. v2026.12.16)
+        required: true
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: macos-14, arch: arm64 }
+          - { os: macos-14, arch: x64 }
+          - { os: windows-latest, arch: x64 }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Build the web UI
+        run: |
+          npm --prefix ui ci
+          npm --prefix ui run build
+      - name: Build the app
+        run: |
+          npm --prefix desktop ci
+          cd desktop && node package.js --dist --arch ${{ matrix.arch }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lemma-${{ matrix.os }}-${{ matrix.arch }}
+          path: desktop/out/*.zip
+          if-no-files-found: error
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: zips, merge-multiple: true }
+      - name: Attach to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag || github.ref_name }}
+        run: |
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
+            gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Lemma $TAG" \
+              --notes "Download the zip for your computer, unzip it and open Lemma. Setup steps: README.md, section Download the app."
+          gh release upload "$TAG" zips/*.zip --repo "$GITHUB_REPOSITORY" --clobber

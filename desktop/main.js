@@ -1,4 +1,8 @@
-// Electron main process: runs `make api` (D-181), shows its web UI in one window, checks the Claude login.
+// Electron main process: starts the backend, shows its web UI in one window, checks the Claude login.
+// Two kinds of build (D-203):
+// - a dev build (`make desktop-app`) runs `make api` in the repo folder it was built from (D-181), Mac only;
+// - a download (`make desktop-dist`, Mac or Windows) carries the code in resources/code and uv in resources/bin. Its first
+//   launch copies the code to the user's app-data folder, installs Python and the libraries there, then runs uvicorn.
 const { app, BrowserWindow, Menu, dialog, screen, shell } = require('electron');
 const { spawn, execFile } = require('child_process');
 const fs = require('fs');
@@ -8,15 +12,25 @@ const readName = require('./app-name');
 const claudeStatus = require('./claude-login');
 
 const HEALTH_TIMEOUT_MS = 40000;
+// A download's first start after set-up imports every library cold (and Windows Defender scans each file): give it longer.
+const healthMs = () => (bundle ? 180000 : HEALTH_TIMEOUT_MS);
 
-// Unpackaged: repo is the parent of desktop/. Packaged: package.js wrote the path (and name) at build time.
-const baked = app.isPackaged ? require(path.join(process.resourcesPath, 'repo-root.json')) : null;
-const repoRoot = baked ? baked.repoRoot : path.resolve(__dirname, '..');
-const appName = baked ? baked.name : readName(repoRoot);
-app.setName(appName);
+const WIN = process.platform === 'win32';
 // Saved UI state (plans, watchlist, window size) sits in the folder made under the app's first name.
 // Keep using it, so renaming the app does not start from empty storage.
-app.setPath('userData', path.join(app.getPath('appData'), 'Edgewise'));
+// LEMMA_HOME (tests): a separate storage and code folder, so a test copy runs beside the real app.
+app.setPath('userData', process.env.LEMMA_HOME ? path.join(process.env.LEMMA_HOME, 'user') : path.join(app.getPath('appData'), 'Edgewise'));
+
+// Unpackaged: repo is the parent of desktop/. Dev build: package.js wrote the path (and name) at build time.
+// Download: the code ships inside the app and runs from app data (LEMMA_HOME moves it, for tests).
+const res = (f) => path.join(process.resourcesPath, f);
+const baked = app.isPackaged && fs.existsSync(res('repo-root.json')) ? require(res('repo-root.json')) : null;
+const bundle = app.isPackaged && !baked ? JSON.parse(fs.readFileSync(res(path.join('code', 'bundle.json')), 'utf8')) : null;
+const repoRoot = baked ? baked.repoRoot
+  : bundle ? (process.env.LEMMA_HOME ? path.join(process.env.LEMMA_HOME, 'code') : path.join(app.getPath('userData'), 'code')) : path.resolve(__dirname, '..');
+const appName = baked ? baked.name : bundle ? bundle.name : readName(repoRoot);
+app.setName(appName);
+const venvPython = path.join(repoRoot, '.venv', WIN ? 'Scripts' : 'bin', WIN ? 'python.exe' : 'python');
 
 let child = null;
 let stderrTail = '';
@@ -34,11 +48,12 @@ app.on('second-instance', () => {
 // `make api` serves on :8000 and exits at once when an API already answers there (the launchd agent of D-158, or a
 // VS Code task), so the app and a browser tab share one backend. The UI's saved state (plans, drawings, alerts) lives in
 // browser storage per origin: the app's own state from :47615 (before D-181) does not show on :8000.
-const API_PORT = 8000;
+const API_PORT = Number(process.env.LEMMA_PORT) || 8000; // LEMMA_PORT: tests run a download beside the dev API
 
 // Finder launches get a minimal PATH; `make api` and the `claude` CLI need the user's. ~/.local/bin is where
 // Anthropic's installer puts `claude` (Lemma.command may have just installed it).
 function loginShellPath() {
+  if (WIN) return Promise.resolve(`${process.env.PATH || ''};${path.join(app.getPath('home'), '.local', 'bin')}`);
   return new Promise((resolve) => {
     execFile(process.env.SHELL || '/bin/zsh', ['-ilc', 'echo -n "$PATH"'], { timeout: 5000 }, (err, out) => {
       const p = (err ? '' : out.split('\n').pop().trim()) || process.env.PATH || '/usr/bin:/bin';
@@ -49,9 +64,20 @@ function loginShellPath() {
 
 // Lemma.command (or the login part of it) in a Terminal window: it asks before installing anything.
 function openInTerminal(file) {
+  if (WIN) return claudeLoginWindows();
   execFile('open', ['-a', 'Terminal', file], (err) => {
     if (err) dialog.showErrorBox('Terminal did not open.', `Open this file by hand:\n${file}\n\n${err.message}`);
   });
+}
+
+// Windows: what scripts/claude-login.command does on a Mac, in PowerShell: it asks before installing Claude Code.
+function claudeLoginWindows() {
+  const ps = "$c = (Get-Command claude -ErrorAction SilentlyContinue).Source; "
+    + "if (-not $c) { Read-Host 'Claude Code is not installed. Press Enter to install it with Anthropic''s installer, or close this window'; "
+    + "irm https://claude.ai/install.ps1 | iex; $c = $env:USERPROFILE + '\\.local\\bin\\claude.exe' }; "
+    + "& $c auth login --claudeai";
+  // detached on Windows = its own console window; no double quotes inside `ps`, so Windows' argument quoting cannot split it
+  spawn('powershell.exe', ['-NoExit', '-Command', ps], { detached: true, stdio: 'ignore' }).unref();
 }
 
 function healthy(port) {
@@ -67,10 +93,10 @@ function healthy(port) {
 
 // Exit code 0 means `make api` found an API already answering (it may be slow to answer this check), so keep asking.
 async function waitForBackend() {
-  const deadline = Date.now() + HEALTH_TIMEOUT_MS;
+  const deadline = Date.now() + healthMs();
   while (Date.now() < deadline) {
     if (await healthy(API_PORT)) return 'ok';
-    if (child.signalCode || (child.exitCode !== null && child.exitCode !== 0)) return 'exited';
+    if (child && (child.signalCode || (child.exitCode !== null && child.exitCode !== 0))) return 'exited';
     await new Promise((r) => setTimeout(r, 250));
   }
   return 'timeout';
@@ -94,6 +120,7 @@ async function fail(message, detail) {
 function stopBackend() {
   return new Promise((resolve) => {
     if (!child || child.exitCode !== null || child.signalCode) return resolve();
+    if (WIN) return execFile('taskkill', ['/pid', String(child.pid), '/T', '/F'], () => resolve()); // the whole tree
     const signal = (s) => { try { process.kill(-child.pid, s); return true; } catch { return false; /* group gone */ } };
     const started = Date.now();
     signal('SIGTERM');
@@ -114,7 +141,8 @@ app.on('will-quit', (e) => {
 });
 process.on('SIGTERM', () => app.quit());
 process.on('SIGINT', () => app.quit());
-app.on('window-all-closed', () => app.quit());
+let booting = true; // the set-up window closes before the main one opens: that gap must not quit the app
+app.on('window-all-closed', () => { if (!booting) app.quit(); });
 
 function loadBounds() {
   try {
@@ -135,6 +163,7 @@ function saveBounds() {
 }
 
 function openWindow(port) {
+  booting = false;
   const uiBuilt = fs.existsSync(path.join(repoRoot, 'ui', 'dist', 'index.html'));
   const target = uiBuilt ? `http://127.0.0.1:${port}/` : null;
   const origin = target ? new URL(target).origin : 'null'; // file:// pages have origin "null"
@@ -144,7 +173,7 @@ function openWindow(port) {
     ...loadBounds(),
     backgroundColor: '#070b15', // DESIGN.md bg, so opening shows no flash of another colour
     show: false,
-    titleBarStyle: 'hiddenInset',
+    ...(WIN ? {} : { titleBarStyle: 'hiddenInset' }),
     webPreferences: { contextIsolation: true, nodeIntegration: false, sandbox: true },
   });
   win.once('ready-to-show', () => win.show());
@@ -178,24 +207,79 @@ async function askClaude(status) {
   if (response === 0) openInTerminal(path.join(repoRoot, 'scripts', 'claude-login.command'));
 }
 
+// A download's first launch (and the first after an update): copy the code out of the app, then install Python 3.13
+// and the libraries with the bundled uv, pinned to the versions the app was built and tested with (constraints.txt).
+// The marker is written last, so a launch that failed half way sets up again.
+function run(cmd, args, onLine) {
+  return new Promise((resolve, reject) => {
+    const p = spawn(cmd, args, { cwd: repoRoot, windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'] });
+    let tail = '';
+    const take = (d) => { tail = (tail + d).slice(-1500); const line = String(d).trim().split('\n').pop(); if (line) onLine(line); };
+    p.stdout.on('data', take);
+    p.stderr.on('data', take);
+    p.on('error', reject);
+    p.on('close', (code) => (code === 0 ? resolve() : reject(new Error(`${path.basename(cmd)} exited with code ${code}.\n\n${tail.trim()}`))));
+  });
+}
+
+async function setUp() {
+  const marker = path.join(repoRoot, '.bundle.json');
+  let have = null;
+  try { have = JSON.parse(fs.readFileSync(marker, 'utf8')).version; } catch { /* first launch */ }
+  if (have === bundle.version && fs.existsSync(venvPython)) return;
+
+  const setup = new BrowserWindow({ width: 640, height: 420, resizable: false, backgroundColor: '#070b15', ...(WIN ? {} : { titleBarStyle: 'hiddenInset' }),
+    webPreferences: { contextIsolation: true, nodeIntegration: false, sandbox: true } });
+  await setup.loadFile(path.join(__dirname, 'setup.html'));
+  const say = (t) => { if (!setup.isDestroyed()) setup.webContents.executeJavaScript(`document.getElementById('step').textContent = ${JSON.stringify(t)}`).catch(() => {}); };
+  try {
+    say('Copying the app files');
+    // shortcut: files deleted in a later version stay behind in the copy; harmless unless a later version must not find one
+    fs.cpSync(res('code'), repoRoot, { recursive: true, force: true }); // data/ and .env are not in the bundle, so they stay
+    const uv = res(path.join('bin', WIN ? 'uv.exe' : 'uv'));
+    say('Installing Python 3.13');
+    await run(uv, ['venv', '--python', '3.13', '--allow-existing', '.venv'], (l) => say(`Installing Python 3.13: ${l.slice(0, 80)}`));
+    say('Installing the libraries (the longest step)');
+    await run(uv, ['pip', 'install', '--python', venvPython, '-e', '.[all]', '-c', 'constraints.txt'], (l) => say(l.slice(0, 100)));
+    fs.writeFileSync(marker, JSON.stringify({ version: bundle.version, at: new Date().toISOString() }));
+  } finally {
+    if (!setup.isDestroyed()) setup.destroy();
+  }
+}
+
 async function start() {
   const where = `Folder:\n${repoRoot}`;
-  if (!fs.existsSync(path.join(repoRoot, '.venv', 'bin', 'python'))) {
+  if (bundle) {
+    try { await setUp(); } catch (e) {
+      return fail('Setting up did not finish.', `${e.message}\n\nCheck the internet connection, then open the app again: it starts the set-up over.\n\n${where}`);
+    }
+  } else if (!fs.existsSync(venvPython)) {
     return fail('The backend is not installed yet.', `The Python environment (.venv) is missing.\n\n${where}`);
   }
 
   const PATH = await loginShellPath();
   const claude = claudeStatus(PATH); // asked while the backend starts
-  child = spawn('make', ['api'], {
+  // A download starts uvicorn itself, unless an API already answers (a dev API on this machine): the app then uses that one.
+  const [cmd, args] = bundle
+    ? [venvPython, ['-m', 'uvicorn', 'edgewise.api.app:app', '--host', '127.0.0.1', '--port', String(API_PORT)]]
+    : ['make', ['api']];
+  if (bundle && await healthy(API_PORT)) {
+    openWindow(API_PORT);
+    win.once('show', () => askClaude(claude));
+    return;
+  }
+  child = spawn(cmd, args, {
     cwd: repoRoot,
-    env: { ...process.env, PATH },
-    detached: true, // own process group, so the whole tree can be killed on quit
+    env: { ...process.env, PATH, PYTHONUTF8: '1' }, // Windows reads files as cp1252 without it; the vault and configs are UTF-8
+    detached: !WIN, // own process group (Mac), so the whole tree can be killed on quit; Windows uses taskkill /T
+    windowsHide: true,
     stdio: ['ignore', 'ignore', 'pipe'],
   });
   child.stderr.on('data', (d) => { stderrTail = (stderrTail + d).slice(-1500); });
   child.on('error', (err) => { stderrTail += `\n${err.message}`; });
   const closed = new Promise((resolve) => child.once('close', resolve)); // stdio fully drained
 
+  const what = bundle ? 'The backend' : 'make api';
   const state = await waitForBackend();
   if (state === 'exited') {
     await Promise.race([closed, new Promise((r) => setTimeout(r, 1000))]);
@@ -203,11 +287,11 @@ async function start() {
     const output = stderrTail.trim();
     const detail = child.signalCode && !output
       ? `${how}\n\nIt printed nothing, so it was stopped from outside, most likely by another copy of the app or a test quitting. Reopening the app should work.\n\n${where}`
-      : `${how}\n\nLast output of make api:\n${output || '(nothing)'}\n\n${where}`;
-    return fail('make api stopped right after starting.', detail);
+      : `${how}\n\nLast output of ${what}:\n${output || '(nothing)'}\n\n${where}`;
+    return fail(`${what} stopped right after starting.`, detail);
   }
   if (state === 'timeout') {
-    return fail(`make api did not answer within ${HEALTH_TIMEOUT_MS / 1000} seconds.`, `Last output of make api:\n${stderrTail.trim() || '(nothing)'}\n\n${where}`);
+    return fail(`${what} did not answer within ${healthMs() / 1000} seconds.`, `Last output of ${what}:\n${stderrTail.trim() || '(nothing)'}\n\n${where}`);
   }
   openWindow(API_PORT);
   win.once('show', () => askClaude(claude));

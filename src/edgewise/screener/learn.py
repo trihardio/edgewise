@@ -22,7 +22,6 @@ plan price at decision time).
 
 from __future__ import annotations
 
-import fcntl
 import json
 import math
 import os
@@ -36,6 +35,7 @@ from typing import Any
 
 import pandas as pd
 
+from edgewise.core import fcntl_compat as fcntl  # Windows too (D-203)
 from edgewise.data.market import load_ohlcv
 
 ROOT = Path(__file__).resolve().parents[3]

@@ -107,6 +107,8 @@ vault note following the rules in `How Claude Uses This Vault.md`. Use `[[wikili
   front-month futures `COMEX:GC1!` (gold), `NYMEX:CL1!` (WTI), DEX tokens `DEX:<chain>:<address>`. In file names use `-` instead
   of `:`. Futures roll: continuous contracts jump at each roll, so say so in any commodity backtest.
 - Secrets only in `.env`. Never commit keys.
+- **Windows too (D-203):** the backend runs on Windows in the download. No POSIX-only module at import time (`fcntl` goes
+  through `edgewise.core.fcntl_compat`, `resource`/`SIGUSR1` behind a platform check), and read and write text as UTF-8.
 
 ## Commands
 ```

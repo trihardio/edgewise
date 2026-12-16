@@ -9,7 +9,6 @@ are removed. Scans run in their own processes, so appends take a file lock.
 
 from __future__ import annotations
 
-import fcntl
 import json
 import time
 from datetime import datetime
@@ -19,6 +18,7 @@ from zoneinfo import ZoneInfo
 
 import yaml
 
+from edgewise.core import fcntl_compat as fcntl  # Windows too (D-203)
 from edgewise.core.jsonsafe import sanitize
 from edgewise.screener import CACHE
 

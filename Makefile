@@ -71,6 +71,13 @@ desktop-app:     ## build the .app into desktop/out/ (drag it to /Applications)
 	npm --prefix desktop run package
 	@echo "Drag the .app above to /Applications to keep it in the Dock."
 
+desktop-constraints: ## pin the download's library versions to this .venv (desktop/constraints.txt; commit it)
+	$(PY) -m pip freeze --exclude-editable > desktop/constraints.txt
+
+desktop-dist:    ## the download for this Mac (zip in desktop/out/; Windows is built on GitHub, D-203): code + uv, set up on first launch
+	$(MAKE) desktop-constraints ui-build
+	cd desktop && node package.js --dist
+
 run-all:         ## run every pending setup step in RUN_ALL.md (idempotent)
 	bash scripts/run_all.sh
 

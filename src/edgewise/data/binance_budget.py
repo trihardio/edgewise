@@ -11,7 +11,6 @@ Spot (api.binance.com) has its own limit and is not counted here.
 from __future__ import annotations
 
 import contextlib
-import fcntl
 import json
 import math
 import threading
@@ -22,6 +21,8 @@ import urllib.request
 from collections.abc import Callable, Iterator
 from pathlib import Path
 from typing import Any
+
+from edgewise.core import fcntl_compat as fcntl  # Windows too (D-203)
 
 ROOT = Path(__file__).resolve().parents[3]
 STATE = ROOT / "data" / "cache" / "binance_budget.json"

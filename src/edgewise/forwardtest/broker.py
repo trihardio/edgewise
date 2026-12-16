@@ -46,7 +46,6 @@ upgrade if forward results diverge from fills seen at the broker.
 
 from __future__ import annotations
 
-import fcntl
 import json
 import math
 import os
@@ -65,6 +64,7 @@ import yaml
 
 from edgewise.backtest import batch
 from edgewise.backtest.engine import Costs
+from edgewise.core import fcntl_compat as fcntl  # Windows too (D-203)
 from edgewise.data.market import CEX, load_ohlcv
 from edgewise.forwardtest import early, exits, setups
 from edgewise.portfolio import leverage as levmod

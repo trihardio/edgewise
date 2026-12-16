@@ -21,7 +21,6 @@ the Mac app) share it under a file lock; the one that does not get the lock skip
 from __future__ import annotations
 
 import contextlib
-import fcntl
 import hashlib
 import json
 import logging
@@ -33,6 +32,7 @@ from datetime import datetime
 from typing import Any
 from zoneinfo import ZoneInfo
 
+from edgewise.core import fcntl_compat as fcntl  # Windows too (D-203)
 from edgewise.core.jsonsafe import sanitize
 from edgewise.screener import CACHE
 

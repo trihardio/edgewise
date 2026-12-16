@@ -11,6 +11,7 @@ import logging
 import re
 import signal
 import subprocess
+import sys
 import threading
 import time
 import uuid
@@ -86,7 +87,8 @@ UI_DIST = ROOT / "ui" / "dist"
 # sends SIGUSR1 and every thread's stack is appended to this file. A file, because the Mac app keeps 1,500 chars of stderr.
 (ROOT / "data" / "cache").mkdir(parents=True, exist_ok=True)
 STACKS = open(ROOT / "data" / "cache" / "api-stacks.log", "a")  # noqa: SIM115 - faulthandler writes to it for the process's life
-faulthandler.register(signal.SIGUSR1, file=STACKS, all_threads=True)
+if hasattr(signal, "SIGUSR1"):  # not on Windows (D-203)
+    faulthandler.register(signal.SIGUSR1, file=STACKS, all_threads=True)
 # the chart's intervals, TradingView's row (Rassam, 2026-11-27): 1m 3m 5m 15m 30m 1h 2h 3h 4h D W
 TIMEFRAMES = {"1m": 60, "3m": 180, "5m": 300, "15m": 900, "30m": 1_800, "1h": 3_600, "2h": 7_200, "3h": 10_800,
               "4h": 14_400, "1d": 86_400, "1w": 604_800}
@@ -1438,7 +1440,8 @@ def _raise_file_limit() -> int:
 
 @contextlib.asynccontextmanager
 async def _lifespan(_app: FastAPI):  # starts the thread that writes each day's brief after the close
-    logging.getLogger("uvicorn.error").info("Open-file limit: %s", _raise_file_limit())
+    if sys.platform != "win32":  # Windows has no `resource` module and no such per-process limit (D-203)
+        logging.getLogger("uvicorn.error").info("Open-file limit: %s", _raise_file_limit())
     brief_daily.start()
     q_vol.start_watch()  # keeps a saved volatility surface for the hours Yahoo has no option quotes
     q_gex.start_watch()  # same for dealer gamma: Yahoo blanks open interest outside US hours

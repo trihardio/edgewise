@@ -21,6 +21,7 @@ data/portfolio/*
 logs/*
 !logs/.gitkeep
 *.parquet
+!tests/fixtures/**/*.parquet
 *.duckdb
 
 # Backtest artefacts (reports live in the vault; heavy html plots don't)

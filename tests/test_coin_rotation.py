@@ -31,7 +31,8 @@ def test_the_labs_weights_come_out_again():
 def test_the_labs_btc_eth_sleeve_comes_out_again():
     d = {k: pd.DataFrame(FIX[f"major_{k}"], pd.date_range(end=LAST, periods=len(FIX["major_close"])), ["BTCUSDT", "ETHUSDT"])
          for k in ("close", "high", "low")}
-    np.testing.assert_allclose(cr.trend(d, cr.PICKS["trend"]["2026"]).tail(12), FIX["want_trend"], atol=1e-12)
+    np.testing.assert_allclose(cr.trend(d, cr.PICKS["trend"]["2026"]).tail(12), FIX["want_trend"], atol=1e-6)
+    # 1e-6: the prices are 32-bit, and their logarithm differs in the last digit between processors (6e-8 on Linux)
     don = cr._state({k: v.tail(60) for k, v in d.items()}, "don", 20)
     assert set(np.unique(don)) <= {-1.0, 0.0, 1.0}
 

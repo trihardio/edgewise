@@ -5999,3 +5999,21 @@ newer version ... plus something MB, like how many seconds ... make the download
 - **Limits:** the repo is private, so the check needs a person with access who is signed in with `gh`. Without that the app stays quiet and works as before.
   Copies from v2026.12.16 have no updater and need one new zip. A change to `desktop/main.js` itself also needs a new zip.
 - **If it stops half way:** the next launch sets up again from the app's own copy. `data/` and `.env` are never in the archive.
+
+## D-224 · Heavy jobs queue two at a time, and code and UI work can go to the cloud (2026-12-23)
+**accepted** · 2026-12-23 · Rassam: run many Claude tabs and agents without the Mac (M3, 8 GB) locking up, and "calculate everything to get the best
+performance and output from my Mac".
+- **Queue:** `scripts/heavy.py <command>` holds one of two places shared by all tabs and runs at low priority. A hook in `.claude/settings.local.json` (this
+  Mac only) sends back research scripts, batch, improve, breadth, brief-backtest, the full test suite and the UI build when they skip it.
+- **Why two:** four 700-900 MB jobs took 18-33 s one at a time, 17-20 s two at a time, 18-20 s three at a time with the most swapping. Jobs near 100 MB took
+  4.9 s one at a time, 2.7 s two at a time and 1.8 s four at a time, so small jobs skip the queue. The Mac was in use during the test: read these as rough.
+- **Inline Python** (`python - <<EOF`, `context-mode`): of 4,349 past runs 73% took under 5 s, and the text does not show which are large. So a run that touches
+  research data passes, except while two of the project's Python jobs hold over 400 MB each; then it is sent to the queue. Memory is the Mac's own footprint
+  figure: `ps` showed 37 MB for a 450 MB job. Two large inline runs that start in the same moment still both pass.
+- **Cloud:** 4 processors, 15 GB of memory, no swap in use. Binance and Yahoo are blocked there and `data/` is not in the repo, so backtests stay on the Mac.
+  Setup and the UI build took 42 s in total, the full suite 403 s: 2,294 passed, 3 failed. Fixed the same day, all in the tests: the parquet fixture
+  of `test_unlock_short.py` was ignored by git, `test_stoch_rsi.py` allowed no rounding, and `test_coin_rotation.py` was stricter than its 32-bit prices. The suite also
+  rewrites three tracked files there (`docs/agent-canvas.html`, the Kalman fixture, `Agent Map.md`): leave them out of a cloud commit.
+- **What fills the memory:** Voicebox holds 5.4 GB while its voice model is loaded and 0.6 GB idle. A Claude tab with its MCP servers is about 0.42 GB. The
+  Lemma API reaches about 1.3 GB once the Stocks screen has been opened.
+- **Tried and dropped:** handing pyarrow's spare memory back after loading the Stocks data (671-933 MB without, 697-860 MB with), and another pyarrow allocator.

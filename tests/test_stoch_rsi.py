@@ -34,7 +34,7 @@ def test_range_and_warmup():
     assert k.iloc[:29].isna().all() and k.iloc[29:].notna().all()
     assert d.iloc[:31].isna().all() and d.iloc[31:].notna().all()
     for s in (k, d):
-        assert s.dropna().between(0, 100).all()
+        assert s.dropna().between(-1e-9, 100 + 1e-9).all()  # Linux gives 100.00000000000001
 
 
 def test_causal():

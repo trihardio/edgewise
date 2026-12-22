@@ -48,7 +48,11 @@ When a round finds nothing, say what changes next; "nothing passed" alone does n
 - **Bots and agent teams use his Claude plan.** Say how big a run is before starting one he did not ask for.
 - **Other Claude tabs may be editing this folder.** Check `git status` and `ListAgents` when a file changes under you. Commit and push
   only when he asks.
-- The Mac has 8 GB of memory: load only the columns and dates needed, and run few heavy jobs at once.
+- The Mac has 8 GB of memory: load only the columns and dates needed. Heavy jobs (research scripts, batch, improve, the full test suite,
+  the UI build) go through `.venv/bin/python scripts/heavy.py <command>`: two run at once across all tabs, the rest wait. A hook
+  sends back the ones that skip it. Use subagents inside one tab rather than more tabs.
+- Code and UI work can run in a cloud session (D-224), which sees only what is pushed to GitHub, without `data/`, `.env` or market feeds. There
+  (`CLAUDE_CODE_REMOTE=true`) set up first: `python3 -m venv .venv && .venv/bin/pip install -e '.[all,dev]'`, and `npm --prefix ui ci`.
 - Write down what lasts: a decision in `vault/90-Decisions/Decision Log.md` (check the top number first), a tested idea in its ledger,
   failures included. Never delete Rassam's own text.
 

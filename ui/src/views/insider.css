@@ -1,18 +1,24 @@
 /* Insider (D-167): the page kit's tiles and panels; colours from tokens.css only. */
-.ins-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s3); }
+.ins-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s4); }
 .ins-wide { grid-column: span 12; }
 .ins-main { grid-column: span 8; }
 .ins-side { grid-column: span 4; }
 @media (max-width: 1280px) { .ins-main, .ins-side { grid-column: span 12; } }
-.ins .tiles { margin-bottom: var(--s3); }
-.ins-pad { padding: var(--s3); }
-.ins-empty { color: var(--mute); font-size: var(--text-sm); padding: var(--s3); margin: 0; }
+.ins-lead { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--s4) var(--s5); padding: var(--s2) var(--s4) var(--s4); }
+@media (max-width: 1280px) { .ins-lead { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.ins-lead > div { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.ins-lead span { font-size: var(--text-sm); color: var(--mute); }
+.ins-lead b { font-size: var(--figure); font-weight: 500; line-height: 1.15; letter-spacing: -0.025em; }
+.ins-lead p { font-size: var(--text); line-height: 1.45; color: var(--text-2); }
+.ins-lead small { font-size: var(--text-xs); color: var(--faint); line-height: 1.5; }
+.ins-pad { padding: var(--s2) var(--s4) var(--s4); }
+.ins-empty { color: var(--mute); font-size: var(--text-sm); line-height: 1.5; padding: var(--s3) var(--s4); margin: 0; }
+.ins-pad .ins-empty { padding-inline: 0; }
 
 /* feeds: the reference's socket tiles */
 .ins-feeds { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
 @media (max-width: 1280px) { .ins-feeds { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-.ins-feeds li { display: flex; flex-direction: column; gap: 2px; padding: var(--s3); border-right: 1px solid var(--line); min-width: 0; }
-.ins-feeds li:last-child { border-right: 0; }
+.ins-feeds li { display: flex; flex-direction: column; gap: 2px; padding: var(--s2) var(--s4) var(--s4); min-width: 0; }
 .ins-feed-name { font-size: var(--text-sm); color: var(--text-2); }
 .ins-feeds b { display: flex; align-items: center; gap: 6px; font-weight: 600; font-size: var(--text); color: var(--mute); }
 .ins-feeds small { font-size: var(--text-xs); color: var(--faint); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -28,19 +34,21 @@
 /* move tables */
 .ins-scroll { max-height: 420px; overflow: auto; }
 .ins-table td { font-size: var(--text-sm); }
-.ins-status { font-size: var(--text-xs); padding: 1px 6px; border: 1px solid var(--line-strong); border-radius: 3px; color: var(--mute); }
-.ins-status.is-observed { color: var(--data); border-color: var(--data); }
+.ins-table th:first-child, .ins-table td:first-child, .ins-crowd-table th:first-child, .ins-crowd-table td:first-child { padding-left: var(--s4); }
+.ins-pad .ins-crowd-table th:first-child, .ins-pad .ins-crowd-table td:first-child { padding-left: 0; }
+.ins-status { font-size: var(--text-xs); color: var(--mute); }
+.ins-status.is-observed { color: var(--data); }
 .ins-tx { color: var(--data); text-decoration: none; font-family: var(--font-mono); font-size: var(--text-xs); }
 .ins-tx:hover, .ins-tx:focus-visible { text-decoration: underline; }
 .ins-who { color: var(--text-2); font-family: var(--font-mono); font-size: var(--text-xs); }
 .ins-who.is-known { color: var(--text-1); font-family: var(--font); font-size: var(--text-sm); }
 .ins-times { font-style: normal; margin-left: 4px; color: var(--glow); font-size: var(--text-xs); }
-.ins-risk { margin-left: var(--s2); font-size: var(--text-xs); color: var(--ind-2); border: 1px solid var(--ind-2); border-radius: 3px; padding: 0 5px; }
+.ins-risk { margin-left: var(--s2); font-size: var(--text-xs); color: var(--ind-2); border: 1px solid var(--ind-2); border-radius: var(--radius); padding: 0 5px; }
 .ins-table tr.is-flagged td:first-child { box-shadow: inset 2px 0 0 var(--ind-2); }
 
 /* smart money */
 .ins-bars { list-style: none; margin: 0 0 var(--s3); padding: 0; display: grid; gap: 6px; }
-.ins-bars li { display: grid; grid-template-columns: 52px minmax(0, 1fr) 76px 52px; align-items: center; gap: var(--s2); font-size: var(--text-sm); }
+.ins-bars li { display: grid; grid-template-columns: 52px minmax(0, 1fr) 76px 92px; align-items: center; gap: var(--s2); font-size: var(--text-sm); }
 .ins-coin { color: var(--text-1); }
 .ins-bar { display: flex; height: 8px; background: var(--line); border-radius: 2px; overflow: hidden; }
 .ins-bar i { display: block; height: 100%; }

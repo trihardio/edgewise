@@ -1,6 +1,8 @@
-import { Component, lazy, Suspense, useEffect, useRef, useState, type ReactNode } from 'react'
+import { Component, lazy, Suspense, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { api, useQuery, type Meta } from './api'
-import { AppMark, HUB, NAV } from './components/AppMenu'
+import { BookOpen, Search } from 'lucide-react'
+import { AppMark, HUB, SiteNav } from './components/AppMenu'
+import { TheoButton } from './theo/TheoButton'
 import { UsageMeter } from './components/UsageMeter'
 import { ShortcutSheet } from './components/ShortcutSheet'
 import { ScanDialog } from './screener/ScanDialog'
@@ -17,7 +19,7 @@ import { setState, useStore, type View } from './lib/store'
 import { Splash } from './splash/Splash'
 import './app.css'
 
-const Theo = lazy(() => import('./theo/Theo')) // the Lemma agent's button and chat panel, on every screen (D-202)
+const Theo = lazy(() => import('./theo/Theo')) // the Lemma agent's chat panel, on every screen (D-202)
 
 // Each screen is its own chunk: the window opens on the hub without loading the chart or the tables behind it,
 // and a screen that fails to load shows its own message (ViewBoundary) instead of taking the app down.
@@ -101,9 +103,10 @@ function Sessions({ tz, now }: { tz: string; now: Date }) {
 }
 
 /** The one bar on every screen except the chart (which has TradingView's toolbar): the name (back to the hub), the
- *  sections, then the clock, the markets' sessions and the alerts. */
+ *  section menus, then search, alerts, the markets' sessions, Explain mode and Theo. */
 function TopBar({ meta }: { meta: Meta }) {
   const view = useStore((s) => s.view)
+  const explain = useStore((s) => s.explain)
   const now = useNow(15_000)
   const tz = meta.display_timezone
   return (
@@ -112,12 +115,11 @@ function TopBar({ meta }: { meta: Meta }) {
         <AppMark />
         <span>{meta.name}</span>
       </button>
-      <nav className="site-nav" aria-label="Sections">
-        {NAV.map(({ view: v, label, short }) => (
-          <button key={v} type="button" aria-current={v === view ? 'page' : undefined} onClick={() => setState({ view: v })} title={label}>{short}</button>
-        ))}
-      </nav>
+      <SiteNav />
       <div className="site-end">
+        <button type="button" className="site-search" onClick={() => setState({ searchOpen: true })}>
+          <Search size={15} strokeWidth={1.8} aria-hidden="true" /><span>Search a stock or coin</span><kbd>⌘K</kbd>
+        </button>
         <UpNext tz={tz} />
         <BreakingNews />
         <Notifications />
@@ -125,7 +127,12 @@ function TopBar({ meta }: { meta: Meta }) {
         {!meta.execution.live_enabled && (
           <span className="site-paper" title="Live order execution is off. Nothing in this app sends an order.">Paper only</span>
         )}
+        <button type="button" className="site-icon" aria-pressed={explain} onClick={() => setState({ explain: !explain })} aria-label="Explain mode"
+          title={explain ? 'Explain mode is on: plain words under each heading. Click for the compact view.' : 'Explain mode is off. Click to add plain words under each heading.'}>
+          <BookOpen size={18} strokeWidth={1.6} aria-hidden="true" />
+        </button>
         <UsageMeter />
+        <TheoButton />
       </div>
     </header>
   )
@@ -159,7 +166,9 @@ export default function App() {
   const meta = useQuery('meta', api.meta)
   const view = useStore((s) => s.view)
 
+  const explain = useStore((s) => s.explain)
   useEffect(() => { if (meta.data) document.title = meta.data.name }, [meta.data])
+  useLayoutEffect(() => { document.documentElement.dataset.explain = explain ? 'on' : 'off' }, [explain])
 
   // Sits over whichever screen is underneath while startup goes on; it removes itself (once per window load).
   const splash = <Splash ready={Boolean(meta.data || meta.error)} />

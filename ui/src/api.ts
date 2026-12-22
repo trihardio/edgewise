@@ -1494,6 +1494,8 @@ export const api = {
   plan: (body: PlanRequest) => post<Plan>('/api/plan', body),
   // reads took 2.9 s warm and 6.2 s cold (27 s before ccxt_client loaded each venue once, 2026-12-04); a read that never
   // answered kept the panel, the chart's paper lines and the Screener's Paper buttons empty, as they share one request
+  /** the bots' ledger in totals: closed results only, no prices, answers at once */
+  paperSummary: () => request<{ accounts: Record<string, { start: number; realized: number; trades: number; wins: number; open: number }>; orders: number }>('/api/paper/summary'),
   paper: () => request<PaperBook>('/api/paper', { signal: AbortSignal.timeout(60_000) }),
   paperHand: () => request<PaperBook>('/api/paper/hand', { signal: AbortSignal.timeout(60_000) }),
   paperSetups: (items: SetupKey[], job_id: string | null) => post<{ results: PaperSetupResult[] }>('/api/paper/setups', { items, job_id }),

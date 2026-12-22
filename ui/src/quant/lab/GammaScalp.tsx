@@ -160,7 +160,7 @@ function Body({ s, laneAt, setLaneAt, loading }: { s: Session; laneAt: number; s
         <div className="tile"><span>After hedge costs</span><b className={`num ${tone(lane.exact_after_costs)}`}>{signed(lane.exact_after_costs)}</b><small className="num">costs {usd(lane.costs)} at {usd(s.cost.per_share, 3)}/share</small></div>
       </div>
       <div className="qm-gamma-grid">
-        <Panel title="Gamma field: one session through ten expiries" cls="qm-gamma-field"
+        <Panel title="Gamma field: one session through ten expiries" plain="A simulated trading day, showing how fast an option’s sensitivity changes." cls="qm-gamma-field"
           info={<Info label="How this is built"><Method s={s} /></Info>}
           aside={<>
             <button type="button" className="btn btn-quiet btn-sm" aria-pressed={orbit} onClick={() => setOrbit(!orbit)}>Orbit</button>
@@ -176,16 +176,16 @@ function Body({ s, laneAt, setLaneAt, loading }: { s: Session; laneAt: number; s
           </div>
         </Panel>
         <div className="qm-gamma-side">
-          <Panel title="Gamma P&L vs decay" aside={<LanePick s={s} at={laneAt} onPick={setLaneAt} />}>
+          <Panel title="Gamma P&L vs decay" plain="What price swings earn against what the option loses as time passes." aside={<LanePick s={s} at={laneAt} onPick={setLaneAt} />}>
             <PnlChart s={s} lane={lane} upto={at} />
           </Panel>
-          <Panel title="Spot">
+          <Panel title="Spot" plain="The simulated price and each point where the position was rebalanced.">
             <SpotChart s={s} upto={at} />
           </Panel>
-          <Panel title="Banked per rebalance" aside={<span className="mute">{lane.days}d lane, log $</span>}>
+          <Panel title="Banked per rebalance" plain="The gain locked in at each rebalance." aside={<span className="mute">{lane.days}d lane, log $</span>}>
             <BankChart s={s} lane={lane} upto={at} />
           </Panel>
-          <Panel title="Breakeven move per day vs move delivered">
+          <Panel title="Breakeven move per day vs move delivered" plain="How far the price had to move to pay for the option, and how far it did.">
             <MoveChart s={s} />
           </Panel>
         </div>

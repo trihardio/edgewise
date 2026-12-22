@@ -21,6 +21,21 @@ unread. Add the new round's rows at the top when a round ends.
 - Round 12's rows (2026-12-10) were added by its tester; rules in `scripts/research/crypto_round12/PREREG.md`.
 - Round 13's rows (2026-12-11) were written by the lead from W4's report; rules in `scripts/research/crypto_round13/PREREG.md`.
 
+## Round 18 (2026-12-22, D-215): rows added after the round
+| # | Idea | Side | Data | Windows | Result | Verdict | Source |
+|---|---|---|---|---|---|---|---|
+| R18-1 | Flow Book guard: no new entries for 7 days after a market-wide liquidity loss | both | Flow Book panel | Design 2020-09 to 2023; one read 2024-26 | Sharpe 1.88 to 2.30, then 1.67 to 1.62; percentile 57 of random guards | fails | round18/shock |
+| R18-2 | Listing Decay Short, stop judged on the 4-hour close | short | round 17 listing panel | Design; one read 2024-26 | +0.264R to +0.379R, then +0.206R to +0.260R; Sharpe +0.14 against a 0.15 bar; drawdown 4.2% to 4.8%; worst trade -3.78R | near miss, fails 1 of 5 | round18/shock |
+| R18-3 | BTC dominance shocks, CPI/jobs/Fed, cascades (open interest), sweeps, coin dumps as reasons to cut the Flow Book | both | perp bars, `metrics` | Design only | Each costs the book 0.11% to 0.20% against about 0.35% to leave and return | no action pays | round18/shock |
+| R18-4 | Order-book depth collapse as a guard (`bookDepth`) | both | 2023 on | Design only | Book +0.020% on low-depth days, +0.015% on others | dead | round18/shock |
+| R18-5 | Sweeps confirmed by an open-interest drop, BTC and ETH entries | both | 1m, open interest | Design only | Nothing left after costs | dead | round18/shock |
+| R18-6 | Buy alts against BTC after a shock | pair | perp bars | Design only; 2024-26 unread | +0.81% a trade net, about zero without the 10 best trades | not frozen | round18/shock |
+| R18-7 | Spot-flow blend: 7-day spot taker share, 14-day hourly skew, residual momentum | both | spot and perp daily | Design 2020-09 to 2023; one read 2024-26 | Sharpe 1.52 then -0.12; drawdown 15.8% then 35.3% | fails 4 of 5 | round18/sleeves |
+| R18-8 | Trend, long or flat, on majors beside the Flow Book | long | daily | Design only (the trend family has read 2024-26) | Sharpe 1.27, correlation -0.21; mix 1.66 to 2.20 | design only, Rassam's call | round18/sleeves |
+| R18-9 | Open interest change, spot/perp volume share, token supply as daily ranks | both | `metrics`, DefiLlama | Design only | No mean edge; retail ratio and premium repeat the Flow Book | dead | round18/sleeves |
+| R18-10 | Crash-gap inventory (R17), blind rebuild | pair | hourly, trades | Known windows | +6.07% a year, +1.85% at 2x costs; Treasury bills 4.48%; 2025-26 7.0% against 8.0% | real, not worth wiring | round18/review_gap |
+| R18-11 | Volatility forecasts (HAR, EWMA, range-based, DVOL) for bands and for sizing BTC, ETH, IHSG, Flow Book | | hourly, daily | Design only | 41 band tests and 16 sizing overlays, none passes | null | round18/models |
+
 ## Round 17 (2026-12-22, D-208): rows added after the round
 | # | Idea | Side | Data | Windows | Result | Verdict | Source |
 |---|---|---|---|---|---|---|---|

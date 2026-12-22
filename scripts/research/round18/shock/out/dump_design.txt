@@ -1,0 +1,21 @@
+[slot after 64s]
+BASE sr 1.88 yr 32.8 dd 14.0
+                                               0                               1                               2
+version           cover short after its DUMP 24h  cover short after its DUMP 72h  cover short after its PUMP 24h
+covers                                       135                             135                              19
+days                                          76                             144                              35
+sr                                          1.99                            1.95                            1.86
+yr                                         35.36                           34.36                           32.38
+dd                                         14.18                           14.48                           13.79
+sr2x                                        1.98                            1.94                            1.86
+rand_p95                                    1.92                            1.97                            1.89
+gain_total                                  8.69                            5.36                           -1.23
+best_day                                    1.46                            1.46                            0.17
+without_best_day                            7.23                            3.89                            -1.4
+best5                                       5.28                            5.66                             0.6
+odd                                         2.73                            3.46                           -0.76
+even                                        5.96                             1.9                           -0.47
+2020                                        1.65                            0.91                           -0.68
+2021                                        5.28                            2.63                           -0.97
+2022                                       -0.18                           -0.35                            0.17
+2023                                        1.93                            2.17                            0.25

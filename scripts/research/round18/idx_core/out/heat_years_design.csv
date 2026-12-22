@@ -1,0 +1,301 @@
+period,port,count,year,ret
+design,v10,init,2005,8.15
+design,v10,init,2006,23.32
+design,v10,init,2007,7.51
+design,v10,init,2008,0.18
+design,v10,init,2009,13.62
+design,v10,init,2010,19.19
+design,v10,init,2011,-8.09
+design,v10,init,2012,14.21
+design,v10,init,2013,-1.56
+design,v10,init,2014,-9.1
+design,v10,init,2015,-0.18
+design,v10,init,2016,17.45
+design,v10,init,2017,23.9
+design,v10,init,2018,4.45
+design,v10,init,2019,-5.62
+design,v10,init ex10,2005,7.41
+design,v10,init ex10,2006,23.02
+design,v10,init ex10,2007,9.7
+design,v10,init ex10,2008,0.21
+design,v10,init ex10,2009,11.92
+design,v10,init ex10,2010,5.63
+design,v10,init ex10,2011,-13.01
+design,v10,init ex10,2012,-3.05
+design,v10,init ex10,2013,-3.65
+design,v10,init ex10,2014,-9.0
+design,v10,init ex10,2015,-0.17
+design,v10,init ex10,2016,2.17
+design,v10,init ex10,2017,-7.25
+design,v10,init ex10,2018,-0.04
+design,v10,init ex10,2019,-6.39
+design,v10,trail,2005,11.25
+design,v10,trail,2006,21.5
+design,v10,trail,2007,30.69
+design,v10,trail,2008,0.19
+design,v10,trail,2009,12.75
+design,v10,trail,2010,21.09
+design,v10,trail,2011,-7.39
+design,v10,trail,2012,19.13
+design,v10,trail,2013,0.44
+design,v10,trail,2014,-12.71
+design,v10,trail,2015,1.27
+design,v10,trail,2016,18.99
+design,v10,trail,2017,29.79
+design,v10,trail,2018,4.43
+design,v10,trail,2019,-5.43
+design,v10,trail ex10,2005,6.35
+design,v10,trail ex10,2006,15.59
+design,v10,trail ex10,2007,29.01
+design,v10,trail ex10,2008,0.19
+design,v10,trail ex10,2009,10.5
+design,v10,trail ex10,2010,10.17
+design,v10,trail ex10,2011,-10.7
+design,v10,trail ex10,2012,-6.26
+design,v10,trail ex10,2013,-2.62
+design,v10,trail ex10,2014,-12.58
+design,v10,trail ex10,2015,1.24
+design,v10,trail ex10,2016,-3.08
+design,v10,trail ex10,2017,2.88
+design,v10,trail ex10,2018,3.64
+design,v10,trail ex10,2019,-5.64
+design,v10,init matched,2005,11.25
+design,v10,init matched,2006,21.5
+design,v10,init matched,2007,29.21
+design,v10,init matched,2008,0.18
+design,v10,init matched,2009,11.48
+design,v10,init matched,2010,20.56
+design,v10,init matched,2011,-7.74
+design,v10,init matched,2012,20.33
+design,v10,init matched,2013,-1.54
+design,v10,init matched,2014,-12.8
+design,v10,init matched,2015,1.25
+design,v10,init matched,2016,20.37
+design,v10,init matched,2017,33.25
+design,v10,init matched,2018,4.04
+design,v10,init matched,2019,-5.44
+design,alt,init,2005,4.35
+design,alt,init,2006,20.22
+design,alt,init,2007,34.81
+design,alt,init,2008,0.24
+design,alt,init,2009,3.73
+design,alt,init,2010,38.23
+design,alt,init,2011,-7.43
+design,alt,init,2012,0.54
+design,alt,init,2013,1.25
+design,alt,init,2014,-12.55
+design,alt,init,2015,7.65
+design,alt,init,2016,2.19
+design,alt,init,2017,5.78
+design,alt,init,2018,13.51
+design,alt,init,2019,-6.96
+design,alt,init ex10,2005,4.35
+design,alt,init ex10,2006,17.51
+design,alt,init ex10,2007,7.8
+design,alt,init ex10,2008,-0.12
+design,alt,init ex10,2009,3.43
+design,alt,init ex10,2010,23.44
+design,alt,init ex10,2011,-9.35
+design,alt,init ex10,2012,0.22
+design,alt,init ex10,2013,-1.82
+design,alt,init ex10,2014,-9.86
+design,alt,init ex10,2015,2.65
+design,alt,init ex10,2016,-1.5
+design,alt,init ex10,2017,4.31
+design,alt,init ex10,2018,6.13
+design,alt,init ex10,2019,-7.86
+design,alt,trail,2005,7.89
+design,alt,trail,2006,17.48
+design,alt,trail,2007,35.67
+design,alt,trail,2008,-0.12
+design,alt,trail,2009,10.12
+design,alt,trail,2010,44.97
+design,alt,trail,2011,-1.59
+design,alt,trail,2012,0.45
+design,alt,trail,2013,5.63
+design,alt,trail,2014,-15.9
+design,alt,trail,2015,8.01
+design,alt,trail,2016,5.18
+design,alt,trail,2017,14.17
+design,alt,trail,2018,15.05
+design,alt,trail,2019,-12.08
+design,alt,trail ex10,2005,8.53
+design,alt,trail ex10,2006,26.05
+design,alt,trail ex10,2007,37.08
+design,alt,trail ex10,2008,-0.1
+design,alt,trail ex10,2009,3.88
+design,alt,trail ex10,2010,13.16
+design,alt,trail ex10,2011,-13.36
+design,alt,trail ex10,2012,-4.18
+design,alt,trail ex10,2013,6.7
+design,alt,trail ex10,2014,-15.76
+design,alt,trail ex10,2015,7.78
+design,alt,trail ex10,2016,-5.23
+design,alt,trail ex10,2017,2.82
+design,alt,trail ex10,2018,-2.21
+design,alt,trail ex10,2019,-9.62
+design,alt,init matched,2005,7.89
+design,alt,init matched,2006,17.48
+design,alt,init matched,2007,35.67
+design,alt,init matched,2008,-0.12
+design,alt,init matched,2009,7.89
+design,alt,init matched,2010,64.46
+design,alt,init matched,2011,-8.1
+design,alt,init matched,2012,-1.61
+design,alt,init matched,2013,5.33
+design,alt,init matched,2014,-17.21
+design,alt,init matched,2015,7.8
+design,alt,init matched,2016,6.73
+design,alt,init matched,2017,14.17
+design,alt,init matched,2018,15.13
+design,alt,init matched,2019,-10.98
+design,calm,init,2005,7.34
+design,calm,init,2006,23.78
+design,calm,init,2007,12.44
+design,calm,init,2008,1.05
+design,calm,init,2009,11.85
+design,calm,init,2010,36.54
+design,calm,init,2011,16.75
+design,calm,init,2012,22.22
+design,calm,init,2013,9.37
+design,calm,init,2014,-4.24
+design,calm,init,2015,1.03
+design,calm,init,2016,5.96
+design,calm,init,2017,13.75
+design,calm,init,2018,8.34
+design,calm,init,2019,-3.09
+design,calm,init ex10,2005,7.15
+design,calm,init ex10,2006,19.89
+design,calm,init ex10,2007,15.35
+design,calm,init ex10,2008,1.88
+design,calm,init ex10,2009,11.9
+design,calm,init ex10,2010,29.0
+design,calm,init ex10,2011,4.24
+design,calm,init ex10,2012,14.67
+design,calm,init ex10,2013,-4.09
+design,calm,init ex10,2014,-2.59
+design,calm,init ex10,2015,1.03
+design,calm,init ex10,2016,1.01
+design,calm,init ex10,2017,-4.9
+design,calm,init ex10,2018,0.08
+design,calm,init ex10,2019,-3.14
+design,calm,trail,2005,5.5
+design,calm,trail,2006,31.19
+design,calm,trail,2007,10.76
+design,calm,trail,2008,-0.88
+design,calm,trail,2009,11.75
+design,calm,trail,2010,78.23
+design,calm,trail,2011,21.73
+design,calm,trail,2012,24.98
+design,calm,trail,2013,11.68
+design,calm,trail,2014,-2.46
+design,calm,trail,2015,-0.03
+design,calm,trail,2016,3.01
+design,calm,trail,2017,23.48
+design,calm,trail,2018,7.2
+design,calm,trail,2019,-4.72
+design,calm,trail ex10,2005,6.58
+design,calm,trail ex10,2006,31.49
+design,calm,trail ex10,2007,9.14
+design,calm,trail ex10,2008,-0.87
+design,calm,trail ex10,2009,11.27
+design,calm,trail ex10,2010,63.35
+design,calm,trail ex10,2011,11.44
+design,calm,trail ex10,2012,10.22
+design,calm,trail ex10,2013,-11.7
+design,calm,trail ex10,2014,-5.5
+design,calm,trail ex10,2015,-0.01
+design,calm,trail ex10,2016,3.29
+design,calm,trail ex10,2017,0.8
+design,calm,trail ex10,2018,1.11
+design,calm,trail ex10,2019,-4.68
+design,calm,init matched,2005,5.5
+design,calm,init matched,2006,31.19
+design,calm,init matched,2007,10.76
+design,calm,init matched,2008,-0.88
+design,calm,init matched,2009,11.75
+design,calm,init matched,2010,78.86
+design,calm,init matched,2011,21.56
+design,calm,init matched,2012,25.01
+design,calm,init matched,2013,10.91
+design,calm,init matched,2014,-2.46
+design,calm,init matched,2015,-0.02
+design,calm,init matched,2016,3.0
+design,calm,init matched,2017,23.51
+design,calm,init matched,2018,7.23
+design,calm,init matched,2019,-4.71
+design,v10+alt,init,2005,5.73
+design,v10+alt,init,2006,25.12
+design,v10+alt,init,2007,16.21
+design,v10+alt,init,2008,0.25
+design,v10+alt,init,2009,13.13
+design,v10+alt,init,2010,31.96
+design,v10+alt,init,2011,-8.15
+design,v10+alt,init,2012,4.36
+design,v10+alt,init,2013,-0.51
+design,v10+alt,init,2014,-11.14
+design,v10+alt,init,2015,0.4
+design,v10+alt,init,2016,11.39
+design,v10+alt,init,2017,12.77
+design,v10+alt,init,2018,11.25
+design,v10+alt,init,2019,-13.8
+design,v10+alt,init ex10,2005,6.7
+design,v10+alt,init ex10,2006,15.38
+design,v10+alt,init ex10,2007,10.53
+design,v10+alt,init ex10,2008,0.24
+design,v10+alt,init ex10,2009,7.7
+design,v10+alt,init ex10,2010,9.47
+design,v10+alt,init ex10,2011,-10.58
+design,v10+alt,init ex10,2012,-1.85
+design,v10+alt,init ex10,2013,-2.98
+design,v10+alt,init ex10,2014,-11.88
+design,v10+alt,init ex10,2015,2.88
+design,v10+alt,init ex10,2016,8.11
+design,v10+alt,init ex10,2017,-1.23
+design,v10+alt,init ex10,2018,1.84
+design,v10+alt,init ex10,2019,-13.81
+design,v10+alt,trail,2005,9.59
+design,v10+alt,trail,2006,22.18
+design,v10+alt,trail,2007,37.79
+design,v10+alt,trail,2008,-0.11
+design,v10+alt,trail,2009,21.77
+design,v10+alt,trail,2010,37.91
+design,v10+alt,trail,2011,-5.28
+design,v10+alt,trail,2012,5.12
+design,v10+alt,trail,2013,1.45
+design,v10+alt,trail,2014,-16.79
+design,v10+alt,trail,2015,2.33
+design,v10+alt,trail,2016,9.35
+design,v10+alt,trail,2017,17.71
+design,v10+alt,trail,2018,6.58
+design,v10+alt,trail,2019,-14.33
+design,v10+alt,trail ex10,2005,5.99
+design,v10+alt,trail ex10,2006,19.09
+design,v10+alt,trail ex10,2007,39.03
+design,v10+alt,trail ex10,2008,0.26
+design,v10+alt,trail ex10,2009,13.22
+design,v10+alt,trail ex10,2010,11.16
+design,v10+alt,trail ex10,2011,-8.85
+design,v10+alt,trail ex10,2012,4.42
+design,v10+alt,trail ex10,2013,-0.1
+design,v10+alt,trail ex10,2014,-17.1
+design,v10+alt,trail ex10,2015,3.89
+design,v10+alt,trail ex10,2016,-5.63
+design,v10+alt,trail ex10,2017,-1.4
+design,v10+alt,trail ex10,2018,0.88
+design,v10+alt,trail ex10,2019,-14.65
+design,v10+alt,init matched,2005,9.59
+design,v10+alt,init matched,2006,22.18
+design,v10+alt,init matched,2007,32.49
+design,v10+alt,init matched,2008,-0.11
+design,v10+alt,init matched,2009,14.48
+design,v10+alt,init matched,2010,35.27
+design,v10+alt,init matched,2011,-7.21
+design,v10+alt,init matched,2012,8.04
+design,v10+alt,init matched,2013,-0.2
+design,v10+alt,init matched,2014,-17.07
+design,v10+alt,init matched,2015,2.27
+design,v10+alt,init matched,2016,9.22
+design,v10+alt,init matched,2017,19.76
+design,v10+alt,init matched,2018,6.29
+design,v10+alt,init matched,2019,-16.67

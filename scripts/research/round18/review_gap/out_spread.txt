@@ -1,0 +1,7 @@
+2026-12-22 02:49 UTC, 81 coins held since July 2026, cost against mid in bp
+      spot250  perp250  spot2500  perp2500
+mean     10.5      3.6      17.9       8.7
+50%       8.5      3.5      15.1       9.0
+75%      13.6      5.2      22.3      12.1
+90%      16.9      6.3      32.7      15.0
+max      82.6     10.8      82.6      20.0

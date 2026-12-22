@@ -1,8 +1,9 @@
-// Startup splash over the app. The film (prism.ts) is drawn by a worker on a canvas handed over to it, so it keeps
+// Startup splash over the app. The film (fan.ts) is drawn by a worker on a canvas handed over to it, so it keeps
 // playing while the app starts underneath; the fade to the app is a browser animation for the same reason.
-// Plays once per window load. Under prefers-reduced-motion it shows the still `Lemma_` and leaves when the app can render.
+// Plays once per window load. Under prefers-reduced-motion it shows the still mark and name and leaves when the app can render.
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { DURATION, FADE_AT } from './prism'
+import { AppMark } from '../components/AppMenu'
+import { DURATION, FADE_AT, WORD } from './fan'
 import './splash.css'
 
 // Module scope: both of App's startup branches and StrictMode share one run, and a canvas can be handed over only once.
@@ -27,7 +28,9 @@ export function Splash({ ready }: { ready: boolean }) {
       canvas.width = Math.round(canvas.clientWidth * dpr)
       canvas.height = Math.round(canvas.clientHeight * dpr)
       const surface = canvas.transferControlToOffscreen()
-      worker.postMessage({ canvas: surface, font: getComputedStyle(canvas).getPropertyValue('--font-mono') }, [surface])
+      const css = getComputedStyle(canvas), v = (name: string) => css.getPropertyValue(name).trim()
+      const ink = { ground: v('--chrome'), text: v('--text-1'), brand: v('--brand'), data: v('--data'), data2: v('--data-2') }
+      worker.postMessage({ canvas: surface, font: `system-ui, ${v('--font')}`, ink }, [surface])
       film = { worker, canvas }
     }
     let fade: Animation | null = null
@@ -58,7 +61,7 @@ export function Splash({ ready }: { ready: boolean }) {
   if (done) return null
   return (
     <div className="splash" ref={box} aria-hidden="true">
-      {still ? <span className="splash-word">Lemma_</span> : <canvas ref={stage} />}
+      {still ? <span className="splash-still"><AppMark size={60} />{WORD}</span> : <canvas ref={stage} />}
     </div>
   )
 }

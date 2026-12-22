@@ -1,0 +1,20 @@
+[slot after 20s]
+== parts: each window started fresh
+SUE     design  cagr   22.0 sharpe 0.97 dd -44.6 over tier 25%/yr t 2.7 not bull -37 trade 6.1% win 39 {2021: 67, 2022: 22, 2023: -5, 2024: 8}
+SUE     sealed  cagr  -11.2 sharpe -0.19 dd -46.2 over tier -11%/yr t -0.9 not bull -21 trade -1.2% win 38 {2025: 20, 2026: -33}
+EP      design  cagr   16.1 sharpe 0.84 dd -37.1 over tier 20%/yr t 2.5 not bull -29 trade 10.4% win 46 {2021: 47, 2022: 16, 2023: -15, 2024: 19}
+EP      sealed  cagr   -6.4 sharpe -0.12 dd -30.9 over tier -8%/yr t -0.7 not bull -10 trade -1.7% win 35 {2025: 6, 2026: -17}
+HI only design  cagr    6.2 sharpe 0.41 dd -31.9 over tier 11%/yr t 1.3 not bull +4 trade 1.4% win 41 {2021: 51, 2022: -17, 2023: -3, 2024: 2}
+HI only sealed  cagr   30.7 sharpe 1.10 dd -24.1 over tier 26%/yr t 1.4 not bull +13 trade 4.7% win 46 {2025: 88, 2026: -13}
+SUE+EP  design  cagr   22.1 sharpe 1.06 dd -31.1 over tier 25%/yr t 3.0 not bull -12 trade 7.6% win 40 {2021: 43, 2022: 17, 2023: 10, 2024: 13}
+SUE+EP  sealed  cagr    8.7 sharpe 0.43 dd -34.6 over tier 8%/yr t 0.7 not bull -7 trade 2.0% win 42 {2025: 38, 2026: -15}
+F2      design  cagr   30.2 sharpe 1.41 dd -23.6 over tier 31%/yr t 3.7 not bull -5 trade 9.6% win 43 {2021: 65, 2022: 33, 2023: 9, 2024: 10}
+   names 121, mean trade without best 5% of names 2.6%, mean loser -11.0%, mean trade / mean loser 0.87, break-even win 23%, worst -36%, hold 44 sessions, daily t 2.69, best-of-43 luck t 2.22, deflated prob 0.68
+   quarterly excess {'2021Q2': -4, '2021Q3': 18, '2021Q4': 25, '2022Q1': 27, '2022Q2': 1, '2022Q3': 10, '2022Q4': 5, '2023Q1': 5, '2023Q2': 8, '2023Q3': 9, '2023Q4': 1, '2024Q1': 1, '2024Q2': -3, '2024Q3': -2, '2024Q4': 14}
+   months positive 58%, worst month -12.6%
+F2      sealed  cagr   42.1 sharpe 1.49 dd -21.1 over tier 34%/yr t 2.4 not bull +10 trade 9.2% win 52 {2025: 99, 2026: -3}
+   names 87, mean trade without best 5% of names 4.4%, mean loser -10.9%, mean trade / mean loser 0.85, break-even win 28%, worst -40%, hold 55 sessions, daily t 2.03, best-of-43 luck t 2.22, deflated prob 0.39
+   quarterly excess {'2025Q1': 12, '2025Q2': -1, '2025Q3': 9, '2025Q4': 4, '2026Q1': 19, '2026Q2': 9, '2026Q3': -1, '2026Q4': 12}
+   months positive 67%, worst month -9.9%
+2025-26 statements 19250 with last filing time after first use 838
+last session 2026-12-11 | next decision on the 10th session of the month; F2 top 15 at the last rebalance: ['2026-11-13', 'AKPI', 'SRTG', 'ABMM', 'BSSR', 'PBID', 'WINS', 'BLES', 'ADMF', 'DMAS', 'PTBA', 'SMAR', 'AADI', 'LSIP', 'ISSP', 'ADRO']

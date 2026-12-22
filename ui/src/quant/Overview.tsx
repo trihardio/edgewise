@@ -6,7 +6,7 @@ import { api, useQuery, type CotSummary, type QuantDistribution, type QuantMeta,
 import { bucketOf } from '../heatmap/scale'
 import { fmtDate, fmtNum, fmtPct, fmtSigned, tone } from '../lib/format'
 import { Select } from '../components/Select'
-import { Info } from '../components/ui'
+import { Info, Skeleton, Term } from '../components/ui'
 import { PAD, Panel, RangeBar, Readout, Ready, scale, tick, ticks, useWidth } from './charts'
 import { fmtDay, fmtInt, fmtMonth, fmtSignedInt, pct, saved } from './format'
 import { Surface3D } from './Surface3D'
@@ -59,9 +59,9 @@ function Histogram({ d }: { d: QuantDistribution }) {
       <p className="q-keyline" aria-hidden="true"><i className="q-key is-s1 is-box" />Actual days <i className="q-key is-ink" />Normal curve</p>
       <dl className="q-facts num">
         <div><dt>Days</dt><dd>{fmtInt(d.n)} <span className="mute">since {fmtDay(d.since)}</span></dd></div>
-        <div><dt>σ, daily</dt><dd>{pct(d.sigma)}</dd></div>
-        <div><dt>Skew</dt><dd>{fmtSigned(d.skew)}</dd></div>
-        <div><dt>Excess kurtosis</dt><dd>{fmtNum(d.kurtosis, 1)}</dd></div>
+        <div><dt><Term k="sigma">σ, daily</Term></dt><dd>{pct(d.sigma)}</dd></div>
+        <div><dt><Term k="skew">Skew</Term></dt><dd>{fmtSigned(d.skew)}</dd></div>
+        <div><dt><Term k="kurtosis">Excess kurtosis</Term></dt><dd>{fmtNum(d.kurtosis, 1)}</dd></div>
         <div><dt>Beyond 2σ</dt><dd>{pct(d.beyond2, 1)} <span className="mute">normal {pct(d.normal2, 1)}</span></dd></div>
         <div><dt>Beyond 3σ</dt><dd>{pct(d.beyond3)} <span className="mute">normal {pct(d.normal3)}</span></dd></div>
       </dl>
@@ -74,7 +74,7 @@ function Distribution({ meta }: { meta: QuantMeta }) {
   const [asset, setAsset] = useState(meta.assets.some((a) => a.key === init) ? init : meta.assets[0].key)
   const q = useQuery(`q:dist:${asset}`, () => api.quant.distribution(asset), REFRESH)
   return (
-    <Panel title="Return distribution" info={<Info label="About the distribution">Daily returns of the chosen asset against a normal curve with the same standard deviation. Hover a bar for its days against the curve.</Info>}
+    <Panel title="Return distribution" plain="How big this market’s daily moves usually are. Tall bars in the middle are ordinary days." cls="is-c6" info={<Info label="About the distribution">Daily returns of the chosen asset against a normal curve with the same standard deviation. Hover a bar for its days against the curve.</Info>}
       aside={<Select aria-label="Asset" className="q-select" value={asset} onChange={(k) => { setAsset(k); save(k) }}
         options={meta.assets.map((a) => ({ value: a.key, label: a.name, hint: a.key }))} />}>
       <Ready q={q} h={330}>{(d) => (
@@ -96,7 +96,7 @@ function VolSurface({ meta, tz }: { meta: QuantMeta; tz: string }) {
   const q = useQuery(`q:vol:${asset}`, () => api.quant.vol(asset), 10 * 60_000)
   const fmt = useCallback((v: number) => pct(v, 0), [])
   return (
-    <Panel title="Implied volatility surface" info={<Info label="About the surface">Implied volatility by strike and expiry. Drag to rotate, pinch to zoom, double-click to reset.</Info>}
+    <Panel title="Implied volatility surface" plain="How big a swing option prices expect, for different dates and price levels. Higher means more nervous." cls="is-c6" info={<Info label="About the surface">Implied volatility by strike and expiry. Drag to rotate, pinch to zoom, double-click to reset.</Info>}
       aside={<Select aria-label="Option underlying" className="q-select" value={asset} onChange={(k) => { setAsset(k); save(k) }}
         options={meta.vol.map((a) => ({ value: a.key, label: a.name, hint: a.key }))} />}>
       <Ready q={q} h={330} failed="No option quotes right now">{(v: QuantVol) => {
@@ -128,7 +128,7 @@ function VolSurface({ meta, tz }: { meta: QuantMeta; tz: string }) {
 function YieldCurve({ q }: { q: ReturnType<typeof useQuery<QuantRates>> }) {
   const fmt = useCallback((v: number) => pct(v, 1), [])
   return (
-    <Panel title="US yield curve" info={<Info label="About the yield curve">US Treasury, 1 month to 30 years, weekly for 2 years. Drag to rotate, pinch to zoom, double-click to reset.</Info>}>
+    <Panel title="US yield curve" plain="What the US government pays to borrow, from one month to thirty years." cls="is-c6" info={<Info label="About the yield curve">US Treasury, 1 month to 30 years, weekly for 2 years. Drag to rotate, pinch to zoom, double-click to reset.</Info>}>
       <Ready q={q} h={330}>{(r) => {
         const y10 = r.stats.find((s) => s.label === '10Y')
         const spread = (k: string) => r.table.find((t) => t.key === k)
@@ -158,7 +158,7 @@ function YieldCurve({ q }: { q: ReturnType<typeof useQuery<QuantRates>> }) {
 function Positioning({ q, onOpen }: { q: ReturnType<typeof useQuery<CotSummary>>; onOpen: (key: string) => void }) {
   const [at, setAt] = useState<string | null>(null)
   return (
-    <Panel title="COT positioning" cls="is-fill" info={<Info label="About COT positioning">CFTC, speculators, 3-year index: where their net position sits in its own 3-year range. Green is the upper third, red the lower third, grey the middle. An extreme is 90 or more, or 10 or less.</Info>}>
+    <Panel title="COT positioning" plain="How heavily large traders lean one way in futures. The far ends mean a crowded trade." cls="is-c6 is-fill" info={<Info label="About COT positioning">CFTC, speculators, 3-year index: where their net position sits in its own 3-year range. Green is the upper third, red the lower third, grey the middle. An extreme is 90 or more, or 10 or less.</Info>}>
       <Ready q={q} h={300}>{(c) => {
         const m = c.markets.find((x) => x.key === at)
         const crowded = c.markets.filter((x) => x.index_3y !== null && (x.index_3y >= 90 || x.index_3y <= 10))
@@ -198,7 +198,7 @@ const rateVal = (v: number, unit: string) => (unit === '%' ? pct(v) : unit === '
 
 function Rates({ q }: { q: ReturnType<typeof useQuery<QuantRates>> }) {
   return (
-    <Panel title="Rates and volatility" cls="is-fill" info={<Info label="Sources">US Treasury and Yahoo.</Info>}>
+    <Panel title="Rates and volatility" plain="Nervousness and interest-rate gauges, with where each sits in its past year." cls="is-fill is-c5" info={<Info label="Sources">US Treasury and Yahoo.</Info>}>
       <Ready q={q} h={300}>{(r) => (
         <table className="table q-rates">
           <thead><tr><th scope="col">Indicator</th><th scope="col" className="r">Last</th><th scope="col" className="r">1 month</th><th scope="col">1-year range</th></tr></thead>
@@ -218,10 +218,9 @@ function Rates({ q }: { q: ReturnType<typeof useQuery<QuantRates>> }) {
 
 // ── returns heatmap ─────────────────────────────────────────────────────────
 
-function Returns() {
-  const q = useQuery('q:returns', api.quant.returns, REFRESH)
+function Returns({ q }: { q: ReturnType<typeof useQuery<QuantReturns>> }) {
   return (
-    <Panel title="Returns heatmap" info={<Info label="About the returns heatmap">Yahoo daily closes. Change to each asset's own last close, up to the date shown; hover a row for its date. Colour deepens in three steps whose width grows with the horizon: 1% for 1D, 15% for 1Y.</Info>}>
+    <Panel title="Returns heatmap" plain="How much each market rose or fell. Green is up, red is down, stronger colour is a bigger move." cls="is-c7" info={<Info label="About the returns heatmap">Yahoo daily closes. Change to each asset's own last close, up to the date shown; hover a row for its date. Colour deepens in three steps whose width grows with the horizon: 1% for 1D, 15% for 1Y.</Info>}>
       <Ready q={q} h={300}>{(d: QuantReturns) => {
         const newest = d.rows.reduce((a, r) => (r.asof && r.asof > a ? r.asof : a), '')
         // markets close on different days, so a day or two apart is normal; only a real gap is flagged in the row
@@ -249,17 +248,61 @@ function Returns() {
   )
 }
 
+// ── the state of the market, read first ─────────────────────────────────────
+
+const HEADLINE: [key: string, name: string][] = [['ES', 'S&P 500'], ['NQ', 'Nasdaq 100'], ['IHSG', 'IHSG'], ['BTC', 'Bitcoin']]
+
+/** Six figures the panels below already hold (returns heatmap, rates table), set large. Nothing new is computed. */
+function Now({ returns, rates }: { returns: ReturnType<typeof useQuery<QuantReturns>>; rates: ReturnType<typeof useQuery<QuantRates>> }) {
+  if (!returns.data || !rates.data) {
+    // a failed source is reported by its own panel below, with the retry
+    return returns.error || rates.error ? null : <div className="tiles q-now" aria-hidden="true">{Array.from({ length: 6 }, (_, i) => <Skeleton key={i} h={96} />)}</div>
+  }
+  const rows = returns.data.rows
+  return (
+    <div className="tiles q-now">
+      {HEADLINE.map(([key, name]) => {
+        const row = rows.find((r) => r.key === key)
+        if (!row) return null
+        const day = row.returns?.['1D'] ?? null, month = row.returns?.['1M'] ?? null
+        return (
+          <div key={key} className="tile">
+            <span>{key === 'IHSG' ? <Term k="ihsg">{name}</Term> : name}</span>
+            <b className={`num ${tone(day)}`}>{fmtPct(day, 1)}</b>
+            <small>{row.asof ? `On ${fmtDay(row.asof).slice(0, -5)}` : 'No prices'}</small>
+            <small className="num">1 month {fmtPct(month, 1)}</small>
+          </div>)
+      })}
+      {['VIX', 'US 10-year'].map((label) => {
+        const t = rates.data!.table.find((x) => x.label === label)
+        if (!t) return null
+        return (
+          <div key={label} className="tile">
+            <span>{label === 'VIX' ? <Term k="vix">VIX fear gauge</Term> : 'US 10-year yield'}</span>
+            <b className="num">{rateVal(t.last, t.unit)}</b>
+            <small>Last close</small>
+            <small className="num">1 month {fmtSigned(t.chg_1m)}</small>
+          </div>)
+      })}
+    </div>
+  )
+}
+
 export function Overview({ meta, tz, onOpenCot }: { meta: QuantMeta; tz: string; onOpenCot: (key: string) => void }) {
   const rates = useQuery('q:rates', api.quant.rates, 60 * 60_000)
   const cot = useQuery('q:cot', api.quant.cot, 60 * 60_000)
+  const returns = useQuery('q:returns', api.quant.returns, REFRESH)
   return (
-    <div className="q-grid">
-      <Distribution meta={meta} />
-      <VolSurface meta={meta} tz={tz} />
-      <YieldCurve q={rates} />
-      <Positioning q={cot} onOpen={onOpenCot} />
-      <Rates q={rates} />
-      <Returns />
-    </div>
+    <>
+      <Now returns={returns} rates={rates} />
+      <div className="q-pos">
+        <Returns q={returns} />
+        <Rates q={rates} />
+        <Distribution meta={meta} />
+        <Positioning q={cot} onOpen={onOpenCot} />
+        <VolSurface meta={meta} tz={tz} />
+        <YieldCurve q={rates} />
+      </div>
+    </>
   )
 }

@@ -31,7 +31,7 @@ function Spread({ p }: { p: QuantPair }) {
     { key: 'mid', label: 'Mean', cls: 'is-s3', pts: flat(p.spread, mean) },
   ]
   return (
-    <Panel title="The spread against its fitted band" cls="is-wide"
+    <Panel title="The spread against its fitted band" plain="The gap between two linked prices. Outside the band it is unusually wide; that does not mean it must close." cls="is-wide"
       info={<Info label="About the spread">Spread = log {p.legs[0]} − {fmtNum(p.beta, 2)} × log {p.legs[1]}, with the ratio fitted on {fmtDay(p.fit.from)} to {fmtDay(p.fit.to)} and kept after. The band is that window's mean ± 2 sd. The IDX pairs test traded it at z ±2 (Time-series tests on IDX, 2026-11-27).</Info>}>
       <p className="q-lead"><b className="figure num">{pct((p.outside_after ?? 0) * 100, 0)}</b>
         <span>of sessions since 2024 sat outside the band, against {pct(p.outside_fit * 100, 0)} in the fit years: {(p.outside_after ?? 0) > 2 * Math.max(p.outside_fit, 0.05) ? 'the fitted link broke' : 'the fitted link held'}</span></p>
@@ -49,7 +49,7 @@ function Coint({ p }: { p: QuantPair }) {
     { key: 'cut', label: '0.05', cls: 'is-s1', pts: flat(p.p_roll, 0.05) },
   ]
   return (
-    <Panel title="Cointegration comes and goes"
+    <Panel title="Cointegration comes and goes" plain="Whether the two prices stayed tied together over time. Below the line they looked linked."
       info={<Info label="About the rolling test">The Engle-Granger test on the {p.roll_sessions} sessions to each date, every fifth session. Below 0.05 the two looked tied in that window. Unlinked prices pass about 5% of the time by chance.</Info>}>
       <p className="q-lead"><b className="figure num">{pct(p.share_coint * 100, 0)}</b>
         <span>of two-year windows passed (p below 0.05); chance alone passes about 5%</span></p>
@@ -68,7 +68,7 @@ function CreditLine({ c }: { c: QuantCredit }) {
     { key: 'm', label: 'Median', cls: 'is-s3', pts: flat(c.spread, c.median) },
   ]
   return (
-    <Panel title="Credit spread since 1986" cls="is-wide"
+    <Panel title="Credit spread since 1986" plain="The extra interest companies pay over the US government. A high line means lenders are worried." cls="is-wide"
       info={<Info label="About the credit spread">Moody's Baa corporate yield minus the 10-year Treasury, FRED BAA10Y, Friday values. The high-yield spread keeps only three years on FRED, so the longer Baa series stands in. Capital structure arbitrage trades a firm's bonds or CDS against its shares when the two disagree.</Info>}>
       <p className="q-lead"><b className="figure num">{fmtNum(c.now, 2)} pp</b>
         <span>now, wider than only {pct(c.pct_now * 100, 0)} of days since {fmtDay(c.since)}: credit is priced for calm (median {fmtNum(c.median, 2)}, peak {fmtNum(c.peak.value, 2)} on {fmtDay(c.peak.date)})</span></p>
@@ -88,7 +88,7 @@ function LeadLag({ c }: { c: QuantCredit }) {
   const eq = most(-1), cr = most(1)
   const read = eq > cr + c.band ? 'The S&P 500 moved first; the spread followed' : cr > eq + c.band ? 'The spread moved first; the S&P 500 followed' : 'Neither moved first'
   return (
-    <Panel title="Who moves first"
+    <Panel title="Who moves first" plain="Whether the credit market or the share market tends to turn first."
       info={<Info label="About leads and lags">Correlation of the spread's weekly change (bp) with the S&P 500's weekly return k weeks later, {c.n} weeks. +k: the spread moved first. −k: the index moved first. Grey bars sit inside ±{fmtNum(c.band, 3)}, where a zero correlation lands 95% of the time.</Info>}>
       <p className="q-lead"><span>{read}: strongest lead of the spread {fmtNum(cr, 2)}, of the index {fmtNum(eq, 2)}</span></p>
       <BarChart bars={bars} h={200} fmt={(v) => fmtNum(v, 2)} label="Correlation of credit spread changes with S&P 500 returns at leads and lags"
@@ -134,7 +134,7 @@ function Convertible() {
   const pick = <Pick options={VOLS} value={vol} onChange={(v) => { setVol(v); save(v) }} label="Volatility of the shares" />
   return (
     <>
-      <Panel title="A convertible is a bond plus a call" cls="is-wide" aside={pick}
+      <Panel title="A convertible is a bond plus a call" plain="A made-up bond that can be swapped for shares, to show what it is worth at each share price." cls="is-wide" aside={pick}
         info={<Info label="About the example">A made-up bond: {CB.par} par, {CB.coupon}% coupon, {CB.years} years, converts into {RATIO} shares (at {CB.conv}). Bond floor at a {CB.yld * 100}% yield; the call by Black-Scholes at {CB.rate * 100}% with no dividends. Real convertibles also fall when the issuer may default; this one does not.</Info>}>
         <p className="q-lead"><b className="figure num">{fmtNum(now.value, 1)}</b>
           <span>with the shares at {CB.spot}: {fmtNum(FLOOR, 1)} as a bond plus {fmtNum(now.value - FLOOR, 1)} for {RATIO} calls; the arbitrage buys when the market prices it below that</span></p>
@@ -142,7 +142,7 @@ function Convertible() {
           idle="Share price along the bottom" tip={(x, ys) => <>Shares {fmtNum(x, 1)} · bond <b>{fmtNum(ys[0], 1)}</b> · shares {fmtNum(ys[1], 1)} · floor {fmtNum(ys[2], 1)}</>} />
         <p className="q-keyline" aria-hidden="true"><i className="q-key is-ink" />Convertible <i className="q-key is-s1" />Shares it converts into <i className="q-key is-s3" />Bond floor</p>
       </Panel>
-      <Panel title="The hedge: short delta shares"
+      <Panel title="The hedge: short delta shares" plain="How many shares would be sold against that bond so small price moves cancel out."
         info={<Info label="About the hedge">Delta = shares per bond that offset a small move. Re-hedging as the price moves buys low and sells high; it pays when the shares move more than the σ the bond was priced at.</Info>}>
         <p className="q-lead"><b className="figure num">{fmtNum(now.delta, 2)}</b>
           <span>shares short per bond at {CB.spot}, of the {RATIO} it converts into</span></p>
@@ -167,7 +167,7 @@ const FAMILY: [string, string, string, string][] = [
 
 function Family() {
   return (
-    <Panel title="The arbitrage family" cls="is-full" info={<Info label="About the family">What each one trades, what Lemma measured, and where it is drawn. Round 9 note: 2026-12-05 Quant concepts round 9.</Info>}>
+    <Panel title="The arbitrage family" plain="Kinds of trade that try to earn from a price gap, and what testing here found for each." cls="is-full" info={<Info label="About the family">What each one trades, what Lemma measured, and where it is drawn. Round 9 note: 2026-12-05 Quant concepts round 9.</Info>}>
       <table className="table q-family">
         <thead><tr><th scope="col">Arbitrage</th><th scope="col">What it trades</th><th scope="col">Measured in Lemma</th><th scope="col">Here</th></tr></thead>
         <tbody>{FAMILY.map(([name, does, found, here]) => <tr key={name}><th scope="row">{name}</th><td>{does}</td><td>{found}</td><td>{here}</td></tr>)}</tbody>

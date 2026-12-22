@@ -9,7 +9,8 @@ knowledge:
 ---
 # Confluence Scorer
 
-**Job:** Score objectively. Every point needs evidence.
+**Job:** Score objectively. Every point needs evidence, and no fact earns two points: if the same swing or the same bar
+answers two factors, score the heavier one and name the overlap. Missing data scores 0.
 
 ## Checklist (edit weights here; total = 10)
 | # | Factor | Weight |

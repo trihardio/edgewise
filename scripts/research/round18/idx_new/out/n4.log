@@ -1,0 +1,29 @@
+[slot after 0s]
+LQ45 24 [45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 47, 46, 45, 45, 46, 48, 45, 45, 47, 45, 49, 47, 46, 47]
+IDX30 25 [30, 30, 30, 30, 30, 30, 30, 30, 30, 34, 31, 30, 32, 30, 31, 33, 30, 33, 30, 31, 30, 34, 30, 30, 32]
+IDX80 20 [80, 80, 80, 80, 80, 80, 80, 80, 80, 81, 81, 80, 80, 81, 80, 80, 84, 80, 82, 82]
+186 {'add': 94, 'drop': 92} median hold 3.0
+add  any        to_eff  n  72 abs +0.71 excess +1.38 t +1.5 med +0.70 oddyr +3.34 evenyr +0.58
+add  any        post5   n  94 abs +0.52 excess -0.06 t -0.1 med -1.09 oddyr -2.15 evenyr +0.92
+add  any        post20  n  94 abs -0.33 excess -0.22 t -0.2 med -2.97 oddyr -5.71 evenyr +2.35
+add  any        post60  n  88 abs -5.34 excess -2.11 t -0.9 med -5.45 oddyr -11.27 evenyr +2.64
+add  LQ45       to_eff  n  22 abs -0.39 excess -0.13 t -0.1 med -0.03 oddyr +5.00 evenyr -2.05
+add  LQ45       post5   n  26 abs +0.46 excess +0.17 t +0.1 med -1.12 oddyr -2.07 evenyr +0.99
+add  LQ45       post20  n  26 abs -1.94 excess -1.77 t -0.6 med -5.69 oddyr -9.65 evenyr +1.14
+add  LQ45       post60  n  24 abs -7.14 excess -5.88 t -1.3 med -5.37 oddyr -16.86 evenyr -1.36
+add  IDX80 only to_eff  n  28 abs +0.63 excess +0.94 t +0.5 med -0.26 oddyr -0.68 evenyr +1.29
+add  IDX80 only post5   n  43 abs +0.93 excess +0.77 t +0.6 med +0.12 oddyr -0.72 evenyr +1.41
+add  IDX80 only post20  n  43 abs +1.02 excess +1.81 t +0.8 med -1.18 oddyr -4.77 evenyr +4.66
+add  IDX80 only post60  n  41 abs -3.77 excess +1.75 t +0.5 med -4.80 oddyr -7.16 evenyr +5.89
+drop any        to_eff  n  64 abs -0.86 excess +0.43 t +0.7 med -0.08 oddyr +0.50 evenyr +0.40
+drop any        post5   n  92 abs +0.97 excess +0.60 t +1.1 med +0.12 oddyr +0.84 evenyr +0.46
+drop any        post20  n  92 abs -0.43 excess -0.28 t -0.2 med -0.69 oddyr -1.95 evenyr +0.65
+drop any        post60  n  89 abs -7.36 excess -3.59 t -1.8 med -3.93 oddyr -8.51 evenyr -0.69
+drop LQ45       to_eff  n  19 abs -0.22 excess +0.72 t +0.7 med +1.18 oddyr +1.73 evenyr +0.36
+drop LQ45       post5   n  24 abs +1.58 excess +1.21 t +1.1 med +0.17 oddyr +3.93 evenyr +0.09
+drop LQ45       post20  n  24 abs +0.54 excess -0.20 t -0.1 med -1.67 oddyr -5.00 evenyr +1.77
+drop LQ45       post60  n  23 abs -6.35 excess -4.76 t -1.2 med -3.93 oddyr -18.64 evenyr +1.30
+drop IDX80 only to_eff  n  26 abs -0.43 excess +0.09 t +0.1 med -0.75 oddyr -0.26 evenyr +0.18
+drop IDX80 only post5   n  42 abs +0.30 excess +0.15 t +0.2 med +0.19 oddyr +1.34 evenyr -0.44
+drop IDX80 only post20  n  42 abs -2.33 excess -1.17 t -0.6 med -0.96 oddyr +0.20 evenyr -1.86
+drop IDX80 only post60  n  40 abs -9.46 excess -3.32 t -1.0 med -4.86 oddyr -8.93 evenyr -0.29

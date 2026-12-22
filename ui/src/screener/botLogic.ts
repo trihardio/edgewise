@@ -30,12 +30,12 @@ export function stageView(stage: string, market: BotMarket = 'crypto') {
 /** About 5 s while a check is running, otherwise 30 s. */
 export const refreshMs = (bot: ForwardBotState | undefined) => (bot && stageView(bot.stage).working ? 5_000 : 30_000)
 
-/** "in 12 min", "in 45 s", "due now", or hours past 90 minutes (the IDX bot waits overnight for the open); null when no
+/** "in 12 min", "in 45 s", "due now", "overdue" past 5 minutes, or hours past 90 minutes (the IDX bot waits overnight for the open); null when no
  * check is planned. */
 export function countdown(nextAt: number | null, nowMs: number): string | null {
   if (nextAt === null) return null
   const s = Math.round(nextAt - nowMs / 1000)
-  return s <= 0 ? 'due now' : s < 90 ? `in ${s} s` : s < 5400 ? `in ${Math.round(s / 60)} min` : `in ${Math.round(s / 3600)} h`
+  return s < -300 ? 'overdue' : s <= 0 ? 'due now' : s < 90 ? `in ${s} s` : s < 5400 ? `in ${Math.round(s / 60)} min` : `in ${Math.round(s / 3600)} h`
 }
 
 /** Toggle a kind; null when that would turn both off (at least one stays on). Order is fixed. */

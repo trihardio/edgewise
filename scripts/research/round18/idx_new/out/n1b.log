@@ -1,0 +1,8 @@
+[slot after 0s]
+first liq 2020-01-29
+flow 5 above 0                on 0.47 | IHSG on/off odd +12/-21 even +16/+6 | tier on/off odd +7/-34 even +21/+4 (annualised %, held -2/+10)  switches/yr 22
+flow 5 above own 250d median  on 0.52 | IHSG on/off odd +16/-32 even +21/+3 | tier on/off odd +14/-55 even +27/-2 (annualised %, held -2/+10)  switches/yr 18
+flow20 above 0                on 0.47 | IHSG on/off odd +7/-14 even +14/+8 | tier on/off odd -2/-22 even +15/+6 (annualised %, held -2/+10)  switches/yr 8
+flow20 above own 250d median  on 0.50 | IHSG on/off odd +14/-27 even +17/+6 | tier on/off odd +14/-51 even +29/-2 (annualised %, held -2/+10)  switches/yr 6
+flow60 above 0                on 0.50 | IHSG on/off odd +8/-16 even -3/+21 | tier on/off odd +1/-28 even -9/+25 (annualised %, held -2/+10)  switches/yr 3
+flow60 above own 250d median  on 0.47 | IHSG on/off odd +15/-16 even +5/+15 | tier on/off odd +12/-30 even +17/+3 (annualised %, held -2/+10)  switches/yr 2

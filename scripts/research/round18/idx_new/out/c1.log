@@ -1,0 +1,11 @@
+[slot after 267s]
+statements checked 35332 filed after first use 943 no filing time 2858 | days from filing to use: p5 13 median 59
+truncation mismatches in 8 dates x 4 facts: 0
+SUE+EP+ROE rank persistence 0.88 | real cagr 25.3 sharpe 1.20 dd -33.4 | random cagr mean -2.1 p95 10.9 max 17.7 sharpe p95 0.68 max 0.79 turn 6.8
+   without best 10 days: ann 14.1% | months 45 positive 64% | mean trade 9.1, without best 5% of names 2.6 | top [('TMAS', 3.1), ('SMMT', 2.9), ('SGER', 2.7), ('HILL', 1.7), ('SRTG', 1.5)]
+   score 120 sessions old: cagr 3.0 sharpe 0.25
+   score 250 sessions old: cagr -7.6 sharpe -0.42
+SUE+EP+HI rank persistence 0.86 | real cagr 30.2 sharpe 1.41 dd -23.6 | random cagr mean -3.7 p95 10.1 max 19.0 sharpe p95 0.67 max 0.82 turn 7.5
+   without best 10 days: ann 17.9% | months 45 positive 58% | mean trade 9.6, without best 5% of names 3.3 | top [('SMMT', 5.0), ('TMAS', 2.9), ('SRTG', 1.5), ('MLIA', 1.4), ('ITMG', 1.4)]
+   score 120 sessions old: cagr 18.8 sharpe 1.05
+   score 250 sessions old: cagr -0.8 sharpe 0.02

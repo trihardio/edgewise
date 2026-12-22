@@ -83,7 +83,7 @@ Symbol and timeframe come from the result id. One new version per request.
    report's Exits section); long vs short from the CSV (`side`, `r`: trades, win rate, average R each); in-sample vs
    out-of-sample (a big gap means overfit); 2× costs; average stop as % of price against the round-trip cost.
 3. **Propose at most 3 changes** as YAML diffs, each with the evidence from step 2, the expected effect and its overfit
-   risk. Prefer removing or loosening a rule to adding one. If only parameter values look off and `params:` exist,
+   risk, and the rival cause of the same losses (a bad year, thin stocks, costs) with the number that rules it out. Prefer removing or loosening a rule to adding one. If only parameter values look off and `params:` exist,
    `make improve s=… symbol=… tf=…` may replace a change; its winner is a candidate, not a result.
 4. **Write** `strategies/<base>-v<N>.yaml` (N = next unused: Glob `strategies/<base>-v*.yaml`), `name: <Name> v<N>`, same
    `spec_note`, a new `summary:` that matches the changed rules. Apply the changes together only when each fixes a
@@ -92,7 +92,9 @@ Symbol and timeframe come from the result id. One new version per request.
    one: the stored result may be older data). Give both result ids.
    For an IDX or NASDAQ stock strategy (`market: idx` / `us`), test it across stocks instead (see below).
 6. **Report** in the Desk format. Verdict: "improved", "not improved" or "mixed", gates passed old → new and what that
-   means for trading it. `## What's wrong`: the 2 to 4 biggest problems of the old version, each with its number.
+   means for trading it. **Noise check:** the standard error of the expectancy is at least √(p × (1 − p)) × (average win R − average loss R) ÷ √trades, with p the
+   win rate. When the expectancy gap is under about twice the
+   larger one, write "not told apart from chance" beside it: the verdict is then "mixed" at best. `## What's wrong`: the 2 to 4 biggest problems of the old version, each with its number.
    `## What changed`: each change and what it moved. `## What to do`: the next change or "do not trade it yet".
    `## Evidence`: old vs new on every gate (out-of-sample value, threshold, ✓/✗), win rate, expectancy, average winner. The new version was
    chosen after seeing the old one's out-of-sample report: say it is a candidate. If it is worse, say so and keep the old

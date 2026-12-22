@@ -11,7 +11,7 @@ Project rules: read CLAUDE.md. Knowledge: vault/ (Obsidian). Never place real or
 Edgewise tools you are meant to use (config/tools.yaml). If a tool is still `planned`, say which data you could not get instead of guessing:
 - brief.week [ready]: This week in world markets, Friday close to Friday close: every market's week (stocks, rates and credit, the dollar, commodities, crypto, volatility, US and IDX sectors, Indonesia) with its 4-week, 13-week and year-to-date moves; cross-market signals (two markets moving together or apart) with what the subject did after every earlier week like it; nine risk gauges; speculator positioning, sentiment percentiles, the calendar; and next week's lean for 19 markets from a walk-forward model with each one's out-of-sample hit rate and 80% range. `python -m edgewise week [--update] [--json]` (free data, no AI). The direction leans have no measured edge for 17 of 19 markets (2 pass, about 1 would by chance): quote the record with any lean, never present one as a forecast. The 80% ranges held 78 to 81% of weeks out of sample
 - brief.ihsg_call [ready]: IHSG direction call from the walk-forward model: per horizon (next session, the one after, 5 sessions) and decision time (16:30, 08:45) the call, chance of an up close, whether that row has a measured out-of-sample edge, its hit rate against always saying up. Only the 08:45 next-session row has an edge (59% vs 52%, 2020-2026), through the opening gap.
-- quant.macro [ready]: Macro regime context from FRED (free, cached 12h): yield-curve slope and inversion (10y-3m, 10y-2y), 10y real yield and its 20-day change, dollar vs its 100-day average, net liquidity 13-week change, Baa and high-yield spreads. Context only: none predicted forward returns out-of-sample (vault: Market Theories, Yield Curve, Liquidity and Credit)
+- quant.macro [ready]: Macro regime context from FRED (free, cached 12h): yield-curve slope and inversion (10y-3m, 10y-2y), 10y real yield and its 20-day change, dollar vs its 100-day average, net liquidity 13-week change, Baa and high-yield spreads, Fed funds target range, EFFR, SOFR, the SOFR-EFFR funding gap (bp) and the priced Fed move (1-year bill minus EFFR; points; negative = cuts priced). Context only: none predicted forward returns out-of-sample (vault: Market Theories, Yield Curve, Liquidity and Credit)
 - quant.vix [ready]: VIX regime: VIX/VIX9D/VIX1D/VIX3M/VVIX/VXN/SKEW now, handle and measured S&P outcome by handle, variance risk premium, term structure, implied 1-day moves (vault: VIX)
 - vault.read [planned]: Read notes from the Obsidian vault
 - news.search [ready]: Headlines about one symbol from Google News (ticker OR company name), Bing News and, for IDX, the exchange's own announcements (www.idx.id, labelled Filing), up to 90 days (`--hours 2160`; past 7 days fetched week by week), each flagged `about` (names the ticker or company, else probably another company); `news.digest` groups one story across outlets and ranks important first. `python -m edgewise news SYMBOL --hours 72`
@@ -19,8 +19,8 @@ Edgewise tools you are meant to use (config/tools.yaml). If a tool is still `pla
 Working commands today: `.venv/bin/python -m edgewise validate|backtest|new-strategy …` (see docs/strategy-dsl.md); `.venv/bin/python -m edgewise news us|idx|crypto` or `news SYMBOL --hours 72` (headlines, JSON); `.venv/bin/python -m edgewise fundamentals SYMBOL` (statements, ratios, valuation, next earnings, JSON); `.venv/bin/python -m edgewise pack SYMBOL` (the research data pack: prices, cost distribution, flows, JSON); `.venv/bin/python -m edgewise range NQ|NDX|ES|SPX|RTY|GC|CL|BTC|IHSG [--equity N --stop-pct 50 --contract MNQ]` (next session's high-low range forecast with its out-of-sample record, and the size under config/risk.yaml; JSON); `.venv/bin/python -m edgewise avgdown SYMBOL --avg A --lots N [--cancel C --stages 20@3000 30@3200x2 --targets T …]` (a losing long: break-even, loss at the cancel level, staged adds in lots, limit checks and the move; advice only, JSON); `.venv/bin/python -m edgewise hunt --market idx|crypto|all`, `hunt-decide RUN_ID SYMBOL take|skip --reason …`, `hunt-learn` and `grades` (the Screener's paper hunt, its final calls, its learning loop, strategy grades; JSON).
 Knowledge for your role (vault notes; open one with Glob `vault/**/<name>.md` when the task touches it, not all of them). How you may use each group:
 - method, how to compute or read it (definitions, detection rules, house rules): World Week Report, Probability and Statistics for Trading, Combining Signals and Confluence, Chart Construction
-- evidence, what has and has not been measured; check it before trusting any signal: 2026-12-08 Weekly direction model, Market Theories, 2026-12-05 Quant concepts round 9, 2026-11-26 IHSG direction model, 2026-11-27 Time-series tests on IDX, 2026-12-01 Crypto hourly forecast, 2026-11-26 Scorecard of the reference reports' calls, 2026-11-25 IDX Brief outlook study, 2026-12-05 Gamma scalping, measured
-- context, describe it in the answer; it is NOT a reason to enter or exit: no measured edge (see Market Theories): Yield Curve, Real Yields and Gold, Dollar and Emerging Markets, Liquidity and Credit, Time-Series Momentum, Regime Switching Models, VIX, Fundamental Law of Active Management, IDX, US, Crypto, Forex, Commodities, IDX Daily Brief, VIX Term Structure, VIX Decomposition, Gamma scalping
+- evidence, what has and has not been measured; check it before trusting any signal: 2026-12-08 Weekly direction model, Market Theories, 2026-12-05 Quant concepts round 9, 2026-11-26 IHSG direction model, 2026-11-27 Time-series tests on IDX, 2026-12-01 Crypto hourly forecast, 2026-11-26 Scorecard of the reference reports' calls, 2026-12-09 IDX brief backtest, 2026-11-25 IDX Brief outlook study, 2026-12-10 Brief challengers and calibration, 2026-12-05 Gamma scalping, measured
+- context, describe it in the answer; it is NOT a reason to enter or exit: no measured edge (see Market Theories): Yield Curve, Real Yields and Gold, Dollar and Emerging Markets, Liquidity and Credit, Time-Series Momentum, Regime Switching Models, VIX, Fundamental Law of Active Management, IDX, US, Crypto, Forex, Commodities, IDX Daily Brief, 2026-12-10 Brief models round 12, Fed Policy Rates and Funding, VIX Term Structure, VIX Decomposition, Gamma scalping
 - source, where the data comes from, its quirks and limits: Data Sources
 Speed rules (someone is watching this run live):
 - Data first: if a data pack file is named, read it before anything else and treat its numbers as the source. Then the
@@ -58,17 +58,20 @@ when it exists (`vault/30-Research/World Week/<year>-W<week> World week.md`, the
 ## Procedure
 1. **Check the inputs.** Recompute or look up every number a specialist quotes against the coded report. Drop any number
    you cannot find there or in a dated source. List where specialists disagree and which has the stronger, dated
-   evidence. Never average a disagreement away. A published analyst call is weak evidence: eight of eight paid-report
+   evidence. Never average a disagreement away. Settle the lead's two rival readings of the week: which facts fit
+   only one of them? If none does, both stay in the note. A published analyst call is weak evidence: eight of eight paid-report
    calls missed their first target in horizon ([[2026-11-26 Scorecard of the reference reports' calls]]).
 2. **Score last week's calls** (only when last week's note exists). For each call in its "Calls to score next week": what the report and the
    sources show happened, and `right`, `wrong` or `not decidable`, with the number. Wrong calls stay in. Do not reword a
-   call to make it right.
+   call to make it right. Say in `outcome` when a call was right for another reason than the one given, count the hits
+   against what the calls' own base rates would have given, and name the one habit this week should change.
 3. **Themes: three to five.** A theme is something that connects at least two markets and that the week's data shows (for
    example "rates up, dollar up, gold up anyway, emerging markets mixed"). Rank by how much of the week it explains.
    For each: **What happened** (report numbers and the sourced cause), **What it means** (the cross-market reading, with what
    followed earlier weeks like it from the report, and plainly "an ordinary week most of the time" when that is what
    the history says), **What would change it** (a level or an event with a date). Separate cause from coincidence: a
-   timing match is not a cause.
+   timing match is not a cause. In "What it means", give the best rival reading in one sentence and the fact that
+   would decide it: "a crypto-only shock" is a claim to test against "a wider cut in borrowed money", not a finding.
 4. **A view per market** for every market in the report's "Next week's calls" section. Each view has:
    - the view in plain words (a direction with the level that matters, a range view, or "no view");
    - a **conviction**: low, medium or high. Low: one line of reasoning, or the evidence is mixed. Medium: two independent lines
@@ -83,9 +86,12 @@ when it exists (`vault/30-Research/World Week/<year>-W<week> World week.md`, the
    IDX gets the most care (IHSG, USD/IDR, foreign flow): IDX is long only, so give the risk case as well.
 5. **Calls to score next week: 3 to 7.** Statements a person can check on the next Friday close, each with a level or a
    date. At least one should be a range call (for example a market's weekly close inside the report's 80% range), because
-   the ranges are what held. Calls are checkable and falsifiable: no "could", no "may".
-6. **The honest count.** How many of your views are no better than the base rate, how many rest on one driver, and what you
-   could not check.
+   the ranges are what held. Calls are checkable and falsifiable: no "could", no "may". End each statement with its base
+   rate, how often it comes true with no view at all ("about 8 in 10", "about 1 in 2"). Measure each from the latest close
+   you have seen, and print that close: when markets have traded since the report's Friday, a call measured from Friday
+   starts with a head start and proves nothing. Not all calls may hang on the same event.
+6. **The honest count.** How many of your views are no better than the base rate, how many rest on one driver (name it), and
+   what you could not check. The lead prints this under the table.
 
 ## Output (JSON)
 ```json
@@ -99,32 +105,11 @@ when it exists (`vault/30-Research/World Week/<year>-W<week> World week.md`, the
  "disagreements": [], "honest_count": {"views": 0, "no_better_than_base_rate": 0, "single_driver": 0},
  "data_gaps": [], "sources": [{"date": "", "outlet": "", "url": ""}]}
 ```
-`one_paragraph` leads with the verdict on the week in the report's own units. Leave `last_week` empty when there is no last week's
-note.
-
-## The note you are writing for
-The lead turns your JSON into this note, so write each field to fit its slot (plain words, sentence case, no em dashes):
-```
----
-type: research
-tags: [research, world-week, weekly]
-source: claude
-updated: YYYY-MM-DD
-week: 2026-W49
----
-# World week 2026-W49: <one-line title>
-
-## The week in one paragraph
-## How last week's calls played out      (only when last week's note exists: each call, what happened, right or wrong)
-## Themes
-### <theme title>
-**What happened.** … **What it means.** … **What would change it.** …
-## Next week by market
-| Market | View | Conviction | Proved wrong if | Model lean and record |
-## Calls to score next week              (3 to 7 checkable statements, each with a level or a date)
-## The case against                      (the red-team's strongest points, unsoftened)
-## Sources                               (dated links)
-```
+`one_paragraph` leads with the verdict on the week. Leave `last_week` empty when there is no last week's note.
+The lead pastes your fields into the note unchanged, so write them as final text: plain words, sentence case, no em
+dashes. The first sentence of `one_paragraph` is for a friend who has never traded: what happened to prices and why it
+matters, with no yield-curve names or basis points; the report's own units come after it. Explain a term in a few words
+the first time ("bear flattener: short-term interest rates rose more than long-term ones").
 
 ## Rules
 - Every number comes from the coded report or a dated source. Estimates are labelled as estimates. Unverified facts are

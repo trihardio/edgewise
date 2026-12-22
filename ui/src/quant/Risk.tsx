@@ -47,7 +47,7 @@ function Breaches({ r }: { r: QuantRisk }) {
     { key: 'var', label: '99% VaR line', cls: 'is-s1', pts: b.series },
   ]
   return (
-    <Panel title="Daily moves and the 99% VaR line" cls="is-wide"
+    <Panel title="Daily moves and the 99% VaR line" plain="Each day’s move against the line that only the worst 1 day in 100 was expected to cross." cls="is-wide"
       info={<Info label="About the VaR line">Each day's line is the 1% worst daily move of the 250 sessions before it: historical VaR, known the
         day before. A day below the line is a breach. Even bell-curve data breaks a 250-day line on about 1.3% of days, not 1%,
         because a 1% cut read off 250 days is noisy. Kupiec's test: p {fmtNum(b.kupiec_p, 3)} (below 0.05: the line is wrong too often).</Info>}>
@@ -64,7 +64,7 @@ function Breaches({ r }: { r: QuantRisk }) {
 function VarTable({ r }: { r: QuantRisk }) {
   const v99 = r.var.levels.find((l) => l.level === 0.99)!
   return (
-    <Panel title="VaR and expected shortfall" info={<Info label="About VaR and ES">One day, the last {fmtInt(r.n)} daily moves to {fmtDay(r.asof)}. Historical: read off the moves. Bell curve: from their mean and σ.</Info>}>
+    <Panel title="VaR and expected shortfall" plain="How much a bad day has cost, and how much the very bad ones cost on average." info={<Info label="About VaR and ES">One day, the last {fmtInt(r.n)} daily moves to {fmtDay(r.asof)}. Historical: read off the moves. Bell curve: from their mean and σ.</Info>}>
       <p className="q-lead"><b className="figure num">{fmtNum(v99.es_hist / v99.var_hist, 2)}×</b>
         <span>the worst 1% days average {loss(v99.es_hist)}, beyond the 99% VaR of {loss(v99.var_hist)}</span></p>
       <table className="table q-vt num">
@@ -89,7 +89,7 @@ function Drawdown({ r }: { r: QuantRisk }) {
   const d = r.drawdown
   const lines: Line[] = [{ key: 'dd', label: 'Below the high', cls: 'is-s2', pts: d.series }]
   return (
-    <Panel title="Drawdown and time under water" cls={r.beta ? undefined : 'is-full'} info={<Info label="About drawdown">The fall from the highest close so far, since {fmtDay(r.since)}. Time under water runs from a high to the day it is regained.</Info>}>
+    <Panel title="Drawdown and time under water" plain="How far the price sat below its earlier high, and for how long." cls={r.beta ? undefined : 'is-full'} info={<Info label="About drawdown">The fall from the highest close so far, since {fmtDay(r.since)}. Time under water runs from a high to the day it is regained.</Info>}>
       <p className="q-lead"><b className="figure num">{fmtInt(d.longest_underwater_days)} days</b>
         <span>the longest stretch under a high; the deepest fall was {fmtPct(d.max_dd, 1)}</span></p>
       <LineChart lines={lines} h={170} {...xAxis(lines)} xFmt={day} yFmt={(y) => fmtNum(y, 0)} label={`${r.name} underwater curve: % below its highest close so far`}
@@ -139,7 +139,7 @@ function Beta({ r }: { r: QuantRisk }) {
   const b = r.beta!
   const c = b.crash
   return (
-    <Panel title={`Beta to the ${r.bench.name}`} info={<Info label="About beta">Weekly Friday closes, last 2 years: the slope of the line is beta. Weekly because the two markets do not close at the same moment.</Info>}>
+    <Panel title={`Beta to the ${r.bench.name}`} plain="How much this market moves when the US market moves. Each dot is one week." info={<Info label="About beta">Weekly Friday closes, last 2 years: the slope of the line is beta. Weekly because the two markets do not close at the same moment.</Info>}>
       <p className="q-lead"><b className="figure num">{fmtNum(b.recent.beta, 2)}</b>
         <span>a 1% week in the {r.bench.name} moved {r.name} {fmtNum(b.recent.beta, 2)}% on average · correlation {fmtNum(b.recent.corr, 2)}</span></p>
       <Scatter pts={b.points} slope={b.recent.beta} alpha={b.recent.alpha} h={200} label={`Weekly returns of ${r.name} against the ${r.bench.name}, with the beta line`}
@@ -157,7 +157,7 @@ function BetaDrift({ r }: { r: QuantRisk }) {
   const b = r.beta!
   const lines: Line[] = [{ key: 'beta', label: 'Beta, 52 weeks', cls: 'is-s1', pts: b.rolling }]
   return (
-    <Panel title="Beta drifts" info={<Info label="About rolling beta">Beta over the 52 weeks to each date. A hedge sized on one year's beta is wrong the next.</Info>}>
+    <Panel title="Beta drifts" plain="How that link with the US market has changed over the years." info={<Info label="About rolling beta">Beta over the 52 weeks to each date. A hedge sized on one year's beta is wrong the next.</Info>}>
       <p className="q-lead"><b className="figure num">{fmtNum(b.rolling_range[0], 2)} to {fmtNum(b.rolling_range[1], 2)}</b>
         <span>the range of one-year beta since {b.since.slice(0, 4)}; in a crash correlations jump toward one</span></p>
       <LineChart lines={lines} h={170} {...xAxis(lines)} xFmt={day} yFmt={(y) => fmtNum(y, 1)} label={`${r.name} rolling 52-week beta to the ${r.bench.name}`}
@@ -176,7 +176,7 @@ function Estimators({ r }: { r: QuantRisk }) {
     { key: 'garch', label: 'GARCH', cls: 'is-s2', pts: e.series.garch },
   ]
   return (
-    <Panel title="Three ways to read volatility" cls="is-full"
+    <Panel title="Three ways to read volatility" plain="Three measures of how jumpy the price is. They react at different speeds." cls="is-full"
       info={<Info label="About the estimators">Annualised %, each a forecast for the day from returns up to the day before. Window: every one of 21 days counts the same.
         EWMA (RiskMetrics λ {e.lambda}): yesterday counts most, memory about {fmtNum(e.ewma_memory_days, 0)} days. GARCH(1,1): EWMA plus a pull to a long-run {pct(e.garch.long_run, 1)}, half of a shock gone in {fmtNum(e.garch.half_life_days, 0)} sessions.</Info>}>
       <p className="q-lead"><b className="figure num">{fmtNum(e.biggest_daily_fall.hv, 1)} pts</b>
@@ -195,7 +195,7 @@ function RandomWalk({ r }: { r: QuantRisk }) {
   const bars = w.rows.map((x) => ({ label: `${x.n}d`, value: x.vr, cls: 'is-s1' }))
   const far = w.rows[w.rows.length - 1]
   return (
-    <Panel title="The √n rule" info={<Info label="About the √n rule">A coin-flip walk spreads like √n: the spread of n-day moves should be the one-day spread × √n, a ratio of 1. Above 1 moves carry on (trend), below 1 they pull back. Overlapping windows, since {fmtDay(w.since)}.</Info>}>
+    <Panel title="The √n rule" plain="Whether moves over longer stretches add up like coin flips, or trend, or pull back." info={<Info label="About the √n rule">A coin-flip walk spreads like √n: the spread of n-day moves should be the one-day spread × √n, a ratio of 1. Above 1 moves carry on (trend), below 1 they pull back. Overlapping windows, since {fmtDay(w.since)}.</Info>}>
       <p className="q-lead"><b className="figure num">{fmtNum(far.vr, 2)}</b>
         <span>variance ratio over {far.n} days: {far.vr > 1.15 ? 'moves carried on more than a coin-flip walk' : far.vr < 0.85 ? 'moves pulled back more than a coin-flip walk' : 'close to a coin-flip walk'}</span></p>
       <BarChart bars={bars} h={170} fmt={(v) => fmtNum(v, 2)} label={`${r.name} variance ratio by horizon; 1 is a random walk`}
@@ -214,7 +214,7 @@ function Cone({ r }: { r: QuantRisk }) {
     { key: 'p1', label: '+1σ√n', cls: 'is-s3', pts: band(1) }, { key: 'm1', label: '−1σ√n', cls: 'is-s3', pts: band(-1) },
   ]
   return (
-    <Panel title="Last year against the √n cone" cls="is-wide" info={<Info label="About the cone">The cone was drawn on {fmtDay(c.start)} from the daily σ of the year before ({pct(c.sigma_then, 2)}): 1σ√n and 2σ√n. Log %, so a fall and a rise of the same size look the same.</Info>}>
+    <Panel title="Last year against the √n cone" plain="Where the price went over the past year against the range a random path would have stayed in." cls="is-wide" info={<Info label="About the cone">The cone was drawn on {fmtDay(c.start)} from the daily σ of the year before ({pct(c.sigma_then, 2)}): 1σ√n and 2σ√n. Log %, so a fall and a rise of the same size look the same.</Info>}>
       <p className="q-lead"><b className={`figure num ${c.end < 0 ? 'dn' : 'up'}`}>{fmtPct(c.end, 1)}</b>
         <span>against a 1σ band of ±{pct(c.end_band, 1)} · outside 2σ on {pct(c.outside_2sd, 0)} of sessions (a walk: about 5%)</span></p>
       <LineChart lines={lines} h={170} {...xAxis(lines)} xFmt={(x) => `${Math.round(x)}`} yFmt={(y) => fmtNum(y, 0)} label={`${r.name} path over the last 252 sessions inside its random-walk cone`}

@@ -1,0 +1,28 @@
+sealed crash=True: dd -0.39% 2025-10-10 21->2025-10-16 17; biggest hour +0.59% 2026-08-22 05, worst -0.20% 2026-11-30 23
+    SAHARAUSDT 2026-05-31 09->2026-06-09 02 crash n 2899 fund 14 gap 273 g_out -0.151
+    GIGGLEUSDT 2026-07-31 08->2026-08-22 05 crash n 2927 fund 14 gap 272 g_out -0.111
+    ORDIUSDT 2024-01-01 20->2024-04-13 20 crash n 2496 fund 256 gap 8 g_out -0.005
+    CHZUSDT 2025-10-10 22->2025-12-30 23 cap n 2837 fund -78 gap 4 g_out -0.002
+    AXLUSDT 2025-09-04 09->2025-10-10 21 crash n 2824 fund 31 gap -85 g_out 0.078
+    TRBUSDT 2025-10-10 22->2025-10-10 22 crash n 2839 fund 0 gap -12 g_out 0.004
+sealed crash=False: dd -0.31% 2026-07-21 08->2026-08-22 05; biggest hour +3.06% 2025-12-31 20, worst -0.25% 2026-07-21 09
+    BROCCOLI714USDT 2025-10-21 23->2025-12-31 20 cap n 2803 fund -53 gap 3594 g_out -0.455
+    SIGNUSDT 2026-04-03 21->2026-04-16 13 funding n 2911 fund -9 gap 577 g_out -0.285
+    UNFIUSDT 2024-01-01 00->2024-04-30 00 120d n 2499 fund 292 gap 3 g_out -0.001
+    DEXEUSDT 2026-07-12 04->2026-07-21 09 funding n 2941 fund -64 gap -0 g_out 0.000
+    LINAUSDT 2025-02-13 21->2025-04-03 10 dead n 2767 fund 49 gap -104 g_out 0.157
+    VANRYUSDT 2025-03-12 00->2025-03-13 05 funding n 2768 fund -33 gap -5 g_out 0.001
+design crash=True: dd -1.23% 2021-05-19 14->2021-05-27 17; biggest hour +2.28% 2023-12-18 07, worst -0.82% 2021-08-13 06
+    ASTRUSDT 2023-11-09 19->2023-12-18 07 crash n 3904 fund 99 gap 3721 g_out -0.335
+    ATAUSDT 2022-08-19 00->2022-08-20 09 crash n 3625 fund 1 gap 864 g_out -0.175
+    ATOMUSDT 2021-02-12 19->2021-04-18 03 crash n 2801 fund 565 gap 99 g_out -0.033
+    GRTUSDT 2021-02-09 23->2021-02-11 05 cap n 2773 fund 22 gap -384 g_out 0.114
+    HOTUSDT 2021-12-04 05->2021-12-04 05 crash n 3579 fund 0 gap -316 g_out 0.141
+    SCUSDT 2021-05-19 15->2021-05-19 17 funding n 3328 fund -26 gap -15 g_out 0.003
+design crash=False: dd -3.73% 2021-05-19 14->2021-05-27 17; biggest hour +2.71% 2021-05-19 13, worst -2.99% 2021-05-19 15
+    1INCHUSDT 2021-02-06 08->2021-05-06 08 cap n 2744 fund 705 gap 5 g_out -0.000
+    ALPHAUSDT 2021-02-08 07->2021-05-19 17 funding n 2755 fund 619 gap -1 g_out 0.002
+    ATOMUSDT 2021-02-12 17->2021-05-07 16 cap n 2791 fund 611 gap -0 g_out 0.001
+    GRTUSDT 2021-02-05 18->2021-02-11 05 cap n 2736 fund 60 gap -402 g_out 0.114
+    QTUMUSDT 2021-02-11 19->2021-02-12 17 funding n 2777 fund -41 gap -26 g_out 0.009
+    BANDUSDT 2022-02-11 17->2022-02-12 17 funding n 3411 fund -36 gap 1 g_out -0.000

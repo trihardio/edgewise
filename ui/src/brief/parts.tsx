@@ -7,8 +7,8 @@ import { Collapse, Info, More } from '../components/ui'
  *  it to its title. `aria-label` is the title, so a screen reader can jump panel to panel. A folded panel is not rendered.
  *  `cols` is its width in a twelve-column grid (`.bf-grid`, `.sa-body`); left out, it takes the whole row. `fill` lets a
  *  `.bf-foot` row sit at the panel's bottom when its row-mate is taller. */
-export function Section({ title, aside, info, children, cols, fill }: { title: string; aside?: ReactNode; info?: ReactNode; children: ReactNode; bare?: boolean; cols?: 4 | 5 | 6 | 7 | 8; fill?: boolean }) {
-  const [open, setOpen] = useState(true)
+export function Section({ title, aside, info, children, cols, fill, closed, plain }: { title: string; aside?: ReactNode; info?: ReactNode; children: ReactNode; bare?: boolean; cols?: 4 | 5 | 6 | 7 | 8; fill?: boolean; closed?: boolean; plain?: ReactNode }) {
+  const [open, setOpen] = useState(!closed)
   return (
     <section className={cols ? `panel bf-sec bf-c${cols}` : 'panel bf-sec'} aria-label={title} data-open={open}>
       <h2 className="panel-head">
@@ -19,7 +19,7 @@ export function Section({ title, aside, info, children, cols, fill }: { title: s
           <ChevronDown size={14} strokeWidth={1.8} aria-hidden="true" />
         </button>
       </h2>
-      <Collapse open={open}><div className="bf-sec-body" data-fill={fill || undefined}>{children}</div></Collapse>
+      <Collapse open={open}><div className="bf-sec-body" data-fill={fill || undefined}>{plain ? <p className="plain">{plain}</p> : null}{children}</div></Collapse>
     </section>
   )
 }
@@ -32,6 +32,33 @@ export function Tile({ label, value, note, info, tone }: { label: string; value:
       <b className={`rep-tile-value num ${tone ?? ''}`}>{value}</b>
       {note ? <span className="rep-tile-note">{note}</span> : null}
     </li>
+  )
+}
+
+/** The top of a tab: the answer in plain words, then the few figures behind it. `children` is the honest status. */
+export function Answer({ say, sub, figs, children }: { say: ReactNode; sub?: ReactNode; figs?: { label: ReactNode; value: ReactNode; note?: ReactNode; tone?: string }[]; children?: ReactNode }) {
+  return (
+    <section className="panel bf-answer" aria-label="The answer">
+      <p className="bf-say selectable">{say}</p>
+      {sub ? <p className="bf-say-sub selectable">{sub}</p> : null}
+      {figs?.length ? (
+        <dl>{figs.map((f, i) => <div key={i}><dt>{f.label}</dt><dd className={`num ${f.tone ?? ''}`}>{f.value}</dd>{f.note ? <dd className="bf-say-note">{f.note}</dd> : null}</div>)}</dl>
+      ) : null}
+      {children ? <div className="bf-say-foot">{children}</div> : null}
+    </section>
+  )
+}
+
+/** A compact line that opens its detail in place. The detail is not rendered until asked for. */
+export function Row({ id, label, head, children }: { id?: string; label: string; head: ReactNode; children: ReactNode }) {
+  const [open, setOpen] = useState(false)
+  return (
+    <div className="bf-row" id={id} data-open={open}>
+      <button type="button" className="bf-row-btn" aria-expanded={open} aria-label={`${open ? 'Close' : 'Open'} ${label}`} onClick={() => setOpen(!open)}>
+        {head}<ChevronDown size={14} strokeWidth={1.8} aria-hidden="true" />
+      </button>
+      <Collapse open={open}>{children}</Collapse>
+    </div>
   )
 }
 

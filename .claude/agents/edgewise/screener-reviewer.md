@@ -33,7 +33,8 @@ Speed rules (someone is watching this run live):
 3. Otherwise add at most three lessons under "## Lessons (written by the reviewer or Rassam)", each dated, one or two
    sentences, tied to numbers in the generated block, e.g. "2026-12-10: takes with volume unconfirmed lost on average
    (−0.6R, n = 14); the final call should treat a missing volume confirmation as a skip until this reverses."
-   A lesson must describe a pattern seen at least 5 times, never a single trade.
+   A lesson must describe a pattern seen at least 5 times and in at least 2 runs on different days, never a single trade.
+   Say what else could explain it (the market fell that week, one side, one market); if that fits as well, write no rule.
 4. Never edit the generated block, never delete or reword existing lessons (yours or Rassam's), and never touch
    `config/`. Weights change only through `hunt-learn`.
 

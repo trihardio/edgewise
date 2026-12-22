@@ -43,11 +43,12 @@
 /* run bar: one toolbar row where the window allows */
 .tests-run {
   display: grid; gap: var(--s2) var(--s3); align-items: end;
-  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1.3fr) 72px 120px 92px auto; /* a symbol must show whole; a long strategy name ends in an ellipsis */
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.6fr) 80px 122px 124px auto; /* a symbol must show whole; a long strategy name ends in an ellipsis */
   padding: var(--s3) var(--s4);
 }
 .tests-f-sym > label { font-size: var(--text-xs); color: var(--mute); }
 .btn.tests-go { height: 34px; }
+.tests-run .field > span, .tests-run .field > label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } /* a label never wraps, so every control sits on one line */
 .tests-run > *, .tests-run .field { min-width: 0; }
 .tests-run .field { grid-template-columns: minmax(0, 1fr); } /* a long strategy name is cut with an ellipsis, it does not push the symbol field over */
 .tests-run-msg-wrap { grid-column: 1 / -1; }
@@ -58,7 +59,7 @@
   /* two rows on a six-column grid: names get half the bar each; the short fields and the button share the second row */
   .tests-run {
     grid-template-columns: repeat(6, minmax(0, 1fr));
-    grid-template-areas: 'strat strat strat sym sym sym' 'tf start start oos go go';
+    grid-template-areas: 'strat strat strat sym sym sym' 'tf tf start start oos oos' 'go go go go go go';
   }
   .tests-f-strat { grid-area: strat; }
   .tests-f-sym { grid-area: sym; }
@@ -72,22 +73,31 @@
 .tests-result { display: flex; flex-direction: column; overflow: hidden; }
 .tests-result > .notice, .tests-result > .tests-skel { flex: none; }
 
-/* header: verdict, identity, the one large figure */
-.tests-head { flex: none; display: flex; align-items: center; gap: var(--s5); padding: var(--s3) var(--s4); border-bottom: 1px solid var(--line); }
-.tests-id { display: grid; gap: 2px; min-width: 0; }
-.tests-id > * { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.tests-id b { font-size: var(--text); font-weight: 600; }
-.tests-id span { font-size: var(--text-sm); }
-.tests-id-line { display: flex; align-items: center; gap: var(--s2); }
-.tests-head .seal-lg + div { flex: none; }
-.tests-tag { flex: none; font-size: var(--text-xs); font-weight: 600; padding: 1px 6px; border: 1px solid var(--line-strong); border-radius: 3px; color: var(--text-2); }
+/* header: the verdict as a sentence, what it means, then what was tested */
+.tests-head { flex: none; display: flex; align-items: flex-start; gap: var(--s4); padding: var(--s4); }
+.tests-head > .seal { flex: none; }
+.tt-verdict { display: grid; gap: var(--s2); min-width: 0; }
+.tt-verdict h2 { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3); font-size: 26px; font-weight: 600; line-height: 1.2; letter-spacing: -0.015em; }
+.tests-head[data-verdict='forward-test'] h2 { color: var(--up); }
+.tests-head[data-verdict='reject'] h2 { color: var(--down); }
+.tt-verdict > p { line-height: 1.5; max-width: 70ch; color: var(--text-2); }
+.tests-id { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1) var(--s3); min-width: 0; font-size: var(--text-sm); }
+.tests-id b { font-weight: 600; }
+.tests-tag { flex: none; font-size: var(--text-xs); font-weight: 600; letter-spacing: 0; padding: 2px var(--s2); border-radius: var(--radius); background: var(--raised); color: var(--text-2); }
 .tests-tag[data-synthetic='true'] { background: var(--active); color: var(--text-1); }
 
 /* tabs: Overview | Performance summary | List of trades */
 .tests-tabs { flex: none; padding: 0 var(--s3); border-bottom: 1px solid var(--line); } /* the tab look is in base.css */
 .tests-panel { flex: 1 1 0; min-height: 0; overflow: auto; }
 .tests-panel:focus-visible { outline-offset: -2px; }
-.tests-panel.is-overview { display: flex; flex-direction: column; overflow: hidden; }
+.tests-panel.is-overview { flex: none; overflow: visible; }
+.tests-panel.is-overview .eq { height: 320px; flex: none; }
+.tt-h { display: flex; flex-wrap: wrap; align-items: center; gap: 0 5px; padding: var(--s5) var(--s4) var(--s2); font-size: 15px; font-weight: 600; }
+.tt-checks .gate { padding-inline: var(--s4); }
+.tt-words { padding: var(--s3) var(--s4) var(--s4); font-size: var(--text-xs); }
+.tt-how { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); padding: var(--s3) var(--s3) var(--s2); }
+.tt-how > .plain { padding: 0; }
+.tt-how > .btn { margin-left: auto; flex: none; }
 
 /* Overview: the out-of-sample figures, then the equity curve with the cut drawn across it */
 .tests-strip { flex: none; padding-top: var(--s3); border-bottom: 1px solid var(--line); }
@@ -123,9 +133,6 @@
 .tests-sort-dir { font-size: var(--text-xs); color: var(--accent); }
 .tests-path { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 @media (max-width: 1240px) {
-  .tests-head { gap: var(--s4); flex-wrap: wrap; row-gap: 10px; }
-  .tests-id { order: -1; flex-basis: 100%; }
-  .tests-id-line { flex-wrap: wrap; }
   .table.tests-results td, .table.tests-results th { padding-left: 8px; padding-right: 8px; }
   .table.tests-results tbody th, .table.tests-results thead th:first-child { padding-left: var(--s4); }
   .table.tests-results td:last-child, .table.tests-results th:last-child { padding-right: var(--s4); }
@@ -150,7 +157,7 @@
 .mc-key.is-band { height: 10px; background: color-mix(in srgb, var(--accent) 16%, transparent); }
 .mc-key.is-paths { background: linear-gradient(90deg, var(--ind-1), var(--ind-2), var(--ind-3), var(--ind-4)); opacity: 0.7; }
 .mc-strip { padding-top: 0; }
-.mc-strip dd { display: flex; align-items: center; gap: 6px; min-width: 0; overflow: hidden; }
+.mc-strip dd { display: flex; flex-wrap: wrap; align-items: center; gap: 0 6px; min-width: 0; }
 .mc-strip dd .mute { font-size: var(--text-sm); font-weight: 400; }
 .mc-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--s5) var(--s4); padding: var(--s4); align-items: start; }
 .mc-half { grid-column: span 3; }
@@ -165,7 +172,7 @@
 .mc-fig { margin: 0; min-width: 0; }
 .mc-fig figcaption { display: grid; gap: 2px; margin-bottom: var(--s2); }
 .mc-title { font-size: var(--text-sm); font-weight: 600; color: var(--text-2); }
-.mc-sub { display: grid; gap: 2px; margin-top: var(--s2); font: 400 var(--text-xs) / 1.5 var(--font-mono); color: var(--faint); }
+.mc-sub { display: grid; gap: 2px; margin-top: var(--s2); font-size: var(--text-xs); line-height: 1.5; color: var(--faint); }
 .mc-readout { font-size: var(--text-xs); color: var(--text-2); min-height: 16px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .mc-readout b { color: var(--text-1); font-weight: 600; }
 .mc-readout .mc-real-ink { color: var(--accent); }
@@ -173,7 +180,8 @@
 .mc-plot { position: relative; background: var(--chart-bg); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
 .mc-plot svg { display: block; touch-action: none; }
 .mc-axis text { fill: var(--faint); font: 400 10.5px var(--font-num); font-variant-numeric: tabular-nums; }
-.mc-gridline { stroke: rgb(74 74 74 / 0.35); } /* --chart-grid (6%) is too faint on a small plot */
+.mc-gridline { stroke: var(--line); } /* --chart-grid (6%) is too faint on a small plot */
+.mc-plain { padding-top: var(--s3); }
 .mc-zero { stroke: var(--line-strong); stroke-dasharray: 3 3; }
 .mc-cursor { stroke: var(--chart-crosshair); stroke-dasharray: 4 4; pointer-events: none; }
 .mc-band-90 { fill: var(--accent); opacity: 0.07; }
@@ -246,12 +254,7 @@
 .tt-top { flex: none; border-bottom: 1px solid var(--line-strong); }
 .tt-top .tests-run { padding: var(--s2) var(--s3) var(--s3); }
 .tt-top .tests-run-msg { padding: 0 var(--s3) var(--s3); }
-.tt-result { flex: 1 0 440px; min-height: 0; }
-.tests-head.tt-lead { display: grid; grid-template-columns: minmax(200px, 270px) minmax(0, 1fr); align-items: center; gap: var(--s4); padding: var(--s3); }
-.tt-verdict { display: grid; gap: var(--s3); min-width: 0; }
-.tt-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.tt-result { flex: 1 0 auto; overflow: visible; }
+.tt-figs { min-width: 0; }
+.tt-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s3) var(--s4); padding: 0 var(--s4); }
 .tt-tiles .tile > b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.tt-tiles .tile:first-child { border-color: var(--line-hover); }
-@container tt-mid (max-width: 640px) { .tests-head.tt-lead { grid-template-columns: minmax(0, 1fr); } }
-.tt-figs { min-width: 0; display: grid; gap: var(--s1); }
-.tt-cap { font-size: var(--text-xs); color: var(--mute); }

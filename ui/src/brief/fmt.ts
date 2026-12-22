@@ -55,6 +55,7 @@ export const gateWords = (key: string) => {
 export function scrollToStock(ticker: string) {
   const el = document.getElementById(`bf-${ticker}`)
   if (!el) return
+  el.querySelector<HTMLButtonElement>(':scope > .bf-row-btn[aria-expanded=false]')?.click()
   const calm = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches
   el.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' })
 }

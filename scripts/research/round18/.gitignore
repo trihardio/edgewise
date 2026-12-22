@@ -1,0 +1,7 @@
+__pycache__/
+cache/
+data/
+*.parquet
+*.npy
+*.pkl
+.slots/

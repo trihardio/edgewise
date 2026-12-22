@@ -2,7 +2,8 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { parseBlocks } from '../src/lib/markdown.ts'
-import { hasVisuals, parseAnswer, rMultiples, toReport } from '../src/desk/answer.ts'
+import { followUp, onlyWhen } from '../src/desk/asks.ts'
+import { hasVisuals, parseAnswer, rMultiples, sections, toReport } from '../src/desk/answer.ts'
 
 test('splits the edgewise block from the text and keeps valid fields only', () => {
   const src = [
@@ -112,4 +113,19 @@ test('the written answer as graphics: grades, cases, valuation, timeline keep va
   assert.equal(none.cases, undefined)
   assert.equal(none.timeline, undefined)
   assert.equal(hasVisuals(none), false)
+})
+
+test('an answer folds at its headings and keeps every block', () => {
+  const blocks = parseBlocks('Hold.\n\n## Why\n\nWeak breadth.\n\n- one\n\n## What to do\n\nWait.')
+  const { intro, list } = sections(blocks)
+  assert.equal(intro.length, 1)
+  assert.deepEqual(list.map((s) => s.title), ['Why', 'What to do'])
+  assert.equal(intro.length + list.reduce((n, s) => n + 1 + s.blocks.length, 0), blocks.length)
+})
+
+test('a follow-up quotes the question without its blanks; a condition reads as words, an unknown one stays', () => {
+  assert.doesNotMatch(followUp('I hold ___ lots', 'Hold'), /___/)
+  assert.equal(onlyWhen('market in [idx, us]'), 'Only for Indonesian stocks and US stocks.')
+  assert.equal(onlyWhen('mode == build'), 'Only when the mode is build.')
+  assert.equal(onlyWhen('learn_first'), 'Only when learn first.')
 })

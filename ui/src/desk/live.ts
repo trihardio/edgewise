@@ -116,6 +116,38 @@ export function current(steps: Step[]): Step | null {
 /** "research-technicals" as shown to a person. */
 export const prettySub = (name: string) => name.replace(/[-_]/g, ' ')
 
+const cut = (t: string, n = 70) => (t.length > n ? t.slice(0, n - 1).trimEnd() + '…' : t)
+const fileName = (path: string) => (path.split('/').pop() ?? path).replace(/\.(md|ya?ml|json|csv|py|txt)$/, '')
+
+/** A step as a person would say it: what the bot is reading or asking now, never a tool's name. The labels compared here
+ * are the backend's (core/claude_cli.py); one it words well already is kept. */
+export function inWords(s: Step): string {
+  const t = (s.target || s.detail).trim()
+  switch (s.kind) {
+    case 'search': return t ? `Searching the web for “${cut(t)}”` : 'Searching the web'
+    case 'crawl': return s.label === 'Reading a web page' && t ? `Reading a page on ${hostOf(t)}` : s.label
+    case 'read': return t ? `Reading “${cut(fileName(t))}”` : s.label
+    // a search pattern full of symbols means nothing to a reader
+    case 'scan': return t && s.label === 'Searching the vault' && !/[\\^$*+?()[\]{}|]/.test(t) ? `Looking through the notes for “${cut(t)}”` : 'Looking through the notes'
+    case 'write': return t ? `Writing “${cut(fileName(t))}”` : s.label
+    case 'delegate': return t ? `Asking the ${prettySub(t)} helper` : 'Asking a helper'
+    case 'compute': return s.label !== 'Running a command' ? s.label : /edgewise app\b/.test(t) ? "Reading the app's own numbers" : 'Working out the numbers'
+    default: return s.label
+  }
+}
+
+/** The last few things it finished, newest first, said once each. */
+export function lately(steps: Step[], n = 3): string[] {
+  const out: string[] = []
+  for (let i = steps.length - 1; i >= 0 && out.length < n; i--) {
+    const s = steps[i]
+    if (s.status !== 'done' || quiet(s.kind) || s.kind === 'plan') continue
+    const w = inWords(s)
+    if (!out.includes(w)) out.push(w)
+  }
+  return out
+}
+
 // ── the run at a glance: tallies, one lane per teammate, the phases ─────────
 
 export interface Tally { search: number; crawl: number; read: number; compute: number; write: number; failed: number }
@@ -182,9 +214,9 @@ export function phases(steps: Step[], status: 'running' | 'done' | 'error', hasT
   const done = briefs.filter((b) => b.status !== 'running').length
   const last = steps[steps.length - 1]
   const list: Omit<Phase, 'status'>[] = [
-    ...(pack || docs ? [{ id: 'pack' as const, label: 'Data pack', note: pack?.status === 'failed' ? 'not available' : '' }] : []),
+    ...(pack || docs ? [{ id: 'pack' as const, label: 'Gathering the data', note: pack?.status === 'failed' ? 'not available' : '' }] : []),
     { id: 'plan', label: hasTeam ? 'Planning' : 'Working', note: '' },
-    ...(hasTeam ? [{ id: 'team' as const, label: 'Team at work', note: briefs.length ? `${done} of ${briefs.length} done` : '' }] : []),
+    ...(hasTeam ? [{ id: 'team' as const, label: 'Helpers at work', note: briefs.length ? `${done} of ${briefs.length} done` : '' }] : []),
     { id: 'answer', label: 'Writing the answer', note: '' },
   ]
   let cur: Phase['id'] | null = null

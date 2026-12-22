@@ -7,9 +7,9 @@ import { Play } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { api, ApiError, useQuery, type BatchJob, type BatchListRow, type BatchMode, type BatchRow, type Strategy } from '../api'
 import { Select } from '../components/Select'
-import { Collapse, Info, Notice } from '../components/ui'
+import { Collapse, Info, Term, Notice } from '../components/ui'
 import { fmtDate, fmtNum, fmtSigned, tickerOf, tone, verdictWord } from '../lib/format'
-import { BatchDetail } from './BatchDetail'
+import { HEADLINE, BatchDetail } from './BatchDetail'
 import { getJobs, setJobs, useJob, useJobs, type StockMarket } from './jobs'
 
 const MARKETS: Record<StockMarket, { name: string; where: string; unit: 'stocks' | 'coins'; universes: [id: string, label: string][]; label: string; prefix: string; example: string; rules: string }> = {
@@ -127,6 +127,7 @@ function Results({ job, label, tz, onOpen, onRefresh }: { job: BatchJob; label: 
     <>
       {job.summary && (
         <section className="ts-batch-sum" aria-label="All stocks together">
+          {job.detail && <h3 className="ts-batch-head-v">{HEADLINE[job.detail.verdict]}</h3>}
           {verdict && <p className="ts-batch-verdict">{verdict}</p>}
           <div className="tiles">
             {SUMMARY.filter(([k]) => typeof s[k] === 'number').map(([k, raw, fmt]) => [k, job.market === 'crypto' ? raw.replace('Stocks', 'Coins').replace('stock', 'coin') : raw, fmt] as const).map(([k, label, fmt]) => (
@@ -159,7 +160,7 @@ function History({ rows, spec, market, current, tz }: { rows: BatchListRow[]; sp
           <table className="ts-table num">
             <thead><tr>
               <th scope="col">Run</th>{all && <th scope="col">Strategy</th>}<th scope="col">{market === 'crypto' ? 'Coins' : 'Stocks'}</th><th scope="col">Setup</th>
-              <th scope="col">Filter</th><th scope="col">Trades</th><th scope="col">Exp. R</th><th scope="col">Gates</th><th scope="col">Verdict</th>
+              <th scope="col">Filter</th><th scope="col">Trades</th><th scope="col"><Term k="expectancy">Exp. R</Term></th><th scope="col">Gates</th><th scope="col">Verdict</th>
             </tr></thead>
             <tbody>
               {list.slice(0, shown).map((j) => (
@@ -286,7 +287,7 @@ export function StocksPanel({ market, strategies, selected, tz, onOpen }: {
         <section className="ts-batch arrive-fade" aria-label={`${job.data.name} on ${m.name} ${m.unit}`}>
           <header className="ts-batch-head">
             <b>{job.data.name}</b>
-            <span className="mute num">{MODES[job.data.mode]?.label ?? job.data.mode} · {job.data.tf} · junk filter {job.data.filter === 'clean' ? 'on' : 'off'} · started {fmtDate(job.data.started, tz, true)}</span>
+            <span className="ts-facts mute num"><span>{MODES[job.data.mode]?.label ?? job.data.mode}</span><span>{job.data.tf}</span><span>junk filter {job.data.filter === 'clean' ? 'on' : 'off'}</span><span>started {fmtDate(job.data.started, tz, true)}</span></span>
             {job.data.status === 'running' && (
               <span className="ts-progress" role="progressbar" aria-valuemin={0} aria-valuemax={job.data.total} aria-valuenow={job.data.done}>
                 <i style={{ width: `${job.data.total ? (100 * job.data.done) / job.data.total : 0}%` }} />

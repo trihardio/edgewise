@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Author the 32x32 bot sprites with a tiny drawing kit, auto-outline them, and emit sprites.ts + a preview PNG."""
-import struct, sys, zlib
+import re, struct, sys, zlib
 from pathlib import Path
 
 PALETTE = {
@@ -300,8 +300,11 @@ if __name__ == '__main__':
                "export const PALETTE: Record<string, string> = {"]
         for k, v in PALETTE.items(): out.append(f"  {k}: '{v}',")
         out += ["}", "", "export const SPRITES: Record<string, string[]> = {"]
-        for name, fn in SPRITES.items():
-            rows = fn().rows()
+        # sprites drawn straight into the target file (lemma, world) have no function here: keep them
+        old = Path(sys.argv[2]).read_text() if Path(sys.argv[2]).exists() else ''
+        kept = {n: re.findall(r"'([^']{32})'", g) for n, g in re.findall(r"  '(\w+)': \[\n(.*?)\n  \],", old, re.S)}
+        drawn = {n: fn().rows() for n, fn in SPRITES.items()}
+        for name, rows in {**drawn, **{n: g for n, g in kept.items() if n not in drawn}}.items():
             assert len(rows) == 32 and all(len(row) == 32 for row in rows), name
             assert all(ch == '.' or ch in PALETTE for row in rows for ch in row), name
             out.append(f"  '{name}': [")

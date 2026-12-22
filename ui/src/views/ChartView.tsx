@@ -2,6 +2,7 @@
 // its date-range bar, a widget panel (watchlist, trade plan, paper broker, evidence) and an icon strip on the right.
 // No site header here: the toolbar is the top bar. Nothing on this screen sends a real order: the Paper panel's orders
 // go to Edgewise's own paper broker.
+import { TheoButton } from '../theo/TheoButton'
 import { Flame, FlaskConical, Keyboard, List, ScanSearch, Target, Wallet, type LucideIcon } from 'lucide-react'
 import { useMemo, useRef } from 'react'
 import { Splitter } from '../components/Splitter'
@@ -91,6 +92,7 @@ export default function ChartView({ meta }: { meta: Meta }) {
         <button type="button" className="tb-btn tl-btn" aria-haspopup="dialog" onClick={() => setState({ scanOpen: true })} aria-label="Screener" title="Screener (⌘J)">
           <ScanSearch size={20} strokeWidth={1.6} aria-hidden="true" />
         </button>
+        <TheoButton strip />
         <div className="tl-spacer" />
         <button type="button" className="tb-btn tl-btn" onClick={() => setState({ shortcutsOpen: true })} aria-label="Keyboard shortcuts" title="Keyboard shortcuts (⌘/)">
           <Keyboard size={20} strokeWidth={1.6} aria-hidden="true" />

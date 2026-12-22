@@ -1,7 +1,7 @@
 ---
 type: system
 generated: true
-generated_at: 2026-12-22 02:47 UTC
+generated_at: 2026-12-22 03:45 UTC
 tags: [system, agents]
 ---
 # Agent Map
@@ -872,7 +872,7 @@ flowchart TD
 
 | Step | Runs | When | Note |
 |---|---|---|---|
-| scope | self |  | Identify market, asset type, horizon; load existing research note. Binance or Bybit coin: run research.coin first (`python -m edgewise coin SYMBOL`), the data behind the Brief's Coin analysis tab. IDX stock: run research.stock first (`python -m edgewise stock CODE`), the data behind the Brief's Stock analysis tab, and pass it to every specialist  |
+| scope | self |  | Identify market, asset type, horizon and the one question that decides it; load existing research note. Binance or Bybit coin: run research.coin first (`python -m edgewise coin SYMBOL`), the data behind the Brief's Coin analysis tab. IDX stock: run research.stock first (`python -m edgewise stock CODE`), the data behind the Brief's Stock analysis tab, and pass it to every specialist  |
 | gather-stocks | fundamentals, technicals, sentiment, peers, news.collector | market in [idx, us] |  |
 | gather-crypto | tokenomics, technicals, sentiment, peers, news.collector | market == crypto |  |
 | gather-macro | technicals, sentiment, peers, news.collector | market in [forex, commodity] | FX pairs and commodity futures have no company statements or token supply. Peers = the assets it moves with (gold vs silver, DXY and real yields; WTI vs Brent; EURUSD vs DXY). Yahoo FX bars have no volume, so skip volume-based reads there. Commodity prices are front-month futures, which jump at each contract roll.  |

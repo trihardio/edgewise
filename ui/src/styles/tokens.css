@@ -1,44 +1,52 @@
 /* Design tokens. The only place colours, type and spacing are defined.
-   Look (D-134, 2026-12-01, after Rassam's reference screens): a neutral black ground, panels drawn with one hairline,
-   white as the action ink, cyan and violet for data, and round seals for evidence. The chart pane keeps Rassam's TradingView candle colours (--chart-*, from
-   config/tradingview/settings-snapshot-2026-11-23.json). Contrast ratios below are against --bg. */
+   Look (D-216, 2026-12-22): graphite. The window is the darkest plane, a panel is a solid lighter slab with round
+   corners and no outline, and anything inside a panel is told apart by space first, then by one more step of grey.
+   White is the action ink. Periwinkle (--brand) is Lemma itself: the mark, Theo and the bots. Cyan and violet are the
+   data inks. Green and red mean a rise and a fall, nothing else. The chart pane keeps Rassam's TradingView colours
+   (--chart-*, from config/tradingview/settings-snapshot-2026-11-23.json). Contrast ratios are against --bg. */
 :root {
   /* grounds: three flat depths of blue-black, a hair above black */
-  --chrome: #050506; /* top bar and sidebar: the deepest block, so the work areas sit forward */
-  --bg: #08090b; /* panels */
-  --panel-2: #0b0c0f; /* the right-hand column of a screen: one plane lighter, as the print's side block */
-  --ground: #1a1c21; /* the 1px seams between panels */
-  --raised: #0f1114; /* menus, dialogs, inputs */
-  --hover: #14161a; /* hovered row or button */
-  --active: #1c1f25; /* pressed or selected control */
-  --line: #15171b; /* hairlines inside a panel */
-  --line-strong: #24272e; /* control borders, grid */
-  --line-hover: #3b404b; /* hovered input border */
-  --shadow-pop: 0 10px 28px rgb(0 0 0 / 0.6), 0 1px 0 rgb(255 255 255 / 0.04) inset; /* menus, popovers, cards */
+  --chrome: #0b0b0d; /* the window: top bar and the space between panels */
+  --bg: #141417; /* panels */
+  --panel-2: #19191d; /* a panel inside a panel, a table head */
+  --ground: #26262b; /* seams between split panes */
+  --raised: #1e1e23; /* menus, dialogs, inputs, quiet buttons */
+  --hover: #232329; /* hovered row or button */
+  --active: #2d2d34; /* pressed or selected control */
+  --line: #212126; /* hairlines between rows */
+  --line-strong: #303037; /* input borders, grid */
+  --line-hover: #4a4a54; /* hovered input border */
+  --shadow-pop: 0 24px 56px -12px rgb(0 0 0 / 0.7), 0 4px 14px rgb(0 0 0 / 0.35), 0 0 0 1px rgb(255 255 255 / 0.07); /* menus, popovers, dialogs: the ring replaces a border */
 
   /* text (cool white, never pure white) */
-  --text-1: #eceef2; /* 16:1 */
-  --text-2: #b9bdc7; /* 11:1, axis and toolbar text */
-  --mute: #8d929d; /* 6.9:1, secondary text */
-  --faint: #7b808b; /* 5:1 (4.8:1 on --raised), captions and icons */
+  --text-1: #f3f3f5; /* 16.6:1 */
+  --text-2: #c6c7ce; /* 10.9:1, axis and toolbar text */
+  --mute: #9fa1ab; /* 7.1:1, secondary text */
+  --faint: #8a8c97; /* 5.4:1, captions and icons */
 
   /* the action ink is white, as in Rassam's references of 2026-12-01 (D-134): a selected tab, a pressed pill, the
-     primary button. Red is kept for losses (--down) and for the mark. Before that day the accent was red (D-022). */
-  --brand: #ff5c6c; /* the mark */
-  --data: #56c8f5; /* the one data ink: bullets, the strong end of a scale */
-  --data-2: #9d8cf0; /* the other end of a two-ended scale */
+     primary button. Red is kept for losses (--down). */
+  --brand: #aebcff; /* Lemma: the mark, Theo, the bots. 9.9:1 */
+  --data: #79c6f7; /* the one data ink: bars, the strong end of a scale */
+  --data-2: #a997f7; /* the other end of a two-ended scale */
   --glow: #f2c27a; /* light on the maps */
-  --accent: #eceef2; /* 6.6:1 as text */
+  --aurora-1: #2f3f8f; /* the light behind the hub's lead band, left to right */
+  --aurora-2: #4b8fb8;
+  --aurora-3: #7a62c9;
+  --accent: #f3f3f5; /* the action ink */
   --accent-hover: #ffffff;
-  --accent-press: #c8cbd2;
-  --accent-wash: #16181d; /* selected row, current menu item */
-  --accent-rule: #4b505b; /* edge of a selected row */
-  --on-accent: #0a0b0d; /* text and icons on --accent, 6.6:1 */
+  --accent-press: #cfd0d6;
+  --brand-wash: #1f2130; /* ground of a Lemma or bot surface */
+  --brand-line: #3a3f5c; /* its edge */
+  --on-brand: #11131f;
+  --accent-wash: #26262c; /* selected row, current menu item */
+  --accent-rule: #565661; /* edge of a selected row */
+  --on-accent: #0d0d10; /* text and icons on --accent */
 
   /* market direction in the app (watchlist, tables, heatmap). Down is the chart's red, kept saturated
      so it never reads as the brand ink; up is celadon, the print's second block. */
-  --up: #45cf9b; /* 10:1 */
-  --down: #f23645; /* 5:1 */
+  --up: #45cf9b; /* 9.3:1 */
+  --down: #ff5c68; /* 6:1, and above 4.5:1 on a hovered row */
   --up-vol: #1f4a3a;
   --down-vol: #6b2228;
   --up-wash: #0b1c16; /* "Open" pill ground */
@@ -69,10 +77,10 @@
   --font: -apple-system, BlinkMacSystemFont, 'Trebuchet MS', Roboto, Ubuntu, sans-serif;
   --font-num: var(--font);
   --font-mono: ui-monospace, 'SF Mono', Menlo, monospace; /* prompt excerpts, conditions, file paths */
-  --text-xs: 11px;
-  --text-sm: 12px;
+  --text-xs: 12px;
+  --text-sm: 13px;
   --text: 14px;
-  --text-lg: 16px;
+  --text-lg: 17px;
   --figure: 32px; /* the one large figure in a panel */
   --figure-lead: 36px; /* the last price */
 
@@ -84,9 +92,10 @@
   --s5: 24px;
   --s6: 32px;
 
-  --radius: 4px;
+  --radius: 8px; /* buttons, inputs, chips */
   --radius-tool: 6px; /* the drawing toolbar's button highlight, as in TradingView */
-  --radius-panel: 0px; /* panels are flat planes meeting at a hairline */
+  --radius-lg: 22px; /* the hub's lead band, the largest surfaces */
+  --radius-panel: 14px; /* panels, menus, dialogs */
   /* motion: one scale (D-083, widened 2026-12-05 when Rassam asked for open, close, choose and collapse motion
      everywhere). Duration follows how often a thing is seen and how far it travels: feedback under 150ms, menus
      under 200ms, panes and folds a quarter second, dialogs a little more, the rare authored moment under 600ms.
@@ -108,7 +117,8 @@
   /* layout */
   --page-max: 1640px; /* every screen is one centred column this wide at most */
   --page-pad: clamp(14px, 2.4vw, 44px); /* its side margins, shared with the top bar */
-  --top-h: 44px; /* top bar */
+  --bar-h: 58px; /* the app's top bar */
+  --top-h: 44px; /* the chart's own toolbar */
   --gap: 1px; /* the seam between panels */
   --tools-w: 52px; /* left rail and drawing toolbar */
   --panel-w: 300px; /* right widget panel (watchlist, details) */

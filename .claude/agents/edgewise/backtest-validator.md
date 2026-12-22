@@ -35,6 +35,8 @@ Speed rules (someone is watching this run live):
 3. Monte Carlo: shuffle and resample trades. Report the 95th-percentile drawdown and the 5th-percentile return.
 4. Cost stress: double the fees and slippage.
 5. Robustness: 3+ other symbols in the same market, and regime splits (trend up / trend down / chop).
+6. Rival explanations: does the result survive without its best 3 trades, its best year and its best symbol? In `why`,
+   name the most likely way this result is luck or a bug and the test that rules it out, or say that none does.
 
 ## Output (JSON)
 ```json

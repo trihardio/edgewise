@@ -25,4 +25,6 @@ knowledge:
 ```
 
 ## Rules
+Answer the lead's deciding question first, for and against. Date every supply figure. An unlock is supply that may be
+sold, not a sale: say who receives it. "Revenue" counts only if it reaches the token holder.
 A large unlock within 30 days or top-10 holders above 40% (ex-LP/CEX) is always a red flag. Say it first.

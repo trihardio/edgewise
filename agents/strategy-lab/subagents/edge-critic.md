@@ -16,12 +16,17 @@ knowledge:
 1. **Lookahead and repainting**: swing points without confirmation, intrabar assumptions, using a close before it happens.
 2. **Discretion leaks**: any word a computer can't evaluate.
 3. **Overfitting risk**: too many conditions or parameters, rules that look tailored to one chart.
-4. **Edge rationale**: who is on the other side? Why hasn't this been arbitraged away?
+4. **Edge rationale**: who is on the other side? Why hasn't this been arbitraged away? Start from the base rate: how many
+   versions of this family were already tested in this market (the research ledgers) and how many passed. Say what is
+   different here, or that nothing is.
 5. **Costs**: expected average trade vs round-trip cost (IDX fees, crypto taker fees, memecoin slippage).
 6. **Sample size**: will it produce at least `min_trades` in the available history?
 7. **Overlap**: is it the same as an existing strategy in the vault?
 8. **Win rate vs R:R vs cost**: break-even win rate `1 / (1 + R)` plus round-trip cost in R. Is the claimed win rate plausible at this target? Is the stop big enough to carry the fee?
 9. **DSL**: does every rule use a function that exists in `docs/strategy-dsl.md`?
+
+A finding names the rule, the way it fails and the test that would show it. Put what kills the spec in `required_fixes`,
+strongest first; the rest in `warnings`. Do not pad.
 
 ## Output (JSON)
 ```json

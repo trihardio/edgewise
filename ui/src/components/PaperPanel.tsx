@@ -127,6 +127,7 @@ function PaperPanelImpl({ symbol, tz }: { symbol: string; tz: string }) {
           Fills are worked out when this panel reads the account, so a closed app catches up on the bars it missed.
         </Info>
       </header>
+      <p className="plain">Practise a trade with pretend money at real prices. No order is sent anywhere.</p>
 
       <div className="pp-lead">
         {acct ? <><b className="figure num">{fmtNum(acct.equity, marketOf(symbol) === 'idx' ? 0 : 2)}</b><span className="mute">{acct.currency} paper equity</span></>
@@ -190,7 +191,7 @@ function PaperPanelImpl({ symbol, tz }: { symbol: string; tz: string }) {
           <span className={`num ${tone(t.pnl)}`}>{money(t.market, t.pnl)} <span className="mute">{fmtR(t.r, 1)}</span></span>
           <span className="pa-sub num mute">
             {fmtQty(t.qty)}{t.leverage && t.leverage > 1 ? ` · ${fmtNum(t.leverage, 0)}×` : ''} · {fmtPrice(t.symbol, t.entry)} → {fmtPrice(t.symbol, t.exit)}
-            {' · '}{when(t.opened, tz)} → {when(t.closed, tz)} · fees {fmtNum(t.entry_fee + t.exit_fee + t.funding, 2)}
+            <br />{when(t.opened, tz)} → {when(t.closed, tz)} · fees {fmtNum(t.entry_fee + t.exit_fee + t.funding, 2)}
             {t.reason === 'early' && t.detail ? ` · ${t.detail}` : ''}
           </span>
         </div>

@@ -39,6 +39,9 @@ given. Never invent prices, news, levels or results.
   are not believable. Most stocks now trade under Rp 1bn a day: say so in "against" when it applies.
 - A low reward:risk needs stronger evidence: say so in "against".
 - Don't guess where the index is going.
+- Code already sizes on the confluence count, so never give the count as your reason: confidence is what it misses.
+  Trend, structure and relative strength are often one fact, the recent move.
+- "why" is the one fact that decides it. "against" is what would most likely make this one lose.
 - One trade per stock. If a stock is listed more than once, code keeps the setup with the biggest size, then
   the most confluence.
 

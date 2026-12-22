@@ -127,7 +127,7 @@ function WorldMap({ world, base, proj, fills, diverge, tags, selected, tz, fly, 
 
   useEffect(() => {
     const cv = ref.current!, g = cv.getContext('2d')!
-    const ink = Object.fromEntries(['--text-1', '--text-2', '--faint', '--chrome', '--data', '--data-2', '--up', '--down', '--glow'].map((t) => [t, inkOf(cv, t)])) as Record<string, [number, number, number]>
+    const ink = Object.fromEntries(['--text-1', '--text-2', '--faint', '--chrome', '--data', '--data-2', '--up', '--down', '--glow', '--raised'].map((t) => [t, inkOf(cv, t)])) as Record<string, [number, number, number]>
     const font = getComputedStyle(cv).fontFamily
     const tiles = new Map<string, HTMLImageElement>()
     let hits: { code: string; x0: number; y0: number; x1: number; y1: number }[] = []
@@ -167,26 +167,34 @@ function WorldMap({ world, base, proj, fills, diverge, tags, selected, tz, fly, 
       const L = live.current
       hits = []
       const order = [...L.tags].sort((a, b) => Number(b.code === L.selected) - Number(a.code === L.selected) || b.rank - a.rank)
-      g.font = `500 11.5px ${font}`; g.textBaseline = 'middle'; g.textAlign = 'left'
+      g.font = `500 12px ${font}`; g.textBaseline = 'middle'; g.textAlign = 'left'
       // the list and the card lie over the map: a tag that would run in under them is a dot, not a label cut off at their edge
       const cr = cv.getBoundingClientRect()
-      const over = [...(cv.parentElement?.querySelectorAll('.world-list, .world-card') ?? [])].map((e) => { const r = e.getBoundingClientRect(); return { x0: r.left - cr.left, y0: r.top - cr.top, x1: r.right - cr.left, y1: r.bottom - cr.top } })
+      const over = [...(cv.parentElement?.querySelectorAll('.world-list, .world-card, .pagebar') ?? [])].map((e) => { const r = e.getBoundingClientRect(); return { x0: r.left - cr.left, y0: r.top - cr.top, x1: r.right - cr.left, y1: r.bottom - cr.top } })
+      const dots: { x: number; y: number; sel: boolean }[] = [], labels: { x0: number; x1: number; y: number; tg: Tag; sel: boolean; wn: number }[] = []
       for (const tg of order) for (const [x, y] of at(tg.lon, tg.lat)) {
         if (x < -60 || x > w + 60 || y < -20 || y > h + 20) continue
-        const sel = tg.code === L.selected, wn = g.measureText(tg.name).width, wv = g.measureText(tg.value).width
-        const box = { code: tg.code, x0: x + 9, y0: y - 11, x1: x + 9 + wn + wv + 20, y1: y + 11 }
-        const under = over.some((b) => box.x0 < b.x1 && box.x1 > b.x0 && box.y0 < b.y1 && box.y1 > b.y0)
-        const clash = under || hits.some((b) => box.x0 < b.x1 + 4 && box.x1 > b.x0 - 4 && box.y0 < b.y1 + 2 && box.y1 > b.y0 - 2)
-        g.save(); g.translate(x, y); g.rotate(Math.PI / 4)
-        g.fillStyle = rgba(sel ? ink['--data'] : ink['--chrome'], 1); g.strokeStyle = rgba(ink['--text-1'], 0.95); g.lineWidth = 1.2
-        g.fillRect(-3.6, -3.6, 7.2, 7.2); g.strokeRect(-3.6, -3.6, 7.2, 7.2)
-        g.restore()
-        if (clash && !sel) { hits.push({ code: tg.code, x0: x - 7, y0: y - 7, x1: x + 7, y1: y + 7 }); continue }
-        g.fillStyle = rgba(ink['--chrome'], 0.88); g.fillRect(box.x0, box.y0, box.x1 - box.x0, 22)
-        g.strokeStyle = rgba(ink['--text-1'], sel ? 0.95 : 0.3); g.lineWidth = 1; g.strokeRect(box.x0 + 0.5, box.y0 + 0.5, box.x1 - box.x0 - 1, 21)
-        g.fillStyle = rgba(ink['--text-1'], 1); g.fillText(tg.name, box.x0 + 7, y)
-        g.fillStyle = rgba(tg.tone === 'up' ? ink['--up'] : tg.tone === 'dn' ? ink['--down'] : ink['--data'], 1); g.fillText(tg.value, box.x0 + 13 + wn, y)
-        hits.push({ ...box, x0: x - 7 })
+        const sel = tg.code === L.selected, wn = g.measureText(tg.name).width, wide = wn + g.measureText(tg.value).width + 20
+        // to the right of its point, else to the left of it
+        const box = [x + 9, x - 9 - wide].map((x0) => ({ code: tg.code, x0, y0: y - 11, x1: x0 + wide, y1: y + 11 }))
+          .find((c) => ![...over, ...hits].some((b) => c.x0 < b.x1 + 4 && c.x1 > b.x0 - 4 && c.y0 < b.y1 + 2 && c.y1 > b.y0 - 2))
+          ?? (sel ? { code: tg.code, x0: x + 9, y0: y - 11, x1: x + 9 + wide, y1: y + 11 } : null)
+        dots.push({ x, y, sel })
+        if (!box) { hits.push({ code: tg.code, x0: x - 7, y0: y - 7, x1: x + 7, y1: y + 7 }); continue }
+        labels.push({ x0: box.x0, x1: box.x1, y, tg, sel, wn })
+        hits.push({ ...box, x0: Math.min(box.x0, x - 7), x1: Math.max(box.x1, x + 7) })
+      }
+      // every point first, every label after: a later point never lands on an earlier country's name
+      for (const d of dots) {
+        g.beginPath(); g.arc(d.x, d.y, d.sel ? 4.5 : 3, 0, Math.PI * 2)
+        g.fillStyle = rgba(d.sel ? ink['--data'] : ink['--text-1'], 0.95); g.fill()
+      }
+      for (const l of labels) {
+        g.beginPath(); g.roundRect(l.x0, l.y - 11, l.x1 - l.x0, 22, 8)
+        g.fillStyle = rgba(ink['--raised'], 0.96); g.fill()
+        if (l.sel) { g.strokeStyle = rgba(ink['--text-1'], 0.95); g.lineWidth = 1.2; g.stroke() }
+        g.fillStyle = rgba(ink['--text-1'], 1); g.fillText(l.tg.name, l.x0 + 7, l.y)
+        g.fillStyle = rgba(l.tg.tone === 'up' ? ink['--up'] : l.tg.tone === 'dn' ? ink['--down'] : ink['--data'], 1); g.fillText(l.tg.value, l.x0 + 13 + l.wn, l.y)
       }
     }
 
@@ -583,8 +591,11 @@ export default function WorldView({ meta }: { meta: Meta }) {
               <>
                 <div className="world-pick">
                   <Select aria-label="Layer" value={layer} onChange={setLayer} options={layers} />
-                  <span className="world-scale" data-diverge={isMarket || undefined} title={isMarket ? 'Down in red, up in green' : 'Lowest to highest of the economies shown'} aria-hidden="true" />
-                </div>
+                                  </div>
+                <p className="world-key">
+                  <span className="world-scale" data-diverge={isMarket || undefined} aria-hidden="true" />
+                  <span>{isMarket ? 'A red country’s stock index fell over this period; a green one’s rose.' : 'Countries are shaded from violet, the lowest figure shown, to blue, the highest.'}</span>
+                </p>
                 {listError ? <Notice title={isMarket ? 'The stock indexes did not load' : 'The country data did not load'}>{listError}</Notice> : (
                   <div className="world-rows" role="tabpanel">
                     <table className="table">

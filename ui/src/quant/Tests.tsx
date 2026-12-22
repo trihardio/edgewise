@@ -29,13 +29,13 @@ function Body({ d }: { d: QuantDiagnostics }) {
     <>
       <Tiles d={d} />
       <div className="q-grid is-two">
-        <Panel title="Variance ratio by horizon" info={<Info label="About the variance ratio">A ratio of 1 is a random walk. Above 1 moves persist, below 1 they reverse. Coloured bars are significant at 5%.</Info>}>
+        <Panel title="Variance ratio by horizon" plain="Whether a move tends to carry on or reverse over a few days." info={<Info label="About the variance ratio">A ratio of 1 is a random walk. Above 1 moves persist, below 1 they reverse. Coloured bars are significant at 5%.</Info>}>
           <BarChart h={240} fmt={(v) => fmtNum(v, 2)} label={`Variance ratio minus 1 of ${d.name} at ${d.vr.map((v) => `${v.q} days ${fmtNum(v.vr, 2)}`).join(', ')}. Above 0 = moves persist, below 0 = they reverse.`}
             bars={d.vr.map((v) => ({ label: `${v.q}d`, value: v.vr - 1, cls: v.p < 0.05 ? (v.vr > 1 ? 'is-up' : 'is-dn') : 'is-flat' }))}
             idle="Hover a horizon"
             tip={(i) => <>{d.vr[i].q}-day returns · VR <b>{fmtNum(d.vr[i].vr, 2)}</b> · z {fmtNum(d.vr[i].z, 2)} · p {p3(d.vr[i].p)}</>} />
         </Panel>
-        <Panel title="What each test says" cls="q-readings" info={<Info label="About these tests">{d.n} daily returns, {fmtDay(d.since)} to {fmtDay(d.asof)}.</Info>}>
+        <Panel title="What each test says" plain="Each statistical check, in words." cls="q-readings" info={<Info label="About these tests">{d.n} daily returns, {fmtDay(d.since)} to {fmtDay(d.asof)}.</Info>}>
           <table className="table">
             <tbody>
               {d.readings.map((r) => (
@@ -56,7 +56,7 @@ function Basket() {
   const q = useQuery(`q:coint:${syms}:${years}`, () => api.quant.coint(syms, years), 15 * 60_000)
   const submit = (e: FormEvent) => { e.preventDefault(); const v = text.replace(/\s+/g, '').toUpperCase(); setSyms(v); saveSyms(v) }
   return (
-    <Panel title="Cointegration (Johansen)" info={<Info label="About cointegration">Does a basket's spread pull back toward its mean? Johansen needs a lot of data and is sensitive to the lag length.</Info>}>
+    <Panel title="Cointegration (Johansen)" plain="Checks whether a group of stocks tends to stay together. Edit the list and press Test." info={<Info label="About cointegration">Does a basket's spread pull back toward its mean? Johansen needs a lot of data and is sensitive to the lag length.</Info>}>
       <form className="q-tools" onSubmit={submit} aria-label="Basket to test">
         <input className="input q-basket-in" aria-label="Symbols, comma separated" value={text} onChange={(e) => setText(e.target.value)} />
         <Pick label="Years" value={years} onChange={setYears} options={YEARS.map((y) => ({ key: y, label: `${y}y` }))} />

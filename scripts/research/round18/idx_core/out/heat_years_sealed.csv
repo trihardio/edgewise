@@ -1,0 +1,141 @@
+period,port,count,year,ret
+sealed,v10,init,2020,6.83
+sealed,v10,init,2021,72.88
+sealed,v10,init,2022,12.11
+sealed,v10,init,2023,-1.2
+sealed,v10,init,2024,11.79
+sealed,v10,init,2025,64.33
+sealed,v10,init,2026,-9.15
+sealed,v10,init ex10,2020,6.83
+sealed,v10,init ex10,2021,28.12
+sealed,v10,init ex10,2022,3.22
+sealed,v10,init ex10,2023,0.09
+sealed,v10,init ex10,2024,-2.86
+sealed,v10,init ex10,2025,1.38
+sealed,v10,init ex10,2026,-5.14
+sealed,v10,trail,2020,9.44
+sealed,v10,trail,2021,160.61
+sealed,v10,trail,2022,11.55
+sealed,v10,trail,2023,-1.22
+sealed,v10,trail,2024,19.71
+sealed,v10,trail,2025,107.89
+sealed,v10,trail,2026,7.2
+sealed,v10,trail ex10,2020,9.36
+sealed,v10,trail ex10,2021,105.97
+sealed,v10,trail ex10,2022,0.19
+sealed,v10,trail ex10,2023,1.21
+sealed,v10,trail ex10,2024,5.41
+sealed,v10,trail ex10,2025,21.32
+sealed,v10,trail ex10,2026,-18.02
+sealed,v10,init matched,2020,7.85
+sealed,v10,init matched,2021,155.81
+sealed,v10,init matched,2022,15.34
+sealed,v10,init matched,2023,-1.22
+sealed,v10,init matched,2024,19.74
+sealed,v10,init matched,2025,99.83
+sealed,v10,init matched,2026,-3.88
+sealed,alt,init,2020,7.77
+sealed,alt,init,2021,69.79
+sealed,alt,init,2022,32.19
+sealed,alt,init,2023,-6.89
+sealed,alt,init,2024,11.02
+sealed,alt,init,2025,29.07
+sealed,alt,init,2026,-1.48
+sealed,alt,init ex10,2020,7.77
+sealed,alt,init ex10,2021,19.34
+sealed,alt,init ex10,2022,-3.46
+sealed,alt,init ex10,2023,-2.6
+sealed,alt,init ex10,2024,-3.33
+sealed,alt,init ex10,2025,5.53
+sealed,alt,init ex10,2026,-3.96
+sealed,alt,trail,2020,7.48
+sealed,alt,trail,2021,80.11
+sealed,alt,trail,2022,17.86
+sealed,alt,trail,2023,-3.69
+sealed,alt,trail,2024,9.57
+sealed,alt,trail,2025,42.99
+sealed,alt,trail,2026,-1.33
+sealed,alt,trail ex10,2020,7.48
+sealed,alt,trail ex10,2021,24.44
+sealed,alt,trail ex10,2022,-1.27
+sealed,alt,trail ex10,2023,-2.54
+sealed,alt,trail ex10,2024,-10.1
+sealed,alt,trail ex10,2025,14.79
+sealed,alt,trail ex10,2026,-4.62
+sealed,alt,init matched,2020,6.5
+sealed,alt,init matched,2021,86.78
+sealed,alt,init matched,2022,39.73
+sealed,alt,init matched,2023,-6.58
+sealed,alt,init matched,2024,9.97
+sealed,alt,init matched,2025,46.89
+sealed,alt,init matched,2026,-5.77
+sealed,calm,init,2020,13.23
+sealed,calm,init,2021,44.26
+sealed,calm,init,2022,42.59
+sealed,calm,init,2023,0.56
+sealed,calm,init,2024,15.17
+sealed,calm,init,2025,36.29
+sealed,calm,init,2026,-8.4
+sealed,calm,init ex10,2020,8.0
+sealed,calm,init ex10,2021,-1.32
+sealed,calm,init ex10,2022,10.93
+sealed,calm,init ex10,2023,-5.38
+sealed,calm,init ex10,2024,0.13
+sealed,calm,init ex10,2025,8.96
+sealed,calm,init ex10,2026,-2.47
+sealed,calm,trail,2020,12.01
+sealed,calm,trail,2021,96.89
+sealed,calm,trail,2022,66.3
+sealed,calm,trail,2023,-2.46
+sealed,calm,trail,2024,15.25
+sealed,calm,trail,2025,56.14
+sealed,calm,trail,2026,-9.91
+sealed,calm,trail ex10,2020,12.01
+sealed,calm,trail ex10,2021,9.29
+sealed,calm,trail ex10,2022,-13.92
+sealed,calm,trail ex10,2023,-7.82
+sealed,calm,trail ex10,2024,4.8
+sealed,calm,trail ex10,2025,13.15
+sealed,calm,trail ex10,2026,-6.62
+sealed,calm,init matched,2020,12.01
+sealed,calm,init matched,2021,95.63
+sealed,calm,init matched,2022,66.56
+sealed,calm,init matched,2023,-2.46
+sealed,calm,init matched,2024,15.25
+sealed,calm,init matched,2025,56.12
+sealed,calm,init matched,2026,-9.91
+sealed,v10+alt,init,2020,1.6
+sealed,v10+alt,init,2021,74.24
+sealed,v10+alt,init,2022,16.59
+sealed,v10+alt,init,2023,-7.12
+sealed,v10+alt,init,2024,16.24
+sealed,v10+alt,init,2025,35.76
+sealed,v10+alt,init,2026,-4.05
+sealed,v10+alt,init ex10,2020,1.54
+sealed,v10+alt,init ex10,2021,28.75
+sealed,v10+alt,init ex10,2022,-4.58
+sealed,v10+alt,init ex10,2023,-7.81
+sealed,v10+alt,init ex10,2024,3.37
+sealed,v10+alt,init ex10,2025,11.66
+sealed,v10+alt,init ex10,2026,-8.74
+sealed,v10+alt,trail,2020,5.85
+sealed,v10+alt,trail,2021,117.58
+sealed,v10+alt,trail,2022,10.76
+sealed,v10+alt,trail,2023,-5.2
+sealed,v10+alt,trail,2024,14.93
+sealed,v10+alt,trail,2025,66.41
+sealed,v10+alt,trail,2026,0.97
+sealed,v10+alt,trail ex10,2020,5.67
+sealed,v10+alt,trail ex10,2021,59.62
+sealed,v10+alt,trail ex10,2022,2.34
+sealed,v10+alt,trail ex10,2023,-4.11
+sealed,v10+alt,trail ex10,2024,0.42
+sealed,v10+alt,trail ex10,2025,23.53
+sealed,v10+alt,trail ex10,2026,-16.26
+sealed,v10+alt,init matched,2020,7.23
+sealed,v10+alt,init matched,2021,102.1
+sealed,v10+alt,init matched,2022,6.55
+sealed,v10+alt,init matched,2023,-5.79
+sealed,v10+alt,init matched,2024,16.22
+sealed,v10+alt,init matched,2025,72.96
+sealed,v10+alt,init matched,2026,-12.69

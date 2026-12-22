@@ -6,7 +6,7 @@ import { ArrowDown, ArrowUp, Bot, Check, ChevronRight, CircleCheck, CircleX, Eye
 import { useEffect, useRef, useState } from 'react'
 import { api, ApiError, setCached, useQuery, type BotKind, type BotMarket, type BotPick, type BotRunRow, type ForwardBotPatch, type ForwardBotState } from '../api'
 import { paperChanged } from '../chart/paper'
-import { Collapse, Info, More, Notice, Segmented, Skeleton } from '../components/ui'
+import { Collapse, Info, More, Notice, Segmented, Skeleton, Term } from '../components/ui'
 import { fmtDate, fmtNum, fmtPrice, fmtR, tickerOf } from '../lib/format'
 import { callsLine, callsToday, confluenceText, countdown, earlyLine, emptyText, KINDS, modelName, pickState, placedSince, refreshMs, runCounts, scanLine, stageView, toggleKind, WATCH_WORDS } from './botLogic'
 import './forwardbot.css'
@@ -83,7 +83,7 @@ function RunView({ run, tz, market }: { run: BotRunRow; tz: string; market: BotM
       </p>
       <dl className="fb-tiles num">
         <div><dt>Setups triggered</dt><dd>{c.found}</dd></div>
-        <div><dt>Candidates</dt><dd>{c.candidates}</dd></div>
+        <div><dt>Offered to the agent</dt><dd>{c.candidates}</dd></div>
         <div><dt>Picked</dt><dd>{c.picked}</dd><dd className="mute">{c.placed} placed, {c.refused} refused</dd></div>
       </dl>
       {(run.scans?.length ?? 0) > 0 && (
@@ -162,17 +162,15 @@ export function ForwardBot({ tz, onState, market = 'crypto' }: { tz: string; onS
     </button>
   ) : null
 
-  let body
-  if (!bot && q.loading) body = <div className="fb-wait" aria-hidden="true">{[0, 1, 2].map((i) => <Skeleton key={i} h={26} />)}</div>
-  else if (!bot) body = <Notice title="The forward bot did not load" action={<button type="button" className="btn btn-quiet btn-sm" onClick={q.refresh}>Try again</button>}>{q.error?.message}</Notice>
-  else {
+  let body = null
+  if (bot) {
     const [latest, ...earlier] = bot.runs
     body = (
       <>
         {q.error && <p className="fb-err" role="alert">Could not refresh: {q.error.message} Showing the last answer.</p>}
         <p className="fb-plan">
           <Bot {...ICON} />
-          <b>{callsLine(bot.ai)}.</b> <span className="num">{callsToday(bot.ai)}.</span>
+          <span className="num">AI calls: {callsToday(bot.ai)}.</span>
           <Info label="About the bot's AI calls">
             One small {modelName(bot.ai.model)} call per check, from your Claude plan. Playing starts these calls; pausing stops them.
             {market === 'idx' ? ' It checks on weekdays from 09:00 to 17:00 Jakarta time, when IDX bars can be new, and trades in your IDX paper account.' : ''}
@@ -180,9 +178,10 @@ export function ForwardBot({ tz, onState, market = 'crypto' }: { tz: string; onS
           </Info>
         </p>
         <div className="fb-ctl">
-          {playBtn}
+          <span className="fb-hint">Check every</span>
           <Segmented label="Check every" options={Object.keys(EVERY)} value={bot.every_min === 60 ? '1 hour' : '30 min'}
             onChange={(v) => { if (EVERY[v] !== bot.every_min) save({ every_min: EVERY[v] }) }} />
+          <span className="fb-hint">Look for</span>
           <div className="fb-kinds" role="group" aria-label="Look for">
             {KINDS.map((k) => (
               <button key={k} type="button" className="scr-chip" aria-pressed={bot.kinds.includes(k)} disabled={busy}
@@ -214,22 +213,6 @@ export function ForwardBot({ tz, onState, market = 'crypto' }: { tz: string; onS
             </Info>
           </div>
         )}
-        {problem && <p className="fb-err" role="alert">Not saved: {problem}</p>}
-        <p className="fb-stage" role="status">
-          <b>{stage!.label}</b>{bot.stage_note ? ` · ${bot.stage_note}` : ''}
-        </p>
-        {next && <p className="fb-next num">Next check {next}.</p>}
-        <p className="mute fb-pause">{bot.running ? 'Pause stops new orders at once. ' : ''}Open positions keep their stops and targets.</p>
-
-        <h3 className="label">The bot's open trades
-          <Info label="How much it risks">Each trade risks a share of equity by size: high {fmtNum(bot.sizes.high, 2)}%, medium {fmtNum(bot.sizes.medium, 2)}%, low {fmtNum(bot.sizes.low, 2)}%, never above {fmtNum(bot.sizes.cap, 2)}%.{market === 'crypto' ? ' Limit plans have no strategy and no test behind them, so they always use the low size.' : ''} The figure below is for information; paper trading has no portfolio limits.</Info>
-        </h3>
-        <dl className="fb-tiles num">
-          <div><dt>Positions</dt><dd>{bot.open.positions}</dd></div>
-          <div><dt>Orders</dt><dd>{bot.open.orders}</dd></div>
-          <div><dt>Risk at entry</dt><dd>{bot.open.risk_pct === null ? '—' : `${fmtNum(bot.open.risk_pct, 2)}%`}</dd><dd className="mute">of equity</dd></div>
-        </dl>
-
         <h3 className="label">Latest run</h3>
         {latest ? <RunView run={latest} tz={tz} market={market} /> : <p className="mute">No run yet. Results show here after the first check.</p>}
         {earlier.length > 0 && (
@@ -254,19 +237,38 @@ export function ForwardBot({ tz, onState, market = 'crypto' }: { tz: string; onS
           {title}
         </button>
         {bot && <span className="fb-state" data-on={bot.running}>{bot.running ? <Play {...ICON} /> : <Pause {...ICON} />}{bot.running ? `Playing, every ${bot.every_min === 60 ? '1 hour' : '30 min'}` : 'Paused'}</span>}
-        {bot && !open && (
-          <>
-            {next && <span className="fb-sum num">Next check {next}</span>}
-            <span className="fb-sum num">{plural(bot.open.positions, 'position')} · {plural(bot.open.orders, 'order')} · risk {bot.open.risk_pct === null ? '—' : `${fmtNum(bot.open.risk_pct, 2)}%`}</span>
-            <span className="fb-end">
-              <span className="fb-state-plan">{callsLine(bot.ai)}.</span>
-              {problem && <span className="fb-err" role="alert">Not saved: {problem}</span>}
-              {playBtn}
-            </span>
-          </>
+        {bot && (
+          <span className="fb-end">
+            <span className="fb-state-plan">{callsLine(bot.ai)}.</span>
+            {problem && <span className="fb-err" role="alert">Not saved: {problem}</span>}
+            {playBtn}
+          </span>
         )}
       </h2>
-      <Collapse open={open}><div id={`fb-body-${market}`} className="fb-body">{body}</div></Collapse>
+      <p className="plain">A bot that practises on new prices with pretend money. Open it to see what it picked and why.</p>
+      {bot ? (
+        <dl className="fb-now num">
+          <div>
+            <dt>Doing now</dt>
+            <dd role="status">{stage!.label}</dd>
+            <dd>{bot.stage_note || (bot.running ? 'Between checks it places nothing.' : 'It places no new orders.')}</dd>
+          </div>
+          <div>
+            <dt>Holding
+              <Info label="How much it risks">Each trade risks a share of equity by size: high {fmtNum(bot.sizes.high, 2)}%, medium {fmtNum(bot.sizes.medium, 2)}%, low {fmtNum(bot.sizes.low, 2)}%, never above {fmtNum(bot.sizes.cap, 2)}%.{market === 'crypto' ? ' Limit plans have no strategy and no test behind them, so they always use the low size.' : ''} The figure here is for information; paper trading has no portfolio limits.</Info>
+            </dt>
+            <dd>{plural(bot.open.positions, 'open position')}, {plural(bot.open.orders, 'waiting order')}</dd>
+            <dd>{bot.open.risk_pct === null ? 'Risk not known' : `${fmtNum(bot.open.risk_pct, 2)}% of equity at risk`} in <Term k="paper">paper trades</Term></dd>
+          </div>
+          <div>
+            <dt>Next</dt>
+            <dd>{next ? `Check ${next}` : 'No check planned'}</dd>
+            <dd>{next === 'overdue' ? 'Checks wait while this Mac\'s lid is shut. Open it and the check starts.' : bot.running ? 'May open new paper orders; Pause stops that.' : 'Press Play to start checking.'} Open trades keep their stops and targets.</dd>
+          </div>
+        </dl>
+      ) : q.loading ? <div className="fb-wait" aria-hidden="true">{[0, 1].map((i) => <Skeleton key={i} h={22} />)}</div>
+        : <Notice title="The forward bot did not load" action={<button type="button" className="btn btn-quiet btn-sm" onClick={q.refresh}>Try again</button>}>{q.error?.message}</Notice>}
+      <Collapse open={open && !!bot}><div id={`fb-body-${market}`} className="fb-body">{body}</div></Collapse>
     </section>
   )
 }

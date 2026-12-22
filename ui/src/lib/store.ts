@@ -51,16 +51,19 @@ export interface State {
   scanFocus: ScanFocus | null
   scanMarket: string // the popup's last chosen market and kind (Intraday, Swing or Pumps), as labelled there; saved
   scanKind: string
+  explain: boolean // Explain mode: plain sentences under panel headings, and marked words with a definition (D-216); saved
+  theoOpen: boolean // Theo's panel; not saved
+  theoAsk: string | null // a question typed somewhere else (the hub), for Theo to answer; not saved
 }
 
 const KEY = 'terminal.v1'
 // `view` is not saved: the app always opens on the hub.
-const SAVED: (keyof State)[] = ['symbol', 'tf', 'plans', 'equity', 'strategy', 'backtestId', 'extraSymbols', 'hiddenSymbols', 'briefOff', 'scanMarket', 'scanKind']
+const SAVED: (keyof State)[] = ['symbol', 'tf', 'plans', 'equity', 'strategy', 'backtestId', 'extraSymbols', 'hiddenSymbols', 'briefOff', 'scanMarket', 'scanKind', 'explain']
 
 const defaults: State = {
   view: 'hub', symbol: 'BINANCE:BTCUSDT', tf: '4h', searchOpen: false, searchAdd: false, searchReplace: null, shortcutsOpen: false,
   plans: {}, equity: { idx: '', us: '', crypto: '', forex: '', commodity: '' }, strategy: null, backtestId: null, extraSymbols: [], hiddenSymbols: [], briefOff: [],
-  scanOpen: false, scanFocus: null, scanMarket: 'Crypto', scanKind: 'Swing',
+  scanOpen: false, scanFocus: null, scanMarket: 'Crypto', scanKind: 'Swing', explain: true, theoOpen: false, theoAsk: null,
 }
 
 function load(): State {

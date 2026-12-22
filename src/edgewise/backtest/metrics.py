@@ -30,15 +30,23 @@ def underwater_days(equity: pd.Series) -> float:
     return float((t[ends] - t[peaks])[under].max())
 
 
+def bars_per_year(equity: pd.Series, timeframe: str) -> float:
+    """Bars a year measured from the dates: BARS_PER_YEAR is the 24/7 crypto count, and a stock has about 245 daily
+    bars, not 365. Under 90 days of data, or without dates, the table is used."""
+    idx = equity.index
+    days = (idx[-1] - idx[0]) / pd.Timedelta(days=1) if isinstance(idx, pd.DatetimeIndex) and len(idx) > 1 else 0
+    return (len(idx) - 1) / days * 365.25 if days >= 90 else BARS_PER_YEAR.get(timeframe, 2190)
+
+
 def stats(trades: pd.DataFrame, equity: pd.Series, timeframe: str, equity0: float) -> dict[str, Any]:
     n = len(trades)
     out: dict[str, Any] = {"trades": n}
     if equity is not None and len(equity):
         ret = equity.iloc[-1] / equity0 - 1
         dd = equity / equity.cummax() - 1
-        years = max(len(equity) / BARS_PER_YEAR.get(timeframe, 2190), 1e-9)
         r = equity.pct_change().dropna()
-        bpy = BARS_PER_YEAR.get(timeframe, 2190)
+        bpy = bars_per_year(equity, timeframe)
+        years = max(len(equity) / bpy, 1e-9)
         out.update({
             "return_pct": 100 * ret,
             "cagr_pct": 100 * ((1 + ret) ** (1 / years) - 1) if ret > -1 else -100.0,
@@ -90,6 +98,13 @@ def split_is_oos(trades: pd.DataFrame, equity: pd.Series, oos_frac: float | str)
     spill = t_is.loc[t_is["exit_time"] > cut, "exit_time"]
     eq_cut = max(cut, spill.max()) if len(spill) else cut
     return (t_is, equity[equity.index < eq_cut]), (t_oos, equity[equity.index >= eq_cut]), cut
+
+
+def common_cut(start: Any, end: Any, oos_frac: float) -> str:
+    """One out-of-sample date for every stock of a batch: the last `oos_frac` of the calendar window. A share of each
+    stock's own bars puts 2022 in-sample for a young stock and out of sample for an old one."""
+    a, b = pd.Timestamp(start), pd.Timestamp(end) if end else pd.Timestamp.now().normalize()
+    return f"{a + (b - a) * (1 - oos_frac):%Y-%m-%d}"
 
 
 def gates(oos: dict[str, Any], is_: dict[str, Any], stress: dict[str, Any] | None) -> dict[str, dict]:

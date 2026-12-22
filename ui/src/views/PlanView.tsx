@@ -1,7 +1,7 @@
 import { Check, Copy, Plus, X } from 'lucide-react'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { api, ApiError, type Meta, type Plan, type PlanCheck, type Side } from '../api'
-import { Collapse, Info, Notice, PageBar, Panel, Seal, Segmented, Skeleton, Stat } from '../components/ui'
+import { Collapse, Info, Notice, PageBar, Panel, Seal, Segmented, Skeleton, Stat, Term } from '../components/ui'
 import { fmtNum, fmtPrice, fmtQty, fmtR, marketOf, tickerOf } from '../lib/format'
 import { usePlan } from '../lib/plan'
 import { clearPlan, setPlan, setState, useStore, type PlanDraft } from '../lib/store'
@@ -10,13 +10,6 @@ import './plan.css'
 
 const toNum = (s: string) => { const v = Number(s.replace(/,/g, '')); return s.trim() !== '' && Number.isFinite(v) ? v : null }
 const SIDES = ['Long', 'Short'] as const
-
-const WRITTEN: [key: 'thesis' | 'invalidation' | 'against' | 'confluence', label: string][] = [
-  ['thesis', 'Thesis'],
-  ['invalidation', 'Invalidation'],
-  ['against', 'Strongest case against'],
-  ['confluence', 'Confluence score'],
-]
 
 /** Which field the backend's sentence is about, so it can sit next to that field. */
 function errorField(msg: string | undefined): 'stop' | 'targets' | 'equity' | 'entry' | null {
@@ -36,6 +29,16 @@ function ErrorLine({ id, text }: { id?: string; text: string | undefined }) {
   return <Collapse open={!!text}><p id={id} className="plan-err" role="alert">{text || last.current}</p></Collapse>
 }
 
+/** One numbered step of the calculator: the number becomes a tick once the step is filled. */
+function Step({ n, done, children }: { n: number; done: boolean; children: ReactNode }) {
+  return (
+    <div className="plan-step" data-done={done || undefined}>
+      <span className="plan-n num" aria-hidden="true">{done ? <Check size={13} strokeWidth={2.2} /> : n}</span>
+      {children}
+    </div>
+  )
+}
+
 function NumField({ id, label, value, onChange, invalid, extra, msg, wide }: {
   id: string; label: string; value: string; onChange: (v: string) => void; invalid?: boolean; extra?: ReactNode; msg?: string; wide?: boolean
 }) {
@@ -53,7 +56,7 @@ function NumField({ id, label, value, onChange, invalid, extra, msg, wide }: {
   )
 }
 
-// ── left: the form ───────────────────────────────────────────────────────────
+// ── left: the numbers, in the order to fill them ─────────────────────────────
 
 function PlanForm({ meta, symbol, draft, equity, error }: { meta: Meta; symbol: string; draft: PlanDraft; equity: string; error?: string }) {
   const market = marketOf(symbol)
@@ -76,57 +79,109 @@ function PlanForm({ meta, symbol, draft, equity, error }: { meta: Meta; symbol: 
 
   const targets = draft.targets.length ? draft.targets : ['']
   const marketName = { idx: 'IDX', us: 'US', crypto: 'crypto', forex: 'forex', commodity: 'commodity' }[market]
+  const filled = (v: string) => (toNum(v) ?? 0) > 0
   return (
-    <Panel title="Inputs" note={<span className="num">{symbol}</span>} className="plan-form">
-      <div className="plan-fields">
-        <div className="field plan-wide">
-          <span>Side</span>
-          <Segmented label="Side" options={SIDES} value={draft.side === 'long' ? 'Long' : 'Short'} onChange={(v) => set({ side: v.toLowerCase() as Side })} />
-        </div>
-        <NumField id="plan-entry" label={`Entry, ${cur}`} value={draft.entry} onChange={(v) => set({ entry: v })}
-          invalid={where === 'entry'} msg={quote.msg ?? (where === 'entry' ? error : undefined)}
-          extra={<button type="button" className="plan-link" disabled={quote.busy} onClick={lastPrice}>{quote.busy ? 'Fetching' : 'Use last price'}</button>} />
-        <NumField id="plan-stop" label={`Stop, ${cur}`} value={draft.stop} onChange={(v) => set({ stop: v })}
-          invalid={where === 'stop'} msg={where === 'stop' ? error : undefined} />
-        <fieldset className="plan-targets plan-wide">
-          <legend>Targets, {cur}</legend>
-          {targets.map((t, i) => (
-            <div className={i > 0 ? 'plan-target arrive-fade' : 'plan-target'} key={i}>
-              <span className="mute num" aria-hidden="true">{i + 1}</span>
-              <input className="input num r" inputMode="decimal" autoComplete="off" aria-label={`Target ${i + 1}, ${cur}`} value={t}
-                aria-invalid={where === 'targets' || undefined} onFocus={(e) => e.target.select()}
-                onChange={(e) => set({ targets: targets.map((x, j) => (j === i ? e.target.value.replace(/[^\d.,-]/g, '') : x)) })} />
-              <button type="button" className="btn btn-quiet plan-icon" aria-label={`Remove target ${i + 1}`} disabled={targets.length === 1 && t === ''}
-                onClick={() => set({ targets: targets.length === 1 ? [''] : targets.filter((_, j) => j !== i) })}>
-                <X size={14} strokeWidth={1.6} aria-hidden="true" />
+    <Panel title="Your numbers" note={<span className="num">{symbol}</span>} className="plan-form"
+      plain="Fill these from top to bottom. The answer beside them builds as you go.">
+      <div className="plan-steps">
+        <Step n={1} done>
+          <div className="field">
+            <span>Side: long profits if the price rises, short if it falls</span>
+            <Segmented label="Side" options={SIDES} value={draft.side === 'long' ? 'Long' : 'Short'} onChange={(v) => set({ side: v.toLowerCase() as Side })} />
+          </div>
+        </Step>
+        <Step n={2} done={filled(draft.entry)}>
+          <NumField id="plan-entry" label={`Entry price, ${cur}`} value={draft.entry} onChange={(v) => set({ entry: v })}
+            invalid={where === 'entry'} msg={quote.msg ?? (where === 'entry' ? error : undefined)}
+            extra={<button type="button" className="plan-link" disabled={quote.busy} onClick={lastPrice}>{quote.busy ? 'Fetching' : 'Use last price'}</button>} />
+        </Step>
+        <Step n={3} done={filled(draft.stop)}>
+          <NumField id="plan-stop" label={`Stop price, ${cur}`} value={draft.stop} onChange={(v) => set({ stop: v })}
+            invalid={where === 'stop'} msg={where === 'stop' ? error : undefined}
+            extra={<span className="plan-what"><Term k="stop">What is a stop?</Term></span>} />
+        </Step>
+        <Step n={4} done={targets.some(filled)}>
+          <fieldset className="plan-targets">
+            <legend>Target price, {cur}</legend>
+            {targets.map((t, i) => (
+              <div className={i > 0 ? 'plan-target arrive-fade' : 'plan-target'} key={i}>
+                <span className="mute num" aria-hidden="true">{i + 1}</span>
+                <input className="input num r" inputMode="decimal" autoComplete="off" aria-label={`Target ${i + 1}, ${cur}`} value={t}
+                  aria-invalid={where === 'targets' || undefined} onFocus={(e) => e.target.select()}
+                  onChange={(e) => set({ targets: targets.map((x, j) => (j === i ? e.target.value.replace(/[^\d.,-]/g, '') : x)) })} />
+                <button type="button" className="btn btn-quiet plan-icon" aria-label={`Remove target ${i + 1}`} disabled={targets.length === 1 && t === ''}
+                  onClick={() => set({ targets: targets.length === 1 ? [''] : targets.filter((_, j) => j !== i) })}>
+                  <X size={14} strokeWidth={1.6} aria-hidden="true" />
+                </button>
+              </div>
+            ))}
+            <ErrorLine text={where === 'targets' ? error : undefined} />
+            {targets.length < 3 && (
+              <button type="button" className="plan-link plan-add" onClick={() => set({ targets: [...targets, ''] })}>
+                <Plus size={14} strokeWidth={1.6} aria-hidden="true" />Add target
               </button>
-            </div>
-          ))}
-          <ErrorLine text={where === 'targets' ? error : undefined} />
-          {targets.length < 3 && (
-            <button type="button" className="plan-link plan-add" onClick={() => set({ targets: [...targets, ''] })}>
-              <Plus size={14} strokeWidth={1.6} aria-hidden="true" />Add target
-            </button>
-          )}
-        </fieldset>
-        <NumField wide id="plan-equity" label={`Account equity, ${cur}`} value={equity}
-          onChange={(v) => setState((s) => ({ equity: { ...s.equity, [market]: v } }))}
-          invalid={where === 'equity'} msg={where === 'equity' ? error : undefined}
-          extra={<Info label="About account equity">Shared by every {marketName} symbol.</Info>} />
+            )}
+          </fieldset>
+        </Step>
+        <Step n={5} done={filled(equity)}>
+          <NumField id="plan-equity" label={`Account size (equity), ${cur}`} value={equity}
+            onChange={(v) => setState((s) => ({ equity: { ...s.equity, [market]: v } }))}
+            invalid={where === 'equity'} msg={where === 'equity' ? error : undefined}
+            extra={<Info label="About account size">The money in the account, also called equity. Shared by every {marketName} symbol.</Info>} />
+        </Step>
       </div>
+    </Panel>
+  )
+}
 
-      <h3 className="plan-sub">Written plan</h3>
-      <div className="plan-fields">
-        <label className="field plan-wide"><span>Thesis</span>
-          <textarea className="input" rows={3} value={draft.thesis} onChange={(e) => set({ thesis: e.target.value })} placeholder="Why this trade, why now" /></label>
-        <label className="field plan-wide"><span>Invalidation</span>
-          <textarea className="input" rows={2} value={draft.invalidation} onChange={(e) => set({ invalidation: e.target.value })} placeholder="What would prove it wrong" /></label>
-        <label className="field plan-wide"><span>Strongest case against</span>
-          <textarea className="input" rows={2} value={draft.against} onChange={(e) => set({ against: e.target.value })} placeholder="The best argument for not taking it" /></label>
-        <NumField wide id="plan-conf" label="Confluence score, 0 to 10" value={draft.confluence} onChange={(v) => set({ confluence: v })}
-          invalid={draft.confluence !== '' && !(toNum(draft.confluence)! >= 0 && toNum(draft.confluence)! <= 10)} />
+/** The written part of the plan, each with its filled mark, and the copy button. */
+function Written({ meta, symbol, draft, plan }: { meta: Meta; symbol: string; draft: PlanDraft; plan: Plan | undefined }) {
+  const set = (patch: Partial<PlanDraft>) => setPlan(symbol, patch)
+  const [copied, setCopied] = useState<'ok' | 'fail' | null>(null)
+  useEffect(() => {
+    if (!copied) return
+    const id = setTimeout(() => setCopied(null), 2200)
+    return () => clearTimeout(id)
+  }, [copied])
+  const filled = [draft.thesis, draft.invalidation, draft.against, draft.confluence].filter((v) => v.trim() !== '').length
+  const head = (id: string, value: string, label: ReactNode) => (
+    <div className="plan-label">
+      <span className="plan-wlabel"><Seal on={value.trim() !== ''} /><span id={id}>{label}</span></span>
+      <span>{value.trim() ? 'Written' : 'Empty'}</span>
+    </div>
+  )
+  const area = (key: 'thesis' | 'invalidation' | 'against', label: ReactNode, placeholder: string) => (
+    <div className="field">
+      {head('plan-l-' + key, draft[key], label)}
+      <textarea className="input" rows={3} aria-labelledby={'plan-l-' + key} value={draft[key]} onChange={(e) => set({ [key]: e.target.value })} placeholder={placeholder} />
+    </div>
+  )
+  const conf = draft.confluence
+  return (
+    <Panel title="Write it down" note={`${filled} of 4 written`} className="plan-written"
+      plain="A plan says why you take the trade, what would prove it wrong and the best reason not to. Then copy it into your journal.">
+      <div className="plan-wfields">
+        {area('thesis', <Term k="thesis">Thesis</Term>, 'Why this trade, why now')}
+        {area('invalidation', <Term k="invalidation">Invalidation</Term>, 'What would prove it wrong')}
+        {area('against', 'Strongest case against', 'The best argument for not taking it')}
+        <div className="field">
+          {head('plan-l-conf', conf, <><Term k="confluence">Confluence</Term> score, 0 to 10</>)}
+          <input className="input num r" inputMode="decimal" autoComplete="off" aria-labelledby="plan-l-conf" value={conf}
+            aria-invalid={(conf !== '' && !(toNum(conf)! >= 0 && toNum(conf)! <= 10)) || undefined}
+            onChange={(e) => set({ confluence: e.target.value.replace(/[^\d.,-]/g, '') })} />
+        </div>
       </div>
-
+      <div className="plan-copy">
+        <button type="button" className="btn btn-quiet" onClick={() => {
+          navigator.clipboard.writeText(planMarkdown(symbol, draft, plan, meta.display_timezone)).then(() => setCopied('ok'), () => setCopied('fail'))
+        }}>
+          {copied === 'ok' ? <Check size={15} strokeWidth={1.6} aria-hidden="true" /> : <Copy size={15} strokeWidth={1.6} aria-hidden="true" />}
+          {copied === 'ok' ? 'Copied as Markdown' : 'Copy plan as text'}
+        </button>
+        <p className="mute" role="status">
+          {copied === 'fail' ? 'The clipboard refused the copy. Click again, or check the browser permission.' : 'For your journal.'}
+        </p>
+      </div>
     </Panel>
   )
 }
@@ -162,44 +217,50 @@ function cappedByPosition(plan: Plan, entry: number | null, equity: number | nul
   return byRisk > maxPct
 }
 
-function Result({ meta, symbol, plan, draft, equity }: { meta: Meta; symbol: string; plan: Plan; draft: PlanDraft; equity: string }) {
+/** The four answers: how much to buy, what is lost if wrong, gained if right, and reward to risk. Until the plan is
+ *  sized each one holds its place, so the reader sees what is coming. */
+function Answer({ meta, symbol, plan }: { meta: Meta; symbol: string; plan: Plan | undefined }) {
+  const cur = plan?.currency ?? meta.markets[marketOf(symbol)].currency
+  const money = (v: number | null | undefined) => `${fmtNum(v, cur === 'IDR' ? 0 : 2)} ${cur}`
+  const t1 = plan?.targets[0]
+  return (
+    <div className="plan-answer">
+      <div className="plan-lead">
+        <span>How much to buy or sell</span>
+        <b className="num">{plan ? <>{fmtQty(plan.qty)} <small>{unitOf(symbol)}{plan.market === 'idx' && plan.lots != null ? `, ${fmtNum(plan.lots, 0)} lots` : ''}</small></> : '—'}</b>
+      </div>
+      <dl className="plan-three">
+        <div><dt>You lose if wrong</dt><dd className={plan ? 'num dn' : 'num mute'}>{plan ? money(plan.loss_at_stop) : '—'}</dd><small>at the stop, fees included</small></div>
+        <div><dt>You gain if right</dt><dd className={t1 ? 'num up' : 'num mute'}>{t1 ? money(t1.profit) : '—'}</dd><small>at target 1, before fees</small></div>
+        <div><dt><Term k="rr">Reward to risk</Term></dt><dd className={t1 ? 'num' : 'num mute'}>{t1 ? fmtR(t1.rr) : '—'}</dd><small>{plan && !t1 ? 'add a target to see it' : 'to target 1'}</small></div>
+      </dl>
+    </div>
+  )
+}
+
+function Details({ meta, symbol, plan, draft, equity }: { meta: Meta; symbol: string; plan: Plan; draft: PlanDraft; equity: string }) {
   const cur = plan.currency
   const money = (v: number | null | undefined) => `${fmtNum(v, cur === 'IDR' ? 0 : 2)} ${cur}`
-  const t1 = plan.targets[0]
   const maxPct = Number(meta.risk.position.max_position_pct ?? 100)
   const capped = cappedByPosition(plan, toNum(draft.entry), toNum(equity), maxPct)
-  const unit = unitOf(symbol)
   return (
     <>
-      <div className="plan-big">
-        {t1 ? <span className="figure num">{fmtR(t1.rr)}</span> : <span className="figure num mute">—</span>}
-        <span className="mute">{t1 ? 'reward:risk to target 1' : 'Add a target to see reward:risk.'}</span>
-      </div>
-
-      <div className="plan-cols">
-        <section aria-label="Size" className="plan-c-size">
-          <h3 className="plan-sub">Size</h3>
-          <div className="kv"><span>Quantity{plan.market === 'idx' && <> <Info label="IDX lots">A lot on IDX is {fmtNum(plan.lot_size, 0)} shares; size is rounded down to whole lots.</Info></>}</span><b className="num">{fmtQty(plan.qty)} {unit}{plan.market === 'idx' && plan.lots != null ? ` · ${fmtNum(plan.lots, 0)} lots` : ''}</b></div>
-          <div className="kv"><span>Position value</span><b className="num">{money(plan.position_value)}</b></div>
-          <div className="kv"><span>Share of equity</span><b className="num">{fmtNum(plan.position_pct, 2)}% <span className="mute">of {fmtNum(maxPct, 0)}% max</span></b></div>
-        </section>
-        <section aria-label="Risk" className="plan-c-risk">
-          <h3 className="plan-sub">Risk</h3>
-          <div className="kv"><span>Risk budget, {fmtNum(plan.risk_per_trade_pct, 2)}% of equity</span><b className="num">{money(plan.risk_amount)}</b></div>
-          <div className="kv"><span>Loss at the stop, fees included</span><b className="num dn">{money(plan.loss_at_stop)}</b></div>
-          <div className="kv"><span>Stop distance</span><b className="num">{fmtPrice(symbol, plan.stop_distance)}</b></div>
-          {capped && (
-            <p className="plan-note">The position cap of {fmtNum(maxPct, 0)}% set this size, not the risk budget, so the loss at the stop is below the budget.</p>
-          )}
-        </section>
-        <section aria-label="Fees, estimated" className="plan-c-fees">
-          <h3 className="plan-sub">Fees, estimated</h3>
-          <div className="kv"><span>Entry fee, {fmtNum(plan.fees.buy_pct, 2)}%</span><b className="num">{money(plan.fees.entry)}</b></div>
-          <div className="kv"><span>Exit fee at the stop, {fmtNum(plan.fees.sell_pct, 2)}%</span><b className="num">{money(plan.fees.exit_at_stop)}</b></div>
-        </section>
-      </div>
-
-      <section className="plan-targets-sec" aria-label="Targets">
+      <section aria-label="Size and risk">
+        <h3 className="plan-sub">Size and risk</h3>
+        <div className="kv"><span>Position value{plan.market === 'idx' && <> <Info label="IDX lots">A lot on IDX is {fmtNum(plan.lot_size, 0)} shares; size is rounded down to whole lots.</Info></>}</span><b className="num">{money(plan.position_value)}</b></div>
+        <div className="kv"><span>Share of account</span><b className="num">{fmtNum(plan.position_pct, 2)}% <span className="mute">of {fmtNum(maxPct, 0)}% max</span></b></div>
+        <div className="kv"><span>Risk budget, {fmtNum(plan.risk_per_trade_pct, 2)}% of account</span><b className="num">{money(plan.risk_amount)}</b></div>
+        <div className="kv"><span>Stop distance</span><b className="num">{fmtPrice(symbol, plan.stop_distance)}</b></div>
+        {capped && (
+          <p className="plan-note">The position cap of {fmtNum(maxPct, 0)}% set this size, not the risk budget, so the loss at the stop is below the budget.</p>
+        )}
+      </section>
+      <section aria-label="Fees, estimated">
+        <h3 className="plan-sub">Fees, estimated</h3>
+        <div className="kv"><span>Entry fee, {fmtNum(plan.fees.buy_pct, 2)}%</span><b className="num">{money(plan.fees.entry)}</b></div>
+        <div className="kv"><span>Exit fee at the stop, {fmtNum(plan.fees.sell_pct, 2)}%</span><b className="num">{money(plan.fees.exit_at_stop)}</b></div>
+      </section>
+      <section aria-label="Targets">
         <h3 className="plan-sub">Targets</h3>
         {plan.targets.length ? (
           <table className="table plan-targets-t">
@@ -221,18 +282,16 @@ function Result({ meta, symbol, plan, draft, equity }: { meta: Meta; symbol: str
   )
 }
 
-/** The hard limits from config/risk.yaml (through the API), shown as tiles beside the sized plan. */
+/** The hard limits (config/risk.yaml, through the API), in plain words. */
 function Limits({ meta }: { meta: Meta }) {
   const r = meta.risk
   return (
     <section aria-label="Limits this plan is checked against">
-      <h3 className="plan-sub">Your limits, from config/risk.yaml</h3>
-      <div className="tiles plan-tiles">
-        <div className="tile"><span>Risk per trade</span><b className="num">{fmtNum(Number(r.account.risk_per_trade_pct), 2)}%</b><small>of equity</small></div>
-        <div className="tile"><span>Largest position</span><b className="num">{fmtNum(Number(r.position.max_position_pct), 0)}%</b><small>of equity</small></div>
-        <div className="tile"><span>Lowest reward:risk</span><b className="num">{fmtR(Number(r.position.min_reward_risk))}</b><small>minimum</small></div>
-        <div className="tile"><span>A stop is required</span><b>{r.position.require_stop ? 'Yes' : 'No'}</b></div>
-      </div>
+      <h3 className="plan-sub">Your limits <Info label="Where these limits live">Set in config/risk.yaml. Every plan is checked against them.</Info></h3>
+      <div className="kv"><span>Risk per trade</span><b className="num">{fmtNum(Number(r.account.risk_per_trade_pct), 2)}% of account</b></div>
+      <div className="kv"><span>Largest position</span><b className="num">{fmtNum(Number(r.position.max_position_pct), 0)}% of account</b></div>
+      <div className="kv"><span>Lowest reward to risk</span><b className="num">{fmtR(Number(r.position.min_reward_risk))}</b></div>
+      <div className="kv"><span>A stop is required</span><b>{r.position.require_stop ? 'Yes' : 'No'}</b></div>
     </section>
   )
 }
@@ -274,68 +333,30 @@ function planMarkdown(symbol: string, draft: PlanDraft, plan: Plan | undefined, 
   return lines.join('\n')
 }
 
-function PlanSide({ meta, symbol, draft, plan, stale, loading, error }: { meta: Meta; symbol: string; draft: PlanDraft; plan: Plan | undefined; stale: boolean; loading: boolean; error?: string }) {
-  const [copied, setCopied] = useState<'ok' | 'fail' | null>(null)
-  useEffect(() => {
-    if (!copied) return
-    const id = setTimeout(() => setCopied(null), 2200)
-    return () => clearTimeout(id)
-  }, [copied])
+function Checks({ meta, plan, stale, loading, error }: { meta: Meta; plan: Plan | undefined; stale: boolean; loading: boolean; error?: string }) {
   const failed = plan?.checks.filter((c) => !c.pass) ?? []
-  const written = WRITTEN.map(([k, label]) => ({ label, done: draft[k].trim() !== '' }))
-  const missing = written.filter((w) => !w.done)
-
   return (
-    <Panel title="Checks" note={plan ? (plan.ok ? 'Inside risk limits' : 'Not inside risk limits') : 'Not sized yet'} className="plan-chk">
-      <section>
-        <h3 className="plan-sub">Risk checks</h3>
-        {plan ? (
-          <>
-            <ul className="plan-list" data-stale={stale}>
-              {plan.checks.map((c) => (
-                <li className="gate plan-check" key={c.id}>
-                  <Seal on={c.pass} />
-                  <span>{c.label}<span className="sr-only">{c.pass ? ', passed' : ', failed'}</span></span>
-                  {checkValue(c) && <b className="num">{checkValue(c)}</b>}
-                </li>
-              ))}
-            </ul>
-            <p className="side-note plan-summary" data-stale={stale}>
-              {plan.ok ? 'Inside risk limits.' : `Not inside risk limits. Failed: ${failed.map((c) => c.label).join('; ')}.`}
-            </p>
-          </>
-        ) : loading ? (
-          <div className="tests-skel">{[0, 1, 2, 3, 4].map((i) => <Skeleton key={i} h={18} />)}</div>
-        ) : error ? (
-          <p className="side-note mute">No checks yet. Fix the marked field first.</p>
-        ) : (
-          <p className="side-note mute">Checks against config/risk.yaml appear once the plan is sized.</p>
-        )}
-      </section>
-      <section>
-        <h3 className="plan-sub">Written parts <Info label="What a written plan holds">A plan states its thesis, its invalidation and the strongest case against it.</Info></h3>
-        <ul className="plan-list">
-          {written.map((w) => (
-            <li className="gate" key={w.label}>
-              <Seal on={w.done} />
-              <span>{w.label}<span className="sr-only">{w.done ? ', written' : ', still empty'}</span></span>
-              <b className={w.done ? 'mute' : ''}>{w.done ? 'Written' : 'Empty'}</b>
-            </li>
-          ))}
-        </ul>
-        {missing.length === 0 && <p className="side-note">Every written part is filled in.</p>}
-      </section>
-      <section className="plan-copy">
-        <button type="button" className="btn btn-quiet btn-block" onClick={() => {
-          navigator.clipboard.writeText(planMarkdown(symbol, draft, plan, meta.display_timezone)).then(() => setCopied('ok'), () => setCopied('fail'))
-        }}>
-          {copied === 'ok' ? <Check size={15} strokeWidth={1.6} aria-hidden="true" /> : <Copy size={15} strokeWidth={1.6} aria-hidden="true" />}
-          {copied === 'ok' ? 'Copied as Markdown' : 'Copy plan as text'}
-        </button>
-        <p className="side-note mute" role="status">
-          {copied === 'fail' ? 'The clipboard refused the copy. Click again, or check the browser permission.' : 'For your journal.'}
-        </p>
-      </section>
+    <Panel title="Within your limits?" className="plan-chk" plain="The app checks the size against the limits you set. A failed check is a reason to change the plan.">
+      {plan ? (
+        <div data-stale={stale} className="plan-sized">
+          <p className={plan.ok ? 'plan-verdict up' : 'plan-verdict dn'}>{plan.ok ? 'Inside risk limits' : 'Not inside risk limits'}</p>
+          <ul className="plan-list">
+            {plan.checks.map((c) => (
+              <li className="gate plan-check" key={c.id}>
+                <Seal on={c.pass} />
+                <span>{c.label}<span className="sr-only">{c.pass ? ', passed' : ', failed'}</span></span>
+                {checkValue(c) && <b className="num">{checkValue(c)}</b>}
+              </li>
+            ))}
+          </ul>
+          {!plan.ok && <p className="plan-note">Failed: {failed.map((c) => c.label).join('; ')}.</p>}
+        </div>
+      ) : loading ? (
+        <div className="tests-skel">{[0, 1, 2, 3, 4].map((i) => <Skeleton key={i} h={18} />)}</div>
+      ) : (
+        <p className="plan-note mute">{error ? 'No checks yet. Fix the marked field first.' : 'The checks appear once the plan is sized.'}</p>
+      )}
+      <Limits meta={meta} />
     </Panel>
   )
 }
@@ -350,20 +371,13 @@ export default function PlanView({ meta }: { meta: Meta }) {
   const shown = plan ?? (loading && last.current?.symbol === symbol ? last.current.plan : undefined)
   const stale = !plan && !!shown
 
-  let body
+  let note
   if (gaps.length) {
     const list = gaps.length === 1 ? gaps[0] : gaps.slice(0, -1).join(', ') + ' and ' + gaps[gaps.length - 1]
-    body = (
-      <>
-        <div className="plan-big"><span className="figure num">— R</span><span className="mute">reward:risk to target 1, once sized</span></div>
-        <Notice title="Not sized yet">To size this plan, give it {list}.</Notice>
-        <Limits meta={meta} />
-      </>
-    )
-  } else if (error && !where) body = <Notice title="The planner refused these numbers">{error}</Notice>
-  else if (error) body = <Notice title="The planner refused these numbers">{error} The field it concerns is marked on the left.</Notice>
-  else if (!shown) body = <div className="tests-skel"><Skeleton h={48} w={180} /><Skeleton h={18} /><Skeleton h={18} /><Skeleton h={18} /><Skeleton h={18} /></div>
-  else body = <><div className="plan-sized arrive-fade" data-stale={stale}><Result meta={meta} symbol={symbol} plan={shown} draft={draft} equity={equity} /></div><Limits meta={meta} /></>
+    note = <Notice title="Not sized yet">To size this plan, give it {list}.</Notice>
+  } else if (error) note = <Notice title="The planner refused these numbers">{error}{where ? ' The field it concerns is marked on the left.' : ''}</Notice>
+  else if (!shown) note = <div className="tests-skel"><Skeleton h={18} /><Skeleton h={18} /><Skeleton h={18} /></div>
+  const sized = !gaps.length && !error ? shown : undefined
 
   const t1 = shown?.targets[0]
   return (
@@ -377,10 +391,16 @@ export default function PlanView({ meta }: { meta: Meta }) {
       </PageBar>
       <div className="page-body plan-grid">
         <PlanForm meta={meta} symbol={symbol} draft={draft} equity={equity} error={error} />
-        <Panel title="Sized plan" note={`${meta.markets[marketOf(symbol)].name} · planning only, nothing is sent`} className="plan-main">
-          <div className="plan-body" aria-busy={loading}>{body}</div>
+        <Panel title="The answer" note={`${meta.markets[marketOf(symbol)].name}, planning only, nothing is sent`} className="plan-main"
+          plain="How big the trade can be so that being wrong costs only what you allow.">
+          <div aria-busy={loading} className="plan-sized" data-stale={stale}>
+            <Answer meta={meta} symbol={symbol} plan={sized} />
+            {note}
+            {sized && <div className="arrive-fade"><Details meta={meta} symbol={symbol} plan={sized} draft={draft} equity={equity} /></div>}
+          </div>
         </Panel>
-        <PlanSide meta={meta} symbol={symbol} draft={draft} plan={shown} stale={stale} loading={loading} error={error} />
+        <Checks meta={meta} plan={shown} stale={stale} loading={loading} error={error} />
+        <Written meta={meta} symbol={symbol} draft={draft} plan={shown} />
       </div>
     </div>
   )

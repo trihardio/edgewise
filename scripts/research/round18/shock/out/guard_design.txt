@@ -1,0 +1,4 @@
+design 2020-09-01 on, LIQ events 68, days without a new tranche 20.7%
+base   sr 1.88 yr +32.7% dd 14.0% | 2x cost sr 1.54 yr +26.8% | without best 10 days +21.2% | 2020:+27.4 2021:+59.3 2022:+14.3 2023:+8.1
+guard  sr 2.30 yr +34.8% dd 9.6% | 2x cost sr 1.95 yr +29.5% | without best 10 days +23.5% | 2020:+23.2 2021:+58.8 2022:+22.3 2023:+11.6
+random guards with the same days off (200 shifts): sr mean 1.64 p95 2.04, guard at percentile 99; dd p5 9.2%

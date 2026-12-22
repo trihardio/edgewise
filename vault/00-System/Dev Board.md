@@ -5,6 +5,10 @@ tags: [system, dev]
 ---
 
 ## Inbox
+- [ ] Rassam's call from the redesign (D-216): should the Research Analyst always run its full team? 8 of 12 saved answers skipped it; since 2026-12-22 it must say so. A full run costs more plan usage
+- [ ] Quant: the S&P 500 row (ES) shows no prices on 2026-12-22 while Nasdaq and Russell do; find out why
+- [ ] Rassam's calls left open by round 18 (D-215): trend on majors on paper beside the Flow Book, unpassed (recommended: yes); the IDX profit book F2 on paper, unpassed, after its share counts are fixed; the 4-hour-close stop logged as a shadow exit on the listing short; the two grading changes in `scripts/research/round18/audit/` (`drawdown.diff`, `mc_gate.diff`); 1R as a target or a hard gate.
+- [ ] Forecast log gaps (round 18): 146 of 507 hourly forecasts and 4 of 9 IHSG 08:45 calls were missed, so challengers take longer to judge. Probably the Mac asleep; not checked.
 - [ ] Rassam's calls left open by round 17 (D-214): run the paper bots with the Mac's lid shut while it is fully awake (today they wait, by the rule of 2026-12-06); the IDX calm breakout (A) on paper at 0.25% although it failed its drawdown limit (recommended: no); a place on a screen for the Crypto Flow Book.
 - [ ] IDX market dip, calm leader (B, round 17): independent review before any paper test. It passed 6 of 6 narrowly on 36 entry days, and with delisted stocks at 2x costs it loses 0.2% a trade. Start: `scripts/research/round17/idx_hit/report.md`.
 - [ ] Rassam's calls left open by round 16 (D-207): NQ noise-band momentum on paper at 0.25% (fails 1 of 13 items); IDX C2-5 tight-pivot breakout on paper; a Rp 1 bn floor for the IDX bot; the 8 hourly IDX rules (fired entries lose, third read); unfired rows shown as "setting up, not a trade" and no Paper button on crypto watch-only rows; Forced-Flow Book sizing V32 after V36's paper record. [[2026-12-22 Strategies round 16]]
@@ -126,6 +130,7 @@ tags: [system, dev]
 
 
 ## Done
+- [x] UI redesign and bot thinking (D-216), 2026-12-22: graphite look, new opening, four menus, Today, Explain mode with a glossary, a Desk that starts from a question, sharper prompts for all 12 bots. Rules: `ui/DESIGN.md`
 - [x] Project memory (D-213), 2026-12-22: [[Start Here]] and `edgewise recall`, so a new chat reads one page and searches the rest; "saveall" now refreshes every outdated MD
 - [x] Trigger word "saveall" (D-210), 2026-12-22: obvault plus an entry in [[Handoff]], for when Rassam closes a tab; `CLAUDE.md` tells new tabs to read it
 - [x] Round 17 (D-208, D-209, D-211, D-212, D-214), 2026-12-22: started from the live ledger, not from chart rules. [[Crypto Flow Book]] passes its unseen read and runs on paper; both bots trade only strategies that passed; limit plans and near-misses are off, 14 leftover orders cancelled. Win rates above 65%: IDX A 69.2% and B 67.5%, both losing outside 2021 and 2025. Hedged pairs: the crash-gap inventory passes but is small; funding carry, hot funding and both funding-gap books fail. [[2026-12-22 Strategies round 17]]

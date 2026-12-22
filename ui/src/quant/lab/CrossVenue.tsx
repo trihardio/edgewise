@@ -72,7 +72,7 @@ function Charts({ h, sel, fmtX, days }: { h: History; sel: string; fmtX: (x: num
   const hasEdge = edge[0].pts.length > 1
   return (
     <>
-      <Panel title="Edge, de-meaned" cls="is-full" aside={<span className="q-src">Polymarket minus model, in points, less its {h.roll}-hour mean</span>}
+      <Panel title="Edge, de-meaned" plain="Where a betting market and a price model disagree more than they usually do." cls="is-full" aside={<span className="q-src">Polymarket minus model, in points, less its {h.roll}-hour mean</span>}
         info={<Info label="About the edge">Edge is Polymarket's YES price minus the model's chance that the company is the largest at the close, in percentage points. Each line has its own rolling {h.roll}-hour mean taken off, so zero is that company's usual gap. The dotted band is plus and minus {h.threshold} standard deviations of the picked company's edge over the same window: a line outside it is a signal by this rule (z beyond {h.threshold}). The edge ignores Polymarket's fees and spread and the model's own error.</Info>}>
         {hasEdge
           ? <>
@@ -83,7 +83,7 @@ function Charts({ h, sel, fmtX, days }: { h: History; sel: string; fmtX: (x: num
           </>
           : <Notice title="Not enough history yet">The rolling window needs {h.roll} hourly points.</Notice>}
       </Panel>
-      <Panel title="Polymarket: chance of being the largest" aside={<span className="q-src">YES price, %</span>}
+      <Panel title="Polymarket: chance of being the largest" plain="What bettors pay for each company ending up the largest." aside={<span className="q-src">YES price, %</span>}
         info={<Info label="About the Polymarket chart">The YES price of each company's market in the event, hourly. Prices on a prediction market are read as probabilities; the six should add to about 100%.</Info>}>
         <LineChart lines={yes} h={230} {...xAxis(yes)} xFmt={fmtX} yFmt={(y) => `${fmtNum(y, 0)}%`} zero={false} label="Polymarket YES price of each company over time"
           idle={<>Hover for each company's YES price.</>} tip={(x, ys) => <>{fmtX(x)} · {list(ys, (v) => `${fmtNum(v, v >= 10 ? 1 : 2)}%`)}</>} />
@@ -111,7 +111,7 @@ function Measured({ r, tz }: { r: Reversion; tz: string }) {
       ? `Out of sample, 24 hours after a signal Polymarket moved ${pp(out24.move_pp)} toward the model (give or take ${fmtNum(out24.move_se, 2)}): not distinguishable from zero.`
       : `Out of sample, 24 hours after a signal Polymarket moved ${pp(out24.move_pp)} ${out24.move_pp > 0 ? 'toward' : 'away from'} the model (give or take ${fmtNum(out24.move_se, 2)}), before fees and spread.`
   return (
-    <Panel title="Did the big gaps close?" cls="is-full" aside={<span className="q-src">{r.events} first crossings of |z| above {r.thr}, split by date</span>}
+    <Panel title="Did the big gaps close?" plain="What happened after earlier large disagreements." cls="is-full" aside={<span className="q-src">{r.events} first crossings of |z| above {r.thr}, split by date</span>}
       info={<Info label="How this was measured">Each time a company's |z| first rose above {r.thr}, the next hours were checked. "Back under {r.calm}σ" is how often |z| fell under {r.calm} within the window; with a rolling z-score that happens easily, because the window re-centres. "Polymarket moved toward the model" is the change in the YES price, signed so that a gain means the price moved the way the gap pointed, in points and before fees and spread: this is the column that counts. In-sample runs to {date(r.split ?? undefined)}, out-of-sample from then, by date. Events where the edge's own rolling spread is under {r.min_sd} points are skipped: that is price-tick noise on prices near zero. Events overlap in time and across companies, so the true uncertainty is wider than the ± shown. An event whose window runs past the last data point is left out.</Info>}>
       <p className="q-lead"><span>{verdict}</span></p>
       <div className="q-scroll-x">
@@ -171,7 +171,7 @@ function Body({ s, tz, sel, setSel }: { s: Summary; tz: string; sel: string; set
         <Ready q={hist} h={700} failed="The history did not load" fallback={<PanelSkeletons n={3} blocks={[40, 160, 60]} />}>
           {(h) => <Charts h={h} sel={sel} fmtX={fmtX} days={days} />}
         </Ready>
-        <Panel title="What the model sees" cls="is-full" aside={<span className="q-src">edge ignores Polymarket fees and spread</span>}
+        <Panel title="What the model sees" plain="The prices and figures the model works from." cls="is-full" aside={<span className="q-src">edge ignores Polymarket fees and spread</span>}
           info={<Info label="About these numbers">Price and market cap are Yahoo's, market cap is price times shares outstanding. Vol is the standard deviation of the last {s.model.window_days} daily log returns, annualised. "Behind the leader" is the market cap against the largest company now. The spread is the best ask minus the best bid on Polymarket's YES book: buying at the ask and selling at the bid costs it, which the edge does not include.</Info>}>
           <div className="q-scroll-x">
             <table className="table num qm-xv-table">

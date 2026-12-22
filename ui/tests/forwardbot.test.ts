@@ -35,6 +35,7 @@ test('countdown to the next check', () => {
   const now = 1_000_000 * 1000
   assert.equal(countdown(null, now), null)
   assert.equal(countdown(1_000_000 - 5, now), 'due now')
+  assert.equal(countdown(1_000_000 - 301, now), 'overdue')
   assert.equal(countdown(1_000_000 + 45, now), 'in 45 s')
   assert.equal(countdown(1_000_000 + 12 * 60, now), 'in 12 min')
 })

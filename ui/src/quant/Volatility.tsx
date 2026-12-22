@@ -30,7 +30,7 @@ function Regime({ v }: { v: QuantVix }) {
   ]
   const n = v.now
   return (
-    <Panel title="VIX regime" info={<Info label="About the VIX regime">Two years of daily closes. Source: {v.source}. The 1-day moves are what options price for tomorrow. Hover the chart for a date.</Info>}>
+    <Panel title="VIX regime" plain="The market’s fear gauge for US shares. Higher means bigger swings are expected." info={<Info label="About the VIX regime">Two years of daily closes. Source: {v.source}. The 1-day moves are what options price for tomorrow. Hover the chart for a date.</Info>}>
       <p className="q-lead"><b className="figure num">{fmtNum(n.VIX.value, 2)}</b>
         <span>{v.handle} handle, {v.mood}</span></p>
       <LineChart lines={lines} h={220} {...xAxis(lines)} xFmt={day} yFmt={(y) => fmtNum(y, 0)} label="VIX, VIX3M and S&P 500 realised volatility"
@@ -52,7 +52,7 @@ function Handles({ v }: { v: QuantVix }) {
   const rows = v.stats.handles
   const cur = rows.find((r) => r.handle === v.handle)
   return (
-    <Panel title="What each VIX handle meant" info={<Info label="About the VIX handles">S&amp;P 500, next 21 sessions, since {v.stats.since.slice(0, 4)}. Bars: realised volatility that followed, annualised %.<br />Higher handles bring bigger swings both ways: the worst 5% of months deepen, yet the median month is
+    <Panel title="What each VIX handle meant" plain="What followed, historically, when the fear gauge was at each level." info={<Info label="About the VIX handles">S&amp;P 500, next 21 sessions, since {v.stats.since.slice(0, 4)}. Bars: realised volatility that followed, annualised %.<br />Higher handles bring bigger swings both ways: the worst 5% of months deepen, yet the median month is
         better, because the VIX mean-reverts. Windows overlap, so day counts overstate independent samples.</Info>}>
       {cur && <p className="q-lead"><b className="figure num">{fmtNum(cur.rv_next, 0)}</b>
         <span>realised volatility followed the {v.handle} handle, over {fmtNum(cur.days, 0)} days</span></p>}
@@ -76,7 +76,7 @@ function Premium({ v }: { v: QuantVix }) {
   const s = v.stats
   const lines: Line[] = [{ key: 'vrp', label: 'VIX minus realised', cls: 'is-s1', pts: s.vrp_series.slice(-504) }]
   return (
-    <Panel title="Variance risk premium" info={<Info label="About the premium">The VIX minus the S&amp;P 500's next 21-session realised volatility. Inside 1σ and 2σ: the share of daily moves within the VIX-implied daily range (VIX/√252) and twice it. Below zero, the market moved more than options had priced. The line ends 21 sessions ago: the realised side needs the month to finish.</Info>}>
+    <Panel title="Variance risk premium" plain="Whether the fear gauge expected more movement than actually arrived." info={<Info label="About the premium">The VIX minus the S&amp;P 500's next 21-session realised volatility. Inside 1σ and 2σ: the share of daily moves within the VIX-implied daily range (VIX/√252) and twice it. Below zero, the market moved more than options had priced. The line ends 21 sessions ago: the realised side needs the month to finish.</Info>}>
       <p className="q-lead"><b className="figure num">{rate(s.vix_above_rv)}</b>
         <span>of days since {s.since.slice(0, 4)} the VIX priced more movement than came, by {fmtNum(s.vrp_mean, 1)} points on average</span></p>
       <LineChart lines={lines} h={190} {...xAxis(lines)} xFmt={day} yFmt={(y) => fmtNum(y, 0)} label="VIX minus later realised volatility"
@@ -97,7 +97,7 @@ function Term({ v }: { v: QuantVix }) {
   const lines: Line[] = [{ key: 'ts', label: 'VIX / VIX3M − 1', cls: 'is-ink', pts: v.series.TERM.map(([t, r]) => [t, (r - 1) * 100]) }]
   const now = (v.term_ratio - 1) * 100
   return (
-    <Panel title="Term structure" info={<Info label="About the term structure">VIX ÷ VIX3M, 2 years. {now > 0 ? 'Backwardation: 1-month fear is above 3-month, as in a sell-off.' : 'Contango: the calm, normal shape.'}</Info>}>
+    <Panel title="Term structure" plain="Whether worry is higher for this month or for the next three." info={<Info label="About the term structure">VIX ÷ VIX3M, 2 years. {now > 0 ? 'Backwardation: 1-month fear is above 3-month, as in a sell-off.' : 'Contango: the calm, normal shape.'}</Info>}>
       <p className="q-lead"><b className={`figure num ${now > 0 ? 'dn' : ''}`}>{fmtSigned(now, 1)}%</b>
         <span>{now > 0 ? 'Backwardation' : 'Contango'} today; backwardation on {rate(v.term_backwardation_share)} of days since 2006</span></p>
       <LineChart lines={lines} h={190} {...xAxis(lines)} xFmt={day} yFmt={(y) => `${fmtNum(y, 0)}%`} label="VIX over VIX3M"
@@ -167,7 +167,7 @@ function Gex() {
   const [key, setKey] = useState<GexKey>(init)
   const q = useQuery(`q:gex:${key}`, () => api.quant.gex(key), 10 * 60_000)
   return (
-    <Panel title="Dealer gamma (GEX)" cls="is-wide"
+    <Panel title="Dealer gamma (GEX)" plain="Where option sellers’ hedging may calm or speed up price moves." cls="is-wide"
       aside={<Pick options={GEX_KEYS} value={key} onChange={(k) => { setKey(k); save(k) }} label="GEX underlying" />}>
       <Ready q={q} h={300} failed="No open interest to read">{(g) => (
         <>

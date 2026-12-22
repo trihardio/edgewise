@@ -127,7 +127,7 @@ function Simulation({ open, onClose }: { open: boolean; onClose: () => void }) {
 // ── the panel ────────────────────────────────────────────────────────────────
 
 /** The live reading for the next session: the 08:45 one once the US session is in, else the 16:30 one. */
-const liveRead = (c: BriefCall) => {
+export const liveRead = (c: BriefCall) => {
   const next = c.horizons.find((h) => h.key === 'next')!
   return c.night_in ? next.morning : next.evening
 }
@@ -184,10 +184,12 @@ function Body({ c }: { c: BriefCall }) {
             <Read r={h.evening} label="Out-of-sample" /><Read r={h.morning} label="Out-of-sample" /></tr>))}</tbody>
       </table>
       </div>
-      <div className="ms-pair">
-        <ModelScore title="08:45 next-session call" t={next.morning.tournament} />
-        <ModelScore title="16:30 next-session call" t={next.evening.tournament} />
-      </div>
+      <More label="Live record and models in shadow" wide>
+        <div className="ms-pair">
+          <ModelScore title="08:45 next-session call" t={next.morning.tournament} />
+          <ModelScore title="16:30 next-session call" t={next.evening.tournament} />
+        </div>
+      </More>
       {next.if_night && (
         <div className="bf-night selectable" role="group" aria-label="If the US closes">
           <b className="bf-night-title">If the US closes</b>
@@ -231,7 +233,7 @@ export function CallSection({ q }: { q: Query<BriefCall> }) {
   const [sim, setSim] = useState(false)
   const simShown = usePresence(sim)
   return (
-    <Section cols={7} fill title="IHSG call" aside={q.data ? `after the ${shortDate(q.data.date)} close` : undefined}
+    <Section cols={7} fill title="IHSG call" plain="Whether the index is more likely to close up or down, and how often calls like this were right." aside={q.data ? `after the ${shortDate(q.data.date)} close` : undefined}
       info="Bullish or bearish for the next session, the one after and the next five, each with the measured out-of-sample hit rate.">
       {q.data ? <Body c={q.data} /> : q.error
         ? <Notice title="The call did not load" action={<button type="button" className="btn btn-quiet btn-sm" onClick={q.refresh}>Try again</button>}>{q.error.message}</Notice>

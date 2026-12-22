@@ -201,6 +201,11 @@ ECB = "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.zip"
 ECB_FX = {"USDIDR": "IDR", "USDCNY": "CNY"}
 
 
+def _mid(title: str) -> str:
+    """A title inside a sentence: the first letter drops, names such as VIX and US keep theirs."""
+    return title if title[1:2].isupper() else title[:1].lower() + title[1:]
+
+
 def _ecb() -> pd.DataFrame:
     """USD/IDR and USD/CNY from the ECB's daily reference rates (set 14:15 Frankfurt, history from April 2005), crossed
     through the euro. Yahoo's series for these two carry bad ticks: it had USD/IDR at 17,708 on 27 Nov 2026 between
@@ -808,7 +813,7 @@ def _headline(ths: list[dict[str, Any]], secs: list[dict[str, Any]], reg: dict[s
     opener = "The week so far, its" if running else "The week's"
     lead = f"{opener} largest moves for their size: {' and '.join(parts)}. " if parts else ""
     return f"{lead}{reg['on']} of {reg['of']} risk gauges voted risk-on and {reg['off']} risk-off: {reg['label'].lower()}." + \
-           (f" The clearest cross-market signal: {ths[0]['title'].lower()}." if ths else "")
+           (f" The clearest cross-market signal: {_mid(ths[0]['title'])}." if ths else "")
 
 
 def build(refresh: bool = False, now: pd.Timestamp | None = None, save: bool = True, running: bool = False) -> dict[str, Any]:

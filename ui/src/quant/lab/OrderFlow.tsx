@@ -119,7 +119,7 @@ function paint(cv: HTMLCanvasElement, w: number, h: number, heat: Heat, trades: 
   const inView = trades.filter((t) => t.rt >= tMin && t.p >= heat.lo && t.p <= heat.hi)
   const sizes = inView.map((t) => t.q).sort((a, b) => a - b)
   const q95 = sizes.length ? sizes[Math.floor(sizes.length * 0.95)] || sizes[sizes.length - 1] : 1
-  const up = css.getPropertyValue('--up').trim(), dn = css.getPropertyValue('--down').trim(), ring = css.getPropertyValue('--chart-bg').trim()
+  const up = css.getPropertyValue('--up').trim(), dn = css.getPropertyValue('--down').trim(), ring = css.getPropertyValue('--panel-2').trim()
   g.lineWidth = 1; g.strokeStyle = ring
   for (const t of inView) {
     g.fillStyle = t.sell ? dn : up
@@ -225,7 +225,7 @@ export function OrderFlow() {
 
       <div className="qm-flow-grid">
         <div className="qm-flow-tape">
-          <Panel title="Trade tape" aside={<span className="q-src">Level 1: last trades</span>}
+          <Panel title="Trade tape" plain="Trades as they happen." aside={<span className="q-src">Level 1: last trades</span>}
             info={<Info label="About the tape">Level 1 is the best bid, the best ask and the last trades. The side is the aggressor's: a buy lifted the ask, a sell hit the bid. Trades arrive aggregated by price and moment.</Info>}>
             <table className="qm-flow-t num" aria-label="Last trades, newest first">
               <thead><tr><th scope="col">Time</th><th scope="col" className="r">Price</th><th scope="col" className="r">Size</th><th scope="col">Side</th></tr></thead>
@@ -236,13 +236,13 @@ export function OrderFlow() {
           </Panel>
         </div>
         <div className="qm-flow-lad">
-          <Panel title="Price ladder" aside={<span className="q-src">Level 2: top {LADDER} each side</span>}
+          <Panel title="Price ladder" plain="Orders waiting to buy and sell at each price." aside={<span className="q-src">Level 2: top {LADDER} each side</span>}
             info={<Info label="About the ladder">Level 2 is the size resting at each price. This is the top 20 levels Binance sends every 100 ms; the bar is the size at the level against the biggest shown.</Info>}>
             {book ? <Ladder asks={book.asks} bids={book.bids} /> : <Placeholder blocks={[160, 160]} />}
           </Panel>
         </div>
         <div className="qm-flow-chg">
-          <Panel title="Book changes" aside={<span className="q-src">inferred from level sizes</span>}
+          <Panel title="Book changes" plain="Orders added or pulled in the last moments." aside={<span className="q-src">inferred from level sizes</span>}
             info={<Info label="About book changes">Binance's free feed has no order ids, so this is not Level 3. Each row compares two snapshots against the trades between them: a trade at a level is a fill, size added is an add, size gone without a trade is a cancel. Cancels include orders that moved. Adds and cancels inside one 100 ms gap cancel out and do not show.</Info>}>
             <table className="qm-flow-t num" aria-label="Recent book changes, newest first">
               <thead><tr><th scope="col">Time</th><th scope="col">Side</th><th scope="col" className="r">Price</th><th scope="col" className="r">Size</th><th scope="col">Action</th></tr></thead>
@@ -254,7 +254,7 @@ export function OrderFlow() {
           </Panel>
         </div>
         <div className="qm-flow-book">
-          <Panel title="Book over time" aside={<Pick options={WINDOWS} value={step} onChange={(k) => { setStep(k); saveW(k) }} label="Window" />}
+          <Panel title="Book over time" plain="Where waiting orders have sat over time." aside={<Pick options={WINDOWS} value={step} onChange={(k) => { setStep(k); saveW(k) }} label="Window" />}
             info={<Info label="About the depth heat map">Each column is the book at that moment ({step === 1 ? '250 ms' : '1 s'} per column): rows are prices, brightness is the size resting there. The white line is the last trade price; dots are trades, sized by volume.</Info>}>
             {book
               ? <HeatMap store={store} now={now} step={step} label={`Depth heat map of ${symbol}: best bid ${fmtPx(book.bids[0].p)}, best ask ${fmtPx(book.asks[0].p)}, price path in white, trades as dots`} />

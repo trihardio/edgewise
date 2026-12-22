@@ -135,3 +135,17 @@ def test_a_refused_reverse_leaves_the_position_alone(feed):
         broker.reverse(far["id"], now=T + 70, path=path)
     state = broker.load(path)
     assert [p["closing"] for p in state["positions"]] == [None, None] and not state["orders"]
+
+
+def test_summary_counts_closed_trades_without_reading_prices(tmp_path, monkeypatch):
+    path = tmp_path / "paper.json"
+    state = broker.load(path)
+    m = next(iter(state["accounts"]), None) or "crypto"
+    state["accounts"][m] = {"start": 1000.0, "realized": 50.0}
+    state["trades"] = [{"market": m, "pnl": 70.0}, {"market": m, "pnl": -20.0}]
+    state["positions"], state["orders"] = [{"market": m}], [{"market": m}]
+    monkeypatch.setattr(broker, "load", lambda p: state)
+    monkeypatch.setattr(broker, "last_price", lambda *a: pytest.fail("summary must not read a price"))
+    got = broker.summary(path)
+    assert got["accounts"][m] == {"start": 1000.0, "realized": 50.0, "trades": 2, "wins": 1, "open": 1}
+    assert got["orders"] == 1

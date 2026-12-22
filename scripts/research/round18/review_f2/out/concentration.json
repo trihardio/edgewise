@@ -1,0 +1,238 @@
+{
+"design": {
+"names": 124,
+"top": [
+[
+"SMMT",
+40.3
+],
+[
+"SGER",
+13.1
+],
+[
+"WIIM",
+10.8
+],
+[
+"BNGA",
+10.1
+],
+[
+"WIFI",
+9.8
+],
+[
+"DSNG",
+9.5
+],
+[
+"BYAN",
+9.5
+],
+[
+"TMAS",
+9.1
+],
+[
+"DKFT",
+8.1
+],
+[
+"TAPG",
+7.7
+]
+],
+"top5_share": 84,
+"top10_share": 128,
+"without_best_5": {
+"cagr": 15.1,
+"sharpe": 0.84,
+"dd": -23.3,
+"years": {
+"2021": 40.7,
+"2022": 13.2,
+"2023": 2.4,
+"2024": 3.3
+}
+},
+"without_best_10": {
+"cagr": 10.5,
+"sharpe": 0.63,
+"dd": -21.8,
+"years": {
+"2021": 23.7,
+"2022": 19.9,
+"2023": 2.4,
+"2024": -4.6
+}
+},
+"max_name_weight": [
+"SMMT",
+22.5,
+"2022-04-14"
+],
+"max_group_weight": [
+"SinarMas",
+23.5,
+"2023-05-02"
+],
+"group_mean_weight": {
+"State": 8.0,
+"Adaro": 2.9,
+"SinarMas": 2.9,
+"Astra": 2.7
+},
+"max_subsector_weight": [
+"Oil, Gas & Coal",
+66.3
+],
+"subsector_mean": {
+"Oil, Gas & Coal": 30.4,
+"Food & Beverage": 9.8,
+"Basic Materials": 8.3
+},
+"group_profit_share": {
+"none": 86.2,
+"Triputra": 17.1,
+"Bakrie": 4.3,
+"Lippo": 3.1
+}
+},
+"sealed": {
+"names": 85,
+"top": [
+[
+"SOCI",
+33.5
+],
+[
+"HRTA",
+21.6
+],
+[
+"BBRM",
+16.1
+],
+[
+"KETR",
+15.3
+],
+[
+"BDMN",
+14.1
+],
+[
+"SIMP",
+10.9
+],
+[
+"SRSN",
+9.5
+],
+[
+"WIFI",
+8.6
+],
+[
+"ENRG",
+8.1
+],
+[
+"LPPS",
+8.0
+]
+],
+"top5_share": 101,
+"top10_share": 146,
+"without_best_5": {
+"cagr": 16.7,
+"sharpe": 0.76,
+"dd": -26.1,
+"years": {
+"2025": 53.1,
+"2026": -12.6
+}
+},
+"without_best_10": {
+"cagr": 6.2,
+"sharpe": 0.38,
+"dd": -27.4,
+"years": {
+"2025": 33.2,
+"2026": -15.9
+}
+},
+"max_name_weight": [
+"SOCI",
+17.2,
+"2026-01-21"
+],
+"max_group_weight": [
+"State",
+25.4,
+"2025-11-17"
+],
+"group_mean_weight": {
+"State": 10.3,
+"Astra": 6.2,
+"Salim": 6.0,
+"SinarMas": 5.5
+},
+"max_subsector_weight": [
+"Food & Beverage",
+45.3
+],
+"subsector_mean": {
+"Food & Beverage": 16.7,
+"Oil, Gas & Coal": 12.7,
+"Basic Materials": 11.4
+},
+"group_profit_share": {
+"none": 82.9,
+"Salim": 15.5,
+"Danamon": 13.7,
+"Astra": 6.0
+}
+},
+"all_years": {
+"cagr": 31.5,
+"sharpe": 1.37,
+"dd": -22.5
+},
+"without_2025": {
+"cagr": 19.9,
+"sharpe": 0.95,
+"dd": -22.5
+},
+"2022_05_on_without_2025": {
+"cagr": 4.0,
+"sharpe": 0.29,
+"dd": -22.5
+},
+"beta_IHSG": 0.74,
+"alpha_IHSG_pct_yr": 30.6,
+"beta_universe": 0.93,
+"alpha_universe_pct_yr": 20.8,
+"months_to_prove_vs_zero": {
+"mean_pct": 2.44,
+"sd_pct": 6.45,
+"t": 3.14,
+"months_80pct_power": 43,
+"months_at_half_edge": 173
+},
+"months_to_prove_vs_universe": {
+"mean_pct": 1.62,
+"sd_pct": 4.27,
+"t": 3.15,
+"months_80pct_power": 43,
+"months_at_half_edge": 172
+},
+"months_to_prove_vs_year_high_book": {
+"mean_pct": 0.82,
+"sd_pct": 6.29,
+"t": 1.08,
+"months_80pct_power": 368,
+"months_at_half_edge": 1467
+}
+}

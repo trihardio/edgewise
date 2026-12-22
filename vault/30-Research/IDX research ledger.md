@@ -24,6 +24,21 @@ Sister note for crypto: [[Crypto research ledger]].
   [[2026-11-30 Crypto strategies round 4, fewer stop-outs]] (D-129) is a brute-force search that also ran IDX; the IDX
   "round 4" of D-092 is D-084 (time-series tests and quant anomalies).
 
+## Round 18 (2026-12-22, D-215): rows added after the round
+| # | Idea | Data | Windows | Result | Verdict | Source |
+|---|---|---|---|---|---|---|
+| R18-I1 | v10 sized by residual momentum, half sold after an IHSG shock | Daily, Rp 1 bn+ a day | Design 2005-19; one read 2020-26 (v10's tuning years) | 9.3% to 10.4% a year, then 35.0% to 25.2% | fails 3 items | round18/idx_core |
+| R18-I2 | R18-I1 plus one added unit at +2R | same | same | 12.2%, then 28.8% a year; Sharpe 1.49 against 1.82 | fails 2 items | round18/idx_core |
+| R18-I3 | Cuts on a breadth break; no entries after an IHSG shock; meta-model sizer; combined ranking of same-day signals | same | Design (breadth cut in both) | Breadth cut hurts all three rules; signals after a shock did better | dead | round18/idx_core |
+| R18-I4 | v10 signals in the top tenth by residual momentum | same | both, description only | +1.09R (66 trades), +1.37R (69 trades); alone 13.2% a year | raises R, not profit | round18/idx_core |
+| R18-I5 | 5% open-risk cap counted from the current stop | same | both, description only | v10 19.5% to 35.6% a year; 32.3% at equal exposure with the first-stop count | exposure, not an edge | round18/idx_core |
+| R18-I6 | F2: monthly, 15 names by profit surprise, profit yield and year high | idx.id monthly profit table and daily summaries, delisted included | Design 2021-04 to 2024; one read 2025-01 to 2026-12-11 | 30.2% then 42.1% a year (2025 +98.5%, 2026 -3.4%); blind rebuild 39.9%; 4.0% a year from 2022-05 without 2025 | fails 1 item; not proven | round18/idx_new, review_f2 |
+| R18-I7 | F1: profit data only | same | same | Sealed 9.3% a year, Sharpe 0.60 | fails | round18/idx_new |
+| R18-I8 | Per-stock foreign flow, trade count and blocks, LQ45/IDX30/IDX80 changes, daily commodity and rupiah shocks, rights issues, defensive stocks in a bear | idx.id, Yahoo | Design only | None clears twice the cost in both halves | dead | round18/idx_new |
+
+Open: whole-market foreign flow as a gate (cut F2's design drawdown to 14.7%, hurt F1; 2025-26 unread). Data faults: share counts
+are wrong in the 2021-02 and 2025-04 profit tables, and most 2021 "surprise" figures are annualised year-to-date profit.
+
 ## Round 17 (2026-12-22, D-208): rows added after the round
 | # | Idea | Data | Windows | Result | Verdict | Source |
 |---|---|---|---|---|---|---|

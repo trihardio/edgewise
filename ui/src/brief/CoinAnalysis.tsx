@@ -6,13 +6,12 @@ import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { api, STOCK_WAIT_S, useQuery, type CoinAnalysis } from '../api'
 import { Info, More, Notice, Skeleton, Stat, usePresence } from '../components/ui'
-import { VerdictChip } from '../desk/ReportVisuals'
 import { useElapsed } from '../desk/runs'
 import { fmtNum } from '../lib/format'
 import { ResearchPackView } from '../research/ResearchPack'
 import { pct, shortDate } from './fmt'
 import { AverageDown, ConceptsSection } from './Knowledge'
-import { Lead, Section, Tile } from './parts'
+import { Lead, Section, Tile, Answer } from './parts'
 import { Behaviour } from './StockAnalysis'
 
 const TABS = ['Summary', 'Market data', 'Technical', 'Concepts', 'Average down'] as const
@@ -61,13 +60,14 @@ function Summary({ a }: { a: CoinAnalysis }) {
   const fired = a.setups.strategies.filter((x) => x.fired).length
   return (
     <>
-      <section className="rep-card sa-verdict" aria-label="Verdict">
-        <div className="sa-verdict-head">
-          <VerdictChip verdict={s.bias} tone={s.tone} />
-          {s.score != null && s.max != null ? <b className="num sa-score">{fmtNum(s.score, 1)}<span className="mute"> / {fmtNum(s.max, 0)}</span></b> : null}
-        </div>
+      <Answer say={<>{a.symbol} reads <span className={s.tone === 'good' ? 'up' : s.tone === 'bad' ? 'dn' : ''}>{s.bias.toLowerCase()}</span>.</>}
+        figs={[
+          ...(s.score != null && s.max != null ? [{ label: 'Score', value: `${fmtNum(s.score, 1)} of ${fmtNum(s.max, 0)}` }] : []),
+          { label: 'Strategies fired', value: `${fired} of ${a.setups.strategies.length}`, note: 'on the last close' },
+          { label: 'Paper plans', value: `${a.setups.plans.length}`, note: a.setups.plans.length ? 'see Trade plan below' : 'none today' },
+        ]}>
         <Lead text={s.do} prefix={<b>What to do: </b>} />
-      </section>
+      </Answer>
       <div className="bf-two">
         <Section title="Key insights" info="The facts that carry the read.">
           <ul className="sa-insights">
@@ -202,6 +202,7 @@ export function CoinAnalysisTab({ stats, controls }: { stats: HTMLElement | null
           <Picker value={symbol} onPick={(s) => { setSymbol(s.toUpperCase()); setTab('Summary') }} />
           <button type="button" className="btn btn-quiet btn-sm" disabled={q.loading} onClick={q.refresh}>{q.loading ? 'Loading…' : 'Refresh'}</button>
         </>, controls) : null}
+      <p className="bf-intro">Type a coin pair above. You get a verdict, what is wrong, what to watch and, when a tested strategy fires, a paper plan.</p>
       {!a && q.loading ? <Waiting key={symbol} symbol={symbol} />
         : !a ? <Notice title={`No analysis for ${symbol}`} action={<button type="button" className="btn btn-quiet btn-sm" onClick={q.refresh}>Try again</button>}>{q.error?.message ?? 'Pick a Binance or Bybit coin pair.'}</Notice>
         : (

@@ -1,5 +1,5 @@
 // The Workflow map: every canvas the API returns (overview, bots, workflows) on a pannable, zoomable dotted grid.
-import { ArrowLeft, Maximize, Minus, Pencil, Plus, X } from 'lucide-react'
+import { Maximize, Minus, Pencil, Plus, X } from 'lucide-react'
 import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import type { AgentMap, MapCanvas, MapNode, Query } from '../api'
 import { Notice, Skeleton, usePresence } from '../components/ui'
@@ -9,8 +9,19 @@ import { NodeView, wiringOf } from './MapNode'
 
 const MIN_K = 0.15
 const MAX_K = 3
+const READ_K = 0.85 // below this the names in the boxes are too small to read
 const clampK = (k: number) => Math.min(MAX_K, Math.max(MIN_K, k))
 const LAYERS: { key: string; label: string }[] = [{ key: 'model', label: 'Models' }, { key: 'tool', label: 'Tools' }, { key: 'memory', label: 'Memory' }]
+
+/** What each kind of map shows, for someone seeing it for the first time (Explain mode). The id before the colon is the kind. */
+const SAYS: Record<string, string> = {
+  overview: 'Every bot in the app. Your question goes to one of them, or to a workflow that uses several.',
+  knowledge: 'Which notes each bot reads before it answers, so you can see where its opinions come from.',
+  bot: 'The path one question takes inside this bot, from left to right: its steps, the helpers it asks and the checks it must pass.',
+  workflow: "A chain of bots, from left to right: each box works on what the one before it found, and a red dashed line is where it goes when a check fails.",
+}
+/** The API names these two maps for the people who built them. */
+const titleOf = (c: MapCanvas) => c.id === 'overview' ? 'Every bot' : c.id === 'knowledge' ? 'What each bot reads' : c.title
 
 // ── the pannable surface ─────────────────────────────────────────────────────
 
@@ -68,18 +79,26 @@ function Stage({ canvas, hidden, sel, onSel, avatars }: {
     if (r) zoomAt(r.width / 2, r.height / 2, factor)
   }
 
+  /** Opens at a size you can read, starting where the work starts; the Fit button shows the whole map however small that is. */
+  const whole = useRef(false)
   const fit = useCallback(() => {
     const r = svgRef.current?.getBoundingClientRect()
     if (!r || !r.width || !nodes.length) return
     const b = bounds(nodes)
     const w = b.maxX - b.minX, h = b.maxY - b.minY
     const room = r.height - 56 // the zoom bar sits over the bottom of the canvas
-    const k = clampK(Math.min(1.25, r.width / w, room / h))
-    view.current = { k, x: (r.width - w * k) / 2 - b.minX * k, y: (room - h * k) / 2 - b.minY * k }
+    const all = clampK(Math.min(1.25, r.width / w, room / h))
+    const k = whole.current ? all : Math.max(READ_K, all)
+    const first = nodes.find((n) => n.kind === 'trigger') ?? nodes.reduce((a, n) => (n.x < a.x ? n : a))
+    view.current = {
+      k,
+      x: w * k <= r.width ? (r.width - w * k) / 2 - b.minX * k : -b.minX * k,
+      y: h * k <= room ? (room - h * k) / 2 - b.minY * k : room / 2 - (first.y + first.h / 2) * k,
+    }
     apply()
   }, [nodes, apply])
 
-  const refit = () => { touched.current = false; fit() }
+  const refit = () => { touched.current = false; whole.current = true; fit() }
   useLayoutEffect(() => { touched.current = false; fit() }, [fit])
 
   useEffect(() => {
@@ -256,7 +275,7 @@ function Info({ node, canvases, leaving, onOpen, onClose, onEdit }: { node: MapN
 
 // ── the screen ───────────────────────────────────────────────────────────────
 
-export function MapView({ map, onBack }: { map: Query<AgentMap>; onBack: () => void }) {
+export function MapView({ map }: { map: Query<AgentMap> }) {
   const data = map.data
   const [canvasId, setCanvasId] = useState('overview')
   const [sel, setSel] = useState<string | null>(null)
@@ -303,8 +322,8 @@ export function MapView({ map, onBack }: { map: Query<AgentMap>; onBack: () => v
     <>
       <header className="map-bar">
         <div className="map-title">
-          <h2>{canvas.title}</h2>
-          {canvas.subtitle && <p className="mute">{canvas.subtitle}</p>}
+          <h2>{titleOf(canvas)}</h2>
+          {canvas.subtitle && <p className="mute" title={canvas.subtitle}>{canvas.subtitle}</p>}
         </div>
         {editable(canvas.file) && (
           <button type="button" className="btn btn-quiet btn-sm" onClick={() => startEdit(canvas.file)} title={`Edit the steps in ${canvas.file}`}>
@@ -317,6 +336,7 @@ export function MapView({ map, onBack }: { map: Query<AgentMap>; onBack: () => v
           ))}
         </div>
       </header>
+      <p className="plain map-plain">{SAYS[canvas.id.split(':')[0]] ?? SAYS.workflow} Click a box to read what it does. Drag to move, scroll to zoom.</p>
       <Stage key={canvas.id} canvas={canvas} hidden={hidden} sel={sel} onSel={setSel} avatars={data.avatars ?? {}} />
       {infoState && infoNode && <Info node={infoNode} canvases={data.canvases} leaving={infoState === 'leaving'} onOpen={open} onClose={() => setSel(null)} onEdit={startEdit} />}
     </>
@@ -325,7 +345,6 @@ export function MapView({ map, onBack }: { map: Query<AgentMap>; onBack: () => v
   return (
     <div className="map">
       <nav className="map-nav" aria-label="Canvases">
-        <button type="button" className="btn btn-quiet btn-sm map-back" onClick={onBack}><ArrowLeft size={14} strokeWidth={1.6} aria-hidden="true" />Back to the desk</button>
         {groups.map(([group, items]) => (
           <section key={group}>
             <h2 className="label panel-title">{group}</h2>
@@ -333,14 +352,14 @@ export function MapView({ map, onBack }: { map: Query<AgentMap>; onBack: () => v
               {items.map((c) => (
                 <li key={c.id}>
                   <button type="button" className="map-item" aria-current={c.id === canvas?.id ? 'true' : undefined} onClick={() => open(c.id)}>
-                    <span>{c.title}</span><span className="num mute">{c.nodes.length}</span>
+                    <span>{titleOf(c)}</span><span className="num mute" title={`${c.nodes.length} boxes`}>{c.nodes.length}</span>
                   </button>
                 </li>
               ))}
             </ul>
           </section>
         ))}
-        {data && <p className="map-gen mute num">Built {data.generated_at}</p>}
+        {data && <p className="map-gen mute num">Map drawn {data.generated_at}</p>}
       </nav>
       <section className="map-main" aria-label="Workflow map">{main}</section>
       {ed && <FileEditor key={ed.n} path={ed.path} open={ed.open} onClose={() => setEd((e) => e && { ...e, open: false })} onSaved={map.refresh} />}

@@ -10,6 +10,35 @@ Where the last closed tab left off, for any new or running Claude tab. Written o
 ([[Trigger Words]]). Newest first; keep the latest five. This note points to the work, and the linked notes hold the
 detail. Check the state of a file before relying on a line here.
 
+## 2026-12-22, midday (tab "Lemma app UI redesign")
+**Done in this tab:** the whole UI redrawn and every bot prompt sharpened (D-216). Rules: `ui/DESIGN.md`; words: `ui/src/lib/glossary.ts`.
+The live app on :8000 serves the new build. The Mac and Windows downloads do not have it: they need a new `make desktop-dist` or workflow run.
+
+**Not checked**
+- No bot was run after the prompt change. On the first real run, see whether the answer follows `agents/_desk/report.md`.
+- On screen: the Desk's Stop button, News Desk, the World globe, the chart's drawing dialogs, the workflow map's editor.
+
+**Open**
+- The Quant screen's S&P 500 row (ES) had no prices on 2026-12-22, cause not found. `/api/atlas` once took 67 seconds.
+
+**Waiting for Rassam** (card on [[Dev Board]])
+- Should the Research Analyst always run its full team? 8 of 12 saved answers skipped it. Each full run costs more.
+- His verdict on the new look.
+
+## 2026-12-22, noon (tab "Trading strategy improvement and testing round", round 18)
+**Done in this tab:** round 18, closed (D-215). Results: [[2026-12-22 Strategies round 18]]; lab files and `STATE.md` in
+`scripts/research/round18/`.
+- No new strategy passes and no bot changed. Backtest and grade bugs fixed, 26 IDX batches rerun, hourly forecast log stamped.
+
+**Half done**
+- The Flow Book had not rebalanced by 11:15 on 2026-12-22 (due 08:02 local): the lid was shut. Check `days` in
+  `data/portfolio/forward-bot/flow_book.json`.
+
+**Waiting for Rassam** (cards on [[Dev Board]])
+- Paper bots with the lid shut while the Mac is awake? Recommended: yes.
+- Trend on majors on paper beside the Flow Book, unpassed? Recommended: yes, with its rule and stop rule frozen first.
+- The IDX profit book F2 on paper, the shadow 4-hour-close stop, the two grading changes, and 1R as target or gate.
+
 ## 2026-12-22, 10:46 (tab "Model identity question", round 17)
 **Done in this tab:** round 17, closed (D-208, D-209, D-211, D-212, D-214). Results: [[2026-12-22 Strategies round 17]].
 - **On paper:** the [[Crypto Flow Book]] (`src/edgewise/forwardtest/flow_book.py`, own 100,000 USDT ledger), opened 2026-12-21

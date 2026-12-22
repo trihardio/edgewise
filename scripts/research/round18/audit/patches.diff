@@ -1,0 +1,282 @@
+--- a/src/edgewise/backtest/batch.py
++++ b/src/edgewise/backtest/batch.py
+@@ -42,6 +42,7 @@
+ import yaml
+ 
+ from edgewise.backtest import engine, metrics, pumps, report, service
++from edgewise.backtest.grade import rules_key
+ from edgewise.core.jsonsafe import sanitize
+ from edgewise.data import binance_budget, breadth, heatmap
+ from edgewise.data.market import SourceDown, load_ohlcv
+@@ -254,7 +255,8 @@
+         cap, soft = ((int(MODES[mode][k]) * per_day if MODES[mode][k] else None) for k in ("cap_days", "soft_days"))
+         s = stock_spec(spec, mode, symbol, cap, pumps.filter_rules(market_of(symbol), per_day) if filter_ == "clean" else None,
+                        soft)
+-        out = service.run_backtest(s, symbol, df, oos, write_report=False)
++        cut_at = metrics.common_cut(start, end, oos) if isinstance(oos, float) else oos  # one date for every stock
++        out = service.run_backtest(s, symbol, df, cut_at, write_report=False)
+         full = service.full_result(out)
+         full["id"] = f"{service.BATCH_PREFIX}{job_id}.{full['id']}"
+         full["batch"] = {"job_id": job_id, "mode": mode, "time_stop_bars": s.exit["time_stop_bars"],
+@@ -277,7 +279,8 @@
+             x2 = out["stats"]["x2"]
+             pool = {"r": [float(x) for x in t["r"]], "wins": int((t["pnl"] > 0).sum()), "pct": pct, "is_r": is_r,
+                     "trades": trade_records(t, symbol, row["value_traded"]),
+-                    "x2": (x2.get("expectancy_r"), int(x2.get("trades") or 0))}
++                    "x2": (x2.get("expectancy_r"), int(x2.get("trades") or 0)),
++                    "x2_oos": (out["x2_oos"]["expectancy_r"], out["x2_oos"]["trades"])}
+             row |= pct_stats(pct, float(MODES[mode]["min_gain_pct"]))
+     except SourceDown:
+         raise  # the source is down for every stock: _run_job stops the batch
+@@ -562,10 +565,17 @@
+     x2 = [pools[r["symbol"]]["x2"] for r in ok if r["symbol"] in pools and pools[r["symbol"]]["x2"][0] is not None]
+     x2_n = sum(n for _, n in x2)
+     x2_exp = sum(e * n for e, n in x2) / x2_n if x2_n else None
++    gate2 = [p.get("x2_oos", p["x2"]) for r in ok if (p := pools.get(r["symbol"]))]  # the gate: out-of-sample trades only
++    gate2 = [(e, n) for e, n in gate2 if e is not None and n]
++    x2_gate = sum(e * n for e, n in gate2) / sum(n for _, n in gate2) if gate2 else None
+     oos = pooled_stats([t["r"] for t in trades], [t["pct"] for t in trades], [t["bars"] for t in trades], risk_pct)
+     is_ = pooled_stats(is_r, risk_pct=risk_pct)
+-    g = metrics.gates({**oos, "profit_factor": oos.get("profit_factor") or 0},
+-                      is_, {"expectancy_r": x2_exp} if x2_exp is not None else None)
++    # unrounded figures: 0.1496R is under a 0.15R gate, and trades without one loser have no profit factor, not a zero one
++    rs = [t["r"] for t in trades]
++    won, lost = sum(x for x in rs if x > 0), -sum(x for x in rs if x < 0)
++    raw = {"expectancy_r": statistics.fmean(rs), "profit_factor": won / lost if lost else math.inf if won else 0.0} if rs else {}
++    g = metrics.gates({**oos, "profit_factor": 0, **raw},
++                      is_, {"expectancy_r": x2_gate} if x2_gate is not None else None)
+     equity: list[dict[str, float]] = []
+     level = 1.0
+     for t_, grp in pd.Series([t["r"] for t in trades], index=[t["exit_time"] for t in trades]).groupby(level=0):
+@@ -830,7 +840,7 @@
+     job_id = uuid.uuid4().hex[:12]
+     job = {"job_id": job_id, "spec": spec.path.relative_to(ROOT).as_posix() if spec.path else "", "name": spec.name,
+            "market": probe.market, "mode": mode, "filter": filter_, "tf": probe.timeframe, "universe": label,
+-           "start": effective_start(mode, start), "end": end,
++           "start": effective_start(mode, start), "end": end, "rules": rules_key(spec),
+            "oos": oos, "cap_days": MODES[mode]["cap_days"], "soft_days": MODES[mode]["soft_days"], "costs": dataclasses.asdict(engine.Costs.from_spec(probe)),
+            "status": "running", "done": 0, "total": len(universe), "rows": [], "summary": None, "report": None,
+            "error": None, "started": int(time.time()), "finished": None}
+--- a/src/edgewise/backtest/engine.py
++++ b/src/edgewise/backtest/engine.py
+@@ -7,6 +7,8 @@
+ - Risk-based sizing (risk % of equity ÷ stop distance), notional cap, lot rounding (IDX = 100).
+ - Fees per side on notional (asymmetric buy/sell supported), slippage in bps.
+ - One position at a time per symbol. R-multiples recorded for every trade.
++- IDX auto-rejection: a session of one price at a limit-size jump has no other side. No buy fills on a limit-up lock, and
++  an exit due on a limit-down lock waits for the open of the first session that trades (`_locks`).
+ - Optional management (`exit.manage`, 2026-11-28): partial take-profits at R multiples (intrabar, after the stop
+   check), a break-even move, SL+ steps (`lock`: the stop moves into profit), an ATR trailing stop, and an early
+   take-profit (`take_early`: a rule true on a close in profit exits at the next open). Stop moves use closed bars only
+@@ -155,6 +157,19 @@
+     return out
+ 
+ 
++LOCK_MOVE = 0.065  # the narrowest limits: 7% down (2020-23, late 2026) and 10% either way on the watch-list board; ticks round it lower
++
++
++def _locks(symbol: str, o: np.ndarray, h: np.ndarray, l: np.ndarray, c: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
++    """(limit-up, limit-down) lock per bar, IDX only: open = high = low, at least LOCK_MOVE from the previous close."""
++    no = np.zeros(len(c), dtype=bool)
++    if not symbol.upper().startswith("IDX:") or len(c) < 2:
++        return no, no
++    move = np.concatenate([[0.0], o[1:] / c[:-1] - 1])
++    one = (o == h) & (h == l)
++    return one & (move >= LOCK_MOVE), one & (move <= -LOCK_MOVE)
++
++
+ def run(spec: StrategySpec, df: pd.DataFrame, symbol: str, costs: Costs | None = None,
+         ltf: pd.DataFrame | None = None) -> Result:
+     """`ltf`: the lower-timeframe bars for entry.confirm (loaded from the symbol when not given)."""
+@@ -188,6 +203,7 @@
+     tr_atr = atr_fn(df, int(tr.get("length", 14))).to_numpy() if tr_mult > 0 else None
+ 
+     o, h, l, c = (df[k].to_numpy(float) for k in ("open", "high", "low", "close"))
++    lock_up, lock_dn = _locks(symbol, o, h, l, c)
+     le, se = sig["long_entry"].to_numpy(bool), sig["short_entry"].to_numpy(bool)
+     xl, xs = np.asarray(sig["exit_long"], bool), np.asarray(sig["exit_short"], bool)
+     early = {1: np.asarray(sig["early_long"], bool), -1: np.asarray(sig["early_short"], bool)}
+@@ -300,6 +316,9 @@
+     def close_pos(i: int, price: float, reason: str) -> None:
+         nonlocal cash, pos
+         d = pos["dir"]
++        if d == 1 and lock_dn[i] and reason != "end_of_data":  # no bids: out at the first open that trades
++            pos.setdefault("stuck", "stop_gap" if reason == "stop" else reason)
++            return
+         fill = price * (1 - slip(price)) if d == 1 else price * (1 + slip(price))
+         fee = abs(fill * pos["qty"]) * ((costs.sell_fee_pct if d == 1 else costs.buy_fee_pct) / 100)
+         held_h = (idx[i] - idx[pos["i"]]).total_seconds() / 3600
+@@ -345,7 +364,7 @@
+                     pend = {"dir": d, "sp": sp, "dist": dist, "tdist": tdist, "score": score,
+                             "until": i + int(stp["within_bars"])}
+                     counts["placed"] += 1
+-                else:
++                elif not (d == 1 and lock_up[i]):
+                     entry = o[i] * (1 + slip(o[i])) if d == 1 else o[i] * (1 - slip(o[i]))
+                     open_pos(i, d, entry, entry - d * dist, entry + d * tdist if np.isfinite(tdist) else np.nan, score)
+         if cf and pend is not None and i >= pend["at"]:
+@@ -366,7 +385,7 @@
+                 pend, counts["ran_to_target"] = None, counts["ran_to_target"] + 1
+         if stp and pend is not None and pos is None:
+             d, sp = pend["dir"], pend["sp"]
+-            if (h[i] >= sp) if d == 1 else (l[i] <= sp):
++            if (h[i] >= sp and not lock_up[i]) if d == 1 else (l[i] <= sp):
+                 p, pend = pend, None
+                 raw = max(o[i], sp) if d == 1 else min(o[i], sp)  # a triggered stop is a market order: slippage
+                 entry = raw * (1 + d * slip(raw))
+@@ -380,7 +399,9 @@
+         # 2) pending exits decided on the previous close (exit_when / time stop) → this open
+         if pos is not None and i > pos["i"]:
+             d = pos["dir"]
+-            if (d == 1 and xl[i - 1]) or (d == -1 and xs[i - 1]):
++            if pos.get("stuck"):
++                close_pos(i, o[i], pos["stuck"])
++            elif (d == 1 and xl[i - 1]) or (d == -1 and xs[i - 1]):
+                 close_pos(i, o[i], "exit_rule")
+             elif early[d][i - 1] and d * (c[i - 1] - pos["entry"]) >= early_min * pos["dist"]:
+                 close_pos(i, o[i], "early_profit")
+--- a/src/edgewise/backtest/grade.py
++++ b/src/edgewise/backtest/grade.py
+@@ -7,7 +7,9 @@
+ 
+ from __future__ import annotations
+ 
++import hashlib
+ import json
++from dataclasses import asdict
+ from datetime import UTC, datetime
+ from pathlib import Path
+ from typing import Any
+@@ -63,6 +65,12 @@
+         out["avg_win_pct"] = (full.get("summary") or {}).get("pooled_avg_win_pct")
+         c = clustered(full["stock_r"])
+         out |= {"p05_r": c["p05_r"], "without_top_r": c["without_top_r"]}
++        # stocks bought in the same month share one market, so whole months are resampled as well
++        by_month = clustered(full["month_r"]) if full.get("month_r") else None
++        if kind != "bagger" and by_month and by_month["p05_r"] <= 0:
++            out["cap"] = "C"
++            out["why"].append(f"Carried by a few months: resampling whole entry months ({len(full['month_r'])} of them) gives "
++                              f"{by_month['p05_r']:+.2f}R at the 5th percentile; it must stay above 0R")
+         if c["exp_r"] > 0:
+             out["share"] = _ramp(c["without_top_r"] / c["exp_r"], 0, 0.7)
+         if kind != "bagger" and (c["p05_r"] <= 0 or c["without_top_r"] <= 0):
+@@ -184,6 +192,8 @@
+             grade = "D"
+         reasons.insert(0, f"Only {trades:g} out-of-sample trades; under {THIN_TRADES} is too thin to trust"
+                           + (", so the grade is capped at D" if capped else ""))
++    if full.get("stale"):
++        reasons.append(f"Out of date: {full['stale']}. Run the batch again")
+     for k in failed:
+         if (k == "min_trades" and thin) or (k == "min_expectancy_r" and ex <= 0):
+             continue  # already said above
+@@ -241,19 +251,48 @@
+                     "symbol": f"{j['universe']} · {j.get('done') or 0} stocks" + (", junk filter" if clean else ""),
+                     "gates": d["gates"], "verdict": d.get("verdict"), "batch": True, "stocks": j.get("done") or 0,
+                     "mode": j.get("mode"), "summary": j.get("summary") or {}, "stock_r": _stock_r(j["job_id"]),
++                    "month_r": _stock_r(j["job_id"], month=True), "stale": _stale(j),
+                     "stats": {"is": st.get("is") or {}, "oos": st.get("oos") or {},
+                               "x2": {"expectancy_r": st.get("x2_expectancy_r")}}})
+     return out
+ 
+ 
+-def _stock_r(job_id: str) -> dict[str, list[float]]:
+-    """A batch's out-of-sample R values by stock, from its saved trades ({} for jobs saved without them)."""
++def rules_key(spec: Any) -> str:
++    """A short hash of what decides the trades, so a grade can tell that the YAML's rules moved after its test."""
++    parts = [spec.indicators, spec.long, spec.short, spec.exit, (spec.raw or {}).get("entry")]
++    return hashlib.md5(repr(parts).encode()).hexdigest()[:12]
++
++
++def _stale(j: dict[str, Any]) -> str | None:
++    """Why a saved batch no longer describes the strategy as it would be tested today, or None."""
++    from edgewise.backtest.batch import stock_spec
++    from edgewise.backtest.engine import Costs
++    from edgewise.strategies.spec import load_spec
++
++    sym = next((r.get("symbol") for r in j.get("rows") or []), None)
++    if not sym or not isinstance(j.get("costs"), dict):
++        return None
++    try:
++        spec = load_spec(ROOT / j["spec"])
++        now = asdict(Costs.from_spec(stock_spec(spec, j["mode"], sym, None)))
++    except (OSError, ValueError, KeyError, TypeError, yaml.YAMLError):
++        return None
++    old = [k for k, v in now.items() if float(j["costs"].get(k) or 0) != float(v)]
++    why = ["costs changed since (" + ", ".join(old) + ")"] if old else []
++    if j.get("rules") and j["rules"] != rules_key(spec):
++        why.append("the rules changed since")
++    return " and ".join(why) or None
++
++
++def _stock_r(job_id: str, month: bool = False) -> dict[str, list[float]]:
++    """A batch's out-of-sample R values by stock, or by entry month, from its saved trades ({} for jobs saved without them)."""
+     from edgewise.backtest.batch import get_trades
+ 
+     out: dict[str, list[float]] = {}
+     for t in (get_trades(job_id) or {}).get("trades") or []:
+         if t.get("r") is not None:
+-            out.setdefault(t["symbol"], []).append(float(t["r"]))
++            k = f"{datetime.fromtimestamp(t['entry_time'], UTC):%Y-%m}" if month else t["symbol"]
++            out.setdefault(k, []).append(float(t["r"]))
+     return out
+ 
+ 
+--- a/src/edgewise/backtest/metrics.py
++++ b/src/edgewise/backtest/metrics.py
+@@ -30,15 +30,23 @@
+     return float((t[ends] - t[peaks])[under].max())
+ 
+ 
++def bars_per_year(equity: pd.Series, timeframe: str) -> float:
++    """Bars a year measured from the dates: BARS_PER_YEAR is the 24/7 crypto count, and a stock has about 245 daily
++    bars, not 365. Under 90 days of data, or without dates, the table is used."""
++    idx = equity.index
++    days = (idx[-1] - idx[0]) / pd.Timedelta(days=1) if isinstance(idx, pd.DatetimeIndex) and len(idx) > 1 else 0
++    return (len(idx) - 1) / days * 365.25 if days >= 90 else BARS_PER_YEAR.get(timeframe, 2190)
++
++
+ def stats(trades: pd.DataFrame, equity: pd.Series, timeframe: str, equity0: float) -> dict[str, Any]:
+     n = len(trades)
+     out: dict[str, Any] = {"trades": n}
+     if equity is not None and len(equity):
+         ret = equity.iloc[-1] / equity0 - 1
+         dd = equity / equity.cummax() - 1
+-        years = max(len(equity) / BARS_PER_YEAR.get(timeframe, 2190), 1e-9)
+         r = equity.pct_change().dropna()
+-        bpy = BARS_PER_YEAR.get(timeframe, 2190)
++        bpy = bars_per_year(equity, timeframe)
++        years = max(len(equity) / bpy, 1e-9)
+         out.update({
+             "return_pct": 100 * ret,
+             "cagr_pct": 100 * ((1 + ret) ** (1 / years) - 1) if ret > -1 else -100.0,
+@@ -90,6 +98,13 @@
+     spill = t_is.loc[t_is["exit_time"] > cut, "exit_time"]
+     eq_cut = max(cut, spill.max()) if len(spill) else cut
+     return (t_is, equity[equity.index < eq_cut]), (t_oos, equity[equity.index >= eq_cut]), cut
++
++
++def common_cut(start: Any, end: Any, oos_frac: float) -> str:
++    """One out-of-sample date for every stock of a batch: the last `oos_frac` of the calendar window. A share of each
++    stock's own bars puts 2022 in-sample for a young stock and out of sample for an old one."""
++    a, b = pd.Timestamp(start), pd.Timestamp(end) if end else pd.Timestamp.now().normalize()
++    return f"{a + (b - a) * (1 - oos_frac):%Y-%m-%d}"
+ 
+ 
+ def gates(oos: dict[str, Any], is_: dict[str, Any], stress: dict[str, Any] | None) -> dict[str, dict]:
+--- a/src/edgewise/backtest/service.py
++++ b/src/edgewise/backtest/service.py
+@@ -62,9 +62,12 @@
+          "is": metrics.stats(t_is, e_is, spec.timeframe, eq0),
+          "oos": metrics.stats(t_oos, e_oos, spec.timeframe, float(e_oos.iloc[0]) if len(e_oos) else eq0),
+          "x2": metrics.stats(stress.trades, stress.equity, spec.timeframe, eq0)}
+-    g = metrics.gates(s["oos"], s["is"], s["x2"])
++    # risk.yaml: every gate is judged out of sample, so the 2x-cost gate reads the stress run's trades after the cut
++    x2_oos = stress.trades[stress.trades["entry_time"] >= cut] if cut is not None and len(stress.trades) else stress.trades
++    s2 = {"trades": len(x2_oos), "expectancy_r": float(x2_oos["r"].mean()) if len(x2_oos) else 0.0}
++    g = metrics.gates(s["oos"], s["is"], s2)
+     out: dict[str, Any] = {
+-        "spec": spec, "symbol": symbol, "result": res, "stats": s, "gates": g,
++        "spec": spec, "symbol": symbol, "result": res, "stats": s, "gates": g, "x2_oos": s2,
+         "verdict": metrics.verdict(g), "cut": cut, "oos_frac": oos, "engine": "native",
+         "period": f"{df.index[0]:%Y-%m-%d} → {df.index[-1]:%Y-%m-%d}", "paths": None}
+     if write_report:

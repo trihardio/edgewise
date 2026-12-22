@@ -15,9 +15,11 @@ import { NewsDesk } from './NewsDesk'
 import './news.css'
 import { takeHandoff } from '../lib/handoff'
 
-const GROUPS: { id: NewsGroup; label: string }[] = [
-  { id: 'us', label: 'US stocks' }, { id: 'idx', label: 'IDX stocks' }, { id: 'crypto', label: 'Crypto' },
-  { id: 'macro', label: 'Forex & commodities' },
+const GROUPS: { id: NewsGroup; label: string; plain: string }[] = [
+  { id: 'us', label: 'US stocks', plain: 'American company news. The large story on top is the one to read first.' },
+  { id: 'idx', label: 'IDX stocks', plain: 'News from the Indonesian market, mostly in Indonesian.' },
+  { id: 'crypto', label: 'Crypto', plain: 'Coin news. A tag under a headline opens that coin on the chart.' },
+  { id: 'macro', label: 'Forex & commodities', plain: 'Currencies, gold, oil and the central banks that move them.' },
 ]
 type Filter = 'all' | 'important' | 'watchlist'
 
@@ -28,19 +30,20 @@ function useNow(everyMs: number) {
 }
 
 
-function Headline({ it, tz, now, fresh, onPick, picked }: {
-  it: NewsItem; tz: string; now: number; fresh: boolean; onPick?: (id: string) => void; picked?: boolean
+function Headline({ it, tz, now, fresh, onPick, picked, lead }: {
+  it: NewsItem; tz: string; now: number; fresh: boolean; onPick?: (id: string) => void; picked?: boolean; lead?: boolean
 }) {
   return (
-    <li className="nw-item" id={onPick ? `nw-${it.id}` : undefined} data-fresh={fresh || undefined} data-important={it.important || undefined}
+    <li className="nw-item" id={onPick ? `nw-${it.id}` : undefined} data-fresh={fresh || undefined} data-important={it.important || undefined} data-lead={lead || undefined}
       data-other={it.about === false || undefined} aria-current={picked || undefined}>
       <p className="nw-meta">
         {it.published ? <time className="num" dateTime={new Date(it.published * 1000).toISOString()} title={fmtDate(it.published, tz, true)}>{ago(it.published, now)}</time>
           : <span>—</span>}
         <span>{it.source}</span>
         {it.labels.slice(0, 2).map((l) => <span key={l} className="nw-label">{l}</span>)}
+        {lead && it.important && <span className="nw-flag">Important</span>}
         {it.about === false && <span className="nw-other" title="Names neither the ticker nor the company: probably another company">other company?</span>}
-        {it.important && <span className="sr-only">important</span>}
+        {it.important && !lead && <span className="sr-only">important</span>}
         {fresh && <span className="sr-only">new</span>}
         {it.important && <Zap className="nw-imp" size={11} strokeWidth={2} aria-hidden="true" />}
       </p>
@@ -71,7 +74,7 @@ function Headline({ it, tz, now, fresh, onPick, picked }: {
 const keep = (i: NewsItem, filter: Filter) => filter === 'all' || (filter === 'important' ? i.important : i.tags.length > 0)
 
 /** One market's list: its heading carries the count, the age of the last refresh and the sources (the (i)); one scroll area. */
-function Column({ q, label, filter, tz, now }: { q: Query<NewsFeed>; label: string; filter: Filter; tz: string; now: number }) {
+function Column({ q, label, plain, filter, tz, now }: { q: Query<NewsFeed>; label: string; plain: string; filter: Filter; tz: string; now: number }) {
   const data = q.data
   // ids seen before this refresh: anything else that lands is "new" until the next one
   const seen = useRef<Set<string> | null>(null)
@@ -84,11 +87,13 @@ function Column({ q, label, filter, tz, now }: { q: Query<NewsFeed>; label: stri
   }, [data])
 
   const items = (data?.items ?? []).filter((i) => keep(i, filter))
+  // the column leads with its newest important headline; with none, the newest one. The rest stay newest first
+  const lead = items.find((i) => i.important) ?? items[0]
   const down = data?.sources.filter((s) => s.error) ?? []
   const note = data && (
     <>
       <span className="num">{items.length}<span className="nw-age"> · updated {ago(data.fetched_at, now)}</span></span>
-      {down.length > 0 && <span className="nw-down"> · {down.length} not answering</span>}
+      {down.length > 0 && <span className="nw-down">{down.length} down<span className="sr-only">: sources not answering</span></span>}
       <Info label={`${label} sources`}>
         Updated {ago(data.fetched_at, now) === 'now' ? 'just now' : `${ago(data.fetched_at, now)} ago`}.<br />
         {data.sources.map((s) => s.name).join(' · ')}
@@ -97,7 +102,7 @@ function Column({ q, label, filter, tz, now }: { q: Query<NewsFeed>; label: stri
     </>
   )
   return (
-    <Panel title={label} note={note} className="nw-col">
+    <Panel title={label} note={note} className="nw-col" plain={plain}>
       <div className="nw-scroll" aria-live="polite">
         {!data && q.error && (
           <Notice title={`${label} news didn't load`} action={<button type="button" className="btn btn-quiet btn-sm" onClick={q.refresh}>Try again</button>}>
@@ -111,7 +116,7 @@ function Column({ q, label, filter, tz, now }: { q: Query<NewsFeed>; label: stri
         )}
         {items.length > 0 && (
           <ol className="nw-list nw-feed">
-            {items.map((it) => <Headline key={it.id} it={it} tz={tz} now={now} fresh={fresh.has(it.id)} />)}
+            {[lead, ...items.filter((i) => i !== lead)].map((it) => <Headline key={it.id} it={it} tz={tz} now={now} fresh={fresh.has(it.id)} lead={it === lead} />)}
           </ol>
         )}
       </div>
@@ -312,7 +317,7 @@ export default function NewsView({ meta }: { meta: Meta }) {
       <div className="page-body nw-body" data-single={symbol ? true : undefined}>
         {symbol
           ? <Results q={search} symbol={symbol} filter={filter} tz={meta.display_timezone} now={now} onClear={() => { setText(''); setSymbol('') }} hours={hours} setHours={setHours} />
-          : GROUPS.map((g, i) => <Column key={g.id} q={feeds[i]} label={g.label} filter={filter} tz={meta.display_timezone} now={now} />)}
+          : GROUPS.map((g, i) => <Column key={g.id} q={feeds[i]} label={g.label} plain={g.plain} filter={filter} tz={meta.display_timezone} now={now} />)}
       </div>
       {desk && <NewsDesk symbol={symbol} hours={hours} days={range(hours)} onClose={() => setDesk(false)} />}
     </div>

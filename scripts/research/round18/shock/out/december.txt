@@ -1,0 +1,9 @@
+[slot after 0s]
+coins 80 last bar 2026-12-20 23:00:00+00:00 duplicates 0
+dominance 1d at 1 December: -3.1% (percentile 9 since July)
+dominance 7d at 1 December: -8.5% (percentile 15 since July)
+dominance 30d at 1 December: -15.9% (percentile 42 since July)
+dominance 90d at 1 December: -58.4% (percentile 1 since July)
+December 1-20: BTC -22.1%, alts (sum of daily means) -8.9%, days alts beat BTC 10 of 20
+dominance shocks above 2.5 or below -2.5 in December: ['2026-12-03 14:00:00+00:00', '2026-12-03 17:00:00+00:00', '2026-12-05 22:00:00+00:00', '2026-12-09 15:00:00+00:00']
+{'DOM+': [], 'DOM-': ['2026-11-30 03'], 'LIQ': []}

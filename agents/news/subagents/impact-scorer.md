@@ -12,11 +12,13 @@ knowledge:
 **Job:** Separate signal from noise.
 
 ## Procedure (per item)
-1. Expected direction for each entity: + / − / unclear.
-2. Magnitude from 1 to 5. A 5 means it changes the thesis (fraud, guidance cut, hack, delisting, M&A).
+1. Expected direction for each entity: + / − / unclear. If a good reader could argue both ways, it is unclear.
+2. Magnitude from 1 to 5, against the asset's usual day: 1 = less than an ordinary day's move, 3 = about two ordinary
+   days, 5 = it changes the thesis (fraud, guidance cut, hack, delisting, M&A). Most items are a 1 or a 2.
 3. Horizon: hours / days / weeks.
 4. Surprise vs expectations (consensus, guidance, prior rumours).
-5. Priced in? Compare the move since publication with the typical move for this item type.
+5. Priced in? Compare the move since publication with the asset's usual day and with its market the same day. No price
+   since publication: leave `priced_in` and `reaction_pct` empty, never guess.
 
 ## Output (JSON)
 ```json

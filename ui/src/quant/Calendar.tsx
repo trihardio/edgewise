@@ -49,7 +49,7 @@ function Body({ d, tz }: { d: QuantCalendar; tz: string }) {
         <Pick label="Impact" value={level} onChange={(k) => { setLevel(k); saveLevel(k) }} options={LEVELS.map((x) => ({ key: x, label: x }))} />
       </div>
       <div className="q-grid is-side">
-        <Panel title="This week's releases" aside={<span className="q-src">Times in {tzAbbrev(tz)}</span>}
+        <Panel title="This week's releases" plain="Official economic figures due this week. Prices can jump when one is published." aside={<span className="q-src">Times in {tzAbbrev(tz)}</span>}
           info={<Info label="About the calendar">Source: {d.source}. Forecast and previous come from the publisher's weekly export. It carries no actual prints and only the current week, so releases are not scored here after they come out.</Info>}>
           {days.length === 0 ? <p className="q-note">No releases match these filters this week.</p> : (
             <table key={`${cur}|${level}`} className="table q-cal">
@@ -66,7 +66,7 @@ function Body({ d, tz }: { d: QuantCalendar; tz: string }) {
                 </tbody>))}
             </table>)}
         </Panel>
-        <Panel title="Next release" cls="is-side">
+        <Panel title="Next release" plain="The time left until the next figure on the list." cls="is-side">
           {next ? (
             <>
               <p className="q-lead is-stack"><b className="figure num">{until(next.time - now)}</b><span>until <b>{next.title}</b> ({next.currency}), {fmtDate(next.time, tz, true)} {tzAbbrev(tz)}</span></p>

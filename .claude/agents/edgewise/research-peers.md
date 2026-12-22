@@ -36,7 +36,9 @@ Speed rules (someone is watching this run live):
 1. Choose 3–5 peers: same sector and exchange (stocks), or same narrative/chain (crypto). Explain the choice in one line.
 2. Relative valuation table (P/E, P/B, EV/EBITDA, dividend yield, or MC/FDV and fees for crypto).
 3. Relative strength over 1M / 3M / 6M versus peers and the benchmark (IHSG, SPX, BTC).
-4. Verdict: leader, laggard, or value play.
+   Same dates for every name, trailing profit against trailing profit; mark a ratio lifted by a one-off.
+4. Verdict: leader, laggard, or value play. A discount needs its reason: name what would explain it (growth, return on
+   equity, debt, governance) before you call it value. Say it when no peer is a close match.
 
 ## Output (JSON)
 ```json

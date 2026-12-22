@@ -12,7 +12,7 @@ import '../views/quant.css'
 
 const unix = (iso: string) => Date.parse(iso + 'T00:00:00Z') / 1000
 
-export function VixSection({ brief }: { brief: Brief }) {
+export function VixSection({ brief, wide }: { brief: Brief; wide?: boolean }) {
   const v = brief.vix
   if (!v) return null
   const rows: BriefVixRow[] = [...v.by_handle, v.after_spike, v.all]
@@ -20,7 +20,7 @@ export function VixSection({ brief }: { brief: Brief }) {
   const x0 = line[0].pts[0]?.[0] ?? 0, x1 = line[0].pts.at(-1)?.[0] ?? 1
   const day = (t: number) => shortDate(new Date(t * 1000).toISOString().slice(0, 10))
   return (
-    <Section cols={5} title="US volatility (VIX)" aside="known at 16:30" info="The VIX as known at the decision time, and how the IHSG's next session went at each VIX handle. The table uses sessions before this brief only.">
+    <Section cols={wide ? undefined : 5} title="US volatility (VIX)" aside="known at 16:30" info="The VIX as known at the decision time, and how the IHSG's next session went at each VIX handle. The table uses sessions before this brief only.">
       <ul className="rep-tiles bf-mkts" style={{ '--cols': 3 } as CSSProperties}>
         <Tile label="VIX" value={fmtNum(v.close, 2)} note={<span><b className={`num ${dir(v.change_pct)}`}>{pct(v.change_pct)}</b> · <span className="num">{shortDate(v.bar_date)}</span></span>} />
         <Tile label="Handle" value={v.handle} note={v.mood} />

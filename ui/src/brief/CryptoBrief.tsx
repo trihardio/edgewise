@@ -7,11 +7,11 @@ import { useRef, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { api, invalidate, setCached, useQuery, type CryptoBrief, type CryptoBriefAnswer, type CryptoSide, type CryptoVote } from '../api'
 import { Select } from '../components/Select'
-import { Info, Notice, Skeleton, Stat } from '../components/ui'
+import { Info, More, Notice, Skeleton, Stat } from '../components/ui'
 import { VerdictChip } from '../desk/ReportVisuals'
 import { fmtClock, fmtNum, fmtPct, tzAbbrev } from '../lib/format'
 import { CryptoDailyPanel, CryptoForecastPanel } from './CryptoForecast'
-import { Section } from './parts'
+import { Answer, Section } from './parts'
 import { evMove, evShare, keyLabel, netText, sinceText, tally, verdictView, voteView, type VerdictKind, type VoteKind } from './verdicts'
 import './cryptobrief.css'
 
@@ -177,22 +177,22 @@ export function CryptoBriefTab({ tz, stats, controls }: { tz: string; stats: HTM
   } else {
     body = (
       <>
-        <p className="bf-status" role="note">
+        <Answer say={brief.headline || 'Bitcoin and alts, from the checks below.'}
+          sub="This reads the checks so far; it is not a forecast. For what comes next, trust the price ranges more than any direction.">
           <VerdictChip verdict={!brief.live ? 'Daily close' : asOf ? `${fmtClock(tz, asOf)} close` : 'On request'} />
-          <span className="bf-status-note">
+          <span className="bf-say-note">
             {!brief.live ? `Read from daily candles closed up to ${brief.bar} (UTC).`
               : asOf ? 'Uses only 1h candles closed by then. Bull or bear can still change before the daily close.'
                 : "Made on request before briefs were hourly, so today's daily candle had not closed."}
           </span>
           <Method brief={brief} />
-        </p>
-        {brief.errors.length > 0 && (
-          <div className="bf-status cb-errors" data-tone="warn" role="note">
-            <b>Some checks could not run:</b>
-            <ul className="cb-list">{brief.errors.map((e, i) => <li key={i}>{e}</li>)}</ul>
-          </div>
-        )}
-        {brief.headline && <p className="bf-lead">{brief.headline}</p>}
+          {brief.errors.length > 0 && (
+            <>
+              <span className="bf-say-warn">{brief.errors.length === 1 ? '1 check could not run.' : `${brief.errors.length} checks could not run.`}</span>
+              <More label="Which checks"><ul className="cb-list">{brief.errors.map((e, i) => <li key={i}>{e}</li>)}</ul></More>
+            </>
+          )}
+        </Answer>
         <ul className="rep-tiles cb-tiles" aria-label="Verdicts">
           {SIDES.map((s) => <Tile key={s.key} name={s.name} side={brief[s.key]} />)}
         </ul>

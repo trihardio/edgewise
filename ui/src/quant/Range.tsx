@@ -116,7 +116,7 @@ export function RangePanel() {
   const [key, setKey] = useState<AssetKey>(init)
   const q = useQuery(`q:range:${key}`, () => api.quant.range(key), 15 * 60_000)
   return (
-    <Panel title="Tomorrow's range & position size" cls="is-full"
+    <Panel title="Tomorrow's range & position size" plain="How far the price is likely to travel next session, and what that means for trade size." cls="is-full"
       aside={<Pick options={ASSETS} value={key} onChange={(k) => { setKey(k); save(k) }} label="Asset" />}>
       <Ready q={q} h={420} failed="The range forecast did not load">{(r) => {
         const shown = MODELS.filter((m) => r.oos.models[m.key])

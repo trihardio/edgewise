@@ -1,40 +1,77 @@
-/* The hub (HubView.tsx): the map fills the window behind the centred column; the title sits top-left of the column
-   and the tiles along its bottom, as in Rassam's reference. Only the title and the tiles take the pointer, so the
-   map can be dragged everywhere else. */
-.hub { position: relative; height: 100%; overflow: hidden; background: var(--chrome); }
-/* Aurora sits under the map; it reads the cursor from window events, so it never takes the drag. */
-.hub-aurora { position: absolute; inset: 0; pointer-events: none; }
-.hub-canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: none; }
-.hub-canvas:active { cursor: grabbing; }
-.hub-page { position: relative; grid-template-rows: auto minmax(0, 1fr) auto; pointer-events: none; }
-.hub-title { padding-top: 26px; justify-self: start; }
-.hub-title h1 { font-size: 34px; line-height: 1.1; font-weight: 600; letter-spacing: -0.03em; }
-.hub-title p { margin-top: 8px; max-width: 34ch; color: var(--mute); line-height: 1.45; }
+/* Today (HubView.tsx): one lead band, then panels of different weights on a twelve-column grid. */
+.hub { grid-template-rows: minmax(0, 1fr); }
 
-.hub-tiles { pointer-events: auto; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px 14px; padding-bottom: 18px; }
-.hub-tile {
-  display: grid; gap: 2px; align-content: start; min-width: 0; padding-top: 10px; text-align: left;
-  border-top: 1px solid var(--line-strong); color: var(--mute);
-  transition: color var(--fast) var(--ease), border-color var(--fast) var(--ease), transform 120ms var(--ease);
+/* the lead band: the Aurora runs behind it, held to the right and under a dark ground wherever there is text */
+.hub-lead { position: relative; isolation: isolate; overflow: clip; border-radius: var(--radius-lg); background: var(--brand-wash); padding: 28px 36px 24px; display: grid; gap: 18px; justify-items: start; }
+.hub-aurora { position: absolute; inset: 0; z-index: -1; pointer-events: none; mask-image: linear-gradient(100deg, transparent 34%, rgb(0 0 0 / 0.55) 62%, #000 100%); }
+.hub-say h1 { font-size: 32px; line-height: 1.1; font-weight: 600; letter-spacing: -0.03em; }
+.hub-say p { margin-top: 8px; max-width: 74ch; font-size: var(--text-lg); line-height: 1.5; color: var(--text-2); text-wrap: pretty; }
+.hub-ask { display: flex; align-items: center; width: min(620px, 100%); height: 50px; padding: 0 7px 0 20px; border-radius: 999px; background: var(--chrome); transition: box-shadow var(--fast) var(--ease); }
+.hub-ask:focus-within { box-shadow: 0 0 0 2px var(--brand); }
+.hub-ask input { flex: 1; min-width: 0; height: 100%; border: 0; background: none; font-size: 15px; }
+.hub-ask input:focus-visible { outline: none; }
+.hub-ask input::placeholder { color: var(--mute); opacity: 1; }
+.hub-ask button { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--brand); color: var(--on-brand); transition: background var(--fast) var(--ease), color var(--fast) var(--ease), transform 120ms var(--ease); }
+.hub-ask button:disabled { background: var(--active); color: var(--mute); cursor: default; }
+.hub-ask button:active:not(:disabled) { transform: var(--press); }
+.hub-asks { display: flex; flex-wrap: wrap; gap: 8px; margin-top: -8px; }
+.hub-asks button { padding: 6px 13px; border-radius: 999px; background: color-mix(in srgb, var(--chrome) 72%, transparent); color: var(--text-2); font-size: var(--text-sm); transition: background var(--fast) var(--ease), color var(--fast) var(--ease); }
+.hub-asks button:hover { background: var(--chrome); color: var(--text-1); }
+
+.hub-start { display: flex; align-items: center; gap: var(--s4); padding: 10px 12px 10px 20px; border-radius: var(--radius-panel); background: var(--bg); }
+.hub-start > b { flex: none; font-weight: 600; }
+.hub-start ol { flex: 1; list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s2); }
+.hub-start li button { width: 100%; display: flex; align-items: center; gap: 12px; padding: 8px 10px; border-radius: 10px; text-align: left; transition: background var(--fast) var(--ease); }
+.hub-start li button:hover { background: var(--hover); }
+.hub-start i { display: grid; place-items: center; flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--brand-wash); color: var(--brand); font-style: normal; font-weight: 600; font-size: var(--text-sm); }
+.hub-start span { display: grid; min-width: 0; }
+.hub-start span b { font-weight: 550; }
+.hub-start small { color: var(--mute); font-size: var(--text-xs); }
+
+.hub-grid { display: grid; gap: var(--s4); grid-template-columns: repeat(12, minmax(0, 1fr)); }
+.hub-grid > .panel { display: flex; flex-direction: column; }
+.hub-setups { grid-column: span 5; grid-row: span 2; }
+.hub-next { grid-column: span 4; }
+.hub-price { grid-column: 6 / span 4; }
+.hub-ahead { grid-column: 10 / span 3; grid-row: 1; }
+.hub-paper { grid-column: 10 / span 3; grid-row: 2; }
+.hub-map { grid-column: span 7; }
+.hub-news { grid-column: span 5; }
+.hub-open { display: inline-flex; align-items: center; gap: 4px; color: var(--mute); font-size: var(--text-sm); border-radius: 6px; transition: color var(--fast) var(--ease); }
+.hub-open:hover { color: var(--text-1); }
+.hub-open svg { transition: transform var(--fast) var(--ease); }
+.hub-open:hover svg { transform: translateX(2px); }
+
+/* rows: a name with a quiet line under it, and what matters about it at the right */
+.hub-list { list-style: none; padding: 0 8px 8px; }
+.hub-list li > button, .hub-list.is-plain li { display: flex; align-items: center; gap: 12px; width: 100%; padding: 9px 8px; border-radius: 10px; text-align: left; }
+.hub-list li > button { transition: background var(--fast) var(--ease); }
+.hub-list li > button:hover { background: var(--hover); }
+.hub-list span { display: grid; gap: 1px; min-width: 0; }
+.hub-list b { font-weight: 550; overflow: hidden; text-overflow: ellipsis; }
+.hub-list small { color: var(--mute); font-size: var(--text-xs); }
+.hub-list .hub-end { margin-left: auto; text-align: right; flex: none; color: var(--mute); }
+.hub-list .hub-head { font-weight: 500; line-height: 1.4; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.hub-grade { display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: 9px; background: var(--active); color: var(--text-1); font-style: normal; font-weight: 650; }
+.hub-grade[data-grade='A'], .hub-grade[data-grade='B'] { background: var(--up); color: var(--bg); }
+.hub-foot { margin-top: auto; padding: 4px var(--s4) var(--s4); color: var(--mute); font-size: var(--text-sm); }
+.hub-wait { display: grid; gap: 8px; padding: 6px var(--s4) var(--s4); }
+
+.hub-odds { display: grid; gap: 12px; padding: 4px var(--s4) var(--s4); }
+.hub-odds p { display: flex; align-items: baseline; gap: 10px; color: var(--text-2); }
+.hub-odds p b { font-size: 40px; line-height: 1; font-weight: 550; letter-spacing: -0.03em; color: var(--text-1); }
+.hub-odds small { color: var(--mute); font-size: var(--text-xs); }
+.hub-meter { display: flex; gap: 3px; height: 8px; }
+.hub-meter i { border-radius: 4px; background: var(--up); }
+.hub-meter i + i { flex: 1; background: var(--down); }
+.hub-quote { position: relative; flex: 1; display: flex; flex-wrap: wrap; align-items: baseline; align-content: start; gap: 4px 12px; min-height: 124px; padding: 2px var(--s4) 64px; text-align: left; border-radius: 0 0 var(--radius-panel) var(--radius-panel); overflow: hidden; }
+.hub-quote > b { font-size: 32px; line-height: 1.1; font-weight: 550; letter-spacing: -0.03em; }
+.hub-spark { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 62px; }
+.markets-map { display: block; width: 100%; flex: 1; min-height: 250px; max-height: 340px; cursor: grab; touch-action: none; }
+.markets-map:active { cursor: grabbing; }
+
+@media (max-width: 1300px) {
+  .hub-setups { grid-column: span 7; } .hub-next { grid-column: 8 / span 5; } .hub-price { grid-column: 8 / span 5; }
+  .hub-ahead { grid-column: span 5; grid-row: auto; } .hub-paper { grid-column: span 7; grid-row: auto; } .hub-map, .hub-news { grid-column: span 6; }
+  .hub-start ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-.hub-tile:active { transform: var(--press-lg); }
-.hub-tile > span { font-size: var(--text-sm); }
-.hub-tile > b { font-weight: 400; font-size: 22px; line-height: 1.15; letter-spacing: -0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.hub-tile > small { height: 2.7em; overflow: hidden; font-size: var(--text-xs); line-height: 1.35; color: var(--faint); }
-.hub-tile[aria-current='true'] { color: var(--text-1); border-top-color: var(--text-1); }
-.hub-tile[aria-current='true'] > small { color: var(--mute); }
-.hub-tile:focus-visible { outline-offset: 4px; }
-.hub-viz { display: block; width: 100%; height: 26px; margin-top: 6px; opacity: 0.75; }
-.hub-viz rect { fill: currentColor; opacity: 0.7; }
-.hub-viz .hub-up { fill: var(--up); }
-.hub-viz .hub-dn { fill: var(--down); }
-
-/* a tile whose figure has not come back yet: grey blocks where the number, the line and the picture will be, so it
-   reads as waiting and not as an answer. When the data lands the figure fades in. */
-.hub-tile[data-busy] > b { width: 4.6ch; height: 0.7em; margin-block: 0.22em; border-radius: 2px; background: var(--active); color: transparent; user-select: none; animation: pulse 1.4s ease-in-out infinite; }
-.hub-tile[data-busy] > small { animation: pulse 1.4s ease-in-out infinite; }
-.hub-tile[data-busy] .hub-viz { border-radius: 2px; background: var(--hover); opacity: 0.6; animation: pulse 1.4s ease-in-out infinite; }
-.hub-tile:not([data-busy]) > b, .hub-tile:not([data-busy]) > small, .hub-tile:not([data-busy]) .hub-viz { animation: fade-in var(--dur-pane) var(--ease); }
-
-@media (min-width: 1600px) { .hub-tiles { grid-template-columns: repeat(12, minmax(0, 1fr)); } } /* twelve screens (NAV): one row where each tile keeps about 115px, else two rows of six. Eleven columns left Atlas alone on a second row */
-@media (max-width: 1420px) { .hub-title h1 { font-size: 28px; } }

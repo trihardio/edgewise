@@ -9,7 +9,7 @@ import '../tester/tester.css' // .ts-grade, the Tester's grade box
 import { fmtNum, fmtPrice } from '../lib/format'
 import { BriefChart } from './BriefChart'
 import { dir, KIND_LABEL, pct, rate, scrollToStock, TIER_LABEL } from './fmt'
-import { Chip, flowTone, Lead, Section, Tile } from './parts'
+import { Chip, flowTone, Lead, Row, Section, Tile } from './parts'
 
 /** The out-of-sample record of the strategy behind a pick: the evidence its grade stands on. */
 function Evidence({ s }: { s: BriefPickStrategy }) {
@@ -174,6 +174,23 @@ export function PickCard({ p, stock }: { p: BriefPick; stock?: BriefStock }) {
   )
 }
 
+/** A pick as one line: what it is, whether the entry is on, and the plan's three prices. The full card opens under it. */
+function PickRow({ p, stock }: { p: BriefPick; stock?: BriefStock }) {
+  const pl = p.plan
+  return (
+    <Row label={`${p.ticker} pick`} head={<>
+      <span className="bf-row-id"><b>{p.ticker}</b><span className="mute bf-ellipsis">{p.name}</span></span>
+      <span>{p.fired == null ? null : <Chip tone={p.fired ? 'up' : 'warn'}>{p.fired ? 'Entry on' : `Setting up ${p.met}/${p.total}`}</Chip>}</span>
+      <span className="mute">{p.strategy ? `Grade ${p.strategy.grade ?? 'none'}` : 'No strategy'}</span>
+      <span className="num"><small>Stop</small> {fmtPrice(p.symbol, pl.stop)}</span>
+      <span className="num"><small>Target</small> {fmtPrice(p.symbol, pl.target)}</span>
+      <span className={p.risk_ok ? 'mute' : 'dn'}>{p.risk_ok ? 'Risk checks pass' : 'A risk check fails'}</span>
+    </>}>
+      <PickCard p={p} stock={stock} />
+    </Row>
+  )
+}
+
 /** What one strategy's scan found this session: its setups, or the entry rule the fewest stocks met. */
 function quiet(t: BriefStrategyRow['today']) {
   if (!t || !t.scanned) return <span className="mute">—</span>
@@ -217,7 +234,7 @@ export function PicksSection({ brief }: { brief: Brief }) {
   const rules = brief.pick_rules
   const fromScreener = rules?.source === 'screener'
   return (
-    <Section title="Picks" aside={fromScreener ? 'from the Screener · paper only' : rules ? `grade ${rules.min_grade} or better · paper only` : 'a ranked watchlist, not advice'}
+    <Section title="Picks" plain="Stocks close to matching a tested rule. Press one to see its chart and plan. It is a watchlist, not advice." aside={fromScreener ? 'from the Screener · paper only' : rules ? `grade ${rules.min_grade} or better · paper only` : 'a ranked watchlist, not advice'}
       info={fromScreener ? 'The same scan as the Screener: stocks meeting at least 70% of a live strategy\'s conditions, each stock\'s best setup. Only setups with the entry on count in the forward test.' : rules ? `Picks come only from strategies graded ${rules.min_grade} or better. A ranked watchlist, paper only; often none.` : undefined} bare>
       {rules ? <Lead className="bf-picknote selectable" text={rules.note} label="Why picks are chosen this way" />
         : <p className="bf-picknote selectable" role="note">This brief was saved before picks came from graded strategies. Rebuild it to apply the new rule.</p>}
@@ -229,7 +246,7 @@ export function PicksSection({ brief }: { brief: Brief }) {
               <h3>{KIND_LABEL[kind]} <span className="mute num">{list.length}{rules && !fromScreener ? ` of ${rules.max[kind]} max` : ''}</span></h3>
               {list.length ? null : <span className="mute">None today <Info label="Why none">{fromScreener ? `The Screener found no ${KIND_LABEL[kind].toLowerCase()} setup on these bars.` : `No ${KIND_LABEL[kind].toLowerCase()} setup from a qualifying strategy fired on this close.`}</Info></span>}
             </div>
-            {list.length ? <div className={fromScreener ? 'bf-pickgrid' : 'bf-picks'}>{list.map((p) => <PickCard key={p.symbol} p={p} stock={brief.stocks.find((s) => s.ticker === p.ticker)} />)}</div> : null}
+            {list.length ? <div className="bf-rows">{list.map((p) => <PickRow key={p.symbol} p={p} stock={brief.stocks.find((s) => s.ticker === p.ticker)} />)}</div> : null}
           </div>
         )
       })}

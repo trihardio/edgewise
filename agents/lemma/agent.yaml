@@ -1,5 +1,5 @@
 # ─────────────────────────────────────────────────────────────
-# THEO, the Lemma agent (asked by Rassam 2026-12-16, D-202): the chat button at the bottom right of every screen.
+# THEO, the Lemma agent (asked by Rassam 2026-12-16, D-202): the Ask Theo button in the top bar of every screen.
 # Anyone can ask it anything about markets ("will the dollar strengthen or weaken next year?"). It reads the app's own
 # measured data first (Quant, World week, Brief, Screener) through `python -m edgewise app PATH`, then dated web sources,
 # and answers in plain words with charts. Runs on Rassam's Claude subscription, one run per question. Advice only:

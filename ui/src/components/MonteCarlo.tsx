@@ -5,7 +5,7 @@
 import { useLayoutEffect, useMemo, useRef, useState, type PointerEvent, type ReactNode } from 'react'
 import { api, useQuery, type Backtest, type McModel, type McOpts, type MonteCarlo as MC, type Trade } from '../api'
 import { fmtDate, fmtNum, fmtPct, fmtSigned } from '../lib/format'
-import { Info, More, Notice, Seal, Segmented, Skeleton } from './ui'
+import { Info, More, Notice, Seal, Segmented, Skeleton, Term } from './ui'
 
 type Data = Required<MC>
 const SCOPES = ['Out-of-sample', 'All trades'] as const
@@ -384,6 +384,7 @@ export function MonteCarlo({ bt, tz, load }: { bt: McSubject; tz: string; load?:
   const hint = mc && mc.filter_available === false ? mc.filter_note ?? undefined : undefined
   return (
     <div className="mc">
+      <p className="plain mc-plain"><Term k="montecarlo">Monte Carlo</Term> shuffles the trades many times, to show how differently the same results could have gone.</p>
       <div className="mc-bar-top">
         <div className="mc-ctl">
           <Segmented options={SCOPES} value={scope} onChange={setScope} label="Trades to reshuffle" />

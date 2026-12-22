@@ -1,22 +1,23 @@
-// The report window for one bot run. It opens when the run starts (the team at work), then fills in with the answer:
-// verdict and headline, stat tiles, the price chart with levels, comparisons, scores, checks, then the written answer.
+// One bot run as a conversation (RunView): the question, what the bot is doing now, then the answer: verdict and headline,
+// the figures, the price chart, the case for and against, then the rest folded by section. The Desk shows it in its main
+// panel and the report window (Report) shows the same thing larger; the window opens when a run starts and fills in.
 import { Check, Copy, X } from 'lucide-react'
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import type { Bot } from '../api'
-import { DeskMarkdown } from '../components/DeskMarkdown'
-import { Activity, StepList } from './Activity'
+import { DeskMarkdown, FoldedMarkdown } from '../components/DeskMarkdown'
+import { Activity, Behind } from './Activity'
 import { ResearchPackView } from '../research/ResearchPack'
-import { parseAnswer } from './answer'
+import { parseAnswer, sayVerdict } from './answer'
 import { BarChart, CaseCard, Checklist, GradeCard, LevelsChart, MetricTiles, ScoreCard, Timeline, ValuationChart, VerdictChip } from './ReportVisuals'
 import { fmtDuration, useElapsed, type Run } from './runs'
-import { Sprite } from './Sprite'
+import { Face } from './Sprite'
 import './report.css'
 
 function Elapsed({ since }: { since: number }) {
   return <span className="num">{useElapsed(since)}</span>
 }
 
-function CopyButton({ text }: { text: string }) {
+export function CopyButton({ text }: { text: string }) {
   const [copied, setCopied] = useState(false)
   useEffect(() => {
     if (!copied) return
@@ -31,105 +32,106 @@ function CopyButton({ text }: { text: string }) {
   )
 }
 
-/** A finished run's answer: verdict and headline (unless the caller draws them), the research pack, tiles, charts and
- * checklist from the ```edgewise block, then the written answer as Markdown. The Desk report and the Strategy Tester
- * both draw answers with this, so a bot's answer reads the same everywhere. */
+/** Detail under the answer, closed until asked for; `gist` says what is inside. */
+function Fold({ title, gist, children }: { title: string; gist?: ReactNode; children: ReactNode }) {
+  return <details className="ans-fold"><summary><b>{title}</b>{gist && <span>{gist}</span>}</summary><div className="rep-grid">{children}</div></details>
+}
+
+/** A finished run's answer: verdict and headline (unless the caller draws them), tiles, the research pack, the chart and
+ * both cases from the ```edgewise block, then comparisons, scores, dates and the written answer in folds. The Desk, Theo
+ * and the Strategy Tester all draw answers with this, so a bot's answer reads the same everywhere. */
 /** `pack: false` leaves the research pack out where the page already shows it (Brief → Stock analysis → Technical).
  * `fold` closes the written answer under its graphics (Brief → Stock analysis: "way too much text", 2026-12-04). */
 export function AnswerView({ run, lead = true, pack = true, fold = false }: { run: Run; lead?: boolean; pack?: boolean; fold?: boolean }) {
   const parsed = useMemo(() => (run.result ? parseAnswer(run.result) : null), [run.result])
   if (!parsed) return null
   const r = parsed.report
-  const text = parsed.body ? <DeskMarkdown source={parsed.body} /> : <p className="mute">The bot returned an empty answer.</p>
-  // the research pack (numbers from code) leads a Research Analyst answer; older answers only named the chart symbol
+  const empty = <p className="mute">The bot returned an empty answer.</p>
+  // the research pack (numbers from code) goes with a Research Analyst answer; older answers only named the chart symbol
   const packSymbol = r?.research?.symbol ?? (run.bot === 'research' ? r?.chart?.symbol : undefined)
+  const passed = r?.checks.filter((c) => c.pass).length ?? 0
   return (
-    <>
+    <div className="ans">
       {lead && (r?.verdict || r?.headline) && (
         <section className="rep-lead">
-          {r?.verdict && <VerdictChip verdict={r.verdict} tone={r.tone} />}
+          {r?.verdict && <VerdictChip verdict={sayVerdict(r.verdict)} tone={r.tone} />}
           {r?.headline && <p className="rep-headline selectable">{r.headline}</p>}
         </section>
       )}
-      {pack && packSymbol && <ResearchPackView symbol={packSymbol} />}
       {r && r.metrics.length > 0 && <MetricTiles metrics={r.metrics} />}
+      {pack && packSymbol && <ResearchPackView symbol={packSymbol} />}
       {r?.chart && <LevelsChart symbol={r.chart.symbol} tf={r.chart.tf} levels={r.chart.levels} />}
       {r?.cases && <CaseCard cases={r.cases} />}
       {r?.valuation && <ValuationChart v={r.valuation} />}
-      {r && (r.grades || r.bars.length > 0 || r.scores || r.checks.length > 0 || r.timeline) && (
-        <div className="rep-grid">
-          {r.grades && <GradeCard grades={r.grades} />}
-          {r.bars.map((b, i) => <BarChart key={i} bars={b} />)}
-          {r.scores && <ScoreCard scores={r.scores} />}
-          {r.checks.length > 0 && <Checklist checks={r.checks} />}
-          {r.timeline && <Timeline items={r.timeline} />}
+      {r && (r.bars.length > 0 || r.grades || r.scores || r.checks.length > 0 || r.timeline) && (
+        <div className="ans-folds">
+          {r.bars.length > 0 && <Fold title="Comparisons" gist={r.bars.map((b) => b.title).join(', ')}>{r.bars.map((b, i) => <BarChart key={i} bars={b} />)}</Fold>}
+          {r.grades && <Fold title="Part by part" gist={r.grades.map((g) => g.label).join(', ')}><GradeCard grades={r.grades} /></Fold>}
+          {(r.scores || r.checks.length > 0) && (
+            <Fold title={r.scores ? 'Score and checks' : 'Checks'} gist={r.checks.length > 0 ? `${passed} of ${r.checks.length} passed` : r.scores?.title}>
+              {r.scores && <ScoreCard scores={r.scores} />}
+              {r.checks.length > 0 && <Checklist checks={r.checks} />}
+            </Fold>
+          )}
+          {r.timeline && <Fold title="Dates to know" gist={`${r.timeline.length} date${r.timeline.length === 1 ? '' : 's'}`}><Timeline items={r.timeline} /></Fold>}
         </div>
       )}
       {parsed.problem && <p className="rep-problem mute" role="note">{parsed.problem} The written answer is below.</p>}
-      {!r && !parsed.problem && <p className="rep-problem mute" role="note">This answer came without chart data, so only the written answer is shown.</p>}
+      {!r && !parsed.problem && <p className="rep-problem mute" role="note">This answer came without figures, so only the written answer is shown.</p>}
       {fold ? (
         <details className="rep-card sa-more">
           <summary>Written answer <span className="mute num">{parsed.body.split(/\s+/).filter(Boolean).length} words</span></summary>
-          <section className="rep-text" aria-label="Written answer">{text}</section>
+          <section className="rep-text" aria-label="Written answer">{parsed.body ? <DeskMarkdown source={parsed.body} /> : empty}</section>
         </details>
       ) : (
         <section className="rep-text" aria-label="Written answer">
-          <h3 className="label">Written answer</h3>
-          {text}
+          {parsed.body ? <FoldedMarkdown source={parsed.body} open={!r} /> : empty}
         </section>
       )}
+    </div>
+  )
+}
+
+/** One line on where a run stands, for the head of the conversation and of the report window. */
+export function RunState({ run }: { run: Run }) {
+  if (run.status === 'running') return <>Working for <Elapsed since={run.started} /></>
+  if (run.status === 'done') return <>Answered in <span className="num">{fmtDuration(run.duration ?? 0)}</span></>
+  return <>{(run.error ?? '').startsWith('You stopped') ? 'You stopped it' : 'No answer: the run failed'}</>
+}
+
+/** The question, then the work while it runs, then the answer (or what went wrong), and how it got there in a fold. */
+export function RunView({ run, bot, avatar }: { run: Run; bot?: Bot; avatar?: string }) {
+  return (
+    <>
+      <p className="run-q selectable"><span className="sr-only">Your question: </span>{run.task}</p>
+      {run.status === 'running' && <Activity run={run} bot={bot} avatar={avatar} />}
+      {run.status === 'error' && (
+        <div className="desk-error" role="alert">
+          <p className="selectable">{run.error}</p>
+          {run.hint && <p className="mute">{run.hint}</p>}
+        </div>
+      )}
+      {run.status === 'done' && <div className="arrive-fade"><AnswerView run={run} /></div>}
+      {run.status !== 'running' && run.steps.length > 0 && <Behind run={run} bot={bot} />}
     </>
   )
 }
 
 export function Report({ run, bot, avatar, onClose }: { run: Run; bot?: Bot; avatar?: string; onClose: () => void }) {
-  const parsed = useMemo(() => (run.result ? parseAnswer(run.result) : null), [run.result])
-  const r = parsed?.report
-
   return (
     <div className="rep-box">
       <header className="rep-head">
-        <span className="rep-face"><Sprite id={run.bot} scale={1} avatar={avatar} /></span>
+        <Face id={run.bot} avatar={avatar} />
         <div className="rep-who">
           <h2>{run.botName}</h2>
-          <p className="mute">
-            {run.status === 'running' ? <>Working for <Elapsed since={run.started} /></>
-              : run.status === 'done' ? <>Answered in <span className="num">{fmtDuration(run.duration ?? 0)}</span></>
-              : 'Run failed'}
-          </p>
+          <p className="mute"><RunState run={run} /></p>
         </div>
         {run.status === 'done' && run.result && <CopyButton text={run.result} />}
         <button type="button" className="tb-btn tb-icon" aria-label="Close report" onClick={onClose}><X size={18} strokeWidth={1.6} aria-hidden="true" /></button>
       </header>
-
-      <div className="rep-scroll" aria-live="polite" aria-busy={run.status === 'running'}>
-        <section className="rep-lead">
-          <p className="rep-task selectable"><span className="label">Task</span>{run.task}</p>
-          {r?.verdict && <VerdictChip verdict={r.verdict} tone={r.tone} />}
-          {r?.headline && <p className="rep-headline selectable">{r.headline}</p>}
-        </section>
-
-        {run.status === 'running' && (
-          <div className="rep-wait">
-            <Activity run={run} bot={bot} avatar={avatar} />
-            <p className="mute">You can close this window. The run keeps going and the report fills in here when the answer lands.</p>
-          </div>
-        )}
-
-        {run.status === 'error' && (
-          <div className="desk-error" role="alert">
-            <p className="selectable">{run.error}</p>
-            <p className="mute">{run.hint}</p>
-            {run.steps.length > 0 && <details className="rep-steps more"><summary>What the bot did before it stopped · {run.steps.length} steps</summary><StepList steps={run.steps} /></details>}
-          </div>
-        )}
-
-        {run.status === 'done' && parsed && (
-          <div className="rep-done arrive-fade">
-            <AnswerView run={run} lead={false} />
-            {run.steps.length > 0 && <details className="rep-steps more"><summary>What the bot did · {run.steps.length} step{run.steps.length === 1 ? '' : 's'}</summary><StepList steps={run.steps} /></details>}
-          </div>
-        )}
+      <div className="rep-scroll" aria-busy={run.status === 'running'}>
+        <RunView run={run} bot={bot} avatar={avatar} />
+        {run.status === 'running' && <p className="mute rep-close">You can close this window. The bot keeps working and its answer waits on the Desk.</p>}
       </div>
     </div>
   )

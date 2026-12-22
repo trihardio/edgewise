@@ -1,0 +1,13 @@
+[slot after 210s]
+v10 top tenth against same-year draws (real, mean of draws, p): design (np.float64(1.09), 0.28, 0.0016) 2020-26 (np.float64(1.37), 0.69, 0.0502)
+alt top tenth against same-year draws (real, mean of draws, p): design (np.float64(0.66), 0.31, 0.1144) 2020-26 (np.float64(2.22), 0.76, 0.001)
+calm top tenth against same-year draws (real, mean of draws, p): design (np.float64(1.19), 0.49, 0.016) 2020-26 (np.float64(0.26), 0.58, 0.5294)
+v10 69 alt 53 same stock and day 38 | names 51 42 | still open 0 0
+v10 by year {2020: [1.0, 4.3], 2021: [23.0, 0.8], 2022: [13.0, 0.7], 2023: [2.0, 1.6], 2024: [8.0, 1.5], 2025: [16.0, 3.4], 2026: [6.0, -1.1]} {2020: (1.0, 4.3), 2021: (23.0, 0.8), 2022: (13.0, 0.7), 2023: (2.0, 1.6), 2024: (8.0, 1.5), 2025: (16.0, 3.4), 2026: (6.0, -1.1)}
+alt by year {2020: [1.0, 3.4], 2021: [16.0, 1.5], 2022: [13.0, 1.9], 2023: [2.0, 1.6], 2024: [6.0, 1.7], 2025: [13.0, 4.3], 2026: [2.0, -1.4]} {2020: (1.0, 3.4), 2021: (16.0, 1.5), 2022: (13.0, 1.9), 2023: (2.0, 1.6), 2024: (6.0, 1.7), 2025: (13.0, 4.3), 2026: (2.0, -1.4)}
+v10 account, top tenth only design {'cagr': 4.62, 'sh': 0.99, 'dd': -9.48, 'mr': 1.02, 'n_yr': 4.54, 'expo': 5.62}
+v10 account, top tenth only 2020-26 {'cagr': 13.17, 'sh': 1.3, 'dd': -20.53, 'mr': 1.34, 'n_yr': 10.16, 'expo': 9.78}
+alt account, top tenth only design {'cagr': 2.23, 'sh': 0.52, 'dd': -14.34, 'mr': 0.64, 'n_yr': 3.74, 'expo': 5.77}
+alt account, top tenth only 2020-26 {'cagr': 16.66, 'sh': 1.46, 'dd': -20.95, 'mr': 2.19, 'n_yr': 7.83, 'expo': 11.38}
+v10 official from 2022-12: all 193 0.72 | top tenth 32 2.08 win 46.9 without best 5 0.37 | rest 0.45
+alt official from 2022-12: all 143 0.57 | top tenth 24 2.66 win 50.0 without best 5 0.35 | rest 0.14

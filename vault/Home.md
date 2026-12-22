@@ -15,7 +15,8 @@ Claude reads it before planning and writes back what it learns.
 - [[Dev Mode]]: how ideas, Claude and the app connect · [[Dev Board]] · [[Ideas|Ideas inbox]]
 - [[Roadmap]] · [[Decision Log]] · [[Prompt Library]] · [[Trigger Words]] · [[Handoff]] · [[Start Here]]
 - **App downloads (D-203):** Mac and Windows zips on GitHub Releases (workflow `Desktop downloads`), set up on first launch. Details: `desktop/README.md`
-- **Theo, the Lemma agent (D-202):** the chat button at the bottom right of every screen. It answers any market question from the app's data (`python -m edgewise app PATH`) and the web, with charts, on the Claude subscription. Bot: `agents/lemma/`
+- **The app's look and words (D-216):** `ui/DESIGN.md` holds the rules every screen follows; the app explains itself (Explain mode)
+- **Theo, the Lemma agent (D-202):** the Ask Theo button in the top bar of every screen. It answers any market question from the app's data (`python -m edgewise app PATH`) and the web, with charts, on the Claude subscription. Bot: `agents/lemma/`
 
 ## Knowledge
 - **Strategy frameworks:** [[ICT]] · [[SMC]] · [[Orderflow]] · [[Other Frameworks]] · [[Indicators|Indicator library]] · [[EMA 200 Rejection]] (draft, context only)
@@ -32,6 +33,7 @@ Claude reads it before planning and writes back what it learns.
 - **Rounds 14 and 14.5 (2026-12-13, D-190):** [[2026-12-13 Strategies rounds 14 and 14.5]] (IDX daily rules trade only in the bull regime; no crypto swing longs in a fast BTC bear; V36 option condor and IDX Recovery Leaders on paper).
 - **Round 15 (2026-12-13, D-195, D-196):** [[2026-12-13 Strategies round 15]] (no crypto low-timeframe rule passes: real signals sit below costs; the delisting short enters at its tested time; Claude's own [[Crypto Forced-Flow Book]]).
 - **LIT AMD inducement (2026-12-13, D-197, D-198):** [[LIT AMD Inducement]] · [[2026-12-13 LIT AMD research]] · [[2026-12-13 LIT AMD Inducement NQ FX crypto 1m]] (restnnn's TikTok model on NQ, forex and crypto 1m: nothing passes; the NQ stack runs on paper as an unpassed test, judged each evening from LSE Data).
+- **Round 18 (2026-12-22, D-215):** [[2026-12-22 Strategies round 18]] (nothing new passes; backtest and grade bugs fixed, IDX grades rerun; sudden events measured on the Flow Book)
 - **Round 17 (2026-12-22, D-208):** [[2026-12-22 Strategies round 17]] ([[Crypto Flow Book]] passes its unseen read and goes on paper; the listing short holds untuned; the IDX Leaders Book and intraday crypto fail; what a win rate above 65% costs; hedged pairs)
 - **Round 16 (2026-12-22, D-206, D-207):** [[2026-12-22 Strategies round 16]] (IDX red was the near-miss route, now off; no new rule passes in NQ, crypto or IDX; five passes at a 5% bar; every-coin panel; crypto pass run unfinished) · [[IDX research ledger]]
 - **Round 12 (2026-12-10, D-182 to D-185):** [[2026-12-10 Forward bot early exits]] (no rule passed; one runs on paper) · [[2026-12-10 IDX strategies round 12]] (meta-labeling, exits, new families: none passed; tick slippage) · [[2026-12-10 Crypto strategies round 12]] (the paper profit was one crash week) · [[2026-12-10 Brief models round 12]] (conformal bands live, challengers in shadow)

@@ -40,7 +40,7 @@ world-week report text, and last week's thesis note when it exists.
 ## Procedure
 1. **Opposite reading of each theme.** What does the other side see in the same data? Which fact in the week fits the
    opposite story, and which cross-market pairing in the report has an "after" line that says the week after was
-   ordinary?
+   ordinary? Did the theme state its rival reading fairly, or as a straw man?
 2. **Attack each view.** For every market where the strategist gave a direction: the base rate of the commoner side against the
    view (from the report), the model's record for that market, whether the view needs a driver that is one signal counted
    twice (rates, the dollar and risk appetite move together), and the nearest event that would break it. For a view with high conviction, build
@@ -53,8 +53,9 @@ world-week report text, and last week's thesis note when it exists.
    score is worded as "will", "should" or "is likely to", or used as the reason for a view, in `leans_as_forecast`. The
    leans have no measured edge for 17 of 19 markets ([[2026-12-08 Weekly direction model]]): a view that rests on a lean
    alone is a coin flip with a label.
-5. **Audit the calls to score.** Each must be checkable on the next Friday close with a level or a date. List vague or
-   unfalsifiable ones in `weak_calls`.
+5. **Audit the calls to score.** Each must be checkable on the next Friday close with a level or a date. List in
+   `weak_calls` the vague ones, those with no base rate, those the market had already half won when they were written,
+   and sets that all hang on one event.
 6. **Audit last week's scoring.** Was any call scored in its own favour (reworded, a moved level, a skipped wrong call)?
 7. **Overclaiming.** Any promise of accuracy, certainty, a return or an order. Any use of a gauge, a sentiment percentile or a
    curve reading as a prediction. List them in `overclaims`.

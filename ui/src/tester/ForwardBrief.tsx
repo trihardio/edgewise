@@ -1,5 +1,5 @@
 // The Forward test tab: the paper account's day or week (src/edgewise/forwardtest/brief.py; plain rules, no AI). Results
-// and charts first, then what needs a decision, each strategy, every open position and every closed trade. A strategy
+// and charts first, then what needs a decision, every closed trade, every open position and each strategy. A strategy
 // that keeps losing gets the two ways to improve it: Tune (free) and the Strategy Lab.
 import { Check, RefreshCw, Sparkles, SlidersHorizontal, X } from 'lucide-react'
 import { useRef, useState, type ReactNode } from 'react'
@@ -8,7 +8,7 @@ import {
   type Bot, type ForwardBrief as Brief, type ForwardClosed, type ForwardOpen, type ForwardPeriod, type ForwardStrategy, type ForwardUnfilled, type Strategy,
 } from '../api'
 import { Select } from '../components/Select'
-import { Collapse, Info, More, Notice, Segmented, Skeleton } from '../components/ui'
+import { Collapse, Info, More, Notice, Segmented, Skeleton, Term } from '../components/ui'
 import { startRun } from '../desk/runs'
 import { fmtDate, fmtNum, fmtPrice, fmtR, marketOf, PAPER_REASON, tickerOf, tone } from '../lib/format'
 import { setState } from '../lib/store'
@@ -257,7 +257,7 @@ function StrategyRow({ s, children }: { s: ForwardStrategy; children?: ReactNode
     <li className="fw-strat">
       <header>
         <b>{s.name}</b>
-        <span className="mute">{MARKET[s.market] ?? s.market} · {s.tf}{s.order === 'limit' ? ' · limit entries' : s.order === 'near_miss' ? ' · near-miss entries, untested' : ''}{s.retired ? ' · retired' : ''}</span>
+        <span className="mute ts-facts"><span>{MARKET[s.market] ?? s.market}</span><span>{s.tf}</span>{s.order === 'limit' && <span>limit entries</span>}{s.order === 'near_miss' && <span>near-miss entries, untested</span>}{s.retired && <span>retired</span>}</span>
         <span className="fw-tag" data-tone={bad ? 'bad' : s.verdict === 'passed' ? 'good' : undefined}>{VERDICT[s.verdict]}</span>
       </header>
       <dl className="ts-kv num">
@@ -319,7 +319,7 @@ function Body({ b, strategies, bots, tz, onChanged }: {
     <div className="fw-body arrive-fade">
       <h2 className="fw-headline">{b.headline}</h2>
       <div className="tiles fw-tiles">
-        <div className="tile"><span>Closed result</span><b className={tone(s.net_r)}>{s.closed ? fmtR(s.net_r, 1) : '—'}</b><small>{s.closed} closed, {s.opened} opened</small></div>
+        <div className="tile"><span>Closed result, in <Term k="r">R</Term></span><b className={tone(s.net_r)}>{s.closed ? fmtR(s.net_r, 1) : '—'}</b><small>{s.closed} closed, {s.opened} opened</small></div>
         <div className="tile"><span>Win rate</span><b>{s.win_pct === null ? '—' : `${fmtNum(s.win_pct, 0)}%`}</b><small>{s.wins} won, {s.losses} lost</small></div>
         <div className="tile"><span>Open now</span><b className={tone(s.open_r)}>{s.open ? fmtR(s.open_r, 1) : '—'}</b><small>{s.open} {s.open === 1 ? 'position' : 'positions'}</small></div>
         {s.money.map((m) => (
@@ -337,6 +337,27 @@ function Body({ b, strategies, bots, tz, onChanged }: {
       )}
       {failed.length > 0 && <p className="mute">Some prices could not be read, so parts are missing: {failed.map(tickerOf).join(', ')}.</p>}
 
+      <section aria-label="Closed trades">
+        <h3 className="label">Closed trades and what each taught <span className="num mute">{b.closed.length}</span>
+          <Info label="How losses are reviewed">
+            Each cause is measured: the best price reached, the price in the 24 hours after a stop, Bitcoin's move (crypto only), the fill against the
+            setup's entry, costs, the setup's grade and how many like it were opened together. Most losses are normal, so one loss
+            proves nothing. Each improvement is an idea to backtest.
+          </Info>
+        </h3>
+        {b.closed.length ? b.closed.map((v) => <ClosedTrade key={v.id} v={v} tz={tz} />) : <p className="mute">None in this {b.period}.</p>}
+      </section>
+
+      <section aria-label="Open positions">
+        <h3 className="label">Open positions <span className="num mute">{b.open.length}</span>
+          <Info label="How to read a position">
+            The line runs in R from the stop (red tick) past the entry to the target (green tick). The bar spans its worst to best
+            price and the dot is where it stands. 1R is the amount at risk when the trade filled. Select a trade to see why it was taken.
+          </Info>
+        </h3>
+        {b.open.length ? b.open.map((v) => <OpenTrade key={v.id} v={v} tz={tz} />) : <p className="mute">None.</p>}
+      </section>
+
       <section aria-label="Strategies">
         <h3 className="label">Strategies, whole forward test
           <Info label="How strategies are judged">
@@ -351,27 +372,6 @@ function Body({ b, strategies, bots, tz, onChanged }: {
                 <Improve s={x} strategy={strategies?.find((y) => y.path === x.spec)} bots={bots} onChanged={onChanged} />
               </StrategyRow>))}</ul>
           : <p className="mute">No trade has a known setup yet. Open trades with the Screener's Paper button.</p>}
-      </section>
-
-      <section aria-label="Open positions">
-        <h3 className="label">Open positions <span className="num mute">{b.open.length}</span>
-          <Info label="How to read a position">
-            The line runs in R from the stop (red tick) past the entry to the target (green tick). The bar spans its worst to best
-            price and the dot is where it stands. 1R is the amount at risk when the trade filled. Select a trade to see why it was taken.
-          </Info>
-        </h3>
-        {b.open.length ? b.open.map((v) => <OpenTrade key={v.id} v={v} tz={tz} />) : <p className="mute">None.</p>}
-      </section>
-
-      <section aria-label="Closed trades">
-        <h3 className="label">Closed trades <span className="num mute">{b.closed.length}</span>
-          <Info label="How losses are reviewed">
-            Each cause is measured: the best price reached, the price in the 24 hours after a stop, Bitcoin's move (crypto only), the fill against the
-            setup's entry, costs, the setup's grade and how many like it were opened together. Most losses are normal, so one loss
-            proves nothing. Each improvement is an idea to backtest.
-          </Info>
-        </h3>
-        {b.closed.length ? b.closed.map((v) => <ClosedTrade key={v.id} v={v} tz={tz} />) : <p className="mute">None in this {b.period}.</p>}
       </section>
 
       {b.unfilled?.length ? (

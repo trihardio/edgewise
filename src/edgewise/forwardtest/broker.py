@@ -858,6 +858,17 @@ def _slim(x: dict[str, Any]) -> dict[str, Any]:
     return {**x, "setup": su and {k: su.get(k) for k in ("how", "strategy", "spec", "tf", "grade", "watch_only")}}
 
 
+def summary(path: Path = STORE) -> dict[str, Any]:
+    """The stored book in totals, without prices or a sync, so it answers at once: closed results only (Today screen)."""
+    state = load(path)
+    accounts = {}
+    for m, a in state["accounts"].items():
+        mine = [t for t in state["trades"] if t["market"] == m]
+        accounts[m] = {"start": a["start"], "realized": a["realized"], "trades": len(mine), "wins": sum(1 for t in mine if t["pnl"] > 0),
+                       "open": sum(1 for p in state["positions"] if p["market"] == m)}
+    return {"accounts": accounts, "orders": len(state["orders"])}
+
+
 def snapshot(now: float | None = None, path: Path = STORE) -> dict[str, Any]:
     """Sync, then the account per market, open positions with live P&L, pending orders and recent trades."""
     now = time.time() if now is None else now

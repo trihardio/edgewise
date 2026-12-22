@@ -1,0 +1,111 @@
+--- a/src/edgewise/backtest/batch.py
++++ b/src/edgewise/backtest/batch.py
+@@ -278,7 +278,7 @@
+             pct = trade_pct(t)
+             x2 = out["stats"]["x2"]
+             pool = {"r": [float(x) for x in t["r"]], "wins": int((t["pnl"] > 0).sum()), "pct": pct, "is_r": is_r,
+-                    "trades": trade_records(t, symbol, row["value_traded"]),
++                    "trades": trade_records(t, symbol, row["value_traded"], df["close"]),
+                     "x2": (x2.get("expectancy_r"), int(x2.get("trades") or 0)),
+                     "x2_oos": (out["x2_oos"]["expectancy_r"], out["x2_oos"]["trades"])}
+             row |= pct_stats(pct, float(MODES[mode]["min_gain_pct"]))
+@@ -302,10 +302,13 @@
+     return float(f"{v:.6g}") if np.isfinite(v) else None
+ 
+ 
+-def trade_records(t: pd.DataFrame, symbol: str, value_traded: float | None) -> list[dict[str, Any]]:
+-    """Out-of-sample trades for the pooled views: times as epoch seconds, net % on the money put in, R, MFE/MAE."""
++def trade_records(t: pd.DataFrame, symbol: str, value_traded: float | None, close: pd.Series | None = None) -> list[dict[str, Any]]:
++    """Out-of-sample trades for the pooled views: times as epoch seconds, net % on the money put in, R, MFE/MAE. With the
++    stock's `close`, also `marks`: [epoch day, close] for every day the position was held overnight."""
+     cost = (t["entry"] * t["qty"]).abs()
+     out = []
++    if close is not None:
++        by_day = close.groupby(close.index.as_unit("s").asi8 // 86_400).last()
+     for (_, x), c in zip(t.iterrows(), cost, strict=True):
+         if not c:
+             continue
+@@ -321,6 +324,9 @@
+                     "to_r": {str(k): int(x[f"bars_{k}r"]) for k in engine.R_LEVELS
+                              if f"bars_{k}r" in x and np.isfinite(x[f"bars_{k}r"])},
+                     "value_traded": value_traded})
++        if close is not None:
++            d0, d1 = out[-1]["entry_time"] // 86_400, out[-1]["exit_time"] // 86_400
++            out[-1]["marks"] = [[int(d), _px(float(v))] for d, v in by_day.loc[d0:d1 - 1].items()]
+     return out
+ 
+ 
+@@ -480,16 +486,38 @@
+     runs.sort(key=lambda r: r["return_pct"])
+     out = runs[len(runs) // 2]
+     rets, dds = [r["return_pct"] for r in runs], [r["max_drawdown_pct"] for r in runs]
++    open_dd = [r["open_drawdown_pct"] for r in runs if r["open_drawdown_pct"] is not None]
++    out["open_drawdown_pct"] = _num(float(np.median(open_dd)), 1) if open_dd else None  # what the drawdown gate reads
+     return out | {"orders": ORDERS, "return_p5": _num(float(np.percentile(rets, 5)), 2),
+                   "return_p95": _num(float(np.percentile(rets, 95)), 2),
+                   "drawdown_p5": _num(float(np.percentile(dds, 5)), 1), "drawdown_p95": _num(float(np.percentile(dds, 95)), 1)}
+ 
+ 
++def open_drawdown(book: list[dict[str, Any]], equity0: float) -> float | None:
++    """Max drawdown % of the account with open positions valued at each day's close. The closed-trade figure misses
++    profit given back inside a trade. None when a trade carries no `marks` (jobs saved before them)."""
++    if not book or any("marks" not in q for q in book):
++        return None
++    day0 = min(q["entry_time"] for q in book) // 86_400
++    pnl = np.zeros(max(q["exit_time"] for q in book) // 86_400 - day0 + 1)
++    for q in book:
++        a, b = q["entry_time"] // 86_400 - day0, q["exit_time"] // 86_400 - day0
++        pnl[b:] += q["cost"] * q["pct"] / 100
++        if b > a and q["marks"]:
++            days, px = (np.array(x, dtype=float) for x in zip(*q["marks"], strict=True))
++            k = np.searchsorted(days, np.arange(a, b) + day0, side="right") - 1  # a day without a bar keeps the last close
++            move = np.where(k >= 0, px[np.maximum(k, 0)] / q["entry"] - 1, 0.0)
++            pnl[a:b] += q["cost"] * move * (-1 if q.get("side") == "short" else 1)
++    eq = equity0 + pnl
++    return float(100 * (eq / np.maximum(np.maximum.accumulate(eq), equity0) - 1).min())
++
++
+ def _walk(ts: list[dict[str, Any]], equity0: float, lot: int, market: str, risk_frac: float, max_open: float,
+           halt: Any, max_pos: float, bucket: float) -> dict[str, Any]:
+     """One account through `ts` in the order given (see demo_account)."""
+     balance, peak, max_dd, halt_at = equity0, equity0, 0.0, None
+     open_: list[dict[str, Any]] = []
++    book: list[dict[str, Any]] = []
+     curve: list[dict[str, float]] = []
+     taken = skipped = 0
+ 
+@@ -522,10 +550,11 @@
+             continue
+         taken += 1
+         open_.append({"exit_time": t["exit_time"], "cost": qty * t["entry"], "risk": qty * per_share, "pct": t["pct"]})
++        book.append(t | {"cost": qty * t["entry"]})
+     close_until(max(p["exit_time"] for p in open_) if open_ else 0, inclusive=True)
+     return {"start": equity0, "end": _num(balance, 0), "currency": MARKETS[market]["currency"],
+             "return_pct": _num(100 * (balance / equity0 - 1), 2), "max_drawdown_pct": _num(max_dd, 1),
+-            "taken": taken, "skipped": skipped, "halt_pct": halt, "halt_at": halt_at,
++            "open_drawdown_pct": _num(open_drawdown(book, equity0), 1), "taken": taken, "skipped": skipped, "halt_pct": halt, "halt_at": halt_at,
+             "first": ts[0]["entry_time"], "last": max(t["exit_time"] for t in ts),
+             "curve": [{"t": ts[0]["entry_time"], "v": equity0}, *(p for p in curve if p["t"] > ts[0]["entry_time"])]}
+ 
+@@ -574,6 +603,11 @@
+     rs = [t["r"] for t in trades]
+     won, lost = sum(x for x in rs if x > 0), -sum(x for x in rs if x < 0)
+     raw = {"expectancy_r": statistics.fmean(rs), "profit_factor": won / lost if lost else math.inf if won else 0.0} if rs else {}
++    # The gate reads the paper account, marked to market. The pooled 1%-a-trade path adds up every overlapping trade, so
++    # it grows with the number of stocks, and it books only closed trades, so it hides profit given back.
++    demo = demo_account(trades, MARKETS[market]["equity"], 0 if market == "crypto" else max(int(lot), 1), market)
++    if demo and demo["open_drawdown_pct"] is not None:
++        raw["max_drawdown_pct"] = demo["open_drawdown_pct"]
+     g = metrics.gates({**oos, "profit_factor": 0, **raw},
+                       is_, {"expectancy_r": x2_gate} if x2_gate is not None else None)
+     equity: list[dict[str, float]] = []
+@@ -600,8 +634,7 @@
+     }
+     return ({"stats": {"is": is_, "oos": oos, "x2_expectancy_r": _num(x2_exp, 3) if x2_exp is not None else None},
+              "gates": g, "verdict": metrics.verdict(g), "risk_pct": risk_pct, "equity": equity,
+-             "demo": demo_account(trades, MARKETS[market]["equity"], 0 if market == "crypto" else max(int(lot), 1),
+-                                  market),
++             "demo": demo,
+              "breakdown": breakdown, "r_hist": [{"lo": R_BINS[i], "hi": R_BINS[i + 1], "trades": int(c)}
+                                                 for i, c in enumerate(hist)]}, trades, is_r)
+ 

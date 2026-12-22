@@ -1,0 +1,20 @@
+[slot after 94s]
+./.venv/lib/python3.13/site-packages/pandas/core/internals/blocks.py:354: RuntimeWarning: divide by zero encountered in log
+  result = func(self.values, **kwargs)
+asset      f    sr  sr_base  d_sr  sr_T30  sr_2x  d_sr_2x    es1  es1_base  uneven  uneven_base  pass
+  BTC    T30 -0.00     0.11 -0.11     NaN  -0.01    -0.12 -13.34    -12.98    0.27         0.36 False
+  BTC     T7  0.14     0.11  0.03     NaN   0.11     0.00 -13.24    -13.09    0.27         0.36 False
+  BTC      M -0.07     0.10 -0.17   -0.01  -0.14    -0.24 -12.95    -13.77    0.30         0.36 False
+  BTC     DV  0.11     0.25 -0.14    0.11   0.11    -0.14 -12.73    -13.09    0.29         0.34 False
+  ETH    T30  0.47     0.48 -0.02     NaN   0.46    -0.02 -15.99    -17.49    0.29         0.45 False
+  ETH     T7  0.63     0.48  0.15     NaN   0.61     0.12 -14.89    -17.14    0.25         0.45 False
+  ETH      M  0.38     0.49 -0.11    0.47   0.34    -0.15 -15.16    -17.67    0.31         0.45 False
+  ETH     DV  0.02     0.19 -0.16    0.18   0.02    -0.17 -15.49    -16.14    0.30         0.37 False
+ BOOK    T30  1.49     1.42  0.07     NaN   1.09     0.04  -2.99     -3.27    0.27         0.33 False
+ BOOK     T7  1.59     1.42  0.17     NaN   1.07     0.02  -3.00     -3.19    0.27         0.33 False
+ BOOK      M  1.31     1.42 -0.11    1.49   0.65    -0.39  -3.44     -3.34    0.34         0.33 False
+ BOOK     DV  1.15     0.95  0.20    1.09   0.72     0.17  -3.05     -3.40    0.27         0.30 False
+ BOOK btcT30  1.57     1.42  0.15     NaN   1.18     0.13  -3.03     -3.15    0.31         0.33 False
+ IHSG    T30  0.70     0.64  0.06     NaN   0.67     0.03  -3.06     -3.50    0.35         0.49 False
+ IHSG     T7  0.43     0.64 -0.21     NaN   0.14    -0.50  -3.04     -3.45    0.32         0.49 False
+ IHSG      M  0.59     0.64 -0.05    0.70   0.51    -0.13  -3.19     -3.58    0.35         0.49 False

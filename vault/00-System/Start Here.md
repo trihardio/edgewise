@@ -15,27 +15,20 @@ look a thing up before relying on it or repeating it. When two entries disagree,
 
 # Last handoff
 
-## 2026-12-22, 10:46 (tab "Model identity question", round 17)
-**Done in this tab:** round 17, closed (D-208, D-209, D-211, D-212, D-214). Results: [[2026-12-22 Strategies round 17]].
-- **On paper:** the [[Crypto Flow Book]] (`src/edgewise/forwardtest/flow_book.py`, own 100,000 USDT ledger), opened 2026-12-21
-  22:43 UTC with 80 positions.
-- **Bots:** only strategies that passed and deliberate paper tests (`proven_only`). No limit plans, no near-misses. The
-  new-listing short keeps its 1R exit.
-- **Labs** (`scripts/research/round17/`): `hit/` fails; `gap/` one small pass; `idx_hit/` one fail and one narrow pass; `venue/`
-  fails. The lead recounted each headline from the raw trades. Their unseen windows are spent.
+## 2026-12-22, midday (tab "Lemma app UI redesign")
+**Done in this tab:** the whole UI redrawn and every bot prompt sharpened (D-216). Rules: `ui/DESIGN.md`; words: `ui/src/lib/glossary.ts`.
+The live app on :8000 serves the new build. The Mac and Windows downloads do not have it: they need a new `make desktop-dist` or workflow run.
 
-**Half done**
-- **The Flow Book's daily rebalance has not been seen yet.** It was due 00:02 UTC on 2026-12-22 and waited because the lid was shut.
-  Check `days` in `data/portfolio/forward-bot/flow_book.json` once the lid is open.
-- The IDX market dip rule (B) needs an independent review before paper. Start at `idx_hit/report.md` (card on [[Dev Board]]).
+**Not checked**
+- No bot was run after the prompt change. On the first real run, see whether the answer follows `agents/_desk/report.md`.
+- On screen: the Desk's Stop button, News Desk, the World globe, the chart's drawing dialogs, the workflow map's editor.
 
-**In progress in another tab** ("Trading strategy improvement and testing round")
-- Round 18, `scripts/research/round18/`, with its own `STATE.md`. It runs a blind review of the crash-gap inventory. Its folder was
-  left out of this release.
+**Open**
+- The Quant screen's S&P 500 row (ES) had no prices on 2026-12-22, cause not found. `/api/atlas` once took 67 seconds.
 
-**Waiting for Rassam** (cards on [[Dev Board]])
-- Should the paper bots run with the Mac's lid shut while it is fully awake? Today they wait.
-- IDX calm breakout (A) on paper although it failed its drawdown limit? Recommended: no.
+**Waiting for Rassam** (card on [[Dev Board]])
+- Should the Research Analyst always run its full team? 8 of 12 saved answers skipped it. Each full run costs more.
+- His verdict on the new look.
 
 # Open work (Dev Board)
 
@@ -51,15 +44,15 @@ look a thing up before relying on it or repeating it. When two entries disagree,
 - Breadth table: no `above50` reading on up to 30% of a year's sessions in 2009-2018, which blocks Squeeze and …
 - `risk.yaml` keys read nowhere (`correlation.cluster_threshold`, `position.require_stop`) and `risk._config()` …
 - Buy stops, left after D-171: check 1-minute and 5-minute bars on the next IDX holiday (2026-12-25; NASDAQ's
-**Inbox** (19 open)
+**Inbox** (23 open)
+- Rassam's call from the redesign (D-216): should the Research Analyst always run its full team? 8 of 12 saved …
+- Quant: the S&P 500 row (ES) shows no prices on 2026-12-22 while Nasdaq and Russell do; find out why
+- Rassam's calls left open by round 18 (D-215): trend on majors on paper beside the Flow Book, unpassed …
+- Forecast log gaps (round 18): 146 of 507 hourly forecasts and 4 of 9 IHSG 08:45 calls were missed, so …
 - Rassam's calls left open by round 17 (D-214): run the paper bots with the Mac's lid shut while it is fully …
 - IDX market dip, calm leader (B, round 17): independent review before any paper test. It passed 6 of 6 …
 - Rassam's calls left open by round 16 (D-207): NQ noise-band momentum on paper at 0.25% (fails 1 of 13 items); …
 - Roadmap is stale (found 2026-12-22): its last update is 2026-11-23, and Phase 6 "Paper forward-testing; daily …
-- Finish round 16 phase 2 on crypto: `scripts/research/round16/STATE.md` (review the five passes, freeze, one …
-- Rassam's calls left open by round 15 (D-196): Sweep Reclaim mixed-only gate, Gap Drift 40-bar hold (basket …
-- The shared crypto symbol list lacks 23 coins (JUP, W, G, T …) since 2024, so they miss every point-in-time …
-- IDX daily opens from Yahoo are wrong on 21-23% of stock-days (round 13, W5, recounted by the lead on 12 …
 
 # Strategies by status
 
@@ -70,8 +63,10 @@ look a thing up before relying on it or repeating it. When two entries disagree,
 - **spec** (1)
 - **notes marked forward-testing or live** (2): Crypto Flow Book, Crypto Forced-Flow Book
 
-# Every decision, newest first (213)
+# Every decision, newest first (215)
 
+- D-216 Lemma redrawn for a first-time user, and the bots think in a fixed order
+- D-215 Round 18: nothing new passes; backtest and grade bugs fixed; IDX grades rerun
 - D-214 Round 17 closes: three more labs, nothing else goes on paper
 - D-213 New chats read one short page and search the rest; "saveall" also refreshes every MD
 - D-212 Listing Decay Short keeps its current exit
@@ -130,8 +125,8 @@ look a thing up before relying on it or repeating it. When two entries disagree,
 - D-159 Each IDX Brief pick gets a fundamental read: strong or not, next months, next years
 - D-158 `make api` runs as a launchd agent, so the API stays up with VS Code closed
 - D-157 The bot's level-limit plans lose on 2020-2026; keep or stop is Rassam's call
-- D-156 Motion on every open, close, choice and fold; a UI-wide polish pass
-- D-155 Pump and dump round 1, whales and news: no strategy reaches a finalist, none is graded
+- D-156 Motion on every open, close, choice and fold; a UI-wide …
+- D-155 Pump and dump round 1, whales and news: no strategy reaches …
 - D-154 Market priority: 1 IDX / IHSG, 2 crypto in all its markets
 - D-153 Brain Atlas: a report on a retired strategy version links …
 - D-152 Crypto round 7, new data sources: one survivor (Listing …

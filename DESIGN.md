@@ -1,33 +1,33 @@
 ---
 name: Edgewise
-description: A neutral black terminal for research and paper trading (D-134, 2026-12-01). White is the action ink, cyan and violet are the data inks, red is for losses and the mark. Screens are built by the rules in ui/DESIGN.md.
+description: A graphite terminal for research and paper trading (D-216, 2026-12-22). Solid panels without outlines, one periwinkle brand ink, green and red for market direction only. The rules every screen follows are in ui/DESIGN.md.
 colors:
-  chrome: "#050506"
-  bg: "#08090b"
-  panel-2: "#0b0c0f"
-  raised: "#0f1114"
-  ground: "#1a1c21"
-  hover: "#14161a"
-  active: "#1c1f25"
-  line: "#15171b"
-  line-strong: "#24272e"
-  line-hover: "#3b404b"
-  text-1: "#eceef2"
-  text-2: "#b9bdc7"
-  mute: "#8d929d"
-  faint: "#7b808b"
-  accent: "#eceef2"
+  chrome: "#0b0b0d"
+  bg: "#141417"
+  panel-2: "#19191d"
+  raised: "#1e1e23"
+  ground: "#26262b"
+  hover: "#232329"
+  active: "#2d2d34"
+  line: "#212126"
+  line-strong: "#303037"
+  line-hover: "#4a4a54"
+  text-1: "#f3f3f5"
+  text-2: "#c6c7ce"
+  mute: "#9fa1ab"
+  faint: "#8a8c97"
+  accent: "#f3f3f5"
   accent-hover: "#ffffff"
-  accent-press: "#c8cbd2"
-  accent-wash: "#16181d"
-  accent-rule: "#4b505b"
-  on-accent: "#0a0b0d"
+  accent-press: "#cfd0d6"
+  accent-wash: "#26262c"
+  accent-rule: "#565661"
+  on-accent: "#0d0d10"
   up: "#45cf9b"
   up-soft: "#8be0bf"
   up-wash: "#0b1c16"
   up-vol: "#1f4a3a"
   on-up: "#06140f"
-  down: "#f23645"
+  down: "#ff5c68"
   down-wash: "#260d11"
   down-vol: "#6b2228"
   chart-bg: "#05080f"
@@ -42,9 +42,9 @@ colors:
   ind-3: "#86c3d6"
   ind-4: "#c9b6e4"
   claude: "#e69a74"
-  brand: "#ff5c6c"
-  data: "#56c8f5"
-  data-2: "#9d8cf0"
+  brand: "#aebcff"
+  data: "#79c6f7"
+  data-2: "#a997f7"
   glow: "#f2c27a"
 typography:
   figure-lead:
@@ -152,6 +152,9 @@ components:
     rounded: "{rounded.control}"
     height: "18px"
 ---
+
+> **Since 2026-12-22 (D-216) the current rules are in `ui/DESIGN.md` and the live values in `ui/src/styles/tokens.css`.** The colours
+> above are taken from those tokens. The text below is the record of the D-134 look and of the parts that still hold (chart, motion, type).
 
 > **2026-12-01, D-134: the look changed.** Rassam asked for a total rework after fourteen reference screens. The
 > colours above are the new ones (read from `ui/src/styles/tokens.css`): a neutral black ground, white as the action

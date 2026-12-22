@@ -1,0 +1,4 @@
+design touch     n 149 R +0.264 dd 1.90% (0.25% a trade, closed trades) | Sharpe of monthly R by exit month 1.43, by entry month 1.40 | without best 10 trades +0.167R | shuffle dd95 2.5% | worst -1.62, -1.31, -1.27, -1.26, -1.19 | below -1.5R: 1
+design close 4h  n 149 R +0.379 dd 1.42% (0.25% a trade, closed trades) | Sharpe of monthly R by exit month 1.85, by entry month 1.82 | without best 10 trades +0.289R | shuffle dd95 2.2% | worst -1.88, -1.75, -1.47, -1.42, -1.42 | below -1.5R: 2
+gain by exchange binance +0.110 (n 113) bybit +0.131 (n 36) | by class alt +0.107 meme +0.232
+touch stops 79; the 4h version ends better in 24, worse in 52; mean of better +1.04R, of worse -0.15R

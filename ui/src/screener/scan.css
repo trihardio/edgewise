@@ -1,8 +1,8 @@
 /* Screener popup (ScanDialog): Two-Block Print look, tokens only. The base .dlg rules are in styles/dialogs.css;
    the ones repeated here set this popup's own frame. */
 .dlg.scn {
-  margin: auto; padding: 0; border: 1px solid var(--line-strong); border-radius: var(--radius-panel);
-  width: min(1460px, calc(100vw - 32px)); max-height: calc(100vh - 48px); background: var(--panel-2); color: var(--text-1);
+  margin: auto; padding: 0; border: 0; border-radius: var(--radius-panel); box-shadow: var(--shadow-pop);
+  width: min(1460px, calc(100vw - 32px)); max-height: calc(100vh - 48px); background: var(--bg); color: var(--text-1);
   display: grid; grid-template-rows: auto auto minmax(0, 1fr);
 }
 .dlg.scn:not([open]) { display: none; } /* shut, it was a 2px empty box at the top of the page */
@@ -10,7 +10,10 @@
 /* opened with the keyboard (⌘J) all day: it fades in within a blink, no grow, and leaves as fast */
 .dlg.scn, .dlg.scn[open], .dlg.scn::backdrop, .dlg.scn[open]::backdrop { transform: none; transition-duration: 70ms; }
 @starting-style { .dlg.scn[open] { transform: none; } }
-.scn-head { padding: var(--s3) var(--s4) var(--s2); }
+.scn-head { padding: var(--s4) 56px var(--s2) var(--s4); }
+.scn-x { position: absolute; top: var(--s3); right: var(--s3); width: 32px; height: 32px; display: grid; place-items: center; border-radius: var(--radius); color: var(--mute); transition: background var(--fast) var(--ease), color var(--fast) var(--ease), transform 120ms var(--ease); }
+.scn-x:hover { background: var(--hover); color: var(--text-1); }
+.scn-x:active { transform: var(--press); }
 .scn-head h2 { font-size: var(--text-lg); font-weight: 600; }
 .scn-head p { font-size: var(--text-sm); margin-top: 2px; }
 .scn-bar {
@@ -24,26 +27,47 @@
 .scn-wait progress { width: 100%; height: 4px; accent-color: var(--accent); }
 .scn-note { display: flex; align-items: center; gap: var(--s1); font-size: var(--text-sm); color: var(--text-2); }
 
-.scn-wrap { overflow-x: auto; border-top: 1px solid var(--line); }
+.scn-wrap { overflow-x: auto; }
 .scn-table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); white-space: nowrap; }
 .scn-table thead th {
-  position: sticky; top: 0; background: var(--panel-2); padding: 8px var(--s2); text-align: right;
-  font-size: var(--text-xs); font-weight: 500; letter-spacing: 0.04em; color: var(--faint); border-bottom: 1px solid var(--line-strong);
+  position: sticky; top: 0; background: var(--panel-2); padding: 9px var(--s2); text-align: right;
+  font-size: var(--text-xs); font-weight: 500; color: var(--mute); border-bottom: 1px solid var(--line-strong);
 }
-.scn-table td, .scn-table tbody th { padding: 7px var(--s2); text-align: right; border-bottom: 1px solid var(--line); font-weight: 400; }
-.scn-table tbody tr:hover { background: var(--hover); }
+.scn-table td, .scn-table tbody th { padding: 10px var(--s2); text-align: right; border-bottom: 1px solid var(--line); font-weight: 400; vertical-align: top; }
+.scn-table tbody tr:hover:not(.scn-detail) { background: var(--hover); }
 .scn-table tbody tr[data-focus] { background: var(--accent-wash); } /* the setup picked in the bell */
 .scn-table tbody tr[data-gone] > :not(:last-child) { opacity: 0.55; } /* Today: no longer in the newest scan */
 .scn-table .scn-left { text-align: left; }
-.scn-table tbody th b { font-weight: 500; color: var(--text-1); }
+.scn-table tbody th b { font-weight: 600; color: var(--text-1); }
 .scn-strat { color: var(--text-1); }
 .scn-table td:first-child { text-align: left; }
+.scn-table .info-btn { width: 18px; height: 18px; vertical-align: top; }
+.scn-row { cursor: pointer; }
+.scn-name { display: inline-flex; align-items: center; gap: 4px; margin-right: 6px; border-radius: var(--radius); }
+.scn-name b { font-size: var(--text); }
+.scn-name svg { color: var(--faint); transition: rotate var(--dur-pop) var(--ease); }
+.scn-name[aria-expanded='true'] svg { rotate: 90deg; }
+.scn-name:hover svg { color: var(--text-1); }
+.scn-row > th > .scn-sub { padding-left: 18px; max-width: 250px; }
+.scn-riskword[data-risk='high'] { color: var(--ind-2); }
+.scn-riskword[data-risk='very high'] { color: var(--down); }
+.scn-tag { display: table; margin-top: 3px; padding: 1px 7px; border-radius: var(--radius); font-size: var(--text-xs); color: var(--ind-2); background: color-mix(in srgb, var(--ind-2) 12%, transparent); }
+/* the reasoning of one setup, opened in place */
+.scn-table .scn-detail > td { padding: 0; border: 0; text-align: left; white-space: normal; }
+.scn-why { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: var(--s3) var(--s5); padding: var(--s3) var(--s4) var(--s4) 60px; background: var(--panel-2); line-height: 1.55; color: var(--text-2); }
+.scn-why h4 { font-size: var(--text-sm); font-weight: 600; color: var(--text-1); margin-bottom: 4px; }
+.scn-why p + p { margin-top: 6px; }
+.scn-cap::first-letter { text-transform: uppercase; }
+.scn-warn { color: var(--ind-2); }
+@media (max-width: 1320px) { .scn-table .scn-wide { display: none; } } /* the same figures are in the opened row */
+.scn .scr-icon { padding: 5px; color: var(--mute); }
+.scn .scr-icon:hover { color: var(--text-1); background: var(--active); }
 
 .scn-risk { display: inline-block; padding: 1px 7px; border-radius: var(--radius); font-size: var(--text-xs); border: 1px solid var(--line-strong); color: var(--text-2); }
 .scn-risk[data-risk='low'] { color: var(--up); border-color: currentColor; }
 .scn-risk[data-risk='high'] { color: var(--accent); border-color: currentColor; }
 .scn-risk[data-risk='very high'] { color: var(--down); border-color: currentColor; background: var(--down-wash); }
-.scn-sub { display: block; max-width: 200px; overflow: hidden; text-overflow: ellipsis; font-size: var(--text-xs); color: var(--faint); }
+.scn-sub { display: block; max-width: 220px; overflow: hidden; text-overflow: ellipsis; font-size: var(--text-xs); color: var(--faint); }
 .scn-size { max-width: 260px; }
 .scn-size[data-result='failed'] { color: var(--down); }
 .scn-size[data-result='supported'] { color: var(--text-2); }
@@ -53,17 +77,19 @@
 .scn-stage[data-stage='extended'] { color: var(--accent); }
 .scn-stage[data-stage='dumping'] { color: var(--down); }
 .scn-table .scn-act { /* the buttons stay in view when the table is wider than the popup */
-  position: sticky; right: 0; background: var(--panel-2); text-align: right;
+  position: sticky; right: 0; background: var(--bg); text-align: right;
 }
 .scn-table .scn-act > * { vertical-align: middle; }
 .scn-table .scn-act > .scr-icon { margin-left: var(--s1); }
+.scn-table thead th.scn-act { background: var(--panel-2); }
 .scn-table tbody tr:hover .scn-act { background: var(--hover); }
 .scn-table tbody tr[data-focus] .scn-act { background: var(--accent-wash); }
 .scn-all { display: flex; flex-wrap: wrap; gap: var(--s2); } /* Paper trade all: one button per strategy (PaperOpen.tsx) */
 .scn-all > .ts-confirm { flex: 1; }
 
 /* limit plans (LimitPlans.tsx): the line under a setup, and the All coins view */
-.scn-table tbody tr:has(+ .scn-lim) > * { border-bottom-color: transparent; } /* the setup and its limit line read as one */
+.scn-table tbody tr[data-lim] > * { border-bottom-color: transparent; } /* the setup and its limit line read as one */
+.scn-table .scn-lim > * { padding-top: 0; }
 .scn-against { display: block; min-width: 220px; max-width: 360px; white-space: normal; font-size: var(--text-xs); color: var(--text-2); }
 .scn-filter { display: flex; align-items: center; flex-wrap: wrap; gap: var(--s2) var(--s3); font-size: var(--text-sm); }
 .scn-filter .scr-search { width: 220px; height: 28px; font-size: var(--text-sm); } /* screener.css may not be loaded on other screens */

@@ -1,7 +1,7 @@
 ---
 type: system
 generated: true
-generated_at: 2026-12-05 08:32 UTC
+generated_at: 2026-12-22 03:44 UTC
 tags: [system, backtest]
 ---
 # Strategy Grades
@@ -12,7 +12,7 @@ Every strategy backtested on real market data gets a letter from A to F. Synthet
 A grade ranks strategies for you and the Screener bot. It does not prove an edge: only the gates in
 `config/risk.yaml` plus a forward test do that.
 
-7 of 42 strategies pass every gate on at least one real test.
+4 of 45 strategies pass every gate on at least one real test.
 
 ## How grades work
 
@@ -50,84 +50,59 @@ trades to say).
 
 | Strategy | Grade | Score | Robust | Market | Results |
 |---|---|---|---|---|---|
-| IDX 52-Week High Hold v8 | A | 84.5 | yes | idx | 1 |
-| Crypto Trend Donchian | A | 84.4 | yes | crypto | 4 |
-| IDX 52-Week High Hold v9 | A | 83.4 | yes | idx | 1 |
-| IDX 52-Week High Hold Alt v3 | A | 82.8 | yes | idx | 1 |
+| IDX 52-Week High Hold v10 | A | 82.4 | yes | idx | 1 |
 | Crypto Listing Decay Short | A | 80.3 | yes | crypto | 1 |
 | NASDAQ Oversold Reversal (Fri/Mon) | B | 81.3 | yes | us | 1 |
-| IDX Daily Gap-Down Reversal | B | 63.7 | yes | idx | 1 |
+| IDX 52-Week High Hold v8 | B | 67.3 | yes | idx | 1 |
 | NASDAQ Gap Drift | C | 94.6 | no | us | 1 |
 | Crypto Squeeze Breakout | C | 86.9 | no | crypto | 1 |
-| IDX Harmonic PRZ Swing v2 | C | 83.4 | no | idx | 1 |
+| Crypto Trend Donchian | C | 84.4 | no | crypto | 4 |
 | Crypto Trend Donchian v3 | C | 81.6 | no | crypto | 1 |
+| IDX Calm Uptrend v5 | C | 81.2 | no | idx | 1 |
 | NASDAQ Harmonic PRZ Swing | C | 80.7 | no | us | 1 |
-| IDX Elliott Wave 3 Swing v11 | C | 76.2 | no | idx | 1 |
-| IDX Intraday Gap-Down Reversal v3 | C | 76.2 | no | idx | 1 |
+| IDX Elliott Wave 3 Swing v11 | C | 79.5 | no | idx | 1 |
+| IDX 52-Week High Hold Alt v4 | C | 76.7 | no | idx | 1 |
 | Crypto Crash Rebound v2 | C | 74 | no | crypto | 3 |
-| IDX Intraday Opening Range Break v3 | C | 69.7 | no | idx | 1 |
-| IDX Intraday Gap-Down Reversal v4 | C | 66.8 | no | idx | 1 |
-| IDX Calm Uptrend v4 | C | 65.5 | no | idx | 1 |
-| IDX Calm Uptrend v3 | C | 64.5 | no | idx | 1 |
-| IDX Turtle Breakout After Sweep v2 | C | 63.2 | no | idx | 1 |
-| IDX Turtle Breakout After Sweep | C | 60.4 | no | idx | 1 |
-| IDX Near-High Squeeze Release Momentum | C | 56.2 | no | idx | 1 |
-| IDX Foreign Accumulation | C | 54.4 | no | idx | 2 |
-| IDX Intraday Prior-Day High Break v3 | C | 50.4 | no | idx | 1 |
-| IDX Intraday VWAP Reclaim v3 | C | 49.1 | no | idx | 1 |
-| IDX Daily Prior-Day High Break | C | 45.8 | no | idx | 1 |
-| IDX Elliott Wave 3 Swing v10 | C | 44.8 | no | idx | 1 |
-| IDX Intraday ABCD Reversal v3 | D | 55.3 | no | idx | 1 |
-| IDX Intraday Prior-Day Low Sweep v3 | D | 52.5 | no | idx | 2 |
+| IDX 52-Week High Hold Alt v3 | C | 70.8 | no | idx | 1 |
+| IDX Calm Uptrend v4 | C | 68.2 | no | idx | 1 |
+| IDX Calm Uptrend v3 | C | 60.8 | no | idx | 1 |
+| IDX 52-Week High Hold v9 | C | 57.9 | no | idx | 1 |
+| IDX Elliott Wave 3 Swing v10 | C | 57.6 | no | idx | 1 |
+| IDX Harmonic PRZ Swing v2 | C | 55.2 | no | idx | 1 |
+| IDX Turtle Breakout After Sweep v2 | C | 46.4 | no | idx | 1 |
+| IDX Turtle Breakout After Sweep | C | 44.1 | no | idx | 1 |
 | Crypto Crash Rebound v3 (round 6 F1) | D | 51 | no | crypto | 1 |
-| IDX Intraday RSI-2 Snapback v3 | D | 48.8 | no | idx | 1 |
-| IDX Intraday Squeeze Release v3 | D | 39.9 | no | idx | 1 |
+| IDX Intraday Opening Range Break v3 | D | 46.1 | no | idx | 1 |
+| IDX Near-High Squeeze Release Momentum | D | 44.3 | no | idx | 1 |
+| IDX Intraday Prior-Day Low Sweep v3 | D | 38 | no | idx | 2 |
+| IDX Daily Gap-Down Reversal | D | 35.5 | no | idx | 1 |
+| IDX Intraday Gap-Down Reversal v3 | D | 35.3 | no | idx | 1 |
+| IDX Intraday Gap-Down Reversal v4 | D | 27.5 | no | idx | 1 |
 | ICT Sweep CISD POI v2 | F | 43 | no | crypto | 5 |
 | Crypto Crash Rebound v3 (round 6 F2) | F | 34.9 | no | crypto | 1 |
 | Crypto Listing Decay Short (round 7 finalist file, 70/30 split) | F | 32.9 | no | crypto | 1 |
+| IDX Intraday RSI-2 Snapback v3 | F | 29.2 | no | idx | 1 |
+| IDX Intraday Squeeze Release v3 | F | 29 | no | idx | 1 |
+| IDX Daily Prior-Day High Break | F | 26.8 | no | idx | 1 |
+| IDX Intraday Prior-Day High Break v3 | F | 26.8 | no | idx | 1 |
+| IDX Intraday VWAP Reclaim v3 | F | 25.3 | no | idx | 1 |
+| IDX Intraday ABCD Reversal v3 | F | 23 | no | idx | 1 |
+| IDX Foreign Accumulation | F | 22.8 | no | idx | 2 |
 | ICT Sweep CISD POI v5 selective managed | F | 20.9 | no | crypto | 3 |
 | ICT Sweep + FVG (example) | F | 19.2 | no | crypto | 1 |
 | ICT Sweep CISD POI | F | 18.6 | no | n/a | 3 |
 | Crypto Trend Donchian v7 | F | 18.2 | no | crypto | 1 |
-| EMA Pullback (example) | F | 17.4 | no | crypto | 1 |
+| EMA Pullback (example) | F | 17.2 | no | crypto | 1 |
 | ICT Sweep CISD POI v3 tight stop | F | 14.2 | no | crypto | 3 |
 | ICT Sweep CISD POI v4 tight stop managed | F | 10.3 | no | crypto | 3 |
 
-## IDX 52-Week High Hold v8
+## IDX 52-Week High Hold v10
 
-Spec `strategies/idx-52w-high-hold-v8.yaml`. Grade A, score 84.5, robust.
-
-| Result | Symbol | TF | Grade | Score | OOS trades | OOS expectancy (R) | OOS profit factor | Verdict | Why |
-|---|---|---|---|---|---|---|---|---|---|
-| 72b63962e207 | All IDX · 838 stocks, junk filter | 1d | A | 84.5 | 426 | 0.53 | 1.92 | forward-test | All 6 gates pass and the score is 84.5 |
-
-## Crypto Trend Donchian
-
-Spec `strategies/crypto-trend-donchian.yaml`. Grade A, score 84.4, robust.
-Strategy note: [[Crypto Trend Donchian]].
+Spec `strategies/idx-52w-high-hold-v10.yaml`. Grade A, score 82.4, robust.
 
 | Result | Symbol | TF | Grade | Score | OOS trades | OOS expectancy (R) | OOS profit factor | Verdict | Why |
 |---|---|---|---|---|---|---|---|---|---|
-| c4b5a26c57ea | Binance top 40 · 40 stocks | 1d | A | 84.4 | 228 | 0.66 | 2.35 | forward-test | All 6 gates pass and the score is 84.4 |
-| crypto-trend-donchian__BINANCE-BTCUSDT__1d | BINANCE:BTCUSDT | 1d | D | 36.2 | 13 | 0.12 | 1.24 | iterate | Only 13 out-of-sample trades; under 30 is too thin to trust; Depends on its best 3 trades: without them the other 10 out-of-sample trades net -5.4R |
-| crypto-trend-donchian__BINANCE-ETHUSDT__1d | BINANCE:ETHUSDT | 1d | F | 26.1 | 11 | -0.03 | 0.92 | iterate | Only 11 out-of-sample trades; under 30 is too thin to trust; Out-of-sample expectancy -0.03R is not positive |
-| crypto-trend-donchian__BINANCE-SOLUSDT__1d | BINANCE:SOLUSDT | 1d | F | 25.7 | 7 | -0.04 | 0.87 | iterate | Only 7 out-of-sample trades; under 30 is too thin to trust; Out-of-sample expectancy -0.04R is not positive |
-
-## IDX 52-Week High Hold v9
-
-Spec `strategies/idx-52w-high-hold-v9.yaml`. Grade A, score 83.4, robust.
-
-| Result | Symbol | TF | Grade | Score | OOS trades | OOS expectancy (R) | OOS profit factor | Verdict | Why |
-|---|---|---|---|---|---|---|---|---|---|
-| bed7e0088738 | All IDX · 839 stocks, junk filter | 1d | A | 83.4 | 434 | 0.73 | 2.02 | forward-test | All 6 gates pass and the score is 83.4 |
-
-## IDX 52-Week High Hold Alt v3
-
-Spec `strategies/idx-52w-high-hold-alt-v3.yaml`. Grade A, score 82.8, robust.
-
-| Result | Symbol | TF | Grade | Score | OOS trades | OOS expectancy (R) | OOS profit factor | Verdict | Why |
-|---|---|---|---|---|---|---|---|---|---|
-| c386e7e74967 | All IDX · 838 stocks, junk filter | 1d | A | 82.8 | 351 | 0.60 | 1.91 | forward-test | All 6 gates pass and the score is 82.8 |
+| 726c4785af00 | All IDX · 839 stocks, junk filter | 1d | A | 82.4 | 338 | 0.51 | 1.83 | forward-test | All 6 gates pass and the score is 82.4 |
 
 ## Crypto Listing Decay Short
 
@@ -146,14 +121,13 @@ Spec `strategies/nasdaq-oversold-reversal.yaml`. Grade B, score 81.3, robust.
 |---|---|---|---|---|---|---|---|---|---|
 | 2137f0b18e24 | Nasdaq-100 · 101 stocks, junk filter | 1d | B | 81.3 | 139 | 0.17 | 2.54 | forward-test | Capped at B: the average winning trade is +7.4% net, under your +10% minimum for a swing trade; All 6 gates pass and the score is 81.3 |
 
-## IDX Daily Gap-Down Reversal
+## IDX 52-Week High Hold v8
 
-Spec `strategies/idx-daily-gap-down-reversal.yaml`. Grade B, score 63.7, robust.
-Strategy note: [[IDX Daily Gap-Down Reversal]].
+Spec `strategies/idx-52w-high-hold-v8.yaml`. Grade B, score 67.3, robust.
 
 | Result | Symbol | TF | Grade | Score | OOS trades | OOS expectancy (R) | OOS profit factor | Verdict | Why |
 |---|---|---|---|---|---|---|---|---|---|
-| 23898ef726db | All IDX · 838 stocks, junk filter | 1d | B | 63.7 | 239 | 0.21 | 1.59 | forward-test | All 6 gates pass, but the score 63.7 is under 80 for an A |
+| 1d94e5ee911d | All IDX · 838 stocks, junk filter | 1d | B | 67.3 | 618 | 0.37 | 1.61 | forward-test | All 6 gates pass, but the score 67.3 is under 80 for an A |
 
 ## NASDAQ Gap Drift
 
@@ -173,13 +147,17 @@ Strategy note: [[Crypto Squeeze Breakout]].
 |---|---|---|---|---|---|---|---|---|---|
 | e3180554c0c6 | Binance top 40 · 40 stocks | 1d | C | 86.9 | 94 | 1.20 | 3.81 | iterate | Only 94 out-of-sample trades; the gate needs 100 |
 
-## IDX Harmonic PRZ Swing v2
+## Crypto Trend Donchian
 
-Spec `strategies/idx-harmonic-prz-swing-v2.yaml`. Grade C, score 83.4, not robust (needs B or better on 2 symbols).
+Spec `strategies/crypto-trend-donchian.yaml`. Grade C, score 84.4, not robust (needs B or better on 2 symbols).
+Strategy note: [[Crypto Trend Donchian]].
 
 | Result | Symbol | TF | Grade | Score | OOS trades | OOS expectancy (R) | OOS profit factor | Verdict | Why |
 |---|---|---|---|---|---|---|---|---|---|
-| ca715a0809af | All IDX · 838 stocks, junk filter | 1d | C | 83.4 | 41 | 0.51 | 2.21 | iterate | Only 41 out-of-sample trades; the gate needs 100 |
+| c4b5a26c57ea | Binance top 40 · 40 stocks | 1d | C | 84.4 | 228 | 0.66 | 2.35 | forward-test | Capped at C: carried by a few months: resampling whole entry months (30 of them) gives -0.07R at the 5th percentile; it must stay above 0R; All 6 gates pass and the score is 84.4 |
+| crypto-trend-donchian__BINANCE-BTCUSDT__1d | BINANCE:BTCUSDT | 1d | D | 36.2 | 13 | 0.12 | 1.24 | iterate | Only 13 out-of-sample trades; under 30 is too thin to trust; Depends on its best 3 trades: without them the other 10 out-of-sample trades net -5.4R |
+| crypto-trend-donchian__BINANCE-ETHUSDT__1d | BINANCE:ETHUSDT | 1d | F | 26.1 | 11 | -0.03 | 0.92 | iterate | Only 11 out-of-sample trades; under 30 is too thin to trust; Out-of-sample expectancy -0.03R is not positive |
+| crypto-trend-donchian__BINANCE-SOLUSDT__1d | BINANCE:SOLUSDT | 1d | F | 25.7 | 7 | -0.04 | 0.87 | iterate | Only 7 out-of-sample trades; under 30 is too thin to trust; Out-of-sample expectancy -0.04R is not positive |
 
 ## Crypto Trend Donchian v3
 
@@ -189,6 +167,14 @@ Strategy note: [[Crypto Trend Donchian v3]].
 | Result | Symbol | TF | Grade | Score | OOS trades | OOS expectancy (R) | OOS profit factor | Verdict | Why |
 |---|---|---|---|---|---|---|---|---|---|
 | 6839e639be75 | Binance top 40 · 40 stocks | 1d | C | 81.6 | 187 | 1.24 | 2.83 | iterate | Out-of-sample max drawdown 28% is worse than the 25% limit |
+
+## IDX Calm Uptrend v5
+
+Spec `strategies/idx-calm-uptrend-v5.yaml`. Grade C, score 81.2, not robust (needs B or better on 2 symbols).
+
+| Result | Symbol | TF | Grade | Score | OOS trades | OOS expectancy (R) | OOS profit factor | Verdict | Why |
+|---|---|---|---|---|---|---|---|---|---|
+| 76ae914291b7 | All IDX · 839 stocks, junk filter | 1d | C | 81.2 | 280 | 0.64 | 2.59 | forward-test | Capped at C: carried by a few stocks: resampling whole stocks gives +0.17R at the 5th percentile and the 9 best stocks left out give -0.08R; both must stay above 0R; All 6 gates pass and the score is 81.2 |
 
 ## NASDAQ Harmonic PRZ Swing
 
@@ -201,19 +187,19 @@ Strategy note: [[NASDAQ Harmonic PRZ Swing]].
 
 ## IDX Elliott Wave 3 Swing v11
 
-Spec `strategies/idx-elliott-wave3-swing-v11.yaml`. Grade C, score 76.2, not robust (needs B or better on 2 symbols).
+Spec `strategies/idx-elliott-wave3-swing-v11.yaml`. Grade C, score 79.5, not robust (needs B or better on 2 symbols).
 
 | Result | Symbol | TF | Grade | Score | OOS trades | OOS expectancy (R) | OOS profit factor | Verdict | Why |
 |---|---|---|---|---|---|---|---|---|---|
-| 05b4b391eca4 | All IDX · 838 stocks, junk filter | 1d | C | 76.2 | 251 | 0.60 | 2.04 | forward-test | Capped at C: carried by a few stocks: resampling whole stocks gives +0.13R at the 5th percentile and the 9 best stocks left out give -0.17R; both must stay above 0R; All 6 gates pass, but the score 76.2 is under 80 for an A |
+| da22f778d00d | All IDX · 838 stocks, junk filter | 1d | C | 79.5 | 285 | 0.63 | 2.03 | forward-test | Capped at C: carried by a few stocks: resampling whole stocks gives +0.24R at the 5th percentile and the 10 best stocks left out give -0.08R; both must stay above 0R; All 6 gates pass, but the score 79.5 is under 80 for an A |
 
-## IDX Intraday Gap-Down Reversal v3
+## IDX 52-Week High Hold Alt v4
 
-Spec `strategies/idx-intraday-gap-down-reversal-v3.yaml`. Grade C, score 76.2, not robust (needs B or better on 2 symbols).
+Spec `strategies/idx-52w-high-hold-alt-v4.yaml`. Grade C, score 76.7, not robust (needs B or better on 2 symbols).
 
 | Result | Symbol | TF | Grade | Score | OOS trades | OOS expectancy (R) | OOS profit factor | Verdict | Why |
 |---|---|---|---|---|---|---|---|---|---|
-| 37717ab4bb81 | All IDX · 838 stocks, junk filter | 1h | C | 76.2 | 51 | 0.36 | 2.02 | iterate | Only 51 out-of-sample trades; the gate needs 100 |
+| e48b40e392a7 | All IDX · 839 stocks, junk filter | 1d | C | 76.7 | 249 | 0.51 | 1.73 | forward-test | Capped at C: carried by a few stocks: resampling whole stocks gives +0.18R at the 5th percentile and the 9 best stocks left out give -0.00R; both must stay above 0R; All 6 gates pass, but the score 76.7 is under 80 for an A |
 
 ## Crypto Crash Rebound v2
 
@@ -221,125 +207,73 @@ Spec `strategies/crypto-crash-rebound-v2.yaml`. Grade C, score 74, not robust (n
 
 | Result | Symbol | TF | Grade | Score | OOS trades | OOS expectancy (R) | OOS profit factor | Verdict | Why |
 |---|---|---|---|---|---|---|---|---|---|
-| 5966d3e9c03e | Binance top 40 · 40 stocks, junk filter | 1d | C | 74 | 39 | 0.27 | 2.07 | iterate | Only 39 out-of-sample trades; the gate needs 100 |
-| 7ca3bde8d203 | Binance top 40 · 40 stocks | 1d | C | 74 | 39 | 0.27 | 2.07 | iterate | Only 39 out-of-sample trades; the gate needs 100 |
-| d1739120b660 | All Binance perps · 496 stocks, junk filter | 1d | F | 21.7 | 297 | 0.01 | 1.03 | reject | The backtest verdict is reject; Carried by a few stocks: resampling whole stocks gives -0.08R at the 5th percentile and the 11 best stocks left out give -0.08R; both must stay above 0R |
+| 5966d3e9c03e | Binance top 40 · 40 stocks, junk filter | 1d | C | 74 | 39 | 0.27 | 2.07 | iterate | Carried by a few months: resampling whole entry months (11 of them) gives -0.12R at the 5th percentile; it must stay above 0R; Only 39 out-of-sample trades; the gate needs 100 |
+| 7ca3bde8d203 | Binance top 40 · 40 stocks | 1d | C | 74 | 39 | 0.27 | 2.07 | iterate | Carried by a few months: resampling whole entry months (11 of them) gives -0.12R at the 5th percentile; it must stay above 0R; Only 39 out-of-sample trades; the gate needs 100 |
+| d1739120b660 | All Binance perps · 496 stocks, junk filter | 1d | F | 21.7 | 297 | 0.01 | 1.03 | reject | The backtest verdict is reject; Carried by a few months: resampling whole entry months (16 of them) gives -0.27R at the 5th percentile; it must stay above 0R |
 
-## IDX Intraday Opening Range Break v3
+## IDX 52-Week High Hold Alt v3
 
-Spec `strategies/idx-intraday-opening-range-break-v3.yaml`. Grade C, score 69.7, not robust (needs B or better on 2 symbols).
-
-| Result | Symbol | TF | Grade | Score | OOS trades | OOS expectancy (R) | OOS profit factor | Verdict | Why |
-|---|---|---|---|---|---|---|---|---|---|
-| 9bfc6aea3aaf | All IDX · 838 stocks, junk filter | 1h | C | 69.7 | 66 | 0.33 | 1.74 | iterate | Carried by a few stocks: resampling whole stocks gives -0.01R at the 5th percentile and the 3 best stocks left out give +0.07R; both must stay above 0R; Only 66 out-of-sample trades; the gate needs 100 |
-
-## IDX Intraday Gap-Down Reversal v4
-
-Spec `strategies/idx-intraday-gap-down-reversal-v4.yaml`. Grade C, score 66.8, not robust (needs B or better on 2 symbols).
+Spec `strategies/idx-52w-high-hold-alt-v3.yaml`. Grade C, score 70.8, not robust (needs B or better on 2 symbols).
 
 | Result | Symbol | TF | Grade | Score | OOS trades | OOS expectancy (R) | OOS profit factor | Verdict | Why |
 |---|---|---|---|---|---|---|---|---|---|
-| 8b915d38634f | All IDX · 838 stocks, junk filter | 1h | C | 66.8 | 54 | 0.24 | 1.70 | iterate | Carried by a few stocks: resampling whole stocks gives -0.02R at the 5th percentile and the 3 best stocks left out give +0.07R; both must stay above 0R; Only 54 out-of-sample trades; the gate needs 100 |
+| d198cb85e963 | All IDX · 838 stocks, junk filter | 1d | C | 70.8 | 475 | 0.54 | 1.76 | iterate | Carried by a few stocks: resampling whole stocks gives +0.20R at the 5th percentile and the 13 best stocks left out give -0.07R; both must stay above 0R; Out-of-sample max drawdown 31.2% is worse than the 25% limit |
 
 ## IDX Calm Uptrend v4
 
-Spec `strategies/idx-calm-uptrend-v4.yaml`. Grade C, score 65.5, not robust (needs B or better on 2 symbols).
+Spec `strategies/idx-calm-uptrend-v4.yaml`. Grade C, score 68.2, not robust (needs B or better on 2 symbols).
 
 | Result | Symbol | TF | Grade | Score | OOS trades | OOS expectancy (R) | OOS profit factor | Verdict | Why |
 |---|---|---|---|---|---|---|---|---|---|
-| a4942267fd30 | All IDX · 838 stocks, junk filter | 1d | C | 65.5 | 358 | 0.30 | 1.90 | forward-test | Capped at C: carried by a few stocks: resampling whole stocks gives +0.08R at the 5th percentile and the 10 best stocks left out give -0.08R; both must stay above 0R; All 6 gates pass, but the score 65.5 is under 80 for an A |
+| 4c76653def1e | All IDX · 838 stocks, junk filter | 1d | C | 68.2 | 578 | 0.37 | 1.97 | forward-test | Capped at C: carried by a few stocks: resampling whole stocks gives +0.12R at the 5th percentile and the 13 best stocks left out give -0.07R; both must stay above 0R; All 6 gates pass, but the score 68.2 is under 80 for an A |
 
 ## IDX Calm Uptrend v3
 
-Spec `strategies/idx-calm-uptrend-v3.yaml`. Grade C, score 64.5, not robust (needs B or better on 2 symbols).
+Spec `strategies/idx-calm-uptrend-v3.yaml`. Grade C, score 60.8, not robust (needs B or better on 2 symbols).
 
 | Result | Symbol | TF | Grade | Score | OOS trades | OOS expectancy (R) | OOS profit factor | Verdict | Why |
 |---|---|---|---|---|---|---|---|---|---|
-| 90fe1ea21bcb | All IDX · 838 stocks, junk filter | 1d | C | 64.5 | 365 | 0.27 | 1.83 | forward-test | Capped at C: carried by a few stocks: resampling whole stocks gives +0.06R at the 5th percentile and the 10 best stocks left out give -0.06R; both must stay above 0R; All 6 gates pass, but the score 64.5 is under 80 for an A |
+| 12e796492bb5 | All IDX · 838 stocks, junk filter | 1d | C | 60.8 | 589 | 0.33 | 1.85 | forward-test | Capped at C: carried by a few stocks: resampling whole stocks gives +0.09R at the 5th percentile and the 13 best stocks left out give -0.05R; both must stay above 0R; All 6 gates pass, but the score 60.8 is under 80 for an A |
 
-## IDX Turtle Breakout After Sweep v2
+## IDX 52-Week High Hold v9
 
-Spec `strategies/idx-turtle-breakout-sweep-v2.yaml`. Grade C, score 63.2, not robust (needs B or better on 2 symbols).
-
-| Result | Symbol | TF | Grade | Score | OOS trades | OOS expectancy (R) | OOS profit factor | Verdict | Why |
-|---|---|---|---|---|---|---|---|---|---|
-| dec1dda9e627 | All IDX · 838 stocks, junk filter | 1d | C | 63.2 | 518 | 0.39 | 1.69 | iterate | Carried by a few stocks: resampling whole stocks gives +0.18R at the 5th percentile and the 16 best stocks left out give -0.04R; both must stay above 0R; Out-of-sample max drawdown 28.9% is worse than the 25% limit |
-
-## IDX Turtle Breakout After Sweep
-
-Spec `strategies/idx-turtle-breakout-sweep.yaml`. Grade C, score 60.4, not robust (needs B or better on 2 symbols).
+Spec `strategies/idx-52w-high-hold-v9.yaml`. Grade C, score 57.9, not robust (needs B or better on 2 symbols).
 
 | Result | Symbol | TF | Grade | Score | OOS trades | OOS expectancy (R) | OOS profit factor | Verdict | Why |
 |---|---|---|---|---|---|---|---|---|---|
-| c5497216c5aa | All IDX · 838 stocks, junk filter | 1d | C | 60.4 | 518 | 0.34 | 1.60 | iterate | Carried by a few stocks: resampling whole stocks gives +0.16R at the 5th percentile and the 16 best stocks left out give -0.00R; both must stay above 0R; Out-of-sample max drawdown 25.6% is worse than the 25% limit |
-
-## IDX Near-High Squeeze Release Momentum
-
-Spec `strategies/idx-near-high-squeeze-release-momentum.yaml`. Grade C, score 56.2, not robust (needs B or better on 2 symbols).
-
-| Result | Symbol | TF | Grade | Score | OOS trades | OOS expectancy (R) | OOS profit factor | Verdict | Why |
-|---|---|---|---|---|---|---|---|---|---|
-| 4ddea06555a7 | All IDX · 838 stocks, junk filter | 1d | C | 56.2 | 273 | 0.30 | 1.57 | iterate | Carried by a few stocks: resampling whole stocks gives +0.08R at the 5th percentile and the 10 best stocks left out give -0.02R; both must stay above 0R; Out-of-sample expectancy is only 0.5 of in-sample; the gate needs 0.5 |
-
-## IDX Foreign Accumulation
-
-Spec `strategies/idx-foreign-accumulation.yaml`. Grade C, score 54.4, not robust (needs B or better on 2 symbols).
-Strategy note: [[IDX Foreign Accumulation]].
-
-| Result | Symbol | TF | Grade | Score | OOS trades | OOS expectancy (R) | OOS profit factor | Verdict | Why |
-|---|---|---|---|---|---|---|---|---|---|
-| f733b490ae7e | All IDX · 838 stocks, junk filter | 1d | C | 54.4 | 852 | 0.28 | 1.74 | iterate | Out-of-sample max drawdown 40.4% is worse than the 25% limit |
-| idx-foreign-accumulation__IDX-BBRI__1d | IDX:BBRI | 1d | F | 22.8 | 3 | -0.78 | 0.00 | iterate | Only 3 out-of-sample trades; under 30 is too thin to trust; Out-of-sample expectancy -0.78R is not positive |
-
-## IDX Intraday Prior-Day High Break v3
-
-Spec `strategies/idx-intraday-prior-day-high-break-v3.yaml`. Grade C, score 50.4, not robust (needs B or better on 2 symbols).
-
-| Result | Symbol | TF | Grade | Score | OOS trades | OOS expectancy (R) | OOS profit factor | Verdict | Why |
-|---|---|---|---|---|---|---|---|---|---|
-| 851482209cee | All IDX · 838 stocks, junk filter | 1h | C | 50.4 | 62 | 0.19 | 1.37 | iterate | Carried by a few stocks: resampling whole stocks gives -0.12R at the 5th percentile and the 3 best stocks left out give -0.02R; both must stay above 0R; Only 62 out-of-sample trades; the gate needs 100 |
-
-## IDX Intraday VWAP Reclaim v3
-
-Spec `strategies/idx-intraday-vwap-reclaim-v3.yaml`. Grade C, score 49.1, not robust (needs B or better on 2 symbols).
-
-| Result | Symbol | TF | Grade | Score | OOS trades | OOS expectancy (R) | OOS profit factor | Verdict | Why |
-|---|---|---|---|---|---|---|---|---|---|
-| e0ae8a513fc6 | All IDX · 838 stocks, junk filter | 1h | C | 49.1 | 205 | 0.16 | 1.38 | forward-test | Capped at C: carried by a few stocks: resampling whole stocks gives -0.01R at the 5th percentile and the 6 best stocks left out give -0.01R; both must stay above 0R; All 6 gates pass, but the score 49.1 is under 80 for an A |
-
-## IDX Daily Prior-Day High Break
-
-Spec `strategies/idx-daily-prior-day-high-break.yaml`. Grade C, score 45.8, not robust (needs B or better on 2 symbols).
-Strategy note: [[IDX Daily Prior-Day High Break]].
-
-| Result | Symbol | TF | Grade | Score | OOS trades | OOS expectancy (R) | OOS profit factor | Verdict | Why |
-|---|---|---|---|---|---|---|---|---|---|
-| 66a6a531a78f | All IDX · 838 stocks, junk filter | 1d | C | 45.8 | 1860 | 0.17 | 1.42 | iterate | Out-of-sample max drawdown 61.9% is worse than the 25% limit |
+| 0bbaac00a8cb | All IDX · 839 stocks, junk filter | 1d | C | 57.9 | 631 | 0.41 | 1.52 | forward-test | Capped at C: carried by a few stocks: resampling whole stocks gives +0.17R at the 5th percentile and the 17 best stocks left out give -0.07R; both must stay above 0R; All 6 gates pass, but the score 57.9 is under 80 for an A |
 
 ## IDX Elliott Wave 3 Swing v10
 
-Spec `strategies/idx-elliott-wave3-swing-v10.yaml`. Grade C, score 44.8, not robust (needs B or better on 2 symbols).
+Spec `strategies/idx-elliott-wave3-swing-v10.yaml`. Grade C, score 57.6, not robust (needs B or better on 2 symbols).
 
 | Result | Symbol | TF | Grade | Score | OOS trades | OOS expectancy (R) | OOS profit factor | Verdict | Why |
 |---|---|---|---|---|---|---|---|---|---|
-| 6800b4b2404e | All IDX · 838 stocks, junk filter | 1d | C | 44.8 | 477 | 0.27 | 1.42 | iterate | Carried by a few stocks: resampling whole stocks gives -0.00R at the 5th percentile and the 16 best stocks left out give -0.27R; both must stay above 0R; Out-of-sample max drawdown 48.1% is worse than the 25% limit |
+| 4abe759d97bd | All IDX · 838 stocks, junk filter | 1d | C | 57.6 | 642 | 0.40 | 1.62 | iterate | Carried by a few stocks: resampling whole stocks gives +0.13R at the 5th percentile and the 20 best stocks left out give -0.18R; both must stay above 0R; Out-of-sample max drawdown 39.6% is worse than the 25% limit |
 
-## IDX Intraday ABCD Reversal v3
+## IDX Harmonic PRZ Swing v2
 
-Spec `strategies/idx-intraday-abcd-reversal-v3.yaml`. Grade D, score 55.3, not robust (needs B or better on 2 symbols).
-
-| Result | Symbol | TF | Grade | Score | OOS trades | OOS expectancy (R) | OOS profit factor | Verdict | Why |
-|---|---|---|---|---|---|---|---|---|---|
-| 7f2a57205763 | All IDX · 838 stocks, junk filter | 1h | D | 55.3 | 4 | 0.19 | 3.44 | iterate | Only 4 out-of-sample trades; under 30 is too thin to trust, so the grade is capped at D; Carried by a few stocks: resampling whole stocks gives -0.13R at the 5th percentile and the 3 best stocks left out give -0.32R; both must stay above 0R |
-
-## IDX Intraday Prior-Day Low Sweep v3
-
-Spec `strategies/idx-intraday-sweep-reclaim-v3.yaml`. Grade D, score 52.5, not robust (needs B or better on 2 symbols).
+Spec `strategies/idx-harmonic-prz-swing-v2.yaml`. Grade C, score 55.2, not robust (needs B or better on 2 symbols).
 
 | Result | Symbol | TF | Grade | Score | OOS trades | OOS expectancy (R) | OOS profit factor | Verdict | Why |
 |---|---|---|---|---|---|---|---|---|---|
-| 33f0799e9dae | All IDX · 838 stocks | 1h | D | 52.5 | 119 | 0.15 | 1.42 | iterate | The one failed gate is 2x-cost survival or expectancy, which caps the grade at D; Carried by a few stocks: resampling whole stocks gives -0.05R at the 5th percentile and the 5 best stocks left out give -0.08R; both must stay above 0R |
-| 7c67a7debd02 | All IDX · 838 stocks, junk filter | 1h | D | 38 | 74 | 0.08 | 1.20 | iterate | Carried by a few stocks: resampling whole stocks gives -0.17R at the 5th percentile and the 3 best stocks left out give -0.15R; both must stay above 0R; Only 74 out-of-sample trades; the gate needs 100 |
+| 27b3edf9de03 | All IDX · 838 stocks, junk filter | 1d | C | 55.2 | 53 | 0.24 | 1.43 | iterate | Carried by a few months: resampling whole entry months (24 of them) gives -0.26R at the 5th percentile; it must stay above 0R; Carried by a few stocks: resampling whole stocks gives -0.17R at the 5th percentile and the 3 best stocks left out give -0.12R; both must stay above 0R |
+
+## IDX Turtle Breakout After Sweep v2
+
+Spec `strategies/idx-turtle-breakout-sweep-v2.yaml`. Grade C, score 46.4, not robust (needs B or better on 2 symbols).
+
+| Result | Symbol | TF | Grade | Score | OOS trades | OOS expectancy (R) | OOS profit factor | Verdict | Why |
+|---|---|---|---|---|---|---|---|---|---|
+| fc3e49789e9f | All IDX · 838 stocks, junk filter | 1d | C | 46.4 | 666 | 0.27 | 1.45 | iterate | Carried by a few months: resampling whole entry months (28 of them) gives -0.01R at the 5th percentile; it must stay above 0R; Carried by a few stocks: resampling whole stocks gives +0.09R at the 5th percentile and the 19 best stocks left out give -0.12R; both must stay above 0R |
+
+## IDX Turtle Breakout After Sweep
+
+Spec `strategies/idx-turtle-breakout-sweep.yaml`. Grade C, score 44.1, not robust (needs B or better on 2 symbols).
+
+| Result | Symbol | TF | Grade | Score | OOS trades | OOS expectancy (R) | OOS profit factor | Verdict | Why |
+|---|---|---|---|---|---|---|---|---|---|
+| 0db67fe55755 | All IDX · 838 stocks, junk filter | 1d | C | 44.1 | 480 | 0.24 | 1.39 | iterate | Carried by a few months: resampling whole entry months (18 of them) gives -0.07R at the 5th percentile; it must stay above 0R; Carried by a few stocks: resampling whole stocks gives +0.07R at the 5th percentile and the 16 best stocks left out give -0.10R; both must stay above 0R |
 
 ## Crypto Crash Rebound v3 (round 6 F1)
 
@@ -347,23 +281,57 @@ Spec `scripts/research/crypto_round6/finalists/rebound-1.yaml`. Grade D, score 5
 
 | Result | Symbol | TF | Grade | Score | OOS trades | OOS expectancy (R) | OOS profit factor | Verdict | Why |
 |---|---|---|---|---|---|---|---|---|---|
-| e14df0836e65 | All Binance perps · 496 stocks, junk filter | 1d | D | 51 | 135 | 0.07 | 1.34 | iterate | Carried by a few stocks: resampling whole stocks gives -0.01R at the 5th percentile and the 6 best stocks left out give +0.01R; both must stay above 0R; Out-of-sample expectancy 0.071R is below the 0.15R gate |
+| e14df0836e65 | All Binance perps · 496 stocks, junk filter | 1d | D | 51 | 135 | 0.07 | 1.34 | iterate | Carried by a few months: resampling whole entry months (16 of them) gives -0.09R at the 5th percentile; it must stay above 0R; Carried by a few stocks: resampling whole stocks gives -0.01R at the 5th percentile and the 6 best stocks left out give +0.01R; both must stay above 0R |
 
-## IDX Intraday RSI-2 Snapback v3
+## IDX Intraday Opening Range Break v3
 
-Spec `strategies/idx-intraday-rsi2-snapback-v3.yaml`. Grade D, score 48.8, not robust (needs B or better on 2 symbols).
-
-| Result | Symbol | TF | Grade | Score | OOS trades | OOS expectancy (R) | OOS profit factor | Verdict | Why |
-|---|---|---|---|---|---|---|---|---|---|
-| f57175d2dcc3 | All IDX · 838 stocks, junk filter | 1h | D | 48.8 | 93 | 0.15 | 1.32 | iterate | Carried by a few stocks: resampling whole stocks gives -0.11R at the 5th percentile and the 4 best stocks left out give -0.07R; both must stay above 0R; Only 93 out-of-sample trades; the gate needs 100 |
-
-## IDX Intraday Squeeze Release v3
-
-Spec `strategies/idx-intraday-squeeze-release-v3.yaml`. Grade D, score 39.9, not robust (needs B or better on 2 symbols).
+Spec `strategies/idx-intraday-opening-range-break-v3.yaml`. Grade D, score 46.1, not robust (needs B or better on 2 symbols).
 
 | Result | Symbol | TF | Grade | Score | OOS trades | OOS expectancy (R) | OOS profit factor | Verdict | Why |
 |---|---|---|---|---|---|---|---|---|---|
-| d97c76fc7cfa | All IDX · 838 stocks, junk filter | 1h | D | 39.9 | 51 | 0.10 | 1.21 | iterate | Carried by a few stocks: resampling whole stocks gives -0.20R at the 5th percentile and the 3 best stocks left out give -0.14R; both must stay above 0R; Only 51 out-of-sample trades; the gate needs 100 |
+| b1a54aa5e19e | All IDX · 838 stocks, junk filter | 1h | D | 46.1 | 66 | 0.17 | 1.32 | iterate | Carried by a few months: resampling whole entry months (3 of them) gives -0.01R at the 5th percentile; it must stay above 0R; Carried by a few stocks: resampling whole stocks gives -0.16R at the 5th percentile and the 3 best stocks left out give -0.09R; both must stay above 0R |
+
+## IDX Near-High Squeeze Release Momentum
+
+Spec `strategies/idx-near-high-squeeze-release-momentum.yaml`. Grade D, score 44.3, not robust (needs B or better on 2 symbols).
+
+| Result | Symbol | TF | Grade | Score | OOS trades | OOS expectancy (R) | OOS profit factor | Verdict | Why |
+|---|---|---|---|---|---|---|---|---|---|
+| 3dbf22a33230 | All IDX · 838 stocks, junk filter | 1d | D | 44.3 | 295 | 0.20 | 1.33 | iterate | Carried by a few months: resampling whole entry months (16 of them) gives -0.01R at the 5th percentile; it must stay above 0R; Carried by a few stocks: resampling whole stocks gives -0.01R at the 5th percentile and the 11 best stocks left out give -0.15R; both must stay above 0R |
+
+## IDX Intraday Prior-Day Low Sweep v3
+
+Spec `strategies/idx-intraday-sweep-reclaim-v3.yaml`. Grade D, score 38, not robust (needs B or better on 2 symbols).
+
+| Result | Symbol | TF | Grade | Score | OOS trades | OOS expectancy (R) | OOS profit factor | Verdict | Why |
+|---|---|---|---|---|---|---|---|---|---|
+| 7c67a7debd02 | All IDX · 838 stocks, junk filter | 1h | D | 38 | 74 | 0.08 | 1.20 | iterate | Carried by a few months: resampling whole entry months (3 of them) gives -0.01R at the 5th percentile; it must stay above 0R; Carried by a few stocks: resampling whole stocks gives -0.17R at the 5th percentile and the 3 best stocks left out give -0.15R; both must stay above 0R |
+| 8b1259a0d196 | All IDX · 838 stocks | 1h | F | 25.1 | 142 | -0.12 | 0.75 | reject | Out-of-sample expectancy -0.12R is not positive; The backtest verdict is reject |
+
+## IDX Daily Gap-Down Reversal
+
+Spec `strategies/idx-daily-gap-down-reversal.yaml`. Grade D, score 35.5, not robust (needs B or better on 2 symbols).
+Strategy note: [[IDX Daily Gap-Down Reversal]].
+
+| Result | Symbol | TF | Grade | Score | OOS trades | OOS expectancy (R) | OOS profit factor | Verdict | Why |
+|---|---|---|---|---|---|---|---|---|---|
+| c22a7c129cfa | All IDX · 838 stocks, junk filter | 1d | D | 35.5 | 342 | 0.21 | 1.55 | iterate | Carried by a few months: resampling whole entry months (27 of them) gives -0.10R at the 5th percentile; it must stay above 0R; Out-of-sample max drawdown 26.8% is worse than the 25% limit |
+
+## IDX Intraday Gap-Down Reversal v3
+
+Spec `strategies/idx-intraday-gap-down-reversal-v3.yaml`. Grade D, score 35.3, not robust (needs B or better on 2 symbols).
+
+| Result | Symbol | TF | Grade | Score | OOS trades | OOS expectancy (R) | OOS profit factor | Verdict | Why |
+|---|---|---|---|---|---|---|---|---|---|
+| df9c61da396c | All IDX · 838 stocks, junk filter | 1h | D | 35.3 | 71 | 0.06 | 1.13 | iterate | Carried by a few months: resampling whole entry months (4 of them) gives -0.17R at the 5th percentile; it must stay above 0R; Carried by a few stocks: resampling whole stocks gives -0.19R at the 5th percentile and the 3 best stocks left out give -0.10R; both must stay above 0R |
+
+## IDX Intraday Gap-Down Reversal v4
+
+Spec `strategies/idx-intraday-gap-down-reversal-v4.yaml`. Grade D, score 27.5, not robust (needs B or better on 2 symbols).
+
+| Result | Symbol | TF | Grade | Score | OOS trades | OOS expectancy (R) | OOS profit factor | Verdict | Why |
+|---|---|---|---|---|---|---|---|---|---|
+| e25a81c96d4e | All IDX · 838 stocks, junk filter | 1h | D | 27.5 | 74 | 0.01 | 1.02 | iterate | Carried by a few months: resampling whole entry months (4 of them) gives -0.14R at the 5th percentile; it must stay above 0R; Carried by a few stocks: resampling whole stocks gives -0.20R at the 5th percentile and the 3 best stocks left out give -0.10R; both must stay above 0R |
 
 ## ICT Sweep CISD POI v2
 
@@ -383,7 +351,7 @@ Spec `scripts/research/crypto_round6/finalists/rebound-2.yaml`. Grade F, score 3
 
 | Result | Symbol | TF | Grade | Score | OOS trades | OOS expectancy (R) | OOS profit factor | Verdict | Why |
 |---|---|---|---|---|---|---|---|---|---|
-| 84e3170c2e2d | All Binance perps · 496 stocks, junk filter | 1d | F | 34.9 | 255 | 0.03 | 1.11 | reject | The backtest verdict is reject; Carried by a few stocks: resampling whole stocks gives -0.05R at the 5th percentile and the 8 best stocks left out give -0.05R; both must stay above 0R |
+| 84e3170c2e2d | All Binance perps · 496 stocks, junk filter | 1d | F | 34.9 | 255 | 0.03 | 1.11 | reject | The backtest verdict is reject; Carried by a few months: resampling whole entry months (18 of them) gives -0.05R at the 5th percentile; it must stay above 0R |
 
 ## Crypto Listing Decay Short (round 7 finalist file, 70/30 split)
 
@@ -392,6 +360,65 @@ Spec `scripts/research/crypto_round7/listing/finalists/listing-short-1.yaml`. Gr
 | Result | Symbol | TF | Grade | Score | OOS trades | OOS expectancy (R) | OOS profit factor | Verdict | Why |
 |---|---|---|---|---|---|---|---|---|---|
 | a8126f622cbc | All Binance perps · 496 stocks, junk filter | 1d | F | 32.9 | 4 | -0.05 | 0.91 | iterate | Only 4 out-of-sample trades; under 30 is too thin to trust; Out-of-sample expectancy -0.05R is not positive |
+
+## IDX Intraday RSI-2 Snapback v3
+
+Spec `strategies/idx-intraday-rsi2-snapback-v3.yaml`. Grade F, score 29.2, not robust (needs B or better on 2 symbols).
+
+| Result | Symbol | TF | Grade | Score | OOS trades | OOS expectancy (R) | OOS profit factor | Verdict | Why |
+|---|---|---|---|---|---|---|---|---|---|
+| 82d7f7dcb700 | All IDX · 838 stocks, junk filter | 1h | F | 29.2 | 94 | -0.01 | 0.99 | iterate | Out-of-sample expectancy -0.01R is not positive; Carried by a few months: resampling whole entry months (3 of them) gives -0.12R at the 5th percentile; it must stay above 0R |
+
+## IDX Intraday Squeeze Release v3
+
+Spec `strategies/idx-intraday-squeeze-release-v3.yaml`. Grade F, score 29, not robust (needs B or better on 2 symbols).
+
+| Result | Symbol | TF | Grade | Score | OOS trades | OOS expectancy (R) | OOS profit factor | Verdict | Why |
+|---|---|---|---|---|---|---|---|---|---|
+| aa3f285320f1 | All IDX · 838 stocks, junk filter | 1h | F | 29 | 51 | -0.18 | 0.71 | iterate | Out-of-sample expectancy -0.18R is not positive; Carried by a few months: resampling whole entry months (3 of them) gives -0.35R at the 5th percentile; it must stay above 0R |
+
+## IDX Daily Prior-Day High Break
+
+Spec `strategies/idx-daily-prior-day-high-break.yaml`. Grade F, score 26.8, not robust (needs B or better on 2 symbols).
+Strategy note: [[IDX Daily Prior-Day High Break]].
+
+| Result | Symbol | TF | Grade | Score | OOS trades | OOS expectancy (R) | OOS profit factor | Verdict | Why |
+|---|---|---|---|---|---|---|---|---|---|
+| 204c5c6e3c92 | All IDX · 838 stocks, junk filter | 1d | F | 26.8 | 2500 | 0.08 | 1.18 | reject | The backtest verdict is reject; Carried by a few months: resampling whole entry months (28 of them) gives -0.06R at the 5th percentile; it must stay above 0R |
+
+## IDX Intraday Prior-Day High Break v3
+
+Spec `strategies/idx-intraday-prior-day-high-break-v3.yaml`. Grade F, score 26.8, not robust (needs B or better on 2 symbols).
+
+| Result | Symbol | TF | Grade | Score | OOS trades | OOS expectancy (R) | OOS profit factor | Verdict | Why |
+|---|---|---|---|---|---|---|---|---|---|
+| 6dd1f04b0fc2 | All IDX · 838 stocks, junk filter | 1h | F | 26.8 | 71 | -0.01 | 0.99 | iterate | Out-of-sample expectancy -0.01R is not positive; Carried by a few months: resampling whole entry months (3 of them) gives -0.15R at the 5th percentile; it must stay above 0R |
+
+## IDX Intraday VWAP Reclaim v3
+
+Spec `strategies/idx-intraday-vwap-reclaim-v3.yaml`. Grade F, score 25.3, not robust (needs B or better on 2 symbols).
+
+| Result | Symbol | TF | Grade | Score | OOS trades | OOS expectancy (R) | OOS profit factor | Verdict | Why |
+|---|---|---|---|---|---|---|---|---|---|
+| b4da62e5ac20 | All IDX · 838 stocks, junk filter | 1h | F | 25.3 | 218 | -0.01 | 0.98 | reject | Out-of-sample expectancy -0.01R is not positive; The backtest verdict is reject |
+
+## IDX Intraday ABCD Reversal v3
+
+Spec `strategies/idx-intraday-abcd-reversal-v3.yaml`. Grade F, score 23, not robust (needs B or better on 2 symbols).
+
+| Result | Symbol | TF | Grade | Score | OOS trades | OOS expectancy (R) | OOS profit factor | Verdict | Why |
+|---|---|---|---|---|---|---|---|---|---|
+| 9835aecee4ce | All IDX · 838 stocks, junk filter | 1h | F | 23 | 5 | -0.01 | 0.95 | iterate | Only 5 out-of-sample trades; under 30 is too thin to trust; Out-of-sample expectancy -0.01R is not positive |
+
+## IDX Foreign Accumulation
+
+Spec `strategies/idx-foreign-accumulation.yaml`. Grade F, score 22.8, not robust (needs B or better on 2 symbols).
+Strategy note: [[IDX Foreign Accumulation]].
+
+| Result | Symbol | TF | Grade | Score | OOS trades | OOS expectancy (R) | OOS profit factor | Verdict | Why |
+|---|---|---|---|---|---|---|---|---|---|
+| idx-foreign-accumulation__IDX-BBRI__1d | IDX:BBRI | 1d | F | 22.8 | 3 | -0.78 | 0.00 | iterate | Only 3 out-of-sample trades; under 30 is too thin to trust; Out-of-sample expectancy -0.78R is not positive |
+| 08af1eafe707 | All IDX · 838 stocks, junk filter | 1d | F | 21.1 | 613 | 0.13 | 1.30 | reject | The backtest verdict is reject; Carried by a few months: resampling whole entry months (13 of them) gives -0.14R at the 5th percentile; it must stay above 0R |
 
 ## ICT Sweep CISD POI v5 selective managed
 
@@ -433,11 +460,11 @@ Strategy note: [[Crypto Trend Donchian v7]].
 
 ## EMA Pullback (example)
 
-Spec `strategies/examples/ema-pullback.yaml`. Grade F, score 17.4, not robust (needs B or better on 2 symbols).
+Spec `strategies/examples/ema-pullback.yaml`. Grade F, score 17.2, not robust (needs B or better on 2 symbols).
 
 | Result | Symbol | TF | Grade | Score | OOS trades | OOS expectancy (R) | OOS profit factor | Verdict | Why |
 |---|---|---|---|---|---|---|---|---|---|
-| ema-pullback-example__BINANCE-BTCUSDT__4h | BINANCE:BTCUSDT | 4h | F | 17.4 | 178 | -0.13 | 0.81 | reject | Out-of-sample expectancy -0.13R is not positive; The backtest verdict is reject |
+| ema-pullback-example__BINANCE-BTCUSDT__4h | BINANCE:BTCUSDT | 4h | F | 17.2 | 101 | -0.25 | 0.65 | reject | Out-of-sample expectancy -0.25R is not positive; The backtest verdict is reject |
 
 ## ICT Sweep CISD POI v3 tight stop
 

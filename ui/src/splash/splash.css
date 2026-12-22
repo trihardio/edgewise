@@ -1,6 +1,5 @@
-/* Startup splash (Splash.tsx). Its own ground and inks: it is on screen for under three seconds, above everything. */
-.splash { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; pointer-events: none; background: #09090f; }
-/* 150 columns x 0.62 wide by 49 rows (prism.ts). At 1120px a cell is 7.5 x 12px; a smaller window scales the grid down. */
-.splash canvas { display: block; width: min(100vw, 189vh, 1120px); aspect-ratio: 93 / 49; }
-/* Reduced motion: the still word only. */
-.splash-word { color: #fff1eb; font: 500 13px/1 var(--font-mono); }
+/* Startup splash (Splash.tsx): on screen for under three seconds, above everything. It fades onto the same ground. */
+.splash { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; pointer-events: none; background: var(--chrome); }
+.splash canvas { display: block; width: 100vw; height: 100vh; }
+/* Reduced motion: the still mark and name only. */
+.splash-still { display: flex; align-items: center; gap: 20px; font-size: 58px; font-weight: 600; letter-spacing: -0.035em; }

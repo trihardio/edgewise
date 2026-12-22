@@ -5,7 +5,7 @@
 // traders, Binance positioning, stablecoin supply), all free. The feeds run while this screen is open (D-167).
 import { useEffect, useState } from 'react'
 import { api, useQuery, type Meta, type Onchain, type OnchainMove } from '../api'
-import { Info, PageBar, Panel, Skeleton, Stat } from '../components/ui'
+import { Info, Notice, PageBar, Panel, Skeleton, Stat, Term } from '../components/ui'
 import { NeuralCore } from '../insider/NeuralCore'
 import { ago, flowWord, short, sourceLine, usd, who, txUrl } from '../insider/format'
 import { fmtNum, tone } from '../lib/format'
@@ -90,7 +90,7 @@ function Smart({ d, now }: { d: Onchain; now: number }) {
               <i className="is-short" style={{ width: `${(100 * c.short_usd) / max}%` }} />
             </span>
             <b className={`num ${tone(c.net_usd)}`}>{usd(c.net_usd, true)}</b>
-            <small className="num">{c.n_long}L {c.n_short}S</small>
+            <small className="num">{c.n_long} long, {c.n_short} short</small>
           </li>))}
       </ul>
       <h3 className="label">Changes since the last read</h3>
@@ -139,31 +139,42 @@ function Crowd({ d }: { d: Onchain }) {
   )
 }
 
-function Tiles({ d }: { d: Onchain }) {
+/** The answer first: each reading as a figure and a plain sentence about it. */
+function Lead({ d }: { d: Onchain }) {
   const f = d.flows.BTC
   const btc = d.crowd?.find((c) => c.coin === 'BTC')
   const big = d.smart?.biggest[0]
+  const d1 = d.stables?.total.d1
   return (
-    <div className="tiles">
-      <div className="tile">
-        <span>Bitcoin into exchanges, net, 24 h</span>
+    <div className="ins-lead">
+      <div>
+        <span><Term k="whale">Whale</Term> moves, 24 h</span>
+        <b className="num">{fmtNum(d.counts.btc + d.counts.eth, 0)}</b>
+        <p>{d.counts.btc + d.counts.eth ? 'Large transfers seen on chain' : 'No large transfer seen on chain yet'}: {d.counts.btc} in Bitcoin, {d.counts.eth} in Ethereum and stablecoins.</p>
+      </div>
+      <div>
+        <span>Bitcoin <Term k="exchangeflow">exchange flow</Term>, net 24 h</span>
         <b className="num">{f ? `${f.net > 0 ? '+' : ''}${fmtNum(f.net, 1)} BTC` : '—'}</b>
-        <small>{f ? `${fmtNum(f.in, 0)} in, ${fmtNum(f.out, 0)} out; ${f.moved ? Math.round((100 * f.labelled) / f.moved) : 0}% of ${fmtNum(f.moved, 0)} BTC moved had a label` : 'no big Bitcoin move recorded yet'}</small>
+        <p>{!f ? 'No big Bitcoin move recorded yet, so there is no flow to show.' : !f.in && !f.out ? 'No big move to or from a known exchange wallet yet.' : f.net > 0 ? 'More Bitcoin went into exchanges than came out.' : f.net < 0 ? 'More Bitcoin came out of exchanges than went in.' : 'As much Bitcoin went into exchanges as came out.'}</p>
+        {f && <small>{fmtNum(f.in, 0)} in, {fmtNum(f.out, 0)} out. Only {f.moved ? Math.round((100 * f.labelled) / f.moved) : 0}% of {fmtNum(f.moved, 0)} BTC moved had a known owner.</small>}
       </div>
-      <div className="tile">
-        <span>Stablecoin supply, 24 h</span>
-        <b className={`num ${tone(d.stables?.total.d1)}`}>{usd(d.stables?.total.d1, true, 2)}</b>
-        <small>{d.stables ? d.stables.assets.map((a) => `${a.symbol} ${usd(a.d1, true)}`).join(', ') : 'loading'}</small>
-      </div>
-      <div className="tile">
+      <div>
         <span>Hyperliquid top traders, net</span>
         <b className={`num ${tone(d.smart?.net_usd)}`}>{usd(d.smart?.net_usd, true)}</b>
-        <small>{d.smart ? `${d.smart.traders} traders${big ? `; biggest: ${big.coin} ${big.side} ${usd(big.usd)}` : ''}` : 'loading'}</small>
+        <p>{!d.smart ? 'Reading their positions.' : `The ${d.smart.traders} top traders hold ${d.smart.net_usd < 0 ? 'more short than long' : d.smart.net_usd > 0 ? 'more long than short' : 'as much long as short'}.`}</p>
+        {big && <small>Biggest: {big.coin} {big.side} {usd(big.usd)}</small>}
       </div>
-      <div className="tile">
-        <span>Binance top traders long, BTC</span>
+      <div>
+        <span>Stablecoin supply, 24 h</span>
+        <b className={`num ${tone(d1)}`}>{usd(d1, true, 2)}</b>
+        <p>{d1 == null ? 'Reading the supply.' : d1 > 0 ? 'There are more digital dollars than a day ago.' : d1 < 0 ? 'There are fewer digital dollars than a day ago.' : 'Supply is unchanged from a day ago.'}</p>
+        {d.stables && <small>{d.stables.assets.map((a) => `${a.symbol} ${usd(a.d1, true)}`).join(', ')}</small>}
+      </div>
+      <div>
+        <span>Binance top traders, Bitcoin</span>
         <b className="num">{pct(btc?.top_long)}</b>
-        <small>{btc ? `${pct(btc.top_long_day)} a day ago; all accounts ${pct(btc.accounts_long)}` : 'loading'}</small>
+        <p>{btc ? `Share of them that is long. It was ${pct(btc.top_long_day)} a day ago.` : 'Reading the ratios.'}</p>
+        {btc && <small>All accounts: {pct(btc.accounts_long)} long</small>}
       </div>
     </div>
   )
@@ -198,30 +209,38 @@ export default function InsiderView({ meta }: { meta: Meta }) {
         </Info>
       </PageBar>
       <div className="page-body">
-        {!d ? <div className="ins-grid"><Panel title="Feeds" className="ins-wide"><div className="ins-pad"><Skeleton h={60} /></div></Panel></div> : (
-          <>
-            <Tiles d={d} />
-            <div className="ins-grid">
-              <Panel title="Feeds" note={d.watching ? `running while this screen is open, then ${d.config.watch_minutes} min` : 'stopped'} className="ins-wide">
-                <Feeds d={d} now={now} />
-              </Panel>
-              <Panel title="Large Bitcoin transactions" note={`≥ ${d.config.btc_min} BTC moved, change excluded · ${d.counts.btc} in 24 h`} className="ins-main">
-                <Moves rows={d.btc} tz={tz} unit="BTC" empty={`No transaction of ${d.config.btc_min} BTC or more yet. The feed reads about five transactions a second.`} />
-              </Panel>
-              <Panel title="Smart money" note="Hyperliquid top traders, net by coin" className="ins-side">
-                <Smart d={d} now={now} />
-              </Panel>
-              <Panel title="Neural core" note="strings = events seen in 24 h, by desk and asset" className="ins-wide">
-                <NeuralCore core={d.core} />
-              </Panel>
-              <Panel title="Large Ethereum and stablecoin moves" note={`≥ ${usd(d.config.usd_min)} · ${d.counts.eth} in 24 h`} className="ins-main">
-                <Moves rows={d.eth} tz={tz} unit="asset" empty="No ETH, USDT or USDC move that size yet. The node is read once a minute." />
-              </Panel>
-              <Panel title="Crowd and stablecoins" note="Binance 1 h, a day ago in grey · DefiLlama" className="ins-side">
-                <Crowd d={d} />
-              </Panel>
+        {!d ? (
+          q.loading || !q.error ? (
+            <div className="ins-grid" role="status" aria-label="Loading the feeds">
+              <Panel title="Right now" className="ins-wide"><div className="ins-lead">{[0, 1, 2, 3, 4].map((i) => <Skeleton key={i} h={96} />)}</div></Panel>
+              <Panel title="Large Bitcoin transactions" className="ins-main"><div className="ins-pad"><Skeleton h={260} /></div></Panel>
+              <Panel title="Top traders' positions" className="ins-side"><div className="ins-pad"><Skeleton h={260} /></div></Panel>
             </div>
-          </>
+          ) : <Notice title="The feeds did not load" action={<button type="button" className="btn btn-quiet btn-sm" onClick={q.refresh}>Try again</button>}>{q.error.message}</Notice>
+        ) : (
+          <div className="ins-grid">
+            <Panel title="Right now" className="ins-wide" plain="What large holders and traders are doing. It describes what happened; none of it is tested as a signal.">
+              <Lead d={d} />
+            </Panel>
+            <Panel title="Large Bitcoin transactions" note={`${d.config.btc_min} BTC or more`} className="ins-main" plain="Each row is one big transfer. A transfer is not the same as a purchase or a sale.">
+              <Moves rows={d.btc} tz={tz} unit="BTC" empty={`No transaction of ${d.config.btc_min} BTC or more yet. The feed reads about five transactions a second.`} />
+            </Panel>
+            <Panel title="Top traders' positions" note="Hyperliquid, by coin" className="ins-side" plain="How much the most profitable accounts this month have bet on a rise (long) or a fall (short).">
+              <Smart d={d} now={now} />
+            </Panel>
+            <Panel title="Large Ethereum and stablecoin moves" note={`${usd(d.config.usd_min)} or more`} className="ins-main" plain="The same list for Ether and the two big digital dollars.">
+              <Moves rows={d.eth} tz={tz} unit="asset" empty="No ETH, USDT or USDC move that size yet. The node is read once a minute." />
+            </Panel>
+            <Panel title="Crowd and stablecoins" note="Binance and DefiLlama" className="ins-side" plain="Which way Binance futures traders lean (grey: a day ago), and how many stablecoins exist.">
+              <Crowd d={d} />
+            </Panel>
+            <Panel title="Neural core" note="seen in 24 h" className="ins-wide" plain="Which kind of event touched which coin. More strings mean more events.">
+              <NeuralCore core={d.core} />
+            </Panel>
+            <Panel title="Feeds" note={d.watching ? `running while this screen is open, then ${d.config.watch_minutes} min` : 'stopped'} className="ins-wide" plain="Where the numbers come from, and whether each source is connected now.">
+              <Feeds d={d} now={now} />
+            </Panel>
+          </div>
         )}
       </div>
     </div>

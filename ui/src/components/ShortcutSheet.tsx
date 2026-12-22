@@ -2,6 +2,7 @@
 import { Dialog } from '../chart/Dialog'
 import { KEYMAP, type Group } from '../lib/keymap'
 import { setState, useStore } from '../lib/store'
+import './symbol-input.css'
 
 // two columns: the long Chart list on its own, the rest stacked beside it
 const COLUMNS: Group[][] = [['Chart'], ['Drawings', 'Watchlist', 'App', 'Not yet']]

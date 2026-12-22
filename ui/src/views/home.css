@@ -12,7 +12,7 @@
   .wl-spark { width: 44px; }
 }
 .home-pane { min-height: 0; min-width: 0; overflow-y: auto; }
-.home-title { display: flex; align-items: center; gap: var(--s1); font-size: 13px; font-weight: 600; }
+.home-title { display: flex; align-items: center; gap: var(--s1); font-size: 15px; font-weight: 600; }
 
 /* panel title row: stays put while the list scrolls */
 .home-sticky { position: sticky; top: 0; z-index: 1; background: var(--bg); }
@@ -78,6 +78,10 @@
 .hc-tabs { display: flex; flex-direction: column; }
 .hc-tabs > [role='tabpanel'] { flex: 1 0 auto; display: flex; flex-direction: column; }
 .hc-tabs:has(.home-empty) .hc-tabbar > .btn { visibility: hidden; }
+/* an empty list takes one line, not a third of the screen: the chart gets the room */
+.home-center:has(.home-empty) { grid-template-rows: minmax(0, 1fr) auto; }
+.home-center .home-empty { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; min-height: 0; padding: var(--s3) var(--s4); text-align: left; }
+.home-center .home-empty > .btn { margin: 0 0 0 auto; }
 
 /* trade plan drafts */
 .ct-draft { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s3); align-items: center; padding: var(--s2) var(--s4); }
@@ -117,7 +121,7 @@
 .qp-top h2 { display: flex; align-items: baseline; gap: var(--s2); font-size: var(--text-lg); min-width: 0; }
 .qp-top h2 b { font-weight: 600; }
 .qp-top h2 span { font-size: var(--text-xs); font-weight: 400; color: var(--faint); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.qp-top .figure { margin-top: var(--s2); font-size: 46px; line-height: 1.05; }
+.qp-top .figure { margin-top: var(--s2); font-size: var(--figure-lead); line-height: 1.05; }
 .qp-chg { font-size: var(--text); }
 .qp-asof { font-size: var(--text-xs); color: var(--faint); }
 
@@ -168,13 +172,11 @@
 
 /* Mac window minimum, 1100px */
 @media (max-width: 1240px) {
-  .home-body { grid-template-columns: 200px minmax(0, 1fr) 290px; }
-  .home-open.wl-row { grid-template-columns: minmax(0, 1fr) auto; } /* no room for the small chart in the narrow column */
-  .wl-spark { display: none; }
-  .wl-last, .wl-chg { grid-column: 2; }
+  .home-body { grid-template-columns: 256px minmax(0, 1fr) 290px; }
+  .home-open.wl-row { grid-template-columns: minmax(0, 1fr) 36px auto; column-gap: 6px; } /* a narrower small chart, never none */
+  .wl-spark { width: 36px; }
   .qp-lv { grid-template-columns: 76px 58px minmax(0, 1fr); }
-  .qp-stats { column-gap: var(--s2); grid-template-columns: repeat(3, auto); justify-content: space-between; } /* content-sized: BTC prices need 81px, the % column 73 */
-  .qp-stat { font-size: var(--text-xs); }
+  .qp-stats { column-gap: var(--s4); grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(6, auto); } /* two columns: in three, BTC prices were cut */
   .qp-hist { font-size: var(--text-xs); }
   .qp-hist th, .qp-hist td { padding-left: 4px; padding-right: 4px; } /* :first/:last-child keep the 16px edges */
 }

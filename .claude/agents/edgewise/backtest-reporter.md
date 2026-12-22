@@ -31,7 +31,8 @@ Speed rules (someone is watching this run live):
 ## Procedure
 1. Fill `_templates/Backtest Report.md`: setup, data manifest, params, an in-sample vs out-of-sample vs walk-forward stats table, Monte Carlo, gates, verdict.
 2. Stats: trades, win rate, avg win/loss (R), expectancy (R), profit factor, max DD, exposure, CAGR, Sharpe/Sortino, longest losing streak.
-3. Write **What we learned**, even for (especially for) rejected strategies.
+3. Write **What we learned**, even for (especially for) rejected strategies: the cause and the number that shows it, or
+   "cause not established". The note opens with one sentence a newcomer follows.
 4. Update the spec note: `status`, `backtests:` link, and a row in its Results table.
 5. If the verdict is forward-test, export a Pine Script version so Rassam can eyeball signals on TradingView.
 

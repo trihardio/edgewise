@@ -14,7 +14,7 @@ import { Flow, ResearchPackView } from '../research/ResearchPack'
 import { AnalystCard } from './AnalystCard'
 import { AverageDown, ConceptsSection } from './Knowledge'
 import { dir, KIND_LABEL, pct, rupiah, shortDate, TIER_LABEL } from './fmt'
-import { Chip, flowTone, Lead, Section, Tile } from './parts'
+import { Lead, Section, Tile, Answer } from './parts'
 import { PickCard } from './Picks'
 import { takeHandoff } from '../lib/handoff'
 
@@ -113,15 +113,15 @@ function Summary({ a, bots }: { a: StockAnalysis; bots: Bot[] | undefined }) {
   const fired = a.setups.strategies.filter((x) => x.fired).length
   return (
     <>
-      <section className="rep-card sa-verdict" aria-label="Verdict">
-        <div className="sa-verdict-head">
-          <VerdictChip verdict={s.bias} tone={s.tone} />
-          {s.score != null && s.max != null ? <b className="num sa-score">{fmtNum(s.score, 1)}<span className="mute"> / {fmtNum(s.max, 0)}</span></b> : null}
-          {a.setups.brief ? <Chip>{TIER_LABEL[a.setups.brief.tier]}</Chip> : <Chip tone="warn">Below the liquidity floor</Chip>}
-          {a.setups.brief ? <Chip tone={flowTone(a.setups.brief.flow_label)}>{a.setups.brief.flow_label}</Chip> : null}
-        </div>
+      <Answer say={<>{a.ticker} reads <span className={s.tone === 'good' ? 'up' : s.tone === 'bad' ? 'dn' : ''}>{s.bias.toLowerCase()}</span>.</>}
+        figs={[
+          ...(s.score != null && s.max != null ? [{ label: 'Score', value: `${fmtNum(s.score, 1)} of ${fmtNum(s.max, 0)}` }] : []),
+          { label: 'Strategies fired', value: `${fired} of ${a.setups.strategies.length}`, note: 'on the last close' },
+          { label: 'Paper plans', value: `${a.setups.plans.length}`, note: a.setups.plans.length ? 'see Trade plan below' : 'none today' },
+            ...(a.setups.brief ? [{ label: 'Liquidity group', value: <span className="bf-say-word">{TIER_LABEL[a.setups.brief.tier]}</span>, note: a.setups.brief.flow_label }] : [{ label: 'Liquidity', value: <span className="bf-say-word">Below the floor</span> }]),
+        ]}>
         <Lead text={s.do} prefix={<b>What to do: </b>} />
-      </section>
+      </Answer>
       <AnalystCard a={a} bots={bots} />
       <div className="bf-two">
         <Section title="Key insights" info="The five facts that carry the read.">
@@ -537,6 +537,7 @@ export function StockAnalysisTab({ stats, controls }: { stats: HTMLElement | nul
           <Picker value={ticker} onPick={(t) => { setTicker(t.toUpperCase()); setTab('Summary') }} />
           <button type="button" className="btn btn-quiet btn-sm" disabled={q.loading} onClick={q.refresh}>{q.loading ? 'Loading…' : 'Refresh'}</button>
         </>, controls) : null}
+      <p className="bf-intro">Type an IDX stock code or company name above. You get a verdict, what is wrong, what to watch and, when a tested strategy fires, a paper plan.</p>
       {!a && q.loading ? <Waiting key={ticker} ticker={ticker} />
         : !a ? <Notice title={`No analysis for ${ticker}`} action={<button type="button" className="btn btn-quiet btn-sm" onClick={q.refresh}>Try again</button>}>{q.error?.message ?? 'Pick an IDX stock code.'}</Notice>
         : (

@@ -901,6 +901,12 @@ def paper_account() -> JSONResponse:
     return JSONResponse(sanitize(paper_broker.snapshot()))
 
 
+@app.get("/api/paper/summary")
+def paper_summary() -> JSONResponse:
+    """The bots' ledger in totals, read from disk without prices or a sync."""
+    return JSONResponse(sanitize(paper_broker.summary()))
+
+
 @app.get("/api/paper/hand")
 def paper_hand_account() -> JSONResponse:
     """The same for Rassam's own paper trades (forwardtest/hand.py)."""

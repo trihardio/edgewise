@@ -62,9 +62,12 @@ def run_backtest(spec: StrategySpec, symbol: str, df: pd.DataFrame, oos: float =
          "is": metrics.stats(t_is, e_is, spec.timeframe, eq0),
          "oos": metrics.stats(t_oos, e_oos, spec.timeframe, float(e_oos.iloc[0]) if len(e_oos) else eq0),
          "x2": metrics.stats(stress.trades, stress.equity, spec.timeframe, eq0)}
-    g = metrics.gates(s["oos"], s["is"], s["x2"])
+    # risk.yaml: every gate is judged out of sample, so the 2x-cost gate reads the stress run's trades after the cut
+    x2_oos = stress.trades[stress.trades["entry_time"] >= cut] if cut is not None and len(stress.trades) else stress.trades
+    s2 = {"trades": len(x2_oos), "expectancy_r": float(x2_oos["r"].mean()) if len(x2_oos) else 0.0}
+    g = metrics.gates(s["oos"], s["is"], s2)
     out: dict[str, Any] = {
-        "spec": spec, "symbol": symbol, "result": res, "stats": s, "gates": g,
+        "spec": spec, "symbol": symbol, "result": res, "stats": s, "gates": g, "x2_oos": s2,
         "verdict": metrics.verdict(g), "cut": cut, "oos_frac": oos, "engine": "native",
         "period": f"{df.index[0]:%Y-%m-%d} → {df.index[-1]:%Y-%m-%d}", "paths": None}
     if write_report:

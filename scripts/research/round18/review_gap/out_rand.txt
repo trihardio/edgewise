@@ -1,0 +1,1 @@
+drop a random 20% of coins, 12 draws: with crash exit mean 5.89%/yr (min 5.60, max 6.27); without 5.09 (min 4.59, max 5.79); crash exit better in 10; year ranges with exit 2025 2.43..3.37, 2026 2.55..3.93; without 2025 1.56..5.05, 2026 1.69..2.51

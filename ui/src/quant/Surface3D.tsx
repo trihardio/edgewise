@@ -55,7 +55,7 @@ export function Surface3D({ z, cols, rows, colTitle, rowTitle, fmt, h, label, id
       return `rgb(${stops[i].map((v, k) => Math.round(v + (stops[i + 1][k] - v) * (f - i))).join(' ')})`
     }
     const ink = css.getPropertyValue('--faint').trim(), rule = css.getPropertyValue('--line-strong').trim()
-    const seam = css.getPropertyValue('--chart-bg').trim(), mark = css.getPropertyValue('--text-1').trim()
+    const seam = css.getPropertyValue('--panel-2').trim(), mark = css.getPropertyValue('--text-1').trim()
     const [z0, z1] = extent(z.flat())
     const nr = z.length, nc = cols.length
     const sin = Math.sin(view.yaw), cos = Math.cos(view.yaw), sp = Math.sin(view.pitch), cp = Math.cos(view.pitch)

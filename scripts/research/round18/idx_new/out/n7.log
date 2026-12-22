@@ -1,0 +1,18 @@
+[slot after 0s]
+ex_rights  h 5 n  55 abs -4.60 excess -4.85 t -2.7 med -4.83 odd -5.94 even -3.46 win 0.18
+ex_rights  h20 n  55 abs -3.07 excess -3.51 t -0.9 med -9.27 odd -1.60 even -5.98 win 0.36
+ex_rights  h40 n  54 abs -4.89 excess -5.81 t -1.2 med -17.35 odd -3.84 even -8.47 win 0.29
+ex_rights  h60 n  54 abs -1.83 excess -4.07 t -0.7 med -14.36 odd +2.85 even -13.40 win 0.35
+new_shares h 5 n 215 abs +0.23 excess +0.06 t +0.1 med -1.30 odd +1.60 even -1.77 win 0.34
+new_shares h20 n 213 abs -0.89 excess -1.29 t -0.9 med -4.34 odd +0.25 even -3.18 win 0.34
+new_shares h40 n 213 abs -3.16 excess -3.79 t -2.1 med -8.02 odd -1.92 even -6.06 win 0.32
+new_shares h60 n 213 abs -2.03 excess -4.09 t -1.9 med -9.78 odd -0.71 even -8.21 win 0.34
+       day code  factor  growth
+2023-11-09 SGER   0.941   1.062
+2023-11-27 PDPP   0.814   1.225
+2024-01-03 PANR   0.956   1.156
+2024-01-10 MAYA   0.562   2.212
+2024-04-22 PYFA   0.214  21.000
+2024-05-28 SGER   0.280   3.571
+2024-06-21 TPMA   0.910   1.332
+2024-11-11 KLAS   0.594   1.683

@@ -55,8 +55,10 @@ rupiah, the risk gauges and the calendar), the report's Friday, and last week's 
 
 ## Rules
 - Use the report's numbers as given. Never retype a number you cannot find in it or in a dated source.
-- Every claim about a cause carries a date and a source. A cause you could not source goes in `unknowns`, or is marked
-  "(unverified)". Do not explain an index move with a story the sources do not carry.
+- Every cause carries a date and a source; without one it goes in `unknowns` or is marked "(unverified)". In `cause`, name
+  the best rival cause too and the fact that separates the two. A timing match alone is "coincided with". `confidence`:
+  high = a primary source, timing that fits and the rival ruled out; low = nothing separates them. Many outlets
+  carrying one wire story are one source.
 - IDX foreign flow in rupiah is an estimate: say so. A flow period marked flat has no direction: say "about flat".
 - Variance ratios say random walk for most liquid IDX stocks and for the IHSG, and [[Market Breadth]] is the only market
   filter that held up out of sample ([[2026-11-27 Time-series tests on IDX]]): describe breadth and never promise a

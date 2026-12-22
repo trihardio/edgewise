@@ -6,16 +6,23 @@
   --q-surf-lo: var(--line-strong);
   --q-surf-hi: var(--ind-3);
   container-type: inline-size;
+  grid-template-rows: auto auto auto minmax(0, 1fr); /* title, tab groups, the tab's sentence, body */
 }
-/* the eleven tabs sit in the page bar: they scroll sideways at narrow widths, never wrap */
-.q .pagebar-end { flex: 0 1 auto; min-width: 0; }
-.q-tabs { min-width: 0; overflow-x: auto; scrollbar-width: none; }
-.q-tabs::-webkit-scrollbar { display: none; }
+/* the tabs, in three named groups under the page bar. One tablist: the groups are only a way to read it */
+.q-nav[role='tablist'] { flex: none; display: flex; flex-wrap: wrap; gap: var(--s3); }
+.q-group { display: grid; gap: 2px; min-width: 0; padding: var(--s2) var(--s2) var(--s1); background: var(--bg); border-radius: var(--radius-panel); flex: 3 1 auto; }
+.q-group:first-child { flex-grow: 6; }
+.q-group:last-child { flex-grow: 4; }
+.q-group-name { padding: 0 var(--s3); font-size: var(--text-xs); color: var(--faint); }
+.q-group-tabs { display: flex; flex-wrap: wrap; gap: 2px; }
+.q-tabplain { padding: var(--s2) var(--s4); }
+:root[data-explain='off'] .q { grid-template-rows: auto auto minmax(0, 1fr); }
+:root[data-explain='off'] .q-nav[role='tablist'] { margin-bottom: var(--s3); }
 
 /* every row is as tall as its content: a table panel (a scroller) in the body's grid was squeezed to fit the window and cut mid-row */
 .q .page-body { grid-auto-rows: max-content; }
 .q .page-body > .notice, .q .page-body > .skeleton { flex: none; }
-.q .page-body > .notice { background: var(--bg); max-width: none; border: 1px solid var(--line-strong); }
+.q .page-body > .notice { background: var(--bg); max-width: none; border-radius: var(--radius-panel); }
 .q .page-body > .skeleton { margin: var(--s4); }
 /* the market map fills the column under the bar */
 .q .page-body.is-map { display: grid; grid-template-rows: minmax(0, 1fr); align-content: stretch; overflow: hidden; padding-bottom: var(--s3); }
@@ -30,7 +37,7 @@
 .q-tools .q-select { flex: 0 1 260px; } /* Seasonality's "Compare with": a control, not a full-width row */
 
 /* panel grids */
-.q-grid, .q-tiles { flex: none; display: grid; gap: var(--s3); grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.q-grid, .q-tiles { flex: none; display: grid; gap: var(--s4); grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .q-grid.is-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .q-grid.is-one { grid-template-columns: minmax(0, 1fr); }
 .q-basket-in { flex: 1 1 260px; min-width: 0; }
@@ -49,7 +56,7 @@
   .q-grid > .q-panel.is-wide { grid-column: auto; }
 }
 
-.q-panel { flex: none; padding: 0 var(--s3) var(--s3); min-width: 0; animation: fade-in var(--dur-pane) var(--ease); } /* a panel fades in where its placeholder stood */
+.q-panel { flex: none; padding: 0 var(--s4) var(--s4); min-width: 0; animation: fade-in var(--dur-pane) var(--ease); } /* a panel fades in where its placeholder stood */
 /* panels in one row are as tall as the tallest, so the content is spread, not left hanging at the top: a panel's
    closing figures sit on its bottom edge, and a list or table that is the whole panel stretches its rows */
 .q-grid > .q-panel, .q-pos > .q-panel { display: flex; flex-direction: column; }
@@ -60,7 +67,12 @@
 .q-panel.is-side { background: var(--panel-2); }
 .q-scroll-x { overflow-x: auto; }
 .q-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px var(--s3); min-height: 36px; }
-.q-head .panel-head { padding: 0; align-items: center; min-height: 28px; } /* the same box with or without an (i), so headings in one row sit at one y */
+.q-head .panel-head { padding: 0; align-items: center; min-height: 28px; }
+.q-head { padding-top: var(--s2); }
+.q-head .select, .q-head .q-select { height: 30px; }
+/* two lines kept for the plain sentence, so the figures in one row start at one height */
+.q-panel > .plain { padding: 0 0 var(--s2); min-height: calc(3em + var(--s2)); }
+.q-tiles .q-panel > .plain { min-height: 0; } /* the same box with or without an (i), so headings in one row sit at one y */
 .q-aside { display: flex; align-items: center; gap: var(--s2); min-width: 0; }
 .q-src { font-size: var(--text-xs); color: var(--faint); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .q-lead { display: flex; align-items: baseline; gap: var(--s3); margin: 2px 0 var(--s3); min-height: 52px; }
@@ -74,7 +86,7 @@
 .q-note.is-foot { flex: none; margin: 0; padding: 0; max-width: none; }
 
 /* tiles: one figure each */
-.q-tiles .q-panel { padding-bottom: var(--s3); }
+.q-tiles .q-panel { padding-bottom: var(--s4); }
 .q-tiles .figure { margin: 2px 0 var(--s1); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 /* Seasonality compare: one row per market in a tile */
 .q-two { margin: 2px 0 var(--s2); display: grid; gap: 2px; }
@@ -84,14 +96,14 @@
 .q-tile-sub { margin: 0; font-size: var(--text-sm); color: var(--mute); line-height: 1.45; }
 
 /* facts under a chart */
-.q-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: var(--s2) var(--s3); margin: var(--s3) 0 0; }
+.q-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); align-items: start; gap: var(--s3); margin: var(--s3) 0 0; }
 .q-facts.is-two { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: var(--s3); }
 .q-facts dt { font-size: var(--text-xs); color: var(--mute); }
 .q-facts dd { margin: 1px 0 0; font-size: var(--text-sm); font-weight: 600; }
-.q-facts dd span { font-weight: 400; margin-left: 4px; }
+.q-facts dd span { display: block; font-weight: 400; }
 
 /* plots */
-.q-plot { position: relative; background: var(--chart-bg); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.q-plot { position: relative; background: var(--panel-2); border-radius: var(--radius); overflow: hidden; }
 .q-plot svg { display: block; touch-action: none; }
 .q-axis text, .q-axis-x { fill: var(--faint); font: 400 10.5px var(--font-num); font-variant-numeric: tabular-nums; }
 .q-gl { stroke: var(--line); }
@@ -108,7 +120,7 @@
 .q-line { fill: none; stroke: var(--c); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
 .q-line.is-ink { stroke-width: 1.5; }
 .q-line.is-s3 { stroke-dasharray: 6 4; } /* a second cue beside colour: lilac and sky sit close for some eyes */
-.q-dot { fill: var(--c); stroke: var(--chart-bg); stroke-width: 2; pointer-events: none; }
+.q-dot { fill: var(--c); stroke: var(--panel-2); stroke-width: 2; pointer-events: none; }
 .q-pt { fill: var(--c); opacity: 0.5; transition: opacity var(--fast) var(--ease); } /* Risk: one week in the beta scatter */
 .q-pt[data-on='true'] { opacity: 1; }
 .q-fit { stroke: var(--text-1); stroke-width: 1.5; pointer-events: none; }
@@ -236,7 +248,7 @@
 .q-vt th:first-child { text-align: left; }
 .q-vt [data-atm='true'] { color: var(--text-1); font-weight: 600; }
 .q-vt td.is-empty { color: var(--faint); }
-.q-verdict { margin: var(--s3) 0 0; padding: var(--s2) var(--s3); border-left: 2px solid var(--line-strong); font-size: var(--text-sm); line-height: 1.5; color: var(--text-2); max-width: 78ch; }
+.q-verdict { margin: var(--s3) 0 0; padding: var(--s2) 0 0; border-top: 1px solid var(--line); font-size: var(--text-sm); line-height: 1.5; color: var(--text-2); max-width: 78ch; }
 .q-verdict b { color: var(--text-1); font-weight: 600; }
 
 /* Range forecast & sizing (Volatility tab) */
@@ -260,14 +272,14 @@
 
 /* loading stand-ins: a heading row and short blocks, never one tall slab */
 .q-ph { display: grid; gap: var(--s3); padding-top: 4px; }
-.q .page-body > .q-ph { padding: var(--s3); background: var(--bg); border: 1px solid var(--line-strong); }
+.q .page-body > .q-ph { padding: var(--s4); background: var(--bg); border-radius: var(--radius-panel); }
 .q-grid > .notice, .q-grid > .q-note { grid-column: 1 / -1; }
 .q-row .btn, .q-tools .btn { height: 27px; } /* the same height as a Pick button beside it */
 .q-tiles .q-head { min-height: 30px; }
 .q-panel .q-tools { padding-left: 0; padding-right: 0; background: none; } /* a form inside a panel lines up with the panel's text */
 
 /* Positioning: tiles, then a 12-column grid of panels (7+5, 4+8, 12) */
-.q-pos { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s3); align-content: start; min-width: 0; }
+.q-pos { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s4); align-content: start; min-width: 0; }
 .q-pos > * { grid-column: span 12; min-width: 0; }
 .q-pos > .is-c4 { grid-column: span 4; }
 .q-pos > .is-c5 { grid-column: span 5; }
@@ -286,7 +298,7 @@
 .q-pos .q-econ { width: 100%; }
 /* crowding scatter */
 .q-dotbtn { cursor: pointer; outline: none; }
-.q-dotbtn circle:not(.q-hit) { fill: var(--data); opacity: 0.85; stroke: var(--chart-bg); stroke-width: 1.5; }
+.q-dotbtn circle:not(.q-hit) { fill: var(--data); opacity: 0.85; stroke: var(--panel-2); stroke-width: 1.5; }
 .q-dotbtn text { fill: var(--text-2); font: 500 10.5px var(--font-num); dominant-baseline: middle; pointer-events: none; }
 .q-dotbtn[data-on='true'] circle:not(.q-hit) { fill: var(--accent); opacity: 1; }
 .q-dotbtn[data-on='true'] text { fill: var(--text-1); font-weight: 600; }
@@ -323,3 +335,15 @@
 .q-mark.is-s3 { background: transparent; border: 2px solid var(--c); }
 .q-key.is-dot { width: 9px; height: 9px; border-radius: 50%; vertical-align: -1px; }
 .q-key.is-ring { background: transparent; border: 2px solid var(--c); box-sizing: border-box; }
+
+/* Overview: the headline figures */
+.q-now { flex: none; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--s4); }
+.q-now .tile > b { font-size: 30px; font-weight: 400; letter-spacing: -0.02em; }
+@container (max-width: 1180px) { .q-now { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* narrower windows: tighter tabs keep the three groups on one row, and a tile heading that wraps does not push its figure down */
+@container (max-width: 1220px) {
+  .q-nav [role='tab'] { padding: 0 var(--s2); }
+  .q-nav[role='tablist'] { gap: var(--s2); }
+  .q-tiles .q-head { min-height: 52px; align-content: center; }
+}

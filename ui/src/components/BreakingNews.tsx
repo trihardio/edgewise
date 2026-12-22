@@ -1,7 +1,7 @@
 // The bell in the top bar: breaking news across all markets (GET /api/news/breaking). Only stories that passed the server's
 // verification rules (config/news.yaml, `breaking:`) arrive here; each row opens its article in a new tab. The badge counts
 // stories newer than the last time the list was opened. Native popover: light dismiss and Esc come free.
-import { Bell } from 'lucide-react'
+import { Megaphone } from 'lucide-react'
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { api, useQuery, type BreakingItem, type NewsGroup } from '../api'
 import { ago } from '../lib/format'
@@ -50,7 +50,7 @@ export function BreakingNews() {
     <>
       <button ref={bell} type="button" className="bk-btn" popoverTarget="breaking-news" onClick={place} aria-label={`Breaking news${fresh ? `, ${fresh} new` : ''}`}
         title="Breaking news that can move your markets">
-        <Bell size={16} strokeWidth={1.6} aria-hidden="true" />
+        <Megaphone size={17} strokeWidth={1.6} aria-hidden="true" />
         {fresh > 0 && <b className="bk-badge num" aria-hidden="true">{fresh > 9 ? '9+' : fresh}</b>}
       </button>
       <div id="breaking-news" ref={pop} popover="auto" className="bk-pop" role="dialog" aria-label="Breaking news" style={style}>

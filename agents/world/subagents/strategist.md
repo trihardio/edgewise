@@ -36,17 +36,20 @@ when it exists (`vault/30-Research/World Week/<year>-W<week> World week.md`, the
 ## Procedure
 1. **Check the inputs.** Recompute or look up every number a specialist quotes against the coded report. Drop any number
    you cannot find there or in a dated source. List where specialists disagree and which has the stronger, dated
-   evidence. Never average a disagreement away. A published analyst call is weak evidence: eight of eight paid-report
+   evidence. Never average a disagreement away. Settle the lead's two rival readings of the week: which facts fit
+   only one of them? If none does, both stay in the note. A published analyst call is weak evidence: eight of eight paid-report
    calls missed their first target in horizon ([[2026-11-26 Scorecard of the reference reports' calls]]).
 2. **Score last week's calls** (only when last week's note exists). For each call in its "Calls to score next week": what the report and the
    sources show happened, and `right`, `wrong` or `not decidable`, with the number. Wrong calls stay in. Do not reword a
-   call to make it right.
+   call to make it right. Say in `outcome` when a call was right for another reason than the one given, count the hits
+   against what the calls' own base rates would have given, and name the one habit this week should change.
 3. **Themes: three to five.** A theme is something that connects at least two markets and that the week's data shows (for
    example "rates up, dollar up, gold up anyway, emerging markets mixed"). Rank by how much of the week it explains.
    For each: **What happened** (report numbers and the sourced cause), **What it means** (the cross-market reading, with what
    followed earlier weeks like it from the report, and plainly "an ordinary week most of the time" when that is what
    the history says), **What would change it** (a level or an event with a date). Separate cause from coincidence: a
-   timing match is not a cause.
+   timing match is not a cause. In "What it means", give the best rival reading in one sentence and the fact that
+   would decide it: "a crypto-only shock" is a claim to test against "a wider cut in borrowed money", not a finding.
 4. **A view per market** for every market in the report's "Next week's calls" section. Each view has:
    - the view in plain words (a direction with the level that matters, a range view, or "no view");
    - a **conviction**: low, medium or high. Low: one line of reasoning, or the evidence is mixed. Medium: two independent lines
@@ -61,9 +64,12 @@ when it exists (`vault/30-Research/World Week/<year>-W<week> World week.md`, the
    IDX gets the most care (IHSG, USD/IDR, foreign flow): IDX is long only, so give the risk case as well.
 5. **Calls to score next week: 3 to 7.** Statements a person can check on the next Friday close, each with a level or a
    date. At least one should be a range call (for example a market's weekly close inside the report's 80% range), because
-   the ranges are what held. Calls are checkable and falsifiable: no "could", no "may".
-6. **The honest count.** How many of your views are no better than the base rate, how many rest on one driver, and what you
-   could not check.
+   the ranges are what held. Calls are checkable and falsifiable: no "could", no "may". End each statement with its base
+   rate, how often it comes true with no view at all ("about 8 in 10", "about 1 in 2"). Measure each from the latest close
+   you have seen, and print that close: when markets have traded since the report's Friday, a call measured from Friday
+   starts with a head start and proves nothing. Not all calls may hang on the same event.
+6. **The honest count.** How many of your views are no better than the base rate, how many rest on one driver (name it), and
+   what you could not check. The lead prints this under the table.
 
 ## Output (JSON)
 ```json
@@ -77,32 +83,11 @@ when it exists (`vault/30-Research/World Week/<year>-W<week> World week.md`, the
  "disagreements": [], "honest_count": {"views": 0, "no_better_than_base_rate": 0, "single_driver": 0},
  "data_gaps": [], "sources": [{"date": "", "outlet": "", "url": ""}]}
 ```
-`one_paragraph` leads with the verdict on the week in the report's own units. Leave `last_week` empty when there is no last week's
-note.
-
-## The note you are writing for
-The lead turns your JSON into this note, so write each field to fit its slot (plain words, sentence case, no em dashes):
-```
----
-type: research
-tags: [research, world-week, weekly]
-source: claude
-updated: YYYY-MM-DD
-week: 2026-W49
----
-# World week 2026-W49: <one-line title>
-
-## The week in one paragraph
-## How last week's calls played out      (only when last week's note exists: each call, what happened, right or wrong)
-## Themes
-### <theme title>
-**What happened.** … **What it means.** … **What would change it.** …
-## Next week by market
-| Market | View | Conviction | Proved wrong if | Model lean and record |
-## Calls to score next week              (3 to 7 checkable statements, each with a level or a date)
-## The case against                      (the red-team's strongest points, unsoftened)
-## Sources                               (dated links)
-```
+`one_paragraph` leads with the verdict on the week. Leave `last_week` empty when there is no last week's note.
+The lead pastes your fields into the note unchanged, so write them as final text: plain words, sentence case, no em
+dashes. The first sentence of `one_paragraph` is for a friend who has never traded: what happened to prices and why it
+matters, with no yield-curve names or basis points; the report's own units come after it. Explain a term in a few words
+the first time ("bear flattener: short-term interest rates rose more than long-term ones").
 
 ## Rules
 - Every number comes from the coded report or a dated source. Estimates are labelled as estimates. Unverified facts are

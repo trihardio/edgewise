@@ -23,8 +23,8 @@ risk first, no hype.
 **Name:** the product is called **Lemma** in the app since 2026-11-27 (`config/settings.yaml` → `app.name`, D-086). The repo,
 the Python package, the vault and the bot prompts still say Edgewise; that wider rename waits for Rassam's ask.
 Scaffold + **strategy base** work: YAML strategies → native backtest → vault report (`docs/strategy-dsl.md`).
-Agent runtime runs bots on Rassam's Claude subscription (`make agent`, D-008). **Theo** (D-202, `agents/lemma/`) is the chat button
-at the bottom right of every screen: one Sonnet run per question, which reads the app by GET only (`python -m edgewise app PATH`). Tools: 66 ready,
+Agent runtime runs bots on Rassam's Claude subscription (`make agent`, D-008). **Theo** (D-202, `agents/lemma/`) is the Ask Theo button
+in the top bar of every screen: one Sonnet run per question, which reads the app by GET only (`python -m edgewise app PATH`). Tools: 66 ready,
 30 planned, 3 stubs on 2026-12-22 (`config/tools.yaml`). Build order: `vault/00-System/Roadmap.md`.
 Do not start a new phase unless Rassam asks; `/next` proposes the next step.
 **Paper forward tests** (`src/edgewise/forwardtest/`): the crypto and IDX forward bots trade the Screener's setups on
@@ -40,7 +40,8 @@ called from the bot loop with its own ledger, the research code copied unchanged
 - `/idea`, `/new-strategy`, `/backtest`, `/next` → skills in `.claude/skills/` (Dev loop: `vault/00-System/Dev Mode.md`).
 - Rassam's personal to-dos live in `TODO.md`; build work lives on `vault/00-System/Dev Board.md`.
 **UI:** don't design screens or styling until asked. Rassam does the visual design himself (see `ui/README.md`, D-007).
-  Since the 2026-12-01 rework (D-134) every screen follows `ui/DESIGN.md`: one centred column, a title strip, tiles, panels.
+  Every screen follows `ui/DESIGN.md` (redrawn 2026-12-22, D-216): graphite panels without outlines, the answer first, one plain
+  sentence per panel, `Term` on jargon (`ui/src/lib/glossary.ts`), all of it hidden when Explain mode is off.
 - **Every prompt:** no mistakes, no hallucinations, no shortcuts, and no loops or going back and forth on the same line
   (each pass spends Rassam's credits). Verify facts against the source and name it; measure, don't guess; say what was
   tested and what could not be.

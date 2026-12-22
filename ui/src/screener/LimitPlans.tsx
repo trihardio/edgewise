@@ -19,15 +19,10 @@ export const away = (from: number, v: number) => {
 const when = (t: number, tz: string) => new Date(t * 1000).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: tz })
 const cap = (s: string) => s[0].toUpperCase() + s.slice(1)
 
-function Why({ p }: { p: LimitPlan }) {
-  return (
-    <Info label="Limit plan">
-      {p.thesis} Invalidation: {p.invalidation} The level runs from {p.zone[0]} to {p.zone[1]}. Risking the normal amount makes the
-      position about {fmtNum(p.size_pct, 0)}% of the balance, before the position cap. Fees cost {fmtNum(p.cost_r, 2)}R.
-      {p.tps?.length ? ` The strategy's part exits stay at the same prices: ${p.tps.map((t) => `${fmtNum(t.pct, 0)}% at ${fmtNum(t.r, 1)}R`).join(', ')}.` : ''}
-    </Info>
-  )
-}
+export const limitWhy = (p: LimitPlan) =>
+  `${p.thesis} Invalidation: ${p.invalidation} The level runs from ${p.zone[0]} to ${p.zone[1]}. Risking the normal amount makes the `
+  + `position about ${fmtNum(p.size_pct, 0)}% of the balance, before the position cap. Fees cost ${fmtNum(p.cost_r, 2)}R.`
+  + (p.tps?.length ? ` The strategy's part exits stay at the same prices: ${p.tps.map((t) => `${fmtNum(t.pct, 0)}% at ${fmtNum(t.r, 1)}R`).join(', ')}.` : '')
 
 function Actions({ paper, symbol, spec, side, p, jobId, onChart }: {
   paper: PaperOpen; symbol: string; spec: string; side: Side; p: LimitPlan; jobId: string | null; onChart: () => void
@@ -43,25 +38,22 @@ function Actions({ paper, symbol, spec, side, p, jobId, onChart }: {
   )
 }
 
-/** The line under a setup, in the same columns as its market plan. */
+/** The line under a setup, in the same columns as its market plan. Its reasoning opens with the setup's row above. */
 export function SetupLimit({ r, p, tz, paper, jobId, onChart }: {
   r: ScanRow; p: LimitPlan; tz: string; paper: PaperOpen; jobId: string | null; onChart: () => void
 }) {
   const target = p.targets[p.targets.length - 1]
   return (
     <tr className="scn-lim">
-      <td colSpan={2} />
-      <th scope="row" className="scn-left"><span className="mute">{tickerOf(r.symbol)} limit plan</span></th>
-      <td className={r.side === 'long' ? 'up' : 'dn'}>{r.side === 'long' ? 'Long' : 'Short'}</td>
-      <td className="scn-left" colSpan={3}>
-        <span className="scn-status">{cap(p.level)}<Why p={p} /></span>
-        <span className="scn-against">{p.against}</span>
-      </td>
-      <td className="num">{fmtPrice(r.symbol, p.entry)} <span className="mute">{away(r.plan.entry, p.entry)}</span></td>
-      <td className="num">{fmtPrice(r.symbol, p.stop)} <span className="mute">{away(p.entry, p.stop)}</span></td>
-      <td className="num">{fmtPrice(r.symbol, target)} <span className="mute">{away(p.entry, target)}</span></td>
+      <td />
+      <th scope="row" className="scn-left"><span className="mute">{tickerOf(r.symbol)} limit plan</span><span className="scn-sub">Untested</span></th>
+      <td />
+      <td className="scn-left"><span className="mute">{cap(p.level)}</span><span className="scn-sub num">until {when(p.expires, tz)}</span></td>
+      <td className="num">{fmtPrice(r.symbol, p.entry)}<span className="scn-sub">{away(r.plan.entry, p.entry)}</span></td>
+      <td className="num">{fmtPrice(r.symbol, p.stop)}<span className="scn-sub">{away(p.entry, p.stop)}</span></td>
+      <td className="num">{fmtPrice(r.symbol, target)}<span className="scn-sub">{away(p.entry, target)}</span></td>
       <td className="num">{fmtNum(p.rr, 1)}</td>
-      <td className="scn-left"><span className="mute">until {when(p.expires, tz)}</span></td>
+      <td className="scn-wide" />
       <Actions paper={paper} symbol={r.symbol} spec={r.spec} side={r.side} p={p} jobId={jobId} onChart={onChart} />
     </tr>
   )
@@ -97,7 +89,7 @@ export function CoinPlans({ res, tz, paper, jobId, onChart }: {
           <table className="scn-table">
             <thead>
               <tr>
-                <th scope="col">Trade</th><th scope="col">Risk</th><th scope="col" className="scn-left">Coin</th><th scope="col">Side</th>
+                <th scope="col">Grade</th><th scope="col">Risk</th><th scope="col" className="scn-left">Coin</th><th scope="col">Side</th>
                 <th scope="col" className="scn-left">Level</th><th scope="col">Checks</th><th scope="col">Price</th><th scope="col">Limit</th>
                 <th scope="col">Stop</th><th scope="col">Target</th><th scope="col">R:R</th><th scope="col" className="scn-left">Valid until</th>
                 <th scope="col"><span className="sr-only">Paper limit order and chart</span></th>
@@ -111,8 +103,8 @@ export function CoinPlans({ res, tz, paper, jobId, onChart }: {
                   <th scope="row" className="scn-left"><b>{tickerOf(c.symbol)}</b><VenueLogos venues={c.venues} symbol={c.symbol} /></th>
                   <td className={s === 'long' ? 'up' : 'dn'}>{s === 'long' ? 'Long' : 'Short'}</td>
                   <td className="scn-left">
-                    <span className="scn-status">{cap(p.level)} <span className="mute num">{c.tf}</span><Why p={p} /></span>
-                    <span className="scn-against">{p.against}</span>
+                    <span className="scn-status">{cap(p.level)} <span className="mute num">{c.tf}</span><Info label="Limit plan">{limitWhy(p)} {p.against}</Info></span>
+                    <span className="scn-sub">Untested</span>
                   </td>
                   <td className="num">{p.met}/{p.total}</td>
                   <td className="num">{fmtPrice(c.symbol, c.price)}</td>

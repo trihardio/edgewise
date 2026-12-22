@@ -1,0 +1,61 @@
+id,base,version,design_value,unit,file
+1,flow book,DOM+ flat 24,1.709,sr,out/overlay_flow_design.csv
+2,flow book,DOMv+ flat 24,1.92,sr,out/overlay_flow_design.csv
+3,flow book,VOL- flat 24,1.736,sr,out/overlay_flow_design.csv
+4,flow book,MACRO flat 24,1.584,sr,out/overlay_flow_design.csv
+5,flow book,MACRO flat 72,1.502,sr,out/overlay_flow_design.csv
+6,flow book,CASC- flat 24,1.718,sr,out/overlay_flow_design.csv
+7,flow book,SWEEP+ flat 72,1.803,sr,out/overlay_flow_design.csv
+8,flow book,LIQ flat 168,2.084,sr,out/overlay_flow_design.csv
+9,flow book,LIQ flat 72,1.879,sr,out/overlay_flow_design.csv
+10,flow book,LIQ half 168,2.042,sr,out/overlay_flow_design.csv
+11,flow book,DOMv+ half 24,1.923,sr,out/overlay_flow_design.csv
+12,flow book,any down shock flat 24,1.527,sr,out/overlay_flow_design.csv
+13,flow book,"MACRO flat 24, out 2h before",1.56,sr,out/overlay_flow_design.csv
+14,flow book,DOMv+ block 2d,2.014,sr,out/overlay_block_design.csv
+15,flow book,MACRO block 1d,1.876,sr,out/overlay_block_design.csv
+16,flow book,SWEEP+ block 3d,1.994,sr,out/overlay_block_design.csv
+17,flow book,LIQ block 7d,2.295,sr,out/overlay_block_design.csv
+18,flow book,cover short after its DUMP 24h,1.991,sr,out/dump_design.csv
+19,flow book,cover short after its DUMP 72h,1.947,sr,out/dump_design.csv
+20,flow book,cover short after its PUMP 24h,1.862,sr,out/dump_design.csv
+21,"listing short, 1h bars",exit on DOM+,-8.27,total_R_change,out/listing_design.csv
+22,"listing short, 1h bars",stop off 24h after DOM+,-0.47,total_R_change,out/listing_design.csv
+23,"listing short, 1h bars",exit on DOM-,-5.71,total_R_change,out/listing_design.csv
+24,"listing short, 1h bars",stop off 24h after DOM-,0.1,total_R_change,out/listing_design.csv
+25,"listing short, 1h bars",exit on DOMv+,-6.12,total_R_change,out/listing_design.csv
+26,"listing short, 1h bars",stop off 24h after DOMv+,-0.1,total_R_change,out/listing_design.csv
+27,"listing short, 1h bars",exit on DOMv-,-4.3,total_R_change,out/listing_design.csv
+28,"listing short, 1h bars",stop off 24h after DOMv-,-1.76,total_R_change,out/listing_design.csv
+29,"listing short, 1h bars",exit on CASC-,-3.59,total_R_change,out/listing_design.csv
+30,"listing short, 1h bars",stop off 24h after CASC-,1.05,total_R_change,out/listing_design.csv
+31,"listing short, 1h bars",exit on CASC+,-0.78,total_R_change,out/listing_design.csv
+32,"listing short, 1h bars",stop off 24h after CASC+,-2.01,total_R_change,out/listing_design.csv
+33,"listing short, 1h bars",exit on LIQ,-2.84,total_R_change,out/listing_design.csv
+34,"listing short, 1h bars",stop off 24h after LIQ,0.02,total_R_change,out/listing_design.csv
+35,"listing short, 1h bars",exit on SWEEP-,-12.96,total_R_change,out/listing_design.csv
+36,"listing short, 1h bars",stop off 24h after SWEEP-,7.07,total_R_change,out/listing_design.csv
+37,"listing short, 1h bars",exit on SWEEP+,-13.22,total_R_change,out/listing_design.csv
+38,"listing short, 1h bars",stop off 24h after SWEEP+,6.72,total_R_change,out/listing_design.csv
+39,"listing short, 1h bars",exit on VOL-,1.27,total_R_change,out/listing_design.csv
+40,"listing short, 1h bars",stop off 24h after VOL-,1.06,total_R_change,out/listing_design.csv
+41,"listing short, 1h bars",exit on VOL+,-3.36,total_R_change,out/listing_design.csv
+42,"listing short, 1h bars",stop off 24h after VOL+,-1.29,total_R_change,out/listing_design.csv
+43,"listing short, 1h bars",exit on MACRO,-12.28,total_R_change,out/listing_design.csv
+44,"listing short, 1h bars",stop off 24h after MACRO,0.6,total_R_change,out/listing_design.csv
+45,"listing short, 1h bars",stop only on an hourly close,0.093,gain R,out/listing_design.txt
+46,"listing short, 15m bars","touch, stop-price fill",0.025,gain R,out/stops_design.csv
+47,"listing short, 15m bars",close 1h,0.076,gain R,out/stops_design.csv
+48,"listing short, 15m bars",close 4h,0.115,gain R,out/stops_design.csv
+49,"listing short, 15m bars",close 1d,0.148,gain R,out/stops_design.csv
+50,"listing short, 15m bars","close 1h, hard 1.5",0.071,gain R,out/stops_design.csv
+51,"listing short, 15m bars","close 1h, hard 2",0.072,gain R,out/stops_design.csv
+52,"listing short, 15m bars",touch at 1.25x distance,0.077,gain R,out/stops_design.csv
+53,shock snapback entry,VOL- 24h,1.344,net,out/snap2_design.csv
+54,shock snapback entry,DOM+ 24h,1.03,net,out/snap2_design.csv
+55,shock snapback entry,CASC- 24h,1.446,net,out/snap2_design.csv
+56,shock snapback entry,union 24h,0.811,net,out/snap2_design.csv
+57,shock snapback entry,union 48h,0.405,net,out/snap2_design.csv
+58,shock snapback entry,union 24h stop 4%,0.553,net,out/snap2_design.csv
+59,shock snapback entry,union 24h top 40,0.807,net,out/snap2_design.csv
+60,shock snapback entry,union 24h alts only,1.353,net,out/snap2_design.csv

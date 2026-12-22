@@ -5,7 +5,7 @@ import type { Plan } from '../api'
 import { fmtNum, fmtPrice, fmtQty, fmtR, marketOf, tickerOf } from '../lib/format'
 import { usePlan } from '../lib/plan'
 import { setPlan, setState } from '../lib/store'
-import { Seal, Segmented, Skeleton } from './ui'
+import { Seal, Segmented, Skeleton, Term } from './ui'
 
 const SIDES = ['Long', 'Short'] as const
 
@@ -46,7 +46,7 @@ function PlanPanelImpl({ symbol }: { symbol: string }) {
 
       <div className="pp-lead" data-stale={stale}>
         {plan && rr !== undefined ? (
-          <><b className="figure">{fmtR(rr, 1)}</b><span className="mute">to target 1</span></>
+          <><b className="figure">{fmtR(rr, 1)}</b><span className="mute"><Term k="rr">reward to risk</Term>, target 1</span></>
         ) : plan ? (
           <p className="mute">Add a first target to see reward to risk.</p>
         ) : p.loading ? (
@@ -68,9 +68,9 @@ function PlanPanelImpl({ symbol }: { symbol: string }) {
 
       {plan && (
         <div data-stale={stale} className="pp-sized">
-          <div className="kv"><span>Size</span><b className="num">{fmtQty(plan.qty)} {unitOf(symbol, plan)}</b></div>
+          <div className="kv"><span>How much to buy or sell</span><b className="num">{fmtQty(plan.qty)} {unitOf(symbol, plan)}</b></div>
           <div className="kv">
-            <span>Risk at stop, fees in</span>
+            <span>You lose if wrong, fees in</span>
             <b className="num">{equity > 0 ? fmtNum((plan.loss_at_stop / equity) * 100, 2) + '% · ' : ''}{fmtPrice(symbol, plan.loss_at_stop)} {plan.currency}</b>
           </div>
           {d.targets.length > 1 && plan.targets.slice(1).map((t, i) => (

@@ -50,16 +50,16 @@
 
 /* the next 4 hours (brief/CryptoForecast.tsx): candles as on the chart, one neutral band, since red and green mean down and up */
 .cf { display: grid; gap: var(--s3); min-width: 0; }
-.cf-body { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: var(--s4); align-items: start; }
+.cf-body { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 600px), 1fr)); gap: var(--s4); align-items: start; }
 .cf-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); font-size: var(--text-lg); font-weight: 600; }
 .cf-head .mute { font-size: var(--text-sm); font-weight: 400; }
-.cf-chart { width: 100%; height: auto; display: block; }
+.cf-chart { width: 100%; height: auto; max-height: 220px; display: block; }
 .cf-chart text { fill: var(--text-2); font-size: 11px; }
 .cf-now { stroke: var(--line-strong); stroke-dasharray: 3 3; }
 .cf-band { fill: color-mix(in srgb, var(--text-2) 24%, transparent); }
 .cf-reach { fill: none; stroke: var(--mute); stroke-width: 1.5; stroke-dasharray: 4 4; }
-.cf-candle line { stroke: var(--down); }
-.cf-candle rect:not(.cf-hit) { fill: var(--down); }
+.cf-candle line { stroke: var(--chart-down); }
+.cf-candle rect:not(.cf-hit) { fill: var(--chart-down); }
 .cf-candle[data-up] line { stroke: var(--text-1); }
 .cf-candle[data-up] rect:not(.cf-hit) { fill: var(--text-1); }
 .cf-chart .cf-hit { fill: transparent; }
@@ -69,3 +69,4 @@
 .cf-table td > * { display: flex; width: fit-content; margin-bottom: 4px; white-space: nowrap; }
 .cf-sub { color: var(--mute); font-size: var(--text-xs); }
 .cf-edge { font-size: var(--text-sm); line-height: 1.5; color: var(--text-2); max-width: 80ch; }
+.bf .cb-tiles .rep-tile { background: var(--bg); border-radius: var(--radius-panel); padding: var(--s4); }

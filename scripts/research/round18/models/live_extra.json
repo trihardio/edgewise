@@ -1,0 +1,85 @@
+{
+ "close_bands_pooled_before_D183": {
+  "model": {
+   "n": 1160,
+   "share": 0.7319,
+   "wilson": [
+    0.706,
+    0.757
+   ],
+   "day_block_ci": [
+    0.626,
+    0.823
+   ],
+   "days": 10,
+   "width_pct": 3.061,
+   "interval_score_pct": 6.929
+  },
+  "shown": {
+   "n": 1160,
+   "share": 0.7974,
+   "wilson": [
+    0.773,
+    0.82
+   ],
+   "day_block_ci": [
+    0.694,
+    0.88
+   ],
+   "days": 10,
+   "width_pct": 3.768,
+   "interval_score_pct": 6.927
+  }
+ },
+ "close_bands_pooled_since_D183": {
+  "model": {
+   "n": 1708,
+   "share": 0.7781,
+   "wilson": [
+    0.758,
+    0.797
+   ],
+   "day_block_ci": [
+    0.723,
+    0.827
+   ],
+   "days": 13,
+   "width_pct": 2.15,
+   "interval_score_pct": 3.18
+  },
+  "shown": {
+   "n": 1708,
+   "share": 0.7974,
+   "wilson": [
+    0.778,
+    0.816
+   ],
+   "day_block_ci": [
+    0.762,
+    0.833
+   ],
+   "days": 13,
+   "width_pct": 2.288,
+   "interval_score_pct": 3.18
+  }
+ },
+ "rows_stamped_after_their_target_closed": {
+  "hours": 5,
+  "of": 222
+ },
+ "on_time_only_alts": {
+  "n": 216,
+  "champion": 0.4907,
+  "dvol": 0.5187,
+  "gain": 18,
+  "loss": 11,
+  "n_dvol": 214
+ },
+ "on_time_only_btc": {
+  "n": 215,
+  "champion": 0.493
+ },
+ "hours_logged_per_day": 18.19,
+ "dvol_720_reached": "2027-01-18",
+ "direction_720_reached_D183_reopen": "2027-01-10"
+}

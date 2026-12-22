@@ -1,7 +1,9 @@
 // Renders a bot answer parsed by lib/markdown.ts as React elements. Bold, italics, inline code and http(s) links
 // inside a line; everything else stays literal text. No HTML is ever injected.
-import type { ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
+import { sections } from '../desk/answer'
 import { parseBlocks, type Block } from '../lib/markdown'
+import './deskmarkdown.css'
 
 /** `code`, **bold**, *italic* and [text](https://…) inside a line; everything else is literal text. */
 export function inline(text: string): ReactNode[] {
@@ -73,4 +75,34 @@ function render(b: Block, i: number): ReactNode {
 
 export function DeskMarkdown({ source }: { source: string }) {
   return <div className="md selectable">{parseBlocks(source).map(render)}</div>
+}
+
+/** The start of a section's first text, shown beside its closed heading. */
+const peek = (blocks: Block[]) => {
+  const b = blocks.find((x) => x.kind === 'p' || x.kind === 'ul' || x.kind === 'ol')
+  const text = (b?.kind === 'p' ? b.text : b?.kind === 'ul' || b?.kind === 'ol' ? b.items[0]?.text ?? '' : '').replace(/[*`]|\]\([^)]*\)|\[/g, '')
+  return text.length > 140 ? `${text.slice(0, text.lastIndexOf(' ', 140))}…` : text
+}
+
+/** A long answer, one fold per heading: the text before the first heading and the first section stand open (every section
+ * does with `open`, for an answer that has no figures above it). One heading or none: plain text. */
+export function FoldedMarkdown({ source, open = false }: { source: string; open?: boolean }) {
+  const [all, setAll] = useState(open)
+  const { intro, list } = sections(parseBlocks(source))
+  if (list.length < 2) return <DeskMarkdown source={source} />
+  return (
+    <div className="md-folds">
+      {intro.length > 0 && <div className="md selectable">{intro.map(render)}</div>}
+      {/* keyed by `all`, so the button sets every fold again after some were opened by hand */}
+      <div key={String(all)}>
+        {list.map((s, i) => (
+          <details key={i} className="md-fold" open={all || i === 0}>
+            <summary><b>{inline(s.title)}</b><span aria-hidden="true">{peek(s.blocks)}</span></summary>
+            <div className="md selectable">{s.blocks.map(render)}</div>
+          </details>
+        ))}
+      </div>
+      <button type="button" className="md-all" onClick={() => setAll(!all)}>{all ? 'Close the sections' : 'Open every section'}</button>
+    </div>
+  )
 }

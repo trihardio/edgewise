@@ -1,0 +1,6 @@
+id,what,frozen_before_results,file
+R1,equal risk (inverse volatility),yes,out_base.txt
+R2,equal risk contribution with correlations halved (primary),yes,out_base.txt
+R3,R2 + 60-day volatility target + drawdown brake,yes,out_base.txt
+TODAY,three equal accounts as sized on paper now,yes,out_after.txt
+PLAN,R2 at B 0.088 in two accounts without transfers; gapA takes idle crypto money,no: written after the R1-R3 results,out_after.txt

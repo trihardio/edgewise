@@ -42,6 +42,7 @@ import pandas as pd
 import yaml
 
 from edgewise.backtest import engine, metrics, pumps, report, service
+from edgewise.backtest.grade import rules_key
 from edgewise.core.jsonsafe import sanitize
 from edgewise.data import binance_budget, breadth, heatmap
 from edgewise.data.market import SourceDown, load_ohlcv
@@ -254,7 +255,8 @@ def run_one(spec: StrategySpec, mode: str, symbol: str, name: str, start: str, o
         cap, soft = ((int(MODES[mode][k]) * per_day if MODES[mode][k] else None) for k in ("cap_days", "soft_days"))
         s = stock_spec(spec, mode, symbol, cap, pumps.filter_rules(market_of(symbol), per_day) if filter_ == "clean" else None,
                        soft)
-        out = service.run_backtest(s, symbol, df, oos, write_report=False)
+        cut_at = metrics.common_cut(start, end, oos) if isinstance(oos, float) else oos  # one date for every stock
+        out = service.run_backtest(s, symbol, df, cut_at, write_report=False)
         full = service.full_result(out)
         full["id"] = f"{service.BATCH_PREFIX}{job_id}.{full['id']}"
         full["batch"] = {"job_id": job_id, "mode": mode, "time_stop_bars": s.exit["time_stop_bars"],
@@ -277,7 +279,8 @@ def run_one(spec: StrategySpec, mode: str, symbol: str, name: str, start: str, o
             x2 = out["stats"]["x2"]
             pool = {"r": [float(x) for x in t["r"]], "wins": int((t["pnl"] > 0).sum()), "pct": pct, "is_r": is_r,
                     "trades": trade_records(t, symbol, row["value_traded"]),
-                    "x2": (x2.get("expectancy_r"), int(x2.get("trades") or 0))}
+                    "x2": (x2.get("expectancy_r"), int(x2.get("trades") or 0)),
+                    "x2_oos": (out["x2_oos"]["expectancy_r"], out["x2_oos"]["trades"])}
             row |= pct_stats(pct, float(MODES[mode]["min_gain_pct"]))
     except SourceDown:
         raise  # the source is down for every stock: _run_job stops the batch
@@ -562,10 +565,17 @@ def detail(rows: list[dict[str, Any]], pools: dict[str, dict[str, Any]], mode: s
     x2 = [pools[r["symbol"]]["x2"] for r in ok if r["symbol"] in pools and pools[r["symbol"]]["x2"][0] is not None]
     x2_n = sum(n for _, n in x2)
     x2_exp = sum(e * n for e, n in x2) / x2_n if x2_n else None
+    gate2 = [p.get("x2_oos", p["x2"]) for r in ok if (p := pools.get(r["symbol"]))]  # the gate: out-of-sample trades only
+    gate2 = [(e, n) for e, n in gate2 if e is not None and n]
+    x2_gate = sum(e * n for e, n in gate2) / sum(n for _, n in gate2) if gate2 else None
     oos = pooled_stats([t["r"] for t in trades], [t["pct"] for t in trades], [t["bars"] for t in trades], risk_pct)
     is_ = pooled_stats(is_r, risk_pct=risk_pct)
-    g = metrics.gates({**oos, "profit_factor": oos.get("profit_factor") or 0},
-                      is_, {"expectancy_r": x2_exp} if x2_exp is not None else None)
+    # unrounded figures: 0.1496R is under a 0.15R gate, and trades without one loser have no profit factor, not a zero one
+    rs = [t["r"] for t in trades]
+    won, lost = sum(x for x in rs if x > 0), -sum(x for x in rs if x < 0)
+    raw = {"expectancy_r": statistics.fmean(rs), "profit_factor": won / lost if lost else math.inf if won else 0.0} if rs else {}
+    g = metrics.gates({**oos, "profit_factor": 0, **raw},
+                      is_, {"expectancy_r": x2_gate} if x2_gate is not None else None)
     equity: list[dict[str, float]] = []
     level = 1.0
     for t_, grp in pd.Series([t["r"] for t in trades], index=[t["exit_time"] for t in trades]).groupby(level=0):
@@ -830,7 +840,7 @@ def start_job(spec: StrategySpec, mode: str, universe: list[tuple[str, str]], la
     job_id = uuid.uuid4().hex[:12]
     job = {"job_id": job_id, "spec": spec.path.relative_to(ROOT).as_posix() if spec.path else "", "name": spec.name,
            "market": probe.market, "mode": mode, "filter": filter_, "tf": probe.timeframe, "universe": label,
-           "start": effective_start(mode, start), "end": end,
+           "start": effective_start(mode, start), "end": end, "rules": rules_key(spec),
            "oos": oos, "cap_days": MODES[mode]["cap_days"], "soft_days": MODES[mode]["soft_days"], "costs": dataclasses.asdict(engine.Costs.from_spec(probe)),
            "status": "running", "done": 0, "total": len(universe), "rows": [], "summary": None, "report": None,
            "error": None, "started": int(time.time()), "finished": None}

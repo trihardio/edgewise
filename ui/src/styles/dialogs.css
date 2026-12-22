@@ -2,11 +2,11 @@
    the interval and date prompts (.kp), the shortcut sheet (.ks) and the toast. Loaded with base.css, so they are styled
    on every screen: they used to live in the chart screen's CSS, which only loads with the chart (D-156). */
 .dlg {
-  margin: auto; padding: 0; border: 1px solid var(--line-strong); border-radius: var(--radius-panel);
-  background: var(--raised); color: var(--text-1); max-width: calc(100vw - 32px);
+  margin: auto; padding: 0; border: 0; border-radius: var(--radius-panel); box-shadow: var(--shadow-pop);
+  background: var(--bg); color: var(--text-1); max-width: calc(100vw - 32px);
 }
 dialog.dlg:not([open]) { display: none; } /* a variant that sets its own display (.dlg.scn) must not show while shut; this is the same value the browser gives, so the kit's 110 ms exit (display allow-discrete) still runs */
-.dlg::backdrop { background: color-mix(in srgb, var(--bg) 60%, transparent); }
+.dlg::backdrop { background: rgb(5 5 7 / 0.62); }
 .dlg input[type='checkbox'], .dlg input[type='radio'], .dlg input[type='range'] { accent-color: var(--accent); } /* the browser's blue is not in the palette */
 .ss { margin-top: 12vh; width: 560px; }
 .ss-box { display: grid; }
@@ -14,7 +14,7 @@ dialog.dlg:not([open]) { display: none; } /* a variant that sets its own display
 .ss-list { list-style: none; padding: 4px 0; max-height: 50vh; overflow-y: auto; }
 .ss-list:empty { display: none; }
 .ss-opt { display: grid; grid-template-columns: auto 1fr; gap: var(--s3); align-items: baseline; padding: 8px var(--s4); cursor: pointer; }
-.ss-opt[aria-selected='true'] { background: var(--accent-wash); box-shadow: inset 0 0 0 1px var(--accent); }
+.ss-opt[aria-selected='true'] { background: var(--accent-wash); }
 .ss-opt b { font-weight: 500; }
 .ss-msg { padding: 10px var(--s4); line-height: 1.5; }
 .ss-foot { display: flex; flex-wrap: wrap; gap: 6px var(--s4); padding: 10px var(--s4); border-top: 1px solid var(--line); font-size: var(--text-xs); }

@@ -1,7 +1,7 @@
 # Lemma (Edgewise)
 
 Your own trading terminal for **IDX stocks, US stocks, crypto, forex and commodities**. It does research, screening,
-backtesting and paper trading. **Theo**, the assistant behind the button at the bottom right, answers any market
+backtesting and paper trading. **Theo**, the assistant behind the **Ask Theo** button in the top bar, answers any market
 question from the app's own data and the web. Everything runs on your Mac and your own Claude subscription.
 
 ## Download the app (Mac or Windows)
@@ -41,7 +41,7 @@ An update is a new zip. The next launch sets up again and keeps your data.
 
    It then builds the app and opens **Lemma**. Next time, open Lemma from the Dock.
 4. **Use it.** The app starts its own server on every launch. In a browser, the same app is at
-   **http://127.0.0.1:8000/**. Press **Theo** at the bottom right and ask, for example, *"Will the US dollar strengthen
+   **http://127.0.0.1:8000/**. Press **Ask Theo** at the top right and ask, for example, *"Will the US dollar strengthen
    or weaken over the next year?"*
 
 **Good to know**

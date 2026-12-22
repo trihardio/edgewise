@@ -76,7 +76,7 @@ function Heston() {
   const [key, setKey] = useState(init)
   const q = useQuery(`q:heston:${key}`, () => api.quant.heston(key), 10 * 60_000)
   return (
-    <Panel title="Heston stochastic volatility" cls="is-full"
+    <Panel title="Heston stochastic volatility" plain="A model that lets nervousness itself change, fitted to option prices." cls="is-full"
       aside={<Pick options={OPTION_KEYS} value={key} onChange={(k) => { setKey(k); save(k) }} label="Option underlying" />}>
       <Ready q={q} h={640} failed="No option quotes to fit">{(h) => <HestonBody h={h} />}</Ready>
     </Panel>
@@ -93,7 +93,7 @@ function VolForecast({ m }: { m: QuantModels }) {
     { key: 'real', label: 'Realised 21d', cls: 'is-ink', pts: g.series.realised },
   ]
   return (
-    <Panel title="Volatility forecast (GARCH)" info={<Info label="About the GARCH forecast">{m.name}, annualised %, since {m.since.slice(0, 4)}. Forecasts drift to the long-run {pct(g.vol_long, 1)},
+    <Panel title="Volatility forecast (GARCH)" plain="A forecast of how big the swings will be, not which way." info={<Info label="About the GARCH forecast">{m.name}, annualised %, since {m.since.slice(0, 4)}. Forecasts drift to the long-run {pct(g.vol_long, 1)},
       closing half the gap every {fmtNum(g.half_life_days, 0)} sessions. The line is the volatility the model expected for each day; the grey line is what the last 21 sessions delivered.</Info>}>
       <p className="q-lead"><b className="figure num">{pct(f21.vol, 1)}</b>
         <span>Expected over the next {f21.days} sessions · the last 21 ran at {pct(g.realised_21, 1)}
@@ -123,7 +123,7 @@ function Jumps({ m }: { m: QuantModels }) {
   const far = j.tails[j.tails.length - 1]
   const per = (v: number) => (v >= 0.67 ? `${fmtNum(v, 1)} a year` : v > 1e-6 ? `1 in ${fmtInt(1 / v)} years` : 'never')
   return (
-    <Panel title="Jumps (Merton)" cls="is-fill" info={<Info label="About the jump model">{m.name}, {fmtInt(m.n)} days to {fmtDay(m.asof)}. Each jump adds a move of typically ±{pct(j.sd, 1)} (average {fmtPct(j.mean, 2)}).
+    <Panel title="Jumps (Merton)" plain="How often sudden large moves happen, on top of ordinary ones." cls="is-fill" info={<Info label="About the jump model">{m.name}, {fmtInt(m.n)} days to {fmtDay(m.asof)}. Each jump adds a move of typically ±{pct(j.sd, 1)} (average {fmtPct(j.mean, 2)}).
       Without jumps the asset runs at {pct(j.vol_diffusive, 1)} a year.</Info>}>
       <p className="q-lead"><b className="figure num">{pct(j.share_of_variance, 0)}</b>
         <span>of the variance comes from jump days: about {fmtNum(j.per_year, 0)} a year</span></p>
@@ -181,7 +181,7 @@ function MeanRev() {
   const [key, setKey] = useState(init)
   const q = useQuery(`q:meanrev:${key}`, () => api.quant.meanrev(key), 15 * 60_000)
   return (
-    <Panel title="Mean reversion" info={<Info label="About mean reversion">The Ornstein-Uhlenbeck model: a level pulled back to its long-run mean, with a half-life.</Info>}
+    <Panel title="Mean reversion" plain="Fear gauges tend to drift back to their usual level. This shows the pull." info={<Info label="About mean reversion">The Ornstein-Uhlenbeck model: a level pulled back to its long-run mean, with a half-life.</Info>}
       aside={<Pick options={INDEX_KEYS} value={key} onChange={(k) => { setKey(k); save(k) }} label="Volatility index" />}>
       <Ready q={q} h={420}>{(r) => <MeanRevBody r={r} />}</Ready>
     </Panel>
@@ -206,7 +206,7 @@ const FAMILY: [string, string, string][] = [
 
 function Family() {
   return (
-    <Panel title="The model family" cls="is-full" info={<Info label="About the model family">What each model adds to the random walk, and what Lemma fits.</Info>}>
+    <Panel title="The model family" plain="The main models of how prices move, and which ones are built here." cls="is-full" info={<Info label="About the model family">What each model adds to the random walk, and what Lemma fits.</Info>}>
       <table className="table q-family">
         <thead><tr><th scope="col">Model</th><th scope="col">What it adds</th><th scope="col">Here</th></tr></thead>
         <tbody>{FAMILY.map(([name, adds, here]) => <tr key={name}><th scope="row">{name}</th><td>{adds}</td><td>{here}</td></tr>)}</tbody>

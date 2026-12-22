@@ -20,7 +20,7 @@
 .qm-gamma-up { --c: var(--up); }
 .qm-gamma-dn { --c: var(--down); }
 .qm-gamma-data { --c: var(--data); }
-.qm-gamma-dot { fill: var(--data); stroke: var(--chart-bg); stroke-width: 1.5; }
+.qm-gamma-dot { fill: var(--data); stroke: var(--panel-2); stroke-width: 1.5; }
 .qm-gamma-dot[data-on='true'] { fill: var(--text-1); }
 .qm-gamma .more .table tbody tr { cursor: pointer; }
 @media (max-width: 1180px) {

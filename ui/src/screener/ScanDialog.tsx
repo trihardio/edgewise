@@ -1,17 +1,17 @@
 // The Screener popup: pick a market and a kind, press Run, and get the symbols that line up with a live strategy now,
 // each graded as a trade with its risk (src/edgewise/screener/scan.py). Plain code on free data, no AI. Paper only.
-import { ChartCandlestick, Play } from 'lucide-react'
-import { Fragment, useEffect, useRef, useState } from 'react'
+import { ChartCandlestick, ChevronRight, Play, X } from 'lucide-react'
+import { useEffect, useRef, useState, type MouseEvent } from 'react'
 import { api, useQuery, type Grade, type Meta, type MoverRow, type ScanJob, type ScanKind, type ScanRow, type ScanToday, type ScreenerGroup, type SizeTest, type TodayRow } from '../api'
 import { Dialog } from '../chart/Dialog'
-import { Info, Notice, Segmented } from '../components/ui'
+import { Collapse, Info, Notice, Segmented, Term } from '../components/ui'
 import { fmtNum, fmtPrice, tickerOf } from '../lib/format'
 import { sizeText } from './sizetest'
 import { openSetup } from '../chart/openSetup'
 import { setState, useStore, type ScanFocus } from '../lib/store'
 import '../tester/tester.css' // .ts-grade, the Tester's grade box
 import './scan.css'
-import { away, CoinPlans, SetupLimit } from './LimitPlans'
+import { away, CoinPlans, limitWhy, SetupLimit } from './LimitPlans'
 import { PaperAll, PaperButton, usePaperOpen, type PaperOpen } from './PaperOpen'
 import { VenueLogos } from './VenueLogos'
 
@@ -48,8 +48,8 @@ function MoversView({ meta, onChart }: { meta: Meta; onChart: (s: string) => voi
         <table className="scn-table">
           <thead><tr>
             <th scope="col" className="scn-left">Symbol</th><th scope="col" className="scn-left">Stage</th><th scope="col">Bias</th>
-            <th scope="col">1h</th><th scope="col">24h</th><th scope="col">RVOL 1h</th><th scope="col">Range 1h</th>
-            <th scope="col">Funding /h</th><th scope="col">OI 1h</th><th scope="col">Value 24h</th><th scope="col"><span className="sr-only">Chart</span></th>
+            <th scope="col">1h</th><th scope="col">24h</th><th scope="col"><Term k="rvol">RVOL</Term> 1h</th><th scope="col">Range 1h</th>
+            <th scope="col"><Term k="funding">Funding</Term> /h</th><th scope="col"><Term k="oi">OI</Term> 1h</th><th scope="col">Value 24h</th><th scope="col"><span className="sr-only">Chart</span></th>
           </tr></thead>
           <tbody>
             {q.data.rows.map((r) => (
@@ -82,71 +82,101 @@ function GradeBox({ grade, label }: { grade: Grade | null; label: string }) {
   return <span className="ts-grade" data-grade={grade ?? undefined} aria-label={`${label} ${grade ?? 'none'}`}>{grade ?? '–'}</span>
 }
 
-function Row({ r, onChart, focused, paper, jobId }: { r: ScanRow; onChart: () => void; focused?: boolean; paper: PaperOpen; jobId: string | null }) {
+const WATCH = 'Watch only, no tested edge'
+
+/** One setup: a line that reads at a glance, and its whole reasoning opening under it. */
+function Row({ r, onChart, onLimitChart, focused, paper, jobId, tz }: {
+  r: ScanRow; onChart: () => void; onLimitChart: () => void; focused?: boolean; paper: PaperOpen; jobId: string | null; tz: string
+}) {
   const tgt = r.plan.targets[r.plan.targets.length - 1]
   const agree = Object.entries(r.flags).filter(([, v]) => v).map(([k]) => FLAGS[k] ?? k)
+  const lim = r.plan.limit
+  const size = sizeText(r.size_test)
+  const [open, setOpen] = useState(!!focused)
   const ref = useRef<HTMLTableRowElement>(null)
-  useEffect(() => { if (focused) ref.current?.scrollIntoView({ block: 'center' }) }, [focused])
+  useEffect(() => { if (focused) { setOpen(true); ref.current?.scrollIntoView({ block: 'center' }) } }, [focused])
+  const press = (e: MouseEvent) => { if (!(e.target as Element).closest('button, a, [popover]')) setOpen((o) => !o) }
+  const eta = r.eta && r.eta.median_days != null
+    ? `~${fmtNum(r.eta.median_days, r.eta.median_days < 3 ? 1 : 0)} ${r.eta.unit}` : null
   return (
-    <tr ref={ref} data-focus={focused || undefined}>
-      <td><GradeBox grade={r.grade} label="Trade grade" /></td>
-      <td><span className="scn-risk" data-risk={r.risk}>{r.risk}</span></td>
-      <th scope="row" className="scn-left">
-        <b>{tickerOf(r.symbol)}</b><VenueLogos venues={r.venues} symbol={r.symbol} />
-        {r.name && !tickerOf(r.symbol).startsWith(r.name) ? <span className="scn-sub">{r.name}</span> : null}
-      </th>
-      <td className={r.side === 'long' ? 'up' : 'dn'}>{r.side === 'long' ? 'Long' : 'Short'}</td>
-      <td className="scn-left">
-        <span className="scn-strat">{r.strategy}</span>
-        <span className="scn-sub num">{r.tf} · strategy grade {r.strategy_grade ?? 'none'}{r.watch_only ? ' · watch only' : ''}</span>
-        <SizeNote t={r.size_test} />
-      </td>
-      <td className="scn-left">
-        <span className="scn-status">
-          {r.fired ? <b className="up">Fired</b> : <span>Setting up</span>}
-          <Info label="What lines up">
-          {r.met} of {r.total} conditions hold on the last closed bar{r.missing.length ? `. Missing: ${r.missing.join('; ')}` : ''}.
-          {' '}Chart checks that agree: {agree.length ? agree.join(', ') : 'none'}.
-          {r.pump ? ` Pump flag: ${r.pump}.` : ''} {r.why.join('. ')}.
-          </Info>
-        </span>
-        {r.missing.length ? <span className="scn-sub" title={r.missing.join('; ')}>needs {r.missing[0]}</span> : null}
-      </td>
-      <td className="num">{r.met}/{r.total}</td>
-      <td className="num">
-        {fmtPrice(r.symbol, r.plan.entry)}
-        {r.plan.entry_stop ? <span className="scn-sub" title={`Bought only if the price trades up to this within ${r.plan.entry_stop.within_bars} sessions of the signal. No fill, no trade.`}>{r.side === 'long' ? 'buy stop' : 'sell stop'}</span> : null}
-        {r.plan.limit === null ? <span className="scn-sub" title="No level to wait at between the price and the stop, or fees would cost over 0.5R">no limit plan</span> : null}
-      </td>
-      <td className="num">{fmtPrice(r.symbol, r.plan.stop)} <span className="mute">{away(r.plan.entry, r.plan.stop)}</span></td>
-      <td className="num">
-        {fmtPrice(r.symbol, tgt)} <span className="mute">{away(r.plan.entry, tgt)}</span>
-        {r.plan.target_note || r.plan.tps?.length || r.plan.manage ? (
-          <Info label="Exit plan">
-            {r.plan.tps?.length ? `${r.plan.tps.map((t, i) => `TP${i + 1}: close ${fmtNum(t.pct, 0)}% at ${fmtPrice(r.symbol, t.price)} (+${fmtNum(t.r, 1)}R)`).join('; ')}; the rest runs to the final exit. ` : ''}
-            {r.plan.manage ? `${r.plan.manage} ` : ''}
-            {r.plan.target_note ? `${r.plan.target_note}. ` : ''}
-            {r.plan.tps?.length || r.plan.manage || r.plan.target_note ? 'A paper trade opened at market does this by itself.' : ''}
-          </Info>
-        ) : null}
-        {r.plan.tps?.length ? <span className="scn-sub">{r.plan.tps.map((t) => `${fmtNum(t.pct, 0)}% at ${fmtNum(t.r, 1)}R`).join(' · ')}</span> : null}
-      </td>
-      <td className="num">{r.rr == null ? '—' : fmtNum(r.rr, 1)}</td>
-      <td className="scn-left">
-        {r.eta && r.eta.median_days != null
-          ? <span title={`${r.eta.hit_pct}% of ${r.eta.n} backtest trades reached ${r.eta.level_r}R; the middle half took ${r.eta.p25_days} to ${r.eta.p75_days} ${r.eta.unit}`}>
-              ~{fmtNum(r.eta.median_days, r.eta.median_days < 3 ? 1 : 0)} {r.eta.unit} <span className="mute">· {fmtNum(r.eta.hit_pct, 0)}% get there</span>
-            </span>
-          : <span className="mute">{r.eta ? `${fmtNum(r.eta.hit_pct, 0)}% get there` : 'no timing yet'}</span>}
-        {r.hold ? <span className="scn-sub">{r.hold}</span> : null}
-      </td>
-      <td className="scn-act">
-        <PaperButton paper={paper} setup={r} jobId={jobId} stop={!!r.plan.entry_stop} />
-        <button type="button" className="scr-icon" title="Open the chart with the setup drawn" aria-label={`Open the ${tickerOf(r.symbol)} chart with the setup drawn`} onClick={onChart}>
-          <ChartCandlestick size={15} strokeWidth={1.6} />
-        </button>
-      </td>
-    </tr>
+    <>
+      <tr ref={ref} className="scn-row" data-focus={focused || undefined} data-open={open} data-lim={lim ? true : undefined} onClick={press}>
+        <td><GradeBox grade={r.grade} label="Trade grade" /></td>
+        <th scope="row" className="scn-left">
+          <button type="button" className="scn-name" aria-expanded={open} title="Show why" onClick={() => setOpen(!open)}>
+            <ChevronRight size={14} strokeWidth={1.8} aria-hidden="true" /><b>{tickerOf(r.symbol)}</b>
+          </button>
+          <VenueLogos venues={r.venues} symbol={r.symbol} />
+          {r.name && !tickerOf(r.symbol).startsWith(r.name) ? <span className="scn-sub">{r.name}</span> : null}
+          <span className="scn-sub" title={r.strategy}>{r.strategy}</span>
+        </th>
+        <td className="scn-left">
+          <b className={r.side === 'long' ? 'up' : 'dn'}>{r.side === 'long' ? 'Long' : 'Short'}</b>
+          <span className="scn-sub scn-riskword" data-risk={r.risk}>{r.risk} risk</span>
+        </td>
+        <td className="scn-left">
+          {r.fired ? <b>Entry fired</b> : <span>Setting up</span>} <span className="mute num">{r.met} of {r.total} rules</span>
+          {r.missing.length ? <span className="scn-sub" title={r.missing.join('; ')}>needs {r.missing[0]}</span> : null}
+          {r.watch_only ? <span className="scn-tag">{WATCH}</span> : null}
+          <SizeNote t={r.size_test} />
+        </td>
+        <td className="num">
+          {fmtPrice(r.symbol, r.plan.entry)}
+          {r.plan.entry_stop ? <span className="scn-sub" title={`Bought only if the price trades up to this within ${r.plan.entry_stop.within_bars} sessions of the signal. No fill, no trade.`}>{r.side === 'long' ? 'buy stop' : 'sell stop'}</span> : null}
+          {lim === null ? <span className="scn-sub" title="No level to wait at between the price and the stop, or fees would cost over 0.5R">no limit plan</span> : null}
+        </td>
+        <td className="num">{fmtPrice(r.symbol, r.plan.stop)}<span className="scn-sub">{away(r.plan.entry, r.plan.stop)}</span></td>
+        <td className="num">{fmtPrice(r.symbol, tgt)}<span className="scn-sub">{away(r.plan.entry, tgt)}</span></td>
+        <td className="num">{r.rr == null ? '—' : fmtNum(r.rr, 1)}</td>
+        <td className="scn-left scn-wide">
+          {eta ?? <span className="mute">no timing yet</span>}
+          {r.eta ? <span className="scn-sub">{fmtNum(r.eta.hit_pct, 0)}% get there</span> : null}
+        </td>
+        <td className="scn-act">
+          <PaperButton paper={paper} setup={r} jobId={jobId} stop={!!r.plan.entry_stop} />
+          <button type="button" className="scr-icon" title="Open the chart with the setup drawn" aria-label={`Open the ${tickerOf(r.symbol)} chart with the setup drawn`} onClick={onChart}>
+            <ChartCandlestick size={15} strokeWidth={1.6} />
+          </button>
+        </td>
+      </tr>
+      {lim ? <SetupLimit r={r} p={lim} tz={tz} paper={paper} jobId={jobId} onChart={onLimitChart} /> : null}
+      <tr className="scn-detail">
+        <td colSpan={10}>
+          <Collapse open={open}>
+            <div className="scn-why selectable">
+              <section>
+                <h4>What lines up</h4>
+                <p>{r.met} of {r.total} conditions hold on the last closed bar.{r.missing.length ? ` Missing: ${r.missing.join('; ')}.` : ''}</p>
+                <p>Chart checks that agree: {agree.length ? agree.join(', ') : 'none'}.{r.pump ? ` Pump flag: ${r.pump}.` : ''}</p>
+                {r.why.length ? <p className="scn-cap">{r.why.join('. ')}.</p> : null}
+              </section>
+              <section>
+                <h4>The strategy</h4>
+                <p>{r.strategy}, on {r.tf} bars. Backtest grade {r.strategy_grade ?? 'none'}.</p>
+                {r.watch_only ? <p className="scn-warn">{WATCH}. It is a retired strategy, shown to watch.</p> : null}
+                {size ? <p>{size.text}. {size.title}</p> : null}
+              </section>
+              <section>
+                <h4>Getting out</h4>
+                {r.plan.tps?.length ? <p>{r.plan.tps.map((t, i) => `TP${i + 1}: close ${fmtNum(t.pct, 0)}% at ${fmtPrice(r.symbol, t.price)} (+${fmtNum(t.r, 1)}R)`).join('; ')}; the rest runs to the final exit.</p> : null}
+                {r.plan.manage || r.plan.target_note ? <p>{r.plan.manage ? `${r.plan.manage} ` : ''}{r.plan.target_note ? `${r.plan.target_note}.` : ''}</p> : null}
+                {r.plan.tps?.length || r.plan.manage || r.plan.target_note ? <p>A paper trade opened at market does this by itself.</p> : <p>Stop at {fmtPrice(r.symbol, r.plan.stop)}, target at {fmtPrice(r.symbol, tgt)}.</p>}
+                {r.eta && eta ? <p>{r.eta.hit_pct}% of {r.eta.n} backtest trades reached {r.eta.level_r}R; the middle half took {r.eta.p25_days} to {r.eta.p75_days} {r.eta.unit}.</p> : null}
+                {r.eta && !eta ? <p>{fmtNum(r.eta.hit_pct, 0)}% get there; no timing yet.</p> : null}
+                {r.hold ? <p>{r.hold}</p> : null}
+              </section>
+              {lim ? (
+                <section>
+                  <h4>Limit plan, untested</h4>
+                  <p>{limitWhy(lim)}</p>
+                  <p className="scn-warn">{lim.against}</p>
+                </section>
+              ) : null}
+            </div>
+          </Collapse>
+        </td>
+      </tr>
+    </>
   )
 }
 
@@ -174,7 +204,7 @@ function TodayView({ data, error, meta, onChart, day, paper }: {
           <table className="scn-table">
             <thead>
               <tr>
-                <th scope="col">Trade</th><th scope="col" className="scn-left">Symbol</th><th scope="col">Side</th>
+                <th scope="col">Grade</th><th scope="col" className="scn-left">Symbol</th><th scope="col">Side</th>
                 <th scope="col" className="scn-left">Strategy</th><th scope="col" className="scn-left">Status</th>
                 <th scope="col" className="scn-left">Now</th><th scope="col">First seen</th><th scope="col">Last seen</th>
                 <th scope="col">Scans</th><th scope="col"><span className="sr-only">Paper trade and chart</span></th>
@@ -191,11 +221,12 @@ function TodayView({ data, error, meta, onChart, day, paper }: {
                   <td className={r.side === 'long' ? 'up' : 'dn'}>{r.side === 'long' ? 'Long' : 'Short'}</td>
                   <td className="scn-left">
                     <span className="scn-strat">{r.strategy}</span>
-                    <span className="scn-sub num">{r.tf} · strategy grade {r.strategy_grade ?? 'none'}{r.watch_only ? ' · watch only' : ''}</span>
+                    <span className="scn-sub num">{r.tf}, strategy grade {r.strategy_grade ?? 'none'}</span>
+                    {r.watch_only ? <span className="scn-tag">{WATCH}</span> : null}
                     <SizeNote t={r.size_test} />
                   </td>
                   <td className="scn-left">
-                    {r.fired ? <b className="up">Fired</b> : <span>Setting up {r.met}/{r.total}</span>}
+                    {r.fired ? <b>Entry fired</b> : <span>Setting up, {r.met} of {r.total}</span>}
                     {!r.fired && r.ever_fired ? <span className="scn-sub">fired earlier {day === 'today' ? 'today' : 'that day'}</span> : null}
                   </td>
                   <td className="scn-left">{r.listed_now ? 'Listed' : <span className="mute">Gone</span>}</td>
@@ -303,7 +334,7 @@ export function ScanDialog({ open, onClose, meta, focus }: {
     <Dialog open={open} onClose={onClose} label="Scan for setups" className="scn">
       <header className="scn-head">
         <h2>Scan for setups</h2>
-        <p className="mute">Symbols where most of a {res?.watch_only ? 'retired' : 'live'} strategy's conditions hold now, graded as a trade. Paper only.</p>
+        <p className="mute">Symbols where most of a {res?.watch_only ? 'retired' : 'live'} strategy's conditions hold now, graded as a trade. Press a row to see why. Paper only.</p>
       </header>
       <div className="scn-bar">
         <Segmented options={Object.keys(MARKETS)} value={marketLabel} onChange={setMarket} label="Market" />
@@ -373,10 +404,11 @@ export function ScanDialog({ open, onClose, meta, focus }: {
                 <table className="scn-table">
                   <thead>
                     <tr>
-                      <th scope="col">Trade</th><th scope="col">Risk</th><th scope="col" className="scn-left">Symbol</th>
-                      <th scope="col">Side</th><th scope="col" className="scn-left">Strategy</th><th scope="col" className="scn-left">Status</th>
-                      <th scope="col">Met</th><th scope="col">Entry</th><th scope="col">Stop</th><th scope="col">Target</th>
-                      <th scope="col">R:R</th><th scope="col" className="scn-left">To target</th><th scope="col"><span className="sr-only">Paper trade and chart</span></th>
+                      <th scope="col"><Term k="grade">Grade</Term></th><th scope="col" className="scn-left">Symbol and strategy</th>
+                      <th scope="col" className="scn-left">Side</th><th scope="col" className="scn-left">Rules</th><th scope="col">Entry</th>
+                      <th scope="col"><Term k="stop">Stop</Term></th><th scope="col"><Term k="target">Target</Term></th>
+                      <th scope="col"><Term k="rr">R:R</Term></th><th scope="col" className="scn-left scn-wide">Time to target</th>
+                      <th scope="col" className="scn-act"><span className="sr-only">Paper trade and chart</span></th>
                     </tr>
                   </thead>
                   <tbody>
@@ -385,13 +417,8 @@ export function ScanDialog({ open, onClose, meta, focus }: {
                         openSetup(r.symbol, { tf: meta.timeframes.includes(r.tf) ? r.tf : undefined, plan: { side: r.side, entry: pl.entry, stop: pl.stop, targets: pl.targets } })
                         onClose()
                       }
-                      const lim = r.plan.limit
-                      return (
-                        <Fragment key={`${r.symbol}:${r.spec}:${r.side}`}>
-                          <Row r={r} focused={isFocus(r)} paper={paper} jobId={job?.job_id ?? null} onChart={() => chart(r.plan)} />
-                          {lim ? <SetupLimit r={r} p={lim} tz={meta.display_timezone} paper={paper} jobId={job?.job_id ?? null} onChart={() => chart(lim)} /> : null}
-                        </Fragment>
-                      )
+                      return <Row key={`${r.symbol}:${r.spec}:${r.side}`} r={r} focused={isFocus(r)} paper={paper} jobId={job?.job_id ?? null} tz={meta.display_timezone}
+                        onChart={() => chart(r.plan)} onLimitChart={() => { if (r.plan.limit) chart(r.plan.limit) }} />
                     })}
                   </tbody>
                 </table>
@@ -401,6 +428,7 @@ export function ScanDialog({ open, onClose, meta, focus }: {
         ) : null}
         </>) : null}
       </div>
+      <button type="button" className="scn-x" aria-label="Close" title="Close (Esc)" onClick={onClose}><X size={16} strokeWidth={1.8} aria-hidden="true" /></button>
     </Dialog>
   )
 }

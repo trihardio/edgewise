@@ -3,10 +3,10 @@
 // ranked watchlist with measured odds: paper only, and nothing on this screen places or simulates an order.
 import { useRef, useState } from 'react'
 import { api, invalidate, useQuery, type Brief, type BriefCall, type Meta } from '../api'
-import { CallSection, CallTiles, callWords } from '../brief/Call'
+import { CallSection, CallTiles, callWords, liveRead } from '../brief/Call'
 import { CryptoBriefTab } from '../brief/CryptoBrief'
 import { BreadthSection, ForeignSection } from '../brief/Flow'
-import { IndexSection, IndexTiles, MorningSection, OutsideSection } from '../brief/Market'
+import { IndexSection, MorningSection, OutsideSection } from '../brief/Market'
 import { OutlookSection } from '../brief/Outlook'
 import { PicksSection, RiskMapSection } from '../brief/Picks'
 import { ScorecardSection } from '../brief/Scorecard'
@@ -16,10 +16,12 @@ import { StocksSection } from '../brief/Stocks'
 import { StorySection } from '../brief/Story'
 import { VixSection } from '../brief/Vix'
 import { WorldWeekTab } from '../brief/WorldWeek'
+import { dir, pct, rate } from '../brief/fmt'
+import { Answer } from '../brief/parts'
 import { Select } from '../components/Select'
-import { Notice, PageBar, Skeleton, Stat } from '../components/ui'
+import { More, Notice, PageBar, Skeleton, Stat, Term } from '../components/ui'
 import { VerdictChip } from '../desk/ReportVisuals'
-import { fmtClock, tzAbbrev } from '../lib/format'
+import { fmtClock, fmtNum, tzAbbrev } from '../lib/format'
 import '../desk/report.css'
 import './brief.css'
 import { takeHandoff } from '../lib/handoff'
@@ -80,23 +82,59 @@ export default function BriefView() {
       </Notice>
     )
   } else {
+    const ix = brief.index
+    const c = live ? call.data : undefined
+    const read = c ? liveRead(c) : null
+    const hit = c?.horizons.find((h) => h.key === 'next')!.morning.record
+    const picks = [...(brief.picks.intraday ?? []), ...(brief.picks.swing ?? []), ...(brief.picks.bagger ?? [])]
+    const on = picks.filter((p) => p.fired).length
+    const jump = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
     body = (
       <>
-        {/* the answer first: the call and what backs it, or (a past date has no live call) the day's index figures */}
-        {live ? (call.data ? <CallTiles c={call.data} /> : null) : <IndexTiles brief={brief} />}
+        {/* the answer first: what happened, what the call says next, and how much to trust it */}
+        <Answer
+          say={<><Term k="ihsg">IHSG</Term> closed at {fmtNum(ix.close, 2)}, <span className={dir(ix.change_pct)}>{pct(ix.change_pct)}</span> on the day.
+            {read ? <> Next session: {read.call === 'No call' ? 'no call either way' : `leaning ${read.side}`}.</> : live ? <> Next session: {call.error ? 'the call did not load' : 'the call is loading'}.</> : <> Bias then: {ix.bias}.</>}</>}
+          sub={picks.length ? `${picks.length} stocks are on the watchlist; ${on ? `${on} with the entry on` : 'none has its entry on yet'}.` : 'No stock is on the watchlist today.'}
+          figs={[
+            ...(c && read && hit ? [
+              { label: 'Chance of a higher close', value: rate(read.p_up), note: c.night_in ? 'the 08:45 reading' : '16:30 reading: no measured edge' },
+              { label: 'Calls right at 08:45', value: rate(hit.hit, 1), note: `${fmtNum(hit.n, 0)} past calls; always “up” gets ${rate(hit.always_up, 1)}` },
+            ] : []),
+            { label: 'Entries on', value: `${on} of ${picks.length}`, note: 'watchlist stocks, paper only' },
+          ]}>
+          {brief.status.validated
+            ? <VerdictChip verdict={brief.status.paper_only ? 'Validated · paper only' : 'Validated'} tone="good" />
+            : <VerdictChip verdict="Not validated · paper only" tone="warn" />}
+          {/Problems:/.test(brief.status.note) ? <span className="bf-say-warn">Some checks could not run.</span> : null}
+          <More label="Status in full"><p className="selectable">{brief.status.note}</p></More>
+          <nav className="bf-jump" aria-label="In this brief">
+            {[['bf-happened', 'What happened'], ['bf-next', 'What is next'], ['bf-watch', 'What to watch'], ['bf-picks', 'Picks']].map(([id, t]) =>
+              <button key={id} type="button" className="btn btn-quiet btn-sm" onClick={() => jump(id)}>{t}</button>)}
+          </nav>
+        </Answer>
         <div className="bf-grid">
-          {live ? <CallSection q={call} /> : null}
-          {live ? <div className="bf-c5 bf-stackcol"><MorningSection brief={brief} wide /><BreadthSection brief={brief} wide /></div>
-            : <><MorningSection brief={brief} wide /><BreadthSection brief={brief} wide /></>}
-          <PicksSection brief={brief} />
+          <h2 className="bf-h" id="bf-happened">What happened</h2>
+          <IndexSection brief={brief} />
           <StorySection brief={brief} />
-          <IndexSection brief={brief} tiles={live} />
-          {brief.outlook ? <div className="bf-c7 bf-stackdv"><OutlookSection brief={brief} wide /><RiskMapSection brief={brief} /></div> : <RiskMapSection brief={brief} />}
-          <VixSection brief={brief} />
-          <OutsideSection brief={brief} tz={tz} />
+          <BreadthSection brief={brief} />
           <ForeignSection brief={brief} />
-          <ScorecardSection brief={brief} />
+
+          <h2 className="bf-h" id="bf-next">What is likely next</h2>
+          {live ? <div>{call.data ? <CallTiles c={call.data} /> : null}</div> : null}
+          {live ? <CallSection q={call} /> : null}
+          <MorningSection brief={brief} wide={!live} />
+          {brief.outlook ? <OutlookSection brief={brief} /> : null}
+          <VixSection brief={brief} wide={!brief.outlook} />
+
+          <h2 className="bf-h" id="bf-watch">What to watch</h2>
+          <RiskMapSection brief={brief} />
+          <OutsideSection brief={brief} tz={tz} wide />
+
+          <h2 className="bf-h" id="bf-picks">Picks and stocks</h2>
+          <PicksSection brief={brief} />
           <StocksSection stocks={brief.stocks} />
+          <ScorecardSection brief={brief} />
         </div>
       </>
     )
@@ -140,14 +178,6 @@ export default function BriefView() {
           : page === 'week' ? <WorldWeekTab tz={tz} stats={statsSlot} controls={ctlSlot} />
             : <>
               {problem ? <p className="bf-problem" role="alert">The brief could not be rebuilt: {problem}</p> : null}
-              {brief ? (
-                <p className="bf-status" data-tone={brief.status.validated ? undefined : 'warn'} role="note">
-                  {brief.status.validated
-                    ? <VerdictChip verdict={brief.status.paper_only ? 'Validated · paper only' : 'Validated'} tone="good" />
-                    : <VerdictChip verdict="Not validated · paper only" tone="warn" />}
-                  <span className="bf-status-note selectable" title={brief.status.note}>{brief.status.note}</span>
-                </p>
-              ) : null}
               {body}
             </>}
         </div>

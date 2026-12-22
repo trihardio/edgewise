@@ -36,6 +36,7 @@ VIX and stocks, and the calendar), the report's Friday, and last week's thesis n
    and open interest from a dated source when the crypto specialist has not covered them.
 6. **What is crowded.** One short list of crowded trades across all of the above, each with its evidence and the way it
    would unwind (a catalyst, a level). Crowded is context and risk, never a signal to trade the other way by itself.
+   One bet seen in three gauges is one crowded trade. Say what you would see by now if it were already unwinding.
 7. Next week: scheduled events that can move volatility (CPI, central banks, auctions, options expiry), and what would
    change your reading. Quote the model's lean and its record from the report if you refer to one; do not turn a lean
    into a forecast.

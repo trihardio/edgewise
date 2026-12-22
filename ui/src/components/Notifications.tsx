@@ -1,7 +1,7 @@
 // The bell at the top left: setups the Setup Watch found in the background (GET /api/watch, src/edgewise/screener/
 // watch.py) and the price alerts that fired (chart/AlertDialog.tsx, local). A setup opens the Screener's scan popup on
 // its row, where the chart button draws it. The gear sets what is alerted. Polled once a minute, no AI. Paper only.
-import { AlarmClock, BellRing, Crosshair, Settings2 } from 'lucide-react'
+import { AlarmClock, Bell, Crosshair, Settings2 } from 'lucide-react'
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { api, useQuery, type SetupNote, type WatchFeed, type WatchSettings } from '../api'
 import { alerts, markAlertsSeen, openAlertsPanel } from '../chart/AlertDialog'
@@ -129,15 +129,15 @@ export function Notifications() {
   return (
     <>
       <button ref={bell} type="button" className="nt-btn" popoverTarget="nt-pop" onClick={place} aria-label={`Notifications${unread ? `, ${unread} new` : ''}`}
-        title="Setups found and price alerts">
-        <BellRing size={16} strokeWidth={1.6} aria-hidden="true" />
+        title="Your alerts: setups found and price alerts">
+        <Bell size={17} strokeWidth={1.6} aria-hidden="true" />
         {unread > 0 && <b className="nt-badge num" aria-hidden="true">{unread > 9 ? '9+' : unread}</b>}
       </button>
       <div id="nt-pop" ref={pop} popover="auto" className="nt-pop" role="dialog" aria-label="Notifications" style={anchor.style}>
         <Splitter container={pop} pane={() => pop.current} edge={anchor.side === 'right' ? 'left' : 'right'} name="--nt-w" min={320} max={900} label="Notifications width" />
         <Splitter container={pop} pane={() => pop.current} edge="bottom" name="--nt-h" min={160} max={900} label="Notifications height" />
         <header className="nt-head">
-          <h2>Notifications</h2>
+          <h2>Your alerts</h2>
           <span className="nt-tools">
             {unread > 0 && <button type="button" className="btn btn-quiet btn-sm" onClick={readAll}>Mark all read</button>}
             <button type="button" className="nt-icon" aria-pressed={gear} onClick={() => setGear(!gear)} title="What is alerted" aria-label="What is alerted">

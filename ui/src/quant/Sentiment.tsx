@@ -36,7 +36,7 @@ function Gauges({ s }: { s: QuantSentiment }) {
   const groups = [...new Set(rows.map((r) => r.group))]
   const counted = rows.filter((r) => r.in_average).length
   return (
-    <Panel title="Risk appetite, now" cls="is-full"
+    <Panel title="Risk appetite, now" plain="How bold or cautious markets are today compared with their own history. It is not a forecast." cls="is-full"
       info={<Info label="About the gauges">Where each gauge sits in its own history since 2007, using only what was known on each date: 100 = most risk-on. Free stand-ins replace the paid series in research reports (prime-broker exposure, CDS, fund flows). Tested 2007-2026 on month-ends: no gauge and not the average called the next 1 to 3 months.</Info>}>
       <p className="q-lead"><b className="figure num">{p0(avg.pct_now)}</b>
         <span>average of {counted} gauges (a month ago {p0(avg.pct_1m)}, three months ago {p0(avg.pct_3m)}): where sentiment stands today, not where the market goes next</span></p>

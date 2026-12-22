@@ -1,68 +1,80 @@
-/* Theo, the Lemma agent: the button at the bottom right, above the movers tape, and its chat panel (D-202). */
-.theo-fab {
-  position: fixed; z-index: 60; right: 16px; bottom: calc(var(--tape-h) + 16px);
-  display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px 0 14px;
-  border: 1px solid var(--line-strong); border-radius: 999px; background: var(--raised); color: var(--accent);
-  font: inherit; font-weight: 600; cursor: pointer; box-shadow: 0 8px 24px rgb(0 0 0 / 0.45);
-  transition: background var(--dur-pop) var(--ease), border-color var(--dur-pop) var(--ease), scale 120ms var(--ease);
+/* Theo, the Lemma agent (D-202, D-216): the button in the top bar (or the chart's side strip) and its chat panel. The box
+   you type in is shared with the Desk. */
+.theo-btn {
+  display: inline-flex; align-items: center; gap: 7px; height: 36px; padding: 0 14px 0 12px; border-radius: 999px; flex: none;
+  background: var(--brand); color: var(--on-brand); font-weight: 600; font-size: var(--text-sm); white-space: nowrap;
+  transition: background var(--fast) var(--ease), transform 120ms var(--ease);
 }
-.theo-fab:hover { background: var(--hover); border-color: var(--line-hover); }
-.theo-fab:active { scale: 0.97; }
-.theo-fab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.theo-fab.is-open { background: var(--active); }
-.is-chart .theo-fab { right: 72px; } /* clear the chart's price scale */
+.theo-btn:hover { background: color-mix(in srgb, var(--brand) 86%, white); }
+.theo-btn:active { transform: var(--press); }
+.theo-strip { color: var(--brand); }
 
+/* the panel: a sheet at the right, under the top bar and above the movers strip. On the chart the bar on top is the
+   chart's own toolbar and the side strip (with Theo's button in it) stays in reach. */
 .theo-panel {
-  position: fixed; z-index: 60; right: 16px; bottom: calc(var(--tape-h) + 68px);
-  width: min(560px, calc(100vw - 32px)); height: min(760px, calc(100vh - var(--tape-h) - 100px));
+  --top: calc(var(--bar-h) + 4px);
+  position: fixed; z-index: 60; right: 16px; top: var(--top);
+  width: min(520px, calc(100vw - 32px)); height: calc(100vh - var(--top) - var(--tape-h) - 12px);
   display: grid; grid-template-rows: auto minmax(0, 1fr) auto;
-  background: var(--bg); border: 1px solid var(--line-strong); border-radius: 8px;
-  box-shadow: 0 24px 64px rgb(0 0 0 / 0.6); transform-origin: bottom right;
+  background: var(--bg); border-radius: 18px; overflow: hidden;
+  box-shadow: var(--shadow-pop); transform-origin: top right;
   animation: theo-in var(--dur-pop) var(--ease);
 }
+.is-chart .theo-panel { --top: calc(var(--top-h) + 8px); right: calc(var(--strip-w) + 10px); }
 .theo-panel.is-wide { width: min(980px, calc(100vw - 32px)); }
+.theo-panel.is-floating { height: min(680px, calc(100vh - var(--top) - var(--tape-h) - 12px)); } /* dragged: shorter, so there is room to move it */
 .theo-panel[data-state='leaving'] { animation: theo-out var(--dur-exit) var(--ease) forwards; }
-@keyframes theo-in { from { opacity: 0; scale: 0.96; translate: 0 8px; } }
-@keyframes theo-out { to { opacity: 0; scale: 0.97; translate: 0 6px; } }
+@keyframes theo-in { from { opacity: 0; scale: 0.96; translate: 0 -8px; } }
+@keyframes theo-out { to { opacity: 0; scale: 0.97; translate: 0 -6px; } }
 @media (prefers-reduced-motion: reduce) { .theo-panel, .theo-panel[data-state='leaving'] { animation: none; } }
 
-.theo-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 12px 14px; border-bottom: 1px solid var(--line); }
-.theo-head h2 { margin: 0; font-size: 15px; }
-.theo-head p { margin: 2px 0 0; font-size: 12px; }
-.theo-tools { display: flex; gap: 4px; }
-
-.theo-log { overflow-y: auto; padding: 14px; display: grid; align-content: start; gap: 20px; overscroll-behavior: contain; }
-.theo-empty { display: grid; gap: 8px; }
-.theo-empty p { margin: 0 0 4px; color: var(--mute); line-height: 1.5; }
-.theo-example {
-  text-align: left; padding: 10px 12px; border: 1px solid var(--line-strong); border-radius: var(--radius);
-  background: var(--raised); color: inherit; font: inherit; cursor: pointer;
-  transition: background var(--dur-pop) var(--ease), border-color var(--dur-pop) var(--ease);
-}
-.theo-example:hover { background: var(--hover); border-color: var(--line-hover); }
-
-.theo-turn { display: grid; gap: 10px; }
-.theo-q {
-  justify-self: end; max-width: 85%; margin: 0; padding: 8px 12px; border-radius: 8px;
-  background: var(--accent-wash); border: 1px solid var(--line-strong); white-space: pre-wrap;
-}
-.theo-a { display: grid; gap: 12px; min-width: 0; }
-.theo-working { display: flex; align-items: center; gap: 8px; font-size: 13px; }
-.theo-step { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--mute); }
-.theo-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); animation: theo-pulse 1.2s var(--ease-in-out) infinite; }
-.theo-fab .theo-dot { margin-left: 2px; }
-@keyframes theo-pulse { 50% { opacity: 0.3; } }
-.theo-error { margin: 0; color: var(--down); font-size: 13px; }
-
-.theo-ask { display: flex; gap: 8px; align-items: flex-end; padding: 10px 12px; border-top: 1px solid var(--line); }
-.theo-ask textarea {
-  flex: 1; resize: none; min-height: 40px; max-height: 140px; padding: 8px 10px; font: inherit;
-  color: inherit; background: var(--raised); border: 1px solid var(--line-strong); border-radius: var(--radius);
-}
-.theo-ask textarea:hover { border-color: var(--line-hover); }
-.theo-ask textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: -1px; }
-
 /* Dragging the panel by its header (Theo.tsx grab): it can sit anywhere, so it never has to cover the chart. */
-.theo-head { cursor: grab; touch-action: none; user-select: none; }
+.theo-head { display: flex; align-items: center; gap: var(--s3); padding: var(--s3) var(--s3) var(--s3) var(--s4); cursor: grab; touch-action: none; user-select: none; }
 .theo-head.is-dragging { cursor: grabbing; }
-.theo-head button { cursor: pointer; }
+.theo-head > div:not(.theo-tools) { flex: 1; min-width: 0; }
+.theo-head h2 { font-size: 15px; font-weight: 600; line-height: 1.3; }
+.theo-head p { font-size: var(--text-xs); }
+.theo-tools { display: flex; gap: 2px; }
+.theo-tools .tb-btn { color: var(--mute); }
+.theo-tools .tb-btn:hover { color: var(--text-1); }
+.theo-tools .tb-btn:disabled { opacity: 0.4; pointer-events: none; }
+
+.theo-log { overflow-y: auto; padding: var(--s2) var(--s4) var(--s4); display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: var(--s6); overscroll-behavior: contain; }
+.theo-empty { display: grid; gap: var(--s2); justify-items: start; padding-top: var(--s4); }
+.theo-empty h3 { margin-top: var(--s3); font-size: 22px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.25; }
+.theo-empty > p { margin-bottom: var(--s3); color: var(--mute); line-height: 1.55; text-wrap: pretty; }
+.theo-example {
+  width: 100%; text-align: left; padding: 11px 14px; border-radius: 12px; background: var(--panel-2); line-height: 1.4;
+  transition: background var(--fast) var(--ease), transform 120ms var(--ease);
+}
+.theo-example:hover { background: var(--hover); }
+.theo-example:active { background: var(--active); transform: var(--press-lg); }
+
+.theo-turn { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4); min-width: 0; }
+.theo-working { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: var(--s1) var(--s3); }
+.theo-working > span { min-width: 0; }
+.theo-step { display: block; font-weight: 500; line-height: 1.4; overflow-wrap: anywhere; }
+.theo-working small { color: var(--mute); font-size: var(--text-xs); }
+.theo-working .more { grid-column: 2; }
+.theo-working .face { animation: theo-pulse 1.8s var(--ease-in-out) infinite; }
+@keyframes theo-pulse { 50% { opacity: 0.6; } }
+.theo-error { color: var(--down); line-height: 1.5; }
+.theo-error small { display: block; color: var(--mute); font-size: var(--text-sm); }
+
+.theo-ask { display: grid; gap: 6px; padding: var(--s2) var(--s3) var(--s3); }
+.theo-ask > p { padding-inline: 6px; color: var(--mute); font-size: var(--text-xs); line-height: 1.45; }
+.theo-ask .ask-box textarea { padding-left: 10px; }
+
+/* the box you type a question in, here and on the Desk: it grows with the text */
+.ask-box { display: flex; align-items: flex-end; gap: var(--s2); padding: 7px; border-radius: 18px; background: var(--raised); border: 1px solid transparent; transition: border-color var(--fast) var(--ease); }
+.ask-box:hover { border-color: var(--line-hover); }
+.ask-box:focus-within { border-color: var(--brand); }
+.ask-box textarea {
+  flex: 1; min-width: 0; resize: none; field-sizing: content; min-height: 44px; max-height: min(34vh, 260px); padding: 11px 6px; background: none; border: 0; outline: 0; line-height: 22px; overflow-y: auto;
+}
+.ask-box textarea::placeholder { color: var(--mute); opacity: 1; }
+.ask-send { flex: none; width: 36px; height: 36px; margin: 4px; display: grid; place-items: center; border-radius: 50%; background: var(--brand); color: var(--on-brand); transition: background var(--fast) var(--ease), transform 120ms var(--ease); }
+.ask-send:hover:not(:disabled) { background: color-mix(in srgb, var(--brand) 86%, white); }
+.ask-send:active:not(:disabled) { transform: var(--press); }
+.ask-send:disabled { background: var(--active); color: var(--faint); cursor: default; }
+.ask-send:focus-visible { border-radius: 50%; }

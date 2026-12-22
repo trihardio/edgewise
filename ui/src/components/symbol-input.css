@@ -3,13 +3,13 @@
 .si-input { flex: 1; min-width: 0; }
 .si-list {
   position: absolute; z-index: 20; top: calc(100% + 4px); left: 0; right: 0;
-  max-height: 320px; overflow-y: auto; list-style: none; padding: 4px 0;
-  background: var(--raised); border: 1px solid var(--line-strong); border-radius: var(--radius); box-shadow: var(--shadow-pop);
+  max-height: 320px; overflow-y: auto; list-style: none; padding: var(--s1);
+  background: var(--raised); border-radius: var(--radius-panel); box-shadow: var(--shadow-pop);
   animation: fade-in var(--fast) var(--ease); /* it opens as you type: a quick fade, no grow */
 }
 .si-opt {
   display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: baseline; gap: var(--s2);
-  padding: 6px var(--s3); cursor: pointer; font-size: var(--text-sm);
+  padding: 7px var(--s2); border-radius: var(--radius); cursor: pointer; font-size: var(--text-sm);
 }
 .si-opt[aria-selected='true'] { background: var(--hover); }
 .si-opt:active { background: var(--active); }
@@ -23,3 +23,14 @@
 .si > .btn[aria-expanded='true'] svg { rotate: 180deg; }
 
 @media (prefers-reduced-motion: reduce) { .si > .btn svg { transition: none; } }
+
+/* The symbol search and the shortcut sheet, over their base in styles/dialogs.css: the pop-up ground, a header, round rows. */
+.dlg.ss, .dlg.ks { background: var(--raised); }
+.ss-title { padding: var(--s4) var(--s4) var(--s2); font-size: 15px; font-weight: 600; }
+.ss .ss-input { margin: 0 var(--s3); width: auto; background: var(--panel-2); border: 1px solid var(--line-strong); border-radius: var(--radius); }
+.ss .ss-input:focus-visible { border-color: var(--accent); }
+.ss .ss-list { padding: var(--s2); }
+.ss .ss-opt { padding: 9px var(--s2); border-radius: var(--radius); }
+.ss .ss-opt[aria-selected='true'] { background: var(--active); }
+.ks .ks-head { padding: var(--s3) var(--s4); }
+.ks .ks-head h2 { font-size: 15px; color: var(--text-1); }

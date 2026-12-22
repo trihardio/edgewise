@@ -1,0 +1,4 @@
+[slot after 14s]
+blend Sharpe without its 0/3/5/10 best coins [ 1.52  0.79  0.53 -0.04] best: AVAXUSDT XRPUSDT SUSHIUSDT SOLUSDT AXSUSDT
+Flow Book Sharpe without its 0/3/5/10 best coins [1.88 1.15 0.84 0.31] best: TRXUSDT BNBUSDT SOLUSDT THETAUSDT CRVUSDT
+random scores: real 1.52, median -0.48, 95th 0.45, max 1.65, names 73 against 70

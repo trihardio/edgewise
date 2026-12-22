@@ -115,7 +115,7 @@ export function VolDesk() {
   const [flat, setFlat] = useState(false)
   const q = useQuery(`q:vol:${asset}`, () => api.quant.vol(asset), 10 * 60_000)
   return (
-    <Panel title="Volatility surface" cls="is-full"
+    <Panel title="Volatility surface" plain="How big a swing option traders are paying for, by date and price level." cls="is-full"
       aside={<Pick options={ASSETS} value={asset} onChange={(k) => { setAsset(k); saveA(k) }} label="Option underlying" />}>
       <Ready q={q} h={520} failed="No option quotes right now">{(v) => {
         const m30 = v.atm.reduce((a, b) => (Math.abs(b.dte - 30) < Math.abs(a.dte - 30) ? b : a), v.atm[0])

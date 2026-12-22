@@ -9,24 +9,14 @@ import { setState } from '../lib/store'
 import { BriefChart } from './BriefChart'
 import { dir, pct, TIER_LABEL } from './fmt'
 import { More } from '../components/ui'
-import { Chip, flowTone, Lead, Section } from './parts'
+import { Chip, flowTone, Lead, Row, Section } from './parts'
 
 const prices = (symbol: string, ls: BriefLevel[]) => (ls.length ? ls.map((l) => fmtPrice(symbol, l.price)).join(' • ') : '—')
 
 const StockCard = memo(function StockCard({ s }: { s: BriefStock }) {
   const extra = s.tags.filter((t) => t !== s.flow_label)
   return (
-    <article id={`bf-${s.ticker}`} className="rep-card bf-stock" aria-label={`${s.ticker} stock page`}>
-      <header className="bf-stock-head">
-        <div className="bf-stock-id">
-          <h3>{s.ticker}</h3>
-          <span className="mute bf-ellipsis">{s.name}</span>
-        </div>
-        <div className="bf-stock-px">
-          <b className="num">{fmtPrice(s.symbol, s.close)}</b>
-          <span className={`num ${dir(s.change_pct)}`}>{pct(s.change_pct)}</span>
-        </div>
-      </header>
+    <article className="rep-card bf-stock" aria-label={`${s.ticker} stock page`}>
       <p className="bf-fine mute num">
         {TIER_LABEL[s.tier]} · ATR {fmtNum(s.atr_pct, 1)}% · relative volume {s.rvol == null ? '—' : `${fmtNum(s.rvol, 2)}×`} · MA20 {fmtPrice(s.symbol, s.ma20)} · MA50 {fmtPrice(s.symbol, s.ma50)}
       </p>
@@ -58,9 +48,19 @@ const StockCard = memo(function StockCard({ s }: { s: BriefStock }) {
 
 export function StocksSection({ stocks }: { stocks: BriefStock[] }) {
   return (
-    <Section title="Stock pages" aside={`${stocks.length} stocks`} bare>
+    <Section title="Stock pages" plain="One line for each stock. Press it for the chart and the levels." aside={`${stocks.length} stocks`} bare>
       {stocks.length
-        ? <div className="bf-stocks">{stocks.map((s) => <StockCard key={s.symbol} s={s} />)}</div>
+        ? <div className="bf-rows">{stocks.map((s) => (
+            <Row key={s.symbol} id={`bf-${s.ticker}`} label={`${s.ticker} stock page`} head={<>
+              <span className="bf-row-id"><b>{s.ticker}</b><span className="mute bf-ellipsis">{s.name}</span></span>
+              <span className="num">{fmtPrice(s.symbol, s.close)}</span>
+              <span className={`num ${dir(s.change_pct)}`}>{pct(s.change_pct)}</span>
+              <span><Chip tone={flowTone(s.flow_label)}>{s.flow_label}</Chip></span>
+              <span className="mute">{TIER_LABEL[s.tier]}</span>
+            </>}>
+              <StockCard s={s} />
+            </Row>
+          ))}</div>
         : <p className="mute">No stock pages in this brief.</p>}
     </Section>
   )

@@ -133,7 +133,7 @@ function Summary({ s, sel, onPick }: { s: CotSummary; sel: string; onPick: (k: s
             <span className="q-tile-range q-idx"><RangeBar pos={m.index_3y === null ? null : m.index_3y / 100} label={`${m.label}: 3-year COT index ${m.index_3y === null ? 'not available' : Math.round(m.index_3y)} of 100`} /><b>{m.index_3y === null ? '' : Math.round(m.index_3y)}</b></span>
           </button>))}
       </div>
-      <Panel title="Markets compared" cls="is-c7 q-scroll-x" aside={<span className="q-src">counted {fmtDay(s.asof)} · futures only</span>}
+      <Panel title="Markets compared" plain="Who is betting on a rise or a fall in each market. Pick a row to see it in detail." cls="is-c7 q-scroll-x" aside={<span className="q-src">counted {fmtDay(s.asof)} · futures only</span>}
         info={<Info label="About these columns">Large speculators' (legacy non-commercial) net position. Net % of OI is net divided by open interest. The 3-year index is 0 where they were most short in three years and 100 where they were most long.</Info>}>
         <table className="table q-econ num">
           <thead><tr><th scope="col">Market</th><th scope="col" className="r">Net</th><th scope="col" className="r">Net, % of OI</th><th scope="col" className="r">Week</th><th scope="col" className="r">% long</th><th scope="col">Index 3y</th></tr></thead>
@@ -148,11 +148,11 @@ function Summary({ s, sel, onPick }: { s: CotSummary; sel: string; onPick: (k: s
           </tbody>
         </table>
       </Panel>
-      <Panel title="Crowding against the week" cls="is-c5" aside={<span className="q-src">across: 3-year index · up: week's change</span>}
+      <Panel title="Crowding against the week" plain="Markets to the right are crowded with buyers; markets higher up gained buyers this week." cls="is-c5" aside={<span className="q-src">across: 3-year index · up: week's change</span>}
         info={<Info label="About this chart">Across is where speculators sit in their own 3-year range; up is this week's change in their net position as points of open interest (derived from the net, net % of OI and change in contracts the CFTC table gives).</Info>}>
         <Crowding ms={s.markets} sel={sel} onPick={onPick} />
       </Panel>
-      <Panel title="The week's flows" cls="is-c4" aside={<span className="q-src">change in net, points of OI</span>}>
+      <Panel title="The week's flows" plain="Where large traders added or cut their bets since last week." cls="is-c4" aside={<span className="q-src">change in net, points of OI</span>}>
         <Flows ms={s.markets} sel={sel} onPick={onPick} />
       </Panel>
     </>
@@ -180,7 +180,7 @@ function Body({ d }: { d: CotDetail }) {
           tip={(x, ys) => <>{fmtDay(d.history.dates[Math.round(x)])}{d.history.series.map((s, i) => <span key={s.key}> · {s.label} <b>{fmtSignedInt(ys[i])}</b></span>)}</>} />
         <p className="q-keyline" aria-hidden="true">{d.history.series.map((s, i) => <span key={s.key}><i className={`q-key ${LINE_CLS[i]}`} />{s.label} </span>)}</p>
       </Panel>
-      <Panel title="Positioning by trader group" cls="is-c12 q-scroll-x"
+      <Panel title="Positioning by trader group" plain="The same market split by who holds it." cls="is-c12 q-scroll-x"
         info={<Info label="About the index">Index: 0 = most short in the window, 100 = most long.</Info>}>
         <Groups r={r} />
       </Panel>

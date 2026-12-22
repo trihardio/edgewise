@@ -7,7 +7,9 @@ and its out-of-sample stats. Synthetic results are never graded. The rules are w
 
 from __future__ import annotations
 
+import hashlib
 import json
+from dataclasses import asdict
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
@@ -63,6 +65,12 @@ def robustness(full: dict[str, Any], kind: str) -> dict[str, Any]:
         out["avg_win_pct"] = (full.get("summary") or {}).get("pooled_avg_win_pct")
         c = clustered(full["stock_r"])
         out |= {"p05_r": c["p05_r"], "without_top_r": c["without_top_r"]}
+        # stocks bought in the same month share one market, so whole months are resampled as well
+        by_month = clustered(full["month_r"]) if full.get("month_r") else None
+        if kind != "bagger" and by_month and by_month["p05_r"] <= 0:
+            out["cap"] = "C"
+            out["why"].append(f"Carried by a few months: resampling whole entry months ({len(full['month_r'])} of them) gives "
+                              f"{by_month['p05_r']:+.2f}R at the 5th percentile; it must stay above 0R")
         if c["exp_r"] > 0:
             out["share"] = _ramp(c["without_top_r"] / c["exp_r"], 0, 0.7)
         if kind != "bagger" and (c["p05_r"] <= 0 or c["without_top_r"] <= 0):
@@ -184,6 +192,8 @@ def grade_result(full: dict[str, Any], kind: str | None = None) -> dict[str, Any
             grade = "D"
         reasons.insert(0, f"Only {trades:g} out-of-sample trades; under {THIN_TRADES} is too thin to trust"
                           + (", so the grade is capped at D" if capped else ""))
+    if full.get("stale"):
+        reasons.append(f"Out of date: {full['stale']}. Run the batch again")
     for k in failed:
         if (k == "min_trades" and thin) or (k == "min_expectancy_r" and ex <= 0):
             continue  # already said above
@@ -241,19 +251,48 @@ def batch_results() -> list[dict[str, Any]]:
                     "symbol": f"{j['universe']} · {j.get('done') or 0} stocks" + (", junk filter" if clean else ""),
                     "gates": d["gates"], "verdict": d.get("verdict"), "batch": True, "stocks": j.get("done") or 0,
                     "mode": j.get("mode"), "summary": j.get("summary") or {}, "stock_r": _stock_r(j["job_id"]),
+                    "month_r": _stock_r(j["job_id"], month=True), "stale": _stale(j),
                     "stats": {"is": st.get("is") or {}, "oos": st.get("oos") or {},
                               "x2": {"expectancy_r": st.get("x2_expectancy_r")}}})
     return out
 
 
-def _stock_r(job_id: str) -> dict[str, list[float]]:
-    """A batch's out-of-sample R values by stock, from its saved trades ({} for jobs saved without them)."""
+def rules_key(spec: Any) -> str:
+    """A short hash of what decides the trades, so a grade can tell that the YAML's rules moved after its test."""
+    parts = [spec.indicators, spec.long, spec.short, spec.exit, (spec.raw or {}).get("entry")]
+    return hashlib.md5(repr(parts).encode()).hexdigest()[:12]
+
+
+def _stale(j: dict[str, Any]) -> str | None:
+    """Why a saved batch no longer describes the strategy as it would be tested today, or None."""
+    from edgewise.backtest.batch import stock_spec
+    from edgewise.backtest.engine import Costs
+    from edgewise.strategies.spec import load_spec
+
+    sym = next((r.get("symbol") for r in j.get("rows") or []), None)
+    if not sym or not isinstance(j.get("costs"), dict):
+        return None
+    try:
+        spec = load_spec(ROOT / j["spec"])
+        now = asdict(Costs.from_spec(stock_spec(spec, j["mode"], sym, None)))
+    except (OSError, ValueError, KeyError, TypeError, yaml.YAMLError):
+        return None
+    old = [k for k, v in now.items() if float(j["costs"].get(k) or 0) != float(v)]
+    why = ["costs changed since (" + ", ".join(old) + ")"] if old else []
+    if j.get("rules") and j["rules"] != rules_key(spec):
+        why.append("the rules changed since")
+    return " and ".join(why) or None
+
+
+def _stock_r(job_id: str, month: bool = False) -> dict[str, list[float]]:
+    """A batch's out-of-sample R values by stock, or by entry month, from its saved trades ({} for jobs saved without them)."""
     from edgewise.backtest.batch import get_trades
 
     out: dict[str, list[float]] = {}
     for t in (get_trades(job_id) or {}).get("trades") or []:
         if t.get("r") is not None:
-            out.setdefault(t["symbol"], []).append(float(t["r"]))
+            k = f"{datetime.fromtimestamp(t['entry_time'], UTC):%Y-%m}" if month else t["symbol"]
+            out.setdefault(k, []).append(float(t["r"]))
     return out
 
 

@@ -13,8 +13,12 @@ spec → data + code (parallel) → in-sample baseline → constrained optimisat
 - Fewer than `min_trades` trades: the result is noise.
 - Best parameters sit on a sharp peak with weak neighbours: overfit.
 - Edge disappears at 2× costs: not tradable (common for IDX scalps given round-trip fees).
+- Expectancy within two standard errors of zero: not told apart from luck, even when the gates pass. The standard error of the expectancy is at least √(p × (1 − p)) × (average win R − average loss R) ÷ √trades, with p the
+  win rate.
 
 ## Reporting language
+First sentence, in everyday words: did the rule make money on data it had never seen, after costs? For a good result,
+name the rival explanations (luck, one year, a few stocks, a bug) and which are still open.
 Say "in-sample", "out-of-sample" and "walk-forward" explicitly. Never write "profitable strategy" unless
 the strategy passed the gates **and** a forward test. Otherwise say "passed backtest gates; forward test pending".
 

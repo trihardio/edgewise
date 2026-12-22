@@ -3,7 +3,7 @@
 import { useMemo, type CSSProperties, type ReactNode } from 'react'
 import type { Brief, BriefLevel } from '../api'
 import { cssVar } from '../components/PriceChart'
-import { Info, More } from '../components/ui'
+import { More } from '../components/ui'
 import { fmtNum } from '../lib/format'
 import { BriefChart, type BriefBand, type BriefLine } from './BriefChart'
 import { dir, longDate, pct, rate, shortDate } from './fmt'
@@ -39,21 +39,6 @@ function indexTiles(brief: Brief): TileRow[] {
   ]
 }
 
-/** The same figures as `.tiles` on top of the screen, for a past date that has no live call. */
-export function IndexTiles({ brief }: { brief: Brief }) {
-  return (
-    <div className="tiles bf-tiles">
-      {indexTiles(brief).map((t) => (
-        <div key={t.label} className="tile">
-          <span>{t.label}{t.info ? <Info label={`About ${t.label}`}>{t.info}</Info> : null}</span>
-          <b className="num">{t.value}</b>
-          {t.note ? <small>{t.note}</small> : null}
-        </div>
-      ))}
-    </div>
-  )
-}
-
 // ── 2. IHSG daily view ──────────────────────────────────────────────────────
 /** `tiles`: show the figure tiles in the panel (when the screen's top row is the call, not these). */
 export function IndexSection({ brief, tiles = true }: { brief: Brief; tiles?: boolean }) {
@@ -79,7 +64,7 @@ export function IndexSection({ brief, tiles = true }: { brief: Brief; tiles?: bo
   ]
 
   return (
-    <Section title="IHSG daily view" aside={ix.name}>
+    <Section title="IHSG daily view" plain="The Indonesian market index on one chart, with the prices where it has stopped before and the usual range for the next day." aside={ix.name}>
       {tiles ? (
         <ul className="rep-tiles">
           {indexTiles(brief).map((t) => <Tile key={t.label} label={t.label} value={t.value} note={t.note} info={t.info} />)}
@@ -182,11 +167,11 @@ export function MorningSection({ brief, wide }: { brief: Brief; wide?: boolean }
 // ── 4. outside markets and headlines ────────────────────────────────────────
 const closeFmt = (v: number) => fmtNum(v, v >= 10000 ? 0 : v >= 1000 ? 1 : 2)
 
-export function OutsideSection({ brief, tz }: { brief: Brief; tz: string }) {
+export function OutsideSection({ brief, tz, wide }: { brief: Brief; tz: string; wide?: boolean }) {
   const when = (t: number | null) =>
     t ? new Intl.DateTimeFormat('en-GB', { timeZone: tz, day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date(t * 1000)) : '—'
   return (
-    <Section cols={5} title="Outside markets" aside="final at 16:30" info="Each market's last close, final at 16:30 Jakarta.">
+    <Section cols={wide ? undefined : 5} title="Outside markets" aside="final at 16:30" info="Each market's last close, final at 16:30 Jakarta.">
       <ul className="rep-tiles bf-mkts" style={{ '--cols': [6, 5, 4, 3].find((c) => brief.outside.length % c === 0) ?? 4 } as CSSProperties}>
         {brief.outside.map((o) => (
           <Tile key={o.symbol} label={o.label} value={closeFmt(o.close)}

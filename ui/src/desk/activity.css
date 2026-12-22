@@ -1,15 +1,17 @@
 /* The live view of a bot run (desk/Activity.tsx): an animated stage for the current activity, and the steps under it.
    Colours are the tokens; every motion stops under "reduce motion". */
-.act { display: grid; gap: var(--s3); container-type: inline-size; } /* the stage follows the panel's width (the Brief's is narrow) */
-.act-stage { display: grid; grid-template-columns: auto minmax(0, 400px) minmax(0, 1fr); align-items: center; gap: var(--s4); padding: var(--s4); background: var(--raised); border: 1px solid var(--line); border-radius: var(--radius); }
-.act-bot { display: grid; justify-items: center; gap: var(--s2); }
-.act-who { font-size: var(--text-xs); color: var(--mute); text-align: center; }
-.act-svg { width: 100%; height: auto; max-height: 190px; overflow: visible; }
-.act-now { display: grid; gap: 4px; min-width: 0; }
-.act-title { margin: 0; font-size: var(--text-lg); font-weight: 600; color: var(--text-1); }
-.act-where { margin: 0; font-family: var(--font-mono); font-size: var(--text-sm); overflow-wrap: anywhere; }
-.act-meta { margin: var(--s2) 0 0; font-size: var(--text-xs); }
-@container (max-width: 760px) { .act-stage { grid-template-columns: auto minmax(0, 1fr); } .act-now { grid-column: 1 / -1; } }
+.act { display: grid; gap: var(--s4); container-type: inline-size; } /* the stage follows the panel's width (the Brief's is narrow) */
+.act-stage { display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, 380px); align-items: center; gap: var(--s4) var(--s5); }
+.act:not([data-running]) .act-stage { grid-template-columns: auto minmax(0, 1fr); }
+.act-svg { width: 100%; height: auto; max-height: 180px; padding: var(--s2); overflow: visible; background: var(--panel-2); border-radius: var(--radius-panel); }
+.act-now { display: grid; gap: 4px; min-width: 0; justify-items: start; }
+.act-title { margin: 0; font-size: 20px; font-weight: 600; letter-spacing: -0.015em; line-height: 1.35; color: var(--text-1); overflow-wrap: anywhere; text-wrap: pretty; }
+.act-meta { margin: 0; font-size: var(--text-sm); }
+.act-done { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; color: var(--mute); font-size: var(--text-sm); }
+.act-done li { display: flex; align-items: center; gap: var(--s2); min-width: 0; }
+.act-done svg { flex: none; color: var(--up); }
+.act-behind { display: grid; gap: var(--s5); padding: var(--s3) 0 var(--s2); }
+@container (max-width: 760px) { .act-stage { grid-template-columns: auto minmax(0, 1fr); } .act-stage > :is(.act-svg, .act-view) { grid-column: 1 / -1; max-height: 200px; } }
 
 /* web crawler */
 .act-web { stroke: var(--line-strong); stroke-width: 1; fill: none; }
@@ -80,17 +82,16 @@
 @keyframes act-rot { to { transform: rotate(360deg); } }
 
 /* the steps */
-.act-steps { list-style: none; margin: 0; padding: 0; max-height: 260px; overflow-y: auto; border: 1px solid var(--line); border-radius: var(--radius); }
-.act-step { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: var(--s2); align-items: baseline; padding: 7px var(--s3); border-bottom: 1px solid var(--line); font-size: var(--text-sm); }
+.act-steps { list-style: none; margin: 0; padding: 0; max-height: 260px; overflow-y: auto; }
+.act-step { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: var(--s2); align-items: baseline; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: var(--text-sm); }
 .act-step:last-child { border-bottom: 0; }
-.act-step[data-status='running'] { background: var(--accent-wash); }
 .act-ico { color: var(--faint); align-self: center; display: grid; }
 .act-step[data-status='running'] .act-ico { color: var(--accent); }
 .act-label { color: var(--text-2); }
 .act-step[data-status='running'] .act-label { color: var(--text-1); }
 .act-step[data-status='failed'] .act-label { color: var(--down); }
 .act-detail { display: block; font-family: var(--font-mono); font-size: var(--text-xs); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.act-sub { font-style: normal; font-size: var(--text-xs); color: var(--accent); border: 1px solid var(--accent-rule); border-radius: 3px; padding: 0 5px; margin-right: 6px; text-transform: capitalize; }
+.act-sub { font-style: normal; font-size: var(--text-xs); color: var(--brand); margin-right: 8px; text-transform: capitalize; }
 .act-state { display: inline-flex; align-items: center; gap: 6px; color: var(--up); font-size: var(--text-xs); }
 .act-step[data-status='failed'] .act-state { color: var(--down); }
 .act-step[data-status='running'] .act-state { color: var(--accent); }
@@ -98,25 +99,23 @@
 
 /* stop and stall */
 .act-idle { margin: var(--s2) 0 0; font-size: var(--text-xs); color: var(--ind-2); }
-.act-stop { justify-self: start; margin-top: var(--s2); display: inline-flex; align-items: center; gap: 6px; }
+.act-stop { margin-top: var(--s2); }
 
-/* where the run is */
-.act-phases { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s2); counter-reset: none; }
-.act-phase { display: inline-flex; align-items: center; gap: 8px; padding: 6px var(--s3); border: 1px solid var(--line); border-radius: 999px; font-size: var(--text-sm); color: var(--mute); }
+/* where the run is: a line of stages, the current one lit */
+.act-phases { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s2) var(--s5); }
+.act-phase { display: inline-flex; align-items: center; gap: 8px; font-size: var(--text-sm); color: var(--mute); }
 .act-phase-dot { width: 16px; height: 16px; border-radius: 50%; display: grid; place-items: center; border: 1.5px solid var(--line-strong); color: var(--on-accent); }
-.act-phase[data-status='done'] { color: var(--text-2); }
-.act-phase[data-status='done'] .act-phase-dot { background: var(--up); border-color: var(--up); color: var(--bg); }
-.act-phase[data-status='active'] { color: var(--text-1); border-color: var(--accent-rule); background: var(--accent-wash); }
-.act-phase[data-status='active'] .act-phase-dot { border-color: var(--accent); border-top-color: transparent; animation: act-rot 0.9s linear infinite; }
+.act-phase[data-status='done'] .act-phase-dot { background: var(--up); border-color: var(--up); color: var(--on-up); }
+.act-phase[data-status='active'] { color: var(--text-1); font-weight: 500; }
+.act-phase[data-status='active'] .act-phase-dot { border-color: var(--brand); border-top-color: transparent; animation: act-rot 0.9s linear infinite; }
 .act-phase[data-status='failed'] .act-phase-dot { background: var(--down); border-color: var(--down); }
-.act-phase-note { font-size: var(--text-xs); }
+.act-phase-note { font-size: var(--text-xs); font-weight: 400; }
 
 /* how much work so far */
-.act-tiles { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: var(--s2); }
-.act-tile { padding: var(--s2) var(--s3); border: 1px solid var(--line); border-radius: var(--radius); background: var(--raised); }
+.act-tiles { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: var(--s2) var(--s5); }
 .act-tile dt { font-size: var(--text-xs); color: var(--mute); display: flex; align-items: center; gap: 6px; }
 .act-tile dt::before { content: ''; width: 8px; height: 8px; border-radius: 2px; background: var(--k, var(--faint)); }
-.act-tile dd { margin: 2px 0 0; font-size: var(--text-lg); font-weight: 600; color: var(--text-1); }
+.act-tile dd { margin: 2px 0 0; font: 500 22px / 1.2 var(--font-num); color: var(--text-1); }
 .act-tile[data-k='failed'] dd { color: var(--down); }
 
 /* series colours: validated as a set on --raised (dataviz validator, dark): web, commands, files */
@@ -127,26 +126,25 @@
 [data-k='failed'] { --k: var(--down); }
 
 /* the team */
-.act-lanes { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--s2); }
-.act-lane { display: grid; gap: 3px; padding: var(--s2) var(--s3); border: 1px solid var(--line); border-radius: var(--radius); background: var(--raised); min-width: 0; }
+.act-lanes { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: var(--s4) var(--s5); }
+.act-lane { display: grid; align-content: start; gap: 3px; min-width: 0; }
 .act-lane p { margin: 0; }
 .act-lane-head { display: flex; align-items: center; gap: 8px; }
 .act-lane-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--line-strong); flex: none; }
 .act-lane-name { font-size: var(--text-sm); font-weight: 600; color: var(--text-1); text-transform: capitalize; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .act-lane-state { margin-left: auto; font-size: var(--text-xs); color: var(--mute); white-space: nowrap; }
-.act-lane-doing { font-family: var(--font-mono); font-size: var(--text-xs); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.act-lane-doing { font-size: var(--text-xs); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .act-lane-tally { font-size: var(--text-xs); }
 .act-lane[data-status='waiting'], .act-lane[data-status='unused'] { opacity: 0.6; }
-.act-lane[data-status='working'] { border-color: var(--accent-rule); }
-.act-lane[data-status='working'] .act-lane-dot { background: var(--accent); animation: act-blink 1.2s ease-in-out infinite; }
-.act-lane[data-status='working'] .act-lane-state { color: var(--accent); }
+.act-lane[data-status='working'] .act-lane-dot { background: var(--brand); animation: act-blink 1.2s ease-in-out infinite; }
+.act-lane[data-status='working'] .act-lane-state { color: var(--brand); }
 .act-lane[data-status='done'] .act-lane-dot { background: var(--up); }
 .act-lane[data-status='failed'] .act-lane-dot { background: var(--down); }
 .act-lane[data-status='failed'] .act-lane-state { color: var(--down); }
 @keyframes act-blink { 50% { opacity: 0.35; } }
 
 /* who did what, when */
-.act-tl { margin: 0; display: grid; gap: var(--s2); padding: var(--s3); border: 1px solid var(--line); border-radius: var(--radius); background: var(--raised); }
+.act-tl { margin: 0; display: grid; gap: var(--s2); }
 .act-tl-legend { display: flex; flex-wrap: wrap; gap: var(--s3); font-size: var(--text-xs); }
 .act-tl-legend span { display: inline-flex; align-items: center; gap: 6px; }
 .act-tl-legend span::before { content: ''; width: 10px; height: 6px; border-radius: 2px; background: var(--k); }
@@ -154,7 +152,7 @@
 .act-tl-row { display: grid; grid-template-columns: 128px minmax(0, 1fr); align-items: center; gap: var(--s2); }
 .act-tl-name { font-size: var(--text-xs); color: var(--text-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-transform: capitalize; }
 .act-tl-track { position: relative; height: 14px; border-radius: 3px; background: var(--panel-2); }
-.act-tl-brief { position: absolute; top: 0; bottom: 0; background: var(--accent-wash); border: 1px solid var(--accent-rule); border-radius: 3px; }
+.act-tl-brief { position: absolute; top: 0; bottom: 0; background: var(--active); border-radius: 3px; }
 .act-tl-bar { position: absolute; top: 3px; bottom: 3px; min-width: 3px; border-radius: 2px; background: var(--k); opacity: 0.85; }
 .act-tl-bar[data-status='running'] { opacity: 1; box-shadow: 0 0 0 1px var(--text-1); }
 .act-tl-bar[data-status='failed'] { background: var(--down); }
@@ -165,7 +163,7 @@
 @media (max-width: 600px) { .act-tl-row { grid-template-columns: 84px minmax(0, 1fr); } }
 
 /* the full log, folded */
-.act-log { padding-top: var(--s1); } /* its summary is the house .more one (base.css); its contents fold open with the shared <details> motion */
+.act-log > summary .num { color: var(--faint); } /* its summary is the house .more one (base.css); its contents fold open with the shared <details> motion */
 
 @media (prefers-reduced-motion: reduce) {
   .act-svg *, .act-spin, .act-phase-dot, .act-lane-dot { animation: none !important; }
@@ -173,10 +171,6 @@
   .act-prop, .act-actor .sprite, .act-v-skel, .act-brain-note, .act-view .act-cursor { animation: none !important; }
   .act-v-rows { transition: none; }
 }
-/* a finished run: a still check (or cross) instead of the last scene */
-.act-end[data-status='done'] { color: var(--up); }
-.act-end[data-status='error'] { color: var(--down); }
-.act-svg.act-end + .act-now .act-where { font-family: var(--font); } /* plain words once the run has ended */
 
 /* the bot acts its step out (Prop.tsx): the prop in its hand, the thought bubble over its head; it bobs while it works */
 .act-actor { position: relative; display: block; }
@@ -191,12 +185,12 @@
 @keyframes act-work { 50% { transform: translateY(-2px); } }
 
 /* the real content of the step (StepView.tsx), the size of the scene it replaces */
-.act-view { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: var(--s2); height: 180px; min-width: 0; padding: var(--s3); background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); font-size: var(--text-xs); }
+.act-view { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: var(--s2); height: 180px; min-width: 0; padding: var(--s3); background: var(--panel-2); border-radius: var(--radius-panel); font-size: var(--text-xs); }
 .act-view:not(:has(.act-v-head)) { grid-template-rows: minmax(0, 1fr); }
 .act-v-head { display: flex; align-items: baseline; gap: var(--s2); min-width: 0; margin: 0; }
 .act-v-head > * { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .act-v-head b { flex: none; max-width: 70%; color: var(--text-1); font-weight: 600; }
-.act-v-query { flex: 1; padding: 3px 10px; border: 1px solid var(--line-strong); border-radius: 999px; color: var(--text-1); }
+.act-v-query { flex: 1; padding: 4px 10px; background: var(--active); border-radius: 999px; color: var(--text-1); }
 .act-v-cmd { color: var(--text-1); }
 .act-v-body { position: relative; overflow: hidden; min-height: 0; mask-image: linear-gradient(to bottom, transparent, #000 12px, #000 calc(100% - 12px), transparent); }
 .act-v-rows { list-style: none; margin: 0; padding: 8px 0; transition: transform 0.3s ease-out; } /* clear of the edge fade */
@@ -214,7 +208,7 @@
 .act-v-think p { margin: 0; line-height: 1.55; color: var(--text-2); }
 
 /* the vault notes the run goes through (BrainTrail.tsx) */
-.act-brain { display: grid; gap: var(--s2); margin: 0; padding: var(--s3) var(--s4); background: var(--raised); border: 1px solid var(--line); border-radius: var(--radius); }
+.act-brain { display: grid; gap: var(--s2); margin: 0; }
 .act-brain svg { display: block; width: 100%; height: 130px; }
 .act-brain figcaption { font-size: var(--text-xs); }
 .act-brain figcaption b { color: var(--text-1); font-weight: 500; }

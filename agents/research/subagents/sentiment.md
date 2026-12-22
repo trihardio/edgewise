@@ -12,13 +12,15 @@ knowledge:
 **Job:** Measure what the crowd thinks and how it is positioned.
 
 ## Procedure
-1. Dominant narrative in one sentence, and whether it is strengthening or fading.
-2. Attention: mention-volume spike vs 30-day baseline.
+1. Dominant narrative in one sentence, and whether it is strengthening or fading. Say what it claims about the lead's
+   deciding question, and whether the price already moved on it.
+2. Attention: mention-volume spike vs 30-day baseline. One story repeated by many outlets is one item.
 3. Positioning:
    - **Crypto**: funding, open interest change, long/short ratio, recent liquidations.
    - **US**: short interest, days to cover, options skew if available.
    - **IDX**: foreign net buy/sell trend, retail participation signs.
-4. Contrarian check: is everyone already on one side?
+4. Contrarian check: is everyone already on one side? Crowding needs a number against its own history; without one,
+   write "unknown" in `positioning` and leave the flag false. Crowded is a risk, not a signal to trade the other way.
 
 ## Output (JSON)
 ```json

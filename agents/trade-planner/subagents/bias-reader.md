@@ -16,7 +16,9 @@ knowledge:
 1. Weekly and daily structure: trend, last BOS/CHoCH.
 2. Dealing range: is price in premium or discount?
 3. Draw on liquidity: nearest untapped HTF liquidity (old highs/lows, equal highs/lows) or unfilled imbalances.
-4. Conflicts: HTF up but LTF down means pullback or reversal? State it.
+4. Conflicts: HTF up but LTF down means pullback or reversal? State it, with the close that would prove the other reading.
+5. `confidence` is how clear the structure is, never the chance of being right. High needs weekly and daily to agree.
+   "neutral" is a full answer.
 
 ## Output (JSON)
 ```json

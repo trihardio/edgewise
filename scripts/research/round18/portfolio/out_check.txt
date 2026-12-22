@@ -1,0 +1,3 @@
+
+## checks
+weights unchanged by later data (6 of 6), equal risk contributions solved, one-sleeve book equals the sleeve

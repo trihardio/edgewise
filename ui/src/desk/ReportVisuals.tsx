@@ -40,7 +40,7 @@ export function MetricTiles({ metrics, compact }: { metrics: Metric[]; compact?:
           <b className="rep-tile-value">{fmtValue(m.value, m.unit)}</b>
           {!compact && (m.note || (m.tone && m.tone !== 'neutral')) && (
             <span className="rep-tile-note">
-              {m.tone && <span className="rep-tone" data-tone={m.tone}>{TONE_ICON[m.tone]}<span className="sr-only">{TONE_WORD[m.tone]}</span></span>}
+              {m.tone && m.tone !== 'neutral' && <span className="rep-tone" data-tone={m.tone}>{TONE_ICON[m.tone]}<span className="sr-only">{TONE_WORD[m.tone]}</span></span>}
               {m.note}
             </span>
           )}
@@ -143,14 +143,14 @@ export function LevelsChart({ symbol, tf, levels, structure = false }: { symbol:
   return (
     <section className="rep-card rep-chart" aria-label={`${tickerOf(symbol)} ${tf} chart with the plan's levels`}>
       <header className="rep-card-head">
-        <h3>{tickerOf(symbol)} <span className="mute">· {tf}</span></h3>
+        <h3>{tickerOf(symbol)} <span className="mute">{tf} chart</span></h3>
         {last !== null && <span className="mute num">Last {fmtPrice(symbol, last)}</span>}
       </header>
       {map && (
         <div className="rep-structure">
           <p>
             <b>{TREND_WORD[map.summary.trend]}</b>: {map.summary.detail}
-            {map.summary.last_break && <> · last break: {map.summary.last_break.kind} {map.summary.last_break.dir} through {fmtPrice(symbol, map.summary.last_break.price)}</>}
+            {map.summary.last_break && <>. Last break: {map.summary.last_break.kind} {map.summary.last_break.dir} through {fmtPrice(symbol, map.summary.last_break.price)}</>}
             <Info label="How the drawings are made">
               Drawn by rule from closed bars, on this chart only. A swing needs {map.confirm_bars} bars on each side, so the newest {map.confirm_bars} bars
               carry no swing yet and a swing already drawn does not move.<br />
@@ -333,7 +333,7 @@ export function Checklist({ checks }: { checks: CheckItem[] }) {
 const GAUGE: Record<Tone, number> = { bad: 1, warn: 2, good: 3, neutral: 0 }
 const GRADE_SUM: [Tone, string][] = [['good', 'strong'], ['warn', 'mixed'], ['bad', 'weak']]
 export function GradeCard({ grades }: { grades: Grade[] }) {
-  const sum = GRADE_SUM.flatMap(([t, w]) => { const n = grades.filter((g) => g.tone === t).length; return n ? [`${n} ${w}`] : [] }).join(' · ')
+  const sum = GRADE_SUM.flatMap(([t, w]) => { const n = grades.filter((g) => g.tone === t).length; return n ? [`${n} ${w}`] : [] }).join(', ')
   return (
     <section className="rep-card" aria-label="Components">
       <header className="rep-card-head"><h3>Components</h3>{sum && <span className="mute num">{sum}</span>}</header>

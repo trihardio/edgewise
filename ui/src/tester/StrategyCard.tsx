@@ -3,7 +3,7 @@
 import { Pencil, Sparkles, SlidersHorizontal, Trash2 } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { api, ApiError, type Bot, type ImproveJob, type Strategy } from '../api'
-import { Collapse } from '../components/ui'
+import { Collapse, Term } from '../components/ui'
 import { startRun } from '../desk/runs'
 import { fmtDate, fmtNum, fmtSigned, verdictWord } from '../lib/format'
 import { BotRun } from './BotRun'
@@ -28,8 +28,8 @@ function Best({ job }: { job: ImproveJob }) {
         <div><dt>In-sample</dt><dd>{r(b.is_expectancy_r)}{b.is_trades != null && <span className="mute"> · {fmtNum(b.is_trades, 0)} trades</span>}</dd></div>
         <div><dt>Out-of-sample</dt><dd>{r(b.oos?.expectancy_r)}{b.oos?.trades != null && <span className="mute"> · {fmtNum(b.oos.trades, 0)} trades</span>}</dd></div>
         {b.oos?.win_rate_pct != null && <div><dt>OOS win rate</dt><dd>{fmtNum(b.oos.win_rate_pct, 1)}%</dd></div>}
-        {b.walk_forward?.folds != null && <div><dt>Walk-forward</dt><dd>{b.walk_forward.positive ?? 0}/{b.walk_forward.folds} folds positive</dd></div>}
-        {b.monte_carlo?.pass != null && <div><dt>Monte Carlo drawdown</dt><dd>{b.monte_carlo.pass ? 'within limit' : 'over limit'}</dd></div>}
+        {b.walk_forward?.folds != null && <div><dt><Term k="walkforward">Walk-forward</Term></dt><dd>{b.walk_forward.positive ?? 0}/{b.walk_forward.folds} folds positive</dd></div>}
+        {b.monte_carlo?.pass != null && <div><dt><Term k="montecarlo">Monte Carlo</Term> drawdown</dt><dd>{b.monte_carlo.pass ? 'within limit' : 'over limit'}</dd></div>}
         {b.gates_total != null && <div><dt>Gates</dt><dd>{b.gates_passed}/{b.gates_total}{b.verdict ? ` · ${b.verdict}` : ''}</dd></div>}
       </dl>
       {job.report && <p className="mute selectable">Report: {job.report}</p>}
@@ -77,7 +77,7 @@ export function StrategyCard({ s, bots, symbol, tf, tz, onOpenResult, onChanged 
       <header className="ts-card-head">
         <div>
           <h2>{s.name}</h2>
-          <p className="mute num ts-sub" title={`${s.market} · ${s.symbols.join(', ') || 'any symbol'} · ${s.timeframe} · ${s.status}`}>{s.market} · {s.symbols.join(', ') || 'any symbol'} · {s.timeframe} · {s.status}</p>
+          <p className="mute num ts-sub ts-facts" title={`${s.market} · ${s.symbols.join(', ') || 'any symbol'} · ${s.timeframe} · ${s.status}`}><span>{s.symbols.join(', ') || 'any symbol'}</span><span>{s.market}</span><span>{s.timeframe}</span><span>{s.status}</span></p>
         </div>
         <div className="ts-actions">
           <button type="button" className="btn btn-quiet btn-sm" disabled={tuning || s.tunable === false} onClick={() => setConfirm('tune')}

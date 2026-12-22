@@ -1,0 +1,18 @@
+OK   fill is the next open | got 102.0 | want 102.0
+OK   stop first when both touch | got stop | want stop
+OK   stop is -1R | got -1.0 | want -1.0
+OK   gap through the stop fills at the open | got 80.0 | want 80.0
+OK   gap over the target fills at the open | got 150.0 | want 150.0
+OK   time stop: 5 bars held, out at the 6th open | got 6 | want 6
+OK   half at +1R, half at break-even = +0.5R | got 0.5 | want 0.5
+OK   account change = sum of trade pnl | got 48.203841 | want 48.203841
+OK   2x doubles fees, bps, funding, ticks; not the lot | got (0.3, 0.5, 20, 0.02, 2, 100) | want (0.3, 0.5, 20, 0.02, 2, 100)
+OK   re-entry at the same open as a time stop (skipped by design) | got 1 | want 1
+DIFF stop during a limit-down lock should wait for the first bar that trades (700) | got 860.0 | want 700.0
+DIFF entry during a limit-up lock should not fill | got 1 | want 0
+DIFF CAGR of an account growing 10% a year on weekday bars | got 14.3 | want 10.0
+DIFF 120 winners, no loser: profit-factor gate | got False | want True
+DIFF expectancy 0.1496R against the 0.15R gate | got True | want False
+INFO pooled 1%-a-trade drawdown, one 60-trade path copied to n stocks: {1: -8.8, 4: -30.9, 8: -52.3, 16: -77.3}
+INFO weak rule, 3 gates failed: 99 trades D | 100 trades F (more data, lower grade)
+INFO in-sample +0.01R: B | in-sample -0.01R: C | in-sample +0.70R: C

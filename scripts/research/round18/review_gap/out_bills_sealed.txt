@@ -1,0 +1,19 @@
+1x cost: 6.07%/yr, bills 4.48%/yr, difference +1.59; with bill interest on idle cash 7.86%/yr
+   book {2024: 10.97, 2025: 3.08, 2026: 3.81}
+   bills {2024: 5.25, 2025: 4.26, 2026: 3.57}
+   book+idle {2024: 13.02, 2025: 4.91, 2026: 5.17}
+   months ahead of bills 46% ; by quarter excess % 24Q1:+4.7 24Q2:+0.3 24Q3:-0.6 24Q4:+0.8 25Q1:-0.5 25Q2:-0.4 25Q3:-0.2 25Q4:-0.0 26Q1:+0.0 26Q2:+0.2 26Q3:+0.3 26Q4:-0.3
+   futures-wallet equity / short notional, hourly with every coin at its hour high: min 0.199 on 2024-03-09, 1st percentile 0.267; spot share of account mean 0.62 max 0.82
+2x cost: 1.85%/yr, bills 4.48%/yr, difference -2.64; with bill interest on idle cash 3.56%/yr
+   book {2024: 5.94, 2025: -0.68, 2026: 0.25}
+   bills {2024: 5.25, 2025: 4.26, 2026: 3.57}
+   book+idle {2024: 7.88, 2025: 1.07, 2026: 1.55}
+   months ahead of bills 14% ; by quarter excess % 24Q1:+2.8 24Q2:-0.5 24Q3:-1.1 24Q4:-0.4 25Q1:-1.1 25Q2:-1.0 25Q3:-1.2 25Q4:-1.6 26Q1:-0.9 26Q2:-0.6 26Q3:-0.9 26Q4:-0.9
+   futures-wallet equity / short notional, hourly with every coin at its hour high: min 0.193 on 2024-03-09, 1st percentile 0.261; spot share of account mean 0.62 max 0.83
+no crash exit: 5.97%/yr, bills 4.48%/yr, difference +1.49; with bill interest on idle cash 7.87%/yr
+   book {2024: 10.31, 2025: 5.05, 2026: 2.2}
+   bills {2024: 5.25, 2025: 4.26, 2026: 3.57}
+   book+idle {2024: 12.52, 2025: 7.03, 2026: 3.56}
+   months ahead of bills 34% ; by quarter excess % 24Q1:+4.5 24Q2:+0.2 24Q3:-0.8 24Q4:+0.8 25Q1:-0.8 25Q2:-0.4 25Q3:-0.3 25Q4:+2.4 26Q1:-0.5 26Q2:+0.0 26Q3:-0.5 26Q4:-0.4
+   futures-wallet equity / short notional, hourly with every coin at its hour high: min 0.207 on 2025-05-12, 1st percentile 0.261; spot share of account mean 0.59 max 0.82
+2025 and 2026 together (23 months): book 7.0%, bills 8.0%. Excess over bills summed by quarter: +4.3 points, of which 2024Q1 +4.7

@@ -13,7 +13,8 @@ const KIND: Record<AtlasKind, string> = {
   note: 'Vault note', decision: 'Decision', bot: 'Bot', subagent: 'Subagent', workflow: 'Workflow', tool: 'Tool',
   strategy: 'Strategy YAML', dsl: 'DSL function', feed: 'News feed',
 }
-const SHORT: Record<string, string> = { frontal: 'FRO', parietal: 'PAR', temporal: 'TEM', occipital: 'OCC', cerebellum: 'CER', stem: 'STM' }
+// a region is named by what it holds (the server's `sub`); its anatomy (`name`) is the quiet second word
+const holds = (r: { sub: string }) => r.sub.replace(' · ', ' and ')
 const HUB = 8 // links from which a point gets a halo
 const GLINT = 15 // links from which it also gets the cross glint of the reference
 const DUST = 520
@@ -45,7 +46,7 @@ export default function AtlasView() {
   // a failed refresh keeps the last map (and its camera, pin and filters); only a first load that fails shows the error
   const bar = <div className="page atlas-page"><PageBar title="Brain Atlas" /></div>
   if (q.error && !q.data) return <div className="atlas atlas-msg">{bar}<Notice title="The atlas could not be built">{q.error.message}</Notice></div>
-  if (!q.data) return <div className="atlas atlas-msg">{bar}<p className="mute arrive-fade">Mapping the vault, bots, tools and strategies…</p></div>
+  if (!q.data) return <div className="atlas atlas-msg">{bar}<p className="mute arrive-fade">Mapping the notes, bots, tools and strategies… this can take a minute.</p></div>
   return <AtlasMap a={q.data} />
 }
 
@@ -90,7 +91,7 @@ function AtlasMap({ a }: { a: Atlas }) {
     const col: Record<string, [number, number, number]> = {}
     for (const r of a.regions) col[r.key] = tok(`--atlas-${SLOT[r.key] ?? 1}`)
     const ink = tok('--text-2'), bright = tok('--text-1'), faint = tok('--faint')
-    const font = css.getPropertyValue('--font-mono')
+    const font = css.getPropertyValue('--font')
     // centred a little right of the middle: the legend and the card take the left edge
     const S = Math.min(w, h * 1.25) * 0.27 * cam.zoom, cx = w / 2 + Math.min(110, w * 0.06), cy = h / 2 + 10
     const P = pos.map((p) => project(p, cam, cx, cy, S))
@@ -160,7 +161,7 @@ function AtlasMap({ a }: { a: Atlas }) {
       placed.push(box); g.fillStyle = colour; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(text, x, y)
     }
     const short = (s: string) => (s.length > 34 ? s.slice(0, 33) + '…' : s)
-    const nodeLabel = (i: number, colour: string) => { const [x, y, , k] = P[i]; put(short(a.nodes[i].label), x, y - 9 - 3 * k, `500 11px ${font}`, colour) }
+    const nodeLabel = (i: number, colour: string) => { const [x, y, , k] = P[i]; put(short(a.nodes[i].label), x, y - 9 - 3 * k, `500 12px ${font}`, colour) }
     if (focus !== null && show(focus)) {
       nodeLabel(focus, rgba(bright, 1))
       near[focus].filter(show).sort((i, j) => a.nodes[j].links - a.nodes[i].links).slice(0, 10).forEach((j) => nodeLabel(j, rgba(ink, 0.95)))
@@ -171,24 +172,13 @@ function AtlasMap({ a }: { a: Atlas }) {
         const own = scr.filter((p) => a.nodes[p.i].region === r.key)
         if (!own.length) continue
         const x = own.reduce((s, p) => s + p.x, 0) / own.length, y = Math.min(...own.map((p) => p.y - p.r))
-        put(r.name.toUpperCase(), x, y - 12, `600 10.5px ${font}`, rgba(lift(col[r.key] ?? ink, 0.35), 0.95))
+        put(holds(r), x, y - 12, `600 13px ${font}`, rgba(lift(col[r.key] ?? ink, 0.35), 0.95))
       }
       for (const r of a.regions) {
         if (hidden.has(r.key)) continue
         a.nodes.map((n, i) => [n, i] as const).filter(([n]) => n.region === r.key && n.links >= HUB)
           .sort((x, y) => y[0].links - x[0].links).slice(0, 3).forEach(([, i]) => nodeLabel(i, rgba(ink, focus === null ? 0.85 : 0.35)))
       }
-    }
-
-    // compass, bottom right: anterior, left and superior as the model turns
-    const ox = w - 58, oy = h - 58
-    g.strokeStyle = rgba(faint, 0.6); g.lineWidth = 1
-    g.beginPath(); g.arc(ox, oy, 15, 0, Math.PI * 2); g.stroke()
-    g.font = `500 10px ${font}`; g.fillStyle = rgba(faint, 0.95); g.textAlign = 'center'; g.textBaseline = 'middle'
-    for (const [axis, label] of [[[1, 0, 0], 'A'], [[0, 1, 0], 'L'], [[0, 0, 1], 'S']] as const) {
-      const [x, y] = project(axis as unknown as [number, number, number], { ...cam, zoom: 1 }, ox, oy, 34)
-      g.beginPath(); g.moveTo(ox, oy); g.lineTo(x, y); g.stroke()
-      g.fillText(label, ox + (x - ox) * 1.28, oy + (y - oy) * 1.28)
     }
   }, [a, pos, motes, near, w, h, cam, hidden, labels, focus, focusSet])
 
@@ -247,7 +237,7 @@ function AtlasMap({ a }: { a: Atlas }) {
     <div className="atlas">
       <div ref={wrap} className="atlas-stage">
         <canvas ref={canvas} style={{ width: w, height: h }} tabIndex={0} role="img" onKeyDown={key}
-          aria-label={`Brain Atlas: ${a.nodes.length} items of the app's knowledge and ${a.edges.length} links between them, in six regions: ${a.regions.map((r) => `${r.name} (${r.sub}) ${r.count}`).join(', ')}.`}
+          aria-label={`Brain Atlas: ${a.nodes.length} items of the app's knowledge and ${a.edges.length} links between them, in six regions: ${a.regions.map((r) => `${holds(r)} ${r.count}`).join(', ')}.`}
           onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); drag.current = { x: e.clientX, y: e.clientY, moved: 0 } }}
           onPointerMove={move} onPointerUp={up} onPointerCancel={() => { drag.current = null }}
           onPointerLeave={() => { if (!drag.current) setHoverId(null) }} onDoubleClick={() => setCam(HOME)} />
@@ -257,29 +247,23 @@ function AtlasMap({ a }: { a: Atlas }) {
         <PageBar title="Brain Atlas" stats={<>
           <Stat label="Items">{a.nodes.length}</Stat>
           <Stat label="Links">{a.edges.length}</Stat>
-          <Stat label="Regions">{a.regions.length}</Stat>
+          <Stat label="Groups">{a.regions.length}</Stat>
         </>}>
           <div className="atlas-row">
             <button type="button" aria-pressed={labels} onClick={() => setLabels((v) => !v)}>Labels</button>
             <button type="button" onClick={() => setHidden(new Set())}>All</button>
             <button type="button" onClick={() => setHidden(new Set(a.regions.map((r) => r.key)))}>None</button>
           </div>
-          <div className="atlas-row">
-            {a.regions.map((r) => (
-              <button key={r.key} type="button" aria-pressed={!hidden.has(r.key)} onClick={() => toggle(r.key)} title={`${r.name}: ${r.sub}`}>
-                {SHORT[r.key] ?? r.key.slice(0, 3).toUpperCase()}
-              </button>
-            ))}
-          </div>
         </PageBar>
         <div className="atlas-body">
-          <section className="atlas-legend" aria-label="Regions">
-            <h2>Anatomical regions</h2>
+          <section className="atlas-legend" aria-label="Groups">
+            <p className="atlas-lead">A map of what Lemma knows. Each dot is one note, bot, tool or strategy, and lines join those that refer to each other.</p>
+            <h2>What each colour holds</h2>
             {a.regions.map((r) => (
               <button key={r.key} type="button" aria-pressed={!hidden.has(r.key)} onClick={() => toggle(r.key)}
-                title={hidden.has(r.key) ? `Show ${r.name}` : `Hide ${r.name}`}>
+                title={hidden.has(r.key) ? `Show ${holds(r)}` : `Hide ${holds(r)}`}>
                 <i style={{ background: `var(--atlas-${SLOT[r.key] ?? 1})` }} aria-hidden="true" />
-                <b>{r.name}</b><span>{r.sub}</span><em className="num">{String(r.count).padStart(2, '0')}</em>
+                <b>{holds(r)}</b><span>{r.name}</span><em className="num">{r.count}</em>
               </button>
             ))}
           </section>
@@ -311,7 +295,7 @@ function Card({ n, region, pinned, links, onPick, onClose }: {
     <>
       <p className="atlas-kind">
         <i style={{ background: `var(--atlas-${SLOT[n.region] ?? 1})` }} aria-hidden="true" />
-        {KIND[n.kind] ?? n.kind} · {region?.name ?? n.region}
+        {KIND[n.kind] ?? n.kind} · {region ? holds(region) : n.region}
         {pinned && <button type="button" className="atlas-x" onClick={onClose} aria-label="Unpin"><X size={14} strokeWidth={1.6} aria-hidden="true" /></button>}
       </p>
       <h3>{n.label}</h3>

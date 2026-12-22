@@ -1,8 +1,8 @@
 // Brief → World week: "This week in world markets" (GET /api/brief/week, src/edgewise/brief/week.py). Built by code from free
-// data once a week, no AI at runtime. The order follows Rassam's reference screens (a research site): a lead block, a
-// map of the week's cross-market signals, each signal as "what happened / what it means" with what followed it before,
-// then one section per market with a chart and a table, then next week's leans beside their measured record, the
-// scoreboard and the written thesis when the World Desk bots have saved one. A lean with no measured edge says so.
+// data once a week, no AI at runtime. A lead block and next week's ranges come first (direction has almost no measured edge);
+// then the week itself: the map of cross-market signals, each as "what happened / what it means" with what followed it before,
+// one folded section per market, the scoreboard and the written thesis when the World Desk bots have saved one. A lean with
+// no measured edge says so.
 import { useRef, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { api, invalidate, useQuery, type WeekAfter, type WeekCall, type WeekKind, type WeekSection, type WeekTheme, type WorldWeek } from '../api'
@@ -12,7 +12,7 @@ import { More, Notice, Skeleton, Stat } from '../components/ui'
 import { fmtClock, fmtNum, tzAbbrev } from '../lib/format'
 import { BarChart, LineChart, RangeBar, type Line } from '../quant/charts'
 import { shortDate } from './fmt'
-import { Chip, Section } from './parts'
+import { Answer, Chip, Section } from './parts'
 import '../views/desk.css' // the .md rules DeskMarkdown needs
 import '../views/quant.css'
 import './worldweek.css'
@@ -35,7 +35,11 @@ const span = (a: string, b: string) => (a === b ? `${shortDate(a)} ${a.slice(0, 
 const SOFAR = 'sofar' // the running week, in place of a saved Friday
 /** The last day the report covers: the newest close most markets have in a running week, else the Friday. */
 const through = (w: WorldWeek) => (w.week.sofar && w.week.asof ? w.week.asof : w.week.end)
-const go = (id: string) => document.getElementById(`ww-${id}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+const go = (id: string) => {
+  const el = document.getElementById(`ww-${id}`)
+  el?.querySelector<HTMLButtonElement>('.bf-fold[aria-expanded=false]')?.click() // a market is folded until asked for
+  el?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+}
 const SHORT: Record<string, string> = {
   'Basic Materials': 'Materials', 'Consumer Cyclicals': 'Cyclicals', 'Consumer Non-Cyclicals': 'Staples', Infrastructures: 'Infra',
   'Properties & Real Estate': 'Property', 'Transportation & Logistics': 'Transport', Technology: 'Tech', Healthcare: 'Health', Financials: 'Finance', Industrials: 'Industry',
@@ -210,10 +214,10 @@ function Bars({ rows, label, idle }: { rows: { label: string; name: string; valu
   )
 }
 
-function Market({ s, w, n }: { s: WeekSection; w: WorldWeek; n: number }) {
+function Market({ s, w }: { s: WeekSection; w: WorldWeek }) {
   const idx = s.id === 'indonesia' ? w.idx : undefined
   return (
-    <Section title={`${String(n).padStart(2, '0')} · ${s.title}`} aside={`${w.week.sofar ? 'week so far, to' : 'week to'} ${shortDate(through(w))}`}>
+    <Section closed title={s.title} aside={s.rows.slice(0, 2).map((r) => `${r.name} ${mv(r.wk, r.kind)}`).join(', ')}>
       <div className="ww-two">
         <div><h4>What happened</h4><p className="selectable">{s.what}</p></div>
         <div><h4>What it means</h4><p className="selectable">{s.means || 'No reading this week.'}</p></div>
@@ -322,32 +326,29 @@ function Calls({ w }: { w: WorldWeek }) {
   const sb = w.scoreboard
   if (!cur) return null
   return (
-    <Section title={`${w.week.sofar ? 'This week' : 'Next week'}: ${span(w.week.next_start, w.week.next_end)}`} aside={`${w.calls.length} markets, from the close of ${shortDate(w.week.prior ?? w.week.end)}`}
+    <Section plain="For each market, the band the week's move usually stays inside. The up or down lean is mostly no better than chance." title={`${w.week.sofar ? 'This week' : 'Next week'}: ${span(w.week.next_start, w.week.next_end)}`} aside={`${w.calls.length} markets, from the close of ${shortDate(w.week.prior ?? w.week.end)}`}
       info={<><p>One walk-forward logistic model per market on {w.method.features.length} cross-market readings known at Friday's close, refitted every {w.method.refit} weeks on everything before. The feature list was fixed before any result was read.</p>
         <p>"Record" is every out-of-sample week; "base" is always saying the commoner side. An edge needs a hit rate above the base and a shuffle test under 5%. With {w.calls.length} markets about {sb.by_chance} passes by chance.</p></>}>
-      <p className="ww-verdict selectable">
-        <b>Read the range, not the arrow.</b> The direction lean has a measured edge in {sb.edge_markets.length} of {w.calls.length} markets
-        {sb.edge_markets.length ? ` (${sb.edge_markets.join(', ')})` : ''}, and about {sb.by_chance} would pass by chance. The 80% range held about 8 weeks in 10 in every market.
-      </p>
       <div className="ww-calls">
         <div className="ww-scroll">
           <table className="rep-table ww-calltable">
             <caption className="sr-only">{w.week.sofar ? 'This' : 'Next'} week's lean, record and range by market. Select a row for the detail.</caption>
-            <thead><tr><th scope="col">Market</th><th scope="col">Lean</th><th scope="col">Chance up</th><th scope="col">Record</th><th scope="col">Base</th><th scope="col">Edge</th><th scope="col">80% range</th><th scope="col">So far</th></tr></thead>
+            <thead><tr><th scope="col">Market</th><th scope="col">80% range</th><th scope="col" title="How often a range built this way held in past weeks">Range held</th><th scope="col">So far</th><th scope="col">Lean</th><th scope="col">Chance up</th><th scope="col">Record</th><th scope="col">Base</th><th scope="col">Edge</th></tr></thead>
             {groups.map((g) => (
               <tbody key={g}>
-                <tr className="ww-group"><th scope="rowgroup" colSpan={8}>{g}</th></tr>
+                <tr className="ww-group"><th scope="rowgroup" colSpan={9}>{g}</th></tr>
                 {w.calls.filter((c) => c.group === g).map((c) => {
                   const hit = sofarHit(c)
                   return (
                     <tr key={c.key} data-on={c.key === cur.key || undefined} onClick={() => setSel(c.key)}>
                       <th scope="row"><button type="button" aria-pressed={c.key === cur.key} onClick={() => setSel(c.key)}>{c.name}</button></th>
+                      <td className="num">{mv(c.range.lo, c.kind)} to {mv(c.range.hi, c.kind)}</td>
+                      <td className="num">{share(c.range.inside)}</td>
+                      <td className={`num ${tone(c.sofar?.move)}`} title={c.sofar ? `To the close of ${shortDate(c.sofar.asof)}` : 'No bar yet this week'}>
+                        {c.sofar ? mv(c.sofar.move, c.kind) : '—'}{hit === null ? '' : hit ? ' ✓' : ' ✗'}</td>
                       <td><Chip tone={c.call === 'Up' ? 'up' : c.call === 'Down' ? 'dn' : undefined}>{lean(c)}</Chip></td>
                       <td className="num">{share(c.p_up)}</td><td className="num">{share(c.record.hit, 1)}</td><td className="num mute">{share(c.record.base, 1)}</td>
                       <td>{c.record.edge ? <Chip tone="up">Measured</Chip> : <span className="mute">None</span>}</td>
-                      <td className="num">{mv(c.range.lo, c.kind)} to {mv(c.range.hi, c.kind)}</td>
-                      <td className={`num ${tone(c.sofar?.move)}`} title={c.sofar ? `To the close of ${shortDate(c.sofar.asof)}` : 'No bar yet this week'}>
-                        {c.sofar ? mv(c.sofar.move, c.kind) : '—'}{hit === null ? '' : hit ? ' ✓' : ' ✗'}</td>
                     </tr>
                   )
                 })}
@@ -419,28 +420,30 @@ function Body({ w, tz }: { w: WorldWeek; tz: string }) {
   const calls = new Map(w.calls.map((c) => [c.key, c]))
   const sf = !!w.week.sofar, behind = w.week.behind ?? []
   const tiles = ['ES', 'US10Y', 'DXY', 'XAU', 'WTI', 'BTC', 'IHSG'].flatMap((k) => (by.get(k) ? [by.get(k)!] : []))
-  const nav: [string, string][] = [['glance', 'The week at a glance'], ['themes', 'Cross-market signals'], ['regime', 'Risk gauges'],
-    ...w.sections.map((s) => [s.id, s.title] as [string, string]), ['mood', 'Positioning and sentiment'], ['calls', sf ? 'This week\'s leans' : 'Next week'],
+  const nav: [string, string][] = [['calls', sf ? 'This week\'s ranges' : 'Next week\'s ranges'], ['glance', 'The week at a glance'], ['themes', 'Cross-market signals'], ['regime', 'Risk gauges'],
+    ...w.sections.map((s) => [s.id, s.title] as [string, string]), ['mood', 'Positioning and sentiment'],
     ['calendar', 'What can move it'], ['score', 'How the leans played out'], ['thesis', 'Written thesis']]
   return (
     <>
-      <header className="ww-hero">
-        <div>
-          <p className="ww-kicker">{sf ? 'This week so far' : 'This week in world markets'}<span className="num">{w.week.iso.replace('-W', ' · week ')}</span></p>
-          <h2 className="ww-title">{span(w.week.start, through(w))}</h2>
-          <p className="ww-lead selectable">{w.headline}</p>
-          <p className="ww-meta num">{w.sections.length} market sections · {w.themes.length} cross-market signals · {w.calls.length} leans for {span(w.week.next_start, w.week.next_end)} · {sf ? 'Friday close to each market\'s newest finished close' : 'Friday close to Friday close'}</p>
-        </div>
-        <aside className="ww-note">
-          <b>Research, not a trade.</b>
+      <Answer
+        say={w.headline.split(/(?<=[.!?]) (?=[A-Z0-9])/)[0]}
+        sub={<>{w.headline.split(/(?<=[.!?]) (?=[A-Z0-9])/).slice(1).join(' ')} Read the ranges, not the direction. Direction has a measured edge in {w.scoreboard.edge_markets.length} of {w.calls.length} markets; the 80% range held about 8 weeks in 10.</>}
+        figs={[
+          { label: sf ? 'Week so far' : 'Week', value: <span className="bf-say-word">{span(w.week.start, through(w))}</span>, note: sf ? 'Friday close to the newest finished close' : 'Friday close to Friday close' },
+          { label: 'Risk gauges', value: <span className="bf-say-word">{w.regime.label}</span>, note: `${w.regime.on} risk-on, ${w.regime.off} risk-off of ${w.regime.of}` },
+          { label: 'Direction edge', value: `${w.scoreboard.edge_markets.length} of ${w.calls.length}`, note: `about ${w.scoreboard.by_chance} would pass by chance` },
+        ]}>
+        <Chip tone="warn">Research, not a trade</Chip>
+        <More label="Sources and method" wide>
           <p>Tables, charts and readings describe the week from free data. The {sf ? 'leans for this week' : 'next-week leans'} carry their measured record; most have no edge. Nothing here places or sizes an order.</p>
-          <More label="Sources and method" wide>
-            <ul>{w.sources.map((s) => <li key={s}>{s}</li>)}</ul>
-            <p>Model: logistic regression per market, penalty {w.method.ridge}, first forecast after {w.method.min_train} weeks, refit every {w.method.refit}. Readings: {w.method.features.join('; ')}.</p>
-            {sf ? <p>A part week: signals and gauges weigh the move so far against full weeks, so they can change by Friday. The leans are the ones made at last Friday's close. A bar counts once its session had closed when the prices were fetched; futures, currencies and crypto close their day at midnight.</p> : null}
-          </More>
-        </aside>
-      </header>
+          <ul>{w.sources.map((s) => <li key={s}>{s}</li>)}</ul>
+          <p>Model: logistic regression per market, penalty {w.method.ridge}, first forecast after {w.method.min_train} weeks, refit every {w.method.refit}. Readings: {w.method.features.join('; ')}.</p>
+          <p>{w.sections.length} market sections, {w.themes.length} cross-market signals, {w.calls.length} leans for {span(w.week.next_start, w.week.next_end)}.</p>
+          {sf ? <p>A part week: signals and gauges weigh the move so far against full weeks, so they can change by Friday. The leans are the ones made at last Friday's close. A bar counts once its session had closed when the prices were fetched; futures, currencies and crypto close their day at midnight.</p> : null}
+        </More>
+      </Answer>
+
+      <div id="ww-calls"><Calls key={w.week.end} w={w} /></div>
 
       <div className="tiles bf-tiles">
         <button type="button" className="tile" onClick={() => go('regime')}><span>Risk gauges</span><b className="ww-word">{w.regime.label}</b><small>{w.regime.on} risk-on, {w.regime.off} risk-off of {w.regime.of}</small></button>
@@ -473,9 +476,8 @@ function Body({ w, tz }: { w: WorldWeek; tz: string }) {
           <div id="ww-glance"><Glance w={w} /></div>
           <div id="ww-themes"><Themes w={w} /></div>
           <div id="ww-regime"><Regime w={w} /></div>
-          {w.sections.map((s, i) => <div key={s.id} id={`ww-${s.id}`}><Market s={s} w={w} n={i + 4} /></div>)}
+          {w.sections.map((s) => <div key={s.id} id={`ww-${s.id}`}><Market s={s} w={w} /></div>)}
           <div id="ww-mood"><Mood w={w} /></div>
-          <div id="ww-calls"><Calls key={w.week.end} w={w} /></div>
           <div id="ww-calendar"><Calendar w={w} tz={tz} /></div>
           <div id="ww-score"><Scoreboard w={w} /></div>
           <div id="ww-thesis"><Thesis w={w} tz={tz} /></div>

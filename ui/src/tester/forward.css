@@ -1,6 +1,6 @@
 /* The Forward test tab (ForwardBrief): Two-Block Print look, tokens only. Shared pieces (ts-kv, ts-actions, ts-confirm)
    are in tester.css. */
-.fw { display: grid; gap: var(--s5); padding: var(--s3) var(--s4) var(--s6); align-content: start; min-width: 0; }
+.fw { display: grid; gap: var(--s5); padding: var(--s2) var(--s4) var(--s6); align-content: start; min-width: 0; }
 .fw > section, .fw-body > section { display: grid; gap: var(--s2); min-width: 0; }
 .fw-body { display: grid; gap: var(--s5); min-width: 0; align-content: start; }
 .fw h3.label, .fw h4.label { display: flex; align-items: center; gap: var(--s1); }

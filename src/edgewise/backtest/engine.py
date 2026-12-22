@@ -7,6 +7,8 @@ Why native (alongside backtesting.py): exact control over what matters for hones
 - Risk-based sizing (risk % of equity ÷ stop distance), notional cap, lot rounding (IDX = 100).
 - Fees per side on notional (asymmetric buy/sell supported), slippage in bps.
 - One position at a time per symbol. R-multiples recorded for every trade.
+- IDX auto-rejection: a session of one price at a limit-size jump has no other side. No buy fills on a limit-up lock, and
+  an exit due on a limit-down lock waits for the open of the first session that trades (`_locks`).
 - Optional management (`exit.manage`, 2026-11-28): partial take-profits at R multiples (intrabar, after the stop
   check), a break-even move, SL+ steps (`lock`: the stop moves into profit), an ATR trailing stop, and an early
   take-profit (`take_early`: a rule true on a close in profit exits at the next open). Stop moves use closed bars only
@@ -155,6 +157,19 @@ def _confirm_arrays(cf: dict[str, Any], ltf: pd.DataFrame, short: bool) -> dict[
     return out
 
 
+LOCK_MOVE = 0.065  # the narrowest limits: 7% down (2020-23, late 2026) and 10% either way on the watch-list board; ticks round it lower
+
+
+def _locks(symbol: str, o: np.ndarray, h: np.ndarray, l: np.ndarray, c: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """(limit-up, limit-down) lock per bar, IDX only: open = high = low, at least LOCK_MOVE from the previous close."""
+    no = np.zeros(len(c), dtype=bool)
+    if not symbol.upper().startswith("IDX:") or len(c) < 2:
+        return no, no
+    move = np.concatenate([[0.0], o[1:] / c[:-1] - 1])
+    one = (o == h) & (h == l)
+    return one & (move >= LOCK_MOVE), one & (move <= -LOCK_MOVE)
+
+
 def run(spec: StrategySpec, df: pd.DataFrame, symbol: str, costs: Costs | None = None,
         ltf: pd.DataFrame | None = None) -> Result:
     """`ltf`: the lower-timeframe bars for entry.confirm (loaded from the symbol when not given)."""
@@ -188,6 +203,7 @@ def run(spec: StrategySpec, df: pd.DataFrame, symbol: str, costs: Costs | None =
     tr_atr = atr_fn(df, int(tr.get("length", 14))).to_numpy() if tr_mult > 0 else None
 
     o, h, l, c = (df[k].to_numpy(float) for k in ("open", "high", "low", "close"))
+    lock_up, lock_dn = _locks(symbol, o, h, l, c)
     le, se = sig["long_entry"].to_numpy(bool), sig["short_entry"].to_numpy(bool)
     xl, xs = np.asarray(sig["exit_long"], bool), np.asarray(sig["exit_short"], bool)
     early = {1: np.asarray(sig["early_long"], bool), -1: np.asarray(sig["early_short"], bool)}
@@ -300,6 +316,9 @@ def run(spec: StrategySpec, df: pd.DataFrame, symbol: str, costs: Costs | None =
     def close_pos(i: int, price: float, reason: str) -> None:
         nonlocal cash, pos
         d = pos["dir"]
+        if d == 1 and lock_dn[i] and reason != "end_of_data":  # no bids: out at the first open that trades
+            pos.setdefault("stuck", "stop_gap" if reason == "stop" else reason)
+            return
         fill = price * (1 - slip(price)) if d == 1 else price * (1 + slip(price))
         fee = abs(fill * pos["qty"]) * ((costs.sell_fee_pct if d == 1 else costs.buy_fee_pct) / 100)
         held_h = (idx[i] - idx[pos["i"]]).total_seconds() / 3600
@@ -345,7 +364,7 @@ def run(spec: StrategySpec, df: pd.DataFrame, symbol: str, costs: Costs | None =
                     pend = {"dir": d, "sp": sp, "dist": dist, "tdist": tdist, "score": score,
                             "until": i + int(stp["within_bars"])}
                     counts["placed"] += 1
-                else:
+                elif not (d == 1 and lock_up[i]):
                     entry = o[i] * (1 + slip(o[i])) if d == 1 else o[i] * (1 - slip(o[i]))
                     open_pos(i, d, entry, entry - d * dist, entry + d * tdist if np.isfinite(tdist) else np.nan, score)
         if cf and pend is not None and i >= pend["at"]:
@@ -366,7 +385,7 @@ def run(spec: StrategySpec, df: pd.DataFrame, symbol: str, costs: Costs | None =
                 pend, counts["ran_to_target"] = None, counts["ran_to_target"] + 1
         if stp and pend is not None and pos is None:
             d, sp = pend["dir"], pend["sp"]
-            if (h[i] >= sp) if d == 1 else (l[i] <= sp):
+            if (h[i] >= sp and not lock_up[i]) if d == 1 else (l[i] <= sp):
                 p, pend = pend, None
                 raw = max(o[i], sp) if d == 1 else min(o[i], sp)  # a triggered stop is a market order: slippage
                 entry = raw * (1 + d * slip(raw))
@@ -380,7 +399,9 @@ def run(spec: StrategySpec, df: pd.DataFrame, symbol: str, costs: Costs | None =
         # 2) pending exits decided on the previous close (exit_when / time stop) → this open
         if pos is not None and i > pos["i"]:
             d = pos["dir"]
-            if (d == 1 and xl[i - 1]) or (d == -1 and xs[i - 1]):
+            if pos.get("stuck"):
+                close_pos(i, o[i], pos["stuck"])
+            elif (d == 1 and xl[i - 1]) or (d == -1 and xs[i - 1]):
                 close_pos(i, o[i], "exit_rule")
             elif early[d][i - 1] and d * (c[i - 1] - pos["entry"]) >= early_min * pos["dist"]:
                 close_pos(i, o[i], "early_profit")

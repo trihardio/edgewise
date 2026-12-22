@@ -54,10 +54,11 @@ export const tick = (v: number) => String(+v.toFixed(Number.isInteger(v) ? 0 : N
 
 /** A bordered panel (the shared `.panel` look) with its heading. `info` is an <Info> beside the heading (method, source, how
  *  to read it); `aside` sits on the heading's row, right-aligned (a picker or a short reading). */
-export function Panel({ title, aside, info, cls = '', children }: { title: string; aside?: ReactNode; info?: ReactNode; cls?: string; children: ReactNode }) {
+export function Panel({ title, plain, aside, info, cls = '', children }: { title: string; plain?: ReactNode; aside?: ReactNode; info?: ReactNode; cls?: string; children: ReactNode }) {
   return (
     <section className={`panel q-panel ${cls}`} aria-label={title}>
       <header className="q-head"><h2 className="panel-head">{title}{info}</h2>{aside && <div className="q-aside">{aside}</div>}</header>
+      {plain && <p className="plain">{plain}</p>}
       {children}
     </section>
   )

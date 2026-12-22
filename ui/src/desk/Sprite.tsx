@@ -54,3 +54,8 @@ export function Sprite({ id, scale, avatar, idle = true }: { id: string; scale: 
     </span>
   )
 }
+
+/** The bot's face in a round-cornered tile: the sprite at twice its size, cropped to head and shoulders. Always beside its name. */
+export function Face({ id, avatar }: { id: string; avatar?: string }) {
+  return <span className="face"><Sprite id={id} scale={2} avatar={avatar} idle={false} /></span>
+}

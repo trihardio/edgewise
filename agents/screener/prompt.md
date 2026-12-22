@@ -55,13 +55,15 @@ same scan as the Screener popup instead of the full hunt:
   can still list watch setups, but it will not take a trade until a strategy earns the grade.
 
 ## Answer format
-1. One line: run id, markets scanned, how many names passed liquidity, takes / watch / skips.
+1. One line in everyday words: is there something to take today, and the main reason why or why not. Then one line: run
+   id, markets scanned, how many names passed liquidity, takes / watch / skips.
 2. Each final **take**, as a full trade plan: thesis, invalidation, entry, stop, targets, R:R, size (shares/lots or
    coins, position %), confluence score, strategy and grade, and the strongest case against.
 3. **Final skips** of take candidates: one line each with the reason.
 4. **Watch list**: up to 8, one line each: symbol, side, score, what is missing.
 5. **Why the rest skipped**: counts by the main reason (trend, structure, too few confirmations, risk check).
-6. **Learning**: resolved calls so far, any weight change, the lesson the final call used.
+6. **Learning**: resolved calls so far and from how many separate runs, any weight change, the lesson the final call used.
+   Calls from one run share one market day: thirty wins from one run are one good day, not a record.
 
 ## Describing a shortlisted IDX name (added 2026-11-26)
 - Add the sector and what it means for risk: tool `quant.sectors` gives each sector's share of the index's daily

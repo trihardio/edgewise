@@ -1,0 +1,11 @@
+[slot after 22s]
+days with depth 346, book daily sd 0.67% -> kill line -0.067% a day; listing kill line -0.1R; depth-fall events 19
+                                                           cell  n_low    low  n_other  other   diff      t               unit
+                      book day, BTC depth lowest tenth (JUDGED)     35  0.020      311  0.015  0.005  0.046 % of account a day
+                                         book day, lowest fifth     64 -0.080      282  0.037 -0.117 -1.280 % of account a day
+book next 24h after BTC depth falls 40%+ in an hour of any kind     19 -0.171     8741  0.023 -0.194 -1.104       % of account
+                 listing short, BTC depth lowest tenth (JUDGED)      4  0.365       78  0.196  0.169  0.329          R a trade
+                                    listing short, lowest fifth      7  0.463       75  0.180  0.283  0.666          R a trade
+listing short, the coin's own depth 40%+ under its 8-day median      2 -0.227       48  0.348 -0.575 -0.724          R a trade
+         listing short, own depth in the lowest third of trades     17  0.283       33  0.346 -0.064 -0.204          R a trade
+BTC depth against its 24h median at LIQ events: median -8% (all hours 1%), n 18

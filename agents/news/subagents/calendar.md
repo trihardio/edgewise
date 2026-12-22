@@ -19,4 +19,5 @@ knowledge:
 ```json
 {"events": [{"when_local": "", "event": "", "affects": [], "importance": "low|med|high"}]}
 ```
-Times are converted to `settings.app.display_timezone`.
+Times are converted to `settings.app.display_timezone`. Put the forecast and the prior value in `event` when a source gives
+them: only the gap to the forecast is news. A date from one unofficial guide is "(unverified)".

@@ -1,0 +1,2 @@
+[slot after 0s]
+{'purchases': 320, 'purchases_upload_after_decision': 13, 'their_mean_return': np.float64(10.3), 'other_mean_return': np.float64(6.5), 'purchases_no_upload_time': 2, 'eps_annualised_first_pct': {'2021-01': 93, '2021-04': 96, '2021-05': 93, '2021-07': 92, '2021-08': 93, '2021-10': 90, '2021-11': 93}, 'purchases_negative_equity': 1, 'held_now_on_special_board': []}

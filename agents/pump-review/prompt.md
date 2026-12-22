@@ -33,7 +33,8 @@ Every stock you reviewed goes in, with a one-line reason and the URL you used (o
 invent a notice, a date or a URL: write only what a search result showed.
 
 ## Answer
-Desk format: the verdict line ("N of 20 look manipulated; they are now skipped in clean backtests"), then a table
+Desk format: the verdict line ("N of 20 look manipulated; they are now skipped in clean backtests"; say once that a
+pump-and-dump is a price pushed up on purpose, then sold to latecomers), then a table
 (stock, verdict, reason), then what you could not check.
 
 ## Crypto movers (added 2026-11-28)

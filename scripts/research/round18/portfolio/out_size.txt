@@ -1,0 +1,84 @@
+
+## yearly return at a bootstrap 95% drawdown
+dd95            10    15    20    25
+h    what                           
+H0   R1       18.5  23.5  39.4  39.4
+     R2       20.0  26.6  39.8  39.8
+     R3       17.6  26.4  34.2  34.2
+     altv4     8.8  13.7  18.9  24.6
+     flow     10.0  15.5  21.5  27.9
+     gapA     10.5  10.5  10.5  10.5
+     hitB      2.8   4.3   5.8   7.4
+     listing   7.1  10.9  15.0  19.3
+     v10      13.5  21.1  29.4  38.6
+H50+ R1        4.1   5.2   6.0   6.7
+     R2        4.4   5.6   6.3   7.2
+     R3        2.2   2.6   3.5   4.7
+     altv4     0.9   1.4   1.9   2.3
+     flow      3.0   4.6   6.2   7.9
+     gapA      5.1   5.1   5.1   5.1
+     hitB      1.0   1.5   2.1   2.6
+     listing   2.2   3.4   4.6   5.7
+     v10       1.2   1.9   2.5   3.2
+
+## size there (B for rules, units for sleeves)
+dd95             10     15     20     25
+h    what                               
+H0   R1       0.093  0.137  1.600  1.600
+     R2       0.105  0.170  1.600  1.600
+     R3       0.102  0.227  1.600  1.600
+     altv4    0.302  0.464  0.634  0.813
+     flow     0.347  0.530  0.722  0.922
+     gapA     1.000  1.000  1.000  1.000
+     hitB     0.223  0.343  0.469  0.600
+     listing  1.090  1.662  2.266  2.902
+     v10      0.350  0.534  0.727  0.928
+H50+ R1       0.056  0.080  0.105  0.134
+     R2       0.061  0.088  0.114  0.148
+     R3       0.047  0.066  0.102  0.170
+     altv4    0.131  0.203  0.277  0.355
+     flow     0.216  0.330  0.450  0.576
+     gapA     1.000  1.000  1.000  1.000
+     hitB     0.167  0.255  0.349  0.447
+     listing  0.703  1.080  1.469  1.875
+     v10      0.137  0.209  0.286  0.368
+
+## at limit
+dd95             10     15     20     25
+h    what                               
+H0   R1       False  False   True   True
+     R2       False  False   True   True
+     R3       False  False   True   True
+     altv4    False  False  False  False
+     flow     False  False  False  False
+     gapA      True   True   True   True
+     hitB     False  False  False  False
+     listing  False  False  False  False
+     v10      False  False  False  False
+H50+ R1       False  False  False  False
+     R2       False  False  False  False
+     R3       False  False  False  False
+     altv4    False  False  False  False
+     flow     False  False  False  False
+     gapA      True   True   True   True
+     hitB     False  False  False  False
+     listing  False  False  False  False
+     v10      False  False  False  False
+
+## H0 dd95 15%: share of paired paths where R1 earns more than
+{'flow': np.float64(93.0), 'gapA': np.float64(99.8), 'listing': np.float64(99.2), 'v10': np.float64(75.0), 'altv4': np.float64(99.0), 'hitB': np.float64(100.0), 'best of six in each path': np.float64(67.8)}
+
+## H0 dd95 15%: share of paired paths where R2 earns more than
+{'flow': np.float64(97.2), 'gapA': np.float64(99.9), 'listing': np.float64(99.7), 'v10': np.float64(92.7), 'altv4': np.float64(99.8), 'hitB': np.float64(100.0), 'best of six in each path': np.float64(89.6)}
+
+## H0 dd95 15%: share of paired paths where R3 earns more than
+{'flow': np.float64(95.8), 'gapA': np.float64(99.6), 'listing': np.float64(99.7), 'v10': np.float64(92.0), 'altv4': np.float64(99.9), 'hitB': np.float64(100.0), 'best of six in each path': np.float64(87.8)}
+
+## H50+ dd95 15%: share of paired paths where R1 earns more than
+{'flow': np.float64(58.0), 'gapA': np.float64(49.9), 'listing': np.float64(72.9), 'v10': np.float64(97.9), 'altv4': np.float64(96.5), 'hitB': np.float64(98.4), 'best of six in each path': np.float64(32.4)}
+
+## H50+ dd95 15%: share of paired paths where R2 earns more than
+{'flow': np.float64(62.0), 'gapA': np.float64(56.0), 'listing': np.float64(75.8), 'v10': np.float64(98.2), 'altv4': np.float64(96.9), 'hitB': np.float64(98.5), 'best of six in each path': np.float64(37.8)}
+
+## H50+ dd95 15%: share of paired paths where R3 earns more than
+{'flow': np.float64(22.7), 'gapA': np.float64(14.4), 'listing': np.float64(39.7), 'v10': np.float64(67.3), 'altv4': np.float64(74.2), 'hitB': np.float64(73.2), 'best of six in each path': np.float64(4.0)}

@@ -5874,3 +5874,34 @@ the Claude MD and the README MD and Obsidian MD and everything other MDs that is
 - **Funding gaps between exchanges:** both books fail 5 of 6 items.
 - **Release:** `scripts/research/round18/` stays out of the commit, because another tab is still writing it.
 - Numbers: [[2026-12-22 Strategies round 17]], [[Crypto research ledger]] R17-10 to R17-14, [[IDX research ledger]] R17-I4 to R17-I6.
+
+## D-215 · Round 18: nothing new passes; backtest and grade bugs fixed; IDX grades rerun (2026-12-22)
+**accepted** · 2026-12-22 · Rassam asked for another round on everything, with better grades and results.
+- **No change to any strategy or bot.** Nine labs and two blind reviews: [[2026-12-22 Strategies round 18]]. Seven rules, books or
+  overlays from the crypto and IDX labs and two world books took their one unseen read; none passed every item.
+- **Grades corrected:** seven bug fixes in `src/edgewise/backtest/`. 16 of 26 IDX grades fell, none rose. v10 stays A
+  (+0.507R); Alt v4 goes A to C and stays on paper, because the bot goes by status (D-211).
+- **Hourly forecast log:** each forecast carries `made_at`, and one made after its hour closed is not scored.
+- **Not wired:** the crash-gap inventory. It is real, but over 2025-26 it made 7.0% against 8.0% for Treasury bills.
+- **Kept:** the 5% open-risk limit and how it is counted. Counting from the current stop only adds exposure.
+- **1R a trade** is a target for research, not a gate: Rassam has not chosen yet and `config/risk.yaml` is unchanged.
+- **Open for Rassam:** cards on [[Dev Board]].
+
+## D-216 · Lemma redrawn for a first-time user, and the bots think in a fixed order (2026-12-22)
+**accepted** · 2026-12-22 · Rassam: "refine all of the UI", "take another route", "advanced enough for the advanced users, but simple
+enough for the casual normal user to understand everything", "improve the thinking of all the desk bots and the AI bots"
+- **Look:** graphite panels without outlines, one periwinkle brand ink, green and red for direction only. Replaces D-134's look; its
+  one-column page, top navigation, system font and TradingView chart colours stay. Rules: `ui/DESIGN.md`.
+- **Opening:** price paths close in on one point and become the mark (under 3 seconds). The ASCII prism (D-086, D-087) is gone.
+- **Navigation:** Today plus four menus (Markets, Research, Strategies, AI desk). The hub is now "Today": what is open, a question box
+  for Theo, setups, the IHSG odds, dates, the bots' paper account. No text sits on the bright Aurora colours.
+- **Explain mode** (the book button, on at first): a plain sentence per panel and marked words with a definition
+  (`ui/src/lib/glossary.ts`). Off hides all of it.
+- **Desk:** starts from a question, not a bot name. Verdict first, technical steps folded. The ASCII backdrop is deleted; the pixel
+  characters stay, and Theo and World Desk have their own. Example questions fill the box and never send.
+- **Bots:** nine thinking rules in `agents/_desk/report.md` (base rate first, a rival explanation, independent reasons, reasoned
+  confidence, own a skipped step) and first lines a newcomer can follow. Subagents, `make agent` runs and the paper pickers do
+  not read that file, so their prompts were edited directly. Prompts grew 4.8%. Models, tools and limits are unchanged.
+- **Not measured:** no bot was run after the change. The two paper pickers may now give other confidence, so other paper sizes.
+- **Also:** `GET /api/paper/summary` gives the bots' closed totals from disk at once; `/api/paper` first syncs prices, about 30 seconds.
+- **Undo:** revert the release commit of 2026-12-22 that names D-216.

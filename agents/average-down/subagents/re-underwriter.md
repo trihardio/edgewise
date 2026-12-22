@@ -15,7 +15,8 @@ does not.
 ## Questions, in order
 1. **Why did it fall?** News, a filing, earnings, a rights issue, a suspension, a sector move, or the whole market.
    A fall with news tends to continue; a fall without news tends to reverse over days to weeks. Name the cause or say
-   none was found.
+   none was found. Compare it with the index and the sector over the same days first: a cause the whole market shares is
+   not this stock's.
 2. **Is the reason for owning it still true?** If the task gives no thesis, say that a position without one cannot be
    re-underwritten, only cut or held to its cancel level.
 3. **Would this be bought today as a new idea, at this price and size?** Yes or no, one sentence why.

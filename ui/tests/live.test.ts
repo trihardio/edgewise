@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { applyEvent, current, finishAll, focusOf, lanes, notesTouched, phases, tally, type LiveEvent, type Step } from '../src/desk/live.ts'
+import { applyEvent, current, finishAll, focusOf, inWords, lanes, lately, notesTouched, phases, tally, type LiveEvent, type Step } from '../src/desk/live.ts'
 
 const run = (events: LiveEvent[]) => events.reduce<Step[]>((steps, ev, i) => applyEvent(steps, ev, 1000 + i), [])
 const step = (id: string, kind: 'read' | 'crawl' = 'read', sub: string | null = null): LiveEvent =>
@@ -148,4 +148,15 @@ test('the brain lists vault notes in the order the run reached them; a found not
     { type: 'step', id: 'x', tool: 'Read', kind: 'read', label: 'x', detail: '', sub: null, target: 'config/risk.yaml' },
   ])
   assert.deepEqual(notesTouched(s), [{ path: 'vault/c.md', how: 'found' }, { path: 'vault/b.md', how: 'read' }])
+})
+
+test('progress is told in words, never as a command, and only finished steps are listed as done', () => {
+  const s = run([
+    { type: 'step', id: 'a', tool: 'Bash', kind: 'compute', label: 'Running a command', detail: '', sub: null, target: 'python -m edgewise app /api/candles?symbol=IDX:BRIS' },
+    { type: 'step_done', id: 'a', ok: true },
+    { type: 'step', id: 'b', tool: 'WebSearch', kind: 'search', label: 'Searching the web', detail: '', sub: null, target: 'gold price' },
+  ])
+  assert.doesNotMatch(inWords(s[0]), /python|api/)
+  assert.match(inWords(s[1]), /gold price/)
+  assert.deepEqual(lately(s), [inWords(s[0])])
 })

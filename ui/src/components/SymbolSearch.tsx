@@ -5,6 +5,7 @@ import { api, useQuery, type Meta } from '../api'
 import { Dialog } from '../chart/Dialog'
 import { addSymbol, getUi, PREFIXES, replaceSymbol, setUi, venueOf, watchOrder } from '../chart/state'
 import { setState, useStore } from '../lib/store'
+import './symbol-input.css'
 
 interface Option { symbol: string; known: boolean; note: string }
 
@@ -84,7 +85,7 @@ export function SymbolSearch({ meta }: { meta: Meta }) {
   return (
     <Dialog open={open} onClose={close} label="Search symbol" className="ss">
       <div className="ss-box">
-        <label className="sr-only" htmlFor="ss-input">Symbol</label>
+        <label className="ss-title" htmlFor="ss-input">Search a stock or coin</label>
         <input id="ss-input" className="input ss-input num" autoFocus autoComplete="off" spellCheck={false}
           role="combobox" aria-expanded={options.length > 0} aria-controls="ss-list"
           aria-activedescendant={options[sel] ? `ss-opt-${sel}` : undefined}

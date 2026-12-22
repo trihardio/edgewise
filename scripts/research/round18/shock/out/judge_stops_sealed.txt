@@ -1,0 +1,4 @@
+sealed touch     n 549 R +0.206 dd 4.22% (0.25% a trade, closed trades) | Sharpe of monthly R by exit month 1.50, by entry month 1.80 | without best 10 trades +0.181R | shuffle dd95 4.0% | worst -1.70, -1.54, -1.50, -1.42, -1.38 | below -1.5R: 2
+sealed close 4h  n 549 R +0.260 dd 4.77% (0.25% a trade, closed trades) | Sharpe of monthly R by exit month 1.64, by entry month 1.93 | without best 10 trades +0.235R | shuffle dd95 4.3% | worst -3.78, -2.96, -2.79, -2.66, -2.43 | below -1.5R: 38
+gain by exchange binance +0.061 (n 298) bybit +0.046 (n 251) | by class alt +0.057 meme +0.042
+touch stops 310; the 4h version ends better in 75, worse in 214; mean of better +1.11R, of worse -0.25R

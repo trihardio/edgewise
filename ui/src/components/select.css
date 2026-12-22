@@ -9,14 +9,14 @@
 /* the list is a native popover: it grows in from the trigger and leaves faster through the shared motion in base.css
    (scale + fade, display and overlay allow-discrete); Select.tsx sets transform-origin to the trigger's side */
 .sel-list {
-  position: fixed; inset: auto; margin: 0; padding: 4px 0; overflow-y: auto; max-width: min(480px, calc(100vw - 8px));
+  position: fixed; inset: auto; margin: 0; padding: var(--s1); overflow-y: auto; max-width: min(480px, calc(100vw - 8px));
   background: var(--raised); color: var(--text-1);
-  border: 1px solid var(--line-strong); border-radius: var(--radius); box-shadow: var(--shadow-pop);
+  border: 0; border-radius: var(--radius-panel); box-shadow: var(--shadow-pop);
 }
 
 .sel-opt {
   display: grid; grid-template-columns: 16px minmax(0, 1fr) auto; align-items: center; gap: var(--s2);
-  padding: 7px var(--s3) 7px var(--s2); font-size: var(--text-sm); cursor: pointer;
+  padding: 8px var(--s3) 8px var(--s2); border-radius: var(--radius); font-size: var(--text-sm); cursor: pointer;
 }
 .sel-opt[data-active='true'] { background: var(--hover); }
 .sel-opt:active { background: var(--active); }

@@ -1,0 +1,72 @@
+--- a/src/edgewise/backtest/batch.py
++++ b/src/edgewise/backtest/batch.py
+@@ -43,6 +43,7 @@
+ 
+ from edgewise.backtest import engine, metrics, pumps, report, service
+ from edgewise.backtest.grade import rules_key
++from edgewise.backtest.montecarlo import monte_carlo
+ from edgewise.core.jsonsafe import sanitize
+ from edgewise.data import binance_budget, breadth, heatmap
+ from edgewise.data.market import SourceDown, load_ohlcv
+@@ -609,7 +610,8 @@
+     if demo and demo["open_drawdown_pct"] is not None:
+         raw["max_drawdown_pct"] = demo["open_drawdown_pct"]
+     g = metrics.gates({**oos, "profit_factor": 0, **raw},
+-                      is_, {"expectancy_r": x2_gate} if x2_gate is not None else None)
++                      is_, {"expectancy_r": x2_gate} if x2_gate is not None else None,
++                      monte_carlo(pd.Series(rs), risk_pct)["dd95_pct"] if len(rs) > 1 else None)
+     equity: list[dict[str, float]] = []
+     level = 1.0
+     for t_, grp in pd.Series([t["r"] for t in trades], index=[t["exit_time"] for t in trades]).groupby(level=0):
+--- a/src/edgewise/backtest/grade.py
++++ b/src/edgewise/backtest/grade.py
+@@ -39,6 +39,7 @@
+     "min_expectancy_r": lambda v, t: f"Out-of-sample expectancy {v:g}R is below the {t:g}R gate",
+     "min_oos_to_is_ratio": lambda v, t: f"Out-of-sample expectancy is only {v:g} of in-sample; the gate needs {t:g}",
+     "must_survive_2x_costs": lambda v, t: f"Expectancy at 2x costs is {v:g}R; it must stay above zero",
++    "monte_carlo_dd95_max_pct": lambda v, t: f"Monte Carlo: 1 run in 20 falls {v:g}% or more; the limit is {t:g}%",
+ }
+ 
+ 
+--- a/src/edgewise/backtest/metrics.py
++++ b/src/edgewise/backtest/metrics.py
+@@ -107,7 +107,9 @@
+     return f"{a + (b - a) * (1 - oos_frac):%Y-%m-%d}"
+ 
+ 
+-def gates(oos: dict[str, Any], is_: dict[str, Any], stress: dict[str, Any] | None) -> dict[str, dict]:
++def gates(oos: dict[str, Any], is_: dict[str, Any], stress: dict[str, Any] | None,
++          dd95: float | None = None) -> dict[str, dict]:
++    """`dd95`: the 95th percentile drawdown of the Monte Carlo on the out-of-sample trades (backtest/montecarlo.py)."""
+     cfg = yaml.safe_load((ROOT / "config" / "risk.yaml").read_text(encoding="utf-8")).get("backtest_gates", {})
+     out: dict[str, dict] = {}
+ 
+@@ -127,6 +129,8 @@
+     if stress is not None and cfg.get("must_survive_2x_costs", True):
+         sx = stress.get("expectancy_r", 0) or 0
+         g("must_survive_2x_costs", round(sx, 3), sx > 0)
++    if dd95 is not None and np.isfinite(dd95):
++        g("monte_carlo_dd95_max_pct", round(dd95, 1), dd95 <= cfg.get("monte_carlo_dd95_max_pct", 35))
+     return out
+ 
+ 
+--- a/src/edgewise/backtest/service.py
++++ b/src/edgewise/backtest/service.py
+@@ -19,6 +19,7 @@
+ 
+ from edgewise.backtest import engine, metrics, report
+ from edgewise.backtest.grade import grade_result, is_synthetic
++from edgewise.backtest.montecarlo import monte_carlo
+ from edgewise.core.jsonsafe import sanitize
+ from edgewise.data.market import load_ohlcv
+ from edgewise.strategies.spec import StrategySpec
+@@ -65,7 +66,8 @@
+     # risk.yaml: every gate is judged out of sample, so the 2x-cost gate reads the stress run's trades after the cut
+     x2_oos = stress.trades[stress.trades["entry_time"] >= cut] if cut is not None and len(stress.trades) else stress.trades
+     s2 = {"trades": len(x2_oos), "expectancy_r": float(x2_oos["r"].mean()) if len(x2_oos) else 0.0}
+-    g = metrics.gates(s["oos"], s["is"], s2)
++    dd95 = monte_carlo(t_oos["r"], float(spec.risk.get("risk_per_trade_pct", 1.0)))["dd95_pct"] if len(t_oos) > 1 else None
++    g = metrics.gates(s["oos"], s["is"], s2, dd95)
+     out: dict[str, Any] = {
+         "spec": spec, "symbol": symbol, "result": res, "stats": s, "gates": g, "x2_oos": s2,
+         "verdict": metrics.verdict(g), "cut": cut, "oos_frac": oos, "engine": "native",

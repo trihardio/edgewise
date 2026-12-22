@@ -1,0 +1,18 @@
+1x cost: 16.07%/yr, bills 2.22%/yr, difference +13.85; with bill interest on idle cash 16.87%/yr
+   book {2020: 3.99, 2021: 37.95, 2022: 3.74, 2023: 10.4}
+   bills {2020: 0.03, 2021: 0.05, 2022: 2.07, 2023: 5.34}
+   book+idle {2020: 4.0, 2021: 37.97, 2022: 4.52, 2023: 12.11}
+   months ahead of bills 78% ; by quarter excess % 20Q3:+0.5 20Q4:+3.4 21Q1:+15.9 21Q2:+8.3 21Q3:+4.2 21Q4:+3.8 22Q1:+0.6 22Q2:-0.1 22Q3:+0.3 22Q4:+0.8 23Q1:+0.3 23Q2:+0.4 23Q3:-0.3 23Q4:+4.2
+   futures-wallet equity / short notional, hourly with every coin at its hour high: min 0.148 on 2023-11-09, 1st percentile 0.199; spot share of account mean 0.66 max 0.86
+2x cost: 9.33%/yr, bills 2.22%/yr, difference +7.11; with bill interest on idle cash 10.08%/yr
+   book {2020: 2.39, 2021: 24.61, 2022: 0.16, 2023: 5.34}
+   bills {2020: 0.03, 2021: 0.05, 2022: 2.07, 2023: 5.34}
+   book+idle {2020: 2.41, 2021: 24.62, 2022: 0.9, 2023: 6.95}
+   months ahead of bills 48% ; by quarter excess % 20Q3:-0.0 20Q4:+2.4 21Q1:+11.9 21Q2:+5.1 21Q3:+2.8 21Q4:+2.2 22Q1:+0.1 22Q2:-1.4 22Q3:-0.5 22Q4:-0.1 23Q1:-0.7 23Q2:-0.7 23Q3:-1.0 23Q4:+2.5
+   futures-wallet equity / short notional, hourly with every coin at its hour high: min 0.142 on 2023-11-09, 1st percentile 0.193; spot share of account mean 0.67 max 0.86
+no crash exit: 11.99%/yr, bills 2.22%/yr, difference +9.77; with bill interest on idle cash 12.86%/yr
+   book {2020: 3.65, 2021: 31.43, 2022: 1.31, 2023: 5.68}
+   bills {2020: 0.03, 2021: 0.05, 2022: 2.07, 2023: 5.34}
+   book+idle {2020: 3.66, 2021: 31.45, 2022: 2.1, 2023: 7.56}
+   months ahead of bills 62% ; by quarter excess % 20Q3:+0.5 20Q4:+3.1 21Q1:+14.6 21Q2:+7.1 21Q3:+2.5 21Q4:+3.2 22Q1:+0.3 22Q2:-0.4 22Q3:-0.7 22Q4:+0.0 23Q1:+0.0 23Q2:-0.3 23Q3:-0.8 23Q4:+1.4
+   futures-wallet equity / short notional, hourly with every coin at its hour high: min 0.162 on 2021-01-07, 1st percentile 0.226; spot share of account mean 0.63 max 0.84

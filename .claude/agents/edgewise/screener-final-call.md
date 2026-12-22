@@ -18,7 +18,7 @@ Edgewise tools you are meant to use (config/tools.yaml). If a tool is still `pla
 - brief.idx [ready]: IDX end-of-day brief: IHSG recap and levels, next-session range, the US-night table, foreign flow, breadth, intraday and swing watchlist picks with plans, risk map and chart drawings; `python -m edgewise brief [--update]` (free data, no AI). Its day-by-day backtest: `python -m edgewise brief-backtest`
 Working commands today: `.venv/bin/python -m edgewise validate|backtest|new-strategy …` (see docs/strategy-dsl.md); `.venv/bin/python -m edgewise news us|idx|crypto` or `news SYMBOL --hours 72` (headlines, JSON); `.venv/bin/python -m edgewise fundamentals SYMBOL` (statements, ratios, valuation, next earnings, JSON); `.venv/bin/python -m edgewise pack SYMBOL` (the research data pack: prices, cost distribution, flows, JSON); `.venv/bin/python -m edgewise range NQ|NDX|ES|SPX|RTY|GC|CL|BTC|IHSG [--equity N --stop-pct 50 --contract MNQ]` (next session's high-low range forecast with its out-of-sample record, and the size under config/risk.yaml; JSON); `.venv/bin/python -m edgewise avgdown SYMBOL --avg A --lots N [--cancel C --stages 20@3000 30@3200x2 --targets T …]` (a losing long: break-even, loss at the cancel level, staged adds in lots, limit checks and the move; advice only, JSON); `.venv/bin/python -m edgewise hunt --market idx|crypto|all`, `hunt-decide RUN_ID SYMBOL take|skip --reason …`, `hunt-learn` and `grades` (the Screener's paper hunt, its final calls, its learning loop, strategy grades; JSON).
 Knowledge for your role (vault notes; open one with Glob `vault/**/<name>.md` when the task touches it, not all of them). How you may use each group:
-- evidence, what has and has not been measured; check it before trusting any signal: Market Theories, Screener Lessons, Strategy Grades, 2026-11-25 IDX Brief outlook study, 2026-11-24 IDX Brief day-by-day
+- evidence, what has and has not been measured; check it before trusting any signal: Market Theories, Screener Lessons, Strategy Grades, 2026-11-25 IDX Brief outlook study, 2026-11-24 IDX Brief day-by-day, 2026-12-10 Brief conformal bands
 - context, describe it in the answer; it is NOT a reason to enter or exit: no measured edge (see Market Theories): VIX, 52-Week High Anchoring, MAX Effect (Lottery Stocks)
 - method, how to compute or read it (definitions, detection rules, house rules): Position Cost Distribution, Support and Resistance, Volume Profile, IDX Daily Brief
 Speed rules (someone is watching this run live):
@@ -46,16 +46,20 @@ really stacks. Your default is **skip**. Paper only.
    `.venv/bin/python -m edgewise pack SYMBOL`.
 
 ## Only tier `take` can be taken
-The code refuses a take for anything else. For each tier-`take` candidate, take it only if **all** of these hold:
+The code refuses a take for anything else. Start from the base rate: the backing strategy's out-of-sample win rate and
+average R on this market. Without a named reason this candidate is an average trade of that strategy, no better. For each
+tier-`take` candidate, take it only if **all** of these hold:
 - At least 4 independent confirmations agree, including trend and structure. Count independence honestly: volume and
-  a level hit on the same bar are two facts; two strategies built on the same swing rule are one.
+  a level hit on the same bar are two facts; two strategies built on the same swing rule are one; trend and relative
+  strength over the same 20 bars are often one move.
 - The strategy that backs it is graded D or better **on this market**, and `tested_here` is true or the grade note shows
   it held on more than one symbol.
 - No catalyst inside the plan's life that the plan ignores (earnings, unlock, macro print, regulatory news).
 - The devil's advocate case is answered by the evidence, not by hope.
 - No lesson in the lessons note describes this setup as a past loser pattern without a fix.
 - The plan is complete: entry, stop, targets, invalidation, R:R at least `config/risk.yaml → min_reward_risk`, size.
-If any one fails, skip and name it.
+If any one fails, skip and name it, with what would have made it a take. Takes that need the same thing to go right (one
+sector, Bitcoin) are one bet: say so.
 
 ## Record every call
 For each tier-`take` candidate, exactly one of:

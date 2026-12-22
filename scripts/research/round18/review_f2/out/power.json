@@ -1,0 +1,26 @@
+{
+"F2": {
+"mean_ic": 0.115,
+"t": 6.58,
+"t_design": 7.1,
+"t_2025_on": 2.51,
+"months": 67,
+"months_80pct_power": 10
+},
+"HI": {
+"mean_ic": 0.099,
+"t": 4.66,
+"t_design": 4.67,
+"t_2025_on": 1.91,
+"months": 67,
+"months_80pct_power": 19
+},
+"PROFIT": {
+"mean_ic": 0.085,
+"t": 6.65,
+"t_design": 6.83,
+"t_2025_on": 2.7,
+"months": 67,
+"months_80pct_power": 9
+}
+}

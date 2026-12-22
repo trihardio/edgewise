@@ -1,13 +1,15 @@
 import { Play, Plus } from 'lucide-react'
-import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
 import { api, ApiError, fetchCached, useQuery, type Backtest, type BacktestSummary, type BatchListRow, type Meta, type Strategy, type Trade, type Verdict } from '../api'
 import { EquityChart } from '../components/EquityChart'
 import { MonteCarlo } from '../components/MonteCarlo'
 import { Select } from '../components/Select'
 import { SymbolInput } from '../components/SymbolInput'
-import { Collapse, GateList, Info, Notice, PageBar, Panel, Seal, Skeleton, Stat, VerdictSeal } from '../components/ui'
+import { Collapse, GateList, Info, Notice, PageBar, Panel, Seal, Skeleton, Stat, Term } from '../components/ui'
 import { fmtDate, fmtNum, fmtPct, fmtPrice, fmtQty, fmtSigned, tickerOf, tone, verdictWord } from '../lib/format'
 import { setState, useStore } from '../lib/store'
+import { HEADLINE } from '../tester/BatchDetail'
+import type { TermKey } from '../lib/glossary'
 import { BuildPanel } from '../tester/BuildPanel'
 import { ForwardBrief } from '../tester/ForwardBrief'
 import { getJobs, setJobs, useJobs, type TesterTab } from '../tester/jobs'
@@ -315,24 +317,40 @@ const TABS = ['Overview', 'Performance summary', 'List of trades', 'Monte Carlo'
 /** The out-of-sample figures that lead the result, as tiles. Same measures and formats as the Performance summary. */
 const STRIP = ['expectancy_r', 'return_pct', 'max_drawdown_pct', 'win_rate_pct', 'trades', 'profit_factor']
 
+const WORDS: Partial<Record<string, TermKey>> = { expectancy_r: 'expectancy', max_drawdown_pct: 'drawdown', win_rate_pct: 'winrate', profit_factor: 'profitfactor' }
+
 function Tiles({ bt }: { bt: Backtest }) {
   return (
-    <div className="tt-figs">
-      <p className="tt-cap">Out-of-sample figures</p>
+    <section className="tt-figs" aria-label="Out-of-sample figures">
+      <h3 className="tt-h">The numbers, <Term k="oos">out-of-sample</Term></h3>
       <div className="tiles tt-tiles">
       {STRIP.map((k) => {
         const [key, label, fmt, toned] = ROWS.find((r) => r[0] === k)!
         const v = bt.stats.oos[key]
         const n = typeof v === 'number' ? v : null
+        const text = key === 'expectancy_r' ? 'Expectancy' : label
+        const word = WORDS[k]
         return (
           <div className="tile" key={key}>
-            <span title={label}>{key === 'expectancy_r' ? 'Expectancy' : label}</span>
+            <span>{word ? <Term k={word}>{text}</Term> : text}</span>
             <b className={`${toned ? tone(n) : ''}`}>{fmt(n)}</b>
           </div>
         )
       })}
       </div>
-    </div>
+    </section>
+  )
+}
+
+/** The gates as a checklist, under the curve and the figures. The side panel's Gates tab keeps costs, exits and targets. */
+function Checklist({ bt }: { bt: Backtest }) {
+  return (
+    <section className="tt-checks" aria-label="Checks it has to pass">
+      <h3 className="tt-h">The checks it has to pass: {bt.gates_passed} of {bt.gates_total} passed
+        <Info label="Where the checks are set">The pass marks are set in config/risk.yaml.</Info></h3>
+      <GateList gates={bt.gates} stampKey={`lead:${bt.id}:${bt.ran_at}`} />
+      <p className="tt-words mute">More words: <Term k="walkforward">walk-forward</Term>, <Term k="montecarlo">Monte Carlo</Term>, <Term k="r">R</Term></p>
+    </section>
   )
 }
 
@@ -359,7 +377,7 @@ function Tabs({ bt, tz }: { bt: Backtest; tz: string }) {
         ))}
       </div>
       <div key={at} className={tab === 'Overview' ? 'tests-panel is-overview' : 'tests-panel'} role="tabpanel" id={`tests-panel-${at}`} aria-labelledby={`tests-tab-${at}`} tabIndex={0}>
-        {tab === 'Overview' ? <EquityChart equity={bt.equity} cut={bt.cut} tz={tz} />
+        {tab === 'Overview' ? <><EquityChart equity={bt.equity} cut={bt.cut} tz={tz} /><Tiles bt={bt} /><Checklist bt={bt} /></>
           : tab === 'Performance summary' ? <ResultsTable bt={bt} /> : tab === 'Monte Carlo' ? <MonteCarlo bt={bt} tz={tz} /> : <TradesTable bt={bt} tz={tz} />}
       </div>
     </>
@@ -389,7 +407,7 @@ function Side({ bt, meta, refresh, spec }: { bt: Backtest | undefined; meta: Met
 }
 
 function Evidence({ bt, meta, refresh }: { bt: Backtest | undefined; meta: Meta; refresh: () => void }) {
-  if (!bt) return <p className="side-note mute">The gates from config/risk.yaml are checked here once a result is open.</p>
+  if (!bt) return <p className="side-note mute">The checks are shown here once a result is open. <Info label="Where the checks are set">The pass marks are set in config/risk.yaml.</Info></p>
   const c = bt.costs
   const exits = (bt.stats.all.exits ?? {}) as Record<string, number>
   const lot = c.lot_size > 1 ? `${fmtNum(c.lot_size, 0)} shares` : c.lot_size === 1 ? 'Whole shares' : 'None, fractional'
@@ -435,6 +453,14 @@ const TESTER_TABS: { id: TesterTab; label: string }[] = [
   { id: 'backtest', label: 'Backtest' }, { id: 'idx', label: 'IDX stocks' }, { id: 'us', label: 'NASDAQ stocks' }, { id: 'crypto', label: 'Crypto coins' }, { id: 'forward', label: 'Forward test' }, { id: 'build', label: 'Build a strategy' },
 ]
 
+const TAB_PLAIN: Partial<Record<TesterTab, ReactNode>> = {
+  idx: 'Pick a strategy and which stocks, press Run, then read whether the idea holds across many names and not just one.',
+  us: 'Pick a strategy and which stocks, press Run, then read whether the idea holds across many names and not just one.',
+  crypto: 'Pick a strategy and which coins, press Run, then read whether the idea holds across many names and not just one.',
+  forward: <>Strategies traded with pretend money on new prices, a <Term k="forwardtest">forward test</Term>: what is open, how it went and what each closed trade showed.</>,
+  build: 'Describe a trading idea in your own words and have it written as rules that can be tested.',
+}
+
 export default function TestsView({ meta }: { meta: Meta }) {
   const tz = meta.display_timezone
   const list = useQuery('backtests', api.backtests)
@@ -479,19 +505,19 @@ export default function TestsView({ meta }: { meta: Meta }) {
   else if (!bt) main = <div className="tests-skel"><Skeleton h={54} /><Skeleton h={220} /><Skeleton h={120} /></div>
   else main = (
     <>
-      <header className="tests-head tt-lead arrive-fade">
+      <header className="tests-head tt-lead arrive-fade" data-verdict={bt.verdict}>
+        <Seal on={bt.gates_passed === bt.gates_total} large>{bt.gates_passed}/{bt.gates_total}</Seal>
         <div className="tt-verdict">
-          <VerdictSeal verdict={bt.verdict} passed={bt.gates_passed} total={bt.gates_total} note={`${bt.gates_passed} of ${bt.gates_total} gates passed`} />
+          <h2>{HEADLINE[bt.verdict]} <span className="tests-tag">{verdictWord(bt.verdict)}</span></h2>
+          <span className="sr-only">{bt.gates_passed} of {bt.gates_total} gates passed. </span>
+          <p>{MEANING[bt.verdict]}</p>
           <div className="tests-id">
             <b>{bt.name}</b>
-            <span className="tests-id-line">
-              <span className="num">{bt.symbol} · {bt.tf}</span>
-              <span className="tests-tag" data-synthetic={bt.synthetic}>{bt.synthetic ? 'Synthetic data' : 'Real data'}</span>
-            </span>
+            <span className="num">{bt.symbol} · {bt.tf}</span>
+            <span className="tests-tag" data-synthetic={bt.synthetic}>{bt.synthetic ? 'Synthetic data' : 'Real data'}</span>
             <span className="num mute" title={bt.period}>{bt.period}</span>
           </div>
         </div>
-        <Tiles bt={bt} />
       </header>
       <Tabs bt={bt} tz={tz} />
     </>
@@ -533,6 +559,10 @@ export default function TestsView({ meta }: { meta: Meta }) {
           {tab === 'backtest' ? (
             <section className="panel tt-mid" aria-label="Strategy and result">
               <div className="tt-top arrive">
+                <div className="tt-how">
+                  <p className="plain">Pick a strategy on the left, pick a market (the symbol), press Run backtest, then read the verdict below. A <Term k="backtest">backtest</Term> replays the rules on past prices.</p>
+                  <button type="button" className="btn btn-quiet btn-sm" onClick={() => setJobs({ tab: 'forward' })}>Open the practice account</button>
+                </div>
                 {strat && <StrategyCard s={strat} bots={bots.data?.bots} symbol={symbol} tf={frame} tz={tz} onOpenResult={openResult} onChanged={onChanged} />}
                 <RunBar meta={meta} strategies={strats} strat={strat} onDone={onDone} />
                 {strategies.error && <p className="tests-run-msg" role="alert">Strategies did not load: {strategies.error.message}</p>}
@@ -540,7 +570,7 @@ export default function TestsView({ meta }: { meta: Meta }) {
               <section className="tests-result tt-result arrive" aria-label="Result">{main}</section>
             </section>
           ) : (
-            <Panel title={tabTitle} className="tt-mid">
+            <Panel title={tab === 'forward' ? 'Practice account' : tabTitle} plain={TAB_PLAIN[tab]} className="tt-mid">
               {(tab === 'idx' || tab === 'us' || tab === 'crypto') && (
                 /* keyed: each market keeps its own picks instead of inheriting the other tab's */
                 <StocksPanel key={tab} market={tab} strategies={strats} selected={strat} tz={tz} onOpen={openResult} />

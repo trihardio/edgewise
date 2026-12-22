@@ -24,16 +24,20 @@ really stacks. Your default is **skip**. Paper only.
    `.venv/bin/python -m edgewise pack SYMBOL`.
 
 ## Only tier `take` can be taken
-The code refuses a take for anything else. For each tier-`take` candidate, take it only if **all** of these hold:
+The code refuses a take for anything else. Start from the base rate: the backing strategy's out-of-sample win rate and
+average R on this market. Without a named reason this candidate is an average trade of that strategy, no better. For each
+tier-`take` candidate, take it only if **all** of these hold:
 - At least 4 independent confirmations agree, including trend and structure. Count independence honestly: volume and
-  a level hit on the same bar are two facts; two strategies built on the same swing rule are one.
+  a level hit on the same bar are two facts; two strategies built on the same swing rule are one; trend and relative
+  strength over the same 20 bars are often one move.
 - The strategy that backs it is graded D or better **on this market**, and `tested_here` is true or the grade note shows
   it held on more than one symbol.
 - No catalyst inside the plan's life that the plan ignores (earnings, unlock, macro print, regulatory news).
 - The devil's advocate case is answered by the evidence, not by hope.
 - No lesson in the lessons note describes this setup as a past loser pattern without a fix.
 - The plan is complete: entry, stop, targets, invalidation, R:R at least `config/risk.yaml → min_reward_risk`, size.
-If any one fails, skip and name it.
+If any one fails, skip and name it, with what would have made it a take. Takes that need the same thing to go right (one
+sector, Bitcoin) are one bet: say so.
 
 ## Record every call
 For each tier-`take` candidate, exactly one of:

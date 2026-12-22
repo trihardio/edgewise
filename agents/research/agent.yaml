@@ -27,7 +27,7 @@ workflow:
   - step: scope
     run: self
     note: >
-      Identify market, asset type, horizon; load existing research note. Binance or Bybit coin: run
+      Identify market, asset type, horizon and the one question that decides it; load existing research note. Binance or Bybit coin: run
       research.coin first (`python -m edgewise coin SYMBOL`), the data behind the Brief's Coin analysis tab. IDX stock: run research.stock first
       (`python -m edgewise stock CODE`), the data behind the Brief's Stock analysis tab, and pass it to every specialist
   - step: gather-stocks

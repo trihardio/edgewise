@@ -92,6 +92,7 @@ function EvidencePanelImpl({ meta, symbol, tf }: { meta: Meta; symbol: string; t
           </div>
         )}
       </header>
+      <p className="plain">How a strategy did on this symbol's past prices. It does not promise a result.</p>
       {body}
       {strategy && (
         <div className="ev-actions">

@@ -1,6 +1,7 @@
 // A Desk answer = Markdown + one ```edgewise JSON block (format: agents/_desk/report.md). This splits the two and
 // checks the block (desk/Report.tsx draws it). The JSON comes from a model, so every field is validated and anything malformed is dropped,
 // never drawn. Pure TypeScript (no React), so `npm test` runs it under Node.
+import type { Block } from '../lib/markdown'
 
 export type Tone = 'good' | 'bad' | 'warn' | 'neutral'
 export type LevelKind = 'entry' | 'stop' | 'target' | 'level'
@@ -132,6 +133,24 @@ export function toReport(raw: unknown): Report {
       ? drop({ price, fair: fair !== undefined && fair > 0 ? fair : undefined, items: ranges, title: str(v?.title, 80) }) : undefined,
     timeline: timeline.length ? timeline : undefined,
   })
+}
+
+/** A verdict arrives in capitals ("NO EDGE"); on screen it reads as words ("No edge"). */
+export const sayVerdict = (v: string) => {
+  const t = v.split(' ').map((w) => (/^[A-Z]{2,}$/.test(w) ? w.toLowerCase() : w)).join(' ')
+  return t.charAt(0).toUpperCase() + t.slice(1)
+}
+
+export interface Section { title: string; blocks: Block[] }
+/** The written answer cut at its highest heading level: what comes before the first heading, then one section each. */
+export function sections(blocks: Block[]): { intro: Block[]; list: Section[] } {
+  const top = Math.min(...blocks.flatMap((b) => (b.kind === 'h' ? [b.level] : [])))
+  const intro: Block[] = [], list: Section[] = []
+  for (const b of blocks) {
+    if (b.kind === 'h' && b.level === top) list.push({ title: b.text, blocks: [] })
+    else (list.length ? list[list.length - 1].blocks : intro).push(b)
+  }
+  return { intro, list }
 }
 
 /** Reward in R for each target when the levels hold exactly one entry and one stop; null otherwise. */

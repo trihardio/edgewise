@@ -3,12 +3,12 @@
 // Free public data only (GET /api/screener); the server refreshes once a minute for crypto and every 5 minutes for
 // stocks, and only while this screen is open. The Screener bot lives here (it left the Desk scene, 2026-11-24).
 import { ArrowDown, ArrowUp, ChartCandlestick, ChevronsUpDown, ScanSearch, Star } from 'lucide-react'
-import { useMemo, useState } from 'react'
+import { useMemo, useState, type ReactNode } from 'react'
 import { api, useQuery, type Meta, type QuickFilter, type ScreenerGroup, type ScreenRow, type ScreenTable } from '../api'
 import { Dialog } from '../chart/Dialog'
 import { openSetup } from '../chart/openSetup'
 import { addSymbol, inWatchlist, removeSymbol } from '../chart/state'
-import { Info, Notice, PageBar, Skeleton, Stat } from '../components/ui'
+import { Info, Notice, PageBar, Skeleton, Stat, Term } from '../components/ui'
 import { Report } from '../desk/Report'
 import { ForwardBot } from '../screener/ForwardBot'
 import { VenueLogos } from '../screener/VenueLogos'
@@ -30,41 +30,58 @@ const signed = (v: Num, d = 2) => (ok(v) ? (v > 0 ? '+' : '') + fmtNum(v, d) + '
 const funding = (v: Num) => (!ok(v) ? '—' : v === 0 ? '0.0000%' : signed(v, Math.min(8, Math.max(4, 2 - Math.floor(Math.log10(Math.abs(v)))))))
 const toneOf = (v: Num) => (!ok(v) || v === 0 ? '' : v > 0 ? 'up' : 'dn')
 
-interface Col { key: string; label: string; title: string; cell: (r: ScreenRow) => string; tone?: boolean }
+interface Col { key: string; group: string; label: string; title: string; cell: (r: ScreenRow) => string; tone?: boolean }
+
+/** The row of words over the column names: what the columns under it are about. */
+const HEADS: Record<string, ReactNode> = {
+  change: 'Price change',
+  trading: <><Term k="volume">Volume</Term> and trades</>,
+  futures: <><Term k="oi">Open interest</Term> and <Term k="funding">funding</Term></>,
+  swings: <Term k="volatility">Volatility</Term>,
+  today: <><Term k="volume">Volume</Term> and <Term k="rvol">relative volume</Term></>,
+  range: <><Term k="volatility">Volatility</Term> and range</>,
+}
 
 function columns(group: ScreenerGroup): Col[] {
   const cur = group === 'idx' ? '' : '$'
   const price = (r: ScreenRow) => cur + fmtPrice(r.symbol, r.last)
   const n = (r: ScreenRow, k: string) => r[k] as Num
+  const pct = (k: string) => (r: ScreenRow) => (ok(n(r, k)) ? fmtNum(n(r, k) as number, 2) + '%' : '—')
   if (group === 'crypto') return [
-    { key: 'last', label: 'Price', title: 'Last trade price', cell: price },
-    { key: 'trd_15m', label: 'TRD (15M)', title: 'Trades in the last three 5-minute candles. Binance only: Bybit candles carry no trade count.', cell: (r) => compact(n(r, 'trd_15m')) },
-    { key: 'chg_5m', label: 'CHG % (5M)', title: 'Last price against the close one 5-minute candle back', cell: (r) => signed(n(r, 'chg_5m')), tone: true },
-    { key: 'chg_1h', label: 'CHG % (1H)', title: 'Last price against the close twelve 5-minute candles back', cell: (r) => signed(n(r, 'chg_1h')), tone: true },
-    { key: 'chg_1d', label: 'CHG % (1D)', title: "The venue's rolling 24-hour change", cell: (r) => signed(n(r, 'chg_1d')), tone: true },
-    { key: 'vol_1h', label: 'VOL (1H)', title: 'Quote volume of the last twelve 5-minute candles', cell: (r) => compact(n(r, 'vol_1h'), '$') },
-    { key: 'vol_1d', label: 'VOL (1D)', title: 'Rolling 24-hour quote volume', cell: (r) => compact(n(r, 'vol_1d'), '$') },
-    { key: 'oi', label: 'OI $', title: 'Open interest in USD', cell: (r) => compact(n(r, 'oi'), '$') },
-    { key: 'oi_chg_1h', label: 'OI CHG % (1H)', title: 'Change in open interest (contracts) over the last hour, from 5-minute data', cell: (r) => signed(n(r, 'oi_chg_1h')), tone: true },
-    { key: 'funding_h', label: 'FUNDING/H', title: 'Current funding rate divided by its interval in hours', cell: (r) => funding(n(r, 'funding_h')), tone: true },
-    { key: 'vlt_1h', label: 'VLT (1H)', title: 'Volatility: high-low range of the last hour as % of its low', cell: (r) => (ok(n(r, 'vlt_1h')) ? fmtNum(n(r, 'vlt_1h') as number, 2) + '%' : '—') },
-    { key: 'yz_vol', label: 'YZ VOL (1D)', title: 'Yang-Zhang volatility, last 24 hours (288 five-minute candles), annualised %', cell: (r) => (ok(n(r, 'yz_vol')) ? fmtNum(n(r, 'yz_vol') as number, 2) + '%' : '—') },
+    { key: 'last', group: '', label: 'Price', title: 'Last trade price', cell: price },
+    { key: 'chg_5m', group: 'change', label: '5 min', title: 'Last price against the close one 5-minute candle back', cell: (r) => signed(n(r, 'chg_5m')), tone: true },
+    { key: 'chg_1h', group: 'change', label: '1 hour', title: 'Last price against the close twelve 5-minute candles back', cell: (r) => signed(n(r, 'chg_1h')), tone: true },
+    { key: 'chg_1d', group: 'change', label: '24 hours', title: "The venue's rolling 24-hour change", cell: (r) => signed(n(r, 'chg_1d')), tone: true },
+    { key: 'trd_15m', group: 'trading', label: 'Trades 15m', title: 'Trades in the last three 5-minute candles. Binance only: Bybit candles carry no trade count.', cell: (r) => compact(n(r, 'trd_15m')) },
+    { key: 'vol_1h', group: 'trading', label: 'Volume 1h', title: 'Quote volume of the last twelve 5-minute candles', cell: (r) => compact(n(r, 'vol_1h'), '$') },
+    { key: 'vol_1d', group: 'trading', label: 'Volume 24h', title: 'Rolling 24-hour quote volume', cell: (r) => compact(n(r, 'vol_1d'), '$') },
+    { key: 'oi', group: 'futures', label: 'Open value', title: 'Open interest in USD', cell: (r) => compact(n(r, 'oi'), '$') },
+    { key: 'oi_chg_1h', group: 'futures', label: 'Change 1h', title: 'Change in open interest (contracts) over the last hour, from 5-minute data', cell: (r) => signed(n(r, 'oi_chg_1h')), tone: true },
+    { key: 'funding_h', group: 'futures', label: 'Funding/hour', title: 'Current funding rate divided by its interval in hours', cell: (r) => funding(n(r, 'funding_h')), tone: true },
+    { key: 'vlt_1h', group: 'swings', label: 'Range 1h', title: 'Volatility: high-low range of the last hour as % of its low', cell: pct('vlt_1h') },
+    { key: 'yz_vol', group: 'swings', label: 'Annualised', title: 'Yang-Zhang volatility, last 24 hours (288 five-minute candles), annualised %', cell: pct('yz_vol') },
   ]
   const idx = group === 'idx'
   return [
-    { key: 'last', label: 'Price', title: 'Last daily close (Yahoo Finance, delayed)', cell: price },
-    { key: 'chg_1d', label: 'CHG % (1D)', title: 'Against the previous close', cell: (r) => signed(n(r, 'chg_1d')), tone: true },
-    { key: 'chg_5d', label: 'CHG % (5D)', title: 'Against the close 5 sessions back', cell: (r) => signed(n(r, 'chg_5d')), tone: true },
-    { key: 'chg_1m', label: 'CHG % (1M)', title: 'Against the close 21 sessions back', cell: (r) => signed(n(r, 'chg_1m')), tone: true },
-    { key: 'gap', label: 'GAP %', title: "Today's open against the previous close", cell: (r) => signed(n(r, 'gap')), tone: true },
-    { key: idx ? 'lots' : 'volume', label: idx ? 'LOT' : 'VOL', title: idx ? 'Volume in lots of 100 shares' : 'Shares traded', cell: (r) => compact(n(r, idx ? 'lots' : 'volume')) },
-    { key: 'value', label: 'VALUE', title: 'Volume × last price', cell: (r) => compact(n(r, 'value'), idx ? 'Rp' : '$') },
-    { key: 'rvol', label: 'RVOL', title: "Today's volume against the 20 sessions before. Low while a session is still trading.", cell: (r) => (ok(n(r, 'rvol')) ? fmtNum(n(r, 'rvol') as number, 2) + '×' : '—') },
-    { key: 'vlt', label: 'VLT', title: 'Volatility: ATR(14) as % of the last price', cell: (r) => (ok(n(r, 'vlt')) ? fmtNum(n(r, 'vlt') as number, 2) + '%' : '—') },
-    { key: 'yz_vol', label: 'YZ VOL', title: 'Yang-Zhang volatility, 20 daily bars, annualised %', cell: (r) => (ok(n(r, 'yz_vol')) ? fmtNum(n(r, 'yz_vol') as number, 2) + '%' : '—') },
-    { key: 'from_high', label: 'VS 52W HIGH', title: 'Last price against the 52-week high (dividend-adjusted)', cell: (r) => signed(n(r, 'from_high')), tone: true },
+    { key: 'last', group: '', label: 'Price', title: 'Last daily close (Yahoo Finance, delayed)', cell: price },
+    { key: 'chg_1d', group: 'change', label: '1 day', title: 'Against the previous close', cell: (r) => signed(n(r, 'chg_1d')), tone: true },
+    { key: 'chg_5d', group: 'change', label: '5 days', title: 'Against the close 5 sessions back', cell: (r) => signed(n(r, 'chg_5d')), tone: true },
+    { key: 'chg_1m', group: 'change', label: '1 month', title: 'Against the close 21 sessions back', cell: (r) => signed(n(r, 'chg_1m')), tone: true },
+    { key: 'gap', group: 'change', label: 'Open gap', title: "Today's open against the previous close", cell: (r) => signed(n(r, 'gap')), tone: true },
+    { key: idx ? 'lots' : 'volume', group: 'today', label: idx ? 'Lots' : 'Shares', title: idx ? 'Volume in lots of 100 shares' : 'Shares traded', cell: (r) => compact(n(r, idx ? 'lots' : 'volume')) },
+    { key: 'value', group: 'today', label: 'Value', title: 'Volume × last price', cell: (r) => compact(n(r, 'value'), idx ? 'Rp' : '$') },
+    { key: 'rvol', group: 'today', label: 'Relative', title: "Today's volume against the 20 sessions before. Low while a session is still trading.", cell: (r) => (ok(n(r, 'rvol')) ? fmtNum(n(r, 'rvol') as number, 2) + '×' : '—') },
+    { key: 'vlt', group: 'range', label: 'Daily range', title: 'Volatility: ATR(14) as % of the last price', cell: pct('vlt') },
+    { key: 'yz_vol', group: 'range', label: 'Annualised', title: 'Yang-Zhang volatility, 20 daily bars, annualised %', cell: pct('yz_vol') },
+    { key: 'from_high', group: 'range', label: 'From 52w high', title: 'Last price against the 52-week high (dividend-adjusted)', cell: (r) => signed(n(r, 'from_high')), tone: true },
   ]
 }
+
+/** Names for the server's quick filters, in sentence case. An unknown one keeps its own label. */
+const CHIPS: Record<string, string> = {
+  'High Volume': 'High volume', 'OI Spike': 'Open interest jump', 'Big Movers': 'Big movers', 'High Funding': 'High funding', VLT: 'Volatile', Gappers: 'Opened with a gap', 'Near 52W High': 'Near 52-week high',
+}
+const OPS: Record<string, string> = { '>=': 'at least', '<=': 'at most', '>': 'above', '<': 'below' }
 
 function Spark({ v }: { v: number[] }) {
   if (v.length < 2) return <span className="scr-spark-none">—</span>
@@ -110,15 +127,28 @@ function Table({ meta, data, group }: { meta: Meta; data: ScreenTable; group: Sc
       })
   }, [data.rows, needle, filters, sort, cols, defaultSort])
 
+  // one heading per run of columns that share a group; `starts` marks the first column of each run for its gap
+  const heads = cols.reduce<{ group: string; span: number }[]>((out, c) => {
+    const last = out[out.length - 1]
+    if (last && last.group === c.group) last.span++
+    else out.push({ group: c.group, span: 1 })
+    return out
+  }, [])
+  const starts = new Set(cols.filter((c, i) => c.group !== cols[i - 1]?.group).map((c) => c.key))
+  const rule = (f: QuickFilter) => {
+    const c = cols.find((x) => x.key === f.field)
+    return `${CHIPS[f.label] ?? f.label}: ${c?.title ?? f.field}, ${OPS[f.op] ?? f.op} ${f.value}${f.abs ? ' either way' : ''}.`
+  }
+
   const toggleChip = (f: QuickFilter) => {
     const on = !chips.includes(f.id)
     setChips(on ? [...chips, f.id] : chips.filter((c) => c !== f.id))
     if (on) setSort({ key: f.sort, desc: true, abs: f.abs })
   }
-  const head = (key: string, label: string, title: string) => {
+  const head = (key: string, label: string, title: string, cls?: string) => {
     const on = sort.key === key
     return (
-      <th key={key} scope="col" title={title} aria-sort={on ? (sort.desc ? 'descending' : 'ascending') : 'none'}>
+      <th key={key} scope="col" className={cls} title={title} aria-sort={on ? (sort.desc ? 'descending' : 'ascending') : 'none'}>
         <button type="button" onClick={() => setSort(on ? { key, desc: !sort.desc, abs: sort.abs } : { key, desc: key !== 'symbol' })}>
           {label}<span className="scr-arrow" data-on={on} aria-hidden="true">
             {on ? (sort.desc ? <ArrowDown size={11} strokeWidth={2} /> : <ArrowUp size={11} strokeWidth={2} />) : <ChevronsUpDown size={11} strokeWidth={1.8} />}
@@ -131,25 +161,36 @@ function Table({ meta, data, group }: { meta: Meta; data: ScreenTable; group: Sc
   return (
     <>
       <div className="scr-bar">
-        <input className="input scr-search" placeholder="Search…" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search symbols" />
-        <span className="scr-count num">{shown.length}/{data.rows.length} symbols</span>
+        <input className="input scr-search" placeholder={group === 'crypto' ? 'Search a coin' : 'Search a stock'} value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search symbols" />
         <div className="scr-chips" role="group" aria-label="Quick filters">
+          <span className="scr-lab">Show only</span>
           {data.quick_filters.map((f) => (
-            <button key={f.id} type="button" className="scr-chip" aria-pressed={chips.includes(f.id)}
-              title={`${f.field} ${f.abs ? '(either way) ' : ''}${f.op} ${f.value} · thresholds in config/screener.yaml`} onClick={() => toggleChip(f)}>
-              {f.label}
+            <button key={f.id} type="button" className="scr-chip" aria-pressed={chips.includes(f.id)} title={rule(f)} onClick={() => toggleChip(f)}>
+              {CHIPS[f.label] ?? f.label}
             </button>
           ))}
+          {chips.length > 0 && <button type="button" className="btn btn-quiet btn-sm" onClick={() => setChips([])}>Clear</button>}
+          <Info label="What the quick filters keep">
+            {data.quick_filters.map((f) => <span key={f.id} className="scr-rule">{rule(f)}</span>)}
+            The limits are set in config/screener.yaml.
+          </Info>
         </div>
+        <span className="scr-count num">{shown.length === data.rows.length ? `${data.rows.length} symbols` : `${shown.length} of ${data.rows.length} symbols`}</span>
       </div>
       <div className="scr-wrap">
         <table className="scr-table num">
           <thead>
+            <tr className="scr-groups">
+              <th className="scr-act" /><th className="scr-trend" /><th className="scr-sym" />
+              {heads.map((h) => (h.group
+                ? <th key={h.group} scope="colgroup" colSpan={h.span} className="scr-gs"><span>{HEADS[h.group]}</span></th>
+                : <th key="price" colSpan={h.span} />))}
+            </tr>
             <tr>
               <th scope="col" className="scr-act"><span className="sr-only">Actions</span></th>
-              <th scope="col" className="scr-trend">{group === 'crypto' ? '24H TREND' : '30D TREND'}</th>
-              {head('symbol', 'SYMBOL', 'Ticker')}
-              {cols.map((c) => head(c.key, c.label, c.title))}
+              <th scope="col" className="scr-trend">{group === 'crypto' ? '24h trend' : '30d trend'}</th>
+              {head('symbol', group === 'crypto' ? 'Coin' : 'Stock', 'Ticker', 'scr-sym')}
+              {cols.map((c) => head(c.key, c.label, c.title, starts.has(c.key) ? 'scr-gs' : undefined))}
             </tr>
           </thead>
           <tbody>
@@ -177,7 +218,7 @@ function Table({ meta, data, group }: { meta: Meta; data: ScreenTable; group: Sc
                       {r.name ? <span className="scr-name">{r.name}</span> : null}
                     </div>
                   </td>
-                  {cols.map((c) => <td key={c.key} className={c.tone ? toneOf(r[c.key] as Num) : ''}>{c.cell(r)}</td>)}
+                  {cols.map((c) => <td key={c.key} className={`${c.tone ? toneOf(r[c.key] as Num) : ''}${starts.has(c.key) ? ' scr-gs' : ''}`}>{c.cell(r)}</td>)}
                 </tr>
               )
             })}
@@ -221,7 +262,6 @@ export default function ScreenerView({ meta }: { meta: Meta }) {
   return (
     <div className="page scr">
       <PageBar title="Screener" stats={<>
-        {data && <Stat label="Symbols">{data.rows.length}</Stat>}
         {data && <Stat label="Updated">
           {asOf}{data.error ? ' · refresh failed' : data.stale ? ' · refreshing' : ''}
           <Info label="Data source">{data.source}.{group === 'crypto' ? ` One row per coin: ${Object.entries(data.listed ?? {}).map(([v, n]) => `${n} on ${v === 'bybit' ? 'Bybit' : 'Binance'}`).join(', ')}. A coin on both shows Binance's price, volume, open interest and funding (Bybit's when Binance has no trades); the two are never added together. Stocks, indexes and pre-market contracts are left out.` : ''}{liveAt ? ` Prices to ${liveAt}.` : ''}{data.error ? ` Refresh error: ${data.error}` : ''} Showing {where}.</Info>
@@ -239,6 +279,7 @@ export default function ScreenerView({ meta }: { meta: Meta }) {
         </button>
       </PageBar>
       <div className="page-body scr-body">
+        <p className="plain">Every {group === 'crypto' ? 'coin' : 'stock'} in one table. Press a column name to sort it, the chart button to look closer, or Scan setups to find what matches a tested strategy.</p>
         {/* not key={group}: the Table below has that key, and a shared key left the old bot on the page */}
         {(group === 'crypto' || group === 'idx') && <ForwardBot key={`bot-${group}`} market={group} tz={meta.display_timezone} onState={setBotState} />}
         {!!data?.missing_venues?.length && (

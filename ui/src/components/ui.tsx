@@ -3,6 +3,7 @@ import { Info as InfoIcon } from 'lucide-react'
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
 import type { Gate, Verdict } from '../api'
 import { fmtGate, GATE_LABELS, verdictWord } from '../lib/format'
+import { GLOSSARY, type TermKey } from '../lib/glossary'
 
 /** A ring that is filled when a test was passed. Always paired with words; never colour alone. */
 export function Seal({ on, large, children, delay = 0, instant }: {
@@ -92,6 +93,16 @@ export function VerdictSeal({ verdict, passed, total, note }: { verdict: Verdict
  * a paragraph or a table cell.
  */
 export function Info({ label = 'How to read this', children }: { label?: string; children: ReactNode }) {
+  return <Pop label={label} className="info-btn" face={<InfoIcon size={14} strokeWidth={1.6} aria-hidden="true" />}>{children}</Pop>
+}
+
+/** A trading word with its plain meaning one click away (lib/glossary.ts). Explain mode underlines it. */
+export function Term({ k, children }: { k: TermKey; children?: ReactNode }) {
+  const [name, meaning] = GLOSSARY[k]
+  return <Pop label={`${name}: what it means`} className="term" face={children ?? name}><b>{name}.</b> {meaning}</Pop>
+}
+
+function Pop({ label, className, face, children }: { label: string; className: string; face: ReactNode; children: ReactNode }) {
   const id = useId()
   const btn = useRef<HTMLButtonElement>(null)
   const pop = useRef<HTMLSpanElement>(null)
@@ -113,8 +124,9 @@ export function Info({ label = 'How to read this', children }: { label?: string;
   }, [])
   return (
     <>
-      <button ref={btn} type="button" className="info-btn" popoverTarget={id} aria-label={label} title={label}>
-        <InfoIcon size={14} strokeWidth={1.6} aria-hidden="true" />
+      {/* inside a sortable header or a row that opens something, only this popover answers the click */}
+      <button ref={btn} type="button" className={className} popoverTarget={id} aria-label={className === 'info-btn' ? label : undefined} title={label} onClick={(e) => e.stopPropagation()}>
+        {face}
       </button>
       <span ref={pop} id={id} popover="auto" className="info-pop selectable" role="note">{children}</span>
     </>
@@ -176,11 +188,13 @@ export function PageBar({ title, stats, children }: { title: string; stats?: Rea
 export const Stat = ({ label, children }: { label: string; children: ReactNode }) => (
   <span className="pb-stat"><span>{label}</span><b className="num">{children}</b></span>
 )
-/** A bordered panel with its heading and, at the right of the heading, one short note (a unit, a date, a legend). */
-export function Panel({ title, note, className, children }: { title: string; note?: ReactNode; className?: string; children: ReactNode }) {
+/** A panel with its heading and, at the right of the heading, one short note (a unit, a date, a legend). `plain` is one
+ *  sentence for someone who has never seen this panel: what it shows and what to do with it (Explain mode only). */
+export function Panel({ title, note, plain, className, children }: { title: string; note?: ReactNode; plain?: ReactNode; className?: string; children: ReactNode }) {
   return (
     <section className={className ? `panel ${className}` : 'panel'}>
       <h2 className="panel-head">{title}{note && <small>{note}</small>}</h2>
+      {plain && <p className="plain">{plain}</p>}
       {children}
     </section>
   )

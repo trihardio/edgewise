@@ -53,8 +53,10 @@ thesis note when it exists.
 
 ## Rules
 - Use the report's numbers as given. Never retype a number you cannot find in it or in a dated source.
-- Every claim about a cause carries a date and a source. A cause you could not source goes in `unknowns`, or is marked
-  "(unverified)". Do not explain a move with a story the sources do not carry.
+- Every cause carries a date and a source; without one it goes in `unknowns` or is marked "(unverified)". In `cause`, name
+  the best rival cause too and the fact that separates the two. A timing match alone is "coincided with". `confidence`:
+  high = a primary source, timing that fits and the rival ruled out; low = nothing separates them. Many outlets
+  carrying one wire story are one source.
 - Commodity futures roll: a continuous series jumps at each roll. Say so wherever a move could be one.
 - Gold and real yields, the dollar and copper against gold are context and risk, not entry reasons: none predicted forward
   returns out of sample ([[Market Theories]]).

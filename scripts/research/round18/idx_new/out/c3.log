@@ -1,0 +1,3 @@
+[slot after 92s]
+F1 {'cagr': np.float64(25.62), 'sharpe': np.float64(1.2), 'dd': np.float64(-32.94), 'n_yr': 49.93, 'mean_tr': np.float64(9.11), 'med_tr': np.float64(-2.43), 'win': np.float64(42.62), 'turn': np.float64(5.97)}
+F2 {'cagr': np.float64(28.19), 'sharpe': np.float64(1.34), 'dd': np.float64(-22.12), 'n_yr': 52.11, 'mean_tr': np.float64(9.53), 'med_tr': np.float64(-1.95), 'win': np.float64(42.93), 'turn': np.float64(6.32)}

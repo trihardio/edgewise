@@ -15,7 +15,7 @@
 .qm-garch-flag { color: var(--mute); font-size: var(--text-xs); margin: var(--s2) 0 0; }
 
 /* the equation block in "How it works" */
-.qm-garch-eq { margin: var(--s2) 0; padding: var(--s2) var(--s3); background: var(--bg); border: 1px solid var(--line-strong); color: var(--text-1); font-size: var(--text-sm); line-height: 1.7; overflow-x: auto; }
+.qm-garch-eq { margin: var(--s2) 0; padding: var(--s2) var(--s3); background: var(--panel-2); border-radius: var(--radius); color: var(--text-1); font-size: var(--text-sm); line-height: 1.7; overflow-x: auto; }
 .qm-garch-how { display: grid; gap: var(--s2); max-width: 82ch; font-size: var(--text-sm); color: var(--text-2); line-height: 1.55; }
 .qm-garch-how p, .qm-garch-how ul { margin: 0; }
 .qm-garch-how ul { padding-left: var(--s4); display: grid; gap: 4px; }

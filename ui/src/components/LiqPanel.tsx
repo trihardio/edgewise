@@ -64,6 +64,7 @@ export function LiqPanel({ symbol }: { symbol: string }) {
   return (
     <section aria-label="Liquidation map">
       <header className="pn-head"><h2>Liquidations</h2></header>
+      <p className="plain">An estimate of the prices where borrowed positions would be force-closed. A longer bar means more money.</p>
       {!covered && <p className="mute" style={{ padding: '0 var(--s2)' }}>The map covers BTC, ETH and SOL perpetuals; showing BTCUSDT.</p>}
       <div style={{ padding: '0 var(--s2)' }}>
         <Ready q={q} h={420} failed="The liquidation map did not load">{(m) => {

@@ -1,0 +1,6 @@
+set -u; P=.venv/bin/python; H="scripts/research/round18/heavy.py"; R="scripts/research/round18/audit/run_batch.py"; L=scripts/research/round18/audit/cache/all.log
+until grep -q DONE $L; do sleep 5; done
+for s in idx-52w-high-hold-alt-v4 idx-52w-high-hold-v10 idx-52w-high-hold-v8 idx-52w-high-hold-v9 idx-52w-high-hold-alt-v3 idx-calm-uptrend-v5 idx-calm-uptrend-v4 idx-calm-uptrend-v3 idx-elliott-wave3-swing-v11 idx-elliott-wave3-swing-v10 idx-daily-gap-down-reversal idx-daily-prior-day-high-break idx-harmonic-prz-swing-v2 idx-near-high-squeeze-release-momentum idx-turtle-breakout-sweep-v2 idx-turtle-breakout-sweep idx-foreign-accumulation nasdaq-oversold-reversal nasdaq-gap-drift nasdaq-harmonic-prz-swing; do $P $H $P $R $s --src src 2>&1 | grep " job \|rror"; done
+for s in crypto-trend-donchian crypto-trend-donchian-v3 crypto-squeeze-breakout crypto-crash-rebound-v2; do $P $H $P $R $s --uni top --src src 2>&1 | grep " job \|rror"; done
+for s in idx-intraday-gap-down-reversal-v3 idx-intraday-gap-down-reversal-v4 idx-intraday-opening-range-break-v3 idx-intraday-prior-day-high-break-v3 idx-intraday-rsi2-snapback-v3 idx-intraday-squeeze-release-v3 idx-intraday-sweep-reclaim-v3 idx-intraday-vwap-reclaim-v3 idx-intraday-abcd-reversal-v3; do $P $H $P $R $s --start 2024-12-08 --end 2026-11-28 --src src 2>&1 | grep " job \|rror"; done
+echo DONE2

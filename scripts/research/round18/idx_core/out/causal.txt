@@ -1,0 +1,5 @@
+[slot after 218s]
+cells 36 mismatches 0
+v10 [(116, np.float64(-0.37), np.float64(-0.37), np.float64(-0.36)), (186, np.float64(0.26), np.float64(0.4), np.float64(0.09)), (154, np.float64(0.4), np.float64(0.52), np.float64(0.27)), (100, np.float64(1.18), np.float64(1.13), np.float64(1.24))] (n, mean R, odd, even) for bottom, middle, top third to 90%, top tenth
+alt [(113, np.float64(0.03), np.float64(-0.06), np.float64(0.15)), (155, np.float64(-0.12), np.float64(-0.01), np.float64(-0.29)), (134, np.float64(0.51), np.float64(1.02), np.float64(-0.15)), (97, np.float64(0.86), np.float64(1.0), np.float64(0.66))] (n, mean R, odd, even) for bottom, middle, top third to 90%, top tenth
+calm [(136, np.float64(-0.02), np.float64(0.08), np.float64(-0.12)), (225, np.float64(0.41), np.float64(0.52), np.float64(0.25)), (143, np.float64(0.43), np.float64(0.65), np.float64(0.13)), (95, np.float64(0.78), np.float64(0.99), np.float64(0.51))] (n, mean R, odd, even) for bottom, middle, top third to 90%, top tenth

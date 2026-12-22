@@ -257,7 +257,7 @@ function Body({ list }: { list: DatasetInfo[] }) {
       )}
 
       <div className="q-grid is-side">
-        <Panel title="Factor cloud" cls="is-fill"
+        <Panel title="Factor cloud" plain="Each dot is an asset. Dots close together move for the same hidden reasons." cls="is-fill"
           aside={<button type="button" className="btn btn-quiet btn-sm" onClick={() => setViewKey(viewKey + 1)}>Reset view</button>}
           info={<Info label="How PCA works">
             Each point is one day. With three series it is that day's three returns; with more, it is the day's score on the first three components.
@@ -282,7 +282,7 @@ function Body({ list }: { list: DatasetInfo[] }) {
         </Panel>
 
         <div className="qm-pca-side">
-          <Panel title="Factor parameters"
+          <Panel title="Factor parameters" plain="Choose which assets and how much history to use."
             info={<Info label="About the sliders">Three hidden factors each push three series along a fixed direction. A factor's variance is how far the cloud
               stretches that way; noise adds a round fuzz; points are days. Touch a slider and the cloud switches to these values.</Info>}>
             <div className="qm-pca-sliders">
@@ -324,13 +324,13 @@ function Body({ list }: { list: DatasetInfo[] }) {
 
       {view && (
         <div className={`q-grid${r && r.absorption.pc1.length ? '' : ' is-two'}`}>
-          <Panel title="Variance by component" aside={<span className="num">{m === 'corr' ? 'correlation PCA' : 'covariance PCA'}</span>}
+          <Panel title="Variance by component" plain="How much of all the movement each hidden driver explains." aside={<span className="num">{m === 'corr' ? 'correlation PCA' : 'covariance PCA'}</span>}
             info={<Info label="About the noise edge">With correlation PCA, N series over T days of pure noise give eigenvalues that stay under (1 + √(N/T))², the Marchenko–Pastur edge (1967).
               A bar above the dashed line carries more than chance would. The edge assumes independent, thin-tailed days; real returns have fat tails, so a bar just over it is weak evidence.
               With covariance PCA the sizes differ and the edge does not apply, so no line is drawn; the tile still counts on the correlation matrix.</Info>}>
             <Scree shares={view.scree.shares} edge={view.scree.edge} />
           </Panel>
-          <Panel title="Loadings" aside={r ? <span className="num">PC1 vs equal-weight basket {r.ew_corr.toFixed(2)}</span> : undefined}
+          <Panel title="Loadings" plain="How strongly each asset follows each driver." aside={r ? <span className="num">PC1 vs equal-weight basket {r.ew_corr.toFixed(2)}</span> : undefined}
             info={<Info label="About loadings">How much each series moves with a component, from −1 to 1. Cyan is positive, violet negative. The sign of a whole component is arbitrary,
               so Lemma flips each one until its biggest loading is positive. For an equity basket PC1 is the market. For the Treasury curve PC1 is the level of all yields, PC2 the slope
               (short against long) and PC3 the curvature (the middle against the ends), the textbook result of Litterman and Scheinkman (1991).
@@ -338,7 +338,7 @@ function Body({ list }: { list: DatasetInfo[] }) {
             <Heat {...view.heat} />
           </Panel>
           {r && r.absorption.pc1.length > 0 && (
-            <Panel title="Absorption ratio over time" aside={<span className="num">PC1 share, rolling {r.absorption.window} days</span>}
+            <Panel title="Absorption ratio over time" plain="How much the assets are moving as one. High means little to hide in." aside={<span className="num">PC1 share, rolling {r.absorption.window} days</span>}
               info={<Info label="About the absorption ratio">The share of all variance on PC1 in each trailing window (Kritzman, Li, Page and Rigobon, 2011, who used several eigenvectors).
                 When it is high the series move as one and diversification is thin. The dashed line is the whole-sample value. A window counts days every series traded, so for 24-hour markets it is not a calendar year.</Info>}>
               <Absorption r={r} />

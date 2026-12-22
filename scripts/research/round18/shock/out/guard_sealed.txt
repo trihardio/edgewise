@@ -1,0 +1,4 @@
+sealed 2024-01-01 on, LIQ events 27, days without a new tranche 14.9%
+base   sr 1.67 yr +29.2% dd 11.3% | 2x cost sr 1.31 yr +22.9% | without best 10 days +16.8% | 2024:+33.9 2025:+33.4 2026:+18.0
+guard  sr 1.62 yr +25.1% dd 11.3% | 2x cost sr 1.25 yr +19.4% | without best 10 days +13.8% | 2024:+29.1 2025:+27.9 2026:+16.2
+random guards with the same days off (200 shifts): sr mean 1.57 p95 1.83, guard at percentile 57; dd p5 9.4%

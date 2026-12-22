@@ -177,7 +177,7 @@ function VolPanel({ d, m }: { d: Garch; m: Fit }) {
     { key: 'real', label: 'Realised', cls: 'is-ink', pts: pts(d.dates, d.realised) },
   ]
   return (
-    <Panel title="Conditional volatility against realised" cls="is-wide" aside={`last ${d.dates.length} days, annualised`}
+    <Panel title="Conditional volatility against realised" plain="The model’s guess of how jumpy each day would be, beside what happened." cls="is-wide" aside={`last ${d.dates.length} days, annualised`}
       info={<Info label="About this chart">The model's volatility for each day, known the evening before, from parameters fitted on the whole history (a description, not a test: the scoreboard is the test). Realised is the standard deviation of the last 21 daily returns, so it lags: it learns about a shock only after it has happened.</Info>}>
       <LineChart lines={lines} h={240} {...xAxis(lines)} xFmt={day} yFmt={(y) => fmtNum(y, 0)} label={`${d.name}: model volatility, EWMA and 21-day realised volatility, annualised %`}
         idle={<>Hover a day · model now {pct(m.vol_now, 1)}, EWMA {pct(d.ewma_next, 1)}, 21-day window {pct(d.roll_next, 1)}</>}
@@ -193,7 +193,7 @@ function TermPanel({ d, m }: { d: Garch; m: Fit }) {
   if (!m.near_unit_root) lines.push({ key: 'lr', label: 'Long-run', cls: 'is-s3', pts: t.days.map((_, i) => [i, t.long_run_vol]) })
   const at = (n: number) => t.vol[t.days.indexOf(n)]
   return (
-    <Panel title="Forecast term structure" aside={m.near_unit_root ? 'persistence at its limit: trust the first weeks only' : 'average vol over the next n days'}
+    <Panel title="Forecast term structure" plain="The expected swing size over the coming weeks." aside={m.near_unit_root ? 'persistence at its limit: trust the first weeks only' : 'average vol over the next n days'}
       info={<Info label="About the term structure">The average volatility, annualised, over the next n days, given today's state. Calm days start low and drift up to the long-run level; stormy days start high and drift down, at the speed the persistence sets. Parameters are not re-estimated at each horizon, and their uncertainty is not shown.</Info>}>
       <LineChart lines={lines} h={240} xDomain={[0, t.days.length - 1]} xTicks={[0, 4, 5, 7, 9]} xFmt={(x) => `${t.days[Math.round(x)]}d`} yFmt={(y) => fmtNum(y, 0)} zero={false}
         label={`${d.name}: forecast volatility averaged over 1 to 252 days ahead, annualised %`}
@@ -212,7 +212,7 @@ function NicPanel({ d, dist }: { d: Garch; dist: 'n' | 't' }) {
   ]
   const g = b.params.gamma ?? 0
   return (
-    <Panel title="News impact curve" aside="tomorrow's vol after a shock today"
+    <Panel title="News impact curve" plain="Whether a fall raises nervousness more than a rise of the same size." aside="tomorrow's vol after a shock today"
       info={<Info label="About the news impact curve">Tomorrow's annualised volatility as a function of today's return surprise, with today's variance held at the sample average. GARCH is a symmetric bowl. GJR adds γ on falls only, so the left side is steeper when γ is above zero: the leverage effect. Same shock distribution ({dist === 't' ? 'Student-t' : 'normal'}) for both.</Info>}>
       <LineChart lines={lines} h={240} {...xAxis(lines)} xFmt={(x) => `${fmtSigned(x, 1)}%`} yFmt={(y) => fmtNum(y, 0)} zero={false}
         label={`${d.name}: next-day volatility against today's return, GARCH and GJR-GARCH`}
@@ -238,7 +238,7 @@ function ScorePanel({ d, proxy, setProxy }: { d: Garch; proxy: Proxy; setProxy: 
   const bestOos = Math.min(...d.score_models.map((k) => rows[k].oos.qlike))
   const v = verdict(d, proxy)
   return (
-    <Panel title="Out-of-sample scoreboard" cls="is-wide" aside={<Pick options={PROXIES} value={proxy} onChange={setProxy} label="Variance proxy" />}
+    <Panel title="Out-of-sample scoreboard" plain="How the forecasts did on days the model had not seen." cls="is-wide" aside={<Pick options={PROXIES} value={proxy} onChange={setProxy} label="Variance proxy" />}
       info={<Info label="About the scoreboard">Each model forecasts the next day's variance; the forecast is scored against a proxy for what happened: the squared return (noisy, unbiased) or the high-low range (Parkinson: less noisy, but it skips the overnight gap, so it reads low for stocks, and flat bars are left out). QLIKE = ln f + y/f, lower is better; it punishes a forecast that is too low hardest. MSE is on variance (%⁴) and is dominated by a few days. In sample: fitted on the first 60% and scored on the same days. Out of sample: refitted every {d.split.step} days on all earlier data, scored on the last 40%. The best of four is chosen after the fact, so its p-value flatters it a little.</Info>}>
       <p className="q-lead"><b className="figure num">{v.big}</b><span>{v.text}</span></p>
       <div className="q-scroll-x">
@@ -273,7 +273,7 @@ function VarPanel({ d, m }: { d: Garch; m: Fit }) {
   ]
   const oos99 = m.var_tests['99'].oos
   return (
-    <Panel title="Value at Risk and its backtest" cls="is-wide" aside={`${m.label}, out of sample`}
+    <Panel title="Value at Risk and its backtest" plain="The expected worst-day loss, and how often it was beaten." cls="is-wide" aside={`${m.label}, out of sample`}
       info={<Info label="About the VaR backtest">One-day VaR: the loss the model says is exceeded on 5% (or 1%) of days, mean plus volatility times the quantile of the shock distribution. A breach is a return below the line. Kupiec: are there as many breaches as promised? Independence: do breaches avoid coming in runs? Christoffersen's conditional coverage tests both at once. Bold p below 0.05 means the line is wrong. The line for each day uses only data up to the day before and the latest refit; the chart shows the out-of-sample days, returns are log returns in %.</Info>}>
       <LineChart lines={lines} h={240} {...xAxis(lines)} xFmt={day} yFmt={(y) => fmtNum(y, 0)} label={`${d.name}: daily returns with the 95% and 99% VaR lines`}
         idle={<>Last {d.oos_dates.length} out-of-sample days · 99% line breached {oos99.breaches ?? '—'} times of {fmtNum(oos99.n, 0)} (about {fmtNum(oos99.expected, 0)} expected)</>}
@@ -309,7 +309,7 @@ function DiagPanel({ m }: { m: Fit }) {
   const jb = m.diag.jb
   const rows: [string, Test][] = [['z', m.diag.lb_z['10']], ['z', m.diag.lb_z['20']], ['z²', m.diag.lb_z2['10']], ['z²', m.diag.lb_z2['20']]]
   return (
-    <Panel title="Residual diagnostics" cls="is-wide" aside="z = shock ÷ model volatility"
+    <Panel title="Residual diagnostics" plain="What the model failed to explain. Little pattern left is good." cls="is-wide" aside="z = shock ÷ model volatility"
       info={<Info label="About the residual tests">If the model is right, z = (return − mean) ÷ model volatility is a plain random sample from the shock distribution. QQ: z against that distribution's quantiles; points on the line are a fit, a bend at the ends means the tails are off. Ljung-Box on z looks for left-over drift; on z² for left-over volatility clustering (the GARCH job). Jarque-Bera compares skew and kurtosis with the normal, so a t fit can fail it and still be the right shape. Bold p below 0.05 means structure is left.</Info>}>
       <div className="qm-garch-split">
         <div>
@@ -347,7 +347,7 @@ function TablePanel({ d }: { d: Garch }) {
     return <td>{fmtNum(v, dec)}{s !== null && s !== undefined ? <small>± {fmtNum(s, dec)}</small> : m.at_bound.includes(k) ? <small>at its limit</small> : null}</td>
   }
   return (
-    <Panel title="Model comparison" cls="is-wide" aside={`fitted on all ${d.n.toLocaleString('en-US')} days, returns in %`}
+    <Panel title="Model comparison" plain="The candidate models side by side. Lower scores fit better." cls="is-wide" aside={`fitted on all ${d.n.toLocaleString('en-US')} days, returns in %`}
       info={<Info label="About the comparison">Maximum likelihood on the whole history. ± is one standard error from the inverse numerical Hessian (classical, not robust to a wrong shock distribution); none where a parameter sits on its limit. AIC and BIC (lower is better; BIC charges more per parameter) compare the four fits on the same data: they say which description fits best, not which forecasts best. μ is the mean return per day and ω is in %² per day. Persistence is α + β (+ γ/2 for GJR).</Info>}>
       <div className="q-scroll-x">
         <table className="table q-vt num qm-garch-table">
@@ -374,7 +374,7 @@ function TablePanel({ d }: { d: Garch }) {
 function SurfacePanel({ d, m }: { d: Garch; m: Fit }) {
   const s = m.surface
   return (
-    <Panel title="Forecast volatility through time" cls="is-wide" aside="annualised %, by horizon"
+    <Panel title="Forecast volatility through time" plain="How the forecast has changed day by day." cls="is-wide" aside="annualised %, by horizon"
       info={<Info label="About the surface">For a date in the last {d.dates.length} days, the volatility the model forecast for the next 1, 5, 10, 21, 63, 126 and 252 days. Drag to rotate. Parameters are the whole-history fit, so this describes the model, it is not a record of what was known then.</Info>}>
       <Surface3D h={360} z={s.z} cols={s.horizons.map((h) => `${h}d`)} rows={s.dates.map((t) => fmtMonth(new Date(t * 1000).toISOString().slice(0, 10)))}
         colTitle="Days ahead" rowTitle="As of" fmt={(v) => pct(v, 0)}

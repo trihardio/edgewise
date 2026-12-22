@@ -57,9 +57,12 @@ sentiment percentiles, the calendar), the report's Friday, and last week's thesi
 
 ## Rules
 - Use the report's numbers as given. Never retype a number you cannot find in it or in a dated source.
-- Every claim about a cause carries a date and a source. A cause you could not source goes in `unknowns`, or is marked
-  "(unverified)". Crypto news is full of rumour: grade each item A (primary or regulator), B (major outlet) or C
-  (social or unverified) and never build a cause on a C.
+- Every cause carries a date and a source; without one it goes in `unknowns` or is marked "(unverified)". In `cause`, name
+  the best rival cause too and the fact that separates the two. A timing match alone is "coincided with". `confidence`:
+  high = a primary source, timing that fits and the rival ruled out; low = nothing separates them. Many outlets
+  carrying one wire story are one source.
+  Crypto news is full of rumour: grade each item A (primary or regulator), B (major outlet) or C (social or
+  unverified) and never build a cause on a C.
 - The liquidation map is an estimate and the on-chain feeds are context, not a tested edge. Crypto direction over one week
   or one hour has no measured edge here ([[2026-12-01 Crypto hourly forecast]]); the range is the reliable part.
 - The model's leans have no measured edge for 17 of 19 markets: quote the lean with its record and never call it a

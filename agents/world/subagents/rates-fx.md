@@ -51,8 +51,10 @@ the risk gauges and the calendar), the report's Friday, and last week's thesis n
 
 ## Rules
 - Use the report's numbers as given. Never retype a number you cannot find in it or in a dated source.
-- Every claim about a cause carries a date and a source. A cause you could not source goes in `unknowns`, or is marked
-  "(unverified)". A timing coincidence is not a cause: say "coincided with" and give the lead of the news, not a story.
+- Every cause carries a date and a source; without one it goes in `unknowns` or is marked "(unverified)". In `cause`, name
+  the best rival cause too and the fact that separates the two. A timing match alone is "coincided with". `confidence`:
+  high = a primary source, timing that fits and the rival ruled out; low = nothing separates them. Many outlets
+  carrying one wire story are one source.
 - Real yields, the curve, the dollar and credit are context and risk. None of them predicted forward returns out of
   sample ([[Market Theories]]): describe, never tell the strategist to act on one.
 - The model's leans have no measured edge for 17 of 19 markets: quote the lean with its record and never call it a

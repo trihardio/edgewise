@@ -15,6 +15,9 @@ import { Targets } from './Targets'
 const TABS = ['Overview', 'Performance summary', 'List of trades', 'Monte Carlo', 'Analysis', 'Stocks'] as const
 type Tab = (typeof TABS)[number]
 
+/** The verdict as a sentence, for someone who does not know the engine's words. */
+export const HEADLINE: Record<Verdict, string> = { 'forward-test': 'Passed its tests', iterate: 'Not passed yet', reject: 'Failed its tests' }
+
 const MEANING: Record<Verdict, string> = {
   'forward-test': 'The pooled trades pass every gate. That earns a forward test on paper, not proof of profit.',
   iterate: 'Not through the gates yet, or too few pooled out-of-sample trades to judge. Change one thing and run it again.',

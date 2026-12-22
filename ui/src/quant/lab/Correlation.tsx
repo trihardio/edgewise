@@ -91,7 +91,7 @@ function Tape({ symbols }: { symbols: CorrSymbol[] }) {
   const { rows, feed } = useTape(symbols)
   const status = feed.status === 'live' ? `Live, ${feed.source}` : feed.status === 'polling' ? `Polled once a minute, ${feed.source}` : feed.status === 'connecting' ? 'Connecting' : 'Off'
   return (
-    <Panel title="Tape" aside={<span className="qm-corr-status num" data-status={feed.status}>{status}</span>}
+    <Panel title="Tape" plain="The latest moves of the markets being compared." aside={<span className="qm-corr-status num" data-status={feed.status}>{status}</span>}
       info={<Info label="About the tape">Each row is the latest tick of one symbol, at most twice a second. Change is against that symbol's previous row, or against its last closed bar on its first row. Crypto streams from Binance; other symbols come from the LSE relay when its key is set, else from the quote feed once a minute. A market that is shut sends nothing. Times are this computer's clock.</Info>}>
       {rows.length === 0 ? <p className="qm-corr-empty">Waiting for the first tick. A shut market sends none.</p> : (
         <div className="qm-corr-tape" role="log" aria-label="Live ticks">
@@ -135,7 +135,7 @@ function HeatMap({ d, order }: { d: CorrData; order: 'group' | 'cluster' }) {
   const from = stamp(d.window.from, daily), to = stamp(d.window.to, daily)
   const bySource = [...d.symbols.reduce((m, s) => m.set(s.source, (m.get(s.source) ?? 0) + 1), new Map<string, number>())].map(([k, v]) => `${k} ${v}`).join(' · ')
   return (
-    <Panel title="Correlation matrix"
+    <Panel title="Correlation matrix" plain="Which markets move together. 1 is in step, 0 unrelated, −1 opposite."
       aside={<span className="num qm-corr-window">{d.mode === 'session' ? 'Last session, not live. ' : ''}{d.rows} {daily ? 'daily' : d.tf} returns{from ? `, ${from} to ${to}${daily ? '' : ' (your time)'}` : ''}</span>}
       info={<Info label="About this matrix">Pearson r of one-bar log returns. Only bars both symbols have are used and nothing is carried forward, so a market that is shut is never filled in. In the live view a symbol whose last bar is stale is left out of the matrix and the statistics; Last session puts every symbol with data back in, on the latest window most of them traded together, and is not a live reading. Cells need at least half of the returns; fewer is blank. Correlation is not causation, moves with the market make many pairs look related, and r changes with the window: it is a description, not a forecast. Daily closes of different exchanges are taken on their own calendar date, so a Jakarta close and a New York close the same day are paired although they are hours apart.</Info>}>
       <Readout>{reading}</Readout>

@@ -5,7 +5,7 @@
 import { ChevronDown, Pencil, RotateCcw, Trash2 } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { api, ApiError, type ArchivedStrategy, type Grade, type Market, type Strategy, type StrategyGrade } from '../api'
-import { Collapse, Notice, Skeleton } from '../components/ui'
+import { Collapse, Notice, Skeleton, Term } from '../components/ui'
 import { ago, verdictWord } from '../lib/format'
 import { DeleteStrategy } from './DeleteStrategy'
 import { EditStrategy } from './EditStrategy'
@@ -75,10 +75,11 @@ export function StrategyList({ list, grades, selected, error, onPick, onChanged,
   const [editing, setEditing] = useState<Strategy | null>(null)
   const [deleting, setDeleting] = useState<Strategy | null>(null)
   const gradeOf = (s: Strategy): Grade | null => grades?.find((g) => g.spec === s.path)?.grade ?? s.latest?.grade ?? null
-  const graded = (list ?? []).filter((s) => gradeOf(s))
+  // best grade first inside each market, so the strong ones are seen first (stable: kind order stays inside a grade)
+  const graded = byKind((list ?? []).filter((s) => gradeOf(s))).sort((a, b) => gradeOf(a)!.localeCompare(gradeOf(b)!))
   const ungraded = (list ?? []).filter((s) => !gradeOf(s))
   const groups: { market: string; label: string; rows: Strategy[] }[] = GROUPS
-    .map((g) => ({ ...g, rows: byKind(graded.filter((s) => s.market === g.market)) })).filter((g) => g.rows.length)
+    .map((g) => ({ ...g, rows: graded.filter((s) => s.market === g.market) })).filter((g) => g.rows.length)
   if (ungraded.length) groups.push({ market: 'ungraded', label: 'Not graded', rows: byKind(ungraded) })
   const marketLabel = (m: Market) => GROUPS.find((g) => g.market === m)?.label ?? m
   const toggle = (m: string) => setShut((v) => (v.includes(m) ? v.filter((x) => x !== m) : [...v, m]))
@@ -90,6 +91,7 @@ export function StrategyList({ list, grades, selected, error, onPick, onChanged,
   return (
     <section className="ts-strats" aria-label="Strategies" ref={box}>
       <h2 className="panel-head">Strategies{list && <small className="num">{list.length}</small>}</h2>
+      <p className="plain">Grouped by market, best <Term k="grade">grade</Term> first. A is best, F failed. Pick one to see it.</p>
       {!list && error ? <Notice title="Strategies did not load">{error}</Notice>
         : !list ? <div className="tests-skel">{[0, 1, 2].map((i) => <Skeleton key={i} h={30} />)}</div>
         : groups.map((g) => {

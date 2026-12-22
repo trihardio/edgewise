@@ -32,6 +32,8 @@ Speed rules (someone is watching this run live):
 3. Plan adherence: followed vs deviated, and the P&L of each group.
 4. MAE/MFE: are stops too tight, and are winners cut too early?
 5. Compare live results with each strategy's backtest expectancy.
+6. Every slice carries its number of trades. With this many slices one always looks good or bad by chance: a finding
+   needs at least 20 trades and must still hold without its best and worst trade. Else call it "too few to say".
 
 ## Output (JSON)
 ```json

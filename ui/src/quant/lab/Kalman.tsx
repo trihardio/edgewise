@@ -290,15 +290,15 @@ function Runner({ s, auto, paused, onManual }: { s: Series; auto: boolean; pause
         <div className="tile"><span>Measurement noise R</span><b className="num">{qr.r.toPrecision(3)}</b>
           <small>tick noise, σ = {Math.sqrt(qr.r).toFixed(1)} bp ({(Math.sqrt(qr.r) / 100).toFixed(3)}%)</small>{slider('r')}</div>
       </div>
-      <Panel title="Kalman filter"
+      <Panel title="Kalman filter" plain="A smoothed estimate of the price’s direction that updates with each new bar."
         aside={<span className="qm-kalman-note">{done ? 'Replay finished. New series starts another.' : waiting ? 'Waiting for the first tick.' : 'recursive denoiser: estimates the true price from noisy ticks'}</span>}
         info={<Info label="About the filter">The price is modelled as a hidden level and trend plus tick noise. Each step the filter predicts where the level goes next, then corrects it by K times the surprise. Units are basis points of log price from the first price of the window, so Q and R mean the same on a coin and a stock. Q and R were fitted by maximum likelihood on the {s.params.n} observations to {stime(s.params.to, daily)}{s.live ? '' : ', before the replay, so the replay is out of sample'}. The cone is the spread of the next ticks (level uncertainty plus R), assuming bell-shaped noise; real ticks have fatter tails. Nothing here predicts direction, and it does not remove lag: a filter that sees only past ticks trails a turn, and on 1-minute and 1-second prices this one trailed more than an exponential average of equal smoothness (measured, in the vault).</Info>}>
         <MainChart run={run} p0={s.p0} symbol={s.symbol} daily={daily} />
       </Panel>
       <div className="qm-kalman-trio">
-        <Panel title="Innovation residuals" aside={<span className="qm-kalman-note">observed minus predicted</span>}><Residuals run={run} p0={s.p0} daily={daily} /></Panel>
-        <Panel title="Predictive distribution" aside={<span className="qm-kalman-note">where the next tick should land</span>}><Predictive run={run} p0={s.p0} daily={daily} /></Panel>
-        <Panel title="Variance sawtooth" aside={<span className="qm-kalman-note">predict raises, update lowers</span>}><Sawtooth run={run} daily={daily} /></Panel>
+        <Panel title="Innovation residuals" plain="How far each new price landed from what the filter expected." aside={<span className="qm-kalman-note">observed minus predicted</span>}><Residuals run={run} p0={s.p0} daily={daily} /></Panel>
+        <Panel title="Predictive distribution" plain="The range the filter expects for the next price." aside={<span className="qm-kalman-note">where the next tick should land</span>}><Predictive run={run} p0={s.p0} daily={daily} /></Panel>
+        <Panel title="Variance sawtooth" plain="How sure the filter is: less between prices, more when one arrives." aside={<span className="qm-kalman-note">predict raises, update lowers</span>}><Sawtooth run={run} daily={daily} /></Panel>
       </div>
     </>
   )

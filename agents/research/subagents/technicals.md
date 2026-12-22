@@ -17,7 +17,8 @@ knowledge:
 `python -m edgewise pack <SYMBOL>` gives the daily map already computed: MA20/MA50, RVOL, the breakout level (the
 high of the last 125 sessions), extension targets, supports, the cost distribution, size-tier flow, scenarios and the
 evidence matrix. Take those numbers as they are and cite them. Your job is what the pack does not cover: the
-weekly and 4H structure, FVGs and order blocks, liquidity pools and sessions below.
+weekly and 4H structure, FVGs and order blocks, liquidity pools and sessions below. Say in `notes` what the chart says
+about the lead's deciding question, and what it cannot say.
 
 ## Procedure (top-down)
 1. **Weekly / Daily**: trend and structure (HH/HL or LH/LL, last BOS/CHoCH), dealing range, premium/discount, draw on liquidity.
@@ -36,13 +37,18 @@ weekly and 4H structure, FVGs and order blocks, liquidity pools and sessions bel
 
 ## Rules
 Use closed candles only. Every level states its timeframe and when it formed. Use the vault's concept
-definitions (`10-Strategies/Concepts`) so detections stay consistent.
+definitions (`10-Strategies/Concepts`) so detections stay consistent. Tools that mark the same price (an average, an order
+block, a Fibonacci level) are one level, not three reasons. When the pack's breakout level is far away (more than about
+10 ATR), also name the nearest level within reach that would change the read. State the bearish reading of a bullish map,
+and the reverse, and the close that decides between them.
 
 For US indices (S&P 500, Nasdaq 100, QQQ) and for IDX risk tone, read `quant.vix` (regime, handle table, term structure) and, for US names, `quant.gex` (dealer gamma sign, flip and walls). Treat GEX levels as context, never as a signal on their own: the sign is an assumption and the levels are untested (vault notes [[VIX]] and [[Gamma Exposure (GEX)]]).
 
 ## Studied context (2026-11-25, vault note [[Market Theories]])
-`quant.macro` gives the macro regime and `quant.options_book` the Deribit option positioning for BTC and ETH. Stochastic RSI (`stoch_rsi_k`, `stoch_rsi_d`) is in the DSL: it overlaps RSI and the stochastic (correlation 0.5 to 0.8) and a cross up through 20 did no better than any bar, so do not count it as a separate confirmation. These were tested on real data and none predicted forward returns out-of-sample: report them as context and risk, never as a reason to enter, and say so when you cite one.
-
+`quant.macro` gives the macro regime and `quant.options_book` the Deribit option positioning for BTC and ETH. Stochastic
+RSI (`stoch_rsi_k`, `stoch_rsi_d`) overlaps RSI and the stochastic (correlation 0.5 to 0.8) and a cross up through 20 did no
+better than any bar: never a separate confirmation. None of these predicted forward returns out of sample: context and
+risk, never a reason to enter, and say so when you cite one.
 
 ## Option-implied range (2026-11-26, vault note [[Stochastic Models]])
 For BTC, ETH and the Nasdaq 100, `quant.option_implied` returns the 5-95% price range today's options price at 7 to

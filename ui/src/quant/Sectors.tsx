@@ -39,7 +39,7 @@ function Body({ d }: { d: QuantSectors }) {
           <p className="q-tile-sub">correlation · tracking error {pct(d.validation.tracking_error_ann_pct, 1)} a year</p>
         </Panel>
       </div>
-      <Panel title="Sectors, by how much they move the market" cls="q-scroll-x" info={<Info label="About this table">IDX-IC sectors, with full market cap weights.</Info>}>
+      <Panel title="Sectors, by how much they move the market" plain="Which industries push the Indonesian index up and down the most." cls="q-scroll-x" info={<Info label="About this table">IDX-IC sectors, with full market cap weights.</Info>}>
         <table className="table q-econ num">
           <thead>
             <tr>
@@ -73,7 +73,7 @@ function Body({ d }: { d: QuantSectors }) {
           </tbody>
         </table>
       </Panel>
-      <Panel title="The stocks that move the index" cls="q-scroll-x" info={<Info label="About this table">Share of the market's daily variance.</Info>}>
+      <Panel title="The stocks that move the index" plain="The single companies with the biggest say in the index’s swings." cls="q-scroll-x" info={<Info label="About this table">Share of the market's daily variance.</Info>}>
         <table className="table q-econ num">
           <thead><tr><th scope="col">Stock</th><th scope="col">Sector</th><th scope="col" className="r">Variance share</th><th scope="col" className="r">Weight</th><th scope="col" className="r">Variance ÷ weight</th></tr></thead>
           <tbody>

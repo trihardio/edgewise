@@ -113,7 +113,7 @@ function Watchlist({ meta, symbol, sess }: { meta: Meta; symbol: string; sess: S
   return (
     <section className="panel home-pane wl" aria-label="Watchlist">
       <div className="home-head home-sticky">
-        <h2 className="home-title">Watchlist <Info label="What the change shows">Change against the previous close.</Info></h2>
+        <h2 className="home-title">Symbols <Info label="What the change shows">Change against the previous close.</Info></h2>
         <button type="button" className="tb-btn tb-icon" aria-label="Add symbol to watchlist" title="Add a stock or coin"
           onClick={() => setState({ searchOpen: true, searchAdd: true })}>
           <Plus size={18} strokeWidth={1.6} aria-hidden="true" />
@@ -275,7 +275,7 @@ export default function HomeView({ meta }: { meta: Meta }) {
 
   return (
     <div className="page home">
-      <PageBar title="Markets" stats={<>
+      <PageBar title="Watchlist" stats={<>
         <Stat label="Symbol">{tickerOf(symbol)}</Stat>
         <Stat label="Venue">{venueOf(symbol, meta).replace(/(, front month| · .*)$/, '')}</Stat>
         <Stat label="Last">{snap ? fmtPrice(symbol, snap.last) : '…'}</Stat>
@@ -290,7 +290,7 @@ export default function HomeView({ meta }: { meta: Meta }) {
           <div className="panel hc-chart"><PriceChart meta={meta} symbol={symbol} tf={tf} /></div>
           <section className="panel home-pane hc-tabs" aria-label={tab.label}>
             <div className="hc-tabbar home-sticky">
-              <div role="tablist" aria-label="Markets sections">
+              <div role="tablist" aria-label="Plans, tests and Desk">
                 {TABS.map((t) => (
                   <button key={t.id} type="button" role="tab" aria-selected={t.id === tabId} onClick={() => setTab(t.id)}>{t.label}</button>
                 ))}

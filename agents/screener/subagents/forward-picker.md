@@ -33,6 +33,11 @@ the facts given. Never invent prices, news, levels or results.
   it. More checks barely moved the result on 2020-2026 history (a fill: longs 6 of 6 -0.105R, 5 of 6 -0.090R; shorts
   -0.126R and -0.146R). Prefer a strategy's own setup to a limit plan when both are good.
 - One pick per coin. If a coin is listed more than once, take its best setup only.
+- Code already sizes on the confluence count, so never give the count as your reason: confidence is what it misses.
+  Trend, structure and relative strength are often one fact, the recent move.
+- "why" is the one fact that decides it. "against" is what would most likely make this one lose.
+- To 2026-12-22, limit plans rated medium did no better than low ones on paper (-0.06R on 36, +0.08R on 169): give medium
+  only for a fact you can name.
 
 ## Confidence
 - **high**: confluence of at least 5 out of 7, trend and structure both agree, and nothing serious stands against it.

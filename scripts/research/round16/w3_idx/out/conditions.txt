@@ -1,0 +1,196 @@
+## 52w-high-hold-alt-v4 1d stop 
+  R 0 regime("idx") > 0
+  R 1 close > year_high
+  R 2 based
+  R 3 ma50 > ma200
+  R 4 pct_rank(atr_pct, 250) < 67
+  R 5 atr_pct <= 6
+  C Volume above average | rvol(20) > 1.2
+  C Strong close (top half of the day) | close >= low + 0.5 * (high - low)
+  C 50-day average rising | ma50 > prev(ma50, 20)
+## 52w-high-hold-v10 1d stop 
+  R 0 regime("idx") > 0
+  R 1 roc(close, 252) > 26.9
+  R 2 close > year_high
+  R 3 based
+  R 4 ma50 > ma200
+  R 5 pct_rank(atr_pct, 250) < 67
+  C Volume above average | rvol(20) > 1.2
+## calm-uptrend-v5 1d stop 
+  R 0 regime("idx") > 0
+  R 1 roc(close, 252) > 26.9
+  R 2 uptrend
+  R 3 crosses_above(close, ma20)
+  R 4 calm
+  R 5 not_stretched
+  C Money flowing in (CMF 20 > 0) | cmf(20) > 0
+  C 20% or more above the 200-day average | close > 1.2 * ma200
+  C Up more than 30% over 120 sessions | roc(close, 120) > 30
+  C 200-day average up 3.5% in 20 sessions | ma200 > 1.035 * prev(ma200, 20)
+  C Bollinger width above the lowest quarter of its year | pct_rank(bb_width(close, 20, 2), 250) > 25
+  C Up more than 1.6% on the day | close > 1.016 * prev(close, 1)
+## elliott-wave3-swing-v11 1d  
+  R 0 regime("idx") > 0
+  R 1 wave2
+  R 2 bos_up(5)
+  R 3 close > 1 * ma200
+  R 4 roc(close, 252) > 40
+  R 5 ma50 > ma200
+  R 6 ma200 > prev(ma200, 20)
+  R 7 pct_rank(atr_pct, 250) < 50
+  C 200-day average up 3.5% in 20 sessions | ma200 > 1.035 * prev(ma200, 20)
+  C 20% or more above the 200-day average | close > 1.2 * ma200
+  C Up more than 30% over 120 sessions | roc(close, 120) > 30
+  C Signal bar larger than 1.4 ATR | range_norm(14) > 1.4
+  C Volume above 1.3x average | rvol(20) > 1.3
+## foreign-accumulation 1d  
+  R 0 regime("idx") > 0
+  R 1 acc
+  R 2 not prev(acc, 1)
+  R 3 breadth(50) > 0.4
+  C Foreign net buy is 5% or more of 20-session traded value | f_share >= 0.05
+  C Foreign net buying on 12 or more of 20 sessions | f_days >= 12
+  C Market breadth above 40% | breadth(50) > 0.4
+## intraday-abcd-reversal-v3 1h  
+  R 0 hour('Asia/Jakarta') >= 10
+  R 1 abcd('bull', 3)
+  R 2 close > open
+  R 3 hatr_pct >= 1.0
+  R 4 breadth(50) > 0.5
+  R 5 breadth(20) < 0.65
+  R 6 pct_rank(atr(14) / close * 100, 350) < 75
+  R 7 sma(volume, 7) / sma(volume, 140) < 2
+  C Up more than 7.5% over 35 bars | roc(close, 35) > 7.5
+  C 6% or more above the 70-bar EMA | close > 1.06 * ema(close, 70)
+  C 11% or more above the 350-bar EMA | close > 1.11 * ema(close, 350)
+  C 70-bar EMA up 2% in 35 bars | ema(close, 70) > 1.02 * prev(ema(close, 70), 35)
+  C Clean trend (efficiency above 0.25) | efficiency(close, 35) > 0.25
+  C Trades more than Rp 12 bn a day | sma(close * volume, 140) * 7 > 12000000000
+## intraday-gap-down-reversal-v3 1h  
+  R 0 hour('Asia/Jakarta') == 10
+  R 1 gap_pct <= -1.5
+  R 2 close > day_open
+  R 3 close > ma120
+  R 4 breadth(50) > 0.4
+  C Up more than 7.5% over 35 bars | roc(close, 35) > 7.5
+  C 6% or more above the 70-bar EMA | close > 1.06 * ema70
+  C 11% or more above the 350-bar EMA | close > 1.11 * ema350
+  C 70-bar EMA up 2% in 35 bars | ema70 > 1.02 * prev(ema70, 35)
+  C Clean trend (efficiency above 0.25) | efficiency(close, 35) > 0.25
+  C Trades more than Rp 12 bn a day | sma(close * volume, 140) * 7 > 12000000000
+## intraday-opening-range-break-v3 1h  
+  R 0 hour('Asia/Jakarta') >= 10
+  R 1 hour('Asia/Jakarta') <= 11
+  R 2 close > or_high
+  R 3 close > ema35
+  R 4 rvol(20) > 1.2
+  R 5 breadth(50) > 0.5
+  R 6 breadth(20) < 0.65
+  R 7 pct_rank(atr(14) / close * 100, 350) < 75
+  R 8 sma(volume, 7) / sma(volume, 140) < 2
+  C Up more than 7.5% over 35 bars | roc(close, 35) > 7.5
+  C 6% or more above the 70-bar EMA | close > 1.06 * ema(close, 70)
+  C 11% or more above the 350-bar EMA | close > 1.11 * ema(close, 350)
+  C 70-bar EMA up 2% in 35 bars | ema(close, 70) > 1.02 * prev(ema(close, 70), 35)
+  C Clean trend (efficiency above 0.25) | efficiency(close, 35) > 0.25
+  C Trades more than Rp 12 bn a day | sma(close * volume, 140) * 7 > 12000000000
+## intraday-prior-day-high-break-v3 1h  
+  R 0 crosses_above(close, y_high)
+  R 1 hour('Asia/Jakarta') >= 10
+  R 2 adx(14) > 20
+  R 3 efficiency(close, 12) > 0.35
+  R 4 breadth(50) > 0.5
+  R 5 breadth(20) < 0.65
+  R 6 pct_rank(atr(14) / close * 100, 350) < 75
+  R 7 sma(volume, 7) / sma(volume, 140) < 2
+  C Up more than 7.5% over 35 bars | roc(close, 35) > 7.5
+  C 6% or more above the 70-bar EMA | close > 1.06 * ema(close, 70)
+  C 11% or more above the 350-bar EMA | close > 1.11 * ema(close, 350)
+  C 70-bar EMA up 2% in 35 bars | ema(close, 70) > 1.02 * prev(ema(close, 70), 35)
+  C Clean trend (efficiency above 0.25) | efficiency(close, 35) > 0.25
+  C Trades more than Rp 12 bn a day | sma(close * volume, 140) * 7 > 12000000000
+## intraday-rsi2-snapback-v3 1h  
+  R 0 close > ma200
+  R 1 rsi2 < 8
+  R 2 hour('Asia/Jakarta') >= 10
+  R 3 breadth(50) > 0.5
+  R 4 breadth(20) < 0.65
+  R 5 pct_rank(atr(14) / close * 100, 350) < 75
+  R 6 sma(volume, 7) / sma(volume, 140) < 2
+  C Up more than 7.5% over 35 bars | roc(close, 35) > 7.5
+  C 6% or more above the 70-bar EMA | close > 1.06 * ema(close, 70)
+  C 11% or more above the 350-bar EMA | close > 1.11 * ema(close, 350)
+  C 70-bar EMA up 2% in 35 bars | ema(close, 70) > 1.02 * prev(ema(close, 70), 35)
+  C Clean trend (efficiency above 0.25) | efficiency(close, 35) > 0.25
+  C Trades more than Rp 12 bn a day | sma(close * volume, 140) * 7 > 12000000000
+## intraday-squeeze-release-v3 1h  
+  R 0 prev(sq, 1) > 0
+  R 1 sq < 1
+  R 2 close > bb_up
+  R 3 macd_hist(close) > 0
+  R 4 breadth(50) > 0.5
+  R 5 breadth(20) < 0.65
+  R 6 pct_rank(atr(14) / close * 100, 350) < 75
+  R 7 sma(volume, 7) / sma(volume, 140) < 2
+  C Up more than 7.5% over 35 bars | roc(close, 35) > 7.5
+  C 6% or more above the 70-bar EMA | close > 1.06 * ema(close, 70)
+  C 11% or more above the 350-bar EMA | close > 1.11 * ema(close, 350)
+  C 70-bar EMA up 2% in 35 bars | ema(close, 70) > 1.02 * prev(ema(close, 70), 35)
+  C Clean trend (efficiency above 0.25) | efficiency(close, 35) > 0.25
+  C Trades more than Rp 12 bn a day | sma(close * volume, 140) * 7 > 12000000000
+## intraday-sweep-reclaim-v3 1h  
+  R 0 low < y_low
+  R 1 close > y_low
+  R 2 close > ma120
+  R 3 breadth(50) > 0.5
+  R 4 breadth(20) < 0.65
+  R 5 pct_rank(atr(14) / close * 100, 350) < 75
+  R 6 sma(volume, 7) / sma(volume, 140) < 2
+  C Up more than 7.5% over 35 bars | roc(close, 35) > 7.5
+  C 6% or more above the 70-bar EMA | close > 1.06 * ema(close, 70)
+  C 11% or more above the 350-bar EMA | close > 1.11 * ema(close, 350)
+  C 70-bar EMA up 2% in 35 bars | ema(close, 70) > 1.02 * prev(ema(close, 70), 35)
+  C Clean trend (efficiency above 0.25) | efficiency(close, 35) > 0.25
+  C Trades more than Rp 12 bn a day | sma(close * volume, 140) * 7 > 12000000000
+## intraday-vwap-reclaim-v3 1h  
+  R 0 hour('Asia/Jakarta') >= 10
+  R 1 prev(close, 1) < prev(vw, 1)
+  R 2 close > vw
+  R 3 close > ema70
+  R 4 hatr_pct >= 1.0
+  R 5 breadth(50) > 0.5
+  R 6 breadth(20) < 0.65
+  R 7 pct_rank(atr(14) / close * 100, 350) < 75
+  R 8 sma(volume, 7) / sma(volume, 140) < 2
+  C Up more than 7.5% over 35 bars | roc(close, 35) > 7.5
+  C 6% or more above the 70-bar EMA | close > 1.06 * ema(close, 70)
+  C 11% or more above the 350-bar EMA | close > 1.11 * ema(close, 350)
+  C 70-bar EMA up 2% in 35 bars | ema(close, 70) > 1.02 * prev(ema(close, 70), 35)
+  C Clean trend (efficiency above 0.25) | efficiency(close, 35) > 0.25
+  C Trades more than Rp 12 bn a day | sma(close * volume, 140) * 7 > 12000000000
+## near-high-squeeze-release-momentum 1d  
+  R 0 regime("idx") > 0
+  R 1 released
+  R 2 close >= 0.9 * hi250
+  R 3 breadth(50) > 0.5
+  R 4 close > ma50
+  R 5 roc(close, 252) > 25
+  C 50-day above 200-day | ma50 > ma200
+  C Volume 1.5x average | rvol(20) > 1.5
+  C Close above the 20-day high | close > prev(highest(close, 20), 1)
+  C Volatility not in top third | pct_rank(atr_pct, 250) < 67
+## recovery-leaders 1d  
+  R 0 regime("idx") >= 0
+  R 1 lowest(regime("idx"), 40) < 0
+  R 2 close > year_high
+  R 3 close > ma50
+## turtle-breakout-sweep 1d  
+  R 0 regime("idx") > 0
+  R 1 turtle
+  R 2 breadth(50) > 0.5
+  R 3 close > ma200
+  C Swing low swept and reclaimed in the last 40 sessions | swept
+  C 12-month gain over 25% | roc(close, 252) > 25
+  C Volume 1.5x average | rvol(20) > 1.5
+  C 50-day above 200-day | ma50 > ma200
+  C Volatility not in top third | pct_rank(atr_pct, 250) < 67

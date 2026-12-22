@@ -1,0 +1,22 @@
+{
+ "family": "F1",
+ "name": "V01",
+ "interval": 30,
+ "trail": "vwap",
+ "every_min_trail": false,
+ "entry": "mkt",
+ "A": 0,
+ "L": 1440,
+ "look": 14,
+ "target_r": 0.0,
+ "cost_gate": 0.0,
+ "sides": [
+  1,
+  -1
+ ],
+ "regimes": null,
+ "fast_ok": null,
+ "be": false,
+ "no_entry_last": 60,
+ "slip": 0.0002
+}

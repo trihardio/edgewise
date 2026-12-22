@@ -1,0 +1,14 @@
+{
+ "function": "im2.run (== w1_nq/im_rule.run)",
+ "skip_dates": "cme_expiry_weeks() when roll_weeks",
+ "NQ": {
+  "session_open": "09:30",
+  "cost_side": 0.3625,
+  "roll_weeks": true
+ },
+ "ES": {
+  "session_open": "09:30",
+  "cost_side": 0.295,
+  "roll_weeks": true
+ }
+}

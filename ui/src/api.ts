@@ -685,6 +685,8 @@ export interface PaperPosition {
   init?: { stop: number; target: number | null }
   /** set once Close is pressed: the exit fills at the next bar's open */
   closing: number | null; last: number | null; upnl: number | null; r: number | null
+  /** Rassam's own trade (chart/paperbook.ts joinBooks): closes and reverses at once */
+  hand?: boolean
   /** D-108: leverage, the margin it ties up and the liquidation price (null at 1×); missing on older positions */
   leverage?: number; margin?: number; liquidation?: number | null
   setup?: PaperSetup | null
@@ -705,9 +707,11 @@ export interface PaperBook {
 export interface PaperOrderIn {
   symbol: string; side: Side; type: PaperOrderType; price: number | null; stop: number; target: number
   leverage?: number | null // crypto, forex, commodities; null = the highest whose liquidation sits past the stop
+  at?: number | null // market orders: the price on screen, filled at once; null = the server's last price
 }
 export interface PaperCheck { id: string; label: string; pass: boolean; value: unknown; limit: unknown }
-export interface PaperPlaced { ok: boolean; order: PaperOrder | null; checks: PaperCheck[] }
+/** `position`: a market order of Rassam's own, already filled. `order`: one that waits. */
+export interface PaperPlaced { ok: boolean; order?: PaperOrder | null; position?: PaperPosition | null; checks: PaperCheck[] }
 /** POST /api/paper/setups: the Screener's Paper buttons. Every price comes from the saved scan on the server. */
 export interface SetupKey { symbol: string; spec: string; side: Side; order?: 'market' | 'limit' }
 /** `type`: the order it became. `stop`: the strategy enters on a buy stop, waiting at `price` (D-165). */
@@ -1491,6 +1495,7 @@ export const api = {
   // reads took 2.9 s warm and 6.2 s cold (27 s before ccxt_client loaded each venue once, 2026-12-04); a read that never
   // answered kept the panel, the chart's paper lines and the Screener's Paper buttons empty, as they share one request
   paper: () => request<PaperBook>('/api/paper', { signal: AbortSignal.timeout(60_000) }),
+  paperHand: () => request<PaperBook>('/api/paper/hand', { signal: AbortSignal.timeout(60_000) }),
   paperSetups: (items: SetupKey[], job_id: string | null) => post<{ results: PaperSetupResult[] }>('/api/paper/setups', { items, job_id }),
   forwardBriefs: () => request<ForwardList>('/api/forward/briefs'),
   forwardBrief: (period: ForwardPeriod, key: string, refresh = false) =>
@@ -1505,8 +1510,9 @@ export const api = {
   /** Builds a live (provisional) brief now: up to a minute. */
   cryptoBriefBuild: () => post<CryptoBriefAnswer>('/api/crypto-brief', {}),
   paperCancel: (id: string) => request<{ ok: boolean }>(`/api/paper/orders/${encodeURIComponent(id)}`, { method: 'DELETE' }),
-  paperClose: (id: string) => post<{ ok: boolean }>(`/api/paper/positions/${encodeURIComponent(id)}/close`, {}),
-  paperReverse: (id: string) => post<PaperPlaced>(`/api/paper/positions/${encodeURIComponent(id)}/reverse`, {}),
+  /** `at`: the price on screen, used for Rassam's own positions (a bot's closes at the next bar's open) */
+  paperClose: (id: string, at: number | null = null) => post<{ ok: boolean }>(`/api/paper/positions/${encodeURIComponent(id)}/close`, { at }),
+  paperReverse: (id: string, at: number | null = null) => post<PaperPlaced>(`/api/paper/positions/${encodeURIComponent(id)}/reverse`, { at }),
   paperAmend: (id: string, body: { stop?: number; target?: number }) =>
     request<{ ok: boolean }>(`/api/paper/positions/${encodeURIComponent(id)}`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }),
   bots: () => request<{ bots: Bot[] }>('/api/bots'),
@@ -1591,6 +1597,7 @@ export function fetchCached<T>(key: string, fn: () => Promise<T>): Promise<T> {
 
 /** Puts an answer we already hold (a PUT or POST result) in the cache, so the screen shows it without another GET. */
 export function setCached<T>(key: string, value: T) { cache.set(key, value) }
+export const getCached = <T>(key: string) => cache.get(key) as T | undefined
 
 export function invalidate(prefix: string) {
   for (const k of cache.keys()) if (k.startsWith(prefix)) cache.delete(k)

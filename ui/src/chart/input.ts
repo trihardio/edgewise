@@ -5,8 +5,8 @@ import type { IChartApi, ISeriesApi, SeriesType } from 'lightweight-charts'
 import type { Candle } from '../api'
 import { marketOf, priceDecimals } from '../lib/format'
 import { getState, setPlan } from '../lib/store'
-import { addDrawing, adoptCopy, adoptPosition, afterDrawing, draw, drawingsOf, magnetNow, findDrawing, openEditor, POSITION, RANGE_SEL, selectedRange, setBox, TRENDS, updateDrawing, type Anchor, type Box, type Drawing, type ShapeTool, type Tool } from './drawings'
-import { atr14, barStep, boxTime, dragBox, dragRange, logicalOfTime, placeBox, roundTo, timeOfLogical } from './geometry'
+import { addDrawing, adoptCopy, adoptPosition, afterDrawing, cancel, draw, drawingsOf, magnetNow, findDrawing, openEditor, POSITION, RANGE_SEL, selectedRange, setBox, TRENDS, updateDrawing, type Anchor, type Box, type Drawing, type ShapeTool, type Tool } from './drawings'
+import { atr14, barStep, boxTime, dragBox, dragRange, freePrice, logicalOfTime, planDecimals, placeBox, roundTo, timeOfLogical } from './geometry'
 import { addRange, prefs, profileShown, rangeKey, setDfp, setRanges, type CandleRange } from './prefs'
 import { isImageSrc, isNote } from './drawstyle'
 import { FREEHAND, isShapeTool, OPEN, SHAPE_POINTS } from './shapes'
@@ -81,8 +81,9 @@ export function attachInput(env: InputEnv): () => void {
   const media = (e: MouseEvent): Pt => { const r = el.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top } }
   const inPane = (p: Pt) => { const s = chart.paneSize(); return p.x >= 0 && p.y >= 0 && p.x <= s.width && p.y <= s.height }
   const priceAt = (y: number) => env.series()?.coordinateToPrice(y) ?? null
-  const roundPrice = (v: number) => roundTo(v, priceDecimals(env.symbol(), v))
-  const fmt = (v: number) => String(roundPrice(v))
+  // the long/short box becomes an order, so its prices stay real ones: whole rupiah on IDX, fine steps elsewhere
+  const planDec = (v: number) => { const sym = env.symbol(), shown = priceDecimals(sym, v); return marketOf(sym) === 'idx' ? shown : planDecimals(v, shown) }
+  const fmt = (v: number) => { const s = String(roundTo(v, planDec(v))); return s.includes('e') ? v.toFixed(planDec(v)) : s } // never 1e-7
 
   /** Pointer -> time and price. Magnet (TradingView's): snap to the bar under the pointer and its nearest open, high, low
    * or close (a wick end or a body edge). Strong always snaps; weak only when that price is within WEAK_PX of the pointer. */
@@ -98,7 +99,7 @@ export function attachInput(env: InputEnv): () => void {
       const y = env.series()?.priceToCoordinate(near)
       if (magnet === 'strong' || (y !== null && y !== undefined && Math.abs(y - pt.y) <= WEAK_PX)) { lg = i; price = near }
     }
-    return { t: timeOfLogical(c, lg), p: roundPrice(price) }
+    return { t: timeOfLogical(c, lg), p: freePrice(price) }
   }
 
   const snapFor = (tool: Tool) => (tool === 'range' ? 'off' : magnetNow()) // the range picks whole candles; prices don't matter
@@ -106,7 +107,7 @@ export function attachInput(env: InputEnv): () => void {
   /** Long or short: write entry, stop and target into the plan draft. The stop is 1 ATR(14) away, the target 2R. */
   function placePosition(side: 'long' | 'short', a: Anchor) {
     const sym = env.symbol()
-    const dec = priceDecimals(sym, a.p)
+    const dec = planDec(a.p)
     let risk = atr14(env.candles()) ?? a.p * 0.01
     if (side === 'long' && a.p - risk <= 0) risk = a.p * 0.01 // never a stop at or below zero
     risk = Math.max(risk, 10 ** -dec) // and never rounded onto the entry
@@ -160,16 +161,16 @@ export function attachInput(env: InputEnv): () => void {
     const snapped = anchorAt(pt, magnet)
     const target = drawingsOf(draw.get(), sym).find((x) => x.id === id)
     if (target?.kind === 'shape') { // a shape made with the drawing tools: drag a handle to move one point, the line to move all
-      if (part === 'body' && gs.orig.pts) updateDrawing(sym, id, { pts: gs.orig.pts.map((a) => ({ t: timeOfLogical(c, logicalOfTime(c, a.t, step) + dl, step), p: roundPrice(a.p + dp) })) })
+      if (part === 'body' && gs.orig.pts) updateDrawing(sym, id, { pts: gs.orig.pts.map((a) => ({ t: timeOfLogical(c, logicalOfTime(c, a.t, step) + dl, step), p: freePrice(a.p + dp) })) })
       // a channel's third handle sits under its second point (shapes.ts handlePoints), so it moves up and down only
       else if (part.startsWith('p') && snapped) { const k = Number(part.slice(1)), at = lock(snapped, gs.orig.pts?.[k])!, to = target.shape === 'channel' && k === 2 ? { ...at, t: target.pts[1].t } : at; updateDrawing(sym, id, { pts: target.pts.map((a, j) => (j === k ? to : a)) }) }
       return
     }
     if (part === 'a' || part === 'b') { if (snapped) updateDrawing(sym, id, { [part]: lock(snapped, gs.orig[part]) }) }
     else if (part === 'line' && gs.orig.a && gs.orig.b) {
-      const mv = (a: Anchor): Anchor => ({ t: timeOfLogical(c, logicalOfTime(c, a.t, step) + dl, step), p: roundPrice(a.p + dp) })
+      const mv = (a: Anchor): Anchor => ({ t: timeOfLogical(c, logicalOfTime(c, a.t, step) + dl, step), p: freePrice(a.p + dp) })
       updateDrawing(sym, id, { a: mv(gs.orig.a), b: mv(gs.orig.b) })
-    } else if (part === 'hline') { if (!shift) updateDrawing(sym, id, { p: roundPrice(p) }) } // a price line has no time to move
+    } else if (part === 'hline') { if (!shift) updateDrawing(sym, id, { p: freePrice(p) }) } // a price line has no time to move
     else if (id === POSITION && gs.orig.plan && gs.orig.box) {
       const move = (edge: 'right' | 'entry' | 'body') => setBox(sym, dragBox(c, marketOf(sym), gs.orig.box!, edge, dl))
       const price = shift ? -1 : snapped?.p ?? p // locked: the stop and target handles stay put (they only move price)
@@ -279,11 +280,16 @@ export function attachInput(env: InputEnv): () => void {
     }
   }
 
-  const onUp = (e: MouseEvent) => {
-    const gs = g
+  const end = () => {
     g = null
     window.removeEventListener('mousemove', onMove)
     window.removeEventListener('mouseup', onUp)
+  }
+
+  const onUp = (e: MouseEvent) => {
+    if (e.button !== 0) return // a right-click mid-gesture is onMenu's
+    const gs = g
+    end()
     shift = e.shiftKey
     if (!gs || gs.kind === 'drag') return
     const s = draw.get()
@@ -337,6 +343,14 @@ export function attachInput(env: InputEnv): () => void {
     begin(gs)
   }
 
+  // a right-click (or ⌃-click) drops an unfinished drawing and puts the tool down, like TradingView and Esc
+  const onMenu = (e: MouseEvent) => {
+    if (draw.get().tool === 'cursor') return
+    e.preventDefault()
+    if (g?.kind === 'tool') end()
+    cancel()
+  }
+
   const onClick = (e: MouseEvent) => {
     const pt = media(e), from = pressed
     pressed = null
@@ -380,6 +394,7 @@ export function attachInput(env: InputEnv): () => void {
   el.addEventListener('mousemove', onMeta)
   el.addEventListener('mousedown', onDown, true)
   el.addEventListener('click', onClick)
+  el.addEventListener('contextmenu', onMenu)
   el.addEventListener('mousemove', onHover)
   el.addEventListener('mouseleave', onLeave)
   el.addEventListener('dblclick', onDouble)
@@ -391,6 +406,7 @@ export function attachInput(env: InputEnv): () => void {
     el.removeEventListener('mousemove', onMeta)
     el.removeEventListener('mousedown', onDown, true)
     el.removeEventListener('click', onClick)
+    el.removeEventListener('contextmenu', onMenu)
     el.removeEventListener('mousemove', onHover)
     el.removeEventListener('mouseleave', onLeave)
     window.removeEventListener('mousemove', onMove)

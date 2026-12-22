@@ -1,0 +1,6 @@
+real 1.88 | shuffled identities: mean -0.52, 95th pct 0.90, max 2.39
+slice q=0.1                        sr 1.89 yr  45.4% dd 29.9% months+ 72%  2020:+41 2021:+74 2022:+4 2023:+32
+slice q=0.2                        sr 1.88 yr  32.7% dd 14.0% months+ 68%  2020:+27 2021:+59 2022:+14 2023:+8
+slice q=0.3                        sr 1.86 yr  27.2% dd  8.6% months+ 65%  2020:+25 2021:+52 2022:+14 2023:-0
+slice q=0.5                        sr 1.69 yr  17.8% dd  7.3% months+ 62%  2020:+16 2021:+38 2022:+9 2023:-4
+equal weight                       sr 1.91 yr  36.1% dd 18.0% months+ 70%  2020:+27 2021:+64 2022:+6 2023:+23

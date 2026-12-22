@@ -124,21 +124,17 @@ export const ago = (t: number, now: number) => {
 /** A timeframe the way TradingView's interval row writes it: 1d is D, 1w is W, intraday as is. */
 export const tfLabel = (tf: string) => (tf === '1d' ? 'D' : tf === '1w' ? 'W' : tf)
 
-/** What a Paper press on the Screener placed, in words. The server says which order each setup became: a strategy
- *  that enters on a buy stop waits at its price, every other one is bought at market. `limit`: a limit-plan press. */
-export function placedNote(done: { symbol: string; side: 'long' | 'short'; type?: 'market' | 'limit' | 'stop' }[], limit: boolean): string {
+/** What a Paper press on the Screener did, in words: opened at the last price, or with `limit` (a limit-plan press) placed. */
+export function placedNote(done: { symbol: string; side: 'long' | 'short'; price?: number | null }[], limit: boolean): string {
   const names = (rs: { symbol: string }[]) => rs.map((r) => tickerOf(r.symbol)).join(', ')
   if (limit) return done.length ? `Paper limit order placed for ${names(done)}: it fills if the price reaches the limit before the order runs out.` : ''
-  const stops = done.filter((r) => r.type === 'stop'), rest = done.filter((r) => r.type !== 'stop')
-  return [
-    stops.length ? `Paper ${stops[0].side === 'long' ? 'buy' : 'sell'} ${stops.length === 1 ? 'stop' : 'stops'} placed for ${names(stops)}: ${stops.length === 1 ? 'it fills' : 'they fill'} only if the price trades through the order before it runs out.` : '',
-    rest.length ? `Paper ${rest.length === 1 ? 'order' : 'orders'} placed for ${names(rest)}: ${rest.length === 1 ? 'it fills' : 'they fill'} at the next 1-minute open.` : '',
-  ].filter(Boolean).join(' ')
+  return done.length ? `Opened ${done.map((r) => `${tickerOf(r.symbol)} ${r.side}${r.price ? ` at ${fmtPrice(r.symbol, r.price)}` : ''}`).join(', ')}.` : ''
 }
 
 /** A failed risk check as the paper broker shows it: the rule and the number that broke it (portfolio/risk.py and
  *  screener/hunt.py send `value` and `limit`). Leverage is a multiple, the bucket-count rule a count, the rest % of equity. */
 export function refusalText(c: { id: string; label: string; value: unknown; limit: unknown }): string {
+  if (c.id === 'duplicate' && typeof c.value === 'string') return `Already open: ${c.value}. One position or order per coin (D-125): close, reverse or cancel it first`
   if (c.id === 'liquidation' && typeof c.value === 'number') return `${c.label}: liquidation at ${c.value.toPrecision(4)}, stop at ${c.limit}`
   if (typeof c.value !== 'number' || c.limit === null || c.limit === undefined) return c.label
   const unit = c.id === 'cluster' ? '' : c.id.endsWith('_leverage') && c.id !== 'no_leverage' ? '×' : '%'

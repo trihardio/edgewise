@@ -423,8 +423,10 @@ def risk_check(c: dict[str, Any], side: str, plan: dict[str, Any], equity: float
         lev_cap = pos.get(f"max_leverage_{m}", 1)
         add(f"{m}_leverage", f"{m.capitalize()} exposure within max leverage", exposure / equity <= float(lev_cap) + 1e-9,
             round(exposure / equity, 2), lev_cap)
-    add("duplicate", "No open paper position or order on the same coin or symbol",
-        all(asset(p["symbol"]) != asset(c["symbol"]) for p in peers))
+    clash = next((p for p in peers if asset(p["symbol"]) == asset(c["symbol"])), None)
+    # value names what blocks it (2026-12-19: "can't paper sell BTC" was an open BTC short the refusal did not name)
+    add("duplicate", "No open paper position or order on the same coin or symbol", clash is None,
+        clash and " ".join(str(x) for x in (clash["symbol"], clash.get("side"), clash.get("kind")) if x))
     if not portfolio:
         return _risk_out(checks, sized, x, liq)
     open_risk = sum(p["plan"].get("loss_at_stop", 0) for p in peers) + sized["loss_at_stop"]

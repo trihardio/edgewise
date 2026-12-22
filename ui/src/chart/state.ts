@@ -46,6 +46,8 @@ export interface ChartHandle {
   snapshot(): Promise<void>
   goToDate(day: string): string | null // YYYY-MM-DD in the display timezone; returns a problem or null
   bounds(): { first: number; last: number } | null
+  /** the symbol on the chart, its live price and 14-bar ATR; null while its bars load */
+  live(): { symbol: string; price: number; atr: number | null } | null
 }
 export const chartHandle: { current: ChartHandle | null } = { current: null }
 

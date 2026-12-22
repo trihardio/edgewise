@@ -188,12 +188,12 @@ function Intervals({ tfs, tf }: { tfs: string[]; tf: string }) {
 }
 
 function UndoRedo() {
-  draw.use((s) => s.drawings); draw.use((s) => s.boxes); useStore((s) => s.plans) // the stacks move with drawings and the position
+  draw.use((s) => s.drawings); draw.use((s) => s.boxes); useStore((s) => s.plans); useStore((s) => s.symbol) // the stacks move with drawings, the position and the symbol
   const canUndo = undoAt() > 0, canRedo = redoAt() > 0
   return (
     <>
-      <button type="button" className="tb-btn tb-icon" disabled={!canUndo} onClick={() => undo()} aria-label="Undo drawing change" title="Undo drawing change (⌘Z)"><Undo2 size={18} strokeWidth={1.6} /></button>
-      <button type="button" className="tb-btn tb-icon" disabled={!canRedo} onClick={() => redo()} aria-label="Redo drawing change" title="Redo drawing change (⌘⇧Z)"><Redo2 size={18} strokeWidth={1.6} /></button>
+      <button type="button" className="tb-btn tb-icon" disabled={!canUndo} onClick={() => undo()} aria-label="Undo" title="Undo the last drawing or symbol change (⌘Z)"><Undo2 size={18} strokeWidth={1.6} /></button>
+      <button type="button" className="tb-btn tb-icon" disabled={!canRedo} onClick={() => redo()} aria-label="Redo" title="Redo (⌘⇧Z)"><Redo2 size={18} strokeWidth={1.6} /></button>
     </>
   )
 }

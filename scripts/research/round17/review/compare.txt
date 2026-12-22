@@ -1,0 +1,10 @@
+original, rerun                                IS  1.88  +32.7% | OOS  1.67  +29.2% dd -11.3%
+mine, netted                                   IS  1.91  +33.3% | OOS  1.75  +30.4% dd -10.3%
+bybit columns 174 weight ever in them 0.0
+bybit coins taking a top-80 slot, mean/day: IS 0.08 OOS 0.32
+original weights on my P&L                     IS  1.89  +33.0% | OOS  1.67  +29.2% dd -11.3%
+daily corr 0.9944 mean abs weight gap per day 0.108
+largest daily gaps [('2022-02-28', 0.0092), ('2024-03-02', 0.0062), ('2025-11-07', -0.0058), ('2025-12-31', 0.0058), ('2025-10-25', 0.0057), ('2022-06-07', 0.0051)]
+days with weight in a data hole 5 max weight 0.364 holes in OOS 0
+original, Bybit-only coins out of the ranking  IS  1.87  +32.6% | OOS  1.67  +29.3% dd -11.1%
+shuffled, ensemble (n=12): IS mean/max -0.53 0.75 OOS -0.27 0.72 names held IS 5.0 real 71.0

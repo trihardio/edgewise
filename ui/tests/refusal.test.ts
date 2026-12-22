@@ -21,3 +21,8 @@ test('margin checks (D-108): leverage as a multiple, margin as %, liquidation ag
   assert.equal(refusalText(c('margin_used', 'Margin in use within equity', 104.5, 100)), 'Margin in use within equity: would be 104.5%, limit 100%')
   assert.equal(refusalText(c('liquidation', 'Stop triggers before liquidation', 0.095771, 0.0916)), 'Stop triggers before liquidation: liquidation at 0.09577, stop at 0.0916')
 })
+
+test('a same-coin refusal names the position that blocks it (2026-12-19: an open BTC short blocked "Paper sell")', () => {
+  assert.equal(refusalText(c('duplicate', 'No open paper position or order on the same coin or symbol', 'BINANCE:BTCUSDT.P short position')),
+    'Already open: BINANCE:BTCUSDT.P short position. One position or order per coin (D-125): close, reverse or cancel it first')
+})

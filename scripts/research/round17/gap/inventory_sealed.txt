@@ -1,0 +1,13 @@
+rule                               green days 66.2% weeks 84% | +5.6%/yr dd 0.51% worst day -0.32% best +0.35% | trades 233/yr win 66.4% (needs 23%) net +0.93% median +0.55% hold 47d worst dip -3.0% | open short loss max 10% of account
+2x cost                            green days 59.0% weeks 60% | +1.4%/yr dd 2.45% worst day -0.93% best +0.23% | trades 233/yr win 45.6% (needs 36%) net +0.23% median -0.15% hold 47d worst dip -3.0% | open short loss max 10% of account
+crash fill as on minute bars       green days 66.4% weeks 86% | +6.2%/yr dd 0.27% worst day -0.23% best +0.42% | trades 233/yr win 68.1% (needs 22%) net +1.03% median +0.67% hold 47d worst dip -3.0% | open short loss max 10% of account
+no crash exit (control)            green days 66.1% weeks 81% | +4.9%/yr dd 0.34% worst day -0.31% best +0.55% | trades 186/yr win 65.5% (needs 23%) net +1.04% median +0.56% hold 59d worst dip -9.5% | open short loss max 6% of account
+crash fill: worst price of minute  green days 62.1% weeks 65% | -2.0%/yr dd 7.34% worst day -5.70% best +0.25% | trades 233/yr win 48.5% (needs 58%) net -0.34% median -0.07% hold 47d worst dip -21.5% | open short loss max 10% of account
+crash fill: 6 minutes late         green days 64.8% weeks 78% | +4.4%/yr dd 1.22% worst day -1.03% best +0.25% | trades 233/yr win 60.3% (needs 27%) net +0.73% median +0.32% hold 47d worst dip -9.7% | open short loss max 10% of account
+memecoins left out                 green days 65.3% weeks 85% | +5.3%/yr dd 0.45% worst day -0.23% best +0.34% | trades 232/yr win 66.9% (needs 26%) net +0.89% median +0.51% hold 47d worst dip -3.0% | open short loss max 9% of account
+maker on the perp leg              green days 70.3% weeks 94% | +7.2%/yr dd 0.22% worst day -0.13% best +0.40% | trades 233/yr win 75.1% (needs 18%) net +1.19% median +0.81% hold 47d worst dip -3.0% | open short loss max 10% of account
+  2024: +11.2%  green days 77%  worst day -0.17%  pairs 30  trades opened 270, win 78%, net +1.60%
+  2025: +2.1%  green days 60%  worst day -0.32%  pairs 30  trades opened 225, win 58%, net +0.43%
+  2026: +3.2%  green days 62%  worst day -0.23%  pairs 30  trades opened 183, win 60%, net +0.57%
+  without the best 10 days: +4.8%/yr; the 10 best days hold 14% of the gain; months green 94% of 35
+  crash exits 139, mean gap sold -2.58%, net +1.93%, win 97% | other closes 539, net +0.68%, win 58% | funding share of gross 81%

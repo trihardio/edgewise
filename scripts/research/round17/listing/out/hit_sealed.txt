@@ -1,0 +1,15 @@
+H75 all                n 452 win 65.3% (needs 57.2%) mean +0.142R total +64.0R PF 1.41 5th pct +0.063R
+H75 all, 2x cost       n 454 win 65.2% (needs 58.9%) mean +0.111R total +50.2R PF 1.31
+H75 Binance            n 257 win 65.0% (needs 56.6%) mean +0.145R total +37.2R PF 1.42 5th pct +0.041R
+H75 Binance, 2x        n 259 win 64.9% (needs 58.7%) mean +0.106R total +27.5R PF 1.30
+   Binance by year: 2024: win 58% +0.08R (n48)  2025: win 67% +0.16R (n165)  2026: win 66% +0.16R (n44)
+H50 all                n 501 win 70.9% (needs 65.1%) mean +0.087R total +43.5R PF 1.30 5th pct +0.030R
+H50 all, 2x cost       n 505 win 70.3% (needs 66.5%) mean +0.057R total +28.9R PF 1.19
+H50 Binance            n 288 win 70.8% (needs 64.7%) mean +0.091R total +26.4R PF 1.33 5th pct +0.015R
+H50 Binance, 2x        n 290 win 70.7% (needs 66.4%) mean +0.063R total +18.3R PF 1.22
+   Binance by year: 2024: win 67% +0.04R (n58)  2025: win 71% +0.09R (n182)  2026: win 75% +0.16R (n48)
+live all               n 426 win 61.7% (needs 51.5%) mean +0.197R total +84.0R PF 1.52 5th pct +0.113R
+live all, 2x cost      n 426 win 61.0% (needs 52.7%) mean +0.163R total +69.3R PF 1.41
+live Binance           n 241 win 60.6% (needs 51.2%) mean +0.178R total +42.9R PF 1.46 5th pct +0.064R
+live Binance, 2x       n 241 win 60.6% (needs 52.6%) mean +0.152R total +36.6R PF 1.39
+   Binance by year: 2024: win 57% +0.16R (n47)  2025: win 61% +0.18R (n152)  2026: win 62% +0.18R (n42)

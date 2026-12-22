@@ -361,7 +361,16 @@ def forecast(now: float) -> dict[str, Any]:
 
 
 # ── the live record ─────────────────────────────────────────────────────────────────────────────────────────────
-LOG_COLS = ["as_of", "side", "h", "p_up", "lo", "hi", "y"]  # lo, hi and y are log moves from the close at `as_of`
+LOG_COLS = ["as_of", "side", "h", "p_up", "lo", "hi", "y", "made_at"]  # lo, hi and y are log moves from the close at `as_of`
+
+
+def _now() -> float:
+    return pd.Timestamp.now(tz="UTC").timestamp()
+
+
+def in_time(log: pd.DataFrame) -> pd.DataFrame:
+    """The next-hour rows made before their hour closed. A row from before `made_at` was logged is kept: its time is unknown."""
+    return log[~(log["made_at"] >= log["as_of"] + 3600)] if "made_at" in log else log
 
 
 def _log(end: pd.Timestamp, sides: dict[str, Any], ret: dict[str, pd.Series]) -> dict[str, Any]:
@@ -371,7 +380,7 @@ def _log(end: pd.Timestamp, sides: dict[str, Any], ret: dict[str, pd.Series]) ->
         log = pd.read_csv(LOG)
     except (OSError, pd.errors.EmptyDataError):
         log = pd.DataFrame(columns=LOG_COLS)
-    new = pd.DataFrame([[int(end.timestamp()), side, r["h"], r["p_up"], *np.log1p(np.array(r["close"]) / 100), np.nan]
+    new = pd.DataFrame([[int(end.timestamp()), side, r["h"], r["p_up"], *np.log1p(np.array(r["close"]) / 100), np.nan, _now()]
                         for side, s in sides.items() for r in s["hours"]], columns=LOG_COLS)
     log = new if log.empty else pd.concat([log, new], ignore_index=True)
     log = log.drop_duplicates(["as_of", "side", "h"], keep="first").reset_index(drop=True)
@@ -391,7 +400,7 @@ def _log(end: pd.Timestamp, sides: dict[str, Any], ret: dict[str, pd.Series]) ->
 
 
 REACH = ROOT / "data" / "crypto-hourly-reach.csv"  # Bitcoin's high and low bands, which LOG does not keep (round 12)
-REACH_COLS = ["as_of", "h", "what", "lo", "hi", "y"]  # log moves from the close at `as_of`, as LOG
+REACH_COLS = ["as_of", "h", "what", "lo", "hi", "y", "made_at"]  # log moves from the close at `as_of`, as LOG
 
 
 def _save(df: pd.DataFrame, path: Path) -> None:
@@ -409,7 +418,7 @@ def _reach(end: pd.Timestamp, sides: dict[str, Any], b: pd.DataFrame) -> pd.Data
         log = pd.read_csv(REACH)
     except (OSError, pd.errors.EmptyDataError):
         log = pd.DataFrame(columns=REACH_COLS)
-    new = pd.DataFrame([[int(end.timestamp()), r["h"], w, *np.log1p(np.array(r[w]) / 100), np.nan]
+    new = pd.DataFrame([[int(end.timestamp()), r["h"], w, *np.log1p(np.array(r[w]) / 100), np.nan, _now()]
                         for r in sides.get("btc", {}).get("hours", []) for w in ("high", "low") if w in r], columns=REACH_COLS)
     log = new if log.empty else pd.concat([log, new], ignore_index=True)
     log = log.drop_duplicates(["as_of", "h", "what"], keep="first").reset_index(drop=True)
@@ -469,9 +478,9 @@ def _shadow(end: pd.Timestamp, sides: dict[str, Any], groups: dict[str, Any], b:
             x = feature_frame(groups[side]).join(extra)[c["cols"]].iloc[-1].to_numpy(float)
             probs[c["name"]] = challengers.chance(c, x)
         # the champion is logged even without a challenger, so its live scorecard runs on every side
-        tournament.record("crypto_1h", side, key, probs, pd.Timestamp.now(tz="UTC").timestamp())
+        tournament.record("crypto_1h", side, key, probs, _now())
         y = log[(log["side"] == side) & (log["h"] == 1)].set_index("as_of")["y"]
-        st = tournament.standings("crypto_1h", side, y)
+        st = tournament.standings("crypto_1h", side, y, in_time(tournament.read()))
         name, p = tournament.pick(probs, st)
         if name != "champion":
             first.update(p_up=p, call=call_of(p))
@@ -481,6 +490,7 @@ def _shadow(end: pd.Timestamp, sides: dict[str, Any], groups: dict[str, Any], b:
 def score_log(log: pd.DataFrame) -> dict[str, Any]:
     """{side: {n, hit_pct, calls, calls_hit_pct, band_pct}} over the 1-hour forecasts whose outcome is known."""
     out = {}
+    log = in_time(log)
     done = log[log["y"].notna() & (log["y"] != 0) & (log["h"] == 1)]
     for side, d in done.groupby("side"):
         hit = (d["p_up"] > 0.5) == (d["y"] > 0)

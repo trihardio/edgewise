@@ -5670,3 +5670,207 @@ shows graphics, reads the internet, runs on the Claude subscription, and is "sup
   Releases are private, so only people with access can download it.
 - **Undo:** delete `.github/workflows/desktop.yml`, `desktop/setup.html` and the download branches in `main.js`. The
   backend changes are harmless on a Mac and can stay.
+
+## D-204 · Paper orders: the same-coin refusal names its blocker; Bybit fill checks retry a rate limit (2026-12-19)
+**accepted** · 2026-12-19 · Rassam's report: "Paper sell BTCUSDT.P" was refused with "No open paper position or order on
+the same coin or symbol", Fill checks said Bybit 10006 "Too many visits" for KAITOUSDT.P, and he "can't paper buy or sell
+anything".
+- **Measured on a copy of the ledger** (`data/portfolio/paper.json`, his ledger untouched): market orders on
+  BINANCE:ETHUSDT.P (short) and BINANCE:SOLUSDT.P (long) pass every check. Only BTC is refused, because a BTC short is
+  open: id 3de15c9d54, opened 2026-12-18 18:01 UTC from a matched setup (ICT Sweep CISD POI v2, watch only), 3×
+  leverage, entry 45,638.07, stop 46,006.2, target 44,512.5. The one-position-per-coin rule (D-125) worked as built;
+  the refusal did not say which position blocked it.
+- **Fixed:**
+  - The broker's open book carries each entry's side and kind. The `duplicate` check's value names the blocker.
+    The Paper panel now reads "Already open: BINANCE:BTCUSDT.P short position. One position or order per coin (D-125):
+    close, reverse or cancel it first."
+  - `data/market._ccxt` asks a candle page again after a rate-limit refusal (`ccxt.RateLimitExceeded` or
+    `DDoSProtection`; Bybit's 10006 maps to the first), with waits of 0.5, 1.5 and 3 s. These are the same waits as the
+    Screener's own Bybit fetch. Bybit limits by IP, and the scan shares this IP. The fill check already resumed at the
+    next check; now one burst no longer delays it.
+- **Checked:** the ledger-copy replay gives `BINANCE:BTCUSDT.P short position`. New tests: `test_market_page.py` (2)
+  and a UI refusal test. 2,076 Python and 255 UI tests pass. `ui/dist` is rebuilt and the API reloaded. On 2026-12-19
+  the live ledger showed no Bybit error, only an IDX:WIDI yfinance gap.
+- **Not changed:** the BTC short stays open. Closing it is Rassam's call (Paper panel → Close, or Reverse to go long).
+
+## D-205 · Own paper trades open at once, in their own ledger; free drawing, right-click, undo and indicator fixes (2026-12-20)
+**accepted** · 2026-12-20 · Rassam's asks: "the paper buy short is way too long and often give errors i want you to create
+a sort of artificial paper positions that fires instantly", plus six chart points sent with it.
+- **Cause of the slow orders, measured:** `GET /api/paper` took 34 to 43 s: 83 Yahoo reads, one by one, for the bots' IDX
+  trades, all inside the ledger lock. An order waited for that lock, read the same bars itself, then waited for the next
+  1-minute open. The page gives up at 60 s.
+- **Own paper trades** (`forwardtest/hand.py`, `data/portfolio/paper-hand.json`): Buy now, Short now and the Screener's
+  Paper buttons open at once. The chart uses the price on screen, the Screener the last price. Close and Reverse are at
+  once too. Fees are charged, slippage is not, so these fills are kinder than the bots'. Opening took 12 to 52 ms from the
+  chart and about 140 ms from the Screener while the bots' read was running.
+  - Stop and target: the plan's where they fit the side, else 1 ATR and 2R. Size and per-trade checks are unchanged.
+  - A bot's position on a coin no longer blocks Rassam's own. One own position per coin still holds (D-125).
+  - A Screener setup whose strategy waits for a buy stop now goes in at once when Rassam presses Paper (changes D-165 for
+    his presses only), and the "too late" refusal no longer applies to them. The bots keep both rules.
+  - His limit and stop orders go to the same ledger. Trades he made before today stay in the bots' ledger.
+  - The forward-test brief and the panel count both ledgers on one balance.
+- **Broker:** one lock per ledger, and an account read fetches its bars before taking the lock. A stock trade opened on a
+  weekend no longer reports "no data, possibly delisted".
+- **Chart:**
+  - Drawings keep the price under the pointer. They were rounded to the shown decimals, which is 1% steps on a $1.05 coin.
+    The long/short box moves in steps of about 0.01%, and in whole rupiah on IDX, because it becomes an order.
+  - Zooming out by hand (wheel, pinch, time axis, button, ⌘↓) turns the auto scale off. A new symbol or interval fits itself.
+  - Opening a symbol from the Screener no longer turns indicators on (replaces the 2026-11-28 "add all technical analysis").
+  - A trade's box shows target, stop, profit, size and reward:risk under the pointer, as a hand-drawn one does.
+  - A right-click drops an unfinished drawing. ⌘Z and ⌃Z also go back to the previous symbol (replaces the 2026-11-27 rule).
+- **Checked:** 2,087 Python and 261 UI tests, and each point by hand in a scratch copy of the app with copied ledgers.
+- **Undo:** send `POST /api/paper/orders` and `/setups` back to `paper_broker` with its own ledger, and delete `hand.py`.
+
+## D-206 · The IDX bot stops buying near-misses (2026-12-22)
+**accepted** · 2026-12-22 · Rassam: "For Indonesian stocks a lot needs to be done, it's really looking rough: the
+forward testing is all red, stop loss after stop loss." Round 16, workstream W3. This switches off the second half of
+D-193 ("Both"); the every-stock scan and `take_all` stay.
+- **Cause found:** 44 of the 45 IDX paper positions were bought through the near-miss route (D-193), none from a setup
+  that fired. The other one (INTP, opened 2026-11-30) predates the switch. IHSG is in the app's bear label, so the
+  strategies fire nothing. What the 45 were missing: `regime("idx") > 0` 21, `breadth(50) > 0.5` 21, the Rp 12 bn
+  floor 18, the trigger `close > year_high` 17. Near-miss trades closed by 2026-12-22: 21, 1 win, -17.2R.
+- **Measured on history** (`scripts/research/round16/w3_idx/`, the live path replayed through the official engine, 8
+  daily and 8 hourly rules, 2002-26; nothing tuned, rule fixed in its prereg):
+  - Over 90% of the rows the route buys are missing the entry trigger itself. Those make -0.410R (2002-17) and -0.088R
+    (2018-26) a trade at 1x costs, -1.07R and -0.33R at 2x.
+  - Near-misses lose in bull, mixed and bear on 2002-17 (-0.40R, -0.26R, -0.42R); on 2018-26 bull -0.10R, mixed
+    +0.09R, bear -0.10R; every cell is negative at 2x costs.
+  - Hourly near-misses: -0.13R (2020-23) and -0.49R (2024-26). In the 2026 bear they make -0.96R at 2x; the paper
+    book's 17 intraday closes made -0.96R each.
+  - Every fired bar, every stock (lead's recount of `out/a_daily_trades.parquet`): +0.48R on 5,286 trades (2002-17)
+    and +0.60R on 7,204 (2018-26) at 1x, +0.10R and +0.37R at 2x.
+  - The lab's demo account, 2018-26, 1x: fired plus near-misses -75.6%, fired only +8.3% (median of 20 same-day
+    orders, no lot rounding; "fired only" there leaves out fired trades a near-miss had blocked, so it is low).
+- **Change:** `config/screener.yaml` → `forward_bot.idx.near_miss: false`. The bot reads the file at each check, so it
+  holds from the next check. The code path and its tests stay. The 23 open near-miss positions keep their own exits.
+- **Against it:** with IHSG in the bear label the IDX bot now places nothing until a setup fires. That is what the
+  tested rules say to do in this tape. Round 15's one-clause fix (skip rows missing the regime gate) was not used: it
+  would keep the rows that miss their trigger.
+- **Not changed, Rassam's call:** a Rp 1 bn a day floor for the bot (fired setups under it: +0.014R at 1x, -0.331R at
+  2x, 436 trades); a Rp 5 bn floor (fired setups +50.3% at 1x, +13.2% at 2x on the lab's account, declined in D-196);
+  the 8 hourly rules, whose fired entries lose in both hourly windows (-0.19R and -0.16R at 1x) and still scan by
+  D-187; showing unfired rows as "setting up, not a trade" in the Screener and Brief.
+- **Tests:** `test_the_real_config_has_no_idx_rr_minimum` updated; 143 bot and scan tests pass.
+- **Undo:** set `near_miss: true` in `forward_bot.idx`.
+
+## D-207 · Round 16: no new rule passes; five passes at a 5% bar; the crypto pass run is unfinished (2026-12-22)
+**accepted** · 2026-12-22 · Rassam: "another round of improving all of the strategies ... use route C ... check out
+Powell Trades ... 1 minute, 10, 15, 30 minute trades ... at least a grade B", then "backtest all of them ... refine
+them 5 times in a row", then "yes i meant improves by at least 5% now". Brief `scripts/research/round16/BRIEF.md`,
+phase 2 rules `PHASE2.md` (hashed before any finalist existed), state `STATE.md`. Note: [[2026-12-22 Strategies round 16]].
+- **Result:** 89 versions in three labs (NQ/ES 36, crypto 27, IDX 26) and no rule passes the paper rule (D-188) or
+  reaches grade B. The one wired change is D-206.
+- **Nearest, not wired:** NQ/ES noise-band intraday momentum, validation 2023-26 +0.075R on 1,639 trades, positive in
+  all four years, beats both controls, fails "without its best 10 days" (-0.032R). IDX C2-5 (Minervini template with
+  a tight-pivot buy stop), validation 2018-26 +0.447R on 223 trades, fails on its best stocks and days. Putting either
+  on paper as an unpassed test is Rassam's call (as LIT NQ, D-198).
+- **Powell Trades:** his NASDAQ setup is the "10 AM key open" model; on NQ 2017-22 it makes +0.002R before costs and
+  -0.077R after, and his own filters make it worse (-0.130R). The literal ICT Silver Bullet windows fail too.
+- **Five passes (phase 2):** a pass counts only when it improves the half of old data that chose it by 5% or more and
+  moves the other half the same way. NQ noise-band 0 of 5, opening range 1 of 5 (+0.007R to +0.053R on 2023-26).
+  Rule kept for later rounds: a pass is never credited from the data that chose it, and a failed pass is reported
+  with its real number.
+- **Crypto on every coin:** the panel is built (Binance 682 coins, Bybit-only 174, dead ones included). The five
+  passes ran for Listing Decay Short (3 counted) and the noise-band candidate (1 counted, still losing), but the
+  worker stopped at the 5-hour usage limit before the freeze and the final read. Those figures are unreviewed and are
+  not a result yet.
+- **Calls:** 48 crypto paper trades came from watch-only rows (-18.16R in 3 days; 29 were Rassam's presses). The bot
+  already refuses watch-only rows. No screen was changed.
+- **Not wired, Rassam's calls:** the two paper candidates above; a Rp 1 bn floor for the IDX bot; the 8 hourly IDX
+  rules; "setting up, not a trade" for unfired rows and no Paper button on watch-only rows; Forced-Flow Book sizing
+  V32 (+58.0% against +45.4%, in-sample) once the V36 condor's paper record reaches its promotion line.
+- **Faults found:** round 15's book used V36's 1x R in its 2x column (the book's 2x is +24.7%, not +26.2%);
+  `lit_amd/lib.py`'s 1.2-1.4% NQ roll jump holds only for 2023-26; round 14 W1's `prime_regime` pins wrong labels;
+  the research perp list had dropped 24 real coins.
+- **Undo:** nothing to undo here; D-206 has its own.
+
+## D-208 · Round 17: Crypto Flow Book on paper; nothing else wired (2026-12-22)
+**accepted** · 2026-12-22 · Rassam: "I want you to turn that into profitable strategies, a profitable automation bot".
+Note: [[2026-12-22 Strategies round 17]]. Strategy: [[Crypto Flow Book]].
+- **Result:** the Flow Book passed its one frozen read (2024-01 to 2026-11: Sharpe 1.67, +29.2% a year, drawdown 11.3%,
+  +22.9% at 2x costs). A blind rebuild from raw bars agrees. December 1-20, on fresh bars: -2.29%.
+- **Wired:** `forwardtest/flow_book.py`, called from the crypto bot's loop with its own 100,000 USDT account
+  (`data/portfolio/forward-bot/flow_book.json`), one rebalance a UTC day while Play is on. It stops for good at
+  `config/risk.yaml`'s 15% drawdown. No AI calls. Shown in `GET /api/forward-bot` as `flow_book`; no screen shows it yet.
+- **Kept:** Listing Decay Short stays as it is; five tuning passes did not help on unseen data.
+- **Not wired:** the IDX Leaders Book and Crowded Flush failed their unseen read, and `paper_route` keeps such rules out.
+- **Rassam's calls:** the IDX Leaders Book on paper as an exception; switching off the swing limit plans
+  (`forward_bot.limit_offer.swing`), since limits away from the market fill the losers and miss the winners.
+- **Undo:** remove the `flow_book` lines from `bot._loop` and `bot.status`, and delete `flow_book.py` and its test.
+
+## D-209 · The forward bot stops taking swing limit plans; the IDX Leaders Book stays off paper (2026-12-22)
+**accepted** · 2026-12-22 · Rassam: "yes, turn off swing limit plans, keep leaders book off", after D-208's two questions.
+- **Why:** no strategy stands behind them, and round 17 measured that limits away from the price fill the losers and miss
+  the winners ([[2026-12-22 Strategies round 17]]).
+- **What changed:** `config/screener.yaml` -> `forward_bot.limit_offer: {intraday: 0, swing: 0}`; the test and the bot's
+  docstring follow. This ends D-175's "swing ones stay".
+- **Not changed:** the Screener still shows limit plans and their Paper buttons. As in D-175, the ledger was left alone: 7
+  pending swing limit orders and 8 open positions run to their own expiry and exits.
+- **Leaders Book:** not on paper. `paper_route` keeps rules that failed a held-back read out.
+- **Also measured, 15 minutes to 2 hours** (Rassam: "super low time frame crypto strategies"; 2021-23, 40 most traded coins;
+  `scripts/research/round17/fast/`): factors move 0.02% to 0.06% a pair against 0.60% of cost. A 1:1 trade in a typical alt
+  needs an 84% win rate at 15 minutes and 62% at 2 hours to cover 0.30%. "Crash Candle" (buy a 5-sigma 15m drop, hold 2
+  hours): 5,421 trades, +0.08% net, account -2.2% a year with a 54% drawdown. It fails on design, so 2024 on was not read.
+  1-minute and order-book data were not tested in this round.
+- **Undo:** set `swing: 15`.
+
+## D-210 · New trigger word "saveall": obvault plus a handoff note (2026-12-22)
+**accepted** · 2026-12-22 · Rassam: "new keyword: save. basically creates a handoff for other new/existing claude tabs,
+which is just obvault, save everything, mark everything down, note it, because im going to close this tab", then
+"wait actually change it to saveall".
+- **What it does:** everything "obvault" does, plus an entry at the top of [[Handoff]]. Steps in [[Trigger Words]].
+- **Why one note:** the Dev Board and this log say what was done, but no single place told a new tab where to start.
+  `CLAUDE.md` now lists the note under "Read first".
+- **Claude's choices:** the other tabs receive "obvault", since they are not closing; the note keeps the latest five
+  entries; "saveall" never commits, which stays with "release".
+- **Undo:** remove the "saveall" section, the `CLAUDE.md` lines and the memory file `saveall-trigger.md`.
+
+## D-211 · The forward bots trade only strategies that passed; 14 leftover orders cancelled (2026-12-22)
+**accepted** · 2026-12-22 · Rassam: "I also want you to fix the forward testing bots. In any way, shape or form. Because
+they're not performing."
+- **Gate:** `config/screener.yaml` -> `forward_bot.proven_only: true`. A bot takes a setup only when its strategy's YAML
+  says `forward-testing` or `live`, or when it is a deliberate paper test (`bot.FLAT`, `paper_route`). Code: `bot.proven`,
+  `bot.why_not`. The IDX bot goes from 16 strategies to 3 (52w v10, Alt v4, Recovery Leaders); the crypto bot keeps the
+  listing and delisting shorts, beside the Flow Book.
+- **D-187 stands for the Screener:** the 8 hourly IDX rules keep scanning and keep their Paper buttons. Only the bot stops
+  buying them (grades C and D; their fired entries lost on every read so far).
+- **Orders:** 7 swing limit orders and 7 IDX near-miss buys of the bot were cancelled before the open. Rassam's own order was
+  kept. Ledger copy from before: `data/portfolio/paper.backup-2026-12-22.json`. Open positions run to their own exits.
+- **Effect to expect:** fewer trades. The IDX bot stays in cash until the market gate opens and a setup fires.
+- **Undo:** `proven_only: false`.
+
+## D-212 · Listing Decay Short keeps its current exit (2026-12-22)
+**accepted** · 2026-12-22 · Rassam: "keep the current exit on the new-listing short"
+- **Kept:** the part exit at 1R. On the Binance half, 2024-07 to 2026-11: 60.6% wins, +0.178R a trade, +42.9R in total.
+- **Not taken:** the part exit at 0.5R (70.8% wins, +0.091R, +26.4R) and at 0.75R (64.98%, +0.145R, +37.2R). A higher win
+  rate cost total profit each time. Numbers: [[2026-12-22 Strategies round 17]], [[Crypto research ledger]] R17-9.
+- **Code:** no change; the strategy YAML and the bot stay as they were.
+
+## D-213 · New chats read one short page and search the rest; "saveall" also refreshes every MD (2026-12-22)
+**accepted** · 2026-12-22 · Rassam: "create like a shortcut or something where it reads our whole chat, like our previous
+history, all of our testing, everything that we've made, but it doesn't cost as much tokens", and "when saveall you also update
+the Claude MD and the README MD and Obsidian MD and everything other MDs that is important".
+- **Measured:** a new chat in VS Code starts at about 70,000 tokens before it reads anything (Claude Code, plugins, skills and
+  instructions). The old "Read first" list pointed at about 183,000 more: this log 144,000, [[Agent Map]] 36,000. The vault is
+  about 5.2M tokens and past chats about 1.6M, so no chat can read everything.
+- **Built:** `src/edgewise/vault/recall.py`. `make memory` writes [[Start Here]] (last handoff, open cards, what is on paper,
+  every decision in one line; about 9,000 tokens to read). `python -m edgewise recall "words"` searches notes, backtests, research files, memory and chats in
+  local SQLite, no AI; newer entries rank higher because later decisions overrule earlier ones. Bot runs are left out and key-like
+  strings are masked. The index is in `data/cache/`, never committed.
+- **Search quality:** 48 questions with known answers: the right entry was in the first six results for 46. The two misses: "does
+  meta-labeling help" (it returned the study itself, not the decision) and a question on late Yahoo prices.
+- **Limit:** a chat now finds things by searching, so a badly worded search can miss. The rule is to try other words before saying
+  something was never done.
+- **Also:** `MEMORY.md` went from 19,300 to 15,000 characters; the long lines moved in full into their own memory files.
+- **Undo:** restore the "Read first" list in `CLAUDE.md`; delete `recall.py`, its test, the `recall` command and `make memory`.
+
+## D-214 · Round 17 closes: three more labs, nothing else goes on paper (2026-12-22)
+**accepted** · 2026-12-22 · Rassam: "find other ones", win rates "above 65% preferably", "when done, saveall and release"
+- **On paper from round 17:** only the [[Crypto Flow Book]] (D-208).
+- **Crash-gap inventory (crypto, hedged):** passes its unseen read, small: +5.6% a year, 66.2% green days, drawdown 0.51%. Not wired:
+  the result hangs on the fill in a crash (-2.0% a year at the worst price of the minute). Round 18 runs a blind review of it first.
+- **IDX calm breakout (A):** 69.2% wins, but it fails its drawdown limit, and `config/risk.yaml` keeps failed rules off the paper route.
+- **IDX market dip (B):** 67.5% wins, passes narrowly on 36 entry days. Wants an independent review before paper.
+- **Funding gaps between exchanges:** both books fail 5 of 6 items.
+- **Release:** `scripts/research/round18/` stays out of the commit, because another tab is still writing it.
+- Numbers: [[2026-12-22 Strategies round 17]], [[Crypto research ledger]] R17-10 to R17-14, [[IDX research ledger]] R17-I4 to R17-I6.

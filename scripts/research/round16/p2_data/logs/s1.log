@@ -1,0 +1,76 @@
+1094 kline symbol folders
+100
+200
+300
+400
+500
+600
+700
+800
+900
+1000
+Traceback (most recent call last):
+  File "./scripts/research/round16/p2_data/s1_inventory.py", line 54, in <module>
+    main()
+    ~~~~^^
+  File "./scripts/research/round16/p2_data/s1_inventory.py", line 44, in main
+    for k, (s, d) in enumerate(ex.map(one, todo), 1):
+                     ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.local/share/uv/python/cpython-3.13.18-macos-aarch64-none/lib/python3.13/concurrent/futures/_base.py", line 625, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "~/.local/share/uv/python/cpython-3.13.18-macos-aarch64-none/lib/python3.13/concurrent/futures/_base.py", line 318, in _result_or_cancel
+    return fut.result(timeout)
+           ~~~~~~~~~~^^^^^^^^^
+  File "~/.local/share/uv/python/cpython-3.13.18-macos-aarch64-none/lib/python3.13/concurrent/futures/_base.py", line 453, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "~/.local/share/uv/python/cpython-3.13.18-macos-aarch64-none/lib/python3.13/concurrent/futures/_base.py", line 402, in __get_result
+    raise self._exception
+  File "~/.local/share/uv/python/cpython-3.13.18-macos-aarch64-none/lib/python3.13/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "./scripts/research/round16/p2_data/s1_inventory.py", line 30, in one
+    d[iv] = months(f"data/futures/um/monthly/klines/{sym}/{iv}/", sym, iv)
+            ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./scripts/research/round16/p2_data/s1_inventory.py", line 21, in months
+    for k, size in c.list_keys(prefix):
+                   ~~~~~~~~~~~^^^^^^^^
+  File "./scripts/research/round16/p2_data/common.py", line 69, in list_keys
+    xml = (get(q) or b"").decode("utf-8")
+           ~~~^^^
+  File "./scripts/research/round16/p2_data/common.py", line 44, in get
+    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout) as r:
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.local/share/uv/python/cpython-3.13.18-macos-aarch64-none/lib/python3.13/urllib/request.py", line 189, in urlopen
+    return opener.open(url, data, timeout)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "~/.local/share/uv/python/cpython-3.13.18-macos-aarch64-none/lib/python3.13/urllib/request.py", line 489, in open
+    response = self._open(req, data)
+  File "~/.local/share/uv/python/cpython-3.13.18-macos-aarch64-none/lib/python3.13/urllib/request.py", line 506, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+                              '_open', req)
+  File "~/.local/share/uv/python/cpython-3.13.18-macos-aarch64-none/lib/python3.13/urllib/request.py", line 466, in _call_chain
+    result = func(*args)
+  File "~/.local/share/uv/python/cpython-3.13.18-macos-aarch64-none/lib/python3.13/urllib/request.py", line 1379, in https_open
+    return self.do_open(http.client.HTTPSConnection, req,
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        context=self._context)
+                        ^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.local/share/uv/python/cpython-3.13.18-macos-aarch64-none/lib/python3.13/urllib/request.py", line 1331, in do_open
+    h.request(req.get_method(), req.selector, req.data, headers,
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+              encode_chunked=req.has_header('Transfer-encoding'))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.local/share/uv/python/cpython-3.13.18-macos-aarch64-none/lib/python3.13/http/client.py", line 1386, in request
+    self._send_request(method, url, body, headers, encode_chunked)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.local/share/uv/python/cpython-3.13.18-macos-aarch64-none/lib/python3.13/http/client.py", line 1397, in _send_request
+    self.putrequest(method, url, **skips)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.local/share/uv/python/cpython-3.13.18-macos-aarch64-none/lib/python3.13/http/client.py", line 1235, in putrequest
+    self._output(self._encode_request(request))
+                 ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "~/.local/share/uv/python/cpython-3.13.18-macos-aarch64-none/lib/python3.13/http/client.py", line 1315, in _encode_request
+    return request.encode('ascii')
+           ~~~~~~~~~~~~~~^^^^^^^^^
+UnicodeEncodeError: 'ascii' codec can't encode characters in position 63-65: ordinal not in range(128)

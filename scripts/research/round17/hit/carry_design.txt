@@ -1,0 +1,10 @@
+rule                   green days 69% weeks 71% months 61% | +20.6%/yr dd 1.00% worst day -0.63% best +1.75% Sharpe 5.7 | trades 70/yr win 70% (needs 7%) net +6.83% | in market 77% pairs 9
+rule, 2x cost          green days 66% weeks 62% months 37% | +17.9%/yr dd 2.52% worst day -0.63% best +1.75% Sharpe 4.9 | trades 70/yr win 60% (needs 12%) net +6.01% | in market 77% pairs 9
+10 slots               green days 68% weeks 70% months 57% | +21.0%/yr dd 1.22% worst day -0.49% best +1.86% Sharpe 5.4 | trades 42/yr win 64% (needs 7%) net +5.75% | in market 77% pairs 5
+40 slots               green days 69% weeks 72% months 58% | +23.3%/yr dd 1.02% worst day -0.63% best +2.01% Sharpe 5.6 | trades 121/yr win 74% (needs 6%) net +8.81% | in market 77% pairs 17
+enter above 0.03%      green days 61% weeks 60% months 50% | +19.5%/yr dd 6.36% worst day -0.59% best +2.19% Sharpe 5.0 | trades 218/yr win 37% (needs 10%) net +2.07% | in market 100% pairs 19
+enter above 0.10%      green days 74% weeks 82% months 68% | +17.6%/yr dd 1.15% worst day -0.66% best +1.49% Sharpe 5.7 | trades 51/yr win 76% (needs 6%) net +8.07% | in market 57% pairs 7
+  2020: +4.3%  green days 75%  worst day -0.14%  pairs 18  trades 64, win 69%
+  2021: +54.0%  green days 80%  worst day -0.63%  pairs 15  trades 92, win 85%
+  2022: -0.3%  green days 50%  worst day -0.04%  pairs 1  trades 15, win 7%
+  2023: +4.6%  green days 64%  worst day -0.29%  pairs 10  trades 61, win 66%

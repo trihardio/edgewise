@@ -534,12 +534,13 @@ def test_no_swing_limit_longs_while_btc_is_in_a_fast_bear(monkeypatch):
 
 
 def test_limit_offer_can_be_set_for_each_kind():
-    # Rassam, 2026-12-07: "stop the intraday limit plans" (D-175); swing ones stay
+    # Rassam, 2026-12-07: "stop the intraday limit plans" (D-175)
     jobs = [job([], coins=[coin("SOL")], kind=k) for k in ("intraday", "swing")]
     got = bot.limit_offers(jobs, set(), set(), CFG | {"limit_offer": {"intraday": 0, "swing": 3}})
     assert [c["kind"] for c in got] == ["swing"]
     assert bot.limit_offer({"limit_offer": {"swing": 3}}, "intraday") == 0  # a kind left out gets none
-    assert bot.limit_offer(bot.config(), "intraday") == 0 and bot.limit_offer(bot.config(), "swing") > 0
+    # Rassam, 2026-12-22: "turn off swing limit plans" (D-209)
+    assert bot.limit_offer(bot.config(), "intraday") == bot.limit_offer(bot.config(), "swing") == 0
 
 
 def test_the_agent_is_told_a_candidate_is_an_untested_limit_plan(world):
@@ -703,8 +704,8 @@ def test_the_idx_bot_waits_for_the_market_to_open(idx):
 
 def test_the_real_config_has_no_idx_rr_minimum():
     cfg = bot.yaml.safe_load((bot.ROOT / "config" / "screener.yaml").read_text())["forward_bot"]
-    # 2026-12-13: the IDX bot takes every setup and the Brief's near-misses; the crypto bot does neither
-    assert cfg["idx"] == {"min_rr": 0, "take_all": True, "near_miss": True} and cfg["min_rr"] >= 2
+    # 2026-12-13: the IDX bot takes every setup; near-miss buying is off since 2026-12-22 (D-206); crypto does neither
+    assert cfg["idx"] == {"min_rr": 0, "take_all": True, "near_miss": False} and cfg["min_rr"] >= 2  # off: D-206
     assert not cfg.get("take_all") and not cfg.get("near_miss")
     assert bot.picker("idx")[0] == bot.picker("crypto")[0] == "haiku"
 
@@ -796,7 +797,7 @@ def test_the_ledger_waits_for_another_process(monkeypatch, tmp_path):
     got = threading.Event()
 
     def writer():
-        with broker._lock:
+        with broker._locked(broker.STORE):
             got.set()
 
     with (tmp_path / ".paper.lock").open("w") as other:
@@ -903,3 +904,19 @@ def test_a_paper_route_typo_stops_the_strategy_from_loading(tmp_path):
                  "paper_route: {since: 2026-12-12, risk_pct: 1.0}\n")
     with pytest.raises(ValueError, match="paper_route"):
         load_spec(f)
+
+
+def test_the_bot_trades_only_proven_strategies(tmp_path):
+    # Rassam, 2026-12-22: "fix the forward testing bots" (D-211)
+    (tmp_path / "strategies").mkdir()
+    for name, text in {"ok": "status: forward-testing", "live": "status: live", "new": "status: backtesting",
+                       "route": "status: backtesting\npaper_route: {since: 2026-12-01}"}.items():
+        (tmp_path / "strategies" / f"{name}.yaml").write_text(text, encoding="utf-8")
+    got = {n: bot.proven(f"strategies/{n}.yaml", tmp_path) for n in ("ok", "live", "new", "route", "gone")}
+    assert got == {"ok": True, "live": True, "new": False, "route": True, "gone": False}
+    assert all(bot.proven(s) for s in bot.FLAT) and not bot.proven(None) and not bot.proven("limit:swing")
+    assert bot.config()["proven_only"] and bot.config_for("idx")["proven_only"]
+    row = {"symbol": "IDX:BBRI", "spec": "strategies/idx-intraday-vwap-reclaim-v3.yaml", "rr": 3, "fired": True, "strategy": "x",
+           "side": "long", "bar_time": 1}
+    assert bot.why_not(row, set(), set(), CFG | {"proven_only": True}) == "its strategy has not passed its tests"
+    assert bot.why_not(row | {"spec": "strategies/idx-52w-high-hold-v10.yaml"}, set(), set(), CFG | {"proven_only": True}) is None

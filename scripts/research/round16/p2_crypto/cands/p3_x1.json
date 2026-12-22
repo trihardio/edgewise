@@ -1,0 +1,7 @@
+[
+ {"name": "X1-p3a", "ver": {"exit_every": 60}, "hyp": "band-trail exits lose -0.92% gross; a 1-hour trailing-exit check (pass 2's 2-hour check cut trades past the 20% limit)"},
+ {"name": "X1-p3b", "ver": {"look": 90}, "hyp": "the 14-day sigma is noisy on alts; a 90-day lookback (W2's V11 had the better design mean with it) gives a steadier band"},
+ {"name": "X1-p3c", "ver": {"A": 810, "L": 390}, "hyp": "the index-futures finalist I1g3 trades the NYSE cash session; crypto's intraday trend flow may sit in US hours too: anchor 13:30 UTC, 390-minute session (W2's V08 shape), with the band trail"},
+ {"name": "X1-p3d", "ver": {"be": true}, "hyp": "stops lose -1.14R on 12,368 trades, some after being +1R; move the stop to entry plus costs once +1R is reached"},
+ {"name": "X1-p3e", "ver": {"interval": 60}, "hyp": "first entries of a day lose most (-0.20R): decide entries and exits every 60 minutes instead of 30 so fewer noise breaks are taken"}
+]

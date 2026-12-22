@@ -1,0 +1,144 @@
+{
+ "coins_tested": 852,
+ "coins_traded": 168,
+ "choose": {
+  "score_025": {
+   "slice": "choose",
+   "n": 131,
+   "n_yr": 58.2,
+   "ret_yr": 4.105,
+   "dd": 2.4643,
+   "taken": 131,
+   "halted": false,
+   "total_pct": 9.4739,
+   "meanR": 0.2802,
+   "win": 0.626,
+   "be_win": 0.4882,
+   "pf": 1.754,
+   "days": 106,
+   "coins": 78
+  },
+  "score_1": {
+   "ret_yr": 13.3597,
+   "dd": 6.8997,
+   "taken": 105,
+   "halted": false
+  },
+  "nohalt_025": {
+   "ret_yr": 4.105,
+   "dd": 2.4643,
+   "taken": 131
+  },
+  "meanR_2x": 0.2248,
+  "score_2x": {
+   "ret_yr": 3.3471,
+   "dd": 2.7463
+  }
+ },
+ "check": {
+  "score_025": {
+   "slice": "check",
+   "n": 173,
+   "n_yr": 76.9,
+   "ret_yr": 5.4109,
+   "dd": 3.0017,
+   "taken": 173,
+   "halted": false,
+   "total_pct": 12.5881,
+   "meanR": 0.2821,
+   "win": 0.6301,
+   "be_win": 0.4904,
+   "pf": 1.77,
+   "days": 129,
+   "coins": 103
+  },
+  "score_1": {
+   "ret_yr": 15.0522,
+   "dd": 7.064,
+   "taken": 121,
+   "halted": false
+  },
+  "nohalt_025": {
+   "ret_yr": 5.4109,
+   "dd": 3.0017,
+   "taken": 173
+  },
+  "meanR_2x": 0.2629,
+  "score_2x": {
+   "ret_yr": 5.0292,
+   "dd": 3.0904
+  }
+ },
+ "design": {
+  "score_025": {
+   "slice": "design",
+   "n": 304,
+   "n_yr": 67.6,
+   "ret_yr": 4.7414,
+   "dd": 2.8844,
+   "taken": 304,
+   "halted": false,
+   "total_pct": 23.1779,
+   "meanR": 0.2813,
+   "win": 0.6283,
+   "be_win": 0.4895,
+   "pf": 1.763,
+   "days": 235,
+   "coins": 168
+  },
+  "score_1": {
+   "ret_yr": 11.5393,
+   "dd": 7.7783,
+   "taken": 209,
+   "halted": false
+  },
+  "nohalt_025": {
+   "ret_yr": 4.7414,
+   "dd": 2.8844,
+   "taken": 304
+  },
+  "meanR_2x": 0.2463,
+  "score_2x": {
+   "ret_yr": 4.1723,
+   "dd": 2.9743
+  }
+ },
+ "design_extra": {
+  "no_best3_coins": 0.2501,
+  "no_best10_days": 0.1821,
+  "mc": {
+   "mean_r": [
+    0.1764,
+    0.2807,
+    0.3876
+   ],
+   "total_r": [
+    52.6898,
+    85.467,
+    119.1153
+   ],
+   "dd_pct_025": [
+    1.257,
+    1.9535,
+    3.2981
+   ],
+   "dd_pct_1": [
+    5.0278,
+    7.8139,
+    13.1925
+   ],
+   "p_minus5_first": 0.081,
+   "days": 235
+  },
+  "ctl": {
+   "ctl_random": {
+    "n": 269,
+    "meanR": 0.0791
+   },
+   "ctl_shift": {
+    "n": 225,
+    "meanR": 0.2569
+   }
+  }
+ }
+}

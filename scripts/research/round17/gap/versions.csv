@@ -1,0 +1,18 @@
+route,script,versions,note
+edge map,edge_map.py,20,levels x side x premium check (map, no rule)
+R9,r9_map.py,36,6 levels x 2 x 3 horizons
+R1 hourly,r1.py r1b.py,51,x y T premium check
+R8 hourly,r8.py,24,12 with a funding whipsaw bug + 12 after the fix
+crash gap prediction,prop_map.py,9,one feature at a time
+R2 stamps,r2.py,15,rate band x stamps
+R3a BETH,r3_r10.py,2,
+R10 stablecoins,r3_r10.py,4,
+R5 hourly,r5.py,24,6 levels x 4 horizons
+minute map + R5 sample,m1_map.py r5m.py,37,
+R1m,r1m.py,32,x y T fill
+R5 minute,r5x.py,48,superseded by desk.py
+desk (both venues),desk.py,48,x T hold x 2 venues (x2 fills)
+R8 minute exit,r8m.py,18,
+R8 tuning,r8n.py r8cap.py,14,
+R2b,r2b.py,12,
+total,,394,cells looked at; finalists A and B

@@ -1,0 +1,5 @@
+{
+ "S2-p4a": {"delta": {"w_pday_with": 0.5}},
+ "S2-p4b": {"delta": {"be_at_r": 1.0}},
+ "S2-p4c": {"delta": {"w_inst": {"ES": 0.5}}, "flag": "seen on validation by W1"}
+}

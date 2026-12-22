@@ -1,0 +1,7 @@
+2023-04-05 names 77, largest weight gap 0.0e+00
+2022-07-13 names 76, largest weight gap 0.0e+00
+2023-11-05 names 71, largest weight gap 0.0e+00
+2022-05-31 names 65, largest weight gap 0.0e+00
+2021-06-07 names 69, largest weight gap 0.0e+00
+2021-02-08 names 71, largest weight gap 0.0e+00
+CAUSAL

@@ -16,7 +16,7 @@ One check:
    strategy, side, candle) is offered to the agent once: offering the rest again each check would end up taking them all.
    Limit plans too (Rassam, 2026-12-01: "allow it to run limit positions", D-133): each kind's best `limit_offer` per
    candle. No strategy is behind them. Intraday ones are off since 2026-12-07 (D-175): they lose in every cell of
-   round 10. `limit_offer` takes one number, or a number for each kind.
+   round 10. Swing ones are off since 2026-12-22 (D-209). `limit_offer` takes one number, or a number for each kind.
 3. Pick: agents/screener/subagents/forward-picker.md, one small Claude call, and none when there is no new candidate.
    Its answer is checked here: known ids only, one pick a coin, at most `pick_share` of the candidates.
 4. Size: the lower of the confluence tier (counted here, out of 7) and the agent's confidence sets the risk % at the
@@ -127,6 +127,17 @@ def route(spec: str | None, root: Path = ROOT) -> str | None:
         return None
     since = ((yaml.safe_load(path.read_text(encoding="utf-8")) or {}).get("paper_route") or {}).get("since")
     return str(since) if since else None
+
+
+def proven(spec: str | None, root: Path = ROOT) -> bool:
+    """May the bot trade it (D-211)? Its YAML says forward-testing or live, or it is a deliberate paper test: FLAT or
+    the paper route. Anything else is still being tested, and the forward test must not fill up with it."""
+    if spec in FLAT or route(spec, root):
+        return True
+    path = root / spec if spec and spec.endswith(".yaml") else None
+    if path is None or not path.is_file():
+        return False
+    return (yaml.safe_load(path.read_text(encoding="utf-8")) or {}).get("status") in ("forward-testing", "live")
 
 
 def route_record(spec: str, since: str, ledger: dict[str, Any]) -> dict[str, Any]:
@@ -327,6 +338,8 @@ def why_not(row: dict[str, Any], judged: set[str], held: set[str], cfg: dict[str
     size = (row.get("size_test") or {}).get("result")
     if row.get("watch_only"):
         return "its strategy failed testing"
+    if cfg.get("proven_only") and not proven(row.get("spec")):
+        return "its strategy has not passed its tests"
     if size == "failed":
         return "its strategy failed on coins of this size"
     if size == "unavailable":
@@ -764,7 +777,8 @@ def tick(now: float | None = None, ask: Callable[..., dict[str, Any]] | None = N
 # ── for the Screener panel and the chart's Paper panel ───────
 def status(market: str = "crypto") -> dict[str, Any]:
     """Play or pause, the current step, the market bot's open trades and its latest checks."""
-    from edgewise.forwardtest import (  # here, not at the top: both import this module
+    from edgewise.forwardtest import (  # here, not at the top: they import this module
+        flow_book,
         lit_nq,
         options,
     )
@@ -794,11 +808,13 @@ def status(market: str = "crypto") -> dict[str, Any]:
                  "risk_pct": round(100 * total / (equity["start"] + equity["realized"]), 2)},
         "runs": st.get("runs") or [],
         "options": options.status() if market == "crypto" else None,  # V36 condor on paper, D-188
-        "lit_nq": lit_nq.status() if market == "crypto" else None}  # LIT NQ on paper, D-198 (runs under crypto Play)
+        "lit_nq": lit_nq.status() if market == "crypto" else None,  # LIT NQ on paper, D-198 (runs under crypto Play)
+        "flow_book": flow_book.status() if market == "crypto" else None}  # hedged long/short book, round 17
 
 
 def _loop() -> None:
-    from edgewise.forwardtest import (  # here, not at the top: both import this module
+    from edgewise.forwardtest import (  # here, not at the top: they import this module
+        flow_book,
         lit_nq,
         options,
     )
@@ -817,6 +833,10 @@ def _loop() -> None:
             lit_nq.tick()  # LIT NQ on paper (D-198): the same guards, one LSE read at most per call
         except Exception:
             log.exception("LIT NQ paper job failed")
+        try:
+            flow_book.tick()  # crypto flow book on paper (round 17): the same guards, one rebalance a UTC day
+        except Exception:
+            log.exception("flow book paper job failed")
         time.sleep(TICK)
 
 

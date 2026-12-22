@@ -1,0 +1,8 @@
+[
+ {"name": "X1-p2a", "ver": {"exit_every": 120}, "hyp": "band-trail exits still lose -0.92% gross (112,781 trades); check the trailing exit every 2 hours"},
+ {"name": "X1-p2b", "ver": {"min_sig_rt": 3.0}, "hyp": "narrow-band days lose most (pass 1 anatomy); no entry when sigma at the mark is under 3 round trips"},
+ {"name": "X1-p2c", "ver": {"band_mult": 1.25}, "hyp": "a 1.25x wider band keeps fewer false breaks; time exits (+5.85% gross) are the edge"},
+ {"name": "X1-p2d", "cls_ok": ["alt", "major"], "hyp": "memecoins lose -1.94% gross a trade (2,380 trades, -0.63R); drop the meme class"},
+ {"name": "X1-p2e", "ver": {"look": 30}, "hyp": "a 14-day sigma swings with single wild days on alts; a 30-day lookback gives a steadier band"},
+ {"name": "X1-p2f", "ver": {"no_reverse": true}, "hyp": "a trailing exit that also flips the position doubles the costs on chop days; exit without the immediate reversal"}
+]

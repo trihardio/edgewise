@@ -20,12 +20,13 @@ export interface Shortcut {
   run?: (meta: Meta, e: KeyboardEvent) => void
 }
 
-/** Exact modifiers: '⌘', '⌥', '⇧' in any order, or '' for none. ⌃ is never used. */
+/** Exact modifiers: '⌘', '⌥', '⇧' in any order, or '' for none. ⌃ is used for undo and redo only. */
 const mods = (e: KeyboardEvent, m = '') =>
   e.metaKey === m.includes('⌘') && e.altKey === m.includes('⌥') && e.shiftKey === m.includes('⇧') && !e.ctrlKey
 // ⌥ changes event.key on a Mac (⌥ R types ®), so ⌥ shortcuts match the physical key.
 const alt = (code: string) => (e: KeyboardEvent) => mods(e, '⌥') && e.code === code
 const key = (k: string, m = '') => (e: KeyboardEvent) => mods(e, m) && e.key === k
+const undoKey = (e: KeyboardEvent, shift: boolean) => e.code === 'KeyZ' && e.metaKey !== e.ctrlKey && !e.altKey && e.shiftKey === shift
 const chart = () => chartHandle.current
 
 function step(meta: Meta, by: 1 | -1) {
@@ -55,11 +56,11 @@ export const KEYMAP: Shortcut[] = [
     run: (_, e) => { setUi({ searchSeed: e.key.toUpperCase() }); setState({ searchOpen: true }) } },
   { id: 'interval', group: 'Chart', keys: ['0–9', ','], desc: 'Change interval: type it, for example 4h',
     match: (e) => mods(e) && /^[0-9,]$/.test(e.key), run: (_, e) => setUi({ prompt: 'interval', promptSeed: e.key === ',' ? '' : e.key }) },
-  // ⌘Z / ⌘⇧Z undo and redo drawing changes only; they never change the symbol or the interval (Rassam, 2026-11-27)
-  { id: 'undo', group: 'Chart', keys: ['⌘ Z'], desc: 'Undo the last drawing change',
-    match: (e) => mods(e, '⌘') && e.code === 'KeyZ', run: () => { if (!undo()) toast('Nothing to undo') } },
+  // ⌘Z / ⌘⇧Z go back and forward through drawing changes and symbol changes in one line (Rassam, 2026-12-20); ⌃ works too
+  { id: 'undo', group: 'Chart', keys: ['⌘ Z', '⌃ Z'], desc: 'Undo the last drawing change, or go back to the previous symbol',
+    match: (e) => undoKey(e, false), run: () => { if (!undo()) toast('Nothing to undo') } },
   { id: 'redo', group: 'Chart', keys: ['⇧ ⌘ Z'], desc: 'Redo',
-    match: (e) => mods(e, '⌘⇧') && e.code === 'KeyZ', run: () => { if (!redo()) toast('Nothing to redo') } },
+    match: (e) => undoKey(e, true), run: () => { if (!redo()) toast('Nothing to redo') } },
   { id: 'left', group: 'Chart', keys: ['←'], desc: 'Move one bar left', match: key('ArrowLeft'), run: () => chart()?.scrollBars(-1) },
   { id: 'right', group: 'Chart', keys: ['→'], desc: 'Move one bar right', match: key('ArrowRight'), run: () => chart()?.scrollBars(1) },
   { id: 'far-left', group: 'Chart', keys: ['⌘ ←'], desc: 'Move further left', match: key('ArrowLeft', '⌘'), run: () => chart()?.scrollFar(-1) },

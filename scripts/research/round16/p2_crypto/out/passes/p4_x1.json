@@ -1,0 +1,123 @@
+{
+ "pass": 4,
+ "strategy": "x1",
+ "time": "2026-12-21T19:42:37Z",
+ "parent": "X1-p1b",
+ "parent_choose": {
+  "ret_yr": -1.8327,
+  "dd": 15.0753,
+  "n": 141926,
+  "n_yr": 94617.3,
+  "meanR": -0.1317,
+  "win": 0.1818,
+  "be_win": 0.2535,
+  "pf": 0.654,
+  "taken": 536,
+  "halted": true,
+  "days": 537,
+  "coins": 176,
+  "ret_yr_nohalt": -99.9874,
+  "dd_nohalt": 99.9999
+ },
+ "parent_check": {
+  "ret_yr": -10.3662,
+  "dd": 15.1947,
+  "n": 145624,
+  "n_yr": 97082.7,
+  "meanR": -0.178,
+  "win": 0.1765,
+  "be_win": 0.2878,
+  "pf": 0.53,
+  "taken": 272,
+  "halted": true,
+  "days": 544,
+  "coins": 177,
+  "ret_yr_nohalt": -99.9983,
+  "dd_nohalt": 100.0
+ },
+ "candidates": [
+  {
+   "name": "X1-p4a",
+   "choose": {
+    "ret_yr": -0.9941,
+    "dd": 15.4072,
+    "n": 138355,
+    "n_yr": 92236.7,
+    "meanR": -0.1312,
+    "win": 0.1817,
+    "be_win": 0.2528,
+    "pf": 0.656,
+    "taken": 446,
+    "halted": true,
+    "days": 521,
+    "coins": 172,
+    "ret_yr_nohalt": -99.9856,
+    "dd_nohalt": 99.9999
+   },
+   "qualifies": null
+  },
+  {
+   "name": "X1-p4b",
+   "choose": {
+    "ret_yr": -5.8214,
+    "dd": 15.0627,
+    "n": 151791,
+    "n_yr": 101194.0,
+    "meanR": -0.1436,
+    "win": 0.1926,
+    "be_win": 0.273,
+    "pf": 0.635,
+    "taken": 372,
+    "halted": true,
+    "days": 545,
+    "coins": 177,
+    "ret_yr_nohalt": -99.9829,
+    "dd_nohalt": 99.9999
+   },
+   "qualifies": null
+  },
+  {
+   "name": "X1-p4c",
+   "choose": {
+    "ret_yr": -10.2938,
+    "dd": 15.0363,
+    "n": 164973,
+    "n_yr": 109982.0,
+    "meanR": -0.1626,
+    "win": 0.1708,
+    "be_win": 0.2447,
+    "pf": 0.636,
+    "taken": 262,
+    "halted": true,
+    "days": 538,
+    "coins": 176,
+    "ret_yr_nohalt": -99.9951,
+    "dd_nohalt": 100.0
+   },
+   "qualifies": null
+  },
+  {
+   "name": "X1-p4d",
+   "choose": {
+    "ret_yr": -0.5178,
+    "dd": 15.1271,
+    "n": 156354,
+    "n_yr": 104236.0,
+    "meanR": -0.1356,
+    "win": 0.2158,
+    "be_win": 0.3046,
+    "pf": 0.628,
+    "taken": 942,
+    "halted": true,
+    "days": 537,
+    "coins": 176,
+    "ret_yr_nohalt": -99.9859,
+    "dd_nohalt": 99.9999
+   },
+   "qualifies": null
+  }
+ ],
+ "pick": null,
+ "best": "X1-p4d",
+ "counted": false
+}

@@ -1,0 +1,103 @@
+{
+ "prev_choose": {
+  "slice": "choose",
+  "risk": 0.25,
+  "n": 692,
+  "n_yr": 230.7,
+  "ret_yr": 8.0342,
+  "dd": 8.76,
+  "total_pct": 26.09,
+  "taken": 692,
+  "halted": false,
+  "mean_r": 0.1432,
+  "mean_rw": 0.1432,
+  "pf": 1.189,
+  "win": 0.263,
+  "be_win": 0.231,
+  "days": 506
+ },
+ "prev_check": {
+  "slice": "check",
+  "risk": 0.25,
+  "n": 703,
+  "n_yr": 234.3,
+  "ret_yr": 14.7207,
+  "dd": 7.63,
+  "total_pct": 50.98,
+  "taken": 703,
+  "halted": false,
+  "mean_r": 0.2448,
+  "mean_rw": 0.2448,
+  "pf": 1.338,
+  "win": 0.292,
+  "be_win": 0.235,
+  "days": 510
+ },
+ "cands": {
+  "S2-p5a": {
+   "slice": "choose",
+   "risk": 0.25,
+   "n": 624,
+   "n_yr": 208.0,
+   "ret_yr": 10.3531,
+   "dd": 6.75,
+   "total_pct": 34.39,
+   "taken": 624,
+   "halted": false,
+   "mean_r": 0.199,
+   "mean_rw": 0.199,
+   "pf": 1.267,
+   "win": 0.274,
+   "be_win": 0.23,
+   "days": 462,
+   "ok": {
+    "ret_up": true,
+    "dd_down": false,
+    "trades_ok": true
+   }
+  },
+  "S2-p5b": {
+   "slice": "choose",
+   "risk": 0.25,
+   "n": 692,
+   "n_yr": 230.7,
+   "ret_yr": 8.4366,
+   "dd": 5.65,
+   "total_pct": 27.5,
+   "taken": 692,
+   "halted": false,
+   "mean_r": 0.1481,
+   "mean_rw": 0.1481,
+   "pf": 1.254,
+   "win": 0.178,
+   "be_win": 0.147,
+   "days": 506,
+   "ok": {
+    "ret_up": true,
+    "dd_down": false,
+    "trades_ok": true
+   }
+  }
+ },
+ "pick": "S2-p5a",
+ "pick_check": {
+  "slice": "check",
+  "risk": 0.25,
+  "n": 624,
+  "n_yr": 208.0,
+  "ret_yr": 13.6812,
+  "dd": 7.52,
+  "total_pct": 46.91,
+  "taken": 624,
+  "halted": false,
+  "mean_r": 0.2566,
+  "mean_rw": 0.2566,
+  "pf": 1.358,
+  "win": 0.298,
+  "be_win": 0.238,
+  "days": 458
+ },
+ "way": "ret_up",
+ "counted": false,
+ "new_version": "v5"
+}

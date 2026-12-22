@@ -1,0 +1,8 @@
+[
+ {"name": "X2-p2a", "gates": ["no_mixed"], "hyp": "mixed-regime signals still lose (13 trades -0.39R, weighted -0.31R); skip a signal when the signal day's label is mixed"},
+ {"name": "X2-p2b", "cls_ok": ["alt", "major"], "hyp": "memecoins still lose (15 trades, weighted -0.23R); drop the meme class"},
+ {"name": "X2-p2c", "p": {"skip_wide": 0.45}, "hyp": "the 0.7-weight wide-stop group earns -0.02R; skip the widest (stop > 45% of the close)"},
+ {"name": "X2-p2d", "size": "tilt_S2", "hyp": "the wide-stop group (53 trades) earns about 0R at weight 0.7; cut its weight to 0.4"},
+ {"name": "X2-p2e", "p": {"amax": 19}, "hyp": "signals at age 20-24 earn +0.07R (20 trades) against +0.27 to +0.34R younger; end the age window at 19 days"},
+ {"name": "X2-p2f", "p": {"stop_max": 0.30}, "hyp": "cap the stop at 30% of the close (pass 1: return up, drawdown slightly worse on v0); the weights now cushion the wide group"}
+]

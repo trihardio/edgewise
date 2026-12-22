@@ -11,14 +11,14 @@ and what failed. Prompts stay short because the knowledge lives here.
 ## What to read, by task
 | Task | Read first |
 |---|---|
-| Any task | this note, [[Decision Log]], [[Roadmap]] |
+| Any task | [[Start Here]], then `edgewise recall "words"` for the decisions and tests that touch the task (D-213) |
 | Research a symbol | `20-Markets/<market>`, `30-Research/<symbol>` (if it exists), [[Data Sources]] |
 | Design or change a strategy | [[ICT]] / [[SMC]] / [[Orderflow]] / [[Other Frameworks]] / [[Quant]], `10-Strategies/Concepts/*`, existing specs in `10-Strategies/Strategies` |
 | Write strategy code | the strategy spec, the concept notes it links, `config/markets.yaml` |
 | Backtest | the spec, [[Data Sources]], `config/risk.yaml → backtest_gates` |
 | Trade plan | [[Portfolio Rules]], `30-Research/<symbol>`, recent `50-Journal/Trades` (behaviour patterns) |
 | Portfolio review | `60-Portfolio/*`, `50-Journal/*` |
-| Change the agent framework | [[Agent Map]], `agents/README.md` |
+| Change the agent framework | `agents/README.md`, the bot's part of [[Agent Map]] (search it, it is 35,000 tokens) |
 
 ## Writing rules
 1. **One idea per note.** Link with `[[wikilinks]]`; prefer linking over repeating.

@@ -10,6 +10,7 @@
   news us|idx|crypto [--limit]   latest free headlines for a market (config/news.yaml), JSON (no AI)
   news <SYMBOL> [--hours 72]     headlines about one ticker or coin (Google News + the feeds), JSON (no AI)
   fundamentals <SYMBOL>          statements, ratios, valuation, next earnings for an IDX or US stock, JSON (no AI)
+  recall "words" | D-206        search every note, backtest, research file, memory and past chat (local, no AI)
   sync-claude                    export agents/ as Claude Code subagents (.claude/agents/edgewise)
   doctor                         check your setup (python deps, claude CLI, auth mode)
 """
@@ -352,6 +353,37 @@ def cmd_range(a: argparse.Namespace) -> int:
     if a.equity:
         out["size"] = risk.range_size(fc, a.equity, a.stop_pct, a.contract, a.risk_pct)
     print(json.dumps(out, indent=1, ensure_ascii=False, default=str))
+    return 0
+
+
+def cmd_recall(a: argparse.Namespace) -> int:
+    """Search the project's whole memory, or print one decision or hit in full (no AI)."""
+    from contextlib import closing
+
+    from edgewise.vault import recall
+
+    query = " ".join(a.query)
+    if m := re.fullmatch(r"[Dd]-?(\d+)", query):
+        print(recall.decision(m[1]))
+        return 0
+    with closing(recall.refresh()) as con:
+        if a.start:
+            recall.START.write_text(recall.start_page(), encoding="utf-8")
+            files, parts = (con.execute(f"SELECT count(*) FROM {t}").fetchone()[0] for t in ("files", "parts"))
+            print(f"indexed {files} files ({parts} sections); wrote {recall.START.relative_to(ROOT)}")
+            return 0
+        if a.show:
+            row = con.execute("SELECT path, line, head, body FROM parts WHERE rowid=?", (a.show,)).fetchone()
+            print(f"{row[0]}:{row[1]}  {row[2]}\n{row[3]}" if row else f"no hit {a.show}; search again")
+            return 0 if row else 1
+        if not query:
+            print("give words to search, a decision number, --show ID or --start", file=sys.stderr)
+            return 2
+        hits = recall.search(con, query, a.limit, a.kind)
+        for h in hits:
+            print(f"#{h['id']} [{h['kind']} {h['day']}] {h['path']}:{h['line']}  {h['head'][:120]}\n    {h['text'][:320]}")
+        if not hits:
+            print("nothing found; try fewer or other words")
     return 0
 
 
@@ -705,6 +737,13 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("--risk-pct", type=float, help="risk per trade, at most the limit in config/risk.yaml (the default)")
     s.set_defaults(fn=cmd_range)
 
+    s = sub.add_parser("recall", help="search every note, backtest, research file, memory and past chat (local, no AI)")
+    s.add_argument("query", nargs="*", help='words, or a decision number such as D-206')
+    s.add_argument("--kind", choices=["decision", "memory", "research", "note", "chat", "config", "backtest"])
+    s.add_argument("--limit", type=int, default=6)
+    s.add_argument("--show", type=int, metavar="ID", help="print one hit in full")
+    s.add_argument("--start", action="store_true", help="rewrite vault/00-System/Start Here.md (make memory)")
+    s.set_defaults(fn=cmd_recall)
     s = sub.add_parser("app", help="read any screen's data from the running API as JSON (GET only, no AI), "
                                    "e.g. /api/quant/models?asset=DXY")
     s.add_argument("path", help="an API path under /api/ (query string allowed)")

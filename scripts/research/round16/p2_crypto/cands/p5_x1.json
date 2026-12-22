@@ -1,0 +1,6 @@
+[
+ {"name": "X1-p5a", "ver": {"target_r": 2.0}, "tier_ok": ["1-40", "41-100", "101-250", "251+"], "hyp": "pass 4's two near misses address separate losses (unranked new coins; trend moves given back at the band): combine the ranked-coins gate and the 2R target"},
+ {"name": "X1-p5b", "ver": {"target_r": 1.5}, "hyp": "a 2R target lifted return (pass 4) with a slightly deeper drawdown; a nearer 1.5R target banks more of the trades that reverse at the band"},
+ {"name": "X1-p5c", "ver": {"target_r": 3.0}, "hyp": "the other side: a 3R target keeps more of the full-day trends (+5.85% gross)"},
+ {"name": "X1-p5d", "tier_ok": ["1-40", "41-100", "101-250", "251+"], "cls_ok": ["alt", "major"], "hyp": "drop both cost sinks at once: unranked new coins and memecoins (100 bps slippage)"}
+]

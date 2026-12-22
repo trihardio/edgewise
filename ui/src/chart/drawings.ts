@@ -3,7 +3,7 @@
 // The long/short position IS the trade plan draft in lib/store.ts: this file only remembers where its box sits.
 import type { Candle } from '../api'
 import { marketOf } from '../lib/format'
-import { EMPTY_PLAN, getState, setPlan, subscribe as onStore, type PlanDraft } from '../lib/store'
+import { EMPTY_PLAN, getState, setPlan, setState, subscribe as onStore, type PlanDraft } from '../lib/store'
 import { cleanDrawing, cleanStyle, resolveStyle, shownOn, styleKey, type Style, type StyleKey, type Vis } from './drawstyle'
 import { placeBox } from './geometry'
 import { createStore, isNum, newId, readJson, writeJson } from './mini'
@@ -161,14 +161,16 @@ export const toggleLocked = () => draw.set({ locked: !draw.get().locked, selecte
 /** What a finished drawing does to the tool: back to the cursor, unless "stay in drawing mode" is on. */
 export const afterDrawing = (): Partial<DrawState> => (draw.get().stay ? {} : { tool: 'cursor' })
 /** Hide or show all drawings. Showing them also brings back the ones hidden one by one (the bar's "Hide"). */
-// ── undo / redo (⌘Z, ⌘⇧Z): snapshots of every symbol's drawings, long/short position and candle ranges ──────────────────────────────
+// ── undo / redo (⌘Z, ⌘⇧Z): snapshots of every symbol's drawings, long/short position and candle ranges, and the chart on screen ──────────────────────────────
 // A change within 500 ms of the last one joins its step, so a drag or a live preview in the settings dialog undoes in one go.
 // The position is the plan draft's side and prices (lib/store.ts) plus where its box sits (`boxes`); the plan's notes
 // (thesis, invalidation…) are not drawings and stay out of undo.
+// Changing the symbol, however it is done, is a step of its own: undo goes back to the chart before it, on the interval it
+// had (Rassam, 2026-12-20; until then undo never changed the symbol). An interval change alone is not a step.
 const UNDO_DEPTH = 100
 type Pos = Pick<PlanDraft, 'side' | 'entry' | 'stop' | 'targets'>
 // tvTaken goes with the drawings: a copy must show again wherever the drawing made from it is undone
-type Snap = Pick<DrawState, 'drawings' | 'boxes' | 'tvTaken'> & { ranges: Record<string, CandleRange[]>; pos: Record<string, Pos>; key: string }
+type Snap = Pick<DrawState, 'drawings' | 'boxes' | 'tvTaken'> & { ranges: Record<string, CandleRange[]>; pos: Record<string, Pos>; key: string; symbol: string; tf: string }
 type Step = { snap: Snap; at: number } // `at`: when it went on the stack, to order it against symbol changes
 const undoStack: Step[] = [], redoStack: Step[] = []
 function snap(): Snap {
@@ -177,16 +179,16 @@ function snap(): Snap {
     if (p.entry || p.stop || p.targets.some(Boolean)) pos[sym] = { side: p.side, entry: p.entry, stop: p.stop, targets: p.targets }
   }
   const { drawings, boxes, tvTaken } = draw.get()
-  return { drawings, boxes, tvTaken, ranges: prefs.get().ranges, pos, key: JSON.stringify(pos) }
+  return { drawings, boxes, tvTaken, ranges: prefs.get().ranges, pos, key: JSON.stringify(pos), symbol: getState().symbol, tf: getState().tf }
 }
 let lastChange = 0, replaying = false, seen = snap()
 function onChange() {
   const cur = snap()
-  if (cur.drawings === seen.drawings && cur.boxes === seen.boxes && cur.tvTaken === seen.tvTaken && cur.ranges === seen.ranges && cur.key === seen.key) return
+  if (cur.drawings === seen.drawings && cur.boxes === seen.boxes && cur.tvTaken === seen.tvTaken && cur.ranges === seen.ranges && cur.key === seen.key && cur.symbol === seen.symbol) { seen = cur; return }
   if (!replaying) {
-    const now = Date.now()
-    if (now - lastChange > 500) { undoStack.push({ snap: seen, at: now }); if (undoStack.length > UNDO_DEPTH) undoStack.shift() }
-    lastChange = now
+    const now = Date.now(), moved = cur.symbol !== seen.symbol
+    if (moved || now - lastChange > 500) { undoStack.push({ snap: seen, at: now }); if (undoStack.length > UNDO_DEPTH) undoStack.shift() }
+    lastChange = moved ? 0 : now
     redoStack.length = 0
   }
   seen = cur
@@ -203,6 +205,7 @@ function replay(from: Step[], to: Step[]): boolean {
   draw.set({ drawings: step.snap.drawings, boxes: step.snap.boxes, tvTaken: step.snap.tvTaken, selected: null, draft: null, shapeDraft: null })
   const { side, entry, stop, targets } = EMPTY_PLAN // a symbol with no position in the step: its prices emptied
   for (const sym of new Set([...Object.keys(seen.pos), ...Object.keys(step.snap.pos)])) setPlan(sym, step.snap.pos[sym] ?? { side, entry, stop, targets })
+  if (step.snap.symbol !== getState().symbol) setState({ symbol: step.snap.symbol, tf: step.snap.tf })
   replaying = false
   lastChange = 0 // the next edit starts a new step
   return true
@@ -248,11 +251,11 @@ export function adoptPosition(sym: string, id: string, pos: { side: 'long' | 'sh
   replaying = false
   return true
 }
-/** Undo the last drawing change (any symbol). False when there is nothing to undo. */
+/** Undo the last drawing or symbol change. False when there is nothing to undo. */
 export const undo = () => replay(undoStack, redoStack)
 /** Redo what undo took back. False when there is nothing to redo. */
 export const redo = () => replay(redoStack, undoStack)
-/** When the newest undo / redo step was made (0 = none), so ⌘Z can pick the newer of a drawing edit and a symbol change. */
+/** When the newest undo / redo step was made (0 = none). */
 export const undoAt = () => undoStack.at(-1)?.at ?? 0
 export const redoAt = () => redoStack.at(-1)?.at ?? 0
 

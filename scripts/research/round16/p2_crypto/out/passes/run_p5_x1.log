@@ -1,0 +1,5 @@
+X1-p5a choose {'ret_yr': 2.6226, 'dd': np.float64(15.1971), 'n_yr': 101643.3, 'meanR': -0.1356, 'halted': True} q None
+X1-p5b choose {'ret_yr': -4.6776, 'dd': np.float64(16.2557), 'n_yr': 108750.0, 'meanR': -0.1344, 'halted': True} q None
+X1-p5c choose {'ret_yr': 4.6312, 'dd': np.float64(16.007), 'n_yr': 100112.7, 'meanR': -0.1344, 'halted': True} q None
+X1-p5d choose {'ret_yr': -0.9941, 'dd': np.float64(15.4072), 'n_yr': 90728.0, 'meanR': -0.1227, 'halted': True} q None
+PASS 5 x1 pick None counted False check {'ret_yr': None, 'dd': None, 'n_yr': None, 'meanR': None}

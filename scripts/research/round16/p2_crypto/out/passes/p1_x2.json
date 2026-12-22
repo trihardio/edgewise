@@ -1,0 +1,182 @@
+{
+ "pass": 1,
+ "strategy": "x2",
+ "time": "2026-12-21T18:45:07Z",
+ "parent": "X2-v0",
+ "parent_choose": {
+  "ret_yr": 4.105,
+  "dd": 2.4643,
+  "n": 131,
+  "n_yr": 58.2,
+  "meanR": 0.2802,
+  "win": 0.626,
+  "be_win": 0.4882,
+  "pf": 1.754,
+  "taken": 131,
+  "halted": false,
+  "days": 106,
+  "coins": 78,
+  "ret_yr_nohalt": 4.105,
+  "dd_nohalt": 2.4643
+ },
+ "parent_check": {
+  "ret_yr": 5.4109,
+  "dd": 3.0017,
+  "n": 173,
+  "n_yr": 76.9,
+  "meanR": 0.2821,
+  "win": 0.6301,
+  "be_win": 0.4904,
+  "pf": 1.77,
+  "taken": 173,
+  "halted": false,
+  "days": 129,
+  "coins": 103,
+  "ret_yr_nohalt": 5.4109,
+  "dd_nohalt": 3.0017
+ },
+ "candidates": [
+  {
+   "name": "X2-p1a",
+   "choose": {
+    "ret_yr": 4.7471,
+    "dd": 2.4643,
+    "n": 120,
+    "n_yr": 53.3,
+    "meanR": 0.352,
+    "win": 0.65,
+    "be_win": 0.4794,
+    "pf": 2.017,
+    "taken": 120,
+    "halted": false,
+    "days": 98,
+    "coins": 73,
+    "ret_yr_nohalt": 4.7471,
+    "dd_nohalt": 2.4643
+   },
+   "qualifies": "ret"
+  },
+  {
+   "name": "X2-p1b",
+   "choose": {
+    "ret_yr": 4.5207,
+    "dd": 1.4982,
+    "n": 116,
+    "n_yr": 51.6,
+    "meanR": 0.3478,
+    "win": 0.6552,
+    "be_win": 0.4837,
+    "pf": 2.028,
+    "taken": 116,
+    "halted": false,
+    "days": 96,
+    "coins": 71,
+    "ret_yr_nohalt": 4.5207,
+    "dd_nohalt": 1.4982
+   },
+   "qualifies": "ret"
+  },
+  {
+   "name": "X2-p1c",
+   "choose": {
+    "ret_yr": 4.9762,
+    "dd": 2.5582,
+    "n": 139,
+    "n_yr": 61.8,
+    "meanR": 0.319,
+    "win": 0.6259,
+    "be_win": 0.4742,
+    "pf": 1.855,
+    "taken": 139,
+    "halted": false,
+    "days": 109,
+    "coins": 79,
+    "ret_yr_nohalt": 4.9762,
+    "dd_nohalt": 2.5582
+   },
+   "qualifies": null
+  },
+  {
+   "name": "X2-p1d",
+   "choose": {
+    "ret_yr": 4.9241,
+    "dd": 2.3341,
+    "n": 131,
+    "n_yr": 58.2,
+    "meanR": 0.2802,
+    "win": 0.626,
+    "be_win": 0.4882,
+    "pf": 1.754,
+    "taken": 131,
+    "halted": false,
+    "days": 106,
+    "coins": 78,
+    "ret_yr_nohalt": 4.9241,
+    "dd_nohalt": 2.3341
+   },
+   "qualifies": "ret"
+  },
+  {
+   "name": "X2-p1e",
+   "choose": {
+    "ret_yr": 3.8911,
+    "dd": 2.8226,
+    "n": 122,
+    "n_yr": 54.2,
+    "meanR": 0.2861,
+    "win": 0.6066,
+    "be_win": 0.4692,
+    "pf": 1.744,
+    "taken": 122,
+    "halted": false,
+    "days": 101,
+    "coins": 77,
+    "ret_yr_nohalt": 3.8911,
+    "dd_nohalt": 2.8226
+   },
+   "qualifies": null
+  },
+  {
+   "name": "X2-p1f",
+   "choose": {
+    "ret_yr": 4.8309,
+    "dd": 2.575,
+    "n": 132,
+    "n_yr": 58.7,
+    "meanR": 0.3259,
+    "win": 0.6288,
+    "be_win": 0.4735,
+    "pf": 1.883,
+    "taken": 132,
+    "halted": false,
+    "days": 109,
+    "coins": 78,
+    "ret_yr_nohalt": 4.8309,
+    "dd_nohalt": 2.575
+   },
+   "qualifies": null
+  }
+ ],
+ "pick": "X2-p1d",
+ "best": "X2-p1d",
+ "pick_check": {
+  "ret_yr": 5.4789,
+  "dd": 3.2805,
+  "n": 173,
+  "n_yr": 76.9,
+  "meanR": 0.2821,
+  "win": 0.6301,
+  "be_win": 0.4904,
+  "pf": 1.77,
+  "taken": 173,
+  "halted": false,
+  "days": 129,
+  "coins": 103,
+  "ret_yr_nohalt": 5.4789,
+  "dd_nohalt": 3.2805
+ },
+ "qualified_on": "ret",
+ "check_same_way": true,
+ "check_trades_ok": true,
+ "counted": true
+}

@@ -1,0 +1,8 @@
+[
+ {"name": "X2-p1a", "gates": ["no_mixed"], "hyp": "mixed-regime signals lose (choose: 13 trades -0.39R); skip a signal when the signal day's round 14 label is mixed"},
+ {"name": "X2-p1b", "cls_ok": ["alt", "major"], "hyp": "memecoin signals lose (choose: 15 trades -0.24R) and pay 100 bps slippage; drop the meme class"},
+ {"name": "X2-p1c", "p": {"stop_max": 0.30}, "hyp": "stops wider than ~24% of price earn about 0R (choose: 52 trades); cap the stop at 30% of the close so wide-stop trades risk less price room and the 2R target sits closer"},
+ {"name": "X2-p1d", "size": "tilt_S", "hyp": "narrow-stop trades earn most (S<=15%: +0.5R) and wide ones ~0R; risk weight 1.3 / 1.0 / 0.7 by stop width (mean weight about 1)"},
+ {"name": "X2-p1e", "p": {"target_r": 3.0}, "hyp": "targets and long time-stop exits carry the edge (time-stop exits +0.67R after 30-60 days); a 3R target lets the half that rides after 1R run further"},
+ {"name": "X2-p1f", "p": {"skip_wide": 0.45}, "hyp": "the widest stops (top fifth, median 45%) earn -0.07R; skip a signal whose stop is wider than 45% of the close (removes about a tenth of trades)"}
+]

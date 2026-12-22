@@ -1,0 +1,36 @@
+{
+ "I1g3": {
+  "version": "I1g3",
+  "session_open": "09:30",
+  "cost_side": 0.3625,
+  "roll_weeks": true
+ },
+ "O1g4": {
+  "version": "O1g4",
+  "session_open": "09:30",
+  "tick": 0.25,
+  "cost_side": 0.3625,
+  "roll_weeks": true
+ },
+ "S3": {
+  "version": "S3",
+  "session_open": "09:30",
+  "tick": 0.25,
+  "cost_side": 0.3625,
+  "roll_weeks": true
+ },
+ "P1g3": {
+  "version": "P1g3",
+  "session_open": "09:30",
+  "tick": 0.25,
+  "cost_side": 0.3625,
+  "roll_weeks": true
+ },
+ "M3": {
+  "version": "M3",
+  "session_open": "09:30",
+  "tick": 0.25,
+  "cost_side": 0.3625,
+  "roll_weeks": true
+ }
+}

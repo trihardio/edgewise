@@ -1,0 +1,7 @@
+{
+ "S2-p1a": {"delta": {"body_min": 0.25}},
+ "S2-p1b": {"delta": {"w_regime": {"mixed": 0.5}}},
+ "S2-p1c": {"delta": {"w_inst": {"ES": 0.5}}, "flag": "seen on validation by W1"},
+ "S2-p1d": {"delta": {"be_at_r": 2.0}},
+ "S2-p1e": {"delta": {"vt": true}}
+}

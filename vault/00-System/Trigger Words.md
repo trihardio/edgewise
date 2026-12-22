@@ -1,7 +1,7 @@
 ---
 type: system
 tags: [system, triggers]
-updated: 2026-11-29
+updated: 2026-12-22
 source: claude
 ---
 # Trigger Words and Working Rules
@@ -60,6 +60,23 @@ memories not just the single one i spent this prompt to)".
 
 Adapted: Lectern also writes a dated `Sessions/` note. Edgewise has no such folder, so the Dev Board and the Decision Log
 carry that role.
+
+## "saveall"
+First named "save"; Rassam renamed it minutes later ("change it to saveall").
+Rassam (2026-12-22): "basically creates a handoff for other new/existing claude tabs, which is just obvault, save
+everything, mark everything down, note it, because im going to close this tab". The tab is about to close, so anything
+not written down is lost.
+1. Do every step of "obvault" above, including the relay. The other tabs get "obvault", not "saveall": they are not closing.
+2. Add an entry at the top of [[Handoff]]: what this tab did, what is half done and the file to start from, what other
+   tabs are doing, what waits for Rassam. Keep the latest five entries.
+3. **Update every MD this tab's work made wrong** (Rassam, 2026-12-22: "you also update the Claude MD and the README MD and
+   Obsidian MD and everything other MDs that is important"). Check each: `CLAUDE.md`, `README.md`, `agents/README.md`,
+   `ui/DESIGN.md`, `RUN_ALL.md`, `desktop/README.md`, [[Home]], [[Roadmap]], the research ledgers, the strategy notes, and memory.
+   Change only lines that are no longer true; leave the rest.
+4. Run `make memory`, last of the edits: it re-indexes everything and rewrites [[Start Here]] for the next chat.
+5. Stop or name anything this tab still has running (background tasks, servers, subagents), because it ends with the tab.
+6. Commit nothing: that needs "release". Say how many files are uncommitted.
+7. Finish by telling Rassam the tab can be closed, or what still blocks that.
 
 ## "release"
 In Lectern, "release" publishes one app version. Edgewise has no build or version, so here it is Rassam's one-word approval

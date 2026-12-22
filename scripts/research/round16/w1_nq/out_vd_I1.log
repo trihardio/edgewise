@@ -1,0 +1,1 @@
+{"design_items": {"trades>=30": true, "mean>0_boot5>0": true, "pf>=1.2": true, "2x>0": true, "beats_random": true, "beats_shift": true}}

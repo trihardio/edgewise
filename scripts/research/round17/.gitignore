@@ -1,0 +1,3 @@
+# rebuilt by the scripts beside them; one file is over GitHub's 100 MB limit
+cache/
+__pycache__/

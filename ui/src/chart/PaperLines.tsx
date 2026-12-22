@@ -6,7 +6,7 @@ import { ArrowUpDown, X } from 'lucide-react'
 import { useEffect, useRef, useState, type PointerEvent } from 'react'
 import { api, type PaperPosition } from '../api'
 import { fmtNum, fmtPrice, fmtQty, fmtSigned, marketOf, refusalText, tickerOf, tone } from '../lib/format'
-import { paperChanged } from './paper'
+import { handChanged, handClosed, handOpened, paperChanged } from './paper'
 import { PAPER_BLUE, PAPER_GREEN, PAPER_RED, pnlAt, snapPrice, type Level, type PaperLayer } from './paperlayer'
 import { toast } from './state'
 
@@ -21,7 +21,7 @@ export function PaperLines({ layer, pos, last, dec }: { layer: PaperLayer; pos: 
   const [hot, setHot] = useState(false)
   const [dragging, setDragging] = useState(false)
   const [busy, setBusy] = useState(false)
-  const [sent, setSent] = useState(false) // close or reverse accepted: the exit fills at the next bar's open
+  const [sent, setSent] = useState(false) // a bot's position, close or reverse accepted: the exit fills at the next bar's open
   // a dragged level stays where it was dropped until the server's own level changes: a read that was already running
   // when it was dropped still brings the old one
   const [move, setMove] = useState<{ part: Part; price: number; from: number | null } | null>(null)
@@ -67,15 +67,21 @@ export function PaperLines({ layer, pos, last, dec }: { layer: PaperLayer; pos: 
 
   const act = async (fn: () => Promise<void>) => {
     setBusy(true)
-    try { await fn() } catch (e) { toast(why(e)); setMove(null) } finally { setBusy(false); paperChanged() }
+    try { await fn() } catch (e) { toast(why(e)); setMove(null) } finally { setBusy(false); if (pos.hand) handChanged(); else paperChanged() }
   }
   const close = () => act(async () => {
-    await api.paperClose(pos.id)
+    await api.paperClose(pos.id, last)
+    if (pos.hand) { handClosed(pos.id); toast(`${tickerOf(pos.symbol)}: closed${last === null ? '' : ` at ${fmtPrice(pos.symbol, last)}`}`); return }
     setSent(true)
     toast(`${tickerOf(pos.symbol)}: closes at the next bar's open`)
   })
   const reverse = () => act(async () => {
-    const out = await api.paperReverse(pos.id)
+    const out = await api.paperReverse(pos.id, last)
+    if (out.ok && out.position) {
+      handClosed(pos.id); handOpened(out.position)
+      toast(`${tickerOf(pos.symbol)}: now ${out.position.side} from ${fmtPrice(pos.symbol, out.position.entry)}`)
+      return
+    }
     if (out.ok) setSent(true)
     toast(out.ok ? `${tickerOf(pos.symbol)}: turns ${pos.side === 'long' ? 'short' : 'long'} at the next bar's open`
       : `Not reversed. ${out.checks.filter((c) => !c.pass).map(refusalText).join('; ')}`)

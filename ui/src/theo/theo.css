@@ -61,3 +61,8 @@
 }
 .theo-ask textarea:hover { border-color: var(--line-hover); }
 .theo-ask textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: -1px; }
+
+/* Dragging the panel by its header (Theo.tsx grab): it can sit anywhere, so it never has to cover the chart. */
+.theo-head { cursor: grab; touch-action: none; user-select: none; }
+.theo-head.is-dragging { cursor: grabbing; }
+.theo-head button { cursor: pointer; }

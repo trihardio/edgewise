@@ -8,10 +8,10 @@ import {
 } from 'lightweight-charts'
 import { AlarmClockPlus, Minus, Plus } from 'lucide-react'
 import { memo, useEffect, useMemo, useRef, useState } from 'react'
-import { api, fetchCached, useQuery, type Candle, type Candles, type Meta, type PaperBook, type StructureMap, type TvDrawings } from '../api'
+import { api, fetchCached, useQuery, type Candle, type Candles, type Meta, type StructureMap, type TvDrawings } from '../api'
 import { withTick } from '../chart/binancelive'
 import { addDrawing, draw, drawingsOf, isShown, pinBox, posStyle, resetTransient, styleOf, unplaced, type Drawing } from '../chart/drawings'
-import { roundTo } from '../chart/geometry'
+import { atr14, roundTo } from '../chart/geometry'
 import { hlineOptions, shownOn } from '../chart/drawstyle'
 import { barAt, replayFuture } from '../chart/geometry'
 import { attachInput } from '../chart/input'
@@ -33,7 +33,7 @@ import { SmcPrimitive } from '../chart/smc'
 import { VolumeProfilePrimitive, VP_LABEL_BARS } from '../chart/volprofile'
 import { boxLevels, DrawingsPrimitive, readPalette, type Env, type PositionCopy } from '../chart/primitive'
 import { TvPrimitive } from '../chart/tvdrawings'
-import { paperRev, paperShapes } from '../chart/paper'
+import { paperShapes, usePaperBook } from '../chart/paper'
 import { PaperLines } from '../chart/PaperLines'
 import { PaperLayer } from '../chart/paperlayer'
 import { chartHandle, candleKey, getUi, joinBars, loadCandles, loadOlder, setUi, toast, useUi, venueOf } from '../chart/state'
@@ -169,9 +169,7 @@ function PriceChartImpl({ meta, symbol, tf }: { meta: Meta; symbol: string; tf: 
   // the computed structure map for this symbol and timeframe (research/structure_map.py); its own cache key, since the
   // Desk's report charts ask for a different number of bars
   const smq = useQuery<StructureMap>(structure ? `chart-structure:${symbol}:${tf}` : null, () => api.structureMap(symbol, tf, 1000), 300_000)
-  const paperq = useQuery<PaperBook>('paper', api.paper, 60_000) // the paper broker's position (PaperLines) and pending orders (rays)
-  const paperN = paperRev.use((r) => r.n)
-  useEffect(() => { if (paperN) paperq.refresh() }, [paperN]) // eslint-disable-line react-hooks/exhaustive-deps
+  const paperq = usePaperBook() // the paper position (PaperLines) and pending orders (rays)
   const live = q.data?.candles
   // older bars loaded by scrolling left stay for this symbol and timeframe; each live refresh joins onto their end.
   // Adjusted during render (React's "storing information from previous renders"), so no frame shows the bare window.
@@ -217,7 +215,7 @@ function PriceChartImpl({ meta, symbol, tf }: { meta: Meta; symbol: string; tf: 
   const indKey = indIds.join(',')
   const tool = draw.use((s) => s.tool)
   const drawHidden = draw.use((s) => s.hidden) // Hide drawings takes the paper lines too, as before
-  const paperPos = paperq.data?.positions.find((p) => p.symbol === symbol) // one per symbol (the broker's rule)
+  const paperPos = paperq.data?.positions.find((p) => p.symbol === symbol) // one per symbol in each book; Rassam's own comes first
   const scale = useUi((u) => u.scale)
 
   const box = useRef<HTMLDivElement>(null)
@@ -311,7 +309,7 @@ function PriceChartImpl({ meta, symbol, tf }: { meta: Meta; symbol: string; tf: 
     const volume = c.addSeries(HistogramSeries, { priceFormat: { type: 'volume' }, priceScaleId: '', lastValueVisible: false, priceLineVisible: false })
     volume.priceScale().applyOptions({ scaleMargins: { top: 0.8, bottom: 0 } })
     const volMa = c.addSeries(LineSeries, { priceScaleId: '', lineWidth: 1, visible: false, priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false })
-    const L: Layers = { chart: c, main: null, volume, volMa, inds: new Map(), markers: null, prim: new DrawingsPrimitive(env, readPalette(cssVar)), tv: new TvPrimitive(() => env.candles()), dfp: new DeltaFlowPrimitive(() => env.candles(), { text: cssVar('--text-1'), accent: cssVar('--accent'), font }), vp: new VolumeProfilePrimitive(() => env.candles()), smc: new SmcPrimitive(() => env.candles()), paper: new PaperLayer(() => env.candles(), () => L.lastTag?.rect ?? null, (v) => fmtNum(v, decRef.current), cssVar('--font-num'), posStyle), osc: new Map(), hlines: new Map() }
+    const L: Layers = { chart: c, main: null, volume, volMa, inds: new Map(), markers: null, prim: new DrawingsPrimitive(env, readPalette(cssVar)), tv: new TvPrimitive(() => env.candles()), dfp: new DeltaFlowPrimitive(() => env.candles(), { text: cssVar('--text-1'), accent: cssVar('--accent'), font }), vp: new VolumeProfilePrimitive(() => env.candles()), smc: new SmcPrimitive(() => env.candles()), paper: new PaperLayer(() => env.candles(), () => L.lastTag?.rect ?? null, (v) => fmtNum(v, decRef.current), cssVar('--font-num'), posStyle, () => decRef.current), osc: new Map(), hlines: new Map() }
     layers.current = L
     document.fonts.ready.then(() => layers.current?.chart.applyOptions({ layout: { fontFamily: font } }))
 
@@ -325,11 +323,10 @@ function PriceChartImpl({ meta, symbol, tf }: { meta: Meta; symbol: string; tf: 
     c.subscribeCrosshairMove((p) => {
       setHover(p.logical === undefined || p.point === undefined ? null : Math.round(p.logical))
       const price = p.point && L.main ? L.main.coordinateToPrice(p.point.y) : null
-      L.paper.hover(p.point && (p.paneIndex ?? 0) === 0 ? p.point.y : null)
+      L.paper.hover(p.point && (p.paneIndex ?? 0) === 0 ? p.point : null)
       if (p.point && price !== null) setPlus({ y: p.point.y, price })
       else window.setTimeout(() => { if (!plusHover.current) setPlus(null) }, 250) // the pointer may be on its way to the "+"
     })
-    c.timeScale().subscribeVisibleLogicalRangeChange((r) => { if (r && r.from < 50) wantOlder.current() })
 
     const ts = () => c.timeScale()
     const right = () => c.priceScale('right')
@@ -339,6 +336,23 @@ function PriceChartImpl({ meta, symbol, tf }: { meta: Meta; symbol: string; tf: 
       const cur = getUi().scale
       if (cur.log !== next.log || cur.percent !== next.percent || cur.invert !== next.invert || cur.auto !== next.auto) setUi({ scale: next })
     }
+    const stopAuto = () => { if (right().options().autoScale) { right().applyOptions({ autoScale: false }); syncScale() } }
+    // Zooming out by hand, however it is done, stops autoscale (Rassam, 2026-12-20). By hand: a wheel or pinch moments ago,
+    // or a button held on the time axis. Data loading, ranges and resets widen the view too, but with neither.
+    let byHand = 0, held = false, span: number | null = null
+    const wheeled = () => { byHand = performance.now() }
+    const press = (e: MouseEvent) => { held = e.button === 0 }
+    const lift = () => { held = false }
+    el.addEventListener('wheel', wheeled, { capture: true, passive: true })
+    el.addEventListener('mousedown', press, true)
+    window.addEventListener('mouseup', lift)
+    c.timeScale().subscribeVisibleLogicalRangeChange((r) => {
+      if (!r) return
+      if (r.from < 50) wantOlder.current()
+      const now = r.to - r.from
+      if (span !== null && now > span + 1e-6 && (held || performance.now() - byHand < 250)) stopAuto()
+      span = now
+    })
     // dragging or wheeling the price axis turns autoscale off inside the library, with no event: look again afterwards
     const lookAgain = () => requestAnimationFrame(syncScale)
     // dragging the chart up or down turns autoscale off so the price follows the hand, like TradingView
@@ -347,7 +361,7 @@ function PriceChartImpl({ meta, symbol, tf }: { meta: Meta; symbol: string; tf: 
     const dragMove = (e: MouseEvent) => {
       if (!drag || !(e.buttons & 1) || Math.abs(e.clientY - drag.y) < 4) return
       drag = null
-      if (right().options().autoScale) { right().applyOptions({ autoScale: false }); syncScale() }
+      stopAuto()
     }
     const dragUp = () => { drag = null }
     el.addEventListener('mousedown', dragDown)
@@ -400,6 +414,7 @@ function PriceChartImpl({ meta, symbol, tf }: { meta: Meta; symbol: string; tf: 
       zoom: (f: number) => {
         const r = ts().getVisibleLogicalRange()
         if (!r) return
+        if (f > 1) stopAuto()
         const w = Math.max(10, (r.to - r.from) * f) // keep the right edge, like TradingView
         ts().setVisibleLogicalRange({ from: r.to - w, to: r.to })
       },
@@ -438,6 +453,10 @@ function PriceChartImpl({ meta, symbol, tf }: { meta: Meta; symbol: string; tf: 
         ts().setVisibleLogicalRange({ from: i - half, to: i + half })
         return null
       },
+      live: () => {
+        const bars = allRef.current, last = bars?.at(-1)
+        return last ? { symbol: symRef.current, price: last.c, atr: atr14(bars!) } : null
+      },
       bounds: () => {
         const data = shown.current?.candles
         return data?.length ? { first: shift(data[0].t), last: shift(data[data.length - 1].t) } : null
@@ -457,6 +476,9 @@ function PriceChartImpl({ meta, symbol, tf }: { meta: Meta; symbol: string; tf: 
     const detachInput = attachInput({ el, chart: c, series: () => L.main, prim: L.prim, candles: env.candles, symbol: env.symbol, copies: env.copies, positions: env.positions })
     return () => {
       detachInput()
+      el.removeEventListener('wheel', wheeled, true)
+      el.removeEventListener('mousedown', press, true)
+      window.removeEventListener('mouseup', lift)
       el.removeEventListener('wheel', shiftZoom, { capture: true })
       el.removeEventListener('mousedown', dragDown)
       window.removeEventListener('mousemove', dragMove)
@@ -702,6 +724,7 @@ function PriceChartImpl({ meta, symbol, tf }: { meta: Meta; symbol: string; tf: 
     } else {
       c.timeScale().resetTimeScale()
       c.priceScale('right').applyOptions({ autoScale: true })
+      setUi({ scale: { ...getUi().scale, auto: true } }) // another symbol or interval fits itself again, and the Auto button says so
     }
     L.prim.update()
   }, [candles, key, symbol, shift, gen, type, indKey, indVals, oscVals, paneKey, cfgKey, q.error])

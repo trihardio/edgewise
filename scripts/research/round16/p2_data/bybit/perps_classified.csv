@@ -1,0 +1,1185 @@
+symbol,status,contractType,baseCoin,quoteCoin,launchTime,deliveryTime,symbolType,marketRegion,fundingInterval,base,is_coin_type,not_a_coin,on_binance
+0GUSDT,Trading,LinearPerpetual,0G,USDT,2025-09-18 06:08:56+00:00,,,,240,0G,True,False,True
+1000000BABYDOGEUSDT,Trading,LinearPerpetual,1000000BABYDOGE,USDT,2024-06-11 11:34:12+00:00,,,,240,BABYDOGE,True,False,True
+1000000MOGUSDT,Trading,LinearPerpetual,1000000MOG,USDT,2024-05-16 15:43:33+00:00,,,,240,MOG,True,False,True
+10000NEXUSDT,Trading,LinearPerpetual,10000NEX,USDT,2026-05-21 07:57:22+00:00,,,,240,NEX,True,False,False
+10000SATSUSDT,Trading,LinearPerpetual,10000SATS,USDT,2023-11-16 09:41:35+00:00,,,,240,SATS,True,False,True
+1000BONKUSDT,Trading,LinearPerpetual,1000BONK,USDT,2023-01-06 02:10:39+00:00,,,,240,BONK,True,False,True
+1000BTTUSDT,Trading,LinearPerpetual,1000BTT,USDT,2022-02-25 06:08:18+00:00,,,,480,BTT,True,False,True
+1000CATUSDT,Trading,LinearPerpetual,1000CAT,USDT,2024-09-12 11:35:05+00:00,,,,240,CAT,True,False,True
+1000FLOKIUSDT,Trading,LinearPerpetual,1000FLOKI,USDT,2023-02-24 08:56:26+00:00,,,,480,FLOKI,True,False,True
+1000LUNCUSDT,Trading,LinearPerpetual,1000LUNC,USDT,2022-09-09 00:00:01+00:00,,,,480,LUNC,True,False,True
+1000NEIROCTOUSDT,Trading,LinearPerpetual,1000NEIROCTO,USDT,2024-09-16 09:47:04+00:00,,,,240,NEIROCTO,True,False,False
+1000PEPEUSDT,Trading,LinearPerpetual,1000PEPE,USDT,2023-05-03 10:04:31+00:00,,,,480,PEPE,True,False,True
+1000RATSUSDT,Trading,LinearPerpetual,1000RATS,USDT,2023-11-22 06:14:14+00:00,,,,240,RATS,True,False,True
+1000TAGUSDT,Trading,LinearPerpetual,1000TAG,USDT,2025-07-28 08:37:38+00:00,,innovation,,240,TAG,True,False,True
+1000TOSHIUSDT,Trading,LinearPerpetual,1000TOSHI,USDT,2024-12-05 09:22:42+00:00,,,,240,TOSHI,True,False,True
+1000TURBOUSDT,Trading,LinearPerpetual,1000TURBO,USDT,2024-02-29 11:12:19+00:00,,,,240,TURBO,True,False,True
+1000XECUSDT,Trading,LinearPerpetual,1000XEC,USDT,2022-04-13 03:20:36+00:00,,,,480,XEC,True,False,True
+1INCHUSDT,Trading,LinearPerpetual,1INCH,USDT,2021-12-06 00:00:00+00:00,,,,480,1INCH,True,False,True
+2ZUSDT,Trading,LinearPerpetual,2Z,USDT,2025-10-02 13:38:07+00:00,,,,240,2Z,True,False,True
+4USDT,Trading,LinearPerpetual,4,USDT,2025-10-08 12:25:26+00:00,,innovation,,240,4,True,False,True
+AALUSDT,Trading,LinearPerpetual,AAL,USDT,2026-07-23 09:39:54+00:00,,stock,US,480,AAL,False,True,False
+AAOIUSDT,Trading,LinearPerpetual,AAOI,USDT,2026-06-09 08:23:52+00:00,,stock,US,480,AAOI,False,True,False
+AAPLUSDT,Trading,LinearPerpetual,AAPL,USDT,2026-04-28 08:21:50+00:00,,stock,US,480,AAPL,False,True,False
+AAVEUSDT,Trading,LinearPerpetual,AAVE,USDT,2021-05-13 09:21:00+00:00,,,,480,AAVE,True,False,True
+ABBVUSDT,Trading,LinearPerpetual,ABBV,USDT,2026-10-26 09:01:54+00:00,,stock,US,480,ABBV,False,True,False
+ACEUSDT,Trading,LinearPerpetual,ACE,USDT,2023-12-18 06:49:35+00:00,,,,240,ACE,True,False,True
+ACHUSDT,Trading,LinearPerpetual,ACH,USDT,2022-04-08 08:07:37+00:00,,,,240,ACH,True,False,True
+ACNUSDT,Trading,LinearPerpetual,ACN,USDT,2026-10-08 11:02:34+00:00,,stock,US,480,ACN,False,True,False
+ACTUSDT,Trading,LinearPerpetual,ACT,USDT,2024-11-11 08:14:12+00:00,,,,240,ACT,True,False,True
+ACUUSDT,Trading,LinearPerpetual,ACU,USDT,2026-01-23 07:44:38+00:00,,innovation,,240,ACU,True,False,True
+ADAUSDT,Trading,LinearPerpetual,ADA,USDT,2021-01-15 00:00:00+00:00,,,,480,ADA,True,False,True
+ADBEUSDT,Trading,LinearPerpetual,ADBE,USDT,2026-06-29 08:31:18+00:00,,stock,US,480,ADBE,False,True,False
+ADIUSDT,Trading,LinearPerpetual,ADI,USDT,2026-08-19 09:02:27+00:00,,stock,US,480,ADI,False,True,False
+AEHRUSDT,Trading,LinearPerpetual,AEHR,USDT,2026-07-16 09:20:22+00:00,,stock,US,480,AEHR,False,True,False
+AEROUSDT,Trading,LinearPerpetual,AERO,USDT,2024-07-15 09:05:08+00:00,,,,240,AERO,True,False,True
+AEVOUSDT,Trading,LinearPerpetual,AEVO,USDT,2024-03-13 10:50:14+00:00,,,,240,AEVO,True,False,True
+AGLDUSDT,Trading,LinearPerpetual,AGLD,USDT,2022-04-22 06:25:21+00:00,,,,480,AGLD,True,False,True
+AGPUUSDT,Trading,LinearPerpetual,AGPU,USDT,2026-10-26 09:05:51+00:00,,stock,US,480,AGPU,False,True,False
+AIGENSYNUSDT,Trading,LinearPerpetual,AIGENSYN,USDT,2026-04-30 05:25:15+00:00,,innovation,,240,AIGENSYN,True,False,True
+AIOUSDT,Trading,LinearPerpetual,AIO,USDT,2025-08-13 13:11:39+00:00,,innovation,,240,AIO,True,False,True
+AIXBTUSDT,Trading,LinearPerpetual,AIXBT,USDT,2024-12-20 08:38:27+00:00,,,,240,AIXBT,True,False,True
+AKAMUSDT,Trading,LinearPerpetual,AKAM,USDT,2026-11-03 10:28:25+00:00,,stock,US,480,AKAM,False,True,False
+AKEUSDT,Trading,LinearPerpetual,AKE,USDT,2025-09-26 13:12:42+00:00,,,,240,AKE,True,False,True
+AKTUSDT,Trading,LinearPerpetual,AKT,USDT,2024-06-26 08:56:10+00:00,,,,240,AKT,True,False,True
+ALABUSDT,Trading,LinearPerpetual,ALAB,USDT,2026-06-29 08:19:33+00:00,,stock,US,480,ALAB,False,True,False
+ALCHUSDT,Trading,LinearPerpetual,ALCH,USDT,2025-01-07 07:32:11+00:00,,,,240,ALCH,True,False,True
+ALGOUSDT,Trading,LinearPerpetual,ALGO,USDT,2021-09-23 00:00:00+00:00,,,,480,ALGO,True,False,True
+ALICEUSDT,Trading,LinearPerpetual,ALICE,USDT,2021-10-25 00:00:00+00:00,,,,480,ALICE,True,False,True
+ALLOUSDT,Trading,LinearPerpetual,ALLO,USDT,2025-11-14 12:32:20+00:00,,innovation,,240,ALLO,True,False,True
+ALPINEUSDT,Trading,LinearPerpetual,ALPINE,USDT,2025-08-14 09:45:23+00:00,,innovation,,240,ALPINE,True,False,True
+ALTUSDT,Trading,LinearPerpetual,ALT,USDT,2024-01-25 11:17:39+00:00,,,,240,ALT,True,False,True
+AMATUSDT,Trading,LinearPerpetual,AMAT,USDT,2026-06-05 08:16:23+00:00,,stock,US,480,AMAT,False,True,False
+AMCUSDT,Trading,LinearPerpetual,AMC,USDT,2026-07-27 10:14:58+00:00,,stock,US,480,AMC,False,True,False
+AMDLUSDT,Trading,LinearPerpetual,AMDL,USDT,2026-11-20 10:07:02+00:00,,ETF,US,480,AMDL,False,True,False
+AMDSTOCKUSDT,Trading,LinearPerpetual,AMDSTOCK,USDT,2026-05-28 08:32:53+00:00,,stock,US,480,AMDSTOCK,False,True,False
+AMGNUSDT,Trading,LinearPerpetual,AMGN,USDT,2026-07-31 09:20:35+00:00,,stock,US,480,AMGN,False,True,False
+AMZNUSDT,Trading,LinearPerpetual,AMZN,USDT,2026-04-28 08:06:27+00:00,,stock,US,480,AMZN,False,True,False
+AMZUUSDT,Trading,LinearPerpetual,AMZU,USDT,2026-09-18 10:23:23+00:00,,stock,US,480,AMZU,False,True,False
+ANDDUSDT,Trading,LinearPerpetual,ANDD,USDT,2026-11-25 10:16:29+00:00,,ETF,US,480,ANDD,False,True,False
+ANETUSDT,Trading,LinearPerpetual,ANET,USDT,2026-08-20 07:56:14+00:00,,stock,US,480,ANET,False,True,False
+ANIMEUSDT,Trading,LinearPerpetual,ANIME,USDT,2025-01-23 14:20:24+00:00,,,,240,ANIME,True,False,True
+ANKRUSDT,Trading,LinearPerpetual,ANKR,USDT,2021-11-24 00:00:00+00:00,,,,480,ANKR,True,False,True
+ANTAUSDT,Trading,LinearPerpetual,ANTA,USDT,2026-11-17 11:34:18+00:00,,stock,US,480,ANTA,False,True,False
+ANTUSDT,Trading,LinearPerpetual,ANT,USDT,2026-07-13 09:27:04+00:00,,stock,US,480,ANT,False,True,True
+ANUUUSDT,Trading,LinearPerpetual,ANUU,USDT,2026-12-08 09:29:53+00:00,,ETF,US,480,ANUU,False,True,False
+APEUSDT,Trading,LinearPerpetual,APE,USDT,2022-03-18 02:44:37+00:00,,,,480,APE,True,False,True
+APEXUSDT,Trading,LinearPerpetual,APEX,USDT,2025-09-28 08:18:13+00:00,,,,240,APEX,True,False,False
+API3USDT,Trading,LinearPerpetual,API3,USDT,2022-02-28 03:30:09+00:00,,,,240,API3,True,False,True
+APLDUSDT,Trading,LinearPerpetual,APLD,USDT,2026-07-17 10:50:33+00:00,,stock,US,480,APLD,False,True,False
+APPSTOCKUSDT,Trading,LinearPerpetual,APPSTOCK,USDT,2026-07-16 09:58:33+00:00,,stock,US,480,APPSTOCK,False,True,False
+APRUSDT,Trading,LinearPerpetual,APR,USDT,2025-10-23 12:17:47+00:00,,innovation,,240,APR,True,False,True
+APTUSDT,Trading,LinearPerpetual,APT,USDT,2022-10-18 15:34:32+00:00,,,,480,APT,True,False,True
+ARBUSDT,Trading,LinearPerpetual,ARB,USDT,2023-03-23 09:27:40+00:00,,,,480,ARB,True,False,True
+ARCUSDT,Trading,LinearPerpetual,ARC,USDT,2025-01-03 08:16:18+00:00,,,,240,ARC,True,False,True
+ARIAUSDT,Trading,LinearPerpetual,ARIA,USDT,2025-09-03 12:47:05+00:00,,innovation,,240,ARIA,True,False,True
+ARKKUSDT,Trading,LinearPerpetual,ARKK,USDT,2026-07-20 09:09:16+00:00,,ETF,US,480,ARKK,False,True,False
+ARKMUSDT,Trading,LinearPerpetual,ARKM,USDT,2023-07-28 01:41:11+00:00,,,,480,ARKM,True,False,True
+ARKUSDT,Trading,LinearPerpetual,ARK,USDT,2023-08-01 05:55:17+00:00,,,,240,ARK,True,False,True
+ARMUSDT,Trading,LinearPerpetual,ARM,USDT,2026-05-13 08:07:07+00:00,,stock,US,480,ARM,False,True,False
+ARPAUSDT,Trading,LinearPerpetual,ARPA,USDT,2022-04-19 12:01:43+00:00,,,,480,ARPA,True,False,True
+ARTYSTOCKUSDT,Trading,LinearPerpetual,ARTYSTOCK,USDT,2026-11-19 11:32:14+00:00,,ETF,US,480,ARTYSTOCK,False,True,False
+ARUSDT,Trading,LinearPerpetual,AR,USDT,2021-12-20 05:39:22+00:00,,,,480,AR,True,False,True
+ARXUSDT,Trading,LinearPerpetual,ARX,USDT,2026-06-23 03:49:05+00:00,,innovation,,240,ARX,True,False,True
+ASMLUSDT,Trading,LinearPerpetual,ASML,USDT,2026-06-26 07:43:43+00:00,,stock,US,480,ASML,False,True,False
+ASRUSDT,Trading,LinearPerpetual,ASR,USDT,2025-08-14 09:18:18+00:00,,innovation,,240,ASR,True,False,True
+ASTERUSDT,Trading,LinearPerpetual,ASTER,USDT,2025-09-19 07:46:33+00:00,,,,240,ASTER,True,False,True
+ASTRUSDT,Trading,LinearPerpetual,ASTR,USDT,2022-04-04 03:48:42+00:00,,,,480,ASTR,True,False,True
+ASTSUSDT,Trading,LinearPerpetual,ASTS,USDT,2026-06-04 08:53:25+00:00,,stock,US,480,ASTS,False,True,False
+ATHUSDT,Trading,LinearPerpetual,ATH,USDT,2024-06-13 09:01:44+00:00,,,,240,ATH,True,False,True
+ATOMUSDT,Trading,LinearPerpetual,ATOM,USDT,2021-10-11 00:00:00+00:00,,,,480,ATOM,True,False,True
+ATUSDT,Trading,LinearPerpetual,AT,USDT,2025-10-29 13:53:36+00:00,,innovation,,240,AT,True,False,True
+AUCTIONUSDT,Trading,LinearPerpetual,AUCTION,USDT,2023-07-28 06:34:30+00:00,,,,240,AUCTION,True,False,True
+AUSDT,Trading,LinearPerpetual,A,USDT,2025-05-28 08:20:02+00:00,,,,240,A,True,False,True
+AVAAIUSDT,Trading,LinearPerpetual,AVAAI,USDT,2025-01-08 08:32:06+00:00,,,,240,AVAAI,True,False,True
+AVAUSDT,Trading,LinearPerpetual,AVA,USDT,2024-12-16 10:11:33+00:00,,,,240,AVA,True,False,True
+AVAXUSDT,Trading,LinearPerpetual,AVAX,USDT,2021-09-15 00:00:00+00:00,,,,480,AVAX,True,False,True
+AVGOUSDT,Trading,LinearPerpetual,AVGO,USDT,2026-05-12 08:12:28+00:00,,stock,US,480,AVGO,False,True,False
+AVNTUSDT,Trading,LinearPerpetual,AVNT,USDT,2025-09-09 14:05:37+00:00,,innovation,,240,AVNT,True,False,True
+AWEUSDT,Trading,LinearPerpetual,AWE,USDT,2025-05-22 09:09:48+00:00,,innovation,,240,AWE,True,False,True
+AXISUSDT,Trading,LinearPerpetual,AXIS,USDT,2026-10-21 13:04:43+00:00,,innovation,,240,AXIS,True,False,False
+AXLUSDT,Trading,LinearPerpetual,AXL,USDT,2023-12-07 09:32:30+00:00,,,,240,AXL,True,False,True
+AXPUSDT,Trading,LinearPerpetual,AXP,USDT,2026-10-23 10:21:59+00:00,,stock,US,480,AXP,False,True,False
+AXSUSDT,Trading,LinearPerpetual,AXS,USDT,2021-08-12 00:00:00+00:00,,,,480,AXS,True,False,True
+AXTIUSDT,Trading,LinearPerpetual,AXTI,USDT,2026-06-16 09:58:02+00:00,,stock,US,480,AXTI,False,True,False
+AZTECUSDT,Trading,LinearPerpetual,AZTEC,USDT,2026-02-12 07:27:46+00:00,,innovation,,240,AZTEC,True,False,True
+B2USDT,Trading,LinearPerpetual,B2,USDT,2025-06-09 09:18:43+00:00,,innovation,,240,B2,True,False,True
+B3USDT,Trading,LinearPerpetual,B3,USDT,2025-02-12 10:16:21+00:00,,,,240,B3,True,False,True
+BABAUSDT,Trading,LinearPerpetual,BABA,USDT,2026-05-13 08:03:12+00:00,,stock,US,480,BABA,False,True,False
+BABYUSDT,Trading,LinearPerpetual,BABY,USDT,2025-04-03 09:34:35+00:00,,,,240,BABY,True,False,True
+BACUSDT,Trading,LinearPerpetual,BAC,USDT,2026-08-04 10:05:53+00:00,,stock,US,480,BAC,False,True,False
+BANANAS31USDT,Trading,LinearPerpetual,BANANAS31,USDT,2025-03-28 09:29:10+00:00,,,,240,BANANAS31,True,False,True
+BANANAUSDT,Trading,LinearPerpetual,BANANA,USDT,2024-07-19 10:49:43+00:00,,,,240,BANANA,True,False,True
+BANDUSDT,Trading,LinearPerpetual,BAND,USDT,2022-02-18 06:51:56+00:00,,,,480,BAND,True,False,True
+BANKUSDT,Trading,LinearPerpetual,BANK,USDT,2025-05-08 08:51:51+00:00,,innovation,,240,BANK,True,False,True
+BANUSDT,Trading,LinearPerpetual,BAN,USDT,2024-11-18 08:39:50+00:00,,,,240,BAN,True,False,True
+BARDUSDT,Trading,LinearPerpetual,BARD,USDT,2025-09-16 09:48:57+00:00,,,,60,BARD,True,False,True
+BASEDUSDT,Trading,LinearPerpetual,BASED,USDT,2026-03-30 08:23:42+00:00,,innovation,,240,BASED,True,False,True
+BATUSDT,Trading,LinearPerpetual,BAT,USDT,2021-11-24 00:00:00+00:00,,,,480,BAT,True,False,True
+BAUSDT,Trading,LinearPerpetual,BA,USDT,2026-10-23 10:26:19+00:00,,stock,US,480,BA,False,True,False
+BBUSDT,Trading,LinearPerpetual,BB,USDT,2024-05-14 11:41:00+00:00,,,,240,BB,True,False,True
+BBXUSDT,Trading,LinearPerpetual,BBX,USDT,2026-06-23 08:15:16+00:00,,stock,US,480,BBX,False,True,False
+BCHUSDT,Trading,LinearPerpetual,BCH,USDT,2018-01-01 00:00:00+00:00,,,,480,BCH,True,False,True
+BEAMUSDT,Trading,LinearPerpetual,BEAM,USDT,2023-11-14 09:48:16+00:00,,,,240,BEAM,True,False,False
+BEATUSDT,Trading,LinearPerpetual,BEAT,USDT,2025-11-21 10:53:53+00:00,,innovation,,240,BEAT,True,False,True
+BELUSDT,Trading,LinearPerpetual,BEL,USDT,2022-06-17 05:59:45+00:00,,,,480,BEL,True,False,True
+BERAUSDT,Trading,LinearPerpetual,BERA,USDT,2025-02-06 13:16:28+00:00,,,,240,BERA,True,False,True
+BEUSDT,Trading,LinearPerpetual,BE,USDT,2026-05-28 08:35:42+00:00,,stock,US,480,BE,False,True,False
+BICOUSDT,Trading,LinearPerpetual,BICO,USDT,2021-12-02 11:40:17+00:00,,,,480,BICO,True,False,True
+BIGTIMEUSDT,Trading,LinearPerpetual,BIGTIME,USDT,2023-10-12 08:35:45+00:00,,,,240,BIGTIME,True,False,True
+BIIBUSDT,Trading,LinearPerpetual,BIIB,USDT,2026-08-05 10:05:18+00:00,,stock,US,480,BIIB,False,True,False
+BILIUSDT,Trading,LinearPerpetual,BILI,USDT,2026-12-01 08:41:16+00:00,,stock,US,480,BILI,False,True,False
+BILLUSDT,Trading,LinearPerpetual,BILL,USDT,2026-05-06 06:42:18+00:00,,innovation,,240,BILL,True,False,True
+BIOUSDT,Trading,LinearPerpetual,BIO,USDT,2024-12-24 09:54:54+00:00,,,,240,BIO,True,False,True
+BIRBUSDT,Trading,LinearPerpetual,BIRB,USDT,2026-01-28 11:12:45+00:00,,innovation,,240,BIRB,True,False,True
+BITOUSDT,Trading,LinearPerpetual,BITO,USDT,2026-07-27 10:19:05+00:00,,ETF,US,480,BITO,False,True,False
+BKNGUSDT,Trading,LinearPerpetual,BKNG,USDT,2026-10-30 08:41:37+00:00,,stock,US,480,BKNG,False,True,False
+BLENDUSDT,Trading,LinearPerpetual,BLEND,USDT,2026-04-29 09:38:28+00:00,,innovation,,240,BLEND,True,False,False
+BLESSUSDT,Trading,LinearPerpetual,BLESS,USDT,2025-09-24 10:05:05+00:00,,innovation,,240,BLESS,True,False,True
+BLUAIUSDT,Trading,LinearPerpetual,BLUAI,USDT,2025-10-23 11:38:48+00:00,,innovation,,240,BLUAI,True,False,True
+BLURUSDT,Trading,LinearPerpetual,BLUR,USDT,2023-02-15 02:33:07+00:00,,,,480,BLUR,True,False,True
+BMNRUSDT,Trading,LinearPerpetual,BMNR,USDT,2026-05-14 07:59:22+00:00,,stock,US,480,BMNR,False,True,False
+BMNUUSDT,Trading,LinearPerpetual,BMNU,USDT,2026-10-09 09:26:17+00:00,,ETF,US,480,BMNU,False,True,False
+BMTUSDT,Trading,LinearPerpetual,BMT,USDT,2025-03-13 07:58:44+00:00,,innovation,,240,BMT,True,False,True
+BNBUSDT,Trading,LinearPerpetual,BNB,USDT,2021-06-29 07:18:00+00:00,,,,480,BNB,True,False,True
+BNCUSDT,Trading,LinearPerpetual,BNC,USDT,2026-07-16 09:21:28+00:00,,stock,US,480,BNC,False,True,False
+BNTUSDT,Trading,LinearPerpetual,BNT,USDT,2023-08-07 05:18:53+00:00,,,,480,BNT,True,False,True
+BOBAUSDT,Trading,LinearPerpetual,BOBA,USDT,2022-04-06 07:56:01+00:00,,innovation,,480,BOBA,True,False,False
+BOMEUSDT,Trading,LinearPerpetual,BOME,USDT,2024-03-15 08:52:25+00:00,,,,240,BOME,True,False,True
+BOTUSDT,Trading,LinearPerpetual,BOT,USDT,2026-07-01 08:01:48+00:00,,stock,US,480,BOT,False,True,False
+BRETTUSDT,Trading,LinearPerpetual,BRETT,USDT,2024-04-26 08:17:24+00:00,,,,240,BRETT,True,False,True
+BREVUSDT,Trading,LinearPerpetual,BREV,USDT,2025-12-30 12:56:05+00:00,,,,240,BREV,True,False,True
+BRKBUSDT,Trading,LinearPerpetual,BRKB,USDT,2026-07-30 09:53:38+00:00,,stock,US,480,BRKB,False,True,False
+BROCCOLIUSDT,Trading,LinearPerpetual,BROCCOLI,USDT,2025-02-14 12:11:51+00:00,,innovation,,240,BROCCOLI,True,False,False
+BRUSDT,Trading,LinearPerpetual,BR,USDT,2025-03-20 13:19:48+00:00,,,,240,BR,True,False,True
+BSBUSDT,Trading,LinearPerpetual,BSB,USDT,2026-03-26 04:49:01+00:00,,innovation,,240,BSB,True,False,True
+BSPUSDT,Trading,LinearPerpetual,BSP,USDT,2026-07-06 08:05:55+00:00,,stock,US,480,BSP,False,True,False
+BSVUSDT,Trading,LinearPerpetual,BSV,USDT,2021-12-10 03:08:28+00:00,,,,240,BSV,True,False,True
+BTCUSDT,Trading,LinearPerpetual,BTC,USDT,2020-03-15 00:00:00+00:00,,,,480,BTC,True,False,True
+BTDRUSDT,Trading,LinearPerpetual,BTDR,USDT,2026-09-10 09:08:38+00:00,,stock,US,480,BTDR,False,True,False
+BTRUSDT,Trading,LinearPerpetual,BTR,USDT,2025-08-27 11:11:56+00:00,,innovation,,240,BTR,True,False,True
+BTWUSDT,Trading,LinearPerpetual,BTW,USDT,2026-06-05 08:07:58+00:00,,,,60,BTW,True,False,True
+BUSDT,Trading,LinearPerpetual,B,USDT,2025-05-23 06:10:46+00:00,,,,240,B,True,False,True
+BWETUSDT,Trading,LinearPerpetual,BWET,USDT,2026-10-09 09:22:25+00:00,,ETF,US,480,BWET,False,True,False
+BXUSDT,Trading,LinearPerpetual,BX,USDT,2026-07-17 10:49:21+00:00,,stock,US,480,BX,False,True,False
+BYDUSDT,Trading,LinearPerpetual,BYD,USDT,2026-09-07 06:08:33+00:00,,stock,HK,480,BYD,False,True,False
+BZUSDT,Trading,LinearPerpetual,BZ,USDT,2026-05-13 08:08:32+00:00,,commodity,,480,BZ,False,True,False
+C98USDT,Trading,LinearPerpetual,C98,USDT,2021-10-25 00:00:00+00:00,,,,480,C98,True,False,True
+CAKEUSDT,Trading,LinearPerpetual,CAKE,USDT,2023-11-03 10:00:36+00:00,,,,240,CAKE,True,False,True
+CAPUSDT,Trading,LinearPerpetual,CAP,USDT,2026-06-29 03:28:27+00:00,,innovation,,240,CAP,True,False,True
+CARVUSDT,Trading,LinearPerpetual,CARV,USDT,2024-10-16 08:41:15+00:00,,,,240,CARV,True,False,True
+CASHCATUSDT,Trading,LinearPerpetual,CASHCAT,USDT,2026-08-05 10:00:43+00:00,,innovation,,240,CASHCAT,True,False,False
+CATIUSDT,Trading,LinearPerpetual,CATI,USDT,2024-09-09 08:15:12+00:00,,,,240,CATI,True,False,True
+CATSTOCKUSDT,Trading,LinearPerpetual,CATSTOCK,USDT,2026-07-02 09:55:23+00:00,,stock,US,480,CATSTOCK,False,True,False
+CBRSUSDT,Trading,LinearPerpetual,CBRS,USDT,2026-05-19 08:24:45+00:00,,stock,US,480,CBRS,False,True,False
+CCUSDT,Trading,LinearPerpetual,CC,USDT,2025-10-31 13:20:55+00:00,,,,240,CC,True,False,True
+CEGUSDT,Trading,LinearPerpetual,CEG,USDT,2026-11-03 10:21:17+00:00,,stock,US,480,CEG,False,True,False
+CELOUSDT,Trading,LinearPerpetual,CELO,USDT,2022-01-05 07:26:22+00:00,,,,480,CELO,True,False,True
+CETUSUSDT,Trading,LinearPerpetual,CETUS,USDT,2024-02-05 03:44:03+00:00,,,,240,CETUS,True,False,True
+CFGUSDT,Trading,LinearPerpetual,CFG,USDT,2026-03-17 04:02:55+00:00,,,,240,CFG,True,False,True
+CFXUSDT,Trading,LinearPerpetual,CFX,USDT,2023-02-20 09:05:25+00:00,,,,480,CFX,True,False,True
+CGNXUSDT,Trading,LinearPerpetual,CGNX,USDT,2026-09-10 09:10:26+00:00,,stock,US,480,CGNX,False,True,False
+CGPTUSDT,Trading,LinearPerpetual,CGPT,USDT,2025-01-10 10:47:27+00:00,,,,240,CGPT,True,False,True
+CHILLGUYUSDT,Trading,LinearPerpetual,CHILLGUY,USDT,2024-11-21 09:38:17+00:00,,,,240,CHILLGUY,True,False,True
+CHIPUSDT,Trading,LinearPerpetual,CHIP,USDT,2026-04-16 09:18:50+00:00,,,,240,CHIP,True,False,True
+CHRUSDT,Trading,LinearPerpetual,CHR,USDT,2021-11-18 00:00:00+00:00,,,,480,CHR,True,False,True
+CHZUSDT,Trading,LinearPerpetual,CHZ,USDT,2021-10-12 00:00:00+00:00,,,,480,CHZ,True,False,True
+CIENUSDT,Trading,LinearPerpetual,CIEN,USDT,2026-06-29 08:30:08+00:00,,stock,US,480,CIEN,False,True,False
+CIFRUSDT,Trading,LinearPerpetual,CIFR,USDT,2026-08-07 10:23:04+00:00,,stock,US,480,CIFR,False,True,False
+CKBUSDT,Trading,LinearPerpetual,CKB,USDT,2022-02-15 04:59:08+00:00,,,,480,CKB,True,False,True
+CLANKERUSDT,Trading,LinearPerpetual,CLANKER,USDT,2025-04-28 10:16:10+00:00,,innovation,,240,CLANKER,True,False,True
+CLOUSDT,Trading,LinearPerpetual,CLO,USDT,2025-10-17 11:42:17+00:00,,innovation,,240,CLO,True,False,True
+CLSKUSDT,Trading,LinearPerpetual,CLSK,USDT,2026-08-04 10:04:35+00:00,,stock,US,480,CLSK,False,True,False
+CLUSDT,Trading,LinearPerpetual,CL,USDT,2026-03-24 07:45:20+00:00,,commodity,,480,CL,False,True,False
+COAIUSDT,Trading,LinearPerpetual,COAI,USDT,2025-10-02 08:35:07+00:00,,innovation,,240,COAI,True,False,True
+COHRUSDT,Trading,LinearPerpetual,COHR,USDT,2026-06-16 09:55:09+00:00,,stock,US,480,COHR,False,True,False
+COINUSDT,Trading,LinearPerpetual,COIN,USDT,2026-04-29 08:18:38+00:00,,stock,US,480,COIN,False,True,False
+COMPUSDT,Trading,LinearPerpetual,COMP,USDT,2021-08-12 00:00:00+00:00,,,,480,COMP,True,False,True
+CONLUSDT,Trading,LinearPerpetual,CONL,USDT,2026-09-16 10:24:44+00:00,,ETF,US,480,CONL,False,True,False
+COOKIEUSDT,Trading,LinearPerpetual,COOKIE,USDT,2025-01-07 07:32:59+00:00,,,,240,COOKIE,True,False,True
+COREUSDT,Trading,LinearPerpetual,CORE,USDT,2023-02-09 07:25:14+00:00,,,,480,CORE,True,False,False
+CORZUSDT,Trading,LinearPerpetual,CORZ,USDT,2026-09-18 09:21:08+00:00,,stock,US,480,CORZ,False,True,False
+COSTUSDT,Trading,LinearPerpetual,COST,USDT,2026-07-08 08:44:59+00:00,,stock,US,480,COST,False,True,False
+COTIUSDT,Trading,LinearPerpetual,COTI,USDT,2021-12-02 11:38:37+00:00,,,,480,COTI,True,False,True
+COWUSDT,Trading,LinearPerpetual,COW,USDT,2024-11-08 10:06:41+00:00,,,,240,COW,True,False,True
+CPUSDT,Trading,LinearPerpetual,CP,USDT,2026-09-04 07:42:00+00:00,,innovation,,240,CP,True,False,False
+CRCLUSDT,Trading,LinearPerpetual,CRCL,USDT,2026-05-06 08:29:26+00:00,,stock,US,480,CRCL,False,True,False
+CRDOUSDT,Trading,LinearPerpetual,CRDO,USDT,2026-06-23 08:18:57+00:00,,stock,US,480,CRDO,False,True,False
+CRMLUSDT,Trading,LinearPerpetual,CRML,USDT,2026-10-23 10:24:27+00:00,,stock,US,480,CRML,False,True,False
+CRMUSDT,Trading,LinearPerpetual,CRM,USDT,2026-07-23 09:42:36+00:00,,stock,US,480,CRM,False,True,False
+CROSSUSDT,Trading,LinearPerpetual,CROSS,USDT,2025-07-10 11:01:40+00:00,,,,240,CROSS,True,False,True
+CROUSDT,Trading,LinearPerpetual,CRO,USDT,2021-11-23 00:00:00+00:00,,,,480,CRO,True,False,False
+CRVUSDT,Trading,LinearPerpetual,CRV,USDT,2021-10-25 00:00:00+00:00,,,,480,CRV,True,False,True
+CRWDUSDT,Trading,LinearPerpetual,CRWD,USDT,2026-07-03 07:53:21+00:00,,stock,US,480,CRWD,False,True,False
+CRWVUSDT,Trading,LinearPerpetual,CRWV,USDT,2026-05-12 08:21:51+00:00,,stock,US,480,CRWV,False,True,False
+CSCOUSDT,Trading,LinearPerpetual,CSCO,USDT,2026-05-20 07:46:15+00:00,,stock,US,480,CSCO,False,True,False
+CSOPSAMSUNG2LUSDT,Trading,LinearPerpetual,CSOPSAMSUNG2L,USDT,2026-08-11 06:59:09+00:00,,ETF,HK,480,CSOPSAMSUNG2L,False,True,False
+CSOPSKHYNIX2LUSDT,Trading,LinearPerpetual,CSOPSKHYNIX2L,USDT,2026-08-11 06:51:31+00:00,,ETF,HK,480,CSOPSKHYNIX2L,False,True,False
+CSTOCKUSDT,Trading,LinearPerpetual,CSTOCK,USDT,2026-10-23 10:20:35+00:00,,stock,US,480,CSTOCK,False,True,False
+CTRUSDT,Trading,LinearPerpetual,CTR,USDT,2026-06-09 08:28:33+00:00,,innovation,,240,CTR,True,False,True
+CTUSDT,Trading,LinearPerpetual,CT,USDT,2026-10-01 08:45:28+00:00,,,,240,CT,True,False,True
+CUSDT,Trading,LinearPerpetual,C,USDT,2025-07-15 10:22:48+00:00,,innovation,,240,C,True,False,True
+CVCUSDT,Trading,LinearPerpetual,CVC,USDT,2021-11-30 15:20:51+00:00,,,,480,CVC,True,False,True
+CVNAUSDT,Trading,LinearPerpetual,CVNA,USDT,2026-09-29 08:55:39+00:00,,stock,US,480,CVNA,False,True,False
+CVXSTOCKUSDT,Trading,LinearPerpetual,CVXSTOCK,USDT,2026-09-03 09:16:09+00:00,,stock,US,480,CVXSTOCK,False,True,False
+CVXUSDT,Trading,LinearPerpetual,CVX,USDT,2022-04-20 07:38:02+00:00,,,,240,CVX,True,False,True
+CXMTUSDT,Trading,LinearPerpetual,CXMT,USDT,2026-07-27 08:13:38+00:00,,stock,CN,480,CXMT,False,True,False
+CYBERUSDT,Trading,LinearPerpetual,CYBER,USDT,2023-08-15 18:26:55+00:00,,,,240,CYBER,True,False,True
+CYPHUSDT,Trading,LinearPerpetual,CYPH,USDT,2026-09-21 09:37:04+00:00,,stock,US,480,CYPH,False,True,False
+CYSUSDT,Trading,LinearPerpetual,CYS,USDT,2025-12-12 11:05:44+00:00,,innovation,,240,CYS,True,False,True
+DAMDUSDT,Trading,LinearPerpetual,DAMD,USDT,2026-12-08 09:32:21+00:00,,ETF,US,480,DAMD,False,True,False
+DASHUSDT,Trading,LinearPerpetual,DASH,USDT,2021-10-12 00:00:00+00:00,,,,480,DASH,True,False,True
+DATAUSDT,Trading,LinearPerpetual,DATA,USDT,2026-06-30 10:30:31+00:00,,,,240,DATA,True,False,False
+DBRUSDT,Trading,LinearPerpetual,DBR,USDT,2024-10-17 10:42:10+00:00,,innovation,,240,DBR,True,False,False
+DDOGUSDT,Trading,LinearPerpetual,DDOG,USDT,2026-08-18 09:23:46+00:00,,stock,US,480,DDOG,False,True,False
+DEEPUSDT,Trading,LinearPerpetual,DEEP,USDT,2024-10-17 11:49:14+00:00,,,,480,DEEP,True,False,True
+DELLUSDT,Trading,LinearPerpetual,DELL,USDT,2026-06-02 08:06:43+00:00,,stock,US,480,DELL,False,True,False
+DEXEUSDT,Trading,LinearPerpetual,DEXE,USDT,2024-07-25 09:08:59+00:00,,,,240,DEXE,True,False,True
+DGAIUSDT,Trading,LinearPerpetual,DGAI,USDT,2026-09-04 07:39:39+00:00,,innovation,,240,DGAI,True,False,False
+DIAUSDT,Trading,LinearPerpetual,DIA,USDT,2025-07-23 07:48:53+00:00,,,,240,DIA,True,False,True
+DISUSDT,Trading,LinearPerpetual,DIS,USDT,2026-11-27 08:24:32+00:00,,stock,US,480,DIS,False,True,False
+DJTUSDT,Trading,LinearPerpetual,DJT,USDT,2026-08-25 10:26:10+00:00,,stock,US,480,DJT,False,True,False
+DKNGUSDT,Trading,LinearPerpetual,DKNG,USDT,2026-07-20 09:05:52+00:00,,stock,US,480,DKNG,False,True,False
+DNAUSDT,Trading,LinearPerpetual,DNA,USDT,2026-10-16 11:05:31+00:00,,innovation,,240,DNA,True,False,False
+DOGEUSDT,Trading,LinearPerpetual,DOGE,USDT,2021-06-02 10:44:00+00:00,,,,480,DOGE,True,False,True
+DOLOUSDT,Trading,LinearPerpetual,DOLO,USDT,2025-07-28 08:54:10+00:00,,innovation,,240,DOLO,True,False,True
+DOODUSDT,Trading,LinearPerpetual,DOOD,USDT,2025-05-09 13:20:33+00:00,,innovation,,240,DOOD,True,False,True
+DOSUSDT,Trading,LinearPerpetual,DOS,USDT,2026-08-12 06:12:10+00:00,,innovation,,240,DOS,True,False,True
+DOTUSDT,Trading,LinearPerpetual,DOT,USDT,2021-03-18 09:34:00+00:00,,,,480,DOT,True,False,True
+DRAMUSDT,Trading,LinearPerpetual,DRAM,USDT,2026-05-19 08:21:54+00:00,,ETF,US,480,DRAM,False,True,False
+DRVUSDT,Trading,LinearPerpetual,DRV,USDT,2026-10-16 08:19:03+00:00,,,,240,DRV,True,False,False
+DUOLUSDT,Trading,LinearPerpetual,DUOL,USDT,2026-11-06 09:13:03+00:00,,stock,US,480,DUOL,False,True,False
+DUSKUSDT,Trading,LinearPerpetual,DUSK,USDT,2021-12-16 16:45:30+00:00,,,,480,DUSK,True,False,True
+DYDXUSDT,Trading,LinearPerpetual,DYDX,USDT,2021-10-11 00:00:00+00:00,,,,480,DYDX,True,False,True
+DYMUSDT,Trading,LinearPerpetual,DYM,USDT,2024-02-07 02:36:50+00:00,,,,240,DYM,True,False,True
+EBAYUSDT,Trading,LinearPerpetual,EBAY,USDT,2026-08-07 10:27:02+00:00,,stock,US,480,EBAY,False,True,False
+EDENUSDT,Trading,LinearPerpetual,EDEN,USDT,2025-09-30 11:43:24+00:00,,,,240,EDEN,True,False,True
+EDGEUSDT,Trading,LinearPerpetual,EDGE,USDT,2026-03-20 03:37:34+00:00,,,,240,EDGE,True,False,True
+EDUUSDT,Trading,LinearPerpetual,EDU,USDT,2023-05-05 07:55:34+00:00,,,,480,EDU,True,False,True
+EGLDUSDT,Trading,LinearPerpetual,EGLD,USDT,2021-11-22 16:00:00+00:00,,,,60,EGLD,True,False,True
+EIDOUSDT,Trading,LinearPerpetual,EIDO,USDT,2026-10-27 09:26:57+00:00,,ETF,US,480,EIDO,False,True,False
+EIGENUSDT,Trading,LinearPerpetual,EIGEN,USDT,2024-08-06 03:43:33+00:00,,,,240,EIGEN,True,False,True
+ELSAUSDT,Trading,LinearPerpetual,ELSA,USDT,2026-01-22 07:22:15+00:00,,innovation,,240,ELSA,True,False,True
+ENAUSDT,Trading,LinearPerpetual,ENA,USDT,2024-04-02 09:42:46+00:00,,,,240,ENA,True,False,True
+ENJUSDT,Trading,LinearPerpetual,ENJ,USDT,2021-10-31 16:00:00+00:00,,,,480,ENJ,True,False,True
+ENSOUSDT,Trading,LinearPerpetual,ENSO,USDT,2025-10-14 09:21:01+00:00,,,,240,ENSO,True,False,True
+ENSUSDT,Trading,LinearPerpetual,ENS,USDT,2021-11-12 00:00:00+00:00,,,,480,ENS,True,False,True
+EQTUSDT,Trading,LinearPerpetual,EQT,USDT,2026-10-27 09:27:43+00:00,,stock,US,480,EQT,False,True,False
+ERAUSDT,Trading,LinearPerpetual,ERA,USDT,2025-07-17 15:46:22+00:00,,,,240,ERA,True,False,True
+ESPORTSUSDT,Trading,LinearPerpetual,ESPORTS,USDT,2025-07-29 10:05:24+00:00,,innovation,,240,ESPORTS,True,False,True
+ESPUSDT,Trading,LinearPerpetual,ESP,USDT,2026-02-10 09:29:46+00:00,,,,240,ESP,True,False,True
+ETCUSDT,Trading,LinearPerpetual,ETC,USDT,2021-06-29 07:04:00+00:00,,,,480,ETC,True,False,True
+ETHBTCUSDT,Trading,LinearPerpetual,ETHBTC,USDT,2024-06-07 08:32:58+00:00,,,,480,ETHBTC,True,True,False
+ETHFIUSDT,Trading,LinearPerpetual,ETHFI,USDT,2024-03-18 13:16:43+00:00,,,,240,ETHFI,True,False,True
+ETHUSDT,Trading,LinearPerpetual,ETH,USDT,2021-03-15 00:00:00+00:00,,,,480,ETH,True,False,True
+ETNUSDT,Trading,LinearPerpetual,ETN,USDT,2026-11-19 11:30:45+00:00,,stock,US,480,ETN,False,True,False
+EULUSDT,Trading,LinearPerpetual,EUL,USDT,2025-10-14 08:30:33+00:00,,,,240,EUL,True,False,True
+EURUSDUSDT,Trading,LinearPerpetual,EURUSD,USDT,2026-09-08 09:09:56+00:00,,forex,,480,EURUSD,False,True,False
+EVAAUSDT,Trading,LinearPerpetual,EVAA,USDT,2025-10-17 11:39:26+00:00,,innovation,,240,EVAA,True,False,True
+EWJUSDT,Trading,LinearPerpetual,EWJ,USDT,2026-05-07 08:27:44+00:00,,ETF,US,480,EWJ,False,True,False
+EWTUSDT,Trading,LinearPerpetual,EWT,USDT,2026-06-04 08:54:46+00:00,,ETF,US,480,EWT,False,True,False
+EWYUSDT,Trading,LinearPerpetual,EWY,USDT,2026-05-07 08:23:44+00:00,,ETF,US,480,EWY,False,True,False
+EWZSUSDT,Trading,LinearPerpetual,EWZS,USDT,2026-10-30 08:43:49+00:00,,ETF,US,480,EWZS,False,True,False
+EWZUSDT,Trading,LinearPerpetual,EWZ,USDT,2026-08-31 09:36:37+00:00,,ETF,US,480,EWZ,False,True,False
+FARTCOINUSDT,Trading,LinearPerpetual,FARTCOIN,USDT,2024-12-20 08:37:27+00:00,,,,240,FARTCOIN,True,False,True
+FETUSDT,Trading,LinearPerpetual,FET,USDT,2026-12-04 10:07:15+00:00,,,,240,FET,True,False,True
+FFUSDT,Trading,LinearPerpetual,FF,USDT,2025-09-29 14:22:53+00:00,,,,240,FF,True,False,True
+FHEUSDT,Trading,LinearPerpetual,FHE,USDT,2026-01-07 07:40:01+00:00,,innovation,,240,FHE,True,False,True
+FIDAUSDT,Trading,LinearPerpetual,FIDA,USDT,2024-09-25 09:03:14+00:00,,,,240,FIDA,True,False,True
+FIGHTUSDT,Trading,LinearPerpetual,FIGHT,USDT,2026-01-23 11:42:16+00:00,,innovation,,240,FIGHT,True,False,True
+FILUSDT,Trading,LinearPerpetual,FIL,USDT,2021-06-29 07:15:00+00:00,,,,480,FIL,True,False,True
+FISVUSDT,Trading,LinearPerpetual,FISV,USDT,2026-11-06 09:11:05+00:00,,stock,US,480,FISV,False,True,False
+FLEXUSDT,Trading,LinearPerpetual,FLEX,USDT,2026-07-03 07:55:02+00:00,,stock,US,480,FLEX,False,True,False
+FLNCUSDT,Trading,LinearPerpetual,FLNC,USDT,2026-06-16 09:47:09+00:00,,stock,US,480,FLNC,False,True,False
+FLOCKUSDT,Trading,LinearPerpetual,FLOCK,USDT,2025-01-09 08:50:07+00:00,,innovation,,240,FLOCK,True,False,True
+FLOWUSDT,Trading,LinearPerpetual,FLOW,USDT,2021-11-25 16:00:00+00:00,,,,480,FLOW,True,False,True
+FLRUSDT,Trading,LinearPerpetual,FLR,USDT,2023-03-16 07:58:28+00:00,,,,480,FLR,True,False,False
+FLUIDUSDT,Trading,LinearPerpetual,FLUID,USDT,2025-09-24 11:47:47+00:00,,,,240,FLUID,True,False,True
+FLUXUSDT,Trading,LinearPerpetual,FLUX,USDT,2024-09-04 08:31:03+00:00,,,,240,FLUX,True,False,True
+FLYUSDT,Trading,LinearPerpetual,FLY,USDT,2026-07-20 09:08:12+00:00,,stock,US,480,FLY,False,True,False
+FNUSDT,Trading,LinearPerpetual,FN,USDT,2026-11-06 09:12:11+00:00,,stock,US,480,FN,False,True,False
+FOGOUSDT,Trading,LinearPerpetual,FOGO,USDT,2026-01-11 07:14:29+00:00,,,,240,FOGO,True,False,True
+FOLKSUSDT,Trading,LinearPerpetual,FOLKS,USDT,2025-12-09 11:06:22+00:00,,innovation,,240,FOLKS,True,False,True
+FORMSTOCKUSDT,Trading,LinearPerpetual,FORMSTOCK,USDT,2026-09-10 09:12:26+00:00,,stock,US,480,FORMSTOCK,False,True,False
+FORMUSDT,Trading,LinearPerpetual,FORM,USDT,2025-03-19 09:56:07+00:00,,,,240,FORM,True,False,True
+FUSDT,Trading,LinearPerpetual,F,USDT,2024-12-06 10:18:12+00:00,,,,240,F,True,False,True
+FUTUUSDT,Trading,LinearPerpetual,FUTU,USDT,2026-08-20 07:58:09+00:00,,stock,US,480,FUTU,False,True,False
+FWDIUSDT,Trading,LinearPerpetual,FWDI,USDT,2026-07-16 10:01:03+00:00,,stock,US,480,FWDI,False,True,False
+GALAUSDT,Trading,LinearPerpetual,GALA,USDT,2021-11-09 00:00:00+00:00,,,,480,GALA,True,False,True
+GASUSDT,Trading,LinearPerpetual,GAS,USDT,2023-10-23 07:09:12+00:00,,,,240,GAS,True,False,True
+GBPUSDUSDT,Trading,LinearPerpetual,GBPUSD,USDT,2026-09-08 09:12:11+00:00,,forex,,480,GBPUSD,False,True,False
+GDXUSDT,Trading,LinearPerpetual,GDX,USDT,2026-07-27 10:18:02+00:00,,ETF,US,480,GDX,False,True,False
+GENIUSUSDT,Trading,LinearPerpetual,GENIUS,USDT,2026-04-16 07:28:00+00:00,,innovation,,240,GENIUS,True,False,True
+GEUSDT,Trading,LinearPerpetual,GE,USDT,2026-07-31 09:13:34+00:00,,stock,US,480,GE,False,True,False
+GEVUSDT,Trading,LinearPerpetual,GEV,USDT,2026-07-10 09:50:21+00:00,,stock,US,480,GEV,False,True,False
+GIGADEVICEUSDT,Trading,LinearPerpetual,GIGADEVICE,USDT,2026-07-28 09:22:56+00:00,,stock,HK,480,GIGADEVICE,False,True,False
+GIGGLEUSDT,Trading,LinearPerpetual,GIGGLE,USDT,2025-10-09 12:13:32+00:00,,innovation,,240,GIGGLE,True,False,True
+GILDUSDT,Trading,LinearPerpetual,GILD,USDT,2026-07-31 09:19:16+00:00,,stock,US,480,GILD,False,True,False
+GLMUSDT,Trading,LinearPerpetual,GLM,USDT,2023-08-10 04:57:59+00:00,,,,240,GLM,True,False,True
+GLWUSDT,Trading,LinearPerpetual,GLW,USDT,2026-06-24 07:49:35+00:00,,stock,US,480,GLW,False,True,False
+GLXYUSDT,Trading,LinearPerpetual,GLXY,USDT,2026-11-17 11:35:39+00:00,,stock,US,480,GLXY,False,True,False
+GMESTOCKUSDT,Trading,LinearPerpetual,GMESTOCK,USDT,2026-07-27 10:13:37+00:00,,stock,US,480,GMESTOCK,False,True,False
+GMTUSDT,Trading,LinearPerpetual,GMT,USDT,2022-03-19 05:25:11+00:00,,,,480,GMT,True,False,True
+GMXUSDT,Trading,LinearPerpetual,GMX,USDT,2022-10-10 07:06:10+00:00,,,,480,GMX,True,False,True
+GOATUSDT,Trading,LinearPerpetual,GOAT,USDT,2024-10-22 10:44:24+00:00,,,,240,GOAT,True,False,True
+GOOGLUSDT,Trading,LinearPerpetual,GOOGL,USDT,2026-04-27 07:54:38+00:00,,stock,US,480,GOOGL,False,True,False
+GPROUSDT,Trading,LinearPerpetual,GPRO,USDT,2026-09-02 08:14:26+00:00,,stock,US,480,GPRO,False,True,False
+GPSUSDT,Trading,LinearPerpetual,GPS,USDT,2025-02-18 08:15:43+00:00,,innovation,,240,GPS,True,False,True
+GRALUSDT,Trading,LinearPerpetual,GRAL,USDT,2026-10-13 07:57:07+00:00,,stock,US,480,GRAL,False,True,False
+GRAMUSDT,Trading,LinearPerpetual,GRAM,USDT,2026-06-22 09:46:34+00:00,,,,240,GRAM,True,False,True
+GRASSUSDT,Trading,LinearPerpetual,GRASS,USDT,2024-10-15 10:12:03+00:00,,,,240,GRASS,True,False,True
+GRIFFAINUSDT,Trading,LinearPerpetual,GRIFFAIN,USDT,2024-12-20 08:39:59+00:00,,,,240,GRIFFAIN,True,False,True
+GRTUSDT,Trading,LinearPerpetual,GRT,USDT,2021-12-06 00:00:00+00:00,,,,480,GRT,True,False,True
+GRVTUSDT,Trading,LinearPerpetual,GRVT,USDT,2026-07-31 12:01:39+00:00,,innovation,,240,GRVT,True,False,True
+GSUSDT,Trading,LinearPerpetual,GS,USDT,2026-07-23 09:44:39+00:00,,stock,US,480,GS,False,True,False
+GTLBUSDT,Trading,LinearPerpetual,GTLB,USDT,2026-09-18 09:28:11+00:00,,stock,US,480,GTLB,False,True,False
+GWEIUSDT,Trading,LinearPerpetual,GWEI,USDT,2026-05-18 08:03:33+00:00,,innovation,,240,GWEI,True,False,True
+HAEDALUSDT,Trading,LinearPerpetual,HAEDAL,USDT,2025-04-30 11:29:53+00:00,,innovation,,240,HAEDAL,True,False,True
+HANAUSDT,Trading,LinearPerpetual,HANA,USDT,2025-10-17 11:33:05+00:00,,innovation,,240,HANA,True,False,True
+HANMIUSDT,Trading,LinearPerpetual,HANMI,USDT,2026-08-14 09:09:03+00:00,,stock,KR,480,HANMI,False,True,False
+HBARUSDT,Trading,LinearPerpetual,HBAR,USDT,2021-10-25 00:00:00+00:00,,,,480,HBAR,True,False,True
+HDUSDT,Trading,LinearPerpetual,HD,USDT,2026-08-19 09:04:02+00:00,,stock,US,480,HD,False,True,False
+HEIUSDT,Trading,LinearPerpetual,HEI,USDT,2025-02-14 09:23:35+00:00,,,,240,HEI,True,False,True
+HEMIUSDT,Trading,LinearPerpetual,HEMI,USDT,2025-09-23 13:00:37+00:00,,innovation,,240,HEMI,True,False,True
+HIMSUSDT,Trading,LinearPerpetual,HIMS,USDT,2026-07-03 07:49:33+00:00,,stock,US,480,HIMS,False,True,False
+HIVEUSDT,Trading,LinearPerpetual,HIVE,USDT,2024-12-23 10:34:00+00:00,,,,240,HIVE,True,False,True
+HMSTRUSDT,Trading,LinearPerpetual,HMSTR,USDT,2024-09-11 06:08:16+00:00,,,,240,HMSTR,True,False,True
+HNTUSDT,Trading,LinearPerpetual,HNT,USDT,2022-01-24 06:47:20+00:00,,,,480,HNT,True,False,True
+HOLOUSDT,Trading,LinearPerpetual,HOLO,USDT,2025-09-11 12:05:40+00:00,,,,240,HOLO,True,False,True
+HOMEUSDT,Trading,LinearPerpetual,HOME,USDT,2025-06-10 11:15:50+00:00,,,,240,HOME,True,False,True
+HOODUSDT,Trading,LinearPerpetual,HOOD,USDT,2026-04-22 08:57:42+00:00,,stock,US,480,HOOD,False,True,False
+HORIZONUSDT,Trading,LinearPerpetual,HORIZON,USDT,2026-09-11 07:31:29+00:00,,stock,HK,480,HORIZON,False,True,False
+HPEUSDT,Trading,LinearPerpetual,HPE,USDT,2026-06-26 07:45:03+00:00,,stock,US,480,HPE,False,True,False
+HUAHONGUSDT,Trading,LinearPerpetual,HUAHONG,USDT,2026-09-07 06:16:59+00:00,,stock,HK,480,HUAHONG,False,True,False
+HUMAUSDT,Trading,LinearPerpetual,HUMA,USDT,2025-05-26 13:01:54+00:00,,,,240,HUMA,True,False,True
+HUSDT,Trading,LinearPerpetual,H,USDT,2025-06-25 09:50:35+00:00,,,,240,H,True,False,True
+HUTUSDT,Trading,LinearPerpetual,HUT,USDT,2026-09-21 09:38:25+00:00,,stock,US,480,HUT,False,True,False
+HYPERUSDT,Trading,LinearPerpetual,HYPER,USDT,2025-04-22 12:07:07+00:00,,,,240,HYPER,True,False,True
+HYPEUSDT,Trading,LinearPerpetual,HYPE,USDT,2024-12-04 12:52:20+00:00,,,,480,HYPE,True,False,True
+HYUNDAIUSDT,Trading,LinearPerpetual,HYUNDAI,USDT,2026-06-04 02:44:09+00:00,,stock,KR,480,HYUNDAI,False,True,False
+IBITUSDT,Trading,LinearPerpetual,IBIT,USDT,2026-09-16 10:20:50+00:00,,ETF,US,480,IBIT,False,True,False
+IBKRUSDT,Trading,LinearPerpetual,IBKR,USDT,2026-10-23 10:17:49+00:00,,stock,US,480,IBKR,False,True,False
+IBMUSDT,Trading,LinearPerpetual,IBM,USDT,2026-06-05 08:14:35+00:00,,stock,US,480,IBM,False,True,False
+ICNTUSDT,Trading,LinearPerpetual,ICNT,USDT,2025-07-03 11:00:16+00:00,,,,240,ICNT,True,False,True
+ICPUSDT,Trading,LinearPerpetual,ICP,USDT,2021-09-15 00:00:00+00:00,,,,480,ICP,True,False,True
+IDOLUSDT,Trading,LinearPerpetual,IDOL,USDT,2026-11-13 09:43:35+00:00,,innovation,,240,IDOL,True,False,True
+IDUSDT,Trading,LinearPerpetual,ID,USDT,2023-03-24 06:29:48+00:00,,,,480,ID,True,False,True
+IGVUSDT,Trading,LinearPerpetual,IGV,USDT,2026-11-19 11:29:37+00:00,,ETF,US,480,IGV,False,True,False
+ILMNUSDT,Trading,LinearPerpetual,ILMN,USDT,2026-12-01 08:39:32+00:00,,stock,US,480,ILMN,False,True,False
+ILVUSDT,Trading,LinearPerpetual,ILV,USDT,2021-11-26 00:00:00+00:00,,,,240,ILV,True,False,True
+IMXUSDT,Trading,LinearPerpetual,IMX,USDT,2021-11-24 00:00:00+00:00,,,,240,IMX,True,False,True
+INFQUSDT,Trading,LinearPerpetual,INFQ,USDT,2026-08-26 09:54:51+00:00,,stock,US,480,INFQ,False,True,False
+INITUSDT,Trading,LinearPerpetual,INIT,USDT,2025-04-14 07:34:53+00:00,,,,60,INIT,True,False,True
+INJUSDT,Trading,LinearPerpetual,INJ,USDT,2022-08-17 00:00:00+00:00,,,,480,INJ,True,False,True
+INTCUSDT,Trading,LinearPerpetual,INTC,USDT,2026-04-22 08:55:42+00:00,,stock,US,480,INTC,False,True,False
+INTUUSDT,Trading,LinearPerpetual,INTU,USDT,2026-08-25 10:35:48+00:00,,stock,US,480,INTU,False,True,False
+INTWUSDT,Trading,LinearPerpetual,INTW,USDT,2026-07-14 08:00:53+00:00,,ETF,US,480,INTW,False,True,False
+INUSDT,Trading,LinearPerpetual,IN,USDT,2025-08-07 10:17:01+00:00,,innovation,,240,IN,True,False,True
+INXUSDT,Trading,LinearPerpetual,INX,USDT,2026-01-29 08:39:51+00:00,,,,240,INX,True,False,True
+IONQUSDT,Trading,LinearPerpetual,IONQ,USDT,2026-07-17 10:52:04+00:00,,stock,US,480,IONQ,False,True,False
+IOSTUSDT,Trading,LinearPerpetual,IOST,USDT,2021-10-12 00:00:00+00:00,,,,480,IOST,True,False,True
+IOTAUSDT,Trading,LinearPerpetual,IOTA,USDT,2021-12-29 10:16:33+00:00,,,,480,IOTA,True,False,True
+IOTXUSDT,Trading,LinearPerpetual,IOTX,USDT,2021-11-12 00:00:00+00:00,,,,480,IOTX,True,False,True
+IOUSDT,Trading,LinearPerpetual,IO,USDT,2024-06-11 13:49:00+00:00,,,,240,IO,True,False,True
+IRENUSDT,Trading,LinearPerpetual,IREN,USDT,2026-06-09 08:31:23+00:00,,stock,US,480,IREN,False,True,False
+IRYSUSDT,Trading,LinearPerpetual,IRYS,USDT,2025-11-27 06:00:43+00:00,,innovation,,240,IRYS,True,False,True
+ISRGUSDT,Trading,LinearPerpetual,ISRG,USDT,2026-08-18 09:22:20+00:00,,stock,US,480,ISRG,False,True,False
+IVVUSDT,Trading,LinearPerpetual,IVV,USDT,2026-12-17 09:05:35+00:00,,ETF,US,480,IVV,False,True,False
+IWMUSDT,Trading,LinearPerpetual,IWM,USDT,2026-05-14 08:05:22+00:00,,ETF,US,480,IWM,False,True,False
+JASMYUSDT,Trading,LinearPerpetual,JASMY,USDT,2022-01-19 06:36:42+00:00,,,,480,JASMY,True,False,True
+JCTUSDT,Trading,LinearPerpetual,JCT,USDT,2025-11-17 10:12:07+00:00,,innovation,,240,JCT,True,False,True
+JDUSDT,Trading,LinearPerpetual,JD,USDT,2026-08-21 07:17:30+00:00,,stock,US,480,JD,False,True,False
+JELLYJELLYUSDT,Trading,LinearPerpetual,JELLYJELLY,USDT,2025-01-30 06:45:11+00:00,,innovation,,240,JELLYJELLY,True,False,True
+JNJUSDT,Trading,LinearPerpetual,JNJ,USDT,2026-08-03 08:47:26+00:00,,stock,US,480,JNJ,False,True,False
+JPMUSDT,Trading,LinearPerpetual,JPM,USDT,2026-07-31 09:15:56+00:00,,stock,US,480,JPM,False,True,False
+JSTUSDT,Trading,LinearPerpetual,JST,USDT,2022-02-18 06:45:41+00:00,,,,480,JST,True,False,True
+JTOUSDT,Trading,LinearPerpetual,JTO,USDT,2023-12-07 19:50:19+00:00,,,,240,JTO,True,False,True
+JUPUSDT,Trading,LinearPerpetual,JUP,USDT,2024-01-31 15:51:07+00:00,,,,240,JUP,True,False,True
+KAIAUSDT,Trading,LinearPerpetual,KAIA,USDT,2024-11-01 08:24:34+00:00,,,,240,KAIA,True,False,True
+KAITOUSDT,Trading,LinearPerpetual,KAITO,USDT,2025-02-20 13:22:07+00:00,,,,240,KAITO,True,False,True
+KASUSDT,Trading,LinearPerpetual,KAS,USDT,2023-08-04 08:34:41+00:00,,,,240,KAS,True,False,True
+KATUSDT,Trading,LinearPerpetual,KAT,USDT,2026-03-02 07:17:17+00:00,,,,60,KAT,True,False,True
+KAVAUSDT,Trading,LinearPerpetual,KAVA,USDT,2022-01-10 07:54:47+00:00,,,,480,KAVA,True,False,True
+KERNELUSDT,Trading,LinearPerpetual,KERNEL,USDT,2025-04-14 12:07:24+00:00,,,,240,KERNEL,True,False,True
+KGENUSDT,Trading,LinearPerpetual,KGEN,USDT,2025-10-07 15:17:52+00:00,,,,240,KGEN,True,False,True
+KIIUSDT,Trading,LinearPerpetual,KII,USDT,2026-09-28 09:59:37+00:00,,innovation,,240,KII,True,False,False
+KITEUSDT,Trading,LinearPerpetual,KITE,USDT,2025-10-29 12:02:47+00:00,,,,240,KITE,True,False,True
+KLACUSDT,Trading,LinearPerpetual,KLAC,USDT,2026-06-26 07:46:10+00:00,,stock,US,480,KLAC,False,True,False
+KMNOUSDT,Trading,LinearPerpetual,KMNO,USDT,2024-10-09 08:52:41+00:00,,,,240,KMNO,True,False,True
+KNCUSDT,Trading,LinearPerpetual,KNC,USDT,2022-01-10 07:40:34+00:00,,,,480,KNC,True,False,True
+KODEX200USDT,Trading,LinearPerpetual,KODEX200,USDT,2026-08-14 09:03:44+00:00,,ETF,KR,480,KODEX200,False,True,False
+KORUUSDT,Trading,LinearPerpetual,KORU,USDT,2026-07-15 10:34:13+00:00,,ETF,US,480,KORU,False,True,False
+KOUSDT,Trading,LinearPerpetual,KO,USDT,2026-07-30 10:00:18+00:00,,stock,US,480,KO,False,True,False
+KREUSDT,Trading,LinearPerpetual,KRE,USDT,2026-12-17 09:08:35+00:00,,ETF,US,480,KRE,False,True,False
+KRUSDT,Trading,LinearPerpetual,KR,USDT,2026-11-25 10:01:32+00:00,,stock,US,480,KR,False,True,False
+KSMUSDT,Trading,LinearPerpetual,KSM,USDT,2021-10-12 00:00:00+00:00,,,,480,KSM,True,False,True
+KSTRUSDT,Trading,LinearPerpetual,KSTR,USDT,2026-07-14 07:59:40+00:00,,ETF,US,480,KSTR,False,True,False
+KUAISHOUUSDT,Trading,LinearPerpetual,KUAISHOU,USDT,2026-08-11 06:44:17+00:00,,stock,HK,480,KUAISHOU,False,True,False
+LABUSDT,Trading,LinearPerpetual,LAB,USDT,2025-10-27 09:19:50+00:00,,innovation,,240,LAB,True,False,True
+LAOPUUSDT,Trading,LinearPerpetual,LAOPU,USDT,2026-09-02 08:12:34+00:00,,stock,HK,480,LAOPU,False,True,False
+LAUSDT,Trading,LinearPerpetual,LA,USDT,2025-06-05 05:20:01+00:00,,,,240,LA,True,False,True
+LDOUSDT,Trading,LinearPerpetual,LDO,USDT,2022-07-20 06:53:39+00:00,,,,480,LDO,True,False,True
+LENOVOUSDT,Trading,LinearPerpetual,LENOVO,USDT,2026-09-07 06:14:05+00:00,,stock,HK,480,LENOVO,False,True,False
+LGELECTRONICSUSDT,Trading,LinearPerpetual,LGELECTRONICS,USDT,2026-08-14 09:10:49+00:00,,stock,KR,480,LGELECTRONICS,False,True,False
+LIGHTUSDT,Trading,LinearPerpetual,LIGHT,USDT,2025-09-27 13:15:59+00:00,,innovation,,240,LIGHT,True,False,True
+LINEAUSDT,Trading,LinearPerpetual,LINEA,USDT,2025-09-01 09:34:45+00:00,,,,240,LINEA,True,False,True
+LINKUSDT,Trading,LinearPerpetual,LINK,USDT,2018-01-01 00:00:00+00:00,,,,480,LINK,True,False,True
+LITEUSDT,Trading,LinearPerpetual,LITE,USDT,2026-05-12 08:17:02+00:00,,stock,US,480,LITE,False,True,False
+LITUSDT,Trading,LinearPerpetual,LIT,USDT,2025-12-30 10:08:18+00:00,,,,240,LIT,True,False,True
+LIUSDT,Trading,LinearPerpetual,LI,USDT,2026-11-20 10:06:08+00:00,,stock,US,480,LI,False,True,False
+LLYUSDT,Trading,LinearPerpetual,LLY,USDT,2026-05-14 08:03:44+00:00,,stock,US,480,LLY,False,True,False
+LMTUSDT,Trading,LinearPerpetual,LMT,USDT,2026-10-22 09:19:34+00:00,,stock,US,480,LMT,False,True,False
+LONGXIAUSDT,Trading,LinearPerpetual,LONGXIA,USDT,2026-09-14 08:59:32+00:00,,innovation,,240,LONGXIA,True,False,False
+LPTUSDT,Trading,LinearPerpetual,LPT,USDT,2021-12-13 01:12:39+00:00,,,,240,LPT,True,False,True
+LQTYUSDT,Trading,LinearPerpetual,LQTY,USDT,2023-03-13 08:06:00+00:00,,,,480,LQTY,True,False,True
+LRCUSDT,Trading,LinearPerpetual,LRC,USDT,2021-11-11 00:00:00+00:00,,,,480,LRC,True,False,True
+LRCXUSDT,Trading,LinearPerpetual,LRCX,USDT,2026-06-24 07:45:20+00:00,,stock,US,480,LRCX,False,True,False
+LSKUSDT,Trading,LinearPerpetual,LSK,USDT,2024-01-02 15:22:55+00:00,,,,240,LSK,True,False,True
+LTCUSDT,Trading,LinearPerpetual,LTC,USDT,2018-01-01 00:00:00+00:00,,,,480,LTC,True,False,True
+LULUUSDT,Trading,LinearPerpetual,LULU,USDT,2026-10-08 11:04:17+00:00,,stock,US,480,LULU,False,True,False
+LUMIAUSDT,Trading,LinearPerpetual,LUMIA,USDT,2024-10-25 07:36:02+00:00,,innovation,,240,LUMIA,True,False,True
+LUNA2USDT,Trading,LinearPerpetual,LUNA2,USDT,2022-05-31 07:50:03+00:00,,,,480,LUNA2,True,False,True
+LYTEUSDT,Trading,LinearPerpetual,LYTE,USDT,2026-08-13 09:02:08+00:00,,ETF,US,480,LYTE,False,True,False
+MAGICUSDT,Trading,LinearPerpetual,MAGIC,USDT,2022-12-13 02:18:41+00:00,,,,240,MAGIC,True,False,True
+MAGMAUSDT,Trading,LinearPerpetual,MAGMA,USDT,2025-12-26 07:06:53+00:00,,innovation,,240,MAGMA,True,False,True
+MAGSUSDT,Trading,LinearPerpetual,MAGS,USDT,2026-08-19 09:05:12+00:00,,ETF,US,480,MAGS,False,True,False
+MANAUSDT,Trading,LinearPerpetual,MANA,USDT,2021-11-08 00:00:00+00:00,,,,480,MANA,True,False,True
+MANTAUSDT,Trading,LinearPerpetual,MANTA,USDT,2024-01-18 11:02:58+00:00,,,,240,MANTA,True,False,True
+MARAUSDT,Trading,LinearPerpetual,MARA,USDT,2026-07-17 10:46:50+00:00,,stock,US,480,MARA,False,True,False
+MARSCOINUSDT,Trading,LinearPerpetual,MARSCOIN,USDT,2026-09-01 10:35:11+00:00,,innovation,,240,MARSCOIN,True,False,True
+MASKUSDT,Trading,LinearPerpetual,MASK,USDT,2021-12-02 11:29:02+00:00,,,,240,MASK,True,False,True
+MAUSDT,Trading,LinearPerpetual,MA,USDT,2026-07-30 09:56:40+00:00,,stock,US,480,MA,False,True,False
+MAVUSDT,Trading,LinearPerpetual,MAV,USDT,2023-06-28 09:40:09+00:00,,,,480,MAV,True,False,True
+MCDUSDT,Trading,LinearPerpetual,MCD,USDT,2026-08-27 08:28:42+00:00,,stock,US,480,MCD,False,True,False
+MDBUSDT,Trading,LinearPerpetual,MDB,USDT,2026-09-03 09:13:56+00:00,,stock,US,480,MDB,False,True,False
+MDTSTOCKUSDT,Trading,LinearPerpetual,MDTSTOCK,USDT,2026-10-23 10:22:48+00:00,,stock,US,480,MDTSTOCK,False,True,False
+MEGAUSDT,Trading,LinearPerpetual,MEGA,USDT,2025-10-23 11:48:17+00:00,,,,240,MEGA,True,False,True
+MEITUANUSDT,Trading,LinearPerpetual,MEITUAN,USDT,2026-08-11 06:46:19+00:00,,stock,HK,480,MEITUAN,False,True,False
+MEITUUSDT,Trading,LinearPerpetual,MEITU,USDT,2026-09-11 07:30:09+00:00,,stock,HK,480,MEITU,False,True,False
+MELANIAUSDT,Trading,LinearPerpetual,MELANIA,USDT,2025-01-20 05:13:39+00:00,,,,240,MELANIA,True,False,True
+MELIUSDT,Trading,LinearPerpetual,MELI,USDT,2026-10-12 09:38:48+00:00,,stock,US,480,MELI,False,True,False
+MEMEUSDT,Trading,LinearPerpetual,MEME,USDT,2023-11-03 08:48:45+00:00,,,,240,MEME,True,False,True
+MERLUSDT,Trading,LinearPerpetual,MERL,USDT,2024-04-19 11:02:21+00:00,,,,480,MERL,True,False,True
+METAUSDT,Trading,LinearPerpetual,META,USDT,2026-04-27 07:52:12+00:00,,stock,US,480,META,False,True,False
+METISUSDT,Trading,LinearPerpetual,METIS,USDT,2024-01-02 15:05:24+00:00,,,,240,METIS,True,False,True
+METUSDT,Trading,LinearPerpetual,MET,USDT,2025-10-10 09:54:06+00:00,,,,240,MET,True,False,True
+MEUSDT,Trading,LinearPerpetual,ME,USDT,2024-11-25 08:03:15+00:00,,,,240,ME,True,False,True
+MEWUSDT,Trading,LinearPerpetual,MEW,USDT,2024-04-23 09:15:41+00:00,,,,240,MEW,True,False,True
+MINAUSDT,Trading,LinearPerpetual,MINA,USDT,2022-04-06 07:03:33+00:00,,,,240,MINA,True,False,True
+MINIMAXUSDT,Trading,LinearPerpetual,MINIMAX,USDT,2026-07-28 09:18:00+00:00,,stock,HK,480,MINIMAX,False,True,False
+MIRAUSDT,Trading,LinearPerpetual,MIRA,USDT,2025-09-26 12:42:31+00:00,,,,240,MIRA,True,False,True
+MMTUSDT,Trading,LinearPerpetual,MMT,USDT,2025-10-27 09:22:23+00:00,,,,240,MMT,True,False,True
+MNSTUSDT,Trading,LinearPerpetual,MNST,USDT,2026-08-18 09:19:50+00:00,,stock,US,480,MNST,False,True,False
+MNTUSDT,Trading,LinearPerpetual,MNT,USDT,2023-10-02 05:40:55+00:00,,,,480,MNT,True,False,False
+MOCAUSDT,Trading,LinearPerpetual,MOCA,USDT,2024-07-12 09:57:42+00:00,,,,240,MOCA,True,False,True
+MONUSDT,Trading,LinearPerpetual,MON,USDT,2025-11-24 13:58:06+00:00,,,,480,MON,True,False,True
+MOODENGUSDT,Trading,LinearPerpetual,MOODENG,USDT,2024-10-01 06:59:06+00:00,,,,240,MOODENG,True,False,True
+MORPHOUSDT,Trading,LinearPerpetual,MORPHO,USDT,2024-11-22 08:35:59+00:00,,,,240,MORPHO,True,False,True
+MOUSDT,Trading,LinearPerpetual,MO,USDT,2026-08-07 10:11:45+00:00,,stock,US,480,MO,False,True,False
+MOVEUSDT,Trading,LinearPerpetual,MOVE,USDT,2024-12-09 12:06:17+00:00,,,,240,MOVE,True,False,True
+MOVRUSDT,Trading,LinearPerpetual,MOVR,USDT,2023-11-23 06:09:22+00:00,,,,240,MOVR,True,False,True
+MPUSDT,Trading,LinearPerpetual,MP,USDT,2026-10-09 09:23:18+00:00,,stock,US,480,MP,False,True,False
+MPWRUSDT,Trading,LinearPerpetual,MPWR,USDT,2026-11-23 09:19:25+00:00,,stock,US,480,MPWR,False,True,False
+MRKUSDT,Trading,LinearPerpetual,MRK,USDT,2026-08-21 07:20:45+00:00,,stock,US,480,MRK,False,True,False
+MRNAUSDT,Trading,LinearPerpetual,MRNA,USDT,2026-08-20 06:55:56+00:00,,stock,US,480,MRNA,False,True,False
+MRVLUSDT,Trading,LinearPerpetual,MRVL,USDT,2026-05-13 08:05:41+00:00,,stock,US,480,MRVL,False,True,False
+MSFTUSDT,Trading,LinearPerpetual,MSFT,USDT,2026-04-27 07:58:39+00:00,,stock,US,480,MSFT,False,True,False
+MSFUUSDT,Trading,LinearPerpetual,MSFU,USDT,2026-09-16 10:44:08+00:00,,ETF,US,480,MSFU,False,True,False
+MSTRUSDT,Trading,LinearPerpetual,MSTR,USDT,2026-04-29 08:17:02+00:00,,stock,US,480,MSTR,False,True,False
+MSTUUSDT,Trading,LinearPerpetual,MSTU,USDT,2026-08-26 09:57:40+00:00,,ETF,US,480,MSTU,False,True,False
+MTLUSDT,Trading,LinearPerpetual,MTL,USDT,2022-04-13 06:34:50+00:00,,,,480,MTL,True,False,True
+MUBARAKUSDT,Trading,LinearPerpetual,MUBARAK,USDT,2025-03-17 07:41:36+00:00,,,,240,MUBARAK,True,False,True
+MUSDT,Trading,LinearPerpetual,M,USDT,2025-07-08 09:36:03+00:00,,,,240,M,True,False,True
+MUUSDT,Trading,LinearPerpetual,MU,USDT,2026-05-07 08:18:46+00:00,,stock,US,480,MU,False,True,False
+MUUUSDT,Trading,LinearPerpetual,MUU,USDT,2026-07-16 09:25:15+00:00,,ETF,US,480,MUU,False,True,False
+MVLLUSDT,Trading,LinearPerpetual,MVLL,USDT,2026-06-30 09:52:39+00:00,,ETF,US,480,MVLL,False,True,False
+MXLUSDT,Trading,LinearPerpetual,MXL,USDT,2026-10-22 09:20:46+00:00,,stock,US,480,MXL,False,True,False
+MYXUSDT,Trading,LinearPerpetual,MYX,USDT,2025-08-05 09:28:02+00:00,,innovation,,240,MYX,True,False,True
+NAORISUSDT,Trading,LinearPerpetual,NAORIS,USDT,2025-07-31 12:14:10+00:00,,innovation,,240,NAORIS,True,False,True
+NATGASUSDT,Trading,LinearPerpetual,NATGAS,USDT,2026-12-15 12:09:52+00:00,,commodity,,480,NATGAS,False,True,False
+NAVERUSDT,Trading,LinearPerpetual,NAVER,USDT,2026-08-14 09:07:07+00:00,,stock,KR,480,NAVER,False,True,False
+NBISUSDT,Trading,LinearPerpetual,NBIS,USDT,2026-05-26 08:14:55+00:00,,stock,US,480,NBIS,False,True,False
+NCLDUSDT,Trading,LinearPerpetual,NCLD,USDT,2026-08-13 08:55:40+00:00,,ETF,US,480,NCLD,False,True,False
+NEARUSDT,Trading,LinearPerpetual,NEAR,USDT,2021-10-11 00:00:00+00:00,,,,480,NEAR,True,False,True
+NEOUSDT,Trading,LinearPerpetual,NEO,USDT,2022-01-30 02:20:29+00:00,,,,480,NEO,True,False,True
+NESAUSDT,Trading,LinearPerpetual,NESA,USDT,2026-08-13 09:08:07+00:00,,innovation,,240,NESA,True,False,False
+NETUSDT,Trading,LinearPerpetual,NET,USDT,2026-08-06 09:36:26+00:00,,stock,US,480,NET,False,True,False
+NEWTUSDT,Trading,LinearPerpetual,NEWT,USDT,2025-06-20 07:45:06+00:00,,,,240,NEWT,True,False,True
+NFLXUSDT,Trading,LinearPerpetual,NFLX,USDT,2026-07-06 08:04:25+00:00,,stock,US,480,NFLX,False,True,False
+NIGHTUSDT,Trading,LinearPerpetual,NIGHT,USDT,2025-12-09 10:21:35+00:00,,,,240,NIGHT,True,False,True
+NILUSDT,Trading,LinearPerpetual,NIL,USDT,2025-03-20 10:55:46+00:00,,,,240,NIL,True,False,True
+NIOSTOCKUSDT,Trading,LinearPerpetual,NIOSTOCK,USDT,2026-11-20 10:07:55+00:00,,stock,US,480,NIOSTOCK,False,True,False
+NIULAIUSDT,Trading,LinearPerpetual,NIULAI,USDT,2026-08-28 07:02:38+00:00,,innovation,,240,NIULAI,True,False,False
+NKEUSDT,Trading,LinearPerpetual,NKE,USDT,2026-10-08 11:00:48+00:00,,stock,US,480,NKE,False,True,False
+NMRUSDT,Trading,LinearPerpetual,NMR,USDT,2023-09-04 05:16:32+00:00,,,,240,NMR,True,False,True
+NOKIAUSDT,Trading,LinearPerpetual,NOKIA,USDT,2026-06-05 08:13:08+00:00,,stock,US,480,NOKIA,False,True,False
+NOMUSDT,Trading,LinearPerpetual,NOM,USDT,2025-10-01 08:17:38+00:00,,,,240,NOM,True,False,True
+NOTUSDT,Trading,LinearPerpetual,NOT,USDT,2024-05-16 15:41:23+00:00,,,,240,NOT,True,False,True
+NOWUSDT,Trading,LinearPerpetual,NOW,USDT,2026-06-04 08:56:00+00:00,,stock,US,480,NOW,False,True,False
+NUSTOCKUSDT,Trading,LinearPerpetual,NUSTOCK,USDT,2026-10-12 09:44:35+00:00,,stock,US,480,NUSTOCK,False,True,False
+NVDAUSDT,Trading,LinearPerpetual,NVDA,USDT,2026-05-06 08:31:09+00:00,,stock,US,480,NVDA,False,True,False
+NVDLUSDT,Trading,LinearPerpetual,NVDL,USDT,2026-07-21 09:32:39+00:00,,ETF,US,480,NVDL,False,True,False
+NVDUSDT,Trading,LinearPerpetual,NVD,USDT,2026-11-27 08:25:13+00:00,,ETF,US,480,NVD,False,True,False
+NVOUSDT,Trading,LinearPerpetual,NVO,USDT,2026-08-06 09:44:11+00:00,,stock,US,480,NVO,False,True,False
+NXPCUSDT,Trading,LinearPerpetual,NXPC,USDT,2025-05-15 06:19:25+00:00,,,,240,NXPC,True,False,True
+NXPIUSDT,Trading,LinearPerpetual,NXPI,USDT,2026-11-23 09:21:09+00:00,,stock,US,480,NXPI,False,True,False
+OGNUSDT,Trading,LinearPerpetual,OGN,USDT,2022-03-19 06:30:19+00:00,,,,480,OGN,True,False,True
+OGUSDT,Trading,LinearPerpetual,OG,USDT,2023-08-28 08:19:57+00:00,,,,480,OG,True,False,True
+OKBUSDT,Trading,LinearPerpetual,OKB,USDT,2025-09-11 11:49:16+00:00,,,,240,OKB,True,False,False
+OKLOUSDT,Trading,LinearPerpetual,OKLO,USDT,2026-09-22 12:04:19+00:00,,stock,US,480,OKLO,False,True,False
+OKTAUSDT,Trading,LinearPerpetual,OKTA,USDT,2026-08-31 09:35:15+00:00,,stock,US,480,OKTA,False,True,False
+ONDOUSDT,Trading,LinearPerpetual,ONDO,USDT,2024-01-22 10:29:52+00:00,,,,240,ONDO,True,False,True
+ONDSUSDT,Trading,LinearPerpetual,ONDS,USDT,2026-06-09 08:33:37+00:00,,stock,US,480,ONDS,False,True,False
+ONGUSDT,Trading,LinearPerpetual,ONG,USDT,2023-11-28 07:14:23+00:00,,,,240,ONG,True,False,True
+ONTUSDT,Trading,LinearPerpetual,ONT,USDT,2022-06-06 06:37:00+00:00,,,,240,ONT,True,False,True
+ONUSDT,Trading,LinearPerpetual,ON,USDT,2026-07-21 09:30:18+00:00,,stock,US,480,ON,False,True,True
+OPENUSDT,Trading,LinearPerpetual,OPEN,USDT,2025-09-08 13:04:15+00:00,,innovation,,240,OPEN,True,False,True
+OPGUSDT,Trading,LinearPerpetual,OPG,USDT,2026-04-23 05:52:01+00:00,,innovation,,240,OPG,True,False,True
+OPNUSDT,Trading,LinearPerpetual,OPN,USDT,2026-02-11 09:49:29+00:00,,,,240,OPN,True,False,True
+OPUSDT,Trading,LinearPerpetual,OP,USDT,2022-06-01 04:51:03+00:00,,,,480,OP,True,False,True
+ORCAUSDT,Trading,LinearPerpetual,ORCA,USDT,2024-04-01 09:22:09+00:00,,,,240,ORCA,True,False,True
+ORCLUSDT,Trading,LinearPerpetual,ORCL,USDT,2026-05-06 08:32:42+00:00,,stock,US,480,ORCL,False,True,False
+ORDERUSDT,Trading,LinearPerpetual,ORDER,USDT,2024-08-27 09:02:16+00:00,,,,480,ORDER,True,False,True
+ORDIUSDT,Trading,LinearPerpetual,ORDI,USDT,2023-05-22 07:10:10+00:00,,,,240,ORDI,True,False,True
+OROCHIUSDT,Trading,LinearPerpetual,OROCHI,USDT,2026-11-13 09:45:10+00:00,,innovation,,240,OROCHI,True,False,False
+OUSDT,Trading,LinearPerpetual,O,USDT,2026-06-23 03:51:24+00:00,,innovation,,60,O,True,False,True
+OUSTUSDT,Trading,LinearPerpetual,OUST,USDT,2026-08-10 09:54:14+00:00,,stock,US,480,OUST,False,True,False
+OXYUSDT,Trading,LinearPerpetual,OXY,USDT,2026-10-30 08:34:33+00:00,,stock,US,480,OXY,False,True,False
+PANWUSDT,Trading,LinearPerpetual,PANW,USDT,2026-07-22 08:38:24+00:00,,stock,US,480,PANW,False,True,False
+PARTIUSDT,Trading,LinearPerpetual,PARTI,USDT,2025-03-25 13:08:54+00:00,,,,240,PARTI,True,False,True
+PATHUSDT,Trading,LinearPerpetual,PATH,USDT,2026-09-21 09:32:03+00:00,,stock,US,480,PATH,False,True,False
+PAXGUSDT,Trading,LinearPerpetual,PAXG,USDT,2022-03-14 08:07:06+00:00,,,,240,PAXG,True,True,False
+PBRUSDT,Trading,LinearPerpetual,PBR,USDT,2026-10-12 09:40:44+00:00,,stock,US,480,PBR,False,True,False
+PDDUSDT,Trading,LinearPerpetual,PDD,USDT,2026-08-21 07:11:41+00:00,,stock,US,480,PDD,False,True,False
+PEAQUSDT,Trading,LinearPerpetual,PEAQ,USDT,2024-11-19 08:31:41+00:00,,innovation,,480,PEAQ,True,False,False
+PENDLEUSDT,Trading,LinearPerpetual,PENDLE,USDT,2023-07-05 07:26:42+00:00,,,,480,PENDLE,True,False,True
+PENGSTOCKUSDT,Trading,LinearPerpetual,PENGSTOCK,USDT,2026-07-22 08:39:54+00:00,,stock,US,480,PENGSTOCK,False,True,False
+PENGUUSDT,Trading,LinearPerpetual,PENGU,USDT,2024-12-17 14:22:26+00:00,,,,240,PENGU,True,False,True
+PEOPLEUSDT,Trading,LinearPerpetual,PEOPLE,USDT,2021-12-29 03:37:04+00:00,,,,480,PEOPLE,True,False,True
+PEPUSDT,Trading,LinearPerpetual,PEP,USDT,2026-07-30 09:58:28+00:00,,stock,US,480,PEP,False,True,False
+PFEUSDT,Trading,LinearPerpetual,PFE,USDT,2026-11-03 10:23:22+00:00,,stock,US,480,PFE,False,True,False
+PGUSDT,Trading,LinearPerpetual,PG,USDT,2026-10-22 09:18:42+00:00,,stock,US,480,PG,False,True,False
+PHAROSUSDT,Trading,LinearPerpetual,PHAROS,USDT,2026-05-14 08:12:36+00:00,,innovation,,240,PHAROS,True,False,True
+PHAUSDT,Trading,LinearPerpetual,PHA,USDT,2024-05-31 10:02:00+00:00,,,,240,PHA,True,False,True
+PIEVERSEUSDT,Trading,LinearPerpetual,PIEVERSE,USDT,2025-11-14 13:34:03+00:00,,,,240,PIEVERSE,True,False,True
+PIPPINUSDT,Trading,LinearPerpetual,PIPPIN,USDT,2025-01-17 08:38:42+00:00,,,,240,PIPPIN,True,False,True
+PIXELUSDT,Trading,LinearPerpetual,PIXEL,USDT,2024-02-20 08:06:10+00:00,,,,240,PIXEL,True,False,True
+PLAYSOUTUSDT,Trading,LinearPerpetual,PLAYSOUT,USDT,2026-01-20 09:55:12+00:00,,innovation,,240,PLAYSOUT,True,False,False
+PLTRUSDT,Trading,LinearPerpetual,PLTR,USDT,2026-04-29 08:14:40+00:00,,stock,US,480,PLTR,False,True,False
+PLUMEUSDT,Trading,LinearPerpetual,PLUME,USDT,2025-01-24 06:45:00+00:00,,,,240,PLUME,True,False,True
+POETUSDT,Trading,LinearPerpetual,POET,USDT,2026-07-16 09:22:30+00:00,,stock,US,480,POET,False,True,False
+POLUSDT,Trading,LinearPerpetual,POL,USDT,2024-09-05 08:30:13+00:00,,,,240,POL,True,False,True
+POLYXUSDT,Trading,LinearPerpetual,POLYX,USDT,2023-10-24 06:46:36+00:00,,,,240,POLYX,True,False,True
+PONSUSDT,Trading,LinearPerpetual,PONS,USDT,2026-08-31 09:32:25+00:00,,,,240,PONS,True,False,True
+POPCATUSDT,Trading,LinearPerpetual,POPCAT,USDT,2024-03-28 07:01:59+00:00,,,,240,POPCAT,True,False,True
+POPMARTUSDT,Trading,LinearPerpetual,POPMART,USDT,2026-07-28 09:21:26+00:00,,stock,HK,480,POPMART,False,True,False
+PORTALUSDT,Trading,LinearPerpetual,PORTAL,USDT,2024-03-01 03:40:58+00:00,,,,240,PORTAL,True,False,True
+POWERUSDT,Trading,LinearPerpetual,POWER,USDT,2025-12-29 10:34:51+00:00,,innovation,,240,POWER,True,False,True
+POWRUSDT,Trading,LinearPerpetual,POWR,USDT,2023-10-24 07:01:22+00:00,,,,240,POWR,True,False,True
+PREDICTUSDT,Trading,LinearPerpetual,PREDICT,USDT,2026-10-26 09:13:55+00:00,,,,240,PREDICT,True,False,True
+PRLUSDT,Trading,LinearPerpetual,PRL,USDT,2026-03-27 04:50:57+00:00,,innovation,,240,PRL,True,False,True
+PROVEUSDT,Trading,LinearPerpetual,PROVE,USDT,2025-08-05 17:03:49+00:00,,,,240,PROVE,True,False,True
+PUMPFUNUSDT,Trading,LinearPerpetual,PUMPFUN,USDT,2025-07-10 03:45:32+00:00,,,,240,PUMPFUN,True,False,False
+PUNDIXUSDT,Trading,LinearPerpetual,PUNDIX,USDT,2025-04-30 11:12:00+00:00,,,,240,PUNDIX,True,False,True
+PURRUSDT,Trading,LinearPerpetual,PURR,USDT,2026-07-10 09:48:53+00:00,,stock,US,480,PURR,False,True,False
+PYPLUSDT,Trading,LinearPerpetual,PYPL,USDT,2026-07-30 09:55:33+00:00,,stock,US,480,PYPL,False,True,False
+PYTHUSDT,Trading,LinearPerpetual,PYTH,USDT,2023-11-21 05:09:10+00:00,,,,240,PYTH,True,False,True
+QBTSUSDT,Trading,LinearPerpetual,QBTS,USDT,2026-12-08 09:31:31+00:00,,stock,US,480,QBTS,False,True,False
+QCOMUSDT,Trading,LinearPerpetual,QCOM,USDT,2026-05-26 08:18:30+00:00,,stock,US,480,QCOM,False,True,False
+QNTUSDT,Trading,LinearPerpetual,QNT,USDT,2023-06-19 06:00:00+00:00,,,,480,QNT,True,False,True
+QNTXUSDT,Trading,LinearPerpetual,QNTX,USDT,2026-06-09 08:35:16+00:00,,stock,US,480,QNTX,False,True,False
+QQQUSDT,Trading,LinearPerpetual,QQQ,USDT,2026-05-07 08:20:25+00:00,,ETF,US,480,QQQ,False,True,False
+QTUMUSDT,Trading,LinearPerpetual,QTUM,USDT,2021-12-13 00:49:26+00:00,,,,480,QTUM,True,False,True
+QUSDT,Trading,LinearPerpetual,Q,USDT,2025-09-12 10:46:22+00:00,,,,240,Q,True,False,True
+RAMUSDT,Trading,LinearPerpetual,RAM,USDT,2026-08-25 10:33:15+00:00,,ETF,US,480,RAM,False,True,False
+RAREUSDT,Trading,LinearPerpetual,RARE,USDT,2023-11-27 06:48:04+00:00,,,,240,RARE,True,False,True
+RAVEUSDT,Trading,LinearPerpetual,RAVE,USDT,2025-12-15 05:50:12+00:00,,innovation,,240,RAVE,True,False,True
+RAYDIUMUSDT,Trading,LinearPerpetual,RAYDIUM,USDT,2024-06-04 09:11:59+00:00,,,,240,RAYDIUM,True,False,False
+RBLXUSDT,Trading,LinearPerpetual,RBLX,USDT,2026-12-08 09:34:14+00:00,,stock,US,480,RBLX,False,True,False
+RDDTUSDT,Trading,LinearPerpetual,RDDT,USDT,2026-08-04 10:06:56+00:00,,stock,US,480,RDDT,False,True,False
+RDWUSDT,Trading,LinearPerpetual,RDW,USDT,2026-07-16 09:24:05+00:00,,stock,US,480,RDW,False,True,False
+RECALLUSDT,Trading,LinearPerpetual,RECALL,USDT,2025-10-15 12:21:09+00:00,,innovation,,240,RECALL,True,False,True
+REDUSDT,Trading,LinearPerpetual,RED,USDT,2025-02-26 06:50:52+00:00,,,,240,RED,True,False,True
+REGNUSDT,Trading,LinearPerpetual,REGN,USDT,2026-07-31 09:23:35+00:00,,stock,US,480,REGN,False,True,False
+RENDERUSDT,Trading,LinearPerpetual,RENDER,USDT,2024-07-26 08:26:47+00:00,,,,240,RENDER,True,False,True
+REUSDT,Trading,LinearPerpetual,RE,USDT,2026-06-18 14:18:25+00:00,,,,240,RE,True,False,True
+REZUSDT,Trading,LinearPerpetual,REZ,USDT,2024-05-08 07:53:17+00:00,,,,240,REZ,True,False,True
+RIOTUSDT,Trading,LinearPerpetual,RIOT,USDT,2026-08-12 08:22:44+00:00,,stock,US,480,RIOT,False,True,False
+RIVERUSDT,Trading,LinearPerpetual,RIVER,USDT,2025-10-22 12:31:27+00:00,,,,240,RIVER,True,False,True
+RIVNUSDT,Trading,LinearPerpetual,RIVN,USDT,2026-07-20 09:06:58+00:00,,stock,US,480,RIVN,False,True,False
+RKLBUSDT,Trading,LinearPerpetual,RKLB,USDT,2026-05-20 07:48:42+00:00,,stock,US,480,RKLB,False,True,False
+RLCUSDT,Trading,LinearPerpetual,RLC,USDT,2023-03-22 07:08:19+00:00,,,,480,RLC,True,False,True
+ROBOUSDT,Trading,LinearPerpetual,ROBO,USDT,2026-02-25 09:31:02+00:00,,,,240,ROBO,True,False,True
+RONINUSDT,Trading,LinearPerpetual,RONIN,USDT,2025-02-13 07:11:13+00:00,,,,240,RONIN,True,False,True
+ROSEUSDT,Trading,LinearPerpetual,ROSE,USDT,2022-01-14 06:03:51+00:00,,,,480,ROSE,True,False,True
+RPLUSDT,Trading,LinearPerpetual,RPL,USDT,2023-03-01 07:32:26+00:00,,,,240,RPL,True,False,True
+RSRUSDT,Trading,LinearPerpetual,RSR,USDT,2021-11-30 15:28:21+00:00,,,,480,RSR,True,False,True
+RUMUSDT,Trading,LinearPerpetual,RUM,USDT,2026-09-29 08:58:46+00:00,,stock,US,480,RUM,False,True,False
+RUNEUSDT,Trading,LinearPerpetual,RUNE,USDT,2021-11-29 00:00:00+00:00,,,,480,RUNE,True,False,True
+RVNUSDT,Trading,LinearPerpetual,RVN,USDT,2022-01-06 07:27:47+00:00,,,,240,RVN,True,False,True
+SAFEUSDT,Trading,LinearPerpetual,SAFE,USDT,2024-04-29 09:24:49+00:00,,,,240,SAFE,True,False,True
+SAGAUSDT,Trading,LinearPerpetual,SAGA,USDT,2024-04-09 11:29:14+00:00,,,,240,SAGA,True,False,True
+SAHARAUSDT,Trading,LinearPerpetual,SAHARA,USDT,2025-06-20 11:11:33+00:00,,,,240,SAHARA,True,False,True
+SAMSUNGEMUSDT,Trading,LinearPerpetual,SAMSUNGEM,USDT,2026-08-14 09:11:56+00:00,,stock,KR,480,SAMSUNGEM,False,True,False
+SAMSUNGUSDT,Trading,LinearPerpetual,SAMSUNG,USDT,2026-06-04 02:37:59+00:00,,stock,KR,480,SAMSUNG,False,True,False
+SANDUSDT,Trading,LinearPerpetual,SAND,USDT,2021-11-01 00:00:00+00:00,,,,480,SAND,True,False,True
+SAPIENUSDT,Trading,LinearPerpetual,SAPIEN,USDT,2025-08-20 17:19:38+00:00,,innovation,,240,SAPIEN,True,False,True
+SDGRUSDT,Trading,LinearPerpetual,SDGR,USDT,2026-09-22 12:02:39+00:00,,stock,US,480,SDGR,False,True,False
+SECZUSDT,Trading,LinearPerpetual,SECZ,USDT,2026-09-18 10:26:39+00:00,,stock,US,480,SECZ,False,True,False
+SEIUSDT,Trading,LinearPerpetual,SEI,USDT,2023-08-16 03:28:47+00:00,,,,480,SEI,True,False,True
+SENSETIMEUSDT,Trading,LinearPerpetual,SENSETIME,USDT,2026-09-11 07:27:01+00:00,,stock,HK,480,SENSETIME,False,True,False
+SENTUSDT,Trading,LinearPerpetual,SENT,USDT,2025-11-15 07:09:48+00:00,,,,240,SENT,True,False,True
+SHAZUSDT,Trading,LinearPerpetual,SHAZ,USDT,2026-07-08 08:43:44+00:00,,stock,US,480,SHAZ,False,True,False
+SHEINUSDT,Trading,LinearPerpetual,SHEIN,USDT,2026-08-27 05:24:49+00:00,,stock,HK,480,SHEIN,False,True,False
+SHELLUSDT,Trading,LinearPerpetual,SHELL,USDT,2025-02-17 07:33:43+00:00,,,,240,SHELL,True,False,True
+SHIB1000USDT,Trading,LinearPerpetual,SHIB1000,USDT,2021-10-20 00:00:00+00:00,,,,480,SHIB,True,False,True
+SHOPUSDT,Trading,LinearPerpetual,SHOP,USDT,2026-08-05 10:02:04+00:00,,stock,US,480,SHOP,False,True,False
+SIGNUSDT,Trading,LinearPerpetual,SIGN,USDT,2025-04-28 11:09:23+00:00,,,,240,SIGN,True,False,True
+SIRENUSDT,Trading,LinearPerpetual,SIREN,USDT,2025-03-22 03:20:42+00:00,,innovation,,240,SIREN,True,False,True
+SKDDUSDT,Trading,LinearPerpetual,SKDD,USDT,2026-08-10 09:53:11+00:00,,ETF,US,480,SKDD,False,True,False
+SKHYNIXUSDT,Trading,LinearPerpetual,SKHYNIX,USDT,2026-06-04 02:35:36+00:00,,stock,KR,480,SKHYNIX,False,True,False
+SKHYUSDT,Trading,LinearPerpetual,SKHY,USDT,2026-07-11 02:39:56+00:00,,stock,US,480,SKHY,False,True,False
+SKLUSDT,Trading,LinearPerpetual,SKL,USDT,2022-03-22 08:29:48+00:00,,,,480,SKL,True,False,True
+SKRUSDT,Trading,LinearPerpetual,SKR,USDT,2026-01-20 10:29:47+00:00,,,,240,SKR,True,False,True
+SKUUUSDT,Trading,LinearPerpetual,SKUU,USDT,2026-08-10 09:48:21+00:00,,ETF,US,480,SKUU,False,True,False
+SKYAI1USDT,Trading,LinearPerpetual,SKYAI1,USDT,2026-05-25 08:23:02+00:00,,,,240,SKYAI1,True,False,False
+SKYUSDT,Trading,LinearPerpetual,SKY,USDT,2025-08-11 08:28:06+00:00,,,,240,SKY,True,False,True
+SLPUSDT,Trading,LinearPerpetual,SLP,USDT,2021-11-17 16:00:00+00:00,,,,480,SLP,True,False,True
+SLXUSDT,Trading,LinearPerpetual,SLX,USDT,2026-06-01 07:55:49+00:00,,,,240,SLX,True,False,True
+SMCIUSDT,Trading,LinearPerpetual,SMCI,USDT,2026-06-24 07:48:12+00:00,,stock,US,480,SMCI,False,True,False
+SMHUSDT,Trading,LinearPerpetual,SMH,USDT,2026-07-15 08:37:53+00:00,,ETF,US,480,SMH,False,True,False
+SMICUSDT,Trading,LinearPerpetual,SMIC,USDT,2026-08-12 08:17:51+00:00,,stock,HK,480,SMIC,False,True,False
+SMRUSDT,Trading,LinearPerpetual,SMR,USDT,2026-10-30 08:32:36+00:00,,stock,US,480,SMR,False,True,False
+SMTCUSDT,Trading,LinearPerpetual,SMTC,USDT,2026-11-23 09:23:16+00:00,,stock,US,480,SMTC,False,True,False
+SNDKUSDT,Trading,LinearPerpetual,SNDK,USDT,2026-04-28 08:19:44+00:00,,stock,US,480,SNDK,False,True,False
+SNDQUSDT,Trading,LinearPerpetual,SNDQ,USDT,2026-11-27 08:23:39+00:00,,ETF,US,480,SNDQ,False,True,False
+SNOWUSDT,Trading,LinearPerpetual,SNOW,USDT,2026-07-10 09:52:19+00:00,,stock,US,480,SNOW,False,True,False
+SNPSUSDT,Trading,LinearPerpetual,SNPS,USDT,2026-10-13 07:56:16+00:00,,stock,US,480,SNPS,False,True,False
+SNXUSDT,Trading,LinearPerpetual,SNX,USDT,2021-12-13 01:01:18+00:00,,,,480,SNX,True,False,True
+SNXXUSDT,Trading,LinearPerpetual,SNXX,USDT,2026-07-14 07:58:36+00:00,,ETF,US,480,SNXX,False,True,False
+SOFIUSDT,Trading,LinearPerpetual,SOFI,USDT,2026-07-22 08:36:48+00:00,,stock,US,480,SOFI,False,True,False
+SOLAYERUSDT,Trading,LinearPerpetual,SOLAYER,USDT,2025-02-11 14:12:56+00:00,,,,240,SOLAYER,True,False,False
+SOLUSDT,Trading,LinearPerpetual,SOL,USDT,2021-10-15 00:00:00+00:00,,,,480,SOL,True,False,True
+SOMIUSDT,Trading,LinearPerpetual,SOMI,USDT,2025-09-02 14:39:01+00:00,,,,240,SOMI,True,False,True
+SONICUSDT,Trading,LinearPerpetual,SONIC,USDT,2025-01-07 12:24:55+00:00,,,,240,SONIC,True,False,True
+SONYUSDT,Trading,LinearPerpetual,SONY,USDT,2026-07-08 08:40:06+00:00,,stock,US,480,SONY,False,True,False
+SOONUSDT,Trading,LinearPerpetual,SOON,USDT,2025-05-23 08:58:16+00:00,,,,240,SOON,True,False,True
+SOXLUSDT,Trading,LinearPerpetual,SOXL,USDT,2026-05-19 08:17:11+00:00,,ETF,US,480,SOXL,False,True,False
+SOXSUSDT,Trading,LinearPerpetual,SOXS,USDT,2026-07-16 09:57:01+00:00,,ETF,US,480,SOXS,False,True,False
+SOXXUSDT,Trading,LinearPerpetual,SOXX,USDT,2026-07-21 09:31:26+00:00,,ETF,US,480,SOXX,False,True,False
+SPACEUSDT,Trading,LinearPerpetual,SPACE,USDT,2026-01-23 12:23:49+00:00,,innovation,,240,SPACE,True,False,True
+SPCHUSDT,Trading,LinearPerpetual,SPCH,USDT,2026-08-20 07:54:47+00:00,,ETF,US,480,SPCH,False,True,False
+SPCXUSDT,Trading,LinearPerpetual,SPCX,USDT,2026-06-15 08:07:01+00:00,,stock,US,480,SPCX,False,True,False
+SPKUSDT,Trading,LinearPerpetual,SPK,USDT,2025-06-17 09:12:47+00:00,,,,240,SPK,True,False,True
+SPOTUSDT,Trading,LinearPerpetual,SPOT,USDT,2026-08-03 08:50:58+00:00,,stock,US,480,SPOT,False,True,False
+SPXLUSDT,Trading,LinearPerpetual,SPXL,USDT,2026-08-26 09:41:23+00:00,,ETF,US,480,SPXL,False,True,False
+SPXUSDT,Trading,LinearPerpetual,SPX,USDT,2024-10-29 06:31:37+00:00,,,,240,SPX,True,False,True
+SPYUSDT,Trading,LinearPerpetual,SPY,USDT,2026-05-14 08:01:59+00:00,,ETF,US,480,SPY,False,True,False
+SQDUSDT,Trading,LinearPerpetual,SQD,USDT,2025-06-11 11:23:25+00:00,,,,240,SQD,True,False,True
+SQQQUSDT,Trading,LinearPerpetual,SQQQ,USDT,2026-06-30 09:54:18+00:00,,ETF,US,480,SQQQ,False,True,False
+SSPCUSDT,Trading,LinearPerpetual,SSPC,USDT,2026-07-29 09:37:19+00:00,,ETF,US,480,SSPC,False,True,False
+SSVUSDT,Trading,LinearPerpetual,SSV,USDT,2023-03-01 07:27:50+00:00,,,,480,SSV,True,False,True
+STABLEUSDT,Trading,LinearPerpetual,STABLE,USDT,2025-11-06 12:50:33+00:00,,,,240,STABLE,True,False,True
+STBLUSDT,Trading,LinearPerpetual,STBL,USDT,2025-09-17 09:58:59+00:00,,innovation,,240,STBL,True,False,True
+STEEMUSDT,Trading,LinearPerpetual,STEEM,USDT,2023-10-25 06:29:42+00:00,,,,240,STEEM,True,False,True
+STMUSDT,Trading,LinearPerpetual,STM,USDT,2026-10-27 09:28:28+00:00,,stock,US,480,STM,False,True,False
+STONKUSDT,Trading,LinearPerpetual,STONK,USDT,2026-09-18 07:06:48+00:00,,innovation,,240,STONK,True,False,False
+STOUSDT,Trading,LinearPerpetual,STO,USDT,2025-04-16 09:28:55+00:00,,innovation,,240,STO,True,False,True
+STRCUSDT,Trading,LinearPerpetual,STRC,USDT,2026-12-17 09:09:26+00:00,,stock,US,480,STRC,False,True,False
+STRKUSDT,Trading,LinearPerpetual,STRK,USDT,2024-02-20 13:42:06+00:00,,,,240,STRK,True,False,True
+STRNUSDT,Trading,LinearPerpetual,STRN,USDT,2026-12-09 12:20:41+00:00,,innovation,,240,STRN,True,False,False
+STXUSDT,Trading,LinearPerpetual,STX,USDT,2021-11-30 07:59:43+00:00,,,,480,STX,True,False,True
+STXXUSDT,Trading,LinearPerpetual,STXX,USDT,2026-06-25 08:31:48+00:00,,stock,US,480,STXX,False,True,False
+SUIUSDT,Trading,LinearPerpetual,SUI,USDT,2023-05-02 12:15:24+00:00,,,,480,SUI,True,False,True
+SUNUSDT,Trading,LinearPerpetual,SUN,USDT,2022-02-18 06:38:34+00:00,,,,240,SUN,True,False,True
+SUPERUSDT,Trading,LinearPerpetual,SUPER,USDT,2023-11-23 06:16:26+00:00,,,,240,SUPER,True,False,True
+SUSDT,Trading,LinearPerpetual,S,USDT,2025-01-15 08:47:20+00:00,,,,240,S,True,False,True
+SUSHIUSDT,Trading,LinearPerpetual,SUSHI,USDT,2021-11-30 00:00:00+00:00,,,,480,SUSHI,True,False,True
+SXTUSDT,Trading,LinearPerpetual,SXT,USDT,2025-05-03 06:12:15+00:00,,,,240,SXT,True,False,True
+SYRUPUSDT,Trading,LinearPerpetual,SYRUP,USDT,2025-05-19 07:36:26+00:00,,,,240,SYRUP,True,False,True
+TACUSDT,Trading,LinearPerpetual,TAC,USDT,2025-07-15 10:48:18+00:00,,innovation,,240,TAC,True,False,True
+TAIKOUSDT,Trading,LinearPerpetual,TAIKO,USDT,2024-06-05 14:17:35+00:00,,,,480,TAIKO,True,False,True
+TAOUSDT,Trading,LinearPerpetual,TAO,USDT,2024-01-30 07:51:21+00:00,,,,240,TAO,True,False,True
+TAUSDT,Trading,LinearPerpetual,TA,USDT,2025-07-21 09:11:59+00:00,,innovation,,240,TA,True,False,True
+TBTUSDT,Trading,LinearPerpetual,TBT,USDT,2026-07-29 09:39:12+00:00,,ETF,US,480,TBT,False,True,False
+TEAMUSDT,Trading,LinearPerpetual,TEAM,USDT,2026-09-03 09:08:46+00:00,,stock,US,480,TEAM,False,True,False
+TEMUSDT,Trading,LinearPerpetual,TEM,USDT,2026-08-31 09:33:48+00:00,,stock,US,480,TEM,False,True,False
+TENCENTUSDT,Trading,LinearPerpetual,TENCENT,USDT,2026-07-28 09:16:53+00:00,,stock,HK,480,TENCENT,False,True,False
+TERUSDT,Trading,LinearPerpetual,TER,USDT,2026-07-02 09:59:06+00:00,,stock,US,480,TER,False,True,False
+TGTSTOCKUSDT,Trading,LinearPerpetual,TGTSTOCK,USDT,2026-11-25 10:00:29+00:00,,stock,US,480,TGTSTOCK,False,True,False
+THETAUSDT,Trading,LinearPerpetual,THETA,USDT,2021-08-12 00:00:00+00:00,,,,480,THETA,True,False,True
+THEUSDT,Trading,LinearPerpetual,THE,USDT,2024-11-27 08:50:04+00:00,,,,240,THE,True,False,True
+TIAUSDT,Trading,LinearPerpetual,TIA,USDT,2023-10-31 16:12:29+00:00,,,,240,TIA,True,False,True
+TJXUSDT,Trading,LinearPerpetual,TJX,USDT,2026-11-25 09:58:20+00:00,,stock,US,480,TJX,False,True,False
+TLMUSDT,Trading,LinearPerpetual,TLM,USDT,2021-11-22 00:00:00+00:00,,innovation,,480,TLM,True,False,True
+TLTUSDT,Trading,LinearPerpetual,TLT,USDT,2026-09-18 10:19:01+00:00,,ETF,US,480,TLT,False,True,False
+TMFUSDT,Trading,LinearPerpetual,TMF,USDT,2026-07-29 09:38:15+00:00,,ETF,US,480,TMF,False,True,False
+TMOUSDT,Trading,LinearPerpetual,TMO,USDT,2026-11-17 11:43:22+00:00,,stock,US,480,TMO,False,True,False
+TNSRUSDT,Trading,LinearPerpetual,TNSR,USDT,2024-04-09 07:47:44+00:00,,,,240,TNSR,True,False,True
+TQQQUSDT,Trading,LinearPerpetual,TQQQ,USDT,2026-06-24 07:46:54+00:00,,ETF,US,480,TQQQ,False,True,False
+TRBUSDT,Trading,LinearPerpetual,TRB,USDT,2022-06-10 02:30:44+00:00,,,,240,TRB,True,False,True
+TREEUSDT,Trading,LinearPerpetual,TREE,USDT,2025-07-29 14:03:45+00:00,,,,240,TREE,True,False,True
+TRIAUSDT,Trading,LinearPerpetual,TRIA,USDT,2026-02-05 10:01:40+00:00,,innovation,,240,TRIA,True,False,True
+TRUMPUSDT,Trading,LinearPerpetual,TRUMP,USDT,2025-01-18 06:31:47+00:00,,,,240,TRUMP,True,False,True
+TRUSTUSDT,Trading,LinearPerpetual,TRUST,USDT,2025-11-14 12:18:11+00:00,,innovation,,240,TRUST,True,False,True
+TRUTHUSDT,Trading,LinearPerpetual,TRUTH,USDT,2025-10-01 14:14:27+00:00,,,,240,TRUTH,True,False,True
+TRXUSDT,Trading,LinearPerpetual,TRX,USDT,2021-08-12 00:00:00+00:00,,,,480,TRX,True,False,True
+TSEMUSDT,Trading,LinearPerpetual,TSEM,USDT,2026-07-17 10:48:07+00:00,,stock,US,480,TSEM,False,True,False
+TSLAUSDT,Trading,LinearPerpetual,TSLA,USDT,2026-04-21 11:56:58+00:00,,stock,US,480,TSLA,False,True,False
+TSLLUSDT,Trading,LinearPerpetual,TSLL,USDT,2026-07-20 09:16:48+00:00,,ETF,US,480,TSLL,False,True,False
+TSMUSDT,Trading,LinearPerpetual,TSM,USDT,2026-04-22 08:15:26+00:00,,stock,US,480,TSM,False,True,False
+TTMIUSDT,Trading,LinearPerpetual,TTMI,USDT,2026-10-26 09:02:54+00:00,,stock,US,480,TTMI,False,True,False
+TTWOUSDT,Trading,LinearPerpetual,TTWO,USDT,2026-07-06 08:06:58+00:00,,stock,US,480,TTWO,False,True,False
+TURTLEUSDT,Trading,LinearPerpetual,TURTLE,USDT,2025-10-22 15:03:57+00:00,,innovation,,240,TURTLE,True,False,True
+TUSDT,Trading,LinearPerpetual,T,USDT,2023-03-06 07:26:35+00:00,,,,240,T,True,False,True
+TUTUSDT,Trading,LinearPerpetual,TUT,USDT,2025-03-19 09:13:16+00:00,,innovation,,240,TUT,True,False,True
+TWSTUSDT,Trading,LinearPerpetual,TWST,USDT,2026-09-29 08:52:54+00:00,,stock,US,480,TWST,False,True,False
+TWTUSDT,Trading,LinearPerpetual,TWT,USDT,2022-11-17 06:24:21+00:00,,,,240,TWT,True,False,True
+TXNUSDT,Trading,LinearPerpetual,TXN,USDT,2026-07-02 09:57:53+00:00,,stock,US,480,TXN,False,True,False
+TZAUSDT,Trading,LinearPerpetual,TZA,USDT,2026-07-16 09:59:47+00:00,,ETF,US,480,TZA,False,True,False
+UAIUSDT,Trading,LinearPerpetual,UAI,USDT,2025-11-17 10:11:34+00:00,,,,240,UAI,True,False,True
+UBERUSDT,Trading,LinearPerpetual,UBER,USDT,2026-08-06 09:45:37+00:00,,stock,US,480,UBER,False,True,False
+UBUSDT,Trading,LinearPerpetual,UB,USDT,2025-09-12 09:16:09+00:00,,,,240,UB,True,False,True
+UMAUSDT,Trading,LinearPerpetual,UMA,USDT,2023-06-08 07:49:22+00:00,,,,240,UMA,True,False,True
+UMCUSDT,Trading,LinearPerpetual,UMC,USDT,2026-10-09 09:24:53+00:00,,stock,US,480,UMC,False,True,False
+UNHUSDT,Trading,LinearPerpetual,UNH,USDT,2026-07-31 09:14:43+00:00,,stock,US,480,UNH,False,True,False
+UNITREEUSDT,Trading,LinearPerpetual,UNITREE,USDT,2026-08-03 01:55:39+00:00,,stock,CN,480,UNITREE,False,True,False
+UNIUSDT,Trading,LinearPerpetual,UNI,USDT,2021-11-30 00:00:00+00:00,,,,480,UNI,True,False,True
+URNMUSDT,Trading,LinearPerpetual,URNM,USDT,2026-09-22 12:05:51+00:00,,ETF,US,480,URNM,False,True,False
+USARUSDT,Trading,LinearPerpetual,USAR,USDT,2026-06-23 08:22:36+00:00,,stock,US,480,USAR,False,True,False
+USD1USDT,Trading,LinearPerpetual,USD1,USDT,2025-07-16 10:49:56+00:00,,,,240,USD1,True,True,False
+USDBRLUSDT,Trading,LinearPerpetual,USDBRL,USDT,2026-11-03 10:34:53+00:00,,forex,,480,USDBRL,False,True,False
+USDCUSDT,Trading,LinearPerpetual,USDC,USDT,2022-06-28 07:00:12+00:00,,,,480,USDC,True,True,False
+USDEUSDT,Trading,LinearPerpetual,USDE,USDT,2024-08-07 10:14:45+00:00,,,,480,USDE,True,True,False
+USDEXUSDT,Trading,LinearPerpetual,USDEX,USDT,2026-10-09 09:20:06+00:00,,stock,US,480,USDEX,False,True,False
+USDJPYUSDT,Trading,LinearPerpetual,USDJPY,USDT,2026-09-08 09:07:20+00:00,,forex,,480,USDJPY,False,True,False
+USELESSUSDT,Trading,LinearPerpetual,USELESS,USDT,2025-07-10 10:56:18+00:00,,,,240,USELESS,True,False,True
+USTCUSDT,Trading,LinearPerpetual,USTC,USDT,2023-11-27 06:42:34+00:00,,,,240,USTC,True,False,True
+USUALUSDT,Trading,LinearPerpetual,USUAL,USDT,2024-11-18 09:19:43+00:00,,,,240,USUAL,True,False,True
+USUSDT,Trading,LinearPerpetual,US,USDT,2025-12-12 11:06:36+00:00,,innovation,,240,US,True,False,True
+UVXYUSDT,Trading,LinearPerpetual,UVXY,USDT,2026-06-25 08:29:46+00:00,,ETF,US,480,UVXY,False,True,False
+VANAUSDT,Trading,LinearPerpetual,VANA,USDT,2024-12-16 11:43:42+00:00,,,,240,VANA,True,False,True
+VELOUSDT,Trading,LinearPerpetual,VELO,USDT,2024-05-20 09:21:53+00:00,,,,480,VELO,True,False,False
+VELVETUSDT,Trading,LinearPerpetual,VELVET,USDT,2025-07-15 10:25:11+00:00,,innovation,,240,VELVET,True,False,True
+VETUSDT,Trading,LinearPerpetual,VET,USDT,2021-10-25 00:00:00+00:00,,,,480,VET,True,False,True
+VIRTUALUSDT,Trading,LinearPerpetual,VIRTUAL,USDT,2024-11-01 08:25:51+00:00,,,,240,VIRTUAL,True,False,True
+VISTUSDT,Trading,LinearPerpetual,VIST,USDT,2026-10-12 09:49:01+00:00,,stock,US,480,VIST,False,True,False
+VKTXUSDT,Trading,LinearPerpetual,VKTX,USDT,2026-10-09 09:27:22+00:00,,stock,US,480,VKTX,False,True,False
+VRTUSDT,Trading,LinearPerpetual,VRT,USDT,2026-07-10 09:53:42+00:00,,stock,US,480,VRT,False,True,False
+VRTXSTOCKUSDT,Trading,LinearPerpetual,VRTXSTOCK,USDT,2026-08-05 10:06:59+00:00,,stock,US,480,VRTXSTOCK,False,True,False
+VSTUSDT,Trading,LinearPerpetual,VST,USDT,2026-08-13 08:54:24+00:00,,stock,US,480,VST,False,True,False
+VUSDT,Trading,LinearPerpetual,V,USDT,2026-07-27 10:16:17+00:00,,stock,US,480,V,False,True,False
+VVVUSDT,Trading,LinearPerpetual,VVV,USDT,2025-01-28 04:31:45+00:00,,,,240,VVV,True,False,True
+WALUSDT,Trading,LinearPerpetual,WAL,USDT,2025-03-27 10:05:56+00:00,,,,240,WAL,True,False,True
+WAVESUSDT,Trading,LinearPerpetual,WAVES,USDT,2022-01-05 07:33:46+00:00,,,,480,WAVES,True,False,True
+WAXPUSDT,Trading,LinearPerpetual,WAXP,USDT,2023-10-10 06:21:49+00:00,,,,240,WAXP,True,False,True
+WCTUSDT,Trading,LinearPerpetual,WCT,USDT,2025-04-15 11:32:07+00:00,,,,240,WCT,True,False,True
+WDCUSDT,Trading,LinearPerpetual,WDC,USDT,2026-05-28 08:34:19+00:00,,stock,US,480,WDC,False,True,False
+WENSTOCKUSDT,Trading,LinearPerpetual,WENSTOCK,USDT,2026-07-20 09:04:51+00:00,,stock,US,480,WENSTOCK,False,True,False
+WETUSDT,Trading,LinearPerpetual,WET,USDT,2025-12-04 10:59:56+00:00,,,,240,WET,True,False,True
+WIFUSDT,Trading,LinearPerpetual,WIF,USDT,2024-01-11 09:31:44+00:00,,,,240,WIF,True,False,True
+WLDUSDT,Trading,LinearPerpetual,WLD,USDT,2023-07-24 07:48:40+00:00,,,,480,WLD,True,False,True
+WLFIUSDT,Trading,LinearPerpetual,WLFI,USDT,2025-08-23 09:02:36+00:00,,,,240,WLFI,True,False,True
+WMTUSDT,Trading,LinearPerpetual,WMT,USDT,2026-07-30 10:02:28+00:00,,stock,US,480,WMT,False,True,False
+WOOUSDT,Trading,LinearPerpetual,WOO,USDT,2021-11-09 00:00:00+00:00,,,,480,WOO,True,False,True
+WUSDT,Trading,LinearPerpetual,W,USDT,2024-04-03 12:39:24+00:00,,,,240,W,True,False,True
+XAGUSDT,Trading,LinearPerpetual,XAG,USDT,2026-03-09 02:48:03+00:00,,commodity,,240,XAG,False,True,False
+XAIUSDT,Trading,LinearPerpetual,XAI,USDT,2024-01-10 09:46:05+00:00,,,,240,XAI,True,False,True
+XANUSDT,Trading,LinearPerpetual,XAN,USDT,2025-09-29 10:44:29+00:00,,,,240,XAN,True,False,True
+XAUTUSDT,Trading,LinearPerpetual,XAUT,USDT,2025-04-03 11:05:59+00:00,,,,240,XAUT,True,True,False
+XAUUSDT,Trading,LinearPerpetual,XAU,USDT,2026-03-09 02:14:00+00:00,,commodity,,240,XAU,False,True,False
+XBIUSDT,Trading,LinearPerpetual,XBI,USDT,2026-07-15 08:35:59+00:00,,ETF,US,480,XBI,False,True,False
+XCNUSDT,Trading,LinearPerpetual,XCN,USDT,2022-04-28 07:53:51+00:00,,,,240,XCN,True,False,True
+XCUUSDT,Trading,LinearPerpetual,XCU,USDT,2026-12-15 12:20:01+00:00,,commodity,,480,XCU,False,True,False
+XDCUSDT,Trading,LinearPerpetual,XDC,USDT,2025-02-10 09:24:47+00:00,,,,240,XDC,True,False,False
+XDPUSDT,Trading,LinearPerpetual,XDP,USDT,2026-09-29 09:37:03+00:00,,innovation,,240,XDP,True,False,False
+XIAOMIUSDT,Trading,LinearPerpetual,XIAOMI,USDT,2026-08-12 08:21:07+00:00,,stock,HK,480,XIAOMI,False,True,False
+XLEUSDT,Trading,LinearPerpetual,XLE,USDT,2026-07-15 08:34:14+00:00,,ETF,US,480,XLE,False,True,False
+XLFUSDT,Trading,LinearPerpetual,XLF,USDT,2026-07-21 09:26:18+00:00,,ETF,US,480,XLF,False,True,False
+XLIUSDT,Trading,LinearPerpetual,XLI,USDT,2026-10-30 08:42:54+00:00,,ETF,US,480,XLI,False,True,False
+XLKUSDT,Trading,LinearPerpetual,XLK,USDT,2026-07-21 09:27:26+00:00,,ETF,US,480,XLK,False,True,False
+XLMUSDT,Trading,LinearPerpetual,XLM,USDT,2021-08-12 00:00:00+00:00,,,,480,XLM,True,False,True
+XLPUSDT,Trading,LinearPerpetual,XLP,USDT,2026-08-27 08:34:42+00:00,,ETF,US,480,XLP,False,True,False
+XLUUSDT,Trading,LinearPerpetual,XLU,USDT,2026-08-27 08:33:01+00:00,,ETF,US,480,XLU,False,True,False
+XLVUSDT,Trading,LinearPerpetual,XLV,USDT,2026-07-21 09:29:13+00:00,,ETF,US,480,XLV,False,True,False
+XMRUSDT,Trading,LinearPerpetual,XMR,USDT,2021-12-22 03:16:55+00:00,,,,480,XMR,True,False,True
+XNYUSDT,Trading,LinearPerpetual,XNY,USDT,2025-08-13 13:13:41+00:00,,innovation,,240,XNY,True,False,True
+XOMUSDT,Trading,LinearPerpetual,XOM,USDT,2026-08-03 08:48:45+00:00,,stock,US,480,XOM,False,True,False
+XPDUSDT,Trading,LinearPerpetual,XPD,USDT,2026-12-15 12:18:23+00:00,,commodity,,480,XPD,False,True,False
+XPINUSDT,Trading,LinearPerpetual,XPIN,USDT,2025-09-12 10:37:12+00:00,,innovation,,240,XPIN,True,False,True
+XPLUSDT,Trading,LinearPerpetual,XPL,USDT,2025-08-22 09:27:14+00:00,,,,240,XPL,True,False,True
+XPTUSDT,Trading,LinearPerpetual,XPT,USDT,2026-12-15 12:17:21+00:00,,commodity,,480,XPT,False,True,False
+XPUSDT,Trading,LinearPerpetual,XP,USDT,2026-10-30 08:31:39+00:00,,stock,US,480,XP,False,True,False
+XRPUSDT,Trading,LinearPerpetual,XRP,USDT,2021-05-13 09:34:00+00:00,,,,480,XRP,True,False,True
+XTZUSDT,Trading,LinearPerpetual,XTZ,USDT,2018-01-01 00:00:00+00:00,,,,240,XTZ,True,False,True
+XVGUSDT,Trading,LinearPerpetual,XVG,USDT,2023-07-05 07:18:06+00:00,,,,480,XVG,True,False,True
+XVSUSDT,Trading,LinearPerpetual,XVS,USDT,2023-09-08 07:43:47+00:00,,,,480,XVS,True,False,True
+YBUSDT,Trading,LinearPerpetual,YB,USDT,2025-10-11 07:48:56+00:00,,,,240,YB,True,False,True
+YFIUSDT,Trading,LinearPerpetual,YFI,USDT,2021-12-08 02:32:49+00:00,,,,480,YFI,True,False,True
+YGGUSDT,Trading,LinearPerpetual,YGG,USDT,2021-11-23 00:00:00+00:00,,,,240,YGG,True,False,True
+YINNUSDT,Trading,LinearPerpetual,YINN,USDT,2026-12-01 08:44:10+00:00,,stock,US,480,YINN,False,True,False
+YOFCUSDT,Trading,LinearPerpetual,YOFC,USDT,2026-09-02 08:09:29+00:00,,stock,HK,480,YOFC,False,True,False
+YPFUSDT,Trading,LinearPerpetual,YPF,USDT,2026-10-12 09:46:46+00:00,,stock,US,480,YPF,False,True,False
+ZAMAUSDT,Trading,LinearPerpetual,ZAMA,USDT,2026-01-09 10:08:47+00:00,,,,240,ZAMA,True,False,True
+ZBCNUSDT,Trading,LinearPerpetual,ZBCN,USDT,2024-04-17 07:42:45+00:00,,,,480,ZBCN,True,False,False
+ZBTUSDT,Trading,LinearPerpetual,ZBT,USDT,2025-10-17 13:04:01+00:00,,,,240,ZBT,True,False,True
+ZCSHUSDT,Trading,LinearPerpetual,ZCSH,USDT,2026-10-13 07:55:16+00:00,,ETF,US,480,ZCSH,False,True,False
+ZECUSDT,Trading,LinearPerpetual,ZEC,USDT,2021-11-24 00:00:00+00:00,,,,480,ZEC,True,False,True
+ZENUSDT,Trading,LinearPerpetual,ZEN,USDT,2021-11-26 00:00:00+00:00,,,,480,ZEN,True,False,True
+ZEREBROUSDT,Trading,LinearPerpetual,ZEREBRO,USDT,2024-12-30 08:16:48+00:00,,,,240,ZEREBRO,True,False,True
+ZESTUSDT,Trading,LinearPerpetual,ZEST,USDT,2026-06-05 08:05:06+00:00,,innovation,,240,ZEST,True,False,True
+ZETAUSDT,Trading,LinearPerpetual,ZETA,USDT,2024-02-01 04:05:29+00:00,,,,240,ZETA,True,False,True
+ZHIPUUSDT,Trading,LinearPerpetual,ZHIPU,USDT,2026-07-28 09:19:13+00:00,,stock,HK,480,ZHIPU,False,True,False
+ZHONGJIUSDT,Trading,LinearPerpetual,ZHONGJI,USDT,2026-08-14 09:13:46+00:00,,stock,HK,480,ZHONGJI,False,True,False
+ZILUSDT,Trading,LinearPerpetual,ZIL,USDT,2022-01-29 18:18:26+00:00,,,,480,ZIL,True,False,True
+ZKCUSDT,Trading,LinearPerpetual,ZKC,USDT,2025-09-15 14:05:16+00:00,,,,240,ZKC,True,False,True
+ZKPUSDT,Trading,LinearPerpetual,ZKP,USDT,2025-12-22 05:50:58+00:00,,innovation,,240,ZKP,True,False,True
+ZKUSDT,Trading,LinearPerpetual,ZK,USDT,2024-06-20 02:08:00+00:00,,,,240,ZK,True,False,True
+ZMUSDT,Trading,LinearPerpetual,ZM,USDT,2026-07-17 10:45:48+00:00,,stock,US,480,ZM,False,True,False
+ZORAUSDT,Trading,LinearPerpetual,ZORA,USDT,2025-04-25 09:17:30+00:00,,,,240,ZORA,True,False,True
+ZROUSDT,Trading,LinearPerpetual,ZRO,USDT,2024-06-20 13:54:06+00:00,,,,240,ZRO,True,False,True
+ZRXUSDT,Trading,LinearPerpetual,ZRX,USDT,2022-03-28 07:51:18+00:00,,,,480,ZRX,True,False,True
+ZSUSDT,Trading,LinearPerpetual,ZS,USDT,2026-09-18 09:15:45+00:00,,stock,US,480,ZS,False,True,False
+10000000AIDOGEUSDT,Closed,LinearPerpetual,10000000AIDOGE,USDT,2024-03-04 09:01:39+00:00,2025-04-28 03:00:00+00:00,,,480,AIDOGE,True,False,False
+1000000CHEEMSUSDT,Closed,LinearPerpetual,1000000CHEEMS,USDT,2024-11-25 10:40:12+00:00,2026-05-28 09:00:00+00:00,,,240,CHEEMS,True,False,True
+1000000PEIPEIUSDT,Closed,LinearPerpetual,1000000PEIPEI,USDT,2024-07-04 10:16:29+00:00,2025-10-17 13:00:00+00:00,,,480,PEIPEI,True,False,False
+1000000VINUUSDT,Closed,LinearPerpetual,1000000VINU,USDT,2023-11-28 07:09:14+00:00,2024-02-06 10:00:00+00:00,,,480,VINU,True,False,False
+10000COQUSDT,Closed,LinearPerpetual,10000COQ,USDT,2024-03-12 08:48:52+00:00,2025-10-06 10:00:00+00:00,,,480,COQ,True,False,False
+10000ELONUSDT,Closed,LinearPerpetual,10000ELON,USDT,2025-02-10 09:23:36+00:00,2026-02-06 09:00:00+00:00,innovation,,240,ELON,True,False,False
+10000LADYSUSDT,Closed,LinearPerpetual,10000LADYS,USDT,2023-05-11 10:48:22+00:00,2025-10-06 09:00:00+00:00,,,480,LADYS,True,False,False
+10000NFTUSDT,Closed,LinearPerpetual,10000NFT,USDT,2022-01-24 06:52:55+00:00,2024-09-18 10:00:00+00:00,,,480,NFT,True,False,False
+10000QUBICUSDT,Closed,LinearPerpetual,10000QUBIC,USDT,2024-12-24 09:53:58+00:00,2026-05-14 10:00:00+00:00,innovation,,480,QUBIC,True,False,False
+10000STARLUSDT,Closed,LinearPerpetual,10000STARL,USDT,2023-10-20 04:56:43+00:00,2024-08-01 10:00:00+00:00,,,480,STARL,True,False,False
+10000WENUSDT,Closed,LinearPerpetual,10000WEN,USDT,2024-01-31 08:20:09+00:00,2025-10-17 13:30:00+00:00,,,480,WEN,True,False,False
+10000WHYUSDT,Closed,LinearPerpetual,10000WHY,USDT,2024-10-04 08:28:01+00:00,2025-09-03 09:00:00+00:00,,,240,WHY,True,False,True
+1000APUUSDT,Closed,LinearPerpetual,1000APU,USDT,2024-06-20 09:33:25+00:00,2025-07-11 09:00:00+00:00,,,480,APU,True,False,False
+1000BEERUSDT,Closed,LinearPerpetual,1000BEER,USDT,2024-05-31 09:26:26+00:00,2024-10-22 10:00:00+00:00,,,480,BEER,True,False,False
+1000CATSUSDT,Closed,LinearPerpetual,1000CATS,USDT,2024-10-11 07:56:28+00:00,2025-07-05 09:00:00+00:00,innovation,,480,CATS,True,False,False
+1000IQ50USDT,Closed,LinearPerpetual,1000IQ50,USDT,2024-03-19 10:43:41+00:00,2024-07-08 10:00:00+00:00,,,480,IQ50,True,False,False
+1000MUMUUSDT,Closed,LinearPerpetual,1000MUMU,USDT,2024-09-23 06:28:04+00:00,2025-06-12 09:00:00+00:00,innovation,,480,MUMU,True,False,False
+1000XUSDT,Closed,LinearPerpetual,1000X,USDT,2024-10-25 07:37:54+00:00,2026-02-11 09:00:00+00:00,innovation,,240,X,True,False,True
+1CATUSDT,Closed,LinearPerpetual,1CAT,USDT,2023-12-27 09:07:17+00:00,2025-01-22 09:00:00+00:00,,,480,1CAT,True,False,False
+4STOCKUSDT,Closed,LinearPerpetual,4STOCK,USDT,2026-09-09 11:33:13+00:00,2026-11-13 09:00:00+00:00,innovation,,240,4STOCK,True,False,False
+A2ZUSDT,Closed,LinearPerpetual,A2Z,USDT,2025-07-31 09:09:03+00:00,2026-02-27 11:00:00+00:00,innovation,,240,A2Z,True,False,True
+A8USDT,Closed,LinearPerpetual,A8,USDT,2024-07-22 09:52:33+00:00,2025-11-21 09:00:00+00:00,,,240,A8,True,False,False
+ACXUSDT,Closed,LinearPerpetual,ACX,USDT,2024-12-06 09:55:41+00:00,2026-08-30 09:00:00+00:00,innovation,,240,ACX,True,False,True
+AEONUSDT,Closed,LinearPerpetual,AEON,USDT,2026-08-13 09:04:37+00:00,2026-12-19 09:00:00+00:00,innovation,,240,AEON,True,False,False
+AERGOUSDT,Closed,LinearPerpetual,AERGO,USDT,2023-11-16 10:07:26+00:00,2026-07-25 09:00:00+00:00,,,240,AERGO,True,False,True
+AGIUSDT,Closed,LinearPerpetual,AGI,USDT,2023-11-17 08:27:44+00:00,2026-11-13 09:00:00+00:00,innovation,,480,AGI,True,False,False
+AGIXUSDT,Closed,LinearPerpetual,AGIX,USDT,2023-02-09 07:53:04+00:00,2024-06-07 10:00:00+00:00,,,480,AGIX,True,False,True
+AGTUSDT,Closed,LinearPerpetual,AGT,USDT,2025-05-28 05:47:15+00:00,2025-10-21 14:00:00+00:00,innovation,,240,AGT,True,False,True
+AI16ZUSDT,Closed,LinearPerpetual,AI16Z,USDT,2024-12-30 08:17:38+00:00,2025-11-06 09:00:00+00:00,,,240,AI16Z,True,False,True
+AIAUSDT,Closed,LinearPerpetual,AIA,USDT,2025-09-18 10:06:40+00:00,2025-12-13 09:00:00+00:00,innovation,,60,AIA,True,False,True
+AINUSDT,Closed,LinearPerpetual,AIN,USDT,2025-07-10 10:58:10+00:00,2026-03-06 09:00:00+00:00,innovation,,240,AIN,True,False,True
+AIOZUSDT,Closed,LinearPerpetual,AIOZ,USDT,2024-06-13 08:16:01+00:00,2026-12-19 09:00:00+00:00,innovation,,480,AIOZ,True,False,False
+AIUSDT,Closed,LinearPerpetual,AI,USDT,2024-01-16 11:51:09+00:00,2025-11-14 10:00:00+00:00,,,240,AI,True,False,True
+AKROUSDT,Closed,LinearPerpetual,AKRO,USDT,2022-05-25 07:06:21+00:00,2024-12-24 10:00:00+00:00,,,480,AKRO,True,False,True
+ALEOUSDT,Closed,LinearPerpetual,ALEO,USDT,2024-09-19 08:50:15+00:00,2026-01-24 09:00:00+00:00,,,480,ALEO,True,False,False
+ALPACAUSDT,Closed,LinearPerpetual,ALPACA,USDT,2023-08-02 06:21:38+00:00,2025-04-30 09:00:00+00:00,,,240,ALPACA,True,False,True
+ALPHAUSDT,Closed,LinearPerpetual,ALPHA,USDT,2022-03-30 07:41:40+00:00,2025-10-15 09:00:00+00:00,,,240,ALPHA,True,False,True
+ALUUSDT,Closed,LinearPerpetual,ALU,USDT,2025-01-14 08:02:02+00:00,2026-03-06 09:00:00+00:00,innovation,,240,ALU,True,False,False
+AMBUSDT,Closed,LinearPerpetual,AMB,USDT,2023-06-05 06:45:06+00:00,2025-02-23 10:00:00+00:00,,,240,AMB,True,False,True
+ANCUSDT,Closed,LinearPerpetual,ANC,USDT,2022-03-15 02:27:13+00:00,2022-05-13 03:45:00+00:00,,,480,ANC,True,False,True
+ANTOLDUSDT,Closed,LinearPerpetual,ANTOLD,USDT,2021-12-16 16:42:19+00:00,2024-07-25 10:00:00+00:00,,,480,ANTOLD,True,False,False
+ASPUSDT,Closed,LinearPerpetual,ASP,USDT,2025-07-24 12:13:05+00:00,2026-09-05 09:00:00+00:00,innovation,,240,ASP,True,False,False
+ATAUSDT,Closed,LinearPerpetual,ATA,USDT,2023-08-08 08:39:01+00:00,2025-10-06 09:00:00+00:00,,,480,ATA,True,False,True
+AUDIOUSDT,Closed,LinearPerpetual,AUDIO,USDT,2021-11-26 00:00:00+00:00,2025-11-14 10:00:00+00:00,,,480,AUDIO,True,False,True
+AVAILUSDT,Closed,LinearPerpetual,AVAIL,USDT,2024-07-23 14:36:34+00:00,2025-10-26 09:30:00+00:00,,,480,AVAIL,True,False,False
+AVLUSDT,Closed,LinearPerpetual,AVL,USDT,2025-02-20 10:53:11+00:00,2026-03-27 09:00:00+00:00,,,240,AVL,True,False,False
+BADGERUSDT,Closed,LinearPerpetual,BADGER,USDT,2023-08-16 08:31:58+00:00,2025-10-25 09:00:00+00:00,,,240,BADGER,True,False,True
+BAKEUSDT,Closed,LinearPerpetual,BAKE,USDT,2022-04-01 06:36:19+00:00,2025-10-06 11:00:00+00:00,,,480,BAKE,True,False,True
+BALUSDT,Closed,LinearPerpetual,BAL,USDT,2022-04-08 08:14:11+00:00,2025-07-29 09:02:37+00:00,,,480,BAL,True,False,True
+BDXNUSDT,Closed,LinearPerpetual,BDXN,USDT,2025-06-03 10:35:49+00:00,2025-10-21 14:00:00+00:00,innovation,,240,BDXN,True,False,True
+BENDOGUSDT,Closed,LinearPerpetual,BENDOG,USDT,2024-06-03 09:07:51+00:00,2025-01-30 09:00:00+00:00,,,480,BENDOG,True,False,False
+BILLYUSDT,Closed,LinearPerpetual,BILLY,USDT,2024-11-27 08:51:16+00:00,2025-02-19 10:00:00+00:00,innovation,,480,BILLY,True,False,False
+BITUSDT,Closed,LinearPerpetual,BIT,USDT,2021-10-11 00:00:00+00:00,2023-07-04 07:00:00+00:00,,,480,BIT,True,False,False
+BLASTUSDT,Closed,LinearPerpetual,BLAST,USDT,2024-06-27 09:25:10+00:00,2026-10-04 07:30:00+00:00,,,480,BLAST,True,False,False
+BLUEUSDT,Closed,LinearPerpetual,BLUE,USDT,2024-12-18 08:16:22+00:00,2025-04-07 09:00:00+00:00,innovation,,480,BLUE,True,False,False
+BLZUSDT,Closed,LinearPerpetual,BLZ,USDT,2022-06-06 06:41:13+00:00,2024-12-24 10:00:00+00:00,,,480,BLZ,True,False,True
+BNXUSDT,Closed,LinearPerpetual,BNX,USDT,2023-02-28 06:05:18+00:00,2025-03-17 09:00:00+00:00,,,240,BNX,True,False,True
+BOBBOBUSDT,Closed,LinearPerpetual,BOBBOB,USDT,2025-11-24 08:29:08+00:00,2026-07-27 09:00:00+00:00,innovation,,240,BOBBOB,True,False,False
+BONDUSDT,Closed,LinearPerpetual,BOND,USDT,2023-10-16 05:58:55+00:00,2024-12-24 10:00:00+00:00,,,480,BOND,True,False,True
+BSUUSDT,Closed,LinearPerpetual,BSU,USDT,2025-08-27 10:30:53+00:00,2026-04-30 09:00:00+00:00,innovation,,240,BSU,True,False,False
+BSWUSDT,Closed,LinearPerpetual,BSW,USDT,2022-03-23 06:32:06+00:00,2025-10-01 09:00:00+00:00,,,240,BSW,True,False,True
+BTTUSDT,Closed,LinearPerpetual,BTT,USDT,2021-12-08 00:00:01+00:00,2022-02-14 06:00:00+00:00,,,60,BTT,True,False,True
+BUSDUSDT,Closed,LinearPerpetual,BUSD,USDT,2023-02-14 02:14:17+00:00,2023-12-08 09:00:00+00:00,,,480,BUSD,True,True,False
+BUZZUSDT,Closed,LinearPerpetual,BUZZ,USDT,2025-01-22 09:12:16+00:00,2025-04-19 03:00:00+00:00,,,240,BUZZ,True,False,False
+CAMPUSDT,Closed,LinearPerpetual,CAMP,USDT,2025-08-28 08:31:42+00:00,2026-04-16 09:00:00+00:00,,,240,CAMP,True,False,False
+CANTOUSDT,Closed,LinearPerpetual,CANTO,USDT,2024-05-23 07:08:48+00:00,2024-08-12 10:00:00+00:00,innovation,,480,CANTO,True,False,False
+CEEKUSDT,Closed,LinearPerpetual,CEEK,USDT,2022-07-18 07:01:38+00:00,2024-10-10 10:00:00+00:00,,,480,CEEK,True,False,False
+CELRUSDT,Closed,LinearPerpetual,CELR,USDT,2021-10-25 00:00:00+00:00,2025-11-21 09:00:00+00:00,innovation,,480,CELR,True,False,True
+CHESSUSDT,Closed,LinearPerpetual,CHESS,USDT,2024-09-02 08:28:35+00:00,2025-10-30 09:00:00+00:00,,,240,CHESS,True,False,True
+CLOUDUSDT,Closed,LinearPerpetual,CLOUD,USDT,2024-07-19 09:28:08+00:00,2026-05-08 09:00:00+00:00,,,480,CLOUD,True,False,False
+COCOSUSDT,Closed,LinearPerpetual,COCOS,USDT,2023-02-20 08:58:26+00:00,2023-05-26 15:00:00+00:00,,,480,COCOS,True,False,True
+COMBOUSDT,Closed,LinearPerpetual,COMBO,USDT,2023-06-08 07:53:12+00:00,2025-03-27 09:00:00+00:00,,,480,COMBO,True,False,True
+COMMONUSDT,Closed,LinearPerpetual,COMMON,USDT,2025-10-27 13:09:07+00:00,2026-02-02 09:00:00+00:00,innovation,,240,COMMON,True,False,True
+COOKUSDT,Closed,LinearPerpetual,COOK,USDT,2024-12-02 07:47:24+00:00,2026-03-27 09:00:00+00:00,innovation,,480,COOK,True,False,False
+COSUSDT,Closed,LinearPerpetual,COS,USDT,2024-05-09 09:01:03+00:00,2025-10-26 09:00:00+00:00,,,240,COS,True,False,True
+COVALUSDT,Closed,LinearPerpetual,COVAL,USDT,2024-03-08 06:31:46+00:00,2024-07-24 10:00:00+00:00,,,480,COVAL,True,False,False
+CPOOLUSDT,Closed,LinearPerpetual,CPOOL,USDT,2025-03-06 08:03:31+00:00,2025-10-18 09:00:00+00:00,innovation,,240,CPOOL,True,False,False
+CREAMUSDT,Closed,LinearPerpetual,CREAM,USDT,2022-01-17 07:49:27+00:00,2023-06-30 09:00:00+00:00,,,480,CREAM,True,False,False
+CTCUSDT,Closed,LinearPerpetual,CTC,USDT,2022-05-17 07:57:50+00:00,2026-12-11 09:00:00+00:00,,,240,CTC,True,False,False
+CTKUSDT,Closed,LinearPerpetual,CTK,USDT,2021-12-02 11:34:07+00:00,2026-04-22 10:00:00+00:00,innovation,,240,CTK,True,False,True
+CTSIUSDT,Closed,LinearPerpetual,CTSI,USDT,2022-03-23 06:55:11+00:00,2026-03-19 09:00:00+00:00,innovation,,480,CTSI,True,False,True
+CUDISUSDT,Closed,LinearPerpetual,CUDIS,USDT,2025-06-12 08:35:15+00:00,2026-02-11 09:00:00+00:00,innovation,,240,CUDIS,True,False,True
+DAMUSDT,Closed,LinearPerpetual,DAM,USDT,2025-08-18 12:48:41+00:00,2026-01-10 09:00:00+00:00,innovation,,240,DAM,True,False,True
+DAOUSDT,Closed,LinearPerpetual,DAO,USDT,2024-03-27 02:50:11+00:00,2024-09-24 10:00:00+00:00,,,480,DAO,True,False,False
+DARKUSDT,Closed,LinearPerpetual,DARK,USDT,2025-04-25 15:34:50+00:00,2025-07-01 09:00:00+00:00,innovation,,240,DARK,True,False,False
+DARUSDT,Closed,LinearPerpetual,DAR,USDT,2022-05-02 04:51:53+00:00,2025-01-06 03:00:00+00:00,,,480,DAR,True,False,True
+DATAOLD01USDT,PendingOpen,LinearPerpetual,DATAOLD01,USDT,2026-06-16 11:01:26+00:00,2026-06-16 11:40:00+00:00,,,240,DATAOLD01,True,False,False
+DEGENUSDT,Closed,LinearPerpetual,DEGEN,USDT,2024-04-01 11:38:03+00:00,2026-05-14 10:00:00+00:00,,,240,DEGEN,True,False,True
+DENTUSDT,Closed,LinearPerpetual,DENT,USDT,2022-01-13 10:15:28+00:00,2026-02-06 09:00:00+00:00,innovation,,480,DENT,True,False,True
+DGBUSDT,Closed,LinearPerpetual,DGB,USDT,2022-03-28 07:25:31+00:00,2026-02-27 11:00:00+00:00,,,480,DGB,True,False,True
+DMCUSDT,Closed,LinearPerpetual,DMC,USDT,2025-07-03 10:46:35+00:00,2025-10-21 14:30:00+00:00,innovation,,240,DMC,True,False,True
+DODOUSDT,Closed,LinearPerpetual,DODO,USDT,2022-04-20 12:30:00+00:00,2026-03-06 09:00:00+00:00,,,240,DODO,True,False,True
+DOGSUSDT,Closed,LinearPerpetual,DOGS,USDT,2024-08-26 12:16:35+00:00,2025-10-24 09:00:00+00:00,,,240,DOGS,True,False,True
+DOGUSDT,Closed,LinearPerpetual,DOG,USDT,2024-06-04 09:58:40+00:00,2026-05-28 09:00:00+00:00,,,480,DOG,True,False,False
+DOP1USDT,Closed,LinearPerpetual,DOP1,USDT,2024-07-10 09:19:21+00:00,2025-01-30 09:00:00+00:00,,,480,DOP1,True,False,False
+DRIFTUSDT,Closed,LinearPerpetual,DRIFT,USDT,2024-05-21 09:32:48+00:00,2026-12-11 09:00:00+00:00,,,240,DRIFT,True,False,True
+DUCKUSDT,Closed,LinearPerpetual,DUCK,USDT,2025-01-16 10:21:28+00:00,2025-10-14 09:00:00+00:00,,,120,DUCK,True,False,False
+ELXUSDT,Closed,LinearPerpetual,ELX,USDT,2025-03-12 07:05:40+00:00,2025-12-04 09:00:00+00:00,innovation,,60,ELX,True,False,False
+EOSUSDT,Closed,LinearPerpetual,EOS,USDT,2021-06-29 06:59:00+00:00,2025-05-21 09:00:00+00:00,,,480,EOS,True,False,True
+EPICUSDT,Closed,LinearPerpetual,EPIC,USDT,2025-03-14 08:18:01+00:00,2026-10-30 09:00:00+00:00,innovation,,240,EPIC,True,False,True
+EPTUSDT,Closed,LinearPerpetual,EPT,USDT,2025-04-21 12:22:39+00:00,2026-01-30 09:00:00+00:00,innovation,,240,EPT,True,False,True
+ESUSDT,Closed,LinearPerpetual,ES,USDT,2025-07-16 10:27:33+00:00,2026-07-10 09:00:00+00:00,innovation,,240,ES,True,False,False
+ETHWUSDT,Closed,LinearPerpetual,ETHW,USDT,2022-09-16 00:00:00+00:00,2025-11-21 09:00:00+00:00,,,240,ETHW,True,False,True
+FBUSDT,Closed,LinearPerpetual,FB,USDT,2024-09-25 09:02:12+00:00,2025-09-03 09:00:00+00:00,innovation,,480,FB,True,False,False
+FDUSDUSDT,Closed,LinearPerpetual,FDUSD,USDT,2024-08-16 10:03:29+00:00,2025-02-19 10:00:00+00:00,,,480,FDUSD,True,True,False
+FIOUSDT,Closed,LinearPerpetual,FIO,USDT,2024-09-26 06:06:25+00:00,2026-04-30 09:00:00+00:00,innovation,,240,FIO,True,False,True
+FIREUSDT,Closed,LinearPerpetual,FIRE,USDT,2024-05-09 08:39:25+00:00,2025-03-18 09:00:00+00:00,,,480,FIRE,True,False,False
+FISUSDT,Closed,LinearPerpetual,FIS,USDT,2025-07-28 08:52:21+00:00,2025-10-21 14:00:00+00:00,innovation,,240,FIS,True,False,True
+FITFIUSDT,Closed,LinearPerpetual,FITFI,USDT,2022-05-10 03:23:57+00:00,2024-11-05 10:00:00+00:00,,,480,FITFI,True,False,False
+FLMUSDT,Closed,LinearPerpetual,FLM,USDT,2022-05-02 05:00:12+00:00,2025-11-01 09:00:00+00:00,,,240,FLM,True,False,True
+FORTHUSDT,Closed,LinearPerpetual,FORTH,USDT,2023-08-01 05:47:19+00:00,2025-11-14 10:00:00+00:00,innovation,,480,FORTH,True,False,True
+FOXYUSDT,Closed,LinearPerpetual,FOXY,USDT,2024-04-12 10:10:05+00:00,2025-05-22 09:00:00+00:00,,,480,FOXY,True,False,False
+FRAGUSDT,Closed,LinearPerpetual,FRAG,USDT,2025-07-01 09:11:27+00:00,2025-10-21 14:30:00+00:00,innovation,,240,FRAG,True,False,False
+FRONTUSDT,Closed,LinearPerpetual,FRONT,USDT,2023-09-18 07:50:19+00:00,2024-08-27 10:00:00+00:00,,,480,FRONT,True,False,True
+FTMUSDT,Closed,LinearPerpetual,FTM,USDT,2021-09-23 00:00:00+00:00,2025-01-10 10:00:00+00:00,,,480,FTM,True,False,True
+FTNUSDT,Closed,LinearPerpetual,FTN,USDT,2024-05-16 10:12:22+00:00,2025-06-23 09:00:00+00:00,,,480,FTN,True,False,False
+FTTUSDT,Closed,LinearPerpetual,FTT,USDT,2021-10-12 00:00:00+00:00,2022-11-13 12:00:00+00:00,,,120,FTT,True,False,True
+FUELUSDT,Closed,LinearPerpetual,FUEL,USDT,2024-12-31 07:29:05+00:00,2025-10-26 09:00:00+00:00,,,240,FUEL,True,False,False
+FUNUSDT,Closed,LinearPerpetual,FUN,USDT,2023-12-14 08:17:33+00:00,2024-11-15 10:00:00+00:00,,,480,FUN,True,False,True
+FWOGUSDT,Closed,LinearPerpetual,FWOG,USDT,2024-11-12 09:03:07+00:00,2026-01-24 09:00:00+00:00,innovation,,480,FWOG,True,False,False
+FXSUSDT,Closed,LinearPerpetual,FXS,USDT,2022-04-04 04:00:20+00:00,2026-01-02 09:00:00+00:00,,,480,FXS,True,False,True
+GALUSDT,Closed,LinearPerpetual,GAL,USDT,2022-05-05 14:01:18+00:00,2024-07-22 10:00:00+00:00,,,480,GAL,True,False,True
+GEMSUSDT,Closed,LinearPerpetual,GEMS,USDT,2024-12-05 09:21:35+00:00,2025-03-25 09:00:00+00:00,innovation,,480,GEMS,True,False,False
+GFTUSDT,Closed,LinearPerpetual,GFT,USDT,2023-02-10 06:19:58+00:00,2024-12-02 09:00:00+00:00,,,480,GFT,True,False,False
+GIGAUSDT,Closed,LinearPerpetual,GIGA,USDT,2024-12-12 07:42:26+00:00,2026-07-27 09:00:00+00:00,,,240,GIGA,True,False,False
+GLMRUSDT,Closed,LinearPerpetual,GLMR,USDT,2022-03-30 09:40:50+00:00,2025-11-26 09:00:00+00:00,,,480,GLMR,True,False,True
+GMEUSDT,Closed,LinearPerpetual,GME,USDT,2024-06-11 09:43:59+00:00,2025-03-25 09:00:00+00:00,,,480,GME,True,False,False
+GNOUSDT,Closed,LinearPerpetual,GNO,USDT,2024-05-14 11:47:55+00:00,2026-06-03 09:00:00+00:00,innovation,,480,GNO,True,False,False
+GODSUSDT,Closed,LinearPerpetual,GODS,USDT,2023-11-22 05:02:21+00:00,2026-06-11 09:00:00+00:00,,,240,GODS,True,False,False
+GOMININGUSDT,Closed,LinearPerpetual,GOMINING,USDT,2024-10-02 08:11:49+00:00,2025-06-06 09:00:00+00:00,,,480,GOMINING,True,False,False
+GORKUSDT,Closed,LinearPerpetual,GORK,USDT,2025-05-05 10:26:58+00:00,2025-10-21 14:15:00+00:00,innovation,,240,GORK,True,False,False
+GPTUSDT,Closed,LinearPerpetual,GPT,USDT,2023-03-16 08:13:58+00:00,2024-04-24 06:00:00+00:00,,,480,GPT,True,False,False
+GSTUSDT,Closed,LinearPerpetual,GST,USDT,2022-05-02 04:40:58+00:00,2022-07-21 08:00:00+00:00,,,60,GST,True,False,False
+GTCUSDT,Closed,LinearPerpetual,GTC,USDT,2021-11-29 00:00:00+00:00,2025-11-26 09:00:00+00:00,,,480,GTC,True,False,True
+GUNUSDT,Closed,LinearPerpetual,GUN,USDT,2025-03-31 13:12:09+00:00,2026-12-11 09:00:00+00:00,,,240,GUN,True,False,True
+GUSDT,Closed,LinearPerpetual,G,USDT,2024-07-25 09:07:16+00:00,2025-10-26 09:00:00+00:00,,,240,G,True,False,True
+HAJIMIUSDT,Closed,LinearPerpetual,HAJIMI,USDT,2026-09-07 08:21:56+00:00,2026-11-13 09:00:00+00:00,innovation,,240,HAJIMI,True,False,False
+HFTUSDT,Closed,LinearPerpetual,HFT,USDT,2023-03-14 06:45:49+00:00,2026-08-21 09:00:00+00:00,,,480,HFT,True,False,True
+HIFIUSDT,Closed,LinearPerpetual,HIFI,USDT,2023-08-28 08:12:02+00:00,2025-10-30 09:00:00+00:00,,,240,HIFI,True,False,True
+HIGHUSDT,Closed,LinearPerpetual,HIGH,USDT,2023-02-07 08:42:50+00:00,2026-07-20 09:00:00+00:00,innovation,,480,HIGH,True,False,True
+HIPPOUSDT,Closed,LinearPerpetual,HIPPO,USDT,2024-11-14 07:56:07+00:00,2026-04-16 09:00:00+00:00,,,240,HIPPO,True,False,True
+HOOKUSDT,Closed,LinearPerpetual,HOOK,USDT,2023-02-07 08:25:52+00:00,2026-04-03 06:00:00+00:00,,,480,HOOK,True,False,True
+HOTUSDT,Closed,LinearPerpetual,HOT,USDT,2022-03-28 06:49:16+00:00,2025-10-15 09:00:00+00:00,,,480,HOT,True,False,True
+HPOS10IUSDT,Closed,LinearPerpetual,HPOS10I,USDT,2024-10-21 07:56:01+00:00,2026-05-28 09:00:00+00:00,innovation,,480,HPOS10I,True,False,False
+ICXUSDT,Closed,LinearPerpetual,ICX,USDT,2022-04-13 06:22:15+00:00,2026-09-18 09:00:00+00:00,,,480,ICX,True,False,True
+IDEXUSDT,Closed,LinearPerpetual,IDEX,USDT,2023-05-23 06:10:36+00:00,2026-02-27 11:00:00+00:00,innovation,,480,IDEX,True,False,True
+IGUUSDT,Closed,LinearPerpetual,IGU,USDT,2023-12-06 07:28:38+00:00,2023-12-31 06:00:00+00:00,,,480,IGU,True,False,False
+IPUSDT,Closed,LinearPerpetual,IP,USDT,2025-02-07 08:28:16+00:00,2026-06-26 07:00:00+00:00,,,240,IP,True,False,True
+JAILSTOOLUSDT,Closed,LinearPerpetual,JAILSTOOL,USDT,2025-02-14 10:13:15+00:00,2025-04-16 09:00:00+00:00,innovation,,240,JAILSTOOL,True,False,False
+JOEUSDT,Closed,LinearPerpetual,JOE,USDT,2023-03-29 04:02:48+00:00,2025-11-14 10:00:00+00:00,,,480,JOE,True,False,True
+JUSDT,Closed,LinearPerpetual,J,USDT,2025-01-22 10:36:51+00:00,2025-10-17 13:00:00+00:00,,,240,J,True,False,False
+KDAUSDT,Closed,LinearPerpetual,KDA,USDT,2022-03-15 02:37:12+00:00,2025-10-24 14:00:00+00:00,,,240,KDA,True,False,True
+KEEPUSDT,Closed,LinearPerpetual,KEEP,USDT,2021-11-16 00:00:00+00:00,2022-02-18 08:00:00+00:00,,,480,KEEP,True,False,True
+KEYUSDT,Closed,LinearPerpetual,KEY,USDT,2023-05-29 06:32:02+00:00,2025-01-22 09:00:00+00:00,,,480,KEY,True,False,True
+KLAYUSDT,Closed,LinearPerpetual,KLAY,USDT,2021-12-10 03:14:28+00:00,2024-10-28 03:00:00+00:00,,,480,KLAY,True,False,True
+KOMAUSDT,Closed,LinearPerpetual,KOMA,USDT,2024-12-10 13:35:47+00:00,2025-08-01 09:00:00+00:00,,,240,KOMA,True,False,True
+KUSDT,Closed,LinearPerpetual,K,USDT,2025-08-08 08:29:37+00:00,2025-10-19 13:30:00+00:00,innovation,,240,K,True,False,False
+L3USDT,Closed,LinearPerpetual,L3,USDT,2024-07-31 09:10:09+00:00,2026-04-03 06:00:00+00:00,,,480,L3,True,False,False
+LAIUSDT,Closed,LinearPerpetual,LAI,USDT,2024-04-26 08:08:51+00:00,2025-03-17 09:00:00+00:00,,,480,LAI,True,False,False
+LAUNCHCOINUSDT,Closed,LinearPerpetual,LAUNCHCOIN,USDT,2025-05-14 09:04:36+00:00,2025-10-26 09:30:00+00:00,innovation,,240,LAUNCHCOIN,True,False,False
+LAYERUSDT,Closed,LinearPerpetual,LAYER,USDT,2025-01-24 05:01:00+00:00,2025-01-24 09:05:00+00:00,,,240,LAYER,True,False,True
+LEVERUSDT,Closed,LinearPerpetual,LEVER,USDT,2023-06-05 10:24:01+00:00,2025-07-01 09:00:00+00:00,,,480,LEVER,True,False,True
+LFTUSDT,Closed,LinearPerpetual,LFT,USDT,2024-05-16 15:44:20+00:00,2024-07-08 10:00:00+00:00,innovation,,480,LFT,True,False,False
+LINAUSDT,Closed,LinearPerpetual,LINA,USDT,2022-04-20 07:26:14+00:00,2025-03-27 09:00:00+00:00,,,480,LINA,True,False,True
+LISTAUSDT,Closed,LinearPerpetual,LISTA,USDT,2024-06-21 10:16:55+00:00,2026-04-16 09:00:00+00:00,,,240,LISTA,True,False,True
+LITENTRYUSDT,PendingOpen,LinearPerpetual,LITENTRY,USDT,2025-12-18 09:55:50+00:00,2025-12-19 11:00:00+00:00,,,240,LITENTRY,True,False,False
+LOOKSUSDT,Closed,LinearPerpetual,LOOKS,USDT,2022-01-24 06:37:12+00:00,2025-10-26 09:00:00+00:00,,,480,LOOKS,True,False,False
+LOOMUSDT,Closed,LinearPerpetual,LOOM,USDT,2023-09-21 06:12:32+00:00,2024-09-24 10:00:00+00:00,,,240,LOOM,True,False,True
+LTOUSDT,Closed,LinearPerpetual,LTO,USDT,2024-04-01 08:54:15+00:00,2025-01-30 09:00:00+00:00,,,480,LTO,True,False,False
+LUCEUSDT,Closed,LinearPerpetual,LUCE,USDT,2024-11-19 08:29:41+00:00,2025-04-28 03:00:00+00:00,innovation,,480,LUCE,True,False,False
+LUNAUSDT,Closed,LinearPerpetual,LUNA,USDT,2021-10-11 00:00:00+00:00,2022-05-12 10:03:00+00:00,,,480,LUNA,True,False,True
+LYNUSDT,Closed,LinearPerpetual,LYN,USDT,2025-10-06 08:05:54+00:00,2026-12-17 09:00:00+00:00,,,60,LYN,True,False,True
+MAJORUSDT,Closed,LinearPerpetual,MAJOR,USDT,2024-11-18 09:18:02+00:00,2025-10-21 14:30:00+00:00,,,480,MAJOR,True,False,False
+MANEKIUSDT,Closed,LinearPerpetual,MANEKI,USDT,2024-06-26 09:10:53+00:00,2025-04-28 03:00:00+00:00,,,480,MANEKI,True,False,False
+MAPOUSDT,Closed,LinearPerpetual,MAPO,USDT,2024-05-23 07:12:14+00:00,2024-09-24 10:00:00+00:00,,,480,MAPO,True,False,False
+MASAUSDT,Closed,LinearPerpetual,MASA,USDT,2024-05-21 09:34:52+00:00,2025-10-18 09:00:00+00:00,,,480,MASA,True,False,False
+MATICUSDT,Closed,LinearPerpetual,MATIC,USDT,2021-01-15 00:00:00+00:00,2024-09-06 10:00:00+00:00,,,480,MATIC,True,False,True
+MAVIAUSDT,Closed,LinearPerpetual,MAVIA,USDT,2024-02-07 09:12:26+00:00,2026-12-11 09:00:00+00:00,,,240,MAVIA,True,False,True
+MAXUSDT,Closed,LinearPerpetual,MAX,USDT,2024-08-06 08:48:49+00:00,2025-04-28 09:00:00+00:00,,,480,MAX,True,False,False
+MBLUSDT,Closed,LinearPerpetual,MBL,USDT,2023-11-14 10:40:25+00:00,2025-09-03 09:00:00+00:00,,,480,MBL,True,False,True
+MBOXUSDT,Closed,LinearPerpetual,MBOX,USDT,2024-01-18 10:45:43+00:00,2026-06-26 11:30:00+00:00,,,240,MBOX,True,False,True
+MCUSDT,Closed,LinearPerpetual,MC,USDT,2023-08-15 07:24:04+00:00,2023-11-07 07:00:00+00:00,,,480,MC,True,False,False
+MDTUSDT,Closed,LinearPerpetual,MDT,USDT,2023-06-30 08:04:46+00:00,2025-07-04 09:00:00+00:00,,,480,MDT,True,False,True
+MEMEFIUSDT,Closed,LinearPerpetual,MEMEFI,USDT,2024-11-12 12:38:51+00:00,2025-05-12 09:00:00+00:00,,,480,MEMEFI,True,False,True
+MICHIUSDT,Closed,LinearPerpetual,MICHI,USDT,2025-01-27 03:25:41+00:00,2025-06-27 09:00:00+00:00,innovation,,240,MICHI,True,False,False
+MILKUSDT,Closed,LinearPerpetual,MILK,USDT,2025-05-06 10:28:08+00:00,2025-12-01 09:00:00+00:00,innovation,,240,MILK,True,False,True
+MITOUSDT,Closed,LinearPerpetual,MITO,USDT,2025-08-29 10:13:39+00:00,2026-10-30 09:00:00+00:00,innovation,,240,MITO,True,False,True
+MKRUSDT,Closed,LinearPerpetual,MKR,USDT,2022-02-15 04:47:15+00:00,2025-08-18 09:00:00+00:00,,,480,MKR,True,False,True
+MLNUSDT,Closed,LinearPerpetual,MLN,USDT,2025-04-09 08:04:46+00:00,2026-06-26 11:30:00+00:00,innovation,,240,MLN,True,False,True
+MOBILEUSDT,Closed,LinearPerpetual,MOBILE,USDT,2024-02-22 10:39:21+00:00,2025-08-01 09:00:00+00:00,,,480,MOBILE,True,False,False
+MONPROUSDT,PendingOpen,LinearPerpetual,MONPRO,USDT,2025-10-23 14:37:53+00:00,2025-10-24 11:45:00+00:00,,,240,MONPRO,True,False,False
+MOTHERUSDT,Closed,LinearPerpetual,MOTHER,USDT,2024-08-09 08:02:04+00:00,2025-03-18 09:00:00+00:00,,,480,MOTHER,True,False,False
+MULTIUSDT,Closed,LinearPerpetual,MULTI,USDT,2023-09-20 06:53:13+00:00,2024-03-05 10:00:00+00:00,,,480,MULTI,True,False,False
+MVLUSDT,Closed,LinearPerpetual,MVL,USDT,2024-11-29 07:11:26+00:00,2025-10-18 09:30:00+00:00,innovation,,480,MVL,True,False,False
+MYRIAUSDT,Closed,LinearPerpetual,MYRIA,USDT,2023-12-15 06:14:39+00:00,2025-10-06 09:00:00+00:00,,,480,MYRIA,True,False,False
+MYROUSDT,Closed,LinearPerpetual,MYRO,USDT,2024-01-18 13:39:51+00:00,2025-12-01 09:00:00+00:00,,,240,MYRO,True,False,True
+NCUSDT,Closed,LinearPerpetual,NC,USDT,2025-01-17 10:35:59+00:00,2025-07-05 09:00:00+00:00,,,240,NC,True,False,False
+NEIROETHUSDT,Closed,LinearPerpetual,NEIROETH,USDT,2024-08-15 09:08:49+00:00,2025-09-09 11:00:00+00:00,,,240,NEIROETH,True,False,False
+NFPUSDT,Closed,LinearPerpetual,NFP,USDT,2023-12-27 10:30:25+00:00,2026-04-09 06:00:00+00:00,innovation,,240,NFP,True,False,True
+NKNUSDT,Closed,LinearPerpetual,NKN,USDT,2023-02-21 06:18:51+00:00,2026-01-29 09:00:00+00:00,,,240,NKN,True,False,True
+NODEUSDT,Closed,LinearPerpetual,NODE,USDT,2025-09-04 09:38:59+00:00,2025-10-21 14:00:00+00:00,innovation,,240,NODE,True,False,False
+NSUSDT,Closed,LinearPerpetual,NS,USDT,2024-12-20 08:39:10+00:00,2026-02-27 11:00:00+00:00,innovation,,480,NS,True,False,False
+NTRNUSDT,Closed,LinearPerpetual,NTRN,USDT,2023-10-10 11:14:38+00:00,2026-04-03 06:00:00+00:00,,,240,NTRN,True,False,True
+NULSUSDT,Closed,LinearPerpetual,NULS,USDT,2024-08-27 09:01:12+00:00,2025-04-14 09:00:00+00:00,,,240,NULS,True,False,True
+NYANUSDT,Closed,LinearPerpetual,NYAN,USDT,2024-05-29 08:31:32+00:00,2025-02-19 10:00:00+00:00,,,480,NYAN,True,False,False
+OBOLUSDT,Closed,LinearPerpetual,OBOL,USDT,2025-05-07 11:29:28+00:00,2025-12-12 09:00:00+00:00,innovation,,240,OBOL,True,False,True
+OBTUSDT,Closed,LinearPerpetual,OBT,USDT,2025-04-25 09:18:13+00:00,2026-02-27 11:00:00+00:00,innovation,,240,OBT,True,False,False
+OCEANUSDT,Closed,LinearPerpetual,OCEAN,USDT,2022-02-23 01:57:15+00:00,2024-06-07 10:00:00+00:00,,,480,OCEAN,True,False,True
+OLUSDT,Closed,LinearPerpetual,OL,USDT,2024-11-21 08:49:56+00:00,2026-06-03 09:00:00+00:00,innovation,,480,OL,True,False,True
+OMGUSDT,Closed,LinearPerpetual,OMG,USDT,2021-10-12 00:00:00+00:00,2025-06-03 09:00:00+00:00,,,240,OMG,True,False,True
+OMNIUSDT,Closed,LinearPerpetual,OMNI,USDT,2024-04-17 12:57:21+00:00,2025-09-24 09:00:00+00:00,,,60,OMNI,True,False,True
+OMUSDT,Closed,LinearPerpetual,OM,USDT,2024-03-18 06:31:41+00:00,2026-02-20 09:00:00+00:00,,,60,OM,True,False,True
+ONEUSDT,Closed,LinearPerpetual,ONE,USDT,2021-10-25 00:00:00+00:00,2026-04-09 06:00:00+00:00,,,480,ONE,True,False,True
+ORBSUSDT,Closed,LinearPerpetual,ORBS,USDT,2023-10-09 07:45:42+00:00,2026-06-11 09:00:00+00:00,,,240,ORBS,True,False,True
+ORNUSDT,Closed,LinearPerpetual,ORN,USDT,2024-03-11 05:56:01+00:00,2024-10-17 09:00:00+00:00,,,480,ORN,True,False,False
+OSMOUSDT,Closed,LinearPerpetual,OSMO,USDT,2024-05-30 09:08:43+00:00,2025-10-21 14:15:00+00:00,,,480,OSMO,True,False,False
+OXTUSDT,Closed,LinearPerpetual,OXT,USDT,2023-08-10 04:52:51+00:00,2026-05-14 10:00:00+00:00,innovation,,480,OXT,True,False,True
+PENGUSDT,Closed,LinearPerpetual,PENG,USDT,2024-05-27 12:49:32+00:00,2025-01-30 09:00:00+00:00,,,480,PENG,True,False,False
+PERPUSDT,Closed,LinearPerpetual,PERP,USDT,2023-09-06 06:31:05+00:00,2025-11-26 09:00:00+00:00,,,240,PERP,True,False,True
+PHBUSDT,Closed,LinearPerpetual,PHB,USDT,2023-05-18 07:57:25+00:00,2026-01-29 09:00:00+00:00,,,480,PHB,True,False,True
+PIGGYUSDT,Closed,LinearPerpetual,PIGGY,USDT,2025-10-29 11:55:32+00:00,2025-12-07 09:00:00+00:00,innovation,,240,PIGGY,True,False,False
+PIRATEUSDT,Closed,LinearPerpetual,PIRATE,USDT,2024-07-22 09:55:17+00:00,2025-03-25 09:00:00+00:00,,,480,PIRATE,True,False,False
+PIXFIUSDT,Closed,LinearPerpetual,PIXFI,USDT,2024-08-08 08:41:49+00:00,2024-11-05 10:00:00+00:00,,,480,PIXFI,True,False,False
+PNUTUSDT,Closed,LinearPerpetual,PNUT,USDT,2024-11-11 08:16:46+00:00,2026-12-17 09:00:00+00:00,,,60,PNUT,True,False,True
+PONKEUSDT,Closed,LinearPerpetual,PONKE,USDT,2024-06-07 08:35:07+00:00,2026-04-09 06:00:00+00:00,,,240,PONKE,True,False,True
+PRAIUSDT,Closed,LinearPerpetual,PRAI,USDT,2025-05-19 07:37:03+00:00,2025-07-05 09:00:00+00:00,innovation,,240,PRAI,True,False,False
+PRCLUSDT,Closed,LinearPerpetual,PRCL,USDT,2024-07-17 09:31:26+00:00,2025-12-26 09:00:00+00:00,,,60,PRCL,True,False,False
+PRIMEUSDT,Closed,LinearPerpetual,PRIME,USDT,2024-09-30 07:52:41+00:00,2025-10-06 10:00:00+00:00,,,480,PRIME,True,False,False
+PROMPTUSDT,Closed,LinearPerpetual,PROMPT,USDT,2025-04-10 14:06:05+00:00,2026-10-16 09:00:00+00:00,innovation,,240,PROMPT,True,False,True
+PROMUSDT,Closed,LinearPerpetual,PROM,USDT,2023-09-05 05:29:56+00:00,2026-04-22 10:00:00+00:00,,,240,PROM,True,False,True
+PROSUSDT,Closed,LinearPerpetual,PROS,USDT,2024-11-15 07:41:35+00:00,2025-04-16 03:00:00+00:00,innovation,,480,PROS,True,False,False
+PTBUSDT,Closed,LinearPerpetual,PTB,USDT,2025-09-03 13:07:51+00:00,2026-10-30 09:00:00+00:00,innovation,,240,PTB,True,False,True
+PUFFERUSDT,Closed,LinearPerpetual,PUFFER,USDT,2024-10-14 12:37:01+00:00,2026-12-11 09:00:00+00:00,,,480,PUFFER,True,False,True
+PUMPBTCUSDT,Closed,LinearPerpetual,PUMPBTC,USDT,2025-04-11 08:16:34+00:00,2026-07-20 09:00:00+00:00,innovation,,240,PUMPBTC,True,True,False
+PUMPUSDT,Closed,LinearPerpetual,PUMP,USDT,2025-04-11 08:16:34+00:00,2025-06-03 03:00:00+00:00,innovation,,240,PUMP,True,False,True
+PUNDUUSDT,Closed,LinearPerpetual,PUNDU,USDT,2024-03-28 10:17:12+00:00,2024-07-08 10:00:00+00:00,,,480,PUNDU,True,False,False
+PYRUSDT,Closed,LinearPerpetual,PYR,USDT,2024-10-07 08:19:21+00:00,2026-06-11 09:00:00+00:00,innovation,,480,PYR,True,False,False
+QIUSDT,Closed,LinearPerpetual,QI,USDT,2023-12-12 07:12:19+00:00,2025-10-06 10:00:00+00:00,,,480,QI,True,False,False
+QUICKUSDT,Closed,LinearPerpetual,QUICK,USDT,2024-09-10 08:57:01+00:00,2025-12-01 09:00:00+00:00,,,240,QUICK,True,False,True
+RADUSDT,Closed,LinearPerpetual,RAD,USDT,2023-06-08 07:42:54+00:00,2025-11-26 09:00:00+00:00,,,480,RAD,True,False,True
+RAYUSDT,Closed,LinearPerpetual,RAY,USDT,2022-02-15 04:52:48+00:00,2022-11-15 04:00:00+00:00,,,480,RAY,True,False,True
+RDNTUSDT,Closed,LinearPerpetual,RDNT,USDT,2023-04-17 07:05:07+00:00,2026-04-30 09:00:00+00:00,,,480,RDNT,True,False,True
+REEFUSDT,Closed,LinearPerpetual,REEF,USDT,2022-02-15 00:30:00+00:00,2025-01-22 09:00:00+00:00,,,240,REEF,True,False,True
+RENUSDT,Closed,LinearPerpetual,REN,USDT,2021-12-24 02:47:17+00:00,2025-03-06 09:00:00+00:00,,,480,REN,True,False,True
+REQUSDT,Closed,LinearPerpetual,REQ,USDT,2021-12-06 00:00:00+00:00,2026-06-03 09:00:00+00:00,innovation,,480,REQ,True,False,False
+RESOLVUSDT,Closed,LinearPerpetual,RESOLV,USDT,2025-06-10 13:11:39+00:00,2026-12-19 09:00:00+00:00,,,240,RESOLV,True,False,True
+REXUSDT,Closed,LinearPerpetual,REX,USDT,2025-01-09 08:47:36+00:00,2025-10-13 09:00:00+00:00,innovation,,480,REX,True,False,False
+RFCUSDT,Closed,LinearPerpetual,RFC,USDT,2025-04-14 07:30:29+00:00,2025-10-18 09:00:00+00:00,innovation,,240,RFC,True,False,False
+RHEAUSDT,Closed,LinearPerpetual,RHEA,USDT,2025-08-06 11:13:43+00:00,2025-10-17 13:30:00+00:00,innovation,,240,RHEA,True,False,False
+RIFSOLUSDT,Closed,LinearPerpetual,RIFSOL,USDT,2024-11-18 10:07:54+00:00,2025-04-07 09:00:00+00:00,innovation,,480,RIFSOL,True,False,False
+RIFUSDT,Closed,LinearPerpetual,RIF,USDT,2023-10-23 06:53:36+00:00,2025-12-01 09:00:00+00:00,,,240,RIF,True,False,True
+RLSUSDT,Closed,LinearPerpetual,RLS,USDT,2025-12-02 09:54:12+00:00,2026-04-16 09:00:00+00:00,,,240,RLS,True,False,True
+RLUSDUSDT,Closed,LinearPerpetual,RLUSD,USDT,2025-09-26 14:05:35+00:00,2026-12-11 09:00:00+00:00,,,240,RLUSD,True,True,False
+RNDRUSDT,Closed,LinearPerpetual,RNDR,USDT,2021-11-30 15:23:33+00:00,2024-07-22 10:00:00+00:00,,,480,RNDR,True,False,True
+ROAMUSDT,Closed,LinearPerpetual,ROAM,USDT,2025-03-07 07:40:31+00:00,2026-07-27 09:00:00+00:00,innovation,,240,ROAM,True,False,False
+RONUSDT,Closed,LinearPerpetual,RON,USDT,2024-02-20 07:48:18+00:00,2025-01-26 09:00:00+00:00,,,480,RON,True,False,False
+RSS3USDT,Closed,LinearPerpetual,RSS3,USDT,2022-02-23 01:54:14+00:00,2025-11-26 09:00:00+00:00,,,480,RSS3,True,False,False
+SAROSUSDT,Closed,LinearPerpetual,SAROS,USDT,2025-05-20 07:48:12+00:00,2026-02-11 09:00:00+00:00,innovation,,240,SAROS,True,False,False
+SCAUSDT,Closed,LinearPerpetual,SCA,USDT,2024-03-13 06:17:40+00:00,2025-10-21 14:30:00+00:00,,,480,SCA,True,False,False
+SCRTUSDT,Closed,LinearPerpetual,SCRT,USDT,2022-03-30 09:50:43+00:00,2026-09-05 09:00:00+00:00,innovation,,240,SCRT,True,False,True
+SCRUSDT,Closed,LinearPerpetual,SCR,USDT,2024-10-08 12:25:58+00:00,2026-07-10 09:00:00+00:00,,,240,SCR,True,False,True
+SCUSDT,Closed,LinearPerpetual,SC,USDT,2021-11-30 15:25:58+00:00,2026-06-11 09:00:00+00:00,,,240,SC,True,False,True
+SDUSDT,Closed,LinearPerpetual,SD,USDT,2024-11-14 07:53:31+00:00,2026-03-06 09:00:00+00:00,,,480,SD,True,False,False
+SENDUSDT,Closed,LinearPerpetual,SEND,USDT,2024-12-13 08:31:47+00:00,2025-10-18 09:00:00+00:00,,,240,SEND,True,False,False
+SERAPHUSDT,Closed,LinearPerpetual,SERAPH,USDT,2025-03-11 08:16:28+00:00,2025-10-18 09:30:00+00:00,innovation,,240,SERAPH,True,False,False
+SFPUSDT,Closed,LinearPerpetual,SFP,USDT,2021-11-26 00:00:00+00:00,2026-04-09 06:00:00+00:00,,,480,SFP,True,False,True
+SILLYUSDT,Closed,LinearPerpetual,SILLY,USDT,2023-12-27 08:46:23+00:00,2025-01-30 09:00:00+00:00,,,480,SILLY,True,False,False
+SKATEUSDT,Closed,LinearPerpetual,SKATE,USDT,2025-06-09 10:11:38+00:00,2025-10-21 14:00:00+00:00,innovation,,240,SKATE,True,False,True
+SKYAIUSDT,Closed,LinearPerpetual,SKYAI,USDT,2025-05-13 10:20:53+00:00,2026-03-06 09:00:00+00:00,innovation,,240,SKYAI,True,False,True
+SLERFUSDT,Closed,LinearPerpetual,SLERF,USDT,2024-03-18 11:25:01+00:00,2025-10-02 09:00:00+00:00,,,240,SLERF,True,False,True
+SLFUSDT,Closed,LinearPerpetual,SLF,USDT,2024-09-03 08:59:13+00:00,2025-09-19 09:00:00+00:00,,,480,SLF,True,False,False
+SNTUSDT,Closed,LinearPerpetual,SNT,USDT,2023-11-02 08:28:14+00:00,2026-12-11 09:00:00+00:00,,,240,SNT,True,False,True
+SOLOUSDT,Closed,LinearPerpetual,SOLO,USDT,2024-12-26 07:56:52+00:00,2025-10-17 13:30:00+00:00,,,480,SOLO,True,False,False
+SOLVUSDT,Closed,LinearPerpetual,SOLV,USDT,2025-01-17 10:21:51+00:00,2026-06-26 11:30:00+00:00,,,240,SOLV,True,False,True
+SOPHUSDT,Closed,LinearPerpetual,SOPH,USDT,2025-05-28 13:04:43+00:00,2026-12-19 09:00:00+00:00,,,240,SOPH,True,False,True
+SOSOUSDT,Closed,LinearPerpetual,SOSO,USDT,2025-06-26 11:07:59+00:00,2026-12-19 09:00:00+00:00,innovation,,240,SOSO,True,False,False
+SPECUSDT,Closed,LinearPerpetual,SPEC,USDT,2024-05-27 07:59:55+00:00,2025-10-06 09:00:00+00:00,,,480,SPEC,True,False,False
+SPELLUSDT,Closed,LinearPerpetual,SPELL,USDT,2021-12-13 01:21:09+00:00,2026-04-09 06:00:00+00:00,,,480,SPELL,True,False,True
+SPORTFUNUSDT,Closed,LinearPerpetual,SPORTFUN,USDT,2026-01-19 09:25:18+00:00,2026-10-16 09:00:00+00:00,innovation,,240,SPORTFUN,True,False,True
+SRMUSDT,Closed,LinearPerpetual,SRM,USDT,2021-10-11 00:00:00+00:00,2022-11-15 03:00:00+00:00,,,480,SRM,True,False,True
+STGUSDT,Closed,LinearPerpetual,STG,USDT,2022-08-26 05:57:39+00:00,2026-10-10 09:00:00+00:00,,,480,STG,True,False,True
+STMXUSDT,Closed,LinearPerpetual,STMX,USDT,2022-03-28 07:07:55+00:00,2025-02-23 10:00:00+00:00,,,240,STMX,True,False,True
+STORJUSDT,Closed,LinearPerpetual,STORJ,USDT,2021-11-22 00:00:00+00:00,2026-11-27 09:00:00+00:00,,,480,STORJ,True,False,True
+STPTUSDT,Closed,LinearPerpetual,STPT,USDT,2023-10-03 09:46:17+00:00,2025-05-17 07:00:00+00:00,,,240,STPT,True,False,True
+STRAXUSDT,Closed,LinearPerpetual,STRAX,USDT,2023-10-09 07:52:50+00:00,2024-03-20 06:00:00+00:00,,,480,STRAX,True,False,True
+SUNDOGUSDT,Closed,LinearPerpetual,SUNDOG,USDT,2024-08-26 07:28:46+00:00,2025-11-26 09:00:00+00:00,,,480,SUNDOG,True,False,False
+SWARMSUSDT,Closed,LinearPerpetual,SWARMS,USDT,2025-01-06 08:31:58+00:00,2026-07-10 09:00:00+00:00,,,240,SWARMS,True,False,True
+SWEATUSDT,Closed,LinearPerpetual,SWEAT,USDT,2022-11-03 15:10:53+00:00,2025-10-26 09:00:00+00:00,,,240,SWEAT,True,False,False
+SWELLUSDT,Closed,LinearPerpetual,SWELL,USDT,2024-11-07 10:19:24+00:00,2025-10-21 14:30:00+00:00,,,240,SWELL,True,False,True
+SXPUSDT,Closed,LinearPerpetual,SXP,USDT,2021-12-08 03:01:21+00:00,2026-04-03 06:00:00+00:00,,,480,SXP,True,False,True
+SYNUSDT,Closed,LinearPerpetual,SYN,USDT,2024-08-20 09:28:33+00:00,2026-05-08 09:00:00+00:00,,,240,SYN,True,False,True
+SYSUSDT,Closed,LinearPerpetual,SYS,USDT,2024-08-20 09:31:20+00:00,2026-04-03 06:00:00+00:00,innovation,,240,SYS,True,False,True
+TAIUSDT,Closed,LinearPerpetual,TAI,USDT,2024-11-14 07:55:15+00:00,2026-03-19 09:00:00+00:00,,,480,TAI,True,False,False
+TANSSIUSDT,Closed,LinearPerpetual,TANSSI,USDT,2025-07-09 12:10:34+00:00,2025-10-21 14:15:00+00:00,innovation,,240,TANSSI,True,False,True
+TMXUSDT,Closed,LinearPerpetual,TMX,USDT,2026-08-26 10:32:58+00:00,2026-10-30 09:00:00+00:00,innovation,,240,TMX,True,False,False
+TOKENUSDT,Closed,LinearPerpetual,TOKEN,USDT,2023-11-03 11:41:41+00:00,2025-10-21 14:15:00+00:00,,,240,TOKEN,True,False,True
+TOMIUSDT,Closed,LinearPerpetual,TOMI,USDT,2023-10-10 06:36:10+00:00,2024-11-05 10:00:00+00:00,,,480,TOMI,True,False,False
+TOMOUSDT,Closed,LinearPerpetual,TOMO,USDT,2022-04-27 23:50:52+00:00,2023-11-14 09:00:00+00:00,,,480,TOMO,True,False,True
+TONUSDT,Closed,LinearPerpetual,TON,USDT,2023-08-31 05:47:14+00:00,2026-06-15 09:00:00+00:00,,,240,TON,True,False,True
+TOWNSUSDT,Closed,LinearPerpetual,TOWNS,USDT,2025-08-05 14:33:19+00:00,2026-11-27 09:00:00+00:00,,,240,TOWNS,True,False,True
+TROYUSDT,Closed,LinearPerpetual,TROY,USDT,2024-11-13 08:26:03+00:00,2025-04-14 09:00:00+00:00,,,240,TROY,True,False,True
+TRUUSDT,Closed,LinearPerpetual,TRU,USDT,2023-03-09 06:27:02+00:00,2026-04-30 09:00:00+00:00,,,480,TRU,True,False,True
+TSTBSCUSDT,Closed,LinearPerpetual,TSTBSC,USDT,2025-02-09 10:28:14+00:00,2026-07-27 09:00:00+00:00,,,240,TSTBSC,True,False,False
+UNFIUSDT,Closed,LinearPerpetual,UNFI,USDT,2022-05-30 08:36:29+00:00,2024-11-04 10:00:00+00:00,,,480,UNFI,True,False,True
+UROUSDT,Closed,LinearPerpetual,URO,USDT,2024-12-13 07:48:49+00:00,2025-03-06 09:00:00+00:00,innovation,,480,URO,True,False,False
+USTUSDT,Closed,LinearPerpetual,UST,USDT,2022-05-10 03:32:34+00:00,2022-05-13 01:30:00+00:00,,,480,UST,True,True,False
+UXLINKUSDT,Closed,LinearPerpetual,UXLINK,USDT,2024-07-19 09:35:21+00:00,2025-09-26 09:00:00+00:00,,,240,UXLINK,True,False,True
+VANRYUSDT,Closed,LinearPerpetual,VANRY,USDT,2024-03-14 08:02:11+00:00,2026-08-12 09:00:00+00:00,,,240,VANRY,True,False,True
+VELODROMEUSDT,Closed,LinearPerpetual,VELODROME,USDT,2024-12-13 09:26:44+00:00,2026-10-27 09:00:00+00:00,,,240,VELODROME,True,False,True
+VFYUSDT,Closed,LinearPerpetual,VFY,USDT,2025-09-30 12:27:16+00:00,2026-03-27 09:00:00+00:00,innovation,,240,VFY,True,False,True
+VGXUSDT,Closed,LinearPerpetual,VGX,USDT,2023-08-01 06:05:52+00:00,2024-09-24 10:00:00+00:00,,,480,VGX,True,False,False
+VICUSDT,Closed,LinearPerpetual,VIC,USDT,2025-03-13 07:58:08+00:00,2026-01-29 09:00:00+00:00,innovation,,60,VIC,True,False,True
+VIDTUSDT,Closed,LinearPerpetual,VIDT,USDT,2024-08-26 06:53:55+00:00,2025-04-16 03:00:00+00:00,,,240,VIDT,True,False,True
+VINEUSDT,Closed,LinearPerpetual,VINE,USDT,2025-01-23 11:46:18+00:00,2026-08-21 09:00:00+00:00,,,240,VINE,True,False,True
+VOXELUSDT,Closed,LinearPerpetual,VOXEL,USDT,2024-08-21 10:21:54+00:00,2025-10-30 09:00:00+00:00,,,60,VOXEL,True,False,True
+VRAUSDT,Closed,LinearPerpetual,VRA,USDT,2023-10-03 10:54:45+00:00,2025-05-12 09:00:00+00:00,,,480,VRA,True,False,False
+VRUSDT,Closed,LinearPerpetual,VR,USDT,2025-01-16 09:29:37+00:00,2025-10-17 13:00:00+00:00,innovation,,480,VR,True,False,False
+VTHOUSDT,Closed,LinearPerpetual,VTHO,USDT,2024-02-19 03:58:26+00:00,2025-10-10 09:00:00+00:00,,,240,VTHO,True,False,True
+WHITEWHALEUSDT,Closed,LinearPerpetual,WHITEWHALE,USDT,2026-01-06 12:08:08+00:00,2026-07-20 09:00:00+00:00,innovation,,240,WHITEWHALE,True,False,False
+WSMUSDT,Closed,LinearPerpetual,WSM,USDT,2023-10-12 10:21:10+00:00,2024-02-05 10:00:00+00:00,,,480,WSM,True,False,False
+XCHUSDT,Closed,LinearPerpetual,XCH,USDT,2024-05-27 08:03:41+00:00,2026-03-19 09:00:00+00:00,innovation,,480,XCH,True,False,False
+XEMUSDT,Closed,LinearPerpetual,XEM,USDT,2021-11-30 06:13:44+00:00,2025-10-06 10:00:00+00:00,,,60,XEM,True,False,True
+XIONUSDT,Closed,LinearPerpetual,XION,USDT,2024-12-05 10:20:14+00:00,2026-06-18 09:00:00+00:00,,,240,XION,True,False,False
+XNOUSDT,Closed,LinearPerpetual,XNO,USDT,2022-09-02 00:00:00+00:00,2026-01-24 09:00:00+00:00,,,480,XNO,True,False,False
+XRDUSDT,Closed,LinearPerpetual,XRD,USDT,2023-12-12 06:05:16+00:00,2025-07-11 09:00:00+00:00,,,480,XRD,True,False,False
+XTERUSDT,Closed,LinearPerpetual,XTER,USDT,2025-03-06 07:26:04+00:00,2025-10-18 09:00:00+00:00,innovation,,240,XTER,True,False,False
+YALAUSDT,Closed,LinearPerpetual,YALA,USDT,2025-08-08 07:41:35+00:00,2026-02-07 09:00:00+00:00,innovation,,240,YALA,True,False,True
+YFIIUSDT,Closed,LinearPerpetual,YFII,USDT,2023-08-16 08:28:00+00:00,2024-04-03 10:00:00+00:00,,,480,YFII,True,False,True
+YZYUSDT,Closed,LinearPerpetual,YZY,USDT,2025-08-21 04:18:05+00:00,2026-04-30 09:00:00+00:00,,,240,YZY,True,False,False
+ZBCUSDT,Closed,LinearPerpetual,ZBC,USDT,2023-08-22 09:58:13+00:00,2023-09-14 07:00:00+00:00,,,480,ZBC,True,False,False
+ZCXUSDT,Closed,LinearPerpetual,ZCX,USDT,2024-06-24 12:36:42+00:00,2024-09-24 10:00:00+00:00,,,480,ZCX,True,False,False
+ZENTUSDT,Closed,LinearPerpetual,ZENT,USDT,2024-12-23 08:20:35+00:00,2025-12-26 09:00:00+00:00,,,480,ZENT,True,False,False
+ZEUSUSDT,Closed,LinearPerpetual,ZEUS,USDT,2024-04-08 06:50:11+00:00,2026-02-06 09:00:00+00:00,,,480,ZEUS,True,False,False
+ZKFUSDT,Closed,LinearPerpetual,ZKF,USDT,2024-01-16 11:25:59+00:00,2024-11-15 10:00:00+00:00,,,480,ZKF,True,False,False
+ZKJUSDT,Closed,LinearPerpetual,ZKJ,USDT,2024-06-17 08:04:08+00:00,2025-06-18 15:30:00+00:00,,,240,ZKJ,True,False,True
+ZRCUSDT,Closed,LinearPerpetual,ZRC,USDT,2024-11-25 10:11:29+00:00,2025-11-21 09:00:00+00:00,,,60,ZRC,True,False,True
+BPUSDT,PreLaunch,LinearPerpetual,BP,USDT,2026-03-16 05:45:14+00:00,,,,240,BP,True,False,False
+DANGOTEUSDT,PreLaunch,LinearPerpetual,DANGOTE,USDT,2026-11-11 09:22:26+00:00,,stock,NG,480,DANGOTE,False,True,False
+MOONSHOTUSDT,PreLaunch,LinearPerpetual,MOONSHOT,USDT,2026-08-07 08:41:08+00:00,,stock,HK,480,MOONSHOT,False,True,False
+OPENAIUSDT,PreLaunch,LinearPerpetual,OPENAI,USDT,2026-07-13 09:25:00+00:00,,stock,US,480,OPENAI,False,True,False
+OURAUSDT,PreLaunch,LinearPerpetual,OURA,USDT,2026-09-22 12:25:17+00:00,,stock,US,480,OURA,False,True,False
+POLYMARKETUSDT,PreLaunch,LinearPerpetual,POLYMARKET,USDT,2026-09-23 07:58:28+00:00,,stock,US,480,POLYMARKET,False,True,False

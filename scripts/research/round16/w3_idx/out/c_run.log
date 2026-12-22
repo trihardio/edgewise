@@ -1,0 +1,12 @@
+sig 0/838 5s
+sig 200/838 23s
+sig 400/838 38s
+sig 600/838 53s
+sig 800/838 69s
+sig: 53419 rows, 0 errors, 71s
+rnd 0/838 76s
+rnd 200/838 92s
+rnd 400/838 109s
+rnd 600/838 127s
+rnd 800/838 143s
+rnd: 72083 rows, 0 errors, 144s

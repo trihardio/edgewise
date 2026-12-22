@@ -1,17 +1,17 @@
 // Open paper positions from the Screener popup: one button per setup, and one per strategy for every coin it fired on.
-// Each order is a market order at the strategy's own stop and target (a buy stop when the strategy enters on one: the
-// server decides), or a limit order at a limit plan (LimitPlans.tsx),
+// Each opens at once at the last price with the strategy's stop and target distances and its own exits (D-205), or is a limit
+// order at a limit plan (LimitPlans.tsx),
 // and keeps its setup for the forward-test brief (src/edgewise/forwardtest/setups.py). Paper only: nothing here reaches an exchange.
 import { useEffect, useState } from 'react'
 import { api, fetchCached, useQuery, type PaperBook, type PaperSetupResult, type SetupKey } from '../api'
-import { paperChanged } from '../chart/paper'
+import { HAND, handChanged } from '../chart/paper'
 import { assetOf, placedNote, refusalText, tickerOf } from '../lib/format'
 
 const keyOf = (s: SetupKey) => `${s.symbol}|${s.spec}|${s.side}|${s.order ?? 'market'}`
 const problem = (r: PaperSetupResult) => r.error ?? `Failed check: ${r.refused.map(refusalText).join('; ')}`
 
 export interface PaperOpen {
-  /** coins and symbols (assetOf) with an open paper position or a pending order; undefined until the account has loaded */
+  /** coins and symbols (assetOf) with an open position or a pending order of Rassam's own; undefined until it has loaded */
   held: Set<string> | undefined
   busy: ReadonlySet<string>
   /** what the last press did */
@@ -21,7 +21,7 @@ export interface PaperOpen {
 
 /** `scope`: the market and kind on screen. Changing it clears the last message. */
 export function usePaperOpen(active: boolean, scope: string): PaperOpen {
-  const q = useQuery<PaperBook>(active ? 'paper' : null, api.paper, 60_000)
+  const q = useQuery<PaperBook>(active ? HAND : null, api.paperHand, 20_000)
   const [busy, setBusy] = useState<ReadonlySet<string>>(new Set())
   const [note, setNote] = useState<string | null>(null)
   useEffect(() => setNote(null), [active, scope])
@@ -38,8 +38,8 @@ export function usePaperOpen(active: boolean, scope: string): PaperOpen {
         placedNote(done, setups[0].order === 'limit'),
         ...failed.map((r) => `${tickerOf(r.symbol)} was not opened. ${problem(r)}`),
       ].filter(Boolean).join(' '))
-      await fetchCached('paper', api.paper).catch(() => {}) // the buttons then show it as open
-      paperChanged() // and the chart and its Paper panel
+      await fetchCached(HAND, api.paperHand).catch(() => {}) // the buttons then show it as open
+      handChanged() // and the chart and its Paper panel
     } catch (e) {
       setNote(`Nothing was opened: ${e instanceof Error ? e.message : String(e)}`)
     } finally {
@@ -63,8 +63,8 @@ export function PaperButton({ paper, setup, jobId, expires, stop }: {
   const label = limit ? `Limit ${verb}` : `Paper ${verb}`
   return (
     <button type="button" className="btn btn-quiet btn-sm" disabled={busy || !paper.held} onClick={() => void paper.open([setup], jobId)}
-      title={limit ? `Paper ${verb} ${name} with a limit order, at this plan's limit, stop and target` : stop ? `Paper ${verb} ${name} on a ${verb} stop at this plan's entry, with the strategy's stop and target. If the price is already through it, at market.`
-        : `Paper ${verb} ${name} at market, with the strategy's stop and target`}
+      title={limit ? `Paper ${verb} ${name} with a limit order, at this plan's limit, stop and target` : stop ? `Paper ${verb} ${name} now at the last price, with the strategy's stop and target distances. The strategy itself waits for a ${verb} stop at this plan's entry.`
+        : `Paper ${verb} ${name} now at the last price, with the strategy's stop and target distances`}
       aria-label={limit ? `Paper limit ${verb} ${name}` : `Paper ${verb} ${name}`}>
       {busy ? 'Opening…' : label}
     </button>
@@ -93,7 +93,7 @@ export function PaperAll({ paper, rows, jobId }: {
       {picked ? (
         <div className="ts-confirm arrive-fade" role="group" aria-label={`Open ${picked.name} paper trades`}>
           <p>
-            Place {n} paper market {n === 1 ? 'order' : 'orders'} from {picked.name}, with its stops and targets:{' '}
+            Open {n} paper {n === 1 ? 'position' : 'positions'} now from {picked.name}, with its stops and targets:{' '}
             {picked.rows.map((r) => `${tickerOf(r.symbol)} ${r.side}`).join(', ')}.
             {' '}Each risks about 1% of the paper balance{n > 1 ? `, so about ${n}% if every stop is hit` : ''}.
           </p>

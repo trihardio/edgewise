@@ -1,0 +1,4 @@
+# downloaded again by w2_crypto/fetch_sol.py; paper_dl holds a paper that is not ours to republish
+w2_crypto/data/raw_sol/
+w2_crypto/data/paper_dl/
+__pycache__/

@@ -1,0 +1,8 @@
+[
+ {"name": "X2-p3a", "gates": ["vol_ok"], "hyp": "down days on volume under ~0.5x the 5 days before (bottom fifth) earn about 0R (+0.02 wR in the bottom quarter): skip them"},
+ {"name": "X2-p3b", "p": {"part_r": 0.75}, "hyp": "56 trades that never reach the half-off lose -0.83R; take half off at 0.75R so more of them bank something"},
+ {"name": "X2-p3c", "p": {"part_r": 0.75, "be_r": 0.75}, "hyp": "as p3b, with the stop to break-even also from 0.75R"},
+ {"name": "X2-p3d", "p": {"tstop": 30}, "hyp": "positions held 30-60 days tie up the coin while the listing effect has faded; time stop at 30 days"},
+ {"name": "X2-p3e", "size": "tilt_S_ret1", "hyp": "small down days (fell under 3%) earn +0.70 wR against +0.20 to +0.24 for larger drops: weight x1.25 on those, x0.92 on the rest, on top of the stop-width tilt"},
+ {"name": "X2-p3f", "p": {"target_r": 2.5}, "hyp": "targets carry +1.71 wR; a 2.5R target (between pass 1's 3R, which lowered return, and 2R)"}
+]

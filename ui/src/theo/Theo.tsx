@@ -3,7 +3,7 @@
 // the Desk's AnswerView (tiles, price chart, ranges, cases, timeline, then the text). The chat lives as long as the
 // window: the panel stays mounted under every screen, so switching screens keeps it.
 import { Maximize2, MessageCircle, Minimize2, RotateCcw, Square, X } from 'lucide-react'
-import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
+import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
 import { api, ApiError } from '../api'
 import { usePresence } from '../components/ui'
 import { applyEvent, finishAll } from '../desk/live'
@@ -16,6 +16,11 @@ const BOT = 'lemma'
 const NAME = 'Theo'
 const CONTEXT_TURNS = 3 // earlier answers sent with a new question, so "and gold?" makes sense
 const CONTEXT_CHARS = 1200 // of each earlier answer's text (the chart block is left out)
+const POS_KEY = 'lemma.theo.panelPos' // where Rassam dragged the panel (asked 2026-12-21: it covered the chart); none = bottom right
+type Pos = { x: number; y: number }
+function storedPos(): Pos | null {
+  try { const p = JSON.parse(localStorage.getItem(POS_KEY) ?? 'null'); return p && Number.isFinite(p.x) && Number.isFinite(p.y) ? p : null } catch { return null }
+}
 const EXAMPLES = [
   'Will the US dollar strengthen or weaken over the next year?',
   'Where could gold trade in a year, and what drives it?',
@@ -52,6 +57,39 @@ export default function Theo() {
   const stage = usePresence(open, 180)
   const scroller = useRef<HTMLDivElement>(null)
   const input = useRef<HTMLTextAreaElement>(null)
+  const panel = useRef<HTMLElement>(null)
+  const [pos, setPos] = useState<Pos | null>(storedPos)
+  const keep = (p: Pos): Pos => { // the whole panel stays on screen
+    const el = panel.current, w = el?.offsetWidth ?? 560, h = el?.offsetHeight ?? 400
+    return { x: Math.round(Math.min(Math.max(8, p.x), window.innerWidth - w - 8)), y: Math.round(Math.min(Math.max(8, p.y), window.innerHeight - h - 8)) }
+  }
+  useEffect(() => { // a smaller window, or the wide panel, never leaves it half off screen
+    const fit = () => setPos((p) => (p ? keep(p) : p))
+    fit()
+    window.addEventListener('resize', fit)
+    return () => window.removeEventListener('resize', fit)
+  }, [wide, stage])
+
+  function grab(e: PointerEvent<HTMLElement>) { // drag the panel by its header; the buttons still click
+    if (e.button !== 0 || (e.target as HTMLElement).closest('button') || !panel.current) return
+    const r = panel.current.getBoundingClientRect(), dx = e.clientX - r.left, dy = e.clientY - r.top
+    const head = e.currentTarget
+    head.setPointerCapture(e.pointerId)
+    head.classList.add('is-dragging')
+    let last: Pos | null = null
+    const move = (ev: globalThis.PointerEvent) => { last = keep({ x: ev.clientX - dx, y: ev.clientY - dy }); setPos(last) }
+    const up = () => {
+      head.classList.remove('is-dragging')
+      head.removeEventListener('pointermove', move)
+      head.removeEventListener('pointerup', up)
+      head.removeEventListener('pointercancel', up)
+      if (last) localStorage.setItem(POS_KEY, JSON.stringify(last))
+    }
+    head.addEventListener('pointermove', move)
+    head.addEventListener('pointerup', up)
+    head.addEventListener('pointercancel', up)
+  }
+  function dock() { setPos(null); localStorage.removeItem(POS_KEY) }
   const busy = turns.some((t) => t.status === 'running')
 
   useEffect(() => { if (open) input.current?.focus() }, [open])
@@ -110,9 +148,11 @@ export default function Theo() {
         {busy && !open && <span className="theo-dot" aria-hidden="true" />}
       </button>
       {stage && (
-        <section id="theo-panel" className={`theo-panel${wide ? ' is-wide' : ''}`} data-state={stage} aria-label={`${NAME}, the Lemma agent`}
+        <section id="theo-panel" ref={panel} className={`theo-panel${wide ? ' is-wide' : ''}`} data-state={stage} aria-label={`${NAME}, the Lemma agent`}
+          style={pos ? { left: pos.x, top: pos.y, right: 'auto', bottom: 'auto' } : undefined}
           onKeyDown={(e) => { if (e.key === 'Escape') setOpen(false) }}>
-          <header className="theo-head">
+          <header className="theo-head" onPointerDown={grab} onDoubleClick={(e) => { if (!(e.target as HTMLElement).closest('button')) dock() }}
+            title="Drag to move. Double-click to put it back in the corner.">
             <div>
               <h2>{NAME}</h2>
               <p className="mute">Reads the app's data and the web. Runs on your Claude subscription. Not financial advice.</p>

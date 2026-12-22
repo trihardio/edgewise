@@ -1,0 +1,8 @@
+[
+ {"name": "X2-p4a", "p": {"stop_n": 3}, "hyp": "stops 71 trades -0.50 wR and narrow stops earn the most R; a stop above the 3-day high (floor 5%) instead of the 5-day high"},
+ {"name": "X2-p4b", "p": {"stop_n": 7}, "hyp": "the opposite reading of the stops: many stop-outs are new-coin noise; a stop above the 7-day high"},
+ {"name": "X2-p4c", "size": "tilt_S_age", "hyp": "age 10-14 earns +0.40 wR, 20-24 +0.08 wR (20 trades); weight x1.15 young, x0.7 old, on top of the stop-width tilt"},
+ {"name": "X2-p4d", "p": {"stop_min": 0.08}, "hyp": "the 5% floor puts some stops inside one day's noise on new coins (day range median above 10%); floor the stop at 8%"},
+ {"name": "X2-p4e", "p": {"skip_wide": 0.6}, "hyp": "only the most extreme stops (over 60% of price) are hopeless; skip those (a few percent of trades)"},
+ {"name": "X2-p4f", "p": {"be_r": 1.5}, "hyp": "moving the stop to break-even right at 1R scratches trades that later reach 2R; move it at 1.5R (half still comes off at 1R)"}
+]

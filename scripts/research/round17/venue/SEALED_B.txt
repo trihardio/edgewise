@@ -1,0 +1,17 @@
+code d963611f178a4ae7
+book B ('binance', 'hl') coins 111
+{
+"one": {
+"n": 9.0
+},
+"two": {
+"n": 9.0
+}
+}
+truncated recompute: wrong 0 of 9
+rule {'n': 9.0}
+2x cost {'n': 9.0}
+signal a day late {'n': 9.0}
+random day in the same month, same coin, side and hold: net 0.60% a trade, 95th pct 1.64% against the rule's 0.43%
+without the best 10 days: -0.6 % a year; days with a position 203 of 640 ; red days mean -0.029 green mean 0.024
+stress {'a': (14, '2025-04-14'), 'b': (19, '2025-05-12')} | longest run of red days 4

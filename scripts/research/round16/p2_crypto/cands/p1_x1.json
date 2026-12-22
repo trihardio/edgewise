@@ -1,0 +1,8 @@
+[
+ {"name": "X1-p1a", "ver": {"exit_every": 120}, "hyp": "trailing exits lose -0.72% gross a trade (128,880 of 153,844 choose trades): the 30-minute VWAP/band check whipsaws; check the trailing exit every 2 hours instead (entries stay on 30-minute marks)"},
+ {"name": "X1-p1b", "ver": {"trail": "band"}, "hyp": "the VWAP part of the trail sits close to price and cuts trends early; trail on the noise band only"},
+ {"name": "X1-p1c", "ver": {"band_mult": 1.25}, "hyp": "entries just past the band are noise; a band 1.25x wider keeps fewer false breaks (time exits, the real trend days, earn +5.3% gross)"},
+ {"name": "X1-p1d", "ver": {"min_sig_rt": 3.0}, "hyp": "days whose noise band is under ~3.7 round trips lose most (-0.26R, lowest fifth); no entry when sigma at the mark is under 3 round trips"},
+ {"name": "X1-p1e", "cls_ok": ["alt", "major"], "hyp": "memecoins lose -2.0% gross a trade and pay 100 bps slippage; drop the meme class"},
+ {"name": "X1-p1f", "ver": {"exit_every": 60}, "hyp": "as p1a with a 1-hour trailing-exit check (a smaller step)"}
+]

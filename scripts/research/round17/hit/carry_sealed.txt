@@ -1,0 +1,10 @@
+PRIMARY                green days 59% weeks 61% months 65% | +3.2%/yr dd 4.41% worst day -2.25% best +4.29% Sharpe 1.0 | trades 71/yr win 48% (needs 24%) net +1.18% | in market 94% pairs 7
+PRIMARY 2x cost        green days 55% weeks 46% months 18% | -0.2%/yr dd 8.09% worst day -2.25% best +4.27% Sharpe -0.0 | trades 71/yr win 37% (needs 38%) net -0.06% | in market 94% pairs 7
+secondary >0.10%       green days 65% weeks 64% months 61% | +3.2%/yr dd 1.04% worst day -0.65% best +0.75% Sharpe 2.9 | trades 43/yr win 58% (needs 24%) net +1.98% | in market 81% pairs 5
+secondary 2x           green days 62% weeks 54% months 39% | +1.2%/yr dd 3.04% worst day -1.45% best +0.75% Sharpe 0.8 | trades 43/yr win 44% (needs 34%) net +0.72% | in market 81% pairs 5
+  primary 2024: +8.14%  green days 69%  worst day -0.65%  pairs 12  trades 95, win 68%
+  primary 2025: +0.41%  green days 51%  worst day -2.25%  pairs 4  trades 68, win 26%
+  primary 2026: +0.81%  green days 57%  worst day -0.13%  pairs 5  trades 42, win 38%
+  secondary 2024: +8.50%  green days 80%  worst day -0.65%  pairs 10  trades 66, win 79%
+  secondary 2025: +0.11%  green days 54%  worst day -0.24%  pairs 2  trades 38, win 29%
+  secondary 2026: +0.65%  green days 64%  worst day -0.09%  pairs 2  trades 20, win 45%

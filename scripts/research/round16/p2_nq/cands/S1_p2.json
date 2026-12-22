@@ -1,0 +1,7 @@
+{
+ "S1-p2a": {"delta": {"target_r": 2.0}},
+ "S1-p2b": {"delta": {"target_r": 1.5}},
+ "S1-p2c": {"delta": {"target_r": 3.0}},
+ "S1-p2d": {"delta": {"gap_lo": 1.0, "gap_w": 0.5}},
+ "S1-p2e": {"delta": {"w_first": 0.5}}
+}

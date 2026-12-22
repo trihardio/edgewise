@@ -15,7 +15,7 @@ import { DASH_PX, extendSeg, fibPrice, inkOn, segDist, withAlpha, type HAlign, t
 import { barStep, fmtSpan, logicalOfTime, placeBox, xOfLogical } from './geometry'
 import { handlePoints, positionOf, shapeHit, toShape, type ShapeDrawing } from './shapes'
 import { fitX, imageLoaded, openArrow, paintShape, resetLabels, type PtFn, type ShapeLike } from './paint'
-import { paintPosition, type PosBox } from './posbox'
+import { paintPosition, paintStats, type PosBox } from './posbox'
 import { prefs, rangesShown } from './prefs'
 
 const TV_FONT = "-apple-system, BlinkMacSystemFont, 'Trebuchet MS', Roboto, Ubuntu, sans-serif" // TradingView's chart font
@@ -573,7 +573,7 @@ export class DrawingsPrimitive implements ISeriesPrimitive<Time> {
 
       const b = sh.box
       if (b) {
-        const w = b.x1 - b.x0, st = b.st
+        const st = b.st
         const solid = (c: string) => withAlpha(c, 1)
         paintPosition(ctx, b)
         ctx.setLineDash([4, 3]); ctx.strokeStyle = solid(st.targetColor); ctx.lineWidth = 1
@@ -582,23 +582,9 @@ export class DrawingsPrimitive implements ISeriesPrimitive<Time> {
         const show = b.hover || b.selected || st.statsAlways
         if (show) {
           ctx.font = `12px ${TV_FONT}`; ctx.textBaseline = 'middle'; ctx.textAlign = 'center'
-          // a filled pill with white text; `ring` adds TradingView's white border (the PnL pill)
-          const tag = (lines: string[], cx: number, edgeY: number, above: boolean, fill: string, ring = false) => {
-            const lh = 16, h = lines.length * lh + 10, wd = Math.max(...lines.map((t) => ctx.measureText(t).width)) + 18
-            const top = above ? edgeY - h : edgeY
-            // on the box's visible part while it fits there, and never past the pane's edges
-            cx = fitX(fitX(cx, 'center', wd, b.x0, b.x1, W), 'center', wd, 0, W, W)
-            ctx.fillStyle = fill; ctx.beginPath(); ctx.roundRect(cx - wd / 2, top, wd, h, 6); ctx.fill()
-            if (ring) { ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.5; ctx.stroke() }
-            ctx.fillStyle = '#ffffff'; lines.forEach((t, i) => ctx.fillText(t, cx, top + 5 + lh * (i + 0.5)))
-          }
-          const cx = b.x0 + w / 2
-          for (const e of b.extra) { ctx.fillStyle = st.textColor; ctx.textAlign = 'left'; ctx.fillText(e.text, b.x0 + 8, e.y - 9); ctx.textAlign = 'center' }
-          if (b.tText && b.yT !== null) tag([b.tText], cx, b.yT < b.yE ? b.yT - 8 : b.yT + 8, b.yT < b.yE, solid(st.targetColor))
-          if (b.sText && b.yS !== null) tag([b.sText], cx, b.yS < b.yE ? b.yS - 8 : b.yS + 8, b.yS < b.yE, solid(st.stopColor))
-          // the PnL pill sits on the target side, just off the entry line
-          const tUp = b.yT !== null ? b.yT < b.yE : b.long
-          tag(b.pnl, cx, tUp ? b.yE - 26 : b.yE + 26, tUp, solid(b.up ? st.targetColor : st.stopColor), true)
+          ctx.textAlign = 'left'; ctx.fillStyle = st.textColor
+          for (const e of b.extra) ctx.fillText(e.text, b.x0 + 8, e.y - 9)
+          paintStats(ctx, b, b, W, mediaSize.height)
           // handles: squares at the target's and stop's left ends and the right edge, a circle at the entry's left end
           const hs = (px: number, py: number) => {
             ctx.fillStyle = pal.bg; ctx.strokeStyle = HANDLE; ctx.lineWidth = 1.5

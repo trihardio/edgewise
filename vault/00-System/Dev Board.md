@@ -5,6 +5,11 @@ tags: [system, dev]
 ---
 
 ## Inbox
+- [ ] Rassam's calls left open by round 17 (D-214): run the paper bots with the Mac's lid shut while it is fully awake (today they wait, by the rule of 2026-12-06); the IDX calm breakout (A) on paper at 0.25% although it failed its drawdown limit (recommended: no); a place on a screen for the Crypto Flow Book.
+- [ ] IDX market dip, calm leader (B, round 17): independent review before any paper test. It passed 6 of 6 narrowly on 36 entry days, and with delisted stocks at 2x costs it loses 0.2% a trade. Start: `scripts/research/round17/idx_hit/report.md`.
+- [ ] Rassam's calls left open by round 16 (D-207): NQ noise-band momentum on paper at 0.25% (fails 1 of 13 items); IDX C2-5 tight-pivot breakout on paper; a Rp 1 bn floor for the IDX bot; the 8 hourly IDX rules (fired entries lose, third read); unfired rows shown as "setting up, not a trade" and no Paper button on crypto watch-only rows; Forced-Flow Book sizing V32 after V36's paper record. [[2026-12-22 Strategies round 16]]
+- [ ] [[Roadmap]] is stale (found 2026-12-22): its last update is 2026-11-23, and Phase 6 "Paper forward-testing; daily brief + weekly review" and the Phase 7 UI items are still unticked, though forward tests run (D-121) and the UI ships (D-134). CLAUDE.md tells every session to read it for the build order; bring it up to date or point it at this board, Rassam's call.
+- [ ] Finish round 16 phase 2 on crypto: `scripts/research/round16/STATE.md` (review the five passes, freeze, one final read, the reviewer), then the strategy notes and `config/evidence.yaml` rows for noise-band momentum and Powell's 10 AM model
 - [ ] Rassam's calls left open by round 15 (D-196): Sweep Reclaim mixed-only gate, Gap Drift 40-bar hold (basket drift), the paper-route kill rule (stops a true +0.06R edge 41% of the time by trade 60). Each has its exact line in D-196.
 - [x] (fixed D-191: median of 50 seeded orders) `batch.demo_account` breaks same-day ties by symbol order: the IDX demo returns depend on the alphabet (round 14.5 A: +190% in symbol order, median +117% over 50 random orders, 5th-95th +46% to +220%). Fix: a random or rule-priority tie-break, or show the band.
 - [x] The V36 option condor has no UI panel; `GET /api/forward-bot?market=crypto` → `options` carries it (D-190). Kept so (D-196): Rassam designs screens.
@@ -121,6 +126,10 @@ tags: [system, dev]
 
 
 ## Done
+- [x] Project memory (D-213), 2026-12-22: [[Start Here]] and `edgewise recall`, so a new chat reads one page and searches the rest; "saveall" now refreshes every outdated MD
+- [x] Trigger word "saveall" (D-210), 2026-12-22: obvault plus an entry in [[Handoff]], for when Rassam closes a tab; `CLAUDE.md` tells new tabs to read it
+- [x] Round 17 (D-208, D-209, D-211, D-212, D-214), 2026-12-22: started from the live ledger, not from chart rules. [[Crypto Flow Book]] passes its unseen read and runs on paper; both bots trade only strategies that passed; limit plans and near-misses are off, 14 leftover orders cancelled. Win rates above 65%: IDX A 69.2% and B 67.5%, both losing outside 2021 and 2025. Hedged pairs: the crash-gap inventory passes but is small; funding carry, hot funding and both funding-gap books fail. [[2026-12-22 Strategies round 17]]
+- [x] Round 16 (D-206, D-207), 2026-12-22: route C. IDX red traced to the near-miss route and switched off; NQ/ES, crypto and IDX labs (89 versions) pass nothing; five passes at a 5% bar on NQ (0 and 1 of 5); every-coin panel built (Binance 682, Bybit-only 174); [[IDX research ledger]] written
 
 - [x] Graphify MCP connected (D-200), 2026-12-13: hosted code graph at user scope, signed in, GitHub app on trihardio; edgewise and lectern indexed, flow indexing. Rassam's rule: every window reads the vault and Graphify (`~/.claude/CLAUDE.md`, repo `CLAUDE.md` step 5). In SECURITY.md (always-on about 640 tokens).
 - [x] LIT NQ on paper (D-198), 2026-12-13: the NQ stack of [[LIT AMD Inducement]] runs as an unpassed paper-route test (0.25% of the commodity paper account, kill at −5R or 30 trades under 0R) from `forwardtest/lit_nq.py`. The research rule is copied unchanged. Each New York session is judged the evening after on LSE Data 1m (the backtest's source; Yahoo NQ=F matched it to the tick on 36% of bars). A day-by-day replay of 2017-26 gives round 3's 74 + 75 trades exactly; 37 tests. First session Monday 2026-12-14; API `GET /api/forward-bot` → `lit_nq`, no UI panel.

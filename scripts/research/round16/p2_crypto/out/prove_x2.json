@@ -1,0 +1,13 @@
+{
+ "coins_run": 852,
+ "bybit_only_trades_engine": 116,
+ "engine_trades": 304,
+ "walker_trades": 304,
+ "matched": 304,
+ "engine_only": 0,
+ "walker_only": 0,
+ "max_abs_R_diff": 2.4424906541753444e-15,
+ "same_reason": 1.0,
+ "engine_meanR": 0.25532,
+ "walker_meanR": 0.25532
+}

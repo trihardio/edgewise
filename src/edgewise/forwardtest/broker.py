@@ -86,14 +86,15 @@ class _LedgerLock:
     """One writer at a time, across processes too: `make api` and the Mac app share the ledger, every read of the
     account saves it, and the forward-testing bot writes on its own. Without this the later save drops the other's orders."""
 
-    def __init__(self) -> None:
+    def __init__(self, ledger: Path) -> None:
         self._threads = threading.Lock()
+        self._path = ledger.with_name(f".{ledger.stem}.lock")
 
     def __enter__(self) -> None:
         self._threads.acquire()
         try:
-            STORE.parent.mkdir(parents=True, exist_ok=True)
-            self._file = (STORE.parent / ".paper.lock").open("w")
+            self._path.parent.mkdir(parents=True, exist_ok=True)
+            self._file = self._path.open("w")
             fcntl.flock(self._file, fcntl.LOCK_EX)
         except BaseException:
             self._threads.release()
@@ -104,7 +105,12 @@ class _LedgerLock:
         self._threads.release()
 
 
-_lock = _LedgerLock()
+_locks: dict[Path, _LedgerLock] = {}
+
+
+def _locked(ledger: Path) -> _LedgerLock:
+    """Each ledger has its own lock: Rassam's own trades (hand.py) never wait for the bots' (D-205)."""
+    return _locks.setdefault(ledger, _LedgerLock(ledger))
 
 
 # ── storage ──────────────────────────────────────────────────
@@ -191,7 +197,8 @@ def bars(symbol: str, since: float, now: float) -> tuple[list[tuple[float, float
     if _crypto(symbol):  # trades around the clock: an hour of margin, so a minute's check asks for ~60 bars, not days
         start = datetime.fromtimestamp(since - 3600 - step, UTC).strftime("%Y-%m-%dT%H:%M:%S")
     else:
-        start = datetime.fromtimestamp(since - DAY, UTC).strftime("%Y-%m-%d")
+        # at least 4 days back: a trade opened on a weekend otherwise asks for no session, which Yahoo answers with an error
+        start = datetime.fromtimestamp(min(since - DAY, now - 4 * DAY), UTC).strftime("%Y-%m-%d")
     df = load_ohlcv(symbol, tf, start)
     out = []
     for ts, o, h, lo, c in zip(df.index, df["open"], df["high"], df["low"], df["close"]):
@@ -518,18 +525,32 @@ def _walk_order(state: dict[str, Any], o: dict[str, Any], rows: list[tuple[float
         _unfilled(state, o, ends, "expired")
 
 
-def sync(state: dict[str, Any], now: float | None = None, path: Path = STORE) -> dict[str, str]:
-    """Walk every symbol with a pending order or open position through the bars since it was last checked. `path`: the
-    ledger, which the copies of its trades' strategies are kept next to."""
-    now = time.time() if now is None else now
-    errors: dict[str, str] = {}
+def _since(state: dict[str, Any]) -> dict[str, float]:
+    """From when each symbol with a pending order or open position needs its bars."""
     since: dict[str, float] = {}
     for x in [*state["orders"], *state["positions"]]:
         t = x["created"] if "created" in x else x["cursor"] if "high" in x else x["opened"]
         if x.get("sessions"):  # a buy stop counts its trading days from its signal bar, which is before the order
             t = min(t, x["sessions"]["from"])
         since[x["symbol"]] = min(t, since.get(x["symbol"], t))
-    got = _each(lambda s: bars(s, since[s], now), sorted(since))
+    return since
+
+
+def _read(since: dict[str, float], now: float) -> dict[str, tuple[float, Any]]:
+    """{symbol: (from when, its bars or the error)}."""
+    return {s: (since[s], v) for s, v in _each(lambda s: bars(s, since[s], now), sorted(since)).items()}
+
+
+def sync(state: dict[str, Any], now: float | None = None, path: Path = STORE,
+         ready: dict[str, tuple[float, Any]] | None = None) -> dict[str, str]:
+    """Walk every symbol with a pending order or open position through the bars since it was last checked. `path`: the
+    ledger, which the copies of its trades' strategies are kept next to. `ready`: bars already read (`_read`)."""
+    now = time.time() if now is None else now
+    errors: dict[str, str] = {}
+    since = _since(state)
+    have = {s: v for s, v in (ready or {}).items() if s in since and v[0] <= since[s]}
+    have |= _read({s: t for s, t in since.items() if s not in have}, now)
+    got = {s: v for s, (_, v) in have.items()}
     guard = guard_cfg() if state["positions"] or state["orders"] else None  # an order can fill and be walked in one sync
     ecfg = early_cfg() if state["positions"] or state["orders"] else None  # an order can fill and be walked in one sync
     for sym in sorted(since):
@@ -587,10 +608,11 @@ def _link(state: dict[str, Any]) -> None:
 # ── the book the risk checks count ───────────────────────────
 def book(state: dict[str, Any], now: float) -> dict[str, Any]:
     today = datetime.fromtimestamp(now, UTC).date()
-    held = [{"symbol": x["symbol"], "market": x["market"],
+    held = [{"symbol": x["symbol"], "market": x["market"], "side": x["side"], "kind": "position",
              "plan": {"position_value": x["qty"] * x["entry"], "loss_at_stop": x["risk"],
                       "margin": x["qty"] * x["entry"] / (x.get("leverage") or 1.0)}} for x in state["positions"]]
-    held += [{"symbol": o["symbol"], "market": o["market"], "plan": o["sized"]} for o in state["orders"]]
+    held += [{"symbol": o["symbol"], "market": o["market"], "side": o["side"], "kind": f"{o['type']} order",
+              "plan": o["sized"]} for o in state["orders"]]
     dd, day = {}, {}
     for m, a in state["accounts"].items():
         eq = a["start"] + a["realized"]
@@ -622,18 +644,19 @@ def _queue(state: dict[str, Any], market: str, symbol: str, side: str, type_: st
            price: float | None, now: float, leverage: float | None, setup: dict[str, Any] | None,
            expires: float | None = None, risk_pct: float | None = None,
            anchor: dict[str, Any] | None = None, managed: dict[str, Any] | None = None,
-           sessions: dict[str, Any] | None = None) -> dict[str, Any]:
+           sessions: dict[str, Any] | None = None, at: float | None = None) -> dict[str, Any]:
     """Size and check one order against the synced ledger and queue it. The caller holds the lock and saves.
     `expires` (Screener limit orders): when it ends unfilled. Any other order waits until it fills or is cancelled.
     `risk_pct` (the forward-testing bot): a smaller risk than config/risk.yaml's limit, never a larger one.
     `anchor` (a setup's market order, {entry, dist, target}): its stop and target are placed at their planned distances
     from the price now, for the size and every check, and again from the fill, so the risk is the one it was sized for.
     `managed`: its strategy's own exits (exits.freeze). `target` None: only its strategy's exits or the stop close it.
-    `sessions` (a strategy's buy stop): how long it waits, see `_ends`."""
-    ref = float(price) if type_ != "market" else last_price(symbol, now)
+    `sessions` (a strategy's buy stop): how long it waits, see `_ends`.
+    `at` (hand.py, D-205): a market order's price, filled by the caller at once: no price read, setup search or late check."""
+    ref = float(price) if type_ != "market" else last_price(symbol, now) if at is None else at
     if anchor:
         moved = (1 if side == "long" else -1) * (ref - anchor["entry"]) / anchor["dist"]
-        if abs(moved) >= _late_r():
+        if at is None and abs(moved) >= _late_r():
             raise ValueError(f"Too late: the price is already {abs(moved):.2f}R "
                              f"{'past the entry' if moved > 0 else 'back towards the stop'}.")
         stop, target = _around(ref, side, anchor, market)
@@ -662,7 +685,7 @@ def _queue(state: dict[str, Any], market: str, symbol: str, side: str, type_: st
              "created": now, "leverage": chk["leverage"],
              "tier": {k: v for k, v in levmod.tier(symbol, market, chk["position_value"], limits).items() if k in ("mmr", "cum")},
              "sized": {"position_value": chk["position_value"], "loss_at_stop": chk["loss_at_stop"], "margin": chk["margin"]},
-             "setup": setup or _setup(symbol, side, float(stop), now), "anchor": anchor, "exits": managed}
+             "setup": setup or (_setup(symbol, side, float(stop), now) if at is None else None), "anchor": anchor, "exits": managed}
     if expires:
         order["expires"] = expires
     if sessions:
@@ -677,7 +700,7 @@ def place(symbol: str, side: str, type_: str, stop: float, target: float, price:
     `leverage` (crypto, forex, commodities; D-108): None picks the highest whose liquidation sits past the stop."""
     now = time.time() if now is None else now
     market = _check_input(symbol, type_, stop, target, price, leverage)
-    with _lock:
+    with _locked(path):
         state = load(path)
         sync(state, now, path)
         out = _queue(state, market, symbol, side, type_, stop, target, price, now, leverage, None)
@@ -695,7 +718,7 @@ def place_setups(rows: list[dict[str, Any]], now: float | None = None, path: Pat
     valid tick, the stop away from the price and the target closer to it."""
     now = time.time() if now is None else now
     out = []
-    with _lock:
+    with _locked(path):
         state = load(path)
         sync(state, now, path)
         for r in rows:
@@ -745,7 +768,7 @@ def place_setups(rows: list[dict[str, Any]], now: float | None = None, path: Pat
 
 def cancel(order_id: str, path: Path = STORE, reason: str = "cancelled") -> None:
     """`reason`: cancelled (Rassam's Cancel) or dropped (the forward bot's limit plan left its scan)."""
-    with _lock:
+    with _locked(path):
         state = load(path)
         sync(state, None, path)
         hit = [o for o in state["orders"] if o["id"] == order_id]
@@ -761,7 +784,7 @@ def cancel(order_id: str, path: Path = STORE, reason: str = "cancelled") -> None
 def close(position_id: str, now: float | None = None, path: Path = STORE) -> None:
     """Exit at the next bar's open (a market order), like the entry side."""
     now = time.time() if now is None else now
-    with _lock:
+    with _locked(path):
         state = load(path)
         sync(state, now, path)
         p = next((x for x in state["positions"] if x["id"] == position_id), None)
@@ -776,7 +799,7 @@ def reverse(position_id: str, now: float | None = None, path: Path = STORE) -> d
     last price as the trade's first ones sat from its entry, on the other sides. It is sized and checked like any other
     order, and a refusal (IDX is long only) leaves the position as it was. Returns what `place` returns."""
     now = time.time() if now is None else now
-    with _lock:
+    with _locked(path):
         state = load(path)
         sync(state, now, path)
         p = next((x for x in state["positions"] if x["id"] == position_id), None)
@@ -807,7 +830,7 @@ def amend(position_id: str, stop: float | None = None, target: float | None = No
           path: Path = STORE) -> None:
     """Move the stop or target. Each must stay on its own side of the last price, or it would fill at once."""
     now = time.time() if now is None else now
-    with _lock:
+    with _locked(path):
         state = load(path)
         sync(state, now, path)
         p = next((x for x in state["positions"] if x["id"] == position_id), None)
@@ -838,11 +861,12 @@ def _slim(x: dict[str, Any]) -> dict[str, Any]:
 def snapshot(now: float | None = None, path: Path = STORE) -> dict[str, Any]:
     """Sync, then the account per market, open positions with live P&L, pending orders and recent trades."""
     now = time.time() if now is None else now
-    with _lock:
+    ready = _read(_since(load(path)), now)  # before the lock: 30 s of Yahoo reads must not hold up an order (D-205)
+    with _locked(path):
         state = load(path)
         for m in list(state["accounts"]):
             account(state, m)  # picks up a balance changed in the config
-        errors = sync(state, now, path)
+        errors = sync(state, now, path, ready)
         _link(state)
         save(state, path)
     got = _each(lambda s: last_price(s, now), sorted({p["symbol"] for p in state["positions"]}))

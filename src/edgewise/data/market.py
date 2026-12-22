@@ -18,6 +18,7 @@ import hashlib
 import logging
 import threading
 import time
+from collections.abc import Callable
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
@@ -241,6 +242,22 @@ def _yfinance(ticker: str, tf: str, start: str | None, end: str | None, session:
     return (_resample_session(df, rule) if session else _resample(df, rule)) if rule else df
 
 
+def _page(fetch: Callable[[], Any]) -> Any:
+    """One candle page, asked again after a rate-limit refusal. Bybit limits by IP, and the Screener's scan shares this
+    IP: a burst gets retCode 10006, which ccxt raises as RateLimitExceeded. Paper fill checks then failed for a check
+    (2026-12-18, KAITOUSDT.P). Same waits as the scan's own Bybit fetch (screener/scan.py)."""
+    import ccxt
+
+    for wait in (0.5, 1.5, 3.0, None):
+        try:
+            return fetch()
+        except (ccxt.RateLimitExceeded, ccxt.DDoSProtection):
+            if wait is None:
+                raise
+            time.sleep(wait)
+    return None  # not reached: the last wait re-raises
+
+
 def _ccxt(exchange: str, ticker: str, tf: str, start: str | None, end: str | None) -> pd.DataFrame:
     ex = ccxt_client(exchange)
     pair = ccxt_symbol(ex, ticker)
@@ -258,10 +275,11 @@ def _ccxt(exchange: str, ticker: str, tf: str, start: str | None, end: str | Non
             left = (until or time.time() * 1000) - since
             limit = min(1000, max(2, int(left // (ex.parse_timeframe(tf) * 1000)) + 2))
         if perp:
-            raw = ex.fapiPublicGetKlines({"symbol": perp, "interval": ex.timeframes[tf], "startTime": since, "limit": limit})
+            raw = _page(lambda s=since, n=limit: ex.fapiPublicGetKlines({"symbol": perp, "interval": ex.timeframes[tf],
+                                                                       "startTime": s, "limit": n}))
             batch = [[int(r[0]), *map(float, r[1:6]), float(r[9]) / float(r[5]) if float(r[5]) else float("nan")] for r in raw]
         else:
-            batch = ex.fetch_ohlcv(pair, timeframe=tf, since=since, limit=limit)
+            batch = _page(lambda s=since, n=limit: ex.fetch_ohlcv(pair, timeframe=tf, since=s, limit=n))
         if not batch:
             break
         rows += batch

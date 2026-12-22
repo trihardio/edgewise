@@ -1,0 +1,16 @@
+rule                     {'cagr': 14.71, 'sh': 1.29, 'dd': -15.96, 'n_yr': 95.89, 'mean': 3.22, 'med': -4.09, 'win': 37.22, 'be': 29.57, 'days': 24.61, 'expo': 42.58, 'pf': np.float64(1.63), 'trades': 661}
+_by_year                 {2020: -0.2, 2021: 38.0, 2022: -0.3, 2023: -0.1, 2024: 13.6, 2025: 77.4, 2026: -6.9}
+rule 2x cost             {'cagr': 8.9, 'sh': 0.82, 'dd': -19.56, 'n_yr': 95.75, 'mean': 1.77, 'med': -5.28, 'win': 34.55, 'be': 30.48, 'days': 24.62, 'expo': 42.45, 'pf': np.float64(1.36)}
+first half               {'cagr': 11.05, 'sh': 1.01, 'dd': -12.59}
+second half              {'cagr': 17.66, 'sh': 1.5, 'dd': -15.96}
+without best 10 days     {'cagr': 9.84, 'sh': 0.94, 'dd': -15.96}
+hold 5bn+ tier           {'cagr': -6.27, 'sh': -0.16, 'dd': -51.22}
+hold 1bn+ tier           {'cagr': -0.81, 'sh': 0.07, 'dd': -45.44}
+IHSG price index         {'cagr': -2.72, 'sh': -0.05, 'dd': -46.31}
+v10 5bn                  {'cagr': 14.38, 'sh': 0.94, 'dd': -25.55, 'n_yr': 34.53, 'mean': 7.57, 'med': -6.25, 'win': 38.66, 'be': 24.26, 'days': 23.29, 'expo': 28.7}
+v10 1bn                  {'cagr': 34.95, 'sh': 1.82, 'dd': -21.78, 'n_yr': 47.58, 'mean': 10.6, 'med': -6.66, 'win': 37.65, 'be': 20.74, 'days': 22.41, 'expo': 36.29}
+random books             {'cagr_med': np.float64(-0.5), 'cagr_p95': np.float64(3.01), 'cagr_max': np.float64(5.97), 'sh_p95': np.float64(0.38)}
+official, all stocks     {'cagr': 11.75, 'sh': 1.08, 'dd': -17.3, 'n_yr': 132.11, 'mean': 1.27, 'med': -6.39, 'win': 33.08, 'be': 30.57, 'days': 17.93, 'expo': 34.73, 'pf': np.float64(1.36), 'trades': 523}
+official, all stocks years {2022: 2.7, 2023: 8.6, 2024: 15.2, 2025: 34.4, 2026: -10.1}
+official, today's list only {'cagr': 13.59, 'sh': 1.22, 'dd': -16.5, 'n_yr': 128.32, 'mean': 1.26, 'med': -6.36, 'win': 33.46, 'be': 30.93, 'days': 18.41, 'expo': 35.15, 'pf': np.float64(1.43), 'trades': 508}
+official, today's list only years {2022: 2.9, 2023: 6.5, 2024: 21.2, 2025: 39.3, 2026: -10.5}

@@ -69,12 +69,17 @@ hunter:
 # ─────────────────────────────────────────────────────────────
 forward_bot:
   min_rr: 2                       # Rassam's crypto rule: 2R minimum for a position
+  proven_only: true               # both bots trade only strategies whose YAML says forward-testing or live, plus the
+                                  # deliberate paper tests (bot.FLAT, paper_route). Rassam, 2026-12-22: "fix the forward
+                                  # testing bots" (D-211). The Screener still shows every setup. false = as before.
   pick_share: 0.6                 # at most this share of the candidates: many, never all (one candidate may be picked)
   max_picks: 20                   # per check (the IDX bot takes all: idx.take_all below)
-  limit_offer: {intraday: 0, swing: 15}   # limit plans (every coin, no strategy) offered to the agent: the best this
+  limit_offer: {intraday: 0, swing: 0}    # limit plans (every coin, no strategy) offered to the agent: the best this
                                   # many of each kind per candle, always at the low size (Rassam, 2026-12-01). 0 = off.
                                   # Intraday off (Rassam, 2026-12-07: "stop the intraday limit plans", D-175): they
                                   # lose in all 42 cells of round 10 (D-174). One number alone sets every kind.
+                                  # Swing off too (Rassam, 2026-12-22: "turn off swing limit plans", D-209): limits away
+                                  # from the price fill the losers and miss the winners (round 17, D-208).
   late_r: 0.25                    # skipped once the price is this much of the risk past the entry (the brief's "late entry")
   tiers: {high: 5, medium: 4}     # confluence points needed; below medium is low
   risk_pct: {high: 1.0, medium: 0.6, low: 0.3}   # % of equity at the stop, by the lower of confluence and the agent's
@@ -118,8 +123,10 @@ forward_bot:
     # Rassam, 2026-12-13: "improve idx forward test to all ihsg stocks and picks". The IDX scan covers every stock that
     # traded in the last 20 sessions (screener/scan.py). Delete a line to switch it off.
     take_all: true                # every candidate is taken; the agent only rates it (its confidence sets the size)
-    near_miss: true               # the Brief's picks still setting up (scan rows not fired) are bought at market too,
-                                  # at the low size, one a stock, judged apart in the forward-test brief: untested
+    near_miss: false              # OFF since 2026-12-22 (D-206, round 16). Was true (D-193): the Brief's picks still
+                                  # setting up (scan rows not fired) were bought at market at the low size. Paper: 21
+                                  # closed, 1 win, -17.2R. History 2002-26: over 90% of these rows miss the entry
+                                  # trigger itself and lose in bull, mixed and bear. Set true to switch it back on.
 
 # ─────────────────────────────────────────────────────────────
 # Stocks batch filter (Strategy Tester IDX / NASDAQ tabs, `make batch filter=clean|none`), set 2026-11-25 at Rassam's

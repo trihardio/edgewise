@@ -1,0 +1,6 @@
+X1-p3a choose {'ret_yr': -4.482, 'dd': np.float64(15.0394), 'n_yr': 85548.7, 'meanR': -0.1292, 'halted': True} q None
+X1-p3b choose {'ret_yr': -10.3491, 'dd': np.float64(15.1148), 'n_yr': 76686.0, 'meanR': -0.1178, 'halted': True} q None
+X1-p3c choose {'ret_yr': -10.3007, 'dd': np.float64(15.046), 'n_yr': 25680.7, 'meanR': -0.1886, 'halted': True} q None
+X1-p3d choose {'ret_yr': -1.8807, 'dd': np.float64(15.1823), 'n_yr': 101706.7, 'meanR': -0.1332, 'halted': True} q None
+X1-p3e choose {'ret_yr': -4.8831, 'dd': np.float64(16.0285), 'n_yr': 65608.0, 'meanR': -0.1072, 'halted': True} q None
+PASS 3 x1 pick None counted False check {'ret_yr': None, 'dd': None, 'n_yr': None, 'meanR': None}

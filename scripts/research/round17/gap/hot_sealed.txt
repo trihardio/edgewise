@@ -1,0 +1,8 @@
+rule                               green days 59.1% weeks 50% | +0.3%/yr dd 0.15% worst day -0.07% best +0.30% | trades 6/yr win 70.6% (needs 33%) net +1.31% median +0.89% hold 3d worst dip -3.1% | open short loss max 1% of account
+2x cost                            green days 51.5% weeks 44% | +0.1%/yr dd 0.27% worst day -0.07% best +0.28% | trades 6/yr win 58.8% (needs 41%) net +0.61% median +0.19% hold 3d worst dip -3.1% | open short loss max 1% of account
+no crash exit                      green days 58.6% weeks 47% | +0.2%/yr dd 0.15% worst day -0.07% best +0.12% | trades 5/yr win 66.7% (needs 36%) net +0.96% median +0.60% hold 4d worst dip -3.1% | open short loss max 1% of account
+memecoins left out                 green days 60.9% weeks 53% | +0.3%/yr dd 0.15% worst day -0.07% best +0.30% | trades 6/yr win 75.0% (needs 36%) net +1.42% median +1.22% hold 4d worst dip -3.1% | open short loss max 1% of account
+maker on the perp leg              green days 60.6% weeks 56% | +0.3%/yr dd 0.11% worst day -0.07% best +0.31% | trades 6/yr win 70.6% (needs 25%) net +1.57% median +1.15% hold 3d worst dip -3.1% | open short loss max 1% of account
+  2024: +0.0%  days with a position 16, green 75%  worst day -0.02%  trades 4, win 50%, net +0.16%
+  2025: +0.8%  days with a position 22, green 91%  worst day -0.01%  trades 6, win 100%, net +3.42%
+  2026: +0.0%  days with a position 28, green 25%  worst day -0.07%  trades 7, win 57%, net +0.16%

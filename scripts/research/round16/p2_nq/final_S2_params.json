@@ -1,0 +1,33 @@
+{
+ "function": "s2_rule.run",
+ "NQ": {
+  "tz": "America/New_York",
+  "session_open": "09:30",
+  "session_bars": 390,
+  "n": 5,
+  "min_bars": 300,
+  "adr_n": 14,
+  "tick": 0.25,
+  "cost_side": 0.3625,
+  "cap": 0.1,
+  "rr": 10.0,
+  "body_min": 0.25,
+  "max_gap_min": 30.0,
+  "roll_weeks": true
+ },
+ "ES": {
+  "tz": "America/New_York",
+  "session_open": "09:30",
+  "session_bars": 390,
+  "n": 5,
+  "min_bars": 300,
+  "adr_n": 14,
+  "tick": 0.25,
+  "cost_side": 0.295,
+  "cap": 0.1,
+  "rr": 10.0,
+  "body_min": 0.25,
+  "max_gap_min": 30.0,
+  "roll_weeks": true
+ }
+}

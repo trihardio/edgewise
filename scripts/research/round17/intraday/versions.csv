@@ -1,0 +1,14 @@
+step,file,cells_or_versions,design_or_sealed,outcome
+edge map top100 (29 facts x 5 horizons),out/map_top100_*.csv,145,design,"fast facts below cost; slow flow, funding, momentum above"
+edge map top40 (29 x 3),out/map_top40_4-24-72.csv,87,design,same
+clock (hour and weekday x 7 holds),out/clock.csv,217,design,dead
+forced-selling events,out/events.csv,170,design,market-wide flush alive
+flush book hedged and variants,out/flush_v1.csv,15,design,hedged centre dead
+flush unhedged with gates,out/flush_v2.csv,12,design,crowded gate alive
+flush plateau and short mirror,out/flush_v3.csv,21,design,plateau; mirror dead
+execution (7 limit types + market x 3 signals),out/exec_d.csv,24,design,bid limit best
+exits,exits.py,12,design,time exit best; 5 ATR stop cheap
+hourly books,out/booka.csv,13,design,dead (duplicate of the lead's book or eaten by cost)
+entry hour,out/hour.csv,24,design,weak
+size,size.py,4,design,0.10% a coin
+sealed read (primary + declared info),out/final_s.json + out/exec_s.csv,1,sealed,FAILED 3 of 6 tests

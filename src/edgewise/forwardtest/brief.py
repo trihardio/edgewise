@@ -36,7 +36,7 @@ from typing import Any
 import yaml
 
 from edgewise.core.jsonsafe import sanitize
-from edgewise.forwardtest import broker, setups
+from edgewise.forwardtest import broker, hand, setups
 from edgewise.portfolio import risk as riskmod
 from edgewise.screener import limits, today
 from edgewise.screener.scan import TF_SECONDS
@@ -538,7 +538,8 @@ def build(period: str, key: str, now: float | None = None, path: Path = broker.S
     if start > now:
         raise ValueError("That period has not started yet.")
     snap = broker.snapshot(now, path)
-    state, errors = broker.load(path), dict(snap["errors"])
+    state, snap = hand.join(broker.load(path), snap, now, path)  # Rassam's own trades too (D-205)
+    errors = dict(snap["errors"])
     until, trades = min(end, now), state["trades"]
     peers = [*state["positions"], *trades]
     closed_so_far = [t for t in trades if t["closed"] < until]
@@ -645,7 +646,7 @@ def get(period: str, key: str | None = None, refresh: bool = False, now: float |
         at, made = _live.get((period, key), (0.0, None))
         if made and not refresh and now - at < CACHE_S:
             return made
-        if start <= now and not _active(broker.load(), start, min(end, now)):
+        if start <= now and not any(_active(broker.load(p), start, min(end, now)) for p in (broker.STORE, hand.STORE)):
             return None
         out = build(period, key, now)
         if out["final"]:

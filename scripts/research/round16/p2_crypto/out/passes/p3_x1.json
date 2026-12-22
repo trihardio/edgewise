@@ -1,0 +1,143 @@
+{
+ "pass": 3,
+ "strategy": "x1",
+ "time": "2026-12-21T19:26:58Z",
+ "parent": "X1-p1b",
+ "parent_choose": {
+  "ret_yr": -1.8327,
+  "dd": 15.0753,
+  "n": 141926,
+  "n_yr": 94617.3,
+  "meanR": -0.1317,
+  "win": 0.1818,
+  "be_win": 0.2535,
+  "pf": 0.654,
+  "taken": 536,
+  "halted": true,
+  "days": 537,
+  "coins": 176,
+  "ret_yr_nohalt": -99.9874,
+  "dd_nohalt": 99.9999
+ },
+ "parent_check": {
+  "ret_yr": -10.3662,
+  "dd": 15.1947,
+  "n": 145624,
+  "n_yr": 97082.7,
+  "meanR": -0.178,
+  "win": 0.1765,
+  "be_win": 0.2878,
+  "pf": 0.53,
+  "taken": 272,
+  "halted": true,
+  "days": 544,
+  "coins": 177,
+  "ret_yr_nohalt": -99.9983,
+  "dd_nohalt": 100.0
+ },
+ "candidates": [
+  {
+   "name": "X1-p3a",
+   "choose": {
+    "ret_yr": -4.482,
+    "dd": 15.0394,
+    "n": 128323,
+    "n_yr": 85548.7,
+    "meanR": -0.1292,
+    "win": 0.2003,
+    "be_win": 0.2662,
+    "pf": 0.69,
+    "taken": 573,
+    "halted": true,
+    "days": 537,
+    "coins": 176,
+    "ret_yr_nohalt": -99.9773,
+    "dd_nohalt": 99.9998
+   },
+   "qualifies": null
+  },
+  {
+   "name": "X1-p3b",
+   "choose": {
+    "ret_yr": -10.3491,
+    "dd": 15.1148,
+    "n": 115029,
+    "n_yr": 76686.0,
+    "meanR": -0.1178,
+    "win": 0.1713,
+    "be_win": 0.2337,
+    "pf": 0.678,
+    "taken": 269,
+    "halted": true,
+    "days": 491,
+    "coins": 161,
+    "ret_yr_nohalt": -99.9679,
+    "dd_nohalt": 99.9995
+   },
+   "qualifies": null
+  },
+  {
+   "name": "X1-p3c",
+   "choose": {
+    "ret_yr": -10.3007,
+    "dd": 15.046,
+    "n": 38521,
+    "n_yr": 25680.7,
+    "meanR": -0.1886,
+    "win": 0.227,
+    "be_win": 0.3291,
+    "pf": 0.599,
+    "taken": 151,
+    "halted": true,
+    "days": 529,
+    "coins": 176,
+    "ret_yr_nohalt": -99.4302,
+    "dd_nohalt": 99.957
+   },
+   "qualifies": null
+  },
+  {
+   "name": "X1-p3d",
+   "choose": {
+    "ret_yr": -1.8807,
+    "dd": 15.1823,
+    "n": 152560,
+    "n_yr": 101706.7,
+    "meanR": -0.1332,
+    "win": 0.2508,
+    "be_win": 0.3512,
+    "pf": 0.619,
+    "taken": 552,
+    "halted": true,
+    "days": 537,
+    "coins": 176,
+    "ret_yr_nohalt": -99.9888,
+    "dd_nohalt": 99.9999
+   },
+   "qualifies": null
+  },
+  {
+   "name": "X1-p3e",
+   "choose": {
+    "ret_yr": -4.8831,
+    "dd": 16.0285,
+    "n": 98412,
+    "n_yr": 65608.0,
+    "meanR": -0.1072,
+    "win": 0.2192,
+    "be_win": 0.2768,
+    "pf": 0.733,
+    "taken": 563,
+    "halted": true,
+    "days": 537,
+    "coins": 176,
+    "ret_yr_nohalt": -99.9073,
+    "dd_nohalt": 99.9983
+   },
+   "qualifies": null
+  }
+ ],
+ "pick": null,
+ "best": "X1-p3d",
+ "counted": false
+}

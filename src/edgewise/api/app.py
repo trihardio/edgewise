@@ -19,6 +19,7 @@ from collections.abc import Callable, Iterator
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import suppress
 from datetime import UTC, datetime, timedelta
+from functools import partial
 from pathlib import Path
 from typing import Annotated, Any, Literal
 from urllib.parse import urlparse
@@ -52,6 +53,7 @@ from edgewise.data.onchain import feed as onchain_feed
 from edgewise.forwardtest import bot as forward_bot
 from edgewise.forwardtest import brief as forward_brief
 from edgewise.forwardtest import broker as paper_broker
+from edgewise.forwardtest import hand as paper_hand
 from edgewise.forwardtest import setups as paper_setups
 from edgewise.portfolio import risk
 from edgewise.quant import arb as q_arb
@@ -859,6 +861,7 @@ class PaperOrderIn(BaseModel):
     stop: float
     target: float
     leverage: float | None = Field(None, ge=1, le=200)  # crypto, forex, commodities; None = the highest past the stop
+    at: float | None = Field(None, gt=0)  # market orders: the price on screen, filled at once; None = the last price
 
 
 class PaperSetupKey(BaseModel):
@@ -871,6 +874,10 @@ class PaperSetupKey(BaseModel):
 class PaperSetupsIn(BaseModel):
     items: list[PaperSetupKey] = Field(min_length=1, max_length=60)
     job_id: str | None = Field(None, pattern="^[0-9a-f]{12}$")  # the scan on screen
+
+
+class PaperAtIn(BaseModel):
+    at: float | None = Field(None, gt=0)  # the price on screen; None = the last price
 
 
 class PaperAmendIn(BaseModel):
@@ -889,51 +896,74 @@ def _paper(fn: Callable[[], Any]) -> Any:
 
 @app.get("/api/paper")
 def paper_account() -> JSONResponse:
-    """Sync fills against the bars since the last read, then the accounts, positions, orders and recent trades."""
+    """Sync fills against the bars since the last read, then the accounts, positions, orders and recent trades. The bots'
+    ledger, with the trades made by hand before D-205."""
     return JSONResponse(sanitize(paper_broker.snapshot()))
+
+
+@app.get("/api/paper/hand")
+def paper_hand_account() -> JSONResponse:
+    """The same for Rassam's own paper trades (forwardtest/hand.py)."""
+    return JSONResponse(sanitize(paper_broker.snapshot(path=paper_hand.STORE)))
 
 
 @app.post("/api/paper/orders")
 def paper_place(body: PaperOrderIn) -> JSONResponse:
+    """A market order fills at once ({ok, position, checks}); a limit or stop order waits ({ok, order, checks})."""
     _source(body.symbol)
-    return JSONResponse(sanitize(_paper(lambda: paper_broker.place(body.symbol, body.side, body.type, body.stop,
-                                                                   body.target, body.price, leverage=body.leverage))))
+    if body.type == "market":
+        return JSONResponse(sanitize(_paper(lambda: paper_hand.open_now(body.symbol, body.side, body.stop, body.target, paper_hand.STORE,
+                                                                        body.at, body.leverage))))
+    return JSONResponse(sanitize(_paper(lambda: paper_broker.place(body.symbol, body.side, body.type, body.stop, body.target,
+                                                                   body.price, leverage=body.leverage, path=paper_hand.STORE))))
 
 
 @app.post("/api/paper/setups")
 def paper_place_setups(body: PaperSetupsIn) -> JSONResponse:
-    """The Screener popup's Paper buttons: a market order for each setup, or a limit order at its limit plan, with the
-    plan's stop and target and the setup saved on the trade. The levels come from the scan on disk, never from the request."""
+    """The Screener popup's Paper buttons: a position at the last price for each setup, or a limit order at its limit plan,
+    with the plan's stop and target and the setup saved on the trade. The levels come from the scan on disk, never from
+    the request."""
     for it in body.items:
         _source(it.symbol)
     keys = [it.model_dump() for it in body.items]
     found = paper_setups.rows_for(keys, body.job_id, time.time())
-    placed = iter(_paper(lambda: paper_broker.place_setups([f for f in found if f])))
+    placed: dict[str, Any] = {}  # by order type: its results, in the order they were asked for
+    for order, fn in (("market", paper_hand.open_setups), ("limit", paper_broker.place_setups)):
+        rows = [f for k, f in zip(keys, found, strict=True) if f and k["order"] == order]
+        placed[order] = iter(_paper(partial(fn, rows, path=paper_hand.STORE)) if rows else [])
     gone = {"ok": False, "refused": [], "error": "It is no longer in the last two days' scans. Run the scan again."}
-    return JSONResponse(sanitize({"results": [next(placed) if f else {**k, **gone} for k, f in zip(keys, found, strict=True)]}))
+    return JSONResponse(sanitize({"results": [
+        next(placed[k["order"]]) if f else {**k, **gone} for k, f in zip(keys, found, strict=True)]}))
 
 
 @app.delete("/api/paper/orders/{order_id}")
 def paper_cancel(order_id: str) -> dict[str, bool]:
-    _paper(lambda: paper_broker.cancel(order_id))
+    _paper(lambda: paper_broker.cancel(order_id, path=paper_hand.ledger_of(order_id)))
     return {"ok": True}
 
 
 @app.post("/api/paper/positions/{position_id}/close")
-def paper_close(position_id: str) -> dict[str, bool]:
-    _paper(lambda: paper_broker.close(position_id))
+def paper_close(position_id: str, body: PaperAtIn) -> dict[str, bool]:
+    """Rassam's own position closes at once; a bot's at the next bar's open."""
+    if paper_hand.ledger_of(position_id) == paper_hand.STORE:
+        _paper(lambda: paper_hand.close(position_id, paper_hand.STORE, body.at))
+    else:
+        _paper(lambda: paper_broker.close(position_id))
     return {"ok": True}
 
 
 @app.post("/api/paper/positions/{position_id}/reverse")
-def paper_reverse(position_id: str) -> JSONResponse:
-    """Close the position and open the opposite one at the next bar's open. Answers like POST /api/paper/orders."""
+def paper_reverse(position_id: str, body: PaperAtIn) -> JSONResponse:
+    """Close the position and open the opposite one: at once for Rassam's own, at the next bar's open for a bot's.
+    Answers like POST /api/paper/orders."""
+    if paper_hand.ledger_of(position_id) == paper_hand.STORE:
+        return JSONResponse(sanitize(_paper(lambda: paper_hand.reverse(position_id, paper_hand.STORE, body.at))))
     return JSONResponse(sanitize(_paper(lambda: paper_broker.reverse(position_id))))
 
 
 @app.patch("/api/paper/positions/{position_id}")
 def paper_amend(position_id: str, body: PaperAmendIn) -> dict[str, bool]:
-    _paper(lambda: paper_broker.amend(position_id, body.stop, body.target))
+    _paper(lambda: paper_broker.amend(position_id, body.stop, body.target, path=paper_hand.ledger_of(position_id)))
     return {"ok": True}
 
 

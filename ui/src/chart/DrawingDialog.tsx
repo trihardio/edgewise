@@ -15,7 +15,7 @@ import {
 import {
   closeEditor, draw, findDrawing, POSITION, posStyle, setPosStyle, setStyle, styleKey, styleOf, updateDrawing, type Anchor, type Drawing, type EditTab,
 } from './drawings'
-import { logicalOfTime, roundTo, timeOfLogical } from './geometry'
+import { freePrice, logicalOfTime, roundTo, timeOfLogical } from './geometry'
 import { pickImage } from './input'
 import { chartBars } from './primitive'
 import { SHAPE_LABEL } from './shapes'
@@ -455,18 +455,17 @@ function FibStyle({ k, st, set }: { k: StyleKey; st: Style; set: (p: Partial<Sty
 function CoordsTab({ d }: { d: Drawing }) {
   const sym = getState().symbol, c = chartBars.candles()
   const anchors: Anchor[] = d.kind === 'trend' ? [d.a, d.b] : d.kind === 'shape' ? d.pts : []
-  const round = (v: number) => roundTo(v, priceDecimals(sym, v))
   const barOf = (t: number) => (c.length ? Math.round(logicalOfTime(c, t) - (c.length - 1)) : 0)
   const move = (i: number, a: Anchor) => {
     if (d.kind === 'trend') updateDrawing(sym, d.id, i === 0 ? { a } : { b: a })
     else if (d.kind === 'shape') updateDrawing(sym, d.id, { pts: d.pts.map((p, j) => (j === i ? a : p)) })
   }
-  if (d.kind === 'hline') return <Row label="Price"><NumField label="Price" value={d.p} onCommit={(v) => updateDrawing(sym, d.id, { p: round(v) })} /></Row>
+  if (d.kind === 'hline') return <Row label="Price"><NumField label="Price" value={d.p} onCommit={(v) => updateDrawing(sym, d.id, { p: freePrice(v) })} /></Row>
   return (
     <>
       {anchors.map((a, i) => (
         <Row key={i} label={`#${i + 1} (price, bar)`}>
-          <NumField label={`Point ${i + 1} price`} value={a.p} onCommit={(v) => move(i, { ...a, p: round(v) })} />
+          <NumField label={`Point ${i + 1} price`} value={a.p} onCommit={(v) => move(i, { ...a, p: freePrice(v) })} />
           <NumField label={`Point ${i + 1} bar index`} step={1} value={barOf(a.t)} className="dw-bar-idx"
             onCommit={(v) => { if (c.length) move(i, { ...a, t: timeOfLogical(c, c.length - 1 + Math.round(v)) }) }} />
         </Row>

@@ -1,0 +1,11 @@
+PRIMARY taker+funding 1x       sr 1.67 yr  29.2% dd 11.3% months+ 66%  2024:+33.9 2025:+33.4 2026:+18.0
+PRIMARY taker+funding 2x       sr 1.31 yr  22.9% dd 12.5% months+ 63%  2024:+27.9 2025:+27.0 2026:+12.0
+S1 taker only 1x               sr 1.79 yr  29.8% dd  9.1% months+ 69%  2024:+24.3 2025:+34.8 2026:+27.8
+S1 taker only 2x               sr 1.41 yr  23.5% dd 10.5% months+ 66%  2024:+18.2 2025:+28.4 2026:+21.8
+S2 four facts, top 40 1x       sr 1.07 yr  28.9% dd 21.9% months+ 60%  2024:+45.3 2025:+33.8 2026:+5.3
+S2 four facts, top 40 2x       sr 0.84 yr  22.8% dd 24.6% months+ 57%  2024:+39.4 2025:+27.8 2026:-0.8
+primary, no best 10 days       sr 1.04 yr  16.8% dd 12.3% months+ 63%  2024:+14.1 2025:+16.5 2026:+18.0
+primary, long leg              sr 0.12 yr   3.6% dd 33.9% months+ 49%  2024:+32.2 2025:-14.8 2026:-6.9
+primary, short leg             sr 0.65 yr  25.6% dd 34.5% months+ 60%  2024:+1.7 2025:+48.2 2026:+24.9
+quarters: -0.0 +3.9 +2.5 +27.4 +21.2 +8.1 -4.3 +8.4 +8.5 +3.4 -1.7 +7.8
+primary, price only            sr 1.02 yr  18.0% dd 13.1% months+ 54%  2024:+26.8 2025:+22.8 2026:+2.9

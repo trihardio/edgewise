@@ -89,6 +89,12 @@ Run `make map` after every change. It validates references and regenerates:
   Click a node for its prompt, model and tools; "Edit in VS Code" opens the file.
 - **Agent Map** (`vault/00-System/Agent Map.md`): Mermaid version that renders inside Obsidian.
 
+## Project memory
+`make memory` indexes every note, backtest, research file and past Claude chat on this Mac, and writes
+`vault/00-System/Start Here.md`, the short page a new Claude chat reads first. Then
+`PYTHONPATH=src .venv/bin/python -m edgewise recall "words"` finds anything in it, with no AI. The index holds chat text, so it stays in
+`data/cache/` and is never committed.
+
 ## Bots
 `research` · `news` · `insider` · `screener` · `backtest` · `trade-planner` · `portfolio` · `strategy-lab` · `world` ·
 `average-down` · `pump-review` · `lemma` (Theo, the chat button: `agents/lemma/`, D-202).
@@ -101,13 +107,15 @@ as Claude Code subagents in VS Code after `make sync-claude`.
 
 ## Forward testing (paper only)
 `src/edgewise/forwardtest/` holds the paper broker and two forward bots, crypto and IDX. While **Play** is on in the
-Screener, they trade its setups on paper.
+Screener, they trade its setups on paper, from strategies marked `forward-testing` or `live` and deliberate paper tests
+only (D-211).
 - Strategies that have not passed their gates but earned a trial run as **paper-route tests** (D-188): every signal at
   0.25% risk, stopped at −5R or after 30 trades below 0R. Promotion is flagged, never automatic.
-- Two such tests run as their own modules: the V36 BTC/ETH option condor (`options.py`, D-190) and LIT NQ
+- The Crypto Flow Book, which passed its unseen years, runs from `flow_book.py` with its own account (D-208).
+- Two paper-route tests run as their own modules: the V36 BTC/ETH option condor (`options.py`, D-190) and LIT NQ
   (`lit_nq.py`, D-198). LIT NQ is judged each evening from LSE Data 1m bars.
-- Results: the bots' trades are in the forward-test brief. V36 and LIT NQ are shown only by `GET /api/forward-bot`
-  (`options` and `lit_nq`).
+- Results: the bots' trades are in the forward-test brief. V36, LIT NQ and the Flow Book are shown only by
+  `GET /api/forward-bot` (`options`, `lit_nq` and `flow_book`).
 
 ## Safety
 Live execution is disabled by design. Exchange and broker keys should be **read-only**. Outputs are

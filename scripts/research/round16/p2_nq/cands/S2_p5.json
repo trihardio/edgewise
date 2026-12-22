@@ -1,0 +1,4 @@
+{
+ "S2-p5a": {"delta": {"body_min": 0.35}},
+ "S2-p5b": {"delta": {"be_at_r": 1.0}}
+}

@@ -1,0 +1,37 @@
+153 coins, 40 a bar; round trip: majors 0.14%, alts 0.30%
+A. hold | median move BTC / typical alt | win rate a 1:1 trade needs, BTC / alt
+  15m  0.13% / 0.28% | 82% / 84%
+  30m  0.18% / 0.39% | 73% / 74%
+  1h   0.25% / 0.54% | 66% / 67%
+  2h   0.35% / 0.76% | 61% / 62%
+B. best factors: gross % a pair (long top fifth, short bottom fifth), t, odd / even quarters; pair cost 0.60% in full
+  15m  last 15m move   -0.024% t -20.0 odd -0.025 even -0.022
+  15m  lag behind BTC  +0.023% t +19.9 odd +0.025 even +0.022
+  15m  last 1h move    -0.023% t -18.7 odd -0.026 even -0.021
+  30m  lag behind BTC  +0.042% t +17.9 odd +0.044 even +0.040
+  30m  last 15m move   -0.042% t -17.9 odd -0.044 even -0.040
+  30m  last 1h move    -0.033% t -13.1 odd -0.038 even -0.027
+  1h   last 1h move    -0.059% t -11.0 odd -0.063 even -0.054
+  1h   lag behind BTC  +0.057% t +11.1 odd +0.064 even +0.050
+  1h   last 15m move   -0.057% t -11.1 odd -0.064 even -0.050
+  2h   last 1h move    -0.056% t  -5.7 odd -0.059 even -0.053
+  2h   last 15m move   -0.044% t  -4.8 odd -0.053 even -0.035
+  2h   lag behind BTC  +0.043% t  +4.8 odd +0.053 even +0.034
+C. after a 3+ sigma 15m bar, trade AGAINST it (minus = the move goes on); net of each coin's cost
+  15m  up spike, short   n 32016 gross -0.102% t -0.5 | net against -0.513% with -0.309% win 38%
+  15m  down spike, long  n 31756 gross +0.111% t +6.6 | net against -0.296% with -0.518% win 41%
+  15m  up, volume 5x     n 15088 gross -0.059% t +2.7 | net against -0.497% with -0.379% win 39%
+  15m  down, volume 5x   n 15437 gross +0.103% t +5.5 | net against -0.321% with -0.526% win 40%
+  30m  up spike, short   n 32016 gross -0.110% t +2.0 | net against -0.521% with -0.301% win 41%
+  30m  down spike, long  n 31756 gross +0.196% t +6.8 | net against -0.211% with -0.603% win 44%
+  30m  up, volume 5x     n 15088 gross -0.075% t +4.8 | net against -0.513% with -0.363% win 40%
+  30m  down, volume 5x   n 15437 gross +0.207% t +5.6 | net against -0.216% with -0.630% win 44%
+  1h   up spike, short   n 32014 gross -0.137% t +2.3 | net against -0.548% with -0.275% win 42%
+  1h   down spike, long  n 31744 gross +0.401% t +8.3 | net against -0.005% with -0.808% win 47%
+  1h   up, volume 5x     n 15087 gross -0.065% t +5.5 | net against -0.503% with -0.373% win 43%
+  1h   down, volume 5x   n 15425 gross +0.373% t +6.6 | net against -0.051% with -0.796% win 46%
+  2h   up spike, short   n 32014 gross -0.143% t +2.7 | net against -0.554% with -0.268% win 44%
+  2h   down spike, long  n 31737 gross +0.454% t +9.3 | net against +0.047% with -0.861% win 48%
+  2h   up, volume 5x     n 15087 gross -0.069% t +6.2 | net against -0.507% with -0.369% win 44%
+  2h   down, volume 5x   n 15420 gross +0.437% t +7.5 | net against +0.014% with -0.860% win 48%
+OMP_NUM_THREADS=2 ../../../.venv/bin/python -W ignore fast/map15.py  14.85s user 3.99s system 51% cpu 36.372 total

@@ -6,8 +6,9 @@ import type {
   IChartApi, IPrimitivePaneRenderer, IPrimitivePaneView, ISeriesApi, ISeriesPrimitive, SeriesAttachedParameter, SeriesType, Time,
 } from 'lightweight-charts'
 import type { Candle, PaperPosition, PaperTrade } from '../api'
+import { fmtNum, fmtQty, fmtR, fmtSigned } from '../lib/format.ts'
 import { barAt, logicalOfTime, roundTo, xOfLogical } from './geometry.ts'
-import { paintPosition, type PosBox } from './posbox.ts'
+import { paintPosition, paintStats, type PosBox, type PosStats } from './posbox.ts'
 
 export const PAPER_RED = '#f23645', PAPER_GREEN = '#089981', PAPER_BLUE = '#2962ff'
 export type Level = 'entry' | 'stop' | 'target'
@@ -18,10 +19,12 @@ export interface Rect { top: number; bottom: number }
 export const pnlAt = (p: Pick<PaperPosition, 'side' | 'qty' | 'entry' | 'entry_fee' | 'booked'>, price: number) =>
   (p.side === 'long' ? 1 : -1) * p.qty * (price - p.entry) - p.entry_fee + (p.booked?.pnl ?? 0)
 
+export const idxTick = (price: number) => (price < 200 ? 1 : price < 500 ? 2 : price < 2000 ? 5 : price < 5000 ? 10 : 25)
+
 /** A dragged price as the broker takes it: on the IDX tick (the bands of screener/hunt.py `idx_tick`), else as the axis shows it. */
 export function snapPrice(price: number, idx: boolean, dec: number): number {
   if (!idx) return roundTo(price, dec)
-  const tick = price < 200 ? 1 : price < 500 ? 2 : price < 2000 ? 5 : price < 5000 ? 10 : 25
+  const tick = idxTick(price)
   return Math.round(price / tick) * tick
 }
 
@@ -49,6 +52,25 @@ export function tradeBox(p: AnyTrade, c: Candle[]) {
   }
 }
 
+/** What a trade's box says under the pointer, as the hand-drawn long/short box does: each level's distance and money, the
+ * profit, the size and the reward for the risk. Money is after the entry fee, and for a closed trade what it made. */
+export function tradeStats(p: AnyTrade, b: NonNullable<ReturnType<typeof tradeBox>>, dec: number): PosStats {
+  const idx = p.market === 'idx', closed = 'closed' in p
+  const cash = (v: number) => `${fmtSigned(v, idx ? 0 : 2)}${p.currency ? ` ${p.currency}` : ''}`
+  const whole = { side: p.side, qty: p.qty0 ?? p.qty, entry: p.entry, entry_fee: p.entry_fee }
+  const level = (name: string, v: number) => {
+    const dist = Math.abs(v - p.entry)
+    return `${name}: ${fmtNum(dist, dec)} (${fmtNum((dist / p.entry) * 100, 3)}%) ${fmtNum(Math.round(dist * 10 ** dec), 0)}, Amount: ${cash(pnlAt(whole, v))}`
+  }
+  const pnl = closed ? p.pnl : pnlAt(p, b.exit), risk = Math.abs(p.entry - b.stop)
+  return {
+    long: p.side === 'long',
+    tText: b.target === null ? null : level('Target', b.target), sText: level('Stop', b.stop),
+    pnl: [`${closed ? 'Closed' : 'Open'} PnL: ${cash(pnl)} (${fmtR(p.risk ? pnl / p.risk : null, 2)}), Qty: ${fmtQty(whole.qty)}`,
+      `Risk/reward ratio: ${b.target === null || !risk ? '—' : fmtNum(Math.abs(b.target - p.entry) / risk, 2)}`],
+  }
+}
+
 const TAG = 20 // an axis tag's height, as the last-price tag's price line
 /** Top of an axis tag centred on `y`, moved up or down past the tags already there. */
 export function tagTop(y: number, up: boolean, taken: Rect[]): number {
@@ -70,7 +92,10 @@ export class PaperLayer implements ISeriesPrimitive<Time> {
   private levels: Levels | null = null
   private trades: AnyTrade[] = []
   private wasNear = false
+  private boxes: { id: string; box: PosBox; stats: PosStats; open: boolean; top: number; bottom: number }[] = [] // as last painted
+  private hot: string | null = null // the box under the pointer
   private readonly pane: IPrimitivePaneView
+  private readonly info: IPrimitivePaneView
   private readonly axis: IPrimitivePaneView
 
   private readonly candles: () => Candle[]
@@ -78,18 +103,21 @@ export class PaperLayer implements ISeriesPrimitive<Time> {
   private readonly text: (price: number) => string
   private readonly font: string
   private readonly boxStyle: (side: 'long' | 'short') => PosBox['st']
+  private readonly dec: () => number
 
   constructor(candles: () => Candle[], lastTag: () => Rect | null, text: (price: number) => string, font: string,
-    boxStyle: (side: 'long' | 'short') => PosBox['st']) {
+    boxStyle: (side: 'long' | 'short') => PosBox['st'], dec: () => number) {
+    this.dec = dec
     this.candles = candles; this.lastTag = lastTag; this.text = text; this.font = font; this.boxStyle = boxStyle
     this.pane = { zOrder: () => 'normal', renderer: () => ({ draw: (t) => this.paint(t) } satisfies IPrimitivePaneRenderer) }
+    this.info = { zOrder: () => 'top', renderer: () => ({ draw: (t) => this.paintInfo(t) } satisfies IPrimitivePaneRenderer) }
     this.axis = { zOrder: () => 'top', renderer: () => ({ draw: (t) => this.paintAxis(t) } satisfies IPrimitivePaneRenderer) }
   }
 
   attached(p: SeriesAttachedParameter<Time>) { this.chart = p.chart as IChartApi; this.series = p.series; this.request = p.requestUpdate }
   detached() { this.chart = null; this.series = null; this.request = null }
   updateAllViews() {}
-  paneViews() { return [this.pane] }
+  paneViews() { return [this.pane, this.info] }
   priceAxisPaneViews() { return [this.axis] }
 
   set(pos: PaperPosition | null, levels: Levels | null) { this.pos = pos; this.levels = levels; this.request?.() }
@@ -98,8 +126,12 @@ export class PaperLayer implements ISeriesPrimitive<Time> {
   priceAt(y: number): number | null { return this.series?.coordinateToPrice(y) ?? null }
   private yOf(price: number | null): number | null { return price === null ? null : this.series?.priceToCoordinate(price) ?? null }
 
-  /** The crosshair's y in the price pane, or null when it is elsewhere: tells the buttons when it is on the line. */
-  hover(y: number | null) {
+  /** The crosshair in the price pane, or null when it is elsewhere: tells the buttons when it is on the line, and shows
+   * the numbers of the trade box under it. */
+  hover(at: { x: number; y: number } | null) {
+    const y = at?.y ?? null
+    const hot = (at && [...this.boxes].reverse().find((b) => at.x >= b.box.x0 - 3 && at.x <= b.box.x1 + 3 && at.y >= b.top && at.y <= b.bottom)?.id) ?? null
+    if (hot !== this.hot) { this.hot = hot; this.request?.() }
     const line = this.levels && this.yOf(this.levels.entry)
     const near = y !== null && line !== null && Math.abs(y - line) <= 6
     if (near !== this.wasNear) { this.wasNear = near; this.onNear?.(near) }
@@ -133,16 +165,20 @@ export class PaperLayer implements ISeriesPrimitive<Time> {
   private paintTrades(ctx: CanvasRenderingContext2D, chart: IChartApi) {
     const c = this.candles(), ts = chart.timeScale()
     ctx.save()
+    this.boxes = []
     for (const p of this.trades) {
       const b = tradeBox(p, c)
       if (!b) continue
       const x0 = xOfLogical(ts, b.l0), x1 = xOfLogical(ts, b.l1), xb = xOfLogical(ts, b.end)
       const yE = this.yOf(p.entry), yb = this.yOf(b.exit)
       if (x0 === null || x1 === null || yE === null) continue
-      paintPosition(ctx, {
+      const box: PosBox = {
         x0, x1, yE, yS: this.yOf(b.stop), yT: this.yOf(b.target), up: b.up, st: this.boxStyle(p.side),
         path: xb === null || yb === null ? null : { xa: x0, xb, yb },
-      })
+      }
+      paintPosition(ctx, box)
+      const ys = [yE, box.yS ?? yE, box.yT ?? yE]
+      this.boxes.push({ id: p.id, box, stats: tradeStats(p, b, this.dec()), open: !('closed' in p), top: Math.min(...ys), bottom: Math.max(...ys) })
     }
     // each arrow points at the bar that holds the fill: blue from below for a buy, red from above for a sell. Fills of
     // one side in the same bar share an arrow.
@@ -162,6 +198,18 @@ export class PaperLayer implements ISeriesPrimitive<Time> {
       ctx.stroke()
     }
     ctx.restore()
+  }
+
+  /** Over everything, so an indicator's label never covers the numbers. */
+  private paintInfo(target: Parameters<IPrimitivePaneRenderer['draw']>[0]) {
+    const b = this.boxes.find((x) => x.id === this.hot)
+    if (!b) return
+    target.useMediaCoordinateSpace(({ context: ctx, mediaSize: { width: W, height: H } }) => {
+      ctx.save()
+      ctx.font = `12px ${this.font}`
+      paintStats(ctx, b.box, b.stats, W, H, b.open ? 18 : 8) // an open trade has its SL and TP labels on the lines themselves
+      ctx.restore()
+    })
   }
 
   private paintAxis(target: Parameters<IPrimitivePaneRenderer['draw']>[0]) {

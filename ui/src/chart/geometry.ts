@@ -139,6 +139,13 @@ export function dragBox(c: Opens, market: Market, box: Box, part: 'right' | 'ent
 
 export const roundTo = (v: number, dec: number) => Math.round(v * 10 ** dec) / 10 ** dec
 
+/** A drawing's price: the pointer's own, cut only to 10 digits. Rounding it to the shown decimals made a line jump between
+ * levels on cheap coins and stocks (0.01 on a $1.05 coin is 1% of its price; Rassam, 2026-12-20). */
+export const freePrice = (v: number) => Number(v.toPrecision(10))
+/** Decimals for a typed or dragged plan price: steps of about 0.01% of the price, never coarser than `shown`. */
+export const planDecimals = (price: number, shown: number) =>
+  (price > 0 ? Math.min(12, Math.max(shown, Math.ceil(4 - Math.log10(price)))) : shown)
+
 /** Average true range over the last 14 bars; null with fewer than 15 bars. */
 export function atr14(c: Candle[]): number | null {
   if (c.length < 15) return null

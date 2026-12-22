@@ -1,0 +1,6 @@
+{
+ "S1-p3a": {"delta": {"add_at_r": 1.0}},
+ "S1-p3b": {"delta": {"add_at_r": 2.0}},
+ "S1-p3c": {"delta": {"entry_buf": 0.1}},
+ "S1-p3d": {"delta": {"skip_first_against_gap": true}}
+}

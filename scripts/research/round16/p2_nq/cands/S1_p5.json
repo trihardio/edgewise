@@ -1,0 +1,6 @@
+{
+ "S1-p5a": {"delta": {"skip_checks": [150, 180]}},
+ "S1-p5b": {"delta": {"gap_lo": 1.0, "gap_w": 0.5}},
+ "S1-p5c": {"delta": {"w_tod": true, "vt": true}},
+ "S1-p5d": {"delta": {"w_pday_with": 0.5}}
+}

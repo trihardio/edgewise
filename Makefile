@@ -4,7 +4,7 @@ BASEPY ?= $(shell python3 -c 'import sys; sys.exit(sys.version_info < (3, 11))' 
 PY := $(shell [ -x .venv/bin/python ] && echo .venv/bin/python || echo python3)
 EW := PYTHONPATH=src $(PY) -m edgewise
 
-.PHONY: help security improve brief crypto-brief onchain-labels brief-backtest basepy setup api api-reload api-service api-service-off stacksui-setup ui ui-build desktop-setup desktop desktop-app run-all doctor dev map canvas check test lint sync-claude \
+.PHONY: help memory security improve brief crypto-brief onchain-labels brief-backtest basepy setup api api-reload api-service api-service-off stacksui-setup ui ui-build desktop-setup desktop desktop-app run-all doctor dev map canvas check test lint sync-claude \
         strategy validate backtest backtest-plot demo agent
 
 help:            ## list commands
@@ -102,6 +102,9 @@ concepts:        ## real-market examples for the Strategy panel's concept cards 
 check:           ## validate only (non-zero exit on errors)
 	$(PY) scripts/agent_map.py --check
 	$(EW) concepts --check
+
+memory:          ## no AI: refresh the search index and the start page a new Claude chat reads (part of "saveall")
+	$(EW) recall --start
 
 sync-claude:     ## export bots' subagents to .claude/agents/edgewise (use them in Claude Code)
 	$(EW) sync-claude

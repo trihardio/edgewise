@@ -47,6 +47,7 @@ def small_model() -> dict:
 @pytest.fixture
 def store(tmp_path, monkeypatch):
     monkeypatch.setattr(ch, "LOG", tmp_path / "crypto-forecasts.csv")
+    monkeypatch.setattr(ch, "_now", lambda: END.timestamp() + 60)
     return tmp_path
 
 
@@ -166,3 +167,16 @@ def test_the_record_keeps_the_first_forecast_and_scores_only_finished_hours(stor
     got = ch._log(END + 2 * ch.H, {}, known(END + 2 * ch.H))["btc"]
     assert got["n"] == 2 and got["hit_pct"] == 50.0  # the second said down
     assert pd.read_csv(ch.LOG)["y"].iloc[1] == pytest.approx(0.02)  # two hours
+
+
+def test_a_forecast_made_after_its_hour_closed_is_logged_but_not_scored(store, monkeypatch):
+    ret = {"btc": pd.Series(0.01, pd.date_range(END, END + 4 * ch.H, freq="h"))}
+    side = {"btc": {"hours": [{"h": 1, "p_up": 0.6, "close": [-0.5, 1.5]}]}}
+    ch._log(END, side, ret)
+    monkeypatch.setattr(ch, "_now", lambda: (END + 2 * ch.H).timestamp())  # the second is an hour late
+    got = ch._log(END + ch.H, side, ret)
+    log = pd.read_csv(ch.LOG)
+    assert len(log) == 2 and log["made_at"].notna().all()
+    assert ch._log(END + 2 * ch.H, {}, ret)["btc"]["n"] == 1 and got["btc"]["n"] == 1
+    old = log.drop(columns="made_at").assign(y=0.01)
+    assert ch.score_log(old)["btc"]["n"] == 2  # rows from before the stamp was kept still count

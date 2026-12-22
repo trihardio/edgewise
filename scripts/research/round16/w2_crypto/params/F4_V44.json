@@ -1,0 +1,15 @@
+{
+ "family": "F4",
+ "version": "V44",
+ "w": [
+  0.062,
+  0.196,
+  0.407,
+  0.261,
+  -0.087,
+  -0.053,
+  -0.344
+ ],
+ "slip": 0.0002,
+ "note": "w = BTCUSDT design fit (f4_round1.log); per-coin fits were ETH/SOL-specific"
+}

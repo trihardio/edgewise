@@ -45,7 +45,7 @@ Written 2026-11-23. Implemented in `ui/src/lib/keymap.tsx`; the in-app sheet (�
 | Open or close the Screener popup (Lemma's own, works on every screen) | ⌘ J | v1 | Lemma |
 | Change symbol | start typing a symbol name | v1 | 1 |
 | Change interval | type a digit, or `,` | v1 | 1 |
-| Undo / Redo | ⌘ Z / ⌘ Y (also accept ⇧ ⌘ Z, the Mac default) | v1 | 1 |
+| Undo / Redo: drawing changes and symbol changes | ⌘ Z / ⇧ ⌘ Z (⌃ works too) | v1 | 1 |
 | Move 1 bar left / right | ← / → | v1 | 1 |
 | Move further left / right | ⌘ ← / ⌘ → | v1 | 1 |
 | Zoom in / out | ⌘ ↑ / ⌘ ↓ | v1 | 1 |

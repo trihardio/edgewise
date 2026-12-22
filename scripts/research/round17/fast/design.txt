@@ -1,0 +1,8 @@
+design: 5421 trades on 598 days, 147 coins
+gross +0.37%  net 1x +0.08%  net 2x -0.21%  median +0.13%  win 53% (needs 52%)  PF 1.06
+day-clustered 5th pct -0.34%  without best 10 days -0.39%  one bar late +0.03%  worst dip in a trade, median -1.6%
+random entries, same coins: gross mean +0.01%, 95th pct +0.05%
+by year: 2021: +0.21% (n1326)  2022: -0.10% (n1986)  2023: +0.17% (n2109)
+account, 1x cost: -2.2% a year, drawdown 54.0%, Sharpe 0.10
+account, 2x cost: -21.2% a year, drawdown 71.7%, Sharpe -0.62
+account, 1x + 0.5% crash slippage a trade: -32.8% a year, drawdown 81.2%, Sharpe -1.14

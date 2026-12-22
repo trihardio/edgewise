@@ -1,0 +1,8 @@
+{
+ "S1-p1a": {"delta": {"w_short": 0.5}},
+ "S1-p1b": {"delta": {"gap_lo": 1.0, "gap_w": 0.5}},
+ "S1-p1c": {"delta": {"be_after": 1.0}},
+ "S1-p1d": {"delta": {"hard_stop": 2.0}},
+ "S1-p1e": {"delta": {"w_inst": {"ES": 0.5}}, "flag": "seen on validation by W1"},
+ "S1-p1f": {"delta": {"w_regime": {"mixed": 0.5}}}
+}

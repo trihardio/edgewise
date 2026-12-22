@@ -1,0 +1,66 @@
+{
+ "coins": 682,
+ "rows_15m_panel": 64600514,
+ "rows_1h_panel": 16150335,
+ "panel_gb": {
+  "1h": 0.80195208,
+  "15m": 2.77656467,
+  "funding": 0.03693688
+ },
+ "5m": {
+  "archive_files": 22517,
+  "requests_incl_checksum": 45034,
+  "zip_gb": 6.74734372,
+  "coins_with_different_months_than_15m": 0,
+  "rows": 193801542,
+  "calibration": {
+   "files": 80,
+   "of": 80,
+   "states": {
+    "ok": 80
+   },
+   "download_s": 6.5413429737091064,
+   "files_per_s": 12.229904519841739,
+   "zip_mb_per_s": 3.6910023059545645,
+   "zip_bytes": 24144112,
+   "rows": 702432,
+   "parse_rows_per_s": 239285.70246612112,
+   "parquet_bytes_per_row": 41.51947927062542,
+   "write_rows_per_s": 2700810.094558161,
+   "rows_per_zip_byte": 0.029093304404817208
+  },
+  "download_hours_by_files": 0.5114285407604442,
+  "download_hours_by_bytes": 0.50779219005655,
+  "parse_cpu_hours_1_worker": 0.22497692554066673,
+  "parquet_gb": 8.046539105684241,
+  "largest_coin_rows": 727488
+ },
+ "1m": {
+  "archive_files": 22517,
+  "requests_incl_checksum": 45034,
+  "zip_gb": 30.054600831,
+  "coins_with_different_months_than_15m": 0,
+  "rows": 969007710,
+  "calibration": {
+   "files": 80,
+   "of": 80,
+   "states": {
+    "ok": 80
+   },
+   "download_s": 9.12077784538269,
+   "files_per_s": 8.771181729911255,
+   "zip_mb_per_s": 11.490182830519627,
+   "zip_bytes": 104799405,
+   "rows": 3422153,
+   "parse_rows_per_s": 206309.3340869595,
+   "parquet_bytes_per_row": 33.976826268860336,
+   "write_rows_per_s": 4183830.9514534767,
+   "rows_per_zip_byte": 0.03265431707365132
+  },
+  "download_hours_by_files": 0.7130991484183404,
+  "download_hours_by_bytes": 0.7265767963812099,
+  "parse_cpu_hours_1_worker": 1.3046855563979403,
+  "parquet_gb": 32.9238066158562,
+  "largest_coin_rows": 3637440
+ }
+}

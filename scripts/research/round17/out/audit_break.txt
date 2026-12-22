@@ -1,0 +1,11 @@
+ensemble, 1x cost                  sr 1.88 yr  32.7% dd 14.0% months+ 68%  2020:+27 2021:+59 2022:+14 2023:+8
+2x cost                            sr 1.54 yr  26.8% dd 17.9% months+ 60%  2020:+25 2021:+53 2022:+8 2023:+2
+3x cost                            sr 1.20 yr  20.9% dd 21.8% months+ 57%  2020:+23 2021:+47 2022:+2 2023:-3
+one more day late                  sr 1.62 yr  28.2% dd 15.7% months+ 68%  2020:+25 2021:+49 2022:+11 2023:+9
+three more days late               sr 1.30 yr  22.9% dd 17.2% months+ 60%  2020:+23 2021:+34 2022:+9 2023:+11
+long leg only                      sr 0.91 yr  37.6% dd 57.7% months+ 48%  2020:+24 2021:+119 2022:-63 2023:+45
+short leg only                     sr-0.11 yr  -4.9% dd 66.5% months+ 55%  2020:+3 2021:-59 2022:+77 2023:-37
+price only, no funding             sr 1.18 yr  20.6% dd 21.8% months+ 57%  2020:+21 2021:+46 2022:+4 2023:-2
+without best 10 days               sr 1.31 yr  21.2% dd 16.7% months+ 65%  2020:+16 2021:+35 2022:+11 2023:+8
+total 129%, best 5 coins: TRXUSDT +14, BNBUSDT +13, SOLUSDT +12, THETAUSDT +11, CRVUSDT +8
+without best 5 coins               sr 0.84 yr  15.7% dd 21.3% months+ 65%  2020:+17 2021:+24 2022:+16 2023:-6

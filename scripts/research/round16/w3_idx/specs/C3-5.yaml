@@ -1,0 +1,30 @@
+name: R16 W3 C3-5
+status: research
+kind: swing
+market: idx
+symbols:
+- IDX:BBRI
+timeframe: 1d
+start: '2000-01-01'
+end: null
+indicators: {}
+long:
+  rules:
+  - close > 0
+  confluences:
+    min_score: 0
+    items: []
+short: null
+exit:
+  stop:
+    type: expr
+    value: close - low
+  target:
+    type: none
+  time_stop_bars: 60
+  exit_when: close < sma(close, 10)
+risk:
+  initial_equity: 100000000
+  risk_per_trade_pct: 1.0
+  max_position_pct: 20
+costs: market

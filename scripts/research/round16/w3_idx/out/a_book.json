@@ -1,0 +1,258 @@
+{
+ "1d|design|1x|fired+NM (live)": {
+  "ret": -99.9,
+  "ret_p5": -100.0,
+  "ret_p95": -99.7,
+  "dd": -99.9,
+  "taken": 7547,
+  "trades": 50265
+ },
+ "1d|design|1x|fired only": {
+  "ret": 365.3,
+  "ret_p5": 285.7,
+  "ret_p95": 424.0,
+  "dd": -24.7,
+  "taken": 390,
+  "trades": 619
+ },
+ "1d|design|1x|fired+NM >=1bn": {
+  "ret": -62.2,
+  "ret_p5": -70.6,
+  "ret_p95": -54.3,
+  "dd": -69.4,
+  "taken": 5765,
+  "trades": 14231
+ },
+ "1d|design|1x|fired >=5bn": {
+  "ret": 11.4,
+  "ret_p5": 11.1,
+  "ret_p95": 11.4,
+  "dd": -13.4,
+  "taken": 108,
+  "trades": 117
+ },
+ "1d|validation|1x|fired+NM (live)": {
+  "ret": -75.6,
+  "ret_p5": -86.1,
+  "ret_p95": -56.8,
+  "dd": -77.9,
+  "taken": 4673,
+  "trades": 59023
+ },
+ "1d|validation|1x|fired only": {
+  "ret": 8.3,
+  "ret_p5": -3.4,
+  "ret_p95": 59.4,
+  "dd": -29.2,
+  "taken": 340,
+  "trades": 862
+ },
+ "1d|validation|1x|fired+NM >=1bn": {
+  "ret": -69.8,
+  "ret_p5": -75.4,
+  "ret_p95": -47.3,
+  "dd": -69.8,
+  "taken": 4254,
+  "trades": 22973
+ },
+ "1d|validation|1x|fired >=5bn": {
+  "ret": 50.3,
+  "ret_p5": 37.3,
+  "ret_p95": 55.8,
+  "dd": -19.4,
+  "taken": 174,
+  "trades": 268
+ },
+ "1d|design|2x|fired+NM (live)": {
+  "ret": -100.0,
+  "ret_p5": -100.0,
+  "ret_p95": -100.0,
+  "dd": -100.0,
+  "taken": 7377,
+  "trades": 54328
+ },
+ "1d|design|2x|fired only": {
+  "ret": -77.4,
+  "ret_p5": -80.5,
+  "ret_p95": -70.5,
+  "dd": -89.5,
+  "taken": 469,
+  "trades": 720
+ },
+ "1d|design|2x|fired+NM >=1bn": {
+  "ret": -97.6,
+  "ret_p5": -97.9,
+  "ret_p95": -97.2,
+  "dd": -97.6,
+  "taken": 4560,
+  "trades": 14493
+ },
+ "1d|design|2x|fired >=5bn": {
+  "ret": -8.2,
+  "ret_p5": -8.5,
+  "ret_p95": -8.2,
+  "dd": -22.9,
+  "taken": 112,
+  "trades": 121
+ },
+ "1d|validation|2x|fired+NM (live)": {
+  "ret": -97.8,
+  "ret_p5": -98.5,
+  "ret_p95": -97.0,
+  "dd": -97.8,
+  "taken": 4716,
+  "trades": 60400
+ },
+ "1d|validation|2x|fired only": {
+  "ret": -39.1,
+  "ret_p5": -60.2,
+  "ret_p95": -26.9,
+  "dd": -57.9,
+  "taken": 352,
+  "trades": 917
+ },
+ "1d|validation|2x|fired+NM >=1bn": {
+  "ret": -92.9,
+  "ret_p5": -95.0,
+  "ret_p95": -88.5,
+  "dd": -92.9,
+  "taken": 4227,
+  "trades": 22956
+ },
+ "1d|validation|2x|fired >=5bn": {
+  "ret": 13.2,
+  "ret_p5": 3.6,
+  "ret_p95": 24.0,
+  "dd": -26.9,
+  "taken": 183,
+  "trades": 279
+ },
+ "1h|design|1x|fired+NM (live)": {
+  "ret": -58.1,
+  "ret_p5": -67.5,
+  "ret_p95": -38.4,
+  "dd": -60.8,
+  "taken": 2115,
+  "trades": 16619
+ },
+ "1h|design|1x|fired only": {
+  "ret": -44.5,
+  "ret_p5": -52.7,
+  "ret_p95": -25.5,
+  "dd": -47.9,
+  "taken": 428,
+  "trades": 1596
+ },
+ "1h|design|1x|fired+NM >=1bn": {
+  "ret": -32.4,
+  "ret_p5": -51.8,
+  "ret_p95": -18.0,
+  "dd": -43.0,
+  "taken": 1998,
+  "trades": 8859
+ },
+ "1h|design|1x|fired >=5bn": {
+  "ret": -45.9,
+  "ret_p5": -53.4,
+  "ret_p95": -39.1,
+  "dd": -48.7,
+  "taken": 277,
+  "trades": 643
+ },
+ "1h|validation|1x|fired+NM (live)": {
+  "ret": -83.9,
+  "ret_p5": -88.7,
+  "ret_p95": -79.6,
+  "dd": -84.1,
+  "taken": 1596,
+  "trades": 18009
+ },
+ "1h|validation|1x|fired only": {
+  "ret": -17.5,
+  "ret_p5": -35.4,
+  "ret_p95": 6.7,
+  "dd": -28.6,
+  "taken": 308,
+  "trades": 1513
+ },
+ "1h|validation|1x|fired+NM >=1bn": {
+  "ret": -63.6,
+  "ret_p5": -70.4,
+  "ret_p95": -50.5,
+  "dd": -63.6,
+  "taken": 1407,
+  "trades": 7657
+ },
+ "1h|validation|1x|fired >=5bn": {
+  "ret": 14.9,
+  "ret_p5": -7.8,
+  "ret_p95": 33.7,
+  "dd": -13.0,
+  "taken": 222,
+  "trades": 514
+ },
+ "1h|design|2x|fired+NM (live)": {
+  "ret": -90.8,
+  "ret_p5": -93.6,
+  "ret_p95": -86.4,
+  "dd": -91.0,
+  "taken": 2175,
+  "trades": 17071
+ },
+ "1h|design|2x|fired only": {
+  "ret": -73.3,
+  "ret_p5": -77.8,
+  "ret_p95": -68.3,
+  "dd": -74.9,
+  "taken": 446,
+  "trades": 1644
+ },
+ "1h|design|2x|fired+NM >=1bn": {
+  "ret": -84.2,
+  "ret_p5": -86.8,
+  "ret_p95": -78.0,
+  "dd": -84.3,
+  "taken": 2039,
+  "trades": 9040
+ },
+ "1h|design|2x|fired >=5bn": {
+  "ret": -66.0,
+  "ret_p5": -69.5,
+  "ret_p95": -61.8,
+  "dd": -67.1,
+  "taken": 289,
+  "trades": 659
+ },
+ "1h|validation|2x|fired+NM (live)": {
+  "ret": -99.5,
+  "ret_p5": -99.7,
+  "ret_p95": -99.3,
+  "dd": -99.5,
+  "taken": 1727,
+  "trades": 23263
+ },
+ "1h|validation|2x|fired only": {
+  "ret": -81.1,
+  "ret_p5": -88.2,
+  "ret_p95": -77.1,
+  "dd": -81.4,
+  "taken": 344,
+  "trades": 1808
+ },
+ "1h|validation|2x|fired+NM >=1bn": {
+  "ret": -88.3,
+  "ret_p5": -90.8,
+  "ret_p95": -85.3,
+  "dd": -88.3,
+  "taken": 1440,
+  "trades": 8087
+ },
+ "1h|validation|2x|fired >=5bn": {
+  "ret": -30.0,
+  "ret_p5": -41.0,
+  "ret_p95": -21.0,
+  "dd": -37.4,
+  "taken": 230,
+  "trades": 544
+ }
+}

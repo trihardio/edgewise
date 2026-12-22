@@ -161,6 +161,10 @@
 .pp-fails { list-style: none; padding: 2px var(--s4) 0 calc(var(--s4) + 26px); color: var(--text-1); font-size: var(--text-sm); }
 .pp-error, .ev-error { padding: 4px var(--s4); color: var(--down); line-height: 1.5; user-select: text; }
 .pp-actions { display: grid; gap: 6px; justify-items: start; padding: 10px var(--s4) 0; font-size: var(--text-sm); }
+.pp-now { display: flex; gap: 6px; justify-self: stretch; }
+.pp-now .btn { flex: 1; color: #fff; border-color: transparent; background: #2962ff; } /* the sides' colours on the chart (paperlayer.ts) */
+.pp-now .btn[data-side="short"] { background: #f23645; }
+.pp-now .btn:hover:not(:disabled) { filter: brightness(1.12); }
 /* the Paper broker panel (PaperPanel.tsx): one row per position, order or trade, a detail line under it */
 .pa-head { padding: 14px var(--s4) 4px; font-size: var(--text-sm); font-weight: 600; color: var(--mute); }
 .pa-row { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2px var(--s3); padding: 6px var(--s4); border-top: 1px solid var(--line); }

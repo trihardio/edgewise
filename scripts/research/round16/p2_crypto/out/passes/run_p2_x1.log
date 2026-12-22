@@ -1,0 +1,7 @@
+X1-p2a choose {'ret_yr': -4.5792, 'dd': np.float64(15.453), 'n_yr': 76294.7, 'meanR': -0.1299, 'halted': True} q None
+X1-p2b choose {'ret_yr': -6.5996, 'dd': np.float64(15.0335), 'n_yr': 86076.0, 'meanR': -0.1061, 'halted': True} q None
+X1-p2c choose {'ret_yr': -8.4474, 'dd': np.float64(15.0676), 'n_yr': 77656.7, 'meanR': -0.1041, 'halted': True} q None
+X1-p2d choose {'ret_yr': -1.8327, 'dd': np.float64(15.0753), 'n_yr': 93030.7, 'meanR': -0.1232, 'halted': True} q None
+X1-p2e choose {'ret_yr': -0.8772, 'dd': np.float64(15.5808), 'n_yr': 90968.0, 'meanR': -0.128, 'halted': True} q None
+X1-p2f choose {'ret_yr': -1.8327, 'dd': np.float64(15.0753), 'n_yr': 94617.3, 'meanR': -0.1317, 'halted': True} q None
+PASS 2 x1 pick None counted False check {'ret_yr': None, 'dd': None, 'n_yr': None, 'meanR': None}

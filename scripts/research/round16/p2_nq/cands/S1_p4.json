@@ -1,0 +1,7 @@
+{
+ "S1-p4a": {"delta": {"w_tod": true}},
+ "S1-p4b": {"delta": {"w_tod": true, "vt": true}},
+ "S1-p4c": {"delta": {"w_pday_with": 0.5}},
+ "S1-p4d": {"delta": {"target_r": 2.0}},
+ "S1-p4e": {"delta": {"gap_lo": 1.0, "gap_w": 0.5}}
+}

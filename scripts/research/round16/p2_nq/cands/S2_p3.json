@@ -1,0 +1,6 @@
+{
+ "S2-p3a": {"delta": {"w_regime": {"mixed": 0.5}}},
+ "S2-p3b": {"delta": {"be_at_r": 1.0}},
+ "S2-p3c": {"delta": {"cap": 0.15}},
+ "S2-p3d": {"delta": {"w_inst": {"ES": 0.5}}, "flag": "seen on validation by W1"}
+}

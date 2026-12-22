@@ -1,0 +1,38 @@
+[
+ {
+  "name": "X2-p5a",
+  "p": {
+   "stop_n": 3
+  },
+  "hyp": "stops still cost -0.58 wR on 63 trades and narrow stops earn the most R; a stop above the 3-day high (on the old parent it lifted return but deepened drawdown slightly)"
+ },
+ {
+  "name": "X2-p5b",
+  "cls_ok": [
+   "alt",
+   "major"
+  ],
+  "hyp": "memecoins still lose (13 trades, -0.10 wR) and pay 100 bps slippage; drop them"
+ },
+ {
+  "name": "X2-p5c",
+  "p": {
+   "be_r": 2.0
+  },
+  "hyp": "pass 4's later break-even helped; move the stop to break-even only at 2R (the target), i.e. the second half keeps its first stop until the target or time stop"
+ },
+ {
+  "name": "X2-p5d",
+  "p": {
+   "part_r": 1.25
+  },
+  "hyp": "73 trades that bank the half earn +1.21 wR; take the half at 1.25R so each banked half is worth more"
+ },
+ {
+  "name": "X2-p5e",
+  "p": {
+   "skip_wide": 0.45
+  },
+  "hyp": "the 0.7-weight wide-stop group still earns about 0 (-0.03 wR); skip the widest (stop over 45% of the close)"
+ }
+]

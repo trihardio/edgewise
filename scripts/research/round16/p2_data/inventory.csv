@@ -1,0 +1,1095 @@
+symbol,kind,arch_1h_months,arch_15m_months,arch_first,arch_last,in_exchangeinfo,underlying,norm_base,not_a_coin,reused_symbol,odd_id,on_disk_coin_list,class,reason,disk_1h_months,need_1h,disk_15m_months,need_15m
+0GUSDT,usdt_perp,15,15,2025-09,2026-11,True,COIN,0G,False,False,False,True,coin,,14.0,1.0,8.0,7.0
+1000000BOBUSDT,usdt_perp,18,18,2025-06,2026-11,True,COIN,BOB,False,False,False,True,coin,,17.0,1.0,2.0,16.0
+1000000MOGUSDT,usdt_perp,25,25,2024-11,2026-11,True,COIN,MOG,False,False,False,True,coin,,24.0,1.0,0.0,25.0
+1000BONKUSDC,usdc_perp,31,31,2024-05,2026-11,True,COIN,BONK,True,False,False,False,skip,USDC-margined perp (quote not USDT),,,,
+1000BONKUSDT,usdt_perp,37,37,2023-11,2026-11,True,COIN,BONK,False,False,False,True,coin,,36.0,1.0,35.0,2.0
+1000BTTCUSDT,usdt_perp,4,4,2022-01,2022-04,False,,BTTC,False,False,False,True,coin,,4.0,0.0,2.0,2.0
+1000CATUSDT,usdt_perp,26,26,2024-10,2026-11,True,COIN,CAT,False,False,False,True,coin,,25.0,1.0,3.0,23.0
+1000CHEEMSUSDT,usdt_perp,25,25,2024-11,2026-11,True,COIN,CHEEMS,False,False,False,True,coin,,24.0,1.0,2.0,23.0
+1000FLOKIUSDT,usdt_perp,43,43,2023-05,2026-11,True,COIN,FLOKI,False,False,False,True,coin,,42.0,1.0,23.0,20.0
+1000LUNCBUSD,other,20,20,2022-05,2023-12,False,,LUNC,True,False,False,False,skip,not a USDT or USDC contract,,,,
+1000LUNCUSDT,usdt_perp,51,51,2022-09,2026-11,True,COIN,LUNC,False,False,False,True,coin,,50.0,1.0,29.0,22.0
+1000PEPEUSDC,usdc_perp,33,33,2024-03,2026-11,True,COIN,PEPE,True,False,False,False,skip,USDC-margined perp (quote not USDT),,,,
+1000PEPEUSDT,usdt_perp,43,43,2023-05,2026-11,True,COIN,PEPE,False,False,False,True,coin,,42.0,1.0,41.0,2.0
+1000RATSUSDT,usdt_perp,36,36,2023-12,2026-11,True,COIN,RATS,False,False,False,True,coin,,35.0,1.0,14.0,22.0
+1000SATSUSDT,usdt_perp,36,36,2023-12,2026-11,True,COIN,SATS,False,False,False,True,coin,,35.0,1.0,20.0,16.0
+1000SHIBBUSD,other,18,18,2022-07,2023-12,False,,SHIB,True,False,False,False,skip,not a USDT or USDC contract,,,,
+1000SHIBUSDC,usdc_perp,33,33,2024-03,2026-11,True,COIN,SHIB,True,False,False,False,skip,USDC-margined perp (quote not USDT),,,,
+1000SHIBUSDT,usdt_perp,67,67,2021-05,2026-11,True,COIN,SHIB,False,False,False,True,coin,,66.0,1.0,66.0,1.0
+1000WHYUSDT,usdt_perp,25,25,2024-11,2026-11,True,COIN,WHY,False,False,False,True,coin,,24.0,1.0,0.0,25.0
+1000XECUSDT,usdt_perp,63,63,2021-09,2026-11,True,COIN,XEC,False,False,False,True,coin,,62.0,1.0,14.0,49.0
+1000XUSDT,usdt_perp,25,25,2024-11,2026-11,True,COIN,X,False,False,False,True,coin,,24.0,1.0,2.0,23.0
+1INCHUSDT,usdt_perp,72,72,2020-12,2026-11,True,COIN,1INCH,False,False,False,True,coin,,71.0,1.0,71.0,1.0
+1MBABYDOGEUSDT,usdt_perp,27,27,2024-09,2026-11,True,COIN,BABYDOGE,False,False,False,True,coin,,26.0,1.0,5.0,22.0
+2ZUSDT,usdt_perp,14,14,2025-10,2026-11,True,COIN,2Z,False,False,False,True,coin,,13.0,1.0,2.0,12.0
+42USDT,usdt_perp,14,14,2025-10,2026-11,True,COIN,42,False,False,False,True,coin,,13.0,1.0,0.0,14.0
+4USDT,usdt_perp,14,14,2025-10,2026-11,True,COIN,4,False,False,False,False,coin,,0.0,14.0,0.0,14.0
+A2ZUSDT,usdt_perp,17,17,2025-07,2026-11,True,COIN,A2Z,False,False,False,True,coin,,16.0,1.0,2.0,15.0
+AAOIUSDT,usdt_perp,6,6,2026-06,2026-11,True,EQUITY,AAOI,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,6.0,0.0,6.0
+AAPLUSDT,usdt_perp,8,8,2026-04,2026-11,True,EQUITY,AAPL,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,8.0,0.0,8.0
+AAVEUSDC,usdc_perp,18,18,2025-06,2026-11,True,COIN,AAVE,True,False,False,False,skip,USDC-margined perp (quote not USDT),,,,
+AAVEUSDT,usdt_perp,74,74,2020-10,2026-11,True,COIN,AAVE,False,False,False,True,coin,,73.0,1.0,73.0,1.0
+ABBVUSDT,usdt_perp,2,2,2026-10,2026-11,True,EQUITY,ABBV,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,2.0,0.0,2.0
+ACEUSDT,usdt_perp,36,36,2023-12,2026-11,True,COIN,ACE,False,False,False,True,coin,,35.0,1.0,10.0,26.0
+ACHUSDT,usdt_perp,46,46,2023-02,2026-11,True,COIN,ACH,False,False,False,True,coin,,45.0,1.0,8.0,38.0
+ACNUSDT,usdt_perp,3,3,2026-09,2026-11,True,EQUITY,ACN,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,3.0,0.0,3.0
+ACTUSDT,usdt_perp,25,25,2024-11,2026-11,True,COIN,ACT,False,False,False,True,coin,,24.0,1.0,9.0,16.0
+ACUUSDT,usdt_perp,11,11,2026-01,2026-11,True,COIN,ACU,False,False,False,True,coin,,10.0,1.0,0.0,11.0
+ACXUSDT,usdt_perp,24,24,2024-12,2026-11,True,COIN,ACX,False,False,False,True,coin,,23.0,1.0,2.0,22.0
+ADABUSD,other,29,29,2021-08,2023-12,False,,ADA,True,False,False,False,skip,not a USDT or USDC contract,,,,
+ADAUSDC,usdc_perp,21,21,2025-03,2026-11,True,COIN,ADA,True,False,False,False,skip,USDC-margined perp (quote not USDT),,,,
+ADAUSDT,usdt_perp,83,83,2020-01,2026-11,True,COIN,ADA,False,False,False,True,coin,,82.0,1.0,82.0,1.0
+ADBEUSDT,usdt_perp,6,6,2026-06,2026-11,True,EQUITY,ADBE,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,6.0,0.0,6.0
+AERGOUSDT,usdt_perp,22,22,2024-09,2026-06,False,,AERGO,False,False,False,True,coin,,22.0,0.0,4.0,18.0
+AERGOUSDTSETTLED,other,1,1,2025-04,2025-04,False,,AERGOUSDTSET,True,False,False,False,skip,not a USDT or USDC contract,,,,
+AERGOUSDTSETTLEDSETTLED,other,1,1,2026-07,2026-07,False,,AERGOUSDTSETTLEDSET,True,False,False,False,skip,not a USDT or USDC contract,,,,
+AEROUSDT,usdt_perp,24,24,2024-12,2026-11,True,COIN,AERO,False,False,False,True,coin,,25.0,0.0,6.0,18.0
+AEVOUSDT,usdt_perp,33,33,2024-03,2026-11,True,COIN,AEVO,False,False,False,True,coin,,32.0,1.0,7.0,26.0
+AGIXBUSD,other,12,12,2023-01,2023-12,False,,AGIX,True,False,False,False,skip,not a USDT or USDC contract,,,,
+AGIXUSDT,usdt_perp,46,46,2023-02,2026-11,True,COIN,AGIX,False,False,False,True,coin,,45.0,1.0,15.0,31.0
+AGLDUSDT,usdt_perp,41,41,2023-07,2026-11,True,COIN,AGLD,False,False,False,True,coin,,40.0,1.0,11.0,30.0
+AGPUUSDT,usdt_perp,3,3,2026-09,2026-11,True,EQUITY,AGPU,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,3.0,0.0,3.0
+AGTUSDT,usdt_perp,19,19,2025-05,2026-11,True,COIN,AGT,False,False,False,True,coin,,18.0,1.0,0.0,19.0
+AI16ZUSDT,usdt_perp,23,23,2025-01,2026-11,True,COIN,AI16Z,False,False,False,True,coin,,22.0,1.0,8.0,15.0
+AIAUSDT,usdt_perp,15,15,2025-09,2026-11,True,COIN,AIA,False,False,False,True,coin,,14.0,1.0,7.0,8.0
+AIAUSDTSETTLED,other,1,1,2026-01,2026-01,False,,AIAUSDTSET,True,False,False,False,skip,not a USDT or USDC contract,,,,
+AIGENSYNUSDT,usdt_perp,8,8,2026-04,2026-11,True,COIN,AIGENSYN,False,False,False,True,coin,,7.0,1.0,3.0,5.0
+AINUSDT,usdt_perp,17,17,2025-07,2026-11,True,COIN,AIN,False,False,False,True,coin,,16.0,1.0,2.0,15.0
+AIOTUSDT,usdt_perp,20,20,2025-04,2026-11,True,COIN,AIOT,False,False,False,True,coin,,19.0,1.0,6.0,14.0
+AIOUSDT,usdt_perp,16,16,2025-08,2026-11,True,COIN,AIO,False,False,False,True,coin,,15.0,1.0,2.0,14.0
+AIUSDT,usdt_perp,35,35,2024-01,2026-11,True,COIN,AI,False,False,False,True,coin,,34.0,1.0,7.0,28.0
+AIXBTUSDT,usdt_perp,24,24,2024-12,2026-11,True,COIN,AIXBT,False,False,False,True,coin,,23.0,1.0,10.0,14.0
+AKAMUSDT,usdt_perp,2,2,2026-10,2026-11,True,EQUITY,AKAM,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,2.0,0.0,2.0
+AKEUSDT,usdt_perp,15,15,2025-09,2026-11,True,COIN,AKE,False,False,False,True,coin,,14.0,1.0,4.0,11.0
+AKROUSDT,usdt_perp,17,17,2021-01,2022-05,False,,AKRO,False,False,False,True,coin,,17.0,0.0,9.0,8.0
+AKTUSDT,usdt_perp,25,25,2024-11,2026-11,True,COIN,AKT,False,False,False,True,coin,,24.0,1.0,0.0,25.0
+ALABUSDT,usdt_perp,6,6,2026-06,2026-11,True,EQUITY,ALAB,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,6.0,0.0,6.0
+ALCHUSDT,usdt_perp,23,23,2025-01,2026-11,True,COIN,ALCH,False,False,False,True,coin,,22.0,1.0,6.0,17.0
+ALGOUSDT,usdt_perp,78,78,2020-06,2026-11,True,COIN,ALGO,False,False,False,True,coin,,77.0,1.0,77.0,1.0
+ALICEUSDT,usdt_perp,69,69,2021-03,2026-11,True,COIN,ALICE,False,False,False,True,coin,,68.0,1.0,23.0,46.0
+ALLOUSDT,usdt_perp,13,13,2025-11,2026-11,True,COIN,ALLO,False,False,False,True,coin,,12.0,1.0,5.0,8.0
+ALLUSDT,usdt_perp,16,16,2025-08,2026-11,True,INDEX,ALL,False,False,False,False,not_coin,"exchangeInfo underlyingType=INDEX (['Index', 'Crypto'])",0.0,16.0,0.0,16.0
+ALPACAUSDT,usdt_perp,28,28,2024-08,2026-11,True,COIN,ALPACA,False,False,False,True,coin,,27.0,1.0,2.0,26.0
+ALPHAUSDT,usdt_perp,73,73,2020-11,2026-11,True,COIN,ALPHA,False,False,False,True,coin,,72.0,1.0,33.0,40.0
+ALPINEUSDT,usdt_perp,19,19,2025-05,2026-11,True,COIN,ALPINE,False,False,False,True,coin,,18.0,1.0,3.0,16.0
+ALTUSDT,usdt_perp,35,35,2024-01,2026-11,True,COIN,ALT,False,False,False,True,coin,,34.0,1.0,13.0,22.0
+AMATUSDT,usdt_perp,6,6,2026-06,2026-11,True,EQUITY,AMAT,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,6.0,0.0,6.0
+AMBBUSD,other,16,16,2022-09,2023-12,False,,AMB,True,False,False,False,skip,not a USDT or USDC contract,,,,
+AMBUSDT,usdt_perp,45,45,2023-03,2026-11,True,COIN,AMB,False,False,False,True,coin,,44.0,1.0,8.0,37.0
+AMCUSDT,usdt_perp,3,3,2026-09,2026-11,True,EQUITY,AMC,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,3.0,0.0,3.0
+AMDLUSDT,usdt_perp,1,1,2026-11,2026-11,True,EQUITY,AMDL,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,1.0,0.0,1.0
+AMDUSDT,usdt_perp,7,7,2026-05,2026-11,True,EQUITY,AMD,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,7.0,0.0,7.0
+AMGNUSDT,usdt_perp,2,2,2026-10,2026-11,True,EQUITY,AMGN,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,2.0,0.0,2.0
+AMZNUSDT,usdt_perp,10,10,2026-02,2026-11,True,EQUITY,AMZN,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,10.0,0.0,10.0
+ANCBUSD,other,20,20,2022-05,2023-12,False,,ANC,True,False,False,False,skip,not a USDT or USDC contract,,,,
+ANCUSDT,usdt_perp,3,3,2022-03,2022-05,False,,ANC,False,False,False,True,coin,,3.0,0.0,2.0,1.0
+ANETUSDT,usdt_perp,3,3,2026-09,2026-11,True,EQUITY,ANET,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,3.0,0.0,3.0
+ANIMEUSDT,usdt_perp,23,23,2025-01,2026-11,True,COIN,ANIME,False,False,False,True,coin,,22.0,1.0,6.0,17.0
+ANKRUSDT,usdt_perp,71,71,2021-01,2026-11,True,COIN,ANKR,False,False,False,True,coin,,70.0,1.0,34.0,37.0
+ANTHROPICUSDT,usdt_perp,6,6,2026-06,2026-11,True,PREMARKET,ANTHROPIC,False,False,False,False,not_coin,exchangeInfo underlyingType=PREMARKET (['TradFi']),0.0,6.0,0.0,6.0
+ANTUSDT,usdt_perp,31,31,2021-12,2026-11,True,EQUITY,ANT,False,True,False,False,coin,,0.0,31.0,0.0,31.0
+APEBUSD,other,20,20,2022-05,2023-12,False,,APE,True,False,False,False,skip,not a USDT or USDC contract,,,,
+APEUSDT,usdt_perp,57,57,2022-03,2026-11,True,COIN,APE,False,False,False,True,coin,,56.0,1.0,56.0,1.0
+API3USDT,usdt_perp,58,58,2022-02,2026-11,True,COIN,API3,False,False,False,True,coin,,57.0,1.0,21.0,37.0
+APLDUSDT,usdt_perp,3,3,2026-09,2026-11,True,EQUITY,APLD,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,3.0,0.0,3.0
+APPUSDT,usdt_perp,5,5,2026-07,2026-11,True,EQUITY,APP,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,5.0,0.0,5.0
+APRUSDT,usdt_perp,14,14,2025-10,2026-11,True,COIN,APR,False,False,False,True,coin,,13.0,1.0,4.0,10.0
+APTBUSD,other,15,15,2022-10,2023-12,False,,APT,True,False,False,False,skip,not a USDT or USDC contract,,,,
+APTUSDT,usdt_perp,50,50,2022-10,2026-11,True,COIN,APT,False,False,False,True,coin,,49.0,1.0,48.0,2.0
+ARBUSDC,usdc_perp,32,32,2024-04,2026-11,True,COIN,ARB,True,False,False,False,skip,USDC-margined perp (quote not USDT),,,,
+ARBUSDT,usdt_perp,45,45,2023-03,2026-11,True,COIN,ARB,False,False,False,True,coin,,44.0,1.0,43.0,2.0
+ARCUSDT,usdt_perp,23,23,2025-01,2026-11,True,COIN,ARC,False,False,False,True,coin,,22.0,1.0,10.0,13.0
+ARIAUSDT,usdt_perp,15,15,2025-09,2026-11,True,COIN,ARIA,False,False,False,True,coin,,14.0,1.0,3.0,12.0
+ARKMUSDT,usdt_perp,41,41,2023-07,2026-11,True,COIN,ARKM,False,False,False,True,coin,,40.0,1.0,22.0,19.0
+ARKUSDT,usdt_perp,39,39,2023-09,2026-11,True,COIN,ARK,False,False,False,True,coin,,38.0,1.0,12.0,27.0
+ARMUSDT,usdt_perp,7,7,2026-05,2026-11,True,EQUITY,ARM,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,7.0,0.0,7.0
+ARPAUSDT,usdt_perp,62,62,2021-10,2026-11,True,COIN,ARPA,False,False,False,True,coin,,61.0,1.0,21.0,41.0
+ARTYUSDT,usdt_perp,1,1,2026-11,2026-11,True,EQUITY,ARTY,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,1.0,0.0,1.0
+ARUSDT,usdt_perp,63,63,2021-09,2026-11,True,COIN,AR,False,False,False,True,coin,,62.0,1.0,34.0,29.0
+ARXUSDT,usdt_perp,6,6,2026-06,2026-11,True,COIN,ARX,False,False,False,True,coin,,5.0,1.0,2.0,4.0
+ASMLUSDT,usdt_perp,6,6,2026-06,2026-11,True,EQUITY,ASML,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,6.0,0.0,6.0
+ASRUSDT,usdt_perp,19,19,2025-05,2026-11,True,COIN,ASR,False,False,False,True,coin,,18.0,1.0,3.0,16.0
+ASTERUSDT,usdt_perp,15,15,2025-09,2026-11,True,COIN,ASTER,False,False,False,True,coin,,14.0,1.0,13.0,2.0
+ASTRUSDT,usdt_perp,46,46,2023-02,2026-11,True,COIN,ASTR,False,False,False,True,coin,,45.0,1.0,6.0,40.0
+ASTSUSDT,usdt_perp,6,6,2026-06,2026-11,True,EQUITY,ASTS,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,6.0,0.0,6.0
+ATAUSDT,usdt_perp,64,64,2021-08,2026-11,True,COIN,ATA,False,False,False,True,coin,,63.0,1.0,16.0,48.0
+ATHUSDT,usdt_perp,20,20,2025-04,2026-11,True,COIN,ATH,False,False,False,True,coin,,19.0,1.0,2.0,18.0
+ATOMUSDT,usdt_perp,82,82,2020-02,2026-11,True,COIN,ATOM,False,False,False,True,coin,,81.0,1.0,81.0,1.0
+ATUSDT,usdt_perp,14,14,2025-10,2026-11,True,COIN,AT,False,False,False,True,coin,,13.0,1.0,3.0,11.0
+AUCTIONBUSD,other,17,17,2022-08,2023-12,False,,AUCTION,True,False,False,False,skip,not a USDT or USDC contract,,,,
+AUCTIONUSDT,usdt_perp,36,36,2023-12,2026-11,True,COIN,AUCTION,False,False,False,True,coin,,35.0,1.0,14.0,22.0
+AUDIOUSDT,usdt_perp,34,34,2021-08,2024-05,False,,AUDIO,False,False,False,True,coin,,34.0,0.0,23.0,11.0
+AUSDT,usdt_perp,19,19,2025-05,2026-11,True,COIN,A,False,False,False,False,coin,,0.0,19.0,0.0,19.0
+AVAAIUSDT,usdt_perp,23,23,2025-01,2026-11,True,COIN,AVAAI,False,False,False,True,coin,,22.0,1.0,2.0,21.0
+AVAUSDT,usdt_perp,24,24,2024-12,2026-11,True,COIN,AVA,False,False,False,True,coin,,23.0,1.0,0.0,24.0
+AVAXBUSD,other,20,20,2022-05,2023-12,False,,AVAX,True,False,False,False,skip,not a USDT or USDC contract,,,,
+AVAXUSDC,usdc_perp,33,33,2024-03,2026-11,True,COIN,AVAX,True,False,False,False,skip,USDC-margined perp (quote not USDT),,,,
+AVAXUSDT,usdt_perp,75,75,2020-09,2026-11,True,COIN,AVAX,False,False,False,True,coin,,74.0,1.0,74.0,1.0
+AVGOUSDT,usdt_perp,8,8,2026-04,2026-11,True,EQUITY,AVGO,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,8.0,0.0,8.0
+AVNTUSDT,usdt_perp,15,15,2025-09,2026-11,True,COIN,AVNT,False,False,False,True,coin,,14.0,1.0,5.0,10.0
+AWEUSDT,usdt_perp,19,19,2025-05,2026-11,True,COIN,AWE,False,False,False,True,coin,,18.0,1.0,0.0,19.0
+AXLUSDT,usdt_perp,33,33,2024-03,2026-11,True,COIN,AXL,False,False,False,True,coin,,32.0,1.0,4.0,29.0
+AXSUSDT,usdt_perp,73,73,2020-11,2026-11,True,COIN,AXS,False,False,False,True,coin,,72.0,1.0,72.0,1.0
+AXTIUSDT,usdt_perp,6,6,2026-06,2026-11,True,EQUITY,AXTI,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,6.0,0.0,6.0
+AZTECUSDT,usdt_perp,10,10,2026-02,2026-11,True,COIN,AZTEC,False,False,False,True,coin,,9.0,1.0,0.0,10.0
+B2USDT,usdt_perp,19,19,2025-05,2026-11,True,COIN,B2,False,False,False,True,coin,,18.0,1.0,0.0,19.0
+B3USDT,usdt_perp,22,22,2025-02,2026-11,True,COIN,B3,False,False,False,True,coin,,21.0,1.0,0.0,22.0
+BABAUSDT,usdt_perp,8,8,2026-04,2026-11,True,EQUITY,BABA,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,8.0,0.0,8.0
+BABYUSDT,usdt_perp,20,20,2025-04,2026-11,True,COIN,BABY,False,False,False,True,coin,,19.0,1.0,3.0,17.0
+BACUSDT,usdt_perp,2,2,2026-10,2026-11,True,EQUITY,BAC,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,2.0,0.0,2.0
+BADGERUSDT,usdt_perp,37,37,2023-11,2026-11,True,COIN,BADGER,False,False,False,True,coin,,36.0,1.0,2.0,35.0
+BAKEUSDT,usdt_perp,67,67,2021-05,2026-11,True,COIN,BAKE,False,False,False,True,coin,,66.0,1.0,33.0,34.0
+BALUSDT,usdt_perp,75,75,2020-09,2026-11,True,COIN,BAL,False,False,False,True,coin,,74.0,1.0,22.0,53.0
+BANANAS31USDT,usdt_perp,21,21,2025-03,2026-11,True,COIN,BANANAS31,False,False,False,True,coin,,20.0,1.0,7.0,14.0
+BANANAUSDT,usdt_perp,28,28,2024-08,2026-11,True,COIN,BANANA,False,False,False,True,coin,,27.0,1.0,5.0,23.0
+BANDUSDT,usdt_perp,77,77,2020-07,2026-11,True,COIN,BAND,False,False,False,True,coin,,76.0,1.0,28.0,49.0
+BANKUSDT,usdt_perp,20,20,2025-04,2026-11,True,COIN,BANK,False,False,False,True,coin,,19.0,1.0,3.0,17.0
+BANUSDT,usdt_perp,25,25,2024-11,2026-11,True,COIN,BAN,False,False,False,True,coin,,24.0,1.0,6.0,19.0
+BARDUSDT,usdt_perp,15,15,2025-09,2026-11,True,COIN,BARD,False,False,False,True,coin,,14.0,1.0,3.0,12.0
+BASEDUSDT,usdt_perp,9,9,2026-03,2026-11,True,COIN,BASED,False,False,False,True,coin,,8.0,1.0,5.0,4.0
+BASUSDT,usdt_perp,16,16,2025-08,2026-11,True,COIN,BAS,False,False,False,True,coin,,15.0,1.0,7.0,9.0
+BATUSDT,usdt_perp,82,82,2020-02,2026-11,True,COIN,BAT,False,False,False,True,coin,,81.0,1.0,26.0,56.0
+BBUSDT,usdt_perp,31,31,2024-05,2026-11,True,COIN,BB,False,False,False,True,coin,,30.0,1.0,7.0,24.0
+BBXUSDT,usdt_perp,6,6,2026-06,2026-11,True,EQUITY,BBX,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,6.0,0.0,6.0
+BCHUSDC,usdc_perp,32,32,2024-04,2026-11,True,COIN,BCH,True,False,False,False,skip,USDC-margined perp (quote not USDT),,,,
+BCHUSDT,usdt_perp,83,83,2020-01,2026-11,True,COIN,BCH,False,False,False,True,coin,,82.0,1.0,82.0,1.0
+BDXNUSDT,usdt_perp,10,10,2025-06,2026-03,False,,BDXN,False,False,False,True,coin,,10.0,0.0,2.0,8.0
+BDXNUSDTSETTLED,other,1,1,2026-04,2026-04,False,,BDXNUSDTSET,True,False,False,False,skip,not a USDT or USDC contract,,,,
+BEAMXUSDT,usdt_perp,37,37,2023-11,2026-11,True,COIN,BEAMX,False,False,False,True,coin,,36.0,1.0,4.0,33.0
+BEATUSDT,usdt_perp,13,13,2025-11,2026-11,True,COIN,BEAT,False,False,False,True,coin,,12.0,1.0,10.0,3.0
+BELUSDT,usdt_perp,73,73,2020-11,2026-11,True,COIN,BEL,False,False,False,True,coin,,72.0,1.0,35.0,38.0
+BERAUSDT,usdt_perp,22,22,2025-02,2026-11,True,COIN,BERA,False,False,False,True,coin,,21.0,1.0,10.0,12.0
+BEUSDT,usdt_perp,7,7,2026-05,2026-11,True,EQUITY,BE,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,7.0,0.0,7.0
+BICOUSDT,usdt_perp,39,39,2023-09,2026-11,True,COIN,BICO,False,False,False,True,coin,,38.0,1.0,4.0,35.0
+BIDUSDT,usdt_perp,21,21,2025-03,2026-11,True,COIN,BID,False,False,False,True,coin,,20.0,1.0,2.0,19.0
+BIGTIMEUSDT,usdt_perp,38,38,2023-10,2026-11,True,COIN,BIGTIME,False,False,False,True,coin,,37.0,1.0,15.0,23.0
+BILLUSDT,usdt_perp,7,7,2026-05,2026-11,True,COIN,BILL,False,False,False,True,coin,,6.0,1.0,2.0,5.0
+BIOUSDC,usdc_perp,16,16,2025-08,2026-11,True,COIN,BIO,True,False,False,False,skip,USDC-margined perp (quote not USDT),,,,
+BIOUSDT,usdt_perp,23,23,2025-01,2026-11,True,COIN,BIO,False,False,False,True,coin,,22.0,1.0,9.0,14.0
+BIRBUSDT,usdt_perp,11,11,2026-01,2026-11,True,COIN,BIRB,False,False,False,True,coin,,10.0,1.0,4.0,7.0
+BITOUSDT,usdt_perp,5,5,2026-07,2026-11,True,EQUITY,BITO,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,5.0,0.0,5.0
+BLESSUSDT,usdt_perp,15,15,2025-09,2026-11,True,COIN,BLESS,False,False,False,True,coin,,14.0,1.0,8.0,7.0
+BLUAIUSDT,usdt_perp,14,14,2025-10,2026-11,True,COIN,BLUAI,False,False,False,True,coin,,13.0,1.0,2.0,12.0
+BLUEBIRDUSDT,usdt_perp,19,19,2022-11,2024-05,False,,BLUEBIRD,False,False,False,True,coin,,19.0,0.0,0.0,19.0
+BLURUSDT,usdt_perp,44,44,2023-04,2026-11,True,COIN,BLUR,False,False,False,True,coin,,43.0,1.0,22.0,22.0
+BLZUSDT,usdt_perp,75,75,2020-09,2026-11,True,COIN,BLZ,False,False,False,True,coin,,74.0,1.0,35.0,40.0
+BMNRUSDT,usdt_perp,6,6,2026-06,2026-11,True,EQUITY,BMNR,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,6.0,0.0,6.0
+BMTUSDT,usdt_perp,21,21,2025-03,2026-11,True,COIN,BMT,False,False,False,True,coin,,20.0,1.0,6.0,15.0
+BNBBUSD,other,30,30,2021-07,2023-12,False,,BNB,True,False,False,False,skip,not a USDT or USDC contract,,,,
+BNBUSDC,usdc_perp,35,35,2024-01,2026-11,True,COIN,BNB,True,False,False,False,skip,USDC-margined perp (quote not USDT),,,,
+BNBUSDT,usdt_perp,82,82,2020-02,2026-11,True,COIN,BNB,False,False,False,True,coin,,81.0,1.0,81.0,1.0
+BNCUSDT,usdt_perp,5,5,2026-07,2026-11,True,EQUITY,BNC,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,5.0,0.0,5.0
+BNTUSDT,usdt_perp,40,40,2023-08,2026-11,True,COIN,BNT,False,False,False,True,coin,,39.0,1.0,3.0,37.0
+BNXUSDT,usdt_perp,56,56,2022-04,2026-11,True,COIN,BNX,False,False,False,True,coin,,55.0,1.0,26.0,30.0
+BNXUSDTSETTLED,other,6,6,2022-04,2023-02,False,,BNXUSDTSET,True,False,False,False,skip,not a USDT or USDC contract,,,,
+BOBUSDT,usdt_perp,13,13,2025-11,2026-11,True,COIN,BOB,False,False,False,True,coin,,12.0,1.0,2.0,11.0
+BOMEUSDC,usdc_perp,32,32,2024-04,2026-11,True,COIN,BOME,True,False,False,False,skip,USDC-margined perp (quote not USDT),,,,
+BOMEUSDT,usdt_perp,33,33,2024-03,2026-11,True,COIN,BOME,False,False,False,True,coin,,32.0,1.0,20.0,13.0
+BONDUSDT,usdt_perp,38,38,2023-10,2026-11,True,COIN,BOND,False,False,False,True,coin,,37.0,1.0,4.0,34.0
+BOTUSDT,usdt_perp,5,5,2026-07,2026-11,True,EQUITY,BOT,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,5.0,0.0,5.0
+BRETTUSDT,usdt_perp,28,28,2024-08,2026-11,True,COIN,BRETT,False,False,False,True,coin,,27.0,1.0,0.0,28.0
+BREVUSDT,usdt_perp,12,12,2025-12,2026-11,True,COIN,BREV,False,False,False,True,coin,,11.0,1.0,2.0,10.0
+BRKBUSDT,usdt_perp,7,7,2026-05,2026-11,True,EQUITY,BRKB,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,7.0,0.0,7.0
+BROCCOLI714USDT,usdt_perp,21,21,2025-03,2026-11,True,COIN,BROCCOLI714,False,False,False,True,coin,,20.0,1.0,2.0,19.0
+BROCCOLIF3BUSDT,usdt_perp,21,21,2025-03,2026-11,True,COIN,BROCCOLIF3B,False,False,False,True,coin,,20.0,1.0,2.0,19.0
+BRUSDT,usdt_perp,21,21,2025-03,2026-11,True,COIN,BR,False,False,False,True,coin,,20.0,1.0,5.0,16.0
+BSBUSDT,usdt_perp,9,9,2026-03,2026-11,True,COIN,BSB,False,False,False,True,coin,,8.0,1.0,4.0,5.0
+BSPUSDT,usdt_perp,5,5,2026-07,2026-11,True,EQUITY,BSP,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,5.0,0.0,5.0
+BSVUSDT,usdt_perp,38,38,2023-10,2026-11,True,COIN,BSV,False,False,False,True,coin,,37.0,1.0,3.0,35.0
+BSWUSDT,usdt_perp,27,27,2024-09,2026-11,True,COIN,BSW,False,False,False,True,coin,,26.0,1.0,2.0,25.0
+BTCBUSD,other,36,36,2021-01,2023-12,False,,BTC,True,False,False,False,skip,not a USDT or USDC contract,,,,
+BTCBUSD_210129,dated_future,1,1,2021-01,2021-01,False,,BTCBUSD_21,True,False,True,False,skip,"dated delivery contract, not a perpetual",,,,
+BTCBUSD_210226,dated_future,1,1,2021-01,2021-01,False,,BTCBUSD_21,True,False,True,False,skip,"dated delivery contract, not a perpetual",,,,
+BTCDOMUSDT,usdt_perp,66,66,2021-06,2026-11,True,INDEX,BTCDOM,False,False,False,False,not_coin,"exchangeInfo underlyingType=INDEX (['Index', 'Crypto'])",0.0,66.0,0.0,66.0
+BTCSTUSDT,usdt_perp,64,64,2021-03,2026-06,False,,BTCST,False,False,False,True,coin,,64.0,0.0,0.0,64.0
+BTCSTUSDTSETTLED,other,1,1,2026-07,2026-07,False,,BTCSTUSDTSET,True,False,False,False,skip,not a USDT or USDC contract,,,,
+BTCU,other,5,5,2026-07,2026-11,True,COIN,,True,False,True,False,skip,not a USDT or USDC contract,,,,
+BTCUSD1,other,7,7,2026-05,2026-11,True,COIN,BTC,True,False,False,False,skip,not a USDT or USDC contract,,,,
+BTCUSDC,usdc_perp,35,35,2024-01,2026-11,True,COIN,BTC,True,False,False,False,skip,USDC-margined perp (quote not USDT),,,,
+BTCUSDT,usdt_perp,83,83,2020-01,2026-11,True,COIN,BTC,False,False,False,True,coin,,82.0,1.0,82.0,1.0
+BTCUSDT_210326,dated_future,2,2,2021-02,2021-03,False,,BTCUSDT_21,True,False,True,False,skip,"dated delivery contract, not a perpetual",,,,
+BTCUSDT_210625,dated_future,4,4,2021-03,2021-06,False,,BTCUSDT_21,True,False,True,False,skip,"dated delivery contract, not a perpetual",,,,
+BTCUSDT_210924,dated_future,4,4,2021-06,2021-09,False,,BTCUSDT_21,True,False,True,False,skip,"dated delivery contract, not a perpetual",,,,
+BTCUSDT_211231,dated_future,4,4,2021-09,2021-12,False,,BTCUSDT_21,True,False,True,False,skip,"dated delivery contract, not a perpetual",,,,
+BTCUSDT_220325,dated_future,4,4,2021-12,2022-03,False,,BTCUSDT_22,True,False,True,False,skip,"dated delivery contract, not a perpetual",,,,
+BTCUSDT_220624,dated_future,4,4,2022-03,2022-06,False,,BTCUSDT_22,True,False,True,False,skip,"dated delivery contract, not a perpetual",,,,
+BTCUSDT_220930,dated_future,4,4,2022-06,2022-09,False,,BTCUSDT_22,True,False,True,False,skip,"dated delivery contract, not a perpetual",,,,
+BTCUSDT_221230,dated_future,4,4,2022-09,2022-12,False,,BTCUSDT_22,True,False,True,False,skip,"dated delivery contract, not a perpetual",,,,
+BTCUSDT_230331,dated_future,4,4,2022-12,2023-03,False,,BTCUSDT_23,True,False,True,False,skip,"dated delivery contract, not a perpetual",,,,
+BTCUSDT_230630,dated_future,4,4,2023-03,2023-06,False,,BTCUSDT_23,True,False,True,False,skip,"dated delivery contract, not a perpetual",,,,
+BTCUSDT_230929,dated_future,6,6,2023-06,2023-11,False,,BTCUSDT_23,True,False,True,False,skip,"dated delivery contract, not a perpetual",,,,
+BTCUSDT_231229,dated_future,6,6,2023-08,2024-01,False,,BTCUSDT_23,True,False,True,False,skip,"dated delivery contract, not a perpetual",,,,
+BTCUSDT_240329,dated_future,7,7,2023-09,2024-03,False,,BTCUSDT_24,True,False,True,False,skip,"dated delivery contract, not a perpetual",,,,
+BTCUSDT_240628,dated_future,8,8,2023-12,2024-07,False,,BTCUSDT_24,True,False,True,False,skip,"dated delivery contract, not a perpetual",,,,
+BTCUSDT_240927,dated_future,7,7,2024-03,2024-09,False,,BTCUSDT_24,True,False,True,False,skip,"dated delivery contract, not a perpetual",,,,
+BTCUSDT_241227,dated_future,7,7,2024-06,2024-12,False,,BTCUSDT_24,True,False,True,False,skip,"dated delivery contract, not a perpetual",,,,
+BTCUSDT_250328,dated_future,7,7,2024-09,2025-03,False,,BTCUSDT_25,True,False,True,False,skip,"dated delivery contract, not a perpetual",,,,
+BTCUSDT_250627,dated_future,7,7,2024-12,2025-06,False,,BTCUSDT_25,True,False,True,False,skip,"dated delivery contract, not a perpetual",,,,
+BTCUSDT_250926,dated_future,7,7,2025-03,2025-09,False,,BTCUSDT_25,True,False,True,False,skip,"dated delivery contract, not a perpetual",,,,
+BTCUSDT_251226,dated_future,8,8,2025-06,2026-01,False,,BTCUSDT_25,True,False,True,False,skip,"dated delivery contract, not a perpetual",,,,
+BTCUSDT_260327,dated_future,8,8,2025-09,2026-04,False,,BTCUSDT_26,True,False,True,False,skip,"dated delivery contract, not a perpetual",,,,
+BTCUSDT_260626,dated_future,7,7,2025-12,2026-06,False,,BTCUSDT_26,True,False,True,False,skip,"dated delivery contract, not a perpetual",,,,
+BTCUSDT_260925,dated_future,7,7,2026-03,2026-09,False,,BTCUSDT_26,True,False,True,False,skip,"dated delivery contract, not a perpetual",,,,
+BTCUSDT_261225,dated_future,6,6,2026-06,2026-11,True,COIN,BTCUSDT_26,True,False,True,False,skip,"dated delivery contract, not a perpetual",,,,
+BTCUSDT_270326,dated_future,3,3,2026-09,2026-11,True,COIN,BTCUSDT_27,True,False,True,False,skip,"dated delivery contract, not a perpetual",,,,
+BTRUSDT,usdt_perp,16,16,2025-08,2026-11,True,COIN,BTR,False,False,False,True,coin,,15.0,1.0,8.0,8.0
+BTSUSDT,usdt_perp,40,40,2021-02,2024-05,False,,BTS,False,False,False,True,coin,,40.0,0.0,5.0,35.0
+BTTUSDT,usdt_perp,10,10,2021-04,2022-01,False,,BTT,False,False,False,True,coin,,10.0,0.0,9.0,1.0
+BTWUSDT,usdt_perp,6,6,2026-06,2026-11,True,COIN,BTW,False,False,False,True,coin,,5.0,1.0,4.0,2.0
+BULLAUSDT,usdt_perp,17,17,2025-07,2026-11,True,COIN,BULLA,False,False,False,True,coin,,16.0,1.0,7.0,10.0
+BUSDT,usdt_perp,19,19,2025-05,2026-11,True,COIN,B,False,False,False,False,coin,,0.0,19.0,0.0,19.0
+BWETUSDT,usdt_perp,3,3,2026-09,2026-11,True,EQUITY,BWET,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,3.0,0.0,3.0
+BXUSDT,usdt_perp,6,6,2026-06,2026-11,True,EQUITY,BX,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,6.0,0.0,6.0
+BYDUSDT,usdt_perp,3,3,2026-09,2026-11,True,HK_EQUITY,BYD,False,False,False,False,not_coin,exchangeInfo underlyingType=HK_EQUITY (['TradFi']),0.0,3.0,0.0,3.0
+BZRXUSDT,usdt_perp,16,16,2020-09,2021-12,False,,BZRX,False,False,False,True,coin,,16.0,0.0,15.0,1.0
+BZUSDT,usdt_perp,8,8,2026-04,2026-11,True,COMMODITY,BZ,False,False,False,False,not_coin,exchangeInfo underlyingType=COMMODITY (['TradFi']),0.0,8.0,0.0,8.0
+C98USDT,usdt_perp,64,64,2021-08,2026-11,True,COIN,C98,False,False,False,True,coin,,63.0,1.0,23.0,41.0
+CAKEUSDT,usdt_perp,37,37,2023-11,2026-11,True,COIN,CAKE,False,False,False,True,coin,,36.0,1.0,11.0,26.0
+CAPUSDT,usdt_perp,6,6,2026-06,2026-11,True,COIN,CAP,False,False,False,True,coin,,5.0,1.0,3.0,3.0
+CARVUSDT,usdt_perp,16,16,2025-08,2026-11,True,COIN,CARV,False,False,False,True,coin,,15.0,1.0,0.0,16.0
+CATIUSDT,usdt_perp,27,27,2024-09,2026-11,True,COIN,CATI,False,False,False,True,coin,,26.0,1.0,3.0,24.0
+CATUSDT,usdt_perp,5,5,2026-07,2026-11,True,EQUITY,CAT,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,5.0,0.0,5.0
+CBRSUSDT,usdt_perp,7,7,2026-05,2026-11,True,EQUITY,CBRS,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,7.0,0.0,7.0
+CCJUSDT,usdt_perp,1,1,2026-11,2026-11,True,EQUITY,CCJ,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,1.0,0.0,1.0
+CCUSDT,usdt_perp,14,14,2025-10,2026-11,True,COIN,CC,False,False,False,True,coin,,13.0,1.0,2.0,12.0
+CEGUSDT,usdt_perp,2,2,2026-10,2026-11,True,EQUITY,CEG,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,2.0,0.0,2.0
+CELOUSDT,usdt_perp,63,63,2021-09,2026-11,True,COIN,CELO,False,False,False,True,coin,,62.0,1.0,30.0,33.0
+CELRUSDT,usdt_perp,69,69,2021-03,2026-11,True,COIN,CELR,False,False,False,True,coin,,68.0,1.0,20.0,49.0
+CETUSUSDT,usdt_perp,25,25,2024-11,2026-11,True,COIN,CETUS,False,False,False,True,coin,,24.0,1.0,2.0,23.0
+CFGUSDT,usdt_perp,9,9,2026-03,2026-11,True,COIN,CFG,False,False,False,True,coin,,8.0,1.0,0.0,9.0
+CFXUSDT,usdt_perp,46,46,2023-02,2026-11,True,COIN,CFX,False,False,False,True,coin,,45.0,1.0,25.0,21.0
+CGPTUSDT,usdt_perp,24,24,2024-12,2026-11,True,COIN,CGPT,False,False,False,True,coin,,23.0,1.0,2.0,22.0
+CHESSUSDT,usdt_perp,28,28,2024-08,2026-11,True,COIN,CHESS,False,False,False,True,coin,,27.0,1.0,0.0,28.0
+CHILLGUYUSDT,usdt_perp,25,25,2024-11,2026-11,True,COIN,CHILLGUY,False,False,False,True,coin,,24.0,1.0,5.0,20.0
+CHIPUSDT,usdt_perp,8,8,2026-04,2026-11,True,COIN,CHIP,False,False,False,True,coin,,7.0,1.0,5.0,3.0
+CHRUSDT,usdt_perp,69,69,2021-03,2026-11,True,COIN,CHR,False,False,False,True,coin,,68.0,1.0,24.0,45.0
+CHZUSDT,usdt_perp,71,71,2021-01,2026-11,True,COIN,CHZ,False,False,False,True,coin,,70.0,1.0,70.0,1.0
+CIENUSDT,usdt_perp,6,6,2026-06,2026-11,True,EQUITY,CIEN,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,6.0,0.0,6.0
+CKBUSDT,usdt_perp,46,46,2023-02,2026-11,True,COIN,CKB,False,False,False,True,coin,,45.0,1.0,10.0,36.0
+CLANKERUSDT,usdt_perp,13,13,2025-11,2026-11,True,COIN,CLANKER,False,False,False,True,coin,,12.0,1.0,0.0,13.0
+CLOUSDT,usdt_perp,14,14,2025-10,2026-11,True,COIN,CLO,False,False,False,True,coin,,13.0,1.0,5.0,9.0
+CLUSDT,usdt_perp,8,8,2026-04,2026-11,True,COMMODITY,CL,False,False,False,False,not_coin,exchangeInfo underlyingType=COMMODITY (['TradFi']),0.0,8.0,0.0,8.0
+COAIUSDT,usdt_perp,15,15,2025-09,2026-11,True,COIN,COAI,False,False,False,True,coin,,14.0,1.0,5.0,10.0
+COCOSUSDT,usdt_perp,16,16,2023-02,2024-05,False,,COCOS,False,False,False,True,coin,,16.0,0.0,3.0,13.0
+COHRUSDT,usdt_perp,7,7,2026-05,2026-11,True,EQUITY,COHR,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,7.0,0.0,7.0
+COINUSDT,usdt_perp,10,10,2026-02,2026-11,True,EQUITY,COIN,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,10.0,0.0,10.0
+COLLECTUSDT,usdt_perp,12,12,2025-12,2026-11,True,COIN,COLLECT,False,False,False,True,coin,,11.0,1.0,2.0,10.0
+COMBOUSDT,usdt_perp,42,42,2023-06,2026-11,True,COIN,COMBO,False,False,False,True,coin,,41.0,1.0,0.0,42.0
+COMMONUSDT,usdt_perp,14,14,2025-10,2026-11,True,COIN,COMMON,False,False,False,True,coin,,13.0,1.0,0.0,14.0
+COMPUSDT,usdt_perp,78,78,2020-06,2026-11,True,COIN,COMP,False,False,False,True,coin,,77.0,1.0,77.0,1.0
+COOKIEUSDT,usdt_perp,23,23,2025-01,2026-11,True,COIN,COOKIE,False,False,False,True,coin,,22.0,1.0,5.0,18.0
+COPPERUSDT,usdt_perp,9,9,2026-03,2026-11,True,COMMODITY,COPPER,False,False,False,False,not_coin,exchangeInfo underlyingType=COMMODITY (['TradFi']),0.0,9.0,0.0,9.0
+COSTUSDT,usdt_perp,6,6,2026-06,2026-11,True,EQUITY,COST,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,6.0,0.0,6.0
+COSUSDT,usdt_perp,27,27,2024-09,2026-11,True,COIN,COS,False,False,False,True,coin,,26.0,1.0,2.0,25.0
+COTIUSDT,usdt_perp,69,69,2021-03,2026-11,True,COIN,COTI,False,False,False,True,coin,,68.0,1.0,30.0,39.0
+COWUSDT,usdt_perp,25,25,2024-11,2026-11,True,COIN,COW,False,False,False,True,coin,,24.0,1.0,6.0,19.0
+CRCLUSDT,usdt_perp,10,10,2026-02,2026-11,True,EQUITY,CRCL,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,10.0,0.0,10.0
+CRDOUSDT,usdt_perp,6,6,2026-06,2026-11,True,EQUITY,CRDO,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,6.0,0.0,6.0
+CRMLUSDT,usdt_perp,3,3,2026-09,2026-11,True,EQUITY,CRML,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,3.0,0.0,3.0
+CRMUSDT,usdt_perp,6,6,2026-06,2026-11,True,EQUITY,CRM,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,6.0,0.0,6.0
+CROSSUSDT,usdt_perp,17,17,2025-07,2026-11,True,COIN,CROSS,False,False,False,True,coin,,16.0,1.0,0.0,17.0
+CRVUSDC,usdc_perp,29,29,2024-07,2026-11,True,COIN,CRV,True,False,False,False,skip,USDC-margined perp (quote not USDT),,,,
+CRVUSDT,usdt_perp,75,75,2020-09,2026-11,True,COIN,CRV,False,False,False,True,coin,,74.0,1.0,74.0,1.0
+CRWDUSDT,usdt_perp,6,6,2026-06,2026-11,True,EQUITY,CRWD,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,6.0,0.0,6.0
+CRWVUSDT,usdt_perp,7,7,2026-05,2026-11,True,EQUITY,CRWV,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,7.0,0.0,7.0
+CSCOUSDT,usdt_perp,7,7,2026-05,2026-11,True,EQUITY,CSCO,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,7.0,0.0,7.0
+CSOPSAMSUNG2LUSDT,usdt_perp,4,4,2026-08,2026-11,True,HK_EQUITY,CSOPSAMSUNG2L,False,False,False,False,not_coin,exchangeInfo underlyingType=HK_EQUITY (['TradFi']),0.0,4.0,0.0,4.0
+CSOPSKHYNIX2LUSDT,usdt_perp,4,4,2026-08,2026-11,True,HK_EQUITY,CSOPSKHYNIX2L,False,False,False,False,not_coin,exchangeInfo underlyingType=HK_EQUITY (['TradFi']),0.0,4.0,0.0,4.0
+CTKUSDT,usdt_perp,73,73,2020-11,2026-11,True,COIN,CTK,False,False,False,True,coin,,72.0,1.0,22.0,51.0
+CTKUSDTSETTLED,other,1,1,2025-04,2025-04,False,,CTKUSDTSET,True,False,False,False,skip,not a USDT or USDC contract,,,,
+CTRUSDT,usdt_perp,7,7,2026-05,2026-11,True,COIN,CTR,False,False,False,True,coin,,6.0,1.0,0.0,7.0
+CTSIUSDT,usdt_perp,62,62,2021-10,2026-11,True,COIN,CTSI,False,False,False,True,coin,,61.0,1.0,20.0,42.0
+CTUSDT,usdt_perp,2,2,2026-10,2026-11,True,COIN,CT,False,False,False,True,coin,,1.0,1.0,0.0,2.0
+CUDISUSDT,usdt_perp,16,16,2025-08,2026-11,True,COIN,CUDIS,False,False,False,True,coin,,15.0,1.0,0.0,16.0
+CUSDT,usdt_perp,17,17,2025-07,2026-11,True,COIN,C,False,False,False,False,coin,,0.0,17.0,0.0,17.0
+CVCUSDT,usdt_perp,73,73,2020-11,2026-11,True,COIN,CVC,False,False,False,True,coin,,72.0,1.0,19.0,54.0
+CVCUSDTSETTLED,other,1,1,2025-05,2025-05,False,,CVCUSDTSET,True,False,False,False,skip,not a USDT or USDC contract,,,,
+CVNAUSDT,usdt_perp,3,3,2026-09,2026-11,True,EQUITY,CVNA,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,3.0,0.0,3.0
+CVXBUSD,other,18,18,2022-07,2023-12,False,,CVX,True,False,False,False,skip,not a USDT or USDC contract,,,,
+CVXUSDT,usdt_perp,51,51,2022-09,2026-11,True,COIN,CVX,False,False,False,True,coin,,50.0,1.0,0.0,51.0
+CVXUSDTSETTLED,other,1,1,2025-07,2025-07,False,,CVXUSDTSET,True,False,False,False,skip,not a USDT or USDC contract,,,,
+CXMTUSDT,usdt_perp,4,4,2026-08,2026-11,True,CN_EQUITY,CXMT,False,False,False,False,not_coin,exchangeInfo underlyingType=CN_EQUITY (['TradFi']),0.0,4.0,0.0,4.0
+CYBERUSDT,usdt_perp,40,40,2023-08,2026-11,True,COIN,CYBER,False,False,False,True,coin,,39.0,1.0,8.0,32.0
+CYPHUSDT,usdt_perp,3,3,2026-09,2026-11,True,EQUITY,CYPH,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,3.0,0.0,3.0
+CYSUSDT,usdt_perp,12,12,2025-12,2026-11,True,COIN,CYS,False,False,False,True,coin,,11.0,1.0,2.0,10.0
+DAMUSDT,usdt_perp,16,16,2025-08,2026-11,True,COIN,DAM,False,False,False,True,coin,,15.0,1.0,2.0,14.0
+DARUSDT,usdt_perp,56,56,2022-04,2026-11,True,COIN,DAR,False,False,False,True,coin,,55.0,1.0,9.0,47.0
+DASHUSDT,usdt_perp,82,82,2020-02,2026-11,True,COIN,DASH,False,False,False,True,coin,,81.0,1.0,81.0,1.0
+DATAIPUSDC,usdc_perp,5,5,2026-07,2026-11,True,COIN,DATAIP,True,False,False,False,skip,USDC-margined perp (quote not USDT),,,,
+DATAIPUSDT,usdt_perp,5,5,2026-07,2026-11,True,COIN,DATAIP,False,False,False,True,coin,,4.0,1.0,0.0,5.0
+DDOGUSDT,usdt_perp,3,3,2026-09,2026-11,True,EQUITY,DDOG,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,3.0,0.0,3.0
+DEEPUSDT,usdt_perp,20,20,2025-04,2026-11,True,COIN,DEEP,False,False,False,True,coin,,19.0,1.0,0.0,20.0
+DEFIUSDT,usdt_perp,76,76,2020-08,2026-11,True,INDEX,DEFI,False,False,False,False,not_coin,exchangeInfo underlyingType=INDEX (['Index']),0.0,76.0,0.0,76.0
+DEGENUSDT,usdt_perp,25,25,2024-11,2026-11,True,COIN,DEGEN,False,False,False,True,coin,,24.0,1.0,2.0,23.0
+DEGOUSDT,usdt_perp,24,24,2024-12,2026-11,True,COIN,DEGO,False,False,False,True,coin,,23.0,1.0,2.0,22.0
+DELLUSDT,usdt_perp,6,6,2026-06,2026-11,True,EQUITY,DELL,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,6.0,0.0,6.0
+DENTUSDT,usdt_perp,69,69,2021-03,2026-11,True,COIN,DENT,False,False,False,True,coin,,68.0,1.0,22.0,47.0
+DEXEUSDT,usdt_perp,24,24,2024-12,2026-11,True,COIN,DEXE,False,False,False,True,coin,,23.0,1.0,6.0,18.0
+DFUSDT,usdt_perp,24,24,2024-12,2026-11,True,COIN,DF,False,False,False,True,coin,,23.0,1.0,0.0,24.0
+DGBUSDT,usdt_perp,68,68,2021-04,2026-11,True,COIN,DGB,False,False,False,True,coin,,67.0,1.0,5.0,63.0
+DIAUSDT,usdt_perp,26,26,2024-10,2026-11,True,COIN,DIA,False,False,False,True,coin,,25.0,1.0,4.0,22.0
+DISUSDT,usdt_perp,7,7,2026-05,2026-11,True,EQUITY,DIS,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,7.0,0.0,7.0
+DJTUSDT,usdt_perp,4,4,2026-08,2026-11,True,EQUITY,DJT,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,4.0,0.0,4.0
+DKNGUSDT,usdt_perp,6,6,2026-06,2026-11,True,EQUITY,DKNG,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,6.0,0.0,6.0
+DMCUSDT,usdt_perp,18,18,2025-06,2026-11,True,COIN,DMC,False,False,False,True,coin,,17.0,1.0,0.0,18.0
+DODOBUSD,other,20,20,2022-05,2023-12,False,,DODO,True,False,False,False,skip,not a USDT or USDC contract,,,,
+DODOUSDT,usdt_perp,16,16,2021-02,2022-05,False,,DODO,False,False,False,True,coin,,16.0,0.0,15.0,1.0
+DODOXUSDT,usdt_perp,40,40,2023-08,2026-11,True,COIN,DODOX,False,False,False,True,coin,,39.0,1.0,2.0,38.0
+DOGEBUSD,other,29,29,2021-08,2023-12,False,,DOGE,True,False,False,False,skip,not a USDT or USDC contract,,,,
+DOGEUSDC,usdc_perp,35,35,2024-01,2026-11,True,COIN,DOGE,True,False,False,False,skip,USDC-margined perp (quote not USDT),,,,
+DOGEUSDT,usdt_perp,77,77,2020-07,2026-11,True,COIN,DOGE,False,False,False,True,coin,,76.0,1.0,76.0,1.0
+DOGSUSDT,usdt_perp,28,28,2024-08,2026-11,True,COIN,DOGS,False,False,False,True,coin,,27.0,1.0,9.0,19.0
+DOLOUSDT,usdt_perp,19,19,2025-05,2026-11,True,COIN,DOLO,False,False,False,True,coin,,18.0,1.0,5.0,14.0
+DOODUSDT,usdt_perp,19,19,2025-05,2026-11,True,COIN,DOOD,False,False,False,True,coin,,18.0,1.0,2.0,17.0
+DOSUSDT,usdt_perp,4,4,2026-08,2026-11,True,COIN,DOS,False,False,False,True,coin,,3.0,1.0,0.0,4.0
+DOTBUSD,other,19,19,2022-06,2023-12,False,,DOT,True,False,False,False,skip,not a USDT or USDC contract,,,,
+DOTECOUSDT,usdt_perp,2,2,2021-01,2021-02,False,,DOTECO,False,False,False,True,coin,,2.0,0.0,0.0,2.0
+DOTUSDT,usdt_perp,76,76,2020-08,2026-11,True,COIN,DOT,False,False,False,True,coin,,75.0,1.0,75.0,1.0
+DRAMUSDT,usdt_perp,7,7,2026-05,2026-11,True,EQUITY,DRAM,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,7.0,0.0,7.0
+DRIFTUSDT,usdt_perp,25,25,2024-11,2026-11,True,COIN,DRIFT,False,False,False,True,coin,,24.0,1.0,2.0,23.0
+DUSDT,usdt_perp,23,23,2025-01,2026-11,True,COIN,D,False,False,False,False,coin,,0.0,23.0,0.0,23.0
+DUSKUSDT,usdt_perp,59,59,2022-01,2026-11,True,COIN,DUSK,False,False,False,True,coin,,58.0,1.0,15.0,44.0
+DYDXUSDT,usdt_perp,63,63,2021-09,2026-11,True,COIN,DYDX,False,False,False,True,coin,,62.0,1.0,62.0,1.0
+DYMUSDT,usdt_perp,34,34,2024-02,2026-11,True,COIN,DYM,False,False,False,True,coin,,33.0,1.0,8.0,26.0
+EBAYUSDT,usdt_perp,6,6,2026-06,2026-11,True,EQUITY,EBAY,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,6.0,0.0,6.0
+EDENUSDT,usdt_perp,15,15,2025-09,2026-11,True,COIN,EDEN,False,False,False,True,coin,,14.0,1.0,6.0,9.0
+EDGEUSDT,usdt_perp,9,9,2026-03,2026-11,True,COIN,EDGE,False,False,False,True,coin,,8.0,1.0,5.0,4.0
+EDUUSDT,usdt_perp,44,44,2023-04,2026-11,True,COIN,EDU,False,False,False,True,coin,,43.0,1.0,8.0,36.0
+EGLDUSDT,usdt_perp,75,75,2020-09,2026-11,True,COIN,EGLD,False,False,False,True,coin,,74.0,1.0,74.0,1.0
+EIDOUSDT,usdt_perp,2,2,2026-10,2026-11,True,EQUITY,EIDO,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,2.0,0.0,2.0
+EIGENUSDT,usdt_perp,26,26,2024-10,2026-11,True,COIN,EIGEN,False,False,False,True,coin,,25.0,1.0,17.0,9.0
+ELSAUSDT,usdt_perp,11,11,2026-01,2026-11,True,COIN,ELSA,False,False,False,True,coin,,10.0,1.0,0.0,11.0
+ENAUSDC,usdc_perp,31,31,2024-05,2026-11,True,COIN,ENA,True,False,False,False,skip,USDC-margined perp (quote not USDT),,,,
+ENAUSDT,usdt_perp,32,32,2024-04,2026-11,True,COIN,ENA,False,False,False,True,coin,,31.0,1.0,30.0,2.0
+ENJUSDT,usdt_perp,75,75,2020-09,2026-11,True,COIN,ENJ,False,False,False,True,coin,,74.0,1.0,74.0,1.0
+ENSOUSDT,usdt_perp,14,14,2025-10,2026-11,True,COIN,ENSO,False,False,False,True,coin,,13.0,1.0,4.0,10.0
+ENSUSDT,usdt_perp,61,61,2021-11,2026-11,True,COIN,ENS,False,False,False,True,coin,,60.0,1.0,36.0,25.0
+EOSUSDT,usdt_perp,65,65,2020-01,2025-05,False,,EOS,False,False,False,True,coin,,65.0,0.0,65.0,0.0
+EPICUSDT,usdt_perp,21,21,2025-03,2026-11,True,COIN,EPIC,False,False,False,True,coin,,20.0,1.0,7.0,14.0
+EPTUSDT,usdt_perp,20,20,2025-04,2026-11,True,COIN,EPT,False,False,False,True,coin,,19.0,1.0,0.0,20.0
+EQTUSDT,usdt_perp,2,2,2026-10,2026-11,True,EQUITY,EQT,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,2.0,0.0,2.0
+ERAUSDT,usdt_perp,17,17,2025-07,2026-11,True,COIN,ERA,False,False,False,True,coin,,16.0,1.0,2.0,15.0
+ESPORTSUSDT,usdt_perp,17,17,2025-07,2026-11,True,COIN,ESPORTS,False,False,False,True,coin,,16.0,1.0,4.0,13.0
+ESPUSDT,usdt_perp,10,10,2026-02,2026-11,True,COIN,ESP,False,False,False,True,coin,,9.0,1.0,2.0,8.0
+ETCBUSD,other,18,18,2022-07,2023-12,False,,ETC,True,False,False,False,skip,not a USDT or USDC contract,,,,
+ETCUSDT,usdt_perp,83,83,2020-01,2026-11,True,COIN,ETC,False,False,False,True,coin,,82.0,1.0,82.0,1.0
+ETHBTC,other,44,44,2023-04,2026-11,True,COIN,ET,True,False,False,False,skip,not a USDT or USDC contract,,,,
+ETHBUSD,other,31,31,2021-06,2023-12,False,,ETH,True,False,False,False,skip,not a USDT or USDC contract,,,,
+ETHFIUSDC,usdc_perp,31,31,2024-05,2026-11,True,COIN,ETHFI,True,False,False,False,skip,USDC-margined perp (quote not USDT),,,,
+ETHFIUSDT,usdt_perp,33,33,2024-03,2026-11,True,COIN,ETHFI,False,False,False,True,coin,,32.0,1.0,24.0,9.0
+ETHU,other,5,5,2026-07,2026-11,True,COIN,,True,False,True,False,skip,not a USDT or USDC contract,,,,
+ETHUSD1,other,5,5,2026-07,2026-11,True,COIN,ETH,True,False,False,False,skip,not a USDT or USDC contract,,,,
+ETHUSDC,usdc_perp,35,35,2024-01,2026-11,True,COIN,ETH,True,False,False,False,skip,USDC-margined perp (quote not USDT),,,,
+ETHUSDT,usdt_perp,83,83,2020-01,2026-11,True,COIN,ETH,False,False,False,True,coin,,82.0,1.0,82.0,1.0
+ETHUSDT_210326,dated_future,2,2,2021-02,2021-03,False,,ETHUSDT_21,True,False,True,False,skip,"dated delivery contract, not a perpetual",,,,
+ETHUSDT_210625,dated_future,4,4,2021-03,2021-06,False,,ETHUSDT_21,True,False,True,False,skip,"dated delivery contract, not a perpetual",,,,
+ETHUSDT_210924,dated_future,4,4,2021-06,2021-09,False,,ETHUSDT_21,True,False,True,False,skip,"dated delivery contract, not a perpetual",,,,
+ETHUSDT_211231,dated_future,4,4,2021-09,2021-12,False,,ETHUSDT_21,True,False,True,False,skip,"dated delivery contract, not a perpetual",,,,
+ETHUSDT_220325,dated_future,4,4,2021-12,2022-03,False,,ETHUSDT_22,True,False,True,False,skip,"dated delivery contract, not a perpetual",,,,
+ETHUSDT_220624,dated_future,4,4,2022-03,2022-06,False,,ETHUSDT_22,True,False,True,False,skip,"dated delivery contract, not a perpetual",,,,
+ETHUSDT_220930,dated_future,4,4,2022-06,2022-09,False,,ETHUSDT_22,True,False,True,False,skip,"dated delivery contract, not a perpetual",,,,
+ETHUSDT_221230,dated_future,4,4,2022-09,2022-12,False,,ETHUSDT_22,True,False,True,False,skip,"dated delivery contract, not a perpetual",,,,
+ETHUSDT_230331,dated_future,4,4,2022-12,2023-03,False,,ETHUSDT_23,True,False,True,False,skip,"dated delivery contract, not a perpetual",,,,
+ETHUSDT_230630,dated_future,4,4,2023-03,2023-06,False,,ETHUSDT_23,True,False,True,False,skip,"dated delivery contract, not a perpetual",,,,
+ETHUSDT_230929,dated_future,6,6,2023-06,2023-11,False,,ETHUSDT_23,True,False,True,False,skip,"dated delivery contract, not a perpetual",,,,
+ETHUSDT_231229,dated_future,6,6,2023-08,2024-01,False,,ETHUSDT_23,True,False,True,False,skip,"dated delivery contract, not a perpetual",,,,
+ETHUSDT_240329,dated_future,7,7,2023-09,2024-03,False,,ETHUSDT_24,True,False,True,False,skip,"dated delivery contract, not a perpetual",,,,
+ETHUSDT_240628,dated_future,8,8,2023-12,2024-07,False,,ETHUSDT_24,True,False,True,False,skip,"dated delivery contract, not a perpetual",,,,
+ETHUSDT_240927,dated_future,7,7,2024-03,2024-09,False,,ETHUSDT_24,True,False,True,False,skip,"dated delivery contract, not a perpetual",,,,
+ETHUSDT_241227,dated_future,7,7,2024-06,2024-12,False,,ETHUSDT_24,True,False,True,False,skip,"dated delivery contract, not a perpetual",,,,
+ETHUSDT_250328,dated_future,7,7,2024-09,2025-03,False,,ETHUSDT_25,True,False,True,False,skip,"dated delivery contract, not a perpetual",,,,
+ETHUSDT_250627,dated_future,7,7,2024-12,2025-06,False,,ETHUSDT_25,True,False,True,False,skip,"dated delivery contract, not a perpetual",,,,
+ETHUSDT_250926,dated_future,7,7,2025-03,2025-09,False,,ETHUSDT_25,True,False,True,False,skip,"dated delivery contract, not a perpetual",,,,
+ETHUSDT_251226,dated_future,8,8,2025-06,2026-01,False,,ETHUSDT_25,True,False,True,False,skip,"dated delivery contract, not a perpetual",,,,
+ETHUSDT_260327,dated_future,8,8,2025-09,2026-04,False,,ETHUSDT_26,True,False,True,False,skip,"dated delivery contract, not a perpetual",,,,
+ETHUSDT_260626,dated_future,7,7,2025-12,2026-06,False,,ETHUSDT_26,True,False,True,False,skip,"dated delivery contract, not a perpetual",,,,
+ETHUSDT_260925,dated_future,7,7,2026-03,2026-09,False,,ETHUSDT_26,True,False,True,False,skip,"dated delivery contract, not a perpetual",,,,
+ETHUSDT_261225,dated_future,6,6,2026-06,2026-11,True,COIN,ETHUSDT_26,True,False,True,False,skip,"dated delivery contract, not a perpetual",,,,
+ETHUSDT_270326,dated_future,3,3,2026-09,2026-11,True,COIN,ETHUSDT_27,True,False,True,False,skip,"dated delivery contract, not a perpetual",,,,
+ETHWUSDT,usdt_perp,37,37,2023-11,2026-11,True,COIN,ETHW,False,False,False,True,coin,,36.0,1.0,2.0,35.0
+ETNUSDT,usdt_perp,1,1,2026-11,2026-11,True,EQUITY,ETN,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,1.0,0.0,1.0
+EULUSDT,usdt_perp,14,14,2025-10,2026-11,True,COIN,EUL,False,False,False,True,coin,,13.0,1.0,2.0,12.0
+EVAAUSDT,usdt_perp,14,14,2025-10,2026-11,True,COIN,EVAA,False,False,False,True,coin,,13.0,1.0,5.0,9.0
+EWJUSDT,usdt_perp,9,9,2026-03,2026-11,True,EQUITY,EWJ,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,9.0,0.0,9.0
+EWTUSDT,usdt_perp,6,6,2026-06,2026-11,True,EQUITY,EWT,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,6.0,0.0,6.0
+EWYUSDT,usdt_perp,9,9,2026-03,2026-11,True,EQUITY,EWY,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,9.0,0.0,9.0
+EWZSUSDT,usdt_perp,2,2,2026-10,2026-11,True,EQUITY,EWZS,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,2.0,0.0,2.0
+EWZUSDT,usdt_perp,6,6,2026-06,2026-11,True,EQUITY,EWZ,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,6.0,0.0,6.0
+FARTCOINUSDT,usdt_perp,24,24,2024-12,2026-11,True,COIN,FARTCOIN,False,False,False,True,coin,,23.0,1.0,22.0,2.0
+FETUSDT,usdt_perp,47,47,2023-01,2026-11,True,COIN,FET,False,False,False,True,coin,,46.0,1.0,45.0,2.0
+FFUSDT,usdt_perp,15,15,2025-09,2026-11,True,COIN,FF,False,False,False,True,coin,,14.0,1.0,6.0,9.0
+FHEUSDT,usdt_perp,20,20,2025-04,2026-11,True,COIN,FHE,False,False,False,True,coin,,19.0,1.0,6.0,14.0
+FIDAUSDT,usdt_perp,27,27,2024-09,2026-11,True,COIN,FIDA,False,False,False,True,coin,,26.0,1.0,2.0,25.0
+FIGHTUSDT,usdt_perp,11,11,2026-01,2026-11,True,COIN,FIGHT,False,False,False,True,coin,,10.0,1.0,2.0,9.0
+FILBUSD,other,18,18,2022-07,2023-12,False,,FIL,True,False,False,False,skip,not a USDT or USDC contract,,,,
+FILUSDC,usdc_perp,32,32,2024-04,2026-11,True,COIN,FIL,True,False,False,False,skip,USDC-margined perp (quote not USDT),,,,
+FILUSDT,usdt_perp,74,74,2020-10,2026-11,True,COIN,FIL,False,False,False,True,coin,,73.0,1.0,73.0,1.0
+FIOUSDT,usdt_perp,27,27,2024-09,2026-11,True,COIN,FIO,False,False,False,True,coin,,26.0,1.0,0.0,27.0
+FISUSDT,usdt_perp,20,20,2025-04,2026-11,True,COIN,FIS,False,False,False,True,coin,,19.0,1.0,2.0,18.0
+FLEXUSDT,usdt_perp,5,5,2026-07,2026-11,True,EQUITY,FLEX,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,5.0,0.0,5.0
+FLMUSDT,usdt_perp,75,75,2020-09,2026-11,True,COIN,FLM,False,False,False,True,coin,,74.0,1.0,27.0,48.0
+FLNCUSDT,usdt_perp,7,7,2026-05,2026-11,True,EQUITY,FLNC,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,7.0,0.0,7.0
+FLOCKUSDT,usdt_perp,15,15,2025-09,2026-11,True,COIN,FLOCK,False,False,False,True,coin,,14.0,1.0,2.0,13.0
+FLOWUSDT,usdt_perp,58,58,2022-02,2026-11,True,COIN,FLOW,False,False,False,True,coin,,57.0,1.0,25.0,33.0
+FLUIDUSDT,usdt_perp,15,15,2025-09,2026-11,True,COIN,FLUID,False,False,False,True,coin,,14.0,1.0,0.0,15.0
+FLUXUSDT,usdt_perp,27,27,2024-09,2026-11,True,COIN,FLUX,False,False,False,True,coin,,26.0,1.0,0.0,27.0
+FOGOUSDT,usdt_perp,11,11,2026-01,2026-11,True,COIN,FOGO,False,False,False,True,coin,,10.0,1.0,0.0,11.0
+FOLKSUSDT,usdt_perp,13,13,2025-11,2026-11,True,COIN,FOLKS,False,False,False,True,coin,,12.0,1.0,2.0,11.0
+FOOTBALLUSDT,usdt_perp,21,21,2022-09,2024-05,False,,FOOTBALL,False,False,False,True,coin,,21.0,0.0,7.0,14.0
+FORMUSDT,usdt_perp,21,21,2025-03,2026-11,True,COIN,FORM,False,False,False,True,coin,,20.0,1.0,3.0,18.0
+FORTHUSDT,usdt_perp,20,20,2025-04,2026-11,True,COIN,FORTH,False,False,False,True,coin,,19.0,1.0,0.0,20.0
+FRAXUSDT,usdt_perp,11,11,2026-01,2026-11,True,COIN,FRAX,False,False,False,False,coin,,0.0,11.0,0.0,11.0
+FRHCUSDT,usdt_perp,1,1,2026-11,2026-11,True,EQUITY,FRHC,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,1.0,0.0,1.0
+FRONTUSDT,usdt_perp,13,13,2023-09,2024-09,False,,FRONT,False,False,False,True,coin,,13.0,0.0,7.0,6.0
+FTMBUSD,other,20,20,2022-05,2023-12,False,,FTM,True,False,False,False,skip,not a USDT or USDC contract,,,,
+FTMUSDT,usdt_perp,75,75,2020-09,2026-11,True,COIN,FTM,False,False,False,True,coin,,74.0,1.0,74.0,1.0
+FTTBUSD,other,28,28,2021-09,2023-12,False,,FTT,True,False,False,False,skip,not a USDT or USDC contract,,,,
+FTTUSDT,usdt_perp,56,56,2022-04,2026-11,True,COIN,FTT,False,False,False,True,coin,,55.0,1.0,0.0,56.0
+FUNUSDT,usdt_perp,21,21,2025-03,2026-11,True,COIN,FUN,False,False,False,True,coin,,20.0,1.0,5.0,16.0
+FUSDT,usdt_perp,18,18,2025-06,2026-11,True,COIN,F,False,False,False,False,coin,,0.0,18.0,0.0,18.0
+FWDIUSDT,usdt_perp,5,5,2026-07,2026-11,True,EQUITY,FWDI,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,5.0,0.0,5.0
+FXSUSDT,usdt_perp,47,47,2023-01,2026-11,True,COIN,FXS,False,False,False,True,coin,,46.0,1.0,5.0,42.0
+GALABUSD,other,20,20,2022-05,2023-12,False,,GALA,True,False,False,False,skip,not a USDT or USDC contract,,,,
+GALAUSDT,usdt_perp,63,63,2021-09,2026-11,True,COIN,GALA,False,False,False,True,coin,,62.0,1.0,62.0,1.0
+GALBUSD,other,20,20,2022-05,2023-12,False,,GAL,True,False,False,False,skip,not a USDT or USDC contract,,,,
+GALUSDT,usdt_perp,27,27,2022-05,2024-07,False,,GAL,False,False,False,True,coin,,27.0,0.0,11.0,16.0
+GASUSDT,usdt_perp,38,38,2023-10,2026-11,True,COIN,GAS,False,False,False,True,coin,,37.0,1.0,8.0,30.0
+GDXUSDT,usdt_perp,4,4,2026-08,2026-11,True,EQUITY,GDX,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,4.0,0.0,4.0
+GENIUSUSDT,usdt_perp,8,8,2026-04,2026-11,True,COIN,GENIUS,False,False,False,True,coin,,7.0,1.0,2.0,6.0
+GEVUSDT,usdt_perp,5,5,2026-07,2026-11,True,EQUITY,GEV,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,5.0,0.0,5.0
+GHSTUSDT,usdt_perp,27,27,2024-09,2026-11,True,COIN,GHST,False,False,False,True,coin,,26.0,1.0,0.0,27.0
+GIGADEVUSDT,usdt_perp,4,4,2026-08,2026-11,True,HK_EQUITY,GIGADEV,False,False,False,False,not_coin,exchangeInfo underlyingType=HK_EQUITY (['TradFi']),0.0,4.0,0.0,4.0
+GIGGLEUSDT,usdt_perp,14,14,2025-10,2026-11,True,COIN,GIGGLE,False,False,False,True,coin,,13.0,1.0,9.0,5.0
+GLMRUSDT,usdt_perp,39,39,2023-09,2026-11,True,COIN,GLMR,False,False,False,True,coin,,38.0,1.0,0.0,39.0
+GLMUSDT,usdt_perp,34,34,2024-02,2026-11,True,COIN,GLM,False,False,False,True,coin,,33.0,1.0,7.0,27.0
+GLWUSDT,usdt_perp,6,6,2026-06,2026-11,True,EQUITY,GLW,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,6.0,0.0,6.0
+GMEUSDT,usdt_perp,6,6,2026-06,2026-11,True,EQUITY,GME,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,6.0,0.0,6.0
+GMTBUSD,other,20,20,2022-05,2023-12,False,,GMT,True,False,False,False,skip,not a USDT or USDC contract,,,,
+GMTUSDT,usdt_perp,57,57,2022-03,2026-11,True,COIN,GMT,False,False,False,True,coin,,56.0,1.0,37.0,20.0
+GMXUSDT,usdt_perp,46,46,2023-02,2026-11,True,COIN,GMX,False,False,False,True,coin,,45.0,1.0,2.0,44.0
+GOATUSDT,usdt_perp,26,26,2024-10,2026-11,True,COIN,GOAT,False,False,False,True,coin,,25.0,1.0,9.0,17.0
+GOOGLUSDT,usdt_perp,9,9,2026-03,2026-11,True,EQUITY,GOOGL,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,9.0,0.0,9.0
+GPROUSDT,usdt_perp,3,3,2026-09,2026-11,True,EQUITY,GPRO,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,3.0,0.0,3.0
+GPSUSDT,usdt_perp,22,22,2025-02,2026-11,True,COIN,GPS,False,False,False,True,coin,,21.0,1.0,6.0,16.0
+GRAMUSDT,usdt_perp,5,5,2026-07,2026-11,True,COIN,GRAM,False,False,False,True,coin,,4.0,1.0,0.0,5.0
+GRASSUSDT,usdt_perp,25,25,2024-11,2026-11,True,COIN,GRASS,False,False,False,True,coin,,24.0,1.0,4.0,21.0
+GRIFFAINUSDT,usdt_perp,23,23,2025-01,2026-11,True,COIN,GRIFFAIN,False,False,False,True,coin,,22.0,1.0,6.0,17.0
+GRTUSDT,usdt_perp,72,72,2020-12,2026-11,True,COIN,GRT,False,False,False,True,coin,,71.0,1.0,71.0,1.0
+GRVTUSDT,usdt_perp,5,5,2026-07,2026-11,True,COIN,GRVT,False,False,False,True,coin,,4.0,1.0,2.0,3.0
+GSUSDT,usdt_perp,5,5,2026-07,2026-11,True,EQUITY,GS,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,5.0,0.0,5.0
+GTCUSDT,usdt_perp,66,66,2021-06,2026-11,True,COIN,GTC,False,False,False,True,coin,,65.0,1.0,24.0,42.0
+GTLBUSDT,usdt_perp,3,3,2026-09,2026-11,True,EQUITY,GTLB,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,3.0,0.0,3.0
+GUAUSDT,usdt_perp,12,12,2025-12,2026-11,True,COIN,GUA,False,False,False,True,coin,,11.0,1.0,3.0,9.0
+GUNUSDT,usdt_perp,21,21,2025-03,2026-11,True,COIN,GUN,False,False,False,True,coin,,20.0,1.0,6.0,15.0
+GUSDT,usdt_perp,28,28,2024-08,2026-11,True,COIN,G,False,False,False,False,coin,,0.0,28.0,0.0,28.0
+GWEIUSDT,usdt_perp,11,11,2026-01,2026-11,True,COIN,GWEI,False,False,False,True,coin,,10.0,1.0,8.0,3.0
+HAEDALUSDT,usdt_perp,19,19,2025-05,2026-11,True,COIN,HAEDAL,False,False,False,True,coin,,18.0,1.0,4.0,15.0
+HANAUSDT,usdt_perp,15,15,2025-09,2026-11,True,COIN,HANA,False,False,False,True,coin,,14.0,1.0,4.0,11.0
+HANMIUSDT,usdt_perp,4,4,2026-08,2026-11,True,KR_EQUITY,HANMI,False,False,False,False,not_coin,exchangeInfo underlyingType=KR_EQUITY (['TradFi']),0.0,4.0,0.0,4.0
+HBARUSDC,usdc_perp,21,21,2025-03,2026-11,True,COIN,HBAR,True,False,False,False,skip,USDC-margined perp (quote not USDT),,,,
+HBARUSDT,usdt_perp,69,69,2021-03,2026-11,True,COIN,HBAR,False,False,False,True,coin,,68.0,1.0,56.0,13.0
+HDUSDT,usdt_perp,7,7,2026-05,2026-11,True,EQUITY,HD,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,7.0,0.0,7.0
+HEIUSDT,usdt_perp,22,22,2025-02,2026-11,True,COIN,HEI,False,False,False,True,coin,,21.0,1.0,5.0,17.0
+HEMIUSDT,usdt_perp,16,16,2025-08,2026-11,True,COIN,HEMI,False,False,False,True,coin,,15.0,1.0,5.0,11.0
+HFTUSDT,usdt_perp,44,44,2023-04,2026-11,True,COIN,HFT,False,False,False,True,coin,,43.0,1.0,2.0,42.0
+HIFIUSDT,usdt_perp,39,39,2023-09,2026-11,True,COIN,HIFI,False,False,False,True,coin,,38.0,1.0,7.0,32.0
+HIGHUSDT,usdt_perp,46,46,2023-02,2026-11,True,COIN,HIGH,False,False,False,True,coin,,45.0,1.0,15.0,31.0
+HIMSUSDT,usdt_perp,6,6,2026-06,2026-11,True,EQUITY,HIMS,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,6.0,0.0,6.0
+HIPPOUSDT,usdt_perp,25,25,2024-11,2026-11,True,COIN,HIPPO,False,False,False,True,coin,,24.0,1.0,4.0,21.0
+HIVEUSDT,usdt_perp,24,24,2024-12,2026-11,True,COIN,HIVE,False,False,False,True,coin,,23.0,1.0,2.0,22.0
+HK0625USDT,usdt_perp,3,3,2026-09,2026-11,True,HK_EQUITY,HK0625,False,False,False,False,not_coin,exchangeInfo underlyingType=HK_EQUITY (['TradFi']),0.0,3.0,0.0,3.0
+HK0700USDT,usdt_perp,5,5,2026-07,2026-11,True,HK_EQUITY,HK0700,False,False,False,False,not_coin,exchangeInfo underlyingType=HK_EQUITY (['TradFi']),0.0,5.0,0.0,5.0
+HK0992USDT,usdt_perp,3,3,2026-09,2026-11,True,HK_EQUITY,HK0992,False,False,False,False,not_coin,exchangeInfo underlyingType=HK_EQUITY (['TradFi']),0.0,3.0,0.0,3.0
+HK1810USDT,usdt_perp,5,5,2026-07,2026-11,True,HK_EQUITY,HK1810,False,False,False,False,not_coin,exchangeInfo underlyingType=HK_EQUITY (['TradFi']),0.0,5.0,0.0,5.0
+HK1888USDT,usdt_perp,1,1,2026-11,2026-11,True,HK_EQUITY,HK1888,False,False,False,False,not_coin,exchangeInfo underlyingType=HK_EQUITY (['TradFi']),0.0,1.0,0.0,1.0
+HMSTRUSDT,usdt_perp,27,27,2024-09,2026-11,True,COIN,HMSTR,False,False,False,True,coin,,26.0,1.0,6.0,21.0
+HNTUSDT,usdt_perp,45,45,2020-09,2024-05,False,,HNT,False,False,False,True,coin,,45.0,0.0,28.0,17.0
+HOLOUSDT,usdt_perp,15,15,2025-09,2026-11,True,COIN,HOLO,False,False,False,True,coin,,14.0,1.0,0.0,15.0
+HOMEUSDT,usdt_perp,18,18,2025-06,2026-11,True,COIN,HOME,False,False,False,True,coin,,17.0,1.0,4.0,14.0
+HOODUSDT,usdt_perp,10,10,2026-02,2026-11,True,EQUITY,HOOD,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,10.0,0.0,10.0
+HOOKUSDT,usdt_perp,47,47,2023-01,2026-11,True,COIN,HOOK,False,False,False,True,coin,,46.0,1.0,14.0,33.0
+HOTUSDT,usdt_perp,69,69,2021-03,2026-11,True,COIN,HOT,False,False,False,True,coin,,68.0,1.0,24.0,45.0
+HPEUSDT,usdt_perp,6,6,2026-06,2026-11,True,EQUITY,HPE,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,6.0,0.0,6.0
+HUMAUSDT,usdt_perp,19,19,2025-05,2026-11,True,COIN,HUMA,False,False,False,True,coin,,18.0,1.0,4.0,15.0
+HUSDT,usdt_perp,18,18,2025-06,2026-11,True,COIN,H,False,False,False,False,coin,,0.0,18.0,0.0,18.0
+HUTUSDT,usdt_perp,3,3,2026-09,2026-11,True,EQUITY,HUT,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,3.0,0.0,3.0
+HYPERUSDT,usdt_perp,20,20,2025-04,2026-11,True,COIN,HYPER,False,False,False,True,coin,,19.0,1.0,4.0,16.0
+HYPEUSDC,usdc_perp,1,1,2026-11,2026-11,True,COIN,HYPE,True,False,False,False,skip,USDC-margined perp (quote not USDT),,,,
+HYPEUSDT,usdt_perp,19,19,2025-05,2026-11,True,COIN,HYPE,False,False,False,True,coin,,20.0,0.0,17.0,2.0
+HYUNDAIUSDT,usdt_perp,6,6,2026-06,2026-11,True,KR_EQUITY,HYUNDAI,False,False,False,False,not_coin,exchangeInfo underlyingType=KR_EQUITY (['TradFi']),0.0,6.0,0.0,6.0
+IBITUSDT,usdt_perp,1,1,2026-11,2026-11,True,EQUITY,IBIT,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,1.0,0.0,1.0
+IBKRUSDT,usdt_perp,2,2,2026-10,2026-11,True,EQUITY,IBKR,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,2.0,0.0,2.0
+IBMUSDT,usdt_perp,6,6,2026-06,2026-11,True,EQUITY,IBM,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,6.0,0.0,6.0
+ICNTUSDT,usdt_perp,17,17,2025-07,2026-11,True,COIN,ICNT,False,False,False,True,coin,,16.0,1.0,2.0,15.0
+ICPBUSD,other,10,10,2022-06,2023-03,False,,ICP,True,False,False,False,skip,not a USDT or USDC contract,,,,
+ICPUSDT,usdt_perp,67,67,2021-05,2026-11,True,COIN,ICP,False,False,False,True,coin,,66.0,1.0,66.0,1.0
+ICPUSDT_SETTLED,dated_future,9,9,2022-01,2022-09,False,,ICPUSDT_SET,True,False,True,False,skip,"dated delivery contract, not a perpetual",,,,
+ICXUSDT,usdt_perp,75,75,2020-09,2026-11,True,COIN,ICX,False,False,False,True,coin,,74.0,1.0,25.0,50.0
+IDEXUSDT,usdt_perp,43,43,2023-05,2026-11,True,COIN,IDEX,False,False,False,True,coin,,42.0,1.0,0.0,43.0
+IDOLUSDT,usdt_perp,17,17,2025-07,2026-11,True,COIN,IDOL,False,False,False,True,coin,,16.0,1.0,2.0,15.0
+IDUSDT,usdt_perp,45,45,2023-03,2026-11,True,COIN,ID,False,False,False,True,coin,,44.0,1.0,15.0,30.0
+IGVUSDT,usdt_perp,1,1,2026-11,2026-11,True,EQUITY,IGV,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,1.0,0.0,1.0
+ILVUSDT,usdt_perp,37,37,2023-11,2026-11,True,COIN,ILV,False,False,False,True,coin,,36.0,1.0,2.0,35.0
+IMXUSDT,usdt_perp,58,58,2022-02,2026-11,True,COIN,IMX,False,False,False,True,coin,,57.0,1.0,27.0,31.0
+INITUSDT,usdt_perp,20,20,2025-04,2026-11,True,COIN,INIT,False,False,False,True,coin,,19.0,1.0,6.0,14.0
+INJUSDT,usdt_perp,52,52,2022-08,2026-11,True,COIN,INJ,False,False,False,True,coin,,51.0,1.0,49.0,3.0
+INTCUSDT,usdt_perp,10,10,2026-02,2026-11,True,EQUITY,INTC,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,10.0,0.0,10.0
+INTWUSDT,usdt_perp,5,5,2026-07,2026-11,True,EQUITY,INTW,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,5.0,0.0,5.0
+INUSDT,usdt_perp,16,16,2025-08,2026-11,True,COIN,IN,False,False,False,True,coin,,15.0,1.0,4.0,12.0
+INXUSDT,usdt_perp,11,11,2026-01,2026-11,True,COIN,INX,False,False,False,True,coin,,10.0,1.0,2.0,9.0
+IONQUSDT,usdt_perp,4,4,2026-08,2026-11,True,EQUITY,IONQ,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,4.0,0.0,4.0
+IOSTUSDT,usdt_perp,82,82,2020-02,2026-11,True,COIN,IOST,False,False,False,True,coin,,81.0,1.0,24.0,58.0
+IOTAUSDT,usdt_perp,82,82,2020-02,2026-11,True,COIN,IOTA,False,False,False,True,coin,,81.0,1.0,27.0,55.0
+IOTXUSDT,usdt_perp,64,64,2021-08,2026-11,True,COIN,IOTX,False,False,False,True,coin,,63.0,1.0,14.0,50.0
+IOUSDT,usdt_perp,30,30,2024-06,2026-11,True,COIN,IO,False,False,False,True,coin,,29.0,1.0,10.0,20.0
+IPUSDC,usdc_perp,21,21,2025-03,2026-11,True,COIN,IP,True,False,False,False,skip,USDC-margined perp (quote not USDT),,,,
+IPUSDT,usdt_perp,22,22,2025-02,2026-11,True,COIN,IP,False,False,False,True,coin,,21.0,1.0,11.0,11.0
+IRENUSDT,usdt_perp,6,6,2026-06,2026-11,True,EQUITY,IREN,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,6.0,0.0,6.0
+IRUSDT,usdt_perp,12,12,2025-12,2026-11,True,COIN,IR,False,False,False,True,coin,,11.0,1.0,0.0,12.0
+IRYSUSDT,usdt_perp,13,13,2025-11,2026-11,True,COIN,IRYS,False,False,False,True,coin,,12.0,1.0,2.0,11.0
+IWMUSDT,usdt_perp,6,6,2026-06,2026-11,True,EQUITY,IWM,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,6.0,0.0,6.0
+JASMYUSDT,usdt_perp,56,56,2022-04,2026-11,True,COIN,JASMY,False,False,False,True,coin,,55.0,1.0,30.0,26.0
+JCTUSDT,usdt_perp,13,13,2025-11,2026-11,True,COIN,JCT,False,False,False,True,coin,,12.0,1.0,2.0,11.0
+JELLYJELLYUSDT,usdt_perp,21,21,2025-03,2026-11,True,COIN,JELLYJELLY,False,False,False,True,coin,,20.0,1.0,9.0,12.0
+JNJUSDT,usdt_perp,1,1,2026-11,2026-11,True,EQUITY,JNJ,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,1.0,0.0,1.0
+JOEUSDT,usdt_perp,45,45,2023-03,2026-11,True,COIN,JOE,False,False,False,True,coin,,44.0,1.0,6.0,39.0
+JPMUSDT,usdt_perp,7,7,2026-05,2026-11,True,EQUITY,JPM,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,7.0,0.0,7.0
+JSTUSDT,usdt_perp,20,20,2025-04,2026-11,True,COIN,JST,False,False,False,True,coin,,19.0,1.0,0.0,20.0
+JTOUSDT,usdt_perp,36,36,2023-12,2026-11,True,COIN,JTO,False,False,False,True,coin,,35.0,1.0,22.0,14.0
+JUPUSDT,usdt_perp,35,35,2024-01,2026-11,True,COIN,JUP,False,False,False,False,coin,,0.0,35.0,0.0,35.0
+KAIAUSDT,usdt_perp,24,24,2024-12,2026-11,True,COIN,KAIA,False,False,False,True,coin,,23.0,1.0,2.0,22.0
+KAITOUSDC,usdc_perp,21,21,2025-03,2026-11,True,COIN,KAITO,True,False,False,False,skip,USDC-margined perp (quote not USDT),,,,
+KAITOUSDT,usdt_perp,22,22,2025-02,2026-11,True,COIN,KAITO,False,False,False,True,coin,,21.0,1.0,12.0,10.0
+KASUSDT,usdt_perp,37,37,2023-11,2026-11,True,COIN,KAS,False,False,False,True,coin,,36.0,1.0,4.0,33.0
+KATUSDT,usdt_perp,9,9,2026-03,2026-11,True,COIN,KAT,False,False,False,True,coin,,8.0,1.0,3.0,6.0
+KAVAUSDT,usdt_perp,77,77,2020-07,2026-11,True,COIN,KAVA,False,False,False,True,coin,,76.0,1.0,76.0,1.0
+KDAUSDT,usdt_perp,27,27,2024-09,2026-11,True,COIN,KDA,False,False,False,True,coin,,26.0,1.0,0.0,27.0
+KEEPUSDT,usdt_perp,9,9,2021-06,2022-02,False,,KEEP,False,False,False,True,coin,,9.0,0.0,8.0,1.0
+KERNELUSDT,usdt_perp,20,20,2025-04,2026-11,True,COIN,KERNEL,False,False,False,True,coin,,19.0,1.0,2.0,18.0
+KEYUSDT,usdt_perp,43,43,2023-05,2026-11,True,COIN,KEY,False,False,False,True,coin,,42.0,1.0,2.0,41.0
+KGENUSDT,usdt_perp,14,14,2025-10,2026-11,True,COIN,KGEN,False,False,False,True,coin,,13.0,1.0,0.0,14.0
+KITEUSDT,usdt_perp,14,14,2025-10,2026-11,True,COIN,KITE,False,False,False,True,coin,,13.0,1.0,5.0,9.0
+KLACUSDT,usdt_perp,6,6,2026-06,2026-11,True,EQUITY,KLAC,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,6.0,0.0,6.0
+KLAYUSDT,usdt_perp,62,62,2021-10,2026-11,True,COIN,KLAY,False,False,False,True,coin,,61.0,1.0,11.0,51.0
+KMNOUSDT,usdt_perp,24,24,2024-12,2026-11,True,COIN,KMNO,False,False,False,True,coin,,23.0,1.0,0.0,24.0
+KNCUSDT,usdt_perp,78,78,2020-06,2026-11,True,COIN,KNC,False,False,False,True,coin,,77.0,1.0,33.0,45.0
+KODEX200USDT,usdt_perp,4,4,2026-08,2026-11,True,KR_EQUITY,KODEX200,False,False,False,False,not_coin,exchangeInfo underlyingType=KR_EQUITY (['TradFi']),0.0,4.0,0.0,4.0
+KOMAUSDT,usdt_perp,24,24,2024-12,2026-11,True,COIN,KOMA,False,False,False,True,coin,,23.0,1.0,2.0,22.0
+KORUUSDT,usdt_perp,6,6,2026-06,2026-11,True,EQUITY,KORU,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,6.0,0.0,6.0
+KOUSDT,usdt_perp,4,4,2026-08,2026-11,True,EQUITY,KO,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,4.0,0.0,4.0
+KSMUSDT,usdt_perp,74,74,2020-10,2026-11,True,COIN,KSM,False,False,False,True,coin,,73.0,1.0,32.0,42.0
+KSTRUSDT,usdt_perp,5,5,2026-07,2026-11,True,EQUITY,KSTR,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,5.0,0.0,5.0
+KUAISHOUUSDT,usdt_perp,4,4,2026-08,2026-11,True,HK_EQUITY,KUAISHOU,False,False,False,False,not_coin,exchangeInfo underlyingType=HK_EQUITY (['TradFi']),0.0,4.0,0.0,4.0
+LABUSDT,usdt_perp,14,14,2025-10,2026-11,True,COIN,LAB,False,False,False,True,coin,,13.0,1.0,9.0,5.0
+LAUSDT,usdt_perp,18,18,2025-06,2026-11,True,COIN,LA,False,False,False,True,coin,,17.0,1.0,8.0,10.0
+LAYERUSDT,usdt_perp,22,22,2025-02,2026-11,True,COIN,LAYER,False,False,False,True,coin,,21.0,1.0,7.0,15.0
+LDOBUSD,other,18,18,2022-07,2023-12,False,,LDO,True,False,False,False,skip,not a USDT or USDC contract,,,,
+LDOUSDT,usdt_perp,51,51,2022-09,2026-11,True,COIN,LDO,False,False,False,True,coin,,50.0,1.0,46.0,5.0
+LENDUSDT,usdt_perp,5,5,2020-07,2020-11,False,,LEND,False,False,False,True,coin,,5.0,0.0,2.0,3.0
+LEVERBUSD,other,18,18,2022-07,2023-12,False,,LEVER,True,False,False,False,skip,not a USDT or USDC contract,,,,
+LEVERUSDT,usdt_perp,45,45,2023-03,2026-11,True,COIN,LEVER,False,False,False,True,coin,,44.0,1.0,10.0,35.0
+LGELECTRONICSUSDT,usdt_perp,4,4,2026-08,2026-11,True,KR_EQUITY,LGELECTRONICS,False,False,False,False,not_coin,exchangeInfo underlyingType=KR_EQUITY (['TradFi']),0.0,4.0,0.0,4.0
+LIGHTUSDT,usdt_perp,15,15,2025-09,2026-11,True,COIN,LIGHT,False,False,False,True,coin,,14.0,1.0,5.0,10.0
+LINAUSDT,usdt_perp,69,69,2021-03,2026-11,True,COIN,LINA,False,False,False,True,coin,,68.0,1.0,31.0,38.0
+LINEAUSDT,usdt_perp,15,15,2025-09,2026-11,True,COIN,LINEA,False,False,False,True,coin,,14.0,1.0,3.0,12.0
+LINKBUSD,other,19,19,2022-06,2023-12,False,,LINK,True,False,False,False,skip,not a USDT or USDC contract,,,,
+LINKUSDC,usdc_perp,34,34,2024-02,2026-11,True,COIN,LINK,True,False,False,False,skip,USDC-margined perp (quote not USDT),,,,
+LINKUSDT,usdt_perp,83,83,2020-01,2026-11,True,COIN,LINK,False,False,False,True,coin,,82.0,1.0,82.0,1.0
+LISTAUSDT,usdt_perp,30,30,2024-06,2026-11,True,COIN,LISTA,False,False,False,True,coin,,29.0,1.0,3.0,27.0
+LITEUSDT,usdt_perp,7,7,2026-05,2026-11,True,EQUITY,LITE,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,7.0,0.0,7.0
+LITUSDT,usdt_perp,70,70,2021-02,2026-11,True,COIN,LIT,False,False,False,True,coin,,69.0,1.0,36.0,34.0
+LITUSDTSETTLED,other,1,1,2025-12,2025-12,False,,LITUSDTSET,True,False,False,False,skip,not a USDT or USDC contract,,,,
+LLYUSDT,usdt_perp,6,6,2026-06,2026-11,True,EQUITY,LLY,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,6.0,0.0,6.0
+LOKAUSDT,usdt_perp,27,27,2024-09,2026-11,True,COIN,LOKA,False,False,False,True,coin,,26.0,1.0,0.0,27.0
+LOOMUSDT,usdt_perp,38,38,2023-10,2026-11,True,COIN,LOOM,False,False,False,True,coin,,37.0,1.0,4.0,34.0
+LPTUSDT,usdt_perp,61,61,2021-11,2026-11,True,COIN,LPT,False,False,False,True,coin,,60.0,1.0,25.0,36.0
+LQTYUSDT,usdt_perp,45,45,2023-03,2026-11,True,COIN,LQTY,False,False,False,True,coin,,44.0,1.0,9.0,36.0
+LRCUSDT,usdt_perp,74,74,2020-10,2026-11,True,COIN,LRC,False,False,False,True,coin,,73.0,1.0,32.0,42.0
+LRCXUSDT,usdt_perp,6,6,2026-06,2026-11,True,EQUITY,LRCX,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,6.0,0.0,6.0
+LSKUSDT,usdt_perp,35,35,2024-01,2026-11,True,COIN,LSK,False,False,False,True,coin,,34.0,1.0,4.0,31.0
+LTCBUSD,other,18,18,2022-07,2023-12,False,,LTC,True,False,False,False,skip,not a USDT or USDC contract,,,,
+LTCUSDC,usdc_perp,32,32,2024-04,2026-11,True,COIN,LTC,True,False,False,False,skip,USDC-margined perp (quote not USDT),,,,
+LTCUSDT,usdt_perp,83,83,2020-01,2026-11,True,COIN,LTC,False,False,False,True,coin,,82.0,1.0,82.0,1.0
+LUMIAUSDT,usdt_perp,24,24,2024-12,2026-11,True,COIN,LUMIA,False,False,False,True,coin,,23.0,1.0,0.0,24.0
+LUNA2BUSD,other,10,10,2022-06,2023-03,False,,LUNA2,True,False,False,False,skip,not a USDT or USDC contract,,,,
+LUNA2USDT,usdt_perp,51,51,2022-09,2026-11,True,COIN,LUNA2,False,False,False,True,coin,,50.0,1.0,20.0,31.0
+LUNABUSD,other,1,1,2022-05,2022-05,False,,LUNA,True,False,False,False,skip,not a USDT or USDC contract,,,,
+LUNAUSDT,usdt_perp,17,17,2021-01,2022-05,False,,LUNA,False,False,False,True,coin,,17.0,0.0,16.0,1.0
+LYNUSDT,usdt_perp,14,14,2025-10,2026-11,True,COIN,LYN,False,False,False,True,coin,,13.0,1.0,5.0,9.0
+LYTEUSDT,usdt_perp,4,4,2026-08,2026-11,True,EQUITY,LYTE,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,4.0,0.0,4.0
+MAGICUSDT,usdt_perp,47,47,2023-01,2026-11,True,COIN,MAGIC,False,False,False,True,coin,,46.0,1.0,19.0,28.0
+MAGMAUSDT,usdt_perp,12,12,2025-12,2026-11,True,COIN,MAGMA,False,False,False,True,coin,,11.0,1.0,5.0,7.0
+MANAUSDT,usdt_perp,69,69,2021-03,2026-11,True,COIN,MANA,False,False,False,True,coin,,68.0,1.0,68.0,1.0
+MANTAUSDT,usdt_perp,35,35,2024-01,2026-11,True,COIN,MANTA,False,False,False,True,coin,,34.0,1.0,7.0,28.0
+MANTRAUSDT,usdt_perp,9,9,2026-03,2026-11,True,COIN,MANTRA,False,False,False,True,coin,,8.0,1.0,0.0,9.0
+MARAUSDT,usdt_perp,4,4,2026-08,2026-11,True,EQUITY,MARA,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,4.0,0.0,4.0
+MARSCOINUSDT,usdt_perp,3,3,2026-09,2026-11,True,COIN,MARSCOIN,False,False,False,True,coin,,4.0,0.0,2.0,1.0
+MASKUSDT,usdt_perp,64,64,2021-08,2026-11,True,COIN,MASK,False,False,False,True,coin,,63.0,1.0,63.0,1.0
+MATICBUSD,other,18,18,2022-07,2023-12,False,,MATIC,True,False,False,False,skip,not a USDT or USDC contract,,,,
+MATICUSDC,usdc_perp,6,6,2024-04,2024-09,False,,MATIC,True,False,False,False,skip,USDC-margined perp (quote not USDT),,,,
+MATICUSDT,usdt_perp,48,48,2020-10,2024-09,False,,MATIC,False,False,False,True,coin,,48.0,0.0,48.0,0.0
+MAVIAUSDT,usdt_perp,34,34,2024-02,2026-11,True,COIN,MAVIA,False,False,False,True,coin,,33.0,1.0,4.0,30.0
+MAVIAUSDTSETTLED,other,1,1,2025-03,2025-03,False,,MAVIAUSDTSET,True,False,False,False,skip,not a USDT or USDC contract,,,,
+MAVUSDT,usdt_perp,42,42,2023-06,2026-11,True,COIN,MAV,False,False,False,True,coin,,41.0,1.0,7.0,35.0
+MBLUSDT,usdt_perp,7,7,2023-11,2024-05,False,,MBL,False,False,False,True,coin,,7.0,0.0,0.0,7.0
+MBOXUSDT,usdt_perp,28,28,2024-08,2026-11,True,COIN,MBOX,False,False,False,True,coin,,27.0,1.0,0.0,28.0
+MCDUSDT,usdt_perp,2,2,2026-10,2026-11,True,EQUITY,MCD,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,2.0,0.0,2.0
+MDBUSDT,usdt_perp,3,3,2026-09,2026-11,True,EQUITY,MDB,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,3.0,0.0,3.0
+MDTUSDT,usdt_perp,42,42,2023-06,2026-11,True,EQUITY,MDT,False,True,False,False,coin,,0.0,42.0,0.0,42.0
+MDTUSDTSETTLED,other,1,1,2026-10,2026-10,False,,MDTUSDTSET,True,False,False,False,skip,not a USDT or USDC contract,,,,
+MEGAUSDT,usdt_perp,11,11,2026-01,2026-11,True,COIN,MEGA,False,False,False,True,coin,,10.0,1.0,0.0,11.0
+MEITUANUSDT,usdt_perp,4,4,2026-08,2026-11,True,HK_EQUITY,MEITUAN,False,False,False,False,not_coin,exchangeInfo underlyingType=HK_EQUITY (['TradFi']),0.0,4.0,0.0,4.0
+MELANIAUSDT,usdt_perp,23,23,2025-01,2026-11,True,COIN,MELANIA,False,False,False,True,coin,,22.0,1.0,3.0,20.0
+MELIUSDT,usdt_perp,2,2,2026-10,2026-11,True,EQUITY,MELI,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,2.0,0.0,2.0
+MEMEFIUSDT,usdt_perp,20,20,2025-04,2026-11,True,COIN,MEMEFI,False,False,False,True,coin,,19.0,1.0,2.0,18.0
+MEMEUSDT,usdt_perp,37,37,2023-11,2026-11,True,COIN,MEME,False,False,False,True,coin,,36.0,1.0,16.0,21.0
+MERLUSDT,usdt_perp,19,19,2025-05,2026-11,True,COIN,MERL,False,False,False,True,coin,,18.0,1.0,5.0,14.0
+METAUSDT,usdt_perp,9,9,2026-03,2026-11,True,EQUITY,META,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,9.0,0.0,9.0
+METISUSDT,usdt_perp,33,33,2024-03,2026-11,True,COIN,METIS,False,False,False,True,coin,,32.0,1.0,0.0,33.0
+METUSDT,usdt_perp,14,14,2025-10,2026-11,True,COIN,MET,False,False,False,True,coin,,13.0,1.0,2.0,12.0
+MEUSDT,usdt_perp,24,24,2024-12,2026-11,True,COIN,ME,False,False,False,True,coin,,23.0,1.0,4.0,20.0
+MEWUSDT,usdt_perp,30,30,2024-06,2026-11,True,COIN,MEW,False,False,False,True,coin,,29.0,1.0,10.0,20.0
+MILKUSDT,usdt_perp,19,19,2025-05,2026-11,True,COIN,MILK,False,False,False,True,coin,,18.0,1.0,0.0,19.0
+MINAUSDT,usdt_perp,46,46,2023-02,2026-11,True,COIN,MINA,False,False,False,True,coin,,45.0,1.0,11.0,35.0
+MINAUSDTSETTLED,other,1,1,2023-02,2023-02,False,,MINAUSDTSET,True,False,False,False,skip,not a USDT or USDC contract,,,,
+MINIMAXUSDT,usdt_perp,5,5,2026-07,2026-11,True,HK_EQUITY,MINIMAX,False,False,False,False,not_coin,exchangeInfo underlyingType=HK_EQUITY (['TradFi']),0.0,5.0,0.0,5.0
+MIRAUSDT,usdt_perp,15,15,2025-09,2026-11,True,COIN,MIRA,False,False,False,True,coin,,14.0,1.0,2.0,13.0
+MITOUSDT,usdt_perp,16,16,2025-08,2026-11,True,COIN,MITO,False,False,False,True,coin,,15.0,1.0,2.0,14.0
+MKRUSDT,usdt_perp,76,76,2020-08,2026-11,True,COIN,MKR,False,False,False,True,coin,,75.0,1.0,75.0,1.0
+MLNUSDT,usdt_perp,21,21,2025-03,2026-11,True,COIN,MLN,False,False,False,True,coin,,20.0,1.0,2.0,19.0
+MMTUSDT,usdt_perp,13,13,2025-11,2026-11,True,COIN,MMT,False,False,False,True,coin,,12.0,1.0,5.0,8.0
+MOCAUSDT,usdt_perp,24,24,2024-12,2026-11,True,COIN,MOCA,False,False,False,True,coin,,23.0,1.0,2.0,22.0
+MONUSDT,usdt_perp,14,14,2025-10,2026-11,True,COIN,MON,False,False,False,True,coin,,13.0,1.0,7.0,7.0
+MOODENGUSDT,usdt_perp,26,26,2024-10,2026-11,True,COIN,MOODENG,False,False,False,True,coin,,25.0,1.0,12.0,14.0
+MOONSHOTUSDT,usdt_perp,3,3,2026-09,2026-11,True,PREMARKET,MOONSHOT,False,False,False,False,not_coin,"exchangeInfo underlyingType=PREMARKET (['TradFi', 'Pre-IPO'])",0.0,3.0,0.0,3.0
+MORPHOUSDT,usdt_perp,25,25,2024-11,2026-11,True,COIN,MORPHO,False,False,False,True,coin,,24.0,1.0,3.0,22.0
+MOVEUSDT,usdt_perp,24,24,2024-12,2026-11,True,COIN,MOVE,False,False,False,True,coin,,23.0,1.0,8.0,16.0
+MOVRUSDT,usdt_perp,36,36,2023-12,2026-11,True,COIN,MOVR,False,False,False,True,coin,,35.0,1.0,7.0,29.0
+MPUSDT,usdt_perp,3,3,2026-09,2026-11,True,EQUITY,MP,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,3.0,0.0,3.0
+MRKUSDT,usdt_perp,4,4,2026-08,2026-11,True,EQUITY,MRK,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,4.0,0.0,4.0
+MRNAUSDT,usdt_perp,4,4,2026-08,2026-11,True,EQUITY,MRNA,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,4.0,0.0,4.0
+MRVLUSDT,usdt_perp,7,7,2026-05,2026-11,True,EQUITY,MRVL,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,7.0,0.0,7.0
+MSFTUSDT,usdt_perp,8,8,2026-04,2026-11,True,EQUITY,MSFT,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,8.0,0.0,8.0
+MSTRUSDT,usdt_perp,10,10,2026-02,2026-11,True,EQUITY,MSTR,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,10.0,0.0,10.0
+MSTUUSDT,usdt_perp,2,2,2026-10,2026-11,True,EQUITY,MSTU,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,2.0,0.0,2.0
+MTLUSDT,usdt_perp,69,69,2021-03,2026-11,True,COIN,MTL,False,False,False,True,coin,,68.0,1.0,29.0,40.0
+MUBARAKUSDT,usdt_perp,21,21,2025-03,2026-11,True,COIN,MUBARAK,False,False,False,True,coin,,20.0,1.0,7.0,14.0
+MUSDT,usdt_perp,17,17,2025-07,2026-11,True,COIN,M,False,False,False,False,coin,,0.0,17.0,0.0,17.0
+MUUSDT,usdt_perp,8,8,2026-04,2026-11,True,EQUITY,MU,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,8.0,0.0,8.0
+MUUUSDT,usdt_perp,5,5,2026-07,2026-11,True,EQUITY,MUU,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,5.0,0.0,5.0
+MVLLUSDT,usdt_perp,6,6,2026-06,2026-11,True,EQUITY,MVLL,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,6.0,0.0,6.0
+MYROUSDT,usdt_perp,33,33,2024-03,2026-11,True,COIN,MYRO,False,False,False,True,coin,,32.0,1.0,7.0,26.0
+MYXUSDT,usdt_perp,18,18,2025-06,2026-11,True,COIN,MYX,False,False,False,True,coin,,17.0,1.0,10.0,8.0
+NAORISUSDT,usdt_perp,17,17,2025-07,2026-11,True,COIN,NAORIS,False,False,False,True,coin,,16.0,1.0,5.0,12.0
+NATGASUSDT,usdt_perp,8,8,2026-04,2026-11,True,COMMODITY,NATGAS,False,False,False,False,not_coin,exchangeInfo underlyingType=COMMODITY (['TradFi']),0.0,8.0,0.0,8.0
+NAVERUSDT,usdt_perp,4,4,2026-08,2026-11,True,KR_EQUITY,NAVER,False,False,False,False,not_coin,exchangeInfo underlyingType=KR_EQUITY (['TradFi']),0.0,4.0,0.0,4.0
+NBISUSDT,usdt_perp,7,7,2026-05,2026-11,True,EQUITY,NBIS,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,7.0,0.0,7.0
+NEARBUSD,other,20,20,2022-05,2023-12,False,,NEAR,True,False,False,False,skip,not a USDT or USDC contract,,,,
+NEARUSDC,usdc_perp,32,32,2024-04,2026-11,True,COIN,NEAR,True,False,False,False,skip,USDC-margined perp (quote not USDT),,,,
+NEARUSDT,usdt_perp,74,74,2020-10,2026-11,True,COIN,NEAR,False,False,False,True,coin,,73.0,1.0,73.0,1.0
+NEIROETHUSDT,usdt_perp,27,27,2024-09,2026-11,True,COIN,NEIROETH,True,False,False,True,not_coin,"crypto_universe.not_a_coin: stablecoin, fiat, gold, wrapped, leveraged or ratio",26.0,1.0,7.0,20.0
+NEIROUSDT,usdt_perp,27,27,2024-09,2026-11,True,COIN,NEIRO,False,False,False,True,coin,,26.0,1.0,15.0,12.0
+NEOUSDC,usdc_perp,32,32,2024-04,2026-11,True,COIN,NEO,True,False,False,False,skip,USDC-margined perp (quote not USDT),,,,
+NEOUSDT,usdt_perp,82,82,2020-02,2026-11,True,COIN,NEO,False,False,False,True,coin,,81.0,1.0,81.0,1.0
+NETUSDT,usdt_perp,4,4,2026-08,2026-11,True,EQUITY,NET,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,4.0,0.0,4.0
+NEWTUSDT,usdt_perp,18,18,2025-06,2026-11,True,COIN,NEWT,False,False,False,True,coin,,17.0,1.0,2.0,16.0
+NFLXUSDT,usdt_perp,6,6,2026-06,2026-11,True,EQUITY,NFLX,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,6.0,0.0,6.0
+NFPUSDT,usdt_perp,36,36,2023-12,2026-11,True,COIN,NFP,False,False,False,True,coin,,35.0,1.0,4.0,32.0
+NIGHTUSDT,usdt_perp,12,12,2025-12,2026-11,True,COIN,NIGHT,False,False,False,True,coin,,11.0,1.0,3.0,9.0
+NILUSDT,usdt_perp,21,21,2025-03,2026-11,True,COIN,NIL,False,False,False,True,coin,,20.0,1.0,6.0,15.0
+NIOUSDT,usdt_perp,1,1,2026-11,2026-11,True,EQUITY,NIO,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,1.0,0.0,1.0
+NKEUSDT,usdt_perp,3,3,2026-09,2026-11,True,EQUITY,NKE,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,3.0,0.0,3.0
+NKNUSDT,usdt_perp,68,68,2021-04,2026-11,True,COIN,NKN,False,False,False,True,coin,,67.0,1.0,23.0,45.0
+NMRUSDT,usdt_perp,42,42,2023-06,2026-11,True,COIN,NMR,False,False,False,True,coin,,41.0,1.0,9.0,33.0
+NOKUSDT,usdt_perp,6,6,2026-06,2026-11,True,EQUITY,NOK,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,6.0,0.0,6.0
+NOMUSDT,usdt_perp,14,14,2025-10,2026-11,True,COIN,NOM,False,False,False,True,coin,,13.0,1.0,5.0,9.0
+NOTUSDT,usdt_perp,31,31,2024-05,2026-11,True,COIN,NOT,False,False,False,True,coin,,30.0,1.0,11.0,20.0
+NOWUSDT,usdt_perp,6,6,2026-06,2026-11,True,EQUITY,NOW,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,6.0,0.0,6.0
+NTRNUSDT,usdt_perp,37,37,2023-11,2026-11,True,COIN,NTRN,False,False,False,True,coin,,36.0,1.0,3.0,34.0
+NULSUSDT,usdt_perp,28,28,2024-08,2026-11,True,COIN,NULS,False,False,False,True,coin,,27.0,1.0,0.0,28.0
+NUUSDT,usdt_perp,6,6,2021-10,2026-11,True,EQUITY,NU,False,True,False,False,coin,,0.0,6.0,0.0,6.0
+NVDAUSDT,usdt_perp,9,9,2026-03,2026-11,True,EQUITY,NVDA,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,9.0,0.0,9.0
+NVDLUSDT,usdt_perp,3,3,2026-09,2026-11,True,EQUITY,NVDL,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,3.0,0.0,3.0
+NVOUSDT,usdt_perp,6,6,2026-06,2026-11,True,EQUITY,NVO,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,6.0,0.0,6.0
+NXPCUSDT,usdt_perp,19,19,2025-05,2026-11,True,COIN,NXPC,False,False,False,True,coin,,18.0,1.0,2.0,17.0
+OBOLUSDT,usdt_perp,19,19,2025-05,2026-11,True,COIN,OBOL,False,False,False,True,coin,,18.0,1.0,0.0,19.0
+OCEANUSDT,usdt_perp,73,73,2020-11,2026-11,True,COIN,OCEAN,False,False,False,True,coin,,72.0,1.0,37.0,36.0
+OGNUSDT,usdt_perp,68,68,2021-04,2026-11,True,COIN,OGN,False,False,False,True,coin,,67.0,1.0,21.0,47.0
+OGUSDT,usdt_perp,19,19,2025-05,2026-11,True,COIN,OG,False,False,False,True,coin,,18.0,1.0,3.0,16.0
+OKLOUSDT,usdt_perp,3,3,2026-09,2026-11,True,EQUITY,OKLO,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,3.0,0.0,3.0
+OLUSDT,usdt_perp,18,18,2025-06,2026-11,True,COIN,OL,False,False,False,True,coin,,17.0,1.0,0.0,18.0
+OMGUSDT,usdt_perp,77,77,2020-07,2026-11,True,COIN,OMG,False,False,False,True,coin,,76.0,1.0,31.0,46.0
+OMNIUSDT,usdt_perp,32,32,2024-04,2026-11,True,COIN,OMNI,False,False,False,True,coin,,31.0,1.0,6.0,26.0
+OMUSDT,usdt_perp,34,34,2024-02,2026-11,True,COIN,OM,False,False,False,True,coin,,33.0,1.0,21.0,13.0
+ONDOUSDT,usdt_perp,35,35,2024-01,2026-11,True,COIN,ONDO,False,False,False,True,coin,,34.0,1.0,33.0,2.0
+ONDSUSDT,usdt_perp,6,6,2026-06,2026-11,True,EQUITY,ONDS,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,6.0,0.0,6.0
+ONEUSDT,usdt_perp,69,69,2021-03,2026-11,True,COIN,ONE,False,False,False,True,coin,,68.0,1.0,23.0,46.0
+ONGUSDT,usdt_perp,37,37,2023-11,2026-11,True,COIN,ONG,False,False,False,True,coin,,36.0,1.0,8.0,29.0
+ONTUSDT,usdt_perp,82,82,2020-02,2026-11,True,COIN,ONT,False,False,False,True,coin,,81.0,1.0,32.0,50.0
+ONUSDT,usdt_perp,14,14,2025-10,2026-11,True,COIN,ON,False,False,False,True,coin,,13.0,1.0,5.0,9.0
+OPENAIUSDT,usdt_perp,7,7,2026-05,2026-11,True,PREMARKET,OPENAI,False,False,False,False,not_coin,"exchangeInfo underlyingType=PREMARKET (['Pre-IPO', 'TradFi'])",0.0,7.0,0.0,7.0
+OPENUSDT,usdt_perp,15,15,2025-09,2026-11,True,COIN,OPEN,False,False,False,True,coin,,14.0,1.0,2.0,13.0
+OPGUSDT,usdt_perp,8,8,2026-04,2026-11,True,COIN,OPG,False,False,False,True,coin,,7.0,1.0,3.0,5.0
+OPNUSDT,usdt_perp,10,10,2026-02,2026-11,True,COIN,OPN,False,False,False,True,coin,,9.0,1.0,4.0,6.0
+OPUSDT,usdt_perp,54,54,2022-06,2026-11,True,COIN,OP,False,False,False,True,coin,,53.0,1.0,53.0,1.0
+ORBSUSDT,usdt_perp,38,38,2023-10,2026-11,True,COIN,ORBS,False,False,False,True,coin,,37.0,1.0,2.0,36.0
+ORCAUSDT,usdt_perp,24,24,2024-12,2026-11,True,COIN,ORCA,False,False,False,True,coin,,23.0,1.0,8.0,16.0
+ORCLUSDT,usdt_perp,7,7,2026-05,2026-11,True,EQUITY,ORCL,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,7.0,0.0,7.0
+ORDERUSDT,usdt_perp,15,15,2025-09,2026-11,True,COIN,ORDER,False,False,False,True,coin,,14.0,1.0,0.0,15.0
+ORDIUSDC,usdc_perp,34,34,2024-02,2026-11,True,COIN,ORDI,True,False,False,False,skip,USDC-margined perp (quote not USDT),,,,
+ORDIUSDT,usdt_perp,37,37,2023-11,2026-11,True,COIN,ORDI,False,False,False,True,coin,,36.0,1.0,28.0,9.0
+OURAUSDT,usdt_perp,3,3,2026-09,2026-11,True,PREMARKET,OURA,False,False,False,False,not_coin,"exchangeInfo underlyingType=PREMARKET (['Pre-IPO', 'TradFi'])",0.0,3.0,0.0,3.0
+OUSDT,usdt_perp,6,6,2026-06,2026-11,True,COIN,O,False,False,False,False,coin,,0.0,6.0,0.0,6.0
+OXTUSDT,usdt_perp,40,40,2023-08,2026-11,True,COIN,OXT,False,False,False,True,coin,,39.0,1.0,2.0,38.0
+OXYUSDT,usdt_perp,2,2,2026-10,2026-11,True,EQUITY,OXY,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,2.0,0.0,2.0
+PANWUSDT,usdt_perp,5,5,2026-07,2026-11,True,EQUITY,PANW,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,5.0,0.0,5.0
+PARTIUSDT,usdt_perp,21,21,2025-03,2026-11,True,COIN,PARTI,False,False,False,True,coin,,20.0,1.0,6.0,15.0
+PATHUSDT,usdt_perp,3,3,2026-09,2026-11,True,EQUITY,PATH,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,3.0,0.0,3.0
+PAXGUSDT,usdt_perp,21,21,2025-03,2026-11,True,COIN,PAXG,True,False,False,False,not_coin,"crypto_universe.not_a_coin: stablecoin, fiat, gold, wrapped, leveraged or ratio",0.0,21.0,0.0,21.0
+PAYPUSDT,usdt_perp,9,9,2026-03,2026-11,True,EQUITY,PAYP,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,9.0,0.0,9.0
+PDDUSDT,usdt_perp,4,4,2026-08,2026-11,True,EQUITY,PDD,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,4.0,0.0,4.0
+PENDLEUSDT,usdt_perp,41,41,2023-07,2026-11,True,COIN,PENDLE,False,False,False,True,coin,,40.0,1.0,25.0,16.0
+PENGUSDT,usdt_perp,5,5,2026-07,2026-11,True,EQUITY,PENG,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,5.0,0.0,5.0
+PENGUUSDC,usdc_perp,17,17,2025-07,2026-11,True,COIN,PENGU,True,False,False,False,skip,USDC-margined perp (quote not USDT),,,,
+PENGUUSDT,usdt_perp,24,24,2024-12,2026-11,True,COIN,PENGU,False,False,False,True,coin,,23.0,1.0,22.0,2.0
+PEOPLEUSDT,usdt_perp,60,60,2021-12,2026-11,True,COIN,PEOPLE,False,False,False,True,coin,,59.0,1.0,39.0,21.0
+PERPUSDT,usdt_perp,45,45,2023-03,2026-11,True,COIN,PERP,False,False,False,True,coin,,44.0,1.0,5.0,40.0
+PFEUSDT,usdt_perp,2,2,2026-10,2026-11,True,EQUITY,PFE,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,2.0,0.0,2.0
+PHAROSUSDT,usdt_perp,7,7,2026-05,2026-11,True,COIN,PHAROS,False,False,False,True,coin,,6.0,1.0,0.0,7.0
+PHAUSDT,usdt_perp,24,24,2024-12,2026-11,True,COIN,PHA,False,False,False,True,coin,,23.0,1.0,6.0,18.0
+PHBBUSD,other,16,16,2022-09,2023-12,False,,PHB,True,False,False,False,skip,not a USDT or USDC contract,,,,
+PHBUSDT,usdt_perp,46,46,2023-02,2026-11,True,COIN,PHB,False,False,False,True,coin,,45.0,1.0,6.0,40.0
+PIEVERSEUSDT,usdt_perp,13,13,2025-11,2026-11,True,COIN,PIEVERSE,False,False,False,True,coin,,12.0,1.0,5.0,8.0
+PIPPINUSDT,usdt_perp,23,23,2025-01,2026-11,True,COIN,PIPPIN,False,False,False,True,coin,,22.0,1.0,12.0,11.0
+PIXELUSDT,usdt_perp,34,34,2024-02,2026-11,True,COIN,PIXEL,False,False,False,True,coin,,33.0,1.0,9.0,25.0
+PLAYUSDT,usdt_perp,17,17,2025-07,2026-11,True,COIN,PLAY,False,False,False,True,coin,,16.0,1.0,9.0,8.0
+PLTRUSDT,usdt_perp,10,10,2026-02,2026-11,True,EQUITY,PLTR,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,10.0,0.0,10.0
+PLUMEUSDT,usdt_perp,21,21,2025-03,2026-11,True,COIN,PLUME,False,False,False,True,coin,,20.0,1.0,0.0,21.0
+PNUTUSDC,usdc_perp,21,21,2025-03,2026-11,True,COIN,PNUT,True,False,False,False,skip,USDC-margined perp (quote not USDT),,,,
+PNUTUSDT,usdt_perp,25,25,2024-11,2026-11,True,COIN,PNUT,False,False,False,True,coin,,24.0,1.0,11.0,14.0
+POLUSDT,usdt_perp,27,27,2024-09,2026-11,True,COIN,POL,False,False,False,True,coin,,26.0,1.0,12.0,15.0
+POLYXUSDT,usdt_perp,38,38,2023-10,2026-11,True,COIN,POLYX,False,False,False,True,coin,,37.0,1.0,7.0,31.0
+PONKEUSDT,usdt_perp,25,25,2024-11,2026-11,True,COIN,PONKE,False,False,False,True,coin,,24.0,1.0,0.0,25.0
+PONSUSDT,usdt_perp,3,3,2026-09,2026-11,True,COIN,PONS,False,False,False,True,coin,,2.0,1.0,0.0,3.0
+POPCATUSDT,usdt_perp,28,28,2024-08,2026-11,True,COIN,POPCAT,False,False,False,True,coin,,27.0,1.0,13.0,15.0
+POPMARTUSDT,usdt_perp,5,5,2026-07,2026-11,True,HK_EQUITY,POPMART,False,False,False,False,not_coin,exchangeInfo underlyingType=HK_EQUITY (['TradFi']),0.0,5.0,0.0,5.0
+PORT3USDT,usdt_perp,18,18,2025-06,2026-11,True,COIN,PORT3,False,False,False,True,coin,,17.0,1.0,0.0,18.0
+PORTALUSDT,usdt_perp,34,34,2024-02,2026-11,True,COIN,PORTAL,False,False,False,True,coin,,33.0,1.0,7.0,27.0
+POWERUSDT,usdt_perp,12,12,2025-12,2026-11,True,COIN,POWER,False,False,False,True,coin,,11.0,1.0,3.0,9.0
+POWRUSDT,usdt_perp,38,38,2023-10,2026-11,True,COIN,POWR,False,False,False,True,coin,,37.0,1.0,3.0,35.0
+PREDICTUSDT,usdt_perp,2,2,2026-10,2026-11,True,COIN,PREDICT,False,False,False,False,coin,,0.0,2.0,0.0,2.0
+PRLUSDT,usdt_perp,8,8,2026-04,2026-11,True,COIN,PRL,False,False,False,True,coin,,7.0,1.0,2.0,6.0
+PROMPTUSDT,usdt_perp,20,20,2025-04,2026-11,True,COIN,PROMPT,False,False,False,True,coin,,19.0,1.0,2.0,18.0
+PROMUSDT,usdt_perp,23,23,2025-01,2026-11,True,COIN,PROM,False,False,False,True,coin,,22.0,1.0,3.0,20.0
+PROVEUSDT,usdt_perp,16,16,2025-08,2026-11,True,COIN,PROVE,False,False,False,True,coin,,15.0,1.0,2.0,14.0
+PTBUSDT,usdt_perp,15,15,2025-09,2026-11,True,COIN,PTB,False,False,False,True,coin,,14.0,1.0,2.0,13.0
+PUFFERUSDT,usdt_perp,18,18,2025-06,2026-11,True,COIN,PUFFER,False,False,False,True,coin,,17.0,1.0,0.0,18.0
+PUMPBTCUSDT,usdt_perp,18,18,2025-06,2026-11,True,COIN,PUMPBTC,True,False,False,True,not_coin,"crypto_universe.not_a_coin: stablecoin, fiat, gold, wrapped, leveraged or ratio",17.0,1.0,2.0,16.0
+PUMPUSDT,usdt_perp,20,20,2025-04,2026-11,True,COIN,PUMP,False,False,False,True,coin,,19.0,1.0,16.0,4.0
+PUMPUSDTSETTLED,other,1,1,2025-07,2025-07,False,,PUMPUSDTSET,True,False,False,False,skip,not a USDT or USDC contract,,,,
+PUNDIXUSDT,usdt_perp,20,20,2025-04,2026-11,True,COIN,PUNDIX,False,False,False,True,coin,,19.0,1.0,2.0,18.0
+PYPLUSDT,usdt_perp,5,5,2026-07,2026-11,True,EQUITY,PYPL,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,5.0,0.0,5.0
+PYTHUSDT,usdt_perp,37,37,2023-11,2026-11,True,COIN,PYTH,False,False,False,True,coin,,36.0,1.0,12.0,25.0
+QCOMUSDT,usdt_perp,7,7,2026-05,2026-11,True,EQUITY,QCOM,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,7.0,0.0,7.0
+QNTUSDT,usdt_perp,50,50,2022-10,2026-11,True,COIN,QNT,False,False,False,True,coin,,49.0,1.0,5.0,45.0
+QNTXUSDT,usdt_perp,7,7,2026-05,2026-11,True,EQUITY,QNTX,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,7.0,0.0,7.0
+QQQUSDT,usdt_perp,8,8,2026-04,2026-11,True,EQUITY,QQQ,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,8.0,0.0,8.0
+QTUMUSDT,usdt_perp,82,82,2020-02,2026-11,True,COIN,QTUM,False,False,False,True,coin,,81.0,1.0,81.0,1.0
+QUICKUSDT,usdt_perp,27,27,2024-09,2026-11,True,COIN,QUICK,False,False,False,True,coin,,26.0,1.0,0.0,27.0
+QUSDT,usdt_perp,15,15,2025-09,2026-11,True,COIN,Q,False,False,False,False,coin,,0.0,15.0,0.0,15.0
+RADUSDT,usdt_perp,43,43,2023-05,2026-11,True,COIN,RAD,False,False,False,True,coin,,42.0,1.0,4.0,39.0
+RAMUSDT,usdt_perp,4,4,2026-08,2026-11,True,EQUITY,RAM,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,4.0,0.0,4.0
+RAREUSDT,usdt_perp,28,28,2024-08,2026-11,True,COIN,RARE,False,False,False,True,coin,,27.0,1.0,7.0,21.0
+RAVEUSDT,usdt_perp,12,12,2025-12,2026-11,True,COIN,RAVE,False,False,False,True,coin,,11.0,1.0,6.0,6.0
+RAYSOLUSDT,usdt_perp,24,24,2024-12,2026-11,True,COIN,RAYSOL,False,False,False,True,coin,,23.0,1.0,5.0,19.0
+RAYUSDT,usdt_perp,64,64,2021-08,2026-11,True,COIN,RAY,False,False,False,True,coin,,63.0,1.0,6.0,58.0
+RDDTUSDT,usdt_perp,4,4,2026-08,2026-11,True,EQUITY,RDDT,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,4.0,0.0,4.0
+RDNTUSDT,usdt_perp,44,44,2023-04,2026-11,True,COIN,RDNT,False,False,False,True,coin,,43.0,1.0,9.0,35.0
+RDWUSDT,usdt_perp,2,2,2026-10,2026-11,True,EQUITY,RDW,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,2.0,0.0,2.0
+RECALLUSDT,usdt_perp,14,14,2025-10,2026-11,True,COIN,RECALL,False,False,False,True,coin,,13.0,1.0,0.0,14.0
+REDUSDT,usdt_perp,21,21,2025-03,2026-11,True,COIN,RED,False,False,False,True,coin,,20.0,1.0,4.0,17.0
+REEFUSDT,usdt_perp,70,70,2021-02,2026-11,True,COIN,REEF,False,False,False,True,coin,,69.0,1.0,24.0,46.0
+REIUSDT,usdt_perp,27,27,2024-09,2026-11,True,COIN,REI,False,False,False,True,coin,,26.0,1.0,0.0,27.0
+RENDERUSDT,usdt_perp,29,29,2024-07,2026-11,True,COIN,RENDER,False,False,False,True,coin,,28.0,1.0,20.0,9.0
+RENUSDT,usdt_perp,74,74,2020-10,2026-11,True,COIN,REN,False,False,False,True,coin,,73.0,1.0,33.0,41.0
+RESOLVUSDT,usdt_perp,18,18,2025-06,2026-11,True,COIN,RESOLV,False,False,False,True,coin,,17.0,1.0,8.0,10.0
+REUSDT,usdt_perp,6,6,2026-06,2026-11,True,COIN,RE,False,False,False,True,coin,,5.0,1.0,3.0,3.0
+REZUSDT,usdt_perp,32,32,2024-04,2026-11,True,COIN,REZ,False,False,False,True,coin,,31.0,1.0,8.0,24.0
+RIFUSDT,usdt_perp,38,38,2023-10,2026-11,True,COIN,RIF,False,False,False,True,coin,,37.0,1.0,3.0,35.0
+RIVERUSDT,usdt_perp,14,14,2025-10,2026-11,True,COIN,RIVER,False,False,False,True,coin,,13.0,1.0,7.0,7.0
+RIVNUSDT,usdt_perp,6,6,2026-06,2026-11,True,EQUITY,RIVN,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,6.0,0.0,6.0
+RKLBUSDT,usdt_perp,7,7,2026-05,2026-11,True,EQUITY,RKLB,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,7.0,0.0,7.0
+RLCUSDT,usdt_perp,77,77,2020-07,2026-11,True,COIN,RLC,False,False,False,True,coin,,76.0,1.0,33.0,44.0
+RLSUSDT,usdt_perp,12,12,2025-12,2026-11,True,COIN,RLS,False,False,False,True,coin,,11.0,1.0,2.0,10.0
+RNDRUSDT,usdt_perp,18,18,2023-02,2024-07,False,,RNDR,False,False,False,True,coin,,18.0,0.0,17.0,1.0
+ROBOUSDT,usdt_perp,10,10,2026-02,2026-11,True,COIN,ROBO,False,False,False,True,coin,,9.0,1.0,2.0,8.0
+RONINUSDT,usdt_perp,34,34,2024-02,2026-11,True,COIN,RONIN,False,False,False,True,coin,,33.0,1.0,2.0,32.0
+ROSEUSDT,usdt_perp,60,60,2021-12,2026-11,True,COIN,ROSE,False,False,False,True,coin,,59.0,1.0,25.0,35.0
+RPLUSDT,usdt_perp,27,27,2024-09,2026-11,True,COIN,RPL,False,False,False,True,coin,,26.0,1.0,0.0,27.0
+RSRUSDT,usdt_perp,74,74,2020-10,2026-11,True,COIN,RSR,False,False,False,True,coin,,73.0,1.0,34.0,40.0
+RUMUSDT,usdt_perp,3,3,2026-09,2026-11,True,EQUITY,RUM,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,3.0,0.0,3.0
+RUNEUSDT,usdt_perp,75,75,2020-09,2026-11,True,COIN,RUNE,False,False,False,True,coin,,74.0,1.0,74.0,1.0
+RVNUSDT,usdt_perp,70,70,2021-02,2026-11,True,COIN,RVN,False,False,False,True,coin,,69.0,1.0,20.0,50.0
+RVVUSDT,usdt_perp,14,14,2025-10,2026-11,True,COIN,RVV,False,False,False,True,coin,,13.0,1.0,2.0,12.0
+SAFEUSDT,usdt_perp,26,26,2024-10,2026-11,True,COIN,SAFE,False,False,False,True,coin,,25.0,1.0,0.0,26.0
+SAGAUSDT,usdt_perp,32,32,2024-04,2026-11,True,COIN,SAGA,False,False,False,True,coin,,31.0,1.0,12.0,20.0
+SAHARAUSDT,usdt_perp,18,18,2025-06,2026-11,True,COIN,SAHARA,False,False,False,True,coin,,17.0,1.0,9.0,9.0
+SAMSUNGEMUSDT,usdt_perp,4,4,2026-08,2026-11,True,KR_EQUITY,SAMSUNGEM,False,False,False,False,not_coin,exchangeInfo underlyingType=KR_EQUITY (['TradFi']),0.0,4.0,0.0,4.0
+SAMSUNGUSDT,usdt_perp,6,6,2026-06,2026-11,True,KR_EQUITY,SAMSUNG,False,False,False,False,not_coin,exchangeInfo underlyingType=KR_EQUITY (['TradFi']),0.0,6.0,0.0,6.0
+SANDBUSD,other,18,18,2022-07,2023-12,False,,SAND,True,False,False,False,skip,not a USDT or USDC contract,,,,
+SANDUSDT,usdt_perp,71,71,2021-01,2026-11,True,COIN,SAND,False,False,False,True,coin,,70.0,1.0,70.0,1.0
+SANTOSUSDT,usdt_perp,26,26,2024-10,2026-11,True,COIN,SANTOS,False,False,False,True,coin,,25.0,1.0,0.0,26.0
+SAPIENUSDT,usdt_perp,16,16,2025-08,2026-11,True,COIN,SAPIEN,False,False,False,True,coin,,15.0,1.0,5.0,11.0
+SCRTUSDT,usdt_perp,25,25,2024-11,2026-11,True,COIN,SCRT,False,False,False,True,coin,,24.0,1.0,0.0,25.0
+SCRUSDT,usdt_perp,26,26,2024-10,2026-11,True,COIN,SCR,False,False,False,True,coin,,25.0,1.0,3.0,23.0
+SCUSDT,usdt_perp,68,68,2021-04,2026-11,True,COIN,SC,False,False,False,True,coin,,67.0,1.0,6.0,62.0
+SECZUSDT,usdt_perp,3,3,2026-09,2026-11,True,EQUITY,SECZ,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,3.0,0.0,3.0
+SEIUSDT,usdt_perp,40,40,2023-08,2026-11,True,COIN,SEI,False,False,False,True,coin,,39.0,1.0,36.0,4.0
+SENTUSDT,usdt_perp,13,13,2025-11,2026-11,True,COIN,SENT,False,False,False,True,coin,,12.0,1.0,4.0,9.0
+SFPUSDT,usdt_perp,70,70,2021-02,2026-11,True,COIN,SFP,False,False,False,True,coin,,69.0,1.0,27.0,43.0
+SHAZUSDT,usdt_perp,5,5,2026-07,2026-11,True,EQUITY,SHAZ,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,5.0,0.0,5.0
+SHELLUSDT,usdt_perp,22,22,2025-02,2026-11,True,COIN,SHELL,False,False,False,True,coin,,21.0,1.0,2.0,20.0
+SHOPUSDT,usdt_perp,4,4,2026-08,2026-11,True,EQUITY,SHOP,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,4.0,0.0,4.0
+SIGNUSDT,usdt_perp,20,20,2025-04,2026-11,True,COIN,SIGN,False,False,False,True,coin,,19.0,1.0,4.0,16.0
+SIRENUSDT,usdt_perp,21,21,2025-03,2026-11,True,COIN,SIREN,False,False,False,True,coin,,20.0,1.0,6.0,15.0
+SKATEUSDT,usdt_perp,18,18,2025-06,2026-11,True,COIN,SKATE,False,False,False,True,coin,,17.0,1.0,0.0,18.0
+SKDDUSDT,usdt_perp,4,4,2026-08,2026-11,True,EQUITY,SKDD,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,4.0,0.0,4.0
+SKHYNIXUSDT,usdt_perp,6,6,2026-06,2026-11,True,KR_EQUITY,SKHYNIX,False,False,False,False,not_coin,exchangeInfo underlyingType=KR_EQUITY (['TradFi']),0.0,6.0,0.0,6.0
+SKHYUSDT,usdt_perp,5,5,2026-07,2026-11,True,EQUITY,SKHY,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,5.0,0.0,5.0
+SKLUSDT,usdt_perp,72,72,2020-12,2026-11,True,COIN,SKL,False,False,False,True,coin,,71.0,1.0,30.0,42.0
+SKRUSDT,usdt_perp,11,11,2026-01,2026-11,True,COIN,SKR,False,False,False,True,coin,,10.0,1.0,5.0,6.0
+SKUUUSDT,usdt_perp,4,4,2026-08,2026-11,True,EQUITY,SKUU,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,4.0,0.0,4.0
+SKYAIUSDT,usdt_perp,19,19,2025-05,2026-11,True,COIN,SKYAI,False,False,False,True,coin,,18.0,1.0,6.0,13.0
+SKYUSDT,usdt_perp,15,15,2025-09,2026-11,True,COIN,SKY,False,False,False,True,coin,,14.0,1.0,0.0,15.0
+SLERFUSDT,usdt_perp,25,25,2024-11,2026-11,True,COIN,SLERF,False,False,False,True,coin,,24.0,1.0,0.0,25.0
+SLPUSDT,usdt_perp,38,38,2023-10,2026-11,True,COIN,SLP,False,False,False,True,coin,,37.0,1.0,0.0,38.0
+SLPUSDTSETTLED,other,1,1,2025-07,2025-07,False,,SLPUSDTSET,True,False,False,False,skip,not a USDT or USDC contract,,,,
+SLXUSDT,usdt_perp,6,6,2026-06,2026-11,True,COIN,SLX,False,False,False,True,coin,,5.0,1.0,3.0,3.0
+SMCIUSDT,usdt_perp,6,6,2026-06,2026-11,True,EQUITY,SMCI,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,6.0,0.0,6.0
+SMHUSDT,usdt_perp,5,5,2026-07,2026-11,True,EQUITY,SMH,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,5.0,0.0,5.0
+SMRUSDT,usdt_perp,2,2,2026-10,2026-11,True,EQUITY,SMR,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,2.0,0.0,2.0
+SNDKUSDT,usdt_perp,8,8,2026-04,2026-11,True,EQUITY,SNDK,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,8.0,0.0,8.0
+SNOWUSDT,usdt_perp,5,5,2026-07,2026-11,True,EQUITY,SNOW,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,5.0,0.0,5.0
+SNPSUSDT,usdt_perp,2,2,2026-10,2026-11,True,EQUITY,SNPS,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,2.0,0.0,2.0
+SNTUSDT,usdt_perp,37,37,2023-11,2026-11,True,COIN,SNT,False,False,False,True,coin,,36.0,1.0,0.0,37.0
+SNXUSDT,usdt_perp,76,76,2020-08,2026-11,True,COIN,SNX,False,False,False,True,coin,,75.0,1.0,75.0,1.0
+SNXXUSDT,usdt_perp,5,5,2026-07,2026-11,True,EQUITY,SNXX,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,5.0,0.0,5.0
+SOFIUSDT,usdt_perp,5,5,2026-07,2026-11,True,EQUITY,SOFI,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,5.0,0.0,5.0
+SOLBUSD,other,28,28,2021-09,2023-12,False,,SOL,True,False,False,False,skip,not a USDT or USDC contract,,,,
+SOLUSDC,usdc_perp,35,35,2024-01,2026-11,True,COIN,SOL,True,False,False,False,skip,USDC-margined perp (quote not USDT),,,,
+SOLUSDT,usdt_perp,75,75,2020-09,2026-11,True,COIN,SOL,False,False,False,True,coin,,74.0,1.0,74.0,1.0
+SOLVUSDT,usdt_perp,23,23,2025-01,2026-11,True,COIN,SOLV,False,False,False,True,coin,,22.0,1.0,3.0,20.0
+SOMIUSDT,usdt_perp,16,16,2025-08,2026-11,True,COIN,SOMI,False,False,False,True,coin,,15.0,1.0,6.0,10.0
+SONICUSDT,usdt_perp,23,23,2025-01,2026-11,True,COIN,SONIC,False,False,False,True,coin,,22.0,1.0,0.0,23.0
+SONYUSDT,usdt_perp,6,6,2026-06,2026-11,True,EQUITY,SONY,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,6.0,0.0,6.0
+SOONUSDT,usdt_perp,19,19,2025-05,2026-11,True,COIN,SOON,False,False,False,True,coin,,18.0,1.0,11.0,8.0
+SOPHUSDT,usdt_perp,19,19,2025-05,2026-11,True,COIN,SOPH,False,False,False,True,coin,,18.0,1.0,7.0,12.0
+SOXLUSDT,usdt_perp,7,7,2026-05,2026-11,True,EQUITY,SOXL,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,7.0,0.0,7.0
+SOXSUSDT,usdt_perp,5,5,2026-07,2026-11,True,EQUITY,SOXS,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,5.0,0.0,5.0
+SOXXUSDT,usdt_perp,1,1,2026-11,2026-11,True,EQUITY,SOXX,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,1.0,0.0,1.0
+SPACEUSDT,usdt_perp,11,11,2026-01,2026-11,True,COIN,SPACE,False,False,False,True,coin,,10.0,1.0,2.0,9.0
+SPCXUSD1,other,5,5,2026-07,2026-11,True,EQUITY,SPCX,True,False,False,False,skip,not a USDT or USDC contract,,,,
+SPCXUSDT,usdt_perp,7,7,2026-05,2026-11,True,EQUITY,SPCX,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,7.0,0.0,7.0
+SPELLUSDT,usdt_perp,51,51,2022-09,2026-11,True,COIN,SPELL,False,False,False,True,coin,,50.0,1.0,11.0,40.0
+SPKUSDT,usdt_perp,18,18,2025-06,2026-11,True,COIN,SPK,False,False,False,True,coin,,17.0,1.0,6.0,12.0
+SPORTFUNUSDT,usdt_perp,11,11,2026-01,2026-11,True,COIN,SPORTFUN,False,False,False,True,coin,,10.0,1.0,0.0,11.0
+SPXUSDT,usdt_perp,24,24,2024-12,2026-11,True,COIN,SPX,False,False,False,True,coin,,23.0,1.0,9.0,15.0
+SPYUSDT,usdt_perp,8,8,2026-04,2026-11,True,EQUITY,SPY,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,8.0,0.0,8.0
+SQDUSDT,usdt_perp,18,18,2025-06,2026-11,True,COIN,SQD,False,False,False,True,coin,,17.0,1.0,4.0,14.0
+SQQQUSDT,usdt_perp,6,6,2026-06,2026-11,True,EQUITY,SQQQ,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,6.0,0.0,6.0
+SRMUSDT,usdt_perp,45,45,2020-09,2024-05,False,,SRM,False,False,False,True,coin,,45.0,0.0,26.0,19.0
+SSVUSDT,usdt_perp,46,46,2023-02,2026-11,True,COIN,SSV,False,False,False,True,coin,,45.0,1.0,10.0,36.0
+STABLEUSDT,usdt_perp,13,13,2025-11,2026-11,True,COIN,STABLE,False,False,False,True,coin,,12.0,1.0,4.0,9.0
+STARUSDT,usdt_perp,7,7,2026-05,2026-11,True,COIN,STAR,False,False,False,True,coin,,6.0,1.0,0.0,7.0
+STBLUSDT,usdt_perp,15,15,2025-09,2026-11,True,COIN,STBL,False,False,False,True,coin,,14.0,1.0,2.0,13.0
+STEEMUSDT,usdt_perp,37,37,2023-11,2026-11,True,COIN,STEEM,False,False,False,True,coin,,36.0,1.0,3.0,34.0
+STGUSDT,usdt_perp,52,52,2022-08,2026-11,True,COIN,STG,False,False,False,True,coin,,51.0,1.0,17.0,35.0
+STMUSDT,usdt_perp,2,2,2026-10,2026-11,True,EQUITY,STM,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,2.0,0.0,2.0
+STMXUSDT,usdt_perp,69,69,2021-03,2026-11,True,COIN,STMX,False,False,False,True,coin,,68.0,1.0,26.0,43.0
+STORJUSDT,usdt_perp,75,75,2020-09,2026-11,True,COIN,STORJ,False,False,False,True,coin,,74.0,1.0,74.0,1.0
+STOUSDT,usdt_perp,20,20,2025-04,2026-11,True,COIN,STO,False,False,False,True,coin,,19.0,1.0,7.0,13.0
+STPTUSDT,usdt_perp,38,38,2023-10,2026-11,True,COIN,STPT,False,False,False,True,coin,,37.0,1.0,0.0,38.0
+STRAXUSDT,usdt_perp,38,38,2023-10,2026-11,True,COIN,STRAX,False,False,False,True,coin,,37.0,1.0,4.0,34.0
+STRCUSDT,usdt_perp,5,5,2026-07,2026-11,True,EQUITY,STRC,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,5.0,0.0,5.0
+STRKUSDT,usdt_perp,34,34,2024-02,2026-11,True,COIN,STRK,False,False,False,True,coin,,33.0,1.0,17.0,17.0
+STXUSDT,usdt_perp,46,46,2023-02,2026-11,True,COIN,STX,False,False,False,True,coin,,45.0,1.0,25.0,21.0
+STXXUSDT,usdt_perp,6,6,2026-06,2026-11,True,EQUITY,STXX,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,6.0,0.0,6.0
+SUIUSDC,usdc_perp,34,34,2024-02,2026-11,True,COIN,SUI,True,False,False,False,skip,USDC-margined perp (quote not USDT),,,,
+SUIUSDT,usdt_perp,43,43,2023-05,2026-11,True,COIN,SUI,False,False,False,True,coin,,42.0,1.0,41.0,2.0
+SUNUSDT,usdt_perp,28,28,2024-08,2026-11,True,COIN,SUN,False,False,False,True,coin,,27.0,1.0,5.0,23.0
+SUPERUSDT,usdt_perp,37,37,2023-11,2026-11,True,COIN,SUPER,False,False,False,True,coin,,36.0,1.0,7.0,30.0
+SUSDT,usdt_perp,23,23,2025-01,2026-11,True,COIN,S,False,False,False,False,coin,,0.0,23.0,0.0,23.0
+SUSHIUSDT,usdt_perp,75,75,2020-09,2026-11,True,COIN,SUSHI,False,False,False,True,coin,,74.0,1.0,74.0,1.0
+SWARMSUSDT,usdt_perp,23,23,2025-01,2026-11,True,COIN,SWARMS,False,False,False,True,coin,,22.0,1.0,5.0,18.0
+SWELLUSDT,usdt_perp,25,25,2024-11,2026-11,True,COIN,SWELL,False,False,False,True,coin,,24.0,1.0,0.0,25.0
+SXPUSDT,usdt_perp,71,71,2020-07,2026-05,False,,SXP,False,False,False,True,coin,,71.0,0.0,71.0,0.0
+SXPUSDTSETTLED,other,1,1,2026-06,2026-06,False,,SXPUSDTSET,True,False,False,False,skip,not a USDT or USDC contract,,,,
+SXTUSDT,usdt_perp,19,19,2025-05,2026-11,True,COIN,SXT,False,False,False,True,coin,,18.0,1.0,4.0,15.0
+SYNUSDT,usdt_perp,28,28,2024-08,2026-11,True,COIN,SYN,False,False,False,True,coin,,27.0,1.0,7.0,21.0
+SYRUPUSDT,usdt_perp,19,19,2025-05,2026-11,True,COIN,SYRUP,False,False,False,False,coin,,0.0,19.0,0.0,19.0
+SYSUSDT,usdt_perp,28,28,2024-08,2026-11,True,COIN,SYS,False,False,False,True,coin,,27.0,1.0,0.0,28.0
+TACUSDT,usdt_perp,17,17,2025-07,2026-11,True,COIN,TAC,False,False,False,True,coin,,16.0,1.0,4.0,13.0
+TAGUSDT,usdt_perp,17,17,2025-07,2026-11,True,COIN,TAG,False,False,False,True,coin,,16.0,1.0,4.0,13.0
+TAIKOUSDT,usdt_perp,18,18,2025-06,2026-11,True,COIN,TAIKO,False,False,False,True,coin,,17.0,1.0,2.0,16.0
+TAKEUSDT,usdt_perp,15,15,2025-09,2026-11,True,COIN,TAKE,False,False,False,True,coin,,14.0,1.0,6.0,9.0
+TANSSIUSDT,usdt_perp,17,17,2025-07,2026-11,True,COIN,TANSSI,False,False,False,True,coin,,16.0,1.0,0.0,17.0
+TAOUSDT,usdt_perp,32,32,2024-04,2026-11,True,COIN,TAO,False,False,False,True,coin,,31.0,1.0,28.0,4.0
+TAUSDT,usdt_perp,17,17,2025-07,2026-11,True,COIN,TA,False,False,False,True,coin,,16.0,1.0,3.0,14.0
+TBTUSDT,usdt_perp,5,5,2026-07,2026-11,True,EQUITY,TBT,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,5.0,0.0,5.0
+TEAMUSDT,usdt_perp,3,3,2026-09,2026-11,True,EQUITY,TEAM,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,3.0,0.0,3.0
+TEMUSDT,usdt_perp,4,4,2026-08,2026-11,True,EQUITY,TEM,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,4.0,0.0,4.0
+TENCENTUSDT,usdt_perp,5,5,2026-07,2026-11,True,HK_EQUITY,TENCENT,False,False,False,False,not_coin,exchangeInfo underlyingType=HK_EQUITY (['TradFi']),0.0,5.0,0.0,5.0
+TERUSDT,usdt_perp,5,5,2026-07,2026-11,True,EQUITY,TER,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,5.0,0.0,5.0
+THETAUSDT,usdt_perp,79,79,2020-05,2026-11,True,COIN,THETA,False,False,False,True,coin,,78.0,1.0,78.0,1.0
+THEUSDT,usdt_perp,25,25,2024-11,2026-11,True,COIN,THE,False,False,False,True,coin,,24.0,1.0,6.0,19.0
+TIAUSDC,usdc_perp,32,32,2024-04,2026-11,True,COIN,TIA,True,False,False,False,skip,USDC-margined perp (quote not USDT),,,,
+TIAUSDT,usdt_perp,38,38,2023-10,2026-11,True,COIN,TIA,False,False,False,True,coin,,37.0,1.0,35.0,3.0
+TLMBUSD,other,19,19,2022-06,2023-12,False,,TLM,True,False,False,False,skip,not a USDT or USDC contract,,,,
+TLMUSDT,usdt_perp,65,65,2021-07,2026-11,True,COIN,TLM,False,False,False,True,coin,,64.0,1.0,13.0,52.0
+TLMUSDTSETTLED,other,9,9,2022-01,2023-03,False,,TLMUSDTSET,True,False,False,False,skip,not a USDT or USDC contract,,,,
+TMFUSDT,usdt_perp,5,5,2026-07,2026-11,True,EQUITY,TMF,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,5.0,0.0,5.0
+TNSRUSDT,usdt_perp,32,32,2024-04,2026-11,True,COIN,TNSR,False,False,False,True,coin,,31.0,1.0,11.0,21.0
+TOKENUSDT,usdt_perp,37,37,2023-11,2026-11,True,COIN,TOKEN,False,False,False,True,coin,,36.0,1.0,4.0,33.0
+TOMOUSDT,usdt_perp,44,44,2020-10,2024-05,False,,TOMO,False,False,False,True,coin,,44.0,0.0,25.0,19.0
+TONUSDT,usdt_perp,33,33,2024-03,2026-11,True,COIN,TON,False,False,False,True,coin,,32.0,1.0,27.0,6.0
+TOSHIUSDT,usdt_perp,15,15,2025-09,2026-11,True,COIN,TOSHI,False,False,False,True,coin,,14.0,1.0,0.0,15.0
+TOWNSUSDT,usdt_perp,16,16,2025-08,2026-11,True,COIN,TOWNS,False,False,False,True,coin,,15.0,1.0,0.0,16.0
+TQQQUSDT,usdt_perp,6,6,2026-06,2026-11,True,EQUITY,TQQQ,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,6.0,0.0,6.0
+TRADOORUSDT,usdt_perp,15,15,2025-09,2026-11,True,COIN,TRADOOR,False,False,False,True,coin,,14.0,1.0,5.0,10.0
+TRBUSDT,usdt_perp,75,75,2020-09,2026-11,True,COIN,TRB,False,False,False,True,coin,,74.0,1.0,74.0,1.0
+TREEUSDT,usdt_perp,17,17,2025-07,2026-11,True,COIN,TREE,False,False,False,True,coin,,16.0,1.0,3.0,14.0
+TRIAUSDT,usdt_perp,10,10,2026-02,2026-11,True,COIN,TRIA,False,False,False,True,coin,,9.0,1.0,4.0,6.0
+TROYUSDT,usdt_perp,26,26,2024-10,2026-11,True,COIN,TROY,False,False,False,True,coin,,25.0,1.0,4.0,22.0
+TRUMPUSDC,usdc_perp,21,21,2025-03,2026-11,True,COIN,TRUMP,True,False,False,False,skip,USDC-margined perp (quote not USDT),,,,
+TRUMPUSDT,usdt_perp,23,23,2025-01,2026-11,True,COIN,TRUMP,False,False,False,True,coin,,22.0,1.0,21.0,2.0
+TRUSTUSDT,usdt_perp,13,13,2025-11,2026-11,True,COIN,TRUST,False,False,False,True,coin,,12.0,1.0,0.0,13.0
+TRUTHUSDT,usdt_perp,14,14,2025-10,2026-11,True,COIN,TRUTH,False,False,False,True,coin,,13.0,1.0,5.0,9.0
+TRUUSDT,usdt_perp,45,45,2023-03,2026-11,True,COIN,TRU,False,False,False,True,coin,,44.0,1.0,5.0,40.0
+TRXBUSD,other,20,20,2022-05,2023-12,False,,TRX,True,False,False,False,skip,not a USDT or USDC contract,,,,
+TRXUSDC,usdc_perp,1,1,2026-11,2026-11,True,COIN,TRX,True,False,False,False,skip,USDC-margined perp (quote not USDT),,,,
+TRXUSDT,usdt_perp,83,83,2020-01,2026-11,True,COIN,TRX,False,False,False,True,coin,,82.0,1.0,82.0,1.0
+TSLAUSDT,usdt_perp,11,11,2026-01,2026-11,True,EQUITY,TSLA,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,11.0,0.0,11.0
+TSLLUSDT,usdt_perp,3,3,2026-09,2026-11,True,EQUITY,TSLL,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,3.0,0.0,3.0
+TSMUSDT,usdt_perp,8,8,2026-04,2026-11,True,EQUITY,TSM,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,8.0,0.0,8.0
+TSTUSDT,usdt_perp,22,22,2025-02,2026-11,True,COIN,TST,False,False,False,True,coin,,21.0,1.0,6.0,16.0
+TTWOUSDT,usdt_perp,5,5,2026-07,2026-11,True,EQUITY,TTWO,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,5.0,0.0,5.0
+TURBOUSDT,usdt_perp,31,31,2024-05,2026-11,True,COIN,TURBO,False,False,False,True,coin,,30.0,1.0,19.0,12.0
+TURTLEUSDT,usdt_perp,14,14,2025-10,2026-11,True,COIN,TURTLE,False,False,False,True,coin,,13.0,1.0,0.0,14.0
+TUSDT,usdt_perp,46,46,2023-02,2026-11,True,COIN,T,False,False,False,False,coin,,0.0,46.0,0.0,46.0
+TUTUSDT,usdt_perp,21,21,2025-03,2026-11,True,COIN,TUT,False,False,False,True,coin,,20.0,1.0,7.0,14.0
+TWSTUSDT,usdt_perp,3,3,2026-09,2026-11,True,EQUITY,TWST,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,3.0,0.0,3.0
+TWTUSDT,usdt_perp,37,37,2023-11,2026-11,True,COIN,TWT,False,False,False,True,coin,,36.0,1.0,2.0,35.0
+TXNUSDT,usdt_perp,5,5,2026-07,2026-11,True,EQUITY,TXN,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,5.0,0.0,5.0
+TZAUSDT,usdt_perp,5,5,2026-07,2026-11,True,EQUITY,TZA,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,5.0,0.0,5.0
+UAIUSDT,usdt_perp,13,13,2025-11,2026-11,True,COIN,UAI,False,False,False,True,coin,,12.0,1.0,6.0,7.0
+UBERUSDT,usdt_perp,7,7,2026-05,2026-11,True,EQUITY,UBER,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,7.0,0.0,7.0
+UBUSDT,usdt_perp,15,15,2025-09,2026-11,True,COIN,UB,False,False,False,True,coin,,14.0,1.0,5.0,10.0
+UMAUSDT,usdt_perp,43,43,2023-05,2026-11,True,COIN,UMA,False,False,False,True,coin,,42.0,1.0,7.0,36.0
+UNFIUSDT,usdt_perp,70,70,2021-02,2026-11,True,COIN,UNFI,False,False,False,True,coin,,69.0,1.0,34.0,36.0
+UNHUSDT,usdt_perp,3,3,2026-09,2026-11,True,EQUITY,UNH,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,3.0,0.0,3.0
+UNIBUSD,other,17,17,2022-08,2023-12,False,,UNI,True,False,False,False,skip,not a USDT or USDC contract,,,,
+UNITREEUSDT,usdt_perp,4,4,2026-08,2026-11,True,CN_EQUITY,UNITREE,False,False,False,False,not_coin,exchangeInfo underlyingType=CN_EQUITY (['TradFi']),0.0,4.0,0.0,4.0
+UNIUSDC,usdc_perp,18,18,2025-06,2026-11,True,COIN,UNI,True,False,False,False,skip,USDC-margined perp (quote not USDT),,,,
+UNIUSDT,usdt_perp,75,75,2020-09,2026-11,True,COIN,UNI,False,False,False,True,coin,,74.0,1.0,74.0,1.0
+URNMUSDT,usdt_perp,6,6,2026-06,2026-11,True,EQUITY,URNM,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,6.0,0.0,6.0
+USARUSDT,usdt_perp,7,7,2026-05,2026-11,True,EQUITY,USAR,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,7.0,0.0,7.0
+USDBRLUSDT,usdt_perp,3,3,2026-09,2026-11,True,FX,USDBRL,False,False,False,False,not_coin,exchangeInfo underlyingType=FX (['TradFi']),0.0,3.0,0.0,3.0
+USDCUSDT,usdt_perp,45,45,2023-03,2026-11,True,COIN,USDC,True,False,False,False,not_coin,"crypto_universe.not_a_coin: stablecoin, fiat, gold, wrapped, leveraged or ratio",0.0,45.0,0.0,45.0
+USDEXUSDT,usdt_perp,2,2,2026-10,2026-11,True,EQUITY,USDEX,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,2.0,0.0,2.0
+USELESSUSDT,usdt_perp,16,16,2025-08,2026-11,True,COIN,USELESS,False,False,False,True,coin,,15.0,1.0,4.0,12.0
+USTCUSDT,usdt_perp,37,37,2023-11,2026-11,True,COIN,USTC,False,False,False,False,coin,,0.0,37.0,0.0,37.0
+USUALUSDT,usdt_perp,24,24,2024-12,2026-11,True,COIN,USUAL,False,False,False,True,coin,,23.0,1.0,7.0,17.0
+USUSDT,usdt_perp,12,12,2025-12,2026-11,True,COIN,US,False,False,False,True,coin,,11.0,1.0,3.0,9.0
+UVXYUSDT,usdt_perp,6,6,2026-06,2026-11,True,EQUITY,UVXY,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,6.0,0.0,6.0
+UXLINKUSDT,usdt_perp,27,27,2024-09,2026-11,True,COIN,UXLINK,False,False,False,True,coin,,26.0,1.0,8.0,19.0
+VANAUSDT,usdt_perp,24,24,2024-12,2026-11,True,COIN,VANA,False,False,False,True,coin,,23.0,1.0,4.0,20.0
+VANRYUSDT,usdt_perp,33,33,2024-03,2026-11,True,COIN,VANRY,False,False,False,True,coin,,32.0,1.0,2.0,31.0
+VELODROMEUSDT,usdt_perp,24,24,2024-12,2026-11,True,COIN,VELODROME,False,False,False,True,coin,,23.0,1.0,0.0,24.0
+VELVETUSDT,usdt_perp,17,17,2025-07,2026-11,True,COIN,VELVET,False,False,False,True,coin,,16.0,1.0,4.0,13.0
+VETUSDT,usdt_perp,82,82,2020-02,2026-11,True,COIN,VET,False,False,False,True,coin,,81.0,1.0,81.0,1.0
+VFYUSDT,usdt_perp,15,15,2025-09,2026-11,True,COIN,VFY,False,False,False,True,coin,,14.0,1.0,2.0,13.0
+VICUSDT,usdt_perp,21,21,2025-03,2026-11,True,COIN,VIC,False,False,False,True,coin,,20.0,1.0,2.0,19.0
+VIDTUSDT,usdt_perp,28,28,2024-08,2026-11,True,COIN,VIDT,False,False,False,True,coin,,27.0,1.0,5.0,23.0
+VINEUSDT,usdt_perp,23,23,2025-01,2026-11,True,COIN,VINE,False,False,False,True,coin,,22.0,1.0,8.0,15.0
+VIRTUALUSDT,usdt_perp,24,24,2024-12,2026-11,True,COIN,VIRTUAL,False,False,False,True,coin,,23.0,1.0,22.0,2.0
+VKTXUSDT,usdt_perp,2,2,2026-10,2026-11,True,EQUITY,VKTX,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,2.0,0.0,2.0
+VOXELUSDT,usdt_perp,28,28,2024-08,2026-11,True,COIN,VOXEL,False,False,False,True,coin,,27.0,1.0,2.0,26.0
+VRTUSDT,usdt_perp,5,5,2026-07,2026-11,True,EQUITY,VRT,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,5.0,0.0,5.0
+VSTUSDT,usdt_perp,4,4,2026-08,2026-11,True,EQUITY,VST,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,4.0,0.0,4.0
+VTHOUSDT,usdt_perp,23,23,2025-01,2026-11,True,COIN,VTHO,False,False,False,True,coin,,22.0,1.0,4.0,19.0
+VUSDT,usdt_perp,7,7,2026-05,2026-11,True,EQUITY,V,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,7.0,0.0,7.0
+VVVUSDT,usdt_perp,23,23,2025-01,2026-11,True,COIN,VVV,False,False,False,True,coin,,22.0,1.0,12.0,11.0
+WALUSDT,usdt_perp,21,21,2025-03,2026-11,True,COIN,WAL,False,False,False,True,coin,,20.0,1.0,4.0,17.0
+WAVESBUSD,other,19,19,2022-06,2023-12,False,,WAVES,True,False,False,False,skip,not a USDT or USDC contract,,,,
+WAVESUSDT,usdt_perp,76,76,2020-08,2026-11,True,COIN,WAVES,False,False,False,True,coin,,75.0,1.0,75.0,1.0
+WAXPUSDT,usdt_perp,38,38,2023-10,2026-11,True,COIN,WAXP,False,False,False,True,coin,,37.0,1.0,0.0,38.0
+WCTUSDT,usdt_perp,20,20,2025-04,2026-11,True,COIN,WCT,False,False,False,True,coin,,19.0,1.0,3.0,17.0
+WDCUSDT,usdt_perp,7,7,2026-05,2026-11,True,EQUITY,WDC,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,7.0,0.0,7.0
+WENUSDT,usdt_perp,5,5,2026-07,2026-11,True,EQUITY,WEN,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,5.0,0.0,5.0
+WETUSDT,usdt_perp,12,12,2025-12,2026-11,True,COIN,WET,False,False,False,True,coin,,11.0,1.0,0.0,12.0
+WIFUSDC,usdc_perp,32,32,2024-04,2026-11,True,COIN,WIF,True,False,False,False,skip,USDC-margined perp (quote not USDT),,,,
+WIFUSDT,usdt_perp,35,35,2024-01,2026-11,True,COIN,WIF,False,False,False,True,coin,,34.0,1.0,33.0,2.0
+WLDUSDC,usdc_perp,33,33,2024-03,2026-11,True,COIN,WLD,True,False,False,False,skip,USDC-margined perp (quote not USDT),,,,
+WLDUSDT,usdt_perp,41,41,2023-07,2026-11,True,COIN,WLD,False,False,False,True,coin,,40.0,1.0,39.0,2.0
+WLFIUSDC,usdc_perp,15,15,2025-09,2026-11,True,COIN,WLFI,True,False,False,False,skip,USDC-margined perp (quote not USDT),,,,
+WLFIUSDT,usdt_perp,16,16,2025-08,2026-11,True,COIN,WLFI,False,False,False,True,coin,,15.0,1.0,14.0,2.0
+WMTUSDT,usdt_perp,7,7,2026-05,2026-11,True,EQUITY,WMT,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,7.0,0.0,7.0
+WOOUSDT,usdt_perp,56,56,2022-04,2026-11,True,COIN,WOO,False,False,False,True,coin,,55.0,1.0,19.0,37.0
+WUSDT,usdt_perp,32,32,2024-04,2026-11,True,COIN,W,False,False,False,False,coin,,0.0,32.0,0.0,32.0
+XAGUSDT,usdt_perp,11,11,2026-01,2026-11,True,COMMODITY,XAG,False,False,False,False,not_coin,exchangeInfo underlyingType=COMMODITY (['TradFi']),0.0,11.0,0.0,11.0
+XAIUSDT,usdt_perp,35,35,2024-01,2026-11,True,COIN,XAI,False,False,False,True,coin,,34.0,1.0,6.0,29.0
+XANUSDT,usdt_perp,15,15,2025-09,2026-11,True,COIN,XAN,False,False,False,True,coin,,14.0,1.0,5.0,10.0
+XAUTUSDT,usdt_perp,9,9,2026-03,2026-11,True,COIN,XAUT,True,False,False,False,not_coin,"crypto_universe.not_a_coin: stablecoin, fiat, gold, wrapped, leveraged or ratio",0.0,9.0,0.0,9.0
+XAUUSDT,usdt_perp,12,12,2025-12,2026-11,True,COMMODITY,XAU,False,False,False,False,not_coin,exchangeInfo underlyingType=COMMODITY (['TradFi']),0.0,12.0,0.0,12.0
+XBIUSDT,usdt_perp,5,5,2026-07,2026-11,True,EQUITY,XBI,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,5.0,0.0,5.0
+XCNUSDT,usdt_perp,20,20,2025-04,2026-11,True,COIN,XCN,False,False,False,True,coin,,19.0,1.0,0.0,20.0
+XEMUSDT,usdt_perp,69,69,2021-03,2026-11,True,COIN,XEM,False,False,False,True,coin,,68.0,1.0,23.0,46.0
+XIAOMIUSDT,usdt_perp,1,1,2026-11,2026-11,True,HK_EQUITY,XIAOMI,False,False,False,False,not_coin,exchangeInfo underlyingType=HK_EQUITY (['TradFi']),0.0,1.0,0.0,1.0
+XLEUSDT,usdt_perp,6,6,2026-06,2026-11,True,EQUITY,XLE,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,6.0,0.0,6.0
+XLMUSDT,usdt_perp,83,83,2020-01,2026-11,True,COIN,XLM,False,False,False,True,coin,,82.0,1.0,82.0,1.0
+XMRUSDT,usdt_perp,82,82,2020-02,2026-11,True,COIN,XMR,False,False,False,True,coin,,81.0,1.0,81.0,1.0
+XNYUSDT,usdt_perp,16,16,2025-08,2026-11,True,COIN,XNY,False,False,False,True,coin,,15.0,1.0,4.0,12.0
+XOMUSDT,usdt_perp,3,3,2026-09,2026-11,True,EQUITY,XOM,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,3.0,0.0,3.0
+XPDUSDT,usdt_perp,11,11,2026-01,2026-11,True,COMMODITY,XPD,False,False,False,False,not_coin,exchangeInfo underlyingType=COMMODITY (['TradFi']),0.0,11.0,0.0,11.0
+XPINUSDT,usdt_perp,15,15,2025-09,2026-11,True,COIN,XPIN,False,False,False,True,coin,,14.0,1.0,2.0,13.0
+XPLUSDT,usdt_perp,16,16,2025-08,2026-11,True,COIN,XPL,False,False,False,True,coin,,15.0,1.0,14.0,2.0
+XPTUSDT,usdt_perp,11,11,2026-01,2026-11,True,COMMODITY,XPT,False,False,False,False,not_coin,exchangeInfo underlyingType=COMMODITY (['TradFi']),0.0,11.0,0.0,11.0
+XRPBUSD,other,29,29,2021-08,2023-12,False,,XRP,True,False,False,False,skip,not a USDT or USDC contract,,,,
+XRPUSDC,usdc_perp,35,35,2024-01,2026-11,True,COIN,XRP,True,False,False,False,skip,USDC-margined perp (quote not USDT),,,,
+XRPUSDT,usdt_perp,83,83,2020-01,2026-11,True,COIN,XRP,False,False,False,True,coin,,82.0,1.0,82.0,1.0
+XTZUSDT,usdt_perp,82,82,2020-02,2026-11,True,COIN,XTZ,False,False,False,True,coin,,81.0,1.0,81.0,1.0
+XVGUSDT,usdt_perp,41,41,2023-07,2026-11,True,COIN,XVG,False,False,False,True,coin,,40.0,1.0,7.0,34.0
+XVSUSDT,usdt_perp,44,44,2023-04,2026-11,True,COIN,XVS,False,False,False,True,coin,,43.0,1.0,5.0,39.0
+YALAUSDT,usdt_perp,16,16,2025-08,2026-11,True,COIN,YALA,False,False,False,True,coin,,15.0,1.0,0.0,16.0
+YBUSDT,usdt_perp,14,14,2025-10,2026-11,True,COIN,YB,False,False,False,True,coin,,13.0,1.0,0.0,14.0
+YFIIUSDT,usdt_perp,20,20,2020-09,2022-04,False,,YFII,False,False,False,True,coin,,20.0,0.0,15.0,5.0
+YFIUSDT,usdt_perp,76,76,2020-08,2026-11,True,COIN,YFI,False,False,False,True,coin,,75.0,1.0,75.0,1.0
+YGGUSDT,usdt_perp,40,40,2023-08,2026-11,True,COIN,YGG,False,False,False,True,coin,,39.0,1.0,10.0,30.0
+ZAMAUSDT,usdt_perp,11,11,2026-01,2026-11,True,COIN,ZAMA,False,False,False,True,coin,,10.0,1.0,6.0,5.0
+ZBTUSDT,usdt_perp,14,14,2025-10,2026-11,True,COIN,ZBT,False,False,False,True,coin,,13.0,1.0,6.0,8.0
+ZCSHUSDT,usdt_perp,2,2,2026-10,2026-11,True,EQUITY,ZCSH,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,2.0,0.0,2.0
+ZECUSDC,usdc_perp,13,13,2025-11,2026-11,True,COIN,ZEC,True,False,False,False,skip,USDC-margined perp (quote not USDT),,,,
+ZECUSDT,usdt_perp,82,82,2020-02,2026-11,True,COIN,ZEC,False,False,False,True,coin,,81.0,1.0,81.0,1.0
+ZENUSDT,usdt_perp,73,73,2020-11,2026-11,True,COIN,ZEN,False,False,False,True,coin,,72.0,1.0,38.0,35.0
+ZEREBROUSDT,usdt_perp,23,23,2025-01,2026-11,True,COIN,ZEREBRO,False,False,False,True,coin,,22.0,1.0,8.0,15.0
+ZESTUSDT,usdt_perp,6,6,2026-06,2026-11,True,COIN,ZEST,False,False,False,True,coin,,5.0,1.0,0.0,6.0
+ZETAUSDT,usdt_perp,34,34,2024-02,2026-11,True,COIN,ZETA,False,False,False,True,coin,,33.0,1.0,8.0,26.0
+ZHIPUUSDT,usdt_perp,5,5,2026-07,2026-11,True,HK_EQUITY,ZHIPU,False,False,False,False,not_coin,exchangeInfo underlyingType=HK_EQUITY (['TradFi']),0.0,5.0,0.0,5.0
+ZHONGJIUSDT,usdt_perp,4,4,2026-08,2026-11,True,HK_EQUITY,ZHONGJI,False,False,False,False,not_coin,exchangeInfo underlyingType=HK_EQUITY (['TradFi']),0.0,4.0,0.0,4.0
+ZILUSDT,usdt_perp,78,78,2020-06,2026-11,True,COIN,ZIL,False,False,False,True,coin,,77.0,1.0,77.0,1.0
+ZKCUSDT,usdt_perp,15,15,2025-09,2026-11,True,COIN,ZKC,False,False,False,True,coin,,14.0,1.0,2.0,13.0
+ZKJUSDT,usdt_perp,19,19,2025-05,2026-11,True,COIN,ZKJ,False,False,False,True,coin,,18.0,1.0,2.0,17.0
+ZKPUSDT,usdt_perp,12,12,2025-12,2026-11,True,COIN,ZKP,False,False,False,True,coin,,11.0,1.0,3.0,9.0
+ZKUSDT,usdt_perp,30,30,2024-06,2026-11,True,COIN,ZK,False,False,False,True,coin,,29.0,1.0,8.0,22.0
+ZMUSDT,usdt_perp,6,6,2026-06,2026-11,True,EQUITY,ZM,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,6.0,0.0,6.0
+ZORAUSDT,usdt_perp,17,17,2025-07,2026-11,True,COIN,ZORA,False,False,False,True,coin,,16.0,1.0,4.0,13.0
+ZRCUSDT,usdt_perp,17,17,2025-07,2026-11,True,COIN,ZRC,False,False,False,True,coin,,16.0,1.0,0.0,17.0
+ZROUSDT,usdt_perp,30,30,2024-06,2026-11,True,COIN,ZRO,False,False,False,True,coin,,29.0,1.0,19.0,11.0
+ZRXUSDT,usdt_perp,78,78,2020-06,2026-11,True,COIN,ZRX,False,False,False,True,coin,,77.0,1.0,34.0,44.0
+ZSUSDT,usdt_perp,3,3,2026-09,2026-11,True,EQUITY,ZS,False,False,False,False,not_coin,exchangeInfo underlyingType=EQUITY (['TradFi']),0.0,3.0,0.0,3.0
+哈基米USDT,usdt_perp,3,3,2026-09,2026-11,True,COIN,哈基米,False,False,True,False,coin,,0.0,3.0,0.0,3.0
+币安人生USDT,usdt_perp,14,14,2025-10,2026-11,True,COIN,币安人生,False,False,True,False,coin,,0.0,14.0,0.0,14.0
+我踏马来了USDT,usdt_perp,11,11,2026-01,2026-11,True,COIN,我踏马来了,False,False,True,False,coin,,0.0,11.0,0.0,11.0
+牛来USDT,usdt_perp,4,4,2026-08,2026-11,True,COIN,牛来,False,False,True,False,coin,,0.0,4.0,0.0,4.0
+龙虾USDT,usdt_perp,9,9,2026-03,2026-11,True,COIN,龙虾,False,False,True,False,coin,,0.0,9.0,0.0,9.0

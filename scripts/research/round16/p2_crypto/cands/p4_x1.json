@@ -1,0 +1,6 @@
+[
+ {"name": "X1-p4a", "tier_ok": ["1-40", "41-100", "101-250", "251+"], "hyp": "coins without 15 days of volume yet (tier new) lose -0.47% gross a trade, double the rest; trade a coin only once it has a liquidity rank"},
+ {"name": "X1-p4b", "ver": {"look": 7}, "hyp": "the opposite of pass 3's 90-day band (which lowered return): a 7-day sigma tracks volatility regime changes faster, so the band widens before the chop"},
+ {"name": "X1-p4c", "ver": {"band_mult": 0.8}, "hyp": "the 1.25x band lowered return (pass 1 and 2); test the other side: a 0.8x band enters trend days earlier, closer to the open where the time-exit trades start"},
+ {"name": "X1-p4d", "ver": {"target_r": 2.0}, "hyp": "full-day trends earn +5.85% gross but most trades give back their move at the band; bank a 2R target while keeping the band trail"}
+]

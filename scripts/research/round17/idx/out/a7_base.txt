@@ -1,0 +1,18 @@
+rule                     odd {'cagr': 23.63, 'sh': 1.75, 'dd': -21.83} even {'cagr': 22.25, 'sh': 1.73, 'dd': -14.65} 
+    {'cagr': 22.94, 'sh': 1.74, 'dd': -20.89, 'n_yr': 64.07, 'mean': 6.73, 'med': -1.57, 'win': 45.05, 'be': 26.68, 'days': 36.46, 'expo': 53.01}
+2x cost                  odd {'cagr': 18.2, 'sh': 1.38, 'dd': -24.24} even {'cagr': 16.44, 'sh': 1.31, 'dd': -21.55} 
+    {'cagr': 17.33, 'sh': 1.35, 'dd': -29.18, 'n_yr': 64.07, 'mean': 5.17, 'med': -2.97, 'win': 40.15, 'be': 26.7, 'days': 36.46, 'expo': 53.07}
+fill next close          odd {'cagr': 24.14, 'sh': 1.78, 'dd': -22.82} even {'cagr': 21.09, 'sh': 1.65, 'dd': -14.89} 
+    {'cagr': 22.62, 'sh': 1.71, 'dd': -22.59, 'n_yr': 64.07, 'mean': 6.74, 'med': -1.52, 'win': 45.36, 'be': 26.73, 'days': 36.46, 'expo': 52.9}
+full size always         odd {'cagr': 31.03, 'sh': 1.77, 'dd': -28.18} even {'cagr': 25.94, 'sh': 1.57, 'dd': -20.01} 
+    {'cagr': 28.48, 'sh': 1.67, 'dd': -34.54, 'n_yr': 64.07, 'mean': 6.73, 'med': -1.57, 'win': 45.05, 'be': 26.68, 'days': 36.46, 'expo': 72.52}
+scores 5 sessions old    odd {'cagr': 18.56, 'sh': 1.52, 'dd': -17.34} even {'cagr': 16.71, 'sh': 1.44, 'dd': -13.59} 
+    {'cagr': 17.64, 'sh': 1.48, 'dd': -21.3, 'n_yr': 63.21, 'mean': 5.77, 'med': -1.32, 'win': 43.66, 'be': 27.08, 'days': 37.1, 'expo': 50.52}
+scores 20 sessions old   odd {'cagr': 13.43, 'sh': 1.22, 'dd': -20.71} even {'cagr': 12.44, 'sh': 1.22, 'dd': -14.56} 
+    {'cagr': 12.94, 'sh': 1.22, 'dd': -23.84, 'n_yr': 65.28, 'mean': 4.06, 'med': -1.69, 'win': 43.81, 'be': 31.39, 'days': 35.88, 'expo': 48.58}
+scores 60 sessions old   odd {'cagr': 14.55, 'sh': 1.31, 'dd': -25.41} even {'cagr': 5.72, 'sh': 0.58, 'dd': -16.65} 
+    {'cagr': 10.08, 'sh': 0.95, 'dd': -26.13, 'n_yr': 67.95, 'mean': 2.57, 'med': -1.44, 'win': 43.46, 'be': 34.38, 'days': 34.49, 'expo': 49.38}
+without best 10 days 20.2
+names 232 sum of weighted % all/without best 5% names 334.0 170.7 mean % trade w/o them 3.64
+exits {'rank': {'size': 580.0, 'mean': 7.6}, 'trail': {'size': 379.0, 'mean': 5.3}}
+by year {2005: 15, 2006: 48, 2007: 60, 2008: -16, 2009: 25, 2010: 49, 2011: 26, 2012: 41, 2013: -2, 2014: 7, 2015: -5, 2016: 42, 2017: 24, 2018: 48, 2019: 15}

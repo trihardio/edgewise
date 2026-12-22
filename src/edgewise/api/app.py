@@ -1502,6 +1502,18 @@ async def _lifespan(_app: FastAPI):  # starts the thread that writes each day's 
 app.router.lifespan_context = _lifespan  # this FastAPI has no startup hooks; the router's lifespan is the supported way
 
 
+def _breadth_history(date: str, sessions: int = 120) -> list[dict[str, Any]]:
+    """Share of all IDX stocks above their own 20- and 50-day average, in percent, for the sessions up to `date`."""
+    from edgewise.data import breadth
+
+    t = breadth.table("idx")
+    if t is None:
+        return []
+    t = t.loc[:date, ["above20", "above50"]].dropna().tail(sessions)
+    return [{"date": str(d)[:10], "above20": round(a * 100, 1), "above50": round(c * 100, 1)}
+            for d, a, c in zip(t.index, t["above20"], t["above50"], strict=True)]
+
+
 @app.get("/api/brief")
 def brief_route(date: str | None = None, refresh: bool = False) -> JSONResponse:
     """The IDX end-of-day brief (IHSG recap, next-session range, picks, risk map, chart drawings) as saved in
@@ -1519,6 +1531,8 @@ def brief_route(date: str | None = None, refresh: bool = False) -> JSONResponse:
                             "No brief saved yet. Build one with refresh=1 or `python -m edgewise brief --update`.")
     if b.get("night_known") is None:  # the US session after this brief may have finished since it was written
         b["night_known"] = brief_daily.morning(b["date"])
+    if b.get("breadth"):  # read from the breadth table, so briefs saved before this existed have it too
+        b["breadth"]["history"] = _breadth_history(b["date"])
     b["dates"] = sorted((p.stem for p in brief_build.BRIEFS.glob("20*.json")), reverse=True)[:60]
     return JSONResponse(b)
 

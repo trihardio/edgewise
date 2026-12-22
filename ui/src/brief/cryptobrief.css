@@ -46,7 +46,7 @@
 
 /* the next 4 hours (brief/CryptoForecast.tsx): candles as on the chart, one neutral band, since red and green mean down and up */
 .cf { display: grid; gap: var(--s3); min-width: 0; }
-.cf-body { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 600px), 1fr)); gap: var(--gap); align-items: start; }
+.cf-body { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 600px), 1fr)); gap: var(--s3) var(--gutter); align-items: start; }
 .cf-chart { width: 100%; height: auto; max-height: 220px; display: block; }
 .cf-chart text { fill: var(--text-2); font-size: 11px; }
 .cf-now { stroke: var(--line-strong); stroke-dasharray: 3 3; }

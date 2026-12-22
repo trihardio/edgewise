@@ -1,28 +1,28 @@
 /* Design tokens. The only place colours, type and spacing are defined.
-   Look (D-219, 2026-12-22): a trading terminal in oxblood. Rassam's red does the job Bloomberg's amber does: it is the
-   machine's own ink. A red BLOCK is the machine (the open screen, the primary button, the cursor); red words are panel
-   names; a red NUMBER always carries its sign and is a loss, in a harder red (--down). Panes meet edge to edge at a
+   Look (D-219, less red since D-222): a trading terminal in near-black. A red BLOCK is the machine: the open screen, the
+   primary button, the cursor, the mark. Panel names, chosen tabs and codes are white or grey. A red NUMBER always
+   carries its sign and is a loss, in a harder red (--down). Panes meet edge to edge at a
    one-pixel seam (--ground), corners are square, codes and figures are monospaced so columns line up.
    The chart pane keeps Rassam's TradingView colours (--chart-*, from config/tradingview/settings-snapshot-2026-11-23.json). */
 :root {
-  /* grounds: flat depths of black warmed with red */
-  --chrome: #0b0607; /* the window: top bar and the space between panels */
-  --bg: #0f090a; /* panels */
-  --panel-2: #160d0f; /* a panel inside a panel, a table head */
-  --ground: #2d181b; /* seams between split panes */
-  --raised: #1b1113; /* menus, dialogs, inputs, quiet buttons */
-  --hover: #221416; /* hovered row or button */
-  --active: #341b1f; /* pressed or selected control */
-  --line: #201315; /* hairlines between rows */
-  --line-strong: #3d2428; /* input borders, grid */
-  --line-hover: #6e4047; /* hovered input border */
+  /* grounds: near-black neutrals; red is kept for the few things that act or are current */
+  --chrome: #09090a; /* the window: top bar and the space between panels */
+  --bg: #0e0d0e; /* panels */
+  --panel-2: #141314; /* a panel inside a panel, a table head */
+  --ground: #272426; /* seams between split panes */
+  --raised: #1a191b; /* menus, dialogs, inputs, quiet buttons */
+  --hover: #201e20; /* hovered row or button */
+  --active: #2d292b; /* pressed or selected control */
+  --line: #1d1b1d; /* hairlines between rows */
+  --line-strong: #383335; /* input borders, grid */
+  --line-hover: #5f575a; /* hovered input border */
   --shadow-pop: 0 24px 56px -12px rgb(0 0 0 / 0.7), 0 4px 14px rgb(0 0 0 / 0.35), 0 0 0 1px rgb(255 255 255 / 0.07); /* menus, popovers, dialogs: the ring replaces a border */
 
   /* text (warm white, never pure white) */
-  --text-1: #f7eeee;
-  --text-2: #d8c8c8;
-  --mute: #ab9596;
-  --faint: #957f81;
+  --text-1: #f4f0f0;
+  --text-2: #d3cccd;
+  --mute: #a8a1a3;
+  --faint: #8c8587;
 
   --brand: #ff5c6c;
   --data: #e8c08a;
@@ -34,8 +34,8 @@
   --brand-wash: #2a1216; /* ground of a Lemma or bot surface */
   --brand-line: #5e2830; /* its edge */
   --on-brand: #1a0507;
-  --accent-wash: #2a1216; /* selected row, current menu item */
-  --accent-rule: #7c343e; /* edge of a selected row */
+  --accent-wash: #241a1c; /* selected row, current menu item */
+  --accent-rule: #5c3a40; /* edge of a selected row */
   --on-accent: #1a0507; /* text and icons on --accent */
 
   /* market direction in the app (watchlist, tables, heatmap). Down is the chart's red, kept saturated
@@ -114,7 +114,8 @@
   --page-pad: 0px; /* its side margins, shared with the top bar */
   --bar-h: 70px;
   --top-h: 44px; /* the chart's own toolbar */
-  --gap: 1px; /* the seam between panels */
+  --gap: 1px; /* the seam between panels; never between two blocks of text or tables inside one */
+  --gutter: 24px; /* side by side blocks inside a panel */
   --tools-w: 52px; /* left rail and drawing toolbar */
   --panel-w: 300px; /* right widget panel (watchlist, details) */
   --strip-w: 46px; /* right icon strip */

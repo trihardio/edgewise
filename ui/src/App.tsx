@@ -104,7 +104,7 @@ function Sessions({ tz, now }: { tz: string; now: Date }) {
 }
 
 /** On every screen except the chart (which has TradingView's toolbar): the name (back to the hub), the command line,
- *  alerts, the markets' sessions, Explain mode and Theo; under them the function strip with every screen. */
+ *  alerts, the markets' sessions, Explain mode and Pip; under them the function strip with every screen. */
 function TopBar({ meta }: { meta: Meta }) {
   const view = useStore((s) => s.view)
   const explain = useStore((s) => s.explain)

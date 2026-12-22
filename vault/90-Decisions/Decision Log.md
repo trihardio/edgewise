@@ -5973,3 +5973,29 @@ some ground rules ... not restoring everything, but not destroying everything as
   count the tries; paper only; write every idea down.
 - **Unchanged:** the backtest gates and `config/risk.yaml`. The Backtest Desk and the critic stay strict, because they check what the Lab invents.
 - **Old IDX bot positions:** Rassam had the 20 near misses closed. The sales fill at the open of 23 December.
+
+## D-222 · Red used sparingly, a gutter inside panels, the assistant is Pip, and a research file per stock (2026-12-23)
+**accepted** · 2026-12-22 to 23 · Rassam on the red terminal look (D-219): "I really love the new design", but "way too much red", columns that sit
+"skin to skin", "a huge empty gap" on the brief, "I don't think Theo is a good name", a chat panel to resize freely, and a stock's fundamentals
+explained in full in a pop-up "like a PDF reader or like an Apple preview ... inside the app".
+- **Red** stays on the mark, the open screen, the primary button, the cursor, focus and alert counts. Pane names, chosen tabs, codes and the grounds
+  are neutral now. Losses keep their harder red.
+- **`--gutter` (24px)** separates blocks side by side inside a panel. `--gap` (1px) had been used for both, which made the tables touch.
+- **Pip** replaces Theo (a pip is the smallest step of a price). Claude's choice of name: it is one constant, `ui/src/lib/bot.ts`, plus `agents/lemma/`.
+  The bot id `lemma` and the `theo*` file names stay.
+- **The chat panel** resizes from every edge and corner. Wider then narrower gives back the exact place and size; double-click on the header docks it.
+- **The research file** (`src/edgewise/research/memo.py`, `ui/src/research/ResearchFile.tsx`): about 8 A4 pages written by rules from the statements, the
+  exchange's profile and the price. No AI. It describes a company; it is not a tested signal and never filters a pick (D-092, D-159).
+- **Gaps:** Breadth shows the share of all IDX stocks in an uptrend over 120 sessions, the morning check holds what the call becomes for each US close, and
+  the VIX and the daily view have a row each. The gap under the scorecard's forward test stays: Rassam said it may.
+
+## D-223 · The downloaded app updates itself from every push to main (2026-12-23)
+**accepted** · 2026-12-23 · Rassam: "every time the app launches, it checks for new updates from the GitHub repo ... asks you, do you want to update to the
+newer version ... plus something MB, like how many seconds ... make the download quick"
+- **How:** each push to `main` builds the screens and packs them with the code (`.github/workflows/app-update.yml`) onto the release tagged `app-update`.
+  At launch the app compares commit times, times the first MB, and asks with the size and the seconds. Then it downloads, checks the SHA-256, copies the
+  code, installs libraries only when their versions changed, and opens again (`desktop/update.js`).
+- **Why not the full zip:** 15 MB instead of 139 to 177 MB. The window (Electron) and uv do not change between releases.
+- **Limits:** the repo is private, so the check needs a person with access who is signed in with `gh`. Without that the app stays quiet and works as before.
+  Copies from v2026.12.16 have no updater and need one new zip. A change to `desktop/main.js` itself also needs a new zip.
+- **If it stops half way:** the next launch sets up again from the app's own copy. `data/` and `.env` are never in the archive.

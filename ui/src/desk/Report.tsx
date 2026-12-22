@@ -38,7 +38,7 @@ function Fold({ title, gist, children }: { title: string; gist?: ReactNode; chil
 }
 
 /** A finished run's answer: verdict and headline (unless the caller draws them), tiles, the research pack, the chart and
- * both cases from the ```edgewise block, then comparisons, scores, dates and the written answer in folds. The Desk, Theo
+ * both cases from the ```edgewise block, then comparisons, scores, dates and the written answer in folds. The Desk, Pip
  * and the Strategy Tester all draw answers with this, so a bot's answer reads the same everywhere. */
 /** `pack: false` leaves the research pack out where the page already shows it (Brief → Stock analysis → Technical).
  * `fold` closes the written answer under its graphics (Brief → Stock analysis: "way too much text", 2026-12-04). */

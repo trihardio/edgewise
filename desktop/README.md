@@ -8,6 +8,12 @@ it copies the code to app data (`Edgewise/code`), installs Python 3.13 and the l
 `desktop/constraints.txt` (`make desktop-constraints` re-pins them from `.venv`), then runs uvicorn on :8000. When an API
 already answers on :8000, it uses that one. Test hooks: `LEMMA_HOME` (its own code and storage folder) and `LEMMA_PORT`.
 
+**Updates (D-223):** every push to `main` runs `App update` (`.github/workflows/app-update.yml`), which puts the code and the built
+UI (about 15 MB) on the release tagged `app-update`. A download checks it at each launch, asks, and opens again on the new
+version (`update.js`; `node --test desktop/update.test.js`). `node package.js --update` builds the same archive here. The repo is
+private, so the check uses the person's own `gh` login; without one the app stays quiet. A change to `main.js`, `update.js` or
+Electron reaches people only through a new zip: run `Desktop downloads`.
+
 The rest of this page is the dev build, which runs from this repo folder.
 
 

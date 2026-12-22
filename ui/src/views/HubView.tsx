@@ -1,4 +1,4 @@
-// Today, the landing screen (D-216): a plain sentence about the market, a box to ask Theo, then the few things that
+// Today, the landing screen (D-216): a plain sentence about the market, a box to ask Pip, then the few things that
 // decide where to look next: what the scans found, the next session's odds, what is coming up, the news, which
 // markets are open and the practice account. Every figure is another screen's own data, and its panel opens that screen.
 // D-219: tiled panes with one-line rows, and the watchlist's own prices as the moving picture (components/Ridge.tsx).
@@ -7,6 +7,7 @@ import { useEffect, useState, type FormEvent, type ReactNode } from 'react'
 import { api, fetchCached, useQuery, type Meta, type ScreenerGroup, type TodayRow } from '../api'
 import { Ridge } from '../components/Ridge'
 import { Notice, Panel, Skeleton, Term } from '../components/ui'
+import { BOT_NAME } from '../lib/bot'
 import { fmtClock, fmtNum, fmtSigned, priceDecimals, tickerOf } from '../lib/format'
 import { sessions } from '../lib/sessions'
 import { setState, useStore, type View } from '../lib/store'
@@ -63,7 +64,7 @@ function Lead({ meta, line }: { meta: Meta; line: string }) {
         <p>{line}</p>
       </div>
       <form className="hub-ask" onSubmit={submit}>
-        <input value={q} onChange={(e) => setQ(e.target.value)} maxLength={2000} aria-label="Ask Theo a question" placeholder="Ask Theo anything about the markets" />
+        <input value={q} onChange={(e) => setQ(e.target.value)} maxLength={2000} aria-label={`Ask ${BOT_NAME} a question`} placeholder={`Ask ${BOT_NAME} anything about the markets`} />
         <button type="submit" aria-label="Ask" disabled={!q.trim()}><ArrowUp size={18} strokeWidth={2} aria-hidden="true" /></button>
       </form>
       <div className="hub-asks">{ASKS.map((a) => <button key={a} type="button" onClick={() => ask(a)}>{a}</button>)}</div>
@@ -106,6 +107,7 @@ export default function HubView({ meta }: { meta: Meta }) {
   const call = useQuery('hub:call', api.briefCall, 300_000)
   const events = useQuery('events', api.events, 60_000)
   const breaking = useQuery('hub:breaking', api.breaking, 120_000)
+  const latest = useQuery('news:macro', () => api.news('macro'), 300_000) // fills the news panel when little is breaking
   const paper = useQuery('hub:paper', api.paperSummary, 60_000)
 
   // the Tester is the heaviest screen to open: ask for its lists while nothing else is going on
@@ -196,13 +198,19 @@ export default function HubView({ meta }: { meta: Meta }) {
           <Panel className="hub-map" title="Markets open now" note={open('world', 'World')}><MarketsMap tz={tz} /></Panel>
 
           <Panel className="hub-news" title="Breaking news" note={open('news', 'News')}>
-            <Body q={breaking} what="Breaking news" rows={4}>{() => breaking.data!.items.length ? (
-              <ul className="hub-list">
-                {breaking.data!.items.slice(0, 4).map((n) => (
-                  <li key={n.id}><button type="button" onClick={() => window.open(n.url, '_blank', 'noopener,noreferrer')}><span><b className="hub-head">{n.title}</b><small>{n.source}, {ago(now - n.published)} ago</small></span></button></li>
-                ))}
-              </ul>
-            ) : <Notice title={`Nothing breaking in ${breaking.data!.hours} hours`}>Quieter headlines are on the News screen.</Notice>}</Body>
+            <Body q={breaking} what="Breaking news" rows={4}>{() => {
+              const hot = breaking.data!.items.slice(0, 7), seen = new Set(hot.map((n) => n.url))
+              const rest = (latest.data?.items ?? []).filter((n) => !seen.has(n.url)).slice(0, 7 - hot.length)
+              const row = (n: { id: string; url: string; title: string; source: string; published: number | null }) => (
+                <li key={n.id}><button type="button" onClick={() => window.open(n.url, '_blank', 'noopener,noreferrer')}><span><b className="hub-head">{n.title}</b><small>{n.source}{n.published ? `, ${ago(now - n.published)} ago` : ''}</small></span></button></li>)
+              return (
+                <>
+                  {hot.length ? <ul className="hub-list">{hot.map(row)}</ul> : null}
+                  {rest.length ? <><p className="hub-rest">{hot.length ? 'Other world headlines' : `Nothing breaking in ${breaking.data!.hours} hours. The latest world headlines:`}</p><ul className="hub-list">{rest.map(row)}</ul></>
+                    : hot.length ? null : <Notice title={`Nothing breaking in ${breaking.data!.hours} hours`}>Quieter headlines are on the News screen.</Notice>}
+                </>
+              )
+            }}</Body>
           </Panel>
 
           <Panel className="hub-paper" title="Practice account" note={open('tests', 'Trades')} plain={<>What the bots are trading with pretend money.</>}>

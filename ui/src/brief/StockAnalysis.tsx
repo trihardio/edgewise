@@ -14,6 +14,7 @@ import { Flow, ResearchPackView } from '../research/ResearchPack'
 import { AnalystCard } from './AnalystCard'
 import { AverageDown, ConceptsSection } from './Knowledge'
 import { dir, KIND_LABEL, pct, rupiah, shortDate, TIER_LABEL } from './fmt'
+import { FileTile } from '../research/FileTile'
 import { Lead, Section, Tile, Answer } from './parts'
 import { PickCard } from './Picks'
 import { takeHandoff } from '../lib/handoff'
@@ -543,6 +544,7 @@ export function StockAnalysisTab({ stats, controls }: { stats: HTMLElement | nul
         : (
           <>
             {a.stale ? <p className="bf-status" data-tone="warn" role="note">This stock did not trade on the newest session in the cache; figures are from {a.as_of}.</p> : null}
+            <FileTile key={ticker} ticker={ticker} name={a.name} />
             <nav className="sa-tabs" role="tablist" aria-label="Stock analysis sections">
               {TABS.map((t) => <button key={t} type="button" role="tab" aria-selected={tab === t} onClick={() => setTab(t)}>{t}</button>)}
             </nav>

@@ -1,7 +1,7 @@
 # Lemma (Edgewise)
 
 Your own trading terminal for **IDX stocks, US stocks, crypto, forex and commodities**. It does research, screening,
-backtesting and paper trading. **Theo**, the assistant behind the **Ask Theo** button in the top bar, answers any market
+backtesting and paper trading. **Pip**, the assistant behind the **Ask Pip** button in the top bar, answers any market
 question from the app's own data and the web. Everything runs on your Mac and your own Claude subscription.
 
 ## Download the app (Mac or Windows)
@@ -24,11 +24,13 @@ question from the app's own data and the web. Everything runs on your Mac and yo
    [Git for Windows](https://git-scm.com/downloads/win) for Claude Code.
 
 Your data stays in the app's folder: `~/Library/Application Support/Edgewise` on a Mac, `%APPDATA%\Edgewise` on Windows.
-An update is a new zip. The next launch sets up again and keeps your data.
+**Updates:** each time the app opens it checks this repo for a newer version and asks before it installs one (about 14 MB,
+then it opens again by itself; your data stays). While the repo is private this works for people with access to it who are
+signed in with the [GitHub CLI](https://cli.github.com) (`gh auth login`). Copies downloaded before 23 December 2026 need one new zip first.
 
 ## Or run it from this folder (about 10 minutes)
 
-**You need:** a Mac, an internet connection, and a Claude **Pro or Max** plan (the bots and Theo run on it; no API key).
+**You need:** a Mac, an internet connection, and a Claude **Pro or Max** plan (the bots and Pip run on it; no API key).
 
 1. **Get the folder.** The repo is private, so you need access. On GitHub, click **Code → Download ZIP** and unzip it, or run
    `git clone https://github.com/trihardio/edgewise.git`.
@@ -41,12 +43,12 @@ An update is a new zip. The next launch sets up again and keeps your data.
 
    It then builds the app and opens **Lemma**. Next time, open Lemma from the Dock.
 4. **Use it.** The app starts its own server on every launch. In a browser, the same app is at
-   **http://127.0.0.1:8000/**. Press **Ask Theo** at the top right and ask, for example, *"Will the US dollar strengthen
+   **http://127.0.0.1:8000/**. Press **Ask Pip** at the top right and ask, for example, *"Will the US dollar strengthen
    or weaken over the next year?"*
 
 **Good to know**
 - **Paper only.** Live trading is off. Nothing places a real order.
-- **Your Claude plan pays for AI.** A Theo question or a bot run is one Claude run, about 1-3 minutes, and only when
+- **Your Claude plan pays for AI.** A Pip question or a bot run is one Claude run, about 1-3 minutes, and only when
   you press a button. The screens themselves use no AI.
 - **Something wrong?** Run `make doctor` in Terminal from the folder. Full details on the Mac app: `desktop/README.md`.
 
@@ -97,7 +99,7 @@ Run `make map` after every change. It validates references and regenerates:
 
 ## Bots
 `research` · `news` · `insider` · `screener` · `backtest` · `trade-planner` · `portfolio` · `strategy-lab` · `world` ·
-`average-down` · `pump-review` · `lemma` (Theo, the chat button: `agents/lemma/`, D-202).
+`average-down` · `pump-review` · `lemma` (Pip, the chat button: `agents/lemma/`, D-202).
 Each bot runs its own subagents; workflows chain them. The full map is in the vault.
 
 ## Agents on your Claude subscription

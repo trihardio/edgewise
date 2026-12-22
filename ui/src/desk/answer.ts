@@ -18,7 +18,7 @@ export interface Grade { label: string; grade: string; tone?: Tone; note?: strin
 export interface CasePoint { point: string; value?: string }
 export interface Cases { bull: CasePoint[]; bear: CasePoint[] }
 export interface ValRange { label: string; low: number; high: number }
-export interface Valuation { price: number; fair?: number; items: ValRange[]; title?: string } // title: e.g. "Gold: 1-year range" (Theo)
+export interface Valuation { price: number; fair?: number; items: ValRange[]; title?: string } // title: e.g. "Gold: 1-year range" (Pip)
 export interface Catalyst { date: string; label: string; tone?: Tone }
 export interface Report {
   headline?: string

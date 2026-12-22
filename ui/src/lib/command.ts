@@ -1,5 +1,5 @@
 // The command line's language (components/CommandLine.tsx): a function code opens a screen (BT), a symbol opens its
-// chart (BBRI), both together open that symbol on that screen (BBRI PLAN), and a sentence goes to Theo.
+// chart (BBRI), both together open that symbol on that screen (BBRI PLAN), and a sentence goes to Pip.
 import type { View } from './store'
 
 /** Short codes in the style of a Bloomberg terminal. Shown on the function strip, in the menu and in the suggestions. */
@@ -15,8 +15,8 @@ export interface Parsed {
   go: View[] // screens the text names, best first
   ticker: string | null // the word to look up as a symbol
   view: View | null // the screen to open that symbol on; null is the chart
-  ask: string | null // the text as a question for Theo
-  asking: boolean // it reads like a question, so Theo comes first
+  ask: string | null // the text as a question for Pip
+  asking: boolean // it reads like a question, so Pip comes first
 }
 
 export function parseCommand(text: string, screens: { view: View; label: string }[]): Parsed {

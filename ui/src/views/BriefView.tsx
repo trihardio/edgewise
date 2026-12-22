@@ -123,9 +123,9 @@ export default function BriefView() {
           <h2 className="bf-h" id="bf-next">What is likely next</h2>
           {live ? <div>{call.data ? <CallTiles c={call.data} /> : null}</div> : null}
           {live ? <CallSection q={call} /> : null}
-          <MorningSection brief={brief} wide={!live} />
-          {brief.outlook ? <OutlookSection brief={brief} /> : null}
-          <VixSection brief={brief} wide={!brief.outlook} />
+          <MorningSection brief={brief} call={live ? call.data ?? undefined : undefined} wide={!live} />
+          {brief.outlook ? <OutlookSection brief={brief} wide /> : null}
+          <VixSection brief={brief} wide />
 
           <h2 className="bf-h" id="bf-watch">What to watch</h2>
           <RiskMapSection brief={brief} />

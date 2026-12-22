@@ -1,4 +1,4 @@
-# Lemma UI: how every screen is built (D-219, 2026-12-22; replaces D-216's look)
+# Lemma UI: how every screen is built (D-219, 2026-12-22, with less red and more air since D-222)
 
 Rassam: the rounded graphite version "doesn't feel like a trading terminal", felt like "slop put together", and he does not
 like the "bright blue purple". He asked for the feel of a Bloomberg terminal and hedge-fund desks, in his own red, clean, and
@@ -11,15 +11,17 @@ five seconds what the screen is for. Explain mode carries the second half. Rassa
 
 ## The rules
 
-1. **Red means the machine; a signed number means the market.** A red block (`--brand`, `--accent`) is the open screen, the primary
-   button, the chosen row in a list of commands. Red words are pane names and codes. `--down` is a harder red and only ever
+1. **Red is rare. It means the machine; a signed number means the market.** A red block (`--brand`, `--accent`) is the open screen, the
+   primary button, the chosen row in a list of commands, an alert count. Pane names, codes, chosen tabs and chips are white or grey on
+   neutral grounds: Rassam loves the red and found a screen full of it "way too much". `--down` is a harder red and only ever
    colours a loss, always with its minus sign or the word. `--up` is a rise. Nothing else is red.
 2. **The command line** (`components/CommandLine.tsx`, grammar in `lib/command.ts`) takes a code (`BT`), a symbol (`BBRI`), both
-   (`BBRI PLAN`) or a question for Theo. ⌘K goes there. A new screen needs a code in `CODES`.
+   (`BBRI PLAN`) or a question for Pip. ⌘K goes there. A new screen needs a code in `CODES`.
 3. **The function strip** shows every screen, always. No hover menus.
 4. **Panes tile.** `<Panel>` draws a 1px seam (`--ground`) around itself and grids use `gap: var(--gap)`, so neighbours share one line.
-   No gutters, no page margins, no centred column. Corners are square (`--radius` 2px on controls, 0 on panes). Only true circles are round.
-5. **Pane heads** are 28px strips in the machine's ink, with one short note or link at the right.
+   No page margins, no centred column. **Inside** a pane, blocks side by side take `gap: var(--gutter)` (24px) and stacked ones `var(--s3)`:
+   `--gap` between two tables makes their columns touch. A pane much taller than its content gets more data or another place, not a hole. Corners are square (`--radius` 2px on controls, 0 on panes). Only true circles are round.
+5. **Pane heads** are 28px strips in white (`--text-1`), with one short note or link at the right.
 6. **Dense, on one edge.** Text and figures start at `var(--s4)` (12px). Rows are 28 to 32px, one line each. Hairlines
    (`--line`) between rows. No box inside a box: an inset only for something you press or type in.
 7. **Type.** System face at 11 / 12 / 13 / 15 / 28. `--font-num` is monospaced, for codes, tickers, prices and table figures,
@@ -36,7 +38,9 @@ five seconds what the screen is for. Explain mode carries the second half. Rassa
 13. **Words.** Sentence case; capitals only for codes and tickers. Buttons say what they do.
 14. **States.** Loading is a Skeleton in the shape of what comes. Empty says why and what to do. An error names the problem and
     the way back. Every control has hover, focus-visible, pressed and disabled.
-15. **Nothing is removed.** Every number, control, tab and shortcut stays reachable.
+15. **Paper** (`research/file.css`): a stock's research file is white A4 pages with their own inks, in a reader inside the app. It is the one
+    light surface; the reader, the thumbnails and the PDF draw the same pages.
+16. **Nothing is removed.** Every number, control, tab and shortcut stays reachable.
 
 ## Checking a screen
 

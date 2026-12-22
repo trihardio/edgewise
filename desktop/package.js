@@ -3,13 +3,14 @@
 //   node package.js --dist [--arch arm64|x64]
 //                            a download for this platform (Mac or Windows): carries the code, uv and the pinned
 //                            library versions, set up on first launch (make desktop-dist, D-203). Writes a .zip in out/.
+//   node package.js --update what installed downloads update to: the code and ui/dist, in out/update/ (any platform, D-223)
 const { execFileSync } = require('child_process');
 const crypto = require('crypto');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
-const { packager } = require('@electron/packager');
 const readName = require('./app-name');
+const { libsHash, sha256 } = require('./update');
 
 const UV = '0.13.9'; // the uv the download installs Python with; bump with the one in use (`uv --version`)
 const UV_TARGET = { 'darwin-arm64': 'aarch64-apple-darwin', 'darwin-x64': 'x86_64-apple-darwin', 'win32-x64': 'x86_64-pc-windows-msvc' };
@@ -37,9 +38,11 @@ function stageCode(repoRoot, dir, name) {
   fs.copyFileSync(path.join(__dirname, 'constraints.txt'), path.join(code, 'constraints.txt'));
   const sha = sh('git', ['rev-parse', '--short', 'HEAD'], { cwd: repoRoot }).trim();
   const dirty = sh('git', ['status', '--porcelain', '--', ...CODE], { cwd: repoRoot }).trim() ? '-dirty' : '';
-  // the version decides when a launch sets up again: a new commit, or a new build of uncommitted work
-  fs.writeFileSync(path.join(code, 'bundle.json'), JSON.stringify({ name, version: `${sha}${dirty}-${Date.now()}`, commit: sha }));
-  return { code, files: files.length };
+  // `built` orders the versions: the commit's time, the same in every download and update made from it; now for uncommitted work
+  const built = dirty ? Date.now() : Number(sh('git', ['log', '-1', '--format=%ct'], { cwd: repoRoot })) * 1000;
+  const bundle = { name, version: `${sha}${dirty}-${built}`, commit: sha, built };
+  fs.writeFileSync(path.join(code, 'bundle.json'), JSON.stringify(bundle));
+  return { code, files: files.length, bundle };
 }
 
 // uv for the target, checked against the .sha256 that Astral publishes beside it, into dir/bin.
@@ -72,7 +75,24 @@ function zip(appDir, outZip, platform) {
   else sh('tar', ['-a', '-c', '-f', outZip, '-C', path.dirname(appDir), path.basename(appDir)]); // Windows tar writes .zip by name
 }
 
+function packUpdate(repoRoot, tmp, name) {
+  const { code, files, bundle } = stageCode(repoRoot, tmp, name);
+  const out = path.join(__dirname, 'out', 'update');
+  fs.rmSync(out, { recursive: true, force: true });
+  fs.mkdirSync(out, { recursive: true });
+  const file = `update-${bundle.version}.tar.gz`;
+  sh('tar', ['-czf', path.join(out, file), '-C', tmp, 'code'], { env: { ...process.env, COPYFILE_DISABLE: '1' } }); // no ._ files from a Mac
+  const buf = fs.readFileSync(path.join(out, file));
+  fs.writeFileSync(path.join(out, 'update.json'), JSON.stringify({ version: bundle.version, commit: bundle.commit, built: bundle.built, file, sha256: sha256(buf), libs: libsHash(code) }));
+  console.log(`\nBuilt: ${path.join(out, file)} (${(buf.length / 1e6).toFixed(1)} MB, ${files} files)`);
+}
+
 async function main() {
+  if (process.argv.includes('--update')) {
+    const root = path.resolve(__dirname, '..'), dir = fs.mkdtempSync(path.join(os.tmpdir(), 'desktop-upd-'));
+    try { return packUpdate(root, dir, readName(root)); } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+  }
+  const { packager } = require('@electron/packager');
   const dist = process.argv.includes('--dist');
   const platform = process.platform; // a download is built on its own platform (CI: macos and windows runners)
   const arch = arg('--arch') || process.arch;
@@ -111,7 +131,7 @@ async function main() {
       overwrite: true,
       prune: false, // node_modules is ignored below instead: main.js has no runtime dependencies
       ignore: [/^\/node_modules($|\/)/, /^\/out($|\/)/, /^\/icon($|\/)/, /^\/package\.js$/, /^\/package-lock\.json$/,
-        /^\/README\.md$/, /^\/constraints\.txt$/],
+        /^\/README\.md$/, /^\/update\.test\.js$/, /^\/constraints\.txt$/],
     });
     const app = platform === 'darwin' ? path.join(appDir, `${name}.app`) : appDir;
     if (!dist) return console.log(`\nBuilt: ${app}`);

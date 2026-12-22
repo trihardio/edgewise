@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react'
 import type { Meta } from '../api'
 import { venueOf, watchOrder } from '../chart/state'
+import { BOT_NAME } from '../lib/bot'
 import { CODES, parseCommand } from '../lib/command'
 import { setState, useStore, type View } from '../lib/store'
 import { HUB, NAV } from './AppMenu'
@@ -27,7 +28,7 @@ export function CommandLine({ meta }: { meta: Meta }) {
   const symbols: Row[] = p.ticker ? found.options.slice(0, 8).map((o) => ({
     id: o.symbol, code: CODES[p.view ?? 'chart'], label: o.symbol, note: o.known ? venueOf(o.symbol, meta) : o.note,
     run: done(() => setState({ symbol: o.symbol, view: p.view ?? 'chart' })) })) : []
-  const ask: Row[] = p.ask ? [{ id: 'ask', code: 'THEO', label: 'Ask Theo', note: p.ask, run: done(() => setState({ theoAsk: p.ask })) }] : []
+  const ask: Row[] = p.ask ? [{ id: 'ask', code: BOT_NAME.toUpperCase(), label: `Ask ${BOT_NAME}`, note: p.ask, run: done(() => setState({ theoAsk: p.ask })) }] : []
   const exact = p.go.length > 0 && CODES[p.go[0]] === text.trim().toUpperCase()
   const rows = p.asking ? ask : exact ? [...go, ...symbols, ...ask] : [...symbols, ...go, ...ask]
   const sel = Math.min(active, rows.length - 1)
@@ -52,7 +53,7 @@ export function CommandLine({ meta }: { meta: Meta }) {
         <i className="cmd-cursor" aria-hidden="true" />
         <input id="cmd-line" ref={input} value={text} role="combobox" aria-label="Command line: a screen, a symbol or a question" autoComplete="off" spellCheck={false} maxLength={2000}
           aria-expanded={open && rows.length > 0} aria-controls="cmd-list" aria-activedescendant={open && rows[sel] ? `cmd-${sel}` : undefined}
-          placeholder="Type BBRI, BTC PLAN, a screen, or a question for Theo"
+          placeholder={`Type BBRI, BTC PLAN, a screen, or a question for ${BOT_NAME}`}
           onChange={(e) => { setText(e.target.value); setActive(0); setOpen(true); setWaiting(false) }} onFocus={() => setOpen(true)} onKeyDown={onKey} />
         {waiting ? <span className="cmd-wait">Looking up {p.ticker}</span> : <kbd>⌘K</kbd>}
       </label>

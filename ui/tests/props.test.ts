@@ -13,7 +13,7 @@ test('every prop grid is 16 columns wide and drawn in palette letters only', () 
   for (const name of Object.values(PROP_OF)) assert.ok(PROPS[name], name)
 })
 
-test('every bot sprite is 32 by 32 in palette letters, Theo and the World Desk included', () => {
+test('every bot sprite is 32 by 32 in palette letters, Pip and the World Desk included', () => {
   assert.ok(SPRITES.lemma && SPRITES.world)
   for (const [name, rows] of Object.entries(SPRITES)) {
     assert.equal(rows.length, 32, name)

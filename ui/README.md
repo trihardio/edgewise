@@ -3,7 +3,7 @@
 >
 > **Status (2026-12-22, D-216):** redrawn for a first-time user without taking anything from the expert. Graphite panels
 > without outlines, a top bar with four named menus (Markets, Research, Strategies, AI desk), "Today" as the landing
-> screen, plain sentences and marked words that explain themselves (the book button turns them off), Theo in the top bar,
+> screen, plain sentences and marked words that explain themselves (the book button turns them off), Pip in the top bar,
 > a Desk that starts from a question, and a new opening. **Rules: `ui/DESIGN.md`.** Everything below is the record.
 >
 > **Status (2026-12-01, D-134):** reworked after Rassam's reference screens. A top bar replaces the sidebar, the app

@@ -24,7 +24,7 @@
 .hub-start ol { flex: 1; list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .hub-start li button { width: 100%; display: flex; align-items: center; gap: 10px; padding: 7px 10px; text-align: left; transition: background var(--fast) var(--ease); }
 .hub-start li button:hover { background: var(--hover); }
-.hub-start i { flex: none; color: var(--brand); font: 600 var(--text-sm) var(--font-mono); }
+.hub-start i { flex: none; color: var(--mute); font: 600 var(--text-sm) var(--font-mono); }
 .hub-start span { display: grid; min-width: 0; }
 .hub-start span b { font-weight: 550; }
 .hub-start small { color: var(--mute); font-size: var(--text-xs); }
@@ -38,6 +38,7 @@
 .hub-paper { grid-column: 10 / span 3; grid-row: 2; }
 .hub-map { grid-column: span 7; }
 .hub-news { grid-column: span 5; }
+.hub-rest { padding: var(--s2) var(--s3) var(--s1); font-size: var(--text-xs); color: var(--mute); }
 .hub-open { display: inline-flex; align-items: center; gap: 4px; color: var(--mute); font-size: var(--text-xs); transition: color var(--fast) var(--ease); }
 .hub-open:hover { color: var(--text-1); }
 

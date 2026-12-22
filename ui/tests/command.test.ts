@@ -17,7 +17,7 @@ test('a ticker, alone or with a screen', () => {
   assert.deepEqual([parse('bbri').ticker, parse('bbri').view], ['BBRI', null])
   assert.deepEqual([parse('BBRI plan').ticker, parse('BBRI plan').view, parse('BBRI plan').ask], ['BBRI', 'plan', null])
 })
-test('a sentence goes to Theo, and a screen that ignores the symbol does not swallow two words', () => {
+test('a sentence goes to Pip, and a screen that ignores the symbol does not swallow two words', () => {
   assert.equal(parse('is bitcoin going up').asking, true)
   assert.equal(parse('why?').asking, true)
   assert.deepEqual([parse('fed news').ticker, parse('fed news').ask], [null, 'fed news'])

@@ -1,4 +1,4 @@
-/* Theo, the Lemma agent (D-202, D-216): the button in the top bar (or the chart's side strip) and its chat panel. The box
+/* Pip, the Lemma agent (D-202, D-216; called Theo until D-222, the class names stay): the button in the top bar (or the chart's side strip) and its chat panel. The box
    you type in is shared with the Desk. */
 .theo-btn {
   display: inline-flex; align-items: center; gap: 7px; height: 30px; padding: 0 12px 0 10px; border-radius: var(--radius); flex: none;
@@ -10,7 +10,7 @@
 .theo-strip { color: var(--brand); }
 
 /* the panel: a sheet at the right, under the top bar and above the movers strip. On the chart the bar on top is the
-   chart's own toolbar and the side strip (with Theo's button in it) stays in reach. */
+   chart's own toolbar and the side strip (with Pip's button in it) stays in reach. */
 .theo-panel {
   --top: calc(var(--bar-h) + 4px);
   position: fixed; z-index: 60; right: 16px; top: var(--top);
@@ -19,18 +19,33 @@
   background: var(--bg); border-radius: var(--radius); overflow: hidden;
   box-shadow: var(--shadow-pop); transform-origin: top right;
   animation: theo-in var(--dur-pop) var(--ease);
+  transition: left var(--dur-pop) var(--ease), top var(--dur-pop) var(--ease), width var(--dur-pop) var(--ease), height var(--dur-pop) var(--ease);
 }
+.theo-panel.is-moving { transition: none; user-select: none; }
 .is-chart .theo-panel { --top: calc(var(--top-h) + 8px); right: calc(var(--strip-w) + 10px); }
 .theo-panel.is-wide { width: min(980px, calc(100vw - 32px)); }
-.theo-panel.is-floating { height: min(680px, calc(100vh - var(--top) - var(--tape-h) - 12px)); } /* dragged: shorter, so there is room to move it */
 .theo-panel[data-state='leaving'] { animation: theo-out var(--dur-exit) var(--ease) forwards; }
 @keyframes theo-in { from { opacity: 0; scale: 0.96; translate: 0 -8px; } }
 @keyframes theo-out { to { opacity: 0; scale: 0.97; translate: 0 -6px; } }
-@media (prefers-reduced-motion: reduce) { .theo-panel, .theo-panel[data-state='leaving'] { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .theo-panel, .theo-panel[data-state='leaving'] { animation: none; transition: none; } }
 
-/* Dragging the panel by its header (Theo.tsx grab): it can sit anywhere, so it never has to cover the chart. */
+/* Resizing: a thin grip along every edge and a square one in every corner, over the content, inside the panel's clip. */
+.theo-edge { position: absolute; z-index: 2; touch-action: none; }
+.theo-edge.is-n, .theo-edge.is-s { left: 0; right: 0; height: 6px; cursor: ns-resize; }
+.theo-edge.is-e, .theo-edge.is-w { top: 0; bottom: 0; width: 6px; cursor: ew-resize; }
+.theo-edge.is-ne, .theo-edge.is-se, .theo-edge.is-sw, .theo-edge.is-nw { width: 16px; height: 16px; }
+.theo-edge.is-ne, .theo-edge.is-sw { cursor: nesw-resize; }
+.theo-edge.is-nw, .theo-edge.is-se { cursor: nwse-resize; }
+.theo-edge.is-n, .theo-edge.is-ne, .theo-edge.is-nw { top: 0; }
+.theo-edge.is-s, .theo-edge.is-se, .theo-edge.is-sw { bottom: 0; }
+.theo-edge.is-e, .theo-edge.is-ne, .theo-edge.is-se { right: 0; }
+.theo-edge.is-w, .theo-edge.is-nw, .theo-edge.is-sw { left: 0; }
+/* the corner you would reach for first shows that it can be pulled */
+.theo-edge.is-sw::after { content: ''; position: absolute; left: 4px; bottom: 4px; width: 7px; height: 7px; border: solid var(--faint); border-width: 0 0 1.5px 1.5px; }
+
+/* Dragging the panel by its header (Theo.tsx): it can sit anywhere, so it never has to cover the chart. */
 .theo-head { display: flex; align-items: center; gap: var(--s3); padding: var(--s3) var(--s3) var(--s3) var(--s4); cursor: grab; touch-action: none; user-select: none; }
-.theo-head.is-dragging { cursor: grabbing; }
+.theo-head:active { cursor: grabbing; }
 .theo-head > div:not(.theo-tools) { flex: 1; min-width: 0; }
 .theo-head h2 { font-size: 15px; font-weight: 600; line-height: 1.3; }
 .theo-head p { font-size: var(--text-xs); }

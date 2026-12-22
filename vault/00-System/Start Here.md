@@ -15,30 +15,23 @@ look a thing up before relying on it or repeating it. When two entries disagree,
 
 # Last handoff
 
-## 2026-12-23, night (tab "Trading terminal UI redesign")
-**Done in this tab:** the red terminal look, 19 bots and subagents moved to Opus 5.6, and the Strategy Tester's load time (D-219).
-Released in `539f313`, which the tab "Claude Opus 5.6 prompt updates" committed and pushed for all tabs. Rules: `ui/DESIGN.md`.
-- The Tester's lists stay in memory until a source file changes (`src/edgewise/core/memo.py`). The first call after a server restart still
-  takes about 3 to 5 seconds.
+## 2026-12-23, early morning (tab "New UI design feedback and fixes")
+**Done in this tab:** Rassam's second round on the look (D-222) and self-updating downloads (D-223). The decisions list what changed and where.
+- Start with `ui/DESIGN.md` rules 1, 4 and 15 before touching a screen, and `ui/src/lib/bot.ts` for the assistant's name.
+- A stock's research file is `memo` in `GET /api/stock/analysis`; its text is in `src/edgewise/research/memo.py`.
 
-**In progress in another tab:** "New UI design feedback and fixes" holds all of `ui/` for Rassam's second round of feedback (card on
-[[Dev Board]], Inbox). The colours and spacing in D-219 will change there. Start from its work, not from D-219.
+**Waits for Rassam**
+- The GitHub repo is private, so only people with access and a `gh` login get app updates. A public repo that holds only the update
+  archive would open it to everyone, but the archive contains the source code and the strategies.
+- People on v2026.12.16 need one new zip, which has the updater: run `Desktop downloads` on GitHub with a new tag.
 
-**Not checked**
-- The finish review of the redesign was not run, because the Mac was low on memory.
-- The Mac and Windows downloads are still v2026.12.16. They need a new `make desktop-dist` or workflow run to get the red look.
-- This tab ran no bot after the move to Opus. Opus uses more of the Claude plan per question; the difference was not measured.
-
-**Open**
-- The 25 round 19 paper accounts are on no screen (card on [[Dev Board]]). Proposed: a read-only panel in the Tester's Forward test tab,
-  WIN and MOONSHOT apart, one line an account that opens into its positions, `tested` labelled as a backtest. Rassam has not answered.
-- The lid sentence at `ui/src/screener/ForwardBot.tsx` line 266 is still wrong (card on [[Dev Board]]).
+**Not checked:** the update on a real Windows PC, and Save as PDF inside the desktop app (checked in Chrome).
 
 **Earlier handoffs, in `vault/00-System/Handoff.md`; read the one your task continues:**
+- 2026-12-23, night (tab "Trading terminal UI redesign")
 - 2026-12-23, early morning (tab "Claude Opus 5.6 prompt updates", round 19)
 - 2026-12-22, afternoon (tab "Trading strategy improvement and testing round", after round 18)
 - 2026-12-22, evening (tab "Save keyword handoff")
-- 2026-12-22, midday, checked again 16:50 (tab "Lemma app UI redesign")
 
 # Open work (Dev Board)
 
@@ -54,8 +47,7 @@ Released in `539f313`, which the tab "Claude Opus 5.6 prompt updates" committed 
 - Breadth table: no `above50` reading on up to 30% of a year's sessions in 2009-2018, which blocks Squeeze and …
 - `risk.yaml` keys read nowhere (`correlation.cluster_threshold`, `position.require_stop`) and `risk._config()` …
 - Buy stops, left after D-171: check 1-minute and 5-minute bars on the next IDX holiday (2026-12-25; NASDAQ's
-**Inbox** (30 open)
-- Second round on the red look, started 2026-12-23 in the tab "New UI design feedback and fixes": less red, …
+**Inbox** (29 open)
 - Show the 25 round 19 accounts in the app: `books` in `GET /api/forward-bot` (D-220), WIN and MOONSHOT apart; …
 - 1 January 2027: confirm IDX's price limits in `config/markets.yaml`; redo the 2027 picks of Flow machine and …
 - 31 March 2027: refit the ML models (`wiring_ml/train.py 2027Q2`), or the ML book and Winner picker stop with …
@@ -63,6 +55,7 @@ Released in `539f313`, which the tab "Claude Opus 5.6 prompt updates" committed 
 - Rassam's call: turn off the finance plugins `equity-research`, `earnings-reviewer`, `market-researcher` in …
 - Rassam's call from the redesign (D-216): should the Research Analyst always run its full team? 8 of 12 saved …
 - Forward bot screen: the overdue message still says checks wait while the lid is shut …
+- Quant: the S&P 500 row (ES) shows no prices on 2026-12-22 while Nasdaq and Russell do; find out why
 
 # Strategies by status
 
@@ -73,8 +66,10 @@ Released in `539f313`, which the tab "Claude Opus 5.6 prompt updates" committed 
 - **spec** (1)
 - **notes marked forward-testing or live** (3): Crypto Flow Book, Crypto Forced-Flow Book, Crypto Trend Majors
 
-# Every decision, newest first (220)
+# Every decision, newest first (222)
 
+- D-223 The downloaded app updates itself from every push to main
+- D-222 Red used sparingly, a gutter inside panels, the assistant is Pip, and a research file per …
 - D-221 Strategy work runs on six ground rules instead of limits
 - D-220 The round 19 survivors trade on paper, each on its own account
 - D-219 Lemma becomes a red terminal; the thinking bots move to Opus; the Tester loads from memory
@@ -133,8 +128,8 @@ Released in `539f313`, which the tab "Claude Opus 5.6 prompt updates" committed 
 - D-166 Concept spine: the concept library, the strategies and the grades joined; coin analysis; …
 - D-165 Buy stops wired into the live scan and the paper broker; v10 and Alt v4 take the forward …
 - D-164 Round 8: a buy-stop entry adopted on three IDX strategies (v10, Alt v4, Calm v5); six …
-- D-163 An IDX forward bot and an IDX paper wallet on the chart, intraday and swing
-- D-162 v8 keeps the forward test; the confirmed-trades rule fails its holdout look and is not …
+- D-163 An IDX forward bot and an IDX paper wallet on the chart, …
+- D-162 v8 keeps the forward test; the confirmed-trades rule fails …
 - D-161 Round 7, trade anatomy: one IDX version adopted at the edge …
 - D-160 Bug sweep: the ccxt lock pile-up, a 3.11 syntax error, a …
 - D-159 Each IDX Brief pick gets a fundamental read: strong or not, …

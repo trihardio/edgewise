@@ -42,11 +42,11 @@
 .bf-tiles .tile > b.up { color: var(--up); }
 .bf-tiles .tile > b.dn { color: var(--down); }
 .bf-stackcol, .bf-stackdv { display: grid; grid-template-rows: auto 1fr; gap: var(--s3); min-width: 0; } /* two panels in one column; the last takes what is left */
-.bf-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); align-items: stretch; }
-.bf-col { display: grid; gap: var(--gap); align-content: start; min-width: 0; }
+.bf-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s3) var(--gutter); align-items: stretch; }
+.bf-col { display: grid; gap: var(--s3); align-content: start; min-width: 0; }
 .bf-col:has(> .rep-table:only-child) { align-content: stretch; } /* a lone table fills its column, its rows share the height */
-.bf-pick-cols { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: var(--gap); align-items: start; }
-.bf-pick-col { display: grid; gap: var(--gap); align-content: start; min-width: 0; }
+.bf-pick-cols { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: var(--s3) var(--gutter); align-items: start; }
+.bf-pick-col { display: grid; gap: var(--s3); align-content: start; min-width: 0; }
 @media (max-width: 1100px) { .bf-cols { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 700px) { .bf-pick-cols { grid-template-columns: minmax(0, 1fr); } }
 .bf-pick { container-type: inline-size; }
@@ -121,11 +121,12 @@
 .bf-read { grid-template-columns: 100px minmax(0, 1fr); }
 .bf-read dd .more { margin: 0; }
 
-.bf-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 400px); gap: var(--gap); align-items: start; }
+.bf-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 400px); gap: var(--s3) var(--gutter); align-items: start; }
 .bf-pane, .bf-side { min-width: 0; display: grid; gap: var(--s2); align-content: start; }
-.bf-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--gap); } /* panels in a row share one height: no ragged holes under the short one */
+.bf-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s3); } /* panels in a row share one height: no ragged holes under the short one */
+.bf-sec .bf-two { column-gap: var(--gutter); }
 .bf-two > .rep-card[aria-label='Forward test'] { align-self: start; } /* a few scored picks: the card is as tall as its tables, not a box with a hole */
-.bf-stack-col { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; gap: var(--gap); min-width: 0; } /* two panels stacked beside a taller one: both columns end together */
+.bf-stack-col { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; gap: var(--s3); min-width: 0; } /* two panels stacked beside a taller one: both columns end together */
 .bf-chart { width: 100%; min-width: 0; overflow: hidden; }
 .bf-chart-bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s1) var(--s3); font-size: var(--text-xs); }
 .bf-legend { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s4); font-size: var(--text-xs); color: var(--mute); }
@@ -136,7 +137,7 @@
 
 /* the morning table marks the row that last night's S&P 500 close falls in */
 .bf-morning { width: 100%; }
-.bf-morning tr[data-hit] { background: var(--accent-wash); }
+.bf-morning tr[data-hit] { background: var(--active); box-shadow: -8px 0 0 var(--active), 8px 0 0 var(--active); } /* the ground reaches past the text on both sides */
 .bf-morning th[scope='row'] { white-space: nowrap; }
 
 /* ── chips ───────────────────────────────────────────────── */
@@ -147,7 +148,7 @@
 .bf-chip-btn { transition: background var(--fast) var(--ease), color var(--fast) var(--ease); }
 .bf-chip-btn:hover { background: var(--hover); color: var(--text-1); }
 .bf-chip-btn:active { transform: var(--press); }
-.bf-chip-now { margin-left: var(--s2); color: var(--accent); background: var(--accent-wash); box-shadow: inset 0 0 0 1px var(--accent-rule); }
+.bf-chip-now { margin-left: var(--s2); color: var(--text-1); background: var(--active); box-shadow: inset 0 0 0 1px var(--line-hover); }
 .bf-dot { flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--faint); }
 .bf-chip[data-tone='up'] .bf-dot { background: var(--up); }
 .bf-chip[data-tone='dn'] .bf-dot { background: var(--down); }
@@ -239,7 +240,8 @@
 }
 
 /* US volatility (VIX) */
-.bf-vix { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap); }
+.bf-vix { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s3); }
+@media (min-width: 1100px) { .bf-vix { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gutter); } } /* the section has the whole row: its charts sit side by side */
 .bf-note { margin: var(--s2) 0 0; font-size: var(--text-xs); line-height: 1.5; max-width: 86ch; }
 
 /* ── tabs (IDX brief | Stock analysis) and the stock analysis tab ─────────── */
@@ -349,6 +351,11 @@
 .bf-call-note { display: block; margin-top: 4px; font-size: var(--text-xs); line-height: 1.45; }
 .bf-call-note b { color: var(--text-1); font-weight: 600; }
 /* what the call says for each US close, and what pushes it */
+/* how often the IHSG rose, as a bar with a mark at a coin toss */
+.bf-rate { position: relative; display: inline-block; width: 72px; height: 6px; margin-right: 10px; vertical-align: 1px; background: var(--raised); }
+.bf-rate > i { display: block; height: 100%; background: var(--data-2); }
+.bf-rate::after { content: ''; position: absolute; left: 50%; top: -2px; bottom: -2px; width: 1px; background: var(--mute); }
+.bf-breadth { display: grid; gap: var(--s2); min-width: 0; }
 .bf-night, .bf-push { display: grid; gap: var(--s2); }
 .bf-night-title { font-size: var(--text-xs); font-weight: 500; color: var(--mute); }
 .bf-night ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: var(--s2); }
@@ -397,6 +404,11 @@
 
 /* A pick's fundamental read (D-159): set off from the trade plan above it by a rule. */
 .bf-fund { display: grid; gap: var(--s2); padding-top: var(--s3); border-top: 1px solid var(--line); }
+.bf-fund-full { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: var(--s3) var(--gutter); align-items: start; }
+.bf-fund-full > div { display: grid; gap: var(--s3); font-size: var(--text-sm); line-height: 1.5; }
+.bf-fund-full ul { margin: var(--s1) 0 0; padding-left: 18px; display: grid; gap: 4px; }
+.bf-fund-full td { white-space: normal; }
+@media (max-width: 1000px) { .bf-fund-full { grid-template-columns: minmax(0, 1fr); } }
 .bf-fund > p { margin: 0; }
 .bf-fund .bf-kv { grid-template-columns: 96px minmax(0, 1fr); }
 .bf-fund-tiles { grid-template-columns: repeat(auto-fill, minmax(min(100%, 132px), 1fr)); gap: var(--s2); margin: 0; }

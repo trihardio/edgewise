@@ -1006,7 +1006,8 @@ export interface Brief {
   /** VIX known at the decision time, and the composite's next session by VIX handle (sessions before this brief only). */
   vix?: { close: number; change_pct: number; bar_date: string; handle: string; mood: string; spike: boolean
     by_handle: BriefVixRow[]; after_spike: BriefVixRow; all: BriefVixRow; series: [string, number][] } | null
-  breadth: { stocks: number; advancers: number; decliners: number; unchanged: number; above_ma20_pct: number; above_ma50_pct: number; value: number; value_vs_20d: number; accumulation: number; distribution: number }
+  breadth: { stocks: number; advancers: number; decliners: number; unchanged: number; above_ma20_pct: number; above_ma50_pct: number; value: number; value_vs_20d: number; accumulation: number; distribution: number
+    history?: { date: string; above20: number; above50: number }[] } // % of all IDX stocks above their own average, by session
   foreign: { buy: number; sell: number; net: number; net_5d: number; net_20d: number; history: { date: string; net: number }[]; top_buy: { ticker: string; net: number }[]; top_sell: { ticker: string; net: number }[]
     /** Most active brokers, market-wide. `value` is buys plus sells: the exchange's public file does not split the two. */
     brokers?: { rows: { code: string; name: string; type: string | null; value: number; share_pct: number; freq: number }[]
@@ -1059,6 +1060,15 @@ export interface StockSection { headline?: string; tone?: PackTone; as_of?: stri
   tiles?: { label: string; value: string; note?: string }[]; tables?: StockTable[]; notes?: string[] }
 export interface StockAction { date: string; title: string; kind: string; note?: string; value?: string }
 export interface StockLinkSide { days: number; ihsg_avg_pct: number; stock_avg_pct: number; same_way: number }
+export interface MemoPeriod { period: string; revenue: number | null; operating: number | null; profit: number | null; cash: number | null }
+/** The research file's text and figures (src/edgewise/research/memo.py). */
+export interface StockMemo {
+  unit: string; years: MemoPeriod[]; quarters: MemoPeriod[]; chapters: { id: string; title: string; lead: string; paras: string[] }[]
+  grid: { title: string; base: string; columns: string[]; rows: { profit: string; cells: { price: number; pct: number }[] }[] } | null
+  strength: { answer: string; tone: PackTone; score: number | null; summary: string; rules: string; note: string
+    outlook: { horizon: string; label: string; tone: PackTone; text: string }[]; dims: { name: string; score: number; why: string }[] } | null
+  bull: string[]; bear: string[]
+}
 export interface StockAnalysis {
   symbol: string; ticker: string; name: string; as_of: string; built_at: string; stale: boolean; errors: string[]; sources: string[]
   /** the concept library read on the last closed bar (absent on analyses saved before 2026-12-05) */
@@ -1088,6 +1098,8 @@ export interface StockAnalysis {
   /** the session's most active brokers, market-wide (not this stock) */
   brokers?: { date: string; rows: { code: string; name: string; value: number; share_pct: number; freq: number | null }[]; note: string } | null
   pack: ResearchPack | null
+  /** the research file (absent on analyses saved before 2026-12-23) */
+  memo?: StockMemo | null
   company: StockSection | null; ownership: StockSection | null; financials: StockSection | null
   /** Where the profit came from, claims ahead of the shareholder, a checklist score (absent on analyses saved before 2026-11-26). */
   quality?: StockSection | null

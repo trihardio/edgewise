@@ -20,7 +20,7 @@ import '../desk/map.css'
 import '../desk/report.css'
 import './desk.css'
 
-const GUIDE = 'lemma' // Theo answers when nobody is picked
+const GUIDE = 'lemma' // Pip answers when nobody is picked
 const TABS = { ask: 'Ask', flows: 'How they work', map: 'Workflow map' } as const
 type Tab = keyof typeof TABS
 

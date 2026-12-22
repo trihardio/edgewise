@@ -3,6 +3,7 @@ import type { Brief } from '../api'
 import { Info, More } from '../components/ui'
 import { BarChart } from '../desk/ReportVisuals'
 import { fmtNum } from '../lib/format'
+import { LineChart, xAxis, type Line } from '../quant/charts'
 import { dir, rupiah, shortDate } from './fmt'
 import { Section, Tile } from './parts'
 
@@ -100,6 +101,33 @@ export function ForeignSection({ brief }: { brief: Brief }) {
 
 // ── 6. breadth ──────────────────────────────────────────────────────────────
 /** `wide`: no column width of its own (the screen puts it in a stack or on a row alone). */
+const unix = (d: string) => Date.parse(d) / 1000
+
+/** How many stocks have been in an uptrend, session by session: a market where few are is the one the IDX strategies lost in. */
+function BreadthHistory({ rows }: { rows: NonNullable<Brief['breadth']['history']> }) {
+  const lines: Line[] = [
+    { key: 'a50', label: 'Above their 50-day average', cls: 'is-s1', pts: rows.map((r) => [unix(r.date), r.above50]) },
+    { key: 'a20', label: 'Above their 20-day average', cls: 'is-s3', pts: rows.map((r) => [unix(r.date), r.above20]) },
+  ]
+  const day = (t: number) => shortDate(new Date(t * 1000).toISOString().slice(0, 10))
+  const now = rows[rows.length - 1].above50, ago = rows.at(-21)
+  const low = Math.min(...rows.map((r) => r.above50)), high = Math.max(...rows.map((r) => r.above50))
+  return (
+    <div className="bf-breadth">
+      <h3 className="bf-sub">Stocks in an uptrend, last {rows.length} sessions</h3>
+      <LineChart lines={lines} h={400} {...xAxis(lines)} xFmt={day} yFmt={(y) => `${fmtNum(y, 0)}%`} label="Share of all IDX stocks above their own 50-day and 20-day average, by session"
+        idle={<>{lines.map((l) => <span key={l.key}><i className={`q-key ${l.cls}`} aria-hidden="true" />{l.label} </span>)}</>}
+        tip={(x, ys) => <>{day(x)} · 50-day <b>{fmtNum(ys[0], 1)}%</b> · 20-day <b>{fmtNum(ys[1], 1)}%</b></>} />
+      <p className="bf-lead selectable">
+        <b>{fmtNum(now, 1)}% of all IDX stocks, the small ones included, are above their 50-day average</b>{ago ? <>, against {fmtNum(ago.above50, 1)}% twenty sessions ago</> : null}. The range here is {fmtNum(low, 0)}% to {fmtNum(high, 0)}%.{' '}
+        {now < 40 ? 'Under 40%, buying breakouts lost money in our IDX tests: most of them fail when few stocks are rising.'
+          : now < 50 ? 'Between 40% and 50% is the middle ground: most of our IDX strategies wait for more than half.'
+            : 'Above 50% is the market most of our IDX strategies need before they buy.'}
+      </p>
+    </div>
+  )
+}
+
 export function BreadthSection({ brief, wide }: { brief: Brief; wide?: boolean }) {
   const b = brief.breadth
   const total = b.advancers + b.decliners + b.unchanged || 1
@@ -128,6 +156,7 @@ export function BreadthSection({ brief, wide }: { brief: Brief; wide?: boolean }
         <Tile label="Accumulation vs distribution" value={`${fmtNum(b.accumulation, 0)} vs ${fmtNum(b.distribution, 0)}`}
           info="Stocks by money-flow label, estimated from daily bars." />
       </ul>
+      {b.history && b.history.length > 1 ? <BreadthHistory rows={b.history} /> : null}
     </Section>
   )
 }

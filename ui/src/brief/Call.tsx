@@ -166,11 +166,22 @@ export function CallTiles({ c }: { c: BriefCall }) {
   )
 }
 
+/** The inputs that lean the call one way, on the morning panel: they are what to look at again before the open. */
+export function Push({ c }: { c: BriefCall }) {
+  const drivers = liveRead(c).drivers.filter((d) => Math.abs(d.push) >= 0.02)
+  return (
+    <div className="bf-push selectable">
+      <b className="bf-night-title">What is pushing {c.night_in ? 'the 08:45' : 'the 16:30'} call</b>
+      {drivers.length
+        ? <ul className="bf-chips">{drivers.map((d) => <li key={d.key}><Chip tone={d.push > 0 ? 'up' : 'dn'}>{NAME[d.key] ?? d.key}<span className="mute">{d.push > 0 ? 'up' : 'down'}</span></Chip></li>)}</ul>
+        : <span className="mute bf-fine">Nothing of size.</span>}
+    </div>
+  )
+}
+
 function Body({ c }: { c: BriefCall }) {
   const next = c.horizons.find((h) => h.key === 'next')!
-  const live = liveRead(c)
   const miss = c.largest_moves.find((x) => !x.called && x.move_pct < 0) // the largest fall the model did not see coming
-  const drivers = live.drivers.filter((d) => Math.abs(d.push) >= 0.02)
   return (
     <>
       <div className="bf-scroll">
@@ -190,19 +201,6 @@ function Body({ c }: { c: BriefCall }) {
           <ModelScore title="16:30 next-session call" t={next.evening.tournament} />
         </div>
       </More>
-      {next.if_night && (
-        <div className="bf-night selectable" role="group" aria-label="If the US closes">
-          <b className="bf-night-title">If the US closes</b>
-          <ul>{next.if_night.map((g) => (
-            <li key={g.night_pct}><span className="num">{g.night_pct > 0 ? '+' : g.night_pct < 0 ? '−' : ''}{fmtNum(Math.abs(g.night_pct), 0)}%</span>
-              <b>{g.call}</b><span className="num mute">{rate(g.p_up)} up</span></li>))}</ul>
-        </div>)}
-      <div className="bf-push selectable">
-        <b className="bf-night-title">What is pushing {c.night_in ? 'the 08:45' : 'the 16:30'} call</b>
-        {drivers.length
-          ? <ul className="bf-chips">{drivers.map((d) => <li key={d.key}><Chip tone={d.push > 0 ? 'up' : 'dn'}>{NAME[d.key] ?? d.key}<span className="mute">{d.push > 0 ? 'up' : 'down'}</span></Chip></li>)}</ul>
-          : <span className="mute bf-fine">Nothing of size.</span>}
-      </div>
       <details className="sa-sources"><summary>The 12 largest moves since {c.test_from.slice(0, 4)}, and what the 08:45 model said</summary>
         <div className="sa-fold">
         <table className="rep-table">

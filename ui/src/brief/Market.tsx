@@ -1,11 +1,12 @@
 // Brief sections about the market as a whole: the IHSG daily view, the morning check against the US night,
 // outside markets and headlines.
 import { useMemo, type CSSProperties, type ReactNode } from 'react'
-import type { Brief, BriefLevel } from '../api'
+import type { Brief, BriefCall, BriefLevel } from '../api'
 import { cssVar } from '../components/PriceChart'
 import { More } from '../components/ui'
 import { fmtNum } from '../lib/format'
 import { BriefChart, type BriefBand, type BriefLine } from './BriefChart'
+import { Push } from './Call'
 import { dir, longDate, pct, rate, shortDate } from './fmt'
 import { Key, Lead, Section, Tile } from './parts'
 
@@ -124,7 +125,8 @@ export function IndexSection({ brief, tiles = true }: { brief: Brief; tiles?: bo
 const nightRow = (p: number) => (p <= -1 ? 0 : p <= -0.25 ? 1 : p < 0.25 ? 2 : p < 1 ? 3 : 4)
 
 /** `wide`: take the whole row (a past date has no call beside it). */
-export function MorningSection({ brief, wide }: { brief: Brief; wide?: boolean }) {
+export function MorningSection({ brief, call, wide }: { brief: Brief; call?: BriefCall; wide?: boolean }) {
+  const night = call?.horizons.find((h) => h.key === 'next')?.if_night
   const rows = brief.morning_check
   const k = brief.night_known
   const hit = k && rows.length === 5 ? nightRow(k.spx_pct) : -1
@@ -154,12 +156,21 @@ export function MorningSection({ brief, wide }: { brief: Brief; wide?: boolean }
                 {i === hit ? <span className="bf-chip bf-chip-now">Last night</span> : null}
               </th>
               <td className="num">{fmtNum(r.sessions, 0)}</td>
-              <td className="num">{rate(r.up_rate)}</td>
+              <td className="num"><span className="bf-rate" aria-hidden="true"><i style={{ width: `${(r.up_rate ?? 0) * 100}%` }} /></span>{rate(r.up_rate)}</td>
               <td className={`num ${dir(r.avg_move_pct)}`}>{pct(r.avg_move_pct)}</td>
             </tr>
           ))}
         </tbody>
       </table>
+      {night ? (
+        <div className="bf-night selectable" role="group" aria-label="What the call becomes for each US close">
+          <b className="bf-night-title">What our call becomes if the S&amp;P 500 closes at</b>
+          <ul>{night.map((g) => (
+            <li key={g.night_pct}><span className="num">{g.night_pct > 0 ? '+' : g.night_pct < 0 ? '−' : ''}{fmtNum(Math.abs(g.night_pct), 0)}%</span>
+              <b>{g.call}</b><span className="num mute">{rate(g.p_up)} up</span></li>))}</ul>
+        </div>) : null}
+      {call ? <Push c={call} /> : null}
+      <p className="mute bf-fine">Before 09:00: find the row the S&amp;P 500 closed in, then see how often the IHSG rose after nights like it. The bar&apos;s middle mark is a coin toss, 50%.</p>
     </Section>
   )
 }

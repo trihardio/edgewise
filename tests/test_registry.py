@@ -13,4 +13,4 @@ def test_every_bot_has_subagents_and_prompt():
     for bot in reg.bots.values():
         assert bot.prompt_path.exists(), bot.id
         solo = bool(bot.workflow) and all(step.get("run") == "self" for step in bot.workflow)
-        assert bot.subagents or solo, f"{bot.id} has no subagents"  # solo: a chat bot that does every step itself (Theo, D-202)
+        assert bot.subagents or solo, f"{bot.id} has no subagents"  # solo: a chat bot that does every step itself (Pip, D-202)

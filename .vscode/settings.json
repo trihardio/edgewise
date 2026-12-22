@@ -9,6 +9,15 @@
     "**/.pytest_cache": true,
     "**/.ruff_cache": true
   },
+  "files.watcherExclude": {
+    "data/**": true,
+    "scripts/research/**/{data,cache}/**": true,
+    "scripts/research/round16/p2_data/**": true,
+    ".venv/**": true,
+    "**/node_modules/**": true,
+    "desktop/out/**": true,
+    "ui/dist/**": true
+  },
   "python.analysis.extraPaths": [
     "src"
   ],

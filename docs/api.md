@@ -845,6 +845,8 @@ Everything in a brief was known at 16:30 Jakarta on its date: the same day's US 
   Until then the picks are a ranked watchlist with measured odds, paper only.
 - `index`: the composite's close, levels (`supports`, `resistances`), `range_next` (bounds built to hold the next
   session's low and high 50% and 80% of the time), `bias`, `scenario`, 130 daily candles with MA20 and MA50.
+- `breadth.history`: the share of all IDX stocks above their own 20- and 50-day average (percent) for up to 120 sessions to the
+  brief's date. Read from the breadth table at request time, so it is not in the saved file.
 - `morning_check`: how the composite's next session went after each kind of US night (S&P 500 buckets), from the
   sessions before this one. `night_known`: the S&P 500's move after this brief, once that US session has closed.
 - `outside`: the last close of each outside market that was final at 16:30 Jakarta (`bar_date` says which).

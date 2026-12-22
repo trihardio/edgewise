@@ -9,6 +9,7 @@ import '../tester/tester.css' // .ts-grade, the Tester's grade box
 import { fmtNum, fmtPrice } from '../lib/format'
 import { BriefChart } from './BriefChart'
 import { dir, KIND_LABEL, pct, rate, scrollToStock, TIER_LABEL } from './fmt'
+import { FileTile } from '../research/FileTile'
 import { Chip, flowTone, Lead, Row, Section, Tile } from './parts'
 
 /** The out-of-sample record of the strategy behind a pick: the evidence its grade stands on. */
@@ -50,7 +51,7 @@ const TONE = { good: 'up', bad: 'dn', warn: 'warn', neutral: undefined } as cons
 /** The stock's fundamental read (research/fundamental.py, D-159): the company's record beside the chart's read.
  *  A reading aid only: annual-report flags did not separate good from bad IDX trades (D-092), so it never filters picks. */
 function Fundamentals({ f, ticker }: { f: NonNullable<BriefPick['fundamentals']>; ticker: string }) {
-  if ('error' in f) return <p className="bf-fund mute">Fundamentals: no read for {ticker}. {f.error}</p>
+  if ('error' in f) return <div className="bf-fund"><p className="mute">Fundamentals: no read for {ticker}. {f.error}</p><FileTile ticker={ticker} /></div>
   const lead = `Fundamentally strong? ${f.answer}`
   return (
     <div className="bf-fund" aria-label={`${ticker} fundamentals`}>
@@ -68,18 +69,19 @@ function Fundamentals({ f, ticker }: { f: NonNullable<BriefPick['fundamentals']>
           {f.tiles.map((t) => <Tile key={t.label} label={t.label} value={t.value} note={t.note.length > 50 ? undefined : t.note} info={t.note.length > 50 ? t.note : undefined} />)}
         </ul>
       ) : null}
-      <More label="Fundamentals in full">
-        <div className="bf-reading selectable">
-          <table className="rep-table">
-            <caption className="sr-only">{ticker} strength scores</caption>
-            <thead><tr><th scope="col">Check</th><th scope="col">Score</th><th scope="col">Why</th></tr></thead>
-            <tbody>{f.dims.map((d) => <tr key={d.name}><th scope="row">{d.name}</th><td className="num">{d.score}/5</td><td>{d.why}</td></tr>)}</tbody>
-          </table>
+      <div className="bf-fund-full selectable">
+        <table className="rep-table">
+          <caption className="sr-only">{ticker} strength scores</caption>
+          <thead><tr><th scope="col" className="bf-left">Check</th><th scope="col">Score</th><th scope="col" className="bf-left">Why</th></tr></thead>
+          <tbody>{f.dims.map((d) => <tr key={d.name}><th scope="row" className="bf-left">{d.name}</th><td className="num">{d.score}/5</td><td className="bf-left">{d.why}</td></tr>)}</tbody>
+        </table>
+        <div>
           {f.flags.length ? <div><b>Warnings</b><ul>{f.flags.map((x) => <li key={x}>{x}</li>)}</ul></div> : null}
           {f.events.length ? <div><b>Ahead on the exchange calendar</b><ul>{f.events.map((e) => <li key={`${e.date}${e.title}`}>{e.date}: {e.title}</li>)}</ul></div> : null}
-          <p className="mute">Statements in {f.currency}{f.as_of ? `, newest quarter ${f.as_of}` : ''}. {f.sources.join('; ')}.{f.errors.length ? ` Not loaded: ${f.errors.join('; ')}` : ''}</p>
+          <p className="mute bf-fine">Statements in {f.currency}{f.as_of ? `, newest quarter ${f.as_of}` : ''}. {f.sources.join('; ')}.{f.errors.length ? ` Not loaded: ${f.errors.join('; ')}` : ''}</p>
         </div>
-      </More>
+      </div>
+      <FileTile ticker={ticker} />
     </div>
   )
 }
@@ -162,7 +164,7 @@ export function PickCard({ p, stock }: { p: BriefPick; stock?: BriefStock }) {
         {p.risk_ok ? <CircleCheck size={14} strokeWidth={1.8} aria-hidden="true" /> : <CircleX size={14} strokeWidth={1.8} aria-hidden="true" />}
         <span>{p.risk_ok ? 'Risk checks pass' : `A risk check fails${failing.length ? `: ${failing.join('; ')}` : ''}`}</span>
       </p>
-      {p.fundamentals ? <Fundamentals f={p.fundamentals} ticker={p.ticker} /> : null}
+      {p.fundamentals ? <Fundamentals f={p.fundamentals} ticker={p.ticker} /> : <FileTile ticker={p.ticker} />}
       <More label="Reading, hold and thesis">
         {p.analysis ? <Reading a={p.analysis} /> : null}
         <p><b>Hold:</b> {p.hold}</p>

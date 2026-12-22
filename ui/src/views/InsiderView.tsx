@@ -222,18 +222,22 @@ export default function InsiderView({ meta }: { meta: Meta }) {
             <Panel title="Right now" className="ins-wide" plain="What large holders and traders are doing. It describes what happened; none of it is tested as a signal.">
               <Lead d={d} />
             </Panel>
-            <Panel title="Large Bitcoin transactions" note={`${d.config.btc_min} BTC or more`} className="ins-main" plain="Each row is one big transfer. A transfer is not the same as a purchase or a sale.">
-              <Moves rows={d.btc} tz={tz} unit="BTC" empty={`No transaction of ${d.config.btc_min} BTC or more yet. The feed reads about five transactions a second.`} />
-            </Panel>
-            <Panel title="Top traders' positions" note="Hyperliquid, by coin" className="ins-side" plain="How much the most profitable accounts this month have bet on a rise (long) or a fall (short).">
-              <Smart d={d} now={now} />
-            </Panel>
-            <Panel title="Large Ethereum and stablecoin moves" note={`${usd(d.config.usd_min)} or more`} className="ins-main" plain="The same list for Ether and the two big digital dollars.">
-              <Moves rows={d.eth} tz={tz} unit="asset" empty="No ETH, USDT or USDC move that size yet. The node is read once a minute." />
-            </Panel>
-            <Panel title="Crowd and stablecoins" note="Binance and DefiLlama" className="ins-side" plain="Which way Binance futures traders lean (grey: a day ago), and how many stablecoins exist.">
-              <Crowd d={d} />
-            </Panel>
+            <div className="ins-col ins-main">
+              <Panel title="Large Bitcoin transactions" note={`${d.config.btc_min} BTC or more`} plain="Each row is one big transfer. A transfer is not the same as a purchase or a sale.">
+                <Moves rows={d.btc} tz={tz} unit="BTC" empty={`No transaction of ${d.config.btc_min} BTC or more yet. The feed reads about five transactions a second.`} />
+              </Panel>
+              <Panel title="Large Ethereum and stablecoin moves" note={`${usd(d.config.usd_min)} or more`} className="ins-fill" plain="The same list for Ether and the two big digital dollars.">
+                <Moves rows={d.eth} tz={tz} unit="asset" empty="No ETH, USDT or USDC move that size yet. The node is read once a minute." />
+              </Panel>
+            </div>
+            <div className="ins-col ins-side">
+              <Panel title="Top traders' positions" note="Hyperliquid, by coin" plain="How much the most profitable accounts this month have bet on a rise (long) or a fall (short).">
+                <Smart d={d} now={now} />
+              </Panel>
+              <Panel title="Crowd and stablecoins" note="Binance and DefiLlama" plain="Which way Binance futures traders lean (grey: a day ago), and how many stablecoins exist.">
+                <Crowd d={d} />
+              </Panel>
+            </div>
             <Panel title="Neural core" note="seen in 24 h" className="ins-wide" plain="Which kind of event touched which coin. More strings mean more events.">
               <NeuralCore core={d.core} />
             </Panel>

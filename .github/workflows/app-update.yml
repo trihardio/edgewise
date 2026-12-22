@@ -1,0 +1,43 @@
+# Publishes what installed copies of the app update to (D-223): on every push to main, the code and the built screens as one
+# archive of about 14 MB plus update.json, on the release tagged `app-update`. desktop/update.js reads it at launch.
+# The full downloads (first install, or a new Electron window) stay in desktop.yml.
+name: App update
+
+on:
+  push:
+    branches: [main]
+    paths: [src/**, ui/**, config/**, agents/**, workflows/**, strategies/**, vault/**, scripts/**, desktop/**, pyproject.toml, .github/workflows/app-update.yml]
+  workflow_dispatch:
+
+concurrency: { group: app-update, cancel-in-progress: true } # only the newest push matters
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: ui/package-lock.json }
+      - name: Build the web UI
+        run: |
+          npm --prefix ui ci
+          npm --prefix ui run build
+      - name: Pack the update
+        run: node desktop/package.js --update
+      - name: Publish it
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          repo="$GITHUB_REPOSITORY"
+          gh release view app-update --repo "$repo" >/dev/null 2>&1 || \
+            gh release create app-update --repo "$repo" --target "$GITHUB_SHA" --prerelease --latest=false --title "App update" \
+              --notes "What installed copies of the app update to. For a first install, take the zip from the newest release."
+          file=$(ls desktop/out/update/*.tar.gz)
+          gh release upload app-update "$file" --repo "$repo" --clobber
+          gh release upload app-update desktop/out/update/update.json --repo "$repo" --clobber
+          # the older archives go last, so update.json never names a file that is gone
+          gh release view app-update --repo "$repo" --json assets --jq '.assets[].name' | grep 'tar.gz$' | grep -vxF "$(basename "$file")" | \
+            while read -r old; do gh release delete-asset app-update "$old" --repo "$repo" --yes; done || true

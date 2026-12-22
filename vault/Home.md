@@ -16,7 +16,7 @@ Claude reads it before planning and writes back what it learns.
 - [[Roadmap]] · [[Decision Log]] · [[Prompt Library]] · [[Trigger Words]] · [[Handoff]] · [[Start Here]]
 - **App downloads (D-203):** Mac and Windows zips on GitHub Releases (workflow `Desktop downloads`), set up on first launch. Details: `desktop/README.md`
 - **The app's look and words (D-216, look replaced by D-219):** `ui/DESIGN.md` holds the rules every screen follows; the app explains itself (Explain mode)
-- **Theo, the Lemma agent (D-202):** the Ask Theo button in the top bar of every screen. It answers any market question from the app's data (`python -m edgewise app PATH`) and the web, with charts, on the Claude subscription. Bot: `agents/lemma/`
+- **Pip, the Lemma agent (D-202, named Theo until D-222):** the Ask Pip button in the top bar of every screen. It answers any market question from the app's data (`python -m edgewise app PATH`) and the web, with charts, on the Claude subscription. Bot: `agents/lemma/`
 
 ## Knowledge
 - **Strategy frameworks:** [[ICT]] · [[SMC]] · [[Orderflow]] · [[Other Frameworks]] · [[Indicators|Indicator library]] · [[EMA 200 Rejection]] (draft, context only)

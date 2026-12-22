@@ -1,4 +1,4 @@
-// Theo, the Lemma agent (D-202): its chat panel, on every screen; TheoButton.tsx opens it.
+// Pip, the Lemma agent (D-202, called Theo until D-222): its chat panel, on every screen; TheoButton.tsx opens it.
 // One question = one run of the `lemma` bot on the Claude subscription, streamed like a Desk run; the answer draws with
 // the Desk's AnswerView (tiles, price chart, ranges, cases, timeline, then the text). The chat lives as long as the
 // window: the panel stays mounted under every screen, so switching screens keeps it.
@@ -12,19 +12,25 @@ import { AnswerView } from '../desk/Report'
 import { parseAnswer } from '../desk/answer'
 import { useElapsed, type Run } from '../desk/runs'
 import { Face, Sprite } from '../desk/Sprite'
+import { BOT_NAME } from '../lib/bot'
+import { EDGES, fitBox, pullBox, type Box, type Room } from '../lib/box'
 import { setState, useStore } from '../lib/store'
 import './theo.css'
 
 const BOT = 'lemma'
-const NAME = 'Theo'
+const NAME = BOT_NAME
+const WIDE = 980
 const CONTEXT_TURNS = 3 // earlier answers sent with a new question, so "and gold?" makes sense
 const CONTEXT_CHARS = 1200 // of each earlier answer's text (the chart block is left out)
-const POS_KEY = 'lemma.theo.panelPos' // where Rassam dragged the panel (asked 2026-12-21: it covered the chart); none = docked at the right
-type Pos = { x: number; y: number }
-/** The lowest edge of the bar on top (the app's, or the chart's toolbar): the panel never goes above it. */
-const underBar = () => (document.querySelector('.site, .cv-top')?.getBoundingClientRect().bottom ?? 0) + 4
-function storedPos(): Pos | null {
-  try { const p = JSON.parse(localStorage.getItem(POS_KEY) ?? 'null'); return p && Number.isFinite(p.x) && Number.isFinite(p.y) ? p : null } catch { return null }
+const POS_KEY = 'lemma.theo.panelPos' // where Rassam put the panel and how big (asked 2026-12-21 and 2026-12-22); none = docked at the right
+const room = (): Room => ({ // the bar on top is the app's, or the chart's toolbar: the panel never goes above it
+  w: window.innerWidth, h: window.innerHeight, top: (document.querySelector('.site, .cv-top')?.getBoundingClientRect().bottom ?? 0) + 4,
+})
+function storedBox(): Box | null { // an older version kept only x and y
+  try {
+    const p = JSON.parse(localStorage.getItem(POS_KEY) ?? 'null')
+    return p && Number.isFinite(p.x) && Number.isFinite(p.y) ? { x: p.x, y: p.y, w: Number(p.w) || 520, h: Number(p.h) || 680 } : null
+  } catch { return null }
 }
 const EXAMPLES = [
   'Will the US dollar strengthen or weaken over the next year?',
@@ -63,45 +69,60 @@ export default function Theo() {
     setState({ theoOpen: false })
     document.querySelector<HTMLElement>('[aria-controls="theo-panel"]')?.focus()
   }
-  const [wide, setWide] = useState(false)
   const [turns, setTurns] = useState<Run[]>([])
   const [draft, setDraft] = useState('')
   const stage = usePresence(open, 180)
   const scroller = useRef<HTMLDivElement>(null)
   const input = useRef<HTMLTextAreaElement>(null)
   const panel = useRef<HTMLElement>(null)
-  const [pos, setPos] = useState<Pos | null>(storedPos)
-  const keep = (p: Pos): Pos => { // the whole panel stays on screen
-    const el = panel.current, w = el?.offsetWidth ?? 560, h = el?.offsetHeight ?? 400
-    return { x: Math.round(Math.min(Math.max(8, p.x), window.innerWidth - w - 8)), y: Math.round(Math.max(underBar(), Math.min(p.y, window.innerHeight - h - 8))) }
-  }
-  useEffect(() => { // a smaller window, or the wide panel, never leaves it half off screen; another screen may have a taller bar
-    const fit = () => setPos((p) => (p ? keep(p) : p))
-    fit()
-    window.addEventListener('resize', fit)
-    return () => window.removeEventListener('resize', fit)
-  }, [wide, stage, view])
+  const [box, setBox] = useState<Box | null>(storedBox) // null = docked
+  const [before, setBefore] = useState<{ box: Box | null } | null>(null) // set while wide: what Narrower goes back to
+  const [, redraw] = useState(0)
+  useEffect(() => { // the box is fitted to the window as it is drawn, so a bigger window gives back the size he chose
+    const again = () => redraw((n) => n + 1)
+    again() // another screen may have a taller bar on top
+    window.addEventListener('resize', again)
+    return () => window.removeEventListener('resize', again)
+  }, [view])
+  const shown = box ? fitBox(box, room()) : null
 
-  function grab(e: PointerEvent<HTMLElement>) { // drag the panel by its header; the buttons still click
-    if (e.button !== 0 || (e.target as HTMLElement).closest('button') || !panel.current) return
-    const r = panel.current.getBoundingClientRect(), dx = e.clientX - r.left, dy = e.clientY - r.top
-    const head = e.currentTarget
-    head.setPointerCapture(e.pointerId)
-    head.classList.add('is-dragging')
-    let last: Pos | null = null
-    const move = (ev: globalThis.PointerEvent) => { last = keep({ x: ev.clientX - dx, y: ev.clientY - dy }); setPos(last) }
-    const up = () => {
-      head.classList.remove('is-dragging')
-      head.removeEventListener('pointermove', move)
-      head.removeEventListener('pointerup', up)
-      head.removeEventListener('pointercancel', up)
-      if (last) localStorage.setItem(POS_KEY, JSON.stringify(last))
+  /** Follow the pointer from a press on the header (move) or on an edge (resize). The panel is styled directly while it
+   *  moves, so a long chat is not drawn again at every step. */
+  function follow(e: PointerEvent<HTMLElement>, step: (start: Box, dx: number, dy: number) => Box, resize: boolean) {
+    const el = panel.current
+    if (e.button !== 0 || !el) return
+    const r = el.getBoundingClientRect(), grip = e.currentTarget
+    const start: Box = { x: r.left, y: r.top, w: r.width, h: box || resize ? r.height : Math.min(680, r.height) } // off the dock: shorter, so there is room to move it
+    let last: Box | null = null
+    const move = (ev: globalThis.PointerEvent) => {
+      last = step(start, ev.clientX - e.clientX, ev.clientY - e.clientY)
+      Object.assign(el.style, { left: `${last.x}px`, top: `${last.y}px`, right: 'auto', width: `${last.w}px`, height: `${last.h}px` })
     }
-    head.addEventListener('pointermove', move)
-    head.addEventListener('pointerup', up)
-    head.addEventListener('pointercancel', up)
+    const up = () => {
+      el.classList.remove('is-moving')
+      grip.removeEventListener('pointermove', move)
+      grip.removeEventListener('pointerup', up)
+      grip.removeEventListener('pointercancel', up)
+      if (!last) return
+      setBox(last)
+      if (resize) setBefore(null) // his own size now, no longer the wide one
+      if (resize || !before) localStorage.setItem(POS_KEY, JSON.stringify(last))
+    }
+    grip.setPointerCapture(e.pointerId)
+    el.classList.add('is-moving')
+    grip.addEventListener('pointermove', move)
+    grip.addEventListener('pointerup', up)
+    grip.addEventListener('pointercancel', up)
   }
-  function dock() { setPos(null); localStorage.removeItem(POS_KEY) }
+  function grab(e: PointerEvent<HTMLElement>) { // the buttons in the header still click
+    if (!(e.target as HTMLElement).closest('button')) follow(e, (b, dx, dy) => fitBox({ ...b, x: b.x + dx, y: b.y + dy }, room()), false)
+  }
+  function toggleWide() {
+    if (before) { setBox(before.box); setBefore(null); return }
+    setBefore({ box })
+    if (shown) setBox(fitBox({ ...shown, x: shown.x + shown.w - WIDE, w: WIDE }, room())) // grows to the left, like the docked one
+  }
+  function dock() { setBox(null); setBefore(null); localStorage.removeItem(POS_KEY) }
   const busy = turns.some((t) => t.status === 'running')
 
   useEffect(() => { if (open) input.current?.focus() }, [open])
@@ -164,11 +185,12 @@ export default function Theo() {
   return (
     <>
       {stage && (
-        <section id="theo-panel" ref={panel} className={`theo-panel${wide ? ' is-wide' : ''}${pos ? ' is-floating' : ''}`} data-state={stage} inert={stage === 'leaving'} aria-label={`${NAME}, the Lemma agent`}
-          style={pos ? { left: pos.x, top: pos.y, right: 'auto', bottom: 'auto' } : undefined}
+        <section id="theo-panel" ref={panel} className={`theo-panel${before ? ' is-wide' : ''}`} data-state={stage} inert={stage === 'leaving'} aria-label={`${NAME}, the Lemma agent`}
+          style={shown ? { left: shown.x, top: shown.y, right: 'auto', width: shown.w, height: shown.h } : undefined}
           onKeyDown={(e) => { if (e.key === 'Escape') { e.stopPropagation(); close() } }}>
+          {EDGES.map((edge) => <i key={edge} className={`theo-edge is-${edge}`} aria-hidden="true" onPointerDown={(e) => follow(e, (b, dx, dy) => pullBox(b, edge, dx, dy, room()), true)} />)}
           <header className="theo-head" onPointerDown={grab} onDoubleClick={(e) => { if (!(e.target as HTMLElement).closest('button')) dock() }}
-            title={pos ? 'Drag to move. Double-click to put it back at the right.' : 'Drag to move it anywhere.'}>
+            title={box ? 'Drag to move, pull any edge to resize. Double-click to put it back at the right.' : 'Drag to move it anywhere, pull any edge to resize it.'}>
             <Face id={BOT} />
             <div>
               <h2>{NAME}</h2>
@@ -180,15 +202,15 @@ export default function Theo() {
                   <PenLine size={16} strokeWidth={1.6} aria-hidden="true" />
                 </button>
               )}
-              <button type="button" className="tb-btn tb-icon" onClick={() => setWide((w) => !w)} aria-label={wide ? 'Narrow panel' : 'Wide panel'} title={wide ? 'Narrower' : 'Wider'}>
-                {wide ? <Minimize2 size={16} strokeWidth={1.6} aria-hidden="true" /> : <Maximize2 size={16} strokeWidth={1.6} aria-hidden="true" />}
+              <button type="button" className="tb-btn tb-icon" onClick={toggleWide} aria-label={before ? 'Narrow panel' : 'Wide panel'} title={before ? 'Back to the size it had' : 'Wider'}>
+                {before ? <Minimize2 size={16} strokeWidth={1.6} aria-hidden="true" /> : <Maximize2 size={16} strokeWidth={1.6} aria-hidden="true" />}
               </button>
               <button type="button" className="tb-btn tb-icon" onClick={close} aria-label={`Close ${NAME}`} title="Close (Esc)">
                 <X size={18} strokeWidth={1.6} aria-hidden="true" />
               </button>
             </div>
           </header>
-          <p className="sr-only" role="status">{turns.at(-1)?.status === 'done' ? 'Theo has answered.' : ''}</p>
+          <p className="sr-only" role="status">{turns.at(-1)?.status === 'done' ? `${NAME} has answered.` : ''}</p>
           <div className="theo-log" ref={scroller}>
             {turns.length === 0 && (
               <div className="theo-empty">

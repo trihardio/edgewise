@@ -524,6 +524,14 @@ def build(symbol: str, with_pack: bool = True, with_company: bool = True) -> dic
             out["errors"].append("Company data is not wired in yet.")
         except Exception as e:  # noqa: BLE001
             out["errors"].append(f"Company data: {type(e).__name__}: {str(e)[:160]}")
+    out["memo"] = None
+    if with_company:
+        try:  # the statements explained in words, for the research file (D-222)
+            from edgewise.research import idx_company, memo
+            sector = next((x["value"] for x in (out["company"] or {}).get("tiles") or [] if x["label"] == "Sector"), "")
+            out["memo"] = memo.write(out, idx_company._statements(t) if out["financials"] else {}, rate, bank=sector.strip().lower() == "keuangan")
+        except Exception as e:  # noqa: BLE001 - one section; the analysis stands without it
+            out["errors"].append(f"Research file text: {type(e).__name__}: {str(e)[:160]}")
     out["summary"] = summary(out)
     return sanitize(out)
 

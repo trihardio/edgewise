@@ -2,7 +2,7 @@
   "mcpServers": {
     "shadcn": {
       "command": "sh",
-      "args": ["-c", "cd ui && exec npx shadcn@latest mcp"]
+      "args": ["-c", "cd ui && if [ -x node_modules/.bin/shadcn ]; then exec node_modules/.bin/shadcn mcp; else exec npx shadcn@latest mcp; fi"]
     }
   }
 }

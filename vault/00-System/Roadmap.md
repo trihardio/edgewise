@@ -9,7 +9,7 @@ Build in this order. Each phase ends with something usable.
 
 > **State on 2026-12-22:** the ticks below stop at 2026-11-23 and undercount what exists. Built since, outside this list's
 > order: IDX and crypto paper forward tests (D-121, D-163), daily briefs, the news, insider, world, quant and screener screens in
-> `ui/src/views/`, the Mac and Windows app (D-203) and Theo (D-202). [[Start Here]] and [[Dev Board]] hold the current state.
+> `ui/src/views/`, the Mac and Windows app (D-203) and Pip, the assistant (D-202). [[Start Here]] and [[Dev Board]] hold the current state.
 
 ## Phase 0: Setup ✅
 - [x] Repo skeleton, configs, risk limits (placeholders), tool registry

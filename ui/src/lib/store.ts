@@ -52,8 +52,8 @@ export interface State {
   scanMarket: string // the popup's last chosen market and kind (Intraday, Swing or Pumps), as labelled there; saved
   scanKind: string
   explain: boolean // Explain mode: plain sentences under panel headings, and marked words with a definition (D-216); saved
-  theoOpen: boolean // Theo's panel; not saved
-  theoAsk: string | null // a question typed somewhere else (the hub), for Theo to answer; not saved
+  theoOpen: boolean // Pip's panel; not saved
+  theoAsk: string | null // a question typed somewhere else (the hub), for Pip to answer; not saved
 }
 
 const KEY = 'terminal.v1'

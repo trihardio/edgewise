@@ -1,7 +1,7 @@
 ---
 type: system
 generated: true
-generated_at: 2026-12-22 19:00 UTC
+generated_at: 2026-12-22 21:14 UTC
 tags: [system, agents]
 ---
 # Agent Map
@@ -24,7 +24,7 @@ flowchart LR
   you --> backtest
   insider["Insider & On-chain Desk<br/>6 subagents · opus"]
   you --> insider
-  lemma["Theo<br/>0 subagents · opus"]
+  lemma["Pip<br/>0 subagents · opus"]
   you --> lemma
   news["News Desk<br/>4 subagents · sonnet"]
   you --> news
@@ -50,7 +50,7 @@ flowchart LR
 | [[#Average-Down Desk]] | opus | 5 | `pf.average_down`, `pf.paper`, `research.stock`, `brief.idx`, `vault.read`, `vault.write`, `research.coin` | `agents/average-down/agent.yaml` |
 | [[#Quant / Backtest Desk]] | opus | 6 | `bt.run`, `bt.optimize`, `bt.walk_forward`, `bt.monte_carlo`, `bt.batch`, `strategy.grades`, `strategy.catalog`, `vault.read`, `backtest.trade_independence` | `agents/backtest/agent.yaml` |
 | [[#Insider & On-chain Desk]] | opus | 6 | `vault.read`, `onchain.transfers`, `onchain.exchange_flows`, `onchain.smart_money`, `onchain.stablecoins`, `onchain.positioning` | `agents/insider/agent.yaml` |
-| [[#Theo]] | opus | 0 | `app.read`, `brief.week`, `news.search`, `research.stock`, `research.coin`, `vault.read`, `vault.search` | `agents/lemma/agent.yaml` |
+| [[#Pip]] | opus | 0 | `app.read`, `brief.week`, `news.search`, `research.stock`, `research.coin`, `vault.read`, `vault.search` | `agents/lemma/agent.yaml` |
 | [[#News Desk]] | sonnet | 4 | `vault.read`, `brief.idx`, `quant.sectors` | `agents/news/agent.yaml` |
 | [[#Portfolio Manager]] | opus | 4 | `pf.positions`, `pf.paper`, `pf.average_down`, `fwd.brief`, `vault.read`, `vault.write` | `agents/portfolio/agent.yaml` |
 | [[#Pump Reviewer]] | opus | 1 | `universe.pumps`, `universe.crypto_movers`, `news.search`, `news.breaking`, `vault.read` | `agents/pump-review/agent.yaml` |
@@ -89,7 +89,7 @@ flowchart LR
     insider_smart_money["smart-money · sonnet"]
     insider_whale_tracker["whale-tracker · sonnet"]
   end
-  subgraph sg_lemma["Theo · opus"]
+  subgraph sg_lemma["Pip · opus"]
     direction TB
   end
   subgraph sg_news["News Desk · sonnet"]
@@ -192,7 +192,7 @@ flowchart LR
   kb_average_down["Average-Down Desk"]
   kb_backtest["Quant / Backtest Desk"]
   kb_insider["Insider & On-chain Desk"]
-  kb_lemma["Theo"]
+  kb_lemma["Pip"]
   kb_news["News Desk"]
   kb_portfolio["Portfolio Manager"]
   kb_pump_review["Pump Reviewer"]
@@ -677,7 +677,7 @@ flowchart TD
 
 **Outputs:** {'json': 'insider_signal'}; {'vault': '30-Research/{symbol}.md'}
 
-### Theo
+### Pip
 
 `lemma` · model **opus** · enabled
 

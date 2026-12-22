@@ -10,6 +10,7 @@ const http = require('http');
 const path = require('path');
 const readName = require('./app-name');
 const claudeStatus = require('./claude-login');
+const update = require('./update');
 
 const HEALTH_TIMEOUT_MS = 40000;
 // A download's first start after set-up imports every library cold (and Windows Defender scans each file): give it longer.
@@ -171,7 +172,7 @@ function openWindow(port) {
   win = new BrowserWindow({
     width: 1440, height: 900, minWidth: 1100, minHeight: 700,
     ...loadBounds(),
-    backgroundColor: '#0b0607', // tokens.css --chrome, so opening shows no flash of another colour
+    backgroundColor: '#09090a', // tokens.css --chrome, so opening shows no flash of another colour
     show: false,
     ...(WIN ? {} : { titleBarStyle: 'hiddenInset' }),
     webPreferences: { contextIsolation: true, nodeIntegration: false, sandbox: true },
@@ -222,16 +223,27 @@ function run(cmd, args, onLine) {
   });
 }
 
-async function setUp() {
-  const marker = path.join(repoRoot, '.bundle.json');
-  let have = null;
-  try { have = JSON.parse(fs.readFileSync(marker, 'utf8')).version; } catch { /* first launch */ }
-  if (have === bundle.version && fs.existsSync(venvPython)) return;
+// Which version sits in the code folder: the one this app came with, or a newer one it updated to (update.js).
+const marker = path.join(repoRoot, '.bundle.json');
+const installed = () => { try { return JSON.parse(fs.readFileSync(marker, 'utf8')); } catch { return null; /* first launch, or an update that stopped half way */ } };
+const markInstalled = (b) => fs.writeFileSync(marker, JSON.stringify({ version: b.version, built: b.built, at: new Date().toISOString() }));
+const installLibs = (say) => run(res(path.join('bin', WIN ? 'uv.exe' : 'uv')), ['pip', 'install', '--python', venvPython, '-e', '.[all]', '-c', 'constraints.txt'], (l) => say(l.slice(0, 100)));
 
-  const setup = new BrowserWindow({ width: 640, height: 420, resizable: false, backgroundColor: '#0b0607', ...(WIN ? {} : { titleBarStyle: 'hiddenInset' }),
+async function progressWindow(title, text) {
+  const setup = new BrowserWindow({ width: 640, height: 420, resizable: false, backgroundColor: '#09090a', ...(WIN ? {} : { titleBarStyle: 'hiddenInset' }),
     webPreferences: { contextIsolation: true, nodeIntegration: false, sandbox: true } });
   await setup.loadFile(path.join(__dirname, 'setup.html'));
   const say = (t) => { if (!setup.isDestroyed()) setup.webContents.executeJavaScript(`document.getElementById('step').textContent = ${JSON.stringify(t)}`).catch(() => {}); };
+  const close = () => { if (!setup.isDestroyed()) setup.destroy(); };
+  if (title) await setup.webContents.executeJavaScript(`document.title = document.querySelector('h1').textContent = ${JSON.stringify(title)}; document.querySelector('main p').textContent = ${JSON.stringify(text)}; 0`);
+  return { say, close };
+}
+
+async function setUp() {
+  const have = installed();
+  if (have && fs.existsSync(venvPython) && (have.version === bundle.version || (have.built || 0) >= bundle.built)) return;
+
+  const { say, close } = await progressWindow();
   try {
     say('Copying the app files');
     // shortcut: files deleted in a later version stay behind in the copy; harmless unless a later version must not find one
@@ -240,11 +252,55 @@ async function setUp() {
     say('Installing Python 3.13');
     await run(uv, ['venv', '--python', '3.13', '--allow-existing', '.venv'], (l) => say(`Installing Python 3.13: ${l.slice(0, 80)}`));
     say('Installing the libraries (the longest step)');
-    await run(uv, ['pip', 'install', '--python', venvPython, '-e', '.[all]', '-c', 'constraints.txt'], (l) => say(l.slice(0, 100)));
-    fs.writeFileSync(marker, JSON.stringify({ version: bundle.version, at: new Date().toISOString() }));
+    await installLibs(say);
+    markInstalled(bundle);
   } finally {
-    if (!setup.isDestroyed()) setup.destroy();
+    close();
   }
+}
+
+// Asked on every launch of a download, beside the start, so a slow or missing connection never holds the app up.
+async function findUpdate(PATH) {
+  const token = await update.githubToken(PATH);
+  const up = await update.check({ built: installed()?.built || bundle.built, token });
+  return up && { up, token };
+}
+
+async function offerUpdate(found) {
+  const f = await found.catch((e) => { console.error(`No update check: ${e.message}`); return null; });
+  if (!f || !win) return;
+  const { up, token } = f;
+  const newLibs = up.libs !== update.libsHash(repoRoot);
+  const { response } = await dialog.showMessageBox(win, {
+    type: 'info', buttons: ['Update now', 'Later'], defaultId: 0, cancelId: 1,
+    message: `A newer version of ${appName} is ready. Update now?`,
+    detail: `Download: ${(up.size / 1e6).toFixed(0)} MB, about ${up.seconds} second${up.seconds === 1 ? '' : 's'} on this connection. `
+      + (newLibs ? 'It also installs new libraries, which can take a few minutes. ' : '')
+      + 'The app then opens again by itself. Your trades, data and keys stay.',
+  });
+  if (response !== 0) return;
+  const { say, close } = await progressWindow('Updating', `${appName} opens again by itself when this is done.`);
+  const dir = path.join(path.dirname(repoRoot), 'code-update');
+  try {
+    let shown = -1;
+    const code = await update.fetchUpdate(up, { token, dir, onProgress: (p) => { const n = Math.floor(p * 100); if (n !== shown) say(`Downloading, ${shown = n}%`); } });
+    say('Installing');
+    if (win) win.destroy();
+    await stopBackend();
+    fs.rmSync(marker, { force: true }); // stopped half way from here on: the next launch sets up from the app's own copy
+    fs.cpSync(code, repoRoot, { recursive: true, force: true });
+    if (newLibs) await installLibs(say);
+    markInstalled(up);
+  } catch (e) {
+    console.error(`Update failed: ${e.stack}`);
+    close();
+    await dialog.showMessageBox({ type: 'warning', buttons: ['OK'], message: 'The update did not finish.', detail: `${e.message}\n\nNothing of yours was lost. ${win ? 'The app keeps running as it was and asks again next time.' : 'The app opens again and repairs itself.'}` });
+    if (win) return;
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+  app.relaunch();
+  app.quit();
 }
 
 async function start() {
@@ -259,13 +315,16 @@ async function start() {
 
   const PATH = await loginShellPath();
   const claude = claudeStatus(PATH); // asked while the backend starts
+  const found = bundle ? findUpdate(PATH) : null;
+  if (found) found.catch(() => {}); // offerUpdate reports it
+  const greet = async () => { if (found) await offerUpdate(found); askClaude(claude); };
   // A download starts uvicorn itself, unless an API already answers (a dev API on this machine): the app then uses that one.
   const [cmd, args] = bundle
     ? [venvPython, ['-m', 'uvicorn', 'edgewise.api.app:app', '--host', '127.0.0.1', '--port', String(API_PORT)]]
     : ['make', ['api']];
   if (bundle && await healthy(API_PORT)) {
     openWindow(API_PORT);
-    win.once('show', () => askClaude(claude));
+    win.once('show', greet);
     return;
   }
   child = spawn(cmd, args, {
@@ -294,7 +353,7 @@ async function start() {
     return fail(`${what} did not answer within ${healthMs() / 1000} seconds.`, `Last output of ${what}:\n${stderrTail.trim() || '(nothing)'}\n\n${where}`);
   }
   openWindow(API_PORT);
-  win.once('show', () => askClaude(claude));
+  win.once('show', greet);
 }
 
 app.whenReady().then(() => {

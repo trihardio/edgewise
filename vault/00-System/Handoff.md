@@ -10,6 +10,18 @@ Where the last closed tab left off, for any new or running Claude tab. Written o
 ([[Trigger Words]]). Newest first; keep the latest five. This note points to the work, and the linked notes hold the
 detail. Check the state of a file before relying on a line here.
 
+## 2026-12-23, early morning (tab "New UI design feedback and fixes")
+**Done in this tab:** Rassam's second round on the look (D-222) and self-updating downloads (D-223). The decisions list what changed and where.
+- Start with `ui/DESIGN.md` rules 1, 4 and 15 before touching a screen, and `ui/src/lib/bot.ts` for the assistant's name.
+- A stock's research file is `memo` in `GET /api/stock/analysis`; its text is in `src/edgewise/research/memo.py`.
+
+**Waits for Rassam**
+- The GitHub repo is private, so only people with access and a `gh` login get app updates. A public repo that holds only the update
+  archive would open it to everyone, but the archive contains the source code and the strategies.
+- People on v2026.12.16 need one new zip, which has the updater: run `Desktop downloads` on GitHub with a new tag.
+
+**Not checked:** the update on a real Windows PC, and Save as PDF inside the desktop app (checked in Chrome).
+
 ## 2026-12-23, night (tab "Trading terminal UI redesign")
 **Done in this tab:** the red terminal look, 19 bots and subagents moved to Opus 5.6, and the Strategy Tester's load time (D-219).
 Released in `539f313`, which the tab "Claude Opus 5.6 prompt updates" committed and pushed for all tabs. Rules: `ui/DESIGN.md`.
@@ -90,22 +102,3 @@ page's start copy now also lists the earlier handoffs, because four tabs saved o
   hourly IDX rules, wording for unfired rows, Forced-Flow Book sizing V32.
 - [[Roadmap]]'s old ticks are still not updated.
 
-## 2026-12-22, midday, checked again 16:50 (tab "Lemma app UI redesign")
-**Done in this tab:** the whole UI redrawn and every bot prompt sharpened (D-216). Rules: `ui/DESIGN.md`; words: `ui/src/lib/glossary.ts`.
-The live app on :8000 serves the new build. The Mac and Windows downloads do not have it: they need a new `make desktop-dist` or workflow run.
-Released as commit `5527490`. This tab changed no code after it.
-
-**Not checked**
-- No bot was run after the prompt change. On the first real run, see whether the answer follows `agents/_desk/report.md`.
-- On screen: the Desk's Stop button, News Desk, the World globe, the chart's drawing dialogs, the workflow map's editor.
-
-**Open**
-- The Quant screen's S&P 500 row (ES) had no prices on 2026-12-22, cause not found. `/api/atlas` once took 67 seconds.
-- `ui/src/screener/ForwardBot.tsx` line 266 tells Rassam that overdue checks "wait while this Mac's lid is shut". Since D-217 that is
-  true only while the Mac sleeps or dark-wakes. Correct the sentence, then `make ui-build`.
-- `tests/test_screener_scan.py::test_empty_kind_says_why_and_points_to_the_other_kind` failed once in a full run on 2026-12-22, then
-  passed alone and in the next full run. Cause not proven; round 18 was rewriting files at the time.
-
-**Waiting for Rassam** (card on [[Dev Board]])
-- Should the Research Analyst always run its full team? 8 of 12 saved answers skipped it. Each full run costs more.
-- His verdict on the new look.

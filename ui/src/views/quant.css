@@ -17,7 +17,6 @@
 .q-group-tabs { display: flex; flex-wrap: wrap; gap: 2px; }
 .q-tabplain { padding: var(--s2) var(--s4); }
 :root[data-explain='off'] .q { grid-template-rows: auto auto minmax(0, 1fr); }
-:root[data-explain='off'] .q-nav[role='tablist'] { margin-bottom: var(--s3); }
 
 /* every row is as tall as its content: a table panel (a scroller) in the body's grid was squeezed to fit the window and cut mid-row */
 .q .page-body { grid-auto-rows: max-content; }
@@ -155,9 +154,10 @@
 .q-idx b { font-weight: 600; text-align: right; }
 
 /* tables: row headers are plain cells, not sticky column heads */
+.q .table thead th { top: -1px; } /* the page body has 1px of padding: without this, rows show through above the stuck head */
 .q .table tbody th { position: static; background: none; font-size: var(--text); color: var(--text-1); }
 .q .table th:first-child, .q .table td:first-child { padding-left: 0; }
-.q .table th:last-child, .q .table td:last-child { padding-right: 0; }
+.q .table th:last-child, .q .table td:last-child { padding-right: var(--s2); }
 .q .table tbody th span { display: block; font-size: var(--text-xs); color: var(--faint); white-space: normal; }
 .q .table tbody th b { font-weight: 600; }
 .q-rates td, .q-rates tbody th { padding-top: 6px; padding-bottom: 6px; }

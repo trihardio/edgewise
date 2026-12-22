@@ -33,9 +33,10 @@ async function check({ built, token, feed = FEED }) {
   if (!(m.built > built)) return null;
   const file = assets.find((a) => a.name === m.file);
   if (!file || !/^[0-9a-f]{64}$/.test(m.sha256)) return null; // a publish in progress: the next launch finds it
-  const from = Date.now();
   const part = await get(file.url, 'application/octet-stream', { Range: `bytes=0-${SAMPLE - 1}` });
   const reader = part.body.getReader();
+  await reader.read(); // the clock starts after the first piece: connecting is not download speed
+  const from = Date.now();
   let got = 0;
   while (got < SAMPLE) { const { done, value } = await reader.read(); if (done) break; got += value.length; }
   await reader.cancel();

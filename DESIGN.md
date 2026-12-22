@@ -1,6 +1,6 @@
 ---
 name: Edgewise
-description: A graphite terminal for research and paper trading (D-216, 2026-12-22). Solid panels without outlines, one periwinkle brand ink, green and red for market direction only. The rules every screen follows are in ui/DESIGN.md.
+description: A record of the graphite look (D-216), replaced on 2026-12-22 by the red terminal (D-219). The colours below are the old ones. Current rules are in ui/DESIGN.md, current values in ui/src/styles/tokens.css.
 colors:
   chrome: "#0b0b0d"
   bg: "#141417"

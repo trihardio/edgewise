@@ -15,7 +15,7 @@ Claude reads it before planning and writes back what it learns.
 - [[Dev Mode]]: how ideas, Claude and the app connect · [[Dev Board]] · [[Ideas|Ideas inbox]]
 - [[Roadmap]] · [[Decision Log]] · [[Prompt Library]] · [[Trigger Words]] · [[Handoff]] · [[Start Here]]
 - **App downloads (D-203):** Mac and Windows zips on GitHub Releases (workflow `Desktop downloads`), set up on first launch. Details: `desktop/README.md`
-- **The app's look and words (D-216):** `ui/DESIGN.md` holds the rules every screen follows; the app explains itself (Explain mode)
+- **The app's look and words (D-216, look replaced by D-219):** `ui/DESIGN.md` holds the rules every screen follows; the app explains itself (Explain mode)
 - **Theo, the Lemma agent (D-202):** the Ask Theo button in the top bar of every screen. It answers any market question from the app's data (`python -m edgewise app PATH`) and the web, with charts, on the Claude subscription. Bot: `agents/lemma/`
 
 ## Knowledge

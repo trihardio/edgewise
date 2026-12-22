@@ -5,6 +5,7 @@ tags: [system, dev]
 ---
 
 ## Inbox
+- [ ] Second round on the red look, started 2026-12-23 in the tab "New UI design feedback and fixes": less red, space between panes and tables, Theo renamed with a resizable panel, empty gaps on the brief filled, a PDF viewer for the weekly picks
 - [ ] Show the 25 round 19 accounts in the app: `books` in `GET /api/forward-bot` (D-220), WIN and MOONSHOT apart; the redesign tab has the details
 - [ ] 1 January 2027: confirm IDX's price limits in `config/markets.yaml`; redo the 2027 picks of Flow machine and the rotation books (commands in `scripts/research/round19/STATE.md`)
 - [ ] 31 March 2027: refit the ML models (`wiring_ml/train.py 2027Q2`), or the ML book and Winner picker stop with an error; the same each quarter
@@ -136,6 +137,7 @@ tags: [system, dev]
 
 
 ## Done
+- [x] Red terminal look, thinking bots on Opus 5.6, fast Strategy Tester (D-219), 2026-12-22, released in `539f313`: command line, function strip, hero drawn from live watchlist prices, tiled panes; 19 bots and subagents moved to Opus; strategy list, grades and batch history kept in memory (`core/memo.py`)
 - [x] Round 19 (D-220, D-221), 2026-12-22 to 23: [[2026-12-22 Strategies round 19]]. 25 strategies on paper, the 20 old IDX near misses closed at the open of 23 December, Polymarket price history repaired, bot prompts and memory back without the old strategy limits
 - [x] UI redesign and bot thinking (D-216), 2026-12-22: graphite look, new opening, four menus, Today, Explain mode with a glossary, a Desk that starts from a question, sharper prompts for all 12 bots. Rules: `ui/DESIGN.md`
 - [x] Project memory (D-213), 2026-12-22: [[Start Here]] and `edgewise recall`, so a new chat reads one page and searches the rest; "saveall" now refreshes every outdated MD

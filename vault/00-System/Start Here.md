@@ -15,27 +15,30 @@ look a thing up before relying on it or repeating it. When two entries disagree,
 
 # Last handoff
 
-## 2026-12-23, early morning (tab "Claude Opus 5.6 prompt updates", round 19)
-**Done in this tab:** round 19 from start to paper (D-220, D-221). Read [[2026-12-22 Strategies round 19]] first, then
-`scripts/research/round19/STATE.md`.
-- 25 strategies trade on paper: registry `src/edgewise/forwardtest/round19.py`, one module and one ledger each, own thread, 30 seconds apart.
-- The 20 IDX near misses of the old bot are marked to close; they fill at the open of 23 December (09:00 WIB).
-- Long bot prompts, READMEs, memory and global instructions are back. The Strategy Lab and the optimizer have six ground rules instead of limits.
-- `quant/crossvenue.py` uses Polymarket's new price history; the old address answers 410.
+## 2026-12-23, night (tab "Trading terminal UI redesign")
+**Done in this tab:** the red terminal look, 19 bots and subagents moved to Opus 5.6, and the Strategy Tester's load time (D-219).
+Released in `539f313`, which the tab "Claude Opus 5.6 prompt updates" committed and pushed for all tabs. Rules: `ui/DESIGN.md`.
+- The Tester's lists stay in memory until a source file changes (`src/edgewise/core/memo.py`). The first call after a server restart still
+  takes about 3 to 5 seconds.
+
+**In progress in another tab:** "New UI design feedback and fixes" holds all of `ui/` for Rassam's second round of feedback (card on
+[[Dev Board]], Inbox). The colours and spacing in D-219 will change there. Start from its work, not from D-219.
 
 **Not checked**
-- The first shared run at 00:02 UTC (08:02 on this Mac): every daily crypto book trades then and they share one Binance limit. Look for `error` in
-  `GET /api/forward-bot?market=crypto`, `books`.
-- A real evening of the Insider Scorecard (about 700 SEC reads from 11:30 local), a real Friday of the options book (25 December, 12:00 UTC),
-  a real 08:45 WIB top-up of the IDX event book, and whether the 20 closes filled.
+- The finish review of the redesign was not run, because the Mac was low on memory.
+- The Mac and Windows downloads are still v2026.12.16. They need a new `make desktop-dist` or workflow run to get the red look.
+- This tab ran no bot after the move to Opus. Opus uses more of the Claude plan per question; the difference was not measured.
 
-**Open:** cards on [[Dev Board]], Inbox: the books on a screen, 1 January and 31 March, the faults the labs found.
+**Open**
+- The 25 round 19 paper accounts are on no screen (card on [[Dev Board]]). Proposed: a read-only panel in the Tester's Forward test tab,
+  WIN and MOONSHOT apart, one line an account that opens into its positions, `tested` labelled as a backtest. Rassam has not answered.
+- The lid sentence at `ui/src/screener/ForwardBot.tsx` line 266 is still wrong (card on [[Dev Board]]).
 
 **Earlier handoffs, in `vault/00-System/Handoff.md`; read the one your task continues:**
+- 2026-12-23, early morning (tab "Claude Opus 5.6 prompt updates", round 19)
 - 2026-12-22, afternoon (tab "Trading strategy improvement and testing round", after round 18)
 - 2026-12-22, evening (tab "Save keyword handoff")
 - 2026-12-22, midday, checked again 16:50 (tab "Lemma app UI redesign")
-- 2026-12-22, noon (tab "Trading strategy improvement and testing round", round 18)
 
 # Open work (Dev Board)
 
@@ -51,7 +54,8 @@ look a thing up before relying on it or repeating it. When two entries disagree,
 - Breadth table: no `above50` reading on up to 30% of a year's sessions in 2009-2018, which blocks Squeeze and …
 - `risk.yaml` keys read nowhere (`correlation.cluster_threshold`, `position.require_stop`) and `risk._config()` …
 - Buy stops, left after D-171: check 1-minute and 5-minute bars on the next IDX holiday (2026-12-25; NASDAQ's
-**Inbox** (29 open)
+**Inbox** (30 open)
+- Second round on the red look, started 2026-12-23 in the tab "New UI design feedback and fixes": less red, …
 - Show the 25 round 19 accounts in the app: `books` in `GET /api/forward-bot` (D-220), WIN and MOONSHOT apart; …
 - 1 January 2027: confirm IDX's price limits in `config/markets.yaml`; redo the 2027 picks of Flow machine and …
 - 31 March 2027: refit the ML models (`wiring_ml/train.py 2027Q2`), or the ML book and Winner picker stop with …
@@ -59,7 +63,6 @@ look a thing up before relying on it or repeating it. When two entries disagree,
 - Rassam's call: turn off the finance plugins `equity-research`, `earnings-reviewer`, `market-researcher` in …
 - Rassam's call from the redesign (D-216): should the Research Analyst always run its full team? 8 of 12 saved …
 - Forward bot screen: the overdue message still says checks wait while the lid is shut …
-- Quant: the S&P 500 row (ES) shows no prices on 2026-12-22 while Nasdaq and Russell do; find out why
 
 # Strategies by status
 

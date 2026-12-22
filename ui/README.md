@@ -1,3 +1,6 @@
+> **Status (2026-12-22, D-219):** the look below was replaced by a red trading terminal: a command line, a strip with all 13
+> screens, tiled panes and a hero drawn from the watchlist's prices. **Rules: `ui/DESIGN.md`.**
+>
 > **Status (2026-12-22, D-216):** redrawn for a first-time user without taking anything from the expert. Graphite panels
 > without outlines, a top bar with four named menus (Markets, Research, Strategies, AI desk), "Today" as the landing
 > screen, plain sentences and marked words that explain themselves (the book button turns them off), Theo in the top bar,

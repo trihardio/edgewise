@@ -10,6 +10,25 @@ Where the last closed tab left off, for any new or running Claude tab. Written o
 ([[Trigger Words]]). Newest first; keep the latest five. This note points to the work, and the linked notes hold the
 detail. Check the state of a file before relying on a line here.
 
+## 2026-12-23, night (tab "Trading terminal UI redesign")
+**Done in this tab:** the red terminal look, 19 bots and subagents moved to Opus 5.6, and the Strategy Tester's load time (D-219).
+Released in `539f313`, which the tab "Claude Opus 5.6 prompt updates" committed and pushed for all tabs. Rules: `ui/DESIGN.md`.
+- The Tester's lists stay in memory until a source file changes (`src/edgewise/core/memo.py`). The first call after a server restart still
+  takes about 3 to 5 seconds.
+
+**In progress in another tab:** "New UI design feedback and fixes" holds all of `ui/` for Rassam's second round of feedback (card on
+[[Dev Board]], Inbox). The colours and spacing in D-219 will change there. Start from its work, not from D-219.
+
+**Not checked**
+- The finish review of the redesign was not run, because the Mac was low on memory.
+- The Mac and Windows downloads are still v2026.12.16. They need a new `make desktop-dist` or workflow run to get the red look.
+- This tab ran no bot after the move to Opus. Opus uses more of the Claude plan per question; the difference was not measured.
+
+**Open**
+- The 25 round 19 paper accounts are on no screen (card on [[Dev Board]]). Proposed: a read-only panel in the Tester's Forward test tab,
+  WIN and MOONSHOT apart, one line an account that opens into its positions, `tested` labelled as a backtest. Rassam has not answered.
+- The lid sentence at `ui/src/screener/ForwardBot.tsx` line 266 is still wrong (card on [[Dev Board]]).
+
 ## 2026-12-23, early morning (tab "Claude Opus 5.6 prompt updates", round 19)
 **Done in this tab:** round 19 from start to paper (D-220, D-221). Read [[2026-12-22 Strategies round 19]] first, then
 `scripts/research/round19/STATE.md`.
@@ -90,14 +109,3 @@ Released as commit `5527490`. This tab changed no code after it.
 **Waiting for Rassam** (card on [[Dev Board]])
 - Should the Research Analyst always run its full team? 8 of 12 saved answers skipped it. Each full run costs more.
 - His verdict on the new look.
-
-## 2026-12-22, noon (tab "Trading strategy improvement and testing round", round 18)
-**Done in this tab:** round 18, closed (D-215). Results: [[2026-12-22 Strategies round 18]]; lab files and `STATE.md` in
-`scripts/research/round18/`.
-- No new strategy passes and no bot changed. Backtest and grade bugs fixed, 26 IDX batches rerun, hourly forecast log stamped.
-
-**Half done**
-- Nothing. The Flow Book made its late rebalance at 16:20 on 2026-12-22, when the lid opened.
-
-**Waiting for Rassam** (cards on [[Dev Board]])
-- The IDX profit book F2 on paper, the shadow 4-hour-close stop, and the two grading changes.

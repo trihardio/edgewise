@@ -1,5 +1,5 @@
 /* Insider (D-167): the page kit's tiles and panels; colours from tokens.css only. */
-.ins-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s4); }
+.ins-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap); }
 .ins-wide { grid-column: span 12; }
 .ins-main { grid-column: span 8; }
 .ins-side { grid-column: span 4; }
@@ -48,7 +48,8 @@
 
 /* smart money */
 .ins-bars { list-style: none; margin: 0 0 var(--s3); padding: 0; display: grid; gap: 6px; }
-.ins-bars li { display: grid; grid-template-columns: 52px minmax(0, 1fr) 76px 92px; align-items: center; gap: var(--s2); font-size: var(--text-sm); }
+.ins-bars li small { font-family: var(--font); white-space: nowrap; }
+.ins-bars li { display: grid; grid-template-columns: 48px minmax(0, 1fr) 76px max-content; align-items: center; gap: var(--s2); font-size: var(--text-sm); }
 .ins-coin { color: var(--text-1); }
 .ins-bar { display: flex; height: 8px; background: var(--line); border-radius: 2px; overflow: hidden; }
 .ins-bar i { display: block; height: 100%; }

@@ -9,7 +9,7 @@ role: >
   Turns a strategy spec into a backtesting.py strategy, tests it with realistic costs,
   tries hard to break it (walk-forward, Monte Carlo, cost stress), reports honestly,
   and forward-tests survivors on paper.
-model: sonnet
+model: opus
 prompt: prompt.md
 avatar: ui/assets/bots/backtest.png   # your pixel-art sprite (shown on the Agent Canvas once it exists)
 enabled: true

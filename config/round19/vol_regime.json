@@ -1,0 +1,5 @@
+{"note": "Structures kept each January: Sharpe above 0 since July 2019, on the reviewer's rebuilt trades with today's quoted spreads (scripts/research/round19/review_options). 2027 was picked on data to 2026-12-21. All 13 passed in both years; the weakest is the 14-day iron condor (Sharpe 0.18, then 0.13).",
+ "2026": {"buy": [["straddle", 7], ["straddle", 14], ["straddle", 21], ["straddle", 28], ["straddle", 42], ["strangle", 14], ["strangle", 28]],
+          "sell": [["put spread", 7], ["put spread", 14], ["put spread", 28], ["iron condor", 7], ["iron condor", 14], ["iron butterfly", 7]]},
+ "2027": {"buy": [["straddle", 7], ["straddle", 14], ["straddle", 21], ["straddle", 28], ["straddle", 42], ["strangle", 14], ["strangle", 28]],
+          "sell": [["put spread", 7], ["put spread", 14], ["put spread", 28], ["iron condor", 7], ["iron condor", 14], ["iron butterfly", 7]]}}

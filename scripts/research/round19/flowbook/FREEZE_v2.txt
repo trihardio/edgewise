@@ -1,0 +1,3 @@
+Frozen 2026-12-22T09:25:12Z, before any December 2026 bar was read by this lab.
+Final book = band(vol_target(book_v2 + trend, tv=.15, cap=3), .002): v2.py, core.py, lib.py.
+sha256 c90be0072573db4d

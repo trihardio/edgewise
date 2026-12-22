@@ -1,7 +1,7 @@
 ---
 name: performance-analyst
 description: Journal statistics — expectancy, R-multiples, by strategy/market/setup/time, plan adherence, MAE/MFE.
-model: haiku
+model: opus
 tools: [pf.journal, pf.metrics]
 knowledge:
   method: ["Probability and Statistics for Trading", "Autocorrelation and Ljung-Box", "Deflated Sharpe Ratio and Backtest Overfitting", "Maximum Drawdown and Time Under Water"]

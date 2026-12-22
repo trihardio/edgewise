@@ -1,7 +1,13 @@
 """Fixtures for every test."""
+import os
+
 import pytest
 
 from edgewise.data import binance_budget
+
+# A test that boots the app must not start its background jobs: on 2026-12-22 test_brief.py's did, and the forward bot's
+# loop traded on Rassam's real paper files from inside a test run (D-217).
+os.environ["EDGEWISE_NO_SCHEDULER"] = "1"
 
 
 @pytest.fixture(autouse=True)

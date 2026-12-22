@@ -1,0 +1,6 @@
+.slots/
+cache/
+data/
+*.parquet
+*.pkl
+*.npy

@@ -1,0 +1,9 @@
+from cef_final import *; import cef_up as U
+x, to, W = book2(S["mix"], 10, 2., ids=True); base_ = stat(x["2006":]); w = np.stack([v for _, v in W]); st0 = idx.get_loc(W[0][0]); wl = np.vstack([w[:1] * 0, w[:-1]]); g = wl * Rr[st0:st0 + len(w)]
+big = np.abs(Rr[st0:st0 + len(w)]) > .1; print("base", [round(float(v), 2) for v in base_], "| profit from days when a fund moved more than 10%%: %.0f%% of the sum" % (100 * g[big].sum() / g.sum()), "| fills on zero-volume days %.2f%%" % (100 * ((np.diff((w > 0).astype(int), axis=0) != 0) & (V.fillna(0).to_numpy()[st0 + 1:st0 + len(w)] <= 0)).sum() / (np.diff((w > 0).astype(int), axis=0) != 0).sum()))
+for c_ in (.05, .1): U.Rr = r.clip(-c_, c_).fillna(0).to_numpy(); print("daily moves capped at", c_, [round(float(v), 2) for v in stat(book2(S["mix"], 10, 2.)[0]["2006":])])
+# snap-back test: does a one-day jump against NAV that reverses next day sit in fills? drop funds on days whose last move was over 5% while NAV moved under 1%
+U.Rr = r.fillna(0).to_numpy(); odd = (r.abs() > .05) & (na.pct_change(fill_method=None).abs() < .01); print("no entry within 3 days of an odd print", [round(float(v), 2) for v in stat(book2(S["mix"], 10, 2., u=ok & ~(odd.rolling(3, min_periods=1).max() > 0))[0]["2006":])], "odd prints", int((odd & ok).sum().sum()))
+raw = C.pct_change(fill_method=None); dv = X["D"] / C.shift(1); print("adj return vs close+dividend, share off by >0.3%%: %.3f%%" % (100 * float(((r - raw - dv.fillna(0)).abs() > .003).where(ok).stack().mean())))
+U.Rr = (raw + dv.fillna(0)).clip(-.4, .4).where(X["D"].notna()).fillna(0).to_numpy(); print("returns rebuilt from close + dividends", [round(float(v), 2) for v in stat(book2(S["mix"], 10, 2.)[0]["2006":])])
+n = (w > 0).sum(1); tr = (np.diff((w > 0).astype(int), axis=0) > 0).sum(); print("entries a year %.0f, average hold %.0f sessions" % (tr / (len(w) / 252), (w > 0).sum() / tr))

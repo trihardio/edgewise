@@ -4,7 +4,7 @@
 .nw-grp .tb-btn[aria-pressed='true'] { color: var(--text-1); }
 .nw-desk-btn { gap: 6px; display: inline-flex; align-items: center; height: 34px; } /* the height of the search field beside it */
 
-.nw-body { overflow: hidden; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: minmax(0, 1fr); align-content: stretch; padding-bottom: var(--s3); }
+.nw-body { overflow: hidden; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: minmax(0, 1fr); align-content: stretch; }
 .nw-body[data-single] { grid-template-columns: minmax(0, 1fr); }
 .nw-col { display: flex; flex-direction: column; overflow: hidden; container: nw-col / inline-size; }
 @container nw-col (max-width: 320px) { .nw-age { display: none; } } /* the heading stays on one line; the age is also in the (i) */

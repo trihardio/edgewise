@@ -1,0 +1,5 @@
+{
+  "about": "Listing Short 2: the version each year trades, chosen every January among the lab's 360 by the best Sharpe since 2020-10. 2026 is the lab's own pick (survivors.json). 2027 is the same choice on data to 2026-12-21 (scripts/research/round19/shorts/pick_2027.py: Sharpe 1.74, next 1.70). A short keeps the exits it was opened with. ages: first and last day of life for an entry. vol_mult: stop distance in 14-day range volatilities, null = the distance to the 5-day high. first/part: first target in R and the share closed there, then the stop goes to the entry. last: final target in R. Next pick due January 2028; the lab's 4-hour-close stop (v0c4) is not built here.",
+  "2026": {"ages": [3, 45], "vol_mult": 2.0, "first": 1.0, "part": 0.5, "last": 2.0},
+  "2027": {"ages": [3, 25], "vol_mult": null, "first": null, "part": 0.0, "last": 3.0}
+}

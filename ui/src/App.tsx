@@ -1,7 +1,8 @@
 import { Component, lazy, Suspense, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { api, useQuery, type Meta } from './api'
-import { BookOpen, Search } from 'lucide-react'
-import { AppMark, HUB, SiteNav } from './components/AppMenu'
+import { BookOpen } from 'lucide-react'
+import { AppMark, FunctionStrip, HUB } from './components/AppMenu'
+import { CommandLine } from './components/CommandLine'
 import { TheoButton } from './theo/TheoButton'
 import { UsageMeter } from './components/UsageMeter'
 import { ShortcutSheet } from './components/ShortcutSheet'
@@ -102,24 +103,22 @@ function Sessions({ tz, now }: { tz: string; now: Date }) {
   )
 }
 
-/** The one bar on every screen except the chart (which has TradingView's toolbar): the name (back to the hub), the
- *  section menus, then search, alerts, the markets' sessions, Explain mode and Theo. */
+/** On every screen except the chart (which has TradingView's toolbar): the name (back to the hub), the command line,
+ *  alerts, the markets' sessions, Explain mode and Theo; under them the function strip with every screen. */
 function TopBar({ meta }: { meta: Meta }) {
   const view = useStore((s) => s.view)
   const explain = useStore((s) => s.explain)
   const now = useNow(15_000)
   const tz = meta.display_timezone
   return (
-    <header className="site drag-bar">
+    <header className="site">
+      <div className="site-top drag-bar">
       <button type="button" className="site-brand" aria-current={view === HUB.view ? 'page' : undefined} onClick={() => setState({ view: HUB.view })} title="Hub: every screen at a glance">
         <AppMark />
         <span>{meta.name}</span>
       </button>
-      <SiteNav />
+      <CommandLine meta={meta} />
       <div className="site-end">
-        <button type="button" className="site-search" onClick={() => setState({ searchOpen: true })}>
-          <Search size={15} strokeWidth={1.8} aria-hidden="true" /><span>Search a stock or coin</span><kbd>⌘K</kbd>
-        </button>
         <UpNext tz={tz} />
         <BreakingNews />
         <Notifications />
@@ -134,6 +133,8 @@ function TopBar({ meta }: { meta: Meta }) {
         <UsageMeter />
         <TheoButton />
       </div>
+      </div>
+      <FunctionStrip />
     </header>
   )
 }

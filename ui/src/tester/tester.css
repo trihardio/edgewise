@@ -2,11 +2,8 @@
    picked strategy's card above the run bar. Panels and seams follow tests.css; only the new pieces live here. */
 
 /* ── left column: strategies, then saved tests ─────────────── */
-.tri-left.ts-left { display: flex; flex-direction: column; overflow: hidden; padding-bottom: 0; } /* each block scrolls on its own */
-.ts-left .ts-head { position: sticky; top: 0; z-index: 1; background: var(--bg); }
 .ts-head { display: flex; align-items: center; justify-content: space-between; gap: var(--s2); padding-right: var(--s3); }
 .ts-head .panel-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.ts-new { gap: 4px; }
 .ts-strats { border-bottom: 1px solid var(--line-strong); flex: 3 1 0; min-height: 160px; overflow-y: auto; }
 .tests-row.ts-strat { grid-template-columns: minmax(0, 1fr) auto; }
 .ts-strat .tests-row-sym > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } /* one line under the name; the whole line is in the tooltip */
@@ -36,12 +33,7 @@
 .ts-saved { flex: 2 1 0; min-height: 140px; overflow-y: auto; padding-bottom: var(--s3); }
 
 /* ── centre: tabs on top ─────────────────────────────────── */
-/* two classes: tests.css sets `.tests-main` rows after this file loads, and at equal weight it won, which left the
-   result panel with no height (the equity curve and every result tab were off screen) */
-.tests-main.ts-main { grid-template-rows: auto auto minmax(0, 1fr); }
-.tests-main.ts-main:has(> .ts-scroll) { grid-template-rows: auto minmax(0, 1fr); }
 .ts-tabs { padding: 0 var(--s3); } /* the tab look itself is in base.css */
-.ts-scroll { overflow-y: auto; }
 .linklike { color: var(--text-1); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
 .linklike:hover { text-decoration-color: currentColor; }
 
@@ -211,7 +203,6 @@
 /* ── right column: Strategy | Gates (2026-11-25). Strategy = the picked file step by step, each step opening its
    concept card: sketch, what it is, a real chart (tester/StrategyExplain.tsx, config/concepts.yaml) ──────────── */
 .sx-tabs { position: sticky; top: 0; z-index: 2; background: var(--panel-2); border-bottom: 1px solid var(--line); padding: 0 var(--s2); }
-.tri-side .sx-head { padding-top: var(--s3); }
 .sx-name { display: block; padding: 0 var(--s4) var(--s1); font-weight: 600; }
 .sx-head .side-note { font-size: var(--text); line-height: 1.5; padding-bottom: var(--s2); }
 .sx-steps { list-style: none; padding: 0; }

@@ -1,7 +1,7 @@
 ---
 name: whale-tracker
 description: Large wallets and transfers for a token — who is accumulating or distributing.
-model: haiku
+model: sonnet
 tools: [onchain.transfers, onchain.wallet, onchain.holders]
 knowledge:
   context: ["Crypto", "Market Data Levels (L1 L2 L3)"]

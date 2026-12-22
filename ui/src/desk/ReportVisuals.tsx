@@ -240,7 +240,7 @@ export function BarChart({ bars }: { bars: Bars }) {
         <ul className="rep-bars arrive-fade" onMouseLeave={() => setTip(null)}>
           {bars.items.map((it, i) => {
             const end = at(it.value), neg = it.value < 0
-            const color = signed ? (neg ? 'var(--down)' : 'var(--up)') : 'var(--accent)'
+            const color = signed ? (neg ? 'var(--down)' : 'var(--up)') : 'var(--data)'
             return (
               <li key={i} className="rep-bar-row" tabIndex={0}
                 aria-label={`${it.label}: ${fmt(it.value)}${it.ref !== undefined ? `, ${bars.refLabel ?? 'reference'} ${fmt(it.ref)}` : ''}`}

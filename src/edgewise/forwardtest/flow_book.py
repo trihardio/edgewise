@@ -11,7 +11,7 @@ changed (tests/test_flow_book.py runs both on the same bars):
 One rebalance a UTC day, from 00:02, at the price of that moment: a day the Mac slept through is traded late, never
 back-filled. It has its own 100,000 USDT account in `flow_book.json`, in the crypto forward-bot folder under the bot's
 lock; the paper broker's ledger is not touched and nothing reaches an exchange. Runs only while the crypto bot plays and
-the lid is open. At config/risk.yaml's drawdown_halt_pct from its peak it closes everything and stops.
+the Mac is fully awake. At config/risk.yaml's drawdown_halt_pct from its peak it closes everything and stops.
 """
 
 from __future__ import annotations
@@ -19,6 +19,7 @@ from __future__ import annotations
 import copy
 import logging
 import time
+from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, datetime
 from typing import Any
@@ -37,6 +38,7 @@ TOPS, HOLDS, SLICE = (40, 80), (7, 14), 0.2
 MIN_QV, MIN_AGE, MIN_NAMES = 2e6, 30, 15
 MAJORS = {"BTCUSDT", "ETHUSDT", "BNBUSDT", "SOLUSDT", "XRPUSDT"}
 EQUITY0 = 100_000.0
+TESTED = {"sharpe": 1.67, "year_pct": 29.2, "max_drawdown_pct": 11.3, "window": "2024-01 to 2026-11"}
 AFTER = 120          # seconds past 00:00 UTC: the daily bar is closed and the 00:00 funding is posted
 RETRY = 900          # seconds before another try after a failed read
 DAYS = 99            # daily bars a coin (Binance charges the least up to 99); the rule needs 45
@@ -87,24 +89,46 @@ def _many(fn: Any, syms: list[str]) -> dict[str, Any]:
         return {s: r for s, r in zip(syms, ex.map(one, syms), strict=True) if r is not None}
 
 
-def _klines(sym: str) -> list[list[Any]]:
-    return _get(f"{Binance.base}/fapi/v1/klines", symbol=sym, interval="1d", limit=DAYS)
+def _klines(sym: str, days: int = DAYS) -> list[list[Any]]:
+    return _get(f"{Binance.base}/fapi/v1/klines", symbol=sym, interval="1d", limit=days)
 
 
 def _funding(sym: str, start_ms: int) -> list[dict[str, Any]]:
     return _get(f"{Binance.base}/fapi/v1/fundingRate", symbol=sym, startTime=start_ms, limit=1000)
 
 
+def paid(held: list[str], since: float, now: float) -> dict[str, list[dict[str, Any]]]:
+    """Every funding stamp of the held coins from `since` to `now`, read for the whole market in pages of 1,000.
+
+    About 3 requests a day of history. One request a coin and book would near Binance's 500 per 5 minutes now that many books share it."""
+    a, end, got = int(since * 1000), int(now * 1000), {}
+    while held:
+        rows = _get(f"{Binance.base}/fapi/v1/fundingRate", startTime=a, endTime=end, limit=1000)
+        times = [r["fundingTime"] for r in rows]
+        if times != sorted(times) or (len(rows) == 1000 and times[-1] <= a):
+            raise RuntimeError("funding pages came back out of order")
+        got |= {(r["symbol"], r["fundingTime"]): r for r in rows}
+        if len(rows) < 1000:
+            break
+        a = times[-1]  # the next page starts inside this stamp: the keys drop the repeats
+    if held and not got and end - int(since * 1000) > 9 * 3_600_000:
+        raise RuntimeError("no funding read")
+    out: dict[str, list[dict[str, Any]]] = {s: [] for s in held}
+    for (s, _), r in got.items():
+        if s in out:
+            out[s].append(r)
+    return out
+
+
 def prices() -> dict[str, float]:
     return {r["symbol"]: float(r["price"]) for r in _get(f"{Binance.base}/fapi/v1/ticker/price")}
 
 
-def target(now: float) -> pd.Series:
-    """Today's target weights, from days closed before today's 00:00 UTC."""
-    today = pd.Timestamp(now, unit="s", tz="UTC").floor("D")
-    syms = coins()
-    raw = _many(_klines, syms)
-    if len(raw) < MIN_COINS * len(syms):
+def bars(syms: list[str], today: pd.Timestamp, days: int = DAYS,
+         need: float = MIN_COINS) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
+    """Close, quote volume and taker-buy share by UTC day, closed days only."""
+    raw = _many(lambda s: _klines(s, days), syms)
+    if len(raw) < need * len(syms):
         raise RuntimeError(f"only {len(raw)} of {len(syms)} coins answered")
     close, qv, taker = {}, {}, {}
     for s, rows in raw.items():
@@ -116,6 +140,13 @@ def target(now: float) -> pd.Series:
     close, qv, taker = frame(close), frame(qv), frame(taker)
     if close.index[-1] != today - pd.Timedelta(days=1):
         raise RuntimeError(f"last closed day is {close.index[-1].date()}")
+    return close, qv, taker
+
+
+def target(now: float) -> pd.Series:
+    """Today's target weights, from days closed before today's 00:00 UTC."""
+    today = pd.Timestamp(now, unit="s", tz="UTC").floor("D")
+    close, qv, taker = bars(coins(), today)
     # funding only for coins the largest universe held in the tranche window (Binance allows 500 of these per 5 minutes)
     rank = qv.rolling(30, min_periods=15).median().rank(axis=1, ascending=False).tail(max(HOLDS))
     need = list(rank.columns[(rank <= max(TOPS)).any()])
@@ -173,11 +204,14 @@ def halt_pct() -> float:
 
 
 def rebalance(L: dict[str, Any], w: pd.Series, px: dict[str, float], stamps: dict[str, list[dict[str, Any]]],
-              now: float) -> None:
+              now: float, judge: int | None = None, halt: float | None = None) -> None:
+    """`judge`: from that many paper days on, the book also stops for good while it is at or below its start.
+    `halt`: this book's own limit on the fall from its peak, in percent; risk.yaml's when left out."""
     before = L["equity"]
     got = settle(L, px, stamps, now) if L["positions"] else {"price": 0.0, "funding": 0.0}
     L["peak"] = max(L["peak"], L["equity"])
-    if L["equity"] <= L["peak"] * (1 - halt_pct() / 100):
+    if L["equity"] <= L["peak"] * (1 - (halt or halt_pct()) / 100) or (
+            judge and len(L["days"]) >= judge and L["equity"] <= EQUITY0):
         L["killed"], w = now, w.iloc[:0]
     cost = trade_to(L, w, px)
     held = pd.Series({s: p["weight"] for s, p in L["positions"].items()}, dtype=float)
@@ -195,43 +229,41 @@ def due(L: dict[str, Any], now: float) -> bool:
     return L["last"] is None or int(now // 86_400) > int(L["last"] // 86_400)
 
 
-def tick(now: float | None = None) -> None:
-    """The bot loop's one guarded call: at most one rebalance a UTC day."""
+def tick(now: float | None = None, file: str = FILE, rule: Callable[[float], pd.Series] | None = None,
+         judge: int | None = None, halt: float | None = None) -> None:
+    """The bot loop's one guarded call: at most one rebalance a UTC day. trend_book.py passes its own file and rule."""
     if not bot.settings()["running"]:
         return
     now = time.time() if now is None else now
     with bot._lock() as got:
         if not got:
             return
-        L = copy.deepcopy(BLANK) | bot._read(FILE, {})
+        L = copy.deepcopy(BLANK) | bot._read(file, {})
         if not due(L, now) or bot.lid_closed():
             return
         new = copy.deepcopy(L)  # a failed read leaves the ledger as it was
         try:
-            w = target(now)
-            held = list(L["positions"])
-            stamps = _many(lambda s: _funding(s, int(L["last"] * 1000)), held)
-            if len(stamps) < len(held):
-                raise RuntimeError(f"funding of {len(held) - len(stamps)} held coins not read")
-            rebalance(new, w, prices(), stamps, now)
+            w = (rule or target)(now)
+            stamps = paid(list(L["positions"]), L["last"] or now, now)
+            rebalance(new, w, prices(), stamps, now, judge, halt)
             new["error"], new["next_try"], L = None, 0.0, new
         except Exception as e:  # a failed read must not stop the bot loop: it is shown and tried again
-            log.exception("flow book paper job failed")
+            log.exception("%s paper job failed", file)
             L["error"], L["next_try"] = f"{type(e).__name__}: {str(e)[:150]}", now + RETRY
-        bot._write(FILE, L)
+        bot._write(file, L)
 
 
-def status() -> dict[str, Any]:
+def status(file: str = FILE, rule: str = RULE, tested: dict[str, Any] = TESTED) -> dict[str, Any]:
     """For the API (GET /api/forward-bot, the crypto `flow_book` block). Reads the file only: no network."""
-    L = copy.deepcopy(BLANK) | bot._read(FILE, {})
+    L = copy.deepcopy(BLANK) | bot._read(file, {})
     r = np.array([d["ret_pct"] for d in L["days"][1:]])
     eq = np.array([EQUITY0] + [d["equity"] for d in L["days"]])
     coins_ = sorted(L["coins"].items(), key=lambda kv: kv[1])
-    return {"rule": RULE, "since": L["since"], "state": "killed" if L["killed"] else "running" if L["since"] else "waiting",
+    return {"rule": rule, "since": L["since"], "state": "killed" if L["killed"] else "running" if L["since"] else "waiting",
             "error": L["error"], "equity": round(L["equity"], 2), "return_pct": round(100 * (L["equity"] / EQUITY0 - 1), 3),
             "max_drawdown_pct": round(float(100 * (1 - eq / np.maximum.accumulate(eq)).max()), 3),
             "days_up_pct": round(float(100 * (r > 0).mean()), 1) if len(r) else None,
-            "tested": {"sharpe": 1.67, "year_pct": 29.2, "max_drawdown_pct": 11.3, "window": "2024-01 to 2026-11"},
+            "tested": tested,
             "positions": [{"symbol": f"BINANCE:{s}.P", "side": "long" if p["qty"] > 0 else "short", **p}
                           for s, p in sorted(L["positions"].items(), key=lambda kv: -abs(kv[1]["weight"]))],
             "best": coins_[::-1][:5], "worst": coins_[:5], "days": L["days"][-90:]}

@@ -7,7 +7,7 @@
 .bk-btn:active { transform: var(--press); }
 /* the badge of the notification button (notifications.css), white: news is to read, red counts are yours */
 .bk-badge {
-  position: absolute; top: -4px; left: 19px; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 8px;
+  position: absolute; top: -4px; left: 19px; min-width: 16px; height: 16px; padding: 0 4px; border-radius: var(--radius);
   background: var(--accent); color: var(--on-accent); font-size: 11px; font-weight: 700; line-height: 16px; text-align: center;
   box-shadow: 0 0 0 2px var(--chrome);
 }

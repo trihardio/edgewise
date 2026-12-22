@@ -1,7 +1,7 @@
 ---
 name: holder-analyst
 description: Holder distribution and contract risk — concentration, dev wallets, snipers, LP lock, mint authority (rug risk).
-model: haiku
+model: sonnet
 tools: [onchain.holders, onchain.contract_risk, onchain.dex_pairs]
 knowledge:
   context: ["Crypto"]

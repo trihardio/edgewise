@@ -6,7 +6,7 @@
 .qm-flow-state[data-state='reconnecting']::before { background: var(--glow); }
 .qm-flow-state[data-state='blocked']::before { background: var(--down); }
 
-.qm-flow-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s3); margin-top: var(--s3); }
+.qm-flow-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap); margin-top: var(--s3); }
 .qm-flow-grid > div { display: flex; flex-direction: column; min-width: 0; }
 .qm-flow-grid > div > .q-panel { flex: 1; }
 .qm-flow-tape { grid-column: span 4; }

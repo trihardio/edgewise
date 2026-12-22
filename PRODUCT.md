@@ -41,7 +41,7 @@ It never places a live order. Every number on screen comes from his own strategy
 
 ## Brand Commitments
 
-- Look, set by Rassam on 2026-11-23 (Decision Log D-012, replaces D-011's TradingView colours): the previous "Two-Block Print" design, darker, on a warm near-black with a tint of pastel red; pastel red is the brand and action colour; the system font stays. The chart pane keeps his TradingView chart colours. Tokens live in `ui/src/styles/tokens.css`.
+- Look, set by Rassam on 2026-12-22 (Decision Log D-219, replaces D-216's graphite and periwinkle): a trading terminal in the manner of Bloomberg and hedge-fund desks, in his red (`#ff5c6c`) on oxblood black. Panes tile edge to edge, corners are square, a command line and function codes lead every screen. He does not want blue-purple. The chart pane keeps his TradingView chart colours. Tokens live in `ui/src/styles/tokens.css`.
 - Still rejected: the rounded card dashboards and cute vector robots in `ui/references/avoid/`. Bots are drawn as pixel-art people.
 - Voice: a senior analyst working for one client. Evidence first, risk first, no hype.
 

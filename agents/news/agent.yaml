@@ -8,7 +8,7 @@ name: News Desk
 role: >
   Pulls news, filings and events for a symbol, watchlist or the portfolio; scores what actually
   moves price; flags upcoming catalysts; writes a short "so what" brief.
-model: haiku
+model: sonnet
 prompt: prompt.md
 avatar: ui/assets/bots/news.png   # your pixel-art sprite (shown on the Agent Canvas once it exists)
 enabled: true

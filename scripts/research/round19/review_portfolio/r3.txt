@@ -1,0 +1,19 @@
+./scripts/research/round19/review_portfolio/r3.py:19: RuntimeWarning: invalid value encountered in scalar divide
+  s = pd.Series({n: (v.mean() / v.std() if score == "sr" else v.mean()) for n, v in s.items()}); s = s[s > 0]
+./scripts/research/round19/review_portfolio/r3.py:19: RuntimeWarning: invalid value encountered in scalar divide
+  s = pd.Series({n: (v.mean() / v.std() if score == "sr" else v.mean()) for n, v in s.items()}); s = s[s > 0]
+./scripts/research/round19/review_portfolio/r3.py:19: RuntimeWarning: invalid value encountered in scalar divide
+  s = pd.Series({n: (v.mean() / v.std() if score == "sr" else v.mean()) for n, v in s.items()}); s = s[s > 0]
+{'unlock': ('2022-01-01', np.float64(8.2)), 'rotcore': ('2020-01-01', np.float64(8.3)), 'bounce': ('2019-01-01', np.float64(17.1)), 'mlbook': ('2022-01-01', np.float64(5.9)), 'picker': ('2022-01-01', np.float64(26.4)), 'venue': ('2022-01-01', np.float64(8.9)), 'cascade': ('2022-01-01', np.float64(14.0)), 'volopt': ('2021-01-01', np.float64(20.1)), 'rescue': ('2008-01-02', np.float64(9.0)), 'idxevent': ('2021-01-04', np.float64(12.7)), 'lockup': ('2014-01-02', np.float64(1.2)), 'insider': ('2013-01-02', np.float64(1.5))}
+steady January picks the books by past sr yr 27.3 vol 9.3 sr 2.66 dd 9.5 wm -4.1 exbest 14.5 years +2 +16 +24 +93 +16
+steady January picks the books by past mean yr 37.6 vol 12.3 sr 2.65 dd 11.9 wm -5.7 exbest 19.8 years -1 +26 +34 +136 +22
+   last log {2022: ['rotcore', 'flow1', 'nthree', 'leaders', 'nrank', 'engineA', 'cef'], 2023: ['rotcore', 'flow1', 'nthree', 'nrank', 'leaders', 'engineA', 'cef'], 2024: ['rotcore', 'flow1', 'nthree', 'leaders', 'pyramid', 'engineA', 'cef'], 2025: ['rotcore', 'flow1', 'nthree', 'leaders', 'pyramid', 'engineA', 'cef'], 2026: ['rotcore', 'listing2', 'nthree', 'pyramid', 'leaders', 'engineA', 'cef']}
+aggressive January picks the books by past sr yr 36.9 vol 14.0 sr 2.32 dd 18.4 wm -9.2 exbest 23.7 years +2 +27 +42 +104 +26
+aggressive January picks the books by past mean yr 46.8 vol 14.9 sr 2.66 dd 13.5 wm -6.1 exbest 26.8 years -1 +33 +52 +161 +27
+   last log {2022: ['rotcore', 'flow1', 'nthree', 'leaders', 'nrank', 'engineA', 'cef'], 2023: ['rotcore', 'flow1', 'nthree', 'nrank', 'leaders', 'engineA', 'cef'], 2024: ['rotcore', 'flow1', 'nthree', 'leaders', 'pyramid', 'engineA', 'cef'], 2025: ['rotcore', 'flow1', 'nthree', 'leaders', 'pyramid', 'engineA', 'cef'], 2026: ['rotcore', 'listing2', 'nthree', 'pyramid', 'leaders', 'engineA', 'cef']}
+moonshot January picks the books by past sr yr 44.6 vol 18.7 sr 2.07 dd 26.0 wm -13.3 exbest 30.1 years +0 +34 +56 +119 +34
+moonshot January picks the books by past mean yr 55.6 vol 19.6 sr 2.35 dd 18.2 wm -7.8 exbest 33.9 years -4 +44 +76 +180 +30
+   last log {2022: ['rotcore', 'flow1', 'nthree', 'leaders', 'nrank', 'engineA'], 2023: ['rotcore', 'flow1', 'nthree', 'nrank', 'leaders', 'engineA'], 2024: ['rotcore', 'flow1', 'nthree', 'leaders', 'pyramid', 'engineA'], 2025: ['rotcore', 'flow1', 'nthree', 'leaders', 'pyramid', 'engineA'], 2026: ['rotcore', 'listing2', 'nthree', 'pyramid', 'leaders', 'engineA']}
+pool {'cr': 5, 'id': 6, 'us': 4} {'cr': ['flow2', 'listing2', 'rotcore', 'bounce', 'volopt'], 'id': ['leaders', 'pyramid', 'state', 'nrank', 'nthree', 'rescue'], 'us': ['engineA', 'cef', 'lockup', 'insider']}
+aggressive random menus yr 5/50/95 [25.1 37.4 50.6] Sharpe [1.74 2.26 2.93] | lab menu beats 93% on return, 70% on Sharpe
+moonshot random menus yr 5/50/95 [30.7 48.3 67.3] Sharpe [1.52 2.09 2.8 ] | lab menu beats 100% on return, 89% on Sharpe

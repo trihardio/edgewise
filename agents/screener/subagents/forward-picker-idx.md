@@ -1,7 +1,7 @@
 ---
 name: forward-picker-idx
 description: Rates every IDX stock setup the IDX forward-testing bot takes on paper (it takes all of them, near-misses included) with how confident it is in each, which sets the size. Called by code, once a check, while the IDX bot is playing.
-model: haiku
+model: sonnet
 tools: []
 ---
 # Forward picker, IDX

@@ -1,0 +1,45 @@
+steady {'yr': np.float64(29.8), 'vol': np.float64(10.4), 'sr': np.float64(2.57), 'dd': np.float64(10.7), 'wm': np.float64(-6.1), 'exbest': np.float64(18.6), 'years': '+4 +23 +28 +85 +20'}
+   lab file {'yr': np.float64(29.8), 'vol': np.float64(10.4), 'sr': np.float64(2.57), 'dd': np.float64(10.7), 'wm': np.float64(-6.1), 'exbest': np.float64(18.6), 'years': '+4 +23 +28 +85 +20'} max abs daily gap 5.0e-09 corr 1.00000
+   books drift {'yr': np.float64(30.6), 'vol': np.float64(10.6), 'sr': np.float64(2.56), 'dd': np.float64(10.6), 'wm': np.float64(-6.1), 'exbest': np.float64(18.8), 'years': '+4 +23 +28 +89 +20'}
+   2027 money {'cr': 0.35, 'id': 0.35, 'us': 0.3} units {'flow2': 0.218, 'listing2': 0.132, 'leaders': 0.107, 'nrank': 0.11, 'state': 0.133, 'engineA': 0.125, 'cef': 0.175}
+   units by year {2022: {'flow1': 0.03, 'listing1': 0.32, 'leaders': 0.11, 'nrank': 0.11, 'state': 0.13, 'engineA': 0.13, 'cef': 0.17}, 2023: {'flow2': 0.12, 'listing2': 0.23, 'leaders': 0.11, 'nrank': 0.11, 'state': 0.13, 'engineA': 0.13, 'cef': 0.17}, 2024: {'flow2': 0.15, 'listing2': 0.2, 'leaders': 0.11, 'nrank': 0.11, 'state': 0.13, 'engineA': 0.13, 'cef': 0.17}, 2025: {'flow2': 0.19, 'listing2': 0.16, 'leaders': 0.11, 'nrank': 0.11, 'state': 0.13, 'engineA': 0.13, 'cef': 0.17}, 2026: {'flow2': 0.22, 'listing2': 0.13, 'leaders': 0.11, 'nrank': 0.11, 'state': 0.13, 'engineA': 0.13, 'cef': 0.17}}
+aggressive {'yr': np.float64(48.9), 'vol': np.float64(16.3), 'sr': np.float64(2.53), 'dd': np.float64(13.2), 'wm': np.float64(-4.5), 'exbest': np.float64(32.9), 'years': '+7 +38 +55 +133 +32'}
+   lab file {'yr': np.float64(48.9), 'vol': np.float64(16.3), 'sr': np.float64(2.53), 'dd': np.float64(13.2), 'wm': np.float64(-4.5), 'exbest': np.float64(32.9), 'years': '+7 +38 +55 +133 +32'} max abs daily gap 5.0e-09 corr 1.00000
+   books drift {'yr': np.float64(49.6), 'vol': np.float64(16.0), 'sr': np.float64(2.6), 'dd': np.float64(12.1), 'wm': np.float64(-4.5), 'exbest': np.float64(33.6), 'years': '+7 +38 +57 +133 +34'}
+   2027 money {'cr': 0.38, 'id': 0.396, 'us': 0.224} units {'flow2': 0.473, 'listing2': 0.287, 'leaders': 0.121, 'nrank': 0.125, 'state': 0.151, 'engineA': 0.093, 'cef': 0.131}
+   units by year {2022: {'flow1': 0.1, 'listing1': 0.9, 'leaders': 0.1, 'nrank': 0.1, 'state': 0.12, 'engineA': 0.08, 'cef': 0.1}, 2023: {'flow2': 0.35, 'listing2': 0.65, 'leaders': 0.1, 'nrank': 0.1, 'state': 0.12, 'engineA': 0.08, 'cef': 0.1}, 2024: {'flow2': 0.42, 'listing2': 0.53, 'leaders': 0.1, 'nrank': 0.11, 'state': 0.13, 'engineA': 0.08, 'cef': 0.1}, 2025: {'flow2': 0.46, 'listing2': 0.38, 'leaders': 0.12, 'nrank': 0.12, 'state': 0.14, 'engineA': 0.09, 'cef': 0.11}, 2026: {'flow2': 0.48, 'listing2': 0.27, 'leaders': 0.12, 'nrank': 0.13, 'state': 0.15, 'engineA': 0.09, 'cef': 0.13}}
+moonshot {'yr': np.float64(76.8), 'vol': np.float64(22.2), 'sr': np.float64(2.68), 'dd': np.float64(15.2), 'wm': np.float64(-4.8), 'exbest': np.float64(47.7), 'years': '+5 +60 +79 +258 +53'}
+   lab file {'yr': np.float64(76.8), 'vol': np.float64(22.2), 'sr': np.float64(2.68), 'dd': np.float64(15.2), 'wm': np.float64(-4.8), 'exbest': np.float64(47.7), 'years': '+5 +60 +79 +258 +53'} max abs daily gap 5.0e-09 corr 1.00000
+   books drift {'yr': np.float64(75.9), 'vol': np.float64(21.6), 'sr': np.float64(2.73), 'dd': np.float64(14.3), 'wm': np.float64(-4.7), 'exbest': np.float64(48.0), 'years': '+5 +59 +81 +246 +53'}
+   2027 money {'cr': 0.476, 'id': 0.4, 'us': 0.124} units {'flow2': 0.743, 'listing2': 0.448, 'leaders': 0.151, 'nthree': 0.124, 'pyramid': 0.125, 'engineA': 0.124}
+   units by year {2022: {'flow1': 0.12, 'listing1': 1.13, 'leaders': 0.14, 'nthree': 0.12, 'pyramid': 0.13, 'engineA': 0.12}, 2023: {'flow2': 0.45, 'listing2': 0.8, 'leaders': 0.14, 'nthree': 0.12, 'pyramid': 0.12, 'engineA': 0.11}, 2024: {'flow2': 0.56, 'listing2': 0.69, 'leaders': 0.14, 'nthree': 0.12, 'pyramid': 0.12, 'engineA': 0.11}, 2025: {'flow2': 0.69, 'listing2': 0.56, 'leaders': 0.15, 'nthree': 0.12, 'pyramid': 0.12, 'engineA': 0.11}, 2026: {'flow2': 0.75, 'listing2': 0.43, 'leaders': 0.15, 'nthree': 0.13, 'pyramid': 0.12, 'engineA': 0.13}}
+== each book, 2022 to Nov 2026, dollars
+flow2 2022-01-01 {'yr': np.float64(34.3), 'vol': np.float64(14.5), 'sr': np.float64(2.11), 'dd': np.float64(10.3)} since start {'yr': np.float64(34.3), 'vol': np.float64(14.5), 'sr': np.float64(2.11), 'dd': np.float64(10.3)} ann mean 30.5
+listing2 2022-01-01 {'yr': np.float64(33.1), 'vol': np.float64(23.5), 'sr': np.float64(1.34), 'dd': np.float64(35.4)} since start {'yr': np.float64(33.1), 'vol': np.float64(23.5), 'sr': np.float64(1.34), 'dd': np.float64(35.4)} ann mean 31.3
+leaders 2011-01-03 {'yr': np.float64(47.0), 'vol': np.float64(23.6), 'sr': np.float64(1.75), 'dd': np.float64(35.4)} since start {'yr': np.float64(32.8), 'vol': np.float64(22.7), 'sr': np.float64(1.36), 'dd': np.float64(51.9)} ann mean 41.4
+pyramid 2011-01-03 {'yr': np.float64(57.2), 'vol': np.float64(32.8), 'sr': np.float64(1.54), 'dd': np.float64(44.1)} since start {'yr': np.float64(30.7), 'vol': np.float64(27.7), 'sr': np.float64(1.11), 'dd': np.float64(48.3)} ann mean 50.6
+state 2008-01-02 {'yr': np.float64(13.7), 'vol': np.float64(19.1), 'sr': np.float64(0.77), 'dd': np.float64(28.7)} since start {'yr': np.float64(14.4), 'vol': np.float64(18.2), 'sr': np.float64(0.83), 'dd': np.float64(46.0)} ann mean 14.6
+nrank 2011-01-03 {'yr': np.float64(38.5), 'vol': np.float64(21.8), 'sr': np.float64(1.6), 'dd': np.float64(26.8)} since start {'yr': np.float64(28.7), 'vol': np.float64(22.3), 'sr': np.float64(1.24), 'dd': np.float64(37.8)} ann mean 35.0
+nthree 2011-01-03 {'yr': np.float64(79.6), 'vol': np.float64(34.6), 'sr': np.float64(1.87), 'dd': np.float64(34.4)} since start {'yr': np.float64(43.4), 'vol': np.float64(29.4), 'sr': np.float64(1.37), 'dd': np.float64(45.9)} ann mean 64.6
+engineA 2004-01-02 {'yr': np.float64(31.3), 'vol': np.float64(37.7), 'sr': np.float64(0.91), 'dd': np.float64(34.8)} since start {'yr': np.float64(26.5), 'vol': np.float64(33.5), 'sr': np.float64(0.87), 'dd': np.float64(41.7)} ann mean 34.4
+cef 2006-01-03 {'yr': np.float64(11.8), 'vol': np.float64(15.2), 'sr': np.float64(0.81), 'dd': np.float64(20.6)} since start {'yr': np.float64(21.3), 'vol': np.float64(24.0), 'sr': np.float64(0.92), 'dd': np.float64(51.6)} ann mean 12.3
+flow1 2020-09-01 {'yr': np.float64(22.8), 'vol': np.float64(16.2), 'sr': np.float64(1.35), 'dd': np.float64(14.0)} since start {'yr': np.float64(34.4), 'vol': np.float64(17.5), 'sr': np.float64(1.78), 'dd': np.float64(14.0)} ann mean 21.9
+listing1 2020-06-01 {'yr': np.float64(8.2), 'vol': np.float64(5.5), 'sr': np.float64(1.47), 'dd': np.float64(4.9)} since start {'yr': np.float64(6.6), 'vol': np.float64(4.9), 'sr': np.float64(1.33), 'dd': np.float64(4.9)} ann mean 8.0
+          flow2  listing2  leaders  pyramid  state  nrank  nthree  engineA   cef
+flow2      1.00      0.16    -0.01     0.02   0.04  -0.04   -0.07     0.01 -0.11
+listing2   0.16      1.00     0.02     0.05   0.03   0.07    0.10    -0.06 -0.06
+leaders   -0.01      0.02     1.00     0.67   0.49   0.65    0.22     0.13  0.12
+pyramid    0.02      0.05     0.67     1.00   0.52   0.34    0.14     0.15  0.07
+state      0.04      0.03     0.49     0.52   1.00   0.36    0.21     0.16  0.14
+nrank     -0.04      0.07     0.65     0.34   0.36   1.00    0.46     0.11  0.14
+nthree    -0.07      0.10     0.22     0.14   0.21   0.46    1.00     0.08  0.11
+engineA    0.01     -0.06     0.13     0.15   0.16   0.11    0.08     1.00  0.47
+cef       -0.11     -0.06     0.12     0.07   0.14   0.14    0.11     0.47  1.00
+         leaders  pyramid  state  nrank  nthree  engineA   cef
+leaders     1.00     0.69   0.62   0.65    0.43     0.17  0.18
+pyramid     0.69     1.00   0.59   0.43    0.29     0.17  0.14
+state       0.62     0.59   1.00   0.49    0.37     0.20  0.22
+nrank       0.65     0.43   0.49   1.00    0.68     0.16  0.18
+nthree      0.43     0.29   0.37   0.68    1.00     0.13  0.18
+engineA     0.17     0.17   0.20   0.16    0.13     1.00  0.45
+cef         0.18     0.14   0.22   0.18    0.18     0.45  1.00

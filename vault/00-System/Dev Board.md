@@ -5,11 +5,17 @@ tags: [system, dev]
 ---
 
 ## Inbox
+- [ ] Show the 25 round 19 accounts in the app: `books` in `GET /api/forward-bot` (D-220), WIN and MOONSHOT apart; the redesign tab has the details
+- [ ] 1 January 2027: confirm IDX's price limits in `config/markets.yaml`; redo the 2027 picks of Flow machine and the rotation books (commands in `scripts/research/round19/STATE.md`)
+- [ ] 31 March 2027: refit the ML models (`wiring_ml/train.py 2027Q2`), or the ML book and Winner picker stop with an error; the same each quarter
+- [ ] Round 19 faults still open: the 5% open-risk cap and the margin check are not enforced on the old paper account; the grades of NASDAQ Gap Drift and Harmonic rest on today's Nasdaq-100 list; Listing Decay Short's live age misses perp-only coins
+- [ ] Rassam's call: turn off the finance plugins `equity-research`, `earnings-reviewer`, `market-researcher` in this project (unused in its chats, loaded in each one). Then measure a new chat's starting tokens (D-213)
 - [ ] Rassam's call from the redesign (D-216): should the Research Analyst always run its full team? 8 of 12 saved answers skipped it; since 2026-12-22 it must say so. A full run costs more plan usage
+- [ ] Forward bot screen: the overdue message still says checks wait while the lid is shut (`ui/src/screener/ForwardBot.tsx`); since D-217 they wait only while the Mac sleeps or dark-wakes. Fix the sentence, then `make ui-build`
 - [ ] Quant: the S&P 500 row (ES) shows no prices on 2026-12-22 while Nasdaq and Russell do; find out why
-- [ ] Rassam's calls left open by round 18 (D-215): trend on majors on paper beside the Flow Book, unpassed (recommended: yes); the IDX profit book F2 on paper, unpassed, after its share counts are fixed; the 4-hour-close stop logged as a shadow exit on the listing short; the two grading changes in `scripts/research/round18/audit/` (`drawdown.diff`, `mc_gate.diff`); 1R as a target or a hard gate.
+- [ ] Rassam's calls left open by round 18 (D-215; trend on paper and the 1R target were settled in D-217): the IDX profit book F2 on paper, unpassed, after its share counts are fixed; the 4-hour-close stop logged as a shadow exit on the listing short; the two grading changes in `scripts/research/round18/audit/` (`drawdown.diff`, `mc_gate.diff`).
 - [ ] Forecast log gaps (round 18): 146 of 507 hourly forecasts and 4 of 9 IHSG 08:45 calls were missed, so challengers take longer to judge. Probably the Mac asleep; not checked.
-- [ ] Rassam's calls left open by round 17 (D-214): run the paper bots with the Mac's lid shut while it is fully awake (today they wait, by the rule of 2026-12-06); the IDX calm breakout (A) on paper at 0.25% although it failed its drawdown limit (recommended: no); a place on a screen for the Crypto Flow Book.
+- [ ] Rassam's calls left open by round 17 (D-214; the lid rule was settled in D-217): the IDX calm breakout (A) on paper at 0.25% although it failed its drawdown limit (recommended: no); a place on a screen for the Crypto Flow Book and [[Crypto Trend Majors]] (both run with no screen today).
 - [ ] IDX market dip, calm leader (B, round 17): independent review before any paper test. It passed 6 of 6 narrowly on 36 entry days, and with delisted stocks at 2x costs it loses 0.2% a trade. Start: `scripts/research/round17/idx_hit/report.md`.
 - [ ] Rassam's calls left open by round 16 (D-207): NQ noise-band momentum on paper at 0.25% (fails 1 of 13 items); IDX C2-5 tight-pivot breakout on paper; a Rp 1 bn floor for the IDX bot; the 8 hourly IDX rules (fired entries lose, third read); unfired rows shown as "setting up, not a trade" and no Paper button on crypto watch-only rows; Forced-Flow Book sizing V32 after V36's paper record. [[2026-12-22 Strategies round 16]]
 - [ ] [[Roadmap]] is stale (found 2026-12-22): its last update is 2026-11-23, and Phase 6 "Paper forward-testing; daily brief + weekly review" and the Phase 7 UI items are still unticked, though forward tests run (D-121) and the UI ships (D-134). CLAUDE.md tells every session to read it for the build order; bring it up to date or point it at this board, Rassam's call.
@@ -130,6 +136,7 @@ tags: [system, dev]
 
 
 ## Done
+- [x] Round 19 (D-220, D-221), 2026-12-22 to 23: [[2026-12-22 Strategies round 19]]. 25 strategies on paper, the 20 old IDX near misses closed at the open of 23 December, Polymarket price history repaired, bot prompts and memory back without the old strategy limits
 - [x] UI redesign and bot thinking (D-216), 2026-12-22: graphite look, new opening, four menus, Today, Explain mode with a glossary, a Desk that starts from a question, sharper prompts for all 12 bots. Rules: `ui/DESIGN.md`
 - [x] Project memory (D-213), 2026-12-22: [[Start Here]] and `edgewise recall`, so a new chat reads one page and searches the rest; "saveall" now refreshes every outdated MD
 - [x] Trigger word "saveall" (D-210), 2026-12-22: obvault plus an entry in [[Handoff]], for when Rassam closes a tab; `CLAUDE.md` tells new tabs to read it

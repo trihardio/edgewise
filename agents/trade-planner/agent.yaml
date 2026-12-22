@@ -7,7 +7,7 @@ name: Trade Planner
 role: >
   Builds the trade plan: HTF bias, entry zone, stop, targets, R:R, position size,
   confluence score out of 10, and the strongest argument against taking it.
-model: sonnet
+model: opus
 prompt: prompt.md
 avatar: ui/assets/bots/trade-planner.png   # your pixel-art sprite (shown on the Agent Canvas once it exists)
 enabled: true

@@ -1,7 +1,7 @@
 ---
 name: level-planner
 description: Turns the chart into an add plan — one cancel level, two or three stage triggers, the targets — or checks the plan Rassam brought.
-model: sonnet
+model: opus
 tools: [research.stock, research.pack, ta.structure, ta.zones, data.ohlcv]
 knowledge:
   sizing: ["Averaging Down"]

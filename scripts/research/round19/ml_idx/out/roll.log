@@ -1,0 +1,14 @@
+sharpe 1 None 23.2 1.18 46.1 | ex best yr  13:4 14:27 15:-15 16:49 17:9 18:15 19:-1 20:25 21:144 22:13 23:26 24:8 25:108 26:-9
+     13=smooth|5|trail|always 14=smooth|5|trail|always 15=smooth|5|trail|always 16=trend|20|trail|br40 17=trend|15|trail|br40 18=trend|15|trail|br40 19=smooth|5|month2.5|bearout 20=allsm|10|week2|br40 21=allsm|10|week2|br40 22=trend|20|trail|br40 23=trend|20|trail|br40 24=trend|20|trail|br40 25=tren
+growth 1 None 14.0 0.6 71.6 | ex best yr  13:4 14:27 15:-15 16:44 17:53 18:14 19:-1 20:-4 21:200 22:-44 23:2 24:11 25:228 26:-63
+     13=smooth|5|trail|always 14=smooth|5|trail|always 15=smooth|5|trail|always 16=smooth|5|trail|always 17=smooth|5|trail|always 18=smooth|5|trail|always 19=smooth|5|month2.5|bearout 20=smooth|5|month2.5|bearout 21=smooth|5|month2.5|bearout 22=smooth|5|trail|always 23=allsm|5|month2.5|bearout 24=sm
+calmar 1 None 21.9 1.1 56.7 | ex best yr  13:-12 14:-3 15:-17 16:74 17:8 18:3 19:31 20:0 21:121 22:44 23:4 24:23 25:133 26:-9
+     13=rank|5|month2.5|br40 14=smooth|5|month2.5|bearout 15=smooth|5|trail|always 16=trend|15|trail|br40 17=ranktrend|5|month2.5|br40 18=lin|10|week4|br40 19=exctrend|10|week4|br40 20=exctrend|10|week4|br40 21=exctrend|10|week4|br40 22=ranktrend|5|month2.5|br40 23=ranktrend|5|month2.5|br40 24=rankt
+sharpe 20 None 24.0 1.53 30.6 | ex best yr  13:6 14:9 15:-19 16:61 17:13 18:23 19:12 20:13 21:163 22:14 23:-1 24:15 25:137 26:-9
+growth 20 None 30.4 1.63 35.6 | ex best yr  13:8 14:6 15:-22 16:87 17:11 18:25 19:10 20:2 21:216 22:17 23:5 24:22 25:256 26:-10
+sharpe 1 5 22.9 1.22 46.1 | ex best yr  13:4 14:27 15:-15 16:49 17:8 18:14 19:21 20:13 21:136 22:16 23:-18 24:6 25:185 26:-8
+     13=smooth|5|trail|always 14=smooth|5|trail|always 15=smooth|5|trail|always 16=trend|20|trail|br40 17=ranktrend|5|month2.5|br40 18=trend|15|trail|br40 19=allsm|15|week4|bearout 20=allsm|15|week4|bearout 21=allsm|15|week4|bearout 22=trend|20|week2|bearout 23=trend|20|week2|bearout 24=trend|20|tra
+growth 1 5 16.7 0.73 51.2 | ex best yr  13:4 14:27 15:-15 16:44 17:-12 18:16 19:21 20:5 21:86 22:-39 23:-3 24:-5 25:228 26:19
+     13=smooth|5|trail|always 14=smooth|5|trail|always 15=smooth|5|trail|always 16=smooth|5|trail|always 17=ranktrend|5|trail|always 18=trend|5|week4|always 19=allsm|15|week4|bearout 20=smooth|5|month2.5|br40 21=smooth|5|month2.5|br40 22=smooth|5|trail|bearout 23=exctrend|5|trail|br40 24=exctrend|5|
+whole grid average 25.0 1.69 26.0 13:7 14:13 15:-16 16:64 17:19 18:21 19:16 20:9 21:138 22:26 23:4 24:18 25:120 26:-8
+same choice, plain strength score only 23.3 1.07 46.1 13:4 14:27 15:-15 16:44 17:16 18:25 19:-1 20:-4 21:202 22:-6 23:26 24:46 25:135 26:-32

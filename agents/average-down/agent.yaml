@@ -9,7 +9,7 @@ role: >
   For a long position in drawdown: cut, trim, hold, wait or add in stages. Does the maths first (break-even,
   the loss at the cancel level, the add judged as a trade of its own), then the plan's triggers, the index gate
   and the case against. An add is never a reason in itself; no add rule has a measured edge (D-139).
-model: sonnet
+model: opus
 prompt: prompt.md
 avatar: ui/assets/bots/average-down.png   # your pixel-art sprite (shown on the Agent Canvas once it exists)
 enabled: true

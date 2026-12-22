@@ -1,7 +1,7 @@
 ---
 name: impact-scorer
 description: Scores each item's expected direction, magnitude and horizon, and checks if it's already priced in.
-model: haiku
+model: sonnet
 tools: [data.ohlcv, data.quote]
 knowledge:
   context: ["Earnings Surprise and Drift", "VIX", "Yield Curve", "Dollar and Emerging Markets", "Real Yields and Gold", "Liquidity and Credit"]

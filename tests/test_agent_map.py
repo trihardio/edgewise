@@ -1,6 +1,7 @@
 from fastapi.testclient import TestClient
 
 from edgewise.api.app import app
+from edgewise.core import claude_cli
 from edgewise.core.registry import Registry
 
 
@@ -35,7 +36,6 @@ def test_every_workflow_step_ref_resolves_and_is_drawn():
 
 
 def test_borrowed_subagents_resolve_and_run_under_their_owners_name():
-    from edgewise.core import claude_cli
     from edgewise.core.registry import Registry
     reg = Registry.load()
     news, research = reg.bots["news"], reg.bots["research"]
@@ -43,7 +43,7 @@ def test_borrowed_subagents_resolve_and_run_under_their_owners_name():
     run = claude_cli.agents_json(reg, news)
     assert run["research-fundamentals"]["prompt"].endswith(research.subagents["fundamentals"].prompt)
     assert "research-fundamentals" not in claude_cli.agents_json(reg, news, borrowed=False)  # the export writes it once
-    assert claude_cli.agents_json(reg, research)["research-chief-analyst"]["model"] == "opus"
+    assert claude_cli.agents_json(reg, research)["research-chief-analyst"]["model"] == "claude-opus-5-6"
     assert "research.fundamentals → research-fundamentals" in claude_cli.system_prompt(reg, news)
     assert not [i for i in reg.validate() if i.level == "error"]
 
@@ -53,3 +53,12 @@ def test_unknown_borrowed_subagent_is_an_error():
     reg = Registry.load()
     reg.bots["news"].declared_subagents.append("research.nope")
     assert any("borrowed subagent 'research.nope'" in i.message for i in reg.validate())
+
+
+def test_every_bot_runs_on_a_pinned_model():
+    reg = Registry.load(claude_cli.ROOT)
+    for bot in reg.bots.values():
+        cmd, _, _ = claude_cli._command(reg, bot, "x", None, False)
+        models = {cmd[cmd.index("--model") + 1]} | {s["model"] for s in claude_cli.agents_json(reg, bot).values()}
+        assert models <= {"claude-opus-5-6", "claude-sonnet-5-6", "claude-haiku-5-5"}, bot.id
+    assert claude_cli.model_label("sonnet") == "Sonnet 5.6"

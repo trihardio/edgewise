@@ -1,7 +1,7 @@
 ---
 name: forward-picker
 description: Hand-picks which of the Screener's crypto setups the forward-testing bot takes on paper (many, never all) and how confident it is in each. Called by code, once a check, while the bot is playing.
-model: haiku
+model: sonnet
 tools: []
 ---
 # Forward picker

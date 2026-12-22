@@ -1,0 +1,11 @@
+events 140 {2022: 14, 2023: 1, 2024: 28, 2025: 40, 2026: 57}
+32 rules sr median 0.96 min 0.45 max 1.31
+[(2024, (2, 3, 'none')), (2025, (2, 5, 'none')), (2026, (2, 5, 'alt'))] n 125 R 0.81 day t 1.85 days 48
+walk-forward           cagr 24.8 sr 1.21 dd 21.1 2024:+17 2025:+19 2026:+34
+2x costs               cagr 14.1 sr 0.77 dd 28.9 2024:+14 2025:+16 2026:+10
+1 hour late            cagr 7.4 sr 0.50 dd 35.5 2024:+5 2025:+55 2026:-25
+6 hours late           cagr -9.2 sr -0.63 dd 37.5 2024:+2 2025:+15 2026:-35
+24 hours late          cagr 0.3 sr 0.10 dd 18.1 2024:+1 2025:+5 2026:-5
+without 2026           cagr 19.0 sr 1.20 dd 12.4 2024:+17 2025:+19
+R without best 5 days -0.02 R by type / year {2024: {'size': 28.0, 'mean': 0.91}, 2025: {'size': 40.0, 'mean': 0.28}, 2026: {'size': 57.0, 'mean': 1.12}}
+random time before the notice: cagr mean 1.7 max 11.6, sr mean 0.18 max 0.93

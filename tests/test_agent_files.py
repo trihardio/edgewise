@@ -36,7 +36,7 @@ def test_only_map_files(root, rel):
 def test_save_good_change_and_refuse_stale_or_breaking(root):
     rel = "agents/news/agent.yaml"
     f = agent_files.read(rel, root)
-    good = f["text"].replace("model: haiku", "model: sonnet", 1)
+    good = f["text"].replace("model: sonnet", "model: opus", 1)
     out = agent_files.save(rel, good, f["hash"], root, rebuild=False)
     assert out["hash"] == digest(good) and (root / rel).read_text() == good
 

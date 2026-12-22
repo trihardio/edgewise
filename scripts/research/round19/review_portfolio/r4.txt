@@ -1,0 +1,38 @@
+planned mean a year, %: lab / mine {'flow2': (16, 19), 'listing2': (13, 13), 'leaders': (17, 21), 'pyramid': (14, 18), 'state': (9, 7), 'nrank': (17, 18), 'nthree': (19, 27), 'engineA': (18, 17), 'cef': (9, 3)}
+== steady
+  lab settings                           yr 14.0 (3 to 27) | fall mid 12 bad 23 | half 0.0% | down after 3y 2%
+  lab, half wrong                        yr 7.2 (-4 to 19) | fall mid 14 bad 27 | half 0.0% | down after 3y 14%
+  + IDX and US days from 2011            yr 13.8 (1 to 28) | fall mid 13 bad 26 | half 0.0% | down after 3y 3%
+  + edge not known exactly               yr 13.7 (-0 to 30) | fall mid 13 bad 26 | half 0.0% | down after 3y 5%
+  + crypto crash day once in 10 years    yr 12.4 (-2 to 29) | fall mid 15 bad 30 | half 0.0% | down after 3y 8%
+  + once in 5 years                      yr 11.1 (-4 to 28) | fall mid 17 bad 33 | half 0.1% | down after 3y 11%
+  my luck cut, all of it, once in 10     yr 12.1 (-2 to 29) | fall mid 15 bad 30 | half 0.0% | down after 3y 9%
+  my cut, once in 5                      yr 10.8 (-4 to 27) | fall mid 17 bad 33 | half 0.1% | down after 3y 12%
+  lab half wrong, all, once in 10        yr 5.7 (-8 to 21) | fall mid 18 bad 35 | half 0.2% | down after 3y 25%
+== aggressive
+  lab settings                           yr 20.7 (5 to 41) | fall mid 14 bad 26 | half 0.0% | down after 3y 1%
+  lab, half wrong                        yr 9.8 (-4 to 28) | fall mid 17 bad 32 | half 0.1% | down after 3y 13%
+  + IDX and US days from 2011            yr 20.3 (4 to 42) | fall mid 15 bad 28 | half 0.0% | down after 3y 2%
+  + edge not known exactly               yr 20.2 (1 to 46) | fall mid 15 bad 29 | half 0.0% | down after 3y 4%
+  + crypto crash day once in 10 years    yr 16.8 (-5 to 43) | fall mid 18 bad 42 | half 1.2% | down after 3y 10%
+  + once in 5 years                      yr 13.4 (-9 to 41) | fall mid 25 bad 48 | half 3.6% | down after 3y 17%
+  my luck cut, all of it, once in 10     yr 17.7 (-4 to 45) | fall mid 18 bad 42 | half 1.2% | down after 3y 9%
+  my cut, once in 5                      yr 14.2 (-9 to 42) | fall mid 25 bad 48 | half 3.6% | down after 3y 16%
+  lab half wrong, all, once in 10        yr 6.5 (-13 to 30) | fall mid 23 bad 48 | half 3.6% | down after 3y 30%
+  same mix, crypto at 1x, all, once in 10 yr 12.5 (-2 to 29) | fall mid 15 bad 30 | half 0.0% | down after 3y 8%
+    ... my luck cut                      yr 12.6 (-2 to 30) | fall mid 15 bad 30 | half 0.0% | down after 3y 8%
+== moonshot
+  lab settings                           yr 28.0 (4 to 61) | fall mid 19 bad 35 | half 0.2% | down after 3y 2%
+  lab, half wrong                        yr 12.2 (-8 to 40) | fall mid 25 bad 44 | half 1.7% | down after 3y 18%
+  + IDX and US days from 2011            yr 27.7 (5 to 60) | fall mid 20 bad 36 | half 0.1% | down after 3y 2%
+  + edge not known exactly               yr 27.9 (0 to 67) | fall mid 20 bad 37 | half 0.3% | down after 3y 5%
+  + crypto crash day once in 10 years    yr 22.1 (-12 to 62) | fall mid 24 bad 60 | half 14.6% | down after 3y 14%
+  + once in 5 years                      yr 16.6 (-18 to 57) | fall mid 33 bad 66 | half 26.3% | down after 3y 23%
+  my luck cut, all of it, once in 10     yr 26.9 (-8 to 69) | fall mid 22 bad 58 | half 13.3% | down after 3y 11%
+  my cut, once in 5                      yr 21.3 (-15 to 64) | fall mid 31 bad 64 | half 24.5% | down after 3y 18%
+  lab half wrong, all, once in 10        yr 7.4 (-21 to 41) | fall mid 30 bad 65 | half 20.2% | down after 3y 34%
+  same mix, crypto at 1x, all, once in 10 yr 14.1 (-4 to 34) | fall mid 17 bad 36 | half 0.3% | down after 3y 10%
+    ... my luck cut                      yr 17.5 (-1 to 38) | fall mid 16 bad 34 | half 0.1% | down after 3y 6%
+== moonshot at a smaller crypto size, all on, once in 10
+  1.5x yr 17.0 (-5 to 42) | fall mid 19 bad 42 | half 1.4% | down after 3y 11%
+  2.0x yr 19.7 (-8 to 51) | fall mid 21 bad 51 | half 5.4% | down after 3y 12%

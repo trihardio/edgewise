@@ -1,7 +1,7 @@
 /* Desk, "How they work" (desk/Flows.tsx): one solid card per bot and per workflow, their steps as a numbered list. Tokens only. */
 .fl-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px var(--s3); font-size: var(--text-lg); font-weight: 600; margin-top: var(--s2); }
 .fl > .plain { padding: 0; margin-top: calc(var(--s2) * -1); }
-.fl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: var(--s4); }
+.fl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: var(--gap); }
 .fl-card { display: flex; flex-direction: column; gap: var(--s3); padding: var(--s4); min-width: 0; }
 .fl-card header { display: flex; align-items: center; gap: var(--s3); }
 .fl-card header > div { flex: 1; min-width: 0; }

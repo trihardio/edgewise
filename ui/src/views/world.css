@@ -9,10 +9,10 @@
   pointer-events: auto; background: var(--bg); border-radius: var(--radius-panel); box-shadow: var(--shadow-pop);
 }
 .world-list { overflow: hidden; }
-.world-page > .pagebar { margin-top: var(--s2); padding-inline: var(--s4); }
+.world-page > .pagebar { padding-inline: var(--s3) var(--s2); }
 .world-body { position: relative; min-height: 0; }
 
-.world-list { position: absolute; left: 0; top: var(--s2); bottom: var(--s2); width: 340px; display: flex; flex-direction: column; }
+.world-list { position: absolute; left: 0; top: 1px; bottom: 0; width: 340px; display: flex; flex-direction: column; }
 .world-list > .world-rows { flex: 1; }
 .world-list > [role='tablist'] { padding: var(--s2) var(--s2) 0; }
 .world-list > [role='tablist'] > [role='tab'] { flex: 1; }

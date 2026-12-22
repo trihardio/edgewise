@@ -80,16 +80,16 @@ def test_history_keeps_only_points_inside_its_window_and_builds_an_hourly_frame(
 
     def fake(url, params=None, timeout=30):
         calls.append(params)
-        s = params["startTs"]
+        s = params["start"]
         # the API also appends the present price to an old window: that stray point must not enter the series
-        return {"history": [{"t": s + 3600 * k, "p": 0.1 + 0.001 * k} for k in range(5)] + [{"t": s + 10 * cv.CHUNK, "p": 0.99}]}
+        return {"data": [{"timestamp": s + 3600 * k, "price": 0.1 + 0.001 * k} for k in range(5)] + [{"timestamp": s + 10 * cv.CHUNK, "price": 0.99}]}
 
     monkeypatch.setattr(cv, "get_json", fake)
     now = datetime.fromtimestamp(base + 3 * cv.CHUNK, UTC)
     df = cv.pm_history({"NVDA": "tok1", "AAPL": "tok2"}, datetime.fromtimestamp(base, UTC), now)
     assert list(df.columns) == ["NVDA", "AAPL"]
     assert df.max().max() < 0.5 and df.index.is_monotonic_increasing and df.index.is_unique
-    assert all(c["fidelity"] == 60 and c["endTs"] - c["startTs"] <= cv.CHUNK for c in calls)
+    assert all(c["bucket_seconds"] == 3600 and c["end"] - c["start"] <= cv.CHUNK for c in calls)
     n = len(calls)
     cv.pm_history({"NVDA": "tok1", "AAPL": "tok2"}, datetime.fromtimestamp(base, UTC), now)
     assert len(calls) <= n + 4  # finished windows come from the cache; only the open one is asked again

@@ -6,7 +6,7 @@
   --mk-trigger: var(--ind-1); --mk-agent: var(--data-2); --mk-sub: var(--text-1); --mk-bot: var(--brand); --mk-workflow: var(--glow);
   --mk-router: var(--data); --mk-merge: var(--mute); --mk-gate: var(--up); --mk-output: var(--mute); --mk-sub-node: var(--text-2);
 
-  display: grid; grid-template-columns: 232px minmax(0, 1fr); gap: var(--s4); min-height: 0; padding-bottom: var(--s4);
+  display: grid; grid-template-columns: 232px minmax(0, 1fr); gap: var(--gap); min-height: 0; padding: 1px;
 }
 
 /* left: canvas list */

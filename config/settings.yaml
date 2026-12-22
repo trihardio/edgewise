@@ -21,6 +21,10 @@ agents:
   backend: claude-subscription
   permission_mode: acceptEdits # what headless runs may do without asking (see Claude Code permission modes)
   default_model: sonnet        # sonnet | opus | haiku (per-agent override in agent.yaml / frontmatter)
+  models:                      # the exact version each name runs on; the CLI's own aliases can lag behind
+    opus: claude-opus-5-6
+    sonnet: claude-sonnet-5-6
+    haiku: claude-haiku-5-5
   max_parallel_subagents: 4
   log_runs: true               # every run (inputs, steps, outputs) logged to logs/runs/
   write_to_vault: true         # memory-keeper may create/update notes

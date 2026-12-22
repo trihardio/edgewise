@@ -1,0 +1,9 @@
+"""The Scorecard charged with each stock's own measured half-spread, and the opening-print question."""
+import sim as S
+from ridge2 import *
+z = np.load(D / "Q.npz"); Q = {h: z[str(h)] for h in H}; SP = pd.Series(etf("SPY")[a:], d)
+def go(**k): return book(Q, **k).mean(axis=1)
+S.SPREAD = True; s = go(); by = by_year(s); b = max(by, key=by.get); print("measured spread: 1x", stats(s), by, "| without", b, stats(s[s.index.year != b])); print("  measured x1.5", stats(go(mult=1.5)), "x2", stats(go(mult=2)), "enter at the close", stats(go(late=True))); s.rename("ret").rename_axis("date").to_csv(D / "scorecard_spread.csv")
+x = f[(Q[5] >= .9) & (f.x5 > 0)]; c1 = cost_side(x); S.SPREAD = False; c0 = cost_side(x); print("cost a side %, assumed", round(100 * c0.mean(), 2), "measured", round(100 * c1.mean(), 2), "| gross alpha 5d", round(100 * x.a5.mean(), 2), "median dv $m", round(x.dv20.median() / 1e6, 2), "median cap $m", round(x.mc.median() / 1e6), "Yahoo share", round(x.isopen.mean(), 2)); print("by turnover: gross alpha, cost both ways", {n: (int(m.sum()), round(100 * x.a5[m].mean(), 2), round(200 * c1[np.asarray(m)].mean(), 2)) for n, m in {"<0.5m": x.dv20 < 5e5, "0.5-2m": x.dv20.between(5e5, 2e6), "2-10m": x.dv20.between(2e6, 1e7), ">10m": x.dv20 > 1e7, "SEC-priced": x.dv20.isna()}.items()})
+L = pd.read_csv(D / "lock_roll.csv", index_col=0, parse_dates=True).ret; m = s.index >= "2014"; L = L.reindex(s.index[m]).fillna(0); w = s[m] + L; print("2014 on, one account: measured-spread scorecard", stats(s[m]), "+ lock-up", stats(w), by_year(w), "half each", stats((s[m] + L) / 2), "| SPY", stats(SP[m]))
+rng = np.random.default_rng(7); S.SPREAD = True; print("random insider buys, measured spread", [stats(book({h: np.where(np.isfinite(Q[h]), rng.random(len(f)), np.nan) for h in H}).mean(axis=1))["cagr"] for _ in range(4)])

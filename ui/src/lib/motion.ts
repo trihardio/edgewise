@@ -1,9 +1,9 @@
-// The sliding selection ink. When a tab (or a top-bar section) takes the selection from a sibling, its underline
+// The sliding selection ink. When a tab (or a screen on the function strip) takes the selection from a sibling, its underline
 // (the ::after drawn in styles/base.css and app.css) starts where the old one was and slides across, so the eye
 // follows one mark instead of watching one fade out and another fade in. A FLIP on the pseudo-element: the CSS
 // end state is untouched, so a tab bar that draws its selection another way (no ::after) is left alone.
 
-const GROUP = '[role="tablist"], .site-nav'
+const GROUP = '[role="tablist"], .fn-strip'
 const ON: Record<string, string> = { 'aria-selected': 'true', 'aria-current': 'page' }
 const SLIDE = { duration: 240, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' } // --dur-pane and --ease in tokens.css
 

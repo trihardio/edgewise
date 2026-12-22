@@ -1,0 +1,17 @@
+[slot after 152s]
+./scripts/research/round19/events/ix_plan_luck.py:9: RuntimeWarning: divide by zero encountered in log
+  d = np.abs(np.log(L[a] / L[a, j])) / 1.5 + np.abs(np.log(V[a] / V[a, j])) / .5 + np.abs(MA[a] - MA[a, j]) / .15 + np.abs(P20[a] - P20[a, j]) / .2; d[j] = 99; d[~np.isfinite(d) | (L[a] < 1e9) | ~(MA[a] > .05)] = 99; out.append(np.argsort(d)[:n])
+./scripts/research/round19/events/ix_plan_luck.py:9: RuntimeWarning: divide by zero encountered in log
+  d = np.abs(np.log(L[a] / L[a, j])) / 1.5 + np.abs(np.log(V[a] / V[a, j])) / .5 + np.abs(MA[a] - MA[a, j]) / .15 + np.abs(P20[a] - P20[a, j]) / .2; d[j] = 99; d[~np.isfinite(d) | (L[a] < 1e9) | ~(MA[a] > .05)] = 99; out.append(np.argsort(d)[:n])
+./scripts/research/round19/events/ix_plan_luck.py:9: RuntimeWarning: divide by zero encountered in log
+  d = np.abs(np.log(L[a] / L[a, j])) / 1.5 + np.abs(np.log(V[a] / V[a, j])) / .5 + np.abs(MA[a] - MA[a, j]) / .15 + np.abs(P20[a] - P20[a, j]) / .2; d[j] = 99; d[~np.isfinite(d) | (L[a] < 1e9) | ~(MA[a] > .05)] = 99; out.append(np.argsort(d)[:n])
+./scripts/research/round19/events/ix_plan_luck.py:9: RuntimeWarning: divide by zero encountered in log
+  d = np.abs(np.log(L[a] / L[a, j])) / 1.5 + np.abs(np.log(V[a] / V[a, j])) / .5 + np.abs(MA[a] - MA[a, j]) / .15 + np.abs(P20[a] - P20[a, j]) / .2; d[j] = 99; d[~np.isfinite(d) | (L[a] < 1e9) | ~(MA[a] > .05)] = 99; out.append(np.argsort(d)[:n])
+(0.05, False, 60, 0.25, 20) real 34.8 2.18 {2023: 13.8, 2024: 9.0, 2025: 131.9, 2026: -5.2} | twins median 1.45 95th 10.4 max 17.3 sharpe med 0.185 95th 0.95 {2024: np.float64(-4.1), 2025: np.float64(27.4), 2026: np.float64(-11.4)} beaten by 0 of 150
+   2x cost 31.8 2.03
+(0.05, True, 60, 0.25, 20) real 36.4 2.48 {2023: 15.7, 2024: 5.8, 2025: 122.8, 2026: 4.1} | twins median 6.199999999999999 95th 16.4 max 20.8 sharpe med 0.7 95th 1.35 {2024: np.float64(-4.0), 2025: np.float64(24.2), 2026: np.float64(1.0)} beaten by 0 of 150
+   2x cost 34.2 2.35
+(0.05, False, 90, 0.25, 10) real 31.6 1.36 {2023: 16.3, 2024: 20.6, 2025: 149.3, 2026: -28.1} | twins median -3.2 95th 14.0 max 34.6 sharpe med -0.095 95th 0.77 {2024: np.float64(-6.1), 2025: np.float64(38.2), 2026: np.float64(-26.0)} beaten by 1 of 150
+   2x cost 28.2 1.24
+(0.05, False, 60, None, 20) real 30.4 1.66 {2023: 13.1, 2024: 5.5, 2025: 141.3, 2026: -15.3} | twins median 1.7999999999999998 95th 14.5 max 21.7 sharpe med 0.195 95th 0.87 {2024: np.float64(-4.7), 2025: np.float64(37.1), 2026: np.float64(-16.6)} beaten by 0 of 150
+   2x cost 27.5 1.53

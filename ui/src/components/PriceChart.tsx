@@ -95,7 +95,7 @@ const alpha = (hex: string, a: number) => {
 }
 
 function addMain(c: IChartApi, type: ChartType): ISeriesApi<SeriesType> {
-  const up = cssVar('--chart-up'), dn = cssVar('--chart-down'), accent = cssVar('--accent')
+  const up = cssVar('--chart-up'), dn = cssVar('--chart-down'), accent = cssVar('--text-1')
   switch (type) {
     case 'candles':
       return c.addSeries(CandlestickSeries, { upColor: up, downColor: dn, borderUpColor: up, borderDownColor: dn, wickUpColor: up, wickDownColor: dn, priceLineStyle: LineStyle.Dotted })
@@ -532,7 +532,7 @@ function PriceChartImpl({ meta, symbol, tf }: { meta: Meta; symbol: string; tf: 
     if (!L || !cmp.length) return
     const added: ISeriesApi<'Line'>[] = []
     let live = true
-    const colors = ['--ind-1', '--ind-2', '--ind-3', '--ind-4', '--accent']
+    const colors = ['--ind-1', '--ind-2', '--ind-3', '--ind-4', '--text-1']
     L.chart.priceScale('right').applyOptions({ mode: PriceScaleMode.Percentage })
     cmp.forEach((sym, k) => {
       const sr = L.chart.addSeries(LineSeries, { color: cssVar(colors[k % colors.length]), lineWidth: 2, priceLineVisible: false, lastValueVisible: true, title: tickerOf(sym) })

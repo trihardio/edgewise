@@ -74,7 +74,7 @@ export function Flows({ bots, onPick }: { bots: Bot[]; onPick: (id: string) => v
           <article key={b.id} className="panel fl-card">
             <header>
               <Face id={b.id} />
-              <div><h3 className="fl-name">{b.name}</h3><p className="fl-model mute">Runs on Claude {b.model.charAt(0).toUpperCase() + b.model.slice(1)}</p></div>
+              <div><h3 className="fl-name">{b.name}</h3><p className="fl-model mute">Runs on Claude {b.model}</p></div>
             </header>
             <p className="fl-role mute">{asksFor(b.id).what ?? b.role}</p>
             {b.steps.length > 0

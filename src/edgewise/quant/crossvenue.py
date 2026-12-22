@@ -31,7 +31,6 @@ from edgewise.data.market import DataError
 from edgewise.quant.data import closes, get_json
 
 GAMMA = "https://gamma-api.polymarket.com"
-CLOB = "https://clob.polymarket.com"
 SIX = ("NVDA", "MSFT", "AAPL", "GOOGL", "AMZN", "TSLA")
 NAMES = {"NVDA": "NVIDIA", "MSFT": "Microsoft", "AAPL": "Apple", "GOOGL": "Alphabet", "AMZN": "Amazon", "TSLA": "Tesla"}
 _ALIASES = {"nvidia": "NVDA", "microsoft": "MSFT", "apple": "AAPL", "alphabet": "GOOGL", "google": "GOOGL",
@@ -144,6 +143,7 @@ def resolution_time(end: datetime) -> pd.Timestamp:
     return pd.Timestamp(close.replace(tzinfo=None))
 
 
+PM_PRICES = "https://data-api.polymarket.com/v2/prices-history"  # each price is the one at its own timestamp (checked 2026-12-22)
 _hist: dict[tuple[str, int], tuple[float, list[tuple[int, float]]]] = {}
 _hist_lock = threading.Lock()
 
@@ -158,14 +158,14 @@ def _chunk(token: str, k: int, now_ts: int) -> list[tuple[int, float]]:
             return hit[1]
     for attempt in (0, 1):
         try:
-            got = get_json(f"{CLOB}/prices-history", {"market": token, "startTs": start, "endTs": end, "fidelity": 60}, 30)
+            got = get_json(PM_PRICES, {"token_id": token, "start": start, "end": end, "bucket_seconds": 3600}, 30)
             break
         except Exception as e:  # one retry, then say so
             if attempt:
                 raise DataError(f"Polymarket prices-history did not answer ({e}).") from e
             time.sleep(1.0)
-    # the API also appends the present price to an old window; only points inside the window are kept
-    pts = [(int(h["t"]), float(h["p"])) for h in got.get("history", []) if start <= int(h["t"]) <= end]
+    # only points inside the window are kept: the API may add one from outside it
+    pts = [(int(h["timestamp"]), float(h["price"])) for h in got.get("data", []) if start <= int(h["timestamp"]) <= end]
     with _hist_lock:
         _hist[(token, k)] = (time.monotonic() + (HIST_DONE_TTL if done else HIST_LIVE_TTL), pts)
     return pts

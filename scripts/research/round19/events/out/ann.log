@@ -1,0 +1,6 @@
+./scripts/research/round19/events/ix_ann_map.py:20: UserWarning: This pattern is interpreted as a regular expression, and has match groups. To actually get the groups, use str.extract.
+  for k, p in KW.items(): go("#" + k, x[x["T"].str.contains(p)])
+./scripts/research/round19/events/ix_ann_map.py:20: UserWarning: This pattern is interpreted as a regular expression, and has match groups. To actually get the groups, use str.extract.
+  for k, p in KW.items(): go("#" + k, x[x["T"].str.contains(p)])
+./scripts/research/round19/events/ix_ann_map.py:20: UserWarning: This pattern is interpreted as a regular expression, and has match groups. To actually get the groups, use str.extract.
+  for k, p in KW.items(): go("#" + k, x[x["T"].str.contains(p)])

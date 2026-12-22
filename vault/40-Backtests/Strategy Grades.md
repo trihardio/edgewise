@@ -1,7 +1,7 @@
 ---
 type: system
 generated: true
-generated_at: 2026-12-22 03:44 UTC
+generated_at: 2026-12-22 08:32 UTC
 tags: [system, backtest]
 ---
 # Strategy Grades
@@ -48,53 +48,55 @@ trades to say).
 
 ## Ranking
 
-| Strategy | Grade | Score | Robust | Market | Results |
-|---|---|---|---|---|---|
-| IDX 52-Week High Hold v10 | A | 82.4 | yes | idx | 1 |
-| Crypto Listing Decay Short | A | 80.3 | yes | crypto | 1 |
-| NASDAQ Oversold Reversal (Fri/Mon) | B | 81.3 | yes | us | 1 |
-| IDX 52-Week High Hold v8 | B | 67.3 | yes | idx | 1 |
-| NASDAQ Gap Drift | C | 94.6 | no | us | 1 |
-| Crypto Squeeze Breakout | C | 86.9 | no | crypto | 1 |
-| Crypto Trend Donchian | C | 84.4 | no | crypto | 4 |
-| Crypto Trend Donchian v3 | C | 81.6 | no | crypto | 1 |
-| IDX Calm Uptrend v5 | C | 81.2 | no | idx | 1 |
-| NASDAQ Harmonic PRZ Swing | C | 80.7 | no | us | 1 |
-| IDX Elliott Wave 3 Swing v11 | C | 79.5 | no | idx | 1 |
-| IDX 52-Week High Hold Alt v4 | C | 76.7 | no | idx | 1 |
-| Crypto Crash Rebound v2 | C | 74 | no | crypto | 3 |
-| IDX 52-Week High Hold Alt v3 | C | 70.8 | no | idx | 1 |
-| IDX Calm Uptrend v4 | C | 68.2 | no | idx | 1 |
-| IDX Calm Uptrend v3 | C | 60.8 | no | idx | 1 |
-| IDX 52-Week High Hold v9 | C | 57.9 | no | idx | 1 |
-| IDX Elliott Wave 3 Swing v10 | C | 57.6 | no | idx | 1 |
-| IDX Harmonic PRZ Swing v2 | C | 55.2 | no | idx | 1 |
-| IDX Turtle Breakout After Sweep v2 | C | 46.4 | no | idx | 1 |
-| IDX Turtle Breakout After Sweep | C | 44.1 | no | idx | 1 |
-| Crypto Crash Rebound v3 (round 6 F1) | D | 51 | no | crypto | 1 |
-| IDX Intraday Opening Range Break v3 | D | 46.1 | no | idx | 1 |
-| IDX Near-High Squeeze Release Momentum | D | 44.3 | no | idx | 1 |
-| IDX Intraday Prior-Day Low Sweep v3 | D | 38 | no | idx | 2 |
-| IDX Daily Gap-Down Reversal | D | 35.5 | no | idx | 1 |
-| IDX Intraday Gap-Down Reversal v3 | D | 35.3 | no | idx | 1 |
-| IDX Intraday Gap-Down Reversal v4 | D | 27.5 | no | idx | 1 |
-| ICT Sweep CISD POI v2 | F | 43 | no | crypto | 5 |
-| Crypto Crash Rebound v3 (round 6 F2) | F | 34.9 | no | crypto | 1 |
-| Crypto Listing Decay Short (round 7 finalist file, 70/30 split) | F | 32.9 | no | crypto | 1 |
-| IDX Intraday RSI-2 Snapback v3 | F | 29.2 | no | idx | 1 |
-| IDX Intraday Squeeze Release v3 | F | 29 | no | idx | 1 |
-| IDX Daily Prior-Day High Break | F | 26.8 | no | idx | 1 |
-| IDX Intraday Prior-Day High Break v3 | F | 26.8 | no | idx | 1 |
-| IDX Intraday VWAP Reclaim v3 | F | 25.3 | no | idx | 1 |
-| IDX Intraday ABCD Reversal v3 | F | 23 | no | idx | 1 |
-| IDX Foreign Accumulation | F | 22.8 | no | idx | 2 |
-| ICT Sweep CISD POI v5 selective managed | F | 20.9 | no | crypto | 3 |
-| ICT Sweep + FVG (example) | F | 19.2 | no | crypto | 1 |
-| ICT Sweep CISD POI | F | 18.6 | no | n/a | 3 |
-| Crypto Trend Donchian v7 | F | 18.2 | no | crypto | 1 |
-| EMA Pullback (example) | F | 17.2 | no | crypto | 1 |
-| ICT Sweep CISD POI v3 tight stop | F | 14.2 | no | crypto | 3 |
-| ICT Sweep CISD POI v4 tight stop managed | F | 10.3 | no | crypto | 3 |
+Target: 1R average net profit a trade, out of sample, in every year with at least 10 trades (Rassam, D-217). It is a target, not a gate: it changes no grade.
+
+| Strategy | Grade | Score | R a trade | 1R target | Robust | Market | Results |
+|---|---|---|---|---|---|---|---|
+| IDX 52-Week High Hold v10 | A | 82.4 | 0.51 | no, 1 of 6 years | yes | idx | 1 |
+| Crypto Listing Decay Short | A | 80.3 | 0.23 | no, 0 of 3 years | yes | crypto | 1 |
+| NASDAQ Oversold Reversal (Fri/Mon) | B | 81.3 | 0.17 | no, 0 of 3 years | yes | us | 1 |
+| IDX 52-Week High Hold v8 | B | 67.3 | 0.37 | no, 1 of 6 years | yes | idx | 1 |
+| NASDAQ Gap Drift | C | 94.6 | 0.54 | no, 0 of 3 years | no | us | 1 |
+| Crypto Squeeze Breakout | C | 86.9 | 1.20 | no, 1 of 3 years | no | crypto | 1 |
+| Crypto Trend Donchian | C | 84.4 | 0.66 | no, 1 of 3 years | no | crypto | 4 |
+| Crypto Trend Donchian v3 | C | 81.6 | 1.24 | no, 1 of 3 years | no | crypto | 1 |
+| IDX Calm Uptrend v5 | C | 81.2 | 0.64 | no, 1 of 6 years | no | idx | 1 |
+| NASDAQ Harmonic PRZ Swing | C | 80.7 | 0.35 | no, 0 of 3 years | no | us | 1 |
+| IDX Elliott Wave 3 Swing v11 | C | 79.5 | 0.63 | no, 1 of 6 years | no | idx | 1 |
+| IDX 52-Week High Hold Alt v4 | C | 76.7 | 0.51 | no, 1 of 5 years | no | idx | 1 |
+| Crypto Crash Rebound v2 | C | 74 | 0.27 | no, 0 of 2 years | no | crypto | 3 |
+| IDX 52-Week High Hold Alt v3 | C | 70.8 | 0.54 | no, 1 of 6 years | no | idx | 1 |
+| IDX Calm Uptrend v4 | C | 68.2 | 0.37 | no, 0 of 6 years | no | idx | 1 |
+| IDX Calm Uptrend v3 | C | 60.8 | 0.33 | no, 0 of 6 years | no | idx | 1 |
+| IDX 52-Week High Hold v9 | C | 57.9 | 0.41 | no, 0 of 6 years | no | idx | 1 |
+| IDX Elliott Wave 3 Swing v10 | C | 57.6 | 0.40 | no, 1 of 6 years | no | idx | 1 |
+| IDX Harmonic PRZ Swing v2 | C | 55.2 | 0.24 | no, 0 of 1 years | no | idx | 1 |
+| IDX Turtle Breakout After Sweep v2 | C | 46.4 | 0.27 | no, 0 of 6 years | no | idx | 1 |
+| IDX Turtle Breakout After Sweep | C | 44.1 | 0.24 | no, 0 of 5 years | no | idx | 1 |
+| Crypto Crash Rebound v3 (round 6 F1) | D | 51 | 0.07 | no, 0 of 2 years | no | crypto | 1 |
+| IDX Intraday Opening Range Break v3 | D | 46.1 | 0.17 | no, 0 of 1 years | no | idx | 1 |
+| IDX Near-High Squeeze Release Momentum | D | 44.3 | 0.20 | no, 0 of 5 years | no | idx | 1 |
+| IDX Intraday Prior-Day Low Sweep v3 | D | 38 | 0.08 | no, 0 of 1 years | no | idx | 2 |
+| IDX Daily Gap-Down Reversal | D | 35.5 | 0.21 | no, 0 of 5 years | no | idx | 1 |
+| IDX Intraday Gap-Down Reversal v3 | D | 35.3 | 0.06 | no, 0 of 1 years | no | idx | 1 |
+| IDX Intraday Gap-Down Reversal v4 | D | 27.5 | 0.01 | no, 0 of 1 years | no | idx | 1 |
+| ICT Sweep CISD POI v2 | F | 43 | 0.07 | no, years not saved | no | crypto | 5 |
+| Crypto Crash Rebound v3 (round 6 F2) | F | 34.9 | 0.03 | no, 0 of 2 years | no | crypto | 1 |
+| Crypto Listing Decay Short (round 7 finalist file, 70/30 split) | F | 32.9 | -0.05 | no, years not saved | no | crypto | 1 |
+| IDX Intraday RSI-2 Snapback v3 | F | 29.2 | -0.01 | no, 0 of 1 years | no | idx | 1 |
+| IDX Intraday Squeeze Release v3 | F | 29 | -0.18 | no, 0 of 1 years | no | idx | 1 |
+| IDX Daily Prior-Day High Break | F | 26.8 | 0.08 | no, 0 of 6 years | no | idx | 1 |
+| IDX Intraday Prior-Day High Break v3 | F | 26.8 | -0.01 | no, 0 of 1 years | no | idx | 1 |
+| IDX Intraday VWAP Reclaim v3 | F | 25.3 | -0.01 | no, 0 of 1 years | no | idx | 1 |
+| IDX Intraday ABCD Reversal v3 | F | 23 | -0.01 | no, years not saved | no | idx | 1 |
+| IDX Foreign Accumulation | F | 22.8 | -0.78 | no, years not saved | no | idx | 2 |
+| ICT Sweep CISD POI v5 selective managed | F | 20.9 | -0.37 | no, years not saved | no | crypto | 3 |
+| ICT Sweep + FVG (example) | F | 19.2 | -0.43 | no, years not saved | no | crypto | 1 |
+| ICT Sweep CISD POI | F | 18.6 | -0.21 | no, years not saved | no | n/a | 3 |
+| Crypto Trend Donchian v7 | F | 18.2 | -0.06 | no, 1 of 3 years | no | crypto | 1 |
+| EMA Pullback (example) | F | 17.2 | -0.25 | no, years not saved | no | crypto | 1 |
+| ICT Sweep CISD POI v3 tight stop | F | 14.2 | -0.44 | no, years not saved | no | crypto | 3 |
+| ICT Sweep CISD POI v4 tight stop managed | F | 10.3 | -0.34 | no, years not saved | no | crypto | 3 |
 
 ## IDX 52-Week High Hold v10
 

@@ -1,8 +1,8 @@
-# `edgewise` package (Phase 0: empty modules)
+# `edgewise` package
 
-| Module | Responsibility | Tools it will implement (`config/tools.yaml`) |
+| Module | Responsibility | Tools it implements (`config/tools.yaml`) |
 |---|---|---|
-| `core/` | Load + validate agents/workflows/tools (`registry.py`), run them (`runtime.py`), log runs | n/a |
+| `core/` | Load + validate agents/workflows/tools (`registry.py`), run them (`claude_cli.py`), log runs | n/a |
 | `data/` | One interface over all providers; symbol routing by prefix; parquet cache | `data.*`, `news.*`, `filings.*`, `onchain.*` |
 | `ta/` | Pure, tested detectors: indicators, swings/structure, FVG/OB/liquidity, sessions, volume profile, orderflow | `ta.*` |
 | `strategies/` | `backtesting.py` Strategy subclasses by family; each links to its vault spec | n/a |

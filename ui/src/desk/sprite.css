@@ -4,7 +4,7 @@
 .sprite canvas, .sprite img { position: absolute; left: 0; top: 0; display: block; image-rendering: pixelated; }
 .sprite[data-idle] canvas:first-child { animation: sc-breathe-rest 2.6s steps(1, end) infinite; animation-delay: var(--phase, 0s); }
 .sprite-b { opacity: 0; animation: sc-breathe 2.6s steps(1, end) infinite; animation-delay: var(--phase, 0s); }
-.face { position: relative; flex: none; display: block; width: 44px; height: 44px; border-radius: 12px; background: var(--brand-wash); overflow: hidden; }
+.face { position: relative; flex: none; display: block; width: 44px; height: 44px; border-radius: var(--radius); background: var(--brand-wash); overflow: hidden; }
 .face .sprite { position: absolute; left: -10px; top: 0; } /* the head sits at the middle of the 64px sprite */
 @keyframes sc-breathe-rest { 0% { opacity: 1; } 50%, 100% { opacity: 0; } }
 @keyframes sc-breathe { 0% { opacity: 0; } 50%, 100% { opacity: 1; } }

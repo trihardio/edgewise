@@ -60,7 +60,7 @@ An update is a new zip. The next launch sets up again and keeps your data.
 ## The full workspace (for development)
 1. Double-click **`Edgewise.code-workspace`** (it opens VS Code) and accept the recommended extensions.
 2. In Claude Code (VS Code), say **`run all`**, or in the terminal run `make run-all`.
-   It installs everything, runs the test suite (2,071 tests on 2026-12-16), does a demo backtest and a real-data
+   It installs everything, runs the test suite (about 2,300 tests), does a demo backtest and a real-data
    backtest, and links the private GitHub repo.
 3. Read **`TODO.md`** (your list) and `vault/00-System/Dev Mode.md` (how ideas, Claude and the app connect).
 
@@ -112,10 +112,13 @@ only (D-211).
 - Strategies that have not passed their gates but earned a trial run as **paper-route tests** (D-188): every signal at
   0.25% risk, stopped at −5R or after 30 trades below 0R. Promotion is flagged, never automatic.
 - The Crypto Flow Book, which passed its unseen years, runs from `flow_book.py` with its own account (D-208).
+- Trend on major coins, unpassed, runs from `trend_book.py` with its own account (D-217).
+- The 25 strategies that survived research round 19 each have their own account, listed in `round19.py` (D-220). They share
+  `stock_book.py` (stocks), `flow_book.py` (coins) and `idx_panel.py` (IDX prices).
 - Two paper-route tests run as their own modules: the V36 BTC/ETH option condor (`options.py`, D-190) and LIT NQ
   (`lit_nq.py`, D-198). LIT NQ is judged each evening from LSE Data 1m bars.
-- Results: the bots' trades are in the forward-test brief. V36, LIT NQ and the Flow Book are shown only by
-  `GET /api/forward-bot` (`options`, `lit_nq` and `flow_book`).
+- Results: the bots' trades are in the forward-test brief. `GET /api/forward-bot` gives the rest: `books` (round 19), `options`, `lit_nq`,
+  `flow_book` and `trend_book`.
 
 ## Safety
 Live execution is disabled by design. Exchange and broker keys should be **read-only**. Outputs are

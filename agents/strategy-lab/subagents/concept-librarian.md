@@ -12,7 +12,7 @@ knowledge:
 **Job:** Make sure every concept the idea uses has a precise, codifiable definition in the vault.
 
 ## Procedure
-1. Parse the idea into concepts (e.g. kill zone, liquidity sweep, MSS, FVG, CVD divergence). At most 5, the ones the entry needs.
+1. Parse the idea into concepts (e.g. kill zone, liquidity sweep, MSS, FVG, CVD divergence). The ones the entry needs.
 2. For each, read `10-Strategies/Concepts/<Concept>.md` or its row in the MOC (`ICT`, `SMC`, `Orderflow`, `Other Frameworks`, `Quant`).
 3. Prefer concepts already coded in the DSL (MOC rows marked **Coded**; functions in `docs/strategy-dsl.md`): name the function next to each.
 4. If a needed concept has no note or is a stub, draft it with `_templates/Concept.md`: definition, **objective detection rule**, parameters, variants, pitfalls (repainting, lookahead), and data required. Set `status: draft`. Skip concepts the design does not need.

@@ -1,7 +1,7 @@
 ---
 name: position-sizer
 description: Sizes the position from risk %, stop distance, lot/tick rules, bucket caps and correlation.
-model: haiku
+model: opus
 tools: [risk.size, risk.check, quant.range, quant.risk_profile, pf.positions, pf.metrics, quant.garch]
 knowledge:
   sizing: ["Volatility Estimators", "CAPM and Beta", "Linear Algebra for Trading", "Itô's Lemma", "Stochastic Calculus for Trading", "Kelly Criterion", "Volatility Targeting and Managed Portfolios", "Fat Tails and Jarque-Bera", "Value at Risk and Expected Shortfall", "GARCH", "Pearson Correlation"]

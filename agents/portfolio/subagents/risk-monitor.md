@@ -1,7 +1,7 @@
 ---
 name: risk-monitor
 description: Exposure, correlation clusters, open risk, drawdown and event risk vs config/risk.yaml limits.
-model: haiku
+model: opus
 tools: [pf.metrics, risk.check, data.ohlcv, news.calendar, quant.capm, quant.macro, quant.vol_outlook, quant.risk_profile, quant.option_implied, quant.garch, quant.pca, quant.correlation]
 knowledge:
   sizing: ["Volatility Estimators", "Linear Algebra for Trading", "Volatility Targeting and Managed Portfolios", "Fat Tails and Jarque-Bera", "GARCH"]

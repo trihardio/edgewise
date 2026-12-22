@@ -1,6 +1,6 @@
 # ─────────────────────────────────────────────────────────────
 # PUMP REVIEW: low-cost check of likely pump-and-dumps on IDX. Code flags the
-# candidates for free (`python -m edgewise pumps`); this bot (Haiku + one Haiku helper)
+# candidates for free (`python -m edgewise pumps`); this bot (Sonnet + one Haiku helper)
 # reads the news and exchange notices for the top ones and writes a verdict per
 # stock to data/cache/pump_review.json. Stock batches with filter "clean" leave
 # out the stocks it calls manipulated (src/edgewise/backtest/pumps.py).
@@ -16,7 +16,7 @@ role: >
   special monitoring board) and labels each manipulated, genuine or unclear, so backtests can skip pump-and-dumps.
   For crypto, judges the fastest USDT-perp movers (organic news or coordinated pump, funding and OI extremes) and
   gives a long, short or stand-aside paper call with entry, stop, invalidation and the case against.
-model: haiku
+model: opus
 prompt: prompt.md
 enabled: true
 

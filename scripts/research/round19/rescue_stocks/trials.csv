@@ -1,0 +1,21 @@
+group,versions,what,best or typical result,verdict
+idx_1 event map,56,14 IDX rules x 4 exits (one trade per signal),slow exits lift every trend rule; 10-day exits lose,hint
+idx_3 first pooled grid,840,7 signal pools x 4 exits x 5/10/20 slots x 5 rankings x 2 gates,every pool beats random entries in 3 eras,built on
+idx_5 single tests,17,families alone / floors / slot order / costs,pool 31.8% against 4-24% for one family (in-sample setting),hint
+idx_6 rankers,28,ridge and rank mixes / 7-15 slots / ATR size,ridge no better than residual momentum,plain ranking kept
+idx_final chain,432,144 versions on 3 pools (weak / all / 52w only),weak 23.6% Sharpe 1.41; all 26.0%; 52w only 18.9%,MOONSHOT
+idx_rob,1728,leave one family out / halves / textbook rules / Rp 5 bn floor,13.8% to 22.6%,holds
+idx_state chain,144,no signal at all: trend state + ranking,21.3% Sharpe 1.40,WIN
+idx_state_rob,6,floor / halves / Rp 10 bn account / without 10 best stocks / one day late,12.6% to 21.7%,holds
+idx_idle,7,idle rupiah in QQQ / SPY / gold,31.1% Sharpe 1.32 with QQQ,extra market risk not an edge
+us_1 signals,11,gap and oversold variants on point-in-time S&P 1500,about 0% over the universe,dead
+us_2 features,50,25 facts x top and bottom 5%,no stable sign,dead
+us_3 panic baskets,25,5 baskets x 5 selling-breadth buckets,mostly market bounce and beta,dead
+us_ml,9,boosted trees refit yearly; 3 lists x 10/20/50 names,alpha -4% a year against SPY and QQQ,dead
+us_yaml,20,the 2 YAMLs and 3 variants x 4 lists,gap drift +2.56% a trade over SPY on today's list / +0.82% on the real list / -0.04% S&P 500,dead
+us_dip,72,oversold share as an index trade,4-5% a year in 6-10% of days; Sharpe 0.3,dead
+us_map,36,shock size x volume cells,only +15% days in small caps fade,led to us_fade
+us_fade,40,gap drift turned short and hedged,best 1.7% a year after costs,dead
+us_harm,3,NASDAQ Harmonic PRZ x 3 holds on the real lists,-0.65% to +0.25% hedged,dead
+us_pead,15,58661 real earnings dates (SEC 8-K 2.02),no drift either way,dead
+controls (not counted),,random entries: any stock / same trend state / same trend state and breadth,11.3% / 14.8% / 16.5% a year,benchmark

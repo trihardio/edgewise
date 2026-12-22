@@ -30,12 +30,6 @@ export const FibIcon = () => (
     <circle cx="21.5" cy="16.5" r="2" /><circle cx="6.5" cy="22" r="2" />
   </Svg28>
 )
-export const PatternsIcon = () => (
-  <Svg28>
-    <path d="M3.5 7.5q1.5 10 5 10.5M10.5 18Q14 17.5 14 9.5q0 8 3.5 8.5M19.5 18q3.5-.5 5-10.5" />
-    <circle cx="8.5" cy="20" r="2" /><circle cx="19.5" cy="20" r="2" />
-  </Svg28>
-)
 // a position: target and stop lines with their handles on the left, the side's letter between them
 const Letter = ({ x, y, size = 8, children }: { x: number; y: number; size?: number; children: string }) => (
   <text x={x} y={y} fontSize={size} fontWeight="600" textAnchor="middle" stroke="none" fill="currentColor">{children}</text>
@@ -54,19 +48,7 @@ export const ShortIcon = () => (
     <Letter x={16} y={17}>S</Letter>
   </Svg28>
 )
-export const ShapesIcon = () => (
-  <Svg28>
-    <path d="M8.5 6.5h11M8.5 21.5h11M6.5 8.5v11M21.5 8.5v11" />
-    <circle cx="6.5" cy="6.5" r="2" /><circle cx="21.5" cy="6.5" r="2" /><circle cx="6.5" cy="21.5" r="2" /><circle cx="21.5" cy="21.5" r="2" />
-  </Svg28>
-)
 export const TextIcon = () => <Svg28><path d="M7.5 9.5v-3h13v3M14 6.5v16M11.5 22.5h5" /></Svg28>
-export const EmojiIcon = () => (
-  <Svg28>
-    <circle cx="14" cy="14" r="9.5" /><path d="M10 16.5q4 3.5 8 0" />
-    <circle cx="10.75" cy="11.75" r=".75" fill="currentColor" /><circle cx="17.25" cy="11.75" r=".75" fill="currentColor" />
-  </Svg28>
-)
 export const SparkIcon = () => (
   <Svg28>
     <path d="M5.5 5v18M22.5 5v18" />

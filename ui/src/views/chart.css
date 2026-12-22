@@ -20,7 +20,7 @@
 .cv-sym { gap: var(--s2); padding: 0 10px; }
 .cv-sym b { font-weight: 600; }
 .cv-tf { min-width: 34px; justify-content: center; padding: 0 6px; }
-.cv-count { min-width: 16px; height: 16px; padding: 0 4px; border-radius: 8px; background: var(--accent); color: var(--on-accent); font-size: var(--text-xs); font-weight: 600; line-height: 16px; text-align: center; }
+.cv-count { min-width: 16px; height: 16px; padding: 0 4px; border-radius: var(--radius); background: var(--accent); color: var(--on-accent); font-size: var(--text-xs); font-weight: 600; line-height: 16px; text-align: center; }
 
 /* menus: .app-menu (app.css) with a check column */
 .cv-menu { min-width: 200px; transform-origin: top left; } /* the kit's grow starts at the trigger side (base.css) */
@@ -209,7 +209,7 @@
 @media (max-width: 1180px) { .cv-ind-label { display: none; } .tb-btn.cv-sym { padding: 0 8px; } }
 
 /* the favourites bar: floats over the chart, dragged by its grip (chart/FavBar.tsx) */
-.fav { position: fixed; left: calc((var(--tools-w) + 100vw - var(--strip-w) - var(--panel-w) - var(--gap)) / 2); /* the middle of the chart pane, not of the window: at 1100px the window's middle lay over the watchlist */ top: 64px; translate: -50% 0; transform-origin: top center; z-index: 40; display: flex; align-items: center; gap: 2px; padding: 5px 8px 5px 4px; max-width: calc(100vw - 16px); overflow-x: auto; scrollbar-width: none; background: var(--raised); border: 1px solid var(--line-strong); border-radius: 8px; box-shadow: var(--shadow-pop); }
+.fav { position: fixed; left: calc((var(--tools-w) + 100vw - var(--strip-w) - var(--panel-w) - var(--gap)) / 2); /* the middle of the chart pane, not of the window: at 1100px the window's middle lay over the watchlist */ top: 64px; translate: -50% 0; transform-origin: top center; z-index: 40; display: flex; align-items: center; gap: 2px; padding: 5px 8px 5px 4px; max-width: calc(100vw - 16px); overflow-x: auto; scrollbar-width: none; background: var(--raised); border: 1px solid var(--line-strong); border-radius: var(--radius); box-shadow: var(--shadow-pop); }
 .cv[data-panel='off'] > .fav { left: calc((var(--tools-w) + 100vw - var(--strip-w)) / 2); }
 .fav:not([style*='left']) { max-width: calc(100vw - var(--tools-w) - var(--strip-w) - var(--panel-w) - 16px); } /* unmoved: it scrolls inside the chart pane, not over the watchlist */
 .cv[data-panel='off'] > .fav:not([style*='left']) { max-width: calc(100vw - var(--tools-w) - var(--strip-w) - 16px); }
@@ -253,7 +253,7 @@
 .dw-crow { display: flex; align-items: center; gap: var(--s2); }
 .dw-crow input[type='color'] { width: 40px; height: 24px; padding: 0; border: 1px solid var(--line-strong); border-radius: var(--radius); background: none; }
 .dw-alpha {
-  flex: 1; min-width: 0; height: 14px; appearance: none; border-radius: 7px; border: 1px solid var(--line-strong);
+  flex: 1; min-width: 0; height: 14px; appearance: none; border-radius: var(--radius); border: 1px solid var(--line-strong);
   background: linear-gradient(to right, transparent, var(--sw)), repeating-conic-gradient(var(--faint) 0 25%, var(--text-2) 0 50%) 0 0 / 8px 8px;
 }
 .dw-alpha::-webkit-slider-thumb { appearance: none; width: 14px; height: 14px; border-radius: 50%; background: var(--text-1); border: 2px solid var(--bg); }
@@ -335,7 +335,7 @@
 /* the patterns flyout's section headers (TradingView: CHART PATTERNS, ELLIOTT WAVES, CYCLES) and the favourites star */
 .tl-sec { margin: 0; padding: 10px 14px 4px; font-size: var(--text-xs); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--faint); }
 .tl-slot .app-menu [role='group'] + [role='group'] { border-top: 1px solid var(--line); margin-top: 4px; }
-.cv-tools .tl-star { flex: none; margin-top: 4px; border-radius: 6px; }
+.cv-tools .tl-star { flex: none; margin-top: 4px; border-radius: var(--radius); }
 .cv-tools .tl-star[aria-pressed='true'] { background: var(--active); color: var(--text-1); }
 
 /* flyout rows: TradingView's star on each tool adds it to the favourites bar (shown on hover, kept while starred) */
@@ -353,7 +353,7 @@
 .pl-row { position: absolute; top: -9px; right: 69px; display: flex; align-items: center; height: 18px; white-space: nowrap; visibility: hidden; }
 .pl-row[data-entry] { z-index: 1; }
 .pl-main { position: relative; }
-.pl-pill { display: flex; padding: 1px; border-radius: 5px; background: var(--c); pointer-events: auto; user-select: none; }
+.pl-pill { display: flex; padding: 1px; border-radius: var(--radius); background: var(--c); pointer-events: auto; user-select: none; }
 .pl-pill[data-drag] { cursor: ns-resize; touch-action: none; }
 .pl-qty { padding: 0 5px; color: var(--accent-hover); }
 .pl-pnl { padding: 0 6px; border-radius: 4px; background: var(--chart-bg); color: var(--text-1); }

@@ -1,16 +1,15 @@
-// Section switching shared by every screen: the menus in the site header, and the ☰ menu the chart toolbar uses
+// Section switching shared by every screen: the function strip under the command line, and the ☰ menu the chart toolbar uses
 // (TradingView's chart page has no site navigation, only its top-left menu).
-import { Activity, Brain, BriefcaseBusiness, ChartCandlestick, ChevronDown, ClipboardList, FlaskConical, Globe, Keyboard, ListFilter, Menu, Newspaper, Orbit, Radar, Sigma, Target, type LucideIcon } from 'lucide-react'
-import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
+import { Activity, Brain, BriefcaseBusiness, ChartCandlestick, ClipboardList, FlaskConical, Globe, Keyboard, ListFilter, Menu, Newspaper, Orbit, Radar, Sigma, Target, type LucideIcon } from 'lucide-react'
+import { CODES } from '../lib/command'
 import { setState, useStore, type View } from '../lib/store'
-import { usePresence } from './ui'
 
 /** `hint` is what the screen is for, in the words of someone who has never seen it. */
 export interface Section { view: View; label: string; short: string; hint: string; icon: LucideIcon }
 export interface SectionGroup { id: string; name: string; items: Section[] }
 /** The landing screen: what matters today. The name in the top bar opens it too. */
 export const HUB: Section = { view: 'hub', label: 'Today', short: 'Today', hint: 'What matters right now, and where to look next', icon: Orbit }
-/** The top bar's menus, in order (D-216: twelve bare words became four groups that say what each screen is for). */
+/** The screens in their four groups, in order. */
 export const GROUPS: SectionGroup[] = [
   { id: 'markets', name: 'Markets', items: [
     { view: 'home', label: 'Watchlist', short: 'Watchlist', hint: 'Your symbols, with prices, a quick chart and key levels', icon: Activity }, // the id predates the hub, when this was Home
@@ -55,63 +54,25 @@ function Item({ s, current, role, onPick }: { s: Section; current: boolean; role
     <button type="button" role={role} className="nav-item" aria-current={current ? 'page' : undefined} onClick={onPick}>
       <Icon size={18} strokeWidth={1.6} aria-hidden="true" />
       <span><b>{s.label}</b><small>{s.hint}</small></span>
+      <b className="fn-code" aria-hidden="true">{CODES[s.view]}</b>
     </button>
   )
 }
 
-/** The sections in the top bar: Today, then one menu per group. Pointing opens a menu, so any screen is one click
- *  away; the keyboard opens it with Enter, moves with Tab or the arrows, and leaves with Esc. */
-export function SiteNav() {
+/** The function strip: every screen one click away, in its group, with the code the command line takes. */
+export function FunctionStrip() {
   const view = useStore((s) => s.view)
-  const [open, setOpen] = useState<string | null>(null)
-  const [x, setX] = useState(0)
-  const nav = useRef<HTMLElement>(null)
-  const timer = useRef(0)
-  const last = useRef(GROUPS[0])
-  const group = GROUPS.find((g) => g.id === open)
-  if (group) last.current = group
-  const stage = usePresence(Boolean(open))
-  useEffect(() => () => window.clearTimeout(timer.current), [])
-  useEffect(() => { // a click anywhere else closes a menu that a tap or a click opened
-    if (!open) return
-    const away = (e: PointerEvent) => { if (!nav.current?.contains(e.target as Node)) setOpen(null) }
-    document.addEventListener('pointerdown', away)
-    return () => document.removeEventListener('pointerdown', away)
-  }, [open])
-  const show = (id: string, el: HTMLElement) => { window.clearTimeout(timer.current); setX(el.getBoundingClientRect().left); setOpen(id) }
-  const later = (f: () => void, ms: number) => { window.clearTimeout(timer.current); timer.current = window.setTimeout(f, ms) }
-  const go = (v: View) => { window.clearTimeout(timer.current); setOpen(null); setState({ view: v }) }
-  const step = (e: KeyboardEvent<HTMLElement>) => {
-    if (e.key === 'Escape' && open) { e.stopPropagation(); nav.current?.querySelector<HTMLElement>(`[data-group="${open}"]`)?.focus(); setOpen(null); return }
-    if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return
-    const items = [...nav.current!.querySelectorAll<HTMLElement>('.nav-menu .nav-item')]
-    if (!items.length) return
-    e.preventDefault(); e.stopPropagation() // the watchlist listens for the arrows too
-    const at = items.indexOf(document.activeElement as HTMLElement)
-    items[(at + (e.key === 'ArrowDown' ? 1 : at < 0 ? 0 : -1) + items.length) % items.length].focus()
-  }
   return (
-    <nav ref={nav} className="site-nav" aria-label="Sections" onKeyDown={step}
-      onPointerLeave={(e) => { if (e.pointerType === 'mouse') later(() => setOpen(null), 160) }}
-      onBlur={(e) => { if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget as Node)) setOpen(null) }}>
-      <button type="button" aria-current={view === 'hub' ? 'page' : undefined} onClick={() => go('hub')} onPointerEnter={() => later(() => setOpen(null), 60)}>{HUB.short}</button>
-      {GROUPS.map((g) => {
-        const here = g.items.find((i) => i.view === view)
-        return (
-          <button key={g.id} type="button" data-group={g.id} aria-current={here ? 'page' : undefined} aria-expanded={open === g.id} aria-haspopup="true"
-            onPointerEnter={(e) => { if (e.pointerType !== 'mouse') return; const el = e.currentTarget; later(() => show(g.id, el), open ? 0 : 70) }}
-            onClick={(e) => { if (open === g.id && e.detail === 0) setOpen(null); else show(g.id, e.currentTarget) }}>
-            {g.name}{here && <span className="nav-here">{here.short}</span>}
-            <ChevronDown size={14} strokeWidth={1.8} aria-hidden="true" />
-          </button>
-        )
-      })}
-      {stage && (
-        <div className="nav-menu float-in" style={{ left: x }} data-leaving={stage === 'leaving' || undefined} inert={stage === 'leaving'}
-          onPointerEnter={() => window.clearTimeout(timer.current)}>
-          {last.current.items.map((s) => <Item key={s.view} s={s} current={s.view === view} onPick={() => go(s.view)} />)}
+    <nav className="fn-strip" aria-label="Screens">
+      {[{ id: 'hub', name: HUB.label, items: [HUB] }, ...GROUPS].map((g) => (
+        <div key={g.id} role="group" aria-label={g.name} style={{ flexGrow: g.items.length }}>
+          {g.items.map((s) => (
+            <button key={s.view} type="button" aria-current={s.view === view ? 'page' : undefined} title={s.hint} onClick={() => setState({ view: s.view })}>
+              <b className="fn-code" aria-hidden="true">{CODES[s.view]}</b><span>{s.short}</span>
+            </button>
+          ))}
         </div>
-      )}
+      ))}
     </nav>
   )
 }

@@ -1,0 +1,3 @@
+256 {'mexc': 140, 'gate': 96, 'kucoin': 20} 48
+Counter({'ok': 146, 'short': 66, 'have': 44})
+['short gate ATOM 0', 'short gate ALGO 0', 'short gate XTZ 0', 'short gate BSV 0', 'short gate TRX 0', 'short gate LTC 0', 'short gate BNB 0', 'short gate XRP 0', 'short gate OKB 0', 'short kucoin XBT 0', 'short gate HIVE 0', 'short gate COMP 0', 'short gate FIL 0', 'short gate DOT 0', 'short gate CRV 0', 'short mexc SUN 0', 'short gate CFX 0', 'short gate ROSE 0', 'short gate CHZ 0', 'short gate JST 0']

@@ -12,8 +12,8 @@ import { BotRun } from '../tester/BotRun'
 import { useDialogExit } from '../tester/useDialogExit'
 
 const BOT = 'news'
-const FORECAST = 'Runs the News Desk on your Claude plan: a Haiku lead and Haiku helpers (collector, impact scorer, '
-  + 'calendar), a Sonnet summarizer, and for one stock a Sonnet fundamentals check. You get what moves the price, what is '
+const FORECAST = 'Runs the News Desk on your Claude plan: a Sonnet lead, Haiku helpers (collector, calendar), '
+  + 'a Sonnet impact scorer and summarizer, and for one stock a Sonnet fundamentals check. You get what moves the price, what is '
   + 'already priced in, dated catalysts and a short "so what".'
 let lastRun: number | null = null // survives closing the popup and leaving the screen
 const cut = (s: string, n: number) => (s.length > n ? s.slice(0, n - 1) + '…' : s)

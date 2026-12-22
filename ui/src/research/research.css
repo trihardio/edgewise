@@ -1,11 +1,10 @@
 /* The research pack in the report window (research/ResearchPack.tsx). Tokens only (styles/tokens.css); cards,
    tiles and tables come from desk/report.css. Status always carries words, never colour alone. */
-.rp { display: grid; gap: var(--s4); min-width: 0; }
+.rp { display: grid; gap: var(--gap); min-width: 0; }
 .rp-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--s3); flex-wrap: wrap; }
 .rp-head h3 { font-size: var(--text-lg); font-weight: 600; line-height: 1.3; }
 .rp-head h3 .mute { font-size: var(--text-sm); font-weight: 400; margin-left: 6px; }
-.rp-meta, .rp-foot { font-size: var(--text-xs); line-height: 1.5; }
-.rp-foot { max-width: 90ch; }
+.rp-meta { font-size: var(--text-xs); line-height: 1.5; }
 
 /* bias block */
 .rp-bias { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); align-items: start; }
@@ -17,8 +16,8 @@
 @media (max-width: 520px) { .rp-wide { grid-column: 1; } }
 
 /* two-up rows that stack on narrow windows */
-.rp-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: var(--s4); align-items: stretch; }
-.rp-stack { display: grid; gap: var(--s3); min-width: 0; }
+.rp-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: var(--gap); align-items: stretch; }
+.rp-stack { display: grid; gap: var(--gap); min-width: 0; }
 .rp-stack .rep-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
 /* levels table */
@@ -56,7 +55,7 @@
 /* scenarios */
 .rp-scen-wrap { display: grid; gap: var(--s3); min-width: 0; }
 .rp-scen-wrap > .rp-wide { grid-column: auto; }
-.rp-scen { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--s4); }
+.rp-scen { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--gap); }
 .rp-scen-card h3 { font-size: var(--text); font-weight: 600; display: flex; align-items: center; gap: 8px; }
 .rp-scen-card h3::before { content: ''; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--ind-3); }
 .rp-scen-card[data-tone='good'] h3::before { background: var(--up); }
@@ -72,4 +71,3 @@
 .rp-reading[data-tone='warn'] { color: var(--ind-2); }
 .rp-reading[data-tone='bad'] { color: var(--down); }
 
-.rp-notes { display: grid; gap: 4px; font-size: var(--text-xs); line-height: 1.5; max-width: 90ch; }

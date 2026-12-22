@@ -1,0 +1,40 @@
+./scripts/research/round19/events/ix_rank_classes.py:4: UserWarning: This pattern is interpreted as a regular expression, and has match groups. To actually get the groups, use str.extract.
+  X = x.copy(); X["N"] = X["T"].str.replace(r"[\d/]+", "#", regex=True); v = X["N"].value_counts(); S = {"#" + k: X["T"].str.contains(p) for k, p in KW.items()}; S |= {n[:46]: X["N"] == n for n in v[v >= 60].index if "rencana penyampaian laporan keuangan" not in n}
+59 classes; cagr quantiles [-3.5799999999999996, 0.6499999999999999, 3.04, 5.575, 9.91] sharpe [-0.61, 0.41, 1.33]
+cls|n|cagr|sharpe|avg|trades|y24|y26
+laporan hasil public expose - tahunan|197|7.74|0.77|7.04|80.38|3.99|-4.14
+perubahan anggota direksi dan#atau anggota dew|34|6.5|0.84|16.22|32.0|0.0|-10.2
+perubahan internal audit|46|9.8|1.04|16.12|43.0|-0.8|-8.2
+pengumuman bursa pencatatan awal obligasi dan |29|6.1|1.2|17.79|25.0|-0.8|-3.3
+penyampaian laporan keuangan|41|9.4|1.27|16.99|40.0|-0.5|2.5
+#prospectus|30|9.9|1.33|25.89|28.0|1.8|-8.6
+#takeover|38|10.0|1.38|26.27|27.0|-1.8|-3.4
+laporan kepemilikan saham|28|16.4|1.76|51.23|26.0|-2.0|0.3
+##ACCOUNTS PLAN|73|35.9|2.5|35.8|68.0|5.7|5.1
+
+cls|n|cagr|sharpe|avg|trades|y24|y26
+#auditor|103|-5.7|-0.87|-5.98|60.0|-6.8|-0.9
+#bond_rating|30|-3.5|-0.84|-8.41|28.0|-1.9|-9.6
+#loan|39|-0.8|-0.11|-1.2|37.0|3.1|-10.6
+#expose_incid|90|-0.6|0.0|0.2|62.0|-3.4|-15.5
+#rups_lb_plan|153|1.29|0.16|2.11|80.88|-1.58|-12.8
+#div_interim|57|0.9|0.17|1.57|54.0|-5.2|3.8
+#rups_plan|182|1.36|0.18|2.14|80.12|-0.4|-15.82
+#inquiry|189|2.68|0.19|4.42|60.62|1.89|-19.02
+#volatility|438|2.88|0.26|3.32|83.75|0.08|-19.54
+#buyback|71|2.3|0.29|2.72|67.0|-0.6|-6.0
+#affil|63|2.6|0.34|3.23|62.0|-0.6|-17.4
+#media|81|3.5|0.41|4.43|66.0|1.1|-6.8
+#contract|82|3.7|0.41|3.79|76.0|-4.8|-8.4
+#exploration|109|5.1|0.44|4.48|94.0|-5.8|-11.2
+#ownership|202|5.29|0.44|6.2|79.75|-0.68|-17.62
+#fs|609|5.68|0.52|5.76|79.38|-9.56|3.2
+#mgmt|102|6.5|0.56|6.66|91.0|-2.8|-16.5
+#material|48|4.8|0.62|7.46|47.0|-1.4|1.3
+#corr_fs|92|6.0|0.66|5.33|82.0|-6.6|-0.4
+#rights_plan|35|4.2|0.68|9.93|31.0|-2.0|-4.2
+#dividend|119|5.03|0.7|6.36|59.5|-5.15|2.08
+#prospectus|30|9.9|1.33|25.89|28.0|1.8|-8.6
+#takeover|38|10.0|1.38|26.27|27.0|-1.8|-3.4
+##ACCOUNTS PLAN|73|35.9|2.5|35.8|68.0|5.7|5.1
+

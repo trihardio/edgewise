@@ -1,0 +1,12 @@
+sharpe 2011 19.7 1.04 41.9 ex21/25 10.7 11:10 12:64 13:8 14:9 15:-16 16:57 17:17 18:20 19:0 20:8 21:56 22:28 23:-7 24:-16 25:172 26:-2
+   picks 11=allsm|20|week2|bearout 12=allsm|10|month2.5|always 13=allsm|10|month2.5|br40 14=allsm|15|month2.5|br40 15=allsm|15|month2.5|br40 16=trend|15|month2.5|br40 17=trend|15|month2.5|br40 18=allsm|15|month2.5|br40 19=trend|15|month2.5|br40 20=trend|15|week4|br40 21=allsm|15|month2.5|br40 22=tre
+   leaders same days 40.2 1.96 30.5 corr 0.54 half/half 30.1 1.69 28.7
+sharpe 2013 17.9 0.96 41.9 ex21/25 7.3 13:10 14:9 15:-16 16:57 17:17 18:20 19:0 20:8 21:56 22:28 23:-7 24:-16 25:172 26:-2
+   picks 13=allsm|10|month2.5|br40 14=allsm|15|month2.5|br40 15=allsm|15|month2.5|br40 16=trend|15|month2.5|br40 17=trend|15|month2.5|br40 18=allsm|15|month2.5|br40 19=trend|15|month2.5|br40 20=trend|15|week4|br40 21=allsm|15|month2.5|br40 22=trend|10|trail|bearout 23=trend|10|week2|br40 24=trend|10
+   leaders same days 37.2 1.88 30.5 corr 0.53 half/half 27.7 1.6 28.7
+growth 2011 31.6 1.13 49.0 ex21/25 14.1 11:7 12:36 13:21 14:18 15:-15 16:151 17:-13 18:6 19:19 20:-20 21:202 22:46 23:-7 24:8 25:314 26:8
+   picks 11=allsm|5|week2|bearout 12=trend|10|month2.5|always 13=allsm|5|month2.5|always 14=trend|5|month2.5|br40 15=trend|5|month2.5|br40 16=trend|5|month2.5|br40 17=trend|5|month2.5|always 18=trend|5|month2.5|always 19=trend|10|month2.5|always 20=trend|5|month2.5|always 21=trend|10|week4|br40 22=t
+   leaders same days 40.2 1.96 30.5 corr 0.43 half/half 36.9 1.71 30.5
+growth 2013 33.4 1.16 49.0 ex21/25 13.3 13:23 14:18 15:-15 16:151 17:-13 18:6 19:19 20:-20 21:202 22:46 23:-7 24:8 25:314 26:8
+   picks 13=allsm|5|month2.5|always 14=trend|5|month2.5|br40 15=trend|5|month2.5|br40 16=trend|5|month2.5|br40 17=trend|5|month2.5|always 18=trend|5|month2.5|always 19=trend|10|month2.5|always 20=trend|5|month2.5|always 21=trend|10|week4|br40 22=trend|5|week4|br40 23=trend|5|week4|always 24=trend|5|
+   leaders same days 37.2 1.88 30.5 corr 0.41 half/half 36.5 1.7 30.5

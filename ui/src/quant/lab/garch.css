@@ -1,6 +1,6 @@
 /* Quant → Models → GARCH. Colours come from styles/tokens.css only; the shared Quant classes (.q-grid, .q-panel, .q-vt,
    .q-keyline, .is-s1…) do the rest. */
-.qm-garch { display: grid; gap: var(--s3); min-width: 0; }
+.qm-garch { display: grid; gap: var(--gap); min-width: 0; }
 .qm-garch-tools { align-items: center; }
 .qm-garch-source { color: var(--mute); font-size: var(--text-sm); margin-left: auto; }
 
@@ -21,5 +21,5 @@
 .qm-garch-how ul { padding-left: var(--s4); display: grid; gap: 4px; }
 .qm-garch-how b { color: var(--text-1); font-weight: 600; }
 
-.qm-garch-split { display: grid; gap: var(--s3); grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+.qm-garch-split { display: grid; gap: var(--gap); grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
 @container (max-width: 880px) { .qm-garch-split { grid-template-columns: minmax(0, 1fr); } }

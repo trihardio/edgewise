@@ -132,7 +132,7 @@ forward_bot:
 # Stocks batch filter (Strategy Tester IDX / NASDAQ tabs, `make batch filter=clean|none`), set 2026-11-25 at Rassam's
 # request. Each rule is checked on the signal bar with only the data known then (src/edgewise/backtest/pumps.py): a
 # stock is skipped while it fails, never dropped for the whole test, because removing today's bad stocks from the
-# past would hide their losses. Stocks the pump reviewer (agents/pump-review, Haiku) judged manipulated are skipped
+# past would hide their losses. Stocks the pump reviewer (agents/pump-review, Sonnet) judged manipulated are skipped
 # entirely. Delete a line to switch that rule off.
 # ─────────────────────────────────────────────────────────────
 backtest_filter:

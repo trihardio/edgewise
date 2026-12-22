@@ -1,0 +1,60 @@
+cls,n,cagr,sharpe,avg,trades,y24,y26
+laporan informasi atau fakta material penyampa,33,-4.3,-1.07,-13.8,20.0,0.0,0.0
+#auditor,103,-5.7,-0.87,-5.98,60.0,-6.8,-0.9
+#bond_rating,30,-3.5,-0.84,-8.41,28.0,-1.9,-9.6
+jatuh tempo obligasi # sukuk korporasi,45,-2.5,-0.58,-4.4,39.0,-2.5,-4.6
+penyampaian materi public expose - insidentil,86,-6.1,-0.57,-6.75,56.0,-5.5,-17.7
+perubahan corporate secretary,51,-3.3,-0.4,-4.28,47.0,0.1,-17.0
+perubahan komite nominasi dan remunerasi emite,45,-1.0,-0.16,-1.26,41.0,-0.6,-9.5
+#loan,39,-0.8,-0.11,-1.2,37.0,3.1,-10.6
+pemanggilan rapat umum pemegang saham tahunan,56,-0.6,-0.1,-1.55,25.0,0.0,0.8
+penyampaian laporan keuangan interim auditan,62,-0.7,-0.03,0.28,59.0,-4.8,-17.1
+laporan hasil public expose - insidentil,86,-0.5,-0.01,0.06,52.0,1.5,-12.3
+#expose_incid,90,-0.6,0.0,0.2,62.0,-3.4,-15.5
+rencana penyelenggaraan public expose - inside,88,-0.5,0.01,0.36,61.0,-3.4,-15.6
+penyampaian bukti iklan panggilan rups,101,0.6,0.11,1.07,81.0,-4.1,-5.5
+jadwal dividen tunai interim,55,0.7,0.14,1.33,53.0,-5.2,3.0
+laporan pengalihan kembali saham hasil buy bac,34,0.6,0.14,1.49,33.0,0.0,-3.2
+#rups_lb_plan,153,1.29,0.16,2.11,80.88,-1.58,-12.8
+penjelasan atas permintaan penjelasan bursa,189,2.4,0.16,4.07,61.25,1.89,-19.68
+#div_interim,57,0.9,0.17,1.57,54.0,-5.2,3.8
+#rups_plan,182,1.36,0.18,2.14,80.12,-0.4,-15.82
+laporan penggunaan dana hasil penawaran umum,165,1.29,0.18,3.17,57.25,-1.5,-16.41
+#inquiry,189,2.68,0.19,4.42,60.62,1.89,-19.02
+#volatility,438,2.88,0.26,3.32,83.75,0.08,-19.54
+penjelasan atas volatilitas transaksi,438,3.04,0.27,3.44,83.75,0.08,-19.4
+#buyback,71,2.3,0.29,2.72,67.0,-0.6,-6.0
+#affil,63,2.6,0.34,3.23,62.0,-0.6,-17.4
+pencatatan saham,44,2.4,0.36,5.27,41.0,-0.8,-13.9
+penyampaian laporan keuangan interim yang dite,48,2.7,0.37,4.66,46.0,-6.1,-9.0
+perubahan pengurus,43,2.7,0.4,4.55,41.0,-2.9,-2.4
+#media,81,3.5,0.41,4.43,66.0,1.1,-6.8
+#contract,82,3.7,0.41,3.79,76.0,-4.8,-8.4
+penyampaian materi public expose - tahunan (ko,28,2.3,0.43,6.09,27.0,-1.6,3.0
+penjelasan atas pemberitaan media massa,81,3.8,0.43,4.34,66.0,1.1,-6.5
+#exploration,109,5.1,0.44,4.48,94.0,-5.8,-11.2
+#ownership,202,5.29,0.44,6.2,79.75,-0.68,-17.62
+penyampaian laporan keuangan interim (koreksi),77,3.6,0.44,3.88,70.0,-3.8,-2.1
+penyampaian bukti iklan pemberitahuan rups,78,4.2,0.46,4.89,72.0,-3.0,-0.2
+laporan bulanan aktivitas eksplorasi,111,5.65,0.49,5.8,81.75,-5.55,-11.13
+perubahan komite audit,104,5.5,0.51,7.8,92.0,-3.6,-8.1
+penyampaian laporan keuangan interim yang tida,609,5.68,0.52,5.76,79.38,-9.56,3.2
+#fs,609,5.68,0.52,5.76,79.38,-9.56,3.2
+#mgmt,102,6.5,0.56,6.66,91.0,-2.8,-16.5
+penyampaian bukti iklan hasil rups,96,4.9,0.57,6.57,62.0,-2.0,-6.9
+perubahan alamat#nomor telepon#fax#e-mail#webs,33,3.5,0.59,8.42,30.0,-2.5,-3.7
+#material,48,4.8,0.62,7.46,47.0,-1.4,1.3
+#corr_fs,92,6.0,0.66,5.33,82.0,-6.6,-0.4
+#rights_plan,35,4.2,0.68,9.93,31.0,-2.0,-4.2
+#dividend,119,5.03,0.7,6.36,59.5,-5.15,2.08
+transaksi afiliasi,43,4.9,0.72,8.11,42.0,2.0,-11.0
+penyampaian materi public expose - tahunan,196,7.24,0.73,6.77,81.38,2.14,-6.9
+laporan hasil public expose - tahunan,197,7.74,0.77,7.04,80.38,3.99,-4.14
+perubahan anggota direksi dan#atau anggota dew,34,6.5,0.84,16.22,32.0,0.0,-10.2
+perubahan internal audit,46,9.8,1.04,16.12,43.0,-0.8,-8.2
+pengumuman bursa pencatatan awal obligasi dan ,29,6.1,1.2,17.79,25.0,-0.8,-3.3
+penyampaian laporan keuangan,41,9.4,1.27,16.99,40.0,-0.5,2.5
+#prospectus,30,9.9,1.33,25.89,28.0,1.8,-8.6
+#takeover,38,10.0,1.38,26.27,27.0,-1.8,-3.4
+laporan kepemilikan saham,28,16.4,1.76,51.23,26.0,-2.0,0.3
+##ACCOUNTS PLAN,73,35.9,2.5,35.8,68.0,5.7,5.1

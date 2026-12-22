@@ -1,0 +1,54 @@
+{
+ "2025-07-01": {
+  "held": [
+   "BGY",
+   "BHK",
+   "CCD",
+   "GGN",
+   "GGT",
+   "MFM",
+   "NML",
+   "PCN",
+   "SCD",
+   "SRV"
+  ],
+  "after": [
+   "BGY",
+   "BHK",
+   "CCD",
+   "DPG",
+   "GGN",
+   "GGT",
+   "MFM",
+   "NML",
+   "PCN",
+   "SCD"
+  ]
+ },
+ "2025-12-15": {
+  "held": [
+   "AGD",
+   "AIO",
+   "BRW",
+   "BTO",
+   "DMO",
+   "FRA",
+   "GHY",
+   "GOF",
+   "PTY",
+   "STK"
+  ],
+  "after": [
+   "AIO",
+   "BRW",
+   "BTO",
+   "DMO",
+   "FRA",
+   "GHY",
+   "GOF",
+   "IFN",
+   "PTY",
+   "STK"
+  ]
+ }
+}

@@ -1,7 +1,7 @@
 ---
 type: system
 generated: true
-generated_at: 2026-12-22 03:45 UTC
+generated_at: 2026-12-22 19:00 UTC
 tags: [system, agents]
 ---
 # Agent Map
@@ -18,19 +18,19 @@ tags: [system, agents]
 ```mermaid
 flowchart LR
   you(["You"])
-  average_down["Average-Down Desk<br/>5 subagents · sonnet"]
+  average_down["Average-Down Desk<br/>5 subagents · opus"]
   you --> average_down
-  backtest["Quant / Backtest Desk<br/>6 subagents · sonnet"]
+  backtest["Quant / Backtest Desk<br/>6 subagents · opus"]
   you --> backtest
-  insider["Insider & On-chain Desk<br/>6 subagents · sonnet"]
+  insider["Insider & On-chain Desk<br/>6 subagents · opus"]
   you --> insider
-  lemma["Theo<br/>0 subagents · sonnet"]
+  lemma["Theo<br/>0 subagents · opus"]
   you --> lemma
-  news["News Desk<br/>4 subagents · haiku"]
+  news["News Desk<br/>4 subagents · sonnet"]
   you --> news
-  portfolio["Portfolio Manager<br/>4 subagents · sonnet"]
+  portfolio["Portfolio Manager<br/>4 subagents · opus"]
   you --> portfolio
-  pump_review["Pump Reviewer<br/>1 subagents · haiku"]
+  pump_review["Pump Reviewer<br/>1 subagents · opus"]
   you --> pump_review
   research["Research Analyst<br/>6 subagents · sonnet"]
   you --> research
@@ -38,7 +38,7 @@ flowchart LR
   you --> screener
   strategy_lab["Strategy Lab<br/>3 subagents · opus"]
   you --> strategy_lab
-  trade_planner["Trade Planner<br/>5 subagents · sonnet"]
+  trade_planner["Trade Planner<br/>5 subagents · opus"]
   you --> trade_planner
   world["World Desk<br/>7 subagents · sonnet"]
   you --> world
@@ -47,66 +47,66 @@ flowchart LR
 
 | Bot | Model | Subagents | Own tools | File |
 |---|---|---|---|---|
-| [[#Average-Down Desk]] | sonnet | 5 | `pf.average_down`, `pf.paper`, `research.stock`, `brief.idx`, `vault.read`, `vault.write`, `research.coin` | `agents/average-down/agent.yaml` |
-| [[#Quant / Backtest Desk]] | sonnet | 6 | `bt.run`, `bt.optimize`, `bt.walk_forward`, `bt.monte_carlo`, `bt.batch`, `strategy.grades`, `strategy.catalog`, `vault.read`, `backtest.trade_independence` | `agents/backtest/agent.yaml` |
-| [[#Insider & On-chain Desk]] | sonnet | 6 | `vault.read`, `onchain.transfers`, `onchain.exchange_flows`, `onchain.smart_money`, `onchain.stablecoins`, `onchain.positioning` | `agents/insider/agent.yaml` |
-| [[#Theo]] | sonnet | 0 | `app.read`, `brief.week`, `news.search`, `research.stock`, `research.coin`, `vault.read`, `vault.search` | `agents/lemma/agent.yaml` |
-| [[#News Desk]] | haiku | 4 | `vault.read`, `brief.idx`, `quant.sectors` | `agents/news/agent.yaml` |
-| [[#Portfolio Manager]] | sonnet | 4 | `pf.positions`, `pf.paper`, `pf.average_down`, `fwd.brief`, `vault.read`, `vault.write` | `agents/portfolio/agent.yaml` |
-| [[#Pump Reviewer]] | haiku | 1 | `universe.pumps`, `universe.crypto_movers`, `news.search`, `news.breaking`, `vault.read` | `agents/pump-review/agent.yaml` |
+| [[#Average-Down Desk]] | opus | 5 | `pf.average_down`, `pf.paper`, `research.stock`, `brief.idx`, `vault.read`, `vault.write`, `research.coin` | `agents/average-down/agent.yaml` |
+| [[#Quant / Backtest Desk]] | opus | 6 | `bt.run`, `bt.optimize`, `bt.walk_forward`, `bt.monte_carlo`, `bt.batch`, `strategy.grades`, `strategy.catalog`, `vault.read`, `backtest.trade_independence` | `agents/backtest/agent.yaml` |
+| [[#Insider & On-chain Desk]] | opus | 6 | `vault.read`, `onchain.transfers`, `onchain.exchange_flows`, `onchain.smart_money`, `onchain.stablecoins`, `onchain.positioning` | `agents/insider/agent.yaml` |
+| [[#Theo]] | opus | 0 | `app.read`, `brief.week`, `news.search`, `research.stock`, `research.coin`, `vault.read`, `vault.search` | `agents/lemma/agent.yaml` |
+| [[#News Desk]] | sonnet | 4 | `vault.read`, `brief.idx`, `quant.sectors` | `agents/news/agent.yaml` |
+| [[#Portfolio Manager]] | opus | 4 | `pf.positions`, `pf.paper`, `pf.average_down`, `fwd.brief`, `vault.read`, `vault.write` | `agents/portfolio/agent.yaml` |
+| [[#Pump Reviewer]] | opus | 1 | `universe.pumps`, `universe.crypto_movers`, `news.search`, `news.breaking`, `vault.read` | `agents/pump-review/agent.yaml` |
 | [[#Research Analyst]] | sonnet | 6 | `research.pack`, `research.stock`, `quant.sectors`, `data.quote`, `vault.read`, `vault.write`, `quant.diagnostics`, `quant.coint`, `research.coin`, `research.concepts`, `lse.candles`, `lse.options_chain`, `lse.options_flow`, `lse.series` | `agents/research/agent.yaml` |
 | [[#Screener]] | sonnet | 6 | `screener.scan`, `fwd.bot`, `brief.crypto`, `screen.hunt`, `screener.decide`, `screener.learn`, `strategy.grades`, `quant.sectors`, `vault.read`, `quant.diagnostics`, `research.concepts` | `agents/screener/agent.yaml` |
 | [[#Strategy Lab]] | opus | 3 | `fwd.brief`, `vault.read`, `vault.search`, `vault.write`, `bt.run`, `bt.optimize`, `bt.batch`, `strategy.catalog`, `strategy.grades`, `strategy.archive`, `quant.diagnostics`, `research.concepts` | `agents/strategy-lab/agent.yaml` |
-| [[#Trade Planner]] | sonnet | 5 | `risk.check`, `vault.read`, `research.stock`, `research.coin`, `research.concepts`, `lse.options_chain` | `agents/trade-planner/agent.yaml` |
+| [[#Trade Planner]] | opus | 5 | `risk.check`, `vault.read`, `research.stock`, `research.coin`, `research.concepts`, `lse.options_chain` | `agents/trade-planner/agent.yaml` |
 | [[#World Desk]] | sonnet | 7 | `brief.week`, `vault.read`, `vault.write` | `agents/world/agent.yaml` |
 
 ## Full map
 ```mermaid
 flowchart LR
-  subgraph sg_average_down["Average-Down Desk · sonnet"]
+  subgraph sg_average_down["Average-Down Desk · opus"]
     direction TB
-    average_down_level_planner["level-planner · sonnet"]
-    average_down_market_gate["market-gate · haiku"]
+    average_down_level_planner["level-planner · opus"]
+    average_down_market_gate["market-gate · sonnet"]
     average_down_position_reader["position-reader · haiku"]
-    average_down_re_underwriter["re-underwriter · sonnet"]
-    average_down_stage_sizer["stage-sizer · haiku"]
+    average_down_re_underwriter["re-underwriter · opus"]
+    average_down_stage_sizer["stage-sizer · opus"]
   end
-  subgraph sg_backtest["Quant / Backtest Desk · sonnet"]
+  subgraph sg_backtest["Quant / Backtest Desk · opus"]
     direction TB
     backtest_data_prep["data-prep · haiku"]
-    backtest_forward_tester["forward-tester · haiku"]
-    backtest_optimizer["optimizer · haiku"]
-    backtest_reporter["reporter · haiku"]
-    backtest_strategy_coder["strategy-coder · sonnet"]
-    backtest_validator["validator · sonnet"]
+    backtest_forward_tester["forward-tester · sonnet"]
+    backtest_optimizer["optimizer · opus"]
+    backtest_reporter["reporter · sonnet"]
+    backtest_strategy_coder["strategy-coder · opus"]
+    backtest_validator["validator · opus"]
   end
-  subgraph sg_insider["Insider & On-chain Desk · sonnet"]
+  subgraph sg_insider["Insider & On-chain Desk · opus"]
     direction TB
-    insider_exchange_flows["exchange-flows · haiku"]
-    insider_holder_analyst["holder-analyst · haiku"]
-    insider_idx_ownership["idx-ownership · haiku"]
-    insider_sec_insiders["sec-insiders · haiku"]
-    insider_smart_money["smart-money · haiku"]
-    insider_whale_tracker["whale-tracker · haiku"]
+    insider_exchange_flows["exchange-flows · sonnet"]
+    insider_holder_analyst["holder-analyst · sonnet"]
+    insider_idx_ownership["idx-ownership · sonnet"]
+    insider_sec_insiders["sec-insiders · sonnet"]
+    insider_smart_money["smart-money · sonnet"]
+    insider_whale_tracker["whale-tracker · sonnet"]
   end
-  subgraph sg_lemma["Theo · sonnet"]
+  subgraph sg_lemma["Theo · opus"]
     direction TB
   end
-  subgraph sg_news["News Desk · haiku"]
+  subgraph sg_news["News Desk · sonnet"]
     direction TB
     news_calendar["calendar · haiku"]
     news_collector["collector · haiku"]
-    news_impact_scorer["impact-scorer · haiku"]
+    news_impact_scorer["impact-scorer · sonnet"]
     news_summarizer["summarizer · sonnet"]
   end
-  subgraph sg_portfolio["Portfolio Manager · sonnet"]
+  subgraph sg_portfolio["Portfolio Manager · opus"]
     direction TB
     portfolio_coach["coach · sonnet"]
-    portfolio_performance_analyst["performance-analyst · haiku"]
+    portfolio_performance_analyst["performance-analyst · opus"]
     portfolio_position_tracker["position-tracker · haiku"]
-    portfolio_risk_monitor["risk-monitor · haiku"]
+    portfolio_risk_monitor["risk-monitor · opus"]
   end
-  subgraph sg_pump_review["Pump Reviewer · haiku"]
+  subgraph sg_pump_review["Pump Reviewer · opus"]
     direction TB
     pump_review_notice_checker["notice-checker · haiku"]
   end
@@ -114,18 +114,18 @@ flowchart LR
     direction TB
     research_chief_analyst["chief-analyst · opus"]
     research_fundamentals["fundamentals · sonnet"]
-    research_peers["peers · haiku"]
-    research_sentiment["sentiment · haiku"]
+    research_peers["peers · sonnet"]
+    research_sentiment["sentiment · sonnet"]
     research_technicals["technicals · sonnet"]
     research_tokenomics["tokenomics · sonnet"]
   end
   subgraph sg_screener["Screener · sonnet"]
     direction TB
     screener_final_call["final-call · opus"]
-    screener_forward_picker_idx["forward-picker-idx · haiku"]
-    screener_forward_picker["forward-picker · haiku"]
+    screener_forward_picker_idx["forward-picker-idx · sonnet"]
+    screener_forward_picker["forward-picker · sonnet"]
     screener_hunter["hunter · haiku"]
-    screener_memecoin_scanner["memecoin-scanner · haiku"]
+    screener_memecoin_scanner["memecoin-scanner · sonnet"]
     screener_reviewer["reviewer · sonnet"]
   end
   subgraph sg_strategy_lab["Strategy Lab · opus"]
@@ -134,22 +134,22 @@ flowchart LR
     strategy_lab_edge_critic["edge-critic · opus"]
     strategy_lab_strategy_designer["strategy-designer · opus"]
   end
-  subgraph sg_trade_planner["Trade Planner · sonnet"]
+  subgraph sg_trade_planner["Trade Planner · opus"]
     direction TB
-    trade_planner_bias_reader["bias-reader · haiku"]
-    trade_planner_confluence_scorer["confluence-scorer · haiku"]
-    trade_planner_devils_advocate["devils-advocate · sonnet"]
+    trade_planner_bias_reader["bias-reader · sonnet"]
+    trade_planner_confluence_scorer["confluence-scorer · opus"]
+    trade_planner_devils_advocate["devils-advocate · opus"]
     trade_planner_level_mapper["level-mapper · sonnet"]
-    trade_planner_position_sizer["position-sizer · haiku"]
+    trade_planner_position_sizer["position-sizer · opus"]
   end
   subgraph sg_world["World Desk · sonnet"]
     direction TB
     world_commodities["commodities · sonnet"]
     world_crypto["crypto · sonnet"]
     world_equities["equities · sonnet"]
-    world_positioning["positioning · haiku"]
+    world_positioning["positioning · sonnet"]
     world_rates_fx["rates-fx · sonnet"]
-    world_red_team["red-team · sonnet"]
+    world_red_team["red-team · opus"]
     world_strategist["strategist · opus"]
   end
   sg_news -.-> research_fundamentals
@@ -187,7 +187,7 @@ flowchart LR
   fam_ICT___SMC[["📘 ICT · SMC (10)"]]
   fam_Orderflow___Auction[["📘 Orderflow · Auction (17)"]]
   fam_Indicators[["📘 Indicators (10)"]]
-  fam_Classical_TA[["📘 Classical TA (19)"]]
+  fam_Classical_TA[["📘 Classical TA (20)"]]
   fam_Other_frameworks[["📘 Other frameworks (59)"]]
   kb_average_down["Average-Down Desk"]
   kb_backtest["Quant / Backtest Desk"]
@@ -445,6 +445,7 @@ flowchart LR
 | Classical TA | [[Candlestick Patterns]] | evidence / method | backtest.strategy-coder, research, research.chief-analyst, research.technicals, screener, strategy-lab, strategy-lab.edge-critic, strategy-lab.strategy-designer, trade-planner, trade-planner.confluence-scorer | research.concepts |
 | Classical TA | [[Chart Construction]] | method | average-down.level-planner, average-down.market-gate, average-down.position-reader, backtest.data-prep, insider.idx-ownership, news.impact-scorer, portfolio.risk-monitor, research.chief-analyst, research.fundamentals, research.peers, research.technicals, trade-planner.bias-reader, trade-planner.level-mapper, world.commodities, world.crypto, world.equities, world.positioning, world.rates-fx, world.red-team, world.strategist | data.ohlcv |
 | Classical TA | [[Chart Patterns]] | method | backtest.strategy-coder, research.technicals, strategy-lab.strategy-designer |  |
+| Classical TA | [[Crypto Trend Majors]] | evidence | backtest.forward-tester, strategy-lab.edge-critic |  |
 | Classical TA | [[Dow Theory]] | method | average-down.level-planner, backtest.strategy-coder, research.technicals, trade-planner.bias-reader, trade-planner.level-mapper | ta.structure |
 | Classical TA | [[Elliott Wave]] | method | backtest.strategy-coder, research.technicals, strategy-lab.strategy-designer |  |
 | Classical TA | [[Fibonacci Retracement]] | evidence / method | backtest.strategy-coder, research, research.chief-analyst, research.technicals, screener, strategy-lab, strategy-lab.edge-critic, strategy-lab.strategy-designer, trade-planner, trade-planner.confluence-scorer | research.concepts |
@@ -522,7 +523,7 @@ flowchart LR
 
 ### Average-Down Desk
 
-`average-down` · model **sonnet** · enabled
+`average-down` · model **opus** · enabled
 
 > For a long position in drawdown: cut, trim, hold, wait or add in stages. Does the maths first (break-even, the loss at the cancel level, the add judged as a trade of its own), then the plan's triggers, the index gate and the case against. An add is never a reason in itself; no add rule has a measured edge (D-139).
 
@@ -558,11 +559,11 @@ flowchart TD
 
 | Subagent | Model | Job | Tools |
 |---|---|---|---|
-| `level-planner` | sonnet | Turns the chart into an add plan — one cancel level, two or three stage triggers, the targets — or checks the plan Rassam brought. | `research.stock`, `research.pack`, `ta.structure`, `ta.zones`, `data.ohlcv` |
-| `market-gate` | haiku | Is the market in a state where new money may go in at all — the index against its gate levels, and breadth. | `brief.idx`, `brief.ihsg_call`, `brief.crypto`, `data.ohlcv` |
+| `level-planner` | opus | Turns the chart into an add plan — one cancel level, two or three stage triggers, the targets — or checks the plan Rassam brought. | `research.stock`, `research.pack`, `ta.structure`, `ta.zones`, `data.ohlcv` |
+| `market-gate` | sonnet | Is the market in a state where new money may go in at all — the index against its gate levels, and breadth. | `brief.idx`, `brief.ihsg_call`, `brief.crypto`, `data.ohlcv` |
 | `position-reader` | haiku | Reads one losing long and does the drawdown maths — P&L, the gain that undoes it, break-even, where the price sits in its year. | `pf.average_down`, `pf.paper`, `data.ohlcv` |
-| `re-underwriter` | sonnet | Argues against the position as if it were a new idea — why it fell, whether the thesis holds, the traps, and a better use of the money. | `pf.average_down`, `research.stock`, `news.search`, `filings.idx_disclosures`, `strategy.grades`, `screener.scan`, `research.coin` |
-| `stage-sizer` | haiku | Runs the add plan through the maths — lots per stage, break-even and loss at the cancel level after each, every limit check, the move. | `pf.average_down`, `risk.check` |
+| `re-underwriter` | opus | Argues against the position as if it were a new idea — why it fell, whether the thesis holds, the traps, and a better use of the money. | `pf.average_down`, `research.stock`, `news.search`, `filings.idx_disclosures`, `strategy.grades`, `screener.scan`, `research.coin` |
+| `stage-sizer` | opus | Runs the add plan through the maths — lots per stage, break-even and loss at the cancel level after each, every limit check, the move. | `pf.average_down`, `risk.check` |
 
 **Knowledge** (vault notes read, with their use): lead: [[Averaging Down]] (sizing), [[Kelly Criterion]] (sizing), [[Portfolio Rules]] (sizing), [[2026-12-04 Averaging down on IDX]] (evidence), [[2026-12-04 Averaging down on US and crypto]] (evidence), [[2026-12-04 Scorecard of the average-down plans]] (evidence), [[2026-11-26 Stop on close and scale-in on IDX]] (evidence), [[Market Breadth]] (evidence), [[Scale-In and Stop on Close]] (context), [[Short-Term Reversal]] (context), [[Cross-Sectional Momentum]] (context), [[IDX Stock Analysis Metrics]] (method), [[Earnings Quality]] (method), [[Balance Sheet Stress]] (method), [[Bagger Readiness Score]] (context), [[Special Situations (PKPU)]] (context), [[IDX Stock Analysis Sources]] (source), [[IDX Daily Brief]] (method), [[2026-11-25 IDX Brief outlook study]] (evidence), [[2026-11-24 IDX Brief day-by-day]] (evidence), [[2026-12-10 Brief conformal bands]] (evidence), [[Position Cost Distribution]] (method), [[Crypto]] (context), [[Strategy Grades]] (evidence); `level-planner`: [[Averaging Down]] (sizing), [[Scale-In and Stop on Close]] (context), [[2026-12-04 Scorecard of the average-down plans]] (evidence), [[2026-11-26 Stop on close and scale-in on IDX]] (evidence), [[IDX Stock Analysis Metrics]] (method), [[Earnings Quality]] (method), [[Balance Sheet Stress]] (method), [[Bagger Readiness Score]] (context), [[Special Situations (PKPU)]] (context), [[IDX Stock Analysis Sources]] (source), [[Position Cost Distribution]] (method), [[Support and Resistance]] (method), [[Volume Profile]] (method), [[Dow Theory]] (method), [[Trend Line]] (method), [[Liquidity Sweep]] (method), [[CISD]] (method), [[Order Block]] (method), [[Supply and Demand Zones]] (method), [[Point of Interest]] (method), [[SR Flip]] (method), [[Data Sources]] (source), [[Chart Construction]] (method); `market-gate`: [[2026-12-04 Averaging down on IDX]] (evidence), [[2026-12-04 Averaging down on US and crypto]] (evidence), [[Market Breadth]] (evidence), [[Averaging Down]] (context), [[IDX Daily Brief]] (method), [[2026-11-25 IDX Brief outlook study]] (evidence), [[2026-11-24 IDX Brief day-by-day]] (evidence), [[2026-12-10 Brief conformal bands]] (evidence), [[2026-11-26 IHSG direction model]] (evidence), [[2026-12-09 IDX brief backtest]] (evidence), [[2026-12-10 Brief challengers and calibration]] (evidence), [[2026-12-10 Brief models round 12]] (context), [[2026-11-29 Crypto brief bull or bear check]] (evidence), [[2026-12-01 Crypto hourly forecast]] (evidence), [[2026-12-09 Crypto brief backtest]] (evidence), [[Data Sources]] (source), [[Chart Construction]] (method); `position-reader`: [[Averaging Down]] (sizing), [[Kelly Criterion]] (sizing), [[2026-12-04 Averaging down on IDX]] (evidence), [[2026-12-04 Averaging down on US and crypto]] (evidence), [[2026-12-04 Scorecard of the average-down plans]] (evidence), [[Data Sources]] (source), [[Chart Construction]] (method); `re-underwriter`: [[2026-12-04 Averaging down on IDX]] (evidence), [[2026-12-04 Averaging down on US and crypto]] (evidence), [[2026-12-04 Scorecard of the average-down plans]] (evidence), [[Averaging Down]] (context), [[Cross-Sectional Momentum]] (context), [[Short-Term Reversal]] (context), [[Kelly Criterion]] (sizing), [[IDX Stock Analysis Metrics]] (method), [[Earnings Quality]] (method), [[Balance Sheet Stress]] (method), [[Bagger Readiness Score]] (context), [[Scale-In and Stop on Close]] (context), [[Special Situations (PKPU)]] (context), [[IDX Stock Analysis Sources]] (source), [[Strategy Grades]] (evidence), [[Position Cost Distribution]] (method), [[Crypto]] (context); `stage-sizer`: [[Averaging Down]] (sizing), [[Kelly Criterion]] (sizing), [[Portfolio Rules]] (sizing), [[2026-12-04 Averaging down on IDX]] (evidence), [[2026-12-04 Averaging down on US and crypto]] (evidence), [[2026-12-04 Scorecard of the average-down plans]] (evidence)
 
@@ -570,7 +571,7 @@ flowchart TD
 
 ### Quant / Backtest Desk
 
-`backtest` · model **sonnet** · enabled
+`backtest` · model **opus** · enabled
 
 > Turns a strategy spec into a backtesting.py strategy, tests it with realistic costs, tries hard to break it (walk-forward, Monte Carlo, cost stress), reports honestly, and forward-tests survivors on paper.
 
@@ -613,19 +614,19 @@ flowchart TD
 | Subagent | Model | Job | Tools |
 |---|---|---|---|
 | `data-prep` | haiku | Pulls, cleans and splits historical data (in-sample / out-of-sample) without leakage. | `data.ohlcv`, `data.trades`, `data.funding` |
-| `forward-tester` | haiku | Runs survivors on live data in paper mode, logs every signal, compares live vs backtest expectancy. | `fwd.bot`, `fwd.brief`, `fwd.paper_start`, `fwd.paper_status`, `tv.webhook_inbox`, `vault.write` |
-| `optimizer` | haiku | Constrained parameter search on in-sample data only; prefers stable plateaus over sharp peaks. | `bt.optimize` |
-| `reporter` | haiku | Writes the backtest report note, updates the strategy spec status, exports Pine for TradingView checks. | `bt.report`, `vault.read`, `vault.write`, `tv.pine_export` |
-| `strategy-coder` | sonnet | Translates a vault strategy spec into a backtesting.py Strategy class using shared ta/ detectors. | `vault.read`, `code.write`, `ta.structure`, `ta.zones`, `ta.indicators`, `ta.sessions`, `ta.volume_profile`, `ta.volatility` |
-| `validator` | sonnet | Tries to break the strategy — walk-forward, held-out OOS, Monte Carlo, cost stress, regimes, other symbols. | `bt.run`, `bt.walk_forward`, `bt.monte_carlo`, `backtest.trade_independence` |
+| `forward-tester` | sonnet | Runs survivors on live data in paper mode, logs every signal, compares live vs backtest expectancy. | `fwd.bot`, `fwd.brief`, `fwd.paper_start`, `fwd.paper_status`, `tv.webhook_inbox`, `vault.write` |
+| `optimizer` | opus | Constrained parameter search on in-sample data only; prefers stable plateaus over sharp peaks. | `bt.optimize` |
+| `reporter` | sonnet | Writes the backtest report note, updates the strategy spec status, exports Pine for TradingView checks. | `bt.report`, `vault.read`, `vault.write`, `tv.pine_export` |
+| `strategy-coder` | opus | Translates a vault strategy spec into a backtesting.py Strategy class using shared ta/ detectors. | `vault.read`, `code.write`, `ta.structure`, `ta.zones`, `ta.indicators`, `ta.sessions`, `ta.volume_profile`, `ta.volatility` |
+| `validator` | opus | Tries to break the strategy — walk-forward, held-out OOS, Monte Carlo, cost stress, regimes, other symbols. | `bt.run`, `bt.walk_forward`, `bt.monte_carlo`, `backtest.trade_independence` |
 
-**Knowledge** (vault notes read, with their use): lead: [[Data Sources]] (source), [[Market Theories]] (evidence), [[2026-11-27 Time-series tests on IDX]] (evidence), [[2026-11-27 Quant anomalies on IDX]] (evidence), [[2026-11-28 Crypto strategy lab]] (evidence), [[Time-Series Tests for Trading]] (method), [[Deflated Sharpe Ratio and Backtest Overfitting]] (method), [[Autocorrelation and Ljung-Box]] (method), [[Fat Tails and Jarque-Bera]] (method), [[Probability and Statistics for Trading]] (method), [[Calculus for Trading]] (method), [[Strategy Grades]] (evidence); `data-prep`: [[IDX Stock Analysis Sources]] (source), [[Data Sources]] (source), [[Chart Construction]] (method); `forward-tester`: [[IDX Brief Picks]] (evidence), [[Strategy Grades]] (evidence), [[2026-12-10 Forward bot early exits]] (evidence), [[2026-12-03 Sniper limit entries and the bot guard]] (evidence), [[2026-12-04 Crypto strategies round 6, brute force]] (evidence), [[2026-12-04 Crypto strategies round 7, new sources]] (evidence), [[2026-12-07 Crypto strategies round 10]] (evidence), [[2026-12-08 Crypto strategies round 11]] (evidence), [[Crypto research ledger]] (evidence), [[IDX research ledger]] (evidence), [[2026-12-22 Strategies round 16]] (evidence), [[2026-12-22 Strategies round 17]] (evidence), [[Crypto Flow Book]] (evidence), [[2026-12-05 Bot level-limit plans, 2020-2026 backtest]] (evidence), [[2026-12-05 IDX strategies round 7, trade anatomy]] (evidence), [[2026-12-05 Strategies round 8, new sources and structure]] (evidence), [[Crypto Forced-Flow Book]] (evidence), [[2026-12-13 Strategies round 15]] (evidence); `optimizer`: [[Probability and Statistics for Trading]] (method), [[Calculus for Trading]] (method); `reporter`: [[Strategy Grades]] (evidence); `strategy-coder`: [[ICT]] (method), [[SMC]] (method), [[Orderflow]] (method), [[Indicators]] (method), [[Other Frameworks]] (method), [[Fib 0.75 Area]] (method), [[Golden Zone (Fibonacci)]] (method), [[Harmonic Patterns]] (method), [[Elliott Wave]] (method), [[Chart Patterns]] (method), [[Candlestick Patterns]] (method), [[Pivot Points]] (method), [[Fibonacci Retracement]] (method), [[Support and Resistance]] (method), [[Dow Theory]] (method), [[Trend Line]] (method), [[Liquidity Sweep]] (method), [[CISD]] (method), [[Order Block]] (method), [[Supply and Demand Zones]] (method), [[Point of Interest]] (method), [[SR Flip]] (method), [[RSI]] (method), [[MACD]] (method), [[Stochastic Oscillator]] (method), [[Stochastic RSI]] (method), [[VWAP]] (method), [[Mean Reversion Extremes]] (method), [[Power of Three]] (method), [[Volume Profile]] (method), [[HVN and LVN]] (method), [[Market Profile]] (method), [[Volatility Estimators]] (sizing), [[Itô's Lemma]] (sizing); `validator`: [[Market Theories]] (evidence), [[Strategy Grades]] (evidence), [[2026-11-27 Time-series tests on IDX]] (evidence), [[2026-11-27 Quant anomalies on IDX]] (evidence), [[Deflated Sharpe Ratio and Backtest Overfitting]] (method), [[Autocorrelation and Ljung-Box]] (method), [[Fat Tails and Jarque-Bera]] (method), [[Maximum Drawdown and Time Under Water]] (method), [[Value at Risk and Expected Shortfall]] (method), [[Random Walk]] (method), [[Probability and Statistics for Trading]] (method)
+**Knowledge** (vault notes read, with their use): lead: [[Data Sources]] (source), [[Market Theories]] (evidence), [[2026-11-27 Time-series tests on IDX]] (evidence), [[2026-11-27 Quant anomalies on IDX]] (evidence), [[2026-11-28 Crypto strategy lab]] (evidence), [[Time-Series Tests for Trading]] (method), [[Deflated Sharpe Ratio and Backtest Overfitting]] (method), [[Autocorrelation and Ljung-Box]] (method), [[Fat Tails and Jarque-Bera]] (method), [[Probability and Statistics for Trading]] (method), [[Calculus for Trading]] (method), [[Strategy Grades]] (evidence); `data-prep`: [[IDX Stock Analysis Sources]] (source), [[Data Sources]] (source), [[Chart Construction]] (method); `forward-tester`: [[IDX Brief Picks]] (evidence), [[Strategy Grades]] (evidence), [[2026-12-10 Forward bot early exits]] (evidence), [[2026-12-03 Sniper limit entries and the bot guard]] (evidence), [[2026-12-04 Crypto strategies round 6, brute force]] (evidence), [[2026-12-04 Crypto strategies round 7, new sources]] (evidence), [[2026-12-07 Crypto strategies round 10]] (evidence), [[2026-12-08 Crypto strategies round 11]] (evidence), [[Crypto research ledger]] (evidence), [[IDX research ledger]] (evidence), [[2026-12-22 Strategies round 16]] (evidence), [[2026-12-22 Strategies round 17]] (evidence), [[Crypto Flow Book]] (evidence), [[Crypto Trend Majors]] (evidence), [[2026-12-05 Bot level-limit plans, 2020-2026 backtest]] (evidence), [[2026-12-05 IDX strategies round 7, trade anatomy]] (evidence), [[2026-12-05 Strategies round 8, new sources and structure]] (evidence), [[Crypto Forced-Flow Book]] (evidence), [[2026-12-13 Strategies round 15]] (evidence); `optimizer`: [[Probability and Statistics for Trading]] (method), [[Calculus for Trading]] (method); `reporter`: [[Strategy Grades]] (evidence); `strategy-coder`: [[ICT]] (method), [[SMC]] (method), [[Orderflow]] (method), [[Indicators]] (method), [[Other Frameworks]] (method), [[Fib 0.75 Area]] (method), [[Golden Zone (Fibonacci)]] (method), [[Harmonic Patterns]] (method), [[Elliott Wave]] (method), [[Chart Patterns]] (method), [[Candlestick Patterns]] (method), [[Pivot Points]] (method), [[Fibonacci Retracement]] (method), [[Support and Resistance]] (method), [[Dow Theory]] (method), [[Trend Line]] (method), [[Liquidity Sweep]] (method), [[CISD]] (method), [[Order Block]] (method), [[Supply and Demand Zones]] (method), [[Point of Interest]] (method), [[SR Flip]] (method), [[RSI]] (method), [[MACD]] (method), [[Stochastic Oscillator]] (method), [[Stochastic RSI]] (method), [[VWAP]] (method), [[Mean Reversion Extremes]] (method), [[Power of Three]] (method), [[Volume Profile]] (method), [[HVN and LVN]] (method), [[Market Profile]] (method), [[Volatility Estimators]] (sizing), [[Itô's Lemma]] (sizing); `validator`: [[Market Theories]] (evidence), [[Strategy Grades]] (evidence), [[2026-11-27 Time-series tests on IDX]] (evidence), [[2026-11-27 Quant anomalies on IDX]] (evidence), [[Deflated Sharpe Ratio and Backtest Overfitting]] (method), [[Autocorrelation and Ljung-Box]] (method), [[Fat Tails and Jarque-Bera]] (method), [[Maximum Drawdown and Time Under Water]] (method), [[Value at Risk and Expected Shortfall]] (method), [[Random Walk]] (method), [[Probability and Statistics for Trading]] (method)
 
 **Outputs:** {'code': 'src/edgewise/strategies/{family}/{name}.py'}; {'vault': '40-Backtests/{date} {strategy} {symbol} {tf}.md'}
 
 ### Insider & On-chain Desk
 
-`insider` · model **sonnet** · enabled
+`insider` · model **opus** · enabled
 
 > Tracks what informed participants are doing: insiders and major holders for stocks, whales, smart wallets and exchange flows for crypto. Public data only.
 
@@ -665,12 +666,12 @@ flowchart TD
 
 | Subagent | Model | Job | Tools |
 |---|---|---|---|
-| `exchange-flows` | haiku | Net CEX inflow/outflow, stablecoin exchange flows and derivatives context for a token. | `onchain.exchange_flows`, `onchain.stablecoins`, `onchain.positioning`, `data.funding` |
-| `holder-analyst` | haiku | Holder distribution and contract risk — concentration, dev wallets, snipers, LP lock, mint authority (rug risk). | `onchain.holders`, `onchain.contract_risk`, `onchain.dex_pairs` |
-| `idx-ownership` | haiku | IDX ownership signals — KSEI ≥5% holder changes, director dealings, buybacks, foreign flow, broker accumulation. | `filings.idx_disclosures`, `data.ohlcv`, `research.stock` |
-| `sec-insiders` | haiku | US insider transactions (Form 4) and institutional holding changes (13F). | `filings.sec_form4`, `filings.sec_13f` |
-| `smart-money` | haiku | Wallets with a proven track record — what they're buying or selling in this token and its narrative. | `onchain.smart_money`, `onchain.wallet`, `onchain.transfers` |
-| `whale-tracker` | haiku | Large wallets and transfers for a token — who is accumulating or distributing. | `onchain.transfers`, `onchain.wallet`, `onchain.holders` |
+| `exchange-flows` | sonnet | Net CEX inflow/outflow, stablecoin exchange flows and derivatives context for a token. | `onchain.exchange_flows`, `onchain.stablecoins`, `onchain.positioning`, `data.funding` |
+| `holder-analyst` | sonnet | Holder distribution and contract risk — concentration, dev wallets, snipers, LP lock, mint authority (rug risk). | `onchain.holders`, `onchain.contract_risk`, `onchain.dex_pairs` |
+| `idx-ownership` | sonnet | IDX ownership signals — KSEI ≥5% holder changes, director dealings, buybacks, foreign flow, broker accumulation. | `filings.idx_disclosures`, `data.ohlcv`, `research.stock` |
+| `sec-insiders` | sonnet | US insider transactions (Form 4) and institutional holding changes (13F). | `filings.sec_form4`, `filings.sec_13f` |
+| `smart-money` | sonnet | Wallets with a proven track record — what they're buying or selling in this token and its narrative. | `onchain.smart_money`, `onchain.wallet`, `onchain.transfers` |
+| `whale-tracker` | sonnet | Large wallets and transfers for a token — who is accumulating or distributing. | `onchain.transfers`, `onchain.wallet`, `onchain.holders` |
 
 **Knowledge** (vault notes read, with their use): lead: [[IDX]] (context), [[US]] (context), [[Crypto]] (context), [[Market Data Levels (L1 L2 L3)]] (context), [[High-Volume Return Premium]] (context), [[On-chain Data Sources]] (source); `exchange-flows`: [[Liquidation Heatmap]] (context), [[Crypto]] (context), [[Market Data Levels (L1 L2 L3)]] (context), [[On-chain Data Sources]] (source); `holder-analyst`: [[Crypto]] (context); `idx-ownership`: [[IDX Stock Analysis Metrics]] (method), [[IDX Stock Analysis Sources]] (source), [[Data Sources]] (source), [[Chart Construction]] (method), [[Earnings Quality]] (method), [[Balance Sheet Stress]] (method), [[Bagger Readiness Score]] (context), [[Scale-In and Stop on Close]] (context), [[Special Situations (PKPU)]] (context); `sec-insiders`: [[US]] (context); `smart-money`: [[Crypto]] (context), [[On-chain Data Sources]] (source); `whale-tracker`: [[Crypto]] (context), [[Market Data Levels (L1 L2 L3)]] (context), [[On-chain Data Sources]] (source)
 
@@ -678,7 +679,7 @@ flowchart TD
 
 ### Theo
 
-`lemma` · model **sonnet** · enabled
+`lemma` · model **opus** · enabled
 
 > Lemma's own assistant. Answers any market question in plain words a beginner understands, without losing the detail an analyst needs: reads the app's measured data first, checks the web for what changed and why, says what is known, what is only a lean, and the one or two details that matter most. Draws the answer as tiles and charts.
 
@@ -712,7 +713,7 @@ flowchart TD
 
 ### News Desk
 
-`news` · model **haiku** · enabled
+`news` · model **sonnet** · enabled
 
 > Pulls news, filings and events for a symbol, watchlist or the portfolio; scores what actually moves price; flags upcoming catalysts; writes a short "so what" brief.
 
@@ -747,7 +748,7 @@ flowchart TD
 |---|---|---|---|
 | `calendar` | haiku | Next-7-day catalysts — macro, earnings, dividends, corporate actions, unlocks, index rebalances. | `news.calendar`, `lse.economic_calendar`, `lse.series` |
 | `collector` | haiku | Pulls news, filings and disclosures for the scope; dedupes and tags entity, type and source reliability. | `news.feed`, `news.breaking`, `news.search`, `filings.idx_disclosures`, `filings.sec_filings` |
-| `impact-scorer` | haiku | Scores each item's expected direction, magnitude and horizon, and checks if it's already priced in. | `data.ohlcv`, `data.quote` |
+| `impact-scorer` | sonnet | Scores each item's expected direction, magnitude and horizon, and checks if it's already priced in. | `data.ohlcv`, `data.quote` |
 | `summarizer` | sonnet | Writes the "so what" news brief tied to Rassam's positions, plans and watchlist; for one stock, combines the news with its fundamentals into a conclusion. | `brief.crypto`, `vault.read`, `pf.positions`, `news.search`, `data.fundamentals`, `brief.idx` |
 
 **Knowledge** (vault notes read, with their use): lead: [[IDX Daily Brief]] (context), [[Sector Contribution]] (context), [[Turn-of-the-Month Effect]] (context), [[Market Theories]] (evidence), [[2026-11-26 IDX earnings-quality sweep]] (evidence), [[2026-11-27 Time-series tests on IDX]] (evidence), [[2026-11-25 IDX Brief outlook study]] (evidence), [[2026-11-24 IDX Brief day-by-day]] (evidence), [[2026-12-10 Brief conformal bands]] (evidence), [[2026-11-26 IDX sector contribution to index moves]] (evidence); `calendar`: [[Max Pain]] (context), [[Earnings Surprise and Drift]] (context), [[VIX Term Structure]] (context), [[Index Rebalancing Effect]] (context), [[Merger Arbitrage]] (context), [[LSE Data]] (source); `collector`: [[Data Sources]] (source); `impact-scorer`: [[Earnings Surprise and Drift]] (context), [[VIX]] (context), [[Yield Curve]] (context), [[Dollar and Emerging Markets]] (context), [[Real Yields and Gold]] (context), [[Liquidity and Credit]] (context), [[Market Theories]] (evidence), [[2026-11-25 IDX Brief outlook study]] (evidence), [[2026-11-27 Time-series tests on IDX]] (evidence), [[Data Sources]] (source), [[Chart Construction]] (method); `summarizer`: [[IDX Daily Brief]] (context), [[IDX]] (context), [[US]] (context), [[Crypto]] (context), [[2026-11-29 Crypto brief bull or bear check]] (evidence), [[2026-12-01 Crypto hourly forecast]] (evidence), [[2026-12-09 Crypto brief backtest]] (evidence), [[2026-12-10 Brief conformal bands]] (evidence), [[2026-12-10 Brief challengers and calibration]] (evidence), [[2026-12-10 Brief models round 12]] (context), [[Valuation Ratios]] (method), [[Quality and Profitability]] (method), [[Earnings Surprise and Drift]] (method), [[2026-11-25 IDX Brief outlook study]] (evidence), [[2026-11-24 IDX Brief day-by-day]] (evidence)
@@ -756,7 +757,7 @@ flowchart TD
 
 ### Portfolio Manager
 
-`portfolio` · model **sonnet** · enabled
+`portfolio` · model **opus** · enabled
 
 > Keeps the whole book in view: positions, exposure, correlation, drawdown, performance by strategy/market/setup, and concrete improvements to Rassam's process and rules.
 
@@ -790,9 +791,9 @@ flowchart TD
 | Subagent | Model | Job | Tools |
 |---|---|---|---|
 | `coach` | sonnet | Turns stats and risk findings into three concrete process improvements; proposes rule changes for approval. | `vault.read`, `vault.write` |
-| `performance-analyst` | haiku | Journal statistics — expectancy, R-multiples, by strategy/market/setup/time, plan adherence, MAE/MFE. | `pf.journal`, `pf.metrics` |
+| `performance-analyst` | opus | Journal statistics — expectancy, R-multiples, by strategy/market/setup/time, plan adherence, MAE/MFE. | `pf.journal`, `pf.metrics` |
 | `position-tracker` | haiku | Loads holdings, marks to market in base currency, flags positions without stop/plan or near levels. | `pf.positions`, `data.quote`, `vault.read` |
-| `risk-monitor` | haiku | Exposure, correlation clusters, open risk, drawdown and event risk vs config/risk.yaml limits. | `pf.metrics`, `risk.check`, `data.ohlcv`, `news.calendar`, `quant.capm`, `quant.macro`, `quant.vol_outlook`, `quant.risk_profile`, `quant.option_implied`, `quant.garch`, `quant.pca`, `quant.correlation` |
+| `risk-monitor` | opus | Exposure, correlation clusters, open risk, drawdown and event risk vs config/risk.yaml limits. | `pf.metrics`, `risk.check`, `data.ohlcv`, `news.calendar`, `quant.capm`, `quant.macro`, `quant.vol_outlook`, `quant.risk_profile`, `quant.option_implied`, `quant.garch`, `quant.pca`, `quant.correlation` |
 
 **Knowledge** (vault notes read, with their use): lead: [[Portfolio Rules]] (method), [[Cointegration and Pairs]] (method), [[Volatility Targeting and Managed Portfolios]] (sizing), [[Kelly Criterion]] (sizing), [[Fat Tails and Jarque-Bera]] (sizing), [[Averaging Down]] (context), [[2026-12-04 Averaging down on IDX]] (evidence), [[2026-12-04 Averaging down on US and crypto]] (evidence), [[2026-12-04 Scorecard of the average-down plans]] (evidence); `coach`: [[Market Theories]] (evidence), [[Strategy Grades]] (evidence); `performance-analyst`: [[Probability and Statistics for Trading]] (method), [[Autocorrelation and Ljung-Box]] (method), [[Deflated Sharpe Ratio and Backtest Overfitting]] (method), [[Maximum Drawdown and Time Under Water]] (method); `position-tracker`: [[Portfolio Rules]] (method); `risk-monitor`: [[Volatility Estimators]] (sizing), [[Linear Algebra for Trading]] (sizing), [[Volatility Targeting and Managed Portfolios]] (sizing), [[Fat Tails and Jarque-Bera]] (sizing), [[GARCH]] (sizing), [[VIX]] (context), [[Cointegration and Pairs]] (method), [[Value at Risk and Expected Shortfall]] (method), [[Maximum Drawdown and Time Under Water]] (method), [[Principal component analysis]] (method), [[Pearson Correlation]] (method), [[Portfolio Rules]] (method), [[Data Sources]] (source), [[Chart Construction]] (method), [[CAPM and Beta]] (sizing), [[Factor Models]] (context), [[Low-Beta Anomaly]] (context), [[Yield Curve]] (context), [[Real Yields and Gold]] (context), [[Dollar and Emerging Markets]] (context), [[Liquidity and Credit]] (context), [[Fed Policy Rates and Funding]] (context), [[Stochastic Models]] (sizing), [[Random Walk]] (method), [[Implied Volatility Skew]] (context), [[2026-12-05 GARCH forecasts, measured]] (evidence), [[2026-12-05 Factor structure by PCA, measured]] (evidence)
 
@@ -800,7 +801,7 @@ flowchart TD
 
 ### Pump Reviewer
 
-`pump-review` · model **haiku** · enabled
+`pump-review` · model **opus** · enabled
 
 > Checks the IDX stocks the free pump rule flags most against news and exchange notices (UMA, suspensions, special monitoring board) and labels each manipulated, genuine or unclear, so backtests can skip pump-and-dumps. For crypto, judges the fastest USDT-perp movers (organic news or coordinated pump, funding and OI extremes) and gives a long, short or stand-aside paper call with entry, stop, invalidation and the case against.
 
@@ -883,8 +884,8 @@ flowchart TD
 |---|---|---|---|
 | `chief-analyst` | opus | The one Opus brain of the Research Analyst. Checks every report, does the valuation maths, scores the asset and gives the verdict. | `research.pack`, `data.fundamentals`, `data.ohlcv`, `news.search`, `vault.read`, `quant.macro`, `quant.capm`, `research.stock`, `research.coin`, `research.concepts` |
 | `fundamentals` | sonnet | Business quality, growth, balance sheet and valuation for an IDX or US listed company. | `data.fundamentals`, `data.ohlcv`, `filings.idx_disclosures`, `filings.sec_filings`, `news.search`, `quant.macro`, `quant.capm`, `research.stock`, `research.company_docs` |
-| `peers` | haiku | Relative valuation and relative strength versus 3–5 comparable stocks or tokens. | `data.fundamentals`, `data.ohlcv`, `data.token_info`, `ta.indicators`, `quant.coint` |
-| `sentiment` | haiku | Narrative, social attention and positioning — is the trade crowded? | `news.search`, `news.social`, `data.funding`, `filings.idx_disclosures`, `lse.options_flow`, `quant.crossvenue` |
+| `peers` | sonnet | Relative valuation and relative strength versus 3–5 comparable stocks or tokens. | `data.fundamentals`, `data.ohlcv`, `data.token_info`, `ta.indicators`, `quant.coint` |
+| `sentiment` | sonnet | Narrative, social attention and positioning — is the trade crowded? | `news.search`, `news.social`, `data.funding`, `filings.idx_disclosures`, `lse.options_flow`, `quant.crossvenue` |
 | `technicals` | sonnet | Top-down multi-timeframe technical map — structure, key levels, ICT/SMC zones, volume profile. | `research.pack`, `data.ohlcv`, `ta.indicators`, `ta.structure`, `ta.zones`, `ta.volume_profile`, `ta.sessions`, `quant.vix`, `quant.gex`, `quant.macro`, `quant.options_book`, `quant.option_implied`, `quant.diagnostics`, `research.stock`, `research.coin`, `lse.candles`, `quant.garch` |
 | `tokenomics` | sonnet | Supply, unlocks, value accrual and holder concentration for a crypto asset (majors to memecoins). | `data.token_info`, `onchain.holders`, `onchain.contract_risk`, `news.search` |
 
@@ -932,10 +933,10 @@ flowchart TD
 | Subagent | Model | Job | Tools |
 |---|---|---|---|
 | `final-call` | opus | Opus final call on the hunt's take candidates. Defaults to skip; a take needs stacked, independent confirmation and no unresolved red flag. | `screen.hunt`, `screener.decide`, `strategy.grades`, `vault.read`, `news.search`, `research.pack`, `brief.idx` |
-| `forward-picker-idx` | haiku | Rates every IDX stock setup the IDX forward-testing bot takes on paper (it takes all of them, near-misses included) with how confident it is in each, which sets the size. Called by code, once a check, while the IDX bot is playing. |  |
-| `forward-picker` | haiku | Hand-picks which of the Screener's crypto setups the forward-testing bot takes on paper (many, never all) and how confident it is in each. Called by code, once a check, while the bot is playing. |  |
+| `forward-picker-idx` | sonnet | Rates every IDX stock setup the IDX forward-testing bot takes on paper (it takes all of them, near-misses included) with how confident it is in each, which sets the size. Called by code, once a check, while the IDX bot is playing. |  |
+| `forward-picker` | sonnet | Hand-picks which of the Screener's crypto setups the forward-testing bot takes on paper (many, never all) and how confident it is in each. Called by code, once a check, while the bot is playing. |  |
 | `hunter` | haiku | Runs the coded hunt (scan, confirmations, graded strategy signals, plans, risk, gate) and returns the run summary. | `screen.hunt`, `strategy.grades` |
-| `memecoin-scanner` | haiku | Scans new DEX pairs for liquidity, momentum and safety; auto-excludes rug-risk contracts. | `onchain.dex_pairs`, `onchain.holders`, `onchain.contract_risk`, `news.social` |
+| `memecoin-scanner` | sonnet | Scans new DEX pairs for liquidity, momentum and safety; auto-excludes rug-risk contracts. | `onchain.dex_pairs`, `onchain.holders`, `onchain.contract_risk`, `news.social` |
 | `reviewer` | sonnet | Runs the learning loop and turns resolved mistakes into short written lessons for the next final call. | `screener.learn`, `vault.read`, `vault.write` |
 
 **Knowledge** (vault notes read, with their use): lead: [[Market Theories]] (evidence), [[Strategy Grades]] (evidence), [[Market Breadth]] (evidence), [[2026-11-26 IDX sector contribution to index moves]] (evidence), [[2026-11-26 IDX earnings-quality sweep]] (evidence), [[2026-11-26 Four new IDX ideas, event study]] (evidence), [[2026-11-27 Time-series tests on IDX]] (evidence), [[2026-11-27 Quant anomalies on IDX]] (evidence), [[2026-11-28 Why the IDX strategies gave no picks]] (evidence), [[2026-11-28 Crypto strategy lab]] (evidence), [[Sector Contribution]] (context), [[Bagger Readiness Score]] (context), [[Special Situations (PKPU)]] (context), [[52-Week High Anchoring]] (context), [[MAX Effect (Lottery Stocks)]] (context), [[Amihud Illiquidity]] (context), [[High-Volume Return Premium]] (context), [[Short-Term Reversal]] (context), [[2026-11-29 Crypto brief bull or bear check]] (evidence), [[2026-12-01 Crypto hourly forecast]] (evidence), [[2026-12-09 Crypto brief backtest]] (evidence), [[2026-12-10 Brief conformal bands]] (evidence), [[2026-12-10 Brief challengers and calibration]] (evidence), [[2026-12-10 Brief models round 12]] (context), [[Screener Lessons]] (evidence), [[Time-Series Tests for Trading]] (method), [[Variance Ratio and Hurst]] (method), [[Autocorrelation and Ljung-Box]] (method), [[Fat Tails and Jarque-Bera]] (sizing), [[Combining Signals and Confluence]] (method), [[Fibonacci Retracement]] (evidence), [[Candlestick Patterns]] (evidence), [[Liquidity Sweep]] (evidence); `final-call`: [[Market Theories]] (evidence), [[Screener Lessons]] (evidence), [[VIX]] (context), [[52-Week High Anchoring]] (context), [[MAX Effect (Lottery Stocks)]] (context), [[Strategy Grades]] (evidence), [[Position Cost Distribution]] (method), [[Support and Resistance]] (method), [[Volume Profile]] (method), [[IDX Daily Brief]] (method), [[2026-11-25 IDX Brief outlook study]] (evidence), [[2026-11-24 IDX Brief day-by-day]] (evidence), [[2026-12-10 Brief conformal bands]] (evidence); `hunter`: [[Volatility Estimators]] (sizing), [[IDX Daily Brief]] (context), [[Screener Lessons]] (evidence), [[Market Theories]] (evidence), [[Strategy Grades]] (evidence); `memecoin-scanner`: [[Crypto]] (context), [[Liquidation Heatmap]] (context); `reviewer`: [[Market Theories]] (evidence), [[Screener Lessons]] (evidence)
@@ -980,8 +981,8 @@ flowchart TD
 | design | strategy-designer | mode == build |  |
 | critique | edge-critic | mode == build |  |
 | finalize | self | mode == build | Apply fixes, write strategies/<slug>.yaml (with summary:) and the spec note (status spec) |
-| test | self | mode == build | make validate, make backtest, at most 3 versions (one change each), verdict against backtest_gates with result ids |
-| improve | self | mode == improve | Diagnose the latest result, at most 3 changes, write <slug>-vN.yaml, backtest old and new on the same data, compare |
+| test | self | mode == build | make validate, make backtest, as many versions as it needs, verdict against backtest_gates with result ids |
+| improve | self | mode == improve | Diagnose the latest result, change what the evidence points to, write <slug>-vN.yaml, backtest old and new on the same data, compare |
 
 | Subagent | Model | Job | Tools |
 |---|---|---|---|
@@ -989,13 +990,13 @@ flowchart TD
 | `edge-critic` | opus | Attacks the spec — lookahead/repainting, discretion leaks, overfitting risk, edge rationale, cost sensitivity. | `vault.read`, `vault.search`, `research.concepts` |
 | `strategy-designer` | opus | Writes the full strategy spec — bias, setup, trigger, stop, exits, management, sizing, filters, params, hypothesis. | `vault.read`, `research.concepts` |
 
-**Knowledge** (vault notes read, with their use): lead: [[Market Theories]] (evidence), [[Strategy Grades]] (evidence), [[Market Breadth]] (evidence), [[2026-11-26 Why known setups fail on IDX]] (evidence), [[2026-11-26 Stop on close and scale-in on IDX]] (evidence), [[2026-11-26 Four new IDX ideas, event study]] (evidence), [[2026-11-27 Time-series tests on IDX]] (evidence), [[2026-11-27 Quant anomalies on IDX]] (evidence), [[2026-11-28 Why the IDX strategies gave no picks]] (evidence), [[2026-11-28 Crypto strategy lab]] (evidence), [[2026-12-05 Quant concepts round 9]] (evidence), [[2026-12-13 LIT AMD research]] (evidence), [[Quant]] (method), [[Time-Series Tests for Trading]] (method), [[Deflated Sharpe Ratio and Backtest Overfitting]] (method), [[Triple Barrier and Meta-Labeling]] (method), [[Fundamental Law of Active Management]] (method), [[Regime Switching Models]] (method), [[Scale-In and Stop on Close]] (context), [[Sector Contribution]] (context), [[Probability and Statistics for Trading]] (method), [[Calculus for Trading]] (method), [[Variance Ratio and Hurst]] (method), [[Autocorrelation and Ljung-Box]] (method), [[Fat Tails and Jarque-Bera]] (sizing), [[Combining Signals and Confluence]] (method), [[Fibonacci Retracement]] (evidence), [[Candlestick Patterns]] (evidence), [[Liquidity Sweep]] (evidence); `concept-librarian`: [[ICT]] (method), [[SMC]] (method), [[Orderflow]] (method), [[Indicators]] (method), [[Other Frameworks]] (method), [[Quant]] (method), [[Orochi Framework]] (method), [[Time-Series Tests for Trading]] (method), [[Market Theories]] (evidence); `edge-critic`: [[Market Theories]] (evidence), [[Strategy Grades]] (evidence), [[2026-11-24 IDX Brief day-by-day]] (evidence), [[2026-11-25 IDX Brief outlook study]] (evidence), [[2026-11-27 Time-series tests on IDX]] (evidence), [[2026-11-27 Quant anomalies on IDX]] (evidence), [[2026-12-04 Crypto strategies round 6, brute force]] (evidence), [[2026-12-04 Crypto strategies round 7, new sources]] (evidence), [[2026-12-07 Crypto strategies round 10]] (evidence), [[2026-12-08 Crypto strategies round 11]] (evidence), [[Crypto research ledger]] (evidence), [[IDX research ledger]] (evidence), [[2026-12-22 Strategies round 16]] (evidence), [[2026-12-22 Strategies round 17]] (evidence), [[Crypto Flow Book]] (evidence), [[2026-12-05 IDX strategies round 7, trade anatomy]] (evidence), [[2026-12-05 Strategies round 8, new sources and structure]] (evidence), [[2026-12-10 IDX strategies round 12]] (evidence), [[2026-12-11 Strategies round 13]] (evidence), [[2026-12-05 GARCH forecasts, measured]] (evidence), [[2026-12-05 Gamma scalping, measured]] (evidence), [[2026-12-05 Factor structure by PCA, measured]] (evidence), [[2026-12-05 Kalman filter vs EMA, measured]] (evidence), [[2026-12-05 Polymarket vs stock-implied odds, measured]] (evidence), [[2026-12-05 Quant concepts round 9]] (evidence), [[2026-12-13 Strategies round 15]] (evidence), [[Probability and Statistics for Trading]] (method), [[Stochastic Calculus for Trading]] (method), [[Deflated Sharpe Ratio and Backtest Overfitting]] (method), [[Time-Series Tests for Trading]] (method), [[Random Walk]] (method), [[Statistical Arbitrage]] (method), [[Kalman Filter for Trading]] (method), [[Stop-Loss Placement and Width]] (context), [[Combining Signals and Confluence]] (context), [[Market Breadth]] (evidence), [[Fibonacci Retracement]] (evidence), [[Candlestick Patterns]] (evidence), [[Liquidity Sweep]] (evidence); `strategy-designer`: [[CISD]] (method), [[Inducement]] (method), [[Point of Interest]] (method), [[Power of Three]] (method), [[Harmonic Patterns]] (method), [[Elliott Wave]] (method), [[Chart Patterns]] (method), [[Untested Area After Breakout]] (method), [[Cross-Sectional Momentum]] (method), [[Mean Reversion Extremes]] (method), [[Triple Barrier and Meta-Labeling]] (method), [[Fundamental Law of Active Management]] (method), [[Variance Ratio and Hurst]] (method), [[IDX]] (context), [[US]] (context), [[Crypto]] (context), [[Forex]] (context), [[Commodities]] (context), [[52-Week High Anchoring]] (context), [[Short-Term Reversal]] (context), [[Time-Series Momentum]] (context), [[Idiosyncratic Volatility Puzzle]] (context), [[Stop-Loss Placement and Width]] (context), [[Breakout Entry Timing and Failed Breakouts]] (context), [[Profit Taking and Exit Types]] (context), [[Combining Signals and Confluence]] (context), [[Statistical Arbitrage]] (context), [[Convertible Arbitrage]] (context), [[Index Rebalancing Effect]] (context), [[Merger Arbitrage]] (context), [[Market Theories]] (evidence), [[Strategy Grades]] (evidence), [[2026-11-27 Quant anomalies on IDX]] (evidence), [[2026-12-05 IDX strategies round 7, trade anatomy]] (evidence), [[2026-12-05 Strategies round 8, new sources and structure]] (evidence), [[2026-12-10 IDX strategies round 12]] (evidence), [[2026-12-11 Strategies round 13]] (evidence), [[Market Breadth]] (evidence), [[Fibonacci Retracement]] (evidence), [[Candlestick Patterns]] (evidence), [[Liquidity Sweep]] (evidence)
+**Knowledge** (vault notes read, with their use): lead: [[Market Theories]] (evidence), [[Strategy Grades]] (evidence), [[Market Breadth]] (evidence), [[2026-11-26 Why known setups fail on IDX]] (evidence), [[2026-11-26 Stop on close and scale-in on IDX]] (evidence), [[2026-11-26 Four new IDX ideas, event study]] (evidence), [[2026-11-27 Time-series tests on IDX]] (evidence), [[2026-11-27 Quant anomalies on IDX]] (evidence), [[2026-11-28 Why the IDX strategies gave no picks]] (evidence), [[2026-11-28 Crypto strategy lab]] (evidence), [[2026-12-05 Quant concepts round 9]] (evidence), [[2026-12-13 LIT AMD research]] (evidence), [[Quant]] (method), [[Time-Series Tests for Trading]] (method), [[Deflated Sharpe Ratio and Backtest Overfitting]] (method), [[Triple Barrier and Meta-Labeling]] (method), [[Fundamental Law of Active Management]] (method), [[Regime Switching Models]] (method), [[Scale-In and Stop on Close]] (context), [[Sector Contribution]] (context), [[Probability and Statistics for Trading]] (method), [[Calculus for Trading]] (method), [[Variance Ratio and Hurst]] (method), [[Autocorrelation and Ljung-Box]] (method), [[Fat Tails and Jarque-Bera]] (sizing), [[Combining Signals and Confluence]] (method), [[Fibonacci Retracement]] (evidence), [[Candlestick Patterns]] (evidence), [[Liquidity Sweep]] (evidence); `concept-librarian`: [[ICT]] (method), [[SMC]] (method), [[Orderflow]] (method), [[Indicators]] (method), [[Other Frameworks]] (method), [[Quant]] (method), [[Orochi Framework]] (method), [[Time-Series Tests for Trading]] (method), [[Market Theories]] (evidence); `edge-critic`: [[Market Theories]] (evidence), [[Strategy Grades]] (evidence), [[2026-11-24 IDX Brief day-by-day]] (evidence), [[2026-11-25 IDX Brief outlook study]] (evidence), [[2026-11-27 Time-series tests on IDX]] (evidence), [[2026-11-27 Quant anomalies on IDX]] (evidence), [[2026-12-04 Crypto strategies round 6, brute force]] (evidence), [[2026-12-04 Crypto strategies round 7, new sources]] (evidence), [[2026-12-07 Crypto strategies round 10]] (evidence), [[2026-12-08 Crypto strategies round 11]] (evidence), [[Crypto research ledger]] (evidence), [[IDX research ledger]] (evidence), [[2026-12-22 Strategies round 16]] (evidence), [[2026-12-22 Strategies round 17]] (evidence), [[Crypto Flow Book]] (evidence), [[Crypto Trend Majors]] (evidence), [[2026-12-05 IDX strategies round 7, trade anatomy]] (evidence), [[2026-12-05 Strategies round 8, new sources and structure]] (evidence), [[2026-12-10 IDX strategies round 12]] (evidence), [[2026-12-11 Strategies round 13]] (evidence), [[2026-12-05 GARCH forecasts, measured]] (evidence), [[2026-12-05 Gamma scalping, measured]] (evidence), [[2026-12-05 Factor structure by PCA, measured]] (evidence), [[2026-12-05 Kalman filter vs EMA, measured]] (evidence), [[2026-12-05 Polymarket vs stock-implied odds, measured]] (evidence), [[2026-12-05 Quant concepts round 9]] (evidence), [[2026-12-13 Strategies round 15]] (evidence), [[Probability and Statistics for Trading]] (method), [[Stochastic Calculus for Trading]] (method), [[Deflated Sharpe Ratio and Backtest Overfitting]] (method), [[Time-Series Tests for Trading]] (method), [[Random Walk]] (method), [[Statistical Arbitrage]] (method), [[Kalman Filter for Trading]] (method), [[Stop-Loss Placement and Width]] (context), [[Combining Signals and Confluence]] (context), [[Market Breadth]] (evidence), [[Fibonacci Retracement]] (evidence), [[Candlestick Patterns]] (evidence), [[Liquidity Sweep]] (evidence); `strategy-designer`: [[CISD]] (method), [[Inducement]] (method), [[Point of Interest]] (method), [[Power of Three]] (method), [[Harmonic Patterns]] (method), [[Elliott Wave]] (method), [[Chart Patterns]] (method), [[Untested Area After Breakout]] (method), [[Cross-Sectional Momentum]] (method), [[Mean Reversion Extremes]] (method), [[Triple Barrier and Meta-Labeling]] (method), [[Fundamental Law of Active Management]] (method), [[Variance Ratio and Hurst]] (method), [[IDX]] (context), [[US]] (context), [[Crypto]] (context), [[Forex]] (context), [[Commodities]] (context), [[52-Week High Anchoring]] (context), [[Short-Term Reversal]] (context), [[Time-Series Momentum]] (context), [[Idiosyncratic Volatility Puzzle]] (context), [[Stop-Loss Placement and Width]] (context), [[Breakout Entry Timing and Failed Breakouts]] (context), [[Profit Taking and Exit Types]] (context), [[Combining Signals and Confluence]] (context), [[Statistical Arbitrage]] (context), [[Convertible Arbitrage]] (context), [[Index Rebalancing Effect]] (context), [[Merger Arbitrage]] (context), [[Market Theories]] (evidence), [[Strategy Grades]] (evidence), [[2026-11-27 Quant anomalies on IDX]] (evidence), [[2026-12-05 IDX strategies round 7, trade anatomy]] (evidence), [[2026-12-05 Strategies round 8, new sources and structure]] (evidence), [[2026-12-10 IDX strategies round 12]] (evidence), [[2026-12-11 Strategies round 13]] (evidence), [[Market Breadth]] (evidence), [[Fibonacci Retracement]] (evidence), [[Candlestick Patterns]] (evidence), [[Liquidity Sweep]] (evidence)
 
 **Outputs:** {'vault': '10-Strategies/Strategies/{name}.md'}
 
 ### Trade Planner
 
-`trade-planner` · model **sonnet** · enabled
+`trade-planner` · model **opus** · enabled
 
 > Builds the trade plan: HTF bias, entry zone, stop, targets, R:R, position size, confluence score out of 10, and the strongest argument against taking it.
 
@@ -1031,11 +1032,11 @@ flowchart TD
 
 | Subagent | Model | Job | Tools |
 |---|---|---|---|
-| `bias-reader` | haiku | Higher-timeframe directional bias and draw on liquidity. | `brief.crypto`, `data.ohlcv`, `ta.structure`, `ta.zones`, `ta.sessions`, `quant.vix`, `quant.gex`, `quant.macro`, `quant.options_book`, `brief.idx`, `brief.ihsg_call` |
-| `confluence-scorer` | haiku | Scores the setup 0–10 against a weighted confluence checklist with evidence per item. | `vault.read`, `research.stock`, `research.coin`, `research.concepts` |
-| `devils-advocate` | sonnet | Builds the strongest case against the trade and checks for FOMO / revenge-trade patterns. | `news.search`, `vault.read`, `pf.journal` |
+| `bias-reader` | sonnet | Higher-timeframe directional bias and draw on liquidity. | `brief.crypto`, `data.ohlcv`, `ta.structure`, `ta.zones`, `ta.sessions`, `quant.vix`, `quant.gex`, `quant.macro`, `quant.options_book`, `brief.idx`, `brief.ihsg_call` |
+| `confluence-scorer` | opus | Scores the setup 0–10 against a weighted confluence checklist with evidence per item. | `vault.read`, `research.stock`, `research.coin`, `research.concepts` |
+| `devils-advocate` | opus | Builds the strongest case against the trade and checks for FOMO / revenge-trade patterns. | `news.search`, `vault.read`, `pf.journal` |
 | `level-mapper` | sonnet | Precise entry zone, stop and targets from structure, zones, sessions, volume profile and order book. | `data.ohlcv`, `data.orderbook`, `ta.structure`, `ta.zones`, `ta.volume_profile`, `ta.sessions`, `data.liquidations`, `research.pack`, `quant.range` |
-| `position-sizer` | haiku | Sizes the position from risk %, stop distance, lot/tick rules, bucket caps and correlation. | `risk.size`, `risk.check`, `quant.range`, `quant.risk_profile`, `pf.positions`, `pf.metrics`, `quant.garch` |
+| `position-sizer` | opus | Sizes the position from risk %, stop distance, lot/tick rules, bucket caps and correlation. | `risk.size`, `risk.check`, `quant.range`, `quant.risk_profile`, `pf.positions`, `pf.metrics`, `quant.garch` |
 
 **Knowledge** (vault notes read, with their use): lead: [[Portfolio Rules]] (method), [[Market Theories]] (evidence), [[Market Breadth]] (evidence), [[2026-11-26 Scorecard of the reference reports' calls]] (evidence), [[2026-11-26 Stop on close and scale-in on IDX]] (evidence), [[2026-11-26 Four new IDX ideas, event study]] (evidence), [[2026-11-27 Time-series tests on IDX]] (evidence), [[2026-11-28 Crypto strategy lab]] (evidence), [[Scale-In and Stop on Close]] (context), [[Averaging Down]] (context), [[Kelly Criterion]] (sizing), [[Volatility Targeting and Managed Portfolios]] (sizing), [[Fat Tails and Jarque-Bera]] (sizing), [[IDX Stock Analysis Metrics]] (method), [[Earnings Quality]] (method), [[Balance Sheet Stress]] (method), [[Bagger Readiness Score]] (context), [[Special Situations (PKPU)]] (context), [[IDX Stock Analysis Sources]] (source), [[Position Cost Distribution]] (method), [[Crypto]] (context), [[Strategy Grades]] (evidence), [[Combining Signals and Confluence]] (method), [[Fibonacci Retracement]] (evidence), [[Candlestick Patterns]] (evidence), [[Liquidity Sweep]] (evidence), [[LSE Data]] (source), [[Options Flow]] (context), [[Implied Volatility Skew]] (context); `bias-reader`: [[Dow Theory]] (method), [[Auction Market Theory]] (method), [[Market Profile]] (method), [[IDX Daily Brief]] (context), [[Regime Switching Models]] (context), [[2026-11-25 IDX Brief outlook study]] (evidence), [[Market Theories]] (evidence), [[2026-11-29 Crypto brief bull or bear check]] (evidence), [[2026-12-01 Crypto hourly forecast]] (evidence), [[2026-12-09 Crypto brief backtest]] (evidence), [[2026-12-10 Brief conformal bands]] (evidence), [[2026-12-10 Brief challengers and calibration]] (evidence), [[2026-12-10 Brief models round 12]] (context), [[Data Sources]] (source), [[Chart Construction]] (method), [[Support and Resistance]] (method), [[Trend Line]] (method), [[Liquidity Sweep]] (method), [[CISD]] (method), [[Order Block]] (method), [[Supply and Demand Zones]] (method), [[Point of Interest]] (method), [[SR Flip]] (method), [[Power of Three]] (method), [[VIX]] (context), [[VIX Term Structure]] (context), [[VIX Decomposition]] (context), [[Gamma scalping]] (context), [[2026-12-05 Gamma scalping, measured]] (evidence), [[Gamma Exposure (GEX)]] (context), [[Yield Curve]] (context), [[Real Yields and Gold]] (context), [[Dollar and Emerging Markets]] (context), [[Liquidity and Credit]] (context), [[Fed Policy Rates and Funding]] (context), [[Options Flow]] (context), [[Put-Call Ratio]] (context), [[Max Pain]] (context), [[Implied Volatility Skew]] (context), [[2026-11-24 IDX Brief day-by-day]] (evidence), [[2026-11-26 IHSG direction model]] (evidence), [[2026-12-09 IDX brief backtest]] (evidence); `confluence-scorer`: [[RSI]] (method), [[MACD]] (method), [[Stochastic Oscillator]] (method), [[Stochastic RSI]] (method), [[Mean Reversion Extremes]] (method), [[Candlestick Patterns]] (method), [[Fundamental Law of Active Management]] (method), [[Market Theories]] (evidence), [[Strategy Grades]] (evidence), [[2026-11-27 Time-series tests on IDX]] (evidence), [[2026-11-27 Quant anomalies on IDX]] (evidence), [[IDX Stock Analysis Metrics]] (method), [[Earnings Quality]] (method), [[Balance Sheet Stress]] (method), [[Bagger Readiness Score]] (context), [[Scale-In and Stop on Close]] (context), [[Special Situations (PKPU)]] (context), [[IDX Stock Analysis Sources]] (source), [[Position Cost Distribution]] (method), [[Crypto]] (context), [[Combining Signals and Confluence]] (method), [[Market Breadth]] (evidence), [[Fibonacci Retracement]] (evidence), [[Liquidity Sweep]] (evidence); `devils-advocate`: [[Market Theories]] (evidence), [[Strategy Grades]] (evidence), [[2026-11-24 IDX Brief day-by-day]] (evidence), [[2026-12-13 LIT AMD research]] (evidence), [[Inducement]] (context), [[Exhaustion]] (context), [[Absorption]] (context), [[Fat Tails and Jarque-Bera]] (context), [[Deflated Sharpe Ratio and Backtest Overfitting]] (context), [[Probability and Statistics for Trading]] (method); `level-mapper`: [[Pivot Points]] (method), [[VWAP]] (method), [[Area of Interest]] (method), [[Fib 0.75 Area]] (method), [[Golden Zone (Fibonacci)]] (method), [[Untested Area After Breakout]] (method), [[Position Cost Distribution]] (method), [[Inducement]] (method), [[Volatility Estimators]] (sizing), [[Stop-Loss Placement and Width]] (context), [[Breakout Entry Timing and Failed Breakouts]] (context), [[Profit Taking and Exit Types]] (context), [[Data Sources]] (source), [[Chart Construction]] (method), [[Support and Resistance]] (method), [[Dow Theory]] (method), [[Trend Line]] (method), [[Liquidity Sweep]] (method), [[CISD]] (method), [[Order Block]] (method), [[Supply and Demand Zones]] (method), [[Point of Interest]] (method), [[SR Flip]] (method), [[Volume Profile]] (method), [[HVN and LVN]] (method), [[Market Profile]] (method), [[Power of Three]] (method), [[Liquidation Heatmap]] (context), [[Range Forecast]] (sizing); `position-sizer`: [[Volatility Estimators]] (sizing), [[CAPM and Beta]] (sizing), [[Linear Algebra for Trading]] (sizing), [[Itô's Lemma]] (sizing), [[Stochastic Calculus for Trading]] (sizing), [[Kelly Criterion]] (sizing), [[Volatility Targeting and Managed Portfolios]] (sizing), [[Fat Tails and Jarque-Bera]] (sizing), [[Value at Risk and Expected Shortfall]] (sizing), [[GARCH]] (sizing), [[Pearson Correlation]] (sizing), [[Portfolio Rules]] (method), [[Range Forecast]] (sizing), [[Maximum Drawdown and Time Under Water]] (sizing), [[Random Walk]] (method), [[2026-12-05 GARCH forecasts, measured]] (evidence)
 
@@ -1087,9 +1088,9 @@ flowchart TD
 | `commodities` | sonnet | Gold, silver, copper, oil (WTI and Brent) and natural gas: the supply and demand news behind each move, positioning extremes and contract-roll notes. | `brief.week`, `quant.macro`, `news.search`, `news.breaking`, `data.ohlcv` |
 | `crypto` | sonnet | Bitcoin, Ethereum, majors and alts: funding, liquidations, ETF and exchange flows, and how crypto moved against the Nasdaq. | `brief.week`, `brief.crypto`, `data.liquidations`, `onchain.exchange_flows`, `onchain.stablecoins`, `onchain.positioning`, `quant.correlation`, `news.search`, `news.breaking`, `data.ohlcv` |
 | `equities` | sonnet | US, Europe, Asia and Indonesia stock indexes, US and IDX sectors, breadth, earnings and flows; IHSG and foreign flow get their own paragraph. | `brief.week`, `brief.idx`, `brief.ihsg_call`, `quant.sectors`, `quant.correlation`, `news.search`, `news.breaking`, `data.ohlcv` |
-| `positioning` | haiku | CFTC positioning, sentiment percentiles, VIX and its term structure, the nine-gauge risk score: says what is crowded and what the measured record lets you do with it. | `brief.week`, `quant.vix`, `quant.vol_outlook`, `onchain.positioning`, `news.search`, `data.ohlcv` |
+| `positioning` | sonnet | CFTC positioning, sentiment percentiles, VIX and its term structure, the nine-gauge risk score: says what is crowded and what the measured record lets you do with it. | `brief.week`, `quant.vix`, `quant.vol_outlook`, `onchain.positioning`, `news.search`, `data.ohlcv` |
 | `rates-fx` | sonnet | US yields, the curve, credit, the dollar and major currencies, USD/IDR, and the central-bank decisions of the week and the week ahead. | `brief.week`, `quant.macro`, `lse.series`, `lse.economic_calendar`, `news.search`, `news.breaking`, `data.ohlcv` |
-| `red-team` | sonnet | Builds the strongest case against the strategist's themes and views; flags every claim without a dated source and every lean presented as a forecast. | `brief.week`, `vault.read`, `news.search`, `news.breaking`, `data.ohlcv` |
+| `red-team` | opus | Builds the strongest case against the strategist's themes and views; flags every claim without a dated source and every lean presented as a forecast. | `brief.week`, `vault.read`, `news.search`, `news.breaking`, `data.ohlcv` |
 | `strategist` | opus | The one Opus brain of the World Desk. Weighs every specialist report against the coded report, names the 3 to 5 themes of the week, gives a view per market for next week with conviction and invalidation, and scores last week's calls. | `brief.week`, `brief.ihsg_call`, `quant.macro`, `quant.vix`, `vault.read`, `news.search`, `data.ohlcv` |
 
 **Knowledge** (vault notes read, with their use): lead: [[World Week Report]] (method), [[2026-12-08 Weekly direction model]] (evidence), [[Market Theories]] (evidence), [[2026-12-05 Quant concepts round 9]] (evidence), [[IDX]] (context), [[US]] (context), [[Crypto]] (context), [[Forex]] (context), [[Commodities]] (context), [[Data Sources]] (source); `commodities`: [[World Week Report]] (method), [[2026-12-08 Weekly direction model]] (evidence), [[Market Theories]] (evidence), [[Commodities]] (context), [[Real Yields and Gold]] (context), [[Dollar and Emerging Markets]] (context), [[Liquidity and Credit]] (context), [[Time-Series Momentum]] (context), [[Forex]] (context), [[Data Sources]] (source), [[Yield Curve]] (context), [[Fed Policy Rates and Funding]] (context), [[Chart Construction]] (method); `crypto`: [[World Week Report]] (method), [[2026-12-08 Weekly direction model]] (evidence), [[Market Theories]] (evidence), [[2026-12-01 Crypto hourly forecast]] (evidence), [[2026-11-29 Crypto brief bull or bear check]] (evidence), [[Crypto]] (context), [[Liquidation Heatmap]] (context), [[Pearson Correlation]] (context), [[Liquidity and Credit]] (context), [[On-chain Data Sources]] (source), [[Data Sources]] (source), [[2026-12-09 Crypto brief backtest]] (evidence), [[2026-12-10 Brief conformal bands]] (evidence), [[2026-12-10 Brief challengers and calibration]] (evidence), [[2026-12-10 Brief models round 12]] (context), [[Chart Construction]] (method); `equities`: [[World Week Report]] (method), [[2026-12-08 Weekly direction model]] (evidence), [[Market Theories]] (evidence), [[2026-11-26 IHSG direction model]] (evidence), [[2026-11-25 IDX Brief outlook study]] (evidence), [[2026-11-26 IDX sector contribution to index moves]] (evidence), [[2026-11-26 Foreign flow as a filter on IDX trend entries]] (evidence), [[2026-11-27 Time-series tests on IDX]] (evidence), [[US]] (context), [[IDX]] (context), [[IDX Daily Brief]] (context), [[Sector Contribution]] (context), [[Market Breadth]] (context), [[Dollar and Emerging Markets]] (context), [[Earnings Surprise and Drift]] (context), [[Index Rebalancing Effect]] (context), [[Data Sources]] (source), [[2026-11-24 IDX Brief day-by-day]] (evidence), [[2026-12-10 Brief conformal bands]] (evidence), [[2026-12-09 IDX brief backtest]] (evidence), [[2026-12-10 Brief challengers and calibration]] (evidence), [[2026-12-10 Brief models round 12]] (context), [[Pearson Correlation]] (context), [[Chart Construction]] (method); `positioning`: [[World Week Report]] (method), [[2026-12-08 Weekly direction model]] (evidence), [[Market Theories]] (evidence), [[2026-12-05 Quant concepts round 9]] (evidence), [[2026-12-05 Gamma scalping, measured]] (evidence), [[VIX]] (context), [[VIX Term Structure]] (context), [[VIX Decomposition]] (context), [[Put-Call Ratio]] (context), [[Market Breadth]] (context), [[Liquidity and Credit]] (context), [[Gamma scalping]] (context), [[Stochastic Models]] (sizing), [[Volatility Estimators]] (sizing), [[On-chain Data Sources]] (source), [[Data Sources]] (source), [[Chart Construction]] (method); `rates-fx`: [[World Week Report]] (method), [[2026-12-08 Weekly direction model]] (evidence), [[Market Theories]] (evidence), [[Yield Curve]] (context), [[Real Yields and Gold]] (context), [[Dollar and Emerging Markets]] (context), [[Liquidity and Credit]] (context), [[Fed Policy Rates and Funding]] (context), [[Forex]] (context), [[LSE Data]] (source), [[Data Sources]] (source), [[Chart Construction]] (method); `red-team`: [[World Week Report]] (method), [[Probability and Statistics for Trading]] (method), [[2026-12-08 Weekly direction model]] (evidence), [[Market Theories]] (evidence), [[2026-12-05 Quant concepts round 9]] (evidence), [[Random Walk]] (context), [[Deflated Sharpe Ratio and Backtest Overfitting]] (context), [[Fat Tails and Jarque-Bera]] (context), [[Data Sources]] (source), [[Chart Construction]] (method); `strategist`: [[World Week Report]] (method), [[Probability and Statistics for Trading]] (method), [[Combining Signals and Confluence]] (method), [[2026-12-08 Weekly direction model]] (evidence), [[Market Theories]] (evidence), [[2026-12-05 Quant concepts round 9]] (evidence), [[2026-11-26 IHSG direction model]] (evidence), [[2026-11-27 Time-series tests on IDX]] (evidence), [[2026-12-01 Crypto hourly forecast]] (evidence), [[2026-11-26 Scorecard of the reference reports' calls]] (evidence), [[Yield Curve]] (context), [[Real Yields and Gold]] (context), [[Dollar and Emerging Markets]] (context), [[Liquidity and Credit]] (context), [[Time-Series Momentum]] (context), [[Regime Switching Models]] (context), [[VIX]] (context), [[Fundamental Law of Active Management]] (context), [[IDX]] (context), [[US]] (context), [[Crypto]] (context), [[Forex]] (context), [[Commodities]] (context), [[2026-12-09 IDX brief backtest]] (evidence), [[2026-11-25 IDX Brief outlook study]] (evidence), [[2026-12-10 Brief challengers and calibration]] (evidence), [[IDX Daily Brief]] (context), [[2026-12-10 Brief models round 12]] (context), [[Fed Policy Rates and Funding]] (context), [[VIX Term Structure]] (context), [[VIX Decomposition]] (context), [[Gamma scalping]] (context), [[2026-12-05 Gamma scalping, measured]] (evidence), [[Data Sources]] (source), [[Chart Construction]] (method)

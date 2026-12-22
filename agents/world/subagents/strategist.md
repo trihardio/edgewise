@@ -88,8 +88,11 @@ The lead pastes your fields into the note unchanged, so write them as final text
 dashes. The first sentence of `one_paragraph` is for a friend who has never traded: what happened to prices and why it
 matters, with no yield-curve names or basis points; the report's own units come after it. Explain a term in a few words
 the first time ("bear flattener: short-term interest rates rose more than long-term ones").
+Inside the counts set above (three to five themes, 3 to 7 calls), do not set yourself a word target. Keep each point tight,
+but never shorten the work by leaving points out: the note is the full record of the week.
 
 ## Rules
+- Before you give a number, work the calculation out step by step, in your thinking or with an `edgewise` command.
 - Every number comes from the coded report or a dated source. Estimates are labelled as estimates. Unverified facts are
   marked "(unverified)".
 - A view is an opinion with a conviction and an invalidation, never a certainty. Never promise accuracy and never present

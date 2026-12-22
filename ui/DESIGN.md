@@ -1,50 +1,42 @@
-# Lemma UI: how every screen is built (D-216, 2026-12-22; replaces D-134's look)
+# Lemma UI: how every screen is built (D-219, 2026-12-22; replaces D-216's look)
 
-Rassam: the app felt "like a 2006 trading terminal"; "text clutters, misaligned boxes, uneven UI"; it must be "advanced
-enough for the advanced users, but simple enough for the casual normal user to understand everything, find out what is
-this, find out what is that". References: trading and finance dashboards on Dribbble (Nixtio, Shakuro, Conceptzilla,
-Anthony's Lab): solid rounded slabs on graphite, one large figure per panel, few lines, generous type.
+Rassam: the rounded graphite version "doesn't feel like a trading terminal", felt like "slop put together", and he does not
+like the "bright blue purple". He asked for the feel of a Bloomberg terminal and hedge-fund desks, in his own red, clean, and
+unlike the usual dashboard. Studied: Bloomberg Launchpad walls and Dribbble's terminal shots, which are nearly all the same
+neutral black with one thin chart. What makes a terminal is structure, so that is what we took: a command line, function
+codes, panes that tile, and one ink that belongs to the machine.
 
-**Test for every screen: a friend who has never traded sees it for the first time.** Within five seconds they can say
-what the screen is for and what the main answer is. Rassam, who trades daily, loses no number and gains no extra click.
+**Test for every screen:** it looks like a tool someone works in all day, and a friend who has never traded can still say within
+five seconds what the screen is for. Explain mode carries the second half. Rassam loses no number and gains no extra click.
 
 ## The rules
 
-1. **One centred column.** Root `<div className="page">`, at most `--page-max`. No sidebar: the sections are menus in the
-   top bar (`GROUPS` in `components/AppMenu.tsx`). Full-bleed only for a map, the chart workspace and the Atlas.
-2. **One title strip.** `<PageBar title stats>tabs and actions</PageBar>`. Tabs are a `role="tablist"` of pills.
-3. **Panels are solid, not outlined.** `<Panel title note plain>`: ground `--bg`, radius `--radius-panel`, **no border**.
-   Gaps between panels are `var(--s4)`. The heading is 15px 600. No dot, no divider under a heading.
-4. **No box inside a box.** Inside a panel, separate with space, then a `--line` hairline between rows, and only for
-   something you can press or type in use a fill (`--panel-2` or `--raised`). Never an outline.
-5. **The answer leads.** Each panel has one thing that reads first: a figure at 26 to 40px, a sentence, or the chart. The
-   rest is quieter. Panels on one screen differ in size by how much they matter; equal boxes in a row mean nothing leads.
-6. **Explain mode** (the book button; `explain` in the store). Two tools, both free when it is off:
-   - `plain="…"` on a Panel: one sentence, for someone who has never seen it: what this shows and how to use it. No
-     jargon, no method. A screen without panels uses `<p className="plain">`.
-   - `<Term k="rr">R:R</Term>`: the definition one click away. Mark a word the first time it shows on a screen, not every
-     time. Words live in `lib/glossary.ts`; add one there if it is missing.
-   Method, sources and caveats stay behind `<Info>` or `<More>`, as before.
-7. **Never soften the truth.** "Watch only", "not validated", "paper only" and sample sizes stay visible and in plain
-   words. Never word a finding as advice or as a promise. No figure is invented, rounded into a claim, or dropped.
-8. **Words.** Sentence case, no all-caps, no tracked small caps, no kicker above a heading. Buttons say what they do.
-   Name things by what the reader sees, not by file, config key or function (`config/risk.yaml` goes behind Info).
-   No "·" chains of facts: at most two facts on a line.
-9. **Colour** comes from `styles/tokens.css` only; no hex in a screen. White (`--accent`) is the action and the selection.
-   `--brand` (periwinkle, with `--brand-wash` as a ground) is Lemma, Theo and the bots, nothing else. `--data` and
-   `--data-2` are chart inks. `--up` and `--down` mean a rise and a fall. The chart pane's `--chart-*` never change.
-10. **Type.** The system face. 12 / 13 / 14 / 15 / 17 / 22 / 26 to 40. Nothing under 12px except inside a dense chart.
-    Weights 400, 500 to 550, 600. Monospace only for code and file paths. Text under 4.5:1 is a bug; text never sits on a
-    picture or a moving background without a solid ground under it.
-11. **Alignment.** Text left, numbers right with `className="num"`. A panel's content, heading and table cells share one
-    left edge (`var(--s4)`). Panels in one grid row end on the same line. No orphan panel beside an empty column.
-12. **Motion.** The kit only (`base.css`, `ui.tsx`, `lib/motion.ts`): menus and pop-ups grow from their trigger, folds
-    open in place, the tab pill slides, things leave faster than they arrive. Durations from the tokens. Data never moves
-    for effect, nothing opened from the keyboard waits, and reduced motion is respected.
-13. **States.** Loading is a Skeleton in the shape of what comes. Empty says why it is empty and what to do. An error
-    names the problem and offers the way back. Every control has hover, focus-visible, pressed and disabled.
-14. **Nothing is removed.** Every number, control, tab and shortcut that exists stays reachable. Moving and folding is
-    fine; deleting is not.
+1. **Red means the machine; a signed number means the market.** A red block (`--brand`, `--accent`) is the open screen, the primary
+   button, the chosen row in a list of commands. Red words are pane names and codes. `--down` is a harder red and only ever
+   colours a loss, always with its minus sign or the word. `--up` is a rise. Nothing else is red.
+2. **The command line** (`components/CommandLine.tsx`, grammar in `lib/command.ts`) takes a code (`BT`), a symbol (`BBRI`), both
+   (`BBRI PLAN`) or a question for Theo. ⌘K goes there. A new screen needs a code in `CODES`.
+3. **The function strip** shows every screen, always. No hover menus.
+4. **Panes tile.** `<Panel>` draws a 1px seam (`--ground`) around itself and grids use `gap: var(--gap)`, so neighbours share one line.
+   No gutters, no page margins, no centred column. Corners are square (`--radius` 2px on controls, 0 on panes). Only true circles are round.
+5. **Pane heads** are 28px strips in the machine's ink, with one short note or link at the right.
+6. **Dense, on one edge.** Text and figures start at `var(--s4)` (12px). Rows are 28 to 32px, one line each. Hairlines
+   (`--line`) between rows. No box inside a box: an inset only for something you press or type in.
+7. **Type.** System face at 11 / 12 / 13 / 15 / 28. `--font-num` is monospaced, for codes, tickers, prices and table figures,
+   so columns line up. A sentence with a number in it stays in the system face.
+8. **Colour** comes from `styles/tokens.css` only. `--data` (sand) and `--data-2` (teal) are chart inks. No blue-purple. The chart
+   pane's `--chart-*` never change.
+9. **Motion.** Data is never bent for effect. The hub's range (`components/Ridge.tsx`) is the one moving picture: each line is a
+   watchlist symbol's real prices, and only its distance changes. The red block slides between screens (`lib/motion.ts`).
+   Menus grow from their trigger, things leave faster than they arrive, reduced motion is respected.
+10. **Text never sits on the moving picture** without solid ground under it.
+11. **Explain mode** (`explain` in the store): `plain="…"` on a Panel is one jargon-free sentence; `<Term k="rr">` puts a definition one
+    click away (`lib/glossary.ts`). Method, sources and caveats sit behind `<Info>` or `<More>`.
+12. **Never soften the truth.** "Watch only", "not validated", "paper only" and sample sizes stay visible in plain words.
+13. **Words.** Sentence case; capitals only for codes and tickers. Buttons say what they do.
+14. **States.** Loading is a Skeleton in the shape of what comes. Empty says why and what to do. An error names the problem and
+    the way back. Every control has hover, focus-visible, pressed and disabled.
+15. **Nothing is removed.** Every number, control, tab and shortcut stays reachable.
 
 ## Checking a screen
 

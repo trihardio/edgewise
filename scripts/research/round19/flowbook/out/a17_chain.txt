@@ -1,0 +1,11 @@
+layer picked {2022: 'trend', 2023: 'trend', 2024: 'trend+vt', 2025: 'trend+vt', 2026: 'trend'}
+blind machine alone                    sr 1.57 cagr  29.4 dd 15.2 vol 17.4 m+ 71 | 22:+15 23:+12 24:+32 25:+64 26:+28
+  layer picked by year, 1x cost        sr 1.87 cagr  31.8 dd 14.7 vol 15.5 m+ 75 | 22:+5 23:+35 24:+43 25:+48 26:+30
+  layer picked by year, 2x cost        sr 1.53 cagr  25.2 dd 17.1 vol 15.5 m+ 69 | 22:-1 23:+28 24:+37 25:+41 26:+23
+  same, resting orders                 sr 2.00 cagr  34.6 dd 14.2 vol 15.5 m+ 76 | 22:+8 23:+39 24:+44 25:+50 26:+32
+  always trend+vt                      sr 2.09 cagr  34.9 dd 10.7 vol 14.9 m+ 75 | 22:+15 23:+43 24:+43 25:+48 26:+26
+grid top 10 alone                      sr 1.65 cagr  32.1 dd 11.3 vol 17.8 m+ 73 | 22:+20 23:+4 24:+33 25:+59 26:+49
+  layer picked by year, 1x cost        sr 1.95 cagr  33.1 dd 10.5 vol 15.3 m+ 73 | 22:+9 23:+26 24:+42 25:+37 26:+52
+  layer picked by year, 2x cost        sr 1.64 cagr  26.9 dd 12.5 vol 15.3 m+ 68 | 22:+4 23:+20 24:+38 25:+31 26:+43
+  same, resting orders                 sr 2.07 cagr  35.6 dd 10.5 vol 15.3 m+ 73 | 22:+12 23:+30 24:+44 25:+39 26:+54
+  always trend+vt                      sr 2.04 cagr  34.0 dd 10.6 vol 14.9 m+ 73 | 22:+16 23:+40 24:+42 25:+37 26:+34

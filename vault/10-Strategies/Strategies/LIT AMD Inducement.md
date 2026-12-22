@@ -83,7 +83,7 @@ It was built the V36 way instead (D-190): `src/edgewise/forwardtest/lit_nq.py` c
   stops at −5R total or after 30 trades averaging below 0R. Promotion is flagged at 30+ trades averaging +0.15R or
   better, never automatic.
 - **Where it lives:** ledger `data/portfolio/forward-bot/lit_nq.json`; API `GET /api/forward-bot` → `lit_nq`; no UI
-  panel. It runs from the bot loop while the crypto bot plays and the lid is open.
+  panel. It runs from the bot loop while the crypto bot plays and the Mac is fully awake (D-217).
 - **Proof it is the tested rule:** replayed day by day on 2017-2026 it gives round 3's 74 design and 75 validation
   trades exactly. `tests/test_lit_nq.py` (37 tests) ties each stage to the research code.
 - **Not in** the DSL, the Screener or the picker. A scan every 30-60 minutes would enter a 12-minute trade late.

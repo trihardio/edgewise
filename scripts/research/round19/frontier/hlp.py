@@ -1,0 +1,6 @@
+"""Hyperliquid's own house vault (HLP): profit over money, about two weeks a step. Gains divided by the larger money figure, so flows cannot flatter it."""
+import json, numpy as np, pandas as pd
+d = dict(json.load(open("data/hlp.json"))["portfolio"])["allTime"]; a, p = np.array(d["accountValueHistory"], float), np.array(d["pnlHistory"], float); dp = np.diff(p[:, 1]); e0, e1 = a[:-1, 1], np.maximum(a[1:, 1] - dp, 0)
+r = pd.Series(np.where(dp > 0, dp / np.maximum(np.maximum(e0, e1), 1e3), dp / np.maximum((e0 + e1) / 2, 1e3)), pd.to_datetime(a[1:, 0], unit="ms").normalize()); r.rename("ret").rename_axis("date").round(6).to_csv("returns_hlp_vault.csv")
+def s(x, nm): n = (x.index[-1] - x.index[0]).days / 365.25 + 13 / 365; q = (1 + x).cumprod(); print(f"{nm:26s} cagr {q.iloc[-1] ** (1 / n) - 1:6.1%} sharpe {(x.mean() - .04 * 13 / 365) / x.std() * (365 / 13) ** .5:5.2f} over cash, dd {max(0, (1 - q / q.cummax()).max()):.1%}")
+s(r, "since May 2023"); s(r["2024":], "2024 on"); s(r["2025":], "2025 on"); s(r["2025":].sort_values()[:-1].sort_index(), "2025 on, best step out"); s(r["2025":].sort_values()[:-3].sort_index(), "2025 on, best 3 out"); print((r.groupby(r.index.year).apply(lambda x: (1 + x).prod() - 1) * 100).round(1).to_dict(), "money now $M", round(a[-1, 1] / 1e6), "peak", round(a[:, 1].max() / 1e6))

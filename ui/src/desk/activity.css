@@ -190,7 +190,7 @@
 .act-v-head { display: flex; align-items: baseline; gap: var(--s2); min-width: 0; margin: 0; }
 .act-v-head > * { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .act-v-head b { flex: none; max-width: 70%; color: var(--text-1); font-weight: 600; }
-.act-v-query { flex: 1; padding: 4px 10px; background: var(--active); border-radius: 999px; color: var(--text-1); }
+.act-v-query { flex: 1; padding: 4px 10px; background: var(--active); border-radius: var(--radius); color: var(--text-1); }
 .act-v-cmd { color: var(--text-1); }
 .act-v-body { position: relative; overflow: hidden; min-height: 0; mask-image: linear-gradient(to bottom, transparent, #000 12px, #000 calc(100% - 12px), transparent); }
 .act-v-rows { list-style: none; margin: 0; padding: 8px 0; transition: transform 0.3s ease-out; } /* clear of the edge fade */

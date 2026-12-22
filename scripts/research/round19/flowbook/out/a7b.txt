@@ -1,0 +1,14 @@
+mkt against the crowd c-0.01           sr 0.55 cagr   6.1 dd 13.7 vol 12.0 m+ 32 | 21:+0 22:-12 23:+24 24:+10 25:+15 26:+2
+      with book (0.6 risk): 1.93 | 22-26 1.84 book alone 1.91 1.79
+mkt flow28-ls7 c0.03                   sr 0.70 cagr  10.4 dd 17.6 vol 16.1 m+ 49 | 21:+4 22:-14 23:+29 24:+5 25:+14 26:+30
+      with book (0.6 risk): 1.96 | 22-26 1.89 book alone 1.91 1.79
+trend BE sh1 + flow28 - ls7 c0.00      sr 1.08 cagr  12.1 dd 10.2 vol 11.2 m+ 54 | 21:+11 22:-2 23:+22 24:+9 25:+9 26:+25
+      with book (0.6 risk): 2.19 | 22-26 2.06 book alone 1.91 1.79
+breadth>.5 long BE c-0.20              sr 0.33 cagr   3.3 dd 24.4 vol 12.1 m+ 35 | 21:+13 22:-14 23:+8 24:+18 25:+3 26:-6
+      with book (0.6 risk): 1.99 | 22-26 1.83 book alone 1.91 1.79
+trend BE x flow c-0.15                 sr 0.93 cagr   5.3 dd  5.4 vol  5.8 m+ 27 | 21:+9 22:-4 23:+16 24:+4 25:+7 26:+1
+      with book (0.6 risk): 2.27 | 22-26 2.11 book alone 1.91 1.79
+own flow top30 sign c0.10              sr 0.31 cagr   2.5 dd 12.7 vol  9.6 m+ 59 | 21:+0 22:+0 23:+4 24:-1 25:+6 26:+6
+      with book (0.6 risk): 1.72 | 22-26 1.66 book alone 1.91 1.79
+trend+own flow agree top30 c0.13       sr 0.75 cagr   3.9 dd  5.9 vol  5.3 m+ 48 | 21:+6 22:+3 23:+5 24:-0 25:+3 26:+7
+      with book (0.6 risk): 1.91 | 22-26 1.74 book alone 1.91 1.79

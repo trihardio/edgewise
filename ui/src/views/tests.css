@@ -1,19 +1,5 @@
-/* Three-panel work screen shared by Strategy Tester, Trade Plan and Desk: list | main | side.
-   Each panel is --bg on the --ground, separated by --gap (TradingView's layout). */
-.tri {
-  height: 100%; min-height: 0;
-  display: grid; gap: var(--gap);
-  grid-template-columns: calc(var(--panel-w) - var(--s6)) minmax(0, 1fr) var(--panel-w);
-}
-.tri-left, .tri-main, .tri-side, .tests-pane { background: var(--bg); border-radius: var(--radius-panel); min-width: 0; min-height: 0; }
-.tri-side { background: var(--panel-2); } /* the right column: one plane lighter */
-.tri-left, .tri-side { overflow-y: auto; padding-bottom: var(--s4); }
-.tri-main { display: flex; flex-direction: column; overflow: hidden; }
-.tri-side section { border-bottom: 1px solid var(--line); padding-bottom: var(--s3); }
-.tri-side section:last-child { border-bottom: 0; }
 .side-note { padding: 2px var(--s4) 6px; line-height: 1.5; max-width: 60ch; }
 .tests-skel { display: grid; gap: var(--s2); padding: var(--s4); }
-@media (max-width: 1240px) { .tri { grid-template-columns: 232px minmax(0, 1fr) 288px; } }
 
 /* ── saved results: a dense watchlist-style list ─────────── */
 .tests-rows { list-style: none; padding: 0; }
@@ -30,15 +16,14 @@
 .tests-row-sym span { font-size: var(--text-xs); display: block; }
 .ts-saved .tests-row-sym span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .tests-row-verdict { font-size: var(--text-xs); font-weight: 700; letter-spacing: 0.04em; }
-.tests-row-verdict[data-verdict='reject'], .tests-verdict[data-verdict='reject'] { color: var(--text-1); }
-.tests-row-verdict[data-verdict='forward-test'], .tests-verdict[data-verdict='forward-test'] { color: var(--up); }
+.tests-row-verdict[data-verdict='reject'] { color: var(--text-1); }
+.tests-row-verdict[data-verdict='forward-test'] { color: var(--up); }
 .tests-row-grade { margin-left: var(--s2); color: var(--mute); }
 .tests-row-grade[data-grade='A'], .tests-row-grade[data-grade='B'] { color: var(--up); }
 .tests-row-gates { display: inline-flex; align-items: center; gap: 6px; justify-self: end; font-size: var(--text-xs); }
 .tests-row-gates .seal { width: 12px; height: 12px; border-width: 1.5px; }
 
 /* ── centre column: run bar, then the result, two panels ──── */
-.tests-main { display: grid; gap: var(--gap); grid-template-rows: auto minmax(0, 1fr); min-width: 0; min-height: 0; }
 
 /* run bar: one toolbar row where the window allows */
 .tests-run {
@@ -54,7 +39,6 @@
 .tests-run-msg-wrap { grid-column: 1 / -1; }
 .tests-run-msg { grid-column: 1 / -1; line-height: 1.5; user-select: text; }
 .tests-run-msg[role='alert'] { color: var(--down); }
-.tests-pane > .tests-run-msg { padding: 0 var(--s4) var(--s3); }
 @container tt-mid (max-width: 780px) {
   /* two rows on a six-column grid: names get half the bar each; the short fields and the button share the second row */
   .tests-run {
@@ -234,10 +218,10 @@
 .more-body .mc-note { padding: 0; max-width: none; }
 
 /* ── Strategy Tester page (D-134): list | strategy and result | rules and gates, in the centred column ───────── */
-.page-body.tt-fill { overflow: hidden; grid-template-rows: minmax(0, 1fr); align-content: stretch; padding-bottom: var(--s3); }
-.tt-grid { display: grid; gap: var(--s3); grid-template-columns: minmax(240px, 280px) minmax(0, 1fr) minmax(280px, 330px); height: 100%; min-height: 0; }
+.page-body.tt-fill { overflow: hidden; grid-template-rows: minmax(0, 1fr); align-content: stretch; }
+.tt-grid { display: grid; gap: var(--gap); grid-template-columns: minmax(240px, 280px) minmax(0, 1fr) minmax(280px, 330px); height: 100%; min-height: 0; }
 @media (max-width: 1440px) { .tt-grid { grid-template-columns: 240px minmax(0, 1fr) 270px; } .tt-opt { display: none; } }
-.tt-left { display: grid; grid-template-rows: minmax(0, 1fr) fit-content(40%); gap: var(--s3); min-height: 0; } /* saved tests take what they need, up to 40%; the strategies get the rest */
+.tt-left { display: grid; grid-template-rows: minmax(0, 1fr) fit-content(40%); gap: var(--gap); min-height: 0; } /* saved tests take what they need, up to 40%; the strategies get the rest */
 .tt-list, .tt-saved-panel, .tt-side, .tt-mid { overflow-y: auto; }
 .tt-list .panel-head, .tt-saved-panel .panel-head { position: sticky; top: 0; z-index: 1; background: var(--bg); }
 .tt-sub { align-items: center; }

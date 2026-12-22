@@ -1,0 +1,46 @@
+== correlation between places: 1, 5, 21-day sums; then on the worst tenth of 5-day windows of each
+1 cr-id -0.01 cr-us -0.03 id-us 0.09 | id-us since 2011 0.13
+5 cr-id 0.04 cr-us -0.07 id-us 0.18 | id-us since 2011 0.24
+21 cr-id -0.02 cr-us -0.10 id-us 0.18 | id-us since 2011 0.31
+  when cr is in its worst tenth, 5-day mean of all, %: {'cr': -2.9, 'id': 0.7, 'us': 0.8} normal {'cr': 0.4, 'id': 0.4, 'us': 0.3}
+  when id is in its worst tenth, 5-day mean of all, %: {'cr': 0.5, 'id': -3.7, 'us': -0.9} normal {'cr': 0.4, 'id': 0.4, 'us': 0.3}
+  when us is in its worst tenth, 5-day mean of all, %: {'cr': 0.5, 'id': -1.0, 'us': -4.9} normal {'cr': 0.4, 'id': 0.4, 'us': 0.3}
+  since 2011, US worst 5%: IDX mean -1.6% against 0.3%; corr inside 0.28
+   2011-08-01 2011-10-05 {'leaders': -21.0, 'nrank': -18.0, 'state': -18.0, 'nthree': -20.0, 'pyramid': -24.0, 'engineA': -1.0, 'cef': -12.0, 'flow2': nan, 'listing2': nan}
+   2015-05-01 2015-09-30 {'leaders': -20.0, 'nrank': -15.0, 'state': -12.0, 'nthree': -23.0, 'pyramid': -17.0, 'engineA': -13.0, 'cef': -7.0, 'flow2': nan, 'listing2': nan}
+   2018-09-20 2018-12-26 {'leaders': -1.0, 'nrank': 10.0, 'state': -4.0, 'nthree': 10.0, 'pyramid': 8.0, 'engineA': -19.0, 'cef': -9.0, 'flow2': nan, 'listing2': nan}
+   2020-02-19 2020-03-24 {'leaders': -24.0, 'nrank': -16.0, 'state': -16.0, 'nthree': -31.0, 'pyramid': -16.0, 'engineA': -23.0, 'cef': -41.0, 'flow2': nan, 'listing2': nan}
+   2022-01-01 2022-06-30 {'leaders': 16.0, 'nrank': 19.0, 'state': 11.0, 'nthree': 10.0, 'pyramid': 64.0, 'engineA': -26.0, 'cef': -7.0, 'flow2': 4.0, 'listing2': 12.0}
+== steady
+  weights that DID see the future: yr 30.3 vol 10.2 sr 2.64 dd 10.5 wm -6.4 exbest 19.3 years +7 +23 +28 +84 +19
+  weights a year old: yr 28.0 vol 10.6 sr 2.39 dd 10.7 wm -6.1 exbest 16.4 years +4 +15 +28 +85 +19
+  dates: IDX one day earlier {'yr': np.float64(29.8), 'sr': np.float64(2.53), 'dd': np.float64(10.6)}
+  dates: US one day later {'yr': np.float64(29.7), 'sr': np.float64(2.49), 'dd': np.float64(10.6)}
+  dates: IDX -1, US +1 {'yr': np.float64(29.8), 'sr': np.float64(2.58), 'dd': np.float64(10.6)}
+  from 2023 only (new books live): yr 37.4 vol 10.6 sr 3.06 dd 8.2 wm -2.4 exbest 24.1 years +23 +28 +85 +20
+  December 1-21 -3.6%; growth to 21 Dec 28.5% a year
+  crypto peak notional / crypto money: 1.7 (flow 1.5x, listing 2.0x a unit); smallest-account IDX rupiah a book: Rp 99m
+  2025-10-10 at worst prices, share of account: -12%; same day at closes 1.0%
+== aggressive
+  weights that DID see the future: yr 47.7 vol 14.4 sr 2.77 dd 10.7 wm -6.7 exbest 32.2 years +14 +34 +48 +128 +32
+  weights a year old: yr 43.6 vol 18.1 sr 2.09 dd 17.0 wm -5.5 exbest 26.5 years +7 +13 +56 +136 +32
+  dates: IDX one day earlier {'yr': np.float64(49.0), 'sr': np.float64(2.5), 'dd': np.float64(13.3)}
+  dates: US one day later {'yr': np.float64(48.9), 'sr': np.float64(2.49), 'dd': np.float64(13.6)}
+  dates: IDX -1, US +1 {'yr': np.float64(48.9), 'sr': np.float64(2.49), 'dd': np.float64(13.6)}
+  from 2023 only (new books live): yr 61.9 vol 17.8 sr 2.79 dd 13.2 wm -3.6 exbest 43.0 years +38 +55 +133 +32
+  December 1-21 -5.4%; growth to 21 Dec 46.6% a year
+  crypto peak notional / crypto money: 3.4 (flow 1.5x, listing 2.0x a unit); smallest-account IDX rupiah a book: Rp 52m
+  2025-10-10 at worst prices, share of account: -26%; same day at closes 4.1%
+== moonshot
+  weights that DID see the future: yr 79.9 vol 20.7 sr 2.94 dd 12.1 wm -5.0 exbest 51.0 years +16 +60 +78 +257 +53
+  weights a year old: yr 67.8 vol 23.5 sr 2.32 dd 19.4 wm -6.4 exbest 38.6 years +5 +27 +78 +254 +51
+  dates: IDX one day earlier {'yr': np.float64(76.9), 'sr': np.float64(2.66), 'dd': np.float64(15.5)}
+  dates: US one day later {'yr': np.float64(76.8), 'sr': np.float64(2.66), 'dd': np.float64(15.3)}
+  dates: IDX -1, US +1 {'yr': np.float64(76.9), 'sr': np.float64(2.65), 'dd': np.float64(15.6)}
+  from 2023 only (new books live): yr 101.9 vol 24.2 sr 3.02 dd 15.2 wm -4.8 exbest 66.0 years +60 +79 +258 +53
+  without pyramid yr 75.8 vol 22.2 sr 2.66 dd 15.5 wm -4.4 exbest 48.7 years +3 +61 +80 +239 +60
+  without leaders yr 79.5 vol 22.5 sr 2.71 dd 15.5 wm -4.9 exbest 49.1 years +6 +63 +77 +272 +55
+  without nthree yr 72.4 vol 22.7 sr 2.51 dd 15.9 wm -6.2 exbest 44.9 years +5 +57 +78 +241 +46
+  December 1-21 -8.0%; growth to 21 Dec 72.7% a year
+  crypto peak notional / crypto money: 4.2 (flow 1.5x, listing 2.0x a unit); smallest-account IDX rupiah a book: Rp 34m
+  2025-10-10 at worst prices, share of account: -40%; same day at closes 5.7%

@@ -27,6 +27,7 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
+from edgewise.core.claude_cli import model_label
 from edgewise.core.registry import (
     FAMILIES,
     KNOWLEDGE_USES,
@@ -48,7 +49,6 @@ SIZES = {
     "model": (66, 66), "memory": (66, 66), "parser": (66, 66), "tool": (56, 56), "knowledge": (60, 60),
     "family": (240, 84),
 }
-MODEL_LABEL = {"sonnet": "Claude Sonnet", "opus": "Claude Opus", "haiku": "Claude Haiku"}
 ATTACH_KINDS = ("model", "memory", "parser", "tool", "knowledge")
 
 
@@ -106,8 +106,9 @@ class Canvas:
     def attach(self, node_id: str, *, model: str | None = None, tools: list[str] | None = None,
                memory: bool = False, parser: bool = False) -> None:
         if model:
-            self._use("model", model, node_id, MODEL_LABEL.get(model, model),
-                      {"model": model, "note": "Set per agent in agent.yaml (model:) or subagent frontmatter."})
+            self._use("model", model, node_id, f"Claude {model_label(model)}",
+                      {"model": model_label(model), "note": "Set per agent in agent.yaml (model:) or subagent frontmatter; "
+                                                                  "versions in config/settings.yaml."})
         for t in tools or []:
             if is_memory_tool(t):
                 memory = True
@@ -169,7 +170,7 @@ def excerpt(text: str, n: int = 900) -> str:
 
 
 def bot_info(bot: Bot, **extra: Any) -> dict[str, Any]:
-    return {"type": "Bot", "bot": bot.id, "description": bot.role, "model": bot.model,
+    return {"type": "Bot", "bot": bot.id, "description": bot.role, "model": model_label(bot.model),
             "file": str(bot.path.relative_to(ROOT)), "inputs": bot.inputs,
             "subagents": [*bot.subagents, *bot.borrowed], "link": f"bot:{bot.id}", **extra}
 
@@ -177,7 +178,7 @@ def bot_info(bot: Bot, **extra: Any) -> dict[str, Any]:
 def sub_info(bot: Bot, name: str, reg: Registry, **extra: Any) -> dict[str, Any]:
     s = bot.sub(name)
     owner = f"Subagent of {bot.name}" if s.bot == bot.id else f"Subagent of {reg.bots[s.bot].name}, used by {bot.name}"
-    return {"type": owner, "description": s.description, "model": s.model,
+    return {"type": owner, "description": s.description, "model": model_label(s.model),
             "tools": [{"id": t, "desc": reg.tools[t].desc if t in reg.tools else "UNDECLARED"} for t in s.tools],
             "file": str(s.path.relative_to(ROOT)), "prompt": excerpt(s.prompt), **extra}
 
@@ -221,7 +222,7 @@ def bot_canvas(reg: Registry, bot: Bot) -> dict[str, Any]:
         run = step.get("run")
         if run == SELF:
             nid = c.node("agent", f"Lead · {name}", col, center, type="Lead agent", step=name, bot=bot.id,
-                         note=step.get("note"), description=bot.role, model=bot.model,
+                         note=step.get("note"), description=bot.role, model=model_label(bot.model),
                          tools=[{"id": t, "desc": reg.tools[t].desc if t in reg.tools else "UNDECLARED"}
                                 for t in bot.tools],
                          file=str(bot.prompt_path.relative_to(ROOT)),

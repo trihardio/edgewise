@@ -90,6 +90,5 @@
 /* limit plans (LimitPlans.tsx): the line under a setup, and the All coins view */
 .scn-table tbody tr[data-lim] > * { border-bottom-color: transparent; } /* the setup and its limit line read as one */
 .scn-table .scn-lim > * { padding-top: 0; }
-.scn-against { display: block; min-width: 220px; max-width: 360px; white-space: normal; font-size: var(--text-xs); color: var(--text-2); }
 .scn-filter { display: flex; align-items: center; flex-wrap: wrap; gap: var(--s2) var(--s3); font-size: var(--text-sm); }
 .scn-filter .scr-search { width: 220px; height: 28px; font-size: var(--text-sm); } /* screener.css may not be loaded on other screens */

@@ -1,0 +1,2 @@
+age 90-390 (not new) n 1576 R -0.003 (max 0.048) cagr -2.4 (max 4.6) sr -0.07 (max 0.35)
+age 3-45 (new, any day) n 1168 R 0.106 (max 0.147) cagr 14.5 (max 21.2) sr 0.84 (max 1.19)

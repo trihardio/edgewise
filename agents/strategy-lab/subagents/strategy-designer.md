@@ -22,7 +22,7 @@ knowledge:
   take-profit (`take_early`) as versions to test beside the plain exit. Choose on design data only. Compare demo return
   first, then drawdown, win rate and trades a year. Managed exits raise the win rate and often cut the return; they
   cannot give an entry an edge (D-119)
-- Trade management (break-even, partials, trailing). Keep it simple.
+- Trade management (break-even, partials, trailing).
 - Sizing (risk % via `risk.size`)
 - Filters (news, volatility regime, liquidity)
 - Parameters table (default, range, why)
@@ -35,6 +35,11 @@ knowledge:
 - When the request asks for a high win rate: state the target in R, the break-even win rate `1 / (1 + R)` and the expected win rate.
 
 ## Output
+The lead sees only this answer, not your research, so anything you leave out is lost. Do not set yourself a word or item
+target: keep each point tight, but never shorten the spec by leaving points out.
+Before you give a number, work the calculation out step by step, in your thinking or with an `edgewise` command.
+When a quote or code block belongs to a bullet, indent it under that bullet so the list stays one list.
+
 The spec note body (markdown), a YAML draft the lead can paste into `strategies/<slug>.yaml` (`summary:`, `params:` with grids, `long:`, `short:`, `exit:`), and a list of open questions for Rassam.
 
 ## Concept spine (2026-12-05)

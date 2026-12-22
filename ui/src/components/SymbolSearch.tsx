@@ -35,6 +35,22 @@ export function searchOptions(text: string, known: string[]): { options: Option[
   return { options: [...hits, ...extra], problem }
 }
 
+/** Matches for the typed text: the watchlist, then the venues' lists, then the "as typed" guesses they don't already
+ *  cover. `settled` is false while the lists are still being asked, when a guess could name the wrong market. */
+export function useSymbolOptions(text: string, open: boolean, known: string[], meta: Meta) {
+  const [q, setQ] = useState('')
+  useEffect(() => { const t = setTimeout(() => setQ(text.trim()), 150); return () => clearTimeout(t) }, [text])
+  const lists = useQuery(open && q ? 'symbols-k:' + q.toUpperCase() : null, () => api.symbols(q, 20))
+  const local = searchOptions(text, known)
+  const fromLists = (lists.data?.results ?? []).filter((h) => !local.options.some((o) => o.known && o.symbol === h.symbol))
+    .map((h) => ({ symbol: h.symbol, known: false, note: `${h.name} · ${venueOf(h.symbol, meta)}` }))
+  const options: Option[] = [
+    ...local.options.filter((o) => o.known), ...fromLists,
+    ...local.options.filter((o) => !o.known && !fromLists.some((h) => h.symbol === o.symbol)),
+  ]
+  return { options, problem: local.problem, settled: q === text.trim() && Boolean(lists.data || lists.error || !q) }
+}
+
 export function SymbolSearch({ meta }: { meta: Meta }) {
   const open = useStore((s) => s.searchOpen)
   const addMode = useStore((s) => s.searchAdd)
@@ -50,20 +66,7 @@ export function SymbolSearch({ meta }: { meta: Meta }) {
     setActive(0)
   }, [open])
 
-  const [q, setQ] = useState('')
-  useEffect(() => { const t = setTimeout(() => setQ(text.trim()), 150); return () => clearTimeout(t) }, [text])
-  const listed = useQuery(open && q ? 'symbols-k:' + q.toUpperCase() : null, () => api.symbols(q, 20)).data?.results ?? []
-
-  const known = watchOrder(meta, extras)
-  const local = searchOptions(text, known)
-  const problem = local.problem
-  // watchlist first, then what the venues list, then the "as typed" guesses they don't already cover
-  const fromLists = listed.filter((h) => !local.options.some((o) => o.known && o.symbol === h.symbol))
-    .map((h) => ({ symbol: h.symbol, known: false, note: `${h.name} · ${venueOf(h.symbol, meta)}` }))
-  const options = [
-    ...local.options.filter((o) => o.known), ...fromLists,
-    ...local.options.filter((o) => !o.known && !fromLists.some((h) => h.symbol === o.symbol)),
-  ]
+  const { options, problem } = useSymbolOptions(text, open, watchOrder(meta, extras), meta)
   const sel = Math.min(active, options.length - 1)
   const close = () => setState({ searchOpen: false, searchAdd: false, searchReplace: null })
   const choose = (o: Option, add: boolean) => {

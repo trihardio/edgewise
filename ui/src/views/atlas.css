@@ -18,7 +18,7 @@
 
 /* the title strip, legend, hint and card float over the full-bleed canvas inside the centred column; only they take the pointer */
 .atlas-page { position: absolute; inset: 0; pointer-events: none; }
-.atlas-page > .pagebar { pointer-events: auto; margin-top: var(--s2); padding-inline: var(--s4); background: var(--bg); border-radius: var(--radius-panel); box-shadow: var(--shadow-pop); }
+.atlas-page > .pagebar { pointer-events: auto; padding-inline: var(--s3) var(--s2); background: var(--bg); border-radius: var(--radius-panel); box-shadow: var(--shadow-pop); }
 .atlas-body { position: relative; min-height: 0; }
 
 .atlas-legend {
@@ -43,7 +43,7 @@
 .atlas-legend span { grid-column: 2; font-size: var(--text-xs); color: var(--mute); }
 .atlas-legend em { grid-column: 3; grid-row: 1 / 3; font-style: normal; font-size: var(--text-xs); color: var(--text-2); }
 
-.atlas-hint { position: absolute; top: var(--s3); right: 0; margin: 0; font-size: var(--text-xs); color: var(--faint); pointer-events: none; }
+.atlas-hint { position: absolute; top: var(--s3); right: var(--s3); margin: 0; font-size: var(--text-xs); color: var(--faint); pointer-events: none; }
 .atlas-row { display: flex; gap: 6px; }
 .atlas-row button {
   min-width: 38px; height: 30px; padding: 0 var(--s2); border-radius: var(--radius);
@@ -83,9 +83,6 @@
 .atlas-links button:active { background: var(--active); }
 .atlas-links .mute { padding: 4px 6px; font-size: var(--text-xs); }
 
-/* the sidebar entry sits at the bottom-left, above the Claude usage ring */
-.side > .side-atlas { margin-top: auto; }
-.side > .side-atlas ~ .side-foot { margin-top: 2px; }
 .tl-atlas { margin-bottom: 2px; }
 
 @media (max-width: 720px) {

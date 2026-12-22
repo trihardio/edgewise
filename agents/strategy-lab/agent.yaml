@@ -40,11 +40,11 @@ workflow:
   - step: test
     run: self
     when: mode == build
-    note: make validate, make backtest, at most 3 versions (one change each), verdict against backtest_gates with result ids
+    note: make validate, make backtest, as many versions as it needs, verdict against backtest_gates with result ids
   - step: improve
     run: self
     when: mode == improve
-    note: Diagnose the latest result, at most 3 changes, write <slug>-vN.yaml, backtest old and new on the same data, compare
+    note: Diagnose the latest result, change what the evidence points to, write <slug>-vN.yaml, backtest old and new on the same data, compare
 
 # vault notes this bot reads before it answers, by use (method | context | sizing | evidence | source);
 # the notes of its tools' `notes:` are added on top. Checked by make map.

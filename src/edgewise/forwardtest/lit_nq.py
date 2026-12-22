@@ -31,7 +31,7 @@ daily halt, and replaying the 2017-2026 history day by day this way gave the res
 Size: config/risk.yaml paper_route.risk_pct of the commodity paper account; the P&L is R x that risk (fractional
 contracts, as the research's demo account). Nothing here reaches a broker and the paper broker's ledger is not edited:
 the state is `lit_nq.json` in the crypto forward-bot folder, under the bot's lock, as V36's options.json. The job runs
-from the bot's loop only while the crypto bot plays and the Mac's lid is open (`tick`).
+from the bot's loop only while the crypto bot plays and the Mac is fully awake (`tick`).
 """
 
 from __future__ import annotations
@@ -439,7 +439,7 @@ def _judge_day(L: dict[str, Any], day: date, now: float) -> None:
 
 def tick(now: float | None = None) -> None:
     """The bot loop's one guarded call: judges the oldest session due, one a call. Only while the crypto bot plays and
-    the lid is open. A day LSE has not stored, or a failed call, is tried again after RETRY seconds."""
+    the Mac is fully awake. A day LSE has not stored, or a failed call, is tried again after RETRY seconds."""
     if not bot.settings()["running"]:
         return
     now = time.time() if now is None else now

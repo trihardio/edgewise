@@ -1,0 +1,695 @@
+{
+ "data_to": "2026-12-21",
+ "rotation": {
+  "2026": [
+   {
+    "U": 10,
+    "K": 3,
+    "lb": "fast",
+    "gate": "both",
+    "H": 1,
+    "inv": "vt",
+    "adj": true
+   },
+   {
+    "U": 10,
+    "K": 1,
+    "lb": "fast",
+    "gate": "btc100",
+    "H": 1,
+    "inv": "vt",
+    "adj": true
+   },
+   {
+    "U": 10,
+    "K": 1,
+    "lb": "fast",
+    "gate": "both",
+    "H": 1,
+    "inv": "vt",
+    "adj": true
+   },
+   {
+    "U": 10,
+    "K": 3,
+    "lb": "fast",
+    "gate": "btc100",
+    "H": 1,
+    "inv": "vt",
+    "adj": true
+   },
+   {
+    "U": 100,
+    "K": 10,
+    "lb": "fast",
+    "gate": "both",
+    "H": 1,
+    "inv": "eq",
+    "adj": true
+   },
+   {
+    "U": 10,
+    "K": 1,
+    "lb": "fast",
+    "gate": "btc100",
+    "H": 7,
+    "inv": "vt",
+    "adj": true
+   },
+   {
+    "U": 100,
+    "K": 5,
+    "lb": "fast",
+    "gate": "both",
+    "H": 1,
+    "inv": "eq",
+    "adj": true
+   },
+   {
+    "U": 10,
+    "K": 1,
+    "lb": "14",
+    "gate": "btc100",
+    "H": 7,
+    "inv": "vt",
+    "adj": true
+   },
+   {
+    "U": 10,
+    "K": 3,
+    "lb": "fast",
+    "gate": "both",
+    "H": 1,
+    "inv": "eq",
+    "adj": true
+   },
+   {
+    "U": 10,
+    "K": 1,
+    "lb": "14",
+    "gate": "both",
+    "H": 1,
+    "inv": "vt",
+    "adj": true
+   },
+   {
+    "U": 10,
+    "K": 2,
+    "lb": "fast",
+    "gate": "both",
+    "H": 1,
+    "inv": "vt",
+    "adj": true
+   },
+   {
+    "U": 10,
+    "K": 3,
+    "lb": "14",
+    "gate": "btc100",
+    "H": 7,
+    "inv": "vt",
+    "adj": true
+   },
+   {
+    "U": 10,
+    "K": 2,
+    "lb": "14",
+    "gate": "both",
+    "H": 1,
+    "inv": "vt",
+    "adj": true
+   },
+   {
+    "U": 10,
+    "K": 1,
+    "lb": "fast",
+    "gate": "alt50",
+    "H": 1,
+    "inv": "vt",
+    "adj": true
+   },
+   {
+    "U": 10,
+    "K": 2,
+    "lb": "14",
+    "gate": "btc100",
+    "H": 7,
+    "inv": "vt",
+    "adj": true
+   },
+   {
+    "U": 50,
+    "K": 3,
+    "lb": "mix",
+    "gate": "both",
+    "H": 1,
+    "inv": "vt",
+    "adj": true
+   },
+   {
+    "U": 10,
+    "K": 1,
+    "lb": "14",
+    "gate": "btc100",
+    "H": 1,
+    "inv": "vt",
+    "adj": true
+   },
+   {
+    "U": 100,
+    "K": 5,
+    "lb": "fast",
+    "gate": "both",
+    "H": 1,
+    "inv": "vt",
+    "adj": true
+   },
+   {
+    "U": 100,
+    "K": 10,
+    "lb": "fast",
+    "gate": "both",
+    "H": 1,
+    "inv": "vt",
+    "adj": true
+   },
+   {
+    "U": 10,
+    "K": 3,
+    "lb": "fast",
+    "gate": "alt50",
+    "H": 1,
+    "inv": "vt",
+    "adj": true
+   }
+  ],
+  "2027": [
+   {
+    "U": 10,
+    "K": 3,
+    "lb": "fast",
+    "gate": "both",
+    "H": 1,
+    "inv": "vt",
+    "adj": true
+   },
+   {
+    "U": 10,
+    "K": 3,
+    "lb": "fast",
+    "gate": "btc100",
+    "H": 1,
+    "inv": "vt",
+    "adj": true
+   },
+   {
+    "U": 10,
+    "K": 1,
+    "lb": "fast",
+    "gate": "both",
+    "H": 1,
+    "inv": "vt",
+    "adj": true
+   },
+   {
+    "U": 10,
+    "K": 1,
+    "lb": "fast",
+    "gate": "btc100",
+    "H": 1,
+    "inv": "vt",
+    "adj": true
+   },
+   {
+    "U": 10,
+    "K": 3,
+    "lb": "fast",
+    "gate": "both",
+    "H": 1,
+    "inv": "eq",
+    "adj": true
+   },
+   {
+    "U": 10,
+    "K": 1,
+    "lb": "14",
+    "gate": "btc100",
+    "H": 7,
+    "inv": "vt",
+    "adj": true
+   },
+   {
+    "U": 10,
+    "K": 1,
+    "lb": "fast",
+    "gate": "btc100",
+    "H": 7,
+    "inv": "vt",
+    "adj": true
+   },
+   {
+    "U": 10,
+    "K": 2,
+    "lb": "fast",
+    "gate": "both",
+    "H": 1,
+    "inv": "vt",
+    "adj": true
+   },
+   {
+    "U": 10,
+    "K": 2,
+    "lb": "14",
+    "gate": "both",
+    "H": 1,
+    "inv": "vt",
+    "adj": true
+   },
+   {
+    "U": 10,
+    "K": 1,
+    "lb": "14",
+    "gate": "both",
+    "H": 1,
+    "inv": "vt",
+    "adj": true
+   },
+   {
+    "U": 10,
+    "K": 3,
+    "lb": "14",
+    "gate": "btc100",
+    "H": 7,
+    "inv": "vt",
+    "adj": true
+   },
+   {
+    "U": 10,
+    "K": 2,
+    "lb": "14",
+    "gate": "btc100",
+    "H": 7,
+    "inv": "vt",
+    "adj": true
+   },
+   {
+    "U": 100,
+    "K": 5,
+    "lb": "fast",
+    "gate": "both",
+    "H": 1,
+    "inv": "eq",
+    "adj": true
+   },
+   {
+    "U": 100,
+    "K": 10,
+    "lb": "fast",
+    "gate": "both",
+    "H": 1,
+    "inv": "eq",
+    "adj": true
+   },
+   {
+    "U": 10,
+    "K": 1,
+    "lb": "14",
+    "gate": "both",
+    "H": 7,
+    "inv": "vt",
+    "adj": true
+   },
+   {
+    "U": 10,
+    "K": 1,
+    "lb": "fast",
+    "gate": "both",
+    "H": 7,
+    "inv": "vt",
+    "adj": true
+   },
+   {
+    "U": 10,
+    "K": 2,
+    "lb": "fast",
+    "gate": "btc100",
+    "H": 1,
+    "inv": "vt",
+    "adj": true
+   },
+   {
+    "U": 10,
+    "K": 3,
+    "lb": "fast",
+    "gate": "btc100",
+    "H": 7,
+    "inv": "vt",
+    "adj": true
+   },
+   {
+    "U": 10,
+    "K": 2,
+    "lb": "fast",
+    "gate": "btc100",
+    "H": 7,
+    "inv": "vt",
+    "adj": true
+   },
+   {
+    "U": 10,
+    "K": 1,
+    "lb": "14",
+    "gate": "btc100",
+    "H": 1,
+    "inv": "vt",
+    "adj": true
+   }
+  ]
+ },
+ "trend": {
+  "2026": [
+   {
+    "kind": "mom",
+    "ns": "fast",
+    "short": 0,
+    "coins": "btc",
+    "tgt": 0.4,
+    "step": "in"
+   },
+   {
+    "kind": "mom",
+    "ns": "fast",
+    "short": 0,
+    "coins": "btc",
+    "tgt": 0.4,
+    "step": ""
+   },
+   {
+    "kind": "mom",
+    "ns": "fast",
+    "short": 0,
+    "coins": "both",
+    "tgt": 0.6,
+    "step": "in"
+   },
+   {
+    "kind": "mom",
+    "ns": "fast",
+    "short": 0,
+    "coins": "both",
+    "tgt": 0.4,
+    "step": ""
+   },
+   {
+    "kind": "mom",
+    "ns": "fast",
+    "short": 0,
+    "coins": "btc",
+    "tgt": 0.6,
+    "step": ""
+   },
+   {
+    "kind": "mom",
+    "ns": "fast",
+    "short": 0,
+    "coins": "both",
+    "tgt": 0.4,
+    "step": "in"
+   },
+   {
+    "kind": "mom",
+    "ns": "mid",
+    "short": 0,
+    "coins": "both",
+    "tgt": 0.6,
+    "step": "in"
+   },
+   {
+    "kind": "mom",
+    "ns": "fast",
+    "short": 0.5,
+    "coins": "btc",
+    "tgt": 0.4,
+    "step": "in"
+   },
+   {
+    "kind": "mom",
+    "ns": "fast",
+    "short": 0,
+    "coins": "btc",
+    "tgt": 0.6,
+    "step": "in"
+   },
+   {
+    "kind": "mom",
+    "ns": "fast",
+    "short": 0,
+    "coins": "both",
+    "tgt": 0.6,
+    "step": ""
+   },
+   {
+    "kind": "mom",
+    "ns": "mid",
+    "short": 0,
+    "coins": "both",
+    "tgt": 0.4,
+    "step": ""
+   },
+   {
+    "kind": "ma",
+    "ns": "50",
+    "short": 0,
+    "coins": "both",
+    "tgt": 0.4,
+    "step": ""
+   },
+   {
+    "kind": "ma",
+    "ns": "50",
+    "short": 0,
+    "coins": "btc",
+    "tgt": 0.4,
+    "step": "in"
+   },
+   {
+    "kind": "mom",
+    "ns": "fast",
+    "short": 0,
+    "coins": "btc",
+    "tgt": 0,
+    "step": "in"
+   },
+   {
+    "kind": "mom",
+    "ns": "mid",
+    "short": 0,
+    "coins": "both",
+    "tgt": 0.6,
+    "step": ""
+   },
+   {
+    "kind": "mom",
+    "ns": "fast",
+    "short": 0,
+    "coins": "btc",
+    "tgt": 0,
+    "step": ""
+   },
+   {
+    "kind": "ma",
+    "ns": "50",
+    "short": 0,
+    "coins": "both",
+    "tgt": 0.6,
+    "step": "in"
+   },
+   {
+    "kind": "mom",
+    "ns": "fast",
+    "short": 0,
+    "coins": "both",
+    "tgt": 0,
+    "step": ""
+   },
+   {
+    "kind": "ma",
+    "ns": "50",
+    "short": 0,
+    "coins": "both",
+    "tgt": 0.6,
+    "step": ""
+   },
+   {
+    "kind": "mom",
+    "ns": "fast",
+    "short": 0.5,
+    "coins": "both",
+    "tgt": 0.6,
+    "step": "in"
+   }
+  ],
+  "2027": [
+   {
+    "kind": "ma",
+    "ns": "50",
+    "short": 0.5,
+    "coins": "both",
+    "tgt": 0.4,
+    "step": ""
+   },
+   {
+    "kind": "ma",
+    "ns": "50",
+    "short": 0.5,
+    "coins": "btc",
+    "tgt": 0.4,
+    "step": "in"
+   },
+   {
+    "kind": "mom",
+    "ns": "fast",
+    "short": 0.5,
+    "coins": "btc",
+    "tgt": 0.4,
+    "step": "in"
+   },
+   {
+    "kind": "ma",
+    "ns": "50",
+    "short": 0.5,
+    "coins": "both",
+    "tgt": 0.6,
+    "step": "in"
+   },
+   {
+    "kind": "mom",
+    "ns": "fast",
+    "short": 0,
+    "coins": "btc",
+    "tgt": 0.4,
+    "step": "in"
+   },
+   {
+    "kind": "ma",
+    "ns": "50",
+    "short": 0.5,
+    "coins": "both",
+    "tgt": 0.6,
+    "step": ""
+   },
+   {
+    "kind": "mom",
+    "ns": "fast",
+    "short": 0,
+    "coins": "btc",
+    "tgt": 0.4,
+    "step": ""
+   },
+   {
+    "kind": "ma",
+    "ns": "50",
+    "short": 0,
+    "coins": "btc",
+    "tgt": 0.4,
+    "step": "in"
+   },
+   {
+    "kind": "mom",
+    "ns": "fast",
+    "short": 0,
+    "coins": "both",
+    "tgt": 0.6,
+    "step": "in"
+   },
+   {
+    "kind": "ma",
+    "ns": "50",
+    "short": 0,
+    "coins": "both",
+    "tgt": 0.4,
+    "step": ""
+   },
+   {
+    "kind": "mom",
+    "ns": "fast",
+    "short": 0,
+    "coins": "btc",
+    "tgt": 0.6,
+    "step": ""
+   },
+   {
+    "kind": "ma",
+    "ns": "50",
+    "short": 0.5,
+    "coins": "btc",
+    "tgt": 0.4,
+    "step": ""
+   },
+   {
+    "kind": "ma",
+    "ns": "50",
+    "short": 0,
+    "coins": "both",
+    "tgt": 0.6,
+    "step": "in"
+   },
+   {
+    "kind": "ma",
+    "ns": "50",
+    "short": 0.5,
+    "coins": "both",
+    "tgt": 0.4,
+    "step": "in"
+   },
+   {
+    "kind": "mom",
+    "ns": "fast",
+    "short": 0.5,
+    "coins": "both",
+    "tgt": 0.6,
+    "step": "in"
+   },
+   {
+    "kind": "mom",
+    "ns": "mid",
+    "short": 0,
+    "coins": "both",
+    "tgt": 0.6,
+    "step": "in"
+   },
+   {
+    "kind": "ma",
+    "ns": "50",
+    "short": 0,
+    "coins": "both",
+    "tgt": 0.6,
+    "step": ""
+   },
+   {
+    "kind": "mom",
+    "ns": "fast",
+    "short": 0,
+    "coins": "both",
+    "tgt": 0.4,
+    "step": ""
+   },
+   {
+    "kind": "mom",
+    "ns": "fast",
+    "short": 0.5,
+    "coins": "both",
+    "tgt": 0.4,
+    "step": ""
+   },
+   {
+    "kind": "mom",
+    "ns": "fast",
+    "short": 0.5,
+    "coins": "btc",
+    "tgt": 0.4,
+    "step": ""
+   }
+  ]
+ }
+}

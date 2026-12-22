@@ -1,5 +1,5 @@
 /* Quant → Models → Gamma scalping (GammaScalp.tsx). Colours only from styles/tokens.css. */
-.qm-gamma { display: grid; gap: var(--s3); min-width: 0; }
+.qm-gamma { display: grid; gap: var(--gap); min-width: 0; }
 .qm-gamma-lead { margin: 0; max-width: 112ch; color: var(--text-2); font-size: var(--text-sm); line-height: 1.5; }
 .qm-gamma-ctrl { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s4); }
 .qm-gamma-ctrl label { display: inline-flex; align-items: center; gap: var(--s2); font-size: var(--text-sm); color: var(--mute); }
@@ -9,8 +9,8 @@
 .qm-gamma-iv b { min-width: 6ch; color: var(--text-1); font-weight: 500; text-align: right; }
 .qm-gamma-iv small { color: var(--faint); font-size: var(--text-xs); }
 .qm-gamma input[type='range'] { accent-color: var(--accent); }
-.qm-gamma-grid { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--s3); align-items: stretch; }
-.qm-gamma-side { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s3); }
+.qm-gamma-grid { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--gap); align-items: stretch; }
+.qm-gamma-side { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); }
 .qm-gamma-side > .q-panel { display: flex; flex-direction: column; min-width: 0; }
 .qm-gamma-side > .q-panel > .q-plot.is-grow { height: auto !important; min-height: var(--h); flex: 1 1 0; }
 .qm-gamma-lane { height: 26px; font-size: var(--text-xs); }

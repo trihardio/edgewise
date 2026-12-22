@@ -8,7 +8,7 @@ coin. Paper fills cross the measured half-spread; fees are Deribit's; size = 0.2
 
 Free public Deribit data only, no key. Nothing here reaches an exchange and nothing here edits the paper broker's
 ledger: the state is `options.json` in the crypto forward-bot folder, under the bot's own lock. The job runs from the
-bot's loop only while Rassam has pressed Play and the Mac's lid is open (`tick`).
+bot's loop only while Rassam has pressed Play and the Mac is fully awake (`tick`).
 """
 
 from __future__ import annotations
@@ -278,7 +278,7 @@ def _checked(L: dict[str, Any], coin: str, today: str) -> bool:
 
 
 def tick(now: float | None = None) -> None:
-    """The bot loop's one guarded call. Only while the crypto bot plays and the lid is open. A Friday window that passed
+    """The bot loop's one guarded call. Only while the crypto bot plays and the Mac is fully awake. A Friday window that passed
     unseen is logged `late` (no entry, no network). Network work waits RETRY seconds after the last try."""
     if not bot.settings()["running"]:
         return

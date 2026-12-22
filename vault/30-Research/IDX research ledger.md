@@ -504,3 +504,6 @@ Where two notes disagree, both are recorded. Nothing here is resolved by this le
 [[2026-12-11 Strategies round 13]], [[2026-12-10 IDX strategies round 12]], [[2026-12-05 Strategies round 8, new sources and structure]],
 [[2026-12-05 IDX strategies round 7, trade anatomy]], [[2026-11-28 IDX strategies round 6, long window]], [[Market Breadth]],
 [[Data Sources]], [[IDX Recovery Leaders]], [[IDX 52-Week High Hold]], [[IDX Calm Uptrend]].
+
+## Round 19 (2026-12-22)
+Every survivor and all 162 dropped ideas are listed by lab in [[2026-12-22 Strategies round 19]]; read that list before testing a new idea.

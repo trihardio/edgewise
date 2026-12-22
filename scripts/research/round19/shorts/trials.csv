@@ -1,0 +1,17 @@
+n,step,versions,what,result
+1,map,12,age buckets x features (map1 map2 each st1 st2),young coins fall vs alts only below ~60-90 days; weak trend adds
+2,young.py,243,daily rebalanced young-coin baskets,best SR 0.68 DD 57%: dead (squeezes compound in a rebalanced short)
+3,grid1,1296,432 rules x 3 hedges,see out/grid1.csv
+4,unl.py,45,cliff event windows by size,big cliffs only: T-30 to T0
+5,unl2.py,25,cliff threshold x window portfolios,
+6,infl.py,16,scheduled inflation next N days x threshold,
+7,infl2.py,15,PIT / age / hedge / placebo variants of the unlock jump rule,
+8,t1 t2 t3,45,tranches / caps / hedges / fresh venues / hindsight fix,Bybit-only was flattered by hindsight
+9,unl_wf,160,80 rules x (all / provably public schedule) walk-forward,
+10,wf,360,listing short walk-forward grid on hindsight-free events,
+11,hype.py,18,hype fades on coins 60-400 days old,dead: R -0.2 to +0.015
+12,lowfloat,12,float level / trend / funding splits of the unlock short,low float alone has no edge
+13,delist.py,18,stop x hold x hedge for delisting notices,7 days beats 3
+14,final_a luck_a final_b,60,stress and luck runs of the chosen chains (no new picks),
+15,final_c.py,32,delisting notice walk-forward,edge gone when 1-6 hours late
+16,dec3 dec_unl,7,December 2026 replays,

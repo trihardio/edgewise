@@ -148,3 +148,13 @@ def test_stock_batches_are_graded_on_their_pooled_gates(tmp_path, monkeypatch):
     job("pass", "All IDX", 6, spec="strategies/idx-y.yaml")  # every gate on a batch: B and robust by itself
     y = next(r for r in strategy_grades() if r["slug"] == "idx-y")
     assert y["grade"] == "B" and y["robust"] is True
+
+
+def test_the_1r_target_needs_the_average_and_every_counted_year():
+    cfg = {"expectancy_r": 1.0, "min_trades_a_year": 2}
+    good = {"2024-01": [1.0, 1.4], "2025-03": [0.9], "2025-09": [1.3], "2026-01": [-1.0]}  # one trade: not counted
+    assert grade.target_text({"expectancy_r": 1.1}, good, cfg) == "HIT, 2 of 2 years"
+    assert grade.target_text({"expectancy_r": 1.1}, good | {"2026-02": [0.5]}, cfg) == "no, 2 of 3 years"
+    assert grade.target_text({"expectancy_r": 0.9}, good, cfg) == "no, 2 of 2 years"
+    assert grade.target_text({"expectancy_r": 1.2}, {}, cfg) == "no, years not saved"
+    assert grade.target_text({"expectancy_r": None}, good, cfg) == "n/a"

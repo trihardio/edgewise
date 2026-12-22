@@ -1,0 +1,5 @@
+{
+  "about": "Cascade rebound: the version each year trades, chosen every January by the best Sharpe of all earlier data. 2026 and 2027 (data to 2026-12-21) agree, on the lab's 216 versions and on the reviewer's 324; 2027: Sharpe 1.287, next 1.240. top/rest: weights of ranks 1-40 and 41-100 in the signal. hours: length of the fall. fall: the signal. hold: hours held. Bought: ranks 41-100. Next pick due January 2028.",
+  "2026": {"top": 0.4, "rest": 0.6, "hours": 4, "fall": -0.09, "hold": 24},
+  "2027": {"top": 0.4, "rest": 0.6, "hours": 4, "fall": -0.09, "hold": 24}
+}

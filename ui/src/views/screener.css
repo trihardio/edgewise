@@ -1,21 +1,21 @@
 /* Screener: a dense table under grouped, plain column names, on one solid panel (D-216). Tokens only. */
 /* Screener inside the page kit (D-134): the body is a column (bot line, notes, search row, table); only the table scrolls. */
-.scr-body { display: flex; flex-direction: column; gap: var(--s3); padding-bottom: var(--s3); }
+.scr-body { display: flex; flex-direction: column; gap: var(--gap); }
 .scr-body > * { flex: none; min-width: 0; }
 .scr-botbtn { display: inline-flex; align-items: center; gap: 6px; flex: none; }
 .scr-botbtn[aria-pressed='true'] { background: var(--active); color: var(--text-1); }
 .scr-note { font-size: var(--text-sm); color: var(--ind-2); }
 
-.scr-body > .plain { padding: 0; max-width: none; }
+.scr-body > .plain { max-width: none; }
 :root[data-explain='off'] .scr-body > .plain { display: none; }
-.scr-bar { display: flex; align-items: center; gap: var(--s2) var(--s4); flex-wrap: wrap; }
+.scr-bar { display: flex; align-items: center; gap: var(--s2) var(--s4); flex-wrap: wrap; padding: 6px var(--s3); }
 .scr-search { width: 220px; height: 32px; font-size: var(--text-sm); }
 .scr-count { font-size: var(--text-sm); color: var(--mute); margin-left: auto; }
 .scr-chips { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 .scr-lab { font-size: var(--text-sm); color: var(--mute); margin-right: var(--s1); }
 .scr-rule { display: block; margin-bottom: 4px; }
 
-.scr-body > .scr-wrap { flex: 1 0 240px; min-height: 0; overflow: auto; background: var(--bg); border-radius: var(--radius-panel); }
+.scr-body > .scr-wrap { flex: 1 0 240px; min-height: 0; overflow: auto; background: var(--bg); box-shadow: 0 0 0 1px var(--ground); }
 /* separate borders: collapsed ones stay behind when the head sticks */
 .scr-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: var(--text-sm); white-space: nowrap; }
 .scr-table thead { position: sticky; top: 0; z-index: 2; }
@@ -31,13 +31,14 @@
 .scr-arrow { display: inline-grid; place-items: center; opacity: 0.4; transition: opacity var(--fast) var(--ease), color var(--fast) var(--ease); }
 .scr-table th button:hover .scr-arrow:not([data-on='true']) { opacity: 0.8; }
 .scr-arrow[data-on='true'] { opacity: 1; color: var(--accent); }
-.scr-table td { height: 40px; padding: 0 6px; text-align: right; border-bottom: 1px solid var(--line); }
+.scr-table td { height: 32px; padding: 0 6px; text-align: right; border-bottom: 1px solid var(--line); }
 .scr-table tbody tr:hover td { background: var(--hover); }
 .scr-table .scr-gs:not(.scr-groups th) { padding-left: var(--s3); }
 .scr-table .scr-act, .scr-table .scr-trend, .scr-table .scr-sym { text-align: left; }
 .scr-table thead .scr-trend { padding: 0 6px; font-size: var(--text-xs); }
 .scr-table th.scr-sym > button { justify-content: flex-start; }
 .scr-table td:last-child, .scr-table thead tr > th:last-child { padding-right: var(--s3); }
+.scr-table thead tr > th:last-child > button { padding-right: 0; }
 .scr-act { width: 56px; padding-left: var(--s4) !important; }
 /* narrower than the table: the name stays in view while the numbers scroll under it */
 @media (max-width: 1440px) {

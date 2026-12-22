@@ -176,7 +176,7 @@ def start_page(root: Path = ROOT) -> str:
         f = root / p
         return f.read_text(encoding="utf-8") if f.exists() else ""
 
-    hand = re.search(r"^## .*?(?=^## |\Z)", read("vault/00-System/Handoff.md"), re.MULTILINE | re.DOTALL)
+    hands = re.findall(r"^## .*?(?=^## |\Z)", read("vault/00-System/Handoff.md"), re.MULTILINE | re.DOTALL)
     board = read("vault/00-System/Dev Board.md")
     cards = []
     for col in ("Doing", "Next", "Inbox"):
@@ -201,7 +201,9 @@ def start_page(root: Path = ROOT) -> str:
         "- `python -m edgewise recall \"words\"` searches every note, backtest, research file, memory and past chat.",
         "- `python -m edgewise recall D-206` prints one decision in full; `--show ID` prints one search hit in full.",
         "- Run it with `PYTHONPATH=src .venv/bin/python` from the repo folder.", "",
-        "# Last handoff", "", (hand[0].strip() if hand else "None yet."), "",
+        "# Last handoff", "", (hands[0].strip() if hands else "None yet."), "",
+        *(["**Earlier handoffs, in `vault/00-System/Handoff.md`; read the one your task continues:**",
+           *[f"- {_cut(h.splitlines()[0][3:], 110)}" for h in hands[1:]], ""] if hands[1:] else []),
         "# Open work (Dev Board)", "", *cards, "",
         "# Strategies by status", "",
         *[f"- **{s}** ({len(n)})" + (": " + ", ".join(n) if s == "on paper now" else "") for s, n in sorted(status.items())],

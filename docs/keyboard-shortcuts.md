@@ -41,7 +41,7 @@ Written 2026-11-23. Implemented in `ui/src/lib/keymap.tsx`; the in-app sheet (�
 
 | Action | Mac | Status | Source |
 |---|---|---|---|
-| Quick Search (symbol) | ⌘ K | v1 | 1 |
+| Command line; on the chart, quick search (symbol) | ⌘ K | v1 | 1 |
 | Open or close the Screener popup (Lemma's own, works on every screen) | ⌘ J | v1 | Lemma |
 | Change symbol | start typing a symbol name | v1 | 1 |
 | Change interval | type a digit, or `,` | v1 | 1 |

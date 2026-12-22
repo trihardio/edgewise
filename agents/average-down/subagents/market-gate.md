@@ -1,7 +1,7 @@
 ---
 name: market-gate
 description: Is the market in a state where new money may go in at all — the index against its gate levels, and breadth.
-model: haiku
+model: sonnet
 tools: [brief.idx, brief.ihsg_call, brief.crypto, data.ohlcv]
 knowledge:
   evidence: ["2026-12-04 Averaging down on IDX", "2026-12-04 Averaging down on US and crypto", "Market Breadth"]

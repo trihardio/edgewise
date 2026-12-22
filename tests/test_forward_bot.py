@@ -310,6 +310,17 @@ def test_no_check_starts_while_the_lid_is_closed(world):
     assert world.started == ["intraday"] and len(orders()) == 3
 
 
+@pytest.mark.parametrize(("lid", "caps", "skip"), [
+    ("Yes", 9, True),     # shut, dark wake: CPU and network only
+    ("Yes", 15, False),   # shut but fully awake (D-217)
+    ("Yes", None, True),  # shut and no capability line: treated as a dark wake
+    ("No", 15, False), ("No", 9, False)])
+def test_the_lid_only_stops_checks_when_the_mac_is_not_fully_awake(monkeypatch, lid, caps, skip):
+    out = f'"AppleClamshellState" = {lid}\n' + (f'"System Capabilities" = {caps}\n' if caps else "")
+    monkeypatch.setattr(bot.subprocess, "run", lambda *a, **k: type("R", (), {"stdout": out})())
+    assert bot.lid_closed() is skip
+
+
 def test_a_delisting_notice_starts_a_check_before_the_next_one_is_due(world, monkeypatch):
     """Round 15 W3: waiting for the next check cost the delisting short -0.36R a trade on validation."""
     play()
@@ -620,7 +631,7 @@ def test_settings_are_checked_and_only_play_restarts_the_clock(world):
 
 def test_the_picker_file_names_a_model_and_a_prompt():
     model, prompt = bot.picker()
-    assert model == "haiku" and '"picks"' in prompt and "never all" in prompt
+    assert model == "sonnet" and '"picks"' in prompt and "never all" in prompt
 
 
 def test_the_api_checks_changes_and_refuses_other_sites(world):
@@ -707,7 +718,7 @@ def test_the_real_config_has_no_idx_rr_minimum():
     # 2026-12-13: the IDX bot takes every setup; near-miss buying is off since 2026-12-22 (D-206); crypto does neither
     assert cfg["idx"] == {"min_rr": 0, "take_all": True, "near_miss": False} and cfg["min_rr"] >= 2  # off: D-206
     assert not cfg.get("take_all") and not cfg.get("near_miss")
-    assert bot.picker("idx")[0] == bot.picker("crypto")[0] == "haiku"
+    assert bot.picker("idx")[0] == bot.picker("crypto")[0] == "sonnet"
 
 
 ALL_IDX = {"idx": {"min_rr": 0, "take_all": True, "near_miss": True}}
@@ -920,3 +931,15 @@ def test_the_bot_trades_only_proven_strategies(tmp_path):
            "side": "long", "bar_time": 1}
     assert bot.why_not(row, set(), set(), CFG | {"proven_only": True}) == "its strategy has not passed its tests"
     assert bot.why_not(row | {"spec": "strategies/idx-52w-high-hold-v10.yaml"}, set(), set(), CFG | {"proven_only": True}) is None
+
+
+def test_a_booted_app_in_a_test_run_starts_no_background_job():
+    """2026-12-22: the suite's own app boot ran the live loop on the real paper files."""
+    from fastapi.testclient import TestClient
+
+    from edgewise.api import app as api
+
+    before = {t.name for t in threading.enumerate()}
+    with TestClient(api.app):
+        new = {t.name for t in threading.enumerate()} - before
+    assert not bot._started and not new & {"forward-bot", "forward-brief", "setup-watch", "brief-daily", "crypto-brief"}, new

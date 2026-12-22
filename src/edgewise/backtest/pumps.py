@@ -7,7 +7,7 @@ or untraded ones, and pump-and-dump schemes. Two layers:
    trading) and a pump state (price doubled off its low recently, or several limit-like up days). They become extra
    entry rules on each stock's copy of the spec, read with only the bars known at that time. A stock is skipped only
    while it fails, never for the whole test: dropping today's bad stocks from the past would hide losses (lookahead).
-2. **The pump reviewer** (`agents/pump-review`, a Haiku bot, low credit use): `scan()` lists the stocks the free rule
+2. **The pump reviewer** (`agents/pump-review`, a Sonnet bot): `scan()` lists the stocks the free rule
    flags most (no AI), the bot checks the top ones against news and exchange notices (BEI's UMA and suspension
    announcements) and writes `data/cache/pump_review.json`. Stocks it judges manipulated are left out of a batch
    entirely. That is a judgement made today, so it carries some lookahead; the batch report says so.

@@ -1,0 +1,733 @@
+stage,name,result
+model engine: ex_filters,-STD7 q0,cagr=16.6 sh=0.6 dd=51.4 worst=-13.9 | 21:87 22:71 23:-15 24:-19 25:-5 26:11
+model engine: ex_filters,-STD7 q0.3,cagr=33.7 sh=1.18 dd=36.1 worst=-13.9 | 21:86 22:77 23:10 24:-15 25:16 26:37
+model engine: ex_filters,-STD7 q0.4,cagr=37.9 sh=1.44 dd=27.5 worst=-11.2 | 21:62 22:93 23:10 24:8 25:20 26:31
+model engine: ex_filters,-STD7 q0.5,cagr=46.0 sh=1.83 dd=20.4 worst=-11.2 | 21:75 22:79 23:8 24:27 25:21 26:53
+model engine: ex_filters,-STD7 q0.6,cagr=37.1 sh=1.8 dd=20.4 worst=-9.7 | 21:36 22:46 23:9 24:33 25:39 26:41
+model engine: ex_filters,-STD7 q0.7,cagr=25.6 sh=1.65 dd=13.7 worst=-7.8 | 21:8 22:42 23:7 24:21 25:29 26:37
+model engine: ex_filters,-STD7 q0.8,cagr=17.3 sh=1.37 dd=11.0 worst=-6.1 | 21:0 22:38 23:2 24:19 25:11 26:29
+model engine: ex_filters,-STD7 day0,cagr=6.9 sh=0.4 dd=38.1 worst=-13.6 | 21:26 22:8 23:18 24:-17 25:-2 26:10
+model engine: ex_filters,-STD7 day1,cagr=8.6 sh=0.46 dd=29.5 worst=-13.0 | 21:4 22:9 23:35 24:-21 25:37 26:-5
+model engine: ex_filters,-STD7 day2,cagr=18.5 sh=0.82 dd=40.5 worst=-12.9 | 21:18 22:42 23:23 24:1 25:36 26:-10
+model engine: ex_filters,-STD7 day3,cagr=43.8 sh=1.73 dd=23.6 worst=-10.3 | 21:51 22:91 23:25 24:18 25:39 26:24
+model engine: ex_filters,-STD7 day4,cagr=46.0 sh=1.83 dd=20.4 worst=-11.2 | 21:75 22:79 23:8 24:27 25:21 26:53
+model engine: ex_filters,-STD7 day5,cagr=18.7 sh=0.95 dd=24.1 worst=-9.6 | 21:35 22:3 23:3 24:13 25:42 26:10
+model engine: ex_filters,-STD7 day6,cagr=11.5 sh=0.63 dd=28.1 worst=-10.9 | 21:29 22:-10 23:11 24:-8 25:36 26:13
+model engine: ex_filters,-STD7 all days,cagr=22.4 sh=1.24 dd=21.5 worst=-9.7 | 21:33 22:28 23:17 24:2 25:31 26:13
+model engine: ex_filters,IB7 all days,cagr=9.7 sh=0.82 dd=18.5 worst=-4.6 | 21:14 22:15 23:11 24:-7 25:13 26:7
+model engine: ex_filters,-STD7 w90,cagr=36.0 sh=1.56 dd=26.3 worst=-9.0 | 21:48 22:33 23:-7 24:42 25:32 26:57
+model engine: ex_filters,-STD7 w180,cagr=27.4 sh=1.24 dd=26.4 worst=-9.0 | 21:32 22:25 23:3 24:20 25:47 26:27
+model engine: ex_filters,vrp>0,cagr=15.8 sh=0.63 dd=47.6 worst=-12.4 | 21:93 22:87 23:-6 24:-19 25:-6 26:-14
+model engine: ex_filters,vrp>10,cagr=6.7 sh=0.4 dd=50.5 worst=-10.1 | 21:60 22:61 23:-15 24:-17 25:-4 26:-18
+model engine: ex_filters,hi&vrp>0,cagr=33.0 sh=1.63 dd=20.4 worst=-9.0 | 21:75 22:69 23:8 24:12 25:6 26:26
+model engine: ex_filters,hi&vrp<0,cagr=10.0 sh=0.99 dd=15.0 worst=-11.2 | 21:0 22:6 23:0 24:14 25:15 26:21
+model engine: ex_filters,hi&dv7<0,cagr=13.2 sh=0.97 dd=21.2 worst=-11.2 | 21:36 22:20 23:3 24:-14 25:6 26:29
+model engine: ex_filters,hi&dv7>0,cagr=29.1 sh=1.63 dd=13.9 worst=-9.7 | 21:29 22:50 23:5 24:47 25:15 26:19
+model engine: ex_filters,lo STD28,cagr=15.7 sh=0.74 dd=31.4 worst=-7.3 | 21:-3 22:-5 23:7 24:35 25:6 26:60
+model engine: ex_filters,lo<.25 STD28,cagr=6.1 sh=0.42 dd=29.6 worst=-7.3 | 21:0 22:-6 23:7 24:0 25:-5 26:44
+model engine: ex_filters,lo C5028,cagr=4.1 sh=0.3 dd=46.6 worst=-5.8 | 21:3 22:-38 23:45 24:46 25:-4 26:-4
+model engine: ex_filters,lo<.25 C5028,cagr=-1.2 sh=0.01 dd=31.0 worst=-5.8 | 21:-2 22:-29 23:39 24:0 25:-6 26:3
+model engine: ex_filters,lo&up C50 28,cagr=1.1 sh=0.15 dd=27.2 worst=-4.1 | 21:-1 22:-14 23:2 24:23 25:0 26:-1
+model engine: ex_filters,lo&dn P50 28,cagr=6.3 sh=0.44 dd=36.3 worst=-6.9 | 21:-3 22:24 23:-16 24:-6 25:9 26:35
+model engine: ex_filters,up C50 28,cagr=-0.1 sh=0.09 dd=40.7 worst=-10.3 | 21:-8 22:-21 23:8 24:18 25:8 26:-1
+model engine: ex_filters,up C25 28,cagr=1.2 sh=0.16 dd=24.6 worst=-5.6 | 21:-9 22:-9 23:-0 24:21 25:6 26:1
+model engine: ex_filters,up hi -P50 7,cagr=17.3 sh=1.28 dd=12.9 worst=-10.1 | 21:43 22:2 23:12 24:22 25:20 26:1
+model engine: ex_filters,dn hi -P50 7,cagr=15.6 sh=1.01 dd=18.1 worst=-9.0 | 21:16 22:29 23:0 24:16 25:10 26:15
+model engine: ex_long,lo STD14/None,cagr=12.3 sh=0.58 dd=29.9 worst=-8.2 | 21:-9 22:-8 23:6 24:30 25:14 26:44
+model engine: ex_long,lo STD14/7,cagr=3.2 sh=0.25 dd=39.5 worst=-7.9 | 21:-11 22:-21 23:3 24:25 25:11 26:19
+model engine: ex_long,lo STD28/None,cagr=15.7 sh=0.74 dd=31.4 worst=-7.3 | 21:-3 22:-5 23:7 24:35 25:6 26:60
+model engine: ex_long,lo STD28/7,cagr=5.9 sh=0.38 dd=30.3 worst=-8.2 | 21:-7 22:-13 23:8 24:20 25:9 26:19
+model engine: ex_long,lo STD28/14,cagr=10.7 sh=0.59 dd=26.1 worst=-7.8 | 21:-9 22:-5 23:12 24:22 25:8 26:36
+model engine: ex_long,lo STD28/21,cagr=10.5 sh=0.56 dd=31.3 worst=-7.5 | 21:-10 22:-5 23:3 24:21 25:8 26:50
+model engine: ex_long,lo STD42/14,cagr=9.0 sh=0.53 dd=26.0 worst=-8.4 | 21:-7 22:-7 23:10 24:21 25:7 26:31
+model engine: ex_long,lo STD42/28,cagr=13.5 sh=0.7 dd=30.7 worst=-7.8 | 21:-5 22:-7 23:5 24:33 25:6 26:53
+model engine: ex_long,lo STG35 28,cagr=14.4 sh=0.73 dd=29.7 worst=-7.2 | 21:-5 22:-6 23:6 24:32 25:6 26:57
+model engine: ex_long,lo STG25 28,cagr=12.9 sh=0.74 dd=27.6 worst=-7.1 | 21:-8 22:-5 23:6 24:29 25:5 26:55
+model engine: ex_long,lo STDh 28,cagr=-6.1 sh=-0.68 dd=34.3 worst=-1.5 | 21:-9 22:-9 23:-9 24:2 25:-2 26:-6
+model engine: ex_long,HI -STD7 + LO STD28,cagr=70.2 sh=1.93 dd=29.6 worst=-9.7 | 21:69 22:71 23:15 24:74 25:30 26:146
+model engine: ex_long,HI IB7 + LO STD28,cagr=49.9 sh=1.62 dd=29.6 worst=-7.3 | 21:43 22:42 23:12 24:47 25:24 26:121
+model engine: ex_long,flip q0.4,cagr=38.4 sh=1.36 dd=29.6 worst=-7.3 | 21:32 22:57 23:15 24:12 25:16 26:92
+model engine: ex_long,flip q0.6,cagr=41.1 sh=1.36 dd=32.3 worst=-7.3 | 21:18 22:14 23:10 24:63 25:37 26:99
+model engine: ex_trend,hold spot-perp,cagr=-3.2 sh=0.24 dd=76.6 worst=-16.0 | 21:49 22:-64 23:108 24:65 25:-8 26:-50
+model engine: ex_trend,trend perp daily,cagr=21.3 sh=0.72 dd=51.2 worst=-14.3 | 21:33 22:-31 23:78 24:38 25:23 26:5
+model engine: ex_trend,trend C50 7,cagr=-5.0 sh=-0.13 dd=40.9 worst=-5.9 | 21:-8 22:-23 23:5 24:10 25:10 26:-17
+model engine: ex_trend,trend C50 28,cagr=-0.1 sh=0.09 dd=40.7 worst=-10.3 | 21:-8 22:-21 23:8 24:18 25:8 26:-1
+model engine: ex_trend,trend C25 7,cagr=-1.9 sh=-0.07 dd=29.8 worst=-4.7 | 21:-10 22:-15 23:6 24:11 25:14 26:-12
+model engine: ex_trend,trend C25 28,cagr=1.2 sh=0.16 dd=24.6 worst=-5.6 | 21:-9 22:-9 23:-0 24:21 25:6 26:1
+model engine: ex_trend,trend CS50/20 7,cagr=-6.1 sh=-0.42 dd=38.0 worst=-4.2 | 21:-1 22:-12 23:-3 24:-4 25:-5 26:-8
+model engine: ex_trend,trend CS50/20 28,cagr=-1.4 sh=-0.06 dd=27.6 worst=-8.2 | 21:1 22:-15 23:9 24:-2 25:4 26:-3
+model engine: ex_trend,trend -P50 7,cagr=16.8 sh=0.88 dd=23.3 worst=-10.1 | 21:37 22:-5 23:26 24:16 25:7 26:15
+model engine: ex_trend,trend -P50 28,cagr=2.4 sh=0.23 dd=30.0 worst=-6.1 | 21:22 22:-18 23:23 24:3 25:10 26:-18
+model engine: ex_trend,trend -P25 7,cagr=12.8 sh=1.16 dd=14.9 worst=-7.7 | 21:21 22:4 23:20 24:17 25:-0 26:10
+model engine: ex_trend,trend -P25 28,cagr=4.7 sh=0.56 dd=21.6 worst=-4.1 | 21:15 22:-3 23:14 24:11 25:7 26:-16
+model engine: ex_trend,trend RR25 7,cagr=10.5 sh=0.63 dd=24.1 worst=-7.8 | 21:8 22:-12 23:27 24:29 25:14 26:-3
+model engine: ex_trend,trend RR25 28,cagr=5.6 sh=0.42 dd=29.7 worst=-6.0 | 21:5 22:-12 23:14 24:34 25:13 26:-15
+model engine: ex_trend,"trend: DVOL hi -P50 7, lo C50 28",cagr=18.3 sh=0.98 dd=23.4 worst=-11.8 | 21:41 22:-13 23:15 24:49 25:20 26:-0
+model engine: ex_trend,"trend: DVOL hi -P50 7, lo perp",cagr=31.1 sh=1.09 dd=42.6 worst=-10.9 | 21:45 22:-26 23:64 24:40 25:51 26:18
+model engine: ex_trend,trend only lo perp,cagr=12.0 sh=0.59 dd=44.1 worst=-10.9 | 21:2 22:-27 23:47 24:15 25:26 26:17
+model engine: ex_trend,trend only hi perp,cagr=7.5 sh=0.42 dd=38.5 worst=-14.3 | 21:30 22:-6 23:21 24:17 25:-3 26:-11
+model engine: ex_trend,wheel: always -P50 7,cagr=11.7 sh=0.49 dd=52.1 worst=-14.2 | 21:71 22:-18 23:42 24:22 25:-2 26:-23
+model engine: ex_trend,hold + call write 25d 7,cagr=-1.1 sh=0.22 dd=66.3 worst=-15.6 | 21:73 22:-45 23:43 24:31 25:-11 26:-41
+model engine: ex_trend,hold + call write 25d 7 hi,cagr=3.7 sh=0.34 dd=74.8 worst=-16.0 | 21:66 22:-57 23:103 24:59 25:-9 26:-41
+real-trade engine,LO STD28 p<0.3,cagr=11.0 sh=0.73 dd=21.1 worst=-6.0 | 19:0 20:47 21:-3 22:7 23:4 24:3 25:-0 26:32
+real-trade engine,LO STD28 p<0.4,cagr=15.4 sh=0.87 dd=18.9 worst=-8.6 | 19:1 20:55 21:5 22:10 23:8 24:8 25:2 26:37
+real-trade engine,LO STD28 p<0.5,cagr=17.3 sh=0.88 dd=23.0 worst=-8.6 | 19:-1 20:47 21:16 22:4 23:9 24:17 25:10 26:34
+real-trade engine,LO STD28 p<0.6,cagr=15.7 sh=0.76 dd=27.9 worst=-9.8 | 19:-1 20:43 21:-1 22:0 23:8 24:23 25:16 26:36
+real-trade engine,LO STD28 p<1.01,cagr=5.6 sh=0.33 dd=54.5 worst=-15.5 | 19:-7 20:45 21:-19 22:-12 23:5 24:17 25:-3 26:30
+real-trade engine,LO STD7 p<.5,cagr=19.6 sh=0.73 dd=31.7 worst=-9.0 | 19:-10 20:75 21:5 22:-9 23:20 24:50 25:39 26:1
+real-trade engine,LO STD14 p<.5,cagr=22.9 sh=0.93 dd=26.8 worst=-8.4 | 19:-6 20:70 21:13 22:7 23:16 24:33 25:25 26:26
+real-trade engine,LO STD21 p<.5,cagr=21.6 sh=0.94 dd=27.9 worst=-7.9 | 19:-1 20:69 21:26 22:2 23:11 24:16 25:13 26:38
+real-trade engine,LO STD42 p<.5,cagr=11.4 sh=0.69 dd=21.2 worst=-9.8 | 19:1 20:37 21:10 22:-10 23:20 24:-1 25:-2 26:41
+real-trade engine,LO STD28 hold14,cagr=14.3 sh=0.7 dd=25.7 worst=-8.5 | 19:-7 20:46 21:5 22:2 23:12 24:21 25:14 26:21
+real-trade engine,LO STG25 28,cagr=12.9 sh=0.8 dd=19.5 worst=-8.0 | 19:-2 20:33 21:9 22:-1 23:13 24:13 25:7 26:29
+real-trade engine,LO STD28 hedged,cagr=-2.9 sh=-0.35 dd=25.5 worst=-1.8 | 19:-4 20:-1 21:-1 22:0 23:-6 24:-2 25:-0 26:-7
+real-trade engine,HI STD28 p>=.5 (wrong side),cagr=-9.4 sh=-0.43 dd=70.3 worst=-15.5 | 19:-6 20:0 21:-29 22:-14 23:-4 24:0 25:-10 26:-3
+real-trade engine,LO STD28 ramp,cagr=15.2 sh=0.82 dd=20.3 worst=-8.7 | 19:-1 20:46 21:5 22:4 23:8 24:16 25:8 26:35
+real-trade engine,HI -P2514 ramp,cagr=9.8 sh=0.83 dd=19.2 worst=-7.0 | 19:3 20:17 21:26 22:11 23:6 24:18 25:4 26:-8
+real-trade engine,LO ramp + HI -P2514 ramp,cagr=27.2 sh=1.26 dd=18.9 worst=-9.4 | 19:2 20:72 21:33 22:16 23:15 24:37 25:14 26:25
+real-trade engine,HI -PS14 ramp,cagr=6.3 sh=0.71 dd=14.0 worst=-4.8 | 19:-0 20:17 21:17 22:9 23:6 24:7 25:-0 26:-6
+real-trade engine,LO ramp + HI -PS14 ramp,cagr=22.8 sh=1.1 dd=18.9 worst=-9.3 | 19:-1 20:71 21:23 22:14 23:14 24:24 25:8 26:28
+real-trade engine,HI -STD7 ramp,cagr=20.8 sh=0.87 dd=60.5 worst=-12.5 | 19:27 20:-16 21:3 22:38 23:9 24:24 25:43 26:40
+real-trade engine,LO ramp + HI -STD7 ramp,cagr=40.6 sh=1.32 dd=56.2 worst=-12.5 | 19:25 20:26 21:10 22:46 23:18 24:45 25:56 26:90
+real-trade engine,HI -STDh7 ramp,cagr=9.6 sh=0.76 dd=27.7 worst=-7.3 | 19:14 20:1 21:15 22:11 23:7 24:12 25:3 26:10
+real-trade engine,LO ramp + HI -STDh7 ramp,cagr=26.7 sh=1.17 dd=29.6 worst=-11.4 | 19:13 20:48 21:21 22:16 23:15 24:31 25:12 26:49
+real-trade engine,lo STD 7d,cagr=11.3 sh=0.52 dd=34.5 worst=-9.2 | 19:-8 20:45 21:0 22:-20 23:21 24:27 25:19 26:13
+real-trade engine,lo STD 14d,cagr=18.3 sh=0.82 dd=25.4 worst=-8.2 | 19:-5 20:60 21:3 22:2 23:14 24:24 25:18 26:34
+real-trade engine,lo STD 21d,cagr=18.0 sh=0.85 dd=22.8 worst=-8.0 | 19:-3 20:63 21:9 22:0 23:12 24:12 25:11 26:43
+real-trade engine,lo STD 28d,cagr=14.8 sh=0.8 dd=18.7 worst=-8.6 | 19:-2 20:42 21:6 22:3 23:10 24:15 25:8 26:36
+real-trade engine,lo STD 42d,cagr=11.2 sh=0.7 dd=20.7 worst=-9.8 | 19:1 20:35 21:3 22:-6 23:20 24:-1 25:0 26:40
+real-trade engine,lo STG25 14d,cagr=16.3 sh=0.84 dd=23.5 worst=-8.0 | 19:-3 20:48 21:-2 22:3 23:23 24:15 25:15 26:33
+real-trade engine,lo STG25 28d,cagr=11.0 sh=0.73 dd=20.5 worst=-7.9 | 19:-2 20:31 21:2 22:-3 23:12 24:9 25:6 26:32
+real-trade engine,hi -PS30/10 7d,cagr=6.3 sh=0.62 dd=17.8 worst=-6.3 | 19:-1 20:15 21:10 22:9 23:5 24:9 25:4 26:-2
+real-trade engine,hi -PS30/10 14d,cagr=5.5 sh=0.63 dd=14.8 worst=-5.0 | 19:1 20:15 21:12 22:8 23:6 24:7 25:1 26:-7
+real-trade engine,hi -PS30/10 28d,cagr=3.7 sh=0.57 dd=8.3 worst=-3.1 | 19:-1 20:5 21:14 22:4 23:3 24:5 25:2 26:-4
+real-trade engine,hi IB50/10 7d,cagr=10.8 sh=0.66 dd=41.9 worst=-7.3 | 19:17 20:-11 21:5 22:26 23:4 24:-1 25:29 26:18
+real-trade engine,hi IC30/10 7d,cagr=3.6 sh=0.34 dd=38.3 worst=-6.3 | 19:9 20:-8 21:-8 22:18 23:1 24:-0 25:10 26:8
+real-trade engine,hi IC30/10 14d,cagr=1.2 sh=0.16 dd=29.9 worst=-5.8 | 19:5 20:-3 21:-7 22:16 23:2 24:-5 25:4 26:-2
+real-trade engine,hi -P25 7d,cagr=9.4 sh=0.68 dd=27.0 worst=-9.4 | 19:3 20:9 21:14 22:13 23:8 24:21 25:9 26:-4
+real-trade engine,hi -P25 14d,cagr=9.0 sh=0.77 dd=19.7 worst=-7.2 | 19:3 20:15 21:24 22:11 23:6 24:16 25:5 26:-8
+real-trade engine,hi -P25 28d,cagr=5.4 sh=0.59 dd=15.3 worst=-7.9 | 19:1 20:1 21:22 22:6 23:4 24:12 25:5 26:-7
+real-trade engine,hi -STD 7d,cagr=18.1 sh=0.78 dd=58.3 worst=-12.7 | 19:30 20:-14 21:0 22:37 23:5 24:15 25:47 26:27
+real-trade engine,ROLL capped pick x1,cagr=17.9 sh=0.83 dd=22.5 worst=-8.0 | 21:23 22:9 23:18 24:20 25:13 26:25
+real-trade engine,ROLL capped avg x1,cagr=18.6 sh=0.96 dd=21.3 worst=-7.2 | 21:9 22:9 23:20 24:18 25:21 26:36
+real-trade engine,ROLL naked ok pick x1,cagr=20.7 sh=0.94 dd=22.5 worst=-8.0 | 21:23 22:12 23:19 24:31 25:17 26:23
+real-trade engine,ROLL naked ok avg x1,cagr=21.6 sh=1.08 dd=21.3 worst=-7.2 | 21:14 22:12 23:21 24:24 25:24 26:35
+real-trade engine,PLAIN LO 14/21/28 x1,cagr=17.2 sh=0.84 dd=21.4 worst=-7.3 | 19:-3 20:55 21:6 22:2 23:12 24:17 25:12 26:38
+real-trade engine,PLAIN +HI -PS14 x1,cagr=24.0 sh=1.08 dd=21.4 worst=-7.5 | 19:-3 20:79 21:20 22:11 23:18 24:25 25:14 26:29
+real-trade engine,ROLL capped pick x2,cagr=14.9 sh=0.71 dd=23.0 worst=-8.0 | 21:19 22:6 23:15 24:17 25:10 26:22
+real-trade engine,ROLL capped avg x2,cagr=12.9 sh=0.71 dd=21.9 worst=-7.2 | 21:10 22:0 23:17 24:12 25:11 26:30
+real-trade engine,ROLL naked ok pick x2,cagr=18.1 sh=0.83 dd=23.0 worst=-8.0 | 21:19 22:9 23:16 24:29 25:15 26:21
+real-trade engine,ROLL naked ok avg x2,cagr=17.2 sh=0.89 dd=21.9 worst=-7.2 | 21:13 22:5 23:18 24:19 25:19 26:30
+real-trade engine,PLAIN LO 14/21/28 x2,cagr=15.6 sh=0.78 dd=22.0 worst=-7.4 | 19:-4 20:53 21:5 22:-0 23:10 24:16 25:11 26:36
+real-trade engine,PLAIN +HI -PS14 x2,cagr=20.7 sh=0.96 dd=21.9 worst=-7.5 | 19:-4 20:73 21:15 22:8 23:15 24:22 25:11 26:26
+real-trade engine,x1 dvol STD 7,cagr=13.5 sh=0.58 dd=31.9 worst=-9.0 | 19:-4 20:64 21:-9 22:-11 23:16 24:35 25:20 26:7
+real-trade engine,x1 slope STD 7,cagr=2.2 sh=0.21 dd=56.3 worst=-6.2 | 19:-14 20:64 21:-24 22:-21 23:9 24:2 25:6 26:19
+real-trade engine,x1 both STD 7,cagr=9.4 sh=0.46 dd=46.7 worst=-7.3 | 19:-2 20:63 21:-20 22:-17 23:16 24:22 25:14 26:16
+real-trade engine,x1 dvol STD 14,cagr=19.8 sh=0.86 dd=26.8 worst=-8.4 | 19:-4 20:68 21:1 22:3 23:15 24:29 25:19 26:30
+real-trade engine,x1 slope STD 14,cagr=6.3 sh=0.4 dd=41.5 worst=-4.7 | 19:-10 20:59 21:-21 22:-11 23:5 24:-5 25:17 26:34
+real-trade engine,x1 both STD 14,cagr=14.5 sh=0.7 dd=26.8 worst=-7.4 | 19:-6 20:69 21:-13 22:-2 23:12 24:14 25:20 26:32
+real-trade engine,x1 dvol STD 28,cagr=15.2 sh=0.82 dd=20.3 worst=-8.7 | 19:-1 20:46 21:5 22:4 23:8 24:16 25:8 26:35
+real-trade engine,x1 slope STD 28,cagr=5.0 sh=0.38 dd=31.4 worst=-5.4 | 19:-3 20:16 21:-21 22:-7 23:11 24:3 25:11 26:33
+real-trade engine,x1 both STD 28,cagr=11.0 sh=0.66 dd=22.3 worst=-7.2 | 19:-1 20:38 21:-10 22:-0 23:8 24:11 25:11 26:35
+real-trade engine,x1 dvol C10 28,cagr=3.8 sh=0.54 dd=10.5 worst=-4.5 | 19:-2 20:8 21:2 22:-7 23:15 24:5 25:3 26:7
+real-trade engine,x1 slope C10 28,cagr=2.0 sh=0.35 dd=12.9 worst=-2.7 | 19:-2 20:2 21:-4 22:-4 23:10 24:1 25:6 26:8
+real-trade engine,x1 both C10 28,cagr=3.1 sh=0.47 dd=10.4 worst=-3.0 | 19:-2 20:6 21:-1 22:-6 23:12 24:3 25:4 26:7
+real-trade engine,x1 dvol C25 14,cagr=13.9 sh=0.95 dd=22.5 worst=-5.5 | 19:-4 20:62 21:9 22:-14 23:35 24:18 25:10 26:4
+real-trade engine,x1 slope C25 14,cagr=8.4 sh=0.69 dd=21.9 worst=-4.6 | 19:-5 20:51 21:1 22:-12 23:15 24:-2 25:17 26:8
+real-trade engine,x1 both C25 14,cagr=11.4 sh=0.85 dd=23.8 worst=-4.0 | 19:-4 20:60 21:3 22:-14 23:27 24:8 25:15 26:6
+real-trade engine,x1 dvol -PS30/10 14,cagr=6.3 sh=0.71 dd=14.0 worst=-4.8 | 19:-0 20:17 21:17 22:9 23:6 24:7 25:-0 26:-6
+real-trade engine,x1 slope -PS30/10 14,cagr=2.8 sh=0.35 dd=16.4 worst=-4.1 | 19:2 20:17 21:11 22:-4 23:7 24:3 25:-5 26:-7
+real-trade engine,x1 both -PS30/10 14,cagr=5.2 sh=0.61 dd=14.9 worst=-4.7 | 19:0 20:17 21:14 22:5 23:7 24:6 25:-2 26:-7
+real-trade engine,x1 dvol IB50/10 7,cagr=13.3 sh=0.78 dd=44.3 worst=-6.8 | 19:14 20:-13 21:9 22:28 23:8 24:6 25:26 26:30
+real-trade engine,x1 slope IB50/10 7,cagr=1.9 sh=0.2 dd=48.4 worst=-6.8 | 19:13 20:-20 21:-6 22:7 23:-2 24:-12 25:10 26:35
+real-trade engine,x1 both IB50/10 7,cagr=9.5 sh=0.6 dd=42.9 worst=-6.8 | 19:17 20:-17 21:1 22:20 23:7 24:-2 25:17 26:36
+real-trade engine,x1 dvol -P25 14,cagr=9.8 sh=0.83 dd=19.2 worst=-7.0 | 19:3 20:17 21:26 22:11 23:6 24:18 25:4 26:-8
+real-trade engine,x1 slope -P25 14,cagr=4.6 sh=0.4 dd=28.4 worst=-8.8 | 19:3 20:17 21:16 22:-10 23:12 24:10 25:1 26:-11
+real-trade engine,x1 both -P25 14,cagr=7.7 sh=0.66 dd=20.3 worst=-7.4 | 19:2 20:16 21:21 22:3 23:9 24:15 25:3 26:-10
+real-trade engine,x1 ROLL dvol pick,cagr=19.6 sh=0.86 dd=23.9 worst=-7.9 | 21:25 22:12 23:15 24:23 25:19 26:23
+real-trade engine,x1 ROLL dvol avg,cagr=20.8 sh=1.05 dd=20.9 worst=-7.3 | 21:11 22:14 23:20 24:23 25:21 26:38
+real-trade engine,x1 ROLL slope pick,cagr=3.4 sh=0.28 dd=37.9 worst=-6.2 | 21:-16 22:-14 23:25 24:6 25:-0 26:28
+real-trade engine,x1 ROLL slope avg,cagr=3.9 sh=0.32 dd=36.2 worst=-4.5 | 21:-16 22:-12 23:18 24:7 25:9 26:25
+real-trade engine,x1 ROLL both pick,cagr=12.3 sh=0.64 dd=22.4 worst=-7.4 | 21:2 22:4 23:17 24:10 25:19 26:23
+real-trade engine,x1 ROLL both avg,cagr=14.1 sh=0.82 dd=21.7 worst=-6.5 | 21:-6 22:5 23:19 24:13 25:17 26:41
+real-trade engine,x1 ROLL dvol+slope+both pick,cagr=18.4 sh=0.83 dd=23.9 worst=-7.9 | 21:18 22:12 23:15 24:23 25:19 26:23
+real-trade engine,x1 ROLL dvol+slope+both avg,cagr=13.9 sh=0.84 dd=20.9 worst=-6.1 | 21:-4 22:4 23:19 24:15 25:17 26:36
+real-trade engine,x1 ROLL calls only avg,cagr=5.4 sh=0.59 dd=18.4 worst=-2.7 | 21:2 22:-12 23:23 24:7 25:9 26:6
+real-trade engine,SOL lo STD 7d,cagr=-1.2 sh=0.13 dd=44.6 worst=-11.3 | 24:-13 25:-5 26:18
+real-trade engine,SOL lo STD 14d,cagr=17.9 sh=0.73 dd=26.4 worst=-7.1 | 24:-3 25:1 26:55
+real-trade engine,SOL lo STD 21d,cagr=14.5 sh=0.73 dd=19.7 worst=-8.5 | 24:-5 25:5 26:41
+real-trade engine,SOL lo STD 28d,cagr=7.2 sh=0.43 dd=20.4 worst=-8.6 | 24:8 25:0 26:10
+real-trade engine,SOL lo STD 42d,cagr=7.3 sh=0.68 dd=10.5 worst=-3.5 | 24:5 25:-3 26:18
+real-trade engine,SOL lo STG25 14d,cagr=10.1 sh=0.54 dd=24.6 worst=-5.8 | 24:-12 25:-8 26:57
+real-trade engine,SOL lo STG25 28d,cagr=1.1 sh=0.15 dd=22.0 worst=-8.4 | 24:0 25:-7 26:10
+real-trade engine,SOL hi -PS30/10 7d,cagr=-6.6 sh=-0.5 dd=22.6 worst=-6.4 | 24:0 25:-10 26:-7
+real-trade engine,SOL hi -PS30/10 14d,cagr=-5.0 sh=-0.54 dd=15.7 worst=-5.7 | 24:-3 25:-2 26:-8
+real-trade engine,SOL hi -PS30/10 28d,cagr=-5.1 sh=-0.79 dd=17.4 worst=-3.3 | 24:-9 25:-2 26:-2
+real-trade engine,SOL hi IB50/10 7d,cagr=-6.3 sh=-0.23 dd=34.3 worst=-7.2 | 24:2 25:-25 26:10
+real-trade engine,SOL hi IC30/10 7d,cagr=-7.2 sh=-0.39 dd=31.0 worst=-6.3 | 24:7 25:-24 26:2
+real-trade engine,SOL hi IC30/10 14d,cagr=-1.2 sh=-0.08 dd=11.3 worst=-5.5 | 24:1 25:-1 26:-3
+real-trade engine,SOL hi -P25 14d,cagr=-2.2 sh=-0.13 dd=13.4 worst=-7.3 | 24:1 25:0 26:-7
+real-trade engine,"SOL whole book, equal mix",cagr=3.8 sh=0.28 dd=23.0 worst=-6.9 | 24:-3 25:-12 26:28
+real-trade engine,SOL whole book x2 costs,cagr=-3.7 sh=-0.08 dd=30.3 worst=-6.9 | 24:-6 25:-19 26:21
+real-trade engine,ROLL LO leg only avg (causal),cagr=12.1 sh=0.69 dd=22.1 worst=-7.2 | 21:3 22:-3 23:16 24:14 25:11 26:33
+real-trade engine,ROLL HI leg only avg,cagr=5.4 sh=0.6 dd=17.8 worst=-5.3 | 21:5 22:12 23:4 24:2 25:8 26:2
+real-trade engine,"BTC only, all 13 equal",cagr=18.2 sh=0.89 dd=24.0 worst=-7.6 | 19:-1 20:62 21:4 22:-3 23:44 24:23 25:-9 26:33
+real-trade engine,"ETH only, all 13 equal",cagr=23.7 sh=1.02 dd=21.9 worst=-7.8 | 19:5 20:35 21:13 22:25 23:0 24:12 25:59 26:38
+real-trade grid of 102,"('hi', '-STD', 7, 0.4, 180)",sharpe=0.95
+real-trade grid of 102,"('hi', '-STD', 7, 0.4, 365)",sharpe=0.79
+real-trade grid of 102,"('hi', '-STD', 7, 0.5, 180)",sharpe=0.74
+real-trade grid of 102,"('hi', '-STD', 7, 0.5, 365)",sharpe=0.89
+real-trade grid of 102,"('hi', '-STD', 7, 0.6, 180)",sharpe=0.88
+real-trade grid of 102,"('hi', '-STD', 7, 0.6, 365)",sharpe=1.01
+real-trade grid of 102,"('hi', '-STD', 14, 0.4, 180)",sharpe=0.36
+real-trade grid of 102,"('hi', '-STD', 14, 0.4, 365)",sharpe=0.33
+real-trade grid of 102,"('hi', '-STD', 14, 0.5, 180)",sharpe=0.30
+real-trade grid of 102,"('hi', '-STD', 14, 0.5, 365)",sharpe=0.36
+real-trade grid of 102,"('hi', '-STD', 14, 0.6, 180)",sharpe=0.45
+real-trade grid of 102,"('hi', '-STD', 14, 0.6, 365)",sharpe=0.50
+real-trade grid of 102,"('hi', '-STDh', 7, 0.4, 180)",sharpe=0.71
+real-trade grid of 102,"('hi', '-STDh', 7, 0.4, 365)",sharpe=0.59
+real-trade grid of 102,"('hi', '-STDh', 7, 0.5, 180)",sharpe=0.72
+real-trade grid of 102,"('hi', '-STDh', 7, 0.5, 365)",sharpe=0.61
+real-trade grid of 102,"('hi', '-STDh', 7, 0.6, 180)",sharpe=0.92
+real-trade grid of 102,"('hi', '-STDh', 7, 0.6, 365)",sharpe=0.76
+real-trade grid of 102,"('hi', '-STDh', 14, 0.4, 180)",sharpe=0.62
+real-trade grid of 102,"('hi', '-STDh', 14, 0.4, 365)",sharpe=0.60
+real-trade grid of 102,"('hi', '-STDh', 14, 0.5, 180)",sharpe=0.59
+real-trade grid of 102,"('hi', '-STDh', 14, 0.5, 365)",sharpe=0.53
+real-trade grid of 102,"('hi', '-STDh', 14, 0.6, 180)",sharpe=0.67
+real-trade grid of 102,"('hi', '-STDh', 14, 0.6, 365)",sharpe=0.72
+real-trade grid of 102,"('hi', 'IB', 7, 0.4, 180)",sharpe=0.93
+real-trade grid of 102,"('hi', 'IB', 7, 0.4, 365)",sharpe=0.62
+real-trade grid of 102,"('hi', 'IB', 7, 0.5, 180)",sharpe=0.75
+real-trade grid of 102,"('hi', 'IB', 7, 0.5, 365)",sharpe=0.78
+real-trade grid of 102,"('hi', 'IB', 7, 0.6, 180)",sharpe=0.92
+real-trade grid of 102,"('hi', 'IB', 7, 0.6, 365)",sharpe=0.97
+real-trade grid of 102,"('hi', 'IB', 14, 0.4, 180)",sharpe=0.31
+real-trade grid of 102,"('hi', 'IB', 14, 0.4, 365)",sharpe=0.21
+real-trade grid of 102,"('hi', 'IB', 14, 0.5, 180)",sharpe=0.26
+real-trade grid of 102,"('hi', 'IB', 14, 0.5, 365)",sharpe=0.29
+real-trade grid of 102,"('hi', 'IB', 14, 0.6, 180)",sharpe=0.40
+real-trade grid of 102,"('hi', 'IB', 14, 0.6, 365)",sharpe=0.51
+real-trade grid of 102,"('hi', 'IBh', 7, 0.4, 180)",sharpe=0.23
+real-trade grid of 102,"('hi', 'IBh', 7, 0.4, 365)",sharpe=0.05
+real-trade grid of 102,"('hi', 'IBh', 7, 0.5, 180)",sharpe=0.29
+real-trade grid of 102,"('hi', 'IBh', 7, 0.5, 365)",sharpe=0.22
+real-trade grid of 102,"('hi', 'IBh', 7, 0.6, 180)",sharpe=0.56
+real-trade grid of 102,"('hi', 'IBh', 7, 0.6, 365)",sharpe=0.32
+real-trade grid of 102,"('hi', 'IBh', 14, 0.4, 180)",sharpe=0.25
+real-trade grid of 102,"('hi', 'IBh', 14, 0.4, 365)",sharpe=0.20
+real-trade grid of 102,"('hi', 'IBh', 14, 0.5, 180)",sharpe=0.25
+real-trade grid of 102,"('hi', 'IBh', 14, 0.5, 365)",sharpe=0.15
+real-trade grid of 102,"('hi', 'IBh', 14, 0.6, 180)",sharpe=0.27
+real-trade grid of 102,"('hi', 'IBh', 14, 0.6, 365)",sharpe=0.40
+real-trade grid of 102,"('hi', 'IC', 7, 0.4, 180)",sharpe=0.49
+real-trade grid of 102,"('hi', 'IC', 7, 0.4, 365)",sharpe=0.22
+real-trade grid of 102,"('hi', 'IC', 7, 0.5, 180)",sharpe=0.39
+real-trade grid of 102,"('hi', 'IC', 7, 0.5, 365)",sharpe=0.44
+real-trade grid of 102,"('hi', 'IC', 7, 0.6, 180)",sharpe=0.60
+real-trade grid of 102,"('hi', 'IC', 7, 0.6, 365)",sharpe=0.67
+real-trade grid of 102,"('hi', 'IC', 14, 0.4, 180)",sharpe=0.25
+real-trade grid of 102,"('hi', 'IC', 14, 0.4, 365)",sharpe=0.13
+real-trade grid of 102,"('hi', 'IC', 14, 0.5, 180)",sharpe=0.20
+real-trade grid of 102,"('hi', 'IC', 14, 0.5, 365)",sharpe=0.21
+real-trade grid of 102,"('hi', 'IC', 14, 0.6, 180)",sharpe=0.38
+real-trade grid of 102,"('hi', 'IC', 14, 0.6, 365)",sharpe=0.43
+real-trade grid of 102,"('hi', '-P25', 7, 0.4, 180)",sharpe=0.63
+real-trade grid of 102,"('hi', '-P25', 7, 0.4, 365)",sharpe=0.84
+real-trade grid of 102,"('hi', '-P25', 7, 0.5, 180)",sharpe=0.49
+real-trade grid of 102,"('hi', '-P25', 7, 0.5, 365)",sharpe=0.85
+real-trade grid of 102,"('hi', '-P25', 7, 0.6, 180)",sharpe=0.60
+real-trade grid of 102,"('hi', '-P25', 7, 0.6, 365)",sharpe=0.81
+real-trade grid of 102,"('hi', '-P25', 14, 0.4, 180)",sharpe=0.71
+real-trade grid of 102,"('hi', '-P25', 14, 0.4, 365)",sharpe=0.94
+real-trade grid of 102,"('hi', '-P25', 14, 0.5, 180)",sharpe=0.59
+real-trade grid of 102,"('hi', '-P25', 14, 0.5, 365)",sharpe=0.97
+real-trade grid of 102,"('hi', '-P25', 14, 0.6, 180)",sharpe=0.77
+real-trade grid of 102,"('hi', '-P25', 14, 0.6, 365)",sharpe=0.95
+real-trade grid of 102,"('lo', 'STD', 28, 0.4, 180)",sharpe=0.85
+real-trade grid of 102,"('lo', 'STD', 28, 0.4, 365)",sharpe=0.85
+real-trade grid of 102,"('lo', 'STD', 28, 0.5, 180)",sharpe=0.78
+real-trade grid of 102,"('lo', 'STD', 28, 0.5, 365)",sharpe=0.83
+real-trade grid of 102,"('lo', 'STD', 28, 0.6, 180)",sharpe=0.75
+real-trade grid of 102,"('lo', 'STD', 28, 0.6, 365)",sharpe=0.80
+real-trade grid of 102,"('lo', 'STD', 14, 0.4, 180)",sharpe=0.96
+real-trade grid of 102,"('lo', 'STD', 14, 0.4, 365)",sharpe=0.97
+real-trade grid of 102,"('lo', 'STD', 14, 0.5, 180)",sharpe=0.77
+real-trade grid of 102,"('lo', 'STD', 14, 0.5, 365)",sharpe=0.88
+real-trade grid of 102,"('lo', 'STD', 14, 0.6, 180)",sharpe=0.78
+real-trade grid of 102,"('lo', 'STD', 14, 0.6, 365)",sharpe=0.85
+real-trade grid of 102,"('lo', 'STG25', 28, 0.4, 180)",sharpe=0.73
+real-trade grid of 102,"('lo', 'STG25', 28, 0.4, 365)",sharpe=0.76
+real-trade grid of 102,"('lo', 'STG25', 28, 0.5, 180)",sharpe=0.67
+real-trade grid of 102,"('lo', 'STG25', 28, 0.5, 365)",sharpe=0.74
+real-trade grid of 102,"('lo', 'STG25', 28, 0.6, 180)",sharpe=0.67
+real-trade grid of 102,"('lo', 'STG25', 28, 0.6, 365)",sharpe=0.71
+real-trade grid of 102,"('lo', 'STDh', 28, 0.4, 180)",sharpe=-0.22
+real-trade grid of 102,"('lo', 'STDh', 28, 0.4, 365)",sharpe=-0.22
+real-trade grid of 102,"('lo', 'STDh', 28, 0.5, 180)",sharpe=-0.40
+real-trade grid of 102,"('lo', 'STDh', 28, 0.5, 365)",sharpe=-0.39
+real-trade grid of 102,"('lo', 'STDh', 28, 0.6, 180)",sharpe=-0.42
+real-trade grid of 102,"('lo', 'STDh', 28, 0.6, 365)",sharpe=-0.47
+real-trade grid of 102,"('lo', 'CP', 28, 0.4, 180)",sharpe=0.41
+real-trade grid of 102,"('lo', 'CP', 28, 0.4, 365)",sharpe=0.64
+real-trade grid of 102,"('lo', 'CP', 28, 0.5, 180)",sharpe=0.34
+real-trade grid of 102,"('lo', 'CP', 28, 0.5, 365)",sharpe=0.67
+real-trade grid of 102,"('lo', 'CP', 28, 0.6, 180)",sharpe=0.39
+real-trade grid of 102,"('lo', 'CP', 28, 0.6, 365)",sharpe=0.65
+VIX futures grid of 270,"('v3m', '0.88', '1.0', '0.4', '0.4', '0', 'nan')",sharpe=0.13
+VIX futures grid of 270,"('v3m', '0.88', '1.0', '0.4', '0.4', '0', '0.0')",sharpe=0.15
+VIX futures grid of 270,"('v3m', '0.88', '1.0', '0.4', '0.4', '0', '3.0')",sharpe=0.07
+VIX futures grid of 270,"('v3m', '0.88', '1.0', '0.4', '0.4', '90', 'nan')",sharpe=0.16
+VIX futures grid of 270,"('v3m', '0.88', '1.0', '0.4', '0.4', '90', '0.0')",sharpe=0.17
+VIX futures grid of 270,"('v3m', '0.88', '1.0', '0.4', '0.4', '90', '3.0')",sharpe=0.10
+VIX futures grid of 270,"('v3m', '0.88', '1.05', '0.4', '0.4', '0', 'nan')",sharpe=0.27
+VIX futures grid of 270,"('v3m', '0.88', '1.05', '0.4', '0.4', '0', '0.0')",sharpe=0.29
+VIX futures grid of 270,"('v3m', '0.88', '1.05', '0.4', '0.4', '0', '3.0')",sharpe=0.21
+VIX futures grid of 270,"('v3m', '0.88', '1.05', '0.4', '0.4', '90', 'nan')",sharpe=0.27
+VIX futures grid of 270,"('v3m', '0.88', '1.05', '0.4', '0.4', '90', '0.0')",sharpe=0.30
+VIX futures grid of 270,"('v3m', '0.88', '1.05', '0.4', '0.4', '90', '3.0')",sharpe=0.21
+VIX futures grid of 270,"('v3m', '0.88', '9.0', '0.4', '0.0', '0', 'nan')",sharpe=0.18
+VIX futures grid of 270,"('v3m', '0.88', '9.0', '0.4', '0.0', '0', '0.0')",sharpe=0.21
+VIX futures grid of 270,"('v3m', '0.88', '9.0', '0.4', '0.0', '0', '3.0')",sharpe=0.10
+VIX futures grid of 270,"('v3m', '0.88', '9.0', '0.4', '0.0', '90', 'nan')",sharpe=0.17
+VIX futures grid of 270,"('v3m', '0.88', '9.0', '0.4', '0.0', '90', '0.0')",sharpe=0.20
+VIX futures grid of 270,"('v3m', '0.88', '9.0', '0.4', '0.0', '90', '3.0')",sharpe=0.10
+VIX futures grid of 270,"('v3m', '0.92', '1.0', '0.4', '0.4', '0', 'nan')",sharpe=0.29
+VIX futures grid of 270,"('v3m', '0.92', '1.0', '0.4', '0.4', '0', '0.0')",sharpe=0.32
+VIX futures grid of 270,"('v3m', '0.92', '1.0', '0.4', '0.4', '0', '3.0')",sharpe=0.31
+VIX futures grid of 270,"('v3m', '0.92', '1.0', '0.4', '0.4', '90', 'nan')",sharpe=0.34
+VIX futures grid of 270,"('v3m', '0.92', '1.0', '0.4', '0.4', '90', '0.0')",sharpe=0.37
+VIX futures grid of 270,"('v3m', '0.92', '1.0', '0.4', '0.4', '90', '3.0')",sharpe=0.36
+VIX futures grid of 270,"('v3m', '0.92', '1.05', '0.4', '0.4', '0', 'nan')",sharpe=0.43
+VIX futures grid of 270,"('v3m', '0.92', '1.05', '0.4', '0.4', '0', '0.0')",sharpe=0.47
+VIX futures grid of 270,"('v3m', '0.92', '1.05', '0.4', '0.4', '0', '3.0')",sharpe=0.47
+VIX futures grid of 270,"('v3m', '0.92', '1.05', '0.4', '0.4', '90', 'nan')",sharpe=0.45
+VIX futures grid of 270,"('v3m', '0.92', '1.05', '0.4', '0.4', '90', '0.0')",sharpe=0.49
+VIX futures grid of 270,"('v3m', '0.92', '1.05', '0.4', '0.4', '90', '3.0')",sharpe=0.49
+VIX futures grid of 270,"('v3m', '0.92', '9.0', '0.4', '0.0', '0', 'nan')",sharpe=0.38
+VIX futures grid of 270,"('v3m', '0.92', '9.0', '0.4', '0.0', '0', '0.0')",sharpe=0.42
+VIX futures grid of 270,"('v3m', '0.92', '9.0', '0.4', '0.0', '0', '3.0')",sharpe=0.43
+VIX futures grid of 270,"('v3m', '0.92', '9.0', '0.4', '0.0', '90', 'nan')",sharpe=0.38
+VIX futures grid of 270,"('v3m', '0.92', '9.0', '0.4', '0.0', '90', '0.0')",sharpe=0.42
+VIX futures grid of 270,"('v3m', '0.92', '9.0', '0.4', '0.0', '90', '3.0')",sharpe=0.42
+VIX futures grid of 270,"('v3m', '0.96', '1.0', '0.4', '0.4', '0', 'nan')",sharpe=0.40
+VIX futures grid of 270,"('v3m', '0.96', '1.0', '0.4', '0.4', '0', '0.0')",sharpe=0.41
+VIX futures grid of 270,"('v3m', '0.96', '1.0', '0.4', '0.4', '0', '3.0')",sharpe=0.33
+VIX futures grid of 270,"('v3m', '0.96', '1.0', '0.4', '0.4', '90', 'nan')",sharpe=0.45
+VIX futures grid of 270,"('v3m', '0.96', '1.0', '0.4', '0.4', '90', '0.0')",sharpe=0.46
+VIX futures grid of 270,"('v3m', '0.96', '1.0', '0.4', '0.4', '90', '3.0')",sharpe=0.37
+VIX futures grid of 270,"('v3m', '0.96', '1.05', '0.4', '0.4', '0', 'nan')",sharpe=0.53
+VIX futures grid of 270,"('v3m', '0.96', '1.05', '0.4', '0.4', '0', '0.0')",sharpe=0.55
+VIX futures grid of 270,"('v3m', '0.96', '1.05', '0.4', '0.4', '0', '3.0')",sharpe=0.47
+VIX futures grid of 270,"('v3m', '0.96', '1.05', '0.4', '0.4', '90', 'nan')",sharpe=0.55
+VIX futures grid of 270,"('v3m', '0.96', '1.05', '0.4', '0.4', '90', '0.0')",sharpe=0.57
+VIX futures grid of 270,"('v3m', '0.96', '1.05', '0.4', '0.4', '90', '3.0')",sharpe=0.48
+VIX futures grid of 270,"('v3m', '0.96', '9.0', '0.4', '0.0', '0', 'nan')",sharpe=0.48
+VIX futures grid of 270,"('v3m', '0.96', '9.0', '0.4', '0.0', '0', '0.0')",sharpe=0.51
+VIX futures grid of 270,"('v3m', '0.96', '9.0', '0.4', '0.0', '0', '3.0')",sharpe=0.42
+VIX futures grid of 270,"('v3m', '0.96', '9.0', '0.4', '0.0', '90', 'nan')",sharpe=0.49
+VIX futures grid of 270,"('v3m', '0.96', '9.0', '0.4', '0.0', '90', '0.0')",sharpe=0.52
+VIX futures grid of 270,"('v3m', '0.96', '9.0', '0.4', '0.0', '90', '3.0')",sharpe=0.41
+VIX futures grid of 270,"('v3m', '1.0', '1.0', '0.4', '0.4', '0', 'nan')",sharpe=0.56
+VIX futures grid of 270,"('v3m', '1.0', '1.0', '0.4', '0.4', '0', '0.0')",sharpe=0.54
+VIX futures grid of 270,"('v3m', '1.0', '1.0', '0.4', '0.4', '0', '3.0')",sharpe=0.51
+VIX futures grid of 270,"('v3m', '1.0', '1.0', '0.4', '0.4', '90', 'nan')",sharpe=0.60
+VIX futures grid of 270,"('v3m', '1.0', '1.0', '0.4', '0.4', '90', '0.0')",sharpe=0.58
+VIX futures grid of 270,"('v3m', '1.0', '1.0', '0.4', '0.4', '90', '3.0')",sharpe=0.53
+VIX futures grid of 270,"('v3m', '1.0', '1.05', '0.4', '0.4', '0', 'nan')",sharpe=0.70
+VIX futures grid of 270,"('v3m', '1.0', '1.05', '0.4', '0.4', '0', '0.0')",sharpe=0.68
+VIX futures grid of 270,"('v3m', '1.0', '1.05', '0.4', '0.4', '0', '3.0')",sharpe=0.66
+VIX futures grid of 270,"('v3m', '1.0', '1.05', '0.4', '0.4', '90', 'nan')",sharpe=0.70
+VIX futures grid of 270,"('v3m', '1.0', '1.05', '0.4', '0.4', '90', '0.0')",sharpe=0.68
+VIX futures grid of 270,"('v3m', '1.0', '1.05', '0.4', '0.4', '90', '3.0')",sharpe=0.65
+VIX futures grid of 270,"('v3m', '1.0', '9.0', '0.4', '0.0', '0', 'nan')",sharpe=0.67
+VIX futures grid of 270,"('v3m', '1.0', '9.0', '0.4', '0.0', '0', '0.0')",sharpe=0.65
+VIX futures grid of 270,"('v3m', '1.0', '9.0', '0.4', '0.0', '0', '3.0')",sharpe=0.63
+VIX futures grid of 270,"('v3m', '1.0', '9.0', '0.4', '0.0', '90', 'nan')",sharpe=0.65
+VIX futures grid of 270,"('v3m', '1.0', '9.0', '0.4', '0.0', '90', '0.0')",sharpe=0.63
+VIX futures grid of 270,"('v3m', '1.0', '9.0', '0.4', '0.0', '90', '3.0')",sharpe=0.59
+VIX futures grid of 270,"('f12', '0.92', '1.0', '0.4', '0.4', '0', 'nan')",sharpe=0.18
+VIX futures grid of 270,"('f12', '0.92', '1.0', '0.4', '0.4', '0', '0.0')",sharpe=0.13
+VIX futures grid of 270,"('f12', '0.92', '1.0', '0.4', '0.4', '0', '3.0')",sharpe=0.09
+VIX futures grid of 270,"('f12', '0.92', '1.0', '0.4', '0.4', '90', 'nan')",sharpe=0.26
+VIX futures grid of 270,"('f12', '0.92', '1.0', '0.4', '0.4', '90', '0.0')",sharpe=0.21
+VIX futures grid of 270,"('f12', '0.92', '1.0', '0.4', '0.4', '90', '3.0')",sharpe=0.17
+VIX futures grid of 270,"('f12', '0.92', '1.04', '0.4', '0.4', '0', 'nan')",sharpe=0.47
+VIX futures grid of 270,"('f12', '0.92', '1.04', '0.4', '0.4', '0', '0.0')",sharpe=0.42
+VIX futures grid of 270,"('f12', '0.92', '1.04', '0.4', '0.4', '0', '3.0')",sharpe=0.38
+VIX futures grid of 270,"('f12', '0.92', '1.04', '0.4', '0.4', '90', 'nan')",sharpe=0.54
+VIX futures grid of 270,"('f12', '0.92', '1.04', '0.4', '0.4', '90', '0.0')",sharpe=0.48
+VIX futures grid of 270,"('f12', '0.92', '1.04', '0.4', '0.4', '90', '3.0')",sharpe=0.45
+VIX futures grid of 270,"('f12', '0.92', '9.0', '0.4', '0.0', '0', 'nan')",sharpe=0.58
+VIX futures grid of 270,"('f12', '0.92', '9.0', '0.4', '0.0', '0', '0.0')",sharpe=0.52
+VIX futures grid of 270,"('f12', '0.92', '9.0', '0.4', '0.0', '0', '3.0')",sharpe=0.48
+VIX futures grid of 270,"('f12', '0.92', '9.0', '0.4', '0.0', '90', 'nan')",sharpe=0.61
+VIX futures grid of 270,"('f12', '0.92', '9.0', '0.4', '0.0', '90', '0.0')",sharpe=0.54
+VIX futures grid of 270,"('f12', '0.92', '9.0', '0.4', '0.0', '90', '3.0')",sharpe=0.51
+VIX futures grid of 270,"('f12', '0.95', '1.0', '0.4', '0.4', '0', 'nan')",sharpe=0.25
+VIX futures grid of 270,"('f12', '0.95', '1.0', '0.4', '0.4', '0', '0.0')",sharpe=0.22
+VIX futures grid of 270,"('f12', '0.95', '1.0', '0.4', '0.4', '0', '3.0')",sharpe=0.16
+VIX futures grid of 270,"('f12', '0.95', '1.0', '0.4', '0.4', '90', 'nan')",sharpe=0.30
+VIX futures grid of 270,"('f12', '0.95', '1.0', '0.4', '0.4', '90', '0.0')",sharpe=0.27
+VIX futures grid of 270,"('f12', '0.95', '1.0', '0.4', '0.4', '90', '3.0')",sharpe=0.21
+VIX futures grid of 270,"('f12', '0.95', '1.04', '0.4', '0.4', '0', 'nan')",sharpe=0.50
+VIX futures grid of 270,"('f12', '0.95', '1.04', '0.4', '0.4', '0', '0.0')",sharpe=0.47
+VIX futures grid of 270,"('f12', '0.95', '1.04', '0.4', '0.4', '0', '3.0')",sharpe=0.41
+VIX futures grid of 270,"('f12', '0.95', '1.04', '0.4', '0.4', '90', 'nan')",sharpe=0.53
+VIX futures grid of 270,"('f12', '0.95', '1.04', '0.4', '0.4', '90', '0.0')",sharpe=0.50
+VIX futures grid of 270,"('f12', '0.95', '1.04', '0.4', '0.4', '90', '3.0')",sharpe=0.44
+VIX futures grid of 270,"('f12', '0.95', '9.0', '0.4', '0.0', '0', 'nan')",sharpe=0.56
+VIX futures grid of 270,"('f12', '0.95', '9.0', '0.4', '0.0', '0', '0.0')",sharpe=0.53
+VIX futures grid of 270,"('f12', '0.95', '9.0', '0.4', '0.0', '0', '3.0')",sharpe=0.46
+VIX futures grid of 270,"('f12', '0.95', '9.0', '0.4', '0.0', '90', 'nan')",sharpe=0.56
+VIX futures grid of 270,"('f12', '0.95', '9.0', '0.4', '0.0', '90', '0.0')",sharpe=0.53
+VIX futures grid of 270,"('f12', '0.95', '9.0', '0.4', '0.0', '90', '3.0')",sharpe=0.46
+VIX futures grid of 270,"('f12', '0.98', '1.0', '0.4', '0.4', '0', 'nan')",sharpe=0.32
+VIX futures grid of 270,"('f12', '0.98', '1.0', '0.4', '0.4', '0', '0.0')",sharpe=0.33
+VIX futures grid of 270,"('f12', '0.98', '1.0', '0.4', '0.4', '0', '3.0')",sharpe=0.34
+VIX futures grid of 270,"('f12', '0.98', '1.0', '0.4', '0.4', '90', 'nan')",sharpe=0.36
+VIX futures grid of 270,"('f12', '0.98', '1.0', '0.4', '0.4', '90', '0.0')",sharpe=0.36
+VIX futures grid of 270,"('f12', '0.98', '1.0', '0.4', '0.4', '90', '3.0')",sharpe=0.37
+VIX futures grid of 270,"('f12', '0.98', '1.04', '0.4', '0.4', '0', 'nan')",sharpe=0.54
+VIX futures grid of 270,"('f12', '0.98', '1.04', '0.4', '0.4', '0', '0.0')",sharpe=0.56
+VIX futures grid of 270,"('f12', '0.98', '1.04', '0.4', '0.4', '0', '3.0')",sharpe=0.59
+VIX futures grid of 270,"('f12', '0.98', '1.04', '0.4', '0.4', '90', 'nan')",sharpe=0.56
+VIX futures grid of 270,"('f12', '0.98', '1.04', '0.4', '0.4', '90', '0.0')",sharpe=0.57
+VIX futures grid of 270,"('f12', '0.98', '1.04', '0.4', '0.4', '90', '3.0')",sharpe=0.60
+VIX futures grid of 270,"('f12', '0.98', '9.0', '0.4', '0.0', '0', 'nan')",sharpe=0.58
+VIX futures grid of 270,"('f12', '0.98', '9.0', '0.4', '0.0', '0', '0.0')",sharpe=0.61
+VIX futures grid of 270,"('f12', '0.98', '9.0', '0.4', '0.0', '0', '3.0')",sharpe=0.67
+VIX futures grid of 270,"('f12', '0.98', '9.0', '0.4', '0.0', '90', 'nan')",sharpe=0.57
+VIX futures grid of 270,"('f12', '0.98', '9.0', '0.4', '0.0', '90', '0.0')",sharpe=0.59
+VIX futures grid of 270,"('f12', '0.98', '9.0', '0.4', '0.0', '90', '3.0')",sharpe=0.63
+VIX futures grid of 270,"('f12', '1.0', '1.0', '0.4', '0.4', '0', 'nan')",sharpe=0.19
+VIX futures grid of 270,"('f12', '1.0', '1.0', '0.4', '0.4', '0', '0.0')",sharpe=0.22
+VIX futures grid of 270,"('f12', '1.0', '1.0', '0.4', '0.4', '0', '3.0')",sharpe=0.27
+VIX futures grid of 270,"('f12', '1.0', '1.0', '0.4', '0.4', '90', 'nan')",sharpe=0.23
+VIX futures grid of 270,"('f12', '1.0', '1.0', '0.4', '0.4', '90', '0.0')",sharpe=0.25
+VIX futures grid of 270,"('f12', '1.0', '1.0', '0.4', '0.4', '90', '3.0')",sharpe=0.29
+VIX futures grid of 270,"('f12', '1.0', '1.04', '0.4', '0.4', '0', 'nan')",sharpe=0.37
+VIX futures grid of 270,"('f12', '1.0', '1.04', '0.4', '0.4', '0', '0.0')",sharpe=0.41
+VIX futures grid of 270,"('f12', '1.0', '1.04', '0.4', '0.4', '0', '3.0')",sharpe=0.50
+VIX futures grid of 270,"('f12', '1.0', '1.04', '0.4', '0.4', '90', 'nan')",sharpe=0.40
+VIX futures grid of 270,"('f12', '1.0', '1.04', '0.4', '0.4', '90', '0.0')",sharpe=0.42
+VIX futures grid of 270,"('f12', '1.0', '1.04', '0.4', '0.4', '90', '3.0')",sharpe=0.49
+VIX futures grid of 270,"('f12', '1.0', '9.0', '0.4', '0.0', '0', 'nan')",sharpe=0.38
+VIX futures grid of 270,"('f12', '1.0', '9.0', '0.4', '0.0', '0', '0.0')",sharpe=0.42
+VIX futures grid of 270,"('f12', '1.0', '9.0', '0.4', '0.0', '0', '3.0')",sharpe=0.54
+VIX futures grid of 270,"('f12', '1.0', '9.0', '0.4', '0.0', '90', 'nan')",sharpe=0.39
+VIX futures grid of 270,"('f12', '1.0', '9.0', '0.4', '0.0', '90', '0.0')",sharpe=0.42
+VIX futures grid of 270,"('f12', '1.0', '9.0', '0.4', '0.0', '90', '3.0')",sharpe=0.50
+VIX futures grid of 270,"('v9', '0.85', '1.05', '0.4', '0.4', '0', 'nan')",sharpe=-0.33
+VIX futures grid of 270,"('v9', '0.85', '1.05', '0.4', '0.4', '0', '0.0')",sharpe=-0.32
+VIX futures grid of 270,"('v9', '0.85', '1.05', '0.4', '0.4', '0', '3.0')",sharpe=-0.33
+VIX futures grid of 270,"('v9', '0.85', '1.05', '0.4', '0.4', '90', 'nan')",sharpe=-0.33
+VIX futures grid of 270,"('v9', '0.85', '1.05', '0.4', '0.4', '90', '0.0')",sharpe=-0.32
+VIX futures grid of 270,"('v9', '0.85', '1.05', '0.4', '0.4', '90', '3.0')",sharpe=-0.33
+VIX futures grid of 270,"('v9', '0.85', '1.15', '0.4', '0.4', '0', 'nan')",sharpe=-0.04
+VIX futures grid of 270,"('v9', '0.85', '1.15', '0.4', '0.4', '0', '0.0')",sharpe=-0.03
+VIX futures grid of 270,"('v9', '0.85', '1.15', '0.4', '0.4', '0', '3.0')",sharpe=-0.04
+VIX futures grid of 270,"('v9', '0.85', '1.15', '0.4', '0.4', '90', 'nan')",sharpe=-0.06
+VIX futures grid of 270,"('v9', '0.85', '1.15', '0.4', '0.4', '90', '0.0')",sharpe=-0.05
+VIX futures grid of 270,"('v9', '0.85', '1.15', '0.4', '0.4', '90', '3.0')",sharpe=-0.06
+VIX futures grid of 270,"('v9', '0.85', '9.0', '0.4', '0.0', '0', 'nan')",sharpe=-0.16
+VIX futures grid of 270,"('v9', '0.85', '9.0', '0.4', '0.0', '0', '0.0')",sharpe=-0.15
+VIX futures grid of 270,"('v9', '0.85', '9.0', '0.4', '0.0', '0', '3.0')",sharpe=-0.18
+VIX futures grid of 270,"('v9', '0.85', '9.0', '0.4', '0.0', '90', 'nan')",sharpe=-0.16
+VIX futures grid of 270,"('v9', '0.85', '9.0', '0.4', '0.0', '90', '0.0')",sharpe=-0.15
+VIX futures grid of 270,"('v9', '0.85', '9.0', '0.4', '0.0', '90', '3.0')",sharpe=-0.17
+VIX futures grid of 270,"('v9', '0.9', '1.05', '0.4', '0.4', '0', 'nan')",sharpe=-0.24
+VIX futures grid of 270,"('v9', '0.9', '1.05', '0.4', '0.4', '0', '0.0')",sharpe=-0.26
+VIX futures grid of 270,"('v9', '0.9', '1.05', '0.4', '0.4', '0', '3.0')",sharpe=-0.33
+VIX futures grid of 270,"('v9', '0.9', '1.05', '0.4', '0.4', '90', 'nan')",sharpe=-0.20
+VIX futures grid of 270,"('v9', '0.9', '1.05', '0.4', '0.4', '90', '0.0')",sharpe=-0.23
+VIX futures grid of 270,"('v9', '0.9', '1.05', '0.4', '0.4', '90', '3.0')",sharpe=-0.32
+VIX futures grid of 270,"('v9', '0.9', '1.15', '0.4', '0.4', '0', 'nan')",sharpe=0.05
+VIX futures grid of 270,"('v9', '0.9', '1.15', '0.4', '0.4', '0', '0.0')",sharpe=0.02
+VIX futures grid of 270,"('v9', '0.9', '1.15', '0.4', '0.4', '0', '3.0')",sharpe=-0.07
+VIX futures grid of 270,"('v9', '0.9', '1.15', '0.4', '0.4', '90', 'nan')",sharpe=0.07
+VIX futures grid of 270,"('v9', '0.9', '1.15', '0.4', '0.4', '90', '0.0')",sharpe=0.05
+VIX futures grid of 270,"('v9', '0.9', '1.15', '0.4', '0.4', '90', '3.0')",sharpe=-0.07
+VIX futures grid of 270,"('v9', '0.9', '9.0', '0.4', '0.0', '0', 'nan')",sharpe=0.00
+VIX futures grid of 270,"('v9', '0.9', '9.0', '0.4', '0.0', '0', '0.0')",sharpe=-0.03
+VIX futures grid of 270,"('v9', '0.9', '9.0', '0.4', '0.0', '0', '3.0')",sharpe=-0.17
+VIX futures grid of 270,"('v9', '0.9', '9.0', '0.4', '0.0', '90', 'nan')",sharpe=0.04
+VIX futures grid of 270,"('v9', '0.9', '9.0', '0.4', '0.0', '90', '0.0')",sharpe=0.00
+VIX futures grid of 270,"('v9', '0.9', '9.0', '0.4', '0.0', '90', '3.0')",sharpe=-0.15
+VIX futures grid of 270,"('v9', '0.95', '1.05', '0.4', '0.4', '0', 'nan')",sharpe=-0.17
+VIX futures grid of 270,"('v9', '0.95', '1.05', '0.4', '0.4', '0', '0.0')",sharpe=-0.16
+VIX futures grid of 270,"('v9', '0.95', '1.05', '0.4', '0.4', '0', '3.0')",sharpe=-0.22
+VIX futures grid of 270,"('v9', '0.95', '1.05', '0.4', '0.4', '90', 'nan')",sharpe=-0.14
+VIX futures grid of 270,"('v9', '0.95', '1.05', '0.4', '0.4', '90', '0.0')",sharpe=-0.15
+VIX futures grid of 270,"('v9', '0.95', '1.05', '0.4', '0.4', '90', '3.0')",sharpe=-0.22
+VIX futures grid of 270,"('v9', '0.95', '1.15', '0.4', '0.4', '0', 'nan')",sharpe=0.09
+VIX futures grid of 270,"('v9', '0.95', '1.15', '0.4', '0.4', '0', '0.0')",sharpe=0.11
+VIX futures grid of 270,"('v9', '0.95', '1.15', '0.4', '0.4', '0', '3.0')",sharpe=0.04
+VIX futures grid of 270,"('v9', '0.95', '1.15', '0.4', '0.4', '90', 'nan')",sharpe=0.09
+VIX futures grid of 270,"('v9', '0.95', '1.15', '0.4', '0.4', '90', '0.0')",sharpe=0.09
+VIX futures grid of 270,"('v9', '0.95', '1.15', '0.4', '0.4', '90', '3.0')",sharpe=0.01
+VIX futures grid of 270,"('v9', '0.95', '9.0', '0.4', '0.0', '0', 'nan')",sharpe=0.06
+VIX futures grid of 270,"('v9', '0.95', '9.0', '0.4', '0.0', '0', '0.0')",sharpe=0.08
+VIX futures grid of 270,"('v9', '0.95', '9.0', '0.4', '0.0', '0', '3.0')",sharpe=0.01
+VIX futures grid of 270,"('v9', '0.95', '9.0', '0.4', '0.0', '90', 'nan')",sharpe=0.07
+VIX futures grid of 270,"('v9', '0.95', '9.0', '0.4', '0.0', '90', '0.0')",sharpe=0.07
+VIX futures grid of 270,"('v9', '0.95', '9.0', '0.4', '0.0', '90', '3.0')",sharpe=-0.02
+VIX futures grid of 270,"('v9', '1.0', '1.05', '0.4', '0.4', '0', 'nan')",sharpe=0.01
+VIX futures grid of 270,"('v9', '1.0', '1.05', '0.4', '0.4', '0', '0.0')",sharpe=-0.01
+VIX futures grid of 270,"('v9', '1.0', '1.05', '0.4', '0.4', '0', '3.0')",sharpe=-0.06
+VIX futures grid of 270,"('v9', '1.0', '1.05', '0.4', '0.4', '90', 'nan')",sharpe=0.05
+VIX futures grid of 270,"('v9', '1.0', '1.05', '0.4', '0.4', '90', '0.0')",sharpe=0.03
+VIX futures grid of 270,"('v9', '1.0', '1.05', '0.4', '0.4', '90', '3.0')",sharpe=-0.05
+VIX futures grid of 270,"('v9', '1.0', '1.15', '0.4', '0.4', '0', 'nan')",sharpe=0.26
+VIX futures grid of 270,"('v9', '1.0', '1.15', '0.4', '0.4', '0', '0.0')",sharpe=0.25
+VIX futures grid of 270,"('v9', '1.0', '1.15', '0.4', '0.4', '0', '3.0')",sharpe=0.21
+VIX futures grid of 270,"('v9', '1.0', '1.15', '0.4', '0.4', '90', 'nan')",sharpe=0.28
+VIX futures grid of 270,"('v9', '1.0', '1.15', '0.4', '0.4', '90', '0.0')",sharpe=0.26
+VIX futures grid of 270,"('v9', '1.0', '1.15', '0.4', '0.4', '90', '3.0')",sharpe=0.19
+VIX futures grid of 270,"('v9', '1.0', '9.0', '0.4', '0.0', '0', 'nan')",sharpe=0.25
+VIX futures grid of 270,"('v9', '1.0', '9.0', '0.4', '0.0', '0', '0.0')",sharpe=0.25
+VIX futures grid of 270,"('v9', '1.0', '9.0', '0.4', '0.0', '0', '3.0')",sharpe=0.20
+VIX futures grid of 270,"('v9', '1.0', '9.0', '0.4', '0.0', '90', 'nan')",sharpe=0.27
+VIX futures grid of 270,"('v9', '1.0', '9.0', '0.4', '0.0', '90', '0.0')",sharpe=0.26
+VIX futures grid of 270,"('v9', '1.0', '9.0', '0.4', '0.0', '90', '3.0')",sharpe=0.17
+VIX futures grid of 270,"('vf', '0.85', '1.05', '0.4', '0.4', '0', 'nan')",sharpe=-0.35
+VIX futures grid of 270,"('vf', '0.85', '1.05', '0.4', '0.4', '0', '0.0')",sharpe=-0.33
+VIX futures grid of 270,"('vf', '0.85', '1.05', '0.4', '0.4', '0', '3.0')",sharpe=-0.35
+VIX futures grid of 270,"('vf', '0.85', '1.05', '0.4', '0.4', '90', 'nan')",sharpe=-0.35
+VIX futures grid of 270,"('vf', '0.85', '1.05', '0.4', '0.4', '90', '0.0')",sharpe=-0.33
+VIX futures grid of 270,"('vf', '0.85', '1.05', '0.4', '0.4', '90', '3.0')",sharpe=-0.35
+VIX futures grid of 270,"('vf', '0.85', '1.15', '0.4', '0.4', '0', 'nan')",sharpe=0.07
+VIX futures grid of 270,"('vf', '0.85', '1.15', '0.4', '0.4', '0', '0.0')",sharpe=0.09
+VIX futures grid of 270,"('vf', '0.85', '1.15', '0.4', '0.4', '0', '3.0')",sharpe=0.07
+VIX futures grid of 270,"('vf', '0.85', '1.15', '0.4', '0.4', '90', 'nan')",sharpe=0.08
+VIX futures grid of 270,"('vf', '0.85', '1.15', '0.4', '0.4', '90', '0.0')",sharpe=0.10
+VIX futures grid of 270,"('vf', '0.85', '1.15', '0.4', '0.4', '90', '3.0')",sharpe=0.09
+VIX futures grid of 270,"('vf', '0.85', '9.0', '0.4', '0.0', '0', 'nan')",sharpe=-0.10
+VIX futures grid of 270,"('vf', '0.85', '9.0', '0.4', '0.0', '0', '0.0')",sharpe=-0.06
+VIX futures grid of 270,"('vf', '0.85', '9.0', '0.4', '0.0', '0', '3.0')",sharpe=-0.11
+VIX futures grid of 270,"('vf', '0.85', '9.0', '0.4', '0.0', '90', 'nan')",sharpe=-0.17
+VIX futures grid of 270,"('vf', '0.85', '9.0', '0.4', '0.0', '90', '0.0')",sharpe=-0.13
+VIX futures grid of 270,"('vf', '0.85', '9.0', '0.4', '0.0', '90', '3.0')",sharpe=-0.17
+VIX futures grid of 270,"('vf', '0.92', '1.05', '0.4', '0.4', '0', 'nan')",sharpe=-0.27
+VIX futures grid of 270,"('vf', '0.92', '1.05', '0.4', '0.4', '0', '0.0')",sharpe=-0.28
+VIX futures grid of 270,"('vf', '0.92', '1.05', '0.4', '0.4', '0', '3.0')",sharpe=-0.27
+VIX futures grid of 270,"('vf', '0.92', '1.05', '0.4', '0.4', '90', 'nan')",sharpe=-0.22
+VIX futures grid of 270,"('vf', '0.92', '1.05', '0.4', '0.4', '90', '0.0')",sharpe=-0.24
+VIX futures grid of 270,"('vf', '0.92', '1.05', '0.4', '0.4', '90', '3.0')",sharpe=-0.24
+VIX futures grid of 270,"('vf', '0.92', '1.15', '0.4', '0.4', '0', 'nan')",sharpe=0.08
+VIX futures grid of 270,"('vf', '0.92', '1.15', '0.4', '0.4', '0', '0.0')",sharpe=0.07
+VIX futures grid of 270,"('vf', '0.92', '1.15', '0.4', '0.4', '0', '3.0')",sharpe=0.09
+VIX futures grid of 270,"('vf', '0.92', '1.15', '0.4', '0.4', '90', 'nan')",sharpe=0.12
+VIX futures grid of 270,"('vf', '0.92', '1.15', '0.4', '0.4', '90', '0.0')",sharpe=0.10
+VIX futures grid of 270,"('vf', '0.92', '1.15', '0.4', '0.4', '90', '3.0')",sharpe=0.11
+VIX futures grid of 270,"('vf', '0.92', '9.0', '0.4', '0.0', '0', 'nan')",sharpe=-0.01
+VIX futures grid of 270,"('vf', '0.92', '9.0', '0.4', '0.0', '0', '0.0')",sharpe=-0.02
+VIX futures grid of 270,"('vf', '0.92', '9.0', '0.4', '0.0', '0', '3.0')",sharpe=0.01
+VIX futures grid of 270,"('vf', '0.92', '9.0', '0.4', '0.0', '90', 'nan')",sharpe=0.00
+VIX futures grid of 270,"('vf', '0.92', '9.0', '0.4', '0.0', '90', '0.0')",sharpe=-0.03
+VIX futures grid of 270,"('vf', '0.92', '9.0', '0.4', '0.0', '90', '3.0')",sharpe=-0.01
+VIX futures grid of 270,"('vf', '1.0', '1.05', '0.4', '0.4', '0', 'nan')",sharpe=-0.08
+VIX futures grid of 270,"('vf', '1.0', '1.05', '0.4', '0.4', '0', '0.0')",sharpe=-0.05
+VIX futures grid of 270,"('vf', '1.0', '1.05', '0.4', '0.4', '0', '3.0')",sharpe=-0.06
+VIX futures grid of 270,"('vf', '1.0', '1.05', '0.4', '0.4', '90', 'nan')",sharpe=-0.02
+VIX futures grid of 270,"('vf', '1.0', '1.05', '0.4', '0.4', '90', '0.0')",sharpe=-0.01
+VIX futures grid of 270,"('vf', '1.0', '1.05', '0.4', '0.4', '90', '3.0')",sharpe=-0.02
+VIX futures grid of 270,"('vf', '1.0', '1.15', '0.4', '0.4', '0', 'nan')",sharpe=0.21
+VIX futures grid of 270,"('vf', '1.0', '1.15', '0.4', '0.4', '0', '0.0')",sharpe=0.26
+VIX futures grid of 270,"('vf', '1.0', '1.15', '0.4', '0.4', '0', '3.0')",sharpe=0.26
+VIX futures grid of 270,"('vf', '1.0', '1.15', '0.4', '0.4', '90', 'nan')",sharpe=0.25
+VIX futures grid of 270,"('vf', '1.0', '1.15', '0.4', '0.4', '90', '0.0')",sharpe=0.27
+VIX futures grid of 270,"('vf', '1.0', '1.15', '0.4', '0.4', '90', '3.0')",sharpe=0.27
+VIX futures grid of 270,"('vf', '1.0', '9.0', '0.4', '0.0', '0', 'nan')",sharpe=0.17
+VIX futures grid of 270,"('vf', '1.0', '9.0', '0.4', '0.0', '0', '0.0')",sharpe=0.23
+VIX futures grid of 270,"('vf', '1.0', '9.0', '0.4', '0.0', '0', '3.0')",sharpe=0.23
+VIX futures grid of 270,"('vf', '1.0', '9.0', '0.4', '0.0', '90', 'nan')",sharpe=0.18
+VIX futures grid of 270,"('vf', '1.0', '9.0', '0.4', '0.0', '90', '0.0')",sharpe=0.21
+VIX futures grid of 270,"('vf', '1.0', '9.0', '0.4', '0.0', '90', '3.0')",sharpe=0.21
+"model cells, all weeks",-C25 7d,mean % of spot=-0.08
+"model cells, all weeks",-C25 14d,mean % of spot=-0.33
+"model cells, all weeks",-C25 28d,mean % of spot=-0.80
+"model cells, all weeks",-CS30/10 7d,mean % of spot=-0.05
+"model cells, all weeks",-CS30/10 14d,mean % of spot=-0.23
+"model cells, all weeks",-CS30/10 28d,mean % of spot=-0.49
+"model cells, all weeks",-P25 7d,mean % of spot=0.14
+"model cells, all weeks",-P25 14d,mean % of spot=0.20
+"model cells, all weeks",-P25 28d,mean % of spot=0.26
+"model cells, all weeks",-P50 7d,mean % of spot=0.31
+"model cells, all weeks",-P50 14d,mean % of spot=0.25
+"model cells, all weeks",-P50 28d,mean % of spot=0.17
+"model cells, all weeks",-PS30/10 7d,mean % of spot=0.03
+"model cells, all weeks",-PS30/10 14d,mean % of spot=0.07
+"model cells, all weeks",-PS30/10 28d,mean % of spot=0.03
+"model cells, all weeks",-STD 7d,mean % of spot=0.38
+"model cells, all weeks",-STD 14d,mean % of spot=0.02
+"model cells, all weeks",-STD 28d,mean % of spot=-0.72
+"model cells, all weeks",-STDh 7d,mean % of spot=0.26
+"model cells, all weeks",-STDh 14d,mean % of spot=0.42
+"model cells, all weeks",-STDh 28d,mean % of spot=0.40
+"model cells, all weeks",BWB 7d,mean % of spot=0.05
+"model cells, all weeks",BWB 14d,mean % of spot=0.10
+"model cells, all weeks",BWB 28d,mean % of spot=0.09
+"model cells, all weeks",C10 7d,mean % of spot=-0.01
+"model cells, all weeks",C10 14d,mean % of spot=0.12
+"model cells, all weeks",C10 28d,mean % of spot=0.35
+"model cells, all weeks",C25 7d,mean % of spot=-0.08
+"model cells, all weeks",C25 14d,mean % of spot=0.22
+"model cells, all weeks",C25 28d,mean % of spot=0.67
+"model cells, all weeks",C25h 7d,mean % of spot=-0.25
+"model cells, all weeks",C25h 14d,mean % of spot=-0.34
+"model cells, all weeks",C25h 28d,mean % of spot=-0.50
+"model cells, all weeks",C50 7d,mean % of spot=-0.25
+"model cells, all weeks",C50 14d,mean % of spot=0.11
+"model cells, all weeks",C50 28d,mean % of spot=0.76
+"model cells, all weeks",CS30/10 7d,mean % of spot=-0.22
+"model cells, all weeks",CS30/10 14d,mean % of spot=0.03
+"model cells, all weeks",CS30/10 28d,mean % of spot=0.27
+"model cells, all weeks",CS50/20 7d,mean % of spot=-0.35
+"model cells, all weeks",CS50/20 14d,mean % of spot=-0.22
+"model cells, all weeks",CS50/20 28d,mean % of spot=0.04
+"model cells, all weeks",IB50/10 7d,mean % of spot=0.23
+"model cells, all weeks",IB50/10 14d,mean % of spot=-0.07
+"model cells, all weeks",IB50/10 28d,mean % of spot=-0.61
+"model cells, all weeks",IB50/10h 7d,mean % of spot=0.07
+"model cells, all weeks",IB50/10h 14d,mean % of spot=0.16
+"model cells, all weeks",IB50/10h 28d,mean % of spot=0.01
+"model cells, all weeks",IC30/10 7d,mean % of spot=-0.02
+"model cells, all weeks",IC30/10 14d,mean % of spot=-0.16
+"model cells, all weeks",IC30/10 28d,mean % of spot=-0.46
+"model cells, all weeks",P10 7d,mean % of spot=-0.14
+"model cells, all weeks",P10 14d,mean % of spot=-0.21
+"model cells, all weeks",P10 28d,mean % of spot=-0.24
+"model cells, all weeks",P25 7d,mean % of spot=-0.31
+"model cells, all weeks",P25 14d,mean % of spot=-0.32
+"model cells, all weeks",P25 28d,mean % of spot=-0.40
+"model cells, all weeks",P25h 7d,mean % of spot=-0.31
+"model cells, all weeks",P25h 14d,mean % of spot=-0.43
+"model cells, all weeks",P25h 28d,mean % of spot=-0.53
+"model cells, all weeks",P50 7d,mean % of spot=-0.49
+"model cells, all weeks",P50 14d,mean % of spot=-0.37
+"model cells, all weeks",P50 28d,mean % of spot=-0.31
+"model cells, all weeks",PS50/20 7d,mean % of spot=-0.40
+"model cells, all weeks",PS50/20 14d,mean % of spot=-0.19
+"model cells, all weeks",PS50/20 28d,mean % of spot=-0.11
+"model cells, all weeks",RATIO 7d,mean % of spot=-0.49
+"model cells, all weeks",RATIO 14d,mean % of spot=-0.42
+"model cells, all weeks",RATIO 28d,mean % of spot=-0.45
+"model cells, all weeks",RR25 7d,mean % of spot=0.07
+"model cells, all weeks",RR25 14d,mean % of spot=0.42
+"model cells, all weeks",RR25 28d,mean % of spot=0.93
+"model cells, all weeks",STD 7d,mean % of spot=-0.74
+"model cells, all weeks",STD 14d,mean % of spot=-0.26
+"model cells, all weeks",STD 28d,mean % of spot=0.45
+"model cells, all weeks",STDh 7d,mean % of spot=-0.91
+"model cells, all weeks",STDh 14d,mean % of spot=-1.04
+"model cells, all weeks",STDh 28d,mean % of spot=-1.19
+"model cells, all weeks",STG25 7d,mean % of spot=-0.39
+"model cells, all weeks",STG25 14d,mean % of spot=-0.10
+"model cells, all weeks",STG25 28d,mean % of spot=0.27
+term structure and skew cells,slope STD7,see report
+term structure and skew cells,slope STD7h,see report
+term structure and skew cells,slope STD28,see report
+term structure and skew cells,slope C25,see report
+term structure and skew cells,slope P25,see report
+term structure and skew cells,slope RR25,see report
+term structure and skew cells,slope P10,see report
+term structure and skew cells,slope C10,see report
+term structure and skew cells,skew STD7,see report
+term structure and skew cells,skew STD7h,see report
+term structure and skew cells,skew STD28,see report
+term structure and skew cells,skew C25,see report
+term structure and skew cells,skew P25,see report
+term structure and skew cells,skew RR25,see report
+term structure and skew cells,skew P10,see report
+term structure and skew cells,skew C10,see report
+term structure and skew cells,wing STD7,see report
+term structure and skew cells,wing STD7h,see report
+term structure and skew cells,wing STD28,see report
+term structure and skew cells,wing C25,see report
+term structure and skew cells,wing P25,see report
+term structure and skew cells,wing RR25,see report
+term structure and skew cells,wing P10,see report
+term structure and skew cells,wing C10,see report
+term structure and skew cells,vrp7 STD7,see report
+term structure and skew cells,vrp7 STD7h,see report
+term structure and skew cells,vrp7 STD28,see report
+term structure and skew cells,vrp7 C25,see report
+term structure and skew cells,vrp7 P25,see report
+term structure and skew cells,vrp7 RR25,see report
+term structure and skew cells,vrp7 P10,see report
+term structure and skew cells,vrp7 C10,see report
+expiry drift windows,BTC weekly 0,see expiry.py
+expiry drift windows,BTC weekly 1,see expiry.py
+expiry drift windows,BTC weekly 2,see expiry.py
+expiry drift windows,BTC weekly 3,see expiry.py
+expiry drift windows,BTC weekly 4,see expiry.py
+expiry drift windows,BTC weekly 5,see expiry.py
+expiry drift windows,BTC weekly 6,see expiry.py
+expiry drift windows,BTC weekly 7,see expiry.py
+expiry drift windows,BTC weekly 8,see expiry.py
+expiry drift windows,BTC weekly 9,see expiry.py
+expiry drift windows,BTC weekly 10,see expiry.py
+expiry drift windows,BTC monthly 0,see expiry.py
+expiry drift windows,BTC monthly 1,see expiry.py
+expiry drift windows,BTC monthly 2,see expiry.py
+expiry drift windows,BTC monthly 3,see expiry.py
+expiry drift windows,BTC monthly 4,see expiry.py
+expiry drift windows,BTC monthly 5,see expiry.py
+expiry drift windows,BTC monthly 6,see expiry.py
+expiry drift windows,BTC monthly 7,see expiry.py
+expiry drift windows,BTC monthly 8,see expiry.py
+expiry drift windows,BTC monthly 9,see expiry.py
+expiry drift windows,BTC monthly 10,see expiry.py
+expiry drift windows,ETH weekly 0,see expiry.py
+expiry drift windows,ETH weekly 1,see expiry.py
+expiry drift windows,ETH weekly 2,see expiry.py
+expiry drift windows,ETH weekly 3,see expiry.py
+expiry drift windows,ETH weekly 4,see expiry.py
+expiry drift windows,ETH weekly 5,see expiry.py
+expiry drift windows,ETH weekly 6,see expiry.py
+expiry drift windows,ETH weekly 7,see expiry.py
+expiry drift windows,ETH weekly 8,see expiry.py
+expiry drift windows,ETH weekly 9,see expiry.py
+expiry drift windows,ETH weekly 10,see expiry.py
+expiry drift windows,ETH monthly 0,see expiry.py
+expiry drift windows,ETH monthly 1,see expiry.py
+expiry drift windows,ETH monthly 2,see expiry.py
+expiry drift windows,ETH monthly 3,see expiry.py
+expiry drift windows,ETH monthly 4,see expiry.py
+expiry drift windows,ETH monthly 5,see expiry.py
+expiry drift windows,ETH monthly 6,see expiry.py
+expiry drift windows,ETH monthly 7,see expiry.py
+expiry drift windows,ETH monthly 8,see expiry.py
+expiry drift windows,ETH monthly 9,see expiry.py
+expiry drift windows,ETH monthly 10,see expiry.py
+Cboe index cross-check,0,see cross.py
+Cboe index cross-check,1,see cross.py
+Cboe index cross-check,2,see cross.py
+Cboe index cross-check,3,see cross.py
+Cboe index cross-check,4,see cross.py
+Cboe index cross-check,5,see cross.py
+Cboe index cross-check,6,see cross.py
+Cboe index cross-check,7,see cross.py
+Cboe index cross-check,8,see cross.py
+Cboe index cross-check,9,see cross.py
+Cboe index cross-check,10,see cross.py
+Cboe index cross-check,11,see cross.py
+Cboe index cross-check,12,see cross.py
+Cboe index cross-check,13,see cross.py
+Cboe index cross-check,14,see cross.py
+Cboe index cross-check,15,see cross.py
+Cboe index cross-check,16,see cross.py
+VIX short always-on/filters,0,see us.py
+VIX short always-on/filters,1,see us.py
+VIX short always-on/filters,2,see us.py
+VIX short always-on/filters,3,see us.py
+VIX short always-on/filters,4,see us.py
+VIX short always-on/filters,5,see us.py
+VIX short always-on/filters,6,see us.py
+VIX short always-on/filters,7,see us.py
+VIX short always-on/filters,8,see us.py
+VIX short always-on/filters,9,see us.py
+VIX short always-on/filters,10,see us.py
+VIX short always-on/filters,11,see us.py

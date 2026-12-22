@@ -51,7 +51,6 @@
 .plan-three dd { margin: 0; font: 500 clamp(17px, 1.45vw, 22px) / 1.2 var(--font-num); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 .plan-sub { padding: var(--s4) var(--s4) var(--s1); font-size: var(--text-sm); font-weight: 600; display: flex; align-items: center; gap: var(--s2); }
 .plan-note { padding: var(--s2) var(--s4); font-size: var(--text-sm); line-height: 1.5; max-width: 62ch; }
-.plan-targets-sec { padding-bottom: var(--s2); }
 .table.plan-targets-t td, .table.plan-targets-t th { padding-inline: var(--s2); }
 .table.plan-targets-t td:first-child, .table.plan-targets-t th:first-child { padding-left: var(--s4); }
 .table.plan-targets-t th:last-child, .table.plan-targets-t td:last-child { padding-right: var(--s4); }

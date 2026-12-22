@@ -1,0 +1,20 @@
+BLIND t>1.5                            sr 1.49 cagr  29.7 dd 15.2 vol 18.6 m+ 71 | 22:+14 23:+11 24:+33 25:+69 26:+27
+   maker                               sr 1.61 cagr  32.6 dd 14.8 vol 18.6 m+ 73 | 22:+17 23:+14 24:+36 25:+72 26:+29
+   + trend                             sr 1.84 cagr  36.7 dd 14.7 vol 17.9 m+ 78 | 22:+5 23:+34 24:+53 25:+69 26:+28
+   2022 33 -pr1 -fu3 -fu1 -downvar14 -pr7 -fu14 +skew14 +tk1 -fu_chg +nf3 +nf14 +sp7 +tk3 +nf7
+   2023 30 -pr1 +sp7 +tk1 +nf3 +tk3 +nbuy7 +nf14 +tk7 +tk14 +nf7 +chase7 +skew14 -downvar14 +flow_asia7
+   2024 30 -pr1 +tk1 +nbuy7 +tk3 +nf3 +tk7 +nf7 +flow_asia7 +tk14 +nf14 +sp7 +tk28 +chase7 -pr7
+   2025 34 +tk1 +nbuy7 +nf14 +nf3 +tk14 +tk3 +tk7 +nf7 +flow_asia7 +tk28 +sp7 -pr1 +absorb7 +nf28
+   2026 37 +tk14 +nf14 +tk7 +nf7 +tk3 +tk1 +nf3 +tk28 +flow_asia7 +nf28 +flow_us7 +absorb7 +nbuy7 -fu3
+BLIND t>2                              sr 1.57 cagr  29.4 dd 15.2 vol 17.4 m+ 71 | 22:+15 23:+12 24:+32 25:+64 26:+28
+   maker                               sr 1.70 cagr  32.3 dd 14.7 vol 17.3 m+ 76 | 22:+18 23:+15 24:+34 25:+67 26:+30
+   + trend                             sr 1.92 cagr  36.2 dd 14.7 vol 16.9 m+ 76 | 22:+5 23:+35 24:+51 25:+64 26:+30
+BLIND top10                            sr 1.51 cagr  25.0 dd 18.9 vol 15.6 m+ 66 | 22:+4 23:+12 24:+28 25:+52 26:+32
+   maker                               sr 1.66 cagr  27.8 dd 17.2 vol 15.6 m+ 66 | 22:+6 23:+15 24:+31 25:+56 26:+34
+   + trend                             sr 1.83 cagr  31.5 dd 18.2 vol 15.7 m+ 69 | 22:-5 23:+36 24:+47 25:+52 26:+34
+BLIND top20                            sr 1.55 cagr  26.7 dd 15.3 vol 16.1 m+ 69 | 22:+11 23:+11 24:+27 25:+58 26:+29
+   maker                               sr 1.68 cagr  29.5 dd 15.0 vol 16.1 m+ 69 | 22:+13 23:+15 24:+30 25:+61 26:+31
+   + trend                             sr 1.86 cagr  33.3 dd 15.5 vol 16.1 m+ 73 | 22:+1 23:+35 24:+46 25:+58 26:+31
+BLIND all signs                        sr 1.26 cagr  27.1 dd 18.1 vol 20.8 m+ 69 | 22:+7 23:+8 24:+33 25:+72 26:+23
+   maker                               sr 1.37 cagr  30.0 dd 17.7 vol 20.8 m+ 69 | 22:+10 23:+11 24:+36 25:+76 26:+25
+   + trend                             sr 1.58 cagr  34.0 dd 17.8 vol 19.8 m+ 69 | 22:-2 23:+31 24:+52 25:+73 26:+25

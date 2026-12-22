@@ -1,0 +1,45 @@
+trend BE sh0 c-0.24                    sr 0.90 cagr   8.8 dd 10.4 vol  9.9 m+ 39 | 21:+20 22:-3 23:+18 24:+19 25:+2 26:-1
+      with book (0.6 risk): 2.37 | 22-26 2.21 book alone 1.91 1.79
+trend top10 sh0 c-0.31                 sr 0.71 cagr   4.7 dd 12.1 vol  6.8 m+ 42 | 21:+17 22:-6 23:+9 24:+9 25:-1 26:+1
+      with book (0.6 risk): 2.35 | 22-26 2.07 book alone 1.91 1.79
+trend top30 sh0 c-0.34                 sr 0.72 cagr   3.9 dd  7.6 vol  5.6 m+ 37 | 21:+14 22:-4 23:+10 24:+6 25:-2 26:+1
+      with book (0.6 risk): 2.39 | 22-26 2.13 book alone 1.91 1.79
+trend BE sh1 c-0.04                    sr 0.87 cagr  12.0 dd 14.6 vol 14.2 m+ 49 | 21:+16 22:+9 23:+13 24:+11 25:+3 26:+19
+      with book (0.6 risk): 2.12 | 22-26 1.97 book alone 1.91 1.79
+trend top10 sh1 c-0.03                 sr 0.57 cagr   4.9 dd 15.8 vol  9.2 m+ 46 | 21:+15 22:+1 23:+3 24:+2 25:-2 26:+10
+      with book (0.6 risk): 1.95 | 22-26 1.71 book alone 1.91 1.79
+trend top30 sh1 c0.07                  sr 0.53 cagr   4.2 dd 11.1 vol  8.4 m+ 51 | 21:+10 22:+4 23:+6 24:+1 25:-2 26:+7
+      with book (0.6 risk): 1.85 | 22-26 1.64 book alone 1.91 1.79
+mkt flow7 long/short c0.06             sr 0.61 cagr   7.7 dd 22.7 vol 13.6 m+ 48 | 21:+5 22:-2 23:+29 24:-11 25:+10 26:+20
+      with book (0.6 risk): 1.90 | 22-26 1.81 book alone 1.91 1.79
+mkt flow28 long/short c0.06            sr 0.73 cagr   9.5 dd 13.4 vol 13.8 m+ 54 | 21:+4 22:-8 23:+27 24:+2 25:+12 26:+23
+      with book (0.6 risk): 1.96 | 22-26 1.90 book alone 1.91 1.79
+mkt fund7 long/short c0.05             sr 0.06 cagr  -0.0 dd 21.5 vol 12.9 m+ 42 | 21:-7 22:+10 23:-2 24:+11 25:-8 26:-2
+      with book (0.6 risk): 1.63 | 22-26 1.57 book alone 1.91 1.79
+mkt ls7 long/short c0.01               sr-0.66 cagr  -8.3 dd 49.7 vol 12.0 m+ 44 | 21:+0 22:+11 23:-23 24:-13 25:-16 26:-5
+      with book (0.6 risk): 1.29 | 22-26 1.07 book alone 1.91 1.79
+mkt oi30 long/short c0.01              sr 0.33 cagr   2.8 dd 11.6 vol  9.8 m+ 37 | 21:+0 22:+3 23:-3 24:+13 25:-4 26:+9
+      with book (0.6 risk): 1.80 | 22-26 1.68 book alone 1.91 1.79
+Traceback (most recent call last):
+  File "./scripts/research/round19/flowbook/a7_market.py", line 29, in <module>
+    br=((c>c.rolling(30).mean()).where(u).sum(axis=1)/u.sum(axis=1)); rp('breadth>.5 long BE',ts(one.mul((br>.5).astype(float),axis=0),BE))
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~
+  File "./.venv/lib/python3.13/site-packages/pandas/core/ops/common.py", line 140, in new_method
+    return method(self, other)
+  File "./.venv/lib/python3.13/site-packages/pandas/core/arraylike.py", line 235, in __truediv__
+    return self._arith_method(other, operator.truediv)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./.venv/lib/python3.13/site-packages/pandas/core/series.py", line 7388, in _arith_method
+    return base.IndexOpsMixin._arith_method(self, other, op)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "./.venv/lib/python3.13/site-packages/pandas/core/base.py", line 1717, in _arith_method
+    result = ops.arithmetic_op(lvalues, rvalues, op)
+  File "./.venv/lib/python3.13/site-packages/pandas/core/ops/array_ops.py", line 292, in arithmetic_op
+    res_values = _na_arithmetic_op(left, right, op)  # type: ignore[arg-type]
+  File "./.venv/lib/python3.13/site-packages/pandas/core/ops/array_ops.py", line 223, in _na_arithmetic_op
+    result = func(left, right)
+  File "./.venv/lib/python3.13/site-packages/pandas/core/computation/expressions.py", line 286, in evaluate
+    return _evaluate(op, op_str, left_op, right_op)  # type: ignore[misc]
+  File "./.venv/lib/python3.13/site-packages/pandas/core/computation/expressions.py", line 85, in _evaluate_standard
+    return op(left_op, right_op)
+ZeroDivisionError: division by zero

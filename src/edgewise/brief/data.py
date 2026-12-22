@@ -19,7 +19,6 @@ import logging
 import time
 from typing import Any
 
-import numpy as np
 import pandas as pd
 
 from edgewise.data.market import ROOT, DataError
@@ -246,41 +245,6 @@ def update_official(days: list[pd.Timestamp] | None = None, pause: float = 1.0) 
     flush()
     return {"asked": len(todo), "failed": failed[:20], "empty": empty[:20],
             "sessions": int(old_s["date"].nunique()) if old_s is not None else 0}
-
-
-QUEUE = ("bid", "bid_vol", "offer", "offer_vol")
-
-
-def update_queue(sessions: int = 20, pause: float = 1.0) -> dict[str, Any]:
-    """Fill the closing best bid / offer (D-051) into the newest `sessions` stored days that lack it: one summary request
-    per day, the same call the daily update makes, merged into idx_official.parquet by date and code. Days fetched after
-    D-051 already carry the fields, so they are skipped. The full 5-year backfill (about 1,200 requests) is not this."""
-    spath = CACHE / "idx_official.parquet"
-    df = pd.read_parquet(spath)
-    for c in QUEUE:
-        if c not in df:
-            df[c] = np.nan
-    days = sorted(pd.DatetimeIndex(df["date"].unique()))[-sessions:]
-    todo = [d for d in days if df.loc[df["date"] == d, "bid"].isna().all()]
-    filled, failed = [], []
-    for day in todo:
-        try:
-            rows = _official("GetStockSummary", day)
-        except Exception as e:  # noqa: BLE001 - one bad day must not lose the rest
-            failed.append(f"{day.date()}: {type(e).__name__}")
-            continue
-        got = pd.DataFrame([{"code": r.get("StockCode"), **{v: r.get(k) for k, v in STOCK_FIELDS.items() if v in QUEUE}}
-                            for r in rows]).set_index("code")
-        m = df["date"] == day
-        for c in QUEUE:
-            df.loc[m, c] = df.loc[m, "code"].map(got[c]).to_numpy(dtype=float)
-        filled.append(str(day.date()))
-        time.sleep(pause)
-    if filled:
-        tmp = spath.with_suffix(".tmp.parquet")
-        df.to_parquet(tmp)
-        tmp.replace(spath)  # one step: a reader never sees half a file
-    return {"filled": filled, "failed": failed, "already": len(days) - len(todo)}
 
 
 def update_brokers(days: list[pd.Timestamp], pause: float = 1.0) -> dict[str, Any]:

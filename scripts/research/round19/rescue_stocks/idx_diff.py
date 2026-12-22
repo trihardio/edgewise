@@ -1,0 +1,8 @@
+"""Why the exchange files give less than Yahoo's bars in 2023-26: same signals, same trades, side by side."""
+import numpy as np, pandas as pd
+def ld(s):
+    a, q = np.load(f"data/idx{s}.npz"), np.load(f"data/idx_tr{s}.npz"); ev = q["ev"]; bad = np.any([q["F"][i] for i, x in enumerate(q["fam"]) if x not in ("52w", "rl")], 0); d = pd.DataFrame({"day": a["day"][ev[:, 0]], "sym": a["sym"][ev[:, 1]], "bad": bad, "val": a["val20"][ev[:, 0], ev[:, 1]], "e": q["X_t250ma100"][:, 0], "net": q["X_t250ma100"][:, 2], "net60": q["X_t60tr3"][:, 2], "rm": q["R_resmom"]}); return d[d.bad & (d.day >= np.datetime64("2023-01-01")) & (d.day < np.datetime64("2026-12-01")) & d.net.notna()]
+y, o = ld(""), ld("_off"); m = y.merge(o, on=["day", "sym"], how="outer", suffixes=("_y", "_o"), indicator=True); print(len(y), len(o), m._merge.value_counts().to_dict())
+b = m[m._merge == "both"]; print("both: net yahoo", round(b.net_y.mean(), 4), "official", round(b.net_o.mean(), 4), "corr", round(b.net_y.corr(b.net_o), 3), "| net60", round(b.net60_y.mean(), 4), round(b.net60_o.mean(), 4), "rank corr of resmom", round(b.rm_y.corr(b.rm_o, method="spearman"), 3))
+print("only yahoo", round(m[m._merge == "left_only"].net_y.mean(), 4), "only official", round(m[m._merge == "right_only"].net_o.mean(), 4)); print("by year only-yahoo n/mean", m[m._merge == "left_only"].groupby(m.day.dt.year).net_y.agg(["size", "mean"]).round(3).T.to_dict(), "\nonly-official", m[m._merge == "right_only"].groupby(m.day.dt.year).net_o.agg(["size", "mean"]).round(3).T.to_dict())
+x = b.assign(df=(b.net_y - b.net_o)); print(x.reindex(x.df.abs().sort_values(ascending=False).index)[["day", "sym", "net_y", "net_o"]].drop_duplicates("sym").head(12).round(2).to_string())

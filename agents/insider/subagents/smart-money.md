@@ -1,7 +1,7 @@
 ---
 name: smart-money
 description: Wallets with a proven track record — what they're buying or selling in this token and its narrative.
-model: haiku
+model: sonnet
 tools: [onchain.smart_money, onchain.wallet, onchain.transfers]
 knowledge:
   context: ["Crypto"]

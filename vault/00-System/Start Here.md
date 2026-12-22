@@ -1,7 +1,7 @@
 ---
 type: system
 tags: [system, generated]
-updated: 2026-12-22
+updated: 2026-12-23
 source: claude
 ---
 # Start Here
@@ -15,20 +15,27 @@ look a thing up before relying on it or repeating it. When two entries disagree,
 
 # Last handoff
 
-## 2026-12-22, midday (tab "Lemma app UI redesign")
-**Done in this tab:** the whole UI redrawn and every bot prompt sharpened (D-216). Rules: `ui/DESIGN.md`; words: `ui/src/lib/glossary.ts`.
-The live app on :8000 serves the new build. The Mac and Windows downloads do not have it: they need a new `make desktop-dist` or workflow run.
+## 2026-12-23, early morning (tab "Claude Opus 5.6 prompt updates", round 19)
+**Done in this tab:** round 19 from start to paper (D-220, D-221). Read [[2026-12-22 Strategies round 19]] first, then
+`scripts/research/round19/STATE.md`.
+- 25 strategies trade on paper: registry `src/edgewise/forwardtest/round19.py`, one module and one ledger each, own thread, 30 seconds apart.
+- The 20 IDX near misses of the old bot are marked to close; they fill at the open of 23 December (09:00 WIB).
+- Long bot prompts, READMEs, memory and global instructions are back. The Strategy Lab and the optimizer have six ground rules instead of limits.
+- `quant/crossvenue.py` uses Polymarket's new price history; the old address answers 410.
 
 **Not checked**
-- No bot was run after the prompt change. On the first real run, see whether the answer follows `agents/_desk/report.md`.
-- On screen: the Desk's Stop button, News Desk, the World globe, the chart's drawing dialogs, the workflow map's editor.
+- The first shared run at 00:02 UTC (08:02 on this Mac): every daily crypto book trades then and they share one Binance limit. Look for `error` in
+  `GET /api/forward-bot?market=crypto`, `books`.
+- A real evening of the Insider Scorecard (about 700 SEC reads from 11:30 local), a real Friday of the options book (25 December, 12:00 UTC),
+  a real 08:45 WIB top-up of the IDX event book, and whether the 20 closes filled.
 
-**Open**
-- The Quant screen's S&P 500 row (ES) had no prices on 2026-12-22, cause not found. `/api/atlas` once took 67 seconds.
+**Open:** cards on [[Dev Board]], Inbox: the books on a screen, 1 January and 31 March, the faults the labs found.
 
-**Waiting for Rassam** (card on [[Dev Board]])
-- Should the Research Analyst always run its full team? 8 of 12 saved answers skipped it. Each full run costs more.
-- His verdict on the new look.
+**Earlier handoffs, in `vault/00-System/Handoff.md`; read the one your task continues:**
+- 2026-12-22, afternoon (tab "Trading strategy improvement and testing round", after round 18)
+- 2026-12-22, evening (tab "Save keyword handoff")
+- 2026-12-22, midday, checked again 16:50 (tab "Lemma app UI redesign")
+- 2026-12-22, noon (tab "Trading strategy improvement and testing round", round 18)
 
 # Open work (Dev Board)
 
@@ -44,15 +51,15 @@ The live app on :8000 serves the new build. The Mac and Windows downloads do not
 - Breadth table: no `above50` reading on up to 30% of a year's sessions in 2009-2018, which blocks Squeeze and …
 - `risk.yaml` keys read nowhere (`correlation.cluster_threshold`, `position.require_stop`) and `risk._config()` …
 - Buy stops, left after D-171: check 1-minute and 5-minute bars on the next IDX holiday (2026-12-25; NASDAQ's
-**Inbox** (23 open)
+**Inbox** (29 open)
+- Show the 25 round 19 accounts in the app: `books` in `GET /api/forward-bot` (D-220), WIN and MOONSHOT apart; …
+- 1 January 2027: confirm IDX's price limits in `config/markets.yaml`; redo the 2027 picks of Flow machine and …
+- 31 March 2027: refit the ML models (`wiring_ml/train.py 2027Q2`), or the ML book and Winner picker stop with …
+- Round 19 faults still open: the 5% open-risk cap and the margin check are not enforced on the old paper …
+- Rassam's call: turn off the finance plugins `equity-research`, `earnings-reviewer`, `market-researcher` in …
 - Rassam's call from the redesign (D-216): should the Research Analyst always run its full team? 8 of 12 saved …
+- Forward bot screen: the overdue message still says checks wait while the lid is shut …
 - Quant: the S&P 500 row (ES) shows no prices on 2026-12-22 while Nasdaq and Russell do; find out why
-- Rassam's calls left open by round 18 (D-215): trend on majors on paper beside the Flow Book, unpassed …
-- Forecast log gaps (round 18): 146 of 507 hourly forecasts and 4 of 9 IHSG 08:45 calls were missed, so …
-- Rassam's calls left open by round 17 (D-214): run the paper bots with the Mac's lid shut while it is fully …
-- IDX market dip, calm leader (B, round 17): independent review before any paper test. It passed 6 of 6 …
-- Rassam's calls left open by round 16 (D-207): NQ noise-band momentum on paper at 0.25% (fails 1 of 13 items); …
-- Roadmap is stale (found 2026-12-22): its last update is 2026-11-23, and Phase 6 "Paper forward-testing; daily …
 
 # Strategies by status
 
@@ -61,10 +68,15 @@ The live app on :8000 serves the new build. The Mac and Windows downloads do not
 - **rejected** (7)
 - **retired** (13)
 - **spec** (1)
-- **notes marked forward-testing or live** (2): Crypto Flow Book, Crypto Forced-Flow Book
+- **notes marked forward-testing or live** (3): Crypto Flow Book, Crypto Forced-Flow Book, Crypto Trend Majors
 
-# Every decision, newest first (215)
+# Every decision, newest first (220)
 
+- D-221 Strategy work runs on six ground rules instead of limits
+- D-220 The round 19 survivors trade on paper, each on its own account
+- D-219 Lemma becomes a red terminal; the thinking bots move to Opus; the Tester loads from memory
+- D-218 Every bot runs on Opus 5.6 or Sonnet 5.6; Haiku 5.5 only for the simplest jobs
+- D-217 Paper bots run with the lid shut while the Mac is awake; trend on major coins on paper; …
 - D-216 Lemma redrawn for a first-time user, and the bots think in a fixed order
 - D-215 Round 18: nothing new passes; backtest and grade bugs fixed; IDX grades rerun
 - D-214 Round 17 closes: three more labs, nothing else goes on paper
@@ -120,11 +132,11 @@ The live app on :8000 serves the new build. The Mac and Windows downloads do not
 - D-164 Round 8: a buy-stop entry adopted on three IDX strategies (v10, Alt v4, Calm v5); six …
 - D-163 An IDX forward bot and an IDX paper wallet on the chart, intraday and swing
 - D-162 v8 keeps the forward test; the confirmed-trades rule fails its holdout look and is not …
-- D-161 Round 7, trade anatomy: one IDX version adopted at the edge (52-Week v9, 2 ATR stop); no …
-- D-160 Bug sweep: the ccxt lock pile-up, a 3.11 syntax error, a slow archive, a slow brief, …
-- D-159 Each IDX Brief pick gets a fundamental read: strong or not, next months, next years
-- D-158 `make api` runs as a launchd agent, so the API stays up with VS Code closed
-- D-157 The bot's level-limit plans lose on 2020-2026; keep or stop is Rassam's call
+- D-161 Round 7, trade anatomy: one IDX version adopted at the edge …
+- D-160 Bug sweep: the ccxt lock pile-up, a 3.11 syntax error, a …
+- D-159 Each IDX Brief pick gets a fundamental read: strong or not, …
+- D-158 `make api` runs as a launchd agent, so the API stays up …
+- D-157 The bot's level-limit plans lose on 2020-2026; keep or stop …
 - D-156 Motion on every open, close, choice and fold; a UI-wide …
 - D-155 Pump and dump round 1, whales and news: no strategy reaches …
 - D-154 Market priority: 1 IDX / IHSG, 2 crypto in all its markets

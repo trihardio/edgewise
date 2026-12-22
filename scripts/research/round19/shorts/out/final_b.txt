@@ -1,0 +1,29 @@
+covered 204 with adapter date 178 {2023: 53, 2024: 52, 2025: 57, 2026: 16}
+known [(2022, (14, 0.1, 30, 'alt')), (2023, (14, 0.1, 30, 'alt')), (2024, (14, 0.2, 30, 'btc')), (2025, (14, 0.15, 30, 'alt')), (2026, (30, 0.2, 30, 'alt'))]
+ size x1                       cagr 6.7 sr 1.06 dd 7.7 2022:+0 2023:+2 2024:+7 2025:+3 2026:+13 gross 0.04 max 0.40 coins 42
+ size x2                       cagr 13.4 sr 1.06 dd 15.0 2022:+0 2023:+3 2024:+13 2025:+6 2026:+26 gross 0.07 max 0.79 coins 42
+ size x3                       cagr 20.7 sr 1.10 dd 21.9 2022:+0 2023:+5 2024:+20 2025:+8 2026:+42 gross 0.11 max 1.00 coins 42
+ size x5                       cagr 35.7 sr 1.20 dd 34.8 2022:+0 2023:+8 2024:+35 2025:+10 2026:+82 gross 0.17 max 1.00 coins 42
+ x2, 2x costs                  cagr 11.6 sr 0.93 dd 15.5 2022:+0 2023:+3 2024:+12 2025:+3 2026:+24 
+ x2, 5x costs                  cagr 6.4 sr 0.55 dd 21.9 2022:+0 2023:+1 2024:+10 2025:-4 2026:+18 
+ x2, no hedge                  cagr 12.3 sr 0.78 dd 15.0 2022:+0 2023:-4 2024:+10 2025:+7 2026:+33 
+ x2, one day late              cagr 12.7 sr 1.01 dd 15.8 2022:+0 2023:+3 2024:+12 2025:+6 2026:+24 
+ x2, 3 days late               cagr 12.5 sr 1.00 dd 17.4 2022:+0 2023:+4 2024:+14 2025:+3 2026:+23 
+ x2, qv>10m                    cagr 3.7 sr 0.45 dd 15.1 2022:+0 2023:+3 2024:+13 2025:-2 2026:-1 gross 0.04 max 0.40 coins 31
+ x2, without 2026              cagr 8.5 sr 0.85 dd 15.0 2022:+0 2023:+3 2024:+13 2025:+6 
+  coins won 33 lost 9 best {'binance:MEUSDT': 0.11, 'binance:SPKUSDT': 0.081, 'binance:MONUSDT': 0.059, 'binance:WETUSDT': 0.043} worst {'binance:BERAUSDT': -0.104, 'binance:JUPUSDT': -0.052, 'binance:STGUSDT': -0.042, 'binance:BIGTIMEUSDT': -0.024}
+  shifted schedules (40): SR mean 0.22, 95th pct 1.18, max 1.28; cagr mean 1.4 max 14.2
+all [(2022, (21, 0.1, 30, 'btc')), (2023, (14, 0.15, 30, 'btc')), (2024, (14, 0.15, 30, 'alt')), (2025, (14, 0.15, 30, 'alt')), (2026, (45, 0.2, 30, 'btc'))]
+ size x1                       cagr 13.5 sr 1.54 dd 9.4 2022:+1 2023:+4 2024:+15 2025:+8 2026:+35 gross 0.06 max 0.61 coins 62
+ size x2                       cagr 27.5 sr 1.54 dd 18.5 2022:+2 2023:+9 2024:+33 2025:+16 2026:+75 gross 0.13 max 1.00 coins 62
+ size x3                       cagr 39.1 sr 1.55 dd 25.6 2022:+2 2023:+13 2024:+52 2025:+23 2026:+101 gross 0.18 max 1.00 coins 62
+ size x5                       cagr 64.2 sr 1.68 dd 28.7 2022:+4 2023:+23 2024:+87 2025:+37 2026:+182 gross 0.27 max 1.00 coins 62
+ x2, 2x costs                  cagr 25.0 sr 1.43 dd 18.6 2022:+1 2023:+8 2024:+30 2025:+12 2026:+70 
+ x2, 5x costs                  cagr 18.0 sr 1.08 dd 19.1 2022:-1 2023:+7 2024:+23 2025:+3 2026:+56 
+ x2, no hedge                  cagr 35.4 sr 1.53 dd 15.8 2022:+10 2023:+6 2024:+35 2025:+21 2026:+104 
+ x2, one day late              cagr 26.7 sr 1.49 dd 18.0 2022:+0 2023:+9 2024:+30 2025:+16 2026:+75 
+ x2, 3 days late               cagr 26.8 sr 1.48 dd 15.9 2022:-1 2023:+7 2024:+25 2025:+15 2026:+90 
+ x2, qv>10m                    cagr 10.1 sr 1.10 dd 11.2 2022:-3 2023:+10 2024:+26 2025:+5 2026:+9 gross 0.06 max 0.64 coins 49
+ x2, without 2026              cagr 16.0 sr 1.65 dd 9.1 2022:+2 2023:+9 2024:+33 2025:+16 
+  coins won 49 lost 13 best {'binance:SIGNUSDT': 0.125, 'binance:APRUSDT': 0.12, 'binance:MEUSDT': 0.12, 'binance:GUNUSDT': 0.107} worst {'binance:OPNUSDT': -0.084, 'binance:BERAUSDT': -0.074, 'binance:JUPUSDT': -0.052, 'binance:STGUSDT': -0.03}
+  shifted schedules (40): SR mean -0.04, 95th pct 0.92, max 1.33; cagr mean -0.6 max 19.0

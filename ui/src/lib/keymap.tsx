@@ -49,8 +49,8 @@ export const KEYMAP: Shortcut[] = [
   { id: 'close', group: 'App', keys: ['⌘ W'], desc: 'Close window', note: 'From the app menu' },
   { id: 'quit', group: 'App', keys: ['⌘ Q'], desc: 'Quit', note: 'From the app menu' },
 
-  { id: 'search', group: 'Chart', keys: ['⌘ K'], desc: 'Search symbol', global: true,
-    match: (e) => mods(e, '⌘') && e.code === 'KeyK', run: () => setState({ searchOpen: true }) },
+  { id: 'search', group: 'Chart', keys: ['⌘ K'], desc: 'Command line; on the chart, search a symbol', global: true,
+    match: (e) => mods(e, '⌘') && e.code === 'KeyK', run: () => { const line = document.getElementById('cmd-line'); if (line) line.focus(); else setState({ searchOpen: true }) } },
   { id: 'type', group: 'Chart', keys: ['A–Z'], desc: 'Change symbol: start typing a ticker',
     match: (e) => mods(e) && /^[a-z]$/i.test(e.key) || mods(e, '⇧') && /^[A-Z]$/.test(e.key),
     run: (_, e) => { setUi({ searchSeed: e.key.toUpperCase() }); setState({ searchOpen: true }) } },

@@ -1,11 +1,11 @@
 // Today, the landing screen (D-216): a plain sentence about the market, a box to ask Theo, then the few things that
 // decide where to look next: what the scans found, the next session's odds, what is coming up, the news, which
 // markets are open and the practice account. Every figure is another screen's own data, and its panel opens that screen.
-// Before it, the hub was twelve tiles under a map with the screens drawn as stars (D-134), with an Aurora behind (D-201).
+// D-219: tiled panes with one-line rows, and the watchlist's own prices as the moving picture (components/Ridge.tsx).
 import { ArrowRight, ArrowUp, X } from 'lucide-react'
-import { useEffect, useMemo, useState, type FormEvent, type ReactNode } from 'react'
-import { api, useQuery, type Meta, type ScreenerGroup, type TodayRow } from '../api'
-import Aurora from '../components/Aurora'
+import { useEffect, useState, type FormEvent, type ReactNode } from 'react'
+import { api, fetchCached, useQuery, type Meta, type ScreenerGroup, type TodayRow } from '../api'
+import { Ridge } from '../components/Ridge'
 import { Notice, Panel, Skeleton, Term } from '../components/ui'
 import { fmtClock, fmtNum, fmtSigned, priceDecimals, tickerOf } from '../lib/format'
 import { sessions } from '../lib/sessions'
@@ -47,19 +47,17 @@ function Spark({ pts, up }: { pts: number[]; up: boolean }) {
 function Body({ q, what, rows = 4, children }: { q: { data?: unknown; error?: unknown; refresh: () => void }; what: string; rows?: number; children: () => ReactNode }) {
   if (q.data) return children()
   if (q.error) return <Notice title={`${what} did not load`} action={<button type="button" className="btn btn-quiet btn-sm" onClick={q.refresh}>Try again</button>} />
-  return <div className="hub-wait">{Array.from({ length: rows }, (_, i) => <Skeleton key={i} h={38} />)}</div>
+  return <div className="hub-wait">{Array.from({ length: rows }, (_, i) => <Skeleton key={i} h={22} />)}</div>
 }
 
-function Lead({ tz, line }: { tz: string; line: string }) {
+function Lead({ meta, line }: { meta: Meta; line: string }) {
   const [q, setQ] = useState('')
-  const hour = Number(new Intl.DateTimeFormat('en-GB', { hour: '2-digit', hour12: false, timeZone: tz }).format(new Date())) % 24
-  const css = useMemo(() => getComputedStyle(document.documentElement), [])
-  const stops = [1, 2, 3].map((n) => css.getPropertyValue(`--aurora-${n}`).trim())
+  const hour = Number(new Intl.DateTimeFormat('en-GB', { hour: '2-digit', hour12: false, timeZone: meta.display_timezone }).format(new Date())) % 24
   const ask = (text: string) => { if (text.trim()) { setState({ theoAsk: text.trim() }); setQ('') } }
   const submit = (e: FormEvent) => { e.preventDefault(); ask(q) }
   return (
     <header className="hub-lead">
-      <div className="hub-aurora" aria-hidden="true"><Aurora colorStops={stops} speed={0.5} amplitude={0.7} height={1.5} blend={0.9} opacity={0.8} mouseInteraction={false} /></div>
+      <div className="hub-copy">
       <div className="hub-say">
         <h1>{hour < 4 ? 'Good night' : hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening'}</h1>
         <p>{line}</p>
@@ -69,6 +67,8 @@ function Lead({ tz, line }: { tz: string; line: string }) {
         <button type="submit" aria-label="Ask" disabled={!q.trim()}><ArrowUp size={18} strokeWidth={2} aria-hidden="true" /></button>
       </form>
       <div className="hub-asks">{ASKS.map((a) => <button key={a} type="button" onClick={() => ask(a)}>{a}</button>)}</div>
+      </div>
+      <Ridge meta={meta} />
     </header>
   )
 }
@@ -108,6 +108,14 @@ export default function HubView({ meta }: { meta: Meta }) {
   const breaking = useQuery('hub:breaking', api.breaking, 120_000)
   const paper = useQuery('hub:paper', api.paperSummary, 60_000)
 
+  // the Tester is the heaviest screen to open: ask for its lists while nothing else is going on
+  useEffect(() => {
+    const id = window.setTimeout(() => {
+      void Promise.allSettled([fetchCached('strategies', api.strategies), fetchCached('strategy-grades', api.strategyGrades), fetchCached('batches', api.batchJobs), import('./TestsView')])
+    }, 2500)
+    return () => window.clearTimeout(id)
+  }, [])
+
   const next = call.data?.horizons.find((h) => h.key === 'next') ?? call.data?.horizons[0]
   const p = next?.morning.p_up
   const ahead = (events.data?.events ?? []).filter((e) => e.end > now || e.start + 300 > now)
@@ -133,15 +141,15 @@ export default function HubView({ meta }: { meta: Meta }) {
   return (
     <div className="hub page">
       <div className="page-body">
-        <Lead tz={tz} line={line} />
+        <Lead meta={meta} line={line} />
         <Start />
         <div className="hub-grid">
           <Panel className="hub-setups" title="Setups found today" note={open('screener', 'Screener')}
             plain={<>Stocks and coins that match a strategy's rules. The letter is the <Term k="grade">grade</Term>. <Term k="long">Long</Term> gains if the price rises, short if it falls. Watch only means that strategy failed its tests, so look but do not trade it.</>}>
-            <Body q={scans} what="Today's scans" rows={5}>{() => found.length ? (
+            <Body q={scans} what="Today's scans" rows={12}>{() => found.length ? (
               <>
                 <ul className="hub-list">
-                  {found.slice(0, 6).map((r) => (
+                  {found.slice(0, 12).map((r) => (
                     <li key={`${r.symbol}:${r.spec}:${r.side}:${r.tf}`}><button type="button" onClick={() => focus(r)}>
                       <i className="hub-grade" data-grade={r.grade}>{r.grade}</i>
                       <span><b>{tickerOf(r.symbol)}</b><small>{r.strategy}</small></span>

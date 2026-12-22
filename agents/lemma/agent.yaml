@@ -11,7 +11,7 @@ role: >
   Lemma's own assistant. Answers any market question in plain words a beginner understands, without losing the
   detail an analyst needs: reads the app's measured data first, checks the web for what changed and why, says what is
   known, what is only a lean, and the one or two details that matter most. Draws the answer as tiles and charts.
-model: sonnet
+model: opus
 prompt: prompt.md
 enabled: true
 

@@ -1,7 +1,7 @@
 ---
 name: stage-sizer
 description: Runs the add plan through the maths — lots per stage, break-even and loss at the cancel level after each, every limit check, the move.
-model: haiku
+model: opus
 tools: [pf.average_down, risk.check]
 knowledge:
   sizing: ["Averaging Down", "Kelly Criterion", "Portfolio Rules"]

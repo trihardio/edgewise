@@ -93,16 +93,28 @@ def test_one_rebalance_a_day_and_a_failed_read_changes_nothing(tmp_path, monkeyp
     monkeypatch.setattr(bot, "lid_closed", lambda: False)
     monkeypatch.setattr(fb, "target", lambda now: pd.Series({"XUSDT": 0.5}))
     monkeypatch.setattr(fb, "prices", lambda: {"XUSDT": 10.0})
-    monkeypatch.setattr(fb, "_funding", lambda s, start: [])
+    monkeypatch.setattr(fb, "paid", lambda held, since, now: {})
     fb.tick(T0)
     fb.tick(T0 + 3_600)
     assert len(bot._read(fb.FILE, {})["days"]) == 1
 
-    def broken(s, start):
+    def broken(held, since, now):
         raise OSError("down")
 
-    monkeypatch.setattr(fb, "_funding", broken)
+    monkeypatch.setattr(fb, "paid", broken)
     fb.tick(T0 + 86_400)
     L = bot._read(fb.FILE, {})
-    assert len(L["days"]) == 1 and "not read" in L["error"] and L["positions"]["XUSDT"]["qty"] == pytest.approx(5_000)
+    assert len(L["days"]) == 1 and "down" in L["error"] and L["positions"]["XUSDT"]["qty"] == pytest.approx(5_000)
     assert fb.status()["state"] == "running"
+
+
+def test_funding_is_read_in_pages_for_every_held_coin(monkeypatch):
+    rows = [{"symbol": f"C{i % 700}", "fundingTime": int(T0 * 1000) + (i // 700) * 28_800_000 + 1} for i in range(2100)]
+    monkeypatch.setattr(fb, "_get", lambda url, startTime, endTime, limit:
+                        [r for r in rows if startTime <= r["fundingTime"] <= endTime][:limit])
+    got = fb.paid(["C0", "C699", "GONE"], T0, T0 + 86_400)
+    assert [len(got[s]) for s in ("C0", "C699", "GONE")] == [3, 3, 0]
+    assert fb.paid([], T0, T0 + 86_400) == {}
+    monkeypatch.setattr(fb, "_get", lambda url, **k: [])
+    with pytest.raises(RuntimeError, match="no funding"):
+        fb.paid(["C0"], T0, T0 + 86_400)

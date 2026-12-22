@@ -45,3 +45,5 @@
 - review_f2: F2 HOLDS WITH CHANGES (rebuilt 39.9% a year sealed), not proven: 4.0% a year from May 2022 without 2025; profit data's
   extra over the year high is -0.8 to +32.7 points. It failed a sealed read, so D-188 keeps it off paper unless Rassam says yes.
 - Reruns done: 16 of 26 IDX grades fell, none rose. Notes and D-215 written. Left: checks, reload, tell the redesign tab.
+- CLOSED. Rassam's three decisions are done in D-217: bots run with the lid shut while the Mac is awake, `sleeves` trend on paper
+  (`FREEZE_trend.md`, `src/edgewise/forwardtest/trend_book.py`), 1R as a target.

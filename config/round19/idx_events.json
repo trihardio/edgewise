@@ -1,0 +1,5 @@
+{
+ "about": "IDX event book: the version each year trades, chosen every January by the lab's own procedure (scripts/research/round19/events/idx_chain.py, best Sharpe of earlier years, data to 2026-12-21). plan_above: how far the close must sit over its 100-day mean for an accounts plan. plan_gate: accounts plans only while the equal-weight index of liquid stocks is over its 100-day mean. yield: least dividend, as a share of the price, for a dividend anniversary. The holding times, the 25% trailing exit and 20 slots were the same in every pick.",
+ "2026": {"plan_above": 0.05, "plan_gate": false, "yield": 0.08},
+ "2027": {"plan_above": 0.05, "plan_gate": true, "yield": 0.10}
+}

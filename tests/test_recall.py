@@ -71,7 +71,7 @@ def test_decision_and_start_page(tmp_path):
     (root / "strategies/a.yaml").write_text("name: Proven\nstatus: forward-testing\n", encoding="utf-8")
     (root / "strategies/b.yaml").write_text("name: Failed\nstatus: rejected\n", encoding="utf-8")
     page = recall.start_page(root)
-    assert "2026-12-22 newest" in page and "2026-12-21 older" not in page
+    assert "half done" in page and "- 2026-12-21 older" in page and "\nold\n" not in page
     assert "- open card shown" in page and "closed card" not in page
     assert "**on paper now** (1): Proven" in page and "**rejected** (1)" in page and "): Flow" in page
     assert page.index("D-010") < page.index("D-001")

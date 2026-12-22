@@ -1,7 +1,7 @@
 ---
 name: confluence-scorer
 description: Scores the setup 0–10 against a weighted confluence checklist with evidence per item.
-model: haiku
+model: opus
 tools: [vault.read, research.stock, research.coin, research.concepts]
 knowledge:
   method: ["RSI", "MACD", "Stochastic Oscillator", "Stochastic RSI", "Mean Reversion Extremes", "Candlestick Patterns", "Fundamental Law of Active Management"]

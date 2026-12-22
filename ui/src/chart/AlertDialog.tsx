@@ -47,12 +47,6 @@ export function openAlertDialog(symbol: string, price?: number, lineId: string |
   }).catch(() => { /* the price field stays empty: the dialog asks for one */ })
 }
 
-/** An alert on a horizontal-line drawing: its level follows the line when the line is moved. */
-export const openLineAlert = (symbol: string, lineId: string) => {
-  const line = hlinesOf(symbol).find((d) => d.id === lineId)
-  openAlertDialog(symbol, line?.p, lineId)
-}
-
 export function editAlert(id: string) {
   const a = alerts.get().list.find((x) => x.id === id)
   if (!a) return

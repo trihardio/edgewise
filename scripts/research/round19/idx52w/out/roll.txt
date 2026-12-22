@@ -1,0 +1,23 @@
+ALL 4968, best 40 averaged           40.2% Sh 1.96 DD  -30.5 | +22 +121 +13 +9 -9 +69 +27 +4 +6 +18 +301 +3 +20 +29 +257 +13
+     without best year 30.7%, without best two 21.6%; 2011-20 23.8%, 2021-26 (dead names in) 73.1% Sh 2.63; five years: ever 50% under a peak 0.2%, ends below start 0.1%, ever under half the start 0.0%; daily t 7.8
+grid 4, one plateau rule a year      41.9% Sh 2.02 DD  -23.4 | +18 +84 +13 +8 -3 +82 +26 +6 +8 +11 +385 +15 +20 +35 +193 +31
+     without best year 30.7%, without best two 23.3%; 2011-20 22.5%, 2021-26 (dead names in) 81.9% Sh 2.91; five years: ever 50% under a peak 0.1%, ends below start 0.1%, ever under half the start 0.0%; daily t 8.1
+5 names + pyramid, plateau           56.7% Sh 1.79 DD  -36.7 | +17 +188 +1 +14 -19 +105 +2 +40 -2 +32 +532 +49 +37 +47 +338 +26
+     without best year 42.7%, without best two 31.6%; 2011-20 28.3%, 2021-26 (dead names in) 119.4% Sh 2.55; five years: ever 50% under a peak 4.9%, ends below start 0.3%, ever under half the start 0.5%; daily t 7.1
+     0.9|bull|N5|py|any|s5|t3 0.9|br4|N5|py|any|s5|t2.5 0.9|br4|N5|py|nc|s5|t2.5
+5 names + pyramid at 2x costs        34.0% Sh 1.23 DD  -50.9 | +6 +176 -6 +1 -28 +63 +6 +24 -12 +9 +113 +38 +23 +40 +342 +14
+     without best year 23.6%, without best two 16.7%; 2011-20 15.2%, 2021-26 (dead names in) 72.7% Sh 1.86; five years: ever 50% under a peak 12.6%, ends below start 2.8%, ever under half the start 2.4%; daily t 4.9
+all of grid 4 at 2x costs, best 40   29.7% Sh 1.50 DD  -37.3 | +11 +102 +2 +0 -16 +51 +16 +13 +1 +17 +185 -4 +17 +25 +247 +0
+     without best year 21.3%, without best two 14.1%; 2011-20 16.3%, 2021-26 (dead names in) 55.8% Sh 2.15; five years: ever 50% under a peak 1.8%, ends below start 1.2%, ever under half the start 0.2%; daily t 6.0
+v10/Alt/Calm variants only (480), best 40   19.6% Sh 1.03 DD  -41.9 | -1 +41 +0 -7 -8 +72 +51 +30 -5 +13 +60 +26 -17 +48 +118 -27
+     without best year 14.9%, without best two 11.6%; 2011-20 15.8%, 2021-26 (dead names in) 26.2% Sh 1.10; five years: ever 50% under a peak 6.1%, ends below start 5.7%, ever under half the start 1.3%; daily t 4.1
+v10 as it is                         14.8% Sh 1.05 DD  -27.2 | -7 +20 -2 -13 +1 +19 +26 +4 -5 +9 +166 +9 -2 +11 +105 -10
+     without best year 8.5%, without best two 3.7%; 2011-20 4.5%, 2021-26 (dead names in) 34.5% Sh 1.74; five years: ever 50% under a peak 0.1%, ends below start 3.4%, ever under half the start 0.0%; daily t 4.2
+best 40, cut to 25% volatility       37.7% Sh 1.94 DD  -29.7 | +22 +99 +13 +9 -9 +69 +27 +4 +6 +18 +236 +4 +20 +29 +241 +17
+     without best year 29.6%, without best two 21.0%; 2011-20 22.5%, 2021-26 (dead names in) 67.8% Sh 2.67; five years: ever 50% under a peak 0.1%, ends below start 0.1%, ever under half the start 0.0%; daily t 7.8
+best 40, cut to 35% volatility       40.0% Sh 1.96 DD  -30.5 | +22 +120 +13 +9 -9 +69 +27 +4 +6 +18 +289 +3 +20 +29 +256 +14
+     without best year 30.8%, without best two 21.6%; 2011-20 23.7%, 2021-26 (dead names in) 72.4% Sh 2.65; five years: ever 50% under a peak 0.2%, ends below start 0.1%, ever under half the start 0.0%; daily t 7.8
+median version of all tried, 2011 on: [ 26.41   1.31 -38.2 ]
+FIRST leaders grid only (768, written before any leaders result)   32.3% Sh 1.67 DD  -30.7 | +20 +89 +6 +13 -8 +75 +30 +23 +0 +14 +227 -6 +3 +26 +195 -9
+     without best year 24.5%, without best two 17.0%; 2011-20 23.2%, 2021-26 (dead names in) 49.2% Sh 2.02; five years: ever 50% under a peak 0.6%, ends below start 0.7%, ever under half the start 0.0%; daily t 6.6
+headline series, 14-21 December 2026 (unread by earlier rounds): -5.0 %

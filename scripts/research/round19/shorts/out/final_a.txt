@@ -1,0 +1,18 @@
+walk-forward                       cagr 33.9 sr 1.20 dd 29.2 2022:+18 2023:+18 2024:+58 2025:+68 2026:+13 n 1621 R 0.159 win 59
+no hedge                           cagr 41.1 sr 1.00 dd 44.6 2022:+96 2023:-13 2024:+31 2025:+102 2026:+20 n 1621 R 0.159 win 59
+BTC hedge                          cagr 48.8 sr 1.34 dd 27.3 2022:+38 2023:+15 2024:+101 2025:+101 2026:+10 n 1621 R 0.159 win 59
+alt hedge                          cagr 16.3 sr 0.69 dd 44.3 2022:+1 2023:+19 2024:+23 2025:+23 2026:+16 n 1621 R 0.159 win 59
+2x costs                           cagr 24.5 sr 0.93 dd 33.5 2022:+15 2023:+13 2024:+41 2025:+43 2026:+12 n 1631 R 0.131 win 59
+stops slip +1%                     cagr 26.8 sr 1.00 dd 30.6 2022:+17 2023:+11 2024:+36 2025:+69 2026:+8 n 1621 R 0.137 win 59
+stops slip +3%                     cagr 12.3 sr 0.55 dd 34.1 2022:+13 2023:-3 2024:+1 2025:+60 2026:-1 n 1621 R 0.092 win 59
+enter 1h late                      cagr 39.6 sr 1.35 dd 32.6 2022:+23 2023:+15 2024:+72 2025:+84 2026:+16 n 1630 R 0.167 win 59
+enter 6h late                      cagr 21.1 sr 0.83 dd 27.8 2022:+8 2023:-1 2024:+29 2025:+66 2026:+12 n 1660 R 0.114 win 57
+2x costs + 1% stops                cagr 16.1 sr 0.67 dd 38.2 2022:+13 2023:+6 2024:+20 2025:+34 2026:+8 n 1631 R 0.109 win 59
+half size                          cagr 20.1 sr 1.30 dd 17.2 2022:+9 2023:+10 2024:+24 2025:+55 2026:+7 n 1621 R 0.159 win 59
+double size                        cagr 64.8 sr 1.19 dd 55.7 2022:+36 2023:+31 2024:+133 2025:+127 2026:+23 n 1621 R 0.159 win 59
+order of same-day entries [np.float64(36.4), np.float64(35.7), np.float64(32.3), np.float64(34.8), np.float64(36.0)]
+without best year 2025             cagr 26.3 sr 1.20 dd 17.8 2022:+18 2023:+18 2024:+58 2026:+13 
+coins 754 R without best 10 coins 0.133
+day-clustered t 3.23 by venue {'binance': {'size': 892.0, 'mean': 0.119}, 'bybit': {'size': 358.0, 'mean': 0.375}, 'bybitE': {'size': 371.0, 'mean': 0.045}}
+BTC held at the same volatility    cagr 2.4 sr 0.22 dd 43.9 2022:-41 2023:+64 2024:+50 2025:-4 2026:-19 
+short alts, same vol               cagr 3.3 sr 0.25 dd 43.7 2022:+50 2023:-26 2024:-14 2025:+21 2026:+1 

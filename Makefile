@@ -141,7 +141,7 @@ breadth:         ## no AI: rebuild the IDX market-breadth table the DSL function
 pumps:           ## no AI: list likely IDX pump-and-dumps (input for the pump reviewer):  make pumps [days=120] [top=30]
 	$(EW) pumps $(if $(days),--days $(days)) $(if $(top),--top $(top))
 
-pump-review:     ## paid (Haiku): review the flagged stocks; clean stock batches then skip the ones it calls manipulated
+pump-review:     ## paid (Sonnet): review the flagged stocks; clean stock batches then skip the ones it calls manipulated
 	$(EW) agent pump-review "Review the pump candidates and write data/cache/pump_review.json"
 
 improve:         ## tune a strategy's params: (in-sample) + out-of-sample, walk-forward, Monte Carlo:  make improve s=strategies/x.yaml [symbol=…] [tf=…]

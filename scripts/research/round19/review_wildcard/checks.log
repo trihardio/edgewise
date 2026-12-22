@@ -1,0 +1,17 @@
+[slot after 0s]
+corr mine/lab 0.896
+SPY                                        {'cagr': 10.8, 'sharpe': 0.63, 'dd': 55.2} 2016 on 14.2 2023 on 19.3
+average fund                               {'cagr': 7.3, 'sharpe': 0.54, 'dd': 51.2} 2016 on 7.6 2023 on 9.2
+alpha %/yr, t, betas from 2006 mine (np.float64(14.9), np.float64(5.6), [0.06, -0.09, 1.36]) lab (np.float64(15.3), np.float64(6.5), [0.05, -0.04, 1.29])
+alpha %/yr, t, betas from 2016 mine (np.float64(10.8), np.float64(3.3), [0.07, -0.1, 0.08, 1.28]) lab (np.float64(9.1), np.float64(3.3), [-0.06, -0.1, 0.25, 1.37])
+alpha %/yr, t, betas from 2023 mine (np.float64(6.2), np.float64(1.5), [0.02, -0.14, -0.13, 1.4]) lab (np.float64(-0.3), np.float64(-0.1), [-0.01, -0.13, -0.19, 1.48])
+without 2009 {'cagr': np.float64(23.1), 'sharpe': np.float64(1.01), 'dd': np.float64(51.4)} lab {'cagr': np.float64(23.5), 'sharpe': np.float64(1.09), 'dd': np.float64(53.2)}
+mix K10 lam2                               {'cagr': 21.5, 'sharpe': 0.97, 'dd': 62.7} 2016 on 20.3 2023 on 18.6
+swaps a year 187 funds used 226 top 10 share of entries 0.18
+top 10 funds' share of summed return 0.24
+without those 10 funds                     {'cagr': 25.8, 'sharpe': 1.21, 'dd': 48.3} 2016 on 26.4 2023 on 23.3
+daily moves capped at 5%                   {'cagr': 22.5, 'sharpe': 1.32, 'dd': 43.4} 2016 on 22.5 2023 on 20.6
+half 0 of funds                            {'cagr': 23.1, 'sharpe': 1.08, 'dd': 55.9} 2016 on 24.4 2023 on 22.3
+half 1 of funds                            {'cagr': 20.0, 'sharpe': 1.06, 'dd': 44.0} 2016 on 19.4 2023 on 17.2
+dollar volume of entries, $m: 10th, 50th pct [0.65, 1.52]
+entries on zero-volume days 0.0

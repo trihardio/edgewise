@@ -5862,6 +5862,8 @@ the Claude MD and the README MD and Obsidian MD and everything other MDs that is
 - **Limit:** a chat now finds things by searching, so a badly worded search can miss. The rule is to try other words before saying
   something was never done.
 - **Also:** `MEMORY.md` went from 19,300 to 15,000 characters; the long lines moved in full into their own memory files.
+- **Added the same evening:** [[Start Here]] shows the newest handoff in full and lists the earlier ones, since four tabs saved
+  on one day and hid each other.
 - **Undo:** restore the "Read first" list in `CLAUDE.md`; delete `recall.py`, its test, the `recall` command and `make memory`.
 
 ## D-214 · Round 17 closes: three more labs, nothing else goes on paper (2026-12-22)
@@ -5905,3 +5907,69 @@ enough for the casual normal user to understand everything", "improve the thinki
 - **Not measured:** no bot was run after the change. The two paper pickers may now give other confidence, so other paper sizes.
 - **Also:** `GET /api/paper/summary` gives the bots' closed totals from disk at once; `/api/paper` first syncs prices, about 30 seconds.
 - **Undo:** revert the release commit of 2026-12-22 that names D-216.
+
+## D-217 · Paper bots run with the lid shut while the Mac is awake; trend on major coins on paper; 1R is the target (2026-12-22)
+**accepted** · 2026-12-22 · Rassam: "1, yes. 2, yes. 3, yes, it should be target, but it should be consistently hit."
+- **Lid (changes D-172):** `bot.lid_closed()` stops a check only when the lid is shut and the Mac is not fully awake. It reads the
+  graphics bit of `ioreg`'s "System Capabilities". Evidence: in this Mac's power log 275 of 275 dark wakes lack graphics (`CDNP`,
+  `CDNPB`), and every full wake that prints its capabilities has it (`CDNVA`). Not seen live yet: a check with the lid shut. A Mac
+  that sleeps still trades nothing; nothing here keeps it awake.
+- **Trend on major coins, unpassed:** [[Crypto Trend Majors]], `src/edgewise/forwardtest/trend_book.py`, own 100,000 USDT account
+  `trend_book.json`, the Flow Book's money code. Rule and stops frozen first in `scripts/research/round18/sleeves/FREEZE_trend.md`:
+  out at 15% below its peak, or at or below its start from paper day 180 on. Opened 16:32 local at 3.4% gross: BTC, ETH and SOL are
+  38-45% down over 60 and 120 days, so it is almost all cash. A test compares it with the research code on the same bars.
+- **1R target:** `config/risk.yaml`, `targets` (not a gate). "Consistently hit" is read as: an out-of-sample average of 1R or more
+  after costs, and 1R or more in every year with 10+ trades. [[Strategy Grades]] shows it for each strategy. Today none hits it:
+  v10 +0.51R (1 of 6 years), Listing Decay Short +0.23R (0 of 3). The two above 1R on average, Squeeze Breakout and Donchian v3, are
+  retired, reached it in 1 of 3 years, and failed on the full coin list (D-138).
+- **Bug found:** `tests/test_brief.py` booted the real app, so each full test run also ran the live bot loop on the real paper files.
+  My own run opened the trend account that way, at real prices (checked against Binance minute bars), so it stands. Whether
+  earlier runs placed bot trades was not checked. `tests/conftest.py` now turns every background job off, with a guard test.
+- **Correction to round 18's summary:** 6 of the 307 closed paper trades came from passed strategies (-1.75R together), not none.
+
+## D-218 · Every bot runs on Opus 5.6 or Sonnet 5.6; Haiku 5.5 only for the simplest jobs (2026-12-22)
+**accepted** · 2026-12-22 · Rassam: "Just use Opus and Sonnet 5.6. For super easy, just use Haiku."
+- **Versions are pinned** in `config/settings.yaml`, `agents.models`. Agent files keep the family name. Reason: the CLI's own
+  `opus` and `sonnet` aliases still ran 5.5 on Claude Code 2.1.353. The next upgrade is an edit there, then `make map` and `make sync-claude`.
+- **Haiku to Sonnet:** 21 subagents and the leads of the News Desk and the Pump Reviewer, both forward-testing pickers included.
+- **Still Haiku** (fetching, tagging, running a coded command): position-reader, stage-sizer, data-prep, calendar, collector,
+  position-tracker, notice-checker, hunter, position-sizer, and the short news summary.
+- **For the forward tests:** the pickers changed model on this date, so compare their record before and after it separately.
+
+## D-219 · Lemma becomes a red terminal; the thinking bots move to Opus; the Tester loads from memory (2026-12-22)
+**accepted** · 2026-12-22 · Rassam: the D-216 look "doesn't feel like a trading terminal"; wants Bloomberg and hedge-fund terminals,
+his red theme, a hero that moves, no blue-purple, and Opus 5.6 as "the brain, everything that connects everything together".
+- **Look:** his earlier red `#ff5c6c` on oxblood black, panes tiled edge to edge, square corners. Rules in `ui/DESIGN.md`. Kept from
+  D-216: the logo, the startup film, the sliding selection, Explain mode, the AI Desk.
+- **New:** a command line (`BT`, `BBRI`, `BBRI PLAN`, or a question for Theo), a function strip with all 13 screens in place of the four
+  hover menus, and a hero drawn from the watchlist's real prices (replaces the Aurora).
+- **Sonnet to Opus:** the leads of average-down, backtest, insider, Theo (`lemma`), portfolio, pump-review and trade-planner; optimizer,
+  validator, strategy-coder, risk-monitor, performance-analyst, re-underwriter, level-planner, devils-advocate,
+  confluence-scorer, red-team. **Haiku to Opus:** stage-sizer and position-sizer (sizing maths).
+- **Still Sonnet:** the leads of research, screener and world, which already hand the judgement to an Opus subagent; the news desk;
+  both forward pickers, which run up to 48 and 8 times a day. Opus uses more of the Claude plan per question.
+- **Loading:** `/api/strategies` was measured once at 19 s on the busy Mac and at 2.4 to 3.6 s after. The strategy list, the
+  grades and the batch history are now kept in memory until a file they come from changes (`core/memo.py`): about 4 ms.
+
+## D-220 · The round 19 survivors trade on paper, each on its own account (2026-12-23)
+**accepted** · 2026-12-22 · Rassam: "wire the survivors to paper when the swarm finishes"
+- **What:** 25 books in `src/edgewise/forwardtest/`, listed in `round19.py`, on a thread of their own. IDX books run under IDX Play, US and crypto
+  books under crypto Play. A survivor is a claim the reviewer called HOLDS, or WEAKER with numbers still positive after costs.
+- **How:** the reviewed code ported unchanged, a parity test against the lab, and a stop limit written down before the first trade
+  (1.25 x the reviewer's worst fall as the guide, at least 15%). Past it a book stops for good. No bot picks or resizes these trades.
+- **Not on paper:** Trend-carry futures and Macro mix (no free live futures curve); Polymarket Buy-NO (broke in review).
+- **Split purchases in the IDX event book** read the filings on idx.id, because idx.co.id refuses scripts. Rassam allowed it on 2026-12-23.
+- **Shared parts:** `stock_book.py` (daily stock account), `idx_panel.py` (IDX prices), `flow_book.paid` (all coins' funding in one paged read).
+- **Judge them** against the reviewer's numbers in [[2026-12-22 Strategies round 19]], not the labs' claims.
+
+## D-221 · Strategy work runs on six ground rules instead of limits (2026-12-23)
+**accepted** · 2026-12-23 · Rassam: "you are better off developing ... and improving the strategies a lot better without restrictions, but there has to be
+some ground rules ... not restoring everything, but not destroying everything as well". The choice of rules was left to Claude.
+- **Back in full:** what the bots know (commands, field meanings, data limits, answer formats), the global instructions, both READMEs and the other memory
+  notes. They had been cut for round 19.
+- **Gone from the Strategy Lab and the optimizer:** at most 3 versions, 4 parameters, 3 changes and 5 concepts; one change a version; "prefer simple". 17 memory
+  notes with such bars or "do not search again" stay out; their results are in the ledgers, the notes in `~/.claude/pre-strip-2026-12-22/original/memory/`.
+- **The six rules** (`agents/strategy-lab/prompt.md`): no future data and real fills; all costs; lists as they were; choose and judge on different data and
+  count the tries; paper only; write every idea down.
+- **Unchanged:** the backtest gates and `config/risk.yaml`. The Backtest Desk and the critic stay strict, because they check what the Lab invents.
+- **Old IDX bot positions:** Rassam had the 20 near misses closed. The sales fill at the open of 23 December.

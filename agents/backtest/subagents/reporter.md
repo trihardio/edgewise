@@ -1,7 +1,7 @@
 ---
 name: reporter
 description: Writes the backtest report note, updates the strategy spec status, exports Pine for TradingView checks.
-model: haiku
+model: sonnet
 tools: [bt.report, vault.read, vault.write, tv.pine_export]
 knowledge:
   evidence: ["Strategy Grades"]

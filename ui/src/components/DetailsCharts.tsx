@@ -24,7 +24,7 @@ const W = 280
 const H = 120
 const PAD = { l: 4, r: 4, t: 8, b: 16 }
 const MONTHS = [['Jan', 1], ['Mar', 60], ['May', 121], ['Jul', 182], ['Sep', 244], ['Nov', 305]] as const
-const LINE_COLOURS = ['var(--ind-3)', 'var(--ind-2)', 'var(--accent)'] // two years ago, last year, this year
+const LINE_COLOURS = ['var(--ind-3)', 'var(--ind-2)', 'var(--text-1)'] // two years ago, last year, this year
 const dayLabel = (day: number) => new Date(Date.UTC(2023, 0, day)).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' })
 
 export function SeasonalChart({ lines }: { lines: SeasonLine[] }) {

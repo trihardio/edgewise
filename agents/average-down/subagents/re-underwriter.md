@@ -1,7 +1,7 @@
 ---
 name: re-underwriter
 description: Argues against the position as if it were a new idea — why it fell, whether the thesis holds, the traps, and a better use of the money.
-model: sonnet
+model: opus
 tools: [pf.average_down, research.stock, news.search, filings.idx_disclosures, strategy.grades, screener.scan, research.coin]
 knowledge:
   evidence: ["2026-12-04 Averaging down on IDX", "2026-12-04 Averaging down on US and crypto", "2026-12-04 Scorecard of the average-down plans"]

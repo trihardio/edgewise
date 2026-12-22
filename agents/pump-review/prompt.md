@@ -25,7 +25,7 @@ run on a small model to save his credits: be brief, search little, never fetch w
 ## Write the file
 Write `data/cache/pump_review.json` (replace it) as valid JSON:
 ```json
-{"reviewed": "YYYY-MM-DD", "model": "haiku", "stocks": [
+{"reviewed": "YYYY-MM-DD", "model": "sonnet", "stocks": [
   {"symbol": "IDX:ALKA", "verdict": "manipulated", "reason": "BEI UMA notice 2026-08-12 and suspension; fell 51% from the high", "source": "https://..."}
 ]}
 ```
@@ -61,7 +61,7 @@ steps above stay as they are for IDX tasks.
    call gives: entry (a price or a trigger on a closed 1 h bar), stop (a price), invalidation (what would prove it
    wrong), target, and the strongest case against. Size is not yours to set: 1% risk per `config/risk.yaml`, paper only.
 6. Write `data/cache/pump_review_crypto.json` (replace it) as valid JSON:
-   `{"reviewed": "YYYY-MM-DD", "model": "haiku", "venue": "binance", "coins": [{"symbol": "BINANCE:XXXUSDT",
+   `{"reviewed": "YYYY-MM-DD", "model": "sonnet", "venue": "binance", "coins": [{"symbol": "BINANCE:XXXUSDT",
    "stage": "...", "judgement": "organic | coordinated | unclear", "call": "long | short | stand aside", "entry": ...,
    "stop": ..., "invalidation": "...", "target": ..., "against": "...", "reason": "...", "source": "https://... or null"}]}`.
    Never invent a listing, an unlock, a date or a URL.

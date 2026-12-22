@@ -1,0 +1,7 @@
+sf check: day taker x volume equals hourly sum 1.8195152385941107e-08
+gap to saved weights 2026-10-15 3.1365278568840083e-09
+held but no December bars ['binance:LYNUSDT']
+v2 final       Dec 1-21: -0.99%  worst day -1.73%  days up 8/21
+v2 book alone  Dec 1-21: -0.57%  worst day -1.82%  days up 8/21
+trend alone    Dec 1-21: -0.27%  worst day -0.13%  days up 9/21
+live book      Dec 1-21: -2.24%  worst day -1.97%  days up 9/21

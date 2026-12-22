@@ -66,6 +66,7 @@ import json
 import logging
 import math
 import os
+import re
 import subprocess
 import threading
 import time
@@ -728,14 +729,16 @@ def _place_flat(st: dict[str, Any], flat: list[dict[str, Any]], judged: list[str
 
 
 def lid_closed() -> bool:
-    """The Mac's lid is shut. macOS then dark-wakes for a few seconds every 15-18 minutes, and a check started in one froze
-    mid-scan (2026-12-06, Rassam: skip checks when the lid is closed). False when it cannot be read (not a Mac)."""
+    """The lid is shut and the Mac is not fully awake. macOS then dark-wakes for a few seconds every 15-18 minutes, and a
+    check started in one froze mid-scan (2026-12-06, D-172). A shut Mac that something keeps fully awake runs its checks
+    (Rassam, 2026-12-22, D-217): only a full wake has the graphics capability. False when it cannot be read (not a Mac)."""
     try:
         out = subprocess.run(["ioreg", "-r", "-k", "AppleClamshellState", "-d", "1"], capture_output=True, text=True,
                              timeout=5, check=False).stdout
     except (OSError, subprocess.SubprocessError):
         return False
-    return '"AppleClamshellState" = Yes' in out
+    caps = re.search(r'"System Capabilities" = (\d+)', out)
+    return '"AppleClamshellState" = Yes' in out and not (caps and int(caps[1]) & 2)  # 2 = graphics
 
 
 def tick(now: float | None = None, ask: Callable[..., dict[str, Any]] | None = None, market: str = "crypto") -> None:
@@ -756,7 +759,7 @@ def tick(now: float | None = None, ask: Callable[..., dict[str, Any]] | None = N
         if not cyc:
             due = now >= due_at(s, st, market) or (
                 market == "crypto" and notice_due(float(st.get("last") or 0), now))
-            if not due or lid_closed():  # a due check starts once the lid opens
+            if not due or lid_closed():  # a due check starts once the Mac is fully awake
                 return
             cyc = {"id": uuid.uuid4().hex[:10], "started": now, "finished": None, "kinds": s["kinds"], "found": 0,
                    "candidates": 0, "market": None, "note": None, "error": None, "picks": [], "cancelled": [],
@@ -781,6 +784,8 @@ def status(market: str = "crypto") -> dict[str, Any]:
         flow_book,
         lit_nq,
         options,
+        round19,
+        trend_book,
     )
 
     s, st, cfg = settings(market), _read("state.json", {}, market), config_for(market)
@@ -809,7 +814,9 @@ def status(market: str = "crypto") -> dict[str, Any]:
         "runs": st.get("runs") or [],
         "options": options.status() if market == "crypto" else None,  # V36 condor on paper, D-188
         "lit_nq": lit_nq.status() if market == "crypto" else None,  # LIT NQ on paper, D-198 (runs under crypto Play)
-        "flow_book": flow_book.status() if market == "crypto" else None}  # hedged long/short book, round 17
+        "flow_book": flow_book.status() if market == "crypto" else None,  # hedged long/short book, round 17
+        "trend_book": trend_book.status() if market == "crypto" else None,  # trend on major coins, unpassed, D-217
+        "books": round19.status(market)}  # the round 19 survivors, D-220; crypto also lists the US books
 
 
 def _loop() -> None:
@@ -817,6 +824,7 @@ def _loop() -> None:
         flow_book,
         lit_nq,
         options,
+        trend_book,
     )
 
     while True:
@@ -837,6 +845,10 @@ def _loop() -> None:
             flow_book.tick()  # crypto flow book on paper (round 17): the same guards, one rebalance a UTC day
         except Exception:
             log.exception("flow book paper job failed")
+        try:
+            trend_book.tick()  # trend on major coins on paper, unpassed (D-217): the same guards and money code
+        except Exception:
+            log.exception("trend book paper job failed")
         time.sleep(TICK)
 
 
@@ -846,3 +858,6 @@ def start() -> None:
         return
     _started = True
     threading.Thread(target=_loop, name="forward-bot", daemon=True).start()
+    from edgewise.forwardtest import round19  # here, not at the top: its books import this module
+
+    round19.start()

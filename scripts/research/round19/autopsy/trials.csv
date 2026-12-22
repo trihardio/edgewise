@@ -1,0 +1,1238 @@
+family,version,metric,value,note
+paper replay (1m bars),as planned (2R hold) | lim_intra,R a plan,0.126,n 203 t 1.17
+paper replay (1m bars),as planned (2R hold) | L_long,R a plan,-0.103,n 113 t -0.84
+paper replay (1m bars),as planned (2R hold) | L_short,R a plan,0.414,n 90 t 1.63
+paper replay (1m bars),as planned (2R hold) | lim_swing,R a plan,-0.049,n 17 t -0.29
+paper replay (1m bars),as planned (2R hold) | ict,R a plan,-0.392,n 46 t -1.41
+paper replay (1m bars),"reverse, mirrored 2R/1R | lim_intra",R a plan,-0.315,n 203 t -3.48
+paper replay (1m bars),"reverse, mirrored 2R/1R | L_long",R a plan,-0.131,n 113 t -1.02
+paper replay (1m bars),"reverse, mirrored 2R/1R | L_short",R a plan,-0.547,n 90 t -4.1
+paper replay (1m bars),"reverse, mirrored 2R/1R | lim_swing",R a plan,0.05,n 17 t 0.17
+paper replay (1m bars),"reverse, mirrored 2R/1R | ict",R a plan,0.065,n 46 t 0.32
+paper replay (1m bars),"reverse exact (swap stop,target) | lim_intra",R a plan,-0.34,n 203 t -2.98
+paper replay (1m bars),"reverse exact (swap stop,target) | L_long",R a plan,-0.118,n 113 t -0.92
+paper replay (1m bars),"reverse exact (swap stop,target) | L_short",R a plan,-0.618,n 90 t -2.36
+paper replay (1m bars),"reverse exact (swap stop,target) | lim_swing",R a plan,0.064,n 17 t 0.36
+paper replay (1m bars),"reverse exact (swap stop,target) | ict",R a plan,0.176,n 46 t 0.83
+paper replay (1m bars),market at once | lim_intra,R a plan,0.002,n 458 t 0.02
+paper replay (1m bars),market at once | L_long,R a plan,-0.372,n 216 t -3.47
+paper replay (1m bars),market at once | L_short,R a plan,0.337,n 242 t 1.63
+paper replay (1m bars),market at once | lim_swing,R a plan,0.281,n 44 t 1.06
+paper replay (1m bars),market at once | ict,R a plan,-0.392,n 46 t -1.41
+paper replay (1m bars),"market at once, reverse | lim_intra",R a plan,-0.217,n 458 t -2.18
+paper replay (1m bars),"market at once, reverse | L_long",R a plan,-0.017,n 216 t -0.12
+paper replay (1m bars),"market at once, reverse | L_short",R a plan,-0.395,n 242 t -2.32
+paper replay (1m bars),"market at once, reverse | lim_swing",R a plan,-0.075,n 44 t -0.44
+paper replay (1m bars),"market at once, reverse | ict",R a plan,0.065,n 46 t 0.32
+paper replay (1m bars),market reverse exact | lim_intra,R a plan,-0.267,n 458 t -2.34
+paper replay (1m bars),market reverse exact | L_long,R a plan,0.089,n 216 t 0.88
+paper replay (1m bars),market reverse exact | L_short,R a plan,-0.585,n 242 t -2.84
+paper replay (1m bars),market reverse exact | lim_swing,R a plan,-0.306,n 44 t -1.13
+paper replay (1m bars),market reverse exact | ict,R a plan,0.176,n 46 t 0.83
+paper replay (1m bars),maker fees 2bps | lim_intra,R a plan,0.149,n 203 t 1.37
+paper replay (1m bars),maker fees 2bps | L_long,R a plan,-0.08,n 113 t -0.65
+paper replay (1m bars),maker fees 2bps | L_short,R a plan,0.437,n 90 t 1.71
+paper replay (1m bars),maker fees 2bps | lim_swing,R a plan,-0.046,n 17 t -0.27
+paper replay (1m bars),maker fees 2bps | ict,R a plan,-0.39,n 46 t -1.39
+paper replay (1m bars),"maker, needs trade-through 5bps | lim_intra",R a plan,0.131,n 201 t 1.17
+paper replay (1m bars),"maker, needs trade-through 5bps | L_long",R a plan,-0.08,n 113 t -0.65
+paper replay (1m bars),"maker, needs trade-through 5bps | L_short",R a plan,0.402,n 88 t 1.52
+paper replay (1m bars),"maker, needs trade-through 5bps | lim_swing",R a plan,-0.046,n 17 t -0.27
+paper replay (1m bars),"maker, needs trade-through 5bps | ict",R a plan,-0.39,n 46 t -1.39
+paper replay (1m bars),all long (at limit fill) | lim_intra,R a plan,-0.277,n 203 t -2.8
+paper replay (1m bars),all long (at limit fill) | L_long,R a plan,-0.103,n 113 t -0.84
+paper replay (1m bars),all long (at limit fill) | L_short,R a plan,-0.496,n 90 t -3.77
+paper replay (1m bars),all long (at limit fill) | lim_swing,R a plan,0.004,n 17 t 0.01
+paper replay (1m bars),all long (at limit fill) | ict,R a plan,0.198,n 46 t 0.73
+paper replay (1m bars),all short (at limit fill) | lim_intra,R a plan,0.141,n 203 t 0.9
+paper replay (1m bars),all short (at limit fill) | L_long,R a plan,-0.076,n 113 t -0.6
+paper replay (1m bars),all short (at limit fill) | L_short,R a plan,0.414,n 90 t 1.63
+paper replay (1m bars),all short (at limit fill) | lim_swing,R a plan,0.005,n 17 t 0.02
+paper replay (1m bars),all short (at limit fill) | ict,R a plan,-0.525,n 46 t -2.92
+paper replay (1m bars),market all short | lim_intra,R a plan,0.17,n 458 t 1.17
+paper replay (1m bars),market all short | L_long,R a plan,-0.017,n 216 t -0.12
+paper replay (1m bars),market all short | L_short,R a plan,0.337,n 242 t 1.63
+paper replay (1m bars),market all short | lim_swing,R a plan,0.315,n 44 t 1.03
+paper replay (1m bars),market all short | ict,R a plan,-0.525,n 46 t -2.92
+paper replay (1m bars),market all long | lim_intra,R a plan,-0.384,n 458 t -3.16
+paper replay (1m bars),market all long | L_long,R a plan,-0.372,n 216 t -3.47
+paper replay (1m bars),market all long | L_short,R a plan,-0.395,n 242 t -2.32
+paper replay (1m bars),market all long | lim_swing,R a plan,-0.109,n 44 t -0.59
+paper replay (1m bars),market all long | ict,R a plan,0.198,n 46 t 0.73
+paper replay (1m bars),tp1 | lim_intra,R a plan,0.084,n 203 t 1.18
+paper replay (1m bars),tp1 | L_long,R a plan,-0.024,n 113 t -0.23
+paper replay (1m bars),tp1 | L_short,R a plan,0.219,n 90 t 1.57
+paper replay (1m bars),tp1 | lim_swing,R a plan,0.063,n 17 t 0.28
+paper replay (1m bars),tp1 | ict,R a plan,-0.327,n 46 t -1.74
+paper replay (1m bars),tp3 | lim_intra,R a plan,0.237,n 203 t 1.49
+paper replay (1m bars),tp3 | L_long,R a plan,-0.229,n 113 t -1.27
+paper replay (1m bars),tp3 | L_short,R a plan,0.822,n 90 t 2.52
+paper replay (1m bars),tp3 | lim_swing,R a plan,-0.1,n 17 t -0.56
+paper replay (1m bars),tp3 | ict,R a plan,-0.42,n 46 t -1.36
+paper replay (1m bars),tp5 | lim_intra,R a plan,0.454,n 203 t 1.82
+paper replay (1m bars),tp5 | L_long,R a plan,-0.305,n 113 t -1.54
+paper replay (1m bars),tp5 | L_short,R a plan,1.407,n 90 t 2.69
+paper replay (1m bars),tp5 | lim_swing,R a plan,-0.109,n 17 t -0.63
+paper replay (1m bars),tp5 | ict,R a plan,-0.555,n 46 t -3.18
+paper replay (1m bars),no tp 72h | lim_intra,R a plan,1.029,n 203 t 1.65
+paper replay (1m bars),no tp 72h | L_long,R a plan,-0.597,n 113 t -3.05
+paper replay (1m bars),no tp 72h | L_short,R a plan,3.069,n 90 t 2.39
+paper replay (1m bars),no tp 72h | lim_swing,R a plan,-0.109,n 17 t -0.63
+paper replay (1m bars),no tp 72h | ict,R a plan,-0.811,n 46 t -4.14
+paper replay (1m bars),sl0.5 | lim_intra,R a plan,0.13,n 203 t 1.94
+paper replay (1m bars),sl0.5 | L_long,R a plan,-0.044,n 113 t -0.59
+paper replay (1m bars),sl0.5 | L_short,R a plan,0.348,n 90 t 2.45
+paper replay (1m bars),sl0.5 | lim_swing,R a plan,0.102,n 17 t 0.52
+paper replay (1m bars),sl0.5 | ict,R a plan,-0.29,n 46 t -1.22
+paper replay (1m bars),sl2 tp2 | lim_intra,R a plan,0.088,n 203 t 0.87
+paper replay (1m bars),sl2 tp2 | L_long,R a plan,-0.395,n 113 t -2.1
+paper replay (1m bars),sl2 tp2 | L_short,R a plan,0.694,n 90 t 2.94
+paper replay (1m bars),sl2 tp2 | lim_swing,R a plan,-0.314,n 17 t -1.51
+paper replay (1m bars),sl2 tp2 | ict,R a plan,-0.458,n 46 t -1.04
+paper replay (1m bars),sl3 tp3 | lim_intra,R a plan,-0.155,n 203 t -0.73
+paper replay (1m bars),sl3 tp3 | L_long,R a plan,-1.217,n 113 t -3.32
+paper replay (1m bars),sl3 tp3 | L_short,R a plan,1.179,n 90 t 2.61
+paper replay (1m bars),sl3 tp3 | lim_swing,R a plan,-0.345,n 17 t -2.02
+paper replay (1m bars),sl3 tp3 | ict,R a plan,-0.447,n 46 t -1.09
+paper replay (1m bars),time 1h | lim_intra,R a plan,0.0,n 203 t 0.01
+paper replay (1m bars),time 1h | L_long,R a plan,-0.06,n 113 t -0.82
+paper replay (1m bars),time 1h | L_short,R a plan,0.077,n 90 t 0.82
+paper replay (1m bars),time 1h | lim_swing,R a plan,0.042,n 17 t 0.94
+paper replay (1m bars),time 1h | ict,R a plan,-0.118,n 46 t -0.72
+paper replay (1m bars),time 4h | lim_intra,R a plan,-0.093,n 203 t -0.65
+paper replay (1m bars),time 4h | L_long,R a plan,-0.357,n 113 t -1.46
+paper replay (1m bars),time 4h | L_short,R a plan,0.239,n 90 t 1.29
+paper replay (1m bars),time 4h | lim_swing,R a plan,0.031,n 17 t 0.37
+paper replay (1m bars),time 4h | ict,R a plan,-0.285,n 46 t -1.98
+paper replay (1m bars),time 24h | lim_intra,R a plan,0.207,n 203 t 0.88
+paper replay (1m bars),time 24h | L_long,R a plan,-1.216,n 113 t -2.32
+paper replay (1m bars),time 24h | L_short,R a plan,1.992,n 90 t 3.26
+paper replay (1m bars),time 24h | lim_swing,R a plan,0.047,n 17 t 0.41
+paper replay (1m bars),time 24h | ict,R a plan,0.162,n 46 t 0.34
+paper replay (1m bars),time 72h | lim_intra,R a plan,-1.627,n 203 t -1.78
+paper replay (1m bars),time 72h | L_long,R a plan,-6.899,n 113 t -4.63
+paper replay (1m bars),time 72h | L_short,R a plan,4.993,n 90 t 2.35
+paper replay (1m bars),time 72h | lim_swing,R a plan,0.1,n 17 t 0.54
+paper replay (1m bars),time 72h | ict,R a plan,-0.989,n 46 t -2.72
+paper replay (1m bars),mkt time 1h | lim_intra,R a plan,-0.108,n 458 t -2.44
+paper replay (1m bars),mkt time 1h | L_long,R a plan,-0.13,n 216 t -1.57
+paper replay (1m bars),mkt time 1h | L_short,R a plan,-0.089,n 242 t -0.9
+paper replay (1m bars),mkt time 1h | lim_swing,R a plan,-0.038,n 44 t -1.36
+paper replay (1m bars),mkt time 1h | ict,R a plan,-0.118,n 46 t -0.72
+paper replay (1m bars),mkt time 4h | lim_intra,R a plan,0.043,n 458 t 0.34
+paper replay (1m bars),mkt time 4h | L_long,R a plan,-0.346,n 216 t -2.31
+paper replay (1m bars),mkt time 4h | L_short,R a plan,0.39,n 242 t 1.4
+paper replay (1m bars),mkt time 4h | lim_swing,R a plan,-0.024,n 44 t -0.53
+paper replay (1m bars),mkt time 4h | ict,R a plan,-0.285,n 46 t -1.98
+paper replay (1m bars),mkt time 24h | lim_intra,R a plan,0.438,n 458 t 1.63
+paper replay (1m bars),mkt time 24h | L_long,R a plan,-1.283,n 216 t -2.51
+paper replay (1m bars),mkt time 24h | L_short,R a plan,1.975,n 242 t 3.55
+paper replay (1m bars),mkt time 24h | lim_swing,R a plan,0.131,n 44 t 0.81
+paper replay (1m bars),mkt time 24h | ict,R a plan,0.162,n 46 t 0.34
+paper replay (1m bars),mkt time 24h rev | lim_intra,R a plan,-0.751,n 458 t -2.83
+paper replay (1m bars),mkt time 24h rev | L_long,R a plan,0.946,n 216 t 1.85
+paper replay (1m bars),mkt time 24h rev | L_short,R a plan,-2.266,n 242 t -4.02
+paper replay (1m bars),mkt time 24h rev | lim_swing,R a plan,-0.177,n 44 t -1.1
+paper replay (1m bars),mkt time 24h rev | ict,R a plan,-0.458,n 46 t -1.03
+paper replay (1m bars),mkt time 72h | lim_intra,R a plan,-0.145,n 458 t -0.23
+paper replay (1m bars),mkt time 72h | L_long,R a plan,-5.51,n 216 t -4.0
+paper replay (1m bars),mkt time 72h | L_short,R a plan,4.643,n 242 t 3.15
+paper replay (1m bars),mkt time 72h | lim_swing,R a plan,0.395,n 44 t 1.6
+paper replay (1m bars),mkt time 72h | ict,R a plan,-0.989,n 46 t -2.72
+"dip book, side by alt momentum",k1 L_hold slots40 all top50,Sharpe,0.61,cagr 10.9 dd 27.6
+"dip book, side by alt momentum",k1 L_hold slots40 all top100,Sharpe,0.6,cagr 15.2 dd 39.1
+"dip book, side by alt momentum",k1 L_hold slots40 all top250,Sharpe,0.39,cagr 7.6 dd 50.4
+"dip book, side by alt momentum",k1 L_hold slots40 zone top50,Sharpe,0.53,cagr 8.9 dd 30.5
+"dip book, side by alt momentum",k1 L_hold slots40 zone top100,Sharpe,0.58,cagr 14.4 dd 41.8
+"dip book, side by alt momentum",k1 L_hold slots40 zone top250,Sharpe,0.37,cagr 7.0 dd 57.2
+"dip book, side by alt momentum",k1 L_hold slots100 all top50,Sharpe,0.6,cagr 4.7 dd 11.5
+"dip book, side by alt momentum",k1 L_hold slots100 all top100,Sharpe,0.71,cagr 9.8 dd 19.5
+"dip book, side by alt momentum",k1 L_hold slots100 all top250,Sharpe,0.63,cagr 12.8 dd 37.3
+"dip book, side by alt momentum",k1 L_hold slots100 zone top50,Sharpe,0.53,cagr 4.0 dd 12.8
+"dip book, side by alt momentum",k1 L_hold slots100 zone top100,Sharpe,0.66,cagr 8.8 dd 19.6
+"dip book, side by alt momentum",k1 L_hold slots100 zone top250,Sharpe,0.61,cagr 12.1 dd 34.8
+"dip book, side by alt momentum",k1 L_prot slots40 all top50,Sharpe,0.55,cagr 7.1 dd 18.4
+"dip book, side by alt momentum",k1 L_prot slots40 all top100,Sharpe,0.61,cagr 12.5 dd 26.4
+"dip book, side by alt momentum",k1 L_prot slots40 all top250,Sharpe,0.52,cagr 11.9 dd 36.4
+"dip book, side by alt momentum",k1 L_prot slots40 zone top50,Sharpe,0.5,cagr 6.2 dd 17.2
+"dip book, side by alt momentum",k1 L_prot slots40 zone top100,Sharpe,0.6,cagr 11.9 dd 25.9
+"dip book, side by alt momentum",k1 L_prot slots40 zone top250,Sharpe,0.54,cagr 12.8 dd 34.6
+"dip book, side by alt momentum",k1 L_prot slots100 all top50,Sharpe,0.55,cagr 3.0 dd 7.7
+"dip book, side by alt momentum",k1 L_prot slots100 all top100,Sharpe,0.63,cagr 5.8 dd 11.4
+"dip book, side by alt momentum",k1 L_prot slots100 all top250,Sharpe,0.72,cagr 10.9 dd 18.3
+"dip book, side by alt momentum",k1 L_prot slots100 zone top50,Sharpe,0.5,cagr 2.7 dd 7.2
+"dip book, side by alt momentum",k1 L_prot slots100 zone top100,Sharpe,0.61,cagr 5.5 dd 11.1
+"dip book, side by alt momentum",k1 L_prot slots100 zone top250,Sharpe,0.72,cagr 10.7 dd 17.3
+"dip book, side by alt momentum",k3 L_hold slots40 all top50,Sharpe,0.42,cagr 7.1 dd 35.5
+"dip book, side by alt momentum",k3 L_hold slots40 all top100,Sharpe,0.45,cagr 9.9 dd 59.3
+"dip book, side by alt momentum",k3 L_hold slots40 all top250,Sharpe,0.37,cagr 7.0 dd 66.2
+"dip book, side by alt momentum",k3 L_hold slots40 zone top50,Sharpe,0.33,cagr 5.0 dd 39.6
+"dip book, side by alt momentum",k3 L_hold slots40 zone top100,Sharpe,0.46,cagr 10.3 dd 58.3
+"dip book, side by alt momentum",k3 L_hold slots40 zone top250,Sharpe,0.41,cagr 8.6 dd 58.8
+"dip book, side by alt momentum",k3 L_hold slots100 all top50,Sharpe,0.43,cagr 3.6 dd 14.4
+"dip book, side by alt momentum",k3 L_hold slots100 all top100,Sharpe,0.62,cagr 9.2 dd 22.8
+"dip book, side by alt momentum",k3 L_hold slots100 all top250,Sharpe,0.57,cagr 12.5 dd 36.2
+"dip book, side by alt momentum",k3 L_hold slots100 zone top50,Sharpe,0.34,cagr 2.6 dd 16.5
+"dip book, side by alt momentum",k3 L_hold slots100 zone top100,Sharpe,0.54,cagr 7.6 dd 25.2
+"dip book, side by alt momentum",k3 L_hold slots100 zone top250,Sharpe,0.54,cagr 11.4 dd 35.9
+"dip book, side by alt momentum",k3 L_prot slots40 all top50,Sharpe,0.48,cagr 6.6 dd 19.5
+"dip book, side by alt momentum",k3 L_prot slots40 all top100,Sharpe,0.56,cagr 12.1 dd 27.9
+"dip book, side by alt momentum",k3 L_prot slots40 all top250,Sharpe,0.46,cagr 10.5 dd 44.4
+"dip book, side by alt momentum",k3 L_prot slots40 zone top50,Sharpe,0.39,cagr 5.1 dd 19.8
+"dip book, side by alt momentum",k3 L_prot slots40 zone top100,Sharpe,0.52,cagr 11.0 dd 30.3
+"dip book, side by alt momentum",k3 L_prot slots40 zone top250,Sharpe,0.43,cagr 9.1 dd 48.5
+"dip book, side by alt momentum",k3 L_prot slots100 all top50,Sharpe,0.48,cagr 2.9 dd 8.2
+"dip book, side by alt momentum",k3 L_prot slots100 all top100,Sharpe,0.58,cagr 6.0 dd 11.7
+"dip book, side by alt momentum",k3 L_prot slots100 all top250,Sharpe,0.65,cagr 11.3 dd 22.3
+"dip book, side by alt momentum",k3 L_prot slots100 zone top50,Sharpe,0.39,cagr 2.3 dd 8.2
+"dip book, side by alt momentum",k3 L_prot slots100 zone top100,Sharpe,0.53,cagr 5.3 dd 12.2
+"dip book, side by alt momentum",k3 L_prot slots100 zone top250,Sharpe,0.63,cagr 10.4 dd 21.2
+"dip book, side by alt momentum",k7 L_hold slots40 all top50,Sharpe,0.54,cagr 11.4 dd 41.3
+"dip book, side by alt momentum",k7 L_hold slots40 all top100,Sharpe,0.65,cagr 19.6 dd 61.9
+"dip book, side by alt momentum",k7 L_hold slots40 all top250,Sharpe,0.41,cagr 8.4 dd 72.6
+"dip book, side by alt momentum",k7 L_hold slots40 zone top50,Sharpe,0.46,cagr 9.1 dd 41.9
+"dip book, side by alt momentum",k7 L_hold slots40 zone top100,Sharpe,0.59,cagr 17.0 dd 66.4
+"dip book, side by alt momentum",k7 L_hold slots40 zone top250,Sharpe,0.43,cagr 9.5 dd 71.6
+"dip book, side by alt momentum",k7 L_hold slots100 all top50,Sharpe,0.56,cagr 5.6 dd 17.2
+"dip book, side by alt momentum",k7 L_hold slots100 all top100,Sharpe,0.69,cagr 12.0 dd 30.6
+"dip book, side by alt momentum",k7 L_hold slots100 all top250,Sharpe,0.57,cagr 13.4 dd 46.8
+"dip book, side by alt momentum",k7 L_hold slots100 zone top50,Sharpe,0.47,cagr 4.5 dd 18.7
+"dip book, side by alt momentum",k7 L_hold slots100 zone top100,Sharpe,0.65,cagr 10.8 dd 31.9
+"dip book, side by alt momentum",k7 L_hold slots100 zone top250,Sharpe,0.53,cagr 11.9 dd 48.3
+"dip book, side by alt momentum",k7 L_prot slots40 all top50,Sharpe,0.46,cagr 6.7 dd 26.1
+"dip book, side by alt momentum",k7 L_prot slots40 all top100,Sharpe,0.58,cagr 14.0 dd 42.6
+"dip book, side by alt momentum",k7 L_prot slots40 all top250,Sharpe,0.47,cagr 11.2 dd 58.6
+"dip book, side by alt momentum",k7 L_prot slots40 zone top50,Sharpe,0.37,cagr 5.0 dd 27.8
+"dip book, side by alt momentum",k7 L_prot slots40 zone top100,Sharpe,0.59,cagr 14.0 dd 42.9
+"dip book, side by alt momentum",k7 L_prot slots40 zone top250,Sharpe,0.49,cagr 12.1 dd 57.2
+"dip book, side by alt momentum",k7 L_prot slots100 all top50,Sharpe,0.46,cagr 3.0 dd 11.1
+"dip book, side by alt momentum",k7 L_prot slots100 all top100,Sharpe,0.58,cagr 6.7 dd 18.6
+"dip book, side by alt momentum",k7 L_prot slots100 all top250,Sharpe,0.61,cagr 11.1 dd 26.9
+"dip book, side by alt momentum",k7 L_prot slots100 zone top50,Sharpe,0.37,cagr 2.3 dd 11.9
+"dip book, side by alt momentum",k7 L_prot slots100 zone top100,Sharpe,0.57,cagr 6.3 dd 19.6
+"dip book, side by alt momentum",k7 L_prot slots100 zone top250,Sharpe,0.61,cagr 10.9 dd 28.0
+"dip book, side by alt momentum",k14 L_hold slots40 all top50,Sharpe,0.42,cagr 8.4 dd 47.1
+"dip book, side by alt momentum",k14 L_hold slots40 all top100,Sharpe,0.61,cagr 18.8 dd 62.7
+"dip book, side by alt momentum",k14 L_hold slots40 all top250,Sharpe,0.32,cagr 3.7 dd 77.6
+"dip book, side by alt momentum",k14 L_hold slots40 zone top50,Sharpe,0.34,cagr 5.7 dd 50.6
+"dip book, side by alt momentum",k14 L_hold slots40 zone top100,Sharpe,0.56,cagr 15.8 dd 67.2
+"dip book, side by alt momentum",k14 L_hold slots40 zone top250,Sharpe,0.39,cagr 7.0 dd 76.6
+"dip book, side by alt momentum",k14 L_hold slots100 all top50,Sharpe,0.41,cagr 4.4 dd 19.4
+"dip book, side by alt momentum",k14 L_hold slots100 all top100,Sharpe,0.48,cagr 8.6 dd 42.6
+"dip book, side by alt momentum",k14 L_hold slots100 all top250,Sharpe,0.45,cagr 10.1 dd 58.1
+"dip book, side by alt momentum",k14 L_hold slots100 zone top50,Sharpe,0.34,cagr 3.4 dd 21.8
+"dip book, side by alt momentum",k14 L_hold slots100 zone top100,Sharpe,0.44,cagr 7.4 dd 42.5
+"dip book, side by alt momentum",k14 L_hold slots100 zone top250,Sharpe,0.42,cagr 8.8 dd 57.7
+"dip book, side by alt momentum",k14 L_prot slots40 all top50,Sharpe,0.49,cagr 8.0 dd 27.4
+"dip book, side by alt momentum",k14 L_prot slots40 all top100,Sharpe,0.51,cagr 12.3 dd 46.8
+"dip book, side by alt momentum",k14 L_prot slots40 all top250,Sharpe,0.52,cagr 13.9 dd 54.8
+"dip book, side by alt momentum",k14 L_prot slots40 zone top50,Sharpe,0.43,cagr 6.7 dd 29.0
+"dip book, side by alt momentum",k14 L_prot slots40 zone top100,Sharpe,0.47,cagr 10.7 dd 49.2
+"dip book, side by alt momentum",k14 L_prot slots40 zone top250,Sharpe,0.48,cagr 11.9 dd 58.9
+"dip book, side by alt momentum",k14 L_prot slots100 all top50,Sharpe,0.49,cagr 3.6 dd 11.7
+"dip book, side by alt momentum",k14 L_prot slots100 all top100,Sharpe,0.47,cagr 5.9 dd 22.7
+"dip book, side by alt momentum",k14 L_prot slots100 all top250,Sharpe,0.46,cagr 8.4 dd 35.2
+"dip book, side by alt momentum",k14 L_prot slots100 zone top50,Sharpe,0.43,cagr 3.1 dd 12.5
+"dip book, side by alt momentum",k14 L_prot slots100 zone top100,Sharpe,0.46,cagr 5.5 dd 23.1
+"dip book, side by alt momentum",k14 L_prot slots100 zone top250,Sharpe,0.44,cagr 7.7 dd 34.6
+hourly forecast as a trade,btc h1 span1 hi0.005 lo-0.02 follow,Sharpe,-5.25,"[-171.0, -233.9, -212.4]"
+hourly forecast as a trade,btc h1 span1 hi0.005 lo-0.02 fade,Sharpe,-8.44,"[-495.6, -354.7, -295.5]"
+hourly forecast as a trade,btc h1 span1 hi0.005 lo-0.02 lately,Sharpe,-6.98,"[-252.8, -324.7, -300.2]"
+hourly forecast as a trade,btc h1 span1 hi0.005 lo0.0 follow,Sharpe,-8.25,"[-259.3, -353.0, -328.8]"
+hourly forecast as a trade,btc h1 span1 hi0.005 lo0.0 fade,Sharpe,-10.93,"[-608.8, -461.2, -374.5]"
+hourly forecast as a trade,btc h1 span1 hi0.005 lo0.0 lately,Sharpe,-9.35,"[-374.8, -376.4, -406.7]"
+hourly forecast as a trade,btc h1 span1 hi0.005 lo0.005 follow,Sharpe,-8.82,"[-273.3, -366.6, -338.6]"
+hourly forecast as a trade,btc h1 span1 hi0.005 lo0.005 fade,Sharpe,-11.73,"[-629.6, -481.5, -399.5]"
+hourly forecast as a trade,btc h1 span1 hi0.005 lo0.005 lately,Sharpe,-10.06,"[-384.9, -401.0, -422.4]"
+hourly forecast as a trade,btc h1 span1 hi0.01 lo-0.02 follow,Sharpe,-5.25,"[-171.0, -233.9, -212.4]"
+hourly forecast as a trade,btc h1 span1 hi0.01 lo-0.02 fade,Sharpe,-8.44,"[-495.6, -354.7, -295.5]"
+hourly forecast as a trade,btc h1 span1 hi0.01 lo-0.02 lately,Sharpe,-6.98,"[-252.8, -324.7, -300.2]"
+hourly forecast as a trade,btc h1 span1 hi0.01 lo0.0 follow,Sharpe,-7.9,"[-247.1, -327.7, -307.8]"
+hourly forecast as a trade,btc h1 span1 hi0.01 lo0.0 fade,Sharpe,-10.91,"[-591.7, -455.1, -363.9]"
+hourly forecast as a trade,btc h1 span1 hi0.01 lo0.0 lately,Sharpe,-9.21,"[-368.6, -369.8, -385.0]"
+hourly forecast as a trade,btc h1 span1 hi0.01 lo0.005 follow,Sharpe,-8.49,"[-263.1, -340.1, -317.9]"
+hourly forecast as a trade,btc h1 span1 hi0.01 lo0.005 fade,Sharpe,-11.67,"[-607.9, -475.3, -386.0]"
+hourly forecast as a trade,btc h1 span1 hi0.01 lo0.005 lately,Sharpe,-9.93,"[-378.6, -394.7, -400.3]"
+hourly forecast as a trade,btc h1 span1 hi0.02 lo-0.02 follow,Sharpe,-5.25,"[-171.2, -233.9, -212.4]"
+hourly forecast as a trade,btc h1 span1 hi0.02 lo-0.02 fade,Sharpe,-8.43,"[-495.1, -354.7, -295.5]"
+hourly forecast as a trade,btc h1 span1 hi0.02 lo-0.02 lately,Sharpe,-6.98,"[-252.8, -324.7, -300.2]"
+hourly forecast as a trade,btc h1 span1 hi0.02 lo0.0 follow,Sharpe,-7.14,"[-208.3, -301.3, -273.1]"
+hourly forecast as a trade,btc h1 span1 hi0.02 lo0.0 fade,Sharpe,-10.31,"[-563.0, -404.6, -335.6]"
+hourly forecast as a trade,btc h1 span1 hi0.02 lo0.0 lately,Sharpe,-8.63,"[-313.6, -353.5, -356.3]"
+hourly forecast as a trade,btc h1 span1 hi0.02 lo0.005 follow,Sharpe,-7.64,"[-221.0, -312.6, -282.5]"
+hourly forecast as a trade,btc h1 span1 hi0.02 lo0.005 fade,Sharpe,-10.98,"[-578.8, -420.7, -352.3]"
+hourly forecast as a trade,btc h1 span1 hi0.02 lo0.005 lately,Sharpe,-9.31,"[-321.4, -378.8, -365.6]"
+hourly forecast as a trade,btc h1 span1 hi0.03 lo-0.02 follow,Sharpe,-5.02,"[-157.1, -212.3, -200.8]"
+hourly forecast as a trade,btc h1 span1 hi0.03 lo-0.02 fade,Sharpe,-7.95,"[-449.3, -330.3, -249.7]"
+hourly forecast as a trade,btc h1 span1 hi0.03 lo-0.02 lately,Sharpe,-6.41,"[-212.4, -289.8, -268.2]"
+hourly forecast as a trade,btc h1 span1 hi0.03 lo0.0 follow,Sharpe,-6.71,"[-181.9, -269.2, -256.2]"
+hourly forecast as a trade,btc h1 span1 hi0.03 lo0.0 fade,Sharpe,-9.74,"[-517.1, -374.8, -278.3]"
+hourly forecast as a trade,btc h1 span1 hi0.03 lo0.0 lately,Sharpe,-8.05,"[-269.3, -320.3, -317.5]"
+hourly forecast as a trade,btc h1 span1 hi0.03 lo0.005 follow,Sharpe,-7.09,"[-189.3, -278.2, -260.4]"
+hourly forecast as a trade,btc h1 span1 hi0.03 lo0.005 fade,Sharpe,-10.44,"[-535.4, -389.9, -297.4]"
+hourly forecast as a trade,btc h1 span1 hi0.03 lo0.005 lately,Sharpe,-8.72,"[-278.1, -343.9, -326.3]"
+hourly forecast as a trade,btc h1 span1 hi0.05 lo-0.02 follow,Sharpe,-3.68,"[-98.5, -146.7, -147.6]"
+hourly forecast as a trade,btc h1 span1 hi0.05 lo-0.02 fade,Sharpe,-7.58,"[-398.1, -304.5, -203.7]"
+hourly forecast as a trade,btc h1 span1 hi0.05 lo-0.02 lately,Sharpe,-5.76,"[-182.1, -262.0, -197.7]"
+hourly forecast as a trade,btc h1 span1 hi0.05 lo0.0 follow,Sharpe,-4.98,"[-108.1, -190.8, -189.0]"
+hourly forecast as a trade,btc h1 span1 hi0.05 lo0.0 fade,Sharpe,-9.16,"[-456.4, -332.5, -219.1]"
+hourly forecast as a trade,btc h1 span1 hi0.05 lo0.0 lately,Sharpe,-7.02,"[-207.2, -278.5, -237.0]"
+hourly forecast as a trade,btc h1 span1 hi0.05 lo0.005 follow,Sharpe,-5.32,"[-118.4, -195.7, -191.2]"
+hourly forecast as a trade,btc h1 span1 hi0.05 lo0.005 fade,Sharpe,-9.74,"[-464.3, -341.6, -232.6]"
+hourly forecast as a trade,btc h1 span1 hi0.05 lo0.005 lately,Sharpe,-7.56,"[-215.9, -286.6, -248.0]"
+hourly forecast as a trade,btc h1 span6 hi0.005 lo-0.02 follow,Sharpe,-0.13,"[73.9, -27.5, -63.5]"
+hourly forecast as a trade,btc h1 span6 hi0.005 lo-0.02 fade,Sharpe,-3.42,"[-260.5, -147.8, -67.8]"
+hourly forecast as a trade,btc h1 span6 hi0.005 lo-0.02 lately,Sharpe,-3.02,"[-53.1, -198.8, -146.5]"
+hourly forecast as a trade,btc h1 span6 hi0.005 lo0.0 follow,Sharpe,-1.89,"[-6.5, -102.8, -121.3]"
+hourly forecast as a trade,btc h1 span6 hi0.005 lo0.0 fade,Sharpe,-5.38,"[-349.8, -232.6, -148.6]"
+hourly forecast as a trade,btc h1 span6 hi0.005 lo0.0 lately,Sharpe,-4.76,"[-157.0, -271.6, -188.8]"
+hourly forecast as a trade,btc h1 span6 hi0.005 lo0.005 follow,Sharpe,-2.63,"[-35.3, -133.8, -140.1]"
+hourly forecast as a trade,btc h1 span6 hi0.005 lo0.005 fade,Sharpe,-5.88,"[-365.2, -239.7, -172.4]"
+hourly forecast as a trade,btc h1 span6 hi0.005 lo0.005 lately,Sharpe,-4.99,"[-154.7, -255.3, -208.3]"
+hourly forecast as a trade,btc h1 span6 hi0.01 lo-0.02 follow,Sharpe,-0.13,"[73.9, -27.5, -63.5]"
+hourly forecast as a trade,btc h1 span6 hi0.01 lo-0.02 fade,Sharpe,-3.42,"[-260.5, -147.8, -67.8]"
+hourly forecast as a trade,btc h1 span6 hi0.01 lo-0.02 lately,Sharpe,-3.02,"[-53.0, -198.8, -146.5]"
+hourly forecast as a trade,btc h1 span6 hi0.01 lo0.0 follow,Sharpe,-1.41,"[6.7, -80.7, -93.8]"
+hourly forecast as a trade,btc h1 span6 hi0.01 lo0.0 fade,Sharpe,-5.18,"[-322.1, -216.4, -140.3]"
+hourly forecast as a trade,btc h1 span6 hi0.01 lo0.0 lately,Sharpe,-4.38,"[-134.8, -248.7, -166.4]"
+hourly forecast as a trade,btc h1 span6 hi0.01 lo0.005 follow,Sharpe,-2.15,"[-18.6, -112.0, -113.4]"
+hourly forecast as a trade,btc h1 span6 hi0.01 lo0.005 fade,Sharpe,-5.51,"[-331.3, -210.9, -148.9]"
+hourly forecast as a trade,btc h1 span6 hi0.01 lo0.005 lately,Sharpe,-4.57,"[-126.4, -236.1, -179.1]"
+hourly forecast as a trade,btc h1 span6 hi0.02 lo-0.02 follow,Sharpe,-0.13,"[73.7, -27.5, -63.5]"
+hourly forecast as a trade,btc h1 span6 hi0.02 lo-0.02 fade,Sharpe,-3.41,"[-260.0, -147.8, -67.8]"
+hourly forecast as a trade,btc h1 span6 hi0.02 lo-0.02 lately,Sharpe,-3.02,"[-53.0, -198.8, -146.5]"
+hourly forecast as a trade,btc h1 span6 hi0.02 lo0.0 follow,Sharpe,-0.91,"[20.8, -45.7, -77.2]"
+hourly forecast as a trade,btc h1 span6 hi0.02 lo0.0 fade,Sharpe,-4.7,"[-267.4, -193.7, -104.9]"
+hourly forecast as a trade,btc h1 span6 hi0.02 lo0.0 lately,Sharpe,-4.04,"[-91.9, -222.7, -152.9]"
+hourly forecast as a trade,btc h1 span6 hi0.02 lo0.005 follow,Sharpe,-1.4,"[3.3, -71.7, -81.7]"
+hourly forecast as a trade,btc h1 span6 hi0.02 lo0.005 fade,Sharpe,-4.98,"[-272.0, -183.4, -116.9]"
+hourly forecast as a trade,btc h1 span6 hi0.02 lo0.005 lately,Sharpe,-3.97,"[-74.2, -209.9, -153.6]"
+hourly forecast as a trade,btc h1 span6 hi0.03 lo-0.02 follow,Sharpe,-0.15,"[82.8, -42.4, -58.3]"
+hourly forecast as a trade,btc h1 span6 hi0.03 lo-0.02 fade,Sharpe,-3.0,"[-235.2, -100.9, -46.7]"
+hourly forecast as a trade,btc h1 span6 hi0.03 lo-0.02 lately,Sharpe,-2.91,"[-58.0, -174.1, -115.9]"
+hourly forecast as a trade,btc h1 span6 hi0.03 lo0.0 follow,Sharpe,-0.61,"[39.2, -42.3, -59.7]"
+hourly forecast as a trade,btc h1 span6 hi0.03 lo0.0 fade,Sharpe,-4.18,"[-230.0, -144.2, -77.1]"
+hourly forecast as a trade,btc h1 span6 hi0.03 lo0.0 lately,Sharpe,-3.69,"[-85.7, -184.7, -117.5]"
+hourly forecast as a trade,btc h1 span6 hi0.03 lo0.005 follow,Sharpe,-0.7,"[44.6, -60.9, -51.6]"
+hourly forecast as a trade,btc h1 span6 hi0.03 lo0.005 fade,Sharpe,-4.64,"[-248.6, -132.9, -95.8]"
+hourly forecast as a trade,btc h1 span6 hi0.03 lo0.005 lately,Sharpe,-3.63,"[-71.7, -175.8, -115.0]"
+hourly forecast as a trade,btc h1 span6 hi0.05 lo-0.02 follow,Sharpe,0.05,"[54.8, -13.3, -37.2]"
+hourly forecast as a trade,btc h1 span6 hi0.05 lo-0.02 fade,Sharpe,-2.4,"[-144.8, -71.3, -13.9]"
+hourly forecast as a trade,btc h1 span6 hi0.05 lo-0.02 lately,Sharpe,-1.93,"[-27.7, -101.5, -46.9]"
+hourly forecast as a trade,btc h1 span6 hi0.05 lo0.0 follow,Sharpe,-0.09,"[43.4, -17.9, -32.3]"
+hourly forecast as a trade,btc h1 span6 hi0.05 lo0.0 fade,Sharpe,-3.21,"[-148.0, -80.7, -28.3]"
+hourly forecast as a trade,btc h1 span6 hi0.05 lo0.0 lately,Sharpe,-2.12,"[-45.6, -79.9, -41.3]"
+hourly forecast as a trade,btc h1 span6 hi0.05 lo0.005 follow,Sharpe,-0.06,"[46.3, -29.1, -21.9]"
+hourly forecast as a trade,btc h1 span6 hi0.05 lo0.005 fade,Sharpe,-3.56,"[-154.3, -72.0, -42.4]"
+hourly forecast as a trade,btc h1 span6 hi0.05 lo0.005 lately,Sharpe,-2.15,"[-40.4, -82.0, -37.7]"
+hourly forecast as a trade,btc h1 span24 hi0.005 lo-0.02 follow,Sharpe,0.28,"[40.9, 6.6, -11.0]"
+hourly forecast as a trade,btc h1 span24 hi0.005 lo-0.02 fade,Sharpe,-1.0,"[-78.5, -42.7, -13.4]"
+hourly forecast as a trade,btc h1 span24 hi0.005 lo-0.02 lately,Sharpe,-0.72,"[28.6, -84.8, -39.2]"
+hourly forecast as a trade,btc h1 span24 hi0.005 lo0.0 follow,Sharpe,-0.23,"[60.4, -35.4, -54.0]"
+hourly forecast as a trade,btc h1 span24 hi0.005 lo0.0 fade,Sharpe,-2.49,"[-202.0, -87.0, -39.3]"
+hourly forecast as a trade,btc h1 span24 hi0.005 lo0.0 lately,Sharpe,-2.35,"[-66.4, -126.7, -109.4]"
+hourly forecast as a trade,btc h1 span24 hi0.005 lo0.005 follow,Sharpe,-0.97,"[15.2, -51.4, -76.2]"
+hourly forecast as a trade,btc h1 span24 hi0.005 lo0.005 fade,Sharpe,-3.04,"[-203.2, -121.9, -57.5]"
+hourly forecast as a trade,btc h1 span24 hi0.005 lo0.005 lately,Sharpe,-3.02,"[-81.5, -160.4, -128.8]"
+hourly forecast as a trade,btc h1 span24 hi0.01 lo-0.02 follow,Sharpe,0.28,"[40.9, 6.6, -11.0]"
+hourly forecast as a trade,btc h1 span24 hi0.01 lo-0.02 fade,Sharpe,-1.0,"[-78.5, -42.7, -13.4]"
+hourly forecast as a trade,btc h1 span24 hi0.01 lo-0.02 lately,Sharpe,-0.72,"[28.6, -84.8, -39.2]"
+hourly forecast as a trade,btc h1 span24 hi0.01 lo0.0 follow,Sharpe,-0.07,"[39.4, -15.8, -31.9]"
+hourly forecast as a trade,btc h1 span24 hi0.01 lo0.0 fade,Sharpe,-2.15,"[-143.2, -80.9, -38.9]"
+hourly forecast as a trade,btc h1 span24 hi0.01 lo0.0 lately,Sharpe,-1.83,"[-29.7, -98.9, -89.7]"
+hourly forecast as a trade,btc h1 span24 hi0.01 lo0.005 follow,Sharpe,-0.43,"[11.9, -19.0, -40.2]"
+hourly forecast as a trade,btc h1 span24 hi0.01 lo0.005 fade,Sharpe,-2.5,"[-134.4, -105.2, -50.5]"
+hourly forecast as a trade,btc h1 span24 hi0.01 lo0.005 lately,Sharpe,-2.47,"[-48.6, -138.5, -96.7]"
+hourly forecast as a trade,btc h1 span24 hi0.02 lo-0.02 follow,Sharpe,0.27,"[40.7, 6.6, -11.0]"
+hourly forecast as a trade,btc h1 span24 hi0.02 lo-0.02 fade,Sharpe,-0.99,"[-78.1, -42.7, -13.4]"
+hourly forecast as a trade,btc h1 span24 hi0.02 lo-0.02 lately,Sharpe,-0.72,"[28.6, -84.8, -39.2]"
+hourly forecast as a trade,btc h1 span24 hi0.02 lo0.0 follow,Sharpe,0.02,"[37.1, -19.4, -16.1]"
+hourly forecast as a trade,btc h1 span24 hi0.02 lo0.0 fade,Sharpe,-1.58,"[-100.4, -38.8, -27.0]"
+hourly forecast as a trade,btc h1 span24 hi0.02 lo0.0 lately,Sharpe,-1.26,"[8.0, -87.1, -50.8]"
+hourly forecast as a trade,btc h1 span24 hi0.02 lo0.005 follow,Sharpe,-0.24,"[27.3, -23.4, -26.2]"
+hourly forecast as a trade,btc h1 span24 hi0.02 lo0.005 fade,Sharpe,-1.71,"[-98.4, -45.2, -23.3]"
+hourly forecast as a trade,btc h1 span24 hi0.02 lo0.005 lately,Sharpe,-1.65,"[-15.1, -100.7, -44.8]"
+hourly forecast as a trade,btc h1 span24 hi0.03 lo-0.02 follow,Sharpe,0.71,"[61.4, -1.3, 20.2]"
+hourly forecast as a trade,btc h1 span24 hi0.03 lo-0.02 fade,Sharpe,-1.27,"[-86.2, -21.5, -36.9]"
+hourly forecast as a trade,btc h1 span24 hi0.03 lo-0.02 lately,Sharpe,-0.23,"[66.6, -71.0, -21.2]"
+hourly forecast as a trade,btc h1 span24 hi0.03 lo0.0 follow,Sharpe,0.48,"[45.6, -10.8, 6.5]"
+hourly forecast as a trade,btc h1 span24 hi0.03 lo0.0 fade,Sharpe,-1.49,"[-81.2, -20.2, -30.0]"
+hourly forecast as a trade,btc h1 span24 hi0.03 lo0.0 lately,Sharpe,-0.88,"[18.3, -70.0, -23.4]"
+hourly forecast as a trade,btc h1 span24 hi0.03 lo0.005 follow,Sharpe,0.34,"[46.2, -10.7, -8.6]"
+hourly forecast as a trade,btc h1 span24 hi0.03 lo0.005 fade,Sharpe,-1.54,"[-84.8, -23.2, -15.5]"
+hourly forecast as a trade,btc h1 span24 hi0.03 lo0.005 lately,Sharpe,-1.2,"[-1.3, -64.9, -27.7]"
+hourly forecast as a trade,btc h1 span24 hi0.05 lo-0.02 follow,Sharpe,0.72,"[37.0, 17.2, -5.2]"
+hourly forecast as a trade,btc h1 span24 hi0.05 lo-0.02 fade,Sharpe,-0.9,"[-41.4, -23.4, 2.7]"
+hourly forecast as a trade,btc h1 span24 hi0.05 lo-0.02 lately,Sharpe,-0.13,"[22.8, -24.8, -5.7]"
+hourly forecast as a trade,btc h1 span24 hi0.05 lo0.0 follow,Sharpe,0.79,"[17.9, 15.2, 5.4]"
+hourly forecast as a trade,btc h1 span24 hi0.05 lo0.0 fade,Sharpe,-1.09,"[-23.5, -22.2, -8.4]"
+hourly forecast as a trade,btc h1 span24 hi0.05 lo0.0 lately,Sharpe,-0.27,"[1.2, -18.9, 5.0]"
+hourly forecast as a trade,btc h1 span24 hi0.05 lo0.005 follow,Sharpe,0.66,"[18.9, 13.6, -3.1]"
+hourly forecast as a trade,btc h1 span24 hi0.05 lo0.005 fade,Sharpe,-1.0,"[-24.5, -20.6, -0.0]"
+hourly forecast as a trade,btc h1 span24 hi0.05 lo0.005 lately,Sharpe,-0.15,"[-1.5, -14.2, 9.1]"
+hourly forecast as a trade,btc h1 span72 hi0.005 lo-0.02 follow,Sharpe,0.59,"[77.7, 5.3, -5.6]"
+hourly forecast as a trade,btc h1 span72 hi0.005 lo-0.02 fade,Sharpe,-0.63,"[-80.0, -6.4, 2.8]"
+hourly forecast as a trade,btc h1 span72 hi0.005 lo-0.02 lately,Sharpe,0.61,"[66.0, 3.6, 9.6]"
+hourly forecast as a trade,btc h1 span72 hi0.005 lo0.0 follow,Sharpe,0.0,"[42.8, -6.7, -35.8]"
+hourly forecast as a trade,btc h1 span72 hi0.005 lo0.0 fade,Sharpe,-1.0,"[-91.1, -37.6, 3.7]"
+hourly forecast as a trade,btc h1 span72 hi0.005 lo0.0 lately,Sharpe,-1.0,"[6.1, -58.9, -72.0]"
+hourly forecast as a trade,btc h1 span72 hi0.005 lo0.005 follow,Sharpe,-0.73,"[11.7, -32.9, -57.9]"
+hourly forecast as a trade,btc h1 span72 hi0.005 lo0.005 fade,Sharpe,-1.51,"[-109.9, -54.8, -6.2]"
+hourly forecast as a trade,btc h1 span72 hi0.005 lo0.005 lately,Sharpe,-1.77,"[-34.1, -70.1, -95.5]"
+hourly forecast as a trade,btc h1 span72 hi0.01 lo-0.02 follow,Sharpe,0.59,"[77.7, 5.3, -5.6]"
+hourly forecast as a trade,btc h1 span72 hi0.01 lo-0.02 fade,Sharpe,-0.63,"[-80.0, -6.4, 2.8]"
+hourly forecast as a trade,btc h1 span72 hi0.01 lo-0.02 lately,Sharpe,0.61,"[66.0, 3.6, 9.6]"
+hourly forecast as a trade,btc h1 span72 hi0.01 lo0.0 follow,Sharpe,0.04,"[33.0, -25.6, -3.0]"
+hourly forecast as a trade,btc h1 span72 hi0.01 lo0.0 fade,Sharpe,-0.73,"[-61.6, -0.4, -18.7]"
+hourly forecast as a trade,btc h1 span72 hi0.01 lo0.0 lately,Sharpe,-0.68,"[28.5, -59.5, -43.4]"
+hourly forecast as a trade,btc h1 span72 hi0.01 lo0.005 follow,Sharpe,-0.45,"[6.5, -26.9, -23.7]"
+hourly forecast as a trade,btc h1 span72 hi0.01 lo0.005 fade,Sharpe,-0.61,"[-45.7, -9.0, -5.7]"
+hourly forecast as a trade,btc h1 span72 hi0.01 lo0.005 lately,Sharpe,-1.37,"[-3.5, -73.4, -58.9]"
+hourly forecast as a trade,btc h1 span72 hi0.02 lo-0.02 follow,Sharpe,0.58,"[77.5, 5.3, -5.6]"
+hourly forecast as a trade,btc h1 span72 hi0.02 lo-0.02 fade,Sharpe,-0.63,"[-79.6, -6.4, 2.8]"
+hourly forecast as a trade,btc h1 span72 hi0.02 lo-0.02 lately,Sharpe,0.66,"[71.8, 3.6, 9.6]"
+hourly forecast as a trade,btc h1 span72 hi0.02 lo0.0 follow,Sharpe,-0.18,"[16.6, -12.4, -19.7]"
+hourly forecast as a trade,btc h1 span72 hi0.02 lo0.0 fade,Sharpe,-0.19,"[-28.3, 1.0, 10.8]"
+hourly forecast as a trade,btc h1 span72 hi0.02 lo0.0 lately,Sharpe,-0.36,"[21.9, -42.6, -8.9]"
+hourly forecast as a trade,btc h1 span72 hi0.02 lo0.005 follow,Sharpe,-0.02,"[22.6, -7.7, -16.3]"
+hourly forecast as a trade,btc h1 span72 hi0.02 lo0.005 fade,Sharpe,-0.46,"[-36.6, -6.1, 5.6]"
+hourly forecast as a trade,btc h1 span72 hi0.02 lo0.005 lately,Sharpe,-0.48,"[1.8, -32.2, -6.5]"
+hourly forecast as a trade,btc h1 span72 hi0.03 lo-0.02 follow,Sharpe,0.51,"[48.5, 1.9, 6.1]"
+hourly forecast as a trade,btc h1 span72 hi0.03 lo-0.02 fade,Sharpe,-0.53,"[-49.5, -2.5, -7.1]"
+hourly forecast as a trade,btc h1 span72 hi0.03 lo-0.02 lately,Sharpe,0.56,"[28.3, 17.0, 4.5]"
+hourly forecast as a trade,btc h1 span72 hi0.03 lo0.0 follow,Sharpe,0.61,"[23.9, 15.8, -3.8]"
+hourly forecast as a trade,btc h1 span72 hi0.03 lo0.0 fade,Sharpe,-0.78,"[-27.8, -20.5, 1.9]"
+hourly forecast as a trade,btc h1 span72 hi0.03 lo0.0 lately,Sharpe,0.29,"[27.3, -19.4, 7.3]"
+hourly forecast as a trade,btc h1 span72 hi0.03 lo0.005 follow,Sharpe,0.34,"[10.4, 11.6, -3.1]"
+hourly forecast as a trade,btc h1 span72 hi0.03 lo0.005 fade,Sharpe,-0.54,"[-14.6, -16.4, 0.9]"
+hourly forecast as a trade,btc h1 span72 hi0.03 lo0.005 lately,Sharpe,0.17,"[16.8, -16.2, 7.8]"
+hourly forecast as a trade,btc h1 span72 hi0.05 lo-0.02 follow,Sharpe,-0.34,"[-6.3, 0.0, 0.0]"
+hourly forecast as a trade,btc h1 span72 hi0.05 lo-0.02 fade,Sharpe,0.32,"[6.0, 0.0, 0.0]"
+hourly forecast as a trade,btc h1 span72 hi0.05 lo-0.02 lately,Sharpe,0.0,"[0.0, 0.0, 0.0]"
+hourly forecast as a trade,btc h1 span72 hi0.05 lo0.0 follow,Sharpe,-0.56,"[-5.6, 0.0, 0.0]"
+hourly forecast as a trade,btc h1 span72 hi0.05 lo0.0 fade,Sharpe,0.54,"[5.3, 0.0, 0.0]"
+hourly forecast as a trade,btc h1 span72 hi0.05 lo0.0 lately,Sharpe,0.0,"[0.0, 0.0, 0.0]"
+hourly forecast as a trade,btc h1 span72 hi0.05 lo0.005 follow,Sharpe,-0.61,"[-6.0, 0.0, 0.0]"
+hourly forecast as a trade,btc h1 span72 hi0.05 lo0.005 fade,Sharpe,0.59,"[5.8, 0.0, 0.0]"
+hourly forecast as a trade,btc h1 span72 hi0.05 lo0.005 lately,Sharpe,0.0,"[0.0, 0.0, 0.0]"
+hourly forecast as a trade,btc mean span1 hi0.005 lo-0.02 follow,Sharpe,-3.73,"[-127.1, -176.1, -147.5]"
+hourly forecast as a trade,btc mean span1 hi0.005 lo-0.02 fade,Sharpe,-6.66,"[-378.7, -289.3, -240.3]"
+hourly forecast as a trade,btc mean span1 hi0.005 lo-0.02 lately,Sharpe,-5.18,"[-182.6, -274.8, -218.2]"
+hourly forecast as a trade,btc mean span1 hi0.005 lo0.0 follow,Sharpe,-6.49,"[-223.1, -261.5, -238.6]"
+hourly forecast as a trade,btc mean span1 hi0.005 lo0.0 fade,Sharpe,-9.63,"[-497.0, -414.2, -324.8]"
+hourly forecast as a trade,btc mean span1 hi0.005 lo0.0 lately,Sharpe,-7.94,"[-265.6, -354.9, -329.1]"
+hourly forecast as a trade,btc mean span1 hi0.005 lo0.005 follow,Sharpe,-7.16,"[-237.5, -287.3, -256.0]"
+hourly forecast as a trade,btc mean span1 hi0.005 lo0.005 fade,Sharpe,-10.2,"[-519.5, -424.5, -338.7]"
+hourly forecast as a trade,btc mean span1 hi0.005 lo0.005 lately,Sharpe,-8.32,"[-269.7, -372.0, -341.6]"
+hourly forecast as a trade,btc mean span1 hi0.01 lo-0.02 follow,Sharpe,-3.73,"[-127.1, -176.1, -147.5]"
+hourly forecast as a trade,btc mean span1 hi0.01 lo-0.02 fade,Sharpe,-6.66,"[-378.7, -289.3, -240.3]"
+hourly forecast as a trade,btc mean span1 hi0.01 lo-0.02 lately,Sharpe,-5.18,"[-182.6, -274.8, -218.2]"
+hourly forecast as a trade,btc mean span1 hi0.01 lo0.0 follow,Sharpe,-6.05,"[-209.3, -242.2, -223.4]"
+hourly forecast as a trade,btc mean span1 hi0.01 lo0.0 fade,Sharpe,-9.19,"[-470.3, -396.0, -314.2]"
+hourly forecast as a trade,btc mean span1 hi0.01 lo0.0 lately,Sharpe,-7.71,"[-264.7, -338.7, -314.8]"
+hourly forecast as a trade,btc mean span1 hi0.01 lo0.005 follow,Sharpe,-6.67,"[-223.8, -268.9, -235.9]"
+hourly forecast as a trade,btc mean span1 hi0.01 lo0.005 fade,Sharpe,-9.73,"[-490.4, -402.7, -330.8]"
+hourly forecast as a trade,btc mean span1 hi0.01 lo0.005 lately,Sharpe,-8.06,"[-269.1, -356.4, -323.4]"
+hourly forecast as a trade,btc mean span1 hi0.02 lo-0.02 follow,Sharpe,-3.73,"[-127.1, -176.1, -147.5]"
+hourly forecast as a trade,btc mean span1 hi0.02 lo-0.02 fade,Sharpe,-6.66,"[-378.7, -289.3, -240.3]"
+hourly forecast as a trade,btc mean span1 hi0.02 lo-0.02 lately,Sharpe,-5.18,"[-182.6, -274.8, -218.2]"
+hourly forecast as a trade,btc mean span1 hi0.02 lo0.0 follow,Sharpe,-5.24,"[-164.2, -211.7, -196.3]"
+hourly forecast as a trade,btc mean span1 hi0.02 lo0.0 fade,Sharpe,-8.67,"[-449.0, -354.6, -274.9]"
+hourly forecast as a trade,btc mean span1 hi0.02 lo0.0 lately,Sharpe,-6.9,"[-220.4, -312.7, -274.3]"
+hourly forecast as a trade,btc mean span1 hi0.02 lo0.005 follow,Sharpe,-5.77,"[-172.4, -234.6, -207.0]"
+hourly forecast as a trade,btc mean span1 hi0.02 lo0.005 fade,Sharpe,-9.22,"[-468.2, -360.0, -288.9]"
+hourly forecast as a trade,btc mean span1 hi0.02 lo0.005 lately,Sharpe,-7.22,"[-225.1, -327.6, -279.9]"
+hourly forecast as a trade,btc mean span1 hi0.03 lo-0.02 follow,Sharpe,-3.08,"[-84.2, -147.2, -127.0]"
+hourly forecast as a trade,btc mean span1 hi0.03 lo-0.02 fade,Sharpe,-6.55,"[-372.4, -270.4, -210.8]"
+hourly forecast as a trade,btc mean span1 hi0.03 lo-0.02 lately,Sharpe,-4.57,"[-149.8, -228.3, -188.4]"
+hourly forecast as a trade,btc mean span1 hi0.03 lo0.0 follow,Sharpe,-4.41,"[-121.1, -178.3, -165.6]"
+hourly forecast as a trade,btc mean span1 hi0.03 lo0.0 fade,Sharpe,-8.25,"[-422.3, -320.9, -235.5]"
+hourly forecast as a trade,btc mean span1 hi0.03 lo0.0 lately,Sharpe,-6.2,"[-190.4, -259.5, -237.8]"
+hourly forecast as a trade,btc mean span1 hi0.03 lo0.005 follow,Sharpe,-4.82,"[-127.7, -197.2, -167.5]"
+hourly forecast as a trade,btc mean span1 hi0.03 lo0.005 fade,Sharpe,-8.83,"[-438.2, -323.9, -254.3]"
+hourly forecast as a trade,btc mean span1 hi0.03 lo0.005 lately,Sharpe,-6.51,"[-199.5, -271.2, -238.4]"
+hourly forecast as a trade,btc mean span1 hi0.05 lo-0.02 follow,Sharpe,-2.33,"[-27.2, -127.2, -88.5]"
+hourly forecast as a trade,btc mean span1 hi0.05 lo-0.02 fade,Sharpe,-5.83,"[-327.1, -186.3, -149.9]"
+hourly forecast as a trade,btc mean span1 hi0.05 lo-0.02 lately,Sharpe,-3.91,"[-101.6, -193.1, -136.7]"
+hourly forecast as a trade,btc mean span1 hi0.05 lo0.0 follow,Sharpe,-3.13,"[-46.9, -132.9, -111.8]"
+hourly forecast as a trade,btc mean span1 hi0.05 lo0.0 fade,Sharpe,-7.39,"[-358.3, -233.6, -165.4]"
+hourly forecast as a trade,btc mean span1 hi0.05 lo0.0 lately,Sharpe,-5.07,"[-116.8, -211.5, -167.9]"
+hourly forecast as a trade,btc mean span1 hi0.05 lo0.005 follow,Sharpe,-3.36,"[-50.0, -142.8, -108.6]"
+hourly forecast as a trade,btc mean span1 hi0.05 lo0.005 fade,Sharpe,-7.98,"[-368.6, -237.8, -180.4]"
+hourly forecast as a trade,btc mean span1 hi0.05 lo0.005 lately,Sharpe,-5.35,"[-120.9, -218.6, -171.8]"
+hourly forecast as a trade,btc mean span6 hi0.005 lo-0.02 follow,Sharpe,0.01,"[72.2, -19.9, -50.8]"
+hourly forecast as a trade,btc mean span6 hi0.005 lo-0.02 fade,Sharpe,-2.7,"[-226.9, -113.9, -43.5]"
+hourly forecast as a trade,btc mean span6 hi0.005 lo-0.02 lately,Sharpe,-2.19,"[-33.9, -146.7, -120.5]"
+hourly forecast as a trade,btc mean span6 hi0.005 lo0.0 follow,Sharpe,-1.0,"[18.6, -65.4, -78.9]"
+hourly forecast as a trade,btc mean span6 hi0.005 lo0.0 fade,Sharpe,-4.81,"[-320.5, -206.5, -133.4]"
+hourly forecast as a trade,btc mean span6 hi0.005 lo0.0 lately,Sharpe,-3.81,"[-71.1, -251.3, -186.4]"
+hourly forecast as a trade,btc mean span6 hi0.005 lo0.005 follow,Sharpe,-1.6,"[-11.7, -90.2, -92.1]"
+hourly forecast as a trade,btc mean span6 hi0.005 lo0.005 fade,Sharpe,-5.23,"[-323.9, -220.1, -157.1]"
+hourly forecast as a trade,btc mean span6 hi0.005 lo0.005 lately,Sharpe,-4.25,"[-100.3, -254.1, -201.6]"
+hourly forecast as a trade,btc mean span6 hi0.01 lo-0.02 follow,Sharpe,0.01,"[72.2, -19.9, -50.8]"
+hourly forecast as a trade,btc mean span6 hi0.01 lo-0.02 fade,Sharpe,-2.7,"[-226.9, -113.9, -43.5]"
+hourly forecast as a trade,btc mean span6 hi0.01 lo-0.02 lately,Sharpe,-2.19,"[-33.9, -146.7, -120.5]"
+hourly forecast as a trade,btc mean span6 hi0.01 lo0.0 follow,Sharpe,-0.8,"[27.7, -51.5, -73.7]"
+hourly forecast as a trade,btc mean span6 hi0.01 lo0.0 fade,Sharpe,-4.47,"[-291.6, -190.1, -108.3]"
+hourly forecast as a trade,btc mean span6 hi0.01 lo0.0 lately,Sharpe,-3.39,"[-47.5, -223.2, -163.7]"
+hourly forecast as a trade,btc mean span6 hi0.01 lo0.005 follow,Sharpe,-1.2,"[6.2, -64.9, -83.5]"
+hourly forecast as a trade,btc mean span6 hi0.01 lo0.005 fade,Sharpe,-4.82,"[-291.4, -205.3, -123.1]"
+hourly forecast as a trade,btc mean span6 hi0.01 lo0.005 lately,Sharpe,-3.83,"[-78.6, -225.2, -175.2]"
+hourly forecast as a trade,btc mean span6 hi0.02 lo-0.02 follow,Sharpe,0.01,"[72.2, -19.9, -50.8]"
+hourly forecast as a trade,btc mean span6 hi0.02 lo-0.02 fade,Sharpe,-2.7,"[-226.9, -113.9, -43.5]"
+hourly forecast as a trade,btc mean span6 hi0.02 lo-0.02 lately,Sharpe,-2.19,"[-33.9, -146.7, -120.5]"
+hourly forecast as a trade,btc mean span6 hi0.02 lo0.0 follow,Sharpe,-0.55,"[28.1, -35.5, -55.1]"
+hourly forecast as a trade,btc mean span6 hi0.02 lo0.0 fade,Sharpe,-3.92,"[-238.0, -153.7, -85.7]"
+hourly forecast as a trade,btc mean span6 hi0.02 lo0.0 lately,Sharpe,-3.17,"[-57.7, -195.5, -125.0]"
+hourly forecast as a trade,btc mean span6 hi0.02 lo0.005 follow,Sharpe,-0.86,"[14.8, -48.8, -61.0]"
+hourly forecast as a trade,btc mean span6 hi0.02 lo0.005 fade,Sharpe,-4.13,"[-237.0, -156.5, -92.5]"
+hourly forecast as a trade,btc mean span6 hi0.02 lo0.005 lately,Sharpe,-3.46,"[-75.5, -199.0, -127.0]"
+hourly forecast as a trade,btc mean span6 hi0.03 lo-0.02 follow,Sharpe,-0.0,"[83.4, -29.2, -54.2]"
+hourly forecast as a trade,btc mean span6 hi0.03 lo-0.02 fade,Sharpe,-2.38,"[-212.1, -80.3, -21.7]"
+hourly forecast as a trade,btc mean span6 hi0.03 lo-0.02 lately,Sharpe,-1.73,"[-1.9, -115.9, -98.2]"
+hourly forecast as a trade,btc mean span6 hi0.03 lo0.0 follow,Sharpe,-0.37,"[42.3, -27.8, -54.2]"
+hourly forecast as a trade,btc mean span6 hi0.03 lo0.0 fade,Sharpe,-3.49,"[-209.9, -126.8, -55.0]"
+hourly forecast as a trade,btc mean span6 hi0.03 lo0.0 lately,Sharpe,-2.72,"[-36.8, -149.1, -109.8]"
+hourly forecast as a trade,btc mean span6 hi0.03 lo0.005 follow,Sharpe,-0.58,"[32.6, -39.2, -52.8]"
+hourly forecast as a trade,btc mean span6 hi0.03 lo0.005 fade,Sharpe,-3.68,"[-208.1, -123.7, -64.8]"
+hourly forecast as a trade,btc mean span6 hi0.03 lo0.005 lately,Sharpe,-2.89,"[-43.9, -148.4, -111.2]"
+hourly forecast as a trade,btc mean span6 hi0.05 lo-0.02 follow,Sharpe,0.02,"[31.4, -6.1, -23.3]"
+hourly forecast as a trade,btc mean span6 hi0.05 lo-0.02 fade,Sharpe,-1.72,"[-102.5, -57.9, -16.9]"
+hourly forecast as a trade,btc mean span6 hi0.05 lo-0.02 lately,Sharpe,-1.08,"[4.6, -65.1, -47.4]"
+hourly forecast as a trade,btc mean span6 hi0.05 lo0.0 follow,Sharpe,-0.06,"[39.1, -19.2, -25.0]"
+hourly forecast as a trade,btc mean span6 hi0.05 lo0.0 fade,Sharpe,-2.56,"[-126.5, -57.9, -25.5]"
+hourly forecast as a trade,btc mean span6 hi0.05 lo0.0 lately,Sharpe,-1.46,"[-11.0, -67.4, -38.5]"
+hourly forecast as a trade,btc mean span6 hi0.05 lo0.005 follow,Sharpe,-0.02,"[39.9, -23.3, -17.8]"
+hourly forecast as a trade,btc mean span6 hi0.05 lo0.005 fade,Sharpe,-2.87,"[-130.6, -57.8, -36.6]"
+hourly forecast as a trade,btc mean span6 hi0.05 lo0.005 lately,Sharpe,-1.44,"[-7.3, -69.8, -33.4]"
+hourly forecast as a trade,btc mean span24 hi0.005 lo-0.02 follow,Sharpe,-0.34,"[25.0, -22.7, -47.2]"
+hourly forecast as a trade,btc mean span24 hi0.005 lo-0.02 fade,Sharpe,-0.32,"[-58.1, -10.6, 25.6]"
+hourly forecast as a trade,btc mean span24 hi0.005 lo-0.02 lately,Sharpe,-0.19,"[90.3, -58.7, -56.9]"
+hourly forecast as a trade,btc mean span24 hi0.005 lo0.0 follow,Sharpe,-0.54,"[41.1, -61.4, -47.9]"
+hourly forecast as a trade,btc mean span24 hi0.005 lo0.0 fade,Sharpe,-1.65,"[-160.3, -35.7, -23.5]"
+hourly forecast as a trade,btc mean span24 hi0.005 lo0.0 lately,Sharpe,-1.57,"[-22.3, -83.0, -101.0]"
+hourly forecast as a trade,btc mean span24 hi0.005 lo0.005 follow,Sharpe,-0.66,"[23.2, -49.0, -54.5]"
+hourly forecast as a trade,btc mean span24 hi0.005 lo0.005 fade,Sharpe,-2.4,"[-177.0, -84.7, -48.1]"
+hourly forecast as a trade,btc mean span24 hi0.005 lo0.005 lately,Sharpe,-2.46,"[-73.7, -125.3, -111.6]"
+hourly forecast as a trade,btc mean span24 hi0.01 lo-0.02 follow,Sharpe,-0.34,"[25.0, -22.7, -47.2]"
+hourly forecast as a trade,btc mean span24 hi0.01 lo-0.02 fade,Sharpe,-0.32,"[-58.1, -10.6, 25.6]"
+hourly forecast as a trade,btc mean span24 hi0.01 lo-0.02 lately,Sharpe,-0.19,"[90.3, -58.7, -56.9]"
+hourly forecast as a trade,btc mean span24 hi0.01 lo0.0 follow,Sharpe,-0.51,"[24.5, -33.8, -52.1]"
+hourly forecast as a trade,btc mean span24 hi0.01 lo0.0 fade,Sharpe,-1.31,"[-114.8, -45.8, -4.7]"
+hourly forecast as a trade,btc mean span24 hi0.01 lo0.0 lately,Sharpe,-1.46,"[-12.7, -73.1, -97.3]"
+hourly forecast as a trade,btc mean span24 hi0.01 lo0.005 follow,Sharpe,-0.41,"[17.6, -16.1, -49.3]"
+hourly forecast as a trade,btc mean span24 hi0.01 lo0.005 fade,Sharpe,-1.92,"[-124.7, -84.8, -21.0]"
+hourly forecast as a trade,btc mean span24 hi0.01 lo0.005 lately,Sharpe,-2.17,"[-44.0, -107.8, -105.5]"
+hourly forecast as a trade,btc mean span24 hi0.02 lo-0.02 follow,Sharpe,-0.34,"[25.0, -22.7, -47.2]"
+hourly forecast as a trade,btc mean span24 hi0.02 lo-0.02 fade,Sharpe,-0.32,"[-58.1, -10.6, 25.6]"
+hourly forecast as a trade,btc mean span24 hi0.02 lo-0.02 lately,Sharpe,-0.19,"[90.3, -58.7, -56.9]"
+hourly forecast as a trade,btc mean span24 hi0.02 lo0.0 follow,Sharpe,-0.31,"[30.4, -26.5, -38.2]"
+hourly forecast as a trade,btc mean span24 hi0.02 lo0.0 fade,Sharpe,-0.99,"[-87.5, -25.9, 1.5]"
+hourly forecast as a trade,btc mean span24 hi0.02 lo0.0 lately,Sharpe,-1.2,"[18.1, -75.9, -75.1]"
+hourly forecast as a trade,btc mean span24 hi0.02 lo0.005 follow,Sharpe,-0.22,"[34.6, -17.7, -40.1]"
+hourly forecast as a trade,btc mean span24 hi0.02 lo0.005 fade,Sharpe,-1.32,"[-97.6, -43.1, -0.2]"
+hourly forecast as a trade,btc mean span24 hi0.02 lo0.005 lately,Sharpe,-1.56,"[8.3, -95.5, -75.9]"
+hourly forecast as a trade,btc mean span24 hi0.03 lo-0.02 follow,Sharpe,0.04,"[29.6, 0.4, -24.9]"
+hourly forecast as a trade,btc mean span24 hi0.03 lo-0.02 fade,Sharpe,-0.59,"[-54.1, -23.2, 7.6]"
+hourly forecast as a trade,btc mean span24 hi0.03 lo-0.02 lately,Sharpe,-0.24,"[68.3, -48.5, -47.2]"
+hourly forecast as a trade,btc mean span24 hi0.03 lo0.0 follow,Sharpe,0.06,"[36.5, -9.7, -20.8]"
+hourly forecast as a trade,btc mean span24 hi0.03 lo0.0 fade,Sharpe,-0.99,"[-71.5, -20.6, -3.0]"
+hourly forecast as a trade,btc mean span24 hi0.03 lo0.0 lately,Sharpe,-0.93,"[0.7, -35.3, -52.0]"
+hourly forecast as a trade,btc mean span24 hi0.03 lo0.005 follow,Sharpe,0.24,"[47.7, -4.3, -23.0]"
+hourly forecast as a trade,btc mean span24 hi0.03 lo0.005 fade,Sharpe,-1.32,"[-85.2, -28.2, -2.4]"
+hourly forecast as a trade,btc mean span24 hi0.03 lo0.005 lately,Sharpe,-0.94,"[14.0, -42.1, -52.1]"
+hourly forecast as a trade,btc mean span24 hi0.05 lo-0.02 follow,Sharpe,0.2,"[50.5, -20.9, -14.3]"
+hourly forecast as a trade,btc mean span24 hi0.05 lo-0.02 fade,Sharpe,-0.45,"[-57.8, 13.3, 10.7]"
+hourly forecast as a trade,btc mean span24 hi0.05 lo-0.02 lately,Sharpe,0.43,"[35.2, -3.0, -1.7]"
+hourly forecast as a trade,btc mean span24 hi0.05 lo0.0 follow,Sharpe,0.6,"[24.8, 1.8, 6.8]"
+hourly forecast as a trade,btc mean span24 hi0.05 lo0.0 fade,Sharpe,-0.99,"[-32.7, -11.0, -12.4]"
+hourly forecast as a trade,btc mean span24 hi0.05 lo0.0 lately,Sharpe,-0.62,"[-10.1, -17.7, -5.3]"
+hourly forecast as a trade,btc mean span24 hi0.05 lo0.005 follow,Sharpe,0.53,"[29.2, -3.0, 2.6]"
+hourly forecast as a trade,btc mean span24 hi0.05 lo0.005 fade,Sharpe,-0.94,"[-37.0, -6.2, -8.2]"
+hourly forecast as a trade,btc mean span24 hi0.05 lo0.005 lately,Sharpe,-0.44,"[-5.4, -17.0, -0.2]"
+hourly forecast as a trade,btc mean span72 hi0.005 lo-0.02 follow,Sharpe,0.27,"[3.9, -16.8, 48.0]"
+hourly forecast as a trade,btc mean span72 hi0.005 lo-0.02 fade,Sharpe,-0.36,"[-7.9, 14.6, -53.6]"
+hourly forecast as a trade,btc mean span72 hi0.005 lo-0.02 lately,Sharpe,0.85,"[51.7, 44.3, 13.7]"
+hourly forecast as a trade,btc mean span72 hi0.005 lo0.0 follow,Sharpe,-0.7,"[-5.5, -28.9, -51.8]"
+hourly forecast as a trade,btc mean span72 hi0.005 lo0.0 fade,Sharpe,-0.19,"[-37.0, -10.5, 23.5]"
+hourly forecast as a trade,btc mean span72 hi0.005 lo0.0 lately,Sharpe,-1.1,"[16.6, -64.9, -91.0]"
+hourly forecast as a trade,btc mean span72 hi0.005 lo0.005 follow,Sharpe,-0.7,"[-13.1, -21.0, -46.3]"
+hourly forecast as a trade,btc mean span72 hi0.005 lo0.005 fade,Sharpe,-1.04,"[-63.5, -54.8, -4.1]"
+hourly forecast as a trade,btc mean span72 hi0.005 lo0.005 lately,Sharpe,-1.45,"[-6.1, -76.9, -88.3]"
+hourly forecast as a trade,btc mean span72 hi0.01 lo-0.02 follow,Sharpe,0.27,"[3.9, -16.8, 48.0]"
+hourly forecast as a trade,btc mean span72 hi0.01 lo-0.02 fade,Sharpe,-0.36,"[-7.9, 14.6, -53.6]"
+hourly forecast as a trade,btc mean span72 hi0.01 lo-0.02 lately,Sharpe,0.85,"[51.7, 44.3, 13.7]"
+hourly forecast as a trade,btc mean span72 hi0.01 lo0.0 follow,Sharpe,-0.57,"[-13.1, -13.8, -37.7]"
+hourly forecast as a trade,btc mean span72 hi0.01 lo0.0 fade,Sharpe,-0.08,"[-14.7, -13.3, 18.6]"
+hourly forecast as a trade,btc mean span72 hi0.01 lo0.0 lately,Sharpe,-0.7,"[14.1, -43.3, -51.1]"
+hourly forecast as a trade,btc mean span72 hi0.01 lo0.005 follow,Sharpe,-0.44,"[9.4, -25.7, -29.9]"
+hourly forecast as a trade,btc mean span72 hi0.01 lo0.005 fade,Sharpe,-0.47,"[-47.5, -8.1, 4.7]"
+hourly forecast as a trade,btc mean span72 hi0.01 lo0.005 lately,Sharpe,-0.68,"[28.7, -53.9, -46.9]"
+hourly forecast as a trade,btc mean span72 hi0.02 lo-0.02 follow,Sharpe,0.27,"[3.9, -16.8, 48.0]"
+hourly forecast as a trade,btc mean span72 hi0.02 lo-0.02 fade,Sharpe,-0.36,"[-7.9, 14.6, -53.6]"
+hourly forecast as a trade,btc mean span72 hi0.02 lo-0.02 lately,Sharpe,0.85,"[51.7, 44.3, 13.7]"
+hourly forecast as a trade,btc mean span72 hi0.02 lo0.0 follow,Sharpe,0.19,"[30.9, -18.0, 5.3]"
+hourly forecast as a trade,btc mean span72 hi0.02 lo0.0 fade,Sharpe,-0.6,"[-45.8, 5.4, -17.4]"
+hourly forecast as a trade,btc mean span72 hi0.02 lo0.0 lately,Sharpe,0.03,"[44.4, -24.1, -17.3]"
+hourly forecast as a trade,btc mean span72 hi0.02 lo0.005 follow,Sharpe,0.13,"[32.6, -29.7, 8.4]"
+hourly forecast as a trade,btc mean span72 hi0.02 lo0.005 fade,Sharpe,-0.62,"[-49.4, 15.4, -22.4]"
+hourly forecast as a trade,btc mean span72 hi0.02 lo0.005 lately,Sharpe,0.19,"[51.0, -18.1, -15.7]"
+hourly forecast as a trade,btc mean span72 hi0.03 lo-0.02 follow,Sharpe,0.21,"[53.1, 1.7, -32.6]"
+hourly forecast as a trade,btc mean span72 hi0.03 lo-0.02 fade,Sharpe,-0.25,"[-54.6, -2.8, 31.0]"
+hourly forecast as a trade,btc mean span72 hi0.03 lo-0.02 lately,Sharpe,0.81,"[49.7, 39.0, -17.2]"
+hourly forecast as a trade,btc mean span72 hi0.03 lo0.0 follow,Sharpe,0.41,"[35.3, 22.6, -29.7]"
+hourly forecast as a trade,btc mean span72 hi0.03 lo0.0 fade,Sharpe,-0.62,"[-40.6, -28.8, 26.6]"
+hourly forecast as a trade,btc mean span72 hi0.03 lo0.0 lately,Sharpe,-0.13,"[20.5, -23.6, -5.0]"
+hourly forecast as a trade,btc mean span72 hi0.03 lo0.005 follow,Sharpe,0.39,"[28.6, 11.5, -15.2]"
+hourly forecast as a trade,btc mean span72 hi0.03 lo0.005 fade,Sharpe,-0.64,"[-34.5, -17.7, 11.0]"
+hourly forecast as a trade,btc mean span72 hi0.03 lo0.005 lately,Sharpe,0.21,"[28.3, -19.9, 4.1]"
+hourly forecast as a trade,btc mean span72 hi0.05 lo-0.02 follow,Sharpe,0.64,"[0.7, 0.0, 18.7]"
+hourly forecast as a trade,btc mean span72 hi0.05 lo-0.02 fade,Sharpe,-0.66,"[-1.0, 0.0, -19.0]"
+hourly forecast as a trade,btc mean span72 hi0.05 lo-0.02 lately,Sharpe,-0.44,"[0.0, 0.0, -3.0]"
+hourly forecast as a trade,btc mean span72 hi0.05 lo0.0 follow,Sharpe,0.19,"[-5.6, 0.0, 8.1]"
+hourly forecast as a trade,btc mean span72 hi0.05 lo0.0 fade,Sharpe,-0.24,"[5.3, 0.0, -8.4]"
+hourly forecast as a trade,btc mean span72 hi0.05 lo0.0 lately,Sharpe,-0.44,"[0.0, 0.0, -3.0]"
+hourly forecast as a trade,btc mean span72 hi0.05 lo0.005 follow,Sharpe,-0.02,"[-6.0, 0.0, 5.7]"
+hourly forecast as a trade,btc mean span72 hi0.05 lo0.005 fade,Sharpe,-0.02,"[5.8, 0.0, -6.0]"
+hourly forecast as a trade,btc mean span72 hi0.05 lo0.005 lately,Sharpe,-0.44,"[0.0, 0.0, -3.0]"
+hourly forecast as a trade,alts h1 span1 hi0.005 lo-0.02 follow,Sharpe,-4.4,"[-173.8, -355.0, -404.3]"
+hourly forecast as a trade,alts h1 span1 hi0.005 lo-0.02 fade,Sharpe,-7.82,"[-727.7, -774.2, -379.3]"
+hourly forecast as a trade,alts h1 span1 hi0.005 lo-0.02 lately,Sharpe,-5.07,"[-258.2, -482.2, -379.6]"
+hourly forecast as a trade,alts h1 span1 hi0.005 lo0.0 follow,Sharpe,-8.35,"[-339.4, -672.0, -739.6]"
+hourly forecast as a trade,alts h1 span1 hi0.005 lo0.0 fade,Sharpe,-12.2,"[-1160.3, -1110.6, -666.8]"
+hourly forecast as a trade,alts h1 span1 hi0.005 lo0.0 lately,Sharpe,-9.13,"[-444.9, -839.5, -727.5]"
+hourly forecast as a trade,alts h1 span1 hi0.005 lo0.005 follow,Sharpe,-9.29,"[-393.8, -732.0, -790.7]"
+hourly forecast as a trade,alts h1 span1 hi0.005 lo0.005 fade,Sharpe,-12.83,"[-1190.5, -1140.6, -712.3]"
+hourly forecast as a trade,alts h1 span1 hi0.005 lo0.005 lately,Sharpe,-9.77,"[-491.8, -872.3, -765.1]"
+hourly forecast as a trade,alts h1 span1 hi0.01 lo-0.02 follow,Sharpe,-4.4,"[-173.8, -355.0, -404.3]"
+hourly forecast as a trade,alts h1 span1 hi0.01 lo-0.02 fade,Sharpe,-7.82,"[-727.7, -774.2, -379.3]"
+hourly forecast as a trade,alts h1 span1 hi0.01 lo-0.02 lately,Sharpe,-5.07,"[-258.2, -482.2, -379.6]"
+hourly forecast as a trade,alts h1 span1 hi0.01 lo0.0 follow,Sharpe,-7.97,"[-299.5, -646.5, -690.0]"
+hourly forecast as a trade,alts h1 span1 hi0.01 lo0.0 fade,Sharpe,-11.54,"[-1109.6, -1016.7, -604.8]"
+hourly forecast as a trade,alts h1 span1 hi0.01 lo0.0 lately,Sharpe,-8.67,"[-412.5, -795.8, -663.9]"
+hourly forecast as a trade,alts h1 span1 hi0.01 lo0.005 follow,Sharpe,-8.81,"[-346.3, -700.0, -732.5]"
+hourly forecast as a trade,alts h1 span1 hi0.01 lo0.005 fade,Sharpe,-12.16,"[-1140.2, -1047.2, -645.7]"
+hourly forecast as a trade,alts h1 span1 hi0.01 lo0.005 lately,Sharpe,-9.3,"[-453.6, -828.3, -702.2]"
+hourly forecast as a trade,alts h1 span1 hi0.02 lo-0.02 follow,Sharpe,-4.4,"[-173.8, -355.0, -404.3]"
+hourly forecast as a trade,alts h1 span1 hi0.02 lo-0.02 fade,Sharpe,-7.82,"[-727.7, -774.2, -379.3]"
+hourly forecast as a trade,alts h1 span1 hi0.02 lo-0.02 lately,Sharpe,-5.07,"[-258.2, -482.2, -379.6]"
+hourly forecast as a trade,alts h1 span1 hi0.02 lo0.0 follow,Sharpe,-6.69,"[-259.3, -512.6, -556.3]"
+hourly forecast as a trade,alts h1 span1 hi0.02 lo0.0 fade,Sharpe,-10.46,"[-941.0, -926.2, -508.7]"
+hourly forecast as a trade,alts h1 span1 hi0.02 lo0.0 lately,Sharpe,-7.51,"[-360.5, -662.2, -536.6]"
+hourly forecast as a trade,alts h1 span1 hi0.02 lo0.005 follow,Sharpe,-7.48,"[-296.1, -561.9, -592.4]"
+hourly forecast as a trade,alts h1 span1 hi0.02 lo0.005 fade,Sharpe,-11.07,"[-967.8, -953.1, -538.6]"
+hourly forecast as a trade,alts h1 span1 hi0.02 lo0.005 lately,Sharpe,-8.13,"[-387.6, -692.9, -571.2]"
+hourly forecast as a trade,alts h1 span1 hi0.03 lo-0.02 follow,Sharpe,-3.88,"[-109.2, -326.1, -341.3]"
+hourly forecast as a trade,alts h1 span1 hi0.03 lo-0.02 fade,Sharpe,-7.07,"[-668.7, -639.9, -285.7]"
+hourly forecast as a trade,alts h1 span1 hi0.03 lo-0.02 lately,Sharpe,-4.55,"[-206.7, -416.1, -315.6]"
+hourly forecast as a trade,alts h1 span1 hi0.03 lo0.0 follow,Sharpe,-6.01,"[-215.5, -461.3, -453.5]"
+hourly forecast as a trade,alts h1 span1 hi0.03 lo0.0 fade,Sharpe,-9.17,"[-810.2, -758.5, -384.7]"
+hourly forecast as a trade,alts h1 span1 hi0.03 lo0.0 lately,Sharpe,-6.62,"[-327.7, -520.5, -436.5]"
+hourly forecast as a trade,alts h1 span1 hi0.03 lo0.005 follow,Sharpe,-6.61,"[-232.5, -501.7, -481.6]"
+hourly forecast as a trade,alts h1 span1 hi0.03 lo0.005 fade,Sharpe,-9.79,"[-849.6, -779.9, -410.0]"
+hourly forecast as a trade,alts h1 span1 hi0.03 lo0.005 lately,Sharpe,-7.15,"[-341.8, -550.7, -466.9]"
+hourly forecast as a trade,alts h1 span1 hi0.05 lo-0.02 follow,Sharpe,-2.64,"[-87.8, -205.6, -196.0]"
+hourly forecast as a trade,alts h1 span1 hi0.05 lo-0.02 fade,Sharpe,-5.1,"[-438.1, -438.5, -152.6]"
+hourly forecast as a trade,alts h1 span1 hi0.05 lo-0.02 lately,Sharpe,-3.07,"[-115.8, -247.6, -204.6]"
+hourly forecast as a trade,alts h1 span1 hi0.05 lo0.0 follow,Sharpe,-3.93,"[-136.7, -305.6, -234.2]"
+hourly forecast as a trade,alts h1 span1 hi0.05 lo0.0 fade,Sharpe,-6.73,"[-556.3, -484.6, -230.8]"
+hourly forecast as a trade,alts h1 span1 hi0.05 lo0.0 lately,Sharpe,-4.21,"[-183.3, -280.1, -256.4]"
+hourly forecast as a trade,alts h1 span1 hi0.05 lo0.005 follow,Sharpe,-4.31,"[-150.1, -327.6, -245.6]"
+hourly forecast as a trade,alts h1 span1 hi0.05 lo0.005 fade,Sharpe,-7.15,"[-579.5, -492.0, -247.0]"
+hourly forecast as a trade,alts h1 span1 hi0.05 lo0.005 lately,Sharpe,-4.6,"[-182.8, -309.7, -268.5]"
+hourly forecast as a trade,alts h1 span6 hi0.005 lo-0.02 follow,Sharpe,-0.6,"[66.9, -119.1, -80.7]"
+hourly forecast as a trade,alts h1 span6 hi0.005 lo-0.02 fade,Sharpe,-1.12,"[-196.8, -60.9, -3.3]"
+hourly forecast as a trade,alts h1 span6 hi0.005 lo-0.02 lately,Sharpe,-1.06,"[-25.0, -88.7, -120.9]"
+hourly forecast as a trade,alts h1 span6 hi0.005 lo0.0 follow,Sharpe,-2.46,"[3.4, -273.1, -234.2]"
+hourly forecast as a trade,alts h1 span6 hi0.005 lo0.0 fade,Sharpe,-3.75,"[-384.1, -298.1, -164.8]"
+hourly forecast as a trade,alts h1 span6 hi0.005 lo0.0 lately,Sharpe,-2.62,"[-55.2, -255.1, -244.5]"
+hourly forecast as a trade,alts h1 span6 hi0.005 lo0.005 follow,Sharpe,-2.98,"[-31.8, -288.2, -277.7]"
+hourly forecast as a trade,alts h1 span6 hi0.005 lo0.005 fade,Sharpe,-4.94,"[-443.7, -410.8, -248.5]"
+hourly forecast as a trade,alts h1 span6 hi0.005 lo0.005 lately,Sharpe,-3.39,"[-95.0, -311.0, -298.8]"
+hourly forecast as a trade,alts h1 span6 hi0.01 lo-0.02 follow,Sharpe,-0.6,"[66.9, -119.1, -80.7]"
+hourly forecast as a trade,alts h1 span6 hi0.01 lo-0.02 fade,Sharpe,-1.12,"[-196.8, -60.9, -3.3]"
+hourly forecast as a trade,alts h1 span6 hi0.01 lo-0.02 lately,Sharpe,-1.06,"[-25.0, -88.7, -120.9]"
+hourly forecast as a trade,alts h1 span6 hi0.01 lo0.0 follow,Sharpe,-1.9,"[23.1, -238.2, -166.7]"
+hourly forecast as a trade,alts h1 span6 hi0.01 lo0.0 fade,Sharpe,-3.34,"[-348.0, -235.8, -146.5]"
+hourly forecast as a trade,alts h1 span6 hi0.01 lo0.0 lately,Sharpe,-2.2,"[-18.1, -224.7, -208.8]"
+hourly forecast as a trade,alts h1 span6 hi0.01 lo0.005 follow,Sharpe,-2.29,"[-11.6, -238.2, -200.5]"
+hourly forecast as a trade,alts h1 span6 hi0.01 lo0.005 fade,Sharpe,-4.23,"[-382.9, -333.6, -191.9]"
+hourly forecast as a trade,alts h1 span6 hi0.01 lo0.005 lately,Sharpe,-2.83,"[-54.3, -268.7, -245.3]"
+hourly forecast as a trade,alts h1 span6 hi0.02 lo-0.02 follow,Sharpe,-0.6,"[66.9, -119.1, -80.7]"
+hourly forecast as a trade,alts h1 span6 hi0.02 lo-0.02 fade,Sharpe,-1.12,"[-196.8, -60.9, -3.3]"
+hourly forecast as a trade,alts h1 span6 hi0.02 lo-0.02 lately,Sharpe,-1.06,"[-25.0, -88.7, -120.9]"
+hourly forecast as a trade,alts h1 span6 hi0.02 lo0.0 follow,Sharpe,-1.14,"[53.2, -159.2, -115.7]"
+hourly forecast as a trade,alts h1 span6 hi0.02 lo0.0 fade,Sharpe,-2.66,"[-289.9, -166.6, -92.8]"
+hourly forecast as a trade,alts h1 span6 hi0.02 lo0.0 lately,Sharpe,-1.47,"[-3.8, -127.2, -158.4]"
+hourly forecast as a trade,alts h1 span6 hi0.02 lo0.005 follow,Sharpe,-1.49,"[12.3, -161.1, -130.6]"
+hourly forecast as a trade,alts h1 span6 hi0.02 lo0.005 fade,Sharpe,-3.15,"[-293.4, -214.8, -120.8]"
+hourly forecast as a trade,alts h1 span6 hi0.02 lo0.005 lately,Sharpe,-1.88,"[-33.7, -145.7, -179.6]"
+hourly forecast as a trade,alts h1 span6 hi0.03 lo-0.02 follow,Sharpe,-0.86,"[28.6, -125.7, -82.5]"
+hourly forecast as a trade,alts h1 span6 hi0.03 lo-0.02 fade,Sharpe,-0.35,"[-111.7, 0.9, 36.3]"
+hourly forecast as a trade,alts h1 span6 hi0.03 lo-0.02 lately,Sharpe,-0.81,"[-13.7, -43.7, -109.5]"
+hourly forecast as a trade,alts h1 span6 hi0.03 lo0.0 follow,Sharpe,-1.04,"[47.8, -163.2, -75.0]"
+hourly forecast as a trade,alts h1 span6 hi0.03 lo0.0 fade,Sharpe,-1.71,"[-213.7, -57.0, -51.9]"
+hourly forecast as a trade,alts h1 span6 hi0.03 lo0.0 lately,Sharpe,-1.1,"[14.4, -95.7, -120.2]"
+hourly forecast as a trade,alts h1 span6 hi0.03 lo0.005 follow,Sharpe,-1.09,"[30.0, -141.1, -80.9]"
+hourly forecast as a trade,alts h1 span6 hi0.03 lo0.005 fade,Sharpe,-2.23,"[-226.5, -113.6, -69.7]"
+hourly forecast as a trade,alts h1 span6 hi0.03 lo0.005 lately,Sharpe,-1.39,"[-20.1, -97.3, -128.9]"
+hourly forecast as a trade,alts h1 span6 hi0.05 lo-0.02 follow,Sharpe,-0.68,"[52.6, -118.1, -62.1]"
+hourly forecast as a trade,alts h1 span6 hi0.05 lo-0.02 fade,Sharpe,0.0,"[-97.0, 61.4, 36.3]"
+hourly forecast as a trade,alts h1 span6 hi0.05 lo-0.02 lately,Sharpe,-0.48,"[6.4, -15.1, -77.7]"
+hourly forecast as a trade,alts h1 span6 hi0.05 lo0.0 follow,Sharpe,-0.17,"[92.2, -98.7, -21.2]"
+hourly forecast as a trade,alts h1 span6 hi0.05 lo0.0 fade,Sharpe,-1.27,"[-181.6, 4.5, -31.0]"
+hourly forecast as a trade,alts h1 span6 hi0.05 lo0.0 lately,Sharpe,-0.3,"[56.7, -34.6, -68.9]"
+hourly forecast as a trade,alts h1 span6 hi0.05 lo0.005 follow,Sharpe,-0.2,"[75.8, -82.0, -24.9]"
+hourly forecast as a trade,alts h1 span6 hi0.05 lo0.005 fade,Sharpe,-1.54,"[-180.8, -24.2, -35.1]"
+hourly forecast as a trade,alts h1 span6 hi0.05 lo0.005 lately,Sharpe,-0.25,"[45.1, -9.0, -74.0]"
+hourly forecast as a trade,alts h1 span24 hi0.005 lo-0.02 follow,Sharpe,-0.65,"[24.2, -112.6, -57.7]"
+hourly forecast as a trade,alts h1 span24 hi0.005 lo-0.02 fade,Sharpe,0.58,"[-30.5, 105.4, 56.5]"
+hourly forecast as a trade,alts h1 span24 hi0.005 lo-0.02 lately,Sharpe,-0.55,"[26.1, -18.2, -130.1]"
+hourly forecast as a trade,alts h1 span24 hi0.005 lo0.0 follow,Sharpe,-1.14,"[-6.2, -159.0, -78.8]"
+hourly forecast as a trade,alts h1 span24 hi0.005 lo0.0 fade,Sharpe,-0.14,"[-65.5, 18.6, 15.2]"
+hourly forecast as a trade,alts h1 span24 hi0.005 lo0.0 lately,Sharpe,-1.22,"[-21.2, -105.4, -128.4]"
+hourly forecast as a trade,alts h1 span24 hi0.005 lo0.005 follow,Sharpe,-1.63,"[-28.1, -194.1, -115.2]"
+hourly forecast as a trade,alts h1 span24 hi0.005 lo0.005 fade,Sharpe,-0.68,"[-92.2, -38.1, -17.4]"
+hourly forecast as a trade,alts h1 span24 hi0.005 lo0.005 lately,Sharpe,-1.71,"[-39.8, -154.4, -156.8]"
+hourly forecast as a trade,alts h1 span24 hi0.01 lo-0.02 follow,Sharpe,-0.65,"[24.2, -112.6, -57.7]"
+hourly forecast as a trade,alts h1 span24 hi0.01 lo-0.02 fade,Sharpe,0.58,"[-30.5, 105.4, 56.5]"
+hourly forecast as a trade,alts h1 span24 hi0.01 lo-0.02 lately,Sharpe,-0.55,"[26.1, -18.2, -130.1]"
+hourly forecast as a trade,alts h1 span24 hi0.01 lo0.0 follow,Sharpe,-1.12,"[6.3, -166.2, -73.9]"
+hourly forecast as a trade,alts h1 span24 hi0.01 lo0.0 fade,Sharpe,0.25,"[-53.4, 75.0, 31.9]"
+hourly forecast as a trade,alts h1 span24 hi0.01 lo0.0 lately,Sharpe,-1.07,"[-5.2, -87.3, -126.7]"
+hourly forecast as a trade,alts h1 span24 hi0.01 lo0.005 follow,Sharpe,-1.22,"[-0.9, -169.9, -77.3]"
+hourly forecast as a trade,alts h1 span24 hi0.01 lo0.005 fade,Sharpe,-0.12,"[-72.6, 44.5, 3.2]"
+hourly forecast as a trade,alts h1 span24 hi0.01 lo0.005 lately,Sharpe,-1.18,"[-15.0, -88.5, -132.6]"
+hourly forecast as a trade,alts h1 span24 hi0.02 lo-0.02 follow,Sharpe,-0.65,"[24.2, -112.6, -57.7]"
+hourly forecast as a trade,alts h1 span24 hi0.02 lo-0.02 fade,Sharpe,0.58,"[-30.5, 105.4, 56.5]"
+hourly forecast as a trade,alts h1 span24 hi0.02 lo-0.02 lately,Sharpe,-0.55,"[26.1, -18.2, -130.1]"
+hourly forecast as a trade,alts h1 span24 hi0.02 lo0.0 follow,Sharpe,-1.03,"[10.4, -147.0, -68.6]"
+hourly forecast as a trade,alts h1 span24 hi0.02 lo0.0 fade,Sharpe,0.5,"[-40.1, 98.4, 43.4]"
+hourly forecast as a trade,alts h1 span24 hi0.02 lo0.0 lately,Sharpe,-0.69,"[25.8, -40.1, -118.6]"
+hourly forecast as a trade,alts h1 span24 hi0.02 lo0.005 follow,Sharpe,-0.95,"[24.5, -131.0, -72.8]"
+hourly forecast as a trade,alts h1 span24 hi0.02 lo0.005 fade,Sharpe,0.19,"[-67.4, 68.0, 35.3]"
+hourly forecast as a trade,alts h1 span24 hi0.02 lo0.005 lately,Sharpe,-0.81,"[17.9, -38.9, -130.0]"
+hourly forecast as a trade,alts h1 span24 hi0.03 lo-0.02 follow,Sharpe,-0.74,"[14.4, -118.6, -60.8]"
+hourly forecast as a trade,alts h1 span24 hi0.03 lo-0.02 fade,Sharpe,0.71,"[-18.3, 115.0, 60.2]"
+hourly forecast as a trade,alts h1 span24 hi0.03 lo-0.02 lately,Sharpe,-0.51,"[14.9, -18.6, -103.5]"
+hourly forecast as a trade,alts h1 span24 hi0.03 lo0.0 follow,Sharpe,-1.2,"[-13.5, -141.2, -67.9]"
+hourly forecast as a trade,alts h1 span24 hi0.03 lo0.0 fade,Sharpe,0.79,"[-6.0, 106.4, 47.5]"
+hourly forecast as a trade,alts h1 span24 hi0.03 lo0.0 lately,Sharpe,-0.56,"[24.5, -16.8, -108.1]"
+hourly forecast as a trade,alts h1 span24 hi0.03 lo0.005 follow,Sharpe,-1.12,"[5.5, -124.1, -80.0]"
+hourly forecast as a trade,alts h1 span24 hi0.03 lo0.005 fade,Sharpe,0.58,"[-32.2, 82.1, 53.9]"
+hourly forecast as a trade,alts h1 span24 hi0.03 lo0.005 lately,Sharpe,-0.65,"[15.7, -20.7, -108.4]"
+hourly forecast as a trade,alts h1 span24 hi0.05 lo-0.02 follow,Sharpe,-0.83,"[19.7, -145.1, -51.4]"
+hourly forecast as a trade,alts h1 span24 hi0.05 lo-0.02 fade,Sharpe,0.8,"[-23.0, 142.1, 51.1]"
+hourly forecast as a trade,alts h1 span24 hi0.05 lo-0.02 lately,Sharpe,-0.16,"[62.5, -38.8, -50.7]"
+hourly forecast as a trade,alts h1 span24 hi0.05 lo0.0 follow,Sharpe,-0.41,"[-6.2, -23.9, -28.1]"
+hourly forecast as a trade,alts h1 span24 hi0.05 lo0.0 fade,Sharpe,0.16,"[-5.8, 6.8, 21.8]"
+hourly forecast as a trade,alts h1 span24 hi0.05 lo0.0 lately,Sharpe,-0.05,"[38.0, -5.4, -39.5]"
+hourly forecast as a trade,alts h1 span24 hi0.05 lo0.005 follow,Sharpe,-0.59,"[-9.0, -48.7, -20.4]"
+hourly forecast as a trade,alts h1 span24 hi0.05 lo0.005 fade,Sharpe,0.29,"[-5.4, 31.0, 13.5]"
+hourly forecast as a trade,alts h1 span24 hi0.05 lo0.005 lately,Sharpe,-0.21,"[26.1, -20.0, -33.5]"
+hourly forecast as a trade,alts h1 span72 hi0.005 lo-0.02 follow,Sharpe,-0.87,"[8.3, -139.2, -66.1]"
+hourly forecast as a trade,alts h1 span72 hi0.005 lo-0.02 fade,Sharpe,0.87,"[-8.6, 139.2, 66.1]"
+hourly forecast as a trade,alts h1 span72 hi0.005 lo-0.02 lately,Sharpe,-0.62,"[-0.3, -40.3, -98.9]"
+hourly forecast as a trade,alts h1 span72 hi0.005 lo0.0 follow,Sharpe,-0.91,"[8.2, -141.1, -69.6]"
+hourly forecast as a trade,alts h1 span72 hi0.005 lo0.0 fade,Sharpe,0.78,"[-13.3, 122.5, 66.0]"
+hourly forecast as a trade,alts h1 span72 hi0.005 lo0.0 lately,Sharpe,-0.52,"[16.5, -2.3, -127.0]"
+hourly forecast as a trade,alts h1 span72 hi0.005 lo0.005 follow,Sharpe,-0.89,"[15.1, -149.0, -62.4]"
+hourly forecast as a trade,alts h1 span72 hi0.005 lo0.005 fade,Sharpe,0.36,"[-33.4, 74.0, 39.6]"
+hourly forecast as a trade,alts h1 span72 hi0.005 lo0.005 lately,Sharpe,-0.72,"[8.9, -18.6, -144.6]"
+hourly forecast as a trade,alts h1 span72 hi0.01 lo-0.02 follow,Sharpe,-0.87,"[8.3, -139.2, -66.1]"
+hourly forecast as a trade,alts h1 span72 hi0.01 lo-0.02 fade,Sharpe,0.87,"[-8.6, 139.2, 66.1]"
+hourly forecast as a trade,alts h1 span72 hi0.01 lo-0.02 lately,Sharpe,-0.62,"[-0.3, -40.3, -98.9]"
+hourly forecast as a trade,alts h1 span72 hi0.01 lo0.0 follow,Sharpe,-0.75,"[14.2, -116.0, -65.0]"
+hourly forecast as a trade,alts h1 span72 hi0.01 lo0.0 fade,Sharpe,0.65,"[-18.7, 101.0, 62.0]"
+hourly forecast as a trade,alts h1 span72 hi0.01 lo0.0 lately,Sharpe,-0.63,"[24.7, -34.1, -125.5]"
+hourly forecast as a trade,alts h1 span72 hi0.01 lo0.005 follow,Sharpe,-0.81,"[28.6, -144.9, -57.6]"
+hourly forecast as a trade,alts h1 span72 hi0.01 lo0.005 fade,Sharpe,0.54,"[-41.5, 112.5, 45.6]"
+hourly forecast as a trade,alts h1 span72 hi0.01 lo0.005 lately,Sharpe,-0.7,"[14.2, -41.3, -120.0]"
+hourly forecast as a trade,alts h1 span72 hi0.02 lo-0.02 follow,Sharpe,-0.87,"[8.3, -139.2, -66.1]"
+hourly forecast as a trade,alts h1 span72 hi0.02 lo-0.02 fade,Sharpe,0.87,"[-8.6, 139.2, 66.1]"
+hourly forecast as a trade,alts h1 span72 hi0.02 lo-0.02 lately,Sharpe,-0.62,"[-0.3, -40.3, -98.9]"
+hourly forecast as a trade,alts h1 span72 hi0.02 lo0.0 follow,Sharpe,-0.79,"[6.4, -123.9, -54.0]"
+hourly forecast as a trade,alts h1 span72 hi0.02 lo0.0 fade,Sharpe,0.7,"[-10.9, 111.3, 52.2]"
+hourly forecast as a trade,alts h1 span72 hi0.02 lo0.0 lately,Sharpe,-0.63,"[11.9, -28.8, -112.9]"
+hourly forecast as a trade,alts h1 span72 hi0.02 lo0.005 follow,Sharpe,-1.0,"[-19.1, -123.8, -58.3]"
+hourly forecast as a trade,alts h1 span72 hi0.02 lo0.005 fade,Sharpe,0.81,"[9.8, 104.6, 50.2]"
+hourly forecast as a trade,alts h1 span72 hi0.02 lo0.005 lately,Sharpe,-0.7,"[1.6, -29.2, -107.7]"
+hourly forecast as a trade,alts h1 span72 hi0.03 lo-0.02 follow,Sharpe,-0.87,"[8.3, -139.2, -66.1]"
+hourly forecast as a trade,alts h1 span72 hi0.03 lo-0.02 fade,Sharpe,0.87,"[-8.6, 139.2, 66.1]"
+hourly forecast as a trade,alts h1 span72 hi0.03 lo-0.02 lately,Sharpe,-0.64,"[39.4, -63.5, -100.2]"
+hourly forecast as a trade,alts h1 span72 hi0.03 lo0.0 follow,Sharpe,-0.93,"[-13.3, -124.4, -52.5]"
+hourly forecast as a trade,alts h1 span72 hi0.03 lo0.0 fade,Sharpe,0.85,"[8.8, 114.2, 51.6]"
+hourly forecast as a trade,alts h1 span72 hi0.03 lo0.0 lately,Sharpe,-0.65,"[29.2, -71.6, -73.3]"
+hourly forecast as a trade,alts h1 span72 hi0.03 lo0.005 follow,Sharpe,-1.37,"[-58.6, -132.0, -63.9]"
+hourly forecast as a trade,alts h1 span72 hi0.03 lo0.005 fade,Sharpe,1.22,"[50.5, 118.2, 58.2]"
+hourly forecast as a trade,alts h1 span72 hi0.03 lo0.005 lately,Sharpe,-0.55,"[26.5, -43.5, -73.1]"
+hourly forecast as a trade,alts h1 span72 hi0.05 lo-0.02 follow,Sharpe,-0.87,"[8.3, -139.2, -66.1]"
+hourly forecast as a trade,alts h1 span72 hi0.05 lo-0.02 fade,Sharpe,0.87,"[-8.6, 139.2, 66.1]"
+hourly forecast as a trade,alts h1 span72 hi0.05 lo-0.02 lately,Sharpe,0.16,"[38.9, -16.8, -2.1]"
+hourly forecast as a trade,alts h1 span72 hi0.05 lo0.0 follow,Sharpe,-0.22,"[17.7, -32.5, -15.7]"
+hourly forecast as a trade,alts h1 span72 hi0.05 lo0.0 fade,Sharpe,0.18,"[-19.8, 29.8, 15.1]"
+hourly forecast as a trade,alts h1 span72 hi0.05 lo0.0 lately,Sharpe,0.18,"[46.6, -23.8, -2.1]"
+hourly forecast as a trade,alts h1 span72 hi0.05 lo0.005 follow,Sharpe,-0.37,"[-11.4, -26.7, -6.9]"
+hourly forecast as a trade,alts h1 span72 hi0.05 lo0.005 fade,Sharpe,0.32,"[8.7, 24.0, 6.3]"
+hourly forecast as a trade,alts h1 span72 hi0.05 lo0.005 lately,Sharpe,0.53,"[58.5, -0.3, -2.1]"
+hourly forecast as a trade,alts mean span1 hi0.005 lo-0.02 follow,Sharpe,-3.16,"[-108.5, -327.7, -257.0]"
+hourly forecast as a trade,alts mean span1 hi0.005 lo-0.02 fade,Sharpe,-4.86,"[-434.2, -427.7, -297.4]"
+hourly forecast as a trade,alts mean span1 hi0.005 lo-0.02 lately,Sharpe,-3.29,"[-120.4, -303.3, -311.9]"
+hourly forecast as a trade,alts mean span1 hi0.005 lo0.0 follow,Sharpe,-6.26,"[-253.1, -520.9, -553.6]"
+hourly forecast as a trade,alts mean span1 hi0.005 lo0.0 fade,Sharpe,-9.18,"[-798.4, -866.3, -550.4]"
+hourly forecast as a trade,alts mean span1 hi0.005 lo0.0 lately,Sharpe,-7.32,"[-342.8, -667.0, -612.7]"
+hourly forecast as a trade,alts mean span1 hi0.005 lo0.005 follow,Sharpe,-7.15,"[-294.6, -576.3, -616.7]"
+hourly forecast as a trade,alts mean span1 hi0.005 lo0.005 fade,Sharpe,-9.81,"[-840.9, -899.7, -583.0]"
+hourly forecast as a trade,alts mean span1 hi0.005 lo0.005 lately,Sharpe,-8.03,"[-385.1, -706.4, -663.6]"
+hourly forecast as a trade,alts mean span1 hi0.01 lo-0.02 follow,Sharpe,-3.16,"[-108.5, -327.7, -257.0]"
+hourly forecast as a trade,alts mean span1 hi0.01 lo-0.02 fade,Sharpe,-4.86,"[-434.2, -427.7, -297.4]"
+hourly forecast as a trade,alts mean span1 hi0.01 lo-0.02 lately,Sharpe,-3.29,"[-120.4, -303.3, -311.9]"
+hourly forecast as a trade,alts mean span1 hi0.01 lo0.0 follow,Sharpe,-5.51,"[-194.9, -460.1, -496.6]"
+hourly forecast as a trade,alts mean span1 hi0.01 lo0.0 fade,Sharpe,-8.9,"[-761.8, -808.9, -521.6]"
+hourly forecast as a trade,alts mean span1 hi0.01 lo0.0 lately,Sharpe,-6.78,"[-285.5, -622.0, -563.1]"
+hourly forecast as a trade,alts mean span1 hi0.01 lo0.005 follow,Sharpe,-6.39,"[-242.7, -511.5, -553.6]"
+hourly forecast as a trade,alts mean span1 hi0.01 lo0.005 fade,Sharpe,-9.45,"[-791.4, -836.7, -551.9]"
+hourly forecast as a trade,alts mean span1 hi0.01 lo0.005 lately,Sharpe,-7.45,"[-329.3, -657.4, -604.0]"
+hourly forecast as a trade,alts mean span1 hi0.02 lo-0.02 follow,Sharpe,-3.16,"[-108.5, -327.7, -257.0]"
+hourly forecast as a trade,alts mean span1 hi0.02 lo-0.02 fade,Sharpe,-4.86,"[-434.2, -427.7, -297.4]"
+hourly forecast as a trade,alts mean span1 hi0.02 lo-0.02 lately,Sharpe,-3.29,"[-120.4, -303.3, -311.9]"
+hourly forecast as a trade,alts mean span1 hi0.02 lo0.0 follow,Sharpe,-4.88,"[-158.2, -424.2, -391.5]"
+hourly forecast as a trade,alts mean span1 hi0.02 lo0.0 fade,Sharpe,-7.53,"[-628.1, -613.5, -417.3]"
+hourly forecast as a trade,alts mean span1 hi0.02 lo0.0 lately,Sharpe,-5.57,"[-224.2, -468.9, -452.5]"
+hourly forecast as a trade,alts mean span1 hi0.02 lo0.005 follow,Sharpe,-5.55,"[-200.8, -453.8, -436.0]"
+hourly forecast as a trade,alts mean span1 hi0.02 lo0.005 fade,Sharpe,-7.94,"[-646.1, -639.7, -438.8]"
+hourly forecast as a trade,alts mean span1 hi0.02 lo0.005 lately,Sharpe,-6.12,"[-259.2, -497.2, -488.7]"
+hourly forecast as a trade,alts mean span1 hi0.03 lo-0.02 follow,Sharpe,-2.46,"[-70.9, -253.5, -198.2]"
+hourly forecast as a trade,alts mean span1 hi0.03 lo-0.02 fade,Sharpe,-4.29,"[-382.4, -368.4, -232.9]"
+hourly forecast as a trade,alts mean span1 hi0.03 lo-0.02 lately,Sharpe,-2.82,"[-72.4, -268.9, -262.0]"
+hourly forecast as a trade,alts mean span1 hi0.03 lo0.0 follow,Sharpe,-3.72,"[-97.3, -316.0, -300.8]"
+hourly forecast as a trade,alts mean span1 hi0.03 lo0.0 fade,Sharpe,-6.65,"[-560.6, -521.3, -313.0]"
+hourly forecast as a trade,alts mean span1 hi0.03 lo0.0 lately,Sharpe,-4.55,"[-148.7, -392.4, -349.0]"
+hourly forecast as a trade,alts mean span1 hi0.03 lo0.005 follow,Sharpe,-4.21,"[-119.7, -349.7, -323.9]"
+hourly forecast as a trade,alts mean span1 hi0.03 lo0.005 fade,Sharpe,-7.04,"[-586.2, -527.8, -337.3]"
+hourly forecast as a trade,alts mean span1 hi0.03 lo0.005 lately,Sharpe,-5.0,"[-183.7, -413.2, -369.3]"
+hourly forecast as a trade,alts mean span1 hi0.05 lo-0.02 follow,Sharpe,-1.72,"[-8.3, -199.7, -124.7]"
+hourly forecast as a trade,alts mean span1 hi0.05 lo-0.02 fade,Sharpe,-2.69,"[-283.6, -165.4, -94.0]"
+hourly forecast as a trade,alts mean span1 hi0.05 lo-0.02 lately,Sharpe,-1.64,"[-18.2, -153.1, -136.3]"
+hourly forecast as a trade,alts mean span1 hi0.05 lo0.0 follow,Sharpe,-2.21,"[-13.0, -209.3, -164.7]"
+hourly forecast as a trade,alts mean span1 hi0.05 lo0.0 fade,Sharpe,-4.45,"[-419.9, -271.0, -130.5]"
+hourly forecast as a trade,alts mean span1 hi0.05 lo0.0 lately,Sharpe,-2.44,"[-51.8, -195.1, -171.6]"
+hourly forecast as a trade,alts mean span1 hi0.05 lo0.005 follow,Sharpe,-2.59,"[-30.5, -242.2, -173.4]"
+hourly forecast as a trade,alts mean span1 hi0.05 lo0.005 fade,Sharpe,-4.53,"[-427.6, -256.1, -139.2]"
+hourly forecast as a trade,alts mean span1 hi0.05 lo0.005 lately,Sharpe,-2.69,"[-66.5, -205.6, -185.1]"
+hourly forecast as a trade,alts mean span6 hi0.005 lo-0.02 follow,Sharpe,-0.62,"[42.7, -94.8, -83.6]"
+hourly forecast as a trade,alts mean span6 hi0.005 lo-0.02 fade,Sharpe,-0.91,"[-128.2, -52.2, -25.6]"
+hourly forecast as a trade,alts mean span6 hi0.005 lo-0.02 lately,Sharpe,-1.4,"[-4.1, -121.1, -183.9]"
+hourly forecast as a trade,alts mean span6 hi0.005 lo0.0 follow,Sharpe,-1.36,"[15.2, -166.2, -141.8]"
+hourly forecast as a trade,alts mean span6 hi0.005 lo0.0 fade,Sharpe,-3.2,"[-292.1, -264.0, -185.2]"
+hourly forecast as a trade,alts mean span6 hi0.005 lo0.0 lately,Sharpe,-2.3,"[-26.8, -211.8, -259.3]"
+hourly forecast as a trade,alts mean span6 hi0.005 lo0.005 follow,Sharpe,-1.77,"[16.5, -208.9, -176.2]"
+hourly forecast as a trade,alts mean span6 hi0.005 lo0.005 fade,Sharpe,-4.07,"[-348.6, -330.8, -244.1]"
+hourly forecast as a trade,alts mean span6 hi0.005 lo0.005 lately,Sharpe,-2.8,"[-37.7, -258.7, -299.3]"
+hourly forecast as a trade,alts mean span6 hi0.01 lo-0.02 follow,Sharpe,-0.62,"[42.7, -94.8, -83.6]"
+hourly forecast as a trade,alts mean span6 hi0.01 lo-0.02 fade,Sharpe,-0.91,"[-128.2, -52.2, -25.6]"
+hourly forecast as a trade,alts mean span6 hi0.01 lo-0.02 lately,Sharpe,-1.4,"[-4.1, -121.1, -183.9]"
+hourly forecast as a trade,alts mean span6 hi0.01 lo0.0 follow,Sharpe,-1.28,"[15.6, -166.2, -117.3]"
+hourly forecast as a trade,alts mean span6 hi0.01 lo0.0 fade,Sharpe,-2.63,"[-243.9, -192.9, -145.2]"
+hourly forecast as a trade,alts mean span6 hi0.01 lo0.0 lately,Sharpe,-2.35,"[-40.8, -210.5, -242.1]"
+hourly forecast as a trade,alts mean span6 hi0.01 lo0.005 follow,Sharpe,-1.5,"[20.8, -187.6, -137.1]"
+hourly forecast as a trade,alts mean span6 hi0.01 lo0.005 fade,Sharpe,-3.3,"[-289.3, -241.1, -183.0]"
+hourly forecast as a trade,alts mean span6 hi0.01 lo0.005 lately,Sharpe,-2.62,"[-45.4, -238.3, -255.8]"
+hourly forecast as a trade,alts mean span6 hi0.02 lo-0.02 follow,Sharpe,-0.62,"[42.7, -94.8, -83.6]"
+hourly forecast as a trade,alts mean span6 hi0.02 lo-0.02 fade,Sharpe,-0.91,"[-128.2, -52.2, -25.6]"
+hourly forecast as a trade,alts mean span6 hi0.02 lo-0.02 lately,Sharpe,-1.4,"[-4.1, -121.1, -183.9]"
+hourly forecast as a trade,alts mean span6 hi0.02 lo0.0 follow,Sharpe,-0.91,"[43.7, -119.9, -105.3]"
+hourly forecast as a trade,alts mean span6 hi0.02 lo0.0 fade,Sharpe,-2.04,"[-213.2, -138.4, -73.8]"
+hourly forecast as a trade,alts mean span6 hi0.02 lo0.0 lately,Sharpe,-1.9,"[-25.6, -156.3, -202.8]"
+hourly forecast as a trade,alts mean span6 hi0.02 lo0.005 follow,Sharpe,-1.04,"[42.1, -137.1, -108.8]"
+hourly forecast as a trade,alts mean span6 hi0.02 lo0.005 fade,Sharpe,-2.4,"[-235.6, -156.0, -97.3]"
+hourly forecast as a trade,alts mean span6 hi0.02 lo0.005 lately,Sharpe,-1.91,"[-29.6, -151.4, -196.7]"
+hourly forecast as a trade,alts mean span6 hi0.03 lo-0.02 follow,Sharpe,-0.77,"[64.3, -114.7, -111.9]"
+hourly forecast as a trade,alts mean span6 hi0.03 lo-0.02 fade,Sharpe,-0.38,"[-130.6, 6.7, 41.4]"
+hourly forecast as a trade,alts mean span6 hi0.03 lo-0.02 lately,Sharpe,-1.44,"[10.9, -149.7, -163.6]"
+hourly forecast as a trade,alts mean span6 hi0.03 lo0.0 follow,Sharpe,-0.95,"[44.5, -135.2, -88.9]"
+hourly forecast as a trade,alts mean span6 hi0.03 lo0.0 fade,Sharpe,-1.3,"[-180.4, -46.9, -25.1]"
+hourly forecast as a trade,alts mean span6 hi0.03 lo0.0 lately,Sharpe,-1.41,"[4.9, -105.6, -164.2]"
+hourly forecast as a trade,alts mean span6 hi0.03 lo0.005 follow,Sharpe,-0.87,"[49.6, -122.4, -89.2]"
+hourly forecast as a trade,alts mean span6 hi0.03 lo0.005 fade,Sharpe,-1.7,"[-205.9, -80.1, -40.4]"
+hourly forecast as a trade,alts mean span6 hi0.03 lo0.005 lately,Sharpe,-1.34,"[2.9, -97.5, -154.9]"
+hourly forecast as a trade,alts mean span6 hi0.05 lo-0.02 follow,Sharpe,-0.78,"[48.2, -135.7, -62.5]"
+hourly forecast as a trade,alts mean span6 hi0.05 lo-0.02 fade,Sharpe,0.18,"[-85.1, 86.8, 33.1]"
+hourly forecast as a trade,alts mean span6 hi0.05 lo-0.02 lately,Sharpe,-0.73,"[34.2, -59.9, -109.6]"
+hourly forecast as a trade,alts mean span6 hi0.05 lo0.0 follow,Sharpe,-0.39,"[78.0, -116.8, -26.2]"
+hourly forecast as a trade,alts mean span6 hi0.05 lo0.0 fade,Sharpe,-0.8,"[-158.1, 42.1, -20.0]"
+hourly forecast as a trade,alts mean span6 hi0.05 lo0.0 lately,Sharpe,-0.62,"[30.8, -26.8, -104.6]"
+hourly forecast as a trade,alts mean span6 hi0.05 lo0.005 follow,Sharpe,-0.36,"[90.6, -124.8, -24.3]"
+hourly forecast as a trade,alts mean span6 hi0.05 lo0.005 fade,Sharpe,-0.96,"[-180.3, 47.1, -25.5]"
+hourly forecast as a trade,alts mean span6 hi0.05 lo0.005 lately,Sharpe,-0.39,"[41.0, -9.8, -92.5]"
+hourly forecast as a trade,alts mean span24 hi0.005 lo-0.02 follow,Sharpe,-0.36,"[14.6, -55.0, -40.4]"
+hourly forecast as a trade,alts mean span24 hi0.005 lo-0.02 fade,Sharpe,0.2,"[-23.3, 38.2, 30.8]"
+hourly forecast as a trade,alts mean span24 hi0.005 lo-0.02 lately,Sharpe,-1.02,"[7.0, -66.1, -169.8]"
+hourly forecast as a trade,alts mean span24 hi0.005 lo0.0 follow,Sharpe,-0.84,"[46.2, -138.2, -92.1]"
+hourly forecast as a trade,alts mean span24 hi0.005 lo0.0 fade,Sharpe,-0.29,"[-97.5, 25.1, 6.9]"
+hourly forecast as a trade,alts mean span24 hi0.005 lo0.0 lately,Sharpe,-1.15,"[-19.5, -73.3, -154.3]"
+hourly forecast as a trade,alts mean span24 hi0.005 lo0.005 follow,Sharpe,-1.04,"[39.5, -148.8, -111.4]"
+hourly forecast as a trade,alts mean span24 hi0.005 lo0.005 fade,Sharpe,-0.85,"[-120.8, -37.5, -29.0]"
+hourly forecast as a trade,alts mean span24 hi0.005 lo0.005 lately,Sharpe,-1.75,"[-12.3, -173.1, -183.0]"
+hourly forecast as a trade,alts mean span24 hi0.01 lo-0.02 follow,Sharpe,-0.36,"[14.6, -55.0, -40.4]"
+hourly forecast as a trade,alts mean span24 hi0.01 lo-0.02 fade,Sharpe,0.2,"[-23.3, 38.2, 30.8]"
+hourly forecast as a trade,alts mean span24 hi0.01 lo-0.02 lately,Sharpe,-1.02,"[7.0, -66.1, -169.8]"
+hourly forecast as a trade,alts mean span24 hi0.01 lo0.0 follow,Sharpe,-0.8,"[45.7, -125.2, -90.9]"
+hourly forecast as a trade,alts mean span24 hi0.01 lo0.0 fade,Sharpe,-0.06,"[-88.0, 43.9, 32.1]"
+hourly forecast as a trade,alts mean span24 hi0.01 lo0.0 lately,Sharpe,-1.15,"[-2.6, -108.7, -130.1]"
+hourly forecast as a trade,alts mean span24 hi0.01 lo0.005 follow,Sharpe,-0.81,"[44.6, -125.3, -89.5]"
+hourly forecast as a trade,alts mean span24 hi0.01 lo0.005 fade,Sharpe,-0.39,"[-104.3, 14.0, 5.5]"
+hourly forecast as a trade,alts mean span24 hi0.01 lo0.005 lately,Sharpe,-1.36,"[17.5, -148.9, -151.5]"
+hourly forecast as a trade,alts mean span24 hi0.02 lo-0.02 follow,Sharpe,-0.36,"[14.6, -55.0, -40.4]"
+hourly forecast as a trade,alts mean span24 hi0.02 lo-0.02 fade,Sharpe,0.2,"[-23.3, 38.2, 30.8]"
+hourly forecast as a trade,alts mean span24 hi0.02 lo-0.02 lately,Sharpe,-1.02,"[7.0, -66.1, -169.8]"
+hourly forecast as a trade,alts mean span24 hi0.02 lo0.0 follow,Sharpe,-0.82,"[45.6, -143.0, -67.6]"
+hourly forecast as a trade,alts mean span24 hi0.02 lo0.0 fade,Sharpe,0.24,"[-72.9, 92.3, 29.2]"
+hourly forecast as a trade,alts mean span24 hi0.02 lo0.0 lately,Sharpe,-1.03,"[-0.0, -74.9, -127.2]"
+hourly forecast as a trade,alts mean span24 hi0.02 lo0.005 follow,Sharpe,-0.8,"[49.8, -148.7, -59.6]"
+hourly forecast as a trade,alts mean span24 hi0.02 lo0.005 fade,Sharpe,0.04,"[-87.9, 86.6, 9.8]"
+hourly forecast as a trade,alts mean span24 hi0.02 lo0.005 lately,Sharpe,-1.05,"[18.7, -94.2, -129.3]"
+hourly forecast as a trade,alts mean span24 hi0.03 lo-0.02 follow,Sharpe,-0.53,"[30.0, -104.7, -40.9]"
+hourly forecast as a trade,alts mean span24 hi0.03 lo-0.02 fade,Sharpe,0.43,"[-36.9, 95.1, 35.5]"
+hourly forecast as a trade,alts mean span24 hi0.03 lo-0.02 lately,Sharpe,-0.46,"[55.5, -36.4, -113.5]"
+hourly forecast as a trade,alts mean span24 hi0.03 lo0.0 follow,Sharpe,-1.03,"[45.0, -181.4, -59.5]"
+hourly forecast as a trade,alts mean span24 hi0.03 lo0.0 fade,Sharpe,0.61,"[-68.7, 147.5, 37.9]"
+hourly forecast as a trade,alts mean span24 hi0.03 lo0.0 lately,Sharpe,-0.51,"[35.4, -34.9, -92.0]"
+hourly forecast as a trade,alts mean span24 hi0.03 lo0.005 follow,Sharpe,-0.94,"[43.9, -174.9, -44.3]"
+hourly forecast as a trade,alts mean span24 hi0.03 lo0.005 fade,Sharpe,0.42,"[-72.7, 134.7, 16.7]"
+hourly forecast as a trade,alts mean span24 hi0.03 lo0.005 lately,Sharpe,-0.62,"[59.2, -66.7, -101.5]"
+hourly forecast as a trade,alts mean span24 hi0.05 lo-0.02 follow,Sharpe,-0.41,"[-10.7, -71.0, 1.8]"
+hourly forecast as a trade,alts mean span24 hi0.05 lo-0.02 fade,Sharpe,0.34,"[6.2, 63.8, -3.9]"
+hourly forecast as a trade,alts mean span24 hi0.05 lo-0.02 lately,Sharpe,-0.33,"[45.2, -73.1, -27.5]"
+hourly forecast as a trade,alts mean span24 hi0.05 lo0.0 follow,Sharpe,-0.3,"[13.3, -52.3, -5.1]"
+hourly forecast as a trade,alts mean span24 hi0.05 lo0.0 fade,Sharpe,0.04,"[-25.3, 33.7, -2.1]"
+hourly forecast as a trade,alts mean span24 hi0.05 lo0.0 lately,Sharpe,-0.05,"[21.5, -36.4, 7.1]"
+hourly forecast as a trade,alts mean span24 hi0.05 lo0.005 follow,Sharpe,-0.42,"[2.9, -50.3, -14.2]"
+hourly forecast as a trade,alts mean span24 hi0.05 lo0.005 fade,Sharpe,0.14,"[-16.1, 29.9, 6.4]"
+hourly forecast as a trade,alts mean span24 hi0.05 lo0.005 lately,Sharpe,-0.15,"[18.1, -36.8, -3.0]"
+hourly forecast as a trade,alts mean span72 hi0.005 lo-0.02 follow,Sharpe,-0.87,"[8.3, -139.2, -66.1]"
+hourly forecast as a trade,alts mean span72 hi0.005 lo-0.02 fade,Sharpe,0.87,"[-8.6, 139.2, 66.1]"
+hourly forecast as a trade,alts mean span72 hi0.005 lo-0.02 lately,Sharpe,-0.14,"[14.3, 46.0, -92.3]"
+hourly forecast as a trade,alts mean span72 hi0.005 lo0.0 follow,Sharpe,-0.69,"[6.9, -102.7, -59.6]"
+hourly forecast as a trade,alts mean span72 hi0.005 lo0.0 fade,Sharpe,0.52,"[-14.4, 84.7, 45.8]"
+hourly forecast as a trade,alts mean span72 hi0.005 lo0.0 lately,Sharpe,-0.78,"[11.7, -42.0, -140.4]"
+hourly forecast as a trade,alts mean span72 hi0.005 lo0.005 follow,Sharpe,-0.92,"[15.4, -142.6, -74.7]"
+hourly forecast as a trade,alts mean span72 hi0.005 lo0.005 fade,Sharpe,0.32,"[-35.5, 85.9, 21.6]"
+hourly forecast as a trade,alts mean span72 hi0.005 lo0.005 lately,Sharpe,-0.94,"[8.5, -54.8, -156.0]"
+hourly forecast as a trade,alts mean span72 hi0.01 lo-0.02 follow,Sharpe,-0.87,"[8.3, -139.2, -66.1]"
+hourly forecast as a trade,alts mean span72 hi0.01 lo-0.02 fade,Sharpe,0.87,"[-8.6, 139.2, 66.1]"
+hourly forecast as a trade,alts mean span72 hi0.01 lo-0.02 lately,Sharpe,-0.14,"[14.3, 46.0, -92.3]"
+hourly forecast as a trade,alts mean span72 hi0.01 lo0.0 follow,Sharpe,-0.69,"[4.5, -102.3, -54.6]"
+hourly forecast as a trade,alts mean span72 hi0.01 lo0.0 fade,Sharpe,0.55,"[-9.6, 89.1, 43.8]"
+hourly forecast as a trade,alts mean span72 hi0.01 lo0.0 lately,Sharpe,-0.67,"[25.2, -42.0, -127.3]"
+hourly forecast as a trade,alts mean span72 hi0.01 lo0.005 follow,Sharpe,-1.03,"[13.9, -153.4, -80.3]"
+hourly forecast as a trade,alts mean span72 hi0.01 lo0.005 fade,Sharpe,0.75,"[-23.8, 126.1, 58.4]"
+hourly forecast as a trade,alts mean span72 hi0.01 lo0.005 lately,Sharpe,-0.9,"[22.5, -76.8, -132.4]"
+hourly forecast as a trade,alts mean span72 hi0.02 lo-0.02 follow,Sharpe,-0.87,"[8.3, -139.2, -66.1]"
+hourly forecast as a trade,alts mean span72 hi0.02 lo-0.02 fade,Sharpe,0.87,"[-8.6, 139.2, 66.1]"
+hourly forecast as a trade,alts mean span72 hi0.02 lo-0.02 lately,Sharpe,-0.14,"[14.3, 46.0, -92.3]"
+hourly forecast as a trade,alts mean span72 hi0.02 lo0.0 follow,Sharpe,-0.96,"[-6.4, -128.5, -70.8]"
+hourly forecast as a trade,alts mean span72 hi0.02 lo0.0 fade,Sharpe,0.86,"[1.9, 119.5, 61.5]"
+hourly forecast as a trade,alts mean span72 hi0.02 lo0.0 lately,Sharpe,-0.54,"[23.2, -17.0, -115.8]"
+hourly forecast as a trade,alts mean span72 hi0.02 lo0.005 follow,Sharpe,-1.09,"[17.2, -174.7, -63.2]"
+hourly forecast as a trade,alts mean span72 hi0.02 lo0.005 fade,Sharpe,0.9,"[-25.9, 158.2, 50.0]"
+hourly forecast as a trade,alts mean span72 hi0.02 lo0.005 lately,Sharpe,-0.5,"[28.3, -15.7, -109.5]"
+hourly forecast as a trade,alts mean span72 hi0.03 lo-0.02 follow,Sharpe,-0.87,"[8.3, -139.2, -66.1]"
+hourly forecast as a trade,alts mean span72 hi0.03 lo-0.02 fade,Sharpe,0.87,"[-8.6, 139.2, 66.1]"
+hourly forecast as a trade,alts mean span72 hi0.03 lo-0.02 lately,Sharpe,-0.25,"[33.2, -2.9, -82.1]"
+hourly forecast as a trade,alts mean span72 hi0.03 lo0.0 follow,Sharpe,-0.96,"[-21.9, -101.4, -68.1]"
+hourly forecast as a trade,alts mean span72 hi0.03 lo0.0 fade,Sharpe,0.87,"[17.4, 92.7, 62.1]"
+hourly forecast as a trade,alts mean span72 hi0.03 lo0.0 lately,Sharpe,-0.6,"[5.3, -72.1, -42.8]"
+hourly forecast as a trade,alts mean span72 hi0.03 lo0.005 follow,Sharpe,-0.69,"[-9.9, -82.5, -34.2]"
+hourly forecast as a trade,alts mean span72 hi0.03 lo0.005 fade,Sharpe,0.54,"[4.2, 68.4, 26.4]"
+hourly forecast as a trade,alts mean span72 hi0.03 lo0.005 lately,Sharpe,-0.52,"[-1.9, -41.5, -45.7]"
+hourly forecast as a trade,alts mean span72 hi0.05 lo-0.02 follow,Sharpe,-0.87,"[8.3, -139.2, -66.1]"
+hourly forecast as a trade,alts mean span72 hi0.05 lo-0.02 fade,Sharpe,0.87,"[-8.6, 139.2, 66.1]"
+hourly forecast as a trade,alts mean span72 hi0.05 lo-0.02 lately,Sharpe,0.4,"[79.6, -16.0, -11.0]"
+hourly forecast as a trade,alts mean span72 hi0.05 lo0.0 follow,Sharpe,-0.11,"[31.3, -54.6, 6.6]"
+hourly forecast as a trade,alts mean span72 hi0.05 lo0.0 fade,Sharpe,0.06,"[-35.2, 51.9, -7.8]"
+hourly forecast as a trade,alts mean span72 hi0.05 lo0.0 lately,Sharpe,0.28,"[61.7, -17.4, -9.7]"
+hourly forecast as a trade,alts mean span72 hi0.05 lo0.005 follow,Sharpe,0.18,"[38.3, -23.9, 10.4]"
+hourly forecast as a trade,alts mean span72 hi0.05 lo0.005 fade,Sharpe,-0.25,"[-42.8, 20.6, -11.6]"
+hourly forecast as a trade,alts mean span72 hi0.05 lo0.005 lately,Sharpe,0.44,"[58.8, 1.2, -9.2]"
+"IDX leaders, fill at the close",idx_exec3 N5 tm2.5 kq0.8 close,CAGR,64.27,base 60.48; WRONG: ignores limit locks
+"IDX leaders, fill at the close",idx_exec3 N5 tm2.5 kq0.8 sell,CAGR,63.01,base 60.48; WRONG: ignores limit locks
+"IDX leaders, fill at the close",idx_exec3 N5 tm2.5 kq0.9 close,CAGR,66.64,base 62.13; WRONG: ignores limit locks
+"IDX leaders, fill at the close",idx_exec3 N5 tm2.5 kq0.9 sell,CAGR,64.99,base 62.13; WRONG: ignores limit locks
+"IDX leaders, fill at the close",idx_exec3 N5 tm3.0 kq0.8 close,CAGR,62.58,base 60.29; WRONG: ignores limit locks
+"IDX leaders, fill at the close",idx_exec3 N5 tm3.0 kq0.8 sell,CAGR,61.61,base 60.29; WRONG: ignores limit locks
+"IDX leaders, fill at the close",idx_exec3 N5 tm3.0 kq0.9 close,CAGR,59.43,base 57.71; WRONG: ignores limit locks
+"IDX leaders, fill at the close",idx_exec3 N5 tm3.0 kq0.9 sell,CAGR,58.54,base 57.71; WRONG: ignores limit locks
+"IDX leaders, fill at the close",idx_exec3 N10 tm2.5 kq0.8 close,CAGR,50.71,base 46.66; WRONG: ignores limit locks
+"IDX leaders, fill at the close",idx_exec3 N10 tm2.5 kq0.8 sell,CAGR,48.88,base 46.66; WRONG: ignores limit locks
+"IDX leaders, fill at the close",idx_exec3 N10 tm2.5 kq0.9 close,CAGR,59.46,base 53.91; WRONG: ignores limit locks
+"IDX leaders, fill at the close",idx_exec3 N10 tm2.5 kq0.9 sell,CAGR,57.44,base 53.91; WRONG: ignores limit locks
+"IDX leaders, fill at the close",idx_exec3 N10 tm3.0 kq0.8 close,CAGR,61.64,base 57.56; WRONG: ignores limit locks
+"IDX leaders, fill at the close",idx_exec3 N10 tm3.0 kq0.8 sell,CAGR,60.8,base 57.56; WRONG: ignores limit locks
+"IDX leaders, fill at the close",idx_exec3 N10 tm3.0 kq0.9 close,CAGR,61.52,base 57.5; WRONG: ignores limit locks
+"IDX leaders, fill at the close",idx_exec3 N10 tm3.0 kq0.9 sell,CAGR,60.44,base 57.5; WRONG: ignores limit locks
+"IDX leaders, fill at the close",idx_exec3 N20 tm2.5 kq0.8 close,CAGR,34.33,base 30.88; WRONG: ignores limit locks
+"IDX leaders, fill at the close",idx_exec3 N20 tm2.5 kq0.8 sell,CAGR,32.9,base 30.88; WRONG: ignores limit locks
+"IDX leaders, fill at the close",idx_exec3 N20 tm2.5 kq0.9 close,CAGR,35.5,base 30.38; WRONG: ignores limit locks
+"IDX leaders, fill at the close",idx_exec3 N20 tm2.5 kq0.9 sell,CAGR,32.99,base 30.38; WRONG: ignores limit locks
+"IDX leaders, fill at the close",idx_exec3 N20 tm3.0 kq0.8 close,CAGR,37.38,base 35.2; WRONG: ignores limit locks
+"IDX leaders, fill at the close",idx_exec3 N20 tm3.0 kq0.8 sell,CAGR,36.74,base 35.2; WRONG: ignores limit locks
+"IDX leaders, fill at the close",idx_exec3 N20 tm3.0 kq0.9 close,CAGR,40.62,base 37.86; WRONG: ignores limit locks
+"IDX leaders, fill at the close",idx_exec3 N20 tm3.0 kq0.9 sell,CAGR,39.84,base 37.86; WRONG: ignores limit locks
+"IDX leaders, fill at the close",idx_exec4 N5 tm2.5 kq0.8 both,CAGR,60.74465557879027,base 60.47730797640671; limit locks respected
+"IDX leaders, fill at the close",idx_exec4 N5 tm2.5 kq0.8 sell,CAGR,59.896682818605186,base 60.47730797640671; limit locks respected
+"IDX leaders, fill at the close",idx_exec4 N5 tm2.5 kq0.8 buy,CAGR,61.393477372574054,base 60.47730797640671; limit locks respected
+"IDX leaders, fill at the close",idx_exec4 N5 tm2.5 kq0.8 half,CAGR,60.56190176031797,base 60.47730797640671; limit locks respected
+"IDX leaders, fill at the close",idx_exec4 N5 tm2.5 kq0.9 both,CAGR,62.96422897049694,base 62.134181836490555; limit locks respected
+"IDX leaders, fill at the close",idx_exec4 N5 tm2.5 kq0.9 sell,CAGR,61.763354586823894,base 62.134181836490555; limit locks respected
+"IDX leaders, fill at the close",idx_exec4 N5 tm2.5 kq0.9 buy,CAGR,62.9954963424705,base 62.134181836490555; limit locks respected
+"IDX leaders, fill at the close",idx_exec4 N5 tm2.5 kq0.9 half,CAGR,62.46580014539389,base 62.134181836490555; limit locks respected
+"IDX leaders, fill at the close",idx_exec4 N5 tm3.0 kq0.8 both,CAGR,60.00731306188356,base 60.289252064519914; limit locks respected
+"IDX leaders, fill at the close",idx_exec4 N5 tm3.0 kq0.8 sell,CAGR,59.02597301640318,base 60.289252064519914; limit locks respected
+"IDX leaders, fill at the close",idx_exec4 N5 tm3.0 kq0.8 buy,CAGR,61.41540770330427,base 60.289252064519914; limit locks respected
+"IDX leaders, fill at the close",idx_exec4 N5 tm3.0 kq0.8 half,CAGR,60.45800965152972,base 60.289252064519914; limit locks respected
+"IDX leaders, fill at the close",idx_exec4 N5 tm3.0 kq0.9 both,CAGR,57.20029872451102,base 57.71001082098381; limit locks respected
+"IDX leaders, fill at the close",idx_exec4 N5 tm3.0 kq0.9 sell,CAGR,55.78327991611714,base 57.71001082098381; limit locks respected
+"IDX leaders, fill at the close",idx_exec4 N5 tm3.0 kq0.9 buy,CAGR,58.727574797787405,base 57.71001082098381; limit locks respected
+"IDX leaders, fill at the close",idx_exec4 N5 tm3.0 kq0.9 half,CAGR,57.57908240578977,base 57.71001082098381; limit locks respected
+"IDX leaders, fill at the close",idx_exec4 N10 tm2.5 kq0.8 both,CAGR,46.750148606772804,base 46.66480279821039; limit locks respected
+"IDX leaders, fill at the close",idx_exec4 N10 tm2.5 kq0.8 sell,CAGR,45.66530301848659,base 46.66480279821039; limit locks respected
+"IDX leaders, fill at the close",idx_exec4 N10 tm2.5 kq0.8 buy,CAGR,48.01414653756122,base 46.66480279821039; limit locks respected
+"IDX leaders, fill at the close",idx_exec4 N10 tm2.5 kq0.8 half,CAGR,46.6019783342321,base 46.66480279821039; limit locks respected
+"IDX leaders, fill at the close",idx_exec4 N10 tm2.5 kq0.9 both,CAGR,54.31382172413181,base 53.91078186003959; limit locks respected
+"IDX leaders, fill at the close",idx_exec4 N10 tm2.5 kq0.9 sell,CAGR,52.901977017394586,base 53.91078186003959; limit locks respected
+"IDX leaders, fill at the close",idx_exec4 N10 tm2.5 kq0.9 buy,CAGR,55.011065662605915,base 53.91078186003959; limit locks respected
+"IDX leaders, fill at the close",idx_exec4 N10 tm2.5 kq0.9 half,CAGR,53.99478152052486,base 53.91078186003959; limit locks respected
+"IDX leaders, fill at the close",idx_exec4 N10 tm3.0 kq0.8 both,CAGR,56.58202252283688,base 57.56484519852598; limit locks respected
+"IDX leaders, fill at the close",idx_exec4 N10 tm3.0 kq0.8 sell,CAGR,56.89975454313896,base 57.56484519852598; limit locks respected
+"IDX leaders, fill at the close",idx_exec4 N10 tm3.0 kq0.8 buy,CAGR,58.32590735468413,base 57.56484519852598; limit locks respected
+"IDX leaders, fill at the close",idx_exec4 N10 tm3.0 kq0.8 half,CAGR,57.399239760949364,base 57.56484519852598; limit locks respected
+"IDX leaders, fill at the close",idx_exec4 N10 tm3.0 kq0.9 both,CAGR,56.800097863675745,base 57.496112200885506; limit locks respected
+"IDX leaders, fill at the close",idx_exec4 N10 tm3.0 kq0.9 sell,CAGR,56.21238173888374,base 57.496112200885506; limit locks respected
+"IDX leaders, fill at the close",idx_exec4 N10 tm3.0 kq0.9 buy,CAGR,58.50326212759318,base 57.496112200885506; limit locks respected
+"IDX leaders, fill at the close",idx_exec4 N10 tm3.0 kq0.9 half,CAGR,56.95092670739981,base 57.496112200885506; limit locks respected
+"IDX leaders, fill at the close",idx_exec4 N20 tm2.5 kq0.8 both,CAGR,31.580104853343126,base 30.876824717974284; limit locks respected
+"IDX leaders, fill at the close",idx_exec4 N20 tm2.5 kq0.8 sell,CAGR,30.03186058214804,base 30.876824717974284; limit locks respected
+"IDX leaders, fill at the close",idx_exec4 N20 tm2.5 kq0.8 buy,CAGR,32.77442265014925,base 30.876824717974284; limit locks respected
+"IDX leaders, fill at the close",idx_exec4 N20 tm2.5 kq0.8 half,CAGR,31.600802201090982,base 30.876824717974284; limit locks respected
+"IDX leaders, fill at the close",idx_exec4 N20 tm2.5 kq0.9 both,CAGR,32.03205134016862,base 30.3814940059004; limit locks respected
+"IDX leaders, fill at the close",idx_exec4 N20 tm2.5 kq0.9 sell,CAGR,30.748309197771874,base 30.3814940059004; limit locks respected
+"IDX leaders, fill at the close",idx_exec4 N20 tm2.5 kq0.9 buy,CAGR,31.57164221450659,base 30.3814940059004; limit locks respected
+"IDX leaders, fill at the close",idx_exec4 N20 tm2.5 kq0.9 half,CAGR,31.606033963734824,base 30.3814940059004; limit locks respected
+"IDX leaders, fill at the close",idx_exec4 N20 tm3.0 kq0.8 both,CAGR,35.241500428471674,base 35.195516574713245; limit locks respected
+"IDX leaders, fill at the close",idx_exec4 N20 tm3.0 kq0.8 sell,CAGR,34.2466744561799,base 35.195516574713245; limit locks respected
+"IDX leaders, fill at the close",idx_exec4 N20 tm3.0 kq0.8 buy,CAGR,36.09289519290164,base 35.195516574713245; limit locks respected
+"IDX leaders, fill at the close",idx_exec4 N20 tm3.0 kq0.8 half,CAGR,35.237055130956165,base 35.195516574713245; limit locks respected
+"IDX leaders, fill at the close",idx_exec4 N20 tm3.0 kq0.9 both,CAGR,38.11804907950454,base 37.85750648865178; limit locks respected
+"IDX leaders, fill at the close",idx_exec4 N20 tm3.0 kq0.9 sell,CAGR,37.23397057472977,base 37.85750648865178; limit locks respected
+"IDX leaders, fill at the close",idx_exec4 N20 tm3.0 kq0.9 buy,CAGR,38.674252891787766,base 37.85750648865178; limit locks respected
+"IDX leaders, fill at the close",idx_exec4 N20 tm3.0 kq0.9 half,CAGR,37.826461528950304,base 37.85750648865178; limit locks respected
+scoreboard side,intraday k1 follow,see sidevote.py,,
+scoreboard side,intraday k1 fade,see sidevote.py,,
+scoreboard side,swing k1 follow,see sidevote.py,,
+scoreboard side,swing k1 fade,see sidevote.py,,
+scoreboard side,intraday k3 follow,see sidevote.py,,
+scoreboard side,intraday k3 fade,see sidevote.py,,
+scoreboard side,swing k3 follow,see sidevote.py,,
+scoreboard side,swing k3 fade,see sidevote.py,,
+scoreboard side,intraday k7 follow,see sidevote.py,,
+scoreboard side,intraday k7 fade,see sidevote.py,,
+scoreboard side,swing k7 follow,see sidevote.py,,
+scoreboard side,swing k7 fade,see sidevote.py,,
+scoreboard side,intraday k14 follow,see sidevote.py,,
+scoreboard side,intraday k14 fade,see sidevote.py,,
+scoreboard side,swing k14 follow,see sidevote.py,,
+scoreboard side,swing k14 fade,see sidevote.py,,
+scoreboard side,intraday k30 follow,see sidevote.py,,
+scoreboard side,intraday k30 fade,see sidevote.py,,
+scoreboard side,swing k30 follow,see sidevote.py,,
+scoreboard side,swing k30 fade,see sidevote.py,,
+scoreboard side,intraday k60 follow,see sidevote.py,,
+scoreboard side,intraday k60 fade,see sidevote.py,,
+scoreboard side,swing k60 follow,see sidevote.py,,
+scoreboard side,swing k60 fade,see sidevote.py,,
+scoreboard vs index,limit k1 score,see sidevote2.py,,
+scoreboard vs index,limit k1 index,see sidevote2.py,,
+scoreboard vs index,limit k1 disagree,see sidevote2.py,,
+scoreboard vs index,market k1 score,see sidevote2.py,,
+scoreboard vs index,market k1 index,see sidevote2.py,,
+scoreboard vs index,market k1 disagree,see sidevote2.py,,
+scoreboard vs index,limit k3 score,see sidevote2.py,,
+scoreboard vs index,limit k3 index,see sidevote2.py,,
+scoreboard vs index,limit k3 disagree,see sidevote2.py,,
+scoreboard vs index,market k3 score,see sidevote2.py,,
+scoreboard vs index,market k3 index,see sidevote2.py,,
+scoreboard vs index,market k3 disagree,see sidevote2.py,,
+scoreboard vs index,limit k7 score,see sidevote2.py,,
+scoreboard vs index,limit k7 index,see sidevote2.py,,
+scoreboard vs index,limit k7 disagree,see sidevote2.py,,
+scoreboard vs index,market k7 score,see sidevote2.py,,
+scoreboard vs index,market k7 index,see sidevote2.py,,
+scoreboard vs index,market k7 disagree,see sidevote2.py,,
+scoreboard vs index,limit k14 score,see sidevote2.py,,
+scoreboard vs index,limit k14 index,see sidevote2.py,,
+scoreboard vs index,limit k14 disagree,see sidevote2.py,,
+scoreboard vs index,market k14 score,see sidevote2.py,,
+scoreboard vs index,market k14 index,see sidevote2.py,,
+scoreboard vs index,market k14 disagree,see sidevote2.py,,
+scoreboard vs index,limit k30 score,see sidevote2.py,,
+scoreboard vs index,limit k30 index,see sidevote2.py,,
+scoreboard vs index,limit k30 disagree,see sidevote2.py,,
+scoreboard vs index,market k30 score,see sidevote2.py,,
+scoreboard vs index,market k30 index,see sidevote2.py,,
+scoreboard vs index,market k30 disagree,see sidevote2.py,,
+dip book first pass,k1 both,see dipbook.py,,
+dip book first pass,k1 long,see dipbook.py,,
+dip book first pass,k1 short,see dipbook.py,,
+dip book first pass,k3 both,see dipbook.py,,
+dip book first pass,k3 long,see dipbook.py,,
+dip book first pass,k3 short,see dipbook.py,,
+dip book first pass,k7 both,see dipbook.py,,
+dip book first pass,k7 long,see dipbook.py,,
+dip book first pass,k7 short,see dipbook.py,,
+dip book first pass,k14 both,see dipbook.py,,
+dip book first pass,k14 long,see dipbook.py,,
+dip book first pass,k14 short,see dipbook.py,,
+dip book first pass,prot,see dipbook.py,,
+dip book first pass,market entry,see dipbook.py,,
+dip book first pass,all long,see dipbook.py,,
+dip book first pass,all short,see dipbook.py,,
+coin after event,intraday long made,see coinevents.py,,
+coin after event,intraday long filled,see coinevents.py,,
+coin after event,intraday long stopped,see coinevents.py,,
+coin after event,intraday long won,see coinevents.py,,
+coin after event,intraday long unfilled,see coinevents.py,,
+coin after event,intraday short made,see coinevents.py,,
+coin after event,intraday short filled,see coinevents.py,,
+coin after event,intraday short stopped,see coinevents.py,,
+coin after event,intraday short won,see coinevents.py,,
+coin after event,intraday short unfilled,see coinevents.py,,
+learner,intraday top 100%,see learner.py,,
+learner,intraday top 50%,see learner.py,,
+learner,intraday top 20%,see learner.py,,
+learner,intraday top 10%,see learner.py,,
+learner,intraday top 5%,see learner.py,,
+learner,intraday top 2%,see learner.py,,
+coin after event,swing long made,see coinevents.py,,
+coin after event,swing long filled,see coinevents.py,,
+coin after event,swing long stopped,see coinevents.py,,
+coin after event,swing long won,see coinevents.py,,
+coin after event,swing long unfilled,see coinevents.py,,
+coin after event,swing short made,see coinevents.py,,
+coin after event,swing short filled,see coinevents.py,,
+coin after event,swing short stopped,see coinevents.py,,
+coin after event,swing short won,see coinevents.py,,
+coin after event,swing short unfilled,see coinevents.py,,
+learner,swing top 100%,see learner.py,,
+learner,swing top 50%,see learner.py,,
+learner,swing top 20%,see learner.py,,
+learner,swing top 10%,see learner.py,,
+learner,swing top 5%,see learner.py,,
+learner,swing top 2%,see learner.py,,
+scoreboard extremes,feature 0,see capit.py,,
+scoreboard extremes,feature 1,see capit.py,,
+scoreboard extremes,feature 2,see capit.py,,
+scoreboard extremes,feature 3,see capit.py,,
+scoreboard extremes,feature 4,see capit.py,,
+scoreboard extremes,feature 5,see capit.py,,
+scoreboard extremes,feature 6,see capit.py,,
+scoreboard extremes,feature 7,see capit.py,,
+scoreboard extremes,feature 8,see capit.py,,
+scoreboard extremes,feature 9,see capit.py,,
+scoreboard extremes,feature 10,see capit.py,,
+scoreboard extremes,feature 11,see capit.py,,
+scoreboard extremes,feature 12,see capit.py,,
+scoreboard extremes,feature 13,see capit.py,,
+scoreboard extremes,feature 14,see capit.py,,
+scoreboard extremes,feature 15,see capit.py,,
+scoreboard extremes,feature 16,see capit.py,,
+scoreboard extremes,feature 17,see capit.py,,
+scoreboard extremes,feature 18,see capit.py,,
+scoreboard extremes,feature 19,see capit.py,,
+scoreboard extremes,feature 20,see capit.py,,
+scoreboard extremes,feature 21,see capit.py,,
+scoreboard extremes,feature 22,see capit.py,,
+paper claims on history,"cell 0 (hour, level, stop width)",see plans.py,,
+paper claims on history,"cell 1 (hour, level, stop width)",see plans.py,,
+paper claims on history,"cell 2 (hour, level, stop width)",see plans.py,,
+paper claims on history,"cell 3 (hour, level, stop width)",see plans.py,,
+paper claims on history,"cell 4 (hour, level, stop width)",see plans.py,,
+paper claims on history,"cell 5 (hour, level, stop width)",see plans.py,,
+paper claims on history,"cell 6 (hour, level, stop width)",see plans.py,,
+paper claims on history,"cell 7 (hour, level, stop width)",see plans.py,,
+paper claims on history,"cell 8 (hour, level, stop width)",see plans.py,,
+paper claims on history,"cell 9 (hour, level, stop width)",see plans.py,,
+paper claims on history,"cell 10 (hour, level, stop width)",see plans.py,,
+paper claims on history,"cell 11 (hour, level, stop width)",see plans.py,,
+paper claims on history,"cell 12 (hour, level, stop width)",see plans.py,,
+paper claims on history,"cell 13 (hour, level, stop width)",see plans.py,,
+paper claims on history,"cell 14 (hour, level, stop width)",see plans.py,,
+paper claims on history,"cell 15 (hour, level, stop width)",see plans.py,,
+paper claims on history,"cell 16 (hour, level, stop width)",see plans.py,,
+paper claims on history,"cell 17 (hour, level, stop width)",see plans.py,,
+paper claims on history,"cell 18 (hour, level, stop width)",see plans.py,,
+paper claims on history,"cell 19 (hour, level, stop width)",see plans.py,,
+paper claims on history,"cell 20 (hour, level, stop width)",see plans.py,,
+paper claims on history,"cell 21 (hour, level, stop width)",see plans.py,,
+paper claims on history,"cell 22 (hour, level, stop width)",see plans.py,,
+paper claims on history,"cell 23 (hour, level, stop width)",see plans.py,,
+paper claims on history,"cell 24 (hour, level, stop width)",see plans.py,,
+paper claims on history,"cell 25 (hour, level, stop width)",see plans.py,,
+paper claims on history,"cell 26 (hour, level, stop width)",see plans.py,,
+paper claims on history,"cell 27 (hour, level, stop width)",see plans.py,,
+paper claims on history,"cell 28 (hour, level, stop width)",see plans.py,,
+paper claims on history,"cell 29 (hour, level, stop width)",see plans.py,,
+paper claims on history,"cell 30 (hour, level, stop width)",see plans.py,,
+paper claims on history,"cell 31 (hour, level, stop width)",see plans.py,,
+paper claims on history,"cell 32 (hour, level, stop width)",see plans.py,,
+paper claims on history,"cell 33 (hour, level, stop width)",see plans.py,,
+paper claims on history,"cell 34 (hour, level, stop width)",see plans.py,,
+paper claims on history,"cell 35 (hour, level, stop width)",see plans.py,,
+paper claims on history,"cell 36 (hour, level, stop width)",see plans.py,,
+paper claims on history,"cell 37 (hour, level, stop width)",see plans.py,,
+paper claims on history,"cell 38 (hour, level, stop width)",see plans.py,,
+paper claims on history,"cell 39 (hour, level, stop width)",see plans.py,,
+paper claims on history,"cell 40 (hour, level, stop width)",see plans.py,,
+paper claims on history,"cell 41 (hour, level, stop width)",see plans.py,,
+paper claims on history,"cell 42 (hour, level, stop width)",see plans.py,,
+paper claims on history,"cell 43 (hour, level, stop width)",see plans.py,,
+paper claims on history,"cell 44 (hour, level, stop width)",see plans.py,,
+paper claims on history,"cell 45 (hour, level, stop width)",see plans.py,,
+paper claims on history,"cell 46 (hour, level, stop width)",see plans.py,,
+paper claims on history,"cell 47 (hour, level, stop width)",see plans.py,,
+paper claims on history,"cell 48 (hour, level, stop width)",see plans.py,,
+paper claims on history,"cell 49 (hour, level, stop width)",see plans.py,,
+paper claims on history,"cell 50 (hour, level, stop width)",see plans.py,,
+paper claims on history,"cell 51 (hour, level, stop width)",see plans.py,,
+paper claims on history,"cell 52 (hour, level, stop width)",see plans.py,,
+paper claims on history,"cell 53 (hour, level, stop width)",see plans.py,,
+paper claims on history,"cell 54 (hour, level, stop width)",see plans.py,,
+paper claims on history,"cell 55 (hour, level, stop width)",see plans.py,,
+paper claims on history,"cell 56 (hour, level, stop width)",see plans.py,,
+paper claims on history,"cell 57 (hour, level, stop width)",see plans.py,,
+paper claims on history,"cell 58 (hour, level, stop width)",see plans.py,,
+paper claims on history,"cell 59 (hour, level, stop width)",see plans.py,,
+paper claims on history,"cell 60 (hour, level, stop width)",see plans.py,,
+paper claims on history,"cell 61 (hour, level, stop width)",see plans.py,,
+paper claims on history,"cell 62 (hour, level, stop width)",see plans.py,,
+paper claims on history,"cell 63 (hour, level, stop width)",see plans.py,,
+paper claims on history,"cell 64 (hour, level, stop width)",see plans.py,,
+paper claims on history,"cell 65 (hour, level, stop width)",see plans.py,,
+paper claims on history,"cell 66 (hour, level, stop width)",see plans.py,,
+paper claims on history,"cell 67 (hour, level, stop width)",see plans.py,,
+paper claims on history,"cell 68 (hour, level, stop width)",see plans.py,,
+paper claims on history,"cell 69 (hour, level, stop width)",see plans.py,,
+paper claims on history,"cell 70 (hour, level, stop width)",see plans.py,,
+paper claims on history,"cell 71 (hour, level, stop width)",see plans.py,,
+paper claims on history,"cell 72 (hour, level, stop width)",see plans.py,,
+paper claims on history,"cell 73 (hour, level, stop width)",see plans.py,,
+paper claims on history,"cell 74 (hour, level, stop width)",see plans.py,,
+paper claims on history,"cell 75 (hour, level, stop width)",see plans.py,,
+paper claims on history,"cell 76 (hour, level, stop width)",see plans.py,,
+paper claims on history,"cell 77 (hour, level, stop width)",see plans.py,,
+"IDX leaders, fill at the close",idx_exec2 version 0,see idx_exec2.py,,
+"IDX leaders, fill at the close",idx_exec2 version 1,see idx_exec2.py,,
+"IDX leaders, fill at the close",idx_exec2 version 2,see idx_exec2.py,,
+"IDX leaders, fill at the close",idx_exec2 version 3,see idx_exec2.py,,
+"IDX leaders, fill at the close",idx_exec2 version 4,see idx_exec2.py,,
+"IDX leaders, fill at the close",idx_exec2 version 5,see idx_exec2.py,,

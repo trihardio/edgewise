@@ -1,0 +1,6 @@
+Frozen 2026-12-22T11:50:14Z (winner picker), before this rule was run on any December 2026 price. The market's -12.9% that month was already known from dec.py.
+Rule: average of the 48 cells in pick2.py, long the picks, short the top 100 equally; last refit 1 Oct 2026.
+ac83c57b86e209e509b3144d5dbe4acfa33410d0d29aa1fbe6bf957d4d5279be  pick.py
+6b1eb0be21ebaef1f2f167f114664a508bea004bcab809bd802068cf69b910e1  pick2.py
+a870758e9a203491eaca989a631034503429e1caa4d95c8df1cedc61374a49dd  data/pick.parquet
+5b15b19e0d6ba808ce5901b5a44ff5b21829035da01be048aa5a679f345394ba  data/T_pick.parquet

@@ -1,0 +1,15 @@
+live alone                             sr 1.31 cagr  22.0 dd 14.6 vol 16.2 m+ 61 | 22:+13 23:+7 24:+36 25:+38 26:+18
+  + trend                              sr 1.66 cagr  28.6 dd 17.2 vol 15.9 m+ 61 | 22:+3 23:+29 24:+56 25:+38 26:+20
+  + vol target + band                  sr 1.81 cagr  28.7 dd 15.4 vol 14.5 m+ 68 | 22:+10 23:+40 24:+42 25:+29 26:+23
+  + resting orders                     sr 2.00 cagr  32.3 dd 15.4 vol 14.5 m+ 69 | 22:+13 23:+46 24:+46 25:+32 26:+25
+blind alone                            sr 1.57 cagr  29.4 dd 15.2 vol 17.4 m+ 71 | 22:+15 23:+12 24:+32 25:+64 26:+28
+  + trend                              sr 1.92 cagr  36.2 dd 14.7 vol 16.9 m+ 76 | 22:+5 23:+35 24:+51 25:+64 26:+30
+  + vol target + band                  sr 2.09 cagr  34.9 dd 10.7 vol 14.9 m+ 75 | 22:+15 23:+43 24:+43 25:+48 26:+26
+  + resting orders                     sr 2.21 cagr  37.5 dd 10.4 vol 14.9 m+ 75 | 22:+18 23:+47 24:+44 25:+50 26:+27
+v2 alone                               sr 1.90 cagr  34.5 dd 13.5 vol 16.3 m+ 66 | 22:+23 23:+18 24:+36 25:+64 26:+33
+  + trend                              sr 2.31 cagr  41.7 dd 13.6 vol 15.6 m+ 78 | 22:+12 23:+43 24:+56 25:+64 26:+35
+  + vol target + band                  sr 2.50 cagr  43.0 dd  9.8 vol 14.8 m+ 83 | 22:+22 23:+54 24:+46 25:+58 26:+34
+  + resting orders                     sr 2.61 cagr  45.5 dd  9.8 vol 14.8 m+ 85 | 22:+25 23:+58 24:+48 25:+60 26:+35
+trend alone at 15% vol                 sr 0.67 cagr   8.1 dd 15.1 vol 12.8 m+ 39 | 22:-15 23:+35 24:+14 25:+4 26:+8
+halves 1.96 3.07 last 12m 2.72 rolling 12m min return % 6.3
+long side, short side % a year [np.float64(16.8), np.float64(24.2)]

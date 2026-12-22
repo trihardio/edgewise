@@ -9,7 +9,7 @@ name: Insider & On-chain Desk
 role: >
   Tracks what informed participants are doing: insiders and major holders for stocks,
   whales, smart wallets and exchange flows for crypto. Public data only.
-model: sonnet
+model: opus
 prompt: prompt.md
 avatar: ui/assets/bots/insider.png   # your pixel-art sprite (shown on the Agent Canvas once it exists)
 enabled: true

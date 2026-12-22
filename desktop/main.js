@@ -171,7 +171,7 @@ function openWindow(port) {
   win = new BrowserWindow({
     width: 1440, height: 900, minWidth: 1100, minHeight: 700,
     ...loadBounds(),
-    backgroundColor: '#0b0b0d', // tokens.css --chrome, so opening shows no flash of another colour
+    backgroundColor: '#0b0607', // tokens.css --chrome, so opening shows no flash of another colour
     show: false,
     ...(WIN ? {} : { titleBarStyle: 'hiddenInset' }),
     webPreferences: { contextIsolation: true, nodeIntegration: false, sandbox: true },
@@ -228,7 +228,7 @@ async function setUp() {
   try { have = JSON.parse(fs.readFileSync(marker, 'utf8')).version; } catch { /* first launch */ }
   if (have === bundle.version && fs.existsSync(venvPython)) return;
 
-  const setup = new BrowserWindow({ width: 640, height: 420, resizable: false, backgroundColor: '#0b0b0d', ...(WIN ? {} : { titleBarStyle: 'hiddenInset' }),
+  const setup = new BrowserWindow({ width: 640, height: 420, resizable: false, backgroundColor: '#0b0607', ...(WIN ? {} : { titleBarStyle: 'hiddenInset' }),
     webPreferences: { contextIsolation: true, nodeIntegration: false, sandbox: true } });
   await setup.loadFile(path.join(__dirname, 'setup.html'));
   const say = (t) => { if (!setup.isDestroyed()) setup.webContents.executeJavaScript(`document.getElementById('step').textContent = ${JSON.stringify(t)}`).catch(() => {}); };

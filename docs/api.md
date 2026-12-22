@@ -435,6 +435,10 @@ expire (D-133). Since D-175 `limit_offer` is a number for each kind and intraday
 `scanned`, `universe`, `strategies`, `fired`, `offered`, `dropped` (why setups were left out, with counts), `plans` and
 `plans_offered`, or just `error` if that scan failed. Each pick has `order` (market or limit) and `price` (the limit).
 
+`books` (D-220): the round 19 paper accounts of this market, WIN tier first; US books come with `market=crypto`. Each has `rule`, `tier`
+(`WIN` or `MOONSHOT`), `venue` (`crypto`, `us`, `idx`), `state` (`waiting`, `running`, `killed`), `since`, `equity`, `return_pct`, `max_drawdown_pct`,
+`positions`, `days`, `tested` (the reviewer's numbers) and `error`. Other keys differ by book. Accounts start at 100,000, or Rp 100 million for `idx`.
+
 ### Crypto brief: `GET /api/crypto-brief?key=`, `POST /api/crypto-brief`
 What the next 4 hours may do, and whether Bitcoin and alts are bull, bear or mixed. Rules on free data, no AI
 (`src/edgewise/brief/crypto.py` and `crypto_hourly.py`, settings in `config/crypto_brief.yaml`, D-124 and D-132).

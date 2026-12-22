@@ -286,7 +286,6 @@ export function reorder(id: string, front: boolean) {
 }
 export function hideDrawing(id: string) { updateDrawing(symbol(), id, { hidden: true }); draw.set({ selected: null }) }
 export function toggleDrawingLock(id: string) { const d = findDrawing(id); if (d) updateDrawing(symbol(), id, { locked: d.locked ? undefined : true }) }
-export function removeDrawing(id: string) { setList(listOf().filter((d) => d.id !== id)); draw.set({ selected: null }) }
 
 /** Open the settings dialog; the drawing (or plan and box look) as it is now is kept for Cancel. */
 export function openEditor(id: string, tab?: EditTab) {

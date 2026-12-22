@@ -1,0 +1,26 @@
+family,versions,window,result,end,code
+IDX disclosure titles as events (5 horizons each),142,2023-07 to 2026-12,average title class -2.1% excess after 20 sessions net of cost; accounts plan is the outlier,one kept,ix_ann_map.py
+IDX accounts-plan event cuts,12,2023-07 to 2026-12,+11.8% mean after 60 sessions against +1.0% for matched twins,kept,ix_fsplan.py ix_ma.py
+IDX accounts-plan book grid (trend filter x gate x hold x trail x slots),104,2023-07 to 2026-12,72 of 72 final versions positive; median 25.8% a year,kept,ix_plan_book.py ix_plan_roll.py
+IDX takeover / tender / rights / merger / buyback titles with a low liquidity floor,16,2023-07 to 2026-12,none above cost over 5 to 60 sessions except mandatory tender +2.5% after 20 (t 0.9),dead,ix_ma.py
+IDX interim audit flag from the monthly ratio table,5,2021 to 2026,first-time audits -2.0% excess after 60 sessions,dead (known two months too late),ix_audit.py
+IDX unusual-market-activity notices,9,2024-05 to 2026-10,-3.5% on the next session (513 events t -9),avoid flag,ix_map1.py
+IDX suspension releases,8,2024 to 2026-12,-4.9% in 3 sessions (276 events t -5.8),avoid flag,ix_map1.py
+IDX IPO age and first day,15,2020 to 2026,no positive age bucket; -8.1% excess in 20 sessions from day 121,dead as a buy,ix_map2.py
+IDX split and rights ex-dates,36,2006 to 2026,"+9.8% in the 10 sessions from ex-11 (51 events) but that date is not public then; after the ex-date -4.5% to -5.3% in 10 sessions",needs the plan date,ix_map2.py ix_split_long.py
+IDX split bought at the plan announcement,16,2023-07 to 2026-12,+10.7% held to the last cum date (16 events t 2.5),kept as a small sleeve,ix_split_plan.py
+IDX dividend windows by yield,24,2020 to 2026,yield above 10%: +4.8% before and -6.6% after the ex-date,leads to the anniversary rule,ix_div_cal.py
+IDX dividend anniversary buy,18,2006 to 2026,2020-26 +5.8% a trade (excess +6.7%); 2006-19 +2.9% (excess -0.6%),kept as a small sleeve,ix_divhunt.py
+IDX combined event book,28,2023-07 to 2026-12,14 to 49% a year,kept,idx_book.py
+IDX rolling chain choices (36 P x 6 H x 3 slot counts are re-picked each year),45,2021 to 2026-12,31.2% a year 2024-26,SURVIVOR,idx_chain.py
+Lebaran and year-end windows on the IHSG,12,1991 to 2026,last 5 sessions of the year +1.2% and up 94% of years since 2010; Lebaran 0.1% since 2010,too small,ix_div_cal.py
+Holiday effect on 20 stock indexes and gold,84,1990 to 2026,mostly gone since 2015,dead,cal_map.py
+Long Asian closures through US-listed ETFs,9,2000 to 2026,+0.8% in 3 days before; +0.3% over SPY,dead,cal2.py
+Short through a deeply negative funding stamp (15m bars),56,2020 to 2026-11,+0.36% a trade below -1.5% funding after 0.30% cost; zero at 2x cost,dead,cx_fund3.py
+Same on 1m bars,80,2020 to 2026-11,the price drops by the rate within one minute; what is left is 0.1% to 0.3%,dead,cx_fund4.py
+Depeg catcher: resting bids 2% to 20% under fair on 32 pairs,6,2019 to 2026-11,153 fills at 5% under fair at +1.8%; about 3% a year on the cash tied up; UST alone -74%,dead,cx_depeg.py
+Liquidation cascade map,12,2020-02 to 2026-11,"-9% in 4h then +4.2% in 24h",kept,cx_cascade.py
+Cascade rebound on an hourly reset basket (replaced by real fills),216,2020-02 to 2026-11,overstated by hourly resetting,replaced,cx_cascade2.py
+Cascade rebound with per-coin fills and funding,216,2020-02 to 2026-11,chain 12.9% a year,SURVIVOR (moonshot),cx_casc4.py
+New-venue first day (Coinbase / Upbit / Bithumb) event map,15,2020 to 2026-11,coin 9% to 14% behind the alt basket 30 days after Upbit or Bithumb,kept,cx_venue_map.py
+New-venue listing fade book,128,2020 to 2026-11,126 of 128 positive; chain 15.5% a year,SURVIVOR,cx_krw.py cx_krw_final.py

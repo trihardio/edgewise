@@ -1,11 +1,12 @@
 /* The forward bot panel (screener/ForwardBot.tsx): a solid slab that says what the bot is doing, holds and may do next,
    with the detail folded. Every class starts with fb-. The chip look (.scr-chip) comes from styles/base.css.
    State is always words or an icon next to its colour. */
-.fb { flex: none; min-width: 0; background: var(--bg); border-radius: var(--radius-panel); }
+.fb { flex: none; min-width: 0; background: var(--bg); box-shadow: 0 0 0 1px var(--ground); }
 .fb-top { display: flex; align-items: center; flex-wrap: wrap; gap: var(--s2) var(--s3); padding: var(--s3) var(--s4) var(--s1); font-size: 15px; font-weight: 600; }
 .fb > .plain { padding: 0 var(--s4); }
 .fb > .fb-wait, .fb > .notice { padding: var(--s2) var(--s4) var(--s4); }
 .fb-now { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: var(--s3) var(--s5); margin: 0; padding: var(--s2) var(--s4) var(--s3); }
+.fb-now, .fb-now .num { font-family: var(--font); } /* these are sentences with figures in them */
 .fb-now dt { display: flex; align-items: center; gap: 2px; font-size: var(--text-xs); color: var(--mute); min-height: 22px; }
 .fb-now dd { margin: 0; font-size: var(--text-lg); font-weight: 600; line-height: 1.35; }
 .fb-now dd + dd { font-size: var(--text-sm); font-weight: 400; color: var(--mute); line-height: 1.5; margin-top: 2px; }
@@ -50,7 +51,7 @@
 .fb-earlier { display: grid; gap: var(--s1); }
 
 .fb-picks { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: var(--s2); }
-.fb-pick { display: grid; gap: var(--s1); align-content: start; padding: var(--s2) var(--s3); background: var(--panel-2); border-radius: 10px; min-width: 0; font-size: var(--text-sm); }
+.fb-pick { display: grid; gap: var(--s1); align-content: start; padding: var(--s2) var(--s3); background: var(--panel-2); border-radius: var(--radius); min-width: 0; font-size: var(--text-sm); }
 .fb-pick header { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .fb-coin { font-size: var(--text); margin-right: var(--s1); }
 .fb-tag { display: inline-flex; align-items: center; gap: 4px; padding: 1px 7px; border: 1px solid var(--line-strong); border-radius: var(--radius); font-size: var(--text-xs); color: var(--text-2); white-space: nowrap; }

@@ -1,0 +1,10 @@
+Frozen 2026-12-22T11:16:26Z, before any December 2026 price was read by this lab.
+Rule: average of all 192 cells in menu.py (refit 1 Oct 2026), scaled to 15% volatility, 0.15% band (checks.py: T_final), and the same book at gross 1.
+656b500ab59c2f80591b738d7ba4dcd32eb8292a316a38d352fa546686db0fb4  base.py
+9c499440fabe646f25b1c4407829802162160918d9827644b70d6e8d8066a7ea  opt.py
+e949028b4e6c34476603c9c4808c04b934fbc14aaeb929e2e7c4783e2a0fd775  rff.py
+ee72bc9a6648aef61930bef20e35dda03681f6582b5a78aa07fd5f484a1e6630  sdf.py
+ac87aac4a76cfcb755df984b6654d37cae03f41f0dca5dd60773f519c05eb6ae  menu.py
+5cb37b5d96df87e9b11f213b188b1b887b73ae1d9bd9d6205b98be7972cfef1a  checks.py
+10a4584a70407031b41c6b38628bd9cee8327d6d9c91b7c180c753ca1ec08a2c  build_wide.py
+cf52d81aa1780f6d72502167d19b1fd14f0e657da2d9e323f37d406ddfbf3a38  data/T_all.parquet

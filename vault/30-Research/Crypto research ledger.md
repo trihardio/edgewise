@@ -424,3 +424,6 @@ Where two notes disagree, both are recorded. Nothing here is resolved by this le
 13. **"Not tested" against later runs.** Several "not tested" lines in early notes were later tested (List E items 1, 2, 10, 17, 18, 20, 21). The early note is not wrong for its date; check the later rounds before treating them as open.
 
 **What this ledger did not read.** The per-coin batch reports of 2026-11-23/24 (only their headline results through the lab note and decisions), raw `data/results/research/*` JSON (every figure comes from the notes), the other round 11 scouts' files in `scout/` (`cache_survey.json`, `metrics_survey.json`, `a1_tree.json` and others), the Pump Reviewer and Bot notes beyond their Decision Log entries, and Decision Log entries not listed in the source list: D-060, D-094, D-103, D-106, D-119, D-123, D-128, D-129, D-135, D-136, D-138, D-150, D-151, D-152, D-155, D-157, D-161, D-167, D-173, D-174, D-175 were read.
+
+## Round 19 (2026-12-22)
+Every survivor and all 162 dropped ideas are listed by lab in [[2026-12-22 Strategies round 19]]; read that list before testing a new idea.

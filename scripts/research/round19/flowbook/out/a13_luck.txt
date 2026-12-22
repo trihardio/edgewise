@@ -1,0 +1,4 @@
+[slot after 172s]
+4 [-0.694 -0.106  0.135 -0.222]
+49 [-0.636 -0.047  0.135 -0.177]
+real v2 net 1.9 turnover 0.089 random net mean -0.59 95th 0.12 max 0.71 | random gross 95th 0.71 max 1.27 turnover 0.135 | random + trend: mean -0.14 95th 0.42 max 0.9

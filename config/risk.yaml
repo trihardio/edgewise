@@ -53,6 +53,12 @@ backtest_gates:
   must_survive_2x_costs: true
   monte_carlo_dd95_max_pct: 35
 
+# Target, not a gate (Rassam, 2026-12-22, D-217): average net profit a trade, out of sample, hit consistently. Missing it
+# changes no grade and stops nothing; Strategy Grades shows how far each strategy is from it, year by year.
+targets:
+  expectancy_r: 1.0
+  min_trades_a_year: 10          # a year with fewer trades is not counted, for or against
+
 # A strategy must pass these in paper trading before going live (live is off anyway)
 forward_test_gates:
   min_days: 30

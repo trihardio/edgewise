@@ -7,7 +7,7 @@ name: Portfolio Manager
 role: >
   Keeps the whole book in view: positions, exposure, correlation, drawdown, performance by
   strategy/market/setup, and concrete improvements to Rassam's process and rules.
-model: sonnet
+model: opus
 prompt: prompt.md
 avatar: ui/assets/bots/portfolio.png   # your pixel-art sprite (shown on the Agent Canvas once it exists)
 enabled: true

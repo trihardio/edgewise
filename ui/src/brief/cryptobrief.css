@@ -24,14 +24,12 @@
 .cb-legend { font-size: var(--text-xs); }
 
 .cb-vote { display: inline-flex; align-items: center; gap: 4px; padding: 3px 7px; white-space: nowrap; }
-.cb-chip { padding: 2px 9px; font-size: var(--text-xs); font-weight: 600; border: 1px solid var(--line-strong); border-radius: 12px; white-space: nowrap; }
+.cb-chip { padding: 2px 9px; font-size: var(--text-xs); font-weight: 600; border: 1px solid var(--line-strong); border-radius: var(--radius); white-space: nowrap; }
 .cb-chip[data-kind='bull'] { color: var(--up); border-color: currentColor; }
 .cb-chip[data-kind='bear'] { color: var(--down); border-color: currentColor; }
 .cb-chip[data-kind='mixed'] { color: var(--ind-2); border-color: currentColor; }
 .cb-chip[data-kind='none'] { color: var(--mute); border-style: dashed; }
 
-.cb-sides { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: var(--s4); align-items: start; }
-.cb-side h3.label { display: flex; align-items: center; gap: var(--s1); }
 .cb-scroll { overflow-x: auto; }
 .cb-checks td, .cb-checks th { vertical-align: top; }
 .rep-table.cb-checks td, .rep-table.cb-checks th { text-align: left; }
@@ -43,16 +41,12 @@
 .cb-list li::marker { color: var(--faint); }
 .cb-since { font-size: var(--text-sm); color: var(--text-2); }
 .cb-ev th[scope='row'] { white-space: nowrap; }
-.cb-errors { flex-wrap: wrap; align-items: flex-start; }
-.cb-errors .cb-list { flex: 1 1 100%; }
 .cb .bf-status { flex-wrap: wrap; }
 .cb .bf-status-note { white-space: normal; flex-basis: 220px; flex-grow: 1; }
 
 /* the next 4 hours (brief/CryptoForecast.tsx): candles as on the chart, one neutral band, since red and green mean down and up */
 .cf { display: grid; gap: var(--s3); min-width: 0; }
-.cf-body { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 600px), 1fr)); gap: var(--s4); align-items: start; }
-.cf-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); font-size: var(--text-lg); font-weight: 600; }
-.cf-head .mute { font-size: var(--text-sm); font-weight: 400; }
+.cf-body { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 600px), 1fr)); gap: var(--gap); align-items: start; }
 .cf-chart { width: 100%; height: auto; max-height: 220px; display: block; }
 .cf-chart text { fill: var(--text-2); font-size: 11px; }
 .cf-now { stroke: var(--line-strong); stroke-dasharray: 3 3; }

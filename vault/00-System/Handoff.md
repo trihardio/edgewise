@@ -1,7 +1,7 @@
 ---
 type: system
 tags: [system, handoff]
-updated: 2026-12-22
+updated: 2026-12-23
 source: claude
 ---
 # Handoff
@@ -10,9 +10,71 @@ Where the last closed tab left off, for any new or running Claude tab. Written o
 ([[Trigger Words]]). Newest first; keep the latest five. This note points to the work, and the linked notes hold the
 detail. Check the state of a file before relying on a line here.
 
-## 2026-12-22, midday (tab "Lemma app UI redesign")
+## 2026-12-23, early morning (tab "Claude Opus 5.6 prompt updates", round 19)
+**Done in this tab:** round 19 from start to paper (D-220, D-221). Read [[2026-12-22 Strategies round 19]] first, then
+`scripts/research/round19/STATE.md`.
+- 25 strategies trade on paper: registry `src/edgewise/forwardtest/round19.py`, one module and one ledger each, own thread, 30 seconds apart.
+- The 20 IDX near misses of the old bot are marked to close; they fill at the open of 23 December (09:00 WIB).
+- Long bot prompts, READMEs, memory and global instructions are back. The Strategy Lab and the optimizer have six ground rules instead of limits.
+- `quant/crossvenue.py` uses Polymarket's new price history; the old address answers 410.
+
+**Not checked**
+- The first shared run at 00:02 UTC (08:02 on this Mac): every daily crypto book trades then and they share one Binance limit. Look for `error` in
+  `GET /api/forward-bot?market=crypto`, `books`.
+- A real evening of the Insider Scorecard (about 700 SEC reads from 11:30 local), a real Friday of the options book (25 December, 12:00 UTC),
+  a real 08:45 WIB top-up of the IDX event book, and whether the 20 closes filled.
+
+**Open:** cards on [[Dev Board]], Inbox: the books on a screen, 1 January and 31 March, the faults the labs found.
+
+## 2026-12-22, afternoon (tab "Trading strategy improvement and testing round", after round 18)
+**Done in this tab:** Rassam's three decisions on round 18 (D-217), live in the app on :8000. **Nothing is committed.**
+- Paper bots run with the lid shut while the Mac is fully awake (`bot.lid_closed()`).
+- [[Crypto Trend Majors]] is on paper, unpassed: `src/edgewise/forwardtest/trend_book.py`, account `trend_book.json`, opened 16:32 at
+  3.4% gross. Do not change its rule or stops: they are frozen in `scripts/research/round18/sleeves/FREEZE_trend.md`.
+- 1R a trade is a target (`config/risk.yaml`, `targets`), shown per strategy in [[Strategy Grades]]. None hits it.
+- The test suite no longer starts the live bots on the real paper files (`tests/conftest.py`). 2,119 tests pass.
+
+**Half done**
+- The overdue message in `ui/src/screener/ForwardBot.tsx` still states the old lid rule (found by the redesign tab, card on
+  [[Dev Board]]). Fix the text, then rebuild the UI.
+
+**Not checked**
+- A bot check made with the lid shut. After the next one, look for a run time in `data/portfolio/forward-bot/state.json`.
+- Whether earlier test runs placed bot trades in `data/portfolio/paper.json`.
+
+**Open**
+- The Flow Book and the trend book are on no screen; only `GET /api/forward-bot` shows them (card on [[Dev Board]]).
+- Closest lead to 1R: the strongest tenth of v10's signals (+1.09R and +1.37R), about 10 trades a year and 13.2% a year alone.
+
+**Waiting for Rassam** (cards on [[Dev Board]]): the IDX profit book F2 on paper, the shadow 4-hour-close stop, the two grading changes
+in `scripts/research/round18/audit/`, and "release" for this work.
+
+## 2026-12-22, evening (tab "Save keyword handoff")
+Replaces this tab's 06:50 entry. Read the entries below for the trading and UI work: this tab did neither.
+
+**Done in this tab:** the word "saveall" and this note (D-210); project memory (D-213): `src/edgewise/vault/recall.py`,
+`tests/test_recall.py`, the `recall` command, `make memory`. Released in `ea19905`. After that release, and not committed: this
+page's start copy now also lists the earlier handoffs, because four tabs saved on one day and only the newest was shown.
+
+**Not checked**
+- What a new chat really costs now. No chat has been opened since the change; about 80,000 tokens is an estimate (70,000 before
+  reading anything, measured, plus about 9,000 for [[Start Here]]). Read it from the first calls of the next new chat.
+- `recall` found 46 of 48 known answers. An overruled decision can still rank above the newer one, so read the dates.
+
+**In progress in other tabs:** 21 changed or new files were uncommitted when this entry was written, all from D-217 (lid rule,
+`trend_book.py`, 1R target). Leave them to their tab.
+
+**Waiting for Rassam**
+- Turn off the plugins `equity-research`, `earnings-reviewer` and `market-researcher` for this project? They were not used in any
+  of its chats, and they load at the start of each. The saving was not measured. They stay on until he answers.
+- Older calls from D-207, on [[Dev Board]] under Inbox: NQ noise-band and IDX C2-5 on paper, a Rp 1 bn floor for the IDX bot, the 8
+  hourly IDX rules, wording for unfired rows, Forced-Flow Book sizing V32.
+- [[Roadmap]]'s old ticks are still not updated.
+
+## 2026-12-22, midday, checked again 16:50 (tab "Lemma app UI redesign")
 **Done in this tab:** the whole UI redrawn and every bot prompt sharpened (D-216). Rules: `ui/DESIGN.md`; words: `ui/src/lib/glossary.ts`.
 The live app on :8000 serves the new build. The Mac and Windows downloads do not have it: they need a new `make desktop-dist` or workflow run.
+Released as commit `5527490`. This tab changed no code after it.
 
 **Not checked**
 - No bot was run after the prompt change. On the first real run, see whether the answer follows `agents/_desk/report.md`.
@@ -20,6 +82,10 @@ The live app on :8000 serves the new build. The Mac and Windows downloads do not
 
 **Open**
 - The Quant screen's S&P 500 row (ES) had no prices on 2026-12-22, cause not found. `/api/atlas` once took 67 seconds.
+- `ui/src/screener/ForwardBot.tsx` line 266 tells Rassam that overdue checks "wait while this Mac's lid is shut". Since D-217 that is
+  true only while the Mac sleeps or dark-wakes. Correct the sentence, then `make ui-build`.
+- `tests/test_screener_scan.py::test_empty_kind_says_why_and_points_to_the_other_kind` failed once in a full run on 2026-12-22, then
+  passed alone and in the next full run. Cause not proven; round 18 was rewriting files at the time.
 
 **Waiting for Rassam** (card on [[Dev Board]])
 - Should the Research Analyst always run its full team? 8 of 12 saved answers skipped it. Each full run costs more.
@@ -31,62 +97,7 @@ The live app on :8000 serves the new build. The Mac and Windows downloads do not
 - No new strategy passes and no bot changed. Backtest and grade bugs fixed, 26 IDX batches rerun, hourly forecast log stamped.
 
 **Half done**
-- The Flow Book had not rebalanced by 11:15 on 2026-12-22 (due 08:02 local): the lid was shut. Check `days` in
-  `data/portfolio/forward-bot/flow_book.json`.
+- Nothing. The Flow Book made its late rebalance at 16:20 on 2026-12-22, when the lid opened.
 
 **Waiting for Rassam** (cards on [[Dev Board]])
-- Paper bots with the lid shut while the Mac is awake? Recommended: yes.
-- Trend on majors on paper beside the Flow Book, unpassed? Recommended: yes, with its rule and stop rule frozen first.
-- The IDX profit book F2 on paper, the shadow 4-hour-close stop, the two grading changes, and 1R as target or gate.
-
-## 2026-12-22, 10:46 (tab "Model identity question", round 17)
-**Done in this tab:** round 17, closed (D-208, D-209, D-211, D-212, D-214). Results: [[2026-12-22 Strategies round 17]].
-- **On paper:** the [[Crypto Flow Book]] (`src/edgewise/forwardtest/flow_book.py`, own 100,000 USDT ledger), opened 2026-12-21
-  22:43 UTC with 80 positions.
-- **Bots:** only strategies that passed and deliberate paper tests (`proven_only`). No limit plans, no near-misses. The
-  new-listing short keeps its 1R exit.
-- **Labs** (`scripts/research/round17/`): `hit/` fails; `gap/` one small pass; `idx_hit/` one fail and one narrow pass; `venue/`
-  fails. The lead recounted each headline from the raw trades. Their unseen windows are spent.
-
-**Half done**
-- **The Flow Book's daily rebalance has not been seen yet.** It was due 00:02 UTC on 2026-12-22 and waited because the lid was shut.
-  Check `days` in `data/portfolio/forward-bot/flow_book.json` once the lid is open.
-- The IDX market dip rule (B) needs an independent review before paper. Start at `idx_hit/report.md` (card on [[Dev Board]]).
-
-**In progress in another tab** ("Trading strategy improvement and testing round")
-- Round 18, `scripts/research/round18/`, with its own `STATE.md`. It runs a blind review of the crash-gap inventory. Its folder was
-  left out of this release.
-
-**Waiting for Rassam** (cards on [[Dev Board]])
-- Should the paper bots run with the Mac's lid shut while it is fully awake? Today they wait.
-- IDX calm breakout (A) on paper although it failed its drawdown limit? Recommended: no.
-
-## 2026-12-22, 06:50 (tab "Save keyword handoff")
-**Done in this tab:** the word "saveall" and this note (D-210); project memory (D-213):
-`src/edgewise/vault/recall.py`, `tests/test_recall.py`, the `recall` command and `make memory`. No screen or trading code
-was touched.
-
-**State of the project**
-- `main` is at `f641473` and level with `origin/main`. 58 changed or new files were uncommitted before this save, from
-  D-204 to D-209 and rounds 16 and 17. Committing waits for Rassam's "release".
-- Paper bots: the IDX bot no longer buys near-misses (D-206), so it places nothing until a setup fires. The crypto bot
-  runs the Flow Book (D-208) and takes no new limit plans (D-209). Since D-211 both bots trade only strategies that
-  passed, and the leftover limit and near-miss orders are cancelled.
-
-**Was in progress in another tab** ("Model identity question"; finished, see the entry above)
-- Rassam's ask of 2026-12-22: strategies with a win rate above 65%, not faked, that still make money, with few
-  confluences. That tab set the test as years the rule never saw, after costs. First results: funding carry fails; the listing
-  short reaches 70.8% with an earlier exit at half the profit ([[2026-12-22 Strategies round 17]]). Three labs still run.
-- Its files are in `scripts/research/round17/`: `STATE.md`, `hit/`, `gap/`, `venue/` (crypto) and `idx_hit/` (IDX). Do not start the same
-  work in a second tab while it runs.
-
-**Unfinished**
-- Round 16 phase 2 on crypto: the listing short's final read is done (round 17: the untuned rule holds, tuning fails). The
-  noise-band candidate loses on its own design data and was not read further.
-- [[Roadmap]] has a dated state note since D-213; its old ticks are still not updated (card on [[Dev Board]]).
-
-**Waiting for Rassam** (D-207, details on [[Dev Board]] under Inbox)
-- NQ noise-band momentum and IDX C2-5 on paper as unpassed tests.
-- A Rp 1 bn a day floor for the IDX bot, and whether the 8 hourly IDX rules keep scanning.
-- "Setting up, not a trade" on unfired rows, and no Paper button on watch-only rows.
-- Forced-Flow Book sizing V32, once the V36 condor's paper record reaches its promotion line.
+- The IDX profit book F2 on paper, the shadow 4-hour-close stop, and the two grading changes.

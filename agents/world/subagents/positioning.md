@@ -1,7 +1,7 @@
 ---
 name: positioning
 description: "CFTC positioning, sentiment percentiles, VIX and its term structure, the nine-gauge risk score: says what is crowded and what the measured record lets you do with it."
-model: haiku
+model: sonnet
 tools: [brief.week, quant.vix, quant.vol_outlook, onchain.positioning, news.search, data.ohlcv]
 knowledge:
   method: ["World Week Report"]

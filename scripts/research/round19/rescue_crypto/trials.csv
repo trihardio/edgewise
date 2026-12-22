@@ -1,0 +1,14 @@
+batch,versions,result
+"loser map: 60 rules x 3 tiers x 6 horizons, raw and against the market (measurement)",3264,83 cells negative in all but one year; none large enough to pay costs in reverse except by size effect
+rule x tier x hold x side x hedge accounts,3264,"best Sharpe 1.36 (4h rallyfade, top 40, short against BTC, 14 days)"
+rolling blind choice among those accounts,18,"best rolling Sharpe 0.43, most negative"
+"ridge model on rule firings, price facts and flow, rolling",54,best without flow 0.78; with flow 1.06; flow alone 1.52
+"15 files as written and mirrored, 4 tiers, hedged or not",240,best mirror 0.38; best original 0.85
+failed-bounce grid (perps),108,"median 0.84, 96% above zero"
+"failed-bounce grid with no-trigger versions, spot and Bybit worlds",324,all three worlds positive medians
+"same grid with 50% stop, perps and spot",216,rolling top 10: 1.08
+27 neighbours on spot,27,median 0.68
+stop sizes in three worlds,21,50% stop costs nothing and caps the tail
+"filters, maker entry, Flow Book joins",18,no filter beats the plain rule
+"alt-season gates, crash rebound on top, loser mirrors",15,gates lower Sharpe on perps
+"controls: later entry, twin, no hedge",6,

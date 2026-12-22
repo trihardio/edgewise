@@ -729,9 +729,3 @@ def compact(out: dict[str, Any], limit: int = 15) -> dict[str, Any]:
              if c["tier"] == "skip"][: max(0, limit - len(rows))]
     return {k: out[k] for k in ("run_id", "as_of", "paper_only", "summary", "scan", "book", "errors", "path")} | {
         "sectors": out.get("sectors"), "candidates": rows, "note": "Read `path` for every candidate's facts, signals and risk checks."}
-
-
-def last_run() -> Path | None:
-    files = sorted(RUNS.glob("*.json"))
-    return files[-1] if files else None
-

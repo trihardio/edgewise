@@ -1,0 +1,18 @@
+family,versions,window,result,verdict,code
+"Odd coin facts: sleep signature, Benford digits, path entropy, time zone, unit price, weekday memory (18 facts, sign by rolling year)",18,2020-06 to 2026-11,"best chain Sharpe 0.52 (+6% a year), most below 0",dead,cx_facts.py cx_test.py
+"Korean crowd: Upbit share, premium, volume spike (9 facts x 3 holds x 2 universes)",54,2020-09 to 2026-11,"rolling chain negative for nearly every version; best mean of a fact -0.95 Sharpe",dead,cx_korea.py
+"IDX Rp 50 floor (5 triggers x 3 exits x 2 liquidity floors)",30,2021-11 to 2026-12,"leaving the floor: -4% to -5% a trade; volume spike at the floor: -12% to -18%",dead,idx50.py
+"IDX contagion network, laggards of a moving group (14 facts x 2 holds)",28,2006 to 2026-12,"laggards trail by 0.6% to 1.5% in 20 sessions; own momentum is stronger than the group's",dead,idx_net.py
+"US tax-loss rebound, first look",39,2010 to 2025,"up to +5.9% in 5 sessions, t 3: the lucky corner of the grid below",replaced,taxloss.py
+"US tax-loss rebound, full grid, December chosen from earlier Decembers",4536,2010 to 2025 (chain 2014 on),"+1.4% a December, t 0.3, -1.5% without 2020",dead,tax2.py tax3.py
+"Single-stock leveraged ETF rebalancing, overnight fade",4,2015 to 2026-12,"-0.38% (2024), -0.21% (2025), +0.27% (2026) a trade",dead,letf.py
+"A-H pairs, buy the H share at an unusual discount",14,2008 to 2026-12,"+11% a year gross, about 0 after Hong Kong costs, negative since 2019",dead,ah.py
+"Closed-end funds: which discount fact pays (12 facts x 3 holds)",36,1999 to 2026-12,"top fifth +13% a year gross over the average fund",kept,cef_map.py
+"Closed-end fund book, fixed swap bar, next close and next open, two cost levels",128,2003 to 2026-12,"20% to 26% a year at the close; 30% to 41% at the open (not believed)",kept,cef_book.py cef_chain.py
+"Closed-end fund book, swap bar from each fund's own cost, linear and tree forecasts",60,2003 to 2026-12,"chain 27.1% a year; all 60 averaged 23.6%; worst 18.0%",SURVIVOR,cef_up.py cef_final.py
+"Fill times on hourly bars",18,2024-02 to 2026-12,"open advantage gone by 10:30; 10:30 to close all 14% to 22%",check,cef_fill.py
+"Same-day close trade on a guessed NAV",18,2024-02 to 2026-12,"1% to 4% a year",dead,cef_now.py
+"Fund-market risk hedged with SPY, TLT, HYG",5,2006 to 2026-12,"12% to 13% a year, Sharpe 0.85 to 0.98, drawdown 38% to 51%",worse than long only,cef_hedge.py
+"Stress, luck, fund types, thin funds, dead funds, leverage",30,2006 to 2026-12,"no new picks",check,cef_final.py cef_more.py cef_data_audit.py cef_dead.py
+"Preferred-share snapback, living shares only",12,2012 to 2026-12,"23% to 35% a year, flattered by missing failures",replaced,pfd.py
+"Preferred-share snapback with 1248 dead shares put back",9,2012 to 2026-12,"6% to 19% a year, drawdown 57% to 97%",dead,pfd_dead.py pfd2.py

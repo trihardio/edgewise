@@ -24,7 +24,7 @@ export interface Palette {
   accent: string; up: string; down: string; text1: string; bg: string; raised: string; lineStrong: string; font: string
 }
 export const readPalette = (css: (name: string) => string): Palette => ({
-  accent: css('--accent'), up: css('--up'), down: css('--down'), text1: css('--text-1'), bg: css('--chart-bg'),
+  accent: css('--text-1'), up: css('--up'), down: css('--down'), text1: css('--text-1'), bg: css('--chart-bg'),
   raised: css('--raised'), lineStrong: css('--line-strong'), font: css('--font-num'),
 })
 

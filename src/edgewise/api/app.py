@@ -41,7 +41,7 @@ from edgewise.backtest import improve as improver
 from edgewise.brief import build as brief_build
 from edgewise.brief import crypto as crypto_brief
 from edgewise.brief import daily as brief_daily
-from edgewise.core import agent_files, claude_cli, usage
+from edgewise.core import agent_files, claude_cli, memo, usage
 from edgewise.core.jsonsafe import sanitize
 from edgewise.core.registry import Registry
 from edgewise.data import heatmap, movers, news, snapshot, symbol_details, symbols
@@ -402,9 +402,18 @@ def tv_drawings(symbol: str) -> JSONResponse:
 
 
 # ── routes: strategies and backtests ─────────────────────────
+def _strategy_files() -> tuple[tuple[str, int, int], ...]:
+    """Fingerprint of everything the strategy list and the grades are read from."""
+    from edgewise.strategies import editor
+
+    return memo.stamp((catalog.STRATEGIES, "**/*.yaml"), (catalog.NOTES, "*.md"), (service.API_RESULTS, "*.json"),
+                      (batch_runner.BATCH_DIR, "*.json"), (editor.TRASH, "*"))
+
+
 @app.get("/api/strategies")
 def strategies() -> JSONResponse:
-    return JSONResponse(sanitize({"strategies": catalog.catalog()}))  # summary, vault note, versions, newest result
+    # summary, vault note, versions, newest result
+    return JSONResponse(memo.kept("strategies", _strategy_files(), lambda: sanitize({"strategies": catalog.catalog()})))
 
 
 class BacktestIn(BaseModel):
@@ -506,7 +515,9 @@ def start_batch(body: BatchIn) -> dict[str, str]:
 @app.get("/api/backtests/batch")
 def list_batches(spec: str | None = Query(None, max_length=300), limit: int = Query(200, ge=1, le=1000)) -> dict[str, Any]:
     """Batch history, newest first; `spec` keeps one strategy file's runs."""
-    return {"jobs": batch_runner.list_jobs(limit, spec)}
+    now = (limit, spec, memo.stamp((batch_runner.BATCH_DIR, "*.json")))
+    return {"jobs": memo.kept("batches", now, lambda: batch_runner.list_jobs(limit, spec),
+                              keep=lambda jobs: all(j["status"] != "running" for j in jobs))}
 
 
 @app.get("/api/backtests/batch/{job_id}")
@@ -650,7 +661,7 @@ def restore_strategy(body: RestoreIn) -> dict[str, Any]:
 @app.get("/api/strategies/grades")
 def strategy_grades_route() -> JSONResponse:
     """A to F per strategy from its saved real-data backtests (synthetic left out), best first."""
-    return JSONResponse(sanitize({"grades": grade.strategy_grades()}))
+    return JSONResponse(memo.kept("grades", _strategy_files(), lambda: sanitize({"grades": grade.strategy_grades()})))
 
 
 # Improve jobs: the free grid search of backtest/improve.py (no AI) in a background thread. In memory only, so a
@@ -1067,7 +1078,7 @@ def _steps(raw: list[dict[str, Any]]) -> list[dict[str, Any]]:
 
 @app.get("/api/bots")
 def bots() -> dict[str, Any]:
-    return {"bots": [{"id": b.id, "name": b.name, "role": b.role, "model": b.model, "steps": _steps(b.workflow),
+    return {"bots": [{"id": b.id, "name": b.name, "role": b.role, "model": claude_cli.model_label(b.model), "steps": _steps(b.workflow),
                       "subagents": [{"name": n, "description": s.description}
                                     for n, s in [*b.subagents.items(), *b.borrowed.items()]]}
                      for b in Registry.load().bots.values() if b.enabled]}

@@ -1,7 +1,7 @@
 ---
 name: red-team
 description: "Builds the strongest case against the strategist's themes and views; flags every claim without a dated source and every lean presented as a forecast."
-model: sonnet
+model: opus
 tools: [brief.week, vault.read, news.search, news.breaking, data.ohlcv]
 knowledge:
   method: ["World Week Report", "Probability and Statistics for Trading"]

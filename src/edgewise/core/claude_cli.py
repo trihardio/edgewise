@@ -4,7 +4,7 @@ How it works
 - Each bot runs as one headless Claude Code session: `claude -p "<task>"` with
   · the bot's prompt.md + its workflow appended to the system prompt
   · its subagents passed with `--agents` (Claude Code spawns them itself)
-  · the bot's model (`--model sonnet|opus|haiku`), JSON output, scoped tool permissions
+  · the bot's model (`--model`, the exact version from config/settings.yaml), JSON output, scoped tool permissions
 - Auth: Claude Code uses your claude.ai (Pro/Max) login unless an API key env var is present.
   In `-p` mode an ANTHROPIC_API_KEY always wins, so with backend `claude-subscription` we strip
   it from the child environment. Don't pass `--bare` (bare mode never reads the subscription login).
@@ -48,6 +48,17 @@ DENIED = ["Bash(python -m edgewise agent *)", "Bash(.venv/bin/python -m edgewise
 
 def settings() -> dict[str, Any]:
     return yaml.safe_load((ROOT / "config" / "settings.yaml").read_text(encoding="utf-8")).get("agents", {})
+
+
+def model_id(name: str) -> str:
+    """The exact model a family name (opus, sonnet, haiku) runs on: `agents.models` in config/settings.yaml."""
+    return settings().get("models", {}).get(name, name)
+
+
+def model_label(name: str) -> str:
+    """"Sonnet 5.6" for `sonnet`, as the dashboard shows it."""
+    family, *version = model_id(name).removeprefix("claude-").split("-")
+    return f"{family.capitalize()} {'.'.join(version)}".strip()
 
 
 def _claude_name(bot: str, sub: str) -> str:
@@ -113,7 +124,7 @@ def agents_json(reg: Registry, bot: Bot, model: str | None = None, borrowed: boo
             "description": sub.description,
             "prompt": _header(bot, sub, reg) + "\n\n" + sub.prompt + (f"\n\n{note}" if note else ""),
             "tools": WRITE_SET if WRITE_TOOLS & set(sub.tools) else READ_SET,
-            "model": model or sub.model,
+            "model": model_id(model or sub.model),
         }
     return out
 
@@ -165,7 +176,7 @@ def _command(reg: Registry, bot: Bot, task: str, model: str | None, report: bool
     (`--permission-prompts none`) instead of waiting for an answer nobody gives."""
     cfg = settings()
     fmt = ["--output-format", "stream-json", "--verbose"] if stream else ["--output-format", "json"]
-    cmd = ["claude", "-p", task + (f"\n\n{note}" if note else ""), *fmt, "--model", model or bot.model,
+    cmd = ["claude", "-p", task + (f"\n\n{note}" if note else ""), *fmt, "--model", model_id(model or bot.model),
            "--append-system-prompt", system_prompt(reg, bot, report),
            "--agents", json.dumps(agents_json(reg, bot, model, note=note)),
            "--permission-mode", cfg.get("permission_mode", "acceptEdits"),
@@ -337,7 +348,7 @@ def ask(prompt: str, system: str, *, model: str = "haiku", timeout: int = 120) -
     cfg = settings()
     cwd = ROOT / "data" / "cache" / "claude-ask"
     cwd.mkdir(parents=True, exist_ok=True)
-    cmd = ["claude", "-p", prompt, "--model", model, "--output-format", "json", "--system-prompt", system,
+    cmd = ["claude", "-p", prompt, "--model", model_id(model), "--output-format", "json", "--system-prompt", system,
            "--tools", "", "--setting-sources", "project", "--strict-mcp-config", "--disable-slash-commands",
            "--permission-prompts", "none", "--no-session-persistence"]
     proc = subprocess.run(cmd, env=_clean_env(cfg), cwd=cwd, capture_output=True, text=True, timeout=timeout, check=False)

@@ -1,7 +1,7 @@
 ---
 name: strategy-coder
 description: Translates a vault strategy spec into a backtesting.py Strategy class using shared ta/ detectors.
-model: sonnet
+model: opus
 tools: [vault.read, code.write, ta.structure, ta.zones, ta.indicators, ta.sessions, ta.volume_profile, ta.volatility]
 knowledge:
   method: ["ICT", "SMC", "Orderflow", "Indicators", "Other Frameworks", "Fib 0.75 Area", "Golden Zone (Fibonacci)", "Harmonic Patterns", "Elliott Wave", "Chart Patterns", "Candlestick Patterns", "Pivot Points", "Fibonacci Retracement"]

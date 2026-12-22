@@ -1,7 +1,7 @@
 ---
 name: idx-ownership
 description: IDX ownership signals — KSEI ≥5% holder changes, director dealings, buybacks, foreign flow, broker accumulation.
-model: haiku
+model: sonnet
 tools: [filings.idx_disclosures, data.ohlcv, research.stock]
 knowledge:
   method: ["IDX Stock Analysis Metrics"]

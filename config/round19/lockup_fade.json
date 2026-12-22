@@ -1,0 +1,577 @@
+{
+ "picks": {
+  "2026": [
+   {
+    "back": 15,
+    "out": 3,
+    "filter": "both",
+    "turnover": 10000000.0
+   },
+   {
+    "back": 15,
+    "out": 0,
+    "filter": "both",
+    "turnover": 10000000.0
+   },
+   {
+    "back": 15,
+    "out": -1,
+    "filter": "win",
+    "turnover": 10000000.0
+   },
+   {
+    "back": 15,
+    "out": 0,
+    "filter": "win",
+    "turnover": 10000000.0
+   },
+   {
+    "back": 15,
+    "out": 3,
+    "filter": "both",
+    "turnover": 2000000.0
+   }
+  ],
+  "2027": [
+   {
+    "back": 15,
+    "out": 0,
+    "filter": "both",
+    "turnover": 10000000.0
+   },
+   {
+    "back": 15,
+    "out": 3,
+    "filter": "both",
+    "turnover": 10000000.0
+   },
+   {
+    "back": 15,
+    "out": 3,
+    "filter": "both",
+    "turnover": 2000000.0
+   },
+   {
+    "back": 20,
+    "out": 3,
+    "filter": "both",
+    "turnover": 2000000.0
+   },
+   {
+    "back": 15,
+    "out": -1,
+    "filter": "both",
+    "turnover": 10000000.0
+   }
+  ]
+ },
+ "ipos": {
+  "through": "2026-12-21",
+  "list": {
+   "0001850351": {
+    "filed": "2026-06-04",
+    "name": "Liftoff Mobile, Inc."
+   },
+   "0002104177": {
+    "filed": "2026-06-04",
+    "name": "Long Table Growth Corp."
+   },
+   "0002105274": {
+    "filed": "2026-06-04",
+    "name": "InterPrivate Investment Partners V, Inc."
+   },
+   "0002109150": {
+    "filed": "2026-06-04",
+    "name": "INNIO N.V."
+   },
+   "0002118195": {
+    "filed": "2026-06-04",
+    "name": "Applied Aerospace & Defense, Inc."
+   },
+   "0002091017": {
+    "filed": "2026-06-05",
+    "name": "Sunshine Silver Mining & Refining Co"
+   },
+   "0002110105": {
+    "filed": "2026-06-05",
+    "name": "Quantinuum Inc."
+   },
+   "0002131853": {
+    "filed": "2026-06-05",
+    "name": "FutureCorp Space Acquisition 1"
+   },
+   "0001921603": {
+    "filed": "2026-06-09",
+    "name": "WhiteHawk Minerals Corp."
+   },
+   "0001983324": {
+    "filed": "2026-06-09",
+    "name": "Real Messenger Corp"
+   },
+   "0002123475": {
+    "filed": "2026-06-09",
+    "name": "Snow Rothschild Acquisition Corp."
+   },
+   "0001657677": {
+    "filed": "2026-06-10",
+    "name": "Parabilis Medicines, Inc."
+   },
+   "0002110029": {
+    "filed": "2026-06-10",
+    "name": "ERock, Inc."
+   },
+   "0002128739": {
+    "filed": "2026-06-10",
+    "name": "Atlantic Acquisition Corp I"
+   },
+   "0001925062": {
+    "filed": "2026-06-11",
+    "name": "Forbright, Inc."
+   },
+   "0002104879": {
+    "filed": "2026-06-11",
+    "name": "RMG ML Sports Holdings"
+   },
+   "0001181412": {
+    "filed": "2026-06-12",
+    "name": "SPACE EXPLORATION TECHNOLOGIES CORP"
+   },
+   "0002130386": {
+    "filed": "2026-06-16",
+    "name": "Yorkville International Capital Corp."
+   },
+   "0002087965": {
+    "filed": "2026-06-17",
+    "name": "Cantor Equity Partners VII, Inc."
+   },
+   "0001531193": {
+    "filed": "2026-06-18",
+    "name": "First Carolina Financial Services, Inc."
+   },
+   "0001918102": {
+    "filed": "2026-06-18",
+    "name": "DEEP FISSION, INC."
+   },
+   "0002096755": {
+    "filed": "2026-06-18",
+    "name": "Texas Ventures Acquisition IV Corp"
+   },
+   "0002123613": {
+    "filed": "2026-06-18",
+    "name": "Kardigan, Inc."
+   },
+   "0002101470": {
+    "filed": "2026-06-22",
+    "name": "Wilco 63 Corp"
+   },
+   "0002086438": {
+    "filed": "2026-06-23",
+    "name": "Gores Holdings XI, Inc."
+   },
+   "0002125551": {
+    "filed": "2026-06-25",
+    "name": "Alpex Acquisition Corp"
+   },
+   "0002126043": {
+    "filed": "2026-06-25",
+    "name": "Cartesian Growth Corp IV"
+   },
+   "0001966041": {
+    "filed": "2026-06-26",
+    "name": "DSC Holdings Ltd."
+   },
+   "0002107018": {
+    "filed": "2026-06-26",
+    "name": "DPC Holdings PLC"
+   },
+   "0002116105": {
+    "filed": "2026-06-26",
+    "name": "Futurewave Acquisition Corp"
+   },
+   "0002096861": {
+    "filed": "2026-06-29",
+    "name": "Sinda Ltd."
+   },
+   "0002128115": {
+    "filed": "2026-06-30",
+    "name": "Ares Acquisition Corp III"
+   },
+   "0002004711": {
+    "filed": "2026-07-01",
+    "name": "Bending Spoons S.p.A."
+   },
+   "0002078037": {
+    "filed": "2026-07-01",
+    "name": "GreenVector Holdings Ltd"
+   },
+   "0001699963": {
+    "filed": "2026-07-02",
+    "name": "Neutron Holdings, Inc."
+   },
+   "0002110117": {
+    "filed": "2026-07-02",
+    "name": "ITG, Inc./DE/"
+   },
+   "0002113481": {
+    "filed": "2026-07-02",
+    "name": "Osprey Acquisition Corp. III"
+   },
+   "0002136530": {
+    "filed": "2026-07-02",
+    "name": "Meridian3 Industrials Acquisition Corp"
+   },
+   "0002139246": {
+    "filed": "2026-07-06",
+    "name": "Viking Acquisition Corp. II"
+   },
+   "0002128045": {
+    "filed": "2026-07-07",
+    "name": "Bleichroeder Acquisition Corp. III"
+   },
+   "0002129659": {
+    "filed": "2026-07-08",
+    "name": "Freedom Metals Acquisition Corp."
+   },
+   "0002123471": {
+    "filed": "2026-07-09",
+    "name": "Columbus Circle Capital Corp III"
+   },
+   "0002106436": {
+    "filed": "2026-07-10",
+    "name": "Mercator Acquisition Corp."
+   },
+   "0002120882": {
+    "filed": "2026-07-10",
+    "name": "SK hynix Inc."
+   },
+   "0002137777": {
+    "filed": "2026-07-13",
+    "name": "Research Alliance Corp IV"
+   },
+   "0002084026": {
+    "filed": "2026-07-15",
+    "name": "QumulusAI, Inc."
+   },
+   "0002129056": {
+    "filed": "2026-07-15",
+    "name": "Jones Ventures INTL Acquisition1 Corp"
+   },
+   "0002086716": {
+    "filed": "2026-07-16",
+    "name": "Standard Nuclear, Inc."
+   },
+   "0002105398": {
+    "filed": "2026-07-16",
+    "name": "Csquare, Inc."
+   },
+   "0002110119": {
+    "filed": "2026-07-17",
+    "name": "AMR Resources Acquisition Corp."
+   },
+   "0002116230": {
+    "filed": "2026-07-21",
+    "name": "Southern Cross Acquisition I Corp."
+   },
+   "0002131350": {
+    "filed": "2026-07-21",
+    "name": "B&R Technology Merger Corp."
+   },
+   "0002122392": {
+    "filed": "2026-07-24",
+    "name": "Pelican Acquisition II Corp"
+   },
+   "0001853921": {
+    "filed": "2026-07-27",
+    "name": "Scribe Therapeutics, Inc."
+   },
+   "0002133136": {
+    "filed": "2026-07-27",
+    "name": "Market Technology Acquisition Corp"
+   },
+   "0002007691": {
+    "filed": "2026-07-28",
+    "name": "Ionic Digital Inc."
+   },
+   "0002104391": {
+    "filed": "2026-07-28",
+    "name": "Catalyst Acquisition Corp."
+   },
+   "0002098395": {
+    "filed": "2026-07-29",
+    "name": "IMC Rare Earths Ltd"
+   },
+   "0002111846": {
+    "filed": "2026-07-29",
+    "name": "Game Your Game Inc."
+   },
+   "0001787117": {
+    "filed": "2026-07-30",
+    "name": "Reformation Inc."
+   },
+   "0001745648": {
+    "filed": "2026-07-31",
+    "name": "Apnimed, Inc."
+   },
+   "0002114229": {
+    "filed": "2026-07-31",
+    "name": "Churchill Capital Corp XIII"
+   },
+   "0002127043": {
+    "filed": "2026-07-31",
+    "name": "Jersey Mike's Subs Inc."
+   },
+   "0002100704": {
+    "filed": "2026-08-03",
+    "name": "East West Ave Acquisition Corp."
+   },
+   "0002080216": {
+    "filed": "2026-08-04",
+    "name": "BOA Acquisition Corp. II"
+   },
+   "0002058707": {
+    "filed": "2026-08-05",
+    "name": "Attovia Therapeutics, Inc."
+   },
+   "0002094712": {
+    "filed": "2026-08-05",
+    "name": "ARC Group Securities Acquisition I"
+   },
+   "0002131524": {
+    "filed": "2026-08-06",
+    "name": "Braveheart Bio, Inc."
+   },
+   "0002137965": {
+    "filed": "2026-08-06",
+    "name": "TCGX Acquisition Corp."
+   },
+   "0001839970": {
+    "filed": "2026-08-07",
+    "name": "BlossomHill Therapeutics, Inc."
+   },
+   "0002056611": {
+    "filed": "2026-08-07",
+    "name": "Latigo Biotherapeutics, Inc."
+   },
+   "0002104296": {
+    "filed": "2026-08-07",
+    "name": "Ticketplus Ltd."
+   },
+   "0002123955": {
+    "filed": "2026-08-07",
+    "name": "Pinnacle Acquisition Corp"
+   },
+   "0002137679": {
+    "filed": "2026-08-07",
+    "name": "OceanLight Acquisition Corp"
+   },
+   "0001903784": {
+    "filed": "2026-08-12",
+    "name": "Vogenx, Inc."
+   },
+   "0002084227": {
+    "filed": "2026-08-12",
+    "name": "Advasa Holdings, Inc."
+   },
+   "0002101240": {
+    "filed": "2026-08-13",
+    "name": "SunScout Holding Ltd"
+   },
+   "0002140030": {
+    "filed": "2026-08-13",
+    "name": "Thunder Bridge Capital Partners V, Ltd."
+   },
+   "0002006960": {
+    "filed": "2026-08-14",
+    "name": "Londian Wason New Energy Tech Inc."
+   },
+   "0002134856": {
+    "filed": "2026-08-18",
+    "name": "Xterax Corp II"
+   },
+   "0002132582": {
+    "filed": "2026-08-19",
+    "name": "Lyntris Inc."
+   },
+   "0002133719": {
+    "filed": "2026-08-19",
+    "name": "NorthStrive Acquisition Corp I."
+   },
+   "0001892704": {
+    "filed": "2026-08-20",
+    "name": "First Breach, Inc."
+   },
+   "0001958713": {
+    "filed": "2026-08-24",
+    "name": "NFT Ltd"
+   },
+   "0002133239": {
+    "filed": "2026-08-26",
+    "name": "Southern Cross Acquisition II Corp."
+   },
+   "0002145659": {
+    "filed": "2026-08-26",
+    "name": "JATT III Acquisition Corp"
+   },
+   "0002147219": {
+    "filed": "2026-08-27",
+    "name": "Rainier Acquisition Corp"
+   },
+   "0002146310": {
+    "filed": "2026-08-31",
+    "name": "Inflection Point Acquisition Corp. VIII"
+   },
+   "0002089447": {
+    "filed": "2026-09-01",
+    "name": "Advance JV Group Ltd"
+   },
+   "0002128462": {
+    "filed": "2026-09-01",
+    "name": "Three Lions Acquisition Corp."
+   },
+   "0002111453": {
+    "filed": "2026-09-15",
+    "name": "Verdera Energy Corp."
+   },
+   "0002088082": {
+    "filed": "2026-09-18",
+    "name": "Electra Therapeutics, Inc."
+   },
+   "0002111838": {
+    "filed": "2026-09-18",
+    "name": "Haymaker Acquisition Corp V"
+   },
+   "0002109823": {
+    "filed": "2026-09-21",
+    "name": "Leader's Advantage Acquisition Corp."
+   },
+   "0002124472": {
+    "filed": "2026-09-21",
+    "name": "Orion180 Insurance Group Inc."
+   },
+   "0002115191": {
+    "filed": "2026-09-23",
+    "name": "Live Oak Acquisition Corp. VI"
+   },
+   "0002094989": {
+    "filed": "2026-09-24",
+    "name": "RUI Holdings Inc"
+   },
+   "0002098410": {
+    "filed": "2026-09-25",
+    "name": "Bluerock Acquisition Corp. II"
+   },
+   "0001802369": {
+    "filed": "2026-09-28",
+    "name": "ADARx Pharmaceuticals, Inc."
+   },
+   "0002075335": {
+    "filed": "2026-09-28",
+    "name": "ROZE AI INC."
+   },
+   "0002141406": {
+    "filed": "2026-10-01",
+    "name": "Accelevation Holdings Corp."
+   },
+   "0002148436": {
+    "filed": "2026-10-02",
+    "name": "Southport Acquisition Corp. II"
+   },
+   "0002076561": {
+    "filed": "2026-10-06",
+    "name": "Pine Tree Acquisition Corp."
+   },
+   "0002002988": {
+    "filed": "2026-10-09",
+    "name": "Retension Pharmaceuticals, Inc."
+   },
+   "0002139097": {
+    "filed": "2026-10-09",
+    "name": "TRex Bio, Inc."
+   },
+   "0002153598": {
+    "filed": "2026-10-14",
+    "name": "Frazier Life Sciences Acquisition Corp. II"
+   },
+   "0001997038": {
+    "filed": "2026-10-15",
+    "name": "Iambic Therapeutics, Inc."
+   },
+   "0002141616": {
+    "filed": "2026-10-15",
+    "name": "Amaero Inc."
+   },
+   "0002143850": {
+    "filed": "2026-10-16",
+    "name": "CITY THERAPEUTICS, INC."
+   },
+   "0002149916": {
+    "filed": "2026-10-16",
+    "name": "TCGX Acquisition Corp. II"
+   },
+   "0001806540": {
+    "filed": "2026-10-23",
+    "name": "Lycia Therapeutics, Inc."
+   },
+   "0002131303": {
+    "filed": "2026-10-27",
+    "name": "SPACCircle Acquisition Corp."
+   },
+   "0001070965": {
+    "filed": "2026-10-29",
+    "name": "GEORGIA BANKING CO INC"
+   },
+   "0002044950": {
+    "filed": "2026-10-30",
+    "name": "Bambusa Therapeutics, Inc."
+   },
+   "0002124080": {
+    "filed": "2026-10-30",
+    "name": "Aspen Neuroscience, Inc."
+   },
+   "0002142627": {
+    "filed": "2026-10-30",
+    "name": "BHAV Acquisition Corp II"
+   },
+   "0001907709": {
+    "filed": "2026-11-16",
+    "name": "vVARDIS Holding AG"
+   },
+   "0002145089": {
+    "filed": "2026-11-16",
+    "name": "WINDWARD BIO GROUP AG"
+   },
+   "0002130357": {
+    "filed": "2026-11-19",
+    "name": "Anthropic, PBC"
+   },
+   "0002046370": {
+    "filed": "2026-11-30",
+    "name": "Uptrend Holdings Ltd"
+   },
+   "0002137779": {
+    "filed": "2026-12-02",
+    "name": "Research Alliance Corp V"
+   },
+   "0002133939": {
+    "filed": "2026-12-04",
+    "name": "Football Manager SPAC Inc."
+   },
+   "0002160422": {
+    "filed": "2026-12-16",
+    "name": "Kartoon Studios Acquisition Corp"
+   },
+   "0001973276": {
+    "filed": "2026-12-17",
+    "name": "LIS Technologies Inc"
+   },
+   "0002140589": {
+    "filed": "2026-12-21",
+    "name": "Laris Growth Acquisition Corp."
+   },
+   "0002160342": {
+    "filed": "2026-12-21",
+    "name": "Fairmount Biotech Opportunities Corp."
+   }
+  }
+ }
+}

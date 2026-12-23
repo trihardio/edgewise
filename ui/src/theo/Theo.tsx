@@ -12,7 +12,9 @@ import { applyEvent, current, finishAll, inWords } from '../desk/live'
 import { AnswerView } from '../desk/Report'
 import { parseAnswer } from '../desk/answer'
 import { useElapsed, type Run } from '../desk/runs'
-import { Face, Sprite } from '../desk/Sprite'
+import { useVoice } from '../desk/useVoice'
+import { Listening, MicButton, VoiceOffer } from '../desk/VoiceOffer'
+import { Actor, Face } from '../desk/Sprite'
 import { BOT_NAME } from '../lib/bot'
 import { EDGES, fitBox, pullBox, type Box, type Room } from '../lib/box'
 import { setState, useStore } from '../lib/store'
@@ -198,10 +200,19 @@ export default function Theo() {
     api.stopBotRun(run.runId).catch(() => patch(run.key, () => ({ stopping: false })))
   }
 
+  const voice = useVoice((text, now) => {
+    const all = [draft.trim(), text].filter(Boolean).join(' ')
+    if (now && !busy) return ask(all)
+    fill(all)
+  })
+  const listening = voice.stage === 'listening', reading = voice.stage === 'reading'
+  useEffect(() => { if (!open) voice.cancel() }, [open]) // eslint-disable-line react-hooks/exhaustive-deps -- a closed panel never listens
+  const submit = () => { if (listening) void voice.finish(true); else if (!reading) ask(draft) }
+
   function onKey(e: KeyboardEvent<HTMLTextAreaElement>) {
     if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) {
       e.preventDefault()
-      ask(draft)
+      submit()
     }
   }
 
@@ -240,7 +251,7 @@ export default function Theo() {
           <div className="theo-log" ref={scroller}>
             {turns.length === 0 && (
               <div className="theo-empty">
-                <Sprite id={BOT} scale={3} />
+                <Actor id={BOT} move="hold" size={132} />
                 <h3>What do you want to know about the markets?</h3>
                 <p>{NAME} checks the app's numbers first, then the news, and tells you what matters in plain words. Start from one of these, or write your own.</p>
                 {EXAMPLES.map((q) => (
@@ -259,15 +270,22 @@ export default function Theo() {
               </article>
             ))}
           </div>
-          <form className="theo-ask" onSubmit={(e) => { e.preventDefault(); ask(draft) }}>
+          <form className="theo-ask" onSubmit={(e) => { e.preventDefault(); submit() }} onKeyDown={(e) => { if (e.key === 'Escape' && listening) { e.stopPropagation(); voice.cancel() } }}>
             <div className="ask-box">
               <textarea ref={input} value={draft} onChange={(e) => setDraft(e.target.value)} onKeyDown={onKey} rows={1}
                 placeholder={turns.length ? 'Ask a follow-up' : `Ask ${NAME}`} aria-label={`Question for ${NAME}`} aria-describedby="theo-cost" maxLength={2000} />
+              <MicButton voice={voice} />
               {live
                 ? <button type="button" className="ask-send" onClick={() => stop(live)} disabled={!live.runId || live.stopping} aria-label="Stop" title="Stop"><Square size={13} strokeWidth={2} fill="currentColor" aria-hidden="true" /></button>
-                : <button type="submit" className="ask-send" disabled={!draft.trim()} aria-label="Ask" title="Ask (Enter)"><ArrowUp size={18} strokeWidth={2} aria-hidden="true" /></button>}
+                : <button type="submit" className="ask-send" disabled={reading || (!listening && !draft.trim())} aria-label="Ask" title="Ask (Enter)"><ArrowUp size={18} strokeWidth={2} aria-hidden="true" /></button>}
             </div>
-            <p id="theo-cost">Each question uses your Claude plan. Not financial advice.</p>
+            <p id="theo-cost">
+              {listening ? <Listening voice={voice}>{busy ? 'Press the mic when you are done.' : 'Press the mic to check the words, or the arrow to ask.'}</Listening>
+                : reading ? <span role="status">Writing down what you said.</span>
+                : voice.stage === 'offer' ? <VoiceOffer voice={voice} />
+                : voice.problem ? <span role="alert">{voice.problem}</span>
+                : 'Each question uses your Claude plan. Not financial advice.'}
+            </p>
           </form>
         </section>
       )}

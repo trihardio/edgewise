@@ -100,7 +100,7 @@ export function Theatre(props: Props) {
     const watch = new ResizeObserver(fit)
     watch.observe(canvas)
     redraw.current = () => { if (still) draw(0) }
-    const loop = (stamp: number) => { draw(stamp); frame = requestAnimationFrame(loop) }
+    const loop = (stamp: number) => { frame = requestAnimationFrame(loop); draw(stamp) } // asks first: one bad frame must not end the picture
     if (!still) {
       frame = requestAnimationFrame(loop)
       canvas.addEventListener('pointermove', move)

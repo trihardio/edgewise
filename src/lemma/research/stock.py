@@ -490,6 +490,38 @@ def summary(out: dict[str, Any]) -> dict[str, Any]:
             "watch": watch[:7], "scenarios": (pack or {}).get("scenarios") or []}
 
 
+STOCK_METHOD = ("The range is how much IDX stocks like this one (calm, middle or wild) usually move over that time, scaled by how much "
+                "this one moves now. The chance of a rise is how often it rose over that time before, mixed with stocks like it. "
+                "Measured on the exchange's own files, delisted stocks included; the 1 and 3 year records use stocks still listed "
+                "today, which flatters them. The IHSG's trend, breadth, foreign buying, momentum and profit were tested for "
+                "direction: none beat the simple guess. Dividends are not counted.")
+
+
+def horizons(ctx: brief.Context, t: str, i: int) -> dict[str, Any] | None:
+    """Where the stock may close in a day to three years (brief/horizons.py): ranges and base rates, no call. None for a
+    stock the study would not have forecast: no trade in the newest session (suspended, delisted, or nobody bought), under
+    120 sessions, or traded on fewer than 5 of the last 20."""
+    from lemma.brief import horizons as hz
+    from lemma.research import stock_horizons as sh
+    from lemma.screener.hunt import idx_tick
+
+    raw, close = ctx.p["raw_close"][t].iloc[: i + 1], ctx.p["close"][t].iloc[: i + 1]
+    close = (close * float(raw.iloc[-1]) / float(close.iloc[-1])).dropna()  # split-adjusted, in today's price units
+    value, traded = ctx.p["value"][t].iloc[: i + 1], ctx.p["volume"][t].iloc[: i + 1] > 0
+    if i != len(ctx.p["raw_close"]) - 1 or not traded.iloc[-1] or len(close) < 120 or int(traded.iloc[-20:].sum()) < 5:
+        return None
+    p = sh.floored(hz.parts(hz.level(close)))
+    fam = sh.family_of(value.iloc[-60:].median(), float(raw.iloc[-1]), float(np.sqrt(p["slow"].iloc[-1])))[0]
+    out = hz.view(f"IDX:{t}", ctx.names.get(t, "") or t, close, hz.fitted("idx_stock")["families"][fam], p=p, method=STOCK_METHOD)
+    if out is None:
+        return None
+    for r in out["rows"]:  # a price the exchange can print, never under Rp 1
+        for k in ("lo80", "lo50", "mid", "hi50", "hi80"):
+            r[k] = max(1.0, round(r[k] / idx_tick(r[k])) * idx_tick(r[k]))
+    out["verdict"] = hz.verdict(out["rows"], out["unit"])
+    return out
+
+
 def build(symbol: str, with_pack: bool = True, with_company: bool = True) -> dict[str, Any]:
     t = ticker_of(symbol)
     ctx = context()
@@ -532,11 +564,15 @@ def build(symbol: str, with_pack: bool = True, with_company: bool = True) -> dic
         "setups": setups(ctx, t, i, grades), "queue": closing_queue(ctx, t), "pressure": pressure(ctx, t, i),
         "market_link": market_link(ctx, t, i), "statistics": statistics(ctx, t, i),
         "brokers": brokers_today(ctx, i), "pack": None, "company": None, "ownership": None, "financials": None,
-        "quality": None, "bands": None, "exchange": None, "actions": None, "unavailable": UNAVAILABLE,
+        "quality": None, "bands": None, "horizons": None, "exchange": None, "actions": None, "unavailable": UNAVAILABLE,
         "sources": ["www.idx.id daily stock summary: prices, value, foreign buy and sell, listed shares"],
     }
     from lemma.data import notations
 
+    try:
+        out["horizons"] = horizons(ctx, t, i)
+    except Exception as e:  # noqa: BLE001 - one section; the analysis stands without it
+        out["errors"].append(f"Forecast ranges: {type(e).__name__}: {str(e)[:160]}")
     try:  # the concept library read on this stock: local bars and saved grades, no request
         out["concepts"] = concept_table(ctx, t, i, out["setups"], grades)
     except Exception as e:  # noqa: BLE001 - one section; the analysis stands without it

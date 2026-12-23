@@ -1,0 +1,31 @@
+/* the Desk's room (Room.tsx): the picture, and under it one line of names, each below its person */
+.rm { position: relative; display: grid; grid-template-rows: auto 28px; background: var(--bg); overflow: hidden; }
+.rm-pic { height: clamp(190px, 31vh, 340px); overflow: hidden; background: #1a100b; border-bottom: 1px solid #000; transition: height var(--dur-pane) var(--ease); }
+.rm[data-busy] .rm-pic { height: clamp(170px, 24vh, 240px); }
+.rm[data-low] .rm-pic { height: 150px; }
+.rm-pic canvas { display: block; width: 100%; height: 100%; image-rendering: pixelated; }
+.rm ul { list-style: none; margin: 0; padding: 0; }
+.rm li { position: absolute; inset-block: 0; width: 6.2%; min-width: 74px; transform: translateX(-50%); }
+.rm button { position: absolute; inset: 0; display: grid; align-content: end; cursor: pointer; }
+.rm button > span { height: 28px; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: var(--text-sm); color: var(--text-2); white-space: nowrap; transition: color var(--fast) var(--ease), background var(--fast) var(--ease); }
+.rm button:hover > span, .rm button[data-peek] > span { color: var(--text-1); background: var(--hover); }
+.rm button[aria-pressed='true'] > span { color: var(--on-brand); background: var(--brand); font-weight: 600; }
+.rm button:focus-visible { outline-offset: -2px; }
+.rm-busy { font-style: normal; font-size: var(--text-xs); opacity: 0.85; }
+/* what a person does, or is doing: beside the head, in that person's own colours (cabin/signs.ts). SAY there holds its size:
+   a taller bubble needs a new number, or it leaves the room */
+.rm-say { position: absolute; z-index: 2; box-sizing: border-box; padding: 16px 11px 9px; background: var(--trim) 0 5px / auto 6px repeat-x, var(--own-ground);
+  color: #f4efe6; font-size: var(--text-sm); line-height: 18px; pointer-events: none; animation: rm-pop 140ms steps(3, end);
+  box-shadow: 0 -2px 0 var(--own), 0 2px 0 var(--own), -2px 0 0 var(--own), 2px 0 0 var(--own), 4px 6px 0 #0007; }
+.rm-say[data-side='right'] { left: calc(50% + var(--away)); }
+.rm-say[data-side='left'] { right: calc(50% + var(--away)); }
+.rm-say b { display: flex; align-items: center; gap: 7px; height: 18px; color: var(--own); font-weight: 650; }
+.rm-say i { flex: none; width: 18px; height: 14px; background: var(--mark) center / contain no-repeat; image-rendering: pixelated; }
+.rm-say p { margin: 2px 0 0; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; text-wrap: pretty; overflow-wrap: anywhere; }
+.rm-say::after { content: ''; position: absolute; top: 22px; width: 6px; height: 6px; background: var(--own); }
+.rm-say[data-side='right']::after { right: 100%; box-shadow: -4px 2px 0 -1px var(--own); }
+.rm-say[data-side='left']::after { left: 100%; box-shadow: 4px 2px 0 -1px var(--own); }
+@keyframes rm-pop { from { opacity: 0; } }
+@media (max-width: 1100px) { .rm button > span { font-size: var(--text-xs); } }
+@media (max-width: 900px) { .rm li { min-width: 0; } .rm button > span { font-size: 0; } .rm button > span::before { content: ''; width: 6px; height: 6px; background: currentColor; font-size: 0; } }
+@media (prefers-reduced-motion: reduce) { .rm-pic { transition: none; } .rm-say { animation: none; } }

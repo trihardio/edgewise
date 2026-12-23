@@ -37,6 +37,7 @@ export const PLACES: Place[] = [
   { id: 'world-calendar', view: 'world', tab: 'Calendar', name: 'Data calendar', is: 'When each country publishes its numbers.', use: 'The ones marked high move markets most.', words: ['economic calendar', 'calendar', 'data calendar', 'data releases'] },
 
   { id: 'brief', view: 'brief', name: 'Brief', is: 'The daily read: what happened, why, and what may come next.', use: 'Read it before the market opens. It is the fastest way to catch up.', words: ['daily brief', 'briefs', 'morning brief'] },
+  { id: 'brief-forecast', view: 'brief', tab: 'IDX brief', name: 'Price forecast', at: 'Price forecast', is: 'Where the price may close, from 1 day to 3 years ahead.', use: 'Trust the range more than the direction. The Crypto, World, Stock and Coin tabs have one too.', words: ['price forecast', 'price forecasts', 'forecast', 'forecasts', 'price prediction', 'long term forecast'] },
   { id: 'brief-idx', view: 'brief', tab: 'IDX brief', name: 'IDX brief: what happened', at: 'What happened', is: 'Indonesia first: how the index (IHSG) closed, how many stocks rose, and who was buying.', words: ['idx brief', 'ihsg', 'indonesia', 'ihsg brief', 'foreign flow', 'breadth'] },
   { id: 'brief-next', view: 'brief', tab: 'IDX brief', name: 'What is likely next', at: 'What is likely next', is: 'The view for the next session, with how often such views were right.', use: 'Read the track record beside it before you lean on it.', words: ['ihsg forecast', 'next session', 'tomorrow'] },
   { id: 'brief-picks', view: 'brief', tab: 'IDX brief', name: 'Picks and stocks', at: 'Picks and stocks', is: 'Stocks that match a rule today, each with a chart and a plan.', use: 'These are ideas to check, not orders to follow.', words: ['picks', 'stock picks', 'todays picks'] },
@@ -74,7 +75,7 @@ export const PLACES: Place[] = [
   { id: 'plan-answer', view: 'plan', name: 'The answer', at: 'The answer', is: 'How much to buy, what you lose if you are wrong, and what you gain if you are right.', words: ['how much to buy', 'how much can i lose'] },
   { id: 'plan-limits', view: 'plan', name: 'Within your limits?', at: 'Within your limits', is: 'Checks the size against safe limits.', use: 'If one fails, make the trade smaller or skip it.', words: ['limits', 'risk limits', 'my limits'] },
 
-  { id: 'desk', view: 'desk', name: 'Desk', is: 'A team of AI analysts. Each one does one job, like research, news or planning.', use: 'Ask for a full report. It uses your own Claude plan and can take a few minutes.', words: ['ai desk', 'analysts', 'ai team', 'bots', 'agents', 'ai analysts', 'the team'] },
+  { id: 'desk', view: 'desk', name: 'Desk', is: 'A team of AI analysts. Each one does one job, like research, news or planning.', use: 'Ask for a full report. It uses your own Claude plan and can take a few minutes. Every question you asked, and its answer, stays in the list on the right.', words: ['ai desk', 'my questions', 'question history', 'old answers', 'analysts', 'ai team', 'bots', 'agents', 'ai analysts', 'the team'] },
   { id: 'desk-how', view: 'desk', tab: 'How they work', name: 'How they work', words: ['how they work', 'how the bots work'] },
   { id: 'desk-map', view: 'desk', tab: 'Workflow map', name: 'Workflow map', words: ['workflow map', 'workflow', 'workflows'] },
 

@@ -1,0 +1,14 @@
+/* a long wait (BotWait.tsx). The steps() keep the pages in the same stop-motion as the people */
+.bw { display: grid; justify-items: center; align-content: center; gap: 4px; min-height: min(440px, 60vh); padding: var(--s5) var(--s4); text-align: center; animation: bw-in 0.25s 0.5s both; }
+.bw[data-tight] { min-height: 0; padding: var(--s3) var(--s4) var(--s4); }
+.bw > b { font-size: 17px; font-weight: 600; color: var(--text-1); }
+.bw[data-tight] > b { font-size: var(--text); }
+.bw > p { margin: 0; max-width: 52ch; color: var(--mute); font-size: var(--text-sm); line-height: 1.5; text-wrap: balance; }
+.bw-stage { display: flex; align-items: flex-end; margin-bottom: var(--s2); }
+.bw-sheets { position: relative; list-style: none; width: 112px; height: 176px; margin: 0 0 6px var(--s3); padding: 0; }
+.bw-sheets li { position: absolute; left: 0; display: grid; align-content: start; gap: 6px; width: 104px; height: 138px; padding: 10px 9px; background: #f7f2e6; color: #2a2422; border: 2px solid #171214; text-align: left; animation: bw-land steps(6, end) infinite both; }
+.bw-sheets b { font-size: 10px; font-weight: 700; line-height: 1.2; }
+.bw-sheets i { height: 4px; background: #cfc6b4; } .bw-sheets i:nth-of-type(1) { width: 60%; background: var(--brand); } .bw-sheets i:last-child { width: 70%; }
+@keyframes bw-in { from { opacity: 0; } }
+@keyframes bw-land { 0% { opacity: 0; transform: translate(-70px, -46px) rotate(-14deg); } 3% { opacity: 1; } 12%, 94% { opacity: 1; transform: none; } 100% { opacity: 0; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .bw, .bw-sheets li { animation: none; } }

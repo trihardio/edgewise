@@ -6,15 +6,17 @@
 import { useRef, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { api, invalidate, useQuery, type WeekAfter, type WeekCall, type WeekKind, type WeekSection, type WeekTheme, type WorldWeek } from '../api'
+import { BotWait } from '../components/BotWait'
 import { DeskMarkdown } from '../components/DeskMarkdown'
 import { Select } from '../components/Select'
-import { More, Notice, Skeleton, Stat } from '../components/ui'
+import { More, Notice, Stat } from '../components/ui'
 import { fmtClock, fmtNum, tzAbbrev } from '../lib/format'
 import { BarChart, LineChart, RangeBar, type Line } from '../quant/charts'
 import { shortDate } from './fmt'
 import { Answer, Chip, Section } from './parts'
 import '../views/desk.css' // the .md rules DeskMarkdown needs
 import '../views/quant.css'
+import { HorizonsGroup } from './Horizons'
 import './worldweek.css'
 
 const INK = ['is-ink', 'is-s1', 'is-s2', 'is-s3', 'is-s4']
@@ -415,12 +417,13 @@ function Thesis({ w, tz }: { w: WorldWeek; tz: string }) {
   )
 }
 
-function Body({ w, tz }: { w: WorldWeek; tz: string }) {
+/** `now`: the newest week is on screen, the only one the price forecast belongs to. */
+function Body({ w, tz, now }: { w: WorldWeek; tz: string; now: boolean }) {
   const by = new Map(w.sections.flatMap((s) => s.rows.map((r) => [r.key, r] as const)))
   const calls = new Map(w.calls.map((c) => [c.key, c]))
   const sf = !!w.week.sofar, behind = w.week.behind ?? []
   const tiles = ['ES', 'US10Y', 'DXY', 'XAU', 'WTI', 'BTC', 'IHSG'].flatMap((k) => (by.get(k) ? [by.get(k)!] : []))
-  const nav: [string, string][] = [['calls', sf ? 'This week\'s ranges' : 'Next week\'s ranges'], ['glance', 'The week at a glance'], ['themes', 'Cross-market signals'], ['regime', 'Risk gauges'],
+  const nav: [string, string][] = [...(now ? [['forecast', 'Price forecast'] as [string, string]] : []), ['calls', sf ? 'This week\'s ranges' : 'Next week\'s ranges'], ['glance', 'The week at a glance'], ['themes', 'Cross-market signals'], ['regime', 'Risk gauges'],
     ...w.sections.map((s) => [s.id, s.title] as [string, string]), ['mood', 'Positioning and sentiment'],
     ['calendar', 'What can move it'], ['score', 'How the leans played out'], ['thesis', 'Written thesis']]
   return (
@@ -443,6 +446,7 @@ function Body({ w, tz }: { w: WorldWeek; tz: string }) {
         </More>
       </Answer>
 
+      {now ? <div id="ww-forecast"><HorizonsGroup group="world" /></div> : null}
       <div id="ww-calls"><Calls key={w.week.end} w={w} /></div>
 
       <div className="tiles bf-tiles">
@@ -514,11 +518,11 @@ export function WorldWeekTab({ tz, stats, controls }: { tz: string; stats: HTMLE
 
   let body: ReactNode
   if (!w && (q.loading || busy)) {
-    body = <div className="bf-wait"><p className="mute">Loading the week. The first build of a week takes up to a minute.</p>{[0, 1, 2, 3, 4, 5].map((i) => <Skeleton key={i} h={i % 3 ? 16 : 28} w={i % 3 ? `${90 - i * 5}%` : '100%'} />)}</div>
+    body = <BotWait bot="world" move="crawl" title="Going round the markets">The first build of a week takes up to a minute.</BotWait>
   } else if (!w) {
     body = <Notice title={date === SOFAR ? 'The week so far is not ready' : 'The weekly report did not load'} action={<button type="button" className="btn btn-quiet btn-sm" onClick={q.refresh}>Try again</button>}>{q.error?.message}</Notice>
   } else {
-    body = <Body w={w} tz={tz} />
+    body = <Body w={w} tz={tz} now={date === undefined || date === SOFAR} />
   }
   return (
     <div className="ww" aria-busy={busy || undefined}>

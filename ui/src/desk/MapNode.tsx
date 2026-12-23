@@ -7,7 +7,7 @@ import {
 import { memo, type ReactNode } from 'react'
 import type { MapEdge, MapNode } from '../api'
 import { ATTACH_PORT, BOX, CIRCLE, wrap } from './mapGeometry'
-import { spriteURL } from './Sprite'
+import { still } from '../cabin/studio'
 
 const ICONS: Record<string, LucideIcon> = {
   trigger: Zap, agent: Sparkles, sub: Link2, bot: Layers, workflow: Workflow, router: Split, merge: Merge, gate: GitBranch,
@@ -32,7 +32,7 @@ export function wiringOf(n: MapNode, edges: MapEdge[]): Wiring {
 interface Props {
   n: MapNode
   wiring: Wiring
-  avatar?: string // PNG data URL from the API, else the code-drawn sprite
+  avatar?: string // PNG data URL from the API, else the bot as drawn in cabin/
   selected: boolean
   dim: boolean
   onPick: (id: string) => void
@@ -58,7 +58,7 @@ function NodeBase({ n, wiring, avatar, selected, dim, onPick }: Props) {
       body.push(<rect key="b" width={n.w} height={n.h} rx={2} className="mn-body" />)
     }
     if (BOX.has(n.kind)) {
-      const sprite = bot ? avatar ?? spriteURL(bot) : undefined
+      const sprite = bot ? avatar ?? still(bot, 'body') : undefined
       const box = sprite ? 64 : 40
       const tx = sprite ? 84 : 66
       body.push(<rect key="ib" x={sprite ? 10 : 14} y={(n.h - box) / 2} width={box} height={box} rx={0} className={sprite ? 'mn-iconbox mn-stagebox' : 'mn-iconbox'} />)

@@ -1,20 +1,21 @@
-/* Brain Atlas. Region colours: the dataviz skill's validated dark categorical steps 1–5 and a neutral grey for the
-   brain stem; which region wears which, and why, is in layout.ts SLOT. */
+/* Brain Atlas. Region colours: the app's own inks (tokens.css) and a neutral grey for the brain stem; which region wears which, and
+   why, is in layout.ts SLOT. */
 .atlas {
-  --atlas-1: #3987e5; /* blue: parietal */
-  --atlas-2: #d95926; /* orange: frontal */
-  --atlas-3: #199e70; /* aqua: temporal */
-  --atlas-4: #c98500; /* yellow: occipital */
-  --atlas-5: #d55181; /* magenta: cerebellum */
-  --atlas-6: #a3abbb; /* grey: brain stem (CVD ≥ 11.5, normal ≥ 18 against all five) */
+  --atlas-1: var(--ind-3); /* sky: parietal */
+  --atlas-2: var(--claude); /* orange: frontal */
+  --atlas-3: color-mix(in srgb, var(--data-2) 75%, var(--chrome)); /* teal: temporal, a step darker to stand off the sky */
+  --atlas-4: var(--ind-2); /* amber: occipital */
+  --atlas-5: var(--ind-4); /* lilac: cerebellum */
+  --atlas-6: var(--mute); /* grey: brain stem */
   position: relative; min-height: 0; overflow: hidden;
-  background: radial-gradient(ellipse 70% 60% at 50% 52%, color-mix(in srgb, var(--chart-bg) 90%, var(--data)) 0%, var(--chart-bg) 70%);
+  background: var(--chrome);
 }
 .atlas-msg { display: grid; place-items: center; }
 .atlas-stage { position: absolute; inset: 0; }
-.atlas-stage canvas { display: block; cursor: grab; touch-action: none; outline: none; }
-.atlas-stage canvas:active { cursor: grabbing; }
-.atlas-stage canvas:focus-visible { box-shadow: inset 0 0 0 2px var(--accent); }
+.atlas-art, .atlas-art canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.atlas-stage > canvas { position: relative; display: block; cursor: grab; touch-action: none; outline: none; }
+.atlas-stage > canvas:active { cursor: grabbing; }
+.atlas-stage > canvas:focus-visible { box-shadow: inset 0 0 0 2px var(--accent); }
 
 /* the title strip, legend, hint and card float over the full-bleed canvas inside the centred column; only they take the pointer */
 .atlas-page { position: absolute; inset: 0; pointer-events: none; }

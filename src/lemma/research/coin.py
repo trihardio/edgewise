@@ -24,10 +24,12 @@ from __future__ import annotations
 import json
 import math
 import time
+from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
+import numpy as np
 import pandas as pd
 import yaml
 
@@ -83,7 +85,7 @@ def derivatives(df: pd.DataFrame) -> dict[str, Any] | None:
     call (strategies/expr.py: funding, basis, taker). None when the coin has no Binance perpetual."""
     from lemma.strategies.expr import Evaluator
 
-    ev = Evaluator(df)
+    ev = Evaluator(df.tail(400))  # the longest reading looks back 187 days; the full history was 31 downloads
 
     def last(expr: str) -> float | None:
         try:
@@ -224,6 +226,31 @@ def summary(out: dict[str, Any]) -> dict[str, Any]:
             "scenarios": (pack or {}).get("scenarios") or []}
 
 
+BRIEF_COINS = {"BTC", "ETH", "SOL"}  # the crypto brief forecasts these from their full history: the page shows the same one
+COIN_METHOD = ("The range is how much coins usually move over that time, scaled by how much this one moves now. All coins share one "
+               "set of numbers, measured on every coin that traded, dead ones included. The 1 year range is volatility alone, "
+               "centred on today's price, because coins hold too few separate years; for the same reason there is no 3 year one. Trend, volatility, funding, "
+               "Bitcoin's trend and the share of coins rising were tested for direction: none beat the simple guess.")
+
+
+def horizons(sym: str, df: pd.DataFrame) -> dict[str, Any] | None:
+    """Where the coin may be in a day to three years (brief/horizons.py): ranges and base rates, no call."""
+    from lemma.brief import horizons as hz
+    from lemma.research import coin_horizons
+
+    base = sym.partition(":")[2].removesuffix(".P").removesuffix("USDT")
+    if base in BRIEF_COINS:
+        got = next((i for i in hz.markets("crypto")["items"] if i["symbol"] == f"BINANCE:{base}USDT"), None)
+        if got:
+            return got
+    close = df["close"].dropna()
+    swap = np.flatnonzero(np.diff(close.index.to_numpy()) > np.timedelta64(3, "D"))
+    if len(swap):  # trading stopped for days: a token swap or a new coin under the old name, so only what came after counts
+        close = close.iloc[swap[-1] + 1:]
+    fit = coin_horizons.inputs(close, hz.fitted("coin"))
+    return hz.view(sym, base, close, fit["family"], crypto=True, key=fit["key"], p=fit["p"], method=COIN_METHOD)
+
+
 def build(symbol: str, with_pack: bool = True, now: float | None = None) -> dict[str, Any]:
     from lemma.backtest import grade as grademod
     from lemma.research import concepts, stock
@@ -236,14 +263,20 @@ def build(symbol: str, with_pack: bool = True, now: float | None = None) -> dict
     if len(df) < 30:
         raise DataError(f"{sym}: fewer than 30 closed daily bars, too new for an analysis.")
     df.attrs.setdefault("symbol", sym)
+    pack_wait = None
+    if with_pack:  # waits on other people's servers, so it starts before the local maths below
+        from lemma.research import pack
+        net = ThreadPoolExecutor(1)
+        pack_wait = net.submit(pack.build, sym)
+        net.shutdown(wait=False)
     out: dict[str, Any] = {
         "symbol": sym, "as_of": _day(df.index[-1]), "built_at": datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "errors": [], "performance": performance(df), "statistics": stock.stats_of(df["close"]),
-        "derivatives": None, "market": None, "setups": None, "concepts": None, "pack": None,
+        "derivatives": None, "market": None, "setups": None, "horizons": None, "concepts": None, "pack": None,
         "sources": [f"{sym.partition(':')[0].title()} public klines: daily bars, closed bars only"],
     }
     for name, fn in (("derivatives", lambda: derivatives(df)), ("market", lambda: market(df)),
-                     ("setups", lambda: setups(sym, df, now, grades))):
+                     ("setups", lambda: setups(sym, df, now, grades)), ("horizons", lambda: horizons(sym, df))):
         try:
             out[name] = fn()
         except Exception as e:  # noqa: BLE001 - one section; the page stands without it
@@ -257,10 +290,9 @@ def build(symbol: str, with_pack: bool = True, now: float | None = None) -> dict
         out["errors"].append(f"Concepts: {type(e).__name__}: {str(e)[:160]}")
     if out["derivatives"]:
         out["sources"].append("Binance USDT-M futures public data: funding rate, premium index, taker-buy volume")
-    if with_pack:
+    if pack_wait:
         try:
-            from lemma.research import pack
-            out["pack"] = pack.build(sym)
+            out["pack"] = pack_wait.result()
             out["sources"] += out["pack"].get("sources") or []
         except Exception as e:  # noqa: BLE001 - the page still shows the bars' sections without the pack
             out["errors"].append(f"Research pack: {type(e).__name__}: {str(e)[:160]}")

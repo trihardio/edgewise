@@ -5,6 +5,7 @@
 // traders, Binance positioning, stablecoin supply), all free. The feeds run while this screen is open (D-167).
 import { useEffect, useState } from 'react'
 import { api, useQuery, type Meta, type Onchain, type OnchainMove } from '../api'
+import { BotWait } from '../components/BotWait'
 import { Info, Notice, PageBar, Panel, Skeleton, Stat, Term } from '../components/ui'
 import { NeuralCore } from '../insider/NeuralCore'
 import { ago, flowWord, short, sourceLine, usd, who, txUrl } from '../insider/format'
@@ -77,7 +78,7 @@ function Moves({ rows, tz, unit, empty }: { rows: OnchainMove[]; tz: string; uni
 
 function Smart({ d, now }: { d: Onchain; now: number }) {
   const s = d.smart
-  if (!s) return <div className="ins-pad"><Skeleton h={120} /><p className="ins-empty">Reading the top traders' positions (about 40 calls).</p></div>
+  if (!s) return <BotWait bot="insider" move="search" title="Reading the top traders' positions" tight>About 40 calls.</BotWait>
   const max = Math.max(1, ...s.coins.map((c) => c.long_usd + c.short_usd))
   return (
     <div className="ins-pad">
@@ -214,7 +215,7 @@ export default function InsiderView({ meta }: { meta: Meta }) {
             <div className="ins-grid" role="status" aria-label="Loading the feeds">
               <Panel title="Right now" className="ins-wide"><div className="ins-lead">{[0, 1, 2, 3, 4].map((i) => <Skeleton key={i} h={96} />)}</div></Panel>
               <Panel title="Large Bitcoin transactions" className="ins-main"><div className="ins-pad"><Skeleton h={260} /></div></Panel>
-              <Panel title="Top traders' positions" className="ins-side"><div className="ins-pad"><Skeleton h={260} /></div></Panel>
+              <Panel title="Top traders' positions" className="ins-side"><BotWait bot="insider" move="search" title="Following the big wallets" tight /></Panel>
             </div>
           ) : <Notice title="The feeds did not load" action={<button type="button" className="btn btn-quiet btn-sm" onClick={q.refresh}>Try again</button>}>{q.error.message}</Notice>
         ) : (

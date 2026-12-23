@@ -3,7 +3,8 @@
 import { ChevronRight } from 'lucide-react'
 import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { useQuery, type Market, type Meta } from '../api'
-import { Notice, Skeleton } from '../components/ui'
+import { BotWait } from '../components/BotWait'
+import { Notice } from '../components/ui'
 import { fmtClock, fmtPct, fmtPrice, tone, tzAbbrev } from '../lib/format'
 import { setState } from '../lib/store'
 import { fetchHeatmap, loadPrefs, savePrefs, type HeatItem, type Heatmap, type Prefs } from '../heatmap/data'
@@ -226,7 +227,7 @@ export default function HeatmapView({ meta }: { meta: Meta }) {
                 ? 'Building the S&P 500 map. The first load can take about a minute.'
                 : 'Building the map from live prices. The first load takes longer than a refresh.'}
             </Notice>
-            <div className="hm-skel"><Skeleton w="42%" h={64} /><Skeleton w="30%" h={64} /><Skeleton w="22%" h={64} /></div>
+            <BotWait bot="portfolio" move="scan" title="Laying out the market" />
           </div>
         )}
         {!data && q.error && (

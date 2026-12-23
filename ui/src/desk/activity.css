@@ -3,6 +3,7 @@
 .act { display: grid; gap: var(--s4); container-type: inline-size; } /* the stage follows the panel's width (the Brief's is narrow) */
 /* the head: the bot, the sentence, and what it just finished in line with the text pane below */
 .act-stage { display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, calc(40% - var(--s4))); align-items: center; gap: var(--s4) var(--s5); }
+.act-stage[data-here] { grid-template-columns: minmax(0, 1fr) minmax(0, calc(40% - var(--s4))); }
 /* the picture fills the stage; the step's own text sits on solid ground over its right side */
 .act-theatre { position: relative; height: clamp(250px, calc(100vh - 570px), 480px); overflow: hidden; background: var(--bg); box-shadow: 0 0 0 1px var(--line); }
 .act-canvas { display: block; width: 100%; height: 100%; touch-action: pan-y; }
@@ -16,6 +17,7 @@
 .act-behind { display: grid; gap: var(--s5); padding: var(--s3) 0 var(--s2); }
 @container (max-width: 759px) {
   .act-stage { grid-template-columns: auto minmax(0, 1fr); }
+  .act-stage[data-here] { grid-template-columns: minmax(0, 1fr); }
   .act-stage > .act-done { grid-column: 1 / -1; }
   .act-theatre { height: auto; }
   .act-canvas { height: 240px; }
@@ -112,57 +114,6 @@
 @media (prefers-reduced-motion: reduce) {
   .act-spin, .act-phase-dot, .act-lane-dot { animation: none !important; }
   .act-spin { border-top-color: var(--accent-rule); }
-  .act-prop, .act-actor .sprite, .act-v-skel, .act-brain-note, .act-view, .act-view .act-cursor { animation: none !important; }
+  .act-v-skel, .act-brain-note, .act-view, .act-view .act-cursor { animation: none !important; }
   .act-v-rows { transition: none; }
 }
-
-/* the bot acts its step out (Prop.tsx): the prop in its hand, the thought bubble over its head; it bobs while it works */
-.act-actor { position: relative; display: block; }
-.act-actor[data-act] { margin-right: 46px; } /* room for the prop beside the bot, clear of what its sprite already holds */
-.act-prop { position: absolute; z-index: 1; left: calc(100% - 2px); bottom: 4px; image-rendering: pixelated; animation: act-prop-bob 1.2s steps(2, end) infinite; }
-.act-prop[data-prop='thought'] { top: -10px; bottom: auto; left: calc(100% - 10px); animation: act-prop-float 2.4s steps(4, end) infinite; }
-.act-actor[data-act] .sprite { animation: act-work 1.6s steps(2, end) infinite; }
-.act-actor[data-act='compute'] .sprite, .act-actor[data-act='write'] .sprite, .act-actor[data-act='say'] .sprite { animation-duration: 0.6s; }
-.act-actor[data-act='think'] .sprite { animation: none; }
-@keyframes act-prop-bob { 50% { transform: translateY(-3px); } }
-@keyframes act-prop-float { 50% { transform: translateY(-6px); } }
-@keyframes act-work { 50% { transform: translateY(-2px); } }
-
-/* the real content of the step (StepView.tsx), beside the picture */
-.act-view { position: absolute; inset: 0 0 0 auto; width: 40%; display: grid; grid-template-rows: auto minmax(0, 1fr); gap: var(--s2); min-width: 0; padding: var(--s4); background: var(--panel-2); border-left: 1px solid var(--line-strong); font-size: var(--text); animation: act-view-in var(--dur-pane) var(--ease); }
-@keyframes act-view-in { from { opacity: 0; transform: translateX(12px); } }
-.act-view:not(:has(.act-v-head)) { grid-template-rows: minmax(0, 1fr); }
-.act-v-head { display: flex; align-items: baseline; gap: var(--s2); min-width: 0; margin: 0; }
-.act-v-head > * { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.act-v-head b { flex: none; max-width: 70%; color: var(--text-1); font-weight: 600; }
-.act-v-query { flex: 1; padding: 4px 10px; background: var(--active); border-radius: var(--radius); color: var(--text-1); }
-.act-v-cmd { color: var(--text-1); }
-.act-v-body { position: relative; overflow: hidden; min-height: 0; mask-image: linear-gradient(to bottom, transparent, #000 12px, #000 calc(100% - 12px), transparent); }
-.act-v-rows { list-style: none; margin: 0; padding: 8px 0; transition: transform 0.3s ease-out; } /* clear of the edge fade */
-.act-v-rows li { padding: 2px 6px; line-height: 1.5; overflow-wrap: anywhere; color: var(--text-2); }
-.act-v-rows.mono li { white-space: pre-wrap; font: var(--text-sm) / 1.5 var(--font-mono); }
-.act-v-rows li b { color: var(--text-1); font-weight: 500; }
-.act-v-rows[data-mode='read'] li[data-state='next'] { color: var(--mute); opacity: 0.55; }
-.act-v-rows[data-mode='read'] li[data-state='cur'] { background: color-mix(in srgb, var(--text-1) 13%, transparent); color: var(--text-1); }
-.act-v-rows[data-mode='type'] li[data-state='next'] { visibility: hidden; }
-.act-v-rows[data-mode='type'] li[data-state='cur'] { color: var(--text-1); }
-.act-view[data-kind='read'] .act-v-rows li { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: baseline; }
-.act-v-num { width: 3.5ch; margin-right: 8px; text-align: right; color: var(--mute); font-family: var(--font-mono); }
-.act-v-skel { display: block; height: 8px; margin: 8px 6px; border-radius: 4px; background: var(--line-strong); animation: act-skel 1.2s ease-in-out infinite; }
-@keyframes act-skel { 50% { opacity: 0.4; } }
-.act-v-none { margin: 0; align-self: center; text-align: center; }
-.act-v-think { overflow: hidden; } /* StepView keeps the newest words in view */
-.act-v-think p { margin: 0; line-height: 1.55; color: var(--text-2); }
-
-/* the vault notes the run goes through (BrainTrail.tsx) */
-.act-brain { display: grid; gap: var(--s2); margin: 0; }
-.act-brain svg { display: block; width: 100%; height: 130px; }
-.act-brain figcaption { font-size: var(--text-xs); }
-.act-brain figcaption b { color: var(--text-1); font-weight: 500; }
-.act-brain-dot { fill: var(--mute); opacity: 0.35; }
-.act-brain-path { fill: none; stroke: var(--text-1); stroke-width: 1; stroke-linejoin: round; opacity: 0.5; }
-.act-brain-note { fill: var(--text-1); transform-box: fill-box; transform-origin: center; }
-.act-brain-note[data-how='found'] { fill: none; stroke: var(--text-2); stroke-width: 1; }
-.act-brain-note[data-how='wrote'] { fill: var(--bg); stroke: var(--text-1); stroke-width: 1.5; }
-.act-brain-note[data-cur] { animation: act-brain-pulse 1.4s ease-in-out infinite; }
-@keyframes act-brain-pulse { 50% { transform: scale(1.7); opacity: 0.6; } }

@@ -1,0 +1,3122 @@
+{
+ "fitted": "2026-12-24",
+ "families": {
+  "equity": {
+   "keys": [
+    "ES",
+    "NQ",
+    "RTY",
+    "STOXX50",
+    "DAX",
+    "FTSE",
+    "NIKKEI",
+    "HSI",
+    "SHANGHAI",
+    "KOSPI",
+    "NIFTY",
+    "IHSG",
+    "EEM"
+   ],
+   "spans": {
+    "1d": {
+     "h": 1,
+     "mix": [
+      1,
+      0,
+      "slow"
+     ],
+     "k": 40,
+     "z": [
+      -1.25464,
+      -0.55278,
+      0.06376,
+      0.66337,
+      1.26345
+     ],
+     "up": 0.5284,
+     "signals": [],
+     "mu": [],
+     "sd": [],
+     "coef": [],
+     "range_ok": true,
+     "direction_ok": false,
+     "base_ok": true,
+     "record": {
+      "held80": 80.3,
+      "forecasts": 45105,
+      "periods": 3644,
+      "from": "2013-01",
+      "to": "2026-12",
+      "hit": 53.3,
+      "hit_base": 53.3,
+      "held_before": 79.0
+     },
+     "by": {
+      "DAX": {
+       "held80": 80.9,
+       "forecasts": 3543,
+       "periods": 3643,
+       "from": "2013-01",
+       "to": "2026-12",
+       "hit": 53.5,
+       "hit_base": 53.5,
+       "held_before": 79.0
+      },
+      "EEM": {
+       "held80": 80.5,
+       "forecasts": 3513,
+       "periods": 3641,
+       "from": "2013-01",
+       "to": "2026-12",
+       "hit": 52.1,
+       "hit_base": 52.1,
+       "held_before": 79.0
+      },
+      "ES": {
+       "held80": 79.9,
+       "forecasts": 3513,
+       "periods": 3641,
+       "from": "2013-01",
+       "to": "2026-12",
+       "hit": 54.4,
+       "hit_base": 54.4,
+       "held_before": 79.0
+      },
+      "FTSE": {
+       "held80": 81.1,
+       "forecasts": 3531,
+       "periods": 3643,
+       "from": "2013-01",
+       "to": "2026-12",
+       "hit": 53.3,
+       "hit_base": 53.4,
+       "held_before": 79.0
+      },
+      "HSI": {
+       "held80": 79.5,
+       "forecasts": 3438,
+       "periods": 3644,
+       "from": "2013-01",
+       "to": "2026-12",
+       "hit": 50.9,
+       "hit_base": 50.9,
+       "held_before": 79.0
+      },
+      "IHSG": {
+       "held80": 79.7,
+       "forecasts": 3382,
+       "periods": 3644,
+       "from": "2013-01",
+       "to": "2026-12",
+       "hit": 53.4,
+       "hit_base": 53.4,
+       "held_before": 79.0
+      },
+      "KOSPI": {
+       "held80": 80.4,
+       "forecasts": 3425,
+       "periods": 3641,
+       "from": "2013-01",
+       "to": "2026-12",
+       "hit": 53.6,
+       "hit_base": 53.6,
+       "held_before": 79.0
+      },
+      "NIFTY": {
+       "held80": 80.0,
+       "forecasts": 3432,
+       "periods": 3641,
+       "from": "2013-01",
+       "to": "2026-12",
+       "hit": 53.5,
+       "hit_base": 53.5,
+       "held_before": 79.0
+      },
+      "NIKKEI": {
+       "held80": 79.4,
+       "forecasts": 3411,
+       "periods": 3640,
+       "from": "2013-01",
+       "to": "2026-12",
+       "hit": 53.5,
+       "hit_base": 53.5,
+       "held_before": 79.0
+      },
+      "NQ": {
+       "held80": 80.9,
+       "forecasts": 3513,
+       "periods": 3641,
+       "from": "2013-01",
+       "to": "2026-12",
+       "hit": 55.9,
+       "hit_base": 55.9,
+       "held_before": 79.0
+      },
+      "RTY": {
+       "held80": 80.3,
+       "forecasts": 3513,
+       "periods": 3641,
+       "from": "2013-01",
+       "to": "2026-12",
+       "hit": 53.1,
+       "hit_base": 53.1,
+       "held_before": 79.0
+      },
+      "SHANGHAI": {
+       "held80": 80.6,
+       "forecasts": 3387,
+       "periods": 3640,
+       "from": "2013-01",
+       "to": "2026-12",
+       "hit": 52.8,
+       "hit_base": 52.8,
+       "held_before": 79.0
+      },
+      "STOXX50": {
+       "held80": 80.3,
+       "forecasts": 3504,
+       "periods": 3642,
+       "from": "2013-01",
+       "to": "2026-12",
+       "hit": 52.8,
+       "hit_base": 52.9,
+       "held_before": 79.0
+      }
+     }
+    },
+    "1w": {
+     "h": 5,
+     "mix": [
+      0.7,
+      0.15,
+      "all"
+     ],
+     "k": 40,
+     "z": [
+      -1.16632,
+      -0.51812,
+      0.12805,
+      0.68959,
+      1.1951
+     ],
+     "up": 0.5571,
+     "signals": [],
+     "mu": [],
+     "sd": [],
+     "coef": [],
+     "range_ok": true,
+     "direction_ok": false,
+     "base_ok": true,
+     "record": {
+      "held80": 82.7,
+      "forecasts": 9010,
+      "periods": 727,
+      "from": "2013-01",
+      "to": "2026-12",
+      "hit": 56.1,
+      "hit_base": 56.1,
+      "held_before": 80.1
+     },
+     "by": {
+      "DAX": {
+       "held80": 84.0,
+       "forecasts": 708,
+       "periods": 727,
+       "from": "2013-01",
+       "to": "2026-12",
+       "hit": 56.4,
+       "hit_base": 56.4,
+       "held_before": 80.1
+      },
+      "EEM": {
+       "held80": 81.2,
+       "forecasts": 702,
+       "periods": 727,
+       "from": "2013-01",
+       "to": "2026-12",
+       "hit": 53.8,
+       "hit_base": 53.8,
+       "held_before": 80.1
+      },
+      "ES": {
+       "held80": 81.9,
+       "forecasts": 701,
+       "periods": 726,
+       "from": "2013-01",
+       "to": "2026-12",
+       "hit": 60.9,
+       "hit_base": 60.9,
+       "held_before": 80.1
+      },
+      "FTSE": {
+       "held80": 82.9,
+       "forecasts": 706,
+       "periods": 727,
+       "from": "2013-01",
+       "to": "2026-12",
+       "hit": 55.7,
+       "hit_base": 55.7,
+       "held_before": 80.1
+      },
+      "HSI": {
+       "held80": 81.4,
+       "forecasts": 687,
+       "periods": 727,
+       "from": "2013-01",
+       "to": "2026-12",
+       "hit": 52.1,
+       "hit_base": 52.1,
+       "held_before": 80.1
+      },
+      "IHSG": {
+       "held80": 87.9,
+       "forecasts": 675,
+       "periods": 726,
+       "from": "2013-01",
+       "to": "2026-12",
+       "hit": 54.8,
+       "hit_base": 54.8,
+       "held_before": 80.1
+      },
+      "KOSPI": {
+       "held80": 81.2,
+       "forecasts": 685,
+       "periods": 727,
+       "from": "2013-01",
+       "to": "2026-12",
+       "hit": 55.3,
+       "hit_base": 55.3,
+       "held_before": 80.1
+      },
+      "NIFTY": {
+       "held80": 81.8,
+       "forecasts": 685,
+       "periods": 726,
+       "from": "2013-01",
+       "to": "2026-12",
+       "hit": 56.4,
+       "hit_base": 56.4,
+       "held_before": 80.1
+      },
+      "NIKKEI": {
+       "held80": 81.2,
+       "forecasts": 682,
+       "periods": 727,
+       "from": "2013-01",
+       "to": "2026-12",
+       "hit": 57.0,
+       "hit_base": 57.0,
+       "held_before": 80.1
+      },
+      "NQ": {
+       "held80": 82.5,
+       "forecasts": 702,
+       "periods": 727,
+       "from": "2013-01",
+       "to": "2026-12",
+       "hit": 59.8,
+       "hit_base": 59.8,
+       "held_before": 80.1
+      },
+      "RTY": {
+       "held80": 85.3,
+       "forecasts": 701,
+       "periods": 726,
+       "from": "2013-01",
+       "to": "2026-12",
+       "hit": 54.5,
+       "hit_base": 54.5,
+       "held_before": 80.1
+      },
+      "SHANGHAI": {
+       "held80": 84.2,
+       "forecasts": 676,
+       "periods": 725,
+       "from": "2013-01",
+       "to": "2026-12",
+       "hit": 53.1,
+       "hit_base": 53.1,
+       "held_before": 80.1
+      },
+      "STOXX50": {
+       "held80": 80.4,
+       "forecasts": 700,
+       "periods": 726,
+       "from": "2013-01",
+       "to": "2026-12",
+       "hit": 58.7,
+       "hit_base": 58.7,
+       "held_before": 80.1
+      }
+     }
+    },
+    "1m": {
+     "h": 21,
+     "mix": [
+      0.35,
+      0.3,
+      "all"
+     ],
+     "k": 40,
+     "z": [
+      -1.06451,
+      -0.42434,
+      0.17603,
+      0.70646,
+      1.16236
+     ],
+     "up": 0.5844,
+     "signals": [],
+     "mu": [],
+     "sd": [],
+     "coef": [],
+     "range_ok": false,
+     "direction_ok": false,
+     "base_ok": true,
+     "record": {
+      "held80": 85.0,
+      "forecasts": 8967,
+      "periods": 172,
+      "from": "2013-01",
+      "to": "2026-11",
+      "hit": 58.3,
+      "hit_base": 58.3,
+      "held_before": 80.6
+     },
+     "by": {
+      "DAX": {
+       "held80": 84.7,
+       "forecasts": 705,
+       "periods": 172,
+       "from": "2013-01",
+       "to": "2026-11",
+       "hit": 58.9,
+       "hit_base": 58.9,
+       "held_before": 80.6
+      },
+      "EEM": {
+       "held80": 84.8,
+       "forecasts": 698,
+       "periods": 172,
+       "from": "2013-01",
+       "to": "2026-11",
+       "hit": 53.9,
+       "hit_base": 53.9,
+       "held_before": 80.6
+      },
+      "ES": {
+       "held80": 82.5,
+       "forecasts": 698,
+       "periods": 172,
+       "from": "2013-01",
+       "to": "2026-11",
+       "hit": 69.1,
+       "hit_base": 69.1,
+       "held_before": 80.6
+      },
+      "FTSE": {
+       "held80": 86.1,
+       "forecasts": 703,
+       "periods": 172,
+       "from": "2013-01",
+       "to": "2026-11",
+       "hit": 56.0,
+       "hit_base": 56.0,
+       "held_before": 80.6
+      },
+      "HSI": {
+       "held80": 83.6,
+       "forecasts": 684,
+       "periods": 172,
+       "from": "2013-01",
+       "to": "2026-11",
+       "hit": 49.9,
+       "hit_base": 50.1,
+       "held_before": 80.6
+      },
+      "IHSG": {
+       "held80": 92.4,
+       "forecasts": 672,
+       "periods": 172,
+       "from": "2013-01",
+       "to": "2026-11",
+       "hit": 58.2,
+       "hit_base": 58.2,
+       "held_before": 80.6
+      },
+      "KOSPI": {
+       "held80": 81.5,
+       "forecasts": 681,
+       "periods": 172,
+       "from": "2013-01",
+       "to": "2026-11",
+       "hit": 55.7,
+       "hit_base": 55.7,
+       "held_before": 80.6
+      },
+      "NIFTY": {
+       "held80": 82.8,
+       "forecasts": 682,
+       "periods": 172,
+       "from": "2013-01",
+       "to": "2026-11",
+       "hit": 59.5,
+       "hit_base": 59.5,
+       "held_before": 80.6
+      },
+      "NIKKEI": {
+       "held80": 84.2,
+       "forecasts": 678,
+       "periods": 172,
+       "from": "2013-01",
+       "to": "2026-11",
+       "hit": 61.7,
+       "hit_base": 61.7,
+       "held_before": 80.6
+      },
+      "NQ": {
+       "held80": 86.1,
+       "forecasts": 698,
+       "periods": 172,
+       "from": "2013-01",
+       "to": "2026-11",
+       "hit": 66.2,
+       "hit_base": 66.2,
+       "held_before": 80.6
+      },
+      "RTY": {
+       "held80": 85.7,
+       "forecasts": 698,
+       "periods": 172,
+       "from": "2013-01",
+       "to": "2026-11",
+       "hit": 58.5,
+       "hit_base": 58.5,
+       "held_before": 80.6
+      },
+      "SHANGHAI": {
+       "held80": 88.3,
+       "forecasts": 673,
+       "periods": 172,
+       "from": "2013-01",
+       "to": "2026-11",
+       "hit": 54.1,
+       "hit_base": 54.1,
+       "held_before": 80.6
+      },
+      "STOXX50": {
+       "held80": 82.5,
+       "forecasts": 697,
+       "periods": 172,
+       "from": "2013-01",
+       "to": "2026-11",
+       "hit": 56.8,
+       "hit_base": 56.8,
+       "held_before": 80.6
+      }
+     }
+    },
+    "3m": {
+     "h": 63,
+     "mix": [
+      0,
+      0.5,
+      "all"
+     ],
+     "k": 40,
+     "z": [
+      -0.98976,
+      -0.32992,
+      0.24726,
+      0.74762,
+      1.23606
+     ],
+     "up": 0.6193,
+     "signals": [],
+     "mu": [],
+     "sd": [],
+     "coef": [],
+     "range_ok": false,
+     "direction_ok": false,
+     "base_ok": true,
+     "record": {
+      "held80": 87.9,
+      "forecasts": 4429,
+      "periods": 56,
+      "from": "2013-01",
+      "to": "2026-09",
+      "hit": 62.6,
+      "hit_base": 62.6,
+      "held_before": 80.4
+     },
+     "by": {
+      "DAX": {
+       "held80": 88.8,
+       "forecasts": 348,
+       "periods": 56,
+       "from": "2013-01",
+       "to": "2026-09",
+       "hit": 67.2,
+       "hit_base": 67.2,
+       "held_before": 80.4
+      },
+      "EEM": {
+       "held80": 88.7,
+       "forecasts": 345,
+       "periods": 56,
+       "from": "2013-01",
+       "to": "2026-09",
+       "hit": 56.2,
+       "hit_base": 56.2,
+       "held_before": 80.4
+      },
+      "ES": {
+       "held80": 84.6,
+       "forecasts": 345,
+       "periods": 56,
+       "from": "2013-01",
+       "to": "2026-09",
+       "hit": 77.4,
+       "hit_base": 77.4,
+       "held_before": 80.4
+      },
+      "FTSE": {
+       "held80": 92.5,
+       "forecasts": 347,
+       "periods": 56,
+       "from": "2013-01",
+       "to": "2026-09",
+       "hit": 61.4,
+       "hit_base": 61.4,
+       "held_before": 80.4
+      },
+      "HSI": {
+       "held80": 88.2,
+       "forecasts": 338,
+       "periods": 56,
+       "from": "2013-01",
+       "to": "2026-09",
+       "hit": 50.9,
+       "hit_base": 50.9,
+       "held_before": 80.4
+      },
+      "IHSG": {
+       "held80": 91.0,
+       "forecasts": 332,
+       "periods": 56,
+       "from": "2013-01",
+       "to": "2026-09",
+       "hit": 58.4,
+       "hit_base": 58.4,
+       "held_before": 80.4
+      },
+      "KOSPI": {
+       "held80": 83.0,
+       "forecasts": 336,
+       "periods": 56,
+       "from": "2013-01",
+       "to": "2026-09",
+       "hit": 55.7,
+       "hit_base": 55.7,
+       "held_before": 80.4
+      },
+      "NIFTY": {
+       "held80": 83.7,
+       "forecasts": 337,
+       "periods": 56,
+       "from": "2013-01",
+       "to": "2026-09",
+       "hit": 68.0,
+       "hit_base": 68.0,
+       "held_before": 80.4
+      },
+      "NIKKEI": {
+       "held80": 86.0,
+       "forecasts": 335,
+       "periods": 56,
+       "from": "2013-01",
+       "to": "2026-09",
+       "hit": 63.3,
+       "hit_base": 63.3,
+       "held_before": 80.4
+      },
+      "NQ": {
+       "held80": 90.4,
+       "forecasts": 345,
+       "periods": 56,
+       "from": "2013-01",
+       "to": "2026-09",
+       "hit": 78.6,
+       "hit_base": 78.6,
+       "held_before": 80.4
+      },
+      "RTY": {
+       "held80": 88.4,
+       "forecasts": 345,
+       "periods": 56,
+       "from": "2013-01",
+       "to": "2026-09",
+       "hit": 64.1,
+       "hit_base": 64.1,
+       "held_before": 80.4
+      },
+      "SHANGHAI": {
+       "held80": 88.9,
+       "forecasts": 332,
+       "periods": 56,
+       "from": "2013-01",
+       "to": "2026-09",
+       "hit": 52.7,
+       "hit_base": 52.7,
+       "held_before": 80.4
+      },
+      "STOXX50": {
+       "held80": 88.1,
+       "forecasts": 344,
+       "periods": 56,
+       "from": "2013-01",
+       "to": "2026-09",
+       "hit": 59.3,
+       "hit_base": 59.3,
+       "held_before": 80.4
+      }
+     }
+    },
+    "1y": {
+     "h": 252,
+     "mix": [
+      0,
+      0,
+      "none"
+     ],
+     "k": 40,
+     "z": [
+      -0.19709,
+      -0.04467,
+      0.08989,
+      0.19689,
+      0.31031
+     ],
+     "up": 0.683,
+     "signals": [],
+     "mu": [],
+     "sd": [],
+     "coef": [],
+     "range_ok": false,
+     "direction_ok": false,
+     "base_ok": true,
+     "record": {
+      "held80": 90.6,
+      "forecasts": 4182,
+      "periods": 13,
+      "from": "2013-01",
+      "to": "2025-12",
+      "hit": 69.7,
+      "hit_base": 69.7,
+      "held_before": 73.7
+     },
+     "by": {
+      "DAX": {
+       "held80": 97.3,
+       "forecasts": 329,
+       "periods": 13,
+       "from": "2013-01",
+       "to": "2025-12",
+       "hit": 74.2,
+       "hit_base": 74.2,
+       "held_before": 73.7
+      },
+      "EEM": {
+       "held80": 84.7,
+       "forecasts": 326,
+       "periods": 13,
+       "from": "2013-01",
+       "to": "2025-12",
+       "hit": 60.1,
+       "hit_base": 60.1,
+       "held_before": 73.7
+      },
+      "ES": {
+       "held80": 92.3,
+       "forecasts": 326,
+       "periods": 13,
+       "from": "2013-01",
+       "to": "2025-12",
+       "hit": 84.7,
+       "hit_base": 84.7,
+       "held_before": 73.7
+      },
+      "FTSE": {
+       "held80": 96.0,
+       "forecasts": 328,
+       "periods": 13,
+       "from": "2013-01",
+       "to": "2025-12",
+       "hit": 70.7,
+       "hit_base": 70.7,
+       "held_before": 73.7
+      },
+      "HSI": {
+       "held80": 87.1,
+       "forecasts": 319,
+       "periods": 13,
+       "from": "2013-01",
+       "to": "2025-12",
+       "hit": 49.2,
+       "hit_base": 50.8,
+       "held_before": 73.7
+      },
+      "IHSG": {
+       "held80": 96.2,
+       "forecasts": 313,
+       "periods": 13,
+       "from": "2013-01",
+       "to": "2025-11",
+       "hit": 65.2,
+       "hit_base": 65.2,
+       "held_before": 73.7
+      },
+      "KOSPI": {
+       "held80": 84.2,
+       "forecasts": 317,
+       "periods": 13,
+       "from": "2013-01",
+       "to": "2025-11",
+       "hit": 62.8,
+       "hit_base": 62.8,
+       "held_before": 73.7
+      },
+      "NIFTY": {
+       "held80": 91.2,
+       "forecasts": 318,
+       "periods": 13,
+       "from": "2013-01",
+       "to": "2025-12",
+       "hit": 80.5,
+       "hit_base": 80.5,
+       "held_before": 73.7
+      },
+      "NIKKEI": {
+       "held80": 88.0,
+       "forecasts": 316,
+       "periods": 13,
+       "from": "2013-01",
+       "to": "2025-11",
+       "hit": 73.7,
+       "hit_base": 73.7,
+       "held_before": 73.7
+      },
+      "NQ": {
+       "held80": 88.0,
+       "forecasts": 326,
+       "periods": 13,
+       "from": "2013-01",
+       "to": "2025-12",
+       "hit": 88.3,
+       "hit_base": 88.3,
+       "held_before": 73.7
+      },
+      "RTY": {
+       "held80": 85.3,
+       "forecasts": 326,
+       "periods": 13,
+       "from": "2013-01",
+       "to": "2025-12",
+       "hit": 70.2,
+       "hit_base": 70.2,
+       "held_before": 73.7
+      },
+      "SHANGHAI": {
+       "held80": 89.1,
+       "forecasts": 313,
+       "periods": 13,
+       "from": "2013-01",
+       "to": "2025-11",
+       "hit": 58.1,
+       "hit_base": 58.1,
+       "held_before": 73.7
+      },
+      "STOXX50": {
+       "held80": 97.8,
+       "forecasts": 325,
+       "periods": 13,
+       "from": "2013-01",
+       "to": "2025-12",
+       "hit": 67.4,
+       "hit_base": 67.4,
+       "held_before": 73.7
+      }
+     }
+    },
+    "3y": {
+     "h": 756,
+     "mix": [
+      0,
+      0,
+      "none"
+     ],
+     "k": 40,
+     "z": [
+      -0.21457,
+      0.02014,
+      0.21961,
+      0.39893,
+      0.60043
+     ],
+     "up": 0.7678,
+     "signals": [],
+     "mu": [],
+     "sd": [],
+     "coef": [],
+     "range_ok": false,
+     "direction_ok": false,
+     "base_ok": true,
+     "record": {
+      "held80": 93.9,
+      "forecasts": 3529,
+      "periods": 3,
+      "from": "2013-01",
+      "to": "2023-12",
+      "hit": 82.0,
+      "hit_base": 82.0,
+      "held_before": 71.5
+     },
+     "by": {
+      "DAX": {
+       "held80": 98.2,
+       "forecasts": 279,
+       "periods": 3,
+       "from": "2013-01",
+       "to": "2023-12",
+       "hit": 93.9,
+       "hit_base": 93.9,
+       "held_before": 71.5
+      },
+      "EEM": {
+       "held80": 93.5,
+       "forecasts": 276,
+       "periods": 3,
+       "from": "2013-01",
+       "to": "2023-12",
+       "hit": 56.9,
+       "hit_base": 56.9,
+       "held_before": 71.5
+      },
+      "ES": {
+       "held80": 96.4,
+       "forecasts": 276,
+       "periods": 3,
+       "from": "2013-01",
+       "to": "2023-12",
+       "hit": 100.0,
+       "hit_base": 100.0,
+       "held_before": 71.5
+      },
+      "FTSE": {
+       "held80": 98.9,
+       "forecasts": 278,
+       "periods": 3,
+       "from": "2013-01",
+       "to": "2023-12",
+       "hit": 77.7,
+       "hit_base": 77.7,
+       "held_before": 71.5
+      },
+      "HSI": {
+       "held80": 77.0,
+       "forecasts": 269,
+       "periods": 3,
+       "from": "2013-01",
+       "to": "2023-11",
+       "hit": 49.4,
+       "hit_base": 50.6,
+       "held_before": 71.5
+      },
+      "IHSG": {
+       "held80": 98.1,
+       "forecasts": 263,
+       "periods": 3,
+       "from": "2013-01",
+       "to": "2023-10",
+       "hit": 79.8,
+       "hit_base": 79.8,
+       "held_before": 71.5
+      },
+      "KOSPI": {
+       "held80": 89.9,
+       "forecasts": 267,
+       "periods": 3,
+       "from": "2013-01",
+       "to": "2023-11",
+       "hit": 76.4,
+       "hit_base": 76.4,
+       "held_before": 71.5
+      },
+      "NIFTY": {
+       "held80": 97.4,
+       "forecasts": 267,
+       "periods": 3,
+       "from": "2013-01",
+       "to": "2023-11",
+       "hit": 98.5,
+       "hit_base": 98.5,
+       "held_before": 71.5
+      },
+      "NIKKEI": {
+       "held80": 91.7,
+       "forecasts": 266,
+       "periods": 3,
+       "from": "2013-01",
+       "to": "2023-11",
+       "hit": 99.2,
+       "hit_base": 99.2,
+       "held_before": 71.5
+      },
+      "NQ": {
+       "held80": 84.4,
+       "forecasts": 275,
+       "periods": 3,
+       "from": "2013-01",
+       "to": "2023-12",
+       "hit": 100.0,
+       "hit_base": 100.0,
+       "held_before": 71.5
+      },
+      "RTY": {
+       "held80": 99.3,
+       "forecasts": 275,
+       "periods": 3,
+       "from": "2013-01",
+       "to": "2023-12",
+       "hit": 88.4,
+       "hit_base": 88.4,
+       "held_before": 71.5
+      },
+      "SHANGHAI": {
+       "held80": 95.4,
+       "forecasts": 263,
+       "periods": 3,
+       "from": "2013-01",
+       "to": "2023-11",
+       "hit": 62.4,
+       "hit_base": 62.4,
+       "held_before": 71.5
+      },
+      "STOXX50": {
+       "held80": 99.6,
+       "forecasts": 275,
+       "periods": 3,
+       "from": "2013-01",
+       "to": "2023-12",
+       "hit": 82.9,
+       "hit_base": 82.9,
+       "held_before": 71.5
+      }
+     }
+    }
+   }
+  },
+  "rates": {
+   "keys": [
+    "US3M",
+    "US5Y",
+    "US10Y",
+    "US30Y"
+   ],
+   "spans": {
+    "1d": {
+     "h": 1,
+     "mix": [
+      1,
+      0,
+      "slow"
+     ],
+     "k": 40,
+     "z": [
+      -1.19878,
+      -0.59452,
+      0.0,
+      0.5999,
+      1.25336
+     ],
+     "up": 0.4542,
+     "signals": [],
+     "mu": [],
+     "sd": [],
+     "coef": [],
+     "range_ok": false,
+     "direction_ok": false,
+     "base_ok": false,
+     "record": {
+      "held80": 79.5,
+      "forecasts": 14041,
+      "periods": 3641,
+      "from": "2013-01",
+      "to": "2026-12",
+      "hit": 52.5,
+      "hit_base": 52.5,
+      "held_before": 79.7
+     },
+     "by": {
+      "US10Y": {
+       "held80": 79.3,
+       "forecasts": 3512,
+       "periods": 3641,
+       "from": "2013-01",
+       "to": "2026-12",
+       "hit": 50.8,
+       "hit_base": 50.8,
+       "held_before": 79.7
+      },
+      "US30Y": {
+       "held80": 79.9,
+       "forecasts": 3512,
+       "periods": 3641,
+       "from": "2013-01",
+       "to": "2026-12",
+       "hit": 51.6,
+       "hit_base": 51.6,
+       "held_before": 79.7
+      },
+      "US3M": {
+       "held80": 79.9,
+       "forecasts": 3505,
+       "periods": 3641,
+       "from": "2013-01",
+       "to": "2026-12",
+       "hit": 57.7,
+       "hit_base": 57.7,
+       "held_before": 79.7
+      },
+      "US5Y": {
+       "held80": 79.1,
+       "forecasts": 3512,
+       "periods": 3641,
+       "from": "2013-01",
+       "to": "2026-12",
+       "hit": 50.0,
+       "hit_base": 50.0,
+       "held_before": 79.7
+      }
+     }
+    },
+    "1w": {
+     "h": 5,
+     "mix": [
+      0.5,
+      0.5,
+      "slow"
+     ],
+     "k": 40,
+     "z": [
+      -1.23058,
+      -0.60735,
+      0.0,
+      0.64458,
+      1.31147
+     ],
+     "up": 0.4914,
+     "signals": [],
+     "mu": [],
+     "sd": [],
+     "coef": [],
+     "range_ok": true,
+     "direction_ok": false,
+     "base_ok": false,
+     "record": {
+      "held80": 83.3,
+      "forecasts": 2805,
+      "periods": 727,
+      "from": "2013-01",
+      "to": "2026-12",
+      "hit": 51.6,
+      "hit_base": 51.6,
+      "held_before": 83.2
+     },
+     "by": {
+      "US10Y": {
+       "held80": 82.9,
+       "forecasts": 702,
+       "periods": 727,
+       "from": "2013-01",
+       "to": "2026-12",
+       "hit": 51.3,
+       "hit_base": 50.6,
+       "held_before": 83.2
+      },
+      "US30Y": {
+       "held80": 82.7,
+       "forecasts": 701,
+       "periods": 726,
+       "from": "2013-01",
+       "to": "2026-12",
+       "hit": 49.4,
+       "hit_base": 50.9,
+       "held_before": 83.2
+      },
+      "US3M": {
+       "held80": 84.9,
+       "forecasts": 700,
+       "periods": 726,
+       "from": "2013-01",
+       "to": "2026-12",
+       "hit": 55.3,
+       "hit_base": 52.9,
+       "held_before": 83.2
+      },
+      "US5Y": {
+       "held80": 82.6,
+       "forecasts": 702,
+       "periods": 727,
+       "from": "2013-01",
+       "to": "2026-12",
+       "hit": 50.6,
+       "hit_base": 52.1,
+       "held_before": 83.2
+      }
+     }
+    },
+    "1m": {
+     "h": 21,
+     "mix": [
+      0.35,
+      0.5,
+      "slow"
+     ],
+     "k": 40,
+     "z": [
+      -1.27693,
+      -0.60057,
+      0.01946,
+      0.71175,
+      1.40811
+     ],
+     "up": 0.5046,
+     "signals": [],
+     "mu": [],
+     "sd": [],
+     "coef": [],
+     "range_ok": false,
+     "direction_ok": false,
+     "base_ok": false,
+     "record": {
+      "held80": 84.7,
+      "forecasts": 2791,
+      "periods": 172,
+      "from": "2013-01",
+      "to": "2026-11",
+      "hit": 50.6,
+      "hit_base": 54.1,
+      "held_before": 86.0
+     },
+     "by": {
+      "US10Y": {
+       "held80": 85.7,
+       "forecasts": 698,
+       "periods": 172,
+       "from": "2013-01",
+       "to": "2026-11",
+       "hit": 48.9,
+       "hit_base": 52.4,
+       "held_before": 86.0
+      },
+      "US30Y": {
+       "held80": 83.7,
+       "forecasts": 698,
+       "periods": 172,
+       "from": "2013-01",
+       "to": "2026-11",
+       "hit": 46.0,
+       "hit_base": 53.9,
+       "held_before": 86.0
+      },
+      "US3M": {
+       "held80": 83.9,
+       "forecasts": 697,
+       "periods": 172,
+       "from": "2013-01",
+       "to": "2026-11",
+       "hit": 60.0,
+       "hit_base": 56.1,
+       "held_before": 86.0
+      },
+      "US5Y": {
+       "held80": 85.4,
+       "forecasts": 698,
+       "periods": 172,
+       "from": "2013-01",
+       "to": "2026-11",
+       "hit": 47.6,
+       "hit_base": 54.0,
+       "held_before": 86.0
+      }
+     }
+    },
+    "3m": {
+     "h": 63,
+     "mix": [
+      0.2,
+      0.7,
+      "slow"
+     ],
+     "k": 40,
+     "z": [
+      -1.47573,
+      -0.64504,
+      0.06723,
+      0.79723,
+      1.67426
+     ],
+     "up": 0.5281,
+     "signals": [],
+     "mu": [],
+     "sd": [],
+     "coef": [],
+     "range_ok": false,
+     "direction_ok": false,
+     "base_ok": false,
+     "record": {
+      "held80": 83.4,
+      "forecasts": 1380,
+      "periods": 56,
+      "from": "2013-01",
+      "to": "2026-09",
+      "hit": 54.2,
+      "hit_base": 54.7,
+      "held_before": 85.5
+     },
+     "by": {
+      "US10Y": {
+       "held80": 86.7,
+       "forecasts": 345,
+       "periods": 56,
+       "from": "2013-01",
+       "to": "2026-09",
+       "hit": 53.9,
+       "hit_base": 52.8,
+       "held_before": 85.5
+      },
+      "US30Y": {
+       "held80": 85.5,
+       "forecasts": 345,
+       "periods": 56,
+       "from": "2013-01",
+       "to": "2026-09",
+       "hit": 43.8,
+       "hit_base": 51.9,
+       "held_before": 85.5
+      },
+      "US3M": {
+       "held80": 76.2,
+       "forecasts": 345,
+       "periods": 56,
+       "from": "2013-01",
+       "to": "2026-09",
+       "hit": 60.6,
+       "hit_base": 56.8,
+       "held_before": 85.5
+      },
+      "US5Y": {
+       "held80": 85.2,
+       "forecasts": 345,
+       "periods": 56,
+       "from": "2013-01",
+       "to": "2026-09",
+       "hit": 58.6,
+       "hit_base": 57.4,
+       "held_before": 85.5
+      }
+     }
+    },
+    "1y": {
+     "h": 252,
+     "mix": [
+      0,
+      0,
+      "none"
+     ],
+     "k": 40,
+     "z": [
+      -1.5512,
+      -0.7125,
+      0.02,
+      0.73,
+      1.47
+     ],
+     "up": 0.5093,
+     "signals": [],
+     "mu": [],
+     "sd": [],
+     "coef": [],
+     "range_ok": false,
+     "direction_ok": false,
+     "base_ok": false,
+     "record": {
+      "held80": 90.6,
+      "forecasts": 1304,
+      "periods": 13,
+      "from": "2013-01",
+      "to": "2025-12",
+      "hit": 47.2,
+      "hit_base": 58.8,
+      "held_before": 80.2
+     },
+     "by": {
+      "US10Y": {
+       "held80": 90.5,
+       "forecasts": 326,
+       "periods": 13,
+       "from": "2013-01",
+       "to": "2025-12",
+       "hit": 56.4,
+       "hit_base": 58.0,
+       "held_before": 80.2
+      },
+      "US30Y": {
+       "held80": 94.2,
+       "forecasts": 326,
+       "periods": 13,
+       "from": "2013-01",
+       "to": "2025-12",
+       "hit": 37.4,
+       "hit_base": 62.3,
+       "held_before": 80.2
+      },
+      "US3M": {
+       "held80": 87.4,
+       "forecasts": 326,
+       "periods": 13,
+       "from": "2013-01",
+       "to": "2025-12",
+       "hit": 39.3,
+       "hit_base": 53.4,
+       "held_before": 80.2
+      },
+      "US5Y": {
+       "held80": 90.2,
+       "forecasts": 326,
+       "periods": 13,
+       "from": "2013-01",
+       "to": "2025-12",
+       "hit": 55.5,
+       "hit_base": 61.7,
+       "held_before": 80.2
+      }
+     }
+    },
+    "3y": {
+     "h": 756,
+     "mix": [
+      0,
+      0,
+      "none"
+     ],
+     "k": 10,
+     "z": [
+      -2.72,
+      -1.28,
+      -0.155,
+      1.1435,
+      2.5664
+     ],
+     "up": 0.4564,
+     "signals": [],
+     "mu": [],
+     "sd": [],
+     "coef": [],
+     "range_ok": true,
+     "direction_ok": false,
+     "base_ok": false,
+     "record": {
+      "held80": 75.7,
+      "forecasts": 1103,
+      "periods": 3,
+      "from": "2013-01",
+      "to": "2023-12",
+      "hit": 35.9,
+      "hit_base": 64.1,
+      "held_before": 72.3
+     },
+     "by": {
+      "US10Y": {
+       "held80": 78.3,
+       "forecasts": 276,
+       "periods": 3,
+       "from": "2013-01",
+       "to": "2023-12",
+       "hit": 38.0,
+       "hit_base": 62.0,
+       "held_before": 72.3
+      },
+      "US30Y": {
+       "held80": 70.3,
+       "forecasts": 276,
+       "periods": 3,
+       "from": "2013-01",
+       "to": "2023-12",
+       "hit": 44.2,
+       "hit_base": 55.8,
+       "held_before": 72.3
+      },
+      "US3M": {
+       "held80": 76.4,
+       "forecasts": 275,
+       "periods": 3,
+       "from": "2013-01",
+       "to": "2023-12",
+       "hit": 32.0,
+       "hit_base": 68.0,
+       "held_before": 72.3
+      },
+      "US5Y": {
+       "held80": 77.9,
+       "forecasts": 276,
+       "periods": 3,
+       "from": "2013-01",
+       "to": "2023-12",
+       "hit": 29.3,
+       "hit_base": 70.7,
+       "held_before": 72.3
+      }
+     }
+    }
+   }
+  },
+  "fx": {
+   "keys": [
+    "DXY",
+    "EURUSD",
+    "GBPUSD",
+    "USDJPY",
+    "AUDUSD",
+    "USDCNY",
+    "USDIDR"
+   ],
+   "spans": {
+    "1d": {
+     "h": 1,
+     "mix": [
+      0.7,
+      0,
+      "all"
+     ],
+     "k": 40,
+     "z": [
+      -1.13088,
+      -0.5308,
+      0.0,
+      0.53708,
+      1.11194
+     ],
+     "up": 0.4993,
+     "signals": [],
+     "mu": [],
+     "sd": [],
+     "coef": [],
+     "range_ok": false,
+     "direction_ok": false,
+     "base_ok": false,
+     "record": {
+      "held80": 81.2,
+      "forecasts": 25210,
+      "periods": 3645,
+      "from": "2013-01",
+      "to": "2026-12",
+      "hit": 50.2,
+      "hit_base": 50.7,
+      "held_before": 79.2
+     },
+     "by": {
+      "AUDUSD": {
+       "held80": 81.8,
+       "forecasts": 3636,
+       "periods": 3644,
+       "from": "2013-01",
+       "to": "2026-12",
+       "hit": 49.8,
+       "hit_base": 50.1,
+       "held_before": 79.2
+      },
+      "DXY": {
+       "held80": 81.9,
+       "forecasts": 3514,
+       "periods": 3641,
+       "from": "2013-01",
+       "to": "2026-12",
+       "hit": 48.0,
+       "hit_base": 50.7,
+       "held_before": 79.2
+      },
+      "EURUSD": {
+       "held80": 83.3,
+       "forecasts": 3636,
+       "periods": 3644,
+       "from": "2013-01",
+       "to": "2026-12",
+       "hit": 49.8,
+       "hit_base": 51.1,
+       "held_before": 79.2
+      },
+      "GBPUSD": {
+       "held80": 82.2,
+       "forecasts": 3636,
+       "periods": 3644,
+       "from": "2013-01",
+       "to": "2026-12",
+       "hit": 50.3,
+       "hit_base": 50.8,
+       "held_before": 79.2
+      },
+      "USDCNY": {
+       "held80": 78.0,
+       "forecasts": 3576,
+       "periods": 3644,
+       "from": "2013-01",
+       "to": "2026-12",
+       "hit": 50.3,
+       "hit_base": 50.0,
+       "held_before": 79.2
+      },
+      "USDIDR": {
+       "held80": 79.1,
+       "forecasts": 3576,
+       "periods": 3644,
+       "from": "2013-01",
+       "to": "2026-12",
+       "hit": 51.1,
+       "hit_base": 52.7,
+       "held_before": 79.2
+      },
+      "USDJPY": {
+       "held80": 81.8,
+       "forecasts": 3636,
+       "periods": 3644,
+       "from": "2013-01",
+       "to": "2026-12",
+       "hit": 52.1,
+       "hit_base": 53.5,
+       "held_before": 79.2
+      }
+     }
+    },
+    "1w": {
+     "h": 5,
+     "mix": [
+      0.7,
+      0,
+      "all"
+     ],
+     "k": 40,
+     "z": [
+      -1.16037,
+      -0.56674,
+      0.00947,
+      0.57046,
+      1.11983
+     ],
+     "up": 0.5038,
+     "signals": [],
+     "mu": [],
+     "sd": [],
+     "coef": [],
+     "range_ok": true,
+     "direction_ok": false,
+     "base_ok": false,
+     "record": {
+      "held80": 81.3,
+      "forecasts": 5035,
+      "periods": 727,
+      "from": "2013-01",
+      "to": "2026-12",
+      "hit": 51.1,
+      "hit_base": 51.1,
+      "held_before": 80.9
+     },
+     "by": {
+      "AUDUSD": {
+       "held80": 82.2,
+       "forecasts": 726,
+       "periods": 726,
+       "from": "2013-01",
+       "to": "2026-12",
+       "hit": 49.2,
+       "hit_base": 51.1,
+       "held_before": 80.9
+      },
+      "DXY": {
+       "held80": 84.3,
+       "forecasts": 702,
+       "periods": 726,
+       "from": "2013-01",
+       "to": "2026-12",
+       "hit": 49.4,
+       "hit_base": 52.4,
+       "held_before": 80.9
+      },
+      "EURUSD": {
+       "held80": 83.4,
+       "forecasts": 727,
+       "periods": 727,
+       "from": "2013-01",
+       "to": "2026-12",
+       "hit": 52.1,
+       "hit_base": 52.8,
+       "held_before": 80.9
+      },
+      "GBPUSD": {
+       "held80": 83.5,
+       "forecasts": 726,
+       "periods": 726,
+       "from": "2013-01",
+       "to": "2026-12",
+       "hit": 49.4,
+       "hit_base": 50.7,
+       "held_before": 80.9
+      },
+      "USDCNY": {
+       "held80": 75.8,
+       "forecasts": 714,
+       "periods": 726,
+       "from": "2013-01",
+       "to": "2026-12",
+       "hit": 50.8,
+       "hit_base": 50.3,
+       "held_before": 80.9
+      },
+      "USDIDR": {
+       "held80": 78.6,
+       "forecasts": 714,
+       "periods": 726,
+       "from": "2013-01",
+       "to": "2026-12",
+       "hit": 53.5,
+       "hit_base": 55.6,
+       "held_before": 80.9
+      },
+      "USDJPY": {
+       "held80": 81.3,
+       "forecasts": 726,
+       "periods": 726,
+       "from": "2013-01",
+       "to": "2026-12",
+       "hit": 53.4,
+       "hit_base": 54.3,
+       "held_before": 80.9
+      }
+     }
+    },
+    "1m": {
+     "h": 21,
+     "mix": [
+      0.5,
+      0.15,
+      "all"
+     ],
+     "k": 40,
+     "z": [
+      -1.26129,
+      -0.61031,
+      0.00736,
+      0.5852,
+      1.16048
+     ],
+     "up": 0.5039,
+     "signals": [],
+     "mu": [],
+     "sd": [],
+     "coef": [],
+     "range_ok": true,
+     "direction_ok": false,
+     "base_ok": false,
+     "record": {
+      "held80": 82.3,
+      "forecasts": 5012,
+      "periods": 172,
+      "from": "2013-01",
+      "to": "2026-11",
+      "hit": 52.4,
+      "hit_base": 52.0,
+      "held_before": 84.3
+     },
+     "by": {
+      "AUDUSD": {
+       "held80": 84.2,
+       "forecasts": 723,
+       "periods": 172,
+       "from": "2013-01",
+       "to": "2026-11",
+       "hit": 44.7,
+       "hit_base": 53.0,
+       "held_before": 84.3
+      },
+      "DXY": {
+       "held80": 87.1,
+       "forecasts": 698,
+       "periods": 172,
+       "from": "2013-01",
+       "to": "2026-11",
+       "hit": 52.3,
+       "hit_base": 53.4,
+       "held_before": 84.3
+      },
+      "EURUSD": {
+       "held80": 84.5,
+       "forecasts": 723,
+       "periods": 172,
+       "from": "2013-01",
+       "to": "2026-11",
+       "hit": 50.1,
+       "hit_base": 51.9,
+       "held_before": 84.3
+      },
+      "GBPUSD": {
+       "held80": 83.3,
+       "forecasts": 723,
+       "periods": 172,
+       "from": "2013-01",
+       "to": "2026-11",
+       "hit": 51.0,
+       "hit_base": 50.5,
+       "held_before": 84.3
+      },
+      "USDCNY": {
+       "held80": 73.8,
+       "forecasts": 711,
+       "periods": 172,
+       "from": "2013-01",
+       "to": "2026-11",
+       "hit": 53.2,
+       "hit_base": 53.3,
+       "held_before": 84.3
+      },
+      "USDIDR": {
+       "held80": 81.6,
+       "forecasts": 711,
+       "periods": 172,
+       "from": "2013-01",
+       "to": "2026-11",
+       "hit": 61.5,
+       "hit_base": 61.6,
+       "held_before": 84.3
+      },
+      "USDJPY": {
+       "held80": 81.6,
+       "forecasts": 723,
+       "periods": 172,
+       "from": "2013-01",
+       "to": "2026-11",
+       "hit": 54.1,
+       "hit_base": 56.8,
+       "held_before": 84.3
+      }
+     }
+    },
+    "3m": {
+     "h": 63,
+     "mix": [
+      0.1,
+      0.5,
+      "all"
+     ],
+     "k": 10,
+     "z": [
+      -1.36313,
+      -0.64559,
+      0.00106,
+      0.59758,
+      1.22328
+     ],
+     "up": 0.5007,
+     "signals": [],
+     "mu": [],
+     "sd": [],
+     "coef": [],
+     "range_ok": true,
+     "direction_ok": false,
+     "base_ok": false,
+     "record": {
+      "held80": 81.6,
+      "forecasts": 2479,
+      "periods": 56,
+      "from": "2013-01",
+      "to": "2026-09",
+      "hit": 49.8,
+      "hit_base": 51.3,
+      "held_before": 86.1
+     },
+     "by": {
+      "AUDUSD": {
+       "held80": 85.7,
+       "forecasts": 357,
+       "periods": 56,
+       "from": "2013-01",
+       "to": "2026-09",
+       "hit": 39.5,
+       "hit_base": 55.7,
+       "held_before": 86.1
+      },
+      "DXY": {
+       "held80": 87.0,
+       "forecasts": 345,
+       "periods": 56,
+       "from": "2013-01",
+       "to": "2026-09",
+       "hit": 49.9,
+       "hit_base": 55.9,
+       "held_before": 86.1
+      },
+      "EURUSD": {
+       "held80": 83.5,
+       "forecasts": 357,
+       "periods": 56,
+       "from": "2013-01",
+       "to": "2026-09",
+       "hit": 46.2,
+       "hit_base": 55.7,
+       "held_before": 86.1
+      },
+      "GBPUSD": {
+       "held80": 79.6,
+       "forecasts": 358,
+       "periods": 56,
+       "from": "2013-01",
+       "to": "2026-09",
+       "hit": 48.9,
+       "hit_base": 50.6,
+       "held_before": 86.1
+      },
+      "USDCNY": {
+       "held80": 71.3,
+       "forecasts": 352,
+       "periods": 56,
+       "from": "2013-01",
+       "to": "2026-09",
+       "hit": 55.7,
+       "hit_base": 56.2,
+       "held_before": 86.1
+      },
+      "USDIDR": {
+       "held80": 82.7,
+       "forecasts": 352,
+       "periods": 56,
+       "from": "2013-01",
+       "to": "2026-09",
+       "hit": 56.5,
+       "hit_base": 61.9,
+       "held_before": 86.1
+      },
+      "USDJPY": {
+       "held80": 81.3,
+       "forecasts": 358,
+       "periods": 56,
+       "from": "2013-01",
+       "to": "2026-09",
+       "hit": 52.2,
+       "hit_base": 59.5,
+       "held_before": 86.1
+      }
+     }
+    },
+    "1y": {
+     "h": 252,
+     "mix": [
+      0,
+      0,
+      "none"
+     ],
+     "k": 40,
+     "z": [
+      -0.10908,
+      -0.05319,
+      0.00249,
+      0.05615,
+      0.10716
+     ],
+     "up": 0.5128,
+     "signals": [],
+     "mu": [],
+     "sd": [],
+     "coef": [],
+     "range_ok": false,
+     "direction_ok": false,
+     "base_ok": false,
+     "record": {
+      "held80": 88.1,
+      "forecasts": 2346,
+      "periods": 13,
+      "from": "2013-01",
+      "to": "2025-12",
+      "hit": 48.5,
+      "hit_base": 56.7,
+      "held_before": 79.9
+     },
+     "by": {
+      "AUDUSD": {
+       "held80": 87.3,
+       "forecasts": 338,
+       "periods": 13,
+       "from": "2013-01",
+       "to": "2025-12",
+       "hit": 43.2,
+       "hit_base": 62.4,
+       "held_before": 79.9
+      },
+      "DXY": {
+       "held80": 89.3,
+       "forecasts": 326,
+       "periods": 13,
+       "from": "2013-01",
+       "to": "2025-12",
+       "hit": 40.2,
+       "hit_base": 58.0,
+       "held_before": 79.9
+      },
+      "EURUSD": {
+       "held80": 85.5,
+       "forecasts": 338,
+       "periods": 13,
+       "from": "2013-01",
+       "to": "2025-12",
+       "hit": 49.4,
+       "hit_base": 54.7,
+       "held_before": 79.9
+      },
+      "GBPUSD": {
+       "held80": 85.5,
+       "forecasts": 339,
+       "periods": 13,
+       "from": "2013-01",
+       "to": "2025-12",
+       "hit": 58.7,
+       "hit_base": 51.0,
+       "held_before": 79.9
+      },
+      "USDCNY": {
+       "held80": 97.9,
+       "forecasts": 333,
+       "periods": 13,
+       "from": "2013-01",
+       "to": "2025-12",
+       "hit": 42.0,
+       "hit_base": 63.4,
+       "held_before": 79.9
+      },
+      "USDIDR": {
+       "held80": 90.4,
+       "forecasts": 333,
+       "periods": 13,
+       "from": "2013-01",
+       "to": "2025-12",
+       "hit": 70.9,
+       "hit_base": 78.1,
+       "held_before": 79.9
+      },
+      "USDJPY": {
+       "held80": 81.1,
+       "forecasts": 339,
+       "periods": 13,
+       "from": "2013-01",
+       "to": "2025-12",
+       "hit": 35.1,
+       "hit_base": 66.1,
+       "held_before": 79.9
+      }
+     }
+    },
+    "3y": {
+     "h": 756,
+     "mix": [
+      0,
+      0,
+      "none"
+     ],
+     "k": 40,
+     "z": [
+      -0.17798,
+      -0.08631,
+      0.00053,
+      0.08749,
+      0.17432
+     ],
+     "up": 0.5024,
+     "signals": [],
+     "mu": [],
+     "sd": [],
+     "coef": [],
+     "range_ok": false,
+     "direction_ok": false,
+     "base_ok": false,
+     "record": {
+      "held80": 90.9,
+      "forecasts": 1992,
+      "periods": 3,
+      "from": "2013-01",
+      "to": "2024-01",
+      "hit": 49.2,
+      "hit_base": 57.8,
+      "held_before": 79.6
+     },
+     "by": {
+      "AUDUSD": {
+       "held80": 93.1,
+       "forecasts": 288,
+       "periods": 3,
+       "from": "2013-01",
+       "to": "2024-01",
+       "hit": 73.3,
+       "hit_base": 69.1,
+       "held_before": 79.6
+      },
+      "DXY": {
+       "held80": 91.7,
+       "forecasts": 276,
+       "periods": 3,
+       "from": "2013-01",
+       "to": "2023-12",
+       "hit": 32.6,
+       "hit_base": 61.2,
+       "held_before": 79.6
+      },
+      "EURUSD": {
+       "held80": 94.4,
+       "forecasts": 288,
+       "periods": 3,
+       "from": "2013-01",
+       "to": "2024-01",
+       "hit": 63.9,
+       "hit_base": 58.0,
+       "held_before": 79.6
+      },
+      "GBPUSD": {
+       "held80": 90.6,
+       "forecasts": 288,
+       "periods": 3,
+       "from": "2013-01",
+       "to": "2024-01",
+       "hit": 69.4,
+       "hit_base": 68.1,
+       "held_before": 79.6
+      },
+      "USDCNY": {
+       "held80": 100.0,
+       "forecasts": 282,
+       "periods": 3,
+       "from": "2013-01",
+       "to": "2023-12",
+       "hit": 24.5,
+       "hit_base": 74.5,
+       "held_before": 79.6
+      },
+      "USDIDR": {
+       "held80": 93.3,
+       "forecasts": 282,
+       "periods": 3,
+       "from": "2013-01",
+       "to": "2023-12",
+       "hit": 42.2,
+       "hit_base": 94.3,
+       "held_before": 79.6
+      },
+      "USDJPY": {
+       "held80": 73.6,
+       "forecasts": 288,
+       "periods": 3,
+       "from": "2013-01",
+       "to": "2024-01",
+       "hit": 37.5,
+       "hit_base": 70.8,
+       "held_before": 79.6
+      }
+     }
+    }
+   }
+  },
+  "commodity": {
+   "keys": [
+    "XAU",
+    "XAG",
+    "COPPER",
+    "WTI",
+    "BRENT",
+    "NATGAS"
+   ],
+   "spans": {
+    "1d": {
+     "h": 1,
+     "mix": [
+      0.9,
+      0,
+      "all"
+     ],
+     "k": 40,
+     "z": [
+      -1.19367,
+      -0.5584,
+      0.03557,
+      0.61965,
+      1.19807
+     ],
+     "up": 0.5155,
+     "signals": [],
+     "mu": [],
+     "sd": [],
+     "coef": [],
+     "range_ok": true,
+     "direction_ok": false,
+     "base_ok": false,
+     "record": {
+      "held80": 80.9,
+      "forecasts": 21073,
+      "periods": 3643,
+      "from": "2013-01",
+      "to": "2026-12",
+      "hit": 51.2,
+      "hit_base": 51.2,
+      "held_before": 79.2
+     },
+     "by": {
+      "BRENT": {
+       "held80": 80.5,
+       "forecasts": 3504,
+       "periods": 3643,
+       "from": "2013-01",
+       "to": "2026-12",
+       "hit": 51.3,
+       "hit_base": 52.0,
+       "held_before": 79.2
+      },
+      "COPPER": {
+       "held80": 81.6,
+       "forecasts": 3514,
+       "periods": 3643,
+       "from": "2013-01",
+       "to": "2026-12",
+       "hit": 50.5,
+       "hit_base": 50.1,
+       "held_before": 79.2
+      },
+      "NATGAS": {
+       "held80": 80.2,
+       "forecasts": 3515,
+       "periods": 3643,
+       "from": "2013-01",
+       "to": "2026-12",
+       "hit": 50.7,
+       "hit_base": 50.2,
+       "held_before": 79.2
+      },
+      "WTI": {
+       "held80": 81.2,
+       "forecasts": 3513,
+       "periods": 3643,
+       "from": "2013-01",
+       "to": "2026-12",
+       "hit": 52.0,
+       "hit_base": 52.3,
+       "held_before": 79.2
+      },
+      "XAG": {
+       "held80": 81.3,
+       "forecasts": 3513,
+       "periods": 3643,
+       "from": "2013-01",
+       "to": "2026-12",
+       "hit": 51.2,
+       "hit_base": 51.2,
+       "held_before": 79.2
+      },
+      "XAU": {
+       "held80": 80.7,
+       "forecasts": 3514,
+       "periods": 3643,
+       "from": "2013-01",
+       "to": "2026-12",
+       "hit": 51.7,
+       "hit_base": 51.7,
+       "held_before": 79.2
+      }
+     }
+    },
+    "1w": {
+     "h": 5,
+     "mix": [
+      0.7,
+      0,
+      "all"
+     ],
+     "k": 40,
+     "z": [
+      -1.15704,
+      -0.54665,
+      0.0615,
+      0.64991,
+      1.1963
+     ],
+     "up": 0.5298,
+     "signals": [],
+     "mu": [],
+     "sd": [],
+     "coef": [],
+     "range_ok": true,
+     "direction_ok": false,
+     "base_ok": false,
+     "record": {
+      "held80": 80.9,
+      "forecasts": 4209,
+      "periods": 727,
+      "from": "2013-01",
+      "to": "2026-12",
+      "hit": 51.1,
+      "hit_base": 52.1,
+      "held_before": 80.2
+     },
+     "by": {
+      "BRENT": {
+       "held80": 79.9,
+       "forecasts": 700,
+       "periods": 727,
+       "from": "2013-01",
+       "to": "2026-12",
+       "hit": 50.6,
+       "hit_base": 51.7,
+       "held_before": 80.2
+      },
+      "COPPER": {
+       "held80": 84.2,
+       "forecasts": 702,
+       "periods": 727,
+       "from": "2013-01",
+       "to": "2026-12",
+       "hit": 51.9,
+       "hit_base": 52.8,
+       "held_before": 80.2
+      },
+      "NATGAS": {
+       "held80": 78.3,
+       "forecasts": 702,
+       "periods": 726,
+       "from": "2013-01",
+       "to": "2026-12",
+       "hit": 45.3,
+       "hit_base": 51.0,
+       "held_before": 80.2
+      },
+      "WTI": {
+       "held80": 79.2,
+       "forecasts": 702,
+       "periods": 727,
+       "from": "2013-01",
+       "to": "2026-12",
+       "hit": 52.7,
+       "hit_base": 52.7,
+       "held_before": 80.2
+      },
+      "XAG": {
+       "held80": 80.5,
+       "forecasts": 701,
+       "periods": 726,
+       "from": "2013-01",
+       "to": "2026-12",
+       "hit": 50.6,
+       "hit_base": 51.1,
+       "held_before": 80.2
+      },
+      "XAU": {
+       "held80": 83.3,
+       "forecasts": 702,
+       "periods": 727,
+       "from": "2013-01",
+       "to": "2026-12",
+       "hit": 55.4,
+       "hit_base": 55.4,
+       "held_before": 80.2
+      }
+     }
+    },
+    "1m": {
+     "h": 21,
+     "mix": [
+      0.7,
+      0,
+      "all"
+     ],
+     "k": 40,
+     "z": [
+      -1.12651,
+      -0.52763,
+      0.08653,
+      0.70621,
+      1.23372
+     ],
+     "up": 0.5388,
+     "signals": [],
+     "mu": [],
+     "sd": [],
+     "coef": [],
+     "range_ok": true,
+     "direction_ok": false,
+     "base_ok": false,
+     "record": {
+      "held80": 81.5,
+      "forecasts": 4190,
+      "periods": 172,
+      "from": "2013-01",
+      "to": "2026-11",
+      "hit": 50.7,
+      "hit_base": 51.6,
+      "held_before": 78.6
+     },
+     "by": {
+      "BRENT": {
+       "held80": 81.8,
+       "forecasts": 697,
+       "periods": 172,
+       "from": "2013-01",
+       "to": "2026-11",
+       "hit": 54.2,
+       "hit_base": 54.5,
+       "held_before": 78.6
+      },
+      "COPPER": {
+       "held80": 82.8,
+       "forecasts": 699,
+       "periods": 172,
+       "from": "2013-01",
+       "to": "2026-11",
+       "hit": 53.6,
+       "hit_base": 53.8,
+       "held_before": 78.6
+      },
+      "NATGAS": {
+       "held80": 79.4,
+       "forecasts": 699,
+       "periods": 172,
+       "from": "2013-01",
+       "to": "2026-11",
+       "hit": 45.6,
+       "hit_base": 50.1,
+       "held_before": 78.6
+      },
+      "WTI": {
+       "held80": 81.7,
+       "forecasts": 698,
+       "periods": 172,
+       "from": "2013-01",
+       "to": "2026-11",
+       "hit": 51.1,
+       "hit_base": 51.1,
+       "held_before": 78.6
+      },
+      "XAG": {
+       "held80": 83.8,
+       "forecasts": 698,
+       "periods": 172,
+       "from": "2013-01",
+       "to": "2026-11",
+       "hit": 47.6,
+       "hit_base": 52.4,
+       "held_before": 78.6
+      },
+      "XAU": {
+       "held80": 79.3,
+       "forecasts": 699,
+       "periods": 172,
+       "from": "2013-01",
+       "to": "2026-11",
+       "hit": 52.2,
+       "hit_base": 52.2,
+       "held_before": 78.6
+      }
+     }
+    },
+    "3m": {
+     "h": 63,
+     "mix": [
+      0,
+      0,
+      "none"
+     ],
+     "k": 10,
+     "z": [
+      -0.17198,
+      -0.0663,
+      0.02103,
+      0.10711,
+      0.20827
+     ],
+     "up": 0.5682,
+     "signals": [],
+     "mu": [],
+     "sd": [],
+     "coef": [],
+     "range_ok": false,
+     "direction_ok": false,
+     "base_ok": false,
+     "record": {
+      "held80": 80.0,
+      "forecasts": 2070,
+      "periods": 56,
+      "from": "2013-01",
+      "to": "2026-09",
+      "hit": 52.3,
+      "hit_base": 52.5,
+      "held_before": 75.6
+     },
+     "by": {
+      "BRENT": {
+       "held80": 78.5,
+       "forecasts": 344,
+       "periods": 56,
+       "from": "2013-01",
+       "to": "2026-09",
+       "hit": 51.7,
+       "hit_base": 52.0,
+       "held_before": 75.6
+      },
+      "COPPER": {
+       "held80": 87.5,
+       "forecasts": 345,
+       "periods": 56,
+       "from": "2013-01",
+       "to": "2026-09",
+       "hit": 53.9,
+       "hit_base": 53.9,
+       "held_before": 75.6
+      },
+      "NATGAS": {
+       "held80": 77.7,
+       "forecasts": 345,
+       "periods": 56,
+       "from": "2013-01",
+       "to": "2026-09",
+       "hit": 46.4,
+       "hit_base": 52.2,
+       "held_before": 75.6
+      },
+      "WTI": {
+       "held80": 76.5,
+       "forecasts": 345,
+       "periods": 56,
+       "from": "2013-01",
+       "to": "2026-09",
+       "hit": 51.9,
+       "hit_base": 51.9,
+       "held_before": 75.6
+      },
+      "XAG": {
+       "held80": 79.7,
+       "forecasts": 345,
+       "periods": 56,
+       "from": "2013-01",
+       "to": "2026-09",
+       "hit": 51.6,
+       "hit_base": 51.0,
+       "held_before": 75.6
+      },
+      "XAU": {
+       "held80": 79.8,
+       "forecasts": 346,
+       "periods": 56,
+       "from": "2013-01",
+       "to": "2026-09",
+       "hit": 58.1,
+       "hit_base": 58.1,
+       "held_before": 75.6
+      }
+     }
+    },
+    "1y": {
+     "h": 252,
+     "mix": [
+      0,
+      0,
+      "none"
+     ],
+     "k": 10,
+     "z": [
+      -0.30842,
+      -0.10333,
+      0.07096,
+      0.25522,
+      0.43867
+     ],
+     "up": 0.6048,
+     "signals": [],
+     "mu": [],
+     "sd": [],
+     "coef": [],
+     "range_ok": true,
+     "direction_ok": false,
+     "base_ok": false,
+     "record": {
+      "held80": 80.1,
+      "forecasts": 1956,
+      "periods": 13,
+      "from": "2013-01",
+      "to": "2025-12",
+      "hit": 52.4,
+      "hit_base": 52.2,
+      "held_before": 69.9
+     },
+     "by": {
+      "BRENT": {
+       "held80": 72.3,
+       "forecasts": 325,
+       "periods": 13,
+       "from": "2013-01",
+       "to": "2025-12",
+       "hit": 45.2,
+       "hit_base": 55.4,
+       "held_before": 69.9
+      },
+      "COPPER": {
+       "held80": 90.8,
+       "forecasts": 326,
+       "periods": 13,
+       "from": "2013-01",
+       "to": "2025-12",
+       "hit": 52.8,
+       "hit_base": 52.8,
+       "held_before": 69.9
+      },
+      "NATGAS": {
+       "held80": 70.2,
+       "forecasts": 326,
+       "periods": 13,
+       "from": "2013-01",
+       "to": "2025-12",
+       "hit": 48.8,
+       "hit_base": 51.5,
+       "held_before": 69.9
+      },
+      "WTI": {
+       "held80": 73.9,
+       "forecasts": 326,
+       "periods": 13,
+       "from": "2013-01",
+       "to": "2025-12",
+       "hit": 46.9,
+       "hit_base": 53.1,
+       "held_before": 69.9
+      },
+      "XAG": {
+       "held80": 85.3,
+       "forecasts": 326,
+       "periods": 13,
+       "from": "2013-01",
+       "to": "2025-12",
+       "hit": 54.9,
+       "hit_base": 54.9,
+       "held_before": 69.9
+      },
+      "XAU": {
+       "held80": 88.1,
+       "forecasts": 327,
+       "periods": 13,
+       "from": "2013-01",
+       "to": "2025-12",
+       "hit": 65.7,
+       "hit_base": 65.7,
+       "held_before": 69.9
+      }
+     }
+    },
+    "3y": {
+     "h": 756,
+     "mix": [
+      0,
+      0,
+      "none"
+     ],
+     "k": 40,
+     "z": [
+      -0.51135,
+      -0.12966,
+      0.17908,
+      0.48197,
+      0.77585
+     ],
+     "up": 0.659,
+     "signals": [],
+     "mu": [],
+     "sd": [],
+     "coef": [],
+     "range_ok": true,
+     "direction_ok": false,
+     "base_ok": false,
+     "record": {
+      "held80": 83.4,
+      "forecasts": 1654,
+      "periods": 3,
+      "from": "2013-01",
+      "to": "2023-12",
+      "hit": 58.8,
+      "hit_base": 63.2,
+      "held_before": 44.8
+     },
+     "by": {
+      "BRENT": {
+       "held80": 78.5,
+       "forecasts": 275,
+       "periods": 3,
+       "from": "2013-01",
+       "to": "2023-12",
+       "hit": 64.0,
+       "hit_base": 55.3,
+       "held_before": 44.8
+      },
+      "COPPER": {
+       "held80": 92.4,
+       "forecasts": 276,
+       "periods": 3,
+       "from": "2013-01",
+       "to": "2023-12",
+       "hit": 65.6,
+       "hit_base": 72.1,
+       "held_before": 44.8
+      },
+      "NATGAS": {
+       "held80": 77.2,
+       "forecasts": 276,
+       "periods": 3,
+       "from": "2013-01",
+       "to": "2023-12",
+       "hit": 39.5,
+       "hit_base": 56.2,
+       "held_before": 44.8
+      },
+      "WTI": {
+       "held80": 78.6,
+       "forecasts": 276,
+       "periods": 3,
+       "from": "2013-01",
+       "to": "2023-12",
+       "hit": 62.7,
+       "hit_base": 56.2,
+       "held_before": 44.8
+      },
+      "XAG": {
+       "held80": 85.1,
+       "forecasts": 275,
+       "periods": 3,
+       "from": "2013-01",
+       "to": "2023-12",
+       "hit": 48.7,
+       "hit_base": 66.2,
+       "held_before": 44.8
+      },
+      "XAU": {
+       "held80": 88.8,
+       "forecasts": 276,
+       "periods": 3,
+       "from": "2013-01",
+       "to": "2023-12",
+       "hit": 72.1,
+       "hit_base": 85.5,
+       "held_before": 44.8
+      }
+     }
+    }
+   }
+  },
+  "crypto": {
+   "keys": [
+    "BTC",
+    "ETH",
+    "SOL"
+   ],
+   "spans": {
+    "1d": {
+     "h": 1,
+     "mix": [
+      1,
+      0,
+      "slow"
+     ],
+     "k": 10,
+     "z": [
+      -1.09422,
+      -0.49189,
+      0.02046,
+      0.54533,
+      1.1958
+     ],
+     "up": 0.5117,
+     "signals": [],
+     "mu": [],
+     "sd": [],
+     "coef": [],
+     "range_ok": true,
+     "direction_ok": false,
+     "base_ok": false,
+     "record": {
+      "held80": 78.6,
+      "forecasts": 7421,
+      "periods": 2546,
+      "from": "2020-01",
+      "to": "2026-12",
+      "hit": 49.6,
+      "hit_base": 50.6,
+      "held_before": 79.5
+     },
+     "by": {
+      "BTC": {
+       "held80": 78.6,
+       "forecasts": 2547,
+       "periods": 2546,
+       "from": "2020-01",
+       "to": "2026-12",
+       "hit": 50.5,
+       "hit_base": 50.5,
+       "held_before": 79.5
+      },
+      "ETH": {
+       "held80": 78.7,
+       "forecasts": 2547,
+       "periods": 2546,
+       "from": "2020-01",
+       "to": "2026-12",
+       "hit": 49.4,
+       "hit_base": 51.8,
+       "held_before": 79.5
+      },
+      "SOL": {
+       "held80": 78.5,
+       "forecasts": 2327,
+       "periods": 2326,
+       "from": "2020-08",
+       "to": "2026-12",
+       "hit": 48.9,
+       "hit_base": 50.6,
+       "held_before": 79.5
+      }
+     }
+    },
+    "1w": {
+     "h": 7,
+     "mix": [
+      0.5,
+      0.5,
+      "slow"
+     ],
+     "k": 40,
+     "z": [
+      -1.11218,
+      -0.49577,
+      0.03405,
+      0.59628,
+      1.29132
+     ],
+     "up": 0.521,
+     "signals": [],
+     "mu": [],
+     "sd": [],
+     "coef": [],
+     "range_ok": true,
+     "direction_ok": false,
+     "base_ok": false,
+     "record": {
+      "held80": 79.4,
+      "forecasts": 1481,
+      "periods": 362,
+      "from": "2020-01",
+      "to": "2026-12",
+      "hit": 50.4,
+      "hit_base": 50.7,
+      "held_before": 73.1
+     },
+     "by": {
+      "BTC": {
+       "held80": 79.9,
+       "forecasts": 508,
+       "periods": 362,
+       "from": "2020-01",
+       "to": "2026-12",
+       "hit": 51.6,
+       "hit_base": 51.8,
+       "held_before": 73.1
+      },
+      "ETH": {
+       "held80": 79.1,
+       "forecasts": 508,
+       "periods": 362,
+       "from": "2020-01",
+       "to": "2026-12",
+       "hit": 51.0,
+       "hit_base": 51.0,
+       "held_before": 73.1
+      },
+      "SOL": {
+       "held80": 79.1,
+       "forecasts": 465,
+       "periods": 331,
+       "from": "2020-08",
+       "to": "2026-12",
+       "hit": 48.6,
+       "hit_base": 50.8,
+       "held_before": 73.1
+      }
+     }
+    },
+    "1m": {
+     "h": 30,
+     "mix": [
+      0,
+      1,
+      "slow"
+     ],
+     "k": 40,
+     "z": [
+      -1.18679,
+      -0.54647,
+      0.066,
+      0.79242,
+      1.58677
+     ],
+     "up": 0.5329,
+     "signals": [],
+     "mu": [],
+     "sd": [],
+     "coef": [],
+     "range_ok": true,
+     "direction_ok": false,
+     "base_ok": false,
+     "record": {
+      "held80": 76.6,
+      "forecasts": 1467,
+      "periods": 83,
+      "from": "2020-01",
+      "to": "2026-11",
+      "hit": 50.7,
+      "hit_base": 52.5,
+      "held_before": 67.4
+     },
+     "by": {
+      "BTC": {
+       "held80": 75.9,
+       "forecasts": 503,
+       "periods": 83,
+       "from": "2020-01",
+       "to": "2026-11",
+       "hit": 54.5,
+       "hit_base": 54.3,
+       "held_before": 67.4
+      },
+      "ETH": {
+       "held80": 76.6,
+       "forecasts": 504,
+       "periods": 83,
+       "from": "2020-01",
+       "to": "2026-11",
+       "hit": 51.6,
+       "hit_base": 53.6,
+       "held_before": 67.4
+      },
+      "SOL": {
+       "held80": 77.2,
+       "forecasts": 460,
+       "periods": 76,
+       "from": "2020-08",
+       "to": "2026-11",
+       "hit": 45.7,
+       "hit_base": 50.7,
+       "held_before": 67.4
+      }
+     }
+    },
+    "3m": {
+     "h": 91,
+     "mix": [
+      0,
+      0,
+      "none"
+     ],
+     "k": 10,
+     "z": [
+      -0.49565,
+      -0.21781,
+      0.06301,
+      0.35899,
+      0.65279
+     ],
+     "up": 0.5561,
+     "signals": [],
+     "mu": [],
+     "sd": [],
+     "coef": [],
+     "range_ok": true,
+     "direction_ok": false,
+     "base_ok": false,
+     "record": {
+      "held80": 82.8,
+      "forecasts": 714,
+      "periods": 26,
+      "from": "2020-01",
+      "to": "2026-09",
+      "hit": 51.0,
+      "hit_base": 55.3,
+      "held_before": 54.1
+     },
+     "by": {
+      "BTC": {
+       "held80": 86.9,
+       "forecasts": 245,
+       "periods": 26,
+       "from": "2020-01",
+       "to": "2026-09",
+       "hit": 57.6,
+       "hit_base": 58.0,
+       "held_before": 54.1
+      },
+      "ETH": {
+       "held80": 85.7,
+       "forecasts": 245,
+       "periods": 26,
+       "from": "2020-01",
+       "to": "2026-09",
+       "hit": 47.3,
+       "hit_base": 57.6,
+       "held_before": 54.1
+      },
+      "SOL": {
+       "held80": 75.0,
+       "forecasts": 224,
+       "periods": 24,
+       "from": "2020-08",
+       "to": "2026-09",
+       "hit": 47.8,
+       "hit_base": 50.0,
+       "held_before": 54.1
+      }
+     }
+    },
+    "1y": {
+     "h": 365,
+     "mix": [
+      0,
+      0,
+      "all"
+     ],
+     "k": 40,
+     "z": [
+      -1.28155,
+      -0.67449,
+      0.0,
+      0.67449,
+      1.28155
+     ],
+     "up": 0.618,
+     "signals": [],
+     "mu": [],
+     "sd": [],
+     "coef": [],
+     "range_ok": false,
+     "direction_ok": false,
+     "base_ok": false,
+     "record": {
+      "held80": 75.9,
+      "forecasts": 1762,
+      "periods": 10,
+      "from": "2015-01",
+      "to": "2025-12",
+      "hit": null,
+      "hit_base": null
+     },
+     "by": {
+      "BTC": {
+       "held80": 69.1,
+       "forecasts": 799,
+       "periods": 10,
+       "from": "2015-01",
+       "to": "2025-12",
+       "hit": null,
+       "hit_base": null
+      },
+      "ETH": {
+       "held80": 85.3,
+       "forecasts": 570,
+       "periods": 7,
+       "from": "2018-03",
+       "to": "2025-12",
+       "hit": null,
+       "hit_base": null
+      },
+      "SOL": {
+       "held80": 76.3,
+       "forecasts": 393,
+       "periods": 5,
+       "from": "2020-08",
+       "to": "2025-12",
+       "hit": null,
+       "hit_base": null
+      }
+     },
+     "plain": true
+    },
+    "3y": {
+     "h": 1095,
+     "mix": [
+      0,
+      0,
+      "all"
+     ],
+     "k": 40,
+     "z": [
+      -1.28155,
+      -0.67449,
+      0.0,
+      0.67449,
+      1.28155
+     ],
+     "up": 0.932,
+     "signals": [],
+     "mu": [],
+     "sd": [],
+     "coef": [],
+     "range_ok": false,
+     "direction_ok": false,
+     "base_ok": false,
+     "record": {
+      "held80": 73.3,
+      "forecasts": 1324,
+      "periods": 2,
+      "from": "2015-01",
+      "to": "2023-12",
+      "hit": null,
+      "hit_base": null
+     },
+     "by": {
+      "BTC": {
+       "held80": 57.7,
+       "forecasts": 653,
+       "periods": 2,
+       "from": "2015-01",
+       "to": "2023-12",
+       "hit": null,
+       "hit_base": null
+      },
+      "ETH": {
+       "held80": 83.0,
+       "forecasts": 424,
+       "periods": 1,
+       "from": "2018-03",
+       "to": "2023-12",
+       "hit": null,
+       "hit_base": null
+      },
+      "SOL": {
+       "held80": 98.0,
+       "forecasts": 247,
+       "periods": 1,
+       "from": "2020-08",
+       "to": "2023-12",
+       "hit": null,
+       "hit_base": null
+      }
+     },
+     "plain": true
+    }
+   }
+  }
+ }
+}

@@ -35,6 +35,7 @@ Sister note for crypto: [[Crypto research ledger]].
 | R18-I6 | F2: monthly, 15 names by profit surprise, profit yield and year high | idx.id monthly profit table and daily summaries, delisted included | Design 2021-04 to 2024; one read 2025-01 to 2026-12-11 | 30.2% then 42.1% a year (2025 +98.5%, 2026 -3.4%); blind rebuild 39.9%; 4.0% a year from 2022-05 without 2025 | fails 1 item; not proven | round18/idx_new, review_f2 |
 | R18-I7 | F1: profit data only | same | same | Sealed 9.3% a year, Sharpe 0.60 | fails | round18/idx_new |
 | R18-I8 | Per-stock foreign flow, trade count and blocks, LQ45/IDX30/IDX80 changes, daily commodity and rupiah shocks, rights issues, defensive stocks in a bear | idx.id, Yahoo | Design only | None clears twice the cost in both halves | dead | round18/idx_new |
+| HZ-I1 | Direction of one stock, and against the IHSG, over 1 day to 1 year: trend, volatility, IHSG trend, breadth, foreign buying, momentum rank, profit | idx.id summaries from 2020, delisted included | Design to June 2024, test from July 2024, read once | Hit rate never beats the commoner side; ranges held 75% to 79% | direction dead, ranges in the app (D-240) | horizons/REPORT_idx_stocks.md |
 
 Open: whole-market foreign flow as a gate (cut F2's design drawdown to 14.7%, hurt F1; 2025-26 unread). Data faults: share counts
 are wrong in the 2021-02 and 2025-04 profit tables, and most 2021 "surprise" figures are annualised year-to-date profit.

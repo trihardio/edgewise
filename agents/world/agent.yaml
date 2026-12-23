@@ -24,7 +24,7 @@ inputs:
   week: latest            # a Friday date (YYYY-MM-DD) or latest = the last Friday whose New York session has closed
   depth: full             # full: every specialist, the strategist and the red team (the only mode built)
 
-tools: [brief.week, vault.read, vault.write]
+tools: [brief.week, brief.horizons, vault.read, vault.write]
 
 subagents: [rates-fx, commodities, equities, crypto, positioning, news.collector, news.calendar, strategist, red-team]
 

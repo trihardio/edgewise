@@ -5,6 +5,9 @@ tags: [system, dev]
 ---
 
 ## Inbox
+- [x] Better market predictions for IDX, crypto and world: where each is going over the next days, weeks, months and years. Asked by Rassam 2026-12-24; done, D-240: ranges and base rates from 1 day to 3 years; no direction edge found.
+- [x] The same for the stock and coin analysis: better predictions over days, weeks, months and years. Asked by Rassam 2026-12-24; done, D-240.
+- [ ] Round 21, the next batch of strategy tests (`/round`). Start on 2026-12-25 or when the Mac is free. Asked by Rassam 2026-12-24.
 - [x] Crypto strategy from the insider data (whales, exchange flows, smart money, holders), as lab `insider_crypto` of round 20. Asked by Rassam 2026-12-23; details in [[Handoff]].
 - [x] Pop-up with a ding, 10 to 15 seconds, only for top events: "CPI in 10 minutes", "PPI in 10 minutes", something big in the insider data. Asked by Rassam 2026-12-23; details in [[Handoff]]. Built the same day (D-229), seen live before the PCE release.
 - [ ] Show the 25 round 19 accounts in the app: `books` in `GET /api/forward-bot` (D-220), WIN and MOONSHOT apart; the redesign tab has the details
@@ -68,9 +71,10 @@ tags: [system, dev]
 
 
 ## Next
+- [ ] Tomorrow, on Rassam's word: publish the downloads for `v2026.12.24` (only the Apple-chip Mac build was missing, GitHub had no free machine), then tell him the link can be shared. Steps in [[Handoff]].
 - [ ] Rassam: run `scripts/rename_folder.sh` in Terminal with every Claude tab, VS Code and the desktop app closed (project folder Edgewise to Lemma). Tested on copies only; run `make map` afterwards.
 - [ ] Rassam's call: delete `~/edgewise-undo-2026-12-23` (81 MB, the only undo copy from before the code was renamed)? Asked 2026-12-24, no answer yet.
-- [ ] After the release: check the walkthrough and the storage move (`desktop/home.js`) in an installed app on Mac and Windows, and the page crawler in one live paid run.
+- [ ] After the release: check the walkthrough and the storage move (`desktop/home.js`) in an installed app on Mac and Windows, and the page crawler in one live paid run. The faster crawler is not committed yet; it goes out with D-237.
 - [ ] Rerun the saved IDX batch jobs that grade the live scan's strategies (v10, Alt v4, Calm v5 and the rest) with one tick of slippage, so the Screener's grades match the engine since D-182 (about 0.09R a trade less; five of six still pass in round 12)
 - [ ] Watch B1, the early exit on crypto swing plans (D-182): it runs on paper with its gate not passed; read its closed trades against the same plans' stop-and-target result once there are 30
 - [ ] API open files (D-185): the limit is 4096 now, but pipes and sockets grew all day before 2026-12-10; count the worker's pipes, sockets and yfinance handles after a day up and find the cause if they climb
@@ -142,6 +146,9 @@ tags: [system, dev]
 
 
 ## Done
+- [x] Price forecast from 1 day to 3 years on the IDX, Crypto and World briefs and in Stock and Coin analysis (D-240), 2026-12-24: ranges that held about as promised, how often it rose before, no direction edge
+- [x] Desk bots as low-polygon people in a log cabin, a picture for every long wait, a microphone for Pip, a better Brain Atlas (D-237, D-238), 2026-12-24
+- [x] History of the questions to the Desk bots (D-239), 2026-12-24: "Your questions" on the Desk, by day, with search; each opens with its answer. Questions to Pip and from other screens are in it. Asked by Rassam the same day.
 - [x] Desk tab redrawn: the team in a row, one box under it, steps from left to right, the whole team on the map (D-235), 2026-12-24
 - [x] New people can find their way (D-236, 2026-12-24): a walkthrough over all 13 screens, Pip answers "where is ...?" and opens it, the coin can be changed on Plan, a trade can be spoken, Brief tabs regrouped, a page crawler while a bot reads, and Edgewise is Lemma everywhere, GitHub included.
 - [x] Round 20 finished (D-234), 2026-12-24: eighteen strategies on paper and in the Strategy Tester, two of them from the insider data (Big Money Lean, Team & Fund Exit). Three weak spots in shared paper code fixed. The Physical book stays off: Rassam skipped its api.data.gov key.

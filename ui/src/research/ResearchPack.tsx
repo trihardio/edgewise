@@ -5,7 +5,8 @@
 import { RefreshCw } from 'lucide-react'
 import { useState } from 'react'
 import { api, useQuery, type PackLevel, type ResearchPack } from '../api'
-import { Info, More, Notice, Skeleton } from '../components/ui'
+import { BotWait } from '../components/BotWait'
+import { Info, More, Notice } from '../components/ui'
 import { BarChart, LevelsChart, MetricTiles, VerdictChip } from '../desk/ReportVisuals'
 import { fmtNum, fmtPct, fmtPrice } from '../lib/format'
 import { Lead } from '../brief/parts'
@@ -34,7 +35,7 @@ export function ResearchPackView({ symbol }: { symbol: string }) {
   if (!p) {
     return q.error
       ? <Notice title={`No research pack for ${symbol}`}>{q.error.message}</Notice>
-      : <section className="rp" aria-busy="true"><Skeleton h={28} w="40%" />{[0, 1, 2, 3, 4, 5].map((i) => <Skeleton key={i} h={i % 3 ? 16 : 28} w={i % 3 ? `${90 - i * 4}%` : '100%'} />)}</section>
+      : <BotWait bot="research" move="read" title="Reading up on it">Prices, patterns and the notes that go with them.</BotWait>
   }
   // prices print as the market does (IDX whole ticks, FX 5 decimals); a stock's cost (391.72) keeps its decimals
   const stock = p.market === 'idx' || p.market === 'us'

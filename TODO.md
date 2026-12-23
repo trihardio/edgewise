@@ -20,4 +20,4 @@ Tick items as you go; say `/next` in Claude Code to get the next build step.
 - [ ] Which paid data, if any, after Phase 1 (`vault/80-Data-Sources/Data Sources.md`)
 
 ## Later (your design work)
-- [ ] Pixel-art sprite for each bot → `ui/assets/bots/<bot-id>.png` (brief in `ui/assets/bots/README.md`)
+- [x] A picture for each bot: low-polygon people drawn in code (`ui/src/cabin/`, D-237)

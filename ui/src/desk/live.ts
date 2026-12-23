@@ -366,14 +366,31 @@ export function notesTouched(steps: Step[]): Touch[] {
 export interface Catch { label: string; state: 'found' | 'read' | 'now' }
 /** The page the crawler walks (pageScene.ts): the company page being read, else the newest page or list of search results
  * that gave text back. Null while there is too little of it to walk on. */
-export interface PageText { site: string; lines: string[]; marks: string[] }
-export function pageText(steps: Step[]): PageText | null {
+export interface PageText { site: string; lines: string[]; marks: string[]; asked: string[] } // asked: the coin or stock of the question, lower case
+
+const SAME = [['btc', 'bitcoin', 'xbt'], ['eth', 'ethereum', 'ether'], ['sol', 'solana'], ['xrp', 'ripple'], ['doge', 'dogecoin'], ['ada', 'cardano'], ['avax', 'avalanche'], ['link', 'chainlink'], ['ltc', 'litecoin'], ['trx', 'tron'], ['hype', 'hyperliquid'],
+  ['gold', 'xau', 'xauusd', 'emas'], ['silver', 'xag', 'xagusd'], ['oil', 'crude', 'brent', 'wti'], ['ihsg', 'jci', 'composite'], ['dxy', 'dollar'], ['bbri', 'bri'], ['bbca', 'bca'], ['bmri', 'mandiri'], ['bbni', 'bni'], ['aapl', 'apple'], ['nvda', 'nvidia'], ['tsla', 'tesla'], ['msft', 'microsoft'], ['googl', 'google', 'alphabet'], ['amzn', 'amazon']]
+const NOT_A_TICKER = new Set('AI API ATH ATR BUY CEO CPI ETF EPS EUR FED FOMC GDP IDR IDX IPO LONG MACD NOT NYSE OI PE ROE RSI SELL SHORT THE TP US USA USD USDT UTC WIB YOY'.split(' '))
+/** The words that name what a question is about: tickers as typed (BBRI, IDX:BBRI, BTCUSDT, $sol), a coin, stock or metal named in
+ * plain words, and the other names of each. */
+export function askedFor(task: string): string[] {
+  const said = new Set<string>()
+  for (const m of task.matchAll(/\$([a-z][a-z0-9]{1,11})\b|\b(?:[A-Z]{2,8}:)?([A-Z][A-Z0-9]{1,14})(?:\.P)?\b/gi)) {
+    const t = m[1] ?? m[2], typed = m[1] || t === t.toUpperCase() ? t.toUpperCase().replace(/(?<=..)(USDT|USDC)$/, '') : ''
+    if (typed && !NOT_A_TICKER.has(typed)) said.add(typed.toLowerCase())
+    else if (SAME.some((g) => g.includes(t.toLowerCase()))) said.add(t.toLowerCase())
+  }
+  return [...new Set([...said].flatMap((w) => SAME.find((g) => g.includes(w)) ?? [w]))]
+}
+
+export function pageText(steps: Step[], task = ''): PageText | null {
+  const asked = askedFor(task)
   for (const s of [...steps].reverse()) {
     const doc = [...(s.docs ?? [])].reverse().find((d) => d.lines?.some(Boolean))
-    if (doc) return { site: hostOf(doc.url), lines: doc.lines!.filter((l): l is string => !!l), marks: (doc.hits ?? []).flatMap((h) => doc.lines![h.line]?.slice(h.start, h.end) ?? []) }
+    if (doc) return { site: hostOf(doc.url), lines: doc.lines!.filter((l): l is string => !!l), marks: (doc.hits ?? []).flatMap((h) => doc.lines![h.line]?.slice(h.start, h.end) ?? []), asked }
     if (s.kind !== 'crawl' && s.kind !== 'search') continue
     const links = s.out?.links ?? [], lines = links.length ? links.map((l) => `${l.title} (${hostOf(l.url)})`) : plainRows(s).map((r) => r.text)
-    if (lines.join(' ').length > 160) return { site: links.length ? 'Search results' : hostOf(s.target ?? ''), lines, marks: [] }
+    if (lines.join(' ').length > 160) return { site: links.length ? 'Search results' : hostOf(s.target ?? ''), lines, marks: [], asked }
   }
   return null
 }

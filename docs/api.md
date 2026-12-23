@@ -593,6 +593,19 @@ Each run is isolated from the Claude Code sessions on the machine: no inherited 
 Ends a live run; its stream then closes with `{"type": "error", "status": 499, "message": "You stopped the run."}`. `{"ok": true}`,
 or 404 when no live run has that id (it already finished).
 
+### `GET /api/bots/runs?limit=300`
+Every question sent to a bot from the app or the command line, newest first, without the answers. One file per run in `logs/runs/`
+(git-ignored), written when the run starts and again when it ends (`src/lemma/core/run_log.py`).
+```json
+{"runs": [{"id": "20261224-060215-news-1f0c…", "run_id": "1f0c…", "bot": "news", "bot_name": "News Desk", "question": "What in today's IDX news moves prices?",
+           "started": 1798063455.2, "status": "done", "duration_s": 661.5}]}
+```
+`question` is the user's own words (300 characters at most), without the scope or the earlier chat the app puts before them. `status`: `running`, `done`,
+`error`, `stopped` (the Stop button) or `cut` (the app closed or reloaded first). `run_id` is null on runs from before 2026-12-24.
+
+### `GET /api/bots/runs/{id}`
+One of them, with `result` (the answer, null unless `done`) and `error`, and the whole question with its News Desk scope, so it can be asked again. 404 when there is no such run.
+
 ### `GET /api/heatmap?market=us|idx|crypto|forex|commodity`
 One tile per symbol for a treemap: sized by `size`, coloured by `change_pct`, grouped by sector. `forex` and `commodity`
 tiles are equal size (`"size_by": "equal"`, `size` 1), grouped Majors / Crosses / Asia & EM / Dollar index and Metals /
@@ -852,6 +865,14 @@ figures of `python -m lemma avgdown`): `position`, `budget`, `stages`, `checks`,
 hold), `why`, `bar`. `lots` are the market's lots (IDX: 100 shares); `shares` overrides. `stages` and `targets`
 repeat. The position is the caller's: nothing is guessed, saved or ordered. 422 with a plain sentence on bad input.
 
+### `GET /api/horizons?group=idx|crypto|world`
+Where each market of a Brief page may be in 1 day, 1 week, 1 month, 3 months, 1 year and 3 years (`brief/horizons.py`, no AI, kept 15
+minutes): `{group, made_at, items}`. An item has `symbol`, `name`, `as_of`, `price`, `unit` (`pct`, or `bp` when the numbers are a yield in percent),
+`past` (recent closes, `[unix seconds, close]`), `verdict`, `method`, `source` and `rows`. A row has `span`, `label`, `until`, the bounds `lo80 lo50 mid hi50 hi80` for the close on that
+date, `p_up` and `base_up` (null where history holds about one separate period), `call` (null unless a direction edge was measured),
+`edge`, `range_ok`, `base_ok` (the past share beat 50/50 on the test), `judge` (`few`: under 10 separate test periods), `record` and `note`. Stock and coin analysis carry the same
+object under `horizons`, or null. Fitted numbers: `config/horizons/*.json`, written by `scripts/research/horizons/`.
+
 ### `GET /api/brief/call` · `GET /api/brief/simulation?days=21`
 The IHSG direction call and the Monte Carlo market simulation (`src/lemma/brief/predict.py`, Brief → IHSG call).
 No AI; Yahoo daily bars, cached on disk for 3 hours and in the API for 15 minutes; an unfinished daily bar is never used.
@@ -962,8 +983,8 @@ this route cannot drift. About 210 KB. It is rebuilt on every call, so edits to 
   (tools), `used_by`, `note`, `icon`.
 - `edges[].type`: `main`, `fail` (a gate's false branch) or `attach`. Optional: `label`, `port` and
   `ports` (which output of a gate or router), `attach` and `layer` (the attachment kind).
-- `avatars`: bot id → data URI, only for bots whose sprite file exists (`ui/assets/bots/<id>.png`).
-  It is `{}` until sprites are drawn.
+- `avatars`: bot id → data URI, only for bots with a picture of your own (`ui/assets/bots/<id>.png`).
+  It is normally `{}`: the app draws the bots itself (`ui/src/cabin/`).
 
 ### Quant: `GET /api/quant/*`
 The Quant section (the tab that replaced Heatmap). No AI, free sources only, each cached in process. A source that

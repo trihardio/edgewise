@@ -44,4 +44,4 @@ Claude runs `scripts/run_all.sh`, fixes what it can, and reports what needs you.
 - [ ] Replace placeholder watchlists in `config/markets.yaml`
 - [ ] Verify the IDX `VERIFY` items (sessions, tick sizes, ARA/ARB) in `vault/20-Markets/IDX.md`
 - [ ] Check your TradingView plan supports webhooks (needed for alerts → forward tester)
-- [ ] Later: design the UI and pixel-art bots (`ui/README.md`, `ui/assets/bots/README.md`)
+- [ ] Later: design the UI (`ui/README.md`)

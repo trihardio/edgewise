@@ -3,6 +3,7 @@
 import { Minus, Plus, X } from 'lucide-react'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { api, useQuery, type MemoPeriod, type StockAnalysis, type StockTable } from '../api'
+import { BotWait } from '../components/BotWait'
 import { fmtNum } from '../lib/format'
 
 const PAGE_W = 794, PAGE_H = 1122 // A4 at 96 dots an inch
@@ -272,10 +273,9 @@ export default function ResearchFile({ ticker, onClose }: { ticker: string; onCl
             <div className="rf-sheets selectable" ref={sheets} style={{ zoom }}>{Sheets}</div>
           </div>
         </div>
-      ) : (
+      ) : q.loading ? <BotWait bot="research" move="write" title={`Putting the ${ticker} file together`} sheets={['Company', 'Statements', 'Owners', 'Price history', 'Valuation']}>Statements, owners, price history. About ten seconds the first time.</BotWait> : (
         <div className="rf-wait" role="status">
-          {q.loading ? <><b>Putting the {ticker} file together</b><span>Statements, owners, price history. About ten seconds the first time.</span></>
-            : <><b>No file for {ticker}</b><span>{q.error?.message ?? 'The stock could not be read.'}</span><button type="button" className="btn btn-quiet btn-sm" onClick={q.refresh}>Try again</button></>}
+          <b>No file for {ticker}</b><span>{q.error?.message ?? 'The stock could not be read.'}</span><button type="button" className="btn btn-quiet btn-sm" onClick={q.refresh}>Try again</button>
         </div>
       )}
     </div>

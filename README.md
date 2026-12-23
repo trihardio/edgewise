@@ -81,13 +81,13 @@ The red bar at the top of the app takes you to each screen.
 | **Chart** | A full price chart you can draw on, with alerts and replay |
 | **Screener** | A list of every stock and coin that you can sort and search, and a scan for trades that match tested rules |
 | **World** | A map of which countries' markets are up or down, and a calendar of announcements |
-| **Brief** | A daily read on Indonesia and crypto, and the week ahead |
+| **Brief** | A daily read on Indonesia and crypto, the week ahead, and price ranges from 1 day to 3 years for markets, stocks and coins |
 | **News** | Headlines for each market, with the important ones marked |
 | **Quant** | The deeper numbers: how much prices swing, interest rates, risk and seasons |
 | **Insider** | Very large crypto transfers as they happen |
 | **Strategy tester** | Try a trading rule on past prices, then with pretend money |
 | **Trade plan** | Work out how much to buy, where to get out, and how much you could lose. You can also say your trade out loud (needs Claude) |
-| **Desk** | A team of AI analysts: ask one for a full report (needs Claude) |
+| **Desk** | A team of AI analysts: ask one for a full report (needs Claude). Every question and its answer is kept on your computer |
 | **Brain Atlas** | Everything the app knows, drawn as one map |
 
 **Pip** is the assistant behind the **Ask Pip** button in the top right corner. Ask it anything in normal words, for example

@@ -32,7 +32,7 @@ It never places a live order. Every number on screen comes from his own strategy
 
 ## Capabilities and Constraints
 
-- Built (2026-11-23): Home, chart + watchlist, market heatmap (US / IDX / crypto), backtests, trade planner, Desk (bots as pixel-art people, read-only workflow map, run a bot), Claude plan usage in the sidebar.
+- Built (2026-11-23): Home, chart + watchlist, market heatmap (US / IDX / crypto), backtests, trade planner, Desk (bots as low-polygon people in a log cabin, read-only workflow map, run a bot), Claude plan usage in the sidebar.
 - Not built yet: portfolio, news, insider/on-chain, screener, editable Agent Studio.
 - Live order execution is off. Paper and forward testing only. No screen may send an order to a broker.
 - A strategy is not called profitable until it passes `config/risk.yaml → backtest_gates` and a forward test. In-sample and out-of-sample results are always reported separately.
@@ -42,7 +42,7 @@ It never places a live order. Every number on screen comes from his own strategy
 ## Brand Commitments
 
 - Look, set by Rassam on 2026-12-22 (Decision Log D-219, replaces D-216's graphite and periwinkle): a trading terminal in the manner of Bloomberg and hedge-fund desks, in his red (`#ff5c6c`) on oxblood black. Panes tile edge to edge, corners are square, a command line and function codes lead every screen. He does not want blue-purple. The chart pane keeps his TradingView chart colours. Tokens live in `ui/src/styles/tokens.css`.
-- Still rejected: the rounded card dashboards and cute vector robots in `ui/references/avoid/`. Bots are drawn as pixel-art people.
+- Still rejected: the rounded card dashboards and cute vector robots in `ui/references/avoid/`. Bots are people with a job, drawn as low-polygon models with small painted textures (Megabonk look, D-237).
 - Voice: a senior analyst working for one client. Evidence first, risk first, no hype.
 
 ## Evidence on Hand

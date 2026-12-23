@@ -1,6 +1,7 @@
 import { Play, Plus } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
 import { api, ApiError, fetchCached, useQuery, type Backtest, type BacktestSummary, type BatchListRow, type Meta, type CodedStrategy, type Strategy, type Trade, type Verdict } from '../api'
+import { BotWait } from '../components/BotWait'
 import { EquityChart } from '../components/EquityChart'
 import { MonteCarlo } from '../components/MonteCarlo'
 import { Select } from '../components/Select'
@@ -507,7 +508,7 @@ export default function TestsView({ meta }: { meta: Meta }) {
     </Notice>
   )
   else if (!bt && detail.error) main = <Notice title="This result did not load" action={<button type="button" className="btn btn-quiet btn-sm" onClick={detail.refresh}>Try again</button>}>{detail.error.message}</Notice>
-  else if (!bt) main = <div className="tests-skel"><Skeleton h={54} /><Skeleton h={220} /><Skeleton h={120} /></div>
+  else if (!bt) main = <BotWait bot="backtest" move="compute" title="Opening the test">Its trades, its curve and its grade.</BotWait>
   else main = (
     <>
       <header className="tests-head tt-lead arrive-fade" data-verdict={bt.verdict}>

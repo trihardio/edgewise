@@ -1,0 +1,379 @@
+{
+ "fitted": "2026-12-24",
+ "vol_edges": [
+  0.07,
+  0.086
+ ],
+ "young": {
+  "var": 0.004642364683450827,
+  "w": 60,
+  "spans": [
+   "1d",
+   "1w",
+   "1m"
+  ]
+ },
+ "families": {
+  "coin": {
+   "spans": {
+    "1d": {
+     "h": 1,
+     "mix": [
+      0.7,
+      0,
+      "all"
+     ],
+     "k": 1000000000.0,
+     "z": [
+      -1.04768,
+      -0.49438,
+      0.0,
+      0.49198,
+      1.02051
+     ],
+     "up": 0.4743,
+     "signals": [],
+     "mu": [],
+     "sd": [],
+     "coef": [],
+     "range_ok": true,
+     "direction_ok": false,
+     "record": {
+      "held80": 79.0,
+      "forecasts": 76634,
+      "periods": 1606,
+      "from": "2022-07",
+      "to": "2026-11",
+      "hit": 51.5,
+      "hit_base": 53.5
+     },
+     "by": {
+      "calm": {
+       "held80": 77.2,
+       "forecasts": 52844,
+       "periods": 1606,
+       "from": "2022-07",
+       "to": "2026-11",
+       "hit": 51.5,
+       "hit_base": 53.5
+      },
+      "usual": {
+       "held80": 82.2,
+       "forecasts": 19099,
+       "periods": 1606,
+       "from": "2022-07",
+       "to": "2026-11",
+       "hit": 51.5,
+       "hit_base": 53.5
+      },
+      "wild": {
+       "held80": 85.9,
+       "forecasts": 4691,
+       "periods": 1606,
+       "from": "2022-07",
+       "to": "2026-11",
+       "hit": 51.5,
+       "hit_base": 53.5
+      },
+      "young": {
+       "held80": 78.1,
+       "forecasts": 4981,
+       "periods": 1606,
+       "from": "2022-07",
+       "to": "2026-11",
+       "hit": null,
+       "hit_base": null
+      }
+     },
+     "k_up": 50,
+     "base_ok": false
+    },
+    "1w": {
+     "h": 7,
+     "mix": [
+      0.35,
+      0,
+      "slow"
+     ],
+     "k": 1000000000.0,
+     "z": [
+      -0.97427,
+      -0.47082,
+      0.0,
+      0.45544,
+      0.96869
+     ],
+     "up": 0.455,
+     "signals": [],
+     "mu": [],
+     "sd": [],
+     "coef": [],
+     "range_ok": true,
+     "direction_ok": false,
+     "record": {
+      "held80": 80.9,
+      "forecasts": 76387,
+      "periods": 229,
+      "from": "2022-07",
+      "to": "2026-11",
+      "hit": 55.5,
+      "hit_base": 56.2
+     },
+     "by": {
+      "calm": {
+       "held80": 78.6,
+       "forecasts": 52636,
+       "periods": 229,
+       "from": "2022-07",
+       "to": "2026-11",
+       "hit": 55.5,
+       "hit_base": 56.2
+      },
+      "usual": {
+       "held80": 85.1,
+       "forecasts": 19064,
+       "periods": 229,
+       "from": "2022-07",
+       "to": "2026-11",
+       "hit": 55.5,
+       "hit_base": 56.2
+      },
+      "wild": {
+       "held80": 90.0,
+       "forecasts": 4687,
+       "periods": 229,
+       "from": "2022-07",
+       "to": "2026-11",
+       "hit": 55.5,
+       "hit_base": 56.2
+      },
+      "young": {
+       "held80": 80.3,
+       "forecasts": 4979,
+       "periods": 229,
+       "from": "2022-07",
+       "to": "2026-11",
+       "hit": null,
+       "hit_base": null
+      }
+     },
+     "base_ok": false
+    },
+    "1m": {
+     "h": 30,
+     "mix": [
+      0.1,
+      0.15,
+      "all"
+     ],
+     "k": 1000000000.0,
+     "z": [
+      -0.97254,
+      -0.48118,
+      0.0,
+      0.51182,
+      1.09883
+     ],
+     "up": 0.4131,
+     "signals": [],
+     "mu": [],
+     "sd": [],
+     "coef": [],
+     "range_ok": true,
+     "direction_ok": false,
+     "record": {
+      "held80": 80.0,
+      "forecasts": 75153,
+      "periods": 53,
+      "from": "2022-07",
+      "to": "2026-10",
+      "hit": 57.5,
+      "hit_base": 60.7
+     },
+     "by": {
+      "calm": {
+       "held80": 76.4,
+       "forecasts": 51586,
+       "periods": 53,
+       "from": "2022-07",
+       "to": "2026-10",
+       "hit": 57.5,
+       "hit_base": 60.7
+      },
+      "usual": {
+       "held80": 86.8,
+       "forecasts": 18914,
+       "periods": 53,
+       "from": "2022-07",
+       "to": "2026-10",
+       "hit": 57.5,
+       "hit_base": 60.7
+      },
+      "wild": {
+       "held80": 92.8,
+       "forecasts": 4653,
+       "periods": 53,
+       "from": "2022-07",
+       "to": "2026-10",
+       "hit": 57.5,
+       "hit_base": 60.7
+      },
+      "young": {
+       "held80": 77.4,
+       "forecasts": 4966,
+       "periods": 53,
+       "from": "2022-07",
+       "to": "2026-10",
+       "hit": null,
+       "hit_base": null
+      }
+     },
+     "base_ok": false
+    },
+    "3m": {
+     "h": 91,
+     "mix": [
+      0.2,
+      0,
+      "all"
+     ],
+     "k": 1000000000.0,
+     "z": [
+      -0.97439,
+      -0.49672,
+      0.0,
+      0.53133,
+      1.11509
+     ],
+     "up": 0.3784,
+     "signals": [],
+     "mu": [],
+     "sd": [],
+     "coef": [],
+     "range_ok": true,
+     "direction_ok": false,
+     "record": {
+      "held80": 78.9,
+      "forecasts": 72216,
+      "periods": 17,
+      "from": "2022-07",
+      "to": "2026-08",
+      "hit": 61.0,
+      "hit_base": 63.8
+     },
+     "by": {
+      "calm": {
+       "held80": 74.8,
+       "forecasts": 49188,
+       "periods": 17,
+       "from": "2022-07",
+       "to": "2026-08",
+       "hit": 61.0,
+       "hit_base": 63.8
+      },
+      "usual": {
+       "held80": 86.5,
+       "forecasts": 18527,
+       "periods": 17,
+       "from": "2022-07",
+       "to": "2026-08",
+       "hit": 61.0,
+       "hit_base": 63.8
+      },
+      "wild": {
+       "held80": 93.3,
+       "forecasts": 4501,
+       "periods": 17,
+       "from": "2022-07",
+       "to": "2026-08",
+       "hit": 61.0,
+       "hit_base": 63.8
+      },
+      "young": {
+       "held80": 73.6,
+       "forecasts": 4911,
+       "periods": 17,
+       "from": "2022-07",
+       "to": "2026-08",
+       "hit": null,
+       "hit_base": null
+      }
+     },
+     "base_ok": false
+    },
+    "1y": {
+     "h": 365,
+     "mix": [
+      0,
+      0,
+      "all"
+     ],
+     "k": 1000000000.0,
+     "z": [
+      -1.2816,
+      -0.6745,
+      0.0,
+      0.6745,
+      1.2816
+     ],
+     "up": 0.3059,
+     "signals": [],
+     "mu": [],
+     "sd": [],
+     "coef": [],
+     "range_ok": false,
+     "direction_ok": false,
+     "record": {
+      "held80": 85.1,
+      "forecasts": 59207,
+      "periods": 4,
+      "from": "2022-07",
+      "to": "2025-11",
+      "hit": null,
+      "hit_base": null
+     },
+     "by": {
+      "calm": {
+       "held80": 80.8,
+       "forecasts": 39120,
+       "periods": 4,
+       "from": "2022-07",
+       "to": "2025-11",
+       "hit": null,
+       "hit_base": null
+      },
+      "usual": {
+       "held80": 92.5,
+       "forecasts": 16402,
+       "periods": 4,
+       "from": "2022-07",
+       "to": "2025-11",
+       "hit": null,
+       "hit_base": null
+      },
+      "wild": {
+       "held80": 98.4,
+       "forecasts": 3685,
+       "periods": 4,
+       "from": "2022-07",
+       "to": "2025-11",
+       "hit": null,
+       "hit_base": null
+      },
+      "young": {
+       "held80": 75.5,
+       "forecasts": 4092,
+       "periods": 4,
+       "from": "2022-07",
+       "to": "2025-11",
+       "hit": null,
+       "hit_base": null
+      }
+     },
+     "plain": true,
+     "say": "The top is generous: only about 1 past case in 100 closed above it."
+    }
+   }
+  }
+ }
+}

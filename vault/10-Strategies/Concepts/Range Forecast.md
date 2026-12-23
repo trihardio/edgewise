@@ -173,3 +173,4 @@ Yahoo daily OHLC (`NQ=F`, `^NDX`, `ES=F`, `^GSPC`, `RTY=F`, `GC=F`, `CL=F`, `BTC
 - **Bands and tails:** the band ran slightly narrow on the index futures over the full history (77 to 79% against a nominal 80%, as the note says). Tail shape is in [[Fat Tails and Jarque-Bera]].
 - **Sizing and barriers:** the forecast range feeds [[Volatility Targeting and Managed Portfolios]] and could set the width of the barriers in [[Triple Barrier and Meta-Labeling]] (hypothesis, not built). A state-based version would use [[Regime Switching Models]].
 - **Use:** backs stop width and position size (never direction). Measured on nine assets including IHSG (the gain over naive is significant). No strategy has been tested with it yet.
+- **Longer spans, 2026-12-24 (D-240):** the same idea from 1 day to 3 years for markets, stocks and coins: recent volatility counts up to a month, long-run volatility after that ([[2026-12-24 Forecasts from a day to three years]]).

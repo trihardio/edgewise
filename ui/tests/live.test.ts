@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { applyEvent, catches, current, finishAll, focusOf, inWords, lanes, lately, notesTouched, pageText, phases, plainHead, plainRows, plainText, tally, type LiveEvent, type Step } from '../src/desk/live.ts'
+import { applyEvent, askedFor, catches, current, finishAll, focusOf, inWords, lanes, lately, notesTouched, pageText, phases, plainHead, plainRows, plainText, tally, type LiveEvent, type Step } from '../src/desk/live.ts'
 
 const run = (events: LiveEvent[]) => events.reduce<Step[]>((steps, ev, i) => applyEvent(steps, ev, 1000 + i), [])
 const step = (id: string, kind: 'read' | 'crawl' = 'read', sub: string | null = null): LiveEvent =>
@@ -216,8 +216,14 @@ test('the crawler walks real text only: the newest page, else search results, el
   const long = 'Net debt stood at US$ 112 million at the end of September, the lowest since 2010, and the board proposes no dividend for this year or the next one, it said in Jakarta on Monday.'
   assert.equal(pageText([step({ target: 'https://www.kontan.co.id/a', out: { lines: ['Not found'] } })]), null)
   const found = step({ kind: 'search', out: { links: [{ title: long, url: 'https://idx.co.id/x' }] } })
-  assert.deepEqual(pageText([found]), { site: 'Search results', lines: [`${long} (idx.co.id)`], marks: [] })
+  assert.deepEqual(pageText([found]), { site: 'Search results', lines: [`${long} (idx.co.id)`], marks: [], asked: [] })
   assert.equal(pageText([found, step({ target: 'https://www.kontan.co.id/a', out: { lines: [long] } }), step({ status: 'running' })])!.site, 'kontan.co.id')
   const doc = step({ docs: [{ url: 'https://bumi.com/ir', source: 'Site', lines: [null, long], hits: [{ line: 1, start: 0, end: 8, cat: 'Debt', tone: '' }] }] })
   assert.deepEqual(pageText([doc])!.marks, ['Net debt'])
+})
+
+test('the crawler knows which coin or stock was asked about, and its other names', () => {
+  for (const [task, want] of [['Is BTC going up this week?', 'btc'], ['is bitcoin a buy', 'btc'], ['Look into BINANCE:BTCUSDT.P', 'btc'], ['what about $sol', 'solana'], ['Full report on IDX:BBRI', 'bri'], ['analyse IDX:RAJA', 'raja'], ['is gold too high?', 'xau']]) assert.ok(askedFor(task).includes(want), `${task}: ${askedFor(task)}`)
+  for (const task of ['What does the FED say about US CPI?', 'What should I read today?', 'Is the IDX open']) assert.deepEqual(askedFor(task), [], task)
+  assert.deepEqual(askedFor('compare BBRI and NVDA'), ['bbri', 'bri', 'nvda', 'nvidia'])
 })

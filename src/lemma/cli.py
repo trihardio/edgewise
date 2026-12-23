@@ -113,6 +113,19 @@ def cmd_backtest(a: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_horizons(a: argparse.Namespace) -> int:
+    """Where the markets of one Brief page may be in a day to three years: ranges and base rates (free data, no AI)."""
+    from lemma.brief import horizons
+
+    for i in horizons.markets(a.group)["items"]:
+        print(f"\n{i['name']}, {i['as_of']}, {i['price']:,.6g}: {i['verdict']}")
+        for r in i["rows"]:
+            up = "" if r["p_up"] is None else f", rose {r['p_up']:.0%} of the time before"
+            held = f"range held {r['record']['held80']:.0f}%" if r["record"] else "no test record"
+            print(f"  {r['label']:<8} {r['until']}  80%: {r['lo80']:,.6g} to {r['hi80']:,.6g}{up} ({held}{', too few periods to judge' if r['judge'] == 'few' else ''})")
+    return 0
+
+
 def cmd_week(a: argparse.Namespace) -> int:
     """This week in world markets: every market's week, cross-market signals and next week's calls (free data, no AI)."""
     from lemma.brief import week
@@ -825,6 +838,10 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("--date", help="YYYY-MM-DD of a past session (default: the newest one in the cache)")
     s.add_argument("--update", action="store_true", help="fetch the newest bars first, then write the newest brief")
     s.set_defaults(fn=cmd_brief)
+
+    s = sub.add_parser("horizons", help="where the markets may be in a day, a week, a month, 3 months, a year and 3 years (free data, no AI)")
+    s.add_argument("group", nargs="?", default="idx", choices=["idx", "crypto", "world"])
+    s.set_defaults(fn=cmd_horizons)
 
     s = sub.add_parser("week", help="this week in world markets: every market's week, cross-market signals, next week's "
                                     "calls with their measured record (free data, no AI)")

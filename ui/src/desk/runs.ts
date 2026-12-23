@@ -1,6 +1,6 @@
 // Bot runs live here, outside React, so a run survives leaving the screen (and the Desk switching between scene and map).
 import { useEffect, useState, useSyncExternalStore } from 'react'
-import { api, ApiError, type Bot } from '../api'
+import { api, ApiError, type Bot, type SavedRun } from '../api'
 import { applyEvent, finishAll, type Step } from './live'
 
 export interface Run {
@@ -21,8 +21,9 @@ export interface Run {
 }
 
 const KEEP = 6 // finished results kept for the session
+// past: the question opened from the history (desk/History.tsx); it is not a run of this visit, so it never pushes one out
 // report: the run whose report window is open (it opens when a run starts and fills in when the answer lands)
-let desk = { runs: [] as Run[], bot: null as string | null, shown: null as number | null, report: null as number | null, drafts: {} as Record<string, string> }
+let desk = { runs: [] as Run[], past: null as Run | null, bot: null as string | null, shown: null as number | null, report: null as number | null, drafts: {} as Record<string, string> }
 const listeners = new Set<() => void>()
 export const update = (patch: Partial<typeof desk>) => { desk = { ...desk, ...patch }; listeners.forEach((l) => l()) }
 /** For code outside React (a saved-answer store): called after every change; returns the unsubscribe. */
@@ -66,6 +67,23 @@ export function startRun(bot: Bot, task: string): number {
   )
   return run.key
 }
+
+/** Opens a kept question with its answer and returns its key. The question shows at once, the answer when it is read. */
+export function openSaved(s: SavedRun): number {
+  const key = Math.round(s.started * 1000)
+  if (desk.past?.key === key && desk.past.status === 'done' && desk.past.result) return key
+  const past: Run = { key, bot: s.bot, botName: s.bot_name, task: s.question, started: key, status: 'done', steps: [], duration: s.duration_s }
+  const settle = (patch: Partial<Run>) => { if (desk.past?.key === key) update({ past: { ...desk.past, ...patch } }) } // another one may be open by now
+  update({ past })
+  api.botRun(s.id).then(
+    (a) => settle(a.status === 'done' ? { task: a.question, result: a.result ?? '' } : { task: a.question, status: 'error', error: a.error ?? 'The bot gave no answer.' }),
+    (e) => settle({ status: 'error', error: e instanceof Error ? e.message : String(e), hint: 'The question is still kept. Open it again in a moment.' }),
+  )
+  return key
+}
+
+/** A run of this visit or the one opened from the history. */
+export const runOf = (d: typeof desk, key: number | null) => d.runs.find((r) => r.key === key) ?? (d.past && d.past.key === key ? d.past : undefined)
 
 /** The Stop button: asks the backend to end the run; the stream then closes with "You stopped the run." */
 export function stopRun(key: number) {

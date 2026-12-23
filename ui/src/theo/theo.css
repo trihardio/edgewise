@@ -92,5 +92,13 @@
 .ask-send:hover:not(:disabled) { background: color-mix(in srgb, var(--brand) 86%, white); }
 .ask-send:active:not(:disabled) { transform: var(--press); }
 .ask-send:disabled { background: var(--active); color: var(--faint); cursor: default; }
+.ak-link { color: var(--text-1); text-decoration: underline; text-underline-offset: 3px; }
+.ak-link:hover { color: var(--brand); }
+.ask-mic { --level: 0; flex: none; width: 36px; height: 36px; margin: 4px 0; display: grid; place-items: center; border-radius: 50%; color: var(--text-2); transition: background var(--fast) var(--ease), color var(--fast) var(--ease), transform 120ms var(--ease); }
+.ask-mic:hover { background: var(--hover); color: var(--text-1); }
+.ask-mic:active { transform: var(--press); }
+.ask-mic[aria-disabled='true'] { color: var(--faint); cursor: default; }
+.ask-mic:focus-visible { border-radius: 50%; }
+.ask-mic.is-on { background: var(--active); color: var(--text-1); box-shadow: 0 0 0 calc(1px + var(--level) * 5px) var(--line-hover); } /* the ring is his voice: it shows the mic hears him */
 .ask-send:focus-visible { border-radius: 50%; }
 .theo-open { justify-self: start; }

@@ -18,7 +18,7 @@ enabled: true
 inputs:
   question: required      # the user's question, with the last turns of the chat above it
 
-tools: [app.read, brief.week, news.search, research.stock, research.coin, vault.read, vault.search]
+tools: [app.read, brief.week, brief.horizons, news.search, research.stock, research.coin, vault.read, vault.search]
 
 subagents: []
 

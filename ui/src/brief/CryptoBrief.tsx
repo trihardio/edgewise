@@ -6,13 +6,15 @@ import { CircleHelp, Minus, TrendingDown, TrendingUp } from 'lucide-react'
 import { useRef, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { api, invalidate, setCached, useQuery, type CryptoBrief, type CryptoBriefAnswer, type CryptoSide, type CryptoVote } from '../api'
+import { BotWait } from '../components/BotWait'
 import { Select } from '../components/Select'
-import { Info, More, Notice, Skeleton, Stat } from '../components/ui'
+import { Info, More, Notice, Stat } from '../components/ui'
 import { VerdictChip } from '../desk/ReportVisuals'
 import { fmtClock, fmtNum, fmtPct, tzAbbrev } from '../lib/format'
 import { CryptoDailyPanel, CryptoForecastPanel } from './CryptoForecast'
 import { Answer, Section } from './parts'
 import { evMove, evShare, keyLabel, netText, sinceText, tally, verdictView, voteView, type VerdictKind, type VoteKind } from './verdicts'
+import { HorizonsGroup } from './Horizons'
 import './cryptobrief.css'
 
 const BIG = { size: 26, strokeWidth: 1.8, 'aria-hidden': true } as const
@@ -163,7 +165,7 @@ export function CryptoBriefTab({ tz, stats, controls }: { tz: string; stats: HTM
     body = (
       <div className="bf-wait">
         <p className="mute">{building ? 'Making the brief up to the last 1h close. This can take up to a minute.' : 'Loading the crypto brief.'}</p>
-        {[0, 1, 2, 3].map((i) => <Skeleton key={i} h={i ? 18 : 90} />)}
+        <BotWait bot="lemma" move="compute" title="Opening the crypto brief" />
       </div>
     )
   } else if (!q.data) {
@@ -198,6 +200,7 @@ export function CryptoBriefTab({ tz, stats, controls }: { tz: string; stats: HTM
         </ul>
         <p className="cb-legend mute">▲ bull · ▼ bear · – neutral · ? no data. One mark per group of checks.</p>
         <div className="bf-grid">
+          {key ? null : <HorizonsGroup group="crypto" />}{/* made from the newest close, so an older brief does not show it */}
           {brief.forecast && Object.keys(brief.forecast.sides).length > 0 && <CryptoForecastPanel f={brief.forecast} tz={tz} />}
           {brief.forecast_daily && Object.keys(brief.forecast_daily.sides).length > 0 && <CryptoDailyPanel f={brief.forecast_daily} tz={tz} />}
           {SIDES.map((s) => <SidePanel key={s.key} name={s.name} side={brief[s.key]} />)}

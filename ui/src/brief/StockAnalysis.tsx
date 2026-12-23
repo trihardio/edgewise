@@ -11,6 +11,7 @@ import { BarChart, VerdictChip } from '../desk/ReportVisuals'
 import { Waiting } from './Waiting'
 import { fmtNum } from '../lib/format'
 import { Flow, ResearchPackView } from '../research/ResearchPack'
+import { HorizonsPanel } from './Horizons'
 import { AnalystCard } from './AnalystCard'
 import { AverageDown, ConceptsSection } from './Knowledge'
 import { dir, KIND_LABEL, pct, rupiah, shortDate, TIER_LABEL } from './fmt'
@@ -123,6 +124,7 @@ function Summary({ a, bots }: { a: StockAnalysis; bots: Bot[] | undefined }) {
         ]}>
         <Lead text={s.do} prefix={<b>What to do: </b>} />
       </Answer>
+      <HorizonsPanel h={a.horizons} name={a.ticker} />
       <AnalystCard a={a} bots={bots} />
       <div className="bf-two">
         <Section title="Key insights" info="The five facts that carry the read.">

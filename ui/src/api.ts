@@ -546,6 +546,13 @@ export interface UpcomingEvent { title: string; start: number; end: number; impa
 /** GET /api/top-alerts: the few moments that pop up with a ding. `start` unix s for a release, null for an insider move. */
 export interface BigMoment { id: string; kind: 'event' | 'insider'; title: string; note: string; start: number | null }
 export interface BotRun { ok: boolean; result: string; duration_s: number }
+/** GET /api/bots/runs: a question sent to a bot, kept in logs/runs/ (core/run_log.py). `cut`: the app closed before the answer. `started` in seconds. */
+export interface SavedRun {
+  id: string; run_id: string | null; bot: string; bot_name: string; question: string; started: number
+  status: 'running' | 'done' | 'error' | 'stopped' | 'cut'; duration_s: number
+}
+/** GET /api/bots/runs/{id}: the same with its answer, and the whole question. */
+export type SavedAnswer = Omit<SavedRun, 'bot_name'> & { result: string | null; error: string | null }
 
 // GET /api/agent-map: the same graph docs/agent-canvas.html draws (docs/api.md). Coordinates are pixels in each canvas's own space.
 export type MapNodeKind =
@@ -1084,7 +1091,27 @@ export interface StockMemo {
     outlook: { horizon: string; label: string; tone: PackTone; text: string }[]; dims: { name: string; score: number; why: string }[] } | null
   bull: string[]; bear: string[]
 }
+/** GET /api/horizons?group= and `horizons` on the stock and coin analysis: where a price may close in 1 day to 3 years.
+ *  Shape fixed in scripts/research/horizons/CONTRACT.md. With unit `bp` the price and the bounds are a yield in percent. */
+export interface HorizonRecord { held80: number; forecasts: number; periods: number; from: string; to: string; hit: number | null; hit_base: number | null }
+export interface HorizonRow {
+  span: string; label: string; until: string
+  lo80: number; lo50: number; mid: number; hi50: number; hi80: number // price levels, for the close on `until` only
+  p_up: number | null; base_up: number | null // shares, 0 to 1; null when there is too little past for any chance
+  base_ok?: boolean | null // true: the past share of rises beat a coin flip on later years, so it may be shown as a chance
+  call: 'up' | 'down' | null; edge: boolean; range_ok: boolean
+  judge: 'ok' | 'few' // few: under 10 test periods that do not overlap
+  record: HorizonRecord | null; note: string
+}
+export interface Horizons {
+  past?: [number, number][] // recent daily closes: [unix seconds, close]
+  symbol: string; name: string; as_of: string; price: number; unit: 'pct' | 'bp'; verdict: string; rows: HorizonRow[]; method: string; source: string
+}
+export type HorizonGroup = 'idx' | 'crypto' | 'world'
+export interface HorizonsAnswer { group: HorizonGroup; made_at: string | number; items: Horizons[] }
+
 export interface StockAnalysis {
+  horizons?: Horizons | null // absent on analyses saved before 2026-12-24
   symbol: string; ticker: string; name: string; as_of: string; built_at: string; stale: boolean; errors: string[]; sources: string[]
   /** the concept library read on the last closed bar (absent on analyses saved before 2026-12-05) */
   concepts?: ConceptTable | null
@@ -1311,6 +1338,7 @@ export interface CoinSetupRow { spec: string; name: string; tf: string; grade: G
 export interface CoinPlan { strategy: { name: string; grade: Grade | null; spec: string }; side: 'long' | 'short'; entry: number; stop: number
   target: number | null; rr: number | null }
 export interface CoinAnalysis {
+  horizons?: Horizons | null // absent on analyses saved before 2026-12-24
   symbol: string; as_of: string; built_at: string; errors: string[]; sources: string[]
   summary: StockAnalysis['summary']
   performance: { rows: { period: string; change_pct: number; low: number; low_date: string; high: number; high_date: string }[]
@@ -1557,6 +1585,8 @@ export const api = {
   topAlerts: (watch: boolean) => request<{ now: number; items: BigMoment[] }>(`/api/top-alerts?watch=${watch}`),
   runBotStream: streamBotRun,
   /** Ends a live run; its stream then closes with an error event (status 499). */
+  botRuns: () => request<{ runs: SavedRun[] }>('/api/bots/runs'),
+  botRun: (id: string) => request<SavedAnswer>(`/api/bots/runs/${encodeURIComponent(id)}`),
   stopBotRun: (runId: string) => post<{ ok: boolean }>(`/api/bots/runs/${encodeURIComponent(runId)}/stop`, {}),
   runBot: (id: string, task: string) => post<BotRun>(`/api/bots/${encodeURIComponent(id)}/run`, { task }),
   usage: () => request<Usage>('/api/usage'),
@@ -1594,6 +1624,7 @@ export const api = {
   watchClear: () => request<{ cleared: boolean }>('/api/watch', { method: 'DELETE' }),
   snapshot: (symbol: string) => request<Snapshot>(`/api/snapshot?symbol=${encodeURIComponent(symbol)}`),
   briefCall: () => request<BriefCall>('/api/brief/call'),
+  horizons: (group: HorizonGroup) => request<HorizonsAnswer>(`/api/horizons?group=${group}`),
   /** `date`: a saved Friday, 'sofar' for the running week, or nothing for the last finished week. */
   worldWeek: (date?: string, refresh = false) =>
     request<WorldWeek>(`/api/brief/week?${date === 'sofar' ? 'sofar=1&' : date ? `date=${date}&` : ''}${refresh ? 'refresh=1' : ''}`),

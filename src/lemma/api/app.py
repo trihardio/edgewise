@@ -43,7 +43,7 @@ from lemma.backtest import improve as improver
 from lemma.brief import build as brief_build
 from lemma.brief import crypto as crypto_brief
 from lemma.brief import daily as brief_daily
-from lemma.core import agent_files, claude_cli, memo, usage, voice
+from lemma.core import agent_files, claude_cli, memo, run_log, usage, voice
 from lemma.core.jsonsafe import sanitize
 from lemma.core.registry import Registry
 from lemma.data import heatmap, movers, news, snapshot, symbol_details, symbols
@@ -1155,6 +1155,23 @@ def stream_bot_run(bot_id: str, body: BotRun) -> StreamingResponse:
     return StreamingResponse(lines(), media_type="application/x-ndjson", headers={"Cache-Control": "no-store"})
 
 
+@app.get("/api/bots/runs")
+def bot_runs(limit: int = Query(300, ge=1, le=2000)) -> JSONResponse:
+    """Every question sent to a bot, newest first, without the answers (core/run_log.py)."""
+    names = {b.id: b.name for b in Registry.load().bots.values()}
+    rows = run_log.listing(claude_cli.runs_dir(), claude_cli.RUNS, limit)
+    return JSONResponse({"runs": [{**r, "bot_name": names.get(r["bot"], r["bot"])} for r in rows]})
+
+
+@app.get("/api/bots/runs/{run}")
+def bot_run(run: str) -> JSONResponse:
+    """One saved question with its answer; `run` is the `id` from the list."""
+    rec = run_log.read(claude_cli.runs_dir(), run, claude_cli.RUNS)
+    if rec is None:
+        raise HTTPException(404, "That question is not in the history. Its file in logs/runs/ may have been removed.")
+    return JSONResponse(rec)
+
+
 @app.post("/api/bots/runs/{run_id}/stop")
 def stop_bot_run(run_id: str) -> dict[str, bool]:
     """The Desk's Stop button: ends a live run (its stream then closes with an error event, status 499)."""
@@ -1599,6 +1616,15 @@ def brief_call() -> JSONResponse:
     from lemma.brief import predict
 
     return _quant(("brief-call",), 900, predict.call_view)
+
+
+@app.get("/api/horizons")
+def horizons_route(group: str = Query("idx", pattern="^(idx|crypto|world)$")) -> JSONResponse:
+    """Where each market of a Brief page may be in a day, a week, a month, three months, a year and three years
+    (brief/horizons.py): 50% and 80% ranges, how often it rose before, and each span's test record. No AI."""
+    from lemma.brief import horizons
+
+    return _quant(("horizons", group), 900, lambda: horizons.markets(group))
 
 
 @app.get("/api/brief/week")

@@ -146,7 +146,7 @@
 /* ── view area ───────────────────────────────────────────── */
 /* positioned + clipped: screen-reader-only text deep in a scrolling pane is absolutely placed, and
    without this it escapes the pane and makes the whole window scrollable by a few pixels */
-.view { min-width: 0; min-height: 0; display: grid; position: relative; overflow: hidden; background: var(--chrome); }
+.view { min-width: 0; min-height: 0; display: grid; position: relative; overflow: clip; background: var(--chrome); } /* clip, not hidden: a jump inside a screen (scrollIntoView) scrolled a hidden frame too, and left it black */
 .view > * { min-width: 0; min-height: 0; animation: rise-in var(--dur-pane) var(--ease); } /* a screen settles in when its section is chosen */
 
 /* ── ☰ menu (native popover) ─────────────────────────────── */

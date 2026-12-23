@@ -30,14 +30,17 @@ five seconds what the screen is for. Explain mode carries the second half. Rassa
    pane's `--chart-*` never change.
 9. **Motion.** Data is never bent for effect. The hub's range (`components/Ridge.tsx`) moves on real data: each line is a
    watchlist symbol's real prices, and only its distance changes. The other moving pictures belong to waiting: `brief/Swarm.tsx` for an
-   analysis, `desk/Theatre.tsx` for a bot at work (D-231), where every name shown is a real site, note or helper of that run. The red block slides between screens (`lib/motion.ts`).
+   analysis, `desk/Theatre.tsx` for a bot at work (D-231; the page crawler is `desk/pageScene.ts`), where every name shown is a real site, note or helper of that run.
+   **The people** (`src/cabin/`, D-237): the Desk's bots are low-polygon figures in a log cabin (`desk/Room.tsx`), drawn small at eight frames a second and
+   never smoothed. What they do is what the run does (`cabin/moves.ts`, one move for each kind of step). The screen on the cabin wall shows real bars.
+   A wait over about two seconds shows one of them at work (`components/BotWait.tsx`); a shorter one stays a Skeleton. The red block slides between screens (`lib/motion.ts`).
    Menus grow from their trigger, things leave faster than they arrive, reduced motion is respected.
 10. **Text never sits on the moving picture** without solid ground under it.
 11. **Explain mode** (`explain` in the store): `plain="…"` on a Panel is one jargon-free sentence; `<Term k="rr">` puts a definition one
     click away (`lib/glossary.ts`). Method, sources and caveats sit behind `<Info>` or `<More>`.
 12. **Never soften the truth.** "Watch only", "not validated", "paper only" and sample sizes stay visible in plain words.
 13. **Words.** Sentence case; capitals only for codes and tickers. Buttons say what they do.
-14. **States.** Loading is a Skeleton in the shape of what comes. Empty says why and what to do. An error names the problem and
+14. **States.** Loading is a Skeleton in the shape of what comes, or `<BotWait>` when it takes seconds. Empty says why and what to do. An error names the problem and
     the way back. Every control has hover, focus-visible, pressed and disabled.
 15. **Paper** (`research/file.css`): a stock's research file is white A4 pages with their own inks, in a reader inside the app. It is the one
     light surface; the reader, the thumbnails and the PDF draw the same pages.
@@ -46,6 +49,10 @@ five seconds what the screen is for. Explain mode carries the second half. Rassa
 17. **Nothing is removed.** Every number, control, tab and shortcut stays reachable.
 
 ## Checking a screen
+**Hover, press and open everything you added, at 1440x900 and at 1000x640, before you call it done.** A picture of the resting screen misses what only shows on
+hover: the Desk's speech bubbles shipped cut off that way (D-237). `ui/tests/look/cut-off.js` checks the bubbles and the help tips in under a minute; its first lines
+say how to run it. A new kind of bubble or tip gets a line there.
+
 
 The preview runs on port 5291. Screenshots (only GET requests reach the server, so nothing is placed or saved):
 

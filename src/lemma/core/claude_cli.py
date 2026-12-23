@@ -32,6 +32,7 @@ from urllib.parse import urlparse
 
 import yaml
 
+from lemma.core import run_log
 from lemma.core.registry import KNOWLEDGE_USES, Bot, Registry, Subagent
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -332,7 +333,7 @@ def run_bot(bot_id: str, task: str, *, dry_run: bool = False, timeout: int = 180
         data = {"result": proc.stdout.strip(), "stderr": proc.stderr.strip()[-2000:]}
     data["ok"] = proc.returncode == 0
     if cfg.get("log_runs", True):
-        log = ROOT / settings_path("run_logs") / f"{started:%Y%m%d-%H%M%S}-{bot_id}.json"
+        log = runs_dir() / f"{started:%Y%m%d-%H%M%S}-{bot_id}.json"
         log.parent.mkdir(parents=True, exist_ok=True)
         log.write_text(json.dumps({"bot": bot_id, "task": task, "started": started.isoformat(),
                                    "returncode": proc.returncode, "output": data}, indent=2, default=str))
@@ -578,10 +579,33 @@ def stream_bot(bot_id: str, task: str, *, model: str | None = None, report: bool
     run_id = uuid.uuid4().hex[:12]
     rec: dict[str, Any] = {"stop": threading.Event(), "proc": None}
     RUNS[run_id] = rec
+    started = datetime.now(UTC)
+    log = runs_dir() / f"{started:%Y%m%d-%H%M%S}-{bot_id}-{run_id}.json"
+    saved: dict[str, Any] = {"bot": bot_id, "task": task, "started": started.isoformat(), "run_id": run_id, "status": "running"}
+    keep = settings().get("log_runs", True)
+    if keep:
+        run_log.write(log, saved)  # the question first: it stays in the history whatever happens to the run
+    saved["status"] = "cut"  # until an answer or an error arrives
     try:
         yield {"type": "start", "bot": bot_id, "model": model or bot.model, "team": list(bot.subagents), "run_id": run_id}
-        yield from _stream(reg, bot, task, model, report, timeout, stall, run_id, rec)
+        for ev in _stream(reg, bot, task, model, report, timeout, stall, run_id, rec):
+            if ev["type"] == "result":
+                saved |= {"status": "done" if ev["ok"] else "error", "returncode": rec["proc"].returncode, "output": ev["raw"],
+                          **({} if ev["ok"] else {"error": ev["result"] or "The bot finished without an answer."})}
+                ev = {k: v for k, v in ev.items() if k != "raw"}
+            elif ev["type"] == "error":
+                saved |= {"status": "stopped" if ev["status"] == 499 else "error", "error": ev["message"]}
+            if keep and saved["status"] != "cut":
+                run_log.write(log, saved)  # before the event goes out: the Desk reads the list again when it arrives
+            yield ev
+    except Exception as e:
+        saved |= {"status": "error", "error": f"The run broke on the server ({type(e).__name__}: {str(e)[:200]})."}
+        if keep:
+            run_log.write(log, saved)
+        raise
     finally:
+        if keep and saved["status"] == "cut":
+            run_log.write(log, saved)
         RUNS.pop(run_id, None)
         if rec["proc"] is not None and rec["proc"].poll() is None:
             rec["proc"].kill()
@@ -590,7 +614,6 @@ def stream_bot(bot_id: str, task: str, *, model: str | None = None, report: bool
 def _stream(reg: Registry, bot: Bot, task: str, model: str | None, report: bool, timeout: int, stall: int | None,
             run_id: str, rec: dict[str, Any]) -> Iterator[dict[str, Any]]:
     """The body of stream_bot, after its `start` event. `rec["stop"]` is set by the Stop button."""
-    started = datetime.now(UTC)
     note = ""
     symbol = None if bot.id in NO_PACK else find_symbol(task)
     if symbol is not None:
@@ -667,12 +690,12 @@ def _stream(reg: Registry, bot: Bot, task: str, model: str | None, report: bool,
             err.seek(0)
             yield {"type": "error", "status": 502, "message": "The bot run failed: " + (err.read().strip()[-300:] or "the Claude CLI exited without an answer")}
             return
-        if cfg.get("log_runs", True):
-            log = ROOT / settings_path("run_logs") / f"{started:%Y%m%d-%H%M%S}-{bot.id}.json"
-            log.parent.mkdir(parents=True, exist_ok=True)
-            log.write_text(json.dumps({"bot": bot.id, "task": task, "started": started.isoformat(),
-                                       "returncode": proc.returncode, "output": final["raw"]}, indent=2, default=str))
-        yield {k: v for k, v in final.items() if k != "raw"}
+        yield final
+
+
+def runs_dir() -> Path:
+    """Where every bot run is kept (core/run_log.py)."""
+    return ROOT / settings_path("run_logs")
 
 
 def settings_path(key: str) -> str:

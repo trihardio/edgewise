@@ -12,8 +12,7 @@ import { catches, current, focusOf, inWords, lanes, lately, notesTouched, pageTe
 import { fmtDuration, stopRun, useNow, type Run } from './runs'
 import { BrainTrail } from './BrainTrail'
 import { DocReader } from './DocReader'
-import { Prop } from './Prop'
-import { Sprite } from './Sprite'
+import { Actor } from './Sprite'
 import { StepView } from './StepView'
 import { Theatre } from './Theatre'
 import './activity.css'
@@ -206,7 +205,8 @@ export function Behind({ run, bot }: { run: Run; bot?: Bot }) {
 
 // ── the live panel ───────────────────────────────────────────────────────────
 
-export function Activity({ run, bot, avatar }: { run: Run; bot?: Bot; avatar?: string }) {
+/** `here`: the bot is already on screen, acting in the Desk's room. */
+export function Activity({ run, bot, here }: { run: Run; bot?: Bot; here?: boolean }) {
   const now = useNow()
   const still = useReducedMotion()
   const cur = current(run.steps)
@@ -228,11 +228,8 @@ export function Activity({ run, bot, avatar }: { run: Run; bot?: Bot; avatar?: s
   const toWrite = own?.length ? own : [run.task.slice(0, 200), ...lately(run.steps, 8).reverse()] // the writing scene's words
   return (
     <section className="act" aria-label="What the bot is doing right now" data-running={running || undefined}>
-      <div className="act-stage">
-        <span className="act-actor" data-act={running ? kind : undefined}>
-          <Sprite id={run.bot} scale={3} avatar={avatar} idle={running} />
-          {running && <Prop kind={kind} />}
-        </span>
+      <div className="act-stage" data-here={here || undefined}>
+        {!here && <Actor id={run.bot} move={running ? kind : run.status === 'done' ? 'done' : 'failed'} />}
         <div className="act-now">
           {/* only the sentence is announced: the clock beside it changes every second */}
           <p className="act-title" role="status">{title}</p>
@@ -256,7 +253,7 @@ export function Activity({ run, bot, avatar }: { run: Run; bot?: Bot; avatar?: s
         <div className="act-theatre">
           <Theatre kind={kind} pane={!!focus} still={still} catches={catches(run.steps)}
             notes={notesTouched(run.steps).map((n) => n.path.split('/').pop()!.replace(/\.md$/, ''))}
-            helpers={lanes(run.steps, run.bot, bot?.subagents.map((s) => s.name) ?? [])} words={toWrite} page={pageText(run.steps)} />
+            helpers={lanes(run.steps, run.bot, bot?.subagents.map((s) => s.name) ?? [])} words={toWrite} page={pageText(run.steps, run.task)} />
           {focus && <StepView key={focus.id} step={focus} still={still} />}
         </div>
       )}

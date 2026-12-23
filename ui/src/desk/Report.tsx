@@ -96,15 +96,16 @@ export function AnswerView({ run, lead = true, pack = true, fold = false }: { ru
 export function RunState({ run }: { run: Run }) {
   if (run.status === 'running') return <>Working for <Elapsed since={run.started} /></>
   if (run.status === 'done') return <>Answered in <span className="num">{fmtDuration(run.duration ?? 0)}</span></>
-  return <>{(run.error ?? '').startsWith('You stopped') ? 'You stopped it' : 'No answer: the run failed'}</>
+  const why = run.error ?? ''
+  return <>{why.startsWith('You stopped') ? 'You stopped it' : why.startsWith('The app was closed') ? 'Cut off before it answered' : 'No answer: the run failed'}</>
 }
 
 /** The question, then the work while it runs, then the answer (or what went wrong), and how it got there in a fold. */
-export function RunView({ run, bot, avatar }: { run: Run; bot?: Bot; avatar?: string }) {
+export function RunView({ run, bot, here }: { run: Run; bot?: Bot; here?: boolean }) {
   return (
     <>
       <p className="run-q selectable"><span className="sr-only">Your question: </span>{run.task}</p>
-      {run.status === 'running' && <Activity run={run} bot={bot} avatar={avatar} />}
+      {run.status === 'running' && <Activity run={run} bot={bot} here={here} />}
       {run.status === 'error' && (
         <div className="desk-error" role="alert">
           <p className="selectable">{run.error}</p>
@@ -130,7 +131,7 @@ export function Report({ run, bot, avatar, onClose }: { run: Run; bot?: Bot; ava
         <button type="button" className="tb-btn tb-icon" aria-label="Close report" onClick={onClose}><X size={18} strokeWidth={1.6} aria-hidden="true" /></button>
       </header>
       <div className="rep-scroll" aria-busy={run.status === 'running'}>
-        <RunView run={run} bot={bot} avatar={avatar} />
+        <RunView run={run} bot={bot} />
         {run.status === 'running' && <p className="mute rep-close">You can close this window. The bot keeps working and its answer waits on the Desk.</p>}
       </div>
     </div>

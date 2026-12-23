@@ -27,6 +27,14 @@ def _own_brief_logs(tmp_path, monkeypatch):
 
 
 @pytest.fixture(autouse=True)
+def _own_run_logs(tmp_path, monkeypatch):
+    """Tests never write into the Desk's question history. By 2026-12-24 one stream test had left 275 made-up runs there."""
+    from lemma.core import claude_cli
+
+    monkeypatch.setattr(claude_cli, "runs_dir", lambda: tmp_path / "runs")
+
+
+@pytest.fixture(autouse=True)
 def _small_exchange(monkeypatch):
     """Tests trade on made-up exchanges of a few coins. The real Binance has hundreds, and there a short price list is an error."""
     from lemma.forwardtest import flow_book

@@ -67,6 +67,7 @@ One mark an answer, only with an id from this list. If nothing here fits, say th
 | `world` | World: The world economy on a map. | Press World in the bar at the top. |
 | `world-calendar` | Data calendar: When each country publishes its numbers. | Press World in the bar at the top, then Calendar. |
 | `brief` | Brief: The daily read: what happened, why, and what may come next. | Press Brief in the bar at the top. |
+| `brief-forecast` | Price forecast: Where the price may close, from 1 day to 3 years ahead. | Press Brief in the bar at the top, then look for Price forecast. |
 | `brief-idx` | IDX brief: what happened: Indonesia first: how the index (IHSG) closed, how many stocks rose, and who was buying. | Press Brief in the bar at the top, then look for What happened. |
 | `brief-next` | What is likely next: The view for the next session, with how often such views were right. | Press Brief in the bar at the top, then look for What is likely next. |
 | `brief-picks` | Picks and stocks: Stocks that match a rule today, each with a chart and a plan. | Press Brief in the bar at the top, then look for Picks and stocks. |
@@ -107,7 +108,10 @@ One mark an answer, only with an id from this list. If nothing here fits, say th
 The app forecasts **how far** prices move, not **which way**. For "next year" questions:
 - The last price is the app's last daily close (`/api/candles`), with its date. A web quote is older or from another
   feed: use it only for context, never as the base of a range or a level.
-- Give the measured range: last price × e^(±σ), where σ is the asset's long-run annual volatility from
+- For the IHSG, USD/IDR, Bitcoin, Ethereum, Solana and the World week's markets, read `/api/horizons?group=idx`, `crypto` or `world`
+  first; for one stock or coin, the `horizons` field of its analysis. It gives the 80% range for the close on a date (1 day to 3 years), how often the market rose over
+  that time before, and how well the range held. Quote those; do not redo the maths. "It rose in 67% of past years" is a base rate, not a forecast.
+- For anything else, or two years, give the measured range: last price × e^(±σ), where σ is the asset's long-run annual volatility from
   `/api/quant/models` (`garch.vol_long`, in %: use σ = vol_long / 100). Over T years use σ·√T. Say it covers about 2
   years in 3 (one standard deviation) and that it says nothing about direction. Show your maths in one line.
 - Then the drivers today, with numbers: rate gap between countries, real yields, the Fed's priced path, positioning,

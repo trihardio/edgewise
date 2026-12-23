@@ -74,8 +74,8 @@
 /* ── the answer on top of a tab ── */
 .bf-answer { display: grid; gap: var(--s3); padding: var(--s5) var(--s4); }
 .bf-say .term { font: inherit; }
-.bf-say { font-size: 26px; font-weight: 600; line-height: 1.3; letter-spacing: -0.015em; max-width: 46ch; }
-.bf-say-sub { font-size: var(--text-lg); line-height: 1.5; color: var(--text-2); max-width: 78ch; }
+.bf-say { font-size: 26px; font-weight: 600; line-height: 1.3; letter-spacing: -0.015em; }
+.bf-say-sub { font-size: var(--text-lg); line-height: 1.5; color: var(--text-2); }
 .bf-answer dl { display: flex; flex-wrap: wrap; gap: var(--s4) var(--s6); margin: 0; }
 .bf-answer dl > div { display: grid; gap: 2px; align-content: start; }
 .bf-answer dt { font-size: var(--text-xs); color: var(--mute); }
@@ -86,6 +86,11 @@
 .bf-say-foot .more { margin: 0; }
 .bf-say-foot .more[open] { flex-basis: 100%; }
 .bf-say-warn { color: var(--ind-2); }
+@media (min-width: 1180px) { /* the figures stand to the right of the text, so a wide screen has no hole there */
+  .bf-answer:has(> dl) { grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--s6); }
+  .bf-answer:has(> dl) > * { grid-column: 1; }
+  .bf-answer:has(> dl) > dl { grid-column: 2; grid-row: 1 / span 3; align-self: start; max-width: 46vw; }
+}
 .bf-jump { margin-left: auto; display: flex; flex-wrap: wrap; gap: var(--s1); }
 .bf-intro { font-size: var(--text-sm); color: var(--mute); }
 .bf-h { margin: var(--s4) 0 0; padding: 0 var(--s4); font-size: var(--text-lg); font-weight: 600; scroll-margin-top: var(--s3); }
@@ -94,7 +99,7 @@
 .bf-rows { display: grid; grid-template-columns: minmax(0, 1fr); }
 .bf-row { border-top: 1px solid var(--line); scroll-margin-top: var(--s3); min-width: 0; }
 .bf-row:first-child { border-top: 0; }
-.bf-row-btn { display: grid; grid-template-columns: minmax(0, 2.2fr) repeat(5, minmax(0, 1fr)) 16px; align-items: center; gap: var(--s3); width: 100%; min-height: 44px; padding: var(--s1) var(--s2); text-align: left; font-size: var(--text-sm); border-radius: var(--radius); transition: background var(--fast) var(--ease); }
+.bf-row-btn { display: grid; grid-template-columns: minmax(0, 2.2fr) repeat(5, minmax(0, 1fr)) 16px; align-items: center; gap: var(--s3); width: 100%; min-height: 40px; padding: var(--s1) 0; text-align: left; font-size: var(--text-sm); border-radius: var(--radius); transition: background var(--fast) var(--ease); }
 .bf-row-btn:hover { background: var(--hover); }
 .bf-row-btn:active { background: var(--active); }
 .bf-row-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
@@ -102,7 +107,7 @@
 .bf-row-btn > svg { color: var(--faint); transition: rotate var(--dur-pop) var(--ease); }
 .bf-row[data-open='true'] > .bf-row-btn > svg { rotate: 180deg; }
 .bf-row-id { display: flex; align-items: baseline; gap: var(--s2); min-width: 0; }
-.bf-row-id b { font-size: var(--text); }
+.bf-row-id b { flex: none; min-width: 46px; font-size: var(--text); }
 .bf-row .rep-card { margin-block: var(--s1) var(--s3); }
 @media (max-width: 1000px) { .bf-row-btn { grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr)) 16px; } .bf-row-btn > span:nth-child(n+4) { display: none; } }
 
@@ -186,7 +191,7 @@
 .bf-stack-legend i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
 
 /* ── picks ───────────────────────────────────────────────── */
-.bf-group { display: grid; gap: var(--s3); align-content: start; }
+.bf-group { display: grid; gap: var(--s1); align-content: start; }
 .bf-group-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--s2) var(--s4); }
 .bf-group-head h3 { font-size: var(--text); font-weight: 600; }
 .bf-rec { display: flex; align-items: center; flex-wrap: wrap; gap: var(--s1) var(--s4); font-size: var(--text-sm); }
@@ -252,9 +257,9 @@
 .bf-note { margin: var(--s2) 0 0; font-size: var(--text-xs); line-height: 1.5; max-width: 86ch; }
 
 /* ── tabs (Markets: IDX, Crypto, World | Analysis: Stock, Coin) and the stock analysis tab ── */
-.bf-group { display: flex; align-items: center; gap: 2px; }
-.bf-group + .bf-group { margin-left: var(--s3); padding-left: var(--s4); border-left: 1px solid var(--line-strong); }
-.bf-group small { margin-right: var(--s1); color: var(--mute); font-size: var(--text-xs); }
+.bf-tabgroup { display: flex; align-items: center; gap: 2px; }
+.bf-tabgroup + .bf-tabgroup { margin-left: var(--s3); padding-left: var(--s4); border-left: 1px solid var(--line-strong); }
+.bf-tabgroup small { margin-right: var(--s1); color: var(--mute); font-size: var(--text-xs); }
 .sa-tabs { flex-wrap: wrap; border-bottom: 1px solid var(--line); }
 .sa-pick { position: relative; display: flex; gap: var(--s2); align-items: center; }
 .sa-pick .input { width: 150px; height: 28px; font-size: var(--text-sm); }

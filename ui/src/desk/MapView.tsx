@@ -2,7 +2,8 @@
 import { Maximize, Minus, Pencil, Plus, X } from 'lucide-react'
 import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import type { AgentMap, MapCanvas, MapNode, Query } from '../api'
-import { Notice, Skeleton, usePresence } from '../components/ui'
+import { BotWait } from '../components/BotWait'
+import { Notice, usePresence } from '../components/ui'
 import { editable, FileEditor } from './FileEditor'
 import { bounds, BOX, edgePath, layerKey, MARGIN, outPort, twoColumns } from './mapGeometry'
 import { NodeView, wiringOf } from './MapNode'
@@ -319,7 +320,7 @@ export function MapView({ map }: { map: Query<AgentMap> }) {
 
   let main
   if (!data && map.error) main = <div className="map-msg"><Notice title="The map did not load" action={<button type="button" className="btn btn-quiet btn-sm" onClick={map.refresh}>Try again</button>}>{map.error.message}</Notice></div>
-  else if (!data) main = <div className="map-msg map-skel">{[0, 1, 2].map((i) => <Skeleton key={i} h={72} />)}</div>
+  else if (!data) main = <BotWait bot="lemma" move="plan" title="Drawing the map">Every bot, helper and tool, and what each one passes on.</BotWait>
   else if (!canvas) main = <div className="map-msg"><Notice title="The map is empty">The backend returned no canvases. Check that agents/ and workflows/ hold YAML, run `make map`, then reload.</Notice></div>
   else if (!canvas.nodes.length) main = <div className="map-msg"><Notice title={`${canvas.title} has no nodes`}>This canvas is defined but empty. Check its YAML in {canvas.file}.</Notice></div>
   else main = (

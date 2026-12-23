@@ -10,6 +10,7 @@ import { IndexSection, MorningSection, OutsideSection } from '../brief/Market'
 import { OutlookSection } from '../brief/Outlook'
 import { PicksSection, RiskMapSection } from '../brief/Picks'
 import { ScorecardSection } from '../brief/Scorecard'
+import { HorizonsGroup } from '../brief/Horizons'
 import { StockAnalysisTab } from '../brief/StockAnalysis'
 import { CoinAnalysisTab } from '../brief/CoinAnalysis'
 import { StocksSection } from '../brief/Stocks'
@@ -18,8 +19,9 @@ import { VixSection } from '../brief/Vix'
 import { WorldWeekTab } from '../brief/WorldWeek'
 import { dir, pct, rate } from '../brief/fmt'
 import { Answer } from '../brief/parts'
+import { BotWait } from '../components/BotWait'
 import { Select } from '../components/Select'
-import { More, Notice, PageBar, Skeleton, Stat, Term } from '../components/ui'
+import { More, Notice, PageBar, Stat, Term } from '../components/ui'
 import { VerdictChip } from '../desk/ReportVisuals'
 import { fmtClock, fmtNum, tzAbbrev } from '../lib/format'
 import '../desk/report.css'
@@ -77,7 +79,7 @@ export default function BriefView() {
             ? 'Rebuilding the brief from the newest data. This can take up to a minute.'
             : 'Loading the brief. If none is saved yet it is built first, which can take up to a minute.'}
         </p>
-        {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => <Skeleton key={i} h={i % 4 ? 16 : 28} w={i % 4 ? `${92 - i * 4}%` : '100%'} />)}
+        <BotWait bot="lemma" move="read" title="Opening the brief" />
       </div>
     )
   } else if (!brief) {
@@ -120,6 +122,7 @@ export default function BriefView() {
               <button key={id} type="button" className="btn btn-quiet btn-sm" onClick={() => jump(id)}>{t}</button>)}
           </nav>
         </Answer>
+        {live ? <HorizonsGroup group="idx" /> : null}{/* made from the newest close, so an older brief does not show it */}
         <div className="bf-grid">
           <h2 className="bf-h" id="bf-happened">What happened</h2>
           <IndexSection brief={brief} />
@@ -171,7 +174,7 @@ export default function BriefView() {
         )}
         <nav className="bf-tabs" role="tablist" aria-label="Brief">
           {TABS.map(([group, tabs]) => (
-            <span key={group} role="presentation" className="bf-group">
+            <span key={group} role="presentation" className="bf-tabgroup">
               <small aria-hidden="true">{group}</small>
               {tabs.map(([id, label, full]) => (
                 <button key={id} type="button" role="tab" aria-selected={page === id} aria-label={full} title={full} onClick={() => setPage(id)}>{label}</button>

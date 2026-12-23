@@ -4,6 +4,7 @@
 // per-stock table. Everything pools every stock's out-of-sample trades; the gates are the single-backtest gates.
 import { useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
 import { api, useQuery, type BatchDemo, type BatchJob, type BatchTrade, type BucketRow, type Verdict } from '../api'
+import { BotWait } from '../components/BotWait'
 import { EquityChart } from '../components/EquityChart'
 import { MetricTiles } from '../desk/ReportVisuals'
 import '../desk/report.css'
@@ -339,7 +340,7 @@ export function BatchDetail({ job, label, tz, ids, onOpen, stocks, stockCount, o
           : tab === 'Overview' ? <Overview job={job} tz={tz} onRefresh={onRefresh} />
           : tab === 'Performance summary' ? <Perf job={job} />
           : tab === 'Stocks' ? stocks
-          : loading ? <div className="tests-skel"><Skeleton h={54} /><Skeleton h={260} /></div>
+          : loading ? <BotWait bot="backtest" move="compute" title="Opening the test" />
           : tab === 'List of trades' ? <Trades trades={tq.data!.trades} tz={tz} ids={ids} onOpen={onOpen} coins={job.market === 'crypto'} />
           : tab === 'Monte Carlo' ? <MonteCarlo bt={subject!} tz={tz} load={(o) => api.batchMonteCarlo(job.job_id, o)} />
           : <Analysis job={job} trades={tq.data?.trades} />}

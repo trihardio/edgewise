@@ -7,6 +7,7 @@
 import { ExternalLink, Newspaper, X, Zap } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { api, useQuery, type Meta, type NewsAiSummary, type NewsFeed, type NewsGroup, type NewsItem, type NewsSearch, type NewsStory, type Query } from '../api'
+import { BotWait } from '../components/BotWait'
 import { Info, Notice, PageBar, Panel, Skeleton, Stat } from '../components/ui'
 import { SymbolInput } from '../components/SymbolInput'
 import { ago, fmtDate, tickerOf } from '../lib/format'
@@ -164,7 +165,7 @@ function AiSummary({ data, symbol, hours, tz, now, onPick }: {
     <aside className="nw-digest arrive-fade" aria-label="Summary of all the news" aria-busy={!s && !q.error}>
       <h3 className="label">What's happening · last {range(hours)}</h3>
       {!s && q.error && <Notice title="The AI summary didn't load" action={<button type="button" className="btn btn-quiet btn-sm" onClick={q.refresh}>Try again</button>}>{q.error.message}</Notice>}
-      {!s && !q.error && <div className="nw-skel"><p className="mute">Haiku is reading the headlines…</p>{[0, 1, 2].map((i) => <Skeleton key={i} h={18} />)}</div>}
+      {!s && !q.error && <BotWait bot="news" move="read" title="Haiku is reading the headlines" tight />}
       {s && !s.text && <p className="mute">No headlines about this symbol to summarise.</p>}
       {s?.text && <div className="nw-ai selectable">{s.text.split('\n').filter((l) => l.trim()).map((l, i) => (
         l.startsWith('- ') ? <p key={i} className="nw-ai-b">{l.slice(2)}</p> : <p key={i} className={/^(In short|Watch):/.test(l) ? 'nw-ai-k' : ''}>{l}</p>
@@ -249,7 +250,7 @@ function Results({ q, symbol, filter, tz, now, onClear, hours, setHours }: {
           {!q.data && q.error && (
             <Notice title="The search didn't load" action={<button type="button" className="btn btn-quiet btn-sm" onClick={q.refresh}>Try again</button>}>{q.error.message}</Notice>
           )}
-          {!q.data && !q.error && <div className="nw-skel">{hours > 2160 && <p className="mute">A year of news is up to 53 searches: the first load can take 30–40 s for a big name, then it is kept 30 minutes.</p>}{[0, 1, 2, 3, 4].map((i) => <Skeleton key={i} h={54} />)}</div>}
+          {!q.data && !q.error && <BotWait bot="news" move="search" title="Going through the news">{hours > 2160 && <>A year of news is up to 53 searches: the first load can take 30–40 s for a big name, then it is kept 30 minutes.</>}</BotWait>}
           {q.data && items.length === 0 && (
             <p className="nw-empty mute">{filter === 'important' && q.data.items.length > 0 ? `No important headline about this symbol in the last ${range(hours)}.` : `No headlines about this symbol in the last ${range(hours)}.`}</p>
           )}

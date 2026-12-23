@@ -1,6 +1,6 @@
 // Asking on the Desk: the box, the first page (questions to start from, whoever answers), a bot's own page (its job, its
 // questions, how it works) and the symbol the examples are about. A question only ever fills the box; the button sends it.
-import { ArrowLeft, ArrowUp, Mic, Square } from 'lucide-react'
+import { ArrowLeft, ArrowUp, Square } from 'lucide-react'
 import { useEffect, useRef, type FormEvent, type ReactNode } from 'react'
 import type { Bot, Meta } from '../api'
 import { SymbolInput } from '../components/SymbolInput'
@@ -12,7 +12,7 @@ import { LevelsChart } from './ReportVisuals'
 import { stopRun, type Run } from './runs'
 import { Face } from './Sprite'
 import { useVoice } from './useVoice'
-import { VoiceOffer } from './VoiceOffer'
+import { Listening, MicButton, VoiceOffer } from './VoiceOffer'
 
 const FRAMES = ['15m', '1h', '4h', '1d', '1w']
 export const framesOf = (meta: Meta) => FRAMES.filter((f) => meta.timeframes.includes(f))
@@ -35,23 +35,24 @@ export function About({ meta, target, onTarget }: { meta: Meta; target: Target; 
   )
 }
 
-function Question({ bot, ask, symbol, by, onAsk }: { bot: string; ask: Ask; symbol: string; by?: string; onAsk: OnAsk }) {
+function Question({ bot, ask, symbol, by, onAsk, onPeek }: { bot: string; ask: Ask; symbol: string; by?: string; onAsk: OnAsk; onPeek?: (bot: string | null) => void }) {
   return (
-    <button type="button" className="ak-q" onClick={() => onAsk(bot, ask)}>
+    <button type="button" className="ak-q" onClick={() => { onPeek?.(null); onAsk(bot, ask) }} onPointerEnter={() => onPeek?.(bot)} onPointerLeave={() => onPeek?.(null)}>
+      {by && <Face id={bot} small />}
       <b>{askLabel(ask, symbol)}</b>{by && <small>{by}</small>}
     </button>
   )
 }
 
 /** The first page: questions by what you are trying to do. */
-export function StartPage({ bots, target, onAsk }: { bots: Bot[]; target: Target; onAsk: OnAsk }) {
+export function StartPage({ bots, target, onAsk, onPeek }: { bots: Bot[]; target: Target; onAsk: OnAsk; onPeek: (bot: string | null) => void }) {
   return (
     <div className="bd">
       {START.map((g) => {
         const rows = g.asks.flatMap(({ bot, ask }) => { const b = bots.find((x) => x.id === bot), a = asksFor(bot).asks[ask]; return b && a ? [{ b, a }] : [] })
         return rows.length > 0 && (
           <Panel key={g.title} title={g.title}>
-            {rows.map(({ b, a }) => <Question key={b.id + a.label} bot={b.id} ask={a} symbol={target.symbol} by={b.name} onAsk={onAsk} />)}
+            {rows.map(({ b, a }) => <Question key={b.id + a.label} bot={b.id} ask={a} symbol={target.symbol} by={b.name} onAsk={onAsk} onPeek={onPeek} />)}
           </Panel>
         )
       })}
@@ -123,16 +124,13 @@ export function Composer({ title, tight, bot, avatar, value, onChange, onSend, r
         <textarea ref={box} rows={1} value={value} aria-label={`Your question for ${bot.name}`} aria-describedby="ak-cost" placeholder="Type your question"
           onChange={(e) => onChange(e.target.value)}
           onKeyDown={(e) => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); submit() } }} />
-        {voice.status?.supported && (
-          <button type="button" ref={voice.button} className={`ask-mic${listening ? ' is-on' : ''}`} onClick={voice.press} aria-disabled={reading || voice.stage === 'opening'}
-            aria-pressed={listening} aria-label={listening ? 'Stop and put the words in the box' : 'Talk instead of typing'} title={listening ? 'Stop (Esc throws it away)' : 'Talk'}><Mic size={18} strokeWidth={2} aria-hidden="true" /></button>
-        )}
+        <MicButton voice={voice} />
         {running
           ? <button type="button" className="btn btn-primary ak-send" onClick={() => stopRun(running.key)} disabled={!running.runId || running.stopping} aria-label={`Stop ${running.botName}`}><Square size={12} strokeWidth={2} fill="currentColor" aria-hidden="true" />Stop</button>
           : <button type="submit" className="btn btn-primary ak-send" disabled={reading || (!listening && !value.trim())} aria-label={`Send to ${bot.name}`} title="Send (⌘ Enter)"><ArrowUp size={15} strokeWidth={2} aria-hidden="true" />Send</button>}
       </div>
       <p className="ak-cost" id="ak-cost">
-        {listening ? <span><span role="status">Listening.</span> <span className="num">{Math.floor(voice.seconds / 60)}:{String(voice.seconds % 60).padStart(2, '0')}</span> {running ? 'Press the mic when you are done.' : 'Press the mic to check the words first, or send to ask right away.'}</span>
+        {listening ? <Listening voice={voice}>{running ? 'Press the mic when you are done.' : 'Press the mic to check the words first, or send to ask right away.'}</Listening>
           : reading ? <span role="status">Writing down what you said.</span>
           : voice.stage === 'offer' ? <VoiceOffer voice={voice} />
           : voice.problem ? <span role="alert">{voice.problem}</span>

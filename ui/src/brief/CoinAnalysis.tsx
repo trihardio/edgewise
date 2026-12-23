@@ -13,6 +13,7 @@ import { pct, shortDate } from './fmt'
 import { AverageDown, ConceptsSection } from './Knowledge'
 import { Lead, Section, Tile, Answer } from './parts'
 import { Behaviour } from './StockAnalysis'
+import { HorizonsPanel } from './Horizons'
 
 const TABS = ['Summary', 'Market data', 'Technical', 'Concepts', 'Average down'] as const
 type Tab = (typeof TABS)[number]
@@ -68,6 +69,7 @@ function Summary({ a }: { a: CoinAnalysis }) {
         ]}>
         <Lead text={s.do} prefix={<b>What to do: </b>} />
       </Answer>
+      <HorizonsPanel h={a.horizons} name={a.symbol.split(':')[1] ?? a.symbol} />
       <div className="bf-two">
         <Section title="Key insights" info="The facts that carry the read.">
           <ul className="sa-insights">

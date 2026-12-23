@@ -15,30 +15,34 @@ look a thing up before relying on it or repeating it. When two entries disagree,
 
 # Last handoff
 
-## 2026-12-24, 04:45 (tab "App status question")
-**The Desk tab is redrawn, three small fixes are in, and the whole tree goes out with "release"** (D-235, with the Plan tab's D-236). Rassam is sharing
-the app with friends, and said yes to new Mac and Windows downloads (tag `v2026.12.24`).
-- **Desk:** `ui/src/views/DeskView.tsx`, `views/desk.css`, `ui/src/desk/{Ask,Team,Flows,MapView,MapNode}.tsx`, `flows.css`, `mapGeometry.ts`. Checked in
-  the running app at three widths with sending blocked. **Not checked:** a live bot run in the new layout (the working and finished screens were seen
-  with a saved answer).
-- **Quant prices:** `quant/data.py` asks Yahoo twice; a row that stays empty leaves "No prices for ..." in `~/Library/Logs/edgewise-api.log`.
-- **Settled by Rassam:** the 5% open-risk cap stays off on paper. The three finance plugins are off in this project.
-- **Desktop storage move** (Edgewise to Lemma folder): tried on a Mac with a real Python environment, saved data and a later update included. Not on Windows.
-- **Do first in the next chat:** the four US strategies that waited for data of 22 December, exactly as the entry below says. At 03:50 they still waited.
-- **If a friend reports a problem:** the downloads are built by the workflow "Desktop downloads"; `scripts/release_check.py --after` says if the page and the update agree.
+## 2026-12-24, 07:10 (tab "To-do list items 1 and 2")
+**To-do items 1 and 2 are finished: price forecasts from 1 day to 3 years (D-240). Nothing is half done.** Released by this tab on Rassam's word, with new Mac and
+Windows downloads (tag `v2026.12.24`, his explicit yes). **Check the downloads first:** `gh release view v2026.12.24`, then
+`.venv/bin/python scripts/release_check.py --after`. The build of 05:10 failed because GitHub had no free Apple-chip Mac.
+**Next tab, start here:**
+1. **Round 21 can start** now; the tab "Round 21 strategy batch testing" owns it.
+2. **What predicts and what does not:** ranges hold (75% to 88% against 80% promised, up to 3 months). Direction does not, on any span, for indexes, currencies, commodities, IDX stocks or coins: trend, 5-year value, volatility, yield
+   curve, VIX, IHSG trend, breadth, foreign buying, momentum rank, profit surprise, funding, premium. Do not test those again as plain direction signals.
+3. **One lead for round 21:** each month the calmest fifth of coins beat the wildest by about 3% (perps after funding +2.6%, 90% interval 0.0 to 5.5), all five test years, but -0.5% on 2019 to mid-2022 and a -19% month. Seen after the test, before
+   fees. "Chance of beating Bitcoin" and "chance of beating the IHSG" as rankings do not work.
+4. **To refit:** `scripts/research/horizons/`: `markets.py design`, `markets.py test`, `fit_markets.py`; `idx_stocks.py` and `coins.py` with `fit`, then always `after_checks.py`. All through `scripts/heavy.py`.
+5. Evidence: [[2026-12-24 Forecasts from a day to three years]]. The test years are spent for these questions.
+- **Waits for Rassam:** whether the older "Next week" and "Next day" panels should go, since the new one covers them with slightly different figures.
+- **Not done:** the forecasts are not logged and scored live yet; Windows and a screen reader were not tried.
 
 **Earlier handoffs, in `vault/00-System/Handoff.md`; read the one your task continues:**
-- 2026-12-24, 03:50 (tab "Round 20 handoff")
-- 2026-12-23, 22:30 (tab "Creating a public GitHub repo")
-- 2026-12-23, 22:30 (tab "Desktop waiting visualization animations")
-- 2026-12-23, 16:45 (tab "Round 20 scheduling and VS Code restart")
+- 2026-12-24, 06:15 (tab "To-do list recall")
+- 2026-12-24, 05:30 (tab "Quick UI changes")
+- 2026-12-24, 05:16 (tab "Plan tab coin editing")
+- 2026-12-24, 05:15 (tab "Desk history and prediction backlog")
 
 # Open work (Dev Board)
 
 **Doing** (2 open)
 - App downloads, Mac and Windows (asked 2026-12-16, D-203): built. The Mac arm64 zip was tested on this Mac.
 - Chart TradingView parity, asked 2026-11-28 (D-095), still open: the ALII long-position box cannot be selected,
-**Next** (36 open)
+**Next** (37 open)
+- Tomorrow, on Rassam's word: publish the downloads for `v2026.12.24` (only the Apple-chip Mac build was …
 - Rassam: run `scripts/rename_folder.sh` in Terminal with every Claude tab, VS Code and the desktop app closed …
 - Rassam's call: delete `~/edgewise-undo-2026-12-23` (81 MB, the only undo copy from before the code was …
 - After the release: check the walkthrough and the storage move (`desktop/home.js`) in an installed app on Mac …
@@ -46,8 +50,8 @@ the app with friends, and said yes to new Mac and Windows downloads (tag `v2026.
 - Watch B1, the early exit on crypto swing plans (D-182): it runs on paper with its gate not passed; read its …
 - API open files (D-185): the limit is 4096 now, but pipes and sockets grew all day before 2026-12-10; count …
 - Brief challengers in shadow (D-183): the 08:45 IHSG log needs the Mac awake from about 08:20 to 09:00; a …
-- IDX 2026 entries lose on all six IDX strategies (12-28% wins, −0.09R to −0.60R a trade, round 12, D-182): …
-**Inbox** (26 open)
+**Inbox** (27 open)
+- Round 21, the next batch of strategy tests (`/round`). Start on 2026-12-25 or when the Mac is free. Asked by …
 - Show the 25 round 19 accounts in the app: `books` in `GET /api/forward-bot` (D-220), WIN and MOONSHOT apart; …
 - 1 January 2027: confirm IDX's price limits in `config/markets.yaml`; redo the 2027 picks of Flow machine and …
 - 31 March 2027: refit the ML models (`wiring_ml/train.py 2027Q2`), or the ML book and Winner picker stop with …
@@ -55,7 +59,6 @@ the app with friends, and said yes to new Mac and Windows downloads (tag `v2026.
 - Rassam's call from the redesign (D-216): should the Research Analyst always run its full team? 8 of 12 saved …
 - Rassam's calls left open by round 18 (D-215; trend on paper and the 1R target were settled in D-217): the IDX …
 - Forecast log gaps (round 18): 146 of 507 hourly forecasts and 4 of 9 IHSG 08:45 calls were missed, so …
-- Rassam's calls left open by round 17 (D-214; the lid rule was settled in D-217): the IDX calm breakout (A) on …
 
 # Strategies by status
 
@@ -66,8 +69,12 @@ the app with friends, and said yes to new Mac and Windows downloads (tag `v2026.
 - **spec** (1)
 - **notes marked forward-testing or live** (3): Crypto Flow Book, Crypto Forced-Flow Book, Crypto Trend Majors
 
-# Every decision, newest first (235)
+# Every decision, newest first (239)
 
+- D-240 Price forecasts from a day to three years: ranges and base rates, no direction call
+- D-239 Every question to a bot is kept, and opens again on the Desk
+- D-238 The Brain Atlas redrawn: a glass brain on the graphics card
+- D-237 The Desk is a log cabin: low-polygon people who act out the work, a mic for Pip, pictures …
 - D-236 A walkthrough for new people, Pip knows where everything is, a spoken trade plan, and …
 - D-235 The Desk tab redrawn: the team stands in a row, one box under it, no empty halves
 - D-234 Round 20 finished: eighteen strategies on paper, Taiwan as a new market
@@ -125,9 +132,9 @@ the app with friends, and said yes to new Mac and Windows downloads (tag `v2026.
 - D-182 Round 12 overnight: forward-bot early exits (one rule on paper, unpassed), IDX strategies …
 - D-181 One double-click starts Lemma; the Mac app runs `make api` and checks the Claude login
 - D-180 Brief → World week: "This week so far"
-- D-179 IDX and crypto brief backtest: the 08:45 IHSG call reads Asia's opening gaps; a next-day …
+- D-179 IDX and crypto brief backtest: the 08:45 IHSG call reads …
 - D-178 The IDX brief catches up a session the Mac slept through
-- D-177 Crypto round 11: 43 versions in five families, none passes; size measured at 1%; four …
+- D-177 Crypto round 11: 43 versions in five families, none passes; …
 - D-176 Brief → World week: a weekly cross-market report, a …
 - D-175 The forward bot stops taking intraday limit plans; swing …
 - D-174 Crypto round 10: 164 versions in four families, none …

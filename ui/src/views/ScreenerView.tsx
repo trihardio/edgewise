@@ -8,7 +8,8 @@ import { api, useQuery, type Meta, type QuickFilter, type ScreenerGroup, type Sc
 import { Dialog } from '../chart/Dialog'
 import { openSetup } from '../chart/openSetup'
 import { addSymbol, inWatchlist, removeSymbol } from '../chart/state'
-import { Info, Notice, PageBar, Skeleton, Stat, Term } from '../components/ui'
+import { BotWait } from '../components/BotWait'
+import { Info, Notice, PageBar, Stat, Term } from '../components/ui'
 import { Report } from '../desk/Report'
 import { ForwardBot } from '../screener/ForwardBot'
 import { VenueLogos } from '../screener/VenueLogos'
@@ -250,7 +251,7 @@ export default function ScreenerView({ meta }: { meta: Meta }) {
       <p className="mute scr-loading">Loading {where}.
         <Info label="Why the first load is slow">The first load reads every symbol{group === 'crypto' ? ' (up to a minute)' : ' from Yahoo (up to a minute for the S&P 500)'}; after that it opens at once.</Info>
       </p>
-      {[0, 1, 2, 3, 4, 5].map((i) => <Skeleton key={i} h={30} />)}
+      <BotWait bot="screener" move="search" title="Going through every chart" />
     </div>
   )
   else if (!data) body = <Notice title="The screener did not load" action={<button type="button" className="btn btn-quiet btn-sm" onClick={q.refresh}>Try again</button>}>{q.error?.message}</Notice>

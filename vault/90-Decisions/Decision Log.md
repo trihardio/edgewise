@@ -6196,8 +6196,74 @@ improve on those visualizations because right now they look like terrible".
   call, about 15 seconds). Numbers are his words, the last price, or arithmetic in code; far-off prices are flagged.
 - **Brief tabs:** Markets (IDX, Crypto, World) and Analysis (Stock, Coin). **Tester:** a run's facts are labelled.
 - **Page crawler** (`desk/pageScene.ts`): when a bot opens a page, the web's spider walks the page's real text. Searches keep the web.
+  Same day, after the release: Rassam found it "like a stale page", so it now races top to bottom, brakes and zooms in on each word it catches. A short page repeats, so there is always something to race down.
+  It goes for the coin or stock of the question first (`askedFor` in `desk/live.ts`: tickers, plain names and a short list of other names), then figures and names.
 - **Rename:** GitHub is `trihardio/lemma`; old links and the old updater feed redirect. Browser keys and the desktop storage folder move over once, the answer block is
   `lemma` and old ones still open. Kept: `src/edgewise` (two released versions start through it, and past research imports it) and old records.
 - **Open:** the project folder still says Edgewise. `scripts/rename_folder.sh` moves it, with every tab and VS Code closed. Tested on copies only.
 - **Checked** in a browser with a recorded voice, a full walk of the tour at 1440x900 and 1200x800, and Pip's directions. **Not checked:** Windows, the installed desktop
   app, and the crawler in a live paid run.
+
+## D-237 · The Desk is a log cabin: low-polygon people who act out the work, a mic for Pip, pictures for long waits (2026-12-24)
+- **Asked (Rassam):** he does not like the pixel-art bots; after a clay version ("that's not it, bro") he named the game Megabonk: "kind of like 3D, but
+  it's also like pixelated". Then "a book animation" for reading, "just according to what they are doing", and "like a log cabin, where everyone is just
+  chilling. Some are standing, some are sitting", because the Desk "looks like a clutter of mess".
+- **Turned down on the way:** vector robots (rejected once before, `ui/references/avoid/04`), and smooth clay busts.
+- **Built:** `ui/src/cabin/`: `mesh.ts` (the kit), `cast.ts` (12 people), `moves.ts` (11 kinds of work with a tool each, resting poses), `cabin.ts` (the
+  room and who sits where), `studio.ts` (one shared WebGL canvas, drawn small, no smoothing). `desk/Room.tsx` replaces the row of sprites: a name under
+  each person, a bubble with what the working bot does, the wall screen shows the real bars of the symbol the questions are about. A question under the
+  pointer outlines whoever answers it. Measured at 2.9 ms a drawing, eight a second, 60 frames a second on the page.
+- **Long waits** show a bot at work and the seconds (`components/BotWait.tsx`): the stock's research file (pages landing on a stack), World week, both
+  briefs, the news, the Screener, the heatmap, a test, top traders, the workflow map. Short ones keep the grey bars.
+- **Ask Pip has a microphone**, with the same on-device speech to text as the Desk. Closing the panel turns it off.
+- **Fixed:** the live picture went blank when a bot opened a shorter page after a longer one (22 of 60 tries; `pageScene.ts`, test `pagescene.test.ts`).
+  Pressing a number in World week scrolled the frame behind the page and left it black (`.view` is now `overflow: clip`). The headline block of the
+  Brief tabs used half the width. The pick groups in the IDX brief shared a style name with the tabs, so "Intraday" slid beside its list when a row
+  opened.
+- **Removed:** `desk/sprites.ts`, `props.ts`, `Prop.tsx` and `gen_sprites.py`.
+- **Same morning, after Rassam looked:** the speech bubbles were cut off at the top of the room. They now stand beside the head and always fit (`cabin/signs.ts`, tested for five
+  widths and five heights), and "the design should align with the person": each has its owner's colour, outline, emblem and trim. The "Ask Pip anything" box on Today got the
+  microphone too. "Make sure small mistakes like this doesn't happen again": `ui/tests/look/cut-off.js` opens every bubble and up to six help tips a screen and reports any that are cut off.
+
+## D-238 · The Brain Atlas redrawn: a glass brain on the graphics card (2026-12-24)
+- **Asked (Rassam):** improve the Atlas picture, "you can do a lot better than that", but "keep the same style", with the same meaning.
+- **Weak before:** the map was cut off at the top and bottom, did not look like a brain, its 5,500 links were one grey smear, and names lay on top of dots.
+- **Built:** `ui/src/atlas/gl.ts` (WebGL 2, no new package), `layout.ts`, `views/AtlasView.tsx`, `atlas.css`. Each group has its own lobe with a fixed shape, so new notes
+  make a lobe denser and never push it off the screen. Links are curved and run in bundles. Pointing at a dot grows its links outward and dims the rest. Same data, groups, controls
+  and shortcuts. Without WebGL 2 it draws a plainer map.
+- **Measured** (the helper's figures, dev server): 2.6 ms of work a frame while turning, 7.9 to 10.0 ms before. Memory for the page's code went up, from about 24 MB to about 60 MB.
+  Two earlier runs had one slow frame of 130 to 150 ms while zooming; the cause is not known.
+- **Not checked:** Safari, the packaged Mac app, Windows, phone widths.
+
+## D-239 · Every question to a bot is kept, and opens again on the Desk (2026-12-24)
+- **Asked (Rassam):** a history of the questions to the Desk bots. He sent something in the News Desk and minutes later could not see what he had said.
+- **Why it was lost:** the app kept the last six runs in the window's memory, so a reload emptied the list. The answers were on disk all along, in `logs/runs/`, and no screen read them.
+  His question of 04:04 ("What in today's IDX news moves prices, and which stocks?") is back, with its answer.
+- **Built:** "Your questions" in the Desk's right column (`ui/src/desk/History.tsx`, `asked.ts`): by day, with a search box, and each one opens with its full answer, a follow-up and "Ask it again".
+  Backend: `src/lemma/core/run_log.py`, `GET /api/bots/runs` and `/api/bots/runs/{id}`.
+- **Saved at the start, not at the end:** a run that was stopped, failed or cut off by a reload now keeps its question and says what happened. Before, only answered ones were written.
+- **Pip (Claude's choice, Rassam was asleep):** what he asks Pip is in the same list, since Pip is one of the Desk's bots. Pip's own panel has no list and still starts empty after a reload.
+- **The chart gives way:** when the window is too low for the symbol's chart and the list, the first page of the Desk shows the list. At 1440×900 the chart is hidden, at 1920×1200 both show.
+- **Test junk:** one stream test had written 275 made-up runs into `logs/runs/`. They are moved to `logs/test-runs/`, not deleted, and tests now write to their own folder (`tests/conftest.py`).
+- **Left as it was:** a reload still stops a bot that is working. Its question stays, marked "Cut off", but its answer is lost.
+- **Checked:** 2,534 backend and 305 UI tests, `make check`, lint, `cut-off.js`, and ask, reload, reopen, ask again and stop with a pretend bot. **Not checked:** a live paid run, the packaged Mac app, Windows.
+
+## D-240 · Price forecasts from a day to three years: ranges and base rates, no direction call (2026-12-24)
+- **Asked (Rassam, to-do items 1 and 2):** better predictions for IDX, crypto and world over the next days, weeks, months and years, and the same for stock and coin analysis: "100 times better, 100
+  times faster, 100 times more accurate". He slept through the build; Claude chose.
+- **Answer to "100 times more accurate":** not reachable, and nothing claims it. What was missing was any forecast past a week. Now every market, stock and coin has one for 1 day, 1 week, 1 month, 3
+  months, 1 year and 3 years (coins: up to 1 year).
+- **Built:** a "Price forecast" panel on five Brief pages (`ui/src/brief/Horizons.tsx`), `src/lemma/brief/horizons.py`, `research/stock_horizons.py`, `research/coin_horizons.py`, `GET /api/horizons`, `python -m
+  lemma horizons`, tool `brief.horizons` for Pip and the World Desk. Fitted numbers in `config/horizons/`. No AI at runtime.
+- **Measured** ([[2026-12-24 Forecasts from a day to three years]]), rules written first, three studies each rebuilt by someone else, no look-ahead found: the 80% ranges held 75% to 88% up to 3 months. **No direction signal
+  showed an edge** on any span, so no row makes a call. Only for stock indexes was the past share of rises better than a coin flip.
+- **Choices made alone, all reversible:**
+  1. A row without an edge says "No direction edge" and gives the past share of rises as history.
+  2. Bitcoin, Ethereum and Solana at 1 and 3 years use volatility alone. The fitted range put Bitcoin's 3-year low above today's price. Changed after the test, so unproven.
+  3. Other coins have no 3-year row: its top was over 10 times today's price for most of them.
+  4. A stock gets no forecast unless it traded in the newest session, on 5 of the last 20, and has 120 sessions.
+  5. Too-wide index ranges (held 88% to 98%) were left as they are: before 2013 the same method was too narrow.
+  6. The older "Next week", "Next day" and "Next 4 hours" panels stay beside the new one; their figures differ slightly.
+- **Faster:** a forecast answers in about 0.1 seconds. Coin analysis reads 400 days of funding instead of 3 years and downloads side by side: 5 to 8 seconds for a new coin, from about 13.
+- **For strategies:** calm coins beat wild ones by about 3% a month in the test years, but not in 2019 to 2022, and with a -19% month. A lead, seen after the test.
+- **Checked:** 2,557 backend and 312 UI tests, `make check`, all five pages in the running app. **Not checked:** a live record (the forecasts are not logged and scored yet), Windows, a screen reader.

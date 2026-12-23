@@ -44,3 +44,6 @@ longer Bybit history.
 US-close GEX snapshot (SPX, NDX, QQQ) to a file instead of keeping only the newest.
 → next step: test after ~6 months whether negative GEX days had wider SPX/NDX ranges and later-day momentum.
 
+### 2026-12-24 · Better predictions, question history, round 21 #feature #research #strategy
+A to-do list, not to be started yet. Improve the market predictions for IDX, crypto and world: where it's going to go in the next couple of days, weeks, months and years. Same thing for the stock and coin analysis. Create a history for the questions to the Desk bots: he sent something in the News Desk a couple of minutes ago and can't see what he said before. Same for Pip maybe ("not really, I don't know, I guess that could be one"). Then round 21, another batch of testing, tomorrow or when the Mac is free.
+→ next step: three cards in the Inbox of [[Dev Board]]; the question history is built (D-239)

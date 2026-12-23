@@ -148,3 +148,5 @@ the same size; a replay of round 19 with a strict queue gave 10.5 as the worst c
   from the new guard on short price lists (tests use made-up exchanges of a few coins; `tests/conftest.py` says so now), the rest from Watched Winners while it was being written. Full tests run again.
 - **Round 20 is finished.** Next: saveall, release, handover message.
 - 2026-12-24 02:41: final full tests: 2,521 passed, none failed; `make check` passed; 282 UI tests passed. Saveall done; release follows.
+- 2026-12-24 02:36: released as `3274ea8`. Rassam skipped the api.data.gov key, so the Physical book stays off.
+- 2026-12-24 03:50: **the round is closed.** Only one look is left: the four US books that waited for data of 22 December, from about 10:00 WIB. What to check and where: top entry of `vault/00-System/Handoff.md`.

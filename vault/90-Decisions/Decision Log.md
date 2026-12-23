@@ -6152,7 +6152,7 @@ improve on those visualizations because right now they look like terrible".
 **accepted** · Rassam: "do everything yourself, plan everything yourself", then "save all and release when done". The choices are Claude's. Numbers: [[2026-12-23 Strategies round 20]].
 - **Added to the seven of D-233:** Winter Shield, Snapback Shield, Big Money Lean, Team & Fund Exit, Kick-off Short, Upgrade Fade, Prize Fade, Filing Drift, Taiwan Sales (two accounts) and
   Watched Winners. Same bar: HOLDS, or WEAKER and still worth more than Treasury bills.
-- **Off paper:** Paper Sellers short (1.9% a year, below bills) and the Physical book (nothing earned since 2023; half its crop data needs a free api.data.gov key that only Rassam can sign up for).
+- **Off paper:** Paper Sellers short (1.9% a year, below bills) and the Physical book (nothing earned since 2023; half its crop data needs a free api.data.gov key, which Rassam decided to skip on 2026-12-24).
 - **The calmer form where the reviewer offered one:** Filing Drift in its simple form (19.2% a year, worst fall 21%, instead of 21.4% and 40%); Team & Fund Exit in its simple form, always with the
   50% stop, because without it one coin empties the account.
 - **Kick-off Short has 5,000 dollars**, not 100,000: so few of these coins can be borrowed that it earns about $1,000 a year however large the account is.

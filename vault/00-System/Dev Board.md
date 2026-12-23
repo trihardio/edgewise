@@ -139,7 +139,7 @@ tags: [system, dev]
 
 
 ## Done
-- [x] Round 20 finished (D-234), 2026-12-24: eighteen strategies on paper and in the Strategy Tester, two of them from the insider data (Big Money Lean, Team & Fund Exit). Three weak spots in shared paper code fixed. Waits for Rassam: a free api.data.gov key for the Physical book, if they want it.
+- [x] Round 20 finished (D-234), 2026-12-24: eighteen strategies on paper and in the Strategy Tester, two of them from the insider data (Big Money Lean, Team & Fund Exit). Three weak spots in shared paper code fixed. The Physical book stays off: Rassam skipped its api.data.gov key.
 - [x] Seven round 20 strategies on paper and in the Strategy Tester (D-233), 2026-12-23. Two old faults that could have moved paper accounts are fixed. Open: the round itself is still running
 - [x] A moving stage while a Desk bot works: spider web, book, brain, columns, quill, helpers (D-231), 2026-12-23. One real News Desk run watched on it; it also drew the answer's chart
 - [x] Dictated prompts and skills (D-225), 2026-12-23: a short read-back of long prompts, Claude picks skills by itself, new `/round` and `/progress`. Neither skill has run yet

@@ -15,17 +15,36 @@ look a thing up before relying on it or repeating it. When two entries disagree,
 
 # Last handoff
 
-## 2026-12-24, 02:35 (tab "Round 20 handoff")
-**Done: round 20 is finished (D-233, D-234).** 17 labs, 25 claims, all rebuilt by a reviewer; eighteen strategies on paper and in the Strategy Tester. Results:
-[[2026-12-23 Strategies round 20]]; 216 dropped ideas: [[2026-12-24 Round 20 dropped ideas]]; log: `scripts/research/round20/STATE.md`; how each module was built: `WIRING_NOTES.md` beside it.
-Also a pop-up with a ding for the few top events (D-229) and three repairs in shared paper code (D-234).
-**Look at these first:**
-- **Discount Snapback, Winter Shield, Snapback Shield** wait for fund values of 22 December that never came. They should decide after the US close of 23 December (from about 10:00 WIB on the 24th).
-- **Upgrade Fade and Prize Fade** lost the connection to Binance's notices once on their first evening and retry every 10 minutes. See that `error` is empty in `GET /api/paper-books`.
-**Dated:** Quarter Opener decides between 30 December 17:45 WIB and 31 December 09:00 (IDX bot on Play, Mac awake). Taiwan Sales decides on 11 January from 16:00 WIB, before 08:00 the next day.
-**Waits for Rassam:** a free api.data.gov key, if they want the Physical book (it earned about nothing since 2023, so there is no hurry). A contact address for Wikimedia would make Watched Winners
-read twenty times faster; without one it works too.
+## 2026-12-24, 03:50 (tab "Round 20 handoff")
+**Nothing is half done. Round 20 is finished and released** (D-233, D-234, commit `3274ea8`; this note in the commit after it). 17 labs, 25 claims, each rebuilt by a reviewer; eighteen
+strategies on paper and in the Strategy Tester. Final tests: 2,521 passed, `make check` passed, 282 UI tests passed.
+
+**If you continue from here, do this first:** look at the four US strategies that waited for data of 22 December.
+1. When: after the evening data of the US session of 23 December, from about 10:00 WIB on the 24th. The Mac must have been awake.
+2. How: `GET http://localhost:8000/api/paper-books`, field `error`. At 03:45 it said "only 0 of 21 funds have their 2026-12-22 NAV" for **Winter Shield, Snapback Shield and Discount Snapback**, and
+   "Yahoo does not have the 2026-12-22 bars yet" for **Insider Scorecard**. All other 39 had none.
+3. Good: `error` is empty, or names the evening of 23 December and clears later. The Shields then have orders, and Discount Snapback fills its 10 old ones.
+4. Not good: the errors still name 22 December, or 0 funds have a NAV on the 23rd too. Then the source has changed, not only one day lost. Start at `us_discount.py` line 149 (reads prices and fund values;
+   the Shields use it too) and `insider_score.py` line 233. Never guess a missing fund value.
+
+**Dated work:**
+| When | What |
+|---|---|
+| 30 December 17:45 WIB to 31 December 09:00 | Quarter Opener decides; IDX bot on Play, Mac awake. It buys on 4 January |
+| 1 January 2027 | IDX price limits and the two yearly picks of round 19 (`scripts/research/round19/STATE.md`) |
+| 11 January 16:00 WIB to 12 January 08:00 | Taiwan Sales decides, about two minutes with the Mac awake |
+| February | first real trades of Kick-off Short are likely (Champions League knock-outs) |
+| March | read the real trading costs of Filing Drift after the busy filing weeks: they decide whether it is any good |
+| 31 March | refit the ML models |
+| July 2027, January 2028 | Big Money Lean picks again; new yearly picks for most round 20 books |
+
+**Where things are:** results [[2026-12-23 Strategies round 20]]; 216 dropped ideas [[2026-12-24 Round 20 dropped ideas]]; ideas for a next round at the end of the first note; log
+`scripts/research/round20/STATE.md`; how each module was built and what it does differently from the test `scripts/research/round20/WIRING_NOTES.md`. A new book needs its module, a line in
+`src/lemma/forwardtest/round20.py` and an entry in `config/paper_books.yaml`.
+**Decided by Rassam:** no api.data.gov key ("ok skip it"), so the Physical book stays off. Do not ask again.
+**Optional:** a contact address for Wikimedia would make Watched Winners read twenty times faster. It works without one.
 **Not checked:** real fills in the new books; a match night of Kick-off Short; a month turn of Big Money Lean; Windows.
+**Running outside this tab:** one `caffeinate` that keeps the Mac awake until 11:00 local time on the 24th and then ends by itself. A battery watcher and a timed look at 10:20 end with the tab.
 
 **Earlier handoffs, in `vault/00-System/Handoff.md`; read the one your task continues:**
 - 2026-12-23, 22:30 (tab "Creating a public GitHub repo")

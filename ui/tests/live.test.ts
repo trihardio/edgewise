@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { applyEvent, catches, current, finishAll, focusOf, inWords, lanes, lately, notesTouched, phases, plainHead, plainRows, plainText, tally, type LiveEvent, type Step } from '../src/desk/live.ts'
+import { applyEvent, catches, current, finishAll, focusOf, inWords, lanes, lately, notesTouched, pageText, phases, plainHead, plainRows, plainText, tally, type LiveEvent, type Step } from '../src/desk/live.ts'
 
 const run = (events: LiveEvent[]) => events.reduce<Step[]>((steps, ev, i) => applyEvent(steps, ev, 1000 + i), [])
 const step = (id: string, kind: 'read' | 'crawl' = 'read', sub: string | null = null): LiveEvent =>
@@ -209,4 +209,15 @@ test('data and code files give sentences, not keys and brackets', () => {
 test('ordinary prose is left as it was written', () => {
   for (const t of ['Buy/sell pressure rose at 10:30 (up 3%).', 'Verdict: hold, because price is below the 200-day average.', '5 of 7 banks beat the index', "It's a \"wait\" for now"]) assert.equal(plainText(t), t)
   assert.deepEqual(texts('crawl', ['Verdict: hold, for now.', '2026-12-23 was quiet.']), ['Verdict: hold, for now.', '2026-12-23 was quiet.'])
+})
+
+test('the crawler walks real text only: the newest page, else search results, else nothing', () => {
+  const step = (over: Partial<Step>): Step => ({ id: 'x', kind: 'crawl', label: '', detail: '', sub: null, status: 'done', at: 0, ...over })
+  const long = 'Net debt stood at US$ 112 million at the end of September, the lowest since 2010, and the board proposes no dividend for this year or the next one, it said in Jakarta on Monday.'
+  assert.equal(pageText([step({ target: 'https://www.kontan.co.id/a', out: { lines: ['Not found'] } })]), null)
+  const found = step({ kind: 'search', out: { links: [{ title: long, url: 'https://idx.co.id/x' }] } })
+  assert.deepEqual(pageText([found]), { site: 'Search results', lines: [`${long} (idx.co.id)`], marks: [] })
+  assert.equal(pageText([found, step({ target: 'https://www.kontan.co.id/a', out: { lines: [long] } }), step({ status: 'running' })])!.site, 'kontan.co.id')
+  const doc = step({ docs: [{ url: 'https://bumi.com/ir', source: 'Site', lines: [null, long], hits: [{ line: 1, start: 0, end: 8, cat: 'Debt', tone: '' }] }] })
+  assert.deepEqual(pageText([doc])!.marks, ['Net debt'])
 })

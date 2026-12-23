@@ -5,11 +5,11 @@ import { parseBlocks } from '../src/lib/markdown.ts'
 import { followUp, onlyWhen } from '../src/desk/asks.ts'
 import { hasVisuals, parseAnswer, rMultiples, sections, toReport } from '../src/desk/answer.ts'
 
-test('splits the edgewise block from the text and keeps valid fields only', () => {
+test('splits the lemma block from the text and keeps valid fields only', () => {
   const src = [
     'BTC looks extended.',
     '',
-    '```edgewise',
+    '```lemma',
     JSON.stringify({
       headline: 'Wait for a pullback.', verdict: 'wait', tone: 'warn',
       metrics: [{ label: 'Score', value: 6, unit: '/10' }, { label: 'Bad', value: null }, { value: 3 }],
@@ -38,8 +38,14 @@ test('splits the edgewise block from the text and keeps valid fields only', () =
   assert.equal(r.get(report.chart!.levels[2]), 2) // (110 - 100) / (100 - 95)
 })
 
+test('an answer saved under the old name still draws', () => {
+  const old = parseAnswer('Text\n```edgewise\n{"headline": "Kept."}\n```')
+  assert.equal(old.report?.headline, 'Kept.')
+  assert.equal(old.body, 'Text')
+})
+
 test('bad JSON, a bad symbol or no block never throws', () => {
-  const bad = parseAnswer('Text\n```edgewise\n{"headline": "x",}\n```')
+  const bad = parseAnswer('Text\n```lemma\n{"headline": "x",}\n```')
   assert.equal(bad.report, null)
   assert.match(bad.problem ?? '', /not valid JSON/)
   assert.equal(bad.body, 'Text')

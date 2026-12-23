@@ -15,66 +15,47 @@ look a thing up before relying on it or repeating it. When two entries disagree,
 
 # Last handoff
 
-## 2026-12-24, 03:50 (tab "Round 20 handoff")
-**Nothing is half done. Round 20 is finished and released** (D-233, D-234, commit `3274ea8`; this note in the commit after it). 17 labs, 25 claims, each rebuilt by a reviewer; eighteen
-strategies on paper and in the Strategy Tester. Final tests: 2,521 passed, `make check` passed, 282 UI tests passed.
-
-**If you continue from here, do this first:** look at the four US strategies that waited for data of 22 December.
-1. When: after the evening data of the US session of 23 December, from about 10:00 WIB on the 24th. The Mac must have been awake.
-2. How: `GET http://localhost:8000/api/paper-books`, field `error`. At 03:45 it said "only 0 of 21 funds have their 2026-12-22 NAV" for **Winter Shield, Snapback Shield and Discount Snapback**, and
-   "Yahoo does not have the 2026-12-22 bars yet" for **Insider Scorecard**. All other 39 had none.
-3. Good: `error` is empty, or names the evening of 23 December and clears later. The Shields then have orders, and Discount Snapback fills its 10 old ones.
-4. Not good: the errors still name 22 December, or 0 funds have a NAV on the 23rd too. Then the source has changed, not only one day lost. Start at `us_discount.py` line 149 (reads prices and fund values;
-   the Shields use it too) and `insider_score.py` line 233. Never guess a missing fund value.
-
-**Dated work:**
-| When | What |
-|---|---|
-| 30 December 17:45 WIB to 31 December 09:00 | Quarter Opener decides; IDX bot on Play, Mac awake. It buys on 4 January |
-| 1 January 2027 | IDX price limits and the two yearly picks of round 19 (`scripts/research/round19/STATE.md`) |
-| 11 January 16:00 WIB to 12 January 08:00 | Taiwan Sales decides, about two minutes with the Mac awake |
-| February | first real trades of Kick-off Short are likely (Champions League knock-outs) |
-| March | read the real trading costs of Filing Drift after the busy filing weeks: they decide whether it is any good |
-| 31 March | refit the ML models |
-| July 2027, January 2028 | Big Money Lean picks again; new yearly picks for most round 20 books |
-
-**Where things are:** results [[2026-12-23 Strategies round 20]]; 216 dropped ideas [[2026-12-24 Round 20 dropped ideas]]; ideas for a next round at the end of the first note; log
-`scripts/research/round20/STATE.md`; how each module was built and what it does differently from the test `scripts/research/round20/WIRING_NOTES.md`. A new book needs its module, a line in
-`src/lemma/forwardtest/round20.py` and an entry in `config/paper_books.yaml`.
-**Decided by Rassam:** no api.data.gov key ("ok skip it"), so the Physical book stays off. Do not ask again.
-**Optional:** a contact address for Wikimedia would make Watched Winners read twenty times faster. It works without one.
-**Not checked:** real fills in the new books; a match night of Kick-off Short; a month turn of Big Money Lean; Windows.
-**Running outside this tab:** one `caffeinate` that keeps the Mac awake until 11:00 local time on the 24th and then ends by itself. A battery watcher and a timed look at 10:20 end with the tab.
+## 2026-12-24, 04:45 (tab "App status question")
+**The Desk tab is redrawn, three small fixes are in, and the whole tree goes out with "release"** (D-235, with the Plan tab's D-236). Rassam is sharing
+the app with friends, and said yes to new Mac and Windows downloads (tag `v2026.12.24`).
+- **Desk:** `ui/src/views/DeskView.tsx`, `views/desk.css`, `ui/src/desk/{Ask,Team,Flows,MapView,MapNode}.tsx`, `flows.css`, `mapGeometry.ts`. Checked in
+  the running app at three widths with sending blocked. **Not checked:** a live bot run in the new layout (the working and finished screens were seen
+  with a saved answer).
+- **Quant prices:** `quant/data.py` asks Yahoo twice; a row that stays empty leaves "No prices for ..." in `~/Library/Logs/edgewise-api.log`.
+- **Settled by Rassam:** the 5% open-risk cap stays off on paper. The three finance plugins are off in this project.
+- **Desktop storage move** (Edgewise to Lemma folder): tried on a Mac with a real Python environment, saved data and a later update included. Not on Windows.
+- **Do first in the next chat:** the four US strategies that waited for data of 22 December, exactly as the entry below says. At 03:50 they still waited.
+- **If a friend reports a problem:** the downloads are built by the workflow "Desktop downloads"; `scripts/release_check.py --after` says if the page and the update agree.
 
 **Earlier handoffs, in `vault/00-System/Handoff.md`; read the one your task continues:**
+- 2026-12-24, 03:50 (tab "Round 20 handoff")
 - 2026-12-23, 22:30 (tab "Creating a public GitHub repo")
 - 2026-12-23, 22:30 (tab "Desktop waiting visualization animations")
 - 2026-12-23, 16:45 (tab "Round 20 scheduling and VS Code restart")
-- 2026-12-23, morning (tab "Repo public visibility change")
 
 # Open work (Dev Board)
 
 **Doing** (2 open)
 - App downloads, Mac and Windows (asked 2026-12-16, D-203): built. The Mac arm64 zip was tested on this Mac.
 - Chart TradingView parity, asked 2026-11-28 (D-095), still open: the ALII long-position box cannot be selected,
-**Next** (33 open)
+**Next** (36 open)
+- Rassam: run `scripts/rename_folder.sh` in Terminal with every Claude tab, VS Code and the desktop app closed …
+- Rassam's call: delete `~/edgewise-undo-2026-12-23` (81 MB, the only undo copy from before the code was …
+- After the release: check the walkthrough and the storage move (`desktop/home.js`) in an installed app on Mac …
 - Rerun the saved IDX batch jobs that grade the live scan's strategies (v10, Alt v4, Calm v5 and the rest) with …
 - Watch B1, the early exit on crypto swing plans (D-182): it runs on paper with its gate not passed; read its …
 - API open files (D-185): the limit is 4096 now, but pipes and sockets grew all day before 2026-12-10; count …
 - Brief challengers in shadow (D-183): the 08:45 IHSG log needs the Mac awake from about 08:20 to 09:00; a …
 - IDX 2026 entries lose on all six IDX strategies (12-28% wins, −0.09R to −0.60R a trade, round 12, D-182): …
-- Breadth table: no `above50` reading on up to 30% of a year's sessions in 2009-2018, which blocks Squeeze and …
-- `risk.yaml` keys read nowhere (`correlation.cluster_threshold`, `position.require_stop`) and `risk._config()` …
-- Buy stops, left after D-171: check 1-minute and 5-minute bars on the next IDX holiday (2026-12-25; NASDAQ's
-**Inbox** (29 open)
+**Inbox** (26 open)
 - Show the 25 round 19 accounts in the app: `books` in `GET /api/forward-bot` (D-220), WIN and MOONSHOT apart; …
 - 1 January 2027: confirm IDX's price limits in `config/markets.yaml`; redo the 2027 picks of Flow machine and …
 - 31 March 2027: refit the ML models (`wiring_ml/train.py 2027Q2`), or the ML book and Winner picker stop with …
 - Round 19 faults still open: the 5% open-risk cap and the margin check are not enforced on the old paper …
-- Rassam's call: turn off the finance plugins `equity-research`, `earnings-reviewer`, `market-researcher` in …
 - Rassam's call from the redesign (D-216): should the Research Analyst always run its full team? 8 of 12 saved …
-- Forward bot screen: the overdue message still says checks wait while the lid is shut …
-- Quant: the S&P 500 row (ES) shows no prices on 2026-12-22 while Nasdaq and Russell do; find out why
+- Rassam's calls left open by round 18 (D-215; trend on paper and the 1R target were settled in D-217): the IDX …
+- Forecast log gaps (round 18): 146 of 507 hourly forecasts and 4 of 9 IHSG 08:45 calls were missed, so …
+- Rassam's calls left open by round 17 (D-214; the lid rule was settled in D-217): the IDX calm breakout (A) on …
 
 # Strategies by status
 
@@ -85,8 +66,10 @@ strategies on paper and in the Strategy Tester. Final tests: 2,521 passed, `make
 - **spec** (1)
 - **notes marked forward-testing or live** (3): Crypto Flow Book, Crypto Forced-Flow Book, Crypto Trend Majors
 
-# Every decision, newest first (233)
+# Every decision, newest first (235)
 
+- D-236 A walkthrough for new people, Pip knows where everything is, a spoken trade plan, and …
+- D-235 The Desk tab redrawn: the team stands in a row, one box under it, no empty halves
 - D-234 Round 20 finished: eighteen strategies on paper, Taiwan as a new market
 - D-233 Seven round 20 strategies on paper, and paper books that survive bad data
 - D-232 Plain words beside the Desk picture
@@ -145,8 +128,8 @@ strategies on paper and in the Strategy Tester. Final tests: 2,521 passed, `make
 - D-179 IDX and crypto brief backtest: the 08:45 IHSG call reads Asia's opening gaps; a next-day …
 - D-178 The IDX brief catches up a session the Mac slept through
 - D-177 Crypto round 11: 43 versions in five families, none passes; size measured at 1%; four …
-- D-176 Brief → World week: a weekly cross-market report, a measured next-week call, and the …
-- D-175 The forward bot stops taking intraday limit plans; swing ones stay
+- D-176 Brief → World week: a weekly cross-market report, a …
+- D-175 The forward bot stops taking intraday limit plans; swing …
 - D-174 Crypto round 10: 164 versions in four families, none …
 - D-173 Crypto Delisting Notice Short goes into the paper forward …
 - D-172 No forward-bot check while the lid is shut; scans timed on …

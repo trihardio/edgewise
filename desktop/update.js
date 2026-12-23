@@ -7,7 +7,7 @@ const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
 
-const FEED = 'https://api.github.com/repos/trihardio/edgewise/releases/tags/app-update';
+const FEED = 'https://api.github.com/repos/trihardio/lemma/releases/tags/app-update';
 const SAMPLE = 1024 * 1024; // the first MB is timed, to say how long the rest takes
 
 const sha256 = (buf) => crypto.createHash('sha256').update(buf).digest('hex');

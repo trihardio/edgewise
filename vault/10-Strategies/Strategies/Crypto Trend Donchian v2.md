@@ -28,7 +28,7 @@ BTC itself is in a bull market (above its 200-day average).
 - Exit: close below the prior 10-day low, or a 3 ATR(14) stop. No target. Long only.
 
 ## Result (pooled batch, the official grade)
-`edgewise batch --universe binance_top --mode swing --end 2026-11-27`, job `4a4fd1998e14`. 38 of 40 coins tested (HYPE and
+`lemma batch --universe binance_top --mode swing --end 2026-11-27`, job `4a4fd1998e14`. 38 of 40 coins tested (HYPE and
 GRAM have under 200 daily bars). Daily bars from 2018-01-01; out-of-sample is the last 30% of each coin's bars (for the
 old coins 2024-03-30 to 2026-11). Spot taker 0.1% a side, slippage 2 bps BTC/ETH and 10 bps others, funding 0.01% per 8h.
 

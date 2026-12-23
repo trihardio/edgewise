@@ -4,7 +4,7 @@ What's on **you** (Claude tracks build work on the [Dev Board](vault/00-System/D
 Tick items as you go; say `/next` in Claude Code to get the next build step.
 
 ## Today (~20 min)
-- [ ] Unzip, open `Edgewise.code-workspace` in VS Code, accept recommended extensions
+- [ ] Unzip, open `Lemma.code-workspace` in VS Code, accept recommended extensions
 - [ ] Say **run all** to Claude Code (or `make run-all`), then handle anything under "Needs you"
 - [ ] Open `vault/` in Obsidian, read `Home` → `Dev Mode`
 - [ ] `make canvas`: look at your bots; tweak a prompt or model in `agents/` and watch it update with `make dev`

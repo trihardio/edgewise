@@ -5,7 +5,7 @@ import type { Bot } from '../api'
 import { getDesk, startRun, subscribe } from '../desk/runs'
 
 export interface SavedAnswer { result: string; finished: number; duration?: number; as_of: string; task: string }
-const KEY = 'edgewise.stock-research'
+const KEY = 'lemma.stock-research'
 const MAX = 30
 const live = new Map<string, number>() // ticker -> run key, this session
 

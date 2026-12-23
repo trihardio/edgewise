@@ -93,7 +93,7 @@ function Sheet({ t, max = 8 }: { t: StockTable | null | undefined; max?: number 
       <thead><tr>{t.columns.map((c, i) => <th key={c} scope="col" className={figure(i) ? undefined : 'is-text'}>{c}</th>)}</tr></thead>
       <tbody>{t.rows.slice(0, max).map((r, n) => <tr key={n}>{r.map((v, i) => (
         <td key={i} className={figure(i) ? undefined : 'is-text'}>{v == null || v === '' ? '—' : typeof v === 'number' ? fmtNum(v, Number.isInteger(v) ? 0 : 2) : v}</td>))}</tr>)}</tbody>
-      {t.rows.length > max ? <tfoot><tr><td colSpan={t.columns.length} className="is-text">and {t.rows.length - max} more, on the Stock analysis tab</td></tr></tfoot> : null}
+      {t.rows.length > max ? <tfoot><tr><td colSpan={t.columns.length} className="is-text">and {t.rows.length - max} more, on the Brief's Stock tab</td></tr></tfoot> : null}
     </table>
   )
 }

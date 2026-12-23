@@ -95,7 +95,7 @@ Fetch numbers yourself rather than trusting a report you cannot check:
 ## Rules
 - Every number carries its source and period. Estimates are labelled as estimates.
 - Show every calculation in `methods` and `scenarios` so it can be checked by hand.
-- Before you give a number, work the calculation out step by step, in your thinking or with an `edgewise` command.
+- Before you give a number, work the calculation out step by step, in your thinking or with a `lemma` command.
 - Do not set yourself a word or item target. Keep each point tight, but never shorten the work by leaving points out: the
   lead writes your conclusion up from this JSON, so anything omitted is lost.
 - Never invent a number. If a required input is missing, say so in `data_gaps` and lower the conviction.

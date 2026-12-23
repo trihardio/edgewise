@@ -1,7 +1,8 @@
 // Section switching shared by every screen: the function strip under the command line, and the ☰ menu the chart toolbar uses
 // (TradingView's chart page has no site navigation, only its top-left menu).
-import { Activity, Brain, BriefcaseBusiness, ChartCandlestick, ClipboardList, FlaskConical, Globe, Keyboard, ListFilter, Menu, Newspaper, Orbit, Radar, Sigma, Target, type LucideIcon } from 'lucide-react'
+import { Activity, Brain, BriefcaseBusiness, ChartCandlestick, ClipboardList, Compass, FlaskConical, Globe, Keyboard, ListFilter, Menu, Newspaper, Orbit, Radar, Sigma, Target, type LucideIcon } from 'lucide-react'
 import { CODES } from '../lib/command'
+import { startTour } from '../tour/go'
 import { setState, useStore, type View } from '../lib/store'
 
 /** `hint` is what the screen is for, in the words of someone who has never seen it. */
@@ -98,6 +99,10 @@ export function AppMenu() {
           </div>
         ))}
         <hr />
+        <button type="button" role="menuitem" className="nav-item" onClick={() => { document.getElementById('app-menu')?.hidePopover(); startTour() }}>
+          <Compass size={18} strokeWidth={1.6} aria-hidden="true" />
+          <span><b>Show me around</b></span>
+        </button>
         <button type="button" role="menuitem" className="nav-item" onClick={() => { document.getElementById('app-menu')?.hidePopover(); setState({ shortcutsOpen: true }) }}>
           <Keyboard size={18} strokeWidth={1.6} aria-hidden="true" />
           <span><b>Keyboard shortcuts</b></span> <kbd>⌘/</kbd>

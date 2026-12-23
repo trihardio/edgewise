@@ -13,9 +13,9 @@ You do not need a GitHub account. Click the line that matches your computer, and
 
 | Your computer | Click to download | Size |
 |---|---|---|
-| **Newer Mac** (Apple chip: M1, M2, M3 and later) | **[Download for Mac (Apple chip)](https://github.com/trihardio/edgewise/releases/latest/download/Lemma-mac-arm64.dmg)** | about 150 MB |
-| **Older Mac** (Intel chip) | **[Download for Mac (Intel)](https://github.com/trihardio/edgewise/releases/latest/download/Lemma-mac-x64.dmg)** | about 150 MB |
-| **Windows 10 or 11** | **[Download for Windows](https://github.com/trihardio/edgewise/releases/latest/download/Lemma-windows-x64.zip)** | about 180 MB |
+| **Newer Mac** (Apple chip: M1, M2, M3 and later) | **[Download for Mac (Apple chip)](https://github.com/trihardio/lemma/releases/latest/download/Lemma-mac-arm64.dmg)** | about 150 MB |
+| **Older Mac** (Intel chip) | **[Download for Mac (Intel)](https://github.com/trihardio/lemma/releases/latest/download/Lemma-mac-x64.dmg)** | about 150 MB |
+| **Windows 10 or 11** | **[Download for Windows](https://github.com/trihardio/lemma/releases/latest/download/Lemma-windows-x64.zip)** | about 180 MB |
 
 **Not sure which Mac you have?** Click the Apple logo in the top left corner of the screen, then **About This Mac**. If you see
 the word **Chip**, take the first one. If you see the word **Processor**, take the second one.
@@ -46,7 +46,7 @@ Lemma then opens by itself. Next time, double-click it in Applications. It can t
 ## Install it on Windows
 
 The Windows version is newer than the Mac version and has had less testing. If a step does not work,
-[tell us](https://github.com/trihardio/edgewise/issues).
+[tell us](https://github.com/trihardio/lemma/issues).
 
 1. **Open your Downloads folder** and find **Lemma-windows-x64**.
 2. **Right-click it and choose "Extract All"**, then click **Extract**. Do not skip this: Lemma cannot run from inside the zip file.
@@ -62,11 +62,13 @@ Lemma then opens by itself. To find it easily next time, right-click **Lemma** a
 1. **If it asks you to sign in to Claude, you can click Later.** Claude is the AI behind the app's assistant. Everything
    except the AI parts works without it. [More about that below.](#do-i-have-to-pay-for-anything)
 2. **If it says a newer version is ready, click Update now.** It takes a minute, and Lemma opens again by itself.
-3. **Look at the Today screen.** It opens first, and says in plain words what the markets are doing. Follow its "New here?" row,
+3. **Let it show you around.** The first time, Lemma offers a walkthrough: it goes screen by screen, points at each part and says
+   what it is for. Stop whenever you like. **Show me around** on the Today screen starts it again.
+4. **Look at the Today screen.** It opens first, and says in plain words what the markets are doing. Follow its "New here?" row,
    numbered 1 to 4: read the brief, find a setup, plan the trade, practise first.
-4. **Look something up.** Click the box at the top, type a name such as `AAPL` (Apple), `BBRI` (Bank Rakyat Indonesia) or `BTC`
+5. **Look something up.** Click the box at the top, type a name such as `AAPL` (Apple), `BBRI` (Bank Rakyat Indonesia) or `BTC`
    (Bitcoin), and press Enter.
-5. **Stuck on a word?** Words with a dotted line under them explain themselves when you point at them.
+6. **Stuck on a word?** Words with a dotted line under them explain themselves when you point at them.
 
 ## What is inside
 
@@ -84,12 +86,12 @@ The red bar at the top of the app takes you to each screen.
 | **Quant** | The deeper numbers: how much prices swing, interest rates, risk and seasons |
 | **Insider** | Very large crypto transfers as they happen |
 | **Strategy tester** | Try a trading rule on past prices, then with pretend money |
-| **Trade plan** | Work out how much to buy, where to get out, and how much you could lose |
+| **Trade plan** | Work out how much to buy, where to get out, and how much you could lose. You can also say your trade out loud (needs Claude) |
 | **Desk** | A team of AI analysts: ask one for a full report (needs Claude) |
 | **Brain Atlas** | Everything the app knows, drawn as one map |
 
 **Pip** is the assistant behind the **Ask Pip** button in the top right corner. Ask it anything in normal words, for example
-*"Is Bitcoin going up or down?"* (needs Claude).
+*"Is Bitcoin going up or down?"* (needs Claude). Ask *"where is the calendar?"* and it takes you there, also without Claude.
 
 | | |
 |---|---|
@@ -105,7 +107,7 @@ not update, and they are not advice. To hide them, click the eye button on the l
 
 ### Do I have to pay for anything?
 No. The app is free, and so are its prices and news. Only the AI parts need a paid **Claude** plan (Pro or Max) from
-[claude.ai](https://claude.ai): Pip, the Desk, the AI news summary and the practice bots. Claude's free plan is not enough. Lemma
+[claude.ai](https://claude.ai): Pip's answers, the Desk, saying a trade out loud, the AI news summary and the practice bots. Claude's free plan is not enough. Lemma
 offers to set Claude up for you when it opens.
 
 ### Is it safe?
@@ -121,12 +123,12 @@ You do not have to do anything. When there is a newer version, Lemma asks when i
 they are.
 
 ### Where are my things kept?
-On your own computer, not on a website: in `Library/Application Support/Edgewise` in your home folder on a Mac, or `%APPDATA%\Edgewise`
-on Windows. "Edgewise" is the app's old name.
+On your own computer, not on a website: in `Library/Application Support/Lemma` in your home folder on a Mac, or `%APPDATA%\Lemma`
+on Windows. Apps downloaded before 24 December 2026 keep it in a folder called `Edgewise`, the app's old name; a newer one moves it over by itself.
 
 ### How do I remove it?
 Close Lemma and put it in the Trash (Windows: delete the folder you extracted). To remove your saved things too, delete the
-`Edgewise` folder named above.
+`Lemma` folder named above.
 
 ## If something goes wrong
 
@@ -139,7 +141,7 @@ Close Lemma and put it in the Trash (Windows: delete the folder you extracted). 
 | "Setting up did not finish" | Check your internet, then open Lemma again. It starts the set-up over |
 | Lemma closes by itself, or says "The backend stopped right after starting" | Open it again. Nothing is lost |
 | It says Claude is not installed or not signed in | Click **Later** to go on without it, or **Sign in to Claude** if you have a paid plan |
-| Something else | [Write to us here](https://github.com/trihardio/edgewise/issues) (needs a free GitHub account). Say what you clicked and what you saw |
+| Something else | [Write to us here](https://github.com/trihardio/lemma/issues) (needs a free GitHub account). Say what you clicked and what you saw |
 
 ---
 

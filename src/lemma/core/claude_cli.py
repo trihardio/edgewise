@@ -133,7 +133,7 @@ DESK_REPORT = ROOT / "agents" / "_desk" / "report.md"  # the answer format the D
 
 
 def system_prompt(reg: Registry, bot: Bot, report: bool = False) -> str:
-    """`report`: append the Desk's answer format (Markdown plus an `edgewise` JSON block for the charts)."""
+    """`report`: append the Desk's answer format (Markdown plus a `lemma` JSON block for the charts)."""
     wf = yaml.safe_dump(bot.workflow, sort_keys=False, allow_unicode=True)
     names = {s: _claude_name(*s.split(".", 1)) if "." in s else _claude_name(bot.id, s) for s in bot.declared_subagents}
     parts = [

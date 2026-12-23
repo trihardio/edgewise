@@ -1,16 +1,18 @@
-// The six pictures of the waiting stage (Theatre.tsx), each a place a few thousand sparks fly to plus the lines and things
+// The pictures of the waiting stage (Theatre.tsx; the page crawler is in pageScene.ts), each a place a few thousand sparks fly to plus the lines and things
 // drawn around them: an orb web with a spider for the web, a book for a note, a brain for thinking and searching the notes,
 // a field of columns for numbers, handwriting for writing, orbits for the helpers. Names and words on them are real (the sites,
 // notes, helpers and lines of this run); the shapes themselves are decoration and show no figures.
-import type { Catch, Lane, StepKind } from './live'
+import type { Catch, Lane, PageText, StepKind } from './live'
+import { page } from './pageScene'
 
 export const N = 4200
-const TAU = Math.PI * 2, GOLD = Math.PI * (3 - Math.sqrt(5))
+export const TAU = Math.PI * 2
+const GOLD = Math.PI * (3 - Math.sqrt(5))
 /** The same "random" number in 0..1 for the same i and salt, so a spark keeps its place. */
-const rnd = (i: number, salt = 0) => { const v = Math.sin(i * 12.9898 + salt * 78.233) * 43758.5453; return v - Math.floor(v) }
-const clamp = (v: number, lo = 0, hi = 1) => Math.max(lo, Math.min(hi, v))
-const mix = (a: number, b: number, k: number) => a + (b - a) * k
-const smooth = (k: number) => { const c = clamp(k); return c * c * (3 - 2 * c) }
+export const rnd = (i: number, salt = 0) => { const v = Math.sin(i * 12.9898 + salt * 78.233) * 43758.5453; return v - Math.floor(v) }
+export const clamp = (v: number, lo = 0, hi = 1) => Math.max(lo, Math.min(hi, v))
+export const mix = (a: number, b: number, k: number) => a + (b - a) * k
+export const smooth = (k: number) => { const c = clamp(k); return c * c * (3 - 2 * c) }
 
 export interface Inks { bg: string; line: string; text: string; soft: string; mute: string; sand: string; teal: string; brand: string }
 export interface Frame {
@@ -22,7 +24,7 @@ export interface Frame {
   a: number // how far this picture has faded in
   ink: Inks
   still: boolean
-  catches: Catch[]; notes: string[]; helpers: Lane[]; words: string[]; scanning: boolean
+  catches: Catch[]; notes: string[]; helpers: Lane[]; words: string[]; page: PageText | null; scanning: boolean
 }
 /** Where a spark belongs: light 0..1, ink 0 sand, 1 teal, 2 white. Written in place, since it is asked for N times a frame. */
 export interface Spot { x: number; y: number; light: number; ink: 0 | 1 | 2; size: number }
@@ -68,6 +70,20 @@ function chips(f: Frame, list: { x: number; y: number; text: string; now?: boole
     g.fillStyle = c.now ? ink.text : c.dim ? ink.mute : ink.soft
     g.fillText(text, x + 7, y + 9.5)
   }
+  g.restore()
+}
+
+/** The spider without its legs, shared by the web and the page. */
+export function spiderBody(g: CanvasRenderingContext2D, ink: Inks, x: number, y: number, dir: number, s: number) {
+  g.save()
+  g.translate(x, y); g.rotate(dir); g.scale(s, s)
+  g.fillStyle = ink.text; g.strokeStyle = ink.bg; g.lineWidth = 1.4
+  g.beginPath(); g.ellipse(-11, 0, 10.5, 8, 0, 0, TAU); g.fill(); g.stroke()
+  g.beginPath(); g.ellipse(2, 0, 6, 4.8, 0, 0, TAU); g.fill(); g.stroke()
+  g.fillStyle = ink.brand // the widow's hourglass
+  g.beginPath(); g.moveTo(-16, -3.4); g.lineTo(-11, 0); g.lineTo(-16, 3.4); g.closePath(); g.moveTo(-6, -3.4); g.lineTo(-11, 0); g.lineTo(-6, 3.4); g.closePath(); g.fill()
+  g.fillStyle = ink.bg
+  for (const e of [-1.7, 1.7]) { g.beginPath(); g.arc(5.6, e, 0.95, 0, TAU); g.fill() }
   g.restore()
 }
 
@@ -170,14 +186,7 @@ function web(): Scene {
       g.lineWidth = 2.1 * s; g.beginPath(); g.moveTo(ax, ay); g.lineTo(mx, my); g.stroke()
       g.lineWidth = 1.2 * s; g.beginPath(); g.moveTo(mx, my); g.lineTo(fx, fy); g.stroke()
     }
-    g.translate(bx, by); g.rotate(dir); g.scale(s, s)
-    g.fillStyle = ink.text; g.strokeStyle = ink.bg; g.lineWidth = 1.4
-    g.beginPath(); g.ellipse(-11, 0, 10.5, 8, 0, 0, TAU); g.fill(); g.stroke()
-    g.beginPath(); g.ellipse(2, 0, 6, 4.8, 0, 0, TAU); g.fill(); g.stroke()
-    g.fillStyle = ink.brand // the widow's hourglass
-    g.beginPath(); g.moveTo(-16, -3.4); g.lineTo(-11, 0); g.lineTo(-16, 3.4); g.closePath(); g.moveTo(-6, -3.4); g.lineTo(-11, 0); g.lineTo(-6, 3.4); g.closePath(); g.fill()
-    g.fillStyle = ink.bg
-    for (const y of [-1.7, 1.7]) { g.beginPath(); g.arc(5.6, y, 0.95, 0, TAU); g.fill() }
+    spiderBody(g, ink, bx, by, dir, s)
     g.restore()
   }
 
@@ -616,8 +625,8 @@ function team(): Scene {
 
 // ── which picture for which work ─────────────────────────────────────────────
 
-export type Picture = 'web' | 'book' | 'brain' | 'field' | 'writing' | 'team'
+export type Picture = 'web' | 'page' | 'book' | 'brain' | 'field' | 'writing' | 'team'
 export const PICTURE: Record<StepKind, Picture> = {
   crawl: 'web', search: 'web', read: 'book', scan: 'brain', think: 'brain', plan: 'brain', compute: 'field', tool: 'field', write: 'writing', say: 'writing', delegate: 'team',
 }
-export const MAKE: Record<Picture, () => Scene> = { web, book, brain, field, writing, team }
+export const MAKE: Record<Picture, () => Scene> = { web, page, book, brain, field, writing, team }

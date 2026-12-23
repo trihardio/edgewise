@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import type { LiveEvent } from './desk/live'
 import { keep, recall } from './lib/keep'
+import type { PlanDraft } from './lib/store'
 
 export type Market = 'idx' | 'us' | 'crypto' | 'forex' | 'commodity'
 export type Side = 'long' | 'short'
@@ -1341,6 +1342,8 @@ export interface AvgDown {
 export interface AvgDownAsk { avg: number; size: number; unit: 'lots' | 'shares'; cancel?: number; equity?: number; stages: string[]; targets: number[] }
 
 /** Speech to text on this computer (D-227). `running`: the one model download, `bytes` of `size` so far. */
+/** A spoken trade as planner fields: `said` replaces what is there, `drafted` is the AI's wording for parts he left out. */
+export interface SpokenPlan { symbol: string; said: Partial<PlanDraft>; drafted: Partial<PlanDraft>; equity: string | null; notes: string[] }
 export interface VoiceStatus { supported: boolean; ready: boolean; running: boolean; bytes: number; size: number; error: string | null }
 
 export const STOCK_WAIT_S = 90
@@ -1522,6 +1525,7 @@ export const api = {
     request<MonteCarlo>(`/api/backtests/batch/${encodeURIComponent(id)}/monte-carlo?${mcQuery(o)}`),
   batchJobs: () => request<{ jobs: BatchListRow[] }>('/api/backtests/batch'),
   plan: (body: PlanRequest) => post<Plan>('/api/plan', body),
+  planSpoken: (body: { text: string; symbol: string; draft: PlanDraft }) => post<SpokenPlan>('/api/plan/spoken', body),
   // reads took 2.9 s warm and 6.2 s cold (27 s before ccxt_client loaded each venue once, 2026-12-04); a read that never
   // answered kept the panel, the chart's paper lines and the Screener's Paper buttons empty, as they share one request
   /** the bots' ledger in totals: closed results only, no prices, answers at once */

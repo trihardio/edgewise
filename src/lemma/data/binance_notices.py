@@ -52,7 +52,7 @@ _memo: dict[str, Any] = {"at": -1e18, "out": {}}
 # ── reading ──────────────────────────────────────────────────
 def _get(url: str) -> dict[str, Any]:
     """Binance's answer when its own status code says success. Raises otherwise: a refusal can arrive as HTTP 200."""
-    req = urllib.request.Request(url, headers={"User-Agent": "edgewise/0.1"})
+    req = urllib.request.Request(url, headers={"User-Agent": "lemma/0.1"})
     with urllib.request.urlopen(req, timeout=20) as r:
         j = json.loads(r.read().decode("utf-8"))
     if j.get("code") != "000000" or not j.get("data"):

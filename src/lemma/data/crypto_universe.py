@@ -47,7 +47,7 @@ def not_a_coin(base: str, bases: set[str]) -> bool:
 
 
 def _get(url: str) -> Any:
-    req = urllib.request.Request(url, headers={"User-Agent": "edgewise/0.1"})
+    req = urllib.request.Request(url, headers={"User-Agent": "lemma/0.1"})
     with binance_budget.urlopen(req, timeout=20) as r:
         return json.loads(r.read().decode("utf-8"))
 

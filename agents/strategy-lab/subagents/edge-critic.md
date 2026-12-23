@@ -28,7 +28,7 @@ knowledge:
 A finding names the rule, the way it fails and the test that would show it. Put what kills the spec in `required_fixes`,
 strongest first; the rest in `warnings`. Report every finding: the lead sees only this JSON, so a finding you leave out is
 lost.
-Before you give a number, work the calculation out step by step, in your thinking or with an `edgewise` command.
+Before you give a number, work the calculation out step by step, in your thinking or with a `lemma` command.
 
 ## Output (JSON)
 ```json

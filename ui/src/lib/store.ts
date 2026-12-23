@@ -80,6 +80,9 @@ function load(): State {
   }
 }
 
+/** Nothing was ever saved here and no link asked for a screen: someone's first look at the app. */
+export const firstVisit = (() => { try { return localStorage.getItem(KEY) === null && !location.hash } catch { return false } })()
+
 let state = load()
 // `#home`, `#chart`, `#heatmap`, `#news`, `#tests`, `#plan`, `#desk` open straight on that view (handy for links and screenshots).
 const hashView = location.hash.slice(1) as View

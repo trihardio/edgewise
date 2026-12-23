@@ -38,7 +38,7 @@ Time-series regression, causal if every window ends at t:
 3. The factors themselves are built by sorting stocks on a trait known at the start of each period, then going long the top
    group and short the bottom (value-weighted in Fama-French). Build with the trait as of the **previous** period end.
 
-**Not implemented in Lemma.** `edgewise/quant/capm.py` covers the one-factor case. A multi-factor version needs factor
+**Not implemented in Lemma.** `lemma/quant/capm.py` covers the one-factor case. A multi-factor version needs factor
 return series. The free price-only factors (market, momentum, low-beta, residual volatility) can be built from daily bars;
 size needs historical market value, and value, profitability and investment need point-in-time fundamentals. None of those is
 available free for the IDX or crypto lists here (see Pitfalls).

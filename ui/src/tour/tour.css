@@ -1,0 +1,25 @@
+/* The walkthrough (Tour.tsx): a dark layer with a hole, a ring on the hole, an arrow and a card. Positions come from script. */
+.tour { position: fixed; inset: 0; z-index: 900; pointer-events: none; }
+.tour-dim { position: absolute; inset: 0; background: rgb(0 0 0 / 0.66); pointer-events: auto; animation: tour-in var(--dur-overlay) var(--ease); }
+/* only the tab is pointed at: the page it opened stays readable */
+.tour-dim[data-soft] { background: rgb(0 0 0 / 0.42); }
+.tour-ring { position: absolute; top: 0; left: 0; border: 1.5px solid var(--text-1); border-radius: var(--radius); pointer-events: auto; }
+.tour-ring[data-press] { border-color: var(--brand); pointer-events: none; animation: tour-press 1.6s var(--ease-in-out) infinite; } /* press here: the click goes through */
+.tour-arrow { position: absolute; inset: 0; width: 100%; height: 100%; }
+.tour-arrow path { fill: none; stroke: var(--brand); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.tour-card { position: absolute; top: 0; left: 0; visibility: hidden; width: min(380px, calc(100vw - 24px)); padding: var(--s4); display: grid; gap: var(--s3); overflow: hidden; pointer-events: auto;
+  background: var(--panel-2); border: 1px solid var(--line-strong); border-radius: var(--radius); box-shadow: var(--shadow-pop); animation: tour-in var(--dur-pop) var(--ease); }
+.tour-card header { display: flex; align-items: center; justify-content: space-between; margin: -6px -6px -6px 0; font-size: var(--text-xs); }
+.tour-card header b { color: var(--text-2); margin-right: 4px; }
+.tour-card h2 { margin: 0; font-size: 17px; font-weight: 600; color: var(--text-1); }
+.tour-hello { display: flex; align-items: center; gap: var(--s2); }
+.tour-card p { margin: 6px 0 0; font-size: 14px; line-height: 1.5; color: var(--text-1); }
+.tour-card p.mute { color: var(--mute); font-size: var(--text-sm); }
+.tour-card footer { display: flex; align-items: center; gap: var(--s2); }
+.tour-card footer .btn-primary { margin-left: auto; }
+.tour-card footer .btn { display: inline-flex; align-items: center; gap: 6px; }
+.tour-card[data-wait] #tour-text { opacity: 0.6; }
+.tour-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--brand); transform-origin: left; transition: transform var(--dur-pane) var(--ease); }
+@keyframes tour-in { from { opacity: 0; } }
+@keyframes tour-press { 50% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--brand) 28%, transparent); } }
+@media (prefers-reduced-motion: reduce) { .tour-ring[data-press], .tour-dim, .tour-card { animation: none; } }

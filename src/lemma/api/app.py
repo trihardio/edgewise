@@ -58,7 +58,7 @@ from lemma.forwardtest import brief as forward_brief
 from lemma.forwardtest import broker as paper_broker
 from lemma.forwardtest import hand as paper_hand
 from lemma.forwardtest import setups as paper_setups
-from lemma.portfolio import risk
+from lemma.portfolio import risk, spoken
 from lemma.quant import arb as q_arb
 from lemma.quant import calendar as q_calendar
 from lemma.quant import cot as q_cot
@@ -864,6 +864,23 @@ def plan(body: PlanIn) -> JSONResponse:
     except ValueError as e:
         raise HTTPException(422, str(e)) from e
     return JSONResponse(sanitize(out))
+
+
+class SpokenPlanIn(BaseModel):
+    text: str = Field(min_length=2, max_length=3000)
+    symbol: str = Field(min_length=1, max_length=64)
+    draft: dict[str, Any] = {}
+
+
+@app.post("/api/plan/spoken")
+def plan_spoken(body: SpokenPlanIn) -> JSONResponse:
+    """A trade in his own words to the planner's fields (portfolio/spoken.py). One small Haiku call on his Claude plan."""
+    try:
+        return JSONResponse(spoken.fill(body.text.strip(), body.symbol, body.draft, lambda s: _quote(s)["last"]))
+    except ValueError as e:
+        raise HTTPException(422, str(e)) from e
+    except (RuntimeError, subprocess.TimeoutExpired) as e:
+        raise HTTPException(502, f"Could not fill the plan: {str(e)[:200]}") from e
 
 
 # ── routes: paper broker (forwardtest/broker.py; paper only, nothing reaches an exchange) ──
@@ -1757,7 +1774,8 @@ def _returns_row(item: tuple[str, tuple[str, str]]) -> dict[str, Any]:
         close = q_data.closes(yahoo)
         return {"key": k, "name": name, "asof": close.index[-1].date().isoformat(),
                 "returns": q_stats.horizon_returns(close)}
-    except Exception:  # noqa: BLE001 - reported as a row without numbers
+    except Exception as e:  # noqa: BLE001 - reported as a row without numbers
+        logging.getLogger("uvicorn.error").warning("No prices for %s (%s): %s: %s", k, yahoo, type(e).__name__, str(e)[:160])
         return {"key": k, "name": name, "asof": None, "returns": None}
 
 

@@ -48,13 +48,13 @@ Two readers, one answer:
   promise a return.
 
 ### 2. The data block (last thing in the answer)
-End with one fenced block tagged `edgewise` holding JSON. The report draws it as tiles, a price chart, bar
+End with one fenced block tagged `lemma` holding JSON. The report draws it as tiles, a price chart, bar
 charts, a score breakdown and a checklist. Rules:
 - Valid JSON only: double quotes, no comments, no trailing commas, numbers as numbers (not strings).
 - Include only what you measured or read. Leave a key out rather than guess. `{}` is a valid block.
 - Prices in the instrument's quote currency. Percentages as percent numbers (42 means 42%).
 
-```edgewise
+```lemma
 {
   "headline": "One sentence: the conclusion.",
   "verdict": "ITERATE",
@@ -111,7 +111,7 @@ Keys (all optional):
   - `timeline`: up to 8 dated catalysts in date order, each `{"date", "label", "tone"}`. `date` is `YYYY-MM-DD`,
     `YYYY-MM` or a plain period ("Q1 2027"); `tone` is the likely effect on the price.
 
-```edgewise
+```lemma
 {
   "grades": [{"label": "Margin", "grade": "falling", "tone": "bad", "note": "net 26.7% to 3.9%"}],
   "cases": {"bull": [{"point": "Cash covers the 2027 bonds", "value": "213.7%"}],

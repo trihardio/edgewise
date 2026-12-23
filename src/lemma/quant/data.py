@@ -103,7 +103,17 @@ def closes(yahoo: str) -> pd.Series:
             return hit[1]
     import yfinance as yf  # slow import, only needed on a cache miss
 
-    s = yf.Ticker(yahoo).history(period="max", auto_adjust=False)["Close"].dropna()
+    s = pd.Series(dtype=float)
+    for attempt in (1, 2):  # one dropped call would blank the asset's row until the cache runs out
+        try:
+            s = yf.Ticker(yahoo).history(period="max", auto_adjust=False)["Close"].dropna()
+        except Exception:
+            if attempt == 2:
+                raise
+        if not s.empty:
+            break
+        if attempt == 1:
+            time.sleep(1.5)
     if s.empty:
         raise DataError(f"Yahoo returned no daily bars for {yahoo}.")
     s.index = pd.DatetimeIndex(s.index).tz_localize(None).normalize()

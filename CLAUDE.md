@@ -1,8 +1,9 @@
 # Lemma
 
-Rassam's trading platform: IDX stocks, US stocks, crypto, forex and commodities. The app and its code are called **Lemma**
-(package `src/lemma`); the project folder and the GitHub repo still say Edgewise. The job is to make him money: find strategies that
-earn after costs, prove them on paper, and show him what to do in words a friend would understand.
+Rassam's trading platform: IDX stocks, US stocks, crypto, forex and commodities. The app, its code (package `src/lemma`)
+and its GitHub repo are called **Lemma**. Old records still say Edgewise, its first name, and so does the project folder until Rassam runs
+`scripts/rename_folder.sh`. The job is to make him money: find strategies that earn after costs, prove them on paper, and show him what to do
+in words a friend would understand.
 
 ## Where it stands (2026-12-24)
 - The machine is built: data, backtests, screeners, briefs, bots, paper trading, a web and desktop app. **The edge is the bottleneck.**

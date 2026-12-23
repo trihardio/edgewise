@@ -1,10 +1,13 @@
-import { Check, Copy, Plus, X } from 'lucide-react'
+import { Check, ChevronsUpDown, Copy, Mic, Plus, X } from 'lucide-react'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { api, ApiError, type Meta, type Plan, type PlanCheck, type Side } from '../api'
 import { Collapse, Info, Notice, PageBar, Panel, Seal, Segmented, Skeleton, Stat, Term } from '../components/ui'
 import { fmtNum, fmtPrice, fmtQty, fmtR, marketOf, tickerOf } from '../lib/format'
+import { useVoice } from '../desk/useVoice'
+import { VoiceOffer } from '../desk/VoiceOffer'
 import { usePlan } from '../lib/plan'
-import { clearPlan, setPlan, setState, useStore, type PlanDraft } from '../lib/store'
+import { clearPlan, getState, planFor, setPlan, setState, useStore, type PlanDraft } from '../lib/store'
+import './desk.css' // the mic button
 import './tests.css'
 import './plan.css'
 
@@ -56,6 +59,71 @@ function NumField({ id, label, value, onChange, invalid, extra, msg, wide }: {
   )
 }
 
+// ── top: say the trade, and the fields below fill themselves ─────────────────
+
+const DRAFTED = { invalidation: 'invalidation', against: 'case against' } as const
+const listed = (xs: string[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`)
+
+function SayIt({ symbol }: { symbol: string }) {
+  const [text, setText] = useState('')
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState('')
+  const [done, setDone] = useState<string[] | null>(null)
+
+  async function fill(words: string) {
+    if (busy || words.trim().length < 2) return
+    setBusy(true); setError(''); setDone(null)
+    try {
+      const r = await api.planSpoken({ text: words, symbol, draft: planFor(getState(), symbol) })
+      const held = planFor(getState(), r.symbol)
+      const drafted = (Object.keys(DRAFTED) as (keyof typeof DRAFTED)[]).filter((k) => r.drafted[k] && !held[k].trim()) // never over his own words
+      if (r.equity) setState((s) => ({ equity: { ...s.equity, [marketOf(r.symbol)]: r.equity! } }))
+      setPlan(r.symbol, { ...Object.fromEntries(drafted.map((k) => [k, r.drafted[k]])), ...r.said })
+      if (getState().symbol === symbol) setState({ symbol: r.symbol }) // he may have opened another one meanwhile
+      setDone([`Filled in for ${tickerOf(r.symbol)}. Check the numbers before you use them.`, ...r.notes,
+        ...(drafted.length ? [`The AI worded the ${listed(drafted.map((k) => DRAFTED[k]))}, because you did not say it.`] : [])])
+    } catch (e) {
+      setError(e instanceof Error ? e.message : String(e))
+    }
+    setBusy(false)
+  }
+
+  const voice = useVoice((heard) => {
+    const all = [text.trim(), heard].filter(Boolean).join(' ')
+    setText(all)
+    void fill(all)
+  })
+  const listening = voice.stage === 'listening', reading = voice.stage === 'reading'
+  return (
+    <Panel title="Say your trade" note="uses a little of your Claude plan" className="plan-say"
+      plain="Press the mic, say the trade the way you would tell a friend, and press it again. The plan below fills itself in.">
+      <form className="plan-say-row" onSubmit={(e) => { e.preventDefault(); void fill(text) }}
+        onKeyDown={(e) => { if (e.key === 'Escape' && listening) { e.stopPropagation(); voice.cancel() } }}>
+        {voice.status?.supported && (
+          <button type="button" ref={voice.button} className={`ask-mic${listening ? ' is-on' : ''}`} onClick={() => { if (!busy) voice.press() }}
+            aria-disabled={busy || reading || voice.stage === 'opening'} aria-pressed={listening}
+            aria-label={listening ? 'Stop and fill in the plan' : 'Say the trade'} title={listening ? 'Stop and fill in (Esc throws it away)' : 'Talk'}>
+            <Mic size={18} strokeWidth={2} aria-hidden="true" />
+          </button>
+        )}
+        <textarea className="input" rows={2} value={text} maxLength={3000} aria-label="Your trade in words" aria-describedby="plan-say-state"
+          placeholder="Long Solana now, stop 5% below, first target 2R, because funding has reset" onChange={(e) => setText(e.target.value)}
+          onKeyDown={(e) => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); void fill(text) } }} />
+        <button type="submit" className="btn btn-primary" disabled={busy || listening || reading || text.trim().length < 2}>{busy ? 'Filling in' : 'Fill the plan'}</button>
+      </form>
+      <div className="plan-say-state" id="plan-say-state">
+        {listening ? <p><span role="status">Listening.</span> <span className="num">{Math.floor(voice.seconds / 60)}:{String(voice.seconds % 60).padStart(2, '0')}</span> Press the mic again when you are done.</p>
+          : reading ? <p role="status">Writing down what you said.</p>
+          : busy ? <p role="status">Sorting it into the plan. This takes about fifteen seconds.</p>
+          : voice.stage === 'offer' ? <p><VoiceOffer voice={voice} /></p>
+          : error || voice.problem ? <p role="alert" className="plan-err">{error || voice.problem}</p>
+          : done ? <div role="status">{done.map((l) => <p key={l}>{l}</p>)}</div>
+          : <p>Name the coin or stock, long or short, entry, stop, targets and why. Leave out what you do not know yet.</p>}
+      </div>
+    </Panel>
+  )
+}
+
 // ── left: the numbers, in the order to fill them ─────────────────────────────
 
 function PlanForm({ meta, symbol, draft, equity, error }: { meta: Meta; symbol: string; draft: PlanDraft; equity: string; error?: string }) {
@@ -86,21 +154,29 @@ function PlanForm({ meta, symbol, draft, equity, error }: { meta: Meta; symbol: 
       <div className="plan-steps">
         <Step n={1} done>
           <div className="field">
+            <span>Coin, stock, pair or commodity</span>
+            <button type="button" className="input plan-sym" onClick={() => setState({ searchOpen: true })} aria-label={`Change symbol, now ${symbol}`}>
+              <b className="num">{tickerOf(symbol)}</b><span>{meta.markets[market].name}</span><ChevronsUpDown size={14} strokeWidth={1.6} aria-hidden="true" />
+            </button>
+          </div>
+        </Step>
+        <Step n={2} done>
+          <div className="field">
             <span>Side: long profits if the price rises, short if it falls</span>
             <Segmented label="Side" options={SIDES} value={draft.side === 'long' ? 'Long' : 'Short'} onChange={(v) => set({ side: v.toLowerCase() as Side })} />
           </div>
         </Step>
-        <Step n={2} done={filled(draft.entry)}>
+        <Step n={3} done={filled(draft.entry)}>
           <NumField id="plan-entry" label={`Entry price, ${cur}`} value={draft.entry} onChange={(v) => set({ entry: v })}
             invalid={where === 'entry'} msg={quote.msg ?? (where === 'entry' ? error : undefined)}
             extra={<button type="button" className="plan-link" disabled={quote.busy} onClick={lastPrice}>{quote.busy ? 'Fetching' : 'Use last price'}</button>} />
         </Step>
-        <Step n={3} done={filled(draft.stop)}>
+        <Step n={4} done={filled(draft.stop)}>
           <NumField id="plan-stop" label={`Stop price, ${cur}`} value={draft.stop} onChange={(v) => set({ stop: v })}
             invalid={where === 'stop'} msg={where === 'stop' ? error : undefined}
             extra={<span className="plan-what"><Term k="stop">What is a stop?</Term></span>} />
         </Step>
-        <Step n={4} done={targets.some(filled)}>
+        <Step n={5} done={targets.some(filled)}>
           <fieldset className="plan-targets">
             <legend>Target price, {cur}</legend>
             {targets.map((t, i) => (
@@ -123,7 +199,7 @@ function PlanForm({ meta, symbol, draft, equity, error }: { meta: Meta; symbol: 
             )}
           </fieldset>
         </Step>
-        <Step n={5} done={filled(equity)}>
+        <Step n={6} done={filled(equity)}>
           <NumField id="plan-equity" label={`Account size (equity), ${cur}`} value={equity}
             onChange={(v) => setState((s) => ({ equity: { ...s.equity, [market]: v } }))}
             invalid={where === 'equity'} msg={where === 'equity' ? error : undefined}
@@ -390,6 +466,7 @@ export default function PlanView({ meta }: { meta: Meta }) {
         <ClearPlan symbol={symbol} />
       </PageBar>
       <div className="page-body plan-grid">
+        <SayIt symbol={symbol} />
         <PlanForm meta={meta} symbol={symbol} draft={draft} equity={equity} error={error} />
         <Panel title="The answer" note={`${meta.markets[marketOf(symbol)].name}, planning only, nothing is sent`} className="plan-main"
           plain="How big the trade can be so that being wrong costs only what you allow.">

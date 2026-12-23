@@ -1,4 +1,4 @@
-// A Desk answer = Markdown + one ```edgewise JSON block (format: agents/_desk/report.md). This splits the two and
+// A Desk answer = Markdown + one ```lemma JSON block (format: agents/_desk/report.md; answers saved before 2026-12-24 say ```edgewise). This splits the two and
 // checks the block (desk/Report.tsx draws it). The JSON comes from a model, so every field is validated and anything malformed is dropped,
 // never drawn. Pure TypeScript (no React), so `npm test` runs it under Node.
 import type { Block } from '../lib/markdown'
@@ -37,7 +37,7 @@ export interface Report {
 }
 export interface Parsed { body: string; report: Report | null; problem?: string }
 
-const FENCE = /```edgewise[^\n]*\n([\s\S]*?)```/g
+const FENCE = /```(?:lemma|edgewise)[^\n]*\n([\s\S]*?)```/g
 const SYMBOL = /^[A-Za-z0-9]+:[\p{L}\p{N}._/=^!-]+$/u // the API's own rule (api/app.py SYMBOL_RE); '!' for futures (COMEX:GC1!)
 const TFS = ['15m', '1h', '4h', '1d', '1w']
 const TONES: Tone[] = ['good', 'bad', 'warn', 'neutral']
@@ -52,7 +52,7 @@ const num = (v: unknown) => (typeof v === 'number' && Number.isFinite(v) ? v : u
 const pick = <T extends string>(v: unknown, from: readonly T[]) => (from.includes(v as T) ? (v as T) : undefined)
 const drop = <T extends object>(o: T) => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined)) as T
 
-/** Split the answer; the last ```edgewise block wins and every block is removed from the text. */
+/** Split the answer; the last ```lemma block wins and every block is removed from the text. */
 export function parseAnswer(src: string): Parsed {
   const blocks = [...src.matchAll(FENCE)]
   const body = src.replace(FENCE, '').trim()

@@ -37,7 +37,7 @@ knowledge:
 ## Output
 The lead sees only this answer, not your research, so anything you leave out is lost. Do not set yourself a word or item
 target: keep each point tight, but never shorten the spec by leaving points out.
-Before you give a number, work the calculation out step by step, in your thinking or with an `edgewise` command.
+Before you give a number, work the calculation out step by step, in your thinking or with a `lemma` command.
 When a quote or code block belongs to a bullet, indent it under that bullet so the list stays one list.
 
 The spec note body (markdown), a YAML draft the lead can paste into `strategies/<slug>.yaml` (`summary:`, `params:` with grids, `long:`, `short:`, `exit:`), and a list of open questions for Rassam.

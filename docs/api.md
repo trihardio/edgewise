@@ -362,6 +362,15 @@ number of confluences matched at entry (null on older batches).
 Trades in every result now carry `mfe_r` / `mae_r`: the best and worst price while open, in R (an intrabar stop or
 target caps its side at the exit price).
 
+### `POST /api/plan/spoken`
+A trade in someone's own words to the planner's fields (`src/lemma/portfolio/spoken.py`). One small Haiku call on their Claude plan sorts the
+words; the symbol lookup and all arithmetic happen in code. It sizes and sends nothing.
+
+Body: `{"text": "long sol now, stop 5% below, target 2R", "symbol": "BINANCE:BTCUSDT", "draft": {…}}`. `symbol` and `draft` are what the screen
+holds, so "move the stop to 140" works. Answer: `symbol`, `said` (fields to replace), `drafted` (the model's wording for `invalidation` and
+`against`, only for empty fields), `equity`, `notes` (what to check, such as a price far from the last one). 422 when no such symbol is
+found, 502 when Claude fails.
+
 ### `POST /api/plan`
 Sizes a trade and checks it against `config/risk.yaml`. It never sends anything anywhere.
 
@@ -784,7 +793,7 @@ foreign-flow data: those need a paid exchange feed. Cached 60 s.
 ### `GET /api/research/pack?symbol=IDX:AYAM[&refresh=1]`
 The research pack: the numbers behind a Research Analyst report, built by code from free data with no AI
 (`src/lemma/research/pack.py`, D-032). The report window draws it (`ui/src/research/ResearchPack.tsx`) when a
-bot answer's `edgewise` block holds `"research": {"symbol": …}`. The route serves the saved file
+bot answer's `lemma` block holds `"research": {"symbol": …}`. The route serves the saved file
 `data/cache/packs/<IDX-AYAM>.json` (the one the bot read) and builds it only when there is none or `refresh=1`.
 The same data is available from the CLI as `python -m lemma pack SYMBOL [--full]`.
 - `price`: last, change, `rvol` = volume ÷ 20-session average **including today** (TradingView's Volume MA), MA20

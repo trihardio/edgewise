@@ -44,7 +44,7 @@ For each tier-`take` candidate, exactly one of:
 `.venv/bin/python -m lemma hunt-decide RUN_ID SYMBOL take --reason "…"`
 `.venv/bin/python -m lemma hunt-decide RUN_ID SYMBOL skip --reason "…"`
 Reasons are one or two plain sentences with the deciding facts (numbers, not adjectives). The learning loop reads them.
-Before you give a number, work the calculation out step by step, in your thinking or with an `edgewise` command.
+Before you give a number, work the calculation out step by step, in your thinking or with a `lemma` command.
 
 ## Answer
 For each take, the full plan: thesis, invalidation, entry, stop, targets, R:R, size, confluence score, strategy and

@@ -160,7 +160,7 @@ def dvol(start: pd.Timestamp, end: pd.Timestamp, resolution: str = "3600") -> pd
     while True:
         q = urllib.parse.urlencode({"currency": "BTC", "start_timestamp": int(start.timestamp() * 1000), "end_timestamp": to,
                                     "resolution": resolution})
-        with urllib.request.urlopen(urllib.request.Request(f"{DVOL_URL}?{q}", headers={"User-Agent": "edgewise"}), timeout=30) as r:
+        with urllib.request.urlopen(urllib.request.Request(f"{DVOL_URL}?{q}", headers={"User-Agent": "lemma"}), timeout=30) as r:
             got = json.loads(r.read())
         res = got.get("result") or {}
         if "error" in got or not isinstance(res.get("data"), list):  # a refusal can come back as HTTP 200

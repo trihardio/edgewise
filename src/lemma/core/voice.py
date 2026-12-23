@@ -21,7 +21,7 @@ SHA256 = "ae85e4a935d7a567bd102fe55afc16bb595bdb618e11b2fc7591bc08120411bb"
 SIZE = 190_085_487
 RATE = 16_000  # samples a second, 16-bit mono: what whisper reads and what the UI sends
 MAX_BYTES = 120 * RATE * 2  # two minutes
-WORDS = "Stocks and crypto: IHSG, BBRI, BBCA, TLKM, Bitcoin, Ethereum, funding, gold, breakout."  # spelling hints
+WORDS = "Stocks and crypto: IHSG, BBRI, BBCA, TLKM, Bitcoin, Ethereum, funding, gold, breakout. Stop 3% below, first target 2R, then 3R. My account is 5,000."  # spelling hints
 
 _lock = threading.Lock()
 _setup: dict[str, Any] = {"running": False, "bytes": 0, "error": None}

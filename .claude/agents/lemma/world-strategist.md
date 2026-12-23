@@ -114,7 +114,7 @@ Inside the counts set above (three to five themes, 3 to 7 calls), do not set you
 but never shorten the work by leaving points out: the note is the full record of the week.
 
 ## Rules
-- Before you give a number, work the calculation out step by step, in your thinking or with an `edgewise` command.
+- Before you give a number, work the calculation out step by step, in your thinking or with a `lemma` command.
 - Every number comes from the coded report or a dated source. Estimates are labelled as estimates. Unverified facts are
   marked "(unverified)".
 - A view is an opinion with a conviction and an invalidation, never a certainty. Never promise accuracy and never present

@@ -35,7 +35,7 @@ api:             ## start the API at http://127.0.0.1:8000 (docs at /docs); pick
 api-reload:      ## restart `make api` so it runs the current code (do it once a backend change is finished)
 	@mkdir -p data/cache/reload && date > data/cache/reload/api.reload && echo "make api reloads now (if it runs with this Makefile's flags)"
 
-api-service:     ## keep `make api` up from login on, also with VS Code closed (launchd; log ~/Library/Logs/edgewise-api.log)
+api-service:     ## keep `make api` up from login on, also with VS Code closed (launchd; log ~/Library/Logs/lemma-api.log)
 	@scripts/api_service.sh install
 
 api-service-off: ## remove the launchd API agent and stop its API

@@ -364,6 +364,20 @@ export function notesTouched(steps: Step[]): Touch[] {
 }
 
 export interface Catch { label: string; state: 'found' | 'read' | 'now' }
+/** The page the crawler walks (pageScene.ts): the company page being read, else the newest page or list of search results
+ * that gave text back. Null while there is too little of it to walk on. */
+export interface PageText { site: string; lines: string[]; marks: string[] }
+export function pageText(steps: Step[]): PageText | null {
+  for (const s of [...steps].reverse()) {
+    const doc = [...(s.docs ?? [])].reverse().find((d) => d.lines?.some(Boolean))
+    if (doc) return { site: hostOf(doc.url), lines: doc.lines!.filter((l): l is string => !!l), marks: (doc.hits ?? []).flatMap((h) => doc.lines![h.line]?.slice(h.start, h.end) ?? []) }
+    if (s.kind !== 'crawl' && s.kind !== 'search') continue
+    const links = s.out?.links ?? [], lines = links.length ? links.map((l) => `${l.title} (${hostOf(l.url)})`) : plainRows(s).map((r) => r.text)
+    if (lines.join(' ').length > 160) return { site: links.length ? 'Search results' : hostOf(s.target ?? ''), lines, marks: [] }
+  }
+  return null
+}
+
 /** The sites a run has come across, one per site in the order it met them: found by a search, opened, or open now. Past
  * `max` the oldest ones it never opened go first. A page that failed to open stays only found. */
 export function catches(steps: Step[], max = 12): Catch[] {

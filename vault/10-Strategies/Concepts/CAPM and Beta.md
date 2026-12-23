@@ -29,7 +29,7 @@ For a trader who picks stocks and sizes positions, beta answers two practical qu
 position carrying, whatever its story? And did this stock's past return come from the market or from the stock itself?
 
 ## Objective detection rule
-All causal: the value at bar t uses returns up to and including t (`edgewise/quant/capm.py`, tested in `tests/test_capm.py`).
+All causal: the value at bar t uses returns up to and including t (`lemma/quant/capm.py`, tested in `tests/test_capm.py`).
 1. Take daily closes of the asset and the benchmark. Keep the dates **both** traded. Simple returns on those dates only:
    a day the asset did not trade becomes one longer return for both series, never a zero.
 2. Excess returns: subtract `rf / periods` from each.

@@ -14,7 +14,7 @@ guards each one, where the guard is in code, and what to do before adding anythi
 | A foreign site posts to the API | Non-GET requests with a foreign `Origin` get 403; there is no CORS, so a cross-site JSON POST fails its preflight, and a `text/plain` POST gets 422 | same file, `_local_origin_only` |
 | The API reachable from the network | uvicorn binds `127.0.0.1` only (Makefile `api`, desktop app) | `Makefile`, `desktop/main.js` |
 | A bot run pulls in personal plugins, hooks, MCP servers or skills (token cost, data access) | `--setting-sources project --strict-mcp-config --disable-slash-commands`; no API key in the child env | `src/lemma/core/claude_cli.py` (D-031) |
-| A bot starts another paid run (credit loop), installs software, or builds the shared `ui/dist` | `--disallowedTools` denies `edgewise agent`, `make agent`, `make setup`, `make ui-setup`, `make desktop*`, `make run-all`, `make ui-build`, `make sync-claude` | `claude_cli.DENIED` |
+| A bot starts another paid run (credit loop), installs software, or builds the shared `ui/dist` | `--disallowedTools` denies `lemma agent`, `make agent`, `make setup`, `make ui-setup`, `make desktop*`, `make run-all`, `make ui-build`, `make sync-claude` | `claude_cli.DENIED` |
 | A bot runs arbitrary shell | Shell is limited to `python -m lemma …` and `make …`; any other command is refused | `claude_cli.ALLOWED` |
 | A trade reaches a broker | Live execution is off; the Screener's final call writes only to the paper journal; changing that needs Rassam + a Decision Log entry | `config/settings.yaml`, `src/lemma/screener/hunt.py` |
 | A model overrides risk | Limits live in `config/risk.yaml` and are checked in code (`portfolio.risk`, the hunt's gate refuses a take it did not clear) | `src/lemma/portfolio/risk.py`, `hunt.decide` |
@@ -81,6 +81,6 @@ guards each one, where the guard is in code, and what to do before adding anythi
   of definitions (about 1.1k tokens), deferred until used, so the always-on cost is the tool names only.
 - **Added 2026-12-13: `graphify` MCP server** (user scope, hosted at https://api.graphify.com/mcp, OAuth, D-200). Hosted,
   so no source to scan; checked the OAuth metadata and read its tool descriptions as data. It stores a code graph of the
-  GitHub repos enabled in app.graphify.com (edgewise is private; lectern and flow are public). Always-on: its server instructions,
+  GitHub repos enabled in app.graphify.com (lemma, lectern and flow, all public). Always-on: its server instructions,
   2,561 characters (about 640 tokens); 24 tools deferred. `remember`, `save_wiki_page` and
   `run_repository_starter_task` write to Graphify: only on Rassam's ask. Bot runs never load it.

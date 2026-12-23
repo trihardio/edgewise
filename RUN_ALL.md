@@ -13,7 +13,7 @@ Claude runs `scripts/run_all.sh`, fixes what it can, and reports what needs you.
 - [x] Check the Claude Code CLI is installed and **no `ANTHROPIC_API_KEY`** is set, so agents use your subscription
 - [x] `make demo`: offline backtest on synthetic data
 - [x] Real-data smoke test: EMA pullback example on BTC 4h (ccxt → Binance)
-- [x] Git: create the **private** GitHub repo `edgewise` and push the first commit (`gh repo create edgewise --private --source=. --push`).
+- [x] Git: create the **private** GitHub repo `lemma` and push the first commit (`gh repo create lemma --private --source=. --push`).
       Couldn't be done from the cloud session, which can't create repos
 - [x] `make ui-setup` + `make ui-build`: install and build the terminal UI into `ui/dist`
 - [x] `make desktop-setup` + `make desktop-app`: build the Mac app into `desktop/out/` (drag it to /Applications)
@@ -21,7 +21,7 @@ Claude runs `scripts/run_all.sh`, fixes what it can, and reports what needs you.
 
 ## Only you can do these
 - [ ] Install **Claude Code** if needed, run `claude` once, `/login` with your Claude Pro/Max account
-- [ ] In VS Code: open `Edgewise.code-workspace`, install the recommended extensions when prompted
+- [ ] In VS Code: open `Lemma.code-workspace`, install the recommended extensions when prompted
 - [ ] In Obsidian: **Open folder as vault** → `vault/`; Settings → Core plugins → Templates → folder `_templates`
       (optional: install the community **Kanban** plugin to see `Dev Board` as a board)
 - [ ] GitHub CLI login once: `brew install gh && gh auth login` (then `run all` creates the private repo)

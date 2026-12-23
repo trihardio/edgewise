@@ -103,7 +103,7 @@ def write(run: dict[str, Any]) -> dict[str, str]:
     lines = [
         "---", "type: backtest", f'strategy: "[[{spec.name}]]"', f"symbols: [{run['symbol']}]",
         f"timeframe: {spec.timeframe}", f"period: {run['period']}", f"engine: {run['engine']}",
-        f"verdict: {run['verdict']}", "tags: [backtest]", "source: edgewise", f"updated: {date}", "---",
+        f"verdict: {run['verdict']}", "tags: [backtest]", "source: lemma", f"updated: {date}", "---",
         f"# {title}", "",
         (f"**Verdict: {run['verdict'].upper()}** · spec `{spec.path.relative_to(ROOT) if spec.path else ''}` · "
          f"costs: buy {res.costs.buy_fee_pct}% / sell {res.costs.sell_fee_pct}% / slippage "

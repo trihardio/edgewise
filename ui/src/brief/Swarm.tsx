@@ -122,7 +122,7 @@ export function Swarm({ name, prices }: { name: string; prices?: number[] }) {
         g.fillRect((P[j] + 1) / 2 * w, (P[j + 1] + 1) / 2 * h, size, size)
       }
       haze.width = Math.max(1, w >> 3); haze.height = Math.max(1, h >> 3)
-      hz.drawImage(canvas, 0, 0, haze.width, haze.height)
+      if (canvas.width && canvas.height) hz.drawImage(canvas, 0, 0, haze.width, haze.height) // no size while its screen is closing
       g.globalAlpha = 0.9
       g.drawImage(haze, 0, 0, w, h)
       g.drawImage(haze, -w * 0.006, -h * 0.012, w * 1.012, h * 1.024)

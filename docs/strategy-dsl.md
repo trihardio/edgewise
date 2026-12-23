@@ -210,7 +210,7 @@ and the forward-testing bot skips it; Rassam's Paper buttons can still open it. 
 Optional. The Screener's scan skips a coin with fewer than 60 bars on the strategy's timeframe. A strategy for coins in
 their first weeks sets the fewest bars its rules can read, for example `min_bars: 6` for a 5-day high. See
 `strategies/crypto-listing-decay-short.yaml`. Its batch grade needs a date split, because a share of each coin's
-bars puts every early trade in-sample: `edgewise batch FILE --universe binance_all --oos-from 2024-07-01` makes every trade
+bars puts every early trade in-sample: `lemma batch FILE --universe binance_all --oos-from 2024-07-01` makes every trade
 entered from that date out-of-sample.
 
 ## Explain (the Strategy panel)

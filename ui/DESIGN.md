@@ -41,7 +41,9 @@ five seconds what the screen is for. Explain mode carries the second half. Rassa
     the way back. Every control has hover, focus-visible, pressed and disabled.
 15. **Paper** (`research/file.css`): a stock's research file is white A4 pages with their own inks, in a reader inside the app. It is the one
     light surface; the reader, the thumbnails and the PDF draw the same pages.
-16. **Nothing is removed.** Every number, control, tab and shortcut stays reachable.
+16. **The walkthrough** (`tour/`): a new screen, tab or renamed heading needs its line in `tour/places.ts`, which feeds the tour and Pip's "where is ...?".
+    A test checks that Pip's prompt lists the same places.
+17. **Nothing is removed.** Every number, control, tab and shortcut stays reachable.
 
 ## Checking a screen
 

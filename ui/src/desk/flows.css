@@ -1,28 +1,39 @@
-/* Desk, "How they work" (desk/Flows.tsx): one solid card per bot and per workflow, their steps as a numbered list. Tokens only. */
-.fl-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px var(--s3); font-size: var(--text-lg); font-weight: 600; margin-top: var(--s2); }
-.fl > .plain { padding: 0; margin-top: calc(var(--s2) * -1); }
-.fl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: var(--gap); }
-.fl-card { display: flex; flex-direction: column; gap: var(--s3); padding: var(--s4); min-width: 0; }
-.fl-card header { display: flex; align-items: center; gap: var(--s3); }
-.fl-card header > div { flex: 1; min-width: 0; }
-.fl-name { font-size: 15px; font-weight: 600; text-align: left; line-height: 1.3; }
-.fl-model { font-size: var(--text-xs); }
-.fl-role { font-size: var(--text-sm); line-height: 1.5; }
-.fl-none { font-size: var(--text-sm); }
+/* Desk, "How they work" (desk/Flows.tsx): one row per bot and per workflow. The track (.tk) is also on a bot's own page. Tokens only. */
+.fl-row { display: grid; grid-template-columns: 220px minmax(0, 1fr) 132px; gap: 0 var(--gutter); padding: var(--s3); border-bottom: 1px solid var(--line); }
+.fl-row:last-child { border-bottom: 0; }
+.fl-row > header { display: flex; align-items: flex-start; gap: var(--s3); }
+.fl-row > header > div { min-width: 0; display: grid; gap: 2px; }
+.fl-row h3 { font-size: var(--text-lg); font-weight: 600; line-height: 1.25; }
+.fl-row > header small { color: var(--mute); font-size: var(--text-xs); }
+.fl-row > header small::first-letter { text-transform: uppercase; }
+.fl-mid { display: grid; gap: var(--s3); align-content: start; min-width: 0; }
+.fl-mid > p { max-width: 92ch; color: var(--text-2); line-height: 1.5; }
+.fl-act { display: grid; gap: var(--s2); align-content: start; justify-items: end; }
+.fl-act .desk-link { margin-right: 0; }
+.fl-full { grid-column: 2; }
+.fl-full .collapse-in { display: grid; gap: var(--s3); color: var(--text-2); line-height: 1.5; }
+.fl-full .collapse-in > p { max-width: 84ch; }
+.fl-full .collapse-in > :first-child { padding-top: var(--s4); }
+.fl-full h4 { font-size: var(--text); font-weight: 600; color: var(--text-1); }
 
-.fl-steps { list-style: none; padding: 0; display: grid; gap: var(--s3); }
-.fl-step { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 1px var(--s2); align-items: baseline; }
-.fl-n { color: var(--faint); font-size: var(--text-xs); }
-.fl-id { font-size: var(--text-sm); font-weight: 600; }
-.fl-id::first-letter { text-transform: uppercase; }
-.fl-run, .fl-why { grid-column: 2; }
-.fl-run { font-size: var(--text-sm); line-height: 1.45; color: var(--text-2); overflow-wrap: anywhere; }
-.fl-why { font-size: var(--text-xs); line-height: 1.45; overflow-wrap: anywhere; }
-.fl-foot { margin-top: auto; padding-top: var(--s2); display: flex; align-items: end; justify-content: space-between; gap: var(--s3); } /* on the card's bottom edge, so a row of cards lines up */
-.fl-foot > .more { flex: 1; min-width: 0; }
-.more-body dl + dl { margin-top: var(--s3); }
-.fl-foot.more { display: block; }
-.fl-foot dl { display: grid; gap: var(--s2); }
-.fl-foot dt { color: var(--text-1); font-weight: 500; }
-.fl-foot dt::first-letter { text-transform: uppercase; }
-.fl-foot dd { margin: 0; }
+.fl { grid-auto-rows: max-content; } /* panels may shrink (min-height 0), and here they must not: the page scrolls */
+
+/* the track: one line from the first step to the last, a mark for everyone who works on a step */
+.tk { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 104px), 1fr)); row-gap: var(--s4); }
+.tk li { position: relative; display: grid; gap: 1px; align-content: start; padding-right: var(--s4); font-size: var(--text-sm); line-height: 1.4; }
+.tk li:not(:last-child)::before { content: ''; position: absolute; left: 0; right: 0; top: 5px; height: 1px; background: var(--line-hover); }
+.tk li > b { font-weight: 600; font-size: var(--text); color: var(--text-1); }
+.tk li > span:not(.tk-marks) { color: var(--text-2); overflow-wrap: anywhere; }
+.tk li > small { color: var(--mute); font-size: var(--text-xs); }
+.tk-marks { position: relative; justify-self: start; display: flex; gap: 3px; height: 11px; align-items: center; margin-bottom: 5px; padding-right: 5px; background: var(--bg); }
+.tk-marks i, .tk-key i { width: 9px; height: 9px; border-radius: 50%; background: var(--data-2); }
+.tk-marks .tk-self, .tk-key .tk-self { background: none; box-shadow: inset 0 0 0 2px var(--text-1); }
+.tk-marks .tk-gate, .tk-key .tk-gate { border-radius: 0; background: var(--data); transform: rotate(45deg) scale(0.9); }
+.tk-key { display: inline-flex; align-items: center; gap: 6px; color: var(--mute); }
+.tk-key i:not(:first-child) { margin-left: var(--s3); }
+
+.tk-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: var(--s3) var(--gutter); font-size: var(--text-sm); line-height: 1.5; }
+.tk-list dt { color: var(--text-1); font-weight: 500; }
+.tk-list dd { margin: 0; color: var(--mute); }
+
+@media (max-width: 1000px) { .fl-row { grid-template-columns: minmax(0, 1fr) auto; row-gap: var(--s3); } .fl-mid, .fl-full { grid-column: 1 / -1; grid-row: auto; } .fl-act { grid-area: 1 / 2; } }

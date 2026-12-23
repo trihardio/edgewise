@@ -105,7 +105,7 @@ function MoreMenu() {
 }
 
 // ── avatar: triggered alerts and breaking news since last opened ─────────────────
-const NEWS_SEEN = 'edgewise.breaking.seen' // shared with the site header's bell (components/BreakingNews.tsx)
+const NEWS_SEEN = 'lemma.breaking.seen' // shared with the site header's bell (components/BreakingNews.tsx)
 function Avatar() {
   const q = useQuery('breaking', api.breaking, 60_000)
   const [seen, setSeen] = useState(() => Number(readJson(NEWS_SEEN)) || 0)

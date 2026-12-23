@@ -349,7 +349,7 @@ def _fetch_funding(days: int) -> pd.Series:
 
 def fng_series(limit: int) -> pd.Series:
     """Fear & Greed by UTC day (limit 0 = all history, since 2018-02-01). Source: alternative.me, free with attribution."""
-    req = urllib.request.Request(FNG_URL.format(n=limit), headers={"User-Agent": "edgewise/0.1"})
+    req = urllib.request.Request(FNG_URL.format(n=limit), headers={"User-Agent": "lemma/0.1"})
     with urllib.request.urlopen(req, timeout=20) as r:
         body = json.loads(r.read().decode("utf-8"))
     rows = body.get("data") or []

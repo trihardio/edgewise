@@ -1,5 +1,15 @@
 # Rename Edgewise to Lemma
 
+**GitHub is `trihardio/lemma` since 2026-12-24;** the old links, downloads and updater feed were checked and redirect.
+
+**Second pass, 2026-12-24.** Rassam: "rename everything to lemma ... also the GitHub repo". This replaces most of "Keep as Edgewise" below.
+- Renamed: all wording in code, docs, bots and working notes; links and the updater to `trihardio/lemma`; the workspace file; the API agent
+  (`com.lemma.api`, from the next `make api-service`).
+- Saved data moves by itself, once: browser keys (`ui/src/lib/oldkeys.ts`) and the desktop app's storage folder (`desktop/home.js`).
+- The answer block is now `lemma`. The reader takes `edgewise` too, because saved answers contain it.
+- The project folder: `scripts/rename_folder.sh`, run by Rassam with every Claude tab, VS Code and the desktop app closed.
+- Still Edgewise: old records, and the stand-in `src/edgewise` (downloads v2026.12.16 and v2026.12.23 start through it; past rounds import it).
+
 **Finished on 2026-12-23 (D-228).** The app on :8000 runs `lemma.api.app`. The sections below are the plan as it was written before the move.
 - Undo copy, outside the repo: `~/edgewise-undo-2026-12-23/` (`tree.tgz` is the whole work tree before the move, `src-edgewise/` the old package).
 - The question about installed desktop apps is answered: `src/edgewise/__init__.py` sends their old start command to the new code.

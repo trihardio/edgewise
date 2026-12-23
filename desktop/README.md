@@ -4,7 +4,7 @@
 `Desktop downloads` (`.github/workflows/desktop.yml`, "Run workflow" with a tag) builds the Mac arm64, Mac x64 and
 Windows x64 zips and attaches them to a Release. A download carries the code (`resources/code`, the work tree minus
 `scripts/research`), the built UI and uv (`resources/bin`, checksum checked). On its first launch, and after an update,
-it copies the code to app data (`Edgewise/code`), installs Python 3.13 and the libraries pinned in
+it copies the code to app data (`Lemma/code`), installs Python 3.13 and the libraries pinned in
 `desktop/constraints.txt` (`make desktop-constraints` re-pins them from `.venv`), then runs uvicorn on :8000. When an API
 already answers on :8000, it uses that one. Test hooks: `LEMMA_HOME` (its own code and storage folder) and `LEMMA_PORT`.
 

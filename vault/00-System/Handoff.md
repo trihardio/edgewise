@@ -10,6 +10,18 @@ Where the last closed tab left off, for any new or running Claude tab. Written o
 ([[Trigger Words]]). Newest first; keep the latest five. This note points to the work, and the linked notes hold the
 detail. Check the state of a file before relying on a line here.
 
+## 2026-12-24, 04:45 (tab "App status question")
+**The Desk tab is redrawn, three small fixes are in, and the whole tree goes out with "release"** (D-235, with the Plan tab's D-236). Rassam is sharing
+the app with friends, and said yes to new Mac and Windows downloads (tag `v2026.12.24`).
+- **Desk:** `ui/src/views/DeskView.tsx`, `views/desk.css`, `ui/src/desk/{Ask,Team,Flows,MapView,MapNode}.tsx`, `flows.css`, `mapGeometry.ts`. Checked in
+  the running app at three widths with sending blocked. **Not checked:** a live bot run in the new layout (the working and finished screens were seen
+  with a saved answer).
+- **Quant prices:** `quant/data.py` asks Yahoo twice; a row that stays empty leaves "No prices for ..." in `~/Library/Logs/edgewise-api.log`.
+- **Settled by Rassam:** the 5% open-risk cap stays off on paper. The three finance plugins are off in this project.
+- **Desktop storage move** (Edgewise to Lemma folder): tried on a Mac with a real Python environment, saved data and a later update included. Not on Windows.
+- **Do first in the next chat:** the four US strategies that waited for data of 22 December, exactly as the entry below says. At 03:50 they still waited.
+- **If a friend reports a problem:** the downloads are built by the workflow "Desktop downloads"; `scripts/release_check.py --after` says if the page and the update agree.
+
 ## 2026-12-24, 03:50 (tab "Round 20 handoff")
 **Nothing is half done. Round 20 is finished and released** (D-233, D-234, commit `3274ea8`; this note in the commit after it). 17 labs, 25 claims, each rebuilt by a reviewer; eighteen
 strategies on paper and in the Strategy Tester. Final tests: 2,521 passed, `make check` passed, 282 UI tests passed.
@@ -83,14 +95,3 @@ The old tab has no timer any more. The new tab reads this entry and the end of `
 - **Half built, not registered, not live:** the paper modules for Crash Net, Weekend Snapback and IDX Vote Book in `src/lemma/forwardtest/`. Read and test them before use.
 - **Learned:** weak Wi-Fi with the lid shut killed 12 labs, then 7 more. `scripts/heavy.py` now gives a place back when a job shrinks.
 **Released:** the rename and D-227 in `61bc558`; the rest of round 20 in `3274ea8`.
-
-## 2026-12-23, morning (tab "Repo public visibility change")
-**Done:** `v2026.12.23` published; then D-227: the mic for the Desk's bots, answers kept on disk, much less memory for the stock analysis, the waiting picture.
-**Not committed:** all of D-227 (`core/voice.py`, `core/mapped.py`, `research/`, `ui/src/lib/keep.ts`, `ui/src/lib/voice.ts`, `ui/src/desk/`, `ui/src/brief/`). The voice library is
-new in `pyproject.toml` and `desktop/constraints.txt`, so a downloaded app installs it with its next update.
-**Next:** the "Round 20 scheduling and VS Code restart" tab moves `src/edgewise` to `src/lemma` (plan: [[Rename to Lemma]]), then round 20 starts.
-**Live:** the UI is built and the API was reloaded with all of it. A stock not opened before took 4 to 10 s; the API held 509 MB after the reload.
-**Not checked:** a real microphone in the desktop app, Windows, and the full test suite (only the related tests ran). The Strategy Tester's Flow Book v2 page
-was checked in the running app; going back to an ordinary strategy after it was not.
-**Waits for Rassam:** a commit of all this, and when the repo becomes public.
-

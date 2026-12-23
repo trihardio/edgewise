@@ -372,7 +372,7 @@ def _funding_rates(symbol: str, start: str, end: str | None) -> pd.Series | None
         try:
             while True:
                 url = f"{FAPI_FUNDING}?symbol={perp}&startTime={since}&limit=1000" + (f"&endTime={t1}" if t1 else "")
-                with binance_budget.urlopen(urllib.request.Request(url, headers={"User-Agent": "edgewise/0.1"}),
+                with binance_budget.urlopen(urllib.request.Request(url, headers={"User-Agent": "lemma/0.1"}),
                                             timeout=20) as r:
                     got = json.loads(r.read().decode("utf-8"))
                 rows += [(int(x["fundingTime"]), float(x["fundingRate"])) for x in got]
@@ -460,7 +460,7 @@ def _premium_closes(symbol: str, start: str, end: str | None) -> pd.Series | Non
             while True:
                 url = (f"{FAPI_PREMIUM}?symbol={perp}&interval=1h&startTime={since}&limit=1500"
                        + (f"&endTime={t1}" if t1 else ""))
-                with binance_budget.urlopen(urllib.request.Request(url, headers={"User-Agent": "edgewise/0.1"}),
+                with binance_budget.urlopen(urllib.request.Request(url, headers={"User-Agent": "lemma/0.1"}),
                                             timeout=20) as r:
                     got = json.loads(r.read().decode("utf-8"))
                 rows += [(int(k[0]), float(k[2]), float(k[3]), float(k[4])) for k in got]
@@ -544,7 +544,7 @@ def _spot_start(symbol: str) -> np.ndarray | None:
         else:
             try:
                 url = f"{SPOT_KLINES}?symbol={pair}&interval=1d&startTime=0&limit=1"
-                req = urllib.request.Request(url, headers={"User-Agent": "edgewise/0.1"})
+                req = urllib.request.Request(url, headers={"User-Agent": "lemma/0.1"})
                 with binance_budget.urlopen(req, timeout=20) as r:
                     days = [int(k[0]) for k in json.loads(r.read().decode("utf-8"))]
             except urllib.error.HTTPError as e:  # 400: Binance has no such spot pair, an answer worth keeping

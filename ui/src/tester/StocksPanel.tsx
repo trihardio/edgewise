@@ -7,7 +7,7 @@ import { Play } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { api, ApiError, useQuery, type BatchJob, type BatchListRow, type BatchMode, type BatchRow, type Strategy } from '../api'
 import { Select } from '../components/Select'
-import { Collapse, Info, Term, Notice } from '../components/ui'
+import { Collapse, Info, Notice, Stat, Term } from '../components/ui'
 import { fmtDate, fmtNum, fmtSigned, tickerOf, tone, verdictWord } from '../lib/format'
 import { HEADLINE, BatchDetail } from './BatchDetail'
 import { getJobs, setJobs, useJob, useJobs, type StockMarket } from './jobs'
@@ -287,7 +287,12 @@ export function StocksPanel({ market, strategies, selected, tz, onOpen }: {
         <section className="ts-batch arrive-fade" aria-label={`${job.data.name} on ${m.name} ${m.unit}`}>
           <header className="ts-batch-head">
             <b>{job.data.name}</b>
-            <span className="ts-facts mute num"><span>{MODES[job.data.mode]?.label ?? job.data.mode}</span><span>{job.data.tf}</span><span>junk filter {job.data.filter === 'clean' ? 'on' : 'off'}</span><span>started {fmtDate(job.data.started, tz, true)}</span></span>
+            <span className="ts-batch-facts">
+              <Stat label="Setup">{MODES[job.data.mode]?.label ?? job.data.mode}</Stat>
+              <Stat label="Timeframe">{job.data.tf}</Stat>
+              <Stat label="Junk filter">{job.data.filter === 'clean' ? 'On' : 'Off'}</Stat>
+              <Stat label="Started">{fmtDate(job.data.started, tz, true)}</Stat>
+            </span>
             {job.data.status === 'running' && (
               <span className="ts-progress" role="progressbar" aria-valuemin={0} aria-valuemax={job.data.total} aria-valuenow={job.data.done}>
                 <i style={{ width: `${job.data.total ? (100 * job.data.done) / job.data.total : 0}%` }} />

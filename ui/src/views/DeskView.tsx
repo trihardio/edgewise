@@ -1,4 +1,4 @@
-// Desk: ask the team of bots. The team and this session's answers on the left, the conversation on the right: a question to
+// Desk: ask the team of bots. The team stands in a row at the top, the box is under it, and below the box: questions to
 // start from, then the bot at work, then its answer. Two more tabs show how each bot works and the map of how they connect.
 import { ArrowUpRight, CornerDownRight, PenLine, RotateCcw } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
@@ -6,14 +6,13 @@ import { api, useQuery, type Bot, type Meta } from '../api'
 import { Notice, PageBar, Skeleton, Stat } from '../components/ui'
 import { Dialog } from '../chart/Dialog'
 import { parseAnswer } from '../desk/answer'
-import { Composer, BotPage, framesOf, StartPage, type Target } from '../desk/Ask'
+import { About, BotPage, Composer, framesOf, StartPage, type Target } from '../desk/Ask'
 import { asksFor, fillAsk, followUp, type Ask } from '../desk/asks'
 import { Flows } from '../desk/Flows'
 import { MapView } from '../desk/MapView'
 import { CopyButton, Report, RunState, RunView } from '../desk/Report'
 import { startRun, update, useDesk, type Run } from '../desk/runs'
-import { Face } from '../desk/Sprite'
-import { inOrder, Team } from '../desk/Team'
+import { Answers, inOrder, Lineup } from '../desk/Team'
 import { parseBlocks } from '../lib/markdown'
 import { getState, setState } from '../lib/store'
 import '../desk/map.css'
@@ -50,14 +49,17 @@ export default function DeskView({ meta }: { meta: Meta }) {
   const open = all?.find((b) => b.id === (run?.bot ?? picked))
   const asked: Bot | undefined = open ?? list?.find((b) => b.id === GUIDE) ?? list?.[0] // who the box goes to
   const draft = asked ? drafts[asked.id] ?? '' : ''
+  const about = !run && (!open || asksFor(open.id).target) // the examples name a symbol: show which, with its chart
   const shownReport = runs.find((r) => r.key === report)
   const closeReport = () => update({ report: null })
 
   useEffect(() => { if (scroller.current) scroller.current.scrollTop = 0 }, [run?.key, run?.status, open?.id])
 
   const write = (bot: string, text: string) => update({ drafts: { ...drafts, [bot]: text } })
-  /** A bot from the team: its latest answer, or its own page. Words typed before choosing go along to it. */
+  /** A bot from the team: its latest answer, or its own page; pressing the one on its own page goes back to all questions.
+   * Words typed before choosing go along to it. */
   const pick = (id: string) => {
+    if (id === open?.id && !run) return fresh(null)
     const carry = !open && asked && asked.id !== id && draft && !drafts[id] && !example
     update({ bot: id, shown: runs.find((r) => r.bot === id)?.key ?? null, ...(carry ? { drafts: { ...drafts, [asked.id]: '', [id]: draft } } : {}) })
   }
@@ -85,7 +87,7 @@ export default function DeskView({ meta }: { meta: Meta }) {
   else if (!list) {
     body = bots.error
       ? <Notice title="The bots did not load" action={<button type="button" className="btn btn-quiet btn-sm" onClick={bots.refresh}>Try again</button>}>{bots.error.message}</Notice>
-      : <div className="desk-body" aria-busy="true"><div className="panel desk-wait">{Array.from({ length: 9 }, (_, i) => <Skeleton key={i} h={44} />)}</div><div className="panel desk-wait"><Skeleton w={320} h={34} /><Skeleton w="60%" /><Skeleton h={220} /></div></div>
+      : <div className="desk-body" aria-busy="true"><div className="panel desk-wait"><Skeleton h={170} /></div><div className="panel desk-wait"><Skeleton h={58} /></div><div className="panel desk-wait"><Skeleton h={240} /></div></div>
   } else if (!list.length || !asked) body = <Notice title="No bots found">Bots are folders in agents/ with an agent.yaml. Add one, run `make map`, then reload.</Notice>
   else if (tab === 'flows') body = <Flows bots={all!} onPick={(id) => { if (id === 'screener') setState({ view: 'screener' }); else { setTab('ask'); pick(id) } }} />
   else body = (
@@ -94,35 +96,44 @@ export default function DeskView({ meta }: { meta: Meta }) {
       // Esc goes back to the first page; the report window and an open list handle their own
       if (e.key === 'Escape' && open && !e.defaultPrevented && !/^(TEXTAREA|INPUT)$/.test(t.tagName) && !t.closest('dialog')) fresh(null)
     }}>
-      <Team bots={list} picked={open?.id ?? null} runs={runs} shown={run?.key} avatars={avatars} onPick={pick}
-        onShow={(r) => update({ bot: r.bot, shown: r.key })} onNew={() => fresh(null)} />
-      <section className="panel desk-main" aria-label={open ? `Conversation with ${open.name}` : 'Ask the team'}>
-        {run && (
-          <header className="desk-head">
-            <Face id={run.bot} avatar={avatars[run.bot]} />
-            <div><h2>{run.botName}</h2><p className="mute"><RunState run={run} /></p></div>
-            {run.status === 'done' && run.result && <CopyButton text={run.result} />}
-            <button type="button" className="btn btn-quiet btn-sm" onClick={() => update({ report: run.key })}><ArrowUpRight size={14} strokeWidth={1.8} aria-hidden="true" />Open in a window</button>
-            <button type="button" className="btn btn-quiet btn-sm" onClick={() => fresh(run.bot)}><PenLine size={14} strokeWidth={1.8} aria-hidden="true" />New question</button>
-          </header>
-        )}
+      <Lineup bots={list} picked={open?.id ?? null} running={running} avatars={avatars} small={!!run} onPick={pick} />
+      <Composer title={open ? `Ask ${open.name}` : 'What do you want to know?'} tight={!!run} bot={asked} avatar={avatars[asked.id]} value={draft} onChange={(t) => write(asked.id, t)} onSend={send} running={running} focusKey={focusKey}
+        extra={run && run.status !== 'running' && !running && (
+          <div className="ak-next">
+            {run.status === 'done' && <button type="button" onClick={() => refill(run.bot, followUp(run.task, conclusion(run)))}><CornerDownRight size={14} strokeWidth={1.8} aria-hidden="true" />Ask a follow-up</button>}
+            <button type="button" onClick={() => refill(run.bot, run.task)}><RotateCcw size={13} strokeWidth={1.8} aria-hidden="true" />{run.status === 'done' ? 'Ask it again' : 'Try again'}</button>
+            {asksFor(run.bot).asks.filter((a) => fillAsk(a, target.symbol, target.tf) !== run.task).slice(0, 2).map((a) => (
+              <button key={a.label} type="button" onClick={() => { setExample({ bot: run.bot, ask: a }); write(run.bot, fillAsk(a, target.symbol, target.tf)); setFocusKey((k) => k + 1) }}>{a.label.replaceAll('{symbol}', target.symbol.split(':').pop()!)}</button>
+            ))}
+          </div>
+        )} />
+      <div className="desk-low" data-side={about || runs.length > 0 || undefined}>
         <p className="sr-only" role="status">{run && run.status !== 'running' ? (run.status === 'done' ? `${run.botName} has answered.` : `${run.botName} did not finish.`) : ''}</p>
-        <div className="desk-scroll" ref={scroller}>
-          {run ? <div key={run.key} className="desk-run arrive-fade" aria-busy={run.status === 'running'}><RunView run={run} bot={open} avatar={avatars[run.bot]} /></div>
-            : open ? <div key={open.id} className="arrive-fade"><BotPage bot={open} avatar={avatars[open.id]} meta={meta} target={target} onTarget={retarget} onAsk={ask} /></div>
-              : <div key="start" className="arrive-fade"><StartPage bots={list} avatars={avatars} meta={meta} target={target} onTarget={retarget} onAsk={ask} /></div>}
-        </div>
-        <Composer bot={asked} avatar={avatars[asked.id]} value={draft} onChange={(t) => write(asked.id, t)} onSend={send} running={running} focusKey={focusKey}
-          extra={run && run.status !== 'running' && !running && (
-            <div className="ak-next">
-              {run.status === 'done' && <button type="button" onClick={() => refill(run.bot, followUp(run.task, conclusion(run)))}><CornerDownRight size={14} strokeWidth={1.8} aria-hidden="true" />Ask a follow-up</button>}
-              <button type="button" onClick={() => refill(run.bot, run.task)}><RotateCcw size={13} strokeWidth={1.8} aria-hidden="true" />{run.status === 'done' ? 'Ask it again' : 'Try again'}</button>
-              {asksFor(run.bot).asks.filter((a) => fillAsk(a, target.symbol, target.tf) !== run.task).slice(0, 2).map((a) => (
-                <button key={a.label} type="button" onClick={() => { setExample({ bot: run.bot, ask: a }); write(run.bot, fillAsk(a, target.symbol, target.tf)); setFocusKey((k) => k + 1) }}>{a.label.replaceAll('{symbol}', target.symbol.split(':').pop()!)}</button>
-              ))}
+        {run ? (
+          <section className="panel desk-main" aria-label={`Conversation with ${run.botName}`}>
+            <header className="desk-head">
+              <h2>{run.botName}</h2>
+              <p><RunState run={run} /></p>
+              {run.status === 'done' && run.result && <CopyButton text={run.result} />}
+              <button type="button" className="btn btn-quiet btn-sm" onClick={() => update({ report: run.key })}><ArrowUpRight size={14} strokeWidth={1.8} aria-hidden="true" />Open in a window</button>
+              <button type="button" className="btn btn-quiet btn-sm" onClick={() => fresh(run.bot)}><PenLine size={14} strokeWidth={1.8} aria-hidden="true" />New question</button>
+            </header>
+            <div className="desk-scroll" ref={scroller}>
+              <div key={run.key} className="desk-run arrive-fade" aria-busy={run.status === 'running'}><RunView run={run} bot={open} avatar={avatars[run.bot]} /></div>
             </div>
-          )} />
-      </section>
+          </section>
+        ) : (
+          <div className="desk-main arrive-fade" key={open?.id ?? 'start'} ref={scroller}>
+            {open ? <BotPage bot={open} bots={all!} target={target} onAsk={ask} onBack={() => fresh(null)} /> : <StartPage bots={list} target={target} onAsk={ask} />}
+          </div>
+        )}
+        {(about || runs.length > 0) && (
+          <aside className="desk-side">
+            {about && <About meta={meta} target={target} onTarget={retarget} />}
+            {runs.length > 0 && <Answers runs={runs} shown={run?.key} onShow={(r) => update({ bot: r.bot, shown: r.key })} onNew={() => fresh(null)} />}
+          </aside>
+        )}
+      </div>
     </div>
   )
 

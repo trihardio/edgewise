@@ -240,7 +240,7 @@ def live_inputs(end: pd.Timestamp) -> dict[str, Any]:
     cfg = brief.config()
     # the three small sources first: when one is down, the forecast fails before any Binance request is spent
     fng, macro = brief.fng_series(10), predict.finished(predict.download(refresh=True), end)[list(MACRO)]
-    with urllib.request.urlopen(urllib.request.Request(STABLE_URL, headers={"User-Agent": "edgewise"}), timeout=60) as r:
+    with urllib.request.urlopen(urllib.request.Request(STABLE_URL, headers={"User-Agent": "lemma"}), timeout=60) as r:
         rows = json.loads(r.read(32 * 2**20))
     if not isinstance(rows, list) or len(rows) < 1000:  # a refusal can come back as HTTP 200
         raise RuntimeError("DefiLlama did not return the stablecoin supply history")

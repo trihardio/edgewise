@@ -20,6 +20,7 @@ async function feed(change = {}) {
   const server = http.createServer((req, res) => {
     seen.push(req.headers.authorization);
     if (req.url === '/feed') return res.end(JSON.stringify({ assets: [{ name: 'update.json', url: `${base}/m` }, { name: 'u.tar.gz', url: `${base}/f`, size: buf.length }] }));
+    if (req.url === '/moved') { res.writeHead(301, { Location: `${base}/feed` }); return res.end(); } // what GitHub answers after a repo is renamed
     if (req.url === '/m') return res.end(JSON.stringify(manifest));
     if (req.url === '/f') return res.end(buf);
     res.statusCode = 404;
@@ -38,6 +39,14 @@ test('a newer build is offered with its size and time, then unpacked', async () 
     assert.ok(f.seen.every((h) => h === 'Bearer t'));
     const code = await fetchUpdate(up, { token: 't', dir: path.join(f.tmp, 'new') });
     assert.equal(fs.readFileSync(path.join(code, 'src', 'a.py'), 'utf8'), 'x = 1\n');
+  } finally { f.close(); }
+});
+
+test('a renamed repo is followed, login included', async () => {
+  const f = await feed();
+  try {
+    assert.equal((await check({ built: 100, token: 't', feed: `${f.base}/moved` })).version, 'new');
+    assert.ok(f.seen.every((h) => h === 'Bearer t'));
   } finally { f.close(); }
 });
 

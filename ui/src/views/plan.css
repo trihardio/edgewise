@@ -3,11 +3,22 @@
 .plan-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 1fr); align-items: stretch; }
 @media (max-width: 1080px) { .plan-grid { grid-template-columns: 1fr; } }
 .plan-grid > .panel { padding-bottom: var(--s4); min-height: auto; }
-.plan-written { grid-column: 1 / -1; }
+.plan-written, .plan-say { grid-column: 1 / -1; }
 .plan .gate, .plan .kv { padding-inline: var(--s4); }
 .plan .notice, .plan .tests-skel { padding-inline: var(--s4); }
 
-/* the five steps */
+/* say your trade: the mic, the words, and what became of them */
+.plan-say-row { display: flex; align-items: center; gap: var(--s3); padding: var(--s2) var(--s4) 0; }
+.plan-say-row textarea { flex: 1; min-width: 0; resize: vertical; }
+.plan-say-row .btn { flex: none; }
+.plan-say .ask-mic { background: var(--raised); }
+.plan-say .ask-mic.is-on { background: var(--active); }
+.plan-say-state { padding: var(--s2) var(--s4) 0; color: var(--mute); font-size: var(--text-sm); line-height: 1.5; }
+
+/* the six steps */
+.plan-sym { display: flex; align-items: center; gap: var(--s2); width: 100%; text-align: left; cursor: pointer; }
+.plan-sym:hover { background: var(--hover); }
+.plan-sym > span { flex: 1; color: var(--mute); font-size: var(--text-xs); }
 .plan-steps { display: grid; gap: var(--s4); padding: var(--s2) var(--s4) 0; }
 .plan-step { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: var(--s3); align-items: start; }
 .plan-n {

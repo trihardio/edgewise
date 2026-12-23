@@ -16,7 +16,7 @@ _spec.loader.exec_module(heavy)
 
 @pytest.mark.parametrize("command", [
     ".venv/bin/python scripts/research/round19/fit.py --year 2025",
-    'cd "/a b/Edgewise" && PYTHONPATH=src .venv/bin/python -u scripts/research/x.py | tail -5',
+    'cd "/a b/Lemma" && PYTHONPATH=src .venv/bin/python -u scripts/research/x.py | tail -5',
     "PYTHONPATH=src .venv/bin/python -m lemma batch strategies/x.yaml",
     "make batch s=strategies/x.yaml",
     "make check && make test",
@@ -76,12 +76,12 @@ def test_inline_python_is_held_only_while_the_mac_is_full(tool, running, denied,
 
 def test_big_jobs_leaves_the_app_out():
     listing = """
-      1 /x/Edgewise/.venv/bin/python -
+      1 /x/Lemma/.venv/bin/python -
       2 .venv/bin/python scripts/research/a.py
-      3 /x/Edgewise/.venv/bin/python -c from multiprocessing.spawn import spawn_main
-      4 /x/Edgewise/.venv/bin/python -m uvicorn lemma.api.app:app
+      3 /x/Lemma/.venv/bin/python -c from multiprocessing.spawn import spawn_main
+      4 /x/Lemma/.venv/bin/python -m uvicorn lemma.api.app:app
       5 /Applications/Voicebox.app/voicebox-server
-      6 /x/Edgewise/.venv/bin/python -m lemma recall x"""
+      6 /x/Lemma/.venv/bin/python -m lemma recall x"""
     assert heavy.big_jobs(listing, lambda pid: 90 if pid == 6 else 900) == 2
 
 
@@ -91,8 +91,8 @@ def test_footprint_reads_this_process():
 
 
 def test_a_script_started_inside_a_research_folder_is_heavy():
-    assert heavy.is_heavy("../../../.venv/bin/python fit.py", "/x/Edgewise/scripts/research/round20")
-    assert not heavy.is_heavy(".venv/bin/python scripts/agent_map.py --check", "/x/Edgewise")
+    assert heavy.is_heavy("../../../.venv/bin/python fit.py", "/x/Lemma/scripts/research/round20")
+    assert not heavy.is_heavy(".venv/bin/python scripts/agent_map.py --check", "/x/Lemma")
 
 
 @pytest.mark.skipif(sys.platform != "darwin", reason="reads the Mac's own memory figure")

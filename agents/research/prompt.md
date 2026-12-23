@@ -22,7 +22,7 @@ Before anything else, run `python -m lemma pack <SYMBOL>` (or read the pack file
 code from free data in about 2 seconds: price, MA20/MA50, RVOL, breakout level, targets, supports, the Position Cost
 Distribution (average cost, profit ratio), flow by size tier over 5 sessions, three scenarios, an evidence matrix
 and a 0-10 checklist score. Every specialist uses these numbers as given and cites "research pack, <as_of>". Nobody
-re-derives them from the web. Its `notes` list what is missing and why. In your `edgewise` block, add
+re-derives them from the web. Its `notes` list what is missing and why. In your `lemma` block, add
 `"research": {"symbol": "<SYMBOL>"}` so the report draws the pack.
 
 The score already counts trend, momentum, volume, holder cost and flow: quote the score or its parts, never both as
@@ -81,7 +81,7 @@ The Desk format's headings, in its order, with this inside them (vault note [[An
      catalysts; the monitoring list for the next report (metric, now, wanted, alarm).
 - **Not checked:** the gaps, then the numbered sources.
 
-**Graphics carry the read** (Rassam, 2026-12-04: "way too much text"). The Stock analysis tab draws your `edgewise`
+**Graphics carry the read** (Rassam, 2026-12-04: "way too much text"). The Stock analysis tab draws your `lemma`
 block and folds the written answer under it, so the block must stand alone: `grades` for the component table,
 `cases` for the bull and bear points, `valuation` for the fair value ranges, `timeline` for dated catalysts, `bars`
 for the track record against the index, `chart` levels for the plan. Keys and limits: `agents/_desk/report.md`.

@@ -635,7 +635,7 @@ def write_report(job: dict[str, Any]) -> str:
                else f"last {int(job['oos'] * 100)}% of each stock's bars."))
     L = ["---", "type: backtest", f'strategy: "[[{job["name"]}]]"', f"symbols: [{m['prefix']} {job['universe']}]",
          f"timeframe: {job['tf']}", f"period: {job['start']} → latest closed bar", "engine: native batch",
-         f"verdict: {(s or {}).get('verdict_word', 'iterate')}", f"tags: [backtest, {mk}, batch]", "source: edgewise",
+         f"verdict: {(s or {}).get('verdict_word', 'iterate')}", f"tags: [backtest, {mk}, batch]", "source: lemma",
          f"updated: {day}", "---", f"# {title}", "",
          f"**Pooled result: {(s or {}).get('verdict', 'no result')}**", "", head, ""]
     if s:

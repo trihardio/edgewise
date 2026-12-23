@@ -1,4 +1,4 @@
-// The report window's visuals, drawn from the answer's checked `edgewise` block (desk/answer.ts): stat tiles, a real
+// The report window's visuals, drawn from the answer's checked `lemma` block (desk/answer.ts): stat tiles, a real
 // candle chart with the levels, bar comparisons, a score breakdown and a checklist. Colours are tokens; text stays in
 // text tokens and status always comes with an icon and words, never colour alone.
 import { CandlestickSeries, createChart, CrosshairMode, HistogramSeries, LineSeries, LineStyle } from 'lightweight-charts'

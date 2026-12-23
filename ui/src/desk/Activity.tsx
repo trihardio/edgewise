@@ -8,7 +8,7 @@
 import { Brain, Check, FileText, FolderSearch, Globe, ListChecks, PenLine, Search, Square, Terminal, Users, Wrench, X, type LucideIcon } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import type { Bot } from '../api'
-import { catches, current, focusOf, inWords, lanes, lately, notesTouched, phases, plainRows, prettySub, tally, type Lane, type Phase, type Step, type StepKind } from './live'
+import { catches, current, focusOf, inWords, lanes, lately, notesTouched, pageText, phases, plainRows, prettySub, tally, type Lane, type Phase, type Step, type StepKind } from './live'
 import { fmtDuration, stopRun, useNow, type Run } from './runs'
 import { BrainTrail } from './BrainTrail'
 import { DocReader } from './DocReader'
@@ -256,7 +256,7 @@ export function Activity({ run, bot, avatar }: { run: Run; bot?: Bot; avatar?: s
         <div className="act-theatre">
           <Theatre kind={kind} pane={!!focus} still={still} catches={catches(run.steps)}
             notes={notesTouched(run.steps).map((n) => n.path.split('/').pop()!.replace(/\.md$/, ''))}
-            helpers={lanes(run.steps, run.bot, bot?.subagents.map((s) => s.name) ?? [])} words={toWrite} />
+            helpers={lanes(run.steps, run.bot, bot?.subagents.map((s) => s.name) ?? [])} words={toWrite} page={pageText(run.steps)} />
           {focus && <StepView key={focus.id} step={focus} still={still} />}
         </div>
       )}

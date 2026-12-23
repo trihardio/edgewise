@@ -325,6 +325,30 @@ def test_calendar_parse_orders_events_and_skips_undated_ones():
         calendar.parse({"error": "rate limited"})
 
 
+@pytest.mark.parametrize("first", [OSError("dropped"), pd.DataFrame({"Close": []})])
+def test_closes_asks_yahoo_twice_then_gives_up(monkeypatch, first):
+    import yfinance as yf
+
+    good = pd.DataFrame({"Close": [1.0, 2.0]}, index=pd.date_range("2026-12-21", periods=2, tz="America/New_York"))
+    answers = [first, good, first, first]
+
+    class Ticker:
+        def __init__(self, symbol): ...
+
+        def history(self, **kw):
+            a = answers.pop(0)
+            if isinstance(a, Exception):
+                raise a
+            return a
+    monkeypatch.setattr(yf, "Ticker", Ticker)
+    monkeypatch.setattr(api.q_data, "_memo", {})
+    monkeypatch.setattr(api.q_data.time, "sleep", lambda s: None)
+    assert api.q_data.closes("ES=F").tolist() == [1.0, 2.0] and len(answers) == 2
+    with pytest.raises((OSError, DataError)):
+        api.q_data.closes("NQ=F")
+    assert not answers and "NQ=F" not in api.q_data._memo  # a failure is never remembered
+
+
 # ── routes ───────────────────────────────────────────────────
 @pytest.fixture
 def client():

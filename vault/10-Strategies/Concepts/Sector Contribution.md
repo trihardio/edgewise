@@ -23,7 +23,7 @@ move together). Concentration is the same arithmetic applied to single stocks. S
 [[Market Breadth]] for how many stocks take part in a move. Market: [[IDX]]. Measured result: [[2026-11-26 IDX sector contribution to index moves]].
 
 ## Objective detection rule
-All causal. Day t uses weights known at the close of t-1 (`edgewise/quant/sectors.py`, tested in `tests/test_quant_sectors.py`).
+All causal. Day t uses weights known at the close of t-1 (`lemma/quant/sectors.py`, tested in `tests/test_quant_sectors.py`).
 1. Adjusted close per stock for returns; unadjusted close x listed shares for market cap.
 2. `weight(i, t) = cap(i, t-1) / sum of caps at t-1` over stocks with a cap.
 3. `contribution(s, t) = sum over i in s of weight(i, t) x return(i, t)`. A stock with no price that day adds 0.

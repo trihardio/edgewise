@@ -13,6 +13,7 @@ import { BigMoment } from './components/BigMoment'
 import { Notifications } from './components/Notifications'
 import { UpNext } from './components/UpNext'
 import { SymbolSearch } from './components/SymbolSearch'
+import { Tour } from './tour/Tour'
 import { Notice, usePresence } from './components/ui'
 import { fmtClock, tzAbbrev } from './lib/format'
 import { GlobalKeys } from './lib/keymap'
@@ -218,6 +219,7 @@ export default function App() {
       <BigMoment />
       <ShortcutSheet />
       <GlobalKeys meta={m} />
+      <Tour />
       <Suspense fallback={null}><Theo /></Suspense>
     </div>
     {splash}

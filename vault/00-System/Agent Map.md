@@ -1,7 +1,7 @@
 ---
 type: system
 generated: true
-generated_at: 2026-12-23 19:48 UTC
+generated_at: 2026-12-23 20:30 UTC
 tags: [system, agents]
 ---
 # Agent Map
@@ -702,14 +702,14 @@ flowchart TD
 |---|---|---|---|
 | read-the-app | self |  | Pick the 1-4 app reads that answer the question (the prompt's map) and run them with `python -m lemma app PATH`. Read the vault note behind any model you quote, so you know its measured record.  |
 | check-the-web | self |  | 2-4 web searches for what the app cannot hold: news, central-bank guidance, forecasts by named banks, each with its date. Skip it when the question is only about the app's own numbers.  |
-| answer | self |  | Plain-words answer in the Desk report format, ending with the `edgewise` data block for the charts. |
+| answer | self |  | Plain-words answer in the Desk report format, ending with the `lemma` data block for the charts. |
 
 | Subagent | Model | Job | Tools |
 |---|---|---|---|
 
 **Knowledge** (vault notes read, with their use): lead: [[World Week Report]] (method), [[2026-12-08 Weekly direction model]] (evidence), [[2026-12-05 GARCH forecasts, measured]] (evidence), [[Forex]] (context), [[Commodities]] (context), [[US]] (context), [[IDX]] (context), [[Crypto]] (context), [[Data Sources]] (source), [[IDX Stock Analysis Metrics]] (method), [[Earnings Quality]] (method), [[Balance Sheet Stress]] (method), [[Bagger Readiness Score]] (context), [[Scale-In and Stop on Close]] (context), [[Special Situations (PKPU)]] (context), [[IDX Stock Analysis Sources]] (source), [[Position Cost Distribution]] (method), [[Strategy Grades]] (evidence)
 
-**Outputs:** an answer in the chat panel (Markdown plus the `edgewise` chart block); nothing is written to the vault
+**Outputs:** an answer in the chat panel (Markdown plus the `lemma` chart block); nothing is written to the vault
 
 ### News Desk
 

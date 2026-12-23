@@ -14,9 +14,9 @@
       "type": "shell",
       "command": "make api",
       "isBackground": true,
-      "presentation": { "reveal": "silent", "group": "edgewise-app", "panel": "dedicated" },
+      "presentation": { "reveal": "silent", "group": "lemma-app", "panel": "dedicated" },
       "problemMatcher": {
-        "owner": "edgewise-api",
+        "owner": "lemma-api",
         "pattern": { "regexp": "^__never_matches__$" },
         "background": { "activeBegins": true, "beginsPattern": "Will watch for changes|Started reloader process", "endsPattern": "Application startup complete|Uvicorn running on" }
       }
@@ -26,9 +26,9 @@
       "type": "shell",
       "command": "make ui",
       "isBackground": true,
-      "presentation": { "reveal": "silent", "group": "edgewise-app", "panel": "dedicated" },
+      "presentation": { "reveal": "silent", "group": "lemma-app", "panel": "dedicated" },
       "problemMatcher": {
-        "owner": "edgewise-ui",
+        "owner": "lemma-ui",
         "pattern": { "regexp": "^__never_matches__$" },
         "background": { "activeBegins": true, "beginsPattern": "terminal-ui@|vite", "endsPattern": "Local:\\s+http" }
       }

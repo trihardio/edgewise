@@ -35,7 +35,7 @@ workflow:
       its date. Skip it when the question is only about the app's own numbers.
   - step: answer
     run: self
-    note: Plain-words answer in the Desk report format, ending with the `edgewise` data block for the charts.
+    note: Plain-words answer in the Desk report format, ending with the `lemma` data block for the charts.
 
 knowledge:
   method: ["World Week Report"]
@@ -44,4 +44,4 @@ knowledge:
   source: ["Data Sources"]
 
 outputs:
-  - an answer in the chat panel (Markdown plus the `edgewise` chart block); nothing is written to the vault
+  - an answer in the chat panel (Markdown plus the `lemma` chart block); nothing is written to the vault

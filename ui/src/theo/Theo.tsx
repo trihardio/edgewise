@@ -5,6 +5,7 @@
 import { ArrowUp, Maximize2, Minimize2, PenLine, Square, X } from 'lucide-react'
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
 import { api, ApiError } from '../api'
+import { DeskMarkdown } from '../components/DeskMarkdown'
 import { usePresence } from '../components/ui'
 import { StepList } from '../desk/Activity'
 import { applyEvent, current, finishAll, inWords } from '../desk/live'
@@ -15,6 +16,8 @@ import { Face, Sprite } from '../desk/Sprite'
 import { BOT_NAME } from '../lib/bot'
 import { EDGES, fitBox, pullBox, type Box, type Room } from '../lib/box'
 import { setState, useStore } from '../lib/store'
+import { pointAt, startTour } from '../tour/go'
+import { openMark, placeAsked, tourAsked, wayTo } from '../tour/places'
 import './theo.css'
 
 const BOT = 'lemma'
@@ -33,6 +36,8 @@ function storedBox(): Box | null { // an older version kept only x and y
   } catch { return null }
 }
 const EXAMPLES = [
+  'Show me around',
+  'Where is the world week?',
   'Will the US dollar strengthen or weaken over the next year?',
   'Where could gold trade in a year, and what drives it?',
   'What does the bond market say about a recession?',
@@ -43,6 +48,17 @@ function taskFor(turns: Run[], question: string): string {
   if (!past.length) return question
   const lines = past.map((t) => `Q: ${t.task}\nA: ${parseAnswer(t.result ?? '').body.slice(0, CONTEXT_CHARS)}`)
   return `Earlier in this chat:\n${lines.join('\n\n')}\n\nNew question: ${question}`
+}
+
+/** The answer, and a button for the place in the app it names. */
+function Answer({ run }: { run: Run }) {
+  const { text, place } = openMark(run.result ?? '')
+  return (
+    <>
+      {place ? <DeskMarkdown source={text} /> : <AnswerView run={run} pack={false} />}
+      {place && <button type="button" className="btn btn-quiet btn-sm theo-open" onClick={() => pointAt(place)}>Show me {place.name}</button>}
+    </>
+  )
 }
 
 function Working({ run }: { run: Run }) {
@@ -136,6 +152,16 @@ export default function Theo() {
   function ask(question: string) {
     const q = question.trim()
     if (!q || busy) return
+    // where something is, or the walkthrough: answered here at once, without a run on the Claude plan, by going there
+    const place = placeAsked(q), tour = !place && tourAsked(q)
+    if (place || tour) {
+      const now = Date.now()
+      setTurns((ts) => [...ts, { key: now, bot: BOT, botName: NAME, task: q, started: now, status: 'done', steps: [], duration: 0,
+        result: place ? `**${place.name}** is open now. Next time: ${wayTo(place)}\n\n[open:${place.id}]` : 'Here is the walkthrough. Ask for it again any time with "Show me around".\n\n[open:today]' }])
+      setDraft('')
+      if (place) pointAt(place); else startTour()
+      return
+    }
     const run: Run = { key: Date.now(), bot: BOT, botName: NAME, task: q, started: Date.now(), status: 'running', steps: [] }
     const task = taskFor(turns, q)
     setTurns((ts) => [...ts, run])
@@ -229,7 +255,7 @@ export default function Theo() {
                 {t.status === 'error' && (
                   <p className="theo-error" role="alert">{t.error}{t.hint ? <small>{t.hint}</small> : null}</p>
                 )}
-                {t.status === 'done' && <AnswerView run={t} pack={false} />}
+                {t.status === 'done' && <Answer run={t} />}
               </article>
             ))}
           </div>

@@ -26,10 +26,17 @@ import '../desk/report.css'
 import './brief.css'
 import { takeHandoff } from '../lib/handoff'
 
+type Page = 'brief' | 'crypto' | 'week' | 'stock' | 'coin'
+/** The strip: whole markets first, then one name at a time. The group's word saves repeating it in every tab. */
+const TABS: [group: string, tabs: [Page, label: string, full: string][]][] = [
+  ['Markets', [['brief', 'IDX', 'IDX brief'], ['crypto', 'Crypto', 'Crypto brief'], ['week', 'World', 'World week']]],
+  ['Analysis', [['stock', 'Stock', 'Stock analysis'], ['coin', 'Coin', 'Coin analysis']]],
+]
+
 export default function BriefView() {
   const meta = useQuery<Meta>('meta', api.meta)
   const tz = meta.data?.display_timezone ?? 'Asia/Jakarta'
-  const [page, setPage] = useState<'brief' | 'stock' | 'coin' | 'crypto' | 'week'>(() => (takeHandoff('brief-page') === 'stock' ? 'stock' : 'brief'))
+  const [page, setPage] = useState<Page>(() => (takeHandoff('brief-page') === 'stock' ? 'stock' : 'brief'))
   const [date, setDate] = useState<string | undefined>() // undefined: the newest saved brief
   const [fresh, setFresh] = useState<Brief | null>(null) // the result of a rebuild, shown in place of the newest brief
   const [rebuilding, setRebuilding] = useState(false)
@@ -163,11 +170,14 @@ export default function BriefView() {
           </button>
         )}
         <nav className="bf-tabs" role="tablist" aria-label="Brief">
-          <button type="button" role="tab" aria-selected={page === 'brief'} onClick={() => setPage('brief')}>IDX brief</button>
-          <button type="button" role="tab" aria-selected={page === 'stock'} onClick={() => setPage('stock')}>Stock analysis</button>
-          <button type="button" role="tab" aria-selected={page === 'coin'} onClick={() => setPage('coin')}>Coin analysis</button>
-          <button type="button" role="tab" aria-selected={page === 'crypto'} onClick={() => setPage('crypto')}>Crypto brief</button>
-          <button type="button" role="tab" aria-selected={page === 'week'} onClick={() => setPage('week')}>World week</button>
+          {TABS.map(([group, tabs]) => (
+            <span key={group} role="presentation" className="bf-group">
+              <small aria-hidden="true">{group}</small>
+              {tabs.map(([id, label, full]) => (
+                <button key={id} type="button" role="tab" aria-selected={page === id} aria-label={full} title={full} onClick={() => setPage(id)}>{label}</button>
+              ))}
+            </span>
+          ))}
         </nav>
       </PageBar>
       <div className="page-body">

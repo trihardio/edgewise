@@ -1,8 +1,8 @@
 # TradingView export (one-time, 2026-11-23)
 
 Rassam's own TradingView setup, read once from TradingView Desktop through the TradingView MCP (Chrome DevTools
-Protocol on localhost:9222) so Edgewise can copy it on its own free stack (Lightweight Charts + Yahoo / Binance data).
-Edgewise does not read TradingView at runtime; Rassam is on TradingView's free plan.
+Protocol on localhost:9222) so Lemma can copy it on its own free stack (Lightweight Charts + Yahoo / Binance data).
+Lemma does not read TradingView at runtime; Rassam is on TradingView's free plan.
 
 | File | What |
 |---|---|
@@ -16,7 +16,7 @@ Edgewise does not read TradingView at runtime; Rassam is on TradingView's free p
 | `drawing-templates-2026-11-27.json` | Rassam's 45 named drawing templates (the "Template" menu of each drawing's settings) on 10 tools: trend line 16 (BOS, CHoCh, MSS, OB, TP1-3…), rectangle 12 (Demand, Supply, FVG, IFVG, ORDER BLOCK…), fib retracement 4, horizontal line and ray, parallel channel, trend-based fib extension, Elliott impulse, long and short position. Read once with GET requests from TradingView Desktop; used by the chart's drawing dialogs. Refresh with `node scripts/pull_tradingview_templates.mjs config/tradingview/drawing-templates-<date>.json` while TradingView Desktop runs with CDP on port 9222. |
 
 Not exported: the source of Rassam's own script "Fib + Elliott Wave Strategy" (`USER;1d1a94a80e…`). TradingView
-closed before the read. Copy it from TradingView's Pine editor into `config/tradingview/pine/` if Edgewise should port it.
+closed before the read. Copy it from TradingView's Pine editor into `config/tradingview/pine/` if Lemma should port it.
 
 Key values, for quick reference:
 - Chart: background rgba(15,15,15,1), grid rgba(74,74,74,0.06), crosshair #9598A1, scale text #B2B5BE, timezone Asia/Jakarta.

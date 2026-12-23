@@ -10,11 +10,11 @@ tags: [system, dev]
 - [ ] Show the 25 round 19 accounts in the app: `books` in `GET /api/forward-bot` (D-220), WIN and MOONSHOT apart; the redesign tab has the details
 - [ ] 1 January 2027: confirm IDX's price limits in `config/markets.yaml`; redo the 2027 picks of Flow machine and the rotation books (commands in `scripts/research/round19/STATE.md`)
 - [ ] 31 March 2027: refit the ML models (`wiring_ml/train.py 2027Q2`), or the ML book and Winner picker stop with an error; the same each quarter
-- [ ] Round 19 faults still open: the 5% open-risk cap and the margin check are not enforced on the old paper account; the grades of NASDAQ Gap Drift and Harmonic rest on today's Nasdaq-100 list; Listing Decay Short's live age misses perp-only coins
-- [ ] Rassam's call: turn off the finance plugins `equity-research`, `earnings-reviewer`, `market-researcher` in this project (unused in its chats, loaded in each one). Then measure a new chat's starting tokens (D-213)
+- [ ] Round 19 faults still open: the 5% open-risk cap and the margin check are not enforced on the old paper account; the grades of NASDAQ Gap Drift and Harmonic rest on today's Nasdaq-100 list; Listing Decay Short's live age misses perp-only coins The cap and the margin check are not faults: Rassam took them off paper on 2026-11-29 (D-108), so they stay off unless he says otherwise.
+- [x] Rassam's call: turn off the finance plugins `equity-research`, `earnings-reviewer`, `market-researcher` in this project (unused in its chats, loaded in each one). Then measure a new chat's starting tokens (D-213) Off 2026-12-24 on his word (D-235). A new chat's starting tokens are not measured yet.
 - [ ] Rassam's call from the redesign (D-216): should the Research Analyst always run its full team? 8 of 12 saved answers skipped it; since 2026-12-22 it must say so. A full run costs more plan usage
-- [ ] Forward bot screen: the overdue message still says checks wait while the lid is shut (`ui/src/screener/ForwardBot.tsx`); since D-217 they wait only while the Mac sleeps or dark-wakes. Fix the sentence, then `make ui-build`
-- [ ] Quant: the S&P 500 row (ES) shows no prices on 2026-12-22 while Nasdaq and Russell do; find out why
+- [x] Forward bot screen: the overdue message still says checks wait while the lid is shut (`ui/src/screener/ForwardBot.tsx`); since D-217 they wait only while the Mac sleeps or dark-wakes. Fix the sentence, then `make ui-build` Done 2026-12-24 (D-235).
+- [x] Quant: the S&P 500 row (ES) shows no prices on 2026-12-22 while Nasdaq and Russell do; find out why 2026-12-24 (D-235): prices were back; one failed Yahoo call blanked the row for 15 minutes. It now asks twice and logs the reason. The failure of the 22nd itself left no trace.
 - [ ] Rassam's calls left open by round 18 (D-215; trend on paper and the 1R target were settled in D-217): the IDX profit book F2 on paper, unpassed, after its share counts are fixed; the 4-hour-close stop logged as a shadow exit on the listing short; the two grading changes in `scripts/research/round18/audit/` (`drawdown.diff`, `mc_gate.diff`).
 - [ ] Forecast log gaps (round 18): 146 of 507 hourly forecasts and 4 of 9 IHSG 08:45 calls were missed, so challengers take longer to judge. Probably the Mac asleep; not checked.
 - [ ] Rassam's calls left open by round 17 (D-214; the lid rule was settled in D-217): the IDX calm breakout (A) on paper at 0.25% although it failed its drawdown limit (recommended: no); a place on a screen for the Crypto Flow Book and [[Crypto Trend Majors]] (both run with no screen today).
@@ -68,6 +68,9 @@ tags: [system, dev]
 
 
 ## Next
+- [ ] Rassam: run `scripts/rename_folder.sh` in Terminal with every Claude tab, VS Code and the desktop app closed (project folder Edgewise to Lemma). Tested on copies only; run `make map` afterwards.
+- [ ] Rassam's call: delete `~/edgewise-undo-2026-12-23` (81 MB, the only undo copy from before the code was renamed)? Asked 2026-12-24, no answer yet.
+- [ ] After the release: check the walkthrough and the storage move (`desktop/home.js`) in an installed app on Mac and Windows, and the page crawler in one live paid run.
 - [ ] Rerun the saved IDX batch jobs that grade the live scan's strategies (v10, Alt v4, Calm v5 and the rest) with one tick of slippage, so the Screener's grades match the engine since D-182 (about 0.09R a trade less; five of six still pass in round 12)
 - [ ] Watch B1, the early exit on crypto swing plans (D-182): it runs on paper with its gate not passed; read its closed trades against the same plans' stop-and-target result once there are 30
 - [ ] API open files (D-185): the limit is 4096 now, but pipes and sockets grew all day before 2026-12-10; count the worker's pipes, sockets and yfinance handles after a day up and find the cause if they climb
@@ -139,6 +142,8 @@ tags: [system, dev]
 
 
 ## Done
+- [x] Desk tab redrawn: the team in a row, one box under it, steps from left to right, the whole team on the map (D-235), 2026-12-24
+- [x] New people can find their way (D-236, 2026-12-24): a walkthrough over all 13 screens, Pip answers "where is ...?" and opens it, the coin can be changed on Plan, a trade can be spoken, Brief tabs regrouped, a page crawler while a bot reads, and Edgewise is Lemma everywhere, GitHub included.
 - [x] Round 20 finished (D-234), 2026-12-24: eighteen strategies on paper and in the Strategy Tester, two of them from the insider data (Big Money Lean, Team & Fund Exit). Three weak spots in shared paper code fixed. The Physical book stays off: Rassam skipped its api.data.gov key.
 - [x] Seven round 20 strategies on paper and in the Strategy Tester (D-233), 2026-12-23. Two old faults that could have moved paper accounts are fixed. Open: the round itself is still running
 - [x] A moving stage while a Desk bot works: spider web, book, brain, columns, quill, helpers (D-231), 2026-12-23. One real News Desk run watched on it; it also drew the answer's chart
@@ -149,12 +154,12 @@ tags: [system, dev]
 - [x] Red terminal look, thinking bots on Opus 5.6, fast Strategy Tester (D-219), 2026-12-22, released in `539f313`: command line, function strip, hero drawn from live watchlist prices, tiled panes; 19 bots and subagents moved to Opus; strategy list, grades and batch history kept in memory (`core/memo.py`)
 - [x] Round 19 (D-220, D-221), 2026-12-22 to 23: [[2026-12-22 Strategies round 19]]. 25 strategies on paper, the 20 old IDX near misses closed at the open of 23 December, Polymarket price history repaired, bot prompts and memory back without the old strategy limits
 - [x] UI redesign and bot thinking (D-216), 2026-12-22: graphite look, new opening, four menus, Today, Explain mode with a glossary, a Desk that starts from a question, sharper prompts for all 12 bots. Rules: `ui/DESIGN.md`
-- [x] Project memory (D-213), 2026-12-22: [[Start Here]] and `edgewise recall`, so a new chat reads one page and searches the rest; "saveall" now refreshes every outdated MD
+- [x] Project memory (D-213), 2026-12-22: [[Start Here]] and `lemma recall`, so a new chat reads one page and searches the rest; "saveall" now refreshes every outdated MD
 - [x] Trigger word "saveall" (D-210), 2026-12-22: obvault plus an entry in [[Handoff]], for when Rassam closes a tab; `CLAUDE.md` tells new tabs to read it
 - [x] Round 17 (D-208, D-209, D-211, D-212, D-214), 2026-12-22: started from the live ledger, not from chart rules. [[Crypto Flow Book]] passes its unseen read and runs on paper; both bots trade only strategies that passed; limit plans and near-misses are off, 14 leftover orders cancelled. Win rates above 65%: IDX A 69.2% and B 67.5%, both losing outside 2021 and 2025. Hedged pairs: the crash-gap inventory passes but is small; funding carry, hot funding and both funding-gap books fail. [[2026-12-22 Strategies round 17]]
 - [x] Round 16 (D-206, D-207), 2026-12-22: route C. IDX red traced to the near-miss route and switched off; NQ/ES, crypto and IDX labs (89 versions) pass nothing; five passes at a 5% bar on NQ (0 and 1 of 5); every-coin panel built (Binance 682, Bybit-only 174); [[IDX research ledger]] written
 
-- [x] Graphify MCP connected (D-200), 2026-12-13: hosted code graph at user scope, signed in, GitHub app on trihardio; edgewise and lectern indexed, flow indexing. Rassam's rule: every window reads the vault and Graphify (`~/.claude/CLAUDE.md`, repo `CLAUDE.md` step 5). In SECURITY.md (always-on about 640 tokens).
+- [x] Graphify MCP connected (D-200), 2026-12-13: hosted code graph at user scope, signed in, GitHub app on trihardio; lemma and lectern indexed, flow indexing. Rassam's rule: every window reads the vault and Graphify (`~/.claude/CLAUDE.md`, repo `CLAUDE.md` step 5). In SECURITY.md (always-on about 640 tokens).
 - [x] LIT NQ on paper (D-198), 2026-12-13: the NQ stack of [[LIT AMD Inducement]] runs as an unpassed paper-route test (0.25% of the commodity paper account, kill at −5R or 30 trades under 0R) from `forwardtest/lit_nq.py`. The research rule is copied unchanged. Each New York session is judged the evening after on LSE Data 1m (the backtest's source; Yahoo NQ=F matched it to the tick on 36% of bars). A day-by-day replay of 2017-26 gives round 3's 74 + 75 trades exactly; 37 tests. First session Monday 2026-12-14; API `GET /api/forward-bot` → `lit_nq`, no UI panel.
 - [x] LIT AMD inducement (D-197), 2026-12-13: restnnn's TikTok strategy codified (PREREG hashed) and tested on NQ, ES-SMT, four forex majors (LSE Data 1m 2017-26, new to the project) and BTC/ETH, alts and memecoins; 80 versions, 1 Opus reviewer (8 fixes, no lookahead). All 30 literal versions lose on design (about 0R before costs); the NQ stack (F-BOS, NY AM, POI, break-even, cost cap) made +0.164R on 2023-26 validation, 4 of 4 years, but fails 2 of 13 paper-route items, so not on paper. [[2026-12-13 LIT AMD research]]
 - [x] IDX forward bot on every IHSG stock (D-193), 2026-12-13: one scan for the bot, the Screener IDX tab and the Brief picks covers every stock that traded in the last 20 sessions (843 per kind on the 11 Dec bars), swing and intraday; stocks with no trade on their last bar are skipped; every fired IDX row is kept past the 60-row cap. The bot takes every setup (Haiku only rates confidence, unrated = low size) and buys the Brief's near-misses at market at the low size, labelled untested and judged apart in the brief (no Improve request, out of the paper-route record). Dry run 11 Dec: 0 fired (bear regime gate, D-190), 19 near-misses.
@@ -429,7 +434,7 @@ tags: [system, dev]
 - [x] Look reworked to the previous Two-Block Print design: darker warm ground with a pastel-red tint, seals, hairline panels; movers ticker mounted (D-012)
 - [x] Chart loads older history as you scroll left: 500-bar pages via `/api/candles?end=`, joined onto the live window without gaps (D-021)
 - [x] Left drawing toolbar copied from Rassam's TradingView screenshot: same slots and groups, hover flyouts (horizontal line, short), stay in drawing mode, lock drawings, zoom in (D-021)
-- [x] Desk report window: verdict, stat tiles, candle chart with levels, bar comparisons, score, checks, typeset answer; bots add an `edgewise` JSON block on Desk runs (`agents/_desk/report.md`, D-016)
+- [x] Desk report window: verdict, stat tiles, candle chart with levels, bar comparisons, score, checks, typeset answer; bots add a `lemma` JSON block on Desk runs (`agents/_desk/report.md`, D-016)
 - [x] IDX round 5: stock-clustered grade cap (52-Week v8 and Alt v3 at A), `exit.manage` partials / break-even / ATR trail, picks with trade grade, risk, Days per TP, IHSG chart from 1995, two new swing strategies at C; every new hourly version failed out of sample (D-093)
 
 ## Parked

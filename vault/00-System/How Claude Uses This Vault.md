@@ -11,7 +11,7 @@ and what failed. Prompts stay short because the knowledge lives here.
 ## What to read, by task
 | Task | Read first |
 |---|---|
-| Any task | [[Start Here]], then `edgewise recall "words"` for the decisions and tests that touch the task (D-213) |
+| Any task | [[Start Here]], then `lemma recall "words"` for the decisions and tests that touch the task (D-213) |
 | Research a symbol | `20-Markets/<market>`, `30-Research/<symbol>` (if it exists), [[Data Sources]] |
 | Design or change a strategy | [[ICT]] / [[SMC]] / [[Orderflow]] / [[Other Frameworks]] / [[Quant]], `10-Strategies/Concepts/*`, existing specs in `10-Strategies/Strategies` |
 | Write strategy code | the strategy spec, the concept notes it links, `config/markets.yaml` |

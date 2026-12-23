@@ -263,7 +263,7 @@ export function ForwardBot({ tz, onState, market = 'crypto' }: { tz: string; onS
           <div>
             <dt>Next</dt>
             <dd>{next ? `Check ${next}` : 'No check planned'}</dd>
-            <dd>{next === 'overdue' ? 'Checks wait while this Mac\'s lid is shut. Open it and the check starts.' : bot.running ? 'May open new paper orders; Pause stops that.' : 'Press Play to start checking.'} Open trades keep their stops and targets.</dd>
+            <dd>{next === 'overdue' ? 'Checks wait while this computer is asleep. Wake it and the check starts.' : bot.running ? 'May open new paper orders; Pause stops that.' : 'Press Play to start checking.'} Open trades keep their stops and targets.</dd>
           </div>
         </dl>
       ) : q.loading ? <div className="fb-wait" aria-hidden="true">{[0, 1].map((i) => <Skeleton key={i} h={22} />)}</div>

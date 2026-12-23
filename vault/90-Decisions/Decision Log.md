@@ -6166,3 +6166,38 @@ improve on those visualizations because right now they look like terrible".
   - A cut-off price list from Binance is now an error. Before, every coin without a price counted as delisted and would have been closed.
   - A day Yahoo loses is rebuilt when most names lack it. Before, one name that still had it stopped the repair for all.
   - Books that trade at the close know that New York stops at 13:00 on 3 July, 24 December and the day after Thanksgiving.
+
+## D-235 · The Desk tab redrawn: the team stands in a row, one box under it, no empty halves (2026-12-24)
+- **Asked by Rassam:** "fully improve all of the UI on the deskbot tab, because right now it looks like ass".
+- **What was wrong:** the first page was a chat column floating in empty space with every face drawn twice, a bot's page was half empty, the
+  headings of "How they work" lay over their own text, and the Workflow map opened with its top and bottom cut off.
+- **Ask:** the eleven bots stand full size on one floor line (`desk/Team.tsx` `Lineup`); pressing one opens its page, pressing it again goes back.
+  The box sits under them and never moves. Below: sixteen questions in four panels, and the chart of the symbol the questions are about. While
+  an answer is open the row shrinks to a strip of heads. A question reads as the first line of its answer, not as a chat bubble (Pip's panel keeps its bubbles).
+- **A bot's page:** its job, its questions, its steps and every helper, all open.
+- **How they work:** one row a bot and a workflow, steps from left to right on a line, one mark for each helper that works on a step
+  (`Track` in `desk/Flows.tsx`, also on a bot's page).
+- **Workflow map:** the overview is laid out in two columns inside the app (`twoColumns` in `desk/mapGeometry.ts`); `docs/agent-canvas.html` is unchanged.
+- **Kept:** every bot, question, button, shortcut and text. The sprites are 32 dots wide, so they are only shown at whole multiples.
+- **Same day, small fixes:** the bot screen says late checks wait while the computer sleeps (D-217), not while the lid is shut. `quant.data.closes`
+  asks Yahoo twice before it gives up, and a row without prices now leaves its reason in the API log. The three finance plugins are off in this project
+  only (`.claude/settings.local.json`).
+- **Not changed:** the 5% open-risk cap stays off on paper. It is no fault: Rassam ordered it on 2026-11-29 (D-108), and said again on
+  2026-12-24, after hearing what it does: "ok keep it off for paper". Do not list it as a fault again.
+
+## D-236 · A walkthrough for new people, Pip knows where everything is, a spoken trade plan, and Lemma everywhere (2026-12-24)
+**accepted** · Rassam: "I want this to be like everyone can understand it", "make Pip be able to kind of answer where everything is",
+"rename everything to lemma ... also the GitHub repo".
+- **Walkthrough** (`ui/src/tour/`): offers itself on the first visit, 41 stops over 13 screens, with a hole in a dark layer, an arrow and plain words. Back, Next, Skip this
+  screen, End. Again from the Today screen, the menu, or by asking Pip "show me around".
+- **Pip:** "where is the world week?" is matched in the browser from the same list (`tour/places.ts`), opens the place and points at it, without a Claude call. Other wordings
+  go to the bot, whose prompt holds the list; its answer can end with a button that goes there. The name Pip stays for now: Rassam is not fond of it.
+- **Trade plan:** the coin could not be changed there; now there is a button for it. "Say your trade" turns speech or text into the fields (`portfolio/spoken.py`, one Haiku
+  call, about 15 seconds). Numbers are his words, the last price, or arithmetic in code; far-off prices are flagged.
+- **Brief tabs:** Markets (IDX, Crypto, World) and Analysis (Stock, Coin). **Tester:** a run's facts are labelled.
+- **Page crawler** (`desk/pageScene.ts`): when a bot opens a page, the web's spider walks the page's real text. Searches keep the web.
+- **Rename:** GitHub is `trihardio/lemma`; old links and the old updater feed redirect. Browser keys and the desktop storage folder move over once, the answer block is
+  `lemma` and old ones still open. Kept: `src/edgewise` (two released versions start through it, and past research imports it) and old records.
+- **Open:** the project folder still says Edgewise. `scripts/rename_folder.sh` moves it, with every tab and VS Code closed. Tested on copies only.
+- **Checked** in a browser with a recorded voice, a full walk of the tour at 1440x900 and 1200x800, and Pip's directions. **Not checked:** Windows, the installed desktop
+  app, and the crawler in a live paid run.

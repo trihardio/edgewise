@@ -44,7 +44,7 @@ Holdout by year: 2024 H2 +0.166R, 2025 +0.203R, 2026 +0.235R; 9 of 10 quarters p
   result was only t 0.95.
 - Funding on new perps can be extreme: the median is +0.015% received, but the mean is -2.1% of notional.
 - The app's usual batch cannot grade it: a per-coin 70/30 split puts every listing trade in-sample. Its grade comes
-  from a batch with out-of-sample = trades entered from 2024-07-01 (`edgewise batch … --oos-from 2024-07-01`).
+  from a batch with out-of-sample = trades entered from 2024-07-01 (`lemma batch … --oos-from 2024-07-01`).
 
 ## Live needs
 `listing_age()` reads the coin's first Binance spot kline once a day (`api/v3/klines`, public). The scan reads coins

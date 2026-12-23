@@ -49,7 +49,7 @@ memories not just the single one i spent this prompt to)".
    idle notice arrives. Use `name [ref]` from `ListAgents` as the address: a bare name failed for three tabs in a row.
 7. **Closed tabs** (Rassam asked 2026-12-04, "what about closed tabs", then "yes run the sweep"): a closed tab is not
    listed and cannot receive "obvault"; what it did not write down lives only in its transcript
-   (`~/.claude/projects/-path-to-lemma/<id>.jsonl`). The sweep: for each transcript of
+   (`~/.claude/projects/<this folder's path, with dashes>/<id>.jsonl`). The sweep: for each transcript of
    the last 7 days, find the turns after the tab's last write to the Decision Log, Dev Board or memory (count Bash
    writes too, not only Edit/Write), read only Rassam's prompts and the final replies of those turns, check the claims
    against the code, and write what is missing. `entrypoint: sdk-cli` sessions are the app's own bot runs (stock

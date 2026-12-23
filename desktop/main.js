@@ -8,6 +8,7 @@ const { spawn, execFile } = require('child_process');
 const fs = require('fs');
 const http = require('http');
 const path = require('path');
+const { savedFolder } = require('./home');
 const readName = require('./app-name');
 const claudeStatus = require('./claude-login');
 const update = require('./update');
@@ -17,10 +18,9 @@ const HEALTH_TIMEOUT_MS = 40000;
 const healthMs = () => (bundle ? 180000 : HEALTH_TIMEOUT_MS);
 
 const WIN = process.platform === 'win32';
-// Saved UI state (plans, watchlist, window size) sits in the folder made under the app's first name.
-// Keep using it, so renaming the app does not start from empty storage.
+// Saved UI state (plans, watchlist, window size). home.js brings it over from the folder made under the app's first name.
 // LEMMA_HOME (tests): a separate storage and code folder, so a test copy runs beside the real app.
-app.setPath('userData', process.env.LEMMA_HOME ? path.join(process.env.LEMMA_HOME, 'user') : path.join(app.getPath('appData'), 'Edgewise'));
+app.setPath('userData', process.env.LEMMA_HOME ? path.join(process.env.LEMMA_HOME, 'user') : savedFolder(app.getPath('appData')));
 
 // Unpackaged: repo is the parent of desktop/. Dev build: package.js wrote the path (and name) at build time.
 // Download: the code ships inside the app and runs from app data (LEMMA_HOME moves it, for tests).

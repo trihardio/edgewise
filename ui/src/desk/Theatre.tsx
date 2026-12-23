@@ -4,13 +4,16 @@
 // people who ask for reduced motion it draws one settled frame for each change.
 import { useEffect, useRef } from 'react'
 import { MAKE, N, PICTURE, type Frame, type Inks, type Picture, type Scene, type Spot } from './scenes'
-import type { Catch, Lane, StepKind } from './live'
+import type { Catch, Lane, PageText, StepKind } from './live'
 
 const HOLD_S = 3
 const PANE = 0.4 // the text pane's share of the width (activity.css .act-view)
 const NARROW = 760 // under this the pane sits below the picture instead (the @container rule)
 
-interface Props { kind: StepKind; pane: boolean; catches: Catch[]; notes: string[]; helpers: Lane[]; words: string[]; still: boolean }
+interface Props { kind: StepKind; pane: boolean; catches: Catch[]; notes: string[]; helpers: Lane[]; words: string[]; page: PageText | null; still: boolean }
+
+/** Opening a page shows that page once there is text to walk on; until then, and for searches, it is the web. */
+const pictureFor = ({ kind, page }: Props): Picture => (kind === 'crawl' && page ? 'page' : PICTURE[kind])
 
 export function Theatre(props: Props) {
   const ref = useRef<HTMLCanvasElement>(null)
@@ -45,18 +48,18 @@ export function Theatre(props: Props) {
     const leave = () => { mouse.x = -999 }
 
     const begun = performance.now(), o: Spot = { x: 0, y: 0, light: 0, ink: 0, size: 1 }
-    let now: Picture = PICTURE[latest.current.kind], was: Picture | null = null, since = 0, frame = 0, last = 0
+    let now: Picture = pictureFor(latest.current), was: Picture | null = null, since = 0, frame = 0, last = 0
     const draw = (stamp: number) => {
       if (!w || !h) return
-      const t = still ? 5 : Math.max(0, stamp - begun) / 1000, dt = still ? 0 : Math.min(0.05, t - last), { kind, catches, notes, helpers, words } = latest.current
+      const t = still ? 5 : Math.max(0, stamp - begun) / 1000, dt = still ? 0 : Math.min(0.05, t - last), { kind, catches, notes, helpers, words, page } = latest.current
       last = t
-      const want = PICTURE[kind]
+      const want = pictureFor(latest.current)
       if (want !== now && (still || t - since > HOLD_S)) {
         was = still ? null : now; now = want; since = t
         if (!still) for (let i = 0; i < N; i++) { const a = Math.random() * 6.283, s = Math.random() * 7; P[i * 4 + 2] += Math.cos(a) * s; P[i * 4 + 3] += Math.sin(a) * s } // a burst between scenes
       }
       free += (room() - free) * (still ? 1 : 1 - Math.exp(-dt * 5))
-      const f: Frame = { g, w, h, free, cx: free / 2, cy: h / 2, R: Math.min(h * 0.46, free * 0.36), t, dt, a: 1, ink: inks, still, catches, notes, helpers, words, scanning: kind === 'scan' }
+      const f: Frame = { g, w, h, free, cx: free / 2, cy: h / 2, R: Math.min(h * 0.46, free * 0.36), t, dt, a: 1, ink: inks, still, catches, notes, helpers, words, page, scanning: kind === 'scan' }
       const age = t - since, fadeIn = still ? 1 : Math.min(1, Math.max(0, (age - 0.25) / 0.9)), fadeOut = 1 - Math.min(1, age / 0.4)
       const cur = scene(now), old = was && fadeOut > 0 ? scene(was) : null
       g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1

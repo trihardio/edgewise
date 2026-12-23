@@ -465,8 +465,8 @@ def test_report_format_only_on_desk_runs():
     from lemma.core.registry import Registry
     reg = Registry.load()
     bot = next(iter(reg.bots.values()))
-    assert "```edgewise" not in claude_cli.system_prompt(reg, bot)
-    assert "```edgewise" in claude_cli.system_prompt(reg, bot, report=True)
+    assert "```lemma" not in claude_cli.system_prompt(reg, bot)
+    assert "```lemma" in claude_cli.system_prompt(reg, bot, report=True)
 
 
 def test_bot_run_failures(client, monkeypatch):

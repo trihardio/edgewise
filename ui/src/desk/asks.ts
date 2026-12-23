@@ -160,11 +160,11 @@ export const fillAsk = (a: Ask, symbol: string, tf: string) => a.task.replaceAll
 /** The question on the button, about the ticker without its exchange. */
 export const askLabel = (a: Ask, symbol: string) => a.label.replaceAll('{symbol}', symbol.split(':').pop() || 'it')
 
-/** The Desk's first page: a question to start from, whoever answers it. `ask` indexes ASKS[bot].asks. */
+/** The Desk's first page: a question to start from, whoever answers it. `ask` indexes ASKS[bot].asks. Four each, so the four panels fill evenly. */
 export const START: { title: string; asks: { bot: string; ask: number }[] }[] = [
   { title: 'Look into one stock or coin', asks: [{ bot: 'research', ask: 0 }, { bot: 'news', ask: 0 }, { bot: 'insider', ask: 0 }, { bot: 'pump-review', ask: 0 }] },
-  { title: 'Plan a trade', asks: [{ bot: 'trade-planner', ask: 0 }, { bot: 'trade-planner', ask: 2 }, { bot: 'average-down', ask: 0 }] },
-  { title: 'Understand the markets', asks: [{ bot: 'lemma', ask: 0 }, { bot: 'world', ask: 0 }, { bot: 'news', ask: 2 }] },
+  { title: 'Plan a trade', asks: [{ bot: 'trade-planner', ask: 0 }, { bot: 'trade-planner', ask: 1 }, { bot: 'trade-planner', ask: 2 }, { bot: 'average-down', ask: 0 }] },
+  { title: 'Understand the markets', asks: [{ bot: 'lemma', ask: 0 }, { bot: 'world', ask: 0 }, { bot: 'world', ask: 1 }, { bot: 'news', ask: 2 }] },
   { title: 'Check your own work', asks: [{ bot: 'portfolio', ask: 0 }, { bot: 'portfolio', ask: 2 }, { bot: 'backtest', ask: 0 }, { bot: 'strategy-lab', ask: 0 }] },
 ]
 

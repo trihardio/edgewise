@@ -4,7 +4,7 @@ For people who want to change Lemma, not only use it. To download and use the ap
 
 ## Run it from this folder (Mac, about 10 minutes)
 1. **Get the folder.** On GitHub press **Code → Download ZIP** and unzip it, or run
-   `git clone https://github.com/trihardio/edgewise.git`.
+   `git clone https://github.com/trihardio/lemma.git`.
 2. **Double-click `Lemma.command`.** If macOS blocks it, open **System Settings → Privacy & Security**, scroll down and press
    **Open Anyway**.
 3. **Say yes to what it asks.** Before it installs anything, it asks:
@@ -21,7 +21,7 @@ Something wrong? Run `make doctor` in Terminal from the folder. More on the Mac 
 > Build order: `vault/00-System/Roadmap.md` · work in progress: `vault/00-System/Dev Board.md`.
 
 ## The full workspace (for development)
-1. Double-click **`Edgewise.code-workspace`** (it opens VS Code) and accept the recommended extensions.
+1. Double-click **`Lemma.code-workspace`** (it opens VS Code) and accept the recommended extensions.
 2. In Claude Code (VS Code), say **`run all`**, or in the terminal run `make run-all`.
    It installs everything, runs the test suite (about 2,300 tests), does a demo backtest and a real-data
    backtest, and links the GitHub repo.

@@ -93,3 +93,4 @@
 .ask-send:active:not(:disabled) { transform: var(--press); }
 .ask-send:disabled { background: var(--active); color: var(--faint); cursor: default; }
 .ask-send:focus-visible { border-radius: 50%; }
+.theo-open { justify-self: start; }

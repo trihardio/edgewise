@@ -7,7 +7,7 @@ import { api, useQuery, type BreakingItem, type NewsGroup } from '../api'
 import { ago } from '../lib/format'
 import './breaking.css'
 
-const SEEN = 'edgewise.breaking.seen'
+const SEEN = 'lemma.breaking.seen'
 const MARKET: Record<NewsGroup, string> = { us: 'US', idx: 'IDX', crypto: 'Crypto', macro: 'FX & commodities' }
 const basisText = (i: BreakingItem) =>
   i.basis === 'official' ? `Official announcement · ${i.outlets.join(', ')}`

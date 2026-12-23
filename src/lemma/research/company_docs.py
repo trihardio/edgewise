@@ -47,7 +47,7 @@ from lemma.data.market import ROOT
 
 CACHE = ROOT / "data" / "cache" / "filings"
 TTL = 3 * 86_400
-UA = "Edgewise/1.0 (personal research reader; one request a second)"
+UA = "Lemma/1.0 (personal research reader; one request a second)"
 US = {"NASDAQ", "NYSE", "AMEX", "NYSEARCA", "NYSEAMERICAN", "ARCA", "BATS", "OTC"}
 MAX_PAGES = 8  # a website: the home page and 7 more
 SHOWN = 40  # marked lines a document sends to the view; every mark is counted in `found`

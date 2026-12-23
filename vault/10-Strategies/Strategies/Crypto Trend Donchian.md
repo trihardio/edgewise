@@ -63,7 +63,7 @@ Get more out-of-sample trades before judging it: more coins that are not just BT
 not tune the channel lengths on a sample this small.
 
 ## Pooled batch (2026-11-28, crypto strategy lab)
-The "more coins" test from Next, run by the crypto strategy lab ([[2026-11-28 Crypto strategy lab]]): `edgewise batch
+The "more coins" test from Next, run by the crypto strategy lab ([[2026-11-28 Crypto strategy lab]]): `lemma batch
 --universe binance_top --mode swing --end 2026-11-27`, job `c4b5a26c57ea`, 38 of today's 40 most traded Binance coins,
 daily bars from 2018-01-01, costs with funding. In-sample 505 trades +0.84R PF 2.85; out-of-sample 228 trades +0.66R,
 PF 2.35, max DD -18.9% (pooled 1% path), 2x costs +0.70R, demo account +41.3%. 6/6 gates, app grade A (84.4). Report:

@@ -4,8 +4,9 @@ import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useSta
 import type { AgentMap, MapCanvas, MapNode, Query } from '../api'
 import { Notice, Skeleton, usePresence } from '../components/ui'
 import { editable, FileEditor } from './FileEditor'
-import { bounds, edgePath, layerKey, outPort } from './mapGeometry'
+import { bounds, BOX, edgePath, layerKey, MARGIN, outPort, twoColumns } from './mapGeometry'
 import { NodeView, wiringOf } from './MapNode'
+import { rank } from './Team'
 
 const MIN_K = 0.15
 const MAX_K = 3
@@ -90,10 +91,12 @@ function Stage({ canvas, hidden, sel, onSel, avatars }: {
     const all = clampK(Math.min(1.25, r.width / w, room / h))
     const k = whole.current ? all : Math.max(READ_K, all)
     const first = nodes.find((n) => n.kind === 'trigger') ?? nodes.reduce((a, n) => (n.x < a.x ? n : a))
+    // only boxes and the start, so nothing is written under the lowest ones: they may use the whole height
+    const boxes = nodes.every((n) => BOX.has(n.kind) || n === first) ? (h - MARGIN.top - MARGIN.low) * k : Infinity
     view.current = {
       k,
       x: w * k <= r.width ? (r.width - w * k) / 2 - b.minX * k : -b.minX * k,
-      y: h * k <= room ? (room - h * k) / 2 - b.minY * k : room / 2 - (first.y + first.h / 2) * k,
+      y: h * k <= room ? (room - h * k) / 2 - b.minY * k : boxes <= r.height ? (r.height - boxes) / 2 - (b.minY + MARGIN.top) * k : room / 2 - (first.y + first.h / 2) * k,
     }
     apply()
   }, [nodes, apply])
@@ -285,7 +288,8 @@ export function MapView({ map }: { map: Query<AgentMap> }) {
   const [ed, setEd] = useState<{ path: string; n: number; open: boolean } | null>(null)
   const startEdit = (path: string) => setEd((e) => ({ path, n: (e?.n ?? 0) + 1, open: true }))
 
-  const canvas = data?.canvases.find((c) => c.id === canvasId) ?? data?.canvases[0]
+  const chosen = data?.canvases.find((c) => c.id === canvasId) ?? data?.canvases[0]
+  const canvas = useMemo(() => (chosen?.id === 'overview' ? twoColumns(chosen, rank) : chosen), [chosen])
   const node = canvas?.nodes.find((n) => n.id === sel)
   // the details panel fades out before it goes: keep the last node for that moment
   const infoState = usePresence(!!node)
@@ -323,7 +327,7 @@ export function MapView({ map }: { map: Query<AgentMap> }) {
       <header className="map-bar">
         <div className="map-title">
           <h2>{titleOf(canvas)}</h2>
-          {canvas.subtitle && <p className="mute" title={canvas.subtitle}>{canvas.subtitle}</p>}
+          {canvas.subtitle && canvas.id !== 'overview' && <p className="mute" title={canvas.subtitle}>{canvas.subtitle}</p>}
         </div>
         {editable(canvas.file) && (
           <button type="button" className="btn btn-quiet btn-sm" onClick={() => startEdit(canvas.file)} title={`Edit the steps in ${canvas.file}`}>
@@ -344,10 +348,10 @@ export function MapView({ map }: { map: Query<AgentMap> }) {
 
   return (
     <div className="map">
-      <nav className="map-nav" aria-label="Canvases">
+      <nav className="panel map-nav" aria-label="Canvases">
         {groups.map(([group, items]) => (
           <section key={group}>
-            <h2 className="label panel-title">{group}</h2>
+            <h2 className="panel-head">{group}</h2>
             <ul>
               {items.map((c) => (
                 <li key={c.id}>
@@ -361,7 +365,7 @@ export function MapView({ map }: { map: Query<AgentMap> }) {
         ))}
         {data && <p className="map-gen mute num">Map drawn {data.generated_at}</p>}
       </nav>
-      <section className="map-main" aria-label="Workflow map">{main}</section>
+      <section className="panel map-main" aria-label="Workflow map">{main}</section>
       {ed && <FileEditor key={ed.n} path={ed.path} open={ed.open} onClose={() => setEd((e) => e && { ...e, open: false })} onSaved={map.refresh} />}
     </div>
   )

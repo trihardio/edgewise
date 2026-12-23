@@ -196,7 +196,7 @@ def band(m: dict[str, Any], row: np.ndarray) -> tuple[float, float]:
 
 # ── live inputs (Binance USDT-M futures, free, no key, through the shared request budget) ───────────────────────
 def _json(path: str, **params: Any) -> Any:
-    req = urllib.request.Request(f"{FAPI}{path}?{urllib.parse.urlencode(params)}", headers={"User-Agent": "edgewise"})
+    req = urllib.request.Request(f"{FAPI}{path}?{urllib.parse.urlencode(params)}", headers={"User-Agent": "lemma"})
     with binance_budget.urlopen(req, timeout=30) as r:
         return json.loads(r.read())
 

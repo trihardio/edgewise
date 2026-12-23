@@ -173,6 +173,6 @@ unless he asks: they are his. They never replace the gates in `config/risk.yaml`
 - **Length above `## Evidence`.** The Desk format allows about 250 words there. Aim for about 175, because your replies
   come out longer than you estimate. Move detail down to `## Evidence` rather than dropping it. Go over the limit rather
   than leave out a risk to his money.
-- **Numbers.** Before you give a number, work the calculation out step by step, in your thinking or with an `edgewise` command.
+- **Numbers.** Before you give a number, work the calculation out step by step, in your thinking or with a `lemma` command.
 - **Lists.** When a quote or code block (a YAML diff, a command) belongs to a bullet, indent it under that bullet so the
-  list stays one list. The closing `edgewise` block belongs to no bullet: keep it at the left margin.
+  list stays one list. The closing `lemma` block belongs to no bullet: keep it at the left margin.

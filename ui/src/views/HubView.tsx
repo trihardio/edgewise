@@ -11,6 +11,7 @@ import { BOT_NAME } from '../lib/bot'
 import { fmtClock, fmtNum, fmtSigned, priceDecimals, tickerOf } from '../lib/format'
 import { sessions } from '../lib/sessions'
 import { setState, useStore, type View } from '../lib/store'
+import { startTour } from '../tour/go'
 import { MarketsMap } from '../world/MarketsMap'
 import './hub.css'
 
@@ -89,6 +90,7 @@ function Start() {
   return (
     <section className="hub-start" aria-label="New here? Four steps">
       <b>New here?</b>
+      <button type="button" className="btn btn-primary btn-sm" onClick={startTour}>Show me around</button>
       <ol>{steps.map(([name, what, run], i) => <li key={name}><button type="button" onClick={run}><i>{i + 1}</i><span><b>{name}</b><small>{what}</small></span></button></li>)}</ol>
       <button type="button" className="site-icon" onClick={close} aria-label="Hide these steps" title="Hide these steps"><X size={16} strokeWidth={1.8} aria-hidden="true" /></button>
     </section>

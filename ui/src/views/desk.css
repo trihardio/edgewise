@@ -1,79 +1,56 @@
-/* Desk (views/DeskView.tsx): the team and this session's answers on the left, the conversation and its box on the right. */
-.desk-body { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: var(--gap); min-height: 0; padding: 1px; }
+/* Desk (views/DeskView.tsx): the team in a row on the floor, the box under it, and below: questions, or the answer. */
+.desk-body { display: grid; grid-template-rows: auto auto minmax(0, 1fr); gap: var(--gap); min-height: 0; padding: 1px; }
 .desk-wait { display: grid; align-content: start; gap: var(--s3); padding: var(--s4); }
 .desk.is-wide > .notice { align-self: start; }
+.desk-link { display: inline-flex; align-items: center; gap: 5px; padding: 3px 6px; margin: -3px -6px; border-radius: var(--radius); color: var(--text-2); font-size: var(--text-xs); transition: background var(--fast) var(--ease), color var(--fast) var(--ease); }
+.desk-link:hover { background: var(--hover); color: var(--text-1); }
+.desk-link:active { background: var(--active); }
 
-/* the team */
-.tm { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: var(--gap); min-height: 0; }
-.tm ul { list-style: none; padding: 0; }
-.tm > .panel { display: flex; flex-direction: column; min-height: 0; }
-.tm > .panel > ul { overflow-y: auto; min-height: 0; padding: 0 var(--s2) var(--s2); }
-.tm-row { width: 100%; display: flex; align-items: center; gap: var(--s3); padding: 6px var(--s2); border-radius: var(--radius); text-align: left; transition: background var(--fast) var(--ease), transform 120ms var(--ease); }
-.tm-row > span:last-child { min-width: 0; display: grid; gap: 1px; }
-.tm-row b { font-weight: 600; line-height: 1.3; }
-.tm-row small { font-size: var(--text-xs); line-height: 1.35; color: var(--mute); }
-.tm-row:hover, .tm-ans:hover { background: var(--hover); }
-.tm-row:active, .tm-ans:active { transform: var(--press-lg); }
-.tm-row[aria-pressed='true'], .tm-ans[aria-current='true'] { background: var(--active); }
-.tm-row:focus-visible, .tm-ans:focus-visible { outline-offset: -2px; }
-.tm-dot { display: inline-block; width: 7px; height: 7px; margin-right: 6px; border-radius: 50%; background: var(--brand); animation: tm-pulse 1.4s ease-in-out infinite; }
-@keyframes tm-pulse { 50% { opacity: 0.3; } }
-.tm-past { max-height: 34vh; }
-.tm-none { padding: 0 var(--s4) var(--s4); color: var(--mute); font-size: var(--text-sm); line-height: 1.5; }
-.tm-new { display: inline-flex; align-items: center; gap: 5px; padding: 3px 6px; margin: -3px -6px; border-radius: var(--radius); color: var(--text-2); font-size: var(--text-xs); transition: background var(--fast) var(--ease), color var(--fast) var(--ease); }
-.tm-new:hover { background: var(--hover); color: var(--text-1); }
-.tm-ans { width: 100%; display: grid; gap: 1px; padding: 7px var(--s2); border-radius: var(--radius); text-align: left; transition: background var(--fast) var(--ease), transform 120ms var(--ease); }
-.tm-ans b { font-size: var(--text-sm); font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.tm-ans small { display: flex; justify-content: space-between; gap: var(--s2); font-size: var(--text-xs); color: var(--mute); }
+/* ── the team: a dark wall, a floor line, eleven people ── */
+.ln { overflow-x: auto; background: linear-gradient(var(--chrome) var(--wall), var(--bg) 0); --wall: 142px; }
+.ln ul { display: grid; grid-template-columns: repeat(var(--n), minmax(104px, 1fr)); list-style: none; padding: 0; }
+.ln li { display: grid; }
+.ln-bot { position: relative; display: grid; grid-template-rows: var(--wall) auto; align-content: start; min-width: 0; text-align: center; }
+.ln-body { position: relative; display: grid; place-items: end center; border-bottom: 1px solid var(--line-strong); transition: background var(--fast) var(--ease), border-color var(--fast) var(--ease); }
+.ln .sprite { transition: transform var(--dur-pop) var(--ease), opacity var(--dur-pop) var(--ease); transform-origin: 50% 100%; }
+.ln-text { display: grid; gap: 3px; align-content: start; padding: var(--s2) var(--s2) var(--s3); }
+.ln-text b { font-weight: 600; line-height: 1.3; text-wrap: balance; }
+.ln-text small { color: var(--mute); font-size: var(--text-xs); line-height: 1.4; text-wrap: balance; }
+.ln[data-picked] .ln-bot:not([aria-pressed='true']) .sprite { opacity: 0.5; }
+.ln .ln-bot:hover .ln-body { background: var(--panel-2); }
+.ln .ln-bot:not([aria-pressed='true']):hover .sprite { transform: translateY(-4px); opacity: 1; }
+.ln .ln-bot:active .sprite { transform: translateY(0); }
+.ln .ln-bot[aria-pressed='true'] .ln-body { background: var(--brand-wash); border-bottom-color: var(--brand); }
+.ln-bot:focus-visible { outline-offset: -2px; }
+.ln-busy { display: inline-flex; align-items: center; justify-content: center; gap: 6px; color: var(--text-2); font-size: var(--text-xs); }
+.ln-busy i { width: 7px; height: 7px; border-radius: 50%; background: var(--brand); animation: ln-pulse 1.4s ease-in-out infinite; }
+@keyframes ln-pulse { 50% { opacity: 0.3; } }
 
-/* the conversation */
-.desk-main { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; overflow: hidden; }
-.desk-main > .desk-scroll { grid-row: 2; }
-.desk-main > .ak-ask { grid-row: 3; }
-.desk-head { display: flex; align-items: center; gap: var(--s2); padding: var(--s3) var(--s4); border-bottom: 1px solid var(--line); }
-.desk-head > div { flex: 1; min-width: 0; margin-left: var(--s1); }
-.desk-head h2 { font-size: 15px; font-weight: 600; line-height: 1.3; }
-.desk-head p { font-size: var(--text-sm); }
-.desk-scroll { overflow-y: auto; min-height: 0; padding: var(--s5) var(--s5) var(--s4); }
-.desk-scroll > * { max-width: 1080px; margin-inline: auto; }
-.desk-run { display: grid; gap: var(--s5); align-content: start; }
+/* while an answer needs the height: heads and names. The sprite is drawn at 4 screen pixels a dot; 0.75 and 0.5 keep whole dots */
+.ln[data-small] { background: var(--bg); }
+.ln[data-small] .ln-bot { grid-template: 40px / 40px minmax(0, 1fr); align-items: center; gap: var(--s2); padding-right: var(--s1); text-align: left; }
+.ln[data-small] .ln-body { height: 40px; place-items: start center; overflow: hidden; border: 0; }
+.ln[data-small] .sprite { zoom: 0.5; margin-inline: -24px; }
+.ln[data-small] .ln-text { padding: 0; gap: 0; }
+.ln[data-small] .ln-text b { font-size: var(--text-xs); line-height: 1.25; text-wrap: wrap; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.ln[data-small] .ln-text small { display: none; }
+.ln[data-small] .ln-word { display: none; } /* the dot and the time say it */
+.ln[data-small] .ln-busy { justify-content: start; white-space: nowrap; }
+.ln[data-small] .ln-text:has(.ln-busy) b { -webkit-line-clamp: 1; } /* the time needs the second line */
+.ln[data-small] .ln-bot[aria-pressed='true'] { background: var(--active); }
 
-/* where a question starts: the first page and a bot's page */
-.ak-start h2, .ak-who h2 { font-size: 28px; font-weight: 600; letter-spacing: -0.025em; line-height: 1.2; }
-.ak-lead { margin-top: var(--s2); max-width: 68ch; color: var(--text-2); font-size: 15px; line-height: 1.55; text-wrap: pretty; }
-.ak-about { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s3); margin: var(--s4) 0; color: var(--mute); font-size: var(--text-sm); }
-.ak-about .si { width: 210px; }
-.ak-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: var(--s5) var(--s6); }
-.ak-groups > section, .ak-rows { display: grid; gap: 2px; align-content: start; }
-.ak-groups h3, .ak-try h3 { margin-bottom: var(--s1); font-size: 15px; font-weight: 600; }
-.ak-q { display: flex; align-items: center; gap: var(--s3); padding: 7px var(--s2); margin-inline: calc(var(--s2) * -1); border-radius: var(--radius); text-align: left; transition: background var(--fast) var(--ease), transform 120ms var(--ease); }
-.ak-q:hover { background: var(--hover); }
-.ak-q:active { background: var(--active); transform: var(--press-lg); }
-.ak-q > span:last-child { min-width: 0; display: grid; gap: 1px; }
-.ak-q b { font-weight: 500; line-height: 1.4; }
-.ak-q small { color: var(--mute); font-size: var(--text-xs); }
-
-.ak-who { display: grid; grid-template-columns: 168px minmax(0, 1fr); gap: var(--s5); align-items: start; }
-.ak-body { display: grid; place-items: end center; height: 168px; border-radius: var(--radius-panel); background: var(--brand-wash); overflow: hidden; }
-.ak-who dl { display: grid; grid-template-columns: 104px minmax(0, 72ch); gap: 6px var(--s3); margin-top: var(--s4); line-height: 1.5; }
-.ak-who dt { color: var(--mute); }
-.ak-who dd { margin: 0; }
-.ak-try { margin-top: var(--s6); }
-.ak-try .ak-about { margin: var(--s2) 0 var(--s3); }
-.ak-rows .ak-q { padding-block: 10px; margin: 0; background: var(--panel-2); padding-inline: var(--s4); }
-.ak-rows .ak-q:hover { background: var(--hover); }
-.ak-rows .ak-q:active { background: var(--active); }
-.ak-rows { gap: var(--s2); grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
-.ak-team { margin-top: var(--s5); }
-.ak-team dl { display: grid; gap: var(--s3); }
-.ak-team dt { color: var(--text-1); font-weight: 500; }
-.ak-team dt::first-letter { text-transform: uppercase; }
-.ak-team dd { margin: 0; }
-
-/* the box itself (.ask-box, .ask-send) is shared with Theo's panel: theo/theo.css */
-.ak-ask { padding: 0 var(--s5) var(--s3); display: grid; gap: var(--s2); }
-.ak-ask > * { width: 100%; max-width: 1080px; margin-inline: auto; }
-.ak-cost { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px var(--s4); padding-inline: 6px; color: var(--mute); font-size: var(--text-xs); line-height: 1.5; }
+/* ── the box (.ask-box is shared with Pip's panel: theo/theo.css) ── */
+.ak-ask > .ask-box { margin: var(--s3) var(--s3) 0; align-items: center; }
+.ak-ask .ask-box textarea { font-size: var(--text-lg); }
+.ak-send { align-self: stretch; min-width: 96px; height: auto; min-height: 44px; }
+.ak-cost { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px var(--s4); padding: var(--s2) var(--s3); color: var(--mute); font-size: var(--text-xs); line-height: 1.5; }
+/* over an answer the box keeps to two lines: what to ask next at the left, what sending costs at the right */
+.ak-ask[data-tight] { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; }
+.ak-ask[data-tight] > .panel-head { display: none; }
+.ak-ask[data-tight] > .ask-box { grid-column: 1 / -1; }
+.ak-ask[data-tight] > .ak-cost { grid-area: 2 / 2; }
+.ak-ask[data-tight] > .ak-cost:last-child { grid-column: 1 / -1; }
+.ak-ask[data-tight] > .ak-next { grid-area: 2 / 1; padding: var(--s2) 0 var(--s2) var(--s3); }
 .ak-link { color: var(--text-1); text-decoration: underline; text-underline-offset: 3px; }
 .ak-link:hover { color: var(--brand); }
 .ask-mic { --level: 0; flex: none; width: 36px; height: 36px; margin: 4px 0; display: grid; place-items: center; border-radius: 50%; color: var(--text-2); transition: background var(--fast) var(--ease), color var(--fast) var(--ease), transform 120ms var(--ease); }
@@ -82,17 +59,85 @@
 .ask-mic[aria-disabled='true'] { color: var(--faint); cursor: default; }
 .ask-mic:focus-visible { border-radius: 50%; }
 .ask-mic.is-on { background: var(--active); color: var(--text-1); box-shadow: 0 0 0 calc(1px + var(--level) * 5px) var(--line-hover); } /* the ring is his voice: it shows the mic hears him */
-.ak-next { display: flex; flex-wrap: wrap; gap: var(--s2); }
-@media (max-width: 1360px) { .ak-next button:nth-child(n + 4) { display: none; } } /* one row in a narrow window */
-.ak-next button { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 var(--s3); border-radius: var(--radius); background: var(--raised); color: var(--text-2); font-size: var(--text-sm); transition: background var(--fast) var(--ease), color var(--fast) var(--ease), transform 120ms var(--ease); }
+.ak-next { display: flex; flex-wrap: wrap; gap: var(--s2); padding: 0 var(--s3) var(--s3); }
+.ak-next button { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 var(--s3); border-radius: var(--radius); background: var(--raised); color: var(--text-2); font-size: var(--text-sm); transition: background var(--fast) var(--ease), color var(--fast) var(--ease), transform 120ms var(--ease); }
 .ak-next button:hover { background: var(--hover); color: var(--text-1); }
 .ak-next button:active { transform: var(--press); }
-.ak-next button:first-child { color: var(--brand); }
+.ak-next button:first-child { color: var(--text-1); }
 
-@media (max-width: 1300px) { .desk-body { grid-template-columns: 272px minmax(0, 1fr); } .ak-who { grid-template-columns: 132px minmax(0, 1fr); } .ak-body { height: 140px; } }
+/* ── below the box: the page or the answer, and beside it the symbol's chart and past answers ── */
+.desk-low { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap); min-height: 0; }
+.desk-low[data-side] { grid-template-columns: minmax(0, 1fr) clamp(320px, 27vw, 460px); }
+.desk-low:has(> .desk-side > .an:only-child) { grid-template-columns: minmax(0, 1fr) 280px; } /* a list alone leaves the width to the answer */
+.desk-main { min-width: 0; min-height: 0; overflow-y: auto; }
+.desk-main.panel { display: grid; grid-template-rows: auto minmax(0, 1fr); overflow: hidden; }
+.desk-side { display: flex; flex-direction: column; gap: var(--gap); min-height: 0; }
+
+/* questions */
+.bd, .bp { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); min-height: 100%; }
+.bd { grid-auto-rows: 1fr; }
+.bd > .panel { display: flex; flex-direction: column; }
+.bd .ak-q { flex: 1 1 36px; max-height: 56px; } /* the four rows share the panel's height, from 36px up */
+.ak-q { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: var(--s4); min-height: 36px; padding: 6px var(--s3); border-bottom: 1px solid var(--line); text-align: left; transition: background var(--fast) var(--ease); }
+.ak-q:hover { background: var(--hover); }
+.ak-q:active { background: var(--active); }
+.ak-q:focus-visible { outline-offset: -2px; }
+.ak-q b { font-weight: 500; line-height: 1.4; }
+.ak-q small { flex: none; color: var(--mute); font-size: var(--text-sm); }
+
+/* one bot */
+.bp { grid-template-rows: auto minmax(0, 1fr); }
+.bp-how { grid-column: 1 / -1; }
+.bp-lead { padding: var(--s3) var(--s3) 0; font-size: var(--text-lg); line-height: 1.45; text-wrap: pretty; }
+.bp-facts { display: grid; grid-template-columns: 88px minmax(0, 68ch); gap: 6px var(--s3); padding: var(--s3); line-height: 1.5; }
+.bp-facts dt { color: var(--mute); }
+.bp-facts dd { margin: 0; }
+.bp-role { padding: var(--s3) var(--s3) 0; max-width: 84ch; color: var(--text-2); line-height: 1.5; }
+.bp-role:last-child { padding-bottom: var(--s3); }
+.bp-how > .tk { margin: var(--s4) var(--s3); }
+.bp-how > h3 { padding: var(--s2) var(--s3) 0; font-size: var(--text); font-weight: 600; }
+.bp-how > .tk-list { padding: var(--s2) var(--s3) var(--s4); }
+
+/* the symbol the questions are about */
+.ab { flex: 1; display: flex; flex-direction: column; }
+.ab-pick { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s2); padding: var(--s3) var(--s3) 0; }
+.ab-pick .si { flex: 1 1 180px; }
+.ab-pick .seg button { padding-inline: 6px; white-space: nowrap; }
+.ab .rep-chart { flex: 1; min-height: 200px; display: flex; flex-direction: column; gap: 0; padding: var(--s1) 0 0; }
+.ab .rep-chart > .rep-card-head { padding-inline: var(--s3); }
+.ab .rep-chart > .rep-card-head h3 { font-size: var(--text); }
+.ab .rep-chart-body { flex: 1; min-height: 0; grid-template: minmax(0, 1fr) / minmax(0, 1fr); align-items: stretch; }
+.ab .rep-chart-canvas { height: 100%; }
+
+/* this session's answers */
+.an { display: flex; flex-direction: column; max-height: 50%; }
+.an:only-child { max-height: none; flex: 1; }
+.an ul { list-style: none; padding: 0; overflow-y: auto; min-height: 0; }
+.an-row { width: 100%; display: grid; gap: 2px; padding: var(--s2) var(--s3); border-bottom: 1px solid var(--line); text-align: left; transition: background var(--fast) var(--ease); }
+.an-row:hover { background: var(--hover); }
+.an-row[aria-current='true'], .an-row:active { background: var(--active); }
+.an-row:focus-visible { outline-offset: -2px; }
+.an-row b { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.an-row small { display: flex; justify-content: space-between; gap: var(--s2); font-size: var(--text-xs); color: var(--mute); }
+.an-note { padding: var(--s3); color: var(--mute); font-size: var(--text-xs); }
+
+/* the answer */
+.desk-head { display: flex; align-items: center; gap: var(--s2); min-height: 40px; padding: 6px var(--s2) 6px var(--s3); background: var(--panel-2); border-bottom: 1px solid var(--line); }
+.desk-head h2 { font-size: var(--text-lg); font-weight: 600; white-space: nowrap; }
+.desk-head p { flex: 1; min-width: 0; color: var(--mute); font-size: var(--text-sm); }
+.desk-scroll { overflow-y: auto; min-height: 0; padding: var(--s4) var(--s4) var(--s5); }
+.desk-run { display: grid; gap: var(--s5); align-content: start; }
+
+
+@media (max-width: 1360px) { .ak-next button:nth-child(n + 4) { display: none; } } /* one row in a narrow window */
+@media (max-width: 1500px) { .ln { --wall: 108px; } .ln:not([data-small]) .sprite { zoom: 0.75; } .ln-text small { display: none; } .ln-text b { font-size: var(--text-sm); } }
+@media (max-width: 1240px) { .bp { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; } }
 @media (max-width: 900px) {
-  .desk-body { grid-template-columns: minmax(0, 1fr); grid-template-rows: 190px minmax(0, 1fr); }
-  .tm { grid-template: minmax(0, 1fr) / 1fr 1fr; }
-  .ak-who { grid-template-columns: minmax(0, 1fr); }
+  .desk-body { grid-template-rows: repeat(3, max-content); overflow-y: auto; }
+  .desk-low.desk-low, .bd { grid-template-columns: minmax(0, 1fr); }
+  .desk-main.panel { min-height: 70vh; }
+  .desk-low, .desk-main:not(.panel) { min-height: auto; overflow: visible; }
+  .ab { min-height: 420px; }
 }
-@media (prefers-reduced-motion: reduce) { .tm-dot { animation: none; } }
+@media (max-height: 760px) { .ln:not([data-small]) { --wall: 76px; } .ln:not([data-small]) .sprite { zoom: 0.5; } .ln-text small { display: none; } }
+@media (prefers-reduced-motion: reduce) { .ln-busy i { animation: none; } .ln .sprite { transition: none; } }

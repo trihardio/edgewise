@@ -21,13 +21,13 @@ fi
 
 step "2/12 Virtualenv + dependencies"
 if [ ! -x .venv/bin/python ] || ! .venv/bin/python -c 'import pandas, yaml, backtesting, yfinance, ccxt' 2>/dev/null; then
-  make setup >/tmp/edgewise-setup.log 2>&1 && ok "installed (log: /tmp/edgewise-setup.log)" || warn "make setup failed, see /tmp/edgewise-setup.log"
+  make setup >/tmp/lemma-setup.log 2>&1 && ok "installed (log: /tmp/lemma-setup.log)" || warn "make setup failed, see /tmp/lemma-setup.log"
 else
   ok ".venv ready"
 fi
 
 step "3/12 Tests"
-make test >/tmp/edgewise-test.log 2>&1 && ok "$(tail -1 /tmp/edgewise-test.log)" || warn "tests failed, see /tmp/edgewise-test.log"
+make test >/tmp/lemma-test.log 2>&1 && ok "$(tail -1 /tmp/lemma-test.log)" || warn "tests failed, see /tmp/lemma-test.log"
 
 step "4/12 Agent Map + Agent Canvas (with your local paths for 'Edit in VS Code')"
 make map >/dev/null 2>&1 && ok "vault/00-System/Agent Map.md + docs/agent-canvas.html" || warn "make map failed"
@@ -48,13 +48,13 @@ else
 fi
 
 step "7/12 Offline demo backtest"
-make demo >/tmp/edgewise-demo.log 2>&1 && ok "$(grep -m1 'verdict' /tmp/edgewise-demo.log)" || warn "demo failed, see /tmp/edgewise-demo.log"
+make demo >/tmp/lemma-demo.log 2>&1 && ok "$(grep -m1 'verdict' /tmp/lemma-demo.log)" || warn "demo failed, see /tmp/lemma-demo.log"
 
 step "8/12 Real-data smoke test (BTC 4h from Binance via ccxt)"
-if make backtest s=strategies/examples/ema-pullback.yaml symbol=BINANCE:BTCUSDT start=2023-01-01 >/tmp/edgewise-bt.log 2>&1; then
-  ok "$(grep -m1 'verdict' /tmp/edgewise-bt.log) → report in vault/40-Backtests/"
+if make backtest s=strategies/examples/ema-pullback.yaml symbol=BINANCE:BTCUSDT start=2023-01-01 >/tmp/lemma-bt.log 2>&1; then
+  ok "$(grep -m1 'verdict' /tmp/lemma-bt.log) → report in vault/40-Backtests/"
 else
-  warn "real-data backtest failed (network or exchange region block?), see /tmp/edgewise-bt.log. Try symbol=NASDAQ:SPY tf=1d"
+  warn "real-data backtest failed (network or exchange region block?), see /tmp/lemma-bt.log. Try symbol=NASDAQ:SPY tf=1d"
 fi
 
 step "9/12 Git + private GitHub repo"
@@ -64,28 +64,28 @@ if git remote get-url origin >/dev/null 2>&1; then
   git fetch -q origin 2>/dev/null && ok "GitHub reachable" || warn "can't reach GitHub. Run: gh auth login (or set up git credentials)"
 else
   if command -v gh >/dev/null 2>&1; then
-    gh repo create edgewise --private --source=. --push && ok "private repo created" || warn "gh repo create failed. Run: gh auth login"
+    gh repo create lemma --private --source=. --push && ok "private repo created" || warn "gh repo create failed. Run: gh auth login"
   else
-    warn "Install GitHub CLI (brew install gh), run gh auth login, then: gh repo create edgewise --private --source=. --push"
+    warn "Install GitHub CLI (brew install gh), run gh auth login, then: gh repo create lemma --private --source=. --push"
   fi
 fi
 
 step "10/12 Terminal UI (web build that the API and the Mac app serve)"
 if command -v npm >/dev/null 2>&1; then
-  { make ui-setup && make ui-build; } >/tmp/edgewise-ui.log 2>&1 && ok "ui/dist built" || warn "UI build failed, see /tmp/edgewise-ui.log"
+  { make ui-setup && make ui-build; } >/tmp/lemma-ui.log 2>&1 && ok "ui/dist built" || warn "UI build failed, see /tmp/lemma-ui.log"
 else
   warn "Node.js is needed for the UI and the Mac app → install it from https://nodejs.org (then re-run)"
 fi
 
 step "11/12 Mac desktop app"
 if command -v npm >/dev/null 2>&1; then
-  { make desktop-setup && make desktop-app; } >/tmp/edgewise-desktop.log 2>&1 \
+  { make desktop-setup && make desktop-app; } >/tmp/lemma-desktop.log 2>&1 \
     && ok "$(ls -d desktop/out/*/*.app 2>/dev/null | head -1) (drag it to /Applications)" \
-    || warn "Mac app build failed, see /tmp/edgewise-desktop.log"
+    || warn "Mac app build failed, see /tmp/lemma-desktop.log"
 fi
 
 step "12/12 On-chain label packs (the Insider screen's exchange labels; free, pinned commit)"
-make onchain-labels >/tmp/edgewise-onchain.log 2>&1 && ok "data/onchain/tagpacks/ (log: /tmp/edgewise-onchain.log)" || warn "label packs not fetched, see /tmp/edgewise-onchain.log"
+make onchain-labels >/tmp/lemma-onchain.log 2>&1 && ok "data/onchain/tagpacks/ (log: /tmp/lemma-onchain.log)" || warn "label packs not fetched, see /tmp/lemma-onchain.log"
 
 printf "\n\033[1mDone.\033[0m\n"
 if [ ${#NEEDS_YOU[@]} -gt 0 ]; then

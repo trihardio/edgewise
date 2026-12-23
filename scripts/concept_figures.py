@@ -52,7 +52,7 @@ plt.rcParams.update({
 
 
 def get(path: str, **q):
-    req = urllib.request.Request(f"{API}{path}?{urllib.parse.urlencode(q)}", headers={"User-Agent": "edgewise-concepts/1"})
+    req = urllib.request.Request(f"{API}{path}?{urllib.parse.urlencode(q)}", headers={"User-Agent": "lemma-concepts/1"})
     with urllib.request.urlopen(req, timeout=30) as r:
         return json.load(r)
 
@@ -727,7 +727,7 @@ def basis(nums: dict) -> None:
     import yfinance as yf
 
     rows = cached("fapi-XAUUSDT-1h", lambda: json.load(urllib.request.urlopen(urllib.request.Request(
-        "https://fapi.binance.com/fapi/v1/klines?symbol=XAUUSDT&interval=1h&limit=1500", headers={"User-Agent": "edgewise-concepts/1"}), timeout=30)))
+        "https://fapi.binance.com/fapi/v1/klines?symbol=XAUUSDT&interval=1h&limit=1500", headers={"User-Agent": "lemma-concepts/1"}), timeout=30)))
     spot = pd.Series([float(r[4]) for r in rows], index=pd.to_datetime([r[0] for r in rows], unit="ms", utc=True))
     gc = cached("yf-GC-1h-90d", lambda: yf.download("GC=F", period="90d", interval="1h", progress=False, auto_adjust=True)["Close"].iloc[:, 0])
     gc.index = gc.index.tz_convert("UTC")

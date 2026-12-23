@@ -15,11 +15,11 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-REPO = "trihardio/edgewise"
+REPO = "trihardio/lemma"
 ZIPS = ("Lemma-mac-arm64.dmg", "Lemma-mac-x64.dmg", "Lemma-windows-x64.zip")
 PAGES = ("README.md", "docs/developing.md")
 # The updater replaces the code and the screens. These parts of the app itself reach people only through a new zip (D-223).
-ONLY_IN_ZIP = ("desktop/main.js", "desktop/update.js", "desktop/app-name.js", "desktop/claude-login.js", "desktop/setup.html",
+ONLY_IN_ZIP = ("desktop/main.js", "desktop/home.js", "desktop/update.js", "desktop/app-name.js", "desktop/claude-login.js", "desktop/setup.html",
                "desktop/missing-ui.html", "desktop/package.json", "desktop/package-lock.json", "desktop/package.js", "desktop/icon")
 
 

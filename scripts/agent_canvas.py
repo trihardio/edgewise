@@ -8,7 +8,7 @@ Knowledge = the vault notes an agent reads (`knowledge:` plus its tools' `notes:
 "Knowledge · Brain → Bots" canvas shows every family, the tools that compute it and the bots that read it.
 
     python scripts/agent_canvas.py
-    python scripts/agent_canvas.py --abs-root "/Users/you/path/to/Edgewise"   # for vscode:// links
+    python scripts/agent_canvas.py --abs-root "/Users/you/path/to/Lemma"   # for vscode:// links
 
 Read-only view. You still edit the YAML/markdown (each node links to its file); the editable
 drag-and-drop version is the Agent Studio planned for the React UI.

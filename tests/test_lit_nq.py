@@ -16,8 +16,8 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from edgewise.data import lse
-from edgewise.forwardtest import bot, broker, lit_nq
+from lemma.data import lse
+from lemma.forwardtest import bot, broker, lit_nq
 
 RESEARCH = Path(__file__).resolve().parents[1] / "scripts" / "research" / "lit_amd"
 LIVE = bot.ROOT / "data" / "portfolio" / "forward-bot" / "lit_nq.json"

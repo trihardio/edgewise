@@ -1,10 +1,10 @@
-"""`python -m edgewise quant <garch|pca|correlation|crossvenue>`: the bot call path for the Quant > Models tools."""
+"""`python -m lemma quant <garch|pca|correlation|crossvenue>`: the bot call path for the Quant > Models tools."""
 import json
 
 import pytest
 
-from edgewise import cli
-from edgewise.quant import corr, crossvenue, garch, pca
+from lemma import cli
+from lemma.quant import corr, crossvenue, garch, pca
 
 
 def _run(capsys, *argv):

@@ -9,7 +9,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from edgewise.forwardtest import idx_neural as nn
+from lemma.forwardtest import idx_neural as nn
 
 FX = Path(__file__).parent / "fixtures" / "round19"
 

@@ -1,4 +1,4 @@
-"""Live correlation matrix (src/edgewise/quant/corr.py) and its route. No network: bars come from a stub."""
+"""Live correlation matrix (src/lemma/quant/corr.py) and its route. No network: bars come from a stub."""
 
 from __future__ import annotations
 
@@ -8,8 +8,8 @@ import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from edgewise.api import lab_corr
-from edgewise.quant import corr as C
+from lemma.api import lab_corr
+from lemma.quant import corr as C
 
 
 def idx(n: int, tf_s: int = 60, end: str = "2026-12-04 20:59", tz: str = "UTC") -> pd.DatetimeIndex:
@@ -212,7 +212,7 @@ def test_no_inverse_pair_when_every_pair_moves_together():
     # 2026-12-06: with only crypto live every r was positive and the tile showed "+0.84" as the most inverse pair
     import pandas as pd
 
-    from edgewise.quant import corr as C
+    from lemma.quant import corr as C
 
     m = pd.DataFrame([[1, 0.9, 0.84], [0.9, 1, 0.88], [0.84, 0.88, 1]], index=list("abc"), columns=list("abc"))
     s = C._pair_stats(m, {k: k.upper() for k in "abc"})

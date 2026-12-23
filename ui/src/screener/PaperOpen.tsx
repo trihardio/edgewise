@@ -1,7 +1,7 @@
 // Open paper positions from the Screener popup: one button per setup, and one per strategy for every coin it fired on.
 // Each opens at once at the last price with the strategy's stop and target distances and its own exits (D-205), or is a limit
 // order at a limit plan (LimitPlans.tsx),
-// and keeps its setup for the forward-test brief (src/edgewise/forwardtest/setups.py). Paper only: nothing here reaches an exchange.
+// and keeps its setup for the forward-test brief (src/lemma/forwardtest/setups.py). Paper only: nothing here reaches an exchange.
 import { useEffect, useState } from 'react'
 import { api, fetchCached, useQuery, type PaperBook, type PaperSetupResult, type SetupKey } from '../api'
 import { HAND, handChanged } from '../chart/paper'

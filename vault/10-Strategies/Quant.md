@@ -7,18 +7,18 @@ updated: 2026-11-25
 # Quant analysis: concept map
 
 **Quant analysis** turns a trading idea into a rule a computer can run. The rule is then measured on data it was not
-tuned on, with realistic costs, and the result is checked against luck. In Edgewise that loop is: strategy YAML (the DSL)
+tuned on, with realistic costs, and the result is checked against luck. In Lemma that loop is: strategy YAML (the DSL)
 → backtest with costs → in-sample vs out-of-sample → walk-forward → Monte Carlo → `config/risk.yaml → backtest_gates`
 → forward test. These notes are the maths underneath it.
 
-| Note | What it gives you | Where Edgewise uses it |
+| Note | What it gives you | Where Lemma uses it |
 |---|---|---|
 | [[Probability and Statistics for Trading]] | Expectancy, distributions (fat tails, gamma, Poisson), significance, overfitting | Backtest stats, Monte Carlo, gates |
 | [[Linear Algebra for Trading]] | Covariance, portfolio variance w′Σw, PCA, regression β | Correlation clusters in `risk.yaml`, portfolio risk |
 | [[Calculus for Trading]] | Sensitivities (Greeks), Taylor expansion, optimisation (Kelly) | Sizing, option risk, gradient-free tuning |
 | [[Stochastic Calculus for Trading]] | Brownian motion, Itô's lemma, GBM, volatility drag, Black-Scholes, delta hedging | Monte Carlo paths, volatility, options |
 | [[Volatility Estimators]] | Close-to-close vs Parkinson, Garman-Klass, Rogers-Satchell, GK-YZ, Yang-Zhang: bias, efficiency, 20-day forecasts | `yz_vol` `gkyz_vol` `gk_vol` `rs_vol` `parkinson_vol` `hist_vol` in the DSL |
-| [[Range Forecast]] | Tomorrow's high-low range from a HAR model on the daily range plus the implied-vol index; 80% band; all out of sample | `quant/range.py`, `portfolio/risk.py: range_size`, `python -m edgewise range` |
+| [[Range Forecast]] | Tomorrow's high-low range from a HAR model on the daily range plus the implied-vol index; 80% band; all out of sample | `quant/range.py`, `portfolio/risk.py: range_size`, `python -m lemma range` |
 | [[Itô's Lemma]] | The full chain rule; drag, leveraged decay, expected-move bands, the VIX as a log contract, hedged P&L | `quant/vix.py`, `quant/gex.py` |
 | [[VIX]] | Cboe methodology, handle table, variance risk premium, term structure, VVIX, IHSG link | Quant → Volatility tab, IDX Brief |
 | [[VIX Decomposition]] | Cboe's six factors behind a VIX move (sticky strike, parallel shift, skew, convexity) | reading VIX spikes |

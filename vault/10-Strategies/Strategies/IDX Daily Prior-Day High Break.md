@@ -39,5 +39,5 @@ when fills were mostly at the next close. Below the 0.15R gate on the holdout, h
 whole-window grade C comes from an out-of-sample inside the design set. `status: rejected`.
 
 ## Concepts used (linked 2026-12-05)
-From the rules' DSL calls, joined to the concept library (`config/concepts.yaml`, `python -m edgewise concepts`).
+From the rules' DSL calls, joined to the concept library (`config/concepts.yaml`, `python -m lemma concepts`).
 - `strategies/idx-daily-prior-day-high-break.yaml`: [[Time-Series Momentum]] · [[High-Volume Return Premium]] · [[Volatility Estimators]]

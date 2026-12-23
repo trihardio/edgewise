@@ -1,6 +1,6 @@
 ---
 name: next
-description: Decide the next Edgewise build step from the Dev Board, TODO and Roadmap, then keep the board in sync while working.
+description: Decide the next Lemma build step from the Dev Board, TODO and Roadmap, then keep the board in sync while working.
 ---
 
 1. Read `vault/00-System/Dev Board.md`, `TODO.md`, `vault/00-System/Roadmap.md`, `RUN_ALL.md`,

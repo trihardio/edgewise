@@ -1,0 +1,34 @@
+rolling 1, from 2017               sr 0.55 cagr  10.5 dd 35.2 vol 22.8 | 17:+21 18:+54 19:-24 20:+2 21:+49 22:-4 23:-5 24:+17 25:+19 26:-3
+    from 2019                      sr 0.31 cagr   4.7 dd 35.2 vol 23.2 | 19:-24 20:+2 21:+49 22:-4 23:-5 24:+17 25:+19 26:-3
+    2x cost                        sr 0.31 cagr   4.5 dd 42.0 vol 22.3 | 17:+14 18:+51 19:-26 20:-1 21:+45 22:-6 23:-5 24:+23 25:+13 26:-33
+rolling 3, from 2017               sr 0.78 cagr  14.0 dd 27.8 vol 19.2 | 17:+38 18:+38 19:-9 20:+11 21:+48 22:-5 23:-3 24:+5 25:+55 26:-14
+    from 2019                      sr 0.53 cagr   8.6 dd 27.8 vol 19.0 | 19:-9 20:+11 21:+48 22:-5 23:-3 24:+5 25:+55 26:-14
+    2x cost                        sr 0.73 cagr  13.5 dd 31.4 vol 20.2 | 17:+32 18:+50 19:-12 20:+8 21:+43 22:-7 23:-9 24:+22 25:+52 26:-19
+rolling 5, from 2017               sr 0.76 cagr  13.1 dd 27.6 vol 18.3 | 17:+24 18:+46 19:-12 20:+10 21:+31 22:-6 23:-3 24:+10 25:+67 26:-13
+    from 2019                      sr 0.51 cagr   8.1 dd 26.0 vol 18.7 | 19:-12 20:+10 21:+31 22:-6 23:-3 24:+10 25:+67 26:-13
+    2x cost                        sr 0.55 cagr   9.1 dd 33.3 vol 19.4 | 17:+19 18:+42 19:-16 20:+7 21:+27 22:-6 23:-9 24:+14 25:+59 26:-22
+rolling 10, from 2017              sr 0.91 cagr  15.6 dd 27.6 vol 17.6 | 17:+17 18:+42 19:-7 20:+7 21:+29 22:+12 23:-3 24:+11 25:+81 26:-11
+    from 2019                      sr 0.73 cagr  12.3 dd 27.6 vol 17.9 | 19:-7 20:+7 21:+29 22:+12 23:-3 24:+11 25:+81 26:-11
+    2x cost                        sr 0.54 cagr   8.5 dd 34.7 vol 18.2 | 17:+13 18:+50 19:-10 20:+3 21:+22 22:-3 23:-7 24:+6 25:+63 26:-24
+rolling 20, from 2017              sr 0.83 cagr  13.9 dd 30.6 vol 17.5 | 17:+13 18:+43 19:-5 20:+4 21:+33 22:+14 23:-4 24:+8 25:+73 26:-17
+    from 2019                      sr 0.65 cagr  10.7 dd 30.6 vol 18.0 | 19:-5 20:+4 21:+33 22:+14 23:-4 24:+8 25:+73 26:-17
+    2x cost                        sr 0.64 cagr  10.3 dd 32.5 vol 17.8 | 17:+9 18:+42 19:-8 20:+2 21:+29 22:+6 23:-7 24:+4 25:+76 26:-23
+t of the mean 2.39
+months 120 up 0.41 worst -0.118
+without 2021                       sr 0.70 cagr  11.2 dd 28.7 vol 17.5 | 17:+24 18:+46 19:-12 20:+10 22:-6 23:-3 24:+10 25:+67 26:-13
+without 2025                       sr 0.54 cagr   8.2 dd 27.6 vol 17.1 | 17:+24 18:+46 19:-12 20:+10 21:+31 22:-6 23:-3 24:+10 26:-13
+2017 ['new50 ma50 reg0 S5 yoy28>0.8', 'new50 ma50 reg1 S5 yoy28>0.8', 'new250 ma50 reg1 S5 yoy28>0.8', 'any ma50 reg1 S10 a3>0.8', 'any time21 reg1 S10 a3>0.8']
+2018 ['new50 ma50 reg1 S5 yoy28>0.8', 'new250 ma50 reg1 S5 yoy28>0.8', 'new50 ma50 reg0 S5 yoy28>0.8', 'any ma50 reg1 S10 mix>0.6', 'any ma50 reg1 S10 yoy28>0.8']
+2019 ['new50 ma50 reg1 S5 yoy28>0.8', 'new250 ma50 reg1 S5 yoy28>0.8', 'any ma50 reg1 S10 mix>0.6', 'any ma50 reg1 S10 yoy28>0.8', 'any ma50 reg1 S5 yoy28>0.8']
+2020 ['any ma50 reg1 S10 mix>0.6', 'new250 ma50 reg1 S5 yoy28>0.8', 'new250 ma50 reg1 S5 yoy28>0.6', 'new50 ma50 reg1 S10 mix>0.6', 'bigup ma50 reg1 S5 mix>0.6']
+2021 ['new250 ma50 reg1 S5 yoy28>0.8', 'any ma50 reg1 S10 mix>0.6', 'new250 ma50 reg1 S5 yoy28>0.6', 'bigup ma50 reg1 S5 mix>0.6', 'new250 ma50 reg1 S10 a3>0.8']
+2022 ['new50 ma50 reg1 S5 yoy28>0.8', 'new250 ma50 reg1 S5 yoy28>0.8', 'any ma50 reg1 S10 yoy28>0.8', 'new50 time21 reg1 S10 yoy28>0.8', 'any ma50 reg1 S10 mix>0.6']
+2023 ['new250 time21 reg0 S5 yoy28>0.8', 'new50 ma20 reg0 S10 a3>0.8', 'new250 ma20 reg0 S10 a3>0.6', 'new50 ma50 reg0 S5 yoy28>0.8', 'new50 ma50 reg1 S5 yoy28>0.8']
+2024 ['new250 ma20 reg0 S10 a3>0.6', 'new250 ma20 reg0 S5 a3>0.8', 'new250 time21 reg0 S5 yoy28>0.8', 'new50 ma50 reg0 S5 yoy28>0.8', 'new50 ma50 reg1 S5 yoy28>0.8']
+2025 ['new50 ma50 reg1 S5 yoy28>0.8', 'new250 ma20 reg0 S10 a3>0.6', 'new250 ma20 reg0 S5 a3>0.8', 'any ma50 reg1 S5 yoy28>0.8', 'new250 ma50 reg1 S5 yoy28>0.8']
+2026 ['new50 time21 reg1 S10 yoy28>0.8', 'new250 ma20 reg0 S5 a3>0.8', 'new250 time21 reg0 S5 yoy28>0.8', 'any time21 reg1 S10 yoy28>0.8', 'new250 ma50 reg1 S5 yoy28>0.8']
+./scripts/research/round20/attention/idx12.py:28: RuntimeWarning: Mean of empty slice
+  ih = pd.Series(np.nanmean(np.where(un, np.nan_to_num(pd.DataFrame(Cf).pct_change(fill_method=None).clip(-.35, .35).to_numpy()), np.nan), 1), idx)["2017":]; show("every liquid stock, equal, no cost", ih, 245); v = x.rolling(126).std().shift(1) / ih.rolling(126).std().shift(1); show("  the same at the book's volatility", (ih * v.clip(upper=1).reindex(ih.index)).dropna(), 245)
+every liquid stock, equal, no cost sr 0.35 cagr   5.2 dd 49.1 vol 20.9 | 17:+17 18:-0 19:+12 20:+17 21:+21 22:-8 23:-8 24:+5 25:+55 26:-36
+  the same at the book's volatility sr 0.29 cagr   3.4 dd 37.0 vol 16.1 | 17:+4 18:-0 19:+8 20:+13 21:+19 22:-9 23:-8 24:+5 25:+43 26:-28
+attention a session older          sr 0.79 cagr  14.2 dd 36.4 vol 19.0 | 17:+19 18:+55 19:-7 20:+10 21:+25 22:-8 23:-7 24:+16 25:+107 26:-24

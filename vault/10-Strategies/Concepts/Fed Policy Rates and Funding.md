@@ -3,7 +3,7 @@ type: concept
 status: draft
 family: Quant
 aliases: ['Fed funds target range', 'EFFR', 'SOFR', 'FOMC pricing', 'Overnight funding', 'Priced Fed move']
-detector: edgewise.quant.macro:policy_mid, funding_gap_bp, priced_move
+detector: lemma.quant.macro:policy_mid, funding_gap_bp, priced_move
 tags: [concept, quant, macro, rates]
 source: claude
 updated: 2026-12-12
@@ -22,7 +22,7 @@ updated: 2026-12-12
   so do not read a single day.
 - **Priced Fed move, 1 year = 1-year Treasury yield (`DGS1`) − EFFR**: what the bill market expects the policy rate to
   average over the next year, against today. Negative means cuts are priced. This is a free proxy for FOMC pricing
-  (CME FedWatch and fed funds futures are not free to read here, and Edgewise uses free data only). Bills carry their own spread to
+  (CME FedWatch and fed funds futures are not free to read here, and Lemma uses free data only). Bills carry their own spread to
   fed funds, so a value under 0.25 points does not tell a cut from noise.
 
 ## How they fit together (source: a "macro in 60 seconds" explainer Rassam shared, 2026-12-11)

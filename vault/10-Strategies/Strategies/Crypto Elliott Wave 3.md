@@ -42,7 +42,7 @@ spot pairs, and perpetual funding is not modelled. BTC, ETH and SOL share one fa
 ## Evidence
 - YAML header: no published test shows wave counts predict returns. The vault treats waves as a way to name structure,
   not as a signal.
-- [[Elliott Wave]] note: no peer-reviewed evidence of predictive power was found, and Edgewise has not tested it. The
+- [[Elliott Wave]] note: no peer-reviewed evidence of predictive power was found, and Lemma has not tested it. The
   count depends entirely on the zigzag size (the note's default for 4h crypto is 5%). Counts get revised as price moves.
   This strategy uses only confirmed 5-bar swings, so it does not repaint. It does not check wave 3 length, wave 4 or
   wave 5. It tests only the wave-2 depth and the break.

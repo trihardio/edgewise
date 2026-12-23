@@ -1,0 +1,19 @@
+SPY                                sr 0.92 cagr  16.4 dd 32.0 vol 18.4 | 19:+34 20:+18 21:+29 22:-18 23:+25 24:+26 25:+18 26:+8
+universe EW                        sr 0.74 cagr  14.2 dd 40.8 vol 21.0 | 19:+32 20:+21 21:+26 22:-14 23:+16 24:+13 25:+12 26:+12
+rolling best Sharpe, 1             sr 0.83 cagr  21.5 dd 37.0 vol 28.4 | 19:+43 20:+37 21:+15 22:-8 23:+10 24:+36 25:+20 26:+27
+rolling best return, 1             sr 0.87 cagr  28.3 dd 42.3 vol 36.6 | 19:+42 20:+38 21:+39 22:-7 23:+39 24:+36 25:+20 26:+27
+  winners without attention, 1     sr 0.77 cagr  22.0 dd 42.2 vol 32.7 | 19:+27 20:+49 21:+39 22:-12 23:+15 24:+22 25:+31 26:+14
+  rolling attention minus winners 1 sr 0.37 cagr   1.4 dd  4.8 vol  4.1 | 19:+1 20:+3 21:+0 22:+1 23:+2 24:+1 25:+2 26:+1
+rolling best Sharpe, 5             sr 0.84 cagr  16.0 dd 28.0 vol 20.0 | 19:+33 20:+34 21:+16 22:-8 23:+11 24:+24 25:+12 26:+12
+rolling best return, 5             sr 0.79 cagr  23.6 dd 40.9 vol 34.5 | 19:+39 20:+40 21:+36 22:-7 23:+20 24:+30 25:+15 26:+22
+  winners without attention, 5     sr 0.76 cagr  21.4 dd 41.2 vol 32.2 | 19:+28 20:+43 21:+30 22:-6 23:+17 24:+25 25:+27 26:+13
+  rolling attention minus winners 5 sr 0.30 cagr   1.1 dd  5.5 vol  3.8 | 19:+3 20:+3 21:-0 22:+0 23:+1 24:+2 25:-2 26:+1
+rolling best Sharpe, 20            sr 0.83 cagr  18.8 dd 35.0 vol 24.4 | 19:+33 20:+30 21:+27 22:-10 23:+16 24:+29 25:+15 26:+16
+rolling best return, 20            sr 0.83 cagr  25.2 dd 39.4 vol 33.9 | 19:+39 20:+48 21:+32 22:-6 23:+24 24:+33 25:+16 26:+22
+  winners without attention, 20    sr 0.76 cagr  20.3 dd 41.2 vol 30.3 | 19:+28 20:+42 21:+29 22:-8 23:+16 24:+24 25:+25 26:+13
+  rolling attention minus winners 20 sr 0.42 cagr   1.8 dd  7.4 vol  4.5 | 19:+4 20:+4 21:+0 22:+1 23:+1 24:+5 25:-5 26:+3
+all 360 versions averaged          sr 0.83 cagr  18.1 dd 36.0 vol 23.5 | 19:+29 20:+39 21:+24 22:-11 23:+16 24:+23 25:+16 26:+14
+all winners averaged               sr 0.77 cagr  15.3 dd 36.2 vol 21.6 | 19:+25 20:+28 21:+25 22:-11 23:+12 24:+19 25:+16 26:+12
+difference                         sr 0.69 cagr   2.8 dd  8.4 vol  4.1 | 19:+3 20:+9 21:-0 22:-0 23:+3 24:+4 25:-0 26:+3
+best return 5 minus 1.32 SPY       sr 0.20 cagr   1.9 dd 40.4 vol 24.6 | 19:-6 20:+12 21:-1 22:+18 23:-10 24:-3 25:-5 26:+13
+alpha t 0.67

@@ -16,8 +16,8 @@ from datetime import date
 import numpy as np
 import pandas as pd
 
-from edgewise.data.market import CACHE, ROOT
-from edgewise.quant import macro
+from lemma.data.market import CACHE, ROOT
+from lemma.quant import macro
 
 warnings.filterwarnings("ignore")  # yfinance pandas deprecation noise
 OUT = ROOT / "vault/10-Strategies/assets/concepts/learn-fundamentals.json"

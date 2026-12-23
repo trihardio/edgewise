@@ -3,7 +3,7 @@ type: concept
 status: draft
 family: Indicators
 aliases: ['Moving Average Convergence Divergence']
-detector: 'edgewise.ta.library:macd (DSL: macd, macd_signal, macd_hist)'
+detector: 'lemma.ta.library:macd (DSL: macd, macd_signal, macd_hist)'
 tags: [concept, indicators]
 source: claude
 updated: 2026-11-23

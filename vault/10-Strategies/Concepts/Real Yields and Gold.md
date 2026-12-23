@@ -3,7 +3,7 @@ type: concept
 status: draft
 family: Quant
 aliases: ['TIPS yield', 'Real rates', 'Gold and real yields', 'DFII10', 'Breakeven inflation']
-detector: edgewise.quant.macro:change_days (on DFII10)
+detector: lemma.quant.macro:change_days (on DFII10)
 tags: [concept, quant, macro, rates, gold]
 source: claude
 updated: 2026-11-25
@@ -45,7 +45,7 @@ CPI). Whether central bank buying has broken the relationship since 2022 (a sell
   yield correlation of about 69% (1997 to 2004), 84% (2005 to 2021), then 3% (2022 to 2023) and 7% (since 2024); it
   blames central bank buying and geopolitical demand. PIMCO fits log real gold price to the 10-year real yield for
   2004 to 2025. Use these as a prompt to check, not as findings.
-## Measured on Edgewise data (2026-11-25)
+## Measured on Lemma data (2026-11-25)
 Script: `scripts/learn_fundamentals.py`. Gold `GC=F`, 2008-01 to 2026-11, non-overlapping 28-day samples. IS to
 2021-02, OOS from 2021-04. Unconditional 28-day mean: +0.58% (55% up) IS, +1.26% (56% up) OOS.
 
@@ -63,13 +63,13 @@ The contemporaneous link helps explain a gold move after it starts (a gold rally
 supported; a rally against rising real yields is running on something else, like safe-haven or central bank demand).
 It did not give a usable lead for the next 4 weeks.
 ## Data required
-FRED `DFII10`. Gold daily bars with real opens (Yahoo `GC=F` from 2008, or the Edgewise `COMEX:GC1!` loader).
+FRED `DFII10`. Gold daily bars with real opens (Yahoo `GC=F` from 2008, or the Lemma `COMEX:GC1!` loader).
 ## Used by
 - Regime context for the gold desk bots. No strategy uses it.
 - Related: [[Yield Curve]], [[Dollar and Emerging Markets]], [[Commodities]].
 
 ## Connections (2026-11-27)
-- **A levels relation?** PIMCO's fit of log real gold to the real yield (cited above, vendor source) is a levels claim. Whether two trending levels are linked is a [[Cointegration and Pairs]] question, after checking each with [[Stationarity and Unit Roots]]. Neither was run here; Edgewise tested the forward 28-day return only.
+- **A levels relation?** PIMCO's fit of log real gold to the real yield (cited above, vendor source) is a levels claim. Whether two trending levels are linked is a [[Cointegration and Pairs]] question, after checking each with [[Stationarity and Unit Roots]]. Neither was run here; Lemma tested the forward 28-day return only.
 - **A breaking link:** the vendor correlation that fell from 84% to near zero after 2022 is a regime change claim. See [[Regime Switching Models]] (hypothesis; vendor data, not verified).
 - **Trials:** one cell tested. See [[Deflated Sharpe Ratio and Backtest Overfitting]].
 - **Use:** explains a gold move after it starts (rally against rising real yields = another driver) and cannot back a long. Measured: no edge in the next 28 days. Gold desk only; the futures roll jump applies.

@@ -1,5 +1,5 @@
-from edgewise.backtest import engine
-from edgewise.backtest.timing import days_to_target, level_for
+from lemma.backtest import engine
+from lemma.backtest.timing import days_to_target, level_for
 
 
 def test_level_rounds_up_and_caps():
@@ -20,7 +20,7 @@ def test_engine_records_bars_to_r():
     import numpy as np
     import pandas as pd
 
-    from edgewise.strategies.spec import Side, StrategySpec
+    from lemma.strategies.spec import Side, StrategySpec
     idx = pd.date_range("2024-01-01", periods=12, freq="1h", tz="UTC")
     df = pd.DataFrame({"open": 100.0, "high": 101.0, "low": 99.0, "close": 100.0, "volume": 1.0}, index=idx)
     df.loc[idx[5], "close"] = 101
@@ -35,7 +35,7 @@ def test_engine_records_bars_to_r():
 
 
 def test_backed_level_uses_the_strategys_own_misses_and_needs_enough_hits():
-    from edgewise.backtest.timing import backed_level
+    from lemma.backtest.timing import backed_level
 
     def trades(n2, n_miss, loss):  # n2 trades reach 2R (and 1R), the rest reach nothing and lose `loss`
         return [{"r": 2.5, "to_r": {"1": 1, "2": 4}}] * n2 + [{"r": -loss, "to_r": {}}] * n_miss

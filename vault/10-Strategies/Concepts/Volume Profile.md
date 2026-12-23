@@ -3,7 +3,7 @@ type: concept
 status: draft
 family: Orderflow
 aliases: ['VP', 'Volume at Price', 'POC', 'Value Area', 'VAH', 'VAL']
-detector: edgewise.ta.library:poc, vah, val (rolling POC and value area; HVN/LVN pending)
+detector: lemma.ta.library:poc, vah, val (rolling POC and value area; HVN/LVN pending)
 tags: [concept, orderflow, volume-profile]
 source: claude
 updated: 2026-12-10
@@ -28,7 +28,7 @@ A histogram of traded volume by price over a range: a session, a fixed range, th
      Steidlmayer method in secondary sources; the primary CBOT text was not found.
 4. HVN / LVN (draft): local maxima / minima of the profile smoothed over 3 rows, with prominence ≥ 20% of POC volume.
 
-Edgewise has `poc(n, bins)` today: a rolling POC over the last n bars, binning typical price × volume, causal.
+Lemma has `poc(n, bins)` today: a rolling POC over the last n bars, binning typical price × volume, causal.
 HVN/LVN are pending (`config/tools.yaml → ta.volume_profile: stub`).
 
 Added 2026-12-10: `vah(n, bins, pct=70)` and `val(...)` (`ta/library.py`, DSL functions) give the rolling value area over

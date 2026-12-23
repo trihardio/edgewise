@@ -10,8 +10,8 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from edgewise.brief import crypto_daily as cd
-from edgewise.brief import crypto_hourly as ch
+from lemma.brief import crypto_daily as cd
+from lemma.brief import crypto_hourly as ch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts" / "research" / "crypto_daily"))
 import study
@@ -211,7 +211,7 @@ def live(tmp_path, monkeypatch):
     monkeypatch.setattr(cd, "live_inputs", lambda end: asked.append(end) or {"failed": [], **cut(world(), end)})
     # the model's own chance and bands; the round 12 calibration and conformal correction have their own tests
     monkeypatch.setattr(cd, "TEMPERATURE", {})
-    monkeypatch.setattr("edgewise.brief.conformal.config", dict)
+    monkeypatch.setattr("lemma.brief.conformal.config", dict)
     return asked
 
 

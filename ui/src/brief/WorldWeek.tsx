@@ -1,4 +1,4 @@
-// Brief → World week: "This week in world markets" (GET /api/brief/week, src/edgewise/brief/week.py). Built by code from free
+// Brief → World week: "This week in world markets" (GET /api/brief/week, src/lemma/brief/week.py). Built by code from free
 // data once a week, no AI at runtime. A lead block and next week's ranges come first (direction has almost no measured edge);
 // then the week itself: the map of cross-market signals, each as "what happened / what it means" with what followed it before,
 // one folded section per market, the scoreboard and the written thesis when the World Desk bots have saved one. A lean with

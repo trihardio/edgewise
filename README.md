@@ -13,8 +13,8 @@ You do not need a GitHub account. Click the line that matches your computer, and
 
 | Your computer | Click to download | Size |
 |---|---|---|
-| **Newer Mac** (Apple chip: M1, M2, M3 and later) | **[Download for Mac (Apple chip)](https://github.com/trihardio/edgewise/releases/latest/download/Lemma-mac-arm64.zip)** | about 150 MB |
-| **Older Mac** (Intel chip) | **[Download for Mac (Intel)](https://github.com/trihardio/edgewise/releases/latest/download/Lemma-mac-x64.zip)** | about 150 MB |
+| **Newer Mac** (Apple chip: M1, M2, M3 and later) | **[Download for Mac (Apple chip)](https://github.com/trihardio/edgewise/releases/latest/download/Lemma-mac-arm64.dmg)** | about 150 MB |
+| **Older Mac** (Intel chip) | **[Download for Mac (Intel)](https://github.com/trihardio/edgewise/releases/latest/download/Lemma-mac-x64.dmg)** | about 150 MB |
 | **Windows 10 or 11** | **[Download for Windows](https://github.com/trihardio/edgewise/releases/latest/download/Lemma-windows-x64.zip)** | about 180 MB |
 
 **Not sure which Mac you have?** Click the Apple logo in the top left corner of the screen, then **About This Mac**. If you see
@@ -29,9 +29,11 @@ Now follow the steps for your computer: **[Mac](#install-it-on-a-mac)** or **[Wi
 Your Mac will warn you the first time you open Lemma. That is expected: Apple shows this for every app whose maker has not
 paid to register with Apple. You only do steps 3 to 6 once.
 
-1. **Open your Downloads folder** and find **Lemma**. If you see a file that ends in `.zip`, double-click it, and **Lemma**
-   appears beside it.
-2. **Drag Lemma into the Applications folder**, then open Applications and double-click **Lemma**.
+1. **Open your Downloads folder** and double-click **Lemma-mac**. This window opens:
+
+   ![Drag the Lemma icon onto the Applications folder](docs/images/install-mac.svg)
+
+2. **Drag Lemma onto the Applications folder**, as in the picture. Then open **Applications** and double-click **Lemma**.
 3. **A warning appears.** Click **Done**. Do **not** click "Move to Trash".
 4. **Click the Apple logo** in the top left corner, then **System Settings**, then **Privacy & Security** in the list on the left.
 5. **Scroll down** until you see a line about Lemma, and click **Open Anyway** beside it. The button is only there for about an

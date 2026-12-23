@@ -6,8 +6,8 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from edgewise.screener import crypto, stocks
-from edgewise.ta import volatility
+from lemma.screener import crypto, stocks
+from lemma.ta import volatility
 
 
 def ohlc(n: int, seed: int = 7) -> pd.DataFrame:

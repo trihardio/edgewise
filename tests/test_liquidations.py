@@ -1,8 +1,8 @@
-"""Estimated liquidation map (src/edgewise/data/liquidations.py): placement, wiping and closing rules."""
+"""Estimated liquidation map (src/lemma/data/liquidations.py): placement, wiping and closing rules."""
 
 import numpy as np
 
-from edgewise.data import liquidations as liq
+from lemma.data import liquidations as liq
 
 
 def _map():

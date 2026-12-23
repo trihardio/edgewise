@@ -12,7 +12,7 @@ updated: 2026-11-27
 
 ## Definition
 The bet size that maximises the long-run growth rate of capital, which means maximising expected log wealth. A short intro is
-in [[Calculus for Trading]]; this note adds the evidence and the link to Edgewise's hard limits.
+in [[Calculus for Trading]]; this note adds the evidence and the link to Lemma's hard limits.
 
 **One bet, win probability p, loss probability q = 1 - p, win pays b times the amount risked:**
 
@@ -24,7 +24,7 @@ approximation** (a return stream with mean excess return μ and variance σ², l
 $$f^{*} = \frac{\mu}{\sigma^{2}}$$
 
 Example from the existing note: p = 0.45, b = 2 gives f* = 0.45 - 0.55/2 = 0.175, so 17.5% of equity at risk per trade. Half Kelly is
-8.75%. In Edgewise, the hard limit is 1.0%.
+8.75%. In Lemma, the hard limit is 1.0%.
 
 ## Why it should work
 - **Maths, not psychology.** If you reinvest, wealth multiplies, and the growth rate is the mean of log returns. Bet too small and you
@@ -52,17 +52,17 @@ Example from the existing note: p = 0.45, b = 2 gives f* = 0.45 - 0.55/2 = 0.175
 None found. Kelly is a sizing rule, not a market effect. What carries over to IDX is the input: IDX results have fat tails, low win rates
 (about 32% for the 52-Week family, [[IDX 52-Week High Hold]]) and winners carried by a few big trades, so p and b are noisy.
 
-## How it backs a confluence in Edgewise
+## How it backs a confluence in Lemma
 It does not back an entry. It backs a **size** statement: given a measured expectancy, how much risk is sensible?
 - A strategy that just passes the gate (`min_expectancy_r: 0.15`) has a small edge. With 1R risk and, say, p = 0.33, b = 2.2 the expectancy is
   0.33 x 2.2 - 0.67 = +0.056R, so full Kelly would be 0.056/2.2 = 2.5% of equity at risk. That is the gross number before
   estimation error, costs and the drawdown limit. A quarter of that is about 0.6%.
 - The 1.0% risk per trade in `config/risk.yaml` is therefore **not** timid for a marginal strategy. It is already close to or above a
-  sensible fraction of the Kelly number for marginal edges. Do not raise it because a backtest looks good. Edgewise agents cannot
+  sensible fraction of the Kelly number for marginal edges. Do not raise it because a backtest looks good. Lemma agents cannot
   override `risk_per_trade_pct` (a hard limit enforced in code by `risk.check`); only Rassam can change `config/risk.yaml`.
 Sensible use: report a Kelly estimate with an error band in a validator note, then cap at the lower of Kelly/4 and the file limit.
 
-## In Edgewise
+## In Lemma
 - Function: not built. Sizing code is `portfolio/risk.py` and `config/risk.yaml` (`risk_per_trade_pct: 1.0`,
   `max_open_risk_pct: 5.0`, `max_position_pct: 20.0`).
 - Who reads it: trade-planner position-sizer (explain why risk stays at or below the limit), backtest validator (report the

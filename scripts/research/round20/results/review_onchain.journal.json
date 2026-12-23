@@ -1,0 +1,24 @@
+{
+ "verdicts": [
+  {
+   "name": "Exchange drain (coins leaving exchanges against coins piling up)",
+   "verdict": "WEAKER",
+   "rebuilt_cagr_pct": 4.6,
+   "rebuilt_sharpe": 0.56,
+   "rebuilt_max_dd_pct": 11.6,
+   "rebuilt_years": "2024 -2.4, 2025 +12.7, 2026 +3.9 (to 21 Dec). Best 45 of 90 versions: 2024 +13.8, 2025 +9.0, 2026 +3.2. All 90, nothing chosen: +12.4, +2.5, +2.2",
+   "corrected_returns_csv": "./scripts/research/round20/review_onchain/returns_exchange_drain_rebuilt.csv",
+   "why": "No use of future prices, missing cost or wrong funding sign found. A balance dated d matches the 00:00 UTC price of d and trades 24 h later. The lab's code reproduces its file, and its weights on my prices earn +10.4%, so the gap is in the scores. The lab counts missing days as zero flow (that alone lifts mine to +7.2%), and small score details change which 5 of 90 versions get picked. Version by version the two agree (median correlation 0.85). The lab's 'coin ever held $1M' filter looks ahead but does not flatter: as known on the day, its code earns +12.5%. My rolling best 5: +0.2% a year at 2x costs, alpha +1.7% (t 0.3), +0.7% a year without the best year, 3 of 45 shuffles of coin names as good by Sharpe.\n\nWider choice is steadier: best 45 of 90 earns +8.7%, Sharpe 1.36, fall 6.7, +6.5% at 2x costs, alpha t 1.7, 0 of 25 shuffles as good. All 90 with nothing chosen earn +5.6%, Sharpe 1.13, fall 5.8, +4.0% at 2x costs. Best 45 was seen after the fact, so a fair figure is +5.6 to +8.7% a year. Their returns are in returns_exchange_drain_half.csv and returns_exchange_drain_all.csv in the same folder.\n\nStill wrong with it: Bybit carries it (without Bybit best 5 loses 6.1% a year, best half makes +3.8%, weekly t 0.9). It is gone in coins over $5M a day (+0.2%). All 90 versions made only about +2% a year in 2025 and 2026, below Treasury bills. Ten archived DefiLlama pages show BTC, XRP, LTC, DOT, DOGE and ATOM balances were not revised. Exchange own tokens appear to have been taken out later. Small Ethereum tokens could not be checked for revisions. Different from all 69 round 19 series (closest is Failed Bounce, 0.30 daily and 0.40 weekly)."
+  },
+  {
+   "name": "ETF money (follow US spot bitcoin fund flows)",
+   "verdict": "WEAKER",
+   "rebuilt_cagr_pct": 5.2,
+   "rebuilt_sharpe": 0.32,
+   "rebuilt_max_dd_pct": 24.8,
+   "rebuilt_years": "Rolling best 10, no 04:00 entry: 2025 +8.2, 2026 +2.2 (to 22 Dec). Average of all versions, no 04:00 entry, nothing chosen: 2024 +9.4 (from 20 March), 2025 +15.0, 2026 +47.4",
+   "corrected_returns_csv": "./scripts/research/round20/review_onchain/returns_etf_flow_follow_rebuilt.csv",
+   "why": "Fault repaired: the 04:00 UTC entry (a third of the 648 versions) uses a flow figure that was not final yet. Against 224 dated farside.co.uk copies, the 2026 total was final in 4% of copies at 02:00-04:00 UTC, 82% at 06:00-08:00 and 95% at 08:00-10:00. Dropping 04:00 gives the numbers here; with it, my chain as described earns +2.8%, Sharpe 0.27.\n\nThe gap to the lab's +9.5% is explained by two things its description leaves out: the track record starts 20 March 2024 and percentiles start after 40 days. With both, my code earns +10.1% (correlation with the lab 1.0), and +11.7% without 04:00. So the lab's number is reproducible, but it moves from +3.3 to +11.7% a year with the start date alone. Across 20 variants the median is about +10%. The rolling chain loses 4.3% a year at 2x costs, and 4 of 30 time-shifted runs matched the 648-version chain. It is not proof on its own.\n\nThe part that holds is the average of all versions with nothing chosen: lab +24.5%, mine +25.1% a year without 04:00, Sharpe 0.99, fall 24.8, +11.5% at 2x costs, +13.7% without its best year. With all 648 versions, 0 of 30 time-shifted runs were as good. It adds something to BTC's own price move (t 3.2). Returns: returns_etf_flow_average_rebuilt.csv in the same folder. Use that one if it goes on paper, entering at 08:00 UTC at the earliest, 12:00 safer.\n\nLimits: without its best 10 days the average earns +2.8% a year, 2026 gives most of it, only 740 flow days exist, and the idea came out of about 12,500 logged trial rows. The simplest form rebuilds at +59.8% a year with a 40% fall (this figure still uses my first-day conventions), but it was written after seeing the data. A small paper account at most."
+  }
+ ]
+}

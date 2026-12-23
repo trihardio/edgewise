@@ -14,7 +14,7 @@ Prompts that work well with Claude Code in VS Code (now) and in the app (later).
 
 ## Strategy work
 - "Using [[ICT]] and the concept notes, draft a spec for a London-session liquidity-sweep + MSS + FVG entry on BTCUSDT 15m. Run the edge-critic checklist on it."
-- "Turn the spec `<name>` into a backtesting.py strategy using only `edgewise.ta` detectors. Show me the rule → code mapping."
+- "Turn the spec `<name>` into a backtesting.py strategy using only `lemma.ta` detectors. Show me the rule → code mapping."
 - "Why did `<strategy>` fail out-of-sample? Compare IS vs OOS trades by session and volatility regime."
 
 ## Research and trades

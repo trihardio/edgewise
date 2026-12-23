@@ -1,0 +1,3 @@
+BEGIN{FS="\t"; while((getline l < S)>0) ok[l]=1; split("AI ID U T S G W IP ME NFT VIP APR APY SEA CIS EU UK API USD WIN ONE SUN GAS FUN HOT KEY ACE HIGH TRADE MOVE PEOPLE REAL SUPER POWER PORTAL A B C D F H M Q X Y Z IO RE HOME LIVE NEW BNB BTC ETH USDC TRY EUR BANK CAKE NOT OG DATA FOR UP DOWN",q," "); for(i in q) amb[q[i]]=1}
+{t=$4; hit=0; s=t; while(match(s,/\([A-Z0-9]+\)/)){x=substr(s,RSTART+1,RLENGTH-2); if(x in ok && x!="USDC" && x!="BNB" && x!="BTC" && x!="ETH") hit=1; s=substr(s,RSTART+RLENGTH)}
+ n=split(t,w,/[^A-Z0-9]+/); for(i=1;i<=n;i++) if(w[i] in ok && !(w[i] in amb)) hit=1; if(hit) print}

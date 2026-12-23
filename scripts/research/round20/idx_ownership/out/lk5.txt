@@ -1,0 +1,51 @@
+     who  win           what             in   x5   t5  x20  t20        x60  t60  n60
+director   20           sold         liquid -0.1 -0.2  0.2  0.1  -9.100000 -2.9   28
+director   20           sold momentum fifth -1.9 -2.0 -4.6 -2.1  -8.700000 -1.3    8
+director   20   sold > a day         liquid -0.4 -0.6 -1.2 -0.4  -9.700000 -2.3   11
+director   20   sold > a day momentum fifth -1.5 -0.9 -4.5 -1.0 -11.400000  NaN    2
+director   20         bought         liquid  0.1  0.3  1.1  0.8   5.400000  1.5   51
+director   20         bought momentum fifth -0.2 -0.1  1.7  0.6  -3.200000 -0.7    8
+director   20 bought > a day         liquid  0.3  0.3  2.3  0.6  -1.200000 -0.3   10
+director   20 bought > a day momentum fifth -1.5 -0.7 -5.2 -1.0 -18.900000  NaN    2
+director   60           sold         liquid -0.7 -2.4 -2.0 -2.0  -9.900000 -3.9   66
+director   60           sold momentum fifth -2.0 -2.7 -5.2 -2.6 -18.299999 -3.0   19
+director   60   sold > a day         liquid -0.7 -1.7 -1.1 -0.7 -11.100000 -2.9   25
+director   60   sold > a day momentum fifth -1.2 -0.9 -3.0 -0.8 -16.100000 -1.9    5
+director   60         bought         liquid  0.6  2.2  2.4  2.0   4.900000  2.3  113
+director   60         bought momentum fifth  0.8  1.0  3.2  1.2   7.700000  1.3   20
+director   60 bought > a day         liquid -0.7 -0.9  0.3  0.1   7.700000  1.1   28
+director   60 bought > a day momentum fifth -1.7 -1.3 -2.0 -0.2   8.500000  0.7    6
+  holder   20           sold         liquid  0.6  1.1  2.5  1.7   4.000000  1.7   54
+  holder   20           sold momentum fifth  0.9  0.9  2.1  1.0   3.800000  0.6   18
+  holder   20   sold > a day         liquid  1.1  1.8  3.0  1.5   7.600000  2.0   34
+  holder   20   sold > a day momentum fifth  1.6  0.9  2.5  0.5   1.300000 -0.0    9
+  holder   20         bought         liquid  0.2  0.5  0.7  0.6   1.600000  0.6   65
+  holder   20         bought momentum fifth  0.3  0.3 -2.9 -1.5  -3.800000 -0.6   15
+  holder   20 bought > a day         liquid  0.0  0.0  2.2  1.2   5.600000  0.9   37
+  holder   20 bought > a day momentum fifth  1.9  1.1  1.0  0.2   7.200000  1.3    6
+  holder   60           sold         liquid  0.4  1.1  1.2  1.2   3.300000  0.6  107
+  holder   60           sold momentum fifth  1.0  1.3  1.9  0.8   2.400000  0.4   36
+  holder   60   sold > a day         liquid  0.8  2.1  3.0  1.9   7.100000  1.9   74
+  holder   60   sold > a day momentum fifth  1.2  1.5  2.5  0.8   6.000000  1.2   23
+  holder   60         bought         liquid  0.2  1.1  0.9  1.1   1.800000  0.8  141
+  holder   60         bought momentum fifth  0.4  0.6  0.9  0.4  -3.400000 -0.7   30
+  holder   60 bought > a day         liquid  0.4  1.3  1.9  1.6   4.100000  1.4   84
+  holder   60 bought > a day momentum fifth  0.7  0.8  0.0 -0.1  -1.100000 -0.2   14
+momentum                         10 -36.7% Sharpe -1.03 dd 80.7 {2023: -33, 2024: -21, 2025: 38, 2026: -69}
+momentum                         20 -19.6% Sharpe -0.42 dd 78.9 {2023: -12, 2024: -8, 2025: 133, 2026: -74}
+no director sale 20              10 -32.3% Sharpe -0.81 dd 76.7 {2023: -31, 2024: -34, 2025: 122, 2026: -72}
+no director sale 20              20 -19.2% Sharpe -0.41 dd 77.5 {2023: -16, 2024: -14, 2025: 141, 2026: -71}
+no director sale 60              10 -27.6% Sharpe -0.62 dd 75.8 {2023: -36, 2024: -9, 2025: 107, 2026: -71}
+no director sale 60              20 -15.5% Sharpe -0.31 dd 75.7 {2023: -15, 2024: -14, 2025: 153, 2026: -69}
+no insider sale 20               10 -31.3% Sharpe -0.83 dd 72.9 {2023: -37, 2024: -23, 2025: 63, 2026: -63}
+no insider sale 20               20 -17.7% Sharpe -0.37 dd 77.3 {2023: -17, 2024: -4, 2025: 128, 2026: -71}
+no insider sale 60               10 -30.8% Sharpe -0.89 dd 72.2 {2023: -37, 2024: -25, 2025: 70, 2026: -62}
+no insider sale 60               20 -11.5% Sharpe -0.18 dd 71.9 {2023: -18, 2024: -6, 2025: 135, 2026: -63}
+momentum + insider money 60      10 -11.1% Sharpe -0.11 dd 71.5 {2023: -5, 2024: 21, 2025: 87, 2026: -68}
+momentum + insider money 60      20 -16.8% Sharpe -0.43 dd 69.3 {2023: -11, 2024: -5, 2025: 89, 2026: -66}
+momentum + director money 60     10 -2.6% Sharpe 0.13 dd 64.2 {2023: -2, 2024: 6, 2025: 93, 2026: -54}
+momentum + director money 60     20 -10.7% Sharpe -0.17 dd 65.6 {2023: -13, 2024: 5, 2025: 81, 2026: -58}
+only bought 60                   10 -5.2% Sharpe -0.0 dd 59.2 {2023: 16, 2024: 7, 2025: 45, 2026: -53}
+only bought 60                   20 -0.1% Sharpe 0.13 dd 53.0 {2023: 5, 2024: 7, 2025: 64, 2026: -46}
+only director bought 60          10 8.6% Sharpe 0.45 dd 52.0 {2023: 15, 2024: 11, 2025: 65, 2026: -38}
+only director bought 60          20 1.3% Sharpe 0.16 dd 39.3 {2023: 8, 2024: 8, 2025: 30, 2026: -31}

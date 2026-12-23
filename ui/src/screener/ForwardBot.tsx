@@ -1,6 +1,6 @@
 // A market's forward bot: play or pause it, how often it looks, and what it did. Crypto in the Screener's crypto tab;
 // IDX (D-163) in the Screener's IDX tab and the chart's Paper panel, each its own bot with its own play and pause.
-// Every check it scans the screener, one small agent call picks coins or stocks, and paper orders are placed (src/edgewise/forwardtest).
+// Every check it scans the screener, one small agent call picks coins or stocks, and paper orders are placed (src/lemma/forwardtest).
 // Paper only. It states its Claude-plan use before Play; nothing here limits the paper book (D-108).
 import { ArrowDown, ArrowUp, Bot, Check, ChevronRight, CircleCheck, CircleX, Eye, Pause, Play } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'

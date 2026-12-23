@@ -3,7 +3,7 @@ type: concept
 status: draft
 family: Quant
 aliases: ['Betting against beta', 'BAB', 'Low-volatility anomaly', 'Idiosyncratic volatility puzzle', 'Flat security market line']
-detector: edgewise.quant.capm.rolling_capm (beta, resid_vol columns); sorts in scripts/learn_capm.py
+detector: lemma.quant.capm.rolling_capm (beta, resid_vol columns); sorts in scripts/learn_capm.py
 tags: [concept, quant, asset-pricing, anomaly]
 source: claude
 updated: 2026-11-25
@@ -78,7 +78,7 @@ Daily closes for the universe and a benchmark; shorting and financing data for t
   stocks with high idiosyncratic volatility had very low average returns, not explained by aggregate volatility risk, size, value,
   momentum or liquidity. Checked on the NBER working-paper abstract; the published wording may differ.
 
-## Measured on Edgewise data (2026-11-25)
+## Measured on Lemma data (2026-11-25)
 Setup, bar sanity and survivorship warning are in [[CAPM and Beta]] (same script, `scripts/learn_capm.py`, JSON
 `vault/10-Strategies/assets/concepts/learn-capm.json`). IS ends 2023-03-31; OOS is 42 months.
 

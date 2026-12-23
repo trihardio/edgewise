@@ -5,9 +5,9 @@ import math
 import numpy as np
 import pandas as pd
 
-from edgewise.backtest.improve import _plateau, monte_carlo, search
-from edgewise.data.market import synthetic
-from edgewise.strategies.spec import build_signals, load_spec
+from lemma.backtest.improve import _plateau, monte_carlo, search
+from lemma.data.market import synthetic
+from lemma.strategies.spec import build_signals, load_spec
 
 SPEC = """
 name: Params Test

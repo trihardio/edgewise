@@ -3,7 +3,7 @@ type: concept
 status: draft
 family: Classical
 aliases: ['S/D', 'demand zone', 'supply zone', 'RBR', 'DBR', 'RBD', 'DBD']
-detector: edgewise.ta.zones:in_demand / in_supply
+detector: lemma.ta.zones:in_demand / in_supply
 tags: [concept, classical]
 source: claude
 updated: 2026-11-23

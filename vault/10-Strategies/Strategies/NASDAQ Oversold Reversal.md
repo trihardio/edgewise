@@ -76,5 +76,5 @@ below 0R after 30 trades, or if full losses run well above 5.5%.
 Related: [[NASDAQ Gap Drift]], [[NASDAQ RSI2 Uptrend Dip]], [[Deflated Sharpe Ratio and Backtest Overfitting]].
 
 ## Concepts used (linked 2026-12-05)
-From the rules' DSL calls, joined to the concept library (`config/concepts.yaml`, `python -m edgewise concepts`).
+From the rules' DSL calls, joined to the concept library (`config/concepts.yaml`, `python -m lemma concepts`).
 - `strategies/nasdaq-oversold-reversal.yaml`: [[Time-Series Momentum]] · [[RSI]] · [[Volatility Estimators]] · [[Mean Reversion Extremes]]

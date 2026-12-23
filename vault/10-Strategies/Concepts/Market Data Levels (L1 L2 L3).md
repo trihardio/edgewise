@@ -58,7 +58,7 @@ side of each trade. Three ways to get it:
 | **Lee-Ready (1991)** | Compare the trade with the quote midpoint: above = buy, below = sell. At the midpoint, use the tick rule. | Trades and quotes (L1) | Quote and trade timestamps must line up. The original lagged quotes by a few seconds. |
 | **Bulk volume classification** (Easley, López de Prado, O'Hara 2012) | For a bar, $V_{buy}=V\cdot\Phi\!\left(\Delta P/\sigma_{\Delta P}\right)$, $V_{sell}=V-V_{buy}$ | Bars only | An estimate. Andersen and Bondarenko (2013) found it less accurate than the tick rule on individual trades. |
 
-## Measured by Edgewise
+## Measured by Lemma
 A bar-based estimate of buying and selling is not the real split. The [[Delta Flow Profile]] note records that on one
 Binance BTCUSDT day (2026-11-20) a candle-colour estimate matched the sign of real delta in only 64% of bars, and the
 [[Cumulative Volume Delta]] note records a per-bar correlation of 0.425 between estimated and real delta, with the two
@@ -66,7 +66,7 @@ cumulative lines even correlating negatively (sample and dates are in those note
 Delta Flow Profile note's rule uses the real Binance taker-buy split for crypto. Treat any bar-based estimate as a rough
 picture, never as a precise count.
 
-## What is free for Edgewise's markets (checked 2026-11-27)
+## What is free for Lemma's markets (checked 2026-11-27)
 Rule from Rassam: **free data only. A figure that is paid-only gets a free substitute, never a faked number.**
 
 | Market | Level | Source | Status | Checked |
@@ -74,11 +74,11 @@ Rule from Rassam: **free data only. A figure that is paid-only gets a free subst
 | Crypto | L2 snapshot | Binance Spot REST `GET /api/v3/depth`, security type NONE (no key), limit up to 7,500 | Free | 2026-11-27 |
 | Crypto | L2 stream | Binance Spot websocket `<symbol>@depth<5/10/20>[@100ms]` and diff stream `<symbol>@depth[@100ms]`, base `wss://stream.binance.com` or market-data-only `wss://data-stream.binance.vision` | Free, no key | 2026-11-27 |
 | Crypto | Tape with side | Binance `<symbol>@aggTrade`, real time; field `m` = buyer is the maker (so `m=true` is a taker sell). REST `GET /api/v3/aggTrades`. | Free | 2026-11-27 |
-| Crypto | L1 stream, in use | Binance Spot `<symbol>@kline_<tf>` (chart candle, about every 2 s) and combined `/stream?streams=<a>@miniTicker/<b>@miniTicker` (watchlist last price, about 1 s), base `wss://stream.binance.com:9443`. Edgewise UI reads both (D-099). | Free, no key | 2026-11-28 |
+| Crypto | L1 stream, in use | Binance Spot `<symbol>@kline_<tf>` (chart candle, about every 2 s) and combined `/stream?streams=<a>@miniTicker/<b>@miniTicker` (watchlist last price, about 1 s), base `wss://stream.binance.com:9443`. Lemma UI reads both (D-099). | Free, no key | 2026-11-28 |
 | Crypto | Perp streams | Binance USDT-M futures market streams answer only under `wss://fstream.binance.com/market/ws/...` and `/market/stream?streams=...`. Measured: the old `/ws` path opens and sends nothing; `/stream` closes with code 1005. Kline about every 250 ms. | Free, no key | 2026-11-28 |
 | Crypto | L2, batched | Coinbase Exchange websocket `level2_batch` (every 50 ms) | Free, no authentication | 2026-11-27 |
 | Crypto | L3 / full | Coinbase Exchange `full` and `level3` channels, and plain `level2` | **Authentication required** (not anonymous). API key needed. Whether a read-only key is enough: not checked (unverified). | 2026-11-27 |
-| US stocks | L1, delayed | yfinance (Yahoo), already used by Edgewise | Free; the project says Yahoo's API is personal use only. Unofficial, can break. | 2026-11-27 |
+| US stocks | L1, delayed | yfinance (Yahoo), already used by Lemma | Free; the project says Yahoo's API is personal use only. Unofficial, can break. | 2026-11-27 |
 | US stocks | L1, IEX only, real time | Alpaca Basic plan: real-time coverage "IEX", 30 websocket symbols. All-exchange (SIP) data is the paid plan. | Free with an account, IEX venue only | 2026-11-27 |
 | US stocks | L1 and L2, delayed | IEX TOPS, DEEP, DEEP+ delayed feeds: "FREE" on the IEX fee schedule. Real-time: DEEP $2,500, TOPS $500 to $1,000 (two tables on the page differ), DEEP+ $3,500, per month. | Delayed: free. Real time: paid. Delay length not stated on the page (a 2022 filing defines real time as under 15 minutes). Redistribution needs a data agreement. | 2026-11-27 |
 | US stocks | IEX historical (HIST) pcap | iextrading.com market-data page | **Not available**: "Historical PCAP data is not currently available for direct download" | 2026-11-27 |
@@ -91,7 +91,7 @@ Rule from Rassam: **free data only. A figure that is paid-only gets a free subst
 
 Notes on the table:
 - **Crypto is the only market with free L2 and real taker side.** Depth is a snapshot stream. To study history you must
-  record it yourself from now on: Binance does not serve past order books. Edgewise stores nothing yet (not built).
+  record it yourself from now on: Binance does not serve past order books. Lemma stores nothing yet (not built).
 - **Coinbase L3 is not anonymous.** Any L3 study there needs an API key. Keep the key read-only per the project rule.
 - **IEX is one venue.** Its book is a small part of all US trading, so IEX depth does not show the whole US market. It is
   free only when delayed.
@@ -115,7 +115,7 @@ Number of levels $n$ for OBI, snapshot rate (1 s or 100 ms), the window for delt
 ## Variants and where schools disagree
 - Whether book imbalance has predictive power after costs is contested. Quoted depth can be spoofed and can be pulled
   when price approaches. The tape (real trades) is harder to fake than the book.
-- Some use L2 only for execution (where to place orders). Others use it for prediction. Edgewise's trade horizon is
+- Some use L2 only for execution (where to place orders). Others use it for prediction. Lemma's trade horizon is
   swing and intraday (days), where book features are weak. Orderflow from the tape ([[Delta]], [[Footprint]]) is the
   nearer fit.
 
@@ -131,7 +131,7 @@ Number of levels $n$ for OBI, snapshot rate (1 s or 100 ms), the window for delt
 Binance depth and aggTrades (free, no key) for crypto. Nothing free for IDX depth, forex or futures depth. US free is
 IEX delayed or IEX-only.
 
-## In Edgewise
+## In Lemma
 - Not built: no depth recorder, no L2 or L3 storage, no OBI or microprice function, no Lee-Ready or tick rule.
 - Built: a Delta Flow Profile chart indicator (`ui/src/chart/deltaflow.ts`, per the [[Delta Flow Profile]] note). How it
   splits volume for each market was not re-read for this note.
@@ -172,5 +172,5 @@ Related: [[Delta]], [[Cumulative Volume Delta]], [[Footprint]], [[Imbalance (Ord
   1959-1966. https://ideas.repec.org/a/taf/quantf/v18y2018i12p1959-1966.html
 - Tick rule definition and the formulas for spread, imbalance and simple microprice: standard microstructure, from
   memory (unverified).
-- Edgewise vault: [[Data Sources]] (IDX entries of 2026-11-24 and 2026-11-25), [[Delta Flow Profile]],
+- Lemma vault: [[Data Sources]] (IDX entries of 2026-11-24 and 2026-11-25), [[Delta Flow Profile]],
   [[Cumulative Volume Delta]].

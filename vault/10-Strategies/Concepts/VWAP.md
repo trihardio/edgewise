@@ -3,7 +3,7 @@ type: concept
 status: draft
 family: Orderflow
 aliases: ['Volume-Weighted Average Price', 'Anchored VWAP', 'AVWAP']
-detector: edgewise.ta.library:anchored_vwap (DSL avwap("D"|"W"|"M")); rolling vwap(n)
+detector: lemma.ta.library:anchored_vwap (DSL avwap("D"|"W"|"M")); rolling vwap(n)
 tags: [concept, orderflow]
 source: claude
 updated: 2026-11-24

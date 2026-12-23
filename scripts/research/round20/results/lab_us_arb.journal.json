@@ -1,0 +1,75 @@
+{
+ "summary": "Discount Snapback's worst fall drops from 51% to 22%. Winter Shield makes 22.8% a year (Sharpe 1.70) against 26.7% (1.11) before. Three changes did it: smaller size when funds swing, calmer funds when credit is weak, and double money only from mid-December to about mid-February, after tax selling ends. Without borrowing, Snapback Shield makes 16.7%, Sharpe 1.54, worst fall 21%. Both correlate 0.70 to 0.75 with Discount Snapback, so they replace it, not join it. Closed funds missing before 2011 cost about 2 points a year. Mergers, SPACs, share classes, holding companies, preferreds, ETFs, lenders and tenders gave nothing worth trading. Odd-lot prices could not be read. The winter window is open now.",
+ "trials": 1444,
+ "survivors": [
+  {
+   "name": "Winter Shield (Snapback Shield with 2x money from mid-December to about mid-February only)",
+   "tier": "WIN",
+   "rule": "Universe: round 19's US closed-end funds with a daily net asset value and its walk-forward forecasts, refitted each January. Score = mean of three forecasts, each divided by its own spread: the four-model mix, the 5-day ridge, and the formula gap (60-day mean discount less today's, less 0.2 x today's, halved). Subtract 1% x (fund beta - 1) x the share of five warnings that are on: SPY under its 200-day mean, average fund under its 100-day mean, average fund under its 50-day mean, HYG under its 50-day mean, 20-day fund volatility in the top fifth of 500 days. All are lagged one day. Ten slots, made equal again on the first session of each quarter. Swap when the score gain is over 2x both funds' one-way costs. Signal at one close, trade at the next close. Size = 20% a year divided by the book's recent volatility (the larger of 40-day and 8-day half-life), never over 100%, changed only when off by a tenth; the rest is in bills. From 15 December to 15 February (the pick for 2027) double that size, borrowing at bills + 1.5%, with 0.25% a side on the added part. Each January the forecast, 10 or 20 funds, beta tilt, warning set and volatility target are chosen by Sharpe on earlier years, and the window (start 5, 10, 15 or 20 December; end 10, 20 or 31 January or 15 February; 1x, 1.5x or 2x) by growth on earlier years.",
+   "rolling_cagr_pct": 22.8,
+   "sharpe": 1.7,
+   "max_dd_pct": 22,
+   "win_rate_pct": 63.2,
+   "avg_r": null,
+   "independent_days": 21,
+   "years": "06 +42, 07 +15, 08 -2, 09 +35, 10 +6, 11 +10, 12 +51, 13 +43, 14 +41, 15 +20, 16 +21, 17 +21, 18 +10, 19 +33, 20 +11, 21 +54, 22 -5, 23 +27, 24 +26, 25 +11, 26 +31 (to 22 Dec)",
+   "weakness": "The 22.8% is not a pure 1x figure: it borrows up to 2x in the winter window (about 17% of days). Never borrowing makes 16.7%, or 18.5% when fully invested in a fixed window. The winter part rests on 21 winters, and 2022, 2024 and 2025 were small (-2%, +4%, -3% at 2x). 2x costs give 18.7% (Sharpe 1.39), one day late 16.2%, without 2021 21.4%. Random funds with the same rules make 7.7% (best of 20: 10.0%), the average fund 9.6%, SPY at the same volatility 7.9%. Letting past years pick any 46-day stretch makes 21.2%, and 16 December comes out every year since 2012. Take off about 2 points a year for closed funds missing before 2011 and 1 to 1.5 for dividend tax. Real spreads decide a lot: funds held trade about $1.5m a day. The win rate is per round trip of the underlying fund book (3,763 trips on 2,447 buy days).",
+   "same_as": "wildcard/returns_discount_snapback_all.csv, daily correlation 0.70 (weekly 0.67). same.py calls it the same bet: it should replace Discount Snapback, cutting the worst fall from 51% to 22%.",
+   "live_source": "The feeds of the live us-discount-snapback paper book (Yahoo prices and net asset values each evening) plus Yahoo SPY, HYG and BIL. Nothing is missing. The window is open now: on the 21 December close the ten funds were BGR, BRW, CLM, KYN, NAC, NML, NMZ, OIA, PEO and TYG, at 95% size before doubling.",
+   "returns_csv": "./scripts/research/round20/us_arb/returns_winter_shield.csv",
+   "code": "./scripts/research/round20/us_arb/winter2.py (window choice and checks), winter.py, rebal.py (equal-slot book), run_all.sh rebuilds everything"
+  },
+  {
+   "name": "Snapback Shield (never borrows)",
+   "tier": "WIN",
+   "rule": "The same fund book as Winter Shield without the winter doubling: score = mean of three scaled forecasts less 1% x (fund beta - 1) x the share of five warnings on; ten slots made equal each quarter; swap when the score gain is over 2x both funds' costs; signal at one close, trade at the next; size = 20% a year divided by the book's recent volatility, never over 100%, the rest in Treasury bills. No shorts and no borrowing. Forecast (formula or mean of three), 10 or 20 funds, beta tilt (0, 0.5, 1 or 2%), warning set and volatility target (10, 15 or 20%) are chosen each January by Sharpe on earlier years.",
+   "rolling_cagr_pct": 16.7,
+   "sharpe": 1.54,
+   "max_dd_pct": 21.4,
+   "win_rate_pct": 63.2,
+   "avg_r": null,
+   "independent_days": 2447,
+   "years": "06 +33, 07 +11, 08 -4, 09 +32, 10 +8, 11 +5, 12 +32, 13 +26, 14 +28, 15 +9, 16 +19, 17 +13, 18 +4, 19 +23, 20 +9, 21 +38, 22 +6, 23 +19, 24 +25, 25 +7, 26 +22 (to 22 Dec)",
+   "weakness": "2x costs give 13.9% (Sharpe 1.29), one day late 11.5%, without 2021 15.8%. Closed funds missing before 2011 cost about 2 points a year, and dividend tax 1 to 1.5. Random funds with the same shield make 5.0% (best 6.9%) and the average fund 7.0%; those two were run before the slots were made equal. It still falls with a market crash: the worst fall was in early 2020.",
+   "same_as": "wildcard/returns_discount_snapback_all.csv, daily correlation 0.75 (weekly 0.73): the same bet with less than half the fall. Use this or Winter Shield, not both.",
+   "live_source": "The feeds of the live us-discount-snapback paper book plus Yahoo SPY, HYG and BIL. Nothing is missing.",
+   "returns_csv": "./scripts/research/round20/us_arb/returns_snapback_shield.csv",
+   "code": "./scripts/research/round20/us_arb/rebal.py (book and yearly choice), tilt.py, shield.py, chain.py, overlay.py, cef.py"
+  }
+ ],
+ "dead": [
+  "Announced cash mergers, broken deals in: 4.4% a year of time held, worst 5% of deals -8.1%; buying dips in pinned deals is no better than SPY",
+  "SPACs near trust value, dead ones in: 1.2% to 3.7% a year over 32 versions, bills made 1.5%",
+  "SPAC warrants and rights, dead ones in (1,153 warrants, 126 rights): the median warrant loses 10% to 35% in half a year; the average depends on what a missing last print is worth",
+  "Crypto trusts against their coin: best of 48 versions +1.5% a year",
+  "Share classes, twin listings and bullion trusts: -7% to +2.8% a year after both spreads",
+  "Foreign share classes and holding companies against what they hold: rolling -1.7% a year; owning the cheap leg adds 0.8%",
+  "US-listed foreign shares against the home listing: India -0.1% a year since 2016, Korea 0% to 1%, Taiwan negative",
+  "Preferred shares after moves, dead ones in: rolling 2.4% a year, Sharpe 0.25, fall 46%",
+  "Bond and foreign ETFs against a fund with the same holdings: rolling 1.5% a year, the same as bills; gaps over 1% only in 2008 and March 2020",
+  "US lenders and mortgage REITs against their published net asset value, dead ones in: rolling -4.1% a year over 64 versions; price only 2.9%, Sharpe 0.24",
+  "Shorting a stock before its own tender ends: rolling 5.3%, Sharpe 0.45, and -1.8% at 60% borrow",
+  "Holding a stock through its own tender (238 offers with odd-lot rights): +1.0% over IWM, t 2.4; about $79 an offer on 99 shares sold in the market, about 15 offers a year",
+  "Shorting closed-end funds in a rights sale: the fall is -2.8% in 25 sessions (t -7.1), but the 8-slot book makes 1.9% a year at 5% borrow and 0% at 20%, and part of the fall may be the ex-rights drop a short owes back",
+  "Activist 13D filings on closed-end funds: +0.4% over a year, t 0.8",
+  "London and Sydney funds without net asset values: Sharpe 0.83 against 0.77 and 0.73 against 0.73 for random names",
+  "London tax-year window after stamp duty: +1.3% a window, t 1.0",
+  "Always-on SPY, TLT and HYG hedge on the fund book: 9% a year, Sharpe 0.80; a hedge only in weak credit adds nothing once the beta tilt is there"
+ ],
+ "faults": [
+  "The closed-end fund slot book (this lab's, copied from round 19) never made its ten slots equal again: one fund reached 33% of the money in December 2026 and 39% at most. Fixed in rebal.py; the results barely changed (17.0% to 16.7% a year, fall 23% to 21%).",
+  "From reading src/lemma/forwardtest/us_discount.py: the live Discount Snapback paper book sizes a new fund by what was just sold, so its slots can drift the same way. I did not change it.",
+  "www.sec.gov answers 403 to our nameless reader, so filing texts cannot be read; efts.sec.gov search and data.sec.gov numbers work. The final prices of odd-lot tenders are therefore unknown.",
+  "round19/review_wildcard/stress.py hides this lab's stress.py when cef.py is imported first; import stress first (fixed in rights.py and now.py).",
+  "Yahoo prices do not show the value of rights handed to holders, so fund returns during rights sales read too low.",
+  "The us_fundamentals wide file covers few US lenders: 125 of 406 filings had both equity and shares. This lab fetched its own from data.sec.gov."
+ ],
+ "next": [
+  "Put Winter Shield on paper now, in place of or beside the live Discount Snapback for comparison: the window runs to 15 February 2027 and it uses the same feeds.",
+  "Record the real bid and ask at every fund fill: at 2x costs Winter drops from 22.8% to 18.7%.",
+  "Skip funds in the 25 sessions after a rights prospectus and in sessions 18 to 42 after their own tender filing: the fixed setting went from 27.1% to 28.6%, Sharpe 1.84 to 1.92. This was seen after the fact, so it needs a rolling test and a daily filing feed.",
+  "Sydney's July: the ten biggest losers among listed investment companies, bought 3 sessions before 30 June, made about +3.5% net a year (t 4.2, 21 years), and on top of Winter gave 24.3%, Sharpe 1.73. About 2.8 points of that is the Australian index, and dead names are missing, so check those first.",
+  "Find free daily net asset value history for London trusts: on US funds the published value is what makes the edge, and London was only shown dead without it.",
+  "Find another free source for tender result documents, to price odd lots properly."
+ ]
+}

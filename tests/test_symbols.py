@@ -1,7 +1,7 @@
 from fastapi.testclient import TestClient
 
-import edgewise.api.app as api
-from edgewise.data import symbols
+import lemma.api.app as api
+from lemma.data import symbols
 
 ITEMS = [
     {"symbol": "BINANCE:BTCUSDT", "ticker": "BTCUSDT", "name": "Bitcoin", "market": "crypto", "base": "BTC"},
@@ -73,7 +73,7 @@ def test_venue_prefix_and_perp_search():
 def test_ccxt_symbol_resolves_tradingview_tickers():
     from types import SimpleNamespace
 
-    from edgewise.data.market import ccxt_symbol
+    from lemma.data.market import ccxt_symbol
     Ex = SimpleNamespace(markets_by_id={"BTCUSDT": [MARKETS[0], MARKETS[1]], "1000PEPEUSDT": [MARKETS[2]]})
 
     assert ccxt_symbol(Ex, "BTCUSDT") == "BTC/USDT"

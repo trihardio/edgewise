@@ -1,0 +1,6 @@
+heavy: 2 jobs are running, waiting for a turn
+tide, first 16 sessions 4.4% a year, Sharpe 0.66, drawdown 8.6% | 22:4 23:-3 24:9 25:4 26:8
+tide, the rest 14.0% a year, Sharpe 0.92, drawdown 23.6% | 22:32 23:1 24:-19 25:105 26:-14
+opener 2022-26 15.6% a year, Sharpe 0.95, drawdown 18.6% | 22:22 23:3 24:17 25:21 26:15
+both 30.1% a year, Sharpe 1.27, drawdown 32.5% | 22:60 23:2 24:-8 25:146 26:-2
+both without 2025 10.3

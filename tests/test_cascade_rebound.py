@@ -4,8 +4,8 @@ import json
 import numpy as np
 import pytest
 
-from edgewise.forwardtest import bot
-from edgewise.forwardtest import cascade_rebound as cr
+from lemma.forwardtest import bot
+from lemma.forwardtest import cascade_rebound as cr
 
 FIX = np.load(bot.ROOT / "tests/fixtures/round19/cascade_rebound.npz")
 META = json.loads(str(FIX["meta"]))

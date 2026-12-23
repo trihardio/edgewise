@@ -4,7 +4,7 @@ import json
 
 import pandas as pd
 
-from edgewise.screener import learn as L
+from lemma.screener import learn as L
 
 H = 3600
 T0 = 1_700_000_000 - 1_700_000_000 % H  # signal bar open, on an hour boundary

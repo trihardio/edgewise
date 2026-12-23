@@ -56,5 +56,5 @@ reads_vault:
   - 80-Data-Sources/Data Sources.md
 
 outputs:
-  - code: src/edgewise/strategies/{family}/{name}.py
+  - code: src/lemma/strategies/{family}/{name}.py
   - vault: 40-Backtests/{date} {strategy} {symbol} {tf}.md

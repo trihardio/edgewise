@@ -1,0 +1,11 @@
+2022 33 facts kept, of the ten: 0 
+2023 30 facts kept, of the ten: 0 
+2024 29 facts kept, of the ten: 0 
+2025 31 facts kept, of the ten: 0 
+2026 33 facts kept, of the ten: 0 
+layer {2022: 'trend', 2023: 'trend', 2024: 'trend+vt', 2025: 'trend+vt', 2026: 'trend'}
+drop alone                             sr 1.56 cagr  28.3 dd 15.2 vol 16.9 m+ 71 | 22:+15 23:+12 24:+31 25:+58 26:+28
+drop layer by year                     sr 1.88 cagr  31.9 dd 14.7 vol 15.4 m+ 78 | 22:+5 23:+35 24:+43 25:+48 26:+30
+  2x costs                             sr 1.54 cagr  25.1 dd 17.1 vol 15.4 m+ 71 | 22:-1 23:+28 24:+37 25:+41 26:+23
+  by year {2022: 5.2, 2023: 35.0, 2024: 42.9, 2025: 48.3, 2026: 29.7}
+  against the lab's file: max daily gap 6.0e-03, corr 0.9952, mean gap a year +0.04%, t of the gap 0.06

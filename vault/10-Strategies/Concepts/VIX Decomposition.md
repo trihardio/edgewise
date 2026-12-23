@@ -3,7 +3,7 @@ type: concept
 status: draft
 family: Quant
 aliases: ['VIX decomposition', 'Sticky strike', 'Sticky delta', 'Parallel shift', 'Skew gradient', 'Convexity demand']
-detector: none (needs SPX option surfaces by strike each day; not in Edgewise's free data)
+detector: none (needs SPX option surfaces by strike each day; not in Lemma's free data)
 tags: [concept, quant, volatility, options]
 source: claude
 updated: 2026-11-25
@@ -49,10 +49,10 @@ Liberation Day had a bid for upside calls and call wings. The S&P then rallied +
   (Derman's "sticky delta" regime).
 
 ## Objective detection rule
-Not reproducible with Edgewise's free data: it needs the full SPX smile by strike for two dates. Yahoo has no live
+Not reproducible with Lemma's free data: it needs the full SPX smile by strike for two dates. Yahoo has no live
 two-sided SPX quotes (checked 2026-11-24, see `quant/vol.py`). Cboe announced (2025-08) a free daily web tool "this
 Fall"; the post read on 2026-11-25 does not confirm it launched. Use it when it exists; do not fake it.
-Proxy Edgewise *can* compute: VIX change vs the sticky-strike expectation (ATM vol change implied by the S&P move);
+Proxy Lemma *can* compute: VIX change vs the sticky-strike expectation (ATM vol change implied by the S&P move);
 a large residual means a shift in demand, not just spot movement.
 
 ## Pitfalls

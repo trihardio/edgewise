@@ -4,9 +4,9 @@
 // two-sided, so every strategy is checked long and short. Paper only: nothing here places an order.
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { api, STOCK_WAIT_S, useQuery, type CoinAnalysis } from '../api'
-import { Info, More, Notice, Skeleton, Stat, usePresence } from '../components/ui'
-import { useElapsed } from '../desk/runs'
+import { api, useQuery, type CoinAnalysis } from '../api'
+import { Info, More, Notice, Stat, usePresence } from '../components/ui'
+import { Waiting } from './Waiting'
 import { fmtNum } from '../lib/format'
 import { ResearchPackView } from '../research/ResearchPack'
 import { pct, shortDate } from './fmt'
@@ -176,17 +176,6 @@ function Market({ a }: { a: CoinAnalysis }) {
   )
 }
 
-function Waiting({ symbol }: { symbol: string }) {
-  const [since] = useState(Date.now)
-  const elapsed = useElapsed(since)
-  return (
-    <div className="bf-wait">
-      <p className="mute">Building the analysis for {symbol}: <span className="num">{elapsed}</span>. Usually 10 to 30 seconds; the tab stops waiting at {STOCK_WAIT_S}s.</p>
-      {[0, 1, 2, 3, 4, 5].map((i) => <Skeleton key={i} h={i % 3 ? 16 : 28} w={i % 3 ? `${90 - i * 5}%` : '100%'} />)}
-    </div>
-  )
-}
-
 // ── the tab ─────────────────────────────────────────────────────────────────
 /** `stats` and `controls` are slots in the screen's title strip (BriefView): the numbers and the picker go up there. */
 export function CoinAnalysisTab({ stats, controls }: { stats: HTMLElement | null; controls: HTMLElement | null }) {
@@ -203,7 +192,7 @@ export function CoinAnalysisTab({ stats, controls }: { stats: HTMLElement | null
           <button type="button" className="btn btn-quiet btn-sm" disabled={q.loading} onClick={q.refresh}>{q.loading ? 'Loading…' : 'Refresh'}</button>
         </>, controls) : null}
       <p className="bf-intro">Type a coin pair above. You get a verdict, what is wrong, what to watch and, when a tested strategy fires, a paper plan.</p>
-      {!a && q.loading ? <Waiting key={symbol} symbol={symbol} />
+      {!a && q.loading ? <Waiting key={symbol} symbol={symbol} name={symbol.split(':')[1] ?? symbol} usual="10 to 30 seconds" />
         : !a ? <Notice title={`No analysis for ${symbol}`} action={<button type="button" className="btn btn-quiet btn-sm" onClick={q.refresh}>Try again</button>}>{q.error?.message ?? 'Pick a Binance or Bybit coin pair.'}</Notice>
         : (
           <>

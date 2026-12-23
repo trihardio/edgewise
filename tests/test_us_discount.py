@@ -10,8 +10,8 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from edgewise.forwardtest import stock_book as sb
-from edgewise.forwardtest import us_discount as ud
+from lemma.forwardtest import stock_book as sb
+from lemma.forwardtest import us_discount as ud
 
 FIX = Path(__file__).parent / "fixtures/round19"
 DAYS = ["2025-07-01", "2025-12-15", "2026-12-21"]

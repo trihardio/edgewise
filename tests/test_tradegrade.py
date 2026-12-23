@@ -1,5 +1,5 @@
 """screener/tradegrade.py: the per-trade grade and risk level used by the Screener popup and the IDX picks."""
-from edgewise.screener.tradegrade import crypto_rr, grade_trade, reward_risk
+from lemma.screener.tradegrade import crypto_rr, grade_trade, reward_risk
 
 PLAN = {"entry": 1000.0, "stop": 950.0, "targets": [1100.0, 1150.0], "atr_pct": 2.5, "value_traded": 50e9,
         "market": "idx"}

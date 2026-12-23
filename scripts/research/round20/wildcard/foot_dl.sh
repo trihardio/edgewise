@@ -1,0 +1,9 @@
+#!/bin/sh
+# Listed football clubs: every match since 2003 (ESPN) and daily share prices with their home index (Yahoo). Small requests, one at a time.
+cd "$(dirname "$0")/data" && mkdir -p foot/m foot/p; A="paper-research-reader"
+for t in BVB.DE:124 JUVE.MI:111 SSL.MI:112 MANU:360 AJAX.AS:139 FCP.LS:437 SCP.LS:2250 SLBEN.LS:1929 CCP.L:256 GSRAY.IS:432 FENER.IS:436 BJKAS.IS:1895 TSPOR.IS:997 OLG.PA:167 PARKEN.CO:909; do s=${t%%:*}; id=${t##*:}
+  y=2003; while [ $y -le 2026 ]; do f=foot/m/${s}_$y.tsv; [ -s $f ] || { curl -s -L --compressed -m 60 --retry 4 -A "$A" "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/$id/schedule?season=$y" |
+      jq -r --arg id "$id" '.events[]? | .competitions[0] as $c | ($c.competitors[]|select(.id==$id)) as $a | ($c.competitors[]|select(.id!=$id)) as $b | [.id,.date,.season.displayName,(.league.abbreviation//""),$a.homeAway,($a.score.value//-1),($b.score.value//-1),($b.team.displayName),($c.status.type.name)] | @tsv' > foot/part && mv foot/part $f; sleep 0.3; }; y=$((y+1)); done; done
+for s in BVB.DE JUVE.MI SSL.MI MANU AJAX.AS FCP.LS SCP.LS SLBEN.LS CCP.L GSRAY.IS FENER.IS BJKAS.IS TSPOR.IS OLG.PA PARKEN.CO ^GDAXI FTSEMIB.MI ^AEX PSI20.LS ^FTAS ^FCHI XU100.IS ^GSPC ^OMXC25 ^STOXX; do f="foot/p/$s.tsv"; [ -s "$f" ] && continue
+  curl -s --compressed -m 60 --retry 4 -A "$A" "https://query1.finance.yahoo.com/v8/finance/chart/$(printf %s "$s" | jq -sRr @uri)?period1=1041379200&period2=1798100000&interval=1d" | jq -r '.chart.result[0] as $r | $r.indicators.quote[0] as $q | ($r.indicators.adjclose[0].adjclose) as $a | range(0;$r.timestamp|length) as $i | [($r.timestamp[$i]+$r.meta.gmtoffset|todate[0:10]),$q.open[$i],$q.high[$i],$q.low[$i],$q.close[$i],$a[$i],$q.volume[$i]]|@tsv' > foot/part && mv foot/part "$f"; sleep 0.8; done
+echo done $(cat foot/m/*.tsv | wc -l) $(wc -l foot/p/*.tsv | tail -1)

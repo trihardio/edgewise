@@ -25,7 +25,7 @@ advance ([[2026-11-26 Four new IDX ideas, event study]]), and it did not separat
 the out-of-sample result. Treat it as a candidate for a forward test.
 
 ## Concepts used
-- Foreign flow: [[IDX Stock Analysis Metrics]] section 4, `edgewise.data.foreign` (DSL `foreign_net(n)`, `foreign_buy_days(n)`)
+- Foreign flow: [[IDX Stock Analysis Metrics]] section 4, `lemma.data.foreign` (DSL `foreign_net(n)`, `foreign_buy_days(n)`)
 - [[Market Breadth]] (`breadth(50)`)
 - [[Sector Contribution]] (context: foreigners are 13% to 27% of traded volume over the period)
 
@@ -110,5 +110,5 @@ high in a broad market it passed on the letter (+0.4 points out of sample, inter
 strategy stands aside now). Re-run both studies after another year of exchange data.
 
 ## Concepts used (linked 2026-12-05)
-From the rules' DSL calls, joined to the concept library (`config/concepts.yaml`, `python -m edgewise concepts`).
+From the rules' DSL calls, joined to the concept library (`config/concepts.yaml`, `python -m lemma concepts`).
 - `strategies/idx-foreign-accumulation.yaml`: [[Time-Series Momentum]]

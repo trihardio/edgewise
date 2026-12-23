@@ -1,4 +1,4 @@
-// Kalman filter, local linear trend, one step at a time: the browser's mirror of src/edgewise/quant/kalman.py (same
+// Kalman filter, local linear trend, one step at a time: the browser's mirror of src/lemma/quant/kalman.py (same
 // equations, same order). ui/tests/kalmanmath.test.ts checks every row against a fixture the Python tests write, to 1e-9.
 //
 //   state (level, trend)   x[t] = F x[t-1] + w,  w ~ N(0, q * Qs)   F = [[1,1],[0,1]]   Qs = [[1/3,1/2],[1/2,1]]

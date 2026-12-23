@@ -7,10 +7,10 @@ import pandas as pd
 import pytest
 from fastapi.testclient import TestClient
 
-import edgewise.api.app as api
-from edgewise.data.market import DataError
-from edgewise.quant import macro, vol
-from edgewise.quant import stochastic as st
+import lemma.api.app as api
+from lemma.data.market import DataError
+from lemma.quant import macro, vol
+from lemma.quant import stochastic as st
 
 TRUE = (2.0, 0.05, 0.6, -0.7, 0.04)  # kappa, theta, sigma, rho, v0: an index-like surface with a put skew
 

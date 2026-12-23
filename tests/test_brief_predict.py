@@ -5,8 +5,8 @@ import pandas as pd
 import pytest
 from fastapi.testclient import TestClient
 
-import edgewise.api.app as api
-from edgewise.brief import predict, story
+import lemma.api.app as api
+from lemma.brief import predict, story
 
 
 def prices(n=3000, seed=1, start="2010-01-04"):
@@ -210,8 +210,8 @@ def test_call_and_simulation_routes(client, monkeypatch):
 def test_hourly_clean_filter_reads_a_session_not_a_bar(monkeypatch):
     """Yahoo's 09:00 IDX bar has no volume on most days. The 'no zero-volume session' rule must still pass on hourly
     bars for a stock that trades every session, and still refuse one that did not trade for a whole session."""
-    from edgewise.backtest import pumps
-    from edgewise.strategies.expr import Evaluator
+    from lemma.backtest import pumps
+    from lemma.strategies.expr import Evaluator
 
     monkeypatch.setattr(pumps, "config", lambda market: {"no_zero_volume_days": 5})
     assert pumps.filter_rules("idx", 1) == ["lowest(volume, 5) > 0"]  # daily bars: unchanged

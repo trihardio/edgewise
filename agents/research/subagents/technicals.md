@@ -14,7 +14,7 @@ knowledge:
 **Job:** Produce a clean, top-down technical map that a trader can act on.
 
 ## Start from the research pack
-`python -m edgewise pack <SYMBOL>` gives the daily map already computed: MA20/MA50, RVOL, the breakout level (the
+`python -m lemma pack <SYMBOL>` gives the daily map already computed: MA20/MA50, RVOL, the breakout level (the
 high of the last 125 sessions), extension targets, supports, the cost distribution, size-tier flow, scenarios and the
 evidence matrix. Take those numbers as they are and cite them. Your job is what the pack does not cover: the
 weekly and 4H structure, FVGs and order blocks, liquidity pools and sessions below. Say in `notes` what the chart says

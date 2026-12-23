@@ -1,6 +1,6 @@
 # Mac app, and the Mac and Windows downloads
 
-**Downloads (D-203):** `make desktop-dist` builds `desktop/out/Lemma-mac-<arch>.zip` on a Mac. The GitHub workflow
+**Downloads (D-203):** `make desktop-dist` builds `desktop/out/Lemma-mac-<arch>.dmg` on a Mac. The GitHub workflow
 `Desktop downloads` (`.github/workflows/desktop.yml`, "Run workflow" with a tag) builds the Mac arm64, Mac x64 and
 Windows x64 zips and attaches them to a Release. A download carries the code (`resources/code`, the work tree minus
 `scripts/research`), the built UI and uv (`resources/bin`, checksum checked). On its first launch, and after an update,
@@ -11,8 +11,12 @@ already answers on :8000, it uses that one. Test hooks: `LEMMA_HOME` (its own co
 **Updates (D-223):** every push to `main` runs `App update` (`.github/workflows/app-update.yml`), which puts the code and the built
 UI (about 15 MB) on the release tagged `app-update`. A download checks it at each launch, asks, and opens again on the new
 version (`update.js`; `node --test desktop/update.test.js`). `node package.js --update` builds the same archive here. The repo is
-private, so the check uses the person's own `gh` login; without one the app stays quiet. A change to `main.js`, `update.js` or
+public, so the check needs no login; a `gh` login is used when there is one. A change to `main.js`, `update.js` or
 Electron reaches people only through a new zip: run `Desktop downloads`.
+
+**The Mac install window (D-230):** the Mac download is a `.dmg` that opens as a window: drag Lemma onto Applications. `install/make.js` draws its ground and the
+README's moving picture. After a change to it: run it, photograph `background.svg` at 660x440 in one and two times the size, join both with
+`tiffutil -cathidpicheck 1x.png 2x.png -out background.tiff`, and when an icon moved, run `install/window.applescript` on a writable copy and save its `.DS_Store` as `install/DS_Store`.
 
 The rest of this page is the dev build, which runs from this repo folder.
 

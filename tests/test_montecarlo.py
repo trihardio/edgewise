@@ -1,8 +1,8 @@
 import numpy as np
 import pandas as pd
 
-from edgewise.backtest import montecarlo as mc
-from edgewise.backtest.montecarlo import monte_carlo, scenario, visual
+from lemma.backtest import montecarlo as mc
+from lemma.backtest.montecarlo import monte_carlo, scenario, visual
 
 R = [2.0, -1.0, -1.0, 1.5, -1.0, 3.0, -1.0, -1.0] * 5
 

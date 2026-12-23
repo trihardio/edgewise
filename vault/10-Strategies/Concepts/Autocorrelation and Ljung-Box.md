@@ -3,7 +3,7 @@ type: concept
 status: draft
 family: Quant
 aliases: ['Ljung-Box', 'Serial correlation', 'Autocorrelation', 'ACF', 'Portmanteau test', 'Volatility clustering test']
-detector: edgewise.quant.diagnostics:ljung_box, trade_series
+detector: lemma.quant.diagnostics:ljung_box, trade_series
 tags: [concept, quant, statistics, volatility]
 source: claude
 updated: 2026-11-27
@@ -45,7 +45,7 @@ Squared returns failing says volatility is forecastable. It says nothing about d
 ## Degrees of freedom on residuals
 If the series is the residual of a model with $m$ fitted parameters (an ARMA(p,q) has $p+q$), the statistic is compared
 with $\chi^2_{h-m}$, not $\chi^2_h$. Using $h$ gives a critical value that is too high, so the test **rejects too
-rarely** and bad models pass. The Edgewise `ljung_box(r, lags, fitted=m)` takes `fitted` for this.
+rarely** and bad models pass. The Lemma `ljung_box(r, lags, fitted=m)` takes `fitted` for this.
 On raw returns, $m = 0$.
 
 ## Illiquid stocks: fake autocorrelation
@@ -65,7 +65,7 @@ Test: take the trades in **entry order**, convert each to R (profit in units of 
 
 - p >= 0.05: no evidence of dependence. The independent bootstrap is fair.
 - p < 0.05: trades cluster. Use a block bootstrap (resample runs of trades) and treat the plain drawdown number as too low.
-- Few trades make the test weak. Edgewise returns nothing under 30 trades.
+- Few trades make the test weak. Lemma returns nothing under 30 trades.
 
 Pair it with [[Fat Tails and Jarque-Bera]] on the same R series: the bootstrap also assumes the R distribution keeps its
 tails.
@@ -100,8 +100,8 @@ below 0.05). It needs more than
 Returns (log or simple) of at least about 50 bars, more for several lags. For trade R: at least 30 trades, in entry
 order.
 
-## In Edgewise
-- Function: `ljung_box` and `trade_series` in `src/edgewise/quant/diagnostics.py`; `profile` runs it on returns and squared returns.
+## In Lemma
+- Function: `ljung_box` and `trade_series` in `src/lemma/quant/diagnostics.py`; `profile` runs it on returns and squared returns.
 - Quant tab, Tests section: Ljung-Box on returns and squared returns of an asset (`/api/quant/diagnostics`).
 - Stock analysis tab: time-series block (`research/stock.py`).
 - Monte Carlo panel in the Tester: `backtest/montecarlo.py` returns an `independence` field from `trade_series`, the

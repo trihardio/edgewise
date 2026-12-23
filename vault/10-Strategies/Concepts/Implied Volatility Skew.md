@@ -3,7 +3,7 @@ type: concept
 status: draft
 family: Quant
 aliases: ['Volatility skew', 'Volatility smirk', 'Risk reversal', '25-delta risk reversal', 'Cboe SKEW index', 'SKEW', 'Butterfly']
-detector: edgewise.quant.optionsflow:skew_state, edgewise.quant.optionsflow:rr25
+detector: lemma.quant.optionsflow:skew_state, lemma.quant.optionsflow:rr25
 tags: [concept, quant, options, volatility, crypto, us]
 source: claude
 updated: 2026-11-25
@@ -68,7 +68,7 @@ Free: `cdn.cboe.com/api/global/us_indices/daily_prices/SKEW_History.csv` (1990-0
 Sources checked 2026-11-25. The strong results are **cross-sectional stock** results; there is no peer-reviewed support
 found here that the index SKEW timing S&P returns works.
 
-## Measured on Edgewise data (2026-11-25)
+## Measured on Lemma data (2026-11-25)
 Script `scripts/learn_optionsflow.py`. SKEW 1990-01-02 to 2026-11-24; SPY from 1993, QQQ from 1999; first ranked day
 1990-12-28. Top decile = 1,268 days in 402 runs, 272 independent 10-day signals. IS/OOS 70/30, entry next open,
 non-overlapping, intervals 95% bootstrap.
@@ -95,7 +95,7 @@ Crypto: Deribit BTC book on 2026-11-25: RR25 -10.9 vol points (puts richer), 25-
 
 ## Connections (2026-11-27)
 - **The tail is priced here:** skew and the butterfly are the market's price for the tails that [[Fat Tails and Jarque-Bera]] measures in realised returns. Compare the two before calling tails cheap or rich (hypothesis).
-- **Lottery demand:** steep single-stock smirks and the [[MAX Effect (Lottery Stocks)]] both concern investors' taste for tail payoffs. Any link is a hypothesis, not measured in Edgewise.
+- **Lottery demand:** steep single-stock smirks and the [[MAX Effect (Lottery Stocks)]] both concern investors' taste for tail payoffs. Any link is a hypothesis, not measured in Lemma.
 - **Trials:** 12 H3 cells and no support. See [[Deflated Sharpe Ratio and Backtest Overfitting]].
 - **Source check (2026-11-27):** the "100 = normal" statement marked unverified above is only partly confirmed. Wikipedia's [SKEW](https://en.wikipedia.org/wiki/SKEW) page says 100 means low perceived risk of outlier returns and higher values mean more tail risk. Cboe's own white paper was not retrieved, so the exact formula is still unchecked.
 - **Use:** context only for US index and BTC options (RR25 on Deribit). Measured here: SKEW top decile gave no edge on SPY or QQQ, and the significant drawdown cells ran the wrong way. It cannot veto or back a trade. No IDX use.

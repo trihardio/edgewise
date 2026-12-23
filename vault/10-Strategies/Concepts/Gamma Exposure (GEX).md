@@ -3,7 +3,7 @@ type: concept
 status: draft
 family: Quant
 aliases: ['GEX', 'Gamma exposure', 'Dealer gamma', 'Zero gamma', 'Gamma flip', 'Call wall', 'Put wall', 'Net premium flow']
-detector: edgewise.quant.gex (Quant → Volatility → Dealer gamma)
+detector: lemma.quant.gex (Quant → Volatility → Dealer gamma)
 tags: [concept, quant, options, orderflow, us]
 source: claude
 updated: 2026-11-25
@@ -16,7 +16,7 @@ From [[Itô's Lemma]]: a hedged option book's delta changes by Γ·dS, so for ev
 Γ × OI × 100 shares per strike. SqueezeMetrics ("Gamma Exposure", 2016, rev. Dec 2017):
 
   **GEX(strike) = Γ · OI · 100 for calls, Γ · OI · (−100) for puts**, summed over every strike and expiry
-  (in dollars for SPX). Edgewise shows **$ per 1% move** = Γ·OI·100·S·(0.01·S).
+  (in dollars for SPX). Lemma shows **$ per 1% move** = Γ·OI·100·S·(0.01·S).
 
 - **Positive total:** dealers are long gamma: they sell rallies and buy dips, which damps moves.
 - **Negative total:** dealers are short gamma: they sell into falls and buy into rises, which widens moves.
@@ -51,7 +51,7 @@ Rassam's clip: "GEX levels are support/resistance; trade from the biggest OI lev
 makers' lean from net premium flow; go with the flow; confirm with aggression (CME NQ orderflow)." Its own slide says
 "GEX alone ≠ consistency/edge".
 1. **Levels = support/resistance.** Partly supported: pinning on expiry, and damping in positive gamma. Not
-   supported as a standalone signal; walls move daily as OI changes. Edgewise shows the walls, the flip and the five
+   supported as a standalone signal; walls move daily as OI changes. Lemma shows the walls, the flip and the five
    largest OI strikes as *context*.
 2. **"Net premium flow shows which side market makers lean."** Wrong as worded: net premium flow (premium bought at the
    ask minus sold at the bid) is the *customers'* aggression; dealers take the other side. Research: signed option
@@ -60,13 +60,13 @@ makers' lean from net premium flow; go with the flow; confirm with aggression (C
    Joslin & Ni found the public net buy-to-open measure works **contrarian** at a 3-month horizon (−1σ in PNBO →
    +3.4% market excess return). "Go with the flow" at the index level is unproven. Data: trade-level options flow
    with aggressor side (OPRA via Unusual Whales and similar) is paid; there is no free substitute that carries the
-   side, so Edgewise does not fake one.
+   side, so Lemma does not fake one.
 3. **Confirm with aggression.** That is footprint/delta work: [[Cumulative Volume Delta]], [[Absorption]],
    [[Imbalance (Orderflow)]]. CME NQ tick data is paid; the same tools run on free crypto trades.
 4. The framework's context list (Macro, [[Auction Market Theory]], [[Pivot Points]], GEX, VIX) is a sensible
    *checklist*, but a checklist is not an edge until it is coded and tested ([[Probability and Statistics for Trading]]).
 
-## Edgewise implementation (`src/edgewise/quant/gex.py`)
+## Lemma implementation (`src/lemma/quant/gex.py`)
 - Source: Yahoo option chains (free). Cboe's delayed-quote JSON (`cdn.cboe.com/api/global/delayed_quotes/...`)
   answers scripts with HTTP 403 (2026-11-25), so per the no-spoofing rule it is not used.
 - Expiries out to 60 days; option roots filtered (SPX/SPXW, NDX/NDXP, QQQ) so adjusted contracts (QQQ 469.78) drop
@@ -104,8 +104,8 @@ White RFS 2021; Barbon & Buraschi "Gamma Fragility"; Cboe 0DTE research; SpotGam
 (levels/conventions); Pan & Poteshman RFS 2006; Chen, Joslin & Ni (PNBO). Search date 2026-11-25.
 
 ## Connections (2026-11-27)
-- **Trend or reversion by regime:** the claim is that positive dealer gamma damps moves (reversion) and negative gamma extends them (momentum). The matching tests are [[Variance Ratio and Hurst]] (VR below or above 1) and [[Time-Series Momentum]] (the intraday momentum paper in the table). Edgewise has no history of GEX, so VR by regime is untested.
+- **Trend or reversion by regime:** the claim is that positive dealer gamma damps moves (reversion) and negative gamma extends them (momentum). The matching tests are [[Variance Ratio and Hurst]] (VR below or above 1) and [[Time-Series Momentum]] (the intraday momentum paper in the table). Lemma has no history of GEX, so VR by regime is untested.
 - **A regime label:** sign(total GEX) is a two-state regime. See [[Regime Switching Models]]. It is observed from open interest, not estimated, and rests on the sign assumption in this note.
 - **Vol clustering:** negative-gamma states should come with larger moves. Whether volatility clusters is checked with [[Autocorrelation and Ljung-Box]] on squared returns. Sizing from that is [[Volatility Targeting and Managed Portfolios]].
 - **Data quality:** the open-interest sign problem is a data-level problem. See [[Market Data Levels (L1 L2 L3)]] on why side and aggressor matter.
-- **Use:** context for US index trades (SPX, NDX, QQQ) and a possible veto on fading a move when gamma is negative. Status: not backtestable on free data (no OI history); the mechanism has peer-reviewed support, specific levels do not. No IDX or crypto use; Edgewise has no option data for IDX.
+- **Use:** context for US index trades (SPX, NDX, QQQ) and a possible veto on fading a move when gamma is negative. Status: not backtestable on free data (no OI history); the mechanism has peer-reviewed support, specific levels do not. No IDX or crypto use; Lemma has no option data for IDX.

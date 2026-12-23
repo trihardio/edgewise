@@ -3,7 +3,7 @@ type: concept
 status: draft
 family: Quant
 aliases: ['Jarque-Bera', 'JB test', 'Fat tails', 'Excess kurtosis', 'Skewness', 'Normality test']
-detector: edgewise.quant.diagnostics:jarque_bera, trade_series
+detector: lemma.quant.diagnostics:jarque_bera, trade_series
 tags: [concept, quant, statistics, risk, tails]
 source: claude
 updated: 2026-11-27
@@ -24,7 +24,7 @@ $$JB = \frac{T}{6}\left(S^{2} + \frac{(K-3)^{2}}{4}\right)\;\sim\;\chi^{2}_{2}\ 
 
 ## What to expect
 Daily equity, crypto and forex returns **reject almost always**. Excess kurtosis is typically well above 0 and
-skewness is usually negative for indices. The size is what to read. Edgewise measured these on IDX data:
+skewness is usually negative for indices. The size is what to read. Lemma measured these on IDX data:
 [[2026-11-27 Time-series tests on IDX]].
 
 ## Read the size, not only the p value
@@ -89,8 +89,8 @@ None besides the significance level (0.05).
 Returns of at least 30 values (hundreds for stable skew and kurtosis, because both are noisy). Trade R for the Monte
 Carlo check.
 
-## In Edgewise
-- Function: `jarque_bera` and `trade_series` in `src/edgewise/quant/diagnostics.py`; `profile` includes it.
+## In Lemma
+- Function: `jarque_bera` and `trade_series` in `src/lemma/quant/diagnostics.py`; `profile` includes it.
 - Quant tab, Tests section: JB with skew and excess kurtosis beside the p value (`/api/quant/diagnostics`). The Quant
   tab also has a returns distribution view (`/api/quant/distribution`).
 - Stock analysis tab: time-series block (`research/stock.py`).
@@ -106,4 +106,4 @@ Hub: [[Time-Series Tests for Trading]]. Related: [[Autocorrelation and Ljung-Box
 - Jarque, C. M. and Bera, A. K. (1980). Efficient tests for normality, homoscedasticity and serial independence of
   regression residuals. *Economics Letters* 6(3), 255-259. https://ideas.repec.org/a/eee/ecolet/v6y1980i3p255-259.html
 - statsmodels `jarque_bera`: https://www.statsmodels.org/stable/generated/statsmodels.stats.stattools.jarque_bera.html
-- Edgewise code, `jarque_bera` docstring: "JB = T/6 (S^2 + (K-3)^2 / 4), chi-squared with 2 df".
+- Lemma code, `jarque_bera` docstring: "JB = T/6 (S^2 + (K-3)^2 / 4), chi-squared with 2 df".

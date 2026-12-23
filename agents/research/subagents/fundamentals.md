@@ -16,7 +16,7 @@ statements, with the fact that would prove your answer wrong; then the steps bel
 ## Procedure
 1. Business model in two lines: what they sell, to whom, and how they make money.
    **Company documents first** (`research.company_docs`, added 2026-12-04): the lead's brief names the file when the run
-   read them; else `python -m edgewise company-docs <SYMBOL>`. It holds the company's own website (IDX) or latest 10-K
+   read them; else `python -m lemma company-docs <SYMBOL>`. It holds the company's own website (IDX) or latest 10-K
    and website (US), with lines marked by word rules: Business (what they do), Revenue, Profit, Margin, Growth, Debt,
    Cash flow, Dividend, Expansion, Customers, Outlook (each with a figure) and Risk words. Use them as confluence for
    steps 1-7: quote the line and its address. A mark is a word, not a verdict; a company's own claim is marketing until
@@ -80,7 +80,7 @@ statements, with the fact that would prove your answer wrong; then the steps bel
 Cite period and source for every metric. Do not extrapolate a single quarter.
 
 ## IDX stocks (added 2026-11-25)
-The lead gives you the stock analysis file (`python -m edgewise stock <CODE>`). Start from its `financials`, `ownership`
+The lead gives you the stock analysis file (`python -m lemma stock <CODE>`). Start from its `financials`, `ownership`
 and `company` sections. Know its limits: statements are Yahoo's, in the company's reporting currency (a dollar
 reporter's rupiah figures in a broker app use that app's own exchange rates and cannot be reproduced); ratios are for
 the last fiscal year unless a trailing year is complete; Yahoo has no operating cash flow for a direct-method filer.

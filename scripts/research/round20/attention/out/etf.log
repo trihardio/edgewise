@@ -1,0 +1,12 @@
+heavy: 2 jobs are running, waiting for a turn
+GXG TypeError("memoryview: a bytes-like object is required, not 'NoneType'")
+NGE TypeError("memoryview: a bytes-like object is required, not 'NoneType'")
+PAK TypeError("memoryview: a bytes-like object is required, not 'NoneType'")
+again RemoteDisconnected('Remote end closed connection without response')
+again RemoteDisconnected('Remote end closed connection without response')
+EGPT TypeError("memoryview: a bytes-like object is required, not 'NoneType'")
+again RemoteDisconnected('Remote end closed connection without response')
+again URLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of 
+again ConnectionResetError(54, 'Connection reset by peer')
+(3515, 75) 2026-12-22 00:00:00 {}
+flat share {'QAT': 0.069, 'CPER': 0.079, 'SHY': 0.09, 'BIL': 0.35} biggest {'UNG': 0.25, 'USO': 0.25, 'SLV': 0.28999999165534973, 'XOP': 0.3700000047683716, 'KWEB': 0.4000000059604645, 'CPER': 0.5}

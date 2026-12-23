@@ -1,0 +1,12 @@
+lab_drop all 8 bags; gross by year before scaling {2022: 0.7, 2023: 0.96, 2024: 1.1, 2025: 0.99, 2026: 1.27}
+January choices [(5, 0, 0), (5, 0.001, 0), (15, 0, 0), (1, 0.002, 1), (1, 0.004, 0)]
+own account, lab scale        sr  1.55 cagr   21.1 dd   9.8 | 2022:+0.6 2023:+3.3 2024:+33.0 2025:+36.5 2026:+35.8 | December -1.04
+scale from past gross only    sr  1.39 cagr   21.5 dd  13.6 | 2022:+0.6 2023:+5.0 2024:+36.7 2025:+39.5 2026:+29.5
+  2x cost                     sr  0.97 cagr   13.9 dd  18.0 | 2022:-9.0 2023:-0.1 2024:+32.8 2025:+34.6 2026:+16.7
+  3x cost                     sr  0.57 cagr    7.9 dd  30.9 | 2022:-17.6 2023:-6.7 2024:+27.1 2025:+29.5 2026:+15.0
+  filled at 01:00 instead     sr  1.49 cagr   22.5 dd  13.8 | 2022:-1.7 2023:+5.0 2024:+50.5 2025:+40.6 2026:+24.1
+  one day late                sr  1.18 cagr   17.4 dd  15.8 | 2022:-0.6 2023:+0.2 2024:+32.6 2025:+38.5 2026:+20.2
+  plain 5-day smoothing       sr  1.58 cagr   21.7 dd  10.2 | 2022:+0.6 2023:+2.6 2024:+46.0 2025:+36.2 2026:+28.3
+weekly t 3.02 weeks up 0.56 | without 2025 sr  1.14 cagr   17.3 dd  13.6  | without best 10 days sr  0.91 cagr   12.2 dd  17.7 
+best days {'2022-06-07': 5.9, '2025-04-01': 5.0, '2024-12-03': 4.3, '2024-12-02': 4.3, '2026-11-14': 3.9} worst {'2026-11-06': -3.7, '2026-08-19': -3.1, '2024-03-19': -3.0, '2026-09-11': -3.0} | 9-14 Oct 2025 [0.85, 1.93, -0.28, 0.61, 0.02, -0.74]
+gross 1.09 turnover a day 0.186 | best coins [('TRXUSDT', np.float64(8.6)), ('HBARUSDT', np.float64(6.8)), ('ZECUSDT', np.float64(5.5)), ('WLFIUSDT', np.float64(4.6)), ('OMUSDT', np.float64(4.6))] worst [('1000SHIBUSDT', np.float64(-3.4)), ('OPUSDT', np.float64(-4.1)), ('XRPUSDT', np.float64(-5.2))] sum 109.3 without best 10 coins 61.2 coins 638

@@ -1,7 +1,7 @@
 """The API raises its open-file limit at start (2026-12-10: the worker hit launchd's 256 and refused every request)."""
 import resource
 
-from edgewise.api import app as api
+from lemma.api import app as api
 
 
 def test_the_soft_limit_rises_from_launchds_256_and_never_falls():

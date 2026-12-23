@@ -4,11 +4,11 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from edgewise.data.market import synthetic
-from edgewise.quant import diagnostics as dg
-from edgewise.strategies.expr import Evaluator
-from edgewise.ta import library as lib
-from edgewise.ta import zones as zn
+from lemma.data.market import synthetic
+from lemma.quant import diagnostics as dg
+from lemma.strategies.expr import Evaluator
+from lemma.ta import library as lib
+from lemma.ta import zones as zn
 
 
 # ── value area ───────────────────────────────────────────────────────────────────────────────────────────────────

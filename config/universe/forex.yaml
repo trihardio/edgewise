@@ -1,4 +1,4 @@
-# Forex universe for Edgewise: majors, crosses, Asia and EM pairs, and the dollar index.
+# Forex universe for Lemma: majors, crosses, Asia and EM pairs, and the dollar index.
 # Source: Yahoo Finance tickers (PAIR=X, DX-Y.NYB) through yfinance. Every ticker below returned daily and 1h bars
 # on 2026-11-24. Dropped: FX:USDCNH (Yahoo returns one daily bar for USDCNH=X, so it cannot be charted).
 # Yahoo FX volume is always 0: anything computed from volume must show "-".

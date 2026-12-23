@@ -1,0 +1,39 @@
+event picks {2025: 'P|H8|20', 2026: 'P|H8|20', 2027: 'Pg|H10|15'}
+VOTE BOOK                                     40.4% Sh 2.38 DD 16.4 MAR 2.46 ulc  6.8 | +26 +124 +16 +10 -2 +72 +22 +6 +17 +12 +169 +27 +14 +29 +312 +4
+           over bills: Sharpe 2.09, return per fall 2.19; without 2025: 30.6%, without 2021 and 2025: 24.0%; 2011-18 MAR 1.87, 2019-26 3.19; 2020-26 58.4% fall 16.4; December 2026 -5.3%
+   invested 0.60, names 13.1, turnover a year 9.8, trades 1548, win 36%, mean 1.5%, median -2.9%, mean without best 5% -2.7%, sessions held 20, entry days 1084, stock most often held {'IDX:SMSM': 17, 'IDX:SMMT': 17, 'IDX:MYOR': 16}
+VOTE BOOK + EVENTS from 2025                  38.7% Sh 2.37 DD 17.3 MAR 2.24 ulc  6.8 | +26 +124 +16 +10 -2 +72 +22 +6 +17 +12 +169 +27 +14 +29 +254 -1
+           over bills: Sharpe 2.07, return per fall 1.98; without 2025: 30.2%, without 2021 and 2025: 23.6%; 2011-18 MAR 1.87, 2019-26 2.81; 2020-26 53.9% fall 17.3; December 2026 -3.3%
+== stress, vote book then with events
+Rp 1 bn                                       40.4% Sh 2.38 DD 16.4 MAR 2.46 ulc  6.8 | +26 +124 +16 +11 -2 +72 +22 +6 +17 +12 +170 +27 +14 +29 +312 +4
+      + events                                38.7% Sh 2.38 DD 17.3 MAR 2.24 ulc  6.8
+Rp 5 bn                                       39.6% Sh 2.36 DD 16.1 MAR 2.46 ulc  6.8
+      + events                                38.0% Sh 2.35 DD 17.1 MAR 2.22 ulc  6.8
+Rp 20 bn                                      36.9% Sh 2.31 DD 15.7 MAR 2.35 ulc  6.6
+      + events                                35.8% Sh 2.32 DD 16.1 MAR 2.22 ulc  6.6
+one session late                              37.7% Sh 2.21 DD 18.5 MAR 2.04 ulc  7.8
+      + events                                35.8% Sh 2.19 DD 18.3 MAR 1.96 ulc  7.9
+sells 10% of daily value, impact .5           39.3% Sh 2.32 DD 16.5 MAR 2.38 ulc  7.0
+      + events                                37.7% Sh 2.32 DD 17.4 MAR 2.16 ulc  6.9
+  same at Rp 1 bn                             38.3% Sh 2.27 DD 16.6 MAR 2.30 ulc  7.3
+      + events                                36.8% Sh 2.27 DD 17.7 MAR 2.08 ulc  7.3
+  same at Rp 5 bn                             35.8% Sh 2.15 DD 17.9 MAR 2.00 ulc  8.1
+      + events                                34.5% Sh 2.15 DD 17.9 MAR 1.93 ulc  8.1
+same choices, 2x costs                        30.6% Sh 1.88 DD 22.7 MAR 1.35 ulc  9.5 | +13 +107 +7 -2 -8 +58 +12 +0 +10 +6 +152 +19 +10 +23 +281 -2
+      + events                                29.2% Sh 1.87 DD 22.7 MAR 1.29 ulc  9.6
+no bills on idle money                        38.0% Sh 2.26 DD 17.2 MAR 2.21 ulc  7.6
+      + events                                36.3% Sh 2.25 DD 17.6 MAR 2.06 ulc  7.6
+band 2%                                       39.7% Sh 2.39 DD 17.2 MAR 2.31 ulc  6.6
+      + events                                37.6% Sh 2.40 DD 16.3 MAR 2.31 ulc  6.3
+band 0.5%                                     40.2% Sh 2.36 DD 16.4 MAR 2.45 ulc  7.1
+      + events                                38.5% Sh 2.35 DD 16.4 MAR 2.34 ulc  7.1
+2x costs, voters and overlays chosen again    27.5% Sh 1.88 DD 22.1 MAR 1.24 ulc  8.9 | +12 +95 +10 +0 -7 +46 +12 +10 +11 +9 +100 +22 +6 +21 +222 -3
+           over bills: Sharpe 1.56, return per fall 1.04; without 2025: 19.7%, without 2021 and 2025: 15.4%; 2011-18 MAR 0.86, 2019-26 2.24; 2020-26 40.7% fall 16.3; December 2026 -2.6%
+   + events, 2x                               26.5% Sh 1.86 DD 22.1 MAR 1.20 ulc  8.9
+           over bills: Sharpe 1.53, return per fall 1.00; without 2025: 19.5%, without 2021 and 2025: 15.1%; 2011-18 MAR 0.86, 2019-26 1.89; 2020-26 38.3% fall 18.2; December 2026 -1.6%
+== without its best names
+never owning its 5 best stocks                32.0% Sh 2.08 DD 16.3 MAR 1.96 ulc  6.7
+never owning its 10 best stocks               27.0% Sh 1.90 DD 16.3 MAR 1.66 ulc  6.8
+never owning its 20 best stocks               18.8% Sh 1.48 DD 15.8 MAR 1.19 ulc  6.5
+best: {'GTBO': 38, 'TFAS': 34, 'SMDM': 26, 'SRAJ': 24, 'DMMX': 18, 'MYOH': 18, 'SMDR': 18, 'SMBR': 15, 'ASSA': 15, 'PPRO': 15}
+only names over Rp 3 bn a day                 25.0% Sh 1.82 DD 17.4 MAR 1.43 ulc  7.8

@@ -2,15 +2,15 @@
   "version": "2.0.0",
   "tasks": [
     {
-      "label": "Edgewise: start app",
+      "label": "Lemma: start app",
       "detail": "API (:8000) + web UI with live reload (:5173). Starts by itself when this folder opens.",
-      "dependsOn": ["Edgewise: API", "Edgewise: UI (live reload)"],
+      "dependsOn": ["Lemma: API", "Lemma: UI (live reload)"],
       "dependsOrder": "parallel",
       "runOptions": { "runOn": "folderOpen" },
       "problemMatcher": []
     },
     {
-      "label": "Edgewise: API",
+      "label": "Lemma: API",
       "type": "shell",
       "command": "make api",
       "isBackground": true,
@@ -22,7 +22,7 @@
       }
     },
     {
-      "label": "Edgewise: UI (live reload)",
+      "label": "Lemma: UI (live reload)",
       "type": "shell",
       "command": "make ui",
       "isBackground": true,
@@ -34,19 +34,19 @@
       }
     },
     {
-      "label": "Edgewise: Mac app (build UI, open window)",
+      "label": "Lemma: Mac app (build UI, open window)",
       "detail": "Builds ui/dist, then opens the Electron window; it runs make api (:8000), or uses the API already there.",
       "type": "shell",
       "command": "make ui-build && make desktop",
       "problemMatcher": []
     },
-    { "label": "Edgewise: run all (setup)", "type": "shell", "command": "make run-all", "problemMatcher": [] },
-    { "label": "Edgewise: dev mode (watch)", "type": "shell", "command": "make dev", "isBackground": true, "problemMatcher": [] },
-    { "label": "Edgewise: backtest THIS strategy file", "type": "shell", "command": "make backtest s=${relativeFile}", "problemMatcher": [] },
-    { "label": "Edgewise: validate THIS strategy file", "type": "shell", "command": "make validate s=${relativeFile}", "problemMatcher": [] },
-    { "label": "Edgewise: backtest THIS file (backtesting.py chart)", "type": "shell", "command": "make backtest-plot s=${relativeFile}", "problemMatcher": [] },
-    { "label": "Edgewise: demo backtest (offline)", "type": "shell", "command": "make demo", "problemMatcher": [] },
-    { "label": "Edgewise: open Agent Canvas", "type": "shell", "command": "make canvas", "problemMatcher": [] },
-    { "label": "Edgewise: tests", "type": "shell", "command": "make test", "group": "test", "problemMatcher": [] }
+    { "label": "Lemma: run all (setup)", "type": "shell", "command": "make run-all", "problemMatcher": [] },
+    { "label": "Lemma: dev mode (watch)", "type": "shell", "command": "make dev", "isBackground": true, "problemMatcher": [] },
+    { "label": "Lemma: backtest THIS strategy file", "type": "shell", "command": "make backtest s=${relativeFile}", "problemMatcher": [] },
+    { "label": "Lemma: validate THIS strategy file", "type": "shell", "command": "make validate s=${relativeFile}", "problemMatcher": [] },
+    { "label": "Lemma: backtest THIS file (backtesting.py chart)", "type": "shell", "command": "make backtest-plot s=${relativeFile}", "problemMatcher": [] },
+    { "label": "Lemma: demo backtest (offline)", "type": "shell", "command": "make demo", "problemMatcher": [] },
+    { "label": "Lemma: open Agent Canvas", "type": "shell", "command": "make canvas", "problemMatcher": [] },
+    { "label": "Lemma: tests", "type": "shell", "command": "make test", "group": "test", "problemMatcher": [] }
   ]
 }

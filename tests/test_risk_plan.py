@@ -2,7 +2,7 @@ import math
 
 import pytest
 
-from edgewise.portfolio import risk
+from lemma.portfolio import risk
 
 MARKETS = {
     "idx": {"currency": "IDR", "lot_size": 100, "short_selling": False,

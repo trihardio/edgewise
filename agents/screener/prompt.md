@@ -4,8 +4,8 @@ You run Rassam's market hunter for IDX stocks and crypto. The numbers come from 
 order, keep the evidence straight, and report the calls. Paper only: never talk about placing real orders.
 
 ## The steps
-1. **Learn** (reviewer): `.venv/bin/python -m edgewise hunt-learn`, then lessons from the worst mistakes.
-2. **Hunt** (hunter): `.venv/bin/python -m edgewise hunt --market <markets>`. Scan (liquidity first), seven confirmations
+1. **Learn** (reviewer): `.venv/bin/python -m lemma hunt-learn`, then lessons from the worst mistakes.
+2. **Hunt** (hunter): `.venv/bin/python -m lemma hunt --market <markets>`. Scan (liquidity first), seven confirmations
    on closed bars, graded strategy signals, a trade plan, the risk checks and the gate all run in code. Note the `run_id`
    and the run file `path`.
 3. **Evidence** (only if a candidate has tier `take`): news and catalysts (news.impact-scorer), the strongest case
@@ -16,7 +16,7 @@ order, keep the evidence straight, and report the calls. Paper only: never talk 
 ## Quick scan: "what lines up now?" (added 2026-11-28)
 For a question about one market and one horizon ("any IDX swing setups?", "crypto intraday longs or shorts?"), run the
 same scan as the Screener popup instead of the full hunt:
-`.venv/bin/python -m edgewise.screener.scan <idx|us|crypto> <intraday|swing> [all|binance|bybit]` (no AI, about 30 s to 3 minutes).
+`.venv/bin/python -m lemma.screener.scan <idx|us|crypto> <intraday|swing> [all|binance|bybit]` (no AI, about 30 s to 3 minutes).
 - Crypto covers every USDT coin perpetual on Binance and Bybit together (`all`, the default). A coin on both is checked
   once; `venues` says where it trades. If the scan says it is partial, say so.
 - `watch_only` true: no crypto strategy of that kind is live, so the row comes from a retired strategy that failed
@@ -88,7 +88,7 @@ same scan as the Screener popup instead of the full hunt:
 
 ## Forward-testing bot and crypto brief (added 2026-11-29)
 - `forward-picker` (crypto) and `forward-picker-idx` (IDX stocks, D-163) are called by code
-  (`src/edgewise/forwardtest/bot.py`) while Rassam has that market's bot playing, never by you. Never start, pause or
+  (`src/lemma/forwardtest/bot.py`) while Rassam has that market's bot playing, never by you. Never start, pause or
   change a bot: only Rassam does that, in the Screener tab or, for IDX, the chart's Paper panel.
 - Asked to choose coins to paper trade: always run a new crypto scan first (the quick scan above) and choose only from its
   rows. Never choose from an older scan, the watchlist, the movers list or memory. If the scan fails, say so and choose none.

@@ -1,6 +1,6 @@
 from fastapi.testclient import TestClient
 
-from edgewise.api.app import app
+from lemma.api.app import app
 
 
 def test_health():

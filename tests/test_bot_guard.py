@@ -1,8 +1,8 @@
 """The forward bot's own management of its open positions: partial, break-even, SL+, trail (D-135)."""
 from __future__ import annotations
 
-from edgewise.backtest.engine import Costs
-from edgewise.forwardtest import broker
+from lemma.backtest.engine import Costs
+from lemma.forwardtest import broker
 
 FREE = Costs(0.0, 0.0, 0.0, 0.0, 0.0)
 GUARD = {"partials": [[1.0, 33]], "breakeven_at_r": 1.0, "lock": [[2.0, 1.0]], "trail": [2.5, 1.0]}
@@ -62,7 +62,7 @@ def test_a_position_that_was_in_profit_before_the_guard_keeps_its_stop_until_it_
 
 
 def test_the_bot_never_sizes_a_trade_above_the_risk_its_strategy_was_tested_at(tmp_path, monkeypatch):
-    from edgewise.forwardtest import bot
+    from lemma.forwardtest import bot
     (tmp_path / "s.yaml").write_text("risk: {risk_per_trade_pct: 0.55}\n", encoding="utf-8")
     monkeypatch.setattr(bot, "ROOT", tmp_path)
     monkeypatch.setattr(bot, "cap", lambda: 1.0)
@@ -73,7 +73,7 @@ def test_the_bot_never_sizes_a_trade_above_the_risk_its_strategy_was_tested_at(t
 
 
 def test_a_strategy_with_an_entry_block_is_left_out_of_live_scans(tmp_path, monkeypatch):
-    from edgewise.screener import hunt
+    from lemma.screener import hunt
     (tmp_path / "strategies").mkdir()
     for name, extra in (("a", ""), ("b", "entry: {limit: {at: 0.5, within_bars: 3}}\n")):
         (tmp_path / "strategies" / f"{name}.yaml").write_text(

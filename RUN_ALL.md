@@ -9,7 +9,7 @@ Claude runs `scripts/run_all.sh`, fixes what it can, and reports what needs you.
 - [x] `make setup`: create `.venv`, install pandas, backtesting.py, yfinance, ccxt, matplotlib, FastAPI, Claude Agent SDK
 - [x] `make test`: 88 tests (DSL sandbox, no-lookahead check for every indicator, engine fills, lots)
 - [x] `make map`: regenerate Agent Map + Agent Canvas with your Mac paths (so "Edit in VS Code" links work)
-- [x] `make sync-claude`: refresh `.claude/agents/edgewise/` (bots usable as Claude Code subagents)
+- [x] `make sync-claude`: refresh `.claude/agents/lemma/` (bots usable as Claude Code subagents)
 - [x] Check the Claude Code CLI is installed and **no `ANTHROPIC_API_KEY`** is set, so agents use your subscription
 - [x] `make demo`: offline backtest on synthetic data
 - [x] Real-data smoke test: EMA pullback example on BTC 4h (ccxt → Binance)
@@ -26,7 +26,7 @@ Claude runs `scripts/run_all.sh`, fixes what it can, and reports what needs you.
       (optional: install the community **Kanban** plugin to see `Dev Board` as a board)
 - [ ] GitHub CLI login once: `brew install gh && gh auth login` (then `run all` creates the private repo)
 - [ ] Optional, fewer approval prompts: in Claude Code run `/permissions` and allow `Bash(make *)` and
-      `Bash(python -m edgewise *)` yourself. Edgewise doesn't pre-approve anything for you
+      `Bash(python -m lemma *)` yourself. Lemma doesn't pre-approve anything for you
 - [x] Always-on API (D-158): System Settings → Privacy & Security → Full Disk Access → **+** → Cmd+Shift+G →
       `/Library/Developer/CommandLineTools/usr/bin/make` → Open, switch it on. The `make api-service` agent then starts
       within 10 s and stays up with VS Code closed

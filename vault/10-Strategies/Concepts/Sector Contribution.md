@@ -3,7 +3,7 @@ type: concept
 status: draft
 family: Quant
 aliases: ['Sector contribution', 'Index attribution', 'Contribution to return', 'Sector weights', 'Variance share', 'Index concentration']
-detector: edgewise.quant.sectors:contribution
+detector: lemma.quant.sectors:contribution
 tags: [concept, quant, sectors]
 source: claude
 updated: 2026-11-26
@@ -77,13 +77,13 @@ stocks mapped, 99.54% of cap).
 - Overseas S&P 500 and VIX moves have a small stable effect on next-session sector returns (R-squared up to 5%). Oil to Energy held in-sample (t 5.2) and failed out-of-sample (R-squared -6.0%).
 
 ## Data required
-- Daily adjusted close and unadjusted close per stock; listed shares per day (exchange stock summary, `edgewise.research.stock.context()`).
+- Daily adjusted close and unadjusted close per stock; listed shares per day (exchange stock summary, `lemma.research.stock.context()`).
 - Sector per ticker: IDX-IC `Sektor` from www.idx.id `GetCompanyProfiles`, cached `data/cache/stock/sector-map.json`.
-- For driver tests: overseas closes aligned with `edgewise.brief.data.known_at` and `decision_time`.
+- For driver tests: overseas closes aligned with `lemma.brief.data.known_at` and `decision_time`.
 - Optional: the composite index close to validate the reconstruction.
 
 ## Used by
-- `edgewise.quant.sectors` (`contribution`, `daily`, `variance_share`, `breadth`, `validate`, `beta_updown`, `leadlag`, `outside_drivers`, `build`).
+- `lemma.quant.sectors` (`contribution`, `daily`, `variance_share`, `breadth`, `validate`, `beta_updown`, `leadlag`, `outside_drivers`, `build`).
 - `scripts/research/idx_sector_contribution.py`, which prints every table in the research note.
 - Not wired into any bot, workflow or panel yet.
 

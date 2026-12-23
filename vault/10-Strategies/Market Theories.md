@@ -7,7 +7,7 @@ updated: 2026-11-26
 ---
 # Market Theories
 
-What Edgewise believes about markets, how strongly, and on what evidence. One row per belief. A belief changes only
+What Lemma believes about markets, how strongly, and on what evidence. One row per belief. A belief changes only
 when a measurement changes it, and the row says which one. This is the note to read before trusting any signal, and
 the note to update after every study or backtest.
 
@@ -15,7 +15,7 @@ the note to update after every study or backtest.
 1. **Studied**: a concept note exists with an exact rule and the published evidence.
 2. **Tested on history**: measured on real data, in-sample and out-of-sample apart, against the baseline for the same
    asset and horizon, with an interval. Most ideas stop here with "no edge".
-3. **On trial**: recorded with every paper decision of the screener (`src/edgewise/screener/trial.py`) and scored by
+3. **On trial**: recorded with every paper decision of the screener (`src/lemma/screener/trial.py`) and scored by
    lift in [[Screener Lessons]]. It changes no score, gate or weight.
 4. **Confirmation**: moved into `hunter.confirmations` (`config/screener.yaml`) by Rassam, once its lift holds over
    30 or more true cases. The learning loop then tunes its weight within 0.5x to 1.5x.
@@ -64,7 +64,7 @@ Sources: `vault/10-Strategies/assets/concepts/learn-{stochastic,capm,optionsflow
 [[Implied Volatility Skew]], [[VIX Term Structure]], [[Max Pain]], [[Yield Curve]], [[Real Yields and Gold]],
 [[Dollar and Emerging Markets]], [[Liquidity and Credit]], [[Earnings Surprise and Drift]].
 
-## What changed in how Edgewise reads a market
+## What changed in how Lemma reads a market
 - **No new confirmation was added.** Nothing studied here beat its baseline out-of-sample with in-sample agreement,
   so none of it was allowed to raise a score. Adding an untested indicator to a checklist makes the checklist feel
   stronger while the win rate stays where it was.

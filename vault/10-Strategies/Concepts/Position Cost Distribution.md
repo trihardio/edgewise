@@ -3,7 +3,7 @@ type: concept
 status: draft
 family: Orderflow
 aliases: ['PCD', 'CYQ', 'Chip Distribution', 'Cost Distribution', 'Construction Cost', 'Biaya Konstruksi']
-detector: edgewise.ta.cost_distribution:position_cost (WINDOW 125, ROWS 100)
+detector: lemma.ta.cost_distribution:position_cost (WINDOW 125, ROWS 100)
 tags: [concept, orderflow, volume, cost-basis]
 source: claude
 updated: 2026-11-24
@@ -18,7 +18,7 @@ count. **No holder records are used**: it is a model of volume, not a count of o
 Outputs:
 - **Average cost:** the share-weighted mean of the distribution. CreepyStocks calls it the "Construction Cost".
 - **Profit ratio:** the share of holdings with a cost below the price (Moomoo's definition: "What is position cost
-  distribution?"). Edgewise counts holdings at or below the close.
+  distribution?"). Lemma counts holdings at or below the close.
 - **Cost range:** the lowest and highest price that still holds shares (`low`, `high`).
 
 **Not a volume profile.** [[Volume Profile]] adds up all volume traded in a range and never forgets any of it. The cost
@@ -45,10 +45,10 @@ The turnover base is **total shares outstanding**, as in the script.
 
 ## Variants and where schools disagree
 - **Total shares vs float** as the turnover base. The script uses total shares.
-- **Volume spread inside a bar:** even (this script, and Edgewise) vs a peaked shape around the bar's average price in
+- **Volume spread inside a bar:** even (this script, and Lemma) vs a peaked shape around the bar's average price in
   other CYQ implementations (unverified; not checked against a source).
 - **Window length** and **row count**: each platform picks its own, so two sites show different "construction costs".
-- Profit ratio: "below the price" (Moomoo's wording) vs "at or below" (Edgewise's code).
+- Profit ratio: "below the price" (Moomoo's wording) vs "at or below" (Lemma's code).
 
 ## Pitfalls
 - **An estimate from volume.** It assumes a share bought on a day is still held until volume turns it over. Long-term
@@ -59,7 +59,7 @@ The turnover base is **total shares outstanding**, as in the script.
   the float is clearly wrong here.
 - **Causality:** the output as of a closed bar uses only bars up to it, so it is causal. It is not a *rolling* indicator: a
   new window start changes the history. A signal must recompute on closed bars only.
-- **Crypto:** circulating supply changes over time, and one venue's volume is only part of the market. Edgewise uses Yahoo's
+- **Crypto:** circulating supply changes over time, and one venue's volume is only part of the market. Lemma uses Yahoo's
   `<COIN>-USD` (all-venue volume in USD ÷ close = coins) and drops it when Yahoo's price differs from the venue's by over 5%
   (reused tickers).
 
@@ -74,7 +74,7 @@ Check against a CreepyStocks "CSCTA AYAM" report (23 Nov 2026), whose "Construct
 
 | Setup | Average cost |
 |---|---|
-| Edgewise: 125 bars, total shares 4.0B (Yahoo) | **391.63** |
+| Lemma: 125 bars, total shares 4.0B (Yahoo) | **391.63** |
 | 120 bars | 389.66 |
 | float 838.8M as the share base | 481 |
 | CreepyStocks report | 391.72 |
@@ -86,13 +86,13 @@ structural low 286.28 compares with 289.34 here, the bottom of the cost range.
 Daily OHLCV and the share count. IDX and US: Yahoo bars and `sharesOutstanding`. Crypto: Yahoo `<COIN>-USD` and
 `circulatingSupply`. `1000PEPE`-style tickers are scaled ×1000. A coin with no Yahoo match (PEPE) gets no cost section.
 
-## How Edgewise computes it
-`src/edgewise/ta/cost_distribution.py` → `position_cost(df, shares, window=WINDOW, rows=ROWS)`, `WINDOW = 125`,
+## How Lemma computes it
+`src/lemma/ta/cost_distribution.py` → `position_cost(df, shares, window=WINDOW, rows=ROWS)`, `WINDOW = 125`,
 `ROWS = 100`. It returns `average`, `pct_above`, `profit_ratio`, `low`, `high` and the per-row shares. The research pack
-(`src/edgewise/research/pack.py`) calls it and the Research Analyst's report window draws it ([[Decision Log]] D-032).
+(`src/lemma/research/pack.py`) calls it and the Research Analyst's report window draws it ([[Decision Log]] D-032).
 
 ## Used by
-- The research pack (`python -m edgewise pack SYMBOL`, `GET /api/research/pack`). Not used by a strategy yet; no DSL function.
+- The research pack (`python -m lemma pack SYMBOL`, `GET /api/research/pack`). Not used by a strategy yet; no DSL function.
 
 Related: [[Volume Profile]] · [[Auction Market Theory]] · [[VWAP]]
 

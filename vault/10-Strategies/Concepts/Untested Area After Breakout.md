@@ -3,7 +3,7 @@ type: concept
 status: draft
 family: Classical
 aliases: ['breakout retest', 'untested breakout level']
-detector: edgewise.ta.zones:breakout_retest_bull / breakout_retest_bear
+detector: lemma.ta.zones:breakout_retest_bull / breakout_retest_bear
 tags: [concept, classical]
 source: claude
 updated: 2026-11-23

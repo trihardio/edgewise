@@ -49,17 +49,17 @@ TSMOM can be **all long** in a bull market and all short in a bear. It is a tren
   persistent. That is overnight returns, not close-to-close trend.
 - No Indonesian-index TSMOM study with figures was verified.
 
-## How it backs a confluence in Edgewise
+## How it backs a confluence in Lemma
 Hypothesis. A stock-level trend gate on daily bars:
 - Long only when `roc(close,250) > 0` (own 12-month return positive), or the 52-Week family's `ma50 > ma200`.
 - On crypto, a shorter look-back is more likely (the existing momentum note says crypto momentum is weekly and concentrated in
   larger coins), for example `roc(close,30) > 0`.
-This is not new to Edgewise: the daily trend strategies already hold `ma50 > ma200`. What TSMOM adds is the **volatility scaling**
+This is not new to Lemma: the daily trend strategies already hold `ma50 > ma200`. What TSMOM adds is the **volatility scaling**
 (size down when volatility is high), and the **time-series** reading of the market itself: IHSG's own trend. The vault
 tested IHSG trend as a filter and found mixed evidence, so no DSL function was added for it (Decision Log, entry that says "No DSL function was added for IHSG's own trend (`ix_*`)").
-Short side: not available on IDX for retail (`short_selling: false`), so Edgewise can only take the "stand aside" half.
+Short side: not available on IDX for retail (`short_selling: false`), so Lemma can only take the "stand aside" half.
 
-## In Edgewise
+## In Lemma
 - Function: not built as a named signal. DSL `roc`, `sma`, `ema`, `supertrend_dir`, `adx`.
 - Who reads it: research technicals (trend state), strategy-lab designer and edge-critic (is a new "trend" rule different from
   `ma50 > ma200`?), backtest validator, screener.

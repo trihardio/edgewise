@@ -6,7 +6,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from edgewise.research import company_docs as cd
+from lemma.research import company_docs as cd
 
 
 def cats(text: str) -> list[str]:
@@ -82,7 +82,7 @@ PAGES = {
 
 
 def fake_site(monkeypatch, tmp_path, pages=PAGES):
-    from edgewise.research import idx_company
+    from lemma.research import idx_company
 
     monkeypatch.setattr(cd, "CACHE", tmp_path)
     monkeypatch.setattr(idx_company, "_get", lambda path, name, ttl: (
@@ -171,7 +171,7 @@ def test_a_pdf_is_read_with_its_layout_lines_joined_and_each_line_on_its_page():
 
 def fake_filing(monkeypatch, tmp_path, files):
     """idx.id lists `files` as the 2025 annual report (rda) only; the LK listings (rdf) are empty."""
-    from edgewise.research import idx_company
+    from lemma.research import idx_company
 
     monkeypatch.setattr(cd, "CACHE", tmp_path)
     attachments = [{"File_Name": name, "File_Path": f"/Portals/{name}"} for name in files]
@@ -208,7 +208,7 @@ def test_the_annual_report_names_a_repeated_part_and_is_read_once(monkeypatch, t
 
 
 def test_each_filing_falls_back_to_earlier_periods(monkeypatch, tmp_path):
-    from edgewise.research import idx_company
+    from lemma.research import idx_company
 
     fake_filing(monkeypatch, tmp_path, {})
     asked = []

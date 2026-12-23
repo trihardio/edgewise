@@ -21,7 +21,7 @@ before Phase 2, because these rules change.
   Source: SK Direksi BEI Kep-00157/BEI/10-2026 (ARB 7% from 2026-10-19, replacing 15%) and the 2026-10-20 change
   for Rp11–14; minimum price Rp1 since 2026-09-28. **Valid until 2026-12-31**: from 2027-01-01 BEI makes ARB
   symmetric with ARA, so update `config/markets.yaml → idx.auto_rejection` then. History: ARB cut in April 2025.
-  Coded in `src/edgewise/data/snapshot.py` (Home quote panel), tested in `tests/test_snapshot.py`.
+  Coded in `src/lemma/data/snapshot.py` (Home quote panel), tested in `tests/test_snapshot.py`.
   > [!question] 2026-12-05: the "symmetric from 2027-01-01" plan comes from the September decree (Kep-00136/BEI/09-2026). The October decree
   > (Kep-00157/BEI/10-2026) that replaced it covers only 19 Oct to 31 Dec 2026 and says it will be re-evaluated. No source read confirms the 2027 plan
   > survived. See the 2026-12-05 evidence review section below. Verify against IDX circulars before changing `config/markets.yaml`.
@@ -38,7 +38,7 @@ before Phase 2, because these rules change.
   and auctions above; Friday and the auctions are as listed, nothing else was checked.
 - **Fees:** Stockbit 0.15% buy / 0.25% sell, the sell side including the 0.1% final income tax (Stockbit help page, updated 16 Oct 2026). These
   match the placeholders above. Secondary sources, medium confidence: Ajaib about 0.1513% / 0.2513%, Mirae 0.15% / 0.25%, Indo Premier
-  0.19% / 0.29%, Mandiri 0.18% / 0.28%. Rassam's own broker rate is not known to Edgewise.
+  0.19% / 0.29%, Mandiri 0.18% / 0.28%. Rassam's own broker rate is not known to Lemma.
 - **Day trading:** buying and selling the same stock on the same day in the regular market is allowed. Settlement is T+2 with netting
   (IDClear; Stockbit Snips, 20 Oct 2026).
 - **Lower price limit (ARB), two dated records.** One source says a uniform 15% from 8 Apr 2025 (Stockbit Snips; single source).
@@ -104,7 +104,7 @@ resource names · MSCI/FTSE index rebalances · dividend season · government/SO
 - ARA/ARB limits create gaps that backtests must model (no fills beyond the limit).
 - Liquidity varies hugely, so screen by average traded value first.
 - The IDX Brief's cached daily bars (`data/cache/brief/idx_daily.parquet`, Yahoo, `auto_adjust=False`) are **not
-  split-adjusted**: a split looks like a crash and a reverse split like a pump. `python -m edgewise pumps` counts daily
+  split-adjusted**: a split looks like a crash and a reverse split like a pump. `python -m lemma pumps` counts daily
   moves past the 35% price limit as `limit_breaks` so those are checked before a stock is called a pump. On that data 6
   of the top 30 pump candidates had one (FORU -98.5% from its high) (2026-11-25).
 - Real multi-baggers dominate IDX small-cap backtests: on All IDX, 69 trades that more than doubled (MORA +1,814%, LUCY,
@@ -191,7 +191,7 @@ as in the table. The 2018 to 2026 design data therefore spans several ARB regime
 - ARB at 7% hides gap risk in 2026 data. If ARB goes back to 35%, 25% and 20% in 2027, single-day gaps can be several times larger.
 - Search summaries of IDX press releases disagree on dates by a day. Confirm with the IDX circulars before relying on one date.
 
-### What this means for Edgewise
+### What this means for Lemma
 The stop in a daily backtest is an assumption about a broker order and a continuous market. On IDX it is a broker order that cannot sell into a
 locked lower limit, fills gaps at the opening auction, and sits on a tick grid that is 0.2% to 2% of the price. With ARB at 7% the one-day loss is
 capped, but a multi-day lock is not, and the cap may widen on 2027-01-01. Before changing any stop width or entry rule, add the lock, gap and tick

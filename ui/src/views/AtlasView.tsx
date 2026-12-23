@@ -1,5 +1,5 @@
 // Brain Atlas: everything the app knows, as one rotatable 3D map (Rassam's "Lobe Atlas" reference, 2026-11-25).
-// Six regions keep the reference's anatomy; what sits in each is Edgewise's own (see src/edgewise/atlas.py). Points
+// Six regions keep the reference's anatomy; what sits in each is Lemma's own (see src/lemma/atlas.py). Points
 // are real files and entries, lines are real references between them. Drawn on a 2D canvas back to front, like the
 // Quant surfaces, so no 3D library. Drag rotates, scroll zooms, click pins a point, Esc lets go.
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'

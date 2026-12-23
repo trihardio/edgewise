@@ -3,7 +3,7 @@ wait, so a paper fill check survives the Screener's scan bursting on the same IP
 import ccxt
 import pytest
 
-from edgewise.data import market
+from lemma.data import market
 
 
 def test_retries_a_rate_limit_then_returns(monkeypatch) -> None:

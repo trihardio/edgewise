@@ -3,7 +3,7 @@ type: concept
 status: draft
 family: Quant
 aliases: ['Triple-barrier method', 'Meta-labeling', 'Meta labels', 'Barrier labels', 'López de Prado labeling']
-detector: src/edgewise/quant/metalabel.py (labels, purged walk-forward, L2 logistic, model file; 2026-12-10). The barriers are the strategy exits (stop, target, time_stop_bars)
+detector: src/lemma/quant/metalabel.py (labels, purged walk-forward, L2 logistic, model file; 2026-12-10). The barriers are the strategy exits (stop, target, time_stop_bars)
 tags: [concept, quant, labeling, machine-learning, exits]
 source: claude
 updated: 2026-12-10
@@ -37,7 +37,7 @@ raises precision (fewer false positives) at some cost to recall, and it keeps th
   triple-barrier method, 3.5 learning side and size, 3.6 meta-labeling, 3.7 how to use meta-labeling (table of contents). Definitions above are
   checked against third-party descriptions (a blog, library docs, a research paper); I did not have the book text.
 - Hudson & Thames and others report that meta-labeling can improve signal efficacy; that is a vendor/blog claim, and I have no peer-reviewed
-  effect size to quote. Treat the claim as untested for Edgewise.
+  effect size to quote. Treat the claim as untested for Lemma.
 - **Decay and overfitting.** The more features you give the second model, the easier it is to overfit; see
   [[Deflated Sharpe Ratio and Backtest Overfitting]].
 - McLean and Pontiff (2016): not applicable, this is not a return predictor.
@@ -45,8 +45,8 @@ raises precision (fewer false positives) at some cost to recall, and it keeps th
 ## Emerging markets / Indonesia evidence
 None found. Labeling is a method.
 
-## How it backs a confluence in Edgewise
-Edgewise already uses the **barriers**: a trade has a stop (`stop: {type: atr, mult: 3}`), a target (`{type: rr, value: 2}` or none) and a time
+## How it backs a confluence in Lemma
+Lemma already uses the **barriers**: a trade has a stop (`stop: {type: atr, mult: 3}`), a target (`{type: rr, value: 2}` or none) and a time
 limit (`time_stop_bars`, `soft_time_stop_bars`). If both stop and target are touched in one bar the stop is assumed, which is the
 conservative way to resolve a bar (`docs/strategy-dsl.md`). So a backtest trade file already carries a triple-barrier outcome: stopped, target, or timed out. What is missing is
 the **learning step**: using entry features to predict which trades will hit the profit side.
@@ -62,14 +62,14 @@ items decide whether to take it. `min_confluence_score: 6` out of 10 in `config/
 Risks: features known at the entry bar only (no lookahead); the gate counts, so every extra feature is a trial; fewer than 100 trades is
 too few to fit anything.
 
-## In Edgewise
-- Function: `src/edgewise/quant/metalabel.py` (2026-12-10; was "not built"). The barriers are the exit block of the strategy YAML; trade files record the exit reason. The IDX test failed (section above), so no model file is wired into the scan.
+## In Lemma
+- Function: `src/lemma/quant/metalabel.py` (2026-12-10; was "not built"). The barriers are the exit block of the strategy YAML; trade files record the exit reason. The IDX test failed (section above), so no model file is wired into the scan.
 - Who reads it: backtest validator (label outcomes by barrier, check the confluence score has predictive power), strategy-lab designer
   (state primary rule and meta-filter separately) and edge-critic (is the filter a fit to in-sample?), trade-planner (confluence score as the
   skip decision), research technicals not needed.
 
 ## Measured on IDX (2026-12-10, round 12)
-Built as `src/edgewise/quant/metalabel.py` (labels, purged and embargoed walk-forward, L2 logistic, calibration, the
+Built as `src/lemma/quant/metalabel.py` (labels, purged and embargoed walk-forward, L2 logistic, calibration, the
 JSON model file; market-agnostic) and tested once with rules fixed before the run
 (`scripts/research/idx_round12/PREREG.md`): the six alive IDX daily strategies pooled, 23 features at the signal bar
 plus the strategy, walk-forward test years 2013-2026, take the top 60% by the model's probability.

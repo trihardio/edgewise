@@ -6,8 +6,8 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from edgewise.portfolio import average_down as ad
-from edgewise.portfolio import risk
+from lemma.portfolio import average_down as ad
+from lemma.portfolio import risk
 
 MARKETS = {"idx": {"currency": "IDR", "lot_size": 100, "fees": {"buy_pct": 0.15, "sell_pct": 0.25},
                    "tick_size_bands": [{"below": 200, "tick": 1}, {"below": 500, "tick": 2}, {"below": 2000, "tick": 5},
@@ -153,7 +153,7 @@ def test_build_ignores_a_bar_that_is_still_forming(monkeypatch):
     closed = _bars([2900] * 260)
     forming = pd.concat([closed, pd.DataFrame({"open": 2900, "high": 3100, "low": 2900, "close": 3100, "volume": 5e6},
                                               index=[pd.Timestamp("2026-12-04")])])
-    from edgewise.data import breadth, market
+    from lemma.data import breadth, market
     monkeypatch.setattr(breadth, "table", lambda m="idx": None)
     args = {"cancel": 2830, "stages": POS["stages"], "targets": POS["targets"], "equity": 1e9, "index_gate": 2000}
 
@@ -217,7 +217,7 @@ def test_walk_never_reads_bars_from_before_the_plan():
 
 
 def test_journal_saves_and_replays(tmp_path, monkeypatch):
-    from edgewise.data import market
+    from lemma.data import market
     path = tmp_path / "plans.json"
     plan_id = ad.save({"symbol": "IDX:TEST", "avg": 4000, "shares": 5000, "cancel": 2830, "stages": ["20@3000"],
                        "targets": [3600], "filled": 0, "bar_date": "2026-12-01", "move": "wait"}, path)
@@ -229,7 +229,7 @@ def test_journal_saves_and_replays(tmp_path, monkeypatch):
 
 
 def test_flow_reads_accumulation_and_the_exchange_summary(tmp_path, monkeypatch):
-    from edgewise.brief import data as bdata
+    from lemma.brief import data as bdata
     df = _bars([1000 + i for i in range(30)]).assign(high=lambda d: d.close, low=lambda d: d.close - 10)  # closes at the high
     monkeypatch.setattr(bdata, "CACHE", tmp_path)
     assert ad.flow(df, "IDX:TEST", 1000)["ad_20_pct_of_volume"] == pytest.approx(100)

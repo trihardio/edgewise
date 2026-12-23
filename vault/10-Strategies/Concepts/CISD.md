@@ -3,7 +3,7 @@ type: concept
 status: draft
 family: ICT
 aliases: ['Change in State of Delivery']
-detector: edgewise.ta.zones:cisd_bull / cisd_bear
+detector: lemma.ta.zones:cisd_bull / cisd_bear
 tags: [concept, ict]
 source: claude
 updated: 2026-11-23

@@ -1,4 +1,4 @@
-# Free news for the News screen and the bots' news.feed / news.search tools (src/edgewise/data/news.py).
+# Free news for the News screen and the bots' news.feed / news.search tools (src/lemma/data/news.py).
 # Headlines are fetched and parsed in Python. No model reads or summarises them, so they cost no Claude tokens.
 # Checked 2026-11-24: every feed below answered and had items from the last few hours.
 # macro group, checked live 2026-11-24 (newest item age): kept FXStreet 2 h, OilPrice 0.5 h, investing.com commodities 1 h,
@@ -81,7 +81,7 @@ watch:
   "FX:USDIDR": 'USD/IDR|USDIDR|rupiah|\bIDR\b'
   "TVC:DXY": '\bDXY\b|dollar index|US dollar|greenback|(?-i:\bFed\b)|\bFOMC\b|Powell|Treasury yield'
 
-# Importance labels (src/edgewise/data/news.py): a headline matching a category's regex (case-insensitive; `(?-i:...)`
+# Importance labels (src/lemma/data/news.py): a headline matching a category's regex (case-insensitive; `(?-i:...)`
 # makes a part case-sensitive) gets that label, in this order. `important: true` marks the headline as important, which
 # the News screen shows with a rule and lets you filter on. Plain keyword rules, no model, so they cost no tokens. They
 # are a first pass: a miss shows as unlabelled, a false hit costs one extra highlighted line. English and Indonesian.

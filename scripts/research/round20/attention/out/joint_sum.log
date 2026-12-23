@@ -1,0 +1,12 @@
+roll idx  Sharpe  0.84 against luck  0.44 +- 0.22 (40 draws), beats 0.95 | cagr  15.8 against   6.4
+roll coin Sharpe  0.82 against luck  0.68 +- 0.20 (40 draws), beats 0.72 | cagr  19.5 against  13.0
+roll us   Sharpe  0.87 against luck  0.70 +- 0.05 (40 draws), beats 1.00 | cagr  22.2 against  15.8
+roll kr   Sharpe  0.21 against luck -0.02 +- 0.24 (30 draws), beats 0.87 | cagr   1.9 against  -2.3
+roll idx+coin+us+kr by inverse volatility: Sharpe 1.19 cagr 15.5 dd 20 | luck Sharpe 0.81 +- 0.20, cagr 8.3, real beats 0.978
+roll idx+coin+us by inverse volatility: Sharpe 1.35 cagr 20.7 dd 15 | luck Sharpe 0.92 +- 0.17, cagr 11.6, real beats 0.998
+mean idx  Sharpe  0.74 against luck  0.23 +- 0.19 (40 draws), beats 1.00 | cagr  10.6 against   2.1
+mean coin Sharpe  0.82 against luck  0.67 +- 0.14 (40 draws), beats 0.80 | cagr  19.5 against  12.2
+mean us   Sharpe  0.85 against luck  0.71 +- 0.04 (40 draws), beats 1.00 | cagr  19.7 against  14.5
+mean kr   Sharpe -0.34 against luck -0.37 +- 0.12 (30 draws), beats 0.60 | cagr -10.2 against  -7.3
+mean idx+coin+us+kr by inverse volatility: Sharpe 0.99 cagr 11.1 dd 23 | luck Sharpe 0.54 +- 0.13, cagr 4.6, real beats 1.000
+mean idx+coin+us by inverse volatility: Sharpe 1.31 cagr 17.3 dd 18 | luck Sharpe 0.79 +- 0.14, cagr 8.0, real beats 1.000

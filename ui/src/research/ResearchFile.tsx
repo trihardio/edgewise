@@ -1,5 +1,5 @@
 // A stock's research file: A4 pages in a reader inside the app, like Preview (asked by Rassam 2026-12-22, D-222).
-// The text comes from src/edgewise/research/memo.py, the tables from the stock analysis; no AI, nothing is typed in here.
+// The text comes from src/lemma/research/memo.py, the tables from the stock analysis; no AI, nothing is typed in here.
 import { Minus, Plus, X } from 'lucide-react'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { api, useQuery, type MemoPeriod, type StockAnalysis, type StockTable } from '../api'

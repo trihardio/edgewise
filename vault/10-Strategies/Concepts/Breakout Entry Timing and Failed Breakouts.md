@@ -52,7 +52,7 @@ A breakout is a close above the highest close of the last N sessions (N = 250 gi
   all 27 variants he ran (9 pullback definitions x 3 breakout definitions). When waiting won it won 5.0 points on average; when it lost it
   lost 17.0. His explanation: the 50-day average keeps rising while you wait. He claims a 20-day limit on the wait recovers about 40% of
   the loss. The "episode end" exit is not a trend strategy's trailing exit, so treat the size as indicative only (unverified).
-- This fits the Edgewise measurement: a pullback limit order is filled mostly on the trades that were going to fail, and skips the ones
+- This fits the Lemma measurement: a pullback limit order is filled mostly on the trades that were going to fail, and skips the ones
   that ran.
 
 ### Adverse selection of limit orders
@@ -86,13 +86,13 @@ Signal on bar t (close above the highest close of the prior N sessions, level `L
 - Per-fill statistics make a pullback entry look better, because the unfilled winners drop out of the sample.
 - On gap days the limit fills at the open, not at the limit.
 - IDX: if the breakout day closes at its upper limit (ARA), the next-day buy cannot be assumed filled. See [[IDX]], section 2026-12-05.
-- Pattern statistics (Bulkowski) use chart patterns, not 250-day highs. Do not treat 56% as the pullback rate for Edgewise entries; measure it.
+- Pattern statistics (Bulkowski) use chart patterns, not 250-day highs. Do not treat 56% as the pullback rate for Lemma entries; measure it.
 
-## What this means for Edgewise
+## What this means for Lemma
 The one large test found (a single-author Substack) agrees with the measured IDX result: waiting wins more often but loses more on
 average, because the trades that never pull back are the big winners. Bulkowski's counts add the size of the miss: in his chart-pattern
 data 44% of breakouts did not return to the level within 30 days, so a limit at the level would skip close to half the signals. Neither
-source shows that the trades that do pull back are weaker; the Edgewise measurement does. Published academic work backs buying near
+source shows that the trades that do pull back are weaker; the Lemma measurement does. Published academic work backs buying near
 new highs (George and Hwang) but has no test of entry timing after the break. The test worth running is E4, a wait with a clock,
 compared per signal with E0. A limit order should not be expected to improve win rate and expectancy together, because the fills it
 gets are adversely selected. Related: [[Breakout Retest Discount]], [[Untested Area After Breakout]], [[Liquidity Sweep]].

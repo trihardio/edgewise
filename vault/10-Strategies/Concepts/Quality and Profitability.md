@@ -43,7 +43,7 @@ stocks with no analyst coverage).
 - ROE is inflated by debt and buybacks. Look at ROIC and leverage with it.
 - Cyclicals show peak ROE at the top of a cycle (coal, nickel, CPO). Average over the cycle.
 - A single cash-flow quarter is noise; accruals work on a full year.
-- The tradeable gain in the papers sits in the small, illiquid end of the market, where Edgewise would pay wide spreads.
+- The tradeable gain in the papers sits in the small, illiquid end of the market, where Lemma would pay wide spreads.
   On IDX, lot size and the auto-reject limits add friction (see [[IDX]]).
 ## Evidence
 - Novy-Marx (2013), "The Other Side of Value: The Gross Profitability Premium", Journal of Financial Economics 108(1): 1-28.
@@ -64,7 +64,7 @@ stocks with no analyst coverage).
   over time. Abstract fragments only.
 - Hou, Xue and Zhang (2020), Review of Financial Studies 33(5), see [[Valuation Ratios]]: most anomalies fail when microcaps
   are down-weighted. Treat published sizes as upper bounds.
-## Measured on Edgewise data (2026-11-25)
+## Measured on Lemma data (2026-11-25)
 NOT TESTED, for the reasons in [[Valuation Ratios]]: no free point-in-time fundamentals and no point-in-time universe, a
 30-stock list of survivors is too small and biased, and the free Yahoo statements run only about 4 years. What would be
 needed: point-in-time statements with filing dates for every listed name (EDGAR XBRL for the US; none free for IDX),
@@ -78,11 +78,11 @@ cash-backing items for IDX (`agents/research/subagents/fundamentals.md`).
 Point-in-time statements (revenue, cost of goods, net income, operating cash flow, total assets, debt, shares) with
 filing dates, prices, delistings.
 ## Used by
-- `agents/research/subagents/fundamentals.md`, `src/edgewise/research/idx_company.py` (cash-backing checks). Not a signal.
+- `agents/research/subagents/fundamentals.md`, `src/lemma/research/idx_company.py` (cash-backing checks). Not a signal.
 - Related: [[Earnings Surprise and Drift]], [[Valuation Ratios]].
 
 ## Connections (2026-11-27)
-- **Where it pays:** the published gain sits in small, thin stocks. See [[Amihud Illiquidity]]. On IDX that is the part Edgewise pays wide spreads on.
+- **Where it pays:** the published gain sits in small, thin stocks. See [[Amihud Illiquidity]]. On IDX that is the part Lemma pays wide spreads on.
 - **Trials:** Hou, Xue and Zhang (cited in [[Valuation Ratios]]) show most anomalies fail when microcaps are down-weighted. See [[Deflated Sharpe Ratio and Backtest Overfitting]].
 - **Breadth:** quality, value and momentum are partly separate bets. Counting them is [[Fundamental Law of Active Management]] (hypothesis).
 - **Veto:** falling cash backing, rising share count and heavy debt can veto holding a breakout through earnings. See [[Earnings Quality]]. Status: judgement, not tested (no point-in-time data). IDX (cash-backing checks run in `idx_company.py`) and US.

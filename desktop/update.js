@@ -14,7 +14,7 @@ const sha256 = (buf) => crypto.createHash('sha256').update(buf).digest('hex');
 /** What decides whether the libraries must be installed again. */
 const libsHash = (dir) => sha256(['pyproject.toml', 'constraints.txt'].map((f) => fs.readFileSync(path.join(dir, f), 'utf8').replace(/\r\n/g, '\n')).join('\0'));
 
-/** The repo is private: GitHub answers only for someone with access. The person's own `gh` login is used when there is one. */
+/** The repo is public (since 2026-12-23), so no login is needed. The person's own `gh` login is used when there is one: it raises GitHub's hourly limit. */
 const githubToken = (PATH) => new Promise((resolve) => {
   execFile('gh', ['auth', 'token'], { timeout: 4000, env: { ...process.env, PATH }, windowsHide: true }, (err, out) => resolve(err ? null : out.trim() || null));
 });

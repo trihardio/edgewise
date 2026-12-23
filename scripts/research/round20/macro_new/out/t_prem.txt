@@ -1,0 +1,17 @@
+                              rule    SR  to99  00-09  10-17  18-26  yrs+  yrs
+                        short CORN  0.17  0.10   0.43  -0.12   0.33    31   54
+                     short SOYBEAN  0.09  0.31  -0.06  -0.08   0.08    25   54
+                     short SOYMEAL -0.05  0.02  -0.17  -0.06  -0.09    27   54
+                      short SOYOIL  0.02 -0.07   0.12   0.37  -0.12    31   54
+                       short WHEAT -0.03  0.14  -0.31  -0.15  -0.11    26   54
+                    short REDWHEAT  0.02  1.06  -0.22  -0.25   0.11    18   54
+                      short OATIES -0.05  0.08  -0.06  -0.38  -0.15    29   54
+                     short COTTON2  0.00 -0.01   0.05   0.04  -0.05    26   54
+                      short COFFEE -0.11   NaN   0.25  -0.37  -0.01     9   54
+                      short GAS_US  0.08 -0.01  -0.46   0.47   0.65    23   54
+                     short HEATOIL -0.01  0.40  -0.54  -0.00  -0.22    22   54
+   short all crops in their window  0.02  0.09  -0.04  -0.15   0.01    32   54
+                  short everything  0.01  0.12  -0.24  -0.13   0.08    31   54
+   short crops, drought not rising  0.29   NaN   0.41   0.31   0.13    15   27
+       short crops, drought rising -0.36   NaN  -0.41  -0.56  -0.13     9   27
+short, but long when drought rises  0.39   NaN   0.48   0.57   0.12    19   27

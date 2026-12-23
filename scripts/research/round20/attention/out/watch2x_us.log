@@ -1,0 +1,8 @@
+./scripts/research/round20/attention/us_book.py:9: RuntimeWarning: divide by zero encountered in divide
+  M = {"m126": rk(r126), "m252_21": rk(r252 - r21), "smooth": rk(r126 / vol), "hi52": rk(hi)}; a = days.searchsorted(pd.Timestamp("2016-07-01")); COST = 5e-4
+./scripts/research/round20/attention/us_book.py:9: RuntimeWarning: invalid value encountered in divide
+  M = {"m126": rk(r126), "m252_21": rk(r252 - r21), "smooth": rk(r126 / vol), "hi52": rk(hi)}; a = days.searchsorted(pd.Timestamp("2016-07-01")); COST = 5e-4
+m126 90
+m252_21 180
+smooth 270
+hi52 360

@@ -229,6 +229,6 @@ Measured in [[2026-12-10 IDX strategies round 12]] (tables: [[2026-12-10 IDX rou
 - **Entries in 2026** (closed by 2026-11-27): 77 trades, 13.0% wins, -0.094R a trade.
 
 ## Concepts used (linked 2026-12-05)
-From the rules' DSL calls, joined to the concept library (`config/concepts.yaml`, `python -m edgewise concepts`).
+From the rules' DSL calls, joined to the concept library (`config/concepts.yaml`, `python -m lemma concepts`).
 - `strategies/idx-elliott-wave3-swing-v10.yaml`: [[Time-Series Momentum]] · [[High-Volume Return Premium]] · [[Market Breadth]]
 - `strategies/idx-elliott-wave3-swing-v11.yaml`: [[Time-Series Momentum]] · [[High-Volume Return Premium]] · [[Volatility Estimators]]

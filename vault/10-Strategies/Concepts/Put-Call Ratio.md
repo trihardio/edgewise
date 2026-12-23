@@ -3,7 +3,7 @@ type: concept
 status: draft
 family: Quant
 aliases: ['Put/call ratio', 'PCR', 'P/C ratio', 'Equity put/call', 'Total put/call', 'Options sentiment']
-detector: edgewise.quant.optionsflow:trailing_rank, edgewise.quant.optionsflow:extremes (data: put_call_history)
+detector: lemma.quant.optionsflow:trailing_rank, lemma.quant.optionsflow:extremes (data: put_call_history)
 tags: [concept, quant, options, sentiment, us]
 source: claude
 updated: 2026-11-25
@@ -69,7 +69,7 @@ Cboe's paid open-close files and is **not free**.
 | Simon and Wiggins, *J. Futures Markets* 21(5), 2001, 447-462 | VIX, put/call ratio and the TRIN act as contrarian signals for S&P futures at 10, 20, 30 days, 1989-1999; buying when "fear" is high beat in a second-half out-of-sample test | Peer-reviewed; abstract only; catalogue author lists differ `(unverified)` |
 Sources checked 2026-11-25 on EconPapers and the publishers' abstract pages.
 
-## Measured on Edgewise data (2026-11-25)
+## Measured on Lemma data (2026-11-25)
 Script: `scripts/learn_optionsflow.py`; numbers: `vault/10-Strategies/assets/concepts/learn-optionsflow.json`.
 Cboe volume 2006-11 to 2026-11 (5,048 days, no missing trading day), first usable rank 2007-11. SPY and QQQ daily,
 signal at close, entry next open, adjusted prices, IS = first 70% (to about 2021), OOS = last 30%.

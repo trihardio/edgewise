@@ -1,0 +1,8 @@
+scripts/research/round20/review_alpha_miner/returns_miner_all_corrected.csv: different (compared with 69 of 69 files)
+                                   book  daily  weekly  days
+ml_crypto/returns_ml_average_gross1.csv   0.54    0.59  1795
+ ml_crypto/returns_ml_average_vol15.csv   0.50    0.56  1795
+      flowbook/returns_flow_machine.csv   0.50    0.50  1795
+       flowbook/returns_flow_grid10.csv   0.46    0.44  1795
+           flowbook/returns_flow_v2.csv   0.45    0.45  1795
+ml_crypto/returns_ml_chooser_gross1.csv   0.38    0.33  1795

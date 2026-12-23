@@ -1,0 +1,20 @@
+== cap on one stock (gap and suspension risk)
+stock at most 8%                              40.4% Sh 2.44 DD 16.7 MAR 2.43 ulc  6.0
+    Rp 1 bn                                   40.3% Sh 2.44 DD 16.6 MAR 2.43 ulc  6.1
+stock at most 10%                             42.9% Sh 2.40 DD 17.6 MAR 2.44 ulc  6.8
+    Rp 1 bn                                   43.0% Sh 2.40 DD 17.6 MAR 2.44 ulc  6.8
+stock at most 12%                             44.5% Sh 2.37 DD 18.0 MAR 2.47 ulc  7.2
+    Rp 1 bn                                   44.4% Sh 2.37 DD 18.0 MAR 2.46 ulc  7.2
+stock at most 15%                             46.0% Sh 2.36 DD 18.5 MAR 2.49 ulc  7.5
+    Rp 1 bn                                   46.0% Sh 2.36 DD 18.5 MAR 2.49 ulc  7.5
+stock at most 20%                             47.2% Sh 2.36 DD 18.8 MAR 2.50 ulc  7.6
+    Rp 1 bn                                   47.0% Sh 2.36 DD 18.8 MAR 2.50 ulc  7.6
+stock at most 100%                            47.2% Sh 2.35 DD 19.0 MAR 2.48 ulc  7.6
+    Rp 1 bn                                   47.0% Sh 2.34 DD 19.0 MAR 2.47 ulc  7.6
+== all 864 + 60 versions vote, no yearly choice
+everybody votes, stock at most 10%            42.8% Sh 2.45 DD 20.3 MAR 2.11 ulc  6.3
+           over bills: Sharpe 2.16, return per fall 1.90; without 2025: 32.5%, without 2021 and 2025: 25.8%; 2011-18 MAR 1.95, 2019-26 2.78; 2020-26 62.1% fall 20.3; December 2026 -3.9%
+everybody votes, stock at most 15%            46.8% Sh 2.42 DD 21.1 MAR 2.22 ulc  7.1 | +38 +113 +21 +14 -8 +77 +24 +21 +29 +13 +216 +41 +8 +39 +355 +1
+           over bills: Sharpe 2.16, return per fall 2.01; without 2025: 36.0%, without 2021 and 2025: 28.1%; 2011-18 MAR 1.85, 2019-26 2.92; 2020-26 67.0% fall 21.1; December 2026 -3.5%
+everybody votes, stock at most 100%           48.7% Sh 2.40 DD 21.2 MAR 2.29 ulc  7.6
+           over bills: Sharpe 2.15, return per fall 2.09; without 2025: 37.8%, without 2021 and 2025: 29.3%; 2011-18 MAR 1.83, 2019-26 3.05; 2020-26 69.6% fall 21.2; December 2026 -3.5%

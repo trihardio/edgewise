@@ -1,5 +1,5 @@
 // Brief: the daily end-of-day report for the Indonesian market (GET /api/brief). Built by code from free data with no
-// AI at runtime (src/edgewise/brief). Everything in it was known at 16:30 Jakarta on the session date. Picks are a
+// AI at runtime (src/lemma/brief). Everything in it was known at 16:30 Jakarta on the session date. Picks are a
 // ranked watchlist with measured odds: paper only, and nothing on this screen places or simulates an order.
 import { useRef, useState } from 'react'
 import { api, invalidate, useQuery, type Brief, type BriefCall, type Meta } from '../api'

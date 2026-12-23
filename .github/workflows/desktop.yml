@@ -40,7 +40,9 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: lemma-${{ matrix.os }}-${{ matrix.arch }}
-          path: desktop/out/*.zip
+          path: |
+            desktop/out/*.dmg
+            desktop/out/*.zip
           if-no-files-found: error
 
   release:
@@ -56,5 +58,5 @@ jobs:
         run: |
           gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
             gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Lemma $TAG" \
-              --notes "Download the zip for your computer, unzip it and open Lemma. Setup steps: README.md, section Download the app."
-          gh release upload "$TAG" zips/*.zip --repo "$GITHUB_REPOSITORY" --clobber
+              --notes "**New here? Follow the steps at https://github.com/$GITHUB_REPOSITORY#readme** Newer Mac (M1 or later): Lemma-mac-arm64.dmg. Older Intel Mac: Lemma-mac-x64.dmg. Windows 10 or 11: Lemma-windows-x64.zip. The two 'Source code' files are for programmers."
+          gh release upload "$TAG" zips/*.dmg zips/*.zip --repo "$GITHUB_REPOSITORY" --clobber

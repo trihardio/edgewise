@@ -1,0 +1,8 @@
+2020-12-30 same list
+2022-03-31 same list
+2023-06-27 same list
+2024-09-30 same list
+2025-12-30 same list
+         gap  first_day  rest
+mean    0.42       0.84  6.16
+median  0.52       0.48  4.64 | t {'gap': 1.100000023841858, 'first_day': 2.299999952316284, 'rest': 3.700000047683716} | could not be bought 0

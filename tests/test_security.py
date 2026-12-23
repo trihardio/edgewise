@@ -2,8 +2,8 @@
 bot runs can't start another paid run, install software or build the shared ui/dist."""
 from fastapi.testclient import TestClient
 
-import edgewise.api.app as api
-from edgewise.core import claude_cli
+import lemma.api.app as api
+from lemma.core import claude_cli
 
 PLAN = {"symbol": "IDX:BBRI", "side": "long", "entry": 4000, "stop": 3900, "targets": [4300], "equity": 100_000_000}
 
@@ -24,7 +24,7 @@ def test_foreign_origin_write_is_refused():
 
 def test_bot_runs_deny_nested_paid_runs_and_installs():
     cmd = " ".join(claude_cli.DENIED)
-    for needle in ("edgewise agent", "make agent", "make setup", "make ui-build", "make run-all"):
+    for needle in ("lemma agent", "make agent", "make setup", "make ui-build", "make run-all"):
         assert needle in cmd
     i = next(i for i, x in enumerate(_cmd()) if x == "--disallowedTools")
     assert _cmd()[i + 1] == ",".join(claude_cli.DENIED)
@@ -32,7 +32,7 @@ def test_bot_runs_deny_nested_paid_runs_and_installs():
 
 
 def _cmd():
-    from edgewise.core.registry import Registry
+    from lemma.core.registry import Registry
     reg = Registry.load()
     return claude_cli._command(reg, reg.bots["screener"], "x", None, False)[0]
 

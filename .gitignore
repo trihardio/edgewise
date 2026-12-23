@@ -74,3 +74,9 @@ crypto_gappers_*.json
 # research: pickles (up to 180 MB; GitHub refuses files over 100 MB) and raw metric zips stay local (round 15)
 scripts/research/**/*.pkl
 scripts/research/round15/w1_majors_micro/data/raw_metrics/
+# research rounds from 20 on: downloads and big arrays stay local (10 GB in round 20); code, notes, reports, trials and returns are kept
+scripts/research/round[2-9][0-9]/**/data/
+scripts/research/round[2-9][0-9]/**/*.npy
+scripts/research/round[2-9][0-9]/**/*.npz
+scripts/research/round[2-9][0-9]/**/*.part
+scripts/research/round[2-9][0-9]/**/*.so

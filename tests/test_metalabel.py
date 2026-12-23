@@ -1,10 +1,10 @@
-"""edgewise.quant.metalabel: labels, leakage-free splits, the L2 logistic fit, features without lookahead, the file."""
+"""lemma.quant.metalabel: labels, leakage-free splits, the L2 logistic fit, features without lookahead, the file."""
 from __future__ import annotations
 
 import numpy as np
 import pandas as pd
 
-from edgewise.quant import metalabel as ml
+from lemma.quant import metalabel as ml
 
 
 def _bars(n: int = 400, seed: int = 1) -> pd.DataFrame:

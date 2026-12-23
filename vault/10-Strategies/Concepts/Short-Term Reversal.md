@@ -48,14 +48,14 @@ Mixed, and all small-sample or regional-journal work. I did not open the full pa
   strategy did not give significant returns.
 - A 2011 study of 23 property stocks (2004-2008) found no clear profit after size and risk adjustment.
 
-## How it backs a confluence in Edgewise
+## How it backs a confluence in Lemma
 Hypothesis, untested here. A long entry needs a recent drop plus a reason to think the sellers are done:
 - `roc(close,5) < -5` (down more than 5% in 5 bars) together with a regime filter such as `breadth(50) > 0.4`.
 - Or `zscore(close,20) < -2`. Both are close to [[Mean Reversion Extremes]] and [[RSI]] dips.
 Known risk on IDX: a drop in a falling market is often the start of a larger drop. The vault measured RSI(2) dips
 turning negative when breadth was low ([[Market Breadth]]). So reversal needs the breadth gate or it loses.
 
-## In Edgewise
+## In Lemma
 - Function: not built. Expressible with `roc`, `zscore`, `rsi`. The screener's `relative_strength` is a 20-bar return, in
   reversal territory, not momentum ([[Cross-Sectional Momentum]]).
 - Who reads it: research technicals (context for a bounce vs a trend), strategy-lab designer and edge-critic (a one-month

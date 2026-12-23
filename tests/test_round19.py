@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from edgewise.forwardtest import bot, flow_v2, round19
+from lemma.forwardtest import bot, flow_v2, round19
 
 
 @pytest.fixture(autouse=True)

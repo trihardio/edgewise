@@ -19,7 +19,7 @@ The WIFI report read on 2026-11-26 ([[Analyst Report Playbook]]) used it as the 
 "HIEV": 2026 forecast net profit Rp1.234T / (12% - 5%) = Rp17.63T.
 
 ## Objective detection rule
-None. Edgewise does not compute a perpetuity value: the inputs are forecasts and judgement. When a report shows one,
+None. Lemma does not compute a perpetuity value: the inputs are forecasts and judgement. When a report shows one,
 check it with the list under Pitfalls.
 
 ## Parameters

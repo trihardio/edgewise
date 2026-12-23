@@ -57,5 +57,5 @@ replaces v2 (higher holdout demo, grade not lower). Trades netting +10% or more:
 - 2026-11-28: created (crypto round 2, D-094 follow-up).
 
 ## Concepts used (linked 2026-12-05)
-From the rules' DSL calls, joined to the concept library (`config/concepts.yaml`, `python -m edgewise concepts`).
+From the rules' DSL calls, joined to the concept library (`config/concepts.yaml`, `python -m lemma concepts`).
 - `strategies/crypto-trend-donchian-v3.yaml`: [[Time-Series Momentum]] · [[High-Volume Return Premium]] · [[Breakout Entry Timing and Failed Breakouts]]

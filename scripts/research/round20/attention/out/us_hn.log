@@ -1,0 +1,9 @@
+./scripts/research/round20/attention/us_book.py:9: RuntimeWarning: divide by zero encountered in divide
+  M = {"m126": rk(r126), "m252_21": rk(r252 - r21), "smooth": rk(r126 / vol), "hi52": rk(hi)}; a = days.searchsorted(pd.Timestamp("2016-07-01")); COST = 5e-4
+./scripts/research/round20/attention/us_book.py:9: RuntimeWarning: invalid value encountered in divide
+  M = {"m126": rk(r126), "m252_21": rk(r252 - r21), "smooth": rk(r126 / vol), "hi52": rk(hi)}; a = days.searchsorted(pd.Timestamp("2016-07-01")); COST = 5e-4
+names a day {2016: 136, 2017: 144, 2018: 140, 2019: 146, 2020: 153, 2021: 162, 2022: 163, 2023: 162, 2024: 157, 2025: 145, 2026: 142}
+HN names, top fifth momentum       sr 1.02 cagr  22.1 dd 32.1 vol 21.9 | 19:+23 20:+49 21:+56 22:-19 23:+21 24:+22 25:+8 26:+31
+  of these, mentions rising        sr 1.01 cagr  22.7 dd 32.6 vol 22.9 | 19:+23 20:+50 21:+51 22:-18 23:+25 24:+24 25:+16 26:+24
+  difference                       sr 0.11 cagr   0.4 dd  9.1 vol  4.3 | 16:+3 17:-1 18:-2 19:-0 20:+0 21:-3 22:+1 23:+3 24:+2 25:+7 26:-5
+  rolling 5                        sr 0.92 cagr  17.7 dd 32.7 vol 19.8 | 19:+26 20:+48 21:+29 22:-13 23:+18 24:+20 25:+17 26:+5

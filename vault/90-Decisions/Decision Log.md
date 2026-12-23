@@ -6010,6 +6010,11 @@ performance and output from my Mac".
 - **Inline Python** (`python - <<EOF`, `context-mode`): of 4,349 past runs 73% took under 5 s, and the text does not show which are large. So a run that touches
   research data passes, except while two of the project's Python jobs hold over 400 MB each; then it is sent to the queue. Memory is the Mac's own footprint
   figure: `ps` showed 37 MB for a 450 MB job. Two large inline runs that start in the same moment still both pass.
+- **Changed the same day after a replay of round 19** (48 agents, 7.2 hours of scripts): two places for every run over 20 s would have made it up to 10.5 hours.
+  So a job under 400 MB after 20 s gives its place back, and only big ones keep it. Each queued job also gets two threads.
+- **Round 19 had its own queue** (`scripts/research/round19/heavy.py`), and agents went around it: 1,387 Python runs did not use it, 182 of them over a minute,
+  and up to 8 ran at once. The hook now also knows scripts started from inside a research folder and through `$P` or `py`. Of the 281 research runs over
+  60 s it would have queued 255 and held 15 while the Mac was full; 8 of the other 11 were waiting loops. It works inside subagents. Not yet tried in a real round.
 - **Cloud:** 4 processors, 15 GB of memory, no swap in use. Binance and Yahoo are blocked there and `data/` is not in the repo, so backtests stay on the Mac.
   Setup and the UI build took 42 s in total, the full suite 403 s: 2,294 passed, 3 failed. Fixed the same day, all in the tests: the parquet fixture
   of `test_unlock_short.py` was ignored by git, `test_stoch_rsi.py` allowed no rounding, and `test_coin_rotation.py` was stricter than its 32-bit prices. The suite also
@@ -6017,3 +6022,104 @@ performance and output from my Mac".
 - **What fills the memory:** Voicebox holds 5.4 GB while its voice model is loaded and 0.6 GB idle. A Claude tab with its MCP servers is about 0.42 GB. The
   Lemma API reaches about 1.3 GB once the Stocks screen has been opened.
 - **Tried and dropped:** handing pyarrow's spare memory back after loading the Stocks data (671-933 MB without, 697-860 MB with), and another pyarrow allocator.
+
+## D-225 · Dictated prompts get a short read-back, and repeated asks become skills (2026-12-23)
+**accepted** · Rassam: "a lot of my prompts are going to be just me talking", "use caveman to concise, but not miss out important points",
+"if I do that shit often, like create a skill for that". The rule is in the global `CLAUDE.md`, so it holds in every project.
+- **Made from his past prompts** (14 November to 22 December): `/round` for the next strategy round (about 14 prompts on 8 days) and `/progress`, at user scope,
+  for "are you done", time left, results so far and cost (about 14 prompts on 5 days).
+- **Not made:** obvault, saveall and release are already trigger words, and installs already have the scan rule.
+- **Same day, second ask:** Claude picks skills, plugins and subagents from what he says, because he does not remember their names. The cue table is in the
+  global `CLAUDE.md`. Money, real orders, posting outside, installs and commits stay his call.
+
+## D-226 · A round ends in the app: the round 19 strategies are in the Strategy Tester with a grade (2026-12-23)
+**accepted** · 2026-12-23 · Rassam: "Why ... would you not update the app and put in everything that is new", and for later rounds: "When that's done, I want
+you to update the app and put everything new"
+- **What:** the Strategy Tester lists the 25 coded paper strategies first in their market. Each opens to what it does, its main warning, the reviewer's
+  figures year by year, its paper account and why it has its grade. `GET /api/paper-books`, `forwardtest/books.py`, `config/paper_books.yaml`.
+- **Grade of a coded strategy:** five checks. The reviewer agreed; worst fall within 25%; Sharpe 1 or better; earns without its best year; over 5% a year
+  over the last three calendar years. All pass: A from Sharpe 1.5, else B. One miss is C, two are D, and one of the last two is D by itself.
+  Claude wrote the rule after the results were known, so a letter only sorts the list. The Screener and the Brief do not read it.
+- **Result:** 4 A (Flow Book v2, Flow Machine, Winner Picker, Neural Rank Book), 2 B, 7 C, 12 D.
+- **The two rule files without a grade:** IDX Recovery Leaders C (323 trades, +1.68R, worst fall 51.6%, all from two market recoveries). Crypto Delisting
+  Notice Short A by the rule (112 trades, +1.27R), but fragile: 43 days, +0.29R without the best five days, a third of trades win, and the test charges
+  10 bps slippage where the research charged 30. Its size stays 0.25%.
+- **Delisting universe:** every coin in Binance's delisting notices with bars (131), because today's list holds almost none of them. 10 of the research's 38
+  coins from before 2025 have no bars.
+- **From now on** a round is finished when its strategies are on screen; `tests/test_books.py` fails when one is missing.
+
+## D-227 · Talk to the Desk's bots, answers kept on disk, and a picture to watch while a stock loads (2026-12-23)
+**accepted** · Rassam: "speech to text, where the user can just talk and then the AI grabs it" (for the Desk's bots), "I want everything to be instant",
+"I don't want it to take a lot of RAM", and for the wait "a distraction ... aesthetically super good".
+- **Voice:** a mic in the Desk's box. Mic again puts the words in the box; the send arrow while talking asks at once; Esc throws it away. whisper.cpp
+  (`pywhispercpp`, model small-q5_1, 190 MB, one download) in a process that ends after each recording (`core/voice.py`, `desk/useVoice.ts`). English and
+  Indonesian came out right in a test; about 2 s for a short question on a free Mac. Audio is not stored and does not leave the computer. No build for Intel Macs:
+  the mic is hidden there. This replaces the note in D-074 that no local engine exists. Not tried with a real microphone in the desktop app, nor on Windows.
+- **Why screens were slow:** the API held 1,478 MB with 25 MB of it in real memory, so a first call waited for swap (30 s for a page of constants).
+- **Market tables:** built in a process that ends and mapped from a file (`core/mapped.py`, `research/stock.py` context): 924 MB became 65 MB, 5.3 s became 0.02 s,
+  every table equal to a direct load. Dropping tables inside the API never gave the memory back: 585 MB of it was scrap from building them. The file is
+  about 420 MB in `data/cache/brief/` and is rebuilt when the exchange's files, the settings or the code change.
+- **Grades** are kept until a result, strategy or setting changes (4 s saved on every analysis).
+- **First look at a stock:** 25.9 s became 4.2 to 5.2 s (ADRO, nothing saved, code warm), the same output apart from the build time. The research pack and the company
+  data load at the same time as the local maths, and Yahoo's six statement tables four at a time; idx.id keeps its 1 s spacing. The first one after a restart is slower
+  (libraries and grades: about 20 s on a loaded Mac). Builds still run one at a time, because three at once froze the app on 2026-12-05.
+- **Answers on disk:** `ui/src/lib/keep.ts` keeps the last answer of Quant, Brief, World, heatmap, stock and coin screens for 3 days in the browser's own
+  database. A refresh shows it at once and the top bar says "Saved 06:49 · updating". Live prices, orders, paper accounts and the live call are never kept.
+- **Waiting picture:** `brief/Swarm.tsx`, sparks that form the ticker, a globe, a sea, candles, a spiral and the real price line. Decoration, except the last.
+
+## D-228 · The code is called Lemma too: `src/edgewise` became `src/lemma` (2026-12-23)
+**accepted** · Rassam asked to rename everything from Edgewise to Lemma. Steps and checks: [[Rename to Lemma]].
+- **Changed:** the package, every import, `python -m lemma`, `LEMMA_API`, `LEMMA_NO_SCHEDULER`, the subagents' folder `.claude/agents/lemma/`, and the
+  product name in sentences.
+- **Stays Edgewise:** the project folder, the GitHub repo, the storage folder `Application Support/Edgewise`, the browser keys `edgewise.*`, the launchd
+  label, the `edgewise` answer block (saved answers contain it) and old records. Renaming those loses data or breaks updates.
+- **`src/edgewise/__init__.py` stays as a stand-in** that gives old imports the same module from `lemma`. A desktop app installed before this starts
+  `edgewise.api.app` and copies updates over its old files: without the stand-in it would keep running the old code without a word. Past research
+  rounds import the old name too, and some pin each other's checksum, so they are not rewritten. The old name runs no commands
+  (`tests/test_old_name.py`).
+- **Not checked:** a real update of an installed desktop app.
+
+## D-229 · A pop-up with a ding for the few big moments (2026-12-23)
+**accepted** · Rassam asked for it on 23 December: "PPI in 10 minutes", "CPI in 10 minutes" and something big in the insider data, on any screen, 10 to 15 seconds,
+only for the really important things. The choices below were Claude's, made while he slept.
+- **What rings:** ten minutes before US CPI, PPI, PCE inflation, the jobs report, Fed rate decisions, press conferences and Fed chair speeches, Bank of Japan rate
+  decisions, and anything typed under `manual:` in `config/events.yaml`. Releases of the same minute are one pop-up.
+- **Insider data:** $50M or more to or from a known exchange or moved by a flagged wallet, or a top trader's change of $20M or more, at most once an hour.
+  Over the 17 hours of moves stored so far these limits rang twice. Limits: `pop_up:` in `config/onchain.yaml`. A hint, never a signal (D-167).
+- **How:** `src/lemma/top_alerts.py`, `GET /api/top-alerts`, `ui/src/components/BigMoment.tsx`. It stays 14 seconds, holds while the pointer is on it, and shows each
+  moment once. When the app is not in front it is a desktop notification too, if those are allowed. The bell's gear has "Pop-up and ding", "Pop-up only", "Off" and "Try it".
+- **Changes D-167:** the on-chain feeds now run while the app is in view, not only on the Insider screen, because otherwise nothing could ring on other screens. The
+  Bitcoin stream alone is about 1 GB for a full day in view. Undo: `watch` in `BigMoment.tsx`.
+
+## D-230 · The README is written for strangers, and a release checks it (2026-12-23)
+**accepted** · Rassam made the repo public and asked for a README that people with no computer knowledge can follow, an easier download, and a "release" that
+keeps both right.
+- **README:** download links that start at once without a GitHub account, one numbered list for a Mac and one for Windows, what each screen is for, what costs money,
+  what to do when it goes wrong. Pictures in `docs/images/` come from an empty copy of the app. The programmer's part moved to `docs/developing.md`.
+- **Corrected:** right-click → Open is no longer in Apple's instructions. The way in is System Settings → Privacy & Security → Open Anyway, there for about an hour.
+- **Install window** (Rassam: "some sort of visual ... like dragging Lemma into applications ... that matches with the whole app"): the Mac download is a `.dmg` that opens on
+  a window in the app's look, with an arrow from Lemma to Applications and the three first steps under it (`desktop/install/`). The README shows the same window, moving.
+- **Guard:** `scripts/release_check.py` (before and after the push) and `tests/test_release_check.py`: dead links, "private repo", missing download files, a screen
+  without a row in the README, zips older than the app's own window code, a commit over 100 MB (round 20 had 10 GB of new files waiting). The steps are under "release" in [[Trigger Words]].
+- **Every copy carries Rassam's TradingView look:** colours, tool templates, watchlists and the drawings of 27 November 2026 on 916 symbols. It is a copy, not a link.
+  Drawings made in Lemma stay on the computer they were made on. Rassam: "if yes, then that's great".
+- **Fault found and fixed:** in the public Mac zip the app closed itself 2 to 4 seconds after "Setting up" (3 of 3 first launches). macOS ends an app soon after its
+  last window closes, and the server was still starting. The set-up window now stays until the main one shows (`desktop/main.js`). It reaches people through a new zip only.
+- **Checked:** the public Mac zip (v2026.12.23) from an empty folder with nothing cached: set up in 88 seconds. "Update now" installs and opens the app again. Download links and the update check work without a login.
+- **Not checked:** Windows and Intel Macs, still never run on a real one.
+
+## D-231 · A picture to watch while a Desk bot works, made from what it is really doing (2026-12-23)
+**accepted** · Rassam: "I want the user to have kind of like a visualization ... remember the spider web and all of that ... reading this or reading that ...
+improve on those visualizations because right now they look like terrible".
+- **Before:** ten small looping drawings that rarely showed, and a grey 380 x 180 box with the step's text.
+- **Now:** a stage as wide as the panel (`desk/Theatre.tsx`, `desk/scenes.ts`). About 4,200 sparks fly from one picture to the next as the work changes: an orb web
+  with a walking spider (searching, opening pages), a book whose page turns (reading), a brain (thinking, searching the notes), a field of columns (commands), a quill
+  (writing), the helpers in orbit (asking a teammate). The step's own text is beside it, larger and wrapped instead of cut off.
+- **Real:** the sites caught in the web, the notes pinned on the brain, the helpers' names and the words the quill writes come from the run. The shapes are decoration.
+- **Rules:** a picture stays at least 3 seconds, because helpers working side by side change step several times a second. With reduced motion it is one still frame per change.
+- **Same stage** in the Brief's analyst card and the Strategy Tester, where the text goes under the picture.
+- **Checked** with made-up runs in a browser at 1600x950, 1200x800 and a 560 px panel: no page errors, about 20% of one core. Then one real News Desk
+  question in the built app: 44 s, no errors. That run used no web search and no helper, so those pictures have only been seen with made-up runs. Not checked on Windows
+  (the quill uses Segoe Script there).
+- **Open:** when a bot searches a data file, the text beside the picture is raw JSON and the search pattern, which means little to a reader. Commands show as typed too. Rassam wants all of it in plain words; the details are in [[Handoff]].
+- Also: the coin search list no longer prints long symbols over the names, and a call to `lemma app` is again described as "Reading the app's own numbers".

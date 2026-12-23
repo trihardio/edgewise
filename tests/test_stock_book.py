@@ -9,7 +9,7 @@ from datetime import datetime
 import pandas as pd
 import pytest
 
-from edgewise.forwardtest import stock_book as sb
+from lemma.forwardtest import stock_book as sb
 
 DAYS = pd.DatetimeIndex(["2026-12-14", "2026-12-15", "2026-12-16", "2026-12-17"])  # Monday to Thursday
 
@@ -130,3 +130,13 @@ def test_a_target_is_a_share_of_the_account_at_the_opening_prices():
 def test_a_closing_book_may_decide_until_just_before_the_close():
     b = book({"A": FLAT}, {"2026-12-14": [{"sym": "A", "at": "close", "to": 0.5}]}, venue="us", until="close")
     assert run(b, at("2026-12-15", 15, "us"))["orders"] and run(b, at("2026-12-15", 16, "us"))["late"] == 1
+
+
+@pytest.mark.parametrize("traded", [True, False])
+def test_a_day_yahoo_lost_from_the_jakarta_index_is_still_played(monkeypatch, traded):
+    """22 December 2026: ^JKSE had no bar, the stocks did. The exchange's own summary says whether it was a session."""
+    monkeypatch.setattr(sb, "was_session", lambda day: traded and day == DAYS[1])
+    f = {"^JKSE": FLAT.drop(DAYS[1]), "A.JK": bars([[1000] * 4, [1010, 1050, 1000, 1040], [1040] * 4, [1040] * 4])}
+    b = book(f, {"2026-12-14": [{"sym": "A.JK", "at": "open", "buy": 0.1}]})
+    L = run(b, at("2026-12-14", 19), at("2026-12-16", 9))  # the next session has opened
+    assert ("A.JK" in L["positions"]) is traded and len(L["orders"]) == (not traded)

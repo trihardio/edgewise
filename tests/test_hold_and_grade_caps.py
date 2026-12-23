@@ -2,9 +2,9 @@
 import pandas as pd
 import pytest
 
-from edgewise.backtest import engine
-from edgewise.backtest.grade import grade_result
-from edgewise.strategies.spec import load_spec, trade_kind
+from lemma.backtest import engine
+from lemma.backtest.grade import grade_result
+from lemma.strategies.spec import load_spec, trade_kind
 
 SPEC = """name: Soft Stop Test
 market: crypto
@@ -90,7 +90,7 @@ def test_batch_carried_by_a_few_stocks_is_capped_at_c():
 
 
 def test_clustered_rule_ignores_win_rate_but_catches_one_stock_carrying_all():
-    from edgewise.backtest.grade import clustered
+    from lemma.backtest.grade import clustered
     # 200 stocks, one trade each, 30% win at +4R: a trend profile the old "half the stocks positive" rule capped
     trend = {f"S{i}": [4.0 if i % 10 < 3 else -1.0] for i in range(200)}
     c = clustered(trend)

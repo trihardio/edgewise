@@ -1,11 +1,11 @@
-"""Range forecast (src/edgewise/quant/range.py): HAR beats the naive range out of sample, with no lookahead."""
+"""Range forecast (src/lemma/quant/range.py): HAR beats the naive range out of sample, with no lookahead."""
 
 import numpy as np
 import pandas as pd
 import pytest
 
-from edgewise.data.market import DataError
-from edgewise.quant import range as rg
+from lemma.data.market import DataError
+from lemma.quant import range as rg
 
 
 def _bars(n: int = 3500, seed: int = 4) -> pd.DataFrame:
@@ -89,7 +89,7 @@ def test_models_without_a_vol_index_keep_the_naive_benchmark():
 
 
 def test_range_size_follows_risk_yaml(monkeypatch):
-    from edgewise.portfolio import risk
+    from lemma.portfolio import risk
 
     limits = {"account": {"risk_per_trade_pct": 1.0}, "position": {"max_position_pct": 20.0}}
     monkeypatch.setattr(risk, "_config", lambda: ({}, limits))
@@ -120,7 +120,7 @@ def test_range_size_follows_risk_yaml(monkeypatch):
 def test_size_route_sizes_from_the_forecast_and_rejects_bad_input(monkeypatch):
     from fastapi.testclient import TestClient
 
-    from edgewise.api import app as api
+    from lemma.api import app as api
 
     monkeypatch.setattr(api.q_range, "forecast", lambda key="NQ": {**_fc(), "key": str(key).upper()})
     api._cache.pop(("quant", "range", "RTY"), None)

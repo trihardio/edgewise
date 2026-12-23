@@ -1,6 +1,6 @@
 import json
 
-from edgewise.core import claude_cli as cli
+from lemma.core import claude_cli as cli
 
 
 def ev(**fields):
@@ -15,7 +15,7 @@ def test_describe_tool_picks_an_activity_for_each_tool():
     assert read["kind"] == "read" and read["detail"] == "vault/20-Markets/IDX.md"
     assert cli.describe_tool("Grep", {"pattern": "ARA"})["kind"] == "scan"
     assert cli.describe_tool("Edit", {"file_path": "x"})["kind"] == "write"
-    assert cli.describe_tool("Bash", {"command": ".venv/bin/python -m edgewise news idx"})["label"] == "Collecting headlines"
+    assert cli.describe_tool("Bash", {"command": ".venv/bin/python -m lemma news idx"})["label"] == "Collecting headlines"
     assert cli.describe_tool("Bash", {"command": "make test"})["kind"] == "compute"
     assert cli.describe_tool("Agent", {"subagent_type": "research-technicals"})["child"] == "research-technicals"
     assert cli.describe_tool("mcp__x__y", {})["kind"] == "tool"
@@ -112,7 +112,7 @@ def test_command_is_isolated_and_never_waits_for_approval():
 
 
 def test_find_symbol(monkeypatch):
-    from edgewise.data import symbols
+    from lemma.data import symbols
     monkeypatch.setattr(symbols, "search", lambda q, watch, limit=12: (
         [{"symbol": "BINANCE:SOLUSDT", "ticker": "SOLUSDT", "name": "Solana", "market": "crypto"}] if q == "SOL" else []))
     assert cli.find_symbol("research IDX:BBRI") == "IDX:BBRI"
@@ -149,7 +149,7 @@ def test_stop_ends_a_live_run(monkeypatch):
 def test_stop_route_404s_for_an_unknown_run():
     from fastapi.testclient import TestClient
 
-    import edgewise.api.app as api
+    import lemma.api.app as api
     assert TestClient(api.app).post("/api/bots/runs/nope/stop").status_code == 404
 
 
@@ -168,7 +168,7 @@ def test_stop_works_while_the_pack_is_fetched(monkeypatch):
 
 
 def test_a_broken_symbol_lookup_never_fails_the_run(monkeypatch):
-    from edgewise.data import symbols
+    from lemma.data import symbols
     monkeypatch.setattr(symbols, "search", lambda *a, **k: [{"oops": 1}])
     assert cli.find_symbol("look at $ABCD please") is None
 
@@ -189,7 +189,7 @@ def test_find_symbol_for_forex_and_commodities():
 def test_a_research_run_reads_the_company_documents_before_the_bot_starts(monkeypatch):
     """2026-12-04: the Brief's Stock analysis run shows each company page it read (the Desk draws the marked text) and
     the bot's brief names the file."""
-    from edgewise.research import company_docs
+    from lemma.research import company_docs
 
     _fake_run(monkeypatch, "print('{}')")
     monkeypatch.setattr(cli, "find_symbol", lambda task: "IDX:ACME")
@@ -210,7 +210,7 @@ def test_a_research_run_reads_the_company_documents_before_the_bot_starts(monkey
 
 def test_strategy_lab_runs_skip_the_research_pack(monkeypatch):
     """A Strategy Lab task naming strategies/ict-silver-bullet.yaml must not fetch a silver research pack."""
-    from edgewise.core import claude_cli as cc
+    from lemma.core import claude_cli as cc
 
     called = []
     monkeypatch.setattr(cc, "prefetch", lambda *a, **k: called.append(a) or (None, None, ""))
@@ -241,7 +241,7 @@ def test_an_event_with_a_text_message_does_not_end_the_run(monkeypatch):
 def test_a_server_error_mid_stream_reaches_the_ui_as_an_error_event(monkeypatch):
     from fastapi.testclient import TestClient
 
-    from edgewise.api.app import app
+    from lemma.api.app import app
 
     def broken(*a, **k):
         yield {"type": "start", "bot": "strategy-lab", "run_id": "x"}

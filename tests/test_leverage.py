@@ -2,10 +2,10 @@
 risk checks and the broker's leverage. No network: the Binance bracket table is a made-up one."""
 import pytest
 
-from edgewise.forwardtest import broker
-from edgewise.portfolio import leverage as lev
-from edgewise.portfolio import risk as riskmod
-from edgewise.screener.hunt import risk_check
+from lemma.forwardtest import broker
+from lemma.portfolio import leverage as lev
+from lemma.portfolio import risk as riskmod
+from lemma.screener.hunt import risk_check
 
 LIMITS = riskmod._config()[1]
 # one coin, two brackets: up to 5,000 USDT notional 20× at 1% maintenance, then 10× at 2.5% (cum 75)

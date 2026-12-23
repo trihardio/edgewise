@@ -1,11 +1,11 @@
 # ─────────────────────────────────────────────────────────────
 # PUMP REVIEW: low-cost check of likely pump-and-dumps on IDX. Code flags the
-# candidates for free (`python -m edgewise pumps`); this bot (Sonnet + one Haiku helper)
+# candidates for free (`python -m lemma pumps`); this bot (Sonnet + one Haiku helper)
 # reads the news and exchange notices for the top ones and writes a verdict per
 # stock to data/cache/pump_review.json. Stock batches with filter "clean" leave
-# out the stocks it calls manipulated (src/edgewise/backtest/pumps.py).
+# out the stocks it calls manipulated (src/lemma/backtest/pumps.py).
 # Rassam, 2026-11-25: the filter "uses an agent that uses low credit".
-# Crypto (2026-11-28): `python -m edgewise pumps --market crypto` lists the fastest USDT-perp movers with a stage
+# Crypto (2026-11-28): `python -m lemma pumps --market crypto` lists the fastest USDT-perp movers with a stage
 # and the side the event study supports (pumps.crypto_movers); the bot judges the top 10 and writes long, short or
 # stand-aside calls to data/cache/pump_review_crypto.json. Paper ideas only: live execution is off.
 # ─────────────────────────────────────────────────────────────
@@ -21,8 +21,8 @@ prompt: prompt.md
 enabled: true
 
 inputs:
-  candidates: data/cache/pump_candidates.json   # written by `python -m edgewise pumps`
-  crypto_candidates: data/cache/pump_candidates_crypto.json   # `python -m edgewise pumps --market crypto`
+  candidates: data/cache/pump_candidates.json   # written by `python -m lemma pumps`
+  crypto_candidates: data/cache/pump_candidates_crypto.json   # `python -m lemma pumps --market crypto`
   limit: 20
 
 tools: [universe.pumps, universe.crypto_movers, news.search, news.breaking, vault.read]

@@ -3,7 +3,7 @@ type: concept
 status: draft
 family: Quant
 aliases: ['Quality of earnings', 'Normalised earnings', 'Core profit', 'One-off items', 'P/E trap']
-detector: edgewise.research.quality:assess
+detector: lemma.research.quality:assess
 tags: [concept, quant, fundamentals, earnings-quality]
 source: claude
 updated: 2026-11-26
@@ -22,7 +22,7 @@ Two cases from the memos read on 2026-11-26 ([[Analyst Report Playbook]]):
   lost about Rp147B before tax. The reported P/E was 0.6x.
 
 ## Objective detection rule
-From Yahoo's statement lines for the newest fiscal year (`edgewise.research.quality.assess`):
+From Yahoo's statement lines for the newest fiscal year (`lemma.research.quality.assess`):
 1. `outside = (Pretax Income - Operating Income) / Pretax Income`, when pre-tax profit is positive.
 2. `one_off = Total Unusual Items / Pretax Income`. Core profit = Yahoo's `Normalized Income`, or net income less
    the unusual items after 22% tax when that line is missing.

@@ -3,7 +3,7 @@ type: concept
 status: draft
 family: Orderflow
 aliases: ['Liquidation heatmap', 'Liquidation map', 'Liquidation levels', 'Liq clusters', 'Stop hunt', 'Liquidation sweep', 'Liquidation cascade']
-detector: edgewise.data.liquidations (Chart → Liquidations panel; tool data.liquidations)
+detector: lemma.data.liquidations (Chart → Liquidations panel; tool data.liquidations)
 tags: [concept, crypto, derivatives, liquidity]
 source: claude
 updated: 2026-11-25
@@ -21,7 +21,7 @@ proprietary. Public scripts reconstruct the map from rises in open interest × a
 are common), and one states the entry × (1 ∓ 0.95/L) rule. Glassnode's Hyperliquid map is the exception: it reads
 the actual on-chain positions of the largest Hyperliquid accounts (one venue only).
 
-## Edgewise model (`src/edgewise/data/liquidations.py`)
+## Lemma model (`src/lemma/data/liquidations.py`)
 1. Each 5-minute rise in open interest opens that many contracts, each with one long and one short side, at the
    bar's (H+L+C)/3.
 2. The size is split 30/30/25/15% over 10/25/50/100x (assumed), MM = 0.5%.

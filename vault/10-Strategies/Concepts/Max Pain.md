@@ -3,7 +3,7 @@ type: concept
 status: draft
 family: Quant
 aliases: ['Max pain', 'Maximum pain', 'Option pinning', 'Pin risk', 'Expiry pin']
-detector: edgewise.quant.optionsflow:max_pain
+detector: lemma.quant.optionsflow:max_pain
 tags: [concept, quant, options, expiry, us]
 source: claude
 updated: 2026-11-25
@@ -57,7 +57,7 @@ Historical per-strike OI: not free, so **not tested here**.
 | Avellaneda and Lipkin 2003 | Model: stock pinning from delta hedging | As described by the papers above `(not read)` |
 No source found here tests "price converges to the max-pain strike" as a trading signal. Checked 2026-11-25.
 
-## Measured on Edgewise data (2026-11-25)
+## Measured on Lemma data (2026-11-25)
 **Not measured.** Free data has the chain only for today, not the per-strike open interest history, so the max-pain strike
 could not be reconstructed for past expiries. What exists and is tested offline: the pure function (`tests/test_optionsflow.py`:
 a hand-checked three-strike case and a one-sided case). The honest statement: pinning at strikes on expiry days is

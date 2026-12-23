@@ -7,9 +7,9 @@ import pandas as pd
 import pytest
 from fastapi.testclient import TestClient
 
-import edgewise.api.app as api
-from edgewise.data.market import DataError
-from edgewise.quant import calendar, cot, countries, rates, stats, vol
+import lemma.api.app as api
+from lemma.data.market import DataError
+from lemma.quant import calendar, cot, countries, rates, stats, vol
 
 
 def series(values, start="2020-01-01", freq="B"):
@@ -298,7 +298,7 @@ def test_every_economy_and_index_has_a_place_on_the_world_map():
     import json
     from pathlib import Path
 
-    from edgewise.quant import data
+    from lemma.quant import data
     outline = json.loads((Path(__file__).parents[1] / "ui/src/world/world-110m.json").read_text(encoding="utf-8"))
     shapes = [c["iso3"] for c in outline["countries"] if c.get("iso3")]
     assert len(shapes) == len(set(shapes))  # one shape per code, or a pick would open the wrong card
@@ -364,7 +364,7 @@ def test_quant_routes_serve_strict_json_and_name_failures(client, monkeypatch):
 
 def test_every_quant_asset_has_one_group():
     """Seasonality's picker groups the assets: each key in exactly one group, no group naming an unknown key."""
-    from edgewise.quant import data
+    from lemma.quant import data
     keys = [k for g in data.GROUPS.values() for k in g]
     assert sorted(keys) == sorted(data.ASSETS) and len(keys) == len(set(keys))
     meta = TestClient(api.app).get("/api/quant/meta").json()

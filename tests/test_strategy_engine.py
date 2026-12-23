@@ -6,10 +6,10 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from edgewise.backtest import engine, metrics
-from edgewise.data.market import synthetic
-from edgewise.strategies.expr import Evaluator, ExprError, build_functions
-from edgewise.strategies.spec import Side, StrategySpec, build_signals, load_spec
+from lemma.backtest import engine, metrics
+from lemma.data.market import synthetic
+from lemma.strategies.expr import Evaluator, ExprError, build_functions
+from lemma.strategies.spec import Side, StrategySpec, build_signals, load_spec
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -170,7 +170,7 @@ def _bars(rows):
 
 
 def test_cisd_bull_fires_on_close_above_first_open_of_down_run():
-    from edgewise.ta.zones import cisd_bull
+    from lemma.ta.zones import cisd_bull
     rows = [(10, 10.5, 9.5, 10)] * 3 + [(10, 10.1, 9.4, 9.5), (9.5, 9.6, 9.0, 9.1), (9.1, 9.2, 8.8, 8.9),  # down run
             (8.9, 9.6, 8.9, 9.5),   # up candle, close 9.5 < run's first open 10 → no CISD yet
             (9.5, 10.4, 9.4, 10.3)]  # closes above 10 → CISD
@@ -179,7 +179,7 @@ def test_cisd_bull_fires_on_close_above_first_open_of_down_run():
 
 
 def test_order_block_is_last_down_candle_before_break_and_needs_a_retest():
-    from edgewise.ta.zones import in_ob_bull
+    from lemma.ta.zones import in_ob_bull
     flat = [(10, 10.2, 9.8, 10)] * 3
     swing = [(10, 11, 10, 10.8), (10.8, 10.9, 10.3, 10.4), (10.4, 10.5, 10.0, 10.1), (10.1, 10.2, 9.9, 10.0)]
     down = [(10.0, 10.1, 9.6, 9.7)]                      # the order block candle (last down-close before the break)
@@ -192,7 +192,7 @@ def test_order_block_is_last_down_candle_before_break_and_needs_a_retest():
 
 
 def test_fib_retrace_up_leg_measures_from_the_swing_high():
-    from edgewise.ta.zones import fib_retrace
+    from lemma.ta.zones import fib_retrace
     up = [(10 + i, 10.5 + i, 9.5 + i, 10 + i) for i in range(8)]          # rally to a high near 17.5
     down = [(17 - i, 17.2 - i, 16.5 - i, 16.8 - i) for i in range(6)]     # pullback confirms the swing high
     df = _bars([(10, 10.2, 9.0, 9.5)] * 6 + up + down)
@@ -375,7 +375,7 @@ def test_exit_when_on_a_short_only_strategy_is_reported(tmp_path):
     """The engine reads `exit_when` for longs only: crypto round 4's first two short tests ran without their exit rule."""
     import yaml
 
-    from edgewise.strategies.spec import validate
+    from lemma.strategies.spec import validate
     d = {"name": "Short", "market": "crypto", "symbols": ["SYNTH:demo"], "timeframe": "1h", "long": None,
          "short": {"rules": ["close < open"]}, "exit": {"stop": {"type": "percent", "value": 2}, "exit_when": "close > open"}}
     path, df = tmp_path / "s.yaml", synthetic("demo", "1h")
@@ -468,7 +468,7 @@ def test_an_idx_buy_stop_sits_one_tick_above_the_high():
 
 
 def test_entry_stop_is_checked():
-    from edgewise.strategies.spec import check_entry
+    from lemma.strategies.spec import check_entry
 
     assert check_entry({"stop": {"within_bars": 2}}) == []
     assert check_entry({"stop": {"within_bars": 0}}) != [] and check_entry({"stop": {"within_bars": 2, "at": 1}}) != []
@@ -520,7 +520,7 @@ def test_confirm_is_dropped_when_the_signals_stop_trades_first_or_it_expires():
 
 
 def test_confirm_spec_is_checked():
-    from edgewise.strategies.spec import check_entry
+    from lemma.strategies.spec import check_entry
     ok = {"confirm": {"tf": "1h", "within_bars": 24, "trigger": "bos_up(3)", "stop": "close - lowest(low, 12)"}}
     assert check_entry(ok) == []
     assert any("trigger_short" in x for x in check_entry(ok, short=True))
@@ -539,7 +539,7 @@ def _stock_hours(days: list[str], first_volume: float = 1000.0) -> pd.DataFrame:
 def test_prior_day_levels_skip_days_with_no_bars():
     """Round 13, W1: the prior day's high, low and close were empty on every Monday and after a holiday, because the
     shift counted calendar days. Friday 2026-12-04, then Monday 12-07, then Wednesday 12-09 (Tuesday shut)."""
-    from edgewise.ta import library as lib
+    from lemma.ta import library as lib
     df = _stock_hours(["2026-12-04", "2026-12-07", "2026-12-09"])
     p = lib.prior_period(df, "D")
     fri, mon = df.loc["2026-12-04"], df.loc["2026-12-07"]
@@ -558,7 +558,7 @@ def test_prior_day_levels_skip_days_with_no_bars():
 def test_day_vwap_has_a_value_when_the_first_bar_has_no_volume():
     """Round 13, W1: Yahoo gives the first hourly bar of an IDX session volume 0 on most days, which left the day's
     VWAP empty on that bar. With nothing traded yet the VWAP is the bar's own typical price."""
-    from edgewise.ta import library as lib
+    from lemma.ta import library as lib
     df = _stock_hours(["2026-12-07", "2026-12-08"], first_volume=0.0)
     vw = lib.anchored_vwap(df, "D")
     tp = (df["high"] + df["low"] + df["close"]) / 3

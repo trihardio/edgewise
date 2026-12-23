@@ -1,9 +1,9 @@
-"""Foreign net buying for the DSL (edgewise.data.foreign): values, alignment and no lookahead."""
+"""Foreign net buying for the DSL (lemma.data.foreign): values, alignment and no lookahead."""
 
 import numpy as np
 import pandas as pd
 
-from edgewise.data import foreign as fo
+from lemma.data import foreign as fo
 
 
 def source(n=60):

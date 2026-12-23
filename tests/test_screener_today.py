@@ -4,7 +4,7 @@ from zoneinfo import ZoneInfo
 
 import pytest
 
-from edgewise.screener import today
+from lemma.screener import today
 
 KL = ZoneInfo("Asia/Kuala_Lumpur")
 

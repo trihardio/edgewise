@@ -3,11 +3,11 @@ import os
 
 import pytest
 
-from edgewise.data import binance_budget
+from lemma.data import binance_budget
 
 # A test that boots the app must not start its background jobs: on 2026-12-22 test_brief.py's did, and the forward bot's
 # loop traded on Rassam's real paper files from inside a test run (D-217).
-os.environ["EDGEWISE_NO_SCHEDULER"] = "1"
+os.environ["LEMMA_NO_SCHEDULER"] = "1"
 
 
 @pytest.fixture(autouse=True)
@@ -20,7 +20,7 @@ def _own_binance_budget(tmp_path, monkeypatch):
 def _own_brief_logs(tmp_path, monkeypatch):
     """Tests never append to the live brief logs. On 2026-12-10 the round 12 shadow log and Bitcoin's band log gained
     rows from tests/test_crypto_daily.py and test_crypto_hourly.py, whose forecasts log the champion through these paths."""
-    from edgewise.brief import crypto_hourly, tournament
+    from lemma.brief import crypto_hourly, tournament
 
     monkeypatch.setattr(tournament, "LOG", tmp_path / "brief-shadow.csv")
     monkeypatch.setattr(crypto_hourly, "REACH", tmp_path / "crypto-hourly-reach.csv")

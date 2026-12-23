@@ -17,10 +17,10 @@ hold about 8 weeks in 10 as built; the next-week direction leans have no measure
 
 ## Where it lives
 - **App:** Brief → World week (`ui/src/brief/WorldWeek.tsx`). A week picker keeps every saved week.
-- **Command:** `python -m edgewise week [--update] [--date FRIDAY] [--json]`. Plain text by default: the same figures the
+- **Command:** `python -m lemma week [--update] [--date FRIDAY] [--json]`. Plain text by default: the same figures the
   bots read.
 - **API:** `GET /api/brief/week[?date=][&refresh=1]`. **Tool:** `brief.week`.
-- **Code:** `src/edgewise/brief/week.py`. Tests: `tests/test_brief_week.py`.
+- **Code:** `src/lemma/brief/week.py`. Tests: `tests/test_brief_week.py`.
 - **Files:** `data/briefs/week/<Friday>.json` (one per week, rewritten on rebuild), prices in
   `data/cache/brief/week_daily.parquet`, the written thesis in `vault/30-Research/World Week/<year>-W<week> World week.md`.
 - **Bots:** the `world` bot (World Desk) and the `world-week` workflow write the thesis. See [[Agent Map]].

@@ -1,0 +1,13 @@
+2020-01-01 00:00:00+00:00 2026-11-30 00:00:00+00:00 682
+with article / without, by year {2020: (17, 8), 2021: (29, 84), 2022: (37, 100), 2023: (35, 111), 2024: (35, 111), 2025: (35, 106), 2026: (39, 108)}
+top {'top150': 0.09, 'top250': 0.02, 'top80': 0.44}
+age {'age180': 0.15, 'age30': 0.26}
+match {'age': -0.0, 'none': 0.12, 'size': 0.33}
+hold {'H28': 0.17, 'H7': 0.16}
+weights {'iv0': 0.16, 'iv1': 0.2}
+72 averaged, from 2022             sr 0.36 cagr   3.5 dd 24.3 vol 11.4 | 22:-1 23:-15 24:+17 25:+33 26:-10
+rolling best 5                     sr 0.35 cagr   4.1 dd 30.3 vol 14.2 | 22:-8 23:-15 24:+21 25:+38 26:-7
+  2x cost                          sr 0.15 cagr   1.2 dd 33.1 vol 14.3 | 22:-10 23:-17 24:+18 25:+34 26:-10
+long side alone (half money)       sr-0.12 cagr  -8.9 dd 47.8 vol 32.9 | 22:-46 23:+36 24:+28 25:-19 26:-16
+short side alone (half money)      sr 0.30 cagr   4.2 dd 58.3 vol 40.6 | 22:+56 23:-40 24:-17 25:+46 26:+7
+luck, same listing dates: real Sharpe 0.45 against 0.58 +- 0.19, beats 0.31

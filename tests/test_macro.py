@@ -3,8 +3,8 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from edgewise.data.market import DataError
-from edgewise.quant import macro
+from lemma.data.market import DataError
+from lemma.quant import macro
 
 
 def daily(values, start="2020-01-01"):

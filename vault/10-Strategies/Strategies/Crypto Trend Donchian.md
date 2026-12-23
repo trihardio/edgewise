@@ -75,5 +75,5 @@ today's list because they rallied (without ZEC, XLM, XRP and HBAR: +0.09R, PF 1.
 - clean holdout (unseen coins and years, point-in-time top 40, delisted included) 498 trades, +0.34R, PF 1.70, demo +76% (DD -32%), grade C; point-in-time 2017-2026 +0.48R, demo +292%. Survivor list to point-in-time: -0.30R. A forward-test candidate. Details: [[2026-11-28 Crypto strategies round 2, survivorship-free]].
 
 ## Concepts used (linked 2026-12-05)
-From the rules' DSL calls, joined to the concept library (`config/concepts.yaml`, `python -m edgewise concepts`).
+From the rules' DSL calls, joined to the concept library (`config/concepts.yaml`, `python -m lemma concepts`).
 - `strategies/crypto-trend-donchian.yaml`: [[Time-Series Momentum]] · [[Breakout Entry Timing and Failed Breakouts]]

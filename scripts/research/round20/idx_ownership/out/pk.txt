@@ -1,0 +1,41 @@
+== sc/20260102_1555_0.pdf 2 1331
+== sc/20260102_1555_1.pdf 7 21591
+PUBLIK
+<5% >=5% <5% >=5% <5% >=5% <5% >=5% <5% >=5% <5% >=5% <5% >=5% <5% >=5% <5% >=5%
+DATE TOTAL_SAHAM_SCRIPLESS ID: Individual IS: Insurance (asuransi) MF: Mutual Fund (reksa dana) OT: Others PF: Pension Fund (pengelola dana pensiun) SC: Securities Company (perusahaan sekuritas) STOCK_CODE JUMLAH_SAHAM_BEREDAR CP: Corporate (perusahaan terbatas) FD: Foundation (yayasan) IB: Financial Institution (institusi keuangan)
+28-Nov-2025 BLUE 418.000.000 2.754.025 117.943.900 100.200 0 27.469.775 0 19.732.100 0 168.000.000
+28-Nov-2025 BMAS 18.102.662.304 1.973.190.292 15.574.208.968 534.442.850 0 20.808.184 0 12.010 0 18.102.662.304
+28-Nov-2025 BMBL 1.030.080.995 15.042.800 0 100 0 545.007.595 0 30.500 0 560.080.995
+28-Nov-2025 BMHS 8.603.416.176 1.353.140.976 4.935.430.900 2.079.100 0 14.110.800 0 2.146.222.600 0 61.306.300 0 49.905.600 0 10.012.000 0 1.207.900 0 8.573.416.176
+28-Nov-20
+== sc/20260102_1852_0.pdf 2 1333
+== sc/20260102_1852_1.pdf 12 13608
+== sc/20260126_1611_0.pdf 2 1338
+== sc/20260126_1611_1.pdf 7 29886
+== sc/20260203_1958_0.pdf 2 1335
+== sc/20260203_1958_1.pdf 7 30275
+== sc/20260302_1614_0.pdf 2 1350
+== sc/20260302_1614_1.pdf 7 30167
+== sc/20260310_1209_0.pdf 2 1059
+== sc/20260310_1209_1.pdf 59 14662
+DATE SHARE_CODE ISSUER_NAME INVESTOR_NAME INVESTOR_TYPE LOCAL_FOREIGN NATIONALITY DOMICILE HOLDINGS_SCRIPLESS HOLDINGS_SCRIP TOTAL_HOLDING_SHARES PERCENTAGE
+27-Feb-2026 AISA FKS FOOD SEJAHTERA Tbk TROPHY INVESTORS II Ltd CP F BRITISH INDIAN OCEAN TERRITORY 146.693.750 0 146.693.750 1,58
+27-Feb-2026 AKKU ANUGERAH KAGUM KARYA UTAMA Tbk PT. RENALDIJAYA EKAINTI CP D INDONESIA 1.036.756.100 0 1.036.756.100 16,08
+27-Feb-2026 AKKU ANUGERAH KAGUM KARYA UTAMA Tbk PT BINTANG BERSINAR CEMERLANG CP D INDONESIA 721.187.100 0 721.187.100 11,18
+27-Feb-2026 AKKU ANUGERAH KAGUM KARYA UTAMA Tbk PT GEMA BUSANA RAYA CP D INDONESIA 394.611.900 0 394.611.900 6,12
+27-Feb-2026 AKKU ANUGERAH KAGUM KARYA UTAMA Tbk PT. KOREK API GUNA MANDIRI CP D INDONESIA 358.795.300 0 358.795.300 5,56
+27-Feb-2026 AKKU ANUGERAH KAGUM KARYA UTAMA Tbk PT SUKSES SELALU SEMPURNA CP D INDONESIA 251.735.200 0 251.735.200 3,90
+27
+== sc/20260401_1712_0.pdf 2 1350
+== sc/20260401_1712_1.pdf 8 26888
+KSEI is the central depository and settlement institution in the Indonesia Capital Market, therefore KSEI is not authorized to determine the free float shares.
+<5% >=5% <5% >=5% <5% >=5% <5% >=5% <5% >=5% <5% >=5% <5% >=5% <5% >=5% <5% >=5% <5% >=5% <5% >=5% <5% >=5% <5% >=5% <5% >=5% <5% >=5% <5% >=5% <5% >=5% <5% >=5%
+DATE STOCK_CODE NUMBER_OF_SHARES TOTAL SCRIPLESS CP: Corporate (perusahaan terbatas) FD: Foundation PF: Pension Fund (pengelola SC: Securities Company CP: Corporate (perusahaan terbatas) FD: Foundation IB: Financial Institution (institusi keuangan) ID: Individual IS: Insurance (asuransi) MF: Mutual Fund (reksa dana)
+DOMESTIC FOREIGN
+IB: Financial Institution (institusi keuangan) ID: Individual IS: Insurance (asuransi) MF: Mutual Fund (reksa dana) OT: Others OT: Others PF: Pension Fund SC: Securities Company 
+31-Mar-2026 BKSW 35.158.048.365 87.230.637 0 1.124.033.692 
+== sc/20260402_1520_0.pdf 2 1051
+== sc/20260402_1520_1.pdf 72 14123
+== sc/20260410_0128_0.pdf 2 1188
+== sc/20260410_0128_1.pdf 59 14701
+== sc/20260411_1046_0.pdf 2 1203

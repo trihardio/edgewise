@@ -1,4 +1,4 @@
-// Volume Profile / Fixed Range: Edgewise's version of TradingView's built-in FRVP indicator (rows anchored at the left
+// Volume Profile / Fixed Range: Lemma's version of TradingView's built-in FRVP indicator (rows anchored at the left
 // edge of the range, up and down volume side by side, value area bright, POC line). Method per TradingView's Help Center:
 //   https://www.tradingview.com/support/solutions/43000480324 (FRVP)  https://www.tradingview.com/support/solutions/43000502040 (basics).
 // Up/down: a bar is Up when close >= open, else Down (TradingView's rule for intrabars; here the bar itself is the unit).

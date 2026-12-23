@@ -1,0 +1,14 @@
+
+lab_mask/returns_miner_all.csv {'cagr': np.float64(25.8), 'sr': np.float64(1.78), 'dd': np.float64(11.6)} {2022: np.float64(1.5), 2023: np.float64(6.8), 2024: np.float64(52.0), 2025: np.float64(49.1), 2026: np.float64(25.9)} | December -0.19
+  weekly t 3.73 weeks up 0.57 | without 2024 {'cagr': np.float64(19.9), 'sr': np.float64(1.53), 'dd': np.float64(10.8)} | days 1795
+  left after round 19's four coin books -0.5 % a year, t -0.12 | daily correlation {'flow_machine': 0.51, 'flow_v2': 0.49, 'ml_avg': 0.58, 'picker': 0.14}
+  Sharpe 90% range [1.04 2.48] chance of a loss over the period 0.0
+  2x {'cagr': np.float64(55.5), 'sr': np.float64(1.78), 'dd': np.float64(22.3)} chance of losing half 0.0
+  3x {'cagr': np.float64(88.8), 'sr': np.float64(1.78), 'dd': np.float64(32.1)} chance of losing half 0.001
+
+lab_mask/returns_miner_new.csv {'cagr': np.float64(2.7), 'sr': np.float64(0.26), 'dd': np.float64(22.2)} {2022: np.float64(-9.8), 2023: np.float64(-4.8), 2024: np.float64(6.9), 2025: np.float64(17.2), 2026: np.float64(5.9)} | December 0.48
+  weekly t 0.58 weeks up 0.43 | without 2025 {'cagr': np.float64(-0.7), 'sr': np.float64(0.02), 'dd': np.float64(22.2)} | days 1795
+  left after round 19's four coin books 0.2 % a year, t 0.03 | daily correlation {'flow_machine': -0.06, 'flow_v2': -0.06, 'ml_avg': 0.15, 'picker': 0.09}
+  Sharpe 90% range [-0.45  0.93] chance of a loss over the period 0.337
+  2x {'cagr': np.float64(3.4), 'sr': np.float64(0.26), 'dd': np.float64(41.5)} chance of losing half 0.133
+  3x {'cagr': np.float64(2.2), 'sr': np.float64(0.26), 'dd': np.float64(58.4)} chance of losing half 0.388

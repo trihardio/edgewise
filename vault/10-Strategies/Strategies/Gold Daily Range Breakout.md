@@ -38,7 +38,7 @@ rarely reached, and most trades end at the flat time.
   that time. A leg never carries over to the next day.
 - **Risk:** 1% of equity per leg, so a day can lose 2% (both legs). Notional capped at equity (config/risk.yaml says
   leverage 1 for commodities, a placeholder).
-- Engine: new stop-order mode (`orders:`), see `docs/strategy-dsl.md` "Stop-order strategies" and `src/edgewise/backtest/orders.py`.
+- Engine: new stop-order mode (`orders:`), see `docs/strategy-dsl.md` "Stop-order strategies" and `src/lemma/backtest/orders.py`.
 
 ## Assumptions Rassam did not state (each one is a choice)
 1. **"Previous 24 hours" = the previous UTC calendar day.** On Monday that is Sunday, and gold only trades from Sunday

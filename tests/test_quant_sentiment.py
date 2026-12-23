@@ -1,4 +1,4 @@
-"""Sentiment percentiles and the vol-shock line (src/edgewise/quant/sentiment.py): orientation, causality, lags."""
+"""Sentiment percentiles and the vol-shock line (src/lemma/quant/sentiment.py): orientation, causality, lags."""
 
 from dataclasses import replace
 
@@ -6,7 +6,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from edgewise.quant import sentiment as S
+from lemma.quant import sentiment as S
 
 IDX = pd.bdate_range("2007-01-01", "2012-12-31")
 NOW = pd.Timestamp("2011-06-30")

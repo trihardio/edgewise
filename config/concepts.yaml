@@ -1,12 +1,12 @@
 # Concept library behind the Strategy Tester's "Strategy" panel (ui/src/tester/StrategyExplain.tsx).
-# One entry per trading idea a strategy can use. Read by src/edgewise/strategies/explain.py, served with each
+# One entry per trading idea a strategy can use. Read by src/lemma/strategies/explain.py, served with each
 # strategy's own `explain:` steps by GET /api/strategies/explain. Real-market examples are generated separately
 # (scripts/concept_examples.py -> config/concept-examples.json, `make concepts`).
 #
 #   name:   what the panel calls it
 #   dsl:    DSL functions that mean a strategy uses this idea (a strategy that calls one must explain it; tested)
 #   note:   the vault note with the long version (vault/10-Strategies/Concepts/<note>.md), or null
-#   brief:  two or three sentences: what it is, as Edgewise's code defines it (src/edgewise/ta/)
+#   brief:  two or three sentences: what it is, as Lemma's code defines it (src/lemma/ta/)
 #   sketch: a few schematic candles, drawn in the panel as SVG
 #     candles: [[open, high, low, close], ...] in any units (only the shape matters)
 #     marks:   box {from, to, lo, hi, label} · level {from, to, y, label, dash} · path {points: [[bar, y], ...], label}
@@ -31,7 +31,7 @@ fvg:
     - {state: "inside a bearish fair value gap", side: short, expr: "in_fvg_bear(20)"}
   brief: >-
     Three candles where the first candle's high and the third candle's low do not overlap: price moved so fast that
-    the middle candle left a gap with no two-sided trade. Edgewise marks a bullish FVG when low[t] > high[t-2], and
+    the middle candle left a gap with no two-sided trade. Lemma marks a bullish FVG when low[t] > high[t-2], and
     "in the FVG" when a later bar trades back down into that gap without closing below it. Bearish is the mirror.
   sketch:
     candles:
@@ -59,7 +59,7 @@ liquidity-sweep:
     - {state: "swing high swept on this bar", side: short, expr: "sweep_high(3)"}
   brief: >-
     Stops and breakout orders rest just beyond obvious swing points. A sweep is a bar whose wick trades through the
-    last confirmed swing low and then closes back above it: those orders were filled and price was rejected. Edgewise
+    last confirmed swing low and then closes back above it: those orders were filled and price was rejected. Lemma
     needs the swing confirmed by n bars on each side first, so a sweep is never judged on a swing that is not known
     yet. A buy-side sweep above a swing high is the mirror.
   sketch:
@@ -88,7 +88,7 @@ cisd:
     - {state: "bullish change in state of delivery", side: long, expr: "cisd_bull(2)"}
     - {state: "bearish change in state of delivery", side: short, expr: "cisd_bear(2)"}
   brief: >-
-    The moment price stops delivering lower and starts delivering higher. Edgewise takes the latest run of down-close
+    The moment price stops delivering lower and starts delivering higher. Lemma takes the latest run of down-close
     candles; its level is the open of the run's first candle. The first later candle that closes above that level (a
     body close, not a wick) is a bullish CISD. Bearish is the mirror on a run of up-close candles.
   sketch:
@@ -116,7 +116,7 @@ poi:
     - {state: "at a bullish point of interest", side: long, expr: "poi_bull(3)"}
     - {state: "at a bearish point of interest", side: short, expr: "poi_bear(3)"}
   brief: >-
-    The zone where a smart-money trader wants to enter instead of chasing price. Edgewise's poi_bull is true when price
+    The zone where a smart-money trader wants to enter instead of chasing price. Lemma's poi_bull is true when price
     trades into a bullish order block, a bullish fair value gap or a fresh demand zone; with sweep above 0 it also needs
     a sell-side liquidity sweep within that many bars. poi_bear is the mirror. It is a composite of other ideas, not a
     separate detector.
@@ -147,7 +147,7 @@ order-block:
     - {state: "inside a bearish order block", side: short, expr: "in_ob_bear(3, 10, 50)"}
   brief: >-
     The last opposite candle before a strong move: traders expect the orders left in it to defend price when it comes
-    back. Edgewise takes the last down-close candle within `lookback` bars before a bullish break of structure; the zone
+    back. Lemma takes the last down-close candle within `lookback` bars before a bullish break of structure; the zone
     is that candle's high to low, known at the break bar. in_ob_bull is true on a later bar that trades into the zone and
     closes inside or above it. A close below the zone's low, or max_age bars passing, removes it. Bearish is the mirror.
   sketch:
@@ -175,7 +175,7 @@ bos:
     - {state: "break of structure up on this bar", side: long, expr: "bos_up(5)"}
     - {state: "break of structure down on this bar", side: short, expr: "bos_down(5)"}
   brief: >-
-    A break of structure says the trend is continuing: price closes beyond the last swing point it set. Edgewise's swing
+    A break of structure says the trend is continuing: price closes beyond the last swing point it set. Lemma's swing
     high needs n bars on each side to be confirmed, so it is only known n bars later. bos_up is true on the first bar
     that closes above the last confirmed swing high while the bar before closed at or below it; a wick above does not
     count. bos_down is the mirror on swing lows.
@@ -205,7 +205,7 @@ premium-discount:
     - {state: "in the premium half of the 50-bar range", side: short, expr: "premium(50)"}
   brief: >-
     Traders split a price range at its midpoint and prefer to buy in the cheap half (discount) and sell in the dear half
-    (premium). Edgewise's range_pos(n) is (close - lowest low) / (highest high - lowest low) over the last n bars: 0 is
+    (premium). Lemma's range_pos(n) is (close - lowest low) / (highest high - lowest low) over the last n bars: 0 is
     the range low and 1 the range high. discount(n) is range_pos below 0.5 and premium(n) is range_pos above 0.5.
   sketch:
     candles:
@@ -234,7 +234,7 @@ fibonacci:
     - {state: "in the golden pocket of the last down leg", side: short, expr: "golden_zone(5, 'down')"}
   brief: >-
     Retracement levels measure how deep a pullback is as a fraction of the move before it; traders look for a bounce
-    between 0.5 and 0.786. Edgewise's fib_retrace takes the last confirmed swing low and the swing high confirmed after
+    between 0.5 and 0.786. Lemma's fib_retrace takes the last confirmed swing low and the swing high confirmed after
     it as the leg and reports (high - close) / leg: 0 is the leg's end, 1 its start. in_fib_zone(lo, hi) tests a band of
     that, golden_zone is 0.618-0.65 and fib75 is 0.75 plus or minus 0.025. The ratios are trader convention, not a law.
   sketch:
@@ -263,7 +263,7 @@ kill-zones:
   dsl: [session]
   note: null
   brief: >-
-    ICT's kill zones are the clock windows where he says the useful moves start: Asia, London and New York. Edgewise
+    ICT's kill zones are the clock windows where he says the useful moves start: Asia, London and New York. Lemma
     reads them from config/markets.yaml (ict_killzones), in New York time: asia 20:00-00:00, london 02:00-05:00, ny_am
     07:00-10:00, silver_bullet_am 10:00-11:00, london_close 10:00-12:00, ny_pm 13:30-16:00. session(name) is true when
     the bar's open time falls inside the window. The windows are ICT's convention, not a measured edge.
@@ -350,9 +350,9 @@ displacement:
   note: null
   brief: >-
     A displacement is a candle with a large body that shows one side took control; ICT reads it as the footprint of
-    large orders. Edgewise has no function named for it: strategies write `highest(close - open, 6) > 1.5 * atr(14)`, an
+    large orders. Lemma has no function named for it: strategies write `highest(close - open, 6) > 1.5 * atr(14)`, an
     up candle in the last 6 bars whose body is more than 1.5 times the 14-bar ATR. ICT gives no number; the 6 and the
-    1.5 are Edgewise's choice.
+    1.5 are Lemma's choice.
   sketch:
     candles:
       - [50, 52, 48, 49]
@@ -377,7 +377,7 @@ relative-volume:
   brief: >-
     Relative volume compares a bar's volume with what is normal for the instrument: volume divided by its average. 1.0
     is average and 2.0 is twice the usual; traders use it to tell a breakout with participation from one without.
-    rvol(n) in Edgewise is volume / sma(volume, n), n = 20 by default, with no value until n bars exist.
+    rvol(n) in Lemma is volume / sma(volume, n), n = 20 by default, with no value until n bars exist.
   sketch:
     candles:
       - [50, 53, 48, 51]
@@ -404,7 +404,7 @@ rsi:
     - {state: "RSI(14) above 70", expr: "rsi(close, 14) > 70"}
   brief: >-
     RSI compares recent up moves with down moves on a 0-100 scale; below 30 is read as oversold and above 70 as
-    overbought, which says price moved fast, not that it will turn. Edgewise uses Wilder's smoothing (exponential
+    overbought, which says price moved fast, not that it will turn. Lemma uses Wilder's smoothing (exponential
     average, alpha = 1/n, n = 14 by default) of closes up over closes down, and rsi(x, n) can be called with a short n
     such as 2 or 3 for dip-buying rules.
   sketch:
@@ -430,7 +430,7 @@ adx:
   read:
     - {state: "ADX(14) above 20", expr: "adx(14) > 20"}
   brief: >-
-    ADX measures how strong a trend is, whatever its direction: low in a range, high in a trend. Edgewise's adx(n) is
+    ADX measures how strong a trend is, whatever its direction: low in a range, high in a trend. Lemma's adx(n) is
     Wilder's: +DM, -DM and true range smoothed with alpha = 1/n, then the smoothed gap between +DI and -DI as a share of
     their sum; plus_di and minus_di give the two lines. 25 is the common cut-off for a trend and 20 for a range; both
     are convention.
@@ -464,7 +464,7 @@ efficiency:
     - {state: "efficiency ratio (35 bars) above 0.25", expr: "efficiency(close, 35) > 0.25"}
   brief: >-
     Kaufman's efficiency ratio is the net move over n bars divided by the sum of every bar's move: 1 is a straight line
-    and near 0 is back-and-forth noise. Edgewise's efficiency(x, n) is |x - x[n]| / sum of |x - x[1]| over n bars, n =
+    and near 0 is back-and-forth noise. Lemma's efficiency(x, n) is |x - x[n]| / sum of |x - x[1]| over n bars, n =
     10 by default. Strategies use a low value as a range filter.
   sketch:
     candles:
@@ -496,7 +496,7 @@ macd:
     - {state: "MACD histogram below zero", side: short, expr: "macd_hist(close) < 0"}
   brief: >-
     MACD is the gap between a fast and a slow EMA of price; the histogram is that gap minus its own EMA (the signal
-    line), so it turns before the lines cross. Edgewise's macd_hist(x, 12, 26, 9) gives a value only once the slow EMA
+    line), so it turns before the lines cross. Lemma's macd_hist(x, 12, 26, 9) gives a value only once the slow EMA
     and the signal have enough bars. A histogram crossing above zero means upward momentum has overtaken the signal.
   sketch:
     candles:
@@ -528,7 +528,7 @@ breakout-retest:
     - {state: "retest of a broken support", side: short, expr: "breakout_retest_bear(3, 0.25, 50)"}
   brief: >-
     After price breaks a swing high, many traders wait for it to come back and test that level from above instead of
-    buying the break. Edgewise starts at a break of structure: the level is the swing high that was broken. Price must
+    buying the break. Lemma starts at a break of structure: the level is the swing high that was broken. Price must
     first leave the area (a low above the level plus tol x ATR); the first bar that then trades back to the level (low
     within tol x ATR) and closes above it fires. A close below the level, or `within` bars passing, cancels it.
   sketch:
@@ -560,7 +560,7 @@ sr-flip:
     - {state: "support turned resistance holds", side: short, expr: "sr_flip_bear(10, 0.15, 3, 30)"}
   brief: >-
     Old resistance that price breaks often becomes support, because traders who missed the move buy the retest.
-    Edgewise merges confirmed swing highs and lows within tol x ATR into levels and counts the touches. A bullish flip
+    Lemma merges confirmed swing highs and lows within tol x ATR into levels and counts the touches. A bullish flip
     is a close above a level with enough touches, then within `within` bars a low back at that level that closes above
     it. A close below the level minus tol x ATR cancels it. Bearish is the mirror.
   sketch:
@@ -623,7 +623,7 @@ bollinger:
     - {state: "close below the lower band (20, 2)", expr: "close < bb_lower(close, 20, 2)"}
   brief: >-
     Bollinger Bands put a band k standard deviations above and below an n-bar average; a close outside it is an
-    unusually large move for recent volatility. bb_upper and bb_lower in Edgewise are sma(n) plus or minus k times the
+    unusually large move for recent volatility. bb_upper and bb_lower in Lemma are sma(n) plus or minus k times the
     rolling sample standard deviation of the close (n = 20, k = 2 by default). Traders read a close beyond a band as an
     extreme to fade or a breakout to follow; the code does not choose.
   sketch:
@@ -655,7 +655,7 @@ vwap:
   note: VWAP
   brief: >-
     VWAP is the average price weighted by volume, the day's fair price in the eyes of many desks; a close above it means
-    the latest bar cleared what the day's volume has paid on average. avwap('D') in Edgewise is the running sum of
+    the latest bar cleared what the day's volume has paid on average. avwap('D') in Lemma is the running sum of
     typical price ((high + low + close) / 3) times volume over the running volume, restarting each UTC day. Anchors
     'W' and 'M' also exist.
   sketch:
@@ -684,7 +684,7 @@ squeeze:
     - {state: "volatility squeeze on (20 bars)", expr: "squeeze(20)"}
   brief: >-
     A squeeze is a quiet spell: the Bollinger Bands (2 standard deviations) sit inside the Keltner Channel (EMA plus or
-    minus 1.5 ATR), so closes are tight compared with the bar ranges. Traders watch for the move that follows. Edgewise's
+    minus 1.5 ATR), so closes are tight compared with the bar ranges. Traders watch for the move that follows. Lemma's
     squeeze(n) is true while that holds, n = 20 by default; it says volatility is low, not which way price breaks. The
     TTM name and the 2 and 1.5 multipliers follow the common third-party version.
   sketch:
@@ -817,7 +817,7 @@ abcd:
     - {state: "bearish AB=CD completed", side: short, expr: "abcd('bear', 5)"}
   brief: >-
     In an AB=CD pattern a swing from A to B, a partial retracement to C, and then a leg CD that tends to equal AB, so D
-    is where traders look to enter. Edgewise needs C to retrace 0.382-0.886 of AB and puts D 1.0 to 1.272 times AB
+    is where traders look to enter. Lemma needs C to retrace 0.382-0.886 of AB and puts D 1.0 to 1.272 times AB
     beyond C (Carney's ratios). abcd('bull') is true on a bar that trades into that zone and closes at or above its
     bottom. It uses confirmed swings only, so the zone appears bars after C.
   sketch:
@@ -856,7 +856,7 @@ candlestick:
     A candlestick pattern is a short shape of one to three candles that traders read as a shift in who is in control,
     such as a bullish engulfing candle after a decline. candle(name, trend) is true on the last bar of the named
     pattern, for 20 patterns (hammer, engulfing, morning star, three white soldiers and others); the rules follow the
-    CreepyStocks candlestick module, and where it gives no number the thresholds are Edgewise's own. A pattern that
+    CreepyStocks candlestick module, and where it gives no number the thresholds are Lemma's own. A pattern that
     needs a downtrend requires the close just before it to be below the close `trend` bars earlier (10 by default).
   sketch:
     candles:
@@ -883,7 +883,7 @@ cmf:
     - {state: "Chaikin money flow (20) below zero", side: short, expr: "cmf(20) < 0"}
   brief: >-
     Chaikin money flow asks whether bars close near their highs on volume (buying) or near their lows (selling).
-    Edgewise's cmf(n) sums volume times ((close - low) - (high - close)) / (high - low) over n bars and divides by the
+    Lemma's cmf(n) sums volume times ((close - low) - (high - close)) / (high - low) over n bars and divides by the
     sum of volume, giving -1 to +1 (n = 20 by default). Above zero means closes lean to the top of the bar, weighted by
     volume.
   sketch:
@@ -910,7 +910,7 @@ consecutive-closes:
     - {state: "three lower closes in a row", expr: "falling(close, 3)"}
     - {state: "three higher closes in a row", expr: "rising(close, 3)"}
   brief: >-
-    Mean-reversion traders buy a short dip. In Edgewise, falling(x, n) is true when x is lower than it was n bars ago,
+    Mean-reversion traders buy a short dip. In Lemma, falling(x, n) is true when x is lower than it was n bars ago,
     so falling(close, 3) means the close is below the close 3 bars back. It does not require every close in between to
     be lower than the one before. The nasdaq-rsi2-uptrend-dip strategy uses it as a confluence.
   sketch:
@@ -936,7 +936,7 @@ elliott-wave3:
   note: Elliott Wave
   brief: >-
     In Elliott's count, wave 1 is an up impulse, wave 2 pulls back and wave 3 breaks above wave 1's top; it is usually
-    the longest. Edgewise has no wave counter: the strategies write it as a pullback of 50-78.6% of the last up-leg
+    the longest. Lemma has no wave counter: the strategies write it as a pullback of 50-78.6% of the last up-leg
     (in_fib_zone(0.5, 0.786)) within the last 15 bars, followed by bos_up, the close that breaks the last swing high.
     The vault note treats waves as names for structure, not a forecast.
   sketch:
@@ -967,7 +967,7 @@ elliott-abc:
   brief: >-
     Elliott's ABC is a correction against the trend: down (A), up (B), down (C), after which the trend may resume. The
     IDX ABC strategy reads it as AB=CD: the prior high starts the move, wave A is the first drop, B the bounce, and the
-    zone where C would equal A is the buy area. Edgewise has no wave counter, so it uses abcd('bull') and also requires
+    zone where C would equal A is the buy area. Lemma has no wave counter, so it uses abcd('bull') and also requires
     the 50-day average above the 200-day.
   sketch:
     candles:
@@ -1095,7 +1095,7 @@ breadth:
     - {state: "fewer than 40% of IDX stocks above their 50-day average", side: short, expr: "breadth(50) < 0.4"}
   brief: >-
     The share of IDX stocks trading above their own 50-day average (data/breadth.py, the session before the bar, so
-    it is known at the open). Edgewise's IDX strategies use it as the market filter: long setups are taken when more
+    it is known at the open). Lemma's IDX strategies use it as the market filter: long setups are taken when more
     than half of the market is in an uptrend and skipped when breadth is low.
   sketch:
     candles:

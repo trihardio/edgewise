@@ -1,7 +1,7 @@
 """The paper broker's fill engine (forwardtest/broker.py) on made-up 1-minute bars: no network."""
 import pytest
 
-from edgewise.forwardtest import broker
+from lemma.forwardtest import broker
 
 T = 60 * 16_666_667  # a bar boundary
 SYM = "BINANCE:BTCUSDT"  # majors: 2 bps slippage, 0.10% taker fee per side (config/markets.yaml)

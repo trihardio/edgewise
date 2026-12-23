@@ -44,9 +44,9 @@ Buy the highest group (close to 1), sell the lowest. The signal is a **level** r
   Indonesia Stock Exchange period 2012-2016", measured with Sharpe, Treynor and Jensen. I could not retrieve the result text,
   so I cannot say whether the effect held. Result: not read.
 - A Taiwan study reports the strategy is notably profitable there (second-hand).
-- Edgewise's own measurement (below) is the only IDX evidence in hand.
+- Lemma's own measurement (below) is the only IDX evidence in hand.
 
-## How it backs a confluence in Edgewise
+## How it backs a confluence in Lemma
 This is the idea behind the IDX 52-Week High Hold family. Hypothesis in the strategy note
 ([[IDX 52-Week High Hold]]): a close above the 250-session closing high still has room to run because traders anchor on the old
 high. The DSL form:
@@ -65,7 +65,7 @@ Anchoring predicts a gain after the break on average; the measured gain is carri
 and it depends on the market ([[Market Breadth]]: 52-week-type entries lost in low-breadth regimes). So this fits "momentum with a
 trend filter" at least as well as "anchoring".
 
-## In Edgewise
+## In Lemma
 - Function: concept `high-52w`; strategies `strategies/idx-52w-high-hold-v4.yaml` and later versions.
 - Who reads it: research technicals (distance to the 52-week high), strategy-lab designer and edge-critic (the story vs the
   measured result), backtest validator, screener (new-high lists), trade-planner.

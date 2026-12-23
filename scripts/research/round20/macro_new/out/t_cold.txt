@@ -1,0 +1,56 @@
+stock_and_market                        signal  gross   net  to09  10-17  18-26
+    pork LEANHOG         level against 5 years   0.26  0.21  0.23  -0.24   0.62
+    pork LEANHOG       level against last year   0.57  0.52  0.28   0.25   1.22
+    pork LEANHOG   month change against season   0.04 -0.02  0.28  -0.24  -0.27
+    pork LEANHOG 3 month change against season   0.03 -0.02 -0.07  -0.13   0.18
+    pork LEANHOG 6 month change against season   0.38  0.33  0.26   0.23   0.61
+ bellies LEANHOG         level against 5 years   0.02 -0.03 -0.02  -0.45   0.51
+ bellies LEANHOG       level against last year   0.08  0.03  0.07  -0.48   0.64
+ bellies LEANHOG   month change against season  -0.07 -0.12  0.09  -0.31  -0.27
+ bellies LEANHOG 3 month change against season  -0.18 -0.23 -0.13  -0.54   0.09
+ bellies LEANHOG 6 month change against season   0.07  0.02  0.02  -0.49   1.11
+    hams LEANHOG         level against 5 years   0.28  0.23  0.18  -0.23   0.73
+    hams LEANHOG       level against last year   0.34  0.29 -0.04   0.02   1.09
+    hams LEANHOG   month change against season   0.06  0.01 -0.21   0.39  -0.08
+    hams LEANHOG 3 month change against season  -0.04 -0.09 -0.48   0.28   0.02
+    hams LEANHOG 6 month change against season   0.23  0.18 -0.13   0.70  -0.07
+    beef LIVECOW         level against 5 years   0.09  0.04 -0.05   0.34  -0.17
+    beef LIVECOW       level against last year   0.21  0.16  0.07   0.62  -0.26
+    beef LIVECOW   month change against season   0.10  0.03 -0.01   0.21  -0.12
+    beef LIVECOW 3 month change against season   0.22  0.17  0.20   0.36  -0.16
+    beef LIVECOW 6 month change against season   0.23  0.18  0.39   0.07  -0.00
+    beef FEEDCOW         level against 5 years   0.15  0.07 -0.05   0.52  -0.26
+    beef FEEDCOW       level against last year   0.29  0.21  0.02   0.81  -0.20
+    beef FEEDCOW   month change against season  -0.04 -0.14 -0.31   0.04  -0.11
+    beef FEEDCOW 3 month change against season   0.18  0.10 -0.25   0.62  -0.09
+    beef FEEDCOW 6 month change against season   0.45  0.37  0.42   0.33   0.35
+   butter BUTTER         level against 5 years   0.52 -1.39 -2.62  -1.19  -1.23
+   butter BUTTER       level against last year   0.86 -0.92 -3.19  -0.57  -0.51
+   butter BUTTER   month change against season   0.94 -1.41 -2.24  -0.65  -2.12
+   butter BUTTER 3 month change against season   0.75 -1.29 -1.58  -1.14  -1.39
+   butter BUTTER 6 month change against season   0.84 -0.84   NaN  -0.78  -0.91
+   cheese CHEESE         level against 5 years   0.09 -0.25   NaN  -0.42   0.00
+   cheese CHEESE       level against last year   0.00 -0.33   NaN  -0.21  -0.51
+   cheese CHEESE   month change against season  -0.06 -0.46   NaN   0.02  -0.98
+   cheese CHEESE 3 month change against season   0.09 -0.25   NaN   0.19  -0.77
+   cheese CHEESE 6 month change against season   0.38  0.05   NaN   0.26  -0.12
+           oj OJ         level against 5 years   0.43  0.01 -0.10   0.49    NaN
+           oj OJ       level against last year   0.48 -0.01 -0.12   0.53    NaN
+           oj OJ   month change against season   0.21 -0.38 -0.60   0.66    NaN
+           oj OJ 3 month change against season   0.53  0.04 -0.01   0.23    NaN
+           oj OJ 6 month change against season   0.60  0.15  0.08   0.43    NaN
+     chicken TSN         level against 5 years   0.18  0.15  0.29  -0.52   0.54
+     chicken TSN       level against last year   0.24  0.21  0.23  -0.85   1.04
+     chicken TSN   month change against season  -0.23 -0.28 -0.43  -0.50   0.19
+     chicken TSN 3 month change against season   0.01 -0.03  0.03  -0.60   0.39
+     chicken TSN 6 month change against season   0.17  0.15  0.21  -0.63   0.77
+        pork TSN         level against 5 years   0.03  0.01  0.04  -0.46   0.35
+        pork TSN       level against last year  -0.00 -0.02 -0.15  -0.32   0.46
+        pork TSN   month change against season   0.20  0.15 -0.05   0.61  -0.02
+        pork TSN 3 month change against season   0.04  0.01 -0.32   0.31   0.08
+        pork TSN 6 month change against season  -0.02 -0.05 -0.36   0.01   0.31
+level against 5 years | futures together [-0.09, -0.06, -0.45, 0.23] | shares together [0.07, 0.18, -0.54, 0.49]
+level against last year | futures together [0.18, -0.06, 0.23, 0.61] | shares together [0.11, 0.05, -0.63, 0.89]
+month change against season | futures together [-0.44, -0.3, -0.06, -1.09] | shares together [-0.09, -0.37, 0.09, 0.1]
+3 month change against season | futures together [-0.26, -0.26, 0.06, -0.64] | shares together [-0.03, -0.2, -0.14, 0.31]
+6 month change against season | futures together [0.23, 0.3, 0.15, 0.21] | shares together [0.06, -0.15, -0.26, 0.67]

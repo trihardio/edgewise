@@ -3,7 +3,7 @@ type: concept
 status: draft
 family: Quant
 aliases: ['Cointegration', 'Pairs trading', 'Engle-Granger', 'Johansen', 'Statistical arbitrage', 'Spread trading']
-detector: edgewise.quant.diagnostics:engle_granger, johansen, half_life
+detector: lemma.quant.diagnostics:engle_granger, johansen, half_life
 tags: [concept, quant, statistics, mean-reversion, pairs]
 source: claude
 updated: 2026-11-27
@@ -33,7 +33,7 @@ Use **Engle-Granger critical values**, not the plain ADF table. The regression p
 residual look most stationary, so the plain table is too optimistic.
 
 The weakness: **the answer depends on which asset is on the left.** Regress $y$ on $x$ and you can pass, regress $x$ on
-$y$ and you can fail. Asymptotically they agree, in a finite sample they do not. Edgewise reports both directions and
+$y$ and you can fail. Asymptotically they agree, in a finite sample they do not. Lemma reports both directions and
 calls the pair cointegrated when the better one has p below 0.05. It also finds only one relation, so it cannot handle
 a basket.
 
@@ -61,8 +61,8 @@ critical values are not chi-squared: they come from simulation tables (Osterwald
 Why use it: it treats all series alike (no "left-hand side" choice), it finds several relations in a basket of 3 or
 more, and it gives the weights $\beta$ directly.
 
-Costs: it needs a lot of data (Edgewise refuses under 250 common bars), and the rank is **sensitive to the number of
-lagged differences $k-1$ and to the deterministic terms**. Edgewise reports the rank for lags 1 to 3 so you can see
+Costs: it needs a lot of data (Lemma refuses under 250 common bars), and the rank is **sensitive to the number of
+lagged differences $k-1$ and to the deterministic terms**. Lemma reports the rank for lags 1 to 3 so you can see
 when the answer flips. Rank flipping with lag length means the relation is fragile. Do not trade it.
 
 | | Engle-Granger | Johansen |
@@ -76,7 +76,7 @@ when the answer flips. Rank flipping with lag length means the relation is fragi
 
 ## Trading the spread
 1. **Half-life.** Fit $s_{t+1} = a + b\,s_t + e$. Then the half-life is $\ln(0.5)/\ln(b)$ bars, valid for $0<b<1$.
-   Compare it with your holding limit. A half-life of 60 sessions is no use for an intraday plan. Edgewise returns
+   Compare it with your holding limit. A half-life of 60 sessions is no use for an intraday plan. Lemma returns
    nothing when $b$ is outside $(0,1)$, or when the half-life is more than half the history (that is drift, not a pull).
 2. **Z-score.** $z_t = (s_t - \bar s)/\sigma_s$. A common starting rule: enter at $|z| \ge 2$, exit at $z \approx 0$,
    stop at $|z| \ge 3$ or after about two half-lives. These are starting values to test, not measured edges.
@@ -126,9 +126,9 @@ Cointegration on IDX can still be measured and reported. Tradability is a separa
 Adjusted daily or intraday closes of every leg on a shared calendar, at least 100 bars (pair) or 250 bars (basket), and
 more is better.
 
-## In Edgewise
-- Functions: `engle_granger`, `johansen` and `half_life` in `src/edgewise/quant/diagnostics.py`. The continuous-time
-  fit `fit_ou` in `src/edgewise/quant/stochastic.py` is described in [[Stochastic Models]].
+## In Lemma
+- Functions: `engle_granger`, `johansen` and `half_life` in `src/lemma/quant/diagnostics.py`. The continuous-time
+  fit `fit_ou` in `src/lemma/quant/stochastic.py` is described in [[Stochastic Models]].
 - Quant tab, Tests section: Johansen on a basket of symbols (`/api/quant/coint`). Default basket in the UI is four
   IDX banks.
 - Stock analysis tab: not wired for cointegration (it uses the single-stock profile).

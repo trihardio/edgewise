@@ -6,7 +6,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from edgewise.forwardtest import idx_panel as ip
+from lemma.forwardtest import idx_panel as ip
 
 DAYS = pd.bdate_range("2026-01-01", "2026-12-22")
 NAMES = [f"S{i:03d}.JK" for i in range(40)]

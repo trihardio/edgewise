@@ -9,7 +9,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from edgewise.ta import volatility as vol
+from lemma.ta import volatility as vol
 
 SIGMA = 0.01  # per-bar volatility of the continuous path
 

@@ -3,7 +3,7 @@ type: concept
 status: draft
 family: Classical
 aliases: ['Cicil beli', 'Buy zones', 'Tranche entry', 'Closing stop', 'Breakdown stop', 'Action by price band', 'Trade states']
-detector: edgewise.research.quality:bands
+detector: lemma.research.quality:bands
 tags: [concept, classical, execution, risk]
 source: claude
 updated: 2026-11-26
@@ -21,7 +21,7 @@ The plan form used by the Indonesian research desks read on 2026-11-26 ([[Analys
 - **Action by price band** (the INOV memo): a table that says what to do in each price range, each with its condition.
 
 ## Objective detection rule
-`edgewise.research.quality.bands` builds the action table from closed daily bars:
+`lemma.research.quality.bands` builds the action table from closed daily bars:
 main support = the 60-session low, risk limit = the 250-session low, the middle zone = between the 20- and
 50-session averages, first target = the 60-session high, stretch = the 250-session high. Seven bands follow:
 limit risk, no new buying, buy zone (stop under main support), watch and hold, add only on proof, take part profit,
@@ -41,14 +41,14 @@ the strongest case against.
 - **Stop on a touch** against **stop on a close.** A touch stop loses less on a real breakdown and is shaken out by
   a dip. A closing stop survives the dip and loses more when the close is far below the level.
 - Averaging down into a falling stock is the opposite of adding to a winner. The desks do the first; the trend
-  strategies measured in Edgewise do the second.
+  strategies measured in Lemma do the second.
 
 ## Pitfalls
 - **Averaging down raises the loss when the stop is hit**, because every step was bought above it. With three equal
   steps the loss at the stop is the average of three distances, not the last one. Size each step so the whole
   position at the stop is within the risk limit in `config/risk.yaml`.
 - On IDX a stock can gap to its lower price limit, so a closing stop is not a guaranteed exit price.
-- The backtest engine's stops act on a touch. A closing stop is not an option of the DSL yet, so no Edgewise strategy
+- The backtest engine's stops act on a touch. A closing stop is not an option of the DSL yet, so no Lemma strategy
   result describes this plan form.
 
 ## Evidence

@@ -1,0 +1,78 @@
+{
+ "made_by": "scripts/research/round20/wire_miner_all.py",
+ "facts": [
+  "r",
+  "rm",
+  "rb",
+  "lc",
+  "hl",
+  "clv",
+  "up",
+  "dn",
+  "lh",
+  "ll",
+  "lqv",
+  "tk",
+  "tkus",
+  "tkasia",
+  "tkup",
+  "tkdn",
+  "nbuy",
+  "rus",
+  "ras",
+  "rv",
+  "sk",
+  "dv",
+  "am",
+  "fc",
+  "eff",
+  "fu",
+  "pr",
+  null,
+  null,
+  null,
+  null,
+  null,
+  "st",
+  "sq",
+  "bs",
+  "sz",
+  "ag",
+  "be",
+  "vo",
+  null,
+  null,
+  null
+ ],
+ "states": [
+  "breadth",
+  "btc100",
+  "mk30",
+  "alts",
+  "bvol",
+  "fund",
+  "disp",
+  "flow",
+  "act"
+ ],
+ "setting": {
+  "2026": {
+   "smooth": 5,
+   "band": 0.002,
+   "edge": false,
+   "past_sharpe": 1.532
+  },
+  "2027": {
+   "smooth": 1,
+   "band": 0.004,
+   "edge": false,
+   "past_sharpe": 1.585
+  }
+ },
+ "chosen_on": "2022 to 2026-12-21, before each 1 January",
+ "gross": {
+  "last": "2026-12-21",
+  "sum": 1548.33251953125,
+  "days": 1817
+ }
+}

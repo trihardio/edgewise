@@ -1,0 +1,34 @@
+step,versions,note
+a1_peers,32,"peer return and lag gap, top decile map"
+b1_world,333,"driver to basket map: t-stat, mean excess after a >1 sd up move"
+b2_ridge,3,"industry and stock ridge on world moves, 1, 3 and 5 sessions"
+a2_groups,96,named groups event map
+a3_groupbook,14,named group momentum books and 12 shuffles
+c1_msci,1,paths only
+c2_del,12,"entry close or open, 6 holds, splits"
+c3_local,6,"local index switches, exact dates"
+d1_auction,42,"close against day average, next session, by kind of day"
+b3_slow,8,commodity complex trend and next month of the linked names
+e1_confirm,24,link features inside the strong-stock list
+e2_confirm,16,strong stocks split by siblings' trend
+e3_herd,24,learned herds: tightness and trend
+d2_flowday,24,foreign flow on index days against ordinary days
+g1_ipo,1,sibling paths around a group listing
+f1_twins,36,"learned twins and named parents, catch-up"
+f2_twins,72,"partner jumped, stock did not"
+b4_rot,16,commodity rotation accounts and own-trend control
+b5_inputs,4,slow input and output prices to industries
+g2_spill,130,disclosure spill-over to siblings and twins
+c5_grid,36,"MSCI deletion book grid, 2007-2026"
+h3_sim,28,rank books with and without link facts
+h4_weight,6,dose of link score on 12 book shapes; 4 shuffles
+h5_groups,18,one family of link facts at a time
+c6_ftse,1,"FTSE exits 2025-26, unseen"
+c7_roll,30,rolling chain and luck checks of the index exit auction
+h6_neural,5,link dose on the paper neural score
+b6_shock,18,large overnight commodity moves into low-tick names
+s1_grid,48,"overnight commodity shock book, first grid"
+s2_grid,80,shock book with market and name gates
+i1_filter,4,index changes as a do-not-buy list
+i2_spread,9,links as a spread rule in the strong-stock book
+final,0,checks only

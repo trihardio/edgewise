@@ -3,7 +3,7 @@ type: concept
 status: draft
 family: Quant
 aliases: ['IVOL puzzle', 'Idiosyncratic risk puzzle', 'Residual volatility', 'Ang-Hodrick-Xing-Zhang']
-detector: edgewise.quant.capm.rolling_capm (column resid_vol); no DSL function
+detector: lemma.quant.capm.rolling_capm (column resid_vol); no DSL function
 tags: [concept, quant, anomaly, volatility, idx]
 source: claude
 updated: 2026-11-27
@@ -48,16 +48,16 @@ Mixed. All small studies; I read abstracts only.
 - A UGM thesis (2009-2019) says the effect is weaker after adjusting for time effects.
 So on IDX the sign depends on the estimator and the period. Do not assume the US result.
 
-## How it backs a confluence in Edgewise
+## How it backs a confluence in Lemma
 Hypothesis, and a weak one: it is a veto, not an entry.
 - Skip or down-rank names with a high residual volatility: for example `pct_rank(atr(14)/close*100, 250) > 80`, a proxy for
   total volatility, since the DSL has no beta-stripped version.
-- Edgewise already does this in effect: 52-Week v4/v6 use `pct_rank(atr_pct,250) < 67` and `atr_pct <= 6`
+- Lemma already does this in effect: 52-Week v4/v6 use `pct_rank(atr_pct,250) < 67` and `atr_pct <= 6`
   (strategies/idx-52w-high-hold-v4.yaml, [[IDX 52-Week High Hold]]). They were chosen to cut stop distance and tail losses,
   not for the IVOL anomaly, so any benefit here is not evidence for the anomaly.
 
-## In Edgewise
-- Function: `edgewise.quant.capm.rolling_capm` returns `beta` and `resid_vol` (per [[Low-Beta Anomaly]]); sorts live in
+## In Lemma
+- Function: `lemma.quant.capm.rolling_capm` returns `beta` and `resid_vol` (per [[Low-Beta Anomaly]]); sorts live in
   scripts/learn_capm.py. Not in the DSL.
 - Who reads it: screener (volatility rank), strategy-lab edge-critic (is the winner just high-vol names), backtest
   validator, research technicals as context.

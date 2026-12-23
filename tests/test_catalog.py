@@ -9,9 +9,9 @@ import pytest
 import yaml
 from fastapi.testclient import TestClient
 
-import edgewise.api.app as api
-from edgewise.strategies import catalog
-from edgewise.strategies.spec import load_spec
+import lemma.api.app as api
+from lemma.strategies import catalog
+from lemma.strategies.spec import load_spec
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = {"name": "Demo", "market": "crypto", "symbols": ["BINANCE:BTCUSDT"], "timeframe": "1h",

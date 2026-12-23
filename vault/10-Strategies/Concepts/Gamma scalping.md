@@ -3,7 +3,7 @@ type: concept
 status: draft
 family: Quant
 aliases: ['Gamma scalping', 'Delta-hedged straddle', 'Long gamma', 'Gamma trading', 'Scalping gamma']
-detector: edgewise.quant.gamma (Quant → Models → Gamma scalping; API /api/lab/gamma)
+detector: lemma.quant.gamma (Quant → Models → Gamma scalping; API /api/lab/gamma)
 tags: [concept, quant, options, volatility, variance-risk-premium, us]
 source: claude
 updated: 2026-12-05

@@ -144,7 +144,7 @@ What we learned:
 `data/cache/strategy-trash/idx-52w-high-hold-v5-20261126-034512.yaml`).
 
 Why v5 failed: the batch's value bucket is each stock's median value traded over its last 60 sessions
-(`src/edgewise/backtest/batch.py:215`), not at entry. Filtering on value at entry dropped small caps that later became
+(`src/lemma/backtest/batch.py:215`), not at entry. Filtering on value at entry dropped small caps that later became
 liquid by rallying: exit-rule trades +13.99% → +6.75% average, 21-60 session holds +1.64R → +0.72R.
 
 One change: `atr_pct <= 6`. In v4's OOS trades all 26 losses worse than -20% had a 3-ATR stop 17-28% below entry;
@@ -261,7 +261,7 @@ Measured in [[2026-12-10 IDX strategies round 12]] (tables: [[2026-12-10 IDX rou
 - **Entries in 2026** (closed by 2026-11-27): 87 trades, 17.2% wins, -0.336R a trade.
 
 ## Concepts used (linked 2026-12-05)
-From the rules' DSL calls, joined to the concept library (`config/concepts.yaml`, `python -m edgewise concepts`).
+From the rules' DSL calls, joined to the concept library (`config/concepts.yaml`, `python -m lemma concepts`).
 - `strategies/idx-52w-high-hold-v10.yaml`: [[Time-Series Momentum]] · [[High-Volume Return Premium]] · [[52-Week High Anchoring]]
 - `strategies/idx-52w-high-hold-v8.yaml`: [[Time-Series Momentum]] · [[High-Volume Return Premium]] · [[52-Week High Anchoring]]
 - `strategies/idx-52w-high-hold-v9.yaml`: [[Time-Series Momentum]] · [[High-Volume Return Premium]] · [[52-Week High Anchoring]]

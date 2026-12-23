@@ -1,5 +1,5 @@
 import { Component, lazy, Suspense, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
-import { api, useQuery, type Meta } from './api'
+import { api, useQuery, useSavedSince, type Meta } from './api'
 import { BookOpen } from 'lucide-react'
 import { AppMark, FunctionStrip, HUB } from './components/AppMenu'
 import { CommandLine } from './components/CommandLine'
@@ -9,6 +9,7 @@ import { ShortcutSheet } from './components/ShortcutSheet'
 import { ScanDialog } from './screener/ScanDialog'
 import { TickerTape } from './components/TickerTape'
 import { BreakingNews } from './components/BreakingNews'
+import { BigMoment } from './components/BigMoment'
 import { Notifications } from './components/Notifications'
 import { UpNext } from './components/UpNext'
 import { SymbolSearch } from './components/SymbolSearch'
@@ -103,6 +104,15 @@ function Sessions({ tz, now }: { tz: string; now: Date }) {
   )
 }
 
+/** Says when a screen is showing its last saved answer while the new one is on its way (api.ts useSavedSince). */
+function SavedNote({ tz }: { tz: string }) {
+  const at = useSavedSince()
+  if (!at) return null
+  const day = (t: number) => new Date(t).toLocaleDateString('en-GB', { timeZone: tz, day: 'numeric', month: 'short' })
+  const time = new Date(at).toLocaleTimeString('en-GB', { timeZone: tz, hour: '2-digit', minute: '2-digit' })
+  return <span className="site-saved" role="status" title="These figures were saved the last time this screen loaded. New ones replace them as soon as they arrive.">Saved {day(at) === day(Date.now()) ? '' : `${day(at)}, `}{time} · updating</span>
+}
+
 /** On every screen except the chart (which has TradingView's toolbar): the name (back to the hub), the command line,
  *  alerts, the markets' sessions, Explain mode and Pip; under them the function strip with every screen. */
 function TopBar({ meta }: { meta: Meta }) {
@@ -119,6 +129,7 @@ function TopBar({ meta }: { meta: Meta }) {
       </button>
       <CommandLine meta={meta} />
       <div className="site-end">
+        <SavedNote tz={tz} />
         <UpNext tz={tz} />
         <BreakingNews />
         <Notifications />
@@ -204,6 +215,7 @@ export default function App() {
       <TickerTape />
       <SymbolSearch meta={m} />
       <ScanPopup meta={m} />
+      <BigMoment />
       <ShortcutSheet />
       <GlobalKeys meta={m} />
       <Suspense fallback={null}><Theo /></Suspense>

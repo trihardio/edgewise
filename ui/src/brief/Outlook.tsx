@@ -1,5 +1,5 @@
 // Brief → Daily view: what is measurably predictable about the IHSG's next session and what is not
-// (src/edgewise/brief/outlook.py; study: vault/40-Backtests/2026-11-25 IDX Brief outlook study.md). Every rate
+// (src/lemma/brief/outlook.py; study: vault/40-Backtests/2026-11-25 IDX Brief outlook study.md). Every rate
 // carries its sample size, and a "no edge" finding is shown as plainly as a number.
 import type { Brief } from '../api'
 import { More } from '../components/ui'

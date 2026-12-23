@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "./scripts/research/round20/check_flow_machine/run.py", line 125, in <module>
+    main(sys.argv[1])
+    ~~~~^^^^^^^^^^^^^
+  File "./scripts/research/round20/check_flow_machine/run.py", line 101, in main
+    M.X[:, M.feats.index(k)] = np.nan_to_num(v)
+    ~~~^^^^^^^^^^^^^^^^^^^^^
+ValueError: assignment destination is read-only

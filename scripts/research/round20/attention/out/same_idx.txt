@@ -1,0 +1,9 @@
+heavy: 2 jobs are running, waiting for a turn
+scripts/research/round20/attention/returns_idx_watched_breakouts.csv: different (compared with 69 of 69 files)
+                                          book  daily  weekly  days
+review_rescue_stocks/returns_rescue_splice.csv   0.43    0.55  1926
+ review_rescue_stocks/returns_trend_splice.csv   0.41    0.53  1926
+     review_idx52w/returns_rebuilt_best_40.csv   0.46    0.53  1926
+     rescue_stocks/returns_idx_rescue_book.csv   0.40    0.53  1920
+            idx52w/returns_leaders_rolling.csv   0.45    0.51  1926
+rescue_stocks/returns_idx_trend_state_book.csv   0.41    0.50  1920

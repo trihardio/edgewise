@@ -1,0 +1,658 @@
+script,what,version,cagr_pct,over_tbill_pct,sharpe_over_tbill,max_dd_pct,worst_day_pct,by_year
+r3,"spot against perp, one to three short venues",simple bn 10,10.54,6.64,3.73,1.84,-0.71,36.5 -0.4 8.2 12.8 5.4 3.3
+r3,"spot against perp, one to three short venues",simple bn 20,11.2,7.25,3.15,1.62,-1.11,39.8 0.2 8.1 12.6 6.3 3.4
+r3,"spot against perp, one to three short venues",simple by 10,12.31,8.23,5.91,0.8,-0.19,40.7 1.7 10.1 17.3 4.0 3.3
+r3,"spot against perp, one to three short venues",simple by 20,9.58,5.76,5.8,0.74,-0.21,25.8 1.6 9.1 14.9 3.6 3.4
+r3,"spot against perp, one to three short venues",simple hl 10,7.62,3.95,4.74,0.18,-0.18,0.0 2.1 9.6 24.3 6.8 3.9
+r3,"spot against perp, one to three short venues",simple hl 20,6.81,3.2,4.78,0.09,-0.08,0.0 2.1 7.8 21.2 6.5 3.8
+r3,"spot against perp, one to three short venues",simple bn+by 10,12.21,8.14,5.23,1.06,-0.28,45.9 0.5 9.1 15.6 3.6 3.0
+r3,"spot against perp, one to three short venues",simple bn+by 20,12.27,8.19,4.7,1.17,-0.48,45.8 0.5 9.1 14.9 4.5 3.3
+r3,"spot against perp, one to three short venues",simple all3 10,14.18,9.89,6.1,1.06,-0.27,45.9 0.5 10.1 23.1 6.2 3.7
+r3,"spot against perp, one to three short venues",simple all3 20,14.04,9.77,4.07,1.61,-1.11,45.8 0.5 9.6 20.2 8.5 3.8
+r3,"spot against perp, one to three short venues",model bn 10,11.4,7.48,1.86,3.4,-2.23,42.4 -1.8 6.6 12.4 8.3 4.2
+r3,"spot against perp, one to three short venues",model bn 20,11.38,7.41,3.14,1.63,-1.1,43.3 -0.5 6.7 12.5 6.3 3.9
+r3,"spot against perp, one to three short venues",model by 10,12.44,8.35,5.99,0.73,-0.25,42.3 2.7 9.1 15.9 4.2 3.8
+r3,"spot against perp, one to three short venues",model by 20,9.31,5.52,5.67,1.35,-0.18,25.3 1.1 8.2 14.2 4.3 3.6
+r3,"spot against perp, one to three short venues",model hl 10,7.89,4.21,5.23,0.22,-0.22,0.0 2.1 9.5 25.0 7.4 4.3
+r3,"spot against perp, one to three short venues",model hl 20,7.2,3.56,5.24,0.13,-0.11,0.0 2.1 7.8 22.5 7.4 4.1
+r3,"spot against perp, one to three short venues",model bn+by 10,12.86,8.79,2.18,3.4,-2.2,46.3 -0.4 8.0 14.6 8.7 4.3
+r3,"spot against perp, one to three short venues",model bn+by 20,12.46,8.38,3.51,1.58,-1.11,46.3 0.4 7.9 14.1 6.5 3.9
+r3,"spot against perp, one to three short venues",model all3 10,14.0,9.73,6.09,1.03,-0.31,46.3 -0.4 8.4 22.2 6.9 5.1
+r3,"spot against perp, one to three short venues",model all3 20,13.61,9.38,6.11,1.13,-0.3,46.3 0.4 8.3 19.6 6.9 4.5
+r4,perp against perp,simple bn-by 10 14,2.29,-0.92,-0.14,14.09,-2.45,14.7 -6.3 -5.4 0.9 25.0 -10.9
+r4,perp against perp,simple bn-by 20 14,1.33,-2.0,-0.53,8.47,-1.78,9.4 -4.2 -1.9 1.6 9.9 -5.8
+r4,perp against perp,simple bn-by 10 7,6.45,3.09,0.45,11.31,-2.46,16.4 -1.3 1.3 5.3 25.2 -5.7
+r4,perp against perp,simple bn-by 20 30,-4.49,-7.91,-2.05,29.72,-1.81,5.2 -10.9 -8.8 -4.5 7.0 -12.7
+r4,perp against perp,simple pp3 10 14,6.87,3.46,0.53,11.65,-2.38,14.7 -6.3 5.9 12.4 27.1 -9.0
+r4,perp against perp,simple pp3 20 14,3.79,0.39,0.11,7.05,-1.76,9.4 -4.2 4.3 11.2 8.0 -5.0
+r4,perp against perp,simple pp3 10 7,10.54,6.83,1.07,10.94,-2.47,16.4 -1.3 12.6 17.6 25.4 -5.2
+r4,perp against perp,simple pp3 20 30,-0.15,-3.48,-0.93,16.84,-1.75,5.2 -10.9 -2.2 5.8 10.3 -7.4
+r4,perp against perp,simple spot3+pp3 10 14,12.09,8.22,1.28,10.9,-2.38,41.0 -6.2 9.8 17.6 24.6 -7.8
+r4,perp against perp,simple spot3+pp3 20 14,9.92,6.14,1.67,6.51,-1.79,43.3 -4.0 8.1 13.8 8.7 -4.9
+r4,perp against perp,simple spot3+pp3 10 7,15.54,11.27,1.68,10.79,-2.47,47.1 -1.4 12.6 17.8 28.1 -4.7
+r4,perp against perp,simple spot3+pp3 20 30,7.06,3.51,0.89,10.98,-1.82,40.1 -8.8 2.4 11.6 10.4 -7.1
+r4,perp against perp,model14 bn-by 10 14,9.13,5.5,0.99,6.26,-2.5,15.4 -2.3 3.1 9.4 35.2 -2.5
+r4,perp against perp,model14 bn-by 20 14,6.48,2.94,0.91,5.92,-1.44,9.6 -0.6 4.1 8.0 23.2 -4.0
+r4,perp against perp,model14 bn-by 10 7,11.68,7.81,1.37,5.74,-2.58,13.9 1.2 5.1 9.9 44.8 -0.4
+r4,perp against perp,model14 bn-by 20 30,0.44,-2.9,-0.85,11.94,-1.66,6.8 -9.7 -0.0 5.7 12.1 -10.2
+r4,perp against perp,model14 pp3 10 14,12.93,8.91,1.67,6.82,-2.49,15.4 -2.3 16.5 23.1 30.8 -3.1
+r4,perp against perp,model14 pp3 20 14,10.0,6.19,1.92,5.25,-1.46,9.6 -0.6 13.0 19.1 22.8 -2.6
+r4,perp against perp,model14 pp3 10 7,15.9,11.53,2.0,5.98,-2.58,13.9 1.2 20.6 20.0 44.3 -0.6
+r4,perp against perp,model14 pp3 20 30,4.74,1.3,0.38,11.55,-1.64,6.8 -9.7 7.2 17.1 18.0 -8.0
+r4,perp against perp,model14 spot3+pp3 10 14,17.78,13.14,2.3,5.17,-2.79,46.1 -4.3 16.6 21.7 33.7 -0.8
+r4,perp against perp,model14 spot3+pp3 20 14,14.65,10.34,3.11,5.34,-1.46,44.2 -2.6 13.2 19.0 21.5 -2.5
+r4,perp against perp,model14 spot3+pp3 10 7,19.9,14.91,2.67,5.86,-2.55,45.7 -0.1 20.5 20.3 39.2 -0.5
+r4,perp against perp,model14 spot3+pp3 20 30,11.87,7.89,2.26,8.54,-1.65,44.4 -3.5 9.3 17.6 16.4 -7.0
+r5,ridge and boosting models of the pair gain,spot ridge 14 10,12.12,8.06,4.72,3.42,-0.48,40.4 -2.7 8.3 24.0 4.2 2.9
+r5,ridge and boosting models of the pair gain,spot ridge 14 20,12.48,8.38,5.29,1.54,-0.31,43.3 -1.0 7.8 20.5 5.0 3.5
+r5,ridge and boosting models of the pair gain,spot ridge 30 10,12.19,8.13,4.94,1.8,-0.53,40.8 1.2 6.3 22.6 3.2 2.8
+r5,ridge and boosting models of the pair gain,spot ridge 30 20,12.25,8.18,5.35,1.53,-0.29,40.6 0.8 7.6 20.2 4.5 3.4
+r6,"signals and models, forced closes","spot s7 {'slots': 20, 'hold': 30}",13.81,9.58,3.98,1.7,-1.11,45.8 0.4 9.6 20.3 7.5 3.5
+r6,"signals and models, forced closes","spot s7 {'slots': 20, 'hold': 20}",14.25,9.95,4.65,1.19,-0.88,45.5 1.7 9.7 21.0 7.8 3.7
+r6,"signals and models, forced closes","spot s7 {'slots': 10, 'hold': 20}",14.19,9.89,6.19,0.6,-0.27,46.0 1.2 10.3 22.7 5.3 4.0
+r6,"signals and models, forced closes","spot s14 {'slots': 20, 'hold': 30}",14.08,9.8,5.14,0.93,-0.62,47.1 0.8 9.4 20.3 7.2 4.0
+r6,"signals and models, forced closes","spot s14 {'slots': 20, 'hold': 20}",14.02,9.74,6.2,0.48,-0.25,47.8 2.1 9.0 20.2 5.8 3.7
+r6,"signals and models, forced closes","spot s14 {'slots': 10, 'hold': 20}",14.67,10.32,6.24,0.57,-0.19,48.3 2.0 10.6 22.9 5.6 3.5
+r6,"signals and models, forced closes","spot s3 {'slots': 20, 'hold': 30}",12.95,8.82,3.51,2.92,-1.12,46.0 -1.9 8.9 19.8 7.1 2.6
+r6,"signals and models, forced closes","spot s3 {'slots': 20, 'hold': 20}",13.68,9.45,5.06,0.82,-0.6,46.3 1.2 9.0 20.2 6.2 3.5
+r6,"signals and models, forced closes","spot s3 {'slots': 10, 'hold': 20}",13.49,9.28,5.67,0.99,-0.29,44.7 0.7 9.8 22.2 4.3 3.6
+r6,"signals and models, forced closes","spot v30 {'slots': 20, 'hold': 30}",13.4,9.2,5.96,1.36,-0.3,45.6 0.2 8.3 19.6 6.9 4.1
+r6,"signals and models, forced closes","spot v30 {'slots': 20, 'hold': 20}",13.13,8.96,5.89,1.18,-0.3,45.2 0.7 8.1 19.1 6.3 3.6
+r6,"signals and models, forced closes","spot v30 {'slots': 10, 'hold': 20}",13.09,8.92,5.7,0.89,-0.31,45.1 0.1 8.8 20.7 4.8 3.5
+r6,"signals and models, forced closes","spot v14 {'slots': 20, 'hold': 30}",13.76,9.53,3.89,1.55,-1.12,46.5 -0.4 8.3 19.5 8.9 4.0
+r6,"signals and models, forced closes","spot v14 {'slots': 20, 'hold': 20}",13.86,9.62,3.94,1.55,-1.12,46.3 -0.4 9.4 19.8 8.5 3.9
+r6,"signals and models, forced closes","spot v14 {'slots': 10, 'hold': 20}",14.16,9.88,4.04,1.69,-1.09,47.4 -0.9 9.7 21.4 7.8 4.2
+r6,"signals and models, forced closes","spot s7+gap {'slots': 20, 'hold': 30}",13.86,9.61,5.54,1.51,-0.24,45.2 0.1 9.5 20.9 7.6 4.0
+r6,"signals and models, forced closes","spot s7 leave0 {'slots': 20, 'hold': 30, 'leave': 0}",14.06,9.79,4.08,1.7,-1.12,45.8 0.6 9.9 20.0 7.9 4.2
+r6,"signals and models, forced closes","spot s7 leave1 {'slots': 20, 'hold': 30, 'leave': 1}",13.46,9.27,3.86,1.66,-1.11,45.7 0.5 9.9 19.8 6.8 2.5
+r6,"signals and models, forced closes","pp pair-ridge {'slots': 20, 'hold': 7}",3.04,-0.39,-0.28,6.71,-1.06,0.0 1.5 10.6 9.4 -1.5 -1.4
+r6,"signals and models, forced closes","pp pair-ridge {'slots': 20, 'hold': 14}",1.97,-1.43,-0.88,11.0,-0.91,0.0 0.9 10.4 10.3 -6.9 -1.9
+r6,"signals and models, forced closes","pp s7 {'slots': 20, 'hold': 7}",-13.83,-18.22,-5.12,61.42,-2.42,1.2 -2.4 6.2 -0.2 -33.5 -40.5
+r6,"signals and models, forced closes","pp v14 {'slots': 20, 'hold': 7}",-0.12,-3.49,-1.49,26.34,-1.3,2.1 1.4 11.5 12.3 -12.8 -12.3
+r6,"signals and models, forced closes","pp pair-ridge {'slots': 20, 'hold': 7}",3.99,0.53,0.62,0.81,-0.57,0.0 1.5 7.1 7.9 5.1 2.3
+r6,"signals and models, forced closes","pp pair-ridge {'slots': 20, 'hold': 14}",4.3,0.82,0.94,0.87,-0.5,0.0 1.5 7.0 8.3 6.3 2.4
+r6,"signals and models, forced closes","pp s7 {'slots': 20, 'hold': 7}",3.19,-0.25,-0.26,1.79,-0.57,3.4 1.2 6.1 6.6 1.9 -0.2
+r6,"signals and models, forced closes","pp v14 {'slots': 20, 'hold': 7}",4.55,1.06,1.36,0.98,-0.58,2.8 1.9 7.5 7.6 4.4 2.8
+r7,"spot leg on Gate, KuCoin, Bybit","binance spot s7 {'slots': 10, 'hold': 20}",14.19,9.89,6.19,0.6,-0.27,46.0 1.2 10.3 22.7 5.3 4.0
+r7,"spot leg on Gate, KuCoin, Bybit","binance spot s7 {'slots': 20, 'hold': 20}",14.25,9.95,4.65,1.19,-0.88,45.5 1.7 9.7 21.0 7.8 3.7
+r7,"spot leg on Gate, KuCoin, Bybit","binance spot s7 {'slots': 20, 'hold': 10}",14.17,9.87,6.33,0.45,-0.24,49.1 2.2 9.4 19.7 5.6 3.8
+r7,"spot leg on Gate, KuCoin, Bybit","binance spot s14 {'slots': 10, 'hold': 20}",14.67,10.32,6.24,0.57,-0.19,48.3 2.0 10.6 22.9 5.6 3.5
+r7,"spot leg on Gate, KuCoin, Bybit","binance spot s14 {'slots': 20, 'hold': 20}",14.02,9.74,6.2,0.48,-0.25,47.8 2.1 9.0 20.2 5.8 3.7
+r7,"spot leg on Gate, KuCoin, Bybit","binance spot s14 {'slots': 20, 'hold': 10}",14.14,9.85,6.16,0.43,-0.24,51.5 2.3 9.2 19.1 4.9 3.2
+r7,"spot leg on Gate, KuCoin, Bybit","other spot s7 {'slots': 10, 'hold': 20}",11.2,7.23,4.69,0.95,-0.48,2.3 2.0 6.3 19.9 17.7 19.6
+r7,"spot leg on Gate, KuCoin, Bybit","other spot s7 {'slots': 20, 'hold': 20}",9.98,6.13,3.73,1.52,-0.54,1.2 2.0 5.9 16.7 16.5 18.0
+r7,"spot leg on Gate, KuCoin, Bybit","other spot s7 {'slots': 20, 'hold': 10}",9.99,6.15,2.84,1.57,-1.57,1.1 2.1 5.5 16.7 16.3 18.8
+r7,"spot leg on Gate, KuCoin, Bybit","other spot s14 {'slots': 10, 'hold': 20}",10.95,7.02,3.73,1.65,-0.7,2.1 1.9 5.8 19.4 17.4 19.7
+r7,"spot leg on Gate, KuCoin, Bybit","other spot s14 {'slots': 20, 'hold': 20}",9.46,5.66,3.58,1.81,-0.57,1.1 2.0 5.6 16.9 13.2 18.3
+r7,"spot leg on Gate, KuCoin, Bybit","other spot s14 {'slots': 20, 'hold': 10}",8.8,5.06,2.9,2.13,-0.7,0.9 2.1 5.2 16.0 12.5 16.3
+r7,"spot leg on Gate, KuCoin, Bybit","all spot s7 {'slots': 10, 'hold': 20}",18.59,13.68,7.24,1.63,-1.4,46.0 1.2 9.8 25.8 14.2 17.6
+r7,"spot leg on Gate, KuCoin, Bybit","all spot s7 {'slots': 20, 'hold': 20}",18.24,13.39,6.13,0.99,-0.73,45.5 1.7 9.5 22.6 16.2 16.6
+r7,"spot leg on Gate, KuCoin, Bybit","all spot s7 {'slots': 20, 'hold': 10}",18.79,13.86,5.53,1.72,-1.58,49.1 2.2 9.8 20.7 14.6 19.5
+r7,"spot leg on Gate, KuCoin, Bybit","all spot s14 {'slots': 10, 'hold': 20}",19.3,14.28,6.89,1.65,-1.38,48.3 1.9 10.5 25.4 12.8 20.1
+r7,"spot leg on Gate, KuCoin, Bybit","all spot s14 {'slots': 20, 'hold': 20}",18.47,13.58,7.37,0.81,-0.54,47.8 2.0 9.1 22.7 13.7 18.6
+r7,"spot leg on Gate, KuCoin, Bybit","all spot s14 {'slots': 20, 'hold': 10}",18.2,13.36,6.28,1.61,-0.8,51.5 2.3 9.3 21.0 12.0 16.8
+r9,"staked ETH and SOL, coin-margined shorts","staked s7 {'slots': 3, 'hold': 30, 'leave': 0.5, 'majcap': 1.0}",9.98,6.13,4.81,1.09,-1.04,29.0 1.2 6.3 14.7 6.0 4.0
+r9,"staked ETH and SOL, coin-margined shorts","staked s7 {'slots': 3, 'hold': 60, 'leave': 0, 'majcap': 1.0}",9.82,5.98,4.6,1.23,-1.16,28.7 0.9 6.3 15.8 4.7 4.0
+r9,"staked ETH and SOL, coin-margined shorts","staked s7 {'slots': 3, 'hold': 60, 'leave': 0.5, 'majcap': 1.0}",9.36,5.56,4.32,1.14,-0.91,28.7 0.3 5.8 14.1 5.5 3.2
+r9,"staked ETH and SOL, coin-margined shorts","staked s14 {'slots': 3, 'hold': 30, 'leave': 0.5, 'majcap': 1.0}",10.12,6.26,4.92,1.19,-1.13,29.1 1.6 6.4 14.9 6.0 3.9
+r9,"staked ETH and SOL, coin-margined shorts","staked s14 {'slots': 3, 'hold': 60, 'leave': 0, 'majcap': 1.0}",9.66,5.84,4.41,1.39,-1.31,28.1 0.9 6.1 16.0 4.0 4.2
+r9,"staked ETH and SOL, coin-margined shorts","staked s14 {'slots': 3, 'hold': 60, 'leave': 0.5, 'majcap': 1.0}",9.5,5.69,4.45,1.01,-0.96,28.1 0.5 5.6 15.0 5.4 3.7
+r9,"staked ETH and SOL, coin-margined shorts","staked s30 {'slots': 3, 'hold': 30, 'leave': 0.5, 'majcap': 1.0}",10.44,6.55,5.1,1.17,-1.12,28.3 2.0 7.7 16.4 5.9 3.6
+r9,"staked ETH and SOL, coin-margined shorts","staked s30 {'slots': 3, 'hold': 60, 'leave': 0, 'majcap': 1.0}",9.78,5.95,4.57,1.36,-1.29,28.3 1.0 6.1 16.1 4.4 4.1
+r9,"staked ETH and SOL, coin-margined shorts","staked s30 {'slots': 3, 'hold': 60, 'leave': 0.5, 'majcap': 1.0}",9.51,5.7,4.49,1.0,-0.96,28.3 0.7 6.0 14.6 5.4 3.4
+r9,"staked ETH and SOL, coin-margined shorts","plain s7 {'slots': 3, 'hold': 30, 'leave': 0.5, 'majcap': 1.0}",9.95,6.1,5.39,0.98,-0.34,29.0 1.2 6.8 14.5 6.1 3.3
+r9,"staked ETH and SOL, coin-margined shorts","plain s7 {'slots': 3, 'hold': 60, 'leave': 0, 'majcap': 1.0}",9.78,5.95,5.19,1.14,-0.34,28.7 0.9 7.0 13.8 6.3 3.3
+r9,"staked ETH and SOL, coin-margined shorts","plain s7 {'slots': 3, 'hold': 60, 'leave': 0.5, 'majcap': 1.0}",9.35,5.55,4.76,1.14,-0.34,28.7 0.3 6.5 13.9 5.6 2.5
+r9,"staked ETH and SOL, coin-margined shorts","plain s14 {'slots': 3, 'hold': 30, 'leave': 0.5, 'majcap': 1.0}",10.04,6.18,5.54,0.79,-0.34,29.1 1.6 6.9 14.2 6.2 3.5
+r9,"staked ETH and SOL, coin-margined shorts","plain s14 {'slots': 3, 'hold': 60, 'leave': 0, 'majcap': 1.0}",9.69,5.87,5.21,0.87,-0.34,28.1 0.9 6.7 13.4 6.5 3.7
+r9,"staked ETH and SOL, coin-margined shorts","plain s14 {'slots': 3, 'hold': 60, 'leave': 0.5, 'majcap': 1.0}",9.54,5.72,5.02,0.9,-0.34,28.1 0.5 6.2 14.3 6.2 3.2
+r9,"staked ETH and SOL, coin-margined shorts","plain s30 {'slots': 3, 'hold': 30, 'leave': 0.5, 'majcap': 1.0}",10.44,6.55,5.85,0.59,-0.34,28.3 2.0 8.1 15.9 6.1 3.5
+r9,"staked ETH and SOL, coin-margined shorts","plain s30 {'slots': 3, 'hold': 60, 'leave': 0, 'majcap': 1.0}",9.94,6.09,5.43,0.74,-0.34,28.3 1.0 6.5 14.9 6.5 3.6
+r9,"staked ETH and SOL, coin-margined shorts","plain s30 {'slots': 3, 'hold': 60, 'leave': 0.5, 'majcap': 1.0}",9.66,5.84,5.15,0.96,-0.34,28.3 0.7 6.4 14.9 6.0 3.0
+r9,"staked ETH and SOL, coin-margined shorts","staked+ s7 {'slots': 7, 'hold': 30, 'leave': 0.5, 'majcap': 1.0}",9.08,5.3,5.3,0.58,-0.5,25.4 1.6 6.6 12.3 5.3 4.0
+r9,"staked ETH and SOL, coin-margined shorts","staked+ s7 {'slots': 7, 'hold': 60, 'leave': 0, 'majcap': 1.0}",8.79,5.04,4.97,0.66,-0.53,24.8 1.3 6.3 12.3 5.0 3.7
+r9,"staked ETH and SOL, coin-margined shorts","staked+ s7 {'slots': 7, 'hold': 60, 'leave': 0.5, 'majcap': 1.0}",8.34,4.63,4.49,0.66,-0.49,24.8 0.9 5.7 11.8 4.6 3.1
+r9,"staked ETH and SOL, coin-margined shorts","staked+ s14 {'slots': 7, 'hold': 30, 'leave': 0.5, 'majcap': 1.0}",8.98,5.21,5.35,0.55,-0.53,24.8 1.8 6.4 12.3 5.3 3.9
+r9,"staked ETH and SOL, coin-margined shorts","staked+ s14 {'slots': 7, 'hold': 60, 'leave': 0, 'majcap': 1.0}",8.77,5.02,5.07,0.65,-0.53,24.4 1.3 6.3 12.4 5.1 3.9
+r9,"staked ETH and SOL, coin-margined shorts","staked+ s14 {'slots': 7, 'hold': 60, 'leave': 0.5, 'majcap': 1.0}",8.51,4.78,4.76,0.62,-0.49,24.4 1.1 5.7 12.2 4.9 3.4
+r9,"staked ETH and SOL, coin-margined shorts","staked+ s30 {'slots': 7, 'hold': 30, 'leave': 0.5, 'majcap': 1.0}",9.04,5.26,5.27,0.59,-0.53,24.5 2.2 6.8 12.7 5.1 3.6
+r9,"staked ETH and SOL, coin-margined shorts","staked+ s30 {'slots': 7, 'hold': 60, 'leave': 0, 'majcap': 1.0}",8.76,5.01,5.0,0.59,-0.53,24.1 1.5 6.4 12.0 5.1 4.1
+r9,"staked ETH and SOL, coin-margined shorts","staked+ s30 {'slots': 7, 'hold': 60, 'leave': 0.5, 'majcap': 1.0}",8.5,4.77,4.73,0.54,-0.49,24.1 1.3 6.3 11.9 4.5 3.5
+r10,"swap, hurdle, gap in the score","base s14 {'slots': 10, 'hold': 20}",19.35,14.32,7.29,1.64,-1.39,48.3 1.9 10.5 25.6 13.1 19.9
+r10,"swap, hurdle, gap in the score","swap {'slots': 10, 'hold': 20, 'swap': 0}",17.44,12.72,4.73,1.98,-1.08,44.6 1.7 9.5 20.2 13.4 17.8
+r10,"swap, hurdle, gap in the score","swap {'slots': 10, 'hold': 20, 'swap': 0.005}",19.82,14.72,5.93,1.58,-1.27,49.9 1.8 10.7 23.9 16.1 19.8
+r10,"swap, hurdle, gap in the score","swap {'slots': 10, 'hold': 20, 'swap': 0.01}",20.3,15.12,6.68,1.18,-1.11,53.0 1.9 10.9 25.4 15.7 18.8
+r10,"swap, hurdle, gap in the score","swap {'slots': 10, 'hold': 20, 'swap': 0.02}",20.91,15.62,7.01,1.5,-1.11,55.3 2.0 10.6 28.4 13.4 20.3
+r10,"swap, hurdle, gap in the score","swap s30 {'slots': 10, 'hold': 20, 'swap': 0.01}",19.84,14.73,7.81,0.53,-0.39,52.4 2.6 10.6 24.8 15.2 17.1
+r10,"swap, hurdle, gap in the score","swap s7 {'slots': 10, 'hold': 20, 'swap': 0.01}",21.23,15.99,3.07,3.13,-3.09,53.7 1.2 10.1 26.3 21.4 18.7
+r10,"swap, hurdle, gap in the score","hurdle {'slots': 10, 'hold': 20, 'hurdle': 2}",19.47,14.42,7.41,1.67,-1.45,48.3 2.3 10.7 24.6 14.1 19.8
+r10,"swap, hurdle, gap in the score","hurdle {'slots': 10, 'hold': 20, 'hurdle': 3}",19.92,14.8,6.92,1.51,-0.91,48.3 2.4 10.1 24.3 16.9 20.3
+r10,"swap, hurdle, gap in the score","gap in score {'slots': 10, 'hold': 20, 'swap': 0.01}",18.88,13.94,4.71,1.46,-0.71,51.4 0.3 8.0 25.7 19.1 13.0
+r10,"swap, hurdle, gap in the score","gap in score {'slots': 10, 'hold': 20, 'swap': 0.01}",20.77,15.5,7.14,1.29,-1.08,51.9 2.4 10.4 28.6 17.1 17.8
+r10,"swap, hurdle, gap in the score","mix s7 s14 s30 {'slots': 10, 'hold': 20, 'swap': 0.01}",20.29,15.1,7.48,0.77,-0.77,53.5 1.9 10.3 26.0 16.8 17.4
+r10,"swap, hurdle, gap in the score","slots {'slots': 5, 'hold': 20, 'swap': 0.01}",21.89,16.45,5.5,3.64,-1.59,57.7 1.1 10.1 28.5 19.4 19.5
+r10,"swap, hurdle, gap in the score","slots {'slots': 7, 'hold': 20, 'swap': 0.01}",21.26,15.93,5.99,2.05,-1.8,53.6 1.2 10.4 27.8 17.4 21.4
+r10,"swap, hurdle, gap in the score","slots {'slots': 15, 'hold': 20, 'swap': 0.01}",19.46,14.42,6.61,1.06,-0.74,51.2 2.0 10.1 24.5 14.0 18.6
+r10,"swap, hurdle, gap in the score","slots {'slots': 30, 'hold': 20, 'swap': 0.01}",17.46,12.72,6.38,0.81,-0.81,45.6 2.1 9.0 21.7 12.2 16.9
+r10,"swap, hurdle, gap in the score","majcap {'slots': 10, 'hold': 20, 'swap': 0.01, 'majcap': 1}",20.39,15.19,6.76,1.41,-1.11,52.7 2.0 10.4 26.1 16.0 18.9
+r10,"swap, hurdle, gap in the score","majcap {'slots': 10, 'hold': 20, 'swap': 0.01, 'majcap': 5}",20.32,15.14,6.41,1.66,-1.15,54.7 1.5 11.1 27.1 13.5 18.5
+r10,"swap, hurdle, gap in the score","pair ridge 20 {'slots': 10, 'hold': 20, 'swap': None}",15.6,11.13,5.57,5.21,-1.29,41.6 -1.3 7.2 24.3 8.1 17.0
+r10,"swap, hurdle, gap in the score","pair ridge 20 {'slots': 10, 'hold': 20, 'swap': 0.01}",17.19,12.49,5.86,3.22,-0.59,47.8 -2.5 7.0 27.7 11.6 16.1
+r10,"swap, hurdle, gap in the score","pair ridge 40 {'slots': 10, 'hold': 40, 'swap': None}",16.15,11.61,4.73,4.67,-1.22,42.0 1.2 5.0 22.0 12.8 16.5
+r10,"swap, hurdle, gap in the score","pair ridge 40 {'slots': 10, 'hold': 40, 'swap': 0.01}",17.17,12.47,5.96,2.14,-0.61,42.5 0.5 6.1 27.4 13.0 16.6
+r11,without the best coins,"without the 10 best coins of 2025-26 {'slots': 10, 'hold': 20, 'swap': 0.02}",19.0,14.03,6.19,1.47,-1.2,55.3 2.0 10.8 25.0 9.7 16.0
+r12,"leave on a discount, slots, hold","s7 gx {'slots': 10, 'hold': 20, 'swap': 0.02, 'gx': None}",20.14,15.06,3.4,3.29,-2.18,55.5 1.1 10.6 26.2 15.7 16.6
+r12,"leave on a discount, slots, hold","s7 gx {'slots': 10, 'hold': 20, 'swap': 0.02, 'gx': 0.005}",18.32,13.46,6.11,1.65,-1.47,55.9 1.5 10.6 26.3 10.5 10.7
+r12,"leave on a discount, slots, hold","s7 gx {'slots': 10, 'hold': 20, 'swap': 0.02, 'gx': 0.01}",21.06,15.81,3.78,2.31,-1.48,55.8 1.1 10.6 27.1 22.0 14.6
+r12,"leave on a discount, slots, hold","s7 gx {'slots': 10, 'hold': 20, 'swap': 0.02, 'gx': 0.02}",20.76,15.56,3.72,2.28,-1.47,55.5 1.2 10.6 26.9 19.8 15.2
+r12,"leave on a discount, slots, hold","s14 gx {'slots': 10, 'hold': 20, 'swap': 0.02, 'gx': None}",20.22,15.04,7.34,0.94,-0.65,55.3 2.1 10.6 27.0 13.4 17.5
+r12,"leave on a discount, slots, hold","s14 gx {'slots': 10, 'hold': 20, 'swap': 0.02, 'gx': 0.005}",19.22,14.22,6.82,1.01,-0.85,55.5 2.3 10.5 26.2 11.0 14.8
+r12,"leave on a discount, slots, hold","s14 gx {'slots': 10, 'hold': 20, 'swap': 0.02, 'gx': 0.01}",20.01,14.88,7.27,0.91,-0.64,55.4 2.2 10.5 27.3 13.7 15.7
+r12,"leave on a discount, slots, hold","s14 gx {'slots': 10, 'hold': 20, 'swap': 0.02, 'gx': 0.02}",19.88,14.76,7.22,0.9,-0.62,55.3 2.2 10.6 27.0 11.0 17.9
+r12,"leave on a discount, slots, hold","s14 slots {'slots': 15, 'hold': 20, 'swap': 0.02, 'gx': 0.01}",19.11,14.11,7.58,0.52,-0.3,53.4 2.2 9.9 24.3 13.6 15.6
+r12,"leave on a discount, slots, hold","s14 slots {'slots': 20, 'hold': 20, 'swap': 0.02, 'gx': 0.01}",18.24,13.38,7.64,0.53,-0.35,50.7 2.2 9.1 23.1 12.2 16.0
+r12,"leave on a discount, slots, hold","s14 slots {'slots': 30, 'hold': 20, 'swap': 0.02, 'gx': 0.01}",16.8,12.15,6.88,0.75,-0.44,46.6 2.1 8.9 21.2 12.0 13.1
+r12,"leave on a discount, slots, hold","s14 hold {'slots': 10, 'hold': 30, 'swap': 0.02, 'gx': 0.01}",19.14,14.15,6.94,1.04,-0.72,53.5 0.5 10.7 25.8 14.3 14.6
+r12,"leave on a discount, slots, hold","s14 hold {'slots': 10, 'hold': 40, 'swap': 0.02, 'gx': 0.01}",18.29,13.44,5.51,2.58,-0.51,51.4 -1.7 10.3 25.3 17.5 11.7
+r12,"leave on a discount, slots, hold","s14 hold {'slots': 10, 'hold': 60, 'swap': 0.02, 'gx': 0.01}",14.86,10.49,4.66,3.75,-1.18,49.3 -2.9 7.2 21.8 9.6 9.4
+r13,leave when the perp comes loose above the spot,7 10 None to Nov,20.11,15.03,3.39,3.29,-2.18,55.5 1.1 10.6 26.2 15.7 16.6
+r13,leave when the perp comes loose above the spot,7 10 0.02 to Nov,19.3,14.29,5.94,1.28,-0.77,55.5 1.1 10.6 26.2 11.5 16.2
+r13,leave when the perp comes loose above the spot,7 10 0.03 to Nov,19.38,14.35,6.05,1.23,-0.74,55.5 1.1 10.6 26.2 11.5 16.6
+r13,leave when the perp comes loose above the spot,7 10 0.05 to Nov,19.34,14.32,6.03,1.33,-0.76,55.5 1.1 10.6 26.2 12.0 15.9
+r13,leave when the perp comes loose above the spot,7 10 0.1 to Nov,19.34,14.32,6.03,1.33,-0.76,55.5 1.1 10.6 26.2 12.0 15.9
+r13,leave when the perp comes loose above the spot,7 20 None to Nov,18.76,13.82,6.8,0.75,-0.72,51.0 1.7 9.7 24.0 13.2 17.0
+r13,leave when the perp comes loose above the spot,7 20 0.02 to Nov,19.14,14.15,5.89,1.61,-1.61,51.0 1.7 9.7 24.0 13.8 18.5
+r13,leave when the perp comes loose above the spot,7 20 0.03 to Nov,19.14,14.15,5.9,1.61,-1.61,51.0 1.7 9.7 24.0 13.8 18.6
+r13,leave when the perp comes loose above the spot,7 20 0.05 to Nov,19.01,14.03,6.96,0.76,-0.76,51.0 1.7 9.7 24.0 14.1 17.5
+r13,leave when the perp comes loose above the spot,7 20 0.1 to Nov,19.01,14.03,6.96,0.76,-0.76,51.0 1.7 9.7 24.0 14.1 17.5
+r13,leave when the perp comes loose above the spot,14 10 None to Nov,20.17,15.01,7.32,0.94,-0.65,55.3 2.1 10.6 27.0 13.4 17.5
+r13,leave when the perp comes loose above the spot,14 10 0.02 to Nov,19.72,14.63,7.02,0.69,-0.69,55.3 2.1 10.6 27.0 13.3 15.0
+r13,leave when the perp comes loose above the spot,14 10 0.03 to Nov,20.23,15.06,6.78,1.09,-1.08,55.3 2.1 10.6 27.0 13.4 17.8
+r13,leave when the perp comes loose above the spot,14 10 0.05 to Nov,20.31,15.12,7.45,0.61,-0.45,55.3 2.1 10.6 27.0 14.1 17.5
+r13,leave when the perp comes loose above the spot,14 10 0.1 to Nov,20.31,15.12,7.45,0.61,-0.45,55.3 2.1 10.6 27.0 14.1 17.5
+r13,leave when the perp comes loose above the spot,14 20 None to Nov,18.42,13.53,6.74,0.88,-0.66,50.6 2.2 9.1 22.6 12.3 17.8
+r13,leave when the perp comes loose above the spot,14 20 0.02 to Nov,18.47,13.58,7.0,0.88,-0.52,50.6 2.2 9.1 22.8 12.3 17.8
+r13,leave when the perp comes loose above the spot,14 20 0.03 to Nov,18.5,13.6,7.01,0.88,-0.52,50.6 2.2 9.1 22.8 12.4 17.8
+r13,leave when the perp comes loose above the spot,14 20 0.05 to Nov,18.55,13.64,7.03,0.88,-0.52,50.6 2.2 9.1 22.8 12.7 17.8
+r13,leave when the perp comes loose above the spot,14 20 0.1 to Nov,18.52,13.62,7.04,0.87,-0.52,50.6 2.2 9.1 22.7 12.4 18.0
+r13,leave when the perp comes loose above the spot,30 10 None to Nov,19.02,14.04,7.04,0.86,-0.59,53.7 2.7 10.4 22.5 12.8 16.4
+r13,leave when the perp comes loose above the spot,30 10 0.02 to Nov,19.13,14.13,7.14,0.85,-0.59,53.7 2.7 10.4 22.5 13.4 16.3
+r13,leave when the perp comes loose above the spot,30 10 0.03 to Nov,19.12,14.13,7.14,0.85,-0.59,53.7 2.7 10.4 22.5 13.3 16.4
+r13,leave when the perp comes loose above the spot,30 10 0.05 to Nov,19.12,14.13,7.14,0.85,-0.59,53.7 2.7 10.4 22.5 13.3 16.4
+r13,leave when the perp comes loose above the spot,30 10 0.1 to Nov,19.12,14.13,7.14,0.85,-0.59,53.7 2.7 10.4 22.5 13.3 16.4
+r13,leave when the perp comes loose above the spot,30 20 None to Nov,17.29,12.57,7.34,0.54,-0.29,48.1 2.4 8.8 21.3 11.7 14.9
+r13,leave when the perp comes loose above the spot,30 20 0.02 to Nov,17.28,12.56,7.33,0.54,-0.31,48.1 2.4 8.8 21.3 12.0 14.6
+r13,leave when the perp comes loose above the spot,30 20 0.03 to Nov,17.33,12.61,7.37,0.54,-0.29,48.1 2.4 8.8 21.3 11.9 14.9
+r13,leave when the perp comes loose above the spot,30 20 0.05 to Nov,17.33,12.61,7.37,0.54,-0.29,48.1 2.4 8.8 21.3 11.9 14.9
+r13,leave when the perp comes loose above the spot,30 20 0.1 to Nov,17.33,12.61,7.37,0.54,-0.29,48.1 2.4 8.8 21.3 11.9 14.9
+okxp,OKX as fourth short venue,"3 venues s7 {'slots': 10, 'hold': 20}",19.09,14.1,7.58,1.68,-1.41,46.0 1.2 9.8 26.0 15.3 19.2
+okxp,OKX as fourth short venue,"3 venues s7 {'slots': 20, 'hold': 20}",18.73,13.81,5.33,1.54,-1.1,45.5 1.7 9.5 23.2 18.0 17.0
+okxp,OKX as fourth short venue,"3 venues s14 {'slots': 10, 'hold': 20}",19.35,14.32,7.29,1.64,-1.39,48.3 1.9 10.5 25.6 13.1 19.9
+okxp,OKX as fourth short venue,"3 venues s14 {'slots': 20, 'hold': 20}",18.43,13.54,7.3,0.81,-0.58,47.8 2.0 9.1 23.1 13.0 18.7
+okxp,OKX as fourth short venue,"4 with OKX s7 {'slots': 10, 'hold': 20}",17.07,12.4,5.98,3.47,-1.41,46.0 -3.1 9.9 23.8 13.4 16.3
+okxp,OKX as fourth short venue,"4 with OKX s7 {'slots': 20, 'hold': 20}",17.3,12.59,6.64,1.56,-0.46,45.5 -1.2 9.4 23.0 14.2 16.2
+okxp,OKX as fourth short venue,"4 with OKX s14 {'slots': 10, 'hold': 20}",19.06,14.08,6.96,1.08,-0.65,48.3 1.0 10.6 25.2 13.7 18.9
+okxp,OKX as fourth short venue,"4 with OKX s14 {'slots': 20, 'hold': 20}",18.38,13.5,7.07,0.9,-0.52,47.8 1.5 9.4 23.7 13.6 17.4
+okxp,OKX as fourth short venue,"bn+okx s7 {'slots': 10, 'hold': 20}",15.93,11.48,2.71,4.66,-2.18,36.5 -3.3 8.3 20.4 18.3 17.6
+okxp,OKX as fourth short venue,"bn+okx s7 {'slots': 20, 'hold': 20}",15.26,10.85,4.11,2.51,-1.24,39.0 -1.1 8.2 15.4 16.4 15.7
+okxp,OKX as fourth short venue,"bn+okx s14 {'slots': 10, 'hold': 20}",16.93,12.26,6.84,1.16,-1.16,37.6 0.8 8.4 20.9 15.7 19.8
+okxp,OKX as fourth short venue,"bn+okx s14 {'slots': 20, 'hold': 20}",15.59,11.12,5.52,1.59,-0.53,39.8 1.3 8.5 15.7 12.1 18.0
+rev,"reverse carry, OKX borrow","rev s3 {'slots': 5, 'hold': 5, 'leave': 0.5}",19.05,13.62,1.62,6.9,-2.76,-3.7 20.3 32.9
+rev,"reverse carry, OKX borrow","rev s3 {'slots': 5, 'hold': 10, 'leave': 0.5}",10.4,6.06,0.74,9.35,-2.76,-4.3 5.4 26.6
+rev,"reverse carry, OKX borrow","rev s3 {'slots': 5, 'hold': 20, 'leave': 0.5}",1.29,-2.55,-0.31,20.91,-2.76,-6.5 -9.9 22.5
+rev,"reverse carry, OKX borrow","rev s3 {'slots': 10, 'hold': 5, 'leave': 0.5}",13.21,8.33,1.91,3.34,-1.38,-0.6 11.9 22.2
+rev,"reverse carry, OKX borrow","rev s3 {'slots': 10, 'hold': 10, 'leave': 0.5}",9.5,5.0,1.12,4.18,-1.38,-1.0 5.0 20.4
+rev,"reverse carry, OKX borrow","rev s3 {'slots': 10, 'hold': 20, 'leave': 0.5}",2.66,-1.44,-0.3,9.05,-1.47,-2.1 -3.8 13.3
+rev,"reverse carry, OKX borrow","rev s7 {'slots': 5, 'hold': 5, 'leave': 0.5}",26.99,20.03,2.54,7.49,-2.76,-1.9 29.1 42.6
+rev,"reverse carry, OKX borrow","rev s7 {'slots': 5, 'hold': 10, 'leave': 0.5}",20.15,14.52,1.77,7.08,-2.76,-2.4 18.7 36.0
+rev,"reverse carry, OKX borrow","rev s7 {'slots': 5, 'hold': 20, 'leave': 0.5}",8.82,4.58,0.58,10.85,-2.76,-3.6 -1.1 29.3
+rev,"reverse carry, OKX borrow","rev s7 {'slots': 10, 'hold': 5, 'leave': 0.5}",15.54,10.34,2.6,3.26,-1.38,0.3 16.4 22.5
+rev,"reverse carry, OKX borrow","rev s7 {'slots': 10, 'hold': 10, 'leave': 0.5}",13.97,9.0,2.07,3.01,-1.38,-0.0 12.6 22.7
+rev,"reverse carry, OKX borrow","rev s7 {'slots': 10, 'hold': 20, 'leave': 0.5}",8.77,4.33,0.95,4.26,-1.47,-0.6 2.8 20.5
+rev,"reverse carry, OKX borrow","rev s14 {'slots': 5, 'hold': 5, 'leave': 0.5}",27.7,20.51,3.05,5.45,-1.51,1.1 29.6 39.7
+rev,"reverse carry, OKX borrow","rev s14 {'slots': 5, 'hold': 10, 'leave': 0.5}",25.82,19.06,2.59,6.13,-1.57,-0.6 27.8 38.9
+rev,"reverse carry, OKX borrow","rev s14 {'slots': 5, 'hold': 20, 'leave': 0.5}",11.11,6.64,0.89,9.43,-2.79,-3.5 5.8 27.1
+rev,"reverse carry, OKX borrow","rev s14 {'slots': 10, 'hold': 5, 'leave': 0.5}",16.07,10.78,3.17,2.64,-0.75,1.8 16.4 22.0
+rev,"reverse carry, OKX borrow","rev s14 {'slots': 10, 'hold': 10, 'leave': 0.5}",14.87,9.76,2.61,3.01,-0.78,0.9 15.1 21.3
+rev,"reverse carry, OKX borrow","rev s14 {'slots': 10, 'hold': 20, 'leave': 0.5}",9.79,5.24,1.29,4.36,-1.39,-0.6 6.6 18.8
+rev2,"reverse carry, OKX borrow, all coins","rev2 two (1, 5, 3, 0.5)",23.16,17.04,1.94,6.92,-2.76,-1.0 22.3 38.2
+rev2,"reverse carry, OKX borrow, all coins","rev2 two (1, 5, 5, 0.5)",12.91,8.36,0.94,10.04,-2.76,-1.7 4.0 32.0
+rev2,"reverse carry, OKX borrow, all coins","rev2 two (1, 5, 10, 0.5)",-4.42,-8.32,-0.95,26.35,-2.82,-6.4 -18.8 17.7
+rev2,"reverse carry, OKX borrow, all coins","rev2 two (1, 10, 3, 0.5)",14.31,9.3,2.08,3.37,-1.38,0.7 12.7 22.7
+rev2,"reverse carry, OKX borrow, all coins","rev2 two (1, 10, 5, 0.5)",7.33,3.0,0.66,4.45,-1.38,0.4 1.8 16.5
+rev2,"reverse carry, OKX borrow, all coins","rev2 two (1, 10, 10, 0.5)",-3.12,-7.24,-1.54,14.71,-1.66,-2.1 -12.5 7.9
+rev2,"reverse carry, OKX borrow, all coins","rev2 two (3, 5, 3, 0.5)",23.2,17.06,1.99,7.03,-2.76,-1.4 24.8 36.2
+rev2,"reverse carry, OKX borrow, all coins","rev2 two (3, 5, 5, 0.5)",17.9,12.67,1.44,7.63,-2.76,-2.5 18.0 30.7
+rev2,"reverse carry, OKX borrow, all coins","rev2 two (3, 5, 10, 0.5)",9.01,4.79,0.58,10.26,-3.63,-3.6 3.5 24.0
+rev2,"reverse carry, OKX borrow, all coins","rev2 two (3, 10, 3, 0.5)",14.36,9.34,2.12,3.44,-1.38,0.5 13.2 22.5
+rev2,"reverse carry, OKX borrow, all coins","rev2 two (3, 10, 5, 0.5)",12.02,7.28,1.58,3.48,-1.38,-0.0 10.1 20.4
+rev2,"reverse carry, OKX borrow, all coins","rev2 two (3, 10, 10, 0.5)",5.2,1.0,0.21,6.59,-1.82,-0.6 -0.4 14.5
+rev2,"reverse carry, OKX borrow, all coins","rev2 two (7, 5, 3, 0.5)",28.18,20.97,2.65,7.14,-2.76,0.9 29.5 41.4
+rev2,"reverse carry, OKX borrow, all coins","rev2 two (7, 5, 5, 0.5)",24.12,17.75,2.22,8.75,-2.76,-0.5 28.3 33.7
+rev2,"reverse carry, OKX borrow, all coins","rev2 two (7, 5, 10, 0.5)",19.62,14.1,1.67,9.5,-2.76,-1.3 18.7 33.0
+rev2,"reverse carry, OKX borrow, all coins","rev2 two (7, 10, 3, 0.5)",16.74,11.38,2.8,3.43,-1.38,1.7 16.2 24.1
+rev2,"reverse carry, OKX borrow, all coins","rev2 two (7, 10, 5, 0.5)",15.59,10.4,2.49,3.76,-1.38,1.0 16.2 21.9
+rev2,"reverse carry, OKX borrow, all coins","rev2 two (7, 10, 10, 0.5)",11.96,7.22,1.6,4.23,-1.38,0.6 9.8 19.7
+rev2,"reverse carry, OKX borrow, all coins","rev2 two (14, 5, 3, 0.5)",27.96,20.7,3.1,5.37,-1.51,2.6 26.5 41.8
+rev2,"reverse carry, OKX borrow, all coins","rev2 two (14, 5, 5, 0.5)",25.9,19.1,2.74,6.01,-2.6,2.4 29.8 33.0
+rev2,"reverse carry, OKX borrow, all coins","rev2 two (14, 5, 10, 0.5)",20.79,14.99,2.04,7.26,-2.61,1.0 25.4 26.0
+rev2,"reverse carry, OKX borrow, all coins","rev2 two (14, 10, 3, 0.5)",15.88,10.62,3.16,2.59,-0.75,2.5 15.0 22.2
+rev2,"reverse carry, OKX borrow, all coins","rev2 two (14, 10, 5, 0.5)",16.56,11.22,3.11,2.91,-1.3,2.4 16.5 22.4
+rev2,"reverse carry, OKX borrow, all coins","rev2 two (14, 10, 10, 0.5)",14.71,9.63,2.43,3.56,-1.3,1.7 14.5 20.5
+rev2,"reverse carry, OKX borrow, all coins",two chain,30.23,22.67,3.13,5.45,-1.51,26.5 33.0
+rev2,"reverse carry, OKX borrow, all coins","two 2x costs, same picks",12.77,8.39,0.96,11.61,-2.92,5.7 19.9
+rev2,"reverse carry, OKX borrow, all coins","two one day late, same picks",12.51,7.96,1.31,6.44,-2.53,2.7 22.8
+rev2,"reverse carry, OKX borrow, all coins","two a dead leg loses 10%, same picks",30.23,22.67,3.13,5.45,-1.51,26.5 33.0
+rev2,"reverse carry, OKX borrow, all coins",two random pairs 0,-11.81,-16.57,-11.44,22.01,-1.27,-14.7 -8.5
+rev2,"reverse carry, OKX borrow, all coins",two random pairs 1,-12.5,-17.35,-11.79,23.08,-1.32,-15.4 -9.1
+rev2,"reverse carry, OKX borrow, all coins",two random pairs 2,-11.66,-16.4,-11.24,21.69,-1.25,-13.8 -9.1
+rev2,"reverse carry, OKX borrow, all coins",two borrow 1.5x dearer,22.06,16.12,2.59,4.41,-1.47,15.2 28.6
+rev2,"reverse carry, OKX borrow, all coins","rev2 one (1, 5, 3, 0.5)",60.9,43.74,5.37,1.25,-0.55,4.2 77.7 75.2
+rev2,"reverse carry, OKX borrow, all coins","rev2 one (1, 5, 5, 0.5)",51.39,37.66,4.47,3.7,-0.65,3.1 64.5 64.6
+rev2,"reverse carry, OKX borrow, all coins","rev2 one (1, 5, 10, 0.5)",33.2,24.83,3.04,6.4,-0.66,0.4 35.9 49.0
+rev2,"reverse carry, OKX borrow, all coins","rev2 one (1, 10, 3, 0.5)",29.85,22.03,5.38,0.61,-0.27,3.3 36.6 35.2
+rev2,"reverse carry, OKX borrow, all coins","rev2 one (1, 10, 5, 0.5)",25.84,18.9,4.46,1.52,-0.32,2.8 31.3 30.9
+rev2,"reverse carry, OKX borrow, all coins","rev2 one (1, 10, 10, 0.5)",17.46,12.01,2.85,2.89,-0.35,1.4 19.8 22.6
+rev2,"reverse carry, OKX borrow, all coins","rev2 one (3, 5, 3, 0.5)",59.43,42.78,5.65,1.33,-0.47,4.5 78.2 70.3
+rev2,"reverse carry, OKX borrow, all coins","rev2 one (3, 5, 5, 0.5)",58.15,42.0,5.29,1.74,-0.54,3.9 78.3 67.7
+rev2,"reverse carry, OKX borrow, all coins","rev2 one (3, 5, 10, 0.5)",43.45,32.18,4.38,4.06,-0.74,2.4 57.2 51.7
+rev2,"reverse carry, OKX borrow, all coins","rev2 one (3, 10, 3, 0.5)",29.95,22.1,5.7,0.67,-0.25,3.5 36.5 35.3
+rev2,"reverse carry, OKX borrow, all coins","rev2 one (3, 10, 5, 0.5)",29.73,21.94,5.37,0.86,-0.27,3.2 36.6 35.0
+rev2,"reverse carry, OKX borrow, all coins","rev2 one (3, 10, 10, 0.5)",26.2,19.18,4.61,1.64,-0.27,2.4 31.1 32.4
+rev2,"reverse carry, OKX borrow, all coins","rev2 one (7, 5, 3, 0.5)",57.12,41.31,5.54,0.87,-0.47,4.8 62.9 79.1
+rev2,"reverse carry, OKX borrow, all coins","rev2 one (7, 5, 5, 0.5)",56.92,41.17,5.59,1.23,-0.47,4.5 69.3 72.3
+rev2,"reverse carry, OKX borrow, all coins","rev2 one (7, 5, 10, 0.5)",55.5,40.28,5.27,1.47,-0.55,4.2 68.4 69.9
+rev2,"reverse carry, OKX borrow, all coins","rev2 one (7, 10, 3, 0.5)",28.05,20.62,5.54,0.39,-0.23,3.6 30.7 36.1
+rev2,"reverse carry, OKX borrow, all coins","rev2 one (7, 10, 5, 0.5)",29.1,21.44,5.65,0.54,-0.23,3.5 33.3 36.4
+rev2,"reverse carry, OKX borrow, all coins","rev2 one (7, 10, 10, 0.5)",27.97,20.57,5.25,0.62,-0.3,3.3 32.1 34.9
+rev2,"reverse carry, OKX borrow, all coins","rev2 one (14, 5, 3, 0.5)",46.14,34.0,5.13,0.9,-0.32,4.5 48.2 65.0
+rev2,"reverse carry, OKX borrow, all coins","rev2 one (14, 5, 5, 0.5)",50.78,37.16,5.25,0.9,-0.4,4.3 54.1 71.9
+rev2,"reverse carry, OKX borrow, all coins","rev2 one (14, 5, 10, 0.5)",47.27,34.79,5.02,1.35,-0.47,4.8 52.3 63.4
+rev2,"reverse carry, OKX borrow, all coins","rev2 one (14, 10, 3, 0.5)",23.85,17.27,5.16,0.41,-0.15,3.5 24.6 31.6
+rev2,"reverse carry, OKX borrow, all coins","rev2 one (14, 10, 5, 0.5)",25.83,18.87,5.28,0.41,-0.2,3.4 27.2 34.3
+rev2,"reverse carry, OKX borrow, all coins","rev2 one (14, 10, 10, 0.5)",24.72,17.98,5.04,0.57,-0.23,3.6 26.3 32.0
+rev2,"reverse carry, OKX borrow, all coins",one chain,67.86,48.13,6.03,1.33,-0.47,62.9 70.3
+rev2,"reverse carry, OKX borrow, all coins","one 2x costs, same picks",54.03,39.51,5.06,1.52,-0.58,40.7 66.4
+rev2,"reverse carry, OKX borrow, all coins","one one day late, same picks",36.7,27.46,4.3,2.34,-0.56,25.1 48.0
+rev2,"reverse carry, OKX borrow, all coins","one a dead leg loses 10%, same picks",67.86,48.13,6.03,1.33,-0.47,62.9 70.3
+rev2,"reverse carry, OKX borrow, all coins",one random pairs 0,-4.61,-8.73,-9.01,9.48,-0.14,-6.6 -2.5
+rev2,"reverse carry, OKX borrow, all coins",one random pairs 1,-5.77,-9.95,-11.03,11.26,-0.14,-7.0 -4.4
+rev2,"reverse carry, OKX borrow, all coins",one random pairs 2,-4.35,-8.46,-7.58,8.88,-0.16,-6.0 -2.5
+rev2,"reverse carry, OKX borrow, all coins",one borrow 1.5x dearer,42.9,31.96,4.44,1.46,-0.54,37.0 47.5
+rev4,"reverse carry, loan market open","rev4 one (1, 5, 3, 0.5)",45.81,33.78,5.02,1.27,-0.35,4.9 39.1 74.2
+rev4,"reverse carry, loan market open","rev4 one (1, 5, 5, 0.5)",40.86,30.33,4.43,2.55,-0.36,4.7 34.6 65.5
+rev4,"reverse carry, loan market open","rev4 one (1, 5, 10, 0.5)",32.38,24.11,3.51,5.53,-0.56,4.3 25.2 53.3
+rev4,"reverse carry, loan market open","rev4 one (1, 10, 3, 0.5)",23.55,17.03,5.02,0.58,-0.17,3.7 20.5 35.0
+rev4,"reverse carry, loan market open","rev4 one (1, 10, 5, 0.5)",21.12,15.05,4.45,0.98,-0.17,3.6 18.1 31.3
+rev4,"reverse carry, loan market open","rev4 one (1, 10, 10, 0.5)",17.49,12.0,3.5,2.47,-0.27,3.4 13.8 26.7
+rev4,"reverse carry, loan market open","rev4 one (3, 5, 3, 0.5)",43.54,32.2,4.88,1.19,-0.54,4.4 33.5 75.5
+rev4,"reverse carry, loan market open","rev4 one (3, 5, 5, 0.5)",43.54,32.21,4.74,1.43,-0.54,4.4 32.9 76.3
+rev4,"reverse carry, loan market open","rev4 one (3, 5, 10, 0.5)",36.41,27.09,4.2,3.14,-0.58,4.2 28.9 60.5
+rev4,"reverse carry, loan market open","rev4 one (3, 10, 3, 0.5)",22.27,15.98,4.88,0.51,-0.27,3.4 18.1 34.7
+rev4,"reverse carry, loan market open","rev4 one (3, 10, 5, 0.5)",22.25,15.97,4.74,0.67,-0.27,3.4 17.7 35.1
+rev4,"reverse carry, loan market open","rev4 one (3, 10, 10, 0.5)",20.6,14.61,4.31,1.22,-0.27,3.3 15.8 32.8
+rev4,"reverse carry, loan market open","rev4 one (7, 5, 3, 0.5)",43.63,32.25,4.98,0.95,-0.54,4.7 29.4 80.8
+rev4,"reverse carry, loan market open","rev4 one (7, 5, 5, 0.5)",45.19,33.34,5.08,0.95,-0.54,4.7 33.6 79.9
+rev4,"reverse carry, loan market open","rev4 one (7, 5, 10, 0.5)",41.15,30.5,4.84,1.1,-0.54,4.6 32.0 69.8
+rev4,"reverse carry, loan market open","rev4 one (7, 10, 3, 0.5)",22.4,16.09,4.99,0.45,-0.27,3.6 16.2 37.0
+rev4,"reverse carry, loan market open","rev4 one (7, 10, 5, 0.5)",23.0,16.58,5.07,0.45,-0.27,3.6 18.1 36.4
+rev4,"reverse carry, loan market open","rev4 one (7, 10, 10, 0.5)",22.17,15.9,4.86,0.45,-0.27,3.5 17.4 35.0
+rev4,"reverse carry, loan market open","rev4 one (14, 5, 3, 0.5)",37.54,27.88,4.8,0.81,-0.47,4.2 27.7 65.3
+rev4,"reverse carry, loan market open","rev4 one (14, 5, 5, 0.5)",40.51,30.03,4.9,0.97,-0.47,4.1 27.9 74.3
+rev4,"reverse carry, loan market open","rev4 one (14, 5, 10, 0.5)",40.46,30.0,4.86,1.12,-0.47,4.6 29.5 71.1
+rev4,"reverse carry, loan market open","rev4 one (14, 10, 3, 0.5)",20.05,14.15,4.82,0.38,-0.23,3.3 15.5 31.7
+rev4,"reverse carry, loan market open","rev4 one (14, 10, 5, 0.5)",21.37,15.24,4.92,0.4,-0.23,3.3 15.5 35.3
+rev4,"reverse carry, loan market open","rev4 one (14, 10, 10, 0.5)",21.31,15.19,4.88,0.42,-0.23,3.5 16.3 33.9
+rev4,"reverse carry, loan market open",chain,56.72,41.22,5.52,1.27,-0.35,39.1 74.2
+rev4,"reverse carry, loan market open",2x costs,39.68,29.68,4.08,3.07,-0.51,24.0 55.7
+rev4,"reverse carry, loan market open",3x costs,26.33,19.6,2.89,4.16,-0.75,9.1 45.2
+rev4,"reverse carry, loan market open",one day late,24.84,18.35,3.16,2.73,-0.63,8.2 43.1
+rev4,"reverse carry, loan market open",random pairs 0,-4.57,-8.66,-3.29,8.77,-0.42,-6.2 -2.7
+rev4,"reverse carry, loan market open",random pairs 1,-3.31,-7.35,-2.89,7.29,-0.42,-5.8 -0.6
+rev4,"reverse carry, loan market open",random pairs 2,-2.28,-6.29,-2.53,5.9,-0.25,-4.2 -0.2
+rev4,"reverse carry, loan market open",borrow 1.5x dearer,34.79,26.06,4.06,1.45,-0.42,17.7 53.0
+rev4,"reverse carry, loan market open",borrow 2x dearer,22.47,16.42,2.89,3.48,-0.61,7.7 38.4
+rev4,"reverse carry, loan market open","without BARD, AXS, AVNT",31.91,23.86,4.08,1.69,-0.37,37.2 25.8
+rev5,"reverse carry, measured costs, minimum edge","rev5 (1, 5, 3, 0, 0)",37.81,28.11,4.3,1.75,-0.49,4.8 29.9 62.5
+rev5,"reverse carry, measured costs, minimum edge","rev5 (1, 5, 3, 0, 0.005)",39.21,29.13,4.49,1.09,-0.35,3.1 31.9 66.7
+rev5,"reverse carry, measured costs, minimum edge","rev5 (1, 5, 3, 0, 0.01)",38.25,28.41,4.59,0.83,-0.35,3.5 27.6 68.8
+rev5,"reverse carry, measured costs, minimum edge","rev5 (1, 5, 3, 0.5, 0)",37.83,28.13,4.31,1.75,-0.49,4.8 29.9 62.5
+rev5,"reverse carry, measured costs, minimum edge","rev5 (1, 5, 3, 0.5, 0.005)",39.24,29.15,4.5,1.09,-0.35,3.1 31.9 66.7
+rev5,"reverse carry, measured costs, minimum edge","rev5 (1, 5, 3, 0.5, 0.01)",38.27,28.43,4.59,0.83,-0.35,3.5 27.6 68.8
+rev5,"reverse carry, measured costs, minimum edge","rev5 (1, 5, 5, 0, 0)",33.84,25.2,3.73,2.4,-0.52,4.1 24.6 58.6
+rev5,"reverse carry, measured costs, minimum edge","rev5 (1, 5, 5, 0, 0.005)",37.89,28.18,4.29,1.75,-0.49,4.9 29.6 62.9
+rev5,"reverse carry, measured costs, minimum edge","rev5 (1, 5, 5, 0, 0.01)",39.48,29.32,4.48,1.67,-0.41,4.8 32.7 63.8
+rev5,"reverse carry, measured costs, minimum edge","rev5 (1, 5, 5, 0.5, 0)",33.7,25.1,3.71,2.6,-0.52,4.1 24.3 58.6
+rev5,"reverse carry, measured costs, minimum edge","rev5 (1, 5, 5, 0.5, 0.005)",37.75,28.08,4.27,1.75,-0.49,4.9 29.3 62.9
+rev5,"reverse carry, measured costs, minimum edge","rev5 (1, 5, 5, 0.5, 0.01)",39.5,29.34,4.48,1.67,-0.41,4.8 32.7 63.8
+rev5,"reverse carry, measured costs, minimum edge","rev5 (1, 5, 10, 0, 0)",23.65,17.29,2.53,6.24,-0.81,3.4 15.9 41.2
+rev5,"reverse carry, measured costs, minimum edge","rev5 (1, 5, 10, 0, 0.005)",29.12,21.61,3.17,4.73,-0.52,3.5 20.2 51.4
+rev5,"reverse carry, measured costs, minimum edge","rev5 (1, 5, 10, 0, 0.01)",33.34,24.83,3.66,2.67,-0.52,3.7 24.2 58.2
+rev5,"reverse carry, measured costs, minimum edge","rev5 (1, 5, 10, 0.5, 0)",23.54,17.2,2.51,6.21,-0.81,3.4 15.6 41.2
+rev5,"reverse carry, measured costs, minimum edge","rev5 (1, 5, 10, 0.5, 0.005)",29.0,21.52,3.15,4.71,-0.52,3.5 19.9 51.4
+rev5,"reverse carry, measured costs, minimum edge","rev5 (1, 5, 10, 0.5, 0.01)",33.2,24.73,3.65,2.67,-0.52,3.7 23.9 58.2
+rev5,"reverse carry, measured costs, minimum edge","rev5 (1, 10, 3, 0, 0)",20.06,14.16,4.31,0.83,-0.24,3.6 16.5 30.3
+rev5,"reverse carry, measured costs, minimum edge","rev5 (1, 10, 3, 0, 0.005)",20.77,14.75,4.51,0.51,-0.17,2.8 17.3 32.2
+rev5,"reverse carry, measured costs, minimum edge","rev5 (1, 10, 3, 0, 0.01)",20.35,14.4,4.6,0.39,-0.17,3.0 15.4 33.1
+rev5,"reverse carry, measured costs, minimum edge","rev5 (1, 10, 3, 0.5, 0)",20.07,14.17,4.31,0.83,-0.24,3.6 16.5 30.3
+rev5,"reverse carry, measured costs, minimum edge","rev5 (1, 10, 3, 0.5, 0.005)",20.78,14.76,4.52,0.51,-0.17,2.8 17.4 32.2
+rev5,"reverse carry, measured costs, minimum edge","rev5 (1, 10, 3, 0.5, 0.01)",20.36,14.41,4.61,0.39,-0.17,3.0 15.4 33.1
+rev5,"reverse carry, measured costs, minimum edge","rev5 (1, 10, 5, 0, 0)",18.14,12.55,3.75,1.06,-0.25,3.3 13.6 28.7
+rev5,"reverse carry, measured costs, minimum edge","rev5 (1, 10, 5, 0, 0.005)",20.1,14.2,4.29,0.83,-0.24,3.7 16.3 30.4
+rev5,"reverse carry, measured costs, minimum edge","rev5 (1, 10, 5, 0, 0.01)",20.79,14.77,4.48,0.8,-0.2,3.6 17.7 30.8
+rev5,"reverse carry, measured costs, minimum edge","rev5 (1, 10, 5, 0.5, 0)",18.08,12.5,3.74,1.2,-0.25,3.3 13.5 28.7
+rev5,"reverse carry, measured costs, minimum edge","rev5 (1, 10, 5, 0.5, 0.005)",20.04,14.15,4.28,0.83,-0.24,3.7 16.2 30.4
+rev5,"reverse carry, measured costs, minimum edge","rev5 (1, 10, 5, 0.5, 0.01)",20.8,14.78,4.48,0.8,-0.2,3.6 17.7 30.8
+rev5,"reverse carry, measured costs, minimum edge","rev5 (1, 10, 10, 0, 0)",13.44,8.49,2.52,2.85,-0.32,2.9 9.6 21.1
+rev5,"reverse carry, measured costs, minimum edge","rev5 (1, 10, 10, 0, 0.005)",16.04,10.75,3.19,2.09,-0.25,3.0 11.6 25.7
+rev5,"reverse carry, measured costs, minimum edge","rev5 (1, 10, 10, 0, 0.01)",17.92,12.37,3.69,1.08,-0.25,3.1 13.4 28.6
+rev5,"reverse carry, measured costs, minimum edge","rev5 (1, 10, 10, 0.5, 0)",13.39,8.45,2.5,2.83,-0.32,2.9 9.4 21.2
+rev5,"reverse carry, measured costs, minimum edge","rev5 (1, 10, 10, 0.5, 0.005)",15.98,10.71,3.17,2.08,-0.25,3.0 11.5 25.8
+rev5,"reverse carry, measured costs, minimum edge","rev5 (1, 10, 10, 0.5, 0.01)",17.86,12.32,3.68,1.2,-0.25,3.1 13.3 28.6
+rev5,"reverse carry, measured costs, minimum edge","rev5 (3, 5, 3, 0, 0)",39.42,29.28,4.5,1.25,-0.63,4.5 27.2 71.2
+rev5,"reverse carry, measured costs, minimum edge","rev5 (3, 5, 3, 0, 0.005)",38.84,28.86,4.43,1.35,-0.63,4.5 24.6 73.1
+rev5,"reverse carry, measured costs, minimum edge","rev5 (3, 5, 3, 0, 0.01)",39.8,29.55,4.54,1.11,-0.63,2.4 23.4 81.2
+rev5,"reverse carry, measured costs, minimum edge","rev5 (3, 5, 3, 0.5, 0)",39.43,29.28,4.5,1.25,-0.63,4.5 27.2 71.2
+rev5,"reverse carry, measured costs, minimum edge","rev5 (3, 5, 3, 0.5, 0.005)",38.84,28.86,4.43,1.35,-0.63,4.5 24.6 73.1
+rev5,"reverse carry, measured costs, minimum edge","rev5 (3, 5, 3, 0.5, 0.01)",39.8,29.55,4.54,1.11,-0.63,2.4 23.4 81.2
+rev5,"reverse carry, measured costs, minimum edge","rev5 (3, 5, 5, 0, 0)",35.92,26.74,4.05,1.95,-0.63,3.8 24.1 65.9
+rev5,"reverse carry, measured costs, minimum edge","rev5 (3, 5, 5, 0, 0.005)",39.03,29.0,4.46,1.25,-0.63,4.1 26.9 71.0
+rev5,"reverse carry, measured costs, minimum edge","rev5 (3, 5, 5, 0, 0.01)",38.0,28.25,4.36,1.53,-0.63,4.5 25.3 69.4
+rev5,"reverse carry, measured costs, minimum edge","rev5 (3, 5, 5, 0.5, 0)",35.94,26.75,4.06,1.95,-0.63,3.8 24.1 65.9
+rev5,"reverse carry, measured costs, minimum edge","rev5 (3, 5, 5, 0.5, 0.005)",39.04,29.0,4.46,1.25,-0.63,4.1 26.9 71.0
+rev5,"reverse carry, measured costs, minimum edge","rev5 (3, 5, 5, 0.5, 0.01)",38.0,28.25,4.36,1.53,-0.63,4.5 25.3 69.4
+rev5,"reverse carry, measured costs, minimum edge","rev5 (3, 5, 10, 0, 0)",30.78,22.88,3.49,4.01,-0.63,3.9 21.2 54.3
+rev5,"reverse carry, measured costs, minimum edge","rev5 (3, 5, 10, 0, 0.005)",35.71,26.59,3.94,2.0,-0.63,3.8 23.4 66.2
+rev5,"reverse carry, measured costs, minimum edge","rev5 (3, 5, 10, 0, 0.01)",35.86,26.7,4.04,1.95,-0.63,3.8 24.1 65.8
+rev5,"reverse carry, measured costs, minimum edge","rev5 (3, 5, 10, 0.5, 0)",30.38,22.57,3.43,4.45,-0.79,3.9 20.8 53.6
+rev5,"reverse carry, measured costs, minimum edge","rev5 (3, 5, 10, 0.5, 0.005)",35.51,26.45,3.92,2.19,-0.66,3.8 23.5 65.6
+rev5,"reverse carry, measured costs, minimum edge","rev5 (3, 5, 10, 0.5, 0.01)",35.64,26.53,4.02,2.26,-0.63,3.8 24.1 65.0
+rev5,"reverse carry, measured costs, minimum edge","rev5 (3, 10, 3, 0, 0)",20.57,14.58,4.5,0.52,-0.31,3.5 15.3 33.2
+rev5,"reverse carry, measured costs, minimum edge","rev5 (3, 10, 3, 0, 0.005)",20.29,14.35,4.43,0.55,-0.31,3.5 14.0 33.8
+rev5,"reverse carry, measured costs, minimum edge","rev5 (3, 10, 3, 0, 0.01)",20.74,14.72,4.55,0.52,-0.31,2.4 13.5 37.1
+rev5,"reverse carry, measured costs, minimum edge","rev5 (3, 10, 3, 0.5, 0)",20.57,14.59,4.5,0.52,-0.31,3.5 15.3 33.2
+rev5,"reverse carry, measured costs, minimum edge","rev5 (3, 10, 3, 0.5, 0.005)",20.29,14.35,4.43,0.55,-0.31,3.5 14.0 33.8
+rev5,"reverse carry, measured costs, minimum edge","rev5 (3, 10, 3, 0.5, 0.01)",20.74,14.72,4.55,0.52,-0.31,2.4 13.5 37.1
+rev5,"reverse carry, measured costs, minimum edge","rev5 (3, 10, 5, 0, 0)",18.86,13.15,4.03,0.93,-0.31,3.1 13.7 30.8
+rev5,"reverse carry, measured costs, minimum edge","rev5 (3, 10, 5, 0, 0.005)",20.28,14.34,4.44,0.56,-0.31,3.3 15.1 32.8
+rev5,"reverse carry, measured costs, minimum edge","rev5 (3, 10, 5, 0, 0.01)",19.95,14.07,4.36,0.64,-0.31,3.5 14.4 32.5
+rev5,"reverse carry, measured costs, minimum edge","rev5 (3, 10, 5, 0.5, 0)",18.87,13.16,4.04,0.93,-0.31,3.1 13.8 30.8
+rev5,"reverse carry, measured costs, minimum edge","rev5 (3, 10, 5, 0.5, 0.005)",20.28,14.34,4.44,0.56,-0.31,3.3 15.1 32.8
+rev5,"reverse carry, measured costs, minimum edge","rev5 (3, 10, 5, 0.5, 0.01)",19.95,14.07,4.36,0.64,-0.31,3.5 14.4 32.5
+rev5,"reverse carry, measured costs, minimum edge","rev5 (3, 10, 10, 0, 0)",17.32,11.86,3.5,1.71,-0.33,3.2 12.1 28.4
+rev5,"reverse carry, measured costs, minimum edge","rev5 (3, 10, 10, 0, 0.005)",18.82,13.12,3.93,0.92,-0.31,3.1 13.5 31.0
+rev5,"reverse carry, measured costs, minimum edge","rev5 (3, 10, 10, 0, 0.01)",18.83,13.13,4.02,0.93,-0.31,3.1 13.7 30.7
+rev5,"reverse carry, measured costs, minimum edge","rev5 (3, 10, 10, 0.5, 0)",17.22,11.77,3.47,1.94,-0.33,3.2 12.1 28.1
+rev5,"reverse carry, measured costs, minimum edge","rev5 (3, 10, 10, 0.5, 0.005)",18.73,13.05,3.9,0.92,-0.31,3.1 13.5 30.7
+rev5,"reverse carry, measured costs, minimum edge","rev5 (3, 10, 10, 0.5, 0.01)",18.74,13.05,4.0,0.93,-0.31,3.1 13.8 30.4
+rev5,"reverse carry, measured costs, minimum edge","rev5 (7, 5, 3, 0, 0)",38.02,28.25,4.57,1.08,-0.63,4.0 19.3 79.0
+rev5,"reverse carry, measured costs, minimum edge","rev5 (7, 5, 3, 0, 0.005)",33.93,25.2,4.49,1.12,-0.63,2.1 18.7 70.0
+rev5,"reverse carry, measured costs, minimum edge","rev5 (7, 5, 3, 0, 0.01)",33.19,24.63,4.55,0.63,-0.28,1.9 19.1 67.4
+rev5,"reverse carry, measured costs, minimum edge","rev5 (7, 5, 3, 0.5, 0)",38.02,28.25,4.57,1.08,-0.63,4.0 19.3 79.0
+rev5,"reverse carry, measured costs, minimum edge","rev5 (7, 5, 3, 0.5, 0.005)",33.93,25.2,4.49,1.12,-0.63,2.1 18.7 70.0
+rev5,"reverse carry, measured costs, minimum edge","rev5 (7, 5, 3, 0.5, 0.01)",33.19,24.63,4.55,0.63,-0.28,1.9 19.1 67.4
+rev5,"reverse carry, measured costs, minimum edge","rev5 (7, 5, 5, 0, 0)",38.33,28.48,4.43,1.32,-0.63,4.4 22.7 74.2
+rev5,"reverse carry, measured costs, minimum edge","rev5 (7, 5, 5, 0, 0.005)",40.55,30.09,4.64,1.12,-0.63,4.0 22.1 82.8
+rev5,"reverse carry, measured costs, minimum edge","rev5 (7, 5, 5, 0, 0.01)",33.46,24.85,4.43,1.12,-0.63,2.1 17.9 69.6
+rev5,"reverse carry, measured costs, minimum edge","rev5 (7, 5, 5, 0.5, 0)",38.33,28.49,4.43,1.32,-0.63,4.4 22.7 74.2
+rev5,"reverse carry, measured costs, minimum edge","rev5 (7, 5, 5, 0.5, 0.005)",40.55,30.09,4.64,1.12,-0.63,4.0 22.1 82.8
+rev5,"reverse carry, measured costs, minimum edge","rev5 (7, 5, 5, 0.5, 0.01)",33.46,24.85,4.43,1.12,-0.63,2.1 17.9 69.6
+rev5,"reverse carry, measured costs, minimum edge","rev5 (7, 5, 10, 0, 0)",38.19,28.4,4.35,1.6,-0.65,3.6 26.1 70.5
+rev5,"reverse carry, measured costs, minimum edge","rev5 (7, 5, 10, 0, 0.005)",38.39,28.53,4.4,1.36,-0.63,4.4 24.8 71.5
+rev5,"reverse carry, measured costs, minimum edge","rev5 (7, 5, 10, 0, 0.01)",38.34,28.49,4.43,1.32,-0.63,4.4 22.7 74.2
+rev5,"reverse carry, measured costs, minimum edge","rev5 (7, 5, 10, 0.5, 0)",38.2,28.4,4.35,1.6,-0.65,3.6 26.1 70.5
+rev5,"reverse carry, measured costs, minimum edge","rev5 (7, 5, 10, 0.5, 0.005)",38.4,28.54,4.4,1.36,-0.63,4.4 24.8 71.5
+rev5,"reverse carry, measured costs, minimum edge","rev5 (7, 5, 10, 0.5, 0.01)",38.34,28.5,4.43,1.32,-0.63,4.4 22.8 74.2
+rev5,"reverse carry, measured costs, minimum edge","rev5 (7, 10, 3, 0, 0)",19.84,13.97,4.58,0.52,-0.31,3.2 11.6 35.9
+rev5,"reverse carry, measured costs, minimum edge","rev5 (7, 10, 3, 0, 0.005)",18.49,12.83,4.52,0.54,-0.31,2.3 11.3 33.7
+rev5,"reverse carry, measured costs, minimum edge","rev5 (7, 10, 3, 0, 0.01)",18.15,12.54,4.57,0.29,-0.14,2.2 11.5 32.6
+rev5,"reverse carry, measured costs, minimum edge","rev5 (7, 10, 3, 0.5, 0)",19.84,13.97,4.58,0.52,-0.31,3.2 11.6 35.9
+rev5,"reverse carry, measured costs, minimum edge","rev5 (7, 10, 3, 0.5, 0.005)",18.49,12.83,4.52,0.54,-0.31,2.3 11.3 33.7
+rev5,"reverse carry, measured costs, minimum edge","rev5 (7, 10, 3, 0.5, 0.01)",18.15,12.54,4.57,0.29,-0.14,2.2 11.5 32.6
+rev5,"reverse carry, measured costs, minimum edge","rev5 (7, 10, 5, 0, 0)",20.09,14.19,4.44,0.52,-0.31,3.4 13.2 34.4
+rev5,"reverse carry, measured costs, minimum edge","rev5 (7, 10, 5, 0, 0.005)",20.95,14.9,4.64,0.52,-0.31,3.2 12.9 37.3
+rev5,"reverse carry, measured costs, minimum edge","rev5 (7, 10, 5, 0, 0.01)",18.28,12.66,4.45,0.54,-0.31,2.3 11.0 33.5
+rev5,"reverse carry, measured costs, minimum edge","rev5 (7, 10, 5, 0.5, 0)",20.1,14.19,4.44,0.52,-0.31,3.4 13.2 34.4
+rev5,"reverse carry, measured costs, minimum edge","rev5 (7, 10, 5, 0.5, 0.005)",20.95,14.9,4.64,0.52,-0.31,3.2 12.9 37.3
+rev5,"reverse carry, measured costs, minimum edge","rev5 (7, 10, 5, 0.5, 0.01)",18.28,12.66,4.45,0.54,-0.31,2.3 11.0 33.5
+rev5,"reverse carry, measured costs, minimum edge","rev5 (7, 10, 10, 0, 0)",19.92,14.04,4.32,0.68,-0.32,3.0 14.7 32.6
+rev5,"reverse carry, measured costs, minimum edge","rev5 (7, 10, 10, 0, 0.005)",20.03,14.13,4.37,0.58,-0.31,3.4 14.1 33.1
+rev5,"reverse carry, measured costs, minimum edge","rev5 (7, 10, 10, 0, 0.01)",20.1,14.19,4.44,0.52,-0.31,3.4 13.2 34.4
+rev5,"reverse carry, measured costs, minimum edge","rev5 (7, 10, 10, 0.5, 0)",19.92,14.04,4.32,0.68,-0.32,3.0 14.7 32.6
+rev5,"reverse carry, measured costs, minimum edge","rev5 (7, 10, 10, 0.5, 0.005)",20.03,14.14,4.37,0.58,-0.31,3.4 14.2 33.1
+rev5,"reverse carry, measured costs, minimum edge","rev5 (7, 10, 10, 0.5, 0.01)",20.1,14.19,4.44,0.52,-0.31,3.4 13.2 34.4
+rev5,"reverse carry, measured costs, minimum edge","rev5 (14, 5, 3, 0, 0)",30.23,22.39,4.17,1.11,-0.52,1.8 15.3 63.8
+rev5,"reverse carry, measured costs, minimum edge","rev5 (14, 5, 3, 0, 0.005)",26.61,19.53,4.12,0.64,-0.27,2.5 12.9 55.0
+rev5,"reverse carry, measured costs, minimum edge","rev5 (14, 5, 3, 0, 0.01)",24.34,17.71,3.89,0.64,-0.26,2.5 12.3 48.9
+rev5,"reverse carry, measured costs, minimum edge","rev5 (14, 5, 3, 0.5, 0)",30.24,22.39,4.17,1.11,-0.52,1.8 15.3 63.8
+rev5,"reverse carry, measured costs, minimum edge","rev5 (14, 5, 3, 0.5, 0.005)",26.61,19.53,4.12,0.64,-0.27,2.5 12.9 55.0
+rev5,"reverse carry, measured costs, minimum edge","rev5 (14, 5, 3, 0.5, 0.01)",24.34,17.71,3.89,0.64,-0.26,2.5 12.3 48.9
+rev5,"reverse carry, measured costs, minimum edge","rev5 (14, 5, 5, 0, 0)",35.26,26.2,4.48,1.23,-0.52,3.9 22.0 66.5
+rev5,"reverse carry, measured costs, minimum edge","rev5 (14, 5, 5, 0, 0.005)",30.78,22.81,4.25,1.11,-0.52,3.4 16.4 61.4
+rev5,"reverse carry, measured costs, minimum edge","rev5 (14, 5, 5, 0, 0.01)",28.39,20.96,3.97,1.11,-0.52,1.8 11.5 63.4
+rev5,"reverse carry, measured costs, minimum edge","rev5 (14, 5, 5, 0.5, 0)",35.25,26.2,4.48,1.25,-0.52,3.9 22.0 66.5
+rev5,"reverse carry, measured costs, minimum edge","rev5 (14, 5, 5, 0.5, 0.005)",30.78,22.81,4.25,1.11,-0.52,3.4 16.4 61.4
+rev5,"reverse carry, measured costs, minimum edge","rev5 (14, 5, 5, 0.5, 0.01)",28.4,20.97,3.97,1.11,-0.52,1.8 11.5 63.4
+rev5,"reverse carry, measured costs, minimum edge","rev5 (14, 5, 10, 0, 0)",34.53,25.68,4.2,1.57,-0.56,3.9 22.5 63.6
+rev5,"reverse carry, measured costs, minimum edge","rev5 (14, 5, 10, 0, 0.005)",35.34,26.27,4.38,1.4,-0.56,3.9 22.4 66.3
+rev5,"reverse carry, measured costs, minimum edge","rev5 (14, 5, 10, 0, 0.01)",35.94,26.71,4.53,1.23,-0.52,3.9 23.1 67.1
+rev5,"reverse carry, measured costs, minimum edge","rev5 (14, 5, 10, 0.5, 0)",34.53,25.68,4.2,1.56,-0.56,3.9 22.5 63.6
+rev5,"reverse carry, measured costs, minimum edge","rev5 (14, 5, 10, 0.5, 0.005)",35.33,26.27,4.38,1.43,-0.56,3.9 22.3 66.3
+rev5,"reverse carry, measured costs, minimum edge","rev5 (14, 5, 10, 0.5, 0.01)",35.94,26.71,4.53,1.25,-0.52,3.9 23.1 67.1
+rev5,"reverse carry, measured costs, minimum edge","rev5 (14, 10, 3, 0, 0)",16.8,11.39,4.19,0.53,-0.25,2.1 9.7 31.1
+rev5,"reverse carry, measured costs, minimum edge","rev5 (14, 10, 3, 0, 0.005)",15.08,9.9,4.15,0.21,-0.13,2.5 8.5 27.3
+rev5,"reverse carry, measured costs, minimum edge","rev5 (14, 10, 3, 0, 0.01)",14.04,8.99,3.91,0.25,-0.12,2.5 8.3 24.8
+rev5,"reverse carry, measured costs, minimum edge","rev5 (14, 10, 3, 0.5, 0)",16.8,11.39,4.2,0.53,-0.25,2.1 9.7 31.1
+rev5,"reverse carry, measured costs, minimum edge","rev5 (14, 10, 3, 0.5, 0.005)",15.08,9.9,4.15,0.21,-0.13,2.5 8.5 27.3
+rev5,"reverse carry, measured costs, minimum edge","rev5 (14, 10, 3, 0.5, 0.01)",14.04,8.99,3.91,0.25,-0.12,2.5 8.3 24.8
+rev5,"reverse carry, measured costs, minimum edge","rev5 (14, 10, 5, 0, 0)",19.05,13.31,4.5,0.43,-0.25,3.2 12.9 32.2
+rev5,"reverse carry, measured costs, minimum edge","rev5 (14, 10, 5, 0, 0.005)",17.04,11.6,4.27,0.53,-0.25,2.9 10.2 30.1
+rev5,"reverse carry, measured costs, minimum edge","rev5 (14, 10, 5, 0, 0.01)",15.97,10.68,4.0,0.53,-0.25,2.1 7.9 30.9
+rev5,"reverse carry, measured costs, minimum edge","rev5 (14, 10, 5, 0.5, 0)",19.05,13.3,4.5,0.43,-0.25,3.2 12.8 32.2
+rev5,"reverse carry, measured costs, minimum edge","rev5 (14, 10, 5, 0.5, 0.005)",17.05,11.6,4.27,0.53,-0.25,2.9 10.2 30.1
+rev5,"reverse carry, measured costs, minimum edge","rev5 (14, 10, 5, 0.5, 0.01)",15.97,10.68,4.0,0.53,-0.25,2.1 7.9 30.9
+rev5,"reverse carry, measured costs, minimum edge","rev5 (14, 10, 10, 0, 0)",18.73,13.04,4.23,0.62,-0.27,3.2 13.1 31.0
+rev5,"reverse carry, measured costs, minimum edge","rev5 (14, 10, 10, 0, 0.005)",19.08,13.34,4.41,0.58,-0.27,3.2 13.0 32.1
+rev5,"reverse carry, measured costs, minimum edge","rev5 (14, 10, 10, 0, 0.01)",19.35,13.56,4.55,0.43,-0.25,3.2 13.4 32.4
+rev5,"reverse carry, measured costs, minimum edge","rev5 (14, 10, 10, 0.5, 0)",18.73,13.04,4.23,0.61,-0.27,3.2 13.1 31.0
+rev5,"reverse carry, measured costs, minimum edge","rev5 (14, 10, 10, 0.5, 0.005)",19.08,13.33,4.4,0.6,-0.27,3.2 13.0 32.1
+rev5,"reverse carry, measured costs, minimum edge","rev5 (14, 10, 10, 0.5, 0.01)",19.35,13.56,4.55,0.43,-0.25,3.2 13.4 32.4
+rev5,"reverse carry, measured costs, minimum edge",chain,46.56,34.5,4.72,1.67,-0.49,29.6 63.8
+rev5,"reverse carry, measured costs, minimum edge",2x costs,24.65,18.28,2.57,6.01,-0.92,9.0 41.6
+rev5,"reverse carry, measured costs, minimum edge",one day late,16.02,11.02,1.9,4.48,-0.87,0.3 33.6
+rev5,"reverse carry, measured costs, minimum edge","account $5,000 with loan limits",46.73,34.61,4.73,1.67,-0.49,29.6 64.2
+rev5,"reverse carry, measured costs, minimum edge","account $10,000 with loan limits",45.88,34.03,4.68,1.62,-0.49,29.1 63.0
+rev5,"reverse carry, measured costs, minimum edge","account $20,000 with loan limits",45.13,33.51,4.65,1.43,-0.49,27.8 62.9
+rev5,"reverse carry, measured costs, minimum edge","account $50,000 with loan limits",40.19,30.0,4.58,1.32,-0.44,25.7 54.8
+rev5,"reverse carry, measured costs, minimum edge","account $100,000 with loan limits",30.89,23.06,4.37,1.1,-0.35,22.6 38.6
+rev5,"reverse carry, measured costs, minimum edge",random pairs 0,-12.62,-17.47,-6.22,23.27,-0.5,-15.0 -9.8
+rev5,"reverse carry, measured costs, minimum edge",random pairs 1,-11.27,-15.93,-5.88,21.05,-0.5,-14.5 -7.6
+rev5,"reverse carry, measured costs, minimum edge",random pairs 2,-12.17,-16.95,-6.46,22.4,-0.41,-15.2 -8.7
+rev5,"reverse carry, measured costs, minimum edge",random pairs 3,-8.02,-12.33,-4.3,15.14,-0.42,-12.0 -3.7
+rev5,"reverse carry, measured costs, minimum edge",random pairs 4,-10.61,-15.19,-5.42,19.71,-0.48,-15.2 -5.5
+rev5,"reverse carry, measured costs, minimum edge",without BARD,37.43,28.04,4.01,2.86,-0.49,29.6 44.3
+rev5,"reverse carry, measured costs, minimum edge",without BARD AXS BERA,21.58,15.69,2.79,3.46,-0.62,30.5 12.6
+rev5,"reverse carry, measured costs, minimum edge",borrow 1.5x dearer,27.32,20.34,3.29,2.87,-0.46,8.8 47.9
+rev5,"reverse carry, measured costs, minimum edge",borrow 2x dearer,19.19,13.7,2.43,4.71,-0.67,2.8 37.5
+rev5,"reverse carry, measured costs, minimum edge",chain,28.69,21.45,3.14,2.95,-0.78,11.2 47.9
+rev5,"reverse carry, measured costs, minimum edge",2x costs,10.59,6.28,0.94,7.13,-1.48,-4.3 27.4
+rev5,"reverse carry, measured costs, minimum edge",one day late,9.19,4.96,0.83,5.06,-1.29,-0.0 18.9
+rev5,"reverse carry, measured costs, minimum edge","account $5,000 with loan limits",28.9,21.61,3.16,2.95,-0.78,11.2 48.3
+rev5,"reverse carry, measured costs, minimum edge","account $10,000 with loan limits",28.21,21.08,3.1,2.95,-0.78,10.5 47.6
+rev5,"reverse carry, measured costs, minimum edge","account $20,000 with loan limits",28.36,21.19,3.12,2.95,-0.78,10.2 48.4
+rev5,"reverse carry, measured costs, minimum edge","account $50,000 with loan limits",26.28,19.52,3.13,2.94,-0.78,10.0 44.0
+rev5,"reverse carry, measured costs, minimum edge","account $100,000 with loan limits",21.31,15.43,3.03,2.27,-0.78,10.7 32.1
+fut,dated futures against spot,cm BNB   over 0 min days 20 leave -0.02,5.32,2.06,0.28,18.82,-3.87,6.7 3.0 5.3 9.6 6.3 1.1
+fut,dated futures against spot,cm BNB   over 0 min days 20 leave 0.02,5.9,2.58,0.36,18.82,-3.87,3.2 2.0 5.3 12.1 9.0 4.0
+fut,dated futures against spot,cm BNB   over 0 min days 60 leave -0.02,3.51,0.5,0.05,27.57,-7.43,-4.8 3.0 5.3 10.8 6.3 1.1
+fut,dated futures against spot,cm BNB   over 0 min days 60 leave 0.02,3.94,0.89,0.1,27.57,-7.43,-7.9 2.0 5.3 12.4 9.0 4.0
+fut,dated futures against spot,cm BNB   over 0.03 min days 20 leave -0.02,6.05,2.68,0.41,18.51,-3.72,9.7 2.1 5.3 9.3 6.1 3.8
+fut,dated futures against spot,cm BNB   over 0.03 min days 20 leave 0.02,6.22,2.82,0.46,18.51,-3.72,12.5 2.1 5.3 8.1 5.7 3.8
+fut,dated futures against spot,cm BNB   over 0.03 min days 60 leave -0.02,4.58,1.47,0.17,27.41,-7.43,-2.3 2.1 5.3 12.9 6.1 3.8
+fut,dated futures against spot,cm BNB   over 0.03 min days 60 leave 0.02,4.61,1.47,0.17,27.41,-7.43,0.2 2.1 5.3 10.7 5.7 3.8
+fut,dated futures against spot,cm BTC   over 0 min days 20 leave -0.02,5.49,2.08,0.41,7.93,-2.56,6.7 3.3 2.6 12.6 5.4 2.6
+fut,dated futures against spot,cm BTC   over 0 min days 20 leave 0.02,5.74,2.31,0.44,7.93,-2.56,4.4 4.9 4.1 12.6 5.9 2.7
+fut,dated futures against spot,cm BTC   over 0 min days 60 leave -0.02,5.49,2.08,0.41,7.93,-2.56,6.7 3.3 2.6 12.6 5.4 2.6
+fut,dated futures against spot,cm BTC   over 0 min days 60 leave 0.02,5.74,2.31,0.44,7.93,-2.56,4.4 4.9 4.1 12.6 5.9 2.7
+fut,dated futures against spot,cm BTC   over 0.03 min days 20 leave -0.02,5.95,2.51,0.5,7.93,-2.56,6.7 4.5 1.9 13.0 5.5 4.3
+fut,dated futures against spot,cm BTC   over 0.03 min days 20 leave 0.02,5.68,2.26,0.43,7.93,-2.56,4.4 4.9 2.2 13.0 5.7 4.1
+fut,dated futures against spot,cm BTC   over 0.03 min days 60 leave -0.02,5.95,2.51,0.5,7.93,-2.56,6.7 4.5 1.9 13.0 5.5 4.3
+fut,dated futures against spot,cm BTC   over 0.03 min days 60 leave 0.02,5.68,2.26,0.43,7.93,-2.56,4.4 4.9 2.2 13.0 5.7 4.1
+fut,dated futures against spot,cm ETH   over 0 min days 20 leave -0.02,4.28,0.94,0.17,11.59,-2.79,-3.4 4.4 3.3 13.4 4.7 3.8
+fut,dated futures against spot,cm ETH   over 0 min days 20 leave 0.02,4.74,1.4,0.24,11.1,-2.79,-3.5 5.1 4.9 13.4 5.6 3.4
+fut,dated futures against spot,cm ETH   over 0 min days 60 leave -0.02,4.28,0.94,0.17,11.59,-2.79,-3.4 4.4 3.3 13.4 4.7 3.8
+fut,dated futures against spot,cm ETH   over 0 min days 60 leave 0.02,4.74,1.4,0.24,11.1,-2.79,-3.5 5.1 4.9 13.4 5.6 3.4
+fut,dated futures against spot,cm ETH   over 0.03 min days 20 leave -0.02,4.46,1.11,0.2,11.59,-2.79,-3.4 5.0 3.4 13.9 4.7 3.8
+fut,dated futures against spot,cm ETH   over 0.03 min days 20 leave 0.02,4.55,1.21,0.21,11.1,-2.79,-3.5 5.2 3.4 13.9 5.1 3.8
+fut,dated futures against spot,cm ETH   over 0.03 min days 60 leave -0.02,4.46,1.11,0.2,11.59,-2.79,-3.4 5.0 3.4 13.9 4.7 3.8
+fut,dated futures against spot,cm ETH   over 0.03 min days 60 leave 0.02,4.55,1.21,0.21,11.1,-2.79,-3.5 5.2 3.4 13.9 5.1 3.8
+fut,dated futures against spot,cm SOL   over 0 min days 20 leave -0.02,4.38,0.92,0.34,2.54,-1.3,0.0 2.1 5.3 7.4 7.8 3.8
+fut,dated futures against spot,cm SOL   over 0 min days 20 leave 0.02,4.92,1.44,0.51,2.06,-1.37,0.0 2.1 5.3 8.0 10.4 3.8
+fut,dated futures against spot,cm SOL   over 0 min days 60 leave -0.02,4.38,0.92,0.34,2.54,-1.3,0.0 2.1 5.3 7.4 7.8 3.8
+fut,dated futures against spot,cm SOL   over 0 min days 60 leave 0.02,4.92,1.44,0.51,2.06,-1.37,0.0 2.1 5.3 8.0 10.4 3.8
+fut,dated futures against spot,cm SOL   over 0.03 min days 20 leave -0.02,4.09,0.63,0.29,2.54,-1.3,0.0 2.1 5.3 7.4 5.9 3.8
+fut,dated futures against spot,cm SOL   over 0.03 min days 20 leave 0.02,4.02,0.56,0.33,2.06,-0.78,0.0 2.1 5.3 8.0 4.9 3.8
+fut,dated futures against spot,cm SOL   over 0.03 min days 60 leave -0.02,4.09,0.63,0.29,2.54,-1.3,0.0 2.1 5.3 7.4 5.9 3.8
+fut,dated futures against spot,cm SOL   over 0.03 min days 60 leave 0.02,4.02,0.56,0.33,2.06,-0.78,0.0 2.1 5.3 8.0 4.9 3.8
+fut,dated futures against spot,cm XRP   over 0 min days 20 leave -0.02,2.77,-0.37,-0.05,21.99,-5.62,-11.9 5.2 2.5 14.7 5.9 2.0
+fut,dated futures against spot,cm XRP   over 0 min days 20 leave 0.02,3.7,0.54,0.07,22.63,-5.62,-14.7 7.0 3.2 15.3 6.7 7.2
+fut,dated futures against spot,cm XRP   over 0 min days 60 leave -0.02,2.8,-0.34,-0.04,21.99,-5.62,-11.9 5.2 2.5 14.7 5.9 2.2
+fut,dated futures against spot,cm XRP   over 0 min days 60 leave 0.02,3.74,0.58,0.07,22.63,-5.62,-14.7 7.0 3.2 15.3 6.7 7.4
+fut,dated futures against spot,cm XRP   over 0.03 min days 20 leave -0.02,4.04,0.85,0.11,19.13,-5.62,-5.6 5.7 3.1 14.8 4.2 2.9
+fut,dated futures against spot,cm XRP   over 0.03 min days 20 leave 0.02,4.92,1.66,0.23,19.05,-5.62,-3.8 5.3 3.2 15.3 5.3 5.0
+fut,dated futures against spot,cm XRP   over 0.03 min days 60 leave -0.02,3.66,0.49,0.06,19.79,-5.62,-6.6 5.7 1.8 14.8 4.2 3.2
+fut,dated futures against spot,cm XRP   over 0.03 min days 60 leave 0.02,4.39,1.17,0.16,19.79,-5.62,-5.6 5.3 1.8 15.3 5.3 5.2
+fut,dated futures against spot,um BTC   over 0 min days 20 leave -0.02,4.59,1.14,0.34,6.24,-1.73,3.2 4.8 3.0 9.7 4.1 2.7
+fut,dated futures against spot,um BTC   over 0 min days 20 leave 0.02,4.36,0.93,0.27,6.24,-1.73,2.6 3.4 3.2 9.7 4.2 3.0
+fut,dated futures against spot,um BTC   over 0 min days 60 leave -0.02,5.0,1.52,0.49,5.46,-1.7,5.6 4.8 3.0 9.7 4.1 2.7
+fut,dated futures against spot,um BTC   over 0 min days 60 leave 0.02,4.77,1.3,0.42,5.46,-1.7,5.0 3.4 3.2 9.7 4.2 3.0
+fut,dated futures against spot,um BTC   over 0.03 min days 20 leave -0.02,4.96,1.5,0.45,6.24,-1.73,3.2 4.8 4.1 9.7 4.2 3.8
+fut,dated futures against spot,um BTC   over 0.03 min days 20 leave 0.02,4.89,1.42,0.43,6.24,-1.73,3.8 3.7 4.1 9.7 4.3 3.8
+fut,dated futures against spot,um BTC   over 0.03 min days 60 leave -0.02,5.37,1.88,0.61,5.46,-1.7,5.6 4.8 4.1 9.7 4.2 3.8
+fut,dated futures against spot,um BTC   over 0.03 min days 60 leave 0.02,5.24,1.75,0.58,5.46,-1.7,5.8 3.7 4.1 9.7 4.3 3.8
+fut,dated futures against spot,um ETH   over 0 min days 20 leave -0.02,4.46,1.05,0.26,6.76,-2.09,2.5 4.4 3.1 10.0 3.6 3.3
+fut,dated futures against spot,um ETH   over 0 min days 20 leave 0.02,4.48,1.06,0.26,6.76,-2.09,2.4 3.8 3.1 10.0 4.0 3.6
+fut,dated futures against spot,um ETH   over 0 min days 60 leave -0.02,4.22,0.79,0.23,6.48,-1.77,1.1 4.4 3.1 10.0 3.6 3.3
+fut,dated futures against spot,um ETH   over 0 min days 60 leave 0.02,4.27,0.83,0.24,6.48,-1.77,1.0 4.0 3.1 10.0 4.0 3.6
+fut,dated futures against spot,um ETH   over 0.03 min days 20 leave -0.02,5.18,1.73,0.43,6.76,-2.09,2.8 4.9 4.1 9.9 5.5 3.8
+fut,dated futures against spot,um ETH   over 0.03 min days 20 leave 0.02,5.17,1.71,0.43,6.76,-2.09,2.7 4.5 4.1 9.9 6.0 3.8
+fut,dated futures against spot,um ETH   over 0.03 min days 60 leave -0.02,4.94,1.47,0.43,6.48,-1.77,1.4 4.9 4.1 9.9 5.5 3.8
+fut,dated futures against spot,um ETH   over 0.03 min days 60 leave 0.02,4.92,1.46,0.43,6.48,-1.77,1.3 4.5 4.1 9.9 6.0 3.8
+combo,main book plus reverse carry,account no limit reverse,56.63,41.16,5.51,1.27,-0.47,38.9 74.2
+combo,main book plus reverse carry,account no limit main,13.47,8.66,3.18,2.09,-1.42,11.7 14.8
+combo,main book plus reverse carry,account no limit both,54.1,39.54,5.25,5.99,-3.88,40.5 66.9
+combo,main book plus reverse carry,account 5000.0 reverse,56.69,41.2,5.52,1.27,-0.47,38.9 74.3
+combo,main book plus reverse carry,account 5000.0 main,13.47,8.66,3.18,2.09,-1.42,11.7 14.8
+combo,main book plus reverse carry,account 5000.0 both,54.08,39.52,5.25,5.99,-3.88,40.5 66.8
+combo,main book plus reverse carry,account 10000.0 reverse,55.45,40.4,5.45,1.24,-0.47,38.2 72.5
+combo,main book plus reverse carry,account 10000.0 main,13.47,8.66,3.18,2.09,-1.42,11.7 14.8
+combo,main book plus reverse carry,account 10000.0 both,50.46,37.13,5.06,5.98,-3.89,40.4 59.2
+combo,main book plus reverse carry,account 20000.0 reverse,53.93,39.41,5.36,1.15,-0.47,36.7 71.1
+combo,main book plus reverse carry,account 20000.0 main,13.47,8.66,3.18,2.09,-1.42,11.7 14.8
+combo,main book plus reverse carry,account 20000.0 both,48.81,36.01,5.06,5.97,-3.89,38.7 57.8
+combo,main book plus reverse carry,account 50000.0 reverse,47.34,34.98,5.28,1.15,-0.47,34.0 60.2
+combo,main book plus reverse carry,account 50000.0 main,13.47,8.66,3.18,2.09,-1.42,11.7 14.8
+combo,main book plus reverse carry,account 50000.0 both,45.7,33.87,5.06,5.34,-3.72,36.8 53.5
+combo,main book plus reverse carry,account 100000.0 reverse,35.64,26.62,5.0,1.0,-0.47,28.9 41.4
+combo,main book plus reverse carry,account 100000.0 main,11.85,7.24,2.27,3.6,-2.49,11.9 11.4
+combo,main book plus reverse carry,account 100000.0 both,37.63,28.12,4.71,5.57,-3.88,33.9 40.1
+combo,main book plus reverse carry,account 250000.0 reverse,19.3,13.7,4.07,0.92,-0.33,18.0 20.0
+combo,main book plus reverse carry,account 250000.0 main,12.61,7.89,3.63,2.2,-1.52,10.9 14.0
+combo,main book plus reverse carry,account 250000.0 both,26.3,19.41,5.06,2.55,-1.74,24.5 27.3
+roll,grid for the rolling chain,"('s7', 10, 10, 0, None)",15.97,11.46,4.19,5.88,-3.91,47.7 2.1 10.0 21.7 10.9 8.2
+roll,grid for the rolling chain,"('s7', 10, 10, 0, 0.02)",16.77,12.14,4.29,5.94,-3.91,50.9 2.0 10.0 22.4 11.2 9.4
+roll,grid for the rolling chain,"('s7', 10, 10, 0.5, None)",16.54,11.95,4.28,5.93,-3.9,50.2 2.1 9.7 21.0 10.9 10.5
+roll,grid for the rolling chain,"('s7', 10, 10, 0.5, 0.02)",16.46,11.88,4.14,5.91,-3.89,50.8 2.0 9.7 22.1 9.9 9.7
+roll,grid for the rolling chain,"('s7', 10, 20, 0, None)",16.83,12.19,4.72,5.88,-3.88,45.6 1.3 10.1 24.6 13.9 9.9
+roll,grid for the rolling chain,"('s7', 10, 20, 0, 0.02)",20.15,15.05,3.39,3.15,-2.18,55.3 1.2 10.7 27.2 19.0 13.7
+roll,grid for the rolling chain,"('s7', 10, 20, 0.5, None)",16.8,12.17,4.46,5.99,-3.89,45.3 1.1 9.5 25.3 12.8 11.2
+roll,grid for the rolling chain,"('s7', 10, 20, 0.5, 0.02)",19.48,14.5,3.25,3.29,-2.18,55.3 1.1 10.6 26.2 15.7 14.2
+roll,grid for the rolling chain,"('s7', 10, 40, 0, None)",17.25,12.54,5.56,4.42,-2.79,44.4 0.2 9.8 25.8 14.2 13.4
+roll,grid for the rolling chain,"('s7', 10, 40, 0, 0.02)",15.7,11.28,2.58,5.75,-3.82,49.9 -0.6 8.0 22.8 12.3 7.5
+roll,grid for the rolling chain,"('s7', 10, 40, 0.5, None)",15.94,11.42,4.34,6.17,-3.83,44.4 -0.2 8.9 25.1 11.2 10.7
+roll,grid for the rolling chain,"('s7', 10, 40, 0.5, 0.02)",15.12,10.74,3.03,5.83,-3.85,50.5 -0.8 7.6 22.8 9.4 7.5
+roll,grid for the rolling chain,"('s7', 20, 10, 0, None)",16.46,11.87,5.07,2.75,-1.92,46.8 2.2 9.7 21.0 10.8 12.6
+roll,grid for the rolling chain,"('s7', 20, 10, 0, 0.02)",17.11,12.43,4.7,2.78,-1.92,49.5 2.1 9.7 21.5 11.8 12.8
+roll,grid for the rolling chain,"('s7', 20, 10, 0.5, None)",16.45,11.86,4.6,2.78,-1.92,46.6 2.2 9.5 19.7 11.6 13.3
+roll,grid for the rolling chain,"('s7', 20, 10, 0.5, 0.02)",17.02,12.35,4.68,2.78,-1.91,49.9 2.1 9.5 20.0 12.2 13.2
+roll,grid for the rolling chain,"('s7', 20, 20, 0, None)",16.63,12.0,5.92,2.88,-1.94,41.4 1.7 9.7 22.5 15.7 12.2
+roll,grid for the rolling chain,"('s7', 20, 20, 0, 0.02)",18.19,13.34,5.85,2.81,-1.94,50.2 1.8 9.9 23.8 14.5 14.0
+roll,grid for the rolling chain,"('s7', 20, 20, 0.5, None)",17.19,12.5,4.63,2.82,-1.93,43.2 1.6 9.4 23.0 15.3 14.2
+roll,grid for the rolling chain,"('s7', 20, 20, 0.5, 0.02)",18.0,13.18,6.13,2.43,-1.66,49.8 1.7 9.7 24.0 13.2 14.6
+roll,grid for the rolling chain,"('s7', 20, 40, 0, None)",16.26,11.7,4.21,3.08,-1.89,43.2 -0.8 8.8 21.5 16.6 12.4
+roll,grid for the rolling chain,"('s7', 20, 40, 0, 0.02)",17.08,12.4,4.4,2.3,-0.98,47.1 -1.0 8.8 22.8 14.2 15.4
+roll,grid for the rolling chain,"('s7', 20, 40, 0.5, None)",16.12,11.57,4.82,2.58,-1.6,43.9 -1.5 8.5 21.1 16.4 12.6
+roll,grid for the rolling chain,"('s7', 20, 40, 0.5, 0.02)",16.5,11.92,3.94,2.89,-1.92,47.2 -1.7 8.5 22.0 14.1 13.9
+roll,grid for the rolling chain,"('s14', 10, 10, 0, None)",16.35,11.78,4.23,5.98,-3.89,49.1 2.5 9.8 23.3 9.9 8.7
+roll,grid for the rolling chain,"('s14', 10, 10, 0, 0.02)",17.32,12.61,4.36,5.98,-3.89,54.7 2.4 9.7 24.3 10.1 9.1
+roll,grid for the rolling chain,"('s14', 10, 10, 0.5, None)",16.37,11.8,4.15,5.98,-3.89,50.3 2.5 9.7 22.5 10.6 8.1
+roll,grid for the rolling chain,"('s14', 10, 10, 0.5, 0.02)",17.47,12.74,4.36,5.98,-3.89,54.9 2.4 9.6 23.2 11.1 9.8
+roll,grid for the rolling chain,"('s14', 10, 20, 0, None)",17.31,12.58,6.26,2.36,-1.61,45.1 2.0 10.6 25.5 9.6 15.2
+roll,grid for the rolling chain,"('s14', 10, 20, 0, 0.02)",19.08,14.1,5.48,3.26,-2.26,52.5 2.2 10.6 26.9 13.8 14.0
+roll,grid for the rolling chain,"('s14', 10, 20, 0.5, None)",17.65,12.87,6.34,2.18,-1.41,45.4 2.0 10.5 24.9 11.2 16.0
+roll,grid for the rolling chain,"('s14', 10, 20, 0.5, 0.02)",19.6,14.52,6.77,1.88,-1.24,54.9 2.1 10.6 27.0 13.4 15.6
+roll,grid for the rolling chain,"('s14', 10, 40, 0, None)",16.65,12.02,6.16,2.45,-1.59,45.6 -0.3 10.2 23.8 12.0 13.1
+roll,grid for the rolling chain,"('s14', 10, 40, 0, 0.02)",16.72,12.12,3.71,6.05,-3.88,49.7 -0.5 10.9 24.4 13.1 8.3
+roll,grid for the rolling chain,"('s14', 10, 40, 0.5, None)",16.25,11.68,5.16,2.74,-1.69,45.8 -1.5 9.7 24.1 10.1 14.1
+roll,grid for the rolling chain,"('s14', 10, 40, 0.5, 0.02)",17.59,12.86,3.96,5.3,-3.59,49.7 -1.6 10.2 25.0 16.2 11.7
+roll,grid for the rolling chain,"('s14', 20, 10, 0, None)",15.82,11.3,5.68,3.0,-1.92,46.6 2.3 9.3 20.7 10.3 10.1
+roll,grid for the rolling chain,"('s14', 20, 10, 0, 0.02)",16.21,11.65,5.12,3.0,-1.92,48.7 2.2 9.3 21.0 10.9 10.1
+roll,grid for the rolling chain,"('s14', 20, 10, 0.5, None)",15.76,11.26,5.02,3.0,-1.92,47.7 2.3 9.1 20.0 10.0 10.1
+roll,grid for the rolling chain,"('s14', 20, 10, 0.5, 0.02)",16.15,11.6,5.0,3.0,-1.92,50.0 2.2 9.1 20.6 10.0 10.1
+roll,grid for the rolling chain,"('s14', 20, 20, 0, None)",16.91,12.24,6.2,2.8,-1.89,43.0 2.1 9.2 22.2 13.0 15.5
+roll,grid for the rolling chain,"('s14', 20, 20, 0, 0.02)",18.12,13.27,6.07,2.79,-1.9,49.9 2.2 9.3 24.0 12.8 15.4
+roll,grid for the rolling chain,"('s14', 20, 20, 0.5, None)",16.61,11.98,6.0,2.8,-1.88,43.7 2.1 9.0 22.0 11.8 14.7
+roll,grid for the rolling chain,"('s14', 20, 20, 0.5, 0.02)",17.63,12.86,5.93,2.77,-1.89,49.8 2.2 9.1 22.6 12.3 14.9
+roll,grid for the rolling chain,"('s14', 20, 40, 0, None)",16.85,12.21,4.42,2.9,-1.9,43.0 0.2 9.9 23.0 15.9 12.9
+roll,grid for the rolling chain,"('s14', 20, 40, 0, 0.02)",17.6,12.85,4.35,2.88,-1.93,47.1 -0.3 9.8 23.1 15.3 15.1
+roll,grid for the rolling chain,"('s14', 20, 40, 0.5, None)",16.42,11.84,4.28,2.82,-1.89,43.1 -0.7 9.6 23.0 15.1 12.5
+roll,grid for the rolling chain,"('s14', 20, 40, 0.5, 0.02)",17.4,12.68,4.51,1.81,-1.18,47.4 -0.6 9.5 23.3 14.9 14.9
+roll,grid for the rolling chain,"('s30', 10, 10, 0, None)",14.98,10.59,4.32,6.55,-3.89,47.9 2.4 8.7 22.0 9.1 5.1
+roll,grid for the rolling chain,"('s30', 10, 10, 0, 0.02)",14.99,10.59,4.31,6.55,-3.89,47.9 2.4 8.7 22.0 9.1 5.1
+roll,grid for the rolling chain,"('s30', 10, 10, 0.5, None)",15.36,10.92,4.38,6.57,-3.89,47.9 2.4 8.5 23.8 8.9 6.0
+roll,grid for the rolling chain,"('s30', 10, 10, 0.5, 0.02)",15.36,10.92,4.37,6.57,-3.89,47.9 2.4 8.5 23.8 8.9 6.0
+roll,grid for the rolling chain,"('s30', 10, 20, 0, None)",16.78,12.13,6.36,2.23,-1.53,46.4 2.6 10.5 20.2 12.4 12.6
+roll,grid for the rolling chain,"('s30', 10, 20, 0, 0.02)",17.66,12.89,5.11,5.93,-3.87,49.3 2.7 10.7 23.8 13.8 10.4
+roll,grid for the rolling chain,"('s30', 10, 20, 0.5, None)",16.59,11.98,4.79,5.93,-3.84,46.9 2.6 10.2 20.9 12.5 10.7
+roll,grid for the rolling chain,"('s30', 10, 20, 0.5, 0.02)",17.44,12.71,4.9,5.95,-3.85,50.9 2.7 10.4 22.5 12.8 10.5
+roll,grid for the rolling chain,"('s30', 10, 40, 0, None)",16.39,11.81,4.76,5.98,-3.86,45.8 1.2 9.6 23.0 13.9 9.2
+roll,grid for the rolling chain,"('s30', 10, 40, 0, 0.02)",17.19,12.49,5.1,3.79,-2.48,47.8 0.5 10.0 24.5 13.8 11.4
+roll,grid for the rolling chain,"('s30', 10, 40, 0.5, None)",16.82,12.17,5.33,4.23,-2.9,45.8 0.8 9.5 23.7 12.0 13.4
+roll,grid for the rolling chain,"('s30', 10, 40, 0.5, 0.02)",16.98,12.31,5.28,2.97,-1.88,47.8 0.2 10.1 22.6 14.6 11.4
+roll,grid for the rolling chain,"('s30', 20, 10, 0, None)",14.11,9.82,5.67,3.22,-1.92,45.2 2.2 8.7 20.0 7.5 5.7
+roll,grid for the rolling chain,"('s30', 20, 10, 0, 0.02)",14.04,9.75,5.66,3.22,-1.92,44.7 2.2 8.7 20.0 7.5 5.7
+roll,grid for the rolling chain,"('s30', 20, 10, 0.5, None)",14.08,9.79,5.55,3.23,-1.92,44.7 2.2 8.8 20.6 6.6 6.1
+roll,grid for the rolling chain,"('s30', 20, 10, 0.5, 0.02)",14.09,9.79,5.53,3.23,-1.92,44.7 2.2 8.8 20.6 6.6 6.1
+roll,grid for the rolling chain,"('s30', 20, 20, 0, None)",15.67,11.17,6.03,2.81,-1.91,43.0 2.4 8.8 20.2 11.6 11.6
+roll,grid for the rolling chain,"('s30', 20, 20, 0, 0.02)",16.77,12.12,6.19,3.01,-1.9,47.2 2.4 9.0 22.2 11.9 12.3
+roll,grid for the rolling chain,"('s30', 20, 20, 0.5, None)",15.57,11.09,6.79,1.77,-1.18,42.0 2.3 8.7 20.0 10.5 13.4
+roll,grid for the rolling chain,"('s30', 20, 20, 0.5, 0.02)",16.61,11.98,6.29,2.81,-1.9,47.8 2.4 8.8 21.3 11.7 12.2
+roll,grid for the rolling chain,"('s30', 20, 40, 0, None)",15.73,11.22,6.55,1.74,-1.17,41.7 1.1 9.0 21.7 12.1 12.3
+roll,grid for the rolling chain,"('s30', 20, 40, 0, 0.02)",16.55,11.93,6.55,1.47,-0.95,44.1 1.1 9.4 22.8 12.0 13.9
+roll,grid for the rolling chain,"('s30', 20, 40, 0.5, None)",16.16,11.59,6.9,1.21,-0.75,42.7 0.9 8.6 21.1 13.4 13.8
+roll,grid for the rolling chain,"('s30', 20, 40, 0.5, 0.02)",16.02,11.48,5.83,2.86,-1.91,44.4 0.9 9.2 21.9 12.0 11.7
+roll,grid for the rolling chain,"('v30', 10, 10, 0, None)",13.18,9.01,3.72,6.33,-3.89,42.9 -0.0 9.0 22.0 6.9 3.2
+roll,grid for the rolling chain,"('v30', 10, 10, 0, 0.02)",13.14,8.97,3.63,6.33,-3.89,44.0 0.0 9.0 22.0 5.8 3.2
+roll,grid for the rolling chain,"('v30', 10, 10, 0.5, None)",13.23,9.05,3.67,6.62,-3.9,42.9 0.1 7.6 24.1 7.3 2.5
+roll,grid for the rolling chain,"('v30', 10, 10, 0.5, 0.02)",13.58,9.36,3.72,6.62,-3.9,44.0 0.0 7.6 24.1 8.2 2.8
+roll,grid for the rolling chain,"('v30', 10, 20, 0, None)",15.43,10.98,4.44,5.93,-3.9,44.8 -0.2 9.2 23.0 11.8 8.6
+roll,grid for the rolling chain,"('v30', 10, 20, 0, 0.02)",16.49,11.9,4.62,6.02,-3.88,46.9 0.4 9.9 25.4 11.7 9.6
+roll,grid for the rolling chain,"('v30', 10, 20, 0.5, None)",15.45,10.99,4.49,6.04,-3.89,44.8 -0.2 8.4 22.9 12.1 9.3
+roll,grid for the rolling chain,"('v30', 10, 20, 0.5, 0.02)",16.93,12.28,4.76,6.04,-3.89,46.9 0.4 8.5 26.7 12.7 11.4
+roll,grid for the rolling chain,"('v30', 10, 40, 0, None)",15.54,11.07,4.38,5.98,-3.9,44.8 0.1 8.2 22.7 11.4 10.5
+roll,grid for the rolling chain,"('v30', 10, 40, 0, 0.02)",18.2,13.35,6.13,1.84,-1.29,50.7 0.8 9.7 26.1 13.1 14.1
+roll,grid for the rolling chain,"('v30', 10, 40, 0.5, None)",16.3,11.72,6.13,2.08,-1.41,44.8 0.5 7.9 21.5 12.4 15.0
+roll,grid for the rolling chain,"('v30', 10, 40, 0.5, 0.02)",17.19,12.49,5.64,2.57,-1.73,50.7 0.8 8.6 25.7 11.1 11.9
+roll,grid for the rolling chain,"('v30', 20, 10, 0, None)",13.88,9.61,5.24,3.05,-1.92,43.8 0.6 8.8 21.5 9.1 4.2
+roll,grid for the rolling chain,"('v30', 20, 10, 0, 0.02)",13.86,9.6,5.21,3.05,-1.92,43.7 0.6 8.8 21.5 9.1 4.2
+roll,grid for the rolling chain,"('v30', 20, 10, 0.5, None)",13.51,9.28,5.19,3.16,-1.93,43.8 0.7 7.9 22.4 7.5 3.6
+roll,grid for the rolling chain,"('v30', 20, 10, 0.5, 0.02)",13.49,9.27,5.15,3.16,-1.93,43.7 0.7 7.9 22.4 7.5 3.6
+roll,grid for the rolling chain,"('v30', 20, 20, 0, None)",15.35,10.9,5.11,3.01,-1.91,45.1 0.3 8.7 19.6 10.7 12.0
+roll,grid for the rolling chain,"('v30', 20, 20, 0, 0.02)",16.05,11.51,5.62,3.04,-1.92,46.3 0.1 8.8 22.2 11.4 12.2
+roll,grid for the rolling chain,"('v30', 20, 20, 0.5, None)",15.54,11.06,5.31,2.89,-1.91,45.1 0.5 8.3 19.8 11.7 12.1
+roll,grid for the rolling chain,"('v30', 20, 20, 0.5, 0.02)",16.2,11.64,5.29,3.02,-1.91,46.3 0.1 8.3 21.2 13.6 12.3
+roll,grid for the rolling chain,"('v30', 20, 40, 0, None)",15.98,11.44,6.71,1.46,-0.93,45.4 0.1 8.1 22.0 11.4 13.3
+roll,grid for the rolling chain,"('v30', 20, 40, 0, 0.02)",16.87,12.21,5.95,2.81,-1.91,45.4 -0.1 8.8 23.5 14.6 13.5
+roll,grid for the rolling chain,"('v30', 20, 40, 0.5, None)",15.81,11.3,6.33,1.59,-1.02,45.4 0.2 7.8 21.2 10.9 13.9
+roll,grid for the rolling chain,"('v30', 20, 40, 0.5, 0.02)",16.16,11.6,5.94,2.83,-1.91,45.4 -0.3 8.3 23.9 12.5 11.9
+tf2,"stock and commodity perps, Hyperliquid against Binance","26 names, short HL long Binance",,-4.4,-0.07,,,2026 only

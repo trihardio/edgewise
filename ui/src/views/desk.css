@@ -74,6 +74,14 @@
 .ak-ask { padding: 0 var(--s5) var(--s3); display: grid; gap: var(--s2); }
 .ak-ask > * { width: 100%; max-width: 1080px; margin-inline: auto; }
 .ak-cost { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px var(--s4); padding-inline: 6px; color: var(--mute); font-size: var(--text-xs); line-height: 1.5; }
+.ak-link { color: var(--text-1); text-decoration: underline; text-underline-offset: 3px; }
+.ak-link:hover { color: var(--brand); }
+.ask-mic { --level: 0; flex: none; width: 36px; height: 36px; margin: 4px 0; display: grid; place-items: center; border-radius: 50%; color: var(--text-2); transition: background var(--fast) var(--ease), color var(--fast) var(--ease), transform 120ms var(--ease); }
+.ask-mic:hover { background: var(--hover); color: var(--text-1); }
+.ask-mic:active { transform: var(--press); }
+.ask-mic[aria-disabled='true'] { color: var(--faint); cursor: default; }
+.ask-mic:focus-visible { border-radius: 50%; }
+.ask-mic.is-on { background: var(--active); color: var(--text-1); box-shadow: 0 0 0 calc(1px + var(--level) * 5px) var(--line-hover); } /* the ring is his voice: it shows the mic hears him */
 .ak-next { display: flex; flex-wrap: wrap; gap: var(--s2); }
 @media (max-width: 1360px) { .ak-next button:nth-child(n + 4) { display: none; } } /* one row in a narrow window */
 .ak-next button { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 var(--s3); border-radius: var(--radius); background: var(--raised); color: var(--text-2); font-size: var(--text-sm); transition: background var(--fast) var(--ease), color var(--fast) var(--ease), transform 120ms var(--ease); }

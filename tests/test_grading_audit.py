@@ -3,8 +3,8 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from edgewise.backtest import batch, engine, grade, metrics, service
-from edgewise.strategies.spec import Side, StrategySpec
+from lemma.backtest import batch, engine, grade, metrics, service
+from lemma.strategies.spec import Side, StrategySpec
 
 FREE = engine.Costs(0, 0, 0, 0)
 FLAT = [1000, 1000, 1000, 1000, 1]
@@ -89,7 +89,7 @@ def test_a_batch_carried_by_a_few_months_is_capped_at_c():
 def test_a_saved_batch_says_when_its_costs_or_rules_moved():
     from dataclasses import asdict
 
-    from edgewise.strategies.spec import load_spec
+    from lemma.strategies.spec import load_spec
     path = "strategies/idx-52w-high-hold-v10.yaml"
     spec = load_spec(grade.ROOT / path)
     j = {"spec": path, "mode": "swing", "rows": [{"symbol": "IDX:BBRI"}], "rules": grade.rules_key(spec),

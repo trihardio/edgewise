@@ -3,7 +3,7 @@
 import numpy as np
 import pandas as pd
 
-from edgewise.backtest.metrics import stats, underwater_days
+from lemma.backtest.metrics import stats, underwater_days
 
 
 def test_underwater_days_peak_to_recovery_in_days():

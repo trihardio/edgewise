@@ -3,7 +3,7 @@ type: concept
 status: draft
 family: Quant
 aliases: ['Probability', 'Statistics', 'Fat Tails', 'Gamma Distribution', 'Expectancy']
-detector: edgewise.backtest (stats, montecarlo)
+detector: lemma.backtest (stats, montecarlo)
 tags: [concept, quant, math]
 source: claude
 updated: 2026-11-24
@@ -12,7 +12,7 @@ updated: 2026-11-24
 
 ## Definition
 Probability describes what returns *could* do; statistics decides whether what a backtest *did* is more than luck. Every
-strategy claim in Edgewise is a statistical claim.
+strategy claim in Lemma is a statistical claim.
 
 ## The pieces you use
 **Expectancy** (per trade, in R): E = p × avgWin − (1 − p) × avgLoss. A 40% win rate at 2R wins and 1R losses gives
@@ -21,7 +21,7 @@ E = 0.4 × 2 − 0.6 × 1 = +0.2R per trade, before costs.
 **Distributions**
 | Distribution | Where it shows up | Formula / facts |
 |---|---|---|
-| Normal | The textbook model of returns | Wrong in the tails for every market Edgewise trades (measured below) |
+| Normal | The textbook model of returns | Wrong in the tails for every market Lemma trades (measured below) |
 | Lognormal | Prices under geometric Brownian motion | ln(S_T) is normal; see [[Stochastic Calculus for Trading]] |
 | Student-t | Fat-tailed returns | ν (degrees of freedom) small = fat tails; ν → ∞ = normal |
 | Poisson | Counts per interval (trades per second) | variance = mean |
@@ -33,9 +33,9 @@ E = 0.4 × 2 − 0.6 × 1 = +0.2R per trade, before costs.
 - **Multiple testing:** try 100 parameter sets and the best will look significant by luck. Correct for it: hold-out data,
   walk-forward, or the deflated Sharpe ratio (Bailey & López de Prado, 2014).
 - **Monte Carlo / bootstrap:** resample the trade list to see the spread of outcomes the same edge could have produced.
-  Edgewise's Strategy Tester has a Monte Carlo tab (D-020).
+  Lemma's Strategy Tester has a Monte Carlo tab (D-020).
 
-## Objective rules Edgewise applies
+## Objective rules Lemma applies
 `config/risk.yaml → backtest_gates`: at least 100 trades, profit factor ≥ 1.3, max drawdown ≤ 25%, expectancy ≥ 0.15R,
 out-of-sample ≥ 50% of in-sample, survives 2× costs, Monte Carlo 95th-percentile drawdown ≤ 35%. A strategy is not
 "profitable" until it passes them and a forward test.

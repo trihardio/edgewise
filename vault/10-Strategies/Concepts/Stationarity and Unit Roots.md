@@ -3,7 +3,7 @@ type: concept
 status: draft
 family: Quant
 aliases: ['ADF', 'Augmented Dickey-Fuller', 'Unit root', 'Stationarity', 'KPSS', 'Spurious regression']
-detector: edgewise.quant.diagnostics:adf (also used inside engle_granger)
+detector: lemma.quant.diagnostics:adf (also used inside engle_granger)
 tags: [concept, quant, statistics, mean-reversion]
 source: claude
 updated: 2026-11-27
@@ -70,7 +70,7 @@ Use both:
 | rejects | rejects | Conflict: often a break or a long-memory series, look closer |
 | neither | neither | Not enough data to say |
 
-Edgewise does not run KPSS yet (not built). `statsmodels.tsa.stattools.kpss` is the reference implementation.
+Lemma does not run KPSS yet (not built). `statsmodels.tsa.stattools.kpss` is the reference implementation.
 
 ## Parameters
 - `regression`: `c` (default), `ct`, `n` or `ctt`.
@@ -95,8 +95,8 @@ Edgewise does not run KPSS yet (not built). `statsmodels.tsa.stattools.kpss` is 
 ## Data required
 Log closes (or a spread of log closes) of at least 50 values, in practice 250 or more. Daily or intraday bars.
 
-## In Edgewise
-- Function: `adf` in `src/edgewise/quant/diagnostics.py`. `engle_granger` calls the Engle-Granger version.
+## In Lemma
+- Function: `adf` in `src/lemma/quant/diagnostics.py`. `engle_granger` calls the Engle-Granger version.
   KPSS: not built.
 - Quant tab, Tests section: ADF on the chosen asset (`/api/quant/diagnostics`).
 - Stock analysis tab: time-series block from `research/stock.py`, built on `diagnostics.profile`.

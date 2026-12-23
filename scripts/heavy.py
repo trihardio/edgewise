@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Two heavy jobs at once on this Mac, across every Claude tab; the rest wait their turn.
+"""Two big jobs at once on this Mac, across every Claude tab; the rest wait their turn. A job that is still small after
+20 seconds gives its place back and runs on.
 
     .venv/bin/python scripts/heavy.py make batch s=strategies/x.yaml
     .venv/bin/python scripts/heavy.py sh -c 'cd scripts/research/round20 && ../../../.venv/bin/python fit.py'
@@ -8,24 +9,27 @@ With `--hook` it is the Claude Code PreToolUse hook (.claude/settings.local.json
 the queue back with the line to use instead. A hook failure never blocks a command.
 
 Why two (measured 2026-12-23, M3 with 8 GB): four 700-900 MB jobs took 18-33 s one at a time, 17-20 s two at a time and
-18-20 s three at a time with the most swapping. Jobs near 100 MB ran 2.7 times faster four at once, so they skip this.
+18-20 s three at a time with the most swapping. Jobs near 100 MB ran 2.7 times faster four at once, so they must not hold a
+place: replayed on round 19 (48 agents), two places for every run over 20 s would have made 7.2 hours up to 10.5.
 """
 from __future__ import annotations
 
 import ctypes
 import json
 import os
+import random
 import re
 import subprocess
 import sys
 import time
 from collections.abc import Callable
 from pathlib import Path
+from typing import IO
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from edgewise.core import fcntl_compat as fcntl
+from lemma.core import fcntl_compat as fcntl
 
 SLOTS = 2
 LOCKS = ROOT / "data" / "cache" / "heavy"
@@ -33,9 +37,13 @@ LOCKS = ROOT / "data" / "cache" / "heavy"
 HEAVY = re.compile(
     r"(?:^|[;&|(\n])\s*(?:\w+=\S*\s+|time\s+|nohup\s+|exec\s+)*"
     r"(?:\S*python[\d.]*\s+(?:-[uIBE]\s+)*(?:\S*scripts/research/\S+\.py"
-    r"|-m\s+edgewise\s+(?:batch|improve|breadth|brief-backtest)\b"
+    r"|-m\s+lemma\s+(?:batch|improve|breadth|brief-backtest)\b"
     r"|-m\s+pytest\b(?![^\n;&|]*tests/\w))"
     r"|make\s+(?:-\S+\s+)*(?:batch|improve|breadth|brief-backtest|test|ui-build)\b)")
+# A script started from inside a research folder: `cd scripts/research/round19/x && ../../../../.venv/bin/python fit.py`.
+# Agents also shorten the interpreter: `$P fit.py`, `py fit.py`.
+SCRIPT = re.compile(r"""(?:python[\d.]*|\$\{?\w+\}?|(?<![\w./])py)["']?\s+(?:-W\s*\w+\s+|-\w+\s+)*["']?[^\s;|&<"']+\.py\b""")
+QUEUED = re.compile(r"(?:^|[\s/])scripts/heavy\.py\b")  # not a round's own older heavy.py: its places are not shared
 
 # Inline Python that touches research data may be large or a two-second peek (73% of 4,349 past runs took under 5 s), and
 # the text cannot tell which. So it is held back only while the Mac already runs SLOTS big jobs.
@@ -43,14 +51,17 @@ INLINE = re.compile(r"python[\d.]*\s+(?:-[uIBE]\s+)*(?:-c\b|-(?=\s|$)|<<)")
 DATA = re.compile(r"scripts[/.]research|read_parquet|ParquetFile|read_pickle|pickle\.load|np\.load\(|ProcessPool|multiprocessing"
                   r"|joblib|lightgbm|sklearn|xgboost|catboost|import torch")
 BIG_MB = 400
+SETTLE = 20  # seconds a job holds its place before its size decides
 
 
-def is_heavy(command: str) -> bool:
-    return "heavy.py" not in command and bool(HEAVY.search(command))
+def is_heavy(command: str, cwd: str = "") -> bool:
+    if QUEUED.search(command):
+        return False
+    return bool(HEAVY.search(command) or ("scripts/research" in cwd + " " + command and SCRIPT.search(command)))
 
 
 def may_be_big(command: str, python: bool = False) -> bool:
-    return "heavy.py" not in command and bool((python or INLINE.search(command)) and DATA.search(command))
+    return not QUEUED.search(command) and bool((python or INLINE.search(command)) and DATA.search(command))
 
 
 def footprint_mb(pid: int) -> float:
@@ -75,12 +86,37 @@ def big_jobs(listing: str | None = None, size: Callable[[int], float] = footprin
                and "uvicorn" not in r[1] and "multiprocessing" not in r[1])
 
 
+def tree_mb(root: int) -> float:
+    """Memory of a process and everything it started."""
+    listing = subprocess.run(["ps", "-axo", "pid=,ppid="], capture_output=True, text=True, timeout=5, check=False).stdout
+    parent = {int(a): int(b) for a, b in (line.split() for line in listing.splitlines())}
+    family = [root]
+    for pid in family:  # grows while it is read
+        family += [child for child, of in parent.items() if of == pid]
+    return sum(map(footprint_mb, family))
+
+
+def run(argv: list[str], slot: IO[str], settle: float = SETTLE) -> int:
+    # The job inherits the lock, so a killed wrapper does not free the place while the job still runs.
+    keep = {} if os.name == "nt" else {"pass_fds": (slot.fileno(),)}
+    threads = {k: "2" for k in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "POLARS_MAX_THREADS")}  # leaves him half the cores
+    job = subprocess.Popen(argv, env={**threads, **os.environ}, **keep)
+    while True:  # a job that starts big and shrinks gives its place back too: one held both places for 40 minutes
+        try:
+            return job.wait(settle)
+        except subprocess.TimeoutExpired:
+            if sys.platform == "darwin" and tree_mb(job.pid) < BIG_MB:
+                fcntl.flock(slot, fcntl.LOCK_UN)  # if it grows later, big_jobs() counts it
+                return job.wait()
+
+
 def hook() -> int:
     try:
-        given = json.load(sys.stdin).get("tool_input") or {}
+        payload = json.load(sys.stdin)
+        given = payload.get("tool_input") or {}
         command = given.get("command") or (given.get("code") if given.get("language") == "shell" else "") or ""
         python = given.get("language") == "python"
-        heavy = is_heavy(command) or (may_be_big(given.get("code") or "" if python else command, python) and big_jobs() >= SLOTS)
+        heavy = is_heavy(command, payload.get("cwd") or "") or (may_be_big(given.get("code") or "" if python else command, python) and big_jobs() >= SLOTS)
     except (ValueError, AttributeError, TypeError):
         return 0
     if heavy:
@@ -92,7 +128,7 @@ def hook() -> int:
     return 0
 
 
-def take_slot(folder: Path = LOCKS, slots: int = SLOTS, wait: float = 1.0):
+def take_slot(folder: Path = LOCKS, slots: int = SLOTS, wait: float = 5.0):
     """An open file that holds one slot until it is closed or this process ends, however it ends."""
     folder.mkdir(parents=True, exist_ok=True)
     told = False
@@ -107,7 +143,7 @@ def take_slot(folder: Path = LOCKS, slots: int = SLOTS, wait: float = 1.0):
         if not told:
             print(f"heavy: {slots} jobs are running, waiting for a turn", file=sys.stderr, flush=True)
             told = True
-        time.sleep(wait)
+        time.sleep(wait * (0.5 + random.random()))  # each turn runs `ps`: 35 waiting jobs a second apart filled the Mac
 
 
 def main(argv: list[str]) -> int:
@@ -119,10 +155,8 @@ def main(argv: list[str]) -> int:
     slot = take_slot()
     if hasattr(os, "nice"):
         os.nice(10)  # the apps in front of Rassam get the processor first
-    # The job inherits the lock, so a killed wrapper does not free the slot while the job still runs.
-    keep = {} if os.name == "nt" else {"pass_fds": (slot.fileno(),)}
     try:
-        return subprocess.run(argv, check=False, **keep).returncode
+        return run(argv, slot)
     except KeyboardInterrupt:
         return 130
 

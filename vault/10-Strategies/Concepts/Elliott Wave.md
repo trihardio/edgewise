@@ -60,7 +60,7 @@ move to "E" (GJTL May 2024, WIFI March 2026) or number 1-2-3 with forward arrows
 - **Hindsight:** the last pivot is only confirmed once the zigzag reverses by x%. Any "wave 5 complete" signal is late by
   that move.
 - Most Elliott indicators **repaint** as new pivots appear. A backtest must only use pivots confirmed at the time.
-- No peer-reviewed evidence of predictive power was found; Edgewise has not tested it. Treat it as a way to label
+- No peer-reviewed evidence of predictive power was found; Lemma has not tested it. Treat it as a way to label
   structure, not an edge.
 
 ## Data required
@@ -69,14 +69,14 @@ OHLCV, any market.
 ## Used by
 - Rassam's own TradingView script "Fib + Elliott Wave Strategy" (not exported: copy its Pine source into
   `config/tradingview/pine/` to port it, see `config/tradingview/README.md`).
-- Not used by an Edgewise strategy yet.
+- Not used by a Lemma strategy yet.
 - The chart's structure map, `elliott` layer (2026-11-29, D-109): `research/structure_map.py:elliott` draws the latest
   six confirmed swings that pass the three rules, labelled (1) to (5). Impulses only, no A-B-C. It searches back
   through the loaded bars, so the count can be an old one. A reading, not a tested signal.
 
-## Added 2026-12-06: what Edgewise measured
-Two lines above are out of date: the Pitfalls line "Edgewise has not tested it" and the Used by line "Not used by an
-Edgewise strategy yet". Edgewise has no wave counter. Its strategies write wave 3 as a pullback of 50-78.6% of the last
+## Added 2026-12-06: what Lemma measured
+Two lines above are out of date: the Pitfalls line "Lemma has not tested it" and the Used by line "Not used by a
+Lemma strategy yet". Lemma has no wave counter. Its strategies write wave 3 as a pullback of 50-78.6% of the last
 up-leg, then a close above the last swing high, and the ABC pullback as AB=CD in an uptrend (`config/concepts.yaml`,
 ids `elliott-wave3` and `elliott-abc`). So these results judge those two entries, not wave counting as a whole.
 - **IDX, wave 3 entry: mixed.** On the 2009-2017 holdout v8 and v10 lose in the clean years 2015-2017 (-0.12R and

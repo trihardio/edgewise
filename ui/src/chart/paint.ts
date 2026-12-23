@@ -40,7 +40,7 @@ const placed: { x0: number; x1: number; y0: number; y1: number }[] = []
 export const resetLabels = () => { placed.length = 0 }
 
 /** `clear`: when the name would land on one painted before it (a zone's "R x9 flip" and a fib level at the same price), step it up or down
- * by a line until it is free; the number in the name still says which level it is. Only for names Edgewise adds, never a drawing's own text. */
+ * by a line until it is free; the number in the name still says which level it is. Only for names Lemma adds, never a drawing's own text. */
 function label(ctx: Ctx, text: string, col: string, x: number, y: number, size = 12, align: CanvasTextAlign = 'left', pr?: Props, clear = false) {
   ctx.setLineDash([])
   ctx.font = fontFor(size, pr)
@@ -124,7 +124,7 @@ export type PtFn = (q: { t: number; price: number } | undefined) => P | null
 export const stretchRay = (a: P, b: P, W: number): [P, P] => stretch(a, b, false, true, W)
 
 
-/** Paints one drawing from its raw points. Shared by the TradingView import and the drawings made in Edgewise. */
+/** Paints one drawing from its raw points. Shared by the TradingView import and the drawings made in Lemma. */
 export function paintShape(ctx: Ctx, s: ShapeLike, pt: PtFn, W: number, dec: number, tick: number | null, bars?: Bar[]) {
   const pr = s.props ?? {}
   const pts = s.points
@@ -181,7 +181,7 @@ export function paintShape(ctx: Ctx, s: ShapeLike, pt: PtFn, W: number, dec: num
       stroke(ctx, pr, ['color'], ['linewidth'], ['linestyle'])
       ctx.strokeRect(x0, y0, x1 - x0, y1 - y0)
       const size = number(pr, ['fontSize', 'fontsize'], 12)
-      // Edgewise's zones: named at the pane's right edge, clear of the bars; inside the top when the box is tall enough,
+      // Lemma's zones: named at the pane's right edge, clear of the bars; inside the top when the box is tall enough,
       // else just above it (in a thin gap box the name used to sit on the box's edge line)
       if (text && pr.textRight === true) labelIn(ctx, text, color(pr, 'textColor', 'textcolor'), Math.min(x1, W) - 6, y1 - y0 >= size + 6 ? y0 + 9 : y0 - size * 0.7 - 2, size, 'right', x0, x1, W, undefined, true)
       else if (text) { // TradingView's alignment: Left / Center / Right inside the box; Top above it, Middle in it, Bottom below it
@@ -310,7 +310,7 @@ export function paintShape(ctx: Ctx, s: ShapeLike, pt: PtFn, W: number, dec: num
     }
     case 'LineToolText': {
       if (!a || !text) return
-      label(ctx, text, color(pr, 'color'), a.x, a.y + number(pr, ['dy'], 0), number(pr, ['fontsize'], 12), pr.align === 'center' ? 'center' : 'left') // dy, align: Edgewise's own swing labels
+      label(ctx, text, color(pr, 'color'), a.x, a.y + number(pr, ['dy'], 0), number(pr, ['fontsize'], 12), pr.align === 'center' ? 'center' : 'left') // dy, align: Lemma's own swing labels
       return
     }
     case 'LineToolCircle': {
@@ -325,7 +325,7 @@ export function paintShape(ctx: Ctx, s: ShapeLike, pt: PtFn, W: number, dec: num
     case 'LineToolABCD':
     case 'LineToolThreeDrivers': {
       // TradingView's harmonic patterns: the legs, X-A-B and B-C-D filled (XABCD, Cypher), each ratio on a dashed connector
-      // and the point names on chips. The brief (src/edgewise/brief/drawings.py) sends `ratios` and `name` for its XABCD;
+      // and the point names on chips. The brief (src/lemma/brief/drawings.py) sends `ratios` and `name` for its XABCD;
       // otherwise the ratios are measured from the points. A half-placed pattern shows what its points so far allow.
       const q = known(pts.map((x) => pt(x)))
       if (!q) return
@@ -442,7 +442,7 @@ export function paintShape(ctx: Ctx, s: ShapeLike, pt: PtFn, W: number, dec: num
       ctx.stroke()
       return
     }
-    // ── read-only: tools Rassam used in TradingView that Edgewise draws but does not make ──
+    // ── read-only: tools Rassam used in TradingView that Lemma draws but does not make ──
     case 'LineToolTriangle': {
       const q = known(pts.map((x) => pt(x)))
       if (!q) return

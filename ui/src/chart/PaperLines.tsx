@@ -1,7 +1,7 @@
 // The controls on the chart's paper position, after TradingView's (Rassam's two screenshots, 2026-11-29): the size and
 // live profit on the line and, on hover, close, reverse, the TP and SL tags to drag and the ring. A tag moves the level
 // the position has, and TP adds a target to one without (its strategy has none); the levels' own labels drag too. Paper only: each action goes to
-// Edgewise's paper broker, which checks it again.
+// Lemma's paper broker, which checks it again.
 import { ArrowUpDown, X } from 'lucide-react'
 import { useEffect, useRef, useState, type PointerEvent } from 'react'
 import { api, type PaperPosition } from '../api'

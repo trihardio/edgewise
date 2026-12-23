@@ -77,7 +77,7 @@ What we learned (v3):
 - Candidate only: found in-sample by a research agent, looked at out of sample at most twice, then run once as an official batch. No forward test yet.
 
 ## Concepts used (linked 2026-12-05)
-From the rules' DSL calls, joined to the concept library (`config/concepts.yaml`, `python -m edgewise concepts`).
+From the rules' DSL calls, joined to the concept library (`config/concepts.yaml`, `python -m lemma concepts`).
 - `strategies/idx-intraday-gap-down-reversal-v3.yaml`: [[Time-Series Momentum]] · [[Market Breadth]]
 - `strategies/idx-intraday-gap-down-reversal-v4.yaml`: [[Time-Series Momentum]] · [[Market Breadth]]
 

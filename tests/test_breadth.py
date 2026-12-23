@@ -4,8 +4,8 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from edgewise.data import breadth
-from edgewise.strategies.expr import Evaluator
+from lemma.data import breadth
+from lemma.strategies.expr import Evaluator
 
 
 def _table(days: pd.DatetimeIndex) -> pd.DataFrame:

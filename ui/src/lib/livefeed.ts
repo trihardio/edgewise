@@ -1,7 +1,7 @@
 // Live prices for any list of symbols, each from the best free source it has (no key in the browser, nothing paid):
 //   BINANCE: symbols straight from Binance's public miniTicker sockets (chart/binancelive.ts);
 //   US stocks, forex, futures and indices through Lemma's LSE Data relay (/api/live/ws: one upstream stream shared by
-//   every tab, src/edgewise/api/live.py), only while GET /api/live/status says LSE_API_KEY is set;
+//   every tab, src/lemma/api/live.py), only while GET /api/live/status says LSE_API_KEY is set;
 //   everything else, IDX included (LSE Data has no IDX), from GET /api/quotes once a minute.
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { request, useQuery, type Quote } from '../api'
@@ -15,7 +15,7 @@ type Feed = 'binance' | 'lse' | 'poll'
 type Status = 'connecting' | 'live' | 'polling' | 'off'
 
 const US = new Set(['NASDAQ', 'NYSE', 'AMEX', 'ARCA', 'BATS', 'US'])
-// the prefixes the relay can map (src/edgewise/data/lse.py to_lse); it answers {"unavailable": [...]} for any it cannot
+// the prefixes the relay can map (src/lemma/data/lse.py to_lse); it answers {"unavailable": [...]} for any it cannot
 const RELAY = new Set([...US, 'FX', 'OANDA', 'TVC', 'COMEX', 'NYMEX', 'CBOT', 'ICEUS', 'CME'])
 const NAMES: Record<Feed, string> = { binance: 'Binance', lse: 'LSE Data', poll: 'Quotes every 60 s' }
 const EMPTY: Record<string, number> = {}

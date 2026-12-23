@@ -18,7 +18,7 @@ this investment ("will the stakes bought with debt produce cash?"). Give it to e
 evidence says about it, for and against. A report that does not touch it is background. The answer opens with it.
 
 ## Research pack first
-Before anything else, run `python -m edgewise pack <SYMBOL>` (or read the pack file the task names). It is built by
+Before anything else, run `python -m lemma pack <SYMBOL>` (or read the pack file the task names). It is built by
 code from free data in about 2 seconds: price, MA20/MA50, RVOL, breakout level, targets, supports, the Position Cost
 Distribution (average cost, profit ratio), flow by size tier over 5 sessions, three scenarios, an evidence matrix
 and a 0-10 checklist score. Every specialist uses these numbers as given and cites "research pack, <as_of>". Nobody
@@ -29,7 +29,7 @@ The score already counts trend, momentum, volume, holder cost and flow: quote th
 separate reasons. Built during a session, its volume and flow cover part of a day.
 
 ## IDX stocks: the stock analysis file first
-For an IDX stock, also run `python -m edgewise stock <CODE>` before dispatching anyone (about 5 seconds, free data, no
+For an IDX stock, also run `python -m lemma stock <CODE>` before dispatching anyone (about 5 seconds, free data, no
 AI). It is the data behind the Brief's "Stock analysis" tab: the exchange's own session figures and price limits
 (ARA/ARB), performance by period, foreign buy, sell and net by session and period, which graded strategies fired and any
 plan they made, the company profile, board, shareholders, subsidiaries and listed bonds, financial statements with

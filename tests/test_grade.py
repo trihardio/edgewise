@@ -1,7 +1,7 @@
 import json
 
-from edgewise.backtest import batch, grade, service
-from edgewise.backtest.grade import grade_for, grade_result, strategy_grades
+from lemma.backtest import batch, grade, service
+from lemma.backtest.grade import grade_for, grade_result, strategy_grades
 
 THRESHOLDS = {"min_trades": 100, "min_profit_factor": 1.3, "max_drawdown_pct": 25, "min_expectancy_r": 0.15,
               "min_oos_to_is_ratio": 0.5, "must_survive_2x_costs": True}
@@ -109,14 +109,14 @@ def test_real_files_get_a_letter_and_the_note_is_written(tmp_path, monkeypatch):
         assert s["grade"] in "ABCDEF" and len(s["grade"]) == 1
         assert all(r["grade"] in "ABCDEF" and len(r["grade"]) == 1 for r in s["results"])
     text = grade.write_note(grades).read_text(encoding="utf-8")
-    assert text.startswith("---\ntype: system\n") and "python -m edgewise grades" in text
+    assert text.startswith("---\ntype: system\n") and "python -m lemma grades" in text
     assert all(f"## {s['name']}" in text for s in grades)
 
 
 def test_grades_route(tmp_path, monkeypatch):
     from fastapi.testclient import TestClient
 
-    from edgewise.api.app import app
+    from lemma.api.app import app
 
     monkeypatch.setattr(service, "API_RESULTS", tmp_path)
     monkeypatch.setattr(batch, "BATCH_DIR", tmp_path / "batch")

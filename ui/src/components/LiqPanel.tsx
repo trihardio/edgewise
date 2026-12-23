@@ -1,4 +1,4 @@
-// Chart side panel: the ESTIMATED liquidation map for BTC, ETH and SOL perpetuals (src/edgewise/data/liquidations.py).
+// Chart side panel: the ESTIMATED liquidation map for BTC, ETH and SOL perpetuals (src/lemma/data/liquidations.py).
 // Long liquidations (below price) grow left, short liquidations (above price) grow right, on a price axis; the nearest
 // clusters are listed. Reasoning and the measured stop-hunt test: vault note "Liquidation Heatmap".
 import { useState } from 'react'

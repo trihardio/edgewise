@@ -2,7 +2,7 @@
 Runs the POSIX branch here; the Windows branch keeps the same contract (BlockingIOError on a held lock)."""
 import pytest
 
-from edgewise.core import fcntl_compat as fcntl
+from lemma.core import fcntl_compat as fcntl
 
 
 def test_second_locker_is_refused_until_unlock(tmp_path) -> None:

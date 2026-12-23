@@ -52,7 +52,7 @@ for the move in favour. Sweeney's idea is to plot MAE for winners and losers and
 - **Sweeney, *Maximum Adverse Excursion: Analyzing Price Fluctuations for Trading Management*** (Wiley; the publisher listing gives
   January 1997). The contents list has "Defining Max Adverse Excursion", "Displaying MAE", "Defining Profit by Bin", "Impact of Volatility
   Changes" and "Trading Management". I could not read the book. A secondary TradingView description says winners draw down less than
-  losers before they resolve (unverified). That matches what Edgewise measured on its own IDX trades.
+  losers before they resolve (unverified). That matches what Lemma measured on its own IDX trades.
 - **Wilcox and Crittenden (2005)**, "Does trend following work on stocks?" (*The Technical Analyst*; read through summaries, the PDF could not
   be parsed here). Entry at the next open after an all-time high; exit at the next open after a **10 ATR** trailing stop is breached; over
   18,000 trades in 22 years; round-trip cost 0.5%; returns strongly right-skewed. A review of the paper says they tested 8 to 12 ATR and
@@ -108,7 +108,7 @@ No lookahead: ATR and levels use bars closed at the signal bar.
   transfer to single-stock daily entries.
 - Stop width is a tuned parameter: log how many widths were tried.
 
-## What this means for Edgewise
+## What this means for Lemma
 The published evidence points the same way as the measured data. Tighter stops lower the win rate, profit factor stays about flat
 where both are shown (Tradeify, BuildAlpha), and costs punish tight stops in US stock tests (Lo and Remorov). Nothing found supports a
 smaller stop as a way to earn more per trade; the stop-loss gains in the papers are risk reduction and crash protection. The 3 ATR stop

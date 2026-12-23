@@ -3,7 +3,7 @@ type: concept
 status: draft
 family: Quant
 aliases: ['Fama-French', 'Three-factor model', 'Five-factor model', 'Carhart four-factor', 'Multi-factor model', 'APT']
-detector: not implemented (needs factor return series); single-factor case is edgewise.quant.capm
+detector: not implemented (needs factor return series); single-factor case is lemma.quant.capm
 tags: [concept, quant, asset-pricing, factors]
 source: claude
 updated: 2026-11-25
@@ -38,7 +38,7 @@ Time-series regression, causal if every window ends at t:
 3. The factors themselves are built by sorting stocks on a trait known at the start of each period, then going long the top
    group and short the bottom (value-weighted in Fama-French). Build with the trait as of the **previous** period end.
 
-**Not implemented in Edgewise.** `edgewise/quant/capm.py` covers the one-factor case. A multi-factor version needs factor
+**Not implemented in Lemma.** `edgewise/quant/capm.py` covers the one-factor case. A multi-factor version needs factor
 return series. The free price-only factors (market, momentum, low-beta, residual volatility) can be built from daily bars;
 size needs historical market value, and value, profitability and investment need point-in-time fundamentals. None of those is
 available free for the IDX or crypto lists here (see Pitfalls).
@@ -92,7 +92,7 @@ Daily or monthly asset returns plus factor returns. US factor series are publish
   model (crypto market, size, momentum) explains the cross-section of coin returns; weekly momentum was significant among
   above-median-size coins and not below the median. Checked from the NBER and EconPapers listings.
 
-## Measured on Edgewise data (2026-11-25)
+## Measured on Lemma data (2026-11-25)
 **No factor regression was run.** The data to build size, value, profitability and investment factors for IDX or the
 Nasdaq-100 list point-in-time is not free, and a factor built from today's market values would be look-ahead. What `scripts/learn_capm.py`
 does measure are the price-only pieces, each in its own note:
@@ -107,6 +107,6 @@ Result: nothing here gives a reason to wire a factor model into the screener. A 
 - **Residual and spread:** a factor model's residual is the part that is the stock's own. A pair spread is a two-asset residual. See [[Cointegration and Pairs]]; it failed on IDX in [[2026-11-27 Time-series tests on IDX]].
 - **Count the bets:** loadings on a few factors say how many independent bets a book holds. The idea is in [[Fundamental Law of Active Management]]. [[Linear Algebra for Trading]] measured about 1.4 effective bets in 8 large crypto coins.
 - **Factor zoo:** more factors tried means a higher bar. See [[Deflated Sharpe Ratio and Backtest Overfitting]].
-- **Price-only factors Edgewise can build:** low beta ([[Low-Beta Anomaly]]), residual volatility ([[Idiosyncratic Volatility Puzzle]]), lottery payoff ([[MAX Effect (Lottery Stocks)]]), illiquidity ([[Amihud Illiquidity]]), short-term reversal ([[Short-Term Reversal]]), momentum. IDX versions are tested in [[2026-11-27 Quant anomalies on IDX]] (check it).
+- **Price-only factors Lemma can build:** low beta ([[Low-Beta Anomaly]]), residual volatility ([[Idiosyncratic Volatility Puzzle]]), lottery payoff ([[MAX Effect (Lottery Stocks)]]), illiquidity ([[Amihud Illiquidity]]), short-term reversal ([[Short-Term Reversal]]), momentum. IDX versions are tested in [[2026-11-27 Quant anomalies on IDX]] (check it).
 - **Moving loadings:** [[Kalman Filter for Trading]] and [[Regime Switching Models]] are the two usual ways to let loadings change (hypothesis).
 - **Use:** a factor split can veto "alpha" that is only exposure (US, since size and value series exist there). Not wired in; no free IDX or crypto factor series. Do not port stock factors to crypto.

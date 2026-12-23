@@ -12,9 +12,9 @@ import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from edgewise.api import lab_gamma
-from edgewise.quant import gamma as G
-from edgewise.quant.gex import gamma as gex_gamma
+from lemma.api import lab_gamma
+from lemma.quant import gamma as G
+from lemma.quant.gex import gamma as gex_gamma
 
 
 def _n(x: float) -> float:

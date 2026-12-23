@@ -11,10 +11,10 @@ import pandas as pd
 import pytest
 import yaml
 
-from edgewise.backtest import engine
-from edgewise.backtest.engine import Costs
-from edgewise.forwardtest import broker, exits
-from edgewise.strategies.spec import Side, load_spec
+from lemma.backtest import engine
+from lemma.backtest.engine import Costs
+from lemma.forwardtest import broker, exits
+from lemma.strategies.spec import Side, load_spec
 
 H = 3_600
 T = H * 480_000  # an hour's start

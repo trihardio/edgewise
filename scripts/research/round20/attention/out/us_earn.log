@@ -1,0 +1,45 @@
+events 53435 by hour known; per year {2016: 3630, 2017: 4953, 2018: 5079, 2019: 4888, 2020: 4813, 2021: 5303, 2022: 5137, 2023: 4948, 2024: 4963, 2025: 4873, 2026: 4848}
+all events, bp: pre 9 ann 1 d5 -8 d21 -26
+a28       ann  n 52261 bp   -15    -4   +10    +8    +4 | hi-lo   +19 t +1.7 yrs+ 9/11
+a3        ann  n 52261 bp   -15    +7    -1    +7    +5 | hi-lo   +20 t +1.8 yrs+ 9/11
+a7        ann  n 52261 bp    -1    -4   -11    +1   +18 | hi-lo   +19 t +1.7 yrs+ 8/11
+acc       ann  n 50018 bp    -6    -6    -7    +9    +8 | hi-lo   +14 t +1.2 yrs+ 6/11
+logv      ann  n 52261 bp   +11    +9    -5    +1   -14 | hi-lo   -25 t -2.4 yrs+ 3/11
+prof      ann  n 52261 bp    +8   -14    +5    +4    -1 | hi-lo   -10 t -0.8 yrs+ 5/11
+umb_acc   ann  n 29010 bp    -2   -10    +4    -1   -12 | hi-lo   -10 t -0.7 yrs+ 4/9
+umb_g4_13 ann  n 33379 bp    +6   -17    +7    -4    -4 | hi-lo   -10 t -0.7 yrs+ 4/10
+umb_yoy13 ann  n 29822 bp    +5   -12    +1   -14    -4 | hi-lo    -8 t -0.6 yrs+ 4/9
+umb_yoy4  ann  n 29822 bp    -1   -14    +2   -12    +1 | hi-lo    +2 t +0.1 yrs+ 5/9
+yoy28     ann  n 51140 bp    +7    -3    +3    +1    -7 | hi-lo   -15 t -1.3 yrs+ 4/11
+yoy91     ann  n 50464 bp    +8    -4    +9    -5    -9 | hi-lo   -17 t -1.5 yrs+ 3/11
+a28       d21  n 52261 bp   -29   -21   -23   -36   -24 | hi-lo    +5 t +0.4 yrs+ 7/11
+a3        d21  n 52261 bp   -21   -33   -40   -26   -12 | hi-lo    +8 t +0.6 yrs+ 5/11
+a7        d21  n 52261 bp   -24   -32   -35   -32   -10 | hi-lo   +14 t +1.0 yrs+ 5/11
+acc       d21  n 50018 bp   -17   -29   -37   -21   -29 | hi-lo   -12 t -0.8 yrs+ 4/11
+logv      d21  n 52261 bp   -21   -29   -34   -12   -37 | hi-lo   -16 t -1.2 yrs+ 4/11
+prof      d21  n 52261 bp   -51   -22   -15   -16   -28 | hi-lo   +23 t +1.8 yrs+ 7/11
+umb_acc   d21  n 29010 bp   -32   -29   -44   -18   -20 | hi-lo   +12 t +0.7 yrs+ 3/9
+umb_g4_13 d21  n 33379 bp   -36   -35   -16   -17   -15 | hi-lo   +21 t +1.3 yrs+ 7/10
+umb_yoy13 d21  n 29822 bp   -15   -53   -43   -34    +8 | hi-lo   +23 t +1.3 yrs+ 6/9
+umb_yoy4  d21  n 29822 bp   -20   -42   -41   -30    -3 | hi-lo   +17 t +1.0 yrs+ 5/9
+yoy28     d21  n 51140 bp    -8   -15   -42   -32   -40 | hi-lo   -32 t -2.3 yrs+ 5/11
+yoy91     d21  n 50464 bp    -3   -28   -29   -28   -47 | hi-lo   -44 t -3.0 yrs+ 5/11
+-- after the reaction: attention on the day splits drift
+up a1_on     d5   n 14982 bp   -12   -16   -18 | hi-lo    -6 t -0.5 yrs+ 6/11
+up a1_on     d21  n 14982 bp   -19   -26   -36 | hi-lo   -17 t -0.8 yrs+ 6/11
+up a1_on     d63  n 14982 bp   -48   -72   -72 | hi-lo   -24 t -0.7 yrs+ 5/11
+up a3_on     d5   n 14982 bp   -15   -16   -15 | hi-lo    -0 t -0.0 yrs+ 7/11
+up a3_on     d21  n 14982 bp    -9   -43   -28 | hi-lo   -19 t -1.0 yrs+ 4/11
+up a3_on     d63  n 14982 bp   -44   -93   -55 | hi-lo   -12 t -0.3 yrs+ 7/11
+up logv      d5   n 14980 bp   -12   -25    -8 | hi-lo    +5 t +0.5 yrs+ 6/11
+up logv      d21  n 14980 bp   -28   -34   -18 | hi-lo   +11 t +0.6 yrs+ 7/11
+up logv      d63  n 14980 bp   -60   -67   -67 | hi-lo    -7 t -0.2 yrs+ 5/11
+down a1_on     d5   n 14460 bp    -5    -2    +4 | hi-lo    +9 t +0.7 yrs+ 6/11
+down a1_on     d21  n 14460 bp   -51   -11    -2 | hi-lo   +50 t +2.2 yrs+ 10/11
+down a1_on     d63  n 14460 bp   -98   -47   -28 | hi-lo   +69 t +1.7 yrs+ 7/11
+down a3_on     d5   n 14460 bp    -3    -5    +5 | hi-lo    +8 t +0.6 yrs+ 4/11
+down a3_on     d21  n 14460 bp   -35   -34    +6 | hi-lo   +41 t +1.9 yrs+ 8/11
+down a3_on     d63  n 14460 bp   -86   -60   -27 | hi-lo   +59 t +1.4 yrs+ 8/11
+down logv      d5   n 14459 bp   +12   -10    -5 | hi-lo   -17 t -1.4 yrs+ 4/11
+down logv      d21  n 14459 bp    +2   -31   -34 | hi-lo   -36 t -1.7 yrs+ 3/11
+down logv      d63  n 14459 bp   -35   -86   -52 | hi-lo   -17 t -0.4 yrs+ 6/11

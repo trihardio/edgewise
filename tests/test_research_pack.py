@@ -3,9 +3,9 @@ import pandas as pd
 import pytest
 from fastapi.testclient import TestClient
 
-import edgewise.api.app as api
-from edgewise.research import pack
-from edgewise.ta.cost_distribution import position_cost
+import lemma.api.app as api
+from lemma.research import pack
+from lemma.ta.cost_distribution import position_cost
 
 CFG = {"idx": {"lot_size": 100, "tick_size_bands": [{"below": 200, "tick": 1}, {"below": 500, "tick": 2},
                                                      {"below": 2000, "tick": 5}, {"below": None, "tick": 25}]}}

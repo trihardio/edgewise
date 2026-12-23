@@ -27,7 +27,7 @@ quick_filters:
     - {id: near-high, label: Near 52W High, field: from_high, op: ">=", value: -3, sort: from_high}
 
 # ─────────────────────────────────────────────────────────────
-# The Screener bot's hunt (src/edgewise/screener/hunt.py; `python -m edgewise hunt`). Paper only: nothing here places
+# The Screener bot's hunt (src/lemma/screener/hunt.py; `python -m lemma hunt`). Paper only: nothing here places
 # an order. Starting values chosen by Claude on 2026-11-24 while Rassam slept (Decision Log); tune them.
 # Hard limits stay in config/risk.yaml and are checked in code; nothing in this block can loosen them.
 # ─────────────────────────────────────────────────────────────
@@ -53,7 +53,7 @@ hunter:
     relative_strength: 1.0         # 20-bar return beats BTC (crypto) or the liquid-IDX median (IDX)
     volatility: 0.5                # Yang-Zhang volatility inside volatility_regime
   # Studied signals that have not earned a weight are "on trial": recorded with every decision and scored by lift in
-  # the lessons note, never in the score (src/edgewise/screener/trial.py, vault: Market Theories, D-067).
+  # the lessons note, never in the score (src/lemma/screener/trial.py, vault: Market Theories, D-067).
   gate:                            # one weak signal never trades
     must_have: [trend, structure]
     min_confirmations: 4           # of the 7 above
@@ -61,7 +61,7 @@ hunter:
     min_grade_take: D              # a paper take needs a strategy graded D or better on real data (D = positive OOS expectancy; was B, Rassam 2026-11-27)
 
 # ─────────────────────────────────────────────────────────────
-# Forward-testing bot (Screener tab, crypto, paper only; src/edgewise/forwardtest/bot.py, D-124). While it plays, each
+# Forward-testing bot (Screener tab, crypto, paper only; src/lemma/forwardtest/bot.py, D-124). While it plays, each
 # check scans, agents/screener/subagents/forward-picker.md picks, and the code sizes and places. Confluence is out of
 # 7: the 6 chart checks and a strategy graded C or better. The crypto brief is not a point: it showed no edge.
 # The IDX bot (Screener IDX tab and the chart's Paper panel, D-163) uses the same rules with `idx:` on top, trades in
@@ -101,7 +101,7 @@ forward_bot:
   early:                          # early exits (Rassam, 2026-12-10: "make forward bot be able to close early without
                                   # having to hit SL"): rules that close a bot trade before its stop, by market and
                                   # trade group (limit:intraday, limit:swing, strategy), as {rule: params}
-                                  # (src/edgewise/forwardtest/early.py). Decided on the setup's own closed bars, acting
+                                  # (src/lemma/forwardtest/early.py). Decided on the setup's own closed bars, acting
                                   # at the next bar; the stop and target stay. Only rules that passed
                                   # scripts/research/early_exits/PREREG.md go here, and none has (vault: 2026-12-10
                                   # Forward bot early exits): of 20 rules on 218,719 history fills (2020-24), only a
@@ -130,7 +130,7 @@ forward_bot:
 
 # ─────────────────────────────────────────────────────────────
 # Stocks batch filter (Strategy Tester IDX / NASDAQ tabs, `make batch filter=clean|none`), set 2026-11-25 at Rassam's
-# request. Each rule is checked on the signal bar with only the data known then (src/edgewise/backtest/pumps.py): a
+# request. Each rule is checked on the signal bar with only the data known then (src/lemma/backtest/pumps.py): a
 # stock is skipped while it fails, never dropped for the whole test, because removing today's bad stocks from the
 # past would hide their losses. Stocks the pump reviewer (agents/pump-review, Sonnet) judged manipulated are skipped
 # entirely. Delete a line to switch that rule off.

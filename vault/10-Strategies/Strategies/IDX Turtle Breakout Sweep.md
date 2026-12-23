@@ -52,6 +52,6 @@ Measured in [[2026-12-10 IDX strategies round 12]] (tables: [[2026-12-10 IDX rou
 - **Entries in 2026** (closed by 2026-11-27): 160 trades, 23.8% wins, -0.298R a trade.
 
 ## Concepts used (linked 2026-12-05)
-From the rules' DSL calls, joined to the concept library (`config/concepts.yaml`, `python -m edgewise concepts`).
+From the rules' DSL calls, joined to the concept library (`config/concepts.yaml`, `python -m lemma concepts`).
 - `strategies/idx-turtle-breakout-sweep-v2.yaml`: [[High-Volume Return Premium]] · [[Volatility Estimators]]
 - `strategies/idx-turtle-breakout-sweep.yaml`: [[High-Volume Return Premium]] · [[Volatility Estimators]]

@@ -3,7 +3,7 @@
 import numpy as np
 import pandas as pd
 
-from edgewise.screener import learn, trial
+from lemma.screener import learn, trial
 
 
 def _bars(n: int = 320, seed: int = 7) -> pd.DataFrame:

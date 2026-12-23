@@ -3,9 +3,9 @@ import shutil
 import pytest
 from fastapi.testclient import TestClient
 
-import edgewise.api.app as api
-from edgewise.core import agent_files
-from edgewise.core.agent_files import FileProblem, digest
+import lemma.api.app as api
+from lemma.core import agent_files
+from lemma.core.agent_files import FileProblem, digest
 
 REAL = agent_files.ROOT
 
@@ -27,7 +27,7 @@ def status(fn):
     return e.value.status
 
 
-@pytest.mark.parametrize("rel", ["src/edgewise/cli.py", "agents/_schema/agent.schema.json", "agents/../.env",
+@pytest.mark.parametrize("rel", ["src/lemma/cli.py", "agents/_schema/agent.schema.json", "agents/../.env",
                                  "config/risk.yaml", "workflows/sub/x.yaml", "agents/news/notes.txt"])
 def test_only_map_files(root, rel):
     assert status(lambda: agent_files.read(rel, root)) in (403, 404)
@@ -58,6 +58,6 @@ def test_routes(monkeypatch, root):
     c = TestClient(api.app)
     got = c.get("/api/agent-files", params={"path": "agents/research/subagents/chief-analyst.md"}).json()
     assert got["text"].startswith("---") and got["hash"] == digest(got["text"])
-    assert c.get("/api/agent-files", params={"path": "src/edgewise/cli.py"}).status_code == 403
+    assert c.get("/api/agent-files", params={"path": "src/lemma/cli.py"}).status_code == 403
     bad = c.put("/api/agent-files", json={"path": "agents/news/agent.yaml", "text": "x: 1", "base_hash": "nope"})
     assert bad.status_code == 409 and "changed on disk" in bad.json()["detail"]

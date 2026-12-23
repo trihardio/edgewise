@@ -14,7 +14,7 @@ updated: 2026-12-22
 
 Built 2026-12-22 in round 17. A hedged portfolio, not a chart setup: about 75 small positions, half long and half short,
 rebalanced once a day. It has no YAML because the strategy DSL trades one coin at a time. Code:
-`src/edgewise/forwardtest/flow_book.py` (paper), `scripts/research/round17/` (research).
+`src/lemma/forwardtest/flow_book.py` (paper), `scripts/research/round17/` (research).
 
 ## Hypothesis
 Two facts about a coin predict its next one to two weeks, in return and not only in rank:

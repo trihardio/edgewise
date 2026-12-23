@@ -1,6 +1,6 @@
 // "Coming up" in the top bar: the next market-moving events with a countdown, rolling up one at a time. An event with an
 // official stream shows a red LIVE badge while its window is open; clicking it opens that stream in the browser.
-// LIVE is the clock, not a check of the stream (see src/edgewise/events.py); the official page says if it is broadcasting.
+// LIVE is the clock, not a check of the stream (see src/lemma/events.py); the official page says if it is broadcasting.
 import { useEffect, useState } from 'react'
 import { api, useQuery, type UpcomingEvent } from '../api'
 import './upnext.css'

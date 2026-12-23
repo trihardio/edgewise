@@ -36,7 +36,7 @@ Before you give a number, work the calculation out step by step, in your thinkin
 ```
 
 ## Concept spine (2026-12-05)
-Run `python -m edgewise concepts` on the spec. Every `[WARNING]` line (a running strategy using an idea measured as
+Run `python -m lemma concepts` on the spec. Every `[WARNING]` line (a running strategy using an idea measured as
 failing in its market) is a finding: quote the sentence and the vault note, and ask for the test that would overturn it.
 
 ## Measured evidence (2026-12-05)

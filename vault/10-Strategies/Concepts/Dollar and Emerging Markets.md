@@ -3,7 +3,7 @@ type: concept
 status: draft
 family: Quant
 aliases: ['DXY', 'Broad dollar index', 'USD/IDR', 'Rupiah', 'Dollar trend']
-detector: edgewise.quant.macro:above_average (on DTWEXBGS, DX-Y.NYB or IDR=X)
+detector: lemma.quant.macro:above_average (on DTWEXBGS, DX-Y.NYB or IDR=X)
 tags: [concept, quant, macro, fx, idx]
 source: claude
 updated: 2026-11-25
@@ -45,7 +45,7 @@ through the currency or through foreign flow (net foreign selling), which this n
   smaller cross-border dollar bank lending; the dollar acts as a gauge of risk-taking capacity. Checked against the
   RePEc abstract and BIS Working Paper 592 listing.
 - Both are about banking flows and credit conditions over quarters, not a 4-week stock forecast.
-## Measured on Edgewise data (2026-11-25)
+## Measured on Lemma data (2026-11-25)
 Script: `scripts/learn_fundamentals.py`. 28-day non-overlapping samples. Difference of mean forward return, signal (dollar
 above 100-day average, or USD/IDR above it) minus no signal, in percentage points with a 95% bootstrap interval.
 IS is the first 70% of dates, OOS the rest. n is signal/not.

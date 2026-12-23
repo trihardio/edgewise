@@ -3,7 +3,7 @@ type: concept
 status: draft
 family: SMC
 aliases: ['POI']
-detector: edgewise.ta.zones:poi_bull / poi_bear
+detector: lemma.ta.zones:poi_bull / poi_bear
 tags: [concept, smc]
 source: claude
 updated: 2026-11-23
@@ -11,7 +11,7 @@ updated: 2026-11-23
 # Point of Interest
 
 ## Definition
-A zone where smart money is expected to fill orders: in Edgewise, an order block, a fair value gap, or a fresh supply/demand zone. Many traders use POI and AOI interchangeably.
+A zone where smart money is expected to fill orders: in Lemma, an order block, a fair value gap, or a fresh supply/demand zone. Many traders use POI and AOI interchangeably.
 
 ## Objective detection rule
 `poi_bull` = `in_ob_bull(n)` or `in_fvg_bull(20)` or `in_demand()`. With `sweep > 0` it also needs a sell-side sweep (`sweep_low(n)`) within the last `sweep` bars, the stricter school's rule. Bearish mirrors it.

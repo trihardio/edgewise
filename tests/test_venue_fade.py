@@ -5,8 +5,8 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from edgewise.forwardtest import bot
-from edgewise.forwardtest import venue_fade as vf
+from lemma.forwardtest import bot
+from lemma.forwardtest import venue_fade as vf
 
 DAY, HOUR = 86_400, 3_600
 FIX = np.load(bot.ROOT / "tests/fixtures/round19/venue_fade.npz")

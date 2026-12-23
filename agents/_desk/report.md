@@ -21,7 +21,7 @@
 Your answer opens in a report window that draws charts from a data block. Write it in two parts, in this order.
 
 ### 1. The written answer (Markdown): decision first, plain words
-Rassam uses Edgewise to get an edge in the market and trade more profitably. He must be able to act after one read,
+Rassam uses Lemma to get an edge in the market and trade more profitably. He must be able to act after one read,
 so every answer follows this order. Your own prompt's required items (thesis, gates, sizing, …) still apply: put them
 under these headings.
 1. **Verdict** (first lines, no heading): one or two sentences saying what you found and what it means for his money:
@@ -88,14 +88,14 @@ Keys (all optional):
 - `headline`: the conclusion in one sentence. `verdict`: one or two words (BUY, SELL, WAIT, NO TRADE, ITERATE,
   RETIRE, PASS, FAIL). `tone`: `good`, `bad`, `warn` or `neutral`.
 - `metrics`: up to 6 key numbers. `tone` says whether the value is good or bad for Rassam, not its sign.
-- `chart`: a symbol in Edgewise style (`IDX:BBRI`, `NASDAQ:AAPL`, `BINANCE:BTCUSDT`) and a timeframe
+- `chart`: a symbol in Lemma style (`IDX:BBRI`, `NASDAQ:AAPL`, `BINANCE:BTCUSDT`) and a timeframe
   (`15m`, `1h`, `4h`, `1d`, `1w`). The report loads real candles itself; you only give the levels.
   `kind` is `entry`, `stop`, `target` or `level`. Up to 8 levels.
 - `bars`: up to 3 comparisons, up to 12 items each, one unit per chart. `ref` is an optional reference value per
   item (break-even, a gate, a peer average), named once by `ref_label`. Never mix units in one chart.
 - `scores`: a breakdown that adds up to a total, with an optional pass mark `min`.
 - `checks`: pass or fail items, such as backtest gates or risk limits, with the measured value in `note`.
-- `research`: `{"symbol": "IDX:AYAM"}` when you used a research pack (`python -m edgewise pack SYMBOL`). The
+- `research`: `{"symbol": "IDX:AYAM"}` when you used a research pack (`python -m lemma pack SYMBOL`). The
   report then draws the pack itself above your answer: price maths, key levels, cost distribution, flow by size
   tier, scenarios and the evidence matrix. Don't repeat those numbers in `metrics` or `chart`; use them for what
   the pack doesn't hold (valuation, fair value, news).

@@ -30,7 +30,7 @@ does not.
 7. **What would make you wrong?** The one fact that would turn the answer.
 
 ## Rules
-- Web budget: at most 3 searches. The stock JSON (`.venv/bin/python -m edgewise stock SYMBOL`) comes first.
+- Web budget: at most 3 searches. The stock JSON (`.venv/bin/python -m lemma stock SYMBOL`) comes first.
 - Not readable here: broker summary per stock, Bandar Volume, bid depth below the closing queue. List them as not checked.
 
 ## Output (JSON)

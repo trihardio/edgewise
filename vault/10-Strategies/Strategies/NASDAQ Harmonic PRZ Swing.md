@@ -63,5 +63,5 @@ Change one thing at a time.
 - RSI: set `min_score: 1` so `rsi(close,14) < 40` must hold, then try 30.
 
 ## Concepts used (linked 2026-12-05)
-From the rules' DSL calls, joined to the concept library (`config/concepts.yaml`, `python -m edgewise concepts`).
+From the rules' DSL calls, joined to the concept library (`config/concepts.yaml`, `python -m lemma concepts`).
 - `strategies/nasdaq-harmonic-prz-swing.yaml`: [[Time-Series Momentum]] · [[RSI]]

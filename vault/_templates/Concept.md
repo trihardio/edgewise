@@ -3,7 +3,7 @@ type: concept
 status: stub        # stub | draft | reviewed
 family:             # ICT | SMC | Orderflow | Classical | Quant
 aliases: []
-detector:           # edgewise.ta.<module>:<function>
+detector:           # lemma.ta.<module>:<function>
 tags: [concept]
 source: claude
 updated: {{date}}

@@ -1,4 +1,4 @@
-"""Insider screen data (src/edgewise/data/onchain): labels, big-move parsing, flows, smart money, the feed's state."""
+"""Insider screen data (src/lemma/data/onchain): labels, big-move parsing, flows, smart money, the feed's state."""
 from __future__ import annotations
 
 import json
@@ -8,8 +8,8 @@ from pathlib import Path
 import pytest
 import yaml
 
-from edgewise.data import onchain
-from edgewise.data.onchain import btc, crowd, eth, feed, hyperliquid, labels
+from lemma.data import onchain
+from lemma.data.onchain import btc, crowd, eth, feed, hyperliquid, labels
 
 BIN = "34xp4vRoCGJym3xR7yCVPFHoCNxv4Twseo"       # in GraphSense's Binance reserve-wallet pack
 OFAC = "3K35dyL85fR9ht7UgzPfd1gLRRXQtNTqE3"      # in its OFAC pack
@@ -192,7 +192,7 @@ def test_crowd_and_stablecoins_parse(monkeypatch: pytest.MonkeyPatch) -> None:
 def test_api_reads_without_starting_feeds(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, book: labels.Book) -> None:
     from fastapi.testclient import TestClient
 
-    from edgewise.api import app as api
+    from lemma.api import app as api
 
     monkeypatch.setattr(labels, "_book", book)
     f = feed.Feed(root=tmp_path)

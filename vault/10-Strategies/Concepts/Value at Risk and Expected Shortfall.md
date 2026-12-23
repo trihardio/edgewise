@@ -3,7 +3,7 @@ type: concept
 status: draft
 family: Quant
 aliases: ['VaR', 'Value at Risk', 'Value-at-Risk', 'Expected Shortfall', 'ES', 'CVaR', 'Conditional Value at Risk', 'Tail VaR', 'Coherent risk measure']
-detector: edgewise.backtest.metrics:stats (var95_pct, es975_pct, tail5_r)
+detector: lemma.backtest.metrics:stats (var95_pct, es975_pct, tail5_r)
 tags: [concept, quant, risk, tails, backtest-metrics]
 source: claude
 updated: 2026-12-05
@@ -102,9 +102,9 @@ A return or P&L series at the decision frequency (daily closes for portfolio VaR
 backtest), long enough for the tail (at least 250 bars, more for 99%), and a volatility estimate if scaling.
 
 ## In Lemma
-**Shown:** Quant → Risk (round 9), for any Quant asset or IDX stock, from `src/edgewise/quant/risk.py`.
+**Shown:** Quant → Risk (round 9), for any Quant asset or IDX stock, from `src/lemma/quant/risk.py`.
 
-Added to backtest metrics on 2026-12-05, see [[2026-12-05 Quant concepts round 9]]. In `src/edgewise/backtest/metrics.py`
+Added to backtest metrics on 2026-12-05, see [[2026-12-05 Quant concepts round 9]]. In `src/lemma/backtest/metrics.py`
 (`stats`), shown in the backtest report and in the Tests view:
 - `var95_pct` ("VaR 95%, one bar"): the 5% quantile of the account's one-bar returns, historical, shown as a positive
   loss.

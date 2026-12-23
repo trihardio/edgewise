@@ -1,11 +1,11 @@
-"""Offline tests for edgewise.data.notations: fixtures are trimmed real rows from the exchange (2026-11-25/26)."""
+"""Offline tests for lemma.data.notations: fixtures are trimmed real rows from the exchange (2026-11-25/26)."""
 
 import json
 from datetime import date
 
 import pytest
 
-from edgewise.data import notations as n
+from lemma.data import notations as n
 
 BOARDS = {"draw": 0, "recordsTotal": 3, "recordsFiltered": 3, "data": [
     {"Code": "AALI", "Name": "Astra Agro Lestari Tbk.", "ListingDate": "1997-12-09T00:00:00",

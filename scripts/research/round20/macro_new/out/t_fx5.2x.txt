@@ -1,0 +1,17 @@
+missing policy or price: [] RUB last 2026-12-11 00:00:00 RUB 2022 Feb-Mar -0.09 {'RUB': '2026-12-15', 'PEN': '2026-12-15', 'RON': '2026-12-15', 'ISK': '2026-12-15'}
+                                                      version  %yr  vol   SR  96-09  10-17  18-26  maxDD  yrs>0
+                                     rank carry + rank change 1.85 2.01 0.92   1.00   0.48   1.25  -7.45     23
+                   only when EM basket above its 100-day mean 0.90 1.41 0.64   1.06   0.08   0.42  -5.70     23
+                              only when shares above 200 days 0.93 1.58 0.59   0.65   0.16   1.01  -5.86     20
+only when EM currency volatility below its 2y 80th percentile 1.30 1.56 0.83   0.96   0.35   1.24  -4.84     24
+                              carry per unit of risk + change 1.87 1.98 0.94   0.98   0.67   1.18  -7.24     23
+                                       carry per unit of risk 2.05 2.28 0.90   0.97   0.87   0.82 -15.98     25
+                                       carry + change + value 1.18 1.90 0.62   0.70   0.29   0.80  -5.88     21
+                                        carry + change + real 1.52 2.29 0.66   0.55   0.54   1.01 -11.36     25
+                                         carry x change agree 1.69 2.35 0.72   0.58   0.26   1.48  -7.75     23
+                                        carry + 2 year change 1.64 2.36 0.70   0.53   0.76   1.07 -15.35     25
+                                       top 5 against bottom 5 2.13 2.91 0.73   0.80   0.14   1.25 -10.60     23
+       16 futures or spot currencies: carry per risk + change 1.10 3.12 0.35   0.37  -0.11   0.90 -18.65     23
+               16: only when EM basket above its 100-day mean 0.57 2.16 0.26   0.46  -0.25   0.44 -12.41     21
+trend_carry_1x corr daily 0.03 weekly 0.08
+macro_mix_1x corr daily 0.06 weekly 0.07

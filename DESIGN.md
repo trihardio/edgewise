@@ -1,5 +1,5 @@
 ---
-name: Edgewise
+name: Lemma
 description: A record of the graphite look (D-216), replaced on 2026-12-22 by the red terminal (D-219). The colours below are the old ones. Current rules are in ui/DESIGN.md, current values in ui/src/styles/tokens.css.
 colors:
   chrome: "#0b0b0d"
@@ -163,13 +163,13 @@ components:
 > panels. **The rules every screen follows are in `ui/DESIGN.md`.** Where the text below says blue-black, red action
 > ink, sidebar or small-caps labels, it describes the look before that day and is kept as the record.
 
-# Design System: Edgewise
+# Design System: Lemma
 
 ## Overview
 
 **Creative North Star: "Two-Block Print"**
 
-Edgewise is a personal trading terminal that looks like a two-colour print on dark blue stock. The ground is a blue-black, never neutral grey. Red is the first ink and the only brand and action colour. Celadon green is the second ink and appears only where a number is rising or a test has passed. Everything else is bone-coloured text on flat planes.
+Lemma is a personal trading terminal that looks like a two-colour print on dark blue stock. The ground is a blue-black, never neutral grey. Red is the first ink and the only brand and action colour. Celadon green is the second ink and appears only where a number is rising or a test has passed. Everything else is bone-coloured text on flat planes.
 
 Panels are flat, square and meet at a 1px seam of `ground`. Depth comes from four tonal steps, not from shadows or rounded cards. Each screen has one large figure per panel set against 11 to 14px labels, so the eye finds the number first. Seals (round marks) carry evidence: a red ring until a test passes, a celadon disc once it does, and always with words beside them. The tone is a research desk, not a casino: evidence first, no hype.
 

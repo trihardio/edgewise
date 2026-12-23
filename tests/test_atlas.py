@@ -1,7 +1,7 @@
 import os
 from pathlib import Path
 
-from edgewise import atlas
+from lemma import atlas
 
 
 def _w(root: Path, rel: str, text: str) -> None:
@@ -22,12 +22,12 @@ def _repo(root: Path) -> None:
     _w(root, "workflows/daily.yaml", "id: daily\nname: Daily\nsteps:\n  - {id: a, parallel: [research, research.technicals]}\n")
     _w(root, "strategies/rsi-dip.yaml", "name: RSI dip\nentry: rsi(close, 14) < 30\n")
     _w(root, "strategies/_template.yaml", "name: template\nentry: rsi(close, 14)\n")
-    _w(root, "src/edgewise/strategies/expr.py", "# stand-in so the signature has the file\n")
+    _w(root, "src/lemma/strategies/expr.py", "# stand-in so the signature has the file\n")
     _w(root, "vault/Home.md", "# Home\n[[Volume Profile]] · [[Decision Log]]\n")
     _w(root, "vault/00-System/Roadmap.md", "# Roadmap\n[[Home]]\n")
     _w(root, "vault/10-Strategies/Quant.md", "---\ntype: moc\n---\n[[RSI]]\n")
     _w(root, "vault/10-Strategies/Concepts/RSI.md",
-       "---\ntype: concept\naliases: ['Relative Strength Index']\ndetector: 'edgewise.ta.indicators:rsi'\n---\n"
+       "---\ntype: concept\naliases: ['Relative Strength Index']\ndetector: 'lemma.ta.indicators:rsi'\n---\n"
        "See [[VP]] and ![[assets/rsi.png]]\n")
     _w(root, "vault/10-Strategies/Concepts/Volume Profile.md", "---\naliases: [VP]\n---\nText\n")
     _w(root, "vault/10-Strategies/Strategies/RSI Dip.md", "---\nyaml: strategies/rsi-dip.yaml\n---\n[[Relative Strength Index]]\n")

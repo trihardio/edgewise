@@ -1,0 +1,13 @@
+EIDO first 15   7.7 sh 0.64 dd 21 | 10:6 11:8 12:7 13:11 14:16 15:20 16:3 17:3 18:2 19:15 20:21 21:14 22:2 23:0 24:-5 25:4 26:4
+    held all the time  -3.2 sh 0.02 dd 64 | 10 | bought a session late   7.2 sh 0.62 dd 24 | 10
+TLK first 15   8.5 sh 0.67 dd 24 | 10:9 11:0 12:26 13:35 14:15 15:11 16:12 17:0 18:3 19:6 20:9 21:7 22:-2 23:7 24:-10 25:16 26:3
+    held all the time   2.4 sh 0.22 dd 58 | 10 | bought a session late   6.3 sh 0.53 dd 28 | 10
+EWZ first 15  10.2 sh 0.73 dd 27 | 10:11 11:7 12:5 13:7 14:0 15:9 16:10 17:22 18:31 19:19 20:29 21:-12 22:5 23:10 24:-12 25:-3 26:47
+    held all the time   0.1 sh 0.17 dd 75 | 10 | bought a session late   9.8 sh 0.72 dd 22 | 10
+EEM first 15   5.7 sh 0.61 dd 20 | 10:12 11:12 12:2 13:6 14:-3 15:15 16:-5 17:17 18:-2 19:12 20:19 21:9 22:-8 23:9 24:-8 25:4 26:8
+    held all the time   4.8 sh 0.33 dd 40 | 10 | bought a session late   4.4 sh 0.49 dd 28 | 10
+SPY first 15   6.5 sh 0.82 dd 13 | 10:9 11:15 12:0 13:14 14:-1 15:9 16:-5 17:6 18:5 19:11 20:20 21:14 22:-5 23:6 24:0 25:0 26:12
+    held all the time  14.6 sh 0.89 dd 34 | 10 | bought a session late   6.1 sh 0.79 dd 15 | 10
+2014 ['SPY', 'QQQ', 'EWM'] 2015 ['SPY', 'QQQ', 'FXI'] 2016 ['QQQ', 'SPY', 'FXI'] 2017 ['QQQ', 'SPY', 'EIDO'] 2018 ['QQQ', 'SPY', 'EIDO'] 2019 ['QQQ', 'SPY', 'EWZ'] 2020 ['QQQ', 'SPY', 'EWZ'] 2021 ['QQQ', 'SPY', 'EWZ'] 2022 ['QQQ', 'SPY', 'EIDO'] 2023 ['QQQ', 'SPY', 'EIDO'] 2024 ['QQQ', 'SPY', 'EIDO'] 2025 ['QQQ', 'SPY', 'EIDO'] 2026 ['QQQ', 'SPY', 'EIDO'] 
+rolling best 3 funds   5.3 sh 0.61 dd 15 | 14:-3 15:16 16:-6 17:7 18:5 19:15 20:26 21:6 22:-5 23:4 24:-2 25:2 26:8
+SPY in the same years  13.1 sh 0.80 dd 34 | 14:13 15:1 16:12 17:22 18:-5 19:31 20:18 21:29 22:-18 23:26 24:25 25:18 26:8

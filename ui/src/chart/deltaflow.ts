@@ -1,5 +1,5 @@
 // Delta Flow Profile: a money-flow profile by price row over the last N bars, with the buying / selling split per row
-// and the row where most money changed hands. Edgewise's own version of the idea behind the LuxAlgo indicator in
+// and the row where most money changed hands. Lemma's own version of the idea behind the LuxAlgo indicator in
 // Rassam's TradingView favourites (vault: Delta Flow Profile); none of its code is used.
 // Buying and selling are ESTIMATED from each candle (free OHLCV has no trade side): see `buyShare`.
 import type {

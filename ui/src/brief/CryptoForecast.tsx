@@ -1,4 +1,4 @@
-// The crypto brief's next 4 hours (src/edgewise/brief/crypto_hourly.py): Bitcoin's last 24 closed 1h candles with the 80%
+// The crypto brief's next 4 hours (src/lemma/brief/crypto_hourly.py): Bitcoin's last 24 closed 1h candles with the 80%
 // range ahead, then each hour's call and range for Bitcoin and alts. The table repeats every number the chart shows.
 import type { CryptoDaily, CryptoForecast } from '../api'
 import { More } from '../components/ui'

@@ -3,7 +3,7 @@ type: concept
 status: draft
 family: Classical
 aliases: ['Retracement', 'Fib', 'Fibonacci Levels', 'Fib Extension']
-detector: edgewise.ta.library:fib_level / fib_ext; edgewise.ta.zones:fib_retrace / fib75
+detector: lemma.ta.library:fib_level / fib_ext; lemma.ta.zones:fib_retrace / fib75
 tags: [concept, classical, fibonacci]
 source: claude
 updated: 2026-11-24

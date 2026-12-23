@@ -23,8 +23,8 @@ a YouTube channel `@OrochiTrading` and TikTok clips promoting it (e.g. account `
 - **Not public:** concrete entry, stop and target rules; what "Rhythm" means; any performance record. Prices differ between
   review pages (about $65–$120 a month) and so do member counts. The reviews are affiliate-style. **Unverified.**
 
-## Edgewise's reconstruction (not their method)
-The three questions map onto notes that already exist. Each answer below is a rule Edgewise can compute and test:
+## Lemma's reconstruction (not their method)
+The three questions map onto notes that already exist. Each answer below is a rule Lemma can compute and test:
 
 | Question | Computable answer (draft) | Notes |
 |---|---|---|
@@ -35,7 +35,7 @@ The three questions map onto notes that already exist. Each answer below is a ru
 "Rhythm" is unknown. It may mean time-of-day behaviour (opening drive, lunch, the close), which [[Kill Zones]] and session
 logic already cover. That is a guess, marked as such.
 
-> [!question] If you have the course material, paste the rules here (entries, stops, what "Rhythm" means). Edgewise can
+> [!question] If you have the course material, paste the rules here (entries, stops, what "Rhythm" means). Lemma can
 > then write it as a strategy spec and backtest it. Until then this note is a map of public claims, not a strategy.
 
 ## Pitfalls

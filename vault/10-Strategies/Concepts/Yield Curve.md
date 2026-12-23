@@ -3,7 +3,7 @@ type: concept
 status: draft
 family: Quant
 aliases: ['Term spread', 'Curve inversion', '10y-3m spread', '2s10s', 'Re-steepening']
-detector: edgewise.quant.macro:curve_slope, curve_inverted, resteepening
+detector: lemma.quant.macro:curve_slope, curve_inverted, resteepening
 tags: [concept, quant, macro, rates]
 source: claude
 updated: 2026-11-25
@@ -53,7 +53,7 @@ All values come from FRED, shifted by their release lag with `macro.known_on` (d
   The PDF is at newyorkfed.org (`ci12-5.pdf`); I read only the search summary, so details are (unverified).
 - These papers predict recessions. Neither says the S&P 500 falls after inversion. That second step is what the test
   below checks, and it did not show up.
-## Measured on Edgewise data (2026-11-25)
+## Measured on Lemma data (2026-11-25)
 Script: `scripts/learn_fundamentals.py`. Numbers: `vault/10-Strategies/assets/concepts/learn-fundamentals.json`.
 S&P 500 (`^GSPC`, Yahoo) forward return, open of the day after the signal to the open `h` days later, non-overlapping
 samples. In-sample (IS) 1982-01 to 2013-04, out-of-sample (OOS) 2013-06 to 2026. Mean % for signal / not signal, then the

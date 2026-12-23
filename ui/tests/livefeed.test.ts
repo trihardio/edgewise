@@ -27,7 +27,7 @@ test('feed: Binance streams itself, the relay only when on, IDX and other venues
 })
 
 test('relay message to a tick; status, unavailable and junk are null', () => {
-  // shape sent by src/edgewise/api/live.py (LseUpstream._on_tick)
+  // shape sent by src/lemma/api/live.py (LseUpstream._on_tick)
   const msg = JSON.stringify({ symbol: 'NASDAQ:AAPL', price: 200.5, bid: 200.4, ask: 200.6, volume: null, t: 1796418000000 })
   assert.deepEqual(parseRelay(msg), { symbol: 'NASDAQ:AAPL', price: 200.5, bid: 200.4, ask: 200.6, volume: undefined, t: 1796418000000, source: 'lse' })
   assert.equal(parseRelay(JSON.stringify({ status: 'off', reason: 'LSE_API_KEY not set' })), null)

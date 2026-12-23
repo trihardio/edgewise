@@ -1,0 +1,46 @@
+step,versions,what,result
+ev1,9,late notices and report lateness event study,NT -4 to -6% in 63 sessions; lateness about 0
+ev2,2,strategic alternatives new and repeat,-1.9% and -1.3% in 63 sessions
+nt1,9,late-filer short books 3 cap floors x 3 holds,best 8.5% a year sharpe 0.71 with 2026 +63%
+ev3,8,auditor change subsets,-1 to -4% in 63 sessions
+nt3,14,late notices by phrase fee and form,-4.8% all; restatement -1.1%
+ic1,120,filing-type counts one at a time,NT t -5.1 best
+ml,6,walk-forward ridge 3 penalties x neutral or not,IC t 5.5 to 7.4
+pb1,4,long-short books from the ridge,2.6 to 3.6% a year half and half
+pb2,6,short leg with costs switched off and on,2 to 4% a year after costs
+tail1,24,score tails and red-flag counts,worst 1% -6.9% in 63 sessions
+nt3b,14,late notices by seven phrases,"net loss" in the notice -11.1% in 63 sessions n 210; investigation and restatement +2% in the first month
+pb3,9,short book of the worst 1-2% by score x fee ceiling,8 to 22% a year sharpe 0.6 to 1.1; 2023-25 weak
+pb4,13,timing splits of the short book,pays when IWM fell over 63 sessions (36%/y) far more than when it rose (4%/y)
+cond,18,price state inside the worst filers,high volatility -7.8% in 63; run-up in the month -5.3%
+ml2,3,boosted trees on price; forms; both,worst 1%: -8.2; -6.7; -10.0% in 63 sessions v IWM; both negative every year
+pb5,12,short books from three tree scores,forms plus price 24% a year sharpe 0.98 drawdown 53%
+pb6,12,long-short inside volatility groups,5 to 12% a year sharpe 0.5 to 0.86 beta 0.1
+ev2b,14,seven phrases new and repeat,raised guidance +1.7% in 63 (t 3.0); complete response letter or clinical hold -3.6% (t -3.5)
+gu1,14,raised guidance split by reaction size and cap,+0.7% in 63 at $300m+; +4.2% when it opened up 8% or more (n 289)
+ic2,84,8-K items one at a time,5.01 change of control -253bp in 21 sessions t -5.3; 3.02 with 1.01 -96bp in 63
+ic2m,3,ridge and trees with forms plus items,ridge worst 1% -8.0% in 63; best 1% +1.4%
+ic2n,3,trees with items without and with price state,worst 1% -8.5% and -10.1% in 63; every year negative or flat
+ev2c,6,subpoena; cooperation agreement; big buyback,buyback +0.7% in 21 (t 2.4); others negative
+ern,13,earnings releases (8-K 2.02) split by reaction phrases timing; fill next open after day 0,no drift at $300m+ (0.0%); raised guidance +1.2% in 63 (t 1.9); Friday-evening release -1.6% (t -3.0)
+ern_ml,5,walk-forward trees on earnings releases,worst 2% by text and reaction -2.5% in 63 (t -4.0; n 2278); best 2% +1.1% (t 2.4)
+tone,48,Loughran-McDonald tone length and change deciles of 10-K and 10-Q,under 1% in 63 sessions either way; 10-Q changed most -0.4% changed least +0.4%
+pb7,45,short books from five tree scores x 3 shares x 3 fee ceilings,4 to 27% a year sharpe 0.4 to 1.07 drawdown 30 to 69%
+k8ev,32,8-K items as events by age and fee (rerun after the merger fix),3.02 with 1.01 -3.4% in 63 t -6.8; 5.01 -1.9% in 21 t -5.4
+pipe1,20,private share or convertible sales split 20 ways and against matched stocks,no debt -5.2% in 63 (t -8.2) v matched -4.7% (t -7.7) every period negative
+lib_view,167,every filing event type fresh in a month v matched stocks,3.02+1.01 without 2.03 -4.8% t -7.6; 2.01+3.02 -5.0% t -6.6; 3.02+5.02 -7.1% t -6.3; best long raised guidance or record revenue +0.6% t 2
+rulebook,12,each January short the event types proved by earlier years; 4 bars x 3 holds,3.5 to 9.3% a year sharpe 0.5 to 0.92 drawdown 17 to 27%; hedged with IWM
+evgbm,4,walk-forward trees on filing events; filings only; with price state; vol-scaled; price only,filings only worst 0.5% -6.7% in 63 (t -12.4) fee 4% negative or flat every year; price state alone -9.5% at fee 20% with 2016 and 2020 the wrong way
+evbook,30,books from the event scores 3 thresholds x 4 holds x 2 scores plus fee ceiling,filings only 6 to 17% a year sharpe 0.68 to 1.17 dd 22 to 34%; 2022 about +110%; price-state versions dd 42 to 65%
+feecheck,1,IBKR real fees on names with recent events beside the model,3.02 with 1.01 real mean 14.8% median 0.4% against model 5.2%; worst 1% by trees 9.3% against 4.9%
+allbooks,44,filing-only books with 2.5 x the model fee and 25% floor for young stocks,0 to 8% a year sharpe 0 to 0.6; all negative or flat at double costs
+feecal,1,real against model fee by level,right under 2%; sellers with a model fee over 3% really cost 3 x that
+allbooks2,27,same books with the calibrated fee,0.6 to 10% a year sharpe 0.1 to 0.74; borrow about 7% a year; losing at double costs
+sel1,45,borrow ceilings and ETF regression hedges,fee under 3% both rules and trees 5.1% a year sharpe 0.64 dd 18% and +1.7% at double costs; other hedges add nothing
+seq,18,filing stories (event after event; 3999 stories judged net of borrow each January); 5 bars x 2 holds x costs,0.9 to 5.4% a year sharpe 0.17 to 0.52: no better than the plain rulebook
+phr,30,phrases new in a year on $300m+,late notice with material weakness -6.6% in 63 (t -4.5); name change -2.8% new and -4.1% again (t -5.5); forbearance -7.2% (t -3.6)
+ml3,2,trees on every filing feature (forms items phrases structure tone) without and with price state,worst 1% -7.6% and -9.2% in 63 at model fee 10 and 12%; best tenth nothing
+pb8,36,tail books at the calibrated fee (4 scores x 3 shares x 3 ceilings),-2 to 10% a year sharpe 0 to 0.48 dd 45 to 77%; every one loses at double costs: borrow eats the ranking tails
+sim2,30,risk-sized event book (6 sets x fee ceiling x hold x hedge),yearly rules with fee under 3%: 6.9% a year sharpe 0.70 dd 27% and +3.0% at double costs; fixed list of sellers plus late notices 63 days 9.0% sharpe 0.91 +5.1% at double costs but the list was seen in full sample
+final,21,event types chosen each January net of borrow on names with a fee under 3%; 7 bars x 3 holds,0 to 7.9% a year sharpe 0 to 0.86; rolling choice of setting 6.8% sharpe 0.75 dd 18% and 3.6% at double costs; mean of all settings 2.9% sharpe 0.64
+agg,240,market-wide counts of 60 filing types as a thermometer for IWM and SPY (2 directions x 2 indexes),rolling choice sharpe 0.46 and 0.78 against 0.47 and 0.83 for buy and hold: dead

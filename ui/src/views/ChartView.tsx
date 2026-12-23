@@ -1,7 +1,7 @@
 // The Chart screen, laid out like TradingView's chart page: top toolbar, drawing tools on the left, the chart with
 // its date-range bar, a widget panel (watchlist, trade plan, paper broker, evidence) and an icon strip on the right.
 // No site header here: the toolbar is the top bar. Nothing on this screen sends a real order: the Paper panel's orders
-// go to Edgewise's own paper broker.
+// go to Lemma's own paper broker.
 import { TheoButton } from '../theo/TheoButton'
 import { Flame, FlaskConical, Keyboard, List, ScanSearch, Target, Wallet, type LucideIcon } from 'lucide-react'
 import { useMemo, useRef } from 'react'

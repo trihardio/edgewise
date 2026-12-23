@@ -5,8 +5,8 @@ import pytest
 import yaml
 from fastapi.testclient import TestClient
 
-import edgewise.api.app as api
-from edgewise.data import snapshot
+import lemma.api.app as api
+from lemma.data import snapshot
 
 IDX = yaml.safe_load((api.ROOT / "config" / "markets.yaml").read_text(encoding="utf-8"))["idx"]
 

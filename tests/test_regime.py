@@ -6,8 +6,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from edgewise.data import regime as rg
-from edgewise.strategies.expr import Evaluator
+from lemma.data import regime as rg
+from lemma.strategies.expr import Evaluator
 
 ROOT = Path(__file__).resolve().parents[1]
 

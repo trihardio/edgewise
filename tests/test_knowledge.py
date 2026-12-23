@@ -8,8 +8,8 @@ from pathlib import Path
 
 import yaml
 
-from edgewise.core import claude_cli
-from edgewise.core.registry import KNOWLEDGE_USES, ROOT, Registry, knowledge_family, parse_knowledge
+from lemma.core import claude_cli
+from lemma.core.registry import KNOWLEDGE_USES, ROOT, Registry, knowledge_family, parse_knowledge
 
 
 def _mini(tmp_path: Path, agent_knowledge: dict, tool_notes: dict | None = None) -> Registry:
@@ -85,7 +85,7 @@ def test_hook_asks_to_wire_a_new_note_and_stays_quiet_otherwise(tmp_path):
         payload = json.dumps({"tool_name": "Edit", "tool_input": {"file_path": str(path)}})
         return subprocess.run(hook, input=payload, capture_output=True, text=True, timeout=120, check=False).stdout
 
-    assert run(ROOT / "src" / "edgewise" / "atlas.py") == ""  # not the vault
+    assert run(ROOT / "src" / "lemma" / "atlas.py") == ""  # not the vault
     note = ROOT / "vault" / "10-Strategies" / "Concepts" / "Zz Knowledge Hook Test.md"
     note.write_text("---\ntype: concept\ntags: [concept, macro]\n---\n# test\n", encoding="utf-8")
     try:

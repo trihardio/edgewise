@@ -1,0 +1,3 @@
+2858 2023-07-03 10:46:29 2026-07-07 14:22:15 no lines 0.01
+{'Direksi': 1057, 'Termasuk >5%': 991, 'Komisaris': 292}
+{'investasi': 1276, 'divestasi': 198, 'investasi lainnya': 146, 'investasi jangka panjang': 60, '-': 36, 'strategi investasi': 29, 'dalam rangka pelaksanaan peraturan otoritas jasa keuangan no': 28, 'realisasi investasi': 28, 'meningkatkan penyertaan saham di kpig': 26, 'penjualan saham': 24, 'pembelian saham': 20, 'program mesop': 18}

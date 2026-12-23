@@ -15,8 +15,8 @@ from pathlib import Path
 import pandas as pd
 
 warnings.filterwarnings("ignore")
-from edgewise.brief import predict as P
-from edgewise.brief import story
+from lemma.brief import predict as P
+from lemma.brief import story
 
 OUT = Path(__file__).resolve().parents[1] / "vault" / "40-Backtests" / "assets" / "ihsg-direction-model.json"
 

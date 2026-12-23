@@ -1,4 +1,4 @@
-// The paper broker (src/edgewise/forwardtest/broker.py) in the chart's side panel: an order ticket filled from the
+// The paper broker (src/lemma/forwardtest/broker.py) in the chart's side panel: an order ticket filled from the
 // plan's long/short box, open positions with live P&L, pending orders and recent trades. Paper only: nothing here
 // reaches an exchange. Buy and Short at market fill at once at the price on the chart (D-205); every other fill is worked
 // out on the server from 1-minute bars each time this panel reads the account.

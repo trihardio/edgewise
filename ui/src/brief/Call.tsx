@@ -1,5 +1,5 @@
 // Brief → IHSG call: bullish or bearish for the next session, the one after and the next five sessions, each with
-// the out-of-sample record that says how far to trust it (GET /api/brief/call, src/edgewise/brief/predict.py), and a
+// the out-of-sample record that says how far to trust it (GET /api/brief/call, src/lemma/brief/predict.py), and a
 // button that opens the Monte Carlo market simulation (GET /api/brief/simulation). Fetched live, so the morning
 // call appears by itself once the US session has closed.
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'

@@ -40,7 +40,7 @@ def run(cmd: list[str]) -> None:
 
 def main() -> None:
     fw, st = snapshot(WATCH_FRAMEWORK), snapshot(WATCH_STRATEGIES)
-    print("Edgewise dev mode: watching agents/ workflows/ config/ strategies/  (Ctrl-C to stop)")
+    print("Lemma dev mode: watching agents/ workflows/ config/ strategies/  (Ctrl-C to stop)")
     run([PY, "scripts/agent_map.py"])
     run([PY, "scripts/agent_canvas.py"])
     while True:
@@ -56,7 +56,7 @@ def main() -> None:
             for p in {p for p in set(st2) if st2.get(p) != st.get(p)}:
                 if p.suffix == ".yaml" and not p.name.startswith("_"):
                     print(f"\n⟳ {p.relative_to(ROOT)} → validate on synthetic data")
-                    run([PY, "-m", "edgewise", "validate", str(p), "--symbol", "SYNTH:dev"])
+                    run([PY, "-m", "lemma", "validate", str(p), "--symbol", "SYNTH:dev"])
             st = st2
 
 

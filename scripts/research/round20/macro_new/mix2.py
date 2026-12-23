@@ -1,0 +1,9 @@
+"""The spread-out book again, with the systematic currency grid (105 versions built by machine) in place of the hand-tried currency versions, and the share-price leads added. Same rolling rules as mix.py."""
+import mix as M; from mix import *
+M.BET.update(fx="fx_rolling_grid", ship="shipping bdry_trend", leads="lead_shares"); M.FAM.clear(); M.FAM.update({f: k for k, v in M.BET.items() for f in v.split()}); M.SKIP = M.SKIP[:2] + ("rolling_best", "rolling_all", "rolling_top", "own_trend")
+Y = M.load("Y"); Y = Y[Y.index.dayofweek < 5]["1996":]; Y2 = M.load("Y2").reindex(Y.index); print(Y.shape, "missing at 2x", len(set(Y) - set(Y2)), pd.Series([c[0] for c in Y]).value_counts().to_dict())
+O, W = M.run(Y); O2, _ = M.run(Y, Y2.reindex(columns=Y.columns)); f = lambda y: [B.sr(y), B.sr(y[:"2009"]), B.sr(y["2010":"2017"]), B.sr(y["2018":]), B.sr(y["2023":])]
+print(pd.DataFrame({k: f(O[k]) + [B.sr(O2[k])] for k in O}, index="chain 04-09 10-17 18-26 23-26 2xcost".split()).round(2).T.to_string()); m, pick = M.meta(O); m2 = pd.concat([O2.loc[O2.index.year == a, p] for a, p in pick.items()]); print("picked", pick); print("procedure chosen each January", np.round(f(m), 2), "2x", round(B.sr(m2), 2))
+r, D = {}, {}
+for k in sorted({c[0] for c in Y}): o, _ = M.run(Y.loc[:, [k]], start=2004); o2, _ = M.run(Y.loc[:, [k]], Y2.reindex(columns=Y.columns).loc[:, [k]], start=2004); D[k] = o["positive"]; r[k] = f(o["positive"]) + [B.sr(o2["positive"]), B.sr(o["best one"])]
+print(pd.DataFrame(r, index="chain 04-09 10-17 18-26 23-26 2xcost bestone".split()).round(2).T.to_string()); print(pd.DataFrame(D).corr().round(2).to_string()); m.rename("ret").to_frame().to_parquet(net.D / "mix2_meta.parquet"); O.to_parquet(net.D / "mix2.parquet"); O2.to_parquet(net.D / "mix2_2x.parquet"); pd.DataFrame(D).to_parquet(net.D / "mix2_bets.parquet")

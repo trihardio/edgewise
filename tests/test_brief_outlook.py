@@ -6,7 +6,7 @@ import numpy as np
 import pandas as pd
 from test_brief import DAYS, N, _ctx, _same
 
-from edgewise.brief import outlook
+from lemma.brief import outlook
 
 
 def _with_opens(ctx):

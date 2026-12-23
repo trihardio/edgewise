@@ -1,6 +1,6 @@
 ---
 name: new-strategy
-description: Turn a strategy described in words (rules, confluences, entries, stops, targets) into an Edgewise strategy YAML plus vault spec note, validated and ready to backtest.
+description: Turn a strategy described in words (rules, confluences, entries, stops, targets) into a Lemma strategy YAML plus vault spec note, validated and ready to backtest.
 argument-hint: [describe the strategy: market, timeframe, rules, confluences, stop, target]
 ---
 
@@ -22,6 +22,6 @@ Rassam's idea: $ARGUMENTS
 5. Fill the vault note `vault/10-Strategies/Strategies/<Name>.md`: edge hypothesis, concepts used ([[links]]),
    rules in words, known weaknesses. Run the edge-critic checklist (`agents/strategy-lab/subagents/edge-critic.md`).
 6. `make validate s=strategies/<slug>.yaml symbol=SYNTH:test`, then on a real symbol. Fix until ✓.
-   Then `python -m edgewise concepts`: a `[WARNING]` means a rule uses an idea the vault measured as failing in this
-   market; say so to Rassam before the backtest. `python -m edgewise concepts --link` adds the concept links to the note.
+   Then `python -m lemma concepts`: a `[WARNING]` means a rule uses an idea the vault measured as failing in this
+   market; say so to Rassam before the backtest. `python -m lemma concepts --link` adds the concept links to the note.
 7. End with the exact backtest command, and offer to run `/backtest` now.

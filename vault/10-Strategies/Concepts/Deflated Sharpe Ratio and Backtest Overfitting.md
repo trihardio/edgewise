@@ -3,7 +3,7 @@ type: concept
 status: draft
 family: Quant
 aliases: ['Deflated Sharpe ratio', 'DSR', 'Probability of backtest overfitting', 'PBO', 'CSCV', 'Multiple testing', 'Data snooping', 'Backtest overfitting']
-detector: not built (reference; Edgewise's guards are backtest_gates, walk-forward, Monte Carlo and rationed out-of-sample looks)
+detector: not built (reference; Lemma's guards are backtest_gates, walk-forward, Monte Carlo and rationed out-of-sample looks)
 tags: [concept, quant, validation, overfitting, statistics]
 source: claude
 updated: 2026-11-27
@@ -50,8 +50,8 @@ The correction needs the **count** of draws, which is the number people forget t
 None found specific to IDX. The maths do not depend on the market. IDX makes it worse: a short post-2018 sample, a few regimes, and a heavy
 tail from few big winners mean fewer independent observations than the trade count suggests.
 
-## How it backs a confluence in Edgewise
-It backs **process**, not a signal. How Edgewise's rules map:
+## How it backs a confluence in Lemma
+It backs **process**, not a signal. How Lemma's rules map:
 - **Rationed out-of-sample looks.** The Decision Log records a round where research agents designed on in-sample trades with
   out-of-sample looks rationed (two per strategy, one for the hourly family) and logged. That is the right instinct: every
   look at the held-out data is a trial. The same log's honesty note counts about 30 hourly conditions screened to find three, and 21
@@ -66,8 +66,8 @@ It backs **process**, not a signal. How Edgewise's rules map:
 - Rules of thumb that need no code: freeze the rule before the held-out look; count every look; prefer a plateau of parameters over a
   peak; a t-stat below 3 on a screened idea is a hint, not a finding.
 
-## In Edgewise
-- Function: not built. Related: walk-forward and Monte Carlo (`src/edgewise/backtest/montecarlo.py`), `backtest_gates`.
+## In Lemma
+- Function: not built. Related: walk-forward and Monte Carlo (`src/lemma/backtest/montecarlo.py`), `backtest_gates`.
 - Who reads it: backtest validator (main user), strategy-lab edge-critic (count of variants tried), strategy-lab designer (ration looks),
   trade-planner not needed.
 - Measured on IDX: see [[2026-11-27 Quant anomalies on IDX]]

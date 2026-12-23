@@ -29,7 +29,7 @@ Everything about portfolio risk comes from its covariance matrix.
 ## Objective detection rule
 Correlation clusters for risk: two positions are in the same cluster when their return correlation ≥
 `config/risk.yaml → correlation.cluster_threshold` (0.7), and at most `max_positions_same_cluster` (3) are allowed.
-**Gap (checked 2026-11-24):** nothing in `src/edgewise` reads these two keys yet, so the cluster limit is configured but
+**Gap (checked 2026-11-24):** nothing in `src/lemma` reads these two keys yet, so the cluster limit is configured but
 not enforced by `risk.check`.
 
 ## Pitfalls

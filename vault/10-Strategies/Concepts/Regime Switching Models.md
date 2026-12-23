@@ -3,7 +3,7 @@ type: concept
 status: draft
 family: Quant
 aliases: ['Markov switching', 'Hamilton filter', 'HMM', 'Hidden Markov model', 'Bull and bear regimes', 'Regime filter']
-detector: not built (the measured regime filter is `breadth(n)`, edgewise.data.breadth:for_bars)
+detector: not built (the measured regime filter is `breadth(n)`, lemma.data.breadth:for_bars)
 tags: [concept, quant, regime, time-series, idx]
 source: claude
 updated: 2026-11-27
@@ -46,8 +46,8 @@ Several small Indonesian studies apply it to IHSG; all read at abstract level.
 - 2008 UGM thesis (SWARCH on IHSG daily 1990-2008, no full text) and a 2020 paper on LQ45 (Markov-switching EGARCH, 1997-2017).
 None gives a trading result net of costs.
 
-## How it backs a confluence in Edgewise
-Edgewise already has a **measured** regime filter, which is simpler and needs no hidden state: [[Market Breadth]].
+## How it backs a confluence in Lemma
+Lemma already has a **measured** regime filter, which is simpler and needs no hidden state: [[Market Breadth]].
 `breadth(50) > 0.5` splits IDX into a regime where 20-session returns after known setups were positive and one where they were negative,
 in-sample and out-of-sample (the Market Breadth note's table). That is the same job a two-state HMM would do, using observed
 data and no fitting.
@@ -56,7 +56,7 @@ data and no fitting.
 - Other observed regime inputs in the DSL: `adx(14)`, `efficiency(close,n)`, `vratio(x,q,n)`, `pct_rank(atr(14)/close,250)` (see
   [[Variance Ratio and Hurst]], [[Time-Series Tests for Trading]]).
 
-## In Edgewise
+## In Lemma
 - Function: no HMM or Markov-switching code. `breadth(n)` is the measured filter ([[Market Breadth]]).
 - Who reads it: research technicals (name the regime before reading a setup), strategy-lab designer and edge-critic (every
   strategy needs a regime story; a model fit on the full sample is a leak), backtest validator (split results by regime; regime

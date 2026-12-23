@@ -7,10 +7,10 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from edgewise.forwardtest import bot
-from edgewise.forwardtest import insider_score as iq
-from edgewise.forwardtest import stock_book as sb
-from edgewise.forwardtest import us_filings as uf
+from lemma.forwardtest import bot
+from lemma.forwardtest import insider_score as iq
+from lemma.forwardtest import stock_book as sb
+from lemma.forwardtest import us_filings as uf
 
 COLS = ["open", "high", "low", "close", "volume", "div", "split"]
 

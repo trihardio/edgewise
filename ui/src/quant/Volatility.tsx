@@ -1,5 +1,5 @@
 // Quant → Volatility: the option surface desk (VolDesk.tsx), the Cboe VIX family, what each VIX handle has meant for the S&P 500, the variance risk premium,
-// the VIX / VIX3M term structure and dealer gamma exposure (GEX) by strike. Numbers come from src/edgewise/quant/vix.py
+// the VIX / VIX3M term structure and dealer gamma exposure (GEX) by strike. Numbers come from src/lemma/quant/vix.py
 // and gex.py; the reasoning behind each panel is in the vault notes "VIX", "Gamma Exposure (GEX)" and "Itô's Lemma".
 import { useState } from 'react'
 import { api, useQuery, type QuantGex, type QuantVix } from '../api'

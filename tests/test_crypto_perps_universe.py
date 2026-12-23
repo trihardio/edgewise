@@ -1,6 +1,6 @@
 """All-coins crypto universes for the Tester batches (data/crypto_universe.perps, backtest/batch.py): no network."""
-from edgewise.backtest import batch
-from edgewise.data import crypto_universe as cu
+from lemma.backtest import batch
+from lemma.data import crypto_universe as cu
 
 
 def test_bybit_keeps_coins_and_drops_stocks_etfs_commodities_fx(monkeypatch):

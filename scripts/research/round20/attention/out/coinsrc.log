@@ -1,0 +1,10 @@
+heavy: 2 jobs are running, waiting for a turn
+coin 485 ids 501 domains
+2017 3942 43 0.1 MB 196 s
+retry URLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1035)'))
+2018 5055 51 0.1 MB 258 s
+2019 4317 38 0.1 MB 119 s
+2020 5754 84 0.1 MB 74 s
+retry IncompleteRead(0 bytes read)
+2021 20514 163 0.3 MB 205 s
+2022 29043 189 0.4 MB 95 s

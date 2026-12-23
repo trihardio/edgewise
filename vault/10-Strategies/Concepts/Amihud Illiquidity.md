@@ -47,17 +47,17 @@ Small studies only, all read at abstract level.
 - A 2015-2019 panel of 113 manufacturing firms finds a premium for less-liquid stocks.
 - No long, full-market Indonesia estimate found. Results vary by sample and method.
 
-## How it backs a confluence in Edgewise
+## How it backs a confluence in Lemma
 Hypothesis, mainly as a **tradability gate**:
 - Illiquidity rank: `pct_rank(sma(abs(roc(close,1)) / (close*volume), 60), 250) < 80`, i.e. keep the more liquid four fifths of
   the stock's own history. Needs the DSL to accept `volume` in the expression (check `docs/strategy-dsl.md`).
-- The IDX batch already filters by median value traded over the last 60 sessions (`src/edgewise/backtest/batch.py`, the
+- The IDX batch already filters by median value traded over the last 60 sessions (`src/lemma/backtest/batch.py`, the
   "junk filter" and value buckets). The vault found filtering on value **at entry** dropped small caps that later rallied into
   liquidity and cut the gain ([[IDX 52-Week High Hold]], v5). So liquidity filters have a survivorship twist: past illiquidity
   is partly what makes a stock cheap before a rally.
 - IDX lots are 100 shares. In a thin stock one lot may be a large share of the day. Size to the bar's traded value.
 
-## In Edgewise
+## In Lemma
 - Function: not built.
 - Who reads it: trade-planner position-sizer (cap size to a share of average traded value), screener (liquidity rank and the
   junk filter), backtest validator (fill realism on thin names), research technicals.

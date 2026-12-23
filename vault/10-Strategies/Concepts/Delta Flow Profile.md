@@ -24,7 +24,7 @@ screenshots he shared on 2026-11-24.
   (from candle sentiment) and "Bar Buying/Selling Pressure" (from high/low data). It does not publish the exact formula;
   the Pine source is open on TradingView.
 
-## Objective detection rule (Edgewise version, real data)
+## Objective detection rule (Lemma version, real data)
 1. Rows: a fixed price step over the profile range.
 2. For each bar, split volume into bought (Binance `taker_buy`) and sold (`volume − taker_buy`): real aggressor
    volume, not inferred.
@@ -40,7 +40,7 @@ screenshots he shared on 2026-11-24.
 
 ## Variants and where schools disagree
 Real (trade or taker-volume) split vs candle-inferred split. Even spreading over the bar range vs putting all volume at
-the typical price (that is what Edgewise's `poc()` does). Money flow (price × volume) vs plain volume.
+the typical price (that is what Lemma's `poc()` does). Money flow (price × volume) vs plain volume.
 
 ## Pitfalls
 - A candle-inferred split assigns all of a green candle's volume to buyers. On the 2026-11-20 day the bar-level estimate
@@ -56,9 +56,9 @@ created. Middle panel:
 ## Data required
 Binance klines (free, real split). Other venues: trades, or an estimate.
 
-## On the Edgewise chart (2026-11-26)
+## On the Lemma chart (2026-11-26)
 The chart has its own Delta Flow Profile (Indicators menu; `ui/src/chart/deltaflow.ts`, tests in
-`ui/tests/deltaflow.test.ts`). It is Edgewise's own code, built from the idea, not from LuxAlgo's source.
+`ui/tests/deltaflow.test.ts`). It is Lemma's own code, built from the idea, not from LuxAlgo's source.
 - Rows: the high-low range of the last N loaded bars (default 300) cut into equal rows (default 125).
 - Money flow of a bar = volume × typical price, spread over the rows its range touches in proportion to the overlap.
 - Buying share of a bar, two methods: **bar polarity** (all buying when it closed at or above its open, else all

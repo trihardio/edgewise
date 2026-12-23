@@ -3,7 +3,7 @@ type: concept
 status: draft
 family: Quant
 aliases: ['Principal components', 'Factor structure', 'Absorption ratio', 'Marchenko-Pastur edge', 'Scree plot']
-detector: edgewise.quant.pca:decompose, analyse (browser side: ui/src/quant/lab/pcamath.ts)
+detector: lemma.quant.pca:decompose, analyse (browser side: ui/src/quant/lab/pcamath.ts)
 tags: [concept, quant, factors, correlation, risk]
 source: claude
 updated: 2026-12-05
@@ -23,7 +23,7 @@ moved together in the past. It is a risk and concentration tool. It makes no for
 background: [[Linear Algebra for Trading]]; the factor-model view: [[Factor Models]].
 
 ## Objective detection rule
-Implemented in `edgewise.quant.pca` (decomposition, alignment, rolling share) and `ui/src/quant/lab/pcamath.ts` (the
+Implemented in `lemma.quant.pca` (decomposition, alignment, rolling share) and `ui/src/quant/lab/pcamath.ts` (the
 three-factor sandbox). All of it uses closed daily bars.
 
 1. Daily log returns in percent, on the days **every** series has a close. Nothing is forward-filled: a missing day is dropped

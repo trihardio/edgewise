@@ -3,7 +3,7 @@ type: concept
 status: draft
 family: Quant
 aliases: ['Unusual options activity', 'UOA', 'Option to stock volume ratio', 'O/S ratio', 'Informed options trading', 'Options positioning', '0DTE', 'Deribit DVOL']
-detector: edgewise.quant.optionsflow (fetchers and signals); edgewise.quant.gex for dealer gamma
+detector: lemma.quant.optionsflow (fetchers and signals); lemma.quant.gex for dealer gamma
 tags: [concept, quant, options, orderflow, crypto, us]
 source: claude
 updated: 2026-11-25
@@ -20,7 +20,7 @@ updated: 2026-11-25
 speculator buying. "Unusual activity" lists on free sites rank by volume or volume/open interest and cannot say which.
 
 ## Objective detection rule
-What Edgewise computes from free data (`src/edgewise/quant/optionsflow.py`), all causal:
+What Lemma computes from free data (`src/lemma/quant/optionsflow.py`), all causal:
 - `trailing_rank(series, 252)` and `extremes(rank, 0.9, 0.1)` on put/call, SKEW, VVIX, DVOL and its daily change.
 - Term structure state and skew state: see [[VIX Term Structure]] and [[Implied Volatility Skew]].
 - Deribit option book snapshot (`deribit_book`): put/call open interest and 24h volume, 25-delta risk reversal near 30
@@ -74,7 +74,7 @@ only. Paid: signed Cboe open-close, OptionMetrics, per-strike OPRA trades.
 Every one of the stock-level results uses **signed or per-stock** data. None is a result about the free market-wide
 put/call ratio. Sources checked 2026-11-25 (abstracts); no full texts were available.
 
-## Measured on Edgewise data (2026-11-25)
+## Measured on Lemma data (2026-11-25)
 Script `scripts/learn_optionsflow.py`; numbers in `learn-optionsflow.json`. Method: 70/30 chronological split, entry next
 open, non-overlapping samples, bootstrap 95% intervals, baseline = all days. 198 cells tried; verdicts: 146 no edge,
 48 inconclusive, 4 "supports" (explained below).

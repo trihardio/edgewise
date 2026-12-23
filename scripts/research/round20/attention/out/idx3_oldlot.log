@@ -1,0 +1,13 @@
+engine check ok 0.0243
+new250 median cagr 12.4 sr 0.73 | same without attention cagr 11.8 sr 0.63
+new50 median cagr 10.3 sr 0.59 | same without attention cagr 3.3 sr 0.27
+bigup median cagr 4.3 sr 0.37 | same without attention cagr -4.2 sr -0.15
+any median cagr 4.9 sr 0.33 | same without attention cagr -6.8 sr -0.1
+exit {'ma20': 0.72, 'ma50': 0.62, 'time10': 0.37, 'time21': 0.66, 'time5': 0.1}
+regime {'reg0': 0.45, 'reg1': 0.61}
+slots {'S10': 0.56, 'S5': 0.52}
+attention {'a28>0.6': 0.3, 'a28>0.8': 0.4, 'a3>0.6': 0.44, 'a3>0.8': 0.58, 'mix>0.6': 0.53, 'mix>0.8': 0.63, 'yoy28>0.6': 0.58, 'yoy28>0.8': 0.8}
+new250 ma20 reg0 S5 a3>0.8         sr 1.45 cagr  47.6 dd 35.6 vol 29.8 | 16:+9 17:+19 18:+11 19:+8 20:+10 21:+848 22:+79 23:+13 24:+4 25:+121 26:-26
+new250 time21 reg0 S5 yoy28>0.8    sr 1.35 cagr  37.6 dd 28.9 vol 26.1 | 16:+35 17:+35 18:-9 19:-0 20:+20 21:+350 22:+53 23:-5 24:-6 25:+151 26:-13
+new250 ma20 reg0 S5 yoy28>0.8      sr 1.32 cagr  36.9 dd 36.6 vol 26.5 | 16:+28 17:+7 18:-2 19:-7 20:+12 21:+336 22:+145 23:+3 24:+8 25:+71 26:-10
+new250 ma20 reg0 S10 yoy28>0.8     sr 1.31 cagr  25.7 dd 41.3 vol 18.8 | 16:+15 17:+12 18:-3 19:-3 20:+14 21:+158 22:+77 23:-1 24:+5 25:+61 26:+1

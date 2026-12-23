@@ -1,0 +1,14 @@
+f_gem 0
+t_ng3 0
+t_river 0
+p_wasde 0
+t_wasde 0
+t_lead 0
+2x t_ng3 0
+2x t_river 0
+2x t_wasde 0
+2x t_lead 0
+2x t_fx6 0
+t_carrycheck 1
+t_cew 0
+mix2 0

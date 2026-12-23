@@ -1,7 +1,7 @@
 // Quant → Stochastic: models that treat price and volatility as random processes, each fitted to real data and each
 // shown with a measured check, so a fit is never mistaken for a forecast. Heston on today's option quotes (the 3D
 // density), GARCH(1,1) and Merton jumps on daily closes, Ornstein-Uhlenbeck on the VIX family.
-// Maths and sources: src/edgewise/quant/stochastic.py; vault note "Stochastic Models".
+// Maths and sources: src/lemma/quant/stochastic.py; vault note "Stochastic Models".
 import { useCallback, useState } from 'react'
 import { api, useQuery, type QuantHeston, type QuantMeanRev, type QuantMeta, type QuantModels } from '../api'
 import { Select } from '../components/Select'

@@ -1,0 +1,13 @@
+./scripts/research/round20/attention/us_book.py:9: RuntimeWarning: divide by zero encountered in divide
+  M = {"m126": rk(r126), "m252_21": rk(r252 - r21), "smooth": rk(r126 / vol), "hi52": rk(hi)}; a = days.searchsorted(pd.Timestamp("2016-07-01")); COST = 5e-4
+./scripts/research/round20/attention/us_book.py:9: RuntimeWarning: invalid value encountered in divide
+  M = {"m126": rk(r126), "m252_21": rk(r252 - r21), "smooth": rk(r126 / vol), "hi52": rk(hi)}; a = days.searchsorted(pd.Timestamp("2016-07-01")); COST = 5e-4
+0 {'roll|real': 0.86, 'mean|real': 0.84}
+5 {'roll|s1_5': 0.66, 'mean|s1_5': 0.66}
+10 {'roll|s1_10': 0.8, 'mean|s1_10': 0.78}
+15 {'roll|s1_15': 0.68, 'mean|s1_15': 0.73}
+20 {'roll|s1_20': 0.68, 'mean|s1_20': 0.65}
+25 {'roll|s1_25': 0.62, 'mean|s1_25': 0.62}
+30 {'roll|s1_30': 0.72, 'mean|s1_30': 0.69}
+35 {'roll|s1_35': 0.78, 'mean|s1_35': 0.73}
+40 {'roll|s1_40': 0.73, 'mean|s1_40': 0.77}

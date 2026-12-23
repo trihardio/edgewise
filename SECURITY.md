@@ -1,6 +1,6 @@
-# Security and credit protocol: Edgewise
+# Security and credit protocol: Lemma
 
-Edgewise runs on Rassam's Mac, reads free market data, and drives Claude through his subscription. The risks that matter
+Lemma runs on Rassam's Mac, reads free market data, and drives Claude through his subscription. The risks that matter
 are: something spending his Claude credits without him, something reading or leaking his keys, journal or portfolio,
 an untrusted skill, plugin, MCP or web page steering an agent, and a trade reaching a real broker. This file says what
 guards each one, where the guard is in code, and what to do before adding anything new. Run `make security` before every
@@ -10,14 +10,14 @@ guards each one, where the guard is in code, and what to do before adding anythi
 
 | Risk | Guard | Where |
 |---|---|---|
-| A web page in the browser drives the local API (DNS rebinding) and starts paid bot runs or rewrites agent prompts | Only `127.0.0.1`, `localhost` (and the test client) are served; any other `Host` gets 400 | `src/edgewise/api/app.py` (`TrustedHostMiddleware`) |
+| A web page in the browser drives the local API (DNS rebinding) and starts paid bot runs or rewrites agent prompts | Only `127.0.0.1`, `localhost` (and the test client) are served; any other `Host` gets 400 | `src/lemma/api/app.py` (`TrustedHostMiddleware`) |
 | A foreign site posts to the API | Non-GET requests with a foreign `Origin` get 403; there is no CORS, so a cross-site JSON POST fails its preflight, and a `text/plain` POST gets 422 | same file, `_local_origin_only` |
 | The API reachable from the network | uvicorn binds `127.0.0.1` only (Makefile `api`, desktop app) | `Makefile`, `desktop/main.js` |
-| A bot run pulls in personal plugins, hooks, MCP servers or skills (token cost, data access) | `--setting-sources project --strict-mcp-config --disable-slash-commands`; no API key in the child env | `src/edgewise/core/claude_cli.py` (D-031) |
+| A bot run pulls in personal plugins, hooks, MCP servers or skills (token cost, data access) | `--setting-sources project --strict-mcp-config --disable-slash-commands`; no API key in the child env | `src/lemma/core/claude_cli.py` (D-031) |
 | A bot starts another paid run (credit loop), installs software, or builds the shared `ui/dist` | `--disallowedTools` denies `edgewise agent`, `make agent`, `make setup`, `make ui-setup`, `make desktop*`, `make run-all`, `make ui-build`, `make sync-claude` | `claude_cli.DENIED` |
-| A bot runs arbitrary shell | Shell is limited to `python -m edgewise …` and `make …`; any other command is refused | `claude_cli.ALLOWED` |
-| A trade reaches a broker | Live execution is off; the Screener's final call writes only to the paper journal; changing that needs Rassam + a Decision Log entry | `config/settings.yaml`, `src/edgewise/screener/hunt.py` |
-| A model overrides risk | Limits live in `config/risk.yaml` and are checked in code (`portfolio.risk`, the hunt's gate refuses a take it did not clear) | `src/edgewise/portfolio/risk.py`, `hunt.decide` |
+| A bot runs arbitrary shell | Shell is limited to `python -m lemma …` and `make …`; any other command is refused | `claude_cli.ALLOWED` |
+| A trade reaches a broker | Live execution is off; the Screener's final call writes only to the paper journal; changing that needs Rassam + a Decision Log entry | `config/settings.yaml`, `src/lemma/screener/hunt.py` |
+| A model overrides risk | Limits live in `config/risk.yaml` and are checked in code (`portfolio.risk`, the hunt's gate refuses a take it did not clear) | `src/lemma/portfolio/risk.py`, `hunt.decide` |
 
 ## Secrets and private data
 - Keys only in `.env` (git-ignored). Exchange or broker keys must be **read-only**. Never paste a key into chat.
@@ -61,7 +61,7 @@ guards each one, where the guard is in code, and what to do before adding anythi
   and `trader-news` send only the SEC contact header; `playwright-cli` mentions deleting browser state.
 - **Found and fixed:** the API answered any `Host` header (DNS rebinding), so a malicious page could have started paid
   bot runs or rewritten agent prompts through `PUT /api/agent-files`. Bots could also run `make agent` or `python -m
-  edgewise agent` and start more paid runs. Both are now closed and tested.
+  lemma agent` and start more paid runs. Both are now closed and tested.
 - **Token cost of enabled plugins, always-on per interactive session (measured with `claude plugin details`):** about
   7,100 tokens in total (2026-11-25; about 11,300 since agent-skills ~4.2k was added on 2026-11-28, D-098): caveman ~2.0k, blotato ~1.2k, ui-ux-pro-max ~1.1k, superpowers ~850, ponytail ~640, antislop
   ~360, superdesign ~190, others < 150 each. Hooks that print text (caveman, ponytail, context-mode, superpowers) add
@@ -74,7 +74,7 @@ guards each one, where the guard is in code, and what to do before adding anythi
   `~/.claude`, `git ls-files` map) and the band module, which writes a local CSV to `~/.config/ponytail/band/` and
   sends a webhook only when `webhookUrl` is set (it is not). Nothing deleted, plugin kept.
 - **MCP servers connected:** context-mode, antislop-contrast (local), `tradingview` (local server that drives TradingView
-  Desktop over CDP; no Edgewise feature needs it, D-014), claude.ai Claude Docs and Gmail (connected), TradingView MCP
+  Desktop over CDP; no Lemma feature needs it, D-014), claude.ai Claude Docs and Gmail (connected), TradingView MCP
   (needs sign-in).
 - **Added 2026-12-13: `shadcn` MCP server** (project `.mcp.json`, local stdio, started inside `ui/`, D-199). SkillSpector
   `--no-llm` on shadcn 4.24.1: 100/100 CRITICAL, 3 highs, all intended behaviour on reading. 7 tools, 4,492 characters

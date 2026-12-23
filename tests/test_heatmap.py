@@ -7,8 +7,8 @@ import pandas as pd
 import pytest
 from fastapi.testclient import TestClient
 
-from edgewise.api import app as api
-from edgewise.data import heatmap, market
+from lemma.api import app as api
+from lemma.data import heatmap, market
 
 
 @pytest.fixture(autouse=True)

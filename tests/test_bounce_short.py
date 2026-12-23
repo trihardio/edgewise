@@ -7,9 +7,9 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from edgewise.forwardtest import bot
-from edgewise.forwardtest import bounce_short as bs
-from edgewise.screener import crypto
+from lemma.forwardtest import bot
+from lemma.forwardtest import bounce_short as bs
+from lemma.screener import crypto
 
 HOUR = 3600.0
 B0 = 1_797_897_600 // 3600 // 4 * 4  # 2026-12-22 00:00 UTC, in hours

@@ -1,4 +1,4 @@
-// Rassam's own paper trades (src/edgewise/forwardtest/hand.py, D-205) beside the bots': the two books joined for the
+// Rassam's own paper trades (src/lemma/forwardtest/hand.py, D-205) beside the bots': the two books joined for the
 // screen, and the stop and target an instant order takes. Pure, so the tests can run it.
 import type { PaperAccount, PaperBook, Side } from '../api'
 import { idxTick } from './paperlayer.ts'

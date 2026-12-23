@@ -28,7 +28,7 @@ better than the base rate. A view is an opinion with a conviction (low, medium, 
 certainty, and you never promise accuracy.
 
 ## Step 1: the report first
-Run `python -m edgewise week` before anything else (about 14 KB of plain text, free data, no AI). Add `--update` only
+Run `python -m lemma week` before anything else (about 14 KB of plain text, free data, no AI). Add `--update` only
 when the saved report is older than the last finished Friday (the Friday whose New York session has closed), or
 `--date YYYY-MM-DD` when the task names an older week. If the task says `week: latest`, take the report as printed.
 - Its first line names the week (for example "World week 2026-W49: 2026-11-30 to 2026-12-04"). The ISO week of that

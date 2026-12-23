@@ -3,7 +3,7 @@ type: concept
 status: draft
 family: Quant
 aliases: ['VIX vs VIX3M', 'Backwardation', 'Contango', 'VIX3M ratio', 'VVIX extremes', 'Volatility term structure']
-detector: edgewise.quant.optionsflow:term_ratio, term_state, back_in_contango, trailing_rank (VVIX)
+detector: lemma.quant.optionsflow:term_ratio, term_state, back_in_contango, trailing_rank (VVIX)
 tags: [concept, quant, options, volatility, us]
 source: claude
 updated: 2026-11-25
@@ -51,11 +51,11 @@ Free: Cboe `VIX_History.csv`, `VIX3M_History.csv`, `VVIX_History.csv` on `cdn.cb
 | Source | Finding | Weight |
 |---|---|---|
 | Simon and Campasano, EFMA 2013 | The VIX futures basis does not forecast spot VIX changes (2006-2011) but does forecast VIX futures returns; trading it earns a harvestable risk premium | Working paper; abstract only |
-| Prior vault measurement, [[VIX]] | Backwardation on 10.8% of days (2006-2026): realised vol 30.9 vs 14.3; S&P next-21-day return +1.6% vs +0.8% | Edgewise, full sample, no OOS split |
+| Prior vault measurement, [[VIX]] | Backwardation on 10.8% of days (2006-2026): realised vol 30.9 vs 14.3; S&P next-21-day return +1.6% vs +0.8% | Lemma, full sample, no OOS split |
 No peer-reviewed study was found here that tests spot VIX/VIX3M backwardation as a timing signal for equity returns.
 Checked 2026-11-25 via web search.
 
-## Measured on Edgewise data (2026-11-25)
+## Measured on Lemma data (2026-11-25)
 Script `scripts/learn_optionsflow.py`; data 2009-09-18 to 2026-11-24, IS/OOS 70/30 (cut 2021-09), entry next open,
 non-overlapping samples. All SPY and QQQ, 5/10/20 days.
 **H2: backwardation, contango, first day back in contango.**

@@ -1,5 +1,5 @@
 # ─────────────────────────────────────────────────────────────
-# Insider screen: live on-chain feeds for crypto (src/edgewise/data/onchain/, D-167). Free public data, no keys.
+# Insider screen: live on-chain feeds for crypto (src/lemma/data/onchain/, D-167). Free public data, no keys.
 # Rassam, 2026-12-05: "make these for crypto insider, get more data aswell", then "find alternatives, check for
 # security risks/threats, get free ones ... create a workaround". Sources, limits and the label workaround are in the
 # vault note "On-chain Data Sources".
@@ -52,3 +52,9 @@ labels:                   # GraphSense TagPacks (MIT). Pinned: bump the commit o
     - ronin_bridge
     - binance_hack
     - plustoken
+
+# The pop-up with a ding (src/lemma/top_alerts.py). In 17 hours of stored moves (5 to 23 December 2026) these two limits rang twice.
+pop_up:
+  exchange_usd: 50000000    # coins or dollars going to or from a labelled exchange, or moved by a flagged wallet
+  trader_usd: 20000000      # one position change by one of the top traders
+  fresh_minutes: 10         # older than this is no longer news

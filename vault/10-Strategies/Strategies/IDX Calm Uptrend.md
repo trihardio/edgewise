@@ -143,7 +143,7 @@ Measured in [[2026-12-10 IDX strategies round 12]] (tables: [[2026-12-10 IDX rou
 - **Entries in 2026** (closed by 2026-11-27): 58 trades, 12.1% wins, -0.320R a trade.
 
 ## Concepts used (linked 2026-12-05)
-From the rules' DSL calls, joined to the concept library (`config/concepts.yaml`, `python -m edgewise concepts`).
+From the rules' DSL calls, joined to the concept library (`config/concepts.yaml`, `python -m lemma concepts`).
 - `strategies/idx-calm-uptrend-v3.yaml`: [[Time-Series Momentum]]
 - `strategies/idx-calm-uptrend-v4.yaml`: [[Time-Series Momentum]]
 - `strategies/idx-calm-uptrend-v5.yaml`: [[Time-Series Momentum]]

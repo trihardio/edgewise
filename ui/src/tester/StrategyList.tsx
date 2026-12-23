@@ -1,12 +1,14 @@
-// Every strategy file, above the saved tests, grouped by market like the watchlist: pick one and the tester follows it
+// Every strategy, above the saved tests, grouped by market like the watchlist: pick one and the tester follows it
 // (its summary, its latest result, its saved tests, the IDX or NASDAQ run). Grades are the A–F strategy grades from
 // /api/strategies/grades. A strategy with no grade (never tested on real data, or only on a hand-picked stock list)
 // goes in its own "Not graded" group at the bottom, so the market groups hold only strategies that can be ranked.
+// Strategies that are code (CodedStrategy) come first in their market: they are the ones trading on paper now.
 import { ChevronDown, Pencil, RotateCcw, Trash2 } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
-import { api, ApiError, type ArchivedStrategy, type Grade, type Market, type Strategy, type StrategyGrade } from '../api'
+import { api, ApiError, type ArchivedStrategy, type Grade, type Market, type CodedStrategy, type Strategy, type StrategyGrade } from '../api'
 import { Collapse, Notice, Skeleton, Term } from '../components/ui'
-import { ago, verdictWord } from '../lib/format'
+import { ago, fmtPct, verdictWord } from '../lib/format'
+import { BOOK_KEY } from './BookView'
 import { DeleteStrategy } from './DeleteStrategy'
 import { EditStrategy } from './EditStrategy'
 import '../views/chart.css' // .wl-group, the watchlist's group header
@@ -67,9 +69,10 @@ function Archive({ rows, onChanged }: { rows: ArchivedStrategy[]; onChanged: () 
   )
 }
 
-export function StrategyList({ list, grades, selected, error, onPick, onChanged, archive }: {
+export function StrategyList({ list, books, booksError, grades, selected, error, onPick, onPickBook, onChanged, archive }: {
   list: Strategy[] | undefined; grades: StrategyGrade[] | undefined; selected: string | null; error?: string
-  onPick: (s: Strategy) => void; onChanged: () => void; archive?: ArchivedStrategy[]
+  books: CodedStrategy[] | undefined; booksError?: string
+  onPick: (s: Strategy) => void; onPickBook: (b: CodedStrategy) => void; onChanged: () => void; archive?: ArchivedStrategy[]
 }) {
   const [shut, setShut] = useState<string[]>([])
   const [editing, setEditing] = useState<Strategy | null>(null)
@@ -78,20 +81,22 @@ export function StrategyList({ list, grades, selected, error, onPick, onChanged,
   // best grade first inside each market, so the strong ones are seen first (stable: kind order stays inside a grade)
   const graded = byKind((list ?? []).filter((s) => gradeOf(s))).sort((a, b) => gradeOf(a)!.localeCompare(gradeOf(b)!))
   const ungraded = (list ?? []).filter((s) => !gradeOf(s))
-  const groups: { market: string; label: string; rows: Strategy[] }[] = GROUPS
-    .map((g) => ({ ...g, rows: graded.filter((s) => s.market === g.market) })).filter((g) => g.rows.length)
-  if (ungraded.length) groups.push({ market: 'ungraded', label: 'Not graded', rows: byKind(ungraded) })
+  const groups: { market: string; label: string; rows: Strategy[]; books: CodedStrategy[] }[] = GROUPS
+    .map((g) => ({ ...g, rows: graded.filter((s) => s.market === g.market), books: (books ?? []).filter((b) => b.market === g.market) }))
+    .filter((g) => g.rows.length + g.books.length)
+  if (ungraded.length) groups.push({ market: 'ungraded', label: 'Not graded', rows: byKind(ungraded), books: [] })
   const marketLabel = (m: Market) => GROUPS.find((g) => g.market === m)?.label ?? m
   const toggle = (m: string) => setShut((v) => (v.includes(m) ? v.filter((x) => x !== m) : [...v, m]))
   // a result opened from History or Saved tests selects a strategy that may sit below the fold of this list: bring its row into view
   const box = useRef<HTMLElement>(null)
   useEffect(() => {
     box.current?.querySelector('.ts-strat[aria-current="true"]')?.scrollIntoView({ block: 'nearest' })
-  }, [selected, !!list])
+  }, [selected, !!list, !!books])
   return (
     <section className="ts-strats" aria-label="Strategies" ref={box}>
-      <h2 className="panel-head">Strategies{list && <small className="num">{list.length}</small>}</h2>
-      <p className="plain">Grouped by market, best <Term k="grade">grade</Term> first. A is best, F failed. Pick one to see it.</p>
+      <h2 className="panel-head">Strategies{list && <small className="num">{list.length + (books?.length ?? 0)}</small>}</h2>
+      <p className="plain">Grouped by market: the ones trading on paper first, then the rule files, best <Term k="grade">grade</Term> first. A is best, F failed.</p>
+      {booksError && <Notice title="The paper strategies did not load">{booksError}</Notice>}
       {!list && error ? <Notice title="Strategies did not load">{error}</Notice>
         : !list ? <div className="tests-skel">{[0, 1, 2].map((i) => <Skeleton key={i} h={30} />)}</div>
         : groups.map((g) => {
@@ -100,9 +105,25 @@ export function StrategyList({ list, grades, selected, error, onPick, onChanged,
             <section key={g.market} aria-label={`${g.label} strategies`}>
               <button type="button" className="wl-group" aria-expanded={!closed} onClick={() => toggle(g.market)}>
                 <ChevronDown size={14} strokeWidth={1.8} aria-hidden="true" />
-                {g.label}<span className="num"> {g.rows.length}</span>
+                {g.label}<span className="num"> {g.rows.length + g.books.length}</span>
               </button>
               <Collapse open={!closed}>
+                {g.books.length > 0 && (
+                  <ul className="tests-rows" aria-label={`${g.label} trading on paper`}>
+                    {g.books.map((b) => (
+                      <li key={b.rule}>
+                        <button type="button" className="tests-row ts-strat" aria-current={BOOK_KEY + b.rule === selected ? 'true' : undefined}
+                          onClick={() => onPickBook(b)} title={`${b.what} ${b.warning}`}>
+                          <span className="tests-row-sym">
+                            <b>{b.name}</b>
+                            <span className="mute"><span className="ts-kind">Paper</span>{fmtPct(b.return_pct)} · test {fmtPct(b.tested.year_pct, 0)} a year</span>
+                          </span>
+                          <span className="ts-grade" data-grade={b.grade} aria-label={`Grade ${b.grade}`}>{b.grade}</span>
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                )}
                 <ul className="tests-rows ts-strat-rows">
                   {g.rows.map((s) => {
                     const gr = gradeOf(s)

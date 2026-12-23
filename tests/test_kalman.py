@@ -1,4 +1,4 @@
-"""Kalman filter (src/edgewise/quant/kalman.py) and its route. No network: bars come from a stub."""
+"""Kalman filter (src/lemma/quant/kalman.py) and its route. No network: bars come from a stub."""
 
 from __future__ import annotations
 
@@ -12,8 +12,8 @@ import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from edgewise.api import lab_kalman
-from edgewise.quant import kalman as K
+from lemma.api import lab_kalman
+from lemma.quant import kalman as K
 
 FIXTURE = Path(__file__).resolve().parents[1] / "ui" / "tests" / "fixtures" / "kalman-fixture.json"
 

@@ -2,8 +2,8 @@
 import pytest
 from fastapi.testclient import TestClient
 
-from edgewise.api.app import app
-from edgewise.strategies import targets
+from lemma.api.app import app
+from lemma.strategies import targets
 
 SPEC = "strategies/examples/ema-pullback.yaml"
 

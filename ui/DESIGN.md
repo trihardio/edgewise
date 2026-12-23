@@ -28,8 +28,9 @@ five seconds what the screen is for. Explain mode carries the second half. Rassa
    so columns line up. A sentence with a number in it stays in the system face.
 8. **Colour** comes from `styles/tokens.css` only. `--data` (sand) and `--data-2` (teal) are chart inks. No blue-purple. The chart
    pane's `--chart-*` never change.
-9. **Motion.** Data is never bent for effect. The hub's range (`components/Ridge.tsx`) is the one moving picture: each line is a
-   watchlist symbol's real prices, and only its distance changes. The red block slides between screens (`lib/motion.ts`).
+9. **Motion.** Data is never bent for effect. The hub's range (`components/Ridge.tsx`) moves on real data: each line is a
+   watchlist symbol's real prices, and only its distance changes. The other moving pictures belong to waiting: `brief/Swarm.tsx` for an
+   analysis, `desk/Theatre.tsx` for a bot at work (D-231), where every name shown is a real site, note or helper of that run. The red block slides between screens (`lib/motion.ts`).
    Menus grow from their trigger, things leave faster than they arrive, reduced motion is respected.
 10. **Text never sits on the moving picture** without solid ground under it.
 11. **Explain mode** (`explain` in the store): `plain="…"` on a Panel is one jargon-free sentence; `<Term k="rr">` puts a definition one

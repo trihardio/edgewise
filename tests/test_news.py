@@ -6,9 +6,9 @@ import pandas as pd
 import pytest
 from fastapi.testclient import TestClient
 
-import edgewise.api.app as api
-from edgewise.data import fundamentals, news
-from edgewise.data.market import DataError
+import lemma.api.app as api
+from lemma.data import fundamentals, news
+from lemma.data.market import DataError
 
 NOW = int(time.time())
 RSS = f"""<?xml version="1.0"?><rss version="2.0"><channel>
@@ -188,7 +188,7 @@ def test_macro_search_query(monkeypatch):
 
 
 def test_digest_groups_one_story_ranks_important_and_leaves_out_other_companies():
-    from edgewise.data import news as nw
+    from lemma.data import news as nw
     t = 1_795_500_000
     mk = lambda i, title, imp=False, about=True, labels=(): {"id": str(i), "title": title, "published": t - i * 3600,
                                                                "important": imp, "about": about, "labels": list(labels)}
@@ -204,8 +204,8 @@ def test_digest_groups_one_story_ranks_important_and_leaves_out_other_companies(
 
 
 def test_core_name_drops_legal_suffixes(monkeypatch):
-    from edgewise.data import news as nw
-    from edgewise.data import symbols
+    from lemma.data import news as nw
+    from lemma.data import symbols
     monkeypatch.setattr(symbols, "catalog", lambda: [{"symbol": "IDX:BUMI", "name": "Bumi Resources Tbk."},
                                                      {"symbol": "IDX:BBRI", "name": "PT Bank Rakyat Indonesia (Persero) Tbk"}])
     assert nw._core_name("IDX:BUMI") == "Bumi Resources"
@@ -214,8 +214,8 @@ def test_core_name_drops_legal_suffixes(monkeypatch):
 
 
 def test_ai_summary_feeds_titles_once_and_caches(tmp_path, monkeypatch):
-    from edgewise.core import claude_cli
-    from edgewise.data import news as nw
+    from lemma.core import claude_cli
+    from lemma.data import news as nw
     monkeypatch.setattr(nw, "ROOT", tmp_path)
     items = [{"id": "1", "title": "Saham BUMI Akuisisi Tambang", "published": 1_795_500_000, "important": True,
               "labels": ["Deal"], "source": "kontan", "about": True},

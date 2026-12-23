@@ -1,0 +1,12 @@
+310 {'CORN': 310, 'SOYBEAN': 308, 'SOYMEAL': 310, 'SOYOIL': 310, 'WHEAT': 309, 'REDWHEAT': 309, 'COTTON2': 121, 'RICE': 309, 'SUGAR11': 308, 'OATIES': 310}
+does a revision carry on? month to month correlation {'CORN': np.float64(0.07), 'SOYBEAN': np.float64(0.1), 'SOYMEAL': np.float64(-0.16), 'SOYOIL': np.float64(0.12), 'WHEAT': np.float64(0.05), 'REDWHEAT': np.float64(0.05), 'COTTON2': np.float64(-0.04), 'RICE': np.float64(-0.13), 'SUGAR11': np.float64(-0.16), 'OATIES': np.float64(0.07)}
+                                             signal  gross   net  96-09  10-17  18-26  CORN  SOYBE  SOYME  SOYOI  WHEAT  REDWH  COTTO  RICE  SUGAR  OATIE
+                  revision, held to the next report   0.03 -0.38  -0.42  -0.08  -0.51   0.2   -0.2    0.1   -0.2   -0.0   -0.1    0.1  -0.7   -0.3   -0.1
+                             revisions of 3 reports   0.09 -0.26  -0.37  -0.09  -0.14   0.1   -0.0    0.4   -0.3    0.1    0.0   -0.1  -0.6   -0.5   -0.1
+                             revisions of 6 reports   0.11 -0.19  -0.29   0.14  -0.13  -0.1    0.1    0.1   -0.2    0.1    0.1   -0.2  -0.3   -0.4   -0.2
+price disagrees with the revision: follow the price   0.38  0.10  -0.14   0.61   0.42  -0.2    0.3   -0.2    0.3    0.1    0.3    0.3  -0.3    0.1   -0.2
+                     price agrees with the revision   0.34  0.02   0.16   0.49  -0.42  -0.1    0.2    0.2    0.2   -0.0   -0.0   -0.0  -0.4    0.1   -0.0
+           price against revision: follow the table  -0.22 -0.48  -0.68  -0.40  -0.22   0.3   -0.4    0.1   -0.4   -0.1   -0.3    0.0  -0.4   -0.4   -0.2
+              stocks to use low against own 5 years   0.23 -0.03   0.03  -0.32  -0.01  -0.1    0.2   -0.1   -0.4    0.3    0.3   -0.1  -0.3   -0.0   -0.2
+                    stocks seen falling this season   0.41  0.10   0.26   0.06  -0.23  -0.2    0.2    0.1    0.2    0.3    0.2   -0.1  -0.0   -0.1   -0.4
+             stocks to use low, against other crops  -0.02 -0.40  -0.44  -0.21  -0.49  -0.1    0.1   -0.1   -0.5    0.4    0.3   -0.3  -0.6   -0.1   -0.3

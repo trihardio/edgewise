@@ -1,6 +1,6 @@
 ---
 name: run-all
-description: Run every pending Edgewise setup step. Use whenever Rassam says "run all" (keyword), "run everything", or asks to finish setup.
+description: Run every pending Lemma setup step. Use whenever Rassam says "run all" (keyword), "run everything", or asks to finish setup.
 ---
 
 Rassam's keyword **run all** means: execute everything in `RUN_ALL.md` that a machine can do.

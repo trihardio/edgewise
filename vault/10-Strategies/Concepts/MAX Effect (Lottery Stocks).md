@@ -51,14 +51,14 @@ several days shows a MAX equal to the cap. Two effects: (1) MAX is a truncated, 
 (2) the true "lottery" day is hidden when the stock cannot trade at fair value, so a cap day may under-state demand. This is
 my reading of the rule, not a published result.
 
-## How it backs a confluence in Edgewise
+## How it backs a confluence in Lemma
 Hypothesis. Use it as a **veto**, not an entry:
 - Skip a long when `highest(roc(close,1),20) > 15`, or when the stock hit the ARA cap in the last 21 sessions. Pairs with
   the junk filter that already drops illiquid names.
 - It overlaps with high ATR percent. The 52-Week v6 rule `atr_pct <= 6` already removes the most volatile names, so test
   whether MAX adds anything beyond it before adding a rule.
 
-## In Edgewise
+## In Lemma
 - Function: not built. `highest(roc(close,1),20)` is the DSL form.
 - Who reads it: screener (rank out lottery names), research technicals (flag a recent ARA spike as exhaustion risk), strategy-lab
   edge-critic (ask if a winning backtest is just lottery names), backtest validator.

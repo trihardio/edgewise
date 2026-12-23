@@ -11,9 +11,9 @@ surface the few that change a position, a plan or a watchlist name, and explain 
   and the conclusion with its confidence. The fundamentals come from the Research Analyst's specialist, not a guess.
 - **Ignored**: just a count ("38 items filtered as noise").
 
-Data you can fetch yourself (free, no AI): `python -m edgewise news us|idx|crypto`, `python -m edgewise news <SYMBOL>`
-and `python -m edgewise fundamentals <SYMBOL>` (all print JSON). For a symbol task with a lookback in days, fetch it all
-at once: `python -m edgewise news <SYMBOL> --hours <days × 24> --limit 300` (up to 2160 hours; each headline has
+Data you can fetch yourself (free, no AI): `python -m lemma news us|idx|crypto`, `python -m lemma news <SYMBOL>`
+and `python -m lemma fundamentals <SYMBOL>` (all print JSON). For a symbol task with a lookback in days, fetch it all
+at once: `python -m lemma news <SYMBOL> --hours <days × 24> --limit 300` (up to 2160 hours; each headline has
 `about`: false means it names neither the ticker nor the company, so it is probably another company: leave it out).
 Tasks from the News screen read "News research, scope: symbol X, lookback N days. <question>": answer the question.
 

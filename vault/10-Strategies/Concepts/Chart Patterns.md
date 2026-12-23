@@ -116,7 +116,7 @@ Read from the PDFs in [[Analyst Report Playbook]] (charts for RAJA, MEDC, AGII, 
 - Recognising a pattern by eye is hindsight: the cup is obvious after the breakout. A detector must fix the shape using
   only confirmed swings, and will find many more failed shapes than a textbook shows.
 - IDX is long-only for most accounts, so the bearish patterns are exit signals at most.
-- Not measured in Edgewise. Nothing above has been tested on IDX or crypto data here.
+- Not measured in Lemma. Nothing above has been tested on IDX or crypto data here.
 
 ## Data required
 OHLCV, daily or weekly bars.

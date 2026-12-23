@@ -37,7 +37,7 @@ It never places a live order. Every number on screen comes from his own strategy
 - Live order execution is off. Paper and forward testing only. No screen may send an order to a broker.
 - A strategy is not called profitable until it passes `config/risk.yaml → backtest_gates` and a forward test. In-sample and out-of-sample results are always reported separately.
 - A backtest verdict is one of the engine's own words (for example ITERATE); the UI does not soften or rename it.
-- Undecided: the product name. Rassam dislikes "Edgewise" and rejected Ember, Kestrel and Tessera. The name is kept in one place until he picks one.
+- Undecided: the product name. Rassam dislikes "Lemma" and rejected Ember, Kestrel and Tessera. The name is kept in one place until he picks one.
 
 ## Brand Commitments
 

@@ -21,7 +21,7 @@ knowledge:
    or the valuation, or only the mood? Is the price move bigger or smaller than that? End with a conclusion
    (positive, neutral or negative for the stock over the next weeks), its confidence with the reason, the best rival
    explanation for the move, and what would change it.
-   Cite the period and source of every number. Check numbers yourself with `python -m edgewise fundamentals <SYMBOL>`.
+   Cite the period and source of every number. Check numbers yourself with `python -m lemma fundamentals <SYMBOL>`.
 6. End with a count of items ignored as noise.
 
 ## Output

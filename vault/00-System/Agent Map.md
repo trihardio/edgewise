@@ -1,7 +1,7 @@
 ---
 type: system
 generated: true
-generated_at: 2026-12-22 21:14 UTC
+generated_at: 2026-12-23 14:20 UTC
 tags: [system, agents]
 ---
 # Agent Map
@@ -622,7 +622,7 @@ flowchart TD
 
 **Knowledge** (vault notes read, with their use): lead: [[Data Sources]] (source), [[Market Theories]] (evidence), [[2026-11-27 Time-series tests on IDX]] (evidence), [[2026-11-27 Quant anomalies on IDX]] (evidence), [[2026-11-28 Crypto strategy lab]] (evidence), [[Time-Series Tests for Trading]] (method), [[Deflated Sharpe Ratio and Backtest Overfitting]] (method), [[Autocorrelation and Ljung-Box]] (method), [[Fat Tails and Jarque-Bera]] (method), [[Probability and Statistics for Trading]] (method), [[Calculus for Trading]] (method), [[Strategy Grades]] (evidence); `data-prep`: [[IDX Stock Analysis Sources]] (source), [[Data Sources]] (source), [[Chart Construction]] (method); `forward-tester`: [[IDX Brief Picks]] (evidence), [[Strategy Grades]] (evidence), [[2026-12-10 Forward bot early exits]] (evidence), [[2026-12-03 Sniper limit entries and the bot guard]] (evidence), [[2026-12-04 Crypto strategies round 6, brute force]] (evidence), [[2026-12-04 Crypto strategies round 7, new sources]] (evidence), [[2026-12-07 Crypto strategies round 10]] (evidence), [[2026-12-08 Crypto strategies round 11]] (evidence), [[Crypto research ledger]] (evidence), [[IDX research ledger]] (evidence), [[2026-12-22 Strategies round 16]] (evidence), [[2026-12-22 Strategies round 17]] (evidence), [[Crypto Flow Book]] (evidence), [[Crypto Trend Majors]] (evidence), [[2026-12-05 Bot level-limit plans, 2020-2026 backtest]] (evidence), [[2026-12-05 IDX strategies round 7, trade anatomy]] (evidence), [[2026-12-05 Strategies round 8, new sources and structure]] (evidence), [[Crypto Forced-Flow Book]] (evidence), [[2026-12-13 Strategies round 15]] (evidence); `optimizer`: [[Probability and Statistics for Trading]] (method), [[Calculus for Trading]] (method); `reporter`: [[Strategy Grades]] (evidence); `strategy-coder`: [[ICT]] (method), [[SMC]] (method), [[Orderflow]] (method), [[Indicators]] (method), [[Other Frameworks]] (method), [[Fib 0.75 Area]] (method), [[Golden Zone (Fibonacci)]] (method), [[Harmonic Patterns]] (method), [[Elliott Wave]] (method), [[Chart Patterns]] (method), [[Candlestick Patterns]] (method), [[Pivot Points]] (method), [[Fibonacci Retracement]] (method), [[Support and Resistance]] (method), [[Dow Theory]] (method), [[Trend Line]] (method), [[Liquidity Sweep]] (method), [[CISD]] (method), [[Order Block]] (method), [[Supply and Demand Zones]] (method), [[Point of Interest]] (method), [[SR Flip]] (method), [[RSI]] (method), [[MACD]] (method), [[Stochastic Oscillator]] (method), [[Stochastic RSI]] (method), [[VWAP]] (method), [[Mean Reversion Extremes]] (method), [[Power of Three]] (method), [[Volume Profile]] (method), [[HVN and LVN]] (method), [[Market Profile]] (method), [[Volatility Estimators]] (sizing), [[Itô's Lemma]] (sizing); `validator`: [[Market Theories]] (evidence), [[Strategy Grades]] (evidence), [[2026-11-27 Time-series tests on IDX]] (evidence), [[2026-11-27 Quant anomalies on IDX]] (evidence), [[Deflated Sharpe Ratio and Backtest Overfitting]] (method), [[Autocorrelation and Ljung-Box]] (method), [[Fat Tails and Jarque-Bera]] (method), [[Maximum Drawdown and Time Under Water]] (method), [[Value at Risk and Expected Shortfall]] (method), [[Random Walk]] (method), [[Probability and Statistics for Trading]] (method)
 
-**Outputs:** {'code': 'src/edgewise/strategies/{family}/{name}.py'}; {'vault': '40-Backtests/{date} {strategy} {symbol} {tf}.md'}
+**Outputs:** {'code': 'src/lemma/strategies/{family}/{name}.py'}; {'vault': '40-Backtests/{date} {strategy} {symbol} {tf}.md'}
 
 ### Insider & On-chain Desk
 
@@ -700,7 +700,7 @@ flowchart TD
 
 | Step | Runs | When | Note |
 |---|---|---|---|
-| read-the-app | self |  | Pick the 1-4 app reads that answer the question (the prompt's map) and run them with `python -m edgewise app PATH`. Read the vault note behind any model you quote, so you know its measured record.  |
+| read-the-app | self |  | Pick the 1-4 app reads that answer the question (the prompt's map) and run them with `python -m lemma app PATH`. Read the vault note behind any model you quote, so you know its measured record.  |
 | check-the-web | self |  | 2-4 web searches for what the app cannot hold: news, central-bank guidance, forecasts by named banks, each with its date. Skip it when the question is only about the app's own numbers.  |
 | answer | self |  | Plain-words answer in the Desk report format, ending with the `edgewise` data block for the charts. |
 
@@ -873,7 +873,7 @@ flowchart TD
 
 | Step | Runs | When | Note |
 |---|---|---|---|
-| scope | self |  | Identify market, asset type, horizon and the one question that decides it; load existing research note. Binance or Bybit coin: run research.coin first (`python -m edgewise coin SYMBOL`), the data behind the Brief's Coin analysis tab. IDX stock: run research.stock first (`python -m edgewise stock CODE`), the data behind the Brief's Stock analysis tab, and pass it to every specialist  |
+| scope | self |  | Identify market, asset type, horizon and the one question that decides it; load existing research note. Binance or Bybit coin: run research.coin first (`python -m lemma coin SYMBOL`), the data behind the Brief's Coin analysis tab. IDX stock: run research.stock first (`python -m lemma stock CODE`), the data behind the Brief's Stock analysis tab, and pass it to every specialist  |
 | gather-stocks | fundamentals, technicals, sentiment, peers, news.collector | market in [idx, us] |  |
 | gather-crypto | tokenomics, technicals, sentiment, peers, news.collector | market == crypto |  |
 | gather-macro | technicals, sentiment, peers, news.collector | market in [forex, commodity] | FX pairs and commodity futures have no company statements or token supply. Peers = the assets it moves with (gold vs silver, DXY and real yields; WTI vs Brent; EURUSD vs DXY). Yahoo FX bars have no volume, so skip volume-based reads there. Commodity prices are front-month futures, which jump at each contract roll.  |
@@ -1077,7 +1077,7 @@ flowchart TD
 
 | Step | Runs | When | Note |
 |---|---|---|---|
-| pack | self |  | Run `python -m edgewise week` (add `--update` only when the saved report is older than the last finished Friday), or `--date FRIDAY` for an older week. Read last week's thesis note if it exists. Hand the report text, last week's note and the news scope (market, 7 days) to every specialist  |
+| pack | self |  | Run `python -m lemma week` (add `--update` only when the saved report is older than the last finished Friday), or `--date FRIDAY` for an older week. Read last week's thesis note if it exists. Hand the report text, last week's note and the news scope (market, 7 days) to every specialist  |
 | gather | rates-fx, commodities, equities, crypto, positioning, news.collector, news.calendar |  | Specialists use the report's numbers as given and search for what caused each large move. The collector pulls the week's headlines; the calendar lists the next seven days  |
 | conclude | strategist |  | The one Opus brain. Weighs every report against the coded one, names the themes, gives a view per market with its conviction and invalidation, scores last week's calls |
 | challenge | red-team |  | Strongest case against the themes and views; flags unsourced claims and any lean presented as a forecast |

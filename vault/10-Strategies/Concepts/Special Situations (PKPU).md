@@ -3,7 +3,7 @@ type: concept
 status: draft
 family: Classical
 aliases: ['PKPU', 'Debt restructuring', 'Going concern', 'Special notation', 'Papan Pemantauan Khusus', 'Full call auction', 'Distressed equity']
-detector: edgewise.data.notations:flags (listing board and special notations, loaded 2026-11-26)
+detector: lemma.data.notations:flags (listing board and special notations, loaded 2026-11-26)
 tags: [concept, idx, fundamentals, restructuring, risk]
 source: claude
 updated: 2026-11-26
@@ -38,9 +38,9 @@ a new **P** was added on 3 August 2026 (its meaning was not found in the pages o
 (Peraturan I-X) changed again on 28 September 2026: four of the eleven criteria were removed and the fundamental ones,
 negative equity among them, were kept. The current list must be read on the exchange's site.
 
-## Loaded in Edgewise (2026-11-26)
-Code: `src/edgewise/data/notations.py` (`load`, `flags`, `special`, `MEANING`); cache `data/cache/stock/notations.json`, one day.
-Both URLs answered 200 to a plain request (User-Agent "Edgewise"), fetched 2026-11-26 (notation rows dated 2026-11-25).
+## Loaded in Lemma (2026-11-26)
+Code: `src/lemma/data/notations.py` (`load`, `flags`, `special`, `MEANING`); cache `data/cache/stock/notations.json`, one day.
+Both URLs answered 200 to a plain request (User-Agent "Lemma"), fetched 2026-11-26 (notation rows dated 2026-11-25).
 - `https://www.idx.id/primary/StockData/GetSecuritiesStock?start=0&length=9999&board=` gives the listing board per stock
   (field `ListingBoard`, 944 rows). `ListedCompany/GetCompanyProfiles` (field `PapanPencatatan`) gives the same board.
 - `https://www.idx.id/primary/ListedCompany/GetSpecialNotation` gives the notation letters per stock (109 stocks, one answer).

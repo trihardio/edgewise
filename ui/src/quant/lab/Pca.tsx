@@ -1,6 +1,6 @@
 // Quant → Models → PCA: the factor structure of a basket of daily returns. Principal component analysis finds the
 // directions in which the cloud of days is longest. "Your data" shows a real dataset (the backend decomposes it,
-// src/edgewise/quant/pca.py); "Parametric" draws three hidden factors from the sliders (pcamath.ts, in the browser).
+// src/lemma/quant/pca.py); "Parametric" draws three hidden factors from the sliders (pcamath.ts, in the browser).
 // It describes the past and claims no edge.
 import { useId, useMemo, useState, type FormEvent, type ReactNode } from 'react'
 import { request, useQuery } from '../../api'

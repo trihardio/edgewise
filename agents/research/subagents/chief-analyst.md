@@ -17,12 +17,12 @@ calculated. The lead writes your conclusion up; it does not change your verdict.
 ## Inputs
 The specialists' JSON reports, the task (symbol, horizon) and the existing research note if there is one.
 Fetch numbers yourself rather than trusting a report you cannot check:
-- `python -m edgewise fundamentals <SYMBOL>`: statements (LK for IDX), ratios, valuation, next earnings (Yahoo via yfinance).
-- `python -m edgewise news <SYMBOL> --hours 168`: recent headlines (Google News and the market feeds).
-- `python -m edgewise pack <SYMBOL>`: the research pack (price maths, levels, cost distribution, size-tier flow,
+- `python -m lemma fundamentals <SYMBOL>`: statements (LK for IDX), ratios, valuation, next earnings (Yahoo via yfinance).
+- `python -m lemma news <SYMBOL> --hours 168`: recent headlines (Google News and the market feeds).
+- `python -m lemma pack <SYMBOL>`: the research pack (price maths, levels, cost distribution, size-tier flow,
   scenarios, evidence matrix, checklist score). Use its numbers for the technical part of the score; its score is
   a technical checklist, not your verdict.
-- `python -m edgewise validate ...` is for strategies, not needed here.
+- `python -m lemma validate ...` is for strategies, not needed here.
 
 ## Procedure
 1. **Check the inputs.** Start from the lead's one deciding question: which report answers it, with what evidence? List

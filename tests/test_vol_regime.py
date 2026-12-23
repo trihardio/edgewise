@@ -8,8 +8,8 @@ from statistics import NormalDist
 
 import pytest
 
-from edgewise.forwardtest import bot, options
-from edgewise.forwardtest import vol_regime as v
+from lemma.forwardtest import bot, options
+from lemma.forwardtest import vol_regime as v
 
 HOUR, DAY = 3600, 86_400
 FRI = date(2026, 12, 25)

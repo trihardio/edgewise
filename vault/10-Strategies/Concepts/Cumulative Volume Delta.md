@@ -3,7 +3,7 @@ type: concept
 status: draft
 family: Orderflow
 aliases: ['CVD']
-detector: edgewise.ta.library:cvd (OHLCV estimate only)
+detector: lemma.ta.library:cvd (OHLCV estimate only)
 tags: [concept, orderflow]
 source: claude
 updated: 2026-11-24
@@ -19,7 +19,7 @@ not) suggests the move is running on fewer aggressive orders, or that passive or
 - `CVD_t = Σ delta_i` for bars i from the anchor to t (reset at each anchor: session, day, week, or a swing).
 - **Bearish divergence:** a confirmed swing high (fractal n) above the previous confirmed swing high, while CVD at the new
   swing is below CVD at the previous one. Bullish mirrors it.
-- Edgewise: `cvd()` = cumulative estimate; `cvd(n)` = rolling n-bar sum (avoids drift).
+- Lemma: `cvd()` = cumulative estimate; `cvd(n)` = rolling n-bar sum (avoids drift).
 
 ## Parameters
 | Name | Default | Notes |

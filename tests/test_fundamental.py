@@ -1,8 +1,8 @@
-"""The Brief pick's fundamental read (edgewise.research.fundamental, D-159), on made-up statements: no network."""
+"""The Brief pick's fundamental read (lemma.research.fundamental, D-159), on made-up statements: no network."""
 
 from datetime import UTC, datetime
 
-from edgewise.research import fundamental
+from lemma.research import fundamental
 
 B = 1e9
 TODAY = datetime(2025, 12, 5, tzinfo=UTC)

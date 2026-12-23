@@ -44,7 +44,7 @@ None found for volatility-managed portfolios on IDX. Volatility clustering itsel
 through GARCH studies (for example Markov-switching GARCH on IHSG and LQ45), which is what the rule needs, but I found no study
 of the scaling rule on IDX.
 
-## How it backs a confluence in Edgewise
+## How it backs a confluence in Lemma
 Not an entry confluence, a **sizing** rule. Two readings:
 - **Already built in, in effect.** `config/risk.yaml` risks 1.0% of equity per trade, and stops sit at multiples of ATR. With a fixed
   risk and a stop at a multiple of ATR, the position size is proportional to 1/ATR, so every trade is volatility-scaled by construction. The
@@ -56,7 +56,7 @@ Not an entry confluence, a **sizing** rule. Two readings:
 Caution: `config/risk.yaml` holds hard limits that agents cannot override. A lower risk than 1% is allowed (it is below the cap); a
 higher one is not.
 
-## In Edgewise
+## In Lemma
 - Function: DSL volatility estimators ([[Volatility Estimators]]), [[Range Forecast]] (`portfolio/risk.py: range_size`), ATR stops.
   No vol-target scaler is built.
 - Who reads it: trade-planner position-sizer (size from stop distance and recent volatility), backtest validator (drawdown

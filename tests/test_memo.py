@@ -1,4 +1,4 @@
-from edgewise.core import memo
+from lemma.core import memo
 
 
 def test_kept_until_a_file_changes(tmp_path):

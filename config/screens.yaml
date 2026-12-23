@@ -1,6 +1,6 @@
 # ─────────────────────────────────────────────────────────────
 # Screener presets. The screener bot runs these by name: "run idx-momentum".
-# Add your own; fields are interpreted by src/edgewise/screener (Phase 5).
+# Add your own; fields are interpreted by src/lemma/screener (Phase 5).
 # ─────────────────────────────────────────────────────────────
 idx-momentum:
   universe: idx

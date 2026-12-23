@@ -1,7 +1,7 @@
 # What the vault's concept notes say was measured, one row per result (2026-12-05, D-169).
 #
-# Read by src/edgewise/research/concepts.py: the analysis pages' Concepts section, the concept audit
-# (`python -m edgewise concepts`, part of `make check`) and the bots' research.stock / research.coin packs.
+# Read by src/lemma/research/concepts.py: the analysis pages' Concepts section, the concept audit
+# (`python -m lemma concepts`, part of `make check`) and the bots' research.stock / research.coin packs.
 #
 #   note      the concept note (vault/10-Strategies/Concepts/<note>.md) the result belongs to
 #   market    idx | crypto | us | forex | commodity: where it was measured. Nothing carries to another market.
@@ -70,7 +70,7 @@ evidence:
   - {note: "Breakout Entry Timing and Failed Breakouts", market: idx, verdict: holds,
      quote: "win rate up 6 to 11 points on all four"}
   - {note: "Support and Resistance", market: idx, verdict: fails,
-     quote: "It has not shown a tradable edge on daily IDX bars in Edgewise's tests."}
+     quote: "It has not shown a tradable edge on daily IDX bars in Lemma's tests."}
   - {note: "Trend Line", market: idx, verdict: fails,
      quote: "said nothing about the next 5 or 10 sessions"}
   - {note: "Pivot Points", market: idx, verdict: fails,

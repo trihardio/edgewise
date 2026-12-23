@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { applyEvent, current, finishAll, focusOf, inWords, lanes, lately, notesTouched, phases, tally, type LiveEvent, type Step } from '../src/desk/live.ts'
+import { applyEvent, catches, current, finishAll, focusOf, inWords, lanes, lately, notesTouched, phases, tally, type LiveEvent, type Step } from '../src/desk/live.ts'
 
 const run = (events: LiveEvent[]) => events.reduce<Step[]>((steps, ev, i) => applyEvent(steps, ev, 1000 + i), [])
 const step = (id: string, kind: 'read' | 'crawl' = 'read', sub: string | null = null): LiveEvent =>
@@ -152,11 +152,27 @@ test('the brain lists vault notes in the order the run reached them; a found not
 
 test('progress is told in words, never as a command, and only finished steps are listed as done', () => {
   const s = run([
-    { type: 'step', id: 'a', tool: 'Bash', kind: 'compute', label: 'Running a command', detail: '', sub: null, target: 'python -m edgewise app /api/candles?symbol=IDX:BRIS' },
+    { type: 'step', id: 'a', tool: 'Bash', kind: 'compute', label: 'Running a command', detail: '', sub: null, target: 'python -m lemma app /api/candles?symbol=IDX:BRIS' },
     { type: 'step_done', id: 'a', ok: true },
     { type: 'step', id: 'b', tool: 'WebSearch', kind: 'search', label: 'Searching the web', detail: '', sub: null, target: 'gold price' },
   ])
   assert.doesNotMatch(inWords(s[0]), /python|api/)
   assert.match(inWords(s[1]), /gold price/)
   assert.deepEqual(lately(s), [inWords(s[0])])
+})
+
+test('the web holds each site once: found, then read, then the one open now; a page that failed stays found', () => {
+  const search = (id: string, ...urls: string[]): LiveEvent[] => [
+    { type: 'step', id, tool: 'WebSearch', kind: 'search', label: 's', detail: '', sub: null, target: 'q' },
+    { type: 'step_done', id, ok: true, out: { links: urls.map((url) => ({ title: 't', url })) } },
+  ]
+  const open = (id: string, url: string): LiveEvent => ({ type: 'step', id, tool: 'WebFetch', kind: 'crawl', label: 'c', detail: '', sub: null, target: url })
+  const s = run([
+    ...search('a', 'https://www.reuters.com/1', 'https://reuters.com/2', 'https://idx.co.id/x', 'https://kontan.co.id/y'),
+    open('b', 'https://reuters.com/2'), { type: 'step_done', id: 'b', ok: true },
+    open('c', 'https://idx.co.id/x'), { type: 'step_done', id: 'c', ok: false },
+    open('d', 'https://kontan.co.id/y'),
+  ])
+  assert.deepEqual(catches(s), [{ label: 'reuters.com', state: 'read' }, { label: 'idx.co.id', state: 'found' }, { label: 'kontan.co.id', state: 'now' }])
+  assert.deepEqual(catches(s, 2).map((c) => c.label), ['reuters.com', 'kontan.co.id']) // the unopened one makes room
 })

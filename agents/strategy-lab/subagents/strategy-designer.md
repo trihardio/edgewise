@@ -43,9 +43,9 @@ When a quote or code block belongs to a bullet, indent it under that bullet so t
 The spec note body (markdown), a YAML draft the lead can paste into `strategies/<slug>.yaml` (`summary:`, `params:` with grids, `long:`, `short:`, `exit:`), and a list of open questions for Rassam.
 
 ## Concept spine (2026-12-05)
-Before writing a spec, run `python -m edgewise concepts` and read the ideas the draft would use. Do not build a rule on
+Before writing a spec, run `python -m lemma concepts` and read the ideas the draft would use. Do not build a rule on
 an idea measured as failing in the target market unless the hypothesis says what is different this time and how the
-backtest will show it. After the YAML exists, `python -m edgewise concepts --link` adds the concept links to its vault
+backtest will show it. After the YAML exists, `python -m lemma concepts --link` adds the concept links to its vault
 note.
 
 ## Measured evidence (2026-12-05)

@@ -45,7 +45,7 @@ export function AnalystCard({ a, bots }: { a: StockAnalysis; bots: Bot[] | undef
   const run = key == null ? undefined : runs.find((r) => r.key === key)
   const saved = savedAnswer(a.ticker)
   const task = `Analyse ${a.symbol} (${a.name}) thoroughly: company and background, fundamentals, technicals, flow, ownership, `
-    + 'corporate actions, sector and anything else that can change the plan. Run `python -m edgewise stock ' + a.ticker
+    + 'corporate actions, sector and anything else that can change the plan. Run `python -m lemma stock ' + a.ticker
     + '` first and cite it; do not re-derive its numbers.'
   const start = () => { if (bot) { startAnalyst(bot, a.ticker, task, a.as_of); bump((n) => n + 1) } }
   const runBtn = (label: string, primary: boolean) => (

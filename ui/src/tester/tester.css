@@ -277,3 +277,22 @@
 .ts-card-head p.ts-facts { display: flex; }
 .ts-batch-head-v { font-size: 22px; font-weight: 600; }
 .ts-strats > .plain { padding-bottom: var(--s2); }
+
+/* ── a paper strategy that is code (BookView) ────────────── */
+.pstrat-head { display: flex; align-items: center; gap: var(--s3); padding: var(--s3) var(--s4) var(--s2); }
+.pstrat-head h2 { font-size: var(--text-lg); font-weight: 600; }
+.pstrat-head p { font-size: var(--text-xs); }
+.pstrat-what, .pstrat-warn { padding: 0 var(--s4) var(--s2); line-height: 1.5; max-width: 82ch; }
+.pstrat-warn { color: var(--text-2); }
+.pstrat-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--s3) var(--gutter); padding: var(--s3) 0; border-block: 1px solid var(--line); }
+.pstrat-cols .label, .pstrat-block .label { padding: 0 var(--s4) var(--s1); }
+.pstrat-block { padding: var(--s3) 0; border-bottom: 1px solid var(--line); }
+.pstrat-block:last-child { border-bottom: 0; }
+.pstrat-years, .pstrat-pos, .pstrat-checks { list-style: none; margin: 0; padding: 0; }
+.pstrat-years li { display: grid; grid-template-columns: 40px minmax(0, 1fr) 72px; gap: var(--s3); align-items: center; padding: 3px var(--s4); }
+.pstrat-years b { text-align: right; }
+.pstrat-bar i { display: block; height: 10px; min-width: 1px; background: var(--up); }
+.pstrat-bar i[data-loss] { background: var(--down); }
+.pstrat-pos { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); column-gap: var(--gutter); padding: 0 var(--s4); }
+.pstrat-pos li { display: grid; grid-template-columns: minmax(0, 1fr) auto 48px; gap: var(--s2); padding: 4px 0; border-bottom: 1px solid var(--line); }
+.pstrat-pos b { text-align: right; }

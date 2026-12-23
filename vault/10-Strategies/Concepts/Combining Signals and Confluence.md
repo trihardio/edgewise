@@ -85,7 +85,7 @@ No lookahead: every signal is evaluated on bars closed at the decision time.
 - Backtest history is short (2018 onwards on the design data), which limits how many combinations can be judged ([[Time-Series Tests for Trading]]).
 - Different strategies on the same stocks and dates are one position in portfolio terms.
 
-## What this means for Edgewise
+## What this means for Lemma
 Published support for sector momentum is for monthly portfolios, is contested, and has no IDX test, so a sector filter is a hypothesis worth one
 clean test, not a known gain. Confluences built from the same trailing prices are likely the same bet counted twice: the seven IDX trend strategies
 should be checked for trade overlap before anyone reads agreement between them as confirmation. Adding a signal from another source (breadth,

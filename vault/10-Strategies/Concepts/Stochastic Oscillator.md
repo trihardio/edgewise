@@ -3,7 +3,7 @@ type: concept
 status: draft
 family: Classical
 aliases: ['Stochastic', 'Lane stochastic', 'Slow stochastic', 'Fast stochastic', 'Full stochastic', '%K %D', 'Williams %R']
-detector: 'edgewise.ta.library:stoch, williams_r (DSL: stoch_k, stoch_d, williams_r)'
+detector: 'lemma.ta.library:stoch, williams_r (DSL: stoch_k, stoch_d, williams_r)'
 tags: [concept, indicators, momentum, oscillator]
 source: claude
 updated: 2026-11-25
@@ -95,7 +95,7 @@ Each item was read on the page named. Anything not read is marked `(unverified)`
   on Southeast Asian markets and on the Nifty 50 appeared in search results; their full text could not be read
   (PubMed Central returned 403), so their findings are `(unverified)`.
 
-## Measured on Edgewise data (2026-11-25)
+## Measured on Lemma data (2026-11-25)
 Script: `scripts/learn_stochastic.py`, numbers in `vault/10-Strategies/assets/concepts/learn-stochastic.json`. Method,
 splits and costs are described in [[Stochastic RSI]]. Results for the stochastic itself:
 - Slow stochastic %K crossing above %D with %K below 20 (hypothesis H3), win rate over 10 bars versus all bars, out of

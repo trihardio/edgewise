@@ -1,0 +1,6 @@
+Written 2026-12-23 08:40 +08, when KSEI files on disk reached back to 2020-02 only (ls data/ksei). To be read once on the months before 2020:
+H1  Foreign ownership change over 6 months x 120-day momentum (rank product), top 10, refreshed every 20 sessions, beats plain momentum top 10 (Sharpe), ungated.
+H2  Monthly foreign tide: sum over stocks of (change in foreign-held shares x price) / foreign-held value, this month and mean of the last 2 months, percentile over the past 24 months > 0.6 -> invested next month. Improves the Sharpe of (a) the equal-weight market, (b) the JKSE index, (c) the H1 book.
+H3  Local-corporate share up last month (LCP.1): top quintile beats the universe over the next 60 sessions.
+H4  Foreign mutual funds up over 6 months (FMF.6): top quintile beats the universe over 60 sessions.
+H5  Foreign bank/custodian share level (FIB.lvl): positive rank IC, top quintile above the mean over 60 sessions.

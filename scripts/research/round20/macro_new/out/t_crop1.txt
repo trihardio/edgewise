@@ -1,0 +1,37 @@
+drought index {2000: 37, 2001: 25, 2002: 55, 2003: 76, 2004: 46, 2005: 38, 2006: 64, 2007: 30, 2008: 19, 2009: 15, 2010: 8, 2011: 47, 2012: 103, 2013: 83, 2014: 36, 2015: 24, 2016: 7, 2017: 22, 2018: 35, 2019: 8, 2020: 33, 2021: 72, 2022: 83, 2023: 70, 2024: 42, 2025: 45, 2026: 68}
+                         signal  gross   net  pre10  10-17  18-26  corn   soy  hrw  cattle
+      drought rising 1w, season   0.20  0.02  -0.24   0.31   0.07  0.07  0.07 0.16   -0.11
+    drought rising 1w, all year   0.25  0.03  -0.52   0.30   0.37 -0.02  0.08 0.17   -0.11
+      drought rising 4w, season   0.52  0.40   0.05   0.33   0.86  0.18  0.21 0.42   -0.03
+    drought rising 4w, all year   0.44  0.29  -0.19   0.11   0.94  0.06  0.08 0.49   -0.03
+      drought rising 8w, season   0.39  0.29   0.07   0.26   0.56  0.21  0.17 0.27   -0.04
+    drought rising 8w, all year   0.34  0.22  -0.31   0.29   0.69  0.01 -0.02 0.34   -0.04
+     drought rising 13w, season   0.35  0.25   0.14   0.14   0.46  0.26  0.27 0.32   -0.06
+   drought rising 13w, all year   0.49  0.37   0.06   0.29   0.76  0.14  0.13 0.45   -0.06
+  drought above 5y mean, season   0.08 -0.00  -0.18  -0.21   0.37  0.25  0.02 0.03    0.04
+drought above 5y mean, all year   0.22  0.12  -0.28  -0.36   1.01  0.18  0.10 0.01    0.04
+wasde 332 report-day move against other days 1.18
+stocks+plantings+acreage 111 report-day move against other days 1.67
+all 416 report-day move against other days 1.27
+                                      signal  gross   net  pre10  10-17  18-26  corn   soy   hrw  cattle
+                    wasde: follow the day 3d   0.16  0.01  -0.03   0.25  -0.08 -0.24  0.08 -0.19     NaN
+                    wasde: follow the day 5d   0.04 -0.09  -0.29   0.10   0.09 -0.29  0.00 -0.27     NaN
+                   wasde: follow the day 10d   0.30  0.19   0.06   0.52   0.21 -0.24  0.16 -0.06     NaN
+                   wasde: follow the day 20d   0.39  0.28  -0.00   0.92   0.30 -0.31  0.29  0.17     NaN
+                       wasde: long 3d before   0.39  0.23   0.44  -0.19   0.26  0.03  0.41 -0.08     NaN
+                       wasde: long 5d before   0.37  0.23   0.28  -0.07   0.41  0.11  0.34  0.04     NaN
+                      wasde: long 10d before   0.32  0.20   0.32   0.13   0.11  0.12  0.36 -0.12     NaN
+ stocks+plantings+acreage: follow the day 3d  -0.10 -0.20  -0.34   0.04  -0.16  0.07 -0.17 -0.52     NaN
+ stocks+plantings+acreage: follow the day 5d   0.07 -0.03   0.14  -0.01  -0.27  0.17 -0.14 -0.29     NaN
+stocks+plantings+acreage: follow the day 10d   0.07 -0.02   0.16  -0.30  -0.08  0.13 -0.02 -0.28     NaN
+stocks+plantings+acreage: follow the day 20d   0.14  0.07   0.25  -0.19  -0.00  0.27 -0.00 -0.23     NaN
+    stocks+plantings+acreage: long 3d before  -0.20 -0.27  -0.05  -0.63  -0.36 -0.20 -0.07 -0.27     NaN
+    stocks+plantings+acreage: long 5d before  -0.13 -0.19   0.04  -0.56  -0.26 -0.19 -0.05 -0.19     NaN
+   stocks+plantings+acreage: long 10d before  -0.29 -0.34  -0.08  -0.70  -0.43 -0.42 -0.18 -0.34     NaN
+                      all: follow the day 3d   0.09 -0.09  -0.17   0.18  -0.13 -0.17 -0.07 -0.38     NaN
+                      all: follow the day 5d   0.06 -0.09  -0.18   0.03  -0.05 -0.18 -0.08 -0.39     NaN
+                     all: follow the day 10d   0.34  0.22   0.24   0.32   0.13 -0.16  0.20 -0.15     NaN
+                     all: follow the day 20d   0.39  0.27   0.13   0.72   0.20 -0.22  0.34  0.05     NaN
+                         all: long 3d before   0.18  0.01   0.24  -0.42   0.03 -0.14  0.29 -0.24     NaN
+                         all: long 5d before   0.21  0.07   0.18  -0.25   0.16 -0.07  0.24 -0.07     NaN
+                        all: long 10d before   0.14  0.03   0.24  -0.04  -0.19 -0.06  0.22 -0.19     NaN

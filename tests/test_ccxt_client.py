@@ -9,7 +9,7 @@ import time
 import types
 from concurrent.futures import ThreadPoolExecutor
 
-from edgewise.data import market
+from lemma.data import market
 
 
 def test_cold_clients_load_the_market_list_once(monkeypatch):

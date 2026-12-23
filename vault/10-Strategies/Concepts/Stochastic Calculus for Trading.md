@@ -52,9 +52,9 @@ once a day instead of continuously.
 
 ![[assets/concepts/delta-hedge-pnl.png]]
 
-## Where it matters for Edgewise
+## Where it matters for Lemma
 - **Monte Carlo:** GBM paths understate crashes (BTC excess kurtosis 16). Prefer bootstrapping real returns or trades.
-- **Volatility:** realised vs implied is the variance risk premium. Crypto options (e.g. Deribit) are not in Edgewise's
+- **Volatility:** realised vs implied is the variance risk premium. Crypto options (e.g. Deribit) are not in Lemma's
   data yet.
 - **Sizing by volatility:** `hist_vol()` already annualises log-return volatility; realised vol over the last 365 days on
   BTC was **44.3%**.

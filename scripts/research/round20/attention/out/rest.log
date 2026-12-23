@@ -1,0 +1,99 @@
+3152
+2014 9012 2142
+2015 9093 2168
+2016 8827 2129
+2017 8676 2089
+2018 8540 2053
+2019 8370 2027
+2020 8562 2000
+2021 8506 2079
+2022 8506 2050
+retry URLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1035)'))
+2023 8350 2009
+2024 8133 1952
+2025 7788 1903
+retry URLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1035)'))
+2026 7393 1815
+109756 {20: 0.29, 21: 0.19, 11: 0.14, 12: 0.12, 10: 0.07, 13: 0.06, 22: 0.03, 14: 0.02}
+coin 485 ids 501 domains
+retry 503 Code: 209. DB::NetException: Timeout exceeded while reading from socket (peer: 202.184.40.235:49978, local: 172.31.3.236:443, 30000 ms). (SOCKET_TIMEOUT) (version 27.1.1.1760 (official build))
+
+2023 33913 236 0.5 MB 93 s
+2024 35332 331 0.5 MB 13 s
+2025 34622 331 0.5 MB 14 s
+2026 21740 227 0.3 MB 18 s
+done 194232
+720 884 367849 1.6 MB 30.5 s
+810 835 381353 1.7 MB 49.8 s
+900 979 375073 1.5 MB 46.1 s
+990 692 368049 1.6 MB 45.0 s
+1080 707 370967 1.5 MB 44.7 s
+1170 759 369659 1.5 MB 142.0 s
+1260 642 364480 1.4 MB 114.5 s
+1350 696 352042 1.5 MB 139.1 s
+1440 585 368441 1.5 MB 109.9 s
+1530 725 328226 1.3 MB 146.8 s
+1620 525 296799 1.2 MB 53.2 s
+1710 273 131819 0.6 MB 32.6 s
+done 7078233 1745 2015-05-02 00:00:00 2026-12-23 00:00:00
+170 393 431064 1.5 MB 71.0 s
+done 1023832 287 2015-05-02 00:00:00 2026-12-23 00:00:00
+239 owners
+2019 0 22718 100 34 s
+2020 0 28830 125 15 s
+2021 0 35508 155 17 s
+2022 0 39843 170 29 s
+2023 0 38903 188 30 s
+2024 0 41414 205 23 s
+2025 0 37907 220 9 s
+2026 0 17685 191 8 s
+2026 1 9853 192 16 s
+done 272661 237
+pairs 18758 titles 18399 companies 871
+2500 11081 30 s
+5000 10889 49 s
+7500 11315 43 s
+10000 11066 79 s
+12500 10640 49 s
+15000 11474 30 s
+17500 4023 31 s
+read at all 9999 companies 694 {5: 1915, 10: 2714, 25: 4109, 50: 5401}
+          j                             title     p      sum
+1403   5684                     Google Chrome  P178  3114895
+4450   5684                           YouTube  P127  2220585
+5046   6079                          Facebook  P127  1931299
+347    6079                         Instagram  P178  1302578
+9480   4494                         Wikipedia  P137  1178532
+13044   333  Transformers: Rise of the Beasts  P272   982751
+2337   1510                  Microsoft Office  P178   605751
+1378   5684                             Gmail  P178   596874
+349    6079                          WhatsApp  P178   568676
+9489   7202                           Twitter  P137   560954
+1910   5684                  Google Translate  P178   555434
+10661  2177                      Harry Potter  P123   460921
+2654 products 557 companies
+0 220 848997 3.6 MB 80.0 s
+retry IncompleteRead(0 bytes read)
+retry 503 Code: 209. DB::NetException: Timeout exceeded while reading from socket (peer: 202.184.40.235:56070, local: 172.31.3.236:443, 30000 ms). (SOCKET_TIMEOUT) (version 27.1.1.1760 (official build))
+
+retry RemoteDisconnected('Remote end closed connection without response')
+retry 503 Code: 209. DB::NetException: Timeout exceeded while reading from socket (peer: 202.184.40.235:56242, local: 172.31.3.236:443, 30000 ms). (SOCKET_TIMEOUT) (version 27.1.1.1760 (official build))
+
+retry 503 Code: 209. DB::NetException: Timeout exceeded while reading from socket (peer: 202.184.40.235:56331, local: 172.31.3.236:443, 30000 ms). (SOCKET_TIMEOUT) (version 27.1.1.1760 (official build))
+
+220 220 877640 4.0 MB 543.4 s
+440 220 878931 3.8 MB 58.8 s
+660 220 888470 4.0 MB 99.8 s
+retry IncompleteRead(0 bytes read)
+retry 503 Code: 209. DB::NetException: Timeout exceeded while reading from socket (peer: 202.184.40.235:56856, local: 172.31.3.236:443, 30000 ms). (SOCKET_TIMEOUT) (version 27.1.1.1760 (official build))
+
+retry 503 Code: 209. DB::NetException: Timeout exceeded while reading from socket (peer: 202.184.40.235:57009, local: 172.31.3.236:443, 30000 ms). (SOCKET_TIMEOUT) (version 27.1.1.1760 (official build))
+
+880 220 888551 4.0 MB 375.6 s
+retry 503 Code: 209. DB::NetException: Timeout exceeded while reading from socket (peer: 202.184.40.235:57292, local: 172.31.3.236:443, 30000 ms). (SOCKET_TIMEOUT) (version 27.1.1.1760 (official build))
+
+retry 503 Code: 209. DB::NetException: Timeout exceeded while reading from socket (peer: 202.184.40.235:57341, local: 172.31.3.236:443, 30000 ms). (SOCKET_TIMEOUT) (version 27.1.1.1760 (official build))
+
+retry TimeoutError('The read operation timed out')
+1100 220 867789 3.7 MB 673.6 s
+1320 220 880952 3.8 MB 192.9 s

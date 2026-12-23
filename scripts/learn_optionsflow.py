@@ -4,7 +4,7 @@
 
 Data (free): Cboe put/call volume (2006-11 on) and index histories VIX, VIX3M, VVIX, SKEW; Deribit DVOL (2021-03 on);
 SPY, QQQ and ten large Nasdaq stocks via Yahoo; BTC via Binance. Network results cache under
-data/cache/learn/optionsflow/ and the Edgewise data cache. Writes
+data/cache/learn/optionsflow/ and the Lemma data cache. Writes
 vault/10-Strategies/assets/concepts/learn-optionsflow.json and prints a compact table.
 
 Method (shared "learn" rules): the signal at day t uses data up to t's close; entry is the next day's open; forward
@@ -32,8 +32,8 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
-from edgewise.data.market import DataError, load_ohlcv
-from edgewise.quant import optionsflow as of
+from lemma.data.market import DataError, load_ohlcv
+from lemma.quant import optionsflow as of
 
 OUT = Path(__file__).resolve().parents[1] / "vault/10-Strategies/assets/concepts/learn-optionsflow.json"
 HEADLINE_H = 10

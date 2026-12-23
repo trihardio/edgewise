@@ -1,8 +1,8 @@
-"""The research file's text (edgewise.research.memo, D-222), on made-up statements: no network."""
+"""The research file's text (lemma.research.memo, D-222), on made-up statements: no network."""
 
 from test_fundamental import B, statements, year
 
-from edgewise.research import memo
+from lemma.research import memo
 
 SNAP = {"close": 100.0, "market_cap": 160 * B}
 

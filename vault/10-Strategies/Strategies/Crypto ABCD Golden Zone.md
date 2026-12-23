@@ -47,8 +47,8 @@ no trend filter.
   mark the middle of where pullbacks usually end, not magnets. Any edge must come from confluence plus a trigger and must
   show in a backtest. This strategy is such a confluence, so a backtest is the only test.
 - [[Golden Zone (Fibonacci)]] note: the narrow 0.618-0.65 pocket was 0.9% of bars (up-leg) on BTC 1h in 2025. The band
-  used here is wider. The note's claim that pullbacks "often turn" there comes from LuxAlgo and CoinGecko pages, not from an
-  Edgewise measure. The note lists no strategy that used the zone before this one.
+  used here is wider. The note's claim that pullbacks "often turn" there comes from LuxAlgo and CoinGecko pages, not from a
+  Lemma measure. The note lists no strategy that used the zone before this one.
 - Not measured: this rule, hourly crypto, how often a +4% move happens inside 48 hourly bars.
 
 ## Status

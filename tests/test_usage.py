@@ -8,8 +8,8 @@ import urllib.error
 import pytest
 from fastapi.testclient import TestClient
 
-from edgewise.api.app import app
-from edgewise.core import usage
+from lemma.api.app import app
+from lemma.core import usage
 
 _REAL_FETCH = usage._fetch_usage  # the autouse fixture below replaces it for every other test
 TOKEN = "sk-ant-oat-SECRET-test-token"

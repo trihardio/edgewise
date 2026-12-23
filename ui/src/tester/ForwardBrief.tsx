@@ -1,4 +1,4 @@
-// The Forward test tab: the paper account's day or week (src/edgewise/forwardtest/brief.py; plain rules, no AI). Results
+// The Forward test tab: the paper account's day or week (src/lemma/forwardtest/brief.py; plain rules, no AI). Results
 // and charts first, then what needs a decision, every closed trade, every open position and each strategy. A strategy
 // that keeps losing gets the two ways to improve it: Tune (free) and the Strategy Lab.
 import { Check, RefreshCw, Sparkles, SlidersHorizontal, X } from 'lucide-react'

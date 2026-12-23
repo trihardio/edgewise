@@ -8,8 +8,8 @@ import ccxt
 import pandas as pd
 import pytest
 
-from edgewise.data import binance_budget as bb
-from edgewise.data import market
+from lemma.data import binance_budget as bb
+from lemma.data import market
 
 K = "https://fapi.binance.com/fapi/v1/klines?symbol=BTCUSDT&limit="
 
@@ -45,7 +45,7 @@ def test_bulk_waits_for_the_next_minute_and_leaves_room_for_the_chart(clock):
 
 
 def test_the_chart_is_refused_rather_than_sent_over_the_limit(clock):
-    bb.observe(K + "99", {"X-MBX-USED-WEIGHT-1M": "2300"})  # requests from outside Edgewise count too
+    bb.observe(K + "99", {"X-MBX-USED-WEIGHT-1M": "2300"})  # requests from outside Lemma count too
     with pytest.raises(bb.Busy):
         bb.reserve(K + "99")
 

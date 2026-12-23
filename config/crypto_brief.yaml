@@ -1,5 +1,5 @@
 # Crypto brief (D-124): is Bitcoin bull or bear, and are alts bull or bear, from a confluence of checks. No AI.
-# Code: src/edgewise/brief/crypto.py. History check: scripts/research/crypto_brief_check.py.
+# Code: src/lemma/brief/crypto.py. History check: scripts/research/crypto_brief_check.py.
 #
 # Every threshold below is a conventional value fixed BEFORE any measurement (2026-11-29). Nothing was tuned: do not
 # change a number after reading `evidence`, and if one is changed, rerun the check script and rewrite `evidence`.

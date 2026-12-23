@@ -4,7 +4,7 @@ status: rejected        # idea | spec | backtesting | rejected | forward-testing
 family: Hybrid
 markets: [idx]
 timeframes: [1d]
-code: src/edgewise/brief/build.py   # SCORES and the pick rules; thresholds in config/brief.yaml → picks (no strategies/*.yaml: it is not a DSL strategy)
+code: src/lemma/brief/build.py   # SCORES and the pick rules; thresholds in config/brief.yaml → picks (no strategies/*.yaml: it is not a DSL strategy)
 backtests: ["[[2026-11-24 IDX Brief day-by-day]]"]
 tags: [strategy, idx, brief]
 source: claude
@@ -160,7 +160,7 @@ that the field is the pre-opening auction price, which exists only when a stock 
 with the close. On 36.1% of liquid stock-days (48,065 of 133,077) the bar was therefore flat (high = low): a stop or target could
 only be hit at a close, and the "next open" a pick was entered at was really that day's close.
 
-Fixed in `src/edgewise/brief/data.py` (test in `tests/test_brief.py`): the high and low are always kept; a missing open
+Fixed in `src/lemma/brief/data.py` (test in `tests/test_brief.py`): the high and low are always kept; a missing open
 is taken from Yahoo's bar, rescaled to the exchange's close (Yahoo's open is within half a tick of the exchange's on
 99.7% of the 299,560 rows that have both); where neither source has an open, the pick is voided instead of filled.
 After the fix 9.7% of liquid bars have open = close and 0.26% have high = low, which is what a tick grid produces.

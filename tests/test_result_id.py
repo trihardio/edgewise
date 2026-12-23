@@ -1,6 +1,6 @@
 from types import SimpleNamespace
 
-from edgewise.backtest import service
+from lemma.backtest import service
 
 
 def test_result_ids_stay_readable_for_futures_and_fx():

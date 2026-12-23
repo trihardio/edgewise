@@ -9,8 +9,8 @@ import pandas as pd
 import pytest
 from fastapi.testclient import TestClient
 
-import edgewise.api.app as api
-from edgewise.data import symbol_details as sd
+import lemma.api.app as api
+from lemma.data import symbol_details as sd
 
 RECENT = date.today() - timedelta(days=60)
 OLD = date.today() - timedelta(days=4000)
@@ -121,7 +121,7 @@ def test_coingecko_failure_leaves_blanks_and_is_retried_later(monkeypatch):
     monkeypatch.setattr(sd, "_get_json", boom)
     monkeypatch.setattr(sd, "ccxt_client", lambda venue: FakeEx())
     monkeypatch.setattr(sd, "ccxt_symbol", lambda ex, t: t)
-    monkeypatch.setattr("edgewise.data.heatmap._binance_assets", dict)  # no Binance name list either
+    monkeypatch.setattr("lemma.data.heatmap._binance_assets", dict)  # no Binance name list either
     d = sd.build("BINANCE:ETHUSDT.P")
     assert d["name"] == "ETH / TetherUS Perpetual" and d["stats"]["market_cap"] is None and d["stats"]["volume_24h"] == 9e8
     assert any("CoinGecko did not answer" in n for n in d["notes"])

@@ -1,11 +1,11 @@
-"""Options-flow signals and parsers (src/edgewise/quant/optionsflow.py). Offline: synthetic series and fixtures."""
+"""Options-flow signals and parsers (src/lemma/quant/optionsflow.py). Offline: synthetic series and fixtures."""
 
 from datetime import UTC, datetime
 
 import numpy as np
 import pandas as pd
 
-from edgewise.quant import optionsflow as of
+from lemma.quant import optionsflow as of
 
 
 def _series(n: int = 700, seed: int = 0) -> pd.Series:

@@ -8,10 +8,10 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from edgewise.forwardtest import bot
-from edgewise.forwardtest import flow_book as fb
-from edgewise.forwardtest import flow_v2 as f
-from edgewise.forwardtest import trend_book as tb
+from lemma.forwardtest import bot
+from lemma.forwardtest import flow_book as fb
+from lemma.forwardtest import flow_v2 as f
+from lemma.forwardtest import trend_book as tb
 
 FIXTURE = bot.ROOT / "tests/fixtures/round19/flow_v2.npz"  # made by scripts/research/round19/wire_flow_v2.py fixture
 TODAY = pd.Timestamp("2026-12-22", tz="UTC")

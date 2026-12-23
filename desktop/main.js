@@ -239,9 +239,10 @@ async function progressWindow(title, text) {
   return { say, close };
 }
 
+/** Returns what closes its window. macOS ends an app about 2 s after its last window closes, so it stays until the main one shows. */
 async function setUp() {
   const have = installed();
-  if (have && fs.existsSync(venvPython) && (have.version === bundle.version || (have.built || 0) >= bundle.built)) return;
+  if (have && fs.existsSync(venvPython) && (have.version === bundle.version || (have.built || 0) >= bundle.built)) return () => {};
 
   const { say, close } = await progressWindow();
   try {
@@ -254,8 +255,11 @@ async function setUp() {
     say('Installing the libraries (the longest step)');
     await installLibs(say);
     markInstalled(bundle);
-  } finally {
+    say(`Starting ${appName}`);
+    return close;
+  } catch (e) {
     close();
+    throw e;
   }
 }
 
@@ -305,8 +309,9 @@ async function offerUpdate(found) {
 
 async function start() {
   const where = `Folder:\n${repoRoot}`;
+  let closeSetup = () => {};
   if (bundle) {
-    try { await setUp(); } catch (e) {
+    try { closeSetup = await setUp(); } catch (e) {
       return fail('Setting up did not finish.', `${e.message}\n\nCheck the internet connection, then open the app again: it starts the set-up over.\n\n${where}`);
     }
   } else if (!fs.existsSync(venvPython)) {
@@ -317,10 +322,10 @@ async function start() {
   const claude = claudeStatus(PATH); // asked while the backend starts
   const found = bundle ? findUpdate(PATH) : null;
   if (found) found.catch(() => {}); // offerUpdate reports it
-  const greet = async () => { if (found) await offerUpdate(found); askClaude(claude); };
+  const greet = async () => { closeSetup(); if (found) await offerUpdate(found); askClaude(claude); };
   // A download starts uvicorn itself, unless an API already answers (a dev API on this machine): the app then uses that one.
   const [cmd, args] = bundle
-    ? [venvPython, ['-m', 'uvicorn', 'edgewise.api.app:app', '--host', '127.0.0.1', '--port', String(API_PORT)]]
+    ? [venvPython, ['-m', 'uvicorn', 'lemma.api.app:app', '--host', '127.0.0.1', '--port', String(API_PORT)]]
     : ['make', ['api']];
   if (bundle && await healthy(API_PORT)) {
     openWindow(API_PORT);

@@ -17,10 +17,10 @@ knowledge:
 4. Crypto leverage: never above `max_leverage_crypto`. Report the liquidation distance vs the stop.
 5. If the entry is a zone, propose a scale-in split (e.g. 50/50) with a blended entry.
    If Rassam already holds the symbol at a loss, this is an add to a loser, not a scale-in: do not size it here.
-   Say so and point to the Average-Down Desk (`.venv/bin/python -m edgewise avgdown …`, workflow `average-down`),
+   Say so and point to the Average-Down Desk (`.venv/bin/python -m lemma avgdown …`, workflow `average-down`),
    which sizes it against the first purchase value and the loss of the whole position at the cancel level.
 6. **Range check** (NQ, NDX, ES, SPX, RTY, GC, CL, BTC, IHSG only): run
-   `.venv/bin/python -m edgewise range KEY --equity EQUITY --stop-pct PCT`, where PCT = the plan's stop distance ÷
+   `.venv/bin/python -m lemma range KEY --equity EQUITY --stop-pct PCT`, where PCT = the plan's stop distance ÷
    the forecast median range × 100. Report the stop as a % of tomorrow's median range, `range_exceeds_stop`, and
    the size it returns for the calm, median and wild day. If your size from step 1 to 4 differs from the command's
    median row, say why. When `range_exceeds_stop` is above 0.8, write: "the day's range is wider than this stop on

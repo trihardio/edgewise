@@ -9,11 +9,11 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from edgewise.data import binance_notices as bn
-from edgewise.data.market import synthetic
-from edgewise.strategies import expr as ex
-from edgewise.strategies.expr import Evaluator
-from edgewise.strategies.spec import build_signals, load_spec
+from lemma.data import binance_notices as bn
+from lemma.data.market import synthetic
+from lemma.strategies import expr as ex
+from lemma.strategies.expr import Evaluator
+from lemma.strategies.spec import build_signals, load_spec
 
 ROOT = Path(__file__).resolve().parents[1]
 SPEC = ROOT / "strategies" / "crypto-delisting-notice-short.yaml"
@@ -208,7 +208,7 @@ def test_the_strategy_shorts_that_bar_with_a_stop_of_twice_the_mean_true_range_b
 
 def test_the_scan_plan_has_no_target_so_the_paper_order_gets_none(monkeypatch):
     """A missing `target` in a strategy file means 2R (spec.target_distance); the tested rule has no target at all."""
-    from edgewise.screener import scan
+    from lemma.screener import scan
     df = _bars()
     monkeypatch.setattr(ex, "_notice_times", lambda s: [df.index[-1].timestamp() + 20 * 60])  # in the last closed bar
     (found,) = scan.evaluate(load_spec(SPEC), df, ("long", "short"))

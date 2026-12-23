@@ -1,9 +1,9 @@
 # ─────────────────────────────────────────────────────────────
 # SCREENER: the market hunter (reworked 2026-11-24, D-033).
 # Reviews every liquid IDX stock and crypto coin. The scan, setups, plans, risk checks and the
-# stacked-confirmation gate run in code (`python -m edgewise hunt`, src/edgewise/screener/hunt.py);
+# stacked-confirmation gate run in code (`python -m lemma hunt`, src/lemma/screener/hunt.py);
 # an Opus final call takes or skips what the gate cleared. Paper only: live orders stay off.
-# It learns from every resolved call (src/edgewise/screener/learn.py, vault/50-Journal/Screener Lessons.md).
+# It learns from every resolved call (src/lemma/screener/learn.py, vault/50-Journal/Screener Lessons.md).
 # ─────────────────────────────────────────────────────────────
 id: screener
 name: Screener

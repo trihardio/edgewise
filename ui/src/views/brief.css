@@ -10,8 +10,15 @@
 .bf-status { display: flex; align-items: center; flex-wrap: wrap; gap: var(--s3); padding: var(--s2) var(--s4); font-size: var(--text-sm); line-height: 1.5; background: var(--bg); border-radius: var(--radius-panel); }
 .bf-status-note { flex: 1 1 0; min-width: 0; }
 .bf-problem { font-size: var(--text-sm); color: var(--down); }
-.bf-wait { display: grid; gap: var(--s3); }
-.bf-wait > p { max-width: 80ch; line-height: 1.5; }
+.bf-wait { display: grid; gap: var(--s5); padding: var(--s4); }
+.bf-wait > p { line-height: 1.5; }
+.bw-swarm { display: block; width: 100%; height: clamp(260px, calc(100vh - 330px), 760px); touch-action: pan-y; }
+.bw-word { display: grid; gap: 4px; max-width: 64ch; min-height: 92px; align-content: start; animation: bw-word 320ms var(--ease) both; }
+.bw-word small { color: var(--mute); font-size: var(--text-xs); }
+.bw-word b { font-size: var(--text-lg); }
+.bw-word p { color: var(--text-2); line-height: 1.5; }
+@keyframes bw-word { from { opacity: 0; transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) { .bw-word { animation: none; } }
 .bf-skel { display: grid; gap: var(--s2); }
 
 /* ── the grid of panels: twelve columns, a panel says how many (Section cols). Narrow windows stack them. ── */
@@ -248,9 +255,10 @@
 .sa-tabs { flex-wrap: wrap; border-bottom: 1px solid var(--line); }
 .sa-pick { position: relative; display: flex; gap: var(--s2); align-items: center; }
 .sa-pick .input { width: 150px; height: 28px; font-size: var(--text-sm); }
-.sa-hits { position: absolute; z-index: 20; top: calc(100% + 4px); left: 0; width: 320px; list-style: none; margin: 0; padding: 4px;
+.sa-hits { display: grid; grid-template-columns: minmax(56px, max-content) minmax(0, 1fr); column-gap: var(--s3); position: absolute; z-index: 20; top: calc(100% + 4px); left: 0; width: 320px; list-style: none; margin: 0; padding: 4px;
   background: var(--raised); border: 1px solid var(--line-strong); border-radius: var(--radius); box-shadow: var(--shadow-pop); transform-origin: top left; }
-.sa-hits button { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: var(--s2); width: 100%; padding: 6px var(--s2); text-align: left; font-size: var(--text-sm); border-radius: var(--radius); }
+.sa-hits :is(li, button) { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; } /* one code column for the list, as wide as its longest symbol */
+.sa-hits button { width: 100%; padding: 6px var(--s2); text-align: left; font-size: var(--text-sm); border-radius: var(--radius); }
 .sa-hits button { transition: background var(--fast) var(--ease); }
 .sa-hits button:hover, .sa-hits button:focus-visible { background: var(--hover); }
 .sa-do { font-size: var(--text); line-height: 1.55; max-width: 80ch; }

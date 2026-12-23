@@ -132,7 +132,7 @@ function AvgDownResult({ d }: { d: AvgDown }) {
   )
 }
 
-/** The Average-Down Desk on the analysis page. The position is typed in: Edgewise never guesses an average price or a size. */
+/** The Average-Down Desk on the analysis page. The position is typed in: Lemma never guesses an average price or a size. */
 export function AverageDown({ symbol, unit }: { symbol: string; unit: 'lots' | 'coins' }) {
   const [f, setF] = useState({ avg: '', size: '', cancel: '', equity: '', stages: '', targets: '' })
   const [ask, setAsk] = useState<AvgDownAsk | null>(null)
@@ -153,7 +153,7 @@ export function AverageDown({ symbol, unit }: { symbol: string; unit: 'lots' | '
   )
   return (
     <Section title={`Average down on ${symbol}`} aside="advice only · nothing is ordered" bare
-      info="The market does not know your cost. An add is a new trade, judged on its own fill, cancel level and target. Edgewise measured no add rule with an edge on IDX (vault: Averaging Down, 2026-12-04 Averaging down on IDX).">
+      info="The market does not know your cost. An add is a new trade, judged on its own fill, cancel level and target. Lemma measured no add rule with an edge on IDX (vault: Averaging Down, 2026-12-04 Averaging down on IDX).">
       <form className="kn-form" onSubmit={submit}>
         {field('avg', 'Your average price', 'e.g. 4,250')}
         {field('size', unit === 'lots' ? 'Lots held' : 'Coins held', unit === 'lots' ? 'e.g. 50' : 'e.g. 12.5')}

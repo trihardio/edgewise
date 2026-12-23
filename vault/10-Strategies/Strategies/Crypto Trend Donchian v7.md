@@ -48,5 +48,5 @@ them and keep more of the return than the guard did ([[Crypto Trend Donchian v5]
 About 47,500 trend versions (breakouts, squeezes, pullbacks, MA crosses, breadth, alt-vs-BTC and stablecoin filters): no finalist. Even in training (2017-22) the v3 breakout did not beat random days in the same regime (any-day 63.5%). v7 grades F on All Binance perps (-0.06R over 972 trades). D-150.
 
 ## Concepts used (linked 2026-12-05)
-From the rules' DSL calls, joined to the concept library (`config/concepts.yaml`, `python -m edgewise concepts`).
+From the rules' DSL calls, joined to the concept library (`config/concepts.yaml`, `python -m lemma concepts`).
 - `strategies/crypto-trend-donchian-v7.yaml`: [[Time-Series Momentum]] · [[High-Volume Return Premium]] · [[Breakout Entry Timing and Failed Breakouts]]

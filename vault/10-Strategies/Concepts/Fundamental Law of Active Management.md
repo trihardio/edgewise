@@ -53,20 +53,20 @@ quadrupling the number of independent bets.
 None found for the law itself. It is a framework, not an effect. IDX is a concentrated market with high correlation in
 sell-offs, so effective breadth is lower than the list of 800+ stocks suggests.
 
-## How it backs a confluence in Edgewise
+## How it backs a confluence in Lemma
 What the law says about **few strong trades vs many weak ones**:
 - Skill matters more per unit than count: 4x the trades only equals 2x the skill. A rule that drops half the trades but doubles the IC
   (the confluence score filter) is worth about 1.4x in IR; a rule that doubles the trades at the same IC is worth about 1.4x too.
   So neither is free. The question is the IC of the marginal trade.
 - Breadth is capped for a small account: `max_open_risk_pct: 5.0` and `max_positions_same_cluster: 3` limit how many bets can be
-  open, and TC is below 1 because IDX is long-only and capped by lots. That makes IC (selectivity) the lever Edgewise can pull.
+  open, and TC is below 1 because IDX is long-only and capped by lots. That makes IC (selectivity) the lever Lemma can pull.
 - The **return** priority (memory: "return comes first, fewer trades with similar gain is fine; 1-2 confluence trades are too weak") fits:
   confluence is useful only if the score has a positive IC with outcome. Test it. Hypothesis: the Spearman correlation between
   `confluence score` at entry and realised R is positive and above 0.05 out of sample. Not measured.
 - A strategy with 80 trades that clears the gate by luck has a noisy IC. The `min_trades: 100` gate is a breadth/precision check as
   much as a significance check.
 
-## In Edgewise
+## In Lemma
 - Function: not built. A small script could compute the IC of the confluence score against R from `vault/40-Backtests/` trade files.
 - Who reads it: strategy-lab designer and edge-critic (is the claimed edge a high-IC or a high-count story; is breadth really independent),
   backtest validator (IC of the score, effective number of bets), trade-planner (why a 6/10 score minimum), screener (how many names are worth

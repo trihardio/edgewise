@@ -11,7 +11,7 @@ knowledge:
 
 Run exactly one command, with the markets you were given (`idx`, `crypto` or `all`):
 
-`.venv/bin/python -m edgewise hunt --market all`
+`.venv/bin/python -m lemma hunt --market all`
 
 It prints JSON: `run_id`, `path` (the full run file), `summary` (take / watch / skip counts), `scan` (per market: universe,
 liquid, shortlisted, data failures), `book` (open paper positions, paper drawdown), `errors`, and the candidates.

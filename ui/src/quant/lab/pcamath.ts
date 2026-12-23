@@ -1,6 +1,6 @@
 // Maths of the Quant → Models → PCA page, no imports so `node --test` loads it: a seeded random generator, the
 // three-factor cloud the sliders draw, a Jacobi eigen solver for small symmetric matrices, and the fit of the sliders
-// to the eigenvalues of a real dataset. The real-data decomposition is done by the backend (src/edgewise/quant/pca.py).
+// to the eigenvalues of a real dataset. The real-data decomposition is done by the backend (src/lemma/quant/pca.py).
 
 /** A seeded uniform generator on [0, 1) (mulberry32): the same seed gives the same cloud on every render. */
 export function mulberry32(seed: number): () => number {

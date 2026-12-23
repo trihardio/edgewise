@@ -1,6 +1,6 @@
 ---
 name: backtest
-description: Backtest an Edgewise strategy YAML, explain the verdict honestly, and propose the next iteration.
+description: Backtest a Lemma strategy YAML, explain the verdict honestly, and propose the next iteration.
 argument-hint: [strategies/file.yaml] [symbol] [timeframe]
 ---
 

@@ -5,8 +5,8 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from edgewise.data import instruments
-from edgewise.research import stock
+from lemma.data import instruments
+from lemma.research import stock
 
 TICKS = [{"below": 200, "tick": 1}, {"below": 500, "tick": 2}, {"below": 2000, "tick": 5}, {"below": 5000, "tick": 10},
          {"below": None, "tick": 25}]
@@ -55,7 +55,7 @@ def test_yahoo_failure_keeps_the_reason_yfinance_only_logs(monkeypatch, logged, 
     import logging
     import sys
 
-    from edgewise.data import market
+    from lemma.data import market
 
     def download(ticker, **_):
         logging.getLogger("yfinance").error("['OTHER.JK']: YFRateLimitError('a parallel download')")
@@ -76,7 +76,7 @@ def test_yahoo_failure_keeps_the_reason_yfinance_only_logs(monkeypatch, logged, 
 
 
 def test_idx_daily_drops_no_trade_filler_rows_only():
-    from edgewise.data.market import _drop_idx_filler
+    from lemma.data.market import _drop_idx_filler
     idx = pd.date_range("2018-06-11", periods=4, freq="D", tz="UTC")
     df = pd.DataFrame({"open": [100, 101, 101, 103], "high": [102, 101, 101, 104], "low": [99, 101, 100, 102],
                        "close": [101, 101, 101, 103], "volume": [5e6, 0, 0, 4e6]}, index=idx)

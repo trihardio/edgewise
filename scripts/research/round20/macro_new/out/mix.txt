@@ -1,0 +1,22 @@
+(8081, 348) (8081, 353) missing at 2x 0 {'fx': 139, 'crops': 75, 'rates': 52, 'gas': 34, 'ship': 24, 'rupiah': 14, 'oil': 10}
+                              chain  04-09  10-17  18-26  23-26  2xcost
+all                            0.18   0.53  -0.41   0.44   0.17   -0.61
+all, weight by Sharpe          0.28   0.39  -0.46   0.95   0.77   -0.43
+positive                       0.53   0.52   0.03   1.00   0.93    0.08
+positive, weight by Sharpe     0.69   0.62   0.00   1.45   1.50    0.26
+best third                     0.46   0.58   0.03   0.77   0.86    0.12
+best third, weight by Sharpe   0.70   0.75   0.06   1.28   1.59    0.38
+best one                       0.25   0.31   0.09   0.36   0.10    0.12
+best one, weight by Sharpe     0.65   0.73   0.21   0.97   1.08    0.54
+procedure picked {2008: 'best third, weight by Sharpe', 2009: 'best third, weight by Sharpe', 2010: 'best third, weight by Sharpe', 2011: 'best one, weight by Sharpe', 2012: 'best one, weight by Sharpe', 2013: 'best third, weight by Sharpe', 2014: 'best third, weight by Sharpe', 2015: 'best third, weight by Sharpe', 2016: 'best one, weight by Sharpe', 2017: 'best third, weight by Sharpe', 2018: 'best one, weight by Sharpe', 2019: 'best one, weight by Sharpe', 2020: 'best one, weight by Sharpe', 2021: 'best one, weight by Sharpe', 2022: 'best one, weight by Sharpe', 2023: 'best one, weight by Sharpe', 2024: 'best third, weight by Sharpe', 2025: 'positive, weight by Sharpe', 2026: 'positive, weight by Sharpe'}
+meta chain [ 0.36 -0.22 -0.22  1.03  1.23] 2x 0.14
+bet weights, best third {2008: {'crops': 0.18, 'fx': 0.46, 'gas': 0.17, 'rates': 0.19}, 2014: {'crops': 0.14, 'fx': 0.31, 'gas': 0.11, 'rates': 0.15, 'rupiah': 0.15, 'ship': 0.15}, 2020: {'crops': 0.16, 'fx': 0.28, 'gas': 0.13, 'rates': 0.11, 'rupiah': 0.11, 'ship': 0.22}, 2026: {'crops': 0.15, 'fx': 0.3, 'gas': 0.16, 'oil': 0.01, 'rates': 0.09, 'rupiah': 0.09, 'ship': 0.2}}
+at 10% vol: CAGR 3.4 DD -42.4 {2008: -0.4, 2009: -3.7, 2010: 0.7, 2011: -1.6, 2012: -7.9, 2013: -14.4, 2014: 23.3, 2015: -11.4, 2016: -0.7, 2017: -2.0, 2018: 2.8, 2019: 2.8, 2020: 36.3, 2021: -4.1, 2022: 12.8, 2023: 4.1, 2024: 13.1, 2025: -2.9, 2026: 36.8}
+        chain  04-09  10-17  18-26  23-26
+crops   -0.10  -0.78  -0.30   0.35   0.06
+fx       0.78   0.87   0.17   1.30   1.91
+gas      0.38   0.28   0.31   0.52   0.02
+oil     -0.67    NaN    NaN  -0.67   0.15
+rates   -0.28   0.19  -0.38  -0.50  -0.60
+rupiah   0.17    NaN   0.18   0.16   0.06
+ship     0.65    NaN   0.26   0.86   0.58

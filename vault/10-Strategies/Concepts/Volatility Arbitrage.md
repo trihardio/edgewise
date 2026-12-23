@@ -3,7 +3,7 @@ type: concept
 status: draft
 family: Quant
 aliases: ['Vol arb', 'Volatility risk premium', 'Variance swap', 'Delta-hedged option selling', 'Short volatility']
-detector: edgewise.quant.vix:stats (vrp_series, vrp_mean, vix_above_rv)
+detector: lemma.quant.vix:stats (vrp_series, vrp_mean, vix_above_rv)
 tags: [concept, quant, arbitrage, options, volatility, variance-risk-premium]
 source: claude
 updated: 2026-12-05
@@ -82,11 +82,11 @@ daily or intraday bars, and for an actual trade the option quotes with bid and a
 
 ## In Lemma
 - **Shown:** Quant → Volatility, panel "Variance risk premium" (`ui/src/quant/Volatility.tsx`, numbers from
-  `src/edgewise/quant/vix.py`). Measured on 1990-01-02 to 2026-11-24 ([[VIX]]): the VIX was above the next 21 sessions'
+  `src/lemma/quant/vix.py`). Measured on 1990-01-02 to 2026-11-24 ([[VIX]]): the VIX was above the next 21 sessions'
   realised volatility on **85.2%** of days, by **4.0 points** on average (median 4.7). 82% of next-day moves fell
   inside VIX / sqrt(252) (a normal curve gives 68%).
-- **Cannot be traded in Lemma.** There is no options order path: `src/edgewise/forwardtest` and
-  `src/edgewise/portfolio` have no option instrument (searched 2026-12-05), and live execution is off. The premium is
+- **Cannot be traded in Lemma.** There is no options order path: `src/lemma/forwardtest` and
+  `src/lemma/portfolio` have no option instrument (searched 2026-12-05), and live execution is off. The premium is
   context for stops, size and range reads ([[Stochastic Models]]), never a trade signal.
 - **Forecasting realised volatility is hard:** out of sample, GARCH(1,1) beat "the last 21 sessions repeat" on gold
   only; on the S&P 500, Nasdaq 100, Bitcoin and IHSG it did no better or was worse ([[Stochastic Models]], measured

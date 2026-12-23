@@ -1,0 +1,20 @@
+"""Fading the retail bitcoin funds: the vote on BITO flow (futures fund, share counts from October 2021), turned round. Sign, hours, coin and definition by year; rolling choice of the sign and version; placebo; together with the spot-flow vote."""
+import sys, numpy as np, pandas as pd
+from lib import D, st, yr, log, ex_best
+from flowlib import flows, bars, votes, hold, sim4, pc, C
+from flowlib import pro, book
+o, fu = bars("2021-06"); f, s = pro("BITO"); aum = (s * pd.read_csv(D / "pro/BITO.csv").assign(d=lambda x: pd.to_datetime(x.Date, format="%m/%d/%Y")).set_index("d").NAV.sort_index().reindex(s.index) / 1e3); idx = o.index[o.index >= "2021-12-20"]; oo, ff = o.loc[idx], fu.loc[idx]; V = -votes(f); v = V.mean(axis=1).where(V.notna().all(axis=1)); rows = []
+def show(n, w, cost=.0007):
+    x = sim4(w, oo, ff, cost); rows.append(dict(name="fade " + n, **st(x), note=yr(x))); print(f"{n:34s}", st(x), yr(x), "| 2x cost", st(sim4(w, oo, ff, 2 * cost))["cagr"], "| gross return", st(sim4(w, oo, ff, 0))["cagr"], "| turn/day %.2f" % w.diff().abs().sum(axis=1).groupby(w.index.normalize()).sum().mean()); return x
+b24 = show("vote 24h", book(v, idx)); b72 = show("vote to next figure", book(v, idx, life=72))
+for h in (4, 12, 16, 24, 32): show(f"vote 24h, entry {h}h", book(v, idx, h=h))
+for k in V: show(f"only {k}", book(V[k], idx))
+for n, k in (("BTC", (1, 0, 0)), ("ETH", (0, 1, 0)), ("SOL", (0, 0, 1))): show(n, book(v, idx, k=k))
+show("long side", book(v.clip(lower=0), idx)); show("short side", book(v.clip(upper=0), idx)); g = -np.sign(f.rolling(3).sum()); show("3-day flow", book(g, idx)); g5 = -np.sign(f.rolling(5).sum()); show("5-day flow", book(g5, idx)); g20 = -np.sign(f.rolling(20).sum()); show("20-day flow", book(g20, idx))
+rel = (f / aum.shift(1)); show("size-weighted, share of fund", book((-rel / .03).clip(-1, 1), idx))
+r = np.log(o.btc[o.index.hour == 0]).diff(); day = r.reindex(f.index + pd.Timedelta("1D")).set_axis(f.index); y = (o.btc.reindex(f.index + pd.Timedelta("32h") + pd.Timedelta("24h")).to_numpy() / o.btc.reindex(f.index + pd.Timedelta("32h")).to_numpy() - 1); m = np.isfinite(y) & v.notna().to_numpy() & (f.index >= "2021-12-20"); X = np.c_[np.ones(m.sum()), v[m], np.sign(day[m]).fillna(0), np.sign(day.rolling(5).sum()[m]).fillna(0)]; b, *_ = np.linalg.lstsq(X, y[m], rcond=None); e = y[m] - X @ b; se = np.sqrt(np.diag(np.linalg.inv(X.T @ X)) * e.var()); print("BTC next 24h on fade vote, day sign, 5-day sign: bp", (b[1:] * 1e4).round(0), "t", (b[1:] / se[1:]).round(1))
+print("buckets: BTC 4h from 0h after midnight, bp per unit vote (t)", " ".join("%dh %+.0f(%.1f)" % (h, (z := (v * pd.Series(o.btc.reindex(v.index + pd.Timedelta(hours=28 + h)).to_numpy() / o.btc.reindex(v.index + pd.Timedelta(hours=24 + h)).to_numpy() - 1, v.index))["2021-12-20":].dropna()).mean() * 1e4, z.mean() / z.std() * len(z) ** .5) for h in range(0, 52, 4)))
+F = flows(); W = votes(F.btc); u = W.mean(axis=1).where(W.notna().all(axis=1)); i2 = idx[idx >= "2024-03-20"]; a, b_ = sim4(book(u, i2, life=72), o.loc[i2], fu.loc[i2]), sim4(book(v, i2, life=72), o.loc[i2], fu.loc[i2]); c = sim4((book(u, i2, life=72) + book(v, i2, life=72)) / 2, o.loc[i2], fu.loc[i2]); print("spot follow", st(a), "| BITO fade same days", st(b_), "| correlation %.2f" % a.corr(b_), "| half each, netted", st(c), yr(c)); both = u.add(v, fill_value=0) / 2
+rng = np.random.default_rng(6); N = int(sys.argv[1]) if len(sys.argv) > 1 else 200; q = []
+for i in range(N): g = -votes(pd.Series(np.roll(f.to_numpy(), int(rng.integers(30, len(f) - 30))), f.index)); g = g.mean(axis=1).where(g.notna().all(axis=1)); q.append((st(sim4(book(g, idx), oo, ff))["sh"], st(sim4(book(g, idx, life=72), oo, ff))["sh"]))
+q = np.array(q, float); print("placebo 24h: ours", st(b24)["sh"], "95th %.2f, as good %.3f | to next figure: ours" % (np.quantile(q[:, 0], .95), (q[:, 0] >= st(b24)["sh"]).mean()), st(b72)["sh"], "95th %.2f, as good %.3f" % (np.quantile(q[:, 1], .95), (q[:, 1] >= st(b72)["sh"]).mean())); log("BITO fade", rows)

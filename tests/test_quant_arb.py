@@ -3,7 +3,7 @@
 import numpy as np
 import pandas as pd
 
-from edgewise.quant import arb
+from lemma.quant import arb
 
 
 def _pair(seed: int = 3) -> tuple[pd.Series, pd.Series]:

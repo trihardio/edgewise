@@ -1,8 +1,8 @@
 """Real-market examples for the concept library (config/concepts.yaml) -> config/concept-examples.json.
 
-Each example is a real chart window where the concept's own Edgewise detector (the DSL the backtests run) fired,
-with drawings in the record format Edgewise's chart paints (ui/src/chart/tvdrawings.ts: tool, points as unix time
-+ price, props). The Strategy panel shows them on Edgewise's own chart (ui/src/brief/BriefChart.tsx); nothing is
+Each example is a real chart window where the concept's own Lemma detector (the DSL the backtests run) fired,
+with drawings in the record format Lemma's chart paints (ui/src/chart/tvdrawings.ts: tool, points as unix time
++ price, props). The Strategy panel shows them on Lemma's own chart (ui/src/brief/BriefChart.tsx); nothing is
 drawn on TradingView. Free data only: Binance through ccxt, Yahoo for stocks and futures. Windows are closed
 (fixed end dates), so a rerun draws the same bars from data/cache/.
 
@@ -31,16 +31,16 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from edgewise.data.market import load_ohlcv
-from edgewise.strategies.expr import Evaluator
-from edgewise.ta import harmonic as hm
-from edgewise.ta import indicators as ind
-from edgewise.ta import structure as st
-from edgewise.ta import zones as zn
+from lemma.data.market import load_ohlcv
+from lemma.strategies.expr import Evaluator
+from lemma.ta import harmonic as hm
+from lemma.ta import indicators as ind
+from lemma.ta import structure as st
+from lemma.ta import zones as zn
 
 OUT = ROOT / "config" / "concept-examples.json"
 
-# Edgewise palette (ui/src/styles/tokens.css): brand red for the idea itself, grey for context, amber/sky for lines
+# Lemma palette (ui/src/styles/tokens.css): brand red for the idea itself, grey for context, amber/sky for lines
 ACCENT, ACCENT_FILL = "#ff5c6c", "rgba(255, 92, 108, 0.14)"
 GREY, TEXT = "#8e99b1", "#e6eaf3"
 UP_FILL, DOWN_FILL = "rgba(124, 201, 168, 0.12)", "rgba(242, 54, 69, 0.12)"
@@ -141,7 +141,7 @@ def best(ch: Chart, idx: np.ndarray, score: Callable[[int], float]) -> int:
     return max(idx, key=lambda i: (score(int(i)), int(i)))
 
 
-# ── shared reconstructions of what a detector saw (same logic as src/edgewise/ta, with the bar numbers kept) ────
+# ── shared reconstructions of what a detector saw (same logic as src/lemma/ta, with the bar numbers kept) ────
 def pivots(ch: Chart, n: int, kind: str) -> np.ndarray:
     """Swing price at the bar that CONFIRMS it (n bars after the pivot), NaN elsewhere."""
     return st._pivots(ch.df["high" if kind == "high" else "low"], n, kind).to_numpy(float)

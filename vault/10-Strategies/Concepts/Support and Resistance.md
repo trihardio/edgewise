@@ -3,7 +3,7 @@ type: concept
 status: draft
 family: Classical
 aliases: ['S/R', 'SR']
-detector: edgewise.ta.zones:support / resistance / near_support / near_resistance
+detector: lemma.ta.zones:support / resistance / near_support / near_resistance
 tags: [concept, classical]
 source: claude
 updated: 2026-11-25
@@ -24,7 +24,7 @@ Every confirmed swing high and low (pivots of `n` bars each side, known n bars l
 | touches | 3 | pivots needed |
 
 ## Variants and where schools disagree
-Horizontal levels (Edgewise) vs zones vs trendlines; wick vs close touches; round numbers and prior-day high/low (`pdh`, `pdl`) as levels.
+Horizontal levels (Lemma) vs zones vs trendlines; wick vs close touches; round numbers and prior-day high/low (`pdh`, `pdl`) as levels.
 
 ## Pitfalls
 Looser settings (n=5, 2 touches) put a level next to price on ~50% of BTC 1h bars, which makes it meaningless; the defaults give ~11%. No lookahead: covered by `tests/test_strategy_engine.py::test_every_function_is_causal`.
@@ -62,7 +62,7 @@ Outside evidence (abstracts and summaries read 2026-11-25):
 - Harris (1991) and Bhattacharya, Holden and Jacobsen (2012): stock prices and order flow cluster around round numbers.
   That is clustering, not proof that a level holds.
 So the idea has a mechanism (resting orders) and intraday FX evidence. It has not shown a tradable edge on daily IDX
-bars in Edgewise's tests.
+bars in Lemma's tests.
 
 ## Used by
 - Not used by a strategy yet.

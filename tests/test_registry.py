@@ -1,4 +1,4 @@
-from edgewise.core.registry import Registry
+from lemma.core.registry import Registry
 
 
 def test_agent_framework_has_no_errors():

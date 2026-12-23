@@ -3,7 +3,7 @@ type: concept
 status: draft
 family: Quant
 aliases: ['Range-based volatility', 'Yang-Zhang', 'Parkinson volatility', 'Garman-Klass', 'Rogers-Satchell', 'Historical volatility', 'EWMA', 'Historical Volatility', 'RiskMetrics']
-detector: edgewise.ta.volatility (close_to_close, parkinson, garman_klass, rogers_satchell, gkyz, yang_zhang)
+detector: lemma.ta.volatility (close_to_close, parkinson, garman_klass, rogers_satchell, gkyz, yang_zhang)
 tags: [concept, quant, volatility]
 source: claude
 updated: 2026-11-24
@@ -45,7 +45,7 @@ All the range estimators assume trading is continuous inside the bar and that th
 extremes. A coarse path or coarse ticks break that.
 
 ## Objective detection rule
-`edgewise.ta.volatility`: each estimator is `(df, n=20, periods_per_year=365) → pd.Series` of annualised %. A value uses
+`lemma.ta.volatility`: each estimator is `(df, n=20, periods_per_year=365) → pd.Series` of annualised %. A value uses
 only the bar's own OHLC and the previous close, so the rolling series is causal (no lookahead). DSL names are in the table
 above. Defaults: n = 20, ppy = 365.
 
@@ -183,7 +183,7 @@ What this says:
   outcome) is 0.11–0.24 on every symbol. On SPY, all six are 0.233–0.238. Volatility moves faster than a 20-day trailing
   window. The choice of estimator matters less than that fact.
 
-## Practical guidance for Edgewise
+## Practical guidance for Lemma
 - **Crypto 24/7 (Binance daily or 4h):** use `gk_vol(n, 365)` or `gkyz_vol(n, 365)`. They are the same here because the gap is
   0, and they had the best QLIKE on BTC and ETH. Use ppy 2190 on 4h bars (4h was not measured). Drift does not matter
   at real trend sizes. These read 5–9% above `hist_vol`, so a threshold tuned on one does not carry over to the other.
@@ -205,7 +205,7 @@ What this says:
 - **GK-YZ vs Yang-Zhang:** GK-YZ is not drift-robust. Yang-Zhang is, but it relies on Rogers-Satchell. On real daily data,
   the drift advantage did not show up (see above).
 - **Newer estimators:** Meilijson shows an estimator slightly more efficient than Garman-Klass (7.73 vs 7.4). It is not
-  in Edgewise.
+  in Lemma.
 - **Forecast vs measurement:** the literature disagrees mostly because papers use different targets and losses.
   Korkusuz, Kambouroudis & McMillan (2023) found that in a HAR model on G7 indices "no single model dominates" and that
   overnight volatility was the most consistent addition.

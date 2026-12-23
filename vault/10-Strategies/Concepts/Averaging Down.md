@@ -3,7 +3,7 @@ type: concept
 status: draft
 family: Classical
 aliases: ['Average down', 'Avg down', 'Cicil turun', 'Tahap beli', 'Batas batal', 'Position repair', 'Drawdown recovery']
-detector: edgewise.portfolio.average_down:plan
+detector: lemma.portfolio.average_down:plan
 tags: [concept, classical, execution, risk, drawdown]
 source: claude
 updated: 2026-12-04
@@ -21,7 +21,7 @@ on the money they put in over their first six weeks ([[2026-12-04 Scorecard of t
 below cap the damage. They do not create an edge.
 
 ## The maths
-All of it is in `edgewise.portfolio.average_down`; fees from `config/markets.yaml`.
+All of it is in `lemma.portfolio.average_down`; fees from `config/markets.yaml`.
 
 | Quantity | Formula | Reading |
 |---|---|---|
@@ -79,7 +79,7 @@ break-even and without keeping the larger size.
 7. **Exits.** Trim into the named resistance zones. "Cash is a position."
 
 ## Objective detection rule
-`python -m edgewise avgdown SYMBOL --avg … --lots … --cancel … --stages 20@3000 30@3200x2 20@3500-3720 --targets …
+`python -m lemma avgdown SYMBOL --avg … --lots … --cancel … --stages 20@3000 30@3200x2 20@3500-3720 --targets …
 [--filled N] [--added RP] [--budget RP] [--equity RP] [--gate IHSG_LEVEL] [--hit-rate P]`
 
 Stage text: `20@3000` = 20% of the add budget on a close above 3,000 · `30@3200x2` = the next close must hold it too ·

@@ -6,9 +6,9 @@ import pandas as pd
 import pytest
 from fastapi.testclient import TestClient
 
-import edgewise.api.app as api
-from edgewise.strategies import explain
-from edgewise.strategies.expr import Evaluator
+import lemma.api.app as api
+from lemma.strategies import explain
+from lemma.strategies.expr import Evaluator
 
 ROOT = Path(__file__).resolve().parents[1]
 LIB = explain.concepts()

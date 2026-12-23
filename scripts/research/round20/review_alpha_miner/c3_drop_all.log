@@ -1,0 +1,12 @@
+all 1_150 0 mean of three                      sr 1.63 cagr  19.3 dd 10.3 vol 11.2 | 22:-1 23:+0 24:+35 25:+36 26:+31
+all 12_150 0 mean of three                     sr 1.46 cagr  17.9 dd 10.3 vol 11.7 | 22:+6 23:+0 24:+31 25:+27 26:+27
+all 1_150 3000 mean of three                   sr 1.48 cagr  19.1 dd 12.7 vol 12.3 | 22:-6 23:+5 24:+48 25:+34 26:+21
+all 12_150 3000 mean of three                  sr 1.48 cagr  18.0 dd  9.1 vol 11.6 | 22:+1 23:+1 24:+35 25:+27 26:+29
+all 1_150 6000 mean of three                   sr 1.30 cagr  16.2 dd 12.1 vol 12.2 | 22:+3 23:+2 24:+36 25:+29 26:+13
+all 12_150 6000 mean of three                  sr 1.13 cagr  13.2 dd 11.8 vol 11.5 | 22:-1 23:-3 24:+32 25:+25 26:+17
+all 1_150 9000 mean of three                   sr 1.37 cagr  16.0 dd 10.6 vol 11.3 | 22:-5 23:+3 24:+37 25:+29 26:+19
+all 12_150 9000 mean of three                  sr 1.36 cagr  17.2 dd 11.7 vol 12.3 | 22:-0 23:+3 24:+40 25:+23 26:+24
+all rolling choice 1x cost                     sr 1.55 cagr  21.1 dd  9.8 vol 12.9 | 22:+1 23:+3 24:+33 25:+36 26:+36
+['slow5 band0', 'slow5 band0.001 full', 'slow15 band0', 'slow1 band0.002 edge', 'slow1 band0.004 full'] median setting 1.58 December -1.04
+all rolling choice 2x cost                     sr 1.01 cagr  13.6 dd 14.5 vol 13.4 | 22:-6 23:-1 24:+28 25:+33 26:+19
+['slow5 band0', 'slow5 band0.001 edge', 'slow5 band0.004 edge', 'slow5 band0.002 edge', 'slow5 band0.002 edge'] median setting 1.08 December 1.47

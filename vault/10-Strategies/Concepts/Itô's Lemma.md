@@ -3,7 +3,7 @@ type: concept
 status: draft
 family: Quant
 aliases: ["Ito's Lemma", "Itô's formula", "Ito formula", "Stochastic chain rule", "Log contract", "Variance swap replication"]
-detector: none (used by edgewise.quant.vix, edgewise.quant.gex)
+detector: none (used by lemma.quant.vix, lemma.quant.gex)
 tags: [concept, quant, math, options, volatility]
 source: claude
 updated: 2026-11-25
@@ -19,7 +19,7 @@ and any twice-differentiable f(t, x):
 Ordinary calculus would stop at the first two terms. The extra **½σ² f''** exists because a random path moves about √dt
 in time dt, so (dB)² = dt does not vanish (quadratic variation). The multiplication rules behind it: dt·dt = 0,
 dt·dB = 0, dB·dB = dt. (Wikipedia, "Itô's lemma", read 2026-11-25; Itô 1951.) Basics and Black–Scholes are in
-[[Stochastic Calculus for Trading]]; this note is the full statement and how Edgewise uses it.
+[[Stochastic Calculus for Trading]]; this note is the full statement and how Lemma uses it.
 
 ## The full statement (forms you will meet)
 | Form | Formula | Use |
@@ -73,8 +73,8 @@ time. Convex (f'' > 0, like an option) earns it; concave (like ln S) pays it.
      "small dS").
 
 ## Objective detection rule
-Not a signal. It is the maths behind `edgewise.quant.vix` (implied moves, variance premium) and
-`edgewise.quant.gex` (Black–Scholes gamma per contract), and behind any Monte Carlo that simulates log prices.
+Not a signal. It is the maths behind `lemma.quant.vix` (implied moves, variance premium) and
+`lemma.quant.gex` (Black–Scholes gamma per contract), and behind any Monte Carlo that simulates log prices.
 
 ## Parameters
 σ (volatility: realised, implied or VIX/100), horizon in years (252 trading or 365 calendar days; Cboe's 1-day uses

@@ -9,10 +9,10 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from edgewise.backtest import engine
-from edgewise.backtest.orders import parse
-from edgewise.data.market import synthetic
-from edgewise.strategies.spec import Side, StrategySpec, load_spec
+from lemma.backtest import engine
+from lemma.backtest.orders import parse
+from lemma.data.market import synthetic
+from lemma.strategies.spec import Side, StrategySpec, load_spec
 
 BOTH = {"place_at": "00:00", "flat_at": "16:58", "flat_tz": "America/New_York",
         "long": {"entry": "110", "stop": "90"}, "short": {"entry": "90", "stop": "110"}}
@@ -215,7 +215,7 @@ def test_yaml_with_only_orders_loads(tmp_path):
 
 
 def test_day_high_day_low_reset_at_local_midnight():
-    from edgewise.strategies.expr import Evaluator
+    from lemma.strategies.expr import Evaluator
 
     df = day("2025-01-14", {3: (100, 105, 95, 100), 10: (100, 103, 98, 100)})
     hi, lo = Evaluator(df).eval("day_high()"), Evaluator(df).eval("day_low()")

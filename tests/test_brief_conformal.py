@@ -2,7 +2,7 @@
 
 import numpy as np
 
-from edgewise.brief import conformal as cf
+from lemma.brief import conformal as cf
 
 
 def _stream(n=4000, scale=2.0, seed=1):

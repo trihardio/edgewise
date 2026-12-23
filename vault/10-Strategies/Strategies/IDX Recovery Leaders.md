@@ -48,3 +48,8 @@ By recovery: after 2018 +0.681R (31), after 2019-20 +0.737R (91), after 2022-23 
 - `lowest(regime("idx"), 40)` counts the stock's own bars, not IHSG sessions; for a stock with missing days it looks
   further back.
 - It cannot fire while IHSG is labelled bear, as it is on 2026-12-13.
+
+## Grade
+C since 2026-12-23 (batch 94c6ad10673c, All IDX, junk filter): 323 out-of-sample trades, +1.68R, profit factor 4.29, 5 of 6 gates. It fails on a
+51.6% worst fall against the 25% limit. Every trade comes from two market recoveries (July to October 2024, May to September 2025), so it is two
+events, not 323 independent trades.

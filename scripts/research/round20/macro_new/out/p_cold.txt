@@ -1,0 +1,14 @@
+unread 9306t497d_02-6-19_Report_Reschedule_Final3.txt
+379 same month twice 1
+months 378 of 383 missing ['1995-08', '1996-12', '2018-12', '2025-09', '2025-10']
+american values 377 by era [117, 120, 139] last month as printed next time, median gap 0.0036 over 10% 30 year ago over 10% 46 last 778509.0
+beef values 377 by era [117, 120, 139] last month as printed next time, median gap 0.0034 over 10% 2 year ago over 10% 8 last 420851.0
+bellies values 377 by era [117, 120, 139] last month as printed next time, median gap 0.002 over 10% 7 year ago over 10% 38 last 20938.0
+butter values 353 by era [116, 97, 139] last month as printed next time, median gap 0.0053 over 10% 13 year ago over 10% 47 last 275427.0
+cheese values 353 by era [116, 97, 139] last month as printed next time, median gap 0.0028 over 10% 0 year ago over 10% 10 last 1387611.0
+chicken values 376 by era [116, 120, 139] last month as printed next time, median gap 0.0036 over 10% 26 year ago over 10% 38 last 797012.0
+eggs values 353 by era [116, 97, 139] last month as printed next time, median gap 0.0027 over 10% 8 year ago over 10% 28 last 20096.0
+hams values 376 by era [117, 119, 139] last month as printed next time, median gap 0.0042 over 10% 9 year ago over 10% 57 last 128269.0
+oj values 202 by era [117, 84, 0] last month as printed next time, median gap 0.0016 over 10% 4 year ago over 10% 25 last 633693.0
+pork values 376 by era [117, 119, 139] last month as printed next time, median gap 0.0033 over 10% 1 year ago over 10% 7 last 406106.0
+turkey values 376 by era [116, 120, 139] last month as printed next time, median gap 0.0044 over 10% 3 year ago over 10% 24 last 231787.0

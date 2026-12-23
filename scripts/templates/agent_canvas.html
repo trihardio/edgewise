@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Edgewise · Agent Canvas</title>
+<title>Lemma · Agent Canvas</title>
 <style>
   :root {
     --bg: #262627; --dot: #3b3b3d; --node: #323335; --stroke: #6e6e72; --text: #ececec;
@@ -65,7 +65,7 @@
 </head>
 <body>
 <header>
-  <h1>Edgewise <span>·</span> Agent Canvas</h1>
+  <h1>Lemma <span>·</span> Agent Canvas</h1>
   <select id="pick" aria-label="Canvas"></select>
   <div id="subtitle"></div>
   <label class="tg"><input type="checkbox" id="l-model" checked>Models</label>
@@ -169,7 +169,7 @@
     const c = DATA.canvases.find(c => c.id === id) || DATA.canvases[0];
     current = c; pick.value = c.id; selected = null; closePanel();
     document.getElementById('subtitle').textContent = c.subtitle || '';
-    document.title = `${c.title} · Edgewise Agent Canvas`;
+    document.title = `${c.title} · Lemma Agent Canvas`;
     vp.innerHTML = '';
     nodesById = Object.fromEntries(c.nodes.map(n => [n.id, n]));
     const gE = el('g', {}, vp), gN = el('g', {}, vp);

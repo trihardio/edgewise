@@ -8,8 +8,8 @@ import math
 import pandas as pd
 import pytest
 
-from edgewise.forwardtest import bot, broker, early
-from edgewise.forwardtest.early import Tracker
+from lemma.forwardtest import bot, broker, early
+from lemma.forwardtest.early import Tracker
 
 H = 3_600
 T = H * 480_000  # an hour's start

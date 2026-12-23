@@ -9,7 +9,7 @@ updated: 2026-12-05
 
 What feeds the **Insider** screen and the insider bot's crypto tools ([[Decision Log]] D-167). Rassam, 2026-12-05:
 "make these for crypto insider, get more data aswell not just only from the pictures", then "find alternatives, check
-for security risks/threats, get free ones ... create a workaround". Code: `src/edgewise/data/onchain/`, settings:
+for security risks/threats, get free ones ... create a workaround". Code: `src/lemma/data/onchain/`, settings:
 `config/onchain.yaml`. Everything below is free and needs no key; each source was called live on 2026-12-05.
 
 ## Sources in use
@@ -70,7 +70,7 @@ outputs = a batch payout, both exchange housekeeping) and **×N**: how often a w
 - **Label poisoning**: learned labels come only from disclosed or tagged exchange wallets, never from CoinJoins and
   never from another learned label; they are capped at 200,000 and marked "learned". A wrong label shows a wrong owner,
   never a trade.
-- **No keys, no identity sent**: no secrets exist for these sources; requests carry `User-Agent: Edgewise`.
+- **No keys, no identity sent**: no secrets exist for these sources; requests carry `User-Agent: Lemma`.
 - **The API** adds one read-only GET (`/api/onchain`) with no user-supplied URL, so no server-side request forgery.
 - **Resource use**: the Bitcoin stream is about 1 GB a day, so the feeds run only while the screen is open and stop
   10 minutes after; each reconnect waits longer (5 s up to 2 min).

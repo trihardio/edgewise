@@ -27,8 +27,8 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from edgewise.core.claude_cli import model_label
-from edgewise.core.registry import (
+from lemma.core.claude_cli import model_label
+from lemma.core.registry import (
     FAMILIES,
     KNOWLEDGE_USES,
     SELF,

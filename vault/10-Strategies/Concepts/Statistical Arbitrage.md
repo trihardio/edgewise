@@ -95,7 +95,7 @@ cost and (for perpetual futures) funding history.
   Residuals kept trending; the mirror (residual momentum) is untested.
 - **Shown:** Quant → Arbitrage, pair spread against its 2018-2023 band and the rolling two-year Engle-Granger p.
 - The DSL has a BTC input (`btc("close")`) but, as of 2026-11-27, no general spread function and no pairs strategy file
-  ([[Cointegration and Pairs]], In Edgewise).
+  ([[Cointegration and Pairs]], In Lemma).
 
 ## Sources (checked 2026-12-05)
 - Avellaneda, M. and Lee, J.-H. (2010). Statistical arbitrage in the US equities market. *Quantitative Finance*

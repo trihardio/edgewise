@@ -1,0 +1,13 @@
+2014 ('mom', np.int64(0), np.int64(10)); 2015 ('liq+mom', np.int64(0), np.int64(10)); 2016 ('liq+mom', np.int64(0), np.int64(10)); 2017 ('forbank+mom', np.int64(0), np.int64(10)); 2018 ('forbank+mom', np.int64(0), np.int64(10)); 2019 ('forbank+mom', np.int64(0), np.int64(10)); 2020 ('liq+mom', np.int64(0), np.int64(10)); 2021 ('liq+mom', np.int64(0), np.int64(10)); 2022 ('forbank+mom', np.int64(0), np.int64(10)); 2023 ('forbank+mom', np.int64(0), np.int64(10)); 2024 ('forbank+mom', np.int64(0), np.int64(10)); 2025 ('forbank+mom', np.int64(0), np.int64(10)); 2026 ('forbank+mom', np.int64(0), np.int64(10)); 
+chain 2014-26 11.5% a year, Sharpe 0.83, drawdown 17.3% | 14:-13 15:9 16:-2 17:20 18:17 19:2 20:-4 21:21 22:21 23:1 24:20 25:34 26:27
+chain 2021-26 20.6% a year, Sharpe 1.17, drawdown 16.9% | 21:21 22:21 23:1 24:20 25:34 26:27
+  at 2x cost 13.8% a year, Sharpe 0.83, drawdown 17.2% | 21:15 22:14 23:-4 24:13 25:27 26:19
+  without 2025 17.9 | 2x and without 11.2 | share of days invested 0.27
+fixed rule 2021-26 23.2% a year, Sharpe 1.33, drawdown 16.9% | 21:36 22:21 23:2 24:20 25:34 26:27
+trades 240 win 54 avg 5.6% median 0.7% | turnover a year 7.9 | best 5 trades are 0.33 of the gain
+IHSG held -2.4% a year, Sharpe -0.05, drawdown 46.3% | 2 | at the book's volatility -2.3
+   first 15 sessions only 8.5% a year, Sharpe 0.89, drawdown 19.3% | 21:
+equal-weight liquid market held -4.1% a year, Sharpe -0.11, drawdown 47.7% | 2 | at the book's volatility -3.3
+   first 15 sessions only 10.4% a year, Sharpe 0.96, drawdown 22.3% | 21
+quarters 24 up 18 mean 5.0% t 3.2 | chance of ending below the start after the same number of quarters 0.002 | chance of a 50% fall in five years 0.0
+ranking on 2026-12-21 ['BNGA', 'ERAA', 'INDF', 'AYAM', 'GULA', 'ASII', 'SGER', 'MARK', 'ESSA', 'AALI', 'LSIP', 'AADI']

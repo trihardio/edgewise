@@ -1,0 +1,22 @@
+{
+ "lab:idx_regime": "~/.claude/projects/-path-to-lemma/b6894baf-63d0-43c3-8e3a-0a9ce68bb79a/subagents/workflows/wf_987da61a-262/agent-abe3f1925cedb8b20.jsonl",
+ "lab:idx_ownership": "~/.claude/projects/-path-to-lemma/b6894baf-63d0-43c3-8e3a-0a9ce68bb79a/subagents/workflows/wf_987da61a-262/agent-a41f353a74fa59bef.jsonl",
+ "lab:idx_links": "~/.claude/projects/-path-to-lemma/b6894baf-63d0-43c3-8e3a-0a9ce68bb79a/subagents/workflows/wf_987da61a-262/agent-a41e44d96899e7e8c.jsonl",
+ "lab:idx_improve": "~/.claude/projects/-path-to-lemma/b6894baf-63d0-43c3-8e3a-0a9ce68bb79a/subagents/workflows/wf_987da61a-262/agent-a512ab87f99527c7e.jsonl",
+ "lab:carry": "~/.claude/projects/-path-to-lemma/b6894baf-63d0-43c3-8e3a-0a9ce68bb79a/subagents/workflows/wf_987da61a-262/agent-a908c6ddc5be7ee65.jsonl",
+ "lab:statarb": "~/.claude/projects/-path-to-lemma/b6894baf-63d0-43c3-8e3a-0a9ce68bb79a/subagents/workflows/wf_987da61a-262/agent-abc23851be3e982be.jsonl",
+ "lab:alpha_miner": "~/.claude/projects/-path-to-lemma/b6894baf-63d0-43c3-8e3a-0a9ce68bb79a/subagents/workflows/wf_987da61a-262/agent-a63bf30032ada87b7.jsonl",
+ "lab:attention": "~/.claude/projects/-path-to-lemma/b6894baf-63d0-43c3-8e3a-0a9ce68bb79a/subagents/workflows/wf_987da61a-262/agent-a5a93a4adede0a2ac.jsonl",
+ "lab:onchain": "~/.claude/projects/-path-to-lemma/b6894baf-63d0-43c3-8e3a-0a9ce68bb79a/subagents/workflows/wf_987da61a-262/agent-a130df517fee35115.jsonl",
+ "lab:crypto_regime": "~/.claude/projects/-path-to-lemma/b6894baf-63d0-43c3-8e3a-0a9ce68bb79a/subagents/workflows/wf_987da61a-262/agent-aae1c6b0cba504f77.jsonl",
+ "lab:asia_stocks": "~/.claude/projects/-path-to-lemma/b6894baf-63d0-43c3-8e3a-0a9ce68bb79a/subagents/workflows/wf_987da61a-262/agent-a0b23f32bf08ca78d.jsonl",
+ "lab:us_text": "~/.claude/projects/-path-to-lemma/b6894baf-63d0-43c3-8e3a-0a9ce68bb79a/subagents/workflows/wf_987da61a-262/agent-a3db2f58216d51d8c.jsonl",
+ "lab:us_fundamentals": "~/.claude/projects/-path-to-lemma/b6894baf-63d0-43c3-8e3a-0a9ce68bb79a/subagents/workflows/wf_987da61a-262/agent-a4f32ebd28361ed63.jsonl",
+ "lab:us_arb": "~/.claude/projects/-path-to-lemma/b6894baf-63d0-43c3-8e3a-0a9ce68bb79a/subagents/workflows/wf_987da61a-262/agent-a5876ff74f9f7a8cd.jsonl",
+ "lab:macro_new": "~/.claude/projects/-path-to-lemma/b6894baf-63d0-43c3-8e3a-0a9ce68bb79a/subagents/workflows/wf_987da61a-262/agent-abaa4cf0e20148388.jsonl",
+ "lab:wildcard": "~/.claude/projects/-path-to-lemma/b6894baf-63d0-43c3-8e3a-0a9ce68bb79a/subagents/workflows/wf_987da61a-262/agent-ad7ff0694ac4b4306.jsonl",
+ "review:idx_links": "~/.claude/projects/-path-to-lemma/b6894baf-63d0-43c3-8e3a-0a9ce68bb79a/subagents/workflows/wf_987da61a-262/agent-aabbdd203a6417900.jsonl",
+ "review:idx_improve": "~/.claude/projects/-path-to-lemma/b6894baf-63d0-43c3-8e3a-0a9ce68bb79a/subagents/workflows/wf_987da61a-262/agent-a681bf10d51ad9d1b.jsonl",
+ "review:statarb": "~/.claude/projects/-path-to-lemma/b6894baf-63d0-43c3-8e3a-0a9ce68bb79a/subagents/workflows/wf_987da61a-262/agent-a48b6847b2bdfd804.jsonl",
+ "portfolio": "~/.claude/projects/-path-to-lemma/b6894baf-63d0-43c3-8e3a-0a9ce68bb79a/subagents/workflows/wf_987da61a-262/agent-a31e41836cc49dd34.jsonl"
+}

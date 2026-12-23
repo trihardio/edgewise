@@ -1,0 +1,31 @@
+== layers, each with its own yearly choice of 20
+Leaders voters, nothing else                  41.5% Sh 2.03 DD 23.1 MAR 1.80 ulc  9.9
+           over bills: Sharpe 1.79, return per fall 1.61; without 2025: 32.3%, without 2021 and 2025: 24.8%; 2011-18 MAR 1.37, 2019-26 2.28; 2020-26 58.7% fall 22.9; December 2026 -7.7%
+Neural voters, nothing else                   35.7% Sh 1.88 DD 22.4 MAR 1.60 ulc  7.2
+           over bills: Sharpe 1.63, return per fall 1.40; without 2025: 27.8%, without 2021 and 2025: 20.7%; 2011-18 MAR 1.00, 2019-26 2.35; 2020-26 54.6% fall 22.4; December 2026 -1.2%
+both families                                 44.1% Sh 2.30 DD 20.9 MAR 2.11 ulc  7.6
+           over bills: Sharpe 2.04, return per fall 1.90; without 2025: 34.7%, without 2021 and 2025: 26.7%; 2011-18 MAR 1.44, 2019-26 3.53; 2020-26 65.0% fall 16.9; December 2026 -5.0%
++ size by breadth                             43.5% Sh 2.40 DD 17.4 MAR 2.50 ulc  6.7
+           over bills: Sharpe 2.12, return per fall 2.24; without 2025: 33.9%, without 2021 and 2025: 26.5%; 2011-18 MAR 1.69, 2019-26 3.75; 2020-26 64.1% fall 15.8; December 2026 -4.9%
++ half vote on a losing streak                41.3% Sh 2.40 DD 17.5 MAR 2.36 ulc  6.8
+           over bills: Sharpe 2.11, return per fall 2.11; without 2025: 31.6%, without 2021 and 2025: 24.6%; 2011-18 MAR 1.80, 2019-26 3.10; 2020-26 59.4% fall 17.5; December 2026 -4.5%
++ cap on the book's own risk                  39.3% Sh 2.40 DD 16.1 MAR 2.43 ulc  6.6
+           over bills: Sharpe 2.10, return per fall 2.16; without 2025: 29.5%, without 2021 and 2025: 23.4%; 2011-18 MAR 1.76, 2019-26 3.31; 2020-26 56.5% fall 15.4; December 2026 -4.7%
+== against each single book: at the vote book's worst fall, and 2,000 joint block bootstraps (40-session blocks)
+my Leaders voters            own  41.5% fall 23.1 MAR 1.80 | cut to the same fall (70% in the book):  29.6% against 40.4% | vote book has more return per fall in 98% of draws, a smaller fall in 100%, more return in 33% | corr 0.93
+my Neural voters             own  35.7% fall 22.4 MAR 1.60 | cut to the same fall (73% in the book):  26.7% against 40.4% | vote book has more return per fall in 86% of draws, a smaller fall in 79%, more return in 83% | corr 0.73
+Leaders, reviewer            own  35.1% fall 30.8 MAR 1.14 | cut to the same fall (53% in the book):  20.2% against 40.4% | vote book has more return per fall in 100% of draws, a smaller fall in 99%, more return in 92% | corr 0.87
+Leaders one rule, reviewer   own  37.7% fall 33.2 MAR 1.14 | cut to the same fall (52% in the book):  21.2% against 40.4% | vote book has more return per fall in 99% of draws, a smaller fall in 100%, more return in 66% | corr 0.78
+Leaders Five, reviewer       own  35.7% fall 40.7 MAR 0.88 | cut to the same fall (37% in the book):  16.0% against 40.4% | vote book has more return per fall in 100% of draws, a smaller fall in 100%, more return in 72% | corr 0.67
+Neural Rank, reviewer        own  33.1% fall 24.3 MAR 1.36 | cut to the same fall (68% in the book):  23.6% against 40.4% | vote book has more return per fall in 88% of draws, a smaller fall in 86%, more return in 80% | corr 0.55
+Neural Three, reviewer       own  48.8% fall 39.1 MAR 1.25 | cut to the same fall (44% in the book):  23.0% against 40.4% | vote book has more return per fall in 84% of draws, a smaller fall in 98%, more return in 22% | corr 0.46
+Trend State, reviewer        own  18.7% fall 22.9 MAR 0.82 | cut to the same fall (71% in the book):  14.6% against 40.4% | vote book has more return per fall in 100% of draws, a smaller fall in 90%, more return in 100% | corr 0.62
+bootstrap of the vote book: worst fall in 16 years median 21%, 95th percentile 30%
+five years: chance of a 20% fall 22%, 30% 1.1%, half 0.00%, losing after five years 0.0%
+IHSG at the book's volatility                  2.0% Sh 0.21 DD 41.0 MAR 0.05 ulc 10.5
+== sanity
+holdings x close-to-close return, no cost, compounded: 50.3 corr with the account 0.983
+held days with a move over 36%: 0 []
+== the same machine and overlays, random names
+random order inside the rules' own lists cagr, sharpe, fall, MAR: median [28.19, 1.88, 19.56, 1.53] best of 12 [32.9, 2.1, 22.02, 1.85] 355s
+any tradable stock cagr, sharpe, fall, MAR: median [6.57, 0.57, 28.73, 0.21] best of 12 [16.2, 1.18, 37.4, 0.56] 844s

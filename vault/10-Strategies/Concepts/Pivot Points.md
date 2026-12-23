@@ -3,7 +3,7 @@ type: concept
 status: draft
 family: Classical
 aliases: ['Pivot', 'Floor Pivots', 'Classical Pivot', 'R1', 'S1', 'Camarilla', 'Woodie', 'DeMark Pivot', 'ATR Bands']
-detector: edgewise.ta.library:pivots_classic
+detector: lemma.ta.library:pivots_classic
 tags: [concept, classical, levels]
 source: claude
 updated: 2026-11-25

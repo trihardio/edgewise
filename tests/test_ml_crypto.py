@@ -5,11 +5,11 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from edgewise.forwardtest import bot
-from edgewise.forwardtest import flow_book as fb
-from edgewise.forwardtest import flow_v2 as f2
-from edgewise.forwardtest import ml_crypto as m
-from edgewise.screener import crypto
+from lemma.forwardtest import bot
+from lemma.forwardtest import flow_book as fb
+from lemma.forwardtest import flow_v2 as f2
+from lemma.forwardtest import ml_crypto as m
+from lemma.screener import crypto
 
 FIXTURE = bot.ROOT / "tests/fixtures/round19/ml_crypto.npz"  # made by scripts/research/round19/wiring_ml/parity.py fixture
 DAY = pd.Timestamp("2026-11-20", tz="UTC")
@@ -147,6 +147,15 @@ def test_a_late_bar_is_an_error_not_a_guess(desk):
     desk(exchange([], late=("C05USDT",)))
     with pytest.raises(RuntimeError, match="days.parquet: 1 coins did not answer, first C05USDT"):
         m.target(TODAY.timestamp() + 180, m.PICKER)
+
+
+@pytest.mark.parametrize(("path", "says"), [("fapi/v1/klines", "close of"), ("api/v3/klines", "spot: ")])
+def test_empty_answers_are_not_read_as_coins_without_a_price(desk, path, says):
+    """Binance answering [] for many coins would otherwise leave them without a price, and the books would close them all."""
+    get, mute = exchange([]), set(COINS[5:25])
+    desk(lambda url, **p: [] if url.endswith(path) and p["symbol"] in mute else get(url, **p))
+    with pytest.raises(RuntimeError, match=says):
+        m.target(TODAY.timestamp() + 180, m.BOOK)
 
 
 def test_a_cold_cache_goes_on_at_the_next_try(desk, monkeypatch):

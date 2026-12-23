@@ -1,0 +1,26 @@
+heavy: 2 jobs are running, waiting for a turn
+./scripts/research/round20/attention/us_book.py:9: RuntimeWarning: divide by zero encountered in divide
+  M = {"m126": rk(r126), "m252_21": rk(r252 - r21), "smooth": rk(r126 / vol), "hi52": rk(hi)}; a = days.searchsorted(pd.Timestamp("2016-07-01")); COST = 5e-4
+./scripts/research/round20/attention/us_book.py:9: RuntimeWarning: invalid value encountered in divide
+  M = {"m126": rk(r126), "m252_21": rk(r252 - r21), "smooth": rk(r126 / vol), "hi52": rk(hi)}; a = days.searchsorted(pd.Timestamp("2016-07-01")); COST = 5e-4
+rank correlation of news and reader growth 0.2
+winners with news, all, averaged   sr 0.75 cagr  15.5 dd 35.0 vol 22.6 | 19:+24 20:+24 21:+27 22:-9 23:+11 24:+20 25:+21 26:+11
+  rolling 5                        sr 0.73 cagr  16.9 dd 34.1 vol 26.2 | 19:+23 20:+20 21:+29 22:-8 23:+13 24:+25 25:+24 26:+12
+news volume: averaged              sr 0.75 cagr  16.6 dd 34.5 vol 24.7 | 19:+25 20:+29 21:+18 22:-9 23:+8 24:+26 25:+25 26:+16
+  rolling 5                        sr 0.77 cagr  15.5 dd 32.7 vol 22.1 | 19:+26 20:+23 21:+11 22:-9 23:+10 24:+28 25:+26 26:+12
+  averaged minus all winners       sr 0.23 cagr   0.8 dd 11.7 vol  4.0 | 16:+1 17:-2 18:-1 19:+1 20:+4 21:-7 22:+0 23:-3 24:+5 25:+5 26:+6
+page views: averaged               sr 0.84 cagr  19.4 dd 33.9 vol 24.9 | 19:+28 20:+42 21:+26 22:-11 23:+15 24:+26 25:+18 26:+17
+  rolling 5                        sr 0.86 cagr  21.8 dd 36.3 vol 27.5 | 19:+38 20:+46 21:+36 22:-11 23:+14 24:+33 25:+13 26:+15
+  averaged minus all winners       sr 0.65 cagr   2.9 dd  9.3 vol  4.6 | 16:-1 17:+1 18:-0 19:+3 20:+16 21:-0 22:-2 23:+4 24:+5 25:-1 26:+7
+both: averaged                     sr 0.80 cagr  18.5 dd 33.9 vol 25.4 | 19:+28 20:+32 21:+20 22:-11 23:+11 24:+27 25:+27 26:+19
+  rolling 5                        sr 0.79 cagr  18.6 dd 38.2 vol 25.7 | 19:+40 20:+24 21:+16 22:-10 23:+13 24:+28 25:+25 26:+17
+  averaged minus all winners       sr 0.54 cagr   2.5 dd 10.2 vol  4.7 | 16:+0 17:+0 18:+0 19:+3 20:+7 21:-5 22:-1 23:+0 24:+6 25:+6 26:+9
+news falling: averaged             sr 0.68 cagr  13.0 dd 35.1 vol 21.4 | 19:+22 20:+20 21:+32 22:-10 23:+12 24:+17 25:+12 26:+3
+  rolling 5                        sr 0.63 cagr  15.2 dd 37.6 vol 29.5 | 19:+23 20:+11 21:+34 22:-10 23:+18 24:+26 25:+19 26:+5
+  averaged minus all winners       sr-0.63 cagr  -2.2 dd 23.9 vol  3.5 | 16:-2 17:+1 18:-2 19:-1 20:-4 21:+4 22:-1 23:+0 24:-3 25:-8 26:-8
+tone up: averaged                  sr 0.65 cagr  12.9 dd 36.7 vol 22.5 | 19:+22 20:+24 21:+19 22:-15 23:+7 24:+24 25:+23 26:+5
+  rolling 5                        sr 0.71 cagr  16.4 dd 39.4 vol 26.4 | 19:+23 20:+25 21:+26 22:-8 23:+10 24:+25 25:+27 26:+8
+  averaged minus all winners       sr-0.64 cagr  -2.1 dd 21.2 vol  3.2 | 16:-1 17:-0 18:-1 19:-1 20:+0 21:-6 22:-6 23:-4 24:+3 25:+2 26:-6
+tone down: averaged                sr 0.79 cagr  16.5 dd 32.8 vol 22.7 | 19:+23 20:+28 21:+29 22:-5 23:+12 24:+14 25:+18 26:+14
+  rolling 5                        sr 0.81 cagr  17.3 dd 32.5 vol 22.8 | 19:+22 20:+29 21:+31 22:-5 23:+12 24:+16 25:+21 26:+15
+  averaged minus all winners       sr 0.05 cagr   0.1 dd 10.2 vol  3.6 | 16:+0 17:-2 18:-3 19:-0 20:+3 21:+2 22:+5 23:+1 24:-5 25:-2 26:+3

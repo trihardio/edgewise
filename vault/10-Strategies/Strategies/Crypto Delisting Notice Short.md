@@ -78,10 +78,13 @@ trades, the strategy file fires on the same entry bar with the same stop distanc
 
 ## Live wiring
 - Notices: Binance's announcement feed, "Delisting" catalog, read at most once a minute
-  (`src/edgewise/data/binance_notices.py`); see [[Data Sources]].
+  (`src/lemma/data/binance_notices.py`); see [[Data Sources]].
 - The intraday crypto scan lists it when a notice is on the last closed 1h bar; the forward bot offers it to its
   picker like any strategy setup. No target, so the bot's own position guard leaves it alone.
-- Its grade stays empty until an app batch test is run on it.
+- Grade A since 2026-12-23 (batch 5411575d97dd: 131 announced coins, dead ones included, 1h bars from 2022-03, out of sample from
+  2025). 112 trades on 43 days, +1.27R, profit factor 2.75, 30% win. Fragile: +0.29R without the best five days, and it charges 10 bps
+  slippage, not the 30 above. 104 trades match the research (+1.08R against +0.95R there). These years were already read once, so it
+  is not new proof.
 
 ## Forward test
 Running from 2026-12-07 on paper. Gate: 30 days and 30 trades (`config/risk.yaml` → `forward_test_gates`). The held-out

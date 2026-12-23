@@ -7,9 +7,9 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from edgewise.research import concepts
-from edgewise.strategies import explain
-from edgewise.strategies.expr import Evaluator
+from lemma.research import concepts
+from lemma.strategies import explain
+from lemma.strategies.expr import Evaluator
 
 ROOT = Path(__file__).resolve().parents[1]
 LIB = explain.concepts()

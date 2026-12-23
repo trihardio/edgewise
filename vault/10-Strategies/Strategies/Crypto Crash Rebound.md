@@ -70,5 +70,5 @@ drawdown 39.8%). Its C comes from today's top 40. Shorts (blow-off fades) failed
 forward bot no longer takes them. To restart, set the status back to `backtesting`.
 
 ## Concepts used (linked 2026-12-05)
-From the rules' DSL calls, joined to the concept library (`config/concepts.yaml`, `python -m edgewise concepts`).
+From the rules' DSL calls, joined to the concept library (`config/concepts.yaml`, `python -m lemma concepts`).
 - `strategies/crypto-crash-rebound-v2.yaml`: [[Time-Series Momentum]] · [[High-Volume Return Premium]] · [[RSI]]

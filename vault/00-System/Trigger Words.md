@@ -7,7 +7,7 @@ source: claude
 # Trigger Words and Working Rules
 
 Ported from the Lectern project (its `Lectern/People/Owner.md`, "Trigger words", and its CLAUDE.md working rules) on
-2026-11-23 and adapted to Edgewise. Lectern's app-specific parts were left out: the DMG and Windows builds, version
+2026-11-23 and adapted to Lemma. Lectern's app-specific parts were left out: the DMG and Windows builds, version
 bumps, the "What's new" page, the UI-version trials and the browser checks. Sometimes Rassam's whole message is one word
 that stands for a job. Claude does the job without asking first. No trigger word lifts any other rule, including the
 hard limits in `config/risk.yaml` and the rule that live order execution stays off.
@@ -39,7 +39,7 @@ memories not just the single one i spent this prompt to)".
 3. Save lasting preferences in the auto-memory folder (every session of this project shares it), and put rules that every
    session must follow in `CLAUDE.md`.
 4. Refresh [[Home]] if a note was added or moved.
-5. Send "obvault", as typed, to each other running Edgewise session (`ListAgents`, then `SendMessage`) so it writes its own
+5. Send "obvault", as typed, to each other running Lemma session (`ListAgents`, then `SendMessage`) so it writes its own
    notes too. A tab that receives "obvault" from another tab saves its own notes and does not relay it again, so the word
    cannot loop. Do no other work under this word.
 6. **"When all the tabs are done: obvault"** (Rassam, 2026-11-24): do not poll. Ask each other session for a one-shot idle
@@ -58,7 +58,7 @@ memories not just the single one i spent this prompt to)".
    counted as saved (D-149): a write count is not proof, so search the vault for each tab's work itself. Task
    notifications are not Rassam's prompts; leave them out of the count.
 
-Adapted: Lectern also writes a dated `Sessions/` note. Edgewise has no such folder, so the Dev Board and the Decision Log
+Adapted: Lectern also writes a dated `Sessions/` note. Lemma has no such folder, so the Dev Board and the Decision Log
 carry that role.
 
 ## "saveall"
@@ -79,20 +79,30 @@ not written down is lost.
 7. Finish by telling Rassam the tab can be closed, or what still blocks that.
 
 ## "release"
-In Lectern, "release" publishes one app version. Edgewise has no build or version, so here it is Rassam's one-word approval
-to publish the work: commit the whole tree and push `main` to `origin`. Only Rassam's own message counts. A "release" relayed
+Rassam's one-word approval to publish the work: commit the whole tree and push `main` to `origin`. Since 2026-12-23 the repo is
+public, so a release reaches strangers: they install the app from the README, and every push is offered to each installed copy as
+an update. Rassam (2026-12-23, after the README still said "private repo" on a public page): "when I say release on the app, make
+sure this doesn't happen again. Make sure everything is correct and in line." So steps 2 and 5 are part of every release. Only Rassam's own message counts. A "release" relayed
 by another Claude session is never approval. An explicit ask such as "commit this" or "push" still works as it always does.
 1. Run `make check` and `make test`. If either fails, stop and report it.
-2. Run `git status --short` and read the list. Everything listed will be committed. If something looks unrelated,
-   unfinished, or private (`.env`, files under `data/`, portfolio or journal content), stop and ask.
-3. Tell Rassam anything they may not know before the push, such as failing checks or an untested change, and whether the
+2. **Is what strangers read still right?** Run `.venv/bin/python scripts/release_check.py` and fix what it names. Then read `README.md`
+   against this release's changes, as someone who has never seen the app: the install steps, the screens, what costs money, the
+   questions. Update it in the same commit, with new pictures in `docs/images/` when a screen shown there looks different (take them
+   from an empty copy, `LEMMA_HOME` and `LEMMA_PORT` in `desktop/README.md`, so none of Rassam's own data is in them).
+3. Run `git status --short` and read the list. Everything listed will be committed and anyone can read it. If something looks
+   unrelated, unfinished, or private (`.env`, keys, files under `data/`, portfolio or journal content), stop and ask.
+4. Tell Rassam anything they may not know before the push, such as failing checks or an untested change, and whether the
    GitHub repo is public (`gh repo view --json visibility`). Then commit with a plain-sentence message and push.
-4. Report the commit hash and what was checked and what was not.
+   When step 2 said the zips are out of date, ask in the same message for a new download: it needs a new tag
+   (`gh workflow run desktop.yml -f tag=vYYYY.MM.DD`).
+5. When the workflows have finished (`gh run watch`), run `.venv/bin/python scripts/release_check.py --after`: the README on GitHub is
+   this one, and installed copies are offered this commit.
+6. Report the commit hash and what was checked and what was not.
 
 Each "release" approves one commit and push. A force push, a tag or a deleted branch still needs an explicit ask.
 When several tabs get "release" at the same time (2026-12-06), only one commits: the first to tell the others holds the
 git index, the rest hold, finish their files and say "done", and that tab commits the whole tree once and sends the hash.
-Not ported: Lectern's clean-up of old builds and caches, because Edgewise produces none.
+Not ported: Lectern's clean-up of old builds and caches, because Lemma produces none.
 
 ## "im going to sleep"
 Or any message saying Rassam is going to sleep. Answer every open question with the recommended option. Do not stop to ask

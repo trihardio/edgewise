@@ -1,0 +1,5 @@
+heavy: 2 jobs are running, waiting for a turn
+pairs 18758 titles 18399 companies 871
+0 10924 155 s
+retry 503 Code: 209. DB::NetException: Timeout exceeded while reading from socket (peer: 202.184.40.235:57443, local: 172.31.3.236:443, 30000 ms). (SOCKET_TIMEOUT) (version 27.1.1.1760 (official build))
+

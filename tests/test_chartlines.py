@@ -1,7 +1,7 @@
 """ta/chartlines.py: trend lines by rule (tangent under the swing lows), channel, double top, RSI divergence."""
 import numpy as np
 
-from edgewise.ta import chartlines as cl
+from lemma.ta import chartlines as cl
 
 N = 140
 K = np.arange(N)

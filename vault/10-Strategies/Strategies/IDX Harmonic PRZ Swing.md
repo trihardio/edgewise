@@ -81,5 +81,5 @@ design set 69 trades. Holdout batch D (9 out-of-sample trades), whole-window C (
 to be useful by Rassam's 2026-11-28 rule (a strategy with few trades is useless).
 
 ## Concepts used (linked 2026-12-05)
-From the rules' DSL calls, joined to the concept library (`config/concepts.yaml`, `python -m edgewise concepts`).
+From the rules' DSL calls, joined to the concept library (`config/concepts.yaml`, `python -m lemma concepts`).
 - `strategies/idx-harmonic-prz-swing-v2.yaml`: [[Time-Series Momentum]] · [[High-Volume Return Premium]] · [[Market Breadth]]

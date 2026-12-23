@@ -11,7 +11,7 @@ from statistics import NormalDist
 
 import pytest
 
-from edgewise.forwardtest import bot, broker, options
+from lemma.forwardtest import bot, broker, options
 
 FRI = datetime(2026, 12, 18, tzinfo=UTC)          # a Friday
 NEXT = FRI + timedelta(days=7)                    # its expiry week: Friday 2026-12-25

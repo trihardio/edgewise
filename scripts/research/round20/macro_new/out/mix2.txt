@@ -1,0 +1,30 @@
+(8081, 396) missing at 2x 0 {'fx': 105, 'crops': 80, 'leads': 72, 'rates': 52, 'gas': 39, 'ship': 24, 'rupiah': 14, 'oil': 10}
+                              chain  04-09  10-17  18-26  23-26  2xcost
+all                            0.39   0.73  -0.05   0.49   0.13   -0.26
+all, weight by Sharpe          0.55   0.77   0.21   0.71   0.57    0.12
+positive                       0.59   0.62   0.20   0.92   0.73    0.11
+positive, weight by Sharpe     0.71   0.75   0.32   1.09   0.99    0.26
+best third                     0.64   0.86   0.29   0.76   0.55    0.26
+best third, weight by Sharpe   0.85   1.06   0.52   0.99   0.86    0.52
+best one                       0.25   0.04  -0.16   0.78   0.56    0.09
+best one, weight by Sharpe     0.47   0.15   0.16   1.05   1.25    0.30
+picked {2008: 'best third, weight by Sharpe', 2009: 'best third, weight by Sharpe', 2010: 'best third, weight by Sharpe', 2011: 'best third, weight by Sharpe', 2012: 'best third, weight by Sharpe', 2013: 'best third, weight by Sharpe', 2014: 'best third, weight by Sharpe', 2015: 'best third, weight by Sharpe', 2016: 'best third, weight by Sharpe', 2017: 'best third, weight by Sharpe', 2018: 'best third, weight by Sharpe', 2019: 'best third, weight by Sharpe', 2020: 'best third, weight by Sharpe', 2021: 'best third, weight by Sharpe', 2022: 'best third, weight by Sharpe', 2023: 'best third, weight by Sharpe', 2024: 'best third, weight by Sharpe', 2025: 'best third, weight by Sharpe', 2026: 'best third, weight by Sharpe'}
+procedure chosen each January [0.68 0.14 0.52 0.99 0.86] 2x 0.36
+        chain  04-09  10-17  18-26  23-26  2xcost  bestone
+crops   -0.01  -0.70  -0.33   0.54   0.32   -0.39    -0.24
+fx       0.62   0.96   0.47   0.48   1.51    0.32     0.70
+gas      0.39   0.28   0.28   0.59   0.12    0.32     0.20
+leads    0.61    NaN   0.41   0.72  -0.02    0.48     0.50
+oil     -0.67    NaN    NaN  -0.67   0.15   -0.71    -0.67
+rates   -0.28   0.19  -0.38  -0.50  -0.60   -0.47    -0.31
+rupiah   0.17    NaN   0.18   0.16   0.06    0.17     0.11
+ship     0.65    NaN   0.26   0.86   0.58    0.43     0.35
+        crops    fx   gas  leads   oil  rates  rupiah  ship
+crops    1.00 -0.01  0.01   0.04 -0.08   0.00    0.02  0.00
+fx      -0.01  1.00 -0.01  -0.05 -0.04   0.08   -0.04 -0.09
+gas      0.01 -0.01  1.00   0.06 -0.06   0.02   -0.02  0.00
+leads    0.04 -0.05  0.06   1.00 -0.24   0.06    0.05  0.46
+oil     -0.08 -0.04 -0.06  -0.24  1.00  -0.01   -0.06 -0.04
+rates    0.00  0.08  0.02   0.06 -0.01   1.00   -0.03  0.04
+rupiah   0.02 -0.04 -0.02   0.05 -0.06  -0.03    1.00  0.08
+ship     0.00 -0.09  0.00   0.46 -0.04   0.04    0.08  1.00

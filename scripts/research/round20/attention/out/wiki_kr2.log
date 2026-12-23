@@ -1,0 +1,8 @@
+0 628 467021 1.5 MB 53.3 s
+120 386 451665 1.2 MB 37.2 s
+240 386 322749 0.9 MB 64.1 s
+retry IncompleteRead(0 bytes read)
+retry 503 Code: 209. DB::NetException: Timeout exceeded while reading from socket (peer: 202.184.40.235:56201, local: 172.31.3.236:443, 30000 ms). (SOCKET_TIMEOUT) (version 27.1.1.1760 (official build))
+
+360 774 414276 1.4 MB 244.9 s
+done 1655711 479 2015-05-02 00:00:00 2026-12-23 00:00:00

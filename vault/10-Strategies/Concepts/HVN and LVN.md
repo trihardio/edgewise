@@ -22,7 +22,7 @@ How traders use them (the folklore, tested below):
 - An **LVN** is a "fast lane": price moves quickly through it toward the next HVN. A level that holds at an LVN marks
   a rejection. Stops go beyond an LVN; targets sit at the next HVN.
 
-## Objective detection rule (as Edgewise measures it)
+## Objective detection rule (as Lemma measures it)
 1. Composite profile of the bars *before* the decision (here: the previous 30 days of 1h bars), 80 rows over its range.
    Each bar's volume is spread evenly over the rows its high–low touched.
 2. Smooth over 3 rows.

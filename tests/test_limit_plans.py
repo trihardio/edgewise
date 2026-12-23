@@ -6,12 +6,12 @@ import pandas as pd
 import pytest
 from fastapi.testclient import TestClient
 
-import edgewise.api.app as api
-from edgewise.backtest import grade
-from edgewise.forwardtest import brief, broker, setups
-from edgewise.research.structure_map import open_gaps
-from edgewise.screener import limits, scan, today
-from edgewise.ta import zones
+import lemma.api.app as api
+from lemma.backtest import grade
+from lemma.forwardtest import brief, broker, setups
+from lemma.research.structure_map import open_gaps
+from lemma.screener import limits, scan, today
+from lemma.ta import zones
 
 T = 60 * 16_666_667
 COIN = "BINANCE:AAAUSDT.P"

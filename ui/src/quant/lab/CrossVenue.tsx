@@ -1,7 +1,7 @@
 // Quant > Models > Cross-venue: Polymarket's "largest company" odds beside a stock-side model of the same six companies.
 // The model runs correlated market caps to the resolution close and gives each company's chance of being the largest;
 // the edge is Polymarket's YES price minus that chance, de-meaned and z-scored on a rolling window.
-// Data: /api/lab/crossvenue/* (src/edgewise/api/lab_crossvenue.py; maths in src/edgewise/quant/crossvenue.py). It claims no
+// Data: /api/lab/crossvenue/* (src/lemma/api/lab_crossvenue.py; maths in src/lemma/quant/crossvenue.py). It claims no
 // edge: the numbers ignore Polymarket's fees and spread and the model's own error, and the last panel measures what followed.
 import { useState } from 'react'
 import { api, request, useQuery } from '../../api'

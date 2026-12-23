@@ -1,0 +1,18 @@
+new 2new_150 0 mean of three                   sr 0.56 cagr   4.8 dd 27.2 vol  9.0 | 22:-10 23:-11 24:+7 25:+43 26:+3
+new 2new_150 3000 mean of three                sr 0.43 cagr   3.6 dd 19.3 vol  9.1 | 22:-8 23:+0 24:+8 25:+11 26:+7
+new 11new_150 0 mean of three                  sr-0.14 cagr  -1.6 dd 22.0 vol  9.1 | 22:-8 23:-7 24:-6 25:+5 26:+9
+new 11new_150 3000 mean of three               sr-0.19 cagr  -2.3 dd 24.5 vol  9.9 | 22:-2 23:-12 24:-4 25:+7 26:+1
+new 11new_150 6000 mean of three               sr 0.35 cagr   3.0 dd 19.5 vol 10.1 | 22:-8 23:-7 24:+16 25:+21 26:-3
+new 11new_150 9000 mean of three               sr-0.29 cagr  -3.8 dd 42.0 vol 11.3 | 22:-17 23:-24 24:+0 25:+16 26:+12
+new 31new_150 0 mean of three                  sr-0.31 cagr  -3.4 dd 26.5 vol  9.8 | 22:-10 23:-11 24:-2 25:+10 26:-2
+new 31new_150 3000 mean of three               sr-0.14 cagr  -1.8 dd 23.3 vol  9.6 | 22:-2 23:+1 24:-8 25:+0 26:+0
+new 31new_150 6000 mean of three               sr-0.08 cagr  -1.2 dd 33.1 vol  9.6 | 22:-11 23:-19 24:+5 25:+18 26:+6
+new 31new_150 9000 mean of three               sr 0.14 cagr   0.9 dd 18.3 vol  9.8 | 22:-5 23:+1 24:-4 25:+11 26:+2
+new 32new_150 0 mean of three                  sr-0.19 cagr  -2.1 dd 24.5 vol  8.9 | 22:-6 23:-13 24:-1 25:+8 26:+3
+new 32new_150 3000 mean of three               sr-0.20 cagr  -2.4 dd 22.4 vol 10.1 | 22:-10 23:-8 24:+6 25:+4 26:-2
+new 32new_150 6000 mean of three               sr 0.50 cagr   4.6 dd 16.9 vol 10.0 | 22:-9 23:+4 24:-3 25:+29 26:+5
+new 32new_150 9000 mean of three               sr 0.44 cagr   3.6 dd 20.9 vol  8.8 | 22:-10 23:+1 24:-1 25:+23 26:+8
+new rolling choice 1x cost                     sr 0.26 cagr   2.7 dd 22.2 vol 13.9 | 22:-10 23:-5 24:+7 25:+17 26:+6
+['slow5 band0', 'slow1 band0.004 full', 'slow5 band0.004 edge', 'slow5 band0.004 edge', 'slow1 band0.002 full'] median setting 0.41 December 0.48
+new rolling choice 2x cost                     sr-0.04 cagr  -1.4 dd 33.3 vol 13.7 | 22:-13 23:-13 24:+3 25:+15 26:+4
+['slow5 band0', 'slow1 band0.004 full', 'slow5 band0.004 edge', 'slow5 band0.004 edge', 'slow5 band0.004 edge'] median setting 0.02 December 1.64

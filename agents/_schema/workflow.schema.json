@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Edgewise workflow (workflows/<id>.yaml)",
+  "title": "Lemma workflow (workflows/<id>.yaml)",
   "type": "object",
   "required": ["id", "name", "steps"],
   "properties": {

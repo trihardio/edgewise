@@ -42,8 +42,8 @@ outside the US is done through CFDs.
   the regulator's own list.
 - **US:** retail CFDs are not offered to US residents (general knowledge, not re-checked today).
 
-## CFD price vs what Edgewise charts
-Edgewise's gold is **COMEX gold futures** (`COMEX:GC1!`, Yahoo GC=F), because Yahoo has no spot XAU/USD (see
+## CFD price vs what Lemma charts
+Lemma's gold is **COMEX gold futures** (`COMEX:GC1!`, Yahoo GC=F), because Yahoo has no spot XAU/USD (see
 [[Commodities]]). A XAUUSD CFD quotes **spot**. The two differ by the futures basis, which comes from the cost of carry
 and shrinks as the contract nears expiry.
 
@@ -63,11 +63,11 @@ so negative readings are partly that, not spot. Jumps are gaps in the data.
 
 **In practice:** when you trade a XAUUSD CFD off levels drawn on `COMEX:GC1!`, shift them by the current basis. Or
 chart `BINANCE:XAUUSDT.P` / `BYBIT:XAUUSDT.P`: they track spot and trade 24/7, but they are crypto-exchange perpetuals
-with funding, not your broker's quote. Forex CFDs track spot pairs, which is what Edgewise's `FX:` symbols are, so there
+with funding, not your broker's quote. Forex CFDs track spot pairs, which is what Lemma's `FX:` symbols are, so there
 the levels carry over directly (spreads aside).
 
-## Edgewise rules for CFD trades
-- Live order execution is off; Edgewise plans and tracks, it never sends an order.
+## Lemma rules for CFD trades
+- Live order execution is off; Lemma plans and tracks, it never sends an order.
 - Size every trade by `config/risk.yaml → risk_per_trade_pct` (risk at the stop), whatever leverage the broker
   allows. `max_leverage_forex` and `max_leverage_commodity` are 1 (PLACEHOLDER) until Rassam decides otherwise.
 - A CFD trade plan states the leverage used and the overnight financing if the trade can be held past the rollover.

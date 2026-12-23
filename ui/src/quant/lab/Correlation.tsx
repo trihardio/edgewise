@@ -1,5 +1,5 @@
 // Quant → Models → Correlation: a live Pearson correlation matrix of returns across markets, a tape of the ticks behind it,
-// and where every symbol's bars come from. Maths, window rules and the stale-market rule: src/edgewise/quant/corr.py.
+// and where every symbol's bars come from. Maths, window rules and the stale-market rule: src/lemma/quant/corr.py.
 // The matrix is rebuilt by the server once a minute; the tape is the live feed (lib/livefeed.ts).
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { request, useQuery } from '../../api'

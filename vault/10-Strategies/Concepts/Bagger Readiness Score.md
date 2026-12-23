@@ -3,7 +3,7 @@ type: concept
 status: draft
 family: Quant
 aliases: ['Readiness checklist', 'Road to Bagger', 'Component rating', 'Multibagger checklist']
-detector: edgewise.research.quality:assess
+detector: lemma.research.quality:assess
 tags: [concept, quant, fundamentals, checklist]
 source: claude
 updated: 2026-11-26
@@ -20,7 +20,7 @@ It is a way to **read** the checks, not a signal. Nothing here shows that a high
 return.
 
 ## Objective detection rule
-`edgewise.research.quality.assess` scores each dimension it has data for from 1 (weak) to 5 (strong):
+`lemma.research.quality.assess` scores each dimension it has data for from 1 (weak) to 5 (strong):
 
 | Dimension | Rule |
 |---|---|
@@ -35,11 +35,11 @@ A dimension with no data is left out and the maximum shrinks with it. The memos'
 franchise, governance, catalysts) are **not** scored by code; the Research Analyst writes them with evidence.
 
 ## Parameters
-The cut points in the table. They are Edgewise's own choices, adapted from the two memos.
+The cut points in the table. They are Lemma's own choices, adapted from the two memos.
 
 ## Variants and where schools disagree
 - The memos weight dimensions by judgement. INOV's printed 6.2 is not the plain average of its eight scores (that is
-  5.7), and the weights are not given. Edgewise uses equal weights and prints every dimension so the reader can
+  5.7), and the weights are not given. Lemma uses equal weights and prints every dimension so the reader can
   re-weight.
 - Piotroski's F-score (nine yes/no accounting tests) is the published relative of this idea; see
   [[Quality and Profitability]].
@@ -57,7 +57,7 @@ The cut points in the table. They are Edgewise's own choices, adapted from the t
   175 on 20 November (high 191) after one close below the 118 support; VIVA (13 of 35, "watchlist,
   wait for proof") was -33.3% from 42. Two stocks are an anecdote, not a test. What can be said: the memo that
   graded low also told the reader not to buy.
-- VIVA scored by Edgewise on 2026-11-26: 10 of 30.
+- VIVA scored by Lemma on 2026-11-26: 10 of 30.
 
 ## Data required
 Yahoo Finance statements; the exchange's daily prices.
@@ -68,7 +68,7 @@ Yahoo Finance statements; the exchange's daily prices.
 
 ## Connections (2026-11-27)
 - **Fat tails:** the technical grade reads closes against averages. In [[2026-11-27 Time-series tests on IDX]] all 165 liquid IDX stocks reject normality (median excess kurtosis 6.8), so one gap day can move a grade. See [[Fat Tails and Jarque-Bera]]. Read the grade as a snapshot, not a trend.
-- **Trials:** the cut points are Edgewise's own choices. If the score is ever backtested, every cut point tried counts as a trial. See [[Deflated Sharpe Ratio and Backtest Overfitting]] and [[Probability and Statistics for Trading]].
+- **Trials:** the cut points are Lemma's own choices. If the score is ever backtested, every cut point tried counts as a trial. See [[Deflated Sharpe Ratio and Backtest Overfitting]] and [[Probability and Statistics for Trading]].
 - **Breadth of bets:** six dimensions that move together act like fewer than six independent checks (hypothesis, not measured). The idea is in [[Fundamental Law of Active Management]].
 - **Overlap with a tested idea:** the top technical grade (within 15% of the 250-session high) is close to [[52-Week High Anchoring]]. That idea is measured only as the 52-Week High strategies, not as a grade.
 - **Veto, not confirm:** a low Earnings quality or Balance sheet grade can veto a long on an IDX small cap. Status: hypothesis. The note says the score cannot be backtested (no point-in-time fundamentals), so it never confirms an entry.

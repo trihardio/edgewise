@@ -33,9 +33,9 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from edgewise.data.market import DataError, load_ohlcv
-from edgewise.ta import library as lib
-from edgewise.ta.indicators import atr, rsi, sma
+from lemma.data.market import DataError, load_ohlcv
+from lemma.ta import library as lib
+from lemma.ta.indicators import atr, rsi, sma
 
 CACHE = ROOT / "data/cache/learn/stochastic"
 OUT = ROOT / "vault/10-Strategies/assets/concepts/learn-stochastic.json"

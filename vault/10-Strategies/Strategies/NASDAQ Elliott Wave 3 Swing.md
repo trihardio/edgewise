@@ -43,7 +43,7 @@ with this in mind.
 ## Evidence
 - YAML header: no published test shows wave counts predict returns. The vault treats waves as a way to name structure,
   not as a signal.
-- [[Elliott Wave]] note: no peer-reviewed evidence of predictive power was found, and Edgewise has not tested it. The
+- [[Elliott Wave]] note: no peer-reviewed evidence of predictive power was found, and Lemma has not tested it. The
   count depends entirely on the zigzag size, and most published counts are revised as price moves. This strategy uses
   only confirmed swings, so it does not repaint. It does not check wave 3 length, wave 4 or wave 5. It tests only the
   wave-2 depth and the break.

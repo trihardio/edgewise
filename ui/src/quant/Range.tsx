@@ -1,6 +1,6 @@
 // Quant → Volatility: tomorrow's high-low range forecast and an interactive position-size table built on it.
-// Forecast and out-of-sample record: src/edgewise/quant/range.py (vault note "Range Forecast"). The sizes come from the
-// server (edgewise.portfolio.risk.range_size), which applies config/risk.yaml; this file only draws them. Nothing here
+// Forecast and out-of-sample record: src/lemma/quant/range.py (vault note "Range Forecast"). The sizes come from the
+// server (lemma.portfolio.risk.range_size), which applies config/risk.yaml; this file only draws them. Nothing here
 // sends an order.
 import { useRef, useState } from 'react'
 import { api, useQuery, type Market, type QuantRange, type RangeSize } from '../api'

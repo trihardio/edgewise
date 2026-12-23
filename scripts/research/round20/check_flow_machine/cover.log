@@ -1,0 +1,20 @@
+members json 2020-02 2026-11 | panel 2020-01-01 2026-11-30 682
+oi_last first 2021-12-01 last 2026-10-31
+  in the daily top 100, 2022 to Oct 2026: member has value 0.999 | not member, enters next month 0.983 | not member, does not enter 0.000 | share of top-100 coin-days: member 0.872, enters next 0.078, neither 0.050
+oiv_last first 2021-12-01 last 2026-10-31
+  in the daily top 100, 2022 to Oct 2026: member has value 0.999 | not member, enters next month 0.983 | not member, does not enter 0.000 | share of top-100 coin-days: member 0.872, enters next 0.078, neither 0.050
+ls_mean first 2021-12-01 last 2026-10-31
+  in the daily top 100, 2022 to Oct 2026: member has value 0.988 | not member, enters next month 0.981 | not member, does not enter 0.000 | share of top-100 coin-days: member 0.872, enters next 0.078, neither 0.050
+tta_mean first 2021-12-01 last 2026-10-31
+  in the daily top 100, 2022 to Oct 2026: member has value 0.814 | not member, enters next month 0.809 | not member, does not enter 0.000 | share of top-100 coin-days: member 0.872, enters next 0.078, neither 0.050
+ttp_mean first 2021-12-01 last 2026-10-31
+  in the daily top 100, 2022 to Oct 2026: member has value 0.814 | not member, enters next month 0.809 | not member, does not enter 0.000 | share of top-100 coin-days: member 0.872, enters next 0.078, neither 0.050
+      member  leaky  missing
+time                        
+2020   0.000  0.000    1.000
+2021   0.081  0.004    0.919
+2022   0.946  0.072    0.071
+2023   0.999  0.071    0.028
+2024   1.000  0.069    0.036
+2025   1.000  0.083    0.070
+2026   0.910  0.084    0.192

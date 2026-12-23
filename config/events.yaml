@@ -1,4 +1,4 @@
-# "Coming up" in the top bar (src/edgewise/events.py): the next events that move markets, with a countdown.
+# "Coming up" in the top bar (src/lemma/events.py): the next events that move markets, with a countdown.
 # Sources: the FOMC dates below, this week's Forex Factory export (the Quant release calendar), and `manual:` entries.
 # No AI. An event with a stream link shows a red LIVE badge while its window is open; the badge comes from the clock,
 # not from the stream: the link opens the official page, which says whether it is broadcasting.
@@ -39,3 +39,17 @@ fomc:
 #     minutes: 30
 #     url: https://www.whitehouse.gov/live/
 manual: []
+
+# The pop-up with a ding, on every screen (src/lemma/top_alerts.py). Only what can move every market: keep this list short.
+# Titles start with the currency, as the feed writes them ("USD Core CPI m/m"). Entries under `manual:` always pop up.
+top:
+  lead_minutes: 10
+  events:
+    - {label: CPI, match: [usd cpi, usd core cpi], note: US consumer prices. Every market can jump in both directions.}
+    - {label: PPI, match: [usd ppi, usd core ppi], note: US producer prices, an early look at inflation.}
+    - {label: PCE inflation, match: [usd pce, usd core pce], note: The inflation figure the US central bank watches most.}
+    - {label: US jobs report, match: [usd non-farm employment change], note: Every market can jump in both directions.}
+    - {label: Fed rate decision, match: [fomc rate decision, fomc statement, usd federal funds rate], note: The US central bank sets its interest rate.}
+    - {label: Fed press conference, match: [fomc press conference], note: The Fed chair explains the decision. Prices often turn while they speak.}
+    - {label: Fed chair speech, match: [fed chair], note: One sentence about interest rates can move every market.}
+    - {label: Bank of Japan rate decision, match: [jpy boj policy rate], note: A surprise here can hit crypto and stocks at once.}

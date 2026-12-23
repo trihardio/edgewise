@@ -1,0 +1,107 @@
+// A paper strategy that is code, not a rule file (round 19 on): what it does, what its test made and what its own paper
+// account has made since. Figures from /api/paper-books. It cannot be edited or run from here, so it has no such buttons.
+import type { CodedStrategy } from '../api'
+import { Info, Seal, Term } from '../components/ui'
+import { fmtDate, fmtNum, fmtPct, tone } from '../lib/format'
+
+export const BOOK_KEY = 'book:' // the store keeps one picked strategy: a file path, or this and the book's rule
+
+const MARKET = { idx: 'IDX stocks', us: 'US stocks', crypto: 'Crypto' } as const
+const STATE: Record<string, string> = { running: 'Running', waiting: 'Waiting for its first trading day', killed: 'Stopped at its loss limit' }
+export const stateWord = (s: string) => STATE[s] ?? s
+
+export function BookView({ b, tz }: { b: CodedStrategy; tz: string }) {
+  const widest = Math.max(...b.years.map((y) => Math.abs(y.ret_pct)), 1)
+  const t = b.tested
+  return (
+    <section className="panel tt-mid" aria-label={`Strategy: ${b.name}`}>
+      <header className="pstrat-head">
+        <span className="ts-grade" data-grade={b.grade} aria-label={`Grade ${b.grade}`}>{b.grade}</span>
+        <div>
+          <h2>{b.name}</h2>
+          <p className="mute">{MARKET[b.market]} · Round {b.round} · {stateWord(b.state)}</p>
+        </div>
+      </header>
+      <p className="pstrat-what selectable">{b.what}</p>
+      <p className="pstrat-warn selectable"><b>Watch out:</b> {b.warning}</p>
+      {b.error && <p className="pstrat-warn ts-err" role="alert">Its last run failed: {b.error}</p>}
+
+      <div className="pstrat-cols">
+        <section>
+          <h3 className="label">On paper now</h3>
+          <dl>
+            <div className="kv"><dt>Return so far</dt><dd className={`num ${tone(b.return_pct)}`}>{fmtPct(b.return_pct)}</dd></div>
+            <div className="kv"><dt>Account</dt><dd className="num">{fmtNum(b.equity, 0)} {b.currency}</dd></div>
+            <div className="kv"><dt>Worst fall so far</dt><dd className="num">{fmtNum(b.max_drawdown_pct, 2)}%</dd></div>
+            {b.halt_pct !== null && <div className="kv"><dt>Stops for good at a fall of</dt><dd className="num">{fmtNum(b.halt_pct, 0)}%</dd></div>}
+            <div className="kv"><dt>Open positions</dt><dd className="num">{b.n_positions}</dd></div>
+            {b.n_orders > 0 && <div className="kv"><dt>Orders waiting</dt><dd className="num">{b.n_orders}</dd></div>}
+            {b.closed !== null && <div className="kv"><dt>Closed trades</dt><dd className="num">{b.closed}</dd></div>}
+            <div className="kv"><dt>Started</dt><dd className="num">{b.since ? fmtDate(b.since, tz) : 'not yet'}</dd></div>
+          </dl>
+        </section>
+        <section>
+          <h3 className="label">In the test, after costs <Info label="Where these come from">A second reviewer rebuilt the strategy from its rules. These are the reviewer's figures, not the ones first claimed.</Info></h3>
+          <dl>
+            <div className="kv"><dt>Return a year</dt><dd className={`num ${tone(t.year_pct)}`}>{fmtPct(t.year_pct, 1)}</dd></div>
+            <div className="kv"><dt><Term k="drawdown">Worst fall</Term></dt><dd className="num">{fmtNum(t.max_drawdown_pct, 1)}%</dd></div>
+            <div className="kv"><dt><Term k="sharpe">Sharpe</Term></dt><dd className="num">{fmtNum(t.sharpe, 2)}</dd></div>
+          </dl>
+          <p className="side-note mute">{t.window}{t.note ? `. ${t.note}` : ''}</p>
+        </section>
+      </div>
+
+      <section className="pstrat-block">
+        <h3 className="label">Test return, year by year</h3>
+        <ol className="pstrat-years">
+          {b.years.map((y) => (
+            <li key={y.year}>
+              <span className="num mute">{y.year}</span>
+              <span className="pstrat-bar" aria-hidden="true"><i data-loss={y.ret_pct < 0 || undefined} style={{ width: `${(100 * Math.abs(y.ret_pct)) / widest}%` }} /></span>
+              <b className={`num ${tone(y.ret_pct)}`}>{fmtPct(y.ret_pct, 1)}</b>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="pstrat-block">
+        <h3 className="label">Open positions</h3>
+        {b.positions.length === 0
+          ? <p className="side-note mute">None yet. {b.n_orders > 0 ? `${b.n_orders} orders fill at the next session.` : 'It buys or sells when its rule fires.'}</p>
+          : <>
+              <ul className="pstrat-pos num">
+                {b.positions.map((p) => (
+                  <li key={`${p.symbol}:${p.side}`}>
+                    <span>{p.symbol?.split(':').pop()}</span><span className="mute">{p.side}</span>
+                    <b>{p.weight === null ? '' : `${fmtNum(Math.abs(p.weight) * 100, 1)}%`}</b>
+                  </li>
+                ))}
+              </ul>
+              {b.n_positions > b.positions.length && <p className="side-note mute">The first {b.positions.length} of {b.n_positions}.</p>}
+            </>}
+      </section>
+    </section>
+  )
+}
+
+export function BookChecks({ b }: { b: CodedStrategy }) {
+  const ok = b.checks.filter((c) => c.ok).length
+  return (
+    <aside className="panel tt-side" aria-label="Why it has this grade">
+      <h2 className="panel-head">Why grade {b.grade}<small className="num">{ok}/{b.checks.length}</small></h2>
+      <ul className="pstrat-checks">
+        {b.checks.map((c) => (
+          <li className="gate" key={c.label}>
+            <Seal on={c.ok} />
+            <span>{c.label}<span className="sr-only">{c.ok ? ', passed' : ', not passed'}</span></span>
+            <b className="num">{c.value}</b>
+          </li>
+        ))}
+      </ul>
+      <p className="side-note mute">
+        All five give an A (Sharpe 1.5 or better) or a B. One miss is a C, two are a D. Missing either of the last two is a D by itself.
+      </p>
+      <p className="side-note mute">This rule was written after the results were known. It sorts the list; only the paper account can prove a strategy.</p>
+    </aside>
+  )
+}

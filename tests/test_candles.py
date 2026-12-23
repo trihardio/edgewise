@@ -5,8 +5,8 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from edgewise.strategies.expr import Evaluator
-from edgewise.ta import candles, harmonic, library, lines
+from lemma.strategies.expr import Evaluator
+from lemma.ta import candles, harmonic, library, lines
 
 # 20 small falling candles: close 200, 198, ... 162. Each (open, high, low, close).
 DOWN = [(201 - 2 * i, 202 - 2 * i, 199 - 2 * i, 200 - 2 * i) for i in range(20)]

@@ -33,7 +33,7 @@ It is the bridge to [[Stochastic Calculus for Trading]].
 **Optimisation (Kelly):** choose the fraction f that maximises expected log growth E[ln(1 + f·R)].
 - A bet that wins b times the stake with probability p, else loses the stake: f* = p − (1 − p) / b.
 - A continuous asset with excess drift μ and volatility σ: f* = μ / σ² (as leverage).
-Example: p = 0.45, b = 2 gives f* = 0.45 − 0.55 / 2 = **0.175** (17.5% of equity at risk). Half Kelly = 8.75%. Edgewise
+Example: p = 0.45, b = 2 gives f* = 0.45 − 0.55 / 2 = **0.175** (17.5% of equity at risk). Half Kelly = 8.75%. Lemma
 caps risk at `config/risk.yaml → risk_per_trade_pct` = **1.0%**: the hard limit wins. Kelly assumes you know p and b
 exactly, and you never do.
 
@@ -60,13 +60,13 @@ Greeks are local: true for small moves, then they change (gamma changes delta, t
 estimated inputs over-bets.
 
 ## Data required
-None for the maths; option chains for real Greeks (Edgewise has no options data yet).
+None for the maths; option chains for real Greeks (Lemma has no options data yet).
 
 ## Used by
 - Trade Planner position-sizer (risk per trade, R multiples); future options work.
 
 ## Connections (2026-11-27)
 - **Kelly:** the f* formulas here are the base of [[Kelly Criterion]]. The note's own warning is that estimated inputs over-bet, and `risk.yaml` caps risk per trade at 1.0%, which wins over Kelly.
-- **Volatility sizing:** f* = mu / sigma^2 is a leverage rule that falls as volatility rises. That is the idea behind [[Volatility Targeting and Managed Portfolios]]. Whether it adds return is disputed (see [[Range Forecast]]); Edgewise claims better stops, not more return.
+- **Volatility sizing:** f* = mu / sigma^2 is a leverage rule that falls as volatility rises. That is the idea behind [[Volatility Targeting and Managed Portfolios]]. Whether it adds return is disputed (see [[Range Forecast]]); Lemma claims better stops, not more return.
 - **Estimation error:** mu is the hard input. [[Probability and Statistics for Trading]] shows BTC's mean day at t = 1.30 after nine years. Plugging that mu into Kelly would be mostly noise.
-- **Use:** Kelly is a ceiling that can veto a large size, never a reason to size up. Any market. Status: the maths is checked (worked example); the sizing rule is not backtested in Edgewise.
+- **Use:** Kelly is a ceiling that can veto a large size, never a reason to size up. Any market. Status: the maths is checked (worked example); the sizing rule is not backtested in Lemma.

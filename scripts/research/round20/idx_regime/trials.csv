@@ -1,0 +1,24 @@
+family,versions,best,median,measure
+each of 533 states as the entry gate of the leaders rule,535,2.18,1.85,"Sharpe, 2008-26, full sample"
+"score as entry gate or forced exit, three stock rankings",2232,2.19,1.16,"Sharpe, 2008-26, full sample"
+veto on new buys when yields rise or the rupiah falls,2664,2.27,1.55,"Sharpe, 2008-26, full sample"
+size of new positions by score,1200,2.25,1.83,"Sharpe, 2008-26, full sample"
+"trailing line by score, follow-through and foreign-flow gates",624,2.19,1.8,"Sharpe, 2008-26, full sample"
+wide baskets switched by the score,2016,1.48,0.6,"Sharpe, 2008-26, full sample"
+rotation between the four books and an off-asset,780,2.23,1.84,"Sharpe, 2011-26; books alone 2.02"
+533 single states timing the IHSG,533,0.38,-0.18,"Sharpe over cash, 2008-26; held 0.07"
+"533 single states switching the book mix, plus halves",533,2.57,1.65,"Sharpe, 2019-26; books alone 2.35"
+"533 states timing LQ45, top 45 and next 100",1599,0.59,-0.37,"Sharpe over cash, 2011-26"
+"EIDO long/flat and long/short, one-day and same-day fills",1466,0.37,-0.16,"Sharpe, 2011-26"
+rebound after a breadth washout,288,2.7,-0.2,t over 6 to 52 events; best equals random days
+"wide index-like baskets in the real engine, five set-ups",155,0.62,0.4,"chain, Sharpe; the same basket held 0.62"
+"49 dials on four index baskets, two off-assets, with baselines",424,0.54,0.2,"chain, Sharpe over cash"
+yearly voting of the best states,48,2.06,,chain; book mix alone 2.06
+"ridge, pair products, nearest days",32,,,chain; at best equal to the held asset
+fixed score sets on four books,104,2.17,2.0,Sharpe; books alone 2.02
+EIDO short as hedge,48,2.09,2.0,Sharpe; books alone 2.02
+"idle money in dollars, SPY, gold",42,2.2,2.0,Sharpe; money market 2.26
+rupiah bond trend,8,0.33,0.2,Sharpe over cash
+"nine Asian country ETFs by local yield, currency, momentum",71,0.42,,Sharpe over bills; held 0.34
+stock kinds by regime (no costs),19,,,description
+"switches on 59,287 signals of the house IDX rules",8,,,description

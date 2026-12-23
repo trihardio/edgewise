@@ -4,7 +4,7 @@ status: idea        # idea | spec | backtesting | rejected | forward-testing | l
 family:             # ICT | SMC | Orderflow | Classical | Quant | Hybrid
 markets: []         # idx | us | crypto
 timeframes: []
-code:               # src/edgewise/strategies/<family>/<name>.py
+code:               # src/lemma/strategies/<family>/<name>.py
 backtests: []
 tags: [strategy]
 source: claude

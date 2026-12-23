@@ -3,7 +3,7 @@ type: concept
 status: draft
 family: Quant
 aliases: ['Maximum Drawdown', 'Max Drawdown', 'MDD', 'Drawdown', 'Underwater curve', 'Time Under Water', 'Calmar ratio', 'Calmar', 'Ulcer index']
-detector: edgewise.backtest.metrics:stats, underwater_days (max_drawdown_pct, max_underwater_days)
+detector: lemma.backtest.metrics:stats, underwater_days (max_drawdown_pct, max_underwater_days)
 tags: [concept, quant, risk, drawdown, backtest-metrics]
 source: claude
 updated: 2026-12-05
@@ -74,7 +74,7 @@ window (full history, last 3 years), the limit.
 Equity or P&L per bar with dates, marked to market. For a bound, the list of trades with their R multiples.
 
 ## In Lemma
-**Shown:** Quant → Risk (round 9), for any Quant asset or IDX stock, from `src/edgewise/quant/risk.py`.
+**Shown:** Quant → Risk (round 9), for any Quant asset or IDX stock, from `src/lemma/quant/risk.py`.
 
 - **Gate.** `config/risk.yaml → backtest_gates.max_drawdown_pct: 25` is checked on the out-of-sample statistics
   (`backtest/metrics.py`, `gates()`). A second gate caps the Monte Carlo 95th percentile drawdown

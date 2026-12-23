@@ -24,7 +24,7 @@ Start free, upgrade only where data quality blocks a decision.
 | TradingView signals | TradingView alerts → webhook | See D-003 |
 | Maps in the UI (D-134) | NASA GIBS tiles: `VIIRS_Black_Marble` (2016) and `BlueMarble_ShadedRelief_Bathymetry`; Natural Earth 1:110m outline | GIBS is free with no key; both layers answered 200 with CORS open on 2026-12-01. Fetched only while the World screen shows Night or Satellite. The outline is public domain and kept in the app (via world-atlas 2.0.2). Pictures, not market data. |
 | Live prices (US, forex, futures, indices), US options with IV and Greeks, macro, economic calendar (2026-12-05) | [[LSE Data]] (London Strategic Edge, `lse-data` 3.0.3), free plan with a key | Off until `LSE_API_KEY` is set; no IDX; 60 calls a minute, one download at a time, 12.5M rows a day, ten years; CME and Nasdaq TotalView are paid. Personal use only, no redistribution. Live relay `/api/live/ws`, bot tools `lse_*`. Backtests do not read it. |
-| Prediction-market odds (2026-12-05) | Polymarket public APIs: `gamma-api.polymarket.com` (events), `clob.polymarket.com/prices-history` | Free, no key; plain "Edgewise" client. Quant > Models > Cross-venue and the `quant.crossvenue` tool. See the quirk below and [[Cross-venue mispricing]]. |
+| Prediction-market odds (2026-12-05) | Polymarket public APIs: `gamma-api.polymarket.com` (events), `clob.polymarket.com/prices-history` | Free, no key; plain "Lemma" client. Quant > Models > Cross-venue and the `quant.crossvenue` tool. See the quirk below and [[Cross-venue mispricing]]. |
 | Crypto order book and trades (2026-12-05) | Binance public websockets: spot `wss://stream.binance.com:9443/stream?streams=<sym>@depth20@100ms/<sym>@aggTrade`; USDT-M futures depth on `fstream.binance.com/public`, trades on `fstream.binance.com/market` | Free, in the browser. Top 20 levels as whole snapshots (not deltas), no order ids: Level 3 for stocks needs a paid feed. Quant > Models > Order flow ([[Order flow and market microstructure]]). |
 | IDX hourly and 1-minute history (2026-12-11, D-186) | Kaggle `muamkh/ihsgstockdata` (Yahoo-sourced, CC BY-NC 4.0, no login: `kaggle.com/api/v1/datasets/download/muamkh/ihsgstockdata?fileName=hourly/BBCA.csv` redirects to a signed file) | Hourly 2020-04-16 to 2023-01-06 (806 stocks), minutes 2021-11-01 to 2023-01-06 (787), unadjusted daily 2001-2023 (not fetched). Research only, in `data/cache/kaggle_ihsg/` (3.5 GB, not in git); fetch with `scripts/research/idx_round13/fetch_kaggle.py`, load with `kaggle_bars.py`. Not adjusted for dividends. The list is the January 2023 listing (no delisted names). |
 | Binance delisting notices (2026-12-07, D-173) | Binance announcement feed, undocumented public CMS API: `www.binance.com/bapi/composite/v1/public/cms/article/list/query?type=1&catalogId=161` (list) and `.../article/detail/query?articleCode=<code>` (text) | Free, no key; answers a plain client. Catalog 161 ("Delisting") starts 2022-02-17; 447 notices on 2026-12-07. `data/binance_notices.py`, read at most once a minute; feeds `delisting_notice()`. Rate limit unknown. See the quirk below |
@@ -46,14 +46,14 @@ Start free, upgrade only where data quality blocks a decision.
   ranked in the top 40 by volume. Coins are told apart by having a Binance USDT-M perpetual with `underlyingType` COIN
   (`fapi/v1/exchangeInfo`; INDEX and PREMARKET contracts exist too). Futures name some coins in thousands (1000PEPE =
   PEPE on spot). `data/crypto_universe.py`.
-- **Two names for one coin in Edgewise:** the crypto table and charts use the perpetual (`BINANCE:BTCUSDT.P`), batches
+- **Two names for one coin in Lemma:** the crypto table and charts use the perpetual (`BINANCE:BTCUSDT.P`), batches
   and the movers list the spot pair (`BINANCE:BTCUSDT`); strip `.P` before matching (screener/scan.py pump flags).
 - **Per-stock analysis sources (2026-11-25):** 19 `www.idx.id` endpoints checked live (company profile, financial-report
   xlsx, calendar, special notation, monitoring board, UMA, suspension, >1%/>5% holder files, free-float files, index
   constituents, broker list) plus Yahoo quirks for USD reporters (BUMI: `priceToBook` 30,999, no `Operating Cash Flow` row
   for direct-method filers). Details: [[IDX Stock Analysis Sources]].
 - **Google News RSS returns at most 100 headlines per query** (2026-11-25): one `when:90d` query for BUMI reached back only
-  one month. Edgewise asks week by week past 7 days (13 queries for 90 days; no BUMI week hit 100). 13 at once drew a rate
+  one month. Lemma asks week by week past 7 days (13 queries for 90 days; no BUMI week hit 100). 13 at once drew a rate
   limit, so at most 3 run in parallel. A search for the ticker alone misses most news ("AAPL" vs "Apple"): ask for both.
 - **"BUMI" also finds Bumi Atsiri (BUAT), another company**: a headline that names neither the ticker in capitals nor the
   company's core name ("Bumi Resources") is flagged `about: false` and left out of summaries (196 of 549 for BUMI).
@@ -63,14 +63,14 @@ Start free, upgrade only where data quality blocks a decision.
 - **The exchange's daily summary has no opening price for many stocks** (measured 2026-11-25 on `www.idx.id`
   `GetStockSummary`). `OpenPrice` is 0 on 94% of traded rows through Q3 2024 (only about 45 large names have one), 44%
   in Q1 2025 and about 24% now; among stocks trading Rp10bn or more a day it is 60 to 70% before 2025 and 2 to 4% since.
-  High, low and close are always given. Never read a zero open as "did not trade": check volume. Edgewise fills the
+  High, low and close are always given. Never read a zero open as "did not trade": check volume. Lemma fills the
   open from Yahoo's bar rescaled to the exchange's close (within half a tick on 99.7% of 299,560 rows with both) and
-  flags the rest (`open_known` in `src/edgewise/brief/data.py`). Reading a zero as "no trade" flattened 36% of liquid
+  flags the rest (`open_known` in `src/lemma/brief/data.py`). Reading a zero as "no trade" flattened 36% of liquid
   bars and went unnoticed for a day ([[IDX Brief Picks]], correction of 2026-11-25).
 - **Yahoo blanks option quotes overnight** (measured 2026-11-24 on `^NDX`): bid and ask were present at 23:30 UTC, 2.5
   hours after the US close, and all zero by 05:40 UTC. Its `impliedVolatility` column is then a placeholder (0.002 to
   0.5). Last-trade prices cannot replace the quotes: 2 of 16 expiries had enough trades in the session's last 90 minutes.
-  Fix in `src/edgewise/quant/vol.py`: save each live surface, serve the saved one with its time (D-037).
+  Fix in `src/lemma/quant/vol.py`: save each live surface, serve the saved one with its time (D-037).
 - **Yahoo's option `impliedVolatility` is jagged even with live quotes** (a 44% value between 28% neighbours on a
   144-day `^NDX` expiry): it comes from last trades. Solve from the bid/ask midpoint instead. `^SPX` chains had too few
   two-sided quotes to fit put-call parity.
@@ -150,7 +150,7 @@ Start free, upgrade only where data quality blocks a decision.
     no intraday). `GetBrokerSummary` on `www.idx.id` gives **market-wide** totals per broker (88 on 2026-11-24: volume,
     value, trade count; no direction, no per-stock split). Still not free: per-stock broker buy/sell, running trade, L2 depth.
 - **`www.idx.id`: the exchange's own daily summaries, free** (found and checked 2026-11-24, D-038). `www.idx.co.id` answers scripts
-  with HTTP 403; `www.idx.id` serves the same public site and answers a plain request (client named "Edgewise", no login, no special
+  with HTTP 403; `www.idx.id` serves the same public site and answers a plain request (client named "Lemma", no login, no special
   headers). **Rassam has not reviewed this source yet**: the endpoints are undocumented and their terms of use were not checked.
   - `/primary/TradingSummary/GetStockSummary?length=9999&start=0&date=YYYYMMDD`: one row per stock listed THAT day (756 on 2021-11-23,
     945 on 2026-11-23, so delisted stocks are in past days): `Previous` (the reference price, already adjusted for splits and rights),
@@ -160,7 +160,7 @@ Start free, upgrade only where data quality blocks a decision.
     where Yahoo's `^JKSE` bar has volume but no close (23 Nov 2026: official close 5,215.85).
   - `/primary/TradingSummary/GetBrokerSummary?...`: each broker's TOTAL value for the day only. No per-stock rows and no buy/sell split,
     so it is not a broker summary in the bandarmology sense.
-  - How Edgewise uses it (`src/edgewise/brief/data.py`): each date fetched once, one request a second, kept in
+  - How Lemma uses it (`src/lemma/brief/data.py`): each date fetched once, one request a second, kept in
     `data/cache/brief/idx_official.parquet` and `idx_index.parquet` (1,200 sessions from 2021-11-23, 982 stock codes). Prices are
     back-adjusted with `Previous` (172 corporate-action days); adjusted closes equal Yahoo's on all 1,200 sessions for BBCA and TLKM.
     Cash dividends are not adjusted.
@@ -202,12 +202,12 @@ Start free, upgrade only where data quality blocks a decision.
   traded; Big Money 5D 242.78M = Rp24.3B). RVOL: volume ÷ the 20-session average **including today** (TradingView's Volume MA) matches
   exactly (38,000,200 ÷ 35,930,740 = 1.0576).
 - **Forex and commodities on Yahoo (checked 2026-11-24 with yfinance in `.venv/bin/python`; see [[Forex]] and [[Commodities]]):**
-  - **No spot gold.** `XAUUSD=X` returns 0 bars; gold is COMEX front-month futures `GC=F` (87 hourly bars over 5 days). Edgewise maps `COMEX:GC1!` to it.
+  - **No spot gold.** `XAUUSD=X` returns 0 bars; gold is COMEX front-month futures `GC=F` (87 hourly bars over 5 days). Lemma maps `COMEX:GC1!` to it.
   - **Roll gaps.** Continuous front-month series (`GC=F`, `CL=F`, `SI=F`, ...) are not back-adjusted: price jumps at each contract roll (contango or backwardation), so a long daily backtest includes fake gaps. The largest 1d moves in `GC=F` over 2 years were 10.8% (2026-01-30), 6.1% and 5.9%; not all are rolls (unverified which). Check the roll dates before trusting a gap.
   - **FX volume is 0.** `EURUSD=X` hourly volume sums to 0, so volume, VWAP-by-volume, volume profile and RVOL mean nothing on FX (spot FX has no central tape). `GC=F` does carry volume (941,381 over 5 days of hourly bars).
   - **CME data is delayed.** yfinance `info["exchangeDataDelayedBy"]` is 10 (minutes) for `GC=F` (exchange CMX) and `CL=F`, 0 for `EURUSD=X`. This matches CME's own policy of quotes delayed at least 10 minutes (https://www.cmegroup.com/trading/about-quotes.html, https://www.cmegroup.com/market-data/delayed-quotes.html). Fine for research and forward tests, not for tick-accurate entries.
   - **Intraday history limits (`GC=F`; `EURUSD=X` similar):** 1m accepted for 8 days, refused for 60d (0 bars); 5m accepted for 60d (13,690 bars from 2026-09-15), refused for 90d; 1h accepted for 730d (13,764 bars from 2024-07-03), refused for 800d. `EURUSD=X` 1h for 730d gave 17,294 bars. Deeper history needs another source.
-  - **Daily bar quality by year (Yahoo, counted 2026-11-26 for [[Range Forecast]]).** Flat bars (High = Low) carry no range and are dropped, never read as zero range. `GC=F`: 90 to 121 flat bars a year from 2001 to 2007, 1 to 38 a year from 2008 to 2017, 35 in 2018, 28 in 2019, 2 in 2020, none from 2021, so gold starts 2020. `^JKSE`: every bar flat from 1990 to 1994 and 103 of 246 in 1995, so IHSG starts 1996. `^GSPC`: every bar flat from 1928 to at least 1938 (the count I read stopped there; the first clean year was not pinned down); Edgewise uses it from 1990, where the check found no bad year. `CL=F`: 2 bars in 2020 with a price at or below zero (the negative-oil days), dropped. `NQ=F`: 6 bars in 2003 with High or Low inside the open-close span. `ES=F`, `RTY=F`, `^NDX`, `BTC-USD`: clean. Yahoo's last `^JKSE` daily bar was one session behind on 2026-11-26 01:15 WITA (last bar 2026-11-24).
+  - **Daily bar quality by year (Yahoo, counted 2026-11-26 for [[Range Forecast]]).** Flat bars (High = Low) carry no range and are dropped, never read as zero range. `GC=F`: 90 to 121 flat bars a year from 2001 to 2007, 1 to 38 a year from 2008 to 2017, 35 in 2018, 28 in 2019, 2 in 2020, none from 2021, so gold starts 2020. `^JKSE`: every bar flat from 1990 to 1994 and 103 of 246 in 1995, so IHSG starts 1996. `^GSPC`: every bar flat from 1928 to at least 1938 (the count I read stopped there; the first clean year was not pinned down); Lemma uses it from 1990, where the check found no bad year. `CL=F`: 2 bars in 2020 with a price at or below zero (the negative-oil days), dropped. `NQ=F`: 6 bars in 2003 with High or Low inside the open-close span. `ES=F`, `RTY=F`, `^NDX`, `BTC-USD`: clean. Yahoo's last `^JKSE` daily bar was one session behind on 2026-11-26 01:15 WITA (last bar 2026-11-24).
   - **Crypto venues list gold and silver perps.** Binance and Bybit list `XAUUSDT.P` and `XAGUSDT.P` perpetuals that track spot gold and silver, with real volume and funding (listing seen in exchange product lists, not re-checked here: unverified). A 24/7 proxy for spot XAU/XAG; funding applies.
   - **Bybit's linear perps are not all coins (checked 2026-11-28, D-097).** `GET /v5/market/instruments-info?category=linear`
     returned 839 trading USDT perpetuals: 404 coins (`symbolType` ""), 110 "innovation" coins, 251 US stocks (`stock`,

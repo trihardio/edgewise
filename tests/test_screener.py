@@ -4,9 +4,9 @@ import pandas as pd
 import pytest
 from fastapi.testclient import TestClient
 
-import edgewise.api.app as api
-from edgewise import screener
-from edgewise.screener import crypto, stocks
+import lemma.api.app as api
+from lemma import screener
+from lemma.screener import crypto, stocks
 
 STEP = crypto.STEP_MS
 

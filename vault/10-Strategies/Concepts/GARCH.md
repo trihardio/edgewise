@@ -3,7 +3,7 @@ type: concept
 status: draft
 family: Quant
 aliases: ['GARCH(1,1)', 'GJR-GARCH', 'GJR', 'Volatility clustering', 'Leverage effect', 'News impact curve', 'Persistence']
-detector: edgewise.quant.garch (fit, filtered, term_structure, news_impact, var_test, walk_forward, score)
+detector: lemma.quant.garch (fit, filtered, term_structure, news_impact, var_test, walk_forward, score)
 tags: [concept, quant, volatility, garch]
 source: claude
 updated: 2026-12-05
@@ -75,7 +75,7 @@ news impact: h[t+1] as a function of e[t], h[t] held at the sample variance (GAR
 
 ## Data required
 Daily closes (high and low for the range proxy). Free: Yahoo Finance (IDX, US, forex, futures), Binance (crypto); LSE Data when `LSE_API_KEY` is set
-(`edgewise.data.lse.bars`). At least 500 returns plus 250 for the test. The bar of today is dropped while it forms.
+(`lemma.data.lse.bars`). At least 500 returns plus 250 for the test. The bar of today is dropped while it forms.
 
 ## Measured (2026-12-05)
 Read [[2026-12-05 GARCH forecasts, measured]] for the table. Short version: against the squared-return proxy the best GARCH variant beat
@@ -85,5 +85,5 @@ No trading edge is claimed: a better variance forecast is a sizing input, not a 
 
 ## Used by
 - Quant page, Models tab, GARCH (`ui/src/quant/lab/Garch.tsx`, route `/api/lab/garch`)
-- bot tool `quant.garch` (`edgewise.quant.garch:forecast`)
+- bot tool `quant.garch` (`lemma.quant.garch:forecast`)
 - [[Stochastic Models]], [[Volatility Estimators]], [[Value at Risk and Expected Shortfall]], [[Volatility Targeting and Managed Portfolios]], [[Range Forecast]]

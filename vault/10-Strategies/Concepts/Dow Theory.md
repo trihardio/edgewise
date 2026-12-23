@@ -3,7 +3,7 @@ type: concept
 status: stub
 family: Classical
 aliases: ['Dow', 'Higher Highs and Higher Lows']
-detector: 'none (trend by swings, see edgewise.ta.structure:bos_up / bos_down and edgewise.ta.lines:trendline)'
+detector: 'none (trend by swings, see lemma.ta.structure:bos_up / bos_down and lemma.ta.lines:trendline)'
 tags: [concept, classical, trend]
 source: claude
 updated: 2026-11-25

@@ -5,9 +5,9 @@ import pytest
 import yaml
 from fastapi.testclient import TestClient
 
-import edgewise.api.app as api
-from edgewise.data.market import ROOT, DataError
-from edgewise.research import idx_company, stock
+import lemma.api.app as api
+from lemma.data.market import ROOT, DataError
+from lemma.research import idx_company, stock
 from tests.test_brief import DAYS, N, _ctx, _same
 
 IDX = yaml.safe_load((ROOT / "config" / "markets.yaml").read_text(encoding="utf-8"))["idx"]

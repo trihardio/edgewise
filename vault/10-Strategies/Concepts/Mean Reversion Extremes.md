@@ -42,7 +42,7 @@ returns; chartists use bands. This project uses price z-score and bands, both fr
 - Mean reversion edges decay; test out-of-sample and walk-forward before trusting a win rate.
 
 ## Measured
-Not measured yet on BTC 15m-4h. No existing Edgewise strategy tests it (vol squeeze breakout is the opposite bet and graded F).
+Not measured yet on BTC 15m-4h. No existing Lemma strategy tests it (vol squeeze breakout is the opposite bet and graded F).
 
 ## Data required
 OHLCV bars, any timeframe.

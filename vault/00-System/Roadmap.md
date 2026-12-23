@@ -38,7 +38,7 @@ Build in this order. Each phase ends with something usable.
 - [x] Report writer → `40-Backtests/`
 - [ ] First baseline strategy (simple trend-following) to validate the pipeline end to end
 
-## Phase 3: Detector library (`src/edgewise/ta`)
+## Phase 3: Detector library (`src/lemma/ta`)
 - [ ] Confirmed swings, BOS/CHoCH/MSS, dealing range, premium/discount
 - [ ] FVG/IFVG, order blocks, breakers, liquidity pools, sweeps
 - [ ] Sessions/kill zones/opens; volume profile; crypto orderflow (delta, CVD)

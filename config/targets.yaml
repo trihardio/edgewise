@@ -1,7 +1,7 @@
 # ─────────────────────────────────────────────────────────────
 # Per-strategy targets: Rassam's own pass marks for each strategy, shown next to the backtest gates in the Strategy
 # Tester (single backtests and IDX / NASDAQ stock runs), measured on out-of-sample trades. Edit them in the tester
-# (Targets → Edit: add, change, delete) or here. Measures: src/edgewise/strategies/targets.py → METRICS.
+# (Targets → Edit: add, change, delete) or here. Measures: src/lemma/strategies/targets.py → METRICS.
 # Seeded 2026-11-25 from each strategy's timeframe and style; change them freely.
 # They never replace config/risk.yaml → backtest_gates: a strategy still needs those and a forward test to count as an edge.
 # ─────────────────────────────────────────────────────────────

@@ -4,7 +4,7 @@ import threading
 import pandas as pd
 import pytest
 
-from edgewise.forwardtest import brief, broker, hand
+from lemma.forwardtest import brief, broker, hand
 
 T = 60 * 16_666_667
 SYM = "BINANCE:BTCUSDT"
@@ -136,7 +136,7 @@ def test_the_forward_brief_counts_both_ledgers_on_one_balance(feed):
 def test_the_routes_send_each_id_to_its_ledger(feed):
     from fastapi.testclient import TestClient
 
-    from edgewise.api import app as api
+    from lemma.api import app as api
 
     _, _, path = feed
     c = TestClient(api.app)
@@ -154,7 +154,7 @@ def test_the_routes_send_each_id_to_its_ledger(feed):
 def test_the_screener_route_opens_setups_and_queues_limit_plans_in_the_hand_ledger(feed, monkeypatch):
     from fastapi.testclient import TestClient
 
-    from edgewise.api import app as api
+    from lemma.api import app as api
 
     rows, _, path = feed
     now = broker.time.time()

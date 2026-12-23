@@ -5,10 +5,10 @@
 // it runs on Rassam's Claude plan, so the forecast is shown first and the click is the go.
 import { useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { api, STOCK_WAIT_S, useQuery, type Bot, type StockAction, type StockAnalysis, type StockSection, type StockTable } from '../api'
-import { Info, More, Notice, Segmented, Skeleton, Stat, usePresence } from '../components/ui'
+import { api, useQuery, type Bot, type StockAction, type StockAnalysis, type StockSection, type StockTable } from '../api'
+import { Info, More, Notice, Segmented, Stat, usePresence } from '../components/ui'
 import { BarChart, VerdictChip } from '../desk/ReportVisuals'
-import { useElapsed } from '../desk/runs'
+import { Waiting } from './Waiting'
 import { fmtNum } from '../lib/format'
 import { Flow, ResearchPackView } from '../research/ResearchPack'
 import { AnalystCard } from './AnalystCard'
@@ -510,18 +510,6 @@ function Actions({ a }: { a: StockAnalysis }) {
   )
 }
 
-/** Seconds waited so far: a stuck backend shows as a growing number instead of a still skeleton (2026-12-04). */
-function Waiting({ ticker }: { ticker: string }) {
-  const [since] = useState(Date.now)
-  const elapsed = useElapsed(since)
-  return (
-    <div className="bf-wait">
-      <p className="mute">Building the analysis for {ticker}: <span className="num">{elapsed}</span>. Usually 5 to 30 seconds; the tab stops waiting at {STOCK_WAIT_S}s.</p>
-      {[0, 1, 2, 3, 4, 5].map((i) => <Skeleton key={i} h={i % 3 ? 16 : 28} w={i % 3 ? `${90 - i * 5}%` : '100%'} />)}
-    </div>
-  )
-}
-
 // ── the tab ─────────────────────────────────────────────────────────────────
 /** `stats` and `controls` are slots in the screen's title strip (BriefView): the numbers and the picker go up there. */
 export function StockAnalysisTab({ stats, controls }: { stats: HTMLElement | null; controls: HTMLElement | null }) {
@@ -539,7 +527,7 @@ export function StockAnalysisTab({ stats, controls }: { stats: HTMLElement | nul
           <button type="button" className="btn btn-quiet btn-sm" disabled={q.loading} onClick={q.refresh}>{q.loading ? 'Loading…' : 'Refresh'}</button>
         </>, controls) : null}
       <p className="bf-intro">Type an IDX stock code or company name above. You get a verdict, what is wrong, what to watch and, when a tested strategy fires, a paper plan.</p>
-      {!a && q.loading ? <Waiting key={ticker} ticker={ticker} />
+      {!a && q.loading ? <Waiting key={ticker} symbol={`IDX:${ticker}`} name={ticker} usual="5 to 30 seconds" />
         : !a ? <Notice title={`No analysis for ${ticker}`} action={<button type="button" className="btn btn-quiet btn-sm" onClick={q.refresh}>Try again</button>}>{q.error?.message ?? 'Pick an IDX stock code.'}</Notice>
         : (
           <>

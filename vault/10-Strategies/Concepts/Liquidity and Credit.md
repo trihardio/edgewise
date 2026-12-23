@@ -3,7 +3,7 @@ type: concept
 status: draft
 family: Quant
 aliases: ['Net liquidity', 'Fed balance sheet', 'TGA', 'Reverse repo', 'Credit spread', 'High-yield OAS', 'Baa spread']
-detector: edgewise.quant.macro:net_liquidity, expanding_top, change_days
+detector: lemma.quant.macro:net_liquidity, expanding_top, change_days
 tags: [concept, quant, macro, liquidity, credit]
 source: claude
 updated: 2026-11-25
@@ -54,7 +54,7 @@ premium (credit spread after removing expected default). No consensus on lag bet
   reflects less risk-bearing capacity in finance and is followed by lower output and asset prices. Checked against the
   RePEc and NBER (No. 17021) records.
 - No peer-reviewed paper found for the net liquidity formula itself. Treat it as a hypothesis (unverified).
-## Measured on Edgewise data (2026-11-25)
+## Measured on Lemma data (2026-11-25)
 Script: `scripts/learn_fundamentals.py`. 28-day non-overlapping samples. n is signal/not.
 
 | Signal -> asset | IS n | IS sig vs not | OOS n | OOS sig vs not | Reading |

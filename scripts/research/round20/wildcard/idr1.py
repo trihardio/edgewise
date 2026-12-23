@@ -1,0 +1,17 @@
+"""The night market for dollars in Jakarta: does the USDT/IDR price on Indodax, open 24 hours a day, know where the Jakarta index goes next? Signals at 08:00 WIB before the open, or at 16:00 at the close."""
+from pathlib import Path; import numpy as np, pandas as pd
+D = Path(__file__).parent / "data/idr"; u = pd.read_csv(D / "usdt.tsv", sep="\t", header=None, names="t o h l c v".split()).drop_duplicates("t"); u.index = pd.to_datetime(u.t, unit="s"); u["v"] = u.v.astype(float)
+g = u.groupby(u.index.year); print("bars", g.size().to_dict(), "\nflat share", (u.h == u.l).groupby(u.index.year).mean().round(3).to_dict(), "\nmedian $ an hour", g.v.median().round(0).to_dict(), "jumps > 3%", (u.c.pct_change().abs() > .03).groupby(u.index.year).sum().to_dict())
+hr = u.c.resample("h").last().ffill(limit=48)   # value at the END of the hour bar stamped t
+vw = (u.c * u.v).resample("h").sum().rolling(6).sum() / u.v.resample("h").sum().rolling(6).sum(); vw = vw.ffill(limit=48)
+e = pd.read_csv(D / "ecb.tsv", sep="\t", header=None, names="d IDR SGD KRW INR THB MYR PHP".split(), parse_dates=["d"]).drop_duplicates("d").set_index("d")
+def px(s): return pd.read_csv(D / f"{s}.tsv", sep="\t", header=None, names="d o h l c a v".split(), parse_dates=["d"]).drop_duplicates("d").set_index("d").dropna(subset=["c"])
+j = px("^JKSE"); ix = j.index; stocks = {s: px(s) for s in [f.stem for f in D.glob("*.JK.tsv")]}; r_cc = pd.DataFrame({s: p.a.pct_change() for s, p in stocks.items()}).reindex(ix).clip(-.3, .3).mean(axis=1); r_on = pd.DataFrame({s: p.o / p.c.shift(1) - 1 for s, p in stocks.items()}).reindex(ix).clip(-.3, .3).mean(axis=1); r_oc = (1 + r_cc) / (1 + r_on) - 1
+at = lambda h: pd.Series(vw.asof(ix + pd.Timedelta(hours=h) - pd.Timedelta(hours=1)).values, ix)   # known at h UTC: last finished bar
+am, pm = at(1), at(9); ec = pd.Series(e.IDR.asof(ix - pd.Timedelta(days=1)).values, ix); reg = np.log(e[["SGD", "KRW", "INR", "THB", "MYR", "PHP"]]).mean(axis=1); prem = np.log(pm / ec)
+F = pd.DataFrame(dict(night=np.log(am / pm.shift(1)), day=np.log(pm / am), d1=np.log(pm).diff(), d5=np.log(pm).diff(5), d20=np.log(pm).diff(20), prem=prem, dprem5=prem.diff(5), premz=(prem - prem.rolling(120).mean()) / prem.rolling(120).std(), vol=pd.Series(np.log(u.v.resample("D").sum().rolling(5).sum()).asof(ix - pd.Timedelta(days=1)).values, ix)))
+F["vol"] = F.vol - F.vol.rolling(60).mean(); F["night_mon"] = F.night.where(pd.Series(ix, ix).diff().dt.days > 1); print("premium % by year", (100 * prem).groupby(ix.year).median().round(2).to_dict())
+Y = {"open gap": r_on, "open to close": r_oc, "next close": r_cc.shift(-1), "next 5": r_cc.rolling(5).sum().shift(-5), "next 20": r_cc.rolling(20).sum().shift(-20), "index next": j.c.pct_change().shift(-1), "index 5": np.log(j.c).diff(5).shift(-5), "IDR ecb next 5": np.log(ec.shift(-7) / ec.shift(-2))}
+rows = {k: {n: f"{F[k].corr(y, method='spearman'):+.3f}" + ("*" if abs(F[k].corr(y, method='spearman')) * (F[k].notna() & y.notna()).sum() ** .5 > 2.6 else "") for n, y in Y.items()} for k in F}; print(pd.DataFrame(rows).T.to_string()); print("days", len(ix))
+for k in ("night", "night_mon", "d5", "d20", "prem", "premz"):
+    q = F[k].rolling(500, min_periods=200).rank(pct=True) if k != "night_mon" else F[k].dropna().rolling(100, min_periods=40).rank(pct=True).reindex(ix); print(k, " | ".join(f"{n}: " + " ".join(f"{1e4*y[(q > a) & (q <= a + .2)].mean():+.0f}" for a in (0, .2, .4, .6, .8)) for n, y in Y.items() if n in ("open gap", "open to close", "next close", "next 5", "next 20")))

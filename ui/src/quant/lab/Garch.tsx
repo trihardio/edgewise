@@ -1,7 +1,7 @@
 // Quant → Models → GARCH: GARCH(1,1) and GJR-GARCH(1,1), normal or Student-t shocks, fitted by maximum likelihood on one asset's
 // closed daily bars, then measured: parameters with standard errors, forecasts, news impact, residual tests, VaR backtests and a
 // walk-forward score against EWMA and the 21-day window. A volatility model: it says nothing about direction.
-// Maths and data: src/edgewise/quant/garch.py, route src/edgewise/api/lab_garch.py; vault note "GARCH".
+// Maths and data: src/lemma/quant/garch.py, route src/lemma/api/lab_garch.py; vault note "GARCH".
 import { useCallback, useEffect, useState } from 'react'
 import { request, useQuery } from '../../api'
 import { Info, More, Skeleton } from '../../components/ui'
@@ -31,7 +31,7 @@ const PROXIES = [{ key: 'sq', label: 'Squared return' }, { key: 'range', label: 
 type Proxy = (typeof PROXIES)[number]['key']
 const EMPTY: string[] = []
 
-// ── the payload (src/edgewise/quant/garch.py: analyse) ──────────────────────
+// ── the payload (src/lemma/quant/garch.py: analyse) ──────────────────────
 
 type N = number | null
 interface Test { q: N; p: N; lags: number; df: number; structure: boolean }

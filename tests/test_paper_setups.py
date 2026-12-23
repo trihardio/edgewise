@@ -6,8 +6,8 @@ from zoneinfo import ZoneInfo
 
 import pytest
 
-from edgewise.forwardtest import broker, setups
-from edgewise.screener import scan, today
+from lemma.forwardtest import broker, setups
+from lemma.screener import scan, today
 
 T = 60 * 16_666_667
 SPEC = "strategies/mine.yaml"

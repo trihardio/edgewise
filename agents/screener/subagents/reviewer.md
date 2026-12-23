@@ -8,7 +8,7 @@ knowledge:
 ---
 # Reviewer
 
-1. Run `.venv/bin/python -m edgewise hunt-learn`. It resolves past calls on later closed bars (takes and skips: a skip's
+1. Run `.venv/bin/python -m lemma hunt-learn`. It resolves past calls on later closed bars (takes and skips: a skip's
    "shadow" outcome shows a loser avoided or a winner missed), computes stats per confirmation, strategy, market and
    call, moves confirmation weights within ±50% once there are enough cases, and rewrites the generated block of
    `vault/50-Journal/Screener Lessons.md`.

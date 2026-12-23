@@ -3,7 +3,7 @@ type: concept
 status: draft
 family: Quant
 aliases: ['Heston', 'Heston Model', 'Stochastic Volatility', 'GARCH', 'Merton Jump Diffusion', 'Jump Diffusion', 'Mean Reversion Half-Life', 'CIR', 'SABR', 'Local Volatility', 'Rough Volatility', 'Hawkes', 'Bates', 'Poisson Jumps', 'Geometric Brownian Motion']
-detector: edgewise.quant.stochastic:heston, fit_garch, garch_oos, fit_jumps, fit_ou, ou_oos
+detector: lemma.quant.stochastic:heston, fit_garch, garch_oos, fit_jumps, fit_ou, ou_oos
 tags: [concept, quant, options, volatility, models]
 source: claude
 updated: 2026-11-26
@@ -18,7 +18,7 @@ None of them predicts direction. They describe **how far and how wildly** a pric
 position size need.
 
 ## The family
-| Model | Equation (short) | What it adds | In Edgewise |
+| Model | Equation (short) | What it adds | In Lemma |
 |---|---|---|---|
 | Geometric Brownian motion | dS = μS dt + σS dW | Baseline: constant σ, normal log returns | The yardstick in every panel |
 | **Heston** (1993) | dS = μS dt + √v S dW₁; dv = κ(θ − v) dt + σ√v dW₂; corr(dW₁, dW₂) = ρ | Volatility is random, returns to a long-run level θ at speed κ, and moves with the price (ρ). Gives skew and a term structure | Fitted to live option quotes: Quant → Stochastic |
@@ -33,7 +33,7 @@ position size need.
 | Hawkes process | each event raises the rate of the next | Liquidation cascades, trade bursts | Not built: needs tick data |
 
 ## Objective detection rule
-Not a pattern. Each model is a fit with a stated check (`src/edgewise/quant/stochastic.py`):
+Not a pattern. Each model is a fit with a stated check (`src/lemma/quant/stochastic.py`):
 - **Heston**: the five parameters minimise (model price − market price) / vega over every quoted point of the surface
   from `vol.surface` (bid/ask mid, out-of-the-money options, listed expiries 5 to 400 days). Prices come from the
   characteristic function in the form of Albrecher, Mayer, Schoutens and Tistaert (2007, "The Little Heston Trap"),
@@ -77,7 +77,7 @@ Cboe volatility indices (Yahoo).
   *Wilmott Magazine*. Dupire (1994), *Risk*. (Standard references, not re-read for this note: unverified.)
 - Gatheral, Jaisson, Rosenbaum (2018), "Volatility is rough", *Quantitative Finance* 18(6), 933-949. Checked.
 
-## Measured on Edgewise data (2026-11-26, quotes and closes to 25 Nov 2026)
+## Measured on Lemma data (2026-11-26, quotes and closes to 25 Nov 2026)
 **The code is right before the data is trusted** (`tests/test_quant_stochastic.py`): with vol of vol at its floor Heston
 prices every strike at one volatility (20.00 ± 0.05); the Lewis price equals the payoff averaged over the Fourier
 density to 2e-5; the density holds all the probability and prices the forward. A first version of the price integral
@@ -119,7 +119,7 @@ volatility 10.2%. Days beyond 3σ a year: seen 4.3, jump model 5.1, bell curve 0
 | VXN (from 2001) | 58 sessions | 22.9 | **5.2** | 5.6 | 92 |
 | VVIX (from 2007) | 13 sessions | 92.8 | 14.2 | **13.3** | 71 |
 
-**Not tested:** whether the Heston range holds as a forecast (it needs a history of option surfaces; Edgewise keeps
+**Not tested:** whether the Heston range holds as a forecast (it needs a history of option surfaces; Lemma keeps
 none), intervals on the errors above, costs (nothing here trades), any trading rule built on these numbers.
 
 ## Used by

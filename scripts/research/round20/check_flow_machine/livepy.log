@@ -1,0 +1,5 @@
+metrics 2026-10-03 2026-12-22 14216 source {'archive': 13913, 'api': 303}
+missing share {'oi': 0.0, 'oiv': 0.0, 'ls': 0.0, 'tta': 0.0} | zeros 0
+by coin, all missing: {}
+ttp 2026-10-26 2026-12-22 6227 missing 0.0 {}
+last day coins 153 missing 0

@@ -72,7 +72,7 @@ export function StepView({ step, still }: { step: Step; still: boolean }) {
     const start = out?.start ?? 1
     body = <Rows k={k} mode="read" rows={lines.map((t, i) => <><span className="act-v-num">{start + i}</span>{t || ' '}</>)} />
   } else {
-    body = <Rows k={k} mode="type" mono={kind !== 'write'} rows={lines.map((t) => t || ' ')} />
+    body = <Rows k={k} mode="type" mono={kind === 'compute' || kind === 'scan'} rows={lines.map((t) => t || ' ')} />
   }
 
   return (

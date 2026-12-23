@@ -33,7 +33,7 @@ plan (cancel level, stages, targets). If the average price or the size is missin
 without sizes. Never guess a cost basis.
 
 ## The tool
-`.venv/bin/python -m edgewise avgdown SYMBOL --avg A --lots N [--cancel C] [--stages 20@3000 30@3200x2 20@3500-3720]
+`.venv/bin/python -m lemma avgdown SYMBOL --avg A --lots N [--cancel C] [--stages 20@3000 30@3200x2 20@3500-3720]
 [--targets T1 T2] [--filled K] [--added RP] [--budget RP] [--equity RP] [--gate IHSG_LEVEL] [--hit-rate P]`
 
 It prints JSON: the position (P&L, the gain that undoes it, break-even, the loss at the cancel level, the no-edge

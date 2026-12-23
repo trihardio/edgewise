@@ -1,6 +1,6 @@
 """Measured numbers behind vault/10-Strategies/Concepts/Volatility Estimators.md.
 
-Uses the six estimators in edgewise.ta.volatility as they are (close-to-close, Parkinson, Garman-Klass, Rogers-Satchell,
+Uses the six estimators in lemma.ta.volatility as they are (close-to-close, Parkinson, Garman-Klass, Rogers-Satchell,
 GK-YZ, Yang-Zhang), window n = 20.
 
 1. Simulation with a known σ: each bar is a 2000-step random walk in log price, so high and low are near the true path
@@ -27,9 +27,9 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from edgewise.data.market import load_ohlcv
-from edgewise.ta import volatility as vol
-from edgewise.ta.indicators import atr
+from lemma.data.market import load_ohlcv
+from lemma.ta import volatility as vol
+from lemma.ta.indicators import atr
 
 try:
     import matplotlib

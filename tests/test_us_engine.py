@@ -9,7 +9,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from edgewise.forwardtest import us_engine as ue
+from lemma.forwardtest import us_engine as ue
 
 FIX = Path(__file__).parent / "fixtures/round19"
 LAB = json.loads((FIX / "us_engine_lab_weights.json").read_text(encoding="utf-8"))

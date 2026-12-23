@@ -1,10 +1,10 @@
-"""Earnings quality and balance-sheet stress (edgewise.research.quality). The first case is VIVA's FY2025 shape from the
+"""Earnings quality and balance-sheet stress (lemma.research.quality). The first case is VIVA's FY2025 shape from the
 "Road to Bagger" memo read on 2026-11-26: a large reported profit that is a debt-cancellation gain."""
 
 import numpy as np
 import pandas as pd
 
-from edgewise.research import quality
+from lemma.research import quality
 
 B = 1e9
 
@@ -89,8 +89,8 @@ def test_bands_use_only_the_bars_given_and_mark_where_price_is():
 def test_the_screener_labels_sectors_and_warns_when_the_shortlist_is_one_bet(tmp_path, monkeypatch):
     import json
 
-    from edgewise.quant import sectors as qs
-    from edgewise.screener import hunt
+    from lemma.quant import sectors as qs
+    from lemma.screener import hunt
 
     f = tmp_path / "sector-map.json"
     f.write_text(json.dumps({"items": {"AAAA": {"sektor": "Energi"}, "BBBB": {"sektor": "Energi"}, "CCCC": {"sektor": "Energi"},

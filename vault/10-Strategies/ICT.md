@@ -7,7 +7,7 @@ updated: 2026-11-23
 # ICT (Inner Circle Trader): concept map
 
 Each concept gets its own note in `Concepts/` when it's first used (the concept-librarian drafts it).
-The **Codify as** column is the starting point for the detector in `src/edgewise/ta`. Shared concepts with
+The **Codify as** column is the starting point for the detector in `src/lemma/ta`. Shared concepts with
 [[SMC]] use one implementation (D-006).
 
 | Concept | One-liner | Codify as (draft) |

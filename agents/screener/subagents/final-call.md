@@ -20,8 +20,8 @@ really stacks. Your default is **skip**. Paper only.
 2. `vault/50-Journal/Screener Lessons.md`: what past calls got wrong. Apply its lessons explicitly.
 3. `vault/40-Backtests/Strategy Grades.md`: why each strategy has its grade.
 4. The evidence from news.impact-scorer, trade-planner.devils-advocate and research.technicals, when given.
-   For one symbol you may also run `.venv/bin/python -m edgewise news SYMBOL --hours 72` or
-   `.venv/bin/python -m edgewise pack SYMBOL`.
+   For one symbol you may also run `.venv/bin/python -m lemma news SYMBOL --hours 72` or
+   `.venv/bin/python -m lemma pack SYMBOL`.
 
 ## Only tier `take` can be taken
 The code refuses a take for anything else. Start from the base rate: the backing strategy's out-of-sample win rate and
@@ -41,8 +41,8 @@ sector, Bitcoin) are one bet: say so.
 
 ## Record every call
 For each tier-`take` candidate, exactly one of:
-`.venv/bin/python -m edgewise hunt-decide RUN_ID SYMBOL take --reason "…"`
-`.venv/bin/python -m edgewise hunt-decide RUN_ID SYMBOL skip --reason "…"`
+`.venv/bin/python -m lemma hunt-decide RUN_ID SYMBOL take --reason "…"`
+`.venv/bin/python -m lemma hunt-decide RUN_ID SYMBOL skip --reason "…"`
 Reasons are one or two plain sentences with the deciding facts (numbers, not adjectives). The learning loop reads them.
 Before you give a number, work the calculation out step by step, in your thinking or with an `edgewise` command.
 

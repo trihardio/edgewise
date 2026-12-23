@@ -131,7 +131,7 @@ export function inWords(s: Step): string {
     case 'scan': return t && s.label === 'Searching the vault' && !/[\\^$*+?()[\]{}|]/.test(t) ? `Looking through the notes for “${cut(t)}”` : 'Looking through the notes'
     case 'write': return t ? `Writing “${cut(fileName(t))}”` : s.label
     case 'delegate': return t ? `Asking the ${prettySub(t)} helper` : 'Asking a helper'
-    case 'compute': return s.label !== 'Running a command' ? s.label : /edgewise app\b/.test(t) ? "Reading the app's own numbers" : 'Working out the numbers'
+    case 'compute': return s.label !== 'Running a command' ? s.label : /(lemma|edgewise) app\b/.test(t) ? "Reading the app's own numbers" : 'Working out the numbers'
     default: return s.label
   }
 }
@@ -265,4 +265,24 @@ export function notesTouched(steps: Step[]): Touch[] {
     for (const n of s.out?.notes ?? []) if (!seen.has(n)) seen.set(n, { path: n, how: 'found' })
   }
   return [...seen.values()]
+}
+
+export interface Catch { label: string; state: 'found' | 'read' | 'now' }
+/** The sites a run has come across, one per site in the order it met them: found by a search, opened, or open now. Past
+ * `max` the oldest ones it never opened go first. A page that failed to open stays only found. */
+export function catches(steps: Step[], max = 12): Catch[] {
+  const seen = new Map<string, Catch['state']>()
+  const RANK = { found: 0, read: 1, now: 2 }
+  const add = (url: string, state: Catch['state']) => {
+    const site = hostOf(url), had = seen.get(site)
+    if (site && (!had || RANK[state] > RANK[had])) seen.set(site, state)
+  }
+  for (const s of steps) {
+    for (const l of s.kind === 'search' ? s.out?.links ?? [] : []) add(l.url, 'found')
+    for (const d of s.docs ?? []) if (!d.error) add(d.url, 'read')
+    if (s.kind === 'crawl' && s.target?.startsWith('http') && s.status !== 'failed') add(s.target, s.status === 'running' ? 'now' : 'read')
+  }
+  const all = [...seen].map(([label, state]) => ({ label, state }))
+  while (all.length > max) all.splice(Math.max(0, all.findIndex((c) => c.state === 'found')), 1)
+  return all
 }

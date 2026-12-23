@@ -8,10 +8,10 @@ import pandas as pd
 import pytest
 from fastapi.testclient import TestClient
 
-import edgewise.api.app as api
-from edgewise.backtest import batch, engine, report, service
-from edgewise.data.market import DataError, synthetic
-from edgewise.strategies.spec import load_spec
+import lemma.api.app as api
+from lemma.backtest import batch, engine, report, service
+from lemma.data.market import DataError, synthetic
+from lemma.strategies.spec import load_spec
 
 SPEC = "strategies/examples/ema-pullback.yaml"  # time_stop_bars 40, long and short, crypto market
 GATES = {"min_trades": 100, "min_profit_factor": 1.3, "min_expectancy_r": 0.15}
@@ -179,7 +179,7 @@ def test_per_trade_percent_and_liquid_subset():
 
 
 def test_universe_all_idx_uses_the_brief_listing(monkeypatch):
-    import edgewise.brief.data as brief_data
+    import lemma.brief.data as brief_data
     monkeypatch.setattr(brief_data, "universe", lambda: [{"ticker": "BBCA", "name": "PT Bank Central Asia Tbk"},
                                                          {"ticker": "x-bad", "name": ""}])
     rows, label = batch.resolve_universe("idx_all", None)
@@ -292,7 +292,7 @@ def test_a_job_where_every_stock_fails_ends_in_error(sandbox, monkeypatch):
 
 
 def test_a_source_outage_stops_the_batch_instead_of_asking_every_stock(sandbox, monkeypatch):
-    from edgewise.data.market import SourceDown
+    from lemma.data.market import SourceDown
     asked: list[str] = []
 
     def load(symbol, tf, start=None, end=None, use_cache=True):
@@ -372,7 +372,7 @@ def test_route_runs_a_job_and_serves_progress_and_the_list(client, monkeypatch):
     assert [j["job_id"] for j in mine] == [job_id] and mine[0]["gates_total"] == len(d["gates"])
     assert mine[0]["verdict_word"] == d["verdict"] and "pooled_expectancy_r" in mine[0]
     assert client.get("/api/backtests/batch?spec=strategies/none.yaml").json()["jobs"] == []
-    from edgewise.strategies import catalog
+    from lemma.strategies import catalog
     row = next(r for r in catalog.catalog() if r["path"] == SPEC)
     assert row["latest_batch"]["job_id"] == job_id     # the strategy list shows the stock run, not "not tested"
     assert client.get("/api/backtests").json() == {"backtests": []}
@@ -413,8 +413,8 @@ def test_detail_pools_gates_and_breakdowns():
 
 # ── the junk filter (backtest/pumps.py) ──────────────────────
 def test_filter_rules_join_the_entry_rules_and_catch_a_pump():
-    from edgewise.backtest import pumps
-    from edgewise.strategies.expr import Evaluator
+    from lemma.backtest import pumps
+    from lemma.strategies.expr import Evaluator
     rules = pumps.filter_rules("idx")
     assert rules[0] == "close >= 5" and any(r.startswith("not (") for r in rules)
     spec = load_spec(SPEC)
@@ -434,7 +434,7 @@ def test_filter_rules_join_the_entry_rules_and_catch_a_pump():
 def test_reviewed_pumps_are_skipped_and_bad_filters_refused(tmp_path, monkeypatch):
     import json as _json
 
-    from edgewise.backtest import pumps
+    from lemma.backtest import pumps
     f = tmp_path / "review.json"
     f.write_text(_json.dumps({"reviewed": "2026-11-25", "stocks": [
         {"symbol": "IDX:MORA", "verdict": "manipulated", "reason": "UMA notice and suspension"},
@@ -449,7 +449,7 @@ def test_reviewed_pumps_are_skipped_and_bad_filters_refused(tmp_path, monkeypatc
 
 
 def test_pump_scan_ranks_the_most_flagged_stocks(tmp_path, monkeypatch):
-    from edgewise.backtest import pumps
+    from lemma.backtest import pumps
     monkeypatch.setattr(pumps, "CANDIDATES", tmp_path / "c.json")
     days = pd.date_range("2025-01-01", periods=80, freq="D")
     calm = [100.0] * 80
@@ -552,7 +552,7 @@ def test_trade_records_carry_the_confluence_score_when_present():
 def test_trade_records_keep_sub_cent_prices():
     import pandas as pd
 
-    from edgewise.backtest import batch
+    from lemma.backtest import batch
     t = pd.DataFrame([{"entry_time": pd.Timestamp("2026-01-01", tz="UTC"), "exit_time": pd.Timestamp("2026-01-05", tz="UTC"),
                        "entry": 0.00001234, "exit": 0.00001500, "stop": 0.00001100, "qty": 1e9, "pnl": 2.5,
                        "r": 1.9, "bars": 4, "reason": "target"}])

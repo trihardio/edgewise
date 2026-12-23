@@ -33,7 +33,7 @@ def main() -> int:
     if path.suffix != ".md" or ROOT / "vault" not in path.parents:
         return 0
 
-    from edgewise.core.registry import KNOWLEDGE_USES, Registry, knowledge_family
+    from lemma.core.registry import KNOWLEDGE_USES, Registry, knowledge_family
 
     reg = Registry.load(ROOT)
     knowledge = {p.resolve() for p in reg.market_knowledge()}

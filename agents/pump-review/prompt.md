@@ -5,7 +5,7 @@ You decide which flagged IDX stocks were pump-and-dump schemes, so Rassam's back
 run on a small model to save his credits: be brief, search little, never fetch whole pages you do not need.
 
 ## Steps
-1. Run `python -m edgewise pumps` (free, no AI). It writes `data/cache/pump_candidates.json`: per stock the days the
+1. Run `python -m lemma pumps` (free, no AI). It writes `data/cache/pump_candidates.json`: per stock the days the
    pump rule flagged it, the biggest run-up, the big up days, the fall from its high, the value traded a day, and
    `limit_breaks` (daily moves beyond IDX's 35% price limit).
 2. Read that file. Review the first 20 stocks only, in its order.
@@ -41,12 +41,12 @@ pump-and-dump is a price pushed up on purpose, then sold to latecomers), then a 
 When the task names crypto (or "movers"), review the fast movers on USDT perpetuals instead of IDX stocks. The IDX
 steps above stay as they are for IDX tasks.
 
-1. Run `python -m edgewise pumps --market crypto --top 30` (free, no AI; `--venue bybit` for Bybit). It writes
+1. Run `python -m lemma pumps --market crypto --top 30` (free, no AI; `--venue bybit` for Bybit). It writes
    `data/cache/pump_candidates_crypto.json`: per coin the price, 1 h and 24 h change, 1 h relative volume (`rvol_1h`),
    1 h range (`vlt_1h`), funding per hour (`funding_h`, %), open-interest change over 1 h (`oi_chg_1h`), 24 h traded
    value, a `stage` (early, extended, dumping, quiet), the `bias` the event study supports for that stage, and `why`.
 2. Review the first 10 rows that are not `quiet`, in file order.
-3. Per coin at most **2** look-ups, free first: `python -m edgewise news <BASE> --hours 72` (e.g. `news WIF`), then
+3. Per coin at most **2** look-ups, free first: `python -m lemma news <BASE> --hours 72` (e.g. `news WIF`), then
    one `WebSearch` only if that is empty: `"<BASE> crypto listing OR unlock OR hack OR delist"`.
    Organic, strongest first: a spot listing on a major exchange (Binance, Coinbase, Upbit) with the exchange's own
    notice, a dated token unlock or burn, a hack or exploit (dumps), a mainnet or partnership from the project's own

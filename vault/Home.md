@@ -3,7 +3,7 @@ type: moc
 tags: [home]
 updated: 2026-12-22
 ---
-# Edgewise: Second Brain
+# Lemma: Second Brain
 
 This vault is the long-term memory of the trading terminal, for Claude and for you.
 Claude reads it before planning and writes back what it learns.
@@ -16,7 +16,7 @@ Claude reads it before planning and writes back what it learns.
 - [[Roadmap]] · [[Decision Log]] · [[Prompt Library]] · [[Trigger Words]] · [[Handoff]] · [[Start Here]]
 - **App downloads (D-203):** Mac and Windows zips on GitHub Releases (workflow `Desktop downloads`), set up on first launch. Details: `desktop/README.md`
 - **The app's look and words (D-216, look replaced by D-219):** `ui/DESIGN.md` holds the rules every screen follows; the app explains itself (Explain mode)
-- **Pip, the Lemma agent (D-202, named Theo until D-222):** the Ask Pip button in the top bar of every screen. It answers any market question from the app's data (`python -m edgewise app PATH`) and the web, with charts, on the Claude subscription. Bot: `agents/lemma/`
+- **Pip, the Lemma agent (D-202, named Theo until D-222):** the Ask Pip button in the top bar of every screen. It answers any market question from the app's data (`python -m lemma app PATH`) and the web, with charts, on the Claude subscription. Bot: `agents/lemma/`
 
 ## Knowledge
 - **Strategy frameworks:** [[ICT]] · [[SMC]] · [[Orderflow]] · [[Other Frameworks]] · [[Indicators|Indicator library]] · [[EMA 200 Rejection]] (draft, context only)
@@ -42,7 +42,7 @@ Claude reads it before planning and writes back what it learns.
 - **IDX daily brief:** [[IDX Daily Brief]] (how to read it, what is accurate) · [[IDX Brief Picks]] (its pick rules, failed backtest) · [[2026-11-24 IDX Brief day-by-day]] (the day-by-day test) · [[2026-11-25 IDX Brief outlook study]] (what predicts the next session, measured) · [[2026-11-26 IHSG direction model]] (the IHSG call: honest hit rates, Monte Carlo, which levels hold) · daily notes in `50-Journal/Briefs/` · [[2026-12-09 IDX brief backtest]] (round 11: the 08:45 call with Asia's opening gaps, 61.3% against 59.1%) · [[2026-12-09 Crypto brief backtest]] (next-day forecast: range holds, direction has no edge)
 - **Charting basics (CreepyStocks modules, measured):** [[Candlestick Patterns]] · [[Trend Line]] · [[Pivot Points]] · [[Support and Resistance]] · [[Harmonic Patterns]] · [[Chart Patterns]] · [[Dow Theory]]
 - **IDX stock analysis:** [[IDX Stock Analysis Metrics]] (how to read each panel) · [[IDX Stock Analysis Sources]] (what is free, endpoints, quirks)
-- **What Edgewise believes, and on what evidence:** [[Market Theories]] (the ledger; read before trusting any signal)
+- **What Lemma believes, and on what evidence:** [[Market Theories]] (the ledger; read before trusting any signal)
 - **Crypto on-chain (Insider screen):** [[On-chain Data Sources]] (free feeds, the label workaround, security review;
   context only, no edge tested, D-167)
 - **Quant → Models (D-170):** [[GARCH]] · [[Principal component analysis]] · [[Pearson Correlation]] · [[Kalman Filter for Trading]]

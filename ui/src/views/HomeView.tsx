@@ -1,4 +1,4 @@
-// Home: Stockbit's layout, rebuilt for Edgewise (2026-11-24). Watchlist on the left; the selected symbol's chart in
+// Home: Stockbit's layout, rebuilt for Lemma (2026-11-24). Watchlist on the left; the selected symbol's chart in
 // the middle with plans, tests and the Desk underneath; its quote panel on the right (home/QuotePanel.tsx).
 // Every figure is read from the API or from the saved plan drafts; nothing is placed or sent.
 import { ChevronDown, FileText, FlaskConical, Pencil, Plus, Users, X, type LucideIcon } from 'lucide-react'

@@ -62,7 +62,7 @@ microcaps. Whether the drift is gone (Martineau) or alive (secondary source belo
   read them (secondary, unverified).
 - Sloan (1996), The Accounting Review 71(3): 289-315, finds the market fixates on headline earnings; the abnormal returns of
   high and low accrual firms concentrate around later earnings announcements. See [[Quality and Profitability]].
-## Measured on Edgewise data (2026-11-25)
+## Measured on Lemma data (2026-11-25)
 Script: `scripts/learn_fundamentals.py`. 2,476 events, 30 liquid Nasdaq names (AAPL MSFT NVDA AMZN GOOGL META AVGO COST NFLX
 AMD ADBE PEP CSCO INTC QCOM TXN AMGN INTU ISRG AMAT BKNG HON SBUX MDLZ GILD ADP LRCX MU CMCSA TMUS), announcements
 2005-01-11 to 2026-08-12. IS to 2020-07-13, OOS after. Mean forward return difference, positive group minus negative group,

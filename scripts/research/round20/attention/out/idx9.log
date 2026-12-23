@@ -1,0 +1,19 @@
+heavy: 2 jobs are running, waiting for a turn
+                 sr   cagr     dd
+rule at  th                      
+fade a28 0.20  0.45   6.91  41.50
+         0.50  0.07  -1.39  50.90
+     a3  0.20  0.37   4.77  45.56
+         0.50 -0.49 -10.20  63.88
+none     0.00  0.69  12.89  47.98
+peak a28 0.80  0.41   6.08  51.20
+         0.95  0.55   9.55  49.13
+     a3  0.80  0.26   2.58  48.48
+         0.95  0.53   8.34  46.77
+stay a28 0.80  0.64  12.07  49.52
+         0.95  0.70  13.19  47.22
+     a3  0.80  0.64  11.89  50.85
+         0.95  0.65  12.19  49.89
+peak beats no attention exit in 8 of 32 mean Sharpe change -0.25
+fade beats no attention exit in 0 of 32 mean Sharpe change -0.59
+stay beats no attention exit in 10 of 32 mean Sharpe change -0.03

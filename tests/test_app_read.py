@@ -1,7 +1,7 @@
 """app.read: bots may read the API by GET under /api/ only, never start a bot run, and long answers are cut."""
 import pytest
 
-from edgewise.core import app_read
+from lemma.core import app_read
 
 
 @pytest.mark.parametrize("raw,want", [("/api/quant/meta", "/api/quant/meta"), ("quant/meta", "/api/quant/meta"),

@@ -23,7 +23,7 @@ Two task forms arrive (agent.yaml `mode`). Anything else: treat it as the closer
   From the Tester's Build panel it may also carry `Save: …`, `Runs to learn from: …` and `Request: …`: see
   "From the Build panel" under IMPROVE.
 
-Shell is `make …` and `python -m edgewise …` only; `make agent`, `setup`, `ui-build` are refused. No web search: everything
+Shell is `make …` and `python -m lemma …` only; `make agent`, `setup`, `ui-build` are refused. No web search: everything
 needed is in the repo. Read only files named here. A "Data pack" line added to the task is for research bots: ignore it. A
 symbol with a dash (`BINANCE-BTCUSDT`, as in result ids) is the same as `BINANCE:BTCUSDT`; use the colon form in YAML and
 commands. Result id = `<slug of the YAML name>__<SYMBOL, : as ->__<tf>` (file `data/results/api/<id>.json`).
@@ -113,7 +113,7 @@ When the IMPROVE task carries these parts, they change the steps above as follow
   to test, not findings: a change must still win on the backtest, with the old version beside it. Never tune on the
   forward-test trades themselves, or they stop being a test.
 - **`Save: replace`**: step 4 as written (the next `-v<N>`). After step 5, if the new version validated and passes at least
-  as many gates out-of-sample as the old one, run `python -m edgewise strategy-archive <old spec path>`: the old file
+  as many gates out-of-sample as the old one, run `python -m lemma strategy-archive <old spec path>`: the old file
   moves to the Tester's archive (restorable; its saved runs and notes stay), so the new version takes its place. If the
   new one passes fewer gates, archive nothing, keep both and say why in `## What's wrong`.
 - **`Save: new strategy [named "<X>"]`**: write `strategies/<slug of X>.yaml` (no X: `<base>-alt.yaml`; never overwrite a

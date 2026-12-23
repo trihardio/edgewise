@@ -9,8 +9,8 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from edgewise.brief import crypto_hourly as ch
-from edgewise.data import binance_budget
+from lemma.brief import crypto_hourly as ch
+from lemma.data import binance_budget
 
 END = pd.Timestamp("2026-11-20 12:00", tz="UTC")
 
@@ -106,7 +106,7 @@ def test_the_forecast_calls_bands_and_outputs(store, monkeypatch):
     asked = []
     monkeypatch.setattr(ch, "live_inputs", lambda end: asked.append(end) or inputs(end))
     monkeypatch.setattr(ch, "model", small_model)
-    monkeypatch.setattr("edgewise.brief.conformal.config", dict)  # the model's own bands (D-183 has its own tests)
+    monkeypatch.setattr("lemma.brief.conformal.config", dict)  # the model's own bands (D-183 has its own tests)
     f = ch.forecast(END.timestamp() + 47 * 60)
     assert asked == [END] and f["as_of"] == END.timestamp() and f["errors"] == []
     assert len(f["candles"]) == 24 and f["candles"][-1][0] == (END - ch.H).timestamp() and f["candles"][-1][4] == f["price"]

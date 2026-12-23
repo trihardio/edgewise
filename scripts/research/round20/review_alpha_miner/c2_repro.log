@@ -1,0 +1,20 @@
+heavy: 2 jobs are running, waiting for a turn
+all rolling choice 1x cost                     sr 2.06 cagr  31.6 dd  8.6 vol 13.8 | 22:+1 23:+14 24:+66 25:+47 26:+38
+['slow5 band0', 'slow1 band0.004 full', 'slow1 band0.004 full', 'slow1 band0.004 full', 'slow1 band0.004 full'] median setting 1.84 December 0.05
+all rolling choice 2x cost                     sr 1.45 cagr  20.7 dd 11.1 vol 13.6 | 22:-5 23:+5 24:+46 25:+38 26:+25
+['slow5 band0', 'slow5 band0.004 full', 'slow1 band0.004 edge', 'slow1 band0.004 edge', 'slow5 band0.004 full'] median setting 1.38 December 1.4
+new rolling choice 1x cost                     sr 0.84 cagr  11.1 dd 10.3 vol 13.7 | 22:-9 23:+9 24:+17 25:+31 26:+10
+['slow5 band0', 'slow5 band0.004 full', 'slow5 band0.004 edge', 'slow1 band0.004 full', 'slow1 band0.004 full'] median setting 1.01 December 0.43
+new rolling choice 2x cost                     sr 0.56 cagr   7.1 dd 17.2 vol 14.0 | 22:-12 23:+4 24:+13 25:+19 26:+14
+['slow5 band0', 'slow5 band0.004 edge', 'slow5 band0.004 edge', 'slow5 band0.004 edge', 'slow1 band0.004 edge'] median setting 0.58 December -0.37
+all: identical to the lab's file
+new: identical
+all 1_150 0 div40                              sr 1.67 cagr  19.8 dd 12.2 vol 11.2 | 22:+3 23:-7 24:+33 25:+40 26:+36
+all 1_150 0 div100                             sr 1.89 cagr  23.7 dd 10.3 vol 11.6 | 22:+1 23:+5 24:+31 25:+47 26:+39
+all 1_150 0 div300                             sr 1.61 cagr  22.7 dd 13.7 vol 13.3 | 22:-2 23:+7 24:+37 25:+40 26:+36
+all 1_150 0 mean of three                      sr 1.93 cagr  23.2 dd  8.9 vol 11.1 | 22:+1 23:+3 24:+35 25:+43 26:+38
+bag identical
+all 1_150 0 div40                              sr 1.57 cagr  18.6 dd 13.9 vol 11.3 | 22:+5 23:-9 24:+35 25:+33 26:+35
+all 1_150 0 div100                             sr 1.90 cagr  23.3 dd 11.5 vol 11.4 | 22:-6 23:+6 24:+36 25:+48 26:+39
+all 1_150 0 div300                             sr 1.36 cagr  18.8 dd 18.3 vol 13.4 | 22:-6 23:-5 24:+37 25:+47 26:+31
+all 1_150 0 mean of three                      sr 1.81 cagr  21.4 dd 12.3 vol 11.0 | 22:-2 23:-2 24:+37 25:+44 26:+36

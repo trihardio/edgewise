@@ -1,0 +1,19 @@
+star versions 72 median sr 0.22 share > 0 0.76
+fork versions 72 median sr 0.14 share > 0 0.72
+devs versions 72 median sr -0.57 share > 0 0.0
+ppl versions 72 median sr -0.2 share > 0 0.24
+window {'182': -0.19, '28': -0.0, '91': -0.06}
+top {'top100': -0.23, 'top250': 0.13}
+control {'lq': -0.04, 'lq,age': -0.12, 'lq,r90': -0.16}
+H {'H28': 0.0, 'H7': -0.17}
+q {'q0.2': 0.02, 'q0.33': -0.17}
+rolling best one                   sr-0.22 cagr  -4.9 dd 33.7 vol 16.6 | 22:-14 23:+1 24:+20 25:-24 26:-1
+{2022: 'star 28 top250 lq H7 q0.2', 2023: 'star 28 top100 lq H28 q0.2', 2024: 'star 28 top100 lq H28 q0.2', 2025: 'star 28 top250 lq H7 q0.2', 2026: 'star 91 top250 lq H28 q0.2'}
+rolling best 10                    sr-0.32 cagr  -5.0 dd 29.3 vol 13.3 | 22:-18 23:-1 24:+24 25:-16 26:-8
+all versions averaged              sr-0.14 cagr  -2.8 dd 34.2 vol 13.3 | 20:+4 21:+18 22:-18 23:+1 24:+2 25:-13 26:-7
+stars only averaged                sr 0.20 cagr   1.8 dd 25.0 vol 14.4 | 20:+9 21:+28 22:-13 23:-1 24:+16 25:-15 26:-6
+star 91 long leg                   sr 0.53 cagr  10.8 dd 86.4 vol 79.2 | 20:+29 21:+657 22:-80 23:+152 24:+42 25:-67 26:-17
+star 91 short leg                  sr-0.26 cagr -45.6 dd 98.9 vol 87.3 | 20:-25 21:-91 22:+56 23:-69 24:-34 25:+10 26:-11
+market (all ranked, equal)         sr 0.47 cagr   2.7 dd 90.0 vol 84.8 | 20:+42 21:+485 22:-79 23:+108 24:-3 25:-55 26:-27
+median age days, long {2020: 214, 2021: 314, 2022: 613, 2023: 890, 2024: 991, 2025: 1185, 2026: 1551} short {2020: 209, 2021: 256, 2022: 602, 2023: 866, 2024: 735, 2025: 475, 2026: 571}
+long now ['BTC', 'ETH', 'ENS', 'GRT', 'KAS', 'ATOM', 'LINK', 'CRV'] short now ['GRAM', 'SAND', 'RSR', 'ENA', 'REZ', 'DYDX', 'AKT', 'FOGO']

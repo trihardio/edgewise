@@ -52,7 +52,7 @@ None found for Kalman pairs or trend filters on IDX. A practical limit: IDX reta
 perpetuals, or on US and forex instruments where shorting works. A trend or relative-value **signal** from the filter can still inform a
 long-only pick.
 
-## How it backs a confluence in Edgewise
+## How it backs a confluence in Lemma
 Hypothesis only.
 - **Pairs:** a z-score of the Kalman innovation beyond 2 as an entry for a long-short crypto pair. The DSL is built for one symbol; I did not
   find a two-symbol function in `docs/strategy-dsl.md`, so a spread rule is not expressible today.
@@ -61,7 +61,7 @@ Hypothesis only.
 - **Relative strength vs benchmark:** a dynamic beta (state = $\beta_t$ against the index) is a Kalman problem and links to
   [[CAPM and Beta]], where rolling beta is noisy.
 
-## In Edgewise
+## In Lemma
 - Function: not built.
 - Who reads it: strategy-lab designer and edge-critic (is the spread stationary: [[Stationarity and Unit Roots]]), backtest validator (the filter
   must use only past data: it does by construction if run forward; smoothing backwards is lookahead), research technicals not needed, screener (pair candidates).
@@ -70,7 +70,7 @@ Hypothesis only.
 Quant, Models, Kalman filter runs a **local linear trend** (state = level and trend, one noise number Q for how fast they drift, one R for tick noise) on
 log price in basis points, one observation per bar: a 1-second bar for Binance spot (live), otherwise the shortest bar the source has
 (a closed market replays its last session, one bar a second). Q and R are fitted by maximum likelihood on the innovations
-(`src/edgewise/quant/kalman.py`, scipy); the browser continues it per tick with `ui/src/quant/lab/kalmanmath.ts`, checked against Python to 1e-9.
+(`src/lemma/quant/kalman.py`, scipy); the browser continues it per tick with `ui/src/quant/lab/kalmanmath.ts`, checked against Python to 1e-9.
 Checks in `tests/test_kalman.py`: Q and R recovered from a simulated series (n = 2000: Q within 25%, R within 12%; n = 300: 45% and 30%), the steady-state
 gain equals the Riccati solution to 1e-9, no row uses a later observation.
 

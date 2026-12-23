@@ -25,7 +25,7 @@ Sources: the client's README and `docs/api.md` (GitHub `londonstrategicedge/lse-
   `wss://data-ws.londonstrategicedge.com`; crypto, London and European shares on `wss://london-ws.londonstrategicedge.com`.
 
 ## Free-plan limits
-| Limit | Figure | What Lemma does (`src/edgewise/data/lse.py`) |
+| Limit | Figure | What Lemma does (`src/lemma/data/lse.py`) |
 |---|---|---|
 | Calls a minute | 60, every call counted, failed ones too | its own counter refuses the 61st call in a minute before LSE answers 429; every HTTP call of the client is counted, retries included |
 | Downloads at once | one per key, every plan | one LSE read at a time; a second caller waits up to 15 s, then falls back |
@@ -44,7 +44,7 @@ https://londonstrategicedge.com/terms). Lemma is local-only (127.0.0.1), so this
 exposed to others. Do not publish screenshots of raw LSE tables or export files built from them.
 
 ## How Lemma uses it
-- **Live relay** `src/edgewise/api/live.py`: `WebSocket /api/live/ws` relays ONE upstream LSE stream to every tab
+- **Live relay** `src/lemma/api/live.py`: `WebSocket /api/live/ws` relays ONE upstream LSE stream to every tab
   (union of their symbols, ref-counted), at most 4 ticks a second per symbol, reconnecting with a 2 s to 5 min backoff.
   `GET /api/live/status` says whether it is on. The browser side is `ui/src/lib/livefeed.ts` (`useLiveTicks`,
   `useLiveBar`, `useLiveLast`): BINANCE: symbols stay on Binance's own sockets, IDX and other venues on the 60 s poll.

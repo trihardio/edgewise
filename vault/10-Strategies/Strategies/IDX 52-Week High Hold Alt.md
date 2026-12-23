@@ -126,6 +126,6 @@ Measured in [[2026-12-10 IDX strategies round 12]] (tables: [[2026-12-10 IDX rou
 - **Entries in 2026** (closed by 2026-11-27): 58 trades, 15.5% wins, -0.604R a trade.
 
 ## Concepts used (linked 2026-12-05)
-From the rules' DSL calls, joined to the concept library (`config/concepts.yaml`, `python -m edgewise concepts`).
+From the rules' DSL calls, joined to the concept library (`config/concepts.yaml`, `python -m lemma concepts`).
 - `strategies/idx-52w-high-hold-alt-v3.yaml`: [[Time-Series Momentum]] · [[High-Volume Return Premium]] · [[Volatility Estimators]] · [[52-Week High Anchoring]]
 - `strategies/idx-52w-high-hold-alt-v4.yaml`: [[Time-Series Momentum]] · [[High-Volume Return Premium]] · [[Volatility Estimators]] · [[52-Week High Anchoring]]

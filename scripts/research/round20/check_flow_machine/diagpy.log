@@ -1,0 +1,15 @@
+top 100, non-members only: long has-file, short no-file, before costs: Sharpe 3.75, 126% a year (sum), days 949
+base  enters-next-month coins (has file): net weight +0.0003 gross 0.035 earns +1.4% a year | non-members without a file: net weight -0.0057 gross 0.017 earns +1.9% a year | members: net weight +0.0150 gross 0.902 earns +27.8% a year
+mask  enters-next-month coins (has file): net weight +0.0004 gross 0.033 earns +1.5% a year | non-members without a file: net weight -0.0058 gross 0.017 earns +1.8% a year | members: net weight +0.0147 gross 0.905 earns +27.7% a year
+drop  enters-next-month coins (has file): net weight +0.0009 gross 0.035 earns +1.4% a year | non-members without a file: net weight -0.0059 gross 0.018 earns +1.9% a year | members: net weight +0.0146 gross 0.898 earns +26.9% a year
+           2023-12 lab  2023-12 fix  2024-12 lab  2024-12 fix  2025-12 lab  2025-12 fix  2026-10 lab  2026-10 fix
+oi7              -0.92        -1.41        -0.51        -0.80         0.29        -0.12         0.61         0.14
+oi30             -0.82        -0.89        -0.80        -0.86        -1.70        -1.71        -2.33        -2.29
+oi_qv             0.73         0.68         0.98         1.02         1.33         1.63         1.63         1.67
+flow_oi7          1.91         1.97         2.18         2.29         3.14         3.38         3.62         3.83
+flow_oi28         2.04         2.08         2.59         2.62         3.24         3.55         3.30         3.55
+ls7              -1.54        -1.46        -1.60        -1.40        -1.56        -1.39        -2.24        -2.21
+ls_chg           -0.84        -0.68        -1.94        -1.71        -2.15        -1.93        -2.51        -2.32
+tta7             -1.33        -1.23        -1.68        -1.47        -1.67        -1.51        -2.28        -2.35
+ttp7             -1.84        -2.06        -2.36        -2.42        -2.10        -2.16        -2.00        -2.10
+smart7            0.56         0.42         0.14         0.01        -0.07        -0.25         0.27         0.19

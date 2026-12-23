@@ -1,0 +1,7 @@
+"""What the Winter Shield would hold after the last day in the panel, and the window picked for the coming winter."""
+from stress import *     # first: cef puts round 19's folder, which has its own stress.py, in front
+from winter2 import fam_w, gr, x as X_
+A = fam_w(X_); print("window chosen for winter 2026/27 (start mmdd, end mmdd, times):", gr(A).idxmax(), "for 2025/26:", gr(A[A.index.year < 2026]).idxmax())
+e = np.where(elig, ens, np.nan); s = e - np.nan_to_num(Bf - 1) * (gm.to_numpy()[:, None] * .01); r, w, cd = book(s, R, p["C"].astype("f8"), 10, 2, s0); z = pd.Series(r, ix); v = np.sqrt(np.maximum((z ** 2).rolling(40).mean(), (z ** 2).ewm(halflife=8).mean())).iloc[-1] * 252 ** .5
+i = np.flatnonzero(w[-1] > 0); print("last day", ix[-1].date(), "size without borrowing %.2f" % min(1, .20 / v)); print(pd.DataFrame(dict(fund=[p["syms"][k] for k in i], weight=(100 * w[-1][i]).round(1), discount=(100 * p["disc"][-1][i]).round(1), dollars_a_day_m=[round(float(np.nanmedian(p["dv"][-60:, k])) / 1e6, 2) for k in i], spread_pct=(200 * p["C"][-1][i]).round(2))).to_string(index=False))
+W_ = pd.Series([(w[k] > 0).sum() for k in range(len(w))], ix); on = ((ix.month == 12) & (ix.day >= 15)) | (ix.month == 1); q = w[on & (ix.year >= 2006)]; dv = np.where(q > 0, p["dv"][on & (ix.year >= 2006)], np.nan); print("dollars a day of funds held in the window: median $%.2fm, lowest tenth $%.2fm" % (np.nanmedian(dv) / 1e6, np.nanpercentile(dv, 10) / 1e6))

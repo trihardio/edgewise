@@ -9,10 +9,10 @@ import pytest
 import yaml
 from fastapi.testclient import TestClient
 
-import edgewise.api.app as api
-from edgewise.brief import backtest, build, data, drawings, picks, signals
-from edgewise.data.market import ROOT
-from edgewise.ta.cost_distribution import position_cost
+import lemma.api.app as api
+from lemma.brief import backtest, build, data, drawings, picks, signals
+from lemma.data.market import ROOT
+from lemma.ta.cost_distribution import position_cost
 
 IDX = yaml.safe_load((ROOT / "config" / "markets.yaml").read_text(encoding="utf-8"))["idx"]
 N, CODES = 330, [f"S{i:02d}" for i in range(12)]
@@ -156,8 +156,8 @@ def test_the_bars_a_strategy_sees_name_their_stock_and_a_failing_rule_is_reporte
     # foreign_net() finds the stock by this tag; without it the rule read NaN and the strategy never gave a pick
     assert picks._frame(ctx, len(ctx.dates) - 1, t, "1d").attrs["symbol"] == f"IDX:{t}"
     _graded(tmp_path, monkeypatch, "C")
-    from edgewise.screener import hunt
-    from edgewise.strategies.expr import ExprError
+    from lemma.screener import hunt
+    from lemma.strategies.expr import ExprError
 
     def broken(*a, **k):
         raise ExprError("breadth() failed in 'breadth(50) > 0.5': boom")
@@ -170,7 +170,7 @@ def test_the_bars_a_strategy_sees_name_their_stock_and_a_failing_rule_is_reporte
 def test_a_quiet_day_names_the_rule_that_stopped_each_strategy(tmp_path, monkeypatch):
     ctx = _ctx(tmp_path, monkeypatch, N)
     _graded(tmp_path, monkeypatch, "C")
-    from edgewise.screener import hunt
+    from lemma.screener import hunt
 
     def quiet(spec, df, side, look, state=None):
         state["rules"] = [("close > ma50", True), ("breadth(50) > 0.4", False)]
@@ -190,8 +190,8 @@ def test_hourly_bars_are_fetched_once_per_stock_not_once_per_intraday_strategy(t
     row = picks.strategies("C")[0]
     rows = [{**row, "name": n, "tf": "1h", "kind": "intraday"} for n in ("A", "B", "C")]
     monkeypatch.setattr(picks, "strategies", lambda floor, grades=None: rows)
-    from edgewise.data import market
-    from edgewise.screener import hunt
+    from lemma.data import market
+    from lemma.screener import hunt
 
     calls: list[str] = []
     hours = pd.date_range(end=DAYS[-1], periods=picks.MIN_BARS + 10, freq="h", tz="UTC")
@@ -211,7 +211,7 @@ def test_hourly_bars_are_fetched_once_per_stock_not_once_per_intraday_strategy(t
 
 
 def test_signals_keep_each_entry_rule_so_a_quiet_bar_can_be_explained():
-    from edgewise.strategies.spec import build_signals, load_spec
+    from lemma.strategies.spec import build_signals, load_spec
     spec = load_spec(build.ROOT / "strategies" / "idx-52w-high-hold-v8.yaml")  # v7 was deleted in the app on 2026-11-28
     df = pd.DataFrame({"open": 100.0, "high": 101.0, "low": 99.0, "close": 100.0, "volume": 1e6},
                       index=pd.date_range("2024-01-01", periods=300, freq="B", tz="UTC"))
@@ -359,7 +359,7 @@ def test_missing_exchange_open_keeps_the_real_range_and_takes_yahoos_open(tmp_pa
 
 def test_a_strategy_feeds_the_pick_list_its_yaml_kind_names(tmp_path, monkeypatch):
     """`kind: bagger` on daily bars feeds the bagger list, not swing; no kind falls back to the bars (1d swing, 1h intraday)."""
-    from edgewise.screener import hunt
+    from lemma.screener import hunt
 
     files = {"a.yaml": "kind: bagger\ntimeframe: 1d\n", "b.yaml": "timeframe: 1d\n", "c.yaml": "timeframe: 1h\n"}
     for name, text in files.items():
@@ -382,7 +382,7 @@ def test_managed_ladder_follows_the_strategys_partials():
 def test_a_session_the_mac_slept_through_is_owed_until_its_brief_exists(monkeypatch, tmp_path):
     from datetime import datetime
 
-    from edgewise.brief import daily
+    from lemma.brief import daily
 
     monkeypatch.setattr(build, "BRIEFS", tmp_path)
     at = lambda s: datetime.fromisoformat(s).replace(tzinfo=daily.JKT)

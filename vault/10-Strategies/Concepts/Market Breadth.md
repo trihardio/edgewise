@@ -3,7 +3,7 @@ type: concept
 status: draft
 family: Quant
 aliases: ['Breadth', 'Percent above moving average']
-detector: edgewise.data.breadth:for_bars (DSL `breadth(n)`)
+detector: lemma.data.breadth:for_bars (DSL `breadth(n)`)
 tags: [concept, quant, idx, regime]
 source: claude
 updated: 2026-11-26

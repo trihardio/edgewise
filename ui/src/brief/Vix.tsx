@@ -1,5 +1,5 @@
 // Brief → US volatility: the VIX as known at the decision time and how the IHSG's next session went at each VIX handle.
-// The table comes from sessions before this brief only (src/edgewise/brief/build.py: vix_view). Reasoning and the
+// The table comes from sessions before this brief only (src/lemma/brief/build.py: vix_view). Reasoning and the
 // 26-year check of the spike row are in the vault note "VIX".
 import type { CSSProperties } from 'react'
 import type { Brief, BriefVixRow } from '../api'

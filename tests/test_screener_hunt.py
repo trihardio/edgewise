@@ -6,8 +6,8 @@ from datetime import UTC, datetime
 import pandas as pd
 import pytest
 
-from edgewise.data.market import load_ohlcv
-from edgewise.screener import hunt, learn
+from lemma.data.market import load_ohlcv
+from lemma.screener import hunt, learn
 
 CFG = hunt.config()
 LIMITS = hunt._limits()
@@ -83,7 +83,7 @@ def test_run_journals_once_per_setup_and_refuses_untested_takes(tmp_path, monkey
     monkeypatch.setattr(hunt, "RUNS", tmp_path / "runs")
     # signals on trial read FRED through trial.context: keep this test offline
     monkeypatch.setattr(hunt.trial, "context", lambda m, tf, bench=None: {"market": m, "tf": tf, "bench_close": bench})
-    from edgewise.backtest import grade as gr
+    from lemma.backtest import grade as gr
     monkeypatch.setattr(gr, "strategy_grades", lambda results=None: [])
     bars = load_ohlcv("SYNTH:demo", "1d").iloc[-400:]
     bars.index = bars.index.tz_localize(None) if bars.index.tz is not None else bars.index

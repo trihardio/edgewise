@@ -56,7 +56,7 @@ At each month end t, using only closes up to t:
 Daily closes. Free.
 
 ## Used by
-- Not used by a strategy. The screener's `relative_strength` confirmation (`src/edgewise/screener/hunt.py`) is a **20-bar** return
+- Not used by a strategy. The screener's `relative_strength` confirmation (`src/lemma/screener/hunt.py`) is a **20-bar** return
   versus the benchmark (BTC for crypto, the liquid-IDX median for IDX): a 1-month relative return, which is not 12-1.
 - [[Factor Models]], [[Low-Beta Anomaly]], [[CAPM and Beta]] (alpha persistence is a related, weaker claim).
 
@@ -79,7 +79,7 @@ Daily closes. Free.
   in the above-median-size group only. See [[Factor Models]].
 - No Indonesian-specific momentum study was found in this session.
 
-## Measured on Edgewise data (2026-11-25)
+## Measured on Lemma data (2026-11-25)
 Setup, universes, bar sanity and survivorship warning: see [[CAPM and Beta]]. Script `scripts/learn_capm.py`, JSON
 `vault/10-Strategies/assets/concepts/learn-capm.json`. Monthly decisions, entry next open, 1-month forward return, IS to 2023-03-31 (97 or 99 months)
 and OOS 42 months, 95% bootstrap intervals over months. Costs are not applied (rank test).
@@ -105,7 +105,7 @@ learning gives it (`screener/learn.py`), not as a published factor.
 ## Connections (2026-11-27)
 - **Time series vs cross section:** the own-past-return version is [[Time-Series Momentum]]. Its condition is persistence, which [[Variance Ratio and Hurst]] tests. In [[2026-11-27 Time-series tests on IDX]], variance ratios say random walk for most liquid IDX stocks and the IHSG. Where they reject, trending beats mean-reverting about 3 to 1. Illiquid names look mean-reverting from stale prices.
 - **The skipped month:** the 12-1 skip exists because one-month returns reverse. See [[Short-Term Reversal]]. Same-month autocorrelation is tested with [[Autocorrelation and Ljung-Box]]: on volatility-scaled IDX returns the median lag-1 autocorrelation is +0.009 ([[2026-11-27 Time-series tests on IDX]]).
-- **Relatives:** [[52-Week High Anchoring]] and [[High-Volume Return Premium]] are momentum-like ranks built from price and volume. Edgewise's 52-Week High strategies are the nearest tested form on IDX.
-- **Crashes:** the dynamic version in Daniel and Moskowitz scales exposure by recent volatility. See [[Volatility Targeting and Managed Portfolios]] (hypothesis for Edgewise).
+- **Relatives:** [[52-Week High Anchoring]] and [[High-Volume Return Premium]] are momentum-like ranks built from price and volume. Lemma's 52-Week High strategies are the nearest tested form on IDX.
+- **Crashes:** the dynamic version in Daniel and Moskowitz scales exposure by recent volatility. See [[Volatility Targeting and Managed Portfolios]] (hypothesis for Lemma).
 - **Trials:** momentum is one of many tested factors. See [[Deflated Sharpe Ratio and Backtest Overfitting]].
 - **Use:** a top-quintile rank could back a long, never veto one. Market: US first (strongest there). IDX: measured here as inconclusive (LQ45), and re-measured in [[2026-11-27 Quant anomalies on IDX]] (check it). Crypto: weekly horizon, larger coins only. Do not port.

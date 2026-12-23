@@ -6,9 +6,9 @@ import pandas as pd
 import yaml
 from test_brief import DAYS, N, _ctx, _graded
 
-from edgewise.brief import analysis, build
-from edgewise.screener import scan
-from edgewise.strategies.spec import load_spec
+from lemma.brief import analysis, build
+from lemma.screener import scan
+from lemma.strategies.spec import load_spec
 
 
 def _row(ctx, ticker, spec, day, fired=False, tf="1d", **over):
@@ -82,7 +82,7 @@ def test_a_setup_that_had_not_triggered_is_not_a_forward_test_trade(tmp_path, mo
 
 
 def test_an_hourly_scan_for_a_past_session_sees_no_later_bar(monkeypatch):
-    from edgewise.data import market
+    from lemma.data import market
     idx = pd.date_range("2026-11-26 02:00", periods=80, freq="h", tz="UTC")
     df = pd.DataFrame({k: 1.0 for k in ("open", "high", "low", "close", "volume")}, index=idx)
     monkeypatch.setattr(market, "load_ohlcv", lambda *a, **k: df.copy())

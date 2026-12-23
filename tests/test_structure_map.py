@@ -1,7 +1,7 @@
 import numpy as np
 import pandas as pd
 
-from edgewise.research import structure_map as sm
+from lemma.research import structure_map as sm
 
 
 def bars(n=300, seed=7):

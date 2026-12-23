@@ -3,11 +3,11 @@
 import pandas as pd
 import pytest
 
-from edgewise.backtest.engine import Costs
-from edgewise.data import heatmap, instruments, snapshot, symbols
-from edgewise.data.market import DataError
-from edgewise.portfolio import risk
-from edgewise.strategies.spec import StrategySpec
+from lemma.backtest.engine import Costs
+from lemma.data import heatmap, instruments, snapshot, symbols
+from lemma.data.market import DataError
+from lemma.portfolio import risk
+from lemma.strategies.spec import StrategySpec
 
 
 @pytest.mark.parametrize("sym,yahoo", [

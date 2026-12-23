@@ -1,9 +1,9 @@
-"""Time-series tests (src/edgewise/quant/diagnostics.py) on simulated series whose answer is known."""
+"""Time-series tests (src/lemma/quant/diagnostics.py) on simulated series whose answer is known."""
 
 import numpy as np
 import pandas as pd
 
-from edgewise.quant import diagnostics as dg
+from lemma.quant import diagnostics as dg
 
 RNG = np.random.default_rng(7)
 

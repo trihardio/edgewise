@@ -1,0 +1,13 @@
+values hidden, share of the top-100 coin-days: 0.0
+past books of the ten, Sharpe before costs from 2021-12: {'oi7': (0.28, 0.28), 'oi30': (-1.05, -1.05), 'oi_qv': (0.73, 0.73), 'flow_oi7': (1.65, 1.65), 'flow_oi28': (1.49, 1.49), 'ls7': (-0.98, -0.98), 'ls_chg': (-1.09, -1.09), 'tta7': (-0.99, -0.99), 'ttp7': (-1.04, -1.04), 'smart7': (0.07, 0.07)}
+2022 33 facts kept, of the ten: 0 
+2023 30 facts kept, of the ten: 0 
+2024 30 facts kept, of the ten: 1 +flow_oi28
+2025 34 facts kept, of the ten: 3 +flow_oi28 -ttp7 +flow_oi7
+2026 37 facts kept, of the ten: 4 +flow_oi28 +flow_oi7 -ls_chg -ttp7
+layer {2022: 'trend', 2023: 'trend', 2024: 'trend+vt', 2025: 'trend+vt', 2026: 'trend'}
+base alone                             sr 1.57 cagr  29.4 dd 15.2 vol 17.4 m+ 71 | 22:+15 23:+12 24:+32 25:+64 26:+28
+base layer by year                     sr 1.87 cagr  31.8 dd 14.7 vol 15.5 m+ 75 | 22:+5 23:+35 24:+43 25:+48 26:+30
+  2x costs                             sr 1.53 cagr  25.2 dd 17.1 vol 15.5 m+ 69 | 22:-1 23:+28 24:+37 25:+41 26:+23
+  by year {2022: 5.2, 2023: 35.0, 2024: 42.6, 2025: 48.1, 2026: 29.8}
+  against the lab's file: max daily gap 1.4e-09, corr 1.0000, mean gap a year -0.00%, t of the gap -0.17

@@ -2,7 +2,7 @@
 
 from datetime import UTC, datetime
 
-from edgewise import events
+from lemma import events
 
 CFG = {
     "window_days": 14, "max_events": 8, "grace_minutes": 5, "impact": "High", "currencies": ["USD"],

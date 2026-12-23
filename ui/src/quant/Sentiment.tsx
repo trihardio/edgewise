@@ -1,7 +1,7 @@
 // Quant → Macro, top (2026-12-05, round 9): the research-report charts Rassam sent, rebuilt from free data. Goldman's
 // "percentile of sentiment indicators" (now, 1 and 3 months ago) with US CPI and PPI beside it, and Deutsche Bank's
 // realised-vol shock line for the S&P 500 and the IHSG. Tested 2007-2026: none of it called the next 1 to 3 months,
-// so every sentence here describes today. Maths: src/edgewise/quant/sentiment.py.
+// so every sentence here describes today. Maths: src/lemma/quant/sentiment.py.
 import { Fragment } from 'react'
 import { api, useQuery, type QuantSentiment, type SentimentRow, type VolShock } from '../api'
 import { Info, More } from '../components/ui'

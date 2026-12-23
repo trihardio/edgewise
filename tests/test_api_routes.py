@@ -8,10 +8,10 @@ import yaml
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-import edgewise.api.app as api
-from edgewise.backtest import montecarlo, report, service
-from edgewise.core.jsonsafe import sanitize
-from edgewise.data.market import DataError
+import lemma.api.app as api
+from lemma.backtest import montecarlo, report, service
+from lemma.core.jsonsafe import sanitize
+from lemma.data.market import DataError
 
 SPEC = "strategies/examples/ema-pullback.yaml"
 BT_ID = "ema-pullback-example__SYNTH-demo__4h"
@@ -243,7 +243,7 @@ def test_backtest_roundtrip(client, sandbox):
     assert [p["t"] for p in eq] == sorted(p["t"] for p in eq)
     t = full["trades"]
     assert len(t) > 0
-    from edgewise.backtest.engine import R_LEVELS
+    from lemma.backtest.engine import R_LEVELS
     assert set(t[0]) == {"entry_time", "exit_time", "side", "entry", "exit", "stop", "target", "qty",
                          "pnl", "r", "bars", "reason", "score", "mfe_r", "mae_r",
                          "funding", "partials", "exit_stop", *(f"bars_{k}r" for k in R_LEVELS)}
@@ -449,7 +449,7 @@ def test_bots_list_and_run(client, monkeypatch):
 
 
 def test_perpetuals_run_when_funding_is_charged_and_are_refused_without_it(client, monkeypatch):
-    from edgewise.backtest import engine
+    from lemma.backtest import engine
     assert engine.perp_problem("BINANCE:BTCUSDT") is None
     assert engine.perp_problem("BYBIT:BTCUSDT.P") is None  # config/markets.yaml charges crypto funding (D-096)
     no_funding = engine.Costs(0.1, 0.1, 5, 0, 0.0)
@@ -461,8 +461,8 @@ def test_perpetuals_run_when_funding_is_charged_and_are_refused_without_it(clien
 
 
 def test_report_format_only_on_desk_runs():
-    from edgewise.core import claude_cli
-    from edgewise.core.registry import Registry
+    from lemma.core import claude_cli
+    from lemma.core.registry import Registry
     reg = Registry.load()
     bot = next(iter(reg.bots.values()))
     assert "```edgewise" not in claude_cli.system_prompt(reg, bot)

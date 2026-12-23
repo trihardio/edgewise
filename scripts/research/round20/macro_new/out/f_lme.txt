@@ -1,0 +1,6 @@
+Cu 4800 2008-01-02 2026-12-22 a year {2008: 255, 2009: 253, 2010: 253, 2011: 251, 2012: 252, 2013: 253, 2014: 254, 2015: 253, 2016: 254, 2017: 252, 2018: 253, 2019: 253, 2020: 254, 2021: 253, 2022: 251, 2023: 251, 2024: 254, 2025: 253, 2026: 248} nan {'cash': 3, 'm3': 3, 'stock': 1} zero 0 same stock as yesterday 0.012 biggest move 0.122 2008-10-14
+Al 4800 2008-01-02 2026-12-22 a year  nan {'cash': 2, 'm3': 83, 'stock': 2} zero 0 same stock as yesterday 0.016 biggest move 0.148 2008-01-31
+Zn 4800 2008-01-02 2026-12-22 a year  nan {'cash': 2, 'm3': 82, 'stock': 1} zero 0 same stock as yesterday 0.027 biggest move 0.091 2015-10-09
+Pb 4800 2008-01-02 2026-12-22 a year  nan {'cash': 2, 'm3': 82, 'stock': 1} zero 0 same stock as yesterday 0.117 biggest move 0.181 2008-10-28
+Ni 4800 2008-01-02 2026-12-22 a year  nan {'cash': 2, 'm3': 96, 'stock': 1} zero 0 same stock as yesterday 0.044 biggest move 0.47 2022-03-07
+Sn 4800 2008-01-02 2026-12-22 a year  nan {'cash': 2, 'm3': 82, 'stock': 3} zero 0 same stock as yesterday 0.157 biggest move 0.207 2008-10-28

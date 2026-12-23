@@ -1,6 +1,6 @@
 // Quant → Macro: the forces behind every market at once. Liquidity, credit, real yields, the dollar and the curve from
-// FRED (src/edgewise/quant/macro.py), each shown as it was known on the day (publication lag applied). Each panel
-// states what Edgewise measured for it on 2026-11-25 (vault note "Market Theories"): context, not signals.
+// FRED (src/lemma/quant/macro.py), each shown as it was known on the day (publication lag applied). Each panel
+// states what Lemma measured for it on 2026-11-25 (vault note "Market Theories"): context, not signals.
 import { api, useQuery, type QuantMacro } from '../api'
 import { Info, More } from '../components/ui'
 import { fmtNum, fmtSigned } from '../lib/format'

@@ -1,0 +1,19 @@
+['Population.Cooling', 'StatesCONUS.Cooling', 'StatesCONUS.Heating', 'UtilityGas.Heating'] ['1', '2', '3', '4', '5', '6', '7', '8', '9', 'AL', 'AR', 'AZ']
+HDD 1981-01-01 00:00:00 2026-12-20 00:00:00 winter anomaly by year {2019: -0.2, 2020: -1.9, 2021: -0.6, 2022: 1.8, 2023: -3.2, 2024: -1.3, 2025: 2.5, 2026: -0.1}
+fit: weekly change std 98.1 residual std 19.7 autocorr [np.float64(0.48), np.float64(0.37), np.float64(0.4), np.float64(0.3)]
+                 signal  gross   net  winter  pre10  10-17  18-26  22-26
+      demand anomaly 5d   0.42  0.34    0.52   0.42   0.65   0.04  -0.11
+     demand anomaly 10d   0.36  0.30    0.48   0.41   0.54  -0.00  -0.09
+     demand anomaly 20d   0.25  0.20    0.28   0.15   0.56   0.00   0.01
+     demand anomaly 40d   0.02 -0.02   -0.08   0.11   0.11  -0.25  -0.18
+     demand anomaly 60d   0.02 -0.02    0.03  -0.01   0.21  -0.21  -0.19
+  demand anomaly 5d-20d   0.41  0.32    0.53   0.59   0.42  -0.03  -0.18
+     storage below norm   0.32  0.30    0.79    NaN  -0.40   0.55   0.61
+ storage dev falling 4w   0.47  0.44    0.19    NaN   0.35   0.48   0.87
+storage dev falling 13w   0.40  0.37    0.53    NaN   0.39   0.37   0.59
+           tightness 1w   0.32  0.27    0.21    NaN   0.36   0.23   0.55
+           tightness 4w   0.43  0.41    0.16    NaN   0.43   0.39   0.54
+           tightness 8w   0.56  0.53    0.33    NaN   0.35   0.63   0.72
+          tightness 13w   0.52  0.50    0.50    NaN   0.28   0.61   0.66
+          tightness 26w   0.44  0.42    0.42    NaN   0.22   0.54   0.56
+       tightness 4w-26w   0.12  0.09   -0.30    NaN   0.43  -0.06   0.25

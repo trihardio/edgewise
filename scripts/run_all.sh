@@ -33,13 +33,13 @@ step "4/12 Agent Map + Agent Canvas (with your local paths for 'Edit in VS Code'
 make map >/dev/null 2>&1 && ok "vault/00-System/Agent Map.md + docs/agent-canvas.html" || warn "make map failed"
 
 step "5/12 Claude Code subagents"
-make sync-claude >/dev/null 2>&1 && ok ".claude/agents/edgewise/ refreshed" || warn "make sync-claude failed"
+make sync-claude >/dev/null 2>&1 && ok ".claude/agents/lemma/ refreshed" || warn "make sync-claude failed"
 
 step "6/12 Claude Code CLI on your subscription"
 if command -v claude >/dev/null 2>&1; then
   ok "claude found: $(command -v claude)"
   if [ -n "${ANTHROPIC_API_KEY:-}" ]; then
-    warn "ANTHROPIC_API_KEY is set in your shell, so claude -p would bill the API. Remove it from ~/.zshrc (Edgewise strips it for agent runs anyway)"
+    warn "ANTHROPIC_API_KEY is set in your shell, so claude -p would bill the API. Remove it from ~/.zshrc (Lemma strips it for agent runs anyway)"
   else
     ok "no API key in env → subscription login is used"
   fi
@@ -58,7 +58,7 @@ else
 fi
 
 step "9/12 Git + private GitHub repo"
-if [ ! -d .git ]; then git init -q -b main && git add -A && git commit -qm "Edgewise scaffold" && ok "git initialised"; fi
+if [ ! -d .git ]; then git init -q -b main && git add -A && git commit -qm "Lemma scaffold" && ok "git initialised"; fi
 if git remote get-url origin >/dev/null 2>&1; then
   ok "remote: $(git remote get-url origin)"
   git fetch -q origin 2>/dev/null && ok "GitHub reachable" || warn "can't reach GitHub. Run: gh auth login (or set up git credentials)"

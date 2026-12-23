@@ -4,10 +4,10 @@ import pandas as pd
 import pytest
 from fastapi.testclient import TestClient
 
-import edgewise.api.app as api
-from edgewise.data.market import DataError
-from edgewise.portfolio import average_down as ad
-from edgewise.research import coin
+import lemma.api.app as api
+from lemma.data.market import DataError
+from lemma.portfolio import average_down as ad
+from lemma.research import coin
 
 
 def _bars(n: int = 400) -> pd.DataFrame:

@@ -4,7 +4,7 @@ status: backtesting
 market: [us, forex, crypto]
 symbols: [CME:NQ1!, FX:EURUSD, FX:GBPUSD, FX:USDJPY, FX:AUDUSD, BINANCE:BTCUSDT.P, BINANCE:ETHUSDT.P]
 timeframe: 1m
-yaml: none (research harness scripts/research/lit_amd/; the NQ stack runs on paper from src/edgewise/forwardtest/lit_nq.py, see Wiring)
+yaml: none (research harness scripts/research/lit_amd/; the NQ stack runs on paper from src/lemma/forwardtest/lit_nq.py, see Wiring)
 tags: [strategy, intraday, ict, smc, lit, amd, inducement, nq, forex, crypto]
 source: claude
 updated: 2026-12-13
@@ -75,7 +75,7 @@ The full grid is in [[2026-12-13 LIT AMD Inducement NQ FX crypto 1m]].
 **The NQ stack on paper (D-198, since 2026-12-13, first session Monday 2026-12-14).**
 
 D-197 had said this would need three things: an `inducement_*` DSL function, a live NQ 1m feed and an NQ account.
-It was built the V36 way instead (D-190): `src/edgewise/forwardtest/lit_nq.py` carries the research rule unchanged.
+It was built the V36 way instead (D-190): `src/lemma/forwardtest/lit_nq.py` carries the research rule unchanged.
 - **Data:** each New York session is judged once, from 00:30 UTC the next day, on LSE Data `futures/NASDAQ100` 1m,
   the backtest's own source. Yahoo NQ=F matched LSE to the tick on only 36% of bars. LSE stores a day only after it
   ends, so trades appear the evening after, never live. LSE keeps ten years, so a missed day is read later.

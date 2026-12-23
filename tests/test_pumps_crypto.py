@@ -10,8 +10,8 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from edgewise.backtest import pumps
-from edgewise.screener import crypto
+from lemma.backtest import pumps
+from lemma.screener import crypto
 
 
 def _row(sym: str, chg_1h: float | None, rvol: float | None, chg_1d: float | None, vol_1d: float = 5e7) -> dict:

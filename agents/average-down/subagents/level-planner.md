@@ -18,7 +18,7 @@ was actually lost, is the first target above the first trigger by at least twice
 Say which parts fail.
 
 ## If there is no plan
-1. Read the levels: `.venv/bin/python -m edgewise stock SYMBOL` (IDX) or `pack SYMBOL`. Use closed daily bars only.
+1. Read the levels: `.venv/bin/python -m lemma stock SYMBOL` (IDX) or `pack SYMBOL`. Use closed daily bars only.
 2. **Cancel level:** just under the last higher low or the base of the fall. A daily close under it ends the plan.
    One level, named with the bars it comes from.
 3. **Stages**, each a level the price lost on the way down and has to win back on a daily close:

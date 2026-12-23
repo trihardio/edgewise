@@ -1,6 +1,6 @@
 // Brief → Today in the IHSG: what happened and what moved with it, the stance, the candle and swing structure, the
 // levels several methods agree on with their simulated odds, and an up and a down scenario
-// (src/edgewise/brief/story.py). Built by rule from the brief's numbers; nothing here is a forecast of direction.
+// (src/lemma/brief/story.py). Built by rule from the brief's numbers; nothing here is a forecast of direction.
 import type { Brief, BriefLevel, BriefScenario } from '../api'
 import { Info, More } from '../components/ui'
 import { fmtNum } from '../lib/format'

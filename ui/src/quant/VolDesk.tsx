@@ -1,6 +1,6 @@
 // Quant → Volatility: the option surface as an options desk shows it. Five views of one surface (3D, table, term
 // structure, skew, forwards) on either strike axis: Sigma (standard deviations from the forward, so every expiry
-// shares one scale) or Strike (% of spot). Numbers come from src/edgewise/quant/vol.py: Deribit for BTC and ETH,
+// shares one scale) or Strike (% of spot). Numbers come from src/lemma/quant/vol.py: Deribit for BTC and ETH,
 // Yahoo for the Nasdaq 100. Not built: local volatility, dividends and option prices (no free source for the last two).
 import { useCallback, useState } from 'react'
 import { api, useQuery, type QuantVol } from '../api'

@@ -10,10 +10,10 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from edgewise.forwardtest import bot
-from edgewise.forwardtest import flow_book as fb
-from edgewise.forwardtest import listing_short as ls
-from edgewise.forwardtest import unlock_short as u
+from lemma.forwardtest import bot
+from lemma.forwardtest import flow_book as fb
+from lemma.forwardtest import listing_short as ls
+from lemma.forwardtest import unlock_short as u
 
 FIX = Path(__file__).parent / "fixtures" / "round19"
 DAY = 86_400

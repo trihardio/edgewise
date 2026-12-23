@@ -1,4 +1,4 @@
-// The bell at the top left: setups the Setup Watch found in the background (GET /api/watch, src/edgewise/screener/
+// The bell at the top left: setups the Setup Watch found in the background (GET /api/watch, src/lemma/screener/
 // watch.py) and the price alerts that fired (chart/AlertDialog.tsx, local). A setup opens the Screener's scan popup on
 // its row, where the chart button draws it. The gear sets what is alerted. Polled once a minute, no AI. Paper only.
 import { AlarmClock, Bell, Crosshair, Settings2 } from 'lucide-react'
@@ -8,6 +8,7 @@ import { alerts, markAlertsSeen, openAlertsPanel } from '../chart/AlertDialog'
 import { condText } from '../chart/alerts'
 import { ago, fmtPrice, tickerOf } from '../lib/format'
 import { setState } from '../lib/store'
+import { bigMode, setBigMode, tryBigMoment } from './BigMoment'
 import { Collapse, Info, Segmented } from './ui'
 import { Splitter } from './Splitter'
 import '../tester/tester.css' // .ts-grade
@@ -19,6 +20,7 @@ const SCAN_LABEL: Record<string, string> = {
   'crypto:swing': 'Crypto swing', 'crypto:intraday': 'Crypto intraday (when a strategy is live)',
   'us:swing': 'US swing', 'us:intraday': 'US intraday',
 }
+const BIG = { 'Pop-up and ding': 'ding', 'Pop-up only': 'silent', Off: 'off' } as const
 const ON = { 'Fired only': true, 'Fired + setting up': false }
 
 function desktop(n: SetupNote) {
@@ -31,6 +33,7 @@ function desktop(n: SetupNote) {
 
 function Settings({ feed, onSaved }: { feed: WatchFeed; onSaved: () => void }) {
   const [s, setS] = useState<WatchSettings>(feed.settings)
+  const [big, setBig] = useState(bigMode)
   const [err, setErr] = useState<string | null>(null)
   useEffect(() => setS(feed.settings), [feed.settings])
   const save = (patch: Partial<WatchSettings>) => {
@@ -72,6 +75,16 @@ function Settings({ feed, onSaved }: { feed: WatchFeed; onSaved: () => void }) {
           <Segmented options={['3', '5', '8', '15']} value={String(s.max_per_scan)} onChange={(v) => save({ max_per_scan: Number(v) })} label="At most per scan" />
         </div>
       </fieldset>
+      <div className="nt-field"><span>Big moments</span>
+        <Segmented options={Object.keys(BIG)} value={Object.keys(BIG).find((k) => BIG[k as keyof typeof BIG] === big)!}
+          onChange={(k) => { const m = BIG[k as keyof typeof BIG]; setBigMode(m); setBig(m) }} label="Big moments" />
+        <button type="button" className="btn btn-quiet btn-sm" onClick={tryBigMoment}>Try it</button>
+        <Info label="About big moments">
+          Ten minutes before CPI, PPI, PCE, the US jobs report, a Fed or Bank of Japan rate decision or a Fed chair speech. And when the Insider
+          feeds see $50M or more go to or from a known exchange, or a top trader change a position by $20M or more, at most once an hour.
+          The feeds watch while this app is in view. An insider move is a hint, not a signal.
+        </Info>
+      </div>
       <div className="nt-field">
         {perm === 'default'
           ? <button type="button" className="btn btn-quiet" onClick={() => { void Notification.requestPermission() }}>Allow desktop notifications</button>

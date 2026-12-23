@@ -1,0 +1,16 @@
+scripts/research/round20/macro_new/returns_physical_book.csv: different (compared with 69 of 69 files)
+                                             book  daily  weekly  days
+                 macro/returns_trend_carry_1x.csv   0.18    0.17  6992
+              macro/returns_trend_carry_vol10.csv   0.17    0.18  6992
+review_macro/returns_trend_carry_vol10_review.csv   0.15    0.16  6992
+   review_macro/returns_trend_carry_1x_review.csv   0.16    0.16  6992
+                   frontier/returns_hlp_vault.csv   0.14    0.11   103
+          ml_crypto/returns_ml_average_gross1.csv   0.04    0.13  1280
+scripts/research/round20/macro_new/returns_export_crops.csv: different (compared with 69 of 69 files)
+                                          book  daily  weekly  days
+    review_events/returns_venue_fade_top20.csv  -0.05   -0.11  1280
+         events/returns_venue_listing_fade.csv  -0.05   -0.11  1280
+                    trend/returns_rotation.csv   0.01    0.10  1817
+    us_leverage/returns_leveraged_engine_B.csv   0.02    0.10  2255
+review_events/returns_venue_fade_corrected.csv  -0.03   -0.10  1280
+          trend/returns_rotation_plus_core.csv   0.02    0.09  1817

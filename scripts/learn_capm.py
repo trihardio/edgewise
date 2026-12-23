@@ -4,7 +4,7 @@
     PYTHONPATH=src .venv/bin/python scripts/learn_capm.py --fetch    # only download and run the bar-sanity counts
 
 Free data only: Yahoo (yfinance, split- and dividend-adjusted) for IDX and US stocks, Binance (ccxt via
-edgewise.data.market.load_ohlcv) for crypto. Every download is cached under data/cache/learn/capm/ (git-ignored).
+lemma.data.market.load_ohlcv) for crypto. Every download is cached under data/cache/learn/capm/ (git-ignored).
 Writes vault/10-Strategies/assets/concepts/learn-capm.json.
 
 Method (fixed before looking at any result):
@@ -29,7 +29,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from edgewise.quant import capm
+from lemma.quant import capm
 
 CACHE = ROOT / "data" / "cache" / "learn" / "capm"
 OUT = ROOT / "vault" / "10-Strategies" / "assets" / "concepts" / "learn-capm.json"
@@ -83,7 +83,7 @@ def fetch_binance(base: str, refresh: bool = False) -> pd.DataFrame | None:
     p = _cache_path(f"B-{base}")
     if p.exists() and not refresh:
         return pd.read_csv(p, index_col=0, parse_dates=True)
-    from edgewise.data.market import load_ohlcv
+    from lemma.data.market import load_ohlcv
 
     for attempt in range(3):
         try:

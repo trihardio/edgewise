@@ -61,7 +61,7 @@ Four ways to leave a winning trade:
 - Reading of the evidence: partials reshape the distribution (smoother curve, higher win rate) at some cost in expectancy for trend systems.
 
 ### Time exits
-- No academic or practitioner study of time stops in trend following was found. The Edgewise measurement that time-stop exits are the biggest
+- No academic or practitioner study of time stops in trend following was found. The Lemma measurement that time-stop exits are the biggest
   winners has no outside check here.
 
 ## Objective rule a backtest could code
@@ -89,7 +89,7 @@ Same entries for every variant. Signals and stops use closed bars only.
   may not fill a sell at all. See [[IDX]].
 - Many exit settings multiply trials. Log the count ([[Deflated Sharpe Ratio and Backtest Overfitting]]).
 
-## What this means for Edgewise
+## What this means for Lemma
 A win rate of 60% with a trend strategy's payoff is not available by exit design alone: at 22% to 41% wins the average win must be 1.4R to 3.6R
 to break even, and a target near 1R would push win rate toward 50% with the same zero-edge expectancy (Potters and Bouchaud). The measured
 fact that time-stop exits are the biggest winners is not contradicted by anything found, but it is also not backed. The tests that fit the

@@ -42,5 +42,5 @@ Yahoo's open is a copy of the close on most bars before 2015, so there the rule 
 Lesson: on IDX a daily gap-down bought in an uptrend and a broad market does not pay after costs outside 2025.
 
 ## Concepts used (linked 2026-12-05)
-From the rules' DSL calls, joined to the concept library (`config/concepts.yaml`, `python -m edgewise concepts`).
+From the rules' DSL calls, joined to the concept library (`config/concepts.yaml`, `python -m lemma concepts`).
 - `strategies/idx-daily-gap-down-reversal.yaml`: [[Time-Series Momentum]] · [[High-Volume Return Premium]] · [[Volatility Estimators]]

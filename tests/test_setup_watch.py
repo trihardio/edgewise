@@ -4,7 +4,7 @@ from zoneinfo import ZoneInfo
 
 import pytest
 
-from edgewise.screener import watch
+from lemma.screener import watch
 
 JKT, NY = ZoneInfo("Asia/Jakarta"), ZoneInfo("America/New_York")
 
@@ -100,7 +100,7 @@ def test_tick_starts_due_scans_then_collects_only_new_rows(tmpwatch):
 def test_watch_routes_change_settings_and_mark_read(tmpwatch):
     from fastapi.testclient import TestClient
 
-    from edgewise.api import app as api
+    from lemma.api import app as api
     c = TestClient(api.app)
     r = c.put("/api/watch/settings", json={"min_grade": "B", "scans": {"us:swing": True}})
     assert r.status_code == 200 and r.json()["min_grade"] == "B" and r.json()["scans"]["us:swing"] is True

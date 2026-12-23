@@ -72,9 +72,9 @@ export default function DeskView({ meta }: { meta: Meta }) {
     if (example && drafts[example.bot] === fillAsk(example.ask, target.symbol, target.tf)) write(example.bot, fillAsk(example.ask, t.symbol, t.tf))
     setTarget(t)
   }
-  const send = () => {
-    if (!asked || !draft.trim() || running) return
-    const key = startRun(asked, draft.trim())
+  const send = (text = draft) => {
+    if (!asked || !text.trim() || running) return
+    const key = startRun(asked, text.trim())
     setExample(null)
     update({ bot: asked.id, shown: key, report: null, drafts: { ...drafts, [asked.id]: '' } }) // it plays here; the window is one click away
   }

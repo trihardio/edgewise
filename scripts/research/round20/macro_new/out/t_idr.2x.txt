@@ -1,0 +1,18 @@
+{'Car Sales YoY': 125, 'M2 Money Supply YoY': 123, 'Lending Facility Rate': 123, 'Deposit Facility Rate': 123, 'Loan Growth YoY': 122, 'Retail Sales YoY': 122, 'Interest Rate Decision': 122, 'Inflation Rate MoM': 121, 'Core Inflation Rate YoY': 121, 'Inflation Rate YoY': 121, 'Tourist Arrivals YoY': 121, 'Foreign Exchange Reserves': 121, 'Imports YoY': 121, 'Exports YoY': 121, 'Balance of Trade': 121, 'Consumer Confidence': 120}
+spot rupiah per year % -2.7 rate gap % 4.5
+                          signal    SR  06-12  13-19  20-26  longOnly%yr  longOnlySR
+                   always rupiah  0.22   0.64   0.16  -0.27         1.81        0.22
+      rate gap above its 3y mean -0.07  -0.13  -0.20   0.18         0.02        0.00
+                  gap change 12m -0.25  -0.42  -0.36   0.09        -0.05       -0.01
+                   gap change 3m -0.33  -0.63  -0.79   0.50        -1.58       -0.30
+                   real rate gap  0.20   0.17   0.18   0.24         1.02        0.17
+               dollar falling 3m -0.04   0.08  -0.18  -0.10        -0.32       -0.06
+      Asian currencies rising 1m  0.15  -0.14   0.30   0.45         1.50        0.29
+          Asia 1m less rupiah 1m -0.41  -0.54  -0.02  -0.68        -0.39       -0.07
+                 rupiah trend 3m  0.01   0.25   0.08  -0.44         0.59        0.13
+                rupiah trend 12m -0.04   0.04   0.00  -0.21         0.31        0.08
+                export prices 3m  0.19   0.08   0.52  -0.04         1.60        0.34
+               export prices 12m  0.07   0.06   0.05   0.15         0.98        0.23
+         Balance of Trade change -0.43    NaN  -1.59  -0.22        -0.30       -0.09
+Foreign Exchange Reserves change -0.12    NaN   0.43  -0.22        -0.34       -0.10
+       Inflation Rate YoY change -0.14    NaN  -0.60  -0.07        -0.41       -0.12

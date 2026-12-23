@@ -12,9 +12,9 @@ knowledge:
 
 ## Procedure
 1. Read the spec note. List every rule as a checklist, then map each rule to code.
-2. Create `src/edgewise/strategies/<family>/<snake_name>.py` with a `backtesting.Strategy` subclass.
+2. Create `src/lemma/strategies/<family>/<snake_name>.py` with a `backtesting.Strategy` subclass.
 3. Parameters are class attributes with defaults and comments linking to the spec's parameter table.
-4. Signals come from shared detectors in `edgewise.ta.*`. Never re-implement FVG, OB or structure inline.
+4. Signals come from shared detectors in `lemma.ta.*`. Never re-implement FVG, OB or structure inline.
 5. Sizing goes through the risk module (risk % per trade). Respect lot and tick rules per market.
 6. The docstring links the spec: `Spec: [[<Strategy Name>]]`.
 7. Add `tests/strategies/test_<name>.py` with synthetic data proving each rule triggers and doesn't trigger when it shouldn't.

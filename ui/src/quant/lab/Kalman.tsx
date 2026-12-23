@@ -1,4 +1,4 @@
-// Quant → Models → Kalman filter: a recursive denoiser. The server (src/edgewise/quant/kalman.py) reads the symbol's recent bars,
+// Quant → Models → Kalman filter: a recursive denoiser. The server (src/lemma/quant/kalman.py) reads the symbol's recent bars,
 // tunes the process noise Q and measurement noise R by maximum likelihood and returns the filtered history; this page continues
 // it one observation at a time with kalmanmath.ts (the same equations, checked against Python to 1e-9), at most once a second.
 // Crypto on Binance runs live (1 s bars). Every other symbol replays its last session as a tick stream while its market is shut.

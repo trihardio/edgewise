@@ -3,7 +3,7 @@ type: concept
 status: draft
 family: ICT
 aliases: ['Liquidity Grab', 'Stop Run', 'Judas Swing', 'Sweep and Reclaim']
-detector: edgewise.ta.structure:sweep_low / sweep_high (DSL sweep_low(n), sweep_high(n)); equal_lows / equal_highs
+detector: lemma.ta.structure:sweep_low / sweep_high (DSL sweep_low(n), sweep_high(n)); equal_lows / equal_highs
 tags: [concept, ict, smc]
 source: claude
 updated: 2026-11-24
@@ -80,7 +80,7 @@ Three different claims travel under the name "stop hunt":
   Garcia Seuma, arXiv 2607.27070 (29 July 2026), studies seven perpetual-futures cascades and quotes about $19 billion of positions closed across
   about 1.6 million accounts (citing Marshall 2025), and reports that early-warning signals differ from event to event. See [[Liquidation Heatmap]].
 - **Does a stop beyond the obvious level help?** No study found. Osler implies the obvious spot is crowded: stops sit just beyond round
-  numbers, so a stop a few ticks beyond a round number sits inside the cluster. She does not test an alternative placement. Edgewise's
+  numbers, so a stop a few ticks beyond a round number sits inside the cluster. She does not test an alternative placement. Lemma's
   own crypto tests of stops beyond equal highs and lows did worse than the plain version after costs (owner's brief; see
   [[Decision Log]] D-136 for sniper limits and smaller stops).
 
@@ -100,7 +100,7 @@ No lookahead: swing lows used must be confirmed (n bars after the pivot).
 - Reversal after a pierce is the base rate for noisy prices; compare against placebo levels.
 - IDX has no exchange stop order. Stops are held by brokers (see [[IDX]]), so clusters are not visible in the order book.
 
-### What this means for Edgewise
+### What this means for Lemma
 The evidence for stop clustering is real but narrow (FX, one bank, 1999 to 2000). It does not show that stop-outs on IDX daily bars are hunts,
 and the measured data say most are not (28% to 40% of stop-outs close back above the entry within 20 sessions, only 13% to 27% reach +1R).
 The crypto cascade papers describe forced liquidations, which a sniper or wider stop did not turn into an edge. The placebo test above is

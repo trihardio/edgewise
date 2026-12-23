@@ -10,9 +10,9 @@ from datetime import datetime
 
 import pytest
 
-from edgewise.forwardtest import bot, broker
-from edgewise.portfolio import risk
-from edgewise.screener import hunt, scan
+from lemma.forwardtest import bot, broker
+from lemma.portfolio import risk
+from lemma.screener import hunt, scan
 
 CFG = {"min_rr": 2, "pick_share": 0.6, "max_picks": 20, "late_r": 0.25, "tiers": {"high": 5, "medium": 4},
        "risk_pct": {"high": 1.0, "medium": 0.6, "low": 0.3}, "limit_offer": 3}
@@ -334,7 +334,7 @@ def test_a_delisting_notice_starts_a_check_before_the_next_one_is_due(world, mon
 
 
 def test_notice_due_is_the_first_hourly_open_five_minutes_after_the_notice(monkeypatch):
-    from edgewise.data import binance_notices as bn
+    from lemma.data import binance_notices as bn
     monkeypatch.setattr(bn, "delistings", lambda: {"ABCUSDT": [10 * 3_600.0 + 3_400.0]})  # 10:56:40, entry 12:00
     assert not REAL_NOTICE_DUE(0.0, 11 * 3_600.0 + 1)  # 11:00: the signal bar is still open
     assert REAL_NOTICE_DUE(11 * 3_600.0 + 1, 12 * 3_600.0 + 15)
@@ -488,7 +488,7 @@ def test_the_bot_cancels_its_limit_order_when_the_plan_drops_out_of_the_scan(wor
 
 
 def test_a_dropped_plan_counts_as_unfilled_but_a_cancel_by_hand_does_not():
-    from edgewise.forwardtest import brief
+    from lemma.forwardtest import brief
     got = brief.fills(1, [{"reason": r} for r in ("dropped", "expired", "cancelled")], 2.0, 1)
     assert (got["dropped"], got["cancelled"], got["fill_pct"], got["per_order_r"]) == (1, 1, 100 / 3, 2.0 / 3)
 
@@ -637,7 +637,7 @@ def test_the_picker_file_names_a_model_and_a_prompt():
 def test_the_api_checks_changes_and_refuses_other_sites(world):
     from fastapi.testclient import TestClient
 
-    from edgewise.api.app import app
+    from lemma.api.app import app
 
     c = TestClient(app)
     assert c.put("/api/forward-bot", json={"every_min": 30}).json()["ai"]["calls_per_day"] == 48
@@ -755,7 +755,7 @@ def test_near_misses_are_offered_one_a_stock_and_never_beside_a_setup_that_fired
 
 def test_a_near_miss_is_bought_at_market_at_the_low_size_and_judged_apart(idx, monkeypatch):
     """Even when its strategy enters on a buy stop: Rassam chose market entries for the Brief's picks."""
-    from edgewise.forwardtest import brief
+    from lemma.forwardtest import brief
     monkeypatch.setattr(bot, "config", lambda: CFG | ALL_IDX)
     monkeypatch.setattr(bot, "route", lambda spec, root=bot.ROOT: "2026-12-13")  # a paper-route strategy: not FLAT
     r = idx_row("BBRI") | {"fired": False, "met": 4, "total": 5}
@@ -793,7 +793,7 @@ def test_a_near_miss_never_counts_for_its_strategys_paper_route():
 def test_the_api_runs_each_markets_bot_apart(idx):
     from fastapi.testclient import TestClient
 
-    from edgewise.api.app import app
+    from lemma.api.app import app
 
     c = TestClient(app)
     out = c.put("/api/forward-bot?market=idx", json={"running": True, "kinds": ["intraday", "swing"]}).json()
@@ -906,7 +906,7 @@ def test_a_paper_route_signal_is_taken_flat_until_its_kill_rule_fires(world, mon
 
 
 def test_a_paper_route_typo_stops_the_strategy_from_loading(tmp_path):
-    from edgewise.strategies.spec import check_route, load_spec
+    from lemma.strategies.spec import check_route, load_spec
 
     assert check_route(None) == [] and check_route({"since": "2026-12-12"}) == []
     assert check_route({"since": "soon"}) and check_route({"since": "2026-12-12", "risk_pct": 1}) and check_route("x")
@@ -937,7 +937,7 @@ def test_a_booted_app_in_a_test_run_starts_no_background_job():
     """2026-12-22: the suite's own app boot ran the live loop on the real paper files."""
     from fastapi.testclient import TestClient
 
-    from edgewise.api import app as api
+    from lemma.api import app as api
 
     before = {t.name for t in threading.enumerate()}
     with TestClient(api.app):

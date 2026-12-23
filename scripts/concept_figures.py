@@ -27,7 +27,7 @@ import pandas as pd
 from matplotlib.patches import Rectangle
 from scipy import stats
 
-from edgewise.ta.library import bar_delta
+from lemma.ta.library import bar_delta
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "vault/10-Strategies/assets/concepts"
@@ -722,7 +722,7 @@ def nodes(hourly: pd.DataFrame, nums: dict) -> None:
 
 
 def basis(nums: dict) -> None:
-    """Gold futures (what Edgewise charts, Yahoo GC=F) against spot (what a XAUUSD CFD quotes). Spot proxy: Binance's
+    """Gold futures (what Lemma charts, Yahoo GC=F) against spot (what a XAUUSD CFD quotes). Spot proxy: Binance's
     XAUUSDT perpetual, which tracks a spot gold index. Hourly closes over the overlap."""
     import yfinance as yf
 
@@ -739,7 +739,7 @@ def basis(nums: dict) -> None:
     a1.text(j.index[-1], j["gc"].iloc[-1], "  COMEX:GC1! (futures)", color=BLUE, fontsize=8, va="bottom")
     a1.text(j.index[-1], j["spot"].iloc[-1], "  spot proxy (XAUUSDT perp)", color=ORANGE, fontsize=8, va="top")
     a1.set_ylabel("USD per ounce")
-    a1.set_title("Gold: the futures Edgewise charts vs the spot price a XAUUSD CFD quotes")
+    a1.set_title("Gold: the futures Lemma charts vs the spot price a XAUUSD CFD quotes")
     a2.plot(b.index, b, color=FG, lw=1.0)
     a2.axhline(0, color=MUTE, lw=0.6)
     a2.set_ylabel("futures minus spot ($)")

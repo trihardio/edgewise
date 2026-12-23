@@ -1,5 +1,5 @@
 // The research pack in the Research Analyst's report window: Rassam's CreepyStocks report rebuilt in English from
-// free data (src/edgewise/research/pack.py). Sections in the report's order: summary and bias, price map and levels,
+// free data (src/lemma/research/pack.py). Sections in the report's order: summary and bias, price map and levels,
 // flow by size tier, cost distribution, scenarios, evidence matrix, then what is missing and the sources.
 // The numbers come from code, not from the bot, so the bot's written answer below can cite them.
 import { RefreshCw } from 'lucide-react'

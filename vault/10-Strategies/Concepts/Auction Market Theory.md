@@ -30,7 +30,7 @@ Using yesterday's value area (VAL_y, VAH_y) from [[Volume Profile]] or [[Market 
 - **Rejection:** price trades beyond VAH_y and closes back inside within 1 period, leaving a tail (single prints).
 - **The "80% rule"** (popular Market Profile heuristic): if price opens outside yesterday's value area and then closes two
   consecutive 30-minute periods back inside it, it tends to cross the whole value area. The 80% figure is folklore.
-  **Unverified; Edgewise has not tested it.** It is a clean, testable rule.
+  **Unverified; Lemma has not tested it.** It is a clean, testable rule.
 
 ## Parameters
 | Name | Default | Notes |

@@ -1,0 +1,29 @@
+# us_text notes (running)
+- 2026-12-23 13:00: earlier agent left nothing (dropped before its first step). Trials start at 0.
+- Access: www.sec.gov refuses an honest nameless agent (403), so no raw filings. Work with: data.sec.gov (200, slow), efts.sec.gov full-text search (200), public copies.
+- Data: `get_8k.py` = every 8-K since 2004 with item codes and acceptance second (HF ZipLime/sec-8k-events). `get_lm.py` = Loughran-McDonald word counts of every 10-K/10-Q 1993-2025.
+  `fts.py`/`fts_list.py` = phrase hits in 8-Ks. Prices: round 19 us_factory survivor-free panel through `base.py`.
+- Borrow: IBKR public file (ftp2, user shortstock) saved in data/borrow. Median fee now: $100-300m 0.8% (mean 7%), $300m-1bn 0.4% (mean 3%), $1bn+ 0.3%. Round 19 charged 12% and 40%.
+- `base.py` (panel, fills, forward returns), `book.py` (daily book with costs, borrow, IWM hedge), `feefit.py` (borrow model from one day of IBKR fees, rank corr 0.68), `grid.py` + `ml.py` + `pbook.py` (21-session ranking on filing-type counts, cap $300m+).
+- Late-filing notices (NT 10-K/10-Q), cap $100m+: -4.8% v IWM in 63 sessions, t -6.7, n 1939, median -4.7%. Book at $300m+, 63 sessions: 8.5% a year, Sharpe 0.71, but 2026 is +63%. Notices that mention a restatement do better, not worse.
+- Ridge on 120 filing counts: tenth spread positive every year 2014-26 (IC t 5.8), yet half long half short earns 3.2% a year after costs. Worst 1% of the ranking: -6.9% in 63 sessions, every year negative, borrow 9.4%.
+- Weak: auditor change 4.01 (-1.5% in 63), "strategic alternatives" (-1.9%), report later than last year (about 0).
+- Traps: panel has a few false jumps (AZUL 2026, 4 dead names over +1500%), returns are clipped. SEC letters (UPLOAD, CORRESP) come out weeks after their date, so they are lagged 126 sessions.
+- Next: 8-K items by code (data/k8), Loughran-McDonald tone and length changes (data/lm10x.csv), phrase events (data/fts), then a concentrated short book of the worst filers and a rolling choice of its settings.
+- 16:30: `get_8k.py` done (1.13M 8-Ks of panel companies, data/k8.parquet after items.py). Loughran-McDonald file: Google Drive answers "quota exceeded"; retry another day. Instead `get_docs.py` + `docs.py`: size and headings of every 10-K/10-Q (edgar-itemize, CC-BY).
+- 8-K items (ic2.txt): change of control 5.01 -2.5% in 21 sessions (t -5.3), private share sale with an agreement 3.02+1.01 -1.0%, amendments -0.4%, delisting notice 3.01 -0.9%. Nothing positive beyond noise.
+- Trees with forms + items + price state (s_gbm_fip): worst 1% of $300m+ stocks -10.1% v IWM in 63 sessions, negative or flat in every year 2014-26, model borrow fee 13.9% a year. Without price state -8.5%. Price state alone -8.2% with 2020 at +3.
+- Phrases (ev2.txt): raised full-year guidance +1.7% in 63 (t 3.0), mostly when it opens up 8%+; "complete response letter"/"clinical hold" new in a year -3.6%; big buyback +0.7% in 21.
+- The short book pays far more when IWM fell over the last 63 sessions (36% a year v 4%).
+- Next: phr.py (all phrases on the grid), ml3.py (everything together), pb7.py (books for the rolling choice), then luck checks (matched random shorts), audit of the largest wins, report.
+- 21:30 (third run): Loughran-McDonald file downloaded (data/lm10x.csv, to 2025). `tone.py`: year-on-year tone, length and change deciles move 63-session returns by under 1% (10-Q changed most -0.4%, changed least +0.4%): too small alone.
+- `ern.py`/`ern_ml.py`: earnings releases, fill at the next open after day 0: no drift at $300m+; trees on text and reaction: worst 2% -2.5% in 63 (t -4.0), best 2% about +1%.
+- FAULT found in our own measure: a stock that stops trading because it was bought counted as 0% against IWM for the full 63 sessions, so merger items (5.01, 3.01, 3.03, 2.01) looked worse than they are. Fixed by ending both legs at the last print. Daily books were right already.
+- 21:28: `library.py` = every filing event type (177: items, item pairs, forms, phrases) with returns v matched stocks. `rulebook.py` (each January short what earlier years proved): 9.3% a year, Sharpe 0.92, DD 18%. `evgbm.py` (trees on which filing, first or repeated; no price state): worst 0.5% of filings -6.7% in 63 sessions, model fee 4%. `evbook.py` f|0.01|42: 16.9% a year, Sharpe 1.17, DD 28%, but 2022 is +118%.
+- Next: audit 2022 (de-SPACs? borrow? false prices), real IBKR fee of names, rolling choice of settings, 2x costs, matched random shorts, same.py.
+- 22:10: `feecheck.py`, `feecal.py`: real IBKR fee of paper sellers is about right for a model fee under 2%, about 3 x the model above it. `allbooks.py` recharges (data/fee3.npy): rulebook and tree books fall to 2 to 10% a year and lose at double costs. `sel1.py`: only names with a fee under 3%: rules + trees together 5.1% a year, Sharpe 0.64, DD 18%, +1.7% at double costs. `seq.py` (event after event): no better.
+- Phrase "substantial doubt" in 10-Q and 10-K takes 10 minutes a year on this link: stopped after 2011, not used.
+- Next: phr.py without doubt, grid target fixed for ended stocks, ml3 with tone, docs and phrases, books at the calibrated fee; then rolling choice and luck checks.
+- 22:40: borrow at the real level kills every tail-ranking book (pb8: all lose at double costs). `sim2.py` = risk-sized event book. `final.py` = event types chosen each January net of borrow, fee under 3% only; rolling choice of bar and hold 6.8% a year, Sharpe 0.75, DD 18%, 3.6% at double costs (before two fixes below).
+- FAULTS in the panel: ELME's liquidation payout (2026-01-08, -84%) is not in the dividend table, so a short looked rich: falls over 80% in a day now earn a short nothing. Dead (SEC-priced) names have no dividends: shorts in them pay 1.5% a year.
+- Running: final.py again with the fixes, then luck.py (matched random shorts, one session late, without the best year). After that: returns csv, same.py, today's list with real fees, report.md.

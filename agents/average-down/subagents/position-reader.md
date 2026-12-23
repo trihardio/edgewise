@@ -13,7 +13,7 @@ knowledge:
 ## Steps
 1. Take the symbol, average price and size from the task. If one is missing, read the paper broker (`pf.paper`). If it
    is not there either, return `"missing"` with what is needed. Never guess a cost basis.
-2. Run `.venv/bin/python -m edgewise avgdown SYMBOL --avg A --lots N` (add `--equity` when it is given, `--cancel`
+2. Run `.venv/bin/python -m lemma avgdown SYMBOL --avg A --lots N` (add `--equity` when it is given, `--cancel`
    when the task or the paper position has a stop). No stages yet.
 3. Report from its JSON only: `position` (P&L %, `recovery_gain_pct`, `breakeven`, `rebound_to_breakeven_pct`,
    `loss_at_cancel`, `breakeven_odds_no_edge`) and `bar` (date, close, `below_high_52w_pct`, `return_6m_pct`,

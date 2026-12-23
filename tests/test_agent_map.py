@@ -1,8 +1,8 @@
 from fastapi.testclient import TestClient
 
-from edgewise.api.app import app
-from edgewise.core import claude_cli
-from edgewise.core.registry import Registry
+from lemma.api.app import app
+from lemma.core import claude_cli
+from lemma.core.registry import Registry
 
 
 def test_agent_map_matches_the_registry():
@@ -36,7 +36,7 @@ def test_every_workflow_step_ref_resolves_and_is_drawn():
 
 
 def test_borrowed_subagents_resolve_and_run_under_their_owners_name():
-    from edgewise.core.registry import Registry
+    from lemma.core.registry import Registry
     reg = Registry.load()
     news, research = reg.bots["news"], reg.bots["research"]
     assert news.sub("research.fundamentals") is research.subagents["fundamentals"]  # one definition, two users
@@ -49,7 +49,7 @@ def test_borrowed_subagents_resolve_and_run_under_their_owners_name():
 
 
 def test_unknown_borrowed_subagent_is_an_error():
-    from edgewise.core.registry import Registry
+    from lemma.core.registry import Registry
     reg = Registry.load()
     reg.bots["news"].declared_subagents.append("research.nope")
     assert any("borrowed subagent 'research.nope'" in i.message for i in reg.validate())

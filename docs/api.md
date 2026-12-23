@@ -1,6 +1,6 @@
 # Terminal API
 
-The FastAPI app in `src/edgewise/api/app.py` serves the terminal UI. Start it with `make api`
+The FastAPI app in `src/lemma/api/app.py` serves the terminal UI. Start it with `make api`
 (http://127.0.0.1:8000, interactive docs at `/docs`). It binds to localhost only.
 
 Rules that hold for every route:
@@ -21,7 +21,7 @@ Static facts the UI needs once at start.
 
 ```json
 {
-  "name": "Edgewise",
+  "name": "Lemma",
   "display_timezone": "Asia/Kuala_Lumpur",
   "base_currency": "IDR",
   "execution": {"mode": "paper", "live_enabled": false},
@@ -135,7 +135,7 @@ runs of a spec count as results of that spec. A strategy takes its best result's
 Rules: F = out-of-sample expectancy at or below 0, or verdict `reject`; D = two or more gates fail, or the one failed
 gate is 2x costs or expectancy, or fewer than 30 out-of-sample trades (`thin`); C = exactly one other gate fails;
 B = every gate passes; A = every gate passes and `score` is 80 or more. The same grades are written to
-`vault/40-Backtests/Strategy Grades.md` by `python -m edgewise grades`.
+`vault/40-Backtests/Strategy Grades.md` by `python -m lemma grades`.
 
 ```json
 {"grades": [{"spec": "strategies/breakout-retest-discount.yaml", "slug": "breakout-retest-discount",
@@ -247,7 +247,7 @@ writes the vault report (every backtest writes one, failures included) and retur
 }
 ```
 
-`stats` keys are the ones `edgewise.backtest.metrics.stats` returns. `equity` is thinned to at most
+`stats` keys are the ones `lemma.backtest.metrics.stats` returns. `equity` is thinned to at most
 1500 points. `verdict` is the engine's own word: `forward-test`, `iterate` or `reject`.
 
 ### Strategy targets: `GET /api/strategies/targets`, `PUT /api/strategies/targets`
@@ -394,7 +394,7 @@ a bad strategy path or a broken strategy file, 404 for an unknown backtest id or
 provider fails, 504 when a bot run passes 30 minutes.
 
 ### Insider, live on-chain feeds: `GET /api/onchain?watch=true|false`
-The Insider screen (D-167; `src/edgewise/data/onchain/`, settings `config/onchain.yaml`, vault "On-chain Data Sources").
+The Insider screen (D-167; `src/lemma/data/onchain/`, settings `config/onchain.yaml`, vault "On-chain Data Sources").
 Free public sources, no keys, no AI. A read with `watch=true` (the default) starts the live feeds, which stop
 `watch_minutes` (10) after the last such read; `watch=false` only reads (the hub's tile).
 - `sources[]`: `{id, name, via, status: idle|connecting|live|down, last (unix s), note, count}` for `btc_mempool`
@@ -412,7 +412,13 @@ Free public sources, no keys, no AI. A read with `watch=true` (the default) star
 - `core`: the neural core `{desks[{id, name, events}], assets[{id, events}], links[{desk, asset, n}]}`: events seen in
   24 h by desk (whale, exchange, stables, smart, risk) and asset.
 - `labels`: `{wallets, kinds, learned, commit, fetched, packs}`; `config`: `{btc_min, usd_min, watch_minutes, keep_hours}`.
-CLI for the bots: `python -m edgewise onchain transfers|flows|smart|stables|crowd|labels [--asset X] [--hours 24]`.
+CLI for the bots: `python -m lemma onchain transfers|flows|smart|stables|crowd|labels [--asset X] [--hours 24]`.
+
+### Paper strategies that are code: `GET /api/paper-books`
+
+`{"books": [...]}`, best letter first: the strategies on paper that are not `strategies/*.yaml` files (round 19 on). Each row has its
+name, `what`, `warning`, `grade` and `checks`, the reviewer's `tested` figures and `years`, and its live paper account. Texts come from
+`config/paper_books.yaml`; the letter's rule is in `forwardtest/books.py` and never reaches the Screener or the Brief.
 
 ### Forward-testing bot: `GET /api/forward-bot?market=`, `PUT /api/forward-bot?market=` `{"running"?, "every_min"?, "kinds"?}`
 `market`: `crypto` (the default) or `idx`; any other is a 422. Each market is its own bot with its own play, pause,
@@ -420,7 +426,7 @@ schedule and checks; the answer carries `market`, and `open` counts only that ma
 trades in the paper ledger's IDX account, picks with `agents/screener/subagents/forward-picker-idx.md`, has no minimum
 reward:risk (`forward_bot.idx`), no limit plans and no market read, and checks only on weekdays 09:00 to 17:00 Jakarta
 (`next_at` moves to the next open hour; holidays are not known). Everything below holds for both unless it says crypto.
-Crypto, paper only (`src/edgewise/forwardtest/bot.py`, D-124). While it plays, every 30 or 60 minutes it runs a new
+Crypto, paper only (`src/lemma/forwardtest/bot.py`, D-124). While it plays, every 30 or 60 minutes it runs a new
 Screener scan for each kind (never an earlier one, D-126), an agent
 (`agents/screener/subagents/forward-picker.md`, at most one Claude call a check) picks, and the code sizes and places
 paper orders. `GET` changes nothing: `stage` (paused, waiting, scanning, picking or placing), `next_at`, the calls a day
@@ -441,7 +447,7 @@ expire (D-133). Since D-175 `limit_offer` is a number for each kind and intraday
 
 ### Crypto brief: `GET /api/crypto-brief?key=`, `POST /api/crypto-brief`
 What the next 4 hours may do, and whether Bitcoin and alts are bull, bear or mixed. Rules on free data, no AI
-(`src/edgewise/brief/crypto.py` and `crypto_hourly.py`, settings in `config/crypto_brief.yaml`, D-124 and D-132).
+(`src/lemma/brief/crypto.py` and `crypto_hourly.py`, settings in `config/crypto_brief.yaml`, D-124 and D-132).
 `GET` returns `{brief, keys}`: the newest brief, or the one named by `key`. `brief` is null when there is none.
 - **Hourly** (`live: true`): made a minute after every 1h close while the app runs, from candles closed by then (`as_of`).
   The key is that close in Kuala Lumpur time, `YYYY-MM-DDTHH00`. Kept for 72 hours. `POST` makes the current hour's again
@@ -460,7 +466,7 @@ What the next 4 hours may do, and whether Bitcoin and alts are bull, bear or mix
 Each side's verdict has its groups and checks, the case against, what would flip it, and how past verdicts did.
 
 ### Forward-test brief: `GET /api/forward/briefs`, `GET /api/forward/brief?period=day|week&key=&refresh=`
-The paper account's day or week, judged by plain rules (`src/edgewise/forwardtest/brief.py`, no AI). `briefs` lists the
+The paper account's day or week, judged by plain rules (`src/lemma/forwardtest/brief.py`, no AI). `briefs` lists the
 finished ones (`data/forwardtest/`, written within five minutes of midnight in the display timezone, or when the app next
 opens, up to a week back) and the `current` keys. `brief` returns the saved one, or works out the running day or week
 (kept for two minutes; `refresh=1` forces it). Limit trades are judged apart from market trades (`order`), never
@@ -469,7 +475,7 @@ target-first order counts as 0R). A strategy entered on a buy stop stays in the 
 open and no limit order ended unfilled in the period, 422 for a bad key.
 
 ### Paper broker: `GET /api/paper`, `POST /api/paper/orders`, `DELETE /api/paper/orders/{id}`, `POST /api/paper/positions/{id}/close`, `POST /api/paper/positions/{id}/reverse`, `PATCH /api/paper/positions/{id}`
-Edgewise's own paper broker (`src/edgewise/forwardtest/broker.py`). Paper only: nothing reaches an exchange. The ledger
+Lemma's own paper broker (`src/lemma/forwardtest/broker.py`). Paper only: nothing reaches an exchange. The ledger
 is `data/portfolio/paper.json` (git-ignored; delete it to start over). Starting cash per market comes from
 `config/screener.yaml → hunter.paper_equity`.
 
@@ -508,7 +514,7 @@ is `data/portfolio/paper.json` (git-ignored; delete it to start over). Starting 
 - A Screener limit order has `expires` (unix seconds). It ends unfilled then, or once a closed bar reaches its target
   first; the ledger's `unfilled` list keeps these and the cancelled ones for the brief. Hand-placed orders never expire.
 - Each order, position and trade carries `setup` (`how`: recorded, matched or possible; `strategy`, `spec`, `tf`,
-  `grade`, `watch_only`, `size_test`; null when unknown). See `src/edgewise/forwardtest/setups.py`.
+  `grade`, `watch_only`, `size_test`; null when unknown). See `src/lemma/forwardtest/setups.py`.
 - `DELETE /api/paper/orders/{id}` cancels a pending order. `POST /api/paper/positions/{id}/close` exits at the next bar's
   open. `POST /api/paper/positions/{id}/reverse` does that and opens the opposite side at the same open, sized and
   checked like any order (same answer as `POST /api/paper/orders`), with the first stop and target distances mirrored.
@@ -535,7 +541,7 @@ on the fill bar; fees per side, slippage on market and stop fills, IDX ticks aga
 Same step shape as the bots. A gate step has `run: []` and the condition in `gate`. Names are bot ids, `bot.subagent`, or a bot's own subagent.
 
 ### `GET /api/events`
-The top bar's "Coming up", soonest first (live ones first); rules in `config/events.yaml`, code in `src/edgewise/events.py`.
+The top bar's "Coming up", soonest first (live ones first); rules in `config/events.yaml`, code in `src/lemma/events.py`.
 ```json
 {"now": 1795600000, "error": null,
  "events": [{"title": "FOMC press conference", "start": 1796844600, "end": 1796848200, "impact": "High", "kind": "fed",
@@ -543,9 +549,19 @@ The top bar's "Coming up", soonest first (live ones first); rules in `config/eve
 ```
 Sources: the FOMC decision days in the config, the Quant calendar feed (same cache) and `manual:` entries. `live` means the clock is inside the window of an event that has a stream `url`; it is not a check of the stream. If the calendar feed fails, the config events still come back and `error` says so.
 
+### `GET /api/top-alerts?watch=false`
+The pop-up with a ding (`ui/src/components/BigMoment.tsx`): only the few moments worth looking up for. Code in `src/lemma/top_alerts.py`.
+```json
+{"now": 1798031281, "items": [
+  {"id": "event:1798032600", "kind": "event", "title": "PCE inflation", "note": "The inflation figure the US central bank watches most.", "start": 1798032600},
+  {"id": "move:0xabc:12", "kind": "insider", "title": "$85M of ETH sent to Binance", "note": "Coins on an exchange can be sold. A hint, not a signal.", "start": null}]}
+```
+Releases: the `top:` list in `config/events.yaml`, within `lead_minutes`; the same minute is one item, and `manual:` entries always count. Insider moves:
+`pop_up:` in `config/onchain.yaml`, only what the on-chain feeds saw in the last `fresh_minutes`. `watch=true` keeps those feeds running (the UI sends it while the app is in view). The UI shows each `id` once.
+
 ### `POST /api/bots/{id}/run`
 Body: `{"task": "…"}`. Runs the bot through the local Claude Code CLI on the Claude subscription
-(`edgewise.core.claude_cli.run_bot`). It can take minutes. Returns `{"ok": true, "result": "…markdown…",
+(`lemma.core.claude_cli.run_bot`). It can take minutes. Returns `{"ok": true, "result": "…markdown…",
 "duration_s": 42.0}`.
 
 ### `POST /api/bots/{id}/stream`
@@ -625,8 +641,13 @@ comes back with `"stale": true`; with no last good list the route answers 502.
   "movers": [{"symbol": "BINANCE:BLESSUSDT", "ticker": "BLESSUSDT", "change_pct": 36.75, "last": 0.020038}]
 }
 ```
+### `GET /api/voice`, `POST /api/voice/setup`, `POST /api/voice`
+Speech to text on this computer (`src/lemma/core/voice.py`, whisper.cpp; free, nothing is stored or sent out). `GET` answers
+`{supported, ready, running, bytes, size, error}`; `supported` is false on Intel Macs. `setup` starts the one model download (190 MB);
+poll `GET` for `bytes` of `size`. `POST /api/voice` takes raw 16-bit mono samples at 16 kHz (two minutes at most, else 413) and answers
+`{"text": "..."}`, empty when nothing was said; 502 with the reason when the engine fails.
 ### `GET /api/news/{group}?limit=60`
-Free headlines for `us`, `idx`, `crypto` or `macro` (forex and commodities) (`src/edgewise/data/news.py`, feeds in `config/news.yaml`), newest first,
+Free headlines for `us`, `idx`, `crypto` or `macro` (forex and commodities) (`src/lemma/data/news.py`, feeds in `config/news.yaml`), newest first,
 deduplicated by link and title. No model reads them, so they cost no Claude tokens. Cached 60 s per group with
 stale-while-revalidate: past a minute the last result returns at once and one background fetch refreshes it.
 `tags` lists the watchlist symbols (`config/markets.yaml`) a title names: the ticker in capitals, or the company or
@@ -650,19 +671,19 @@ matching decides relevance, so some results only mention the symbol in passing.
 ```json
 {"symbol": "IDX:BBRI", "group": "idx", "hours": 72, "items": [{"id": "…", "title": "…", "source": "Ajaib (Google News)", "labels": [], "important": false}]}
 ```
-The bots use the same data from the command line: `python -m edgewise news us|idx|crypto|macro`, `news SYMBOL --hours 72`
-(Google News plus the feeds) and `python -m edgewise fundamentals SYMBOL` (Yahoo via yfinance: statements, ratios,
+The bots use the same data from the command line: `python -m lemma news us|idx|crypto|macro`, `news SYMBOL --hours 72`
+(Google News plus the feeds) and `python -m lemma fundamentals SYMBOL` (Yahoo via yfinance: statements, ratios,
 valuation, next earnings), all JSON.
 
 ### `GET /api/agent-files?path=` · `PUT /api/agent-files`
-The workflow map's editor (`src/edgewise/core/agent_files.py`). Only `agents/**/*.yaml`, `agents/**/*.md` (not
+The workflow map's editor (`src/lemma/core/agent_files.py`). Only `agents/**/*.yaml`, `agents/**/*.md` (not
 `_schema`) and `workflows/*.yaml`; anything else is 403. GET returns `{path, text, hash}`. PUT takes
 `{path, text, base_hash}` and saves only if the file still has that hash (else 409), it parses (else 422), and the
 registry gains no new error (else 422 with `detail.errors`, and the file is restored). After a save it rebuilds the
 Agent Map note and the Agent Canvas, returning `{path, hash, warnings}`.
 
 ### `POST /api/screener/scan` · `GET /api/screener/scan/{job_id}` · `GET /api/screener/scan?market=&kind=&venue=`
-The Screener popup's Run (`src/edgewise/screener/scan.py`, no AI, free data). POST `{"market": "idx|us|crypto",
+The Screener popup's Run (`src/lemma/screener/scan.py`, no AI, free data). POST `{"market": "idx|us|crypto",
 "kind": "intraday|swing", "venue": "all|binance|bybit"}` (default `all`: Binance and Bybit, each coin once) starts a scan in its own process and returns `{"job_id"}`; a scan of
 the same market, kind and venue still running is reused. GET by id returns the job: `status` (queued, running, done,
 error), `progress` `{done, total, stage}`, and when done `result`: `{market, kind, venue, as_of, what, scanned,
@@ -677,19 +698,19 @@ candles are missing from this scan, so the coin could be in another group; the b
 `failed` group caps the trade grade at D. When no crypto strategy of that kind is live, `result.watch_only` is true, the best retired ones are
 used, rows are capped at D and never alert, and `watch_why` says why. With none at all (crypto intraday may have
 none for now), `rows` is empty and `note` says so; the scan still checks every coin. Crypto scans also carry limit-entry plans
-(`src/edgewise/screener/limits.py`, untested): `plan.limit` on each row (null when no level fits) and `coins`, one entry
+(`src/lemma/screener/limits.py`, untested): `plan.limit` on each row (null when no level fits) and `coins`, one entry
 per coin: `{symbol, name, venues, tf, price, bar_time, long, short}`, each side a plan or null, with the counts in
 `coins_note`. A plan has `entry, stop, targets, level, zone, rr, expires, size_pct, cost_r, thesis, invalidation,
 against`, plus `grade, score, risk, why, met, total, flags` on coins and `tps` on rows. A row needs at least 70% of one live
 strategy's entry rules and confluences on the last closed bar; `grade` and `risk` come from
-`src/edgewise/screener/tradegrade.py`. The GET with query parameters returns the newest job of that market and kind, or
+`src/lemma/screener/tradegrade.py`. The GET with query parameters returns the newest job of that market and kind, or
 `null`. 400/422 on a bad market, kind or venue; 404 for an unknown job.
 
 ### `GET /api/screener?group=crypto|idx|us&venue=all|binance|bybit`
 Crypto defaults to `all`: one row per coin with `venues`, `listed` (coins per venue) and `missing_venues`. A coin on both
 keeps Binance's symbol and numbers (Bybit's when Binance had no trades); they are never added up.
 
-The Screener screen's table (`src/edgewise/screener/`, UI `ui/src/views/ScreenerView.tsx`), in the shape of Orion
+The Screener screen's table (`src/lemma/screener/`, UI `ui/src/views/ScreenerView.tsx`), in the shape of Orion
 Terminal's. Free public data only. Built on demand and then served stale-while-revalidate: the first request waits
 (crypto about 30 s, S&P 500 up to a minute), later ones answer at once and start one background rebuild when the
 table is older than `config/screener.yaml → refresh_s` (crypto 60 s, stocks 300 s). The last table is mirrored to
@@ -715,7 +736,7 @@ nobody asks. `quick_filters` (the chips) come from `config/screener.yaml`.
 - Errors: 422 for an unknown group or venue; 502 when no table could be built.
 
 ### `GET /api/symbols?q=btc&limit=12`
-Type-ahead symbol search (`src/edgewise/data/symbols.py`, used by `ui/src/components/SymbolInput.tsx` and the ⌘K
+Type-ahead symbol search (`src/lemma/data/symbols.py`, used by `ui/src/components/SymbolInput.tsx` and the ⌘K
 search) over free lists: USDT spot pairs and USDT perpetuals (`BTCUSDT.P`, TradingView's notation) on Binance and
 Bybit, from each venue's market list via ccxt (cached a day) with Binance's coin names, plus LQ45 and the S&P 500
 from `config/universe/`, plus the forex and commodity lists there (`forex.yaml`, `commodities.yaml`: `FX:EURUSD`,
@@ -731,7 +752,7 @@ modelled: a perp backtest without funding would leave out a real cost.
 ```
 ### `GET /api/snapshot?symbol=IDX:BBCA`
 The Home quote panel (`ui/src/home/QuotePanel.tsx`), computed from about 420 days of **daily bars only**, the same
-free data the chart loads (`src/edgewise/data/snapshot.py`). There is no order book, running trade, broker or
+free data the chart loads (`src/lemma/data/snapshot.py`). There is no order book, running trade, broker or
 foreign-flow data: those need a paid exchange feed. Cached 60 s.
 - `stats`: the last daily bar against the one before. `lots` is IDX only (volume ÷ lot size). `value_est` is
   volume × typical price, an estimate. `avg_volume_20` covers the 20 sessions before the last bar; `rel_volume`
@@ -762,10 +783,10 @@ foreign-flow data: those need a paid exchange feed. Cached 60 s.
 ```
 ### `GET /api/research/pack?symbol=IDX:AYAM[&refresh=1]`
 The research pack: the numbers behind a Research Analyst report, built by code from free data with no AI
-(`src/edgewise/research/pack.py`, D-032). The report window draws it (`ui/src/research/ResearchPack.tsx`) when a
+(`src/lemma/research/pack.py`, D-032). The report window draws it (`ui/src/research/ResearchPack.tsx`) when a
 bot answer's `edgewise` block holds `"research": {"symbol": …}`. The route serves the saved file
 `data/cache/packs/<IDX-AYAM>.json` (the one the bot read) and builds it only when there is none or `refresh=1`.
-The same data is available from the CLI as `python -m edgewise pack SYMBOL [--full]`.
+The same data is available from the CLI as `python -m lemma pack SYMBOL [--full]`.
 - `price`: last, change, `rvol` = volume ÷ 20-session average **including today** (TradingView's Volume MA), MA20
   and MA50 of the close. `lot_size` > 1 means IDX (show lots).
 - `range`: high and low of the 125 sessions before today. `levels` are listed highest first: targets (1.272 / 1.618
@@ -800,7 +821,7 @@ The same data is available from the CLI as `python -m edgewise pack SYMBOL [--fu
 
 
 ### `GET /api/coin/analysis?symbol=BINANCE:SOLUSDT[&refresh=1]`
-One Binance or Bybit coin for the Brief's Coin analysis tab (`src/edgewise/research/coin.py`, D-166): `summary`
+One Binance or Bybit coin for the Brief's Coin analysis tab (`src/lemma/research/coin.py`, D-166): `summary`
 (bias, score, insights, what is wrong, what to do, what to watch, scenarios), `performance`, `derivatives` (funding,
 perp premium, taker-buy share; null with no Binance perpetual), `market` (Bitcoin against its 200-day and 50-day
 averages), `statistics`, `setups` (every crypto strategy that is not retired, `fired_long` / `fired_short`, plans from
@@ -808,7 +829,7 @@ graded strategies only), `concepts` and `pack`. Closed daily bars only, free pub
 `refresh=1` rebuilds. Stock and coin analysis builds run one at a time (a second request waits, then reads the first
 one's result if it is the same symbol). 422 for a symbol that is not a Binance or Bybit pair, 404 for a coin with under 30 daily bars.
 
-`concepts` (also on `GET /api/stock/analysis`) is the concept spine (`src/edgewise/research/concepts.py`): one row
+`concepts` (also on `GET /api/stock/analysis`) is the concept spine (`src/lemma/research/concepts.py`): one row
 per idea in `config/concepts.yaml` with `states` (each `read:` expression on the last closed bar), `active`, `sides`,
 `evidence` (`verdict`, `note`, `quote`, `source`, `basis`, `rows`: what the vault notes state for this market, quoted word
 for word from `config/evidence.yaml`; several results that disagree give `mixed`, and `rows` keeps each one),
@@ -817,13 +838,13 @@ for word from `config/evidence.yaml`; several results that disagree give `mixed`
 options, exits, sizing).
 
 ### `GET /api/avgdown?symbol=IDX:BBRI&avg=4000&lots=10[&cancel=][&stages=50@3600][&targets=4200][&equity=][&gate=]`
-Average-down maths for one losing long on the last closed daily bar (`src/edgewise/portfolio/average_down.py`, the
-figures of `python -m edgewise avgdown`): `position`, `budget`, `stages`, `checks`, `move` (cut, add, trim, wait or
+Average-down maths for one losing long on the last closed daily bar (`src/lemma/portfolio/average_down.py`, the
+figures of `python -m lemma avgdown`): `position`, `budget`, `stages`, `checks`, `move` (cut, add, trim, wait or
 hold), `why`, `bar`. `lots` are the market's lots (IDX: 100 shares); `shares` overrides. `stages` and `targets`
 repeat. The position is the caller's: nothing is guessed, saved or ordered. 422 with a plain sentence on bad input.
 
 ### `GET /api/brief/call` · `GET /api/brief/simulation?days=21`
-The IHSG direction call and the Monte Carlo market simulation (`src/edgewise/brief/predict.py`, Brief → IHSG call).
+The IHSG direction call and the Monte Carlo market simulation (`src/lemma/brief/predict.py`, Brief → IHSG call).
 No AI; Yahoo daily bars, cached on disk for 3 hours and in the API for 15 minutes; an unfinished daily bar is never used.
 - `call`: `horizons[]` (`next`, `after`, `week`), each with an `evening` (16:30) and a `morning` (08:45) reading:
   `call`, `p_up`, `edge` (true only when the Monte Carlo interval of its edge over "always up" is above zero), `record`
@@ -832,14 +853,14 @@ No AI; Yahoo daily bars, cached on disk for 3 hours and in the API for 15 minute
   nights of −2% to +2%; `largest_moves` lists the 12 largest moves of the test period with the model's reading.
 - `simulation` (`days` 5 to 63): `bands` (5/25/50/75/95th percentile index level per day), `at` (odds by horizon),
   `touch`, `crash_day`, 40 `sample` paths, and `check` (how its 5-session bands held when rerun at past dates).
-- The saved brief gains `story` (`src/edgewise/brief/story.py`): summary, `why` (outside links and the local share),
+- The saved brief gains `story` (`src/lemma/brief/story.py`): summary, `why` (outside links and the local share),
   `stance`, `candle`, `structure`, `levels` (with `reach_1d`, `reach_5d` from the simulation), `scenarios`.
 
 ### `GET /api/brief[?date=2026-11-23][&refresh=1]`
-The IDX end-of-day brief (`src/edgewise/brief/build.py`, Brief screen): built by code from free data with no AI, as
+The IDX end-of-day brief (`src/lemma/brief/build.py`, Brief screen): built by code from free data with no AI, as
 saved in `data/briefs/<date>.json`. Without `date` it returns the newest one. `refresh=1` fetches the newest bars and
 rewrites the newest brief (10 to 60 seconds). The API process also writes each day's brief by itself after the close
-(`brief/daily.py`, weekdays from 16:35 Jakarta; `EDGEWISE_NO_SCHEDULER=1` turns that off).
+(`brief/daily.py`, weekdays from 16:35 Jakarta; `LEMMA_NO_SCHEDULER=1` turns that off).
 Everything in a brief was known at 16:30 Jakarta on its date: the same day's US session is not in it.
 - `status`: `validated` is true only when the pick rules pass `config/risk.yaml → backtest_gates` out of sample.
   Until then the picks are a ranked watchlist with measured odds, paper only.
@@ -869,7 +890,7 @@ Everything in a brief was known at 16:30 Jakarta on its date: the same day's US 
 - `risk_map`: tickers per tier (priority, speculative, wait, defensive).
 - `stocks`: one page per stock: levels, flow label, view, strategy, candles, and `drawings` in the chart's own
   shape format (support and resistance rays, Fibonacci, trend line, XABCD pattern, the pick's position box).
-- `scorecard`: the day-by-day backtest (`python -m edgewise brief-backtest`): in-sample and out-of-sample hit rates
+- `scorecard`: the day-by-day backtest (`python -m lemma brief-backtest`): in-sample and out-of-sample hit rates
   for the range and direction, pick statistics under three cost models, tier results and the gates.
 - `dates`: saved brief dates, newest first. Errors: 404 when no brief is saved, 422 for a malformed date, 502 when
   a refresh fails.
@@ -938,7 +959,7 @@ this route cannot drift. About 210 KB. It is rebuilt on every call, so edits to 
 ### Quant: `GET /api/quant/*`
 The Quant section (the tab that replaced Heatmap). No AI, free sources only, each cached in process. A source that
 fails or has no data answers **502 with the reason in `detail`**; an unknown asset or market is 404. Percentages are
-plain numbers (2.5 = 2.5%). Code: `src/edgewise/quant/`.
+plain numbers (2.5 = 2.5%). Code: `src/lemma/quant/`.
 
 | Route | Returns | Source | Cached |
 |---|---|---|---|
@@ -984,7 +1005,7 @@ plain numbers (2.5 = 2.5%). Code: `src/edgewise/quant/`.
   actual print of a release and any history of past releases (the calendar export has neither).
 
 ### `GET /api/atlas`
-The Brain Atlas: the app's knowledge as one graph (`src/edgewise/atlas.py`, D-040).
+The Brain Atlas: the app's knowledge as one graph (`src/lemma/atlas.py`, D-040).
 ```json
 {"regions": [{"key": "frontal", "name": "Frontal", "sub": "Decisions · Roadmap", "count": 41}, …],
  "nodes": [{"id": "decision:D-039", "label": "D-039 · …", "region": "frontal", "kind": "decision",

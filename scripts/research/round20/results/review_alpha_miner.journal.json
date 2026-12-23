@@ -1,0 +1,24 @@
+{
+ "verdicts": [
+  {
+   "name": "Miner All (crypto formula votes)",
+   "verdict": "WEAKER",
+   "rebuilt_cagr_pct": 21.5,
+   "rebuilt_sharpe": 1.39,
+   "rebuilt_max_dd_pct": 13.6,
+   "rebuilt_years": "2022 +0.6, 2023 +5.0, 2024 +36.7, 2025 +39.5, 2026 to November +29.5; December 1-21, 2026 +0.5. Without 2025 +17.3% a year. 2x cost +13.9%, 3x cost +7.9%.",
+   "corrected_returns_csv": "./scripts/research/round20/review_alpha_miner/returns_miner_all_corrected.csv",
+   "why": "The lab's return file reproduces exactly (31.6%, Sharpe 2.06), but part of it reads the future. Main fault: the five open-interest and long/short facts come from round 11 files, downloaded only for the months a coin was in the top 100 plus the month before it entered. So having a value can mean the coin is about to enter the top 100. At ranks 101-150, long coins with a file and short those without gives Sharpe 5.6 before costs; inside the top 100 it still gives 2.2. Round 19's ml_crypto report had warned about these files. Smaller faults: January choices saw up to four days of the new year, and the account was scaled by its 2022-2026 average gross. Steps (Sharpe, CAGR): January fixed 1.85, 27.1%; five facts hidden past rank 100 1.78, 25.8%; five facts removed 1.55, 21.1%; scaled by past gross only 1.39, 21.5% (the corrected figure). What remains looks real: weekly t 3.0, beta to the coin pool 0.02, +22.5% filled at 01:00 UTC, +17.4% a day late. The blind rebuild with its own formula grammar and facts, written by the earlier reviewer who was stopped half way, gives Sharpe 1.35 and +18.1% without the five facts. But it adds nothing to round 19: after its four coin books -4.0% a year is left (t -0.8), against the lab's +4.8%. Highest daily correlation is 0.54, with the round 19 ML average book. 2022 and 2023 made almost nothing. Not checked: real slippage on small coins, and the five facts with complete files for every coin, which could honestly restore part of the loss."
+  },
+  {
+   "name": "Miner New (no flow, funding or premium data)",
+   "verdict": "BROKEN",
+   "rebuilt_cagr_pct": 2.6,
+   "rebuilt_sharpe": 0.23,
+   "rebuilt_max_dd_pct": 22.8,
+   "rebuilt_years": "2022 -16.4, 2023 -1.9, 2024 +14.7, 2025 +19.1, 2026 to November +1.4; December 1-21, 2026 -0.4. Without 2025 -1.2% a year. 2x cost -1.2% a year.",
+   "corrected_returns_csv": "./scripts/research/round20/review_alpha_miner/returns_miner_new_corrected.csv",
+   "why": "The lab's file reproduces exactly (11.1%, Sharpe 0.84), but the return came from the same missing-file leak as Miner All. With only the January choice fixed it is Sharpe 0.99, +12.2%. Hiding the five open-interest and long/short facts past rank 100 cuts it to 0.26, +2.7%; removing them gives 0.27, +3.1%; scaling by past gross only gives 0.23, +2.6%. Weekly t is 0.5, it loses money at 2x cost and without 2025, and without its ten best coins it loses. The 14 single bags average Sharpe about 0.2 after the repair. One result points the other way: the earlier reviewer's blind version without the five facts averaged Sharpe 0.84 over two bags. It left out the lab's step that neutralises flow, funding and premium, so it is not a clean copy, and it falls to Sharpe 0.26 at 2x cost and loses 6% in 2026. Not checked: real slippage on small coins."
+  }
+ ]
+}

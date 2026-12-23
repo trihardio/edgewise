@@ -4,7 +4,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from edgewise.quant import capm
+from lemma.quant import capm
 
 
 def closes(rets, start="2020-01-01"):
@@ -85,7 +85,7 @@ def test_expected_return_is_a_point_on_the_security_market_line():
 
 
 def test_profile_reads_two_frames(monkeypatch, market):
-    import edgewise.data.market as mk
+    import lemma.data.market as mk
 
     def fake(sym, tf, start=None, end=None, use_cache=True):
         c = closes(2 * market if sym == "A" else market)

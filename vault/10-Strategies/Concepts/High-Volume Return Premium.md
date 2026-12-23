@@ -3,7 +3,7 @@ type: concept
 status: draft
 family: Quant
 aliases: ['High-volume premium', 'Volume shock', 'Abnormal volume', 'Visibility hypothesis', 'Attention and volume']
-detector: DSL `rvol(n)` (volume / sma(volume, n), edgewise.ta.library.rel_volume)
+detector: DSL `rvol(n)` (volume / sma(volume, n), lemma.ta.library.rel_volume)
 tags: [concept, quant, anomaly, volume, attention, idx]
 source: claude
 updated: 2026-11-27
@@ -13,7 +13,7 @@ updated: 2026-11-27
 ## Definition
 Stocks with unusually **high** trading volume over a day or a week tend to earn higher returns over the following month. Stocks with unusually low volume
 tend to earn lower ones. Gervais, Kaniel and Mingelgrin (2001) call the gap the high-volume return premium. "Unusual" means high against the
-stock's own history. The matching Edgewise measure is relative volume:
+stock's own history. The matching Lemma measure is relative volume:
 
 $$\text{rvol}_t(n) = \frac{V_t}{\frac{1}{n}\sum_{k=0}^{n-1}V_{t-k}}$$
 
@@ -45,9 +45,9 @@ Thin and mixed. I read abstracts only.
 - No IDX study of the premium as published was verified.
 - Vault measurement on IDX: breakouts of 5 to 40 sessions with a volume spike **lost** after IDX costs (reported in the 52-Week note
   [[IDX 52-Week High Hold]]; the underlying brief note was not found at that link when checked on 2026-11-27).
-  Edgewise's trend strategies replaced the volume spike with a calm-ATR filter for that reason.
+  Lemma's trend strategies replaced the volume spike with a calm-ATR filter for that reason.
 
-## How it backs a confluence in Edgewise
+## How it backs a confluence in Lemma
 Hypothesis, to be measured:
 - Entry on attention: `rvol(20) > 3 and roc(close,1) > 3` (volume three times normal on a positive day), then hold with a normal ATR stop.
   The paper's premium is about the **next month** after the volume event, not an immediate breakout, so test a delay: enter on
@@ -58,7 +58,7 @@ Hypothesis, to be measured:
   junk filter and [[Special Situations (PKPU)]] may or may not remove.
 - Down-volume spikes are not symmetrical: the paper says low-volume stocks do worse, but a high-volume **down** day is a different case (distribution), see [[Exhaustion]].
 
-## In Edgewise
+## In Lemma
 - Function: `rvol(n)` in the DSL, also `obv()`, `mfi(n)`, `cmf(n)`.
 - Who reads it: research technicals (volume context), strategy-lab designer and edge-critic (test with a delay, with costs, and without pumps),
   backtest validator, screener (volume expansion lists; the crypto screener already looks at volume expansion).
@@ -69,4 +69,4 @@ Hypothesis, to be measured:
 - Real-side paper: https://pubsonline.informs.org/doi/suppl/10.1287/mnsc.2020.3886 (named only)
 - Indonesia: https://ejournal3.undip.ac.id/index.php/djom/article/download/3221/3155 ; https://journal.ugm.ac.id/jieb/article/download/6261/17870 ; https://zenodo.org/records/18821765 (checked 2026-11-27)
 - McLean and Pontiff 2016: https://econpapers.repec.org/RePEc:bla:jfinan:v:71:y:2016:i:1:p:5-32 (checked 2026-11-27)
-- `src/edgewise/ta/library.py` (read 2026-11-27)
+- `src/lemma/ta/library.py` (read 2026-11-27)

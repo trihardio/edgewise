@@ -3,7 +3,7 @@ type: concept
 status: draft
 family: Classical
 aliases: ['support-resistance flip', 'role reversal', 'S/R flip']
-detector: edgewise.ta.zones:sr_flip_bull / sr_flip_bear
+detector: lemma.ta.zones:sr_flip_bull / sr_flip_bear
 tags: [concept, classical]
 source: claude
 updated: 2026-11-23

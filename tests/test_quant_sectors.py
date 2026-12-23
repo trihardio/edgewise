@@ -1,7 +1,7 @@
 import numpy as np
 import pandas as pd
 
-from edgewise.quant import sectors
+from lemma.quant import sectors
 
 
 def _panel():

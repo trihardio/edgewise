@@ -3,7 +3,7 @@ type: concept
 status: draft
 family: Quant
 aliases: ['Random walk hypothesis', 'Martingale', 'Efficient Market Hypothesis', 'EMH', 'Weak-form efficiency', 'Square-root-of-time rule']
-detector: edgewise.quant.diagnostics (variance_ratio, hurst, regime, ljung_box)
+detector: lemma.quant.diagnostics (variance_ratio, hurst, regime, ljung_box)
 tags: [concept, quant, statistics, efficient-markets, random-walk]
 source: claude
 updated: 2026-12-05
@@ -47,7 +47,7 @@ a time-varying premium. (Samuelson, 1965, "Proof that properly anticipated price
 martingale argument; standard reference, not re-read: unverified.)
 
 ## Objective detection rule
-Tests in `src/edgewise/quant/diagnostics.py`, on log prices, using only past data:
+Tests in `src/lemma/quant/diagnostics.py`, on log prices, using only past data:
 1. **Variance ratio** VR(q) = Var(q-bar return) / (q x Var(1-bar return)) for q = 2, 5, 10, 20, with the
    heteroskedasticity-robust z-statistic (see [[Variance Ratio and Hurst]]). Under a random walk VR = 1. VR above 1 is
    trending (positive autocorrelation), below 1 mean-reverting.
@@ -91,7 +91,7 @@ Adjusted closes at the test frequency, long enough for the longest horizon (at l
 filter.
 
 ## In Lemma
-**Shown:** Quant → Risk (round 9), for any Quant asset or IDX stock, from `src/edgewise/quant/risk.py`.
+**Shown:** Quant → Risk (round 9), for any Quant asset or IDX stock, from `src/lemma/quant/risk.py`.
 
 Measured in [[2026-11-27 Time-series tests on IDX]] (IDX stocks and the IHSG; scripts under `quantlab/`):
 - **Size check by simulation.** 400 simulated random walks with GARCH(1,1) volatility and Student-t(4) shocks, which have

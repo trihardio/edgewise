@@ -1,7 +1,7 @@
 // Quant → Arbitrage (2026-12-05, round 9): the seven arbitrage slides Rassam sent, each with what Lemma measured.
 // Pairs and cointegration on real closes, credit against equity (the link capital structure arbitrage trades), a
 // convertible bond's payoff and hedge (a worked example, computed here), and the family table with the measured verdicts.
-// Maths: src/edgewise/quant/arb.py. Vault notes: "Cointegration and Pairs", "Statistical Arbitrage", "Capital Structure
+// Maths: src/lemma/quant/arb.py. Vault notes: "Cointegration and Pairs", "Statistical Arbitrage", "Capital Structure
 // Arbitrage", "Convertible Arbitrage", "Merger Arbitrage", "Index Rebalancing Effect", "Volatility Arbitrage".
 import { useMemo, useState } from 'react'
 import { api, useQuery, type QuantCredit, type QuantPair } from '../api'

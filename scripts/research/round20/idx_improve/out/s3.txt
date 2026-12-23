@@ -1,0 +1,47 @@
+heavy: 2 jobs are running, waiting for a turn
+== the sixteen plain ways to join the votes (two families, no streak rule, no risk cap)
+L.5 N.5|flat|full|none|1.0           40.1 2.34 18.1 2.21 {'xsh': np.float64(2.05), 'xmar': np.float64(1.97)}
+L.5 N.5|flat|full|none|1.5           49.4 2.23 24.5 2.01 {'xsh': np.float64(2.0), 'xmar': np.float64(1.83)}
+L.5 N.5|sized|full|none|1.0          37.0 2.42 18.3 2.02 {'xsh': np.float64(2.1), 'xmar': np.float64(1.78)}
+L.5 N.5|sized|full|none|1.5          47.3 2.31 19.4 2.44 {'xsh': np.float64(2.06), 'xmar': np.float64(2.21)}
+L.35 N.65|flat|full|none|1.0         38.3 2.24 18.3 2.09 {'xsh': np.float64(1.96), 'xmar': np.float64(1.85)}
+L.35 N.65|flat|full|none|1.5         47.6 2.16 24.6 1.94 {'xsh': np.float64(1.93), 'xmar': np.float64(1.76)}
+L.35 N.65|sized|full|none|1.0        35.9 2.38 15.0 2.4 {'xsh': np.float64(2.05), 'xmar': np.float64(2.1)}
+L.35 N.65|sized|full|none|1.5        46.2 2.27 19.4 2.38 {'xsh': np.float64(2.02), 'xmar': np.float64(2.15)}
+L.65 N.35|flat|full|none|1.0         40.5 2.31 18.0 2.25 {'xsh': np.float64(2.03), 'xmar': np.float64(2.01)}
+L.65 N.35|flat|full|none|1.5         50.6 2.21 23.8 2.13 {'xsh': np.float64(1.99), 'xmar': np.float64(1.94)}
+L.65 N.35|sized|full|none|1.0        38.0 2.4 19.0 2.0 {'xsh': np.float64(2.08), 'xmar': np.float64(1.77)}
+L.65 N.35|sized|full|none|1.5        49.2 2.3 21.5 2.29 {'xsh': np.float64(2.06), 'xmar': np.float64(2.08)}
+L.4 N.4 T.2|flat|full|none|1.0       36.7 2.4 16.5 2.23 {'xsh': np.float64(2.08), 'xmar': np.float64(1.96)}
+L.4 N.4 T.2|flat|full|none|1.5       47.2 2.27 23.2 2.04 {'xsh': np.float64(2.03), 'xmar': np.float64(1.85)}
+L.4 N.4 T.2|sized|full|none|1.0      33.5 2.46 15.8 2.12 {'xsh': np.float64(2.1), 'xmar': np.float64(1.84)}
+L.4 N.4 T.2|sized|full|none|1.5      44.9 2.36 19.9 2.26 {'xsh': np.float64(2.1), 'xmar': np.float64(2.04)}
+average of the sixteen                        43.5% Sh 2.40 DD 17.4 MAR 2.49 ulc  6.7 | +25 +114 +18 +11 -5 +74 +21 +11 +30 +12 +196 +36 +17 +31 +300 +11
+           over bills: Sharpe 2.12, return per fall 2.24; without 2025: 33.9%, without 2021 and 2025: 26.5%; 2011-18 MAR 1.69, 2019-26 3.75; 2020-26 64.1% fall 15.8; December 2026 -4.9%
+  Rp 1 bn                                     43.4% Sh 2.39 DD 17.4 MAR 2.49 ulc  6.7
+           over bills: Sharpe 2.12, return per fall 2.24; without 2025: 33.8%, without 2021 and 2025: 26.4%; 2011-18 MAR 1.68, 2019-26 3.74; 2020-26 64.1% fall 15.8; December 2026 -4.9%
+  2x costs, same                              32.8% Sh 1.89 DD 25.2 MAR 1.31 ulc  9.5
+           over bills: Sharpe 1.62, return per fall 1.13; without 2025: 23.9%, without 2021 and 2025: 17.1%; 2011-18 MAR 0.73, 2019-26 2.72; 2020-26 53.6% fall 18.0; December 2026 -5.0%
+half L, half N, sized, x1.0                   37.0% Sh 2.42 DD 18.3 MAR 2.02 ulc  5.6
+           over bills: Sharpe 2.10, return per fall 1.78; without 2025: 28.4%, without 2021 and 2025: 22.5%; 2011-18 MAR 1.78, 2019-26 2.64; 2020-26 52.3% fall 18.3; December 2026 -4.1%
+half L, half N, sized, x1.25                  43.7% Sh 2.35 DD 20.1 MAR 2.17 ulc  6.9
+           over bills: Sharpe 2.08, return per fall 1.95; without 2025: 32.9%, without 2021 and 2025: 25.4%; 2011-18 MAR 1.70, 2019-26 2.93; 2020-26 63.9% fall 20.1; December 2026 -5.2%
+half L, half N, sized, x1.5                   47.3% Sh 2.31 DD 19.4 MAR 2.44 ulc  7.5
+           over bills: Sharpe 2.06, return per fall 2.21; without 2025: 35.7%, without 2021 and 2025: 27.0%; 2011-18 MAR 1.62, 2019-26 3.41; 2020-26 71.4% fall 19.4; December 2026 -6.5%
+== foreign flow throttle, 2020-07 on
+flow 10d under its yearly median: x0.5        55.6% Sh 3.02 DD 13.3 MAR 4.17 ulc  5.1 | +12 +167 +30 +9 +24 +211 +5
+flow 10d under its yearly median: x0.0        39.1% Sh 2.43 DD 14.1 MAR 2.77 ulc  6.0 | +8 +131 +22 +0 +17 +136 -1
+  REVERSED 10d: x.5 when over                 39.4% Sh 2.56 DD 14.9 MAR 2.65 ulc  4.6
+flow 20d under its yearly median: x0.5        58.6% Sh 3.15 DD 14.2 MAR 4.14 ulc  5.0 | +17 +167 +35 +14 +23 +201 +9
+flow 20d under its yearly median: x0.0        44.5% Sh 2.70 DD 17.0 MAR 2.62 ulc  5.2 | +18 +133 +29 +9 +18 +119 +5
+  REVERSED 20d: x.5 when over                 39.0% Sh 2.54 DD 12.3 MAR 3.16 ulc  5.0
+flow 60d under its yearly median: x0.5        63.8% Sh 3.32 DD 15.8 MAR 4.04 ulc  4.9 | +15 +197 +41 +15 +22 +238 +4
+flow 60d under its yearly median: x0.0        55.3% Sh 3.14 DD 15.8 MAR 3.50 ulc  5.7 | +14 +197 +37 +12 +17 +184 -2
+  REVERSED 60d: x.5 when over                 37.8% Sh 2.53 DD 13.2 MAR 2.86 ulc  4.8
+no throttle                                   70.9% Sh 3.08 DD 15.8 MAR 4.48 ulc  5.7 | +14 +196 +36 +17 +31 +300 +11
+== long closures
+first session after 1-1 days shut: n 2958, mean +0.17%, worst -7.2%, 5th percentile -1.2%
+first session after 3-3 days shut: n 728, mean +0.08%, worst -5.5%, 5th percentile -1.5%
+first session after 4-4 days shut: n 58, mean +0.09%, worst -2.9%, 5th percentile -1.8%
+first session after 5-20 days shut: n 48, mean +0.45%, worst -1.7%, 5th percentile -1.1%
+half before a closure of 5 days or more       41.4% Sh 2.32 DD 18.0 MAR 2.30 ulc  6.9

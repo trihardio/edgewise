@@ -2,7 +2,7 @@
 //   node package.js          dev build for this Mac: runs `make api` in this repo folder (make desktop-app)
 //   node package.js --dist [--arch arm64|x64]
 //                            a download for this platform (Mac or Windows): carries the code, uv and the pinned
-//                            library versions, set up on first launch (make desktop-dist, D-203). Writes a .zip in out/.
+//                            library versions, set up on first launch (make desktop-dist, D-203). Writes a .dmg (Mac) or .zip (Windows) in out/.
 //   node package.js --update what installed downloads update to: the code and ui/dist, in out/update/ (any platform, D-223)
 const { execFileSync } = require('child_process');
 const crypto = require('crypto');
@@ -25,8 +25,7 @@ function stageCode(repoRoot, dir, name) {
   const ui = path.join(repoRoot, 'ui', 'dist', 'index.html');
   if (!fs.existsSync(ui)) throw new Error('ui/dist is missing: run make ui-build first');
   const code = path.join(dir, 'code');
-  const files = sh('git', ['ls-files', '-z', '--cached', '--others', '--exclude-standard', '--', ...CODE, 'scripts'], { cwd: repoRoot }).split('\0')
-    .filter((f) => f && !f.startsWith('scripts/research/'));
+  const files = sh('git', ['ls-files', '-z', '--cached', '--others', '--exclude-standard', '--', ...CODE, 'scripts', ':!scripts/research'], { cwd: repoRoot }).split('\0').filter(Boolean);
   for (const f of files) {
     const from = path.join(repoRoot, f);
     if (!fs.existsSync(from)) continue; // deleted in the work tree, not yet committed
@@ -69,10 +68,18 @@ function stageUv(dir, platform, arch) {
   return bin;
 }
 
-function zip(appDir, outZip, platform) {
-  fs.rmSync(outZip, { force: true });
-  if (platform === 'darwin') sh('ditto', ['-c', '-k', '--sequesterRsrc', '--keepParent', appDir, outZip]);
-  else sh('tar', ['-a', '-c', '-f', outZip, '-C', path.dirname(appDir), path.basename(appDir)]); // Windows tar writes .zip by name
+// Mac: a disk image that opens as a window with the app, the Applications folder and an arrow between them (install/).
+// The saved layout names the volume and the background, so both keep their names. Windows: a zip.
+function pack(app, out, platform, tmp, name) {
+  fs.rmSync(out, { force: true });
+  if (platform !== 'darwin') return sh('tar', ['-a', '-c', '-f', out, '-C', path.dirname(app), path.basename(app)]); // Windows tar writes .zip by name
+  const dir = path.join(tmp, 'window');
+  fs.mkdirSync(path.join(dir, '.background'), { recursive: true });
+  sh('ditto', [app, path.join(dir, `${name}.app`)]);
+  fs.symlinkSync('/Applications', path.join(dir, 'Applications'));
+  fs.copyFileSync(path.join(__dirname, 'install', 'background.tiff'), path.join(dir, '.background', 'background.tiff'));
+  fs.copyFileSync(path.join(__dirname, 'install', 'DS_Store'), path.join(dir, '.DS_Store'));
+  sh('hdiutil', ['create', '-quiet', '-volname', name, '-srcfolder', dir, '-fs', 'HFS+', '-format', 'UDZO', '-ov', out]);
 }
 
 function packUpdate(repoRoot, tmp, name) {
@@ -130,15 +137,15 @@ async function main() {
       extraResource,
       overwrite: true,
       prune: false, // node_modules is ignored below instead: main.js has no runtime dependencies
-      ignore: [/^\/node_modules($|\/)/, /^\/out($|\/)/, /^\/icon($|\/)/, /^\/package\.js$/, /^\/package-lock\.json$/,
+      ignore: [/^\/node_modules($|\/)/, /^\/out($|\/)/, /^\/icon($|\/)/, /^\/install($|\/)/, /^\/package\.js$/, /^\/package-lock\.json$/,
         /^\/README\.md$/, /^\/update\.test\.js$/, /^\/constraints\.txt$/],
     });
     const app = platform === 'darwin' ? path.join(appDir, `${name}.app`) : appDir;
     if (!dist) return console.log(`\nBuilt: ${app}`);
     // Unsigned download: an ad-hoc signature keeps macOS from calling the app "damaged" once packager has edited it.
     if (platform === 'darwin') sh('codesign', ['--force', '--deep', '--sign', '-', app]);
-    const out = path.join(__dirname, 'out', `${name}-${platform === 'darwin' ? 'mac' : 'windows'}-${arch}.zip`);
-    zip(app, out, platform);
+    const out = path.join(__dirname, 'out', `${name}-${platform === 'darwin' ? 'mac' : 'windows'}-${arch}.${platform === 'darwin' ? 'dmg' : 'zip'}`);
+    pack(app, out, platform, tmp, name);
     console.log(`\nBuilt: ${out} (${(fs.statSync(out).size / 1e6).toFixed(0)} MB)`);
   } finally {
     fs.rmSync(tmp, { recursive: true, force: true });

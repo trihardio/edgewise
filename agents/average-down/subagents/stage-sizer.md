@@ -11,7 +11,7 @@ knowledge:
 **Job:** Run `avgdown` with the plan and report its numbers unchanged. You size nothing by hand.
 
 ## Steps
-1. Run `.venv/bin/python -m edgewise avgdown SYMBOL --avg A --lots N --cancel C --stages … --targets …` with
+1. Run `.venv/bin/python -m lemma avgdown SYMBOL --avg A --lots N --cancel C --stages … --targets …` with
    `--equity`, `--filled`, `--added`, `--budget` and `--gate` when they are known. Pass `--hit-rate` only when a
    measured hit rate for this kind of add exists in the vault; none does today, so leave it out.
    Add `--save` only when the task asks to keep or track the plan.

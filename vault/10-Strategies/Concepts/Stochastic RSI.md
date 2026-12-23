@@ -3,7 +3,7 @@ type: concept
 status: draft
 family: Classical
 aliases: ['StochRSI', 'Stoch RSI', 'Chande Kroll StochRSI']
-detector: 'edgewise.ta.library:stoch_rsi (DSL: stoch_rsi_k, stoch_rsi_d)'
+detector: 'lemma.ta.library:stoch_rsi (DSL: stoch_rsi_k, stoch_rsi_d)'
 tags: [concept, indicators, momentum, oscillator, measured]
 source: claude
 updated: 2026-11-25
@@ -18,7 +18,7 @@ more often than RSI does.
 
 ## Objective detection rule
 All values use only closed bars. Defaults match TradingView: RSI 14, Stoch 14, K 3, D 3.
-- `r = rsi(close, rsi_n)` (Wilder smoothing, `edgewise.ta.indicators.rsi`).
+- `r = rsi(close, rsi_n)` (Wilder smoothing, `lemma.ta.indicators.rsi`).
 - `raw = 100 * (r - lowest(r, stoch_n)) / (highest(r, stoch_n) - lowest(r, stoch_n))`. NaN when the RSI range is 0.
 - `K = SMA(raw, k)`, `D = SMA(K, d)`.
 - First valid bar with the defaults: K at bar index 29, D at 31 (RSI needs 14 bars, then 14 for the window, then
@@ -90,7 +90,7 @@ Each item was read on the page named. Anything not read is marked `(unverified)`
 - Vendor claim to test: StockCharts presents StochRSI as giving more signals. This study tests whether more signals
   means better ones.
 
-## Measured on Edgewise data (2026-11-25)
+## Measured on Lemma data (2026-11-25)
 Script `scripts/learn_stochastic.py`; numbers in `vault/10-Strategies/assets/concepts/learn-stochastic.json`.
 
 **Data and method.** Binance via ccxt: BTC, ETH, SOL on 1h, 4h and 1d from 2021-01-01. Yahoo daily from 2018-01-01: 20

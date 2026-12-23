@@ -7,8 +7,8 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from edgewise.screener import scan
-from edgewise.strategies.spec import load_spec
+from lemma.screener import scan
+from lemma.strategies.spec import load_spec
 
 YAML = """
 name: Test Rise
@@ -94,7 +94,7 @@ def test_rank_keeps_every_fired_row_past_the_cap_only_when_asked(monkeypatch):
 
 
 def test_the_idx_scan_covers_every_stock_that_traded_in_the_last_20_sessions(monkeypatch):
-    from edgewise.brief import build, picks
+    from lemma.brief import build, picks
     dates = pd.date_range("2026-11-02", periods=25, freq="B")
     names = {"AAAA": "a", "BBBB": "b", "CCCC": "c", "DDDD": "d"}
     vol = pd.DataFrame(0.0, index=dates, columns=list(names))
@@ -215,7 +215,7 @@ def test_a_scan_the_mac_slept_through_runs_again(tmp_path, monkeypatch):
 def test_routes_start_read_and_reject(tmp_path, monkeypatch):
     from fastapi.testclient import TestClient
 
-    from edgewise.api.app import app
+    from lemma.api.app import app
     monkeypatch.setattr(scan, "JOBS", tmp_path)
     real = scan.start
     monkeypatch.setattr(scan, "start", lambda m, k, v="binance": real(m, k, v, detach=False))
@@ -239,7 +239,7 @@ def test_eta_reads_how_fast_the_strategys_trades_reached_the_target():
 
 
 def test_pump_flags_match_the_movers_pair_to_the_tables_perpetual(monkeypatch):
-    from edgewise.backtest import pumps
+    from lemma.backtest import pumps
     monkeypatch.setattr(pumps, "crypto_movers", lambda venue, top=30: {"rows": [
         {"symbol": "BINANCE:THEUSDT", "stage": "extended"}, {"symbol": "BINANCE:BTCUSDT", "stage": "quiet"}]})
     uni = [{"symbol": "BINANCE:THEUSDT.P"}, {"symbol": "BINANCE:BTCUSDT.P"}]
@@ -247,8 +247,8 @@ def test_pump_flags_match_the_movers_pair_to_the_tables_perpetual(monkeypatch):
 
 
 def test_empty_kind_says_why_and_points_to_the_other_kind(monkeypatch, tmp_path):
-    from edgewise.screener import scan
-    from edgewise.strategies import editor
+    from lemma.screener import scan
+    from lemma.strategies import editor
     monkeypatch.setattr(editor, "TRASH", tmp_path)  # the archive differs from one machine to the next
     note = scan.empty_note("crypto", "intraday")
     assert note.startswith("No CRYPTO intraday strategy") and "Swing has" in note
@@ -256,8 +256,8 @@ def test_empty_kind_says_why_and_points_to_the_other_kind(monkeypatch, tmp_path)
 
 
 def test_an_empty_kind_whose_strategies_were_archived_does_not_say_none_was_built(monkeypatch, tmp_path):
-    from edgewise.screener import scan
-    from edgewise.strategies import editor
+    from lemma.screener import scan
+    from lemma.strategies import editor
     monkeypatch.setattr(editor, "TRASH", tmp_path)
     entries = []
     for name, market, tf in (("a", "us", "1h"), ("b", "us", "15m"), ("daily", "us", "1d"), ("other", "crypto", "1h")):
@@ -272,7 +272,7 @@ def test_an_empty_kind_whose_strategies_were_archived_does_not_say_none_was_buil
 
 def _fake_crypto(monkeypatch, fail):
     """Four coins listed on Bybit, whose candle request for BBBUSDT raises `fail`."""
-    from edgewise.screener import crypto
+    from lemma.screener import crypto
     rows = [{"symbol": f"BYBIT:{t}USDT.P", "ticker": f"{t}USDT", "vol_1d": v, "venues": ["bybit"]}
             for t, v in (("AAA", 9e9), ("BBB", 5e6), ("CCC", 10.0), ("DDD", 1.0))]
     monkeypatch.setattr(crypto, "listing", lambda venue: (rows, {"bybit": len(rows)}, {}))
@@ -302,7 +302,7 @@ def test_a_coin_lost_to_an_http_error_is_never_silent(monkeypatch, code, says):
 
 
 def test_bybit_requests_are_paced_under_the_ip_limit(monkeypatch):
-    from edgewise.screener import crypto
+    from lemma.screener import crypto
     clock = {"t": 100.0}
     monkeypatch.setattr(crypto, "_bybit_next", 0.0)
     monkeypatch.setattr(crypto.time, "monotonic", lambda: clock["t"])
@@ -333,7 +333,7 @@ def _coin(venue, ticker, last, vol=1e6):
 
 
 def test_one_row_per_coin_with_the_venues_that_list_it():
-    from edgewise.screener import crypto
+    from lemma.screener import crypto
     rows = crypto.merge(
         [_coin("binance", "BTCUSDT", 60_000), _coin("binance", "1000SHIBUSDT", 0.01), _coin("binance", "TURBOUSDT", 0.004),
          _coin("binance", "PUMPUSDT", 0.005), _coin("binance", "XYZUSDT", 1.0), _coin("binance", "DEADUSDT", 2.0, 0)],
@@ -347,7 +347,7 @@ def test_one_row_per_coin_with_the_venues_that_list_it():
 
 
 def test_the_combined_table_shows_one_venue_and_says_so_when_the_other_fails(monkeypatch):
-    from edgewise.screener import ScreenerError, crypto
+    from lemma.screener import ScreenerError, crypto
 
     class T:
         def __init__(self, out):
@@ -369,7 +369,7 @@ def test_the_combined_table_shows_one_venue_and_says_so_when_the_other_fails(mon
 def test_a_limit_on_one_venue_does_not_stop_the_other(monkeypatch):
     import urllib.error
 
-    from edgewise.screener import crypto
+    from lemma.screener import crypto
     rows = crypto.merge([_coin("binance", f"A{i}USDT", 1.0) for i in "BCD"], [_coin("bybit", f"Z{i}USDT", 1.0) for i in "BCD"])
     monkeypatch.setattr(crypto, "listing", lambda venue: (rows, {"binance": 3, "bybit": 3}, {}))
     monkeypatch.setattr(scan.time, "sleep", lambda s: None)
@@ -387,8 +387,8 @@ def test_a_limit_on_one_venue_does_not_stop_the_other(monkeypatch):
 
 def _retired_only(monkeypatch, tmp_path, graded):
     """No live strategy, and these retired ones: {file name: (grade, score)}."""
-    from edgewise.backtest import grade as gr
-    from edgewise.screener import hunt
+    from lemma.backtest import grade as gr
+    from lemma.screener import hunt
     (tmp_path / "strategies").mkdir()
     found = []
     for name, (grade, score) in graded.items():
@@ -531,7 +531,7 @@ def test_a_strategy_tested_on_one_list_is_scanned_on_that_list_only(monkeypatch)
 
 
 def test_the_us_scan_reads_the_whole_nasdaq_100(monkeypatch):
-    from edgewise.backtest.batch import universe_rows
+    from lemma.backtest.batch import universe_rows
     asked = []
     monkeypatch.setattr(scan, "_us_daily", lambda tickers, errors: asked.extend(tickers) or {})
     scan._universe("us", "swing", "all", ["1d"], 1.8e9, [])
@@ -539,7 +539,7 @@ def test_the_us_scan_reads_the_whole_nasdaq_100(monkeypatch):
 
 
 def test_a_row_shows_the_exit_plan_without_changing_the_paper_target():
-    from edgewise.strategies.spec import load_spec as load
+    from lemma.strategies.spec import load_spec as load
     spec = load("strategies/examples/ema-pullback.yaml")
     rng = np.random.default_rng(3)
     close = 100 + np.cumsum(rng.normal(0.1, 1, 400))
@@ -566,7 +566,7 @@ def _path(last_20: float, n: int = 120, freq: str = "1h") -> pd.DataFrame:
 
 @pytest.mark.parametrize("with_btc", [True, False])
 def test_each_setup_is_compared_with_bitcoin_on_its_own_timeframe(monkeypatch, with_btc):
-    from edgewise.screener import hunt
+    from lemma.screener import hunt
     moves = {"15m": 0.01, "1h": -0.02, "4h": 0.05}
     names = ["ETHBTC", "AAA", "BBB", *(["BTC"] if with_btc else [])]  # ETHBTC is a ratio that only ends like Bitcoin
     off = {"ETHBTC": 0.30, "AAA": 0.10, "BBB": 0.20, "BTC": 0.0}
@@ -601,7 +601,7 @@ def test_each_setup_is_compared_with_bitcoin_on_its_own_timeframe(monkeypatch, w
 def test_idx_intraday_setups_get_the_daily_pump_flag(monkeypatch):
     from types import SimpleNamespace
 
-    from edgewise.brief import build, picks
+    from lemma.brief import build, picks
     days = pd.date_range("2026-08-01", periods=90, freq="D")
     ctx = SimpleNamespace(dates=days, names={}, last_date=lambda: days[-1], row=lambda d: 89,
                           f={"value20": pd.DataFrame({t: np.full(90, 1e12) for t in ("PUMP", "CALM", "GONE")}, index=days)},
@@ -632,7 +632,7 @@ def test_crypto_runs_the_best_retired_strategies_beside_a_live_one_watch_only(mo
     # Rassam, 2026-12-13: the screener came back empty because each crypto kind's only live strategy is an event rule;
     # the retired ones (D or better) now always run beside it, and only their rows are watch only
     _retired_only(monkeypatch, tmp_path, {"old": ("C", 60.0), "bad": ("F", 90.0)})
-    from edgewise.screener import hunt
+    from lemma.screener import hunt
     (tmp_path / "strategies/live.yaml").write_text(
         "name: live\nmarket: crypto\nsymbols: [BINANCE:BTCUSDT]\ntimeframe: 1h\nkind: intraday\nstatus: backtesting\n"
         "long: {rules: ['close > open']}\nexit: {stop: {type: percent, value: 2}, target: {type: rr, value: 2}}\n")
@@ -659,7 +659,7 @@ def test_crypto_runs_the_best_retired_strategies_beside_a_live_one_watch_only(mo
 def test_crypto_lists_at_60_percent_and_an_event_rule_only_when_it_fires(monkeypatch, tmp_path):
     # Rassam, 2026-12-13: "60%, event rules excluded"; IDX and US keep 70%
     _retired_only(monkeypatch, tmp_path, {"old": ("F", 40.0), "older-v2": ("F", 20.0), "older": ("F", 30.0)})
-    from edgewise.screener import hunt
+    from lemma.screener import hunt
     retired = scan.strategies("crypto", "intraday", retired=True)
     assert [(s["name"], s["grade"]) for s in retired] == [("old", "F"), ("older", "F")]  # none D or better: the best of the rest
     (tmp_path / "strategies/event.yaml").write_text(
@@ -695,7 +695,7 @@ def test_a_long_whose_stop_would_sit_at_or_under_zero_is_not_listed(tmp_path):
 
 
 def test_the_crypto_listing_leaves_out_stablecoins_gold_and_ratio_contracts(monkeypatch):
-    from edgewise.screener import crypto
+    from lemma.screener import crypto
 
     class Api:
         def tickers(self):
@@ -711,8 +711,8 @@ def test_the_crypto_listing_leaves_out_stablecoins_gold_and_ratio_contracts(monk
 def test_a_crypto_stop_wider_than_any_its_backtest_took_is_not_listed(monkeypatch, tmp_path):
     # D-194: Donchian near misses came with 56-93% stops; its 224 backtest trades never had one wider than 47.5%
     _retired_only(monkeypatch, tmp_path, {})
-    from edgewise.backtest import batch
-    from edgewise.screener import hunt
+    from lemma.backtest import batch
+    from lemma.screener import hunt
     (tmp_path / "strategies/live.yaml").write_text(
         "name: live\nmarket: crypto\nsymbols: [BINANCE:BTCUSDT]\ntimeframe: 1h\nkind: intraday\nstatus: backtesting\n"
         "long: {rules: ['close > open']}\nshort: {rules: ['close < open']}\n"

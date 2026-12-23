@@ -4,9 +4,9 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from edgewise.data.market import synthetic
-from edgewise.strategies.expr import Evaluator
-from edgewise.ta.library import stoch_rsi
+from lemma.data.market import synthetic
+from lemma.strategies.expr import Evaluator
+from lemma.ta.library import stoch_rsi
 
 
 def _close(vals):

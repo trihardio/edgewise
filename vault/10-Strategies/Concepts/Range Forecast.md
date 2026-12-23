@@ -3,7 +3,7 @@ type: concept
 status: draft
 family: Quant
 aliases: ['Tomorrow range forecast', 'HAR range model', 'Volatility-based position sizing', 'Range-based stops']
-detector: edgewise.quant.range (forecast, evaluate, exceed) · sizing in edgewise.portfolio.risk.range_size
+detector: lemma.quant.range (forecast, evaluate, exceed) · sizing in lemma.portfolio.risk.range_size
 tags: [concept, quant, volatility, sizing]
 source: claude
 updated: 2026-11-26
@@ -13,13 +13,13 @@ updated: 2026-11-26
 > [!important] What this is and is not
 > A forecast of **how far** the next session travels (high minus low), with an 80% band. It says nothing about
 > direction. Use it to set stop width and position size. It is **not** an entry signal and it has no backtested
-> edge of its own: no strategy in Edgewise has been tested with it yet.
+> edge of its own: no strategy in Lemma has been tested with it yet.
 
 ## Definition
 Tomorrow's direction is close to unpredictable. Tomorrow's size is not, because volatility clusters: wide days
 follow wide days and quiet days follow quiet days (Mandelbrot 1963; Cont 2001). Options price this too: after a
 violent day that closes flat, a 30-day option is still worth more, because the market expects the next days to
-be wide as well. Edgewise turns that into one number per asset: the median high-low range of the next session,
+be wide as well. Lemma turns that into one number per asset: the median high-low range of the next session,
 the band 80% of days should fall in, and the position size that follows from a stop set as a share of that range.
 
 The idea came from a video on NQ (Rassam, 2026-11-26). Its claims were re-measured here before anything was built;
@@ -57,7 +57,7 @@ without the index, and the index alone.
 | Stop distance | a % of the forecast range, set by the trader (default 50) | `range_size(stop_pct=…)` |
 | Risk per trade, position cap | `risk_per_trade_pct`, `max_position_pct` | `config/risk.yaml` |
 
-## Measured (2026-11-26, Yahoo daily bars, `python -m edgewise range KEY`)
+## Measured (2026-11-26, Yahoo daily bars, `python -m lemma range KEY`)
 Error = average absolute miss of the forecast range, as a share of price. "Gain" = how much lower that error is
 than the naive forecast's. All out of sample.
 
@@ -93,8 +93,8 @@ range model still works on it (18.1%), but nothing else should be carried over f
 ([[IDX]]).
 
 ## How the size follows from it
-`edgewise.portfolio.risk.range_size` (the same numbers feed the Quant → Volatility table, the
-`python -m edgewise range KEY --equity …` command the bots run, and `GET /api/quant/range/size`):
+`lemma.portfolio.risk.range_size` (the same numbers feed the Quant → Volatility table, the
+`python -m lemma range KEY --equity …` command the bots run, and `GET /api/quant/range/size`):
 
 1. Stop distance = `stop_pct` % of the forecast range. The % is the trader's assumption, not a model output.
 2. Size = (equity × risk %) ÷ (stop points × value of one point), rounded down to whole contracts.

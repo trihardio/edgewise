@@ -3,7 +3,7 @@ type: concept
 status: draft
 family: Orderflow
 aliases: ['Volume Delta', 'Bar Delta']
-detector: edgewise.ta.library:bar_delta (OHLCV estimate only)
+detector: lemma.ta.library:bar_delta (OHLCV estimate only)
 tags: [concept, orderflow]
 source: claude
 updated: 2026-11-24
@@ -21,7 +21,7 @@ orders) can absorb all of it, see [[Absorption]].
   flag `m = true` means the buyer was the maker, so the aggressor **sold**.
 - **Real (bars, Binance only):** Binance klines carry `taker_buy_base_asset_volume` (field 9), so
   `delta = 2 × taker_buy − volume` for every bar, free, no tick data needed. Bybit klines do not have this field. ccxt's
-  `fetch_ohlcv` drops it, so Edgewise's loader does not see it yet (idea filed in [[Ideas]]).
+  `fetch_ohlcv` drops it, so Lemma's loader does not see it yet (idea filed in [[Ideas]]).
 - **Estimate (OHLCV):** `bar_delta()` = `volume × (2·close − high − low) / (high − low)`, i.e. close location in the bar.
 
 ## Parameters

@@ -11,9 +11,9 @@ import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from edgewise.api import lab_crossvenue
-from edgewise.data.market import DataError
-from edgewise.quant import crossvenue as cv
+from lemma.api import lab_crossvenue
+from lemma.data.market import DataError
+from lemma.quant import crossvenue as cv
 
 FIXTURE = Path(__file__).parent / "fixtures" / "polymarket_largest_company.json"
 SIX = list(cv.SIX)

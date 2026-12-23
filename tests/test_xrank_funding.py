@@ -5,9 +5,9 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from edgewise.data.market import synthetic
-from edgewise.strategies import expr as ex
-from edgewise.strategies.expr import Evaluator
+from lemma.data.market import synthetic
+from lemma.strategies import expr as ex
+from lemma.strategies.expr import Evaluator
 
 
 def _coin(n=400, tf="1d", name="ETH"):

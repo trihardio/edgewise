@@ -1,7 +1,7 @@
 // Quant → Risk (2026-12-05, round 9): the risk measures from Rassam's slides, each on real closes of one asset.
 // Value at Risk and expected shortfall with a breach count, drawdown and time under water, beta and its drift, three
 // volatility estimators side by side, and the random walk's √n rule. None of it forecasts direction.
-// Maths: src/edgewise/quant/risk.py. Vault notes: "Value at Risk and Expected Shortfall", "Maximum Drawdown and Time
+// Maths: src/lemma/quant/risk.py. Vault notes: "Value at Risk and Expected Shortfall", "Maximum Drawdown and Time
 // Under Water", "CAPM and Beta", "Volatility Estimators", "Random Walk".
 import { useState, type FormEvent } from 'react'
 import { api, useQuery, type QuantMeta, type QuantRisk } from '../api'

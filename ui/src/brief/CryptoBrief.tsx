@@ -1,4 +1,4 @@
-// The Crypto brief tab (GET/POST /api/crypto-brief, src/edgewise/brief/crypto.py), made after every 1h close. Built by code
+// The Crypto brief tab (GET/POST /api/crypto-brief, src/lemma/brief/crypto.py), made after every 1h close. Built by code
 // from free data with no AI. The next 4 hours first (CryptoForecast.tsx), then whether Bitcoin and alts are bull or bear:
 // verdict tiles, each side's checks, the case against, what would flip it, and the measured past results. The verdicts read
 // the checks so far; they are not the forecast. A missing check is "No data", not neutral.

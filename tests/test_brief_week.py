@@ -7,8 +7,8 @@ import pandas as pd
 import pytest
 from fastapi.testclient import TestClient
 
-import edgewise.api.app as api
-from edgewise.brief import week
+import lemma.api.app as api
+from lemma.brief import week
 
 
 def prices(n=3400, seed=3, end="2026-12-07"):

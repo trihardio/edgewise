@@ -1,0 +1,14 @@
+scripts/research/round20/idx_ownership/returns_quarter_opener_rolling.csv: different (compared with 69 of 69 files)
+                                          book  daily  weekly  days
+           ml_idx/returns_neural_rank_book.csv   0.27    0.41  1439
+ review_rescue_stocks/returns_trend_splice.csv   0.28    0.40  1439
+rescue_stocks/returns_idx_trend_state_book.csv   0.27    0.40  1433
+review_rescue_stocks/returns_rescue_splice.csv   0.27    0.38  1439
+            idx52w/returns_leaders_rolling.csv   0.27    0.38  1439
+     review_rescue_stocks/returns_trend_yh.csv   0.24    0.35  1433
+scripts/research/round20/idx_ownership/returns_quarter_opener_fixed.csv: different (compared with 69 of 69 files)
+                                          book  daily  weekly  days
+rescue_stocks/returns_idx_trend_state_book.csv   0.24    0.35  1433
+review_rescue_stocks/returns_rescue_splice.csv   0.23    0.34  1439
+            idx52w/returns_leaders_rolling.csv   0.24    0.33  1439
+ review_rescue_stocks/returns_trend_splice.csv   0.22    0.32  1439

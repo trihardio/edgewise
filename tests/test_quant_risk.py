@@ -4,7 +4,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from edgewise.quant import risk
+from lemma.quant import risk
 
 
 def _walk(n=3000, sd=0.01, seed=3, start="2010-01-01"):

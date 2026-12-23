@@ -1,0 +1,25 @@
+                           signal     on    SR  90-09  10-17  18-26
+                policy change 63d shares -0.03   0.08   0.04  -0.29
+                policy change 63d  bonds -0.30  -0.19   0.00  -0.74
+                policy change 63d metals  0.05   0.22   0.99  -0.66
+               policy change 126d shares -0.02   0.07   0.17  -0.30
+               policy change 126d  bonds -0.33  -0.25  -0.13  -0.62
+               policy change 126d metals  0.03   0.23   0.62  -0.67
+               policy change 252d shares -0.04   0.05   0.20  -0.34
+               policy change 252d  bonds -0.27  -0.11  -0.82  -0.27
+               policy change 252d metals  0.02   0.11   0.61  -0.48
+            inflation change 126d shares -0.34  -0.34  -0.11  -0.50
+            inflation change 126d  bonds -0.19  -0.22   0.71  -0.63
+            inflation change 126d metals -0.09   0.03   0.12  -0.50
+            inflation change 252d shares -0.33  -0.46   0.61  -0.62
+            inflation change 252d  bonds -0.25  -0.16  -0.13  -0.56
+            inflation change 252d metals -0.12  -0.02   0.50  -0.70
+                        real rate shares  0.23   0.33  -0.39   0.52
+                        real rate  bonds -0.14  -0.27  -0.56   0.46
+                        real rate metals -0.01  -0.22  -0.20   0.51
+            real rate change 252d shares  0.27   0.44  -0.59   0.44
+            real rate change 252d  bonds -0.07  -0.25  -0.24   0.46
+            real rate change 252d metals  0.08   0.11  -0.46   0.27
+share of central banks cutting 6m shares  0.25   0.12   0.56   0.34
+share of central banks cutting 6m  bonds -0.07  -0.17  -0.17   0.20
+share of central banks cutting 6m metals  0.14   0.09  -0.79   0.70

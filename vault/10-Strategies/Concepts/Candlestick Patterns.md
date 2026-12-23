@@ -3,7 +3,7 @@ type: concept
 status: draft
 family: Classical
 aliases: ['Candlestick', 'Candle', 'Hammer', 'Doji', 'Marubozu', 'Engulfing', 'Morning Star', 'Evening Star', 'Three White Soldiers', 'Three Black Crows', 'Shooting Star', 'Hanging Man', 'Tweezer', 'Piercing Line', 'Dark Cloud Cover', 'Spinning Top']
-detector: edgewise.ta.candles:candle / body_pct / shadow_ratio / range_norm
+detector: lemma.ta.candles:candle / body_pct / shadow_ratio / range_norm
 tags: [concept, classical, candlestick, price-action]
 source: claude
 updated: 2026-11-25
@@ -37,7 +37,7 @@ which the app and most platforms use, smooths it (previous ATR × 13 + today's t
 only its first value.
 
 ## Objective detection rule
-`candle(name, trend)` in `src/edgewise/ta/candles.py`: True on the **last** bar of the pattern, using closed bars only.
+`candle(name, trend)` in `src/lemma/ta/candles.py`: True on the **last** bar of the pattern, using closed bars only.
 C1, C2, C3 are the pattern's candles in order. "Downtrend" / "uptrend" = the close just before the pattern is below /
 above the close `trend` bars earlier (the module says "a clear downtrend" with no number).
 
@@ -63,7 +63,7 @@ above the close `trend` bars earlier (the module says "a clear downtrend" with n
 | `three_white_soldiers` | bullish | three green candles, each body over half its range, each opening inside the previous body and closing higher |
 | `three_black_crows` | bearish | the mirror |
 
-Edgewise's own numbers, where the module gives none: a "big" candle is body ≥ 50% of range **and** range ≥ ATR(14); the
+Lemma's own numbers, where the module gives none: a "big" candle is body ≥ 50% of range **and** range ≥ ATR(14); the
 trend look-back is 10 bars; the star's gap is between bodies ("real bodies do not overlap"), not between whole candles.
 
 Also in the DSL: `body_pct()`, `shadow_ratio()`, `range_norm(n)`.
@@ -136,7 +136,7 @@ costs. **Excess** = the pattern's return minus the return of bars in the same tr
 the same day. **Confirmed** = the next bar closed beyond the pattern bar's high (bullish) or low (bearish), entry one
 bar later, compared with same-trend bars that were confirmed the same way. t is clustered by date.
 
-IDX daily, 2021-12-13 to 2026-11-09, 208 stocks that were liquid on at least 100 sessions, 120,068 liquid stock-days. Source: the exchange's daily summaries, split-adjusted (`edgewise.brief.data.panel`). Liquid = the brief's rule (median value traded over 20 sessions of Rp10bn or more, price Rp100 or more, traded on each of the last 5 sessions).
+IDX daily, 2021-12-13 to 2026-11-09, 208 stocks that were liquid on at least 100 sessions, 120,068 liquid stock-days. Source: the exchange's daily summaries, split-adjusted (`lemma.brief.data.panel`). Liquid = the brief's rule (median value traded over 20 sessions of Rp10bn or more, price Rp100 or more, traded on each of the last 5 sessions).
 
 All liquid bars: mean 5-bar return -0.19%, up after 5 bars 43.7%. After a 10-bar fall: -0.37%, up 43.4%. After a 10-bar rise: +0.02%, up 44.0%. ("Up" means strictly above the entry; unchanged closes count as not up.)
 

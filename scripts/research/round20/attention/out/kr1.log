@@ -1,0 +1,17 @@
+./scripts/research/round20/attention/kr1.py:34: RuntimeWarning: Mean of empty slice
+  rr = np.nan_to_num((o.ffill().shift(-1) / o.ffill() - 1).clip(-.35, .35).to_numpy()); xs = rr - np.nan_to_num(np.nanmean(np.where(un, rr, np.nan), 1))[:, None]; cx = np.vstack([np.zeros((1, N)), np.cumsum(xs, 0)]); a0 = idx.searchsorted(pd.Timestamp("2016-07-01"))
+new250 a3    low n 2649 5d -0.42%(-2.2) 21d -0.59%(-0.8) | mid n 4034 5d -0.01%(-0.0) 21d +0.37%(+0.6) | high n 7859 5d -0.08%(-0.4) 21d +0.60%(+0.8)
+new250 yoy28 low n 3826 5d -0.06%(-0.4) 21d +0.60%(+1.0) | mid n 4392 5d -0.22%(-1.3) 21d +0.38%(+0.6) | high n 6324 5d -0.13%(-0.6) 21d +0.24%(+0.3)
+new50  a3    low n 6265 5d -0.41%(-3.2) 21d -0.72%(-1.5) | mid n 8829 5d -0.19%(-1.8) 21d -0.37%(-0.9) | high n14425 5d -0.41%(-3.2) 21d -0.51%(-1.0)
+new50  yoy28 low n 9155 5d -0.23%(-2.1) 21d -0.19%(-0.5) | mid n 9396 5d -0.40%(-3.6) 21d -0.29%(-0.7) | high n10968 5d -0.33%(-2.3) 21d -0.56%(-1.0)
+bigup  a3    low n 1623 5d -0.39%(-1.8) 21d -0.49%(-0.6) | mid n 2362 5d -0.00%(-0.0) 21d -0.66%(-0.9) | high n 4648 5d -0.42%(-2.1) 21d -0.95%(-1.3)
+bigup  yoy28 low n 2813 5d -0.44%(-2.4) 21d -0.73%(-1.1) | mid n 2701 5d -0.52%(-2.8) 21d -1.04%(-1.5) | high n 3119 5d -0.12%(-0.4) 21d -0.50%(-0.6)
+any    a3    low n 7238 5d -0.44%(-3.7) 21d -0.73%(-1.6) | mid n10124 5d -0.16%(-1.6) 21d -0.50%(-1.4) | high n16252 5d -0.36%(-3.2) 21d -0.49%(-1.1)
+any    yoy28 low n10662 5d -0.22%(-2.3) 21d -0.28%(-0.8) | mid n10734 5d -0.41%(-4.2) 21d -0.44%(-1.1) | high n12218 5d -0.37%(-2.7) 21d -0.61%(-1.2)
+rolling 5, attention               sr 0.21 cagr   1.9 dd 54.9 vol 27.5 | 19:-28 20:-2 21:+1 22:-31 23:+28 24:-11 25:+25 26:+66
+  mean of 480, attention           sr-0.36 cagr -10.7 dd 71.9 vol 23.6 | 19:-35 20:-19 21:+4 22:-36 23:+12 24:-13 25:+16 26:+5
+rolling 5, random pick, same number sr 0.28 cagr   3.8 dd 39.3 vol 21.4 | 19:-25 20:-9 21:+34 22:-20 23:+24 24:-7 25:+29 26:+23
+  mean of 480, random pick, same number sr-0.49 cagr  -9.1 dd 58.1 vol 16.5 | 19:-29 20:+2 21:+16 22:-30 23:-3 24:-17 25:+4 26:-5
+./scripts/research/round20/attention/kr1.py:44: RuntimeWarning: Mean of empty slice
+  G.chain(D).rename("ret").rename_axis("date").to_csv(ME / "out/kr_roll5.csv"); show("all tradable, equal, no cost", pd.Series(np.nan_to_num(np.nanmean(np.where(un, rr, np.nan), 1)), idx)["2019":], 246)
+all tradable, equal, no cost       sr 0.44 cagr   8.1 dd 46.9 vol 24.2 | 19:-5 20:+31 21:+17 22:-22 23:+14 24:-4 25:+54 26:-3

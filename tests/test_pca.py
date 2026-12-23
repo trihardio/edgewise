@@ -10,9 +10,9 @@ import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from edgewise.api import lab_pca
-from edgewise.data.market import DataError
-from edgewise.quant import pca
+from lemma.api import lab_pca
+from lemma.data.market import DataError
+from lemma.quant import pca
 
 
 def factor_data(n=12, t=20_000, var=(9.0, 4.0, 1.0), noise=0.3, seed=1):
@@ -123,7 +123,7 @@ def test_align_leaves_out_a_late_listing_and_a_flat_series():
 
 
 def test_curve_changes_take_the_change_before_dropping_holes(monkeypatch):
-    from edgewise.quant import rates
+    from lemma.quant import rates
 
     days = pd.bdate_range(pd.Timestamp.now(tz="UTC").tz_localize(None).normalize() - pd.Timedelta(days=30), periods=8)
     raw = pd.DataFrame({src: np.linspace(4.0, 4.2, 8) for src, _ in rates.MATURITIES}, index=days)
@@ -151,11 +151,11 @@ def _fake_free(monkeypatch):
 
 
 def _use_lse(monkeypatch, module):
-    """Put a fake (or None: missing) in place of edgewise.data.lse. Once another test imported the real module,
-    `from edgewise.data import lse` reads the package attribute before sys.modules, so both are replaced."""
-    import edgewise.data as data_pkg
+    """Put a fake (or None: missing) in place of lemma.data.lse. Once another test imported the real module,
+    `from lemma.data import lse` reads the package attribute before sys.modules, so both are replaced."""
+    import lemma.data as data_pkg
 
-    monkeypatch.setitem(sys.modules, "edgewise.data.lse", module)
+    monkeypatch.setitem(sys.modules, "lemma.data.lse", module)
     if module is None:
         monkeypatch.delattr(data_pkg, "lse", raising=False)
     else:
@@ -167,7 +167,7 @@ def test_bars_fall_back_to_the_free_source_without_lse(monkeypatch):
     _use_lse(monkeypatch, None)  # the module is missing: import raises
     assert pca._bars("BINANCE:BTCUSDT", "2024-01-01", "2024-02-01") == (bars, "Binance")
     assert pca._bars("IDX:BBRI", "2024-01-01", "2024-02-01")[1] == "Yahoo Finance"
-    lse = types.ModuleType("edgewise.data.lse")
+    lse = types.ModuleType("lemma.data.lse")
     lse.available = lambda: False  # no key
     _use_lse(monkeypatch, lse)
     assert pca._bars("IDX:BBRI", "2024-01-01", "2024-02-01")[0] is bars
@@ -176,7 +176,7 @@ def test_bars_fall_back_to_the_free_source_without_lse(monkeypatch):
 def test_bars_use_lse_when_keyed_and_fall_back_when_it_fails(monkeypatch):
     bars = _fake_free(monkeypatch)
     mine = pd.DataFrame({"close": [9.0, 9.5]}, index=bars.index)
-    lse = types.ModuleType("edgewise.data.lse")
+    lse = types.ModuleType("lemma.data.lse")
     lse.available = lambda: True
     lse.bars = lambda symbol, tf, start=None, end=None, limit=None: (mine, "LSE Data")
     _use_lse(monkeypatch, lse)

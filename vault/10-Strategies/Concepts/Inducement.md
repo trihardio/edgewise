@@ -3,7 +3,7 @@ type: concept
 status: draft
 family: SMC
 aliases: ['IDM']
-detector: none (needs edgewise.ta.structure swing_high / swing_low at two fractal sizes)
+detector: none (needs lemma.ta.structure swing_high / swing_low at two fractal sizes)
 tags: [concept, smc]
 source: claude
 updated: 2026-12-13

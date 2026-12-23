@@ -59,7 +59,7 @@ For banks use P/B against ROE (see [[IDX Stock Analysis Metrics]]); EV/EBITDA is
   Caution on any single-ratio rule, including the ones in this note.
 - The ratio-level evidence is about long horizons and large cross-sections of stocks. None of it says a ratio helps for
   a days-to-weeks trade.
-## Measured on Edgewise data (2026-11-25)
+## Measured on Lemma data (2026-11-25)
 NOT TESTED. H7 asked for a valuation test only if free point-in-time data exist. They do not, honestly:
 - `yfinance` gives today's ratios and only about 4 annual and 8 quarterly statements. Using them on past dates would
   look ahead, so I did not.

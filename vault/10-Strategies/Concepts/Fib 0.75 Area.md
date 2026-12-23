@@ -3,7 +3,7 @@ type: concept
 status: draft
 family: ICT
 aliases: ['0.75 fib', '75% retracement']
-detector: edgewise.ta.zones:fib75
+detector: lemma.ta.zones:fib75
 tags: [concept, ict]
 source: claude
 updated: 2026-11-23

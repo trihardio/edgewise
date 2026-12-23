@@ -18,11 +18,11 @@ paper watchlist, "Not validated · paper only" ([[IDX Brief Picks]], [[2026-11-2
 
 ## Where it lives
 - **App:** the "Brief" screen in the left menu, after Screener (`ui/src/views/BriefView.tsx`, `ui/src/brief/`). Charts with drawings are there.
-- **Commands:** `python -m edgewise brief [--date D] [--update]`, `python -m edgewise brief-backtest [--compare]`, `make brief`, `make brief-backtest`.
+- **Commands:** `python -m lemma brief [--date D] [--update]`, `python -m lemma brief-backtest [--compare]`, `make brief`, `make brief-backtest`.
 - **API:** `GET /api/brief[?date=][&refresh=1]`. **Tool:** `brief.idx`. **Config:** `config/brief.yaml` (every number in it is a rule the backtest replays).
 - **Automatic:** a thread in the API process writes each weekday's brief from 16:35 Jakarta and retries every 20 minutes until the exchange's
-  summary is out. `EDGEWISE_NO_SCHEDULER=1` turns it off.
-- **Code:** `src/edgewise/brief/` (`data.py`, `signals.py`, `build.py`, `backtest.py`, `drawings.py`, `daily.py`, `report.py`). Tests: `tests/test_brief.py`.
+  summary is out. `LEMMA_NO_SCHEDULER=1` turns it off.
+- **Code:** `src/lemma/brief/` (`data.py`, `signals.py`, `build.py`, `backtest.py`, `drawings.py`, `daily.py`, `report.py`). Tests: `tests/test_brief.py`.
 - **Files:** the day's note in `vault/50-Journal/Briefs/`, the backtest report in `vault/40-Backtests/`, cached data in `data/cache/brief/`.
 
 ## How to read each section
@@ -45,8 +45,8 @@ paper watchlist, "Not validated · paper only" ([[IDX Brief Picks]], [[2026-11-2
 - **Measured speculative:** ATR above 5%, or extended more than 10% above MA20, or a 5-session gain of 10% or more.
 - **Wait for confirmation:** everything else.
 
-## The deck's pages and what Edgewise does instead
-| Deck page | Edgewise |
+## The deck's pages and what Lemma does instead
+| Deck page | Lemma |
 |---|---|
 | IHSG daily view (close, levels, scenario) | The exchange's composite figures. Levels from confirmed swings, MA20, MA50, 60- and 250-session extremes. Adds a next-session range forecast the deck does not have. |
 | Foreign flow (buy, sell, net, 1-month bars; Stockbit's screen) | The exchange's own daily stock summary lists foreign buy and sell in **shares** per stock. Rupiah = shares x close. 23 Nov 2026: ours -Rp746B, InvestorTrust -Rp673B. 17 Nov: -Rp428.5B against Kontan's regular-market -Rp440.13B. |
@@ -54,7 +54,7 @@ paper watchlist, "Not validated · paper only" ([[IDX Brief Picks]], [[2026-11-2
 | Per-stock page: chart with MA20, MA50, Fibonacci, 3 supports, 3 resistances, label, strategy | Same elements. View and strategy sentences from fixed templates. |
 | Priority & risk map (priority / measured speculative / wait for confirmation / defensive) | Four tiers from the fixed rules above. |
 | CSCTA MAPA: 0 to 100 rating from five weighted parts (25/15/15/20/25%), a three-step buy plan (705 / 685 / 665), a hard stop, two targets with R:R | Not rebuilt here. The bar labels are not in the PDF, so the rating's mapping is unknown. The Research Analyst's pack ([[Decision Log]] D-032, [[Position Cost Distribution]]) already covers single-stock reports. |
-| Hand-drawn trend lines and targets | Not reproducible. Edgewise computes its own drawings (below). |
+| Hand-drawn trend lines and targets | Not reproducible. Lemma computes its own drawings (below). |
 | Reading which broker bought | Not reproducible: needs Stockbit or another paid feed. The exchange's broker summary gives only each broker's total value, with no per-stock or buy and sell split. |
 
 ## What is accurate and what is not
@@ -85,7 +85,7 @@ paper watchlist, "Not validated · paper only" ([[IDX Brief Picks]], [[2026-11-2
 - Endpoints, fields, limits and the note that Rassam has not reviewed this source: [[Data Sources]].
 
 ## Chart drawings
-Computed and painted on Edgewise's own charts only, never written to TradingView (`src/edgewise/brief/drawings.py`):
+Computed and painted on Lemma's own charts only, never written to TradingView (`src/lemma/brief/drawings.py`):
 - support and resistance rays;
 - Fibonacci retracement of the main swing over the last 120 sessions;
 - a trend line through the last two confirmed swing lows or highs;

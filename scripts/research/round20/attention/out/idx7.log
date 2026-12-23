@@ -1,0 +1,15 @@
+heavy: 2 jobs are running, waiting for a turn
+with article momentum     mean of 36: sr 1.11 cagr 20.9 | rolling 3: sr 0.57 cagr 10.8 dd 52 | 19:+2 20:+9 21:+36 22:+22 23:-0 24:+7 25:+74 26:-35
+with article volume jump  mean of 36: sr 0.87 cagr 14.7 | rolling 3: sr 0.75 cagr 14.1 dd 35 | 19:+7 20:+26 21:-2 22:+36 23:+9 24:+7 25:+66 26:-19
+with article attention    mean of 36: sr 1.08 cagr 17.8 | rolling 3: sr 0.77 cagr 14.0 dd 36 | 19:+8 20:+12 21:+18 22:+32 23:+0 24:+8 25:+78 26:-22
+with article mom+vol      mean of 36: sr 1.06 cagr 19.0 | rolling 3: sr 0.60 cagr 11.1 dd 41 | 19:+5 20:+27 21:+16 22:+1 23:+3 24:+9 25:+72 26:-24
+with article mom+att      mean of 36: sr 1.13 cagr 20.4 | rolling 3: sr 0.83 cagr 16.5 dd 45 | 19:+2 20:+21 21:+19 22:+46 23:+1 24:+22 25:+74 26:-27
+with article vol+att      mean of 36: sr 1.02 cagr 17.5 | rolling 3: sr 0.90 cagr 17.4 dd 34 | 19:+4 20:+22 21:+18 22:+36 23:+5 24:+19 25:+68 26:-18
+with article mom+vol+att  mean of 36: sr 1.12 cagr 20.2 | rolling 3: sr 0.53 cagr  9.0 dd 44 | 19:+3 20:+8 21:+27 22:+14 23:-2 24:+16 25:+59 26:-32
+all stocks    momentum     mean of 36: sr 0.89 cagr 17.3 | rolling 3: sr 0.75 cagr 17.3 dd 56 | 19:+8 20:+39 21:+67 22:-3 23:+10 24:-1 25:+152 26:-47
+all stocks    volume jump  mean of 36: sr 0.92 cagr 17.3 | rolling 3: sr 0.94 cagr 21.0 dd 52 | 19:+16 20:+35 21:+48 22:+2 23:+10 24:+4 25:+154 26:-35
+all stocks    attention    mean of 36: sr 1.05 cagr 17.9 | rolling 3: sr 0.85 cagr 16.0 dd 37 | 19:+2 20:+25 21:+23 22:+25 23:+0 24:+18 25:+75 26:-21
+all stocks    mom+vol      mean of 36: sr 0.88 cagr 17.1 | rolling 3: sr 0.73 cagr 17.8 dd 54 | 19:+7 20:+38 21:+35 22:-22 23:+9 24:+10 25:+200 26:-36
+all stocks    mom+att      mean of 36: sr 0.97 cagr 18.2 | rolling 3: sr 0.77 cagr 16.9 dd 59 | 19:+5 20:+28 21:+51 22:+10 23:+14 24:+7 25:+158 26:-51
+all stocks    vol+att      mean of 36: sr 0.81 cagr 14.2 | rolling 3: sr 0.64 cagr 13.7 dd 56 | 19:+2 20:+31 21:+23 22:+42 23:+4 24:+11 25:+86 26:-46
+all stocks    mom+vol+att  mean of 36: sr 0.96 cagr 18.4 | rolling 3: sr 0.49 cagr  9.3 dd 59 | 19:+8 20:+22 21:+26 22:+18 23:-1 24:-4 25:+119 26:-51

@@ -5,10 +5,10 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from edgewise.forwardtest import bot
-from edgewise.forwardtest import lockup_fade as lf
-from edgewise.forwardtest import stock_book as sb
-from edgewise.forwardtest import us_filings as uf
+from lemma.forwardtest import bot
+from lemma.forwardtest import lockup_fade as lf
+from lemma.forwardtest import stock_book as sb
+from lemma.forwardtest import us_filings as uf
 
 COLS = ["close", "volume", "div", "split"]
 

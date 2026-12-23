@@ -1,12 +1,12 @@
-# Edgewise
+# Lemma
 
-Rassam's trading platform: IDX stocks, US stocks, crypto, forex and commodities. The app is called **Lemma**; the code, repo and
-vault say Edgewise. The job is to make him money: find strategies that earn after costs, prove them on paper, and show him what
-to do in words a friend would understand.
+Rassam's trading platform: IDX stocks, US stocks, crypto, forex and commodities. The app and its code are called **Lemma**
+(package `src/lemma`); the project folder and the GitHub repo still say Edgewise. The job is to make him money: find strategies that
+earn after costs, prove them on paper, and show him what to do in words a friend would understand.
 
 ## Where it stands (2026-12-23)
 - The machine is built: data, backtests, screeners, briefs, bots, paper trading, a web and desktop app. **The edge is the bottleneck.**
-- **Round 19 put 25 reviewed strategies on paper**, each on its own account (`src/edgewise/forwardtest/round19.py`, D-220). What matters now is
+- **Round 19 put 25 reviewed strategies on paper**, each on its own account (`src/lemma/forwardtest/round19.py`, D-220). What matters now is
   whether they earn there. Compare them with the reviewer's numbers in `vault/30-Research/2026-12-22 Strategies round 19.md`.
 - The older paper accounts are down: crypto -4.7%, IDX -5.8% over about 300 closed trades. IDX lost on setups its own strategies had
   refused, crypto on fees.
@@ -39,7 +39,7 @@ Tell Rassam the plain result, good or bad, with the number. Never call something
 When a round finds nothing, say what changes next; "nothing passed" alone does not help him.
 
 ## Working here
-- **Search before you build or test:** `PYTHONPATH=src .venv/bin/python -m edgewise recall "words"` covers notes, tests, decisions and old
+- **Search before you build or test:** `PYTHONPATH=src .venv/bin/python -m lemma recall "words"` covers notes, tests, decisions and old
   chats. The research ledgers in `vault/30-Research/` list every idea tried. Graphify answers questions about code structure as of
   the last push.
 - **Do exactly what he asked, all of it.** Take the sensible default and say so; ask only when the answer changes the work.
@@ -49,7 +49,7 @@ When a round finds nothing, say what changes next; "nothing passed" alone does n
 - **Other Claude tabs may be editing this folder.** Check `git status` and `ListAgents` when a file changes under you. Commit and push
   only when he asks.
 - The Mac has 8 GB of memory: load only the columns and dates needed. Heavy jobs (research scripts, batch, improve, the full test suite,
-  the UI build) go through `.venv/bin/python scripts/heavy.py <command>`: two run at once across all tabs, the rest wait. A hook
+  the UI build) go through `.venv/bin/python scripts/heavy.py <command>`: two big ones run at once across all tabs, the rest wait. A hook
   sends back the ones that skip it. Use subagents inside one tab rather than more tabs.
 - Code and UI work can run in a cloud session (D-224), which sees only what is pushed to GitHub, without `data/`, `.env` or market feeds. There
   (`CLAUDE_CODE_REMOTE=true`) set up first: `python3 -m venv .venv && .venv/bin/pip install -e '.[all,dev]'`, and `npm --prefix ui ci`.
@@ -60,10 +60,10 @@ When a round finds nothing, say what changes next; "nothing passed" alone does n
 | Path | What |
 |---|---|
 | `strategies/*.yaml` | Rules in our own language, `docs/strategy-dsl.md`. The reasons are in `vault/10-Strategies/Strategies/` |
-| `src/edgewise/backtest/`, `strategies/`, `ta/` | Engine, grades, rule language, detectors |
-| `src/edgewise/forwardtest/` | Paper broker and bots. A rule the scan cannot express gets its own module and ledger, like `flow_book.py` |
-| `src/edgewise/data/`, `screener/`, `brief/`, `quant/`, `research/` | Feeds, scans, daily and weekly briefs, models, stock and coin analysis |
-| `src/edgewise/api/app.py`, `ui/` | Backend (`docs/api.md`) and React app. Read `ui/DESIGN.md` before touching a screen |
+| `src/lemma/backtest/`, `strategies/`, `ta/` | Engine, grades, rule language, detectors |
+| `src/lemma/forwardtest/` | Paper broker and bots. A rule the scan cannot express gets its own module and ledger, like `flow_book.py` |
+| `src/lemma/data/`, `screener/`, `brief/`, `quant/`, `research/` | Feeds, scans, daily and weekly briefs, models, stock and coin analysis |
+| `src/lemma/api/app.py`, `ui/` | Backend (`docs/api.md`) and React app. Read `ui/DESIGN.md` before touching a screen |
 | `agents/`, `workflows/`, `config/tools.yaml` | Bots, their pipelines and their tools |
 | `config/risk.yaml`, `markets.yaml`, `settings.yaml` | Limits and gates, costs, app settings |
 | `scripts/research/` | One folder a round. Reuse its loaders and simulators |

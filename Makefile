@@ -2,7 +2,7 @@
 # shortcut: <3.14 cap is untested above 3.13 (wheel availability), lift after one install on 3.14.
 BASEPY ?= $(shell python3 -c 'import sys; sys.exit(sys.version_info < (3, 11))' 2>/dev/null && echo python3 || uv python find --system '>=3.11,<3.14' 2>/dev/null || echo python3)
 PY := $(shell [ -x .venv/bin/python ] && echo .venv/bin/python || echo python3)
-EW := PYTHONPATH=src $(PY) -m edgewise
+EW := PYTHONPATH=src $(PY) -m lemma
 
 .PHONY: help memory security improve brief crypto-brief onchain-labels brief-backtest basepy setup api api-reload api-service api-service-off stacksui-setup ui ui-build desktop-setup desktop desktop-app run-all doctor dev map canvas check test lint sync-claude \
         strategy validate backtest backtest-plot demo agent
@@ -28,7 +28,7 @@ api:             ## start the API at http://127.0.0.1:8000 (docs at /docs); pick
 		echo "The API already answers on :8000 (make api-service keeps it up); make api-reload loads new code."; \
 	else \
 		mkdir -p data/cache/reload && \
-		PYTHONPATH=src $(PY) -m uvicorn edgewise.api.app:app --host 127.0.0.1 --port 8000 --reload --reload-dir data/cache/reload \
+		PYTHONPATH=src $(PY) -m uvicorn lemma.api.app:app --host 127.0.0.1 --port 8000 --reload --reload-dir data/cache/reload \
 			--reload-exclude '*.py' --reload-include api.reload; \
 	fi
 
@@ -106,7 +106,7 @@ check:           ## validate only (non-zero exit on errors)
 memory:          ## no AI: refresh the search index and the start page a new Claude chat reads (part of "saveall")
 	$(EW) recall --start
 
-sync-claude:     ## export bots' subagents to .claude/agents/edgewise (use them in Claude Code)
+sync-claude:     ## export bots' subagents to .claude/agents/lemma (use them in Claude Code)
 	$(EW) sync-claude
 
 test:            ## run tests

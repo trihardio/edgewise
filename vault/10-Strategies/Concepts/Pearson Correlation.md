@@ -3,7 +3,7 @@ type: concept
 status: draft
 family: Quant
 aliases: ['Pearson correlation', 'Correlation matrix', 'Pearson r', 'Return correlation', 'Correlation heat map']
-detector: edgewise.quant.corr:build
+detector: lemma.quant.corr:build
 tags: [concept, quant, correlation, risk, diversification]
 source: claude
 updated: 2026-12-05
@@ -23,7 +23,7 @@ Two uses: **risk** (two positions with r near +1 are one bet; the portfolio's vo
 pairs** (look for names that do not move together, or that move together until they do not: [[Cointegration and Pairs]]).
 
 ## Objective detection rule
-What `src/edgewise/quant/corr.py` computes (Quant, Models, Correlation):
+What `src/lemma/quant/corr.py` computes (Quant, Models, Correlation):
 1. Closed bars at the chosen size (1m, 5m, 15m; daily for the IDX preset). The bar still forming is dropped.
 2. A grid of timestamps (session dates for daily) where at least 60% of the symbols in play have a bar, so a single 24-hour market cannot define the window.
 3. One-bar log returns on that grid, only where both closes exist and, intraday, where the grid rows are one bar apart. A missing bar is a missing
@@ -64,7 +64,7 @@ Checked in `tests/test_corr.py` (against `numpy.corrcoef` on aligned data, to 1e
 - **One reading of a matrix.** 30 symbols make 435 pairs; at p < 0.05 about 22 will look significant with no relation at all.
 
 ## Data required
-Closed bars of every symbol: Binance (crypto) and Yahoo Finance (the rest) through `load_ohlcv`; LSE Data first when `LSE_API_KEY` is set (`src/edgewise/data/lse.py`). `FX:USDMXN` is not in `config/universe/forex.yaml`, so `corr.py` asks Yahoo for `MXN=X` directly (marked as a shortcut in the code).
+Closed bars of every symbol: Binance (crypto) and Yahoo Finance (the rest) through `load_ohlcv`; LSE Data first when `LSE_API_KEY` is set (`src/lemma/data/lse.py`). `FX:USDMXN` is not in `config/universe/forex.yaml`, so `corr.py` asks Yahoo for `MXN=X` directly (marked as a shortcut in the code).
 
 ## Used by
 - Quant, Models, Correlation page (`ui/src/quant/lab/Correlation.tsx`), route `GET /api/lab/corr/matrix`.

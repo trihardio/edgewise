@@ -3,7 +3,7 @@ type: concept
 status: draft
 family: Quant
 aliases: ['Obligation-adjusted EV', 'Debt-adjusted enterprise value', 'Altman Z', 'Parent equity', 'Interest cover', 'Refinancing risk']
-detector: edgewise.research.quality:assess
+detector: lemma.research.quality:assess
 tags: [concept, quant, fundamentals, balance-sheet, distress]
 source: claude
 updated: 2026-11-26
@@ -20,7 +20,7 @@ debt (Rp543B) was twice its market value. VIVA's liabilities were 8.7x its marke
 its current liabilities, and its restructured debt was 37.6x a year's cash from operations.
 
 ## Objective detection rule
-`edgewise.research.quality.assess`, latest balance sheet and newest fiscal year, skipped for the financial sector:
+`lemma.research.quality.assess`, latest balance sheet and newest fiscal year, skipped for the financial sector:
 1. `liabilities / market value`; flag above 2.
 2. Owners' equity at or below zero; say so when total equity is positive only because of minority interests.
 3. `cash / current liabilities`; flag under 5%. Current ratio under 1 costs a checklist point.
@@ -42,7 +42,7 @@ its current liabilities, and its restructured debt was 37.6x a year's cash from 
 | COVER_BAD | 1.5x | operating profit / interest |
 | Z_DISTRESS, Z_SAFE | 1.1, 2.6 | Altman's published zones |
 
-All thresholds except Altman's are Edgewise's own choices. They are printed beside each result.
+All thresholds except Altman's are Lemma's own choices. They are printed beside each result.
 
 ## Variants and where schools disagree
 - The VIVA memo adds restructured trade payables to debt ("obligation-adjusted"). Yahoo's total debt does not

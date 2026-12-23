@@ -3,7 +3,7 @@ still growing, so a copy of it would freeze the bars at the first read."""
 import pandas as pd
 import pytest
 
-from edgewise.data import market
+from lemma.data import market
 
 
 def _bars(n: int) -> pd.DataFrame:

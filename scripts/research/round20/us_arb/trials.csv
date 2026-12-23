@@ -1,0 +1,33 @@
+idea,script,versions,result
+closed-end fund hedges and gates,overlay.py,43,hedge only in weak credit 20.6% Sharpe 1.42 fall 36%
+closed-end fund gate x hedge x volatility target,shield.py,85,vol target 15% gives 17.6% Sharpe 1.34 fall 25%
+closed-end fund beta tilt,tilt.py,72,tilt + vol size no shorts 19.3% Sharpe 1.61 fall 20% (full sample)
+Snapback Shield yearly choice,chain.py,336,17.0% Sharpe 1.51 fall 23% rolling 2006-2026
+announced mergers hold and dip,deal_ev.py deal_dip.py,17,dead: 4.4% a year of time held
+SPACs near trust,spac_book.py,32,dead: 1.2% to 3.7% a year
+crypto trusts against their coin,trust_book.py,48,dead: best +1.5% a year
+US share classes twin listings bullion trusts,pairs_book.py,36,dead: -7% to +2.8% a year
+activist 13D on closed-end funds,act_ev.py,1,no edge: +0.4% over a year t 0.8
+US-listed foreign shares against home,adr_in.py,12,dead: India -0.1% a year since 2016
+preferred shares with the shield,twin.py pfd,36,dead: rolling 2.4% a year Sharpe 0.25 fall 46%
+short before the end of an own-share tender,tender_book.py,36,effect real but weak: rolling 5.3% Sharpe 0.45; -1.8% at 60% borrow
+London investment trusts price only,twin.py uk,18,dead: rolling 8.7% Sharpe 0.83 against 0.77 random
+Sydney investment companies price only,twin.py au,18,dead: rolling 5.9% Sharpe 0.73 against 0.73 random
+bond and foreign ETFs against same-portfolio fund NAV,etfnav.py,16,dead: rolling 1.5% a year = bills
+closed-end fund sizing by forecast and leverage cap,shield_final.py,6,worse than plain volatility cap
+US closed-end funds price only (control),twin.py cef,18,Sharpe 0.89 at best against 0.60 for the average fund
+US lenders and mortgage REITs price only,twin.py bdc,18,dead: rolling 2.9% Sharpe 0.24
+foreign share classes and holding companies long-short,hold_book.py,36,dead: rolling -1.7% a year
+foreign share classes and holding companies own the cheap leg,hold_book.py,12,adds 0.8% a year Sharpe 0.41
+closed-end funds by month and year-end losers,season.py,12,January 4.3% t 5.3 for the Shield; losers add nothing over the forecast
+Winter Shield window and size,winter.py winter2.py,49,rolling 23.4% Sharpe 1.65 fall 25%
+Winter Shield blind 46-day stretch,winter2.py,48,21.9% to 22.4%; mid December chosen every year since 2009
+Winter Shield fully invested without borrowing,winter2.py,3,18.7% Sharpe 1.53
+turn of the tax year in five markets,taxyear.py,5,up in all five; Sydney t 6.7
+tax-year windows after costs Sydney London New York,rotation.py,135,Sydney +3.5% net t 4.2; London dead after stamp duty
+SPAC warrants and rights,warr_ev.py,42,dead: median -10% to -35% in half a year
+own-share tenders with odd-lot rights held to the end,odd_px.py ride_ev.py,7,+1.0% over IWM t 2.4; pocket money
+Snapback Shield family again with equal slots each quarter,rebal.py,168,16.7% Sharpe 1.54 fall 21%; replaces the drifting-slot figures
+US lenders and mortgage REITs against published net asset value,lender_nav.py,64,dead: rolling -4.1% a year
+closed-end funds after filing their own tender,ceft.py winter3.py,6,-1.3% in sessions 20 to 40 t -4.4; skipping them adds under 1 point
+closed-end funds in a rights sale,rights.py rights2.py winter3.py,9,-2.8% in 25 sessions t -7.1 but the worst day may be the ex-rights drop; short 1.9% a year

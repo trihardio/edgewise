@@ -48,17 +48,17 @@ Units: 1 lot = 100 shares. **Value = lots x 100 x price** (257,235 lots x 100 x 
   *Reading:* who was in a hurry. A falling price on HAKA dominance = buyers absorbed by a seller (supply); a flat
   price on HAKI dominance = a buyer absorbing (demand). *Pitfall:* the app shows two totals for the same day, −53.5B
   (pressure panel) and HAKI −72.0B (Trade Flow); likely different scopes (board, or the auctions). Pick one definition,
-  state it, never mix. Needs trade-by-trade data with the aggressor side: **not free**. Edgewise's 1-minute tick-rule
+  state it, never mix. Needs trade-by-trade data with the aggressor side: **not free**. Lemma's 1-minute tick-rule
   estimate gave −102.4B for 24 Nov, far from both: label any stand-in "estimate, not HAKA/HAKI".
 - **Accumulation / distribution (Net A/D).** IPOT's formula is not published ("Dist 21.3B" on 24 Nov). A public,
   reproducible stand-in is the Chaikin money-flow family: CLV = ((C − L) − (H − C)) / (H − L), A/D += CLV x volume,
   already used in the [[IDX Daily Brief]]. *Pitfall:* it uses only the bar's shape, not who traded; it did not predict
-  returns in Edgewise's tests ([[IDX Brief Picks]]).
+  returns in Lemma's tests ([[IDX Brief Picks]]).
 - **Done by price (buy/sell pressure ladder).** Volume traded at each price, split by aggressor side. List columns:
   B.Lot / S.Lot / T.Lot, B.Freq / S.Freq / T.Freq. *Reading:* prices where heavy volume was done are where many
   holders' cost sits (support/resistance next time); see [[Volume Profile]] and [[Position Cost Distribution]].
   *Pitfall:* the app's "B."/"S." labels did not obviously match the left/right colours; verify before naming.
-- **Value pace.** Today's cumulative value against the same time on recent days. Edgewise can build it from Yahoo
+- **Value pace.** Today's cumulative value against the same time on recent days. Lemma can build it from Yahoo
   1-minute bars (Yahoo misses the 09:00 bar's volume on IDX and the closing auction, see [[Data Sources]]).
 
 ## 3. Brokers ("bandarmology")
@@ -75,7 +75,7 @@ Units: 1 lot = 100 shares. **Value = lots x 100 x price** (257,235 lots x 100 x 
   https://ideas.repec.org/a/bla/jfinan/v60y2005i2p817-839.html): clients of local brokerages had a short-lived
   (intraday to intramonth) edge, clients of global brokerages picked better long-term winners; Agarwal, Faircloth, Liu,
   Rhee (2009, *Journal of Financial Markets* 12(1) 32-53, https://econpapers.repec.org/RePEc:eee:finmar:v:12:y:2009:i:1:p:32-53):
-  foreigners' underperformance came from non-initiated orders. Neither tests following top net-buy codes. Edgewise's
+  foreigners' underperformance came from non-initiated orders. Neither tests following top net-buy codes. Lemma's
   own test: foreign net buying over 5 or 20 sessions did not predict the next 1 to 10 sessions (rank correlation
   −0.02 to +0.01; D-038, [[2026-11-24 IDX Brief day-by-day]]). Treat broker flow as context, never as a trigger,
   until a backtest says otherwise. Per-stock broker data is **not free** (D-051).
@@ -94,7 +94,7 @@ Units: 1 lot = 100 shares. **Value = lots x 100 x price** (257,235 lots x 100 x 
   proxy (BUMI 24 Nov: 88.9B / 146.3B vs the app's 88.6B / 148.2B at traded prices). % of total = foreign buy / one-sided
   value (88.6 / 676.3 = 13%). Foreign vs domestic: domestic buy = value − foreign buy, domestic sell = value − foreign
   sell; the app's "total value" counts both sides (2 x value).
-- *Reading:* foreign share of trading separated stocks in Edgewise's test (lowest tenth lost 2.3% over 10 sessions vs
+- *Reading:* foreign share of trading separated stocks in Lemma's test (lowest tenth lost 2.3% over 10 sessions vs
   +0.5% for the highest): a reason to avoid retail-only names, not a signal. Net foreign flow did not predict the
   stock. For the index, a day of foreign net buying above 3% of value was followed by an up day 55.8% of the time vs
   50.9% after net selling (D-038).
@@ -131,7 +131,7 @@ Count, distinct firms, age of the newest note, spread of targets, and conflicts.
 (3 from Samuel), all target 300, newest 6 weeks old: **thin and stale**. Yahoo: 2 opinions, 311.27. Rules: under 3
 distinct firms = no consensus; identical targets = probably one model copied; a note older than the last quarterly
 filing is stale; a firm that underwrote the company's bonds or rights is conflicted (check the prospectus, not done
-here). Edgewise should show count, firms, newest date and dispersion beside any average, never the average alone.
+here). Lemma should show count, firms, newest date and dispersion beside any average, never the average alone.
 
 ## 8. Fundamentals, valuation and the cash checks
 - **Currency first.** BUMI reports in **USD** (IDX xlsx sheet 1000000). Any IDR figure is a conversion. The app's IDR
@@ -181,7 +181,7 @@ here). Edgewise should show count, firms, newest date and dispersion beside any 
 | Peer set | same IDX-IC sub-industry (profile `SubIndustri`, e.g. "Produksi Batu Bara") | relative valuation and relative strength vs 3 to 5 peers |
 | Disclosure feed (keterbukaan informasi) | IDX announcements (row 6) | read material-information, acquisition and "penjelasan" (exchange query) notices before entering. BUMI 2026: acquisitions of Loyal Metals (7 Sep) and Mount Margaret (26 Oct) |
 
-## 11. Data quirks in the app and what Edgewise shows instead
+## 11. Data quirks in the app and what Lemma shows instead
 | Quirk | Show instead | Source |
 |---|---|---|
 | "Shares Outstanding 115.39B" is not the share count (371.3354B); "Free Float 31.08%" matches no IDX figure | Listed shares 371,335,392,068 and IDX free float 43.11% (30 Sep 2026) with its date; label index free-float ratio separately | IDX stock summary `ListedShares`; IDX free-float file; LQ45 file |
@@ -195,7 +195,7 @@ here). Edgewise should show count, firms, newest date and dispersion beside any 
 
 ## 12. Earnings quality, stress checks and the action table (added 2026-11-26, D-077)
 The Stock analysis tab now runs the tests the two "Road to Bagger" memos run by hand ([[Analyst Report Playbook]]).
-Code: `edgewise.research.quality`; the fields are `quality` and `bands` in `research.stock`.
+Code: `lemma.research.quality`; the fields are `quality` and `bands` in `research.stock`.
 
 | Field | Formula | Read it as |
 |---|---|---|

@@ -1,4 +1,4 @@
-// Limit-entry plans in the Screener popup (src/edgewise/screener/limits.py), crypto only: the line under a setup, and a
+// Limit-entry plans in the Screener popup (src/lemma/screener/limits.py), crypto only: the line under a setup, and a
 // long and a short plan for every coin. Untested: no backtest covers limit entries. Paper only.
 import { ChartCandlestick } from 'lucide-react'
 import { useMemo, useState } from 'react'

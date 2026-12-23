@@ -1,6 +1,6 @@
 ---
 name: idea
-description: Capture an idea (strategy, feature, research, question) into the Edgewise ideas inbox without losing flow.
+description: Capture an idea (strategy, feature, research, question) into the Lemma ideas inbox without losing flow.
 argument-hint: [the idea, in any words]
 ---
 

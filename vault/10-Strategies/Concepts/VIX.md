@@ -3,7 +3,7 @@ type: concept
 status: draft
 family: Quant
 aliases: ['VIX', 'Cboe Volatility Index', 'Fear gauge', 'VVIX', 'VIX term structure', 'VIX handle', 'Variance risk premium']
-detector: edgewise.quant.vix (Quant → Volatility); edgewise.brief.build.vix_view (IDX Brief)
+detector: lemma.quant.vix (Quant → Volatility); lemma.brief.build.vix_view (IDX Brief)
 tags: [concept, quant, volatility, options, us, idx]
 source: claude
 updated: 2026-11-25
@@ -40,7 +40,7 @@ conveyed by S&P 500 Index (SPX) option prices", introduced 1993 (cboe.com/tradab
 | Tail demand | SKEW | 139 |
 | Very short term | VIX9D, VIX1D | 26.7, 23.8 |
 
-## Measured on 1990-01-02 → 2026-11-24 (Yahoo daily closes; `edgewise.quant.vix.stats`)
+## Measured on 1990-01-02 → 2026-11-24 (Yahoo daily closes; `lemma.quant.vix.stats`)
 **Relationship checks (Cboe's own claims re-measured):**
 - VIX and S&P moved the *same* way on **21.7%** of days (Cboe: ~20%; 11.0% up/up, 10.7% down/down vs Cboe's
   10.5% / 10.3%). "VIX is broken" days are normal.

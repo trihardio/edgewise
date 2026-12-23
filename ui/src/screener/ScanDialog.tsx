@@ -1,5 +1,5 @@
 // The Screener popup: pick a market and a kind, press Run, and get the symbols that line up with a live strategy now,
-// each graded as a trade with its risk (src/edgewise/screener/scan.py). Plain code on free data, no AI. Paper only.
+// each graded as a trade with its risk (src/lemma/screener/scan.py). Plain code on free data, no AI. Paper only.
 import { ChartCandlestick, ChevronRight, Play, X } from 'lucide-react'
 import { useEffect, useRef, useState, type MouseEvent } from 'react'
 import { api, useQuery, type Grade, type Meta, type MoverRow, type ScanJob, type ScanKind, type ScanRow, type ScanToday, type ScreenerGroup, type SizeTest, type TodayRow } from '../api'

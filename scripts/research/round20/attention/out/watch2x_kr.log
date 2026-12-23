@@ -1,0 +1,2 @@
+./scripts/research/round20/attention/watch2x.py:30: RuntimeWarning: Mean of empty slice
+  rr = np.nan_to_num((K.o.ffill().shift(-1) / K.o.ffill() - 1).clip(-.35, .35).to_numpy()); save({"ALL": pd.Series(np.nan_to_num(np.nanmean(np.where(K.un, rr, np.nan), 1)), K.idx)["2016-07":]}, "kr_passive")

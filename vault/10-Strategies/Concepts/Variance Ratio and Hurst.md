@@ -3,7 +3,7 @@ type: concept
 status: draft
 family: Quant
 aliases: ['Variance ratio', 'Lo-MacKinlay', 'VR test', 'Hurst exponent', 'Random walk test', 'Trend or reversion']
-detector: edgewise.quant.diagnostics:variance_ratio, hurst, regime
+detector: lemma.quant.diagnostics:variance_ratio, hurst, regime
 tags: [concept, quant, statistics, trend, mean-reversion]
 source: claude
 updated: 2026-12-10
@@ -36,7 +36,7 @@ $$\hat\delta_j=\frac{\sum_{t=j+1}^{T}(r_t-\bar r)^2(r_{t-j}-\bar r)^2}{\left[\su
 Use $z^*$, not the plain version. Returns change variance over time (volatility clustering, see
 [[Stochastic Models]]), and the plain version then rejects a true random walk too often. $|z^*| > 1.96$ rejects at 5%.
 
-Edgewise uses overlapping $q$-bar returns, which is the Lo-MacKinlay form and has more power than non-overlapping
+Lemma uses overlapping $q$-bar returns, which is the Lo-MacKinlay form and has more power than non-overlapping
 blocks. Overlap is why the standard error has the $\hat\theta$ term. Do not run a plain t test on overlapping returns.
 
 ## Several horizons
@@ -61,7 +61,7 @@ Take logs, fit a line, and the slope is $H$.
 It is the same idea as the variance ratio in another form: $VR(q) \approx q^{2H-1}$, so $H > 0.5$ goes with $VR > 1$.
 
 **Estimation bias.** On short samples $H$ is biased and noisy. There is no reliable standard error from this method.
-A reading of 0.55 on 300 bars is not evidence of a trend. Edgewise says so in the code: the estimate (the slope of
+A reading of 0.55 on 300 bars is not evidence of a trend. Lemma says so in the code: the estimate (the slope of
 log standard deviation against log lag, 20 lags from 2 up to a quarter of the sample or 100) is biased on short samples.
 Read it **beside** the variance ratio's $z^*$, never alone.
 Two further cautions: a series with trends, level shifts or heavy tails can show $H$ far from 0.5 without any
@@ -110,11 +110,11 @@ $q$ values (2, 5, 10, 20 by default), `max_lag` for Hurst, sample length.
 - **Lookahead.** Use returns up to the decision bar only.
 
 ## Data required
-Log closes, at least a few hundred bars for $q$ up to 20. Edgewise needs 120 closes for the profile, but a reading on
+Log closes, at least a few hundred bars for $q$ up to 20. Lemma needs 120 closes for the profile, but a reading on
 120 bars is weak.
 
-## In Edgewise
-- Functions: `variance_ratio`, `hurst`, `regime` and `profile` in `src/edgewise/quant/diagnostics.py`.
+## In Lemma
+- Functions: `variance_ratio`, `hurst`, `regime` and `profile` in `src/lemma/quant/diagnostics.py`.
 - Quant tab, Tests section: variance ratios at each horizon, Hurst and the regime label (`/api/quant/diagnostics`).
 - Stock analysis tab: time-series block (`research/stock.py`) reports whether the stock trends or reverts.
 - Monte Carlo panel in the Tester: not used.
@@ -132,4 +132,4 @@ Hub: [[Time-Series Tests for Trading]]. Related: [[Stationarity and Unit Roots]]
 - Hurst, H. E. (1951). Long-term storage capacity of reservoirs. *Transactions of the American Society of Civil
   Engineers* 116, 770-799. (from memory: unverified)
 - The relation $VR(q)\approx q^{2H-1}$ follows from the scaling definition above. It is a derivation, not a cited result.
-- Edgewise code, `diagnostics.py`: `VR_LAGS = (2, 5, 10, 20)`, `hurst` docstring and shortcut comment.
+- Lemma code, `diagnostics.py`: `VR_LAGS = (2, 5, 10, 20)`, `hurst` docstring and shortcut comment.

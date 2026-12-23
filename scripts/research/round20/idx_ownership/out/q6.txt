@@ -1,0 +1,16 @@
+foreign net buying, % of all value: sessions 1-5 -0.54, 6-15 0.03, 16-45 -0.83, last 10 -1.81, all -0.83
+gap by quarter t 1.0
+turnover first 15 against rest 0.9
+(5960, 99) ['ALI=F', 'BZ=F', 'CC=F', 'CL=F', 'CPO=F', 'GC=F', 'HG=F', 'KC=F'] 2004-01-01
+index  quarters  gap <2010  gap 2010s  gap 2020s  t since 2010
+^KLSE         0        NaN        NaN        NaN           NaN
+ ^STI         0        NaN        NaN        NaN           NaN
+ ^HSI         0        NaN        NaN        NaN           NaN
+  EEM         0        NaN        NaN        NaN           NaN
+  EWM         0        NaN        NaN        NaN           NaN
+  EWZ         0        NaN        NaN        NaN           NaN
+  VNM         0        NaN        NaN        NaN           NaN
+  THD         0        NaN        NaN        NaN           NaN
+ EIDO        67        NaN       2.88       3.01           3.6
+  FXI         0        NaN        NaN        NaN           NaN
+  SPY         0        NaN        NaN        NaN           NaN

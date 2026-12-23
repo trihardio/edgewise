@@ -1,6 +1,6 @@
 # ─────────────────────────────────────────────────────────────
 # WORLD DESK: the written thesis for "This week in world markets" (Brief → World week).
-# Code builds the report (`python -m edgewise week`, tool brief.week): every number in it is measured. The bots add the
+# Code builds the report (`python -m lemma week`, tool brief.week): every number in it is measured. The bots add the
 # part code cannot: why each market moved (sourced), what it means across markets, and one view per market for next
 # week. Five specialists and the News Desk (borrowed: news.collector, news.calendar) work in parallel, one Opus
 # strategist weighs them against the coded report, a red team argues against it, the lead writes the note.
@@ -32,7 +32,7 @@ workflow:
   - step: pack
     run: self
     note: >
-      Run `python -m edgewise week` (add `--update` only when the saved report is older than the last finished Friday),
+      Run `python -m lemma week` (add `--update` only when the saved report is older than the last finished Friday),
       or `--date FRIDAY` for an older week. Read last week's thesis note if it exists. Hand the report text, last week's
       note and the news scope (market, 7 days) to every specialist
   - step: gather

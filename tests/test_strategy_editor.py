@@ -3,8 +3,8 @@ from pathlib import Path
 import pytest
 from fastapi.testclient import TestClient
 
-import edgewise.api.app as api
-from edgewise.strategies import editor
+import lemma.api.app as api
+from lemma.strategies import editor
 
 GOOD = """name: Edit Me Test
 market: crypto
@@ -62,7 +62,7 @@ def test_source_routes(spec_file: Path):
 def test_delete_moves_the_file_to_trash_and_grades_forget_it(spec_file: Path, monkeypatch, tmp_path: Path):
     import json
 
-    from edgewise.backtest import grade, service
+    from lemma.backtest import grade, service
 
     c = TestClient(api.app)
     rel = "strategies/zz-edit-test.yaml"
@@ -86,7 +86,7 @@ def test_delete_moves_the_file_to_trash_and_grades_forget_it(spec_file: Path, mo
 
 
 def test_archive_lists_deleted_strategies_and_restore_puts_file_and_targets_back(spec_file: Path, monkeypatch, tmp_path: Path):
-    from edgewise.strategies import targets
+    from lemma.strategies import targets
 
     monkeypatch.setattr(editor, "TRASH", tmp_path / "trash")
     monkeypatch.setattr(targets, "FILE", tmp_path / "targets.yaml")
@@ -129,7 +129,7 @@ def test_cli_strategy_archive_moves_only_a_strategy_file(spec_file: Path, monkey
     import argparse
     import json
 
-    from edgewise.cli import cmd_strategy_archive
+    from lemma.cli import cmd_strategy_archive
 
     monkeypatch.setattr(editor, "TRASH", tmp_path / "trash")  # the real trash and index stay untouched
     for bad in ("config/risk.yaml", "strategies/_template.yaml", "strategies/nope.yaml", "../x.yaml"):

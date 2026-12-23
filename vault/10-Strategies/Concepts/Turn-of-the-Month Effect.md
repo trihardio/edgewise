@@ -47,16 +47,16 @@ Several Indonesian studies, small, abstract-level, GARCH or dummy-variable regre
 - Day of week on IDX: mixed. A Monday effect in 1999-2005 data faded by 2005; later studies (2003-2007, 2016, 2017-2022) mostly find none.
 - No net-of-cost trading test found.
 
-## How it backs a confluence in Edgewise
+## How it backs a confluence in Lemma
 Hypothesis, and a weak one. A calendar window is at best a **timing tilt** on a strategy that already has an edge:
 - Entry filter: take a daily signal only when the day-of-month is within the window. Needs a new DSL function (`dom()` or the trading day of
   the month). Not available now. The DSL has `weekday(tz)`, e.g. `weekday('Asia/Jakarta') != 0` (skip Mondays), which is the day-of-week version.
 - Costs decide. An IDX round trip costs about 0.4% in fees plus slippage and ticks, about 1.3% measured by the vault. A five-day hold earning a
-  fraction of a percent loses to that. The effect can only help as a **tilt** on trades Edgewise takes anyway (fewer trades, similar gain),
+  fraction of a percent loses to that. The effect can only help as a **tilt** on trades Lemma takes anyway (fewer trades, similar gain),
   not as a stand-alone strategy. Holding periods of swing (up to 6 months) make the window a rounding error.
 - Breadth gate first: a calendar tilt in a falling market is not an edge ([[Market Breadth]]).
 
-## In Edgewise
+## In Lemma
 - Function: not built (no day-of-month function; `weekday(tz)` exists).
 - Who reads it: strategy-lab designer and edge-critic (any calendar filter is a trial: count it), backtest validator (test the filter out of
   sample, with costs, on the market the effect was claimed for), screener (not needed), research technicals (context for flows around month end).

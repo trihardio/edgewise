@@ -13,9 +13,9 @@ from lse import Tick
 from starlette.testclient import WebSocketDenialResponse
 from starlette.websockets import WebSocketDisconnect
 
-import edgewise.api.app as api
-from edgewise.api import live
-from edgewise.data import lse
+import lemma.api.app as api
+from lemma.api import live
+from lemma.data import lse
 
 KEY = "test-key-not-real"
 

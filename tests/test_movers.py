@@ -4,8 +4,8 @@ import json
 import pytest
 from fastapi.testclient import TestClient
 
-from edgewise.api import app as api
-from edgewise.data import movers
+from lemma.api import app as api
+from lemma.data import movers
 
 INFO = {"symbols": [
     {"symbol": "BLESSUSDT", "baseAsset": "BLESS", "quoteAsset": "USDT", "status": "TRADING"},

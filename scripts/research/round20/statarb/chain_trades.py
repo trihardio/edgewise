@@ -1,0 +1,6 @@
+from lad import *
+pk = {2021: ((7, 10, 14, 20), 48, 100, .8, 1), 2022: ((5,), 48, 100, .8, 1), 2023: ((5, 10), 4, 100, .8, 1), 2024: ((5, 10), 48, 40, .8, 1), 2025: ((5, 10), 4, 40, .8, 1), 2026: ((5, 10), 48, 40, .8, 6)}; R = []; dd = np.zeros(ND)
+for y, (ms, H, top, tp, nm) in pk.items():
+    d, l, r = ladder(ms, H=H, H1=1, nmin=nm, top=top, tp=tp); r = r[DYR[r.t//96] == y].assign(w=1/top/len(ms)); R.append(r); dd[DYR == y] = d[DYR == y]
+r = pd.concat(R); print("check", np.round(st(dd[DYR >= 2021]), 2)); r["p"] = r.r*r.w; g = r.groupby(r.t//96).agg(n=("i", "nunique"), p=("p", "sum")); b = g[g.n >= 10]
+print("trades", len(r), "win", round((r.r > 0).mean()*100, 1), "mean", round(r.r.mean()*1e4), "bp median", round(r.r.median()*1e4), "bp; days with a fill", len(g), "; days with 10+ coins", len(b), "carry", round(b.p.sum()/g.p.sum()*100), "% of the profit, won", round((b.p > 0).mean()*100), "%; days with fewer coins", round((g[g.n < 10].p > 0).mean()*100), "% won, sum", round(g[g.n < 10].p.sum()*100, 1), "%"); r = r.assign(y=DYR[r.t//96]); print(r.groupby("y").r.agg(["size", "mean"]).round(4).to_dict("index")); q = E0[(E0.sd == 1) & (E0.move >= 5) & (E0.n > 10)].q; print("dollars traded in the fill bar, quartiles", q.quantile([.1, .25, .5]).round(-4).to_dict())

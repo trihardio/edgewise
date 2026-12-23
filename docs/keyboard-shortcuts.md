@@ -1,6 +1,6 @@
 # Keyboard shortcuts (copied from TradingView)
 
-The Edgewise desktop app uses TradingView's keyboard shortcuts so muscle memory carries over.
+The Lemma desktop app uses TradingView's keyboard shortcuts so muscle memory carries over.
 Written 2026-11-23. Implemented in `ui/src/lib/keymap.tsx`; the in-app sheet (⌘/) is generated from that file.
 
 ## Sources (read 2026-11-23)
@@ -52,7 +52,7 @@ Written 2026-11-23. Implemented in `ui/src/lib/keymap.tsx`; the in-app sheet (�
 | Scroll chart left/right | ⇧ + mouse wheel | v1 | 1 |
 | Zoom focused area | ⌘ + mouse wheel | v1 | 1 |
 | Go to date | ⌥ G | v1 | 1 |
-| Snapshot (TradingView: URL to clipboard; Edgewise: image to clipboard) | ⌥ S | v1 | 1 |
+| Snapshot (TradingView: URL to clipboard; Lemma: image to clipboard) | ⌥ S | v1 | 1 |
 | Reset chart | ⌥ R | v1 | 1 |
 | Invert price scale | ⌥ I | v1 | 1 |
 | Log scale on/off | ⌥ L | v1 | 1 |
@@ -76,7 +76,7 @@ Written 2026-11-23. Implemented in `ui/src/lib/keymap.tsx`; the in-app sheet (�
 
 ## Drawings
 
-Lightweight Charts has no built-in drawing tools; Edgewise draws its own (`ui/src/chart/`). Bound today: ⌥ T, ⌥ H, ⌘ ⌥ H,
+Lightweight Charts has no built-in drawing tools; Lemma draws its own (`ui/src/chart/`). Bound today: ⌥ T, ⌥ H, ⌘ ⌥ H,
 Esc (cancel a half-drawn line), Delete (remove the selected drawing). Tools without a key yet, or not built: see the status column.
 
 | Action | Mac | Source | Status |
@@ -103,7 +103,7 @@ Esc (cancel a half-drawn line), Delete (remove the selected drawing). Tools with
 ## Never: order shortcuts
 
 TradingView's Trading Platform binds ⇧ B / ⇧ S (market buy/sell), ⇧ ⌥ B / ⇧ ⌥ S (limit buy/sell),
-⌘ + click DOM (stop order) and ⇧ ⌥ C (center DOM). Edgewise does not bind them: live execution is off and
+⌘ + click DOM (stop order) and ⇧ ⌥ C (center DOM). Lemma does not bind them: live execution is off and
 no screen may send an order (`CLAUDE.md`, `PRODUCT.md`). Leave these keys unbound so a habit press does nothing.
 
 ## Implementation notes for the app

@@ -11,7 +11,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from edgewise.brief import crypto
+from lemma.brief import crypto
 
 T = crypto.config()["thresholds"]
 V = crypto.config()["verdict"]
@@ -370,7 +370,7 @@ def fake(store, monkeypatch):
     monkeypatch.setattr(crypto.crypto_daily, "forecast", lambda now: {"as_of": now, "sides": {}, "errors": ["a daily note"]})
     monkeypatch.setattr(crypto, "_fetch_funding", lambda days: pd.Series(0.0001, index=pd.date_range("2026-10-01", periods=200, freq="8h", tz="UTC")))
     monkeypatch.setattr(crypto, "fng_series", lambda limit: pd.Series([30.0] * 6, index=pd.date_range("2026-11-24", periods=6, freq="D", tz="UTC")))
-    from edgewise.data import crypto_universe
+    from lemma.data import crypto_universe
     monkeypatch.setattr(crypto_universe, "top", lambda n: [{"symbol": f"BINANCE:{b}USDT", "base": b, "quote_volume_24h": 1.0}
                                                            for b in ["BTC", "ETH"] + [f"C{i}" for i in range(20)]][:n])
     return bars
@@ -455,7 +455,7 @@ def test_a_failing_source_nulls_its_checks_and_the_rest_builds(fake, monkeypatch
 
 
 def test_alts_failure_leaves_a_btc_brief(fake, monkeypatch):
-    from edgewise.data import crypto_universe
+    from lemma.data import crypto_universe
 
     def boom(n):
         raise RuntimeError("no universe")
@@ -524,7 +524,7 @@ def test_scheduler_failure_returns_failed_and_tries_again(store, monkeypatch):
 
 
 def test_start_is_off_with_the_env_switch(monkeypatch):
-    monkeypatch.setenv("EDGEWISE_NO_SCHEDULER", "1")
+    monkeypatch.setenv("LEMMA_NO_SCHEDULER", "1")
     monkeypatch.setattr(crypto, "_started", False)
     crypto.start()
     assert crypto._started is False
@@ -534,7 +534,7 @@ def test_start_is_off_with_the_env_switch(monkeypatch):
 def test_the_api_reads_saved_briefs_and_reports_a_failed_build(monkeypatch, tmp_path):
     from fastapi.testclient import TestClient
 
-    from edgewise.api.app import app
+    from lemma.api.app import app
 
     monkeypatch.setattr(crypto, "DIR", tmp_path / "api")
     c = TestClient(app)

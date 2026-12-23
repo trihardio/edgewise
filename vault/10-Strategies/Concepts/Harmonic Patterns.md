@@ -3,7 +3,7 @@ type: concept
 status: draft
 family: Classical
 aliases: ['XABCD', 'Harmonic', 'Gartley', 'Bat', 'Butterfly', 'Crab', 'Cypher', 'Shark', '5-0', 'AB=CD', 'Three Drives', 'PRZ']
-detector: edgewise.ta.harmonic:classify / project
+detector: lemma.ta.harmonic:classify / project
 tags: [concept, classical, fibonacci, harmonic]
 source: claude
 updated: 2026-11-25
@@ -48,10 +48,10 @@ The 0.618 / 0.786 rule came with Scott Carney's *The Harmonic Trader* (1998). Ca
 (2003), Crab, Deep Crab, Shark and 5-0. The Cypher is credited to Darren Oglesbee (secondary sources only).
 
 ## Objective detection rule
-`src/edgewise/ta/harmonic.py`, table `SPECS`, tolerance 8% on every ratio.
+`src/lemma/ta/harmonic.py`, table `SPECS`, tolerance 8% on every ratio.
 - `classify([x, a, b, c, d])`: the first pattern whose ratio ranges all fit. This names a **finished** sequence, so it is
   hindsight: D is only a confirmed swing some bars after it happened. The [[IDX Daily Brief]]'s stock charts use it to
-  label the last five confirmed swings (drawing only, on Edgewise's own charts).
+  label the last five confirmed swings (drawing only, on Lemma's own charts).
 - `project(x, a, b, c)`: from the first four swings, every pattern still possible and the price `d` that would complete
   it. A pattern is listed only when its two measurements of D agree (the level from XA must also fall inside the
   allowed projection of BC). This is the only form a test without lookahead can use.

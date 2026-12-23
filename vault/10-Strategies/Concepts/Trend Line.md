@@ -3,7 +3,7 @@ type: concept
 status: draft
 family: Classical
 aliases: ['Trendline', 'Uptrend Line', 'Downtrend Line', 'Ray', 'Info Line', 'Vertical Line', 'Channel', 'Pitchfork']
-detector: edgewise.ta.lines:trendline
+detector: lemma.ta.lines:trendline
 tags: [concept, classical, trend]
 source: claude
 updated: 2026-11-28
@@ -32,7 +32,7 @@ other drawing tools, in its own words on how much they matter:
 | Next modules | parallel channel, regression trend, flat top/bottom, disjoint channel, pitchfork | named, not taught in Part I |
 
 ## Objective detection rule
-`trendline(side, n)` (`src/edgewise/ta/lines.py`, DSL name `trendline`):
+`trendline(side, n)` (`src/lemma/ta/lines.py`, DSL name `trendline`):
 - `side='up'`: the line through the **last two confirmed swing lows**, only while the second is higher than the first.
 - `side='down'`: the line through the last two confirmed swing highs, only while the second is lower.
 - The value is the line's price at the current bar; NaN when the last two swings do not slope that way.
@@ -92,7 +92,7 @@ and for breaks, for support and for resistance. On IDX daily a trend-line touch 
 about the next 5 or 10 sessions. No quantitative study of trend-line bounces or breaks was found on the web either.
 
 ## Chart drawing rule (2026-11-28, D-091)
-The line the charts draw is no longer "the last two swings". `src/edgewise/ta/chartlines.py` (tests:
+The line the charts draw is no longer "the last two swings". `src/lemma/ta/chartlines.py` (tests:
 `tests/test_chartlines.py`) picks it the way a hand does. `trendline()` above is unchanged and stays the causal detector
 for the strategy DSL.
 
@@ -116,9 +116,9 @@ line is a reading aid. It can move when a new swing confirms; it never uses an u
 OHLC bars, any market.
 
 ## Used by
-- [[IDX Daily Brief]] stock charts draw the same line (`src/edgewise/brief/drawings.py`). No strategy uses `trendline()` yet.
+- [[IDX Daily Brief]] stock charts draw the same line (`src/lemma/brief/drawings.py`). No strategy uses `trendline()` yet.
 - Since 2026-11-28 the brief's stock charts, the IHSG chart and the Stock analysis chart draw the line of the chart drawing
-  rule above (`src/edgewise/research/structure_map.py`), not the two-swing line.
+  rule above (`src/lemma/research/structure_map.py`), not the two-swing line.
 
 ## Sources (opened 2026-11-25)
 - [StockCharts ChartSchool, trend lines](https://chartschool.stockcharts.com/table-of-contents/chart-analysis/trend-lines)

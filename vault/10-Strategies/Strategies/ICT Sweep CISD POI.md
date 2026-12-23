@@ -148,7 +148,7 @@ Iterate once, then stop. Test the changes one at a time first (ablation), then c
 About 57,800 versions (1h and 4h, BTC/ETH/SOL and the point-in-time top 10, long and short): no finalist. v2-v5 lose on training and validation (-0.02R to -0.33R). The only profit, 4h longs while BTC is strong, matched random entries under the same filter. D-150.
 
 ## Concepts used (linked 2026-12-05)
-From the rules' DSL calls, joined to the concept library (`config/concepts.yaml`, `python -m edgewise concepts`).
+From the rules' DSL calls, joined to the concept library (`config/concepts.yaml`, `python -m lemma concepts`).
 - `strategies/ict-sweep-cisd-poi-v2.yaml`: [[Fibonacci Retracement]] · [[Time-Series Momentum]]
   - Flag: Liquidity sweep is measured as failing in this market: "every sweep strategy so far graded D or F" ([[Liquidity Sweep]])
   - Flag: Fibonacci retracement is measured as failing in this market: "pullbacks do not stop at Fibonacci levels more often than at nearby ratios" ([[Fibonacci Retracement]])

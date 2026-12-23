@@ -1,11 +1,11 @@
-"""VIX regime statistics and dealer gamma exposure (src/edgewise/quant/vix.py, gex.py)."""
+"""VIX regime statistics and dealer gamma exposure (src/lemma/quant/vix.py, gex.py)."""
 
 import numpy as np
 import pandas as pd
 import pytest
 
-from edgewise.data.market import DataError
-from edgewise.quant import gex, vix
+from lemma.data.market import DataError
+from lemma.quant import gex, vix
 
 
 def test_handle_buckets_use_the_whole_number():

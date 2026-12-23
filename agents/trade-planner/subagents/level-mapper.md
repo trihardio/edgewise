@@ -15,7 +15,7 @@ knowledge:
 ## Procedure
 1. **Entry**: a refined zone on the lower timeframe (OB / FVG / OTE 62–79% / breakout retest / POC). Give the trigger condition if it's a WAIT.
 2. **Stop**: beyond the structural invalidation plus an ATR buffer. Avoid placing it exactly at obvious liquidity.
-   For NQ, NDX, ES, SPX, RTY, GC, CL, BTC and IHSG, run `.venv/bin/python -m edgewise range KEY` and state the stop
+   For NQ, NDX, ES, SPX, RTY, GC, CL, BTC and IHSG, run `.venv/bin/python -m lemma range KEY` and state the stop
    distance as a % of tomorrow's median range. The structural level decides where the stop goes; the forecast only
    tells you how much of a normal day's travel it leaves room for.
 3. **Targets**: TP1 at the nearest opposing liquidity, TP2 at the HTF draw on liquidity, TP3 as a runner with trailing logic.

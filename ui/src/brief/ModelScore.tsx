@@ -1,5 +1,5 @@
-// Round 12 live scorecard: a call's champion against its shadow challengers (src/edgewise/brief/tournament.py), and a
-// range band's live share held, the model's band against the live correction (src/edgewise/brief/conformal.py).
+// Round 12 live scorecard: a call's champion against its shadow challengers (src/lemma/brief/tournament.py), and a
+// range band's live share held, the model's band against the live correction (src/lemma/brief/conformal.py).
 // Chart first, three tiles, one sentence; the rule, the design figures and the spent-period looks sit behind Info.
 import type { BandLive, Tournament } from '../api'
 import { Info } from '../components/ui'

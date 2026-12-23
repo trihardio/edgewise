@@ -1,6 +1,6 @@
 // Asking on the Desk: the first page (questions to start from, whoever answers), a bot's own page (its job, what you get
 // back, its example questions) and the box under both. A question only ever fills the box; the button sends it.
-import { ArrowUp, Square } from 'lucide-react'
+import { ArrowUp, Mic, Square } from 'lucide-react'
 import { useEffect, useRef, type FormEvent, type ReactNode } from 'react'
 import type { Bot, Meta } from '../api'
 import { SymbolInput } from '../components/SymbolInput'
@@ -8,6 +8,7 @@ import { Segmented } from '../components/ui'
 import { askLabel, asksFor, START, type Ask } from './asks'
 import { stopRun, type Run } from './runs'
 import { Face, Sprite } from './Sprite'
+import { useVoice } from './useVoice'
 
 const FRAMES = ['15m', '1h', '4h', '1d', '1w']
 export const framesOf = (meta: Meta) => FRAMES.filter((f) => meta.timeframes.includes(f))
@@ -96,9 +97,21 @@ export function BotPage({ bot, avatar, meta, target, onTarget, onAsk }: {
   )
 }
 
+/** The first press of the mic: the download it needs, and how far that is. */
+function VoiceOffer({ voice: { status, download, press } }: { voice: ReturnType<typeof useVoice> }) {
+  if (!status) return null
+  const mb = (n: number) => Math.round(n / 1e6)
+  if (status.ready) return <span role="status">Ready. <button type="button" className="ak-link" onClick={press}>Close this</button> and press the mic to talk.</span>
+  if (status.running) return <span role="status">{status.bytes < status.size ? `Getting the voice model: ${mb(status.bytes)} of ${mb(status.size)} MB.` : 'Preparing it, up to a minute.'} You can keep typing.</span>
+  return (
+    <span>{status.error ?? `Talking needs one download of ${mb(status.size)} MB. After that it works offline, and what you say stays on this computer.`}{' '}
+      <button type="button" className="ak-link" onClick={download}>{status.error ? 'Try again' : 'Download'}</button></span>
+  )
+}
+
 /** The box: who answers, the question, and what sending it costs. `focusKey` puts the cursor at the end when it changes. */
 export function Composer({ bot, avatar, value, onChange, onSend, running, focusKey, extra }: {
-  bot: Bot; avatar?: string; value: string; onChange: (t: string) => void; onSend: () => void; running: Run | undefined; focusKey: number; extra?: ReactNode
+  bot: Bot; avatar?: string; value: string; onChange: (t: string) => void; onSend: (text?: string) => void; running: Run | undefined; focusKey: number; extra?: ReactNode
 }) {
   const box = useRef<HTMLTextAreaElement>(null)
   useEffect(() => {
@@ -110,22 +123,43 @@ export function Composer({ bot, avatar, value, onChange, onSend, running, focusK
     el.setSelectionRange(el.value.length, el.value.length)
     el.scrollTop = el.scrollHeight
   }, [focusKey])
-  const send = (e: FormEvent) => { e.preventDefault(); onSend() }
+  const spokenTo = useRef(bot.id)
+  const voice = useVoice((text, now) => {
+    const all = [box.current?.value.trim(), text].filter(Boolean).join(' ')
+    if (now && !running && spokenTo.current === bot.id) return onSend(all) // another bot was opened meanwhile: leave it in the box
+    onChange(all)
+    box.current?.focus()
+  })
+  const listening = voice.stage === 'listening', reading = voice.stage === 'reading'
+  const submit = () => {
+    if (!listening) { if (!reading) onSend(); return }
+    spokenTo.current = bot.id
+    void voice.finish(true)
+  }
+  const send = (e: FormEvent) => { e.preventDefault(); submit() }
   const took = asksFor(bot.id).took
   return (
-    <form className="ak-ask" onSubmit={send}>
+    <form className="ak-ask" onSubmit={send} onKeyDown={(e) => { if (e.key === 'Escape' && listening) { e.stopPropagation(); voice.cancel() } }}>
       {extra}
       <div className="ask-box">
         <Face id={bot.id} avatar={avatar} />
         <textarea ref={box} rows={1} value={value} aria-label={`Your question for ${bot.name}`} aria-describedby="ak-cost" placeholder={`Ask ${bot.name}`}
           onChange={(e) => onChange(e.target.value)}
-          onKeyDown={(e) => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); onSend() } }} />
+          onKeyDown={(e) => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); submit() } }} />
+        {voice.status?.supported && (
+          <button type="button" ref={voice.button} className={`ask-mic${listening ? ' is-on' : ''}`} onClick={voice.press} aria-disabled={reading || voice.stage === 'opening'}
+            aria-pressed={listening} aria-label={listening ? 'Stop and put the words in the box' : 'Talk instead of typing'} title={listening ? 'Stop (Esc throws it away)' : 'Talk'}><Mic size={18} strokeWidth={2} aria-hidden="true" /></button>
+        )}
         {running
           ? <button type="button" className="ask-send" onClick={() => stopRun(running.key)} disabled={!running.runId || running.stopping} aria-label={`Stop ${running.botName}`} title={`Stop ${running.botName}`}><Square size={13} strokeWidth={2} fill="currentColor" aria-hidden="true" /></button>
-          : <button type="submit" className="ask-send" disabled={!value.trim()} aria-label={`Send to ${bot.name}`} title="Send (⌘ Enter)"><ArrowUp size={18} strokeWidth={2} aria-hidden="true" /></button>}
+          : <button type="submit" className="ask-send" disabled={reading || (!listening && !value.trim())} aria-label={`Send to ${bot.name}`} title="Send (⌘ Enter)"><ArrowUp size={18} strokeWidth={2} aria-hidden="true" /></button>}
       </div>
       <p className="ak-cost" id="ak-cost">
-        {running ? `${running.botName} is working. One question at a time: yours can wait in the box.`
+        {listening ? <span><span role="status">Listening.</span> <span className="num">{Math.floor(voice.seconds / 60)}:{String(voice.seconds % 60).padStart(2, '0')}</span> {running ? 'Press the mic when you are done.' : 'Press the mic to check the words first, or send to ask right away.'}</span>
+          : reading ? <span role="status">Writing down what you said.</span>
+          : voice.stage === 'offer' ? <VoiceOffer voice={voice} />
+          : voice.problem ? <span role="alert">{voice.problem}</span>
+          : running ? `${running.botName} is working. One question at a time: yours can wait in the box.`
           : /_{3,}/.test(value) ? 'Fill in the blanks first, so it does not have to ask or guess.'
           : <>{bot.name} answers. Sending uses your Claude plan{took ? '' : ' and can take several minutes'}.{took && <> It took {took}.</>}</>}
         <span><kbd>⌘</kbd> <kbd>Enter</kbd> sends</span>

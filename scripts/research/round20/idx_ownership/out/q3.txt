@@ -1,0 +1,5 @@
+JKSE 2000-01-04 2026-12-22 6545
+2000 2009 quarters 39 first 15 sessions 0.61% (t 0.4, up 64%) | an average 15 sessions of the rest 1.36% | gap t -0.4
+2010 2019 quarters 40 first 15 sessions 1.58% (t 3.2, up 75%) | an average 15 sessions of the rest 0.32% | gap t 2.1
+2020 2026 quarters 28 first 15 sessions 2.13% (t 2.8, up 75%) | an average 15 sessions of the rest -0.85% | gap t 2.9
+by quarter start {1: 1.42, 2: 2.4, 3: 2.6, 4: -0.93}

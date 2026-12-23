@@ -1,0 +1,33 @@
+signals from 2012-08-08 00:00:00 | versions 9 ['storage below norm', 'storage dev falling 4w', 'storage dev falling 13w', 'tightness 1w', 'tightness 4w', 'tightness 8w', 'tightness 13w', 'tightness 26w', 'tightness 4w-26w']
+front gas vol by year % {2012: 60.0, 2013: 42.0, 2014: 40.0, 2015: 52.0, 2016: 48.0, 2017: 39.0, 2018: 38.0, 2019: 42.0, 2020: 48.0, 2021: 43.0, 2022: 56.0, 2023: 58.0, 2024: 59.0, 2025: 68.0, 2026: 70.0}
+                      rule  CAGR   vol   SR     DD  to15  16-20  21-26  notional
+all storage signals, equal  8.77 19.70 0.53 -47.27  0.82  -0.20   0.95      0.39
+           same, sign only 10.50 27.14 0.50 -55.87  0.65  -0.16   0.96      0.65
+             mean of signs  7.87 17.14 0.53 -45.54  0.95  -0.25   0.93      0.36
+     storage + demand, all  7.08 14.23 0.55 -30.76  0.90   0.21   0.61      0.28
+ all storage + price trend  4.98 14.58 0.41 -34.07  0.57  -0.32   0.77      0.27
+               price trend  0.09 14.89 0.08 -30.77 -0.13  -0.26   0.36      0.23
+              always short  2.34 27.15 0.22 -75.74  0.49   0.46  -0.07      0.65
+        storage below norm  3.89 26.24 0.28 -45.52 -0.24   0.07   0.58      0.47
+    storage dev falling 4w  6.45 23.74 0.38 -55.58  0.41  -0.03   0.65      0.45
+   storage dev falling 13w  5.00 24.45 0.32 -55.49  0.70  -0.16   0.55      0.47
+              tightness 1w  2.25 26.85 0.22 -57.73  0.23  -0.18   0.55      0.52
+              tightness 4w  8.52 26.68 0.44 -58.97  0.83  -0.14   0.75      0.53
+              tightness 8w 11.42 26.54 0.54 -55.50  0.97  -0.11   0.87      0.53
+             tightness 13w 10.52 26.74 0.51 -53.55  0.86  -0.04   0.79      0.54
+             tightness 26w  9.22 26.39 0.47 -59.41  0.84   0.12   0.56      0.53
+          tightness 4w-26w -1.75 26.98 0.07 -72.03  0.23  -0.52   0.47      0.53
+picks {2015: 'tightness 8w', 2016: 'tightness 8w', 2017: 'storage + demand, all', 2018: 'storage + demand, all', 2019: 'storage + demand, all', 2020: 'storage + demand, all', 2021: 'storage + demand, all', 2022: 'storage + demand, all', 2023: 'storage + demand, all', 2024: 'storage + demand, all', 2025: 'storage + demand, all', 2026: 'mean of signs'}
+       CAGR    vol    SR     DD
+best   5.20  16.97  0.38 -36.32
+top 5  7.10  20.51  0.44 -45.53
+all    6.77  18.35  0.45 -42.35
+short  2.55  28.04  0.23 -75.74
+trend  0.62  15.92  0.12 -30.77
+by year % {'best': {2015: 15, 2016: 15, 2017: -2, 2018: -7, 2019: -9, 2020: 11, 2021: 20, 2022: 59, 2023: -1, 2024: -8, 2025: -1, 2026: -12}, 'all': {2015: 0, 2016: 18, 2017: -23, 2018: -15, 2019: 8, 2020: -5, 2021: 42, 2022: 70, 2023: 19, 2024: -9, 2025: 20, 2026: -10}}
+                    instrument  CAGR   vol   SR     DD  to15  16-20  21-26  corr  notional
+                           UNG  6.02 14.71 0.47 -40.70  0.79  -0.22   0.89  0.90      0.15
+                  UNG less UNL  0.80 12.91 0.13 -46.73  0.56  -0.46   0.39  0.73      0.29
+                           UNL  5.96 14.16 0.48 -33.82  0.79  -0.17   0.86  0.89      0.24
+gas producers less energy fund  7.19 14.02 0.57 -36.03  1.19  -0.08   0.84  0.38      0.25
+     gas producers less market 10.44 14.50 0.76 -42.94  1.51   0.06   0.95  0.39      0.21

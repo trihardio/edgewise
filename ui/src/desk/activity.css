@@ -1,85 +1,30 @@
 /* The live view of a bot run (desk/Activity.tsx): an animated stage for the current activity, and the steps under it.
    Colours are the tokens; every motion stops under "reduce motion". */
 .act { display: grid; gap: var(--s4); container-type: inline-size; } /* the stage follows the panel's width (the Brief's is narrow) */
-.act-stage { display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, 380px); align-items: center; gap: var(--s4) var(--s5); }
-.act:not([data-running]) .act-stage { grid-template-columns: auto minmax(0, 1fr); }
-.act-svg { width: 100%; height: auto; max-height: 180px; padding: var(--s2); overflow: visible; background: var(--panel-2); border-radius: var(--radius-panel); }
+/* the head: the bot, the sentence, and what it just finished in line with the text pane below */
+.act-stage { display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, calc(40% - var(--s4))); align-items: center; gap: var(--s4) var(--s5); }
+/* the picture fills the stage; the step's own text sits on solid ground over its right side */
+.act-theatre { position: relative; height: clamp(250px, calc(100vh - 570px), 480px); overflow: hidden; background: var(--bg); box-shadow: 0 0 0 1px var(--line); }
+.act-canvas { display: block; width: 100%; height: 100%; touch-action: pan-y; }
 .act-now { display: grid; gap: 4px; min-width: 0; justify-items: start; }
 .act-title { margin: 0; font-size: 20px; font-weight: 600; letter-spacing: -0.015em; line-height: 1.35; color: var(--text-1); overflow-wrap: anywhere; text-wrap: pretty; }
 .act-meta { margin: 0; font-size: var(--text-sm); }
 .act-done { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; color: var(--mute); font-size: var(--text-sm); }
 .act-done li { display: flex; align-items: center; gap: var(--s2); min-width: 0; }
+.act-done span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .act-done svg { flex: none; color: var(--up); }
 .act-behind { display: grid; gap: var(--s5); padding: var(--s3) 0 var(--s2); }
-@container (max-width: 760px) { .act-stage { grid-template-columns: auto minmax(0, 1fr); } .act-stage > :is(.act-svg, .act-view) { grid-column: 1 / -1; max-height: 200px; } }
+@container (max-width: 759px) {
+  .act-stage { grid-template-columns: auto minmax(0, 1fr); }
+  .act-stage > .act-done { grid-column: 1 / -1; }
+  .act-theatre { height: auto; }
+  .act-canvas { height: 240px; }
+  .act-theatre .act-view { position: static; width: auto; height: 190px; border-left: 0; border-top: 1px solid var(--line-strong); }
+}
 
-/* web crawler */
-.act-web { stroke: var(--line-strong); stroke-width: 1; fill: none; }
-.act-page { fill: var(--panel-2); stroke: var(--faint); stroke-width: 1; animation: act-page 9s ease-in-out infinite; }
-@keyframes act-page { 0%, 20%, 100% { fill: var(--panel-2); stroke: var(--faint); } 5%, 14% { fill: var(--accent-wash); stroke: var(--accent); } }
-.act-spider circle { fill: var(--text-1); }
-.act-spider line { stroke: var(--text-2); stroke-width: 1.1; stroke-linecap: round; }
-
-/* search */
-.act-row { animation: act-row 2.8s ease-in-out infinite; }
-.act-row rect { fill: var(--text-2); }
-@keyframes act-row { 0%, 100% { opacity: 0.35; } 18%, 34% { opacity: 1; } }
-.act-lens { animation: act-lens 2.8s ease-in-out infinite; }
-.act-lens circle { fill: var(--accent-wash); fill-opacity: 0.5; stroke: var(--accent); stroke-width: 2.4; }
-.act-lens line { stroke: var(--accent); stroke-width: 3.2; stroke-linecap: round; }
-@keyframes act-lens { 0%, 100% { transform: translate(120px, 40px); } 20% { transform: translate(190px, 66px); } 40% { transform: translate(130px, 94px); } 60% { transform: translate(200px, 122px); } 80% { transform: translate(140px, 148px); } }
-
-/* reading a note */
-.act-sheet { fill: var(--panel-2); stroke: var(--line-strong); stroke-width: 1.3; }
-.act-line { fill: var(--line-strong); animation: act-readline 4.6s ease-in-out infinite; }
-@keyframes act-readline { 0%, 100% { fill: var(--line-strong); } 8%, 82% { fill: var(--text-2); } }
-.act-hl { fill: var(--accent); opacity: 0.2; animation: act-hl 4.6s linear infinite; }
-@keyframes act-hl { 0% { transform: translateY(0); } 85%, 100% { transform: translateY(112px); } }
-
-/* searching many files */
-.act-file { fill: var(--panel-2); stroke: var(--line-strong); stroke-width: 1; }
-.act-hit { animation: act-hit 3s ease-in-out infinite; }
-@keyframes act-hit { 0%, 30%, 100% { fill: var(--panel-2); stroke: var(--line-strong); } 8%, 20% { fill: var(--accent-wash); stroke: var(--accent); } }
-.act-beam { fill: var(--accent); opacity: 0.8; animation: act-beam 3s linear infinite; }
-@keyframes act-beam { 0% { transform: translateX(0); } 100% { transform: translateX(228px); } }
-
-/* a computation */
-.act-base { stroke: var(--line-strong); stroke-width: 1.2; }
-.act-bar { fill: var(--accent-rule); transform-box: fill-box; transform-origin: 50% 100%; animation: act-bar 2s ease-in-out infinite alternate; }
-@keyframes act-bar { 0% { transform: scaleY(0.12); } 100% { transform: scaleY(1); fill: var(--accent); } }
-.act-prompt { fill: var(--mute); font: 12px var(--font-mono); }
-.act-cursor { animation: act-blink 1s steps(2, start) infinite; }
-@keyframes act-blink { to { visibility: hidden; } }
-
-/* writing a note */
-.act-ink { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; stroke-dasharray: var(--len); stroke-dashoffset: var(--len); animation: act-ink 4.4s ease-in-out infinite; }
-@keyframes act-ink { 0% { stroke-dashoffset: var(--len); opacity: 1; } 28%, 88% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
-.act-pen { fill: var(--text-1); animation: act-pen 3.6s steps(6, end) infinite; }
-@keyframes act-pen { from { transform: translate(200px, 52px); } to { transform: translate(200px, 152px); } }
-
-/* asking a teammate */
-.act-box { fill: var(--panel-2); stroke: var(--line-strong); stroke-width: 1.3; }
-.act-boxtext { fill: var(--text-2); font: 12px var(--font); }
-.act-pulse { animation: act-pulse 1.6s ease-in-out infinite; }
-@keyframes act-pulse { 0%, 100% { stroke: var(--line-strong); } 50% { stroke: var(--accent); } }
-.act-wire { stroke: var(--faint); stroke-width: 1.2; stroke-dasharray: 4 4; }
-.act-letter rect { fill: var(--accent); }
-.act-letter polyline { fill: none; stroke: var(--on-accent); stroke-width: 1.4; }
-
-/* thinking */
-.act-cloud { fill: var(--panel-2); stroke: var(--line-strong); stroke-width: 1.3; }
-.act-bubble { fill: var(--panel-2); stroke: var(--line-strong); stroke-width: 1.2; animation: act-dot 1.5s ease-in-out infinite; }
-.act-dot { fill: var(--text-2); animation: act-dot 1.2s ease-in-out infinite; }
-@keyframes act-dot { 0%, 100% { transform: translateY(0); opacity: 0.45; } 40% { transform: translateY(-6px); opacity: 1; } }
-
-/* planning */
-.act-check-box { fill: none; stroke: var(--line-strong); stroke-width: 1.5; }
-.act-tick { fill: none; stroke: var(--up); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 22; stroke-dashoffset: 22; animation: act-tick 3.6s ease-in-out infinite; }
-@keyframes act-tick { 0% { stroke-dashoffset: 22; } 20%, 85% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 22; } }
-
-/* another tool */
-.act-gear { fill: none; stroke: var(--text-2); stroke-width: 2; transform-box: fill-box; transform-origin: 50% 50%; animation: act-rot 6s linear infinite; }
 @keyframes act-rot { to { transform: rotate(360deg); } }
+@keyframes act-blink { 50% { opacity: 0.35; } }
+.act-cursor { animation: act-blink 1s steps(2, start) infinite; }
 
 /* the steps */
 .act-steps { list-style: none; margin: 0; padding: 0; max-height: 260px; overflow-y: auto; }
@@ -141,7 +86,6 @@
 .act-lane[data-status='done'] .act-lane-dot { background: var(--up); }
 .act-lane[data-status='failed'] .act-lane-dot { background: var(--down); }
 .act-lane[data-status='failed'] .act-lane-state { color: var(--down); }
-@keyframes act-blink { 50% { opacity: 0.35; } }
 
 /* who did what, when */
 .act-tl { margin: 0; display: grid; gap: var(--s2); }
@@ -166,9 +110,9 @@
 .act-log > summary .num { color: var(--faint); } /* its summary is the house .more one (base.css); its contents fold open with the shared <details> motion */
 
 @media (prefers-reduced-motion: reduce) {
-  .act-svg *, .act-spin, .act-phase-dot, .act-lane-dot { animation: none !important; }
+  .act-spin, .act-phase-dot, .act-lane-dot { animation: none !important; }
   .act-spin { border-top-color: var(--accent-rule); }
-  .act-prop, .act-actor .sprite, .act-v-skel, .act-brain-note, .act-view .act-cursor { animation: none !important; }
+  .act-prop, .act-actor .sprite, .act-v-skel, .act-brain-note, .act-view, .act-view .act-cursor { animation: none !important; }
   .act-v-rows { transition: none; }
 }
 
@@ -184,8 +128,9 @@
 @keyframes act-prop-float { 50% { transform: translateY(-6px); } }
 @keyframes act-work { 50% { transform: translateY(-2px); } }
 
-/* the real content of the step (StepView.tsx), the size of the scene it replaces */
-.act-view { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: var(--s2); height: 180px; min-width: 0; padding: var(--s3); background: var(--panel-2); border-radius: var(--radius-panel); font-size: var(--text-xs); }
+/* the real content of the step (StepView.tsx), beside the picture */
+.act-view { position: absolute; inset: 0 0 0 auto; width: 40%; display: grid; grid-template-rows: auto minmax(0, 1fr); gap: var(--s2); min-width: 0; padding: var(--s4); background: var(--panel-2); border-left: 1px solid var(--line-strong); font-size: var(--text); animation: act-view-in var(--dur-pane) var(--ease); }
+@keyframes act-view-in { from { opacity: 0; transform: translateX(12px); } }
 .act-view:not(:has(.act-v-head)) { grid-template-rows: minmax(0, 1fr); }
 .act-v-head { display: flex; align-items: baseline; gap: var(--s2); min-width: 0; margin: 0; }
 .act-v-head > * { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -194,13 +139,15 @@
 .act-v-cmd { color: var(--text-1); }
 .act-v-body { position: relative; overflow: hidden; min-height: 0; mask-image: linear-gradient(to bottom, transparent, #000 12px, #000 calc(100% - 12px), transparent); }
 .act-v-rows { list-style: none; margin: 0; padding: 8px 0; transition: transform 0.3s ease-out; } /* clear of the edge fade */
-.act-v-rows li { padding: 0 6px; border-radius: 3px; line-height: 18px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--text-2); }
+.act-v-rows li { padding: 2px 6px; line-height: 1.5; overflow-wrap: anywhere; color: var(--text-2); }
+.act-v-rows.mono li { white-space: pre-wrap; font: var(--text-sm) / 1.5 var(--font-mono); }
 .act-v-rows li b { color: var(--text-1); font-weight: 500; }
 .act-v-rows[data-mode='read'] li[data-state='next'] { color: var(--mute); opacity: 0.55; }
 .act-v-rows[data-mode='read'] li[data-state='cur'] { background: color-mix(in srgb, var(--text-1) 13%, transparent); color: var(--text-1); }
 .act-v-rows[data-mode='type'] li[data-state='next'] { visibility: hidden; }
 .act-v-rows[data-mode='type'] li[data-state='cur'] { color: var(--text-1); }
-.act-v-num { display: inline-block; width: 3.5ch; margin-right: 8px; text-align: right; color: var(--mute); font-family: var(--font-mono); }
+.act-view[data-kind='read'] .act-v-rows li { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: baseline; }
+.act-v-num { width: 3.5ch; margin-right: 8px; text-align: right; color: var(--mute); font-family: var(--font-mono); }
 .act-v-skel { display: block; height: 8px; margin: 8px 6px; border-radius: 4px; background: var(--line-strong); animation: act-skel 1.2s ease-in-out infinite; }
 @keyframes act-skel { 50% { opacity: 0.4; } }
 .act-v-none { margin: 0; align-self: center; text-align: center; }

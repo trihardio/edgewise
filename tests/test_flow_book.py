@@ -5,8 +5,8 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from edgewise.forwardtest import bot
-from edgewise.forwardtest import flow_book as fb
+from lemma.forwardtest import bot
+from lemma.forwardtest import flow_book as fb
 
 R17 = bot.ROOT / "scripts/research/round17"
 T0 = 1_797_897_600.0 + 300  # 2026-12-22 00:05 UTC

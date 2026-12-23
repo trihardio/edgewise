@@ -11,8 +11,8 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from edgewise.forwardtest import idx_leaders as il
-from edgewise.forwardtest import stock_book as sb
+from lemma.forwardtest import idx_leaders as il
+from lemma.forwardtest import stock_book as sb
 
 FIXTURE = Path(__file__).parent / "fixtures/round19/idx_leaders.npz"
 

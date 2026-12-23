@@ -1,4 +1,4 @@
-# Commodity universe for Edgewise: front-month continuous futures, Yahoo XX=F.
+# Commodity universe for Lemma: front-month continuous futures, Yahoo XX=F.
 # Source: Yahoo Finance via yfinance; TradingView-style symbols (EXCHANGE:ROOT1!). Every ticker returned daily and 1h
 # bars on 2026-11-24. Nothing dropped. Front-month continuous series roll between contracts: the roll gap is in the
 # data, not a real move. Yahoo gives no spot XAUUSD; gold here is the COMEX GC futures.

@@ -3,7 +3,7 @@ type: concept
 status: draft
 family: Quant
 aliases: ['Prediction market arbitrage', 'Polymarket vs stocks', 'Cross-market statistical arbitrage', 'Implied odds gap']
-detector: edgewise.quant.crossvenue:compute (edge_table, mc_probs, reversion); page ui/src/quant/lab/CrossVenue.tsx
+detector: lemma.quant.crossvenue:compute (edge_table, mc_probs, reversion); page ui/src/quant/lab/CrossVenue.tsx
 tags: [concept, quant, arbitrage, prediction-markets, polymarket, monte-carlo, hub]
 source: claude
 updated: 2026-12-05
@@ -22,7 +22,7 @@ Measured as the **edge**: Polymarket YES minus the model chance, in percentage p
 mean taken off) and scored as a **z-score** (the rolling standard deviation as the unit). A |z| above 2.0 is the signal.
 
 ## Objective detection rule
-As built in `src/edgewise/quant/crossvenue.py` (every window ends at the row it is computed for, so a signal at time t uses
+As built in `src/lemma/quant/crossvenue.py` (every window ends at the row it is computed for, so a signal at time t uses
 nothing after t):
 1. **Event.** Polymarket gamma API `events?slug=largest-company-end-of-<month>-<year>`: this month's, else the next open
    one (the page says so). YES is the outcome called "Yes" in each market of the event; markets with no price are
@@ -83,7 +83,7 @@ nothing after t):
 
 ## Data required
 Free and public: Polymarket gamma (`gamma-api.polymarket.com/events?slug=…`) and CLOB (`clob.polymarket.com/prices-history`
-with `startTs`, `endTs` and `fidelity=60`) read with a plain client named "Edgewise", no key; Yahoo through `yfinance` for
+with `startTs`, `endTs` and `fidelity=60`) read with a plain client named "Lemma", no key; Yahoo through `yfinance` for
 hourly and daily prices and dated share counts. Quirks and limits are in [[Data Sources]] and the research note.
 
 ## Used by

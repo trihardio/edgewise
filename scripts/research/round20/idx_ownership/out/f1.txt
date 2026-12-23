@@ -1,0 +1,16 @@
+                                     event    n   x5   t5   a5   b5  x20  t20  a20  b20  x60  t60  a60  b60  net20
+ rebalance day, foreign sold >30% of a day  529  0.7  3.2  0.5  0.8  1.5  4.8  1.4  1.6  1.2  3.0  2.8  0.0   -1.2
+     rebalance day, sold >30% and fell >3%  178  1.2  2.3  1.8  0.7  1.8  3.4  2.9  0.8  0.2  1.4  5.6 -5.1   -0.5
+                rebalance day, bought >30%  456  0.1 -0.6 -0.7  1.0  0.4  0.2 -0.4  1.2  2.4  2.4  3.7  0.8   -4.0
+           quarter end, sold >30% of a day  322 -0.2  1.0  0.7 -0.7 -0.5 -1.4 -0.7 -0.3  0.6  0.1 -1.0  1.7   -1.0
+            quarter end, sold hard over 10  752  0.2  0.9  0.2  0.1 -0.0 -0.2  0.7 -0.7  0.7  1.2  1.5 -0.2    0.3
+        one-day foreign buy >100% of a day 1268  0.7  1.6  0.8  0.6  1.4  1.4  2.0  1.1  2.8  1.5  4.5  1.6   -0.1
+      one-day foreign buy >50%, price flat 1004  0.5  2.2  1.0  0.1  1.7  3.2  2.4  1.1  2.7  2.5  5.2  0.5   -0.2
+       one-day foreign sale >50%, price up 1475  0.6  1.7  1.2  0.1  1.0  2.3  1.9  0.4  0.1  0.2  1.8 -1.2   -0.7
+                one-day foreign sale >100% 1168  0.6  3.1  1.1  0.2  2.1  3.1  2.2  2.0  2.8  3.0  4.3  1.6    0.3
+first arrival: buy >30% after a silent qua  412  1.5  0.3  1.5  1.4  2.6  0.2  4.4  0.5  0.2 -0.8  3.6 -4.0    1.4
+      sold 18 of 20 days, then bought >20%  323  0.4  0.9  0.2  0.6  1.9  2.5  1.8  2.0  2.6  2.0  3.4  1.9    0.4
+            bought 16 of 20 days at a high  523  1.1  3.3  1.4  0.7  2.0  3.2  3.3  0.8  3.9  2.8  5.2  2.6    1.0
+      market down >2%, foreign bought >20% 1126  1.3  2.8  0.3  1.8  1.7  2.9  0.7  2.2  1.7  1.6  2.1  1.5   -0.9
+        market down >2%, foreign sold >20% 1364 -0.6 -1.0 -0.6 -0.7  0.5  0.2 -0.0  0.8  1.0  1.2  2.0  0.4   -1.2
+universe net 5/20/60 [np.float64(-1.4), np.float64(-1.4), np.float64(-0.3)]

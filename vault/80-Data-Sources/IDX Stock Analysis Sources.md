@@ -13,7 +13,7 @@ What a free source can fill on a per-stock page modelled on the IPOT BUMI screen
 lists every request). How to read each figure: [[IDX Stock Analysis Metrics]]. Older source notes: [[Data Sources]], [[IDX]].
 
 **Access rule used:** `www.idx.id` (the exchange's public site; `www.idx.co.id` refuses scripts with 403), plain GET,
-client named "Edgewise", no login, no forged headers, at most 1 request a second, 56 requests in total, all HTTP 200.
+client named "Lemma", no login, no forged headers, at most 1 request a second, 56 requests in total, all HTTP 200.
 The endpoints are undocumented and their terms were not reviewed by Rassam (same caveat as D-038). Files that the site
 links on `www.idx.co.id/Media/...` download from the same path on `www.idx.id/Media/...`.
 
@@ -41,7 +41,7 @@ links on `www.idx.co.id/Media/...` download from the same path on `www.idx.id/Me
 | 19 | `/primary/list/id/perusahaan-tercatat/laporan-riset-ekuitas/?lang=id&start=0&length=9999&year=2026` | research reports filed with IDX | 25 in 2026, none on BUMI |
 | 20 | `/primary/ListedCompany/GetFinancialReport?indexFrom=0&pageSize=12&year=2025&reportType=rda&EmitenType=s&periode=audit&kodeEmiten=BUMI&SortColumn=KodeEmiten&SortOrder=asc` (added 2026-12-04, D-143) | the **annual report** filing: `AnnualReport2025-BUMI.pdf` is a 2-page cover letter; the report is in `-att1…N` parts on `/Portals/0/StaticData/NewsAndAnnouncement/ANNOUNCEMENTSTOCK/From_EREP/…` (`File_Size` reads 0) | BUMI 2025 att2 15.5 MB 514 pages, AYAM att1 24.9 MB 272 pages, BBRI att4 repeats att2; about 3 s to fetch a part; robots.txt 404 |
 
-**Yahoo Finance (`BUMI.JK`, `BBRI.JK`) through yfinance 1.7.0 in `.venv`**, as `src/edgewise/data/fundamentals.py` uses it:
+**Yahoo Finance (`BUMI.JK`, `BBRI.JK`) through yfinance 1.7.0 in `.venv`**, as `src/lemma/data/fundamentals.py` uses it:
 `info`, 5 quarterly statements (BUMI's Q3-2025 income column is missing), 4 annual, `major_holders`, `recommendations`,
 `analyst_price_targets`, `calendar`, `dividends`, full daily history, and 7 days of 1-minute bars.
 
@@ -58,7 +58,7 @@ FREE = a free source gives the figure. PARTIAL = part of it, or a stand-in. NONE
 | ARA / ARB | FREE (computed) | prev close + `config/markets.yaml → idx.auto_rejection` + tick table | see [[IDX Stock Analysis Metrics]] |
 | OBI | PARTIAL | closing L1 only: (bid vol − offer vol) / (sum) = −0.228 for BUMI 24 Nov | IPOT's depth and time unknown |
 | Net A/D, Net Agg, Value Pace (5-day bars) | PARTIAL | stand-ins from bars: Chaikin-type A/D on daily bars; value pace from Yahoo 1-minute bars | IPOT's A/D definition is not public |
-| My Queue, Hit, Lot & Freq Changes, Top 3 Queue, Buy/Sell/Order Status | NONE | need a broker account; live execution is OFF in Edgewise | show disabled or paper-only |
+| My Queue, Hit, Lot & Freq Changes, Top 3 Queue, Buy/Sell/Order Status | NONE | need a broker account; live execution is OFF in Lemma | show disabled or paper-only |
 | Trade Flow: Accum/Dist intraday | PARTIAL | Yahoo 1m bars + tick rule (`research/pack.py` flow) | estimate, labelled |
 | Trade Flow: Aggression HAKA/HAKI | NONE (stand-in PARTIAL) | real split needs trade-by-trade with aggressor side | tick-rule estimate on 24 Nov: −102.4B vs IPOT −53.5B / −72.0B: do not present as HAKA/HAKI |
 | Trade Flow: Foreign intraday | NONE | IDX foreign figures are daily only | |
@@ -119,7 +119,7 @@ BUMI's are not (next section).
 ## Quirks found (append-only)
 - **Yahoo mixes currencies for USD reporters.** BUMI's `financialCurrency` is USD and its price IDR, so `priceToBook`
   30,999.998, `bookValue` 0.004, `enterpriseToEbitda` 257,246 and `enterpriseValue` 47.9T (IDR market cap + USD debt)
-  are meaningless. `src/edgewise/data/fundamentals.py` passes them through unchanged. Compute ratios from statements
+  are meaningless. `src/lemma/data/fundamentals.py` passes them through unchanged. Compute ratios from statements
   converted at a stated rate, or keep them in USD.
 - **Yahoo has no "Operating Cash Flow" row for direct-method filers** (BUMI): the line is
   `Cash Flowsfromusedin Operating Activities Direct`. `fundamentals.py`'s `CASH` list misses it.

@@ -81,7 +81,7 @@ SL+ looked better in sample (demo +56.2% against +52.9%, win rate 49.5% against 
 demo -2.8%, against +0.103R and +2.9% for v3, on 51 trades each. v3 stays (D).
 
 ## Concepts used (linked 2026-12-05)
-From the rules' DSL calls, joined to the concept library (`config/concepts.yaml`, `python -m edgewise concepts`).
+From the rules' DSL calls, joined to the concept library (`config/concepts.yaml`, `python -m lemma concepts`).
 - `strategies/idx-intraday-squeeze-release-v3.yaml`: [[Time-Series Momentum]] · [[MACD]] · [[Volatility Estimators]] · [[Market Breadth]]
 
 ## Round 13 (2026-12-11): replay on bars it was never tuned on (D-186)

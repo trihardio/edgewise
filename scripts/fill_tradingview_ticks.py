@@ -23,8 +23,8 @@ from pathlib import Path
 
 import ccxt
 
-from edgewise.data import instruments
-from edgewise.data.market import CEX, DataError, ccxt_client, ccxt_symbol
+from lemma.data import instruments
+from lemma.data.market import CEX, DataError, ccxt_client, ccxt_symbol
 
 VENUES = {**CEX, "BITGET": "bitget", "BITSTAMP": "bitstamp", "MEXC": "mexc", "BINANCEUS": "binanceus"}
 US = {"NASDAQ", "NYSE", "AMEX", "ARCA", "BATS"}

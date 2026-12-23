@@ -1,0 +1,28 @@
+heavy: 2 jobs are running, waiting for a turn
+./scripts/research/round20/attention/us_book.py:9: RuntimeWarning: divide by zero encountered in divide
+  M = {"m126": rk(r126), "m252_21": rk(r252 - r21), "smooth": rk(r126 / vol), "hi52": rk(hi)}; a = days.searchsorted(pd.Timestamp("2016-07-01")); COST = 5e-4
+./scripts/research/round20/attention/us_book.py:9: RuntimeWarning: invalid value encountered in divide
+  M = {"m126": rk(r126), "m252_21": rk(r252 - r21), "smooth": rk(r126 / vol), "hi52": rk(hi)}; a = days.searchsorted(pd.Timestamp("2016-07-01")); COST = 5e-4
+./scripts/research/round20/attention/us_ls.py:8: RuntimeWarning: Mean of empty slice
+  CM = U.rk(np.nanmean(np.stack([U.M[k] for k in U.M]), 0)); MM = {"all4": CM, "m252_21": U.M["m252_21"], "hi52": U.M["hi52"]}
+momentum {'all4': 0.23000000417232513, 'hi52': -0.23000000417232513, 'm252_21': 0.33000001311302185}
+width {'0.1': 0.25999999046325684, '0.2': 0.15000000596046448}
+attention {'mix': 0.2199999988079071, 'slow': 0.1599999964237213, 'yoy28': 0.2199999988079071}
+hold {'H10': 0.2199999988079071, 'H21': 0.15000000596046448, 'H42': 0.18000000715255737, 'H5': 0.23999999463558197}
+turnover a day {'H10': 0.22200000286102295, 'H21': 0.14300000667572021, 'H42': 0.09099999815225601, 'H5': 0.33000001311302185}
+72 averaged, all years             sr 0.19 cagr   1.2 dd 21.6 vol  8.0 | 16:-2 17:-4 18:-0 19:+2 20:+14 21:-4 22:-6 23:-1 24:+2 25:+7 26:+5
+72 averaged, from 2019             sr 0.31 cagr   2.4 dd 21.6 vol  8.8 | 19:+2 20:+14 21:-4 22:-6 23:-1 24:+2 25:+7 26:+5
+rolling 5                          sr 0.28 cagr   2.7 dd 28.9 vol 12.4 | 19:+9 20:+4 21:-6 22:-5 23:+4 24:-1 25:+4 26:+13
+rolling 1                          sr 0.25 cagr   2.5 dd 31.8 vol 13.7 | 19:+3 20:-3 21:-2 22:-5 23:+8 24:+3 25:+9 26:+7
+rolling 5, 2x cost                 sr 0.24 cagr   2.2 dd 29.6 vol 12.4 | 19:+4 20:+4 21:-4 22:-8 23:+2 24:+2 25:+10 26:+9
+correlation with SPY 0.18 beta 0.12
+SPY                                sr 0.92 cagr  16.4 dd 32.0 vol 18.4 | 19:+34 20:+18 21:+29 22:-18 23:+25 24:+26 25:+18 26:+8
+SPY + the spread (1 + 1)           sr 0.85 cagr  19.0 dd 34.5 vol 23.9 | 19:+47 20:+22 21:+21 22:-22 23:+30 24:+24 25:+22 26:+21
+2019 ['m252_21 0.1 slow H42', 'm252_21 0.1 mix H42', 'm252_21 0.1 mix H5', 'm252_21 0.1 slow H10', 'm252_21 0.1 mix H10']
+2020 ['m252_21 0.1 mix H10', 'm252_21 0.1 mix H5', 'm252_21 0.1 mix H42', 'm252_21 0.1 mix H21', 'm252_21 0.1 slow H10']
+2021 ['m252_21 0.1 slow H42', 'm252_21 0.1 mix H42', 'm252_21 0.2 slow H42', 'm252_21 0.2 yoy28 H5', 'm252_21 0.2 yoy28 H10']
+2022 ['m252_21 0.1 mix H42', 'm252_21 0.1 slow H42', 'all4 0.1 mix H5', 'm252_21 0.1 mix H5', 'm252_21 0.1 slow H21']
+2023 ['m252_21 0.1 slow H42', 'm252_21 0.1 mix H42', 'm252_21 0.1 mix H5', 'all4 0.1 mix H5', 'm252_21 0.1 slow H21']
+2024 ['m252_21 0.1 slow H42', 'm252_21 0.1 mix H42', 'm252_21 0.1 mix H5', 'm252_21 0.1 slow H21', 'm252_21 0.2 mix H10']
+2025 ['m252_21 0.1 slow H42', 'm252_21 0.1 mix H42', 'all4 0.1 mix H5', 'all4 0.1 slow H42', 'all4 0.1 mix H42']
+2026 ['m252_21 0.1 slow H42', 'm252_21 0.1 yoy28 H21', 'm252_21 0.1 mix H42', 'all4 0.1 slow H42', 'm252_21 0.1 yoy28 H10']

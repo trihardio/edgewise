@@ -49,5 +49,5 @@ against the 100 gate. App grade **C** (86.9). Report: [[2026-11-27 Crypto Squeez
 - clean holdout 401 trades, +0.30R, PF 1.50, demo +94% (DD -25%), grade D; point-in-time +0.45R, demo +330%, grade C. 60% of its trades start inside a Donchian v2 trade. Details: [[2026-11-28 Crypto strategies round 2, survivorship-free]].
 
 ## Concepts used (linked 2026-12-05)
-From the rules' DSL calls, joined to the concept library (`config/concepts.yaml`, `python -m edgewise concepts`).
+From the rules' DSL calls, joined to the concept library (`config/concepts.yaml`, `python -m lemma concepts`).
 - `strategies/crypto-squeeze-breakout.yaml`: [[Time-Series Momentum]] · [[High-Volume Return Premium]] · [[Breakout Entry Timing and Failed Breakouts]]

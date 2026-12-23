@@ -4,7 +4,7 @@ import json
 import os
 from contextlib import closing
 
-from edgewise.vault import recall
+from lemma.vault import recall
 
 
 def _chat(path, entrypoint, prompt, reply):

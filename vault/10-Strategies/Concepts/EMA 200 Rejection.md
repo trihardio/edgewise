@@ -3,7 +3,7 @@ type: concept
 status: draft
 family: Indicators
 aliases: ['EMA 200 reversal', '200 EMA rejection']
-detector: edgewise.strategies.expr (ema, highest, prev); no dedicated detector
+detector: lemma.strategies.expr (ema, highest, prev); no dedicated detector
 tags: [concept, indicators]
 source: claude
 updated: 2026-11-29

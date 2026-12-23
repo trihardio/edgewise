@@ -1,0 +1,49 @@
+empty days 14
+SPY fear    n19 seas0 3/28 from 2008-07-07 buckets low..high   +17   -14   +31    +8 | below median sr-0.18 hold sr 0.41 p 0.88 | 8:-37 9:+24 10:+1 11:-1 12:+1 13:+1
+QQQ fear    n19 seas0 3/28 from 2008-07-07 buckets low..high   +30    -8   +33    +1 | below median sr 0.08 hold sr 0.57 p 0.76 | 8:-38 9:+38 10:+1 11:+5 12:+7 13:+3
+SPY fear    n19 seas0 7/56 from 2008-08-01 buckets low..high    +9   +32    +7   -19 | below median sr 0.70 hold sr 0.41 p 0.07 | 8:+2 9:+18 10:+5 11:+6 12:+20 13:+6
+QQQ fear    n19 seas0 7/56 from 2008-08-01 buckets low..high   +20   +35    +8   -19 | below median sr 0.88 hold sr 0.57 p 0.06 | 8:-5 9:+33 10:+4 11:+10 12:+24 13:+10
+SPY fear    n19 seas0 14/90 from 2008-09-05 buckets low..high   +25   +15    +8    -6 | below median sr 0.63 hold sr 0.44 p 0.18 | 8:-4 9:+11 10:+12 11:+6 12:+12 13:+8
+QQQ fear    n19 seas0 14/90 from 2008-09-05 buckets low..high   +42   +12   +14   -10 | below median sr 0.85 hold sr 0.62 p 0.14 | 8:-7 9:+22 10:+8 11:+13 12:+17 13:+11
+SPY fear    n19 seas1 3/28 from 2009-07-06 buckets low..high    +4   +16   +19   +36 | below median sr 0.44 hold sr 1.08 p 0.79 | 9:+11 10:+13 11:-12 12:-0 13:+10
+QQQ fear    n19 seas1 3/28 from 2009-07-06 buckets low..high   +15   +15   +21   +40 | below median sr 0.54 hold sr 1.17 p 0.76 | 9:+13 10:+15 11:-9 12:+0 13:+9
+SPY fear    n19 seas1 7/56 from 2009-07-31 buckets low..high    -8   +23   +13   +35 | below median sr 0.48 hold sr 0.95 p 0.64 | 9:+5 10:+5 11:-3 12:+11 13:+5
+QQQ fear    n19 seas1 7/56 from 2009-07-31 buckets low..high    +5   +27   +10   +37 | below median sr 0.72 hold sr 1.04 p 0.42 | 9:+5 10:+12 11:-2 12:+16 13:+7
+SPY fear    n19 seas1 14/90 from 2009-09-03 buckets low..high   +18   +18   +16    +9 | below median sr 0.73 hold sr 0.95 p 0.37 | 9:+0 10:+9 11:+13 12:+11 13:+1
+QQQ fear    n19 seas1 14/90 from 2009-09-03 buckets low..high   +40   +12   +21    +8 | below median sr 0.83 hold sr 1.06 p 0.38 | 9:+0 10:+12 11:+11 12:+13 13:+5
+SPY fin     n21 seas0 3/28 from 2008-07-07 buckets low..high   +19   -12   +40   -14 | below median sr-0.10 hold sr 0.41 p 0.81 | 8:-38 9:+22 10:+7 11:+6 12:-3 13:+2
+QQQ fin     n21 seas0 3/28 from 2008-07-07 buckets low..high   +23    +2   +42   -23 | below median sr 0.20 hold sr 0.57 p 0.65 | 8:-40 9:+40 10:+7 11:+12 12:+6 13:+4
+SPY fin     n21 seas0 7/56 from 2008-08-01 buckets low..high   +23   +33    +5   -30 | below median sr 0.87 hold sr 0.41 p 0.02 | 8:+8 9:+24 10:+6 11:+16 12:+7 13:+9
+QQQ fin     n21 seas0 7/56 from 2008-08-01 buckets low..high   +26   +42    +6   -29 | below median sr 1.07 hold sr 0.57 p 0.01 | 8:+1 9:+38 10:+6 11:+20 12:+13 13:+13
+SPY fin     n21 seas0 14/90 from 2008-09-05 buckets low..high   +33   +18   -15   +11 | below median sr 0.81 hold sr 0.44 p 0.05 | 8:+5 9:+18 10:+12 11:+14 12:+4 13:+6
+QQQ fin     n21 seas0 14/90 from 2008-09-05 buckets low..high   +47   +18    -8    +9 | below median sr 1.01 hold sr 0.62 p 0.06 | 8:+1 9:+28 10:+7 11:+21 12:+8 13:+10
+SPY fin     n21 seas1 3/28 from 2009-07-06 buckets low..high   +24    +6   +27   +17 | below median sr 0.43 hold sr 1.08 p 0.75 | 9:+8 10:+19 11:-16 12:+7 13:+5
+QQQ fin     n21 seas1 3/28 from 2009-07-06 buckets low..high   +38    -0   +22   +37 | below median sr 0.42 hold sr 1.17 p 0.82 | 9:+9 10:+21 11:-16 12:+8 13:+1
+SPY fin     n21 seas1 7/56 from 2009-07-31 buckets low..high   +10   +19   +18   +12 | below median sr 0.60 hold sr 0.95 p 0.54 | 9:+6 10:+3 11:+3 12:+12 13:+5
+QQQ fin     n21 seas1 7/56 from 2009-07-31 buckets low..high   +23   +19   +19   +11 | below median sr 0.76 hold sr 1.04 p 0.43 | 9:+7 10:+9 11:+1 12:+12 13:+10
+SPY fin     n21 seas1 14/90 from 2009-09-03 buckets low..high   +15   +11   +16   +24 | below median sr 0.49 hold sr 0.95 p 0.66 | 9:+1 10:+18 11:-2 12:+2 13:+3
+QQQ fin     n21 seas1 14/90 from 2009-09-03 buckets low..high   +30    +8   +19   +26 | below median sr 0.60 hold sr 1.06 p 0.63 | 9:+1 10:+18 11:-0 12:+2 13:+8
+SPY placebo n14 seas0 3/28 from 2008-07-07 buckets low..high   +40    +5    +1    +2 | below median sr 0.46 hold sr 0.41 p 0.20 | 8:-19 9:+40 10:+10 11:+8 12:-1 13:+4
+QQQ placebo n14 seas0 3/28 from 2008-07-07 buckets low..high   +57    +3    +5    +1 | below median sr 0.60 hold sr 0.57 p 0.15 | 8:-23 9:+51 10:+10 11:+9 12:+9 13:+4
+SPY placebo n14 seas0 7/56 from 2008-08-01 buckets low..high   +23   +39   -12   -15 | below median sr 1.03 hold sr 0.41 p 0.01 | 8:+15 9:+38 10:+8 11:+5 12:+9 13:+8
+QQQ placebo n14 seas0 7/56 from 2008-08-01 buckets low..high   +34   +45   -15   -14 | below median sr 1.29 hold sr 0.57 p 0.00 | 8:+14 9:+53 10:+7 11:+14 12:+14 13:+9
+SPY placebo n14 seas0 14/90 from 2008-09-05 buckets low..high   +29   +13   +13   -14 | below median sr 0.70 hold sr 0.44 p 0.17 | 8:+0 9:+18 10:+13 11:+1 12:+7 13:+6
+QQQ placebo n14 seas0 14/90 from 2008-09-05 buckets low..high   +41   +19   +12   -13 | below median sr 0.98 hold sr 0.62 p 0.10 | 8:-2 9:+36 10:+10 11:+8 12:+10 13:+9
+SPY placebo n14 seas1 3/28 from 2009-07-06 buckets low..high   +19    +8   +20   +28 | below median sr 0.43 hold sr 1.08 p 0.78 | 9:+2 10:+20 11:-4 12:+0 13:+3
+QQQ placebo n14 seas1 3/28 from 2009-07-06 buckets low..high   +25    +6   +26   +30 | below median sr 0.46 hold sr 1.17 p 0.78 | 9:+0 10:+25 11:-6 12:+1 13:+6
+SPY placebo n14 seas1 7/56 from 2009-07-31 buckets low..high    +1   +35   +21    +5 | below median sr 0.69 hold sr 0.95 p 0.37 | 9:+13 10:+4 11:-3 12:+9 13:+12
+QQQ placebo n14 seas1 7/56 from 2009-07-31 buckets low..high   +11   +34   +19    +9 | below median sr 0.81 hold sr 1.04 p 0.33 | 9:+14 10:+10 11:-3 12:+10 13:+13
+SPY placebo n14 seas1 14/90 from 2009-09-03 buckets low..high    -9   +33   +30    +9 | below median sr 0.47 hold sr 0.95 p 0.71 | 9:+7 10:+15 11:-8 12:+2 13:+6
+QQQ placebo n14 seas1 14/90 from 2009-09-03 buckets low..high    -2   +39   +26   +13 | below median sr 0.69 hold sr 1.06 p 0.55 | 9:+9 10:+19 11:-4 12:+4 13:+9
+SPY all     n40 seas0 3/28 from 2008-07-07 buckets low..high    +9    -4   +26    +7 | below median sr-0.08 hold sr 0.41 p 0.80 | 8:-37 9:+25 10:+6 11:+3 12:-0 13:+1
+QQQ all     n40 seas0 3/28 from 2008-07-07 buckets low..high   +18    +5   +30    -5 | below median sr 0.20 hold sr 0.57 p 0.64 | 8:-39 9:+42 10:+6 11:+10 12:+7 13:+3
+SPY all     n40 seas0 7/56 from 2008-08-01 buckets low..high   +17   +27    +9   -22 | below median sr 0.68 hold sr 0.41 p 0.08 | 8:+2 9:+21 10:+3 11:+10 12:+11 13:+7
+QQQ all     n40 seas0 7/56 from 2008-08-01 buckets low..high   +26   +30   +10   -18 | below median sr 0.85 hold sr 0.57 p 0.09 | 8:-5 9:+34 10:+3 11:+12 12:+18 13:+11
+SPY all     n40 seas0 14/90 from 2008-09-05 buckets low..high   +37    +7    -7   +12 | below median sr 0.67 hold sr 0.44 p 0.15 | 8:-4 9:+20 10:+11 11:+7 12:+7 13:+7
+QQQ all     n40 seas0 14/90 from 2008-09-05 buckets low..high   +54    +3    -1    +8 | below median sr 0.88 hold sr 0.62 p 0.11 | 8:-7 9:+31 10:+7 11:+15 12:+12 13:+10
+SPY all     n40 seas1 3/28 from 2009-07-06 buckets low..high   +10   +13   +19   +36 | below median sr 0.41 hold sr 1.08 p 0.79 | 9:+10 10:+18 11:-14 12:+5 13:+2
+QQQ all     n40 seas1 3/28 from 2009-07-06 buckets low..high   +24    +9   +17   +50 | below median sr 0.47 hold sr 1.17 p 0.79 | 9:+11 10:+23 11:-14 12:+5 13:+1
+SPY all     n40 seas1 7/56 from 2009-07-31 buckets low..high    +9   +15   +19   +18 | below median sr 0.51 hold sr 0.95 p 0.61 | 9:+7 10:+9 11:-1 12:+7 13:+2
+QQQ all     n40 seas1 7/56 from 2009-07-31 buckets low..high   +22   +20   +16   +16 | below median sr 0.77 hold sr 1.04 p 0.40 | 9:+8 10:+15 11:-2 12:+12 13:+7
+SPY all     n40 seas1 14/90 from 2009-09-03 buckets low..high   +23   +11   +15   +19 | below median sr 0.61 hold sr 0.95 p 0.53 | 9:+1 10:+13 11:+6 12:+6 13:+2
+QQQ all     n40 seas1 14/90 from 2009-09-03 buckets low..high   +39   +10   +19   +17 | below median sr 0.74 hold sr 1.06 p 0.43 | 9:+0 10:+16 11:+6 12:+9 13:+6

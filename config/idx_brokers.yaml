@@ -2,7 +2,7 @@
 # Source: https://www.idx.id/primary/ExchangeMember/GetBrokerSearch?name=&option=0&license=&start=0&length=9999
 #   (the exchange's own public list behind /id/anggota-bursa-dan-partisipan/profil-anggota-bursa/), fetched 2026-11-25,
 #   88 members. Raw response: data/cache/stock_analysis_probe/brokers_search.json. Names as the exchange spells them.
-# `type` (foreign | domestic | bumn) is read by src/edgewise/brief/build.py broker_types(). It is EMPTY for every
+# `type` (foreign | domestic | bumn) is read by src/lemma/brief/build.py broker_types(). It is EMPTY for every
 #   member because no official or public source found on 2026-11-25 classifies IDX brokers by ownership (IDX's list
 #   has code, name and licence only; cermati.com's list has no grouping and maps BK wrongly). Fill a type only from a
 #   source that states it (e.g. the firm's own shareholder disclosure), and name that source on the row.

@@ -23,7 +23,7 @@ label the estimate "est." wherever it stays.
 
 ### 2026-11-24 · Enforce the correlation-cluster limit #feature
 `config/risk.yaml → correlation` (cluster_threshold 0.7, max 3 positions per cluster) is not read anywhere in
-`src/edgewise` yet. The 8 big crypto coins all correlate ≥ 0.71, so they are one cluster ([[Linear Algebra for Trading]]).
+`src/lemma` yet. The 8 big crypto coins all correlate ≥ 0.71, so they are one cluster ([[Linear Algebra for Trading]]).
 → next step: add the check to `risk.check` with a test.
 
 ### 2026-11-24 · Test the Market Profile "80% rule" #strategy

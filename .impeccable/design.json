@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "generatedAt": "2026-11-23T14:01:34Z",
-  "title": "Design System: Edgewise",
+  "title": "Design System: Lemma",
   "extensions": {
     "colorMeta": {
       "accent": {
@@ -285,7 +285,7 @@
   ],
   "narrative": {
     "northStar": "Two-Block Print",
-    "overview": "Edgewise is a personal trading terminal that looks like a two-colour print on warm dark stock. The ground is a near-black that carries a trace of pastel red. Pastel red is the first ink and the only brand and action colour. Celadon green is the second ink and appears only where a number is rising or a test has passed.\n\nPanels are flat, square and meet at a 1px seam. Depth comes from four tonal steps, not shadows. One large figure per panel sits against 11 to 14px labels. Seals carry evidence, always with words. The chart pane takes Rassam's own TradingView colours.",
+    "overview": "Lemma is a personal trading terminal that looks like a two-colour print on warm dark stock. The ground is a near-black that carries a trace of pastel red. Pastel red is the first ink and the only brand and action colour. Celadon green is the second ink and appears only where a number is rising or a test has passed.\n\nPanels are flat, square and meet at a 1px seam. Depth comes from four tonal steps, not shadows. One large figure per panel sits against 11 to 14px labels. Seals carry evidence, always with words. The chart pane takes Rassam's own TradingView colours.",
     "keyCharacteristics": [
       "Four ground depths, flat, split by 1px seams; no radius on panels.",
       "One brand and action ink (pastel red); up and down are separate, market-only colours.",

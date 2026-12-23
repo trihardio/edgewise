@@ -1,5 +1,5 @@
 """data/crypto_universe.py: the batch's crypto list leaves out stablecoins, leveraged tokens, wrapped coins and dead pairs."""
-from edgewise.data import crypto_universe as cu
+from lemma.data import crypto_universe as cu
 
 
 def test_rank_keeps_coins_by_volume_and_drops_what_is_not_a_coin():

@@ -1,6 +1,6 @@
 import { Play, Plus } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
-import { api, ApiError, fetchCached, useQuery, type Backtest, type BacktestSummary, type BatchListRow, type Meta, type Strategy, type Trade, type Verdict } from '../api'
+import { api, ApiError, fetchCached, useQuery, type Backtest, type BacktestSummary, type BatchListRow, type Meta, type CodedStrategy, type Strategy, type Trade, type Verdict } from '../api'
 import { EquityChart } from '../components/EquityChart'
 import { MonteCarlo } from '../components/MonteCarlo'
 import { Select } from '../components/Select'
@@ -13,6 +13,7 @@ import type { TermKey } from '../lib/glossary'
 import { BuildPanel } from '../tester/BuildPanel'
 import { ForwardBrief } from '../tester/ForwardBrief'
 import { getJobs, setJobs, useJobs, type TesterTab } from '../tester/jobs'
+import { BOOK_KEY, BookChecks, BookView } from '../tester/BookView'
 import { StrategyCard } from '../tester/StrategyCard'
 import { StrategyExplain } from '../tester/StrategyExplain'
 import { StocksPanel } from '../tester/StocksPanel'
@@ -466,6 +467,7 @@ export default function TestsView({ meta }: { meta: Meta }) {
   const list = useQuery('backtests', api.backtests)
   const strategies = useQuery('strategies', api.strategies)
   const grades = useQuery('strategy-grades', api.strategyGrades)
+  const books = useQuery('paper-books', api.paperBooks, 60_000)
   const archive = useQuery('strategy-archive', api.strategyArchive)
   const bots = useQuery('bots', api.bots)
   const batches = useQuery('batches', api.batchJobs) // shared with the IDX / NASDAQ tabs' history
@@ -480,6 +482,7 @@ export default function TestsView({ meta }: { meta: Meta }) {
   const bt = detail.data
   // until one is picked, the strategy is the one whose result is open, so the card, the run bar and the result agree
   const strat = strats?.find((s) => s.path === picked) ?? strats?.find((s) => s.path === bt?.spec) ?? strats?.[0]
+  const book = tab === 'backtest' ? books.data?.books.find((b) => BOOK_KEY + b.rule === picked) : undefined
   useEffect(() => { if (stored && detail.error?.status === 404) setState({ backtestId: null }) }, [stored, detail.error])
 
   const refreshAll = useRef(() => {})
@@ -487,6 +490,8 @@ export default function TestsView({ meta }: { meta: Meta }) {
   const onChanged = useCallback(() => refreshAll.current(), [])
   const openResult = useCallback((rid: string) => { setState({ backtestId: rid }); setJobs({ tab: 'backtest' }) }, [])
   const pick = (s: Strategy) => { setState({ strategy: s.path, ...(s.latest ? { backtestId: s.latest.id } : {}) }) }
+
+  const pickBook = (b: CodedStrategy) => { setState({ strategy: BOOK_KEY + b.rule }); setJobs({ tab: 'backtest' }) }
 
   const onDone = async (res: Backtest) => {
     await fetchCached('bt:' + res.id, async () => res) // the run already returned the full result
@@ -526,14 +531,14 @@ export default function TestsView({ meta }: { meta: Meta }) {
   const symbol = strat?.latest?.symbol ?? strat?.symbols[0] ?? ''
   const frame = strat?.latest?.tf ?? strat?.timeframe ?? '1d'
   const gradeOf = (x: Strategy) => grades.data?.grades.find((g) => g.spec === x.path)?.grade ?? x.latest?.grade ?? null
-  const topGrade = strats && grades.data ? strats.filter((x) => { const g = gradeOf(x); return g === 'A' || g === 'B' }).length : null
+  const topGrade = strats && grades.data ? strats.filter((x) => { const g = gradeOf(x); return g === 'A' || g === 'B' }).length + (books.data?.books.filter((b) => b.grade <= 'B').length ?? 0) : null
   const tabTitle = TESTER_TABS.find((t) => t.id === tab)?.label ?? ''
   return (
     <div className="page tt">
       <PageBar title="Strategy Tester" stats={<>
-        <Stat label="Strategies">{strats ? strats.length : '—'}</Stat>
+        <Stat label="Strategies">{strats ? strats.length + (books.data?.books.length ?? 0) : '—'}</Stat>
         <Stat label="Graded B or better">{topGrade ?? '—'}</Stat>
-        {tab === 'backtest' && bt && <span className="tt-opt"><Stat label="Open result">{verdictWord(bt.verdict)}</Stat></span>}
+        {tab === 'backtest' && bt && !book && <span className="tt-opt"><Stat label="Open result">{verdictWord(bt.verdict)}</Stat></span>}
       </>}>
         <div role="tablist" aria-label="Tester">
           {TESTER_TABS.map((t) => (
@@ -548,15 +553,15 @@ export default function TestsView({ meta }: { meta: Meta }) {
         <div className="tt-grid">
           <div className="tt-left">
             <aside className="panel tt-list" aria-label="Strategies">
-              <StrategyList list={strats} grades={grades.data?.grades} selected={strat?.path ?? null} error={strategies.error?.message}
-                onPick={pick} onChanged={onChanged} archive={archive.data?.archive} />
+              <StrategyList list={strats} grades={grades.data?.grades} selected={book ? BOOK_KEY + book.rule : strat?.path ?? null} error={strategies.error?.message}
+                books={books.data?.books} booksError={books.data ? undefined : books.error?.message} onPickBook={pickBook} onPick={pick} onChanged={onChanged} archive={archive.data?.archive} />
             </aside>
             <aside className="panel tt-saved-panel" aria-label="Saved tests">
               <SavedList list={items} selected={id} loading={list.loading} error={list.error} retry={list.refresh}
-                only={strat?.path ?? null} onlyName={strat?.name} runs={batches.data?.jobs} tz={tz} />
+                only={book ? null : strat?.path ?? null} onlyName={book ? undefined : strat?.name} runs={batches.data?.jobs} tz={tz} />
             </aside>
           </div>
-          {tab === 'backtest' ? (
+          {book ? <BookView key={book.rule} b={book} tz={tz} /> : tab === 'backtest' ? (
             <section className="panel tt-mid" aria-label="Strategy and result">
               <div className="tt-top arrive">
                 <div className="tt-how">
@@ -579,7 +584,7 @@ export default function TestsView({ meta }: { meta: Meta }) {
               {tab === 'build' && <BuildPanel bots={bots.data?.bots} strategies={strats} onChanged={onChanged} />}
             </Panel>
           )}
-          <Side bt={tab === 'backtest' ? bt : undefined} meta={meta} refresh={detail.refresh} spec={strat?.path} />
+          {book ? <BookChecks b={book} /> : <Side bt={tab === 'backtest' ? bt : undefined} meta={meta} refresh={detail.refresh} spec={strat?.path} />}
         </div>
       </div>
     </div>

@@ -1,0 +1,14 @@
+CORN overlap weeks 0 largest relative difference {} | missing weeks filled 9 | last 2026-09-03
+SOYBEAN overlap weeks 0 largest relative difference {} | missing weeks filled 9 | last 2026-09-03
+SOYMEAL overlap weeks 0 largest relative difference {} | missing weeks filled 13 | last 2026-10-01
+SOYOIL overlap weeks 0 largest relative difference {} | missing weeks filled 13 | last 2026-10-01
+WHEAT overlap weeks 4 largest relative difference {'exp': 0.0, 'net': 0.0, 'out': 0.0} | missing weeks filled 0 | last 2026-06-04
+REDWHEAT overlap weeks 4 largest relative difference {'exp': 0.0, 'net': 0.0, 'out': 0.0} | missing weeks filled 0 | last 2026-06-04
+COTTON2 overlap weeks 0 largest relative difference {} | missing weeks filled 5 | last 2026-08-06
+RICE overlap weeks 0 largest relative difference {} | missing weeks filled 5 | last 2026-08-06
+frozen rule to June 2025 0.8
+each crop always an eighth of the book: Sharpe 0.64 days 337
+FRESH 2025-07-16 2026-10-29 days 280 Sharpe -0.06 sum in daily vol units of the book -1.3 | each {'CORN': 7.2, 'SOYBEAN': -2.9, 'SOYMEAL': 16.9, 'SOYOIL': -0.2, 'WHEAT': 2.1, 'REDWHEAT': -1.4, 'COTTON2': 4.9, 'RICE': 1.9, 'LIVECOW': 0.0, 'LEANHOG': 0.0}
+by month {Period('2025-07', 'M'): -0.7, Period('2025-08', 'M'): -6.3, Period('2025-09', 'M'): -1.8, Period('2025-10', 'M'): 0.2, Period('2026-01', 'M'): -1.2, Period('2026-02', 'M'): 8.1, Period('2026-03', 'M'): 1.5, Period('2026-04', 'M'): 1.4, Period('2026-05', 'M'): -2.9, Period('2026-06', 'M'): -1.6, Period('2026-07', 'M'): 0.4, Period('2026-08', 'M'): 13.2, Period('2026-09', 'M'): 0.6, Period('2026-10', 'M'): -12.2}
+beef and pork, same rule {'LIVECOW': [0.02, 0.06, -0.02], 'LEANHOG': [-0.17, nan, -0.17], 'FEEDCOW': [0.13, 0.13, 0.13]} live cattle and hogs together -0.02
+{'sales 1w': [-0.14, 0.11], 'sales 4w': [0.08, 0.16], 'sales 13w': [-0.11, -0.05], 'sales 26w': [-0.07, -0.5], 'sales 52w': [-0.06, -0.34], 'shipped 4w': [0.05, 0.17], 'shipped 13w': [-0.02, -0.21], 'shipped 26w': [-0.03, -0.4], 'shipped 52w': [0.0, -0.17], 'owed': [-0.06, -0.44], 'owed, change 4w': [0.19, 0.25], 'owed, change 13w': [-0.19, 0.06], 'sold and shipped, log': [0.24, -0.2]}

@@ -1,0 +1,24 @@
+                                         n  cons            sd               first
+name                                                                              
+API Crude Oil Stock Change             462   339  5.131949e+06 2017-11-28 21:30:00
+EIA Crude Oil Imports Change           353     0  1.103533e+06 2020-01-23 16:00:00
+EIA Crude Oil Stocks Change            513   507  5.494006e+06 2016-12-29 16:00:00
+EIA Cushing Crude Oil Stocks Change    353     3  1.456048e+06 2020-01-23 16:00:00
+EIA Distillate Fuel Production Change  353     0  1.887525e+05 2020-01-23 16:00:00
+EIA Distillate Stocks Change           353   343  2.811478e+06 2020-01-23 16:00:00
+EIA Gasoline Production Change         353     0  4.528535e+05 2020-01-23 16:00:00
+EIA Gasoline Stocks Change             513   503  3.238596e+06 2016-12-29 16:00:00
+EIA Heating Oil Stocks Change          353     0  4.775785e+05 2020-01-23 16:00:00
+EIA Natural Gas Stocks Change          511   503  9.530890e+10 2016-12-29 15:30:00
+EIA Refinery Crude Runs Change         353     0  4.235768e+05 2020-01-23 16:00:00
+kind  weeks  gross   net  to21  22-26  CRUDE_W  BRENT-LAST  HEATOIL  GASOILINE
+surp      1   0.09  0.04 -0.27   0.25     0.14        0.10     0.24      -0.21
+surp      4  -0.42 -0.45 -0.59  -0.44    -0.18       -0.38    -0.14      -0.68
+surp      8  -0.52 -0.55 -0.65  -0.61    -0.28       -0.67    -0.25      -0.65
+surp     13  -0.55 -0.57 -0.48  -0.73    -0.48       -0.67    -0.23      -0.63
+surp     26  -0.43 -0.45 -0.02  -0.74    -0.47       -0.71    -0.15      -0.43
+anom      1  -0.12 -0.15 -0.43  -0.14     0.01       -0.22    -0.06      -0.23
+anom      4  -0.46 -0.48 -0.57  -0.63    -0.31       -0.57    -0.05      -0.61
+anom      8  -0.13 -0.14 -0.44  -0.16    -0.01       -0.06     0.20      -0.41
+anom     13   0.03  0.02 -0.41   0.08     0.11        0.28     0.21      -0.27
+anom     26  -0.25 -0.26 -0.26  -0.38    -0.26       -0.21    -0.07      -0.30

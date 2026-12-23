@@ -3,7 +3,7 @@ type: concept
 status: draft
 family: Quant
 aliases: ['CAPM', 'Capital Asset Pricing Model', 'Beta', 'Security Market Line', "Jensen's alpha", 'Systematic risk', 'Idiosyncratic risk']
-detector: edgewise.quant.capm (rolling_capm, expected_return, profile)
+detector: lemma.quant.capm (rolling_capm, expected_return, profile)
 tags: [concept, quant, asset-pricing]
 source: claude
 updated: 2026-11-25
@@ -77,7 +77,7 @@ All causal: the value at bar t uses returns up to and including t (`edgewise/qua
 Daily closes for the asset and a benchmark; free (Yahoo, Binance).
 
 ## Used by
-- `edgewise.quant.capm.profile` for a per-symbol beta, alpha, R-squared and residual-volatility read.
+- `lemma.quant.capm.profile` for a per-symbol beta, alpha, R-squared and residual-volatility read.
 - Position sizing and portfolio-beta checks (not wired into `risk.check`; no limit in `config/risk.yaml` is based on beta).
 - [[Linear Algebra for Trading]] (beta as a regression slope), [[Factor Models]], [[Low-Beta Anomaly]], [[Cross-Sectional Momentum]].
 
@@ -102,7 +102,7 @@ Each claim is checked against a source page unless marked `(unverified)`.
 - **Fama and French (2004)**, "The Capital Asset Pricing Model: Theory and Evidence", *Journal of Economic Perspectives* 18(3),
   25-46: conclude the empirical failures invalidate most uses of the model (abstract-level claim; full text not retrieved).
 
-## Measured on Edgewise data (2026-11-25)
+## Measured on Lemma data (2026-11-25)
 Script: `scripts/learn_capm.py`; numbers: `vault/10-Strategies/assets/concepts/learn-capm.json`. Free data only (Yahoo
 daily adjusted, Binance). Each month-end: features from closes up to that close, entry at the next open, forward return
 open to open one month later. First 70% of decision dates in-sample (IS), last 30% out-of-sample (OOS), 95% bootstrap

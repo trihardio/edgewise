@@ -1,0 +1,16 @@
+heavy: 2 jobs are running, waiting for a turn
+fu    0-100: missing 0.01 days 118 sharpe -0.19 | 100-150: missing 0.01 days 0 -
+pr    0-100: missing 0.02 days 455 sharpe -0.51 | 100-150: missing 0.03 days 317 sharpe -0.70
+doi   0-100: missing 0.26 days 1211 sharpe 2.22 | 100-150: missing 0.66 days 1763 sharpe 5.51
+oiq   0-100: missing 0.26 days 1203 sharpe 2.20 | 100-150: missing 0.65 days 1763 sharpe 5.67
+ls    0-100: missing 0.27 days 1195 sharpe 2.22 | 100-150: missing 0.65 days 1744 sharpe 5.62
+tta   0-100: missing 0.39 days 1083 sharpe 2.10 | 100-150: missing 0.71 days 1452 sharpe 4.99
+ttp   0-100: missing 0.39 days 1083 sharpe 2.10 | 100-150: missing 0.71 days 1452 sharpe 4.99
+st    0-100: missing 0.08 days 1228 sharpe -0.65 | 100-150: missing 0.14 days 1046 sharpe -0.48
+sq    0-100: missing 0.08 days 1228 sharpe -0.65 | 100-150: missing 0.14 days 1046 sharpe -0.48
+bs    0-100: missing 0.11 days 1509 sharpe -0.27 | 100-150: missing 0.16 days 1153 sharpe -0.50
+Kfu   0-100: missing 0.01 days 118 sharpe -0.19 | 100-150: missing 0.01 days 0 -
+Kpr   0-100: missing 0.02 days 455 sharpe -0.41 | 100-150: missing 0.03 days 316 sharpe -0.54
+returns_miner_all_corrected = lab_drop/returns_miner_all
+returns_miner_all_corrected_top100 = lab_mask/returns_miner_all
+returns_miner_new_corrected = lab_drop/returns_miner_new

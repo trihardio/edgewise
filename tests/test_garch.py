@@ -12,10 +12,10 @@ from fastapi import FastAPI
 from fastapi.testclient import TestClient
 from scipy import stats
 
-from edgewise.api import lab_garch
-from edgewise.data.market import DataError
-from edgewise.quant import garch as g
-from edgewise.quant.stochastic import garch_var
+from lemma.api import lab_garch
+from lemma.data.market import DataError
+from lemma.quant import garch as g
+from lemma.quant.stochastic import garch_var
 
 P = {"mu": 0.05, "omega": 0.05, "alpha": 0.08, "beta": 0.90}  # persistence 0.98, long-run variance 2.5
 PG = {"mu": 0.05, "omega": 0.04, "alpha": 0.03, "beta": 0.90, "gamma": 0.10, "nu": 6.0}  # persistence 0.98

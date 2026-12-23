@@ -6,10 +6,10 @@ from zoneinfo import ZoneInfo
 import pytest
 from fastapi.testclient import TestClient
 
-import edgewise.api.app as api
-from edgewise.backtest import grade
-from edgewise.forwardtest import brief, broker
-from edgewise.screener import today
+import lemma.api.app as api
+from lemma.backtest import grade
+from lemma.forwardtest import brief, broker
+from lemma.screener import today
 
 KL = ZoneInfo("Asia/Kuala_Lumpur")
 GATES = {"min_days": 30, "min_trades": 30, "max_expectancy_gap_r": 0.3}

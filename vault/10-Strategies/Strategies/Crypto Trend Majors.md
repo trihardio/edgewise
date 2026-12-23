@@ -16,7 +16,7 @@ updated: 2026-12-22
 
 **Rule.** Once a day, hold major coins that have been rising and stay in cash when they have not. The signal is the mean sign of the
 return over three lookbacks (7/14/28 and 28/60/120 days), on three coin lists, all six versions averaged. Sized to 20% yearly
-volatility, at most 1x, never short. Code: `src/edgewise/forwardtest/trend_book.py`; frozen rule: `scripts/research/round18/sleeves/FREEZE_trend.md`.
+volatility, at most 1x, never short. Code: `src/lemma/forwardtest/trend_book.py`; frozen rule: `scripts/research/round18/sleeves/FREEZE_trend.md`.
 
 **Why it is here.** The [[Crypto Flow Book]] earns about nothing extra when alts rise. In 2020-09 to 2023-12 this rule moved against it
 (correlation -0.21), and the two at equal risk had Sharpe 2.20 against 1.66 alone, drawdown 6.4% against 10.0%.

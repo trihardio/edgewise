@@ -252,3 +252,15 @@ Start free, upgrade only where data quality blocks a decision.
   are unreliable:** the app's Yahoo daily open differs from the first traded minute by more than one tick on 21-23% of
   stock-days in 2021-11 to 2023-01 (BBCA 16 of 293 days, TLKM 34 of 277); 39% of the mismatches on liquid names are
   copies of the prior close. Daily highs are off by more than a tick on 8% of liquid days.
+- **Yahoo damaged 22 December 2026** (found 2026-12-23, D-233): no ^JKSE bar at all, and no close for every US name asked (14 of 14), then no bar at all once the next session had opened. The hourly
+  bars were complete. `forwardtest/stock_book.py` repairs both for the paper books; other readers of Yahoo's daily bars drop such a day.
+- **The files in `data/cache/round11_positioning/` tell the future by existing** (found 2026-12-23): a coin has them only for months in the top 100 and the month before. Never use
+  them past rank 100, and treat a missing value as neutral. Details: [[2026-12-23 Strategies round 20]].
+- **Sources new with round 20's paper books** (2026-12-24, D-234; all free, no key):
+  - Telegram's public channel pages `t.me/s/<channel>` (Lookonchain, OnchainLens, ai_9684xtpa) for Team & Fund Exit: about 20 posts a page.
+  - Gate's futures statistics for Big Money Lean. **Gate stamps a day with its start, Binance's live long/short ratio with its end.** Reading a value one day early gives a false +151% a year.
+  - Wikimedia page views for Watched Winners: 10 requests a minute without contact details, so a day's 480 articles take about an hour.
+  - Taiwan: daily prices from `www.twse.com.tw` and `www.tpex.org.tw`, monthly sales from the open data files on `mopsfin.twse.com.tw`. Do not read `mopsov.twse.com.tw`: its
+    robots.txt closes it to scripts (the lab had missed that).
+  - ESPN's public team pages and `api.jolpi.ca` for the matches and races of Kick-off Short. Binance's public margin list gives borrow limits, not whether a coin is left to borrow.
+  - Bybit's stated date of an announcement is often midnight; its publish time was 19 hours later in the median of 50.

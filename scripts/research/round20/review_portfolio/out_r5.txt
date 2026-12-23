@@ -1,0 +1,18 @@
+plan, % a year
+           lab  strict  no_best_year  tested  bayes  half  flow_dead
+flow2    18.1    18.1          14.4    30.5   14.2  11.1        0.0
+lean     14.9    14.9           3.0    39.8   14.9   9.4       14.9
+vote     15.6    15.6          12.8    30.1   15.6   9.8       15.6
+nthree   20.1    20.1          16.6    40.3   20.1  12.1       20.1
+engineA  17.3    17.3          14.9    29.1   17.3  10.7       17.3
+filing   11.0    11.0          10.1    20.5   11.0   7.5       11.0 
+best year since 2022 {'flow2': np.int32(2025), 'lean': np.int32(2026), 'vote': np.int32(2025), 'nthree': np.int32(2025), 'engineA': np.int32(2025), 'filing': np.int32(2025)}
+steady | crash takes 27% of crypto money | one book per exchange, half the money each: Flow Book holds 1.7 dollars per dollar at peak and loses 33% there; Lean 0.8 and 21% | $ for Rp 100m in Vote / Neural Three: [28970, 46781]
+   share of the tested profit, summed daily returns: {'flow2': '21%', 'vote': '20%', 'nthree': '22%', 'engineA': '10%', 'filing': '17%', 'lean': '9%'}
+   self-check: no crash, no failure: simulated 16.2%, by hand about 16.3%
+aggressive | crash takes 55% of crypto money | one book per exchange, half the money each: Flow Book holds 3.5 dollars per dollar at peak and loses 67% there; Lean 1.5 and 43% | $ for Rp 100m in Vote / Neural Three: [31212, 50403]
+   share of the tested profit, summed daily returns: {'flow2': '34%', 'vote': '14%', 'nthree': '15%', 'engineA': '7%', 'filing': '12%', 'lean': '17%'}
+   self-check: no crash, no failure: simulated 24.0%, by hand about 23.9%
+moonshot | crash takes 62% of crypto money | one book per exchange, half the money each: Flow Book holds 3.9 dollars per dollar at peak and loses 75% there; Lean 1.7 and 48% | $ for Rp 100m in Vote / Neural Three: [23710, 38655]
+   share of the tested profit, summed daily returns: {'flow2': '42%', 'vote': '15%', 'nthree': '16%', 'engineA': '8%', 'lean': '19%'}
+   self-check: no crash, no failure: simulated 29.6%, by hand about 29.6%

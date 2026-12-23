@@ -1,0 +1,31 @@
+lab list stop None chain {'cagr': 48.9, 'sharpe': 1.91, 'dd': 18.6, 'yr': {2024: 46.1, 2025: 136.7, 2026: -5.4}} leaders ['rest+ 14d like S', 'team 14d btceth S', 'rest+ 14d like S', 'team 14d btceth S', 'team 14d btceth S', 'rest+ 14d like S']
+lab list stop 0.5 chain {'cagr': 30.9, 'sharpe': 1.57, 'dd': 16.0, 'yr': {2024: 34.9, 2025: 69.1, 2026: -2.4}} leaders ['rest+ 14d like S', 'team 14d btceth S', 'rest+ 14d like S', 'rest+ 14d like S', 'rest+ 14d like S', 'rest+ 14d like S']
+lab list, # fixed stop None chain {'cagr': 2.4, 'sharpe': 0.55, 'dd': 261.9, 'yr': {2024: 42.5, 2025: 133.6, 2026: -67.8}} leaders ['rest+ 14d like S', 'team 14d btceth S', 'rest+ 14d like S', 'team 14d btceth S', 'team 14d btceth S', 'rest+ 14d like S']
+lab list, # fixed stop 0.3 chain {'cagr': 15.7, 'sharpe': 0.87, 'dd': 19.0, 'yr': {2024: 4.1, 2025: 60.3, 2026: -7.6}} leaders ['rest+ 14d like S', 'rest+ 14d like S', 'rest+ 14d like S', 'rest+ 14d like S', 'rest+ 14d like S', 'rest+ 14d like S']
+lab list, # fixed stop 0.5 chain {'cagr': 28.5, 'sharpe': 1.42, 'dd': 18.1, 'yr': {2024: 34.6, 2025: 72.7, 2026: -9.3}} leaders ['rest+ 14d like S', 'team 14d btceth S', 'rest+ 14d like S', 'rest+ 14d like S', 'rest+ 14d like S', 'rest+ 14d like S']
+   without 2025 10.6 | versions above zero 38 of 108 | October to December 2026 -1.8%, December -4.7%
+   weekly t 2.58
+   2x costs {'cagr': 25.1, 'sharpe': 1.26, 'dd': 20.8, 'yr': {2024: 27.2, 2025: 73.4, 2026: -11.7}}
+lab list, # fixed stop 1.0 chain {'cagr': 44.6, 'sharpe': 1.74, 'dd': 23.1, 'yr': {2024: 43.8, 2025: 142.6, 2026: -14.1}} leaders ['rest+ 14d like S', 'team 14d btceth S', 'rest+ 14d like S', 'team 14d btceth S', 'team 14d btceth S', 'rest+ 14d like S']
+simple form, stop 50% {'cagr': 32.5, 'sharpe': 1.49, 'dd': 22.3, 'yr': {2022: 0.0, 2023: 21.1, 2024: 59.2, 2025: 73.6, 2026: -6.3}} | 2x {'cagr': 27.9, 'sharpe': 1.32, 'dd': 23.4, 'yr': {2022: 0.0, 2023: 19.5, 2024: 49.4, 2025: 67.6, 2026: -9.1}} | a day late {'cagr': 22.5, 'sharpe': 1.12, 'dd': 28.3, 'yr': {2022: 0.0, 2023: 16.8, 2024: 57.0, 2025: 61.1, 2026: -22.9}}
+Traceback (most recent call last):
+  File "scripts/research/round20/review_insider_crypto/r9_final.py", line 29, in <module>
+    R["moved dates"].append(sc(prep(x)))
+                               ~~~~^^^
+  File "scripts/research/round20/review_insider_crypto/r6_team.py", line 28, in prep
+    E["i"] = G.searchsorted((E.t + pd.Timedelta(minutes=wait)).to_numpy())
+             ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ".venv/lib/python3.13/site-packages/pandas/core/base.py", line 1679, in searchsorted
+    result = values.searchsorted(value, side=side, sorter=sorter)
+  File ".venv/lib/python3.13/site-packages/pandas/core/arrays/_mixins.py", line 316, in searchsorted
+    npvalue = self._validate_setitem_value(value)
+  File ".venv/lib/python3.13/site-packages/pandas/core/arrays/datetimelike.py", line 705, in _validate_setitem_value
+    value = self._validate_listlike(value)
+  File ".venv/lib/python3.13/site-packages/pandas/core/arrays/datetimelike.py", line 700, in _validate_listlike
+    value = value.as_unit(self.unit, round_ok=False)  # type: ignore[attr-defined]
+  File ".venv/lib/python3.13/site-packages/pandas/core/arrays/datetimelike.py", line 1982, in as_unit
+    new_values = astype_overflowsafe(self._ndarray, dtype, round_ok=round_ok)
+  File "pandas/_libs/tslibs/np_datetime.pyx", line 429, in pandas._libs.tslibs.np_datetime.astype_overflowsafe
+  File "pandas/_libs/tslibs/np_datetime.pyx", line 483, in pandas._libs.tslibs.np_datetime.astype_overflowsafe
+  File "pandas/_libs/tslibs/np_datetime.pyx", line 738, in pandas._libs.tslibs.np_datetime._astype_overflowsafe_to_smaller_unit
+ValueError: Cannot losslessly cast '1681309705735044074 ns' to us

@@ -23,7 +23,17 @@ def panel(venue="binance"):
         x = pd.read_parquet(T / f"p4_{k}.parquet", columns=n).astype("float32")
         x.index = x.index.tz_localize(None).astype("datetime64[ns]")
         x.columns = [re.sub(r"^1(?:000)+", "", c.split(":")[1][:-4]) for c in x.columns]
-        out.append(x.loc[:, ~x.columns.duplicated()])
+        x = x.loc[:, ~x.columns.duplicated()]
+        p = D / f"dec_{k}.parquet"
+        if p.exists():  # December 2026 from the live API; the last days of the archive are replaced
+            d = pd.read_parquet(p)
+            d.index = d.index.astype("datetime64[ns]")
+            d.columns = [re.sub(r"^1(?:000)+", "", c[:-4]) for c in d.columns]
+            if k == "fund":  # paid by whoever held the bar that ends then, as in the archive
+                d = d.groupby((d.index - pd.Timedelta("1s")).floor("4h")).sum(min_count=1)
+            d = d.loc[:, ~d.columns.duplicated()].reindex(columns=x.columns)
+            x = pd.concat([x[x.index < d.index[0]], d]).astype("float32")
+        out.append(x)
     return out
 
 

@@ -12,7 +12,7 @@ if __name__ == "__main__":
         J, c, f = codes[a]; one = G_[tt[a]]; x = J[(c == cell(one, sd, mc, m)) & (f < .03) & (LAST[J] > k)]; pools.append(x if len(x) else np.array([j]))
     rng = np.random.default_rng(1); o = []
     for n in range(60):
-        jj = np.array([x[rng.integers(len(x))] for x in pools]); s = sim(jj, P2.k.values, H_, fee=F3, hedge="one"); r = s["ret"][m0]; o.append((100 * (np.prod(1 + r) ** (252 / len(r)) - 1), r.mean() / r.std() * 252 ** .5))
+        jj = np.array([x[rng.integers(len(x))] for x in pools]); s = sim(jj, P2.k.values, H_, fee=F3, hedge="one", **SZ); r = s["ret"][m0]; o.append((100 * (np.prod(1 + r) ** (252 / len(r)) - 1), r.mean() / r.std() * 252 ** .5))
         if n % 20 == 19: q = np.array(o); print(n + 1, "random books: cagr mean %.1f sd %.1f max %.1f | sharpe mean %.2f max %.2f" % (q[:, 0].mean(), q[:, 0].std(), q[:, 0].max(), q[:, 1].mean(), q[:, 1].max()), flush=True)
     r = pd.Series(ch, days[t]); y = r.groupby(pd.DatetimeIndex(r.index).year).apply(lambda v: np.prod(1 + v) - 1); print("chain without its best year %.1f%% a year" % (100 * (np.prod(1 + y.drop(y.idxmax())) ** (1 / (len(y) - 1)) - 1)), "| beta to IWM %.2f SPY %.2f" % (np.polyfit(B["IWM"][t], ch, 1)[0], np.polyfit(B["SPY"][t], ch, 1)[0]))
     d = S["trades"]; d["tot"] = d.pnl + d.hpnl; n = d.groupby("j").tot.sum().sort_values(); print("names", len(n), "without the best 10 names: sum %.0f%% of %.0f%%" % (100 * n.iloc[:-10].sum(), 100 * n.sum()), "| win rate %.1f%% entry days %d weeks %d" % (100 * (d.tot > 0).mean(), d.k.nunique(), (d.k // 5).nunique()))

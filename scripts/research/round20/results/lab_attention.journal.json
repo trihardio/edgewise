@@ -1,0 +1,61 @@
+{
+ "summary": "Wikipedia page views do not work as a signal alone, but they sort winners. A rise that people look up tends to go on; one nobody reads tends to stall. Buying looked-up winners in IDX, coins and US stocks made 17.8% a year from April 2019 to December 2026, Sharpe 1.27, worst fall 15.4%, after costs at 1x. The same books without attention made 13.4%. Tier: WIN with a warning. Two fresh tests failed (IDX 2008-13, Korea), and November 2024 alone made 31%. Without the best 6 of 93 months, 6.7% a year is left. Peak attention does not mark the end, and the short filter is dead.",
+ "trials": 7358,
+ "survivors": [
+  {
+   "name": "Watched Winners (IDX + coins + US)",
+   "tier": "WIN",
+   "rule": "Views = Wikipedia page views per article, hours up to 19:59 UTC of day t (out by 23:40 UTC). Attention measures, as logs, ranked across the day's list: a3 = last 3 days against the same weekdays of the past 8 weeks; a28 = 28 days against the 84 before; yoy28 = 28 days against a year ago; mix = their average. IDX (idx3.py, 640 versions): close at a 250-day or 50-day high, or a day gain above 2.5 standard deviations, or either of the last two; attention rank above 0.6 or 0.8; 5 or 10 equal slots; buy next open; leave after 5, 10 or 21 sessions or at the first close under the 20 or 50-day average; with or without more than half of stocks above their average; median value above Rp 2bn a day. Coins (coin6.py, 288 versions): Binance perps with an article, 20 or 50-day high or a 2.5 deviation day, attention rank above 0.5 or 0.7, hold 3, 7 or 14 days, cap 10% or 20% a coin, with or without BTC above its 100-day average, traded at 00:00 UTC. US (us_book.py, 360 versions): stocks above $1bn, top 5, 10 or 20% by past return (126 days, 252 less 21, return over volatility, or nearness to the 52-week high), of those the third or fifth with the fastest growing attention, held 5, 21 or 63 days in daily parts, next open. Each January every market takes the five versions with the best Sharpe on all earlier days (IDX also reads 2008-13), equal money. Between markets: monthly, inverse 126-day volatility, 0.1% on money moved; a market trades only while the average of all its versions has earned money on all earlier days (keeps Korea out every year). Long only, 1x.",
+   "rolling_cagr_pct": 17.8,
+   "sharpe": 1.27,
+   "max_dd_pct": 15.4,
+   "win_rate_pct": null,
+   "avg_r": null,
+   "independent_days": 2015,
+   "years": "2019 (from April) +4, 2020 +13, 2021 +22, 2022 -12, 2023 +19, 2024 +58, 2025 +35, 2026 (to 18 December) +10. 2x cost 15.2% a year; without 2024 12.8%; coins and US views a day late 15.1%; Korea forced in 14.8%, Sharpe 1.18, fall 18.9; buy and hold of the same markets 10.4%, Sharpe 0.76, fall 36.3; SPY 14.8%, Sharpe 0.81. 1.5x at 6% financing 23.2%, fall 23%; 2x 28.3%, fall 33%, 3% chance of a halving in 3 years.",
+   "weakness": "Attention did not beat another stock's attention on IDX 2008-13 (Sharpe 0.56 against 0.56) and the rule fails in Korea 2016-26. GDELT news counts give the same sign but beat luck in only 3 of 4 draws. November 2024 alone made 31%; without the best 6 of 93 months 6.7% a year is left; 2019-22 gave 6.5% a year. The way of joining the markets and the rule that drops Korea were settled after seeing the parts. The coin part's attention beats luck only 72% of the time. IDX prices before 2020 hold survivors only. The joined shuffle test (99.8%) used 40 draws a market and fewer versions. No trade win rate was measured: 58% of months were up. The coin series ends 30 November 2026, so the December 2026 days hold no coin returns.",
+   "same_as": "us_leverage/returns_leveraged_engine_B.csv, daily 0.33, weekly 0.45 (same.py: different). The coin part alone is the same bet as round 19 rotation: weekly 0.73.",
+   "live_source": "datasets.wikistat on the public ClickHouse playground (hourly, 2-3.5 hours late, no account), or the official Wikimedia hourly dumps with the same counts. Prices from the app's IDX, Binance and US feeds. The article lists need a refresh about twice a year.",
+   "returns_csv": "scripts/research/round20/attention/returns_watched_winners_3m.csv",
+   "code": "scripts/research/round20/attention/watch.py"
+  }
+ ],
+ "dead": [
+  "Attention jump before price, coins (Wikipedia): gross Sharpe about 1.1, 0.4 after costs, loses in 2026",
+  "Attention jump before price, US large caps: 2-3% a year before costs; long-short net Sharpe 0.36, 0.1 in the second half",
+  "Views as a clock for BTC, ETH and alts: rolling Sharpe -0.07, -0.44, -0.19",
+  "Selling winners at peak attention: better in only 8 of 32 IDX books and 0 of 9 coin books",
+  "Short filter, coins: 120 versions, median Sharpe about -0.2, rolling best five 4.8% a year",
+  "Short filter, US: losers nobody reads fall most, not the watched ones; long read winners and short unread winners makes 2.7% a year, Sharpe 0.28 after costs",
+  "GDELT news volume per US company as the filter: +0.8% a year over all winners, beats luck in 75% of 40 draws; rising tone costs 2.1% a year",
+  "Hacker News mentions of US companies as the filter: +0.4% a year, difference Sharpe 0.11",
+  "Korea replication, 579 stocks with an article, 2016-26: rolling 1.9% a year against 3.8% for random picks",
+  "IDX 2008-13 replication with the old page counts: Sharpe 0.56 against 0.56 +- 0.22 with another stock's attention",
+  "SPY clock on crisis articles: the effect was the school calendar; a placebo of wheat and coffee articles did the same",
+  "Country ETFs by GDELT tone, conflict and attention: rolling Sharpe -0.42",
+  "US company website traffic (Umbrella DNS rank): net Sharpe 0.2 or less",
+  "GitHub activity and DNS traffic for coins: 288 versions, median Sharpe -0.05, rolling -0.2",
+  "Attention breadth as the IHSG switch: median Sharpe 0.13 to 0.67 against 0.80 for price breadth",
+  "Coins with an article against coins without: rolling 4.1% a year, random articles did better in 69% of draws",
+  "US price jumps without news or attention: 10-50 bp afterwards, under cost",
+  "Hedging the joint book with BTC and SPY: Sharpe falls from 1.27 to 0.90; a SPY 200-day switch on US winners: 0.84 to 0.65"
+ ],
+ "faults": [
+  "Lab code, fixed: idx3.sim rounded IDX lots with 100/ratio instead of 100*ratio; results rerun, small effect",
+  "Lab code, fixed: joint.py sum crashed on a wrongly shaped mask, so the joined luck check had never been read",
+  "Lab labels: the IDX and Korea grids hold 640 versions, while older logs, notes and docstrings say 480",
+  "Data: IDX prices before 2020 hold only stocks that still exist",
+  "Data: GDELT copy has 17 days in 2025 with no articles, about 20 thin days since 2015, and daily volume falling from 40,000 to 14,000 matched mentions; English only",
+  "Data: github_events stars fade out in the default ClickHouse copy from May 2026",
+  "Data: the coin panel ends 30 November 2026, so the December 2026 fresh check covers IDX and US only",
+  "Job queue: a network download or a job that waits on nothing can sit for many minutes; small checks waited up to 10 minutes behind other labs"
+ ],
+ "next": [
+  "Reviewer: rebuild the US part first. It has the strongest attention evidence (real beat all 40 shuffles) and the simplest rule",
+  "Paper: if Watched Winners goes live beside round 19 rotation, count the coin slice once (weekly correlation 0.73) or run only IDX and US",
+  "Another fresh market with real momentum and free prices that include dead companies (Japan and Taiwan are already on disk in asia_stocks), to settle whether Korea or IDX is the exception",
+  "Use attention as a veto instead of a pick: skip winners whose readers fall (they trail the US list by 2-6% a year), which trades less than holding only the most read third",
+  "Reddit counts through Arctic Shift, which was down on 23 December, as a third separate measure of attention",
+  "Extend the coin panel through December 2026 and read the first fresh month of the joint book"
+ ]
+}

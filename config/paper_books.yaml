@@ -533,3 +533,160 @@ idx-quarter-opener:
     2024: 17.1
     2025: 26.7
     2026: 21.8
+us-winter-shield:
+  name: Winter Shield
+  round: 20
+  review: HOLDS
+  what: Buys US funds that trade below the value of what they hold, smaller when markets are rough, and with borrowed money from mid-December to mid-February.
+  warning: Plan on about 19% a year. It borrows up to double in winter and lost 8% in 2022. The same bet as Snapback Shield and Discount Snapback, so count them as one.
+  years:
+    2006: 43
+    2007: 19
+    2008: 2
+    2009: 27
+    2010: 13
+    2011: 15
+    2012: 55
+    2013: 33
+    2014: 36
+    2015: 18
+    2016: 25
+    2017: 29
+    2018: 7
+    2019: 32
+    2020: 11
+    2021: 53
+    2022: -8
+    2023: 20
+    2024: 25
+    2025: 12
+    2026: 20
+us-snapback-shield:
+  name: Snapback Shield
+  round: 20
+  review: HOLDS
+  what: Buys US funds that trade below the value of what they hold, and holds less of them when markets are rough. It never borrows.
+  warning: The same funds as Winter Shield, without the borrowed money. At double costs it made 12% a year, and the real spreads seen on 23 December were wider than tested.
+  years:
+    2006: 34
+    2007: 14
+    2008: -1
+    2009: 24
+    2010: 10
+    2011: 10
+    2012: 32
+    2013: 18
+    2014: 24
+    2015: 11
+    2016: 22
+    2017: 20
+    2018: 2
+    2019: 22
+    2020: 7
+    2021: 37
+    2022: 1
+    2023: 15
+    2024: 24
+    2025: 8
+    2026: 12
+crypto-team-fund-exit:
+  name: Team & Fund Exit
+  round: 20
+  review: WEAKER
+  what: Shorts a coin when its own team, a fund or a market maker is seen sending it to an exchange, with bitcoin and ether bought against it.
+  warning: 2026 is a losing year (-6%). It closes a short that has risen 50%, and without that stop one coin would have emptied the account in April 2026.
+  years:
+    2023: 21.1
+    2024: 59.2
+    2025: 73.6
+    2026: -6.3
+crypto-kickoff-short:
+  name: Kick-off Short
+  round: 20
+  review: HOLDS
+  what: Shorts the coins of football clubs around their matches, when buyers rush in before kick-off and leave after it.
+  warning: Very small. At today's borrow limits it earns about $1,000 a year, 21% on its $5,000 account. Nobody can see whether the coins can be borrowed on a match night.
+  years:
+    2024: 26.9
+    2025: 38.8
+    2026: 30.2
+tw-sales-main:
+  name: Taiwan Sales, main board
+  round: 20
+  review: HOLDS
+  what: Once a month, buys ten companies on Taiwan's main stock exchange whose monthly sales have just jumped, one day after all sales are public.
+  warning: It fell 61.7% in 2008, so be ready to see more than half the money gone. Plan on 15 to 18% a year. The same bet as Taiwan Sales, second board, so with real money both share one budget.
+  years: {2007: 44, 2008: -44, 2009: 146, 2010: 24, 2011: -28, 2012: 12, 2013: 73, 2014: 31, 2015: 7, 2016: 43, 2017: 24, 2018: 3, 2019: 21, 2020: 41, 2021: 50, 2022: -12, 2023: 110, 2024: 70, 2025: 14, 2026: 15}
+tw-sales-tpex:
+  name: Taiwan Sales, second board
+  round: 20
+  review: HOLDS
+  what: The same monthly sales rule on Taiwan's second board (TPEx), with twenty smaller companies from January 2027.
+  warning: A long shot. It fell 42.7% at its worst, and holding Taiwan's market with borrowed money would have earned about the same. The same bet as Taiwan Sales, main board, so with real money both share one budget.
+  years: {2015: 12, 2016: 20, 2017: 54, 2018: -3, 2019: 46, 2020: 71, 2021: 68, 2022: -13, 2023: 61, 2024: 26, 2025: 23, 2026: 7}
+crypto-big-money-lean:
+  name: Big Money Lean
+  round: 20
+  review: HOLDS
+  what: Each day, follows the exchanges' biggest traders where they lean against the crowd, half in coins they buy and half in coins they sell.
+  warning: Plan on 10 to 30% a year. Most of the tested profit came from young coins since October 2025, and it has lost 7.5% since 1 October 2026.
+  years:
+    2024: -3.9
+    2025: 60.7
+    2026: 84.9
+crypto-upgrade-fade:
+  name: Upgrade Fade
+  round: 20
+  review: HOLDS
+  what: Shorts a coin around the hour of its network upgrade, when the good news is already in the price.
+  warning: Plan on 5 to 10% a year. At double costs the test made 8% with a 40% fall.
+  years:
+    2022: 18.2
+    2023: 36.6
+    2024: 20.7
+    2025: -0.9
+    2026: 21.3
+crypto-prize-fade:
+  name: Prize Fade
+  round: 20
+  review: HOLDS
+  what: Shorts young coins around the start and end of exchange trading contests, when the prize hunters leave.
+  warning: Watch it, do not fund it. It lost 15% in 2026, and without 2025 it hardly earned. The first test was too kind and has been corrected down.
+  years:
+    2023: 0.1
+    2024: 18.8
+    2025: 167.8
+    2026: -14.7
+us-filing-drift:
+  name: Filing Drift
+  round: 20
+  review: HOLDS
+  what: Buys small US companies ($50 to 300 million) for a month after a quarterly report that a model ranks among the best, twenty at most.
+  warning: Trading cost decides it. At double costs the test was no better than holding the US index, and the true costs of such small stocks are not known yet.
+  years:
+    2016: 29
+    2017: 23
+    2018: -10
+    2019: 9
+    2020: 33
+    2021: -1
+    2022: 16
+    2023: 28
+    2024: 17
+    2025: 40
+    2026: 37
+watched-winners:
+  name: Watched Winners
+  round: 20
+  review: HOLDS
+  what: Buys winning stocks and coins in Indonesia, the US and crypto when more people start reading about them on Wikipedia.
+  warning: Plan on about 14% a year. The reading figures themselves added little, so most of it is simply buying winners. The coin part is close to Coin Rotation.
+  years:
+    2019: 4
+    2020: 24
+    2021: 18
+    2022: -11
+    2023: 24
+    2024: 43
+    2025: 34
+    2026: 3

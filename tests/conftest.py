@@ -24,3 +24,11 @@ def _own_brief_logs(tmp_path, monkeypatch):
 
     monkeypatch.setattr(tournament, "LOG", tmp_path / "brief-shadow.csv")
     monkeypatch.setattr(crypto_hourly, "REACH", tmp_path / "crypto-hourly-reach.csv")
+
+
+@pytest.fixture(autouse=True)
+def _small_exchange(monkeypatch):
+    """Tests trade on made-up exchanges of a few coins. The real Binance has hundreds, and there a short price list is an error."""
+    from lemma.forwardtest import flow_book
+
+    monkeypatch.setattr(flow_book, "MIN_LISTED", 1)

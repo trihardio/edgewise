@@ -8,7 +8,7 @@
 import { Brain, Check, FileText, FolderSearch, Globe, ListChecks, PenLine, Search, Square, Terminal, Users, Wrench, X, type LucideIcon } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import type { Bot } from '../api'
-import { catches, current, focusOf, inWords, lanes, lately, notesTouched, phases, prettySub, tally, type Lane, type Phase, type Step, type StepKind } from './live'
+import { catches, current, focusOf, inWords, lanes, lately, notesTouched, phases, plainRows, prettySub, tally, type Lane, type Phase, type Step, type StepKind } from './live'
 import { fmtDuration, stopRun, useNow, type Run } from './runs'
 import { BrainTrail } from './BrainTrail'
 import { DocReader } from './DocReader'
@@ -51,7 +51,7 @@ export function StepList({ steps, follow = false }: { steps: Step[]; follow?: bo
             <span className="act-what">
               {s.sub && <em className="act-sub">{prettySub(s.sub)}</em>}
               <span className="act-label">{s.label}</span>
-              {s.detail && <span className="act-detail mono mute">{s.detail}</span>}
+              {s.detail && <span className="act-detail mono mute" title={s.target}>{s.detail}</span>}
             </span>
             <span className="act-state">
               {s.status === 'running' ? <i className="act-spin" role="img" aria-label="in progress" />
@@ -224,7 +224,7 @@ export function Activity({ run, bot, avatar }: { run: Run; bot?: Bot; avatar?: s
   const stopped = run.status === 'error' && (run.error ?? '').startsWith('You stopped')
   const title = running ? (cur ? inWords(cur) : 'Getting started') : run.status === 'done' ? 'Finished' : stopped ? 'Stopped' : 'Failed'
   const done = running ? lately(run.steps) : []
-  const own = cur?.kind === 'write' ? cur.out?.lines?.map((l) => l.replace(/^[#>*\-\s]+/, '')).filter(Boolean) : undefined
+  const own = cur?.kind === 'write' ? plainRows(cur).map((r) => r.text) : undefined
   const toWrite = own?.length ? own : [run.task.slice(0, 200), ...lately(run.steps, 8).reverse()] // the writing scene's words
   return (
     <section className="act" aria-label="What the bot is doing right now" data-running={running || undefined}>

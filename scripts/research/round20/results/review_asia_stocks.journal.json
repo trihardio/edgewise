@@ -1,0 +1,24 @@
+{
+ "verdicts": [
+  {
+   "name": "tw_sales_main (Taiwan monthly sales, main board)",
+   "verdict": "HOLDS",
+   "rebuilt_cagr_pct": 25.6,
+   "rebuilt_sharpe": 1.05,
+   "rebuilt_max_dd_pct": 61.7,
+   "rebuilt_years": "2007:44 2008:-44 2009:146 2010:24 2011:-28 2012:12 2013:73 2014:31 2015:7 2016:43 2017:24 2018:3 2019:21 2020:41 2021:50 2022:-12 2023:110 2024:70 2025:14 2026:15",
+   "corrected_returns_csv": "scripts/research/round20/review_asia_stocks/returns_tw_sales_main_corrected.csv",
+   "why": "Rebuilt from the written rule and raw files before I opened the lab's code: 25.6% against the lab's 22.2%, daily correlation 0.96, and 19 of its 20 December 2026 names. The gap comes from small lab conventions, two of them faults that cost it return: six-month momentum on unadjusted prices, and stocks halted on the fill day booked as gone at -30%. The CSV is my rebuild with dead names' real sales added and late filers removed from 2026; no repair was needed to save the claim.\n\nPlan on about 15-18% a year, not 22-26%. The six facts were chosen after seeing 2012-2026. When each January also picks its facts from earlier months only, the chain makes 15.1% (four facts) or 18.2% (six). In 2007-2011, which the lab had not seen when it fixed the facts, my book made 12.2% a year.\n\nAttacks:\n- Dead companies: real sales for 214 of 228 missing names (FinMind) move the chain only from 26.2% to 25.7%.\n- Costs doubled, same yearly choices: 17.9%. Half a percent worse on every fill: 17.2%. Filled at the day's average price: 24.7%. Without 2009: 21.5%.\n- Best of 100 random books with the same turnover: 6.8%, against 25.3% for the 20-name version.\n- Stocks trading over TWD 200m a day: 15.3% with a 74% fall.\n- Market: the lab compared itself with TAIEX without dividends. With dividends, 0050 at the same swings made 24.9% from 2015 against 24.8% for the lab's book, a tie. Over 2007-2026 the lab's book leads, 22.5% against 16.7% (dividends assumed at 3.7% a year).\n- The 200-day brake holds up: 22.3%, Sharpe 1.11, fall 30%. It was looked at after the result.\n\nFix before paper: from January 2026 insurers and groups that own one may publish sales until the 15th, so leave them out of the ranking on the 11th (about 2 points in 2026). A search result shows an Interactive Brokers minimum of TWD 80 an order; at 20 names the return is 19.1% on a TWD 300,000 account and 24.2% on 1m. It is one bet with the TPEx book, so give both one risk budget.\n\nNot checked: stocks under trading restrictions, account access for an Indonesian resident, the 21% dividend tax for a private person, and original sales pages beyond the one the lab compared."
+  },
+  {
+   "name": "tw_sales_tpex (same rule, second board)",
+   "verdict": "HOLDS",
+   "rebuilt_cagr_pct": 28.2,
+   "rebuilt_sharpe": 1,
+   "rebuilt_max_dd_pct": 42.7,
+   "rebuilt_years": "2015:12 2016:20 2017:54 2018:-3 2019:46 2020:71 2021:68 2022:-13 2023:61 2024:26 2025:23 2026:7",
+   "corrected_returns_csv": "scripts/research/round20/review_asia_stocks/returns_tw_sales_tpex_corrected.csv",
+   "why": "The independent rebuild makes 28.2% against the lab's 25.7%, daily correlation 0.97, and 38 of its 40 December 2026 names. It holds as a MOONSHOT, not a WIN. The CSV is my rebuild with dead names' real sales added and late filers removed from 2026.\n\nThe lab did not use this board to choose the facts, and picking them on earlier years only still gives 27.7-27.8%.\n\nAttacks:\n- Dead companies with their real sales: 28.3%, against 26.9% without them.\n- Costs doubled, same yearly choices: 21.7%. Half a percent worse on every fill: 21.1%. Filled at the day's average price: 26.8%. Without 2020: 25.0%. Without the six best months: 16.7%.\n- Best of 100 random books with the same turnover: 12.0%, against 32.6% for the 20-name version.\n- Stocks trading over TWD 200m a day: 23.5%.\n\nWeak point: most of it can be matched by holding the market with leverage. With dividends, 0050 at the same swings made 28.5% from 2015 against 26.5% for the lab's book, and 27.7% against 28.9% for mine. From 2021 the market at those swings was well ahead (about 36% against 27%). The 200-day brake does not help (19.8%, fall 43%).\n\nIt is the same bet as the main-board book (lab: 0.78 daily), so give both one risk budget. The 40-name version needs a larger account because of the TWD 80 minimum an order (from a search result): 12.8% a year on TWD 300,000, 23.4% on 1m, 26.6% on 3m.\n\nNot checked: odd lots on TPEx, stocks under trading restrictions, account access for an Indonesian resident, and the 21% dividend tax for a private person."
+  }
+ ]
+}

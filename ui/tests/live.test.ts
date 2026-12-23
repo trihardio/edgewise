@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { applyEvent, catches, current, finishAll, focusOf, inWords, lanes, lately, notesTouched, phases, tally, type LiveEvent, type Step } from '../src/desk/live.ts'
+import { applyEvent, catches, current, finishAll, focusOf, inWords, lanes, lately, notesTouched, phases, plainHead, plainRows, plainText, tally, type LiveEvent, type Step } from '../src/desk/live.ts'
 
 const run = (events: LiveEvent[]) => events.reduce<Step[]>((steps, ev, i) => applyEvent(steps, ev, 1000 + i), [])
 const step = (id: string, kind: 'read' | 'crawl' = 'read', sub: string | null = null): LiveEvent =>
@@ -175,4 +175,38 @@ test('the web holds each site once: found, then read, then the one open now; a p
   ])
   assert.deepEqual(catches(s), [{ label: 'reuters.com', state: 'read' }, { label: 'idx.co.id', state: 'found' }, { label: 'kontan.co.id', state: 'now' }])
   assert.deepEqual(catches(s, 2).map((c) => c.label), ['reuters.com', 'kontan.co.id']) // the unopened one makes room
+})
+
+const texts = (kind: Step['kind'], lines: string[], target = '', start?: number) => plainRows({ kind, target, out: { lines, start } }).map((r) => r.text)
+
+test('a search in a data file shows the headline, its source and a date, never the code around them', () => {
+  const rows = texts('scan', ['54: "title": "BBRI bagi dividen interim",', '55: "published": 1798012570,', '56: "source": "CNBC Indonesia",', '57: "about": true', '58: },'], '"(title|source|published|about)":')
+  assert.equal(rows[0], 'BBRI bagi dividen interim')
+  assert.match(rows[1], /^Published: 2\d Dec 2026/)
+  assert.deepEqual(rows.slice(2), ['CNBC Indonesia'])
+  assert.deepEqual(plainHead({ kind: 'scan', target: '"(title|source|published|about)":', detail: '' }), { name: 'title, source, published, about', place: '' })
+})
+
+test('a command shows no command line, and only the readable part of its answer', () => {
+  assert.equal(plainHead({ kind: 'compute', target: '.venv/bin/python -m lemma pack IDX:BBRI', detail: '' }).name, '')
+  assert.deepEqual(texts('compute', ['{', '  "last_price": 2990,', '  "verdict": "Hold",', '  "raw": null', '}', 'import json', 'BBRI closed at 2,990, down 0.33%']),
+    ['Last price: 2990', 'Hold', 'BBRI closed at 2,990, down 0.33%'])
+  assert.deepEqual(texts('compute', ['{}', '[', '];']), [])
+})
+
+test('a match names its note, a file list names the files, and a note loses its marks', () => {
+  assert.deepEqual(plainRows({ kind: 'scan', target: 'GARCH', out: { lines: ['vault/30-Research/GARCH forecasts, measured.md:14:- **Range** is [[Volatility|easier]] than `direction`', 'vault/20-Markets/IDX.md'] } }),
+    [{ text: 'Range is easier than direction', from: 'GARCH forecasts, measured' }, { text: 'IDX' }])
+  assert.deepEqual(texts('read', ['---', 'tags: [x]', '---', '# Lot size', '', '| Market | Lot |', '|---|---|', '| IDX | 100 |', '```', 'x = 1', '```'], '/a b/vault/20-Markets/Lots.md', 1), ['Lot size', 'Market · Lot', 'IDX · 100'])
+  assert.deepEqual(plainHead({ kind: 'read', target: '/a b/vault/10-Strategies/Concepts/Lots.md', detail: '' }), { name: 'Lots', place: 'Strategies, Concepts' })
+})
+
+test('data and code files give sentences, not keys and brackets', () => {
+  assert.deepEqual(texts('read', ['name: Turtle breakout', 'stop_pct: 8', 'enabled: true', 'rules:', '  - Close above the 20-day high'], 'strategies/turtle.yaml'), ['Turtle breakout', 'Stop pct: 8', 'Close above the 20-day high'])
+  assert.deepEqual(texts('read', ['import os', '# Fees are charged both ways.', 'def f(x):', '    return x * 2'], 'src/lemma/costs.py'), ['Fees are charged both ways.'])
+})
+
+test('ordinary prose is left as it was written', () => {
+  for (const t of ['Buy/sell pressure rose at 10:30 (up 3%).', 'Verdict: hold, because price is below the 200-day average.', '5 of 7 banks beat the index', "It's a \"wait\" for now"]) assert.equal(plainText(t), t)
+  assert.deepEqual(texts('crawl', ['Verdict: hold, for now.', '2026-12-23 was quiet.']), ['Verdict: hold, for now.', '2026-12-23 was quiet.'])
 })

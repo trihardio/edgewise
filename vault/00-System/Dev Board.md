@@ -5,8 +5,8 @@ tags: [system, dev]
 ---
 
 ## Inbox
-- [ ] Crypto strategy from the insider data (whales, exchange flows, smart money, holders), as lab `insider_crypto` of round 20. Asked by Rassam 2026-12-23; details in [[Handoff]].
-- [ ] Pop-up with a ding, 10 to 15 seconds, only for top events: "CPI in 10 minutes", "PPI in 10 minutes", something big in the insider data. Asked by Rassam 2026-12-23; details in [[Handoff]].
+- [x] Crypto strategy from the insider data (whales, exchange flows, smart money, holders), as lab `insider_crypto` of round 20. Asked by Rassam 2026-12-23; details in [[Handoff]].
+- [x] Pop-up with a ding, 10 to 15 seconds, only for top events: "CPI in 10 minutes", "PPI in 10 minutes", something big in the insider data. Asked by Rassam 2026-12-23; details in [[Handoff]]. Built the same day (D-229), seen live before the PCE release.
 - [ ] Show the 25 round 19 accounts in the app: `books` in `GET /api/forward-bot` (D-220), WIN and MOONSHOT apart; the redesign tab has the details
 - [ ] 1 January 2027: confirm IDX's price limits in `config/markets.yaml`; redo the 2027 picks of Flow machine and the rotation books (commands in `scripts/research/round19/STATE.md`)
 - [ ] 31 March 2027: refit the ML models (`wiring_ml/train.py 2027Q2`), or the ML book and Winner picker stop with an error; the same each quarter
@@ -139,11 +139,13 @@ tags: [system, dev]
 
 
 ## Done
+- [x] Round 20 finished (D-234), 2026-12-24: eighteen strategies on paper and in the Strategy Tester, two of them from the insider data (Big Money Lean, Team & Fund Exit). Three weak spots in shared paper code fixed. Waits for Rassam: a free api.data.gov key for the Physical book, if they want it.
+- [x] Seven round 20 strategies on paper and in the Strategy Tester (D-233), 2026-12-23. Two old faults that could have moved paper accounts are fixed. Open: the round itself is still running
 - [x] A moving stage while a Desk bot works: spider web, book, brain, columns, quill, helpers (D-231), 2026-12-23. One real News Desk run watched on it; it also drew the answer's chart
 - [x] Dictated prompts and skills (D-225), 2026-12-23: a short read-back of long prompts, Claude picks skills by itself, new `/round` and `/progress`. Neither skill has run yet
 - [x] Second round on the red look (D-222), 2026-12-23: less red, a gutter inside panels, Theo is now Pip with a freely resizable panel, brief gaps filled, a research file for every IDX stock
 - [x] Talk to the Desk's bots, screens that open from the last saved answer, and the waiting picture (D-227), 2026-12-23. Open: try the mic in the desktop app and on Windows
-- [x] The downloaded app updates itself (D-223), 2026-12-23: a 15 MB archive on every push to main, asked for at launch. `v2026.12.23` is the first zip with the updater. Open: the repo stays private until Rassam makes it public ([[Handoff]])
+- [x] The downloaded app updates itself (D-223), 2026-12-23: a 15 MB archive on every push to main, asked for at launch. `v2026.12.23` is the first zip with the updater. The repo is public since 2026-12-23, and the update check works without a login (D-230)
 - [x] Red terminal look, thinking bots on Opus 5.6, fast Strategy Tester (D-219), 2026-12-22, released in `539f313`: command line, function strip, hero drawn from live watchlist prices, tiled panes; 19 bots and subagents moved to Opus; strategy list, grades and batch history kept in memory (`core/memo.py`)
 - [x] Round 19 (D-220, D-221), 2026-12-22 to 23: [[2026-12-22 Strategies round 19]]. 25 strategies on paper, the 20 old IDX near misses closed at the open of 23 December, Polymarket price history repaired, bot prompts and memory back without the old strategy limits
 - [x] UI redesign and bot thinking (D-216), 2026-12-22: graphite look, new opening, four menus, Today, Explain mode with a glossary, a Desk that starts from a question, sharper prompts for all 12 bots. Rules: `ui/DESIGN.md`

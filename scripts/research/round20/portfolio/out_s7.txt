@@ -1,0 +1,24 @@
+          name    money  gross   yr   sr   dd   wm  exbest   x2               years  plan   lo  bad  half  halfwrong  best  bestdead
+       round19 38/40/22    3.4 49.8 2.55 13.2 -4.6    33.9 37.0 +9 +39 +55 +133 +33  17.4 -5.6 43.0   1.7        9.0 flow2       8.1
+           six 29/31/40    3.0 55.9 3.54 13.0 -5.1    37.3 42.0 +5 +50 +51 +156 +46  20.7  1.2 31.7   0.1       11.1 flow2       9.3
+      six_lean 36/25/39    2.6 60.0 3.56 13.0 -5.1    43.5 45.1 +5 +50 +51 +145 +74  20.4 -0.9 34.6   0.3       10.9 flow2      11.2
+ six_lean_team 45/21/34    2.4 57.5 3.66 13.0 -5.1    39.5 43.2 +5 +50 +51 +153 +56  19.5 -0.9 33.7   0.2       10.6 flow2      11.8
+   six_listing 36/25/39    3.4 57.9 3.06 12.5 -3.3    39.4 43.9 +6 +53 +61 +158 +42  18.7 -3.0 39.2   0.9        9.9 flow2       9.9
+    six_shield 29/31/40    3.0 52.6 3.48 13.2 -5.1    34.8 39.1 +4 +43 +49 +148 +46  19.9  0.8 31.1   0.1       10.9 flow2       8.4
+  six_noTaiwan 29/33/37    3.0 56.5 3.49 11.7 -3.9    36.3 42.4 +8 +43 +48 +169 +48  20.7  0.7 32.2   0.1       11.2 flow2       9.0
+      six_kick 34/26/40    2.7 56.1 3.63 13.0 -5.1    37.5 42.1 +5 +50 +51 +156 +47  20.7  2.4 28.0   0.0       11.6 flow2      10.8
+six_lean_carry 50/19/31    2.3 49.9 4.39  7.8 -3.6    37.1 36.0 +4 +42 +49 +112 +57  18.4  1.8 30.5   0.1       10.7 flow2      12.3
+books picked each January, 2 a place, by sharpe: crypto 2x {'yr': np.float64(31.8), 'sr': np.float64(3.11), 'dd': np.float64(10.3), 'wm': np.float64(-5.4), 'exbest': np.float64(20.5), 'years': '-8 +25 +38 +88 +31'} | 1x {'yr': np.float64(26.4), 'sr': np.float64(2.94), 'dd': np.float64(9.2)} | 2x costs 20.9
+   2022 ['carry', 'rotcore', 'wshield', 'vote', 'twtpex', 'nthree'] 2026 ['vote', 'flow2', 'crashnet', 'wshield', 'nthree', 'filing'] 2027 ['flow2', 'vote', 'wshield', 'crashnet', 'nthree', 'filing']
+books picked each January, 2 a place, by return: crypto 2x {'yr': np.float64(48.1), 'sr': np.float64(1.81), 'dd': np.float64(20.6), 'wm': np.float64(-12.4), 'exbest': np.float64(28.5), 'years': '-5 +38 +61 +158 +27'} | 1x {'yr': np.float64(39.4), 'sr': np.float64(2.29), 'dd': np.float64(15.2)} | 2x costs 33.7
+   2022 ['rotcore', 'twtpex', 'nthree', 'cef', 'vote', 'crashnet'] 2026 ['rotcore', 'nthree', 'pyramid', 'engineA', 'twtpex', 'listing2'] 2027 ['rotcore', 'nthree', 'engineA', 'leaders', 'lean', 'twtpex']
+books picked each January, 3 a place, by sharpe: crypto 2x {'yr': np.float64(33.7), 'sr': np.float64(3.29), 'dd': np.float64(10.2), 'wm': np.float64(-5.6), 'exbest': np.float64(22.8), 'years': '-3 +21 +48 +87 +28'} | 1x {'yr': np.float64(26.0), 'sr': np.float64(3.19), 'dd': np.float64(7.6)} | 2x costs 23.2
+   2022 ['carry', 'rotcore', 'wshield', 'vote', 'twtpex', 'lockup', 'nthree', 'crashnet', 'widx'] 2026 ['vote', 'flow2', 'crashnet', 'wshield', 'carry', 'nthree', 'filing', 'pyramid', 'twmain'] 2027 ['flow2', 'vote', 'wshield', 'crashnet', 'carry', 'nthree', 'filing', 'nrank', 'twmain']
+books picked each January, 3 a place, by return: crypto 2x {'yr': np.float64(35.7), 'sr': np.float64(2.28), 'dd': np.float64(10.3), 'wm': np.float64(-7.4), 'exbest': np.float64(23.7), 'years': '-2 +30 +51 +95 +20'} | 1x {'yr': np.float64(27.6), 'sr': np.float64(2.44), 'dd': np.float64(8.1)} | 2x costs 23.7
+   2022 ['rotcore', 'twtpex', 'nthree', 'cef', 'engineA', 'vote', 'crashnet', 'widx', 'carry'] 2026 ['rotcore', 'nthree', 'pyramid', 'leaders', 'engineA', 'twtpex', 'listing2', 'teamexit', 'cef'] 2027 ['rotcore', 'nthree', 'engineA', 'leaders', 'pyramid', 'lean', 'twtpex', 'listing2', 'cef']
+same, round 19 books only: {'yr': np.float64(43.5), 'sr': np.float64(2.57), 'dd': np.float64(15.8), 'wm': np.float64(-6.6), 'exbest': np.float64(29.4), 'years': '+3 +31 +52 +115 +35'}
+200 random menus of the same shape: median yr/sr/dd [27.15  1.92 14.8 ] | six beats [100. 100.  66.] % of them
+volatility target, up to None | six {'yr': np.float64(55.9), 'sr': np.float64(3.54), 'dd': np.float64(13.0), 'wm': np.float64(-5.1), 'exbest': np.float64(37.3)} | 1x {'yr': np.float64(43.8), 'sr': np.float64(3.46), 'dd': np.float64(11.5)}
+volatility target, up to 1.0 | six {'yr': np.float64(49.5), 'sr': np.float64(3.46), 'dd': np.float64(13.0), 'wm': np.float64(-5.1), 'exbest': np.float64(34.8)} | 1x {'yr': np.float64(39.0), 'sr': np.float64(3.42), 'dd': np.float64(11.5)}
+volatility target, up to 1.25 | six {'yr': np.float64(53.8), 'sr': np.float64(3.41), 'dd': np.float64(15.9), 'wm': np.float64(-5.8), 'exbest': np.float64(38.3)} | 1x {'yr': np.float64(41.3), 'sr': np.float64(3.41), 'dd': np.float64(12.3)}
+volatility target, up to 1.5 | six {'yr': np.float64(54.2), 'sr': np.float64(3.32), 'dd': np.float64(17.9), 'wm': np.float64(-6.2), 'exbest': np.float64(38.5)} | 1x {'yr': np.float64(41.1), 'sr': np.float64(3.34), 'dd': np.float64(13.3)}

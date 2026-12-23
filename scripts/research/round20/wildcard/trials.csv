@@ -1,0 +1,27 @@
+idea,scripts,versions,what,result,verdict
+fan tokens: first map,fan1.py,1062,short from kick-off,best single rules Sharpe 2.0; rolling 14 to 27% a year,KEEP
+fan tokens: real costs,fan3.py,240,spread from tick and borrow,rolling 15.8% a year 2024-26 on bars,KEEP
+fan tokens: real prints,fan4.py,90,fills from trade prints,rolling 17.2% a year; Sharpe 2.1,KEEP
+fan tokens: expected-fall model,fan5.py fan6.py,60,ridge refit yearly,rolling 35.5% a year without a dollar limit; 34.4% on $5000,WIN on a small account
+Pendle fixed yield,p1.py p2.py p3.py,600,,rolling 2.5 to 4.0% a year,DEAD
+S&P index changes,sp1.py,70,,t under 1.7,DEAD
+new ETF fade,etf1.py etf2.py etf3.py,64,,1.3% a year after beta; t -1.3,DEAD
+Boros fixed funding,b1.py,11,,zero,DEAD
+IDX rights and warrants,,0,no price data,,DEAD (no data)
+IDX monitoring board and letters,idx1.py,200,event cells,nothing for a buyer,DEAD
+IDX forced selling rebound,idx2.py,120,,t 1.0,DEAD
+Binance notice kinds,notice1.py notice2.py,220,24 kinds by 7 horizons,only new listings in 2025,DEAD
+collateral ratio tick and leverage notices,notice1.py,49,,t under 1.7 for collateral,DEAD
+OKX loan rate,loan1.py,14,,funding eats it,DEAD
+BNB around free-token programs,bnb1.py,63,,+1.0% in 72 h; t 2.2,DEAD (hint)
+network upgrades: maps,up1.py up2.py up3.py,190,event cells,-1.8% in 96 h; t -4.2,KEEP
+upgrade fade: first engine,upfade.py,50,,rolling 12.1% a year; Sharpe 0.90,KEEP
+upgrade fade: final,fades.py,300,150 settings on two event lists,rolling 18.0% a year 2022-26; Sharpe 0.94,WIN (modest)
+prize fade: maps,promo1.py bybit1.py endfade.py,330,event cells and 40 books,young coins -2.8% in 96 h,KEEP
+prize fade: books,campfade.py fades.py,216,,rolling 36.1% a year; -4.6% without 2025,MOONSHOT
+US Congress copies,cong1.py cong2.py,330,280 cells and 48 books,alpha 2.0% a year; t 0.9,DEAD
+Treasury auctions,auct1.py auct2.py auct3.py,530,192 books and cells,5.7% a year over cash 2010-26; -2.9% since 2022,DEAD now
+football club shares,foot1.py foot2.py,185,,-0.49% a match (t -11); the shortable four lose after 2020,DEAD as a trade
+USDT/IDR night price,idr1.py,104,,foretells the Jakarta open gap only,DEAD as a trade
+notice miner,miner.py,276,yearly choice among all notice kinds,rolling -10.6% a year,DEAD
+TOTAL,,5374,,,

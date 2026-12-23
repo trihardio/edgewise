@@ -1,7 +1,7 @@
 ---
 type: system
 tags: [system, handoff]
-updated: 2026-12-23
+updated: 2026-12-24
 source: claude
 ---
 # Handoff
@@ -10,10 +10,29 @@ Where the last closed tab left off, for any new or running Claude tab. Written o
 ([[Trigger Words]]). Newest first; keep the latest five. This note points to the work, and the linked notes hold the
 detail. Check the state of a file before relying on a line here.
 
+## 2026-12-24, 02:35 (tab "Round 20 handoff")
+**Done: round 20 is finished (D-233, D-234).** 17 labs, 25 claims, all rebuilt by a reviewer; eighteen strategies on paper and in the Strategy Tester. Results:
+[[2026-12-23 Strategies round 20]]; 216 dropped ideas: [[2026-12-24 Round 20 dropped ideas]]; log: `scripts/research/round20/STATE.md`; how each module was built: `WIRING_NOTES.md` beside it.
+Also a pop-up with a ding for the few top events (D-229) and three repairs in shared paper code (D-234).
+**Look at these first:**
+- **Discount Snapback, Winter Shield, Snapback Shield** wait for fund values of 22 December that never came. They should decide after the US close of 23 December (from about 10:00 WIB on the 24th).
+- **Upgrade Fade and Prize Fade** lost the connection to Binance's notices once on their first evening and retry every 10 minutes. See that `error` is empty in `GET /api/paper-books`.
+**Dated:** Quarter Opener decides between 30 December 17:45 WIB and 31 December 09:00 (IDX bot on Play, Mac awake). Taiwan Sales decides on 11 January from 16:00 WIB, before 08:00 the next day.
+**Waits for Rassam:** a free api.data.gov key, if they want the Physical book (it earned about nothing since 2023, so there is no hurry). A contact address for Wikimedia would make Watched Winners
+read twenty times faster; without one it works too.
+**Not checked:** real fills in the new books; a match night of Kick-off Short; a month turn of Big Money Lean; Windows.
+
+## 2026-12-23, 22:30 (tab "Creating a public GitHub repo")
+**Released:** `61bc558` on main (D-225 to D-231), 2,410 tests passed. The repo is public. Then `8eb826a`, a repair to the Mac download. Current download: `v2026.12.23.2`, a `.dmg` with an install window (D-230). `v2026.12.23.1` has a broken Mac signature: do not link to it.
+**Fixed:** the public Mac download closed itself after "Setting up"; the fix is in the new download only, because the in-app update does not replace `desktop/`.
+**Done after the release, not committed:** plain words beside the Desk picture (D-232), built into `ui/dist` at 22:25. It can go into the next release.
+**Checked 2026-12-24, 02:35:** the app on :8000 runs the new code and lists all 43 paper books. This tab stays open for the last check after round 20's release.
+**Not checked:** a real Windows PC, an Intel Mac.
+
 ## 2026-12-23, 22:30 (tab "Desktop waiting visualization animations")
 **Done (D-231):** the moving stage while a Desk bot works, in `ui/src/desk/Theatre.tsx` and `scenes.ts`; the coin search list no longer overlaps. Built into `ui/dist` at 22:14,
 277 UI tests passed, one real News Desk run in the built app without errors. The web, book, quill and helper pictures have only been seen with made-up runs.
-**Handed to the tab "Creating a public GitHub repo", on Rassam's word, after its release is out: raw code in the text beside the picture.** Rassam: "fix everything", so every kind of step, not only the one seen.
+**Done by the tab "Creating a public GitHub repo" (D-232): raw code in the text beside the picture.** Rassam: "fix everything", so every kind of step, not only the one seen.
 - **Seen in the real run:** a search in a data file showed the pattern `"(title|source|published|about)":` as its heading and lines such as `55: "published": 1798012570,` and `"about": true`.
   A command showed `$ .venv/bin/python -m lemma pack IDX:BBRI`.
 - **Same cause, from reading the code, not seen yet:** the last 14 lines of a command's output, a JSON, YAML or Python file being read, `vault/x.md:14:` in front of a match, Markdown marks and
@@ -56,104 +75,3 @@ new in `pyproject.toml` and `desktop/constraints.txt`, so a downloaded app insta
 was checked in the running app; going back to an ordinary strategy after it was not.
 **Waits for Rassam:** a commit of all this, and when the repo becomes public.
 
-## 2026-12-23 (tab "MacBook Pro M3 RAM bottleneck")
-**Next: round 20.** Rassam starts it soon. Read `scripts/research/round20/STATE.md` first: what he wants, what stays, how to keep it different from the
-25 books on paper, and the memory rule for the labs. No lab has run yet.
-- **Done here:** a queue for heavy jobs, `scripts/heavy.py`, with a hook in `.claude/settings.local.json` (D-224). The first version is pushed (`c32a87f`).
-  The better one (small jobs give their place back, more ways of starting a script are caught) is on disk and active, not committed.
-- The full test suite passes in a cloud session: 2,322 passed at `c32a87f`.
-
-## 2026-12-23 (tab "Concise replies and reusable skills")
-**Done in this tab:** working habits only, no app or trading code (D-225).
-- Global `~/.claude/CLAUDE.md` has two new sections. Long dictated prompts get a short read-back before the work, and the third request of
-  the same kind becomes a skill. Claude also picks skills, plugins and subagents itself, from a table of what Rassam tends to say.
-- New skills: `/round` (`.claude/skills/round/`, the next strategy round) and `/progress` (`~/.claude/skills/progress/`, for "are you done", time
-  left, tokens and cost).
-
-**Not checked:** neither skill has run yet. The first real "do another round" and "are you done" are the test. Tabs that were open before
-this may need a restart to load the new global rules. `~/.claude/` is outside this repo, so git does not back up those two files.
-
-**Not committed:** `.claude/skills/round/` and the notes of this tab. They wait for "release". The IDX Recovery Leaders note in `vault/40-Backtests/`
-is not from this tab.
-
-**Waits for Rassam** (carried over from the entry of 2026-12-22, evening): turn off the plugins `equity-research`, `earnings-reviewer` and
-`market-researcher` for this project? They load at the start of each chat. On 2026-12-23 he said to use all plugins freely, so they stay on
-unless he says otherwise. The older D-207 calls are on [[Dev Board]] under Inbox.
-
-## 2026-12-23, early morning (tab "New UI design feedback and fixes")
-**Done in this tab:** Rassam's second round on the look (D-222) and self-updating downloads (D-223). The decisions list what changed and where.
-Released in `6ba479c`, built into the app on :8000. GitHub published the first app update from it (15 MB); it was downloaded and checked from this Mac.
-
-**Released since:** the fix to the seconds shown before an update is in `2d6eb64`, and `v2026.12.23` is published for Mac (Apple silicon, Intel)
-and Windows. It is the first download with the updater in it.
-
-- Start with `ui/DESIGN.md` rules 1, 4 and 15 before touching a screen, and `ui/src/lib/bot.ts` for the assistant's name.
-- A stock's research file is `memo` in `GET /api/stock/analysis`; its text is in `src/lemma/research/memo.py`.
-
-**Waits for Rassam**
-- The GitHub repo is private, so only people with access and a `gh` login get app updates. A public repo that holds only the update
-  archive would open it to everyone, but the archive contains the source code and the strategies.
-- People on v2026.12.16 need to download `v2026.12.23` once; after that the app updates itself.
-- Rassam plans to make the repo public, but not yet (said 2026-12-23). Do not change its visibility until he says so.
-
-**Other tab:** "MacBook Pro M3 RAM bottleneck with multiple Claude agents" owns `scripts/heavy.py` and `tests/test_heavy.py`, unfinished at the time
-of writing. Ask it, or read its notes, before committing them.
-
-**Not checked:** the update on a real Windows PC, and Save as PDF inside the desktop app (checked in Chrome).
-
-## 2026-12-23, night (tab "Trading terminal UI redesign")
-**Done in this tab:** the red terminal look, 19 bots and subagents moved to Opus 5.6, and the Strategy Tester's load time (D-219).
-Released in `539f313`, which the tab "Claude Opus 5.6 prompt updates" committed and pushed for all tabs. Rules: `ui/DESIGN.md`.
-- The Tester's lists stay in memory until a source file changes (`src/lemma/core/memo.py`). The first call after a server restart still
-  takes about 3 to 5 seconds.
-
-**In progress in another tab:** "New UI design feedback and fixes" holds all of `ui/` for Rassam's second round of feedback (card on
-[[Dev Board]], Inbox). The colours and spacing in D-219 will change there. Start from its work, not from D-219.
-
-**Not checked**
-- The finish review of the redesign was not run, because the Mac was low on memory.
-- This tab ran no bot after the move to Opus. Opus uses more of the Claude plan per question; the difference was not measured.
-
-**Open**
-- The 25 round 19 paper accounts are on no screen (card on [[Dev Board]]). Proposed: a read-only panel in the Tester's Forward test tab,
-  WIN and MOONSHOT apart, one line an account that opens into its positions, `tested` labelled as a backtest. Rassam has not answered.
-- The lid sentence at `ui/src/screener/ForwardBot.tsx` line 266 is still wrong (card on [[Dev Board]]).
-
-## 2026-12-23, early morning (tab "Claude Opus 5.6 prompt updates", round 19)
-**Done in this tab:** round 19 from start to paper (D-220, D-221). Read [[2026-12-22 Strategies round 19]] first, then
-`scripts/research/round19/STATE.md`.
-- 25 strategies trade on paper: registry `src/lemma/forwardtest/round19.py`, one module and one ledger each, own thread, 30 seconds apart.
-- The 20 IDX near misses of the old bot are marked to close; they fill at the open of 23 December (09:00 WIB).
-- Long bot prompts, READMEs, memory and global instructions are back. The Strategy Lab and the optimizer have six ground rules instead of limits.
-- `quant/crossvenue.py` uses Polymarket's new price history; the old address answers 410.
-
-**Not checked**
-- The first shared run at 00:02 UTC (08:02 on this Mac): every daily crypto book trades then and they share one Binance limit. Look for `error` in
-  `GET /api/forward-bot?market=crypto`, `books`.
-- A real evening of the Insider Scorecard (about 700 SEC reads from 11:30 local), a real Friday of the options book (25 December, 12:00 UTC),
-  a real 08:45 WIB top-up of the IDX event book, and whether the 20 closes filled.
-
-**Open:** cards on [[Dev Board]], Inbox: the books on a screen, 1 January and 31 March, the faults the labs found.
-
-## 2026-12-22, afternoon (tab "Trading strategy improvement and testing round", after round 18)
-**Done in this tab:** Rassam's three decisions on round 18 (D-217), live in the app on :8000. **Nothing is committed.**
-- Paper bots run with the lid shut while the Mac is fully awake (`bot.lid_closed()`).
-- [[Crypto Trend Majors]] is on paper, unpassed: `src/lemma/forwardtest/trend_book.py`, account `trend_book.json`, opened 16:32 at
-  3.4% gross. Do not change its rule or stops: they are frozen in `scripts/research/round18/sleeves/FREEZE_trend.md`.
-- 1R a trade is a target (`config/risk.yaml`, `targets`), shown per strategy in [[Strategy Grades]]. None hits it.
-- The test suite no longer starts the live bots on the real paper files (`tests/conftest.py`). 2,119 tests pass.
-
-**Half done**
-- The overdue message in `ui/src/screener/ForwardBot.tsx` still states the old lid rule (found by the redesign tab, card on
-  [[Dev Board]]). Fix the text, then rebuild the UI.
-
-**Not checked**
-- A bot check made with the lid shut. After the next one, look for a run time in `data/portfolio/forward-bot/state.json`.
-- Whether earlier test runs placed bot trades in `data/portfolio/paper.json`.
-
-**Open**
-- The Flow Book and the trend book are on no screen; only `GET /api/forward-bot` shows them (card on [[Dev Board]]).
-- Closest lead to 1R: the strongest tenth of v10's signals (+1.09R and +1.37R), about 10 trades a year and 13.2% a year alone.
-
-**Waiting for Rassam** (cards on [[Dev Board]]): the IDX profit book F2 on paper, the shadow 4-hour-close stop, the two grading changes
-in `scripts/research/round18/audit/`, and "release" for this work.

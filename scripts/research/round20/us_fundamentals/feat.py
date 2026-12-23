@@ -8,7 +8,7 @@ for k, nm in dict(ep="rNI", cfp="rCFO", sp="rREV", fcfp="rFCF", bp="rEQ", repp="
 F["v_gpev"] = G("rGP") / ev; F["v_oiev"] = G("rOI") / ev; F["v_cfev"] = G("rCFO") / ev; F["v_spev"] = G("rREV") / ev; F["v_npay"] = (G("rREP") + G("rDIV") - G("rISS")) / mc; F["v_nrep"] = (G("rREP") - G("rISS")) / mc
 for k in f.files:
     if k != "keep" and not k.startswith("r") or k in ("roa", "rea", "rda", "rds", "rsNI", "rsEQ"): F["f_" + k] = G(k)
-U = (B["p"] >= 3) & (mc >= 1e8) & (mc < 1e10) & (B["stale"] <= 3) & (B["n60"] > 30) & np.isfinite(G("roa")) & (yr[tt] >= 2011)[:, None]
+U = (B["p"] >= 2) & (mc >= 5e7) & (B["stale"] <= 3) & (B["n60"] > 30) & np.isfinite(G("roa")) & (yr[tt] >= 2011)[:, None]          # no upper size limit: bands are cut later
 mi, ji = np.nonzero(U); names = list(F); X = np.zeros((len(mi), len(names)), "f2"); miss = {}; st = np.r_[np.flatnonzero(np.r_[True, mi[1:] != mi[:-1]]), len(mi)]
 for q, k in enumerate(names):
     v = np.asarray(F[k], "f4")[mi, ji]; miss[k] = float(np.isfinite(v).mean())

@@ -1,0 +1,8 @@
+"""Two last questions: does the book beat Treasury bills and SPY at the same volatility, and do paper-seller filings improve round 19's Insider Scorecard when used as a 'do not buy' list?"""
+from final import *
+b = pd.read_parquet(H.parent / "carry/data/tbill.parquet"); print("tbill cols", list(b.columns), str(b.index[:1].tolist() or ""), b.tail(1).values.tolist()); b = b.reset_index(); dc = [c for c in b.columns if "date" in str(c).lower() or "datetime" in str(b[c].dtype)][0]; vc = [c for c in b.columns if c != dc and pd.api.types.is_numeric_dtype(b[c]) and str(c) != "index"][0]
+s = pd.Series(b[vc].values.astype(float), pd.to_datetime(b[dc]).dt.tz_localize(None).values.astype("datetime64[D]")); s = s[~s.index.duplicated()].sort_index().reindex(days, method="ffill"); s = s / (100 if s.max() > .5 else 1)
+z = np.load(W / "chain.npz"); t, ch = z["t"], z["ch"]; rf = np.nan_to_num(s.values[t]) / 252; spy = B["SPY"][t]; iwm = B["IWM"][t]; f = lambda x: "cagr %.1f vol %.1f" % (100 * (np.prod(1 + x) ** (252 / len(x)) - 1), 100 * x.std() * 252 ** .5); sh = lambda x: x.mean() / x.std() * 252 ** .5
+for a, m in (("2015 on", yr[t] >= 2015), ("2017 on", yr[t] >= 2017)):
+    k = ch[m].std() / spy[m].std(); q = ch[m].std() / iwm[m].std(); print(a, "bills", f(rf[m]), "| book alone", f(ch[m]), "| book + bills on the cash", f(ch[m] + rf[m]), "| SPY at book volatility", f(k * spy[m] + (1 - k) * rf[m]), "| IWM", f(q * iwm[m] + (1 - q) * rf[m]), "| excess sharpe book %.2f SPY %.2f IWM %.2f" % (sh(ch[m]), sh(spy[m] - rf[m]), sh(iwm[m] - rf[m])))
+d = pd.read_csv(H.parents[1] / "round19/us_factory/data/scorecard_trades.csv", dtype={"cik": str}); print(list(d.columns)); d.to_pickle(W / "sc.pkl")

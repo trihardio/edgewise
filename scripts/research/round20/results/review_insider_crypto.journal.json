@@ -1,0 +1,24 @@
+{
+ "verdicts": [
+  {
+   "name": "Big Money Lean (exchange top traders against the crowd)",
+   "verdict": "HOLDS",
+   "rebuilt_cagr_pct": 52.7,
+   "rebuilt_sharpe": 1.84,
+   "rebuilt_max_dd_pct": 20.8,
+   "rebuilt_years": "Rolling chain from 1 July 2024: 2024 H2 -3.9, 2025 +60.7, 2026 +84.9 (to 22 December; since 1 October -7.5, December +2.5). Average of all 243 in one account from November 2023: 2023 +5.5, 2024 +7.2, 2025 +53.2, 2026 +98.5 (+48.2% a year, Sharpe 1.85, worst fall 17.1).",
+   "corrected_returns_csv": "scripts/research/round20/review_insider_crypto/returns_big_money_lean_rebuilt.csv",
+   "why": "Rebuilt from the text with own code; daily correlation with the lab's chain 0.93. The csv is my rebuild, not a correction. The lab caps a day's gain at +300% and I do not: that explains the two largest single-day gaps I traced (AIA 6 Nov 2025, EVAA 29 Nov 2026); the other gaps were not traced one by one. No sign of future data: a Gate day stamped D equals its 23:00 hourly value (one coin, two days), Binance's live value stamped 00:00 of D+1 equals the archive's last value of D (two coins, three days), and the return fades smoothly with delay (fill at 00 UTC +48.6, 04 +48.2, 12 +41.8, a day late +40.9, two days late +33.0). Members come from the month before, dead coins are in, and only 0.5% of held coin-days have no funding on file. 2x costs +39.2% a year, without 2026 +33.5%. If a side costs 3% or 5% of the coin's daily swing, the average form still makes +39.7% or +31.1%. Luck: the same weights on other members of the month, or on equally wild ones, as good in 0 of 500 each. The lab's warnings are right and matter: November 2023 to September 2025 only +12.5% a year (weekly t 1.05), from October 2025 +127.6%; coins with a year of prices +2.1%, younger ones +43.5%; without the 10 best coins +8.9%, without the 20 best -5.1%; the best 20 coin-days are 52% of the profit. Binance plus Gate was chosen as the final pair after three venues were seen (the lab's three-venue chain: +46.4%, Sharpe 1.79). My judgement: expect 10 to 30% a year in normal markets. Wiring: Gate stamps a day with its start, Binance's live ratio with its end; reading a value one day early gives a false +151% a year. Not checked: OKX alone, the clean-up for momentum and funding, whether Gate revises old values, real fills in pumped coins."
+  },
+  {
+   "name": "Team & Fund Exit (short coins that teams and funds send to exchanges)",
+   "verdict": "WEAKER",
+   "rebuilt_cagr_pct": 28.5,
+   "rebuilt_sharpe": 1.42,
+   "rebuilt_max_dd_pct": 18.1,
+   "rebuilt_years": "Repaired rolling chain (50% stop): 2024 +34.6, 2025 +72.7, 2026 -9.3 (October to December -1.8, December -4.7). As written, without a stop, the account is wiped out in April 2026.",
+   "corrected_returns_csv": "scripts/research/round20/review_insider_crypto/returns_team_fund_exit_corrected.csv",
+   "why": "AS WRITTEN IT BLOWS UP; only the repaired version with a stop may be used. The lab's figures reproduce exactly from its events and simulator (+26.0, 1.47, 16.4), but they rest on two faults. (1) zh.py does not read '#Bitget' as an exchange because of the '#', so it skips ai_9684xtpa post 3812 (10 April 2026, 02:38 UTC: project-linked wallets sent 18.58M RAVE to Bitget), a trade the written rule takes. RAVE went from 1.01 at the fill to 17.9 a week later. The short loses 2,207% with funding, which is 220% of the account at the 10% size. (2) The simulator resets each short to 10% of the account every 4 hours at no cost, which hides such a loss; a real short grows as it loses. With only the '#' fix the lab's own simulator drops to +11.6% a year, Sharpe 0.62, worst fall 38.0%, 2026 -33.5%; an account that holds what it sold is wiped out. Repair: '#' fix, coins held as sold, short and hedge closed at the next 4-hour open after the coin is seen 50% above entry. That gives the numbers here: 2x costs +25.1%, without 2025 +10.6% a year, weekly t 2.6. The stop was picked after seeing RAVE: a 30% stop gives +15.7%, a 100% stop +44.6%. The simple paper form with the 50% stop: +32.5% a year, Sharpe 1.49, worst fall 22.3%, 2026 -6.3%, 2x costs +27.9%, a day late +22.5% (returns_team_fund_exit_simple_corrected.csv in the same folder). The signal itself looks real: my own word lists give +32.5%, Sharpe 1.38 for that form with the stop, but 2026 -14.7%; luck checks on the simple form: moved dates 0 of 60 as good, look-alike coins 0 of 60, other sell posts 1 of 60. Weekly rises over 500% happened about 5 times in 2025 and 4 in 2026 among some 21,000 coin-weeks a year, so another is likely: keep a stop order resting on the exchange. 2026 is a losing year. Not checked: deleted posts, BlockBeats after November 2024, real fills during a squeeze."
+  }
+ ]
+}

@@ -55,3 +55,7 @@
 - News counts per US company (GDELT, us_news.py, 144 versions): winners with rising news +0.8% a year over all winners, falling news -2.2%; same sign as page views (+2.9%) but weaker; tone up HURTS (-2.1%), tone down 0. Hacker News mentions: +0.4%, nothing.
 - US corners (us_corner.py): winners with rising page views beat winners with falling views by 6-10% a year before the short leg's costs (t 2.2-3.4, both halves). Losers with rising attention fall LESS (short filter works the other way round: short what nobody reads).
   CAREFUL: that spread line adds back the short leg's cost. us_ls.py does it properly (both legs pay, 1% borrow).
+- us_ls.py (72 versions, both legs pay): long read winners, short unread winners: rolling 2.7% a year, Sharpe 0.28. Dead. News luck (40 draws): beats 75%. Page views read a day late (late.py): coins 0.58, US 0.87, joint book 15.1%, 1.12.
+- gate.py: "trade a market only while the average of all its versions earned money so far" keeps Korea out every January from 2019 (its average stood at -0.72 by then). The IDX and Korea grids hold 640 versions; "480" in older notes and labels is wrong.
+- chk2.py: November 2024 made 31%; without the best 6 of 93 months 6.7% a year. Trials: 7,358 different versions, 9,827 lines.
+- DONE 23 Dec: report.md, returns_watched_winners_3m.csv (the claim), _4m.csv (Korea forced in), returns_idx_watched_breakouts.csv (IDX part). Open: Reddit counts (Arctic Shift was down), coins for December 2026.

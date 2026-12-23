@@ -1,0 +1,56 @@
+{
+ "summary": "One winner, the Physical book. It trades crops on USDA weekly export sales (new data, 1990 on), gas and gas shares on storage against weather, and oil and copper on shipper and producer shares. Rolling chain 1998-2026 at no more than 1x gross: 6.3% a year above T-bills, Sharpe 0.81, drawdown 14.9%, 4.9% at 2x costs. None of 60 time-shifted versions came near it (best 0.36). It is quiet: at 20% volatility it made 15.9% a year with a 42.7% drawdown. Fresh evidence is thin: the export rule scored -0.06 or 0.64 on July 2025 to October 2026, depending on weighting. Weather, WASDE, metal stocks, cattle, cold storage, petroleum, central banks and rupiah timing earned nothing usable. All 619 versions with failures included: Sharpe 0.87, 0.54 at 2x.",
+ "trials": 911,
+ "survivors": [
+  {
+   "name": "Physical book (export sales crops + gas tightness + shipper and producer share leads)",
+   "tier": "WIN",
+   "rule": "Engine phys.py. Signal known at close t, filled at close t+1. Every signal is divided by its own trailing mean absolute size (750 days for crops, 500 for the others) and capped at +-2. (1) CROPS, from 1998: USDA weekly export sales, week ending Thursday, used from the Friday 8 days later. Features: net sales (current plus next year) summed 1/4/13/26/52 weeks, shipments 4/13/26/52 weeks, unshipped sales level and its 4 and 13 week change, log of unshipped plus 26-week shipments. Each is value minus the mean of the same week (+-2 weeks) in the previous 5 years, over 5-year average weekly exports. Above norm = long. 17 versions with 4 blends, on futures: corn, soybeans, soymeal, soyoil, Chicago and KC wheat, cotton, rice, cattle, hogs. (2) GAS, from 2015: EIA weekly storage change minus its fit on degree days and season (rolling 5-year regression), averaged 1/4/8/13/26 weeks, storage against norm, degree-day anomalies: 16 signals, tight = long, on 7 instruments: front gas future and baskets of US producers, Canadian producers, coal, pipelines, gas users, utilities, each less its share index by 250-day beta. (3) LEADS, from 2010: 10/21/63/126-day moves of dry-bulk, oil, gas, copper, gold, farm shares and SPY set the direction of oil products, gas, copper, precious metals or grains, raw or less the commodity's own part: 72 versions. Each January each part keeps the best third of its versions by Sharpe (positive only, judged at 2x costs, data to 28 December), each scaled by past volatility. Parts get equal risk from 60-day half-life volatility known 2 days before. 10% book risk target, then total gross cut to at most 1.0. Costs: round 19 spread, commission and rolls (2x for 2000-09, 3x before 2000), shares 0.08% a side on both legs, 1% borrow. Returns are above T-bills.",
+   "rolling_cagr_pct": 6.3,
+   "sharpe": 0.81,
+   "max_dd_pct": 14.9,
+   "win_rate_pct": 55.3,
+   "avg_r": null,
+   "independent_days": 115,
+   "years": "1x, %: 1998 -2.4, 1999 0.7, 2000 5.2, 2001 -8.9, 2002 5.1, 2003 13.8, 2004 -2.7, 2005 2.3, 2006 6.5, 2007 37.1, 2008 1.3, 2009 8.0, 2010 27.4, 2011 0.4, 2012 2.3, 2013 5.8, 2014 6.3, 2015 13.6, 2016 9.8, 2017 -1.7, 2018 3.1, 2019 3.5, 2020 20.9, 2021 18.7, 2022 17.5, 2023 4.7, 2024 -5.3, 2025 0.9, 2026 6.8",
+   "weakness": "The three parts were kept after about 14 families were tried, so the choice of ideas has hindsight. Cover for that: the whole lab with all failures, chosen each January, gives Sharpe 0.87 (2008-26) and 0.54 at 2x costs. Putting only the failed metal-stocks part back gives 0.71. Fresh read of the export rule (July 2025 to October 2026) is inconclusive: -0.06 averaging live crops, 0.64 with fixed eighths. Beef and pork exports failed (-0.02). Weak 1998-2004 (Sharpe 0.20). Without its best year (2007) 0.71. Gas alone is only 0.37 and lost about a quarter in 2017. Filled a week late 0.65, two weeks late 0.59. Win rate is share of weeks up. Independent count is about 115 quarters, because signals overlap; there are 7,498 daily returns. US gas producers are today's names (0.71); a fund with dead names gave 0.54. Futures after March 2024 are rebuilt from Yahoo. Ordinary crop contracts are too big for a $100,000 account. Three grain funds instead of futures gave 0.28 against 0.52.",
+   "same_as": "round19 macro/returns_trend_carry_1x.csv, 0.18 daily and 0.17 weekly: a different bet",
+   "live_source": "All free. Export sales: USDA FAS open data (api.fas.usda.gov), Thursdays; the public DEMO_KEY allows about 10 calls a day, an own free key needs Rassam's sign-up. Gas: EIA weekly storage history file and NOAA CPC degree days. Prices: Yahoo futures and shares. Missing now: export weeks after the 2025/26 marketing year, so the crop part is flat until they are fetched.",
+   "returns_csv": "scripts/research/round20/macro_new/returns_physical_book.csv",
+   "code": "scripts/research/round20/macro_new/phys.py (checks and returns: phys2.py; export data: f_esr.py, p_esr.py, t_esr.py, t_esr3.py; gas: t_ng1.py, t_gasstk.py; leads: t_lead.py)"
+  }
+ ],
+ "dead": [
+  "Observed degree days, GFS forecast revisions and growing-region weather: about 0 net, already priced",
+  "US drought to grains: single versions up to 0.40, but -0.01 when chosen by year together with the other crop rules",
+  "USDA WASDE tables and revisions: best 0.25 net over 9 versions",
+  "USDA cold storage to hogs, cattle, butter, cheese, juice and Tyson: right sign before costs, about 0 after; butter 0.5 to 0.9 gross, about -1 net. Best was hogs on pork stocks, 0.52",
+  "Cattle on feed as printed, 1995 on: best 0.12 for both markets, placements over 6 months -0.52",
+  "LME warehouse stocks and nearby tightness, six metals 2008 on: rolling Sharpe -0.14",
+  "Beef and pork export sales on cattle and hogs: -0.02",
+  "EIA petroleum stocks against the season: wrong sign, rolling -0.67",
+  "Central bank moves to shares, bonds, metals and country funds: rolling -0.28",
+  "Rupiah timing: 0.17 rolling against 0.22 for always holding rupiah",
+  "El Nino, crop weather premium, Mississippi river level: about 0",
+  "Economic surprises to currencies and futures: nothing after costs",
+  "Tanker shares as a freight gauge: 0 to -0.40",
+  "Currency book on published country facts (105 versions, 26+ currencies): best 5 chosen by year 0.88, but mostly carry, 1.4% a year at 1x, and 0.29 with a 1% a year swap mark-up. Useful only as a futures-financed add-on: book plus currencies 0.97 at 3.6x gross",
+  "Gas book alone on one account: about 5% a year at 9% volatility, but -21% to -31% in 2017 depending on the version"
+ ],
+ "faults": [
+  "Old USDA export sales history pages (apps.fas.usda.gov) time out from this Mac; the archived copies end in June 2025",
+  "The public USDA FAS key stopped after 10 calls, with about 10.5 hours to wait, so only marketing year 2026 was fetched for 8 crops",
+  "Yahoo has no prices for delisted gas and coal names (SWN, COG, ARCH, NVA.TO), CTRA is missing and ARX.TO has one row; PPC, HRL and CALM timed out and were not tested",
+  "My first fresh check of the export rule filled a 9 to 13 week gap in unshipped sales by interpolation, which used later data. Fixed; the clean numbers are -0.06 and 0.64",
+  "The heavy-job hook also blocks small text edits when the command mentions a research script, and then nothing in that command runs",
+  "scripts/research/round20/macro_new/f_yf.py saves only at the end, so a stopped run loses every price it fetched"
+ ],
+ "next": [
+  "Fetch the missing export sales (July to September 2025, and marketing year 2026/27) within the 10 calls a day, then reread the frozen crop rule. This is the cheapest real test of the new find",
+  "Have someone else rebuild the crop part from the archived pages before it goes on paper: it is the only new edge here and it carries the book before 2010",
+  "Try export sales by buyer country (China share, new buyers): the same free service has it and this lab used only totals",
+  "Look for other weekly physical flows with long first-print history, such as grain inspections and ethanol stocks. Export sales and gas storage are weekly and worked; the monthly USDA reports did not",
+  "Test the book with micro crop contracts and real lot sizes on a $100,000 account, because funds gave about half the Sharpe of futures",
+  "Combine it with the round 19 macro mix in the portfolio lab: the correlation with the trend-carry book is 0.18"
+ ]
+}

@@ -71,6 +71,13 @@ def test_money_adds_up():
     assert sum(L["coins"].values()) == pytest.approx(L["equity"] - fb.EQUITY0)
 
 
+def test_a_cut_off_price_list_is_an_error_and_not_a_mass_delisting(monkeypatch):
+    monkeypatch.setattr(fb, "MIN_LISTED", 200)
+    monkeypatch.setattr(fb, "_get", lambda url: [{"symbol": "BTCUSDT", "price": "1"}])
+    with pytest.raises(RuntimeError, match="only 1 prices"):
+        fb.prices()
+
+
 def test_a_delisted_coin_closes_at_its_last_price():
     L = ledger()
     fb.rebalance(L, pd.Series({"DEADUSDT": 0.5}), {"DEADUSDT": 1.0}, {}, T0)

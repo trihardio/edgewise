@@ -1,0 +1,11 @@
+"""Counts of the simple form, 2x costs with the fresh season, correlation with IWM, and three live values checked at the SEC."""
+from cmp import *; import json, time, urllib.request, duckdb
+R = panel(); i0 = a + W; q = np.flatnonzero((GR > .98) & (mc >= 5e7) & (mc < 3e8) & (hsc < .015) & (px >= 2) & (W > 0)); r, tr, inv = book(R, j[q], i0[q], GR[q], hsc[q] + .0005, 21, 20); m = yr >= 2016
+tr = [t for t in tr if i0[q[t[0]]] >= np.searchsorted(yr, 2016)]; g = np.array([t[1] for t in tr]); f = np.array([a[q[t[0]]] for t in tr]); print("simple form from 2016: trades", len(g), "win", round((g > 0).mean(), 3), "mean %", round(100 * g.mean(), 2), "median %", round(100 * np.median(g), 2), "filing days", len(np.unique(f)), "invested", round(inv[m].mean(), 2))
+qt = days.astype("datetime64[M]").astype(int) // 3; Q = np.array([np.prod(1 + r[qt == k]) - 1 for k in np.unique(qt[m])]); print("quarters up", (Q > 0).sum(), "of", len(Q)); iw = np.load("data/ev_p.npz")["iwm"]; c = pd.read_csv("returns_filing_drift_corrected.csv").ret.values; print("corr of the corrected chain with IWM", np.corrcoef(c, iw[m])[0, 1].round(2))
+rng = np.random.default_rng(3); n = len(c); B = [np.prod(1 + np.concatenate([c[s:s + 21] for s in rng.integers(0, n - 21, n // 21)])) ** (252 / (n // 21 * 21)) - 1 for _ in range(2000)]; print("a year, 90% range from resampled months", np.round(100 * np.quantile(B, [.05, .5, .95]), 1))
+c = duckdb.connect(); v = c.execute("select cik, accession_number an, filed_date::varchar fd, period_end::varchar pe, quarters q, net_income ni from read_parquet('../us_fundamentals/data_live/wide/zz_live.parquet') where form='10-Q' and quarters=1 and net_income is not null and filed_date-period_end<60 order by hash(accession_number) limit 4").df()
+for x in v.itertuples():
+    try: d = json.load(urllib.request.urlopen(urllib.request.Request(f"https://data.sec.gov/api/xbrl/companyconcept/CIK{x.cik}/us-gaap/NetIncomeLoss.json", headers={"User-Agent": "paper-research-reader"}), timeout=40))["units"]["USD"]; h = [u for u in d if u["accn"] == x.an and u["end"] == x.pe]; print("SEC check", x.cik, x.pe, "file:", x.ni, x.fd, "SEC:", [(u["val"], u["filed"], u["start"]) for u in h][:3])
+    except Exception as e_: print("SEC check", x.cik, type(e_).__name__, str(e_)[:80])
+    time.sleep(1)

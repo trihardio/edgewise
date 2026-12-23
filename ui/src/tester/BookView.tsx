@@ -6,7 +6,7 @@ import { fmtDate, fmtNum, fmtPct, tone } from '../lib/format'
 
 export const BOOK_KEY = 'book:' // the store keeps one picked strategy: a file path, or this and the book's rule
 
-const MARKET = { idx: 'IDX stocks', us: 'US stocks', crypto: 'Crypto' } as const
+const MARKET = { idx: 'IDX stocks', us: 'US stocks', crypto: 'Crypto', tw: 'Taiwan stocks', mixed: 'IDX, coins and US stocks' } as const
 const STATE: Record<string, string> = { running: 'Running', waiting: 'Waiting for its first trading day', killed: 'Stopped at its loss limit' }
 export const stateWord = (s: string) => STATE[s] ?? s
 

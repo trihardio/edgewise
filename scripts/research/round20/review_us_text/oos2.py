@@ -1,0 +1,8 @@
+from book import *
+J = z["J"]; inv = np.full(12842, -1); inv[J] = np.arange(len(J)); p = pd.read_parquet(HH / "lab_ev.parquet"); p = p[p.y >= 2015].drop_duplicates(["j", "k"]); p["i"] = inv[p.j]
+c = pd.read_parquet(HH / "meas_c.parquet")[["i", "k", "r63", "g63"]].rename(columns=dict(r63="rc", g63="gc")); o = pd.read_parquet(HH / "meas2.parquet")[["i", "k", "r63", "g63", "st", "last", "cost"]]
+q = p.merge(c, on=["i", "k"]).merge(o, on=["i", "k"]).dropna(subset=["rc", "gc", "r63", "g63", "a63"]); q = q[q["last"] >= q.k + 63]
+print("same cases", len(q), "lab matched", round(100 * q.a63.mean(), 2), "| mine from the close", round(100 * (q.rc - q.gc).mean(), 2), "| mine from the open", round(100 * (q.r63 - q.g63).mean(), 2), "| stock leg close, open", round(100 * q.rc.mean(), 2), round(100 * q.r63.mean(), 2), "| group", round(100 * q.gc.mean(), 2), round(100 * q.g63.mean(), 2), "| lab group", round(100 * (q.rc - q.a63).mean(), 2)); print("corr of the matched return", np.corrcoef(q.a63, q.rc - q.gc)[0, 1].round(3))
+for nm, x in (("lab", p.net), ): 
+    w = x.notna(); mu = x[w].mean(); s = pd.Series((x[w] - mu).values).groupby((p.k[w] // 63).values).sum(); print(nm, "t by 63-session block", round(mu / (np.sqrt((s ** 2).sum()) / w.sum()), 2), "blocks", len(s))
+L = pd.read_csv(Path(__file__).parents[1] / "us_text/returns_paper_sellers.csv", parse_dates=["date"]).set_index("date").ret; mo = (1 + L).groupby([L.index.year, L.index.month]).prod() - 1; print("months", len(mo), "t", round(mo.mean() / mo.std() * len(mo) ** .5, 2), "from 2017", round(L["2017":].mean() / L["2017":].std() * 252 ** .5, 2))

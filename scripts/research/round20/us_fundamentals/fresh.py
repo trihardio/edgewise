@@ -1,0 +1,7 @@
+"""Fresh season (filings of October to December 2026, read from data.sec.gov; the source and every test above end on 2026-09-30): the book's own 21-session trades after costs, and a comparison with the band."""
+from lib import *
+import evbook as B; from evbook import *
+g = np.load(D / "live_grand.npy"); e2 = np.load(D / "evt2.npz"); B.hs = hsc = e2["hsc"]; s0 = int(np.searchsorted(days, np.datetime64("2026-10-01"))); u = (a >= s0) & np.isfinite(g) & (mc >= 5e7) & (mc < 3e8) & (hsc < .015) & (px >= 2); y = np.clip(e2["y21"], -1, 5)
+for th in (.9, .95, .97, .99): q = u & (g > th) & np.isfinite(y); print("cut", th, "n", q.sum(), "mean", (y[q].mean() * 100).round(2), "median", (np.median(y[q]) * 100).round(2), "days", len(np.unique(a[q])))
+q = u & np.isfinite(y); print("band", q.sum(), (y[q].mean() * 100).round(2), "median", (np.median(y[q]) * 100).round(2)); r5 = [y[q & (g > lo) & (g <= hi)].mean() * 100 for lo, hi in ((0, .2), (.2, .4), (.4, .6), (.6, .8), (.8, 1))]; print("by fifth of the score", np.round(r5, 1), "rank corr", pd.Series(g[q]).corr(pd.Series(y[q]), method="spearman").round(3))
+for th, n in ((.99, 10), (.98, 20), (.97, 20)): r, inv, tr = book(np.flatnonzero(u & (g > th)), g, 21, n, idle=tbill(), d0=s0); print("book", th, n, "from 2026-10-01 to", days[-1], f"{(np.prod(1 + r[s0:]) - 1) * 100:.1f}%", "IWM", f"{(np.prod(1 + etf('IWM')[s0:]) - 1) * 100:.1f}%", "closed", len(tr), "win", sum(x[3] > 0 for x in tr))

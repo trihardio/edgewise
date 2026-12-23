@@ -1,0 +1,35 @@
+{
+ "about": "Yearly settings of Upgrade Fade and Prize Fade: the five with the best past Sharpe, by the reviewer's engine (review_wildcard/fade.py roll) on his joined event list. 2026 is his own choice on data to the end of 2025; 2027 is the same procedure, which is the lab's, run once more on data to 21 December 2026 (wire_wildcard.py picks). Fields of an upgrade setting: filter, hours held, hedge (be = BTC and ETH, alt = the 15 most traded alts, no = none), size. Of a prize setting: event, greatest age of the coin in days (9999 = any), hours held, hedge, size.",
+ "upgrade": {
+  "2026": [
+   ["run<10", 168, "be", "vol"],
+   ["run<10", 168, "alt", "vol"],
+   ["run<10", 96, "be", "eq"],
+   ["run<10", 96, "alt", "eq"],
+   ["run<10", 96, "be", "vol"]
+  ],
+  "2027": [
+   ["run<10", 168, "be", "vol"],
+   ["run<10", 168, "be", "eq"],
+   ["run<10", 96, "be", "eq"],
+   ["run<10", 96, "be", "vol"],
+   ["run<10", 168, "no", "vol"]
+  ]
+ },
+ "prize": {
+  "2026": [
+   ["end", 180, 168, "alt", "vol"],
+   ["end", 180, 168, "be", "vol"],
+   ["end", 180, 96, "alt", "vol"],
+   ["end", 180, 96, "be", "vol"],
+   ["end", 60, 168, "alt", "vol"]
+  ],
+  "2027": [
+   ["end", 180, 168, "be", "vol"],
+   ["end", 60, 168, "be", "vol"],
+   ["end", 180, 96, "be", "vol"],
+   ["end", 180, 96, "alt", "vol"],
+   ["both", 60, 96, "be", "vol"]
+  ]
+ }
+}

@@ -21,8 +21,9 @@ const showsKind = (s: Strategy) => !!s.kind && (s.market === 'idx' || s.market =
 const byKind = (rows: Strategy[]) => [...rows].sort((a, b) =>
   (showsKind(a) ? KIND_ORDER.indexOf(a.kind!) : 9) - (showsKind(b) ? KIND_ORDER.indexOf(b.kind!) : 9))
 
-export const GROUPS: { market: Market; label: string }[] = [
+export const GROUPS: { market: Market | 'tw' | 'mixed'; label: string }[] = [
   { market: 'idx', label: 'IDX stocks' }, { market: 'us', label: 'US stocks' }, { market: 'crypto', label: 'Crypto' },
+  { market: 'tw', label: 'Taiwan stocks' }, { market: 'mixed', label: 'Several markets' },
   { market: 'forex', label: 'Forex' }, { market: 'commodity', label: 'Commodities' },
 ]
 

@@ -1,8 +1,8 @@
 """Paths and the survivor-free US price panel of round 19 (us_factory), read-only."""
 import sys; sys.dont_write_bytecode = True
-import duckdb, numpy as np, pandas as pd
+import os, duckdb, numpy as np, pandas as pd
 from pathlib import Path
-ME = Path(__file__).parent; D = ME / "data"; O19 = ME.parents[1] / "round19/us_factory/data"
+ME = Path(__file__).parent; D = Path(os.environ.get("USF_D", ME / "data")); O19 = ME.parents[1] / "round19/us_factory/data"
 z = np.load(O19 / "meta.npz"); days, ciks, LAST, SRC, END, YS = (z[k] for k in ("days", "ciks", "LAST", "SRC", "END", "YS")); T, N = len(days), len(ciks)
 arr = lambda k: np.load(O19 / f"{k}.npy", mmap_mode="r")
 yr = days.astype("datetime64[Y]").astype(int) + 1970; mo = days.astype("datetime64[M]").astype(int)

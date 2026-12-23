@@ -19,7 +19,7 @@ import { getJobs, setJobs, useJobs } from './jobs'
 import { FORECAST, forwardTask, IMPROVE_BOT } from './tasks'
 
 const PERIODS: Record<string, ForwardPeriod> = { Day: 'day', Week: 'week' }
-const MARKET: Record<string, string> = { idx: 'IDX', us: 'US', crypto: 'Crypto', forex: 'Forex', commodity: 'Commodities' }
+const MARKET: Record<string, string> = { idx: 'IDX', us: 'US', tw: 'Taiwan', mixed: 'Several markets', crypto: 'Crypto', forex: 'Forex', commodity: 'Commodities' }
 const VERDICT: Record<ForwardStrategy['verdict'], string> = {
   waiting: 'No result yet', early: 'Too early', losing: 'Keeps losing', below_backtest: 'Below its backtest',
   no_backtest: 'No backtest', passed: 'Passes',

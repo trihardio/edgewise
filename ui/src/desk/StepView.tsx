@@ -1,9 +1,9 @@
 // The real content of the step a bot is on, beside the acting bot in the live panel: the note it reads (its lines, a
 // highlight going down them), what it writes (line by line), a web search's query and results, a page it fetched, the
-// matches of a vault search, the end of a command's output, and its thinking when the model sends the text. All of it
-// comes from the run's own stream (core/claude_cli.py _output); while a call is still out, only what it asked for shows.
-import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
-import { hostOf, type Step } from './live'
+// matches of a vault search, the end of a command's output, and its thinking when the model sends the text. In plain
+// words (live.ts plainRows); the exact commands are under Behind the scenes. All of it comes from the run's own stream (core/claude_cli.py _output); while a call is still out, only what it asked for shows.
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { hostOf, inWords, plainHead, plainRows, plainText, type Step } from './live'
 
 const TICK = 140 // ms between two revealed lines
 
@@ -39,44 +39,38 @@ function Rows({ rows, k, mode, mono }: { rows: ReactNode[]; k: number; mode: 're
   )
 }
 
-const noteName = (path: string) => path.split('/').pop()?.replace(/\.md$/, '') ?? path
-const folderOf = (path: string) => path.split('/').slice(0, -1).join('/')
-
 export function StepView({ step, still }: { step: Step; still: boolean }) {
-  const { kind, out, target = '' } = step
-  const lines = out?.lines ?? []
+  const { kind, out } = step
+  const lines = useMemo(() => plainRows({ kind: step.kind, target: step.target, out: step.out }), [step.kind, step.target, step.out])
   const links = out?.links ?? []
   const n = kind === 'search' ? links.length : lines.length
   const k = useReveal(n, still)
 
-  const head = kind === 'read' || kind === 'write' ? <><b>{noteName(target)}</b><span className="mute">{folderOf(target)}</span></>
-    : kind === 'search' ? <span className="act-v-query">{target}{step.status === 'running' && <i className="act-cursor">_</i>}</span>
-    : kind === 'crawl' ? <><b>{hostOf(target) || step.detail}</b><span className="mute">{target.startsWith('http') ? target : ''}</span></>
-    : kind === 'scan' ? <span className="act-v-query mono">{target}</span>
-    : kind === 'compute' ? <span className="mono act-v-cmd">$ {target || step.detail}</span>
-    : null
+  const { name, place } = plainHead(step)
+  const head = !name ? null // the sentence above the picture already says it
+    : kind === 'search' || kind === 'scan' ? <span className="act-v-query">{name}{step.status === 'running' && <i className="act-cursor">_</i>}</span>
+    : <><b>{name}</b>{place && <span className="mute">{place}</span>}</>
 
   const thought = useRef<HTMLDivElement>(null)
   useLayoutEffect(() => { if (thought.current) thought.current.scrollTop = thought.current.scrollHeight }, [step.text])
 
   let body: ReactNode
   if (kind === 'think') {
-    body = <div ref={thought} className="act-v-body act-v-think"><p>{step.text}</p></div>
+    body = <div ref={thought} className="act-v-body act-v-think"><p>{plainText(step.text ?? '')}</p></div>
   } else if (!n) {
     body = step.status === 'running'
       ? <div className="act-v-body" aria-hidden="true">{[86, 64, 92, 48].map((w, i) => <i key={i} className="act-v-skel" style={{ width: `${w}%` }} />)}</div>
-      : <p className="act-v-none mute">{step.status === 'failed' ? 'The call failed; nothing came back.' : 'Nothing came back.'}</p>
+      : <p className="act-v-none mute">{step.status === 'failed' ? 'That did not work; nothing came back.' : out?.lines?.length ? 'Only figures and code came back, nothing to read here.' : 'Nothing came back.'}</p>
   } else if (kind === 'search') {
     body = <Rows k={k} mode="type" rows={links.map((l) => <><b>{l.title}</b> <span className="mute">{hostOf(l.url)}</span></>)} />
   } else if (kind === 'read') {
-    const start = out?.start ?? 1
-    body = <Rows k={k} mode="read" rows={lines.map((t, i) => <><span className="act-v-num">{start + i}</span>{t || ' '}</>)} />
+    body = <Rows k={k} mode="read" rows={lines.map((r) => r.text)} />
   } else {
-    body = <Rows k={k} mode="type" mono={kind === 'compute' || kind === 'scan'} rows={lines.map((t) => t || ' ')} />
+    body = <Rows k={k} mode="type" rows={lines.map((r) => <>{r.text}{r.from && <span className="mute"> {r.from}</span>}</>)} />
   }
 
   return (
-    <div className="act-view" data-kind={kind} aria-label={`${step.label}: ${target || step.detail}`}>
+    <div className="act-view" data-kind={kind} aria-label={inWords(step)}>
       {head && <p className="act-v-head">{head}</p>}
       {body}
     </div>

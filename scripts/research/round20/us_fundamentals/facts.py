@@ -16,7 +16,9 @@ class X:
     def __sub__(s, o): return s._o(o, np.subtract)
     def __mul__(s, o): return s._o(o, np.multiply)
     def __truediv__(s, o): return s._o(o, lambda x, y: np.where(np.abs(y) > 0, x / np.where(y == 0, np.nan, y), np.nan))
-    def lag(s, m): v = np.full_like(s.v, np.nan); a = np.zeros_like(s.a); v[:, m:] = s.v[:, :-m]; a[:, m:] = s.a[:, :-m]; return X(v, a)
+    def lag(s, m):
+        if not m: return s
+        v = np.full_like(s.v, np.nan); a = np.zeros_like(s.a); v[:, m:] = s.v[:, :-m]; a[:, m:] = s.a[:, :-m]; return X(v, a)
     def orr(s, o): h = np.isfinite(s.v); return X(np.where(h, s.v, o.v), np.where(h, s.a, o.a))
     def z(s): return X(np.nan_to_num(s.v), s.a)                      # a missing item counts as nothing
     def pos(s): return X(np.where(s.v > 0, s.v, np.nan), s.a)
@@ -33,10 +35,13 @@ def asof(x, age=False):
             if not 0 <= k < K: continue
             h = np.isnan(out[m]) & np.isfinite(x.v[:, k]) & (x.a[:, k] <= tt[m]); out[m, h] = x.v[h, k]; ag[m, h] = tt[m] - x.a[h, k]
     return (out, ag) if age else out
+# one event for each period's first 10-Q or 10-K: (issuer, period month, session on whose evening it is known)
+EV = c.execute("""with a as (select i, acc, min(ad) ad, max(k) k from w where form in ('10-K','10-Q','10-KT','10-QT') and (total_assets is not null or net_income is not null) group by all) select i,k,min(ad) a from a group by all""").df()
+EA = np.minimum(np.searchsorted(days, EV.a.values.astype("datetime64[D]")), T + 5); EPE = (np.datetime64("2008-02") + EV.k.values.astype(int)).astype("datetime64[D]") - 1; EI, EK = EV.i.values, EV.k.values; ev = {}
 o = {}
 class Out(dict):
     """each feature becomes its month-end panel at once, so the big grids can go"""
-    def __setitem__(s, k, x): o[k] = asof(x)
+    def __setitem__(s, k, x): o[k] = asof(x); ev[k] = np.where(x.a[EI, EK] <= EA, x.v[EI, EK], np.nan).astype('f4')
 inst = lambda col: grid(col, "true")
 def flow(col):
     """(trailing year, single quarter) from quarter, half-year, nine-month and year figures"""
@@ -65,13 +70,12 @@ with np.errstate(all="ignore"):
     h = np.stack([(qNI / A).lag(3 * i).v for i in range(8)]); k = np.isfinite(h).sum(0); F["evol"] = X(np.where(k >= 6, np.nanstd(h, 0), np.nan), qNI.a); h = np.stack([(d4(qNI)).lag(3 * i).v > 0 for i in range(4)]); F["streak"] = X(np.where(np.isfinite(d4(qNI).v), h.cumprod(0).sum(0), np.nan), d4(qNI).a)
 # levels that meet the market value later
 for k, x in dict(rNI=NI, rCFO=CFO, rREV=REV, rGP=GP, rOI=OI, rFCF=CFO - CAPX.z(), rEQ=EQ, rDEBT=DEBT, rCASH=CASH, rREP=REP.z() + X(NI.v * 0, NI.a), rDIV=DIV.z() + X(NI.v * 0, NI.a), rISS=ISS.z() + X(NI.v * 0, NI.a), rRD=RD, rSBC=SBC, rA=A, rqdNI=d4(qNI), rNCA=CA - LIAB).items(): F[k] = x
-x = c.execute("""with a as (select i, acc, min(ad) ad, max(k) k from w where form in ('10-K','10-Q','10-KT','10-QT') and (total_assets is not null or net_income is not null) group by all) select i,k,min(ad) a from a group by all""").df()
-ai = np.minimum(np.searchsorted(days, x.a.values.astype("datetime64[D]")), T + 5); pe = (np.datetime64("2008-02") + x.k.values.astype(int)).astype("datetime64[D]") - 1; v = np.full((n, K), np.nan); av = np.zeros((n, K), "i2"); v[x.i, x.k] = (x.a.values.astype("datetime64[D]") - pe).astype(int); av[x.i, x.k] = ai; L = X(v, av); F["late"] = L; F["dlate"] = d4(L)
+x = EV; ai = EA; pe = EPE; v = np.full((n, K), np.nan); av = np.zeros((n, K), "i2"); v[x.i, x.k] = (x.a.values.astype("datetime64[D]") - pe).astype(int); av[x.i, x.k] = ai; L = X(v, av); F["late"] = L; F["dlate"] = d4(L)
 _, o["fage"] = asof(qNI, True)          # fage: sessions since the newest quarter was filed
 # restatements: a later filing gives another figure for a period already filed
 for nm, col in (("rsNI", "net_income"), ("rsEQ", "total_equity")):
     x = c.execute(f"""with a as (select i,k,q,acc,ad,{col} v, first_value({col}) over (partition by i,k,q order by ad,acc) f from w where {col} is not null and {'q=4' if nm == 'rsNI' else 'true'}) select i, ad a, sum(v-f) d from a where abs(v-f)>0.01*abs(f) group by all""").df(); ai = np.searchsorted(days, x.a.values.astype("datetime64[D]")); G = np.zeros((T + 1, n), "f4"); np.add.at(G, (np.minimum(ai, T), x.i.values), x.d.values); C = np.cumsum(G, 0, dtype="f8"); o[nm] = (C[tt] - C[np.maximum(tt - 252, 0)]).astype("f4") / o["rA"]
 res = {}
 for k, v in o.items(): res[k] = np.where(np.isfinite(v), v, np.nan).astype("f4")
-np.savez(D / "fac.npz", keep=keep, **res); u = ((b["p"] >= 3) & (b["mc"] >= 1e8) & (b["mc"] < 1e10))[:, keep]; print("saved", len(res), round(time.time() - t0), "s")
+np.savez(D / "fac.npz", keep=keep, **res); np.savez(D / "ev.npz", j=keep[EI], k=EK, a=EA, **ev); u = ((b["p"] >= 3) & (b["mc"] >= 1e8) & (b["mc"] < 1e10))[:, keep]; print("saved", len(res), round(time.time() - t0), "s")
 for m in range(20, M, 24): print(days[tt[m]], int(u[m].sum()), {k: int(100 * np.isfinite(res[k][m][u[m]]).mean()) for k in ("roa", "gpa", "acc", "ag", "sue", "sur", "dgm", "late", "rREP")})

@@ -1,0 +1,48 @@
+{
+ "summary": "One real find. In the month after a small US company ($50-300m) files its 10-Q or 10-K, the filings a model likes best keep rising. Filing Drift made 22.8% a year over 2016-2026 on the rolling chain after costs: Sharpe 1.54, worst fall 28%, 14.1% at double costs. SPY at the same volatility made 11.8%. Random picks with the same limits averaged 1.8%. Models on price, size and news timing alone made 6-7%, so the accounts carry the edge. Slower factor books and shorting bad accounts found nothing. The fresh season (October-December 2026) lost: the simple book fell 4.0% against 3.3% for IWM, though the ranking order held. Real spreads in small stocks are the main risk. A free live feed was built and tested.",
+ "trials": 1101,
+ "survivors": [
+  {
+   "name": "Filing Drift",
+   "tier": "WIN",
+   "rule": "Universe: US-listed companies with market value $50m to $300m, price at least $2, charged half-spread under 1.5% a side. Event: the first 10-Q or 10-K for a period, using only first-filed values, known on the evening of the filing day. Facts (98): accounts, accounts over market value, price state, 8-K timing, insider buying (evt2.py). Each January fit 12 models on all filings (all sizes, $50m+) whose return window has closed: {all facts, accounts only} x {gradient trees with 3 seeds, ridge on 32 rank bins} x {10, 21, 42-session return over IWM, standardised within each quarter}. Turn each model's score into its rank among the filings of the previous 250 sessions, sum the 12 ranks, and rank again over 250 sessions = grand (0 to 1). If grand is over the cut, buy at the close of the next session with 1/n of equity, highest scores first, at most n names. Sell at the close H sessions later. No stop. Idle money in 3-month T-bills. Costs a side: the larger of the measured half-spread and the size group's median, plus 0.05%. Rolling choice: 54 versions (bands $50-300m, $50m-1bn, $300m-2bn x cut 0.97, 0.98, 0.99 x H 10, 21, 42 x n 10, 20). Each January the best five by Sharpe since 2014 run side by side for the next year. For 2027: 0.99 n10, 0.99 n20, 0.98 n20, 0.98 n10, 0.97 n20, all $50-300m, H 21. Simple form: cut 0.98, H 21, n 20 (20.5% a year, Sharpe 1.60, worst fall 20%). Optional layer: keep idle money in SPY only when the share of $300m+ companies with accelerating sales growth, or its sister breadths, is above its own past median (timer.py). That version made 28.5% a year, Sharpe 1.61, worst fall 27%, and 18.9% at 2x costs (returns_filing_drift_switch.csv).",
+   "rolling_cagr_pct": 22.8,
+   "sharpe": 1.54,
+   "max_dd_pct": 28,
+   "win_rate_pct": 57,
+   "avg_r": null,
+   "independent_days": 491,
+   "years": "2016 35, 2017 21, 2018 -10, 2019 21, 2020 43, 2021 -2, 2022 17, 2023 31, 2024 23, 2025 48, 2026 35 (%). Without the best year 20% a year. The statement source ends 2026-09-30, so this 2026 figure has no entries from filings after that date.",
+   "weakness": "Win rate and independent_days (filing days, 829 trades, 37 of 43 quarters up) are for the simple form, not the five-version chain. Real spreads and fills in $50-300m stocks are the main risk: 2x costs 14.1% with a 45% fall, 3x costs 9.7%, stocks trading $1m+ a day only 12.5%, $5+ stocks only 18.2%, one day late 17.1%. A few big winners pay: in the first model, dropping the best 25 of 493 trades cut the summed profit by more than half. I had seen full-history results of the first model (best 1%, 21 sessions, $50-300m) before building the grid, and chose the ensemble score after seeing all nine scores. With the score also picked by history (486 versions) the chain is 18.4%, Sharpe 1.35. Fresh season (filings 1 Oct to 14 Dec 2026): 18 closed picks over 0.97 made -0.8% v IWM (one -64%) while their size band made -4.0%. The simple book lost 4.0% and the 0.99 n10 book 7.7%, against IWM -3.3%. About 18% of picks have no Yahoo series and use SEC fails-to-deliver closes. Correlation with IWM 0.53. The switch layer rests on about seven spells out of the market.",
+   "same_as": "different: closest is us_factory/returns_insider_scorecard_spy.csv, 0.49 daily and 0.52 weekly",
+   "live_source": "Works and is free. efts.sec.gov search by form and date gives who filed. data.sec.gov company facts give the numbers (one request a company, about 130 KB), read with the source's tag list (live_facts.py, live_join.py). With the source hidden after 30 June 2026, 20 of the backtest's 21 picks over 0.98 came out again and 462 of 493 filings were found on the same day (parity2.py). Prices from Yahoo. Yearly models saved in data/model_2026.pkl and data/model_2027.pkl. Missing: a daily job that joins these steps, live share counts, and live 8-K and Form 4 inputs (the tests used files already on disk).",
+   "returns_csv": "scripts/research/round20/us_fundamentals/returns_filing_drift.csv",
+   "code": "scripts/research/round20/us_fundamentals/final.py (book: evbook.py, roll.py; facts: facts.py, evt.py, evt2.py; models: evm2.py, models.py; live: live_facts.py, live_join.py, live_score.py; report.md)"
+  }
+ ],
+ "dead": [
+  "Monthly or quarterly ranking of all stocks on 99 facts, long only (ridge, size bands from $50m up, 2014-26): about 6 to 14.5% a year v SPY 13.1%, best alpha over SPY 4.2% with t 0.9. Trees were no better.",
+  "12 classic mixes (buyback and cash flow, profit and value, surprise and momentum, low accruals, quality dip, R&D and cash, others) x 3 size bands: best single alpha t 1.4; rolling choice 9.9% to 13.8% a year v SPY 14.3%.",
+  "Shorting the 30 worst-ranked $300m+ stocks each month, borrow fee included: alpha over SPY and IWM up to 11.9% a year, t at most 1.8, and 2026 alone gives about +45% to +60% in most 30-name versions. Price facts alone: no alpha.",
+  "Shorting the worst filings, hedged with IWM, with the calibrated borrow fee: rolling chain 0.2% a year, Sharpe 0.07. The low-fee micro-cap slice looked good (Sharpe 1.6) but has only 61 to 62 trades.",
+  "Filing Drift above $300m: $300m-2bn is weaker (first model 14.3% v 27.3% a year, best 1%, 10 slots); above $2bn the best 1% of filings shows no reliable edge (t 0.3 to 1.0).",
+  "Breadth of company accounts as a switch for SPY, alone: rolling 9.8% a year, Sharpe 1.10, worst fall 12%, 16 versions, but only about seven spells out of the market. Kept only for idle money.",
+  "Fewer slots (3 to 10 names) for Filing Drift: 28.7% a year, but Sharpe 1.46 and a 36% fall. Choosing one version by growth: 16.3% with a 70% fall. More return, not better risk."
+ ],
+ "faults": [
+  "The measured spread in round 19's method is floored at 0.02% for many micro caps, which is too cheap. This lab charges at least the size group's median. Any book using the raw estimate on small stocks understates costs.",
+  "BIL is missing from round 19's yh.parquet, so etf('BIL') returns 0% without an error. Idle money needs data/cache/learn/fundamentals/fred-DTB3.csv.",
+  "The statement source (Hugging Face ZipLime/company-fundamentals) stops at filings of 2026-09-30, so signals from October 2026 need the data.sec.gov route.",
+  "In the statement source, revenue is present in 58% to 71% of income rows from 2019 on, against about 80% before. I did not find the cause.",
+  "Trap in my own first look at the fresh season: fetching only companies still in the size band today hid a -64% loser and showed +2.9% instead of -0.8%. Fixed by taking every company that was in the band on any day of the season.",
+  "Job queue: long downloads by other labs held both heavy.py places several times, and small jobs waited minutes."
+ ],
+ "next": [
+  "Independent rebuild of Filing Drift before paper: filing-day timing, dead-name prices, and spreads against real quotes for about 50 recent picks.",
+  "Paper account with the 2027 models from 1 January 2027. Record the real bid-ask at each fill: the book makes 22.8% at measured spreads and 9.7% at three times the cost. The next busy filing weeks are late February to March.",
+  "Test a fill at the next open: for picks with Yahoo data the open was on average 1.2% below the entry-day close, but small-cap opening spreads are unknown.",
+  "Read the numbers from the earnings press release (8-K item 2.02) where it comes before the 10-Q, to enter earlier.",
+  "Hedge the book with IWM when small caps lag: the fresh season's loss came mostly from the size band losing 4% to IWM while the ranking still sorted it.",
+  "Try the same filing-day idea on IDX quarterly reports, long only, with first-filed numbers."
+ ]
+}

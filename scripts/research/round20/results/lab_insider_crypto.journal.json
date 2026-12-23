@@ -1,0 +1,70 @@
+{
+ "summary": "Two insider rules survive, both different from every round 19 book.\n\n1. Big Money Lean: follow the exchanges' top traders where they disagree with the crowd. Rolling +51.8% a year, worst fall 23.6%. Found on Binance, then confirmed unchanged on Gate and OKX. Most of the money comes from about 10 young, wild coins; before October 2025 a fixed version made 10% a year. Down 12.8% since 1 October 2026.\n\n2. Team & Fund Exit: short coins that teams or funds are reported selling or sending to an exchange. Rolling +26.0% a year, worst fall 16.4%. Written down first, then confirmed once on unseen 2022-24 posts. Flat in 2026.\n\nCorrelation between them: 0.01. Copying good accounts, single whales and wallet sends failed.",
+ "trials": 4800,
+ "survivors": [
+  {
+   "name": "Big Money Lean (exchange top traders against the crowd)",
+   "tier": "WIN",
+   "rule": "Daily ratios from two exchanges, Binance and Gate: top traders' long/short POSITION ratio (ttp), top traders' ACCOUNT ratio (tta), all accounts' ratio (ls). lean = log(ttp) - log(ls). size = log(ttp) - log(tta). Members each month: the 100 most traded Binance USDT perps of the month before (coins that died later included). Per exchange, average lean and size over n = 1, 3 or 7 days and rank them across the members; both = rank of the two ranks added. That is 9 facts. Add the Binance and Gate ranks of the same fact (both needed) and rank again. Long the best c = 10, 20 or 30%, short the worst c, equal weights, half the account a side; a coin stays until it leaves the best (worst) c + band, band = 0, 10 or 20%; the target weights are averaged over the last h = 1, 3 or 7 days. 9 x 3 x 3 x 3 = 243 versions, each also upside down = 486. On 1 January and 1 July, from July 2024, average the 20 versions with the best Sharpe on all earlier days (from November 2023). Values are those at the end of UTC day D (Gate and OKX stamp a day with its START), traded on Binance perps at the 04:00 UTC open of D+1. Cost 0.15% a side on every change of weight, real funding. Simple form for paper: the average of all 243 follow versions held in one account.",
+   "rolling_cagr_pct": 51.8,
+   "sharpe": 1.83,
+   "max_dd_pct": 23.6,
+   "win_rate_pct": 54,
+   "avg_r": null,
+   "independent_days": 905,
+   "years": "Rolling: 2024 H2 -2, 2025 +47, 2026 +96 (to 22 December; since 1 October -12.8, December +3.4). Without best year +27.2 a year. 2x costs +38.7. Average of all 243, nothing chosen, from November 2023: +45.1 a year, Sharpe 1.83, worst fall 17.1 (2023 +3, 2024 +7, 2025 +50, 2026 +94), 3x costs +31.4, a day late +37.2. Same versions on Gate alone: +42.6 a year, Sharpe 1.86, weekly t 3.2, 243 of 243 above zero. OKX alone (about 42 coins a day): +37.2, Sharpe 1.71.",
+   "weakness": "The money comes from young coins with huge moves (LAB, PIPPIN, MYX, BEAT, RIVER, SIREN). Without the 10 best of 512 coins 13.6% a year is left of 44.5% before costs. Coins with a year of prices make only +3.8% a year; without the wildest fifth +10.1%; with every coin-day cut at 30% +25.8%. Before October 2025 the average version made +10.3% a year (Sharpe 0.64), so expect something between 10 and 50. It is in a losing quarter now. The three exchanges confirm the signal, but they share the same price moves, so their returns are not independent. The first rule was chosen on Binance after seeing five facts; the rolling choice there alone gave +10.9% a year. After removing momentum, funding, volatility and volume +24.5% is left (three-fact version). OKX has only coins it still lists and a random 370 of 544 were loaded. Real slippage in pumped coins was not measured. Whether Gate and OKX correct old values is unknown.",
+   "same_as": "Different. Closest: review_shorts/returns_unlock_short_review.csv, -0.02 daily, -0.22 weekly; flowbook/returns_flow_v2.csv 0.19 daily, 0.19 weekly",
+   "live_source": "Free, no key: fapi.binance.com/futures/data/topLongShortPositionRatio, topLongShortAccountRatio and globalLongShortAccountRatio (period=1d), and api.gateio.ws/api/v4/futures/usdt/contract_stats (interval=1d, fields top_lsr_size, top_lsr_account, lsr_account). About 400 small requests a day shortly after 00:00 UTC. The Binance API matches the archive used here (median gap under 0.2% on 3,900 values).",
+   "returns_csv": "scripts/research/round20/insider_crypto/returns_big_money_lean.csv",
+   "code": "scripts/research/round20/insider_crypto/o4_venues.py (runs o3_venues.py; with o2lib.py, b1_whale.py, b3_whale.py, ev.py; data from fetch_gate.py, fetch_met.py, fetch_dec.py, fetch_okx2.py)"
+  },
+  {
+   "name": "Team & Fund Exit (short coins that teams and funds send to exchanges)",
+   "tier": "WIN",
+   "rule": "Public Telegram posts of four on-chain watchers: lookonchainchannel, OnchainLens, ai_9684xtpa, theblockbeats (Chinese). An event is a sentence with a $ticker and a word for selling, or for depositing or transferring to a named exchange, in a post that also names a team, foundation, project, treasury, founder, investor, fund or market maker (exact word lists in parse.py and zh.py). Leave out perp trades, BTC, ETH, SOL, stablecoins, and coins trading under $2M a day on their Binance perp. Short the perp at the first 4-hour open at least 10 minutes after the post, 10% of the account a trade, no second short in a coin already short, total at most 1x. Hedge the same amount long. Costs 0.15% a side (0.07% for BTC and ETH), real funding. 108 versions: team posts, other posts or all; any size or over $1M; held 3, 7 or 14 days; hedge half BTC half ETH, the 30 most traded coins, or the 10 coins with the most similar last 7 days; short or long. On 1 January and 1 July from 2024 average the 5 versions with the best Sharpe on all earlier days (from December 2022). At every choice the leading versions were team posts, short. Simple form for paper: team posts, BTC and ETH hedge, half closed after 7 days and half after 14 (+27.0% a year, Sharpe 1.37, worst fall 22.9%).",
+   "rolling_cagr_pct": 26,
+   "sharpe": 1.47,
+   "max_dd_pct": 16.4,
+   "win_rate_pct": 68,
+   "avg_r": null,
+   "independent_days": 289,
+   "years": "Rolling: 2024 +34, 2025 +53, 2026 -3 (Q4 +0.9, December -1.0). Without best year +14.4 a year. 2x costs +19.3. Fixed 7-day rule from December 2022: +22.7 a year, 2023 +9, 2024 +42, 2025 +49, 2026 -1; a day late +18.6. Trades: 370 in 106 coins, +2.58% each after costs over 7 days (t 3.5); held 14 days +5.0% (t 5.5). Same coins on moved dates -1.1% and look-alike coins -0.9% (0 of 200 as good each), other sell posts +1.3% (3 of 200).",
+   "weakness": "2026 is flat: 78 trades at +0.73%. A short can be squeezed: NEIRO -105%, POPCAT -58%, DIA -57% on the trade; stops lowered the return. Without the 10 best trades the average is +1.7%. In the unseen test (BlockBeats before August 2024) the wider main rule failed at -1.8% a year; only this written-down side question held (131 trades, +3.86%, t 3.9), one of three. BlockBeats after November 2024 was not loaded. Deleted posts cannot be seen, and 1.3% of Lookonchain posts were edited. The word rules make some mistakes, for example in 'sold A to buy B' they mark B as sold. Average exposure is 17%, so the return depends on the 10% trade size.",
+   "same_as": "Different. Closest: rescue_crypto/returns_failed_bounce.csv, 0.26 daily, 0.29 weekly. Correlation with Big Money Lean 0.01; half each made +38.4% a year, Sharpe 2.2, worst fall 11.4% (put together afterwards)",
+   "live_source": "Free, no key: t.me/s/lookonchainchannel, t.me/s/OnchainLens, t.me/s/ai_9684xtpa, t.me/s/theblockbeats, public web pages of 20 posts, 15 KB each. Reading them every 30 minutes is enough. Save each post with the minute it was first read.",
+   "returns_csv": "scripts/research/round20/insider_crypto/returns_team_fund_exit.csv",
+   "code": "scripts/research/round20/insider_crypto/s7_team.py (with evbook.py, parse.py, zh.py, ev.py; data from fetch_tg.py, fetch_dec.py)"
+  }
+ ],
+ "dead": [
+  "Smart accounts on GMX (all 25,529 accounts since July 2023 with changes over $10,000, picked on earlier months only): the best 10% by past profit made -3.0 bp a day the next month (t -0.7). Following them: median Sharpe -0.17, rolling +3.2% a year",
+  "Following the whole GMX crowd: leads BTC, ETH and SOL for about 12 hours, Sharpe 1.4 to 1.7 before costs, at most about 0.5 after",
+  "Bitfinex public leaderboard (open profit of about 116 named accounts every 3 hours since 2020, positions worked out from the profit): 270 versions, rolling -3.6% a year",
+  "Bitfinex margin whales on BTC, follow or fade: 216 versions, rolling +5.7% a year with a 38.8% fall",
+  "Short every coin a whale is reported selling (the rule written down as the main one): -1.8% a year on unseen posts. Sell posts that name no team or fund: +0.25% a trade there",
+  "Buying what whales are reported buying: Sharpe about -0.6 on Lookonchain, 7-day trades lose",
+  "First-holder wallets on Ethereum sending tokens to busy addresses: -2.6% in 7 days (t -3.2) on the first coins, +1.0% on 44 fresh coins. Luck. Sends to labelled exchange wallets: +1.3% in 7 days, no fall",
+  "Treasuries losing or gaining their own tokens (DefiLlama, 30 coins, 216 versions): +11.1% a year rolling when both sides are used, but the trades lose without the 5 best coins, and a fall of 28.6%",
+  "Hot coins being sold (up over 20% in 7 days): +6.4% a trade in the design sample, +0.4% on unseen posts",
+  "Fading Binance top traders: median Sharpe -1.76 over 243 versions"
+ ],
+ "faults": [
+  "No files of this lab were on disk at the start and no NOTES.md, although the prompt said it may have been stopped half way: everything was built in this run",
+  "Bitfinex leaderboard, OKX and Gate daily ratios are stamped with the START of their window while the value is from its end. Read as they are, they look 3 hours (Bitfinex) or a day (OKX, Gate) into the future",
+  "Binance top-trader ratios are 85% empty in 2022, so tests can start only in December 2022",
+  "Round 11's ratio files exist only for months a coin was in the top 100: they must be limited to that month's members, as review_alpha_miner found",
+  "Refused sources, left alone: Blockscout (403), publicnode archive logs (needs a token), DefiLlama /treasuries (402). OKX refuses coins it no longer lists",
+  "trials.csv has 8,738 rows but 4,657 different ones: importing b1_whale.py or gs.py logs their versions again",
+  "The archive's last funding row (30 November 2026) misses the payment at 00:00 on 1 December; fetch_dec.py repairs it here",
+  "In parse.py, 'sold A to buy B' marks B as sold too"
+ ],
+ "next": [
+  "Review Big Money Lean first on two points: how much of it is a few pumped coins, and real slippage at 04:00 UTC in coins like LAB and PIPPIN. Try a cap on what one coin can earn or lose, and test it on Gate and OKX separately",
+  "Load the rest of OKX (fetch_okx2.py resumes, 174 coins left). OKX alone made +26.8% a year before October 2025, better than the other two in the quiet period",
+  "Load BlockBeats from November 2024 to now (about 5,600 small pages) for Team & Fund Exit: more posts, and a check of the flat 2026",
+  "Paper both books at half size each. Save every post with the minute it was first read, and every daily ratio as first seen, so edits and later corrections can be measured",
+  "Recorder for Hyperliquid, where no free history exists: save the whole leaderboard with its date on the 1st of each month, choose 200 accounts from that file only, save their positions every hour. After six months the copy-the-best test needs no hindsight",
+  "Use team and fund sell posts as a veto on long positions in the round 19 coin books. Not tested here"
+ ]
+}

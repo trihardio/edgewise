@@ -44,3 +44,9 @@ pb8,36,tail books at the calibrated fee (4 scores x 3 shares x 3 ceilings),-2 to
 sim2,30,risk-sized event book (6 sets x fee ceiling x hold x hedge),yearly rules with fee under 3%: 6.9% a year sharpe 0.70 dd 27% and +3.0% at double costs; fixed list of sellers plus late notices 63 days 9.0% sharpe 0.91 +5.1% at double costs but the list was seen in full sample
 final,21,event types chosen each January net of borrow on names with a fee under 3%; 7 bars x 3 holds,0 to 7.9% a year sharpe 0 to 0.86; rolling choice of setting 6.8% sharpe 0.75 dd 18% and 3.6% at double costs; mean of all settings 2.9% sharpe 0.64
 agg,240,market-wide counts of 60 filing types as a thermometer for IWM and SPY (2 directions x 2 indexes),rolling choice sharpe 0.46 and 0.78 against 0.47 and 0.83 for buy and hold: dead
+final_fix,21,the same 21 settings after two data fixes (unknown payouts; dividends of dead names),rolling choice 6.1% sharpe 0.69 dd 19% and 2.7% at double costs; short side up to 1.5 x capital
+luck,62,60 books of matched random shorts; one session late; real,random -6.1% a year (best -1.2%) against +8.5% real from 2017; one session late 6.1%
+final_1x,21,the same 21 settings capped at 100% of capital a side,rolling choice 4.7% sharpe 0.72 dd 9.5% and 2.3% at double costs; the number that is claimed
+luck_1x,62,60 matched random books; one session late; real,random -4.2% a year (best -1.0%); real from 2017 6.5%; one session late 3.8%
+uses,2,bills and SPY at the same volatility,book plus bills 6.8% against SPY and bills 6.5% at 6.8% volatility: a narrow win
+avoid,1,paper-seller filings as a do-not-buy list for the Insider Scorecard,flagged buys +0.7% v IWM (n 154) the rest +1.4% (n 1317): right direction and not significant

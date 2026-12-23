@@ -76,11 +76,11 @@ only (D-211).
   0.25% risk, stopped at −5R or after 30 trades below 0R. Promotion is flagged, never automatic.
 - The Crypto Flow Book, which passed its unseen years, runs from `flow_book.py` with its own account (D-208).
 - Trend on major coins, unpassed, runs from `trend_book.py` with its own account (D-217).
-- The 25 strategies that survived research round 19 each have their own account, listed in `round19.py` (D-220). They share
+- The strategies that survived research rounds 19 and 20 each have their own account, listed in `round19.py` and `round20.py` (D-220, D-234). They share
   `stock_book.py` (stocks), `flow_book.py` (coins) and `idx_panel.py` (IDX prices).
 - Two paper-route tests run as their own modules: the V36 BTC/ETH option condor (`options.py`, D-190) and LIT NQ
   (`lit_nq.py`, D-198). LIT NQ is judged each evening from LSE Data 1m bars.
-- Results: the bots' trades are in the forward-test brief. `GET /api/forward-bot` gives the rest: `books` (round 19), `options`, `lit_nq`,
+- Results: the bots' trades are in the forward-test brief. `GET /api/forward-bot` gives the rest: `books` (rounds 19 and 20), `options`, `lit_nq`,
   `flow_book` and `trend_book`.
 
 ## Safety

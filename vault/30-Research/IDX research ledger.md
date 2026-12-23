@@ -507,3 +507,6 @@ Where two notes disagree, both are recorded. Nothing here is resolved by this le
 
 ## Round 19 (2026-12-22)
 Every survivor and all 162 dropped ideas are listed by lab in [[2026-12-22 Strategies round 19]]; read that list before testing a new idea.
+
+## Round 20 (2026-12-24)
+Survivors with the reviewer's numbers: [[2026-12-23 Strategies round 20]]. All 216 dropped ideas by lab: [[2026-12-24 Round 20 dropped ideas]]; read that list before testing a new idea.

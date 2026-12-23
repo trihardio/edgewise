@@ -1,0 +1,199 @@
+{
+ "source": "tags: ZipLime/company-fundamentals, recipe/concepts.py (Apache licence); written by scripts/research/round20/wire_filing_drift.py",
+ "no_high_low": [
+  0.002851,
+  0.004162,
+  0.002201,
+  0.001375,
+  0.001538,
+  0.001806,
+  0.001944,
+  0.001646
+ ],
+ "tags": {
+  "revenue": [
+   "RevenueFromContractWithCustomerExcludingAssessedTax",
+   "RevenueFromContractWithCustomerIncludingAssessedTax",
+   "Revenues",
+   "SalesRevenueNet",
+   "SalesRevenueGoodsNet",
+   "SalesRevenueServicesNet",
+   "RevenuesNetOfInterestExpense",
+   "TotalRevenuesAndOtherIncome",
+   "RegulatedAndUnregulatedOperatingRevenue",
+   "HealthCareOrganizationRevenue",
+   "RealEstateRevenueNet",
+   "InterestAndDividendIncomeOperating",
+   "OilAndGasRevenue",
+   "FinancialServicesRevenue",
+   "ContractsRevenue",
+   "PremiumsEarnedNet",
+   "GrossInvestmentIncomeOperating",
+   "InvestmentIncomeOperating",
+   "InterestIncomeOperating",
+   "DividendIncomeOperating"
+  ],
+  "cost_of_revenue": [
+   "CostOfGoodsAndServicesSold",
+   "CostOfRevenue",
+   "CostOfGoodsSold",
+   "CostOfServices",
+   "CostOfSales",
+   "CostOfGoodsAndServiceExcludingDepreciationDepletionAndAmortization"
+  ],
+  "gross_profit": [
+   "GrossProfit"
+  ],
+  "research_and_development": [
+   "ResearchAndDevelopmentExpense",
+   "ResearchAndDevelopmentExpenseExcludingAcquiredInProcessCost"
+  ],
+  "selling_general_administrative": [
+   "SellingGeneralAndAdministrativeExpense",
+   "GeneralAndAdministrativeExpense"
+  ],
+  "operating_income": [
+   "OperatingIncomeLoss"
+  ],
+  "interest_expense": [
+   "InterestExpense",
+   "InterestExpenseNonoperating",
+   "InterestIncomeExpenseNet",
+   "InterestExpenseDebt"
+  ],
+  "pretax_income": [
+   "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+   "IncomeLossFromContinuingOperationsBeforeIncomeTaxesMinorityInterestAndIncomeLossFromEquityMethodInvestments",
+   "IncomeLossFromContinuingOperationsBeforeIncomeTaxesForeign"
+  ],
+  "income_tax_expense": [
+   "IncomeTaxExpenseBenefit",
+   "CurrentIncomeTaxExpenseBenefit"
+  ],
+  "net_income": [
+   "NetIncomeLoss",
+   "ProfitLoss"
+  ],
+  "depreciation_amortization": [
+   "DepreciationDepletionAndAmortization",
+   "DepreciationAndAmortization",
+   "DepreciationAmortizationAndAccretionNet",
+   "Depreciation"
+  ],
+  "share_based_compensation": [
+   "ShareBasedCompensation",
+   "AllocatedShareBasedCompensationExpense"
+  ],
+  "eps_diluted": [
+   "EarningsPerShareDiluted",
+   "IncomeLossFromContinuingOperationsPerDilutedShare"
+  ],
+  "cash_and_equivalents": [
+   "CashAndCashEquivalentsAtCarryingValue",
+   "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
+   "CashAndDueFromBanks"
+  ],
+  "short_term_investments": [
+   "ShortTermInvestments",
+   "MarketableSecuritiesCurrent",
+   "AvailableForSaleSecuritiesDebtSecuritiesCurrent",
+   "DebtSecuritiesAvailableForSaleExcludingAccruedInterest"
+  ],
+  "accounts_receivable": [
+   "AccountsReceivableNetCurrent",
+   "ReceivablesNetCurrent",
+   "AccountsAndOtherReceivablesNetCurrent"
+  ],
+  "inventory": [
+   "InventoryNet",
+   "InventoryGross"
+  ],
+  "current_assets": [
+   "AssetsCurrent"
+  ],
+  "ppe_net": [
+   "PropertyPlantAndEquipmentNet",
+   "PropertyPlantAndEquipmentAndFinanceLeaseRightOfUseAssetAfterAccumulatedDepreciationAndAmortization"
+  ],
+  "goodwill": [
+   "Goodwill"
+  ],
+  "total_assets": [
+   "Assets"
+  ],
+  "accounts_payable": [
+   "AccountsPayableCurrent",
+   "AccountsPayableAndAccruedLiabilitiesCurrent"
+  ],
+  "current_liabilities": [
+   "LiabilitiesCurrent"
+  ],
+  "short_term_debt": [
+   "DebtCurrent",
+   "LongTermDebtCurrent",
+   "LongTermDebtAndCapitalLeaseObligationsCurrent",
+   "ShortTermBorrowings",
+   "NotesPayableCurrent",
+   "ConvertibleNotesPayableCurrent",
+   "ConvertibleDebtCurrent",
+   "LoansPayableCurrent",
+   "OtherShortTermBorrowings"
+  ],
+  "long_term_debt": [
+   "LongTermDebtNoncurrent",
+   "LongTermDebtAndCapitalLeaseObligations",
+   "LongTermDebt",
+   "LongTermNotesPayable",
+   "NotesPayableNoncurrent",
+   "ConvertibleDebtNoncurrent",
+   "ConvertibleLongTermNotesPayable",
+   "SecuredDebt",
+   "SubordinatedDebt",
+   "LoansPayable"
+  ],
+  "total_liabilities": [
+   "Liabilities"
+  ],
+  "common_equity": [
+   "StockholdersEquity"
+  ],
+  "total_equity": [
+   "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",
+   "StockholdersEquity"
+  ],
+  "retained_earnings": [
+   "RetainedEarningsAccumulatedDeficit"
+  ],
+  "operating_cash_flow": [
+   "NetCashProvidedByUsedInOperatingActivities",
+   "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations"
+  ],
+  "capital_expenditure": [
+   "PaymentsToAcquirePropertyPlantAndEquipment",
+   "PaymentsToAcquireProductiveAssets",
+   "PaymentsForCapitalImprovements"
+  ],
+  "dividends_paid": [
+   "PaymentsOfDividendsCommonStock",
+   "PaymentsOfDividends",
+   "PaymentsOfDividendsMinorityInterest"
+  ],
+  "share_repurchase": [
+   "PaymentsForRepurchaseOfCommonStock",
+   "PaymentsForRepurchaseOfEquity"
+  ],
+  "debt_issued": [
+   "ProceedsFromIssuanceOfLongTermDebt",
+   "ProceedsFromNotesPayable",
+   "ProceedsFromIssuanceOfDebt"
+  ],
+  "debt_repaid": [
+   "RepaymentsOfLongTermDebt",
+   "RepaymentsOfDebt",
+   "RepaymentsOfNotesPayable"
+  ],
+  "stock_issued": [
+   "ProceedsFromIssuanceOfCommonStock"
+  ]
+ }
+}

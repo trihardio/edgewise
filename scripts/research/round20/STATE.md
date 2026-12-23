@@ -113,3 +113,38 @@ the same size; a replay of round 19 with a strict queue gave 10.5 as the worst c
   checked for this leak, Flow Machine was not. Rebuild it with those facts hidden, then removed, and correct its entry in `config/paper_books.yaml` if the return drops. Live trading cannot have the leak.
 - 2026-12-23 21:46: `.gitignore` keeps every round's `data/` folders, arrays and compiled files out of git from round 20 on (10 GB of downloads; about 15 MB of code, notes and results stays in). New downloads belong in `<lab>/data/`.
 - 2026-12-23 22:15: **Rassam: "When you're done, save all and release."** So after "Finish": saveall, then release (both in `vault/00-System/Trigger Words.md`). The tab "Creating a public GitHub repo" waits with the full release until this round is done and has `scripts/release_check.py`. The repo is public. All seven paper modules are built and tested, not registered yet (`WIRING_NOTES.md`).
+- 2026-12-23 22:29: seven books live since 22:23 (D-233); Flow Machine checked, clean, figures stay. The other tab's release is out (61bc558, 2,410 tests); its later ui/src/desk files and notes go into our release. us_text done: Paper Sellers short 4.7%, not reviewed. Yahoo's blank closes of 22 December are repaired in `stock_book.py`; US books catch up at 22:30 to 22:50.
+- 2026-12-23 22:31: **handover at the very end.** Rassam keeps the tab "Creating a public GitHub repo" open to finalise everything. After saveall and release, send it ONE message (`ListAgents` for the
+  address): commit hash; what was tested and what failed; what still runs, with process ids; anything half done and the file to start from; what waits for Rassam; dated work. Its uncommitted
+  files belong in our release: `ui/src/desk/live.ts`, `StepView.tsx`, `Activity.tsx`, `ui/tests/live.test.ts`, D-232, the Handoff entry. If there is no release, say why and leave the tree as it is.
+- 2026-12-23 22:57: Winter Shield (22.3%, worst fall 21.3%) and Snapback Shield (16.1%, 21.3%) both HOLD; a builder makes `us_shield.py`. New claims, not reviewed: Watched Winners 17.8%, Kick-off short 34.4%, Upgrade fade 18%, Prize fade 36.1% (moonshot), Physical book 6.3%, Paper Sellers short 4.7%.
+- 2026-12-23 23:31: `us_shield.py` (Winter Shield, Snapback Shield) registered and live, first decision after the US close of 23 December. Fault of tonight's lost-day repair fixed: one fund without hourly bars stopped the whole read. A builder checks whether the Physical book can run live (WEAKER, 5.5% above bills).
+- 2026-12-23 23:32: **Physical book stays off paper** (lead's choice). Half of its crop sales (soybean meal and oil, cotton, rice) need a free api.data.gov key, which only Rassam can sign up for, and European gasoil has
+  no free live price: the reviewer's book held it at zero return since March 2024. The reviewed book made about nothing since 2023 (Sharpe -0.02). Details and a new keyless USDA source for
+  corn, soybeans and wheat: end of `WIRING_NOTES.md`. **Waits for Rassam:** does he want that key?
+- 2026-12-23 23:33: Paper Sellers short WEAKER, 1.9% a year with a 23.3% worst fall: below Treasury bills, stays off paper.
+- 2026-12-24 01:00: **every lab and every review is finished**; the portfolio test runs since 00:44, its review follows. Reviewer's numbers (% a year / worst fall): Watched Winners HOLDS 16.8/16.7,
+  Kick-off short HOLDS 32.8/8.0 (on $5,000 only), Upgrade fade HOLDS 18.7/19.7, Prize fade HOLDS 31.8/21.4 (moonshot, lost 16% in the last 12 months), Filing Drift HOLDS 21.4/40 (paper uses the
+  simple form, 19.2/21), Taiwan sales main board HOLDS 25.6/61.7, second board HOLDS 28.2/42.7 (moonshot), Big Money Lean HOLDS 52.7/20.8, Team & Fund Exit WEAKER 28.5/18.1 (only with a 50% stop:
+  without it one coin wipes the account out). Results saved in `results/`.
+- 2026-12-24 01:00: five builders started for these nine: `big_money_lean`, `team_fund_exit`; `kickoff_short`, `upgrade_fade`, `prize_fade`; `filing_drift`; `tw_sales` (two accounts); `watched_winners`.
+  The lead registers them in `round20.py` and `config/paper_books.yaml`, then: full tests, UI build, API reload, saveall, release, handover message.
+- 2026-12-24 01:05: **portfolio lab finished**, its review runs. Six books: Flow Book v2, Big Money Lean, IDX Vote Book, IDX Neural Three, US Engine A, Filing Drift. Planned after its own cut for
+  luck: steady 14.6% a year, aggressive 20.3%, moonshot 23.7% (tested 44.7, 61.6, 76.6). `portfolio/report.md` saved by the lead from the lab's answer, because the lab could not write it.
+- 2026-12-24 01:05: Rassam asked for more speed: builders split to seven (Team & Fund Exit and Kick-off short have their own), full tests and the UI build started early.
+- 2026-12-24 01:09: **the workflow is finished: all 17 labs, all reviews, the portfolio and its review.** Portfolio review: arithmetic right, planned growth fair (14, 20 and 23% a year), the tested
+  45, 62 and 77% are mostly hindsight in the choice of books: quote 27, 32 and 33%. The moonshot's chance of losing half in 3 years is about 8%, not 3.7%: run its crypto at 1.75x at most, or drop it.
+  Early full tests at 01:06: 2,423 passed; `make check` passed. Left: seven builders, registration, tests again, API reload, saveall, release, handover message.
+- 2026-12-24 01:14: `team_fund_exit.py` registered (the simple form with the 50% stop: 32.5% a year, worst fall 22.3%), 23 tests passed, API reloaded.
+- 2026-12-24 01:20: `kickoff_short.py` registered ($5,000 account; about 21% a year at today's borrow limits), 17 tests passed, API reloaded.
+- 2026-12-24 01:29: `tw_sales.py` registered (two accounts of TWD 3,000,000, run with the US books); the Strategy Tester got a "Taiwan stocks" group. 32 tests passed. **For Rassam:** the lab read its
+  Taiwan sales history from `mopsov.twse.com.tw`, whose robots.txt closes it to scripts; nobody noticed until the wiring. The live book does not touch it: it reads the exchange's open data files, and all
+  1,990 November figures are equal. First decision Monday 11 January 2027 from 17:00 Taipei; the Mac must be awake about two minutes before Tuesday 09:00.
+- 2026-12-24 01:32: registered `big_money_lean.py`, `upgrade_fade.py`, `prize_fade.py`, `filing_drift.py`; API reloaded. Only `watched_winners.py` is still being built. Prize Fade shows 28.6% a year and a
+  24.5% fall, not the reviewer's 31.8 and 21.4: 183 of its 597 tested starts stood at another hour, most of them before the notice was out.
+- Three faults in shared code, found by the builders and fixed with tests: a cut-off price list from Binance would have closed whole books (`flow_book.prices` now raises); one stock that kept a day Yahoo lost
+  stopped the repair for all others (`stock_book._lost_days`); books that trade at the close knew no early closes (`stock_book.closing`: New York stops at 13:00 on 24 December).
+- 2026-12-24 02:30: `watched_winners.py` registered under its own label "Several markets"; UI built, API reloaded: **all eighteen strategies are live**. The full tests of 01:35 had 10 failures and 7 errors: eight
+  from the new guard on short price lists (tests use made-up exchanges of a few coins; `tests/conftest.py` says so now), the rest from Watched Winners while it was being written. Full tests run again.
+- **Round 20 is finished.** Next: saveall, release, handover message.
+- 2026-12-24 02:41: final full tests: 2,521 passed, none failed; `make check` passed; 282 UI tests passed. Saveall done; release follows.

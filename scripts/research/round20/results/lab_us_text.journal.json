@@ -1,0 +1,47 @@
+{
+ "summary": "One small survivor. Shorting $300m+ companies after certain 8-Ks (private share sales, closed deals with board changes, change of control), hedged with IWM and only where borrow is modelled under 3%, made 4.7% a year at 1x after costs, before interest on cash: Sharpe 0.72, drawdown 9.5%. Matched random shorts lost 4.2% a year. It beats SPY at equal volatility only narrowly and keeps 2.3% at double costs. It looks unrelated to round 19's books. Bigger-looking results (up to 27% a year) came from borrow fees I had set too low; at the measured fees every one loses at double costs. Raw filings were not read: www.sec.gov refused the script, so this uses item codes, phrase search and published word counts.",
+ "trials": 1447,
+ "survivors": [
+  {
+   "name": "Paper Sellers short (8-K item events, IWM hedge)",
+   "tier": "WIN",
+   "rule": "Universe the evening before: US stocks with cap >= $300m, price >= $3, 20-day average volume >= $2m, model borrow fee < 3% a year. Events: 177 filing types (8-K items, item pairs, amendments, other forms, phrases), fresh only (no event of that type in the same stock in the last 21 sessions). Each January keep every type with >= 100 closed past cases whose mean net short profit beats the bar. Net = minus (63-session return less the mean of stocks in the same volatility fifth, size third and half-year-return third on the same day), minus a quarter of the yearly borrow fee, minus round-trip costs. Bars (t by week, mean): (2.5,2%), (2.5,3%), (3,2%), (3,3%), (3.5,2%), (2,3%), (2,4%). Holds: 42, 63 or 84 sessions. The pair of bar and hold is chosen each January by the book's own best earlier Sharpe (2015-16 = mean of all 21); since 2018 that was always (2.5,2%) and 63. Trade: short at the first open after the filing was accepted (forms and phrases: the session after the filing date). Notional = 0.08% of capital divided by the 60-session daily volatility, max 5% a name, max 100% of capital short. A new filing extends the hold; a position that doubles is cut back to its first size. Close after the hold at the close. Long the same amount of IWM. No stop. In force for 2027: 2.01+5.02, 3.02+5.02, 2.01+5.03, 2.01+3.02, 3.02+1.01 without 2.03, 2.01+3.03, 5.01, form D, 1.01+5.01, 3.02+7.01, 2.03+5.02, 3.03+7.01.",
+   "rolling_cagr_pct": 4.7,
+   "sharpe": 0.72,
+   "max_dd_pct": 9.5,
+   "win_rate_pct": 51,
+   "avg_r": null,
+   "independent_days": 1363,
+   "years": "2015 -1, 2016 0, 2017 1, 2018 9, 2019 5, 2020 10, 2021 -3, 2022 11, 2023 11, 2024 3, 2025 6, 2026 5 (percent, 1x, after costs, before interest on cash). Without the best year 4.2% a year. Double costs and borrow 2.3% a year. 2x leverage 9.2% a year, drawdown 19%, chance of losing half in five years about 0%.",
+   "weakness": "Small return. Beats SPY at equal volatility only narrowly (Sharpe over bills 0.72 v 0.68). Borrow is fitted to one day of IBKR fees (2026-12-23) and carried back to 2014. Hold length matters: at the main bar 42 and 84 sessions give 3.9% and 3.5% against 5.5% for 63; the mean of all 21 settings is 2.2%. One session late: 3.8% from 2017 against 6.5%. The fee ceiling, risk sizing and hedge were settled after seeing the whole sample; only types, bar and hold are rolling. The ten best names make about a third of the profit. Win rate, trades and entry days (1,891 trades, 1,349 companies) are for the 2.5/2%/63 setting, not the chained one. Not yet rebuilt by anyone else.",
+   "same_as": "us_factory/returns_insider_scorecard_spy.csv, 0.13 daily and -0.04 weekly; largest weekly is review_events/returns_idx_event_book_rebuilt.csv at -0.16. Different bet.",
+   "live_source": "8-K item codes: SEC full-text search (efts.sec.gov), answered today with items for 2026-12-22. Acceptance time: data.sec.gov or the Hugging Face set ZipLime/sec-8k-events. Real borrow fee and shares on offer: IBKR's public shortable-stock file (ftp2, user shortstock). Prices: the app's daily US feed. Missing: a daily job that joins them, and the yearly re-pick on 1 January.",
+   "returns_csv": "scripts/research/round20/us_text/returns_paper_sellers.csv",
+   "code": "scripts/research/round20/us_text/final.py (with sim2.py, library.py, luck.py, live.py)"
+  }
+ ],
+ "dead": [
+  "Shorting the worst 1 to 4% ranked by trees on forms, items, phrases, report structure, tone and price: 4 to 27% a year with the first borrow model, -2 to 10% with the measured one, drawdown 45 to 77%, all 36 versions lose at double costs",
+  "Trees on filing events, no price state: worst 0.5% of filings fell 6.7% v IWM in 63 sessions (t -12.4), but the book makes 3 to 10% a year at the measured fee, 2022 supplies most of it, and it loses at double costs",
+  "10-K and 10-Q change, length and Loughran-McDonald tone against the company's own report a year earlier: under 1% in 63 sessions at either end (10-Q changed most -0.4%, changed least +0.4%)",
+  "Drift after earnings releases at $300m+, bought at the next open after day 0: 0.0% in 63 sessions over 138,166 releases; raised guidance with a 3 to 8% jump +1.2% (t 1.9)",
+  "Filing stories, one event after another (3,999 kinds, chosen each January): 0.9 to 5.4% a year, Sharpe 0.17 to 0.52, no better than single events",
+  "Market-wide counts of 60 filing types to time IWM or SPY: rolling Sharpe 0.46 and 0.78 against 0.47 and 0.83 for holding",
+  "Late-filing notices alone: -4.8% v IWM in 63 sessions (t -6.7), but the book made 8.5% a year with 2026 at +63%, before the measured borrow fee; IBKR's fee on the 10 recent filers averages 24%",
+  "Trailing regression hedge with IWM and QQQ instead of IWM one to one: Sharpe moves by 0.11 at most (XBI is not in the price data, so it was not tested)"
+ ],
+ "faults": [
+  "The US price panel of round 19 us_factory misses some payouts: Elme Communities 2026-01-08 shows -84% where a liquidation payout was made, which books a false short gain. Dead (SEC-priced) names have no dividends at all. Round 19's Lockup Fade shorts on the same panel and should be checked for this. Here a one-day fall over 80% now earns a short nothing, and shorts in SEC-priced names pay 1.5% a year.",
+  "This lab's first borrow model charged about a third of IBKR's real fee on stocks with these filings once the model fee passed 3%. Fixed in data/fee3.npy.",
+  "This lab's event measure counted a bought-out stock as 0% against a rising IWM for the full hold, which made merger items look worse. Fixed in base.py; the daily books were not affected. Event results logged before the fix (ev1 to ic2m) still carry it.",
+  "first_print() in feefit.py returns session 0 for SEC-priced names, so the fee model treats 7,165 of 12,842 columns as old companies. Left as it is, with a 30% floor for stocks under 500 sessions old in 2021 to 2023.",
+  "www.sec.gov returns 403 to a script that gives no contact details, so raw filings cannot be fetched under the lab rules."
+ ],
+ "next": [
+  "Have someone rebuild Paper Sellers from the rule text, above all the borrow charge, before it goes on paper. Save IBKR's fee file every day from now so the borrow history becomes real.",
+  "Try the same filings as a do-not-buy list for the long US books: Insider Scorecard buys within 63 sessions after such a filing made +0.7% v IWM (154 trades) against +1.4% for the rest (1,317). Right direction, not significant, and it needs no borrow.",
+  "Read real 10-K and 10-Q text from alea-institute/kl3m-data-edgar-10-k and 10-q on Hugging Face (free, about 60 GB, updated 2026-12-22): new risk-factor sentences are untested, only counts and structure were.",
+  "Late notices that admit a material weakness: -6.6% in 63 sessions (t -4.5), but only 196 cases. Watch it live with the real fee.",
+  "Check round 19's Lockup Fade for missing payouts and dividends in the same panel."
+ ]
+}

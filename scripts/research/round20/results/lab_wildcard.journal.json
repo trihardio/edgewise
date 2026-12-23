@@ -1,0 +1,90 @@
+{
+ "summary": "Seventeen untried ideas, 5,374 versions, three left. All three say the same thing: a coin bought for a dated event falls once the event starts. Kick-off short (football fan tokens) made 34.4% a year on $5,000 in 2024-26 on real trade prints, but borrow caps limit it to about $1,500 a year. Upgrade fade (network upgrades) made 18.0% a year in 2022-26; an independent second source confirmed it only in part, so I would expect 5 to 10%. Prize fade made 36.1% a year, all of it from 2025, and lost in 2026: watch it, do not fund it. None moves with a round 19 book. Not checked: whether Binance has the coins to lend on match nights.",
+ "trials": 5374,
+ "survivors": [
+  {
+   "name": "Kick-off short (football fan tokens)",
+   "tier": "WIN",
+   "rule": "Universe: Binance spot margin tokens PSG, CITY (from 2024-01-19), ACM (2024-02-22), ASR, ATM, JUV (2024-04-10), SANTOS (2024-10-28), ALPINE (F1 race starts). Friendlies are left out. Each January fit a ridge regression (penalty 100, standardised inputs) on all earlier matches of all clubs. Targets: the fall from the open of the kick-off hour to 6 h and to 24 h later, clipped to -15%/+20%. Inputs: seven event types (Champions League group, Champions League knock-out, Europa, big tournament, cup, league, F1), 24 h and 72 h run-up against BTC, positive 72 h run-up on Champions League nights, 24 h volume against 30 days, log dollar volume, home, mean fall of the token's last 12 matches, mean fall over the last 60 kick-offs that ended at least 6 h earlier. Net edge = predicted fall minus cost known at entry (2 x spread and fee from the tick size, plus borrow). Trade if the edge beats a margin (-0.2%, 0, 0.3%, 0.6%, 1% or 2%). Size 0.25 of equity, or 0.25 x edge/2% bounded to 0.075-0.5. A day's trades together at most 1x, 0.5x for 24 h holds. Hold the 4 best of these 24 settings by past Sharpe in equal parts, chosen each January. Sell in the last 10 minutes before kick-off, buy back in the 10 minutes after 6 or 24 h. Dollar cap per trade: Binance borrow cap (5,000 PSG/CITY/JUV/ACM, 1,000 ATM/ASR, 2,000 SANTOS, 4,000 ALPINE; no cap where a perp exists) and 2% of the last day's volume. Costs: 0.1% fee a side, 0.35% borrow a day, real prints for the spread.",
+   "rolling_cagr_pct": 34.4,
+   "sharpe": 2.91,
+   "max_dd_pct": 1.8,
+   "win_rate_pct": 65,
+   "avg_r": null,
+   "independent_days": 174,
+   "years": "2024 (from 19 Jan) +43.4, 2025 +34.2, 2026 (to 21 Dec) +23.4, on a $5,000 account. By account size: $25,000 = 25.2% a year; $100,000 = 12.0% a year (3.1% in 2026).",
+   "weakness": "Tiny size: about $700 to $1,200 a trade at today's borrow caps, near $1,500 a year. History cannot show whether the coins can be borrowed on match nights. The caps used are today's. Profit shrinks every year, and the second half of 2026 made 1.4%. Only three years could be shorted. 1% extra slippage a trade cuts it to 19.1%; fees and borrow doubled gives 29.8%, both without the dollar cap. Half the profit comes from the best 10 of 174 days.",
+   "same_as": "different: highest is us_leverage engine B, daily -0.03, weekly -0.14",
+   "live_source": "ESPN schedule API, Binance public spot bars and trades, Binance public margin limits page. All free without a key. The live borrow check needs an account.",
+   "returns_csv": "scripts/research/round20/wildcard/returns_kickoff_short.csv",
+   "code": "scripts/research/round20/wildcard/fan6.py"
+  },
+  {
+   "name": "Upgrade fade (network upgrades and hard forks)",
+   "tier": "WIN",
+   "rule": "Events: notices by Binance (titles with network upgrade, hard fork or mainnet and a coin ticker) and Bybit ('Bybit to Support X Network Upgrade'). The upgrade time is read from the text, must be at least 2 h after the notice (1 h on Bybit) and within 45 days. The coin needs a USDT perp trading over $1M a day; one event per coin per 48 h. At the open of the first full hour at or after the upgrade, short the perp and go long BTC and ETH, half each. Settings: filter (all, 72 h move against the average coin above 0, above 3%, below 10%, or over $10M a day) x hold (12, 24, 48, 96, 168 h) x hedge (BTC+ETH, the 15 most traded alts, none) x size (0.25 of equity, or 0.25 x 6%/coin daily volatility, at most 0.3). All positions together at most 1x. Every January hold the 5 settings with the best past Sharpe in equal parts. 2027 picks: skip coins up 10% or more in 72 h; 168 h and 96 h with BTC+ETH in both sizes; 96 h with the alt basket at equal size. Costs: 0.05% fee plus 0.02% (majors), 0.10% (alts) or 1% (memes) slippage a side, 0.07% a side for the hedge, real funding (December 2026 funding not included).",
+   "rolling_cagr_pct": 18,
+   "sharpe": 0.94,
+   "max_dd_pct": 22,
+   "win_rate_pct": 62,
+   "avg_r": null,
+   "independent_days": 481,
+   "years": "2022 +15.6, 2023 +32.7, 2024 +29.3, 2025 -1.2, 2026 (to 21 Dec) +16.0. Without 2023: 14.5% a year. All 150 settings held together: 10.1% a year, Sharpe 0.83.",
+   "weakness": "The independent check is only half a confirmation. 228 upgrades that only Bybit announced (2024-26) fell 0.65% to the average coin in 96 h (t -1.2), against 1.74% on Binance's list. They made nothing net at 96 h and +1.74% at 168 h (t 2.2). Costs doubled leaves 3.8% a year, about Treasury bills. 2025 lost, and one hour late 2025 is -14.2%. My guess for the future is 5 to 10% a year. At 2x: 33.7% a year, worst fall 41%, 18% chance of a 50% fall within 3 years.",
+   "same_as": "different: rescue_crypto failed_bounce, daily 0.16, weekly 0.18",
+   "live_source": "Binance announcement list and article API (answers 429 if hurried), Bybit announcement API and pages, public perp bars and funding. All free without a key.",
+   "returns_csv": "scripts/research/round20/wildcard/returns_upgrade_fade.csv",
+   "code": "scripts/research/round20/wildcard/fades.py"
+  },
+  {
+   "name": "Prize fade (trading tournaments on young coins)",
+   "tier": "MOONSHOT",
+   "rule": "Events: the start and end hour of coin prizes (tournaments, trading competitions, voucher pools, CreatorPad, quizzes) from Binance notice texts and Bybit's announcement API (start and end timestamps). The coin has a USDT perp trading over $1M a day; one event per coin per 48 h. At the first full hour at or after the event, short the perp, hedged with BTC+ETH, the 15 most traded alts, or not at all. Settings: event (start, end, both) x coin age (any, under 180 days, under 60 days) x hold (48, 96, 168 h) x hedge (3) x size (0.15 of equity, or by volatility). Together at most 1x. Every January hold the 5 settings with the best past Sharpe in equal parts. 2027 picks: start and end, under 60 days, 96 h, BTC+ETH, volatility size; start and end, under 180 days, 96 h, BTC+ETH, both sizes; end only, under 180 days, 168 h, BTC+ETH, both sizes. Costs as in the upgrade fade.",
+   "rolling_cagr_pct": 36.1,
+   "sharpe": 1.17,
+   "max_dd_pct": 33.4,
+   "win_rate_pct": 64,
+   "avg_r": null,
+   "independent_days": 523,
+   "years": "2023 -9.4, 2024 +12.2, 2025 +292.4, 2026 (to 21 Dec) -14.6. Without 2025: -4.6% a year.",
+   "weakness": "2025 made all of it. In 2026 the edge is about zero and Bybit ran far fewer prizes. The average trade over all years is still +2.7% net at 96 h (824 trades, t 3.4), so it is worth watching, not funding. Costs doubled: 24.9% a year. At 2x there is a 61% chance of a 50% fall within 3 years.",
+   "same_as": "different: shorts/listing_short, daily 0.20, weekly 0.27",
+   "live_source": "Binance announcement list and article API, Bybit announcement API with start and end times, public perp bars and funding. All free without a key.",
+   "returns_csv": "scripts/research/round20/wildcard/returns_prize_fade.csv",
+   "code": "scripts/research/round20/wildcard/fades.py"
+  }
+ ],
+ "dead": [
+  "Pendle fixed yield, dead markets included: rolling 2.5 to 4.0% a year against Treasury bills, worst fall 28% as a picker (600 versions)",
+  "S&P 500/400/600 deletions and additions: nothing above t 1.7 after the change (about 70 cells)",
+  "Fading new ETFs: they lag seasoned funds by only 1.3% a year after beta (t -1.3), less than the borrow fee",
+  "Boros fixed against realised funding: average gap near zero over seven months",
+  "IDX rights and warrants under parity: no free price data for -R and -W codes",
+  "IDX monitoring board and special letters: leaving the board gives nothing; buying the forced selling after entry earns at best t 1.0 of excess and lives on 5 trades. Letter E (negative equity) added: -6.3% to the market in 10 days (t -3.7), useful only as a do-not-hold flag",
+  "23 kinds of Binance notice, long or short, yearly choice: rolling -10.6% a year (276 versions)",
+  "Binance collateral-ratio cuts and increases: 661 coin events, no move after either",
+  "OKX borrow cost as a signal: coins costing over 100% a year to borrow fall 5.1% in a week, but shorts pay 3.9% funding for it",
+  "BNB against BTC+ETH after free-token notices: +1.0% in 72 h, t 2.2 over 181 notices; too weak",
+  "Copying US Congress trades from the filing day: rolling 15.0% a year against SPY 14.4%, alpha 2.0% (t 0.9); buys do as well as sales",
+  "Treasury auction cycle in TLT: rolling 5.7% a year over cash 2010-26 (Sharpe 0.63) but -2.9% a year since 2022; the rebound after auctions has been gone since 2018",
+  "Shorting listed football clubs around matches: -0.49% a match over 13,669 matches (t -11), but the four that can be shorted (BVB, Juventus, Lazio, Man United) gave +0.85% a trade (t 2.0) and lost money after 2020",
+  "USDT/IDR night price on Indodax: foretells the Jakarta open gap (rank correlation -0.21 on 2,167 days) and nothing after the open, so it cannot be traded"
+ ],
+ "faults": [
+  "The earlier fan-token script fan5.py had two small look-aheads: the entry test used the spread at the exit hour, and the all-club memory used matches still inside their 6 hours. Both are fixed in fan6.py.",
+  "First looks misled twice: the Binance prize-end fall was -5.3% on 110 events from 2026 and shrank once all 618 texts were in; the Bybit-only upgrade fall was -2.3% on 32 events and became -0.65% on 228. Trust the full-sample numbers.",
+  "foot1.py counts the Turkish Super Lig and the Danish Superliga as cup matches; corrected in foot2.py.",
+  "The December 2026 bars used for the fades carry no funding, so three weeks of funding are missing from the upgrade and prize results.",
+  "The Treasury auction file from fiscaldata ends on 2026-10-22.",
+  "The job queue held short scripts for up to about 7 minutes, and its hook also stops light text searches written in Python.",
+  "Binance's article API answers 429 when read faster than about one text every 2 to 3 seconds."
+ ],
+ "next": [
+  "Reviewer: rebuild the upgrade fade from the Bybit and Binance texts separately and test the 168 h hold on its own. It is the only hold that paid on coins Bybit alone announced.",
+  "Before funding the kick-off short, log Binance's free borrow inventory and hourly interest for PSG, CITY, ATM, JUV, ACM and ASR on match nights. That is the one unknown that history cannot answer.",
+  "Look for more dated events on coins with a known hour, such as airdrop snapshots, token swaps and chain conferences. The same buy-before, sell-after pattern may hold, and more events would smooth the book.",
+  "Put the USDT/IDR night move into the morning IDX brief as a guess for the open gap. It is information, not a trade.",
+  "Add letter E on the IDX daily summary as a warning flag in the IDX books: such stocks trailed the market by 6.3% in 10 days.",
+  "Recheck the prize fade in mid-2027. Drop it if young-coin trades still average about zero, as in 2026."
+ ]
+}

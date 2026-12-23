@@ -1,0 +1,22 @@
+== steady shape 12 0.349 {'yr': 12.7, 'lo': -0.7, 'hi': 27.3, 'dd': 11.3, 'dd_bad': 24.9, 'wm': -5.7, 'wm_bad': -16.1, 'half': 0.0, 'half_start': 0.0, 'down': 6.0, 'crash_day': np.float64(-8.4)}
+   try: {'picker': 0.375, 'wshield': 0.368, 'listing2': 0.362, 'lean': 0.351, 'teamexit': 0.349}
+-picker: 0.375 {'yr': 13.0, 'lo': -0.4, 'dd': 11.0, 'dd_bad': 24.0, 'half': 0.0}
+   try: {'wshield': 0.396, 'listing2': 0.396, 'lean': 0.376, 'teamexit': 0.374, 'engineA': 0.366}
+-wshield: 0.396 {'yr': 13.9, 'lo': -0.1, 'dd': 12.0, 'dd_bad': 25.0, 'half': 0.0}
+   try: {'listing2': 0.421, 'lean': 0.401, 'teamexit': 0.398, 'engineA': 0.39, 'nthree': 0.389}
+-listing2: 0.421 {'yr': 14.4, 'lo': -0.1, 'dd': 11.8, 'dd_bad': 24.7, 'half': 0.0}
+   try: {'lean': 0.43, 'teamexit': 0.429, 'engineA': 0.408, 'kick': 0.407, 'nthree': 0.403}
+kept: ['flow2', 'lean', 'kick', 'teamexit', 'vote', 'nthree', 'engineA', 'filing', 'twmain']
+== aggressive shape 12 0.36 {'yr': 16.9, 'lo': -3.2, 'hi': 37.4, 'dd': 11.5, 'dd_bad': 35.8, 'wm': -5.6, 'wm_bad': -27.3, 'half': 0.4, 'half_start': 0.2, 'down': 8.0, 'crash_day': np.float64(-24.1)}
+   try: {'picker': 0.415, 'listing2': 0.405, 'wshield': 0.384, 'filing': 0.365, 'vote': 0.362}
+-picker: 0.415 {'yr': 17.7, 'lo': -1.4, 'dd': 12.4, 'dd_bad': 33.0, 'half': 0.2}
+   try: {'listing2': 0.486, 'wshield': 0.427, 'lean': 0.423, 'teamexit': 0.406, 'filing': 0.401}
+-listing2: 0.486 {'yr': 18.2, 'lo': 0.4, 'dd': 12.7, 'dd_bad': 29.2, 'half': 0.0}
+   try: {'lean': 0.527, 'teamexit': 0.515, 'wshield': 0.491, 'engineA': 0.483, 'twmain': 0.477}
+-lean: 0.527 {'yr': 18.5, 'lo': 0.8, 'dd': 12.9, 'dd_bad': 27.5, 'half': 0.0}
+   try: {'teamexit': 0.578, 'wshield': 0.534, 'engineA': 0.517, 'twmain': 0.513, 'filing': 0.51}
+-teamexit: 0.578 {'yr': 20.0, 'lo': 2.3, 'dd': 13.9, 'dd_bad': 27.7, 'half': 0.0}
+   try: {'wshield': 0.594, 'engineA': 0.562, 'twmain': 0.562, 'filing': 0.558, 'nthree': 0.533}
+-wshield: 0.594 {'yr': 20.7, 'lo': 2.3, 'dd': 14.5, 'dd_bad': 28.1, 'half': 0.0}
+   try: {'engineA': 0.576, 'twmain': 0.566, 'filing': 0.562, 'nthree': 0.549, 'vote': 0.535}
+kept: ['flow2', 'kick', 'vote', 'nthree', 'engineA', 'filing', 'twmain']

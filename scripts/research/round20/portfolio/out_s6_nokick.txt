@@ -1,0 +1,26 @@
+== steady shape 11 0.333 {'yr': 12.5, 'lo': -1.2, 'hi': 27.3, 'dd': 11.8, 'dd_bad': 25.5, 'wm': -5.9, 'wm_bad': -16.3, 'half': 0.0, 'half_start': 0.0, 'down': 6.5, 'crash_day': np.float64(-10.1)}
+   try: {'picker': 0.366, 'wshield': 0.359, 'listing2': 0.348, 'lean': 0.332, 'teamexit': 0.327}
+-picker: 0.366 {'yr': 13.0, 'lo': -0.6, 'dd': 11.6, 'dd_bad': 24.6, 'half': 0.0}
+   try: {'listing2': 0.393, 'wshield': 0.384, 'lean': 0.366, 'teamexit': 0.354, 'nthree': 0.351}
+-listing2: 0.393 {'yr': 13.5, 'lo': -0.2, 'dd': 11.1, 'dd_bad': 24.2, 'half': 0.0}
+   try: {'wshield': 0.407, 'teamexit': 0.402, 'lean': 0.397, 'engineA': 0.378, 'filing': 0.373}
+-wshield: 0.407 {'yr': 14.3, 'lo': -0.1, 'dd': 12.2, 'dd_bad': 25.3, 'half': 0.0}
+   try: {'lean': 0.418, 'teamexit': 0.416, 'engineA': 0.396, 'twmain': 0.394, 'nthree': 0.391}
+-lean: 0.418 {'yr': 14.5, 'lo': -0.1, 'dd': 12.0, 'dd_bad': 25.1, 'half': 0.0}
+   try: {'teamexit': 0.45, 'engineA': 0.401, 'twmain': 0.396, 'filing': 0.391, 'nthree': 0.388}
+-teamexit: 0.450 {'yr': 15.7, 'lo': 0.6, 'dd': 13.5, 'dd_bad': 26.0, 'half': 0.0}
+   try: {'engineA': 0.449, 'twmain': 0.448, 'vote': 0.431, 'filing': 0.431, 'nthree': 0.429}
+kept: ['flow2', 'vote', 'nthree', 'engineA', 'filing', 'twmain']
+== aggressive shape 11 0.304 {'yr': 16.3, 'lo': -5.0, 'hi': 38.0, 'dd': 12.9, 'dd_bad': 40.4, 'wm': -6.2, 'wm_bad': -31.8, 'half': 1.4, 'half_start': 0.5, 'down': 10.7, 'crash_day': np.float64(-28.9)}
+   try: {'picker': 0.365, 'listing2': 0.352, 'wshield': 0.324, 'filing': 0.303, 'vote': 0.299}
+-picker: 0.365 {'yr': 16.9, 'lo': -3.0, 'dd': 14.0, 'dd_bad': 35.3, 'half': 0.5}
+   try: {'listing2': 0.45, 'lean': 0.367, 'wshield': 0.365, 'engineA': 0.361, 'teamexit': 0.353}
+-listing2: 0.450 {'yr': 18.1, 'lo': -0.9, 'dd': 14.7, 'dd_bad': 31.3, 'half': 0.0}
+   try: {'lean': 0.488, 'teamexit': 0.457, 'wshield': 0.457, 'filing': 0.444, 'engineA': 0.442}
+-lean: 0.488 {'yr': 18.1, 'lo': -0.1, 'dd': 14.8, 'dd_bad': 28.9, 'half': 0.1}
+   try: {'teamexit': 0.511, 'wshield': 0.502, 'filing': 0.475, 'engineA': 0.474, 'twmain': 0.469}
+-teamexit: 0.511 {'yr': 19.9, 'lo': 0.8, 'dd': 16.2, 'dd_bad': 31.1, 'half': 0.1}
+   try: {'wshield': 0.527, 'engineA': 0.503, 'filing': 0.5, 'twmain': 0.497, 'nthree': 0.468}
+-wshield: 0.527 {'yr': 20.7, 'lo': 1.2, 'dd': 16.7, 'dd_bad': 31.7, 'half': 0.1}
+   try: {'engineA': 0.527, 'twmain': 0.519, 'filing': 0.51, 'nthree': 0.493, 'vote': 0.487}
+kept: ['flow2', 'vote', 'nthree', 'engineA', 'filing', 'twmain']

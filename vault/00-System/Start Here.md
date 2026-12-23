@@ -1,7 +1,7 @@
 ---
 type: system
 tags: [system, generated]
-updated: 2026-12-23
+updated: 2026-12-24
 source: claude
 ---
 # Start Here
@@ -15,30 +15,23 @@ look a thing up before relying on it or repeating it. When two entries disagree,
 
 # Last handoff
 
-## 2026-12-23, 22:30 (tab "Desktop waiting visualization animations")
-**Done (D-231):** the moving stage while a Desk bot works, in `ui/src/desk/Theatre.tsx` and `scenes.ts`; the coin search list no longer overlaps. Built into `ui/dist` at 22:14,
-277 UI tests passed, one real News Desk run in the built app without errors. The web, book, quill and helper pictures have only been seen with made-up runs.
-**Handed to the tab "Creating a public GitHub repo", on Rassam's word, after its release is out: raw code in the text beside the picture.** Rassam: "fix everything", so every kind of step, not only the one seen.
-- **Seen in the real run:** a search in a data file showed the pattern `"(title|source|published|about)":` as its heading and lines such as `55: "published": 1798012570,` and `"about": true`.
-  A command showed `$ .venv/bin/python -m lemma pack IDX:BBRI`.
-- **Same cause, from reading the code, not seen yet:** the last 14 lines of a command's output, a JSON, YAML or Python file being read, `vault/x.md:14:` in front of a match, Markdown marks and
-  frontmatter in notes and web pages, and the words the quill writes (`toWrite` in `Activity.tsx`) when the file is not prose.
-- **Wanted:** what a friend can read. The headline and its source, a date instead of a long number, the note's name instead of its path, the heading in the words of `inWords`. Only the
-  run's own text, nothing invented. When nothing readable is left, say so in a few words. The exact command and pattern stay in "Behind the scenes" (rule 16 of `ui/DESIGN.md`).
-- **Where:** a pure function in `ui/src/desk/live.ts` with cases in `ui/tests/live.test.ts`, used by `StepView.tsx` and `Activity.tsx`. The raw text comes from `_output` in `src/lemma/core/claude_cli.py`.
-- **Test without a paid run:** open the dev server, load the page's own copy of `src/desk/runs.ts` in the browser and call `update({ runs: [a made-up run], shown: its key })`. Then one real run, then `make ui-build` through `scripts/heavy.py`.
-**Rassam on usage (23 December):** his Claude usage is unlimited now, so a live run to check a screen is fine; "just be mindful".
-**Not committed:** all of it, until the release of that tab. The text fix comes after it and needs its own "release" from Rassam.
+## 2026-12-24, 02:35 (tab "Round 20 handoff")
+**Done: round 20 is finished (D-233, D-234).** 17 labs, 25 claims, all rebuilt by a reviewer; eighteen strategies on paper and in the Strategy Tester. Results:
+[[2026-12-23 Strategies round 20]]; 216 dropped ideas: [[2026-12-24 Round 20 dropped ideas]]; log: `scripts/research/round20/STATE.md`; how each module was built: `WIRING_NOTES.md` beside it.
+Also a pop-up with a ding for the few top events (D-229) and three repairs in shared paper code (D-234).
+**Look at these first:**
+- **Discount Snapback, Winter Shield, Snapback Shield** wait for fund values of 22 December that never came. They should decide after the US close of 23 December (from about 10:00 WIB on the 24th).
+- **Upgrade Fade and Prize Fade** lost the connection to Binance's notices once on their first evening and retry every 10 minutes. See that `error` is empty in `GET /api/paper-books`.
+**Dated:** Quarter Opener decides between 30 December 17:45 WIB and 31 December 09:00 (IDX bot on Play, Mac awake). Taiwan Sales decides on 11 January from 16:00 WIB, before 08:00 the next day.
+**Waits for Rassam:** a free api.data.gov key, if they want the Physical book (it earned about nothing since 2023, so there is no hurry). A contact address for Wikimedia would make Watched Winners
+read twenty times faster; without one it works too.
+**Not checked:** real fills in the new books; a match night of Kick-off Short; a month turn of Big Money Lean; Windows.
 
 **Earlier handoffs, in `vault/00-System/Handoff.md`; read the one your task continues:**
+- 2026-12-23, 22:30 (tab "Creating a public GitHub repo")
+- 2026-12-23, 22:30 (tab "Desktop waiting visualization animations")
 - 2026-12-23, 16:45 (tab "Round 20 scheduling and VS Code restart")
 - 2026-12-23, morning (tab "Repo public visibility change")
-- 2026-12-23 (tab "MacBook Pro M3 RAM bottleneck")
-- 2026-12-23 (tab "Concise replies and reusable skills")
-- 2026-12-23, early morning (tab "New UI design feedback and fixes")
-- 2026-12-23, night (tab "Trading terminal UI redesign")
-- 2026-12-23, early morning (tab "Claude Opus 5.6 prompt updates", round 19)
-- 2026-12-22, afternoon (tab "Trading strategy improvement and testing round", after round 18)
 
 # Open work (Dev Board)
 
@@ -54,15 +47,15 @@ look a thing up before relying on it or repeating it. When two entries disagree,
 - Breadth table: no `above50` reading on up to 30% of a year's sessions in 2009-2018, which blocks Squeeze and …
 - `risk.yaml` keys read nowhere (`correlation.cluster_threshold`, `position.require_stop`) and `risk._config()` …
 - Buy stops, left after D-171: check 1-minute and 5-minute bars on the next IDX holiday (2026-12-25; NASDAQ's
-**Inbox** (31 open)
-- Crypto strategy from the insider data (whales, exchange flows, smart money, holders), as lab `insider_crypto` …
-- Pop-up with a ding, 10 to 15 seconds, only for top events: "CPI in 10 minutes", "PPI in 10 minutes", …
+**Inbox** (29 open)
 - Show the 25 round 19 accounts in the app: `books` in `GET /api/forward-bot` (D-220), WIN and MOONSHOT apart; …
 - 1 January 2027: confirm IDX's price limits in `config/markets.yaml`; redo the 2027 picks of Flow machine and …
 - 31 March 2027: refit the ML models (`wiring_ml/train.py 2027Q2`), or the ML book and Winner picker stop with …
 - Round 19 faults still open: the 5% open-risk cap and the margin check are not enforced on the old paper …
 - Rassam's call: turn off the finance plugins `equity-research`, `earnings-reviewer`, `market-researcher` in …
 - Rassam's call from the redesign (D-216): should the Research Analyst always run its full team? 8 of 12 saved …
+- Forward bot screen: the overdue message still says checks wait while the lid is shut …
+- Quant: the S&P 500 row (ES) shows no prices on 2026-12-22 while Nasdaq and Russell do; find out why
 
 # Strategies by status
 
@@ -73,8 +66,11 @@ look a thing up before relying on it or repeating it. When two entries disagree,
 - **spec** (1)
 - **notes marked forward-testing or live** (3): Crypto Flow Book, Crypto Forced-Flow Book, Crypto Trend Majors
 
-# Every decision, newest first (230)
+# Every decision, newest first (233)
 
+- D-234 Round 20 finished: eighteen strategies on paper, Taiwan as a new market
+- D-233 Seven round 20 strategies on paper, and paper books that survive bad data
+- D-232 Plain words beside the Desk picture
 - D-231 A picture to watch while a Desk bot works, made from what it is really doing
 - D-230 The README is written for strangers, and a release checks it
 - D-229 A pop-up with a ding for the few big moments
@@ -132,9 +128,9 @@ look a thing up before relying on it or repeating it. When two entries disagree,
 - D-177 Crypto round 11: 43 versions in five families, none passes; size measured at 1%; four …
 - D-176 Brief → World week: a weekly cross-market report, a measured next-week call, and the …
 - D-175 The forward bot stops taking intraday limit plans; swing ones stay
-- D-174 Crypto round 10: 164 versions in four families, none passes; the bot's limit plans lose …
-- D-173 Crypto Delisting Notice Short goes into the paper forward test without a passed gate
-- D-172 No forward-bot check while the lid is shut; scans timed on awake time
+- D-174 Crypto round 10: 164 versions in four families, none …
+- D-173 Crypto Delisting Notice Short goes into the paper forward …
+- D-172 No forward-bot check while the lid is shut; scans timed on …
 - D-171 v9 and Calm v4 retired; the six buy-stop and round 8 …
 - D-170 LSE Data installed after a safety check; a Quant → Models …
 - D-169 Evidence store: every concept note's stated result, by …

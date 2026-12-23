@@ -1,0 +1,17 @@
+"""Rebuild against the lab's files: yearly numbers, correlation, what is left after markets, resampled luck, and my returns saved."""
+from chain import *
+o = inputs(); Q = pd.read_pickle(W / "data/chain_1_1_past.pkl"); f = lambda x: {k: float(v) for k, v in stats(x).items()}; U = R / "round20/us_arb"
+E = pd.DataFrame({k: o[k].pct_change(fill_method=None) for k in ("spy", "hyg")}); E["avg"] = o["r"].where(o["elig"].shift(1, fill_value=False)).mean(axis=1); E["spy1"] = E.spy.shift(1); rng = np.random.default_rng(3)
+old = pd.read_csv(R / "round19/review_wildcard/returns_discount_snapback_corrected.csv", index_col=0, parse_dates=True).ret; live = pd.read_csv(R / "round19/wildcard/returns_discount_snapback_all.csv", index_col=0, parse_dates=True).iloc[:, 0]; wk = lambda x: (1 + x).resample("W").prod() - 1
+for n, k in (("snapback", "s"), ("winter", "w")):
+    me = Q[k]["2006":]; lab = pd.read_csv(U / f"returns_{n}_shield.csv", index_col=0, parse_dates=True).ret; j = pd.concat([lab, me], axis=1).dropna(); me.rename("ret").rename_axis("date").to_csv(W / f"returns_{n}_shield_rebuilt.csv")
+    print(n, "| lab", f(lab), "| mine", f(me), "| daily corr", round(float(j.corr().iloc[0, 1]), 3), "weekly", round(float(wk(j.iloc[:, 0]).corr(wk(j.iloc[:, 1]))), 3)); print("   lab by year ", years(lab)); print("   mine by year", years(me)); print("   mine 2016 on", f(me["2016":]), "2023 on", f(me["2023":]), "| lab", f(lab["2016":]), f(lab["2023":]))
+    print("   corr with round 19 Discount Snapback: lab", round(float(lab.corr(live)), 2), "mine", round(float(me.corr(live)), 2))
+    for a in ("2006", "2016", "2023"):
+        for who, x in (("mine", me), ("lab", lab)):
+            for cols in (["spy", "spy1", "hyg"], ["spy", "spy1", "hyg", "avg"]):
+                y = (x - o["bill"].reindex(x.index))[a:]; X = E.reindex(y.index)[cols].fillna(0); X.insert(0, "c", 1.0); B, *_ = np.linalg.lstsq(X.to_numpy(), y.to_numpy(), rcond=None); e = y.to_numpy() - X.to_numpy() @ B; se = np.sqrt(e.var() * np.linalg.inv(X.T.to_numpy() @ X.to_numpy())[0, 0]); print(f"   {a} on, {who}: left after {'+'.join(cols)} {25200 * B[0]:.1f}% a year, t {B[0] / se:.1f}")
+    m = (1 + me).resample("ME").prod().to_numpy(); b = np.array([m[(rng.integers(0, len(m), 10)[:, None] + np.arange(6)).ravel() % len(m)] for _ in range(4000)]); p = b.cumprod(1); print("   five years resampled in 6-month blocks: chance of ever losing half %.1f%%, of ending down %.1f%%, 5th percentile a year %.1f%%" % (100 * (p.min(1) < .5).mean(), 100 * (p[:, -1] < 1).mean(), 100 * (np.quantile(p[:, -1], .05) ** .2 - 1)))
+t = sum(1 for _ in open(U / "trials.csv")) - 1; print("lab trial rows", t)
+bb, hc, H, V, log = slots(score(o), o["r"], o["cost"]); c = o["r"].columns; claim = "BGR BRW CLM KYN NAC NML NMZ OIA PEO TYG".split(); now = {c[j]: round(100 * float(v), 1) for j, v in zip(H[-1], V[-1])}; print("my ten on", bb.index[-1].date(), now, "| shared with the lab", sorted(set(claim) & set(now)), "| size", round(float(size(bb).iloc[-1]), 2)); S1 = score(o).iloc[-1].dropna().rank(ascending=False); print("my rank of the lab's ten out of", len(S1), {k: int(S1[k]) if k in S1 else None for k in claim})
+rr = o["r"][claim].iloc[-500:]; print("their average pairwise correlation, 500 days", round(float((rr.corr().sum().sum() - 10) / 90), 2), "energy five", round(float((rr[["BGR", "KYN", "NML", "PEO", "TYG"]].corr().sum().sum() - 5) / 20), 2))

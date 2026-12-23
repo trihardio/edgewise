@@ -417,7 +417,7 @@ CLI for the bots: `python -m lemma onchain transfers|flows|smart|stables|crowd|l
 ### Paper strategies that are code: `GET /api/paper-books`
 
 `{"books": [...]}`, best letter first: the strategies on paper that are not `strategies/*.yaml` files (round 19 on). Each row has its
-name, `what`, `warning`, `grade` and `checks`, the reviewer's `tested` figures and `years`, and its live paper account. Texts come from
+`market` (`idx`, `us`, `crypto`, `tw` for Taiwan, `mixed` for one account over several), name, `what`, `warning`, `grade` and `checks`, the reviewer's `tested` figures and `years`, and its live paper account. Texts come from
 `config/paper_books.yaml`; the letter's rule is in `forwardtest/books.py` and never reaches the Screener or the Brief.
 
 ### Forward-testing bot: `GET /api/forward-bot?market=`, `PUT /api/forward-bot?market=` `{"running"?, "every_min"?, "kinds"?}`
@@ -441,7 +441,7 @@ expire (D-133). Since D-175 `limit_offer` is a number for each kind and intraday
 `scanned`, `universe`, `strategies`, `fired`, `offered`, `dropped` (why setups were left out, with counts), `plans` and
 `plans_offered`, or just `error` if that scan failed. Each pick has `order` (market or limit) and `price` (the limit).
 
-`books` (D-220): the round 19 paper accounts of this market, WIN tier first; US books come with `market=crypto`. Each has `rule`, `tier`
+`books` (D-220): the paper accounts of rounds 19 and 20 in this market, WIN tier first; US, Taiwan and mixed books come with `market=crypto`. Each has `rule`, `tier`
 (`WIN` or `MOONSHOT`), `venue` (`crypto`, `us`, `idx`), `state` (`waiting`, `running`, `killed`), `since`, `equity`, `return_pct`, `max_drawdown_pct`,
 `positions`, `days`, `tested` (the reviewer's numbers) and `error`. Other keys differ by book. Accounts start at 100,000, or Rp 100 million for `idx`.
 

@@ -6105,6 +6105,9 @@ keeps both right.
   Drawings made in Lemma stay on the computer they were made on. Rassam: "if yes, then that's great".
 - **Fault found and fixed:** in the public Mac zip the app closed itself 2 to 4 seconds after "Setting up" (3 of 3 first launches). macOS ends an app soon after its
   last window closes, and the server was still starting. The set-up window now stays until the main one shows (`desktop/main.js`). It reaches people through a new zip only.
+- **Second fault, same evening:** the first `.dmg` (`v2026.12.23.1`) broke the app's signature, which macOS reports as "damaged" with no way past it. The disk image was HFS+,
+  which rewrites accents in file names (`Itô's Lemma.md`). The image is APFS now, and the build opens it and checks the signature, so a broken one stops the build
+  (`desktop/package.js`, commit `8eb826a`). **The good download is `v2026.12.23.2`**; both of its Mac files were downloaded again and checked.
 - **Checked:** the public Mac zip (v2026.12.23) from an empty folder with nothing cached: set up in 88 seconds. "Update now" installs and opens the app again. Download links and the update check work without a login.
 - **Not checked:** Windows and Intel Macs, still never run on a real one.
 
@@ -6123,3 +6126,43 @@ improve on those visualizations because right now they look like terrible".
   (the quill uses Segoe Script there).
 - **Open:** when a bot searches a data file, the text beside the picture is raw JSON and the search pattern, which means little to a reader. Commands show as typed too. Rassam wants all of it in plain words; the details are in [[Handoff]].
 - Also: the coin search list no longer prints long symbols over the names, and a call to `lemma app` is again described as "Reading the app's own numbers".
+
+## D-232 · Plain words beside the Desk picture (2026-12-23)
+**accepted** · Rassam, on the raw code shown while a bot works: "To fix anything, fix everything".
+- **How:** `plainRows`, `plainHead` and `plainText` in `ui/src/desk/live.ts`, used by `StepView.tsx` and `Activity.tsx`. They keep the run's own words and drop the code around them:
+  JSON and YAML keys, brackets, Markdown marks, frontmatter, line numbers, paths, ids. A long number that is a time becomes a date. Nothing is added.
+- **When nothing readable is left** it says "Only figures and code came back, nothing to read here." The command or pattern is under Behind the scenes; point at it for the whole of it.
+- **Checked:** 5 new tests, 282 pass; 314 real tool answers from past chats on this Mac (about 5% of the rows still show a code mark, nearly all from programming work, not from bots);
+  two made-up runs looked at in the browser. **Not checked:** a live paid run.
+
+## D-233 · Seven round 20 strategies on paper, and paper books that survive bad data (2026-12-23)
+**accepted** · Rassam asked for the survivors on paper before he went to sleep. The choices are Claude's. Numbers: [[2026-12-23 Strategies round 20]].
+- **On paper:** Crash Net, Weekend Snapback, As-One Seller, Small-Coin Carry, Miner All, IDX Vote Book, Quarter Opener, each on its own account
+  (`src/lemma/forwardtest/round20.py`). Same bar as round 19: HOLDS, or WEAKER and still worth more than Treasury bills.
+- **Off paper although still positive:** MSCI removals (1% a year), Exchange drain (0.2% at double costs), ETF money (3.3% to 11.7% with the start date alone).
+- **One start for all rounds:** `forwardtest/books.py` runs and lists every `round<N>.py`, so a later round only adds its file and its entries in `config/paper_books.yaml`.
+- **IDX Vote Book runs beside** 52-Week Leaders and Neural Rank, although the reviewer would run it in their place (0.82 and 0.71 correlation). Paper accounts are separate, so
+  running all three costs nothing and shows which is better. With real money only one of them should count.
+- **Bad data no longer moves an account:**
+  - ML Book and Winner Picker took an empty Binance answer for "no bar yet". With many of those they would have closed every position. It never happened. Now it is an error and a retry.
+  - A day that Yahoo loses from ^JKSE is played if the exchange's own summary says it was a session.
+  - A recent day that Yahoo gives without a close, or not at all, is rebuilt from its hourly bars (last price 0.05% off in the median, 0.4% at most, 70 checks).
+
+## D-234 · Round 20 finished: eighteen strategies on paper, Taiwan as a new market (2026-12-24)
+**accepted** · Rassam: "do everything yourself, plan everything yourself", then "save all and release when done". The choices are Claude's. Numbers: [[2026-12-23 Strategies round 20]].
+- **Added to the seven of D-233:** Winter Shield, Snapback Shield, Big Money Lean, Team & Fund Exit, Kick-off Short, Upgrade Fade, Prize Fade, Filing Drift, Taiwan Sales (two accounts) and
+  Watched Winners. Same bar: HOLDS, or WEAKER and still worth more than Treasury bills.
+- **Off paper:** Paper Sellers short (1.9% a year, below bills) and the Physical book (nothing earned since 2023; half its crop data needs a free api.data.gov key that only Rassam can sign up for).
+- **The calmer form where the reviewer offered one:** Filing Drift in its simple form (19.2% a year, worst fall 21%, instead of 21.4% and 40%); Team & Fund Exit in its simple form, always with the
+  50% stop, because without it one coin empties the account.
+- **Kick-off Short has 5,000 dollars**, not 100,000: so few of these coins can be borrowed that it earns about $1,000 a year however large the account is.
+- **Prize Fade shows 28.6% a year and a 24.5% fall**, not the reviewer's 31.8% and 21.4%. While wiring it, 183 of the 597 tested starts turned out to stand at another hour, most of them before
+  the notice was out. It is on paper to be watched, not to be funded.
+- **Taiwan** is its own group in the Strategy Tester, and Watched Winners stands under "Several markets", because its one account trades IDX, coins and US stocks. Its accounts are in Taiwan dollars and run with the US books. The live sales come from the exchange's open data files. The lab had read its
+  history from `mopsov.twse.com.tw`, whose robots.txt closes it to scripts; the app never reads that site.
+- **Portfolio:** plan on 14, 20 or 23% a year (steady, aggressive, moonshot), not on the tested 45 to 77%. The moonshot has about an 8% chance of losing half within three years, so its crypto stays at
+  1.75x at most.
+- **Shared code made safer:**
+  - A cut-off price list from Binance is now an error. Before, every coin without a price counted as delisted and would have been closed.
+  - A day Yahoo loses is rebuilt when most names lack it. Before, one name that still had it stopped the repair for all.
+  - Books that trade at the close know that New York stops at 13:00 on 3 July, 24 December and the day after Thanksgiving.

@@ -71,7 +71,7 @@ export interface Strategy {
 /** GET /api/paper-books: a paper strategy that is code, not a file (src/lemma/forwardtest/books.py). `tested` and `years`
  * are the reviewer's figures after costs; the rest is its own paper account. */
 export interface CodedStrategy {
-  rule: string; name: string; market: 'idx' | 'us' | 'crypto'; currency: string; round: number; review: string; what: string; warning: string
+  rule: string; name: string; market: 'idx' | 'us' | 'crypto' | 'tw' | 'mixed'; currency: string; round: number; review: string; what: string; warning: string
   grade: Grade; checks: { label: string; value: string; ok: boolean; critical: boolean }[]
   tested: { year_pct: number; sharpe: number; max_drawdown_pct: number; window: string; note?: string }
   years: { year: number; ret_pct: number }[]

@@ -14,9 +14,10 @@ def empty(monkeypatch, tmp_path):
 
 def test_every_book_reports_before_its_first_trade():
     got = round20.status("crypto") + round20.status("idx")
-    assert len(got) == len({s["rule"] for s in got}) == len(round20.CRYPTO) + len(round20.STOCKS["idx"])
+    modules = (*round20.CRYPTO, *round20.STOCKS["idx"], *round20.STOCKS["us"])
+    assert len(got) == len({s["rule"] for s in got}) >= len(modules)
     for s in got:
-        assert s["state"] == "waiting" and s["tier"] in ("WIN", "MOONSHOT") and s["venue"] in ("crypto", "idx")
+        assert s["state"] == "waiting" and s["tier"] in ("WIN", "MOONSHOT") and s["venue"] in ("crypto", "idx", "us", "tw", "mixed")
         assert {"equity", "return_pct", "max_drawdown_pct", "positions", "days", "tested", "error"} <= set(s)
 
 

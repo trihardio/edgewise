@@ -10,6 +10,7 @@ def rule(e, A, Y, tmin, mmin, nmin=100, sel="net"):
         x = o[K[o] + 64 < c]
         if len(x) >= nmin and (u := tstat(V[x], K[x] // 5))[0] > mmin and u[1] > tmin: r.append((round(u[1], 1), round(100 * u[0], 1), ty))
     return sorted(r, reverse=True)
+SZ = dict(risk=.0008, gmax=1.)   # true 1x: never more than 100% of capital short and 100% long IWM
 BARS = [(2.5, .02), (2.5, .03), (3, .02), (3, .03), (3.5, .02), (2, .03), (2, .04)]
 def book(e, A, F3, bar, H, show=False, **kw):
     P_ = []
@@ -17,12 +18,12 @@ def book(e, A, F3, bar, H, show=False, **kw):
         r = rule(e, A, Y, *bar)
         if r: o = np.unique(np.concatenate([A[x[2]] for x in r])); z = e.loc[o]; P_.append(z[z.y == Y])
         if show: print(Y, len(P_[-1]) if r else 0, "events | " + "; ".join(x[2].replace("8-K ", "").replace("form ", "") for x in r)[:210])
-    p = pd.concat(P_); return p, sim(p.j.values, p.k.values, H, fee=F3, hedge="one", **kw)
+    p = pd.concat(P_); return p, sim(p.j.values, p.k.values, H, fee=F3, hedge="one", **{**SZ, **kw})
 if __name__ == "__main__":
     e, A, F3 = pool(); Z = {}; print("types", len(A))
     for bar in BARS:
         for H_ in (42, 63, 84):
-            p, S = book(e, A, F3, bar, H_, show=(bar == (3, .02) and H_ == 63)); C = sim(p.j.values, p.k.values, H_, fee=F3, hedge="one", cost=2., borrow=2.); Z[f"{bar[0]}|{bar[1]}|{H_}"] = S["ret"]; Z[f"c2|{bar[0]}|{bar[1]}|{H_}"] = C["ret"]
+            p, S = book(e, A, F3, bar, H_, show=(bar == (3, .02) and H_ == 63)); C = sim(p.j.values, p.k.values, H_, fee=F3, hedge="one", cost=2., borrow=2., **SZ); Z[f"{bar[0]}|{bar[1]}|{H_}"] = S["ret"]; Z[f"c2|{bar[0]}|{bar[1]}|{H_}"] = C["ret"]
             print(stats(S["ret"], S["t"], f"{bar[0]}|{bar[1]}|{H_}")[0], f"| n {S['n'].mean():.0f} g {S['gross'].mean():.2f} b {25200 * S['borrow'].mean():.1f} c2 {stats(C['ret'], C['t'])[1]['cagr']:.1f}", flush=True)
     np.savez(W / "final.npz", **Z); t = np.arange(A0, T); ks = [k for k in Z if not k.startswith("c2")]; ch = np.zeros(len(t)); c2 = np.zeros(len(t)); nm = []
     for Y in range(2015, 2027):

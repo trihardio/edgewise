@@ -24,3 +24,9 @@ def log(family, rows):
             w.writerow(["family", "name", "cagr", "sharpe", "max_dd", "note"])
         for r in rows:
             w.writerow([family, r["name"], r.get("cagr", ""), r.get("sh", ""), r.get("dd", ""), r.get("note", "")])
+
+
+def ex_best(r):
+    """yearly growth without the best calendar year"""
+    g = (1 + r).groupby(r.index.year).prod()
+    return st(r[r.index.year != g.idxmax()])["cagr"]

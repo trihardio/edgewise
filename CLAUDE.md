@@ -4,16 +4,18 @@ Rassam's trading platform: IDX stocks, US stocks, crypto, forex and commodities.
 (package `src/lemma`); the project folder and the GitHub repo still say Edgewise. The job is to make him money: find strategies that
 earn after costs, prove them on paper, and show him what to do in words a friend would understand.
 
-## Where it stands (2026-12-23)
+## Where it stands (2026-12-24)
 - The machine is built: data, backtests, screeners, briefs, bots, paper trading, a web and desktop app. **The edge is the bottleneck.**
-- **Round 19 put 25 reviewed strategies on paper**, each on its own account (`src/lemma/forwardtest/round19.py`, D-220). What matters now is
-  whether they earn there. Compare them with the reviewer's numbers in `vault/30-Research/2026-12-22 Strategies round 19.md`.
+- **Rounds 19 and 20 put 43 reviewed strategies on paper** (25 and 18), each on its own account (`src/lemma/forwardtest/round19.py` and `round20.py`, D-220,
+  D-234). What matters now is whether they earn there. Compare them with the reviewer's numbers in `vault/30-Research/2026-12-22 Strategies round 19.md`
+  and `2026-12-23 Strategies round 20.md`.
 - The older paper accounts are down: crypto -4.7%, IDX -5.8% over about 300 closed trades. IDX lost on setups its own strategies had
   refused, crypto on fees.
-- Dated work: 1 January 2027 (IDX price limits, two yearly picks), 31 March 2027 (refit the ML models). See `scripts/research/round19/STATE.md`.
+- Dated work: evening of 30 December 2026 (Quarter Opener decides), 1 January 2027 (IDX price limits, two yearly picks), 11 January (Taiwan Sales decides),
+  31 March 2027 (refit the ML models), July 2027 (Big Money Lean picks again). See `scripts/research/round19/STATE.md` and `round20/STATE.md`.
 - Newer state: `vault/00-System/Start Here.md`.
 
-## What 19 rounds taught
+## What 20 rounds taught
 Lessons, not bans. Rassam wants strategy work free (D-221): no caps on ideas, versions, parameters or subagents, and no win-rate or R:R bar.
 Retry a dead idea when something is really different: new data, a new use, a new market.
 - **Regime beats entry.** The same IDX breakout earns when most stocks are rising and loses when few are. Decide when to be in
@@ -33,7 +35,7 @@ A backtest that breaks one of these is wrong, however good it looks.
 2. Fees, slippage, funding, IDX lots, ticks and price-limit locks are charged.
 3. Report the number of versions tried, the years that chose the winner, and the years that did not.
 4. Check a new data source by year before trusting it: flat bars, zero prices, jumps, missing names.
-5. Someone who did not build it rebuilds a claim before it goes on paper. Of round 19's 28 claims, 9 came out weaker and 1 broke.
+5. Someone who did not build it rebuilds a claim before it goes on paper. Of round 19's 28 claims, 9 came out weaker and 1 broke; of round 20's 25, 11 and 2.
 
 Tell Rassam the plain result, good or bad, with the number. Never call something profitable because a backtest says so.
 When a round finds nothing, say what changes next; "nothing passed" alone does not help him.

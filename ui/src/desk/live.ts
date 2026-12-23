@@ -136,6 +136,102 @@ export function inWords(s: Step): string {
   }
 }
 
+// ── what a step gave back, in words a friend can read ────────────────────────
+// A tool answers in JSON, YAML, Markdown, paths and code. Only the run's own words are shown: the marks go, nothing is added.
+
+const FILE = String.raw`(?:[\w.,&()'’ -]+/)*[\w.,&()'’ -]+\.(?:md|ya?ml|json|jsonl|csv|py|tsx?|js|sh|txt|css|html)`
+const MATCH = new RegExp(`^(${FILE})(?::|-)(\\d+)(?::|-)\\s?(.*)$`) // a search match: file:line:text
+const PATH = new RegExp(`^/?${FILE}(?::\\d+)?$`)
+const CODE_FILE = /\.(py|tsx?|js|sh|css|html)$/
+const DATA_FILE = /\.(json|jsonl|ya?ml|toml|csv)$/
+const CODE = /^(import|from|export|const|let|var|def|class|return|async|await|function|if|elif|else|for|while|try|except|with|raise|assert|print|interface|type|echo|cd|sed|grep|git)\b.*[=(){}[\];:'"]|=>|\)\s*[;{:]$|[;{]$|^[\w.\][]+\s*[+\-*/|]?=\s*\S|^[@$}\])]|^Traceback|^File "|&&|\$\(|^\w+(\.\w+)*\(.*\)$|^import [\w.]+$|\w\.\w+\(|\w\([[{]| [=!]= /
+const YES_NO = /^(true|false|null|none|yes|no|~|""|\[\]|\{\})$/i
+const WORDS_ONLY = /^(title|headline|name|summary|text|note|reason|description|message|quote|verdict|source|publisher|question|answer|about)s?$/i
+
+/** "stop_pct" and "openInterest" as a person writes them. */
+const keyWords = (k: string) => { const w = k.replace(/([a-z\d])([A-Z])/g, '$1 $2').replace(/[_-]+/g, ' ').trim().toLowerCase(); return w.charAt(0).toUpperCase() + w.slice(1) }
+
+/** Unix time (seconds or milliseconds) or an ISO time, as a date; anything else stays as it is. */
+function dated(v: string): string {
+  const n = /^\d{10}(\d{3})?(\.\d+)?$/.test(v) ? Number(v) * (v.replace(/\..*/, '').length === 13 ? 1 : 1000) : /^\d{4}-\d\d-\d\d[T ]\d\d:\d\d/.test(v) ? Date.parse(v.replace(' ', 'T')) : NaN
+  return n > 6e11 && n < 4.2e12 ? new Date(n).toLocaleString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : v
+}
+
+/** Markdown, links and paths out of a piece of prose. */
+export function plainText(t: string): string {
+  return t.replace(/<!--.*?-->|<\/?[a-z][^>]*>/gi, ' ').replace(/!\[[^\]]*\]\([^)]*\)/g, ' ').replace(/!?\[\[(?:[^\]|]*\|)?([^\]]*)\]\]/g, '$1')
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/https?:\/\/[^\s)>"']+/g, (u) => hostOf(u)).replace(/^\s*(#{1,6}|>+|[-*+•])\s+/, '').replace(/^\[[ xX]\]\s+/, '')
+    .replace(/(\*\*|__|~~|`+)/g, '').replace(/(^|\s)[*_](\S[^*_]*\S|\S)[*_](?=\W|$)/g, '$1$2')
+    .replace(/(?<![\w/])(?:~?\/|(?:src|vault|config|data|ui|scripts|agents|strategies|tests|docs|workflows|desktop)\/)[\w./-]*\w\/?/g, (p) => fileName(p.replace(/\/$/, '')))
+    .replace(/\b(?=[a-f\d]*\d)[a-f\d]{12,}\b/g, ' ').replace(/(?<=[a-z\d])_(?=[a-z\d])/gi, ' ').replace(/\\n/g, ' ').replace(/\s+/g, ' ').trim()
+}
+
+/** A file's name without the ids and underscores a program puts in it. */
+const noteName = (path: string) => fileName(path).replace(/(^|[._-])(?=[a-f\d]*\d)[a-f\d]{12,}(?=[._-]|$)/g, '').replace(/^batch\./, '').replace(/_+/g, ' ').trim()
+
+/** One `key: value` of a data file, or '' when it says nothing to a reader. */
+function pair(key: string, raw: string): string {
+  const v = raw.trim().replace(/,$/, '').replace(/^["']|["']$/g, '').trim()
+  if (!v || /^[[{|>]/.test(v) || YES_NO.test(v) || /^[0-9a-f]{16,}$/i.test(v)) return ''
+  const said = plainText(dated(v))
+  return !said ? '' : WORDS_ONLY.test(key) && /[a-z]{2}/i.test(said) ? said : `${keyWords(key)}: ${said}`
+}
+
+/** One line of a tool's answer, or '' when nothing in it is for a reader. */
+function plainLine(line: string, data: boolean, code: boolean): string {
+  let t = line.trim()
+  if (!/[\p{L}\d]/u.test(t)) return '' // rules, brackets, table borders
+  const pairs = [...t.matchAll(/"([\w .-]+)"\s*:\s*("(?:[^"\\]|\\.)*"|[^,{}[\]]+)/g)]
+  if (pairs.length && /^[{["]/.test(t)) return [...new Set(pairs.map((m) => pair(m[1], m[2])).filter(Boolean))].slice(0, 4).join(' · ')
+  if (/^"[\w .-]+"\s*:/.test(t)) return ''
+  if (PATH.test(t)) return noteName(t.replace(/:\d+$/, ''))
+  if (code) return /^(#|\/\/|\*|\/\*\*?)\s*\S+ \S+/.test(t) ? plainText(t.replace(/^(#|\/\/|\*|\/\*\*?)\s*/, '').replace(/\*\/$/, '')) : ''
+  if (/^\|.*\|$/.test(t)) return t.slice(1, -1).split('|').map(plainText).filter((c) => /[\p{L}\d]/u.test(c)).join(' · ')
+  t = t.replace(/^-\s+(?=[\w"'])/, '')
+  const yaml = /^([a-z][\w-]*)\s*:(?:\s+(.*))?$/.exec(t)
+  if (yaml && (data || /_/.test(yaml[1]))) return yaml[2] ? pair(yaml[1], yaml[2]) : ''
+  if (data) { t = t.replace(/^#\s*/, '').replace(/,$/, '').replace(/^(["'])(.*)\1$/, '$2'); if (YES_NO.test(t)) return '' }
+  if (CODE.test(t)) return ''
+  t = plainText(t.split(/\s+/).map(dated).join(' '))
+  const words = t.replace(/[^\p{L}\d]/gu, '').length, marks = t.replace(/[\p{L}\d\s.,:%()'’"+-]/gu, '').length
+  return words < t.replace(/\s/g, '').length * 0.5 || marks > t.length * 0.25 ? '' : t
+}
+
+export interface PlainRow { text: string; from?: string } // `from`: the note a match came from
+
+/** What came back from a step, as rows a friend can read. Empty when it was all figures, code or marks. */
+export function plainRows(s: Pick<Step, 'kind' | 'target' | 'out'>): PlainRow[] {
+  const target = s.kind === 'compute' ? '' : (s.target ?? ''), out: PlainRow[] = []
+  let front = s.kind !== 'compute' && (s.out?.lines ?? [])[0]?.trim() === '---' && (s.out?.start ?? 1) === 1, fence = false
+  for (const [i, raw] of (s.out?.lines ?? []).entries()) {
+    if (front) { if (i && raw.trim() === '---') front = false; continue } // a note's frontmatter
+    if (/^\s*(```|~~~)/.test(raw)) { fence = !fence; continue }
+    if (fence) continue
+    const m = MATCH.exec(raw.trim()), file = m?.[1] ?? target
+    const text = plainLine(m ? m[3] : raw.replace(s.kind === 'scan' ? /^\s*\d+(:(?!\d)|-(?=\s))/ : /^\s*\d+:(?!\d)/, ''), DATA_FILE.test(file), CODE_FILE.test(file))
+    const from = m && s.kind === 'scan' ? noteName(m[1]) : undefined
+    if (text && !out.some((r) => r.text === text && r.from === from)) out.push(from ? { text, from } : { text })
+  }
+  return out
+}
+
+/** The name over a step's text: the note, the site, or the words it looks for; '' when only the sentence above the picture can say it. */
+export function plainHead(s: Pick<Step, 'kind' | 'target' | 'detail'>): { name: string; place: string } {
+  const t = (s.target || s.detail).trim()
+  if (s.kind === 'read' || s.kind === 'write') {
+    const dirs = t.split('/').slice(0, -1), vault = dirs.lastIndexOf('vault')
+    return { name: fileName(t), place: vault < 0 ? '' : dirs.slice(vault + 1).map((d) => d.replace(/^\d+-/, '').replace(/-/g, ' ')).join(', ') }
+  }
+  if (s.kind === 'crawl') return { name: t ? hostOf(t) : '', place: '' }
+  if (s.kind === 'search') return { name: t.replace(/\bsite:(\S+)/g, 'on $1').replace(/"/g, '').replace(/\s+/g, ' '), place: '' }
+  if (s.kind === 'scan') {
+    if (/\*\.|\*\*|^[\w./-]+\/[\w./*-]*$/.test(t)) return { name: '', place: '' } // file names, not words
+    const words = t.replace(/\(\?[:=!i<]*|\\[a-zA-Z]|\[[^\]]*\]|\{[^}]*\}/g, ' ').split(/[^\p{L}\d'’ -]+/u).map((w) => w.trim()).filter((w) => /\p{L}{2}/u.test(w))
+    return { name: [...new Set(words)].slice(0, 6).join(', '), place: '' }
+  }
+  return { name: '', place: '' }
+}
+
 /** The last few things it finished, newest first, said once each. */
 export function lately(steps: Step[], n = 3): string[] {
   const out: string[] = []

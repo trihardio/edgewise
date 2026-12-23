@@ -1,0 +1,6 @@
+lab_events {'cagr': 26.0, 'sharpe': 1.47, 'dd': 16.4, 'yr': {2024: 33.8, 2025: 52.6, 2026: -2.5}}
+lab_events_hash_fixed {'cagr': 11.6, 'sharpe': 0.62, 'dd': 38.0, 'yr': {2024: 33.8, 2025: 55.9, 2026: -33.5}}
+  File "scripts/research/round20/review_insider_crypto/r9_final.py", line 28
+    x = T.assign(t=T.t + pd.to_timedelta((rng.uniform(-45, 45, len(T)) * 86400).astype(int), unit="s")
+                ^
+SyntaxError: '(' was never closed

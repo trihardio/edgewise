@@ -21,7 +21,7 @@ import math
 import time
 from collections.abc import Callable
 from dataclasses import dataclass
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
 from datetime import time as clock
 from typing import Any
 from zoneinfo import ZoneInfo
@@ -74,12 +74,47 @@ def _dicts(node: Any) -> Any:
             yield from _dicts(v)
 
 
+def _lost_days(raw: pd.DataFrame, download: Callable[..., pd.DataFrame]) -> pd.DataFrame:
+    """Yahoo sometimes gives a finished day without its close, or not at all (22 December 2026: ^JKSE and every US name, first the one,
+    then the other). The hourly bars rebuild it: their last price is a median of 0.05% and at most 0.4% from the official close, over 70
+    names and days. A day without hourly bars was a holiday, or the name did not trade: it stays out."""
+    end = raw.index.max()
+    week = pd.bdate_range(end - pd.Timedelta(days=10), end)
+    names = raw.columns.get_level_values(0).unique()
+    opened = raw.xs("Open", axis=1, level=1).notna()
+    alive = opened.loc[:, opened.reindex(week, fill_value=False).any()]
+    gone = week.difference(raw.index[alive.mean(axis=1) > 0.5])  # most, not all: on 22 December one fund still had its bar
+    holes = {n: gone.union(week.intersection(raw.index[raw[n]["Open"].notna() & raw[n]["Close"].isna()])) for n in names}
+    holes = {n: days for n, days in holes.items() if len(days)}
+    if not holes:
+        return raw
+    hours = download(sorted(holes), start=min(d.min() for d in holes.values()).date(), interval="1h", auto_adjust=False, actions=True,
+                     progress=False, group_by="ticker", threads=4)
+    raw, fixed = raw.reindex(raw.index.union(gone)), 0
+    how = {"Open": "first", "High": "max", "Low": "min", "Close": "last", "Volume": "sum", "Dividends": "sum", "Stock Splits": "sum"}
+    for n in [n for n in holes if n in hours.columns.get_level_values(0)]:
+        h = hours[n].reindex(columns=list(how)).dropna(subset=["Close"])  # a name without hourly bars comes with fewer columns
+        if h.empty:
+            continue
+        tz = VENUE["idx" if n.endswith((".JK", "JKSE")) else "us"]["tz"]
+        day = h.groupby(h.index.tz_convert(tz).tz_localize(None).normalize()).agg(how)
+        for d in holes[n].intersection(day.index):
+            keep = raw.loc[d, n].reindex(list(how))  # what the day itself says comes first
+            raw.loc[d, [(n, k) for k in how]] = keep.fillna(day.loc[d]).to_numpy()
+            fixed += 1
+    if fixed:
+        log.warning("Yahoo lost %d recent days of %d names: rebuilt from hourly bars", fixed, len(holes))
+    return raw
+
+
 def yahoo(syms: list[str], start: pd.Timestamp) -> Bars:
     """Daily bars as quoted (splits applied, dividends not), with a `prev` close, a `div` and a `split` column."""
     import yfinance as yf
 
     raw = yf.download(sorted(set(syms)), start=(start - pd.Timedelta(days=10)).date(), auto_adjust=False, actions=True,
                       progress=False, group_by="ticker", threads=4)
+    if len(raw):
+        raw = _lost_days(raw, yf.download)
     out: Bars = {}
     for s in set(syms):
         if s not in raw.columns.get_level_values(0):
@@ -250,6 +285,12 @@ def session_due(b: Book, now: float) -> pd.Timestamp:
     return pd.Timestamp(day)
 
 
+def closing(venue: str, day: date) -> clock:
+    """When the exchange closes that day. New York stops at 13:00 before Independence Day and Christmas and after Thanksgiving."""
+    early = (day.month, day.day) in ((7, 3), (12, 24)) or (day.month == 11 and day.weekday() == 4 and 23 <= day.day <= 29)
+    return clock(13) if venue == "us" and early else VENUE[venue]["close"]
+
+
 def next_open(b: Book, session: pd.Timestamp) -> float:
     """The last moment for new orders: the next session's open, or 15 minutes before its close for a closing-auction book."""
     v = VENUE[b.venue]
@@ -257,7 +298,7 @@ def next_open(b: Book, session: pd.Timestamp) -> float:
     while day.weekday() >= 5:
         day += timedelta(days=1)
     if b.until == "close":
-        return datetime.combine(day, v["close"], v["tz"]).timestamp() - 900
+        return datetime.combine(day, closing(b.venue, day), v["tz"]).timestamp() - 900
     return datetime.combine(day, v["open"], v["tz"]).timestamp()
 
 

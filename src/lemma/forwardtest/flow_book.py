@@ -43,6 +43,7 @@ AFTER = 120          # seconds past 00:00 UTC: the daily bar is closed and the 0
 RETRY = 900          # seconds before another try after a failed read
 DAYS = 99            # daily bars a coin (Binance charges the least up to 99); the rule needs 45
 MIN_COINS = 0.95     # share of the coins that must answer, or the day is tried again
+MIN_LISTED = 200     # Binance prices over 800 perps; a list this short is a broken answer
 BLANK: dict[str, Any] = {"since": None, "equity": EQUITY0, "peak": EQUITY0, "last": None, "positions": {}, "coins": {},
                          "days": [], "killed": None, "next_try": 0.0, "error": None}
 
@@ -121,7 +122,11 @@ def paid(held: list[str], since: float, now: float) -> dict[str, list[dict[str, 
 
 
 def prices() -> dict[str, float]:
-    return {r["symbol"]: float(r["price"]) for r in _get(f"{Binance.base}/fapi/v1/ticker/price")}
+    """The last price of every perp. A coin without one counts as delisted and is closed, so a cut-off list must fail here."""
+    px = {r["symbol"]: float(r["price"]) for r in _get(f"{Binance.base}/fapi/v1/ticker/price")}
+    if len(px) < MIN_LISTED:
+        raise RuntimeError(f"Binance gave only {len(px)} prices")
+    return px
 
 
 def bars(syms: list[str], today: pd.Timestamp, days: int = DAYS,

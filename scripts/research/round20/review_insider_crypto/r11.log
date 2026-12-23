@@ -1,0 +1,4 @@
+simple form, stop 50% {'cagr': 32.5, 'sharpe': 1.49, 'dd': 22.3, 'yr': {2022: 0.0, 2023: 21.1, 2024: 59.2, 2025: 73.6, 2026: -6.3}} | 2x {'cagr': 27.9, 'sharpe': 1.32, 'dd': 23.4, 'yr': {2022: 0.0, 2023: 19.5, 2024: 49.4, 2025: 67.6, 2026: -9.1}} | a day late {'cagr': 22.5, 'sharpe': 1.12, 'dd': 28.3, 'yr': {2022: 0.0, 2023: 16.8, 2024: 57.0, 2025: 61.1, 2026: -22.9}}
+luck, moved dates Sharpe -0.27 sd 0.38, as good 0.000 (real 1.49)
+luck, look-alike coin Sharpe 0.43 sd 0.32, as good 0.000 (real 1.49)
+luck, other sell posts Sharpe 0.60 sd 0.39, as good 0.017 (real 1.49)

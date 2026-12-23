@@ -3,8 +3,10 @@
 from __future__ import annotations
 
 import copy
+import sys
 from dataclasses import replace
 from datetime import datetime
+from types import SimpleNamespace
 
 import pandas as pd
 import pytest
@@ -140,3 +142,59 @@ def test_a_day_yahoo_lost_from_the_jakarta_index_is_still_played(monkeypatch, tr
     b = book(f, {"2026-12-14": [{"sym": "A.JK", "at": "open", "buy": 0.1}]})
     L = run(b, at("2026-12-14", 19), at("2026-12-16", 9))  # the next session has opened
     assert ("A.JK" in L["positions"]) is traded and len(L["orders"]) == (not traded)
+
+
+@pytest.mark.parametrize("gone", [False, True])
+def test_a_day_yahoo_lost_is_rebuilt_from_hourly_bars(monkeypatch, gone):
+    """22 December 2026: every US name had no close in the evening, and no bar at all once the next session had opened."""
+    nan, days = float("nan"), pd.DatetimeIndex(["2026-12-21", "2026-12-22", "2026-12-23"])
+    daily = pd.DataFrame({"Open": [10.0, 11.0, 12.0], "High": [12.0] * 3, "Low": [9.0] * 3, "Close": [10.5, nan, 12.5], "Volume": [1e6] * 3,
+                          "Dividends": [0.0] * 3, "Stock Splits": [0.0] * 3}, days)
+    hourly = pd.DataFrame({"Open": [11.0, 11.2], "High": [11.3, 11.6], "Low": [10.9, 11.1], "Close": [11.2, 11.4], "Volume": [4e5, 5e5],
+                           "Dividends": [0.07, 0.0], "Stock Splits": [0.0, 0.0]}, pd.DatetimeIndex(["2026-12-22 14:30", "2026-12-22 20:30"], tz="UTC"))
+    asked = []
+
+    def download(syms, **kw):
+        asked.append(kw.get("interval"))
+        if kw.get("interval") == "1h":
+            none = pd.DataFrame(nan, hourly.index, ["Open", "High", "Low", "Close", "Adj Close", "Volume"])
+            return pd.concat({"SPY": hourly, "GONE": none}, axis=1)  # as Yahoo answers for a fund without hourly bars
+        return pd.concat({s: daily.drop(days[1]) if gone else daily for s in syms}, axis=1)
+
+    monkeypatch.setitem(sys.modules, "yfinance", SimpleNamespace(download=download))
+    got = sb.yahoo(["SPY", "GONE"], days[0])
+    spy = got["SPY"]
+    assert spy["close"].tolist() == [10.5, 11.4, 12.5] and spy["prev"].tolist()[1:] == [10.5, 11.4] and spy["open"].iloc[1] == 11.0
+    assert (spy["high"].iloc[1], spy["div"].iloc[1], spy["volume"].iloc[1]) == ((11.6, 0.07, 9e5) if gone else (12.0, 0.0, 1e6))
+    assert list(got["GONE"].index) == [days[0], days[2]]            # nothing to rebuild it from: the day stays out, as before
+    assert asked == [None, "1h"]
+
+
+def test_one_name_that_kept_the_day_does_not_stop_the_repair(monkeypatch):
+    """22 December 2026: one fund still had its bar, SPY and the rest did not."""
+    days = pd.DatetimeIndex(["2026-12-21", "2026-12-22", "2026-12-23"])
+    cols = ["Open", "High", "Low", "Close", "Volume", "Dividends", "Stock Splits"]
+    daily = pd.DataFrame([[10.0, 12.0, 9.0, 10.5, 1e6, 0.0, 0.0]] * 3, days, cols)
+    hourly = pd.DataFrame([[11.0, 11.6, 10.9, 11.4, 5e5, 0.0, 0.0]], pd.DatetimeIndex(["2026-12-22 20:30"], tz="UTC"), cols)
+
+    def download(syms, **kw):
+        if kw.get("interval") == "1h":
+            return pd.concat({s: hourly for s in syms}, axis=1)
+        return pd.concat({s: daily if s == "KEPT" else daily.drop(days[1]) for s in syms}, axis=1)
+
+    monkeypatch.setitem(sys.modules, "yfinance", SimpleNamespace(download=download))
+    got = sb.yahoo(["SPY", "IWM", "KEPT"], days[0])
+    assert got["SPY"]["close"].tolist() == [10.5, 11.4, 10.5] and got["KEPT"]["close"].tolist() == [10.5] * 3
+
+
+def test_new_york_closes_early_before_christmas():
+    at_close = book({}, {}, venue="us", until="close")
+    ends = [datetime.fromtimestamp(sb.next_open(at_close, pd.Timestamp(d)), sb.VENUE["us"]["tz"]) for d in ("2026-12-22", "2026-12-23")]
+    assert [(e.day, e.hour, e.minute) for e in ends] == [(23, 15, 45), (24, 12, 45)]
+
+
+def test_a_complete_week_asks_for_no_hourly_bars(monkeypatch):
+    week, asked = pd.bdate_range("2026-12-07", "2026-12-18"), []
+    full = pd.DataFrame(1.0, week, ["Open", "High", "Low", "Close", "Volume", "Dividends", "Stock Splits"])
+    monkeypatch.setitem(sys.modules, "yfinance", SimpleNamespace(download=lambda syms, **kw: asked.append(kw.get("interval")) or pd.concat({"SPY": full}, axis=1)))
+    assert len(sb.yahoo(["SPY"], week[0])["SPY"]) == len(week) and asked == [None]

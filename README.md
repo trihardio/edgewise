@@ -1,127 +1,144 @@
-# Lemma (Edgewise)
+# Lemma
 
-Your own trading terminal for **IDX stocks, US stocks, crypto, forex and commodities**. It does research, screening,
-backtesting and paper trading. **Pip**, the assistant behind the **Ask Pip** button in the top bar, answers any market
-question from the app's own data and the web. Everything runs on your Mac and your own Claude subscription.
+**A free app that helps you follow the markets and practise trading with pretend money.** It covers Indonesian stocks, US
+stocks, crypto, currencies and commodities such as gold and oil, on a Mac or a Windows computer.
 
-## Download the app (Mac or Windows)
+![Lemma's first screen: what the markets are doing now, the next session's odds and the news](docs/images/today.png)
 
-**You need:** a Claude **Pro or Max** plan, an internet connection, and access to this private repo.
+**It cannot spend your money.** Lemma has no way to buy or sell for real. Every trade in it is practice.
 
-1. Open **[Releases](https://github.com/trihardio/edgewise/releases/latest)** and download the zip for your computer:
-   - Mac with Apple silicon (M1 and later): `Lemma-mac-arm64.zip`.
-   - Older Intel Mac: `Lemma-mac-x64.zip`.
-   - Windows 10 or 11: `Lemma-windows-x64.zip`.
-2. **Unzip it.** On a Mac, drag **Lemma** to Applications. On Windows, move the `Lemma-win32-x64` folder where you
-   like and open **Lemma.exe**.
-3. **Open it the first time.** The app is not signed, so the system warns you once.
-   - **Mac:** right-click Lemma → **Open** → **Open**. On newer macOS: System Settings → Privacy & Security → **Open
-     Anyway**.
-   - **Windows:** on "Windows protected your PC", click **More info** → **Run anyway**.
-4. **Wait for "Setting up".** The first launch installs Python and the libraries: a few minutes, with the internet on.
-   Later launches start in about 10 seconds.
-5. **Sign in to Claude** when the app asks. It installs Claude Code if it is missing (it asks first). Windows also needs
-   [Git for Windows](https://git-scm.com/downloads/win) for Claude Code.
+## Download
 
-Your data stays in the app's folder: `~/Library/Application Support/Edgewise` on a Mac, `%APPDATA%\Edgewise` on Windows.
-**Updates:** each time the app opens it checks this repo for a newer version and asks before it installs one (about 14 MB,
-then it opens again by itself; your data stays). While the repo is private this works for people with access to it who are
-signed in with the [GitHub CLI](https://cli.github.com) (`gh auth login`). Copies downloaded before 23 December 2026 need one new zip first.
+You do not need a GitHub account. Click the line that matches your computer, and the download starts.
 
-## Or run it from this folder (about 10 minutes)
+| Your computer | Click to download | Size |
+|---|---|---|
+| **Newer Mac** (Apple chip: M1, M2, M3 and later) | **[Download for Mac (Apple chip)](https://github.com/trihardio/edgewise/releases/latest/download/Lemma-mac-arm64.zip)** | about 150 MB |
+| **Older Mac** (Intel chip) | **[Download for Mac (Intel)](https://github.com/trihardio/edgewise/releases/latest/download/Lemma-mac-x64.zip)** | about 150 MB |
+| **Windows 10 or 11** | **[Download for Windows](https://github.com/trihardio/edgewise/releases/latest/download/Lemma-windows-x64.zip)** | about 180 MB |
 
-**You need:** a Mac, an internet connection, and a Claude **Pro or Max** plan (the bots and Pip run on it; no API key).
+**Not sure which Mac you have?** Click the Apple logo in the top left corner of the screen, then **About This Mac**. If you see
+the word **Chip**, take the first one. If you see the word **Processor**, take the second one.
 
-1. **Get the folder.** The repo is private, so you need access. On GitHub, click **Code → Download ZIP** and unzip it, or run
-   `git clone https://github.com/trihardio/edgewise.git`.
-2. **Double-click `Lemma.command`** in the folder. If macOS blocks it, right-click it → **Open** → **Open**.
-3. **Say yes to what it asks.** Before it installs anything, it asks:
-   - **Python 3.13**, installed with uv.
-   - **Claude Code**: Anthropic's installer, then a sign-in to your Claude account in the browser.
-   - **Apple's command-line tools**: macOS opens its own installer.
-   - **Node.js**: it opens the download page. Install the LTS version, then double-click `Lemma.command` again.
+**What your computer needs:** macOS 13 or newer, or Windows 10 or newer. About 3 GB of free space. An internet connection.
 
-   It then builds the app and opens **Lemma**. Next time, open Lemma from the Dock.
-4. **Use it.** The app starts its own server on every launch. In a browser, the same app is at
-   **http://127.0.0.1:8000/**. Press **Ask Pip** at the top right and ask, for example, *"Will the US dollar strengthen
-   or weaken over the next year?"*
+Now follow the steps for your computer: **[Mac](#install-it-on-a-mac)** or **[Windows](#install-it-on-windows)**.
 
-**Good to know**
-- **Paper only.** Live trading is off. Nothing places a real order.
-- **Your Claude plan pays for AI.** A Pip question or a bot run is one Claude run, about 1-3 minutes, and only when
-  you press a button. The screens themselves use no AI.
-- **Something wrong?** Run `make doctor` in Terminal from the folder. Full details on the Mac app: `desktop/README.md`.
+## Install it on a Mac
+
+Your Mac will warn you the first time you open Lemma. That is expected: Apple shows this for every app whose maker has not
+paid to register with Apple. You only do steps 3 to 6 once.
+
+1. **Open your Downloads folder** and find **Lemma**. If you see a file that ends in `.zip`, double-click it, and **Lemma**
+   appears beside it.
+2. **Drag Lemma into the Applications folder**, then open Applications and double-click **Lemma**.
+3. **A warning appears.** Click **Done**. Do **not** click "Move to Trash".
+4. **Click the Apple logo** in the top left corner, then **System Settings**, then **Privacy & Security** in the list on the left.
+5. **Scroll down** until you see a line about Lemma, and click **Open Anyway** beside it. The button is only there for about an
+   hour after step 2. If it is gone, double-click Lemma again.
+6. **Type your Mac's password** if it asks, and click **Open**.
+7. **Wait while it says "Setting up".** This takes 2 to 10 minutes the first time, depending on your internet. Leave the window open.
+
+Lemma then opens by itself. Next time, double-click it in Applications. It can take half a minute before you see anything.
+
+## Install it on Windows
+
+The Windows version is newer than the Mac version and has had less testing. If a step does not work,
+[tell us](https://github.com/trihardio/edgewise/issues).
+
+1. **Open your Downloads folder** and find **Lemma-windows-x64**.
+2. **Right-click it and choose "Extract All"**, then click **Extract**. Do not skip this: Lemma cannot run from inside the zip file.
+3. **Open the new folder**, then the folder **Lemma-win32-x64** inside it, and double-click **Lemma** (its icon is a pink dot on a dark square).
+4. **A blue box may say "Windows protected your PC".** Click **More info**, then **Run anyway**. Windows shows this for apps whose
+   maker has not paid to register.
+5. **Wait while it says "Setting up".** This takes 2 to 10 minutes the first time, depending on your internet. Leave the window open.
+
+Lemma then opens by itself. To find it easily next time, right-click **Lemma** and choose **Pin to taskbar** or **Create shortcut**.
+
+## Your first five minutes
+
+1. **If it asks you to sign in to Claude, you can click Later.** Claude is the AI behind the app's assistant. Everything
+   except the AI parts works without it. [More about that below.](#do-i-have-to-pay-for-anything)
+2. **If it says a newer version is ready, click Update now.** It takes a minute, and Lemma opens again by itself.
+3. **Look at the Today screen.** It opens first, and says in plain words what the markets are doing. Follow its "New here?" row,
+   numbered 1 to 4: read the brief, find a setup, plan the trade, practise first.
+4. **Look something up.** Click the box at the top, type a name such as `AAPL` (Apple), `BBRI` (Bank Rakyat Indonesia) or `BTC`
+   (Bitcoin), and press Enter.
+5. **Stuck on a word?** Words with a dotted line under them explain themselves when you point at them.
+
+## What is inside
+
+The red bar at the top of the app takes you to each screen.
+
+| Screen | What it is for |
+|---|---|
+| **Today** | What matters right now, and where to look next |
+| **Watchlist** | The stocks and coins you follow, with prices and a small chart |
+| **Chart** | A full price chart you can draw on, with alerts and replay |
+| **Screener** | A list of every stock and coin that you can sort and search, and a scan for trades that match tested rules |
+| **World** | A map of which countries' markets are up or down, and a calendar of announcements |
+| **Brief** | A daily read on Indonesia and crypto, and the week ahead |
+| **News** | Headlines for each market, with the important ones marked |
+| **Quant** | The deeper numbers: how much prices swing, interest rates, risk and seasons |
+| **Insider** | Very large crypto transfers as they happen |
+| **Strategy tester** | Try a trading rule on past prices, then with pretend money |
+| **Trade plan** | Work out how much to buy, where to get out, and how much you could lose |
+| **Desk** | A team of AI analysts: ask one for a full report (needs Claude) |
+| **Brain Atlas** | Everything the app knows, drawn as one map |
+
+**Pip** is the assistant behind the **Ask Pip** button in the top right corner. Ask it anything in normal words, for example
+*"Is Bitcoin going up or down?"* (needs Claude).
+
+| | |
+|---|---|
+| ![The Screener: every coin in one table](docs/images/screener.png) | ![The World map: green countries are up today, red ones are down](docs/images/world.png) |
+| The Screener | The World map |
+
+![The Chart screen](docs/images/chart.png)
+
+**The charts come with lines already drawn.** They are the maker's own notes, copied from TradingView on 27 November 2026. They do
+not update, and they are not advice. To hide them, click the eye button on the left side of the chart.
+
+## Questions
+
+### Do I have to pay for anything?
+No. The app is free, and so are its prices and news. Only the AI parts need a paid **Claude** plan (Pro or Max) from
+[claude.ai](https://claude.ai): Pip, the Desk, the AI news summary and the practice bots. Claude's free plan is not enough. Lemma
+offers to set Claude up for you when it opens.
+
+### Is it safe?
+Lemma never asks for a bank card, a bank login or a broker password. If something that looks like Lemma asks for one, close it. Download
+Lemma only from this page. All of its code is here for anyone to check.
+
+### Can it make me rich?
+No app can promise that. Lemma shows you information and lets you practise. A rule that worked on past prices often fails on new ones.
+Nothing in it is financial advice.
+
+### How do I get the newest version?
+You do not have to do anything. When there is a newer version, Lemma asks when it opens. Click **Update now**. Your own things stay as
+they are.
+
+### Where are my things kept?
+On your own computer, not on a website: in `Library/Application Support/Edgewise` in your home folder on a Mac, or `%APPDATA%\Edgewise`
+on Windows. "Edgewise" is the app's old name.
+
+### How do I remove it?
+Close Lemma and put it in the Trash (Windows: delete the folder you extracted). To remove your saved things too, delete the
+`Edgewise` folder named above.
+
+## If something goes wrong
+
+| What you see | What to do |
+|---|---|
+| Mac: "Lemma" was not opened, or Apple cannot check it | Click **Done**, then follow steps 4 to 6 [above](#install-it-on-a-mac) |
+| Mac: there is no **Open Anyway** button | Double-click Lemma again, click **Done**, and look again straight away |
+| Windows: "Windows protected your PC" | Click **More info**, then **Run anyway** |
+| Windows: nothing happens, or a file is missing | You may have opened it inside the zip. Do step 2 [above](#install-it-on-windows) again |
+| "Setting up did not finish" | Check your internet, then open Lemma again. It starts the set-up over |
+| Lemma closes by itself, or says "The backend stopped right after starting" | Open it again. Nothing is lost |
+| It says Claude is not installed or not signed in | Click **Later** to go on without it, or **Sign in to Claude** if you have a paid plan |
+| Something else | [Write to us here](https://github.com/trihardio/edgewise/issues) (needs a free GitHub account). Say what you clicked and what you saw |
 
 ---
 
-# Everything else: details for building on it
-
-> Status: the app is called **Lemma** (D-086). Paper trading and forward tests run; live execution is off.
-> Build order: `vault/00-System/Roadmap.md` · work in progress: `vault/00-System/Dev Board.md`.
-
-## The full workspace (for development)
-1. Double-click **`Edgewise.code-workspace`** (it opens VS Code) and accept the recommended extensions.
-2. In Claude Code (VS Code), say **`run all`**, or in the terminal run `make run-all`.
-   It installs everything, runs the test suite (about 2,300 tests), does a demo backtest and a real-data
-   backtest, and links the private GitHub repo.
-3. Read **`TODO.md`** (your list) and `vault/00-System/Dev Mode.md` (how ideas, Claude and the app connect).
-
-### Build a strategy in 3 commands
-```bash
-make strategy name="London Sweep FVG"                 # or in Claude Code: /new-strategy <your rules in words>
-#   edit strategies/london-sweep-fvg.yaml  (rules, confluences, stop, target; see docs/strategy-dsl.md)
-make backtest s=strategies/london-sweep-fvg.yaml      # IS / OOS / 2× costs + gates → vault report
-```
-Open `vault/` in Obsidian (**Open folder as vault**). Then go to Settings → Core plugins → Templates →
-Template folder location = `_templates`.
-
-## How it is organised
-| You want to… | Edit |
-|---|---|
-| Change how a bot thinks | `agents/<bot>/prompt.md` |
-| Change a subagent's job, model or tools | `agents/<bot>/subagents/<name>.md` |
-| Add or remove subagents, or reorder a bot's steps | `agents/<bot>/agent.yaml` |
-| Change a multi-bot pipeline | `workflows/<name>.yaml` |
-| Add a data source or capability | `config/tools.yaml` + code in `src/edgewise/` |
-| Change risk limits or backtest pass/fail gates | `config/risk.yaml` |
-| Change screener presets | `config/screens.yaml` |
-
-Run `make map` after every change. It validates references and regenerates:
-- **Agent Canvas** (`docs/agent-canvas.html`, or `make canvas`): n8n-style node graph of every bot and workflow.
-  Click a node for its prompt, model and tools; "Edit in VS Code" opens the file.
-- **Agent Map** (`vault/00-System/Agent Map.md`): Mermaid version that renders inside Obsidian.
-
-## Project memory
-`make memory` indexes every note, backtest, research file and past Claude chat on this Mac, and writes
-`vault/00-System/Start Here.md`, the short page a new Claude chat reads first. Then
-`PYTHONPATH=src .venv/bin/python -m edgewise recall "words"` finds anything in it, with no AI. The index holds chat text, so it stays in
-`data/cache/` and is never committed.
-
-## Bots
-`research` · `news` · `insider` · `screener` · `backtest` · `trade-planner` · `portfolio` · `strategy-lab` · `world` ·
-`average-down` · `pump-review` · `lemma` (Pip, the chat button: `agents/lemma/`, D-202).
-Each bot runs its own subagents; workflows chain them. The full map is in the vault.
-
-## Agents on your Claude subscription
-Bots run through Claude Code (`claude -p`) on your Pro/Max login, with no API key (D-008, personal use only):
-`make agent bot=research task="Deep dive IDX:BBRI"` (`dry=1` shows the exact command). They're also available
-as Claude Code subagents in VS Code after `make sync-claude`.
-
-## Forward testing (paper only)
-`src/edgewise/forwardtest/` holds the paper broker and two forward bots, crypto and IDX. While **Play** is on in the
-Screener, they trade its setups on paper, from strategies marked `forward-testing` or `live` and deliberate paper tests
-only (D-211).
-- Strategies that have not passed their gates but earned a trial run as **paper-route tests** (D-188): every signal at
-  0.25% risk, stopped at −5R or after 30 trades below 0R. Promotion is flagged, never automatic.
-- The Crypto Flow Book, which passed its unseen years, runs from `flow_book.py` with its own account (D-208).
-- Trend on major coins, unpassed, runs from `trend_book.py` with its own account (D-217).
-- The 25 strategies that survived research round 19 each have their own account, listed in `round19.py` (D-220). They share
-  `stock_book.py` (stocks), `flow_book.py` (coins) and `idx_panel.py` (IDX prices).
-- Two paper-route tests run as their own modules: the V36 BTC/ETH option condor (`options.py`, D-190) and LIT NQ
-  (`lit_nq.py`, D-198). LIT NQ is judged each evening from LSE Data 1m bars.
-- Results: the bots' trades are in the forward-test brief. `GET /api/forward-bot` gives the rest: `books` (round 19), `options`, `lit_nq`,
-  `flow_book` and `trend_book`.
-
-## Safety
-Live execution is disabled by design. Exchange and broker keys should be **read-only**. Outputs are
-decision support, not financial advice. Backtests overfit easily, so trust only out-of-sample and forward-test results.
+**For programmers:** how to run it from the code, build strategies and change the bots is in [docs/developing.md](docs/developing.md).

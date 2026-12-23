@@ -79,7 +79,12 @@ function pack(app, out, platform, tmp, name) {
   fs.symlinkSync('/Applications', path.join(dir, 'Applications'));
   fs.copyFileSync(path.join(__dirname, 'install', 'background.tiff'), path.join(dir, '.background', 'background.tiff'));
   fs.copyFileSync(path.join(__dirname, 'install', 'DS_Store'), path.join(dir, '.DS_Store'));
-  sh('hdiutil', ['create', '-quiet', '-volname', name, '-srcfolder', dir, '-fs', 'HFS+', '-format', 'UDZO', '-ov', out]);
+  // APFS, not HFS+: HFS+ rewrites accents in file names ("Itô's Lemma.md"), which breaks the signature, and macOS then calls the app damaged
+  sh('hdiutil', ['create', '-quiet', '-volname', name, '-srcfolder', dir, '-fs', 'APFS', '-format', 'UDZO', '-ov', out]);
+  const at = path.join(tmp, 'mounted');
+  fs.mkdirSync(at);
+  sh('hdiutil', ['attach', '-quiet', '-nobrowse', '-readonly', '-mountpoint', at, out]);
+  try { sh('codesign', ['--verify', '--deep', '--strict', path.join(at, `${name}.app`)]); } finally { sh('hdiutil', ['detach', '-quiet', '-force', at]); }
 }
 
 function packUpdate(repoRoot, tmp, name) {

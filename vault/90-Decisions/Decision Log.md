@@ -6328,7 +6328,7 @@ improve on those visualizations because right now they look like terrible".
   7. A reload of the page ended bot runs. They now belong to the backend; the page finds them again. A run still ends when the backend restarts, so `make api-reload` waits for it.
 - **Wrong figures found on the way:** Bitcoin's change on Quant spanned two days when Yahoo lost a day (-0.8% shown, +1.2% right). The stablecoin total counted a coin without a figure for yesterday as new money
   (+$373M shown, -$322M right; DefiLlama's own chart said -$306M).
-- **Paper accounts:** an account file that cannot be read was treated as a new, empty account, and the next run would have saved that over the real one. Now the run stops and tries again. No account was lost.
+- **Paper accounts:** an account file that cannot be read was treated as a new, empty account, and the next run would have saved that over the real one. Now the run stops and tries again. All 58 accounts load; whether it ever happened before was not checked.
 - **Choices made while Rassam slept, all easy to undo:** the chart's favourites bar starts at the bottom, where it does not cover the figures; coins from $1 to $10 show 4 decimals; Fibonacci circle, arc and wedge
   labels are 12px, not 11px; a reload returns to the same screen, and a new start opens Today; small moves on the market map are neutral grey.
 - **Known and left:** a single backtest loses its "Running" sign on a page reload, though its result is saved. The coin repair needs Yahoo's hourly bars; without them the two-day change comes back without a warning.

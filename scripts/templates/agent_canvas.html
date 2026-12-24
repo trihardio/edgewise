@@ -274,7 +274,8 @@
   }
   const esc = s => String(s).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
   function vscodeLink(rel) {
-    const abs = (DATA.root.replace(/\/$/, '') + '/' + rel);
+    const root = DATA.root || decodeURIComponent(location.pathname).replace(/\/docs\/[^/]*$/, ''); // the saved page knows no folder: the repo is public
+    const abs = (root.replace(/\/$/, '') + '/' + rel);
     return 'vscode://file' + encodeURI(abs.startsWith('/') ? abs : '/' + abs);
   }
   function openPanel(n) {

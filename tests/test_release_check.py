@@ -31,3 +31,16 @@ def test_big_data_does_not_go_into_the_public_repo():
 
 def test_a_menu_it_cannot_read_is_a_fault_not_a_pass():
     assert rc.readme_problems(README, "") != []
+
+
+def test_the_account_name_never_goes_into_the_public_repo(tmp_path):
+    rc.subprocess.run(["git", "init", "-q"], cwd=tmp_path, check=True)
+    (tmp_path / ".gitignore").write_text("own/\n", encoding="utf-8")
+    (tmp_path / "own").mkdir()
+    (tmp_path / "own/log.txt").write_text("/Users/jodoe/x", encoding="utf-8")  # ignored, so never published
+    (tmp_path / "a.md").write_text("banjodoette", encoding="utf-8")  # only part of a longer word
+    assert rc.private_problems("jodoe", "/Users/jodoe", tmp_path) == []
+    (tmp_path / "b.py").write_text('R = "/Users/JoDoe/app/"', encoding="utf-8")
+    assert "b.py" in rc.private_problems("jodoe", "/Users/jodoe", tmp_path)[0]
+    (tmp_path / "c.md").write_text("the user pressed it", encoding="utf-8")
+    assert rc.private_problems("user", "/home/user", tmp_path) == []

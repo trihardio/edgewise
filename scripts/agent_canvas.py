@@ -8,7 +8,6 @@ Knowledge = the vault notes an agent reads (`knowledge:` plus its tools' `notes:
 "Knowledge · Brain → Bots" canvas shows every family, the tools that compute it and the bots that read it.
 
     python scripts/agent_canvas.py
-    python scripts/agent_canvas.py --abs-root "/Users/you/path/to/Lemma"   # for vscode:// links
 
 Read-only view. You still edit the YAML/markdown (each node links to its file); the editable
 drag-and-drop version is the Agent Studio planned for the React UI.
@@ -16,7 +15,6 @@ drag-and-drop version is the Agent Studio planned for the React UI.
 
 from __future__ import annotations
 
-import argparse
 import base64
 import json
 import sys
@@ -405,10 +403,7 @@ def build_payload(abs_root: str = str(ROOT)) -> dict[str, Any]:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--abs-root", default=str(ROOT), help="absolute project path for vscode:// links")
-    args = ap.parse_args()
-    payload = build_payload(args.abs_root)
+    payload = build_payload(abs_root="")  # committed to a public repo: the page finds its own folder when it is opened
     canvases = payload["canvases"]
     blob = json.dumps(payload, ensure_ascii=False).replace("</", "<\\/")
     html = TEMPLATE.read_text(encoding="utf-8").replace("/*__DATA__*/{}", blob)

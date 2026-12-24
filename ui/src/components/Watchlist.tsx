@@ -44,7 +44,7 @@ export function Watchlist({ meta, groups, quotes }: { meta: Meta; groups: WatchG
     <section className="wl" aria-label="Watchlist">
       <header className="pn-head">
         <h2>Watchlist</h2>
-        <button type="button" className="tb-btn tb-icon" onClick={() => setState({ searchOpen: true })} aria-label="Add symbol" title="Add symbol (⌘K, then ⇧ Enter)">
+        <button type="button" className="tb-btn tb-icon" onClick={() => setState({ searchOpen: true, searchAdd: true })} aria-label="Add symbol" title="Add a stock or coin">
           <Plus size={18} strokeWidth={1.6} aria-hidden="true" />
         </button>
       </header>

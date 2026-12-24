@@ -14,7 +14,7 @@ registerHooks({
   },
 })
 Object.assign(globalThis, { location: { hash: '' }, localStorage: { getItem: () => null, setItem: () => {} } }) // lib/store.ts reads both on import
-const { loadCandles, loadOlder } = await import('../src/chart/state.ts')
+const { loadCandles, loadOlder, slideBars } = await import('../src/chart/state.ts')
 const { api } = await import('../src/api.ts')
 
 const answer = () => new Response(JSON.stringify({ symbol: 'IDX:COMPOSITE', tf: '1h', source: 'yfinance', candles: [] }))
@@ -38,4 +38,12 @@ test('the paper account read has a timeout too (the panel, the chart lines and t
 test('a timed-out candle load becomes the error the chart shows with Try again', async () => {
   globalThis.fetch = (async () => { throw new DOMException('timed out', 'TimeoutError') }) as typeof fetch
   await assert.rejects(loadCandles('IDX:COMPOSITE', '1h'), /gave no answer in time/)
+})
+
+test('a refresh joins the bars held, or starts again when it no longer reaches them', () => {
+  const at = (...t: number[]) => t.map((x) => ({ t: x }))
+  assert.deepEqual(slideBars(at(1, 2, 3), at(3, 4)), at(1, 2, 3, 4))
+  assert.deepEqual(slideBars(at(1, 2, 3), at(7, 8)), at(7, 8)) // 4 to 6 were never loaded: no hole in the middle
+  assert.deepEqual(slideBars([], at(7, 8)), at(7, 8))
+  assert.deepEqual(slideBars(at(1, 2), []), at(1, 2))
 })

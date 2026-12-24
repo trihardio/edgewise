@@ -265,7 +265,7 @@ def status(file: str = FILE, rule: str = RULE, tested: dict[str, Any] = TESTED) 
     eq = np.array([EQUITY0] + [d["equity"] for d in L["days"]])
     coins_ = sorted(L["coins"].items(), key=lambda kv: kv[1])
     return {"rule": rule, "since": L["since"], "state": "killed" if L["killed"] else "running" if L["since"] else "waiting",
-            "error": L["error"], "equity": round(L["equity"], 2), "return_pct": round(100 * (L["equity"] / EQUITY0 - 1), 3),
+            "error": L["error"], "next_try": L["next_try"], "equity": round(L["equity"], 2), "return_pct": round(100 * (L["equity"] / EQUITY0 - 1), 3),
             "max_drawdown_pct": round(float(100 * (1 - eq / np.maximum.accumulate(eq)).max()), 3),
             "days_up_pct": round(float(100 * (r > 0).mean()), 1) if len(r) else None,
             "tested": tested,

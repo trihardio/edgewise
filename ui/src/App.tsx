@@ -20,26 +20,41 @@ import { GlobalKeys } from './lib/keymap'
 import { sessions } from './lib/sessions'
 import { setState, useStore, type View } from './lib/store'
 import { Splash } from './splash/Splash'
+import { resumeRuns } from './desk/runs'
 import './app.css'
 
-const Theo = lazy(() => import('./theo/Theo')) // the Lemma agent's chat panel, on every screen (D-202)
+/** One more try after a moment: the backend may be restarting or busy. */
+const twice = <T,>(load: () => Promise<T>) => () => load().catch(() => new Promise((r) => setTimeout(r, 1200)).then(load))
+const Theo = lazy(twice(() => import('./theo/Theo'))) // the Lemma agent's chat panel, on every screen (D-202)
 
-// Each screen is its own chunk: the window opens on the hub without loading the chart or the tables behind it,
-// and a screen that fails to load shows its own message (ViewBoundary) instead of taking the app down.
-const SCREENS: Record<View, ReturnType<typeof lazy<(p: { meta: Meta }) => ReactNode>>> = {
-  hub: lazy(() => import('./views/HubView')),
-  home: lazy(() => import('./views/HomeView')),
-  chart: lazy(() => import('./views/ChartView')),
-  heatmap: lazy(() => import('./views/QuantView')),
-  world: lazy(() => import('./views/WorldView')),
-  screener: lazy(() => import('./views/ScreenerView')),
-  brief: lazy(() => import('./views/BriefView')),
-  news: lazy(() => import('./views/NewsView')),
-  insider: lazy(() => import('./views/InsiderView')),
-  tests: lazy(() => import('./views/TestsView')),
-  plan: lazy(() => import('./views/PlanView')),
-  desk: lazy(() => import('./views/DeskView')),
-  atlas: lazy(() => import('./views/AtlasView')),
+// Each screen is its own chunk: the window opens on the hub without waiting for the chart or the tables behind it, and a
+// screen that fails to load shows its own message (ViewBoundary) instead of taking the app down.
+type Screen = (p: { meta: Meta }) => ReactNode
+const LOAD: Record<View, () => Promise<{ default: Screen }>> = {
+  hub: () => import('./views/HubView'),
+  home: () => import('./views/HomeView'),
+  chart: () => import('./views/ChartView'),
+  heatmap: () => import('./views/QuantView'),
+  world: () => import('./views/WorldView'),
+  screener: () => import('./views/ScreenerView'),
+  brief: () => import('./views/BriefView'),
+  news: () => import('./views/NewsView'),
+  insider: () => import('./views/InsiderView'),
+  tests: () => import('./views/TestsView'),
+  plan: () => import('./views/PlanView'),
+  desk: () => import('./views/DeskView'),
+  atlas: () => import('./views/AtlasView'),
+}
+const VIEWS = Object.keys(LOAD) as View[]
+const screen = (v: View) => lazy(twice(LOAD[v]))
+const SCREENS = Object.fromEntries(VIEWS.map((v) => [v, screen(v)])) as Record<View, ReturnType<typeof screen>>
+
+/** Fetches the other screens one by one once the first is up, so opening a tab later never waits for the backend. */
+async function loadOtherScreens() {
+  for (const v of VIEWS) {
+    await new Promise<void>((r) => ('requestIdleCallback' in window ? requestIdleCallback(() => r(), { timeout: 2000 }) : setTimeout(r, 200)))
+    await LOAD[v]().catch(() => {}) // opening the screen tries again and says what is wrong
+  }
 }
 
 // The Mac app hides the title bar; whichever bar is on top leaves room for the window buttons (.drag-bar).
@@ -158,21 +173,42 @@ function ScanPopup({ meta }: { meta: Meta }) {
   return <ScanDialog open={open} onClose={() => setState({ scanOpen: false, scanFocus: null })} meta={meta} focus={focus} />
 }
 
-/** A crash inside one view shows a message there instead of a blank window. */
-class ViewBoundary extends Component<{ children: ReactNode; view: View }, { error: Error | null }> {
+/** A crash inside one view shows a message there instead of a blank window. Try again opens that screen afresh and leaves
+ *  the rest of the app, with whatever is running in it, alone. */
+class ViewBoundary extends Component<{ view: View; meta: Meta }, { error: Error | null }> {
   state = { error: null as Error | null }
   static getDerivedStateFromError(error: Error) { return { error } }
   componentDidUpdate(prev: { view: View }) {
-    if (prev.view !== this.props.view && this.state.error) this.setState({ error: null })
+    if (prev.view !== this.props.view && this.state.error) this.retry(prev.view)
+  }
+  retry = (view = this.props.view) => {
+    SCREENS[view] = screen(view) // React.lazy keeps a failed import for good
+    this.setState({ error: null })
   }
   render() {
-    if (!this.state.error) return this.props.children
+    const Screen = SCREENS[this.props.view] // picked here, so that a retry draws the new one
+    if (!this.state.error) return <Screen meta={this.props.meta} />
     return (
-      <Notice title="This screen hit an error" action={<button type="button" className="btn btn-quiet" onClick={() => location.reload()}>Reload</button>}>
-        {this.state.error.message} Reloading usually clears it. If it comes back, the message above says what failed.
+      <Notice title="This screen could not open" action={
+        <div className="notice-acts">
+          <button type="button" className="btn btn-primary" onClick={() => this.retry()}>Try again</button>
+          <button type="button" className="btn btn-quiet" onClick={() => location.reload()}>Reload the app</button>
+        </div>}>
+        {this.state.error.message} The other screens and anything running keep going.
       </Notice>
     )
   }
+}
+
+/** Around the parts beside the screen (the tape, the bell, Pip): one that crashes goes away until the next screen change
+ *  instead of blanking the whole window. */
+class Beside extends Component<{ view: View; children: ReactNode }, { broken: boolean }> {
+  state = { broken: false }
+  static getDerivedStateFromError() { return { broken: true } }
+  componentDidUpdate(prev: { view: View }) {
+    if (prev.view !== this.props.view && this.state.broken) this.setState({ broken: false })
+  }
+  render() { return this.state.broken ? null : this.props.children }
 }
 
 export default function App() {
@@ -181,7 +217,20 @@ export default function App() {
 
   const explain = useStore((s) => s.explain)
   useEffect(() => { if (meta.data) document.title = meta.data.name }, [meta.data])
+  const up = Boolean(meta.data)
+  useEffect(() => {
+    if (!up) return
+    void loadOtherScreens()
+    resumeRuns().catch(() => {}) // an older backend has no list of live runs
+  }, [up])
   useLayoutEffect(() => { document.documentElement.dataset.explain = explain ? 'on' : 'off' }, [explain])
+
+  const { error, refresh } = meta
+  useEffect(() => { // the backend is starting or was restarted: the app opens by itself once it answers
+    if (up || !error) return
+    const id = setTimeout(refresh, 3000)
+    return () => clearTimeout(id)
+  }, [up, error]) // eslint-disable-line react-hooks/exhaustive-deps
 
   // Sits over whichever screen is underneath while startup goes on; it removes itself (once per window load).
   const splash = <Splash ready={Boolean(meta.data || meta.error)} />
@@ -201,26 +250,23 @@ export default function App() {
 
   const m = meta.data
   const chart = view === 'chart'
-  const Screen = SCREENS[view]
   return (
     <>
     <div className={['app', chart ? 'is-chart' : '', isDesktop ? 'is-desktop' : ''].filter(Boolean).join(' ')} data-view={view}>
       {!chart && <TopBar meta={m} />}
       <main className="view">
-        <ViewBoundary view={view}>
-          <Suspense fallback={<div className="view-wait" aria-busy="true" />}>
-            <Screen meta={m} />
-          </Suspense>
-        </ViewBoundary>
+        <Suspense fallback={<div className="view-wait" aria-busy="true" />}>
+          <ViewBoundary view={view} meta={m} />
+        </Suspense>
       </main>
-      <TickerTape />
-      <SymbolSearch meta={m} />
-      <ScanPopup meta={m} />
-      <BigMoment />
-      <ShortcutSheet />
+      <Beside view={view}><TickerTape /></Beside>
+      <Beside view={view}><SymbolSearch meta={m} /></Beside>
+      <Beside view={view}><ScanPopup meta={m} /></Beside>
+      <Beside view={view}><BigMoment /></Beside>
+      <Beside view={view}><ShortcutSheet /></Beside>
       <GlobalKeys meta={m} />
-      <Tour />
-      <Suspense fallback={null}><Theo /></Suspense>
+      <Beside view={view}><Tour /></Beside>
+      <Beside view={view}><Suspense fallback={null}><Theo /></Suspense></Beside>
     </div>
     {splash}
     </>

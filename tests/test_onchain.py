@@ -178,13 +178,16 @@ def test_crowd_and_stablecoins_parse(monkeypatch: pytest.MonkeyPatch) -> None:
         if "llama" in url:
             return {"peggedAssets": [{"symbol": "USDT", "pegType": "peggedUSD", "circulating": {"peggedUSD": 100}, "circulatingPrevDay": {"peggedUSD": 90},
                                       "circulatingPrevWeek": {"peggedUSD": 80}},
+                                     {"symbol": "USDX", "pegType": "peggedUSD", "circulating": {"peggedUSD": 7}, "circulatingPrevDay": {"peggedUSD": 0},
+                                      "circulatingPrevWeek": None},
                                      {"symbol": "EURC", "pegType": "peggedEUR", "circulating": {"peggedEUR": 5}}]}
         key = "buySellRatio" if "taker" in url else "longAccount"
         return [{key: "0.5", "timestamp": 1}, {key: "0.7", "timestamp": 2}]
 
     monkeypatch.setattr(crowd, "_get", fake)
     s = crowd.stablecoins()
-    assert s["assets"] == [{"symbol": "USDT", "supply": 100.0, "d1": 10.0, "d7": 20.0}] and s["total"]["supply"] == 100
+    assert s["assets"] == [{"symbol": "USDT", "supply": 100.0, "d1": 10.0, "d7": 20.0}] and s["total"]["supply"] == 107
+    assert (s["total"]["d1"], s["total"]["d7"]) == (10, 20), "a coin DefiLlama has no earlier count for is not a rise in supply"
     c = crowd.crowd(["BTC"])[0]
     assert (c["top_long"], c["top_long_day"], c["taker"], c["at"]) == (0.7, 0.5, 0.7, 2)
 

@@ -24,7 +24,7 @@
 .world-rows { min-height: 0; overflow-y: auto; }
 .world-rows tbody tr { cursor: pointer; }
 .world-rows tbody tr[aria-selected='true'] { box-shadow: inset 2px 0 0 var(--data); }
-.world-title { max-width: 150px; overflow: hidden; text-overflow: ellipsis; }
+.world-rows .table .world-title { white-space: normal; line-height: 1.35; padding-block: 5px; }
 .world-none, .world-src { padding: var(--s2) var(--s3); font-size: var(--text-xs); line-height: 1.45; }
 .world-src { border-top: 1px solid var(--line); }
 .world-impact { display: inline-block; width: 7px; height: 7px; margin-right: 7px; border-radius: 50%; border: 1.5px solid var(--faint); }

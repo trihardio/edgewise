@@ -132,6 +132,7 @@ export function toShape(d: { shape: ShapeTool; pts: Anchor[]; text?: string; src
   if (k === 'barspattern' || k === 'ghostfeed') props.transparency = alpha
   if (k === 'arrowup' || k === 'arrowdown') Object.assign(props, { arrowColor: st.color, color: st.textColor, showLabel: true })
   if (k === 'arrow' || k === 'curve' || k === 'doublecurve') Object.assign(props, { leftEnd: st.leftEnd === 'arrow' ? 1 : 0, rightEnd: st.rightEnd === 'arrow' ? 1 : 0, horzLabelsAlign: st.hAlign, vertLabelsAlign: st.vAlign, extendLeft: L, extendRight: R })
+  if (k === 'ray') props.leftEnd = st.leftEnd === 'arrow' ? 1 : 0 // its other end runs on
   if (isNote(k) || k === 'pricenote' || k === 'pricelabel') Object.assign(props, { markerColor: st.color, fontsize: st.fontSize, bold: st.bold, italic: st.italic })
   if (k === 'arrowup' || k === 'arrowdown' || k === 'arrow' || k === 'arrowmarker') Object.assign(props, { fontsize: st.fontSize, bold: st.bold, italic: st.italic })
   if (k === 'image' && d.src) props.src = d.src

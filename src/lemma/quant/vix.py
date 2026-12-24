@@ -22,6 +22,7 @@ FAMILY = {"VIX": "^VIX", "VIX9D": "^VIX9D", "VIX1D": "^VIX1D", "VIX3M": "^VIX3M"
 # handle (whole-number VIX) buckets; the moods are the common cheat-sheet words, the numbers beside them are measured
 HANDLES = [(-1, 11, "<12", "Very calm"), (11, 15, "12-15", "Ultra-calm"), (15, 19, "16-19", "Mild concern"),
            (19, 25, "20-25", "Alert zone"), (25, 35, "26-35", "High anxiety"), (35, 999, "35+", "Panic")]
+NEEDED = ("VIX", "VIX3M", "VXN")  # without the other four every panel still draws
 H = 21  # sessions ahead: about one month, the VIX horizon
 CHART_DAYS = 504  # two years of daily points on the charts
 
@@ -71,8 +72,19 @@ def stats(vix: pd.Series, spx: pd.Series) -> dict[str, Any]:
     }
 
 
+def _family() -> dict[str, pd.Series]:
+    fam = {}
+    for k, y in FAMILY.items():
+        try:
+            fam[k] = closes(y)
+        except Exception:  # one index Yahoo drops must not blank the rest
+            if k in NEEDED:
+                raise
+    return fam
+
+
 def build() -> dict[str, Any]:
-    fam = {k: closes(y) for k, y in FAMILY.items()}
+    fam = _family()
     spx, ndx = closes("^GSPC"), closes("^NDX")
     now = {k: {"value": float(s.iloc[-1]), "date": s.index[-1].date().isoformat(),
                "change": float(s.iloc[-1] - s.iloc[-2])} for k, s in fam.items() if len(s) > 1}
@@ -88,7 +100,7 @@ def build() -> dict[str, Any]:
         "implied_move": {"spx": float(spx.iloc[-1] * v / 100 / np.sqrt(252)), "spx_pct": v / np.sqrt(252),
                          "ndx": float(ndx.iloc[-1] * now["VXN"]["value"] / 100 / np.sqrt(252)),
                          "ndx_pct": now["VXN"]["value"] / np.sqrt(252)},
-        "series": {"VIX": _pts(fam["VIX"]), "VIX3M": _pts(fam["VIX3M"]), "VVIX": _pts(fam["VVIX"]),
+        "series": {"VIX": _pts(fam["VIX"]), "VIX3M": _pts(fam["VIX3M"]), "VVIX": _pts(fam["VVIX"]) if "VVIX" in fam else [],
                    "RV21": _pts(rv_past), "TERM": _pts(ts)},
         "stats": s, "source": "Cboe indices via Yahoo daily closes",
     }

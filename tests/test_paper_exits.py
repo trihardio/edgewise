@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import copy
 import math
+from contextlib import contextmanager
 
 import numpy as np
 import pandas as pd
@@ -518,3 +519,22 @@ def test_paper_and_the_backtest_agree_on_every_trade(monkeypatch, tmp_path, plan
     need = {"plain": "exit_rule", "time stop": "time_stop", "soft time stop": "soft_time_stop", "target": "target",
             "early": "early_profit"}.get(plan, "stop")
     assert need in seen, (plan, seen)
+
+
+def test_the_strategys_bars_are_read_once_and_before_the_ledger_is_locked(world, monkeypatch):
+    world.save_spec(spec_of(exit={"exit_when": "close < 99"}))
+    assert world.place()["ok"]
+    world.add(0, 100.0, 98.5)
+    world.add(1, 98.7)
+    world.reads, inside, lock = 0, [], broker._locked
+
+    @contextmanager
+    def locked(path):
+        with lock(path):
+            before = world.reads
+            yield
+            inside.append(world.reads - before)
+
+    monkeypatch.setattr(broker, "_locked", locked)
+    assert world.read(1, 1)["trades"][0]["reason"] == "exit_rule"
+    assert world.reads == 1 and inside == [0]

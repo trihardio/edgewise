@@ -206,7 +206,7 @@ export class PaperLayer implements ISeriesPrimitive<Time> {
     if (!b) return
     target.useMediaCoordinateSpace(({ context: ctx, mediaSize: { width: W, height: H } }) => {
       ctx.save()
-      ctx.font = `12px ${this.font}`
+      ctx.font = `${b.box.st.fontSize}px ${this.font}`
       paintStats(ctx, b.box, b.stats, W, H, b.open ? 18 : 8) // an open trade has its SL and TP labels on the lines themselves
       ctx.restore()
     })

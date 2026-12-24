@@ -4,7 +4,7 @@ import { DFP_DEFAULTS, DFP_LIMITS, type DfpOpts } from './deltaflow'
 import { cleanVis, isColor, shownOn } from './drawstyle'
 import { SMC_DEFAULTS, SMC_LIMITS, type SmcOpts } from './smc'
 import { VP_DEFAULTS, VP_LIMITS, type VpColors, type VpOpts } from './volprofile'
-import { createStore, isNum, newId, readJson, writeJson } from './mini'
+import { createStore, isNum, newId, readJson } from './mini'
 
 export type ChartType = 'candles' | 'bars' | 'line' | 'area' | 'baseline'
 export const CHART_TYPES: { id: ChartType; label: string }[] = [
@@ -205,7 +205,8 @@ function load(): Prefs {
   }
 }
 
-export const prefs = createStore<Prefs>(load(), (s) => writeJson(KEY, s))
+// from another window only the picked ranges: they are drawn like the drawings; its indicators and panel are its own
+export const prefs = createStore<Prefs>(load(), { key: KEY, pick: (s) => s, read: () => ({ ranges: load().ranges }) })
 
 export const toggleIndicator = (id: string) =>
   prefs.set({ indicators: prefs.get().indicators.includes(id) ? prefs.get().indicators.filter((x) => x !== id) : [...prefs.get().indicators, id] })

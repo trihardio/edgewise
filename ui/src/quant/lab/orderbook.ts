@@ -148,7 +148,7 @@ export const MAX_COLS = 960
 export class FlowStore {
   book: Book | null = null
   trades = new RingBuffer<Trade>(2000)
-  changes = new RingBuffer<BookChange>(400)
+  changes = new RingBuffer<BookChange>(24_000) // a full minute: 600 snapshots of 40 levels (400 held 6 s of BTC)
   cols = new RingBuffer<Column>(MAX_COLS)
   private pending: Trade[] = []
 

@@ -257,7 +257,7 @@ function Body({ list }: { list: DatasetInfo[] }) {
       )}
 
       <div className="q-grid is-side">
-        <Panel title="Factor cloud" plain="Each dot is an asset. Dots close together move for the same hidden reasons." cls="is-fill"
+        <Panel title="Factor cloud" plain="Each dot is one day. A long, thin cloud means the markets mostly moved together." cls="is-fill"
           aside={<button type="button" className="btn btn-quiet btn-sm" onClick={() => setViewKey(viewKey + 1)}>Reset view</button>}
           info={<Info label="How PCA works">
             Each point is one day. With three series it is that day's three returns; with more, it is the day's score on the first three components.
@@ -282,7 +282,7 @@ function Body({ list }: { list: DatasetInfo[] }) {
         </Panel>
 
         <div className="qm-pca-side">
-          <Panel title="Factor parameters" plain="Choose which assets and how much history to use."
+          <Panel title="Factor parameters" plain="Make up a cloud of your own and see how each hidden factor stretches it."
             info={<Info label="About the sliders">Three hidden factors each push three series along a fixed direction. A factor's variance is how far the cloud
               stretches that way; noise adds a round fuzz; points are days. Touch a slider and the cloud switches to these values.</Info>}>
             <div className="qm-pca-sliders">

@@ -95,6 +95,27 @@ def asset(key: str) -> tuple[str, str]:
         raise DataError(f"Unknown asset '{key[:20]}'. Known: {', '.join(ASSETS)}.") from None
 
 
+def whole_days(yahoo: str, d: pd.DataFrame) -> pd.DataFrame:
+    """A coin trades every day, yet Yahoo's daily history can lack one that has closed (BTC and ETH, 23 December 2026), and
+    a one-day change then spans two days. Days missing from the last week are rebuilt from Yahoo's hourly bars."""
+    if not yahoo.endswith("-USD") or d.empty:
+        return d
+    day = pd.Timedelta(days=1)
+    last = max(d.index[-1].normalize(), pd.Timestamp.now("UTC").normalize() - day)
+    missing = pd.date_range(last - 7 * day, last).difference(d.index.normalize())
+    if missing.empty:
+        return d
+    import yfinance as yf
+
+    try:
+        h = yf.Ticker(yahoo).history(start=missing[0], end=missing[-1] + day, interval="1h", auto_adjust=False)
+        days = h.resample("1D").agg({"Open": "first", "High": "max", "Low": "min", "Close": "last"})
+        days = days[(h["Close"].resample("1D").count() >= 20) & days.index.isin(missing)]
+    except Exception:  # noqa: BLE001 - the daily bars stand as Yahoo gave them
+        return d
+    return pd.concat([d, days[list(d.columns)]]).sort_index()
+
+
 def closes(yahoo: str) -> pd.Series:
     """Every daily close Yahoo has, oldest first, indexed by date (no timezone). The last bar may be today's, unfinished."""
     with _lock:
@@ -106,7 +127,7 @@ def closes(yahoo: str) -> pd.Series:
     s = pd.Series(dtype=float)
     for attempt in (1, 2):  # one dropped call would blank the asset's row until the cache runs out
         try:
-            s = yf.Ticker(yahoo).history(period="max", auto_adjust=False)["Close"].dropna()
+            s = whole_days(yahoo, yf.Ticker(yahoo).history(period="max", auto_adjust=False)[["Close"]].dropna())["Close"]
         except Exception:
             if attempt == 2:
                 raise

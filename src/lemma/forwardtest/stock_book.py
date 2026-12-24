@@ -370,6 +370,15 @@ def L_done(L: dict[str, Any]) -> bool:
     return bool(L["killed"]) and not L["positions"]
 
 
+def missed(b: Book, L: dict[str, Any]) -> bool:
+    """Did its last look come too late to decide? Then the running session has no new orders from it. After a holiday `last`
+    is older than `checked`, and nothing was missed."""
+    if L["killed"] or L["error"] or not L["late"] or L["last"] not in (None, L["checked"]):
+        return False
+    v = VENUE[b.venue]
+    return (L["made"] or 0) < datetime.combine(date.fromisoformat(L["checked"]), v["close"], v["tz"]).timestamp()
+
+
 def status(b: Book) -> dict[str, Any]:
     """For the API. Reads the file only: no network."""
     L = copy.deepcopy(BLANK) | bot._read(b.file, {}, "idx" if b.venue == "idx" else "crypto")
@@ -377,7 +386,7 @@ def status(b: Book) -> dict[str, Any]:
     won = [t["ret_pct"] > 0 for t in L["trades"]]
     return {"rule": b.rule, "tier": b.tier, "venue": b.venue, "currency": "IDR" if b.venue == "idx" else "USD",
             "since": L["since"], "state": "killed" if L["killed"] else "running" if L["since"] else "waiting",
-            "error": L["error"], "late": L["late"], "equity": round(L["equity"] or b.equity0, 2), "equity0": b.equity0,
+            "error": L["error"], "next_try": L["next_try"], "late": L["late"], "missed": missed(b, L), "equity": round(L["equity"] or b.equity0, 2), "equity0": b.equity0,
             "return_pct": round(100 * (eq[-1] / b.equity0 - 1), 3), "halt_pct": b.halt_pct,
             "max_drawdown_pct": round(float(100 * (1 - eq / np.maximum.accumulate(eq)).max()), 3),
             "closed": len(won), "win_pct": round(100 * sum(won) / len(won), 1) if won else None, "tested": b.tested,

@@ -1,9 +1,11 @@
-// What a running bot is doing, as the Desk shows it: the backend's events (POST /api/bots/<id>/stream) folded into a list
+// What a running bot is doing, as the Desk shows it: the backend's events (GET /api/bots/live/<key>) folded into a list
 // of steps. Pure functions, no React, so they are tested on their own (tests/live.test.ts).
 export type LiveKind = 'search' | 'crawl' | 'read' | 'scan' | 'write' | 'delegate' | 'plan' | 'compute' | 'tool'
 export type StepKind = LiveKind | 'think' | 'say'
 
-export type LiveEvent =
+/** `t`: when it happened, in ms on the backend's clock. */
+export type LiveEvent = { t?: number } & (
+  | { type: 'live'; key: string } // what GET /api/bots/live/<key> needs to follow this run again
   | { type: 'start'; bot: string; model: string; team: string[]; run_id?: string }
   | { type: 'step'; id: string; tool: string; kind: LiveKind; label: string; detail: string; sub: string | null; target?: string; lines?: string[] }
   | { type: 'step_done'; id: string; ok: boolean; detail?: string; out?: StepOut }
@@ -11,7 +13,7 @@ export type LiveEvent =
   | { type: 'think'; sub: string | null; text?: string }
   | { type: 'say'; chars: number; sub: string | null }
   | { type: 'result'; ok: boolean; result: string; duration_s: number; cost_usd: number | null }
-  | { type: 'error'; status: number; message: string }
+  | { type: 'error'; status: number; message: string })
 
 /** A line the backend's word rules marked (research/company_docs.py): `line` indexes DocPage.lines, start-end the word. */
 export interface DocHit { line: number; start: number; end: number; cat: string; tone: '' | '+' | '-' }

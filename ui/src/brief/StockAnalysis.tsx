@@ -3,7 +3,7 @@
 // (Market data, Technical, Company, Ownership, Financials, Corporate action), so every panel has a home. A panel with
 // no free source says so and why; it is never left blank or filled with a guess. The Research Analyst bot is a button:
 // it runs on Rassam's Claude plan, so the forecast is shown first and the click is the go.
-import { useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { api, useQuery, type Bot, type StockAction, type StockAnalysis, type StockSection, type StockTable } from '../api'
 import { Info, More, Notice, Segmented, Stat, usePresence } from '../components/ui'
@@ -19,6 +19,7 @@ import { FileTile } from '../research/FileTile'
 import { Lead, Section, Tile, Answer } from './parts'
 import { PickCard } from './Picks'
 import { takeHandoff } from '../lib/handoff'
+import { getState, setState } from '../lib/store'
 
 const TABS = ['Summary', 'Market data', 'Technical', 'Concepts', 'Average down', 'Company', 'Ownership', 'Financials', 'Corporate action'] as const
 type Tab = (typeof TABS)[number]
@@ -515,9 +516,12 @@ function Actions({ a }: { a: StockAnalysis }) {
 // ── the tab ─────────────────────────────────────────────────────────────────
 /** `stats` and `controls` are slots in the screen's title strip (BriefView): the numbers and the picker go up there. */
 export function StockAnalysisTab({ stats, controls }: { stats: HTMLElement | null; controls: HTMLElement | null }) {
-  const [ticker, setTicker] = useState(() => takeHandoff('stock-ticker') ?? 'BBRI')
+  const [ticker, setTicker] = useState(() => takeHandoff('stock-ticker') ?? getState().briefStock)
   const [tab, setTab] = useState<Tab>(() => TABS.find((t) => t === takeHandoff('stock-tab')) ?? 'Summary')
-  const q = useQuery<StockAnalysis>(`stock:${ticker}`, () => api.stockAnalysis(`IDX:${ticker}`))
+  useEffect(() => setState({ briefStock: ticker }), [ticker])
+  const rebuild = useRef(false) // Refresh: the server builds it again instead of handing back its 5-minute copy
+  const q = useQuery<StockAnalysis>(`stock:${ticker}`, () => api.stockAnalysis(`IDX:${ticker}`, rebuild.current))
+  const refresh = () => { rebuild.current = true; q.refresh(); rebuild.current = false }
   const bots = useQuery('bots', api.bots)
   const a = q.data && q.data.ticker === ticker ? q.data : undefined
   return (
@@ -526,7 +530,7 @@ export function StockAnalysisTab({ stats, controls }: { stats: HTMLElement | nul
       {controls ? createPortal(
         <>
           <Picker value={ticker} onPick={(t) => { setTicker(t.toUpperCase()); setTab('Summary') }} />
-          <button type="button" className="btn btn-quiet btn-sm" disabled={q.loading} onClick={q.refresh}>{q.loading ? 'Loading…' : 'Refresh'}</button>
+          <button type="button" className="btn btn-quiet btn-sm" disabled={q.loading} onClick={refresh}>{q.loading ? 'Loading…' : 'Refresh'}</button>
         </>, controls) : null}
       <p className="bf-intro">Type an IDX stock code or company name above. You get a verdict, what is wrong, what to watch and, when a tested strategy fires, a paper plan.</p>
       {!a && q.loading ? <Waiting key={ticker} symbol={`IDX:${ticker}`} name={ticker} usual="5 to 30 seconds" />

@@ -64,6 +64,11 @@ async function shrink(f: File): Promise<string | null> {
   } finally { URL.revokeObjectURL(url) }
 }
 
+// the long/short box becomes an order, so its prices stay real ones: whole rupiah on IDX, fine steps elsewhere
+const planDec = (sym: string, v: number) => { const shown = priceDecimals(sym, v); return marketOf(sym) === 'idx' ? shown : planDecimals(v, shown) }
+/** A plan price as text, dragged or typed. */
+export const planText = (sym: string, v: number) => { const dec = planDec(sym, v), s = String(roundTo(v, dec)); return s.includes('e') ? v.toFixed(dec) : s } // never 1e-7
+
 /** A candle range's settings are those of the profile that draws it. */
 export const openRangeSettings = () => setUi({ indDialog: profileShown(prefs.get(), 'dfp', getState().tf) ? 'dfp' : 'vp' })
 
@@ -81,9 +86,7 @@ export function attachInput(env: InputEnv): () => void {
   const media = (e: MouseEvent): Pt => { const r = el.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top } }
   const inPane = (p: Pt) => { const s = chart.paneSize(); return p.x >= 0 && p.y >= 0 && p.x <= s.width && p.y <= s.height }
   const priceAt = (y: number) => env.series()?.coordinateToPrice(y) ?? null
-  // the long/short box becomes an order, so its prices stay real ones: whole rupiah on IDX, fine steps elsewhere
-  const planDec = (v: number) => { const sym = env.symbol(), shown = priceDecimals(sym, v); return marketOf(sym) === 'idx' ? shown : planDecimals(v, shown) }
-  const fmt = (v: number) => { const s = String(roundTo(v, planDec(v))); return s.includes('e') ? v.toFixed(planDec(v)) : s } // never 1e-7
+  const fmt = (v: number) => planText(env.symbol(), v)
 
   /** Pointer -> time and price. Magnet (TradingView's): snap to the bar under the pointer and its nearest open, high, low
    * or close (a wick end or a body edge). Strong always snaps; weak only when that price is within WEAK_PX of the pointer. */
@@ -107,7 +110,7 @@ export function attachInput(env: InputEnv): () => void {
   /** Long or short: write entry, stop and target into the plan draft. The stop is 1 ATR(14) away, the target 2R. */
   function placePosition(side: 'long' | 'short', a: Anchor) {
     const sym = env.symbol()
-    const dec = planDec(a.p)
+    const dec = planDec(sym, a.p)
     let risk = atr14(env.candles()) ?? a.p * 0.01
     if (side === 'long' && a.p - risk <= 0) risk = a.p * 0.01 // never a stop at or below zero
     risk = Math.max(risk, 10 ** -dec) // and never rounded onto the entry

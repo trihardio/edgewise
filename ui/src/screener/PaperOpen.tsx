@@ -14,7 +14,7 @@ export interface PaperOpen {
   /** coins and symbols (assetOf) with an open position or a pending order of Rassam's own; undefined until it has loaded */
   held: Set<string> | undefined
   busy: ReadonlySet<string>
-  /** what the last press did */
+  /** what the last press did, or why the buttons are off */
   note: string | null
   open: (setups: SetupKey[], jobId: string | null) => Promise<void>
 }
@@ -46,7 +46,8 @@ export function usePaperOpen(active: boolean, scope: string): PaperOpen {
       setBusy((b) => new Set([...b].filter((k) => !keys.includes(k))))
     }
   }
-  return { held, busy, note, open }
+  const off = !q.data && q.error ? `Paper buttons are off: your paper positions did not load. ${q.error.message}` : null
+  return { held, busy, note: note ?? off, open }
 }
 
 export function PaperButton({ paper, setup, jobId, expires, stop }: {

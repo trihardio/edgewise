@@ -6,7 +6,8 @@
 /* two columns that end together: the long list on the left takes what the right column leaves, and scrolls inside it */
 .ins-col { display: flex; flex-direction: column; gap: var(--gap); min-width: 0; }
 .ins-fill { flex: 1; min-height: 360px; contain: size; display: flex; flex-direction: column; }
-.ins-fill .ins-scroll { flex: 1; min-height: 0; max-height: none; }
+.ins-fill .ins-crowd-table th { position: static; } /* short tables on the page itself: a head that stuck lay over their rows */
+.ins-scroll { flex: 1; min-height: 0; max-height: none; }
 .ins-side > .panel:last-child { flex: 1; }
 @media (max-width: 1280px) { .ins-main, .ins-side { grid-column: span 12; } }
 .ins-lead { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--s4) var(--s5); padding: var(--s2) var(--s4) var(--s4); }
@@ -54,7 +55,7 @@
 /* smart money */
 .ins-bars { list-style: none; margin: 0 0 var(--s3); padding: 0; display: grid; gap: 6px; }
 .ins-bars li small { font-family: var(--font); white-space: nowrap; }
-.ins-bars li { display: grid; grid-template-columns: 48px minmax(0, 1fr) 76px max-content; align-items: center; gap: var(--s2); font-size: var(--text-sm); }
+.ins-bars li { display: grid; grid-template-columns: 48px minmax(0, 1fr) 76px 104px; align-items: center; gap: var(--s2); font-size: var(--text-sm); }
 .ins-coin { color: var(--text-1); }
 .ins-bar { display: flex; height: 8px; background: var(--line); border-radius: 2px; overflow: hidden; }
 .ins-bar i { display: block; height: 100%; }

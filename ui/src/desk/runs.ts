@@ -1,7 +1,9 @@
 // Bot runs live here, outside React, so a run survives leaving the screen (and the Desk switching between scene and map).
 import { useEffect, useState, useSyncExternalStore } from 'react'
 import { api, ApiError, type Bot, type SavedRun } from '../api'
-import { applyEvent, finishAll, type Step } from './live'
+import { applyEvent, finishAll, type LiveEvent, type Step } from './live'
+
+const PIP = 'lemma' // the assistant's bot id
 
 export interface Run {
   key: number
@@ -16,11 +18,14 @@ export interface Run {
   error?: string
   hint?: string
   runId?: string // the backend's id for the live run, which the Stop button needs
+  live?: string // the key that picks this run up again after a reload
+  tag?: string // what it was started for ("news", "improve:<file>"), so the screen that asked finds it again; undefined for the Desk's own
   lastAt?: number // when the last event arrived: a long silence shows as "no new activity"
   stopping?: boolean
 }
 
 const KEEP = 6 // finished results kept for the session
+const kept = (runs: Run[]) => runs.filter((r, i) => i < KEEP || r.status === 'running') // a running one is never dropped
 // past: the question opened from the history (desk/History.tsx); it is not a run of this visit, so it never pushes one out
 // report: the run whose report window is open (it opens when a run starts and fills in when the answer lands)
 let desk = { runs: [] as Run[], past: null as Run | null, bot: null as string | null, shown: null as number | null, report: null as number | null, drafts: {} as Record<string, string> }
@@ -35,22 +40,52 @@ function hintFor(e: unknown): string {
   if (!(e instanceof ApiError)) return 'Try again. If it repeats, check the backend log.'
   if (e.status === 0) return 'Start the backend with `make api`, then run it again.'
   if (e.status === 404) return 'This bot is no longer in agents/. Reload the screen to refresh the list.'
-  if (e.status === 499) return ''
+  if (e.status === 499 || e.status === 410) return ''
   if (e.status === 504) return e.message.startsWith('No progress') ? 'Run it again. If it sticks at the same step, tell Claude which step it was.' : 'The run passed 30 minutes and was stopped. Ask a narrower question.'
   return 'Check that the `claude` command is installed and logged in (run `claude` once in Terminal), then try again.'
 }
 
+// The tags outlive the page (the backend knows a run only by its key): the newest 20, by that key.
+const TAGS = 'lemma.run-tags'
+const tags = (): Record<string, string> => { try { return JSON.parse(localStorage.getItem(TAGS) ?? '{}') ?? {} } catch { return {} } }
+function saveTag(live: string, tag: string) {
+  try { localStorage.setItem(TAGS, JSON.stringify(Object.fromEntries([...Object.entries({ ...tags(), [live]: tag })].slice(-20)))) } catch { /* the run stays on the Desk */ }
+}
+
+/** The key of the newest run started with `tag`, also one picked up after a reload; null when there is none. */
+export const useTagged = (tag: string) => useSyncExternalStore(subscribe, () => desk.runs.find((r) => r.tag === tag)?.key ?? null)
+
 /** Starts a bot run and returns its key. The Desk and the Strategy Tester both start runs here, so each shows the other's. */
-export function startRun(bot: Bot, task: string): number {
-  const run: Run = { key: Date.now(), bot: bot.id, botName: bot.name, task, started: Date.now(), status: 'running', steps: [], lastAt: Date.now() }
-  update({ runs: [run, ...desk.runs].slice(0, KEEP), shown: run.key, report: run.key })
+export function startRun(bot: Bot, task: string, tag?: string): number {
+  const run: Run = { key: Date.now(), bot: bot.id, botName: bot.name, task, started: Date.now(), status: 'running', steps: [], lastAt: Date.now(), tag }
+  update({ runs: kept([run, ...desk.runs]), shown: run.key, report: run.key })
+  track(run, (on) => api.runBotStream(bot.id, task, on))
+  return run.key
+}
+
+/** After a reload: the runs still going on the backend come back with everything they did so far. Pip's own are its panel's. */
+export async function resumeRuns() {
+  const { runs } = await api.liveRuns()
+  runs.filter((r) => r.bot !== PIP).forEach((r, i) => {
+    const started = Math.round(r.started * 1000)
+    if (desk.runs.some((d) => d.live === r.key || (d.status === 'running' && d.task === r.task))) return
+    const run: Run = { key: started + i, bot: r.bot, botName: r.bot_name, task: r.task, started, status: 'running', steps: [], lastAt: Date.now(), live: r.key, tag: tags()[r.key] }
+    update({ runs: kept([run, ...desk.runs]), shown: desk.shown ?? run.key })
+    track(run, (on) => api.followRun(r.key, on))
+  })
+}
+
+function track(run: Run, stream: (on: (ev: LiveEvent) => void) => Promise<void>) {
   const settle = (patch: Partial<Run>) => update({ runs: desk.runs.map((r) => (r.key === run.key ? { ...r, ...patch } : r)) })
   const steps = (f: (s: Step[]) => Step[], now: number) =>
     update({ runs: desk.runs.map((r) => (r.key === run.key ? { ...r, steps: f(r.steps), lastAt: now } : r)) })
   let ended = false // a result or an error event settles the run; the stream closing without either is a failure
-  api.runBotStream(bot.id, task, (ev) => {
-    const now = Date.now()
-    if (ev.type === 'start') {
+  stream((ev) => {
+    const now = ev.t ?? Date.now() // the backend's time: a run picked up again keeps its real step times
+    if (ev.type === 'live') {
+      settle({ live: ev.key })
+      if (run.tag) saveTag(ev.key, run.tag)
+    } else if (ev.type === 'start') {
       settle({ runId: ev.run_id, lastAt: now })
     } else if (ev.type === 'result') {
       ended = true
@@ -65,7 +100,6 @@ export function startRun(bot: Bot, task: string): number {
     () => { if (!ended) { steps((s) => finishAll(s, Date.now()), Date.now()); settle({ status: 'error', error: 'The run ended before the bot gave an answer.', hint: hintFor(null) }) } },
     (e) => { steps((s) => finishAll(s, Date.now()), Date.now()); settle({ status: 'error', error: e instanceof Error ? e.message : String(e), hint: hintFor(e) }) },
   )
-  return run.key
 }
 
 /** Opens a kept question with its answer and returns its key. The question shows at once, the answer when it is read. */

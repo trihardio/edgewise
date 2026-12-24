@@ -20,6 +20,10 @@ test('performance: each period against the close that far back, YTD against last
   near(p['1M'], (last.c / c[idx('2026-10-30')].c - 1) * 100) // last bar is 2026-11-30
   near(p['YTD'], (last.c / c[idx('2025-12-31')].c - 1) * 100)
   near(p['1Y'], (last.c / c[idx('2025-11-30')].c - 1) * 100)
+  const end = series('2025-01-01', 730, (i) => 100 + i) // ends 2026-12-31: a month back is 30 November, half a year 30 June
+  const e = Object.fromEntries(performance(end).map((x) => [x.key, x.ret])), on = (iso: string) => end.find((b) => b.t === at(iso))!.c
+  near(e['1M'], (end[729].c / on('2026-11-30') - 1) * 100)
+  near(e['6M'], (end[729].c / on('2026-06-30') - 1) * 100)
   const short = performance(series('2026-10-01', 40, (i) => 50 + i))
   assert.equal(short.find((x) => x.key === '1Y')?.ret, null) // 40 bars do not reach back a year
   assert.equal(short.find((x) => x.key === 'YTD')?.ret, null) // nor to last year-end

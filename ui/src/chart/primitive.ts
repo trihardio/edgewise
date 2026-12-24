@@ -8,7 +8,7 @@ import type {
 } from 'lightweight-charts'
 import type { Candle } from '../api'
 import { fmtNum, fmtSigned, marketOf } from '../lib/format'
-import { getState, type PlanDraft } from '../lib/store'
+import type { PlanDraft } from '../lib/store'
 import { spanOf } from './deltaflow'
 import { draw, drawingsOf, isShown, POSITION, posStyle, RANGE_SEL, styleOf, type Anchor, type Drawing } from './drawings'
 import { DASH_PX, extendSeg, fibPrice, inkOn, segDist, withAlpha, type HAlign, type Level, type Style, type VAlign } from './drawstyle'
@@ -31,6 +31,7 @@ export const readPalette = (css: (name: string) => string): Palette => ({
 export interface Env {
   candles(): Candle[]
   symbol(): string
+  tf(): string // this chart's: Home's is not the Chart screen's
   decimals(): number
   plan(): PlanDraft
   copies(): Drawing[] // the copied TradingView drawings that can become the trader's own (shapes.ts fromShape)
@@ -175,7 +176,7 @@ export class DrawingsPrimitive implements ISeriesPrimitive<Time> {
       const px = x(logicalOfTime(c, a.t, step)), py = series.priceToCoordinate(a.p)
       return px === null || py === null ? null : { x: px, y: py }
     }
-    const s = draw.get(), sym = this.env.symbol(), dec = this.env.decimals(), tf = getState().tf
+    const s = draw.get(), sym = this.env.symbol(), dec = this.env.decimals(), tf = this.env.tf()
     const out: Shapes = { items: [], project: (q) => (q ? px({ t: q.t, p: q.price }) : null), dec, hlines: [], measure: null, box: null, range: null, ranges: [] }
     const text = (v: number) => fmtNum(v, dec)
     const axis: ISeriesPrimitiveAxisView[] = []
@@ -220,6 +221,7 @@ export class DrawingsPrimitive implements ISeriesPrimitive<Time> {
           if (sel) like.props.selected = true // notes and pins show their text while selected
           out.items.push({ k: 'shape', id: d.id, shape: d.shape, like, pts, st, text: d.text ?? '', selected: sel, fib })
           if ((d.shape === 'hray' || d.shape === 'crossline') && st.prices && pts[0]) priceTag(d.pts[0].p, pts[0].y, st.color) // like a horizontal line's tag
+          if (d.shape === 'ray' && st.prices) d.pts.forEach((q, i) => priceTag(q.p, pts[i].y, st.color)) // both points, like a trend line's
           if ((d.shape === 'vline' || d.shape === 'crossline') && st.prices && pts[0]) timeTags.push({ x: pts[0].x, color: st.color }) // its date on the time axis
           if (sel && d.shape !== 'hray') picked = d.pts
         }
@@ -285,9 +287,11 @@ export class DrawingsPrimitive implements ISeriesPrimitive<Time> {
         // TradingView's account inputs (the position's settings): risk in money or % of the account, qty from the stop
         const riskAmt = st.riskMode === 'money' ? st.risk : (st.account * st.risk) / 100
         const sDist = stop === null ? null : Math.abs(entry - stop), tDist = tgt === null ? null : Math.abs(tgt - entry)
-        const qty = sDist ? riskAmt / sDist / (st.lot || 1) : 0
+        // the risk sets the size, and the account times the leverage caps it
+        const units = sDist ? Math.min(riskAmt / sDist, (st.account * st.leverage) / entry) : 0, qty = units / (st.lot || 1)
+        // compact leaves the words out, like TradingView
         const stat = (name: string, dist: number, amount: number) =>
-          `${name}: ${ptext(dist)} (${fmtNum((dist / entry) * 100, 3)}%) ${fmtNum(Math.round(dist / tick), 0)}, Amount: ${fmtNum(amount, 2)}`
+          `${st.compact ? '' : `${name}: `}${ptext(dist)} (${fmtNum((dist / entry) * 100, 3)}%) ${fmtNum(Math.round(dist / tick), 0)}, ${st.compact ? '' : 'Amount: '}${fmtNum(amount, 2)}`
         // walk the bars inside the box from its first bar: the stop is checked before the target on each bar
         const hit = (b: Candle) => (stop !== null && (long ? b.l <= stop : b.h >= stop) ? stop : tgt !== null && (long ? b.h >= tgt : b.l <= tgt) ? tgt : null)
         const last = c.length - 1, i0 = Math.ceil(l0 - 1e-6), iEnd = Math.min(last, Math.floor(l1 + 1e-6))
@@ -304,9 +308,9 @@ export class DrawingsPrimitive implements ISeriesPrimitive<Time> {
         const rr = rewardRisk(plan.side, entry, stop, tgt)
         out.box = {
           x0, x1, yE, yS, yT, long, selected: s.selected === POSITION, hover: s.hover === POSITION, st,
-          tText: tDist !== null ? stat('Target', tDist, riskAmt * (tDist / (sDist || tDist))) : null,
-          sText: sDist !== null ? stat('Stop', sDist, riskAmt) : null,
-          pnl: [`${closed ? 'Closed' : 'Open'} PnL: ${known ? ptext(pts) : '—'}, Qty: ${fmtNum(qty, qty >= 100 ? 0 : 3)}`, `Risk/reward ratio: ${rr === null ? '—' : fmtNum(rr, 2)}`],
+          tText: tDist !== null ? stat('Target', tDist, units ? units * tDist : riskAmt) : null,
+          sText: sDist !== null ? stat('Stop', sDist, units * sDist) : null,
+          pnl: [`${st.compact ? '' : `${closed ? 'Closed' : 'Open'} PnL: `}${known ? ptext(pts) : '—'}, ${st.compact ? '' : 'Qty: '}${fmtNum(qty, qty >= 100 ? 0 : 3)}`, `${st.compact ? '' : 'Risk/reward ratio: '}${rr === null ? '—' : fmtNum(rr, 2)}`],
           up: pts >= 0,
           path: at && xb !== null && yb !== null ? { xa: x0, xb: Math.max(x0, xb), yb } : null,
           extra: targets.slice(1).flatMap((t, i) => { const y = series.priceToCoordinate(t); return y === null ? [] : [{ y, text: `Target ${i + 2} ${text(t)}` }] }),
@@ -434,6 +438,7 @@ export class DrawingsPrimitive implements ISeriesPrimitive<Time> {
         ctx.strokeStyle = color; ctx.lineWidth = width; ctx.setLineDash(DASH_PX[dash].map((v) => v * Math.max(1, width * 0.75)))
       }
       const seg = (p: Px, q: Px) => { ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke() }
+      const middle = (p: Px, q: Px, st: Style) => { ctx.setLineDash([]); ctx.fillStyle = st.color; ctx.beginPath(); ctx.arc((p.x + q.x) / 2, (p.y + q.y) / 2, 3 + st.width / 2, 0, Math.PI * 2); ctx.fill() }
       const head = (from: Px, tip: Px, color: string, width: number) => { ctx.strokeStyle = color; openArrow(ctx, from, tip, width) } // TradingView's open arrow
       /** Lines of text from (x, y): above it, centred on it or below it, aligned left, centre or right. */
       const block = (lines: string[], x: number, y: number, h: HAlign, v: VAlign, st: Pick<Style, 'bold' | 'italic' | 'fontSize'>, color: string) => {
@@ -499,7 +504,7 @@ export class DrawingsPrimitive implements ISeriesPrimitive<Time> {
           const [left, right] = o.a.x <= o.b.x ? [o.a, o.b] : [o.b, o.a]
           if (st.leftEnd === 'arrow' && st.extend !== 'left' && st.extend !== 'both') head(right, left, st.color, st.width)
           if (st.rightEnd === 'arrow' && st.extend !== 'right' && st.extend !== 'both') head(left, right, st.color, st.width)
-          if (st.middle) { ctx.setLineDash([]); ctx.fillStyle = st.color; ctx.beginPath(); ctx.arc((o.a.x + o.b.x) / 2, (o.a.y + o.b.y) / 2, 3 + st.width / 2, 0, Math.PI * 2); ctx.fill() }
+          if (st.middle) middle(o.a, o.b, st)
           along(o.text, o.a, o.b, st)
           if (o.stats) {
             ctx.font = `12px ${pal.font}`
@@ -563,6 +568,7 @@ export class DrawingsPrimitive implements ISeriesPrimitive<Time> {
               block(lines, fitX(tx, st.hAlign, wide, x0, x1, W), st.vAlign === 'top' ? y0 - 4 : st.vAlign === 'bottom' ? y1 + 4 : (y0 + y1) / 2, st.hAlign, st.vAlign, st, st.textColor)
             }
           }
+          if (o.shape === 'ray' && st.middle && a && b) middle(a, b, st)
           if ((o.shape === 'ray' || o.shape === 'channel') && a && b) along(o.text, a, b, st)
           if (o.shape === 'hray' && a) across(o.text, a.x, W, a.y, st)
         }
@@ -581,9 +587,9 @@ export class DrawingsPrimitive implements ISeriesPrimitive<Time> {
         ctx.setLineDash([])
         const show = b.hover || b.selected || st.statsAlways
         if (show) {
-          ctx.font = `12px ${TV_FONT}`; ctx.textBaseline = 'middle'; ctx.textAlign = 'center'
+          ctx.font = `${st.fontSize}px ${TV_FONT}`; ctx.textBaseline = 'middle'; ctx.textAlign = 'center'
           ctx.textAlign = 'left'; ctx.fillStyle = st.textColor
-          for (const e of b.extra) ctx.fillText(e.text, b.x0 + 8, e.y - 9)
+          for (const e of b.extra) ctx.fillText(e.text, b.x0 + 8, e.y - st.fontSize * 0.75)
           paintStats(ctx, b, b, W, mediaSize.height)
           // handles: squares at the target's and stop's left ends and the right edge, a circle at the entry's left end
           const hs = (px: number, py: number) => {

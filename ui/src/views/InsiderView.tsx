@@ -76,9 +76,15 @@ function Moves({ rows, tz, unit, empty }: { rows: OnchainMove[]; tz: string; uni
   )
 }
 
+/** A source that has not answered yet and is down now: why its panel is empty. Null while it is still being read. */
+function down(d: Onchain, id: string) {
+  const s = d.sources.find((x) => x.id === id)
+  return s?.status === 'down' ? <p className="ins-empty">{s.name}: no answer from {s.via} yet. It is asked again every few minutes. {s.note}</p> : null
+}
+
 function Smart({ d, now }: { d: Onchain; now: number }) {
   const s = d.smart
-  if (!s) return <BotWait bot="insider" move="search" title="Reading the top traders' positions" tight>About 40 calls.</BotWait>
+  if (!s) return down(d, 'hyperliquid') ?? <BotWait bot="insider" move="search" title="Reading the top traders' positions" tight>About 40 calls.</BotWait>
   const max = Math.max(1, ...s.coins.map((c) => c.long_usd + c.short_usd))
   return (
     <div className="ins-pad">
@@ -123,7 +129,7 @@ function Crowd({ d }: { d: Onchain }) {
               </tr>))}
           </tbody>
         </table>
-      ) : <Skeleton h={80} />}
+      ) : down(d, 'binance') ?? <Skeleton h={80} />}
       {d.stables ? (
         <table className="table ins-crowd-table">
           <thead><tr><th>Stablecoin supply</th><th className="r">Now</th><th className="r">24 h</th><th className="r">7 days</th></tr></thead>
@@ -135,7 +141,7 @@ function Crowd({ d }: { d: Onchain }) {
               </tr>))}
           </tbody>
         </table>
-      ) : <Skeleton h={80} />}
+      ) : down(d, 'stables') ?? <Skeleton h={80} />}
     </div>
   )
 }
@@ -169,7 +175,7 @@ function Lead({ d }: { d: Onchain }) {
         <span>Stablecoin supply, 24 h</span>
         <b className={`num ${tone(d1)}`}>{usd(d1, true, 2)}</b>
         <p>{d1 == null ? 'Reading the supply.' : d1 > 0 ? 'There are more digital dollars than a day ago.' : d1 < 0 ? 'There are fewer digital dollars than a day ago.' : 'Supply is unchanged from a day ago.'}</p>
-        {d.stables && <small>{d.stables.assets.map((a) => `${a.symbol} ${usd(a.d1, true)}`).join(', ')}</small>}
+        {d.stables && <small>{d.stables.assets.map((a) => `${a.symbol} ${usd(a.d1, true)}`).join(', ')}, all others {usd(d.stables.assets.reduce((left, a) => left - a.d1, d.stables.total.d1), true)}</small>}
       </div>
       <div>
         <span>Binance top traders, Bitcoin</span>

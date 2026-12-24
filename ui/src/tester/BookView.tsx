@@ -1,19 +1,20 @@
 // A paper strategy that is code, not a rule file (round 19 on): what it does, what its test made and what its own paper
 // account has made since. Figures from /api/paper-books. It cannot be edited or run from here, so it has no such buttons.
 import type { CodedStrategy } from '../api'
-import { testSpan } from './span'
+import { testSpan, waitLine } from './span'
 import { Info, Seal, Term } from '../components/ui'
-import { fmtDate, fmtNum, fmtPct, tone } from '../lib/format'
+import { fmtClock, fmtDate, fmtNum, fmtPct, tone } from '../lib/format'
 
 export const BOOK_KEY = 'book:' // the store keeps one picked strategy: a file path, or this and the book's rule
 
 const MARKET = { idx: 'IDX stocks', us: 'US stocks', crypto: 'Crypto', tw: 'Taiwan stocks', mixed: 'IDX, coins and US stocks' } as const
-const STATE: Record<string, string> = { running: 'Running', waiting: 'Waiting for its first trading day', killed: 'Stopped at its loss limit' }
+const STATE: Record<string, string> = { running: 'Running', waiting: 'Waiting for its first trading day', killed: 'Stopped at its loss limit', unreadable: 'Its account file could not be read' }
 export const stateWord = (s: string) => STATE[s] ?? s
 
 export function BookView({ b, tz }: { b: CodedStrategy; tz: string }) {
   const widest = Math.max(...b.years.map((y) => Math.abs(y.ret_pct)), 1)
   const t = b.tested
+  const waits = waitLine(b, (s) => fmtClock(tz, new Date(s * 1000)))
   return (
     <section className="panel tt-mid" aria-label={`Strategy: ${b.name}`}>
       <header className="pstrat-head">
@@ -25,7 +26,8 @@ export function BookView({ b, tz }: { b: CodedStrategy; tz: string }) {
       </header>
       <p className="pstrat-what selectable">{b.what}</p>
       <p className="pstrat-warn selectable"><b>Watch out:</b> {b.warning}</p>
-      {b.error && <p className="pstrat-warn ts-err" role="alert">Its last run failed: {b.error}</p>}
+      {b.error && <p className="pstrat-warn ts-err" role="alert">{b.state === 'unreadable' ? b.error : `Its last run failed: ${b.error}`}</p>}
+      {waits && <p className="pstrat-warn selectable">{waits}</p>}
 
       <div className="pstrat-cols">
         <section>
@@ -71,8 +73,8 @@ export function BookView({ b, tz }: { b: CodedStrategy; tz: string }) {
           ? <p className="side-note mute">None yet. {b.n_orders > 0 ? `${b.n_orders} orders fill at the next session.` : 'It buys or sells when its rule fires.'}</p>
           : <>
               <ul className="pstrat-pos num">
-                {b.positions.map((p) => (
-                  <li key={`${p.symbol}:${p.side}`}>
+                {b.positions.map((p, i) => ( /* two lots of one coin on one side are two rows */
+                  <li key={`${p.symbol}:${p.side}:${i}`}>
                     <span>{p.symbol?.split(':').pop()}</span><span className="mute">{p.side}</span>
                     <b>{p.weight === null ? '' : `${fmtNum(Math.abs(p.weight) * 100, 1)}%`}</b>
                   </li>

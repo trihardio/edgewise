@@ -254,15 +254,16 @@ const HEADLINE: [key: string, name: string][] = [['ES', 'S&P 500'], ['NQ', 'Nasd
 
 /** Six figures the panels below already hold (returns heatmap, rates table), set large. Nothing new is computed. */
 function Now({ returns, rates }: { returns: ReturnType<typeof useQuery<QuantReturns>>; rates: ReturnType<typeof useQuery<QuantRates>> }) {
-  if (!returns.data || !rates.data) {
-    // a failed source is reported by its own panel below, with the retry
-    return returns.error || rates.error ? null : <div className="tiles q-now" aria-hidden="true">{Array.from({ length: 6 }, (_, i) => <Skeleton key={i} h={96} />)}</div>
-  }
-  const rows = returns.data.rows
+  // each source fills its own tiles; one that failed is reported by its panel below, with the retry
+  if (!returns.data && !rates.data && returns.error && rates.error) return null
+  const empty = (label: string, failed: boolean) => failed
+    ? <div key={label} className="tile"><span>{label}</span><b className="num">—</b><small>Did not load</small></div>
+    : <Skeleton key={label} h={96} />
   return (
     <div className="tiles q-now">
       {HEADLINE.map(([key, name]) => {
-        const row = rows.find((r) => r.key === key)
+        if (!returns.data) return empty(name, !!returns.error)
+        const row = returns.data.rows.find((r) => r.key === key)
         if (!row) return null
         const day = row.returns?.['1D'] ?? null, month = row.returns?.['1M'] ?? null
         return (
@@ -274,7 +275,8 @@ function Now({ returns, rates }: { returns: ReturnType<typeof useQuery<QuantRetu
           </div>)
       })}
       {['VIX', 'US 10-year'].map((label) => {
-        const t = rates.data!.table.find((x) => x.label === label)
+        if (!rates.data) return empty(label === 'VIX' ? 'VIX fear gauge' : 'US 10-year yield', !!rates.error)
+        const t = rates.data.table.find((x) => x.label === label)
         if (!t) return null
         return (
           <div key={label} className="tile">

@@ -19,7 +19,7 @@ import './hub.css'
 
 const ASKS = ['What matters in the markets today?', 'Is Bitcoin in an uptrend or a downtrend?', 'What could move Indonesian stocks this week?']
 const HINT_KEY = 'lemma.start.done'
-const go = (view: View) => setState({ view })
+const go = (view: View) => setState(view === 'brief' ? { view, briefPage: 'brief' } : { view }) // Today speaks of Indonesia, so its links open the IDX tab
 const open = (view: View, label: string) => (
   <button type="button" className="hub-open" onClick={() => go(view)}>{label}<ArrowRight size={14} strokeWidth={1.8} aria-hidden="true" /></button>
 )
@@ -168,7 +168,7 @@ export default function HubView({ meta }: { meta: Meta }) {
                     <li key={`${r.symbol}:${r.spec}:${r.side}:${r.tf}`}><button type="button" onClick={() => focus(r)}>
                       <i className="hub-grade" data-grade={r.grade}>{r.grade}</i>
                       <span><b>{tickerOf(r.symbol)}</b><small>{r.strategy}</small></span>
-                      <span className="hub-end"><b className={r.side === 'long' ? 'up' : 'dn'}>{r.side === 'long' ? 'Long' : 'Short'}</b><small>{r.watch_only ? 'watch only' : r.fired ? 'rules met' : `${r.met} of ${r.total} rules met`}</small></span>
+                      <span className="hub-end"><b className={r.side === 'long' ? 'up' : 'dn'}>{r.side === 'long' ? 'Long' : 'Short'}</b><small>{r.watch_only ? 'watch only' : r.fired ? 'all rules met' : `${r.met} of ${r.total} rules met`}</small></span>
                     </button></li>
                   ))}
                 </ul>
@@ -184,6 +184,11 @@ export default function HubView({ meta }: { meta: Meta }) {
                 <p><b className="num">{Math.round(p * 100)}%</b><span>chance of a rise, {odds(p)}</span></p>
                 <div className="hub-meter" role="img" aria-label={`${Math.round(p * 100)}% up, ${100 - Math.round(p * 100)}% down`}><i style={{ width: `${p * 100}%` }} /><i /></div>
                 <small>This call was right on {Math.round(next!.morning.record.hit * 100)}% of {fmtNum(next!.morning.record.n, 0)} past days it was tested on.</small>
+                <dl className="hub-later">
+                  {call.data!.horizons.filter((h) => h.key !== 'next').map((h) => (
+                    <div key={h.key}><dt>{h.key === 'week' ? 'Next 5 sessions' : 'The session after'}</dt><dd className="num">{Math.round(h.morning.p_up * 100)}%</dd><dd>right on {Math.round(h.morning.record.hit * 100)}% of past days</dd></div>
+                  ))}
+                </dl>
               </div>
             )}</Body>
           </Panel>

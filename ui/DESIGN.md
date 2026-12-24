@@ -41,7 +41,8 @@ five seconds what the screen is for. Explain mode carries the second half. Rassa
 12. **Never soften the truth.** "Watch only", "not validated", "paper only" and sample sizes stay visible in plain words.
 13. **Words.** Sentence case; capitals only for codes and tickers. Buttons say what they do.
 14. **States.** Loading is a Skeleton in the shape of what comes, or `<BotWait>` when it takes seconds. Empty says why and what to do. An error names the problem and
-    the way back. Every control has hover, focus-visible, pressed and disabled.
+    the way back, with **Try again** next to it. "None yet" shows only after the answer came: until then it is loading, and after a failure it is an error (D-245).
+    Every control has hover, focus-visible, pressed and disabled.
 15. **Paper** (`research/file.css`): a stock's research file is white A4 pages with their own inks, in a reader inside the app. It is the one
     light surface; the reader, the thumbnails and the PDF draw the same pages.
 16. **The walkthrough** (`tour/`): a new screen, tab or renamed heading needs its line in `tour/places.ts`, which feeds the tour and Pip's "where is ...?".

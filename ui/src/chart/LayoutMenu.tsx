@@ -8,7 +8,7 @@ import { compare, setCompare } from './Compare'
 import { Dialog } from './Dialog'
 import { cleanLayouts, cleanName, cleanTemplates, uniqueName, upsert, type IndSet, type Known, type Layout, type Template } from './layouts'
 import { Menu } from './Menu'
-import { createStore, readJson, writeJson } from './mini'
+import { createStore, readJson } from './mini'
 import { CHART_TYPES, cleanDfp, cleanSmc, cleanVp, IND_DEFAULTS, INDICATORS, PANES, prefs } from './prefs'
 import { toast } from './state'
 
@@ -21,10 +21,12 @@ type Ask = { kind: 'layout' | 'rename' | 'copy' | 'template'; name: string } | n
 interface LayoutState { list: Layout[]; current: string | null; templates: Template[]; ask: Ask }
 const LKEY = 'terminal.layouts.v1', TKEY = 'terminal.indtemplates.v1'
 const saved = readJson(LKEY) as { list?: unknown; current?: unknown } | null
-const initList = cleanLayouts(saved?.list, known)
+const listNow = () => cleanLayouts((readJson(LKEY) as typeof saved)?.list, known), templatesNow = () => cleanTemplates(readJson(TKEY), known)
+const initList = listNow()
 export const layouts = createStore<LayoutState>(
-  { list: initList, current: initList.some((l) => l.name === saved?.current) ? saved!.current as string : null, templates: cleanTemplates(readJson(TKEY), known), ask: null },
-  (s) => { writeJson(LKEY, { list: s.list, current: s.current }); writeJson(TKEY, s.templates) },
+  { list: initList, current: initList.some((l) => l.name === saved?.current) ? saved!.current as string : null, templates: templatesNow(), ask: null },
+  { key: LKEY, pick: (s) => ({ list: s.list, current: s.current }), read: () => ({ list: listNow() }) },
+  { key: TKEY, pick: (s) => s.templates, read: () => ({ templates: templatesNow() }) },
 )
 
 export function currentSet(): IndSet {

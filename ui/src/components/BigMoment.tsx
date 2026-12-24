@@ -58,8 +58,13 @@ export function BigMoment() {
   useEffect(() => {
     readyDing()
     // its own timer, not useQuery: this one also asks while the app is behind other windows
-    const poll = () => api.topAlerts(!document.hidden).then((r) => { items.current = r.items; live.current.next() }).catch(() => { /* asked again in 30 s */ })
-    void poll()
+    let asking = false // one question at a time: unanswered ones would take the browser's six connections from the rest of the app
+    const poll = () => {
+      if (asking) return
+      asking = true
+      api.topAlerts(!document.hidden).then((r) => { items.current = r.items; live.current.next() }).catch(() => { /* asked again in 30 s */ }).finally(() => { asking = false })
+    }
+    poll()
     const id = setInterval(poll, 30_000)
     const example = () => { if (!busy.current) live.current.show({ id: 'try', kind: 'event', title: 'Example: CPI', note: 'US consumer prices. Every market can jump in both directions.', start: Date.now() / 1000 + 600 }) }
     addEventListener(TRY, example)

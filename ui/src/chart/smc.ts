@@ -16,7 +16,8 @@ import type {
   SeriesType, Time,
 } from 'lightweight-charts'
 import type { Candle } from '../api'
-import { fitX } from './labelfit.ts' // with its extension so `node --test` (tests/smc.test.ts) can load it
+import { xOfLogical } from './geometry.ts' // with their extensions so `node --test` (tests/smc.test.ts) can load them
+import { fitX } from './labelfit.ts'
 
 export type SmcMode = 'Historical' | 'Present'
 export type SmcStyle = 'Colored' | 'Monochrome'
@@ -404,7 +405,7 @@ export class SmcPrimitive implements ISeriesPrimitive<Time> {
         text(p.kind, x, y, top ? bear : bull, 'small', !top)
       }
       if (r.zones && inView(r.zones.fromIndex, r.zones.toIndex)) {
-        const z = r.zones, xm = X((z.fromIndex + z.toIndex) / 2), xl = X(z.fromIndex), xr = X(z.toIndex)
+        const z = r.zones, xm = xOfLogical(ts, (z.fromIndex + z.toIndex) / 2), xl = X(z.fromIndex), xr = X(z.toIndex)
         const yp = Y(z.premium.top), yd = Y(z.discount.bottom), ye = Y((z.equilibrium.top + z.equilibrium.bottom) / 2)
         const zs: [number, number] | undefined = xl !== null && xr !== null ? [xl, xr] : undefined
         if (xm !== null && yp !== null) text('Premium', xm, yp, mono ? col.mono : col.premiumText, 'small', true, 'center', zs)

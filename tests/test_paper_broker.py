@@ -149,3 +149,14 @@ def test_summary_counts_closed_trades_without_reading_prices(tmp_path, monkeypat
     got = broker.summary(path)
     assert got["accounts"][m] == {"start": 1000.0, "realized": 50.0, "trades": 2, "wins": 1, "open": 1}
     assert got["orders"] == 1
+
+
+def test_the_newest_bar_already_read_is_the_mark_and_an_old_one_is_asked_again(feed, monkeypatch):
+    rows, path = feed
+    rows[SYM] = [(T - 60, 100, 101, 99, 100)]
+    broker.place(SYM, "long", "market", stop=95, target=115, now=T - 30, path=path)
+    rows[SYM].append((T, 100, 101, 99, 100.5))
+    asked = []
+    monkeypatch.setattr(broker, "last_price", lambda s, now: asked.append(s) or 101.0)
+    assert broker.snapshot(now=T + 30, path=path)["positions"][0]["last"] == 100.5 and not asked
+    assert broker.snapshot(now=T + 700, path=path)["positions"][0]["last"] == 101.0 and asked == [SYM]

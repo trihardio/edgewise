@@ -37,10 +37,10 @@ function Settings({ feed, onSaved }: { feed: WatchFeed; onSaved: () => void }) {
   const [err, setErr] = useState<string | null>(null)
   useEffect(() => setS(feed.settings), [feed.settings])
   const save = (patch: Partial<WatchSettings>) => {
-    setS({ ...s, ...patch }); setErr(null)
+    setS({ ...s, ...patch, scans: { ...s.scans, ...patch.scans } }); setErr(null)
     api.watchSettings(patch).then(onSaved).catch((e: Error) => setErr(e.message))
   }
-  const perm = 'Notification' in window ? Notification.permission : 'denied'
+  const [perm, setPerm] = useState(() => ('Notification' in window ? Notification.permission : 'denied'))
   const fmt = (t: number | null) => (t ? new Date(t * 1000).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : 'not yet')
   return (
     <div className="nt-set">
@@ -87,7 +87,7 @@ function Settings({ feed, onSaved }: { feed: WatchFeed; onSaved: () => void }) {
       </div>
       <div className="nt-field">
         {perm === 'default'
-          ? <button type="button" className="btn btn-quiet" onClick={() => { void Notification.requestPermission() }}>Allow desktop notifications</button>
+          ? <button type="button" className="btn btn-quiet" onClick={() => { void Notification.requestPermission().then(setPerm) }}>Allow desktop notifications</button>
           : <span className="mute">Desktop notifications {perm === 'granted' ? 'on' : 'blocked by the browser'}</span>}
         <Info label="How the watch works">
           The Screener's scan runs on its own when a bar can have closed: crypto after each bar of its strategies, IDX and US

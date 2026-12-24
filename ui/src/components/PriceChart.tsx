@@ -7,21 +7,21 @@ import {
   type IChartApi, type IPriceLine, type ISeriesApi, type ISeriesMarkersPluginApi, type SeriesMarker, type SeriesType, type Time, type UTCTimestamp,
 } from 'lightweight-charts'
 import { AlarmClockPlus, Minus, Plus } from 'lucide-react'
-import { memo, useEffect, useMemo, useRef, useState } from 'react'
-import { api, fetchCached, useQuery, type Candle, type Candles, type Meta, type StructureMap, type TvDrawings } from '../api'
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { api, useQuery, type Candle, type Candles, type Meta, type StructureMap, type TvDrawings } from '../api'
 import { withTick } from '../chart/binancelive'
 import { addDrawing, draw, drawingsOf, isShown, pinBox, posStyle, resetTransient, styleOf, unplaced, type Drawing } from '../chart/drawings'
 import { atr14, roundTo } from '../chart/geometry'
 import { hlineOptions, shownOn } from '../chart/drawstyle'
-import { barAt, replayFuture } from '../chart/geometry'
+import { barAt, barClose, closesAt, keepView, replayFuture } from '../chart/geometry'
 import { attachInput } from '../chart/input'
 import { Legend } from '../chart/Legend'
 import { BandFill, RsiZones } from '../chart/bandfill'
 import { LastTag } from '../chart/lasttag'
 import { applyChartSettings, chartSettings } from '../chart/chartSettings'
-import { compare } from '../chart/Compare'
+import { compare, useCompareBars } from '../chart/Compare'
 import { feedPrice } from '../chart/AlertDialog'
-import { pickReplayStart, replay, setReplayTimes } from '../chart/ReplayBar'
+import { exitReplay, pickReplayStart, replay, setReplayTimes } from '../chart/ReplayBar'
 import { cutAt } from '../chart/replay'
 import { tfSeconds } from '../chart/ranges'
 import { DeltaFlowPrimitive, dfpSpan } from '../chart/deltaflow'
@@ -36,7 +36,7 @@ import { TvPrimitive } from '../chart/tvdrawings'
 import { paperShapes, usePaperBook } from '../chart/paper'
 import { PaperLines } from '../chart/PaperLines'
 import { PaperLayer } from '../chart/paperlayer'
-import { chartHandle, candleKey, getUi, joinBars, loadCandles, loadOlder, setUi, toast, useUi, venueOf } from '../chart/state'
+import { chartHandle, candleKey, getUi, joinBars, loadCandles, loadOlder, setUi, slideBars, toast, useUi, venueOf } from '../chart/state'
 import { fmtDate, fmtNum, fmtSigned, marketOf, priceDecimals, tickerOf } from '../lib/format'
 import { useLiveBar } from '../lib/livefeed'
 import { getState, planFor, useStore } from '../lib/store'
@@ -121,6 +121,8 @@ interface Layers {
   volume: ISeriesApi<'Histogram'>
   volMa: ISeriesApi<'Line'> // the volume's moving average (Vol settings: off by default, like TradingView)
   inds: Map<string, ISeriesApi<'Line'>>
+  cmp: Map<string, ISeriesApi<'Line'>> // the compared symbols
+  syncScale: () => void // tells the bottom bar's buttons the price scale's mode
   markers: ISeriesMarkersPluginApi<Time> | null
   prim: DrawingsPrimitive
   paper: PaperLayer // the open paper position's lines (PaperLines.tsx has its buttons)
@@ -176,7 +178,8 @@ function PriceChartImpl({ meta, symbol, tf }: { meta: Meta; symbol: string; tf: 
   const [hist, setHist] = useState<{ key: string; live?: Candle[]; bars: Candle[]; done: boolean }>({ key: '', bars: [], done: false })
   if (live && (hist.key !== key || hist.live !== live)) {
     const same = hist.key === key
-    setHist({ key, live, bars: same ? joinBars(hist.bars, live) : live, done: same && hist.done })
+    const bars = same ? slideBars(hist.bars, live) : live
+    setHist({ key, live, bars, done: same && bars !== live && hist.done })
   }
   const polled = hist.key === key && hist.live === live ? hist.bars : live
   // the last bar moves between refreshes: BINANCE: symbols with Binance's kline socket; US stocks, forex, futures and
@@ -186,7 +189,8 @@ function PriceChartImpl({ meta, symbol, tf }: { meta: Meta; symbol: string; tf: 
   // bar replay (ReplayBar.tsx): the chart shows the bars up to the replay bar; alerts keep watching the live close
   const replayAt = replay.use((r) => r.at)
   useEffect(() => { if (allCandles) setReplayTimes(allCandles.map((b) => b.t)) }, [allCandles])
-  useEffect(() => { const b = allCandles?.at(-1); if (b) feedPrice(symbol, b.c) }, [allCandles, symbol])
+  // not from saved bars still waiting for their refresh: an hours-old close would ring an alert
+  useEffect(() => { const b = allCandles?.at(-1); if (b && (tick || !q.loading)) feedPrice(symbol, b.c) }, [allCandles, symbol]) // eslint-disable-line react-hooks/exhaustive-deps
   const candles = useMemo(() => {
     const cut = allCandles && cutAt(allCandles, replayAt)
     if (cut && cut !== allCandles && cut.length) replayFuture(cut, allCandles, marketOf(symbol)) // the long/short box keeps its place in replay
@@ -220,7 +224,7 @@ function PriceChartImpl({ meta, symbol, tf }: { meta: Meta; symbol: string; tf: 
 
   const box = useRef<HTMLDivElement>(null)
   const layers = useRef<Layers | null>(null)
-  const shown = useRef<{ key: string; candles: Candle[] } | null>(null) // what the chart is drawing now
+  const shown = useRef<{ key: string; symbol: string; candles: Candle[] } | null>(null) // what the chart is drawing now
   const symRef = useRef(symbol); symRef.current = symbol
   const tfRef = useRef(tf); tfRef.current = tf
   const [plus, setPlus] = useState<{ y: number; price: number } | null>(null) // the "+" beside the price axis at the crosshair
@@ -228,6 +232,7 @@ function PriceChartImpl({ meta, symbol, tf }: { meta: Meta; symbol: string; tf: 
   const plusShown = usePresence(!!plusMenu) // the "+" menu stays for its exit
   const lastPlus = useRef(plusMenu)
   if (plusMenu) lastPlus.current = plusMenu
+  const closePlus = useCallback(() => setPlusMenu(null), [])
   const plusHover = useRef(false)
   const decRef = useRef(2)
   const title = useRef(''); title.current = `${tickerOf(symbol)} · ${tf} · ${venueOf(symbol, meta)}`
@@ -241,9 +246,10 @@ function PriceChartImpl({ meta, symbol, tf }: { meta: Meta; symbol: string; tf: 
     const o = olderReq.current
     if (o.busy || Date.now() < o.pauseUntil || !candles?.length || hist.key !== key || hist.done) return
     o.busy = true
-    loadOlder(symbol, tf, candles[0].t)
+    const first = candles[0].t
+    loadOlder(symbol, tf, first)
       .then((r) => setHist((h) => {
-        if (h.key !== key) return h // switched symbol or timeframe meanwhile
+        if (h.key !== key || h.bars[0]?.t !== first) return h // switched symbol or timeframe, or the window started again, meanwhile
         const bars = joinBars(r.candles, h.bars)
         return bars.length > h.bars.length ? { ...h, bars } : { ...h, done: true }
       }))
@@ -271,8 +277,10 @@ function PriceChartImpl({ meta, symbol, tf }: { meta: Meta; symbol: string; tf: 
   }, [closes, paneKey, cfgKey])
 
   const env = useMemo<Env>(() => ({
-    candles: () => shown.current?.candles ?? [],
+    // none while a new symbol loads: the bars on screen are still the old one's, and nothing may be drawn or saved from them
+    candles: () => (shown.current?.symbol === symRef.current ? shown.current.candles : []),
     symbol: () => symRef.current,
+    tf: () => tfRef.current,
     decimals: () => decRef.current,
     plan: () => planFor(getState(), symRef.current),
     // checked against the store, not the last render: a copy is never taken twice
@@ -287,6 +295,7 @@ function PriceChartImpl({ meta, symbol, tf }: { meta: Meta; symbol: string; tf: 
     const utc = (o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', ...o })
     const fYear = utc({ year: 'numeric' }), fMonth = utc({ month: 'short' }), fDay = utc({ day: 'numeric', month: 'short' })
     const fTime = utc({ hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
+    const fDate = utc({ day: '2-digit', month: 'short', year: '2-digit' })
     const fFull = utc({ day: '2-digit', month: 'short', year: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
     const cross = { color: mute, style: LineStyle.Dashed, width: 1 as const, labelBackgroundColor: cssVar('--active') }
     const c = createChart(el, {
@@ -302,14 +311,14 @@ function PriceChartImpl({ meta, symbol, tf }: { meta: Meta; symbol: string; tf: 
             : type === TickMarkType.DayOfMonth ? fDay.format(d) : fTime.format(d)
         },
       },
-      localization: { locale: 'en-GB', timeFormatter: (t: Time) => fFull.format(new Date((t as number) * 1000)) },
+      localization: { locale: 'en-GB', timeFormatter: (t: Time) => ((tfSeconds(tfRef.current) ?? 0) >= 86_400 ? fDate : fFull).format(new Date((t as number) * 1000)) },
       crosshair: { mode: CrosshairMode.Normal, vertLine: cross, horzLine: cross },
     })
     // volume sits in the bottom 20% on its own scale, drawn first so candles and lines stay on top
     const volume = c.addSeries(HistogramSeries, { priceFormat: { type: 'volume' }, priceScaleId: '', lastValueVisible: false, priceLineVisible: false })
     volume.priceScale().applyOptions({ scaleMargins: { top: 0.8, bottom: 0 } })
     const volMa = c.addSeries(LineSeries, { priceScaleId: '', lineWidth: 1, visible: false, priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false })
-    const L: Layers = { chart: c, main: null, volume, volMa, inds: new Map(), markers: null, prim: new DrawingsPrimitive(env, readPalette(cssVar)), tv: new TvPrimitive(() => env.candles()), dfp: new DeltaFlowPrimitive(() => env.candles(), { text: cssVar('--text-1'), accent: cssVar('--accent'), font }), vp: new VolumeProfilePrimitive(() => env.candles()), smc: new SmcPrimitive(() => env.candles()), paper: new PaperLayer(() => env.candles(), () => L.lastTag?.rect ?? null, (v) => fmtNum(v, decRef.current), cssVar('--font-num'), posStyle, () => decRef.current), osc: new Map(), hlines: new Map() }
+    const L: Layers = { chart: c, main: null, volume, volMa, inds: new Map(), cmp: new Map(), syncScale: () => {}, markers: null, prim: new DrawingsPrimitive(env, readPalette(cssVar)), tv: new TvPrimitive(() => env.candles()), dfp: new DeltaFlowPrimitive(() => env.candles(), { text: cssVar('--text-1'), accent: cssVar('--accent'), font }), vp: new VolumeProfilePrimitive(() => env.candles()), smc: new SmcPrimitive(() => env.candles()), paper: new PaperLayer(() => env.candles(), () => L.lastTag?.rect ?? null, (v) => fmtNum(v, decRef.current), cssVar('--font-num'), posStyle, () => decRef.current), osc: new Map(), hlines: new Map() }
     layers.current = L
     document.fonts.ready.then(() => layers.current?.chart.applyOptions({ layout: { fontFamily: font } }))
 
@@ -336,6 +345,8 @@ function PriceChartImpl({ meta, symbol, tf }: { meta: Meta; symbol: string; tf: 
       const cur = getUi().scale
       if (cur.log !== next.log || cur.percent !== next.percent || cur.invert !== next.invert || cur.auto !== next.auto) setUi({ scale: next })
     }
+    L.syncScale = syncScale
+    syncScale() // a new chart starts on the normal scale, whatever the last one showed
     const stopAuto = () => { if (right().options().autoScale) { right().applyOptions({ autoScale: false }); syncScale() } }
     // Zooming out by hand, however it is done, stops autoscale (Rassam, 2026-12-20). By hand: a wheel or pinch moments ago,
     // or a button held on the time axis. Data loading, ranges and resets widen the view too, but with neither.
@@ -507,7 +518,7 @@ function PriceChartImpl({ meta, symbol, tf }: { meta: Meta; symbol: string; tf: 
       const cs = shown.current?.candles, b = cs?.[cs.length - 1]
       if (!b || !chartSettings.get().lastPrice) return null
       const secs = tfSeconds(tfRef.current) ?? 0
-      return { price: b.c, text: fmtNum(b.c, decRef.current), up: b.c >= b.o, closeAt: secs && chartSettings.get().countdown ? b.t + secs : null, span: secs }
+      return { price: b.c, text: fmtNum(b.c, decRef.current), up: b.c >= b.o, closeAt: secs && chartSettings.get().countdown ? barClose(marketOf(symRef.current), b.t, secs) : null, span: secs }
     }, { up: cssVar('--up'), down: cssVar('--down'), text: '#ffffff', font: cssVar('--font-num') })
     main.attachPrimitive(L.lastTag)
     main.attachPrimitive(L.vp)
@@ -526,27 +537,32 @@ function PriceChartImpl({ meta, symbol, tf }: { meta: Meta; symbol: string; tf: 
 
   // ── compare: other symbols as lines on the same scale, in % from the first bar shown, like TradingView ──
   const cmp = compare.use((s) => s.symbols)
-  const cmpKey = cmp.join(',')
+  const cmpKey = cmp.join(','), comparing = cmp.length > 0
+  const cmpBars = useCompareBars(cmp, tf, live, candles?.[0]?.t)
   useEffect(() => {
     const L = layers.current
-    if (!L || !cmp.length) return
-    const added: ISeriesApi<'Line'>[] = []
-    let live = true
-    const colors = ['--ind-1', '--ind-2', '--ind-3', '--ind-4', '--text-1']
-    L.chart.priceScale('right').applyOptions({ mode: PriceScaleMode.Percentage })
-    cmp.forEach((sym, k) => {
-      const sr = L.chart.addSeries(LineSeries, { color: cssVar(colors[k % colors.length]), lineWidth: 2, priceLineVisible: false, lastValueVisible: true, title: tickerOf(sym) })
-      added.push(sr)
-      fetchCached(candleKey(sym, tf), () => loadCandles(sym, tf))
-        .then((d) => { if (live) sr.setData(d.candles.map((b) => ({ time: shift(b.t) as UTCTimestamp, value: b.c }))) })
-        .catch((e) => toast(`Couldn't load ${tickerOf(sym)} to compare: ${e instanceof Error ? e.message : String(e)}`))
+    if (!L) return
+    const want = cmpKey ? cmpKey.split(',') : [], colors = ['--ind-1', '--ind-2', '--ind-3', '--ind-4', '--text-1']
+    for (const [sym, sr] of L.cmp) if (!want.includes(sym)) { L.chart.removeSeries(sr); L.cmp.delete(sym) }
+    want.forEach((sym, k) => {
+      const color = cssVar(colors[k % colors.length]), have = L.cmp.get(sym)
+      if (have) have.applyOptions({ color })
+      else L.cmp.set(sym, L.chart.addSeries(LineSeries, { color, lineWidth: 2, priceLineVisible: false, lastValueVisible: true, title: tickerOf(sym) }))
     })
+  }, [cmpKey, shift, env, tz])
+  // in % while comparing, then back to the scale it had
+  useEffect(() => {
+    const L = layers.current
+    if (!L || !comparing) return
+    const scale = L.chart.priceScale('right'), before = scale.options().mode
+    scale.applyOptions({ mode: PriceScaleMode.Percentage })
+    L.syncScale()
     return () => {
-      live = false
-      added.forEach((sr) => L.chart.removeSeries(sr))
-      L.chart.priceScale('right').applyOptions({ mode: PriceScaleMode.Normal })
+      if (layers.current !== L || scale.options().mode !== PriceScaleMode.Percentage) return // the chart is gone, or the mode was changed by hand
+      scale.applyOptions({ mode: before })
+      L.syncScale()
     }
-  }, [cmpKey, tf, gen, shift]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [comparing, shift, env, tz])
 
   // ── the Delta Flow Profile follows its settings; the candles are read when it paints ──
   const dfpOn = dfp.on && indShown('dfp') && shownOn(dfp.vis, tf), vpOn = vp.on && indShown('vp') && shownOn(vp.vis, tf), smcOn = smcOpts.on && indShown('smc')
@@ -666,7 +682,7 @@ function PriceChartImpl({ meta, symbol, tf }: { meta: Meta; symbol: string; tf: 
     const c = L.chart
     if (!candles) {
       if (q.error) {
-        L.main.setData([]); L.volume.setData([]); L.volMa.setData([]); L.inds.forEach((s) => s.setData([])); L.osc.forEach((l) => l.forEach((x) => x.setData([])))
+        L.main.setData([]); L.volume.setData([]); L.volMa.setData([]); L.inds.forEach((s) => s.setData([])); L.cmp.forEach((s) => s.setData([])); L.osc.forEach((l) => l.forEach((x) => x.setData([])))
         shown.current = null
       }
       return
@@ -677,7 +693,7 @@ function PriceChartImpl({ meta, symbol, tf }: { meta: Meta; symbol: string; tf: 
     const t = (b: Candle) => shift(b.t) as UTCTimestamp
     const dec = candles.length ? priceDecimals(symbol, candles[candles.length - 1].c) : 2
     decRef.current = dec
-    shown.current = { key, candles } // set before the data: the primitive reads it when the chart repaints
+    shown.current = { key, symbol, candles } // set before the data: the primitive reads it when the chart repaints
     L.main.applyOptions({ priceFormat: { type: 'price', precision: dec, minMove: 1 / 10 ** dec } })
     c.applyOptions({ localization: { priceFormatter: (p: number) => fmtNum(p, dec) } }) // thousands separators, real minus
     if (type === 'candles' || type === 'bars') {
@@ -695,6 +711,7 @@ function PriceChartImpl({ meta, symbol, tf }: { meta: Meta; symbol: string; tf: 
     const vma = smaSeries(candles.map((b) => b.v), Number(V.maLength) || 20)
     L.volMa.setData(candles.flatMap((b, i) => (vma[i] === null ? [] : [{ time: t(b), value: vma[i]! }])))
     const line = (vals: (number | null)[]) => candles.flatMap((b, i) => (vals[i] === null ? [] : [{ time: t(b), value: vals[i]! }]))
+    L.cmp.forEach((s, sym) => s.setData(line(closesAt(candles, cmpBars[candleKey(sym, tf)] ?? []))))
     const rsiS = L.osc.get('rsi')
     if (rsiS && oscVals.rsi) { rsiS[0].setData(line(oscVals.rsi)); rsiS[1]?.setData(line(oscVals.rsiMa ?? [])) }
     const macdS = L.osc.get('macd'), m = oscVals.macd
@@ -717,19 +734,17 @@ function PriceChartImpl({ meta, symbol, tf }: { meta: Meta; symbol: string; tf: 
       const note = chartHandle.current?.showRange(pending.span)
       if (note) toast(note)
     } else if (view && prev && prev.candles.length) {
-      // the backend sends a sliding window: move the range by however many bars the window slid
-      const anchor = Math.max(0, Math.min(prev.candles.length - 1, Math.floor(view.from)))
-      const moved = barAt(candles, prev.candles[anchor].t) - anchor
-      c.timeScale().setVisibleLogicalRange({ from: view.from + moved, to: view.to + moved })
+      c.timeScale().setVisibleLogicalRange(keepView(prev.candles, candles, view))
     } else {
       c.timeScale().resetTimeScale()
       c.priceScale('right').applyOptions({ autoScale: true })
       setUi({ scale: { ...getUi().scale, auto: true } }) // another symbol or interval fits itself again, and the Auto button says so
     }
     L.prim.update()
-  }, [candles, key, symbol, shift, gen, type, indKey, indVals, oscVals, paneKey, cfgKey, q.error])
+  }, [candles, key, symbol, shift, gen, type, indKey, indVals, oscVals, paneKey, cfgKey, cmpKey, cmpBars, q.error])
 
   // ── horizontal lines are price lines; trend lines and the box repaint on every drawing change ──
+  const loaded = !!candles
   useEffect(() => {
     const L = layers.current
     if (!L?.main) return
@@ -737,7 +752,7 @@ function PriceChartImpl({ meta, symbol, tf }: { meta: Meta; symbol: string; tf: 
     const text1 = cssVar('--text-1'), bg = cssVar('--chart-bg')
     const sync = () => {
       const s = draw.get()
-      const want = s.hidden ? [] : drawingsOf(s, symRef.current).flatMap((d) => (d.kind === 'hline' && isShown(d, tf) ? [d] : []))
+      const want = s.hidden || !loaded ? [] : drawingsOf(s, symRef.current).flatMap((d) => (d.kind === 'hline' && isShown(d, tf) ? [d] : []))
       for (const [id, line] of L.hlines) {
         if (!want.some((d) => d.id === id)) { main.removePriceLine(line); L.hlines.delete(id) }
       }
@@ -751,9 +766,9 @@ function PriceChartImpl({ meta, symbol, tf }: { meta: Meta; symbol: string; tf: 
     }
     sync()
     return draw.subscribe(sync)
-  }, [symbol, gen, tf])
+  }, [symbol, gen, tf, loaded])
 
-  useEffect(() => { resetTransient() }, [symbol])
+  useEffect(() => { resetTransient(); closePlus() }, [symbol, closePlus]) // the "+" menu holds the old symbol's price
 
   // the plan's box follows the plan draft
   const plan = useStore((st) => planFor(st, symbol))
@@ -810,11 +825,11 @@ function PriceChartImpl({ meta, symbol, tf }: { meta: Meta; symbol: string; tf: 
       {plus && candles && (
         <button type="button" className="pc-plus" style={{ top: plus.y - 11, right: (layers.current?.chart.priceScale('right').width() ?? 60) + 4 }}
           onMouseEnter={() => { plusHover.current = true }} onMouseLeave={() => { plusHover.current = false }}
-          onClick={() => setPlusMenu(plus)} aria-label={`Actions at ${fmtNum(plus.price, decRef.current)}`} title="Add alert or horizontal line here">
+          onClick={() => { const price = layers.current?.main?.coordinateToPrice(plus.y); if (price != null) setPlusMenu({ y: plus.y, price }) }} aria-label={`Actions at ${fmtNum(plus.price, decRef.current)}`} title="Add alert or horizontal line here">
           <Plus size={14} strokeWidth={2} />
         </button>
       )}
-      {plusShown && lastPlus.current && <PlusMenu at={lastPlus.current} symbol={symbol} dec={decRef.current} right={(layers.current?.chart.priceScale('right').width() ?? 60) + 4} leaving={plusShown === 'leaving'} onClose={() => setPlusMenu(null)} />}
+      {plusShown && lastPlus.current && <PlusMenu at={lastPlus.current} symbol={symbol} dec={decRef.current} right={(layers.current?.chart.priceScale('right').width() ?? 60) + 4} leaving={plusShown === 'leaving'} onClose={closePlus} />}
       {candles && n > 0 && (
         <Legend meta={meta} symbol={symbol} tf={tf} candles={candles} index={index} volumeOn={volumeOn} inverted={scale.invert}
           lines={indIds.map((id) => { const d = INDICATORS.find((x) => x.id === id); return { id, values: indVals[id] ?? [], label: `${d?.kind === 'sma' ? 'SMA' : 'EMA'} ${cfg(id).length}`, color: String(cfg(id).color) || undefined } })}
@@ -850,7 +865,13 @@ function PriceChartImpl({ meta, symbol, tf }: { meta: Meta; symbol: string; tf: 
           </Notice>
         </div>
       )}
-      {empty && (
+      {empty && allCandles?.length ? (
+        <div className="pc-over arrive-fade">
+          <Notice title={`Replay is before the loaded ${tf} bars`} action={<button type="button" className="btn btn-quiet btn-sm" onClick={exitReplay}>Leave replay</button>}>
+            They start on {fmtDate(allCandles[0].t, tz)}. Press Forward or Play to begin there, or pick a longer timeframe.
+          </Notice>
+        </div>
+      ) : empty && (
         <div className="pc-over arrive-fade">
           <Notice title={`No ${tf} bars for ${symbol}`}>The data source returned nothing for this timeframe. Try a longer timeframe, or check the symbol.</Notice>
         </div>

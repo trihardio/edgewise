@@ -33,6 +33,7 @@ const TILE: Record<Base, { url: ((z: number, x: number, y: number) => string) | 
 const PROJS = ['Flat', 'Globe'] as const
 type Proj = (typeof PROJS)[number]
 const MAX_TILE_Z = 8, MAX_Z = 7
+const PIC_RETRY_MS = 10_000 // a picture that failed (a dropped network) is asked for again after this
 const GLOBE_MAX_Z = 3 // the globe's radius is 0.42 of the shorter side × 2^z
 const EURO: [number, number] = [8.68, 50.11] // the euro area has no outline of its own: its tag sits on Frankfurt, where the ECB is
 // Too small for the 1:110m outline, so there is no shape to tag: their markers sit on the city.
@@ -90,7 +91,7 @@ function outlook(name: string, d: Record<string, Series>): string {
     parts.push(`${name}'s economy ${g[1] >= 0 ? 'grew' : 'shrank'} ${fmtNum(Math.abs(g[1]), 1)}% in ${g[0]}` +
       (avg === null ? '.' : `, ${g[1] >= avg ? 'above' : 'below'} its average of ${fmtNum(avg, 1)}% over the ${past.length} years before.`))
   }
-  if (i) parts.push(`Consumer prices rose ${fmtNum(i[1], 1)}% in ${i[0]}.`)
+  if (i) parts.push(`Consumer prices ${i[1] >= 0 ? 'rose' : 'fell'} ${fmtNum(Math.abs(i[1]), 1)}% in ${i[0]}.`)
   if (u) parts.push(`Unemployment was ${fmtNum(u[1], 1)}% in ${u[0]}.`)
   if (c) parts.push(`The current account showed a ${c[1] >= 0 ? 'surplus' : 'deficit'} of ${fmtNum(Math.abs(c[1]), 1)}% of GDP in ${c[0]}.`)
   return parts.join(' ')
@@ -219,6 +220,7 @@ function WorldMap({ world, base, proj, fills, diverge, tags, selected, tz, fly, 
           let img = tiles.get(url)
           if (!img) {
             img = new Image(); img.onload = redraw; img.src = url; tiles.set(url, img)
+            img.onerror = () => { setTimeout(() => { tiles.delete(url); redraw() }, PIC_RETRY_MS) }
             if (tiles.size > 500) tiles.delete(tiles.keys().next().value!)
           }
           if (img.complete && img.naturalWidth) { g.drawImage(img, sx(t.col / n), sy(t.y / n), size + 0.6, size + 0.6); continue }
@@ -272,6 +274,7 @@ function WorldMap({ world, base, proj, fills, diverge, tags, selected, tz, fly, 
         try { mine.px = og.getImageData(0, 0, oc.width, oc.height).data; mine.w = oc.width; mine.h = oc.height } catch { /* unreadable: the globe stays a chart */ }
         if (tex === mine) redraw()
       }
+      img.onerror = () => { setTimeout(() => { if (tex === mine) { tex = null; redraw() } }, PIC_RETRY_MS) }
       img.src = url
       return null
     }
@@ -452,6 +455,7 @@ function WorldMap({ world, base, proj, fills, diverge, tags, selected, tz, fly, 
       if (dragging) { dragging = false; redraw() } // the picture again at full detail
       if (d && !d.moved) onPick(pick(...at(e)))
     }
+    const cancel = () => { drag = null; if (dragging) { dragging = false; redraw() } } // the system took the pointer: no pointerup comes
     const wheel = (e: WheelEvent) => {
       e.preventDefault(); cancelAnimationFrame(anim)
       if (live.current.proj === 'Globe') gto({ z: gcam.current.z - e.deltaY * 0.0012 })
@@ -460,14 +464,14 @@ function WorldMap({ world, base, proj, fills, diverge, tags, selected, tz, fly, 
     const dbl = (e: MouseEvent) => { if (live.current.proj === 'Globe') zoomBy(1); else to({ z: cam.current.z + 1 }, at(e)) }
     const ro = new ResizeObserver(redraw)
     ro.observe(cv)
-    cv.addEventListener('pointerdown', down); cv.addEventListener('pointermove', move); cv.addEventListener('pointerup', up)
+    cv.addEventListener('pointerdown', down); cv.addEventListener('pointermove', move); cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', cancel)
     cv.addEventListener('wheel', wheel, { passive: false }); cv.addEventListener('dblclick', dbl)
     redraw()
     return () => {
       ro.disconnect(); cancelAnimationFrame(queued); cancelAnimationFrame(anim)
-      cv.removeEventListener('pointerdown', down); cv.removeEventListener('pointermove', move); cv.removeEventListener('pointerup', up)
+      cv.removeEventListener('pointerdown', down); cv.removeEventListener('pointermove', move); cv.removeEventListener('pointerup', up); cv.removeEventListener('pointercancel', cancel)
       cv.removeEventListener('wheel', wheel); cv.removeEventListener('dblclick', dbl)
-      for (const img of tiles.values()) img.onload = null
+      for (const img of tiles.values()) img.onload = img.onerror = null
     }
   }, [onPick, onZoom])
 
@@ -479,6 +483,7 @@ function WorldMap({ world, base, proj, fills, diverge, tags, selected, tz, fly, 
   return <canvas ref={ref} className="world-map" role="img" aria-label="A map of the world. Economies are shaded by the chosen layer and tagged; the list beside it holds the same figures." />
 }
 
+const again = (retry: () => void) => <button type="button" className="btn btn-quiet btn-sm" onClick={retry}>Try again</button>
 const impactDot = (i: CalendarEvent['impact']) => <i className="world-impact" data-impact={i} title={`${i} impact`} aria-hidden="true" />
 const NO_FILLS = new Map<string, number>()
 
@@ -489,6 +494,7 @@ export default function WorldView({ meta }: { meta: Meta }) {
   const calendar = useQuery('world:calendar', api.quant.calendar, 300_000)
   const [world, setWorld] = useState<World | null>(null)
   const [worldError, setWorldError] = useState<string | null>(null)
+  const [outline, setOutline] = useState(0) // bumped to ask for the outline again
   const [base, setBase] = useState<Base>(() => saved('lemma.world.base', BASES, 'Night'))
   const [proj, setProj] = useState<Proj>(() => saved('lemma.world.proj', PROJS, 'Flat'))
   const [tab, setTab] = useState<'Countries' | 'Calendar'>('Countries')
@@ -498,7 +504,7 @@ export default function WorldView({ meta }: { meta: Meta }) {
   const [fly, setFly] = useState<{ lon: number; lat: number; n: number } | null>(null)
   const [step, setStep] = useState({ by: 0, n: 0 })
   const [zoom, setZoom] = useState(START.z)
-  useEffect(() => { let on = true; loadWorld().then((w) => on && setWorld(w), (e: Error) => on && setWorldError(e.message)); return () => { on = false } }, [])
+  useEffect(() => { let on = true; setWorldError(null); loadWorld().then((w) => on && setWorld(w), (e: Error) => on && setWorldError(e.message)); return () => { on = false } }, [outline])
   useEffect(() => keep('lemma.world.base', base), [base])
   useEffect(() => keep('lemma.world.proj', proj), [proj])
   useEffect(() => keep('lemma.world.layer', layer), [layer])
@@ -575,9 +581,9 @@ export default function WorldView({ meta }: { meta: Meta }) {
         fly={fly} step={step} onPick={setSelected} onZoom={setZoom} />
       <div className="page world-page">
         <PageBar title="World" stats={<>
-          <Stat label="Economies">{d ? d.countries.length : '…'}</Stat>
-          <Stat label={`Indexes up, ${MARKET_H.find((m) => m.key === horizon)?.label ?? horizon}`}>{markets.data ? `${isMarket ? up : [...byIndex.values()].filter((r) => (r.returns?.['1D'] ?? 0) > 0).length} of ${byIndex.size}` : '…'}</Stat>
-          <Stat label="Releases ahead">{calendar.data ? `${ahead.length}, ${ahead.filter((e) => e.impact === 'High').length} high` : '…'}</Stat>
+          <Stat label="Economies">{d ? d.countries.length : countries.error ? '—' : '…'}</Stat>
+          <Stat label={`Indexes up, ${MARKET_H.find((m) => m.key === horizon)?.label ?? horizon}`}>{markets.data ? `${isMarket ? up : [...byIndex.values()].filter((r) => (r.returns?.['1D'] ?? 0) > 0).length} of ${byIndex.size}` : markets.error ? '—' : '…'}</Stat>
+          <Stat label="Releases ahead">{calendar.data ? `${ahead.length}, ${ahead.filter((e) => e.impact === 'High').length} high` : calendar.error ? '—' : '…'}</Stat>
         </>}>
           <Segmented options={PROJS} value={proj} onChange={setProj} label="Flat map or globe" />
           <Segmented options={BASES} value={base} onChange={setBase} label="Picture under the map" />
@@ -596,7 +602,7 @@ export default function WorldView({ meta }: { meta: Meta }) {
                   <span className="world-scale" data-diverge={isMarket || undefined} aria-hidden="true" />
                   <span>{isMarket ? 'A red country’s stock index fell over this period; a green one’s rose.' : 'Countries are shaded from violet, the lowest figure shown, to blue, the highest.'}</span>
                 </p>
-                {listError ? <Notice title={isMarket ? 'The stock indexes did not load' : 'The country data did not load'}>{listError}</Notice> : (
+                {listError ? <Notice title={isMarket ? 'The stock indexes did not load' : 'The country data did not load'} action={again(isMarket ? markets.refresh : countries.refresh)}>{listError}</Notice> : (
                   <div className="world-rows" role="tabpanel">
                     <table className="table">
                       <thead><tr><th>Country</th><th className="r">{isMarket ? '%' : ind?.unit === 'USD' ? 'USD' : ind?.unit ?? ''}</th><th className={isMarket ? undefined : 'r'}>{isMarket ? 'Index' : 'On the year before'}</th></tr></thead>
@@ -624,7 +630,7 @@ export default function WorldView({ meta }: { meta: Meta }) {
                 <div className="world-pick">
                   <Segmented options={['High and medium', 'All'] as const} value={every ? 'All' : 'High and medium'} onChange={(v) => setEvery(v === 'All')} label="Which releases" />
                 </div>
-                {calendar.error && !calendar.data ? <Notice title="The calendar did not load">{calendar.error.message}</Notice> : (
+                {calendar.error && !calendar.data ? <Notice title="The calendar did not load" action={again(calendar.refresh)}>{calendar.error.message}</Notice> : (
                   <div className="world-rows" role="tabpanel">
                     <table className="table">
                       <thead><tr><th>When</th><th>For</th><th>Release</th></tr></thead>
@@ -638,6 +644,7 @@ export default function WorldView({ meta }: { meta: Meta }) {
                         ))}
                       </tbody>
                     </table>
+                    {!calendar.data && <p className="world-none mute">Reading the calendar…</p>}
                     {calendar.data && !listed.length && <p className="world-none mute">No releases left this week at this level.</p>}
                   </div>
                 )}
@@ -709,7 +716,7 @@ export default function WorldView({ meta }: { meta: Meta }) {
               <button type="button" className="btn btn-quiet btn-sm" aria-label="Zoom out" onClick={() => setStep((s) => ({ by: -0.8, n: s.n + 1 }))}>−</button>
             </span>
           </footer>
-          {worldError && <Notice title="The map's outline did not load">{worldError}</Notice>}
+          {worldError && <Notice title="The map's outline did not load" action={again(() => setOutline((n) => n + 1))}>{worldError}</Notice>}
         </div>
       </div>
     </div>

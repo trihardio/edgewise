@@ -52,7 +52,7 @@ function EvidencePanelImpl({ meta, symbol, tf }: { meta: Meta; symbol: string; t
   )
 
   let body
-  if (strategies.error) {
+  if (strategies.error && !strategies.data) {
     body = <Notice title="Strategies didn't load" action={<button type="button" className="btn btn-quiet btn-sm" onClick={strategies.refresh}>Try again</button>}>{strategies.error.message}</Notice>
   } else if (!strategies.data || (!list.data && !list.error)) {
     body = <div className="ev-pad"><Skeleton w={180} h={54} /></div>

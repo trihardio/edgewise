@@ -4,7 +4,7 @@ import { Pencil, Sparkles, SlidersHorizontal, Trash2 } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { api, ApiError, type Bot, type ImproveJob, type Strategy } from '../api'
 import { Collapse, Term } from '../components/ui'
-import { startRun } from '../desk/runs'
+import { startRun, useTagged } from '../desk/runs'
 import { fmtDate, fmtNum, fmtSigned, verdictWord } from '../lib/format'
 import { BotRun } from './BotRun'
 import { DeleteStrategy } from './DeleteStrategy'
@@ -41,7 +41,7 @@ export function StrategyCard({ s, bots, symbol, tf, tz, onOpenResult, onChanged 
   s: Strategy; bots: Bot[] | undefined; symbol: string; tf: string; tz: string
   onOpenResult: (id: string) => void; onChanged: () => void
 }) {
-  const { tune, improve } = useJobs()
+  const { tune } = useJobs()
   const [confirm, setConfirm] = useState<null | 'tune' | 'ai'>(null)
   const [deleting, setDeleting] = useState(false)
   const [editing, setEditing] = useState(false)
@@ -52,10 +52,11 @@ export function StrategyCard({ s, bots, symbol, tf, tz, onOpenResult, onChanged 
   useEffect(() => { setConfirm(null); setError(null) }, [s.path])
   const tuneId = tune[s.path] ?? null
   const job = useJob<ImproveJob>(tuneId ? 'tune:' + tuneId : null, () => api.improveJob(tuneId!))
-  const tuning = job.data?.status === 'running' || (tuneId !== null && !job.data && !job.error)
+  const gone = job.error?.status === 404 // tune jobs live in the backend's memory: a restart ends them
+  const tuning = !gone && (job.data?.status === 'running' || (tuneId !== null && !job.data && !job.error))
   const tuneDone = job.data?.status === 'done'
   useEffect(() => { if (tuneDone) onChanged() }, [tuneDone, onChanged])
-  const runKey = improve[s.path] ?? null
+  const runKey = useTagged('improve:' + s.path)
   const bot = bots?.find((b) => b.id === IMPROVE_BOT)
 
   async function startTune() {
@@ -68,8 +69,7 @@ export function StrategyCard({ s, bots, symbol, tf, tz, onOpenResult, onChanged 
   function startAi() {
     setConfirm(null); setError(null)
     if (!bot) { setError(`The ${IMPROVE_BOT} bot is not in agents/. Reload the screen.`); return }
-    const key = startRun(bot, improveTask(s, s.latest?.id ?? null))
-    setJobs({ improve: { ...getJobs().improve, [s.path]: key } })
+    startRun(bot, improveTask(s, s.latest?.id ?? null), 'improve:' + s.path)
   }
 
   return (
@@ -126,7 +126,8 @@ export function StrategyCard({ s, bots, symbol, tf, tz, onOpenResult, onChanged 
       {tuneId && (
         <div className="ts-tune arrive-fade" aria-live="polite">
           <h3 className="label">Tune (free)</h3>
-          {job.error && !job.data ? <p role="alert" className="ts-err">{job.error.message}</p>
+          {gone && job.data?.status !== 'done' ? <p role="alert" className="ts-err">The backend restarted, and that ended this search. Start it again.</p>
+            : job.error && !job.data ? <p role="alert" className="ts-err">{job.error.message}</p>
             : !job.data || job.data.status === 'running' ? <p className="mute">Searching settings on the in-sample part…</p>
             : job.data.status === 'error' ? <p role="alert" className="ts-err">{job.data.error ?? 'The tune job failed.'}</p>
             : <>
@@ -138,7 +139,7 @@ export function StrategyCard({ s, bots, symbol, tf, tz, onOpenResult, onChanged 
       {runKey !== null && (
         <div className="ts-ai arrive-fade">
           <h3 className="label">Improve with AI</h3>
-          <BotRun runKey={runKey} bots={bots} onDone={onChanged} />
+          <BotRun key={runKey} runKey={runKey} bots={bots} onDone={onChanged} />
         </div>
       )}
     </section>

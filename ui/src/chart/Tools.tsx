@@ -6,7 +6,6 @@ import { UsageMeter } from '../components/UsageMeter'
 import { setState } from '../lib/store'
 import { DrawingBar } from './DrawingBar'
 import { EmojiPicker } from './EmojiPicker'
-import { DrawingDialog } from './DrawingDialog'
 import { clearDrawings, draw, restoreTv, setMagnetMode, setTool, toggleHidden, toggleLocked, toggleMagnet, toggleStay, type Tool } from './drawings'
 import { fav, toggleFav } from './FavBar'
 import {
@@ -214,9 +213,8 @@ export function Tools() {
 
   return (
     <>
-    {/* the selected drawing's floating bar and its settings dialog float over the chart; mounted here with the tools */}
+    {/* the selected drawing's floating bar floats over the chart; mounted here with the tools (its settings: ChartDialogs.tsx) */}
     <DrawingBar />
-    <DrawingDialog />
     <nav className="cv-tools" aria-label="Drawing tools">
       <ToolButton item={CROSS} tool={tool} />
       <GroupSlot sections={LINES} tool={tool} />

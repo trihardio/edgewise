@@ -1,5 +1,7 @@
 import json
 import subprocess
+import threading
+import time
 
 import numpy as np
 import pandas as pd
@@ -502,6 +504,90 @@ def test_mount_ui_only_when_built(tmp_path):
     assert "<h1>terminal</h1>" in c.get("/").text
     assert c.get("/app.js").text == "console.log(1)"
     assert c.get("/api/x").json() == {"x": 1}  # API routes still win over the "/" mount
+    (dist / "assets").mkdir()
+    (dist / "assets" / "index-abc.js").write_text("1")
+    assert c.get("/").headers["cache-control"] == "no-cache"  # an old page would name files a later build no longer has
+    assert "immutable" in c.get("/assets/index-abc.js").headers["cache-control"]
+    assert "immutable" not in c.get("/assets/gone.js").headers.get("cache-control", "")
+
+
+def test_two_askers_share_one_load(monkeypatch):
+    """Leaving a slow Quant tab and coming back used to start the same minute-long job again (2026-12-24)."""
+    monkeypatch.setattr(api, "_cache", {})
+    calls, gate = [], threading.Event()
+
+    def slow():
+        calls.append(1)
+        gate.wait(5)
+        return len(calls)
+
+    got = []
+    askers = [threading.Thread(target=lambda: got.append(api._cached("k", 60, slow))) for _ in range(3)]
+    for t in askers:
+        t.start()
+    time.sleep(0.05)
+    gate.set()
+    for t in askers:
+        t.join(5)
+    assert got == [1, 1, 1] and api._loading == {}
+
+
+def test_who_waited_for_a_failed_load_gets_its_error_and_the_next_asker_tries_again(monkeypatch):
+    monkeypatch.setattr(api, "_cache", {})
+    calls, gate = [], threading.Event()
+
+    def dead():
+        calls.append(1)
+        gate.wait(5)
+        raise DataError("timed out")
+
+    def ask():
+        try:
+            api._cached("k", 60, dead)
+        except DataError as e:
+            got.append(str(e))
+
+    got = []
+    askers = [threading.Thread(target=ask) for _ in range(3)]
+    for t in askers:
+        t.start()
+    time.sleep(0.05)
+    gate.set()
+    for t in askers:
+        t.join(5)
+    assert got == ["timed out"] * 3 and calls == [1] and api._loading == {}
+    assert api._cached("k", 60, lambda: "back") == "back"
+
+
+def test_a_full_cache_keeps_the_answers_that_last_longest(monkeypatch):
+    monkeypatch.setattr(api, "_cache", {})
+    api._cached("countries", 86_400, lambda: 1)
+    for i in range(300):
+        api._cached(("candles", i), 30, lambda: 1)
+    assert "countries" in api._cache and ("candles", 299) in api._cache and len(api._cache) <= 256
+
+
+def test_a_dead_calendar_feed_is_not_asked_again_by_every_poll(client, monkeypatch):
+    calls = []
+
+    def dead():
+        calls.append(1)
+        raise TimeoutError
+
+    monkeypatch.setattr(api.q_calendar, "fetch", dead)
+    first, second = client.get("/api/events").json(), client.get("/api/events").json()
+    assert first["error"] == second["error"] == "The calendar feed did not answer (TimeoutError)." and calls == [1]
+
+
+def test_an_analysis_that_waited_too_long_in_the_queue_says_so(client, monkeypatch):
+    class Busy:
+        def acquire(self, timeout):
+            return False
+
+    monkeypatch.setattr(api, "_analysis_lock", Busy())
+    monkeypatch.setattr(api, "_stock_hits", {})
+    r = client.get("/api/stock/analysis", params={"symbol": "IDX:BBRI"})
+    assert r.status_code == 503 and "Try again in a minute" in r.json()["detail"]
 
 
 # ── unexpected errors ────────────────────────────────────────
@@ -549,17 +635,48 @@ def test_tv_drawings_serves_one_symbol_from_the_newest_export(client, tmp_path, 
     api._tv_cache.update(key=None, data=None)
 
 
-def test_bot_stream_sends_json_lines_and_checks_the_bot(client, monkeypatch):
+def _live(client, key, after=0):
+    for _ in range(200):
+        r = client.get(f"/api/bots/live/{key}", params={"after": after}).json()
+        if r["ended"]:
+            return r
+        time.sleep(0.01)
+    raise AssertionError("the run did not end")
+
+
+def test_a_bot_run_goes_on_when_the_page_leaves(client, monkeypatch):
+    """Reloading the page used to close the run's connection, and that killed the run (2026-12-24)."""
+    gate, cc = threading.Event(), api.claude_cli
+
     def fake(bot_id, task, **kw):
         yield {"type": "start"}
         yield {"type": "step", "kind": "read"}
-        yield {"type": "result", "ok": True, "result": "x", "duration_s": 1.0}
+        gate.wait(5)
+        yield {"type": "result", "ok": True, "result": task, "duration_s": 1.0}
+
+    monkeypatch.setattr(cc, "stream_bot", fake)
+    monkeypatch.setattr(cc, "LIVE", {})
+    assert client.post("/api/bots/nope/start", json={"task": "hi"}).status_code == 404
+    key = client.post("/api/bots/research/start", json={"task": "hi"}).json()["key"]
+    assert [(r["key"], r["bot"], r["task"]) for r in client.get("/api/bots/live").json()["runs"]] == [(key, "research", "hi")]
+    gate.set()
+    run = _live(client, key)
+    assert [e["type"] for e in run["events"]] == ["start", "step", "result"] and run["events"][0]["t"] > 0
+    assert [e["type"] for e in _live(client, key, after=2)["events"]] == ["result"]  # only what is new
+    monkeypatch.setattr(api, "IMPROVE_JOBS", {"a1": {"spec": "strategies/x.yaml", "status": "running"}, "b2": {"spec": "y", "status": "done"}})
+    assert client.get("/api/bots/live").json() == {"runs": [], "improving": [{"key": "a1", "spec": "strategies/x.yaml"}]}
+    assert client.get("/api/bots/live/nope").status_code == 404
+
+
+def test_a_broken_bot_run_ends_with_an_error_event(client, monkeypatch):
+    def fake(bot_id, task, **kw):
+        yield {"type": "start"}
+        raise RuntimeError("boom")
 
     monkeypatch.setattr(api.claude_cli, "stream_bot", fake)
-    r = client.post("/api/bots/research/stream", json={"task": "hi"})
-    assert r.status_code == 200 and r.headers["content-type"].startswith("application/x-ndjson")
-    assert [json.loads(line)["type"] for line in r.text.splitlines()] == ["start", "step", "result"]
-    assert client.post("/api/bots/nope/stream", json={"task": "hi"}).status_code == 404
+    monkeypatch.setattr(api.claude_cli, "LIVE", {})
+    last = _live(client, client.post("/api/bots/research/start", json={"task": "hi"}).json()["key"])["events"][-1]
+    assert last["type"] == "error" and "boom" in last["message"]
 
 
 def _fake_batch(monkeypatch, scores):

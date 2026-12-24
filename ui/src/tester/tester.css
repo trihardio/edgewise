@@ -39,9 +39,9 @@
 
 /* ── the picked strategy ─────────────────────────────────── */
 .ts-card { padding: var(--s3) var(--s4) var(--s2); border-bottom: 1px solid var(--line); display: grid; gap: 6px; grid-template-columns: minmax(0, 1fr); max-height: 42vh; overflow-y: auto; }
-.ts-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--s3); }
-.ts-card-head > :first-child { min-width: 0; }
-.ts-card-head > .ts-actions { flex: none; flex-wrap: nowrap; } /* the four actions stay on one line; the title wraps instead */
+.ts-card-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--s2) var(--s3); }
+.ts-card-head > :first-child { flex: 1 1 260px; min-width: 0; }
+.ts-card-head > .ts-actions { flex: none; flex-wrap: nowrap; } /* the four actions stay on one line, under the title when both do not fit */
 .ts-card-head h2 { font-size: var(--text-lg); font-weight: 600; }
 .ts-card-head p { font-size: var(--text-xs); }
 .ts-card-head .ts-sub { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

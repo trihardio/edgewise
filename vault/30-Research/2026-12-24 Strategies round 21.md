@@ -62,12 +62,13 @@ Each has its own account and a card in the Strategy Tester. Changed versions run
 | Auction Clock | 10.0 | 7.2 since 2022, when bills paid 4.2 |
 | Nine IDX Books, do-not-hold list | 47.0 | 20 to 25 in a normal year; the list adds about 3 |
 | Nine IDX Books | 43.0 | about 20; the twin without the list, there to compare |
+| Taiwan Sales, publication day | 33.8 | on this Mac only, since Rassam's yes (D-242); the same bet as the two other Taiwan accounts |
 | Pump Echo | 81.4 in 176 days | a long shot with 5,000; found on the same months it was tested on |
 
 **Letter E stopped.** The builder of the IDX account found that the exchange's daily summary showed the letter E on 46 stocks on 30 November 2026 and on none since. Without it the list makes 46.2%
 a year in the test, not 47.0%, so the director sales and index changes carry it. Nobody has rebuilt this rerun.
 
-**Not on paper, and why:** Taiwan sales on publication day (built and tested, waits for Rassam: the news site's rules forbid using its information for profit), Report Vote Book
+**Not on paper, and why:** Report Vote Book
 (the next big batch of reports comes in March; build it before then), Malaysia and Hong Kong (Malaysia needs a company list refreshed by hand and a ringgit account), hourly miner
 (adds nothing beside the coin books we have), Grain Flow, Farm Suppliers and Calm, Not Asleep (little more than bills), Small-Coin Carry with a cap (no gain), the slow accounts, the
 bitcoin cycle and Vote Book Plus.

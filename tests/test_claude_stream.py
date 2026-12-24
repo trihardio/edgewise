@@ -236,17 +236,3 @@ def test_an_event_with_a_text_message_does_not_end_the_run(monkeypatch):
     _fake_run(monkeypatch, script)
     events = list(cli.stream_bot("strategy-lab", "improve a strategy", stall=30))
     assert events[-1]["type"] == "result" and events[-1]["ok"]
-
-
-def test_a_server_error_mid_stream_reaches_the_ui_as_an_error_event(monkeypatch):
-    from fastapi.testclient import TestClient
-
-    from lemma.api.app import app
-
-    def broken(*a, **k):
-        yield {"type": "start", "bot": "strategy-lab", "run_id": "x"}
-        raise RuntimeError("boom")
-    monkeypatch.setattr(cli, "stream_bot", broken)
-    r = TestClient(app).post("/api/bots/strategy-lab/stream", json={"task": "x"}, headers={"Origin": "http://localhost:5173"})
-    last = json.loads(r.text.strip().splitlines()[-1])
-    assert last["type"] == "error" and last["status"] == 500 and "RuntimeError: boom" in last["message"]

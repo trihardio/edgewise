@@ -174,7 +174,7 @@ export function LevelsChart({ symbol, tf, levels, structure = false }: { symbol:
       <div className="rep-chart-body">
         <div className="rep-chart-pane">
           {q.error && !candles ? (
-            <Notice title={`${tickerOf(symbol)} ${tf} bars didn't load`}>{q.error.message}</Notice>
+            <Notice title={`${tickerOf(symbol)} ${tf} bars didn't load`} action={<button type="button" className="btn btn-quiet btn-sm" onClick={q.refresh}>Try again</button>}>{q.error.message}</Notice>
           ) : !candles ? <Skeleton h={300} /> : <div ref={box} className="rep-chart-canvas" data-structure={structure || undefined} />}
         </div>
         {levels.length > 0 && (

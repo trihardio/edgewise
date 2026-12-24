@@ -9,13 +9,13 @@ export function TextDialog() {
   const [value, setValue] = useState('')
   useEffect(() => { setValue(ask?.value ?? '') }, [ask])
 
-  const close = () => draw.set({ textAsk: null })
+  const close = () => draw.set({ textAsk: null, ...(ask && !ask.id ? afterDrawing() : {}) }) // Cancel puts the Text tool down too
   const commit = () => {
     const text = value.trim()
     if (ask && text) {
       if (ask.id) updateDrawing(getState().symbol, ask.id, { text })
-      else draw.set({ ...afterDrawing(), selected: addDrawing(getState().symbol, { kind: 'shape', shape: 'text', pts: [ask.anchor], text }) })
-    } else if (ask && !ask.id) draw.set(afterDrawing())
+      else draw.set({ selected: addDrawing(getState().symbol, { kind: 'shape', shape: 'text', pts: [ask.anchor], text }) })
+    }
     close()
   }
 

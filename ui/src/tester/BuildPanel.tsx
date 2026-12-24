@@ -6,10 +6,9 @@ import { useMemo, useRef, useState } from 'react'
 import { api, useQuery, type Bot, type Strategy } from '../api'
 import { Select } from '../components/Select'
 import { Collapse, Info } from '../components/ui'
-import { startRun } from '../desk/runs'
+import { startRun, useTagged } from '../desk/runs'
 import { verdictWord } from '../lib/format'
 import { BotRun } from './BotRun'
-import { setJobs, useJobs } from './jobs'
 import { GROUPS, KIND_LABEL } from './StrategyList'
 import { BUILD_BOT, FORECAST, buildTask, nextVersion, reworkTask, type RunRef, type SaveMode } from './tasks'
 
@@ -26,7 +25,7 @@ const day = (unixS: number) => new Date(unixS * 1000).toLocaleDateString('en-GB'
 export function BuildPanel({ bots, strategies, onChanged }: {
   bots: Bot[] | undefined; strategies: Strategy[] | undefined; onChanged: () => void
 }) {
-  const { build } = useJobs()
+  const build = useTagged('build')
   const [from, setFrom] = useState('') // '' = describe a new strategy
   const [save, setSave] = useState<SaveMode>('replace')
   const [name, setName] = useState('')
@@ -77,7 +76,7 @@ export function BuildPanel({ bots, strategies, onChanged }: {
   function go() {
     setConfirm(false); setError(null)
     if (!bot) { setError(`The ${BUILD_BOT} bot is not in agents/. Reload the screen.`); return }
-    setJobs({ build: startRun(bot, base ? reworkTask(base, save, chosen, text, name) : buildTask(text)) })
+    startRun(bot, base ? reworkTask(base, save, chosen, text, name) : buildTask(text), 'build')
   }
 
   return (

@@ -30,7 +30,9 @@ export interface PlanState {
   gaps: string[]
   plan: Plan | undefined // undefined while typing or when something is missing
   error: string | undefined // the backend's reason, e.g. a target on the wrong side
+  down: boolean // the error is the backend's own (stopped, stuck or failing), not about these numbers
   loading: boolean
+  refresh: () => void
 }
 
 export function usePlan(symbol: string): PlanState {
@@ -52,6 +54,8 @@ export function usePlan(symbol: string): PlanState {
     draft, equity, gaps: planGaps(draft, equity),
     plan: settled && !q.error ? q.data : undefined,
     error: settled ? q.error?.message : undefined,
+    down: settled && !!q.error && (q.error.status <= 0 || q.error.status >= 500),
     loading: liveKey !== null && (!settled || (q.loading && !q.data)),
+    refresh: q.refresh,
   }
 }

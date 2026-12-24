@@ -18,10 +18,12 @@ export function FileEditor({ path, open = true, onClose, onSaved }: { path: stri
   const [busy, setBusy] = useState(false)
   const [note, setNote] = useState<string | null>(null)
 
-  useEffect(() => {
+  const load = () => {
+    setProblem(null)
     api.agentFile(path).then((f) => { setFile(f); setText(f.text) },
       (e) => setProblem(e instanceof ApiError ? e : new ApiError(String(e), 0)))
-  }, [path])
+  }
+  useEffect(load, [path])
 
   const dirty = file !== null && text !== file.text
   const save = async () => {
@@ -63,6 +65,7 @@ export function FileEditor({ path, open = true, onClose, onSaved }: { path: stri
             {problem && (
               <div className="fe-problem" role="alert">
                 <p>{problem.message}</p>
+                {!file && <button type="button" className="btn btn-quiet btn-sm" onClick={load}>Try again</button>}
                 {problem.errors.length > 0 && <ul>{problem.errors.map((x) => <li key={x} className="num">{x}</li>)}</ul>}
               </div>
             )}

@@ -50,6 +50,9 @@ test('his own trades come first and show before the bots\' book has loaded', () 
   const both = joinBooks(bots, mine)!
   assert.deepEqual(both.positions.map((p) => [p.id, !!p.hand]), [['a', true], ['b', false]])
   assert.equal(both.accounts.crypto.equity, 1000 + 20 - 50 + 5 + 5) // one balance, both results
+  const closed = (id: string, at: number) => ({ ...pos({ id }), closed: at }) as unknown as PaperBook['trades'][number]
+  const done = joinBooks({ ...bots, trades: [closed('d', 9), closed('e', 7)] }, { ...mine, trades: [closed('c', 8)] })!
+  assert.deepEqual(done.trades.map((t) => [t.id, !!t.hand]), [['d', false], ['c', true], ['e', false]]) // his stays marked among the bots'
 })
 
 test('an auto-made position has the numbers a hand-drawn one shows', () => {

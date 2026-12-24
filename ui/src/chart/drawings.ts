@@ -6,7 +6,7 @@ import { marketOf } from '../lib/format'
 import { EMPTY_PLAN, getState, setPlan, setState, subscribe as onStore, type PlanDraft } from '../lib/store'
 import { cleanDrawing, cleanStyle, resolveStyle, shownOn, styleKey, type Style, type StyleKey, type Vis } from './drawstyle'
 import { placeBox } from './geometry'
-import { createStore, isNum, newId, readJson, writeJson } from './mini'
+import { createStore, isNum, newId, readJson, takeIn } from './mini'
 import { prefs, rangeKey, rangesShown, setRanges, type CandleRange } from './prefs'
 import { TV_DEFAULTS } from './tvpresets'
 
@@ -52,7 +52,7 @@ export interface ShapeDraft { tool: ShapeTool; pts: Anchor[]; cursor: Anchor | n
 export interface TextAsk { id: string | null; anchor: Anchor; value: string } // the text box open for a new or existing text
 export type EditTab = 'inputs' | 'style' | 'text' | 'coords' | 'vis'
 /** The settings dialog: which drawing (or the position box), the tab, and the drawing as it was, for Cancel. */
-export interface Edit { id: string; tab: EditTab; orig: Drawing | null; origPos: Partial<Style> | null; origPlan?: { entry: string; stop: string; targets: string[] } }
+export interface Edit { id: string; tab: EditTab; orig: Drawing | null; origPos: Partial<Style> | null; origPlan?: { entry: string; stop: string; targets: string[] }; at: number } // `at`: when it opened
 
 export const POSITION = 'position' // the selection id of the plan's box
 export const RANGE_SEL = 'range:' // a selected candle range is this and its id (prefs.ts ranges)
@@ -106,7 +106,10 @@ function load(): Pick<DrawState, 'drawings' | 'boxes' | 'magnet' | 'magnetMode' 
 
 export const draw = createStore<DrawState>(
   { ...load(), cmdMagnet: false, tool: 'cursor', selected: null, hover: null, draft: null, measure: null, shapeDraft: null, textAsk: null, emoji: '🙂', edit: null },
-  (s) => writeJson(KEY, { v: 1, drawings: s.drawings, boxes: s.boxes, magnet: s.magnet, magnetMode: s.magnetMode, stay: s.stay, locked: s.locked, pos: s.pos, hidden: s.hidden, tvGone: s.tvGone, tvTaken: s.tvTaken }),
+  {
+    key: KEY, pick: (s) => ({ v: 1, drawings: s.drawings, boxes: s.boxes, magnet: s.magnet, magnetMode: s.magnetMode, stay: s.stay, locked: s.locked, pos: s.pos, hidden: s.hidden, tvGone: s.tvGone, tvTaken: s.tvTaken }),
+    read: load,
+  },
 )
 
 // ── style ────────────────────────────────────────────────────────────────────
@@ -169,8 +172,9 @@ export const afterDrawing = (): Partial<DrawState> => (draw.get().stay ? {} : { 
 // had (Rassam, 2026-12-20; until then undo never changed the symbol). An interval change alone is not a step.
 const UNDO_DEPTH = 100
 type Pos = Pick<PlanDraft, 'side' | 'entry' | 'stop' | 'targets'>
-// tvTaken goes with the drawings: a copy must show again wherever the drawing made from it is undone
-type Snap = Pick<DrawState, 'drawings' | 'boxes' | 'tvTaken'> & { ranges: Record<string, CandleRange[]>; pos: Record<string, Pos>; key: string; symbol: string; tf: string }
+// tvTaken goes with the drawings: a copy must show again wherever the drawing made from it is undone; and tvGone, so undoing
+// Remove drawings brings the copies back too
+type Snap = Pick<DrawState, 'drawings' | 'boxes' | 'tvTaken' | 'tvGone'> & { ranges: Record<string, CandleRange[]>; pos: Record<string, Pos>; key: string; symbol: string; tf: string }
 type Step = { snap: Snap; at: number } // `at`: when it went on the stack, to order it against symbol changes
 const undoStack: Step[] = [], redoStack: Step[] = []
 function snap(): Snap {
@@ -178,13 +182,18 @@ function snap(): Snap {
   for (const [sym, p] of Object.entries(getState().plans)) {
     if (p.entry || p.stop || p.targets.some(Boolean)) pos[sym] = { side: p.side, entry: p.entry, stop: p.stop, targets: p.targets }
   }
-  const { drawings, boxes, tvTaken } = draw.get()
-  return { drawings, boxes, tvTaken, ranges: prefs.get().ranges, pos, key: JSON.stringify(pos), symbol: getState().symbol, tf: getState().tf }
+  const { drawings, boxes, tvTaken, tvGone } = draw.get()
+  return { drawings, boxes, tvTaken, tvGone, ranges: prefs.get().ranges, pos, key: JSON.stringify(pos), symbol: getState().symbol, tf: getState().tf }
 }
 let lastChange = 0, replaying = false, seen = snap()
 function onChange() {
   const cur = snap()
-  if (cur.drawings === seen.drawings && cur.boxes === seen.boxes && cur.tvTaken === seen.tvTaken && cur.ranges === seen.ranges && cur.key === seen.key && cur.symbol === seen.symbol) { seen = cur; return }
+  if (globalThis.event?.type === 'storage') { // another window's change (mini.ts, lib/store.ts): no step here, and the steps take it in, or ⌘Z would undo it too
+    for (const st of [...undoStack, ...redoStack]) st.snap = takeIn(st.snap, seen, cur, ['drawings', 'boxes', 'tvTaken', 'tvGone', 'ranges', 'pos'])
+    seen = cur
+    return
+  }
+  if (cur.drawings === seen.drawings && cur.boxes === seen.boxes && cur.tvTaken === seen.tvTaken && cur.tvGone === seen.tvGone && cur.ranges === seen.ranges && cur.key === seen.key && cur.symbol === seen.symbol) { seen = cur; return }
   if (!replaying) {
     const now = Date.now(), moved = cur.symbol !== seen.symbol
     if (moved || now - lastChange > 500) { undoStack.push({ snap: seen, at: now }); if (undoStack.length > UNDO_DEPTH) undoStack.shift() }
@@ -202,7 +211,7 @@ function replay(from: Step[], to: Step[]): boolean {
   to.push({ snap: snap(), at: Date.now() })
   replaying = true
   prefs.set({ ranges: step.snap.ranges })
-  draw.set({ drawings: step.snap.drawings, boxes: step.snap.boxes, tvTaken: step.snap.tvTaken, selected: null, draft: null, shapeDraft: null })
+  draw.set({ drawings: step.snap.drawings, boxes: step.snap.boxes, tvTaken: step.snap.tvTaken, tvGone: step.snap.tvGone, selected: null, draft: null, shapeDraft: null })
   const { side, entry, stop, targets } = EMPTY_PLAN // a symbol with no position in the step: its prices emptied
   for (const sym of new Set([...Object.keys(seen.pos), ...Object.keys(step.snap.pos)])) setPlan(sym, step.snap.pos[sym] ?? { side, entry, stop, targets })
   if (step.snap.symbol !== getState().symbol) setState({ symbol: step.snap.symbol, tf: step.snap.tf })
@@ -292,13 +301,13 @@ export function openEditor(id: string, tab?: EditTab) {
   if (id === POSITION) {
     const plan = getState().plans[symbol()]
     const side = plan?.side ?? 'long'
-    draw.set({ selected: id, edit: { id, tab: tab ?? 'inputs', orig: null, origPos: draw.get().pos[side] ?? {}, origPlan: plan ? { entry: plan.entry, stop: plan.stop, targets: plan.targets } : undefined } })
+    draw.set({ selected: id, edit: { id, tab: tab ?? 'inputs', orig: null, origPos: draw.get().pos[side] ?? {}, origPlan: plan ? { entry: plan.entry, stop: plan.stop, targets: plan.targets } : undefined, at: Date.now() } })
     return
   }
   const d = findDrawing(id)
   if (!d) return
   const k = styleKey(d)
-  draw.set({ selected: id, edit: { id, tab: tab ?? (k === 'text' ? 'text' : k === 'emoji' ? 'coords' : 'style'), orig: d, origPos: null } })
+  draw.set({ selected: id, edit: { id, tab: tab ?? (k === 'text' ? 'text' : k === 'emoji' ? 'coords' : 'style'), orig: d, origPos: null, at: Date.now() } })
 }
 /** Ok keeps what the dialog changed; Cancel puts the drawing back as it was when the dialog opened. */
 export function closeEditor(keep: boolean) {
@@ -306,12 +315,16 @@ export function closeEditor(keep: boolean) {
   if (!e) return
   draw.set({ edit: null })
   if (keep) return
+  replaying = true // Cancel is no step of its own: it takes the dialog's steps back, so ⌘Z goes to the change before it opened
   if (e.orig) { const orig = e.orig; setList(listOf().map((d) => (d.id === orig.id ? orig : d))) }
   if (e.id === POSITION) {
     const side = getState().plans[symbol()]?.side ?? 'long'
     draw.set({ pos: { ...draw.get().pos, [side]: e.origPos ?? {} } })
     if (e.origPlan) setPlan(symbol(), e.origPlan)
   }
+  replaying = false
+  while (undoAt() > e.at) undoStack.pop()
+  lastChange = 0
 }
 
 // ── templates: Rassam's TradingView ones (tvpresets.ts) and the ones saved here ──
@@ -333,7 +346,7 @@ function loadTemplates(): Partial<Record<StyleKey, Record<string, SavedTemplate>
   }
   return out
 }
-export const templates = createStore(loadTemplates(), (s) => writeJson(TPL_KEY, s))
+export const templates = createStore(loadTemplates(), { key: TPL_KEY, pick: (s) => s, read: loadTemplates })
 export function saveTemplate(key: StyleKey, name: string, t: SavedTemplate) {
   templates.set({ [key]: { ...templates.get()[key], [name.trim()]: t } })
 }

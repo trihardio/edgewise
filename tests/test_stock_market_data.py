@@ -84,3 +84,33 @@ def test_idx_daily_drops_no_trade_filler_rows_only():
     assert list(out.index) == [idx[0], idx[2], idx[3]]  # flat + no volume goes; zero volume with a range stays
     assert len(_drop_idx_filler(df, "IDX", "1h")) == 4  # intraday untouched (09:00 bars have prices, no volume)
     assert len(_drop_idx_filler(df, "BINANCE", "1d")) == 4
+
+
+def test_with_yahoo_out_of_reach_the_queue_shares_one_failure(monkeypatch):
+    """yfinance asks for its cookie under one lock, up to 30 s a try: a list of stocks waited that long for each in turn."""
+    import logging
+    import sys
+    import time
+    from concurrent.futures import ThreadPoolExecutor
+
+    from lemma.data import market
+
+    calls = []
+
+    def download(ticker, **_):
+        calls.append(ticker)
+        time.sleep(0.2)  # the other threads queue behind this one
+        logging.getLogger("yfinance").error(f"['{ticker}']: Timeout('Failed to perform, curl: (28) Connection timed out')")
+        return pd.DataFrame()
+
+    def ask(i):
+        with pytest.raises(market.SourceDown):
+            market._yfinance(f"T{i}.JK", "1d", None, None)
+
+    monkeypatch.setitem(sys.modules, "yfinance", SimpleNamespace(download=download))
+    monkeypatch.setattr(market, "_yahoo", {"up": True, "failed": (0.0, "")})
+    ask(0)
+    assert market._yahoo["up"] is False
+    with ThreadPoolExecutor(8) as ex:
+        list(ex.map(ask, range(1, 9)))
+    assert len(calls) == 2  # the one that found out, and one try for the eight behind it

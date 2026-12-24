@@ -27,7 +27,7 @@ from typing import Any
 import pandas as pd
 import yaml
 
-from lemma.data.heatmap import ROOT, load_universe
+from lemma.data.heatmap import ROOT, download, load_universe
 from lemma.screener import Lazy
 from lemma.ta.indicators import atr
 from lemma.ta.volatility import yang_zhang
@@ -53,21 +53,13 @@ def yf_symbol(market: str, ticker: str) -> str:
 
 
 def fetch(yf_symbols: list[str]) -> pd.DataFrame:
-    import yfinance as yf
-
-    logging.getLogger("yfinance").setLevel(logging.CRITICAL)  # it logs every delisted ticker
-    return yf.download(yf_symbols, period="1y", interval="1d", group_by="ticker", auto_adjust=True,
-                       progress=False, threads=True)
+    return download(yf_symbols, period="1y", interval="1d", auto_adjust=True)
 
 
 def fetch_live(yf_symbols: list[str]) -> pd.DataFrame:
-    """The last two sessions in 1-minute bars, one batched download. Two, because before the open "1d" is empty and
+    """The last two sessions in 1-minute bars, a batched download. Two, because before the open "1d" is empty and
     the last session's close is exactly what Yahoo's daily bars are often missing then."""
-    import yfinance as yf
-
-    logging.getLogger("yfinance").setLevel(logging.CRITICAL)
-    return yf.download(yf_symbols, period="2d", interval="1m", group_by="ticker", auto_adjust=False,
-                       progress=False, threads=True)
+    return download(yf_symbols, period="2d", interval="1m", auto_adjust=False)
 
 
 def session_bar(minutes: pd.DataFrame, tz: str) -> dict[str, Any] | None:

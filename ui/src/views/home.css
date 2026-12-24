@@ -127,8 +127,8 @@
 
 /* stats: three columns of four, filled top to bottom like Stockbit's */
 .qp-stats {
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(4, auto); grid-auto-flow: column;
-  column-gap: var(--s3); padding: var(--s2) var(--s4) var(--s3); border-top: 1px solid var(--line);
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(6, auto); grid-auto-flow: column;
+  column-gap: var(--gutter); padding: var(--s2) var(--s4) var(--s3); border-top: 1px solid var(--line);
 }
 .qp-stat { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s1); min-width: 0; padding: 3px 0; font-size: var(--text-sm); cursor: default; }
 .qp-stat dt { color: var(--faint); white-space: nowrap; }
@@ -153,7 +153,7 @@
 .qp-lv { display: grid; grid-template-columns: 88px 64px minmax(0, 1fr); gap: var(--s2); align-items: baseline; padding: 3px var(--s4); font-size: var(--text-sm); }
 .qp-lv + .qp-lv { border-top: 1px solid var(--line); }
 .qp-lv-dist { color: var(--faint); text-align: right; }
-.qp-lv-label { color: var(--mute); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.qp-lv-label { color: var(--mute); }
 .qp-lv-last { background: var(--accent-wash); box-shadow: inset 2px 0 0 var(--accent); }
 .qp-lv-last b { font-weight: 600; color: var(--accent); }
 .qp-lv-last .qp-lv-dist { color: var(--accent); }
@@ -176,7 +176,6 @@
   .home-open.wl-row { grid-template-columns: minmax(0, 1fr) 36px auto; column-gap: 6px; } /* a narrower small chart, never none */
   .wl-spark { width: 36px; }
   .qp-lv { grid-template-columns: 76px 58px minmax(0, 1fr); }
-  .qp-stats { column-gap: var(--s4); grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(6, auto); } /* two columns: in three, BTC prices were cut */
   .qp-hist { font-size: var(--text-xs); }
   .qp-hist th, .qp-hist td { padding-left: 4px; padding-right: 4px; } /* :first/:last-child keep the 16px edges */
 }

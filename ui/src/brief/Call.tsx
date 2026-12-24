@@ -96,7 +96,7 @@ function Simulation({ open, onClose }: { open: boolean; onClose: () => void }) {
         </h2>
         <button type="button" className="btn btn-quiet btn-sm" onClick={() => ref.current?.close()}>Close</button>
       </header>
-      {!s ? (q.error ? <Notice title="The simulation did not run">{q.error.message}</Notice> : <BotWait bot="backtest" move="compute" title="Running the simulation" tight />) : (
+      {!s ? (q.error ? <Notice title="The simulation did not run" action={<button type="button" className="btn btn-quiet btn-sm" onClick={q.refresh}>Try again</button>}>{q.error.message}</Notice> : <BotWait bot="backtest" move="compute" title="Running the simulation" tight />) : (
         <>
           <p className="mute num selectable">{fmtNum(s.paths, 0)} paths · next {s.days} sessions · from {fmtNum(s.close, 2)} ({shortDate(s.date)})</p>
           <Fan s={s} />

@@ -2,7 +2,7 @@
 // each graded as a trade with its risk (src/lemma/screener/scan.py). Plain code on free data, no AI. Paper only.
 import { ChartCandlestick, ChevronRight, Play, X } from 'lucide-react'
 import { useEffect, useRef, useState, type MouseEvent } from 'react'
-import { api, useQuery, type Grade, type Meta, type MoverRow, type ScanJob, type ScanKind, type ScanRow, type ScanToday, type ScreenerGroup, type SizeTest, type TodayRow } from '../api'
+import { api, ApiError, useQuery, type Grade, type Meta, type MoverRow, type ScanJob, type ScanKind, type ScanRow, type ScanToday, type ScreenerGroup, type SizeTest, type TodayRow } from '../api'
 import { Dialog } from '../chart/Dialog'
 import { Collapse, Info, Notice, Segmented, Term } from '../components/ui'
 import { fmtNum, fmtPrice, tickerOf } from '../lib/format'
@@ -279,15 +279,17 @@ export function ScanDialog({ open, onClose, meta, focus }: {
   const [todayErr, setTodayErr] = useState<string | null>(null)
   useEffect(() => { if (focus) setShow('Now') }, [focus])
   const [job, setJob] = useState<ScanJob | null>(null)
-  const [error, setError] = useState<string | null>(null)
+  const [error, setError] = useState<{ title: string; text: string } | null>(null)
+  const missed = useRef(0) // polls in a row without an answer
   const current = useRef(key)
   current.current = key
+  const fail = (title: string) => (e: Error) => { if (current.current === key) setError({ title, text: e.message }) }
 
   useEffect(() => { // the last scan of this market and kind, so the popup opens on a result
     if (!open) return
-    setJob(null); setError(null)
+    setJob(null); setError(null); missed.current = 0
     if (pumps) return
-    api.scanLatest(market, kind).then((j) => { if (current.current === key) setJob(j) }).catch(() => {})
+    api.scanLatest(market, kind).then((j) => { if (current.current === key) setJob(j) }).catch(fail('The last scan did not load'))
   }, [open, key]) // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => { // Today: read now, then once a minute while it is shown (the Setup Watch adds scans in the background)
@@ -296,7 +298,7 @@ export function ScanDialog({ open, onClose, meta, focus }: {
     const read = () => api.scanToday(market, kind, show === 'Yesterday' ? 1 : 0)
       .then((d) => { if (live && current.current === key) { setToday(d); setTodayErr(null) } })
       .catch((e: Error) => { if (live) setTodayErr(e.message) })
-    setToday(null); void read()
+    setToday(null); setTodayErr(null); void read()
     const id = setInterval(read, 60_000)
     return () => { live = false; clearInterval(id) }
   }, [open, show, key]) // eslint-disable-line react-hooks/exhaustive-deps
@@ -305,17 +307,27 @@ export function ScanDialog({ open, onClose, meta, focus }: {
   useEffect(() => {
     if (!open || !job || !running) return
     const t = setTimeout(() => {
-      api.scanGet(job.job_id).then((j) => { if (current.current === key) setJob(j) })
-        .catch((e: Error) => setError(e.message))
+      api.scanGet(job.job_id).then((j) => {
+        if (current.current !== key) return
+        if (missed.current) setError(null)
+        missed.current = 0
+        setJob(j)
+      }).catch((e: Error) => { // the scan has its own process and outlives a backend restart: keep asking, unless it is gone
+        if (current.current !== key) return
+        const gone = e instanceof ApiError && e.status === 404
+        if (gone || ++missed.current > 3) fail('No news from the scan')(e)
+        setJob((j) => (j && !gone ? { ...j } : null))
+      })
     }, POLL_MS)
     return () => clearTimeout(t)
   }, [open, job, running, key])
 
   const run = () => {
     setError(null)
+    if (past) setShow('Now') // the progress shows there
     api.scanStart(market, kind).then(({ job_id }) => api.scanGet(job_id))
       .then((j) => { if (current.current === key) setJob(j) })
-      .catch((e: Error) => setError(e.message))
+      .catch(fail('The scan did not start'))
   }
 
   const res = job?.status === 'done' ? job.result : undefined
@@ -359,7 +371,7 @@ export function ScanDialog({ open, onClose, meta, focus }: {
           }} />
         ) : null}
         {pumps || !past ? (<>
-        {error ? <Notice title="The scan did not start">{error}</Notice> : null}
+        {error ? <Notice title={error.title}>{error.text}</Notice> : null}
         {running && p ? (
           <div className="scn-wait" role="status">
             <p>{p.total ? `Checked ${p.done} of ${p.total} symbols` : 'Loading bars'}{p.total ? <span className="mute"> · {p.stage}</span> : null}</p>

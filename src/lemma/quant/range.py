@@ -24,7 +24,7 @@ import numpy as np
 import pandas as pd
 
 from lemma.data.market import DataError
-from lemma.quant.data import closes
+from lemma.quant.data import closes, whole_days
 
 # key → (name, Yahoo price symbol, Yahoo implied-vol index or None, first usable date, exchange tz, local close h:m)
 # NQ/ES are the whole Globex session (overnight included); NDX/SPX are the cash index, so their bar is the regular
@@ -72,6 +72,7 @@ def ohlc(yahoo: str) -> pd.DataFrame:
     d = yf.Ticker(yahoo).history(period="max", auto_adjust=False)[["Open", "High", "Low", "Close"]].dropna()
     if d.empty:
         raise DataError(f"Yahoo returned no daily bars for {yahoo}.")
+    d = whole_days(yahoo, d)
     d.index = pd.DatetimeIndex(d.index).tz_localize(None).normalize()
     d = d[~d.index.duplicated(keep="last")].astype(float)
     with _lock:

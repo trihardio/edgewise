@@ -18,6 +18,7 @@ const WINDOWS = [{ key: 1, label: '1 min' }, { key: 4, label: '4 min' }] as cons
 const LADDER = 8
 const ROWS = 16
 const REDRAW_MS = 250 // at most four redraws a second
+const SILENT_MS = 20_000 // these books change many times a second: this long without a message is a dead socket (after sleep, say)
 const HEAT_H = 340
 const WINDOW_COLS = 240 // grid columns across the heat map: 1 min of 250 ms, or 4 min of 1 s
 
@@ -44,27 +45,34 @@ function useFlow(symbol: string, venue: Venue) {
     const urls = streamUrls(symbol, venue)
     if (!urls) { setState('blocked'); return }
     let stopped = false, got = false, fails = 0
+    const up = urls.map(() => false), heard = urls.map(() => Date.now())
     const sockets: (WebSocket | null)[] = urls.map(() => null)
     const timers: number[] = []
     const connect = (i: number) => {
       const ws = new WebSocket(urls[i])
       sockets[i] = ws
+      heard[i] = Date.now()
       ws.onmessage = (e) => {
+        heard[i] = Date.now()
         const p = parseMessage(String(e.data), Date.now())
         if (!p) return
-        if (!got) { got = true; fails = 0; setState('live') }
+        if (!up[i]) { up[i] = got = true; fails = 0; if (up.every(Boolean)) setState('live') }
         if (p.kind === 'book') store.onBook(p.book); else store.onTrade(p.trade)
       }
       ws.onclose = () => {
         if (stopped) return
         store.gap()
+        up[i] = false
         fails += 1
         setState(got || fails < 3 ? 'reconnecting' : 'blocked') // never connected after three tries: the network or country refuses Binance
         timers.push(window.setTimeout(() => connect(i), 3000))
       }
     }
     urls.forEach((_, i) => connect(i))
-    const clock = window.setInterval(() => { if (!document.hidden) setNow(Date.now()) }, REDRAW_MS)
+    const clock = window.setInterval(() => {
+      if (!document.hidden) setNow(Date.now())
+      sockets.forEach((s, i) => { if (Date.now() - heard[i] > SILENT_MS) s?.close() }) // onclose then connects again
+    }, REDRAW_MS)
     return () => { stopped = true; window.clearInterval(clock); timers.forEach(window.clearTimeout); sockets.forEach((s) => s?.close()) }
   }, [symbol, venue, store])
   return { store, state, now }

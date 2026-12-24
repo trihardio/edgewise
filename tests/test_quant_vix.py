@@ -30,6 +30,22 @@ def test_stats_on_constant_vol_market():
     assert [h["handle"] for h in s["handles"]] == ["20-25"]
 
 
+def test_a_missing_minor_index_does_not_blank_the_vix_panels(monkeypatch):
+    idx = pd.bdate_range("2020-01-01", periods=400)
+    down = {"^SKEW", "^VVIX"}
+
+    def closes(symbol):
+        if symbol in down:
+            raise DataError("Yahoo returned no daily bars")
+        return pd.Series(20 + np.sin(np.arange(400.0) + len(symbol)), idx)
+    monkeypatch.setattr(vix, "closes", closes)
+    out = vix.build()
+    assert "SKEW" not in out["now"] and out["now"]["VIX9D"] and out["series"]["VVIX"] == [] and out["series"]["VIX"]
+    down.add("^VIX3M")  # the term structure needs this one
+    with pytest.raises(DataError):
+        vix.build()
+
+
 def test_gex_sign_follows_the_dealer_assumption():
     k, t, iv, oi = np.array([100.0]), np.array([30 / 365]), np.array([0.2]), np.array([1000.0])
     assert gex.dollar_gex(100, k, t, iv, oi, np.array([1.0]))[0] > 0  # dealer long the call

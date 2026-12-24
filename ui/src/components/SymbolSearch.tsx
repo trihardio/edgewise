@@ -1,6 +1,6 @@
 // ⌘K symbol search: filters the watchlist as you type, then the venues' own lists (GET /api/symbols: Binance and
 // Bybit spot and .P perpetuals, LQ45, S&P 500), then opens other symbols as typed.
-import { useEffect, useState, type KeyboardEvent } from 'react'
+import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
 import { api, useQuery, type Meta } from '../api'
 import { Dialog } from '../chart/Dialog'
 import { addSymbol, getUi, PREFIXES, replaceSymbol, setUi, venueOf, watchOrder } from '../chart/state'
@@ -58,15 +58,17 @@ export function SymbolSearch({ meta }: { meta: Meta }) {
   const extras = useStore((s) => s.extraSymbols)
   const [text, setText] = useState('')
   const [active, setActive] = useState(0)
+  const [waiting, setWaiting] = useState<'open' | 'add' | null>(null) // Enter was pressed before the symbol lists answered
 
   useEffect(() => {
+    setWaiting(null)
     if (!open) return
     setText(getUi().searchSeed)
     setUi({ searchSeed: '' })
     setActive(0)
   }, [open])
 
-  const { options, problem } = useSymbolOptions(text, open, watchOrder(meta, extras), meta)
+  const { options, problem, settled } = useSymbolOptions(text, open, watchOrder(meta, extras), meta)
   const sel = Math.min(active, options.length - 1)
   const close = () => setState({ searchOpen: false, searchAdd: false, searchReplace: null })
   const choose = (o: Option, add: boolean) => {
@@ -75,13 +77,20 @@ export function SymbolSearch({ meta }: { meta: Meta }) {
     setState({ symbol: o.symbol, searchOpen: false, searchAdd: false, searchReplace: null })
   }
 
+  // the answer that Enter waited for: until then the top row may be a guess at the wrong market (AMD as IDX:AMD)
+  useEffect(() => { if (open && waiting && settled) { setWaiting(null); if (options[0]) choose(options[0], waiting === 'add') } })
+  const list = useRef<HTMLUListElement>(null)
+  useEffect(() => { list.current?.children[sel]?.scrollIntoView({ block: 'nearest' }) }, [sel])
+
   const onKey = (e: KeyboardEvent) => {
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
       e.preventDefault()
+      setWaiting(null)
       if (options.length) setActive((sel + (e.key === 'ArrowDown' ? 1 : -1) + options.length) % options.length)
     } else if (e.key === 'Enter' && options[sel]) {
       e.preventDefault()
-      choose(options[sel], e.shiftKey)
+      if (!settled && sel === 0 && !options[0].known) setWaiting(e.shiftKey ? 'add' : 'open')
+      else choose(options[sel], e.shiftKey)
     }
   }
 
@@ -93,8 +102,8 @@ export function SymbolSearch({ meta }: { meta: Meta }) {
           role="combobox" aria-expanded={options.length > 0} aria-controls="ss-list"
           aria-activedescendant={options[sel] ? `ss-opt-${sel}` : undefined}
           placeholder="BBRI, NVDA, BTCUSDT.P, or BYBIT:ETHUSDT" value={text}
-          onChange={(e) => { setText(e.target.value); setActive(0) }} onKeyDown={onKey} />
-        <ul id="ss-list" role="listbox" aria-label="Matches" className="ss-list">
+          onChange={(e) => { setText(e.target.value); setActive(0); setWaiting(null) }} onKeyDown={onKey} />
+        <ul id="ss-list" ref={list} role="listbox" aria-label="Matches" className="ss-list">
           {options.map((o, i) => (
             <li key={o.symbol} id={`ss-opt-${i}`} role="option" aria-selected={i === sel} className="ss-opt"
               onMouseMove={() => setActive(i)} onClick={(e) => choose(o, e.shiftKey)}>
@@ -104,6 +113,7 @@ export function SymbolSearch({ meta }: { meta: Meta }) {
           ))}
         </ul>
         {problem && <p className="ss-msg">{problem}</p>}
+        {waiting && <p className="ss-msg mute" role="status">Looking up {text.trim().toUpperCase()}</p>}
         {!problem && !options.length && <p className="ss-msg mute">Type a ticker. Your watchlist is filtered as you type.</p>}
         <p className="ss-foot mute">
           <span><kbd>↑</kbd> <kbd>↓</kbd> move</span>{replacing

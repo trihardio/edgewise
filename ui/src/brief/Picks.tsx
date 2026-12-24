@@ -103,7 +103,7 @@ export function PickCard({ p, stock }: { p: BriefPick; stock?: BriefStock }) {
   ]
   return (
     <article className="rep-card bf-pick" data-chart={chart ? true : undefined} aria-label={`${p.ticker} ${KIND_LABEL[p.kind]} pick`}
-      onClick={chart ? undefined : () => scrollToStock(p.ticker)}>
+      onClick={chart ? undefined : (e) => { if (!(e.target as Element).closest('button, summary, dialog')) scrollToStock(p.ticker) }}>
       <header className="bf-pick-head">
         <button type="button" className="bf-link" onClick={(e) => { e.stopPropagation(); scrollToStock(p.ticker) }}
           aria-label={`${p.ticker}: go to its stock page below`}>

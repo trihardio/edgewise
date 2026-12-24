@@ -1,6 +1,6 @@
 // Chart pieces shared by the Quant groups. Plain SVG and CSS, coloured from styles/tokens.css through the
 // classes in views/quant.css. Every plot has a hover readout line above it instead of a floating tooltip.
-import { useLayoutEffect, useRef, useState, type CSSProperties, type PointerEvent, type ReactNode } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type PointerEvent, type ReactNode } from 'react'
 import type { Query } from '../api'
 import { Notice, Skeleton } from '../components/ui'
 
@@ -88,7 +88,17 @@ export function Ready<T>({ q, h, fallback, failed = 'This did not load', childre
       {q.error.message}
     </Notice>
   )
-  return <>{fallback ?? <Placeholder blocks={h > 300 ? [160, 160, 64] : [140, 80]} />}</>
+  return <><SlowNote />{fallback ?? <Placeholder blocks={h > 300 ? [160, 160, 64] : [140, 80]} />}</>
+}
+
+/** Grey blocks alone look stuck after a few seconds, so then a line says the work goes on. */
+function SlowNote() {
+  const [slow, setSlow] = useState(false)
+  useEffect(() => {
+    const id = setTimeout(() => setSlow(true), 3000)
+    return () => clearTimeout(id)
+  }, [])
+  return slow ? <p className="q-slow arrive-fade" role="status">Still working on this. The first time in a day can take up to a minute; after that it opens at once.</p> : null
 }
 
 /** The line under a heading that names what the pointer is on; `idle` shows when it is on nothing. */

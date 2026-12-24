@@ -21,7 +21,7 @@
 .cb-pips i[data-kind='bull'], .cb-vote[data-kind='bull'] { color: var(--up); background: var(--up-wash); border-color: currentColor; }
 .cb-pips i[data-kind='bear'], .cb-vote[data-kind='bear'] { color: var(--down); background: var(--down-wash); border-color: currentColor; }
 .cb-pips i[data-kind='missing'], .cb-vote[data-kind='missing'] { color: var(--faint); border-style: dashed; background: none; }
-.cb-legend { font-size: var(--text-xs); }
+.cb-legend { padding-inline: var(--s3); font-size: var(--text-xs); }
 
 .cb-vote { display: inline-flex; align-items: center; gap: 4px; padding: 3px 7px; white-space: nowrap; }
 .cb-chip { padding: 2px 9px; font-size: var(--text-xs); font-weight: 600; border: 1px solid var(--line-strong); border-radius: var(--radius); white-space: nowrap; }

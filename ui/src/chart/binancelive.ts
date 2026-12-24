@@ -71,13 +71,14 @@ export function withLast<Q extends QuoteLike>(q: Q, last: number): Q {
   return prev ? { ...q, last, change: last - prev, change_pct: Math.round(1e6 * (last - prev) / prev) / 1e4 } : { ...q, last }
 }
 
-/** Opens a websocket and comes back 3 s after every close (Binance drops each connection after 24 h). Returns the stop. */
-function keepOpen(url: string, onMessage: (data: string) => void): () => void {
+/** Opens a websocket and comes back 3 s after every close (Binance drops each connection after 24 h). Returns the stop.
+ *  `onDrop` forgets its last prices: until it is back, the REST refreshes are newer. */
+function keepOpen(url: string, onMessage: (data: string) => void, onDrop: () => void): () => void {
   let ws: WebSocket | null = null, stopped = false, retry = 0
   const connect = () => {
     ws = new WebSocket(url)
     ws.onmessage = (e) => onMessage(String(e.data))
-    ws.onclose = () => { if (!stopped) retry = window.setTimeout(connect, 3000) }
+    ws.onclose = () => { if (!stopped) { onDrop(); retry = window.setTimeout(connect, 3000) } }
   }
   connect()
   return () => { stopped = true; window.clearTimeout(retry); ws?.close() }
@@ -91,7 +92,7 @@ export function useBinanceKline(symbol: string, tf: string): Bar | null {
   useEffect(() => {
     if (!url) return
     let latest: Bar | null = null
-    const stop = keepOpen(url, (d) => { latest = parseKline(d) ?? latest })
+    const stop = keepOpen(url, (d) => { latest = parseKline(d) ?? latest }, () => { latest = null; setTick(null) })
     const flush = window.setInterval(() => { if (latest) { const bar = latest; latest = null; setTick({ url, bar }) } }, 1000)
     return () => { stop(); window.clearInterval(flush) }
   }, [url])
@@ -109,6 +110,10 @@ export function useBinanceLast(symbols: string[]): Record<string, number> {
     const stops = streams.map(({ url, names }) => keepOpen(url, (d) => {
       const m = parseMiniTicker(d)
       if (m && names[m[0]]) pending[names[m[0]]] = m[1]
+    }, () => {
+      const gone = new Set(Object.values(names)), left = (o: Record<string, number>) => Object.fromEntries(Object.entries(o).filter(([s]) => !gone.has(s)))
+      pending = left(pending); px = left(px)
+      setLast({ key, px })
     }))
     const flush = window.setInterval(() => {
       if (!Object.keys(pending).length) return

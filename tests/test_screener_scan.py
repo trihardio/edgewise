@@ -1,5 +1,7 @@
 """screener/scan.py: a symbol is listed when most of a strategy's conditions hold, with the strategy's own plan."""
 import json
+import subprocess
+import sys
 import time
 from typing import ClassVar
 
@@ -192,6 +194,19 @@ def test_a_scan_the_mac_slept_through_is_running_not_stopped(tmp_path, monkeypat
     assert scan.get("a" * 12)["error"] == "The scan stopped without finishing. Run it again."  # awake and silent
     path.write_text(json.dumps({"job_id": "a" * 12, "status": "running", "started": t, "updated": t}))
     assert scan.get("a" * 12)["status"] == "error"  # a file from before the awake clock: wall time, as before
+
+
+def test_a_scan_whose_process_died_is_stopped_at_once(tmp_path, monkeypatch):
+    monkeypatch.setattr(scan, "JOBS", tmp_path)
+    proc = subprocess.Popen([sys.executable, "-c", "input()"], stdin=subprocess.PIPE)
+    monkeypatch.setitem(scan._PROCS, "a" * 12, proc)
+    scan._write({"job_id": "a" * 12, "status": "running", "started": time.time(), "updated": time.time()})
+    assert scan.get("a" * 12)["status"] == "running"
+    proc.kill()
+    proc.communicate()
+    assert scan.get("a" * 12)["error"] == "The scan stopped without finishing. Run it again."
+    scan._write({"job_id": "a" * 12, "status": "done", "started": time.time()})
+    assert scan.get("a" * 12)["status"] == "done"  # a finished scan's process is gone too
 
 
 def test_a_scan_the_mac_slept_through_runs_again(tmp_path, monkeypatch):

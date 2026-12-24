@@ -18,7 +18,7 @@ import {
   SignpostIcon, TableIcon, TriangleIcon,
 } from './icons'
 import { cleanFavs, toggleFavIn } from './drawstyle'
-import { createStore, readJson, writeJson } from './mini'
+import { createStore, readJson } from './mini'
 
 export interface Item { id: Tool; label: string; keys?: string; icon: ReactNode }
 const it = (id: Tool, label: string, icon: ReactNode, keys?: string): Item => ({ id, label, icon, keys })
@@ -132,7 +132,7 @@ export const ITEMS: Partial<Record<Tool, Item>> = Object.fromEntries([
 
 // ── the favourites bar's tools: TradingView's ☆ on each flyout row adds or takes out one (saved in localStorage) ──
 const FAV_KEY = 'terminal.favtools.v1'
-export const favTools = createStore<{ ids: string[] }>({ ids: cleanFavs(readJson(FAV_KEY)) }, (s) => writeJson(FAV_KEY, s.ids)) // nothing saved: Rassam's TradingView set
+export const favTools = createStore<{ ids: string[] }>({ ids: cleanFavs(readJson(FAV_KEY)) }, { key: FAV_KEY, pick: (s) => s.ids }) // nothing saved: Rassam's TradingView set
 export const toggleFavTool = (id: string) => favTools.set({ ids: toggleFavIn(favTools.get().ids, id) })
 /** The favourites bar's items, in their order. */
 export const favItems = (ids: string[]): Item[] => ids.flatMap((id) => ITEMS[id as Tool] ?? [])

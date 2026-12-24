@@ -4,10 +4,11 @@
 // two-sided, so every strategy is checked long and short. Paper only: nothing here places an order.
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { api, useQuery, type CoinAnalysis } from '../api'
+import { api, useQuery, type CoinAnalysis, type SymbolHit } from '../api'
 import { Info, More, Notice, Stat, usePresence } from '../components/ui'
 import { Waiting } from './Waiting'
 import { fmtNum } from '../lib/format'
+import { getState, setState } from '../lib/store'
 import { ResearchPackView } from '../research/ResearchPack'
 import { pct, shortDate } from './fmt'
 import { AverageDown, ConceptsSection } from './Knowledge'
@@ -21,20 +22,28 @@ const px = (v: number | null | undefined) => (v == null ? '—' : fmtNum(v, Math
 const yes = (v: boolean | null) => (v == null ? <span className="mute">not checked</span> : v ? <b className="up">Yes</b> : 'No')
 
 // ── picker: the app's symbol search, crypto only ────────────────────────────
+const coins = (r: { results: SymbolHit[] } | undefined) => (r?.results ?? []).filter((s) => s.market === 'crypto').slice(0, 8)
+
 function Picker({ value, onPick }: { value: string; onPick: (symbol: string) => void }) {
   const [text, setText] = useState(value.split(':')[1] ?? value)
   const [open, setOpen] = useState(false)
   const [term, setTerm] = useState('')
   useEffect(() => { const t = setTimeout(() => setTerm(text.trim().toUpperCase()), 150); return () => clearTimeout(t) }, [text])
   const found = useQuery(open && term ? `symbols:${term}` : null, () => api.symbols(term))
-  const hits = (found.data?.results ?? []).filter((s) => s.market === 'crypto').slice(0, 8)
+  const hits = coins(found.data)
   const typed = text.trim().toUpperCase()
   const go = (symbol: string) => { setText(symbol.split(':')[1] ?? symbol); setOpen(false); onPick(symbol) }
+  const submit = async () => {
+    if (!typed) return
+    // Enter right after the last key: the list still belongs to the text before it, so ask for this one
+    const [first] = term === typed && found.data ? hits : coins(await api.symbols(typed).catch(() => undefined))
+    go(first?.symbol ?? (typed.includes(':') ? typed : `BINANCE:${typed}`))
+  }
   const shown = usePresence(open && hits.length > 0)
   const kept = useRef(hits) // the matches stay while the list shrinks away
   if (hits.length) kept.current = hits
   return (
-    <form className="sa-pick" role="search" onSubmit={(e) => { e.preventDefault(); if (hits[0] || typed) go(hits[0]?.symbol ?? (typed.includes(':') ? typed : `BINANCE:${typed}`)) }}>
+    <form className="sa-pick" role="search" onSubmit={(e) => { e.preventDefault(); void submit() }}>
       <label className="sr-only" htmlFor="ca-sym">Coin, as its Binance or Bybit pair</label>
       <input id="ca-sym" className="input num" placeholder="Coin pair, e.g. SOLUSDT" autoComplete="off" spellCheck={false}
         value={text} onChange={(e) => { setText(e.target.value); setOpen(true) }} onFocus={() => setOpen(true)}
@@ -181,9 +190,12 @@ function Market({ a }: { a: CoinAnalysis }) {
 // ── the tab ─────────────────────────────────────────────────────────────────
 /** `stats` and `controls` are slots in the screen's title strip (BriefView): the numbers and the picker go up there. */
 export function CoinAnalysisTab({ stats, controls }: { stats: HTMLElement | null; controls: HTMLElement | null }) {
-  const [symbol, setSymbol] = useState('BINANCE:BTCUSDT')
+  const [symbol, setSymbol] = useState(() => getState().briefCoin)
   const [tab, setTab] = useState<Tab>('Summary')
-  const q = useQuery<CoinAnalysis>(`coin:${symbol}`, () => api.coinAnalysis(symbol))
+  useEffect(() => setState({ briefCoin: symbol }), [symbol])
+  const rebuild = useRef(false) // Refresh: the server builds it again instead of handing back its 5-minute copy
+  const q = useQuery<CoinAnalysis>(`coin:${symbol}`, () => api.coinAnalysis(symbol, rebuild.current))
+  const refresh = () => { rebuild.current = true; q.refresh(); rebuild.current = false }
   const a = q.data && q.data.symbol === symbol ? q.data : undefined
   return (
     <>
@@ -191,7 +203,7 @@ export function CoinAnalysisTab({ stats, controls }: { stats: HTMLElement | null
       {controls ? createPortal(
         <>
           <Picker value={symbol} onPick={(s) => { setSymbol(s.toUpperCase()); setTab('Summary') }} />
-          <button type="button" className="btn btn-quiet btn-sm" disabled={q.loading} onClick={q.refresh}>{q.loading ? 'Loading…' : 'Refresh'}</button>
+          <button type="button" className="btn btn-quiet btn-sm" disabled={q.loading} onClick={refresh}>{q.loading ? 'Loading…' : 'Refresh'}</button>
         </>, controls) : null}
       <p className="bf-intro">Type a coin pair above. You get a verdict, what is wrong, what to watch and, when a tested strategy fires, a paper plan.</p>
       {!a && q.loading ? <Waiting key={symbol} symbol={symbol} name={symbol.split(':')[1] ?? symbol} usual="10 to 30 seconds" />

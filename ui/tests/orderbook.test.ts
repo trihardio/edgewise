@@ -116,6 +116,15 @@ test('store: trades between two snapshots decide fill or cancel; volume and acti
   assert.deepEqual(s.actions(60_000, 1200), { add: 2, cancel: 0, fill: 3 })
 })
 
+test('store: the last minute of a busy book is all counted', () => {
+  const s = new FlowStore()
+  for (let i = 0; i <= 600; i++) { // ten books a second for a minute, 40 levels that all change every time
+    const q = 1 + (i % 2)
+    s.onBook(book(i * 100, Array.from({ length: 20 }, (_, k) => [100 - k, q] as [number, number]), Array.from({ length: 20 }, (_, k) => [101 + k, q] as [number, number])))
+  }
+  assert.deepEqual(s.actions(60_000, 60_000), { add: 300 * 40, cancel: 300 * 40, fill: 0 })
+})
+
 test('store: heat columns carry the last book over quiet time, stay in bounds and can be gridded', () => {
   const s = new FlowStore()
   s.onBook(book(COL_MS * 10, [[100, 5], [99, 1]], [[101, 5], [102, 1]]))

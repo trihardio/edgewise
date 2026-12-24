@@ -262,3 +262,21 @@ def test_stock_bars_built_from_hours_start_at_the_session_open():
     out = market._resample_session(df, "2h")
     assert [t.strftime("%H:%M") for t in out.index] == ["02:00", "04:00", "06:00", "08:00"]
     assert out["volume"].tolist() == [2.0, 2.0, 2.0, 1.0] and out["high"].iloc[0] == 2.0 and out["open"].iloc[1] == 2.0
+
+
+def test_a_long_list_is_downloaded_a_hundred_names_at_a_time(monkeypatch):
+    """yf.download starts a thread for every ticker: the S&P 500 at once put 500 in the API."""
+    import sys
+    from types import SimpleNamespace
+
+    sizes = []
+
+    def download(syms, **_):
+        sizes.append(len(syms))
+        days = pd.DatetimeIndex(["2026-12-22", "2026-12-23"])[-1 if len(sizes) == 3 else 0:]  # one part with fewer days
+        return pd.concat({s: pd.DataFrame({"Close": range(1, len(days) + 1)}, index=days) for s in syms}, axis=1)
+
+    monkeypatch.setitem(sys.modules, "yfinance", SimpleNamespace(download=download))
+    got = heatmap.fetch_changes([f"S{i}" for i in range(230)])
+    assert sizes == [100, 100, 30] and len(got) == 230
+    assert got["S0"] == (2.0, 1.0) and got["S229"] == (1.0, None)

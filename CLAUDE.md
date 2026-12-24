@@ -8,7 +8,7 @@ in words a friend would understand.
 ## Where it stands (2026-12-24)
 - The machine is built: data, backtests, screeners, briefs, bots, paper trading, a web and desktop app. **The edge is the bottleneck.**
 - **Rounds 19, 20 and 21 put 57 accounts on paper** (25, 18 and 14), one for each strategy (`src/lemma/forwardtest/round19.py`, `round20.py` and `round21.py`,
-  D-220, D-234, D-241). What matters now is whether they earn there. Compare them with the reviewer's numbers in `vault/30-Research/2026-12-22 Strategies round 19.md`,
+  D-220, D-234, D-241), and one more runs on Rassam's Mac only (Taiwan Sales, publication day, D-242). What matters now is whether they earn there. Compare them with the reviewer's numbers in `vault/30-Research/2026-12-22 Strategies round 19.md`,
   `2026-12-23 Strategies round 20.md` and `2026-12-24 Strategies round 21.md`.
 - The older paper accounts are down: crypto -4.7%, IDX -5.8% over about 300 closed trades. IDX lost on setups its own strategies had
   refused, crypto on fees.

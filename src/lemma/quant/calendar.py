@@ -33,6 +33,6 @@ def parse(rows: Any) -> list[dict[str, Any]]:
 
 
 def fetch() -> dict[str, Any]:
-    events = parse(get_json(URL))
+    events = parse(get_json(URL, timeout=8))  # the top bar waits for it, once per address of the host
     return {"source": "Forex Factory", "events": events,
             "currencies": sorted({e["currency"] for e in events if e["currency"]})}

@@ -8,6 +8,7 @@ import { api, useQuery, type Atlas, type AtlasKind, type AtlasNode } from '../ap
 import { HOME, SLOT, layout, project, tract, type Cam } from '../atlas/layout'
 import { REGIONS, picture, type RGB } from '../atlas/gl'
 import { X } from 'lucide-react'
+import { BotWait } from '../components/BotWait'
 import { Collapse, Notice, PageBar, Stat } from '../components/ui'
 import './atlas.css'
 
@@ -46,8 +47,8 @@ export default function AtlasView() {
   const q = useQuery('atlas', api.atlas, 60_000)
   // a failed refresh keeps the last map (and its camera, pin and filters); only a first load that fails shows the error
   const bar = <div className="page atlas-page"><PageBar title="Brain Atlas" /></div>
-  if (q.error && !q.data) return <div className="atlas atlas-msg">{bar}<Notice title="The atlas could not be built">{q.error.message}</Notice></div>
-  if (!q.data) return <div className="atlas atlas-msg">{bar}<p className="mute arrive-fade">Mapping the notes, bots, tools and strategies… this can take a minute.</p></div>
+  if (q.error && !q.data) return <div className="atlas atlas-msg">{bar}<Notice title="The atlas could not be built" action={<button type="button" className="btn btn-quiet btn-sm" onClick={q.refresh}>Try again</button>}>{q.error.message}</Notice></div>
+  if (!q.data) return <div className="atlas atlas-msg">{bar}<BotWait bot="lemma" move="plan" title="Mapping the notes, bots, tools and strategies">The first map after a restart can take a minute.</BotWait></div>
   return <AtlasMap a={q.data} />
 }
 

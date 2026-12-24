@@ -61,9 +61,22 @@ export function foldTick(acc: Acc | null, last: Bar, tfSec: number, price: numbe
   return { t: last.t, h: Math.max(a.h, price), l: Math.min(a.l, price), c: price }
 }
 
-/** The last bar moved by its ticks, or null when no tick has landed in it. Volume stays the polled bar's. */
-export function liveBar(last: Bar, acc: Acc | null): Bar | null {
-  return acc && acc.t === last.t ? { ...last, h: Math.max(last.h, acc.h), l: Math.min(last.l, acc.l), c: acc.c } : null
+const TICK_LASTS = 60_000
+const drawn = new WeakMap<Acc, number>() // when each tick was first drawn (foldTick makes a new Acc for every one)
+/** The last bar moved by its ticks. Null when no tick has landed in it, or when the last one is over a minute old: the polled
+ *  bar is newer then (the official close after hours, or a relay whose source went quiet). Volume stays the polled bar's. */
+export function liveBar(last: Bar, acc: Acc | null, now = Date.now()): Bar | null {
+  if (!acc || acc.t !== last.t) return null
+  if (!drawn.has(acc)) drawn.set(acc, now)
+  if (now - drawn.get(acc)! > TICK_LASTS) return null
+  return { ...last, h: Math.max(last.h, acc.h), l: Math.min(last.l, acc.l), c: acc.c }
+}
+
+/** What a closed relay socket means. Only the relay itself ends it for good (1000: it is off, no key; 1008: refused).
+ *  After any other three failed tries in a row the quote poll takes over while the socket goes on trying. */
+export function relayClosed(code: number, opened: boolean, fails: number): { fails: number; shut: boolean; poll: boolean } {
+  const shut = code === 1000 || code === 1008, n = opened ? 0 : fails + 1
+  return { fails: n, shut, poll: shut || n === 3 }
 }
 
 /** A websocket that comes back after a drop, 3 s doubling to 60 s. `close` returning false keeps it shut. */
@@ -112,18 +125,21 @@ function useFeeds(symbols: string[], onTick: (t: LiveTick) => void, poll: boolea
       const feeds = [...new Set(up.values()), ...(polled.size ? ['poll' as const] : [])]
       setSt({ tag, status: up.size ? 'live' : polled.size ? 'polling' : 'connecting', source: feeds.map((f) => NAMES[f]).join(' · ') })
     }
-    const pollNow = () => {
-      if (stopped || !polled.size || document.hidden) return
-      const list = [...polled]
-      for (let i = 0; i < list.length; i += 50) // /api/quotes takes at most 50 symbols a call
+    let asking = 0 // quote calls without an answer yet
+    const pollNow = (list: string[]) => {
+      if (stopped || !list.length || document.hidden) return
+      for (let i = 0; i < list.length; i += 50) { // /api/quotes takes at most 50 symbols a call
+        asking++
         request<{ quotes: Quote[] }>(`/api/quotes?symbols=${encodeURIComponent(list.slice(i, i + 50).join(','))}`)
           .then((r) => { if (!stopped) quoteTicks(r.quotes, Date.now()).forEach(emit) })
           .catch(() => {}) // the next minute tries again
+          .finally(() => { asking-- })
+      }
     }
     const fallBack = (list: string[]) => {
       if (!poll || !list.length) return
       list.forEach((s) => polled.add(s))
-      report(); pollNow()
+      report(); pollNow(list)
     }
     const stops: (() => void)[] = []
     for (const { url, names } of tickerStreams(by.binance)) {
@@ -138,7 +154,7 @@ function useFeeds(symbols: string[], onTick: (t: LiveTick) => void, poll: boolea
       const url = `${location.protocol === 'https:' ? 'wss:' : 'ws:'}//${location.host}/api/live/ws`
       let fails = 0
       stops.push(keepOpen(url, {
-        open: (ws) => { ws.send(JSON.stringify({ subscribe: by.lse })); up.set(url, 'lse'); report() },
+        open: (ws) => { ws.send(JSON.stringify({ subscribe: by.lse })); by.lse.forEach((s) => polled.delete(s)); up.set(url, 'lse'); report() },
         message: (d) => {
           const t = parseRelay(d)
           if (t) { emit(t); return }
@@ -146,19 +162,18 @@ function useFeeds(symbols: string[], onTick: (t: LiveTick) => void, poll: boolea
           try { m = JSON.parse(d) } catch { return }
           if (Array.isArray(m?.unavailable)) fallBack(by.lse.filter((s) => (m!.unavailable as unknown[]).includes(s)))
         },
-        // 1000: the relay is off (no key) and said so; 1008: refused. Three drops before ever opening: give up too.
         close: (code, opened) => {
           up.delete(url)
-          fails = opened ? 0 : fails + 1
-          const shut = code === 1000 || code === 1008 || fails >= 3
-          if (shut) fallBack(by.lse)
+          const end = relayClosed(code, opened, fails)
+          fails = end.fails
+          if (end.poll) fallBack(by.lse)
           report()
-          return !shut
+          return !end.shut
         },
       }))
     }
-    pollNow()
-    const timer = window.setInterval(pollNow, 60_000)
+    pollNow([...polled])
+    const timer = window.setInterval(() => { if (!asking) pollNow([...polled]) }, 60_000) // a stuck backend gets no second set
     report()
     return () => { stopped = true; stops.forEach((s) => s()); window.clearInterval(timer) }
   }, [key, lse, poll, tag])

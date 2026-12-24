@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from importlib import import_module
+from importlib.util import find_spec
 from typing import Any
 
 from lemma.forwardtest import (
@@ -20,6 +22,9 @@ from lemma.forwardtest.round19 import run
 
 CRYPTO: tuple[Any, ...] = (reopen_fade, lean_okx, coin_ban, calm_bulls, shared_coins)
 STOCKS: dict[str, tuple[Any, ...]] = {"idx": (idx_ban,), "us": (auction_clock, crowd_clock, pump_echo, filing_drift_fast)}
+LOCAL = {"tw-sales-publication"}  # on Rassam's Mac only (D-242): it reads Anue's notices, and its files are not in the public repo
+if find_spec("lemma.forwardtest.tw_publication"):
+    STOCKS["us"] += (import_module("lemma.forwardtest.tw_publication"),)
 
 
 def tick() -> None:

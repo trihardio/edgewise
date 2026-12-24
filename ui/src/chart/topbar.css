@@ -4,6 +4,7 @@
 .cv-top::-webkit-scrollbar { display: none; }
 .cv-top > * { flex: none; }
 .cv-top > .cv-grow { flex: 1; }
+@media (max-width: 1090px) { .cv-top .tb-btn { padding-inline: 5px; } .cv-top .tb-icon, .cv-top .tb-btn.lo-save { width: 28px; padding: 0; } .cv-top .tb-sep { margin: 0 1px; } } /* Settings, Fullscreen and Snapshot stay in sight at 1000px */
 .tb-btn:disabled { color: var(--faint); opacity: 0.5; cursor: default; background: none; }
 .tb-label { font-size: var(--text-sm); }
 @media (max-width: 1480px) { .tb-label, .cv-ind-label { display: none; } } /* Alert, Replay and Indicators keep their icon (and a tooltip) so the whole bar fits a 1280 window instead of scrolling the settings off its end */

@@ -27,7 +27,8 @@
 .q .page-body.is-map { display: grid; grid-template-rows: minmax(0, 1fr); align-content: stretch; overflow: hidden; }
 
 /* controls for a group: one row above its charts */
-.q-tools { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s5); padding: 0; }
+.q-tools { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s5); padding: var(--s2) var(--s3); }
+.q-slow { padding: var(--s2) var(--s3); color: var(--mute); font-size: var(--text-sm); }
 .q-tools-name { color: var(--mute); font-size: var(--text-sm); }
 .q-pick { flex-wrap: wrap; }
 .q-pick button { font-size: var(--text-sm); }
@@ -43,7 +44,8 @@
 .q-tools .q-sym-in { flex: 0 0 110px; } /* Risk: one IDX code, not a full-width row */
 .q-grid.is-side { grid-template-columns: minmax(0, 1fr) var(--panel-w); align-items: start; } /* the side card is as tall as its content, empty or not */
 /* headline numbers: the page kit's tiles (one number each), made from a Panel so each keeps its heading */
-.q-tiles { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: var(--s2); }
+.q-tiles { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+@media (max-width: 1180px) { .q-tiles:has(> :nth-child(6)) { grid-template-columns: repeat(3, minmax(0, 1fr)); } } /* six in two full rows, not five and one alone */
 .q-grid > .q-panel.is-wide { grid-column: span 2; } /* Volatility: the GEX profile needs the width */
 @container (max-width: 1180px) {
   .q-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }

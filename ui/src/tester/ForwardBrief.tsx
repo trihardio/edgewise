@@ -9,13 +9,13 @@ import {
 } from '../api'
 import { Select } from '../components/Select'
 import { Collapse, Info, More, Notice, Segmented, Skeleton, Term } from '../components/ui'
-import { startRun } from '../desk/runs'
+import { startRun, useTagged } from '../desk/runs'
 import { fmtDate, fmtNum, fmtPrice, fmtR, marketOf, PAPER_REASON, tickerOf, tone } from '../lib/format'
 import { setState } from '../lib/store'
 import { BotRun } from './BotRun'
 import { barLayout, stripAt, stripRange } from './forward'
 import './forward.css'
-import { getJobs, setJobs, useJobs } from './jobs'
+import { getJobs, setJobs } from './jobs'
 import { FORECAST, forwardTask, IMPROVE_BOT } from './tasks'
 
 const PERIODS: Record<string, ForwardPeriod> = { Day: 'day', Week: 'week' }
@@ -189,7 +189,7 @@ function ClosedTrade({ v, tz }: { v: ForwardClosed; tz: string }) {
 function Improve({ s, strategy, bots, onChanged }: {
   s: ForwardStrategy; strategy: Strategy | undefined; bots: Bot[] | undefined; onChanged: () => void
 }) {
-  const { improve } = useJobs()
+  const runKey = useTagged('improve:' + s.spec)
   const [confirm, setConfirm] = useState<null | 'tune' | 'ai'>(null)
   const [error, setError] = useState<string | null>(null)
   const lastAsked = useRef<'tune' | 'ai'>('tune')
@@ -197,7 +197,6 @@ function Improve({ s, strategy, bots, onChanged }: {
   const asked = confirm ?? lastAsked.current // the question keeps its words while it folds shut
   if (!s.request) return null
   if (!strategy) return <p className="mute">Its file is no longer in the app, so it cannot be improved here.</p>
-  const runKey = improve[s.spec] ?? null
   // the traded market's own symbol: the strategy card would tune on its newest result, which can be another market's
   const single = s.backtest?.symbol.includes(':') ? s.backtest.symbol : undefined
   const symbol = single ?? strategy.symbols.find((x) => marketOf(x) === s.market)
@@ -214,7 +213,7 @@ function Improve({ s, strategy, bots, onChanged }: {
     setConfirm(null)
     if (!bot) { setError(`The ${IMPROVE_BOT} bot is not in agents/. Reload the screen.`); return }
     setError(null)
-    setJobs({ improve: { ...getJobs().improve, [s.spec]: startRun(bot, forwardTask(s.spec, s.backtest?.id ?? null, s.market, s.tf, s.request!)) } })
+    startRun(bot, forwardTask(s.spec, s.backtest?.id ?? null, s.market, s.tf, s.request!), 'improve:' + s.spec)
   }
   return (
     <div className="fw-improve">
@@ -241,7 +240,7 @@ function Improve({ s, strategy, bots, onChanged }: {
         </div>
       </Collapse>
       {error && <p role="alert" className="ts-err">{error}</p>}
-      {runKey !== null && <BotRun runKey={runKey} bots={bots} onDone={onChanged} />}
+      {runKey !== null && <BotRun key={runKey} runKey={runKey} bots={bots} onDone={onChanged} />}
     </div>
   )
 }
@@ -440,7 +439,7 @@ export function ForwardBrief({ strategies, bots, tz, onChanged }: {
         : b ? <Body key={`${b.period}:${b.key}`} b={b} strategies={strategies} bots={bots} tz={tz} onChanged={onChanged} />
         : gone ? <Notice title={running ? 'No paper trades yet' : 'No brief for this period'}>{running ? `No paper trade has been open ${period === 'day' ? 'today' : 'this week'}. Open some with the Screener's Paper buttons.` : 'No paper trade was open or closed then.'}</Notice>
         : q.error ? <Notice title="The brief did not load" action={<button type="button" className="btn btn-quiet btn-sm" onClick={q.refresh}>Try again</button>}>{q.error.message}</Notice>
-        : <div className="tests-skel" aria-label="Working out the brief"><p className="mute">Reading every trade's prices. This takes about 10 seconds.</p><Skeleton h={54} /><Skeleton h={120} /><Skeleton h={220} /></div>}
+        : <div className="tests-skel" aria-label="Working out the brief"><p className="mute">Reading every trade's prices. This can take a few seconds.</p><Skeleton h={54} /><Skeleton h={120} /><Skeleton h={220} /></div>}
     </div>
   )
 }

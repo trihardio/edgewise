@@ -72,7 +72,7 @@ export function GammaScalp() {
   const pickSymbol = (v: Sym) => { setSymbol(v); saveSym(v); setDay(null); setIvDraft(null) }
   const pickBand = (v: BandKey) => { setBand(v); saveBand(v) }
 
-  const failed = list.error ?? (!s ? q.error : undefined)
+  const failed = !list.data && list.error ? list : !s && q.error ? q : null
   return (
     <div className="qm-gamma">
       <p className="qm-gamma-lead">
@@ -88,26 +88,30 @@ export function GammaScalp() {
           </select>
         </label>
         <Pick options={BANDS} value={band} onChange={pickBand} label="Rebalance band, delta per straddle" />
-        {s && <IvSlider s={s} draft={ivDraft} onDraft={setIvDraft} />}
+        {/* also without a session: when no implied vol source answers, the slider can still set one */}
+        {(s || q.error || ivDraft !== null) && <IvSlider s={s} draft={ivDraft} onDraft={setIvDraft} />}
       </div>
       {failed ? (
-        <Notice title="This session did not load" action={<button type="button" className="btn btn-quiet btn-sm" onClick={list.error ? list.refresh : q.refresh}>Try again</button>}>
-          {failed.message}
+        <Notice title="This session did not load" action={<button type="button" className="btn btn-quiet btn-sm" onClick={failed.refresh}>Try again</button>}>
+          {failed.error!.message}
         </Notice>
       ) : !s ? (
         <><div className="tiles">{Array.from({ length: 6 }, (_, i) => <div key={i} className="tile"><Placeholder blocks={[24]} /></div>)}</div>
           <div className="qm-gamma-grid"><section className="panel q-panel"><Placeholder blocks={[160, 160, 64]} /></section>
             <div className="qm-gamma-side">{Array.from({ length: 4 }, (_, i) => <section key={i} className="panel q-panel"><Placeholder /></section>)}</div></div></>
-      ) : (
+      ) : (<>
+        {!q.data && q.error && (
+          <Notice title={`The new setting did not load; these figures are for ${pct(s.iv.value * 100, 1)} IV and a band of ±${s.band.value.toFixed(2)}`}
+            action={<button type="button" className="btn btn-quiet btn-sm" onClick={q.refresh}>Try again</button>}>{q.error.message}</Notice>)}
         <Body key={`${s.symbol}|${s.date}`} s={s} laneAt={laneAt} setLaneAt={setLaneAt} loading={q.loading} />
-      )}
+      </>)}
     </div>
   )
 }
 
-function IvSlider({ s, draft, onDraft }: { s: Session; draft: number | null; onDraft: (v: number | null) => void }) {
-  const src = s.iv.sourced
-  const v = draft ?? s.iv.value
+function IvSlider({ s, draft, onDraft }: { s: Session | undefined; draft: number | null; onDraft: (v: number | null) => void }) {
+  const src = s?.iv.sourced
+  const v = draft ?? s?.iv.value ?? 0.5
   return (
     <div className="qm-gamma-iv">
       <label>IV

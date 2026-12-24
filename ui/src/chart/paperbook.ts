@@ -7,7 +7,7 @@ import { idxTick } from './paperlayer.ts'
  * the forward-test brief counts it. Either may still be loading. */
 export function joinBooks(bots: PaperBook | undefined, mine: PaperBook | undefined): PaperBook | undefined {
   if (!mine) return bots
-  const hand = { ...mine, positions: mine.positions.map((p) => ({ ...p, hand: true })) }
+  const hand = { ...mine, positions: mine.positions.map((p) => ({ ...p, hand: true })), trades: mine.trades.map((t) => ({ ...t, hand: true })) }
   if (!bots) return { ...hand, accounts: {} } // half a balance would pass for the whole one
   const accounts: Record<string, PaperAccount> = { ...bots.accounts }
   for (const [m, a] of Object.entries(mine.accounts)) {
@@ -17,7 +17,7 @@ export function joinBooks(bots: PaperBook | undefined, mine: PaperBook | undefin
   return {
     as_of: mine.as_of, accounts,
     positions: [...hand.positions, ...bots.positions], orders: [...mine.orders, ...bots.orders],
-    trades: [...mine.trades, ...bots.trades].sort((a, b) => b.closed - a.closed), errors: { ...bots.errors, ...mine.errors },
+    trades: [...hand.trades, ...bots.trades].sort((a, b) => b.closed - a.closed), errors: { ...bots.errors, ...mine.errors },
   }
 }
 

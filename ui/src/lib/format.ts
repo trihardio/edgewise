@@ -38,7 +38,7 @@ export function priceDecimals(symbol: string, price: number): number {
   }
   const p = Math.abs(price)
   if (p >= 1000) return 1
-  if (p >= 1) return 2
+  if (p >= 1) return m === 'crypto' && p < 10 ? 4 : 2 // a cent is 0.5% of XRP
   if (p >= 0.01) return 4
   return 8
 }

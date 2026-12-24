@@ -350,6 +350,28 @@ def test_subscriptions_are_ref_counted_across_tabs():
     asyncio.run(run())
 
 
+def test_a_symbol_stays_on_the_stream_when_its_last_tab_leaves_while_another_is_subscribing():
+    async def run():
+        up, looking = FakeUp(), asyncio.Event()
+        hub, a, b = live.Hub(up), asyncio.Queue(), asyncio.Queue()
+        hub.join(a)
+        hub.join(b)
+        await hub.subscribe(a, ["NASDAQ:AAPL"])
+
+        async def slow_add(symbols):
+            await looking.wait()
+            return []
+        up.add = slow_add
+        joining = asyncio.create_task(hub.subscribe(b, ["NASDAQ:AAPL", "COMEX:GC1!"]))
+        await asyncio.sleep(0)
+        await hub.leave(a)
+        looking.set()
+        assert await joining == [] and up.removed == [] and hub.refs == {"NASDAQ:AAPL": 1, "COMEX:GC1!": 1}
+        await hub.leave(b)
+        assert sorted(up.removed[0]) == ["COMEX:GC1!", "NASDAQ:AAPL"]
+    asyncio.run(run())
+
+
 def test_a_tab_past_fifty_symbols_gets_the_rest_back():
     async def run():
         hub, q = live.Hub(FakeUp()), asyncio.Queue()

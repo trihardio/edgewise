@@ -25,6 +25,8 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
+from lemma.core.files import replace_text
+
 ROOT = Path(__file__).resolve().parents[3]
 CACHE = ROOT / "data" / "cache"
 WINDOWS = (20, 50, 200)      # the averages a strategy may ask for
@@ -73,7 +75,7 @@ def build(market: str = "idx", start: str = START) -> dict[str, Any]:
         raise RuntimeError(f"breadth: only {len(closes)} of {len(rows)} stocks loaded, table not rewritten")
     table = compute(closes).dropna(subset=[f"above{WINDOWS[0]}"])
     CACHE.mkdir(parents=True, exist_ok=True)
-    table.rename_axis("date").to_csv(file(market))
+    replace_text(file(market), table.rename_axis("date").to_csv())
     _table.cache_clear()
     last = table.iloc[-1]
     return {"file": str(file(market).relative_to(ROOT)), "stocks": len(closes), "sessions": len(table),

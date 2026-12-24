@@ -5,14 +5,14 @@ import { GripVertical } from 'lucide-react'
 import { useEffect, useRef, useState, type PointerEvent as RPointerEvent, type RefObject } from 'react'
 import { usePresence } from '../components/ui'
 import { draw } from './drawings'
-import { createStore, isNum, readJson, writeJson } from './mini'
+import { createStore, isNum, readJson } from './mini'
 import { favItems, favTools } from './toolitems'
 import { ToolButton } from './Tools'
 
 interface Fav { open: boolean; x: number | null; y: number | null }
 const KEY = 'terminal.favbar.v1'
 const saved = readJson(KEY) as Partial<Fav> | null
-export const fav = createStore<Fav>({ open: saved?.open !== false, x: isNum(saved?.x) ? saved.x : null, y: isNum(saved?.y) ? saved.y : null }, (s) => writeJson(KEY, s))
+export const fav = createStore<Fav>({ open: saved?.open !== false, x: isNum(saved?.x) ? saved.x : null, y: isNum(saved?.y) ? saved.y : null }, { key: KEY, pick: (s) => s })
 export const toggleFav = () => fav.set({ open: !fav.get().open })
 
 export const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v))
@@ -79,7 +79,7 @@ export function FavBar() {
   const at = moving ?? (x !== null && y !== null ? { x, y } : null)
   return (
     <div ref={box} className={toggled.current ? 'fav float-in' : 'fav'} role="toolbar" aria-label="Favorite drawing tools" data-moving={moving ? '' : undefined}
-      data-leaving={shown === 'leaving' || undefined} style={at ? { left: at.x, top: at.y, translate: 'none' } : undefined}>
+      data-leaving={shown === 'leaving' || undefined} style={at ? { left: at.x, top: at.y, bottom: 'auto', translate: 'none' } : undefined}>
       <span className="fav-grip" title="Drag to move" aria-label="Drag to move the toolbar" onPointerDown={down}>
         <GripVertical size={16} strokeWidth={1.6} aria-hidden="true" />
       </span>

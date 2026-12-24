@@ -171,10 +171,12 @@ export function GlobalKeys({ meta }: { meta: Meta }) {
       // keys must not reach the chart behind a popup (Delete removes a drawing), and Esc must stay the open
       // dialog's own (preventDefault here would stop it closing): any modal <dialog> counts
       const modal = other || s.scanOpen || document.querySelector('dialog:modal') !== null
+      // an open menu too: its own Esc closes it, and its arrows must not change the symbol behind it. Undo still works there
+      const menu = document.querySelector('[popover="auto"]:popover-open, .pc-plus-menu:not([data-leaving])') !== null
       const typing = isTyping(e.target)
       for (const sc of KEYMAP) {
         if (!sc.match || !sc.run || !sc.match(e)) continue
-        if (!sc.global && (modal || typing || s.view !== 'chart')) return
+        if (!sc.global && (modal || typing || s.view !== 'chart' || (menu && sc.id !== 'undo' && sc.id !== 'redo'))) return
         if (sc.global && (sc.id === 'scan' ? other : modal) && sc.id !== 'sheet') return
         if (sc.id === 'sheet' && s.searchOpen) return
         if ((sc.id === 'next' || sc.id === 'prev') && e.key === ' ' && ownsSpace(e.target)) return

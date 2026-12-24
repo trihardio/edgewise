@@ -20,6 +20,9 @@ import dataclasses
 import hashlib
 import math
 import os
+import threading
+from collections.abc import Callable, Iterator
+from contextlib import contextmanager
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
@@ -38,6 +41,33 @@ from lemma.ta.indicators import atr as atr_fn
 # Yahoo's IDX bars run about 10 minutes behind (ui/src/api.ts, live_at), so a stock bar is trusted only this many
 # seconds after it closed, twice that. The trade waits for it, so this delays an exit, never skips it.
 LATE = 1_200
+_kept = threading.local()
+
+
+@contextmanager
+def reads_once() -> Iterator[None]:
+    """Inside it, `read` asks for the same bars one time on this thread: broker.snapshot reads them before it takes the
+    ledger's lock and decides on them under it. A failed read is kept too, so a dead feed is not waited for twice."""
+    _kept.bars = {}
+    try:
+        yield
+    finally:
+        _kept.bars = None
+
+
+def read(load: Callable[..., pd.DataFrame], symbol: str, tf: str, start: str) -> pd.DataFrame:
+    kept = getattr(_kept, "bars", None)
+    if kept is None:
+        return load(symbol, tf, start)
+    key = (symbol, tf, start)
+    if key not in kept:
+        try:
+            kept[key] = load(symbol, tf, start)
+        except Exception as e:  # noqa: BLE001 - raised below, as often as it is asked for
+            kept[key] = e
+    if isinstance(kept[key], Exception):
+        raise kept[key]
+    return kept[key]
 
 
 def _dir(ledger: Path) -> Path:
@@ -82,7 +112,7 @@ def _bars(p: dict[str, Any], now: float) -> pd.DataFrame:
     step = scan.TF_SECONDS[tf]
     days = scan.BARS * step / 86_400 if crypto else 1_000 if tf == "1d" else 120
     start = datetime.fromtimestamp(p["opened"], UTC) - timedelta(days=days)
-    df = load_ohlcv(p["symbol"], tf, start.strftime("%Y-%m-%d"))
+    df = read(load_ohlcv, p["symbol"], tf, start.strftime("%Y-%m-%d"))
     at = pd.Timestamp(now, unit="s", tz="UTC")
     df = df[df.index + pd.Timedelta(seconds=step) <= at]
     df.attrs["symbol"] = p["symbol"]

@@ -10,7 +10,7 @@ def test_paths_normalise(raw: str, want: str) -> None:
     assert app_read.check_path(raw) == want
 
 
-@pytest.mark.parametrize("bad", ["http://evil.example/api/x", "/api/bots/research/stream", "/api/bots",
+@pytest.mark.parametrize("bad", ["http://evil.example/api/x", "/api/bots/research/start", "/api/bots",
                                  "/api/../etc/passwd", "/api/agents"])
 def test_paths_refused(bad: str) -> None:
     with pytest.raises(ValueError):

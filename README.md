@@ -140,6 +140,7 @@ Close Lemma and put it in the Trash (Windows: delete the folder you extracted). 
 | Windows: nothing happens, or a file is missing | You may have opened it inside the zip. Do step 2 [above](#install-it-on-windows) again |
 | "Setting up did not finish" | Check your internet, then open Lemma again. It starts the set-up over |
 | Lemma closes by itself, or says "The backend stopped right after starting" | Open it again. Nothing is lost |
+| "This screen could not open" | Press **Try again**. If it still does not open, press **Reload the app**: you come back to the same screen |
 | It says Claude is not installed or not signed in | Click **Later** to go on without it, or **Sign in to Claude** if you have a paid plan |
 | Something else | [Write to us here](https://github.com/trihardio/lemma/issues) (needs a free GitHub account). Say what you clicked and what you saw |
 

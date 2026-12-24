@@ -5,12 +5,14 @@ import { ChevronDown, FileText, FlaskConical, Pencil, Plus, Users, X, type Lucid
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Splitter } from '../components/Splitter'
 import { api, useQuery, type BacktestSummary, type Bot, type Meta, type Quote, type Spark } from '../api'
+import { ChartDialogs } from '../chart/ChartDialogs'
 import { prefs, toggleGroup } from '../chart/prefs'
 import { removeSymbol, venueOf, watchGroups } from '../chart/state'
 import { PriceChart } from '../components/PriceChart'
 import { Collapse, Info, Notice, PageBar, Seal, Segmented, Skeleton, Stat } from '../components/ui'
 import QuotePanel from '../home/QuotePanel'
 import { fmtDate, fmtPct, fmtPrice, fmtR, fmtSigned, priceDecimals, tfLabel, tickerOf, tone, verdictWord } from '../lib/format'
+import { useHeld } from '../lib/held'
 import { sessions, type Session } from '../lib/sessions'
 import { setState, useStore, type PlanDraft, type View } from '../lib/store'
 import './chart.css'
@@ -103,9 +105,9 @@ function Watchlist({ meta, symbol, sess }: { meta: Meta; symbol: string; sess: S
   const groups = useMemo(() => watchGroups(meta, extras, hidden), [meta, extras, hidden])
   // same key the chart's watchlist uses, so a visit to either warms the other
   const syms = groups.flatMap((g) => g.rows.map((r) => r.symbol))
-  const quotes = useQuery(syms.length ? 'quotes:' + syms.join(',') : null, () => api.quotes(syms), 60_000)
+  const quotes = useHeld(useQuery(syms.length ? 'quotes:' + syms.join(',') : null, () => api.quotes(syms), 60_000))
   const bySymbol = new Map(quotes.data?.quotes.map((q) => [q.symbol, q]))
-  const sparks = useQuery(syms.length ? 'sparks:' + syms.join(',') : null, () => api.sparklines(syms), 300_000)
+  const sparks = useHeld(useQuery(syms.length ? 'sparks:' + syms.join(',') : null, () => api.sparklines(syms), 300_000))
   const sparkBy = new Map(sparks.data?.sparks.map((s) => [s.symbol, s]))
   const sessOf = (label: string) => sess.find((s) => s.label === (label === 'US' ? 'NYSE' : label))
   const ordered = [...groups].sort((a, b) => GROUP_ORDER.indexOf(a.label) - GROUP_ORDER.indexOf(b.label))
@@ -288,6 +290,7 @@ export default function HomeView({ meta }: { meta: Meta }) {
         <Watchlist meta={meta} symbol={symbol} sess={sess} />
         <div className="home-center">
           <div className="panel hc-chart"><PriceChart meta={meta} symbol={symbol} tf={tf} /></div>
+          <ChartDialogs meta={meta} symbol={symbol} tf={tf} />
           <section className="panel home-pane hc-tabs" aria-label={tab.label}>
             <div className="hc-tabbar home-sticky">
               <div role="tablist" aria-label="Plans, tests and Desk">

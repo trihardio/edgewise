@@ -47,7 +47,7 @@
 .fw-trade { border-top: 1px solid var(--line); }
 .fw-trade > summary {
   position: relative; display: grid; grid-template-columns: minmax(120px, 1.1fr) minmax(120px, 1.4fr) minmax(90px, 1.4fr) 54px 108px; align-items: center;
-  gap: 2px var(--s3); padding: 9px var(--s2) 9px var(--s5); font-size: var(--text-sm); cursor: pointer; list-style: none;
+  gap: 2px var(--s3); padding: 9px var(--s2) 9px 26px; font-size: var(--text-sm); cursor: pointer; list-style: none;
   transition: background var(--fast) var(--ease);
 }
 .fw-trade > summary::before { /* the folds' chevron (base.css), in the gutter at the left */
@@ -63,7 +63,7 @@
 .fw-from { color: var(--text-2); }
 .fw-r { text-align: right; }
 .fw-line { grid-column: 1 / -1; color: var(--faint); font-size: var(--text-xs); line-height: 1.5; }
-.fw-detail { display: grid; gap: var(--s3); padding: var(--s3) var(--s2) var(--s4) var(--s5); font-size: var(--text-sm); }
+.fw-detail { display: grid; gap: var(--s3); padding: var(--s3) var(--s2) var(--s4) 26px; font-size: var(--text-sm); }
 .fw-detail > .btn { justify-self: start; }
 .fw-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--s3) var(--s5); }
 .fw-conds { display: grid; gap: 4px; line-height: 1.5; }

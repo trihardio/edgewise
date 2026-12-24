@@ -256,7 +256,7 @@ def test_the_route_passes_the_order_type_and_rejects_others(monkeypatch):
 
 # ── the brief ────────────────────────────────────────────────
 def test_limit_trades_are_judged_apart_and_unfilled_orders_count(monkeypatch):
-    monkeypatch.setattr(grade, "strategy_grades", list)
+    monkeypatch.setattr(grade, "kept_grades", list)
     monkeypatch.setattr(brief, "backtest_of", lambda *a: {"expectancy_r": 0.5, "symbol": "x", "trades": 99})
     monkeypatch.setattr(brief, "strategy_file", lambda s: {"exists": True, "status": None, "status_note": None,
                                                            "summary": None, "bars": None})
@@ -285,7 +285,7 @@ def test_a_day_with_only_unfilled_orders_still_gets_a_brief(world, monkeypatch):
     placed(path)
     rows.extend((T + 60 * i, 100.0, 101.0, 99.0, 100.0) for i in range(11))
     after(path, T + 900)
-    monkeypatch.setattr(grade, "strategy_grades", list)
+    monkeypatch.setattr(grade, "kept_grades", list)
     key = brief.key_for("day", T)
     start, end = brief.window("day", key)
     assert brief._active(broker.load(path), start, end) and not brief._active(broker.load(path), end, end + 86_400)

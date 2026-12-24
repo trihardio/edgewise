@@ -1,6 +1,6 @@
 // Local price alerts: the store (localStorage terminal.alerts.v1), the price watcher, the create / edit dialog and the
-// alerts list. The watcher polls GET /api/quotes every 30 s for symbols with an active alert (only while the window is
-// visible) and PriceChart may feed it the live close too. On a trigger: a toast, a desktop notification when allowed,
+// alerts list. The watcher polls GET /api/quotes every 30 s for symbols with an active alert, also while the window is
+// hidden, and PriceChart may feed it the live close too. On a trigger: a toast, a desktop notification when allowed,
 // and the avatar's badge. Paper only: an alert never places or routes an order.
 import { Pencil, RotateCcw, Trash2 } from 'lucide-react'
 import { useEffect, useState, type FormEvent } from 'react'
@@ -10,7 +10,7 @@ import { fmtPrice, tickerOf } from '../lib/format'
 import { checkAlert, cleanAlerts, condText, CONDS, type Alert, type AlertCond } from './alerts'
 import { Dialog } from './Dialog'
 import { draw, drawingsOf } from './drawings'
-import { createStore, readJson, writeJson } from './mini'
+import { createStore, readJson } from './mini'
 import { toast } from './state'
 
 interface Draft {
@@ -21,10 +21,8 @@ interface Draft {
 interface AlertsState { list: Alert[]; draft: Draft | null; panel: boolean }
 
 const KEY = 'terminal.alerts.v1'
-export const alerts = createStore<AlertsState>(
-  { list: cleanAlerts(readJson(KEY)), draft: null, panel: false },
-  (s) => writeJson(KEY, s.list),
-)
+const load = () => cleanAlerts(readJson(KEY))
+export const alerts = createStore<AlertsState>({ list: load(), draft: null, panel: false }, { key: KEY, pick: (s) => s.list, read: () => ({ list: load() }) })
 const setList = (list: Alert[]) => alerts.set({ list })
 
 /** Alerts that fired and were not looked at yet: the avatar's badge. */
@@ -88,7 +86,7 @@ export function feedPrice(symbol: string, price: number) {
 let polling = false
 async function poll() {
   const syms = [...new Set(alerts.get().list.filter((a) => a.status === 'active').map((a) => a.symbol))]
-  if (!syms.length || document.hidden || polling) return
+  if (!syms.length || polling) return
   polling = true
   try {
     const r = await api.quotes(syms)

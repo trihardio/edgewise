@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from lemma.forwardtest import books, bot
+from lemma.forwardtest import books, bot, round21
 
 
 @pytest.fixture(autouse=True)
@@ -14,7 +14,7 @@ def empty(monkeypatch, tmp_path):
 
 def test_every_paper_book_is_in_the_catalog_and_the_listing():
     live = {s["rule"] for s in books.statuses()}  # every round<N>.py
-    assert live == set(books.catalog())  # a round is not finished until its books are in config/paper_books.yaml
+    assert live | round21.LOCAL == set(books.catalog())  # a round is not finished until its books are in config/paper_books.yaml
     got = books.listing()
     assert {b["rule"] for b in got} == live
     assert all(b["name"] and b["what"] and b["warning"] and b["grade"] in "ABCD" for b in got)

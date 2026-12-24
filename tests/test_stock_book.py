@@ -198,3 +198,11 @@ def test_a_complete_week_asks_for_no_hourly_bars(monkeypatch):
     full = pd.DataFrame(1.0, week, ["Open", "High", "Low", "Close", "Volume", "Dividends", "Stock Splits"])
     monkeypatch.setitem(sys.modules, "yfinance", SimpleNamespace(download=lambda syms, **kw: asked.append(kw.get("interval")) or pd.concat({"SPY": full}, axis=1)))
     assert len(sb.yahoo(["SPY"], week[0])["SPY"]) == len(week) and asked == [None]
+
+
+def test_a_missed_decision_is_told_from_one_made_in_time():
+    b = book({"A.JK": FLAT}, {})
+    L = run(b, at("2026-12-15", 10))                              # an hour after the open: too late for the 14th
+    assert sb.missed(b, L)
+    sb.advance(b, L, at("2026-12-15", 19))
+    assert L["late"] == 1 and not sb.missed(b, L)                 # it was late once; the last decision is on time

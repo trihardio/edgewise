@@ -13,14 +13,14 @@ import {
 import { clamp, useDragBox } from './FavBar'
 import { openRangeSettings } from './input'
 import { Menu } from './Menu'
-import { createStore, isNum, readJson, writeJson } from './mini'
+import { createStore, isNum, readJson } from './mini'
 import { prefs } from './prefs'
 import { toast } from './state'
 
 const KEY = 'terminal.drawbar.v1'
 const saved = readJson(KEY) as { x?: unknown; y?: unknown } | null
 const place = createStore<{ x: number | null; y: number | null }>(
-  { x: isNum(saved?.x) ? saved.x : null, y: isNum(saved?.y) ? saved.y : null }, (s) => writeJson(KEY, s),
+  { x: isNum(saved?.x) ? saved.x : null, y: isNum(saved?.y) ? saved.y : null }, { key: KEY, pick: (s) => s },
 )
 
 /** Until it is dragged, the bar sits centred near the top of the chart pane. */

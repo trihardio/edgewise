@@ -22,6 +22,7 @@ import json
 import logging
 import re
 import time
+from collections import Counter
 from datetime import UTC, datetime
 from typing import Any, Protocol
 from urllib.parse import urlparse
@@ -58,6 +59,7 @@ class Hub:
         upstream.emit = self.tick
         self.tabs: dict[asyncio.Queue, set[str]] = {}
         self.refs: dict[str, int] = {}
+        self.coming: Counter[str] = Counter()  # symbols of a subscribe that still waits for the upstream
         self.sent: dict[str, float] = {}
         self.held: dict[str, dict] = {}  # the newest tick of a symbol waiting for its 250 ms slot
         self.clock = time.monotonic
@@ -74,7 +76,11 @@ class Hub:
         new = [s for s in dict.fromkeys(symbols) if s not in mine]
         new, over = new[: max(0, MAX_SYMBOLS - len(mine))], new[max(0, MAX_SYMBOLS - len(mine)):]
         first = [s for s in new if not self.refs.get(s)]
-        bad = set(await self.up.add(first)) if first else set()
+        self.coming.update(new)  # the last other tab on one of them may leave meanwhile: it stays on the stream for this tab
+        try:
+            bad = set(await self.up.add(first)) if first else set()
+        finally:
+            self.coming.subtract(new)
         bad.update(over)  # past the cap: the tab polls them instead
         for s in new:
             if s not in bad:
@@ -92,7 +98,8 @@ class Hub:
                     del self.refs[s]
                     self.held.pop(s, None)
                     self.sent.pop(s, None)
-                    gone.append(s)
+                    if not self.coming[s]:
+                        gone.append(s)
         if gone:
             self.up.remove(gone)
 

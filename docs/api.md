@@ -428,6 +428,8 @@ CLI for the bots: `python -m lemma onchain transfers|flows|smart|stables|crowd|l
 `{"books": [...]}`, best letter first: the strategies on paper that are not `strategies/*.yaml` files (round 19 on). Each row has its
 `market` (`idx`, `us`, `crypto`, `tw` for Taiwan, `mixed` for one account over several), name, `what`, `warning`, `grade` and `checks`, the reviewer's `tested` figures and `years`, and its live paper account. Texts come from
 `config/paper_books.yaml`; the letter's rule is in `forwardtest/books.py` and never reaches the Screener or the Brief.
+`waits` says which data an account is waiting for (`next_try`: when it looks again, unix seconds) and `missed` that it was too late to decide
+for the last session; neither is an error. An account whose file cannot be read has `state: "unreadable"`, its `error` and no figures.
 
 ### Forward-testing bot: `GET /api/forward-bot?market=`, `PUT /api/forward-bot?market=` `{"running"?, "every_min"?, "kinds"?}`
 `market`: `crypto` (the default) or `idx`; any other is a 422. Each market is its own bot with its own play, pause,
@@ -573,9 +575,18 @@ Body: `{"task": "…"}`. Runs the bot through the local Claude Code CLI on the C
 (`lemma.core.claude_cli.run_bot`). It can take minutes. Returns `{"ok": true, "result": "…markdown…",
 "duration_s": 42.0}`.
 
-### `POST /api/bots/{id}/stream`
-Same body as `/run` (`{"task": "…"}`), but the answer is a stream of JSON lines (`application/x-ndjson`) while the bot works. The
-Desk draws its live view from it. Events, in the order they can arrive:
+### `POST /api/bots/{id}/start`
+Same body as `/run` (`{"task": "…"}`), but it answers at once with `{"key": "…"}`. The run belongs to the backend: a page that is
+reloaded or closed does not end it, only `/stop` or the end of the app does. Unknown or disabled bot: 404.
+
+### `GET /api/bots/live`
+The runs going on now: `{"runs": [{"key", "bot", "bot_name", "task", "started"}], "improving": [{"key", "spec"}]}`. A page picks
+the runs up again after a reload; `improving` lists the Improve jobs. `make api-reload` waits for both.
+
+### `GET /api/bots/live/{key}?after=0`
+What a run did after its first `after` events: `{"events": […], "ended": false}`. The Desk asks this every second and draws its live
+view from it. A finished run stays for 15 minutes; after that, or after a restart, 404. Each event has `t`, the time in ms. In the
+order they can arrive:
 - `{"type": "start", "bot", "model", "team": [subagent names], "run_id"}`: `run_id` is what `/stop` takes.
 - When the task names a symbol (`IDX:RAJA`, `$RAJA` with "idx", `$SOL`…), first a step with `"id": "pack"`: the data pack is fetched
   (at most 25 s) and its path handed to the bot and every subagent. Its `step_done` has `"ok": false` and a `detail` if it failed.
@@ -585,12 +596,11 @@ Desk draws its live view from it. Events, in the order they can arrive:
 - `{"type": "think", "sub"}` and `{"type": "say", "chars", "sub"}`: the bot is thinking, or writing (only the length, never the text).
 - last: `{"type": "result", "ok", "result", "duration_s", "cost_usd"}` or `{"type": "error", "status", "message"}` (502 failed,
   504 timed out or stuck: no event for `agents.stall_seconds`, default 600; 499 stopped).
-Closing the connection stops the run. Unknown or disabled bot: 404 before any event.
 Each run is isolated from the Claude Code sessions on the machine: no inherited session variables, only this project's settings
 (no personal plugins or hooks), no MCP servers, and a tool call that would need approval is refused at once (`--permission-prompts none`).
 
 ### `POST /api/bots/runs/{run_id}/stop`
-Ends a live run; its stream then closes with `{"type": "error", "status": 499, "message": "You stopped the run."}`. `{"ok": true}`,
+Ends a live run; its last event is then `{"type": "error", "status": 499, "message": "You stopped the run."}`. `{"ok": true}`,
 or 404 when no live run has that id (it already finished).
 
 ### `GET /api/bots/runs?limit=300`

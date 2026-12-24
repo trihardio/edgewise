@@ -439,8 +439,9 @@ function Checks({ meta, plan, stale, loading, error }: { meta: Meta; plan: Plan 
 
 export default function PlanView({ meta }: { meta: Meta }) {
   const symbol = useStore((s) => s.symbol)
-  const { draft, equity, gaps, plan, error, loading } = usePlan(symbol)
-  const where = errorField(error)
+  const { draft, equity, gaps, plan, error, down, loading, refresh } = usePlan(symbol)
+  const refused = down ? undefined : error
+  const where = errorField(refused)
   // keep the last sized plan on screen, dimmed, while a changed number is being worked out: typing must not collapse the panel
   const last = useRef<{ symbol: string; plan: Plan } | null>(null)
   if (plan) last.current = { symbol, plan }
@@ -451,7 +452,8 @@ export default function PlanView({ meta }: { meta: Meta }) {
   if (gaps.length) {
     const list = gaps.length === 1 ? gaps[0] : gaps.slice(0, -1).join(', ') + ' and ' + gaps[gaps.length - 1]
     note = <Notice title="Not sized yet">To size this plan, give it {list}.</Notice>
-  } else if (error) note = <Notice title="The planner refused these numbers">{error}{where ? ' The field it concerns is marked on the left.' : ''}</Notice>
+  } else if (down) note = <Notice title="The plan was not sized" action={<button type="button" className="btn btn-quiet btn-sm" onClick={refresh}>Try again</button>}>{error}</Notice>
+  else if (error) note = <Notice title="The planner refused these numbers">{error}{where ? ' The field it concerns is marked on the left.' : ''}</Notice>
   else if (!shown) note = <div className="tests-skel"><Skeleton h={18} /><Skeleton h={18} /><Skeleton h={18} /></div>
   const sized = !gaps.length && !error ? shown : undefined
 
@@ -467,7 +469,7 @@ export default function PlanView({ meta }: { meta: Meta }) {
       </PageBar>
       <div className="page-body plan-grid">
         <SayIt symbol={symbol} />
-        <PlanForm meta={meta} symbol={symbol} draft={draft} equity={equity} error={error} />
+        <PlanForm meta={meta} symbol={symbol} draft={draft} equity={equity} error={refused} />
         <Panel title="The answer" note={`${meta.markets[marketOf(symbol)].name}, planning only, nothing is sent`} className="plan-main"
           plain="How big the trade can be so that being wrong costs only what you allow.">
           <div aria-busy={loading} className="plan-sized" data-stale={stale}>
@@ -476,8 +478,8 @@ export default function PlanView({ meta }: { meta: Meta }) {
             {sized && <div className="arrive-fade"><Details meta={meta} symbol={symbol} plan={sized} draft={draft} equity={equity} /></div>}
           </div>
         </Panel>
-        <Checks meta={meta} plan={shown} stale={stale} loading={loading} error={error} />
-        <Written meta={meta} symbol={symbol} draft={draft} plan={shown} />
+        <Checks meta={meta} plan={shown} stale={stale} loading={loading} error={refused} />
+        <Written meta={meta} symbol={symbol} draft={draft} plan={plan} />
       </div>
     </div>
   )

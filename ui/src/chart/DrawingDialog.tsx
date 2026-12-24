@@ -15,8 +15,8 @@ import {
 import {
   closeEditor, draw, findDrawing, POSITION, posStyle, setPosStyle, setStyle, styleKey, styleOf, updateDrawing, type Anchor, type Drawing, type EditTab,
 } from './drawings'
-import { freePrice, logicalOfTime, roundTo, timeOfLogical } from './geometry'
-import { pickImage } from './input'
+import { freePrice, logicalOfTime, timeOfLogical } from './geometry'
+import { pickImage, planText } from './input'
 import { chartBars } from './primitive'
 import { SHAPE_LABEL } from './shapes'
 
@@ -59,7 +59,7 @@ function NumField({ value, onCommit, label, step = 'any', min, max, className }:
 }) {
   const [text, setText] = useState(String(value))
   useEffect(() => { setText(String(value)) }, [value])
-  const commit = () => { const n = Number(text); if (text.trim() && Number.isFinite(n)) onCommit(n); else setText(String(value)) }
+  const commit = () => { const n = Number(text); if (!text.trim() || !Number.isFinite(n)) setText(String(value)); else if (n !== value) onCommit(n) } // only passing through a field changes nothing
   return (
     <input className={'input num ' + (className ?? '')} type="number" inputMode="decimal" aria-label={label} step={step} min={min} max={max} value={text}
       onChange={(e) => setText(e.target.value)} onBlur={commit} onKeyDown={(e) => { if (e.key === 'Enter') commit() }} />
@@ -278,7 +278,7 @@ function StyleTab({ k, st, set }: { k: StyleKey; st: Style; set: (p: Partial<Sty
   const ends = (
     <>
       <Sel label="Left end" value={st.leftEnd} options={ENDS} onChange={(v) => set({ leftEnd: v })} />
-      <Sel label="Right end" value={st.rightEnd} options={ENDS} onChange={(v) => set({ rightEnd: v })} />
+      {k !== 'ray' && <Sel label="Right end" value={st.rightEnd} options={ENDS} onChange={(v) => set({ rightEnd: v })} />}
     </>
   )
   const extend = <Row label="Extend"><Sel label="Extend" value={st.extend} options={EXTEND} onChange={(v) => set({ extend: v })} /></Row>
@@ -404,7 +404,7 @@ function PitchStyle({ st, set }: { st: Style; set: (p: Partial<Style>) => void }
 
 /** TradingView's fib Style tab; the time-based and round fibs leave out what they have no use for (prices, extend, log). */
 function FibStyle({ k, st, set }: { k: StyleKey; st: Style; set: (p: Partial<Style>) => void }) {
-  const priced = k === 'fib' || k === 'fibext' || k === 'fibchannel', lined = k === 'fib' || k === 'fibext'
+  const priced = k === 'fib' || k === 'fibext' // a channel's levels slope: they have no one price
   const lv = (i: number, p: Partial<Style['levels'][number]>) => set({ levels: st.levels.map((l, j) => (j === i ? { ...l, ...p } : l)) })
   const first = st.levels.find((l) => l.on)?.color ?? st.color
   return (
@@ -417,7 +417,7 @@ function FibStyle({ k, st, set }: { k: StyleKey; st: Style; set: (p: Partial<Sty
         <LineButton parts="width" label="Levels line width" width={st.width} dash={st.dash} onChange={(p) => set(p)} />
         <LineButton parts="dash" label="Levels line style" width={st.width} dash={st.dash} onChange={(p) => set(p)} />
       </Row>
-      {priced && <Row label="Extend"><Sel label="Extend" value={st.extend} options={EXTEND} onChange={(v) => set({ extend: v })} /></Row>}
+      {(priced || k === 'fibchannel') && <Row label="Extend"><Sel label="Extend" value={st.extend} options={EXTEND} onChange={(v) => set({ extend: v })} /></Row>}
       <div className="dw-levels">
         {st.levels.map((l, i) => (
           <div key={i} className="dw-level" data-off={l.on ? undefined : ''}>
@@ -439,7 +439,7 @@ function FibStyle({ k, st, set }: { k: StyleKey; st: Style; set: (p: Partial<Sty
       <Row label={<Check label="Levels" checked={st.levelLabels} onChange={(v) => set({ levelLabels: v })} />}>
         <Sel label="Levels as" value={st.levelMode} options={[['values', 'Values'], ['percents', 'Percents']]} onChange={(v) => set({ levelMode: v })} />
       </Row>
-      {lined && (
+      {priced && (
         <Row label="Labels">
           <Sel label="Labels horizontal" value={st.hAlign} options={H} onChange={(v) => set({ hAlign: v })} />
           <Sel label="Labels vertical" value={st.vAlign} options={V} onChange={(v) => set({ vAlign: v })} />
@@ -516,13 +516,13 @@ function PositionBody({ tab }: { tab: EditTab }) {
   const side = plan?.side ?? 'long', st = posStyle(side), dir = side === 'long' ? 1 : -1
   const set = (p: Partial<Style>) => setPosStyle(side, p)
   const entry = toNum(plan?.entry), stop = toNum(plan?.stop), target = toNum(plan?.targets[0])
-  const dec = priceDecimals(sym, entry ?? 1), tick = 10 ** -dec
-  const fmt = (v: number) => String(roundTo(v, dec))
+  const tick = 10 ** -priceDecimals(sym, entry ?? 1)
+  const fmt = (v: number) => planText(sym, v)
   const ticks = (p: number | null) => (entry !== null && p !== null ? Math.round(Math.abs(p - entry) / tick) : 0)
   const setTarget = (p: number) => { if (p > 0) setPlan(sym, { targets: [fmt(p), ...(plan?.targets.slice(1) ?? [])] }) }
   const setStop = (p: number) => { if (p > 0) setPlan(sym, { stop: fmt(p) }) }
   const riskCash = st.riskMode === 'percent' ? (st.account * st.risk) / 100 : st.risk
-  const qty = entry !== null && stop !== null && entry !== stop ? Math.floor(riskCash / Math.abs(entry - stop) / st.lot) * st.lot : null
+  const qty = entry !== null && stop !== null && entry !== stop ? Math.floor(Math.min(riskCash / Math.abs(entry - stop), (st.account * st.leverage) / entry) / st.lot) * st.lot : null
   const tabs: EditTab[] = ['inputs', 'style']
   const cur = tabs.includes(tab) ? tab : 'inputs'
   return (
@@ -544,7 +544,7 @@ function PositionBody({ tab }: { tab: EditTab }) {
           <h3 className="dw-sec">Stop level</h3>
           <Row label="Ticks"><NumField label="Stop ticks" step={1} value={ticks(stop)} onCommit={(v) => { if (entry !== null) setStop(entry - dir * Math.abs(v) * tick) }} /></Row>
           <Row label="Price"><NumField label="Stop price" value={stop ?? 0} onCommit={setStop} /></Row>
-          <Row label="Quantity"><output className="num">{qty === null ? '—' : qty.toLocaleString()}</output><span className="mute">risking {riskCash.toLocaleString()}, shown only; the plan's sizing and risk limits decide</span></Row>
+          <Row label="Quantity"><output className="num">{qty === null ? '—' : qty.toLocaleString()}</output><span className="mute">risking up to {riskCash.toLocaleString()}, shown only; the plan's sizing and risk limits decide</span></Row>
         </>
       )}
       {cur === 'style' && (

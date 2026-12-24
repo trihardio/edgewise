@@ -98,7 +98,7 @@ function Series({ it, full }: { it: Item; full: boolean }) {
   const lo = it.series[0][0], hi = it.series[it.series.length - 1][0], span = hi - lo
   return (
     <Panel title={c.title} cls={full ? 'is-full' : ''} info={<Info label={`About ${c.title}`}>
-      <b>{c.src}</b><br />{c.what}<br />{it.chg_13w >= 0 ? c.up : c.down}<br />Weekly, three years. Hover the chart for a date.
+      <b>{c.src}</b><br />{c.what}<br />{it.chg_13w > 0 ? c.up : c.down}<br />Weekly, three years. Hover the chart for a date.
     </Info>}>
       <p className="q-lead is-macro"><b className="figure num">{c.val(it.last)}</b>
         <span>{c.chg(it.chg_13w)} over 13 weeks, {c.chg(it.chg_4w)} over 4</span></p>

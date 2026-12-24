@@ -325,7 +325,7 @@ async function start() {
   const greet = async () => { closeSetup(); if (found) await offerUpdate(found); askClaude(claude); };
   // A download starts uvicorn itself, unless an API already answers (a dev API on this machine): the app then uses that one.
   const [cmd, args] = bundle
-    ? [venvPython, ['-m', 'uvicorn', 'lemma.api.app:app', '--host', '127.0.0.1', '--port', String(API_PORT)]]
+    ? [venvPython, ['-m', 'uvicorn', 'lemma.api.app:app', '--host', '127.0.0.1', '--port', String(API_PORT), '--timeout-graceful-shutdown', '5']]
     : ['make', ['api']];
   if (bundle && await healthy(API_PORT)) {
     openWindow(API_PORT);

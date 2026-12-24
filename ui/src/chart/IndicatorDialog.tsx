@@ -1,6 +1,6 @@
 // An indicator's settings, TradingView's dialog: Inputs / Style / Visibility, Defaults, Cancel and Ok. Opened by
 // double-clicking the indicator's name in the chart legend (or its gear). Changes show on the chart at once; Cancel puts
-// back what was there when the dialog opened. Delta Flow (the same three tabs), Volume Profile and SMC keep their own dialogs (Toolbar.tsx).
+// back what was there when the dialog opened. Delta Flow (the same three tabs), Volume Profile and SMC keep their own dialogs (ChartDialogs.tsx).
 import { X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { cssVar } from '../components/PriceChart'

@@ -25,6 +25,7 @@ import pandas as pd
 
 from lemma.forwardtest import bot
 from lemma.forwardtest import stock_book as sb
+from lemma.forwardtest.coin_rotation import _daily
 from lemma.quant.macro import fetch_fred
 
 log = logging.getLogger(__name__)
@@ -140,10 +141,26 @@ def inputs(frames: sb.Bars, bills: pd.Series, before: pd.DataFrame) -> tuple[pd.
     return r, ibs, (bills / 100 / 252).reindex(days.union(bills.index)).ffill().reindex(days)
 
 
+def mend_bitcoin(f: pd.DataFrame, session: pd.Timestamp) -> pd.DataFrame:
+    """Yahoo loses a bitcoin day now and then (23 December 2026). One hole empties the 200-day average for 200 days, so Binance's
+    close fills it: both end the day at 00:00 UTC."""
+    px = f["adj close"].reindex(pd.date_range(f.index[0], session))
+    lost = px.index[px.isna()]
+    if len(lost):
+        ask = min(1000, (pd.Timestamp.now("UTC").tz_localize(None) - lost[0]).days + 1)
+        px = px.fillna(pd.Series({pd.Timestamp(r[0], unit="ms"): float(r[4]) for r in _daily("BTCUSDT", ask)}))
+        if px.isna().any():
+            raise RuntimeError(f"no bitcoin price for {px.index[px.isna()][0].date()} at Yahoo or Binance")
+        log.warning("Yahoo lost %d bitcoin days, first %s: filled from Binance", len(lost), lost[0].date())
+    return px.to_frame()
+
+
 def fetch(syms: list[str], session: pd.Timestamp) -> sb.Bars:
     """All bars since each fund began. Whole histories come fresh every session, because a dividend rewrites the old prices."""
     frames = {s: f.loc[:session] for s, f in sb.yahoo(syms, pd.Timestamp("1993-01-01")).items()}
-    late = [s for s in syms if s not in frames or session not in frames[s].index]
+    if "BTC-USD" in frames:
+        frames["BTC-USD"] = mend_bitcoin(frames["BTC-USD"], session)
+    late = [s for s in syms if s not in frames or session not in frames[s]["adj close"].dropna().index]
     if late:
         raise RuntimeError(f"no {session.date()} bar for {', '.join(late)}")
     return frames
@@ -167,19 +184,19 @@ def check(frames: sb.Bars) -> None:
     new.to_parquet(CACHE)
 
 
-@lru_cache(maxsize=1)
-def targets(session: pd.Timestamp) -> tuple[pd.Series, pd.Series]:
-    """The fund weights of A and B decided at the close of `session`."""
+@lru_cache(maxsize=2)
+def targets(session: pd.Timestamp, coin: bool) -> pd.Series:
+    """The fund weights decided at the close of `session`: B's with `coin`, else A's, which never wait for a bitcoin price."""
     if pd.Timestamp.now("UTC").tz_localize(None) < session + pd.Timedelta(days=1):
         raise RuntimeError("bitcoin's UTC day has not closed yet")
-    frames = fetch([*INDEX.values(), "BTC-USD"], session)
+    frames = fetch([*INDEX.values(), *(["BTC-USD"] if coin else [])], session)
     check(frames)
     bills = fetch_fred("DTB3").loc[:session]
     if session - bills.index[-1] > pd.Timedelta(days=10):
         raise RuntimeError(f"the T-bill rate stops at {bills.index[-1].date()}")
     r, ibs, cash = inputs(frames, bills, pd.read_csv(BEFORE, index_col=0, parse_dates=True))
     base = parts(r, ibs, cash)
-    return weights_a(base, r).loc[session], weights_b(base, r).loc[session]
+    return (weights_b if coin else weights_a)(base, r).loc[session]
 
 
 def orders(w: pd.Series, ledger: dict[str, Any]) -> list[dict[str, Any]]:
@@ -199,10 +216,10 @@ def orders(w: pd.Series, ledger: dict[str, Any]) -> list[dict[str, Any]]:
 
 
 A = sb.Book(rule="us-leveraged-engine-a", file="us_engine_a.json", venue="us", tier="WIN", equity0=100_000.0, ready=5.0,
-            decide=lambda d, ledger: orders(targets(d)[0], ledger), halt_pct=52,
+            decide=lambda d, ledger: orders(targets(d, False), ledger), halt_pct=52,
             tested={"year_pct": 26.6, "sharpe": 0.82, "max_drawdown_pct": 41.7, "window": "2004 to 2026-12-21"})
 B = sb.Book(rule="us-leveraged-engine-b", file="us_engine_b.json", venue="us", tier="MOONSHOT", equity0=100_000.0, ready=5.0,
-            decide=lambda d, ledger: orders(targets(d)[1], ledger), halt_pct=53,
+            decide=lambda d, ledger: orders(targets(d, True), ledger), halt_pct=53,
             tested={"year_pct": 40.2, "sharpe": 1.12, "max_drawdown_pct": 42.2, "window": "2018 to 2026-12-21"})
 
 

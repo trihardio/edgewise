@@ -136,3 +136,17 @@ def test_a_retired_version_or_labelled_run_links_to_its_strategy_family(tmp_path
     assert tuple(sorted(("note:40-Backtests/old", fam))) in edges
     assert tuple(sorted(("note:40-Backtests/run", fam))) in edges
     assert nodes["note:40-Backtests/gone"]["links"] == 0  # no family either: it stays loose, which is the truth
+
+
+def test_a_file_deleted_while_the_graph_is_built_is_left_out(tmp_path, monkeypatch):
+    _repo(tmp_path)
+    read = Path.read_text
+
+    def gone(self, *a, **k):
+        if self.name in ("rsi-dip.yaml", "Crypto.md"):
+            raise FileNotFoundError(self)
+        return read(self, *a, **k)
+
+    monkeypatch.setattr(Path, "read_text", gone)
+    labels = {n["path"] for n in atlas.build(tmp_path)["nodes"]}
+    assert "strategies/rsi-dip.yaml" not in labels and "vault/Home.md" in labels

@@ -1,7 +1,7 @@
 // Brief: the daily end-of-day report for the Indonesian market (GET /api/brief). Built by code from free data with no
 // AI at runtime (src/lemma/brief). Everything in it was known at 16:30 Jakarta on the session date. Picks are a
 // ranked watchlist with measured odds: paper only, and nothing on this screen places or simulates an order.
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { api, invalidate, useQuery, type Brief, type BriefCall, type Meta } from '../api'
 import { CallSection, CallTiles, callWords, liveRead } from '../brief/Call'
 import { CryptoBriefTab } from '../brief/CryptoBrief'
@@ -27,10 +27,10 @@ import { fmtClock, fmtNum, tzAbbrev } from '../lib/format'
 import '../desk/report.css'
 import './brief.css'
 import { takeHandoff } from '../lib/handoff'
+import { getState, setState, type BriefPage } from '../lib/store'
 
-type Page = 'brief' | 'crypto' | 'week' | 'stock' | 'coin'
 /** The strip: whole markets first, then one name at a time. The group's word saves repeating it in every tab. */
-const TABS: [group: string, tabs: [Page, label: string, full: string][]][] = [
+const TABS: [group: string, tabs: [BriefPage, label: string, full: string][]][] = [
   ['Markets', [['brief', 'IDX', 'IDX brief'], ['crypto', 'Crypto', 'Crypto brief'], ['week', 'World', 'World week']]],
   ['Analysis', [['stock', 'Stock', 'Stock analysis'], ['coin', 'Coin', 'Coin analysis']]],
 ]
@@ -38,7 +38,8 @@ const TABS: [group: string, tabs: [Page, label: string, full: string][]][] = [
 export default function BriefView() {
   const meta = useQuery<Meta>('meta', api.meta)
   const tz = meta.data?.display_timezone ?? 'Asia/Jakarta'
-  const [page, setPage] = useState<Page>(() => (takeHandoff('brief-page') === 'stock' ? 'stock' : 'brief'))
+  const [page, setPage] = useState<BriefPage>(() => (takeHandoff('brief-page') as BriefPage | null) ?? getState().briefPage)
+  useEffect(() => setState({ briefPage: page }), [page]) // the tab is still open after another screen or a reload
   const [date, setDate] = useState<string | undefined>() // undefined: the newest saved brief
   const [fresh, setFresh] = useState<Brief | null>(null) // the result of a rebuild, shown in place of the newest brief
   const [rebuilding, setRebuilding] = useState(false)
@@ -53,7 +54,8 @@ export default function BriefView() {
     setProblem(null)
     try {
       const b = await api.brief(undefined, true) // fetches the newest bars and rewrites the newest brief: up to a minute
-      invalidate('brief:')
+      for (const saved of ['brief:latest', 'brief:2']) invalidate(saved) // not the call or the simulation: emptied while on screen, nothing would load them again
+      call.refresh()
       setFresh(b)
       setDate(undefined)
     } catch (e) {

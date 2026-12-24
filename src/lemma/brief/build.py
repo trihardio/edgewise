@@ -28,6 +28,7 @@ import pandas as pd
 import yaml
 
 from lemma.brief import data, signals
+from lemma.core.files import replace_text
 from lemma.core.jsonsafe import sanitize
 from lemma.data.market import ROOT, DataError
 from lemma.quant.vix import HANDLES, handle
@@ -841,7 +842,7 @@ def write(date: Any = None, ctx: Context | None = None, live: bool = True) -> Pa
     b = build(ctx, date, live=live)
     p = path_for(b["date"])
     p.parent.mkdir(parents=True, exist_ok=True)
-    p.write_text(json.dumps(b, ensure_ascii=False), encoding="utf-8")
+    replace_text(p, json.dumps(b, ensure_ascii=False))
     if live:  # the vault keeps the newest brief as a note; replays of old days do not rewrite history there
         from lemma.brief import report
         report.brief_note(b)

@@ -147,6 +147,7 @@ select.input { appearance: none; padding-right: 28px; background-image: linear-g
 /* notices: error, empty, loading */
 .notice { padding: var(--s5) var(--s4); display: grid; gap: var(--s2); justify-items: start; max-width: 46ch; animation: fade-in var(--dur-pane) var(--ease); }
 .notice b { font-size: var(--text-lg); font-weight: 600; }
+.notice-acts { display: flex; flex-wrap: wrap; gap: var(--s2); }
 .notice p { color: var(--mute); line-height: 1.5; user-select: text; }
 .skeleton { background: color-mix(in srgb, var(--hover) 50%, var(--bg)); border-radius: var(--radius); animation: pulse 1.4s ease-in-out infinite; } /* half-strength: a large placeholder is a quiet block, not a slab */
 @keyframes pulse { 50% { opacity: 0.45; } }

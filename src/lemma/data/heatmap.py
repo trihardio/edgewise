@@ -21,6 +21,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
+import pandas as pd
 import yaml
 
 from lemma.data import binance_budget
@@ -86,13 +87,20 @@ def fetch_meta(yf_symbols: list[str], with_sector: bool) -> dict[str, dict[str, 
         return {sym: meta for sym, meta in pool.map(one, yf_symbols) if meta}
 
 
-def fetch_changes(yf_symbols: list[str]) -> dict[str, tuple[float, float | None]]:
-    """(last close, previous close) per ticker from one batched daily download."""
+def download(yf_symbols: list[str], **kw: Any) -> pd.DataFrame:
+    """yf.download by ticker, 100 at a time: it starts a thread for every ticker, whatever `threads` says, and the S&P 500
+    put about 500 more in the API for 40 seconds (2026-12-24)."""
     import yfinance as yf
 
     logging.getLogger("yfinance").setLevel(logging.CRITICAL)  # it logs every delisted ticker
-    df = yf.download(yf_symbols, period="7d", interval="1d", group_by="ticker", auto_adjust=True,
-                     progress=False, threads=True)
+    parts = [yf.download(yf_symbols[i:i + 100], group_by="ticker", progress=False, threads=True, **kw)
+             for i in range(0, max(1, len(yf_symbols)), 100)]
+    return parts[0] if len(parts) == 1 else pd.concat(parts, axis=1, sort=True)
+
+
+def fetch_changes(yf_symbols: list[str]) -> dict[str, tuple[float, float | None]]:
+    """(last close, previous close) per ticker from a batched daily download."""
+    df = download(yf_symbols, period="7d", interval="1d", auto_adjust=True)
     out: dict[str, tuple[float, float | None]] = {}
     for sym in yf_symbols:
         try:

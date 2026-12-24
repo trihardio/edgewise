@@ -28,7 +28,10 @@ export function performance(c: Candle[]): { key: PerfKey; ret: number | null }[]
   if (!c.length) return PERF_KEYS.map((key) => ({ key, ret: null }))
   const last = c[c.length - 1]
   const d = new Date(last.t * 1000)
-  const back = (months: number) => Date.UTC(d.getUTCFullYear(), d.getUTCMonth() - months, d.getUTCDate()) / 1000
+  const back = (months: number) => { // a month before 31 December is 30 November, not 1 December
+    const y = d.getUTCFullYear(), m = d.getUTCMonth() - months
+    return Date.UTC(y, m, Math.min(d.getUTCDate(), new Date(Date.UTC(y, m + 1, 0)).getUTCDate())) / 1000
+  }
   const target: Record<PerfKey, number> = {
     '1W': last.t - 7 * DAY, '1M': back(1), '3M': back(3), '6M': back(6),
     YTD: Date.UTC(d.getUTCFullYear(), 0, 1) / 1000 - 1, '1Y': back(12),

@@ -969,7 +969,7 @@ def tick(now: float | None = None) -> None:
 
 def status() -> Rows:
     """For the API. Reads the ledger only: no network."""
-    L = bot._read(FILE, {}) or blank()
+    L = blank() | bot._read(FILE, {})
     now, value = (shares_now(L), worth(L)) if L["share"] else ({}, EQUITY0)
     eq = np.array([EQUITY0] + [d["equity"] for d in L["days"]])
     errors = {m: u["error"] for m, u in L["units"].items() if u["error"]}
@@ -992,7 +992,7 @@ def status() -> Rows:
         "currency": "USD",
         "since": L["since"],
         "state": "killed" if L["killed"] else "running" if L["since"] else "waiting",
-        "error": "; ".join(f"{m}: {e}" for m, e in errors.items()) or None,
+        "error": L.get("error") or "; ".join(f"{m}: {e}" for m, e in errors.items()) or None,
         "late": sum(L["units"][m]["late"] for m in ("idx", "us")),
         "equity": round(value, 2),
         "equity0": EQUITY0,

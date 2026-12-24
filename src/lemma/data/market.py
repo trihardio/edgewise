@@ -14,6 +14,7 @@ All frames: UTC DatetimeIndex, columns open/high/low/close/volume (lowercase).
 
 from __future__ import annotations
 
+import contextlib
 import hashlib
 import logging
 import threading
@@ -26,6 +27,7 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
+from lemma.core.files import replace_text
 from lemma.data import binance_budget, instruments
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -43,6 +45,8 @@ _clients: dict[str, tuple[Any, float]] = {}
 _clients_lock = threading.Lock()
 _building: dict[str, threading.Lock] = {}  # one market-list load per venue at a time (ccxt_client)
 _failed: dict[str, tuple[float, Exception]] = {}  # venue -> (when its last market-list load failed, the error)
+_yahoo_turn = threading.Lock()
+_yahoo: dict[str, Any] = {"up": False, "failed": (0.0, "")}  # did its last call get through; when the last one did not, and why
 
 
 class DataError(RuntimeError):
@@ -103,7 +107,8 @@ def load_ohlcv(symbol: str, timeframe: str, start: str | None = None, end: str |
         raise DataError(f"unknown symbol prefix '{prefix}' in {symbol}")
     if use_cache and closed:
         CACHE.mkdir(parents=True, exist_ok=True)
-        df.reset_index().to_csv(cache_file, index=False)
+        with contextlib.suppress(PermissionError):  # Windows, while somebody reads it: the same closed bars are in there
+            replace_text(cache_file, df.reset_index().to_csv(index=False))
     return _tag(_drop_idx_filler(df, prefix, tf), symbol)
 
 
@@ -208,6 +213,21 @@ def ccxt_symbol(ex: Any, ticker: str) -> str:
 
 
 def _yfinance(ticker: str, tf: str, start: str | None, end: str | None, session: bool = False) -> pd.DataFrame:
+    """Bars from Yahoo (`_yahoo_bars`), one caller at a time until it has answered: yfinance asks for its cookie under one
+    lock, up to 30 s a try, so with Yahoo out of reach a list of stocks waited that long for each one in turn. Who queued
+    behind a failure gets its error, as in ccxt_client; a later caller tries again."""
+    if not _yahoo["up"]:
+        asked = time.monotonic()
+        with _yahoo_turn:
+            at, why = _yahoo["failed"]
+            if at >= asked:
+                raise SourceDown(why)
+            if not _yahoo["up"]:
+                return _yahoo_bars(ticker, tf, start, end, session)
+    return _yahoo_bars(ticker, tf, start, end, session)
+
+
+def _yahoo_bars(ticker: str, tf: str, start: str | None, end: str | None, session: bool) -> pd.DataFrame:
     """`session`: a stock market with one session a day; built bars (2h, 3h, 4h, 3m) start at its open, like TradingView."""
     try:
         import yfinance as yf
@@ -232,10 +252,14 @@ def _yfinance(ticker: str, tf: str, start: str | None, end: str | None, session:
     finally:
         log.removeHandler(grab)
         log.setLevel(level)
-    if df is None or df.empty:
-        if any(k in grab.why for k in _DOWN):
-            raise SourceDown(f"Yahoo refused or could not be reached ({grab.why[:140]}). Yahoo throttles after "
-                             "many requests in a row; wait 15-60 minutes and run again")
+    empty = df is None or df.empty
+    if empty and any(k in grab.why for k in _DOWN):
+        why = (f"Yahoo refused or could not be reached ({grab.why[:140]}). Yahoo throttles after "
+               "many requests in a row; wait 15-60 minutes and run again")
+        _yahoo.update(up=False, failed=(time.monotonic(), why))
+        raise SourceDown(why)
+    _yahoo["up"] = True
+    if empty:
         raise DataError(f"no data from yfinance for {ticker} {tf}" + (f" ({grab.why[:160]})" if grab.why else "")
                         + ". Note: intraday history is limited (≈60 days below 1h, ≈730 days for 1h)")
     df = _clean(df)

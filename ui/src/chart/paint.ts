@@ -826,7 +826,7 @@ function paintMore(ctx: Ctx, s: ShapeLike, pt: PtFn, W: number, dec: number, bar
           ctx.fillStyle = withAlpha(k.color, bandAlpha); ctx.fill()
         }
         lvPen(k); ctx.beginPath(); ctx.arc(a.x, a.y, r, arcs ? (up ? Math.PI : 0) : 0, arcs ? (up ? 2 * Math.PI : Math.PI) : 2 * Math.PI); ctx.stroke()
-        if (pr.showCoeffs !== false) label(ctx, coeffText(k.v), k.color, a.x + r + 3, a.y + (up ? -6 : 6), 11, 'left')
+        if (pr.showCoeffs !== false) label(ctx, coeffText(k.v), k.color, a.x + r + 3, a.y + (up ? -6 : 6), number(pr, ['labelFontSize'], 11), 'left')
       })
       return
     }
@@ -844,7 +844,7 @@ function paintMore(ctx: Ctx, s: ShapeLike, pt: PtFn, W: number, dec: number, bar
           ctx.fillStyle = withAlpha(k.color, bandAlpha); ctx.fill()
         }
         lvPen(k); ctx.beginPath(); ctx.arc(a.x, a.y, r, s0, s0 + sweep, ccw); ctx.stroke()
-        if (pr.showCoeffs !== false) label(ctx, coeffText(k.v), k.color, a.x + r * Math.cos(s0) + 4, a.y + r * Math.sin(s0), 11, 'left')
+        if (pr.showCoeffs !== false) label(ctx, coeffText(k.v), k.color, a.x + r * Math.cos(s0) + 4, a.y + r * Math.sin(s0), number(pr, ['labelFontSize'], 11), 'left')
       })
       return
     }

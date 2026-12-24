@@ -3,7 +3,7 @@
 // flow by size tier, cost distribution, scenarios, evidence matrix, then what is missing and the sources.
 // The numbers come from code, not from the bot, so the bot's written answer below can cite them.
 import { RefreshCw } from 'lucide-react'
-import { useState } from 'react'
+import { useRef } from 'react'
 import { api, useQuery, type PackLevel, type ResearchPack } from '../api'
 import { BotWait } from '../components/BotWait'
 import { Info, More, Notice } from '../components/ui'
@@ -28,13 +28,13 @@ const day =(iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-
 const signed = (v: number, d = 2) => fmtPct(v, d) // fmtPct carries the sign
 
 export function ResearchPackView({ symbol }: { symbol: string }) {
-  const [rebuilds, setRebuilds] = useState(0)
-  const q = useQuery<ResearchPack>(`research-pack:${symbol}:${rebuilds}`, () => api.researchPack(symbol, rebuilds > 0))
+  const rebuild = useRef(false)
+  const q = useQuery<ResearchPack>(`research-pack:${symbol}`, () => api.researchPack(symbol, rebuild.current))
   const p = q.data
 
   if (!p) {
     return q.error
-      ? <Notice title={`No research pack for ${symbol}`}>{q.error.message}</Notice>
+      ? <Notice title={`No research pack for ${symbol}`} action={<button type="button" className="btn btn-quiet btn-sm" onClick={q.refresh}>Try again</button>}>{q.error.message}</Notice>
       : <BotWait bot="research" move="read" title="Reading up on it">Prices, patterns and the notes that go with them.</BotWait>
   }
   // prices print as the market does (IDX whole ticks, FX 5 decimals); a stock's cost (391.72) keeps its decimals
@@ -53,10 +53,12 @@ export function ResearchPackView({ symbol }: { symbol: string }) {
           <h3>{p.name || p.symbol} <span className="mute">{p.symbol}</span></h3>
           <p className="mute rp-meta">Daily data to {day(p.as_of)}{p.cost && ` · cost distribution to ${day(p.cost.as_of)}`} · built {new Date(p.built_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</p>
         </div>
-        <button type="button" className="btn btn-quiet btn-sm" onClick={() => setRebuilds((n) => n + 1)} disabled={q.loading}>
+        <button type="button" className="btn btn-quiet btn-sm" onClick={() => { rebuild.current = true; q.refresh(); rebuild.current = false }} disabled={q.loading}>
           <RefreshCw size={14} strokeWidth={1.6} aria-hidden="true" />{q.loading ? 'Rebuilding…' : 'Rebuild with latest data'}
         </button>
       </header>
+
+      {q.error ? <Notice title="The pack was not rebuilt; this is the one from before">{q.error.message}</Notice> : null}
 
       {/* 1 · summary */}
       <MetricTiles metrics={[

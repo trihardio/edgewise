@@ -4,7 +4,7 @@
 // go to Lemma's own paper broker.
 import { TheoButton } from '../theo/TheoButton'
 import { Flame, FlaskConical, Keyboard, List, ScanSearch, Target, Wallet, type LucideIcon } from 'lucide-react'
-import { useMemo, useRef } from 'react'
+import { useEffect, useMemo, useRef } from 'react'
 import { Splitter } from '../components/Splitter'
 import { api, useQuery, type Meta } from '../api'
 import { withLast } from '../chart/binancelive'
@@ -12,6 +12,8 @@ import { BottomBar } from '../chart/BottomBar'
 import { prefs, togglePanel, type PanelId } from '../chart/prefs'
 import { inWatchlist, watchGroups } from '../chart/state'
 import { FavBar } from '../chart/FavBar'
+import { ChartDialogs } from '../chart/ChartDialogs'
+import { exitReplay } from '../chart/ReplayBar'
 import { TextDialog } from '../chart/TextDialog'
 import { Tools } from '../chart/Tools'
 import { TopBar } from '../chart/Toolbar'
@@ -22,6 +24,7 @@ import { PlanPanel } from '../components/PlanPanel'
 import { PriceChart } from '../components/PriceChart'
 import { SymbolDetails } from '../components/SymbolDetails'
 import { Watchlist } from '../components/Watchlist'
+import { useHeld } from '../lib/held'
 import { useLiveLast } from '../lib/livefeed'
 import { setState, useStore } from '../lib/store'
 import './chart.css'
@@ -45,7 +48,7 @@ export default function ChartView({ meta }: { meta: Meta }) {
 
   const syms = groups.flatMap((g) => g.rows.map((r) => r.symbol))
   if (!listed) syms.push(symbol) // a symbol opened from search still gets a quote
-  const polled = useQuery('quotes:' + syms.join(','), () => api.quotes(syms), 60_000)
+  const polled = useHeld(useQuery('quotes:' + syms.join(','), () => api.quotes(syms), 60_000))
   // rows tick between the 60 s refreshes: BINANCE: from Binance's socket; US stocks, forex, futures and indices from the
   // LSE relay when LSE_API_KEY is set (lib/livefeed.ts)
   const live = useLiveLast(syms)
@@ -54,6 +57,7 @@ export default function ChartView({ meta }: { meta: Meta }) {
     : polled), [polled, live])
   const quote = quotes.data?.quotes.find((q) => q.symbol === symbol)
 
+  useEffect(() => exitReplay, []) // its bar is only here: the Watchlist's chart would stay cut with no way out
   const cv = useRef<HTMLDivElement>(null)
   return (
     <div className="cv" ref={cv} data-panel={panel ? 'on' : 'off'}>
@@ -61,6 +65,7 @@ export default function ChartView({ meta }: { meta: Meta }) {
       <Tools />
       <FavBar />
       <TextDialog />
+      <ChartDialogs meta={meta} symbol={symbol} tf={tf} />
       <section className="cv-chart" aria-label="Chart">
         <PriceChart meta={meta} symbol={symbol} tf={tf} />
         <BottomBar meta={meta} tf={tf} />

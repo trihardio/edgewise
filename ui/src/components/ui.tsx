@@ -18,13 +18,15 @@ export function Seal({ on, large, children, delay = 0, instant }: {
   )
 }
 
-export function Segmented<T extends string>({ options, value, onChange, label, show = (o) => o }: {
-  options: readonly T[]; value: T; onChange: (v: T) => void; label: string; show?: (o: T) => string
+/** `off`: options that cannot be picked here, each with the reason, which is its tooltip. */
+export function Segmented<T extends string>({ options, value, onChange, label, show = (o) => o, off }: {
+  options: readonly T[]; value: T; onChange: (v: T) => void; label: string; show?: (o: T) => string; off?: Partial<Record<T, string>>
 }) {
   return (
     <div className="seg num" role="group" aria-label={label}>
       {options.map((o) => (
-        <button key={o} type="button" aria-pressed={o === value} onClick={() => onChange(o)}>{show(o)}</button>
+        <button key={o} type="button" aria-pressed={o === value} onClick={() => onChange(o)} disabled={!!off?.[o]} title={off?.[o]}
+          style={off?.[o] ? { color: 'var(--faint)', cursor: 'not-allowed' } : undefined}>{show(o)}</button>
       ))}
     </div>
   )

@@ -2,7 +2,7 @@
 // Empty or untouched, the list offers the chart's symbol and the watchlist. A full symbol outside the lists
 // (e.g. IDX:ADRO) can still be typed and used as is.
 import { ChevronDown } from 'lucide-react'
-import { useEffect, useState, type KeyboardEvent } from 'react'
+import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
 import { api, useQuery, type Meta } from '../api'
 import { venueOf, watchOrder } from '../chart/state'
 import { useStore } from '../lib/store'
@@ -33,6 +33,8 @@ export function SymbolInput({ id, meta, value, onChange, disabled }: {
     options = list.map((s) => ({ symbol: s, note: s === chartSymbol ? 'On the chart' : venueOf(s, meta) }))
   }
   const sel = Math.min(active, options.length - 1)
+  const rows = useRef<HTMLUListElement>(null)
+  useEffect(() => { rows.current?.children[sel]?.scrollIntoView({ block: 'nearest' }) }, [sel])
 
   const pick = (o: Option) => { onChange(o.symbol); setOpen(false); setTyped(false) }
   const onKey = (e: KeyboardEvent) => {
@@ -64,7 +66,7 @@ export function SymbolInput({ id, meta, value, onChange, disabled }: {
         <ChevronDown size={15} strokeWidth={1.6} aria-hidden="true" />
       </button>
       {open && (
-        <ul id={listId} role="listbox" aria-label="Symbols" className="si-list">
+        <ul id={listId} ref={rows} role="listbox" aria-label="Symbols" className="si-list">
           {options.map((o, i) => (
             <li key={o.symbol} id={`${id}-opt-${i}`} role="option" aria-selected={i === sel} className="si-opt"
               onMouseDown={(e) => e.preventDefault()} onMouseMove={() => setActive(i)} onClick={() => pick(o)}>

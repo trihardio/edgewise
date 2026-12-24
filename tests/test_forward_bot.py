@@ -943,3 +943,46 @@ def test_a_booted_app_in_a_test_run_starts_no_background_job():
     with TestClient(api.app):
         new = {t.name for t in threading.enumerate()} - before
     assert not bot._started and not new & {"forward-bot", "forward-brief", "setup-watch", "brief-daily", "crypto-brief"}, new
+
+
+def test_one_broken_account_file_is_one_row_with_an_error(monkeypatch, tmp_path):
+    from lemma.forwardtest import books
+
+    monkeypatch.setattr(bot, "DIR", tmp_path / "forward-bot")
+    whole = {b["rule"]: b for b in books.listing()}
+    bot.DIR.mkdir(parents=True)
+    broken = "watched_winners.json"
+    (bot.DIR / broken).write_text(json.dumps({"days": "x", "positions": "x", "share": "x"}), encoding="utf-8")
+    after = {b["rule"]: b for b in books.listing()}
+    bad = [r for r, b in after.items() if b["state"] == "unreadable"]
+    assert after.keys() == whole.keys() and len(bad) == 1
+    assert after[bad[0]]["error"].startswith(bot.BROKEN) and after[bad[0]]["equity"] is None
+    assert {r: b for r, b in after.items() if r != bad[0]} == {r: b for r, b in whole.items() if r != bad[0]}
+    assert (bot.DIR / broken).read_text(encoding="utf-8").startswith('{"days": "x"')  # only read, never repaired here
+
+
+def test_missing_data_is_a_wait_and_the_rest_is_an_error():
+    from lemma.forwardtest.books import trouble
+
+    assert trouble("RuntimeError: only 19 of 21 funds have their 2026-12-23 NAV") == {
+        "error": None, "waits": "only 19 of 21 funds have their 2026-12-23 value"}
+    assert trouble("ConnectionError: could not reach Yahoo.") == {"error": "could not reach Yahoo.", "waits": None}
+    assert trouble("KeyError: 'days'")["error"] == "KeyError: 'days'"
+    assert trouble("RuntimeError: nothing chosen for 2028: run scripts/x.py")["waits"] is None
+    assert trouble(None) == {"error": None, "waits": None}
+
+
+def test_an_account_that_cannot_be_read_is_never_replaced_by_a_blank_one(monkeypatch, tmp_path):
+    monkeypatch.setattr(bot, "DIR", tmp_path / "forward-bot")
+    bot._write("some-book.json", {"cash": 1})
+    f = tmp_path / "forward-bot" / "some-book.json"
+    f.write_text('{"cash": ', encoding="utf-8")
+    with pytest.raises(ValueError):
+        bot._read("some-book.json", {})
+    f.unlink()
+    f.mkdir()  # an OSError that is not "no such file"
+    with pytest.raises(OSError):
+        bot._read("some-book.json", {})
+    assert bot._read("new-book.json", {"cash": 5}) == {"cash": 5}
+    (tmp_path / "forward-bot" / "state.json").write_text("{", encoding="utf-8")
+    assert bot._read("state.json", {}) == {}

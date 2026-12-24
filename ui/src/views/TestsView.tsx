@@ -8,7 +8,7 @@ import { Select } from '../components/Select'
 import { SymbolInput } from '../components/SymbolInput'
 import { Collapse, GateList, Info, Notice, PageBar, Panel, Seal, Skeleton, Stat, Term } from '../components/ui'
 import { fmtDate, fmtNum, fmtPct, fmtPrice, fmtQty, fmtSigned, tickerOf, tone, verdictWord } from '../lib/format'
-import { setState, useStore } from '../lib/store'
+import { getState, setState, useStore } from '../lib/store'
 import { HEADLINE } from '../tester/BatchDetail'
 import type { TermKey } from '../lib/glossary'
 import { BuildPanel } from '../tester/BuildPanel'
@@ -130,18 +130,23 @@ function SavedList({ list, selected, loading, error, retry, only, onlyName, runs
 
 // ── run bar ───────────────────────────────────────────────────────────────────
 
-function RunBar({ meta, strategies, strat, onDone }: { meta: Meta; strategies: Strategy[] | undefined; strat: Strategy | undefined; onDone: (b: Backtest) => Promise<void> }) {
+function RunBar({ meta, strategies, strat, onPick, onDone }: {
+  meta: Meta; strategies: Strategy[] | undefined; strat: Strategy | undefined; onPick: (s: Strategy) => void; onDone: (b: Backtest, spec: string) => Promise<void>
+}) {
   // null means "the strategy's own default"
   const [symbol, setSymbol] = useState<string | null>(null)
   const [tf, setTf] = useState<string | null>(null)
   const [start, setStart] = useState('')
   const [oos, setOos] = useState('30')
-  const [started, setStarted] = useState<number | null>(null)
   const [now, setNow] = useState(0)
-  const [error, setError] = useState<string | null>(null)
+  const { run: last } = useJobs() // kept outside: the test goes on while another tab or screen is open
+  const started = last?.started ?? null
+  const error = last && last.spec === strat?.path ? last.error : null
+  useEffect(() => { setSymbol(null); setTf(null) }, [strat?.path]) // the last strategy's symbol is not this one's
 
   useEffect(() => {
     if (started === null) return
+    setNow(Date.now())
     const id = setInterval(() => setNow(Date.now()), 1000)
     return () => clearInterval(id)
   }, [started])
@@ -158,15 +163,14 @@ function RunBar({ meta, strategies, strat, onDone }: { meta: Meta; strategies: S
 
   async function run() {
     if (!strat || running || startBad || oosBad || !sym.trim()) return
-    setError(null)
-    setStarted(Date.now()); setNow(Date.now())
+    const run = { spec: strat.path, name: strat.name, started: null, error: null }
+    setJobs({ run: { ...run, started: Date.now() } })
     try {
       const res = await api.runBacktest({ spec: strat.path, symbol: sym.trim(), tf: frame, start: start.trim() || null, oos: oosNum / 100 })
-      await onDone(res)
+      await onDone(res, run.spec)
+      setJobs({ run })
     } catch (e) {
-      setError(e instanceof ApiError ? e.message : String(e))
-    } finally {
-      setStarted(null)
+      setJobs({ run: { ...run, error: e instanceof ApiError ? e.message : String(e) } })
     }
   }
 
@@ -177,7 +181,7 @@ function RunBar({ meta, strategies, strat, onDone }: { meta: Meta; strategies: S
         <Select aria-label="Strategy" value={strat?.path ?? ''} disabled={!strategies?.length || running}
           placeholder={strategies ? 'No strategies' : 'Loading strategies'}
           options={(strategies ?? []).map((s) => ({ value: s.path, label: s.name, hint: s.timeframe }))}
-          onChange={(v) => { setState({ strategy: v }); setSymbol(null); setTf(null) }} />
+          onChange={(v) => { const s = strategies?.find((x) => x.path === v); if (s) onPick(s) }} />
       </label>
       <div className="field tests-f-sym">
         <label htmlFor="tests-sym">Symbol</label>
@@ -204,7 +208,7 @@ function RunBar({ meta, strategies, strat, onDone }: { meta: Meta; strategies: S
         <p className="tests-run-msg" role="alert">{msg || lastMsg.current}</p>
       </Collapse>
       <Collapse open={running} className="tests-run-msg-wrap">
-        <p className="tests-run-msg mute" role="status">The engine is fetching bars and running the test. The last result stays on screen until the new one lands.</p>
+        <p className="tests-run-msg mute" role="status">The engine is fetching bars and testing {last?.name}. The last result stays on screen until the new one lands.</p>
       </Collapse>
     </form>
   )
@@ -420,7 +424,7 @@ function Evidence({ bt, meta, refresh }: { bt: Backtest | undefined; meta: Meta;
         <p className="side-note">{MEANING[bt.verdict]}</p>
         <GateList gates={bt.gates} stampKey={`${bt.id}:${bt.ran_at}`} />
       </section>
-      {bt.spec && <Targets spec={bt.spec} results={bt.targets} onSaved={refresh} />}
+      {bt.spec && <Targets key={bt.spec} spec={bt.spec} results={bt.targets} onSaved={refresh} />}
       {bt.synthetic && (
         <section>
           <h2 className="label panel-title">Synthetic data</h2>
@@ -478,11 +482,13 @@ export default function TestsView({ meta }: { meta: Meta }) {
   const items = list.data?.backtests
   const strats = strategies.data?.strategies
   // a stored id may be a stock of an IDX or NASDAQ run, which the saved list leaves out: open it anyway
-  const id = stored ?? (items?.[0]?.id ?? null)
+  // the picked strategy without one shows no result, never another strategy's
+  const own = strats?.find((s) => s.path === picked)
+  const id = stored ?? (own ? own.latest?.id : items?.[0]?.id) ?? null
   const detail = useQuery<Backtest>(id ? 'bt:' + id : null, () => api.backtest(id!))
   const bt = detail.data
   // until one is picked, the strategy is the one whose result is open, so the card, the run bar and the result agree
-  const strat = strats?.find((s) => s.path === picked) ?? strats?.find((s) => s.path === bt?.spec) ?? strats?.[0]
+  const strat = own ?? strats?.find((s) => s.path === bt?.spec) ?? strats?.[0]
   const book = tab === 'backtest' ? books.data?.books.find((b) => BOOK_KEY + b.rule === picked) : undefined
   useEffect(() => { if (stored && detail.error?.status === 404) setState({ backtestId: null }) }, [stored, detail.error])
 
@@ -490,21 +496,22 @@ export default function TestsView({ meta }: { meta: Meta }) {
   refreshAll.current = () => { list.refresh(); strategies.refresh(); grades.refresh(); archive.refresh() }
   const onChanged = useCallback(() => refreshAll.current(), [])
   const openResult = useCallback((rid: string) => { setState({ backtestId: rid }); setJobs({ tab: 'backtest' }) }, [])
-  const pick = (s: Strategy) => { setState({ strategy: s.path, ...(s.latest ? { backtestId: s.latest.id } : {}) }) }
+  const pick = (s: Strategy) => { setState({ strategy: s.path, backtestId: s.latest?.id ?? null }) }
 
   const pickBook = (b: CodedStrategy) => { setState({ strategy: BOOK_KEY + b.rule }); setJobs({ tab: 'backtest' }) }
 
-  const onDone = async (res: Backtest) => {
+  const onDone = async (res: Backtest, spec: string) => {
     await fetchCached('bt:' + res.id, async () => res) // the run already returned the full result
-    setState({ backtestId: res.id })
+    const now = getState().strategy
+    if (!now || now === spec) setState({ backtestId: res.id }) // another one was picked meanwhile: its result stays, this one is saved
     onChanged()
   }
 
   let main
   if (!id && list.loading) main = <div className="tests-skel"><Skeleton h={54} /><Skeleton h={220} /></div>
   else if (!id) main = (
-    <Notice title="Nothing to judge yet">
-      Choose a strategy and a symbol above, then press Run backtest. The verdict, the equity curve and every trade appear here.
+    <Notice title={own ? `${own.name} is not tested yet` : 'Nothing to judge yet'}>
+      {own ? 'Pick a symbol' : 'Choose a strategy and a symbol'} above, then press Run backtest. The verdict, the equity curve and every trade appear here.
     </Notice>
   )
   else if (!bt && detail.error) main = <Notice title="This result did not load" action={<button type="button" className="btn btn-quiet btn-sm" onClick={detail.refresh}>Try again</button>}>{detail.error.message}</Notice>
@@ -570,7 +577,7 @@ export default function TestsView({ meta }: { meta: Meta }) {
                   <button type="button" className="btn btn-quiet btn-sm" onClick={() => setJobs({ tab: 'forward' })}>Open the practice account</button>
                 </div>
                 {strat && <StrategyCard s={strat} bots={bots.data?.bots} symbol={symbol} tf={frame} tz={tz} onOpenResult={openResult} onChanged={onChanged} />}
-                <RunBar meta={meta} strategies={strats} strat={strat} onDone={onDone} />
+                <RunBar meta={meta} strategies={strats} strat={strat} onPick={pick} onDone={onDone} />
                 {strategies.error && <p className="tests-run-msg" role="alert">Strategies did not load: {strategies.error.message}</p>}
               </div>
               <section className="tests-result tt-result arrive" aria-label="Result">{main}</section>

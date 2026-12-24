@@ -37,10 +37,10 @@ export const PLACES: Place[] = [
   { id: 'world-calendar', view: 'world', tab: 'Calendar', name: 'Data calendar', is: 'When each country publishes its numbers.', use: 'The ones marked high move markets most.', words: ['economic calendar', 'calendar', 'data calendar', 'data releases'] },
 
   { id: 'brief', view: 'brief', name: 'Brief', is: 'The daily read: what happened, why, and what may come next.', use: 'Read it before the market opens. It is the fastest way to catch up.', words: ['daily brief', 'briefs', 'morning brief'] },
-  { id: 'brief-forecast', view: 'brief', tab: 'IDX brief', name: 'Price forecast', at: 'Price forecast', is: 'Where the price may close, from 1 day to 3 years ahead.', use: 'Trust the range more than the direction. The Crypto, World, Stock and Coin tabs have one too.', words: ['price forecast', 'price forecasts', 'forecast', 'forecasts', 'price prediction', 'long term forecast'] },
-  { id: 'brief-idx', view: 'brief', tab: 'IDX brief', name: 'IDX brief: what happened', at: 'What happened', is: 'Indonesia first: how the index (IHSG) closed, how many stocks rose, and who was buying.', words: ['idx brief', 'ihsg', 'indonesia', 'ihsg brief', 'foreign flow', 'breadth'] },
-  { id: 'brief-next', view: 'brief', tab: 'IDX brief', name: 'What is likely next', at: 'What is likely next', is: 'The view for the next session, with how often such views were right.', use: 'Read the track record beside it before you lean on it.', words: ['ihsg forecast', 'next session', 'tomorrow'] },
-  { id: 'brief-picks', view: 'brief', tab: 'IDX brief', name: 'Picks and stocks', at: 'Picks and stocks', is: 'Stocks that match a rule today, each with a chart and a plan.', use: 'These are ideas to check, not orders to follow.', words: ['picks', 'stock picks', 'todays picks'] },
+  { id: 'brief-forecast', view: 'brief', tab: 'IDX brief', press: 'IDX', name: 'Price forecast', at: 'Price forecast', is: 'Where the price may close, from 1 day to 3 years ahead.', use: 'Trust the range more than the direction. The Crypto, World, Stock and Coin tabs have one too.', words: ['price forecast', 'price forecasts', 'forecast', 'forecasts', 'price prediction', 'long term forecast'] },
+  { id: 'brief-idx', view: 'brief', tab: 'IDX brief', press: 'IDX', name: 'IDX brief: what happened', at: 'What happened', is: 'Indonesia first: how the index (IHSG) closed, how many stocks rose, and who was buying.', words: ['idx brief', 'ihsg', 'indonesia', 'ihsg brief', 'foreign flow', 'breadth'] },
+  { id: 'brief-next', view: 'brief', tab: 'IDX brief', press: 'IDX', name: 'What is likely next', at: 'What is likely next', is: 'The view for the next session, with how often such views were right.', use: 'Read the track record beside it before you lean on it.', words: ['ihsg forecast', 'next session', 'tomorrow'] },
+  { id: 'brief-picks', view: 'brief', tab: 'IDX brief', press: 'IDX', name: 'Picks and stocks', at: 'Picks and stocks', is: 'Stocks that match a rule today, each with a chart and a plan.', use: 'These are ideas to check, not orders to follow.', words: ['picks', 'stock picks', 'todays picks'] },
   { id: 'brief-crypto', view: 'brief', tab: 'Crypto brief', press: 'Crypto', name: 'Crypto brief', is: 'The same kind of read for coins, made again every hour.', words: ['crypto brief', 'bitcoin brief', 'coin brief', 'crypto forecast'] },
   { id: 'brief-world', view: 'brief', tab: 'World week', press: 'World', name: 'World week', is: 'One page on the week: stocks, bonds, gold, oil, currencies and coins, and how far each may move next.', use: 'Good for a Sunday evening.', words: ['world week', 'weekly brief', 'week ahead', 'weekly report', 'world brief'] },
   { id: 'brief-stock', view: 'brief', tab: 'Stock analysis', press: 'Stock', name: 'Stock analysis', is: 'Pick one Indonesian stock and get everything about it on one page.', words: ['stock analysis', 'analyse a stock', 'analyze a stock', 'stock report', 'research file'] },
@@ -91,7 +91,7 @@ const BUTTON: Partial<Record<View, string>> = { tests: 'Tester', plan: 'Plan', a
 export function wayTo(p: Place): string {
   const bar = `Press ${BUTTON[p.view] ?? screenOf(p).name} in the bar at the top`
   if (isScreen(p)) return `${bar}.`
-  return `${bar}${p.tab && !p.tab.startsWith('IDX') ? `, then ${p.press ?? p.tab}` : ''}${p.at ? `, then look for ${p.at}` : ''}.`
+  return `${bar}${p.tab ? `, then ${p.press ?? p.tab}` : ''}${p.at ? `, then look for ${p.at}` : ''}.`
 }
 
 // ── "where is ...?" ──────────────────────────────────────────────────────────

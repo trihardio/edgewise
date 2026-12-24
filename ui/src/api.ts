@@ -76,7 +76,9 @@ export interface CodedStrategy {
   grade: Grade; checks: { label: string; value: string; ok: boolean; critical: boolean }[]
   tested: { year_pct: number; sharpe: number; max_drawdown_pct: number; window: string; note?: string }
   years: { year: number; ret_pct: number }[]
-  state: string; error: string | null; since: number | null; equity: number; return_pct: number; max_drawdown_pct: number
+  /** `waits`: its data is not in yet, so not an error; `missed`: too late to decide for the last session. No figures when its file cannot be read. */
+  state: string; error: string | null; waits: string | null; next_try: number | null; missed: boolean
+  since: number | null; equity: number | null; return_pct: number | null; max_drawdown_pct: number | null
   halt_pct: number | null; closed: number | null; n_positions: number; n_orders: number
   positions: { symbol: string | null; side: Side; weight: number | null }[]
 }
@@ -1376,49 +1378,58 @@ export interface VoiceStatus { supported: boolean; ready: boolean; running: bool
 
 export const STOCK_WAIT_S = 90
 
+const LONGEST_GET = 120_000 // no answer by then: the backend is stuck, and the screen says so instead of waiting for ever
+const PAPER_WAIT = 60_000
+/** Set by fetchCached while it starts a request, so a request nobody waits for any more can be dropped. */
+let dropped: AbortSignal | null = null
+const DROPPED = -1 // the status of a request we dropped ourselves
+
 export async function request<T>(path: string, init?: RequestInit): Promise<T> {
+  const limit = init?.signal ?? (!init?.method ? AbortSignal.timeout(LONGEST_GET) : path.startsWith('/api/paper') ? AbortSignal.timeout(PAPER_WAIT) : null)
+  const signals = [limit, dropped].filter((x) => x !== null)
   let res: Response
   try {
-    res = await fetch(path, init)
+    res = await fetch(path, { ...init, signal: signals.length ? AbortSignal.any(signals) : null })
+    if (res.ok) return await res.json() as T
   } catch (e) {
-    if (e instanceof DOMException && e.name === 'TimeoutError') // a caller's AbortSignal.timeout ran out
+    if (e instanceof DOMException && e.name === 'TimeoutError')
       throw new ApiError('The backend gave no answer in time; it may be stuck. Try again, or restart it (`make api`, or reopen the app).', 0)
+    if (e instanceof DOMException && e.name === 'AbortError') throw new ApiError('No longer needed.', DROPPED)
     throw new ApiError('The backend is not answering. Start it with `make api`, or reopen the app.', 0)
   }
-  if (!res.ok) {
-    const body = await res.json().catch(() => null)
-    const d = body?.detail
-    const detail = typeof d === 'string' ? d : typeof d?.message === 'string' ? d.message : `Request failed (${res.status}).`
-    throw new ApiError(detail, res.status, Array.isArray(d?.errors) ? d.errors.map(String) : [])
-  }
-  return res.json() as Promise<T>
+  const body = await res.json().catch(() => null)
+  const d = body?.detail
+  const detail = typeof d === 'string' ? d : typeof d?.message === 'string' ? d.message : `Request failed (${res.status}).`
+  throw new ApiError(detail, res.status, Array.isArray(d?.errors) ? d.errors.map(String) : [])
 }
 
-/** POST /api/bots/<id>/stream: the run's events, one JSON line each, passed to `onEvent` as they arrive. Resolves when the stream ends. */
-async function streamBotRun(id: string, task: string, onEvent: (e: LiveEvent) => void): Promise<void> {
-  let res: Response
-  try {
-    res = await fetch(`/api/bots/${encodeURIComponent(id)}/stream`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ task }) })
-  } catch {
-    throw new ApiError('The backend is not answering. Start it with `make api`, or reopen the app.', 0)
-  }
-  if (!res.ok || !res.body) {
-    const body = await res.json().catch(() => null)
-    throw new ApiError(typeof body?.detail === 'string' ? body.detail : `Request failed (${res.status}).`, res.status)
-  }
-  const reader = res.body.getReader(), decoder = new TextDecoder()
-  let buf = ''
-  for (;;) {
-    const { done, value } = await reader.read()
-    if (done) break
-    buf += decoder.decode(value, { stream: true })
-    for (let i = buf.indexOf('\n'); i >= 0; i = buf.indexOf('\n')) {
-      const line = buf.slice(0, i).trim()
-      buf = buf.slice(i + 1)
-      if (!line) continue
-      try { onEvent(JSON.parse(line) as LiveEvent) } catch { /* a broken line is skipped, the run goes on */ }
+const pause = (ms: number) => new Promise((r) => setTimeout(r, ms))
+
+/** Passes a live run's events to `onEvent`, from the first one on, and resolves when the run ends. Short questions instead of
+ *  one open stream: a browser gives the backend six connections, and a stream kept one of them for up to half an hour. */
+async function followRun(key: string, onEvent: (e: LiveEvent) => void): Promise<void> {
+  for (let seen = 0, misses = 0; ;) {
+    let got: { events: LiveEvent[]; ended: boolean } | null = null
+    try {
+      got = await request(`/api/bots/live/${encodeURIComponent(key)}?after=${seen}`, { signal: AbortSignal.timeout(20_000) })
+      misses = 0
+    } catch (e) {
+      if (e instanceof ApiError && e.status === 404) throw new ApiError('The backend restarted, and that ended this run. Ask again.', 410)
+      if (++misses > 100) throw e // about five minutes without an answer
     }
+    if (got) {
+      seen += got.events.length
+      got.events.forEach(onEvent)
+      if (got.ended) return
+    }
+    await pause(got ? 800 : 3000)
   }
+}
+
+async function streamBotRun(id: string, task: string, onEvent: (e: LiveEvent) => void): Promise<void> {
+  const { key } = await post<{ key: string }>(`/api/bots/${encodeURIComponent(id)}/start`, { task })
+  onEvent({ type: 'live', key })
+  await followRun(key, onEvent)
 }
 
 const post = <T,>(path: string, body: unknown) =>
@@ -1465,21 +1476,23 @@ export interface WorldWeek {
   thesis: { markdown: string; path: string; saved_at: string } | null
 }
 
+/** The backend takes at most 50 symbols at once; a longer watchlist is asked for in parts. */
+const by50 = <T,>(symbols: string[], ask: (part: string) => Promise<T>) =>
+  Promise.all(Array.from({ length: Math.ceil(symbols.length / 50) }, (_, i) => ask(encodeURIComponent(symbols.slice(i * 50, i * 50 + 50).join(',')))))
+
 export const api = {
-  meta: () => request<Meta>('/api/meta'),
+  meta: () => request<Meta>('/api/meta', { signal: AbortSignal.timeout(20_000) }),
   /** `end` (unix s, exclusive) asks for the bars before it: scrolling back past the loaded window. */
   candles: (symbol: string, tf: string, bars = 500, end?: number, init?: RequestInit) =>
     request<Candles>(`/api/candles?symbol=${encodeURIComponent(symbol)}&tf=${tf}&bars=${bars}${end === undefined ? '' : `&end=${end}`}`, init),
   structureMap: (symbol: string, tf: string, bars = 1000) =>
     request<StructureMap>(`/api/structure-map?symbol=${encodeURIComponent(symbol)}&tf=${tf}&bars=${bars}`),
-  quotes: (symbols: string[]) =>
-    request<{ quotes: Quote[] }>(`/api/quotes?symbols=${encodeURIComponent(symbols.join(','))}`),
+  quotes: (symbols: string[]) => by50(symbols, (s) => request<{ quotes: Quote[] }>(`/api/quotes?symbols=${s}`)).then((all) => ({ quotes: all.flatMap((r) => r.quotes) })),
   symbolDetails: (symbol: string) => request<SymbolDetailsData>(`/api/symbol-details?symbol=${encodeURIComponent(symbol)}`),
   /** the panel's news card: the newest few headlines, no AI */
   newsLatest: (symbol: string) => request<NewsSearch>(`/api/news/search?symbol=${encodeURIComponent(symbol)}&hours=72&limit=8`),
   tvDrawings: (symbol: string) => request<TvDrawings>(`/api/tv-drawings?symbol=${encodeURIComponent(symbol)}`),
-  sparklines: (symbols: string[]) =>
-    request<{ sparks: Spark[] }>(`/api/sparklines?symbols=${encodeURIComponent(symbols.join(','))}`),
+  sparklines: (symbols: string[]) => by50(symbols, (s) => request<{ sparks: Spark[] }>(`/api/sparklines?symbols=${s}`)).then((all) => ({ sparks: all.flatMap((r) => r.sparks) })),
   strategies: () => request<{ strategies: Strategy[] }>('/api/strategies'),
   paperBooks: () => request<{ books: CodedStrategy[] }>('/api/paper-books'),
   backtests: () => request<{ backtests: BacktestSummary[] }>('/api/backtests'),
@@ -1584,6 +1597,9 @@ export const api = {
   events: () => request<{ now: number; events: UpcomingEvent[]; error: string | null }>('/api/events'),
   topAlerts: (watch: boolean) => request<{ now: number; items: BigMoment[] }>(`/api/top-alerts?watch=${watch}`),
   runBotStream: streamBotRun,
+  /** The runs going on now, also those a page before this one started. */
+  liveRuns: () => request<{ runs: { key: string; bot: string; bot_name: string; task: string; started: number }[] }>('/api/bots/live'),
+  followRun,
   /** Ends a live run; its stream then closes with an error event (status 499). */
   botRuns: () => request<{ runs: SavedRun[] }>('/api/bots/runs'),
   botRun: (id: string) => request<SavedAnswer>(`/api/bots/runs/${encodeURIComponent(id)}`),
@@ -1653,7 +1669,7 @@ export const api = {
 // ── useQuery: a small stale-while-revalidate cache ───────────────────────────
 // Switching back to a symbol shows the cached data at once, then refreshes it.
 const cache = new Map<string, unknown>()
-const inflight = new Map<string, Promise<unknown>>()
+const inflight = new Map<string, { answer: Promise<unknown>; drop: AbortController }>()
 
 // Answers on screen that came from disk (lib/keep.ts) and are not refreshed yet: the top bar says so, with the oldest time.
 const old = new Map<string, number>()
@@ -1667,15 +1683,37 @@ function markOld(key: string, at?: number) {
 /** When the oldest saved answer on screen was fetched, or null when everything shown is fresh. */
 export const useSavedSince = () => useSyncExternalStore((f) => { oldWatchers.add(f); return () => oldWatchers.delete(f) }, () => oldest)
 
-/** Fetch once and share the promise, so a prefetch and a render never double up. */
-export function fetchCached<T>(key: string, fn: () => Promise<T>): Promise<T> {
+/** Fetch once and share the promise, so a prefetch and a render never double up. `fresh` drops the request under way and asks
+ *  again: after a change, an answer that started before it would bring the old state back. */
+export function fetchCached<T>(key: string, fn: () => Promise<T>, fresh = false): Promise<T> {
   const running = inflight.get(key)
-  if (running) return running as Promise<T>
-  const p = fn()
-    .then((v) => { cache.set(key, v); markOld(key); void keep(key, v); return v })
-    .finally(() => inflight.delete(key))
-  inflight.set(key, p)
-  return p
+  if (running && !fresh) return running.answer as Promise<T>
+  running?.drop.abort()
+  const drop = new AbortController()
+  dropped = drop.signal
+  let asked: Promise<T>
+  try { asked = fn() } finally { dropped = null }
+  const answer = asked
+    .then((v) => { if (inflight.get(key) === mine) { cache.set(key, v); markOld(key); void keep(key, v) } return v })
+    .finally(() => { if (inflight.get(key) === mine) inflight.delete(key) })
+  const mine = { answer, drop }
+  inflight.set(key, mine)
+  return answer
+}
+
+// How many mounted queries show a key. A request whose screens are all gone is dropped, or a few slow ones would hold the
+// browser's six connections and keep the next screen waiting.
+const users = new Map<string, number>()
+function use(key: string) {
+  users.set(key, (users.get(key) ?? 0) + 1)
+  return () => {
+    users.set(key, users.get(key)! - 1)
+    setTimeout(() => { // a screen that shows the same key may be opening right now
+      if (users.get(key)) return
+      users.delete(key)
+      inflight.get(key)?.drop.abort()
+    }, 500)
+  }
 }
 
 /** Puts an answer we already hold (a PUT or POST result) in the cache, so the screen shows it without another GET. */
@@ -1694,12 +1732,20 @@ export function useQuery<T>(key: string | null, fn: () => Promise<T>, refreshMs?
   const state = useRef<{ key: string | null; error?: ApiError; loading: boolean }>({ key: null, loading: false })
   const fnRef = useRef(fn)
   fnRef.current = fn
+  const asked = useRef(0)
 
   if (state.current.key !== key) state.current = { key, loading: key !== null }
 
-  const load = useRef((k: string) => {
+  const load = useRef((k: string, fresh = false) => {
     state.current.loading = true
-    fetchCached(k, () => fnRef.current())
+    asked.current = Date.now()
+    // a newer request may take this one's place: its answer counts here too
+    const newest = (p: Promise<unknown>): Promise<unknown> => p.catch((e) => {
+      const next = e instanceof ApiError && e.status === DROPPED ? inflight.get(k) : undefined
+      if (next) return newest(next.answer)
+      throw e
+    })
+    newest(fetchCached(k, () => fnRef.current(), fresh))
       .then(() => { if (state.current.key === k) state.current.error = undefined })
       .catch((e) => {
         if (state.current.key === k) state.current.error = e instanceof ApiError ? e : new ApiError(String(e), 0)
@@ -1718,9 +1764,12 @@ export function useQuery<T>(key: string | null, fn: () => Promise<T>, refreshMs?
       markOld(key, row.at)
       bump((n) => n + 1)
     })
+    const leave = use(key)
     load(key)
-    const id = refreshMs ? setInterval(() => { if (!document.hidden) load(key) }, refreshMs) : undefined
-    return () => { here = false; clearInterval(id); markOld(key) }
+    const poll = () => { if (refreshMs && !document.hidden && Date.now() - asked.current >= refreshMs * 0.9) load(key) }
+    const id = refreshMs ? setInterval(poll, refreshMs) : undefined
+    document.addEventListener('visibilitychange', poll) // back after a while: the prices on screen are old, so ask at once
+    return () => { here = false; clearInterval(id); document.removeEventListener('visibilitychange', poll); markOld(key); leave() }
   }, [key, refreshMs, load])
 
   return {
@@ -1728,6 +1777,6 @@ export function useQuery<T>(key: string | null, fn: () => Promise<T>, refreshMs?
     error: state.current.error,
     loading: state.current.loading,
     // redraw at the start too: a Try again or Refresh click shows its loading state at once, not when the answer lands
-    refresh: () => { if (key !== null) { load(key); bump((n) => n + 1) } },
+    refresh: () => { if (key !== null) { load(key, true); bump((n) => n + 1) } },
   }
 }

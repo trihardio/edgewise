@@ -2,7 +2,7 @@
 // terminal.chartsettings.v1. A colour left '' follows the app's theme tokens. PriceChart calls applyChartSettings;
 // Legend and the last-price tag read the switches.
 import type { IChartApi, ISeriesApi, SeriesType } from 'lightweight-charts'
-import { createStore, readJson, writeJson } from './mini'
+import { createStore, readJson } from './mini'
 
 export interface ChartSettings {
   // Symbol
@@ -36,7 +36,7 @@ export function cleanSettings(raw: unknown): ChartSettings {
 }
 
 const KEY = 'terminal.chartsettings.v1'
-export const chartSettings = createStore<ChartSettings>(cleanSettings(readJson(KEY)), (s) => writeJson(KEY, s))
+export const chartSettings = createStore<ChartSettings>(cleanSettings(readJson(KEY)), { key: KEY, pick: (s) => s })
 export const setChartSettings = (patch: Partial<ChartSettings>) => chartSettings.set(cleanSettings({ ...chartSettings.get(), ...patch }))
 
 const css = (name: string) => getComputedStyle(document.documentElement).getPropertyValue(name).trim()

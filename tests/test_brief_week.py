@@ -231,6 +231,7 @@ def test_the_route_serves_the_week_so_far(monkeypatch):
     client = TestClient(api.app)
     assert client.get("/api/brief/week?sofar=1").json() == {"week": {"sofar": True}, "refreshed": False}
     assert client.get("/api/brief/week?sofar=1&refresh=1").json()["refreshed"] is True
+    assert not [k for k in api._cache if k[:2] == ("quant", "brief-week")]  # the next read is the rebuilt week, not the kept one
 
 
 def test_the_route_checks_the_date_and_serves_a_saved_week(offline):

@@ -63,7 +63,7 @@ function Overview({ job, tz, onRefresh }: { job: BatchJob; tz: string; onRefresh
         <p className="side-note">{MEANING[d.verdict]}</p>
         <GateList gates={d.gates} stampKey={`batch:${job.job_id}`} />
       </section>
-      <Targets spec={job.spec} results={job.targets} onSaved={onRefresh} />
+      <Targets key={job.spec} spec={job.spec} results={job.targets} onSaved={onRefresh} />
       {d.demo ? <Demo demo={d.demo} tz={tz} /> : (
         <Notice title="No demo account for this run">Runs saved before the demo account was added do not keep each trade's stop. Run it again to see the balance.</Notice>
       )}

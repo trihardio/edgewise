@@ -77,3 +77,8 @@
 - 2026-12-24 13:30: reopen_fade built and registered. tw_publication is built and tested but NOT registered: Anue's rules forbid using its information for profit; Rassam decides. Its files are kept out of git through .git/info/exclude.
 - 2026-12-24 13:55: idx_ban built and registered: nine IDX books in one account, with and without the do-not-hold list. IDX dropped the letter E on 30 November 2026; the list for 2028 is due before the first session of January 2028.
 - 2026-12-24 13:57: final tree: 2,665 backend and 313 UI tests pass, make check clean, 14 accounts live in the app without errors. Saved and released. Round closed.
+- 2026-12-24 14:10: **Rassam said yes to Anue's pages for the Taiwan strategy, with a check on every notice, because one could be a hoax or wrong.** Built (`doubt` in tw_publication.py) and registered on this Mac only (D-242).
+  The reviewed 33.8% a year had notices for only 95 of 167 months (the wiring agent had found this too). With all of them it is 33.5% / 1.53 / worst fall 30%; with every notice checked 33.8% / 1.52 / 27%.
+  Of 188,342 notices since 2013 the check holds back 6.1%. 1,364 (0.72%) are more than 5% off the exchange's figure of today; before the exchange lists a company, the check stops 371 of those.
+  Real notices of 8 December 2026: 63 read, 55 passed and all 55 equal the exchange's file, 8 held back because the exchange has no year-ago record.
+- 2026-12-24 14:20: Binance notices from Telegram tried and turned down: 195 of 325 notices, 1 of 5 traded delistings (D-244). The tab "App polish and bug fixes" makes the release for all tabs.

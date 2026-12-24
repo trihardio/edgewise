@@ -855,3 +855,10 @@ idx-nine-books:
     2024: 26.0
     2025: 175.5
     2026: 10.7
+tw-sales-publication:
+  name: Taiwan Sales, publication day
+  round: 21
+  review: HOLDS
+  what: Buys twenty Taiwanese companies with strong monthly sales on the morning after each one publishes, instead of once a month. Every notice is checked against the exchange's own records before it counts.
+  warning: The same bet as the two other Taiwan Sales accounts, so with real money the three share one budget. It fell 30% at its worst and has trailed Taiwan's market since 2024. The Mac must be awake between 08:30 and 09:00 Taiwan time.
+  years: {2015: 26, 2016: 25, 2017: 38, 2018: 2, 2019: 41, 2020: 47, 2021: 79, 2022: 6, 2023: 111, 2024: 29, 2025: -1, 2026: 39}

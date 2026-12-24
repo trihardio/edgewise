@@ -42,7 +42,7 @@
 .bd, .bp { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); min-height: 100%; }
 .bd { grid-auto-rows: 1fr; }
 .bd > .panel { display: flex; flex-direction: column; }
-.bd .ak-q { flex: 1 1 36px; max-height: 56px; } /* the four rows share the panel's height, from 36px up */
+.bd .ak-q { flex: 1 0 auto; max-height: 56px; } /* the four rows share the panel's height, from 36px up */
 .ak-q { width: 100%; display: flex; align-items: center; gap: var(--s3); min-height: 36px; padding: 6px var(--s3); border-bottom: 1px solid var(--line); text-align: left; transition: background var(--fast) var(--ease); }
 .ak-q:hover { background: var(--hover); }
 .ak-q:active { background: var(--active); }

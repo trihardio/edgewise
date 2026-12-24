@@ -15,7 +15,7 @@ import sys
 import threading
 import time
 import uuid
-from collections.abc import Callable, Iterator
+from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import suppress
 from datetime import UTC, datetime, timedelta
@@ -27,11 +27,12 @@ from urllib.parse import urlparse
 import numpy as np
 import pandas as pd
 import yaml
+from anyio import to_thread
 from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.concurrency import run_in_threadpool
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.trustedhost import TrustedHostMiddleware
-from fastapi.responses import JSONResponse, StreamingResponse
+from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
@@ -139,22 +140,46 @@ def _unexpected(_: Request, exc: Exception) -> JSONResponse:
 
 
 # ── small helpers ────────────────────────────────────────────
-_cache: dict[Any, tuple[float, Any]] = {}
+_cache: dict[Any, tuple[float, Any, float]] = {}  # key: (loaded at, the answer, seconds it is good for)
 _cache_lock = threading.Lock()
+# one load per key at a time: a second asker waits for the first one's answer, or gets its error
+_loading: dict[Any, tuple[threading.RLock, list[Exception]]] = {}
 
 
 def _cached(key: Any, ttl: float, fn: Callable[[], Any]) -> Any:
-    """In-process TTL cache. Errors are not cached. Not single-flight: concurrent misses both fetch."""
+    """In-process TTL cache. Errors are not cached."""
+
+    def held() -> tuple[float, Any, float] | None:
+        with _cache_lock:
+            hit = _cache.get(key)
+        return hit if hit and time.monotonic() - hit[0] < ttl else None
+
+    if hit := held():
+        return hit[1]
     with _cache_lock:
-        hit = _cache.get(key)
-        if hit and time.monotonic() - hit[0] < ttl:
-            return hit[1]
-    value = fn()
-    with _cache_lock:
-        if len(_cache) >= 256:  # shortcut: wipe instead of LRU, fine for one user
-            _cache.clear()
-        _cache[key] = (time.monotonic(), value)
-    return value
+        load = _loading.setdefault(key, (threading.RLock(), []))
+    gate, failed = load
+    try:
+        with gate:
+            if hit := held():
+                return hit[1]
+            if failed:  # asking a dead source again in turn would cost each one in the queue a timeout more than the last
+                raise failed[0]
+            try:
+                value = fn()
+            except Exception as e:
+                failed.append(e)
+                raise
+            with _cache_lock:
+                if len(_cache) >= 256:  # the half that runs out first goes: chart bars must not push out the day-long answers
+                    for k in sorted(_cache, key=lambda k: _cache[k][0] + _cache[k][2])[:128]:
+                        del _cache[k]
+                _cache[key] = (time.monotonic(), value, ttl)
+            return value
+    finally:
+        with _cache_lock:
+            if _loading.get(key) is load:
+                del _loading[key]
 
 
 def _yaml(name: str) -> dict[str, Any]:
@@ -1133,26 +1158,34 @@ def run_bot(bot_id: str, body: BotRun) -> dict[str, Any]:
             "duration_s": round(time.perf_counter() - started, 1)}
 
 
-@app.post("/api/bots/{bot_id}/stream")
-def stream_bot_run(bot_id: str, body: BotRun) -> StreamingResponse:
-    """Like /run, but answers as a stream of JSON lines while the bot works: start, step, step_done, think, say, then result
-    (or error); `doc` carries a company page the run read, with its marked lines. The Desk draws its live view from these. Closing the connection stops the run."""
+@app.post("/api/bots/{bot_id}/start")
+def start_bot_run(bot_id: str, body: BotRun) -> dict[str, str]:
+    """Like /run, but answers at once with the key of the run, for GET /api/bots/live/<key>. The run belongs to the server:
+    leaving or reloading the page does not end it, the stop route does."""
     bot = Registry.load().bots.get(bot_id)
     if bot is None or not bot.enabled:
         raise HTTPException(404, f"Unknown bot '{bot_id[:40]}'. See GET /api/bots for the list.")
+    return {"key": claude_cli.start_live(bot_id, body.task.strip())}
 
-    def lines() -> Iterator[str]:
-        events = claude_cli.stream_bot(bot_id, body.task.strip(), report=True)
-        try:
-            for ev in events:
-                yield json.dumps(sanitize(ev)) + "\n"
-        except Exception as e:  # noqa: BLE001 - the stream must end with an event the UI can show, never a silent cut
-            msg = f"The run broke on the server ({type(e).__name__}: {str(e)[:200]}). The backend log has the details."
-            yield json.dumps({"type": "error", "status": 500, "message": msg}) + "\n"
-        finally:
-            events.close()  # a closed connection must stop the Claude process
 
-    return StreamingResponse(lines(), media_type="application/x-ndjson", headers={"Cache-Control": "no-store"})
+@app.get("/api/bots/live")
+def live_bot_runs() -> dict[str, Any]:
+    """The bot runs going on now, so a page that was reloaded picks them up again. `improving`: the Improve jobs, which a
+    restart would lose too. `make api-reload` waits for both: it counts the "key"s of this answer."""
+    names = {b.id: b.name for b in Registry.load().bots.values()}
+    with _improve_lock:
+        improving = [{"key": k, "spec": j["spec"]} for k, j in IMPROVE_JOBS.items() if j["status"] == "running"]
+    return {"runs": [{**r, "bot_name": names.get(r["bot"], r["bot"])} for r in claude_cli.live_runs()], "improving": improving}
+
+
+@app.get("/api/bots/live/{key}")
+def bot_run_events(key: str, after: int = Query(0, ge=0)) -> JSONResponse:
+    """What a live run did after its first `after` events: start, step, step_done, think, say, then result (or error); `doc`
+    carries a company page the run read, with its marked lines. The Desk draws its live view from these."""
+    got = claude_cli.live_events(key, after)
+    if got is None:
+        raise HTTPException(404, "That run is not live any more. Its answer is in the history.")
+    return JSONResponse(sanitize(got))
 
 
 @app.get("/api/bots/runs")
@@ -1443,12 +1476,15 @@ def _analysis(hits: dict[str, tuple[float, dict]], key: str, refresh: bool, buil
               read: Callable[[], dict | None]) -> dict:
     """One stock or coin analysis build at a time, kept 5 minutes. Three builds at once starved every other route
     (even /health) for about four minutes on 2026-12-05. A request that waited for the lock reads the cache again,
-    so two clicks on one symbol build it once; `refresh` accepts a build that finished while it waited."""
+    so two clicks on one symbol build it once; `refresh` accepts a build that finished while it waited. After 80 s in the
+    queue it gives up: the screen stops waiting at 90 s, and a build nobody reads would hold up the next symbol."""
     hit = hits.get(key)
     if not refresh and hit and time.time() - hit[0] < 300:
         return hit[1]
     asked = time.time()
-    with _analysis_lock:
+    if not _analysis_lock.acquire(timeout=80):
+        raise HTTPException(503, "Other analyses are still being built. Try again in a minute.")
+    try:
         hit = hits.get(key)
         if hit and (hit[0] >= asked if refresh else time.time() - hit[0] < 300):
             return hit[1]
@@ -1456,6 +1492,8 @@ def _analysis(hits: dict[str, tuple[float, dict]], key: str, refresh: bool, buil
         out = read() or {}
         hits[key] = (time.time(), out)
         return out
+    finally:
+        _analysis_lock.release()
 
 
 @app.get("/api/stock/analysis")
@@ -1471,6 +1509,8 @@ def stock_analysis_route(symbol: str, refresh: bool = False) -> JSONResponse:
         raise HTTPException(422, str(e)) from e
     try:
         return JSONResponse(_analysis(_stock_hits, key, refresh, lambda: stock.write(symbol), lambda: stock.saved(symbol)))
+    except HTTPException:
+        raise
     except DataError as e:
         raise HTTPException(404, str(e)) from e
     except Exception as e:  # the exchange's pages and Yahoo fail in many ways; say which
@@ -1490,6 +1530,8 @@ def coin_analysis_route(symbol: str, refresh: bool = False) -> JSONResponse:
         raise HTTPException(422, str(e)) from e
     try:
         return JSONResponse(_analysis(_coin_hits, key, refresh, lambda: coin.write(key), lambda: coin.saved(key)))
+    except HTTPException:
+        raise
     except DataError as e:
         raise HTTPException(404, str(e)) from e
     except Exception as e:  # the exchanges fail in many ways; say which
@@ -1560,6 +1602,8 @@ def _raise_file_limit() -> int:
 async def _lifespan(_app: FastAPI):  # starts the thread that writes each day's brief after the close
     if sys.platform != "win32":  # Windows has no `resource` module and no such per-process limit (D-203)
         logging.getLogger("uvicorn.error").info("Open-file limit: %s", _raise_file_limit())
+    # from 40: with a few feeds slow at once, the screens' own files and the quick routes must still find a free thread
+    to_thread.current_default_thread_limiter().total_tokens = 120
     brief_daily.start()
     q_vol.start_watch()  # keeps a saved volatility surface for the hours Yahoo has no option quotes
     q_gex.start_watch()  # same for dealer gamma: Yahoo blanks open interest outside US hours
@@ -1568,6 +1612,7 @@ async def _lifespan(_app: FastAPI):  # starts the thread that writes each day's 
     crypto_brief.start()  # makes the crypto brief a minute after every 1h close, and the daily record at 00:05 UTC
     forward_bot.start()  # the forward-testing bot's loop; it does nothing until Rassam presses Play
     yield
+    claude_cli.stop_all()
 
 
 app.router.lifespan_context = _lifespan  # this FastAPI has no startup hooks; the router's lifespan is the supported way
@@ -1640,9 +1685,13 @@ def brief_week(date: str | None = None, refresh: bool = False, sofar: bool = Fal
         raise HTTPException(422, "date must look like 2026-12-04.")
     if refresh:
         try:
-            return JSONResponse(sanitize(week.so_far(refresh=True) if sofar else week.latest(refresh=True)))
+            built = sanitize(week.so_far(refresh=True) if sofar else week.latest(refresh=True))
         except Exception as e:  # Yahoo fails in many ways; say which
             raise HTTPException(502, f"The weekly report could not be rebuilt: {e}") from e
+        with _cache_lock:  # or the week from before the rebuild comes back when World is opened again
+            for k in [k for k in _cache if k[:2] == ("quant", "brief-week")]:
+                del _cache[k]
+        return JSONResponse(built)
     if sofar:
         return _quant(("brief-week", "sofar"), 900, week.so_far)
     return _quant(("brief-week", date), 300, lambda: week.latest(date))
@@ -2044,11 +2093,14 @@ def quant_calendar() -> JSONResponse:
 def upcoming_events() -> dict[str, Any]:
     """The top bar's "Coming up": FOMC days, high-impact releases and speeches, manual entries (config/events.yaml).
     The calendar feed is the Quant one (same cache); if it fails the config events still come back, with `error`."""
-    try:
-        feed = _cached(("quant", "calendar"), QUANT_TTL["calendar"], lambda: sanitize(q_calendar.fetch()))["events"]
-        error = None
-    except Exception as e:  # noqa: BLE001 — a dead calendar feed must not take the FOMC dates down with it
-        feed, error = [], f"The calendar feed did not answer ({type(e).__name__})."
+    def read() -> tuple[list[dict[str, Any]], str | None]:
+        try:
+            return _cached(("quant", "calendar"), QUANT_TTL["calendar"], lambda: sanitize(q_calendar.fetch()))["events"], None
+        except Exception as e:  # noqa: BLE001 — a dead calendar feed must not take the FOMC dates down with it
+            return [], f"The calendar feed did not answer ({type(e).__name__})."
+
+    # a failure is kept too: the top bar and the pop-up ask every 30 to 60 s, and each would wait out a dead feed again
+    feed, error = _cached(("events-feed",), 300, read)
     try:
         cfg = market_events.load_config()
     except (OSError, ValueError) as e:
@@ -2085,9 +2137,20 @@ for _router in (live.router, lab_garch.router, lab_pca.router, lab_corr.router, 
     app.include_router(_router)
 
 
+class _UiFiles(StaticFiles):
+    """The built UI. The page itself is checked with us on every load, or a browser could keep an old one that names files
+    a later build no longer has; the files under assets/ carry their content's hash in the name, so they never change."""
+
+    async def get_response(self, path: str, scope: Any) -> Any:
+        res = await super().get_response(path, scope)
+        hashed = path.replace("\\", "/").startswith("assets/") and res.status_code in (200, 304)
+        res.headers["Cache-Control"] = "public, max-age=31536000, immutable" if hashed else "no-cache"
+        return res
+
+
 def mount_ui(application: FastAPI, dist: Path = UI_DIST) -> None:
     if (dist / "index.html").exists():
-        application.mount("/", StaticFiles(directory=dist, html=True), name="ui")
+        application.mount("/", _UiFiles(directory=dist, html=True), name="ui")
 
 
 mount_ui(app)

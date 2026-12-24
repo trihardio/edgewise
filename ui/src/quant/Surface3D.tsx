@@ -32,9 +32,10 @@ export function Surface3D({ z, cols, rows, colTitle, rowTitle, fmt, h, label, id
   const [hover, setHover] = useState<[number, number] | null>(null)
   const drag = useRef<{ x: number; y: number } | null>(null)
   const pts = useRef<{ r: number; c: number; x: number; y: number }[]>([])
+  const home = flat ? FLAT : HOME
   const wasFlat = useRef(flat)
   useEffect(() => { // the Flat switch moves the camera; dragging afterwards is free again
-    if (wasFlat.current !== flat) { wasFlat.current = flat; setView(flat ? FLAT : HOME) }
+    if (wasFlat.current !== flat) { wasFlat.current = flat; setView(home) }
     else if (flat) setView(FLAT)
   }, [flat])
 
@@ -189,7 +190,7 @@ export function Surface3D({ z, cols, rows, colTitle, rowTitle, fmt, h, label, id
     const next = k === 'ArrowLeft' ? { yaw: view.yaw + 0.12 } : k === 'ArrowRight' ? { yaw: view.yaw - 0.12 }
       : k === 'ArrowUp' ? { pitch: Math.max(0.12, view.pitch - 0.07) } : k === 'ArrowDown' ? { pitch: Math.min(1.35, view.pitch + 0.07) }
       : k === '+' || k === '=' ? { zoom: Math.min(2, view.zoom * 1.1) } : k === '-' ? { zoom: Math.max(0.6, view.zoom / 1.1) }
-      : k === '0' || k === 'Home' ? HOME : null
+      : k === '0' || k === 'Home' ? home : null
     if (!next) return
     e.preventDefault(); setView({ ...view, ...next })
   }
@@ -201,7 +202,7 @@ export function Surface3D({ z, cols, rows, colTitle, rowTitle, fmt, h, label, id
         <canvas ref={canvas} style={{ width: w, height: h }} role="img" aria-label={label} tabIndex={0} onKeyDown={key}
           onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); drag.current = { x: e.clientX, y: e.clientY }; setHover(null) }}
           onPointerMove={move} onPointerUp={() => { drag.current = null }} onPointerCancel={() => { drag.current = null }}
-          onPointerLeave={() => { if (!drag.current) setHover(null) }} onDoubleClick={() => setView(HOME)} />
+          onPointerLeave={() => { if (!drag.current) setHover(null) }} onDoubleClick={() => setView(home)} />
         <span className="q-surface-key num" aria-hidden="true">
           <i style={ramp === RAMP ? undefined : { background: `linear-gradient(90deg, ${ramp.map((c) => `var(${c})`).join(', ')})` }} />{fmt(extent(z.flat())[0])} to {fmt(extent(z.flat())[1])}
         </span>

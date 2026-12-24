@@ -71,7 +71,7 @@ function CreditLine({ c }: { c: QuantCredit }) {
     <Panel title="Credit spread since 1986" plain="The extra interest companies pay over the US government. A high line means lenders are worried." cls="is-wide"
       info={<Info label="About the credit spread">Moody's Baa corporate yield minus the 10-year Treasury, FRED BAA10Y, Friday values. The high-yield spread keeps only three years on FRED, so the longer Baa series stands in. Capital structure arbitrage trades a firm's bonds or CDS against its shares when the two disagree.</Info>}>
       <p className="q-lead"><b className="figure num">{fmtNum(c.now, 2)} pp</b>
-        <span>now, wider than only {pct(c.pct_now * 100, 0)} of days since {fmtDay(c.since)}: credit is priced for calm (median {fmtNum(c.median, 2)}, peak {fmtNum(c.peak.value, 2)} on {fmtDay(c.peak.date)})</span></p>
+        <span>now, wider than {pct(c.pct_now * 100, 0)} of days since {fmtDay(c.since)}: credit is priced for {c.pct_now < 0.5 ? 'calm' : 'trouble'} (median {fmtNum(c.median, 2)}, peak {fmtNum(c.peak.value, 2)} on {fmtDay(c.peak.date)})</span></p>
       <LineChart lines={lines} h={200} {...xAxis(lines)} xFmt={day} yFmt={(y) => fmtNum(y, 1)} label="Moody's Baa minus 10-year Treasury spread, weekly, since 1986"
         idle={<>To {fmtDay(c.asof)}</>} tip={(x, ys) => <>{day(x)} · <b>{fmtNum(ys[0], 2)} pp</b></>} />
       <p className="q-keyline" aria-hidden="true"><i className="q-key is-s2" />Baa − 10-year, pp <i className="q-key is-s3" />Median</p>

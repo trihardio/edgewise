@@ -5,7 +5,7 @@ import { ArrowRight, Newspaper, Search, X } from 'lucide-react'
 import { useRef, useState } from 'react'
 import { api, useQuery, type NewsSearch } from '../api'
 import { Dialog } from '../chart/Dialog'
-import { startRun } from '../desk/runs'
+import { startRun, useTagged } from '../desk/runs'
 import { tickerOf } from '../lib/format'
 import { Collapse } from '../components/ui'
 import { BotRun } from '../tester/BotRun'
@@ -15,7 +15,6 @@ const BOT = 'news'
 const FORECAST = 'Runs the News Desk on your Claude plan: a Sonnet lead, Haiku helpers (collector, calendar), '
   + 'a Sonnet impact scorer and summarizer, and for one stock a Sonnet fundamentals check. You get what moves the price, what is '
   + 'already priced in, dated catalysts and a short "so what".'
-let lastRun: number | null = null // survives closing the popup and leaving the screen
 const cut = (s: string, n: number) => (s.length > n ? s.slice(0, n - 1) + '…' : s)
 
 function suggestions(symbol: string, days: string, data: NewsSearch | undefined): string[] {
@@ -41,7 +40,7 @@ export function NewsDesk({ symbol, hours, days, onClose: leave }: { symbol: stri
   const data = useQuery<NewsSearch>(symbol ? `news-search:${symbol}:${hours}` : null, () => api.newsSearch(symbol, hours)).data
   const [text, setText] = useState('')
   const [pending, setPending] = useState<string | null>(null) // the task waiting for Start
-  const [run, setRun] = useState<number | null>(lastRun)
+  const run = useTagged('news')
   const [error, setError] = useState<string | null>(null)
   const lastPending = useRef('')
   if (pending) lastPending.current = pending // the confirmation keeps its words while it folds shut
@@ -51,8 +50,8 @@ export function NewsDesk({ symbol, hours, days, onClose: leave }: { symbol: stri
   function start() {
     const bot = bots.data?.bots.find((b) => b.id === BOT)
     if (!bot || !pending) { setError('The News Desk bot is not in agents/. Reload the screen.'); return }
-    lastRun = startRun(bot, pending)
-    setRun(lastRun); setPending(null); setError(null)
+    startRun(bot, pending, 'news')
+    setPending(null); setError(null)
   }
 
   return (

@@ -349,6 +349,30 @@ def test_closes_asks_yahoo_twice_then_gives_up(monkeypatch, first):
     assert not answers and "NQ=F" not in api.q_data._memo  # a failure is never remembered
 
 
+def test_a_coin_day_yahoo_left_out_is_rebuilt_from_its_hours(monkeypatch):
+    import yfinance as yf
+
+    today = pd.Timestamp.now("UTC").normalize()
+    days = pd.date_range(end=today, periods=10)
+    daily = pd.DataFrame({"Close": np.arange(10.0)}, index=days).drop(days[-2])
+    hours = pd.date_range(days[-2], periods=24, freq="h")
+    hourly = pd.DataFrame({c: np.linspace(50, 73, 24) for c in ("Open", "High", "Low", "Close")}, index=hours)
+    asked = []
+
+    class Ticker:
+        def __init__(self, symbol): ...
+
+        def history(self, **kw):
+            asked.append(kw)
+            return hourly
+    monkeypatch.setattr(yf, "Ticker", Ticker)
+    full = api.q_data.whole_days("BTC-USD", daily)
+    assert full["Close"].tolist() == [0, 1, 2, 3, 4, 5, 6, 7, 73, 9] and full.index.equals(days) and len(asked) == 1
+    hourly = hourly.iloc[:5]  # half a day is not a close
+    assert api.q_data.whole_days("BTC-USD", daily).equals(daily)
+    assert api.q_data.whole_days("^GSPC", daily).equals(daily) and len(asked) == 2  # a share index has days off: nothing is asked
+
+
 # ── routes ───────────────────────────────────────────────────
 @pytest.fixture
 def client():

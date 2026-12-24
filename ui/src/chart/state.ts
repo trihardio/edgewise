@@ -4,6 +4,7 @@ import { useSyncExternalStore } from 'react'
 import { api, fetchCached, type Backtest, type Market, type Meta } from '../api'
 import { marketOf } from '../lib/format'
 import { getState, setState } from '../lib/store'
+import { saveFailed } from './mini'
 
 export interface ScaleState { log: boolean; percent: boolean; invert: boolean; auto: boolean }
 
@@ -35,6 +36,8 @@ export function toast(text: string) {
   toastTimer = window.setTimeout(() => setUi({ toast: null }), 2200)
 }
 
+saveFailed.notify = () => toast('Not saved: this browser\'s storage is full. Delete an image drawing or an old layout.')
+
 /** What the keymap can ask of the chart. Set by PriceChart while it is mounted. */
 export interface ChartHandle {
   scrollBars(n: number): void
@@ -64,6 +67,11 @@ export const loadOlder = (symbol: string, tf: string, end: number) => api.candle
 /** `older` then `newer`, dropping older bars at or after newer's first: the live window slides over the history. */
 export const joinBars = <T extends { t: number }>(older: T[], newer: T[]): T[] =>
   newer.length ? [...older.filter((b) => b.t < newer[0].t), ...newer] : older
+
+/** The bars held so far with a refreshed window on their end. After a long gap (the Mac slept) the window no longer reaches
+ *  them: joining would leave a hole nothing fills, so the window starts again and older bars load by scrolling, as at first. */
+export const slideBars = <T extends { t: number }>(held: T[], live: T[]): T[] =>
+  held.length && live.length && held[held.length - 1].t < live[0].t ? live : joinBars(held, live)
 
 const prefetched = new Map<string, number>()
 export function prefetchCandles(symbol: string, tf: string) {

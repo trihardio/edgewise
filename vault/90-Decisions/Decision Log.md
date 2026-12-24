@@ -6289,3 +6289,46 @@ improve on those visualizations because right now they look like terrible".
 - **Queue:** `scripts/heavy.py` lets a light job go early, counts a job over 2 GB as two, and prints a notice to running jobs. One job of 3.7 GB had pushed the Mac into swap.
 - **Known faults:** the IDX price table of rounds 19 to 21 lacks companies that died between June 2021 and June 2026, so IDX results are flattered by an unknown amount. Binance's all-accounts
   long/short ratio, which Big Money Lean reads, stopped behaving normally in mid 2025. Binance's `bapi` pages (Upgrade Fade, Prize Fade) and Yahoo's `query1` are closed to scripts by their robots files.
+
+## D-242 · Taiwan sales on publication day goes on paper, with a check on every notice (2026-12-24)
+- **Asked (Rassam):** yes to using Anue's news pages for this strategy, "but run a check on every one of them because it could be hoax or false information". He was told that Anue's rules forbid using
+  its information for profit.
+- **The check:** a notice counts only when its year-ago figure is the exchange's own record (within 1%), its sales are not over 3 times the best of the last 12 months, and the exchange's file does not say
+  otherwise. Once the exchange lists the company, its figure decides alone. What fails buys nothing and waits for the monthly entry day; the ledger names it and says why.
+- **What it cannot catch:** a made-up notice with the right year-ago figure and modest sales, until the exchange lists the company. The next list then drops it.
+- **Tested:** 33.8% a year with the check, 33.5% without it, worst fall 27% and 30% (2015 to 2026, all notices). On 8 December 2026 all 55 notices that passed equal the exchange's file.
+- **On this Mac only:** its code, settings and fixture stay out of the public repo (`.git/info/exclude`), because he said yes to using the pages, not to publishing what came from them. Other copies of the app run
+  without it (`LOCAL` in `round21.py`). A lost Mac loses these files.
+
+## D-243 · Lost bitcoin days come from Binance; Lemma keeps reading Binance `bapi` and Yahoo `query1` (2026-12-24)
+- **Asked (Rassam):** fix the two leveraged accounts, and keep reading Binance.
+- **Fault:** Leveraged Engine A and B had not started. Yahoo lost bitcoin's 23 December bar, and both accounts share one fetch. Had the hole stayed, later sessions would have
+  passed the check while the 200-day average was empty, so B would have held no bitcoin for up to 200 sessions without an error.
+- **Fix (`src/lemma/forwardtest/us_engine.py`):** a lost bitcoin day is filled with Binance's spot close, which ends the day at 00:00 UTC like Yahoo's. A no longer asks for
+  bitcoin. A fund whose latest close is empty now makes the account wait. The strategy rules are unchanged.
+- **Data quirk:** the shared repair in `stock_book.yahoo` rebuilds a lost day in New York hours and leaves `adj close` empty. Fine for stocks, wrong for bitcoin (47,142 against 47,040).
+- **Binance `bapi` and Yahoo `query1`:** Lemma keeps reading both, though their robots files close them to scripts. Upgrade Fade and Prize Fade go on.
+
+## D-244 · Binance notices stay on its website: Telegram misses too many (2026-12-24)
+- **Asked (Rassam):** keep Yahoo, and try moving the Binance notices from its `bapi` pages, which its robots file closes to scripts, to its public Telegram channel.
+- **Measured on 20 October to 24 December 2026 (200 posts):** the channel has 195 of the 325 Binance notices we keep. Of the 5 delisting notices that name a coin to trade, it gives 1; three futures notices
+  (PTB and MITO, "Multiple contracts", FLEX) and PNUT are not on it. Its posts are short, so the contracts and hours named in the full text are often missing.
+- **Choice:** nothing moved. Delisting Notice Short, Upgrade Fade, Prize Fade, Kickoff Short and the heatmap keep reading the website (D-243). Reopen Fade was built on the channel and stays there.
+- **If Binance ever blocks it:** try its official announcement stream, which needs a free API key from Rassam's account, or the delivery date in its open futures list. Neither is tested.
+
+## D-245 · Why tabs did not load, and what changed (2026-12-24)
+- **Asked (Rassam):** fix every fault in the app, above all the paper trading pages that sometimes do not load, where a reload "gets rid of everything else that's running"; polish the look; then save and release.
+- **Why pages did not load, seven causes:**
+  1. Every UI build deleted the files an open window still needed, so its next tab was missing. Old files now stay 7 days (`ui/keep-older-chunks.js`), and a failed screen has Try again.
+  2. Requests had no time limit, and a retry shared the stuck one. Now 120 s, 60 s for paper, and a refresh is a new request.
+  3. The browser opens 6 connections to one address. Bot runs and slow requests held them. Bot runs are now asked for every 0.8 s, and a screen he leaves drops its requests.
+  4. The Practice account's brief took up to 89.8 s, because it graded every strategy again each time. Measured after: 3.2 s the first time after a restart, 0.9 s for Week, then at once.
+  5. `make api-reload` stopped the app until open requests ended: 14 of 89 reloads waited.
+  6. Leaving the chart with Compare on broke the next screen.
+  7. A reload of the page ended bot runs. They now belong to the backend; the page finds them again. A run still ends when the backend restarts, so `make api-reload` waits for it.
+- **Wrong figures found on the way:** Bitcoin's change on Quant spanned two days when Yahoo lost a day (-0.8% shown, +1.2% right). The stablecoin total counted a coin without a figure for yesterday as new money
+  (+$373M shown, -$322M right; DefiLlama's own chart said -$306M).
+- **Paper accounts:** an account file that cannot be read was treated as a new, empty account, and the next run would have saved that over the real one. Now the run stops and tries again. No account was lost.
+- **Choices made while Rassam slept, all easy to undo:** the chart's favourites bar starts at the bottom, where it does not cover the figures; coins from $1 to $10 show 4 decimals; Fibonacci circle, arc and wedge
+  labels are 12px, not 11px; a reload returns to the same screen, and a new start opens Today; small moves on the market map are neutral grey.
+- **Known and left:** a single backtest loses its "Running" sign on a page reload, though its result is saved. The coin repair needs Yahoo's hourly bars; without them the two-day change comes back without a warning.

@@ -60,6 +60,30 @@ def test_missing_past_days_stop_the_run(tmp_path, monkeypatch):
         ue.check({"SPY": f.drop(days[2])})
 
 
+def test_a_lost_bitcoin_day_comes_from_binance_and_never_stops_a(monkeypatch):
+    days = pd.date_range("2026-12-20", periods=5)
+    day, f = days[3], pd.DataFrame({"adj close": [1.0, 2, 3, 4, 5]}, index=days)
+    lost = {"gone": f.drop(day), "empty": f.mask(f == 4)}
+    bars = [[int(d.timestamp() * 1000), 0, 0, 0, str(10.0 * i)] for i, d in enumerate(days)]
+    for hole in lost.values():
+        monkeypatch.setattr(ue.sb, "yahoo", lambda syms, start, hole=hole: {s: hole if s == "BTC-USD" else f for s in syms})
+        monkeypatch.setattr(ue, "_daily", lambda sym, limit: bars)
+        for session in days[3:]:                                  # the hole is mended on later sessions too
+            got = ue.fetch(["SPY", "BTC-USD"], session)["BTC-USD"]["adj close"]
+            assert got.tolist() == [1, 2, 3, 30, 5][:len(got)] and got.index[-1] == session
+        monkeypatch.setattr(ue, "_daily", lambda sym, limit: [])
+        with pytest.raises(RuntimeError, match="no bitcoin price for 2026-12-23"):
+            ue.fetch(["SPY", "BTC-USD"], day)
+        assert list(ue.fetch(["SPY"], day)) == ["SPY"]
+
+
+def test_a_fund_without_its_close_waits(monkeypatch):
+    f = pd.DataFrame({"adj close": [1.0, np.nan]}, index=pd.date_range("2026-12-22", periods=2))
+    monkeypatch.setattr(ue.sb, "yahoo", lambda syms, start: {"SPY": f})
+    with pytest.raises(RuntimeError, match="no 2026-12-23 bar for SPY"):
+        ue.fetch(["SPY"], f.index[-1])
+
+
 def test_no_borrowing():
     got = ue.orders(pd.Series({"TQQQ": 0.5, "SOXL": 0.25, "UGL": 0.5}), {"positions": {}})
     assert [o["to"] for o in got] == [0.4, 0.2, 0.4]

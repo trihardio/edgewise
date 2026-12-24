@@ -4,8 +4,8 @@
 // out on the server from 1-minute bars each time this panel reads the account.
 // With an IDX stock open it is the IDX wallet (D-163): only IDX items, and the IDX forward bot. Other symbols show the
 // other markets' items, never IDX ones, so the two wallets stay apart.
-import { memo, useState } from 'react'
-import { api, type PaperOrderType, type PaperPlaced, type PaperPosition, type Side } from '../api'
+import { memo, useEffect, useRef, useState } from 'react'
+import { api, ApiError, getCached, type PaperOrderType, type PaperPlaced, type PaperPosition, type Side } from '../api'
 import { handChanged, handClosed, handOpened, paperChanged, usePaperBook } from '../chart/paper'
 import { instantLevels } from '../chart/paperbook'
 import { chartHandle, toast } from '../chart/state'
@@ -24,6 +24,11 @@ const tone = (v: number | null) => (v === null || v === 0 ? '' : v > 0 ? 'up' : 
 
 /** The chart's live price, when it shows this symbol; null leaves the price to the server. */
 const livePrice = (symbol: string) => { const l = chartHandle.current?.live(); return l?.symbol === symbol ? l.price : null }
+
+/** What went wrong with a press. No answer (status 0) does not mean that nothing happened: the server may have done it all the same. */
+const problemOf = (e: unknown) => e instanceof ApiError && e.status === 0
+  ? 'The backend did not answer. The order may still have gone through: check the list below before you press again.'
+  : e instanceof Error ? e.message : String(e)
 
 /** One open position: P&L, then its stop and target as fields. Save moves them (they must stay on their side of the
  * last price, the server checks); the drawn rays follow on the next read. */
@@ -74,18 +79,27 @@ function PaperPanelImpl({ symbol, tz }: { symbol: string; tz: string }) {
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [refused, setRefused] = useState<PaperPlaced['checks']>([])
+  useEffect(() => { setError(null); setRefused([]) }, [symbol])
+  const shown = useRef(symbol) // an answer can land after the chart has moved on: it then names its own symbol
+  shown.current = symbol
   const type = TYPES[typeLabel]
   const entry = num(d.entry), stop = num(d.stop), target = num(d.targets[0] ?? '')
   const levOk = !margined || !levText.trim() || (lev !== null && lev >= 1)
-  const ready = stop !== null && target !== null && entry !== null && levOk
+  const noShort = idx && d.side === 'short' // a short drawn on the chart: the server refuses it (idx_long_only)
+  const ready = stop !== null && target !== null && entry !== null && levOk && !noShort
 
-  const act = async (fn: () => Promise<unknown>, all = false) => { // `all`: a bot's trade changed, not his own
+  const act = async (fn: () => Promise<unknown>, all = false, on = symbol) => { // `all`: a bot's trade changed, not his own
     setBusy(true); setError(null); setRefused([])
-    try { await fn() } catch (e) { setError(e instanceof Error ? e.message : String(e)) } finally { setBusy(false); handChanged(); if (all) paperChanged() }
+    try { await fn() } catch (e) { setError((on === shown.current ? '' : `${tickerOf(on)}: `) + problemOf(e)) } finally { setBusy(false); handChanged(); if (all) paperChanged() }
+  }
+  const refuse = (out: PaperPlaced) => {
+    const failed = out.checks.filter((c) => !c.pass)
+    if (symbol !== shown.current) throw new Error(`Refused: ${failed.map(refusalText).join('; ')}`)
+    setRefused(failed)
   }
   const place = () => act(async () => {
     const out = await api.paperOrder({ symbol, side: d.side, type, price: entry, stop: stop!, target: target!, leverage: margined ? lev : null })
-    if (!out.ok) setRefused(out.checks.filter((c) => !c.pass))
+    if (!out.ok) refuse(out)
   })
   /** Filled now at the chart's price: the plan's stop and target where they fit this side, else 1 ATR and 2R. */
   const instant = (side: Side) => act(async () => {
@@ -93,7 +107,7 @@ function PaperPanelImpl({ symbol, tz }: { symbol: string; tz: string }) {
     if (!live || live.symbol !== symbol) throw new Error('The chart has no price yet. Try again once its candles show.')
     const out = await api.paperOrder({ symbol, side, type: 'market', price: null, at: live.price, leverage: margined ? lev : null,
       ...instantLevels(side, live.price, live.atr, stop, target, idx) })
-    if (!out.ok || !out.position) { setRefused(out.checks.filter((c) => !c.pass)); return }
+    if (!out.ok || !out.position) return refuse(out)
     handOpened(out.position)
     toast(`Paper ${side} ${tickerOf(symbol)} opened at ${fmtPrice(symbol, out.position.entry)}`)
   })
@@ -136,7 +150,8 @@ function PaperPanelImpl({ symbol, tz }: { symbol: string; tz: string }) {
       {idx && <div className="pp-bot"><ForwardBot market="idx" tz={tz} /></div>}
 
       <div className="pp-form">
-        {type !== 'market' && <Segmented label="Side" options={SIDES} value={d.side === 'long' ? 'Long' : 'Short'} onChange={(v) => setPlan(symbol, { side: v === 'Long' ? 'long' : 'short' })} />}
+        {type !== 'market' && <Segmented label="Side" options={SIDES} value={d.side === 'long' ? 'Long' : 'Short'} onChange={(v) => setPlan(symbol, { side: v === 'Long' ? 'long' : 'short' })}
+          off={idx ? { Short: 'IDX is long only: retail cannot short Indonesian stocks' } : undefined} />}
         <Segmented label="Order type" options={Object.keys(TYPES)} value={typeLabel} onChange={setType} />
         {type !== 'market' && field(type === 'limit' ? 'Limit price' : 'Stop entry', d.entry, (v) => setPlan(symbol, { entry: v }))}
         {field('Stop-loss', d.stop, (v) => setPlan(symbol, { stop: v }), type === 'market' ? '1 ATR' : '—')}
@@ -154,20 +169,23 @@ function PaperPanelImpl({ symbol, tz }: { symbol: string; tz: string }) {
             <button type="button" className="btn btn-primary btn-sm" disabled={!ready || busy} onClick={place}>
               {busy ? 'Sending…' : `Paper ${d.side === 'long' ? 'buy' : 'sell'} ${tickerOf(symbol)}`}
             </button>
-            {!ready && <p className="mute">Set a price, a stop-loss and a take-profit, or draw them with the long/short tool.</p>}
+            {!ready && <p className="mute">{noShort ? 'IDX is long only: choose Long, with the stop below the price.' : 'Set a price, a stop-loss and a take-profit, or draw them with the long/short tool.'}</p>}
           </>
         )}
       </div>
       {error && <p className="pp-error" role="alert">{error}</p>}
       {refused.length > 0 && <ul className="pp-fails" role="alert">{refused.map((c) => <li key={c.id}>Refused: {refusalText(c)}</li>)}</ul>}
 
-      {q.error && !book && <Notice title="The paper account did not load">{q.error.message}</Notice>}
+      {q.error && (
+        <Notice title={book ? 'The paper account is not up to date' : 'The paper account did not load'}
+          action={<button type="button" className="btn btn-quiet btn-sm" onClick={q.refresh}>Try again</button>}>{q.error.message}</Notice>
+      )}
       {[...new Set(Object.values(errors))].map((m) => (
         <p key={m} className="pp-error">Fill checks delayed for {Object.keys(errors).filter((s) => errors[s] === m).map(tickerOf).join(', ')}: {m}. The next check starts where the last one stopped.</p>
       ))}
 
       {positions.length > 0 && <h3 className="pa-head">Positions</h3>}
-      {positions.map((p) => <PositionRow key={p.id} p={p} busy={busy} act={(fn) => act(fn, !p.hand)} />)}
+      {positions.map((p) => <PositionRow key={p.id} p={p} busy={busy} act={(fn) => act(fn, !p.hand, p.symbol)} />)}
 
       {orders.length > 0 && <h3 className="pa-head">Pending orders</h3>}
       {orders.map((o) => (
@@ -177,16 +195,17 @@ function PaperPanelImpl({ symbol, tz }: { symbol: string; tz: string }) {
           </button>
           <span className="num">{o.price === null ? 'next open' : fmtPrice(o.symbol, o.price)}</span>
           <span className="pa-sub num mute">{fmtQty(o.qty)} · stop {fmtPrice(o.symbol, o.stop)} · {o.target === null ? 'no target' : `target ${fmtPrice(o.symbol, o.target)}`}{o.expires ? ` · ends in ${fmtNum(Math.max(0, (o.expires * 1000 - Date.now()) / 3_600_000), 1)} h if unfilled` : ''}</span>
-          <button type="button" className="btn btn-quiet btn-sm" disabled={busy} onClick={() => act(() => api.paperCancel(o.id), true)}>Cancel</button>
+          <button type="button" className="btn btn-quiet btn-sm" disabled={busy} onClick={() => act(() => api.paperCancel(o.id), true, o.symbol)}>Cancel</button>
         </div>
       ))}
 
       {book && <h3 className="pa-head">Closed trades{trades.length ? ` (${trades.length})` : ''}</h3>}
-      {book && !trades.length && <p className="pa-sub mute pa-empty">None yet: a position lands here when its stop, target or Close fills.</p>}
+      {book && !trades.length && <p className="pa-sub mute pa-empty">{getCached('paper') ? 'None yet: a position lands here when its stop, target or Close fills.'
+        : q.error ? 'The bots\' trades did not load.' : 'Reading the bots\' trades…'}</p>}
       {trades.map((t) => (
         <div key={t.id + t.closed} className="pa-row">
           <button type="button" className="pa-sym" onClick={() => setState({ symbol: t.symbol })} title="Show on the chart">
-            <b>{tickerOf(t.symbol)}</b> <span className={t.side === 'long' ? 'up' : 'dn'}>{t.side === 'long' ? 'Long' : 'Short'}</span> <span className="mute">{PAPER_REASON[t.reason]}</span>
+            <b>{tickerOf(t.symbol)}</b> <span className={t.side === 'long' ? 'up' : 'dn'}>{t.side === 'long' ? 'Long' : 'Short'}</span> <span className="mute">{PAPER_REASON[t.reason]}{t.hand ? ' · yours' : ''}</span>
           </button>
           <span className={`num ${tone(t.pnl)}`}>{money(t.market, t.pnl)} <span className="mute">{fmtR(t.r, 1)}</span></span>
           <span className="pa-sub num mute">

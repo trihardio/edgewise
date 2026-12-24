@@ -55,9 +55,14 @@ def stablecoins(keep: tuple[str, ...] = ("USDT", "USDC")) -> dict[str, Any]:
     def usd(a: dict[str, Any], k: str) -> float:
         return float((a.get(k) or {}).get("peggedUSD") or 0)
 
+    coins = [a for a in assets if a.get("pegType") == "peggedUSD"]
     rows = [{"symbol": a["symbol"], "supply": usd(a, "circulating"), "d1": usd(a, "circulating") - usd(a, "circulatingPrevDay"),
-             "d7": usd(a, "circulating") - usd(a, "circulatingPrevWeek")} for a in assets if a.get("pegType") == "peggedUSD"]
-    total = {"symbol": "All USD", "supply": sum(r["supply"] for r in rows), "d1": sum(r["d1"] for r in rows), "d7": sum(r["d7"] for r in rows)}
+             "d7": usd(a, "circulating") - usd(a, "circulatingPrevWeek")} for a in coins]
+
+    def change(then: str) -> float:  # a coin with no earlier count is new to the list, not new money (USDX, $683M on 2026-12-24)
+        return sum(usd(a, "circulating") - usd(a, then) for a in coins if usd(a, then))
+
+    total = {"symbol": "All USD", "supply": sum(r["supply"] for r in rows), "d1": change("circulatingPrevDay"), "d7": change("circulatingPrevWeek")}
     return {"assets": [r for r in rows if r["symbol"] in keep], "total": total}
 
 

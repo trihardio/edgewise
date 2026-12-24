@@ -341,7 +341,7 @@ export function MonteCarlo({ bt, tz, load }: { bt: McSubject; tz: string; load?:
   const mc = q.data
   const filtered = !!mc && !!mc.min_score && !!mc.filter_available
   let body: ReactNode
-  if (q.error && !mc) body = <Notice title="Monte Carlo did not load">{q.error.message}</Notice>
+  if (q.error && !mc) body = <Notice title="Monte Carlo did not load" action={<button type="button" className="btn btn-quiet btn-sm" onClick={q.refresh}>Try again</button>}>{q.error.message}</Notice>
   else if (!mc) body = <div className="tests-skel"><Skeleton h={56} /><Skeleton h={300} /><Skeleton h={210} /></div>
   else if (!mc.runs && filtered) body = <Notice title={mc.trades_kept ? `Only ${mc.trades_kept} trade matched ${STRONG} or more confluences` : `No trade matched ${STRONG} or more confluences`}>{mc.trades_total} {mc.trades_total === 1 ? 'trade was' : 'trades were'} tested; a Monte Carlo needs at least 2 that qualify. Turn off "Strong trades only" to see them all.</Notice>
   else if (!mc.runs) body = <Notice title="Too few trades to reshuffle">This set has {mc.trades} {mc.trades === 1 ? 'trade' : 'trades'}; a Monte Carlo needs at least 2. Try All trades, or a longer test.</Notice>

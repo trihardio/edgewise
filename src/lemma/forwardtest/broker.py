@@ -217,6 +217,13 @@ def last_price(symbol: str, now: float) -> float:
     return b[-1][4]
 
 
+def _closes(ready: dict[str, tuple[float, Any]], now: float) -> dict[str, float]:
+    """The last price of each symbol whose newest 1-minute bar is among the ones `_read` just got: the same bar
+    `last_price` would ask for again."""
+    return {s: v[0][-1][4] for s, (_, v) in ready.items() if not isinstance(v, Exception) and v[1] == 60 and v[0]
+            and v[0][-1][0] >= now - (600 if _crypto(s) else 3 * DAY)}
+
+
 def _each(fn: Callable[[str], Any], symbols: Iterable[str]) -> dict[str, Any]:
     """fn(symbol) for every symbol, or the exception it raised. Coins 8 at a time, as the quotes route reads them (27
     coins: 5.9 s one by one, 0.5 s this way, the same bars); Yahoo's symbols one by one."""
@@ -872,19 +879,23 @@ def summary(path: Path = STORE) -> dict[str, Any]:
 def snapshot(now: float | None = None, path: Path = STORE) -> dict[str, Any]:
     """Sync, then the account per market, open positions with live P&L, pending orders and recent trades."""
     now = time.time() if now is None else now
-    ready = _read(_since(load(path)), now)  # before the lock: 30 s of Yahoo reads must not hold up an order (D-205)
-    with _locked(path):
-        state = load(path)
-        for m in list(state["accounts"]):
-            account(state, m)  # picks up a balance changed in the config
-        errors = sync(state, now, path, ready)
-        _link(state)
-        save(state, path)
-    got = _each(lambda s: last_price(s, now), sorted({p["symbol"] for p in state["positions"]}))
+    copy = load(path)
+    ready = _read(_since(copy), now)  # before the lock: 30 s of Yahoo reads must not hold up an order (D-205)
+    with exits.reads_once():
+        sync(copy, now, path, ready)  # never saved: this walk reads the strategies' own bars, also before the lock
+        with _locked(path):
+            state = load(path)
+            for m in list(state["accounts"]):
+                account(state, m)  # picks up a balance changed in the config
+            errors = sync(state, now, path, ready)
+            _link(state)
+            save(state, path)
+    marks = _closes(ready, now)
+    got = _each(lambda s: last_price(s, now), sorted({p["symbol"] for p in state["positions"]} - marks.keys()))
     for s, e in got.items():  # one symbol without a price must not hide the rest
         if isinstance(e, Exception):
             errors.setdefault(s, str(e)[:200])
-    marks: dict[str, float] = {s: v for s, v in got.items() if not isinstance(v, Exception)}
+    marks |= {s: v for s, v in got.items() if not isinstance(v, Exception)}
     positions = []
     for p in state["positions"]:
         last = marks.get(p["symbol"])

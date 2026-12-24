@@ -13,7 +13,7 @@ registerHooks({ // as tests/charttimeout.test.ts: extensionless imports, and api
     return url.includes('/src/') && url.endsWith('.ts') ? { ...r, format: 'module', source: stripTypeScriptTypes(String(r.source), { mode: 'transform' }) } : r
   },
 })
-const { feedOf, foldTick, inSession, liveBar, parseRelay, quoteTicks } = await import('../src/lib/livefeed.ts')
+const { feedOf, foldTick, inSession, liveBar, parseRelay, quoteTicks, relayClosed } = await import('../src/lib/livefeed.ts')
 
 test('feed: Binance streams itself, the relay only when on, IDX and other venues poll', () => {
   assert.equal(feedOf('BINANCE:BTCUSDT', true), 'binance')
@@ -34,6 +34,14 @@ test('relay message to a tick; status, unavailable and junk are null', () => {
   assert.equal(parseRelay(JSON.stringify({ unavailable: ['IDX:BBRI'] })), null)
   assert.equal(parseRelay(JSON.stringify({ symbol: 'X:Y', price: 'NaN', t: 1 })), null)
   assert.equal(parseRelay('nope'), null)
+})
+
+test('a closed relay: only its own goodbye ends it; the third failed try in a row starts the quote poll, and it goes on trying', () => {
+  assert.deepEqual([1000, 1008].map((c) => relayClosed(c, true, 0)), [{ fails: 0, shut: true, poll: true }, { fails: 0, shut: true, poll: true }])
+  let fails = relayClosed(1006, true, 5).fails // a drop after it was open starts the count again
+  const tries = Array.from({ length: 6 }, () => { const r = relayClosed(1006, false, fails); fails = r.fails; return r })
+  assert.ok(tries.every((r) => !r.shut))
+  assert.deepEqual(tries.map((r) => r.poll), [false, false, true, false, false, false])
 })
 
 test('polled quotes to ticks: errors and empty prices are left out', () => {
@@ -64,6 +72,7 @@ test('ticks move the last bar inside its window only; the next bar waits for the
   assert.equal(foldTick(acc, last, 60, 99, 999_000), acc) // before the bar
   assert.equal(foldTick(acc, last, 60, NaN, 1_040_000), acc)
   assert.equal(liveBar(last, null), null)
+  assert.equal(liveBar(last, acc, Date.now() + 61_000), null) // no tick for a minute: the polled bar is newer
   const next = { t: 1060, o: 10, h: 10, l: 10, c: 10, v: 1 }
   assert.equal(liveBar(next, acc), null) // ticks of an older bar never land on a newer one
   assert.deepEqual(foldTick(acc, next, 60, 12, 1_061_000), { t: 1060, h: 12, l: 12, c: 12 }) // a new bar starts fresh

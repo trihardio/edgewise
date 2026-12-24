@@ -199,6 +199,7 @@ export function StocksPanel({ market, strategies, selected, tz, onOpen }: {
   const [custom, setCustom] = useState('')
   const [start, setStart] = useState('')
   const [error, setError] = useState<string | null>(null)
+  const [asked, setAsked] = useState(false) // the button was pressed and the run has no id yet
   const job = useJob<BatchJob>(batch ? 'batch:' + batch : null, () => api.batchJob(batch!))
   const recent = useQuery('batches', api.batchJobs)
   const refreshRecent = useRef(recent.refresh)
@@ -212,15 +213,18 @@ export function StocksPanel({ market, strategies, selected, tz, onOpen }: {
   useEffect(() => { if (kindOfPath) setMode(market === 'crypto' && !CRYPTO_NOTES[kindOfPath] ? 'swing' : kindOfPath) }, [path, kindOfPath, market])
   const symbols = custom.split(/[\s,;]+/).map((t) => t.trim().toUpperCase()).filter(Boolean).map((t) => (t.includes(':') ? t : `${m.prefix}:${t}`))
   const startBad = start.trim() !== '' && !/^\d{4}-\d{2}-\d{2}$/.test(start.trim())
-  const running = job.data?.status === 'running' || (batch !== null && !job.data && !job.error)
+  const gone = job.error?.status === 404 // its file is no longer there, whatever was read before
+  const running = asked || (!gone && (job.data?.status === 'running' || (batch !== null && !job.data && !job.error)))
 
   async function run() {
-    setError(null)
+    if (running) return
+    setError(null); setAsked(true)
     try {
       const { job_id } = await api.runBatch({ spec: path, mode, ...(universe === 'custom' ? { symbols } : { universe }), start: start.trim() || null, filter })
       setJobs({ batch: { ...getJobs().batch, [market]: job_id } })
       refreshRecent.current()
     } catch (e) { setError(e instanceof ApiError ? e.message : String(e)) }
+    finally { setAsked(false) }
   }
 
   return (
@@ -279,9 +283,9 @@ export function StocksPanel({ market, strategies, selected, tz, onOpen }: {
 
       {batch === null ? (
         <Notice title={`Test a strategy across ${m.where} ${m.unit}`}>
-          Pick a {m.name} strategy, a setup and {m.label} or your own list, then press Run.
+          Pick {/^[AEIOU]/.test(m.name) ? 'an' : 'a'} {m.name} strategy, a setup and {m.label} or your own list, then press Run.
         </Notice>
-      ) : job.error && !job.data ? (
+      ) : job.error && (gone || !job.data) ? (
         <Notice title="This run did not load">{job.error.message}</Notice>
       ) : !job.data ? <p className="mute ts-note">Starting…</p> : (
         <section className="ts-batch arrive-fade" aria-label={`${job.data.name} on ${m.name} ${m.unit}`}>

@@ -3,7 +3,6 @@
 // still folds). When it lands: its verdict and graphics, the written answer folded under them (Rassam, 2026-12-04:
 // "way too much text"), without the research pack (the Technical tab already has it). The answer is saved per stock (brief/analyst.ts) and comes back after a tab switch or a reload,
 // with its date.
-import { useState } from 'react'
 import type { Bot, StockAnalysis } from '../api'
 import { Info } from '../components/ui'
 import { Activity } from '../desk/Activity'
@@ -39,15 +38,13 @@ function Working({ run, bots }: { run: Run; bots: Bot[] | undefined }) {
 
 export function AnalystCard({ a, bots }: { a: StockAnalysis; bots: Bot[] | undefined }) {
   const { runs } = useDesk() // re-renders on every run update
-  const [, bump] = useState(0)
   const bot = bots?.find((b) => b.id === BOT)
-  const key = liveRun(a.ticker)
-  const run = key == null ? undefined : runs.find((r) => r.key === key)
+  const run = liveRun(runs, a.ticker)
   const saved = savedAnswer(a.ticker)
   const task = `Analyse ${a.symbol} (${a.name}) thoroughly: company and background, fundamentals, technicals, flow, ownership, `
     + 'corporate actions, sector and anything else that can change the plan. Run `python -m lemma stock ' + a.ticker
     + '` first and cite it; do not re-derive its numbers.'
-  const start = () => { if (bot) { startAnalyst(bot, a.ticker, task, a.as_of); bump((n) => n + 1) } }
+  const start = () => { if (bot) startAnalyst(bot, a.ticker, task, a.as_of) }
   const runBtn = (label: string, primary: boolean) => (
     <button type="button" className={`btn btn-sm ${primary ? 'btn-primary' : 'btn-quiet'}`} disabled={!bot} onClick={start}
       title={bot ? `Starts a paid run now. ${FORECAST}` : 'The Research Analyst bot is not loaded'}>{label}</button>

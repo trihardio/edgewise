@@ -115,7 +115,7 @@ def _tf(p: dict[str, Any]) -> str:
 
 def _closed(symbol: str, tf: str, start: float, now: float) -> pd.DataFrame:
     step = scan.TF_SECONDS[tf]
-    df = load_ohlcv(symbol, tf, (datetime.fromtimestamp(start, UTC) - timedelta(days=2)).strftime("%Y-%m-%d"))
+    df = exits.read(load_ohlcv, symbol, tf, (datetime.fromtimestamp(start, UTC) - timedelta(days=2)).strftime("%Y-%m-%d"))
     return df[(df.index + pd.Timedelta(seconds=step)) <= pd.Timestamp(now, unit="s", tz="UTC")]
 
 
@@ -152,7 +152,7 @@ def check(p: dict[str, Any], now: float, rules: dict[str, dict[str, Any]], fund_
     df = df[opens + step > p["opened"]]  # from the bar the fill was in
     ref = None
     if "regime" in rules and len(df):
-        b = load_ohlcv(REF[p["market"]][0], tf, (df.index[0] - pd.Timedelta(seconds=step * EMA * 4)).strftime("%Y-%m-%d"))
+        b = exits.read(load_ohlcv, REF[p["market"]][0], tf, (df.index[0] - pd.Timedelta(seconds=step * EMA * 4)).strftime("%Y-%m-%d"))
         b = pd.DataFrame({"c": b["close"], "e": b["close"].ewm(span=EMA, adjust=False).mean()}).reindex(df.index)
         ref = list(zip(b["c"], b["e"], strict=True))
     dist = p.get("dist") or abs(p["entry"] - p["init"]["stop"])

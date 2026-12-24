@@ -12,6 +12,8 @@
 .qm-gamma-grid { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--gap); align-items: stretch; }
 .qm-gamma-side { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); }
 .qm-gamma-side > .q-panel { display: flex; flex-direction: column; min-width: 0; }
+/* two lines kept free, so the full sentence shows and the plot does not move on hover */
+.qm-gamma-side .q-readout { min-height: 36px; white-space: normal; }
 .qm-gamma-side > .q-panel > .q-plot.is-grow { height: auto !important; min-height: var(--h); flex: 1 1 0; }
 .qm-gamma-lane { height: 26px; font-size: var(--text-xs); }
 .qm-gamma-play { display: flex; align-items: center; gap: var(--s3); margin-top: var(--s2); }

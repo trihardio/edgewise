@@ -159,7 +159,12 @@ function AiSummary({ data, symbol, hours, tz, now, onPick }: {
 }) {
   const q = useQuery<NewsAiSummary>(`news-ai:${symbol}:${hours}`, () => api.newsSummary(symbol, hours))
   const [again, setAgain] = useState(false)
-  const redo = async () => { setAgain(true); try { await api.newsSummary(symbol, hours, true) } finally { setAgain(false); q.refresh() } }
+  const [failed, setFailed] = useState<string | null>(null)
+  useEffect(() => setFailed(null), [symbol, hours])
+  const redo = async () => {
+    setAgain(true); setFailed(null)
+    try { await api.newsSummary(symbol, hours, true) } catch (e) { setFailed(e instanceof Error ? e.message : String(e)) } finally { setAgain(false); q.refresh() }
+  }
   const s = q.data
   return (
     <aside className="nw-digest arrive-fade" aria-label="Summary of all the news" aria-busy={!s && !q.error}>
@@ -175,6 +180,7 @@ function AiSummary({ data, symbol, hours, tz, now, onPick }: {
           Written by Haiku from {s.headlines_used} of {s.headlines_total ?? s.headlines_used} headlines (titles only, important first),{' '}
           {fmtDate(s.made_at, tz, true)}{s.cached ? ', saved copy' : ''}. Check the articles before acting.{' '}
           <button type="button" className="linklike" disabled={again} onClick={redo}>{again ? 'Rewriting…' : 'Rewrite now'}</button>
+          {failed ? <span role="alert"> It was not rewritten: {failed}</span> : null}
         </p>
       )}
       {data.digest && data.digest.stories.length > 0 && <Stories stories={data.digest.stories} now={now} onPick={onPick} />}

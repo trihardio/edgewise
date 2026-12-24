@@ -12,24 +12,19 @@ import { AppMenu } from '../components/AppMenu'
 import { Notifications } from '../components/Notifications'
 import { ago, tfLabel, tickerOf } from '../lib/format'
 import { setState, useStore } from '../lib/store'
-import { AlertDialog, alerts, AlertsPanel, markAlertsSeen, openAlertDialog, openAlertsPanel, unseenAlerts } from './AlertDialog'
+import { alerts, AlertsPanel, markAlertsSeen, openAlertDialog, openAlertsPanel, unseenAlerts } from './AlertDialog'
 import { condText } from './alerts'
 import { ChartSettingsDialog, openChartSettings } from './SettingsDialog'
 import { CompareDialog, openCompare } from './Compare'
-import { DeltaFlowDialog } from './DeltaFlowDialog'
 import { draw, redo, redoAt, undo, undoAt } from './drawings'
 import { BarsIcon } from './icons'
-import { IndicatorDialog } from './IndicatorDialog'
 import { LayoutMenu, NameDialog, TemplatesMenu } from './LayoutMenu'
 import { Menu } from './Menu'
 import { createStore, readJson, writeJson } from './mini'
 import { CHART_TYPES, INDICATORS, PANES, prefs, setDfp, setSmc, setVp, toggleIndicator, togglePane, type ChartType } from './prefs'
 import { openQuickSearch, QuickSearch } from './QuickSearch'
 import { replay, ReplayBar, exitReplay, startReplay } from './ReplayBar'
-import { SmcDialog } from './SmcDialog'
-import { StructureDialog } from './StructureDialog'
-import { chartHandle, setUi, toast, useUi } from './state'
-import { VolumeProfileDialog } from './VolumeProfileDialog'
+import { chartHandle, toast } from './state'
 import './topbar.css'
 
 const TYPE_ICON: Record<ChartType, ReactNode> = {
@@ -45,7 +40,7 @@ const FAV_KEY = 'terminal.favtfs.v1'
 const savedFavs = readJson(FAV_KEY)
 const favs = createStore<{ tfs: string[] | null }>(
   { tfs: Array.isArray(savedFavs) ? savedFavs.filter((x): x is string => typeof x === 'string') : null },
-  (s) => writeJson(FAV_KEY, s.tfs),
+  { key: FAV_KEY, pick: (s) => s.tfs },
 )
 
 function Check1({ on }: { on: boolean }) {
@@ -188,7 +183,7 @@ function Intervals({ tfs, tf }: { tfs: string[]; tf: string }) {
 }
 
 function UndoRedo() {
-  draw.use((s) => s.drawings); draw.use((s) => s.boxes); useStore((s) => s.plans); useStore((s) => s.symbol) // the stacks move with drawings, the position and the symbol
+  draw.use((s) => s.drawings); draw.use((s) => s.boxes); draw.use((s) => s.tvGone); useStore((s) => s.plans); useStore((s) => s.symbol) // the stacks move with drawings, the position and the symbol
   const canUndo = undoAt() > 0, canRedo = redoAt() > 0
   return (
     <>
@@ -204,7 +199,6 @@ export function TopBar({ meta, symbol, tf }: { meta: Meta; symbol: string; tf: s
   const inds = prefs.use((p) => p.indicators)
   const dfpOn = prefs.use((p) => p.dfp.on)
   const vpOn = prefs.use((p) => p.vp.on)
-  const dlg = useUi((u) => u.indDialog)
   const narrow = useNarrow()
   const smcOn = prefs.use((p) => p.smc.on)
   const panes = prefs.use((p) => p.panes)
@@ -283,13 +277,6 @@ export function TopBar({ meta, symbol, tf }: { meta: Meta; symbol: string; tf: s
       </button>
       <span className="tb-sep" />
       <UndoRedo />
-      <DeltaFlowDialog open={dlg === 'dfp'} onClose={() => setUi({ indDialog: null })} symbol={symbol} tf={tf} tz={meta.display_timezone} />
-      <VolumeProfileDialog open={dlg === 'vp'} onClose={() => setUi({ indDialog: null })} symbol={symbol} tf={tf} tz={meta.display_timezone} />
-      <SmcDialog open={dlg === 'smc'} onClose={() => setUi({ indDialog: null })} />
-      <StructureDialog open={dlg === 'structure'} onClose={() => setUi({ indDialog: null })} />
-      {/* every other indicator's settings: double-click its name in the chart legend */}
-      <IndicatorDialog id={dlg} tfs={meta.timeframes} onClose={() => setUi({ indDialog: null })} />
-      <AlertDialog />
       <AlertsPanel tz={meta.display_timezone} symbol={symbol} />
       <CompareDialog meta={meta} symbol={symbol} />
       <NameDialog />

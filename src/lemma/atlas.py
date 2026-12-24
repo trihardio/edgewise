@@ -15,6 +15,7 @@ request costs a stat walk.
 
 from __future__ import annotations
 
+import contextlib
 import hashlib
 import re
 import threading
@@ -88,8 +89,11 @@ def _sources(root: Path) -> Iterable[Path]:
 def signature(root: Path = ROOT) -> tuple[str, float]:
     """(digest of every source path with its mtime, newest mtime). A move or rename changes the digest even when the
     file count and the newest mtime stay the same."""
-    stats = sorted((p.as_posix(), p.stat().st_mtime_ns) for p in _sources(root) if p.exists())
-    digest = hashlib.blake2b(repr(stats).encode(), digest_size=16).hexdigest()
+    stats = []
+    for p in _sources(root):
+        with contextlib.suppress(OSError):  # not there, or deleted since the listing
+            stats.append((p.as_posix(), p.stat().st_mtime_ns))
+    digest = hashlib.blake2b(repr(sorted(stats)).encode(), digest_size=16).hexdigest()
     return digest, max((m for _, m in stats), default=0) / 1e9
 
 
@@ -104,7 +108,10 @@ def build(root: Path = ROOT) -> dict[str, Any]:
     metas: dict[str, dict[str, Any]] = {}
     for p in _notes(vault):
         rel = p.relative_to(vault)
-        text = p.read_text(encoding="utf-8", errors="replace")
+        try:
+            text = p.read_text(encoding="utf-8", errors="replace")
+        except OSError:  # deleted or renamed since the listing
+            continue
         try:
             meta, body = split_frontmatter(text)
         except yaml.YAMLError:  # a broken frontmatter still leaves the note and its links on the map
@@ -223,7 +230,11 @@ def build(root: Path = ROOT) -> dict[str, Any]:
             continue
         rel = p.relative_to(root).as_posix()
         try:
-            spec = yaml.safe_load(p.read_text(encoding="utf-8")) or {}
+            text = p.read_text(encoding="utf-8", errors="replace")
+        except OSError:  # deleted or renamed since the listing
+            continue
+        try:
+            spec = yaml.safe_load(text) or {}
         except yaml.YAMLError:
             spec = {}
         yid = f"strategy:{rel}"
@@ -232,7 +243,7 @@ def build(root: Path = ROOT) -> dict[str, Any]:
             yaml_names.setdefault(str(spec["name"]).strip().lower(), yid)
         g.node(yid, p.stem, "parietal", "strategy", rel, str(spec.get("name") or spec.get("description") or "")
                if isinstance(spec, dict) else "")
-        for f in set(IDENT.findall(p.read_text(encoding="utf-8", errors="replace"))) & fns:
+        for f in set(IDENT.findall(text)) & fns:
             g.edge(yid, f"dsl:{f}")
     for nid, meta in metas.items():
         y = (str(meta.get("yaml") or meta.get("code") or "").split() or [""])[0]

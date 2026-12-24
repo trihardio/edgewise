@@ -3,6 +3,7 @@
 // first) is extrapolated with the typical bar length.
 import type { ITimeScaleApi, Logical, Time } from 'lightweight-charts'
 import type { Candle, Market } from '../api'
+import { localParts } from '../lib/hours.ts' // with its extension so `node --test` (tests/geometry.test.ts) can load it
 import type { Box } from './drawings'
 
 /** Only a bar's opening time matters here, so the bars to come (withFuture) work like real ones. */
@@ -32,6 +33,34 @@ export function barAt(candles: Opens, t: number): number {
   let lo = 0, hi = candles.length - 1, ans = -1
   while (lo <= hi) { const mid = (lo + hi) >> 1; if (candles[mid].t <= t) { ans = mid; lo = mid + 1 } else hi = mid - 1 }
   return ans
+}
+
+/** The visible range once the bars changed. With the newest bar on screen it follows the new ones, like TradingView; scrolled
+ * back, the same bars stay where they are, however many were added before or after them. */
+export function keepView(prev: Opens, next: Opens, view: { from: number; to: number }) {
+  const end = prev.length - 1, anchor = Math.max(0, Math.min(end, Math.floor(view.from)))
+  const follow = view.to >= end && (next.at(-1)?.t ?? 0) > prev[end].t
+  const moved = follow ? next.length - prev.length : barAt(next, prev[anchor].t) - anchor
+  return { from: view.from + moved, to: view.to + moved }
+}
+
+/** Another symbol's close as known at each of the chart's bars: its last bar at or before that time, null before its first.
+ * Its own times never reach the chart: they would shift every bar index the drawings and the legend use. */
+export function closesAt(bars: Opens, other: readonly Pick<Candle, 't' | 'c'>[]): (number | null)[] {
+  let i = -1
+  return bars.map((b) => {
+    while (i + 1 < other.length && other[i + 1].t <= b.t) i++
+    return i < 0 ? null : other[i].c
+  })
+}
+
+/** When a running bar closes (unix s): a stock's daily bar with its session, its weekly bar with Friday's, any other after its whole length. */
+export function barClose(market: Market, open: number, secs: number): number {
+  const tz = market === 'idx' ? 'Asia/Jakarta' : market === 'us' ? 'America/New_York' : null
+  if (!tz || secs < 86_400) return open + secs
+  const day = Math.floor(open / 86_400), toFriday = secs > 86_400 ? (11 - ((day + 3) % 7)) % 7 : 0 // day 0 (1 Jan 1970) was a Thursday
+  const noon = (day + toFriday) * 86_400 + 43_200
+  return noon + (16 * 60 - localParts(tz, new Date(noon * 1000)).minutes) * 60 // both close at 16:00 (lib/sessions.ts)
 }
 
 /** Typical bar length in seconds: the median of the last 50 gaps, so weekends do not skew it. */

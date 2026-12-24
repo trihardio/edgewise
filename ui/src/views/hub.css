@@ -3,7 +3,7 @@
 
 /* the words stand on solid ground at the left; the range (components/Ridge.tsx) has the right to itself */
 .hub-lead { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 7fr); grid-template-rows: minmax(0, 1fr); height: 236px; background: var(--chrome); box-shadow: 0 0 0 1px var(--ground); overflow: clip; }
-.hub-copy { display: grid; align-content: center; justify-items: start; gap: 14px; padding: 0 var(--s4) 0 var(--s5); min-width: 0; z-index: 1; }
+.hub-copy { display: grid; align-content: center; justify-items: start; gap: 14px; padding: 0 var(--s4); min-width: 0; z-index: 1; }
 .hub-say h1 { font-size: 28px; line-height: 1.1; font-weight: 600; letter-spacing: -0.03em; }
 .hub-say p { margin-top: 6px; max-width: 64ch; font-size: 14px; line-height: 1.5; color: var(--text-2); text-wrap: pretty; }
 .hub-ask { display: flex; align-items: center; width: min(560px, 100%); height: 38px; background: var(--raised); box-shadow: inset 0 0 0 1px var(--line-strong); transition: box-shadow var(--fast) var(--ease); }
@@ -70,13 +70,19 @@
 .hub-odds p { display: flex; align-items: baseline; gap: 10px; color: var(--text-2); }
 .hub-odds p b { font-size: 34px; line-height: 1; font-weight: 500; letter-spacing: -0.04em; color: var(--text-1); }
 .hub-odds small { color: var(--mute); font-size: var(--text-sm); }
+.hub-later { display: grid; margin-top: 4px; border-top: 1px solid var(--line); }
+.hub-later > div { display: grid; grid-template-columns: minmax(0, 1fr) 5ch 24ch; gap: var(--s3); padding: 5px 0; border-bottom: 1px solid var(--line); font-size: var(--text-sm); }
+.hub-later > div:last-child { border-bottom: 0; }
+.hub-later dt { color: var(--text-2); }
+.hub-later dd { color: var(--mute); text-align: right; }
+.hub-later dd.num { color: var(--text-1); }
 .hub-meter { display: flex; gap: 2px; height: 6px; }
 .hub-meter i { background: var(--up); }
 .hub-meter i + i { flex: 1; background: var(--down); }
 .hub-quote { position: relative; flex: 1; display: flex; flex-wrap: wrap; align-items: baseline; align-content: start; gap: 4px 12px; min-height: 124px; padding: var(--s3) var(--s3) 72px; text-align: left; overflow: hidden; }
 .hub-quote:focus-visible { outline-offset: -2px; }
 .hub-quote > b { font-size: 28px; line-height: 1.1; font-weight: 500; letter-spacing: -0.04em; }
-.hub-spark { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 68px; }
+.hub-spark { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: calc(100% - 60px); }
 .markets-map { display: block; width: 100%; flex: 1; min-height: 250px; max-height: 340px; cursor: grab; touch-action: none; }
 .markets-map:active { cursor: grabbing; }
 

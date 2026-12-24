@@ -57,7 +57,7 @@ def world(monkeypatch, tmp_path):
     monkeypatch.setattr(broker, "_start_equity", lambda: {"crypto": 100_000.0})
     monkeypatch.setattr(brief, "DIR", tmp_path / "forwardtest")
     monkeypatch.setattr(brief, "_live", {})
-    monkeypatch.setattr(grade, "strategy_grades", list)
+    monkeypatch.setattr(grade, "kept_grades", list)
 
     def ledger(positions=(), trades=()):
         real = sum(t["pnl"] for t in trades)
@@ -267,7 +267,7 @@ def test_routes(world):
 
 def test_a_buy_stop_strategy_shows_how_many_of_its_orders_filled(monkeypatch):
     """A strategy entered on a buy stop (D-165): an order that runs out is no trade, so the brief says how many filled."""
-    monkeypatch.setattr(grade, "strategy_grades", list)
+    monkeypatch.setattr(grade, "kept_grades", list)
     monkeypatch.setattr(brief, "backtest_of", lambda *a: {"expectancy_r": 0.5, "symbol": "x", "trades": 99})
     monkeypatch.setattr(brief, "strategy_file", lambda s: {"exists": True, "status": None, "status_note": None,
                                                            "summary": None, "bars": None})
@@ -287,3 +287,17 @@ def test_a_buy_stop_strategy_shows_how_many_of_its_orders_filled(monkeypatch):
                                                            "summary": None, "bars": None})
     (plain,) = brief._strategies([t(2, "market", 1.0)], [], {}, {}, at(20), [])
     assert plain["stop_fills"] is None
+
+
+def test_a_day_stays_ready_after_the_week_and_a_finished_one_never_waits(world, monkeypatch):
+    _, ledger, _ = world
+    ledger(trades=[trade("aaa", at(27, 10), at(27, 12), 110.0)])
+    built = []
+    real = brief.build
+    monkeypatch.setattr(brief, "build", lambda period, *a, **k: built.append(period) or real(period, *a, **k))
+    for period in ("day", "week", "day", "week"):
+        assert brief.get(period, now=at(27, 13))["final"] is False
+    assert built == ["day", "week"]
+    brief.tick(at(28, 0, 5))
+    monkeypatch.setattr(brief, "_lock", None)  # held while a brief is made: a saved one is read without it
+    assert brief.get("day", "2026-11-27", now=at(28, 9))["final"] is True

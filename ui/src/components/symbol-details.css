@@ -34,7 +34,7 @@
 .sd-where { font-size: var(--text-sm); }
 .sd-last { display: flex; align-items: baseline; gap: 6px; }
 .sd-last b { font: 600 var(--figure-lead) / 1.1 var(--font-num); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
-.sd-last span { font-size: var(--text-sm); }
+.sd-last > span { font-size: var(--text-sm); }
 .sd-chg { font-size: var(--text-lg); }
 .sd-chg span { margin-left: var(--s2); }
 .sd-open { display: flex; align-items: center; gap: 6px; font-size: var(--text-sm); color: var(--text-2); }

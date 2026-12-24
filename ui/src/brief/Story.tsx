@@ -15,7 +15,7 @@ function Levels({ rows }: { rows: BriefLevel[] }) {
         <th scope="col">Close beyond it tomorrow</th><th scope="col">Within 5 sessions</th></tr></thead>
       <tbody>{rows.map((g) => (
         <tr key={`${g.side}${g.price}`}>
-          <th scope="row" className="bf-left"><span className="num">{fmtNum(g.price, 0)}</span> <span className="mute">{g.side}</span></th>
+          <th scope="row" className="bf-left bf-level"><span className="num">{fmtNum(g.price, 0)}</span> <span className="mute">{g.side}</span></th>
           <td className={`num ${g.pct > 0 ? 'up' : 'dn'}`}>{pct(g.pct)}</td>
           <td className="bf-left">{g.kinds.join(' + ')}{g.methods > 1 ? <> <Chip>{g.methods} methods</Chip></> : null}</td>
           <td className="num">{rate(g.reach_1d)}</td><td className="num">{rate(g.reach_5d)}</td>

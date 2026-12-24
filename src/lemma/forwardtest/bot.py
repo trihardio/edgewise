@@ -90,6 +90,8 @@ from lemma.screener import limits, scan
 from lemma.screener.hunt import asset
 
 log = logging.getLogger(__name__)
+_shown = threading.local()  # past_broken: the account files that could not be used, and the last one read
+BROKEN = "Its account file could not be read"
 ROOT = broker.ROOT
 DIR = ROOT / "data" / "portfolio" / "forward-bot"
 LEDGER = broker.STORE
@@ -166,10 +168,19 @@ def _dir(market: str = "crypto") -> Path:
 
 
 def _read(name: str, default: dict[str, Any], market: str = "crypto") -> dict[str, Any]:
+    broken = getattr(_shown, "broken", None)
+    if broken is not None:  # inside `past_broken`
+        _shown.last = (market, name)
+        if _shown.last in broken:
+            return {**default, "error": broken[_shown.last]}
     try:
         data = json.loads((_dir(market) / name).read_text(encoding="utf-8"))
-    except (OSError, ValueError):
+    except FileNotFoundError:
         return dict(default)
+    except (OSError, ValueError):
+        if name in ("settings.json", "state.json"):  # these rebuild themselves
+            return dict(default)
+        raise  # an account: read as blank, the next tick would write the blank one over it
     return {**default, **data} if isinstance(data, dict) else dict(default)
 
 
@@ -179,6 +190,24 @@ def _write(name: str, data: dict[str, Any], market: str = "crypto") -> None:
     tmp = d / f"{name}.{uuid.uuid4().hex[:8]}.tmp"
     tmp.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
     os.replace(tmp, d / name)
+
+
+def past_broken(status: Callable[[], Any]) -> Any:
+    """status() for the screen. An account file it fails on is read as a blank account with the reason as its `error`, so
+    one broken file is one row with an error and not a page that does not load. Never for a tick: that would write the
+    blank account over the real one."""
+    broken: dict[tuple[str, str], str] = {}
+    _shown.broken, _shown.last = broken, None
+    try:
+        while True:
+            try:
+                return status()
+            except Exception as e:  # shown on the account's row
+                if _shown.last is None or _shown.last in broken:
+                    raise
+                broken[_shown.last] = f"{BROKEN} ({type(e).__name__}: {str(e)[:100]})"
+    finally:
+        _shown.broken = None
 
 
 @contextlib.contextmanager
@@ -812,10 +841,10 @@ def status(market: str = "crypto") -> dict[str, Any]:
         "open": {"positions": len(pos), "orders": len(orders),
                  "risk_pct": round(100 * total / (equity["start"] + equity["realized"]), 2)},
         "runs": st.get("runs") or [],
-        "options": options.status() if market == "crypto" else None,  # V36 condor on paper, D-188
-        "lit_nq": lit_nq.status() if market == "crypto" else None,  # LIT NQ on paper, D-198 (runs under crypto Play)
-        "flow_book": flow_book.status() if market == "crypto" else None,  # hedged long/short book, round 17
-        "trend_book": trend_book.status() if market == "crypto" else None,  # trend on major coins, unpassed, D-217
+        "options": past_broken(options.status) if market == "crypto" else None,  # V36 condor on paper, D-188
+        "lit_nq": past_broken(lit_nq.status) if market == "crypto" else None,  # LIT NQ on paper, D-198 (runs under crypto Play)
+        "flow_book": past_broken(flow_book.status) if market == "crypto" else None,  # hedged long/short book, round 17
+        "trend_book": past_broken(trend_book.status) if market == "crypto" else None,  # trend on major coins, unpassed, D-217
         "books": books.live(market)}  # the survivors of round 19 (D-220) and later; crypto also lists the US books
 
 

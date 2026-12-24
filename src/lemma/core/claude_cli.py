@@ -537,6 +537,58 @@ def stop_run(run_id: str) -> bool:
     return True
 
 
+# Runs started from the app. A thread of ours owns each one and keeps its events, so a run goes on when the page is
+# reloaded or closed, and the page picks it up again from the list (2026-12-24). Only Stop, or the end of the app, cuts it.
+LIVE: dict[str, dict[str, Any]] = {}
+LIVE_KEEP_S = 900  # a finished run stays this long, for a page that was away when it ended
+
+
+def start_live(bot_id: str, task: str) -> str:
+    """Start a bot run that belongs to the server and return its key for `live_events`."""
+    now = time.time()
+    for k in [k for k, r in list(LIVE.items()) if r["ended"] and now - r["ended"] > LIVE_KEEP_S]:
+        LIVE.pop(k, None)
+    key = uuid.uuid4().hex[:12]
+    run: dict[str, Any] = {"bot": bot_id, "task": task, "started": now, "ended": None, "events": []}
+    LIVE[key] = run
+
+    def add(ev: dict[str, Any]) -> None:
+        run["events"].append({**ev, "t": int(time.time() * 1000)})
+
+    def work() -> None:
+        try:
+            for ev in stream_bot(bot_id, task, report=True):
+                add(ev)
+        except Exception as e:  # noqa: BLE001 - a run must end with an event the UI can show, never a silent cut
+            add({"type": "error", "status": 500, "message": f"The run broke on the server ({type(e).__name__}: "
+                                                            f"{str(e)[:200]}). The backend log has the details."})
+        finally:
+            run["ended"] = time.time()
+
+    threading.Thread(target=work, daemon=True, name=f"bot-run-{bot_id}").start()
+    return key
+
+
+def live_events(key: str, after: int = 0) -> dict[str, Any] | None:
+    """What a live run did after its first `after` events, and whether it is over. None for an unknown key."""
+    run = LIVE.get(key)
+    if run is None:
+        return None
+    ended = run["ended"] is not None  # read first: an event that lands in between is then sent with the next question
+    return {"events": run["events"][after:], "ended": ended}
+
+
+def live_runs() -> list[dict[str, Any]]:
+    """The runs still going, oldest first."""
+    return [{"key": k, "bot": r["bot"], "task": r["task"], "started": r["started"]} for k, r in list(LIVE.items()) if not r["ended"]]
+
+
+def stop_all() -> None:
+    """The app is closing: no Claude process may outlive it."""
+    for run_id in list(RUNS):
+        stop_run(run_id)
+
+
 def _company_docs(symbol: str, stop: threading.Event) -> Iterator[dict[str, Any]]:
     """The company's own documents (research/company_docs.py) as a Desk step: a `doc` event per page as it is read, with
     its marked lines, so the live view draws the real text."""

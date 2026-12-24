@@ -19,8 +19,8 @@ setup:           ## create .venv and install everything
 basepy:
 	@echo $(BASEPY)
 
-# Reloads only on `make api-reload`, not on every save: a reload waits for every running request, so a tab's save
-# during a bot run or a scan froze the whole API (16.9 s behind a 20 s request in a test, 2026-12-04).
+# Reloads only on `make api-reload`, not on every save: a reload waits for running requests, so a tab's save during a scan
+# froze the whole API (16.9 s behind a 20 s request in a test, 2026-12-04). It waits 5 s at most, then drops them.
 api:             ## start the API at http://127.0.0.1:8000 (docs at /docs); picks up code changes on `make api-reload`
 	@# One owner for :8000: when the launchd agent (make api-service) already runs it, the VS Code task stops here.
 	@# One shell for check and start: an `exit` on its own recipe line would only end that line's shell.
@@ -28,11 +28,15 @@ api:             ## start the API at http://127.0.0.1:8000 (docs at /docs); pick
 		echo "The API already answers on :8000 (make api-service keeps it up); make api-reload loads new code."; \
 	else \
 		mkdir -p data/cache/reload && \
-		PYTHONPATH=src $(PY) -m uvicorn lemma.api.app:app --host 127.0.0.1 --port 8000 --reload --reload-dir data/cache/reload \
+		PYTHONPATH=src $(PY) -m uvicorn lemma.api.app:app --host 127.0.0.1 --port 8000 --timeout-graceful-shutdown 5 --reload --reload-dir data/cache/reload \
 			--reload-exclude '*.py' --reload-include api.reload; \
 	fi
 
 api-reload:      ## restart `make api` so it runs the current code (do it once a backend change is finished)
+	@# A reload ends this backend's bot runs and Improve jobs, so it waits for them (up to 30 minutes, the longest a run may take).
+	@for i in $$(seq 360); do \
+		n=$$(curl -fsS -m 5 http://127.0.0.1:8000/api/bots/live 2>/dev/null | grep -o '"key"' | wc -l | tr -d ' '); \
+		[ "$${n:-0}" = 0 ] && break; [ $$i = 1 ] && echo "Waiting for $$n bot run(s) or Improve job(s) to finish first."; sleep 5; done
 	@mkdir -p data/cache/reload && date > data/cache/reload/api.reload && echo "make api reloads now (if it runs with this Makefile's flags)"
 
 api-service:     ## keep `make api` up from login on, also with VS Code closed (launchd; log ~/Library/Logs/lemma-api.log)

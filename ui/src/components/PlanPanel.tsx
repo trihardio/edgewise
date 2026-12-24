@@ -2,7 +2,7 @@
 // The long/short tools on the chart draw into this draft. The full form is the Plan view; nothing here sends an order.
 import { memo, useRef } from 'react'
 import type { Plan } from '../api'
-import { fmtNum, fmtPrice, fmtQty, fmtR, marketOf, tickerOf } from '../lib/format'
+import { fmtNum, fmtQty, fmtR, marketOf, tickerOf } from '../lib/format'
 import { usePlan } from '../lib/plan'
 import { setPlan, setState } from '../lib/store'
 import { Seal, Segmented, Skeleton, Term } from './ui'
@@ -71,7 +71,7 @@ function PlanPanelImpl({ symbol }: { symbol: string }) {
           <div className="kv"><span>How much to buy or sell</span><b className="num">{fmtQty(plan.qty)} {unitOf(symbol, plan)}</b></div>
           <div className="kv">
             <span>You lose if wrong, fees in</span>
-            <b className="num">{equity > 0 ? fmtNum((plan.loss_at_stop / equity) * 100, 2) + '% · ' : ''}{fmtPrice(symbol, plan.loss_at_stop)} {plan.currency}</b>
+            <b className="num">{equity > 0 ? fmtNum((plan.loss_at_stop / equity) * 100, 2) + '% · ' : ''}{fmtNum(plan.loss_at_stop, marketOf(symbol) === 'idx' ? 0 : 2)} {plan.currency}</b>
           </div>
           {d.targets.length > 1 && plan.targets.slice(1).map((t, i) => (
             <div className="kv" key={i}><span>Target {i + 2}</span><b className="num">{fmtR(t.rr, 1)}</b></div>

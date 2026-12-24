@@ -6,7 +6,7 @@ import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } f
 import { DASHES, PALETTE, hexOf, mapTv, parseColor, withAlpha, type Dash, type Style, type StyleKey } from './drawstyle'
 import { usePresence } from '../components/ui'
 import { deleteTemplate, saveTemplate, templates, type SavedTemplate } from './drawings'
-import { createStore, readJson, writeJson } from './mini'
+import { createStore, readJson } from './mini'
 import { TV_DEFAULTS, TV_TEMPLATES } from './tvpresets'
 
 /** A button that opens a non-modal panel under it (native popover: Esc and a click outside close it). */
@@ -58,7 +58,7 @@ export function Pop({ trigger, label, title, className, panelClass, children }: 
 const RECENT_KEY = 'terminal.drawcolors.v1'
 const recent = createStore<{ list: string[] }>(
   { list: ((readJson(RECENT_KEY) as string[] | null) ?? []).filter((c) => typeof c === 'string' && parseColor(c) !== null).slice(0, 10) },
-  (s) => writeJson(RECENT_KEY, s.list),
+  { key: RECENT_KEY, pick: (s) => s.list },
 )
 const remember = (hex: string) => recent.set({ list: [hex, ...recent.get().list.filter((c) => c !== hex)].slice(0, 10) })
 const ALL_SWATCHES = new Set(PALETTE.flat())

@@ -626,7 +626,12 @@ def _prune(now: float) -> None:
 
 def _loop() -> None:
     while True:
-        state = tick()
+        try:
+            state = tick()
+        except Exception:  # its settings could not be read (three times so far: too many open files): the thread must not end
+            log.exception("crypto brief look failed")
+            time.sleep(60)
+            continue
         time.sleep(config()["schedule"]["retry_minutes"] * 60 if state == "failed" else 30)
 
 

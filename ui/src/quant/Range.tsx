@@ -64,7 +64,9 @@ function Table({ r }: { r: QuantRange }) {
     () => api.quant.rangeSize({ asset: r.key, equity, stop_pct: stopPct, risk_pct: riskPct, contract: spec?.symbol }))
   const last = useRef<RangeSize | undefined>(undefined)
   if (q.data) last.current = q.data
-  const s = ready ? q.data ?? last.current : undefined // the previous answer stays up while the next one loads
+  // the previous answer stays up while the next one loads, but never another asset's or contract's, and not after a failure
+  const kept = !q.error && last.current?.key === r.key && last.current.contract === (spec?.symbol ?? null) ? last.current : undefined
+  const s = ready ? q.data ?? kept : undefined
   const cur = CUR[market]
   const dp = spec && spec.step < 1 ? 4 : 0
   const size = (qty: number) => (spec ? fmtNum(qty, dp) : `${cur}${money(qty * r.close)}`)
@@ -82,7 +84,7 @@ function Table({ r }: { r: QuantRange }) {
           <input className="input num" inputMode="decimal" value={stopStr} onChange={(e) => setStop(e.target.value)} /></label>
         {r.contracts.length > 1 && <Pick options={r.contracts.map((c, i) => ({ key: i, label: c.symbol }))} value={ci} onChange={setCi} label="Contract" />}
       </div>
-      {q.error && <p className="q-note" role="alert">{q.error.message}</p>}
+      {q.error && <p className="q-note" role="alert">{q.error.message} <button type="button" className="btn btn-quiet btn-sm" onClick={q.refresh}>Try again</button></p>}
       {s && s.risk_pct_asked > s.risk_pct_used && <p className="q-note" role="alert">{fmtNum(s.risk_pct_asked, 2)}% is above the {fmtNum(s.risk_per_trade_pct, 2)}% limit in
         config/risk.yaml, so the table uses {fmtNum(s.risk_pct_used, 2)}%.</p>}
       {s && mid && mid.qty === 0 && <p className="q-note" role="alert">{mid.qty_by_cap < mid.qty_by_risk
@@ -100,7 +102,7 @@ function Table({ r }: { r: QuantRange }) {
             <td>{size(row.qty_by_risk)}</td>
             <td className={row.qty < row.qty_by_risk ? 'dn' : ''} title={row.qty < row.qty_by_risk ? `The ${fmtNum(s.max_position_pct, 0)}% position cap in config/risk.yaml allows ${size(row.qty_by_cap)}` : undefined}>{size(row.qty)}</td>
             <td>{cur}{money(row.risk_amount)}</td><td>{fmtNum(row.position_pct, 1)}%</td></tr>))
-          : <tr><td colSpan={8} className="mute">{ready ? 'Sizing…' : 'Enter equity and a stop % (up to 500) to size the trade'}</td></tr>}</tbody>
+          : <tr><td colSpan={8} className="mute">{ready ? (q.error && !q.loading ? 'Not sized' : 'Sizing…') : 'Enter equity and a stop % (up to 500) to size the trade'}</td></tr>}</tbody>
       </table>
       <More label="How the sizes are worked out">
         <p>The stop % is your assumption, not a model output. Size = risk amount ÷ (stop points × {spec ? `${cur}${fmtNum(spec.per_point, 0)} a point` : 'value per point'}),
@@ -126,7 +128,7 @@ export function RangePanel() {
           <div className="q-forecast">
             <div>
               <p className="q-lead"><b className="figure num">{fmtNum(r.median.points, 0)} pts</b>
-                <span>{r.name}, session {r.for_date}: median range {pctOf(r.median.pct)}; 80% band {fmtNum(r.band80.low_points, 0)} to {fmtNum(r.band80.high_points, 0)} pts
+                <span>{r.name}, {r.key === 'BTC' ? `session ${r.for_date}` : 'next session'}: median range {pctOf(r.median.pct)}; 80% band {fmtNum(r.band80.low_points, 0)} to {fmtNum(r.band80.high_points, 0)} pts
                   ({pctOf(r.band80.low_pct)}–{pctOf(r.band80.high_pct)}){' '}
                   <Info label="Last session and method">Last finished session {r.last_bar} ranged {fmtNum(r.today.points, 0)} pts ({pctOf(r.today.pct)})
                     {r.iv ? `; ${r.iv.symbol.replace('^', '')} ${fmtNum(r.iv.value, 1)}` : ''}.<br />Direction is nearly unforecastable; size is not, because volatility clusters.
@@ -135,7 +137,7 @@ export function RangePanel() {
               <Table r={r} />
             </div>
             <div>
-              <Readout>Better than "tomorrow = today", out of sample since {r.oos.first} ({fmtNum(r.oos.n_oos, 0)} sessions)</Readout>
+              <Readout>Better than "tomorrow = today", on {fmtNum(r.oos.n_oos, 0)} unseen sessions since {r.oos.first}</Readout>
               <BarChart h={190} fmt={(v) => `${fmtNum(v, 0)}%`} label="Reduction in average range error versus the naive forecast"
                 bars={shown.map((m) => ({ label: m.label, value: 100 * stat(m.key).gain, cls: m.key === r.model ? 'is-up' : 'is-s1' }))}
                 idle="Hover a bar for its error against copying today's range" tip={(i) => {

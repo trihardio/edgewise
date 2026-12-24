@@ -5,6 +5,8 @@ import type { Market, ScanKind, ScreenerGroup, Side } from '../api'
 export type View = 'hub' | 'world' | 'home' | 'chart' | 'heatmap' | 'screener' | 'brief' | 'news' | 'insider' | 'tests' | 'plan' | 'desk' | 'atlas'
 export const VIEWS: View[] = ['hub', 'world', 'home', 'chart', 'heatmap', 'screener', 'brief', 'news', 'insider', 'tests', 'plan', 'desk', 'atlas']
 
+export type BriefPage = 'brief' | 'crypto' | 'week' | 'stock' | 'coin'
+
 /** A trade plan as typed. Numbers stay strings until they are sent to /api/plan. */
 export interface PlanDraft {
   side: Side
@@ -51,33 +53,38 @@ export interface State {
   scanFocus: ScanFocus | null
   scanMarket: string // the popup's last chosen market and kind (Intraday, Swing or Pumps), as labelled there; saved
   scanKind: string
+  briefPage: BriefPage // the Brief's open tab, and the stock and coin last read there; saved
+  briefStock: string // IDX code, like BBRI
+  briefCoin: string // a symbol, like BINANCE:BTCUSDT
   explain: boolean // Explain mode: plain sentences under panel headings, and marked words with a definition (D-216); saved
   theoOpen: boolean // Pip's panel; not saved
   theoAsk: string | null // a question typed somewhere else (the hub), for Pip to answer; not saved
 }
 
 const KEY = 'terminal.v1'
-// `view` is not saved: the app always opens on the hub.
-const SAVED: (keyof State)[] = ['symbol', 'tf', 'plans', 'equity', 'strategy', 'backtestId', 'extraSymbols', 'hiddenSymbols', 'briefOff', 'scanMarket', 'scanKind', 'explain']
+// `view` is kept for this window only: a reload comes back to the same screen, a new start opens on the hub.
+const VIEW_KEY = 'lemma.view'
+const SAVED: (keyof State)[] = ['symbol', 'tf', 'plans', 'equity', 'strategy', 'backtestId', 'extraSymbols', 'hiddenSymbols', 'briefOff', 'scanMarket', 'scanKind',
+  'briefPage', 'briefStock', 'briefCoin', 'explain']
+// What two open windows of the app share while both run. The rest (symbol, tabs, choices) is what each window is looking at.
+const SHARED = ['plans', 'equity', 'extraSymbols', 'hiddenSymbols', 'briefOff', 'explain'] as const
 
 const defaults: State = {
   view: 'hub', symbol: 'BINANCE:BTCUSDT', tf: '4h', searchOpen: false, searchAdd: false, searchReplace: null, shortcutsOpen: false,
   plans: {}, equity: { idx: '', us: '', crypto: '', forex: '', commodity: '' }, strategy: null, backtestId: null, extraSymbols: [], hiddenSymbols: [], briefOff: [],
-  scanOpen: false, scanFocus: null, scanMarket: 'Crypto', scanKind: 'Swing', explain: true, theoOpen: false, theoAsk: null,
+  scanOpen: false, scanFocus: null, scanMarket: 'Crypto', scanKind: 'Swing',
+  briefPage: 'brief', briefStock: 'BBRI', briefCoin: 'BINANCE:BTCUSDT', explain: true, theoOpen: false, theoAsk: null,
 }
 
+const stored = (): Partial<State> => {
+  try { return JSON.parse(localStorage.getItem(KEY) ?? '{}') ?? {} } catch { return {} } // blocked or damaged storage: nothing saved
+}
 function load(): State {
-  try {
-    const raw = localStorage.getItem(KEY)
-    if (!raw) return defaults
-    const saved = JSON.parse(raw)
-    // `equity` is merged one level down: state saved before forex and commodities existed has no key for them, and
-    // reading `equity.commodity` then broke the chart's plan panel and the Plan tab (2026-11-24)
-    return { ...defaults, ...saved, equity: { ...defaults.equity, ...(saved?.equity ?? {}) },
-      view: defaults.view, searchOpen: false, searchAdd: false, searchReplace: null, shortcutsOpen: false, scanOpen: false, scanFocus: null }
-  } catch {
-    return defaults // private window or blocked storage: run without persistence
-  }
+  const saved = stored()
+  // `equity` is merged one level down: state saved before forex and commodities existed has no key for them, and
+  // reading `equity.commodity` then broke the chart's plan panel and the Plan tab (2026-11-24)
+  return { ...defaults, ...saved, equity: { ...defaults.equity, ...(saved.equity ?? {}) },
+    view: defaults.view, searchOpen: false, searchAdd: false, searchReplace: null, shortcutsOpen: false, scanOpen: false, scanFocus: null }
 }
 
 /** Nothing was ever saved here and no link asked for a screen: someone's first look at the app. */
@@ -87,15 +94,31 @@ let state = load()
 // `#home`, `#chart`, `#heatmap`, `#news`, `#tests`, `#plan`, `#desk` open straight on that view (handy for links and screenshots).
 const hashView = location.hash.slice(1) as View
 if (VIEWS.includes(hashView)) state = { ...state, view: hashView }
+else try {
+  const last = sessionStorage.getItem(VIEW_KEY) as View
+  if (VIEWS.includes(last)) state = { ...state, view: last }
+} catch { /* blocked storage, or the tests: the hub */ }
 const listeners = new Set<() => void>()
 
 export function setState(patch: Partial<State> | ((s: State) => Partial<State>)) {
+  const was = state
   state = { ...state, ...(typeof patch === 'function' ? patch(state) : patch) }
-  try {
-    localStorage.setItem(KEY, JSON.stringify(Object.fromEntries(SAVED.map((k) => [k, state[k]]))))
+  if (state.view !== was.view) try { sessionStorage.setItem(VIEW_KEY, state.view) } catch { /* the next reload opens the hub */ }
+  try { // only what changed goes over the saved copy: another window may have saved its own changes there
+    const changed = SAVED.filter((k) => state[k] !== was[k]).map((k) => [k, state[k]])
+    localStorage.setItem(KEY, JSON.stringify({ ...stored(), ...Object.fromEntries(changed) }))
   } catch { /* storage unavailable: state still works for this session */ }
   listeners.forEach((l) => l())
 }
+
+// Another window saved something: take over what windows share. The optional call is for the tests: Node has no window.
+globalThis.addEventListener?.('storage', (e) => {
+  if (e.key !== KEY || !e.newValue) return
+  const saved = load(), changed = SHARED.filter((k) => JSON.stringify(saved[k]) !== JSON.stringify(state[k]))
+  if (!changed.length) return
+  state = { ...state, ...Object.fromEntries(changed.map((k) => [k, saved[k]])) }
+  listeners.forEach((l) => l())
+})
 
 export const getState = () => state
 

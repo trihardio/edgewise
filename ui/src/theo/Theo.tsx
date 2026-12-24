@@ -8,7 +8,7 @@ import { api, ApiError } from '../api'
 import { DeskMarkdown } from '../components/DeskMarkdown'
 import { usePresence } from '../components/ui'
 import { StepList } from '../desk/Activity'
-import { applyEvent, current, finishAll, inWords } from '../desk/live'
+import { applyEvent, current, finishAll, inWords, type LiveEvent } from '../desk/live'
 import { AnswerView } from '../desk/Report'
 import { parseAnswer } from '../desk/answer'
 import { useElapsed, type Run } from '../desk/runs'
@@ -28,6 +28,13 @@ const WIDE = 980
 const CONTEXT_TURNS = 3 // earlier answers sent with a new question, so "and gold?" makes sense
 const CONTEXT_CHARS = 1200 // of each earlier answer's text (the chart block is left out)
 const POS_KEY = 'lemma.theo.panelPos' // where Rassam put the panel and how big (asked 2026-12-21 and 2026-12-22); none = docked at the right
+const CHAT_KEY = 'lemma.theo.chat' // this window's chat, so a reload keeps it; a question still being answered is followed again
+function storedChat(): Run[] {
+  try {
+    const turns = JSON.parse(sessionStorage.getItem(CHAT_KEY) ?? '[]') as Run[]
+    return turns.map((t) => (t.status === 'running' && !t.live ? { ...t, status: 'error', error: 'The page was reloaded before this question was sent. Ask it again.' } : t))
+  } catch { return [] }
+}
 const room = (): Room => ({ // the bar on top is the app's, or the chart's toolbar: the panel never goes above it
   w: window.innerWidth, h: window.innerHeight, top: (document.querySelector('.site, .cv-top')?.getBoundingClientRect().bottom ?? 0) + 4,
 })
@@ -87,7 +94,7 @@ export default function Theo() {
     setState({ theoOpen: false })
     document.querySelector<HTMLElement>('[aria-controls="theo-panel"]')?.focus()
   }
-  const [turns, setTurns] = useState<Run[]>([])
+  const [turns, setTurns] = useState<Run[]>(storedChat)
   const [draft, setDraft] = useState('')
   const stage = usePresence(open, 180)
   const scroller = useRef<HTMLDivElement>(null)
@@ -95,6 +102,7 @@ export default function Theo() {
   const panel = useRef<HTMLElement>(null)
   const [box, setBox] = useState<Box | null>(storedBox) // null = docked
   const [before, setBefore] = useState<{ box: Box | null } | null>(null) // set while wide: what Narrower goes back to
+  const resumed = useRef(false)
   const [, redraw] = useState(0)
   useEffect(() => { // the box is fitted to the window as it is drawn, so a bigger window gives back the size he chose
     const again = () => redraw((n) => n + 1)
@@ -168,24 +176,38 @@ export default function Theo() {
     const task = taskFor(turns, q)
     setTurns((ts) => [...ts, run])
     setDraft('')
+    track(run.key, (on) => api.runBotStream(BOT, task, on))
+  }
+
+  function track(key: number, stream: (on: (ev: LiveEvent) => void) => Promise<void>) {
     let ended = false
-    const fail = (error: string, hint = '') => patch(run.key, (r) => ({ status: 'error', error, hint, steps: finishAll(r.steps, Date.now()) }))
-    api.runBotStream(BOT, task, (ev) => {
-      const now = Date.now()
-      if (ev.type === 'start') patch(run.key, () => ({ runId: ev.run_id }))
+    const fail = (error: string, hint = '') => patch(key, (r) => ({ status: 'error', error, hint, steps: finishAll(r.steps, Date.now()) }))
+    stream((ev) => {
+      const now = ev.t ?? Date.now()
+      if (ev.type === 'live') patch(key, () => ({ live: ev.key }))
+      else if (ev.type === 'start') patch(key, () => ({ runId: ev.run_id }))
       else if (ev.type === 'result') {
         ended = true
-        if (ev.ok) patch(run.key, (r) => ({ status: 'done', result: ev.result, duration: ev.duration_s, steps: finishAll(r.steps, now) }))
+        if (ev.ok) patch(key, (r) => ({ status: 'done', result: ev.result, duration: ev.duration_s, steps: finishAll(r.steps, now) }))
         else fail(ev.result || `${NAME} finished without an answer.`)
       } else if (ev.type === 'error') {
         ended = true
         fail(ev.message, ev.status === 499 ? '' : 'Try again. If it repeats, check that `claude` is logged in (run `claude` once in Terminal).')
-      } else patch(run.key, (r) => ({ steps: applyEvent(r.steps, ev, now) }))
+      } else patch(key, (r) => ({ steps: applyEvent(r.steps, ev, now) }))
     }).then(
       () => { if (!ended) fail(`The run ended before ${NAME} answered.`) },
       (e) => fail(e instanceof Error ? e.message : String(e), e instanceof ApiError && e.status === 0 ? 'Start the backend with `make api`.' : ''),
     )
   }
+
+  useEffect(() => { // after a reload: go on with the question that was being answered
+    if (resumed.current) return
+    resumed.current = true
+    for (const t of turns) if (t.status === 'running' && t.live) track(t.key, (on) => api.followRun(t.live!, on))
+  }, []) // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    try { sessionStorage.setItem(CHAT_KEY, JSON.stringify(turns.slice(-20).map((t) => ({ ...t, steps: [], stopping: undefined })))) } catch { /* full or blocked: the chat lives until the next reload */ }
+  }, [turns])
 
   useEffect(() => { // a question typed on another screen (the hub's box); while an answer is running it waits in the box here
     if (!asked) return

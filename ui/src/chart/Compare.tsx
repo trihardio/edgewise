@@ -1,24 +1,56 @@
 // Compare symbols (TradingView's "Compare or add symbol"): other symbols drawn over the chart as lines, saved under
-// terminal.compare.v1. This file only keeps the list and the picker; PriceChart draws each one as a percent-change line.
+// terminal.compare.v1. This file keeps the list, their bars and the picker; PriceChart draws each one as a percent-change line.
 import { X } from 'lucide-react'
-import { useEffect, useState, type KeyboardEvent } from 'react'
-import { api, useQuery, type Meta } from '../api'
+import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
+import { api, fetchCached, useQuery, type Candle, type Meta } from '../api'
 import { searchOptions } from '../components/SymbolSearch'
 import { tickerOf } from '../lib/format'
 import { useStore } from '../lib/store'
 import { Dialog } from './Dialog'
-import { createStore, readJson, writeJson } from './mini'
-import { venueOf, watchOrder } from './state'
+import { createStore, readJson } from './mini'
+import { candleKey, joinBars, loadCandles, loadOlder, slideBars, toast, venueOf, watchOrder } from './state'
 
 const KEY = 'terminal.compare.v1'
 const MAX = 5
 const load = () => { const v = readJson(KEY); return Array.isArray(v) ? [...new Set(v.filter((x): x is string => typeof x === 'string' && !!x))].slice(0, MAX) : [] }
-export const compare = createStore<{ symbols: string[]; open: boolean }>({ symbols: load(), open: false }, (s) => writeJson(KEY, s.symbols))
+export const compare = createStore<{ symbols: string[]; open: boolean }>({ symbols: load(), open: false }, { key: KEY, pick: (s) => s.symbols })
 
 export const setCompare = (symbols: string[]) => compare.set({ symbols: [...new Set(symbols)].slice(0, MAX) })
 export const addCompare = (s: string) => setCompare([...compare.get().symbols, s])
 export const removeCompare = (s: string) => setCompare(compare.get().symbols.filter((x) => x !== s))
 export const openCompare = () => compare.set({ open: true })
+
+/** Each compared symbol's bars, by candleKey: loaded with every new answer the chart gets (`live`), then page by page back
+ *  to the chart's first bar (`from`), as its calendar can be longer or shorter than the chart's. */
+export function useCompareBars(symbols: string[], tf: string, live: Candle[] | undefined, from: number | undefined) {
+  const [bars, setBars] = useState<Record<string, Candle[]>>({})
+  const failed = useRef(new Set<string>()) // said once, not at every refresh
+  const asked = useRef(new Map<string, number>()) // the start last asked before: that page is on its way, or nothing is older
+  const say = (sym: string, e: unknown) => toast(`Couldn't load ${tickerOf(sym)} to compare: ${e instanceof Error ? e.message : String(e)}`)
+  useEffect(() => {
+    if (!live) return
+    let here = true
+    for (const sym of symbols) {
+      const k = candleKey(sym, tf)
+      fetchCached(k, () => loadCandles(sym, tf))
+        .then((d) => { failed.current.delete(k); if (here) setBars((m) => ({ ...m, [k]: slideBars(m[k] ?? [], d.candles) })) })
+        .catch((e) => { if (here && !failed.current.has(k)) { failed.current.add(k); say(sym, e) } })
+    }
+    return () => { here = false }
+  }, [symbols, tf, live])
+  useEffect(() => {
+    if (from === undefined) return
+    for (const sym of symbols) {
+      const k = candleKey(sym, tf), first = bars[k]?.[0]?.t
+      if (first === undefined || first <= from || asked.current.get(k) === first) continue
+      asked.current.set(k, first)
+      loadOlder(sym, tf, first)
+        .then((r) => setBars((m) => (m[k]?.[0]?.t === first ? { ...m, [k]: joinBars(r.candles, m[k]) } : m)))
+        .catch((e) => say(sym, e))
+    }
+  }, [bars, symbols, tf, from])
+  return bars
+}
 
 export function CompareDialog({ meta, symbol }: { meta: Meta; symbol: string }) {
   const open = compare.use((s) => s.open)

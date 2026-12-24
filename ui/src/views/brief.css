@@ -92,7 +92,8 @@
   .bf-answer:has(> dl) > dl { grid-column: 2; grid-row: 1 / span 3; align-self: start; max-width: 46vw; }
 }
 .bf-jump { margin-left: auto; display: flex; flex-wrap: wrap; gap: var(--s1); }
-.bf-intro { font-size: var(--text-sm); color: var(--mute); }
+.bf-level { white-space: nowrap; }
+.bf-intro { padding: 0 var(--s3) var(--s2); font-size: var(--text-sm); color: var(--mute); }
 .bf-h { margin: var(--s4) 0 0; padding: 0 var(--s4); font-size: var(--text-lg); font-weight: 600; scroll-margin-top: var(--s3); }
 
 /* ── compact rows that open in place ── */
@@ -272,7 +273,7 @@
 .sa-do { font-size: var(--text); line-height: 1.55; max-width: 80ch; }
 .sa-lead { display: flex; align-items: baseline; flex-wrap: wrap; gap: var(--s2); font-size: var(--text); line-height: 1.55; max-width: 80ch; }
 .sa-prose { line-height: 1.6; max-width: 100ch; }
-.sa-insights, .sa-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s2); font-size: var(--text-sm); line-height: 1.55; }
+.sa-insights, .sa-list { list-style: none; margin: 0; padding: var(--s1) 0 0; display: grid; gap: var(--s2); font-size: var(--text-sm); line-height: 1.55; }
 .sa-insights li { padding-left: var(--s3); border-left: 2px solid var(--line-strong); }
 .sa-insights li[data-tone='good'] { border-left-color: var(--up); }
 .sa-insights li[data-tone='bad'] { border-left-color: var(--down); }
@@ -299,6 +300,7 @@
 .sa-split { position: relative; display: block; height: 16px; background: color-mix(in srgb, var(--down) 22%, var(--panel-2)); border-radius: 2px; overflow: hidden; }
 .sa-split i { position: absolute; inset: 0 auto 0 0; background: color-mix(in srgb, var(--up) 45%, var(--panel-2)); }
 .sa-split span { position: relative; padding-left: 6px; font-size: var(--text-xs); line-height: 16px; color: var(--text-1); }
+.sa-sources { padding: var(--s2) var(--s3); }
 .sa-instead { display: block; font-size: var(--text-xs); color: var(--mute); }
 .sa-instead b { color: var(--text-2); font-weight: 500; }
 .sa-instead.bf-status { padding: 0; background: none; border: 0; }

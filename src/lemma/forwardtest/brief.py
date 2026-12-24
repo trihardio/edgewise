@@ -423,7 +423,9 @@ def judge(s: dict[str, Any], days: int, age: float, bt: dict[str, Any] | None, g
     if n < need_n or age < need_d:
         more = (f" Losing so far, but that takes {LOSING_TRADES} trades entered on {LOSING_DAYS} different days to call "
                 f"(now {n} on {days}).") if avg < 0 else ""
-        return "early", f"Too early to judge: {n} of {need_n} closed trades and {int(age)} of {need_d} days.{more}"
+        trades = f"{n} of {need_n} closed trades" if n < need_n else f"{n} closed trades"
+        since = f"only {int(age)} of {need_d} days" if age < need_d else f"{int(age)} days"
+        return "early", f"Too early to judge: {trades}, {since}.{more}"
     if bt is None:
         return "no_backtest", f"{avg:+.2f}R a trade, but it has no backtest on this market and timeframe to compare with."
     gap, most = bt["expectancy_r"] - avg, float(gates["max_expectancy_gap_r"])
@@ -447,7 +449,7 @@ def _strategies(closed: list[dict[str, Any]], opened: list[dict[str, Any]], open
                 reviews: dict[str, dict[str, Any]], until: float, unfilled: list[dict[str, Any]]) -> list[dict[str, Any]]:
     from lemma.backtest import grade
     gates = (yaml.safe_load((ROOT / "config" / "risk.yaml").read_text(encoding="utf-8")) or {})["forward_test_gates"]
-    grades = grade.strategy_grades()
+    grades = grade.kept_grades()  # seconds of reading saved tests, only when one of them changed
     groups: dict[tuple[str, str, str], dict[str, list[dict[str, Any]]]] = {}
     for kind, xs in (("closed", closed), ("open", opened), ("unfilled", unfilled)):
         for x in xs:
@@ -640,8 +642,10 @@ def get(period: str, key: str | None = None, refresh: bool = False, now: float |
         raise ValueError("The period is day or week.")
     key = key or key_for(period, now)
     (start, end), p = window(period, key), _file(period, key)
+    if end <= now and p.exists():  # before the lock: a finished brief never waits for one being made
+        return json.loads(p.read_text(encoding="utf-8"))
     with _lock:
-        if end <= now and p.exists():
+        if end <= now and p.exists():  # made while this one waited
             return json.loads(p.read_text(encoding="utf-8"))
         at, made = _live.get((period, key), (0.0, None))
         if made and not refresh and now - at < CACHE_S:
@@ -652,7 +656,8 @@ def get(period: str, key: str | None = None, refresh: bool = False, now: float |
         if out["final"]:
             _write(p, out)
         else:
-            _live.clear()  # only the running day and week are worth keeping, and only briefly
+            for k in [k for k in _live if k[0] == period]:  # only the running day and the running week are worth keeping
+                del _live[k]
             _live[(period, key)] = (now, out)
         return out
 

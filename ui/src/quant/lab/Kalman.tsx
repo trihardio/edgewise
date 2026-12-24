@@ -221,6 +221,7 @@ function Sawtooth({ run, daily }: { run: Run; daily: boolean }) {
 function Runner({ s, auto, paused, onManual }: { s: Series; auto: boolean; paused: boolean; onManual: () => void }) {
   const daily = s.tf === '1d'
   const runRef = useRef<Run>(fromPython(s))
+  const p0 = useRef(s.p0).current // the run is in basis points of this price; a refetch slides the window and brings another
   const [, bump] = useReducer((c: number) => c + 1, 0)
   const base = useRef({ q: s.params.q, r: s.params.r })
   const [qr, setQr] = useState({ q: s.params.q, r: s.params.r })
@@ -242,16 +243,17 @@ function Runner({ s, auto, paused, onManual }: { s: Series; auto: boolean; pause
 
   const onTick = useCallback((t: LiveTick) => { latest.current = t }, [])
   const feed = useLiveTicks(s.live ? [s.symbol] : [], onTick)
+  const waiting = s.live && feed.status !== 'live' && feed.status !== 'polling'
 
   useEffect(() => {
-    if (paused) return
+    if (paused || waiting) return // while the feed is down the last price is not a new observation
     const id = window.setInterval(() => {
       const run = runRef.current, s = sRef.current
       if (s.live) { // one observation per bar length, from the newest tick
         since.current += 1
         if (since.current < s.step_s || !latest.current) return
         since.current = 0
-        pushObs(run, toY(s.p0, latest.current.price), Math.floor(latest.current.t / 1000))
+        pushObs(run, toY(p0, latest.current.price), Math.floor(latest.current.t / 1000))
         bump()
       } else if (cursor.current < s.y.length) { // replay: the next bar of the session, one a second
         pushObs(run, s.y[cursor.current], s.t[cursor.current])
@@ -260,11 +262,11 @@ function Runner({ s, auto, paused, onManual }: { s: Series; auto: boolean; pause
       } else setDone(true)
     }, 1000)
     return () => window.clearInterval(id)
-  }, [paused])
+  }, [paused, waiting, p0])
 
   const run = runRef.current
   const n = run.y.length, v = run.view, last = n - 1
-  const price = (y: number) => toPrice(s.p0, y)
+  const price = (y: number) => toPrice(p0, y)
   const k = v.k0[last], z = v.v[last] / Math.sqrt(v.s[last])
   const half = price(v.level[last] + 2 * Math.sqrt(v.p00[last])) - price(v.level[last])
   const innov = price(run.y[last]) - price(v.pred[last])
@@ -275,7 +277,6 @@ function Runner({ s, auto, paused, onManual }: { s: Series; auto: boolean; pause
         onChange={(e) => { onManual(); setQr((o) => ({ ...o, [key]: 10 ** Number(e.target.value) })) }} />
     )
   }
-  const waiting = s.live && feed.status !== 'live' && feed.status !== 'polling'
   return (
     <>
       <div className="tiles">
@@ -293,11 +294,11 @@ function Runner({ s, auto, paused, onManual }: { s: Series; auto: boolean; pause
       <Panel title="Kalman filter" plain="A smoothed estimate of the price’s direction that updates with each new bar."
         aside={<span className="qm-kalman-note">{done ? 'Replay finished. New series starts another.' : waiting ? 'Waiting for the first tick.' : 'recursive denoiser: estimates the true price from noisy ticks'}</span>}
         info={<Info label="About the filter">The price is modelled as a hidden level and trend plus tick noise. Each step the filter predicts where the level goes next, then corrects it by K times the surprise. Units are basis points of log price from the first price of the window, so Q and R mean the same on a coin and a stock. Q and R were fitted by maximum likelihood on the {s.params.n} observations to {stime(s.params.to, daily)}{s.live ? '' : ', before the replay, so the replay is out of sample'}. The cone is the spread of the next ticks (level uncertainty plus R), assuming bell-shaped noise; real ticks have fatter tails. Nothing here predicts direction, and it does not remove lag: a filter that sees only past ticks trails a turn, and on 1-minute and 1-second prices this one trailed more than an exponential average of equal smoothness (measured, in the vault).</Info>}>
-        <MainChart run={run} p0={s.p0} symbol={s.symbol} daily={daily} />
+        <MainChart run={run} p0={p0} symbol={s.symbol} daily={daily} />
       </Panel>
       <div className="qm-kalman-trio">
-        <Panel title="Innovation residuals" plain="How far each new price landed from what the filter expected." aside={<span className="qm-kalman-note">observed minus predicted</span>}><Residuals run={run} p0={s.p0} daily={daily} /></Panel>
-        <Panel title="Predictive distribution" plain="The range the filter expects for the next price." aside={<span className="qm-kalman-note">where the next tick should land</span>}><Predictive run={run} p0={s.p0} daily={daily} /></Panel>
+        <Panel title="Innovation residuals" plain="How far each new price landed from what the filter expected." aside={<span className="qm-kalman-note">observed minus predicted</span>}><Residuals run={run} p0={p0} daily={daily} /></Panel>
+        <Panel title="Predictive distribution" plain="The range the filter expects for the next price." aside={<span className="qm-kalman-note">where the next tick should land</span>}><Predictive run={run} p0={p0} daily={daily} /></Panel>
         <Panel title="Variance sawtooth" plain="How sure the filter is: less between prices, more when one arrives." aside={<span className="qm-kalman-note">predict raises, update lowers</span>}><Sawtooth run={run} daily={daily} /></Panel>
       </div>
     </>

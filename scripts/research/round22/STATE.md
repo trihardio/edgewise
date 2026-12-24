@@ -144,3 +144,5 @@ Lead: the tab "Round 22 strategy batch testing". Another tab can take over from 
   Expect 53 to 54% green days, 59 to 60% green weeks, 67% green months, and a red run of 8 or 9 days in three years.
 - 2026-12-25 02:02: the closeout tab has the ten accounts live since 02:00 (68 in all, no error) and commits the whole tree on Rassam's word ("save all and release", typed in that tab). This tab commits nothing.
 - **Open for whoever takes over:** `portfolio/review.md`. When it is there: correct "The books together, as one account" in the round note if a number changes, then the round is closed.
+- 2026-12-25 02:10: **portfolio reviewed: it rebuilds exactly and the plan is fair.** Corrected plan 13.0 / 17.6 / 19.5% a year, bad-case fall 25 / 35 / 39%, chance of losing half under 0.1 / 0.3 / 0.7%; green days 53%, weeks 58 to 59%,
+  months 65 to 66%. Flow Book carries it: cut as hard as the others, 11.7 / 14.9 / 16.3. Round note corrected. **Round 22 is closed for this tab.** Released before that as 17f5601c (D-247); this file, the round note and four review files came after it.

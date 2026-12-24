@@ -74,20 +74,24 @@ Ten accounts, each with its own card in the Strategy Tester. Changed versions ru
 **The mean of many versions is not an account.** The review of Venue Fade averaged 128 pots that were refilled every night: 16.9% a year. One account with the same trades makes 15.0%.
 
 ## The books together, as one account
-From `scripts/research/round22/portfolio/report.md`. **These are the lab's own figures. A second agent was still checking them when this was written.**
+From `scripts/research/round22/portfolio/report.md` and `review.md`. **The figures are the reviewer's.** A second agent rebuilt the three accounts from the return files exactly and found no error that changes a decision;
+Filing Drift counts at the 24.0% a year its own reviewer averages, and evening out between books is paid for.
 
 **The round makes the round 21 mix a little safer, not much richer.** Six books, three sizes:
 
 | | Steady | Aggressive | Moonshot |
 |---|---|---|---|
 | Crypto size / US size | 1x / 1x | 2x / 1x | 2.25x / 1.25x |
-| Plan a year, middle (5% to 95%) | 13.1% (-1 to 29) | 17.7% (-2 to 42) | 19.6% (-3 to 47) |
-| Worst fall in three years, middle / 1 in 20 | 10% / 25% | 13% / 35% | 15% / 39% |
-| Chance of losing half in three years | under 0.1% | 0.4% | 0.9% |
-| Tested, 2022 to November 2026, a year | 44% | 61% | 70% |
-| Green days / weeks / months to expect | 53 / 60 / 67% | 54 / 59 / 67% | 54 / 59 / 66% |
+| Plan a year, middle (5% to 95%) | 13.0% (-1 to 28) | 17.6% (-2 to 41) | 19.5% (-3 to 46) |
+| Worst fall in three years, middle / 1 in 20 | 10% / 25% | 14% / 35% | 15% / 39% |
+| Chance of losing half in three years | under 0.1% | 0.3% | 0.7% |
+| Tested, 2022 to November 2026, a year | 43.5% | 60.0% | 67.9% |
+| Tested without 2025 (before the corrections) | 30.7% | 44.7% | 51.6% |
+| Green days / weeks / months to expect | 53 / 59 / 66% | 53 / 58 / 65% | 53 / 58 / 65% |
 
-- **The tested figures are not a forecast.** The menu was chosen with those years in view. Letting the books also be picked each January from the past gave 35 to 41% a year.
+- **The tested figures are not a forecast.** The menu was chosen with those years in view. Letting the books also be picked each January from the past gave 35 to 41% a year with falls of 7 to 8%,
+  but that is the calmest of four ways to pick: the reviewer, choosing from all 67 books, got falls of up to 19, 22 and 26%.
+- **Flow Book carries the plan.** Cut for luck as hard as the other books, it leaves 11.7, 14.9 and 16.3% a year. The lean book has data only since January 2025, so 2022 to 2024 test five books, not six.
 - **The six books:** Flow Book v2 with the list, both lean accounts in one, IDX Vote Book one session sooner (1% band), Neural Three averaged over five weekdays, Leveraged Engine A, and Filing Drift on
   fresh news with the IWM hedge. Flow Book and Engine A are as in round 21; the other four are changed forms. Together the changes add 0.4 to 0.6 points of planned growth, about the size of the noise.
 - **Round 21's plan was about 1 point too high:** 12.7, 17.1 and 19.5% a year when measured again, not 13.8, 18.5 and 21.0%.

@@ -83,8 +83,8 @@ tags: [system, dev]
 - [ ] 31 March 2027, with the ML refit: train Filing Drift again on the table with the dead companies in and without the input `m_turn` (`scripts/research/round22/review_us_dead/build.py`, `fit.py`). The live code still uses round 20's models.
 - [ ] Have someone rebuild the simple-form figures of the Filing Drift accounts (`scripts/research/round22/wire_filing_drift_fresh.py`); they come from their builder alone.
 - [ ] Dated, round 22: 16 March 2027 new list of commodity picks (`wire_commodity_picks.py`); 1 July 2027 band of Lean All Exchanges (`wire_lean_all.py`), or it stops; January 2028 new picks for Nasdaq Day Book, Coin Pick Book, Gate Crowd Book, IDX Vote Book sooner and the IDX pick order; each January the price floors (`wire_price_floors.py`).
-- [ ] Rassam's call (D-247): keep the hourly holding limits of D-064? Without them Opening Range Break v3 made +0.49R a trade against +0.17R, on 60 trades.
-- [ ] Rassam's call (D-247): score the 31 old journal picks again under the honest rule? Until then they stay out of the averages.
+- [x] The hourly holding limits of D-064 stay, Rassam's answer (D-248), 2026-12-25. Without them Opening Range Break v3 made +0.49R a trade against +0.17R, on 60 trades.
+- [x] The 31 old journal picks keep their old scores and stay out of the averages (D-248), 2026-12-25
 - [x] Dead IDX companies in the research price table (2026-12-25, round 22): the table already held those that died from 2020 on; round 21's check was wrong. The hole was before 2020: 115 of 130 missing companies are filled in. The IDX books hardly change.
 - [ ] Big Money Lean: find a replacement for Binance's all-accounts long/short ratio, which stopped behaving normally in mid 2025.
 - [ ] Rassam: run `scripts/rename_folder.sh` in Terminal with every Claude tab, VS Code and the desktop app closed (project folder Edgewise to Lemma). Tested on copies only; run `make map` afterwards.
@@ -162,6 +162,7 @@ tags: [system, dev]
 
 ## Done
 - [x] Round 22 (D-247), 2026-12-25: ten new paper accounts, repairs to the ones that ran, new order of IDX and coin picks, price floors, commodity picks, do-not-hold warning on 239 US companies: [[2026-12-25 Strategies round 22]]
+- [x] The five downloads that held the Mac account name are deleted from GitHub (D-248), 2026-12-25
 - [x] New downloads for Mac and Windows, `v2026.12.24.1`, 2026-12-24: round 21, D-245 and D-246 are in them
 - [x] Guards against the faults of D-245, and the Mac account name out of the public repo (D-246), 2026-12-24: tests on GitHub before every update, `make app-check`, private paths refused
 - [x] Winter Shield and Snapback Shield no longer stop on whole-number volumes (D-246), 2026-12-24

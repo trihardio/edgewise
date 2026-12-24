@@ -1,0 +1,8 @@
+IDX in rupiah: Vote Book 1% band (36.3, 2.35, 16.9) (its reviewer 34.7 / 2.31 / 16.9) | Neural Three (44.7, 1.61, 32.6) (42.6 / 1.58 / 32.6)
+three_new against the file 4.996997704509454e-09
+the two IDX books, weekly 0.62 | highest other pair 0.62
+shares files {'nine seeds, old full|paper': (4290,), 'nine seeds, old full|paper_hedged': (4290,), 'nine seeds, old full|fresh': (4290,), 'nine seeds, old full|fresh_hedged': (4290,), 'nine seeds, new full|paper': (4290,), 'nine seeds, new full|paper_hedged': (4290,), 'nine seeds, new full|fresh': (4290,), 'nine seeds, new full|fresh_hedged': (4290,), 'nine seeds, new drop|paper': (4290,), 'nine seeds, new drop|paper_hedged': (4290,), 'nine seeds, new drop|fresh': (4290,), 'nine seeds, new drop|fresh_hedged': (4290,)}
+December 1-20, 2026 without Flow Book {'steady': 0.8, 'aggressive': 1.6, 'moonshot': 2.0} | account where the Vote Book holds Rp 100m: $ {'steady': 34157, 'aggressive': 34488, 'moonshot': 34488}
+steady: planned / bad fall / half, new [13.28, 25.0, 0.02] old [12.8, 25.7, 0.01] | difference [0.48, -0.7, 0.01], from [0.1, -0.9, 0.0] to [0.7, -0.5, 0.0]
+aggressive: planned / bad fall / half, new [18.02, 34.9, 0.27] old [16.94, 35.62, 0.31] | difference [1.08, -0.72, -0.04], from [0.7, -0.9, -0.1] to [1.4, -0.6, 0.0]
+moonshot: planned / bad fall / half, new [19.88, 38.72, 0.63] old [19.16, 40.72, 1.0] | difference [0.72, -2.0, -0.37], from [0.4, -2.2, -0.4] to [1.1, -1.7, -0.3]

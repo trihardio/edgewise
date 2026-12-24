@@ -23,11 +23,11 @@ word, typed before he slept. Results: [[2026-12-25 Strategies round 22]].
    Snapback from Saturday 11:00, the US ones at the next New York session, IDX Vote Book sooner at the next Jakarta session. The Mac must be awake.
 2. After the first midnight UTC the first Venue Fade short should show `late_h` 0.0 in its ledger. Before the repair it was about six minutes late.
 3. The IDX swing scan has not yet run with the new order of picks. Look at the Screener after the next one.
-4. The check of the portfolio by a second agent (`scripts/research/round22/review_portfolio/`) was still running. If it changes a number, correct "The books together, as one account" in the round note.
+4. The portfolio was checked by a second agent after the release (`17f5601`): it rebuilds exactly, the plan is 13.0 / 17.6 / 19.5% a year, and no decision changes. Released with D-248.
 **Lessons of the night:** a new `round<N>.py` and its catalogue entries wait for the reload; rule files and scan code do not. D-064 looks like a bug and is Rassam's own rule: search the Decision Log first.
 **Not checked:** a real midnight sale, a real weekend entry, a crash fill, opening-auction prices, Windows. Filing Drift on fresh news had no second reader.
-**Waits for Rassam:** keep the hourly holding limits of D-064? Score the 31 old journal picks again with the honest prices? Publish new Mac and Windows downloads (they still hold the code of 24 December)?
-**Running elsewhere:** round 22's portfolio review (tab "Round 22 strategy batch testing").
+**Rassam answered (D-248):** the hourly limits of D-064 stay, the 31 old picks keep their scores, new downloads are published as `v2026.12.25`, and the five old downloads are deleted. Nothing waits.
+**Running elsewhere:** nothing of round 22.
 
 **Earlier handoffs, in `vault/00-System/Handoff.md`; read the one your task continues:**
 - 2026-12-24, 15:45 (tab "App polish and bug fixes")
@@ -40,7 +40,7 @@ word, typed before he slept. Results: [[2026-12-25 Strategies round 22]].
 **Doing** (2 open)
 - App downloads, Mac and Windows (asked 2026-12-16, D-203): built. The Mac arm64 zip was tested on this Mac.
 - Chart TradingView parity, asked 2026-11-28 (D-095), still open: the ALII long-position box cannot be selected,
-**Next** (48 open)
+**Next** (46 open)
 - Build the Report Vote Book (IDX, round 21) before the March 2027 reports.
 - Round 22, long shots not built (D-247): Strongest Few (Nasdaq, needs no ranking before 126 sessions of the …
 - Round 22: the Opening and Overnight Auction Pairs and the Echo Book need pre-market prices and real auction …
@@ -67,8 +67,9 @@ word, typed before he slept. Results: [[2026-12-25 Strategies round 22]].
 - **retired** (22)
 - **notes marked forward-testing or live** (3): Crypto Flow Book, Crypto Forced-Flow Book, Crypto Trend Majors
 
-# Every decision, newest first (246)
+# Every decision, newest first (247)
 
+- D-248 Rassam's four answers after round 22: hourly limits stay, old picks keep their scores, …
 - D-247 Round 22 closed: ten new paper accounts, repairs to the ones that run, and honest numbers …
 - D-246 Guards against the faults of D-245, and the Mac account name out of the public repo
 - D-245 Why tabs did not load, and what changed
@@ -128,7 +129,7 @@ word, typed before he slept. Results: [[2026-12-25 Strategies round 22]].
 - D-191 Audit fixes: the demo account is the median of 50 entry orders, trades are sized with …
 - D-190 Rounds 14 and 14.5: IDX daily rules trade only in the bull regime, no crypto swing longs …
 - D-189 Fed policy rates, funding and a priced Fed move join Quant → Macro
-- D-188 Round 14 is regime-first, and a new rule may reach paper without a held-back look on …
+- D-188 Round 14 is regime-first, and a new rule may reach paper …
 - D-187 The 8 IDX hourly strategies stay in the scan after failing …
 - D-186 Round 13: nothing passes; the 8 IDX hourly strategies fail …
 - D-185 The rest of the app: 2027 ARA/ARB bands, a quant command …

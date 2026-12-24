@@ -6378,3 +6378,10 @@ improve on those visualizations because right now they look like terrible".
 - **Rule files:** IDX Year-High Leaders added (shown, not traded: the same bet as 52-week Leaders). Files that lose or make too little are marked retired with the reason, and stay in the Tester.
 - **Lists:** the Nasdaq-100 change of 21 December 2026 is in (checked against Nasdaq's release), and the limit of 60 LSE calls a minute is now counted across all processes.
 
+## D-248 · Rassam's four answers after round 22: hourly limits stay, old picks keep their scores, new downloads, five old ones deleted (2026-12-25)
+- **Asked in the closing report of D-247; Rassam answered:** "1, yeah, keep them. 2, just decide for yourself. 3, yes. 4, and yes."
+- **The hourly holding limits of D-064 stay** (out on the first profitable close from day 5, sold after 15 trading days). Do not remove them as a bug.
+- **The 31 old journal picks keep their old scores** and stay out of the averages. Claude's choice, at his word: scoring them again would rewrite his record, and new picks already pay honest prices and costs.
+- **New Mac and Windows downloads** are built from the commit that holds this entry, under the tag `v2026.12.25`.
+- **Deleted from GitHub at 02:57:** the downloads `v2026.12.16`, `v2026.12.23`, `v2026.12.23.1`, `v2026.12.23.2` and `v2026.12.24`, because some notes in them held the Mac account name. This cannot be undone. Their tags stay: the
+  code behind them no longer holds the name (searched, 0 files each). `v2026.12.24.1` and the app's own updates were not touched. Links to the deleted downloads in older entries no longer open.

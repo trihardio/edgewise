@@ -1,0 +1,7 @@
+"""How much could be bought: every real trade of TruEV's life where the taker had copper on his side by 5c, by month; and what the last value alone (no copper) earns. truev_takers.py"""
+from truev_old import *
+v = pd.concat([vo, vn]).sort_index(); f = honest(v); A = pd.read_parquet(D / "data/truev_old_trades.parquet").merge(O[["t", "d", "f", "r"]], on="t"); A["yes"] = (A.r == "yes") * 1.; B_ = pd.read_parquet(D / "data/trades_KXTRUEV.parquet").merge(x[["t", "d", "f", "yes"]], on="t"); c = ["t", "time", "price", "n", "side", "d", "f", "yes"]; T = pd.concat([A[c], B_[c]]); T["tau"] = ((T.time - T.d).dt.total_seconds() // 3600).astype(int)
+z = chance(T, f); z = z[z.tau.between(1, 23)]; y = z.side == "yes"; z["cost"] = np.where(y, z.price, 1 - z.price); z["cost"] += fee(z.cost); z["pl"] = np.where(y, z.yes, 1 - z.yes) - z.cost; z["edge"] = np.where(y, z.P, 1 - z.P) - z.cost; w = z[z.edge > .05]; m = w.groupby("d").pl.mean()
+print("days", z.d.nunique(), "trades", len(z), "| with edge above 5c:", len(w), "days", len(m), f"per trade {100 * w.pl.mean():+.1f}c, day t {m.mean() / m.std() * len(m) ** .5:+.1f}"); g = w.groupby(w.d.dt.month); d = w.groupby("d").n.sum()
+print("month: contracts a day, dollars a day staked, profit a day $, c per contract"); [print(k, round(r.n.sum() / r.d.nunique()), round((r.n * r.cost).sum() / r.d.nunique()), round((r.n * r.pl).sum() / r.d.nunique()), f"{100 * (r.n * r.pl).sum() / r.n.sum():+.1f}", end=" | ") for k, r in g]; print("\nmedian contracts a day", d.median())
+rng = np.random.default_rng(1)

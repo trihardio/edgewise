@@ -1,10 +1,13 @@
 """V36 on paper: the weekly BTC and ETH iron condor, an unpassed forward test on the paper route (D-188).
 
-The rule is `scripts/research/round14/w3_options/PAPER_SPEC.md`, copied here and not changed: every Friday, decision at
-08:00 UTC, act only in 08:05-09:00 UTC (a missed window skips the week, never enters late). Filter F2: the coin's DVOL at
-08:00 is at or above the median of its own 08:00 values over the previous 365 days (90 days at least). Sell the 0.30 and
-buy the 0.10 delta put and call of the Friday 7 days out, same quantity on all four legs, hold to expiry, one position a
-coin. Paper fills cross the measured half-spread; fees are Deribit's; size = 0.25% of the crypto paper account at risk.
+The rule is `scripts/research/round14/w3_options/PAPER_SPEC.md`, copied here with one change: every Friday, decision at 08:00 UTC,
+act from 08:05 on that Friday. The spec stopped at 09:00, so on 18 December 2026 a Mac that woke at noon missed the week for both
+coins. Since 25 December the window runs to 23:00 (round 22): an entry later that day, still on the DVOL of 08:00, costs about 0.01
+to 0.02R of the 0.06R a trade (167 trades from 2023 on); a missed week costs all of it. After 23:00 the week is skipped. One decision
+a coin and Friday, whatever the hour. Filter F2: the coin's DVOL at 08:00 is at or above the median of its own 08:00 values over the
+previous 365 days (90 days at least). Sell the 0.30 and buy the 0.10 delta put and call of the Friday 7 days out, same quantity on all
+four legs, hold to expiry, one position a coin. Paper fills cross the measured half-spread; fees are Deribit's; size = 0.25% of the
+crypto paper account at risk.
 
 Free public Deribit data only, no key. Nothing here reaches an exchange and nothing here edits the paper broker's
 ledger: the state is `options.json` in the crypto forward-bot folder, under the bot's own lock. The job runs from the
@@ -35,6 +38,7 @@ KINDS = ("short_put", "wing_put", "short_call", "wing_call")
 EDGES = (0.04, 0.08, 0.15, 0.25, 0.40)
 HALF = {"BTC": (0.212, 0.086, 0.065, 0.046, 0.030, 0.017), "ETH": (0.183, 0.099, 0.060, 0.045, 0.029, 0.017)}
 FEE, CAP, DFEE = 0.0003, 0.125, 0.00015   # Deribit: 3 bp of the index capped at 12.5% of the price; delivery 1.5 bp
+FROM, UNTIL = (8, 5), (23, 0)             # UTC, Fridays: the window to enter
 DAY, RETRY, KEEP = 86_400, 300, 200       # seconds in a day; seconds between tries after a failure; checks kept
 BLANK: dict[str, Any] = {"positions": [], "trades": [], "checks": [], "ran": 0.0, "error": None}
 
@@ -259,7 +263,7 @@ def _run(L: dict[str, Any], d: datetime, now: float) -> None:
         go(settle_one, p)
     for p in _to_mark(L, now, d):
         go(mark_one, p)
-    if d.weekday() == 4 and today >= SINCE and (8, 5) <= hm < (9, 0):
+    if d.weekday() == 4 and today >= SINCE and FROM <= hm < UNTIL:
         for c in COINS:
             if not _checked(L, c, today) and not any(p["coin"] == c and p["expiry"] <= now for p in L["positions"]):
                 go(_enter, L, c, d, now)
@@ -269,7 +273,7 @@ def _run(L: dict[str, Any], d: datetime, now: float) -> None:
 def _to_mark(L: dict[str, Any], now: float, d: datetime) -> list[dict[str, Any]]:
     """Open positions not yet marked on this UTC day, from 08:05 and not on their entry day."""
     today = d.date().isoformat()
-    return [p for p in L["positions"] if (d.hour, d.minute) >= (8, 5) and p["expiry"] > now and p["day"] != today
+    return [p for p in L["positions"] if (d.hour, d.minute) >= FROM and p["expiry"] > now and p["day"] != today
             and not any(m["day"] == today for m in p["marks"])]
 
 
@@ -291,9 +295,9 @@ def tick(now: float | None = None) -> None:
         today, hm = d.date().isoformat(), (d.hour, d.minute)
         friday = d.weekday() == 4 and today >= SINCE
         unchecked = [c for c in COINS if friday and not _checked(L, c, today)]
-        late = unchecked if hm >= (9, 0) else []
+        late = unchecked if hm >= UNTIL else []
         work = (any(p["expiry"] <= now for p in L["positions"]) or _to_mark(L, now, d)
-                or (8, 5) <= hm < (9, 0) and unchecked) and now - L["ran"] >= RETRY
+                or FROM <= hm < UNTIL and unchecked) and now - L["ran"] >= RETRY
         if not (late or work) or bot.lid_closed():
             return
         for c in late:

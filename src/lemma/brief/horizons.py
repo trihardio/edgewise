@@ -192,16 +192,20 @@ def verdict(rows: list[dict[str, Any]], kind: str) -> str:
 
 def markets(group: str) -> dict[str, Any]:
     """The markets of one Brief page, from the World week price cache (free daily closes, finished bars only)."""
-    from lemma.brief import week
+    from lemma.brief import floors, week
 
     fit = fitted("markets")
     px = clean(week.finished(week.download(), week._fetched()))
     where = {k: f for f, v in fit["families"].items() for k in v["keys"]}
     slope, vix = px["US10Y"] - px["US3M"], np.log(px["VIX"])
+    keys = [k for k in GROUPS[group] if k in px]
     items = [view(SYMBOL[k], week.ASSETS[k][0], px[k], fit["families"][where[k]], crypto=where[k] == "crypto",
                   kind="bp" if where[k] == "rates" else "pct", key=k, slope=slope, vix=vix)
-             for k in GROUPS[group] if k in px]
+             for k in keys]
     today = datetime.now(UTC).date().isoformat()
-    for i in filter(None, items):  # a feed that is a session late would offer a "next day" that has passed
-        i["rows"] = [r for r in i["rows"] if r["until"] >= today]
+    for k, i in zip(keys, items, strict=True):  # a feed that is a session late would offer a "next day" that has passed
+        if i:
+            i["rows"] = [r for r in i["rows"] if r["until"] >= today]
+            i["floor"] = floors.of_market(k, px[k])
+            i["floor"]["rows"] = [r for r in i["floor"]["rows"] if r["until"] >= today]
     return {"group": group, "made_at": datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"), "items": [i for i in items if i]}

@@ -1,0 +1,6 @@
+"""Second look at the trades from another price source: SEC fails-to-deliver files carry each day's previous closing price. Our closing prices on purchase and sale days against them; and who the best and worst trades were."""
+from lib22 import *
+c = duckdb.connect(); c.execute("set threads=2; set memory_limit='700MB'"); print(c.execute(f"describe select * from '{F19}/ftd.parquet'").df()[["column_name", "column_type"]].values.tolist()); print(c.execute(f"select * from '{F19}/ftd.parquet' limit 2").df().to_string())
+for n in ("next", "same"):
+    t = pd.read_csv(W / f"trades_{n}.csv"); u = t.drop_duplicates(["j", "t0"]).sort_values("ret"); f = lambda q: " ".join(f"{YS[j] or 'cik' + str(ciks[j]).lstrip('0')}({str(days[a])},{100*r:+.0f}%,{P[a, j]:.2f}>{P[min(b, LAST[j]), j]:.2f},src{SRC[j]},end{END[j]})" for j, a, b, r in zip(q.j, q.t0, q.t1, q.ret)); print(n, "worst:", f(u.head(8))); print(n, "best:", f(u.tail(12)))
+    print(n, "dead names among purchases: %.0f%%" % (100 * (LAST[u.j.values] < T - 5).mean()), "sold because trading ended", int((u.t1 >= LAST[u.j.values]).sum()), "unexplained end, half lost", int(((END[u.j.values] == 2) & ~ENDOK[u.j.values] & (u.t1 > LAST[u.j.values])).sum()))

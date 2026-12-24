@@ -1,0 +1,87 @@
+IDX labs: read idx_dead/NOTES.md. The old IDX table does hold the companies that died from 2020 on; the hole is before 2020 (130 of 672 names). Repaired table: idx_dead.
+base: leaders 71.7% 1.95 | neural3 61.2% 1.53 | neural10 59.6% 2.15 | vote 57.9% 2.99
+profit lower than a year ago held and flagged 3.1 a day, yearly gap -0% t -0.0 | {2020: -66.0, 2021: 102.0, 2022: -165.0, 2023: 26.0, 2024: -65.0, 2025: 33.0, 2026: 88.0}
+  no buy                     leaders -6.8pt -0.13 (38%) | neural3 -22.4pt -0.40 (20%) | neural10 -13.2pt -0.38 (0%) | vote -7.1pt -0.25 (0%)
+  no buy + sell              leaders -13.1pt -0.23 (19%) | neural3 -21.8pt -0.40 (20%) | neural10 -9.3pt -0.32 (0%) | vote -12.0pt -0.43 (0%)
+  no buy + sell, 2x costs    leaders -12.8pt -0.25 (17%) | neural3 -21.8pt -0.46 (20%) | neural10 -9.9pt -0.35 (0%) | vote -11.5pt -0.45 (0%)
+down by a third              held and flagged 1.9 a day, yearly gap +16% t +0.6 | {2020: -157.0, 2021: 113.0, 2022: -222.0, 2023: 146.0, 2024: -76.0, 2025: 85.0, 2026: 95.0}
+  no buy                     leaders -3.6pt -0.06 (40%) | neural3 -25.2pt -0.46 (20%) | neural10 -9.2pt -0.28 (0%) | vote -4.0pt -0.23 (0%)
+  no buy + sell              leaders -3.6pt -0.04 (38%) | neural3 -18.8pt -0.32 (20%) | neural10 -6.5pt -0.22 (0%) | vote -5.5pt -0.29 (0%)
+  no buy + sell, 2x costs    leaders -3.8pt -0.06 (38%) | neural3 -17.9pt -0.36 (20%) | neural10 -7.1pt -0.25 (20%) | vote -6.3pt -0.33 (0%)
+down by half                 held and flagged 1.5 a day, yearly gap -22% t -0.8 | {2020: -162.0, 2021: 100.0, 2022: -233.0, 2023: 158.0, 2024: -91.0, 2025: 60.0, 2026: -118.0}
+  no buy                     leaders -4.7pt -0.08 (31%) | neural3 -22.2pt -0.40 (0%) | neural10 -7.3pt -0.23 (0%) | vote -1.7pt -0.12 (0%)
+  no buy + sell              leaders -3.9pt -0.04 (38%) | neural3 -17.4pt -0.30 (20%) | neural10 -8.8pt -0.26 (0%) | vote -2.0pt -0.15 (0%)
+  no buy + sell, 2x costs    leaders -3.9pt -0.05 (42%) | neural3 -16.7pt -0.33 (20%) | neural10 -9.2pt -0.29 (0%) | vote -3.5pt -0.20 (0%)
+down by three quarters       held and flagged 1.0 a day, yearly gap -15% t -0.4 | {2020: -231.0, 2021: 0.0, 2022: -165.0, 2023: 114.0, 2024: -165.0, 2025: 233.0, 2026: -134.0}
+  no buy                     leaders -0.6pt -0.00 (48%) | neural3 -15.1pt -0.26 (20%) | neural10 -5.7pt -0.18 (0%) | vote +2.0pt +0.01 (100%)
+  no buy + sell              leaders -3.9pt -0.05 (48%) | neural3 -11.9pt -0.20 (20%) | neural10 -3.9pt -0.12 (0%) | vote +1.7pt -0.01 (0%)
+  no buy + sell, 2x costs    leaders -4.5pt -0.07 (46%) | neural3 -11.4pt -0.22 (20%) | neural10 -3.8pt -0.13 (0%) | vote +0.1pt -0.06 (0%)
+turned to a loss             held and flagged 0.5 a day, yearly gap -16% t -0.4 | {2020: -163.0, 2021: -57.0, 2022: -197.0, 2023: 112.0, 2024: -215.0, 2025: 288.0, 2026: -244.0}
+  no buy                     leaders +4.9pt +0.09 (67%) | neural3 -9.0pt -0.14 (20%) | neural10 -2.0pt -0.03 (40%) | vote +1.0pt -0.00 (0%)
+  no buy + sell              leaders -1.9pt -0.02 (35%) | neural3 -7.7pt -0.12 (40%) | neural10 -1.7pt -0.04 (40%) | vote -0.9pt -0.09 (0%)
+  no buy + sell, 2x costs    leaders -2.2pt -0.03 (33%) | neural3 -7.2pt -0.13 (40%) | neural10 -1.4pt -0.03 (40%) | vote -2.2pt -0.13 (0%)
+loss                         held and flagged 1.3 a day, yearly gap +20% t +0.5 | {2020: -95.0, 2021: 12.0, 2022: -200.0, 2023: -25.0, 2024: 65.0, 2025: 169.0, 2026: 61.0}
+  no buy                     leaders +2.3pt +0.04 (62%) | neural3 +2.7pt +0.04 (40%) | neural10 +0.9pt +0.03 (60%) | vote -1.8pt -0.07 (0%)
+  no buy + sell              leaders -1.9pt -0.01 (50%) | neural3 +3.3pt +0.06 (80%) | neural10 +1.4pt +0.03 (60%) | vote -4.1pt -0.16 (0%)
+  no buy + sell, 2x costs    leaders -1.8pt -0.02 (50%) | neural3 +2.6pt +0.05 (80%) | neural10 +1.6pt +0.04 (60%) | vote -4.7pt -0.19 (0%)
+before tax, down by half     held and flagged 1.5 a day, yearly gap -10% t -0.3 | {2020: -128.0, 2021: 120.0, 2022: -240.0, 2023: 76.0, 2024: -63.0, 2025: 128.0, 2026: -116.0}
+  no buy                     leaders -5.8pt -0.11 (29%) | neural3 -14.8pt -0.25 (20%) | neural10 -6.0pt -0.19 (0%) | vote +0.1pt -0.06 (0%)
+  no buy + sell              leaders -4.5pt -0.07 (40%) | neural3 -12.4pt -0.20 (20%) | neural10 -6.8pt -0.21 (0%) | vote +0.2pt -0.07 (0%)
+  no buy + sell, 2x costs    leaders -4.7pt -0.08 (38%) | neural3 -12.0pt -0.23 (20%) | neural10 -7.3pt -0.24 (0%) | vote -1.4pt -0.12 (0%)
+core profit down by half     held and flagged 1.8 a day, yearly gap +9% t +0.3 | {2020: -39.0, 2021: 104.0, 2022: -156.0, 2023: 55.0, 2024: -21.0, 2025: 123.0, 2026: -110.0}
+  no buy                     leaders -5.8pt -0.11 (31%) | neural3 -23.6pt -0.43 (0%) | neural10 -8.1pt -0.23 (0%) | vote -4.2pt -0.16 (0%)
+  no buy + sell              leaders -11.0pt -0.19 (33%) | neural3 -22.9pt -0.41 (0%) | neural10 -12.9pt -0.34 (0%) | vote -8.4pt -0.30 (0%)
+  no buy + sell, 2x costs    leaders -10.6pt -0.20 (29%) | neural3 -21.5pt -0.44 (0%) | neural10 -12.3pt -0.36 (0%) | vote -8.5pt -0.33 (0%)
+year to date down by half    held and flagged 1.3 a day, yearly gap -71% t -2.2 | {2020: -189.0, 2021: -30.0, 2022: -327.0, 2023: 85.0, 2024: -73.0, 2025: -24.0, 2026: -87.0}
+  no buy                     leaders +2.9pt +0.04 (58%) | neural3 -3.0pt -0.05 (20%) | neural10 +5.3pt +0.10 (80%) | vote +3.4pt +0.04 (100%)
+  no buy + sell              leaders -1.7pt -0.04 (46%) | neural3 -2.8pt -0.04 (20%) | neural10 +4.5pt +0.09 (80%) | vote +5.3pt +0.10 (100%)
+  no buy + sell, 2x costs    leaders -1.8pt -0.04 (46%) | neural3 -3.7pt -0.06 (20%) | neural10 +3.7pt +0.08 (80%) | vote +3.9pt +0.08 (100%)
+sales lower                  held and flagged 2.8 a day, yearly gap +20% t +0.8 | {2020: -10.0, 2021: 54.0, 2022: -227.0, 2023: 61.0, 2024: 19.0, 2025: 45.0, 2026: 71.0}
+  no buy                     leaders -0.9pt +0.00 (56%) | neural3 -15.1pt -0.25 (0%) | neural10 -5.2pt -0.14 (20%) | vote -6.0pt -0.17 (0%)
+  no buy + sell              leaders -4.8pt -0.05 (48%) | neural3 -12.7pt -0.20 (40%) | neural10 -10.4pt -0.28 (0%) | vote -10.6pt -0.30 (0%)
+  no buy + sell, 2x costs    leaders -5.1pt -0.08 (46%) | neural3 -13.9pt -0.27 (0%) | neural10 -11.3pt -0.33 (0%) | vote -10.5pt -0.35 (0%)
+sales down by a fifth        held and flagged 1.1 a day, yearly gap +56% t +1.4 | {2020: -56.0, 2021: 27.0, 2022: -172.0, 2023: 75.0, 2024: 39.0, 2025: 252.0, 2026: 87.0}
+  no buy                     leaders +2.5pt +0.08 (62%) | neural3 -20.4pt -0.34 (20%) | neural10 -10.5pt -0.28 (0%) | vote -4.3pt -0.20 (0%)
+  no buy + sell              leaders -8.3pt -0.12 (33%) | neural3 -19.4pt -0.31 (0%) | neural10 -6.6pt -0.18 (0%) | vote -6.6pt -0.30 (0%)
+  no buy + sell, 2x costs    leaders -7.6pt -0.12 (38%) | neural3 -17.5pt -0.33 (0%) | neural10 -6.5pt -0.19 (0%) | vote -6.9pt -0.33 (0%)
+both profit and sales lower  held and flagged 1.6 a day, yearly gap +44% t +1.3 | {2020: -114.0, 2021: 72.0, 2022: -209.0, 2023: 77.0, 2024: -55.0, 2025: 184.0, 2026: 135.0}
+  no buy                     leaders -0.1pt +0.03 (56%) | neural3 -20.8pt -0.35 (20%) | neural10 -4.4pt -0.12 (20%) | vote +0.1pt -0.06 (0%)
+  no buy + sell              leaders -5.5pt -0.07 (40%) | neural3 -18.3pt -0.30 (0%) | neural10 -3.2pt -0.10 (0%) | vote -3.1pt -0.18 (0%)
+  no buy + sell, 2x costs    leaders -4.9pt -0.07 (33%) | neural3 -16.9pt -0.33 (0%) | neural10 -3.7pt -0.13 (0%) | vote -3.9pt -0.21 (0%)
+down by half, two quarters   held and flagged 0.6 a day, yearly gap -63% t -1.7 | {2020: -153.0, 2021: -23.0, 2022: -368.0, 2023: 290.0, 2024: -158.0, 2025: 1.0, 2026: -27.0}
+  no buy                     leaders +5.3pt +0.06 (60%) | neural3 -5.1pt -0.08 (20%) | neural10 -2.7pt -0.07 (40%) | vote +0.6pt -0.04 (0%)
+  no buy + sell              leaders -0.2pt -0.02 (44%) | neural3 -4.4pt -0.07 (20%) | neural10 -2.3pt -0.05 (40%) | vote +1.0pt -0.03 (0%)
+  no buy + sell, 2x costs    leaders -0.6pt -0.02 (46%) | neural3 -4.7pt -0.08 (20%) | neural10 -3.4pt -0.10 (20%) | vote -0.2pt -0.07 (0%)
+drop over 1% of value        held and flagged 1.0 a day, yearly gap -15% t -0.4 | {2020: -144.0, 2021: 54.0, 2022: -197.0, 2023: 18.0, 2024: -72.0, 2025: 133.0, 2026: -14.0}
+  no buy                     leaders +2.7pt +0.04 (69%) | neural3 -16.9pt -0.27 (20%) | neural10 -7.8pt -0.18 (20%) | vote -1.3pt -0.04 (0%)
+  no buy + sell              leaders -2.9pt -0.04 (46%) | neural3 -12.1pt -0.18 (20%) | neural10 -6.2pt -0.15 (0%) | vote -3.5pt -0.14 (0%)
+  no buy + sell, 2x costs    leaders -3.1pt -0.05 (42%) | neural3 -11.1pt -0.20 (20%) | neural10 -5.4pt -0.14 (20%) | vote -3.8pt -0.15 (0%)
+growth rank lowest 10%       held and flagged 0.3 a day, yearly gap -94% t -2.3 | {2020: -254.0, 2021: 17.0, 2022: -199.0, 2023: 86.0, 2024: -100.0, 2025: -203.0, 2026: -193.0}
+  no buy                     leaders -3.8pt -0.05 (31%) | neural3 +6.9pt +0.13 (100%) | neural10 +3.3pt +0.10 (80%) | vote +0.9pt +0.03 (100%)
+  no buy + sell              leaders -2.9pt -0.03 (44%) | neural3 +10.2pt +0.19 (100%) | neural10 +4.0pt +0.11 (80%) | vote +1.9pt +0.06 (100%)
+  no buy + sell, 2x costs    leaders -3.0pt -0.04 (40%) | neural3 +9.0pt +0.18 (100%) | neural10 +3.4pt +0.10 (80%) | vote +0.0pt -0.01 (0%)
+growth rank lowest 20%       held and flagged 0.6 a day, yearly gap -95% t -2.8 | {2020: -196.0, 2021: 80.0, 2022: -393.0, 2023: 86.0, 2024: -51.0, 2025: -268.0, 2026: -122.0}
+  no buy                     leaders +0.7pt +0.02 (48%) | neural3 +5.7pt +0.10 (80%) | neural10 +1.5pt +0.05 (80%) | vote +1.3pt +0.02 (100%)
+  no buy + sell              leaders +1.8pt +0.04 (71%) | neural3 +5.8pt +0.12 (80%) | neural10 +3.7pt +0.08 (60%) | vote +4.2pt +0.13 (100%)
+  no buy + sell, 2x costs    leaders +1.1pt +0.03 (65%) | neural3 +4.6pt +0.10 (80%) | neural10 +2.6pt +0.05 (80%) | vote +2.8pt +0.09 (100%)
+growth rank lowest 30%       held and flagged 1.2 a day, yearly gap -84% t -2.9 | {2020: -237.0, 2021: -34.0, 2022: -272.0, 2023: -7.0, 2024: -72.0, 2025: -120.0, 2026: -9.0}
+  no buy                     leaders +2.6pt +0.04 (58%) | neural3 +7.1pt +0.13 (60%) | neural10 -0.8pt -0.00 (60%) | vote +3.5pt +0.11 (100%)
+  no buy + sell              leaders +7.3pt +0.12 (71%) | neural3 +9.0pt +0.15 (60%) | neural10 +2.4pt +0.03 (60%) | vote +5.7pt +0.19 (100%)
+  no buy + sell, 2x costs    leaders +6.9pt +0.13 (75%) | neural3 +6.3pt +0.12 (60%) | neural10 +0.8pt -0.01 (40%) | vote +4.5pt +0.16 (100%)
+growth rank lowest 40%       held and flagged 2.0 a day, yearly gap -55% t -2.4 | {2020: -58.0, 2021: -39.0, 2022: -147.0, 2023: 6.0, 2024: -81.0, 2025: -106.0, 2026: 47.0}
+  no buy                     leaders +0.7pt +0.02 (52%) | neural3 +8.5pt +0.16 (60%) | neural10 -1.0pt -0.02 (20%) | vote +1.1pt +0.02 (100%)
+  no buy + sell              leaders +9.2pt +0.14 (77%) | neural3 +11.6pt +0.20 (80%) | neural10 +3.7pt +0.03 (60%) | vote +4.0pt +0.13 (100%)
+  no buy + sell, 2x costs    leaders +8.7pt +0.14 (77%) | neural3 +8.5pt +0.17 (60%) | neural10 +1.0pt -0.03 (40%) | vote +2.8pt +0.10 (100%)
+growth rank top 20%          held and flagged 2.3 a day, yearly gap +15% t +0.6 | {2020: -14.0, 2021: -121.0, 2022: 69.0, 2023: 91.0, 2024: 78.0, 2025: 47.0, 2026: -12.0}
+has no report                held and flagged 4.8 a day, yearly gap +29% t +1.6 | {2020: 4.0, 2021: 49.0, 2022: -26.0, 2023: 44.0, 2024: -24.0, 2025: 85.0, 2026: 60.0}
+down by half, sessions 0-20 after the report: held and flagged 0.4 a day, yearly gap -83% t -2.0 | {2020: -167.0, 2021: 17.0, 2022: -300.0, 2023: 177.0, 2024: -136.0, 2025: -57.0, 2026: -68.0}
+down by half, sessions 20-60 after the report: held and flagged 0.8 a day, yearly gap -17% t -0.4 | {2020: -135.0, 2021: 61.0, 2022: -51.0, 2023: 95.0, 2024: -18.0, 2025: 13.0, 2026: -272.0}
+down by half, sessions 60-130 after the report: held and flagged 0.3 a day, yearly gap +47% t +0.9 | {2020: 53.0, 2021: 51.0, 2022: -290.0, 2023: 376.0, 2024: -163.0, 2025: 308.0, 2026: -6.0}
+chosen [('both profit and sales lower', False), ('both profit and sales lower', True), ('both profit and sales lower', True), ('growth rank lowest 40%', True), ('growth rank lowest 40%', True)]
+CHOSEN each January, 2022-26 leaders +5.0pt +0.12 (77%) | neural3 +5.4pt +0.12 (40%) | neural10 -3.5pt -0.11 (20%) | vote +2.8pt +0.08 (100%)
+   2022                      leaders +24.3pt +0.63 (98%) | neural3 -0.9pt -0.05 (20%) | neural10 +0.7pt +0.05 (40%) | vote +8.4pt +0.49 (100%)
+   2023                      leaders -21.6pt -0.67 (6%) | neural3 +3.2pt +0.10 (60%) | neural10 +8.2pt +0.41 (80%) | vote -2.9pt -0.18 (0%)
+   2024                      leaders +27.8pt +0.71 (96%) | neural3 -15.3pt -0.44 (20%) | neural10 -10.7pt -0.41 (20%) | vote +5.2pt +0.14 (100%)
+   2025                      leaders -36.2pt +0.07 (62%) | neural3 +48.9pt +0.30 (40%) | neural10 +27.5pt +0.16 (40%) | vote +7.7pt -0.22 (0%)
+   2026                      leaders +1.2pt +0.06 (60%) | neural3 +19.0pt +0.39 (60%) | neural10 -25.0pt -0.70 (0%) | vote -1.9pt -0.06 (0%)
+mean of all forms (sub-accounts) leaders -1.8pt +0.16 (83%) | neural3 -7.0pt +0.00 (20%) | neural10 -3.0pt +0.01 (40%) | vote -1.8pt -0.02 (0%)

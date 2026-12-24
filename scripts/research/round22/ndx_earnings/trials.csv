@@ -1,0 +1,18 @@
+idea,versions,best,verdict
+"One fact at a time against the report session and the 5, 21, 63 sessions after (f1, f2, f3; about 130 facts, 4 spans, all / Nasdaq-100 members)",1596,"top minus bottom fifth 0.2-0.5% in the report session, t under 3 on Nasdaq",DEAD: no fact pays its costs
+"Trees and ridge on all facts, each year fitted on earlier years (m1)",8,"IC 0.026, top minus bottom tenth +0.37% before costs, about 0 since 2021",DEAD
+"Announcement premium, drift, linked names' reactions before the own report (ev1, ra1, ra2)",57,"own report after good linked reactions +0.33% Nasdaq (t 3.3), +0.18% NYSE",DEAD as a book
+"Days before a report by the EXPECTED date, overdue names, calm after (clk)",104,"0 to +3 bps a day, none over t 1.4 since 2019",DEAD: the known run-up is hindsight in the date
+QQQ around heavy report nights and season clock (idx1); QQQ from read-across (idx2),24,"session after a heavy night -18.5 bps (t -2.2, 175 days)",DEAD
+"Rotation into members with the best reactions, streaks of 2, 4, 8 reports (rot1)",24,13-18% a year against QQQ 19.2%,DEAD
+Taiwan's monthly sales to US chip makers and linked names (tw1),19,+0.1 to +0.3% in 5 sessions (t 0.5-1.5); best of three signals t 2.2,DEAD
+"Guidance words, crowded days, second good report in a row, Fridays (gd1)",56,"raised guidance but fell 3%+: -1.0% in 5 sessions (t -2.7) on Nasdaq, not on NYSE",DEAD
+"Moves without news fade (rev1, nr1, nr2, nr3)",88,"chain 7.0% a year, Sharpe 0.57, fall 27%",DEAD: nothing left at 2x costs
+"Reporters themselves after the gap (ld1, side)",68,gap up 2-4 sd at 09:31 +33 bps (t 5.0) before a spread of about 60,DEAD
+"Read-across on the daily table (ra3 to ra8, fixed books and chain ra5)",165,"chain 11.0% a year, Sharpe 1.57, -1.6% at 2x costs",led to the minutes
+"Read-across on minutes, entry times and universes (min_test, min_test2, min_book, cost, echo)",125,"09:31 at 20 bps: 2.7% a year, Sharpe 0.45",DEAD at 09:31
+"Leaders that gap without a report (ra8, echo)",3,-6% a year at 09:31 in the first 28 months,DEAD at 09:31
+"Books at 09:31: 64 versions and a learned score (final, ra9, echo2)",119,"all days of the daily table with the haircut 7.7% a year, Sharpe 0.85",DEAD
+"ECHO at the opening auction: 16 versions, chain, costs, slices (echo4, final2)",82,"chain 12.8% a year, Sharpe 1.88",WIN
+"ECHO: own pre-market price, limit-on-open, all sizes, earlier exits (own, uni, exit10, young)",73,none better than the plain book by more than 0.05 Sharpe,kept simple
+"ECHO in the evening (side, eve2)",34,"$100m+ names +42 bps to the next close before evening spreads, 18% of signals missing and those faded",DEAD

@@ -1,0 +1,21 @@
+KXBTC15M	fifteen_min	quadratic	1	CF Benchmarks	https://assets.kalshi.com/contract_terms/CRYPTO.pdf
+KXETH15M	fifteen_min	quadratic	1	CF Benchmarks	https://assets.kalshi.com/contract_terms/CRYPTO.pdf
+KXSOL15M	fifteen_min	quadratic	1	CF Benchmarks	https://assets.kalshi.com/contract_terms/CRYPTO.pdf
+KXXRP15M	fifteen_min	quadratic	1	CF Benchmarks	https://assets.kalshi.com/contract_terms/CRYPTO.pdf
+KXDOGE15M	fifteen_min	quadratic	1	CF Benchmarks	https://assets.kalshi.com/contract_terms/CRYPTO.pdf
+KXHYPE15M	fifteen_min	quadratic	1	CF Benchmarks	https://assets.kalshi.com/contract_terms/CRYPTO.pdf
+KXZEC15M	fifteen_min	quadratic	1	CF Benchmarks	https://assets.kalshi.com/contract_terms/CRYPTO.pdf
+KXBNB15M	fifteen_min	quadratic	1	CF Benchmarks	https://assets.kalshi.com/contract_terms/CRYPTO.pdf
+KXNEAR15M	fifteen_min	quadratic	1	CF Benchmarks	https://assets.kalshi.com/contract_terms/CRYPTO.pdf
+KXCRYPTOLEAD15M	fifteen_min	quadratic	1	CF Benchmarks	https://assets.kalshi.com/contract_terms/CRYPTORETURNCOMPARE.pdf
+KXGOLD15M	fifteen_min	quadratic	1	Pyth - Gold	https://assets.kalshi.com/contract_terms/COMMODITIES.pdf
+KXSILVER15M	fifteen_min	quadratic	1	Pyth - Silver	https://assets.kalshi.com/contract_terms/COMMODITIES.pdf
+KXWTI15M	fifteen_min	quadratic	1	Pyth - WTI	https://assets.kalshi.com/contract_terms/COMMODITIES.pdf
+KXCOPPER15M	fifteen_min	quadratic	1	Pyth - Copper	https://assets.kalshi.com/contract_terms/COMMODITIES.pdf
+KXNATGAS15M	fifteen_min	quadratic	1	Pyth - NATGAS	https://assets.kalshi.com/contract_terms/COMMODITIES.pdf
+KXEURUSD15M	fifteen_min	quadratic	1	Pyth	https://assets.kalshi.com/contract_terms/FXEURUSD.pdf
+KXINX15M	fifteen_min	quadratic	1	S&P Dow Jones Indices - S&P 500	https://assets.kalshi.com/contract_terms/INX15M.pdf
+KXJOBLESSCLAIMS	weekly	quadratic	1	Department of Labor	https://assets.kalshi.com/contract_terms/JOBLESS.pdf
+KXTSAW	weekly	quadratic	1	Transportation Security Administration	https://assets.kalshi.com/contract_terms/TSAW.pdf
+KXTRUEV	daily	quadratic	1	Truflation	https://assets.kalshi.com/contract_terms/ECONSTAT.pdf
+KXAAAGASD	daily	quadratic	1	AAA	https://assets.kalshi.com/contract_terms/AAAGAS.pdf

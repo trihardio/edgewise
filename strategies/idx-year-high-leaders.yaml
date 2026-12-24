@@ -1,0 +1,97 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# STRATEGY: IDX Year-High Leaders (IDX only, long only, daily). Round 22, lab rule_files, 2026-12-24.
+# The 52-week Leaders book (round 19) written in the rule language, so the Strategy Tester and the Screener can show it.
+# What is new against idx-52w-high-hold-v10: v10 waits for the first close above the year high after a base and misses a
+# stock when the account is full that day. This file is true on EVERY day the state holds, so a free slot is filled at once.
+# The strength floor (12-month gain at least 3 times the 12-month swing) keeps the list to about 4 stocks a day, so it
+# does not matter which of them is bought first. With a floor of 1 it did: 28% a year strongest first, 12-20% in random order.
+# Evidence: scripts/research/round22/review_rule_files/report.md, the reviewer's own rebuild (verdict WEAKER). Rolling yearly
+# choice 2013-2026, one Rp 100 million account that grows, real costs: 27.9% a year, Sharpe 1.65, worst fall 26.0%. The lab
+# said 34.9, 1.70 and 23.4. This exact file with its rule fixed: 31.5, 1.64, 27.2; at double costs 22.7 with a 46.5% fall.
+# Without the two strength floors that were added late, the clean proof is 23.5% a year with a 37.3% fall.
+# 2016, 2021, 2024 and 2025 made nearly all of it; 2014, 2015, 2019, 2020 and 2026 lost a little.
+# THE SAME BET as the paper account 52-week Leaders (daily correlation 0.65 to 0.73): show it, do not run both at full size.
+# Signals on bar CLOSE, fill at NEXT bar's OPEN.
+# ─────────────────────────────────────────────────────────────────────────────
+name: IDX Year-High Leaders
+summary: >-
+  IDX stocks on the daily chart, long only. Buys a stock whose 12-month gain is at least three times its yearly swing, that closed
+  within 5% of its highest close of the past year, with its averages in order and no jump of 20% in the last week. It is true on every
+  day that holds, not only on the breakout day. No new buys while IHSG is in a bear phase. Sells when the close falls 2.5 ATR below the
+  highest close of 22 sessions or under the 100-day average. Stop 5 ATR below the entry, no target, no time limit. The same bet as
+  the 52-week Leaders paper account: it wins and loses with it, so it does not spread the risk.
+spec_note: "[[IDX Year-High Leaders]]"
+status: backtesting
+kind: swing
+market: idx
+symbols: [IDX:BRPT, IDX:ANTM, IDX:MDKA, IDX:ERAA, IDX:PTRO]   # stocks where it has fired; the scan covers all of IDX
+timeframe: 1d
+start: 2018-01-01
+end: null
+indicators:
+  ma50: sma(close, 50)
+  ma100: sma(close, 100)
+  ma200: sma(close, 200)
+  strength: roc(close, 252) / hist_vol(close, 250, 242)      # 12-month gain in % over the 12-month swing in %
+  year_high: highest(close, 250)
+  trail: highest(close, 22) - 2.5 * atr(22)
+long:
+  rules:
+    - regime("idx") >= 0
+    - strength > 3
+    - close >= 0.95 * year_high
+    - ma50 > ma200
+    - close > ma50
+    - roc(close, 5) < 20
+  confluences:
+    min_score: 0
+    items:
+      - {name: Most stocks are rising (breadth above 50%), when: "breadth(50) > 0.5", weight: 1}
+short: null
+exit:
+  stop:   {type: atr, length: 14, mult: 5.0}
+  target: {type: none}
+  exit_when: "close < trail or close < ma100"
+risk:
+  initial_equity: 100000000
+  risk_per_trade_pct: 3.0            # the stop is wide (about 25%), so this buys ten equal slots of 10%; at 1% risk and 20% positions the test made 18% a year, at 2% and 10% 21%
+  max_position_pct: 10
+costs: market
+
+explain:
+  - concept: null
+    role: filter
+    text: >-
+      No new buys while IHSG is in the bear regime (close and 50-day average both below the 200-day average).
+  - concept: null
+    role: rule
+    text: >-
+      The 12-month gain is more than three times the stock's yearly swing (standard deviation of daily moves, a year). About 4 stocks a day pass.
+  - concept: high-52w
+    role: rule
+    text: >-
+      The close is within 5% of the highest close of the last 250 sessions.
+  - concept: ma-trend
+    role: filter
+    text: >-
+      The 50-day average is above the 200-day average and the close is above the 50-day.
+  - concept: null
+    role: filter
+    text: >-
+      Up less than 20% over 5 sessions, so it is not bought right after a jump.
+  - concept: breadth
+    role: confluence
+    text: >-
+      More than half of all IDX stocks are above their 50-day average. Adds 1 point; min_score is 0, so it does not gate.
+  - concept: null
+    role: exit
+    text: >-
+      Stop 5 ATR(14) below the entry, no target and no time limit. Long only.
+  - concept: null
+    role: exit
+    text: >-
+      Trailing exit: sells at the next open once a close is more than 2.5 ATR(22) below the highest close of the last 22 sessions.
+  - concept: ma-trend
+    role: exit
+    text: >-
+      Exits at the next open once a close falls below the 100-day average.

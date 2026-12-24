@@ -1,0 +1,80 @@
+KXTSAW events 199 2023-01-02 2026-12-21 quoted 195 autocorr of the change -0.25
+  40 h: rows 204 spread 6.0c | miss on last move -0.006 t -0.0 (69) halves -0.055 t -0.3 (30) / +0.122 t +0.2 (39) | on the quotes' own last day +nan t +nan (0) | plain miss -2.3c
+    blind NO                   bets  204 events  69  -1.5c  -3.0% t -0.6 win 48 by year {2024: 10.1, 2025: -3.1, 2026: -2.1} yes +nan no -1.5
+    blind YES                  bets  204 events  69  -6.0c -10.3% t -2.3 win 52 by year {2024: -17.9, 2025: -6.2, 2026: -4.3} yes -6.0 no +nan
+    quote only, edge 0.02      bets   18 events  15  +2.6c  +3.4% t +0.2 win 78 by year {2026: 2.6} yes +7.5 no +2.3
+    quote + last move, edge 0.02 bets   17 events  14  +1.0c  +1.3% t +0.1 win 76 by year {2026: 1.0} yes +7.5 no +0.6
+       an hour later           bets   17 events  14  +0.9c  +1.2% t +0.1 win 76 by year {2026: 0.9} yes +4.7 no +0.7
+    quote + both, edge 0.02    bets   17 events  14  +1.0c  +1.3% t +0.1 win 76 by year {2026: 1.0} yes +7.5 no +0.6
+  24 h: rows 281 spread 4.9c | miss on last move +0.152 t +0.8 (99) halves +0.254 t +1.3 (49) / +0.018 t +0.1 (50) | on the quotes' own last day +nan t +nan (0) | plain miss +0.8c
+    blind NO                   bets  281 events  99  -3.9c  -7.8% t -1.9 win 47 by year {2023: -30.4, 2024: -9.2, 2025: -3.0, 2026: -3.0} yes +nan no -3.9
+    blind YES                  bets  281 events  99  -2.3c  -4.2% t -1.1 win 53 by year {2023: 16.0, 2024: 0.9, 2025: -4.1, 2026: -1.6} yes -2.3 no +nan
+    quote only, edge 0.02      bets   12 events  12  +1.0c  +1.3% t +0.1 win 83 by year {2025: 12.2, 2026: 0.0} yes +1.0 no +nan
+    quote + last move, edge 0.02 bets   15 events  14  +3.9c  +5.2% t +0.4 win 80 by year {2025: -21.8, 2026: 16.8} yes +2.9 no +18.9
+       an hour later           bets   15 events  14  +2.5c  +3.2% t +0.3 win 80 by year {2025: -23.9, 2026: 15.7} yes +1.4 no +17.9
+    quote + both, edge 0.02    bets   15 events  14  +3.9c  +5.2% t +0.4 win 80 by year {2025: -21.8, 2026: 16.8} yes +2.9 no +18.9
+  12 h: rows 293 spread 5.3c | miss on last move +0.043 t +0.2 (131) halves +0.151 t +0.7 (71) / -0.159 t -0.5 (60) | on the quotes' own last day -1.959 t -1.5 (41) | plain miss -1.2c
+    blind NO                   bets  293 events 131  -2.2c  -4.4% t -1.1 win 48 by year {2023: -9.0, 2024: -0.5, 2025: -1.5, 2026: -3.6} yes +nan no -2.2
+    blind YES                  bets  293 events 131  -4.6c  -8.2% t -2.2 win 52 by year {2023: -2.8, 2024: -7.6, 2025: -5.4, 2026: -1.8} yes -4.6 no +nan
+    quote only, edge 0.02      bets   10 events  10 -21.8c -35.3% t -1.7 win 40 by year {2024: -35.6, 2025: -25.0, 2026: -10.9} yes +nan no -21.8
+    quote + last move, edge 0.02 bets   13 events  12 -14.7c -24.1% t -1.3 win 46 by year {2024: 29.5, 2025: -26.1, 2026: -3.0} yes +5.3 no -20.7
+       an hour later           bets   13 events  12 -15.1c -24.7% t -1.4 win 46 by year {2024: 23.7, 2025: -25.4, 2026: -4.1} yes +3.7 no -20.7
+    quote + both, edge 0.02    bets   13 events  12 -14.7c -24.1% t -1.3 win 46 by year {2024: 29.5, 2025: -26.1, 2026: -3.0} yes +5.3 no -20.7
+  6 h: rows 291 spread 4.9c | miss on last move +0.077 t +0.4 (129) halves +0.180 t +0.8 (67) / -0.195 t -0.4 (62) | on the quotes' own last day -2.036 t -1.4 (48) | plain miss +0.9c
+    blind NO                   bets  291 events 129  -4.1c  -8.0% t -1.9 win 46 by year {2023: -12.1, 2024: -6.4, 2025: -1.7, 2026: -3.2} yes +nan no -4.1
+    blind YES                  bets  291 events 129  -2.3c  -4.1% t -1.1 win 54 by year {2023: 3.7, 2024: -1.0, 2025: -4.2, 2026: -2.3} yes -2.3 no +nan
+    quote only, edge 0.02      bets   12 events  12  -3.7c  -6.9% t -0.3 win 50 by year {2025: -11.9, 2026: 20.8} yes -3.7 no +nan
+    quote + last move, edge 0.02 bets   19 events  17  -5.6c  -9.6% t -0.5 win 53 by year {2024: 40.1, 2025: -19.1, 2026: 20.8} yes +0.0 no -53.1
+       an hour later           bets   19 events  17  -6.9c -11.5% t -0.7 win 53 by year {2024: 35.0, 2025: -19.5, 2026: 18.9} yes -1.2 no -54.6
+    quote + both, edge 0.02    bets   22 events  20  -4.4c  -7.5% t -0.5 win 55 by year {2024: 40.1, 2025: -19.6, 2026: 19.1} yes +0.4 no -53.1
+  3 h: rows 306 spread 5.0c | miss on last move +0.016 t +0.1 (132) halves +0.063 t +0.3 (75) / -0.079 t -0.2 (57) | on the quotes' own last day -2.394 t -1.2 (49) | plain miss -2.1c
+    blind NO                   bets  306 events 132  -1.1c  -2.1% t -0.6 win 52 by year {2023: 4.1, 2024: -2.0, 2025: -0.1, 2026: -2.3} yes +nan no -1.1
+    blind YES                  bets  306 events 132  -5.3c -10.0% t -3.0 win 48 by year {2023: -10.1, 2024: -5.6, 2025: -6.4, 2026: -3.1} yes -5.3 no +nan
+    quote only, edge 0.02      bets   24 events  22  -7.4c -10.6% t -0.9 win 62 by year {2024: -27.6, 2025: -7.2, 2026: 2.5} yes +nan no -7.4
+    quote + last move, edge 0.02 bets   22 events  21  -9.2c -12.6% t -1.1 win 64 by year {2024: -27.2, 2025: -21.6, 2026: 2.5} yes +nan no -9.2
+       an hour later           bets   22 events  21  -9.3c -12.8% t -1.1 win 64 by year {2024: -26.1, 2025: -21.7, 2026: 2.1} yes +nan no -9.3
+    quote + both, edge 0.02    bets   22 events  21  -9.2c -12.6% t -1.1 win 64 by year {2024: -27.2, 2025: -21.6, 2026: 2.5} yes +nan no -9.2
+  1 h: rows 311 spread 5.1c | miss on last move -0.064 t -0.4 (129) halves -0.016 t -0.1 (65) / -0.143 t -0.5 (64) | on the quotes' own last day +0.541 t +0.5 (49) | plain miss -0.2c
+    blind NO                   bets  311 events 129  -3.1c  -6.1% t -1.6 win 47 by year {2023: 15.1, 2024: -7.0, 2025: -1.8, 2026: -1.8} yes +nan no -3.1
+    blind YES                  bets  311 events 129  -3.5c  -6.1% t -1.8 win 53 by year {2023: -24.4, 2024: -0.3, 2025: -4.6, 2026: -3.8} yes -3.5 no +nan
+    quote only, edge 0.02 few bets 2
+    quote + last move, edge 0.02 few bets 7
+       an hour later few bets 4
+    quote + both, edge 0.02    bets    8 events   8 -18.4c -33.0% t -1.6 win 38 by year {2025: -33.0, 2026: -3.9} yes -15.4 no -39.6
+KXTRUEV events 102 2026-08-04 2026-12-23 quoted 100 autocorr of the change -0.12
+   40 h: events 0
+  24 h: rows 252 spread 7.8c | miss on last move +0.119 t +0.5 (45) halves -0.161 t -0.2 (22) / +0.222 t +0.9 (23) | on the quotes' own last day +nan t +nan (0) | plain miss -4.9c
+    blind NO                   bets  252 events  45  +0.4c  +0.9% t +0.1 win 46 by year {2026: 0.4} yes +nan no +0.4
+    blind YES                  bets  252 events  45  -9.3c -14.8% t -3.1 win 54 by year {2026: -9.3} yes -9.3 no +nan
+    quote only, edge 0.02      bets   20 events   9  -4.2c  -8.5% t -0.3 win 45 by year {2026: -4.2} yes +nan no -4.2
+    quote + last move, edge 0.02 bets   19 events   8  -0.8c  -1.6% t -0.0 win 47 by year {2026: -0.8} yes +nan no -0.8
+       an hour later           bets   19 events   8  -0.4c  -0.8% t -0.0 win 47 by year {2026: -0.4} yes +nan no -0.4
+    quote + both, edge 0.02    bets   19 events   8  -0.8c  -1.6% t -0.0 win 47 by year {2026: -0.8} yes +nan no -0.8
+  12 h: rows 253 spread 8.0c | miss on last move +0.093 t +0.5 (60) halves +0.047 t +0.2 (28) / +0.138 t +0.5 (32) | on the quotes' own last day +nan t +nan (0) | plain miss -0.4c
+    blind NO                   bets  253 events  60  -4.2c  -8.6% t -3.0 win 45 by year {2026: -4.2} yes +nan no -4.2
+    blind YES                  bets  253 events  60  -4.9c  -8.2% t -4.1 win 55 by year {2026: -4.9} yes -4.9 no +nan
+    quote only, edge 0.02      bets   34 events  18  +9.1c +10.7% t +2.0 win 94 by year {2026: 9.1} yes +10.3 no +8.5
+    quote + last move, edge 0.02 bets   32 events  17  +4.0c  +4.8% t +0.8 win 88 by year {2026: 4.0} yes +9.6 no +2.2
+       an hour later           bets   31 events  16  +0.8c  +0.9% t +0.2 win 87 by year {2026: 0.8} yes +8.2 no -1.8
+    quote + both, edge 0.02    bets   32 events  17  +4.0c  +4.8% t +0.8 win 88 by year {2026: 4.0} yes +9.6 no +2.2
+  6 h: rows 178 spread 8.9c | miss on last move -0.114 t -0.5 (54) halves -0.087 t -0.2 (27) / -0.141 t -0.8 (27) | on the quotes' own last day +nan t +nan (0) | plain miss +1.5c
+    blind NO                   bets  178 events  54  -6.5c -14.1% t -4.4 win 40 by year {2026: -6.5} yes +nan no -6.5
+    blind YES                  bets  178 events  54  -3.4c  -5.4% t -3.0 win 60 by year {2026: -3.4} yes -3.4 no +nan
+    quote only, edge 0.02 few bets 7
+    quote + last move, edge 0.02 bets    8 events   7 +10.2c +11.4% t +4.3 win 100 by year {2026: 10.2} yes +10.2 no +10.3
+       an hour later few bets 6
+    quote + both, edge 0.02    bets    8 events   7 +10.2c +11.4% t +4.3 win 100 by year {2026: 10.2} yes +10.2 no +10.3
+  3 h: rows 47 spread 8.3c | miss on last move -0.305 t -0.5 (31) halves -1.217 t -2.2 (14) / +0.847 t +1.7 (17) | on the quotes' own last day +0.063 t +5303309142836087.0 (1) | plain miss +2.9c
+    blind NO                   bets   47 events  31  -7.5c -19.0% t -2.7 win 32 by year {2026: -7.5} yes +nan no -7.5
+    blind YES                  bets   47 events  31  -1.6c  -2.2% t -0.6 win 68 by year {2026: -1.6} yes -1.6 no +nan
+    quote only, edge 0.02 few bets 0
+    quote + last move, edge 0.02 few bets 0
+       an hour later few bets 0
+    quote + both, edge 0.02 few bets 0
+  1 h: rows 21 spread 8.9c | miss on last move -2.160 t -1.4 (19) halves -2.915 t -1.3 (9) / -0.892 t -2.9 (10) | on the quotes' own last day -0.156 t -0.4 (9) | plain miss +6.7c
+    blind NO                   bets   21 events  19 -11.6c -32.8% t -2.4 win 24 by year {2026: -11.6} yes +nan no -11.6
+    blind YES                  bets   21 events  19  +2.0c  +2.6% t +0.4 win 76 by year {2026: 2.0} yes +2.0 no +nan
+    quote only, edge 0.02 few bets 0
+    quote + last move, edge 0.02 few bets 0
+       an hour later few bets 0
+    quote + both, edge 0.02 few bets 0

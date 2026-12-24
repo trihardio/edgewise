@@ -25,10 +25,10 @@ import time
 import urllib.request
 from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
-from datetime import date, timedelta
+from datetime import UTC, date, datetime, timedelta
 from typing import Any
 
-from lemma.data import instruments
+from lemma.data import do_not_hold, instruments
 from lemma.data.market import CEX, DataError, ccxt_client, ccxt_symbol
 
 CG = "https://api.coingecko.com/api/v3"
@@ -150,6 +150,22 @@ def _stock(symbol: str) -> dict[str, Any]:
         }
 
     return _ttl(("stock", t), STOCK_TTL, fetch)
+
+
+def _floor(symbol: str) -> dict[str, Any] | None:
+    """The price floors of a US stock (brief/floors.py) from finished daily bars; None when the bars did not load."""
+    from lemma.brief import floors
+    from lemma.data.market import load_ohlcv
+    from lemma.screener.hunt import closed_only
+
+    def fetch() -> dict[str, Any]:
+        start = (datetime.now(UTC) - timedelta(days=5 * 365)).strftime("%Y-%m-%d")  # the slowest swing halves in 500 sessions
+        return floors.of_us(symbol.partition(":")[2], closed_only(load_ohlcv(symbol, "1d", start=start), "1d", "us", time.time())["close"])
+
+    try:
+        return _ttl(("floor", symbol), STOCK_TTL, fetch)
+    except Exception:  # noqa: BLE001 - one block; the panel stands without it
+        return None
 
 
 def _stock_links(prefix: str, ticker: str, site: str | None) -> list[dict[str, str]]:
@@ -301,6 +317,8 @@ def build(symbol: str) -> dict[str, Any]:
         kind, body = "crypto", _crypto(symbol)
     elif prefix == "IDX" or prefix in {"US", "NASDAQ", "NYSE", "AMEX", "ARCA", "BATS"}:
         kind, body = "stock", _stock(symbol)
+        if prefix != "IDX" and not body["etf"]:
+            body = {**body, "avoid": do_not_hold.lookup(symbol), "floor": _floor(symbol)}
     elif prefix in instruments.MARKET_OF_PREFIX:
         kind, body = "macro", _macro(symbol)
     else:

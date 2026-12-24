@@ -186,6 +186,13 @@ def settle(L: dict[str, Any], px: dict[str, float], stamps: dict[str, list[dict[
     return out
 
 
+def priced(names: Any, px: dict[str, float]) -> None:
+    """Raise when a coin that still trades has no price: the list came back short. One that stopped trading passes, and `trade_to` leaves
+    its part in cash as the tests did. Averages of the past days keep a weight in a dead coin for up to two weeks (LYN, December 2026)."""
+    if (lost := set(names) - set(px)) and (lost := sorted(lost & set(coins()))):
+        raise RuntimeError(f"no price for {', '.join(lost[:5])}")
+
+
 def trade_to(L: dict[str, Any], w: pd.Series, px: dict[str, float]) -> float:
     """Move the positions to the target weights of the current equity; returns the cost paid."""
     eq, cost, pos = L["equity"], 0.0, {}

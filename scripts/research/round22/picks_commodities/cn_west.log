@@ -1,0 +1,25 @@
+weekly correlation of the same goods, 2019 to 2026
+  CU  COPPER    0.87 0.85 0.83 0.72 0.73 0.75 0.62 0.84
+  AU  GOLD      0.87 0.87 0.80 0.69 0.59 0.81 0.86 0.86
+  AG  SILVER    0.97 0.96 0.85 0.80 0.75 0.84 0.87 0.93
+  SC  CRUDE_W   0.86 0.80 0.71 0.52 0.57 0.77 0.81 0.68
+  FU  HEATOIL   0.70 0.81 0.65 0.49 0.56 0.49 0.73 0.75
+  SR  SUGAR11   0.25 0.25 0.50 0.60 0.57 0.52 0.61 0.42
+  CF  COTTON2   0.76 0.76 0.76 0.71 0.33 0.56 0.46 0.49
+  M   SOYMEAL   0.52 0.72 0.66 0.60 0.54 0.56 0.43 0.54
+  Y   SOYOIL    0.63 0.74 0.70 0.65 0.63 0.65 0.55 0.52
+  A   SOYBEAN   0.27 0.08 0.00 0.10 0.24 0.44 0.25 0.24
+  C   CORN      0.25 0.13 0.26 0.54 0.08 0.16 0.08 0.12
+  LH  LEANHOG   nan nan 0.20 -0.17 0.24 0.19 0.12 0.09
+curve known, share of tradable days by year {2017: nan, 2018: 0.47, 2019: 0.97, 2020: 0.99, 2021: 0.99, 2022: 0.99, 2023: 1.0, 2024: 1.0, 2025: 0.99, 2026: 0.99}
+== does China lead? 2019 on
+dearer in China than here 1    2018 net -0.30 2x -0.66 | <00   nan 00s   nan 10-17   nan 18-24 -0.10 Apr24+ -0.76 turn 144
+China's own move 1             2018 net  0.02 2x -0.23 | <00   nan 00s   nan 10-17   nan 18-24 -0.09 Apr24+  0.21 turn 113
+dearer in China than here 5    2018 net  0.03 2x -0.15 | <00   nan 00s   nan 10-17   nan 18-24 -0.10 Apr24+  0.30 turn 65
+China's own move 5             2018 net  0.33 2x  0.20 | <00   nan 00s   nan 10-17   nan 18-24  0.41 Apr24+  0.18 turn 57
+dearer in China than here 21   2018 net  0.27 2x  0.17 | <00   nan 00s   nan 10-17   nan 18-24  0.13 Apr24+  0.57 turn 30
+China's own move 21            2018 net  0.68 2x  0.61 | <00   nan 00s   nan 10-17   nan 18-24  0.64 Apr24+  0.77 turn 27
+dearer in China than here 63   2018 net  0.72 2x  0.65 | <00   nan 00s   nan 10-17   nan 18-24  0.58 Apr24+  1.01 turn 17
+China's own move 63            2018 net  0.51 2x  0.46 | <00   nan 00s   nan 10-17   nan 18-24  0.83 Apr24+ -0.07 turn 15
+Chinese curve tight            2018 net  0.26 2x  0.21 | <00   nan 00s   nan 10-17   nan 18-24  0.56 Apr24+ -0.44 turn 14
+Chinese curve against its own  2019 net  0.51 2x  0.43 | <00   nan 00s   nan 10-17   nan 18-24  0.76 Apr24+  0.07 turn 19

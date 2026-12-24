@@ -235,6 +235,7 @@ COIN_METHOD = ("The range is how much coins usually move over that time, scaled 
 
 def horizons(sym: str, df: pd.DataFrame) -> dict[str, Any] | None:
     """Where the coin may be in a day to three years (brief/horizons.py): ranges and base rates, no call."""
+    from lemma.brief import floors
     from lemma.brief import horizons as hz
     from lemma.research import coin_horizons
 
@@ -248,7 +249,8 @@ def horizons(sym: str, df: pd.DataFrame) -> dict[str, Any] | None:
     if len(swap):  # trading stopped for days: a token swap or a new coin under the old name, so only what came after counts
         close = close.iloc[swap[-1] + 1:]
     fit = coin_horizons.inputs(close, hz.fitted("coin"))
-    return hz.view(sym, base, close, fit["family"], crypto=True, key=fit["key"], p=fit["p"], method=COIN_METHOD)
+    out = hz.view(sym, base, close, fit["family"], crypto=True, key=fit["key"], p=fit["p"], method=COIN_METHOD)
+    return out and {**out, "floor": floors.of_coin(base, close)}
 
 
 def build(symbol: str, with_pack: bool = True, now: float | None = None) -> dict[str, Any]:

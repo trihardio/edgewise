@@ -430,6 +430,8 @@ CLI for the bots: `python -m lemma onchain transfers|flows|smart|stables|crowd|l
 `config/paper_books.yaml`; the letter's rule is in `forwardtest/books.py` and never reaches the Screener or the Brief.
 `waits` says which data an account is waiting for (`next_try`: when it looks again, unix seconds) and `missed` that it was too late to decide
 for the last session; neither is an error. An account whose file cannot be read has `state: "unreadable"`, its `error` and no figures.
+`green` (`forwardtest/green_days.py`): `days`, `weeks` and `months` as `[green, all]` over the last 90 days the account keeps, leaving out days on which nothing
+moved; `early` under `need` (20) days; `plan`: the share to plan on for each, in percent, from `config/round22/green_plan.json`, or null without a planned figure.
 
 ### Forward-testing bot: `GET /api/forward-bot?market=`, `PUT /api/forward-bot?market=` `{"running"?, "every_min"?, "kinds"?}`
 `market`: `crypto` (the default) or `idx`; any other is a 422. Each market is its own bot with its own play, pause,
@@ -782,10 +784,21 @@ modelled: a perp backtest without funding would leave out a real cost.
 ```json
 {"results": [{"symbol": "BINANCE:BTCUSDT", "ticker": "BTCUSDT", "name": "Bitcoin", "market": "crypto"}]}
 ```
+The order of the rows (round 22). Crypto rows, also in the Today view, carry `coin_rank`: null, or `{place, of, grade, beats, wins, why, against}`
+(`src/lemma/screener/coin_rank.py`); each entry of `coins` carries `coin_rank`: null, or that object for `long` and for `short`. IDX swing rows,
+also in the Today view and on the Brief's swing picks, carry `stock_rank` (`src/lemma/screener/idx_order.py`): `{grade, place, of, votes, up20_pct,
+mean20_pct, win20_pct, loss20_pct, worst_year_pct, best_year_pct, day, why}`, with `grade` null and only `day` and `why` when the stock was not ranked. `wins` (made money), `beats` (beat the usual coin)
+and `up20_pct` (up after 20 sessions) are out of 100: the past record of names ranked like this one, for coins over 7 days with the ranking's own stop
+and target. They are never the record of the setup beside them. `coin_order` / `stock_order`: `{day, of, error, note}`, `day` null when the scan kept its old order.
+
 ### `GET /api/snapshot?symbol=IDX:BBCA`
 The Home quote panel (`ui/src/home/QuotePanel.tsx`), computed from about 420 days of **daily bars only**, the same
 free data the chart loads (`src/lemma/data/snapshot.py`). There is no order book, running trade, broker or
 foreign-flow data: those need a paid exchange feed. Cached 60 s.
+- `avoid` (US only, else null): the do-not-hold list for small companies (`src/lemma/data/do_not_hold.py`): `{as_of, known, reasons, fell, middle_pct,
+  worse}`. `as_of` is the list's date, `known` the newest reason's, `fell` how many of 100 such stocks fell over the next half year in the test,
+  `middle_pct` the middle result. The list is `config/round22/us_do_not_hold.csv`, remade by hand with `scripts/research/round22/wire_do_not_hold.py`;
+  an entry lapses by itself. The same `avoid` is on `/api/research/pack` and `/api/symbol-details`.
 - `stats`: the last daily bar against the one before. `lots` is IDX only (volume ÷ lot size). `value_est` is
   volume × typical price, an estimate. `avg_volume_20` covers the 20 sessions before the last bar; `rel_volume`
   is the last bar's volume against it (a session still trading reads low). `atr_14` uses Wilder smoothing.
@@ -882,6 +895,17 @@ minutes): `{group, made_at, items}`. An item has `symbol`, `name`, `as_of`, `pri
 date, `p_up` and `base_up` (null where history holds about one separate period), `call` (null unless a direction edge was measured),
 `edge`, `range_ok`, `base_ok` (the past share beat 50/50 on the test), `judge` (`few`: under 10 separate test periods), `record` and `note`. Stock and coin analysis carry the same
 object under `horizons`, or null. Fitted numbers: `config/horizons/*.json`, written by `scripts/research/horizons/`.
+
+`floor`, on each item here, in the `horizons` of the stock and coin analysis and on `/api/symbol-details` for US stocks, is the price it should not
+close below on a date (`src/lemma/brief/floors.py`): `{rows, broke, tested_on, made, why}`. A row has `label`, `until`, `low` (price), `pct`, `held` (percent
+of tries in the test), `when_wrong` (average change when the floor failed), `tries`, `worst_year` and `worst_held`. Spans whose promise failed the test are
+in `broke`, never in `rows`; with no rows, `why` says that there is no reliable floor. Fitted numbers: `config/round22/price_floors.json`, written by
+`scripts/research/round22/wire_price_floors.py`; refit each January.
+
+### `GET /api/commodity-picks`
+The ranking of 24 commodities on the Brief's World page: `config/round22/commodity_picks.json` as it is, plus `expired` (true after `until`). It is a
+dated list, not a live feed: the app does not load the export sales, grain inspections and gas storage it needs. Remade by hand with
+`scripts/research/round22/wire_commodity_picks.py`.
 
 ### `GET /api/brief/call` · `GET /api/brief/simulation?days=21`
 The IHSG direction call and the Monte Carlo market simulation (`src/lemma/brief/predict.py`, Brief → IHSG call).

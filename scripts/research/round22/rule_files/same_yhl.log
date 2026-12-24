@@ -1,0 +1,8 @@
+scripts/research/round22/rule_files/returns_year_high_leaders.csv: SAME BET as the first line (compared with 216 of 216 files)
+                                                                 book  daily  weekly  days
+                    round19/review_idx52w/returns_rebuilt_best_40.csv   0.73    0.75  3372
+                           round19/idx52w/returns_leaders_rolling.csv   0.73    0.74  3375
+                 round21/idx_fast_strength/returns_vote_book_plus.csv   0.64    0.70  3375
+round21/review_idx_fast_strength/returns_vote_book_plus_corrected.csv   0.63    0.70  3372
+                        round20/idx_improve/returns_idx_vote_book.csv   0.61    0.68  3375
+         round20/review_idx_improve/returns_rebuilt_idx_vote_book.csv   0.60    0.67  3372

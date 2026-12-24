@@ -1,0 +1,39 @@
+== base: weights {'lm': 0.85, 'lm_k': -0.03, 'z0': 0.28, 'z0_k': 0.11}
+8 coins DECEMBER gain +2.0e-4 day t +0.8 days 23
+8 coins edge 0.01                            bets   880 days  23 win 48.2 cost 0.51 -3.24c a bet, day t -1.9
+8 coins edge 0.02                            bets   140 days  22 win 67.1 cost 0.61 +6.48c a bet, day t +1.3
+8 coins edge 0.03                            bets    46 days  14 win 60.9 cost 0.57 +4.05c a bet, day t +0.5
+8 coins edge 0.02 a minute later             bets   140 days  22 win 67.1 cost 0.60 +6.96c a bet, day t +1.6
+8 coins edge 0.02, 1c worse                  bets    45 days  14 win 60.0 cost 0.58 +1.81c a bet, day t +0.2
+Bitcoin DECEMBER gain +0.6e-4 day t +0.1 days 23
+Bitcoin edge 0.01                            bets    91 days  23 win 60.4 cost 0.61 -0.13c a bet, day t -0.0
+Bitcoin edge 0.02                            bets    12 days   9 win 58.3 cost 0.64 -6.00c a bet, day t -0.5
+Bitcoin edge 0.03                            bets     5 days   4 win 100.0 cost 0.82 +18.44c a bet, day t +4.3
+Bitcoin edge 0.02 a minute later             bets    12 days   9 win 58.3 cost 0.68 -10.09c a bet, day t -0.8
+Bitcoin edge 0.02, 1c worse                  bets     5 days   4 win 100.0 cost 0.83 +17.49c a bet, day t +4.3
+== lean: weights {'lm': 0.84, 'lm_k': -0.0, 'z0': 0.35, 'z0_k': 0.02, 'wb': -0.18}
+8 coins DECEMBER gain -3.2e-4 day t -0.4 days 23
+8 coins edge 0.01                            bets  9646 days  23 win 47.2 cost 0.47 -0.05c a bet, day t -0.0
+8 coins edge 0.02                            bets  6413 days  23 win 47.4 cost 0.47 +0.01c a bet, day t +0.0 | BNB:-1.0(710) DOGE:+0.9(798) ETH:+1.2(749) HYPE:-1.2(832) NEAR:-0.4(919) SOL:-0.0(770) XRP:+0.4(804) ZEC:+0.3(831)
+8 coins edge 0.03                            bets  4073 days  23 win 48.1 cost 0.48 +0.45c a bet, day t +0.3
+8 coins edge 0.02 a minute later             bets  6413 days  23 win 47.4 cost 0.48 -0.42c a bet, day t -0.3
+8 coins edge 0.02, 1c worse                  bets  4068 days  23 win 48.3 cost 0.49 -0.56c a bet, day t -0.3
+Bitcoin DECEMBER gain -6.0e-4 day t -0.5 days 23
+Bitcoin edge 0.01                            bets  1086 days  23 win 46.5 cost 0.47 -0.34c a bet, day t -0.2
+Bitcoin edge 0.02                            bets   669 days  23 win 46.9 cost 0.47 -0.41c a bet, day t -0.2 | BTC:-0.4(669)
+Bitcoin edge 0.03                            bets   405 days  23 win 48.4 cost 0.48 +0.37c a bet, day t +0.1
+Bitcoin edge 0.02 a minute later             bets   669 days  23 win 46.9 cost 0.47 -0.34c a bet, day t -0.2
+Bitcoin edge 0.02, 1c worse                  bets   405 days  23 win 48.4 cost 0.49 -0.79c a bet, day t -0.2
+== lean+flow: weights {'lm': 0.85, 'lm_k': -0.01, 'z0': 0.34, 'z0_k': 0.03, 'wb': -0.17, 'wf': -0.18}
+8 coins DECEMBER gain -4.3e-4 day t -0.6 days 23
+8 coins edge 0.01                            bets 10270 days  23 win 46.8 cost 0.47 -0.49c a bet, day t -0.5
+8 coins edge 0.02                            bets  6960 days  23 win 47.2 cost 0.48 -0.32c a bet, day t -0.3
+8 coins edge 0.03                            bets  4517 days  23 win 48.4 cost 0.48 +0.68c a bet, day t +0.4
+8 coins edge 0.02 a minute later             bets  6960 days  23 win 47.2 cost 0.48 -0.68c a bet, day t -0.6
+8 coins edge 0.02, 1c worse                  bets  4493 days  23 win 48.5 cost 0.49 -0.39c a bet, day t -0.2
+Bitcoin DECEMBER gain -5.9e-4 day t -0.5 days 23
+Bitcoin edge 0.01                            bets  1164 days  23 win 45.6 cost 0.46 -0.19c a bet, day t -0.1
+Bitcoin edge 0.02                            bets   700 days  23 win 46.6 cost 0.46 +0.12c a bet, day t +0.1
+Bitcoin edge 0.03                            bets   419 days  23 win 48.7 cost 0.47 +1.51c a bet, day t +0.4
+Bitcoin edge 0.02 a minute later             bets   700 days  23 win 46.6 cost 0.46 +0.62c a bet, day t +0.3
+Bitcoin edge 0.02, 1c worse                  bets   414 days  23 win 49.3 cost 0.48 +0.81c a bet, day t +0.2

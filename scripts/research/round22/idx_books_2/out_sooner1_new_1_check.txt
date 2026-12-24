@@ -1,0 +1,45 @@
+IDX labs: read idx_dead/NOTES.md. The old IDX table does hold the companies that died from 2020 on; the hole is before 2020 (130 of 672 names). Repaired table: idx_dead.
+All labs and reviewers: the Claude plan's 5-hour limit cut everyone off from 17:12 to 17:20 and will probably do so again between 19:00 and 22:20. After every result write the number and the next step to NOTES.md, and finish the best idea before you start a new one.
+US labs and reviewers (us_books_2, nasdaq_small, ndx_*, paper_gap): Yahoo's open of a US stock is the first trade of the day, not the opening auction, and flatters picks at the open. See ndx_stocks_in_play/NOTES.md, 18:00. Test fills at the auction price or minutes later.
+days in the table 5457 cut at 2024-07-01 row 4860 | largest gap in the targets before the cut 0.0 | mean gap after it nan
+===== new: rows 5457, last day 2026-12-21, names wanted ever 487
+--- cost 1.0
+as it runs (held, band 1%)          36.3% Sh 2.34 DD 18.3 | 25 43 28 17 -3 96 20 6 15 18 112 12 21 37 234 21
+sooner, band 1%                     38.2% Sh 2.47 DD 17.6 | dSh +0.13 eq.risk  38.7% | 25 47 30 20 0 92 19 4 12 17 128 14 23 33 249 31
+sooner, band 2%                     37.9% Sh 2.50 DD 16.5 | dSh +0.16 eq.risk  39.3%
+sooner, band 3%                     37.8% Sh 2.60 DD 16.3 | dSh +0.25 eq.risk  41.0%
+sooner, band 4%                     36.1% Sh 2.59 DD 16.7 | dSh +0.25 eq.risk  40.9%
+sooner, band 5%                     30.5% Sh 2.43 DD 15.9 | dSh +0.08 eq.risk  37.8%
+bands only, chosen each January     33.3% Sh 2.37 DD 17.6 | dSh +0.03 eq.risk  36.7% | 25 43 29 16 6 80 19 4 20 21 97 5 13 33 192 18
+SOONER, band chosen each January    35.7% Sh 2.51 DD 17.6 | dSh +0.17 eq.risk  39.5% | 25 47 28 15 6 79 15 2 14 19 111 12 18 33 217 36
+     bands [np.float64(2.5), np.float64(4.0), np.float64(4.0), np.float64(4.0), np.float64(4.0), np.float64(4.0), np.float64(3.0), np.float64(4.0), np.float64(4.0), np.float64(4.0), np.float64(4.0), np.float64(4.0), np.float64(3.0), np.float64(4.0)]
+sooner, mean of nine bands          36.2% Sh 2.55 DD 16.5 | dSh +0.21 eq.risk  40.2% | 24 42 28 16 3 82 18 4 16 18 112 14 19 35 226 32
+  chosen: history redrawn, change does not help 2.1%, t of the daily gap 2.3; years better at equal risk 10 of 16; without the best year 29.5% (as it runs 30.0%), without 2021 and 2025 20.5% (20.6%); 2019-26 dSh +0.25
+  mean: history redrawn, change does not help 0.0%, t of the daily gap 3.7; years better at equal risk 13 of 16; without the best year 29.9% (as it runs 30.0%), without 2021 and 2025 20.7% (20.6%); 2019-26 dSh +0.27
+  as it runs: green days 57% weeks 63% months 69% worst day -8.6% best 5.0%
+  chosen    : green days 57% weeks 64% months 68% worst day -7.0% best 4.8%
+  mean      : green days 57% weeks 64% months 70% worst day -6.6% best 4.7%
+  sooner band 3%, orders 1 later    34.5% Sh 2.34 DD 19.6 | dSh +0.00 eq.risk  36.3%
+  sooner band 3%, orders 2 later    34.1% Sh 2.30 DD 20.9 | dSh -0.04 eq.risk  35.5%
+  sooner band 3%, orders 3 later    32.8% Sh 2.21 DD 22.3 | dSh -0.13 eq.risk  33.9%
+  sooner band 3%, orders 5 later    31.0% Sh 2.10 DD 18.7 | dSh -0.24 eq.risk  31.8%
+  as it runs, Rp 1 bn               37.2% Sh 2.36 DD 18.7
+  sooner band 3%, Rp 1 bn           38.8% Sh 2.62 DD 16.6
+  as it runs, Rp 5 bn               37.3% Sh 2.38 DD 18.9
+  sooner band 3%, Rp 5 bn           35.7% Sh 2.54 DD 16.2
+  the same changes dealt to other wanted names (8): -0.47, best -0.39; real, band 1%: +0.13
+  as it runs: round trips 1633, stocks 461, won 43%, mean +9.1% median -1.1%, mean loss -7.5%, held 17 sessions; turnover 9.3 a year, invested 65%
+  sooner band 3%: round trips 1048, stocks 401, won 43%, mean +12.9% median -1.2%, mean loss -8.3%, held 25 sessions; turnover 6.7 a year, invested 58%
+--- cost 2.0
+as it runs (held, band 1%)          27.5% Sh 1.85 DD 22.0 | 15 31 20 8 -10 83 10 -2 8 10 100 7 16 30 212 16
+sooner, band 1%                     28.8% Sh 1.95 DD 20.0 | dSh +0.10 eq.risk  29.2% | 15 34 22 10 -7 80 10 -3 5 9 113 8 18 26 221 24
+sooner, band 2%                     29.9% Sh 2.04 DD 18.3 | dSh +0.19 eq.risk  30.9%
+sooner, band 3%                     31.1% Sh 2.20 DD 17.8 | dSh +0.35 eq.risk  33.7%
+sooner, band 4%                     30.4% Sh 2.22 DD 17.3 | dSh +0.37 eq.risk  34.1%
+sooner, band 5%                     26.4% Sh 2.13 DD 16.7 | dSh +0.28 eq.risk  32.5%
+bands only, chosen each January     27.1% Sh 2.03 DD 18.7 | dSh +0.17 eq.risk  30.6% | 15 31 22 9 2 73 11 -1 19 17 78 5 13 30 181 10
+SOONER, band chosen each January    29.8% Sh 2.15 DD 18.9 | dSh +0.30 eq.risk  32.9% | 15 34 21 8 2 73 9 -2 16 15 102 8 15 29 199 31
+     bands [np.float64(2.5), np.float64(4.0), np.float64(4.0), np.float64(4.0), np.float64(4.0), np.float64(4.0), np.float64(4.0), np.float64(4.0), np.float64(4.0), np.float64(4.0), np.float64(4.0), np.float64(4.0), np.float64(4.0), np.float64(4.0)]
+sooner, mean of nine bands          29.5% Sh 2.14 DD 17.5 | dSh +0.29 eq.risk  32.7% | 16 33 22 9 -2 73 11 -1 10 13 101 10 16 30 208 27
+  chosen: history redrawn, change does not help 0.0%, t of the daily gap 3.8; years better at equal risk 13 of 16; without the best year 24.2% (as it runs 22.1%), without 2021 and 2025 16.0% (13.7%); 2019-26 dSh +0.39
+  mean: history redrawn, change does not help 0.0%, t of the daily gap 4.9; years better at equal risk 15 of 16; without the best year 24.0% (as it runs 22.1%), without 2021 and 2025 15.5% (13.7%); 2019-26 dSh +0.32

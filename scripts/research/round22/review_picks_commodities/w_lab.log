@@ -1,0 +1,14 @@
+families ['all carry', 'all trend', 'all front against next', 'all value', 'all positions', 'group positions', 'own trend', 'own carry', 'own both', 'stocks'] last day 2026-12-21
+their returns against mine, daily correlation after March 2024 {'CRUDE_W': 1.0, 'HEATOIL': 0.96, 'GASOILINE': 1.0, 'GAS_US': 1.0, 'GOLD': 1.0, 'SILVER': 1.0, 'PLAT': 1.0, 'PALLAD': 1.0, 'COPPER': 0.71, 'CORN': 1.0, 'WHEAT': 1.0, 'REDWHEAT': 0.96, 'SOYBEAN': 1.0, 'SOYMEAL': 0.93, 'SOYOIL': 0.97, 'OATIES': 0.94, 'RICE': 0.99, 'COFFEE': 1.0, 'COCOA': 1.0, 'COTTON2': 1.0, 'SUGAR11': 1.0, 'LIVECOW': 1.0, 'LEANHOG': 0.99, 'FEEDCOW': 0.95}
+lab weights, my simulator            {'cagr': 5.41, 'sr': 0.74, 'vol': 7.5, 'dd': 19.9, 'nobest': 0.7} <00 0.82 00s 1.08 10-17 0.23 18-24 0.64 Apr24+ 0.90
+corr with lab file 0.997
+  since 2010                         {'cagr': 3.3, 'sr': 0.5, 'vol': 7.0, 'dd': 19.9, 'nobest': 0.4} <00 nan 00s nan 10-17 0.23 18-24 0.64 Apr24+ 0.90
+  2x                                 {'cagr': 3.98, 'sr': 0.56, 'vol': 7.5, 'dd': 25.0, 'nobest': 0.52} <00 0.50 00s 0.87 10-17 0.10 18-24 0.50 Apr24+ 0.81
+lab weights on MY prices             {'cagr': 5.42, 'sr': 0.74, 'vol': 7.5, 'dd': 19.9, 'nobest': 0.7} <00 0.82 00s 1.08 10-17 0.23 18-24 0.63 Apr24+ 0.91
+no curve, without goods              {'cagr': 4.28, 'sr': 0.59, 'vol': 7.6, 'dd': 27.0, 'nobest': 0.53} <00 0.88 00s 0.90 10-17 -0.01 18-24 0.33 Apr24+ 0.87
+no curve, without SOYBEAN,PALLAD,CORN {'cagr': 3.49, 'sr': 0.57, 'vol': 6.4, 'dd': 23.9, 'nobest': 0.51} <00 0.73 00s 0.90 10-17 0.09 18-24 0.31 Apr24+ 0.83
+no curve in 17 funds, 5 bp, free borrow {'cagr': 3.49, 'sr': 0.45, 'vol': 8.4, 'dd': 24.6, 'nobest': 0.31} <00 nan 00s nan 10-17 -0.09 18-24 0.60 Apr24+ 1.19
+  borrow 1% a year                   {'cagr': 3.04, 'sr': 0.4, 'vol': 8.4, 'dd': 26.1, 'nobest': 0.26} <00 nan 00s nan 10-17 -0.14 18-24 0.55 Apr24+ 1.13
+  borrow 3% a year                   {'cagr': 2.15, 'sr': 0.3, 'vol': 8.4, 'dd': 28.9, 'nobest': 0.16} <00 nan 00s nan 10-17 -0.25 18-24 0.45 Apr24+ 1.03
+  futures, same days                 {'cagr': 3.36, 'sr': 0.52, 'vol': 6.7, 'dd': 19.9, 'nobest': 0.41} <00 nan 00s nan 10-17 0.17 18-24 0.64 Apr24+ 0.90
+  hold the 17 funds, equal risk      {'cagr': -0.17, 'sr': 0.03, 'vol': 9.9, 'dd': 50.3, 'nobest': -0.1} <00 nan 00s nan 10-17 -0.73 18-24 0.58 Apr24+ 0.43

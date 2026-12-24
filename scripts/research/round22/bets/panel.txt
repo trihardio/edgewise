@@ -1,0 +1,9 @@
+BTC 4936 69104 4936 both quotes 0.962 yes 0.48
+ETH 4936 69104 4936 both quotes 0.955 yes 0.49
+SOL 4936 69104 4936 both quotes 0.958 yes 0.485
+XRP 4936 69104 4936 both quotes 0.953 yes 0.491
+DOGE 4936 69104 4936 both quotes 0.96 yes 0.49
+HYPE 4936 69104 4936 both quotes 0.949 yes 0.49
+ZEC 4936 69104 4936 both quotes 0.952 yes 0.482
+BNB 4936 69104 4936 both quotes 0.948 yes 0.49
+NEAR 4936 69104 4936 both quotes 0.956 yes 0.473

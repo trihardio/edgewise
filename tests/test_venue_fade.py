@@ -44,7 +44,7 @@ def paper(tmp_path, monkeypatch):
     monkeypatch.setattr(vf, "perps", lambda: {s: (w["now"] - w["age"] * DAY) * 1000 for s in w["px"]})
     monkeypatch.setattr(vf.cr, "ranks", lambda m: ["-"] * 40 + w.get("names", [f"H{i}USDT" for i in range(10)]))
     monkeypatch.setattr(vf.fb, "prices", lambda: w["px"])
-    monkeypatch.setattr(vf.fb, "_klines", lambda s, n: [[(w["now"] // DAY - d) * DAY * 1000, *[0] * 6, w["qv"]] for d in (3, 2, 1, 0)])
+    monkeypatch.setattr(vf.fb, "_klines", lambda s, n: [[(w["now"] // DAY - d) * DAY * 1000, *[1] * 6, w["qv"]] for d in (3, 2, 1, 0)])
     monkeypatch.setattr(vf.fb, "paid", lambda held, since, now: w.get("paid", lambda *a: {})(held, since, now))
     monkeypatch.setattr(vf.ls, "minutes", lambda v, s, a, b: w["bars"](s, a, b))
     monkeypatch.setattr(vf.ls, "funding", lambda v, s, a, b: w["funding"](s, a, b))
@@ -175,3 +175,135 @@ def test_a_venue_that_is_down_does_not_stop_the_others(paper):
 
 def test_the_version_changes_with_the_year():
     assert vf.pick(T0) == vf.PICKS["2026"] and vf.pick(T0 + 10 * DAY) == vf.PICKS["2027"] == vf.pick(T0 + 800 * DAY)
+
+
+# ── the sale at 00:00:05 (round 22) ──
+EVE = T0 - 590                                      # 23:50:10 UTC
+
+
+@pytest.fixture
+def night(paper, monkeypatch):
+    """An evening look, the prices of 00:00:05 and the loop that comes later. `falls` is what NEW does in those minutes."""
+    monkeypatch.setattr(vf, "OPEN", {})
+    armed = []
+    monkeypatch.setattr(vf, "arm", armed.append)
+
+    def midnight(day=T0 // DAY):
+        vf.OPEN[day] = (day * DAY + 5.4, dict(paper["px"]))
+
+    paper["armed"], paper["midnight"] = armed, midnight
+    return paper
+
+
+def test_the_coin_is_chosen_at_2350_and_sold_at_the_price_of_midnight(night):
+    night["at"](EVE - DAY)
+    night["new"]("NEW")
+    L = night["at"](EVE)
+    assert L["shorts"] == [] and night["armed"] == [T0 // DAY - 1, T0 // DAY]
+    assert [(e["sym"], e["day"], e["planned"]) for e in L["events"]] == [("NEWUSDT", T0 // DAY, EVE)]
+    calls = len(night["calls"])
+    night["midnight"]()
+    night["px"] = night["px"] | {"NEWUSDT": 9.0, "H3USDT": 2.0}         # 10% lower when the loop gets here, 21 minutes later
+    L = night["at"](T0 + 1_260)
+    p = L["shorts"][0]
+    assert (p["entry"], p["opened"], p["late_h"], p["until"]) == (10.0, T0 + 5.4, 0.0, T0 // DAY + 14) and len(night["calls"]) == calls
+    assert L["positions"]["H3USDT"]["price"] == 1.0 and L["equity"] == pytest.approx(100_000 - 25) and L["events"] == []
+    night["bars"] = lambda s, a, b: [(m, 9.0, 9.0, 9.0, 9.0) for m in range(a, b)]
+    L = night["at"](T0 + 1_290)                                         # and the next look has both at the price of now
+    assert L["shorts"][0]["price"] == 9.0 and L["equity"] == pytest.approx(100_000 - 25 + 1_000 + 1_000)
+
+
+def test_a_mac_that_slept_through_midnight_sells_late_at_the_price_of_now(night):
+    night["at"](EVE - DAY)
+    night["new"]("NEW")
+    night["at"](EVE)
+    night["px"] = night["px"] | {"NEWUSDT": 9.0}
+    p = night["at"](T0 + 3 * HOUR)["shorts"][0]
+    assert (p["entry"], p["opened"], p["late_h"]) == (9.0, T0 + 3 * HOUR, 3.0)
+    night["new"]("A", day=T0 // DAY)
+    night["at"](EVE + DAY)
+    L = night["at"](T0 + DAY + 13 * HOUR)
+    assert len(L["shorts"]) == 1 and L["missed"] == 1 and "missed" in L["log"][-1]["what"]
+
+
+def test_a_coin_found_after_midnight_never_gets_the_price_of_midnight(night):
+    night["at"](EVE - DAY)
+    night["down"] = "upbit"
+    L = night["at"](EVE)
+    assert "upbit" in L["error"] and L["next_scan"] == EVE + 60         # asked again before midnight
+    night["midnight"]()
+    night["down"] = None
+    night["new"]("NEW")
+    night["px"] = night["px"] | {"NEWUSDT": 9.0}
+    p = night["at"](T0 + 1_260)["shorts"][0]
+    assert (p["entry"], p["opened"]) == (9.0, T0 + 1_260)
+
+
+def test_one_coin_that_cannot_be_read_does_not_hold_up_the_others(night, monkeypatch):
+    night["at"](EVE - DAY)
+    night["new"]("NEW")
+    night["new"]("A")
+    klines = vf.fb._klines
+    monkeypatch.setattr(vf.fb, "_klines", lambda s, n: [] if s == "AUSDT" else klines(s, n))
+    L = night["at"](EVE)
+    assert ["sym" in e for e in L["events"]] == [False, True] and L["error"] == "not read: A"
+    monkeypatch.setattr(vf.fb, "_klines", klines)
+    assert all("sym" in e for e in night["at"](EVE + 60)["events"])
+
+
+def test_a_ledger_from_before_the_repair_loads_and_its_short_is_closed_at_midnight(night):
+    """A short opened by the old code six minutes late, with no event waiting and the venues last looked at that morning."""
+    day = T0 // DAY - 14
+    old = {"venue": "binance", "sym": "NEWUSDT", "coin": "NEW", "listed_on": "upbit", "meme": False, "side": 0.0015, "opened": day * DAY + 381.6,
+           "day": day, "until": day + 14, "late_h": 0.11, "entry": 12.0, "d": 0.3, "stop": 15.6, "size": 10_000.0, "left": 1.0, "hit": False,
+           "first": None, "part": 0.0, "last": 99.0, "real": -15.0, "pnl": 10_000 / 6 - 15, "funding": 0.0, "cost": 15.0,
+           "seen": T0 // 60 - 20, "paid": (T0 - 600) * 1000, "price": 10.0, "fills": [], "hedge": {f"H{i}USDT": [1_000.0, 1.0] for i in range(10)}}
+    L = {"since": day * DAY - 5e4, "equity": 101_641.67, "peak": 102_000.0, "last": day * DAY + 381.6, "killed": None, "next_try": 0.0, "error": None,
+         "positions": {f"H{i}USDT": {"qty": 1_000.0, "price": 1.0, "weight": 0.01} for i in range(10)}, "coins": {"NEWUSDT": 1_651.67}, "days": [],
+         "out": {}, "next_look": 0.0, "funding": 0.0, "cost": 0.0, "shorts": [old], "trades": [], "daily": T0 // DAY - 1,
+         "scanned": dict.fromkeys(vf.WAIT, T0 // DAY - 1), "next_scan": 0.0, "known": {v: ["OLD"] for v in vf.WAIT}, "events": [], "log": [], "missed": 0}
+    bot._write(vf.FILE, L)
+    got = night["at"](EVE)
+    p = got["shorts"][0]
+    assert p | {"pnl": 0} == old | {"pnl": 0, "seen": (EVE - 120) // 60} and p["pnl"] == pytest.approx(old["pnl"])
+    assert got["scanned"] == dict.fromkeys(vf.WAIT, T0 // DAY) and got["error"] is None
+    night["midnight"]()
+    night["px"] = night["px"] | {"NEWUSDT": 11.0}
+    got = night["at"](T0 + 1_260)
+    t = got["trades"][0]
+    assert got["shorts"] == [] and got["positions"] == {} and t["fills"][-1] == {"t": T0 + 5.4, "price": 10.0, "share": 1.0, "why": "time"}
+    assert got["equity"] == pytest.approx(101_641.67 - 12.5 - 10) and vf.status()["closed"] == 1
+
+
+def test_the_stop_rule_never_sells_at_the_price_of_midnight(night):
+    night["at"](EVE - DAY)
+    night["new"]("NEW")
+    night["midnight"](T0 // DAY - 1)
+    night["at"](EVE)
+    night["midnight"]()
+    night["at"](T0 + 1_260)
+    bot._write(vf.FILE, bot._read(vf.FILE, {}) | {"peak": 200_000.0})
+    night["at"](EVE + DAY)
+    L = bot._read(vf.FILE, {})
+    assert L["killed"] == EVE + DAY and L["shorts"] == [] and L["positions"] == {}
+    bot._write(vf.FILE, L | {"killed": None})
+    night["midnight"](T0 // DAY + 1)
+    assert night["at"](T0 + DAY + 1_260)["killed"] is None           # looked at with the prices of 00:00:05: nothing is decided on them
+
+
+def test_the_thread_reads_the_prices_five_seconds_after_midnight(monkeypatch):
+    clock, naps = [T0 - 12.0], []
+
+    def wait(s):
+        naps.append(s)
+        clock[0] += s
+
+    answers = [OSError("down"), {"NEWUSDT": 10.0}]
+    monkeypatch.setattr(vf, "OPEN", {T0 // DAY: None})
+    monkeypatch.setattr(vf.fb, "prices", lambda: x if isinstance(x := answers.pop(0), dict) else (_ for _ in ()).throw(x))
+    vf.watch(T0 // DAY, lambda: clock[0], wait)
+    assert vf.OPEN == {T0 // DAY: (T0 + 7.0, {"NEWUSDT": 10.0})} and naps == [5.0, 5.0, 5.0, 2.0, 2.0]
+    assert vf.opened(T0 + 1_260) == vf.OPEN[T0 // DAY] and vf.opened(T0 + 3 * HOUR) is None and vf.opened(T0 + DAY + 300) is None
+    monkeypatch.setattr(vf, "OPEN", {})
+    vf.watch(T0 // DAY, lambda: T0 + 1_800.0, wait)                     # the Mac woke up half an hour later: no prices, nothing is asked
+    assert vf.OPEN == {}

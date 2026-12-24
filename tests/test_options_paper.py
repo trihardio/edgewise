@@ -271,9 +271,30 @@ def test_f2_with_under_90_days_of_history_enters_nothing(world):
 def test_never_enters_late_or_early_or_on_another_day(world):
     assert tick(world, FRI, 8, 4) == {}                              # before 08:05
     assert tick(world, FRI + timedelta(days=1), 8, 6) == {}          # Saturday
-    led = tick(world, FRI, 9, 0)                                     # 09:00 sharp is already late
+    led = tick(world, FRI, 23, 0)                                    # 23:00 sharp is already late
     assert led["positions"] == [] and [c["outcome"] for c in led["checks"]] == ["late", "late"]
     assert world.calls == []                                         # a missed window costs no network call
+
+
+def test_a_mac_that_wakes_at_noon_still_enters_and_only_once(world):
+    """18 December 2026: the bot looked at 12:02 UTC, and the window had closed at 09:00."""
+    led = tick(world, FRI, 12, 2)
+    assert [(p["id"], p["opened"], p["dvol"]) for p in led["positions"]] == [(f"{c}-20261225", at(FRI, 12, 2), 50.0) for c in ("BTC", "ETH")]
+    n = len(world.calls)
+    for h, m in ((12, 30), (16, 0), (22, 59), (23, 30)):
+        assert tick(world, FRI, h, m)["positions"] == led["positions"]
+    assert len(world.calls) == n and [c["outcome"] for c in bot._read(options.FILE, {})["checks"]] == ["entered", "entered"]
+
+
+def test_the_next_condor_waits_until_the_last_one_is_settled(world):
+    tick(world, FRI, 12, 2)
+    world.dv |= {NEXT.date(): 50.0}
+    led = tick(world, NEXT, 8, 6)                                    # no delivery price yet: neither settled nor replaced
+    assert [p["expiry"] for p in led["positions"]] == [NEXT.replace(hour=8).timestamp()] * 2 and led["trades"] == []
+    world.delivery = {"btc_usd": [("2026-12-25", 90_000.0)], "eth_usd": [("2026-12-25", 3_000.0)]}
+    led = tick(world, NEXT, 14, 0)
+    assert len(led["trades"]) == 2 and [p["id"] for p in led["positions"]] == ["BTC-20270101", "ETH-20270101"]
+    assert tick(world, NEXT, 20, 0)["positions"] == led["positions"]
 
 
 def test_one_position_a_coin_and_a_killed_route_enters_nothing(world):

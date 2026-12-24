@@ -1,0 +1,171 @@
+== base: gain +1.8e-4 day t +0.5 {'lm': 0.89, 'lm_k': -0.06, 'z0': 0.19, 'z0_k': 0.18}
+k 3-5 edge 0.01                              bets   257 days  14 win 12.8 cost 0.15 -2.24c a bet, day t -0.9
+k 3-5 edge 0.02                              bets    20 days   6 win 5.0 cost 0.17 -12.06c a bet, day t -3.3
+k 3-5 edge 0.03                              bets     7 days   2 win 0.0 cost 0.14 -13.82c a bet, day t -1.2
+k 3-5 edge 0.05 bets 0
+k 6-8 edge 0.01                              bets   182 days  17 win 23.6 cost 0.25 -1.09c a bet, day t -0.4
+k 6-8 edge 0.02                              bets     8 days   4 win 25.0 cost 0.27 -2.36c a bet, day t -0.2
+k 6-8 edge 0.03 bets 1
+k 6-8 edge 0.05 bets 0
+k 9-11 edge 0.01                             bets   638 days  16 win 32.9 cost 0.33 +0.37c a bet, day t +0.2
+k 9-11 edge 0.02                             bets   105 days  13 win 36.2 cost 0.38 -1.59c a bet, day t -0.4
+k 9-11 edge 0.03                             bets    13 days   6 win 61.5 cost 0.48 +13.44c a bet, day t +1.4
+k 9-11 edge 0.05 bets 1
+k 3-11 edge 0.01                             bets   899 days  22 win 27.4 cost 0.28 -0.62c a bet, day t -0.4
+k 3-11 edge 0.02                             bets   127 days  19 win 31.5 cost 0.34 -2.98c a bet, day t -0.9
+k 3-11 edge 0.03                             bets    20 days   8 win 40.0 cost 0.36 +3.95c a bet, day t +0.5
+k 3-11 edge 0.05 bets 1
+k 3-11 edge 0.02 a minute later              bets   127 days  19 win 31.5 cost 0.35 -4.00c a bet, day t -1.2
+k 3-11 edge 0.02, 1c worse                   bets    19 days   8 win 42.1 cost 0.38 +3.75c a bet, day t +0.4
+== br15: gain +14.4e-4 day t +2.3 {'lm': 0.89, 'lm_k': -0.04, 'z0': 0.25, 'z0_k': 0.11, 'wbr15': -0.23}
+k 3-5 edge 0.01                              bets  6008 days  22 win 46.8 cost 0.44 +3.01c a bet, day t +2.6
+k 3-5 edge 0.02                              bets  3877 days  22 win 47.8 cost 0.44 +3.64c a bet, day t +2.2
+k 3-5 edge 0.03                              bets  2447 days  22 win 47.1 cost 0.44 +3.03c a bet, day t +1.5
+k 3-5 edge 0.05                              bets  1031 days  22 win 47.4 cost 0.44 +3.47c a bet, day t +1.2
+k 6-8 edge 0.01                              bets  4289 days  22 win 46.0 cost 0.43 +2.79c a bet, day t +1.8
+k 6-8 edge 0.02                              bets  2466 days  22 win 47.0 cost 0.44 +3.04c a bet, day t +1.3
+k 6-8 edge 0.03                              bets  1462 days  22 win 48.8 cost 0.45 +3.99c a bet, day t +1.4
+k 6-8 edge 0.05                              bets   550 days  21 win 48.7 cost 0.46 +2.77c a bet, day t +0.6
+k 9-11 edge 0.01                             bets  2958 days  22 win 44.3 cost 0.42 +2.46c a bet, day t +2.1
+k 9-11 edge 0.02                             bets  1575 days  22 win 46.7 cost 0.44 +2.57c a bet, day t +1.4
+k 9-11 edge 0.03                             bets   901 days  22 win 50.6 cost 0.45 +5.13c a bet, day t +2.0
+k 9-11 edge 0.05                             bets   304 days  20 win 53.0 cost 0.48 +5.03c a bet, day t +0.8
+k 3-11 edge 0.01                             bets  7911 days  22 win 46.5 cost 0.44 +3.04c a bet, day t +3.5
+k 3-11 edge 0.02                             bets  5116 days  22 win 47.5 cost 0.44 +3.60c a bet, day t +2.5
+k 3-11 edge 0.03                             bets  3229 days  22 win 47.8 cost 0.44 +3.73c a bet, day t +2.0
+k 3-11 edge 0.05                             bets  1355 days  22 win 48.0 cost 0.44 +3.73c a bet, day t +1.5
+k 3-11 edge 0.02 a minute later              bets  5116 days  22 win 47.5 cost 0.44 +3.48c a bet, day t +2.5
+k 3-11 edge 0.02, 1c worse                   bets  3221 days  22 win 47.8 cost 0.45 +2.63c a bet, day t +1.4
+== bi15: gain +12.1e-4 day t +1.8 {'lm': 0.91, 'lm_k': -0.05, 'z0': 0.18, 'z0_k': 0.16, 'wbi15': -0.9}
+k 3-5 edge 0.01                              bets  5603 days  22 win 45.1 cost 0.43 +2.02c a bet, day t +1.4
+k 3-5 edge 0.02                              bets  3250 days  22 win 45.6 cost 0.44 +1.37c a bet, day t +0.7
+k 3-5 edge 0.03                              bets  1762 days  22 win 46.6 cost 0.45 +1.53c a bet, day t +0.6
+k 3-5 edge 0.05                              bets   452 days  18 win 53.8 cost 0.46 +7.65c a bet, day t +1.6
+k 6-8 edge 0.01                              bets  3994 days  22 win 46.5 cost 0.44 +2.85c a bet, day t +1.9
+k 6-8 edge 0.02                              bets  2192 days  22 win 49.3 cost 0.45 +4.52c a bet, day t +1.9
+k 6-8 edge 0.03                              bets  1117 days  22 win 50.7 cost 0.45 +5.31c a bet, day t +1.7
+k 6-8 edge 0.05                              bets   286 days  19 win 53.8 cost 0.44 +9.61c a bet, day t +1.7
+k 9-11 edge 0.01                             bets  3005 days  22 win 45.4 cost 0.43 +2.42c a bet, day t +2.0
+k 9-11 edge 0.02                             bets  1592 days  22 win 47.4 cost 0.45 +2.79c a bet, day t +1.7
+k 9-11 edge 0.03                             bets   844 days  22 win 49.3 cost 0.46 +3.59c a bet, day t +1.7
+k 9-11 edge 0.05                             bets   216 days  19 win 51.4 cost 0.44 +7.01c a bet, day t +1.1
+k 3-11 edge 0.01                             bets  7308 days  22 win 45.7 cost 0.43 +2.38c a bet, day t +2.2
+k 3-11 edge 0.02                             bets  4385 days  22 win 46.6 cost 0.44 +2.22c a bet, day t +1.4
+k 3-11 edge 0.03                             bets  2491 days  22 win 46.8 cost 0.45 +1.54c a bet, day t +0.7
+k 3-11 edge 0.05                             bets   708 days  22 win 50.8 cost 0.45 +5.46c a bet, day t +1.3
+k 3-11 edge 0.02 a minute later              bets  4385 days  22 win 46.6 cost 0.44 +2.12c a bet, day t +1.3
+k 3-11 edge 0.02, 1c worse                   bets  2479 days  22 win 47.0 cost 0.46 +0.58c a bet, day t +0.3
+== br15 bi5: gain +15.0e-4 day t +2.4 {'lm': 0.9, 'lm_k': -0.05, 'z0': 0.24, 'z0_k': 0.12, 'wbr15': -0.21, 'wbi5': -0.24}
+k 3-5 edge 0.01                              bets  6846 days  22 win 46.2 cost 0.44 +2.56c a bet, day t +2.5
+k 3-5 edge 0.02                              bets  4472 days  22 win 47.4 cost 0.44 +3.26c a bet, day t +2.3
+k 3-5 edge 0.03                              bets  2843 days  22 win 47.5 cost 0.44 +3.27c a bet, day t +2.0
+k 3-5 edge 0.05                              bets  1120 days  22 win 49.6 cost 0.44 +5.43c a bet, day t +1.9
+k 6-8 edge 0.01                              bets  4902 days  22 win 47.2 cost 0.44 +3.41c a bet, day t +2.4
+k 6-8 edge 0.02                              bets  2935 days  22 win 48.2 cost 0.45 +3.29c a bet, day t +1.6
+k 6-8 edge 0.03                              bets  1688 days  22 win 48.2 cost 0.45 +2.74c a bet, day t +0.9
+k 6-8 edge 0.05                              bets   592 days  22 win 51.0 cost 0.46 +5.15c a bet, day t +1.3
+k 9-11 edge 0.01                             bets  3405 days  22 win 45.9 cost 0.43 +2.84c a bet, day t +2.4
+k 9-11 edge 0.02                             bets  1922 days  22 win 47.3 cost 0.44 +3.06c a bet, day t +1.8
+k 9-11 edge 0.03                             bets  1083 days  22 win 49.9 cost 0.46 +4.35c a bet, day t +1.8
+k 9-11 edge 0.05                             bets   338 days  19 win 53.6 cost 0.47 +6.75c a bet, day t +1.8
+k 3-11 edge 0.01                             bets  9116 days  22 win 46.5 cost 0.44 +2.70c a bet, day t +3.2
+k 3-11 edge 0.02                             bets  6156 days  22 win 47.7 cost 0.44 +3.44c a bet, day t +2.8
+k 3-11 edge 0.03                             bets  3952 days  22 win 47.9 cost 0.44 +3.40c a bet, day t +2.3
+k 3-11 edge 0.05                             bets  1523 days  22 win 49.7 cost 0.45 +5.18c a bet, day t +2.3
+k 3-11 edge 0.02 a minute later              bets  6156 days  22 win 47.7 cost 0.45 +3.15c a bet, day t +2.6
+k 3-11 edge 0.02, 1c worse                   bets  3929 days  22 win 48.1 cost 0.46 +2.47c a bet, day t +1.7
+== br15 bi15: gain +15.3e-4 day t +2.3 {'lm': 0.9, 'lm_k': -0.04, 'z0': 0.23, 'z0_k': 0.12, 'wbr15': -0.16, 'wbi15': -0.46}
+k 3-5 edge 0.01                              bets  6996 days  22 win 46.8 cost 0.44 +2.43c a bet, day t +2.3
+k 3-5 edge 0.02                              bets  4564 days  22 win 47.9 cost 0.45 +3.02c a bet, day t +2.2
+k 3-5 edge 0.03                              bets  2799 days  22 win 47.7 cost 0.45 +2.78c a bet, day t +1.6
+k 3-5 edge 0.05                              bets  1057 days  20 win 50.3 cost 0.45 +5.42c a bet, day t +2.2
+k 6-8 edge 0.01                              bets  5068 days  22 win 47.0 cost 0.44 +3.34c a bet, day t +2.6
+k 6-8 edge 0.02                              bets  2980 days  22 win 50.3 cost 0.45 +5.35c a bet, day t +2.5
+k 6-8 edge 0.03                              bets  1811 days  22 win 50.3 cost 0.45 +4.85c a bet, day t +1.8
+k 6-8 edge 0.05                              bets   570 days  19 win 50.2 cost 0.46 +3.74c a bet, day t +0.8
+k 9-11 edge 0.01                             bets  3481 days  22 win 46.2 cost 0.43 +3.35c a bet, day t +3.4
+k 9-11 edge 0.02                             bets  1956 days  22 win 48.5 cost 0.45 +3.78c a bet, day t +2.9
+k 9-11 edge 0.03                             bets  1135 days  22 win 50.3 cost 0.45 +4.99c a bet, day t +2.7
+k 9-11 edge 0.05                             bets   331 days  19 win 51.7 cost 0.46 +5.56c a bet, day t +1.1
+k 3-11 edge 0.01                             bets  8975 days  22 win 46.7 cost 0.44 +2.62c a bet, day t +3.0
+k 3-11 edge 0.02                             bets  5965 days  22 win 48.0 cost 0.45 +3.29c a bet, day t +2.7
+k 3-11 edge 0.03                             bets  3802 days  22 win 48.0 cost 0.45 +3.15c a bet, day t +2.2
+k 3-11 edge 0.05                             bets  1429 days  21 win 49.3 cost 0.45 +4.20c a bet, day t +1.8
+k 3-11 edge 0.02 a minute later              bets  5965 days  22 win 48.0 cost 0.45 +3.32c a bet, day t +2.8
+k 3-11 edge 0.02, 1c worse                   bets  3784 days  22 win 48.3 cost 0.46 +2.24c a bet, day t +1.5
+== br30 bi15: gain +16.8e-4 day t +2.2 {'lm': 0.88, 'lm_k': -0.04, 'z0': 0.25, 'z0_k': 0.11, 'wbr30': -0.14, 'wbi15': -0.65}
+k 3-5 edge 0.01                              bets  6943 days  22 win 46.7 cost 0.44 +2.34c a bet, day t +1.8
+k 3-5 edge 0.02                              bets  4505 days  22 win 48.1 cost 0.45 +3.38c a bet, day t +1.9
+k 3-5 edge 0.03                              bets  2821 days  22 win 48.9 cost 0.45 +4.11c a bet, day t +1.9
+k 3-5 edge 0.05                              bets   947 days  22 win 51.0 cost 0.45 +6.15c a bet, day t +2.0
+k 6-8 edge 0.01                              bets  5032 days  22 win 47.0 cost 0.44 +3.41c a bet, day t +2.9
+k 6-8 edge 0.02                              bets  3082 days  22 win 49.7 cost 0.45 +4.82c a bet, day t +2.4
+k 6-8 edge 0.03                              bets  1916 days  22 win 51.4 cost 0.46 +5.59c a bet, day t +2.2
+k 6-8 edge 0.05                              bets   549 days  22 win 54.3 cost 0.46 +8.14c a bet, day t +2.6
+k 9-11 edge 0.01                             bets  3673 days  22 win 46.8 cost 0.43 +3.47c a bet, day t +2.8
+k 9-11 edge 0.02                             bets  2085 days  22 win 48.6 cost 0.45 +3.79c a bet, day t +2.2
+k 9-11 edge 0.03                             bets  1187 days  22 win 50.6 cost 0.46 +4.52c a bet, day t +1.8
+k 9-11 edge 0.05                             bets   366 days  19 win 53.8 cost 0.47 +6.66c a bet, day t +1.3
+k 3-11 edge 0.01                             bets  8698 days  22 win 46.6 cost 0.44 +2.32c a bet, day t +2.3
+k 3-11 edge 0.02                             bets  5770 days  22 win 47.5 cost 0.45 +2.84c a bet, day t +2.0
+k 3-11 edge 0.03                             bets  3706 days  22 win 48.0 cost 0.45 +3.06c a bet, day t +1.6
+k 3-11 edge 0.05                             bets  1291 days  22 win 50.8 cost 0.45 +6.02c a bet, day t +2.1
+k 3-11 edge 0.02 a minute later              bets  5770 days  22 win 47.5 cost 0.45 +2.85c a bet, day t +2.0
+k 3-11 edge 0.02, 1c worse                   bets  3697 days  22 win 48.1 cost 0.46 +2.08c a bet, day t +1.1
+== own r15 i15: gain +7.0e-4 day t +1.9 {'lm': 0.89, 'lm_k': -0.05, 'z0': 0.24, 'z0_k': 0.13, 'wr15': -0.13, 'wi15': -0.16}
+k 3-5 edge 0.01                              bets  2957 days  22 win 40.7 cost 0.40 +0.63c a bet, day t +0.5
+k 3-5 edge 0.02                              bets  1296 days  22 win 42.0 cost 0.42 +0.18c a bet, day t +0.1
+k 3-5 edge 0.03                              bets   555 days  18 win 42.3 cost 0.43 -1.16c a bet, day t -0.4
+k 3-5 edge 0.05                              bets    94 days  13 win 44.7 cost 0.47 -1.98c a bet, day t -0.3
+k 6-8 edge 0.01                              bets  1680 days  21 win 40.4 cost 0.40 +0.37c a bet, day t +0.2
+k 6-8 edge 0.02                              bets   579 days  16 win 44.6 cost 0.43 +1.54c a bet, day t +0.4
+k 6-8 edge 0.03                              bets   221 days  15 win 49.3 cost 0.46 +3.35c a bet, day t +0.5
+k 6-8 edge 0.05                              bets    26 days   9 win 46.2 cost 0.52 -6.01c a bet, day t -0.4
+k 9-11 edge 0.01                             bets  1306 days  17 win 39.1 cost 0.37 +2.12c a bet, day t +1.2
+k 9-11 edge 0.02                             bets   406 days  16 win 42.4 cost 0.40 +2.64c a bet, day t +0.8
+k 9-11 edge 0.03                             bets   123 days  14 win 48.8 cost 0.46 +3.27c a bet, day t +0.5
+k 9-11 edge 0.05                             bets    17 days   8 win 29.4 cost 0.54 -24.24c a bet, day t -0.9
+k 3-11 edge 0.01                             bets  3927 days  22 win 40.6 cost 0.40 +0.86c a bet, day t +0.8
+k 3-11 edge 0.02                             bets  1695 days  22 win 41.6 cost 0.41 +0.40c a bet, day t +0.3
+k 3-11 edge 0.03                             bets   711 days  18 win 44.2 cost 0.43 +0.75c a bet, day t +0.3
+k 3-11 edge 0.05                             bets   113 days  15 win 47.8 cost 0.47 +0.74c a bet, day t +0.1
+k 3-11 edge 0.02 a minute later              bets  1695 days  22 win 41.6 cost 0.41 +0.95c a bet, day t +0.7
+k 3-11 edge 0.02, 1c worse                   bets   703 days  17 win 44.5 cost 0.45 -0.05c a bet, day t -0.0
+== own+btc: gain +14.9e-4 day t +2.1 {'lm': 0.9, 'lm_k': -0.04, 'z0': 0.22, 'z0_k': 0.12, 'wbr15': -0.19, 'wbi15': -0.44, 'wr15': 0.06, 'wi15': -0.1}
+k 3-5 edge 0.01                              bets  7121 days  22 win 46.7 cost 0.45 +2.17c a bet, day t +1.9
+k 3-5 edge 0.02                              bets  4602 days  22 win 47.7 cost 0.45 +2.56c a bet, day t +1.7
+k 3-5 edge 0.03                              bets  2851 days  22 win 48.1 cost 0.45 +2.89c a bet, day t +1.6
+k 3-5 edge 0.05                              bets  1071 days  22 win 51.2 cost 0.45 +6.35c a bet, day t +2.6
+k 6-8 edge 0.01                              bets  5200 days  22 win 47.5 cost 0.44 +3.58c a bet, day t +2.8
+k 6-8 edge 0.02                              bets  3201 days  22 win 49.9 cost 0.45 +4.59c a bet, day t +2.5
+k 6-8 edge 0.03                              bets  1925 days  22 win 51.8 cost 0.46 +5.93c a bet, day t +2.2
+k 6-8 edge 0.05                              bets   640 days  21 win 51.9 cost 0.47 +5.01c a bet, day t +1.2
+k 9-11 edge 0.01                             bets  3735 days  22 win 46.9 cost 0.44 +3.26c a bet, day t +3.4
+k 9-11 edge 0.02                             bets  2157 days  22 win 48.8 cost 0.45 +3.68c a bet, day t +2.7
+k 9-11 edge 0.03                             bets  1251 days  22 win 50.1 cost 0.46 +4.07c a bet, day t +2.3
+k 9-11 edge 0.05                             bets   419 days  20 win 51.8 cost 0.47 +4.72c a bet, day t +1.2
+k 3-11 edge 0.01                             bets  9142 days  22 win 47.0 cost 0.44 +2.62c a bet, day t +2.6
+k 3-11 edge 0.02                             bets  6178 days  22 win 47.8 cost 0.45 +2.76c a bet, day t +2.2
+k 3-11 edge 0.03                             bets  3961 days  22 win 48.5 cost 0.45 +3.27c a bet, day t +2.2
+k 3-11 edge 0.05                             bets  1531 days  22 win 50.7 cost 0.45 +5.47c a bet, day t +2.4
+k 3-11 edge 0.02 a minute later              bets  6178 days  22 win 47.8 cost 0.45 +2.62c a bet, day t +2.2
+k 3-11 edge 0.02, 1c worse                   bets  3934 days  22 win 48.8 cost 0.46 +2.38c a bet, day t +1.5
+== all: gain +7.2e-4 day t +0.8 {'lm': 0.89, 'lm_k': -0.04, 'z0': 0.26, 'z0_k': 0.1, 'wbr15': -0.09, 'wbr30': -0.09, 'wbr60': -0.01, 'wbi5': -0.12, 'wbi15': -0.32, 'wbi60': -0.22, 'wr15': 0.01, 'wr30': 0.01, 'wi5': -0.06, 'wi15': -0.05, 'wbz0': -0.03}
+k 3-5 edge 0.01                              bets  7747 days  22 win 45.0 cost 0.44 +0.77c a bet, day t +0.7
+k 3-5 edge 0.02                              bets  5294 days  22 win 45.7 cost 0.44 +1.66c a bet, day t +1.1
+k 3-5 edge 0.03                              bets  3509 days  22 win 46.3 cost 0.44 +2.38c a bet, day t +1.3
+k 3-5 edge 0.05                              bets  1469 days  22 win 47.2 cost 0.43 +3.78c a bet, day t +1.5
+k 6-8 edge 0.01                              bets  6265 days  22 win 44.9 cost 0.43 +1.70c a bet, day t +1.4
+k 6-8 edge 0.02                              bets  4238 days  22 win 45.8 cost 0.44 +2.06c a bet, day t +1.4
+k 6-8 edge 0.03                              bets  2842 days  22 win 46.7 cost 0.44 +2.28c a bet, day t +1.1
+k 6-8 edge 0.05                              bets  1180 days  22 win 48.5 cost 0.45 +3.44c a bet, day t +1.1
+k 9-11 edge 0.01                             bets  5086 days  22 win 44.6 cost 0.43 +1.81c a bet, day t +1.8
+k 9-11 edge 0.02                             bets  3441 days  22 win 46.6 cost 0.44 +2.64c a bet, day t +1.9
+k 9-11 edge 0.03                             bets  2396 days  22 win 48.2 cost 0.45 +3.50c a bet, day t +2.0
+k 9-11 edge 0.05                             bets  1110 days  22 win 49.2 cost 0.46 +3.56c a bet, day t +1.7
+k 3-11 edge 0.01                             bets 10398 days  22 win 44.9 cost 0.44 +0.73c a bet, day t +0.7
+k 3-11 edge 0.02                             bets  7697 days  22 win 45.3 cost 0.44 +1.17c a bet, day t +1.0
+k 3-11 edge 0.03                             bets  5483 days  22 win 46.0 cost 0.44 +1.85c a bet, day t +1.3
+k 3-11 edge 0.05                             bets  2529 days  22 win 46.9 cost 0.44 +2.91c a bet, day t +1.7
+k 3-11 edge 0.02 a minute later              bets  7697 days  22 win 45.3 cost 0.44 +1.10c a bet, day t +0.9
+k 3-11 edge 0.02, 1c worse                   bets  5462 days  22 win 46.2 cost 0.45 +0.86c a bet, day t +0.6

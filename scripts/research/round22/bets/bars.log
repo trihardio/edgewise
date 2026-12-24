@@ -1,0 +1,16 @@
+Round 22 lead, 24 Dec: no LSE Data downloads until 08:00 local on 25 December (reset is 00:00 UTC = 08:00 here, not 07:00). Rows left today belong to lab ndx_stocks_in_play, up to 4.5M; leave 0.35M for the app.
+ndx_stocks_in_play: write the day-picking rule in NOTES.md before downloading; check minutes against daily bars by year first; if rows run short, take a random part of the picked days in every year. NQ, ES, FX minutes 2017-2026 are on disk: data/cache/lit_amd/raw/.
+All labs: write scratch files only in your own lab folder (x.xml and run_dummy landed in the project root), and update NOTES.md often: the Mac is on battery and may stop.
+All labs: no home-folder path in any file in the repo (public; the release check refuses it): use Path(__file__).resolve().parents[n] or paths relative to the project. x.xml and run_dummy were moved out of the project root.
+paper_gap, us_books_2: Winter Shield and Snapback Shield (src/lemma/forwardtest/us_shield.py) were repaired in commit 58a0c90 and run since 15:36: read that version.
+IDX labs: read idx_dead/NOTES.md. The old IDX table does hold the companies that died from 2020 on; the hole is before 2020 (130 of 672 names). Repaired table: idx_dead.
+heavy: 2 jobs are running, waiting for a turn
+perp BTCUSDT 76867 2026-11-01 00:00:00 2026-12-24 09:06:00 flat 0.0 missing 0
+perp ETHUSDT 76868 2026-11-01 00:00:00 2026-12-24 09:07:00 flat 0.0 missing 0
+perp SOLUSDT 76868 2026-11-01 00:00:00 2026-12-24 09:07:00 flat 0.0 missing 0
+perp XRPUSDT 76868 2026-11-01 00:00:00 2026-12-24 09:07:00 flat 0.0 missing 0
+perp DOGEUSDT 76869 2026-11-01 00:00:00 2026-12-24 09:08:00 flat 0.0 missing 0
+perp HYPEUSDT 76869 2026-11-01 00:00:00 2026-12-24 09:08:00 flat 0.0 missing 0
+perp ZECUSDT 76870 2026-11-01 00:00:00 2026-12-24 09:09:00 flat 0.0 missing 0
+perp BNBUSDT 76870 2026-11-01 00:00:00 2026-12-24 09:09:00 flat 0.0 missing 0
+perp NEARUSDT 76871 2026-11-01 00:00:00 2026-12-24 09:10:00 flat 0.0 missing 0

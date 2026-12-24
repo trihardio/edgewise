@@ -1,0 +1,40 @@
+           mean   vol     a     b  plan   lab  years
+flowc      31.4  14.3  16.7  20.1  16.7  16.7    4.9
+lean_two   48.5  17.5  13.3  28.8  13.3  13.3    2.4
+vote_new1  26.9  18.6  14.2  19.1  14.2  14.2   15.9
+three_new  34.7  32.9  17.7  22.5  17.7  17.7   15.9
+engineA    29.1  35.9  17.9  17.3  17.3  17.3   22.9
+fresh_d    23.3  10.7  12.2  18.2  12.2  12.2   10.9
+corrected plans (Filing Drift as three ordinary fits with paid evening-out, Engine A paid) {'flowc': 16.7, 'lean_two': 13.3, 'vote_new1': 14.2, 'three_new': 17.7, 'engineA': 16.9, 'fresh_d': 11.5}
+plan without each book's best year since 2022 {'flowc': 2025, 'lean_two': 2026, 'vote_new1': 2025, 'three_new': 2025, 'engineA': 2025, 'fresh_d': 2025} {'flowc': 13.2, 'lean_two': 8.1, 'vote_new1': 10.2, 'three_new': 14.2, 'engineA': 13.9, 'fresh_d': 10.6}
+double costs take a year {'flowc': 4.9, 'lean_two': 3.9, 'vote_new1': 5.7, 'three_new': 11.1, 'engineA': 4.8, 'fresh_d': 4.9}
+
+== steady
+   lab's books and plan, my paths {'yr': 13.2, 'lo': -0.4, 'hi': 28.0, 'fall': 10.3, 'bad': 25.4, 'half': 0.0, 'halfstart': 0.0, 'down': 5.6} 
+   CORRECTED {'yr': 12.9, 'lo': -0.6, 'hi': 27.7, 'fall': 10.4, 'bad': 25.6, 'half': 0.0, 'halfstart': 0.0, 'down': 5.9} 
+   seeds [(13.1, 25.0, 0.03), (13.1, 25.2, 0.01)]
+   colours, corrected plan {'wm': -4.8, 'wmbad': -17.3, 'g_day': 52.7, 'run_day': 9.0, 'runbad_day': 13.0, 'g_week': 59.3, 'run_week': 5.0, 'runbad_week': 8.0, 'g_month': 66.0, 'run_month': 3.0, 'runbad_month': 6.0, 'wd': -2.2, 'wdbad': -17.3}
+   at 2x costs {'yr': 6.9, 'lo': -5.9, 'hi': 20.8, 'fall': 12.8, 'bad': 30.0, 'half': 0.05, 'halfstart': 0.04, 'down': 19.5} {'g_day': 50.8, 'g_week': 55.6, 'g_month': 59.3}
+   half the edge (6.6, 30.2, 0.05) | crash every 5 years (11.3, 29.6, 0.05) | every crash hits stocks (12.4, 28.0, 0.01) | and IDX and US lose 10% more that day (12.0, 33.2, 0.34) | coins lose 1.5 times as much (12.5, 29.2, 0.04) | exchange fails 3% a year (12.4, 27.2, 0.03)
+   all errors in the means move together (.8 across places) (12.9, 26.0, 0.0) | Flow Book earns nothing (9.4, 27.5, 0.03) | Filing Drift earns cash (10.4, 27.4, 0.03) | Flow Book cut like the others (h .5) (11.7, 26.2, 0.01) | each book without its best year (9.7, 27.5, 0.03) | blocks of 126 days (12.8, 25.0, 0.01)
+   crash day takes, % of the account -9.2 | coin positions per coin dollar 1.24 | US borrowed or shorted beyond its money, before the hedge 1.0
+
+== aggressive
+   lab's books and plan, my paths {'yr': 17.8, 'lo': -1.9, 'hi': 41.0, 'fall': 13.4, 'bad': 35.3, 'half': 0.33, 'halfstart': 0.14, 'down': 6.9} 
+   CORRECTED {'yr': 17.5, 'lo': -2.1, 'hi': 40.7, 'fall': 13.5, 'bad': 35.5, 'half': 0.34, 'halfstart': 0.14, 'down': 7.2} 
+   seeds [(17.7, 34.5, 0.18), (17.7, 35.3, 0.36)]
+   colours, corrected plan {'wm': -6.1, 'wmbad': -25.0, 'g_day': 53.3, 'run_day': 8.0, 'runbad_day': 12.0, 'g_week': 58.2, 'run_week': 5.0, 'runbad_week': 8.0, 'g_month': 65.1, 'run_month': 3.0, 'runbad_month': 6.0, 'wd': -2.6, 'wdbad': -22.4}
+   at 2x costs {'yr': 9.5, 'lo': -8.6, 'hi': 30.8, 'fall': 17.0, 'bad': 39.8, 'half': 1.12, 'halfstart': 0.56, 'down': 20.4} {'g_day': 51.7, 'g_week': 54.8, 'g_month': 58.9}
+   half the edge (7.9, 40.3, 1.24) | crash every 5 years (14.5, 41.7, 1.36) | every crash hits stocks (17.1, 38.1, 0.79) | and IDX and US lose 10% more that day (16.7, 43.3, 2.71) | coins lose 1.5 times as much (16.5, 45.1, 2.44) | exchange fails 3% a year (16.9, 36.2, 0.45)
+   all errors in the means move together (.8 across places) (17.4, 36.0, 0.43) | Flow Book earns nothing (10.1, 37.9, 0.78) | Filing Drift earns cash (15.0, 37.2, 0.59) | Flow Book cut like the others (h .5) (14.9, 36.1, 0.43) | each book without its best year (12.3, 37.5, 0.66) | blocks of 126 days (17.5, 35.1, 0.34)
+   crash day takes, % of the account -18.7 | coin positions per coin dollar 2.47 | US borrowed or shorted beyond its money, before the hedge 1.0
+
+== moonshot
+   lab's books and plan, my paths {'yr': 19.7, 'lo': -2.6, 'hi': 46.6, 'fall': 14.9, 'bad': 39.1, 'half': 0.75, 'halfstart': 0.26, 'down': 7.4} 
+   CORRECTED {'yr': 19.4, 'lo': -2.9, 'hi': 46.2, 'fall': 15.0, 'bad': 39.3, 'half': 0.79, 'halfstart': 0.27, 'down': 7.9} 
+   seeds [(19.6, 38.5, 0.56), (19.5, 39.2, 0.69)]
+   colours, corrected plan {'wm': -6.8, 'wmbad': -28.3, 'g_day': 53.3, 'run_day': 8.0, 'runbad_day': 12.0, 'g_week': 58.1, 'run_week': 5.0, 'runbad_week': 8.0, 'g_month': 64.8, 'run_month': 3.0, 'runbad_month': 6.0, 'wd': -3.0, 'wdbad': -25.2}
+   at 2x costs {'yr': 10.3, 'lo': -10.1, 'hi': 34.8, 'fall': 18.9, 'bad': 43.7, 'half': 2.21, 'halfstart': 0.97, 'down': 21.7} {'g_day': 51.7, 'g_week': 54.7, 'g_month': 58.4}
+   half the edge (8.3, 44.3, 2.4) | crash every 5 years (15.8, 45.9, 3.06) | every crash hits stocks (18.9, 42.2, 1.74) | and IDX and US lose 10% more that day (18.4, 47.2, 3.94) | coins lose 1.5 times as much (18.1, 50.6, 5.51) | exchange fails 3% a year (18.6, 40.0, 0.99)
+   all errors in the means move together (.8 across places) (19.1, 39.8, 0.97) | Flow Book earns nothing (10.8, 41.4, 1.51) | Filing Drift earns cash (16.2, 41.3, 1.44) | Flow Book cut like the others (h .5) (16.3, 40.0, 0.96) | each book without its best year (13.5, 41.2, 1.41) | blocks of 126 days (19.3, 38.9, 0.74)
+   crash day takes, % of the account -21.0 | coin positions per coin dollar 2.78 | US borrowed or shorted beyond its money, before the hedge 1.25

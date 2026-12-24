@@ -1,6 +1,6 @@
 ---
 type: strategy
-status: backtesting
+status: retired
 market: idx
 symbols: [IDX:BBRI, IDX:BBCA, IDX:BMRI, IDX:TLKM, IDX:ASII]
 timeframe: 1h
@@ -10,6 +10,8 @@ source: claude
 updated: 2026-12-11
 ---
 # IDX Intraday Gap-Down Reversal
+
+**Retired on 2026-12-25 (round 22, D-247):** 2026-12-25 (round 22), do not trade: makes only 0.06R a trade over its 71 newest trades and loses 0.13R at double costs; over both test periods it lost 10.4% a year with a 56.5% worst fall (All IDX, sold by the 5 and 15 day limits of D-064). Was: backtesting
 
 Built 2026-11-26 after Rassam asked for many new IDX intraday strategies, each on its own principle (D-072). Strategy
 Tester: IDX stocks, intraday mode (hourly bars, held at most 15 sessions, out on the first profitable close from

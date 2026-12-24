@@ -1,0 +1,36 @@
+Round 22 lead, 24 Dec: no LSE Data downloads until 08:00 local on 25 December (reset is 00:00 UTC = 08:00 here, not 07:00). Rows left today belong to lab ndx_stocks_in_play, up to 4.5M; leave 0.35M for the app.
+ndx_stocks_in_play: write the day-picking rule in NOTES.md before downloading; check minutes against daily bars by year first; if rows run short, take a random part of the picked days in every year. NQ, ES, FX minutes 2017-2026 are on disk: data/cache/lit_amd/raw/.
+All labs: write scratch files only in your own lab folder (x.xml and run_dummy landed in the project root), and update NOTES.md often: the Mac is on battery and may stop.
+All labs: no home-folder path in any file in the repo (public; the release check refuses it): use Path(__file__).resolve().parents[n] or paths relative to the project. x.xml and run_dummy were moved out of the project root.
+paper_gap, us_books_2: Winter Shield and Snapback Shield (src/lemma/forwardtest/us_shield.py) were repaired in commit 58a0c90 and run since 15:36: read that version.
+IDX labs: read idx_dead/NOTES.md. The old IDX table does hold the companies that died from 2020 on; the hole is before 2020 (130 of 672 names). Repaired table: idx_dead.
+All labs and reviewers: the Claude plan's 5-hour limit cut everyone off from 17:12 to 17:20 and will probably do so again between 19:00 and 22:20. After every result write the number and the next step to NOTES.md, and finish the best idea before you start a new one.
+heavy: 2 jobs are running, waiting for a turn
+jumps set to zero {'NICK.L': 1, 'COFF.L': 63, 'CORN.L': 1, 'WEAT.L': 1, 'NGAS.L': 1, 'HOGS.L': 3, 'CPER': 2}
+weekly correlation fund and future, and gap in return a year (fund less future, %)
+COPA.L  COPPER     0.92/-2 0.86/-1 0.86/5 0.98/-2 0.97/-3
+COCO.L  COCOA      0.74/-8 0.96/-1 - 0.94/3 0.91/8
+COFF.L  COFFEE     0.24/-86 0.76/7 0.86/24 0.92/-0 0.80/10
+CORN.L  CORN       0.92/-3 0.86/-2 0.81/-12 0.83/-3 0.81/-5
+COTN.L  COTTON2    0.77/3 0.86/-4 0.85/7 0.86/-2 0.95/3
+SUGA.L  SUGAR11    0.84/-1 0.96/-1 0.93/8 0.92/-9 0.96/-6
+WEAT.L  WHEAT      0.92/-8 0.83/-2 0.88/-6 0.84/-15 0.91/-2
+CRUD.L  CRUDE_W    0.89/-12 0.89/-5 0.88/6 0.81/6 0.89/14
+NGAS.L  GAS_US     0.86/-3 0.79/3 0.88/-30 0.82/40 0.58/-30
+UGAS.L  GASOILINE  0.85/-2 0.89/-3 0.86/4 0.90/-4 0.87/9
+CATL.L  LIVECOW    0.76/-2 0.89/-1 - 0.82/25 0.85/-4
+HOGS.L  LEANHOG    0.68/-15 0.90/0 - 0.36/30 0.79/-3
+BULL.L  GOLD       0.96/-1 0.94/-1 0.98/3 0.94/7 0.96/1
+SLVR.L  SILVER     0.90/1 0.93/-1 0.95/4 0.91/14 0.95/4
+USO     CRUDE_W    0.94/-11 0.90/-9 0.93/7 0.93/7 0.92/25
+UNG     GAS_US     0.96/-2 0.98/2 0.90/-12 0.88/37 0.60/-15
+UGA     GASOILINE  0.78/0 0.85/-1 0.93/3 0.96/-3 0.93/14
+CORN    CORN       0.71/-0 0.95/-2 0.88/-16 0.82/2 0.92/3
+SOYB    SOYBEAN    0.47/-8 0.95/-0 0.87/-11 0.90/5 0.92/3
+WEAT    WHEAT      0.51/-2 0.93/-2 0.93/-9 0.88/-14 0.98/-2
+CANE    SUGAR11    0.40/-13 0.98/-2 0.93/-1 0.90/-5 0.96/-6
+CPER    COPPER     0.28/-16 0.93/-1 0.87/4 0.70/-2 0.97/-2
+GLD     GOLD       0.96/0 0.98/0 0.96/5 0.93/9 0.95/3
+SLV     SILVER     0.87/3 0.92/1 0.92/4 0.90/17 0.97/5
+PPLT    PLAT       0.68/-2 0.97/-1 0.95/2 0.92/9 0.95/12
+PALL    PALLAD     0.75/-4 0.94/-2 0.96/-1 0.92/-7 0.95/8

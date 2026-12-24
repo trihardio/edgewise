@@ -1,0 +1,8 @@
+rows 17698 markets 1316 2026-11-02 00:00:00 2026-11-30 23:00:00 ladder spread 1.7
+sure gain, 15m above the lower rung 2 of 17698 minutes, markets 1 mean c 0.39
+sure gain, 15m below the higher rung 4 of 17698 minutes, markets 2 mean c 0.15
+loss 15m quote 0.4841 ladder 0.4934 mean of both 0.4865 gap sd c 6.14
+ladder says, edge 0                          bets  1311 days  29 win 55.8 cost 0.56 +0.09c a bet, day t +0.1 | BTC:-0.4(661) ETH:+0.5(650)
+ladder says, edge 0.01                       bets  1212 days  29 win 53.5 cost 0.52 +1.52c a bet, day t +1.2 | BTC:+1.4(601) ETH:+1.6(611)
+ladder says, edge 0.02                       bets   952 days  29 win 48.5 cost 0.48 +1.00c a bet, day t +0.8 | BTC:+0.9(447) ETH:+1.1(505)
+edge 0 a minute later                        bets  1311 days  29 win 55.8 cost 0.56 -0.48c a bet, day t -0.3 | BTC:-0.3(661) ETH:-0.7(650)

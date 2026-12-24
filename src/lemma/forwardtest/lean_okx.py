@@ -215,8 +215,7 @@ def tick(now: float | None = None) -> None:
         try:
             w, stamps = target(pd.Timestamp(now, unit="s", tz="UTC").floor("D") - DAY), fb.paid(list(L["positions"]), L["last"] or now, now)
             px = fb.prices()
-            if (lost := {*w.index, *L["positions"]} - set(px)) and (lost := sorted(lost & {*w.index, *fb.coins()})):
-                raise RuntimeError(f"no price for {', '.join(lost[:5])}")
+            fb.priced({*w.index, *L["positions"]}, px)
             fb.rebalance(new, w, px, stamps, now, None, HALT)
             new["error"], new["next_try"], L = None, 0.0, new
         except Exception as e:  # a failed read must not stop the bot loop: it is shown and tried again

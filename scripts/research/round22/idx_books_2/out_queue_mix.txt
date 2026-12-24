@@ -1,0 +1,27 @@
+IDX labs: read idx_dead/NOTES.md. The old IDX table does hold the companies that died from 2020 on; the hole is before 2020 (130 of 672 names). Repaired table: idx_dead.
+All labs and reviewers: the Claude plan's 5-hour limit cut everyone off from 17:12 to 17:20 and will probably do so again between 19:00 and 22:20. After every result write the number and the next step to NOTES.md, and finish the best idea before you start a new one.
+US labs and reviewers (us_books_2, nasdaq_small, ndx_*, paper_gap): Yahoo's open of a US stock is the first trade of the day, not the opening auction, and flatters picks at the open. See ndx_stocks_in_play/NOTES.md, 18:00. Test fills at the auction price or minutes later.
+scripts/research/round22/idx_books_2/queue_.py:7: RuntimeWarning: Mean of empty slice
+  i = s.days.get_indexer(A.date); j = A.code.map(pos).fillna(-1).astype(int).to_numpy(); k = (i >= 0) & (j >= 0); b, o = A.bid_vol.to_numpy(float), A.offer_vol.to_numpy(float); Q = np.full((T, N), np.nan, "float32"); q = np.where(b + o > 0, (b - o) / np.maximum(b + o, 1), np.nan); Q[i[k], j[k]] = q[k]; pool = np.array(s.g("pool")); y0 = s.at("2020-01-02"); print("share of liquid stocks with a queue by year", {Y: round(float(np.isfinite(Q[s.yr == Y][pool[s.yr == Y]]).mean()), 2) for Y in range(2020, 2027)}, "mean", {Y: round(float(np.nanmean(Q[s.yr == Y][pool[s.yr == Y]])), 2) for Y in range(2020, 2027)})
+share of liquid stocks with a queue by year {2020: 1.0, 2021: 0.86, 2022: 0.0, 2023: 0.0, 2024: 0.0, 2025: 0.0, 2026: 0.13} mean {2020: -0.02, 2021: 0.03, 2022: nan, 2023: nan, 2024: nan, 2025: nan, 2026: -0.03}
+bid-heavy less offer-heavy third, liquid, close to next open: +0.56% t +26.4 {2020: 0.5, 2021: 0.6, 2026: 0.9}
+bid-heavy less offer-heavy third, liquid, next open to the open 1 later: +0.63% t +14.0 {2020: 0.6, 2021: 0.7, 2026: 0.5}
+bid-heavy less offer-heavy third, liquid, next open to the open 2 later: +0.72% t +10.4 {2020: 0.7, 2021: 0.8, 2026: 0.6}
+bid-heavy less offer-heavy third, liquid, next open to the open 5 later: +0.87% t +7.0 {2020: 0.7, 2021: 1.1, 2026: 0.9}
+bid-heavy less offer-heavy third, wanted, close to next open: +0.36% t +6.4 {2020: 0.3, 2021: 0.4, 2026: 0.6}
+bid-heavy less offer-heavy third, wanted, next open to the open 1 later: +0.80% t +5.3 {2020: 0.3, 2021: 1.2, 2026: 1.0}
+bid-heavy less offer-heavy third, wanted, next open to the open 2 later: +1.03% t +4.2 {2020: 0.3, 2021: 1.6, 2026: 0.9}
+bid-heavy less offer-heavy third, wanted, next open to the open 5 later: +1.54% t +3.5 {2020: 0.4, 2021: 2.4, 2026: 1.2}
+sooner Vote Book, band 3%           63.3% Sh 3.36 DD 13.9 | 24 146 25 15 38 271 36
+  buy when queue over -0.5, at most 1: Sharpe -0.02; random waits of the same odds +0.01, best +0.03
+  buy when queue over -0.5, at most 3: Sharpe -0.03; random waits of the same odds +0.00, best +0.03
+  buy when queue over 0, at most 1: Sharpe +0.01; random waits of the same odds +0.01, best +0.06
+  buy when queue over 0, at most 3: Sharpe -0.00; random waits of the same odds +0.01, best +0.05
+  buy when queue over 0.5, at most 1: Sharpe +0.03; random waits of the same odds -0.01, best +0.01
+  buy when queue over 0.5, at most 3: Sharpe +0.00; random waits of the same odds +0.01, best +0.06
+  sell when queue under -0.5, at most 1: Sharpe -0.02; random waits of the same odds -0.04, best -0.03
+  sell when queue under -0.5, at most 3: Sharpe -0.01; random waits of the same odds -0.03, best +0.02
+  sell when queue under 0, at most 1: Sharpe -0.01; random waits of the same odds -0.03, best -0.01
+  sell when queue under 0, at most 3: Sharpe -0.02; random waits of the same odds -0.04, best +0.02
+  sell when queue under 0.5, at most 1: Sharpe -0.02; random waits of the same odds -0.04, best -0.01
+  sell when queue under 0.5, at most 3: Sharpe -0.02; random waits of the same odds -0.01, best +0.03

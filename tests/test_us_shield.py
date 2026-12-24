@@ -72,7 +72,7 @@ def market(lab, monkeypatch):
     monkeypatch.setattr(sb, "yahoo", lambda names, start: {s: bars[s].loc[start:] for s in names})
     monkeypatch.setattr(us, "quote", lambda sym, session, side: {"bid": 9.99, "ask": 10.01})
     monkeypatch.setattr(us, "read", lambda d: {"score": table["score"].loc[d].dropna(), "cost": table["cost"].loc[d], "disc": table["score"].loc[d],
-                                               "usual": table["score"].loc[d], "warned": [], "repeated": 0.1})
+                                               "usual": table["score"].loc[d], "warned": [], "repeated": 0.1, "last": (close.loc[d], close.loc[d])})
     return days, table
 
 
@@ -102,6 +102,7 @@ def test_the_account_holds_the_labs_weights_all_winter(lab, market, book):
 @pytest.fixture
 def desk(monkeypatch, tmp_path):
     monkeypatch.setattr(bot, "_dir", lambda market="crypto": tmp_path)
+    monkeypatch.setattr(us, "QUOTES", tmp_path / "quotes.csv")
     monkeypatch.setattr(bot, "settings", lambda market="crypto": {"running": True})
     monkeypatch.setattr(bot, "lid_closed", lambda: False)
 
@@ -134,7 +135,7 @@ def test_a_start_inside_the_window_buys_tonights_best_ten_at_once_and_pays_for_t
     assert [s["rule"] for s in us.status()] == ["us-winter-shield", "us-snapback-shield"] and us.status()[0]["state"] == "running"
 
 
-def test_a_night_of_repeated_navs_waits_for_the_morning_and_a_lost_day_takes_the_day_before(monkeypatch):
+def test_a_night_of_repeated_navs_waits_for_the_morning_and_a_lost_day_takes_the_day_before(monkeypatch, tmp_path):
     days, funds = pd.bdate_range(end="2026-12-23", periods=8), [f"F{i}" for i in range(20)]
     price = pd.DataFrame({"high": 9.0, "low": 9.0, "close": 9.0, "adj close": 9.0, "volume": 1e6, "div": 0.0}, days)
     nav = pd.DataFrame({"close": [10, 10.1, 10.2, 10.3, 10.4, 10.5, np.nan, 10.5]}, days)
@@ -143,12 +144,124 @@ def test_a_night_of_repeated_navs_waits_for_the_morning_and_a_lost_day_takes_the
     monkeypatch.setattr(sb, "yahoo", lambda names, start: dict.fromkeys(names, price))
     monkeypatch.setattr(us, "score", lambda x, spy, hyg: seen.update(x) or {})
     us.read.cache_clear()
+    monkeypatch.setattr(us, "QUOTES", tmp_path / "quotes.csv")
     monkeypatch.setattr(us.time, "time", lambda: pd.Timestamp("2026-12-24 03:00", tz="UTC").timestamp())
     with pytest.raises(RuntimeError, match="100% of the 2026-12-23 NAVs repeat"):
         us.read(days[-1])
     monkeypatch.setattr(us.time, "time", lambda: pd.Timestamp("2026-12-24 14:31", tz="UTC").timestamp())
-    assert us.read(days[-1]) == {"repeated": 1.0} and (seen["nav"].iloc[-2] == 10.5).all()
+    assert us.read(days[-1])["repeated"] == 1.0 and (seen["nav"].iloc[-2] == 10.5).all()
+    assert us.ud.waiting(tmp_path, days[-1])["funds"] == sorted(funds)
     us.read.cache_clear()
+
+
+# ── late NAVs ──
+@pytest.fixture
+def planned(lab, market, desk, monkeypatch, tmp_path):
+    """Both accounts on the last evening of 2025, with their plan for the next close and the quarter's evening out in it. `look(when)` is a tick
+    at that New York time; `new`: the NAV Yahoo gives the first fund now, 10.0 being the day before's."""
+    days, table = market
+    i = days.get_loc("2025-12-31")
+    w = table["weight"].iloc[i - 3]
+    seed = {"day": str(days[i - 3].date()), "size": 0.9, "returns": list(lab["run_book"][i - 3:i + 157]), "hold": w[w > 0].astype(float).to_dict()}
+    real, bars, world = us.config(), sb.yahoo, {"new": 10.0, "asked": 0, "reads": 0}
+    monkeypatch.setattr(us, "config", lambda: real | {"seed": seed})
+    monkeypatch.setattr(us, "QUOTES", tmp_path / "quotes.csv")
+    late = [str(lab["run_funds"][0]), str(lab["run_funds"][1])]
+
+    def yahoo(names, start):
+        if not str(names[0]).startswith("X") or names[0] in table["score"]:
+            return bars(names, start)
+        world["asked"] += 1
+        if world["new"] is None:
+            raise OSError("no connection")
+        return {s: pd.DataFrame({"close": [10.0, world["new"] if s == f"X{late[0]}X" else 10.0]}, [days[i - 1], days[i]]) for s in names}
+
+    monkeypatch.setattr(sb, "yahoo", yahoo)
+    evening_read = us.read
+
+    def read(session):
+        world["reads"] += 1
+        e = evening_read(session)
+        if world["new"] != 10.0:                                                # the late NAV makes another fund the best by far
+            e = e | {"score": e["score"].copy(), "repeated": 0.05}
+            e["score"][world["star"]] = 9.0
+            if world.get("lost"):                                               # Yahoo leaves a held fund out of this one read
+                e["score"], e["last"] = e["score"].drop(world["lost"]), (e["last"][0].drop(world["lost"]), e["last"][1])
+        return e
+
+    read.cache_clear = us.quote.cache_clear = lambda: None
+    monkeypatch.setattr(us, "read", read)
+
+    def look(when):
+        us.tick(pd.Timestamp(when, tz="America/New_York").timestamp())
+        return [json.loads((tmp_path / b.file).read_text(encoding="utf-8")) for b in us.BOOKS]
+
+    for d in days[i - 2:i + 1]:
+        books = desk(d)
+    world["star"] = next(s for s in table["score"].iloc[i].dropna().index if s not in books[0]["positions"] and all(s != m[1] for m in books[0]["plan"]["moves"]))
+    us.ud.remember(tmp_path, days[i], pd.Timestamp("2025-12-31 21:30", tz="America/New_York").timestamp(), late)
+    return world, look, books, days[i]
+
+
+def test_a_late_nav_makes_both_accounts_plan_again_and_nothing_booked_changes(planned):
+    world, look, before, _ = planned
+    assert all(L["plan"]["level"] for L in before) and len(before[0]["positions"]) == 10  # the new quarter: every slot is made equal again
+    assert look("2025-12-31 21:50") == before and world["asked"] == 0           # half an hour has not passed
+    assert look("2025-12-31 22:01") == before and world["asked"] == 1           # nothing has moved
+    world["new"] = 10.2
+    after = look("2026-01-01 09:00")
+    for old, L in zip(before, after, strict=True):
+        assert world["star"] in {o["sym"] for o in L["orders"]} - {o["sym"] for o in old["orders"]}
+        assert L["plan"]["level"] and L["plan"]["repeated"] == 0.05 and L["plan"]["times"] == old["plan"]["times"]  # not lost by planning twice
+        kept = {"orders", "plan", "made", "cost"}
+        assert {k: v for k, v in L.items() if k not in kept} == {k: v for k, v in old.items() if k not in kept}
+    assert (after[0]["plan"]["times"], after[1]["plan"]["times"]) == (2.0, 1.0)
+
+
+def test_a_held_fund_missing_from_a_second_read_is_not_sold(planned):
+    world, look, before, _ = planned
+    world["new"], world["lost"] = 10.2, next(s for s, _ in before[0]["slots"] if s)
+    assert look("2025-12-31 22:00") == before
+    world["lost"] = None
+    assert [L["plan"] for L in look("2025-12-31 22:40")] != [L["plan"] for L in before]
+
+
+def test_no_new_plan_in_the_last_15_minutes_from_a_failed_look_or_for_a_stopped_book(planned, tmp_path):
+    world, look, before, _ = planned
+    world["new"] = None
+    assert look("2025-12-31 23:00") == before and world["asked"] == 1
+    assert look("2025-12-31 23:10") == before and world["asked"] == 1           # a failed look also waits half an hour
+    world["new"] = 10.2
+    late = look("2026-01-02 15:45")                                             # 1 January is a holiday: the plan is for the 2nd, and now it is too late
+    assert [L["checked"] for L in late] == ["2025-12-31"] * 2 and [L["plan"] for L in late] == [L["plan"] for L in before]
+    bot._write(us.WINTER.file, late[0] | {"killed": "2025-12-31"})
+    winter, snapback = look("2026-01-02 15:44")
+    assert winter["plan"] == before[0]["plan"] and snapback["plan"] != before[1]["plan"] and snapback["checked"] == "2025-12-31"
+
+
+def test_a_ledger_from_before_the_repair_is_planned_again_once(planned, tmp_path):
+    world, look, before, _ = planned
+    (tmp_path / "waiting.json").unlink()
+    reads = world["reads"]
+    after = look("2025-12-31 22:00")
+    assert world["asked"] == 0 and world["reads"] > reads
+    assert [L["orders"] for L in after] == [L["orders"] for L in before] and [L["plan"] for L in after] == [L["plan"] for L in before]
+    reads = world["reads"]
+    look("2025-12-31 22:10")
+    assert world["reads"] == reads
+
+
+def test_a_trade_pays_the_spread_really_seen_and_the_slots_the_tested_one(market):
+    _, table = market
+    w = table["weight"].iloc[0]
+    a, b = list(w[w > 0].index)[:2]
+    bar = {s: pd.Series({"open": 10.0, "high": 10.0, "low": 10.0, "close": 10.0, "volume": 1.0, "div": 0.0, "split": 0.0, "prev": 10.0}) for s in (a, b)}
+    L = copy.deepcopy(us.BLANK) | {"cash": 1e5, "equity": 1e5, "peak": 1e5, "since": 1.0, "returns": [0.01] * 160, "slots": [[None, 1.0], [None, 1.0]],
+                                   "cost": {a: 0.0007, b: 0.0105}, "plan": {"moves": [[0, a, 0.0007], [1, b, 0.0105]], "level": False, "size": 1.0, "times": 1.0}}
+    us.play(us.SNAPBACK, L, bar, 0.0, "2025-12-02")
+    assert L["positions"][a]["price"] == 10.0 and L["positions"][a]["entry"] == pytest.approx(10 * (1 + us.WIDE / 2) * 1.0005, abs=1e-3)
+    assert L["positions"][b]["entry"] == pytest.approx(10 * 1.01 * 1.0005, abs=1e-3)  # its own estimate is wider
+    assert [v for _, v in L["slots"]] == [pytest.approx(0.9993), pytest.approx(0.9895)]
 
 
 def test_the_window_leaves_with_its_last_session():

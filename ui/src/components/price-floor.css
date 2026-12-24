@@ -1,0 +1,9 @@
+/* one cell a span, side by side where there is room and stacked in a side panel */
+.pf-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--s1); line-height: 1.5; color: var(--text-2); }
+.pf-head > b { font-weight: 600; color: var(--text-1); }
+.pf-head > span { margin-left: var(--s1); }
+.pf ul { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0 var(--gutter); }
+.pf li { display: grid; grid-template-columns: 1fr auto; gap: 0 var(--s3); align-content: start; padding: var(--s2) 0; border-top: 1px solid var(--line); }
+.pf li > span:first-child { color: var(--mute); }
+.pf li b { font-weight: 600; color: var(--text-1); }
+.pf small { grid-column: 1 / -1; font-size: var(--text-xs); line-height: 1.45; color: var(--mute); }

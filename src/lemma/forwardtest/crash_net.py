@@ -26,13 +26,16 @@ import copy
 import json
 import logging
 import re
+import sys
 import time
 import urllib.error
 import urllib.parse
 import urllib.request
 from collections.abc import Callable
 from datetime import UTC, datetime
+from functools import lru_cache
 from statistics import median
+from types import ModuleType
 from typing import Any
 
 import numpy as np
@@ -115,8 +118,16 @@ def meme(sym: str) -> bool:
     return sym in MEMES or (sym not in NOT_MEMES and re.sub(r"^1(0{3,8}|M)", "", sym[:-4]) in MEME_NAMES)
 
 
-def choose(day: int) -> dict[str, float]:
-    """{coin: hourly volatility} of UTC day `day`, from bars closed before it: the most traded coins, most traded first."""
+def closed(s: str, interval: str, start: float, step: int, n: int, col: int) -> list[float]:
+    """One column of a coin's last `n` bars before `start`; empty when the last of them is missing."""
+    with binance_budget.bulk():  # waits for room: other books read at the same minute
+        rows = klines(s, interval, start - n * step, n)
+    return [float(r[col]) for r in rows] if rows and rows[-1][0] == (start - step) * 1000 else []
+
+
+@lru_cache(maxsize=1)
+def volumes(day: int) -> dict[str, float]:
+    """{coin: median daily volume of the 14 days before UTC day `day`}. Kept for the day: crash_net_all.py asks for the same 500 coins."""
     start = day * DAY
     live = {s["symbol"]: s["onboardDate"] / 1000 for s in get("exchangeInfo")["symbols"]
             if s.get("contractType") == "PERPETUAL" and s.get("quoteAsset") == "USDT" and s.get("status") == "TRADING"
@@ -124,33 +135,39 @@ def choose(day: int) -> dict[str, float]:
     bases = {s[:-4] for s in live}
     names = [s for s, t in live.items() if start - t >= MIN_AGE * DAY and not meme(s) and not not_a_coin(s[:-4], bases)]
 
-    def closed(s: str, interval: str, step: int, n: int, col: int) -> list[float]:
-        with binance_budget.bulk():  # waits for room: other books read at the same minute
-            rows = klines(s, interval, start - n * step, n)
-        return [float(r[col]) for r in rows] if rows and rows[-1][0] == (start - step) * 1000 else []
-
     if len(names) < 100:
         raise RuntimeError(f"Binance listed only {len(names)} coins")
-    top = pick(day * DAY // BAR)["top"]
-    med = {s: median(q) for s, q in every(lambda s: closed(s, "1d", DAY, 14, 7), names, "daily volumes").items() if len(q) == 14}
+    return {s: median(q) for s, q in every(lambda s: closed(s, "1d", start, DAY, 14, 7), names, "daily volumes").items() if len(q) == 14}
+
+
+def choose(day: int, top: int | None = None, least: int | None = None) -> dict[str, float]:
+    """{coin: hourly volatility} of UTC day `day`, from bars closed before it: the `top` most traded coins, most traded first."""
+    top, med = top or pick(day * DAY // BAR)["top"], volumes(day)
     ranked = sorted((s for s in med if med[s] >= MIN_QV), key=lambda s: -med[s])[:top + 5]  # five spare: one may lack hours
-    got = every(lambda s: closed(s, "1h", HOUR, 721, 4), ranked, "hourly closes")
+    got = every(lambda s: closed(s, "1h", day * DAY, HOUR, 721, 4), ranked, "hourly closes")
     v = {s: float(np.diff(np.log(got[s])).std(ddof=1)) for s in ranked if len(got[s]) > 700}
-    if len(v) < top:
+    if len(v) < (least or top):
         raise RuntimeError(f"daily list: only {len(v)} coins")
     return dict(list(v.items())[:top])
 
 
-def nets(L: dict[str, Any], bars: dict[str, dict[int, tuple[float, ...]]], x: int) -> list[dict[str, Any]]:
+def nets(L: dict[str, Any], bars: dict[str, dict[int, tuple[float, ...]]], x: int, depths: list[int] | None = None) -> list[dict[str, Any]]:
     """The buys for bar `x`, priced from the open of the bar before it."""
     out = []
     for s, v in L["list"]["v"].items():
-        for m in pick(x)["depths"] if x - 1 in bars.get(s, {}) else ():
+        for m in depths or pick(x)["depths"] if x - 1 in bars.get(s, {}) else ():
             if m * v < 1:
                 ref = bars[s][x - 1][0]
                 limit = ref * (1 - m * v)
                 out.append({"sym": s, "m": m, "ref": ref, "limit": limit, "target": limit + BACK * (ref - limit)})
     return out
+
+
+def split(o: dict[str, Any], lots: list[dict[str, Any]], x: int) -> list[dict[str, Any]]:
+    """The lots a filled buy becomes: `units` of the bar's order size, held for `hold` bars. None while this coin and depth is held."""
+    if any((p["sym"], p["m"]) == (o["sym"], o["m"]) for p in lots):
+        return []
+    return [{"units": 1.0, "hold": pick(x)["hours"] * HOUR // BAR}]
 
 
 # ── the account ──
@@ -167,33 +184,37 @@ def close(L: dict[str, Any], p: dict[str, Any], price: float, until: float, why:
     return p | {"exit": price, "until": until, "why": why, "cost": p["cost"] + cost}
 
 
-def judge(L: dict[str, Any], bars: dict[str, dict[int, tuple[float, ...]]], x: int, ghosts: dict[Any, int]) -> list[dict[str, Any]]:
+def judge(L: dict[str, Any], bars: dict[str, dict[int, tuple[float, ...]]], x: int, ghosts: dict[Any, int],
+          m: ModuleType) -> list[dict[str, Any]]:
     """Play the closed bar `x`: the resting sells, then the buys that were written before it began."""
     rows = {s: r[x] for s, r in bars.items() if x in r}
-    held, gone = {(p["sym"], p["m"]) for p in L["lots"]}, []  # a sell inside this bar frees its place at the next one
+    held, gone = list(L["lots"]), []  # a sell inside this bar frees its place at the next one
     for p in list(L["lots"]):
         if p["sym"] in rows and rows[p["sym"]][1] >= p["target"] * (1 + THROUGH):
             gone.append(close(L, p, p["target"], x * BAR, "target"))
-    logged, missed, rule = next((o for o in L["orders"] if o["bar"] == x), None), 0, pick(x)
-    for o in logged["rows"] if logged else nets(L, bars, x):
-        s, key, hold = o["sym"], (o["sym"], o["m"]), rule["hours"] * HOUR // BAR
-        if key in held or s not in rows or rows[s][2] > o["limit"] * (1 - THROUGH):
+    logged, missed = next((o for o in L["orders"] if o["bar"] == x), None), 0
+    free = L["balance"] - sum(p["qty"] * p["fill"] for p in L["lots"])  # never above 1x
+    for o in logged["rows"] if logged else m.nets(L, bars, x):
+        s, key = o["sym"], (o["sym"], o["m"])
+        if s not in rows or rows[s][2] > o["limit"] * (1 - THROUGH) or not (parts := m.split(o, held, x)):
             continue
         if not logged:  # never filled afterwards
             if ghosts.get(key, 0) <= x:
-                ghosts[key], missed = x + hold, missed + 1
+                ghosts[key], missed = x + parts[0]["hold"], missed + 1
             continue
         fill = min(o["limit"], rows[s][0])
-        size = min(logged["size"], L["balance"] - sum(p["qty"] * p["fill"] for p in L["lots"]))  # never above 1x
-        if size <= 1:
-            continue
-        cost = size * REST
-        L["balance"] -= cost
-        L["cost"] += cost
-        L["lots"].append({"sym": s, "m": o["m"], "bar": x, "logged": logged["logged"], "ref": o["ref"], "fill": fill, "size": size,
-                          "qty": size / fill, "cost": cost, "price": fill, "due": x + hold, "target": o["target"]})
+        for part in parts:
+            size = min(logged["size"] * part.pop("units"), free)
+            if size <= 1:
+                continue
+            cost = size * REST
+            free -= size + cost
+            L["balance"] -= cost
+            L["cost"] += cost
+            L["lots"].append({"sym": s, "m": o["m"], "bar": x, "logged": logged["logged"], "ref": o["ref"], "fill": fill, "size": size,
+                              "qty": size / fill, "cost": cost, "price": fill, "due": x + part.pop("hold"), "target": o["target"], **part})
     new = [p for p in L["lots"] if p["bar"] == x]
-    if len({p["sym"] for p in new}) < rule["min_coins"]:  # one coin falling alone is not a cascade: out at the next look
+    if len({p["sym"] for p in new}) < m.pick(x)["min_coins"]:  # one coin falling alone is not a cascade: out at the next look
         for p in new:
             p["due"] = x + 1
     if missed:
@@ -233,7 +254,7 @@ def positions(lots: list[dict[str, Any]], equity: float) -> dict[str, dict[str, 
     return out
 
 
-def look(L: dict[str, Any], b: int, clock: Callable[[], float], bars: dict[str, Any]) -> None:
+def look(L: dict[str, Any], b: int, clock: Callable[[], float], bars: dict[str, Any], m: ModuleType) -> None:
     """Judge every bar closed since the last look, sell what is due at the price of this moment, mark, and check the stop rule."""
     if L["seen"] is None:
         L["seen"], L["since"] = b, clock()  # the bar the account opens in had no orders to miss
@@ -241,11 +262,11 @@ def look(L: dict[str, Any], b: int, clock: Callable[[], float], bars: dict[str, 
     read(bars, sorted(syms), b, min(max(b - L["seen"], 1) + 2, 1500))
     now, gone, ghosts = clock(), [], {}
     for x in range(L["seen"] + 1, b):
-        gone += judge(L, bars, x, ghosts)
+        gone += judge(L, bars, x, ghosts, m)
     for p in L["lots"]:
         p["price"] = bars[p["sym"]][b][3] if b in bars[p["sym"]] else p["price"]  # a coin that is gone keeps its last price
     gone += [close(L, p, p["price"], now, "time") for p in list(L["lots"]) if p["due"] <= b]
-    if value(L, lambda p: p["price"]) <= L["peak"] * (1 - HALT / 100):
+    if value(L, lambda p: p["price"]) <= L["peak"] * (1 - m.HALT / 100):
         L["killed"], L["orders"] = now, []
         gone += [close(L, p, p["price"], now, "stop rule") for p in list(L["lots"])]
     book(L, gone)
@@ -254,23 +275,26 @@ def look(L: dict[str, Any], b: int, clock: Callable[[], float], bars: dict[str, 
     cr.record(L, now)
 
 
-def place(L: dict[str, Any], b: int, clock: Callable[[], float], bars: dict[str, Any]) -> None:
+def place(L: dict[str, Any], b: int, clock: Callable[[], float], bars: dict[str, Any], m: ModuleType) -> None:
     """Write the buys for the next bar while bar `b` still runs. On the first bar of a UTC day the coins are chosen again."""
     if L["killed"]:
         return
     day = b * BAR // DAY
     if L["list"]["day"] != day:
-        L["list"] = {"day": day, "v": choose(day)}
+        L["list"] = {"day": day, "v": m.choose(day)}
     read(bars, list(L["list"]["v"]), b, 2)
-    rows, n = nets(L, bars, b + 1), len(L["list"]["v"]) * len(pick(b + 1)["depths"])
+    rule = m.pick(b + 1)
+    rows, n = m.nets(L, bars, b + 1), rule["top"] * len(rule["depths"])
     if (at := clock()) >= (b + 1) * BAR - 2:
         raise RuntimeError("the next bar began before its orders were written")
     L["orders"] = [o for o in L["orders"] if o["bar"] == b] + [
         {"bar": b + 1, "logged": round(at, 1), "size": round(L["balance"] / n, 2), "rows": rows}]
 
 
-def tick(now: float | None = None) -> None:
-    """The bot loop's one guarded call: one look every 15 minutes, just after the bar closes."""
+def tick(now: float | None = None, m: ModuleType | None = None) -> None:
+    """The bot loop's one guarded call: one look every 15 minutes, just after the bar closes.
+    `m` is the account's module, with its FILE, HALT, pick, choose, nets and split: this one, or crash_net_all."""
+    m = m or sys.modules[__name__]
     if not bot.settings()["running"]:
         return
     began = time.time()
@@ -281,7 +305,7 @@ def tick(now: float | None = None) -> None:
     with bot._lock() as got:
         if not got:
             return
-        L = copy.deepcopy(BLANK) | bot._read(FILE, {})
+        L = copy.deepcopy(BLANK) | bot._read(m.FILE, {})
         done = L["seen"] is not None and L["seen"] >= b - 1 and any(o["bar"] > b for o in L["orders"])
         if L["killed"] or start < L["next_try"] or done or bot.lid_closed():
             return
@@ -289,22 +313,23 @@ def tick(now: float | None = None) -> None:
         for step in (look, place):  # a failed daily list must not hold up a sale
             new = copy.deepcopy(L)  # a failed read leaves the ledger as it was
             try:
-                step(new, b, lambda: start + time.time() - began, bars)
+                step(new, b, lambda: start + time.time() - began, bars, m)
                 new["error"], new["next_try"], L = None, 0.0, new
-                bot._write(FILE, L)
+                bot._write(m.FILE, L)
             except Exception as e:  # a failed read must not stop the bot loop: it is shown and tried again
                 log.exception("crash net paper job failed")
                 L["error"], L["next_try"] = f"{type(e).__name__}: {str(e)[:150]}", start + RETRY
-                bot._write(FILE, L)
+                bot._write(m.FILE, L)
                 break
 
 
-def status() -> dict[str, Any]:
+def status(m: ModuleType | None = None) -> dict[str, Any]:
     """For the API. The fields of flow_book.status, plus the resting buys, the closed trades and the missed bars. No network."""
-    L = copy.deepcopy(BLANK) | bot._read(FILE, {})
-    return fb.status(FILE, RULE, TESTED) | {
-        "tier": "WIN", "venue": "crypto", "halt_pct": HALT, "worst_inside_pct": L["worst_pct"],
-        "orders": [{"symbol": f"BINANCE:{r['sym']}.P", "side": "buy", "price": r["limit"], "size": o["size"],
+    m = m or sys.modules[__name__]
+    L = copy.deepcopy(BLANK) | bot._read(m.FILE, {})
+    return fb.status(m.FILE, m.RULE, m.TESTED) | {
+        "tier": "WIN", "venue": "crypto", "halt_pct": m.HALT, "worst_inside_pct": L["worst_pct"],
+        "orders": [{"symbol": f"BINANCE:{r['sym']}.P", "side": "buy", "price": r["limit"], "size": round(o["size"] * r.get("units", 1.0), 2),
                     "below_pct": round(100 * (1 - r["limit"] / r["ref"]), 2), "from": o["bar"] * BAR, "logged": o["logged"]}
                    for o in L["orders"][-1:] for r in o["rows"]],
         "trades": L["trades"][-50:][::-1], "closed": len(L["trades"]), "missed": L["missed"][-20:][::-1]}

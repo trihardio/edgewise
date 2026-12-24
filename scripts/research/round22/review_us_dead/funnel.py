@@ -1,0 +1,21 @@
+"""How many reports qualify, by year, and where the companies that died drop out: old table and new one. -> data/funnel.csv"""
+from fdlib import *
+v = np.load(RS / "round20/us_fundamentals/data/ev.npz"); j, a = v["j"], v["a"].astype(int); ok = (a >= 260) & (a < T - 2) & np.isfinite(v["roa"]); q2 = np.load(W / "p2.npz"); last = LAST.copy(); last[q2["js"]] = q2["last"]; ok &= a <= last[j]
+eO, eN = (pd.read_parquet(W / f"E_{m}.parquet", columns=["row", "mc", "e0", "a", "a0", "j", "px"]) for m in ("old", "new")); n = len(j); inO, inN, fill = (np.zeros(n, bool) for _ in range(3)); inO[eO.row.values] = eO.mc < 2e9; inN[eN.row.values] = eN.mc < 2e9; fill[eN.row.values] = (eN.e0 >= 0) & (eN.mc < 2e9)
+# market value with the last known price of any age up to a year: shares from the covers, price from the new table
+ps = np.full(N, -1); ps[q2["js"]] = np.arange(len(q2["js"])); P0, P2 = np.load(UF / "P.npy", mmap_mode="r"), np.load(W / "p2_P.npy", mmap_mode="r"); f = duckdb.sql(f"""select substr(source_folder,4,10) cik, filed::date f, max(try_cast(val_dec as double)) sh from '{UF}/facts/EntityCommonStockSharesOutstanding.parquet' where unit='shares' and try_cast(val_dec as double)>1e5 and date_diff('day',"end"::date,filed::date)<200 group by 1,2 order by 1,2""").df() if (duckdb := __import__("duckdb")) else None
+f["i"] = np.searchsorted(days, f.f.values.astype("datetime64[D]"), side="right"); SH = {k: (g.i.values, g.sh.values) for k, g in f.groupby("cik")}; cap, px = np.full(n, np.nan), np.full(n, np.nan); ix = np.flatnonzero(ok); ix = ix[np.argsort(j[ix], kind="stable")]; J, i0 = np.unique(j[ix], return_index=True); nosh = np.zeros(n, bool)
+for q, x, y in zip(J, i0, np.r_[i0[1:], len(ix)]):
+    e = ix[x:y]; p = np.array(P2[:, ps[q]] if SRC[q] == 0 else P0[:, q], "f8"); h = np.flatnonzero(np.isfinite(p)); s = SH.get(str(ciks[q]))
+    if not len(h): continue
+    k = np.searchsorted(h, a[e], side="right") - 1; g = (k >= 0) & (a[e] - h[np.maximum(k, 0)] <= 250); px[e] = np.where(g, p[h[np.maximum(k, 0)]], np.nan)
+    if s is None: nosh[e] = True; continue
+    u = np.searchsorted(s[0], a[e], side="right") - 1; u = np.where(u >= 0, u, np.minimum(0, len(s[0]) - 1)); cap[e] = px[e] * s[1][u]
+band = ok & (cap >= 5e7) & (cap < 2e9) & (px >= 2); dead = END[j] > 0; Y = yr[np.minimum(a, T - 1)]; r = []
+gO, gN = G0[:NL], grand("new", "drop") if (W / "sc_new_drop_42.npz").exists() else np.full(len(eN), np.nan); so, sn = np.full(n, np.nan), np.full(n, np.nan); so[eO.row.values], sn[eN.row.values] = gO, gN
+for y in range(2014, 2027):
+    m = band & (Y == y); d = m & dead; r.append(dict(year=y, reports=m.sum(), dead=d.sum(), share_dead=d.sum() / m.sum(), old_table=(m & inO).sum(), old_dead=(d & inO).sum(), old_share=(d & inO).sum() / (m & inO).sum(), new_dead=(d & inN).sum(), new_fill=(d & fill).sum(), kept_old=(d & inO).sum() / d.sum(), kept_new=(d & fill).sum() / d.sum(), top2_live_old=(so[m & inO & ~dead] > .98).mean(), top2_dead_old=(so[d & inO] > .98).mean(), top2_live_new=(sn[m & inN & ~dead] > .98).mean(), top2_dead_new=(sn[d & inN] > .98).mean()))
+r = pd.DataFrame(r); r.to_csv(W / "funnel.csv", index=False); print(r.round(3).to_string()); print("dead reports with facts but no share count at all, by year", pd.Series(Y[ok & nosh & dead]).value_counts().sort_index().to_dict())
+c = duckdb.connect(); c.register("cc", pd.DataFrame({"cik": ciks.astype(str), "j": np.arange(N)})); k = c.execute(f"select j, fd::date d from '{UF}/cat.parquet' join cc using(cik) where form in ('10-K','10-Q') group by 1,2").df(); k["i"] = np.searchsorted(days, k.d.values.astype("datetime64[D]")); k = k[(k.i < T - 2) & (k.i > 260)]; k = k[k.i.values <= last[k.j.values]]
+key = np.sort(j.astype("i8") * 10000 + a); kk = k.j.values.astype("i8") * 10000 + k.i.values; b = np.searchsorted(key, kk - 3); k["hit"] = (b < len(key)) & (key[np.minimum(b, len(key) - 1)] <= kk + 3); MCo = np.load(UF / "MC.npy", mmap_mode="r"); k = k.sort_values(["j", "i"]); k["mc"] = [MCo[x, y] for x, y in zip(k.i.values, k.j.values)]; k = k[(k.mc >= 5e7) & (k.mc < 2e9)]; k["dead"] = END[k.j.values] > 0; k["y"] = yr[k.i.values]
+print("reports in EDGAR's index, in the band, that have facts: living and dead by year\n", k.groupby(["y", "dead"]).hit.mean().unstack().round(3).T.to_string())

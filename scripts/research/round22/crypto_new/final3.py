@@ -1,0 +1,19 @@
+"""The book to trade: three facts (forced side, money per head, fade the crowd). Open interest for the volume is out because it failed on recorded data from 2020 to 2023. Yearly choice, no choice at all, costs, delays, leave-outs, coins 101-200, start days."""
+from z1_final import *
+m0 = P.idx >= pd.Timestamp("2023-11-01"); UU["200"] = P.uni(200); XX["200"] = facts(UU["200"]); K3 = ("forced", "per_head", "fade_crowd")
+combos = ["+".join(c) for k in (1, 2, 3) for c in itertools.combinations(K3, k)]; keys = [f"{c}|{un}|{how}|{H}" for c in combos for un in ("100", "50", "150nm", "200") for how in ("fifth", "rank") for H in (7, 14, 28)]
+def main():
+    tot, R3 = 0, {}; C = {}
+    for k in keys: w = W_(k); n1, g, _ = book(P, w); R3[k] = n1[m0]; C[k] = w.astype("float32") if k.split("|")[0] == "+".join(K3) else None; tot = tot + w
+    R3 = pd.DataFrame(R3, P.idx[m0]); S = R3.apply(lambda c: st(c)["sh"]); print("versions", len(keys), "positive", round((R3.mean() > 0).mean(), 3), "median Sharpe", round(S.median(), 2), "by fact mix", S.groupby(S.index.str.split("|").str[0]).median().round(2).to_dict(), "by universe", S.groupby(S.index.str.split("|").str[1]).median().round(2).to_dict()); log([["three_facts_grid", k, round(st(R3[k])["cagr"], 1), round(v, 2), "", "", ""] for k, v in S.items()])
+    import z1_final as Z; Z.R = R3; J = [pd.Timestamp(f"{y}-01-01") for y in (2024, 2025, 2026)]; W, pk = chain(J); print({a.year: pd.Series([k.split("|")[0] for k in p]).value_counts().head(3).to_dict() for a, p in pk.items()})
+    avg = sum(C[k] for k in C if C[k] is not None).astype(float) / 24; allv = tot / len(keys); t = P.idx >= "2024-01-01"
+    for nm, V in (("yearly choice of 30", W), ("no choice: all versions", allv), ("no choice: three facts together only", avg)):
+        y, tn, gr = one(V, nm); print(f"     turnover {tn:.3f} gross {gr:.2f} sum of net bets {V[t].sum(1).mean():.3f}"); one(V, "  2x costs", 2.0); one(np.vstack([np.zeros((1, V.shape[1])), V[:-1]]), "  a day late"); pc = (V * P.net)[t].sum(0); o = np.argsort(-pc)
+        for n in (5, 10): Q = V.copy(); Q[:, o[:n]] = 0; one(Q, f"  without its {n} best coins")
+        if nm.startswith("yearly"): y.rename("ret").rename_axis("date").to_csv(HERE / "returns_gate_crowd3.csv"); q = (1 + y).resample("QE").prod() - 1; print("     quarters", (100 * q).round(1).tolist()); b = P.net[t][:, P.cols.index("BTCUSDT")]; print("     beta to bitcoin", round(np.cov(y, b)[0, 1] / b.var(), 3), "t of the mean", round(y.mean() / y.std() * len(y) ** .5, 2), "ten best coins", [P.cols[i] for i in o[:10]], f"{100 * pc[o[:10]].sum() / pc.sum():.0f}% of the gain; worst week {100 * ((1 + y).resample('W').prod() - 1).min():.1f} month {100 * ((1 + y).resample('ME').prod() - 1).min():.1f}"); one(np.where(V > 0, V, 0), "  long side alone"); one(np.where(V < 0, V, 0), "  short side alone"); one(V / np.maximum(np.abs(V).sum(1, keepdims=True), .2), "  filled to gross 1")
+        if nm.endswith("all versions"): y.rename("ret").rename_axis("date").to_csv(D / "tmp_three_nochoice.csv")
+    rk = pd.DataFrame(np.where((P.med1 >= 5e5) & (P.age1 >= 60) & ~np.isnan(P.o), P.med1, np.nan)).rank(axis=1, ascending=False).to_numpy(); f = UU["200"] & (rk > 100); X = facts(f); V = sleeves(np.where(f & ~np.isnan(s14), sum(X[k] for k in K3), np.nan), f, 14); y = one(V, "FRESH coins, ranks 101-200, fixed rule")[0]; y.rename("ret").rename_axis("date").to_csv(D / "tmp_fresh.csv"); one(V, "  2x costs", 2.0); e = P.idx >= "2024-01-01"; nl = []; rng = np.random.default_rng(1)
+    for _ in range(60): F = np.where(f, rng.random(f.shape[1])[None] + 0 * rk, np.nan); nl.append(st(book(P, sleeves(F, f, 14))[0][e])["sh"])
+    print("     random lasting coin ranks in the same coins, net Sharpe 5/50/95/max", np.round([*np.percentile(nl, [5, 50, 95]), max(nl)], 2))
+if __name__ == "__main__": main()

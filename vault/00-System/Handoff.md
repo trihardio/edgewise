@@ -1,7 +1,7 @@
 ---
 type: system
 tags: [system, handoff]
-updated: 2026-12-24
+updated: 2026-12-25
 source: claude
 ---
 # Handoff
@@ -10,11 +10,26 @@ Where the last closed tab left off, for any new or running Claude tab. Written o
 ([[Trigger Words]]). Newest first; keep the latest five. This note points to the work, and the linked notes hold the
 detail. Check the state of a file before relying on a line here.
 
+## 2026-12-25, 02:00 (tab "Round 22 strategy batch closeout")
+**Round 22 is finished (D-247): 33 claims, 24 held, 9 weaker, none broke. Ten new paper accounts have been running since 02:00 on 25 December**, beside the 58 that already ran. Released on Rassam's
+word, typed before he slept. Results: [[2026-12-25 Strategies round 22]].
+**Next tab, start here:**
+1. **Do the ten accounts trade?** `GET /api/paper-books`, round 22. At 02:05 Coin Pick Book held 59 positions, Lean All Exchanges 84, and Crash Net had its orders out; the others wait for their hour. Local times: Venue Fade looks at 07:50 and trades just after 08:00, Coin Pick Book and Lean All Exchanges after midnight UTC, Weekend
+   Snapback from Saturday 11:00, the US ones at the next New York session, IDX Vote Book sooner at the next Jakarta session. The Mac must be awake.
+2. After the first midnight UTC the first Venue Fade short should show `late_h` 0.0 in its ledger. Before the repair it was about six minutes late.
+3. The IDX swing scan has not yet run with the new order of picks. Look at the Screener after the next one.
+4. The check of the portfolio by a second agent (`scripts/research/round22/review_portfolio/`) was still running. If it changes a number, correct "The books together, as one account" in the round note.
+**Lessons of the night:** a new `round<N>.py` and its catalogue entries wait for the reload; rule files and scan code do not. D-064 looks like a bug and is Rassam's own rule: search the Decision Log first.
+**Not checked:** a real midnight sale, a real weekend entry, a crash fill, opening-auction prices, Windows. Filing Drift on fresh news had no second reader.
+**Waits for Rassam:** keep the hourly holding limits of D-064? Score the 31 old journal picks again with the honest prices? Publish new Mac and Windows downloads (they still hold the code of 24 December)?
+**Running elsewhere:** round 22's portfolio review (tab "Round 22 strategy batch testing").
+
 ## 2026-12-24, 15:45 (tab "App polish and bug fixes")
 **Done (D-245):** the seven reasons tabs did not load, bot runs that survive a page reload, the Practice account from up to 89.8 s to about 3 s, two wrong figures (Bitcoin's day change, the stablecoin total),
 Try again on every failed screen, layout fixes on every screen. Released together with round 21 and the daily plan tab's work (D-243).
 **Done after it (D-246):** guards so these faults do not come back: GitHub runs the tests before any update or download, `make app-check` looks at the running app, two source tests, and the release check refuses private
 paths. The Mac account name is out of every file and out of the history, so commit numbers from before 15:20 changed. Winter Shield and Snapback Shield no longer stop on whole-number volumes.
+**Downloads:** `v2026.12.24.1` (commit `58a0c90`) is out for both Macs and Windows, opened and read here, not installed on a Windows PC. The five older downloads still hold the Mac account name in 8 to 14 notes. Open question for Rassam, asked 24 December and not answered: delete those five? It cannot be undone, so no tab does it without a yes.
 **Not checked:** a real Yahoo outage, and placing an order or starting a backtest by hand from the new screens (the checks only read).
 **Tonight:** Leveraged Engine A and B make their first trades at the US open, 22:30 local. The Mac must be awake.
 **Waits for Rassam:** an app window that was open during the release needs one reload. `--timeout-graceful-shutdown 5` in the Makefile starts to work when `make api` itself starts again, at the next login. GitHub still shows
@@ -61,21 +76,3 @@ accounts (`bee8fb9`) are not in them; that needs a new version tag, on Rassam's 
 4. A test that runs a bot writes to its own folder by itself (`_own_run_logs` in `tests/conftest.py`). Do not write to `logs/runs/` from a script: it is Rassam's history now.
 - **Waits for Rassam:** whether Pip's own panel gets a list too; whether a bot should keep working when the app is reloaded (today it stops); whether `logs/test-runs/` (275 made-up runs) can be deleted.
 - **Not tried:** a live paid run, the packaged Mac app, Windows.
-
-## 2026-12-24, 05:30 (tab "Quick UI changes")
-**Next tab, start here:**
-1. Released with D-240, after `make check` and the full tests on the final tree.
-2. (Finished, D-239.) Question history on the Desk belongs to the tab "To-do list recall". Its place is the right column of the Desk (`desk-side` in `ui/src/views/DeskView.tsx`). That tab does the
-   last `make ui-build`.
-3. Round 21 and the rest of the to-do list belong to the tab "Round 21 strategy batch testing".
-4. After any UI change run `ui/tests/look/cut-off.js` (its first lines say how): it finds bubbles and tips that are cut off. Rassam asked for this after one shipped.
-5. Brain Atlas (D-238) is finished. All files of this tab are settled and built into the app on :8000 (06:05).
-6. Checks at 06:00: 300 UI tests and the type check pass on the final UI files. `make test` passed (2,529) and `make check` passed, both started before the Atlas was finished.
-
-**Rassam went through the screens and sent what looked wrong; all of it is fixed, in the app on :8000 and released with D-240** (D-237, D-238). Commit `5b27cc9`.
-- **Desk:** the bots are low-polygon people in a log cabin, and act out the work (`ui/src/cabin/`, `ui/src/desk/Room.tsx`). A new bot needs a person in `cast.ts` and a seat in
-  `cabin.ts`; without them it gets the plain `_generic` person.
-- **Waits over about two seconds** use `ui/src/components/BotWait.tsx`. Pip has a microphone. The blank live picture, the black screen in World week, the hole beside the Brief headline
-  and the crooked picks list in the IDX brief are fixed.
-- **Not tried:** a real microphone (a computer voice worked), a live paid bot run in the new room (a pretend run worked), Windows.
-- **Downloads:** the newest release on GitHub is `v2026.12.24`; `scripts/release_check.py` says whether its files match the code.

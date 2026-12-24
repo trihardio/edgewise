@@ -1,0 +1,32 @@
+IDX labs: read idx_dead/NOTES.md. The old IDX table does hold the companies that died from 2020 on; the hole is before 2020 (130 of 672 names). Repaired table: idx_dead.
+All labs and reviewers: the Claude plan's 5-hour limit cut everyone off from 17:12 to 17:20 and will probably do so again between 19:00 and 22:20. After every result write the number and the next step to NOTES.md, and finish the best idea before you start a new one.
+US labs and reviewers (us_books_2, nasdaq_small, ndx_*, paper_gap): Yahoo's open of a US stock is the first trade of the day, not the opening auction, and flatters picks at the open. See ndx_stocks_in_play/NOTES.md, 18:00. Test fills at the auction price or minutes later.
+===== extras new
+sooner, band 3%                     37.8% Sh 2.60 DD 16.3 | 23 49 26 18 3 81 19 6 14 23 112 19 19 41 217 41
+  growth lowest 10% out             63.5% Sh 3.37 DD 14.1 | dSh +0.02 eq.risk  63.0% | 24 113 19 16 39 242 38
+     redrawn history no gain 37%, t 0.4, flagged share of the book 2.2%
+  growth lowest 20% out             66.0% Sh 3.42 DD 14.9 | dSh +0.07 eq.risk  64.2% | 25 112 23 16 44 255 38
+     redrawn history no gain 21%, t 1.0, flagged share of the book 4.1%
+     the same flags dealt to other companies (20): -0.10 sd 0.12 best +0.08, real beats 95%
+     at double costs                57.4% Sh 3.07 DD 15.4 | dSh +0.03 eq.risk  56.0% | 21 99 18 12 37 229 31
+  growth lowest 30% out             64.7% Sh 3.35 DD 17.9 | dSh -0.00 eq.risk  62.5% | 25 116 24 16 44 235 35
+     redrawn history no gain 51%, t -0.0, flagged share of the book 9.2%
+  no sale for 20 sessions after a mgmt notice: dSh +0.06, 73.1% a year; other companies' notices -0.05 best +0.06
+  no sale for 60 sessions after a mgmt notice: dSh -0.92, 53.6% a year; other companies' notices -0.85 best -0.51
+  no sale for 20 sessions after a board notice: dSh -0.01, 71.4% a year; other companies' notices -0.00 best +0.09
+  no sale for 60 sessions after a board notice: dSh -0.52, 62.8% a year; other companies' notices -0.40 best -0.12
+  target to the power 0.5           39.2% Sh 2.55 DD 16.8 | dSh -0.05 eq.risk  37.0% | 35 46 20 22 1 93 22 9 12 18 147 21 23 34 211 28
+  target to the power 1.5           33.0% Sh 2.48 DD 17.6 | dSh -0.12 eq.risk  35.7% | 19 38 31 17 4 72 13 -1 15 15 91 7 20 34 219 37
+  target to the power 2.0           31.3% Sh 2.47 DD 15.8 | dSh -0.13 eq.risk  35.6% | 15 41 33 13 9 65 9 -1 19 12 80 10 15 30 185 45
+  most 7% in one name               33.3% Sh 2.61 DD 14.1 | dSh +0.02 eq.risk  38.1% | 19 38 17 14 5 67 20 5 9 26 96 22 18 38 181 35
+  most 15% in one name              39.3% Sh 2.50 DD 16.1 | dSh -0.10 eq.risk  36.1% | 22 55 32 18 3 97 17 6 19 23 114 18 18 36 221 42
+  neural voters look every 1        37.5% Sh 2.52 DD 17.0 | dSh -0.07 eq.risk  36.1% | 21 53 23 20 1 87 16 -1 19 20 121 31 21 32 227 25
+       turnover 8.7
+  neural voters look every 2        38.0% Sh 2.60 DD 17.2 | dSh +0.01 eq.risk  37.5% | 23 50 31 20 4 90 16 -2 18 14 113 23 21 35 226 40
+       turnover 7.5
+  neural voters look every 3        37.0% Sh 2.54 DD 17.2 | dSh -0.05 eq.risk  36.5% | 22 46 31 19 3 85 14 1 16 15 109 20 20 36 221 41
+       turnover 7.1
+  neural voters look every 5        37.3% Sh 2.59 DD 16.2 | dSh +0.00 eq.risk  37.3% | 24 46 28 17 3 83 18 5 16 20 113 15 19 36 227 36
+       turnover 6.7
+  neural voters look every 10       38.4% Sh 2.66 DD 16.2 | dSh +0.07 eq.risk  38.6% | 26 51 26 17 2 88 19 8 20 26 115 13 15 37 210 45
+       turnover 6.2

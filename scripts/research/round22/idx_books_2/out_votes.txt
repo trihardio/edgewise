@@ -1,0 +1,40 @@
+leaders 3 s; best voter 2011 (0.9, 5, 5, 0, 3.0, 3.0) 2026 (0.85, 2, 15, 1, 5.0, 2.5)
+neural phase 0 3 s; median voter 39.6
+neural phase 1 3 s; median voter 35.5
+neural phase 2 3 s; median voter 35.3
+neural phase 3 3 s; median voter 36.0
+neural phase 4 4 s; median voter 35.4
+gap to the reviewer's targets 2.2351741790771484e-08
+vote book, neural day 0             38.7% Sh 2.26 DD 22.2 | 32 69 16 9 -4 59 29 10 20 20 184 5 15 34 247 32
+neural day 1                        37.7% Sh 2.27 DD 21.5 | dSh +0.02 eq.risk  39.0% | 33 67 11 9 -4 52 22 13 25 28 192 7 12 34 261 13
+neural day 2                        37.7% Sh 2.27 DD 20.0 | dSh +0.01 eq.risk  39.0% | 38 60 15 9 -4 64 24 3 21 15 207 18 15 30 270 5
+neural day 3                        36.8% Sh 2.21 DD 23.1 | dSh -0.04 eq.risk  37.8% | 33 61 16 9 -2 60 27 2 26 19 173 24 4 26 281 8
+neural day 4                        38.5% Sh 2.27 DD 20.5 | dSh +0.01 eq.risk  39.0% | 29 65 21 11 -7 62 25 2 19 16 183 21 16 30 294 18
+neural voters on all five days      38.9% Sh 2.33 DD 21.2 | dSh +0.08 eq.risk  40.3% | 31 67 15 10 -4 61 25 7 23 19 188 17 12 30 287 19
+leaders 4 s; best voter 2011 (0.9, 5, 5, 0, 3.0, 3.0) 2026 (0.85, 3, 15, 1, 5.0, 3.0)
+neural phase 0 4 s; median voter 34.3
+neural phase 1 4 s; median voter 33.6
+neural phase 2 4 s; median voter 32.7
+neural phase 3 4 s; median voter 32.8
+neural phase 4 4 s; median voter 30.0
+vote book, neural day 0             36.3% Sh 2.30 DD 17.7 | 21 51 24 17 -1 96 21 8 11 22 109 11 21 31 229 27
+neural day 1                        37.0% Sh 2.37 DD 17.4 | dSh +0.07 eq.risk  37.6% | 27 48 26 18 -3 91 14 7 12 22 111 11 20 47 243 23
+neural day 2                        37.1% Sh 2.33 DD 20.9 | dSh +0.03 eq.risk  36.9% | 27 43 34 17 -1 99 14 8 14 19 118 11 21 38 239 21
+neural day 3                        35.8% Sh 2.29 DD 19.5 | dSh -0.01 eq.risk  36.0% | 19 44 35 17 -3 97 17 -0 15 18 113 22 18 44 230 11
+neural day 4                        35.6% Sh 2.27 DD 17.9 | dSh -0.03 eq.risk  35.7% | 25 49 25 20 -6 96 25 -2 17 15 120 15 22 36 209 17
+neural voters on all five days      36.3% Sh 2.34 DD 18.3 | dSh +0.04 eq.risk  37.1% | 25 43 28 17 -3 96 20 6 15 18 112 12 21 37 234 21
+reports 7340 2019-04-18 14:29:37.463000 2026-12-17 15:28:10.050000
+growth share of pool with a rank {2019: 0.34, 2020: 0.66, 2021: 0.78, 2022: 0.83, 2023: 0.83, 2024: 0.7, 2025: 0.72, 2026: 0.8}
+broad share of pool with a rank {2019: 0.34, 2020: 0.66, 2021: 0.78, 2022: 0.83, 2023: 0.83, 2024: 0.7, 2025: 0.72, 2026: 0.8}
+cheap share of pool with a rank {2019: 0.34, 2020: 0.66, 2021: 0.78, 2022: 0.83, 2023: 0.83, 2024: 0.7, 2025: 0.72, 2026: 0.8}
+quality share of pool with a rank {2019: 0.34, 2020: 0.66, 2021: 0.78, 2022: 0.83, 2023: 0.83, 2024: 0.7, 2025: 0.72, 2026: 0.8}
+          n  stocks
+kind               
+board  1777     585
+bond    806      88
+mgmt   4044     855
+Traceback (most recent call last):
+  File "scripts/research/round22/idx_books_2/flags.py", line 17, in <module>
+    k = pd.read_parquet(ME / "data/ksei_debt.parquet"); k = k[k.num > 0]; files = np.sort(k.asof.unique()); g = k.groupby("Code").agg(first=("asof", "min"), last=("asof", "max"), num=("num", "max"), type=("type", "first")).reset_index(); g["code"] = g.Code.str[:4]; g = g[g.code.isin(pos)]
+                                                                                          ^^^^^^^^^^^^^
+AttributeError: 'function' object has no attribute 'unique'

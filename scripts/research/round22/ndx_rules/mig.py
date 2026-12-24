@@ -1,0 +1,6 @@
+"""Moves between S&P indexes after the notice, by year: short from the next open or the first close to the eve, against IWM. Needs data/sp_win.parquet rebuilt by sp1.py."""
+from panel import *
+v = pd.read_parquet(D / "sp_win.parquet"); v["y"] = v.eff.dt.year
+for tag, m in (("600 to 400", (v.side == "add") & (v.ix == "400") & (v.via == "600")), ("500 to 400", (v.side == "add") & (v.ix == "400") & (v.via == "500")), ("500 to 600", (v.side == "add") & (v.ix == "600") & (v.via == "500")), ("400 to 500", (v.side == "add") & (v.ix == "500") & (v.via == "400")), ("400 to 600", (v.side == "add") & (v.ix == "600") & (v.via == "400")), ("dropped from the 600", (v.side == "rem") & (v.ix == "600") & (v.via == "out") & ~v.deal), ("dropped from the 400", (v.side == "rem") & (v.ix == "400") & (v.via == "out") & ~v.deal), ("dropped from the 500", (v.side == "rem") & (v.ix == "500") & (v.via == "out") & ~v.deal)):
+    g = v[m]; print(tag, len(g))
+    for c in ("open_eve", "c1_eve", "post5", "post60", "post250"): print("  %-8s" % c, " ".join(f"{y}:{1e2*h[c].mean():+.1f}({h[c].count()})" for y, h in g.groupby("y") if h[c].count()), "| all %.1f%% median %.1f%%" % (1e2 * g[c].mean(), 1e2 * g[c].median()))

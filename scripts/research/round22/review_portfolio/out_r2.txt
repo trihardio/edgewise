@@ -1,0 +1,40 @@
+books by year, % in dollars
+            2022  2023  2024  2025  2026
+flowc         9    27    43    63    39
+lean_two      0     0    10    57    80
+vote_new1     5    18    25   213    25
+three_new    56    18    10   316    40
+engineA     -16    57    26   110     9
+fresh_d      29    33    41    49    34
+weekly correlations since July 2024
+            flowc  lean_two  vote_new1  three_new  engineA  fresh_d
+flowc       1.00      0.18      -0.25      -0.18    -0.13    -0.01
+lean_two    0.18      1.00       0.12       0.16    -0.01    -0.14
+vote_new1  -0.25      0.12       1.00       0.62     0.23     0.06
+three_new  -0.18      0.16       0.62       1.00     0.15     0.06
+engineA    -0.13     -0.01       0.23       0.15     1.00     0.13
+fresh_d    -0.01     -0.14       0.06       0.06     0.13     1.00
+the 12 worst weeks since July 2024, mean by book % {'flowc': -0.4, 'lean_two': -0.5, 'vote_new1': -2.1, 'three_new': -3.6, 'engineA': -4.8, 'fresh_d': -0.4}
+   2020-02-20 2020-03-23 {'flowc': 0.0, 'lean_two': 0.0, 'vote_new1': -19.3, 'three_new': -31.9, 'engineA': -28.5, 'fresh_d': 0.6} | accounts {'steady': 0.0, 'aggressive': 0.0, 'moonshot': 0.0}
+   2022-04-04 2022-06-17 {'flowc': -2.5, 'lean_two': 0.0, 'vote_new1': 6.8, 'three_new': 30.4, 'engineA': -20.5, 'fresh_d': 4.9} | accounts {'steady': 4.8, 'aggressive': 4.9, 'moonshot': 4.4}
+   2025-04-01 2025-04-08 {'flowc': 5.5, 'lean_two': 0.5, 'vote_new1': -2.1, 'three_new': -5.9, 'engineA': -11.3, 'fresh_d': 0.3} | accounts {'steady': -0.5, 'aggressive': 1.1, 'moonshot': 1.3}
+   2025-10-10 2025-10-11 {'flowc': 1.9, 'lean_two': 3.6, 'vote_new1': 0.2, 'three_new': -0.1, 'engineA': -5.9, 'fresh_d': -0.1} | accounts {'steady': 0.3, 'aggressive': 1.5, 'moonshot': 1.6}
+   2026-10-12 2026-10-20 {'flowc': 1.9, 'lean_two': 0.2, 'vote_new1': -1.0, 'three_new': -9.2, 'engineA': -13.1, 'fresh_d': 1.7} | accounts {'steady': -1.3, 'aggressive': -0.2, 'moonshot': -0.1}
+
+== steady (44.3, 7.8) | weights move with noise in later data 0.0 | 2x costs {'yr': 35.8, 'sr': 3.46, 'dd': 9.6, 'wm': -2.6, 'exbest': 23.3, 'years': '+12 +22 +27 +98 +31'} 
+   dates: IDX -1 US +1 (44.3, 8.1) IDX +1 US -1 (44.2, 7.1) coins +1 (44.2, 7.6) coins -1 (44.2, 7.7)
+   without a book {'flowc': (42.2, 7.9), 'lean_two': (44.5, 7.8), 'vote_new1': (48.3, 8.8), 'three_new': (41.1, 6.2), 'engineA': (45.4, 7.8), 'fresh_d': (43.8, 14.2)} 
+   without the best 10 / 20 days [38.8, 34.7] | 2022-23 only 23.4
+   green at 2x costs {'day': 57.0, 'run_day': 8, 'week': 67.8, 'run_week': 4, 'month': 72.9, 'run_month': 5} | lag-1 day correlation 0.09 | US borrowing at 8% not 5.5% (44.3, 7.8)
+
+== aggressive (61.1, 9.6) | weights move with noise in later data 0.0 | 2x costs {'yr': 49.4, 'sr': 3.44, 'dd': 12.0, 'wm': -4.1, 'exbest': 34.3, 'years': '+13 +28 +39 +127 +59'} 
+   dates: IDX -1 US +1 (61.1, 9.6) IDX +1 US -1 (61.1, 8.6) coins +1 (60.8, 9.0) coins -1 (61.1, 9.0)
+   without a book {'flowc': (51.9, 13.5), 'lean_two': (56.3, 9.6), 'vote_new1': (67.5, 10.5), 'three_new': (59.4, 7.3), 'engineA': (62.8, 9.5), 'fresh_d': (68.5, 16.6)} 
+   without the best 10 / 20 days [53.3, 47.2] | 2022-23 only 28.3
+   green at 2x costs {'day': 57.8, 'run_day': 8, 'week': 66.3, 'run_week': 5, 'month': 79.7, 'run_month': 5} | lag-1 day correlation 0.04 | US borrowing at 8% not 5.5% (61.1, 9.6)
+
+== moonshot (69.6, 9.4) | weights move with noise in later data 0.0 | 2x costs {'yr': 56.0, 'sr': 3.43, 'dd': 11.8, 'wm': -4.6, 'exbest': 39.5, 'years': '+13 +32 +45 +142 +69'} 
+   dates: IDX -1 US +1 (69.6, 9.6) IDX +1 US -1 (69.6, 8.3) coins +1 (69.2, 9.0) coins -1 (69.5, 9.0)
+   without a book {'flowc': (58.2, 15.6), 'lean_two': (63.2, 9.4), 'vote_new1': (77.8, 10.5), 'three_new': (68.6, 7.5), 'engineA': (71.3, 9.3), 'fresh_d': (76.1, 17.6)} 
+   without the best 10 / 20 days [60.2, 53.3] | 2022-23 only 32.0
+   green at 2x costs {'day': 58.3, 'run_day': 8, 'week': 64.3, 'run_week': 5, 'month': 78.0, 'run_month': 5} | lag-1 day correlation 0.03 | US borrowing at 8% not 5.5% (69.2, 9.5)

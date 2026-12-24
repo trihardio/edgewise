@@ -1,0 +1,12 @@
+{
+  "about": "Lean All Exchanges: the trade band by half year, as a share of the account (the reviewer's roll_band: best Sharpe since 2024-04-01), and the limits of its do-not-hold list. Made by scripts/research/round22/wire_lean_all.py",
+  "bands": {
+    "2026-07-01": 0.001,
+    "2027-01-01": 0.002
+  },
+  "ban": {
+    "borrow": 1.0,
+    "jump": 0.05,
+    "days": 30
+  }
+}

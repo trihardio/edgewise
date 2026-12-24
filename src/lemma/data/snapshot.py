@@ -14,6 +14,7 @@ from typing import Any
 
 import pandas as pd
 
+from lemma.data import do_not_hold
 from lemma.data.instruments import MARKET_OF_PREFIX
 from lemma.data.market import CEX
 from lemma.ta.indicators import atr
@@ -135,6 +136,7 @@ def build(symbol: str, df: pd.DataFrame, markets_cfg: dict[str, Any], today: str
         "limits": ({"session": idx_limits(float(prev["close"]), markets_cfg["idx"], today),
                     "next": idx_limits(float(last["close"]), markets_cfg["idx"], today)} if market == "idx" else None),
         "levels": levels(df),
+        "avoid": do_not_hold.lookup(symbol),
         "history": [{"t": t, "c": r["close"], "chg_pct": 100 * (r["close"] / pc - 1) if pc else None,
                      "v": None if novol else r["volume"], "rel_volume": r["volume"] / av if not novol and av else None}
                     for (t, r), pc, av in zip(hist.iterrows(), df["close"].shift(1).iloc[-HISTORY:],

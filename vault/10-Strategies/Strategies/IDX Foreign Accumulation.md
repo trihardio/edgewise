@@ -1,6 +1,6 @@
 ---
 type: strategy
-status: backtesting        # idea | spec | backtesting | rejected | forward-testing | live | retired
+status: retired        # idea | spec | backtesting | rejected | forward-testing | live | retired
 family: Quant
 markets: [idx]
 timeframes: [1d]
@@ -11,6 +11,8 @@ source: claude
 updated: 2026-11-26
 ---
 # IDX Foreign Accumulation
+
+**Retired on 2026-12-25 (round 22, D-247):** 2026-12-25 (round 22), do not trade: 7.0% a year since 2022 with a 23.6% worst fall, 841 trades, only 20% win and the average trade makes +0.08R; the Foreign Tide paper account covers the idea better. Was: backtesting
 
 ## Edge hypothesis
 Foreign funds buy IDX stocks in size over many sessions, and their orders are large against the daily turnover of

@@ -1,0 +1,62 @@
+Round 22 lead, 24 Dec: no LSE Data downloads until 08:00 local on 25 December (reset is 00:00 UTC = 08:00 here, not 07:00). Rows left today belong to lab ndx_stocks_in_play, up to 4.5M; leave 0.35M for the app.
+ndx_stocks_in_play: write the day-picking rule in NOTES.md before downloading; check minutes against daily bars by year first; if rows run short, take a random part of the picked days in every year. NQ, ES, FX minutes 2017-2026 are on disk: data/cache/lit_amd/raw/.
+All labs: write scratch files only in your own lab folder (x.xml and run_dummy landed in the project root), and update NOTES.md often: the Mac is on battery and may stop.
+All labs: no home-folder path in any file in the repo (public; the release check refuses it): use Path(__file__).resolve().parents[n] or paths relative to the project. x.xml and run_dummy were moved out of the project root.
+paper_gap, us_books_2: Winter Shield and Snapback Shield (src/lemma/forwardtest/us_shield.py) were repaired in commit 58a0c90 and run since 15:36: read that version.
+IDX labs: read idx_dead/NOTES.md. The old IDX table does hold the companies that died from 2020 on; the hole is before 2020 (130 of 672 names). Repaired table: idx_dead.
+All labs and reviewers: the Claude plan's 5-hour limit cut everyone off from 17:12 to 17:20 and will probably do so again between 19:00 and 22:20. After every result write the number and the next step to NOTES.md, and finish the best idea before you start a new one.
+All labs: one job of 2.9 GB (sure_calls s5_us.py) blocked everyone from 17:38 to about 18:17. A job over 1 GB must be split before it is queued: one horizon or one year a job, float32, only the columns needed, results saved per part. sure_calls: this counts for your next models too.
+US labs and reviewers (us_books_2, nasdaq_small, ndx_*, paper_gap): Yahoo's open of a US stock is the first trade of the day, not the opening auction, and flatters picks at the open. See ndx_stocks_in_play/NOTES.md, 18:00. Test fills at the auction price or minutes later.
+heavy: 2 jobs are running, waiting for a turn
+y_2026-11-02.parquet 3590 228
+y_2026-11-03.parquet 3576 228
+y_2026-11-04.parquet 3591 228
+y_2026-11-05.parquet 3082 196
+y_2026-11-06.parquet 3613 228
+y_2026-11-07.parquet 0 0
+y_2026-11-08.parquet 0 0
+y_2026-11-09.parquet 3603 228
+y_2026-11-10.parquet 3581 228
+y_2026-11-11.parquet 0 0
+y_2026-11-12.parquet 3091 196
+y_2026-11-13.parquet 3610 228
+y_2026-11-14.parquet 0 0
+y_2026-11-15.parquet 0 0
+y_2026-11-16.parquet 3590 228
+y_2026-11-17.parquet 3587 228
+y_2026-11-18.parquet 3612 228
+y_2026-11-19.parquet 3108 196
+y_2026-11-20.parquet 3608 228
+y_2026-11-21.parquet 0 0
+y_2026-11-22.parquet 0 0
+y_2026-11-23.parquet 4261 299
+y_2026-11-24.parquet 5037 319
+y_2026-11-25.parquet 5058 319
+y_2026-11-26.parquet 1316 83
+y_2026-11-27.parquet 4240 268
+y_2026-11-28.parquet 0 0
+y_2026-11-29.parquet 47 3
+y_2026-11-30.parquet 5057 319
+y_2026-12-01.parquet 5048 319
+y_2026-12-02.parquet 5052 319
+y_2026-12-03.parquet 4419 279
+y_2026-12-04.parquet 5009 316
+y_2026-12-05.parquet 0 0
+y_2026-12-06.parquet 47 3
+y_2026-12-07.parquet 5058 319
+y_2026-12-08.parquet 5055 319
+y_2026-12-09.parquet 5058 319
+y_2026-12-10.parquet 4420 279
+y_2026-12-11.parquet 5003 316
+y_2026-12-12.parquet 0 0
+y_2026-12-13.parquet 47 3
+y_2026-12-14.parquet 5056 319
+y_2026-12-15.parquet 5049 319
+y_2026-12-16.parquet 5056 319
+y_2026-12-17.parquet 4422 279
+y_2026-12-18.parquet 5008 316
+y_2026-12-19.parquet 0 0
+y_2026-12-20.parquet 47 3
+y_2026-12-21.parquet 5056 319
+y_2026-12-22.parquet 5057 319
+y_2026-12-23.parquet 5055 319

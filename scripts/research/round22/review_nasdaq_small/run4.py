@@ -1,0 +1,16 @@
+"""How many releases of companies that later died are lost for want of a print, and does the ranking know the price source?"""
+from lib import *; import duckdb
+LW = H.parent / "nasdaq_small/data"; F = H.parents[1] / "round19/us_factory/data"; K8 = H.parents[1] / "round20/us_text/data/k8"; z = np.load(F / "meta.npz"); LAST, SRC, ck = z["LAST"], z["SRC"], z["ciks"]
+c = duckdb.connect(); c.execute("set memory_limit='500MB'; set threads=2"); c.register("p", pd.DataFrame({"cik": ck, "j": np.arange(len(ck))}))
+q = c.execute(f"select p.j, f.accepted_at_et et from '{K8}/filings_part-*.parquet' f join p on lpad(f.cik,10,'0')=p.cik where f.items_raw like '%2.02%' and not f.is_amendment and f.filing_date::date>='2012-12-01'").df(); et = pd.to_datetime(q.et); m = (et.dt.hour * 60 + et.dt.minute).values; d = et.values.astype("datetime64[D]"); q["k"] = np.where(m >= 570, np.searchsorted(days, d, side="right"), np.searchsorted(days, d)); q = q[(q.k > 300) & (q.k < T - 1)].drop_duplicates(["j", "k"])
+MC, Pf, P = (np.load(F / f"{n}.npy", mmap_mode="r") for n in ("MC", "Pf", "P")); o = []
+for j, g in q.groupby("j"):
+    a = np.array(MC[:, j]); b = np.array(Pf[:, j]); h = np.isfinite(np.array(P[:, j])); k = g.k.values; ok = (a[k - 1] >= 4e7) & (a[k - 1] < 3e8) & (b[k - 1] >= 2) & (k < LAST[j])
+    for x in k[ok]: o.append((j, x, SRC[j], h[x], h[x - 3:x].any(), h[x + 1:x + 4].any()))
+o = pd.DataFrame(o, columns="j k src pk pb pa".split()); o["y"] = yr[o.k]; g = o.groupby(["y", "src"]); t = pd.DataFrame({"n": g.size(), "print on day": g.pk.mean(), "print day and before": g.apply(lambda x: (x.pk & x.pb).mean())}).unstack().round(2); print("releases with value and price known in the band (0 = SEC priced, 1 = Yahoo)"); print(t.to_string())
+u = o[(o.y >= 2016) & (o.y <= 2023)]; print("2016-23: SEC share of all releases %.3f, of the ones with a print on the day %.3f" % ((u.src == 0).mean(), (u[u.pk].src == 0).mean()))
+t = pd.read_parquet(LW / "k8_tab.parquet", columns=["j", "k", "i2.02", "day0", "mc", "p0", "x21", "x42", "trd", "y"]); jr = np.load(LW / "jr.npz"); print("rankings", jr.files)
+for n in ("jr1.0", *[f for f in jr.files if "pr" in f][:2]):
+    t["sc"] = jr[n]; w = t[(t["i2.02"] == 1) & np.isfinite(t.sc) & (t.p0 >= 2) & (t.day0 > .05) & (t.mc < 3e8) & (t.y >= 2016) & (t.y <= 2023)].copy(); w["src"] = SRC[w.j]; g = w.groupby("src"); print(n, "mean rank by source", g.sc.mean().round(3).to_dict(), "share over 0.7", g.sc.apply(lambda x: (x > .7).mean()).round(3).to_dict(), "n", g.size().to_dict(), "| over 0.7: 42-session excess", w[w.sc > .7].groupby("src").x42.apply(lambda x: x.clip(-1, 3).mean()).round(3).to_dict(), "all", g.x42.apply(lambda x: x.clip(-1, 3).mean()).round(3).to_dict())
+b = pd.read_parquet(W / "bought.parquet"); b["y"] = yr[b.a]; print("lab purchases: share SEC priced by year", b.groupby("y").src.apply(lambda x: (x == 0).mean()).round(3).to_dict(), b.groupby("y").size().to_dict())
+bl = np.load(W / "blind.npz")["sc"]; e = pd.read_parquet(W / "ev2.parquet"); e["s"] = spread(e); r = e[(e.cap >= 4e7) & (e.cap <= 3e8) & (e.p0 >= 2) & (e.s < .015) & (e.jump > np.log(1.05))].reset_index(drop=True); r["sc"] = bl; r["y"] = yr[r.k]; r = r[(r.y >= 2016) & (r.y <= 2023)]; print("my blind rank by source", r.groupby("src").sc.mean().round(3).to_dict(), r.groupby("src").size().to_dict())

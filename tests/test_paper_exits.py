@@ -404,7 +404,7 @@ def test_an_idx_stop_is_always_a_valid_price_under_the_fill_and_within_the_sized
     assert p["qty"] == p["lots"] * 100 and p["margin"] == pytest.approx(p["qty"] * fill)
 
 
-def test_the_holding_limits_follow_the_market_and_a_short_keeps_its_exit_rule():
+def test_the_holding_limits_follow_the_market_and_a_short_keeps_its_exit_rule(tmp_path):
     """Finding 7: the Screener writes US stocks as US:AAPL, which batch.market_of takes for IDX."""
     days = pd.date_range("2026-01-05", periods=10, freq="B", tz="UTC")
     idx = pd.DatetimeIndex([d + pd.Timedelta(hours=14.5 + h) for d in days for h in range(7)])
@@ -414,7 +414,13 @@ def test_the_holding_limits_follow_the_market_and_a_short_keeps_its_exit_rule():
                               exit={"time_stop_bars": None, "exit_short_when": "close > 101"}, risk={}, costs="market",
                               raw={"kind": "intraday"})
     got = [exits._as_tested(spec, {"symbol": s, "market": "us", "exits": {"tf": "1h"}}, df) for s in ("US:AAPL", "NASDAQ:AAPL")]
-    assert [(g.exit["time_stop_bars"], g.exit["soft_time_stop_bars"]) for g in got] == [(105, 35)] * 2  # 15 and 5 days of 7 bars
+    # opened before 2026-12-25, so without its own `limits`: 15 and 5 days of 7 bars
+    assert [(g.exit["time_stop_bars"], g.exit["soft_time_stop_bars"]) for g in got] == [(105, 35)] * 2
+    own = exits._as_tested(spec, {"symbol": "US:AAPL", "market": "us", "exits": {"tf": "1h", "limits": [10, None]}}, df)
+    assert (own.exit["time_stop_bars"], own.exit["soft_time_stop_bars"]) == (70, None)  # the limits it was opened with win
+    kept = [exits.freeze(f"strategies/{f}.yaml", tf, tmp_path / "paper.json")["limits"]  # what a trade opened now carries
+            for f, tf in (("idx-intraday-opening-range-break-v3", "1h"), ("idx-recovery-leaders", "1d"))]
+    assert kept == [[15, 5], [126, 105]]
     assert all(g.short is spec.short and g.exit["exit_short_when"] == "close > 101" for g in got)
     forex = exits._as_tested(spec, {"symbol": "FX:EURUSD", "market": "forex", "exits": {"tf": "1h"}}, df)
     assert forex is spec

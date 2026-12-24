@@ -1,0 +1,7 @@
+"""Spread of my old table against the lab's; the new table by year and price source."""
+import numpy as np, pandas as pd; from pathlib import Path
+W = Path(__file__).resolve().parent / "data"; RS = W.parents[2]; days = np.load(RS / "round19/us_factory/data/meta.npz")["days"]; yr = days.astype("datetime64[Y]").astype(int) + 1970
+w = np.load(RS / "round21/filing_drift_2/data/ev_qo.npz"); E = pd.read_parquet(W / "E_old.parquet"); d = E.hsc.values / w["hs"] if (E.j.values == w["j"]).all() else None; print("same rows", d is not None, "spread mine/lab", np.nanquantile(d, [.05, .25, .5, .75, .95]).round(3) if d is not None else "")
+n = pd.read_parquet(W / "E_new.parquet"); n["y"] = yr[n.a0]; b = n[(n.mc < 2e9)]; b = b.assign(kind=np.select([b.src == 1, b.snap > 0], ["yahoo", "sec+snap"], "sec"), dead=b.end > 0)
+print(b.groupby(["y", "kind"]).size().unstack().T.to_string()); print("not in the lab's table, by year", (~b.old).groupby(b.y).sum().to_dict()); print("measured spread share", (~b.nohs).groupby(b.kind).mean().round(2).to_dict(), "spread used, median", b.groupby("kind").hsc.median().round(4).to_dict(), "raw measured median, $50-300m", b[(~b.nohs) & (b.mc < 3e8)].groupby("kind").hs.median().round(4).to_dict())
+q = b[(b.y >= 2013) & (b.mc < 3e8)]; print("all reports $50-300m over IWM, 21 sessions, clipped", {k: (round(100 * g.y21.clip(-1, 1.5).mean(), 2), len(g)) for k, g in q.groupby(["kind", "dead"])})

@@ -1,6 +1,6 @@
 ---
 type: strategy
-status: backtesting
+status: retired
 market: idx
 symbols: [IDX:BBRI, IDX:BBCA, IDX:TLKM, IDX:ASII, IDX:ADRO]
 timeframe: 1h
@@ -10,6 +10,8 @@ source: claude
 updated: 2026-12-11
 ---
 # IDX Intraday VWAP Reclaim
+
+**Retired on 2026-12-25 (round 22, D-247):** 2026-12-25 (round 22), do not trade: loses 0.01R a trade over its 218 newest trades, and 0.29R at double costs (All IDX, sold by the 5 and 15 day limits of D-064). Was: backtesting
 
 Built 2026-11-25 for Rassam to refine (he asked for strategies from Elliott waves, AB=CD and the other learned concepts, with targets of at least 3-5% a trade intraday and 10-15% swing). Concept: [[VWAP]]. Measured background: [[2026-11-24 IDX Brief day-by-day]].
 Strategy Tester: grouped under IDX stocks, intraday mode. Long only, hourly bars, target +4%.

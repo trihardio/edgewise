@@ -10,7 +10,7 @@ name: NASDAQ Harmonic PRZ Swing
 summary: >-
   Nasdaq stocks, daily, long only, aiming for +12%. Buy when a bar trades into a bullish harmonic completion zone and closes in the upper half of its range, above the 200-day average. 2 ATR stop; take profit +12%; 60-session cap.
 spec_note: "[[NASDAQ Harmonic PRZ Swing]]"
-status: spec
+status: retired   # 2026-12-25 (round 22), do not trade: 3.4% a year with a 20.8% worst fall (522 trades, +0.14R); buying on random days made 6.6%, so the pattern adds nothing. Was: spec
 market: us
 symbols: [NASDAQ:AAPL, NASDAQ:MSFT, NASDAQ:NVDA, NASDAQ:AMZN, NASDAQ:GOOGL]
 timeframe: 1d

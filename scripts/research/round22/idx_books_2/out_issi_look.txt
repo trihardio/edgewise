@@ -1,0 +1,85 @@
+IDX labs: read idx_dead/NOTES.md. The old IDX table does hold the companies that died from 2020 on; the hole is before 2020 (130 of 672 names). Repaired table: idx_dead.
+All labs and reviewers: the Claude plan's 5-hour limit cut everyone off from 17:12 to 17:20 and will probably do so again between 19:00 and 22:20. After every result write the number and the next step to NOTES.md, and finish the best idea before you start a new one.
+US labs and reviewers (us_books_2, nasdaq_small, ndx_*, paper_gap): Yahoo's open of a US stock is the first trade of the day, not the opening auction, and flatters picks at the open. See ndx_stocks_in_play/NOTES.md, 18:00. Test fills at the auction price or minutes later.
+2018-05-21 2018-05-21_20160530_issi_per1juni2016.pdf 10 codes 0
+2018-05-21 2018-05-21_20161129_issi_per1des2016.pdf 10 codes 0
+2018-05-21 2018-05-21_20170531_issi_per2juni2017.pdf 10 codes 0
+2018-05-21 2018-05-21_20171130_issi_per30november2017.pdf 9 codes 0
+2018-05-21 2018-05-21_20171130_issi_per4desember2017.pdf 11 codes 0
+2018-05-30 2018-05-30_20180530_issi_per4juni2018.pdf 11 codes 0
+2018-11-27 2018-11-27_20181128_issi_per28november2018-2.pdf 10 codes 0
+2018-11-28 2018-11-28_20181128_issi_per3des2018.pdf 12 codes 0
+2019-05-15 2019-05-15_20190515_issi_per16mei2019.pdf 10 codes 0
+2019-05-27 2019-05-27_20190527_issi_per28mei2019.pdf 12 codes 0
+2020-01-06 2020-01-06_20191129_issi_per-1-desember2019.pdf 25431 codes 422
+2020-06-03 index Member ISSI  3 Juni 2020 YI.xls.xlsx 3905 codes 446
+2020-06-03 Peng-00162-ISSI-TECH-20200603.pdf 21510 codes 447
+2020-11-26 Daftar Saham Konstituen (ISSI) Desember 2020 - Mei 2021.xlsx 17660 codes 465
+2020-11-26 ISSI Peng-00356_BEI.POP_11-2020.pdf 22563 codes 465
+2021-06-14 Index Member ISSI_ TRUE dan LABA.xlsx 2195 codes 437
+2021-06-14 Peng-00156 ISSI TRUE LABA.pdf 20837 codes 440
+2021-11-30 1 Lamp Peng-00379 - JII - Nov 2021 Mayor.xlsx 2973 codes 33
+2021-11-30 2 Lamp Peng-00379 - JII70 - Nov 2021 Mayor.xlsx 6178 codes 79
+2021-11-30 3 Lamp Peng-00379 - IDX-MES BUMN 17 - Nov 2021 Mayor.xlsx 1819 codes 19
+2021-11-30 4 Lamp Peng-00379 - ISSI - Nov 2021 Mayor.xlsx 38265 codes 478
+2021-11-30 eng 00379 - Evaluasi Indeks JII-JII70-ISSI-IDXMES-BUMN17.pdf 65468 codes 483
+2022-06-28 1 Lamp Peng-00154 - JII - Juni 2022 Mayor.xlsx 2875 codes 33
+2022-06-28 2 Lamp Peng-00154- JII70 - Juni 2022 Mayor.xlsx 6103 codes 81
+2022-06-28 3 Lamp Peng-00154- IDX-MES BUMN 17 - Juni 2022 Mayor.xlsx 1781 codes 18
+2022-06-28 4 Lamp Peng-00154- ISSI - Juni 2022 Mayor.xlsx 38445 codes 507
+2022-06-28 Indeks Peng-00154.pdf 63580 codes 512
+2022-11-28 1 Lamp Peng-00302-BEI POP - ISSI - Nov 2022 Mayor.xlsx 40484 codes 527
+2022-11-28 2 Lamp Peng-00302-BEI POP - JII - Nov 2022 Mayor.xlsx 2986 codes 36
+2022-11-28 3 Lamp Peng-00302-BEI POP - JII70 - Nov 2022 Mayor.xlsx 6150 codes 80
+2022-11-28 p Peng-00302-BEI POP - IDX-MES BUMN 17 - Nov 2022 Mayor.xlsx 1815 codes 19
+2022-11-28 Peng-00302-BEI POP - IDX Sharia Growth - Nov 2022 Mayor.xlsx 3151 codes 45
+2022-11-28 2 Evaluasi Indeks ISSI JII JII70 IDXMESBUMN17 - 20221129.pdf 68773 codes 531
+2023-05-30 1 Lamp Peng-00133-BEI POP - ISSI - Mei 2023 Mayor.xlsx 51961 codes 567
+2023-05-30 2 Lamp Peng-00133-BEI POP - JII - Mei 2023 Mayor.xlsx 3576 codes 34
+2023-05-30 3 Lamp Peng-00133-BEI POP - JII70 - Mei 2023 Mayor.xlsx 7410 codes 79
+2023-05-30 p Peng-00133-BEI POP - IDX-MES BUMN 17 - Mei 2023 Mayor.xlsx 2243 codes 18
+2023-05-30 Peng-00133-BEI POP - IDX Sharia Growth - Mei 2023 Mayor.xlsx 3592 codes 41
+2023-05-30 Indeks Peng-00133.pdf 61197 codes 568
+2023-11-30 1 Lamp Peng-00270-BEI POP - ISSI - Nov 2023 Mayor.xlsx 55693 codes 599
+2023-11-30 2 Lamp Peng-00270-BEI POP - JII - Nov 2023 Mayor.xlsx 3633 codes 35
+2023-11-30 3 Lamp Peng-00270-BEI POP - JII70 - Nov 2023 Mayor.xlsx 7505 codes 83
+2023-11-30 amp Peng-00270-BEI POP - IDX-MES BUMN 17 Nov 2023 Mayor.xlsx 2257 codes 20
+2023-11-30 Peng-00270-BEI POP - IDX Sharia Growth - Nov 2023 Mayor.xlsx 3650 codes 36
+2023-11-30 Indeks Peng-00270.pdf 62106 codes 600
+2024-05-31 1 Lamp Peng-00110-BEI POP - ISSI - Mei 2024 Mayor.xlsx 60543 codes 622
+2024-05-31 2 Lamp Peng-00110-BEI POP - JII - Mei 2024 Mayor.xlsx 3852 codes 35
+2024-05-31 3 Lamp Peng-00110-BEI POP - JII70 - Mei 2024 Mayor.xlsx 7879 codes 79
+2024-05-31 4 Lamp Peng-00110-BEI POP - IDXMESBUMN - Mei 2024 Mayor.xlsx 2444 codes 19
+2024-05-31 Peng-00110-BEI POP - IDX Sharia Growth - Mei 2024 Mayor.xlsx 3752 codes 40
+2024-05-31 Indeks Peng-00110 (1).pdf 75442 codes 622
+2024-11-29 1 Lamp Peng-00243-BEI POP - ISSI - Nov 2024 Mayor.xlsx 61960 codes 633
+2024-11-29 2 Lamp Peng-00243-BEI POP - JII - Nov 2024 Mayor.xlsx 3869 codes 33
+2024-11-29 3 Lamp Peng-00243-BEI POP - JII70 - Nov 2024 Mayor.xlsx 7885 codes 78
+2024-11-29 p Peng-00243-BEI POP - IDX MES BUMN 17 - Nov 2024 Mayor.xlsx 2534 codes 18
+2024-11-29 Peng-00243-BEI POP - IDX Sharia Growth - Nov 2024 Mayor.xlsx 3862 codes 37
+2024-11-29 Indeks Peng-00243.pdf 69835 codes 633
+2025-06-02 1 Lamp Peng-00098-BEI POP - ISSI - Mei 2025 Mayor.xlsx 62965 codes 644
+2025-06-02 2 Lamp Peng-00098-BEI POP - JII - Mei 2025 Mayor.xlsx 3823 codes 32
+2025-06-02 3 Lamp Peng-00098-BEI POP - JII70 - Mei 2025 Mayor.xlsx 7818 codes 78
+2025-06-02 Peng-00098-BEI POP - IDX Sharia Growth - Mei 2025 Mayor.xlsx 3767 codes 41
+2025-06-02 p Peng-00098-BEI POP - IDX-MES BUMN 17 - Mei 2025 Mayor.xlsx 2487 codes 18
+2025-06-02 Indeks Peng-00098.pdf 71033 codes 645
+2025-11-28 1 Lamp Peng-00218-BEI POP - ISSI - November 2025 Mayor.xlsx 63750 codes 650
+2025-11-28 2 Lamp Peng-00218-BEI POP - JII70 - November 2025 Mayor.xlsx 7783 codes 77
+2025-11-28 3 Lamp Peng-00218-BEI POP - JII - November 2025 Mayor.xlsx 3846 codes 35
+2025-11-28 Lamp Peng-00218-BEI POP - SHAGROW - November 2025 Mayor.xlsx 3827 codes 36
+2025-11-28 g-00218-BEI POP - IDX-MES BUMN 17 - November 2025 Mayor.xlsx 2463 codes 18
+2025-11-28 Indeks Peng-00218.pdf 63838 codes 650
+2026-05-26 4 Lamp Peng-00089-BEI POP - SHAGROW - Mei 2026 Mayor.xlsx 3859 codes 38
+2026-05-26 p Peng-00089-BEI POP - IDX-MES BUMN 17 - Mei 2026 Mayor.xlsx 2524 codes 20
+2026-05-26 Evaluasi Indeks 26 Mei 2026-Indo.pdf 62533 codes 650
+2026-05-26 2 Lamp Peng-00089-BEI POP - JII70 - Mei 2026 Mayor.xlsx 7929 codes 79
+2026-05-26 3 Lamp Peng-00089-BEI POP - JII - Mei 2026 Mayor.xlsx 3861 codes 37
+2026-05-26 1 Lamp Peng-00089-BEI POP - ISSI - Mei 2026 Mayor..xlsx 60715 codes 650
+2026-12-21 1 Lamp Peng-00230-BEI POP - ISSI November 2026 Mayor.xlsx 43980 codes 609
+2026-12-21 2 Lamp Peng-00230-BEI POP - JII November 2026 Mayor.xlsx 3926 codes 33
+2026-12-21 3 Lamp Peng-00230-BEI POP - JII70 November 2026 Mayor.xlsx 8098 codes 81
+2026-12-21 4 Lamp Peng-00230-BEI POP - SHAGROW November 2026 Mayor.xlsx 3925 codes 34
+2026-12-21 eng-00230-BEI POP - IDX-MES BUMN 17 November 2026 Mayor.xlsx 2454 codes 21
+2026-12-21 Evaluasi Indeks - Nov 26.pdf 50706 codes 609
+2026-12-21 Index Evaluation November 26.pdf 53142 codes 609

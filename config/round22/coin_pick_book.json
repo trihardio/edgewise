@@ -1,0 +1,521 @@
+{
+ "about": "How the Coin Pick Book ranks coins each year: 8 ways of choosing facts, each with today's rank alone and with its 14-day mean (16 books, averaged). A group is a sum of centred ranks with these signs; with votes, each group is ranked again before the sum. Made by scripts/research/round22/wire_coin_pick_book.py from data before that January (2027: to 2026-12-21).",
+ "picks": {
+  "2026": [
+   {
+    "name": "t1.5",
+    "votes": false,
+    "groups": [
+     {
+      "buy_oi7": 1,
+      "buy_oi28": 1,
+      "fund3": -1,
+      "taker3": 1,
+      "taker7": 1,
+      "fund7": -1,
+      "taker14": 1,
+      "fund14": -1,
+      "fund1": -1,
+      "fund_chg": -1,
+      "taker28": 1,
+      "size": -1,
+      "illiq": 1,
+      "high20": 1,
+      "crowd7": -1,
+      "ret3": 1,
+      "taker_chg": 1,
+      "high90": 1,
+      "ret14": 1,
+      "ret7": 1,
+      "top7": -1,
+      "ret1": 1,
+      "crowd_chg": -1,
+      "ret30": 1
+     }
+    ]
+   },
+   {
+    "name": "t2",
+    "votes": false,
+    "groups": [
+     {
+      "buy_oi7": 1,
+      "buy_oi28": 1,
+      "fund3": -1,
+      "taker3": 1,
+      "taker7": 1,
+      "fund7": -1,
+      "taker14": 1,
+      "fund14": -1,
+      "fund1": -1,
+      "fund_chg": -1,
+      "taker28": 1,
+      "size": -1,
+      "illiq": 1,
+      "high20": 1,
+      "crowd7": -1,
+      "ret3": 1,
+      "taker_chg": 1,
+      "high90": 1
+     }
+    ]
+   },
+   {
+    "name": "best5",
+    "votes": false,
+    "groups": [
+     {
+      "buy_oi7": 1,
+      "buy_oi28": 1,
+      "fund3": -1,
+      "taker3": 1,
+      "taker7": 1
+     }
+    ]
+   },
+   {
+    "name": "best8",
+    "votes": false,
+    "groups": [
+     {
+      "buy_oi7": 1,
+      "buy_oi28": 1,
+      "fund3": -1,
+      "taker3": 1,
+      "taker7": 1,
+      "fund7": -1,
+      "taker14": 1,
+      "fund14": -1
+     }
+    ]
+   },
+   {
+    "name": "best12",
+    "votes": false,
+    "groups": [
+     {
+      "buy_oi7": 1,
+      "buy_oi28": 1,
+      "fund3": -1,
+      "taker3": 1,
+      "taker7": 1,
+      "fund7": -1,
+      "taker14": 1,
+      "fund14": -1,
+      "fund1": -1,
+      "fund_chg": -1,
+      "taker28": 1,
+      "size": -1
+     }
+    ]
+   },
+   {
+    "name": "family 0.5",
+    "votes": true,
+    "groups": [
+     {
+      "taker3": 1,
+      "taker7": 1,
+      "taker14": 1,
+      "taker28": 1,
+      "taker_chg": 1
+     },
+     {
+      "fund1": -1,
+      "fund3": -1,
+      "fund7": -1,
+      "fund14": -1,
+      "fund_chg": -1
+     },
+     {
+      "buy_oi7": 1,
+      "buy_oi28": 1
+     },
+     {
+      "oi_size": 1
+     },
+     {
+      "crowd7": -1,
+      "crowd_chg": -1,
+      "top7": -1
+     },
+     {
+      "ret1": 1,
+      "ret3": 1,
+      "ret7": 1,
+      "ret14": 1,
+      "ret30": 1,
+      "high20": 1,
+      "high90": 1
+     },
+     {
+      "vol_ratio": 1,
+      "skew30": 1
+     },
+     {
+      "size": -1,
+      "vol_up": 1,
+      "illiq": 1
+     }
+    ]
+   },
+   {
+    "name": "family 1",
+    "votes": true,
+    "groups": [
+     {
+      "taker3": 1,
+      "taker7": 1,
+      "taker14": 1,
+      "taker28": 1,
+      "taker_chg": 1
+     },
+     {
+      "fund1": -1,
+      "fund3": -1,
+      "fund7": -1,
+      "fund14": -1,
+      "fund_chg": -1
+     },
+     {
+      "buy_oi7": 1,
+      "buy_oi28": 1
+     },
+     {
+      "oi_size": 1
+     },
+     {
+      "crowd7": -1,
+      "crowd_chg": -1,
+      "top7": -1
+     },
+     {
+      "ret1": 1,
+      "ret3": 1,
+      "ret7": 1,
+      "ret14": 1,
+      "ret30": 1,
+      "high20": 1,
+      "high90": 1
+     },
+     {
+      "vol_ratio": 1,
+      "skew30": 1
+     },
+     {
+      "size": -1,
+      "illiq": 1
+     }
+    ]
+   },
+   {
+    "name": "family 1.5",
+    "votes": true,
+    "groups": [
+     {
+      "taker3": 1,
+      "taker7": 1,
+      "taker14": 1,
+      "taker28": 1,
+      "taker_chg": 1
+     },
+     {
+      "fund1": -1,
+      "fund3": -1,
+      "fund7": -1,
+      "fund14": -1,
+      "fund_chg": -1
+     },
+     {
+      "buy_oi7": 1,
+      "buy_oi28": 1
+     },
+     {
+      "crowd7": -1,
+      "crowd_chg": -1,
+      "top7": -1
+     },
+     {
+      "ret1": 1,
+      "ret3": 1,
+      "ret7": 1,
+      "ret14": 1,
+      "ret30": 1,
+      "high20": 1,
+      "high90": 1
+     },
+     {
+      "size": -1,
+      "illiq": 1
+     }
+    ]
+   }
+  ],
+  "2027": [
+   {
+    "name": "t1.5",
+    "votes": false,
+    "groups": [
+     {
+      "buy_oi7": 1,
+      "taker3": 1,
+      "buy_oi28": 1,
+      "taker7": 1,
+      "taker14": 1,
+      "taker28": 1,
+      "illiq": 1,
+      "crowd7": -1,
+      "fund_chg": -1,
+      "size": -1,
+      "top7": -1,
+      "fund3": -1,
+      "fund7": -1,
+      "high90": 1,
+      "crowd_chg": -1,
+      "ret3": 1,
+      "fund1": -1,
+      "high20": 1,
+      "ret30": 1,
+      "ret14": 1,
+      "fund14": -1,
+      "ret1": 1,
+      "taker_chg": 1,
+      "ret7": 1,
+      "skew30": 1
+     }
+    ]
+   },
+   {
+    "name": "t2",
+    "votes": false,
+    "groups": [
+     {
+      "buy_oi7": 1,
+      "taker3": 1,
+      "buy_oi28": 1,
+      "taker7": 1,
+      "taker14": 1,
+      "taker28": 1,
+      "illiq": 1,
+      "crowd7": -1,
+      "fund_chg": -1,
+      "size": -1,
+      "top7": -1,
+      "fund3": -1,
+      "fund7": -1,
+      "high90": 1,
+      "crowd_chg": -1,
+      "ret3": 1,
+      "fund1": -1,
+      "high20": 1,
+      "ret30": 1,
+      "ret14": 1,
+      "fund14": -1,
+      "ret1": 1,
+      "taker_chg": 1,
+      "ret7": 1
+     }
+    ]
+   },
+   {
+    "name": "best5",
+    "votes": false,
+    "groups": [
+     {
+      "buy_oi7": 1,
+      "taker3": 1,
+      "buy_oi28": 1,
+      "taker7": 1,
+      "taker14": 1
+     }
+    ]
+   },
+   {
+    "name": "best8",
+    "votes": false,
+    "groups": [
+     {
+      "buy_oi7": 1,
+      "taker3": 1,
+      "buy_oi28": 1,
+      "taker7": 1,
+      "taker14": 1,
+      "taker28": 1,
+      "illiq": 1,
+      "crowd7": -1
+     }
+    ]
+   },
+   {
+    "name": "best12",
+    "votes": false,
+    "groups": [
+     {
+      "buy_oi7": 1,
+      "taker3": 1,
+      "buy_oi28": 1,
+      "taker7": 1,
+      "taker14": 1,
+      "taker28": 1,
+      "illiq": 1,
+      "crowd7": -1,
+      "fund_chg": -1,
+      "size": -1,
+      "top7": -1,
+      "fund3": -1
+     }
+    ]
+   },
+   {
+    "name": "family 0.5",
+    "votes": true,
+    "groups": [
+     {
+      "taker3": 1,
+      "taker7": 1,
+      "taker14": 1,
+      "taker28": 1,
+      "taker_chg": 1
+     },
+     {
+      "fund1": -1,
+      "fund3": -1,
+      "fund7": -1,
+      "fund14": -1,
+      "fund_chg": -1
+     },
+     {
+      "buy_oi7": 1,
+      "buy_oi28": 1
+     },
+     {
+      "oi_chg7": 1,
+      "oi_chg30": 1,
+      "oi_size": 1
+     },
+     {
+      "crowd7": -1,
+      "crowd_chg": -1,
+      "top7": -1
+     },
+     {
+      "ret1": 1,
+      "ret3": 1,
+      "ret7": 1,
+      "ret14": 1,
+      "ret30": 1,
+      "ret90": 1,
+      "high20": 1,
+      "high90": 1
+     },
+     {
+      "vol_ratio": 1,
+      "best30": 1,
+      "skew30": 1
+     },
+     {
+      "age": -1,
+      "size": -1,
+      "vol_up": 1,
+      "illiq": 1
+     }
+    ]
+   },
+   {
+    "name": "family 1",
+    "votes": true,
+    "groups": [
+     {
+      "taker3": 1,
+      "taker7": 1,
+      "taker14": 1,
+      "taker28": 1,
+      "taker_chg": 1
+     },
+     {
+      "fund1": -1,
+      "fund3": -1,
+      "fund7": -1,
+      "fund14": -1,
+      "fund_chg": -1
+     },
+     {
+      "buy_oi7": 1,
+      "buy_oi28": 1
+     },
+     {
+      "oi_size": 1
+     },
+     {
+      "crowd7": -1,
+      "crowd_chg": -1,
+      "top7": -1
+     },
+     {
+      "ret1": 1,
+      "ret3": 1,
+      "ret7": 1,
+      "ret14": 1,
+      "ret30": 1,
+      "ret90": 1,
+      "high20": 1,
+      "high90": 1
+     },
+     {
+      "best30": 1,
+      "skew30": 1
+     },
+     {
+      "size": -1,
+      "illiq": 1
+     }
+    ]
+   },
+   {
+    "name": "family 1.5",
+    "votes": true,
+    "groups": [
+     {
+      "taker3": 1,
+      "taker7": 1,
+      "taker14": 1,
+      "taker28": 1,
+      "taker_chg": 1
+     },
+     {
+      "fund1": -1,
+      "fund3": -1,
+      "fund7": -1,
+      "fund14": -1,
+      "fund_chg": -1
+     },
+     {
+      "buy_oi7": 1,
+      "buy_oi28": 1
+     },
+     {
+      "crowd7": -1,
+      "crowd_chg": -1,
+      "top7": -1
+     },
+     {
+      "ret1": 1,
+      "ret3": 1,
+      "ret7": 1,
+      "ret14": 1,
+      "ret30": 1,
+      "high20": 1,
+      "high90": 1
+     },
+     {
+      "skew30": 1
+     },
+     {
+      "size": -1,
+      "illiq": 1
+     }
+    ]
+   }
+  ]
+ }
+}

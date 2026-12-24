@@ -193,6 +193,13 @@ def test_new_york_closes_early_before_christmas():
     assert [(e.day, e.hour, e.minute) for e in ends] == [(23, 15, 45), (24, 12, 45)]
 
 
+def test_christmas_is_no_new_york_session():
+    us, ny = book({}, {}, venue="us"), sb.VENUE["us"]["tz"]
+    on_saturday = datetime(2026, 12, 26, 12, tzinfo=ny).timestamp()
+    assert sb.session_due(us, on_saturday) == pd.Timestamp("2026-12-24")
+    assert datetime.fromtimestamp(sb.next_open(us, pd.Timestamp("2026-12-24")), ny).date().isoformat() == "2026-12-28"
+
+
 def test_a_complete_week_asks_for_no_hourly_bars(monkeypatch):
     week, asked = pd.bdate_range("2026-12-07", "2026-12-18"), []
     full = pd.DataFrame(1.0, week, ["Open", "High", "Low", "Close", "Volume", "Dividends", "Stock Splits"])

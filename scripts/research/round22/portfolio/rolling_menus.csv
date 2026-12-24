@@ -1,0 +1,25 @@
+k,by,pool,account,yr,sr,dd,wm,x2,years,menu2027
+2,sharpe,old forms,steady,23.2,3.04,12.1,-4.2,14.9,-5 +19 +26 +61 +22,shared leanokx2 fast_d ninelist_r wshield pyramid_r
+2,sharpe,old forms,aggressive,28.3,3.22,12.5,-4.3,17.0,-6 +26 +38 +60 +30,shared leanokx2 fast_d ninelist_r wshield pyramid_r
+2,sharpe,with this round's changes,steady,35.3,4.07,7.2,-3.1,28.1,+3 +29 +38 +99 +22,fresh_d crash_new shared ninelist_r wshield three_new
+2,sharpe,with this round's changes,aggressive,38.2,3.91,7.6,-3.3,29.7,+1 +33 +41 +99 +30,fresh_d crash_new shared ninelist_r wshield three_new
+2,sharpe,and the later books,steady,34.1,3.99,8.7,-3.9,27.5,+2 +24 +38 +100 +21,fresh_d crash_new shared nqday ninelist_r three_new
+2,sharpe,and the later books,aggressive,37.0,3.83,8.8,-4.1,29.1,+1 +28 +42 +100 +28,fresh_d crash_new shared nqday ninelist_r three_new
+2,ret,old forms,steady,33.6,2.12,17.3,-6.7,22.9,-2 +30 +30 +121 +13,rotcore pyramid_r leanokx2 three_old0 engineA cef
+2,ret,old forms,aggressive,36.2,1.99,18.7,-7.1,23.6,-5 +37 +35 +121 +18,rotcore pyramid_r leanokx2 three_old0 engineA cef
+2,ret,with this round's changes,steady,43.2,2.77,14.2,-5.9,32.1,+6 +32 +32 +162 +20,rotcore pyramid_r three_new lean_two engineA cef
+2,ret,with this round's changes,aggressive,43.1,2.63,15.9,-5.6,31.1,+3 +38 +40 +136 +25,rotcore pyramid_r three_new lean_two engineA cef
+2,ret,and the later books,steady,46.8,2.43,15.5,-8.2,36.8,+5 +32 +30 +179 +31,rotcore pyramid_r strongest three_new lean_two engineA
+2,ret,and the later books,aggressive,46.6,2.36,17.3,-8.0,35.5,+1 +38 +39 +148 +36,rotcore pyramid_r strongest three_new lean_two engineA
+3,sharpe,old forms,steady,27.4,3.53,10.7,-3.6,19.2,-3 +19 +28 +86 +19,shared leanokx2 fast_d ninelist_r wshield carry pyramid_r nrank_r crowd
+3,sharpe,old forms,aggressive,35.1,3.6,11.2,-4.3,23.6,-4 +30 +45 +89 +29,shared leanokx2 fast_d ninelist_r wshield carry pyramid_r nrank_r crowd
+3,sharpe,with this round's changes,steady,25.8,3.73,8.3,-3.3,19.8,+0 +20 +30 +63 +21,fresh_d crash_new shared lean_two ninelist_r wshield three_new pyramid_r crowd
+3,sharpe,with this round's changes,aggressive,28.4,4.0,7.9,-3.1,20.5,-1 +25 +38 +59 +26,fresh_d crash_new shared lean_two ninelist_r wshield three_new pyramid_r crowd
+3,sharpe,and the later books,steady,27.3,4.01,6.3,-3.0,21.2,+6 +21 +31 +62 +20,fresh_d crash_new shared nqday lean_two ninelist_r wshield three_new pyramid_r
+3,sharpe,and the later books,aggressive,29.9,4.31,6.0,-2.9,21.9,+5 +26 +39 +58 +25,fresh_d crash_new shared nqday lean_two ninelist_r wshield three_new pyramid_r
+3,ret,old forms,steady,26.9,2.48,11.7,-5.2,18.2,-2 +22 +24 +91 +13,rotcore pyramid_r leanokx2 three_old0 engineA ninelist_r flowc cef wshield
+3,ret,old forms,aggressive,31.0,2.22,11.4,-5.1,20.0,-4 +28 +32 +103 +15,rotcore pyramid_r leanokx2 three_old0 engineA ninelist_r flowc cef wshield
+3,ret,with this round's changes,steady,32.3,3.07,10.4,-4.0,23.6,-0 +25 +27 +108 +21,rotcore pyramid_r three_new lean_two engineA ninelist_r flowc cef fresh_d
+3,ret,with this round's changes,aggressive,35.4,2.82,9.6,-3.8,24.7,-1 +29 +35 +110 +23,rotcore pyramid_r three_new lean_two engineA ninelist_r flowc cef fresh_d
+3,ret,and the later books,steady,36.7,2.66,12.1,-4.7,27.7,-0 +29 +25 +133 +24,rotcore pyramid_r strongest three_new lean_two engineA ninelist_r pickbook cef
+3,ret,and the later books,aggressive,38.8,2.58,10.5,-3.9,27.9,-1 +33 +35 +126 +25,rotcore pyramid_r strongest three_new lean_two engineA ninelist_r pickbook cef

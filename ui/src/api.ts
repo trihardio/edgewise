@@ -41,7 +41,17 @@ export interface Quote {
   error: string | null
 }
 /** GET /api/symbol-details: the Chart panel's name, listing, key statistics, EPS history and profile links. A figure no free source gives is null. */
+/** A small US company on the dated do-not-hold list (src/lemma/data/do_not_hold.py). `fell` of 100 companies with this many reasons
+ *  fell in the next half year, the middle one by `middle_pct`; without that count, `worse` of 100 trailed the small-company fund. */
+export interface DoNotHold { as_of: string; known: string; reasons: string[]; fell: number | null; middle_pct: number | null; worse: number | null }
+/** Prices it closed above about 99 times in 100 (src/lemma/brief/floors.py). `broke`: spans whose promise failed in the test, so no floor
+ *  is given; `why`: why there is none at all. `when_wrong` is the average result, in percent, of the times it closed lower. */
+export interface PriceFloor {
+  rows: { label: string; until: string; low: number; pct: number; held: number; when_wrong: number; tries: number; worst_year: number; worst_held: number }[]
+  broke: { label: string; held: number }[]; tested_on: string | null; made: string; why: string | null
+}
 export interface SymbolDetailsData {
+  avoid?: DoNotHold | null; floor?: PriceFloor | null // US stocks only
   symbol: string; kind: 'stock' | 'crypto' | 'macro'; ticker: string; name: string | null; exchange: string | null; type_label: string
   sector: string | null; industry: string | null; currency: string | null; logo: string | null; etf?: boolean; base?: string
   stats: Record<string, number | null>
@@ -81,6 +91,19 @@ export interface CodedStrategy {
   since: number | null; equity: number | null; return_pct: number | null; max_drawdown_pct: number | null
   halt_pct: number | null; closed: number | null; n_positions: number; n_orders: number
   positions: { symbol: string | null; side: Side; weight: number | null }[]
+  green: GreenDays
+}
+/** [green, all] days, weeks and months on which the account moved, and the share to plan on in percent. `early`: under `need` days. */
+export interface GreenDays {
+  days: [number, number]; weeks: [number, number]; months: [number, number]; early: boolean; need: number
+  plan: { a_year: number; days: number; weeks: number; months: number } | null
+}
+/** GET /api/commodity-picks: a dated list (config/round22/commodity_picks.json). `votes` follow `facts`: 1 for, -1 against, 0 no say. */
+export interface CommodityPicks {
+  as_of: string; until: string; expired: boolean; facts: string[]
+  odds: { right: number; days: number; avg_pct: number; win_pct: number; loss_pct: number; right_since_2010: number }
+  funds: { a_year_pct: number; worst_fall_pct: number }
+  rows: { name: string; read: 'buy' | 'avoid' | 'none'; for: number; against: number; votes: number[]; month_pct: number; quarter_pct: number }[]
 }
 /** POST /api/strategies/improve → GET /api/strategies/improve/{id}: the free parameter search (no AI). */
 export interface ImproveJob {
@@ -660,13 +683,20 @@ export interface CoinLimit extends LimitPlan { grade: Grade; score: number; risk
 export interface ScanCoin {
   symbol: string; name: string; venues?: Venue[] | null; tf: string; price: number; bar_time: number
   long: CoinLimit | null; short: CoinLimit | null
+  coin_rank?: { long: CoinRank; short: CoinRank } | null
 }
 /** How a strategy did on coins of this size (volume rank on Binance perps), from its file's coin_ranks. */
 export interface SizeTest {
   result: 'supported' | 'failed' | 'unknown' | 'unavailable'; rank: number | null; first?: number; to?: number | null
   trades?: number; win_pct?: number; breakeven_pct?: number; avg_r?: number; avg_r_without_best_3?: number; period?: string
 }
+/** A stock's place in the day's ranking (src/lemma/screener/idx_order.py); without a grade it was not ranked and `why` says why. */
+export interface StockRank { grade: Grade | null; day: string; why: string[]; place?: number; of?: number; votes?: number; up20_pct?: number; mean20_pct?: number; win20_pct?: number; loss20_pct?: number; worst_year_pct?: number; best_year_pct?: number }
+/** A coin's place on one side (src/lemma/screener/coin_rank.py). `wins`, `beats`: of 100, over the next 7 days. */
+export interface CoinRank { grade: Grade; place: number; of: number; wins: number; beats: number; why: string[]; against: string[] }
+export interface PickOrder { day: string | null; of: number; error: string | null; note: string }
 export interface ScanRow {
+  stock_rank?: StockRank | null; coin_rank?: CoinRank | null // IDX swing and crypto scans from 2026-12-25
   size_test?: SizeTest | null
   symbol: string; name: string; side: 'long' | 'short'; strategy: string; spec: string; strategy_grade: Grade | null
   venues?: Venue[] | null; watch_only?: boolean
@@ -686,6 +716,7 @@ export interface ScanResult {
   strategies: { spec: string; name: string; tf: string; grade: Grade | null; watch?: boolean }[]
   rows: ScanRow[]; matches?: number; scanned: number; universe: number; what: string; errors: string[]; note: string
   coins?: ScanCoin[] | null; coins_note?: string | null // crypto scans since D-123
+  stock_order?: PickOrder; coin_order?: PickOrder // what the list is sorted by
 }
 // The paper broker (src/lemma/forwardtest/broker.py): paper only, nothing reaches an exchange. Times are unix seconds.
 export type PaperOrderType = 'market' | 'limit' | 'stop'
@@ -815,6 +846,7 @@ export interface MoverRow {
 export interface Movers { as_of: string; venue: VenueScope; rows: MoverRow[]; rules: string }
 /** The scan popup's Today view (src/lemma/screener/today.py): today's scans and every setup they matched. */
 export interface TodayRow {
+  stock_rank?: StockRank | null; coin_rank?: CoinRank | null
   size_test?: SizeTest | null
   symbol: string
   venues?: Venue[] | null
@@ -911,6 +943,7 @@ export interface ScreenTable {
 export interface IdxLimits { ref: number; ara: number; arb: number; tick: number; valid_until: string; stale: boolean; provisional?: boolean } // provisional: the rule set is not yet confirmed by BEI (the 2027 symmetric bands)
 export interface Level { price: number; label: string; dist_pct: number }
 export interface Snapshot {
+  avoid: DoNotHold | null
   symbol: string; market: Market; t: number
   last: number; prev_close: number; change: number; change_pct: number | null
   stats: {
@@ -952,6 +985,7 @@ export interface BriefPick {
   strategy?: BriefPickStrategy; confluence?: number | null; invalidation?: string // absent on briefs saved before 2026-11-25
   // from 2026-11-28: the trade's own grade and risk (screener/tradegrade.py), conditions met, and the stop management
   trade_grade?: Grade; trade_score?: number; risk?: string; trade_why?: string; conditions_met_pct?: number | null
+  stock_rank?: StockRank | null // swing picks from 2026-12-25
   manage?: string | null
   // from 2026-11-29 (D-113): picked by the Screener's scan. `fired` false = still setting up; `chart` only on hourly picks
   fired?: boolean; met?: number; total?: number; chart?: BriefPickChart; analysis?: BriefPickAnalysis
@@ -1107,6 +1141,7 @@ export interface HorizonRow {
 }
 export interface Horizons {
   past?: [number, number][] // recent daily closes: [unix seconds, close]
+  floor?: PriceFloor // absent on analyses saved before 2026-12-25
   symbol: string; name: string; as_of: string; price: number; unit: 'pct' | 'bp'; verdict: string; rows: HorizonRow[]; method: string; source: string
 }
 export type HorizonGroup = 'idx' | 'crypto' | 'world'
@@ -1158,6 +1193,7 @@ export type PackTone = 'good' | 'bad' | 'warn' | 'neutral'
 export interface PackLevel { key: string; label: string; price: number; low?: number | null; pct: number; kind: 'entry' | 'stop' | 'target' | 'level' }
 export interface PackFlowSession { date: string; value: number; net: number; large_net: number; tiers: Record<'large' | 'medium' | 'small', { in: number; out: number }> }
 export interface ResearchPack {
+  avoid?: DoNotHold | null // absent on packs saved before 2026-12-25
   symbol: string; name: string; market: Market; currency: string; as_of: string; built_at: string
   price: { close: number; prev_close: number; change_pct: number; volume: number; avg_volume_20: number; rvol: number | null
     lot_size: number; value: number; ma20: number; ma50: number; vs_ma20_pct: number; vs_ma50_pct: number }
@@ -1640,6 +1676,7 @@ export const api = {
   watchClear: () => request<{ cleared: boolean }>('/api/watch', { method: 'DELETE' }),
   snapshot: (symbol: string) => request<Snapshot>(`/api/snapshot?symbol=${encodeURIComponent(symbol)}`),
   briefCall: () => request<BriefCall>('/api/brief/call'),
+  commodityPicks: () => request<CommodityPicks>('/api/commodity-picks'),
   horizons: (group: HorizonGroup) => request<HorizonsAnswer>(`/api/horizons?group=${group}`),
   /** `date`: a saved Friday, 'sofar' for the running week, or nothing for the last finished week. */
   worldWeek: (date?: string, refresh = false) =>

@@ -1,0 +1,15 @@
+80 runs take 26 s
+picked each January         8.2 sr 0.66 dd 14.9 0 4 13 4 21
+live version all years     16.0 sr 1.42 dd 10.3 0 2 39 10 33
+average of 80              16.0 sr 1.19 dd 12.9 0 0 41 19 23
+[(14, 0.1, 30, 'alt'), (14, 0.1, 30, 'alt'), (14, 0.2, 30, 'btc'), (14, 0.2, 30, 'alt'), (45, 0.2, 30, 'btc')]
+difference at equal risk by year {2022: 0.0, 2023: -2.9, 2024: 22.8, 2025: 14.8, 2026: -0.1} t 1.49
+Sharpe of the 80 since 2022 [0.46, 0.82, 0.94, 1.1, 1.42] above 0: 80
+{0: {14: 0.91, 21: 0.81, 30: 1.04, 45: 1.07, 60: 0.91}, 1: {0.1: 0.76, 0.15: 0.86, 0.2: 1.08, 0.3: 1.09}, 2: {30: 0.98, 60: 0.91}, 3: {'alt': 1.01, 'btc': 0.88}}
+average, 2x costs          14.0 sr 1.05 dd 14.8 0 0 37 16 20
+average, 1 day late        16.5 sr 1.20 dd 13.4 0 0 39 22 25
+average, coins over 10m    11.2 sr 1.05 dd 11.2 0 0 40 22 -1
+coins 68 won 46 best {'binance:MEUSDT': 0.09, 'binance:PYTHUSDT': 0.087, 'binance:ARBUSDT': 0.081, 'binance:GUNUSDT': 0.061, 'binance:MONUSDT': 0.06} worst {'binance:WLDUSDT': -0.034, 'binance:BERAUSDT': -0.041, 'binance:JUPUSDT': -0.046}
+average without its best 5 coins    8.3 sr 0.73 dd 13.2 0 0 23 13 6
+schedules shifted 60 to 400 days, 60 runs of a 20-version average: mean 0.02 95th 0.48 real 1.24 beaten by 0.0
+green days 57.2 weeks 62.0 months 67.4 worst day -6.54 2026-06-03

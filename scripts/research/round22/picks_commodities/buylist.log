@@ -1,0 +1,29 @@
+share of days a commodity is on the list: West 0.18 China 0.11
+West buys, agreement over 0.00, 60 days  {'cagr': 5.3, 'vol': 9.5, 'sr': 0.59, 'dd': 49.3} no best year 0.53 | 10-17 -0.06 18-24 0.43 Apr24+ 0.61
+West buys, agreement over 0.34, 60 days  {'cagr': 5.2, 'vol': 9.9, 'sr': 0.56, 'dd': 48.8} no best year 0.5 | 10-17 -0.0 18-24 0.39 Apr24+ 0.64
+West buys, agreement over 0.50, 60 days  {'cagr': 6.9, 'vol': 10.1, 'sr': 0.71, 'dd': 42.3} no best year 0.65 | 10-17 0.12 18-24 0.6 Apr24+ 0.89
+West buys, agreement over 0.67, 20 days  {'cagr': 6.9, 'vol': 10.2, 'sr': 0.71, 'dd': 47.6} no best year 0.64 | 10-17 0.02 18-24 0.71 Apr24+ 0.33
+West buys, agreement over 0.67, 60 days  {'cagr': 6.6, 'vol': 10.4, 'sr': 0.67, 'dd': 40.5} no best year 0.62 | 10-17 0.15 18-24 0.69 Apr24+ 0.29
+West buys, agreement over 0.67, 120 days {'cagr': 7.1, 'vol': 10.3, 'sr': 0.72, 'dd': 29.7} no best year 0.66 | 10-17 0.36 18-24 0.77 Apr24+ 0.56
+West buys, agreement over 0.80, 60 days  {'cagr': 6.8, 'vol': 10.6, 'sr': 0.67, 'dd': 43.1} no best year 0.62 | 10-17 0.03 18-24 0.83 Apr24+ 0.39
+   2x costs 0.58 green days 53%, weeks 56%, months 60%, worst day -6.5% size 0.72 95:13 96:20 97:-3 98:-8 99:11 00:27 01:-11 02:15 03:10 04:19 05:20 06:21 07:16 08:-1 09:17 10:28 11:-4 12:-8 13:-1 14:10 15:-15 16:-4 17:7 18:-9 19:4 20:-5 21:20 22:24 23:6 24:8 25:1 26:7
+West sells, same rule                    {'cagr': -0.7, 'vol': 10.0, 'sr': -0.02, 'dd': 52.8} no best year -0.1 | 10-17 0.3 18-24 -0.51 Apr24+ 0.16
+West holding every commodity, same size rule {'cagr': 3.2, 'vol': 8.7, 'sr': 0.41, 'dd': 47.1} no best year 0.34 | 10-17 -0.17 18-24 0.76 Apr24+ 0.47
+   beta to holding everything 0.81 what is left a year 4.1 t 3.0
+   same lists with the names shuffled, 60 times: [0.12 0.29 0.45 0.53] real 0.67
+China buys, agreement over 0.00, 60 days {'cagr': 5.5, 'vol': 9.7, 'sr': 0.6, 'dd': 15.7} no best year 0.38 | 10-17 nan 18-24 0.83 Apr24+ 0.18
+China buys, agreement over 0.34, 60 days {'cagr': 5.6, 'vol': 9.9, 'sr': 0.6, 'dd': 17.0} no best year 0.38 | 10-17 nan 18-24 0.79 Apr24+ 0.28
+China buys, agreement over 0.50, 60 days {'cagr': 6.8, 'vol': 10.2, 'sr': 0.7, 'dd': 16.6} no best year 0.46 | 10-17 nan 18-24 0.92 Apr24+ 0.3
+China buys, agreement over 0.67, 20 days {'cagr': 5.7, 'vol': 10.1, 'sr': 0.6, 'dd': 22.6} no best year 0.36 | 10-17 nan 18-24 1.1 Apr24+ -0.25
+China buys, agreement over 0.67, 60 days {'cagr': 4.7, 'vol': 10.1, 'sr': 0.51, 'dd': 23.2} no best year 0.3 | 10-17 nan 18-24 0.77 Apr24+ 0.05
+China buys, agreement over 0.67, 120 days {'cagr': 5.2, 'vol': 10.0, 'sr': 0.56, 'dd': 27.1} no best year 0.27 | 10-17 nan 18-24 0.82 Apr24+ 0.1
+China buys, agreement over 0.80, 60 days {'cagr': 4.7, 'vol': 10.1, 'sr': 0.51, 'dd': 23.2} no best year 0.3 | 10-17 nan 18-24 0.77 Apr24+ 0.05
+   2x costs 0.45 green days 53%, weeks 54%, months 58%, worst day -5.8% size 0.73 19:-2 20:20 21:14 22:5 23:-2 24:-3 25:-5 26:9
+China sells, same rule                   {'cagr': -0.1, 'vol': 9.9, 'sr': 0.04, 'dd': 30.6} no best year -0.14 | 10-17 nan 18-24 -0.56 Apr24+ 1.01
+China holding every commodity, same size rule {'cagr': 4.3, 'vol': 9.4, 'sr': 0.5, 'dd': 16.9} no best year 0.27 | 10-17 nan 18-24 0.84 Apr24+ -0.12
+   beta to holding everything 0.87 what is left a year 1.0 t 0.5
+   same lists with the names shuffled, 60 times: [0.05 0.38 0.79 0.94] real 0.51
+West and China buy lists: correlation 0.28
+both, half each                          {'cagr': 6.5, 'vol': 8.2, 'sr': 0.81, 'dd': 16.7} no best year 0.64 | 10-17 nan 18-24 1.13 Apr24+ 0.23
+West 2026-12-21 buys: {'Soybeans': 1.0, 'Cotton': 1.0, 'Soybean meal': 1.0, 'Gasoline': 0.6, 'Heating oil': 0.6} | avoid: {'Palladium': -1.0, 'Lean hogs': -1.0, 'Feeder cattle': -1.0}
+China 2026-12-24 buys: {'Methanol': 1.0, 'PTA': 1.0, 'LLDPE': 1.0, 'Coke': 1.0, 'Coking coal': 1.0, 'Cotton': 1.0, 'Ethylene glycol': 1.0, 'Polypropylene': 1.0, 'Crude oil': 0.6, 'Styrene': 0.6, 'Fuel oil': 0.6, 'LPG': 0.6, 'Bitumen': 0.6, 'Rapeseed oil': 0.6, 'Ferrosilicon': 0.6, 'Polyester fibre': 0.6, 'Paraxylene': 0.6, 'Low-sulphur fuel oil': 0.6} | avoid: {'Silver': -1.0, 'Gold': -1.0, 'Sugar': -1.0, 'Nickel': -1.0, 'Peanuts': -1.0, 'Zinc': -1.0, 'Palm oil': -1.0, 'Polysilicon': -1.0}

@@ -17,7 +17,7 @@ summary: >-
   3 ATR stop, no target and no trend exit: the Tester's intraday rule ends the trade (from 5 sessions, out on the first
   close in profit; 15 sessions at most).
 spec_note: "[[IDX Intraday Gap-Down Reversal]]"
-status: backtesting
+status: retired   # 2026-12-25 (round 22), do not trade: makes only 0.06R a trade over its 71 newest trades and loses 0.13R at double costs; over both test periods it lost 10.4% a year with a 56.5% worst fall (All IDX, sold by the 5 and 15 day limits of D-064). Was: backtesting
 kind: intraday
 market: idx
 symbols: [IDX:BBRI, IDX:BBCA, IDX:BMRI, IDX:TLKM, IDX:ASII]

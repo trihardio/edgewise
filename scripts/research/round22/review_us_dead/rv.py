@@ -1,0 +1,5 @@
+"""The round 21 reviewer's own model and table (last price up to 10 sessions old): how many dead companies it held, and its books in the same simulator."""
+from fdlib import *
+ev, sc, sel = np.load(RV / "ev.npz"), np.load(RV / "scores.npz"), np.load(RV / "sel.npz"); u = sc["u"]; A = dict(i=ev["e0"][u], j=ev["j"][u], eo=ev["eo"][u], hc=sel["ch"] + .0005, sc=sel["GR"], mc=ev["mc"][u], ok=sel["base"], a0=ev["t0"][u]); print([str(x) for x in ev["names"]])
+f = pd.read_csv(W / "funnel.csv").set_index("year"); y = yr[A["a0"]]; b = A["ok"] & (A["mc"] >= 5e7) & (A["mc"] < 2e9); d = END[A["j"]] > 0; print("dead companies' reports he could buy, share of all in the band", {int(a): round(float((b & d & (y == a)).sum() / f.dead[a]), 2) for a in f.index})
+s = b & (A["sc"] > .98); print("over .98: living %.3f dead %.3f" % ((A["sc"][b & ~d] > .98).mean(), (A["sc"][b & d] > .98).mean())); R = panel(); books(R, A, "round 21 reviewer's model"); A["ok"] = A["ok"] & (SRC[A["j"]] == 1); books(R, A, "the same, Yahoo names only")

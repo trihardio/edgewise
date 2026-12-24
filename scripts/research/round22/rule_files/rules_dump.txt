@@ -1,0 +1,337 @@
+## idx-52w-high-hold-alt-v3 | retired 1d | params None | costs market | sym ['IDX:BBCA', 'IDX:BBRI', 'IDX:BMRI', 'IDX:TLKM', 'IDX:ASII'] | from 2018-01-01 | ranks False None
+   ma50 = sma(close, 50)
+   ma100 = sma(close, 100)
+   ma200 = sma(close, 200)
+   atr_pct = atr(14) / close * 100
+   year_high = prev(highest(close, 250), 1)
+   based = year_high <= prev(highest(close, 250), 21)
+   trail = highest(close, 22) - 4 * atr(22)
+  long: {'rules': ['close > year_high', 'based', 'ma50 > ma200', 'pct_rank(atr_pct, 250) < 67', 'atr_pct <= 6'], 'confluences': {'min_score': 3, 'items': [{'name': 'Volume above average', 'when': 'rvol(20) > 1.2', 'weight': 1}, {'name': 'Strong close (top half of the day)', 'when': 'close >= low + 0.5 * (high - low)', 'weight': 1}, {'name': '50-day average rising', 'when': 'ma50 > prev(ma50, 20)', 'weight': 1}]}}
+  exit: {'stop': {'type': 'atr', 'length': 14, 'mult': 3.0}, 'target': {'type': 'none'}, 'time_stop_bars': 60, 'exit_when': 'close < trail or close < ma100'}
+  risk: {'initial_equity': 100000000, 'risk_per_trade_pct': 1.0, 'max_position_pct': 20}
+## idx-52w-high-hold-alt-v4 | forward-testing 1d | params None | costs market | sym ['IDX:BBCA', 'IDX:BBRI', 'IDX:BMRI', 'IDX:TLKM', 'IDX:ASII'] | from 2018-01-01 | ranks False None
+   ma50 = sma(close, 50)
+   ma100 = sma(close, 100)
+   ma200 = sma(close, 200)
+   atr_pct = atr(14) / close * 100
+   year_high = prev(highest(close, 250), 1)
+   based = year_high <= prev(highest(close, 250), 21)
+   trail = highest(close, 22) - 4 * atr(22)
+  long: {'rules': ['regime("idx") > 0', 'close > year_high', 'based', 'ma50 > ma200', 'pct_rank(atr_pct, 250) < 67', 'atr_pct <= 6'], 'confluences': {'min_score': 3, 'items': [{'name': 'Volume above average', 'when': 'rvol(20) > 1.2', 'weight': 1}, {'name': 'Strong close (top half of the day)', 'when': 'close >= low + 0.5 * (high - low)', 'weight': 1}, {'name': '50-day average rising', 'when': 'ma50 > prev(ma50, 20)', 'weight': 1}]}}
+  entry: {'stop': {'within_bars': 2}}
+  exit: {'stop': {'type': 'atr', 'length': 14, 'mult': 3.0}, 'target': {'type': 'none'}, 'time_stop_bars': 60, 'exit_when': 'close < trail or close < ma100'}
+  risk: {'initial_equity': 100000000, 'risk_per_trade_pct': 1.0, 'max_position_pct': 20}
+## idx-52w-high-hold-v10 | forward-testing 1d | params None | costs market | sym ['IDX:BBCA', 'IDX:BBRI', 'IDX:BMRI', 'IDX:TLKM', 'IDX:ASII'] | from 2018-01-01 | ranks False None
+   ma50 = sma(close, 50)
+   ma100 = sma(close, 100)
+   ma200 = sma(close, 200)
+   atr_pct = atr(14) / close * 100
+   year_high = prev(highest(close, 250), 1)
+   based = year_high <= prev(highest(close, 250), 21)
+   trail = highest(close, 22) - 3 * atr(22)
+  long: {'rules': ['regime("idx") > 0', 'roc(close, 252) > 26.9', 'close > year_high', 'based', 'ma50 > ma200', 'pct_rank(atr_pct, 250) < 67'], 'confluences': {'min_score': 0, 'items': [{'name': 'Volume above average', 'when': 'rvol(20) > 1.2', 'weight': 1}]}}
+  entry: {'stop': {'within_bars': 2}}
+  exit: {'stop': {'type': 'atr', 'length': 14, 'mult': 3.0}, 'target': {'type': 'none'}, 'time_stop_bars': 60, 'exit_when': 'close < trail or close < ma100'}
+  risk: {'initial_equity': 100000000, 'risk_per_trade_pct': 1.0, 'max_position_pct': 20}
+## idx-52w-high-hold-v8 | retired 1d | params None | costs market | sym ['IDX:BBCA', 'IDX:BBRI', 'IDX:BMRI', 'IDX:TLKM', 'IDX:ASII'] | from 2018-01-01 | ranks False None
+   ma50 = sma(close, 50)
+   ma100 = sma(close, 100)
+   ma200 = sma(close, 200)
+   atr_pct = atr(14) / close * 100
+   year_high = prev(highest(close, 250), 1)
+   based = year_high <= prev(highest(close, 250), 21)
+   trail = highest(close, 22) - 3 * atr(22)
+  long: {'rules': ['roc(close, 252) > 26.9', 'close > year_high', 'based', 'ma50 > ma200', 'pct_rank(atr_pct, 250) < 67'], 'confluences': {'min_score': 0, 'items': [{'name': 'Volume above average', 'when': 'rvol(20) > 1.2', 'weight': 1}]}}
+  exit: {'stop': {'type': 'atr', 'length': 14, 'mult': 3.0}, 'target': {'type': 'none'}, 'time_stop_bars': 60, 'exit_when': 'close < trail or close < ma100'}
+  risk: {'initial_equity': 100000000, 'risk_per_trade_pct': 1.0, 'max_position_pct': 20}
+## idx-52w-high-hold-v9 | retired 1d | params None | costs market | sym ['IDX:BBCA', 'IDX:BBRI', 'IDX:BMRI', 'IDX:TLKM', 'IDX:ASII'] | from 2018-01-01 | ranks False None
+   ma50 = sma(close, 50)
+   ma100 = sma(close, 100)
+   ma200 = sma(close, 200)
+   atr_pct = atr(14) / close * 100
+   year_high = prev(highest(close, 250), 1)
+   based = year_high <= prev(highest(close, 250), 21)
+   trail = highest(close, 22) - 3 * atr(22)
+  long: {'rules': ['roc(close, 252) > 26.9', 'close > year_high', 'based', 'ma50 > ma200', 'pct_rank(atr_pct, 250) < 67'], 'confluences': {'min_score': 0, 'items': [{'name': 'Volume above average', 'when': 'rvol(20) > 1.2', 'weight': 1}]}}
+  exit: {'stop': {'type': 'atr', 'length': 14, 'mult': 2.0}, 'target': {'type': 'none'}, 'time_stop_bars': 60, 'exit_when': 'close < trail or close < ma100'}
+  risk: {'initial_equity': 100000000, 'risk_per_trade_pct': 1.0, 'max_position_pct': 20}
+## idx-calm-uptrend-v3 | rejected 1d | params None | costs market | sym ['IDX:BBCA', 'IDX:BBRI', 'IDX:BMRI', 'IDX:TLKM', 'IDX:ASII'] | from 2018-01-01 | ranks False None
+   ma20 = sma(close, 20)
+   ma50 = sma(close, 50)
+   ma200 = sma(close, 200)
+   atr_pct = atr(14) / close * 100
+   uptrend = ma50 > ma200 and close > ma50
+   calm = pct_rank(atr_pct, 250) < 50
+   not_stretched = (close / ma20 - 1) * 100 < 3
+  long: {'rules': ['roc(close, 252) > 26.9', 'uptrend', 'crosses_above(close, ma20)', 'calm', 'not_stretched'], 'confluences': {'min_score': 3, 'items': [{'name': 'Money flowing in (CMF 20 > 0)', 'when': 'cmf(20) > 0', 'weight': 1}, {'name': '20% or more above the 200-day average', 'when': 'close > 1.2 * ma200', 'weight': 1}, {'name': 'Up more than 30% over 120 sessions', 'when': 'roc(close, 120) > 30', 'weight': 1}, {'name': '200-day average up 3.5% in 20 sessions', 'when': 'ma200 > 1.035 * prev(ma200, 20)', 'weight': 1}, {'name': 'Bollinger width above the lowest quarter of its year', 'when': 'pct_rank(bb_width(close, 20, 2), 250) > 25', 'weight': 1}, {'name': 'Up more than 1.6% on the day', 'when': 'close > 1.016 * prev(close, 1)', 'weight': 1}]}}
+  exit: {'stop': {'type': 'atr', 'length': 14, 'mult': 3.0}, 'target': {'type': 'none'}, 'time_stop_bars': 60, 'exit_when': 'close < ma50'}
+  risk: {'initial_equity': 100000000, 'risk_per_trade_pct': 1.0, 'max_position_pct': 20}
+## idx-calm-uptrend-v4 | retired 1d | params None | costs market | sym ['IDX:BBCA', 'IDX:BBRI', 'IDX:BMRI', 'IDX:TLKM', 'IDX:ASII'] | from 2018-01-01 | ranks False None
+   ma20 = sma(close, 20)
+   ma50 = sma(close, 50)
+   ma200 = sma(close, 200)
+   atr_pct = atr(14) / close * 100
+   uptrend = ma50 > ma200 and close > ma50
+   calm = pct_rank(atr_pct, 250) < 50
+   not_stretched = (close / ma20 - 1) * 100 < 3
+  long: {'rules': ['roc(close, 252) > 26.9', 'uptrend', 'crosses_above(close, ma20)', 'calm', 'not_stretched'], 'confluences': {'min_score': 3, 'items': [{'name': 'Money flowing in (CMF 20 > 0)', 'when': 'cmf(20) > 0', 'weight': 1}, {'name': '20% or more above the 200-day average', 'when': 'close > 1.2 * ma200', 'weight': 1}, {'name': 'Up more than 30% over 120 sessions', 'when': 'roc(close, 120) > 30', 'weight': 1}, {'name': '200-day average up 3.5% in 20 sessions', 'when': 'ma200 > 1.035 * prev(ma200, 20)', 'weight': 1}, {'name': 'Bollinger width above the lowest quarter of its year', 'when': 'pct_rank(bb_width(close, 20, 2), 250) > 25', 'weight': 1}, {'name': 'Up more than 1.6% on the day', 'when': 'close > 1.016 * prev(close, 1)', 'weight': 1}]}}
+  exit: {'stop': {'type': 'atr', 'length': 14, 'mult': 3.0}, 'target': {'type': 'none'}, 'time_stop_bars': 126, 'exit_when': 'close < ma50'}
+  risk: {'initial_equity': 100000000, 'risk_per_trade_pct': 1.0, 'max_position_pct': 20}
+## idx-calm-uptrend-v5 | backtesting 1d | params None | costs market | sym ['IDX:BBCA', 'IDX:BBRI', 'IDX:BMRI', 'IDX:TLKM', 'IDX:ASII'] | from 2018-01-01 | ranks False None
+   ma20 = sma(close, 20)
+   ma50 = sma(close, 50)
+   ma200 = sma(close, 200)
+   atr_pct = atr(14) / close * 100
+   uptrend = ma50 > ma200 and close > ma50
+   calm = pct_rank(atr_pct, 250) < 50
+   not_stretched = (close / ma20 - 1) * 100 < 3
+  long: {'rules': ['regime("idx") > 0', 'roc(close, 252) > 26.9', 'uptrend', 'crosses_above(close, ma20)', 'calm', 'not_stretched'], 'confluences': {'min_score': 3, 'items': [{'name': 'Money flowing in (CMF 20 > 0)', 'when': 'cmf(20) > 0', 'weight': 1}, {'name': '20% or more above the 200-day average', 'when': 'close > 1.2 * ma200', 'weight': 1}, {'name': 'Up more than 30% over 120 sessions', 'when': 'roc(close, 120) > 30', 'weight': 1}, {'name': '200-day average up 3.5% in 20 sessions', 'when': 'ma200 > 1.035 * prev(ma200, 20)', 'weight': 1}, {'name': 'Bollinger width above the lowest quarter of its year', 'when': 'pct_rank(bb_width(close, 20, 2), 250) > 25', 'weight': 1}, {'name': 'Up more than 1.6% on the day', 'when': 'close > 1.016 * prev(close, 1)', 'weight': 1}]}}
+  entry: {'stop': {'within_bars': 2}}
+  exit: {'stop': {'type': 'atr', 'length': 14, 'mult': 3.0}, 'target': {'type': 'none'}, 'time_stop_bars': 126, 'exit_when': 'close < ma50'}
+  risk: {'initial_equity': 100000000, 'risk_per_trade_pct': 1.0, 'max_position_pct': 20}
+## idx-daily-gap-down-reversal | rejected 1d | params None | costs market | sym ['IDX:BBRI', 'IDX:BBCA', 'IDX:TLKM', 'IDX:ASII', 'IDX:BMRI'] | from 2009-01-01 | ranks False None
+   ma50 = sma(close, 50)
+   ma200 = sma(close, 200)
+   atr_pct = atr(14) / close * 100
+  long: {'rules': ['open <= 0.985 * prev(close, 1) and close > open', 'close > ma50', 'ma50 > ma200', 'breadth(50) > 0.5'], 'confluences': {'min_score': 2, 'items': [{'name': 'Volume above 1.2x average', 'when': 'rvol(20) > 1.2', 'weight': 1}, {'name': '12-month gain over 25%', 'when': 'roc(close, 252) > 25', 'weight': 1}, {'name': 'Volatility not in top third', 'when': 'pct_rank(atr_pct, 250) < 67', 'weight': 1}]}}
+  exit: {'stop': {'type': 'atr', 'length': 14, 'mult': 3.0}, 'target': {'type': 'none'}, 'time_stop_bars': 15, 'soft_time_stop_bars': 0}
+  risk: {'initial_equity': 100000000, 'risk_per_trade_pct': 1.0, 'max_position_pct': 20}
+## idx-daily-prior-day-high-break | rejected 1d | params None | costs market | sym ['IDX:BBRI', 'IDX:BBCA', 'IDX:TLKM', 'IDX:ASII', 'IDX:BMRI'] | from 2009-01-01 | ranks False None
+   ma50 = sma(close, 50)
+   ma200 = sma(close, 200)
+   atr_pct = atr(14) / close * 100
+  long: {'rules': ['crosses_above(close, prev(high, 1))', 'close > ma50', 'ma50 > ma200', 'breadth(50) > 0.5'], 'confluences': {'min_score': 2, 'items': [{'name': 'Volume above 1.2x average', 'when': 'rvol(20) > 1.2', 'weight': 1}, {'name': '12-month gain over 25%', 'when': 'roc(close, 252) > 25', 'weight': 1}, {'name': 'Volatility not in top third', 'when': 'pct_rank(atr_pct, 250) < 67', 'weight': 1}]}}
+  exit: {'stop': {'type': 'atr', 'length': 14, 'mult': 3.0}, 'target': {'type': 'none'}, 'time_stop_bars': 15, 'soft_time_stop_bars': 0}
+  risk: {'initial_equity': 100000000, 'risk_per_trade_pct': 1.0, 'max_position_pct': 20}
+## idx-elliott-wave3-swing-v10 | rejected 1d | params None | costs market | sym ['IDX:BBCA', 'IDX:BBRI', 'IDX:BMRI', 'IDX:TLKM', 'IDX:ASII'] | from 2018-01-01 | ranks False None
+   ma50 = sma(close, 50)
+   ma100 = sma(close, 100)
+   ma200 = sma(close, 200)
+   trail = highest(close, 22) - 4 * atr(22)
+   wave2 = highest(in_fib_zone(0.5, 0.786, 5), 15) > 0
+  long: {'rules': ['wave2', 'bos_up(5)', 'breadth(50) > 0.5'], 'confluences': {'min_score': 3, 'items': [{'name': '200-day average up 3.5% in 20 sessions', 'when': 'ma200 > 1.035 * prev(ma200, 20)', 'weight': 1}, {'name': '20% or more above the 200-day average', 'when': 'close > 1.2 * ma200', 'weight': 1}, {'name': 'Up more than 30% over 120 sessions', 'when': 'roc(close, 120) > 30', 'weight': 1}, {'name': 'Signal bar larger than 1.4 ATR', 'when': 'range_norm(14) > 1.4', 'weight': 1}, {'name': 'Volume above 1.3x average', 'when': 'rvol(20) > 1.3', 'weight': 1}]}}
+  exit: {'stop': {'type': 'atr', 'length': 14, 'mult': 3.0}, 'target': {'type': 'none'}, 'time_stop_bars': 126, 'exit_when': 'close < trail or close < ma100'}
+  risk: {'initial_equity': 100000000, 'risk_per_trade_pct': 1.0, 'max_position_pct': 20}
+## idx-elliott-wave3-swing-v11 | backtesting 1d | params None | costs market | sym ['IDX:ITMG', 'IDX:BRPT', 'IDX:ANTM', 'IDX:MDKA', 'IDX:PTBA'] | from 2018-01-01 | ranks False None
+   ma20 = sma(close, 20)
+   ma50 = sma(close, 50)
+   ma100 = sma(close, 100)
+   ma200 = sma(close, 200)
+   atr_pct = atr(14) / close * 100
+   wave2 = highest(in_fib_zone(0.5, 0.786, 5), 15) > 0
+   trail = highest(close, 22) - 4 * atr(22)
+  long: {'rules': ['regime("idx") > 0', 'wave2', 'bos_up(5)', 'close > 1 * ma200', 'roc(close, 252) > 40', 'ma50 > ma200', 'ma200 > prev(ma200, 20)', 'pct_rank(atr_pct, 250) < 50'], 'confluences': {'min_score': 3, 'items': [{'name': '200-day average up 3.5% in 20 sessions', 'when': 'ma200 > 1.035 * prev(ma200, 20)', 'weight': 1}, {'name': '20% or more above the 200-day average', 'when': 'close > 1.2 * ma200', 'weight': 1}, {'name': 'Up more than 30% over 120 sessions', 'when': 'roc(close, 120) > 30', 'weight': 1}, {'name': 'Signal bar larger than 1.4 ATR', 'when': 'range_norm(14) > 1.4', 'weight': 1}, {'name': 'Volume above 1.3x average', 'when': 'rvol(20) > 1.3', 'weight': 1}]}}
+  exit: {'stop': {'type': 'atr', 'length': 14, 'mult': 3}, 'target': {'type': 'none'}, 'time_stop_bars': 126, 'exit_when': 'close < trail or close < ma100'}
+  risk: {'initial_equity': 100000000, 'risk_per_trade_pct': 1.0, 'max_position_pct': 20}
+## idx-foreign-accumulation | backtesting 1d | params None | costs market | sym ['IDX:BBCA', 'IDX:BBRI', 'IDX:BMRI', 'IDX:TLKM', 'IDX:ASII'] | from 2022-01-01 | ranks False None
+   ma50 = sma(close, 50)
+   f_share = foreign_net(20)
+   f_days = foreign_buy_days(20)
+   acc = f_share >= 0.05 and f_days >= 12 and close > ma50
+  long: {'rules': ['regime("idx") > 0', 'acc', 'not prev(acc, 1)', 'breadth(50) > 0.4'], 'confluences': {'min_score': 3, 'items': [{'name': 'Foreign net buy is 5% or more of 20-session traded value', 'when': 'f_share >= 0.05', 'weight': 1}, {'name': 'Foreign net buying on 12 or more of 20 sessions', 'when': 'f_days >= 12', 'weight': 1}, {'name': 'Market breadth above 40%', 'when': 'breadth(50) > 0.4', 'weight': 1}]}}
+  exit: {'stop': {'type': 'atr', 'length': 14, 'mult': 3.0}, 'target': {'type': 'none'}, 'time_stop_bars': 60, 'exit_when': 'close < ma50'}
+  risk: {'initial_equity': 100000000, 'risk_per_trade_pct': 1.0, 'max_position_pct': 20}
+## idx-harmonic-prz-swing-v2 | rejected 1d | params None | costs market | sym ['IDX:BBCA', 'IDX:BBRI', 'IDX:BMRI', 'IDX:TLKM', 'IDX:ASII'] | from 2018-01-01 | ranks False None
+   ma200 = sma(close, 200)
+   close_loc = (close - low) / (high - low)
+  long: {'rules': ["harmonic_zone('bull', 5)", 'close_loc > 0.5', 'close > ma200', 'breadth(50) > 0.4'], 'confluences': {'min_score': 3, 'items': [{'name': '200-day average up 3.5% in 20 sessions', 'when': 'ma200 > 1.035 * prev(ma200, 20)', 'weight': 1}, {'name': '20% or more above the 200-day average', 'when': 'close > 1.2 * ma200', 'weight': 1}, {'name': 'Up more than 30% over 120 sessions', 'when': 'roc(close, 120) > 30', 'weight': 1}, {'name': 'Signal bar larger than 1.4 ATR', 'when': 'range_norm(14) > 1.4', 'weight': 1}, {'name': 'Volume above 1.3x average', 'when': 'rvol(20) > 1.3', 'weight': 1}]}}
+  exit: {'stop': {'type': 'atr', 'length': 14, 'mult': 3.0}, 'target': {'type': 'none'}, 'time_stop_bars': 40}
+  risk: {'initial_equity': 100000000, 'risk_per_trade_pct': 1.0, 'max_position_pct': 20}
+## idx-intraday-abcd-reversal-v3 | backtesting 1h | params None | costs market | sym ['IDX:BBRI', 'IDX:BBCA', 'IDX:TLKM', 'IDX:ASII', 'IDX:ADRO'] | from 2025-01-01 | ranks False None
+   hatr_pct = atr(14) / close * 100
+  long: {'rules': ["hour('Asia/Jakarta') >= 10", "abcd('bull', 3)", 'close > open', 'hatr_pct >= 1.0', 'breadth(50) > 0.5', 'breadth(20) < 0.65', 'pct_rank(atr(14) / close * 100, 350) < 75', 'sma(volume, 7) / sma(volume, 140) < 2'], 'confluences': {'min_score': 3, 'items': [{'name': 'Up more than 7.5% over 35 bars', 'when': 'roc(close, 35) > 7.5', 'weight': 1}, {'name': '6% or more above the 70-bar EMA', 'when': 'close > 1.06 * ema(close, 70)', 'weight': 1}, {'name': '11% or more above the 350-bar EMA', 'when': 'close > 1.11 * ema(close, 350)', 'weight': 1}, {'name': '70-bar EMA up 2% in 35 bars', 'when': 'ema(close, 70) > 1.02 * prev(ema(close, 70), 35)', 'weight': 1}, {'name': 'Clean trend (efficiency above 0.25)', 'when': 'efficiency(close, 35) > 0.25', 'weight': 1}, {'name': 'Trades more than Rp 12 bn a day', 'when': 'sma(close * volume, 140) * 7 > 12000000000', 'weight': 1}]}}
+  exit: {'stop': {'type': 'atr', 'length': 14, 'mult': 3.0}, 'target': {'type': 'none'}, 'time_stop_bars': None, 'exit_when': 'close < ema(close, 70)'}
+  risk: {'initial_equity': 100000000, 'risk_per_trade_pct': 1.0, 'max_position_pct': 20}
+## idx-intraday-gap-down-reversal-v3 | backtesting 1h | params None | costs market | sym ['IDX:BBRI', 'IDX:BBCA', 'IDX:BMRI', 'IDX:TLKM', 'IDX:ASII'] | from 2025-01-01 | ranks False None
+   day_open = prev(open, 1)
+   gap_pct = (day_open / pdc() - 1) * 100
+   ma120 = sma(close, 120)
+   ema70 = ema(close, 70)
+   ema350 = ema(close, 350)
+  long: {'rules': ["hour('Asia/Jakarta') == 10", 'gap_pct <= -1.5', 'close > day_open', 'close > ma120', 'breadth(50) > 0.4'], 'confluences': {'min_score': 3, 'items': [{'name': 'Up more than 7.5% over 35 bars', 'when': 'roc(close, 35) > 7.5', 'weight': 1}, {'name': '6% or more above the 70-bar EMA', 'when': 'close > 1.06 * ema70', 'weight': 1}, {'name': '11% or more above the 350-bar EMA', 'when': 'close > 1.11 * ema350', 'weight': 1}, {'name': '70-bar EMA up 2% in 35 bars', 'when': 'ema70 > 1.02 * prev(ema70, 35)', 'weight': 1}, {'name': 'Clean trend (efficiency above 0.25)', 'when': 'efficiency(close, 35) > 0.25', 'weight': 1}, {'name': 'Trades more than Rp 12 bn a day', 'when': 'sma(close * volume, 140) * 7 > 12000000000', 'weight': 1}]}}
+  exit: {'stop': {'type': 'atr', 'length': 14, 'mult': 3.0}, 'target': {'type': 'none'}, 'time_stop_bars': None}
+  risk: {'initial_equity': 100000000, 'risk_per_trade_pct': 1.0, 'max_position_pct': 20}
+## idx-intraday-gap-down-reversal-v4 | rejected 1h | params None | costs market | sym ['IDX:BBRI', 'IDX:BBCA', 'IDX:BMRI', 'IDX:TLKM', 'IDX:ASII'] | from 2025-01-01 | ranks False None
+   day_open = prev(open, 1)
+   gap_pct = (day_open / pdc() - 1) * 100
+   ma120 = sma(close, 120)
+   ema70 = ema(close, 70)
+   ema350 = ema(close, 350)
+  long: {'rules': ["hour('Asia/Jakarta') == 10", 'gap_pct <= -1.5', 'close > day_open', 'close > ma120', 'breadth(50) > 0.4'], 'confluences': {'min_score': 3, 'items': [{'name': 'Up more than 7.5% over 35 bars', 'when': 'roc(close, 35) > 7.5', 'weight': 1}, {'name': '6% or more above the 70-bar EMA', 'when': 'close > 1.06 * ema70', 'weight': 1}, {'name': '11% or more above the 350-bar EMA', 'when': 'close > 1.11 * ema350', 'weight': 1}, {'name': '70-bar EMA up 2% in 35 bars', 'when': 'ema70 > 1.02 * prev(ema70, 35)', 'weight': 1}, {'name': 'Clean trend (efficiency above 0.25)', 'when': 'efficiency(close, 35) > 0.25', 'weight': 1}, {'name': 'Trades more than Rp 12 bn a day', 'when': 'sma(close * volume, 140) * 7 > 12000000000', 'weight': 1}]}}
+  exit: {'stop': {'type': 'atr', 'length': 14, 'mult': 3.0}, 'target': {'type': 'none'}, 'time_stop_bars': None, 'manage': {'partials': [{'at_r': 2, 'pct': 50}], 'breakeven_at_r': 1.5, 'trail': {'length': 22, 'mult': 3, 'after_r': 2}}}
+  risk: {'initial_equity': 100000000, 'risk_per_trade_pct': 1.0, 'max_position_pct': 20}
+## idx-intraday-opening-range-break-v3 | backtesting 1h | params None | costs market | sym ['IDX:BBRI', 'IDX:BBCA', 'IDX:BMRI', 'IDX:TLKM', 'IDX:ASII'] | from 2025-01-01 | ranks False None
+   or_high = prev(day_high('Asia/Jakarta'), 1)
+   ema35 = ema(close, 35)
+  long: {'rules': ["hour('Asia/Jakarta') >= 10", "hour('Asia/Jakarta') <= 11", 'close > or_high', 'close > ema35', 'rvol(20) > 1.2', 'breadth(50) > 0.5', 'breadth(20) < 0.65', 'pct_rank(atr(14) / close * 100, 350) < 75', 'sma(volume, 7) / sma(volume, 140) < 2'], 'confluences': {'min_score': 3, 'items': [{'name': 'Up more than 7.5% over 35 bars', 'when': 'roc(close, 35) > 7.5', 'weight': 1}, {'name': '6% or more above the 70-bar EMA', 'when': 'close > 1.06 * ema(close, 70)', 'weight': 1}, {'name': '11% or more above the 350-bar EMA', 'when': 'close > 1.11 * ema(close, 350)', 'weight': 1}, {'name': '70-bar EMA up 2% in 35 bars', 'when': 'ema(close, 70) > 1.02 * prev(ema(close, 70), 35)', 'weight': 1}, {'name': 'Clean trend (efficiency above 0.25)', 'when': 'efficiency(close, 35) > 0.25', 'weight': 1}, {'name': 'Trades more than Rp 12 bn a day', 'when': 'sma(close * volume, 140) * 7 > 12000000000', 'weight': 1}]}}
+  exit: {'stop': {'type': 'atr', 'length': 14, 'mult': 3.0}, 'target': {'type': 'none'}, 'time_stop_bars': None, 'exit_when': 'close < ema(close, 70)'}
+  risk: {'initial_equity': 100000000, 'risk_per_trade_pct': 1.0, 'max_position_pct': 20}
+## idx-intraday-prior-day-high-break-v3 | backtesting 1h | params None | costs market | sym ['IDX:BBRI', 'IDX:BBCA', 'IDX:BMRI', 'IDX:TLKM', 'IDX:ASII'] | from 2025-01-01 | ranks False None
+   y_high = pdh()
+  long: {'rules': ['crosses_above(close, y_high)', "hour('Asia/Jakarta') >= 10", 'adx(14) > 20', 'efficiency(close, 12) > 0.35', 'breadth(50) > 0.5', 'breadth(20) < 0.65', 'pct_rank(atr(14) / close * 100, 350) < 75', 'sma(volume, 7) / sma(volume, 140) < 2'], 'confluences': {'min_score': 3, 'items': [{'name': 'Up more than 7.5% over 35 bars', 'when': 'roc(close, 35) > 7.5', 'weight': 1}, {'name': '6% or more above the 70-bar EMA', 'when': 'close > 1.06 * ema(close, 70)', 'weight': 1}, {'name': '11% or more above the 350-bar EMA', 'when': 'close > 1.11 * ema(close, 350)', 'weight': 1}, {'name': '70-bar EMA up 2% in 35 bars', 'when': 'ema(close, 70) > 1.02 * prev(ema(close, 70), 35)', 'weight': 1}, {'name': 'Clean trend (efficiency above 0.25)', 'when': 'efficiency(close, 35) > 0.25', 'weight': 1}, {'name': 'Trades more than Rp 12 bn a day', 'when': 'sma(close * volume, 140) * 7 > 12000000000', 'weight': 1}]}}
+  exit: {'stop': {'type': 'atr', 'length': 14, 'mult': 3.0}, 'target': {'type': 'none'}, 'time_stop_bars': None, 'exit_when': 'close < ema(close, 70)'}
+  risk: {'initial_equity': 100000000, 'risk_per_trade_pct': 1.0, 'max_position_pct': 20}
+## idx-intraday-rsi2-snapback-v3 | backtesting 1h | params None | costs market | sym ['IDX:BBRI', 'IDX:BBCA', 'IDX:BMRI', 'IDX:TLKM', 'IDX:ASII'] | from 2025-01-01 | ranks False None
+   rsi2 = rsi(close, 2)
+   ma200 = sma(close, 200)
+   ma5 = sma(close, 5)
+  long: {'rules': ['close > ma200', 'rsi2 < 8', "hour('Asia/Jakarta') >= 10", 'breadth(50) > 0.5', 'breadth(20) < 0.65', 'pct_rank(atr(14) / close * 100, 350) < 75', 'sma(volume, 7) / sma(volume, 140) < 2'], 'confluences': {'min_score': 3, 'items': [{'name': 'Up more than 7.5% over 35 bars', 'when': 'roc(close, 35) > 7.5', 'weight': 1}, {'name': '6% or more above the 70-bar EMA', 'when': 'close > 1.06 * ema(close, 70)', 'weight': 1}, {'name': '11% or more above the 350-bar EMA', 'when': 'close > 1.11 * ema(close, 350)', 'weight': 1}, {'name': '70-bar EMA up 2% in 35 bars', 'when': 'ema(close, 70) > 1.02 * prev(ema(close, 70), 35)', 'weight': 1}, {'name': 'Clean trend (efficiency above 0.25)', 'when': 'efficiency(close, 35) > 0.25', 'weight': 1}, {'name': 'Trades more than Rp 12 bn a day', 'when': 'sma(close * volume, 140) * 7 > 12000000000', 'weight': 1}]}}
+  exit: {'stop': {'type': 'atr', 'length': 14, 'mult': 3.0}, 'target': {'type': 'none'}, 'time_stop_bars': None, 'exit_when': 'close < ema(close, 140)'}
+  risk: {'initial_equity': 100000000, 'risk_per_trade_pct': 1.0, 'max_position_pct': 20}
+## idx-intraday-squeeze-release-v3 | backtesting 1h | params None | costs market | sym ['IDX:BBRI', 'IDX:BBCA', 'IDX:BMRI', 'IDX:TLKM', 'IDX:ASII'] | from 2025-01-01 | ranks False None
+   sq = squeeze(20)
+   bb_up = bb_upper(close, 20, 2)
+  long: {'rules': ['prev(sq, 1) > 0', 'sq < 1', 'close > bb_up', 'macd_hist(close) > 0', 'breadth(50) > 0.5', 'breadth(20) < 0.65', 'pct_rank(atr(14) / close * 100, 350) < 75', 'sma(volume, 7) / sma(volume, 140) < 2'], 'confluences': {'min_score': 3, 'items': [{'name': 'Up more than 7.5% over 35 bars', 'when': 'roc(close, 35) > 7.5', 'weight': 1}, {'name': '6% or more above the 70-bar EMA', 'when': 'close > 1.06 * ema(close, 70)', 'weight': 1}, {'name': '11% or more above the 350-bar EMA', 'when': 'close > 1.11 * ema(close, 350)', 'weight': 1}, {'name': '70-bar EMA up 2% in 35 bars', 'when': 'ema(close, 70) > 1.02 * prev(ema(close, 70), 35)', 'weight': 1}, {'name': 'Clean trend (efficiency above 0.25)', 'when': 'efficiency(close, 35) > 0.25', 'weight': 1}, {'name': 'Trades more than Rp 12 bn a day', 'when': 'sma(close * volume, 140) * 7 > 12000000000', 'weight': 1}]}}
+  exit: {'stop': {'type': 'atr', 'length': 14, 'mult': 3.0}, 'target': {'type': 'none'}, 'time_stop_bars': None, 'exit_when': 'close < ema(close, 70)'}
+  risk: {'initial_equity': 100000000, 'risk_per_trade_pct': 1.0, 'max_position_pct': 20}
+## idx-intraday-sweep-reclaim-v3 | backtesting 1h | params None | costs market | sym ['IDX:BBRI', 'IDX:BBCA', 'IDX:BMRI', 'IDX:TLKM', 'IDX:ASII'] | from 2025-01-01 | ranks False None
+   y_low = pdl()
+   ma120 = sma(close, 120)
+  long: {'rules': ['low < y_low', 'close > y_low', 'close > ma120', 'breadth(50) > 0.5', 'breadth(20) < 0.65', 'pct_rank(atr(14) / close * 100, 350) < 75', 'sma(volume, 7) / sma(volume, 140) < 2'], 'confluences': {'min_score': 3, 'items': [{'name': 'Up more than 7.5% over 35 bars', 'when': 'roc(close, 35) > 7.5', 'weight': 1}, {'name': '6% or more above the 70-bar EMA', 'when': 'close > 1.06 * ema(close, 70)', 'weight': 1}, {'name': '11% or more above the 350-bar EMA', 'when': 'close > 1.11 * ema(close, 350)', 'weight': 1}, {'name': '70-bar EMA up 2% in 35 bars', 'when': 'ema(close, 70) > 1.02 * prev(ema(close, 70), 35)', 'weight': 1}, {'name': 'Clean trend (efficiency above 0.25)', 'when': 'efficiency(close, 35) > 0.25', 'weight': 1}, {'name': 'Trades more than Rp 12 bn a day', 'when': 'sma(close * volume, 140) * 7 > 12000000000', 'weight': 1}]}}
+  exit: {'stop': {'type': 'atr', 'length': 14, 'mult': 3.0}, 'target': {'type': 'none'}, 'time_stop_bars': None, 'exit_when': 'close < ema(close, 70)'}
+  risk: {'initial_equity': 100000000, 'risk_per_trade_pct': 1.0, 'max_position_pct': 20}
+## idx-intraday-vwap-reclaim-v3 | backtesting 1h | params None | costs market | sym ['IDX:BBRI', 'IDX:BBCA', 'IDX:TLKM', 'IDX:ASII', 'IDX:ADRO'] | from 2025-01-01 | ranks False None
+   vw = avwap('D')
+   ema70 = ema(close, 70)
+   hatr_pct = atr(14) / close * 100
+  long: {'rules': ["hour('Asia/Jakarta') >= 10", 'prev(close, 1) < prev(vw, 1)', 'close > vw', 'close > ema70', 'hatr_pct >= 1.0', 'breadth(50) > 0.5', 'breadth(20) < 0.65', 'pct_rank(atr(14) / close * 100, 350) < 75', 'sma(volume, 7) / sma(volume, 140) < 2'], 'confluences': {'min_score': 3, 'items': [{'name': 'Up more than 7.5% over 35 bars', 'when': 'roc(close, 35) > 7.5', 'weight': 1}, {'name': '6% or more above the 70-bar EMA', 'when': 'close > 1.06 * ema(close, 70)', 'weight': 1}, {'name': '11% or more above the 350-bar EMA', 'when': 'close > 1.11 * ema(close, 350)', 'weight': 1}, {'name': '70-bar EMA up 2% in 35 bars', 'when': 'ema(close, 70) > 1.02 * prev(ema(close, 70), 35)', 'weight': 1}, {'name': 'Clean trend (efficiency above 0.25)', 'when': 'efficiency(close, 35) > 0.25', 'weight': 1}, {'name': 'Trades more than Rp 12 bn a day', 'when': 'sma(close * volume, 140) * 7 > 12000000000', 'weight': 1}]}}
+  exit: {'stop': {'type': 'atr', 'length': 14, 'mult': 3.0}, 'target': {'type': 'none'}, 'time_stop_bars': None, 'exit_when': 'close < ema(close, 70)'}
+  risk: {'initial_equity': 100000000, 'risk_per_trade_pct': 1.0, 'max_position_pct': 20}
+## idx-near-high-squeeze-release-momentum | backtesting 1d | params None | costs market | sym ['IDX:BBCA', 'IDX:BBRI', 'IDX:BMRI', 'IDX:TLKM', 'IDX:ASII'] | from 2018-01-01 | ranks False None
+   ma50 = sma(close, 50)
+   ma200 = sma(close, 200)
+   atr_pct = atr(14) / close * 100
+   trail = highest(close, 22) - 3 * atr(22)
+   hi250 = highest(close, 250)
+   released = prev(squeeze(20), 1) and not squeeze(20)
+  long: {'rules': ['regime("idx") > 0', 'released', 'close >= 0.9 * hi250', 'breadth(50) > 0.5', 'close > ma50', 'roc(close, 252) > 25'], 'confluences': {'min_score': 2.0, 'items': [{'name': '50-day above 200-day', 'when': 'ma50 > ma200', 'weight': 1}, {'name': 'Volume 1.5x average', 'when': 'rvol(20) > 1.5', 'weight': 1}, {'name': 'Close above the 20-day high', 'when': 'close > prev(highest(close, 20), 1)', 'weight': 1}, {'name': 'Volatility not in top third', 'when': 'pct_rank(atr_pct, 250) < 67', 'weight': 1}]}}
+  exit: {'stop': {'type': 'atr', 'length': 14, 'mult': 3.0}, 'target': {'type': 'none'}, 'time_stop_bars': 60, 'exit_when': 'close < trail or close < ma200', 'manage': {'breakeven_at_r': 2}}
+  risk: {'initial_equity': 100000000, 'risk_per_trade_pct': 1.0, 'max_position_pct': 20}
+## idx-recovery-leaders | backtesting 1d | params None | costs market | sym ['IDX:BBCA', 'IDX:BBRI', 'IDX:BMRI', 'IDX:TLKM', 'IDX:ASII'] | from 2018-01-01 | ranks False None
+   ma50 = sma(close, 50)
+   year_high = prev(highest(close, 250), 1)
+  long: {'rules': ['regime("idx") >= 0', 'lowest(regime("idx"), 40) < 0', 'close > year_high', 'close > ma50'], 'confluences': {'min_score': 0, 'items': []}}
+  exit: {'stop': {'type': 'atr', 'length': 14, 'mult': 3.0}, 'target': {'type': 'none'}, 'time_stop_bars': 60, 'exit_when': 'close < ma50'}
+  risk: {'initial_equity': 100000000, 'risk_per_trade_pct': 1.0, 'max_position_pct': 20}
+## idx-turtle-breakout-sweep-v2 | rejected 1d | params None | costs market | sym ['IDX:BBCA', 'IDX:BBRI', 'IDX:BMRI', 'IDX:TLKM', 'IDX:ASII'] | from 2018-01-01 | ranks False None
+   ma50 = sma(close, 50)
+   ma200 = sma(close, 200)
+   atr_pct = atr(14) / close * 100
+   trail = highest(close, 22) - 3 * atr(22)
+   turtle = close > prev(highest(high, 55), 1)
+   swept = sma(sweep_low(10), 40) > 0
+  long: {'rules': ['turtle', 'breadth(50) > 0.5', 'close > ma200'], 'confluences': {'min_score': 4, 'items': [{'name': 'Swing low swept and reclaimed in the last 40 sessions', 'when': 'swept', 'weight': 1}, {'name': '12-month gain over 25%', 'when': 'roc(close, 252) > 25', 'weight': 1}, {'name': 'Volume 1.5x average', 'when': 'rvol(20) > 1.5', 'weight': 1}, {'name': '50-day above 200-day', 'when': 'ma50 > ma200', 'weight': 1}, {'name': 'Volatility not in top third', 'when': 'pct_rank(atr_pct, 250) < 67', 'weight': 1}]}}
+  exit: {'stop': {'type': 'atr', 'length': 14, 'mult': 3.0}, 'target': {'type': 'none'}, 'time_stop_bars': 60, 'exit_when': 'close < trail or close < ma200', 'manage': {'breakeven_at_r': 2}}
+  risk: {'initial_equity': 100000000, 'risk_per_trade_pct': 1.0, 'max_position_pct': 20}
+## idx-turtle-breakout-sweep | backtesting 1d | params None | costs market | sym ['IDX:BBCA', 'IDX:BBRI', 'IDX:BMRI', 'IDX:TLKM', 'IDX:ASII'] | from 2018-01-01 | ranks False None
+   ma50 = sma(close, 50)
+   ma200 = sma(close, 200)
+   atr_pct = atr(14) / close * 100
+   trail = highest(close, 22) - 3 * atr(22)
+   turtle = close > prev(highest(high, 55), 1)
+   swept = sma(sweep_low(10), 40) > 0
+  long: {'rules': ['regime("idx") > 0', 'turtle', 'breadth(50) > 0.5', 'close > ma200'], 'confluences': {'min_score': 4, 'items': [{'name': 'Swing low swept and reclaimed in the last 40 sessions', 'when': 'swept', 'weight': 1}, {'name': '12-month gain over 25%', 'when': 'roc(close, 252) > 25', 'weight': 1}, {'name': 'Volume 1.5x average', 'when': 'rvol(20) > 1.5', 'weight': 1}, {'name': '50-day above 200-day', 'when': 'ma50 > ma200', 'weight': 1}, {'name': 'Volatility not in top third', 'when': 'pct_rank(atr_pct, 250) < 67', 'weight': 1}]}}
+  exit: {'stop': {'type': 'atr', 'length': 14, 'mult': 3.0}, 'target': {'type': 'none'}, 'time_stop_bars': 60, 'exit_when': 'close < trail or close < ma200', 'manage': {'partials': [{'at_r': 4, 'pct': 33}], 'breakeven_at_r': 2}}
+  risk: {'initial_equity': 100000000, 'risk_per_trade_pct': 1.0, 'max_position_pct': 20}
+## crypto-crash-rebound-v2 | retired 1d | params None | costs market | sym ['BINANCE:BTCUSDT', 'BINANCE:ETHUSDT', 'BINANCE:SOLUSDT'] | from 2018-01-01 | ranks True None
+   mid = sma(close, 20)
+   close_loc = (close - low) / (high - low)
+  long: {'rules': ['zscore(close, 20) < -2.0', 'close_loc > 0.4', 'roc(close, 7) < -20'], 'confluences': {'min_score': 3, 'items': [{'name': 'Selling volume (RVOL 20 > 1.5)', 'when': 'rvol(20) > 1.5', 'weight': 1}, {'name': 'BTC flush (BTC down 8% in a week)', 'when': "btc('roc(close, 7) < -8')", 'weight': 1}, {'name': 'RSI 14 below 30', 'when': 'rsi(close, 14) < 30', 'weight': 1}, {'name': 'BTC above its 200-day average', 'when': "btc('close > sma(close, 200)')", 'weight': 1}, {'name': 'Lower wick (40% of the range)', 'when': '(min(open, close) - low) > 0.4 * (high - low)', 'weight': 1}]}}
+  exit: {'stop': {'type': 'expr', 'value': 'close - low + 0.5 * atr(14)'}, 'target': {'type': 'none'}, 'exit_when': 'close >= mid', 'time_stop_bars': 20, 'manage': {'partials': [{'at_r': 1.5, 'pct': 30}], 'lock': [{'at_r': 1.5, 'to_r': 0.25}, {'at_r': 3, 'to_r': 1.5}]}}
+  risk: {'initial_equity': 10000, 'risk_per_trade_pct': 1.0, 'max_position_pct': 20}
+## crypto-delisting-notice-short | backtesting 1h | params None | costs {'fee_pct': 0.05, 'slippage_bps': 30, 'lot_size': 0} | sym ['BINANCE:BTCUSDT'] | from 2022-03-01 | ranks False None
+  short: {'rules': ['delisting_notice()']}
+  exit: {'stop': {'type': 'expr', 'value': '2 * notice_atr(24)'}, 'target': {'type': 'none'}, 'time_stop_bars': 72}
+  risk: {'initial_equity': 100000, 'risk_per_trade_pct': 0.5, 'max_position_pct': 50}
+## crypto-listing-decay-short | backtesting 1d | params None | costs market | sym ['BINANCE:BTCUSDT', 'BINANCE:ETHUSDT', 'BINANCE:SOLUSDT'] | from 2018-01-01 | ranks False 6
+  short: {'rules': ['listing_age() >= 10', 'listing_age() <= 24', 'close < prev(close, 1)']}
+  exit: {'stop': {'type': 'expr', 'value': 'max(highest(high, 5) - close, 0.05 * close)'}, 'target': {'type': 'rr', 'value': 2}, 'time_stop_bars': 60, 'manage': {'partials': [{'at_r': 1, 'pct': 50}], 'breakeven_at_r': 1}}
+  risk: {'initial_equity': 10000, 'risk_per_trade_pct': 1.0, 'max_position_pct': 20}
+## crypto-squeeze-breakout | retired 1d | params None | costs market | sym ['BINANCE:BTCUSDT', 'BINANCE:ETHUSDT', 'BINANCE:SOLUSDT'] | from 2018-01-01 | ranks True None
+   squeezed = highest(prev(squeeze(20), 1), 10) > 0
+   hi20 = prev(donchian_upper(20), 1)
+   lo10 = prev(donchian_lower(10), 1)
+   close_loc = (close - low) / (high - low)
+  long: {'rules': ['squeezed', 'close > hi20', "btc('close > sma(close, 200)')"], 'confluences': {'min_score': 3, 'items': [{'name': 'Breakout volume (RVOL 20 > 1.5)', 'when': 'rvol(20) > 1.5', 'weight': 1}, {'name': 'Strong close (top 40% of the bar)', 'when': 'close_loc > 0.6', 'weight': 1}, {'name': 'Coin above its 100-day EMA', 'when': 'close > ema(close, 100)', 'weight': 1}, {'name': 'Bands widening', 'when': 'bb_width(close) > prev(bb_width(close), 1)', 'weight': 1}, {'name': 'BTC 20-day momentum up', 'when': "btc('roc(close, 20) > 0')", 'weight': 1}]}}
+  exit: {'stop': {'type': 'atr', 'length': 14, 'mult': 2.5}, 'target': {'type': 'none'}, 'exit_when': 'close < lo10', 'time_stop_bars': 60}
+  risk: {'initial_equity': 10000, 'risk_per_trade_pct': 1.0, 'max_position_pct': 20}
+## crypto-trend-donchian-v3 | retired 1d | params None | costs market | sym ['BINANCE:BTCUSDT', 'BINANCE:ETHUSDT', 'BINANCE:SOLUSDT'] | from 2018-01-01 | ranks True None
+   hi20 = prev(donchian_upper(20), 1)
+   lo10 = prev(donchian_lower(10), 1)
+   ema100 = ema(close, 100)
+   close_loc = (close - low) / (high - low)
+  long: {'rules': ['close > hi20', 'close > ema100', "btc('close > sma(close, 200)')"], 'confluences': {'min_score': 3, 'items': [{'name': 'Trend strength (ADX 14 > 20)', 'when': 'adx(14) > 20', 'weight': 1}, {'name': 'Breakout volume (RVOL 20 > 1.5)', 'when': 'rvol(20) > 1.5', 'weight': 1}, {'name': 'Strong close (top 40% of the bar)', 'when': 'close_loc > 0.6', 'weight': 1}, {'name': 'Clean trend (efficiency 20 > 0.3)', 'when': 'efficiency(close, 20) > 0.3', 'weight': 1}, {'name': 'BTC 20-day momentum up', 'when': "btc('roc(close, 20) > 0')", 'weight': 1}]}}
+  exit: {'stop': {'type': 'atr', 'length': 14, 'mult': 1.5}, 'target': {'type': 'none'}, 'exit_when': "close < lo10 or btc('close < sma(close, 200)')"}
+  risk: {'initial_equity': 10000, 'risk_per_trade_pct': 1.0, 'max_position_pct': 20}
+## crypto-trend-donchian-v7 | retired 1d | params None | costs market | sym ['BINANCE:BTCUSDT', 'BINANCE:ETHUSDT', 'BINANCE:SOLUSDT'] | from 2018-01-01 | ranks False None
+   hi20 = prev(donchian_upper(20), 1)
+   lo10 = prev(donchian_lower(10), 1)
+   ema100 = ema(close, 100)
+   close_loc = (close - low) / (high - low)
+  long: {'rules': ['close > hi20', 'close > ema100', "btc('close > sma(close, 200)')"], 'confluences': {'min_score': 3, 'items': [{'name': 'Trend strength (ADX 14 > 20)', 'when': 'adx(14) > 20', 'weight': 1}, {'name': 'Breakout volume (RVOL 20 > 1.5)', 'when': 'rvol(20) > 1.5', 'weight': 1}, {'name': 'Strong close (top 40% of the bar)', 'when': 'close_loc > 0.6', 'weight': 1}, {'name': 'Clean trend (efficiency 20 > 0.3)', 'when': 'efficiency(close, 20) > 0.3', 'weight': 1}, {'name': 'BTC 20-day momentum up', 'when': "btc('roc(close, 20) > 0')", 'weight': 1}]}}
+  entry: {'confirm': {'tf': '1h', 'within_bars': 24, 'trigger': 'cisd_bull(1)', 'stop': 'close - lowest(low, 12) + 0.1 * atr(14)'}}
+  exit: {'stop': {'type': 'atr', 'length': 14, 'mult': 1.5}, 'target': {'type': 'none'}, 'exit_when': "close < lo10 or btc('close < sma(close, 200)')"}
+  risk: {'initial_equity': 10000, 'risk_per_trade_pct': 0.15, 'max_position_pct': 20}
+## crypto-trend-donchian | retired 1d | params None | costs market | sym ['BINANCE:BTCUSDT', 'BINANCE:ETHUSDT', 'BINANCE:SOLUSDT'] | from 2019-01-01 | ranks True None
+   hi20 = prev(donchian_upper(20), 1)
+   lo10 = prev(donchian_lower(10), 1)
+   ema100 = ema(close, 100)
+  long: {'rules': ['close > hi20', 'close > ema100'], 'confluences': {'min_score': 0, 'items': [{'name': 'Trend strength (ADX 14 > 20)', 'when': 'adx(14) > 20', 'weight': 1}]}}
+  exit: {'stop': {'type': 'atr', 'length': 14, 'mult': 3.0}, 'target': {'type': 'none'}, 'exit_when': 'close < lo10'}
+  risk: {'initial_equity': 10000, 'risk_per_trade_pct': 1.0, 'max_position_pct': 100}
+## ict-sweep-cisd-poi-v2 | retired 1h | params {'sweep_lb': {'default': 12, 'grid': [6, 12, 24]}, 'cisd_lb': {'default': 6, 'grid': [3, 6, 12]}, 'min_score': {'default': 1, 'grid': [0, 1, 2]}, 'rr': {'default': 2.5, 'grid': [1.5, 2.5, 3.5]}} | costs market | sym ['BINANCE:BTCUSDT'] | from 2022-01-01 | ranks False None
+   swept_l = highest(sweep_low(3), {sweep_lb})
+   swept_h = highest(sweep_high(3), {sweep_lb})
+   cisd_l = highest(cisd_bull(2), {cisd_lb})
+   cisd_h = highest(cisd_bear(2), {cisd_lb})
+   ema200 = ema(close, 200)
+  long: {'rules': ['swept_l > 0', 'cisd_l > 0', 'poi_bull(3)'], 'confluences': {'min_score': '{min_score}', 'items': [{'name': 'In discount', 'when': 'discount(50)', 'weight': 1}, {'name': 'Retraced 50%+ of the leg', 'when': 'fib_retrace(5) >= 0.5', 'weight': 1}, {'name': 'London or NY AM kill zone', 'when': "session('london') or session('ny_am')", 'weight': 1}, {'name': 'HTF bias up', 'when': 'close > ema200', 'weight': 1}]}}
+  short: {'rules': ['swept_h > 0', 'cisd_h > 0', 'poi_bear(3)'], 'confluences': {'min_score': '{min_score}', 'items': [{'name': 'In premium', 'when': 'premium(50)', 'weight': 1}, {'name': 'Retraced 50%+ of the leg', 'when': "fib_retrace(5, 'down') >= 0.5", 'weight': 1}, {'name': 'London or NY AM kill zone', 'when': "session('london') or session('ny_am')", 'weight': 1}, {'name': 'HTF bias down', 'when': 'close < ema200', 'weight': 1}]}}
+  exit: {'stop': {'type': 'expr', 'value': 'close - lowest(low, {sweep_lb}) + 0.1 * atr(14)'}, 'stop_short': {'type': 'expr', 'value': 'highest(high, {sweep_lb}) - close + 0.1 * atr(14)'}, 'target': {'type': 'rr', 'value': '{rr}'}, 'time_stop_bars': 48, 'manage': {'partials': [{'at_r': 1, 'pct': 50}], 'breakeven_at_r': 1}}
+  risk: {'initial_equity': 10000, 'risk_per_trade_pct': 0.5, 'max_position_pct': 100}
+## ict-sweep-cisd-poi-v3 | retired 1h | params {'sweep_lb': {'default': 12, 'grid': [6, 12, 24]}, 'cisd_lb': {'default': 6, 'grid': [3, 6, 12]}, 'min_score': {'default': 1, 'grid': [0, 1, 2]}, 'rr': {'default': 3, 'grid': [1.5, 2.5, 3.5]}} | costs market | sym ['BINANCE:BTCUSDT'] | from 2022-01-01 | ranks False None
+   swept_l = highest(sweep_low(3), {sweep_lb})
+   swept_h = highest(sweep_high(3), {sweep_lb})
+   cisd_l = highest(cisd_bull(2), {cisd_lb})
+   cisd_h = highest(cisd_bear(2), {cisd_lb})
+   ema200 = ema(close, 200)
+  long: {'rules': ['swept_l > 0', 'cisd_l > 0', 'poi_bull(3)'], 'confluences': {'min_score': '{min_score}', 'items': [{'name': 'In discount', 'when': 'discount(50)', 'weight': 1}, {'name': 'Retraced 50%+ of the leg', 'when': 'fib_retrace(5) >= 0.5', 'weight': 1}, {'name': 'London or NY AM kill zone', 'when': "session('london') or session('ny_am')", 'weight': 1}, {'name': 'HTF bias up', 'when': 'close > ema200', 'weight': 1}]}}
+  short: {'rules': ['swept_h > 0', 'cisd_h > 0', 'poi_bear(3)'], 'confluences': {'min_score': '{min_score}', 'items': [{'name': 'In premium', 'when': 'premium(50)', 'weight': 1}, {'name': 'Retraced 50%+ of the leg', 'when': "fib_retrace(5, 'down') >= 0.5", 'weight': 1}, {'name': 'London or NY AM kill zone', 'when': "session('london') or session('ny_am')", 'weight': 1}, {'name': 'HTF bias down', 'when': 'close < ema200', 'weight': 1}]}}
+  exit: {'stop': {'type': 'expr', 'value': 'close - lowest(low, 4) + 0.1 * atr(14)'}, 'stop_short': {'type': 'expr', 'value': 'highest(high, 4) - close + 0.1 * atr(14)'}, 'target': {'type': 'rr', 'value': '{rr}'}, 'time_stop_bars': 48}
+  risk: {'initial_equity': 10000, 'risk_per_trade_pct': 0.5, 'max_position_pct': 100}
+## ict-sweep-cisd-poi-v4 | retired 1h | params {'sweep_lb': {'default': 12, 'grid': [6, 12, 24]}, 'cisd_lb': {'default': 6, 'grid': [3, 6, 12]}, 'min_score': {'default': 1, 'grid': [0, 1, 2]}, 'rr': {'default': 3, 'grid': [1.5, 2.5, 3.5]}} | costs market | sym ['BINANCE:BTCUSDT'] | from 2022-01-01 | ranks False None
+   swept_l = highest(sweep_low(3), {sweep_lb})
+   swept_h = highest(sweep_high(3), {sweep_lb})
+   cisd_l = highest(cisd_bull(2), {cisd_lb})
+   cisd_h = highest(cisd_bear(2), {cisd_lb})
+   ema200 = ema(close, 200)
+  long: {'rules': ['swept_l > 0', 'cisd_l > 0', 'poi_bull(3)'], 'confluences': {'min_score': '{min_score}', 'items': [{'name': 'In discount', 'when': 'discount(50)', 'weight': 1}, {'name': 'Retraced 50%+ of the leg', 'when': 'fib_retrace(5) >= 0.5', 'weight': 1}, {'name': 'London or NY AM kill zone', 'when': "session('london') or session('ny_am')", 'weight': 1}, {'name': 'HTF bias up', 'when': 'close > ema200', 'weight': 1}]}}
+  short: {'rules': ['swept_h > 0', 'cisd_h > 0', 'poi_bear(3)'], 'confluences': {'min_score': '{min_score}', 'items': [{'name': 'In premium', 'when': 'premium(50)', 'weight': 1}, {'name': 'Retraced 50%+ of the leg', 'when': "fib_retrace(5, 'down') >= 0.5", 'weight': 1}, {'name': 'London or NY AM kill zone', 'when': "session('london') or session('ny_am')", 'weight': 1}, {'name': 'HTF bias down', 'when': 'close < ema200', 'weight': 1}]}}
+  exit: {'stop': {'type': 'expr', 'value': 'close - lowest(low, 4) + 0.1 * atr(14)'}, 'stop_short': {'type': 'expr', 'value': 'highest(high, 4) - close + 0.1 * atr(14)'}, 'target': {'type': 'rr', 'value': '{rr}'}, 'time_stop_bars': 48, 'manage': {'partials': [{'at_r': 1, 'pct': 50}], 'breakeven_at_r': 1}}
+  risk: {'initial_equity': 10000, 'risk_per_trade_pct': 0.5, 'max_position_pct': 100}
+## ict-sweep-cisd-poi-v5 | retired 1h | params {'sweep_lb': {'default': 12, 'grid': [6, 12, 24]}, 'cisd_lb': {'default': 6, 'grid': [3, 6, 12]}, 'min_score': {'default': 3, 'grid': [2, 3, 4]}, 'rr': {'default': 2.5, 'grid': [1.5, 2.5, 3.5]}} | costs market | sym ['BINANCE:BTCUSDT'] | from 2022-01-01 | ranks False None
+   swept_l = highest(sweep_low(3), {sweep_lb})
+   swept_h = highest(sweep_high(3), {sweep_lb})
+   cisd_l = highest(cisd_bull(2), {cisd_lb})
+   cisd_h = highest(cisd_bear(2), {cisd_lb})
+   ema200 = ema(close, 200)
+  long: {'rules': ['swept_l > 0', 'cisd_l > 0', 'poi_bull(3)'], 'confluences': {'min_score': '{min_score}', 'items': [{'name': 'In discount', 'when': 'discount(50)', 'weight': 1}, {'name': 'Retraced 50%+ of the leg', 'when': 'fib_retrace(5) >= 0.5', 'weight': 1}, {'name': 'London or NY AM kill zone', 'when': "session('london') or session('ny_am')", 'weight': 1}, {'name': 'HTF bias up', 'when': 'close > ema200', 'weight': 1}]}}
+  short: {'rules': ['swept_h > 0', 'cisd_h > 0', 'poi_bear(3)'], 'confluences': {'min_score': '{min_score}', 'items': [{'name': 'In premium', 'when': 'premium(50)', 'weight': 1}, {'name': 'Retraced 50%+ of the leg', 'when': "fib_retrace(5, 'down') >= 0.5", 'weight': 1}, {'name': 'London or NY AM kill zone', 'when': "session('london') or session('ny_am')", 'weight': 1}, {'name': 'HTF bias down', 'when': 'close < ema200', 'weight': 1}]}}
+  exit: {'stop': {'type': 'expr', 'value': 'close - lowest(low, {sweep_lb}) + 0.1 * atr(14)'}, 'stop_short': {'type': 'expr', 'value': 'highest(high, {sweep_lb}) - close + 0.1 * atr(14)'}, 'target': {'type': 'rr', 'value': '{rr}'}, 'time_stop_bars': 48, 'manage': {'partials': [{'at_r': 1, 'pct': 50}], 'breakeven_at_r': 1}}
+  risk: {'initial_equity': 10000, 'risk_per_trade_pct': 0.5, 'max_position_pct': 100}
+## nasdaq-gap-drift | backtesting 1d | params None | costs market | sym ['NASDAQ:AAPL', 'NASDAQ:MSFT', 'NASDAQ:NVDA', 'NASDAQ:AMZN', 'NASDAQ:GOOGL'] | from 2018-01-01 | ranks False None
+   gap_pct = (open / prev(close, 1) - 1) * 100
+   gap_day = gap_pct > 4 and rvol(20) > 3 and close > open
+  long: {'rules': ['gap_day'], 'confluences': {'min_score': 0, 'items': [{'name': 'Above 200-day average', 'when': 'close > sma(close, 200)', 'weight': 1}]}}
+  exit: {'stop': {'type': 'expr', 'value': 'close - low + 0.1 * atr(14)'}, 'target': {'type': 'none'}, 'time_stop_bars': 20}
+  risk: {'initial_equity': 10000, 'risk_per_trade_pct': 1.0, 'max_position_pct': 100}
+## nasdaq-harmonic-prz-swing | spec 1d | params None | costs market | sym ['NASDAQ:AAPL', 'NASDAQ:MSFT', 'NASDAQ:NVDA', 'NASDAQ:AMZN', 'NASDAQ:GOOGL'] | from 2018-01-01 | ranks False None
+   ma200 = sma(close, 200)
+   close_loc = (close - low) / (high - low)
+  long: {'rules': ["harmonic_zone('bull', 5)", 'close_loc > 0.5', 'close > ma200'], 'confluences': {'min_score': 0, 'items': [{'name': 'RSI 14 under 40', 'when': 'rsi(close, 14) < 40', 'weight': 1}]}}
+  exit: {'stop': {'type': 'atr', 'length': 14, 'mult': 2.0}, 'target': {'type': 'percent', 'value': 12}, 'time_stop_bars': 60}
+  risk: {'initial_equity': 10000, 'risk_per_trade_pct': 1.0, 'max_position_pct': 20}
+## nasdaq-oversold-reversal | backtesting 1d | params None | costs market | sym ['NASDAQ:AAPL', 'NASDAQ:MSFT', 'NASDAQ:NVDA', 'NASDAQ:AMZN', 'NASDAQ:GOOGL'] | from 2010-01-01 | ranks False None
+  long: {'rules': ['(close - low) / (high - low) < 0.1', 'cci(20) < -150', 'pct_rank(hist_vol(close, 20, 252), 252) > 60', 'rsi(close, 14) < 40', "(weekday('UTC') == 4 or weekday('UTC') == 0)", 'zscore(close, 20) < -1.5'], 'confluences': {'min_score': 0, 'items': []}}
+  exit: {'stop': {'type': 'atr', 'length': 14, 'mult': 5.0}, 'target': {'type': 'atr', 'mult': 3.0}, 'time_stop_bars': 126, 'exit_when': 'close > sma(close, 20)'}
+  risk: {'initial_equity': 10000, 'risk_per_trade_pct': 1.0, 'max_position_pct': 20}

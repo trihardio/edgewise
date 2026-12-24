@@ -8,7 +8,7 @@ summary: >-
   London or NY AM kill zone, 200 EMA side). Stop beyond the swept low or high, target 2.5R, and it closes after 48
   bars. Managed: half closes at +1R and the stop moves to break-even at +1R.
 spec_note: "[[ICT Sweep CISD POI]]"
-status: retired   # 2026-12-04 (D-150): grade F; crypto round 6 (57,800 ICT versions) found no version that beats random entries
+status: retired   # 2026-12-04 (D-150): grade F; crypto round 6 (57,800 ICT versions) found no version that beats random entries. 2026-12-25 (round 22), do not trade: loses money in every year since 2022, 13.9% a year after costs (14,257 trades, 47% win, -0.17R)
 market: crypto
 symbols: [BINANCE:BTCUSDT]
 timeframe: 1h

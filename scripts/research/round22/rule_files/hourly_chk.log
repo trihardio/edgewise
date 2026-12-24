@@ -1,0 +1,27 @@
+['strat', 'kind', 'k', 'sym', 'sig_time', 'sig_day', 'entry_time', 'exit_time', 'r', 'pct', 'bars', 'reason', 'share', 'mg', 'mt', 'mc', 'gate_only', 'missing', 'value20', 'regime', 'hour', 'exit_locked', 'stop_pct']
+replay abcd-reversal-v3           round 16 71 -0.23 median -0.38 | mine 44 0.81 median -0.35 | of mine in round 16 33 0.64 not there 1.29 | my best 5 [20.6, 10.2, 8.5, 5.8, 3.2]
+replay gap-down-reversal-v3       round 16 1166 -0.11 median -0.21 | mine 328 -0.13 median -1.1 | of mine in round 16 315 -0.09 not there -1.22 | my best 5 [59.1, 45.8, 34.3, 33.4, 22.5]
+replay idx-intraday-gap-down-reversal-v4 0 427
+replay opening-range-break-v3     round 16 614 0.06 median -0.74 | mine 282 1.12 median -0.77 | of mine in round 16 196 0.98 not there 1.43 | my best 5 [43.5, 33.7, 31.0, 23.4, 23.2]
+replay prior-day-high-break-v3    round 16 609 -0.12 median -1.06 | mine 278 0.89 median -0.86 | of mine in round 16 198 0.52 not there 1.81 | my best 5 [31.5, 31.0, 29.6, 22.8, 15.7]
+replay rsi2-snapback-v3           round 16 1331 -0.37 median -0.86 | mine 488 0.69 median -0.75 | of mine in round 16 351 0.21 not there 1.94 | my best 5 [32.6, 30.8, 29.1, 28.3, 27.2]
+replay squeeze-release-v3         round 16 319 -0.03 median -0.97 | mine 155 1.04 median -1.01 | of mine in round 16 105 0.8 not there 1.54 | my best 5 [36.1, 32.4, 23.4, 19.0, 18.3]
+replay sweep-reclaim-v3           round 16 899 -0.2 median -0.55 | mine 422 0.53 median -0.53 | of mine in round 16 300 0.15 not there 1.47 | my best 5 [24.8, 22.3, 21.9, 20.7, 20.6]
+replay vwap-reclaim-v3            round 16 1897 -0.12 median -0.64 | mine 707 0.69 median -0.62 | of mine in round 16 483 0.5 not there 1.09 | my best 5 [37.3, 31.0, 28.7, 24.6, 23.0]
+design abcd-reversal-v3           round 16 64 0.15 median -0.26 | mine 53 1.07 median -0.21 | of mine in round 16 45 0.98 not there 1.59 | my best 5 [41.5, 12.9, 6.9, 4.0, 3.9]
+design gap-down-reversal-v3       round 16 926 -0.17 median -0.91 | mine 327 -0.67 median -1.1 | of mine in round 16 310 -0.68 not there -0.42 | my best 5 [37.1, 37.0, 22.9, 11.3, 10.4]
+design idx-intraday-gap-down-reversal-v4 0 411
+design opening-range-break-v3     round 16 662 0.32 median -0.73 | mine 385 1.01 median -0.78 | of mine in round 16 335 1.13 not there 0.22 | my best 5 [44.9, 40.3, 29.1, 26.9, 26.0]
+design prior-day-high-break-v3    round 16 659 -0.05 median -1.1 | mine 378 0.45 median -1.07 | of mine in round 16 340 0.52 not there -0.14 | my best 5 [44.9, 42.1, 39.9, 25.8, 15.6]
+design rsi2-snapback-v3           round 16 1408 -0.49 median -1.07 | mine 714 0.3 median -0.91 | of mine in round 16 642 0.14 not there 1.72 | my best 5 [53.1, 43.3, 39.8, 32.4, 31.5]
+design squeeze-release-v3         round 16 406 0.24 median -0.88 | mine 256 0.51 median -0.84 | of mine in round 16 227 0.58 not there -0.01 | my best 5 [69.0, 21.5, 20.1, 12.1, 12.0]
+design sweep-reclaim-v3           round 16 792 0.02 median -0.42 | mine 545 0.16 median -0.4 | of mine in round 16 486 0.16 not there 0.22 | my best 5 [28.9, 27.2, 18.9, 16.6, 14.9]
+design vwap-reclaim-v3            round 16 1969 0.03 median -0.6 | mine 1111 0.38 median -0.61 | of mine in round 16 969 0.3 not there 0.91 | my best 5 [64.0, 50.5, 39.4, 35.2, 27.3]
+            sym          d          x       ret      dist          R
+17323  IDX:SRAJ 2025-07-31 2025-10-21  1.221211  0.027175  44.938990
+16243  IDX:RMKE 2025-09-22 2025-11-12  1.337204  0.033189  40.289975
+9996   IDX:IRSX 2025-11-11 2026-01-12  1.489642  0.051180  29.105933
+17437  IDX:SSIA 2025-06-10 2025-07-31  1.345141  0.050017  26.893792
+16244  IDX:RMKE 2025-11-21 2026-01-28  1.107808  0.042562  26.028052
+992    IDX:ARKO 2025-10-31 2025-12-22  1.384217  0.053613  25.818717
+engine against walker on hourly bars: 163 trades, 0 different

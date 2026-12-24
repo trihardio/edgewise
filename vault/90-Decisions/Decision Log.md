@@ -6287,7 +6287,7 @@ improve on those visualizations because right now they look like terrible".
 - **Portfolio:** six books, planned 13.8%, 18.5% and 21.0% a year (steady, aggressive, moonshot). Against round 20 the bad-case fall is smaller (28%, 38% and 44%, from 32%, 44% and 55%); a higher
   return is not proven. It is a plan on paper; no account trades it.
 - **Queue:** `scripts/heavy.py` lets a light job go early, counts a job over 2 GB as two, and prints a notice to running jobs. One job of 3.7 GB had pushed the Mac into swap.
-- **Known faults:** the IDX price table of rounds 19 to 21 lacks companies that died between June 2021 and June 2026, so IDX results are flattered by an unknown amount. Binance's all-accounts
+- **Known faults:** the IDX price table of rounds 19 to 21 lacks companies that died between June 2021 and June 2026, so IDX results are flattered by an unknown amount. **(Corrected on 2026-12-25 by round 22: wrong as written. The table holds every company that died from 2020 on; the hole was before 2020, and with it filled the IDX books hardly change.)** Binance's all-accounts
   long/short ratio, which Big Money Lean reads, stopped behaving normally in mid 2025. Binance's `bapi` pages (Upgrade Fade, Prize Fade) and Yahoo's `query1` are closed to scripts by their robots files.
 
 ## D-242 · Taiwan sales on publication day goes on paper, with a check on every notice (2026-12-24)
@@ -6348,3 +6348,33 @@ improve on those visualizations because right now they look like terrible".
 - **The account name:** it stood in 151 files and 434 older versions of files. The history was rewritten with the same authors, dates and messages; a comparison of all 36 commits showed no other difference. `main` and the six tags
   moved, so commit numbers from before 24 December 2026, 15:20 no longer match; the ones named in these notes were updated. Undo copy: `~/lemma-undo-2026-12-24/history-before.bundle`.
 - **What a guard cannot promise:** a new kind of fault, or a source that sends something nobody has seen before.
+
+## D-247 · Round 22 closed: ten new paper accounts, repairs to the ones that run, and honest numbers beside the picks (2026-12-25)
+- **Asked (Rassam, 2026-12-24):** round 22 with no restrictions, better strategies and picks, extra work on the Nasdaq, 99% accurate, green days all week. Then a separate tab to "clean up and refine and fix
+  everything that's not been fixed". He slept while both ran.
+- **Result:** 20 labs, 54,390 versions, 33 claims: 24 held, 9 weaker, none broke. Numbers: [[2026-12-25 Strategies round 22]]; dropped ideas: [[2026-12-25 Round 22 dropped ideas]].
+- **On paper, each on its own account:** Nasdaq Day Book, Coin Pick Book, Lean All Exchanges, Gate Crowd Book, New-venue Fade (average of 128), Crash Net (average of 12), IDX Vote Book one session sooner,
+  Weekend Snapback with new exits, Weekend Snapback with a late entry, and Filing Drift on fresh news only with the IWM hedge. The originals keep running beside them.
+- **Choices made while he slept, each easy to reverse:**
+  - IDX Vote Book sooner uses the fixed 1% band (37.2% a year) and not the yearly one (35.0%), at the same worst fall: `config/round22/idx_vote_early.json`.
+  - Crash Net runs 12 versions, not 384. They tested the same, and the shared loop cannot place all sales of 384 in time. It stops only at a 67% fall, because a closer stop would have sold at the bottom of 10 October 2025.
+  - Stops on the Coin Pick Book's short bets sit at most 60% away. In the 2026 replay that cost return (39.9% against 51.9%); in one tested version the worst short lost 63% instead of 259%.
+  - Venue Fade's card says 15.0% a year, not the reviewer's 16.9%: his 128 pots were refilled every night, which one account cannot do. The other averaged series were checked and stand.
+  - Discount Snapback pays at least 0.45% of spread, although a later look showed 0.27%. The two Shields pay at least the 0.33% measured on their own funds.
+  - Filing Drift on fresh news runs as a comparison. The rule gained about 3 points in the reviewer's blend of five versions, and nothing in the simple form that can trade here (24.0% against 24.4%), only a smaller fall.
+    The blend needs filings of companies up to $2bn, which the live reader does not read.
+  - The card of Filing Drift, first auction, shows the reviewed 22.6% a year, not the 28.8% of the simple form, which is one of the best of 54 versions seen afterwards.
+  - The 31 old journal picks keep their old scores and stay out of the averages. Scoring them again would rewrite his record.
+- **Repaired in what already ran:** Venue Fade sold about six minutes after midnight UTC, now at five seconds past; Discount Snapback and both Shields decided on fund values of the day before, now they look again until
+  15 minutes before the close; the Friday condor had a 55-minute window and missed 18 December, now it has until 23:00 UTC; hedged Filing Drift pays 1.5% a year to borrow IWM, not 0.3%; 131 tokenised US stocks no longer
+  count as coins; US accounts took Christmas Day for a session; the pick journal buys at the first open after the scan and pays costs; a new `round<N>.py` waits for the reload.
+- **Two reviews before the start found four faults, all fixed with a test:** the coin hunt stopped on a pick that was never bought; a fund missing from a second price read would have been sold; one delisted coin (LYN) froze
+  every account that prices its coins in one go; and Gate Crowd Book refused normal open-interest readings. Filing Drift on fresh news was built after the reviews and has only its builder's tests.
+- **In the app:** the new order of IDX swing picks and coin picks with the test record of each grade, price floors ("closed above this about 99 times in 100 in the test"), a dated list of commodity picks, the share of green
+  days for each account, and a do-not-hold warning on 239 small US companies.
+- **Learned the hard way:** the running app reads some files straight from disk. `round22.py` broke the account list for 90 seconds at 01:02 on 25 December; trading went on. Rule files and scan code are read the same way.
+- **Not changed, Rassam's call:** the hourly holding limits of D-064 (out on the first profitable close from day 5, sold after 15 trading days). Round 22 called them a bug; they are his own rule. On the same bars the best hourly
+  file, Opening Range Break v3, makes +0.49R a trade without them and +0.17R with them, on only 60 trades. No hourly file reaches grade C either way.
+- **Rule files:** IDX Year-High Leaders added (shown, not traded: the same bet as 52-week Leaders). Files that lose or make too little are marked retired with the reason, and stay in the Tester.
+- **Lists:** the Nasdaq-100 change of 21 December 2026 is in (checked against Nasdaq's release), and the limit of 60 LSE calls a minute is now counted across all processes.
+

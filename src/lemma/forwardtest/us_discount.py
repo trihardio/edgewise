@@ -12,15 +12,24 @@ The forecasts were fitted once on data to 2026-12-21, the lab's January pick for
 
 The reviewer: plan on about 23% a year, not 27%, because funds that died are missing; it is long the market and fell 51%; real
 spreads decide the result (14% a year on a harsher estimate). So each order carries the bid and ask seen when it was made.
+
+Two repairs of 25 December 2026 (round 22, `scripts/research/round22/paper_gap/report.md` 4 and 5). The NAVs arrive over the whole night
+and morning, and the orders were made when a tenth had moved: the funds that still show yesterday's NAV are now read again every half
+hour, and when one has moved the book decides again, until 15 minutes before the close. And a fund pays at least the 0.45% of spread Yahoo
+showed for the first ten buys; the tested estimate was 0.21%. The choice of funds still weighs the tested estimate, as the rule does.
 """
 
 from __future__ import annotations
 
+import copy
 import csv
 import json
 import logging
+import time
+from collections.abc import Iterable
 from datetime import UTC, datetime
 from functools import lru_cache
+from pathlib import Path
 from typing import Any
 
 import numpy as np
@@ -28,14 +37,19 @@ import pandas as pd
 
 from lemma.forwardtest import bot
 from lemma.forwardtest import stock_book as sb
+from lemma.forwardtest import us_filings as uf
 
 log = logging.getLogger(__name__)
 MODEL = bot.ROOT / "config/round19/us_discount_2027.npz"
 FUNDS = bot.ROOT / "config/round19/us_discount_funds.json"
-CACHE = bot.ROOT / "data/cache/us_discount"  # spreads.json: the cost of tonight's orders; quotes.csv: bid and ask of every order
+CACHE = bot.ROOT / "data/cache/us_discount"  # spreads.json: the cost of tonight's orders; quotes.csv: bid and ask of every order;
+#                                              waiting.json: the funds that still showed the day before's NAV at the last decision
 K, LAM = 10, 2.0
 HISTORY = 1300       # calendar days: 250 sessions of discounts against peers that need the 500 sessions before their quarter
-NEED, MOVED = 0.95, 0.10  # share of funds that must have today's NAV, and whose NAV must differ from yesterday's
+NEED, MOVED = 0.95, 0.10  # share of funds that must have today's NAV, and whose NAV must differ from yesterday's, for a first decision
+LOOK = 1800          # seconds between two looks at the NAVs that had not moved
+WIDE = 0.0045        # the least spread charged: Yahoo's quotes for the ten buys of 22 December 2026, at 10:21 in New York. At noon on
+#                      24 December the same ten showed 0.27%
 RAW = ("dev60", "dev250", "pdev20", "pdev60", "pdev250", "disc", "plev", "chg1", "chg5")
 Panel = dict[str, pd.DataFrame]
 
@@ -171,6 +185,12 @@ def fetch(funds: list[str], session: pd.Timestamp) -> tuple[sb.Bars, sb.Bars]:
     return prices, {s[1:-1]: f for s, f in navs.items()}
 
 
+def all_read(held: Iterable[str], close: pd.Series, nav: pd.Series) -> None:
+    """A second look may not sell a fund only because Yahoo left it out of this read. In the evening it may: a fund that died must go."""
+    if gone := sorted(s for s in held if pd.isna(close.get(s)) or pd.isna(nav.get(s))):
+        raise RuntimeError(f"no price or NAV of {', '.join(gone)} in this read")
+
+
 def quote(sym: str) -> dict[str, Any]:
     """Yahoo's bid and ask at this moment, or nothing. In the evening these are the last ones shown, not the closing auction."""
     import yfinance as yf
@@ -184,8 +204,10 @@ def quote(sym: str) -> dict[str, Any]:
     return {"bid": bid, "ask": ask, "quote_state": i.get("marketState")} if 0 < bid <= ask else {}
 
 
-def decide(session: pd.Timestamp, ledger: dict[str, Any]) -> list[dict[str, Any]]:
+def decide(session: pd.Timestamp, ledger: dict[str, Any], second: bool = False) -> list[dict[str, Any]]:
     x = panel(*fetch(json.loads(FUNDS.read_text(encoding="utf-8")), session))
+    if second:
+        all_read(ledger["positions"], x["C"].loc[session], x["N"].loc[session])
     f = facts(x, [session])[session]
     s, sp = forecast(f), spreads(x).loc[session].fillna(0.004)
     held = ledger["positions"]
@@ -209,16 +231,89 @@ def decide(session: pd.Timestamp, ledger: dict[str, Any]) -> list[dict[str, Any]
         if new:
             w.writerow(["session", "read_utc", "sym", "side", "bid", "ask", "state", "spread_charged"])
         for o in out:
-            o |= quote(o["sym"]) | {"spread_charged": round(float(sp.get(o["sym"], 0.02)), 5)}
+            o |= quote(o["sym"]) | {"spread_charged": round(2 * half(float(sp.get(o["sym"], 0.02))), 5)}
             w.writerow([session.date(), now, o["sym"], "sell" if "sell" in o else "buy", o.get("bid"), o.get("ask"),
                         o.get("quote_state"), o["spread_charged"]])
     (CACHE / "spreads.json").write_text(json.dumps(sp.round(6).to_dict()), encoding="utf-8")
+    old = x["N"].diff().loc[session].eq(0) | x["N"].loc[session].isna()
+    remember(CACHE, session, time.time(), sorted(old.index[old]))
     return out
 
 
+def half(spread: float, least: float = WIDE) -> float:
+    """What one side pays: half the tested estimate of the spread, or half of what was really seen when that is more. For us_shield.py too."""
+    return max(least, spread) / 2
+
+
 def slip(sym: str, price: float) -> float:
-    """Half the spread estimated on the evening of the order, as in the test. A fund that has lost its data pays the 2% cap."""
-    return price * json.loads((CACHE / "spreads.json").read_text(encoding="utf-8")).get(sym, 0.02) / 2
+    """The spread estimated on the evening of the order. A fund that has lost its data pays the 2% cap."""
+    return price * half(json.loads((CACHE / "spreads.json").read_text(encoding="utf-8")).get(sym, 0.02))
+
+
+# ── late NAVs, for us_shield.py too: each module keeps its waiting.json in its own folder ──
+def remember(folder: Path, session: pd.Timestamp, read: float, funds: list[str] | None) -> None:
+    """`funds`: whose NAV repeated the day before at the last decision. None: not known, so the next look decides again."""
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / "waiting.json").write_text(json.dumps({"session": session.date().isoformat(), "read": read, "funds": funds}), encoding="utf-8")
+
+
+def waiting(folder: Path, session: pd.Timestamp) -> dict[str, Any]:
+    try:
+        got = json.loads((folder / "waiting.json").read_text(encoding="utf-8"))
+    except (FileNotFoundError, ValueError):
+        got = {}
+    return got if got.get("session") == session.date().isoformat() else {"read": 0.0, "funds": None}
+
+
+def moved(session: pd.Timestamp, funds: list[str]) -> list[str]:
+    """Which of these funds have a new NAV for the session by now."""
+    navs = {s[1:-1]: f["close"].loc[:session] for s, f in sb.yahoo([f"X{s}X" for s in funds], session - pd.Timedelta(days=10)).items()}
+    return sorted(s for s, n in navs.items() if len(n) > 1 and n.index[-1] == session and n.iloc[-1] != n.iloc[-2])
+
+
+def last_moment(session: pd.Timestamp) -> float:
+    """15 minutes before the close that the orders of a session are for. After a holiday that is days later."""
+    day = uf.after(session).date()
+    return datetime.combine(day, sb.closing("us", day), uf.NY).timestamp() - 900
+
+
+def arrived(folder: Path, session: pd.Timestamp, now: float) -> bool:
+    """Is there a reason to decide the session again? One look every half hour at the funds that were late at the last decision."""
+    W = waiting(folder, session)
+    if now < W["read"] + LOOK or W["funds"] == []:
+        return False
+    remember(folder, session, now, W["funds"])  # first, so that a look that fails also waits half an hour
+    if W["funds"] is None:
+        return True
+    late = moved(session, W["funds"])
+    log.info("%s: late NAVs of %s", folder.name, ", ".join(late) or "no fund yet")
+    return bool(late)
+
+
+def again(now: float) -> None:
+    """Decide the session's orders again when a late NAV has arrived. A failed look leaves the orders as they are and is tried again."""
+    L = copy.deepcopy(sb.BLANK) | bot._read(BOOK.file, {})
+    if not bot.settings()["running"] or L["killed"] or not L["made"] or bot.lid_closed():
+        return
+    session = pd.Timestamp(L["last"])  # the last one played; were its orders made that evening, or was it too late for them?
+    ends = last_moment(session)
+    if now >= ends or L["made"] < datetime.combine(session.date(), sb.closing("us", session.date()), uf.NY).timestamp():
+        return
+    try:
+        if not arrived(CACHE, session, now):
+            return
+        new = decide(session, copy.deepcopy(L), second=True)
+    except Exception:
+        log.exception("%s: the late NAVs could not be read", BOOK.file)
+        return
+    if time.time() >= ends and now > time.time() - 86_400:  # the reading itself took past the last moment for orders
+        return
+    orders = [o for o in L["orders"] if o.get("waits") and o["sym"] not in {n["sym"] for n in new}] + new
+    with bot._lock() as got:
+        if got and copy.deepcopy(sb.BLANK) | bot._read(BOOK.file, {}) == L:
+            bot._write(BOOK.file, L | {"orders": orders, "made": now})
+        else:
+            remember(CACHE, session, now, None)
 
 
 BOOK = sb.Book(rule="us-discount-snapback", file="us_discount.json", venue="us", decide=decide, halt_pct=64, tier="WIN",
@@ -228,6 +323,7 @@ BOOK = sb.Book(rule="us-discount-snapback", file="us_discount.json", venue="us",
 
 def tick(now: float | None = None) -> None:
     sb.tick(BOOK, now)
+    again(time.time() if now is None else now)
 
 
 def status() -> dict[str, Any]:

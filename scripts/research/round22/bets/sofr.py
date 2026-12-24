@@ -1,0 +1,13 @@
+"""Frozen part thirteen: SOFR tomorrow from its own past changes, read once. sofr.py"""
+from lib import *
+import json
+r = pd.DataFrame(json.load(open(D / "data/sofr.json"))["refRates"]); s = pd.Series(r.percentRate.astype(float).to_numpy(), pd.to_datetime(r.effectiveDate)).sort_index(); c = s.diff().round(2); m = pd.Series(s.index.month, s.index); place = pd.Series("o", s.index); first = m != m.shift(1); place[first.to_numpy()] = "F"; place[first.shift(1, fill_value=False).to_numpy()] = "S"; place[(m != m.shift(-1)).to_numpy()] = "L"; mid = (s.index.day >= 15) & (np.r_[0, s.index.day[:-1]] < 15); place[mid] = "M"; place[np.r_[False, mid[:-1]]] = "M"
+tr = c.index < "2026-11-01"; z = pd.concat([c.shift(1), c], axis=1)[tr].dropna().to_numpy(); phi = np.polyfit(z[:, 0], z[:, 1], 1)[0]; print("days", len(s), "weight of the change before", round(phi, 2), "| changes in bp last 30 days", (100 * c.tail(30)).round().astype(int).tolist()); e = c - phi * c.shift(1)
+L = pd.read_parquet(D / "data/sofr_list.parquet").drop_duplicates("t"); L["x"] = pd.to_numeric(L.x.str.extract(r"([0-9.]+)")[0], errors="coerce"); E = L.groupby("e").agg(x=("x", "first"), open=("open", "min")); E["d"] = pd.to_datetime(E.open, unit="s").dt.normalize(); E["real"] = s.reindex(E.d).to_numpy(); print("events", len(E), "settled value equals the Fed's for the day of the open:", round((E.x - E.real).abs().lt(.0051).mean(), 2)); P = []
+for t in L.itertuples():
+    d = E.d[t.e]
+    if d not in s.index: continue
+    i = s.index.get_loc(d); h = e.iloc[max(0, i - 250):i]; w = np.where(place.iloc[max(0, i - 250):i] == place.iloc[i], 2., 1.); up = s.iloc[i - 1] + phi * c.iloc[i - 1] + h; P.append((t.t, d, ((w * ((up >= (t.f if t.f == t.f else 0) - .005) & (up <= (t.cap if t.cap == t.cap else 99) + .005))).sum() + 1) / (w.sum() + 8)))
+q = pd.read_parquet(D / "data/sofr_q.parquet").drop_duplicates(["t", "ts"]).merge(pd.DataFrame(P, columns=["t", "d", "P"]), on="t").merge(L[["t", "f", "r", "open", "close"]], on="t").sort_values(["t", "ts"]); q = q[q.ts < q.close]; q["yes"] = (q.r == "yes") * 1.; q["c"], q["k"] = q.d, ((q.ts - q.open) / 3600).round().astype(int); g = q.groupby("t"); q["bid1"], q["ask1"] = g.bid.shift(-1), g.ask.shift(-1); two = q[(q.bid > 0) & (q.ask < 1)]
+print("quotes", len(q), "strikes", q.t.nunique(), "days", q.d.nunique(), "spread", round(100 * (two.ask - two.bid).median()), "c | log loss middle", round(loss((two.bid + two.ask) / 2, two.yes).mean(), 3), "model", round(loss(two.P, two.yes).mean(), 3))
+for ed in (.03, .05, .1): line(f"edge {ed}", bets(q, ed, p="P"), "side"); line("   next quote", bets(q, ed, p="P", late=True)); line("   3c worse", bets(q, ed, slip=.03, p="P"))

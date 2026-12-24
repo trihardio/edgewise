@@ -1,0 +1,28 @@
+largest daily gap between my panel and the lab's {'flowc': 0.0, 'flow1': 0.0, 'lean_two': 0.0, 'lean_hist': 0.0, 'vote_new1': 0.0, 'three_new': 0.0, 'engineA': 0.0, 'fresh_d': 0.0} 
+holes inside each book's own dates {'flowc': 0, 'lean_two': 0, 'vote_new1': 0, 'three_new': 0, 'engineA': 0, 'fresh_d': 0} 
+first and last day {'flowc': ('2022-01-01', '2026-11-30'), 'lean_two': ('2024-07-01', '2026-12-22'), 'vote_new1': ('2011-01-03', '2026-12-21'), 'three_new': ('2011-01-03', '2026-12-21'), 'engineA': ('2004-01-02', '2026-12-21'), 'fresh_d': ('2016-01-04', '2026-12-21')}
+lean_two against its reviewer's file 1.4338328302443415e-09
+Flow Book with the list, rebuilt from the paper book plus the list's own gain: largest gap 0.0 | the list adds, points a year 1.4
+Jan 2025 weights use {'flowc': 'flowc', 'lean_two': 'lean_hist', 'vote_new1': 'vote_new1', 'three_new': 'three_new', 'engineA': 'engineA', 'fresh_d': 'fresh_d'}
+
+== steady: mine {'yr': 44.3, 'sr': 4.14, 'dd': 7.8, 'wm': -2.0, 'exbest': 30.7, 'years': '+18 +29 +34 +112 +40'} 
+   lab file {'yr': 44.3, 'sr': 4.14, 'dd': 7.8, 'wm': -2.0, 'exbest': 30.7, 'years': '+18 +29 +34 +112 +40'} | largest daily gap 0.0 
+   weights 2027 mine {'flowc': 19.6, 'lean_two': 15.4, 'vote_new1': 15.9, 'three_new': 10.0, 'engineA': 8.1, 'fresh_d': 30.9} money {'cr': 35.0, 'id': 25.9, 'us': 39.1} | largest gap to accounts.json 0.0
+   colours {'day': 58.6, 'run_day': 8, 'week': 70.9, 'run_week': 4, 'month': 79.7, 'run_month': 4, 'weekday': 59.6, 'weekend': 56.0, 'worst': -2.1, 'on': '2026-10-16'}
+   paid monthly resets {'yr': 44.3, 'sr': 4.14, 'dd': 7.8, 'wm': -2.0, 'exbest': 30.7, 'years': '+19 +29 +33 +112 +40'} | colours {'day': 58.2, 'week': 70.5, 'month': 79.7}
+   without the 2025 year colours {'day': 56.7, 'week': 66.5, 'month': 74.5} | correlations truly halved (.5, not .35) 44.2
+
+== aggressive: mine {'yr': 61.1, 'sr': 4.06, 'dd': 9.6, 'wm': -3.4, 'exbest': 44.7, 'years': '+20 +37 +49 +145 +74'} 
+   lab file {'yr': 61.1, 'sr': 4.06, 'dd': 9.6, 'wm': -3.4, 'exbest': 44.7, 'years': '+20 +37 +49 +145 +74'} | largest daily gap 0.0 
+   weights 2027 mine {'flowc': 39.8, 'lean_two': 31.4, 'vote_new1': 15.8, 'three_new': 9.9, 'engineA': 8.1, 'fresh_d': 30.6} money {'cr': 35.6, 'id': 25.7, 'us': 38.7} | largest gap to accounts.json 0.0
+   colours {'day': 59.3, 'run_day': 8, 'week': 69.0, 'run_week': 5, 'month': 81.4, 'run_month': 5, 'weekday': 60.7, 'weekend': 56.0, 'worst': -2.9, 'on': '2026-09-24'}
+   paid monthly resets {'yr': 60.7, 'sr': 4.09, 'dd': 9.5, 'wm': -3.5, 'exbest': 44.4, 'years': '+21 +37 +48 +144 +72'} | colours {'day': 59.2, 'week': 68.6, 'month': 81.4}
+   without the 2025 year colours {'day': 57.6, 'week': 67.0, 'month': 76.6} | correlations truly halved (.5, not .35) 61.3
+   money and units by year {2022: ({'flowc': 41, 'vote_new1': 24, 'three_new': 16, 'engineA': 8, 'fresh_d': 32}, {'cr': 20, 'id': 40, 'us': 40}), 2023: ({'flowc': 52, 'vote_new1': 20, 'three_new': 13, 'engineA': 9, 'fresh_d': 31}, {'cr': 26, 'id': 34, 'us': 40}), 2024: ({'flowc': 53, 'vote_new1': 20, 'three_new': 13, 'engineA': 8, 'fresh_d': 32}, {'cr': 27, 'id': 33, 'us': 40}), 2025: ({'flowc': 39, 'lean_two': 33, 'vote_new1': 16, 'three_new': 10, 'engineA': 8, 'fresh_d': 30}, {'cr': 36, 'id': 26, 'us': 38}), 2026: ({'flowc': 38, 'lean_two': 36, 'vote_new1': 15, 'three_new': 10, 'engineA': 8, 'fresh_d': 29}, {'cr': 37, 'id': 25, 'us': 37})}
+
+== moonshot: mine {'yr': 69.6, 'sr': 4.04, 'dd': 9.4, 'wm': -3.9, 'exbest': 51.6, 'years': '+22 +43 +57 +163 +87'} 
+   lab file {'yr': 69.6, 'sr': 4.04, 'dd': 9.4, 'wm': -3.9, 'exbest': 51.6, 'years': '+22 +43 +57 +163 +87'} | largest daily gap 0.0 
+   weights 2027 mine {'flowc': 44.8, 'lean_two': 35.4, 'vote_new1': 15.8, 'three_new': 9.9, 'engineA': 10.1, 'fresh_d': 38.3} money {'cr': 35.6, 'id': 25.7, 'us': 38.7} | largest gap to accounts.json 0.0
+   colours {'day': 59.4, 'run_day': 8, 'week': 67.1, 'run_week': 5, 'month': 84.7, 'run_month': 2, 'weekday': 60.7, 'weekend': 56.0, 'worst': -3.4, 'on': '2026-09-24'}
+   paid monthly resets {'yr': 68.9, 'sr': 4.07, 'dd': 9.3, 'wm': -4.0, 'exbest': 51.1, 'years': '+23 +43 +55 +161 +85'} | colours {'day': 59.4, 'week': 68.2, 'month': 84.7}
+   without the 2025 year colours {'day': 57.8, 'week': 64.1, 'month': 80.9} | correlations truly halved (.5, not .35) 69.9

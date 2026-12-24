@@ -41,6 +41,8 @@ from lemma.ta.indicators import atr as atr_fn
 # Yahoo's IDX bars run about 10 minutes behind (ui/src/api.ts, live_at), so a stock bar is trusted only this many
 # seconds after it closed, twice that. The trade waits for it, so this delays an exit, never skips it.
 LATE = 1_200
+# The holding limits (cap_days, soft_days) of trades opened before 2026-12-25, whose ledger entry does not carry its own.
+OLD_LIMITS = {"swing": (126, 105), "intraday": (15, 5), "bagger": (None, None)}
 _kept = threading.local()
 
 
@@ -77,8 +79,10 @@ def _dir(ledger: Path) -> Path:
 def freeze(spec_path: str, tf: str, ledger: Path) -> dict[str, Any] | None:
     """What a new trade keeps of its strategy: a copy of its file, the bar size its setup fired on (`tf`), its partials
     and its stop moves. `until` is the close of the last of its bars that was read, `known` is how far its exits have been decided, `todo` what those bars decided but
-    has not been acted on yet, and `done` how many partials were taken. None for an all-coins plan, which has no
-    strategy. Raises when the file is gone or cannot be read: without its strategy's exits the trade would not test it."""
+    has not been acted on yet, `done` how many partials were taken and `limits` the batch tests' holding limits in trading
+    days when it was opened, so a later change of batch.MODES never moves an open trade's exit. None for an all-coins
+    plan, which has no strategy. Raises when the file is gone or cannot be read: without its strategy's exits the trade
+    would not test it."""
     src = ROOT / spec_path
     if src.suffix != ".yaml":
         return None
@@ -98,7 +102,8 @@ def freeze(spec_path: str, tf: str, ledger: Path) -> dict[str, Any] | None:
     man = spec.exit.get("manage") or {}
     be = man.get("breakeven_at_r")
     trail = man.get("trail") or {}
-    return {"file": name, "tf": tf,
+    mode = batch.MODES[trade_kind(spec.raw, spec.timeframe)]
+    return {"file": name, "tf": tf, "limits": [mode["cap_days"], mode["soft_days"]],
             "partials": sorted(([float(x["at_r"]), float(x["pct"])] for x in man.get("partials") or []), key=lambda x: x[0]),
             "breakeven_at_r": None if be is None else float(be),
             "lock": [[float(x["at_r"]), float(x["to_r"])] for x in man.get("lock") or []],
@@ -125,8 +130,9 @@ def _as_tested(spec: StrategySpec, p: dict[str, Any], df: pd.DataFrame) -> Strat
     if p["market"] not in batch.MARKETS:  # no batch tests forex or commodities: its own limits only
         return spec
     mode = trade_kind(spec.raw, spec.timeframe)
+    limits = p["exits"].get("limits") or OLD_LIMITS[mode]
     per_day = 1 if p["exits"]["tf"] == "1d" else batch.bars_per_day(df, batch.MARKETS[p["market"]]["tz"])
-    cap, soft = ((int(batch.MODES[mode][k]) * per_day if batch.MODES[mode][k] else None) for k in ("cap_days", "soft_days"))
+    cap, soft = (int(days) * per_day if days else None for days in limits)
     tested = batch.stock_spec(spec, mode, p["symbol"], cap, None, soft).exit
     return dataclasses.replace(spec, exit=spec.exit | {k: tested[k] for k in ("time_stop_bars", "soft_time_stop_bars")})
 

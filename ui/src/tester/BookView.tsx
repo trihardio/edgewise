@@ -11,6 +11,33 @@ const MARKET = { idx: 'IDX stocks', us: 'US stocks', crypto: 'Crypto', tw: 'Taiw
 const STATE: Record<string, string> = { running: 'Running', waiting: 'Waiting for its first trading day', killed: 'Stopped at its loss limit', unreadable: 'Its account file could not be read' }
 export const stateWord = (s: string) => STATE[s] ?? s
 
+/** Green days, weeks and months so far, beside the share to plan on. */
+function Green({ g }: { g: CodedStrategy['green'] }) {
+  return (
+    <section className="pstrat-block">
+      <h3 className="label">Green days <Info label="About green days">
+        A day, week or month is green when the account ended it higher. One on which nothing moved is left out, and interest on idle money counts as green.
+        {g.plan ? `The plan comes from a study of green days that counts on ${fmtNum(g.plan.a_year, 0)}% a year here, after a cut for luck and hindsight. The warning above can name another figure, and the test itself looked better. ` : ''}
+        A good strategy is green only a little more than half of the time.
+        The count covers the last 90 days the account wrote down.
+      </Info></h3>
+      <dl className="pstrat-green">
+        {(['days', 'weeks', 'months'] as const).map((k) => {
+          const [up, all] = g[k]
+          return (
+            <div key={k}>
+              <dt>{k[0].toUpperCase() + k.slice(1)}</dt>
+              <dd>{g.early ? 'Too early' : all ? <b className="num">{fmtNum((100 * up) / all, 0)}%</b> : 'None yet'}{!g.early && all ? <small className="num"> {up} of {all}</small> : null}</dd>
+              <dd className="mute">{g.plan ? `Plan on ${fmtNum(g.plan[k], 0)}%` : 'No planned figure'}</dd>
+            </div>
+          )
+        })}
+      </dl>
+      {g.early && <p className="side-note mute">It has {g.days[1]} of the {g.need} days it needs before a share says anything.</p>}
+    </section>
+  )
+}
+
 export function BookView({ b, tz }: { b: CodedStrategy; tz: string }) {
   const widest = Math.max(...b.years.map((y) => Math.abs(y.ret_pct)), 1)
   const t = b.tested
@@ -53,6 +80,8 @@ export function BookView({ b, tz }: { b: CodedStrategy; tz: string }) {
           <p className="side-note mute">{t.window}{t.note ? `. ${t.note}` : ''}</p>
         </section>
       </div>
+
+      <Green g={b.green} />
 
       <section className="pstrat-block">
         <h3 className="label">Test return, year by year</h3>

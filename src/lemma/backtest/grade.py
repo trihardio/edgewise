@@ -267,7 +267,7 @@ def rules_key(spec: Any) -> str:
 
 def _stale(j: dict[str, Any]) -> str | None:
     """Why a saved batch no longer describes the strategy as it would be tested today, or None."""
-    from lemma.backtest.batch import stock_spec
+    from lemma.backtest.batch import MODES, stock_spec
     from lemma.backtest.engine import Costs
     from lemma.strategies.spec import load_spec
 
@@ -283,6 +283,10 @@ def _stale(j: dict[str, Any]) -> str | None:
     why = ["costs changed since (" + ", ".join(old) + ")"] if old else []
     if j.get("rules") and j["rules"] != rules_key(spec):
         why.append("the rules changed since")
+    limits, own = MODES.get(j["mode"], {}), spec.exit.get("time_stop_bars")
+    if any(j.get(k) != limits.get(k) for k in ("cap_days", "soft_days")) \
+            and (not own or any(r.get("time_stop_bars") not in (None, own) for r in j.get("rows") or [])):  # own shorter stop: same
+        why.append("the holding limits changed since")
     return " and ".join(why) or None
 
 

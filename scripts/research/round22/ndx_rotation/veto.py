@@ -1,0 +1,9 @@
+"""Inside the ten strongest members (votes r126, r126_21, rm126): does any other fact say which will go on? Best half against worst half of the ten by each fact, next 21 sessions, sampled every 5; t over 21-session blocks; two eras."""
+from sim import *
+g = np.load(D / "feat2.npz"); V = rk("r126") + rk("r126_21") + rk("rm126"); V = np.where(M, V, np.nan); vr = pd.DataFrame(-V).rank(axis=1).values; top = vr <= 10; L = np.cumsum(np.log1p(R), 0); fw = np.full((T, K), np.nan); fw[:T - 22] = np.exp(L[22:] - L[1:T - 21]) - 1; st = np.arange(span(2011, 2011)[0], T - 22, 5); era = yr[st] < 2019; rows = []
+base = np.nanmean(np.where(top[st], fw[st], np.nan), 1); q = np.exp(np.cumsum(np.log1p(qqq))); qf = np.full(T, np.nan); qf[:T - 22] = q[22:] / q[1:T - 21] - 1; print("ten strongest, next 21 sessions over QQQ: %.2f%% and %.2f%%" % (100 * np.nanmean((base - qf[st])[era]), 100 * np.nanmean((base - qf[st])[~era])))
+for src, names in ((f, f["names"]), (g, g["names"])):
+    for k in names:
+        a = np.where(top[st], src[k][st], np.nan); r = pd.DataFrame(a).rank(axis=1, pct=True).values; d = np.nanmean(np.where(r > .5, fw[st], np.nan), 1) - np.nanmean(np.where(r <= .5, fw[st], np.nan), 1); ok = np.isfinite(d); t_ = lambda x: x.mean() / x.std() * (len(x) / 4.2) ** .5 if len(x) > 50 else np.nan
+        miss = np.isnan(a) & top[st]; rows.append((str(k), 100 * d[ok & era].mean() if (ok & era).any() else np.nan, t_(d[ok & era]), 100 * d[ok & ~era].mean(), t_(d[ok & ~era]), t_(d[ok]), miss.sum() / top[st].sum()))
+o = pd.DataFrame(rows, columns="fact a ta b tb t missing".split()).set_index("fact"); o.to_csv(D / "veto.csv"); s = o[(np.sign(o.a) == np.sign(o.b)) & (o.t.abs() > 1.5)].sort_values("t"); print(s.round(2).to_string()); print("facts", len(o), "with |t|>2:", int((o.t.abs() > 2).sum())); log("facts inside the ten strongest", len(o), "best half minus worst half, 21 sessions", "see NOTES")

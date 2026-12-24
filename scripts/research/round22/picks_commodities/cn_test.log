@@ -1,0 +1,89 @@
+all|carry|level                  net  0.72 2x  0.54 |  0.10  2.49 -0.46  1.70 -1.45  0.16 -0.81  2.22 turn 10
+all|carry|a month                net  0.51 2x  0.35 | -0.41  2.06 -0.48  1.53 -1.74 -0.40 -0.64  2.17 turn 7
+all|carry|3 months               net  0.53 2x  0.39 | -0.17  1.86  0.16  1.63 -2.22 -0.37 -0.45  1.97 turn 5
+all|carry|a year                 net  0.60 2x  0.49 | -0.26  1.75  0.49  0.99 -1.01 -0.97 -0.59  2.39 turn 3
+all|carry|over risk              net  0.58 2x  0.39 |  0.04  2.36 -0.39  1.46 -1.66 -0.10 -1.09  2.16 turn 10
+all|carry|less own year          net  0.38 2x  0.16 |  1.50  1.78 -1.60  0.55 -0.17  0.33 -1.13  1.40 turn 12
+all|carry|month less own year    net  0.09 2x -0.11 |  0.76  1.27 -2.08  0.59 -0.56 -0.16 -0.84  1.14 turn 9
+all|carry|change 3 months        net  0.52 2x  0.25 |  1.07  1.59 -0.95  1.43  0.97  0.41 -0.94  0.85 turn 15
+all|carry|less same season       net  0.76 2x  0.57 |  0.64  1.04 -1.10  0.90  0.43  1.81 turn 11
+all|trend|21                     net  0.31 2x  0.08 | -1.01  1.70  0.13 -1.33 -0.70  0.37  1.00  0.88 turn 25
+all|trend|21 over risk           net  0.35 2x  0.11 | -0.87  2.08  0.36 -1.48 -1.06  0.58  1.11  0.66 turn 25
+all|trend|63                     net  0.28 2x  0.11 |  0.31  0.69  0.18  0.59 -0.96 -0.11  0.28  0.79 turn 14
+all|trend|63 over risk           net  0.38 2x  0.20 |  0.49  1.17  0.39  0.46 -1.27  0.12  0.34  0.78 turn 14
+all|trend|126                    net  0.64 2x  0.49 | -0.04  0.94  0.28  0.91 -1.69  1.40  0.72  1.47 turn 10
+all|trend|126 over risk          net  0.64 2x  0.48 |  0.11  1.13  0.38  0.68 -1.86  1.57  0.77  1.33 turn 10
+all|trend|189                    net  0.64 2x  0.50 | -0.03  1.45  0.12  0.76 -2.38  1.08  1.17  1.40 turn 8
+all|trend|189 over risk          net  0.69 2x  0.53 |  0.11  1.49  0.35  0.49 -2.42  1.29  1.32  1.34 turn 9
+all|trend|252                    net  0.83 2x  0.69 | -0.24  2.53  0.08  0.80 -1.35  1.24  1.38  0.99 turn 8
+all|trend|252 over risk          net  0.88 2x  0.73 | -0.09  2.56  0.26  0.53 -1.48  1.54  1.58  0.88 turn 8
+all|trend|252 less last 21       net  0.92 2x  0.78 | -0.25  2.71  0.17  1.23 -1.52  1.06  1.67  1.01 turn 8
+all|trend|near its year high     net  0.96 2x  0.80 |  0.32  1.86  1.01  0.69 -1.59  1.38  1.22  1.52 turn 10
+all|trend|blend                  net  0.53 2x  0.36 | -0.04  1.63  0.14  0.24 -1.66  0.85  0.79  1.16 turn 14
+all|front against next|63        net  0.75 2x  0.51 | -0.56  1.71  0.54  0.78  0.91  1.54  0.33  0.25 turn 14
+all|front against next|126       net  0.95 2x  0.75 | -0.10  1.36  0.37  1.76  0.34  1.41  1.20  0.89 turn 10
+all|front against next|252       net  0.97 2x  0.80 | -0.96  2.81  0.61  1.29 -0.38  1.47  1.48  0.34 turn 7
+all|skew|63                      net -0.06 2x -0.30 |  0.41 -0.40  0.45 -0.53  0.31 -0.11 -0.17 -0.16 turn 14
+all|skew|252                     net  0.18 2x  0.02 | -1.03  0.88  1.02 -0.05 -0.83 -0.46  1.01  0.08 turn 6
+all|calm|vol                     net  0.01 2x -0.15 |  0.35  2.63 -0.09 -1.35 -0.17  0.42 -0.20 -1.26 turn 4
+all|calm|vol change              net -0.88 2x -1.14 | -0.54 -2.06 -0.24 -1.82 -1.44  0.16 -0.48 -0.81 turn 18
+all|reversal|5                   net -0.86 2x -1.26 | -1.34 -1.76 -1.59  0.60  0.57 -1.33 -1.10 -0.66 turn 54
+all|reversal|10                  net -0.78 2x -1.11 | -0.95 -2.02 -1.21  0.78  1.12 -1.36 -0.96 -0.99 turn 42
+all|value|3 years                net -0.85 2x -1.00 |  0.85 -0.28  0.90 -1.01 -2.45 -2.24 turn 6
+all|value|5 years                net -1.09 2x -1.25 | -0.99  0.59 -2.44 -1.49 turn 4
+all|season|5 years               net  0.53 2x  0.22 |  2.27 -1.00 -0.60  1.72  0.68 turn 19
+all|season|10 years              net -0.27 2x -0.58 | -1.02  1.89 -1.45 turn 19
+group|carry|level                net  0.52 2x  0.24 |  1.07  1.03 -1.22  0.93  0.30  0.77 -0.44  1.60 turn 12
+group|carry|a month              net  0.29 2x  0.04 |  0.53  0.34 -1.20  0.78 -0.35 -0.01 -0.38  2.06 turn 9
+group|carry|3 months             net  0.16 2x -0.05 |  0.19 -0.60 -0.50  1.37 -0.61 -0.79  0.10  1.70 turn 6
+group|carry|a year               net  0.18 2x  0.01 | -1.35  0.60  0.20  1.08 -0.27 -0.75 -1.03  1.83 turn 3
+group|carry|over risk            net  0.23 2x -0.07 |  0.99  0.92 -1.01  0.37 -0.11  0.08 -1.23  1.49 turn 12
+group|carry|less own year        net  0.04 2x -0.31 |  1.98  0.97 -2.31 -0.66  0.68  0.43 -1.49  1.07 turn 14
+group|carry|month less own year  net -0.08 2x -0.37 |  1.30  0.02 -1.92 -0.41 -0.02 -0.33 -1.16  1.91 turn 10
+group|carry|change 3 months      net  0.38 2x -0.02 |  0.28  1.56 -1.09  0.65  1.23  1.62 -0.84 -0.29 turn 17
+group|carry|less same season     net  0.16 2x -0.16 | -0.31  0.15 -0.49  1.02 -0.72  0.87 turn 14
+group|trend|21                   net  0.22 2x -0.17 | -0.30  1.60  0.69 -1.45  0.23  0.76  0.29 -0.54 turn 26
+group|trend|21 over risk         net  0.32 2x -0.08 | -0.09  2.03  0.84 -1.47 -0.24  1.34  0.24 -0.71 turn 26
+group|trend|63                   net  0.16 2x -0.11 |  0.38  0.21  0.61  0.40 -0.58  0.66 -0.77  0.25 turn 15
+group|trend|63 over risk         net  0.22 2x -0.06 |  0.65  0.64  1.00 -0.18 -0.70  0.98 -1.06  0.08 turn 15
+group|trend|126                  net  0.10 2x -0.14 |  0.06 -0.09  0.15  0.75 -1.20  0.71 -0.92  1.00 turn 11
+group|trend|126 over risk        net  0.19 2x -0.05 |  0.19  0.20  0.60  0.36 -1.39  0.81 -0.87  1.05 turn 11
+group|trend|189                  net  0.11 2x -0.12 |  0.04  0.57 -0.07  0.47 -1.99  0.66 -0.38  0.94 turn 10
+group|trend|189 over risk        net  0.30 2x  0.07 |  0.23  0.52  0.63  0.28 -1.78  1.07 -0.35  1.01 turn 10
+group|trend|252                  net  0.42 2x  0.20 | -0.15  1.51  0.20  0.21 -0.73  0.50  0.23  0.93 turn 9
+group|trend|252 over risk        net  0.49 2x  0.26 | -0.09  1.14  0.80 -0.05 -0.69  1.02  0.28  0.81 turn 9
+group|trend|252 less last 21     net  0.38 2x  0.15 | -0.57  0.90 -0.05  0.76 -1.07 -0.03  0.28  1.82 turn 9
+group|trend|near its year high   net  0.62 2x  0.37 | -0.12  0.88  1.73  0.52 -1.53  0.78  0.45  1.09 turn 12
+group|trend|blend                net  0.28 2x  0.01 |  0.30  1.03  0.57  0.15 -1.08  0.78 -0.44  0.48 turn 15
+group|front against next|63      net  0.46 2x  0.12 | -1.29  1.06  0.39  0.17  0.85  1.63 -0.19  0.22 turn 16
+group|front against next|126     net  0.63 2x  0.33 | -0.66  0.92  0.43  0.62  0.31  1.49  0.39  0.79 turn 11
+group|front against next|252     net  0.79 2x  0.54 | -0.60  1.70  1.12  0.55  0.44  1.19  0.80  0.46 turn 9
+group|skew|63                    net  0.10 2x -0.26 | -0.02 -0.35  0.76 -0.55  0.02 -0.19  0.77  0.24 turn 15
+group|skew|252                   net  0.22 2x -0.03 | -0.54  1.65  1.13 -0.66 -0.90 -0.36  0.08  0.41 turn 7
+group|calm|vol                   net  0.58 2x  0.34 | -0.01  2.78  2.13 -1.47 -0.08  0.51 -0.46  0.39 turn 5
+group|calm|vol change            net -0.64 2x -1.06 | -1.35 -2.09  0.45 -1.11 -1.34  0.90 -0.12 -0.81 turn 19
+group|reversal|5                 net -1.18 2x -1.83 | -0.59 -2.25 -2.07  0.39 -0.53 -1.86 -1.42 -0.52 turn 56
+group|reversal|10                net -0.96 2x -1.51 | -0.57 -2.62 -1.93  0.87  0.06 -1.79 -1.19  0.08 turn 43
+group|value|3 years              net -0.07 2x -0.30 |  1.72  1.28  0.36 -0.61 -1.46 -1.48 turn 7
+group|value|5 years              net -0.05 2x -0.30 |  0.98  1.73 -1.32 -0.93 turn 5
+group|season|5 years             net  0.40 2x -0.05 |  0.34 -0.06  0.10  1.61  0.10 turn 19
+group|season|10 years            net -0.30 2x -0.75 | -0.29  1.03 -1.40 turn 18
+own|trend 21                     net  0.69 2x  0.53 | -0.92  2.26  0.35  0.21 -0.21  0.63  1.04  0.95 turn 26
+own|trend 63                     net  0.43 2x  0.32 |  0.04  1.46  1.33  0.42 -0.70 -0.10 -0.11  0.29 turn 15
+own|trend 126                    net  0.48 2x  0.37 | -0.20  1.52  1.40 -0.19 -2.41  0.42  0.51  1.13 turn 11
+own|trend 252                    net  0.65 2x  0.56 | -0.04  1.89  1.35  0.38 -0.78  0.28  1.26 -0.17 turn 8
+own|trend blend                  net  0.69 2x  0.58 | -0.17  2.07  1.42  0.24 -1.09  0.35  0.80  0.61 turn 14
+own|averages 8 32                net  0.74 2x  0.62 | -0.63  2.05  0.71  0.39 -0.28  0.47  0.97  1.05 turn 20
+own|averages 16 64               net  0.63 2x  0.54 | -0.72  1.86  0.99  0.37 -0.59  0.32  0.56  0.89 turn 12
+own|averages 32 128              net  0.58 2x  0.49 | -0.69  1.58  1.37  0.04 -1.37  0.18  0.90  0.93 turn 7
+own|averages 64 256              net  0.63 2x  0.56 | -0.42  1.37  1.46  0.31 -2.13  0.52  1.35  0.63 turn 4
+own|channel 20                   net  0.48 2x  0.28 | -0.27  2.48  0.64 -0.17 -0.63  0.10  0.66  0.45 turn 29
+own|channel 50                   net  0.84 2x  0.71 | -0.59  2.25  0.79  0.61 -0.28  0.54  0.84  1.27 turn 17
+own|channel 100                  net  0.65 2x  0.54 | -1.12  2.20  1.32  0.23 -0.99  0.28  0.21  1.18 turn 11
+own|channel 250                  net  0.81 2x  0.72 | -0.21  2.16  1.50  0.32 -1.29  0.62  1.11  0.77 turn 6
+own|carry                        net  0.41 2x  0.29 |  0.09  2.70  0.26  0.75 -0.78 -0.74 -0.98  0.86 turn 8
+own|carry a year                 net  0.44 2x  0.34 |  0.25  0.35  0.88  0.93 -0.37 -0.57 -0.92  2.19 turn 3
+own|carry less own year          net  0.10 2x -0.06 |  0.02  2.63 -0.94  0.40 -0.17 -0.57 -1.44 -0.10 turn 9
+own|carry less same season       net  0.25 2x  0.11 | -0.19  0.91 -0.53  0.19  0.20  0.44 turn 9
+own|trend and carry agree        net  0.09 2x  0.00 |  0.74  0.54 -1.31  0.23  0.63 -0.40 turn 11
+own|group trend 126              net  0.35 2x  0.25 | -0.92  1.62  1.43 -0.29 -2.64 -0.09  1.04  0.54 turn 10

@@ -6,6 +6,8 @@ import { api, ApiError, useQuery, type Grade, type Meta, type MoverRow, type Sca
 import { Dialog } from '../chart/Dialog'
 import { Collapse, Info, Notice, Segmented, Term } from '../components/ui'
 import { fmtNum, fmtPrice, tickerOf } from '../lib/format'
+import { pickRank } from '../lib/pickrank'
+import { RankCell, RankHead, RankWhy } from './Ranking'
 import { sizeText } from './sizetest'
 import { openSetup } from '../chart/openSetup'
 import { setState, useStore, type ScanFocus } from '../lib/store'
@@ -85,8 +87,8 @@ function GradeBox({ grade, label }: { grade: Grade | null; label: string }) {
 const WATCH = 'Watch only, no tested edge'
 
 /** One setup: a line that reads at a glance, and its whole reasoning opening under it. */
-function Row({ r, onChart, onLimitChart, focused, paper, jobId, tz }: {
-  r: ScanRow; onChart: () => void; onLimitChart: () => void; focused?: boolean; paper: PaperOpen; jobId: string | null; tz: string
+function Row({ r, ranked, onChart, onLimitChart, focused, paper, jobId, tz }: {
+  r: ScanRow; ranked: boolean; onChart: () => void; onLimitChart: () => void; focused?: boolean; paper: PaperOpen; jobId: string | null; tz: string
 }) {
   const tgt = r.plan.targets[r.plan.targets.length - 1]
   const agree = Object.entries(r.flags).filter(([, v]) => v).map(([k]) => FLAGS[k] ?? k)
@@ -102,6 +104,7 @@ function Row({ r, onChart, onLimitChart, focused, paper, jobId, tz }: {
     <>
       <tr ref={ref} className="scn-row" data-focus={focused || undefined} data-open={open} data-lim={lim ? true : undefined} onClick={press}>
         <td><GradeBox grade={r.grade} label="Trade grade" /></td>
+        {ranked ? <RankCell r={r} /> : null}
         <th scope="row" className="scn-left">
           <button type="button" className="scn-name" aria-expanded={open} title="Show why" onClick={() => setOpen(!open)}>
             <ChevronRight size={14} strokeWidth={1.8} aria-hidden="true" /><b>{tickerOf(r.symbol)}</b>
@@ -115,7 +118,7 @@ function Row({ r, onChart, onLimitChart, focused, paper, jobId, tz }: {
           <span className="scn-sub scn-riskword" data-risk={r.risk}>{r.risk} risk</span>
         </td>
         <td className="scn-left">
-          {r.fired ? <b>Entry fired</b> : <span>Setting up</span>} <span className="mute num">{r.met} of {r.total} rules</span>
+          {r.fired ? <b className="scn-fired">Entry fired</b> : <span>Setting up</span>} <span className="mute num">{r.met} of {r.total} rules</span>
           {r.missing.length ? <span className="scn-sub" title={r.missing.join('; ')}>needs {r.missing[0]}</span> : null}
           {r.watch_only ? <span className="scn-tag">{WATCH}</span> : null}
           <SizeNote t={r.size_test} />
@@ -139,9 +142,9 @@ function Row({ r, onChart, onLimitChart, focused, paper, jobId, tz }: {
           </button>
         </td>
       </tr>
-      {lim ? <SetupLimit r={r} p={lim} tz={tz} paper={paper} jobId={jobId} onChart={onLimitChart} /> : null}
+      {lim ? <SetupLimit r={r} p={lim} ranked={ranked} tz={tz} paper={paper} jobId={jobId} onChart={onLimitChart} /> : null}
       <tr className="scn-detail">
-        <td colSpan={10}>
+        <td colSpan={ranked ? 11 : 10}>
           <Collapse open={open}>
             <div className="scn-why selectable">
               <section>
@@ -150,6 +153,7 @@ function Row({ r, onChart, onLimitChart, focused, paper, jobId, tz }: {
                 <p>Chart checks that agree: {agree.length ? agree.join(', ') : 'none'}.{r.pump ? ` Pump flag: ${r.pump}.` : ''}</p>
                 {r.why.length ? <p className="scn-cap">{r.why.join('. ')}.</p> : null}
               </section>
+              <RankWhy r={r} />
               <section>
                 <h4>The strategy</h4>
                 <p>{r.strategy}, on {r.tf} bars. Backtest grade {r.strategy_grade ?? 'none'}.</p>
@@ -190,6 +194,7 @@ function TodayView({ data, error, meta, onChart, day, paper }: {
   const hm = (t: number) => new Date(t * 1000).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: meta.display_timezone })
   if (!data.runs.length) return <p className="scn-empty mute">{day === 'today' ? 'No scan of this market and kind has run today. Press Run, or watch it from the bell.' : 'No scan of this market and kind ran yesterday.'}</p>
   const last = data.runs[data.runs.length - 1]
+  const ranked = data.rows.some((r) => pickRank(r))
   return (
     <>
       <p className="scn-note">
@@ -204,7 +209,7 @@ function TodayView({ data, error, meta, onChart, day, paper }: {
           <table className="scn-table">
             <thead>
               <tr>
-                <th scope="col">Grade</th><th scope="col" className="scn-left">Symbol</th><th scope="col">Side</th>
+                <th scope="col">Grade</th>{ranked ? <RankHead coins={data.rows.some((r) => r.coin_rank)} /> : null}<th scope="col" className="scn-left">Symbol</th><th scope="col">Side</th>
                 <th scope="col" className="scn-left">Strategy</th><th scope="col" className="scn-left">Status</th>
                 <th scope="col" className="scn-left">Now</th><th scope="col">First seen</th><th scope="col">Last seen</th>
                 <th scope="col">Scans</th><th scope="col"><span className="sr-only">Paper trade and chart</span></th>
@@ -214,6 +219,7 @@ function TodayView({ data, error, meta, onChart, day, paper }: {
               {data.rows.map((r) => (
                 <tr key={`${r.symbol}:${r.spec}:${r.side}`} data-gone={!r.listed_now || undefined}>
                   <td><GradeBox grade={r.grade} label="Trade grade" /></td>
+                  {ranked ? <RankCell r={r} /> : null}
                   <th scope="row" className="scn-left">
                     <b>{tickerOf(r.symbol)}</b><VenueLogos venues={r.venues} symbol={r.symbol} />
                     {r.name && !tickerOf(r.symbol).startsWith(r.name) ? <span className="scn-sub">{r.name}</span> : null}
@@ -226,7 +232,7 @@ function TodayView({ data, error, meta, onChart, day, paper }: {
                     <SizeNote t={r.size_test} />
                   </td>
                   <td className="scn-left">
-                    {r.fired ? <b>Entry fired</b> : <span>Setting up, {r.met} of {r.total}</span>}
+                    {r.fired ? <b className="scn-fired">Entry fired</b> : <span>Setting up, {r.met} of {r.total}</span>}
                     {!r.fired && r.ever_fired ? <span className="scn-sub">fired earlier {day === 'today' ? 'today' : 'that day'}</span> : null}
                   </td>
                   <td className="scn-left">{r.listed_now ? 'Listed' : <span className="mute">Gone</span>}</td>
@@ -331,6 +337,7 @@ export function ScanDialog({ open, onClose, meta, focus }: {
   }
 
   const res = job?.status === 'done' ? job.result : undefined
+  const said = res?.stock_order ?? res?.coin_order, order = said?.day ? said : undefined // without a day no row has a place
   const isFocus = (r: ScanRow) => Boolean(focus && r.symbol === focus.symbol && r.spec === focus.spec && r.side === focus.side)
   const focusGone = Boolean(focus && res && focus.market === market && !res.rows.some(isFocus))
   const chartFocus = () => {
@@ -394,7 +401,7 @@ export function ScanDialog({ open, onClose, meta, focus }: {
                 {res.watch_why ? `${res.watch_why} These rows never ring the bell. ` : ''}{res.what}, {res.scanned} symbols, as of {asOf}. A row needs at least {fmtNum(res.min_share * 100, 0)}% of a
                 strategy's entry rules and confluences. Strategies: {res.strategies.map((s) => `${s.name} (${s.tf}, grade ${s.grade ?? 'none'}${s.watch ? ', retired, watch only' : ''})`).join('; ') || 'none'}.
                 {res.errors.length ? ` ${res.errors.length} symbols or rules could not be read: ${res.errors.slice(0, 3).join('; ')}.` : ''}
-                {' '}The trade grade is capped one letter above the strategy's backtest grade; risk comes from the stop distance, volatility, liquidity, the strategy's grade and pump flags.
+                {' '}The trade grade is capped one letter above the strategy's backtest grade; risk comes from the stop distance, volatility, liquidity, the strategy's grade and pump flags. {said?.note}
               </Info>
             </p>
             {!res.strategies.length || res.watch_only ? ( // nothing live for this kind: one click to the kind that has strategies
@@ -416,7 +423,7 @@ export function ScanDialog({ open, onClose, meta, focus }: {
                 <table className="scn-table">
                   <thead>
                     <tr>
-                      <th scope="col"><Term k="grade">Grade</Term></th><th scope="col" className="scn-left">Symbol and strategy</th>
+                      <th scope="col"><Term k="grade">Grade</Term></th>{order ? <RankHead note={order.note} coins={!!res.coin_order} /> : null}<th scope="col" className="scn-left">Symbol and strategy</th>
                       <th scope="col" className="scn-left">Side</th><th scope="col" className="scn-left">Rules</th><th scope="col">Entry</th>
                       <th scope="col"><Term k="stop">Stop</Term></th><th scope="col"><Term k="target">Target</Term></th>
                       <th scope="col"><Term k="rr">R:R</Term></th><th scope="col" className="scn-left scn-wide">Time to target</th>
@@ -429,7 +436,7 @@ export function ScanDialog({ open, onClose, meta, focus }: {
                         openSetup(r.symbol, { tf: meta.timeframes.includes(r.tf) ? r.tf : undefined, plan: { side: r.side, entry: pl.entry, stop: pl.stop, targets: pl.targets } })
                         onClose()
                       }
-                      return <Row key={`${r.symbol}:${r.spec}:${r.side}`} r={r} focused={isFocus(r)} paper={paper} jobId={job?.job_id ?? null} tz={meta.display_timezone}
+                      return <Row key={`${r.symbol}:${r.spec}:${r.side}`} r={r} ranked={!!order} focused={isFocus(r)} paper={paper} jobId={job?.job_id ?? null} tz={meta.display_timezone}
                         onChart={() => chart(r.plan)} onLimitChart={() => { if (r.plan.limit) chart(r.plan.limit) }} />
                     })}
                   </tbody>

@@ -1,0 +1,36 @@
+Round 22 lead, 24 Dec: no LSE Data downloads until 08:00 local on 25 December (reset is 00:00 UTC = 08:00 here, not 07:00). Rows left today belong to lab ndx_stocks_in_play, up to 4.5M; leave 0.35M for the app.
+ndx_stocks_in_play: write the day-picking rule in NOTES.md before downloading; check minutes against daily bars by year first; if rows run short, take a random part of the picked days in every year. NQ, ES, FX minutes 2017-2026 are on disk: data/cache/lit_amd/raw/.
+All labs: write scratch files only in your own lab folder (x.xml and run_dummy landed in the project root), and update NOTES.md often: the Mac is on battery and may stop.
+All labs: no home-folder path in any file in the repo (public; the release check refuses it): use Path(__file__).resolve().parents[n] or paths relative to the project. x.xml and run_dummy were moved out of the project root.
+paper_gap, us_books_2: Winter Shield and Snapback Shield (src/lemma/forwardtest/us_shield.py) were repaired in commit 58a0c90 and run since 15:36: read that version.
+IDX labs: read idx_dead/NOTES.md. The old IDX table does hold the companies that died from 2020 on; the hole is before 2020 (130 of 672 names). Repaired table: idx_dead.
+All labs and reviewers: the Claude plan's 5-hour limit cut everyone off from 17:12 to 17:20 and will probably do so again between 19:00 and 22:20. After every result write the number and the next step to NOTES.md, and finish the best idea before you start a new one.
+All labs: one job of 2.9 GB (sure_calls s5_us.py) blocked everyone from 17:38 to about 18:17. A job over 1 GB must be split before it is queued: one horizon or one year a job, float32, only the columns needed, results saved per part. sure_calls: this counts for your next models too.
+US labs and reviewers (us_books_2, nasdaq_small, ndx_*, paper_gap): Yahoo's open of a US stock is the first trade of the day, not the opening auction, and flatters picks at the open. See ndx_stocks_in_play/NOTES.md, 18:00. Test fills at the auction price or minutes later.
+IDX reviewers: the IDX table changes from Yahoo's split-adjusted prices to the exchange's own on 2 January 2020 (82 of 657 stocks change scale by over 20%), and again at every split. Count holdings in adjusted units (review_picks_idx/report.md).
+frozen rule, 5 Aug to 23 Dec                 bets   402 days  90 win 67.2 cost 0.57 +10.60c a bet, day t +4.2 | 8:+8.0(91) 9:+17.0(96) 10:+2.7(48) 11:+9.6(90) 12:+11.8(77)
+   an hour later                             bets   291 days  79 win 63.9 cost 0.61 +2.96c a bet, day t +1.1 | 8:+2.0(81) 9:+8.0(95) 10:-2.8(42) 11:-1.0(45) 12:+3.5(28)
+   3c worse                                  bets   330 days  90 win 64.5 cost 0.55 +9.50c a bet, day t +3.4 | 8:+8.3(79) 9:+18.0(75) 10:-0.9(36) 11:+6.7(83) 12:+10.7(57)
+   by cost                                   bets   402 days  90 win 67.2 cost 0.57 +10.60c a bet, day t +4.2 | (0.0, 0.2]:+9.4(83) (0.2, 0.4]:+13.5(47) (0.4, 0.6]:+13.0(57) (0.6, 0.8]:+12.1(70) (0.8, 0.9]:+9.1(95) (0.9, 1.0]:+7.9(50)
+   23 December alone (fresh) bets 3
+   fee charged twice                         bets   402 days  90 win 67.2 cost 0.57 +9.55c a bet, day t +3.8
+contracts others took in the 2 hours after, at our price or better: median 0.0 share with none 0.7 mean 27 | median by month {8: 0.01, 9: 0.0, 10: 0.0, 11: 0.0, 12: 0.0}
+   bets where somebody did trade there       bets   117 days  56 win 78.6 cost 0.66 +13.05c a bet, day t +3.4
+   bets where nobody did                     bets   282 days  84 win 63.1 cost 0.53 +9.90c a bet, day t +3.2
+50 dollars a bet, 100 contracts at most        $ +3456 on 1000, 101 days, bets 402, a year at this pace +862%, Sharpe 5.9, worst fall 27.1%, green days 56% (of days with a bet 63%), weeks 71%, months 100%, worst day -13.7%, stake a day $ 155 | months [484, 1513, 70, 719, 669]
+25 contracts at most                           $ +1065 on 1000, 101 days, bets 402, a year at this pace +266%, Sharpe 6.6, worst fall 7.9%, green days 60% (of days with a bet 68%), weeks 76%, months 100%, worst day -4.8%, stake a day $ 56 | months [181, 408, 32, 216, 227]
+only what others took afterwards               $ +535 on 1000, 101 days, bets 117, a year at this pace +134%, Sharpe 3.2, worst fall 14.5%, green days 43% (of days with a bet 77%), weeks 62%, months 80%, worst day -14.5%, stake a day $ 24 | months [301, 96, -1, 90, 50]
+an hour later                                  $ +610 on 1000, 101 days, bets 291, a year at this pace +152%, Sharpe 1.4, worst fall 33.9%, green days 46% (of days with a bet 58%), weeks 67%, months 80%, worst day -13.4%, stake a day $ 114 | months [24, 629, -105, 23, 39]
+3c worse                                       $ +2548 on 1000, 101 days, bets 330, a year at this pace +636%, Sharpe 4.7, worst fall 27.6%, green days 56% (of days with a bet 63%), weeks 71%, months 80%, worst day -14.0%, stake a day $ 127 | months [442, 1271, -89, 470, 454]
+fee twice                                      $ +3114 on 1000, 101 days, bets 402, a year at this pace +777%, Sharpe 5.4, worst fall 28.3%, green days 56% (of days with a bet 63%), weeks 71%, months 100%, worst day -14.1%, stake a day $ 155 | months [419, 1435, 34, 636, 591]
+blend weights at the end [ 0.6   0.84 -0.35] | log loss quote 0.281 copper 0.223 blend 0.214
+blend edge 0.03                              bets   347 days  72 win 85.0 cost 0.73 +11.98c a bet, day t +5.0
+   an hour later                             bets   230 days  67 win 87.4 cost 0.81 +6.72c a bet, day t +2.9
+   copper alone, same rows, edge 0.03        bets   358 days  73 win 68.2 cost 0.58 +9.66c a bet, day t +3.7
+blend edge 0.05                              bets   284 days  71 win 83.8 cost 0.70 +13.51c a bet, day t +4.9
+   an hour later                             bets   185 days  60 win 85.9 cost 0.78 +7.53c a bet, day t +2.8
+   copper alone, same rows, edge 0.05        bets   301 days  73 win 67.1 cost 0.56 +11.27c a bet, day t +3.7
+blend edge 0.1                               bets   180 days  65 win 80.0 cost 0.65 +14.89c a bet, day t +3.7
+   an hour later                             bets   109 days  53 win 78.9 cost 0.76 +2.53c a bet, day t +0.6
+   copper alone, same rows, edge 0.1         bets   214 days  69 win 61.7 cost 0.48 +14.15c a bet, day t +3.6
+copper paths of other days, 100 draws: mean -7.8 c, best -3.6 c, real 10.6 c, draws above it 0

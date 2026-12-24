@@ -20,12 +20,13 @@ import yaml
 
 from lemma.core import fcntl_compat as fcntl  # Windows too (D-203)
 from lemma.core.jsonsafe import sanitize
-from lemma.screener import CACHE
+from lemma.screener import CACHE, coin_rank, idx_order
 
 DIR = CACHE / "today"
 KEEP_DAYS = 2
 ROW_KEYS = ("symbol", "name", "side", "strategy", "spec", "strategy_grade", "tf", "fired", "met", "total", "grade",
-            "risk", "rr", "venues", "watch_only", "size_test", "missing", "flags", "why", "hold")  # the last four: forwardtest/setups.py
+            "risk", "rr", "venues", "watch_only", "size_test", "coin_rank", "missing", "flags", "why", "hold",  # these four: forwardtest/setups.py
+            "stock_rank")  # IDX swing: idx_order.py
 PLAN_KEYS = ("entry", "stop", "targets", "tps", "manage", "target_note", "limit",
              "entry_stop")  # a buy-stop strategy's order: without it a logged row would be placed at market
 
@@ -91,7 +92,7 @@ def summary(market: str, kind: str, venue: str | None = None, now: float | None 
             s |= {**row, "last": r["t"], "times": s["times"] + 1, "ever_fired": s["ever_fired"] or bool(row.get("fired"))}
     latest = {f"{x['symbol']}|{x['spec']}|{x['side']}" for x in runs[-1]["rows"]} if runs else set()
     rows = [s | {"listed_now": k in latest} for k, s in seen.items()]
-    rows.sort(key=lambda s: (not s["listed_now"], -s["last"], "ABCDF".find(s.get("grade") or "F")))
+    rows.sort(key=lambda s: (not s["listed_now"], -s["last"], idx_order.place(s), coin_rank.place(s), "ABCDF".find(s.get("grade") or "F")))
     return {"day": day, "timezone": str(_tz()), "market": market, "kind": kind, "venue": venue if market == "crypto" else None,
             "runs": [{k: r.get(k) for k in ("t", "job_id", "strategies", "matches", "partial")} for r in runs],
             "rows": rows}

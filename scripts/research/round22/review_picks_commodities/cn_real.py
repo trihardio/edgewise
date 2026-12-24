@@ -1,0 +1,9 @@
+"""Are the Sina prices real? Weekly correlation of my Chinese returns with Western prices of the same goods, by year; share of days a held contract could not trade; result by half and by later start of data."""
+import numpy as np, pandas as pd
+from pathlib import Path
+from sim import *; from w_full import full
+H = Path(__file__).resolve().parent; D = pd.read_pickle(H / "data/cn_facts.pkl"); r = D["r"]; w = full()[0]; k = lambda z: (1 + z.fillna(0)).resample("W-WED").prod() - 1; a, b = k(r), k(w)
+for c, e in dict(AU="GOLD", AG="SILVER", CU="COPPER", SC="CRUDE_W", SR="SUGAR11", CF="COTTON2", M="SOYMEAL", Y="SOYOIL").items(): print(c, e, {y: round(float(a[c][str(y)].corr(b[e][str(y)])), 2) for y in range(2019, 2027)})
+L = (D["lock"] & D["ok"]).astype(int).loc["2019-07":]; D["ok"] = D["ok"].astype(int).loc["2019-07":]; print("share of product-days that cannot trade", (L.sum(axis=1).groupby(L.index.year).sum() / D["ok"].sum(axis=1).groupby(L.index.year).sum()).round(4).to_dict())
+y = pd.read_csv(H / "returns_china_rebuilt.csv", index_col=0, parse_dates=True).ret; print("t-value", round(sharpe(y) * (len(y) / 252) ** .5, 2), "since 2021", round(sharpe(y["2021":]), 2), "green days/weeks/months", [round(100 * float((g[g != 0] > 0).mean())) for g in (y, y.resample("W").sum(), y.resample("ME").sum())], "worst day", round(100 * y.min(), 2))
+m = pd.read_csv(H / "returns_west_mix_no_curve_rebuilt.csv", index_col=0, parse_dates=True).ret; print("mix green", [round(100 * float((g[g != 0] > 0).mean())) for g in (m, m.resample("W").sum(), m.resample("ME").sum())], "worst day", round(100 * m.min(), 2), "t since 2010", round(sharpe(m["2010":]) * 17 ** .5, 2)); j = pd.concat([y, m], axis=1).dropna(); print("mix with China daily corr", round(j.corr().iloc[0, 1], 2), "both at 1x", stats(j.sum(axis=1))[0])

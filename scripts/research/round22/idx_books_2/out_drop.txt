@@ -1,0 +1,46 @@
+IDX labs: read idx_dead/NOTES.md. The old IDX table does hold the companies that died from 2020 on; the hole is before 2020 (130 of 672 names). Repaired table: idx_dead.
+lab base, band 2%                   42.6% Sh 2.64 DD 18.4 | 32 66 17 12 -3 93 28 8 20 21 186 21 14 32 308 25
+  10-session return under -5%: sell -0.40 (34.1%)  no add -0.01 (42.4%)  flagged 8%
+  10-session return under +0%: sell -0.92 (24.5%)  no add -0.02 (42.5%)  flagged 27%
+  10-session return under +5%: sell -1.13 (19.1%)  no add +0.10 (46.2%)  flagged 59%
+  10-session return under +10%: sell -1.18 (16.5%)  no add +0.16 (47.6%)  flagged 75%
+  20-session return under -5%: sell -0.21 (38.3%)  no add -0.01 (42.5%)  flagged 5%
+  20-session return under +0%: sell -0.43 (34.8%)  no add -0.02 (42.5%)  flagged 17%
+  20-session return under +5%: sell -0.64 (30.0%)  no add +0.04 (44.4%)  flagged 39%
+  20-session return under +10%: sell -0.62 (28.4%)  no add +0.09 (46.1%)  flagged 55%
+  40-session return under -5%: sell -0.09 (41.0%)  no add -0.03 (41.9%)  flagged 3%
+  40-session return under +0%: sell -0.17 (39.5%)  no add -0.01 (42.6%)  flagged 8%
+  40-session return under +5%: sell -0.29 (37.6%)  no add -0.00 (43.0%)  flagged 20%
+  40-session return under +10%: sell -0.42 (34.8%)  no add +0.02 (44.1%)  flagged 32%
+chosen each January                 46.9% Sh 2.76 DD 20.2 | dSh +0.14 eq.risk  44.6% | 25 20 4 114 27 11 27 20 212 24 12 32 319 23
+   picks [(10, 0.1, 'no add'), (10, 0.1, 'no add'), (10, 0.1, 'no add'), (10, 0.1, 'no add'), (10, 0.1, 'no add'), (10, 0.1, 'no add'), (10, 0.1, 'no add'), (10, 0.1, 'no add'), (10, 0.1, 'no add'), (10, 0.1, 'no add'), (10, 0.1, 'no add'), (10, 0.1, 'no add'), (10, 0.1, 'no add'), (10, 0.1, 'no add')]
+average of all, sell                31.4% Sh 2.23 DD 18.8 | dSh -0.40 eq.risk  34.9% | 18 43 9 5 -2 76 17 2 7 13 159 13 10 23 260 15
+average of all, no add              43.8% Sh 2.67 DD 18.7 | dSh +0.03 eq.risk  43.3% | 33 66 20 16 -2 100 28 10 21 20 190 22 14 33 306 26
+  another stock's strength, no add: -0.08 sd 0.06 best +0.01
+  mgmt notice within 20: weight x1.5 +0.01, x2 +0.08; other companies' notices -0.02 sd 0.09 best +0.13
+  mgmt notice within 60: weight x1.5 +0.08, x2 -0.01; other companies' notices -0.06 sd 0.07 best +0.03
+  board notice within 20: weight x1.5 +0.02, x2 +0.04; other companies' notices -0.02 sd 0.05 best +0.07
+  board notice within 60: weight x1.5 +0.00, x2 -0.00; other companies' notices -0.02 sd 0.05 best +0.05
+IDX labs: read idx_dead/NOTES.md. The old IDX table does hold the companies that died from 2020 on; the hole is before 2020 (130 of 672 names). Repaired table: idx_dead.
+mix base, band 2%                   41.2% Sh 2.64 DD 16.2 | 26 53 22 17 -2 94 20 7 18 27 156 22 18 34 265 36
+  10-session return under -5%: sell -0.35 (33.7%)  no add -0.02 (41.0%)  flagged 7%
+  10-session return under +0%: sell -0.89 (24.2%)  no add -0.02 (41.1%)  flagged 26%
+  10-session return under +5%: sell -1.16 (17.9%)  no add +0.16 (45.8%)  flagged 59%
+  10-session return under +10%: sell -1.18 (15.8%)  no add +0.17 (46.3%)  flagged 75%
+  20-session return under -5%: sell -0.17 (37.8%)  no add -0.00 (41.2%)  flagged 5%
+  20-session return under +0%: sell -0.42 (33.4%)  no add +0.00 (41.5%)  flagged 16%
+  20-session return under +5%: sell -0.63 (29.1%)  no add +0.12 (44.4%)  flagged 38%
+  20-session return under +10%: sell -0.56 (28.3%)  no add +0.14 (45.6%)  flagged 54%
+  40-session return under -5%: sell -0.08 (39.8%)  no add +0.00 (41.3%)  flagged 2%
+  40-session return under +0%: sell -0.12 (39.2%)  no add +0.00 (41.4%)  flagged 7%
+  40-session return under +5%: sell -0.29 (36.4%)  no add +0.06 (43.0%)  flagged 19%
+  40-session return under +10%: sell -0.33 (35.5%)  no add +0.07 (43.5%)  flagged 30%
+chosen each January                 46.5% Sh 2.82 DD 16.3 | dSh +0.14 eq.risk  44.2% | 22 26 5 103 27 13 21 26 177 20 21 38 284 35
+   picks [(10, 0.05, 'no add'), (10, 0.1, 'no add'), (10, 0.1, 'no add'), (10, 0.1, 'no add'), (10, 0.1, 'no add'), (10, 0.1, 'no add'), (10, 0.1, 'no add'), (10, 0.1, 'no add'), (10, 0.1, 'no add'), (10, 0.1, 'no add'), (10, 0.1, 'no add'), (10, 0.1, 'no add'), (10, 0.1, 'no add'), (10, 0.1, 'no add')]
+average of all, sell                30.8% Sh 2.27 DD 14.2 | dSh -0.36 eq.risk  34.5% | 13 36 9 10 -2 72 17 4 5 17 137 15 14 24 223 25
+average of all, no add              43.0% Sh 2.70 DD 16.0 | dSh +0.06 eq.risk  42.4% | 26 55 22 21 -0 96 23 10 18 26 164 23 19 36 273 35
+  another stock's strength, no add: -0.05 sd 0.04 best +0.03
+  mgmt notice within 20: weight x1.5 +0.01, x2 +0.05; other companies' notices +0.00 sd 0.06 best +0.12
+  mgmt notice within 60: weight x1.5 +0.04, x2 +0.04; other companies' notices -0.02 sd 0.10 best +0.17
+  board notice within 20: weight x1.5 +0.01, x2 +0.01; other companies' notices -0.01 sd 0.03 best +0.06
+  board notice within 60: weight x1.5 -0.03, x2 +0.01; other companies' notices +0.03 sd 0.05 best +0.13

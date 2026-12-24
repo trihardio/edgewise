@@ -13,6 +13,8 @@ import { ago, fmtClock, fmtPct, fmtPrice, fmtSigned, marketOf, priceDecimals, ti
 import { handOff } from '../lib/handoff'
 import { setState } from '../lib/store'
 import { EpsChart, Gauge, PerfTiles, SeasonalChart } from './DetailsCharts'
+import { DoNotHold } from './DoNotHold'
+import { PriceFloor } from './PriceFloor'
 import { Collapse, Skeleton, usePresence } from './ui'
 import './symbol-details.css'
 
@@ -218,6 +220,8 @@ export function SymbolDetails({ meta, symbol, quote, listed }: { meta: Meta; sym
           {updated && <span className="mute">· Last update at {fmtClock(meta.display_timezone, updated)}</span>}</p>
       </div>
 
+      {d?.avoid && <DoNotHold d={d.avoid} />}
+
       {vol && (
         <div className="sd-block" data-sec="volume">
           <div className="sd-vol">
@@ -282,6 +286,8 @@ export function SymbolDetails({ meta, symbol, quote, listed }: { meta: Meta; sym
         <h3 className="sd-h">Performance</h3>
         {daily.loading && !bars ? <Skeleton h={90} /> : perf ? <PerfTiles rows={perf} /> : <p className="mute sd-empty">Daily bars did not load.</p>}
       </div>
+
+      {d?.floor && <div className="sd-block" data-sec="floor"><PriceFloor f={d.floor} price={(v) => fmtPrice(symbol, v)} /></div>}
 
       {seasons.length > 0 && (
         <div className="sd-block" data-sec="season">

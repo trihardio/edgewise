@@ -1797,5 +1797,69 @@
   ],
   "confidence": "two_sources",
   "note": "financhle (cached earlier) does not yet list this change; Nasdaq release 2026-10-01 does."
+ },
+ {
+  "effective": "2026-12-21",
+  "added": [
+   {
+    "ticker": "ANT",
+    "name": "Anthropic"
+   },
+   {
+    "ticker": "GM",
+    "name": "General Motors"
+   },
+   {
+    "ticker": "HLT",
+    "name": "Hilton Worldwide"
+   },
+   {
+    "ticker": "KMB",
+    "name": "Kimberly-Clark"
+   },
+   {
+    "ticker": "MDLN",
+    "name": "Medline"
+   }
+  ],
+  "removed": [
+   {
+    "ticker": "ALNY",
+    "name": "Alnylam Pharmaceuticals",
+    "why": "ranking",
+    "later_ticker": "ALNY"
+   },
+   {
+    "ticker": "CRWV",
+    "name": "CoreWeave",
+    "why": "ranking",
+    "later_ticker": "CRWV"
+   },
+   {
+    "ticker": "DXCM",
+    "name": "DexCom",
+    "why": "ranking",
+    "later_ticker": "DXCM"
+   },
+   {
+    "ticker": "MCHP",
+    "name": "Microchip Technology",
+    "why": "ranking",
+    "later_ticker": "MCHP"
+   },
+   {
+    "ticker": "ODFL",
+    "name": "Old Dominion Freight Line",
+    "why": "ranking",
+    "later_ticker": "ODFL"
+   }
+  ],
+  "sources": [
+   "https://ir.nasdaq.com/node/111441",
+   "https://mondovisione.com/news/nasdaq-announces-annual-reconstitution-of-the-nasdaq100-index-20261212/",
+   "https://en.wikipedia.org/wiki/List_of_NASDAQ-100_companies"
+  ],
+  "confidence": "two_sources",
+  "note": "annual reconstitution, Nasdaq release of 2026-12-11; ANT comes in through the fast-entry rule (announced 2026-12-03)"
  }
 ]

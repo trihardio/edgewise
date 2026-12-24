@@ -1,0 +1,93 @@
+Round 22 lead, 24 Dec: no LSE Data downloads until 08:00 local on 25 December (reset is 00:00 UTC = 08:00 here, not 07:00). Rows left today belong to lab ndx_stocks_in_play, up to 4.5M; leave 0.35M for the app.
+ndx_stocks_in_play: write the day-picking rule in NOTES.md before downloading; check minutes against daily bars by year first; if rows run short, take a random part of the picked days in every year. NQ, ES, FX minutes 2017-2026 are on disk: data/cache/lit_amd/raw/.
+All labs: write scratch files only in your own lab folder (x.xml and run_dummy landed in the project root), and update NOTES.md often: the Mac is on battery and may stop.
+All labs: no home-folder path in any file in the repo (public; the release check refuses it): use Path(__file__).resolve().parents[n] or paths relative to the project. x.xml and run_dummy were moved out of the project root.
+paper_gap, us_books_2: Winter Shield and Snapback Shield (src/lemma/forwardtest/us_shield.py) were repaired in commit 58a0c90 and run since 15:36: read that version.
+IDX labs: read idx_dead/NOTES.md. The old IDX table does hold the companies that died from 2020 on; the hole is before 2020 (130 of 672 names). Repaired table: idx_dead.
+All labs and reviewers: the Claude plan's 5-hour limit cut everyone off from 17:12 to 17:20 and will probably do so again between 19:00 and 22:20. After every result write the number and the next step to NOTES.md, and finish the best idea before you start a new one.
+All labs: one job of 2.9 GB (sure_calls s5_us.py) blocked everyone from 17:38 to about 18:17. A job over 1 GB must be split before it is queued: one horizon or one year a job, float32, only the columns needed, results saved per part. sure_calls: this counts for your next models too.
+US labs and reviewers (us_books_2, nasdaq_small, ndx_*, paper_gap): Yahoo's open of a US stock is the first trade of the day, not the opening auction, and flatters picks at the open. See ndx_stocks_in_play/NOTES.md, 18:00. Test fills at the auction price or minutes later.
+IDX reviewers: the IDX table changes from Yahoo's split-adjusted prices to the exchange's own on 2 January 2020 (82 of 657 stocks change scale by over 20%), and again at every split. Count holdings in adjusted units (review_picks_idx/report.md).
+heavy: 2 jobs are running, waiting for a turn
+scripts/research/round22/review_picks_commodities/w_panel.py:8: Pandas4Warning: DatetimeIndex.dayofweek is deprecated and will be removed in a future version. Use DatetimeIndex.day_of_week instead.
+  d = pd.read_parquet(M / f"{n}.pq"); d.index = pd.to_datetime(d.index).normalize(); d = d[~d.index.duplicated(keep="last")]; d = d[(d.index.dayofweek < 5) & d.PRICE.notna()]
+scripts/research/round22/review_picks_commodities/w_panel.py:8: Pandas4Warning: DatetimeIndex.dayofweek is deprecated and will be removed in a future version. Use DatetimeIndex.day_of_week instead.
+  d = pd.read_parquet(M / f"{n}.pq"); d.index = pd.to_datetime(d.index).normalize(); d = d[~d.index.duplicated(keep="last")]; d = d[(d.index.dayofweek < 5) & d.PRICE.notna()]
+scripts/research/round22/review_picks_commodities/w_panel.py:8: Pandas4Warning: DatetimeIndex.dayofweek is deprecated and will be removed in a future version. Use DatetimeIndex.day_of_week instead.
+  d = pd.read_parquet(M / f"{n}.pq"); d.index = pd.to_datetime(d.index).normalize(); d = d[~d.index.duplicated(keep="last")]; d = d[(d.index.dayofweek < 5) & d.PRICE.notna()]
+scripts/research/round22/review_picks_commodities/w_panel.py:8: Pandas4Warning: DatetimeIndex.dayofweek is deprecated and will be removed in a future version. Use DatetimeIndex.day_of_week instead.
+  d = pd.read_parquet(M / f"{n}.pq"); d.index = pd.to_datetime(d.index).normalize(); d = d[~d.index.duplicated(keep="last")]; d = d[(d.index.dayofweek < 5) & d.PRICE.notna()]
+scripts/research/round22/review_picks_commodities/w_panel.py:8: Pandas4Warning: DatetimeIndex.dayofweek is deprecated and will be removed in a future version. Use DatetimeIndex.day_of_week instead.
+  d = pd.read_parquet(M / f"{n}.pq"); d.index = pd.to_datetime(d.index).normalize(); d = d[~d.index.duplicated(keep="last")]; d = d[(d.index.dayofweek < 5) & d.PRICE.notna()]
+scripts/research/round22/review_picks_commodities/w_panel.py:8: Pandas4Warning: DatetimeIndex.dayofweek is deprecated and will be removed in a future version. Use DatetimeIndex.day_of_week instead.
+  d = pd.read_parquet(M / f"{n}.pq"); d.index = pd.to_datetime(d.index).normalize(); d = d[~d.index.duplicated(keep="last")]; d = d[(d.index.dayofweek < 5) & d.PRICE.notna()]
+scripts/research/round22/review_picks_commodities/w_panel.py:8: Pandas4Warning: DatetimeIndex.dayofweek is deprecated and will be removed in a future version. Use DatetimeIndex.day_of_week instead.
+  d = pd.read_parquet(M / f"{n}.pq"); d.index = pd.to_datetime(d.index).normalize(); d = d[~d.index.duplicated(keep="last")]; d = d[(d.index.dayofweek < 5) & d.PRICE.notna()]
+scripts/research/round22/review_picks_commodities/w_panel.py:8: Pandas4Warning: DatetimeIndex.dayofweek is deprecated and will be removed in a future version. Use DatetimeIndex.day_of_week instead.
+  d = pd.read_parquet(M / f"{n}.pq"); d.index = pd.to_datetime(d.index).normalize(); d = d[~d.index.duplicated(keep="last")]; d = d[(d.index.dayofweek < 5) & d.PRICE.notna()]
+scripts/research/round22/review_picks_commodities/w_panel.py:8: Pandas4Warning: DatetimeIndex.dayofweek is deprecated and will be removed in a future version. Use DatetimeIndex.day_of_week instead.
+  d = pd.read_parquet(M / f"{n}.pq"); d.index = pd.to_datetime(d.index).normalize(); d = d[~d.index.duplicated(keep="last")]; d = d[(d.index.dayofweek < 5) & d.PRICE.notna()]
+scripts/research/round22/review_picks_commodities/w_panel.py:8: Pandas4Warning: DatetimeIndex.dayofweek is deprecated and will be removed in a future version. Use DatetimeIndex.day_of_week instead.
+  d = pd.read_parquet(M / f"{n}.pq"); d.index = pd.to_datetime(d.index).normalize(); d = d[~d.index.duplicated(keep="last")]; d = d[(d.index.dayofweek < 5) & d.PRICE.notna()]
+scripts/research/round22/review_picks_commodities/w_panel.py:8: Pandas4Warning: DatetimeIndex.dayofweek is deprecated and will be removed in a future version. Use DatetimeIndex.day_of_week instead.
+  d = pd.read_parquet(M / f"{n}.pq"); d.index = pd.to_datetime(d.index).normalize(); d = d[~d.index.duplicated(keep="last")]; d = d[(d.index.dayofweek < 5) & d.PRICE.notna()]
+scripts/research/round22/review_picks_commodities/w_panel.py:8: Pandas4Warning: DatetimeIndex.dayofweek is deprecated and will be removed in a future version. Use DatetimeIndex.day_of_week instead.
+  d = pd.read_parquet(M / f"{n}.pq"); d.index = pd.to_datetime(d.index).normalize(); d = d[~d.index.duplicated(keep="last")]; d = d[(d.index.dayofweek < 5) & d.PRICE.notna()]
+scripts/research/round22/review_picks_commodities/w_panel.py:8: Pandas4Warning: DatetimeIndex.dayofweek is deprecated and will be removed in a future version. Use DatetimeIndex.day_of_week instead.
+  d = pd.read_parquet(M / f"{n}.pq"); d.index = pd.to_datetime(d.index).normalize(); d = d[~d.index.duplicated(keep="last")]; d = d[(d.index.dayofweek < 5) & d.PRICE.notna()]
+scripts/research/round22/review_picks_commodities/w_panel.py:8: Pandas4Warning: DatetimeIndex.dayofweek is deprecated and will be removed in a future version. Use DatetimeIndex.day_of_week instead.
+  d = pd.read_parquet(M / f"{n}.pq"); d.index = pd.to_datetime(d.index).normalize(); d = d[~d.index.duplicated(keep="last")]; d = d[(d.index.dayofweek < 5) & d.PRICE.notna()]
+scripts/research/round22/review_picks_commodities/w_panel.py:8: Pandas4Warning: DatetimeIndex.dayofweek is deprecated and will be removed in a future version. Use DatetimeIndex.day_of_week instead.
+  d = pd.read_parquet(M / f"{n}.pq"); d.index = pd.to_datetime(d.index).normalize(); d = d[~d.index.duplicated(keep="last")]; d = d[(d.index.dayofweek < 5) & d.PRICE.notna()]
+scripts/research/round22/review_picks_commodities/w_panel.py:8: Pandas4Warning: DatetimeIndex.dayofweek is deprecated and will be removed in a future version. Use DatetimeIndex.day_of_week instead.
+  d = pd.read_parquet(M / f"{n}.pq"); d.index = pd.to_datetime(d.index).normalize(); d = d[~d.index.duplicated(keep="last")]; d = d[(d.index.dayofweek < 5) & d.PRICE.notna()]
+scripts/research/round22/review_picks_commodities/w_panel.py:8: Pandas4Warning: DatetimeIndex.dayofweek is deprecated and will be removed in a future version. Use DatetimeIndex.day_of_week instead.
+  d = pd.read_parquet(M / f"{n}.pq"); d.index = pd.to_datetime(d.index).normalize(); d = d[~d.index.duplicated(keep="last")]; d = d[(d.index.dayofweek < 5) & d.PRICE.notna()]
+scripts/research/round22/review_picks_commodities/w_panel.py:8: Pandas4Warning: DatetimeIndex.dayofweek is deprecated and will be removed in a future version. Use DatetimeIndex.day_of_week instead.
+  d = pd.read_parquet(M / f"{n}.pq"); d.index = pd.to_datetime(d.index).normalize(); d = d[~d.index.duplicated(keep="last")]; d = d[(d.index.dayofweek < 5) & d.PRICE.notna()]
+scripts/research/round22/review_picks_commodities/w_panel.py:8: Pandas4Warning: DatetimeIndex.dayofweek is deprecated and will be removed in a future version. Use DatetimeIndex.day_of_week instead.
+  d = pd.read_parquet(M / f"{n}.pq"); d.index = pd.to_datetime(d.index).normalize(); d = d[~d.index.duplicated(keep="last")]; d = d[(d.index.dayofweek < 5) & d.PRICE.notna()]
+scripts/research/round22/review_picks_commodities/w_panel.py:8: Pandas4Warning: DatetimeIndex.dayofweek is deprecated and will be removed in a future version. Use DatetimeIndex.day_of_week instead.
+  d = pd.read_parquet(M / f"{n}.pq"); d.index = pd.to_datetime(d.index).normalize(); d = d[~d.index.duplicated(keep="last")]; d = d[(d.index.dayofweek < 5) & d.PRICE.notna()]
+scripts/research/round22/review_picks_commodities/w_panel.py:8: Pandas4Warning: DatetimeIndex.dayofweek is deprecated and will be removed in a future version. Use DatetimeIndex.day_of_week instead.
+  d = pd.read_parquet(M / f"{n}.pq"); d.index = pd.to_datetime(d.index).normalize(); d = d[~d.index.duplicated(keep="last")]; d = d[(d.index.dayofweek < 5) & d.PRICE.notna()]
+scripts/research/round22/review_picks_commodities/w_panel.py:8: Pandas4Warning: DatetimeIndex.dayofweek is deprecated and will be removed in a future version. Use DatetimeIndex.day_of_week instead.
+  d = pd.read_parquet(M / f"{n}.pq"); d.index = pd.to_datetime(d.index).normalize(); d = d[~d.index.duplicated(keep="last")]; d = d[(d.index.dayofweek < 5) & d.PRICE.notna()]
+scripts/research/round22/review_picks_commodities/w_panel.py:8: Pandas4Warning: DatetimeIndex.dayofweek is deprecated and will be removed in a future version. Use DatetimeIndex.day_of_week instead.
+  d = pd.read_parquet(M / f"{n}.pq"); d.index = pd.to_datetime(d.index).normalize(); d = d[~d.index.duplicated(keep="last")]; d = d[(d.index.dayofweek < 5) & d.PRICE.notna()]
+scripts/research/round22/review_picks_commodities/w_panel.py:8: Pandas4Warning: DatetimeIndex.dayofweek is deprecated and will be removed in a future version. Use DatetimeIndex.day_of_week instead.
+  d = pd.read_parquet(M / f"{n}.pq"); d.index = pd.to_datetime(d.index).normalize(); d = d[~d.index.duplicated(keep="last")]; d = d[(d.index.dayofweek < 5) & d.PRICE.notna()]
+scripts/research/round22/review_picks_commodities/w_panel.py:8: Pandas4Warning: DatetimeIndex.dayofweek is deprecated and will be removed in a future version. Use DatetimeIndex.day_of_week instead.
+  d = pd.read_parquet(M / f"{n}.pq"); d.index = pd.to_datetime(d.index).normalize(); d = d[~d.index.duplicated(keep="last")]; d = d[(d.index.dayofweek < 5) & d.PRICE.notna()]
+scripts/research/round22/review_picks_commodities/w_panel.py:8: Pandas4Warning: DatetimeIndex.dayofweek is deprecated and will be removed in a future version. Use DatetimeIndex.day_of_week instead.
+  d = pd.read_parquet(M / f"{n}.pq"); d.index = pd.to_datetime(d.index).normalize(); d = d[~d.index.duplicated(keep="last")]; d = d[(d.index.dayofweek < 5) & d.PRICE.notna()]
+                first        last rolls miss maxabs         day
+CRUDE_W    1990-10-16  2024-03-28    34    1  0.225  2020-03-09
+HEATOIL    1980-02-19  2024-03-28   530    1  0.266  1991-01-17
+GASOILINE  1985-01-15  2024-03-28   470    1  0.279  2020-04-23
+GAS_US     1990-07-26  2024-03-28   311    1  0.206  2003-02-24
+GASOIL     1986-06-16  2024-03-28   455    1  0.242  1991-01-17
+GOLD       1975-04-01  2024-03-28   295    2  0.102  1980-03-19
+SILVER     1970-06-15  2024-03-28   269   25  0.222  2011-09-26
+PLAT       1970-06-30  2024-03-28   216    1  0.164  1980-01-02
+PALLAD     1977-06-01  2024-03-28   188    1  0.185  2020-03-26
+COPPER     1995-09-01  2024-03-28   115    1  0.122  2006-05-23
+CORN       1972-10-18  2024-03-28    52    1   0.09  2009-09-15
+WHEAT      1973-12-19  2024-03-28    51    1  0.085  2008-02-26
+REDWHEAT   1995-09-06  2024-03-28   145   62  0.145  2010-08-09
+SOYBEAN    1985-09-20  2024-03-28    39    1  0.073  2004-06-01
+SOYMEAL    1970-05-05  2024-03-28   432   97  0.108  2010-10-11
+SOYOIL     1970-02-03  2024-03-28   435   89  0.094  2021-06-17
+OATIES     1970-04-03  2024-03-28   270   44  0.144  2017-07-03
+RICE       1988-08-03  2024-03-28   214   77   0.08  2009-01-13
+COFFEE     2007-02-20  2024-03-28    86    1  0.115  2014-02-19
+COCOA      1970-03-25  2024-03-28   270    2  0.129  1990-08-24
+COTTON2    1970-03-10  2024-03-28   216    2  0.101  2022-08-15
+SUGAR11    1970-02-16  2024-03-28   217    1  0.166  1988-07-26
+OJ         1969-12-02  2024-03-28   327    1  0.163  2006-10-12
+LIVECOW    1971-10-21  2024-03-28   139    1  0.056  2020-04-07
+LEANHOG    1974-07-22  2024-03-28   143    2  0.086  2020-04-13
+FEEDCOW    1977-02-01  2024-03-28   378  104  0.059  2020-04-08
+corr with round 19's panel {'CRUDE_W': np.float64(1.0), 'HEATOIL': np.float64(1.0), 'GASOILINE': np.float64(1.0), 'GAS_US': np.float64(1.0), 'GASOIL': np.float64(1.0), 'GOLD': np.float64(1.0), 'SILVER': np.float64(1.0), 'PLAT': np.float64(1.0), 'PALLAD': np.float64(1.0), 'COPPER': np.float64(1.0), 'CORN': np.float64(1.0), 'WHEAT': np.float64(1.0), 'REDWHEAT': np.float64(1.0), 'SOYBEAN': np.float64(1.0), 'SOYMEAL': np.float64(1.0), 'SOYOIL': np.float64(1.0), 'OATIES': np.float64(1.0), 'RICE': np.float64(1.0), 'COFFEE': np.float64(1.0), 'COCOA': np.float64(1.0), 'COTTON2': np.float64(1.0), 'SUGAR11': np.float64(1.0), 'OJ': np.float64(1.0), 'LIVECOW': np.float64(1.0), 'LEANHOG': np.float64(1.0), 'FEEDCOW': np.float64(1.0)}
+yearly gap pct {'CRUDE_W': np.float64(0.0), 'HEATOIL': np.float64(-0.0), 'GASOILINE': np.float64(-0.0), 'GAS_US': np.float64(-0.0), 'GASOIL': np.float64(0.0), 'GOLD': np.float64(0.0), 'SILVER': np.float64(-0.0), 'PLAT': np.float64(0.0), 'PALLAD': np.float64(-0.0), 'COPPER': np.float64(0.0), 'CORN': np.float64(0.0), 'WHEAT': np.float64(0.0), 'REDWHEAT': np.float64(0.0), 'SOYBEAN': np.float64(0.0), 'SOYMEAL': np.float64(0.0), 'SOYOIL': np.float64(-0.0), 'OATIES': np.float64(0.0), 'RICE': np.float64(0.0), 'COFFEE': np.float64(0.0), 'COCOA': np.float64(0.0), 'COTTON2': np.float64(0.0), 'SUGAR11': np.float64(0.0), 'OJ': np.float64(-0.0), 'LIVECOW': np.float64(-0.0), 'LEANHOG': np.float64(0.0), 'FEEDCOW': np.float64(-0.0)}
+65 ['AIGA.L', 'AIGC.L', 'AIGE.L', 'AIGG.L', 'AIGI.L', 'AIGL.L', 'AIGP.L', 'AIGS.L', 'ALUM.L', 'BCI', 'BIL', 'BNO', 'BRNT.L', 'BULL.L', 'CANE', 'CATL.L', 'COCO.L', 'COFF.L', 'COMT', 'COPA.L', 'CORN', 'CORN.L', 'COTN.L', 'CPER', 'CRUD.L', 'DBA', 'DBB', 'DBC', 'DBE', 'DBO', 'DBP', 'GLD', 'GSG', 'HEAT.L', 'HOGS.L', 'JO', 'LEED.L', 'NGAS.L', 'NICK.L', 'PALL', 'PDBC', 'PHAG.L', 'PHAU.L', 'PHPD.L', 'PHPT.L', 'PPLT', 'SLV', 'SLVR.L', 'SOYB', 'SOYB.L', 'SOYO.L', 'SUGA.L', 'TINM.L', 'TIP', 'UGA', 'UGAS.L', 'UNG', 'UNL', 'USCI', 'USL', 'USO', 'UUP', 'WEAT', 'WEAT.L', 'ZINC.L']

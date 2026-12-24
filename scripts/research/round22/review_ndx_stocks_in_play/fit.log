@@ -1,0 +1,30 @@
+== day 2015 2020
+2015 train 773290 test 195039 corr tree 0.0692 ridge 0.0359 34 s
+2016 train 968329 test 198452 corr tree 0.0513 ridge 0.0278 50 s
+2017 train 1166781 test 213478 corr tree 0.0636 ridge 0.0414 54 s
+2018 train 1380259 test 237983 corr tree 0.0601 ridge 0.0284 65 s
+2019 train 1618242 test 238777 corr tree 0.0362 ridge 0.0158 87 s
+2020 train 1857019 test 268415 corr tree 0.0741 ridge 0.0299 101 s
+== day 2021 2026
+2021 train 2125434 test 322495 corr tree 0.0624 ridge 0.0179 101 s
+2022 train 2447929 test 304361 corr tree 0.0635 ridge 0.0333 114 s
+2023 train 2752290 test 299316 corr tree 0.0007 ridge -0.0125 127 s
+2024 train 3051606 test 336640 corr tree 0.0386 ridge 0.0197 142 s
+2025 train 3388246 test 386271 corr tree 0.0198 ridge 0.0403 181 s
+2026 train 3774517 test 417825 corr tree 0.0286 ridge 0.011 166 s
+== night 2013 2020
+2013 train 430041 test 161418 corr tree 0.0696 ridge 0.0603 17 s
+2014 train 591459 test 181831 corr tree 0.0823 ridge 0.0584 24 s
+2015 train 773290 test 195039 corr tree 0.0686 ridge 0.0549 31 s
+2016 train 968329 test 198452 corr tree 0.0333 ridge 0.0284 40 s
+2017 train 1166781 test 213478 corr tree 0.0641 ridge 0.0472 47 s
+2018 train 1380259 test 237983 corr tree 0.0563 ridge 0.029 57 s
+2019 train 1618242 test 238777 corr tree 0.0629 ridge 0.0432 71 s
+2020 train 1857019 test 268415 corr tree 0.0712 ridge 0.0467 84 s
+== night 2021 2026
+2021 train 2125434 test 322495 corr tree 0.0611 ridge 0.0277 95 s
+2022 train 2447929 test 304361 corr tree 0.0395 ridge 0.025 109 s
+2023 train 2752290 test 299316 corr tree 0.0438 ridge 0.0404 123 s
+2024 train 3051606 test 336640 corr tree 0.0435 ridge 0.0201 150 s
+2025 train 3388236 test 386271 corr tree 0.0454 ridge 0.0387 151 s
+2026 train 3774484 test 417825 corr tree 0.0166 ridge 0.0057 152 s

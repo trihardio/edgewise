@@ -4,9 +4,9 @@ Free plan, with a key in LSE_API_KEY (the environment, else `.env`). Without a k
 is False, `bars()` reads what `load_ohlcv` reads, the tool functions answer {"error": ...} and the live relay
 (api/live.py) says it is off. Backtests never come through here: `data/market.py` is unchanged.
 
-Free-plan limits kept on our side: 60 calls a minute (every HTTP call the client makes is counted, retries included),
-one read at a time (the plan allows one download at a time), small reads as in-memory rows (`candles`, never
-`export`), each answer cached for a minute (macro for an hour). LSE has no IDX. The data is for personal use: LSE's
+Free-plan limits kept on our side: 60 calls a minute (every HTTP call the client makes is counted, retries included, over
+every Lemma process on this machine: the app and a job share one key), one read at a time in each process (the plan
+allows one download at a time), small reads as in-memory rows (`candles`, never `export`), each answer cached for a minute (macro for an hour). LSE has no IDX. The data is for personal use: LSE's
 terms forbid redistributing it (vault: [[LSE Data]]).
 """
 
@@ -18,7 +18,6 @@ import os
 import re
 import threading
 import time
-from collections import deque
 from collections.abc import Callable
 from pathlib import Path
 from typing import Any
@@ -26,6 +25,7 @@ from typing import Any
 import pandas as pd
 from dotenv import dotenv_values
 
+from lemma.core import fcntl_compat as fcntl  # Windows too (D-203)
 from lemma.data.market import CACHE, CEX, US_EXCHANGES, _clean, _tag, load_ohlcv
 
 try:
@@ -47,6 +47,7 @@ HTTP_TIMEOUT = 20.0  # seconds per HTTP call; the client's row reads would other
 BUSY_WAIT = 15.0  # seconds a caller waits for the one read in flight before falling back
 TTL, MACRO_TTL = 60, 3600
 MISS_TTL = 86_400  # a symbol LSE did not list is looked up again after a day
+CALLS_FILE = CACHE / "lse-calls.json"  # when each call of the last minute was made, shared by every process
 SYMBOLS_FILE = CACHE / "lse-symbols.json"  # runtime answers for futures and indices (data/cache is git-ignored)
 # LSE candle timeframes Lemma uses; 2h, 3h and the rest stay with load_ohlcv. Seconds (gamma scalping's session) have
 # no load_ohlcv fallback, so a caller asking for them must handle the failure itself (quant/gamma.fine_session does).
@@ -86,22 +87,28 @@ def _safe(e: BaseException) -> str:
     return text.replace(key, "***") if key else text
 
 
-_calls: deque[float] = deque()
-_calls_lock = threading.Lock()
 _one = threading.Lock()  # one LSE read at a time
 
 
 def _take_call() -> None:
-    """Counts one HTTP call against the free plan's 60 a minute; past it, refuses instead of letting LSE answer 429."""
-    with _calls_lock:
-        now = time.monotonic()
-        while _calls and now - _calls[0] >= 60:
-            _calls.popleft()
-        if len(_calls) >= CALLS_PER_MINUTE:
-            wait = 60 - (now - _calls[0])
+    """Counts one HTTP call against the free plan's 60 a minute; past it, refuses instead of letting LSE answer 429.
+    The count is a file under a lock that the system releases when its process ends, however it ends."""
+    CALLS_FILE.parent.mkdir(parents=True, exist_ok=True)
+    with CALLS_FILE.open("a+", encoding="utf-8") as f:
+        fcntl.flock(f, fcntl.LOCK_EX)  # released when the file closes
+        f.seek(0)
+        now = time.time()
+        try:  # a stamp from the future (the clock was set back) must not block for longer than a minute
+            calls = [t for t in json.loads(f.read() or "[]") if 0 <= now - t < 60]
+        except (ValueError, TypeError):  # half written by a process that died
+            calls = []
+        if len(calls) >= CALLS_PER_MINUTE:
+            wait = 60 - (now - calls[0])
             raise LSEError(429, f"Lemma's limit of {CALLS_PER_MINUTE} LSE calls a minute (the free plan's) is used; "
                                 f"free again in {wait:.0f} s", "local-limit")
-        _calls.append(now)
+        f.seek(0)
+        f.truncate()
+        f.write(json.dumps([*calls, now]))
 
 
 _client: tuple[str, Any] | None = None

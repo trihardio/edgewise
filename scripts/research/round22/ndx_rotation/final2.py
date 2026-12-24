@@ -1,0 +1,13 @@
+"""Second stress of Strongest Few: without its best names (the yearly choice stays), today's list, what 2026 was made of, against the momentum factor."""
+from book import *
+from final import atleast, episodes
+r0, p = picked(); W = np.load(D / "final_D.npz")["W"]; W2 = np.load(D / "final_D.npz")["W2"]; ix = {n: k for k, n in enumerate(NAME.astype(str))}
+for lab, names in (("without NVDA", ("NVDA",)), ("without NVDA, TSLA, MU", ("NVDA", "TSLA", "MU")), ("without the five best", ("NVDA", "TSLA", "MU", "WDC", "PLTR"))): r, _, _ = trade(assemble(p, tuple(ix[n] for n in names))); line(lab, r); print("    ", years(r, 2014), flush=True)
+e = pd.read_csv(D / "stays.csv"); x = e[e.sold >= "2026-01-15"].sort_values("weight", ascending=False).head(12); print("2026 stays, largest places:"); print(x.assign(ret=(100 * x.ret).round(), qqq=(100 * x.qqq).round(), weight=(100 * x.weight).round()).to_string(index=False))
+t = T - 1; o = np.argsort(-W2[t]); print("wanted on the evening of", days[t], [(str(NAME[k]), round(100 * float(W2[t, k]))) for k in o if W2[t, k] > 0]); print("versions for 2026", p[2026])
+v = np.load(D / "votes.npz"); nm = v["nm"].astype(str); st = np.array([n.endswith("stock") for n in nm]); X = v["X"][st].astype("f8"); b = np.array([n.split("|") for n in nm[st]]); a0, b0 = span(2011, 2026); xx = X[:, a0:b0] - bil[a0:b0]; sh = xx.mean(1) / xx.std(1); print("versions the rule would run in 2027:", nm[st][np.argsort(-sh)[:5]].tolist())
+al = []
+for N in ("3", "5", "7", "10", "15"): m = b[:, 3] == N; s = stats(X[m].mean(0), *span(2014, 2026)); al.append((N, round(s["cagr"], 1), round(s["alpha"], 1), round(s["t"], 1)))
+print("average of all versions by names (a year, alpha, t):", al)
+q = pd.concat([pd.read_csv(D / f"strong_{h}.csv") for h in (5, 21, 63)]); q = q[(q.N == 3) & (q.U == 200)]; print(q.groupby("score")[["over_a", "over_b", "alpha", "t", "sh"]].mean().round(2).T.to_string())
+mf = D.parents[2] / "round19/us_leverage/data/F-F_Momentum_Factor_daily.csv"; L = [l.split(",") for l in mf.read_text(errors="ignore").splitlines()]; mom = pd.Series({pd.Timestamp(l[0].strip()): float(l[1]) / 100 for l in L if len(l) >= 2 and l[0].strip().isdigit() and len(l[0].strip()) == 8}).reindex(pd.to_datetime(days)); r, _, _ = trade(W); m = np.isfinite(mom.values) & (yr >= 2014); A = np.c_[np.ones(m.sum()), (qqq - bil)[m], mom.values[m]]; y = (r - bil)[m]; c, *_ = np.linalg.lstsq(A, y, rcond=None); u = y - A @ c; se = np.sqrt(np.diag(np.linalg.inv(A.T @ A)) * u.var()); print("against QQQ and the US momentum factor, to", str(days[m][-1]), ": alpha %.1f a year (t %.1f), QQQ %.2f, momentum %.2f" % (25200 * c[0], c[0] / se[0], c[1], c[2]))

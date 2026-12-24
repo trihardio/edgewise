@@ -1,0 +1,17 @@
+trades 7560 days 74 contracts a day 9805 dollars a day 7452 median size 15.58
+contracts by hour {0: 1840, 1: 132668, 2: 32322, 3: 35179, 4: 20044, 5: 14556, 6: 37245, 7: 3936, 8: 3956, 9: 5289, 10: 5070, 11: 15496, 12: 24421, 13: 39572, 14: 29572, 15: 21500, 16: 52986, 17: 14684, 18: 30336, 19: 54419, 20: 17609, 21: 13471, 22: 11000, 23: 12976, 24: 62305, 25: 10217, 26: 16157, 27: 6672, 28: 52}
+all takers                         trades  7560 days  74 contracts  725548 per trade +2.8c per contract +3.0c day t +3.5 | $ +21549 on 551416, a day +291.2, green 84%
+copper's edge -1 to 0              trades  2966 days  73 contracts  219934 per trade -4.3c per contract -5.1c day t -3.1 | $ -11245 on 105520, a day -154.0, green 48%
+copper's edge 0 to 0.05            trades  2724 days  72 contracts  418547 per trade +3.0c per contract +1.5c day t +6.5 | $ +6293 on 395137, a day +87.4, green 96%
+copper's edge 0.05 to 0.1          trades   589 days  70 contracts   23299 per trade +9.2c per contract +10.6c day t +4.9 | $ +2467 on 19488, a day +35.2, green 90%
+copper's edge 0.1 to 0.2           trades   854 days  62 contracts   32811 per trade +14.4c per contract +18.4c day t +6.2 | $ +6029 on 23018, a day +97.2, green 90%
+copper's edge 0.2 to 1             trades   427 days  56 contracts   30958 per trade +19.0c per contract +58.2c day t +4.5 | $ +18005 on 8254, a day +321.5, green 77%
+copper's edge -1 to -0.05          trades  1961 days  73 contracts  154404 per trade -8.1c per contract -8.0c day t -4.3 | $ -12401 on 82101, a day -169.9, green 52%
+copper's edge -1 to -0.15          trades  1111 days  68 contracts   70567 per trade -14.4c per contract -13.6c day t -4.8 | $ -9575 on 51859, a day -140.8, green 49%
+edge > 5c, hours 0-6               trades   290 days  27 contracts   17001 per trade +18.1c per contract +26.4c day t +4.3 | $ +4493 on 9299, a day +166.4, green 89%
+edge > 5c, hours 7-12              trades   417 days  37 contracts   10825 per trade +11.9c per contract +12.3c day t +3.6 | $ +1327 on 8432, a day +35.9, green 84%
+edge > 5c, hours 13-18             trades   660 days  63 contracts   39838 per trade +13.1c per contract +44.7c day t +3.3 | $ +17795 on 18346, a day +282.5, green 79%
+edge > 5c, hours 19-23             trades   350 days  44 contracts   15383 per trade +14.8c per contract +16.9c day t +4.4 | $ +2602 on 11590, a day +59.1, green 86%
+edge > 5c, hours 24-29             trades   153 days  31 contracts    4020 per trade +11.5c per contract +7.1c day t +3.2 | $ +285 on 3093, a day +9.2, green 74%
+edge > 5c by month                 trades  1870 days  72 contracts   87067 per trade +13.8c per contract +30.4c day t +7.9 | $ +26501 on 50760, a day +368.1, green 92% | 09:+22c/$+18442 10:+10c/$+2311 11:+9c/$+3594 12:+17c/$+2153
+edge > 5c, 100 contracts at most   trades  1870 days  72 contracts   55112 per trade +13.8c per contract +15.8c day t +7.9 | $ +8727 on 38378, a day +121.2, green 92% | 09:+22c/$+2616 10:+10c/$+1041 11:+9c/$+3009 12:+17c/$+2061

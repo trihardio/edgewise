@@ -1,0 +1,23 @@
+scripts/research/round22/rule_files/idx_grid.py:20: RuntimeWarning: divide by zero encountered in divide
+  S = z["mom"] / (z["vol"] * np.sqrt(242))
+A. chain as before {'cagr': 28.2, 'sh': 1.66, 'dd': 29.1} trades of the 2027 pick
+   years {2013: 15.0, 2014: 0.3, 2015: -0.8, 2016: 106.1, 2017: 17.4, 2018: 0.1, 2019: 7.4, 2020: 30.2, 2021: 68.5, 2022: 3.0, 2023: -3.3, 2024: 27.3, 2025: 183.9, 2026: 36.8} without the best {'cagr': 20.6, 'sh': 1.32, 'dd': 31.0}
+   double costs                                   {'cagr': 20.5, 'sh': 1.25, 'dd': 36.1} 2022 on {'cagr': 31.3, 'sh': 1.47, 'dd': 30.1}
+   one session late                               {'cagr': 27.3, 'sh': 1.66, 'dd': 27.2} 2022 on {'cagr': 33.4, 'sh': 1.63, 'dd': 27.2}
+   1% risk a trade, 20% a stock, as the files     {'cagr': 15.6, 'sh': 1.38, 'dd': 23.2} 2022 on {'cagr': 19.3, 'sh': 1.39, 'dd': 23.2}
+   2% risk, 10% a stock                           {'cagr': 19.2, 'sh': 1.39, 'dd': 25.5} 2022 on {'cagr': 20.3, 'sh': 1.23, 'dd': 25.5}
+   5 slots of 20%                                 {'cagr': 32.3, 'sh': 1.52, 'dd': 37.8} 2022 on {'cagr': 41.5, 'sh': 1.51, 'dd': 37.8}
+   20 slots of 5%                                 {'cagr': 18.0, 'sh': 1.44, 'dd': 22.9} 2022 on {'cagr': 26.3, 'sh': 1.62, 'dd': 22.9}
+   no market gate at all                          {'cagr': 32.9, 'sh': 1.41, 'dd': 46.7} 2022 on {'cagr': 44.8, 'sh': 1.55, 'dd': 33.4}
+   random order of the rule's own list, 10 draws: [12.2, 13.6, 14.7, 14.7, 15.9, 16.5, 17.9, 18.3, 18.6, 19.5]
+   random stocks, any stock in an uptrend [5.1, 6.4, 6.5, 6.9, 8.8, 9.6, 10.8, 10.8, 11.3, 12.2]
+   random stocks, any tradable stock [-0.9, -0.2, 0.3, 0.5, 3.4, 4.4, 4.5, 6.0, 6.6, 8.7]
+   with the do-not-hold list (2022 on)            {'cagr': 30.2, 'sh': 1.76, 'dd': 30.5} 2022 on {'cagr': 44.4, 'sh': 1.98, 'dd': 30.5}
+      by year {2022: 0.3, 2023: 1.2, 2024: 9.0, 2025: 6.9, 2026: 15.6} t 1.43
+   ('br50', 1.0, 0.95, 'trail 2.5 or ma100, stop 5') tester view, one at a time in every stock {'trades': 2309, 'days': 825, 'win': 37.2, 'avgR': 0.27, 'avg': 5.4, 'loss': -8.5, 'gain': 28.9, 'held': 24.9}
+   ('br50', 1.0, 0.95, 'trail 2.5 or ma100, stop 5') taken by the account {'trades': 619, 'days': 330, 'win': 41.5, 'avgR': 0.57, 'avg': 10.33, 'loss': -8.0, 'gain': 36.1, 'held': 29.6}
+B. recovery leaders as a state
+   rolling {'cagr': 21.1, 'sh': 1.36, 'dd': 27.6} 2022 on {'cagr': 23.9, 'sh': 1.26, 'dd': 25.7} {2013: -2.7, 2014: 16.0, 2015: 0.0, 2016: 133.0, 2017: -0.3, 2018: -1.2, 2019: -6.9, 2020: 10.9, 2021: 88.0, 2022: 0.0, 2023: -1.6, 2024: 15.5, 2025: 179.8, 2026: -9.5} 
+   picks {2013: (120, None, 0.9, 'trail 2.5 or ma100, stop 5'), 2014: (120, None, 0.9, 'trail 2.5 or ma100, stop 5'), 2015: (120, None, 0.9, 'trail 2.5 or ma100, stop 5'), 2016: (120, None, 0.9, 'trail 2.5 or ma100, stop 5'), 2017: (120, None, 0.9, 'trail 2.5 or ma100, stop 5'), 2018: (120, None, 0.9, 'trail 2.5 or ma100, stop 5'), 2019: (120, None, 0.9, 'trail 2.5 or ma100, stop 5'), 2020: (120, None, 0.9, 'trail 2.5 or ma100, stop 5'), 2021: (120, None, 0.95, 'trail 2.5 or ma100, stop 5'), 2022: (120, 0.5, 0.95, 'trail 2.5 or ma100, stop 5'), 2023: (120, 0.5, 0.95, 'trail 2.5 or ma100, stop 5'), 2024: (120, 0.5, 0.95, 'trail 2.5 or ma100, stop 5'), 2025: (120, 0.5, 0.95, 'trail 2.5 or ma100, stop 5'), 2026: (120, None, 0.95, 'trail 3.5 or ma100, stop 4')} | next (120, 0.5, 0.95, 'trail 2.5 or ma100, stop 5') | median version 16.9 share invested days 0.49
+   file as written, ten slots of 10% {'cagr': 15.100000381469727, 'sh': 1.18, 'dd': 21.1} correlation A and B 0.56
+C. both: half and half {'cagr': 24.9, 'sh': 1.71, 'dd': 27.1} one account, either signal {'cagr': 30.6, 'sh': 1.57, 'dd': 34.0} 2022 on {'cagr': 34.1, 'sh': 1.45, 'dd': 34.0} {2013: 16.0, 2014: 8.2, 2015: -0.8, 2016: 134.8, 2017: 18.0, 2018: -1.2, 2019: -7.5, 2020: 13.7, 2021: 171.0, 2022: 3.0, 2023: 6.7, 2024: 36.1, 2025: 142.6, 2026: 16.9}

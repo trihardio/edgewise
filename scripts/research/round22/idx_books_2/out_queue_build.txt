@@ -1,0 +1,17 @@
+IDX labs: read idx_dead/NOTES.md. The old IDX table does hold the companies that died from 2020 on; the hole is before 2020 (130 of 672 names). Repaired table: idx_dead.
+All labs and reviewers: the Claude plan's 5-hour limit cut everyone off from 17:12 to 17:20 and will probably do so again between 19:00 and 22:20. After every result write the number and the next step to NOTES.md, and finish the best idea before you start a new one.
+US labs and reviewers (us_books_2, nasdaq_small, ndx_*, paper_gap): Yahoo's open of a US stock is the first trade of the day, not the opening auction, and flatters picks at the open. See ndx_stocks_in_play/NOTES.md, 18:00. Test fills at the auction price or minutes later.
+rows 1428869 days 1682 days without data (holidays) 105 2020-01-02 2026-12-22
+year | liquid stocks a day | share with a queue | share with a day average | mean queue | day average over close | open equal to the last close | exchange prints a first trade | first trade over the panel's open
+scripts/research/round22/idx_books_2/queue_build.py:21: RuntimeWarning: Mean of empty slice
+  m = (s.yr == Y)[:, None] & pool; ft = (G["first"] * adj / O)[m]; ft = ft[np.isfinite(ft) & (ft > 0)]; print(Y, round(m[s.yr == Y].sum(1).mean()), round(float(np.isfinite(Q[m]).mean()), 3), round(float(np.isfinite(VW[m]).mean()), 3), round(float(np.nanmean(Q[m])), 3), round(float(np.nanmedian((VW / C)[m])), 4), round(float(same[m].mean()), 3), round(float((G["first"][m] > 0).mean()), 3), (round(float(np.median(ft)), 4), round(float((np.abs(ft - 1) < .001).mean()), 3)) if len(ft) else "")
+scripts/research/round22/idx_books_2/queue_build.py:21: RuntimeWarning: All-NaN slice encountered
+  m = (s.yr == Y)[:, None] & pool; ft = (G["first"] * adj / O)[m]; ft = ft[np.isfinite(ft) & (ft > 0)]; print(Y, round(m[s.yr == Y].sum(1).mean()), round(float(np.isfinite(Q[m]).mean()), 3), round(float(np.isfinite(VW[m]).mean()), 3), round(float(np.nanmean(Q[m])), 3), round(float(np.nanmedian((VW / C)[m])), 4), round(float(same[m].mean()), 3), round(float((G["first"][m] > 0).mean()), 3), (round(float(np.median(ft)), 4), round(float((np.abs(ft - 1) < .001).mean()), 3)) if len(ft) else "")
+2019 188 0.0 0.0 nan nan 0.465 0.0 
+2020 175 1.0 1.0 -0.019 1.0019 0.398 0.136 (1.0, 0.558)
+2021 280 1.0 1.0 0.027 1.0023 0.491 0.16 (1.0, 0.583)
+2022 308 1.0 1.0 0.003 1.0015 0.512 0.146 (1.0, 0.61)
+2023 278 1.0 1.0 0.031 1.0008 0.552 0.161 (1.0, 0.588)
+2024 266 1.0 1.0 0.031 1.0005 0.538 0.213 (1.0, 0.577)
+2025 333 1.0 1.0 0.03 1.0009 0.461 0.932 (1.0, 0.576)
+2026 370 1.0 1.0 0.009 1.001 0.425 0.94 (1.0, 0.574)

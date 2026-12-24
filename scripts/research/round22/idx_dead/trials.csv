@@ -1,0 +1,10 @@
+script,versions,what
+leaders_grid.py,1440,Leaders versions of round 19 rerun on the repaired table
+leaders_grid.py picked,1484,the versions the yearly choice used (177 repaired and 194 old) with -50 -90 -100% write-downs and 2x costs
+r_trend.py,576,Trend State and Rescue: 144 versions each on both tables
+r_trend.py write-downs,16,yearly picks with three write-downs and 2x costs
+r_neural.py,288,neural book shapes on both tables; five net sets refitted on each
+r_neural.py write-downs,24,yearly choice and two fixed shapes under write-downs and 2x costs
+r_vote.py,2712,904 voters on the repaired table and on the old one with own nets and with the lab's nets
+nine.py,144,nine books x two tables x four treatments x with and without the do-not-hold list
+foresight.py,108,nine books without the companies that later died and without ten random sets of the same size

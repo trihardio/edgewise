@@ -1,0 +1,12 @@
+what,versions,result
+"Venue Fade: skip shorts whose funding of 24 hours is under -0.3, -0.5, -1, -2, -3, -5% a day",6,"rolling 13.3, 0.9, -1.7, 0.6, 4.5, 12.2% a year against 8.9%; dead"
+"Venue Fade: the same with the funding of 8 hours",6,"rolling 10.3, 11.4, -0.6, 3.3, 4.8, 5.6%; dead"
+"Venue Fade: leave a short once its day of funding is under -0.5, -1, -2, -3, -5%",5,"rolling 4.8, 1.8, 2.9, 4.0, 3.2%; dead"
+"Venue Fade: skip and leave together",3,"rolling -1.2, 1.1, 1.1%; dead"
+"Venue Fade: funding variant and version chosen together each January; average of the 20 variants",2,"3.2 and 4.2% a year; dead"
+"Venue Fade: filled 1, 3, 6, 10, 30, 60 minutes late",6,"the 2026 version 30.9, 30.2, 29.4, 28.6, 27.3, 25.9% a year against 32.1%"
+"Venue Fade: entry 12, 6, 3, 2, 1 hours earlier and 1, 2, 3, 6, 12 hours later",10,"rolling 5.9 to 14.3%, no pattern; the yearly choice jumps"
+"Venue Fade: average of the best 3, 5, 10, 20, 40, 64 and of all 128 versions",7,"13.3 to 18.5%, Sharpe 1.11 to 1.63; all 128: 17.9%, 1.63"
+"Unlock Short: average of all 80 versions, of 20 of them",2,"16.0% a year, Sharpe 1.19 against 8.2%, 0.66 for the January choice"
+"Crash Net: average of the best 5, 20, 60, of all 384, of twelve",5,"orders one bar late: 27.4, 26.0, 25.2, 27.4, 26.9% a year; Sharpe 1.40, 1.55, 1.85, 2.64, 2.63"
+"Discount Snapback: old NAVs on 10, 20, 40, 90% of the funds, the same funds or others, one session late",7,"measures a fault, not a strategy: 19.6, 18.7, 18.2, 13.8% a year against 21.5%"

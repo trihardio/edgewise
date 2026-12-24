@@ -9,7 +9,7 @@
 name: IDX Turtle Breakout After Sweep
 spec_note: '[[IDX Turtle Breakout Sweep]]'
 summary: IDX Turtle Breakout After Sweep
-status: backtesting
+status: retired   # 2026-12-25 (round 22), do not trade: 10.5% a year with a 29.5% worst fall (1,127 trades, +0.36R); version 2 of the same idea made 15.2%, and the Foreign Tide paper account covers it. Was: backtesting
 kind: swing
 market: idx
 symbols:

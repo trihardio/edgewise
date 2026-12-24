@@ -1,0 +1,13 @@
+"""The dead companies' best and worst purchases, against the raw SEC prints; result of the dead with a snapshot, seen through the snapshot and through SEC prints alone (same reports); ends while held."""
+from fdlib import *
+import duckdb
+e = pd.read_parquet(W / "E_new.parquet"); e["g"] = grand("new", "drop"); q2 = np.load(W / "p2.npz"); ps = np.full(N, -1); ps[q2["js"]] = np.arange(len(q2["js"])); P2 = np.load(W / "p2_P.npy", mmap_mode="r"); P0 = np.load(UF / "P.npy", mmap_mode="r"); last = LAST.copy(); last[q2["js"]] = q2["last"]
+d = e[(e.src == 0) & (e.end > 0) & (e.g > .97) & (e.px >= 2) & (e.hsc < .015) & (e.e0 >= 0) & (e.mc < 2e9) & e.y21.notna()].copy(); tk = pd.read_parquet(UF / "tk.parquet").groupby("cik").tk.last()
+def raw(r):
+    p, s = np.array(P0[:, r.j]), np.array(P2[:, ps[r.j]]); f = lambda x, t, w: next((round(float(x[t + k]), 2) for k in range(w) if t + k < T and np.isfinite(x[t + k])), np.nan); return f(p, int(r.e0), 6), f(p, min(int(r.e0) + 21, T - 1), 11), f(s, int(r.e0), 1), f(s, min(int(r.e0) + 21, T - 1), 11)
+for nm, x in (("best", d.nlargest(14, "y21")), ("worst", d.nsmallest(6, "y21"))):
+    o = x[["y21", "mc", "snap"]].copy(); o["day"] = days[x.e0.values]; o["tk"] = [tk.get(ciks[j], "") for j in x.j]; o[["sec_in", "sec_out", "new_in", "new_out"]] = [raw(r) for r in x.itertuples()]; print(nm); print(o.assign(mc=(o.mc / 1e6).round(), y21=o.y21.round(2)).to_string(index=False))
+b = d.y21; print("dead picks over .97: mean %.2f%%, without the best 5 %.2f%%, median %.2f%%, n %d" % (100 * b.mean(), 100 * b.sort_values().iloc[:-5].mean(), 100 * b.median(), len(b)))
+o = pd.read_parquet(W / "E_old.parquet")[["j", "a0", "y21"]].rename(columns={"y21": "y_old"}); m = e[(e.snap > 0) & (e.end > 0) & (e.mc < 3e8)].merge(o, on=["j", "a0"]).dropna(subset=["y21", "y_old"]); c = lambda s: 100 * s.clip(-1, 1.5).mean(); h = m[m.g > .98]; print("same reports of dead companies, over IWM in 21 sessions: through the snapshot %.2f%%, through SEC prints alone %.2f%% (n %d) | scored over .98: %.2f%% and %.2f%% (n %d)" % (c(m.y21), c(m.y_old), len(m), c(h.y21), c(h.y_old), len(h)))
+en = (d.e0 + 21 > last[d.j.values]); print("dead picks whose company stopped trading within 21 sessions:", int(en.sum()), "deal", int((en & (d.end == 1)).sum()), "unexplained (loses half)", int((en & (d.end == 2)).sum()), "mean result", round(100 * d.y21[en].mean(), 1))
+y = d[(d.end == 2)]; print("of dead companies' last prints after 2014, still over $2:", int(((np.array([np.nan_to_num(P2[last[j], ps[j]]) for j in q2["js"]]) > 2) & (END[q2["js"]] == 2) & (last[q2["js"]] > S0)).sum()), "of", int(((END[q2["js"]] == 2) & (last[q2["js"]] > S0)).sum()))

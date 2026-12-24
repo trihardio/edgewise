@@ -1,0 +1,111 @@
+IDX labs: read idx_dead/NOTES.md. The old IDX table does hold the companies that died from 2020 on; the hole is before 2020 (130 of 672 names). Repaired table: idx_dead.
+new net+ 3/12 none         one day: 46.5% Sh 1.31 | gain +0.00, days better 0/5 | by period +0.00 +0.00 +0.00 +0.00 | five days in one book 47.8% Sh 1.50 DD 33
+new net+ 3/12 fast>0.5     one day: 44.5% Sh 1.26 | gain -0.05, days better 0/5 | by period -0.10 +0.01 -0.14 +0.01 | five days in one book 45.8% Sh 1.45 DD 34
+new net+ 3/12 fast>0.6     one day: 43.8% Sh 1.25 | gain -0.06, days better 1/5 | by period -0.08 +0.03 -0.24 +0.01 | five days in one book 45.3% Sh 1.45 DD 31
+new net+ 3/12 fast>0.7     one day: 44.6% Sh 1.26 | gain -0.05, days better 1/5 | by period -0.07 -0.07 -0.09 +0.01 | five days in one book 46.1% Sh 1.46 DD 36
+new net+ 3/12 fast>0.8     one day: 44.0% Sh 1.23 | gain -0.08, days better 2/5 | by period -0.17 +0.05 -0.18 -0.02 | five days in one book 45.7% Sh 1.44 DD 34
+new net+ 3/12 fast>0.9     one day: 44.4% Sh 1.17 | gain -0.14, days better 2/5 | by period -0.39 +0.10 +0.01 -0.20 | five days in one book 46.4% Sh 1.39 DD 36
+new net+ 3/12 up           one day: 43.6% Sh 1.23 | gain -0.08, days better 3/5 | by period -0.53 +0.31 -0.01 -0.01 | five days in one book 45.6% Sh 1.52 DD 30
+new net+ 3/12 fast>0.5 up  one day: 45.6% Sh 1.27 | gain -0.04, days better 3/5 | by period -0.46 +0.35 +0.03 +0.02 | five days in one book 47.6% Sh 1.57 DD 30
+new net+ 3/12 fast>0.6 up  one day: 43.8% Sh 1.22 | gain -0.09, days better 2/5 | by period -0.47 +0.37 -0.10 -0.05 | five days in one book 45.8% Sh 1.52 DD 32
+new net+ 3/12 fast>0.7 up  one day: 43.2% Sh 1.20 | gain -0.11, days better 2/5 | by period -0.52 +0.28 -0.02 -0.09 | five days in one book 45.3% Sh 1.49 DD 31
+new net+ 3/12 fast>0.8 up  one day: 43.5% Sh 1.18 | gain -0.13, days better 2/5 | by period -0.59 +0.07 +0.08 -0.03 | five days in one book 45.9% Sh 1.49 DD 30
+new net+ 3/12 fast>0.9 up  one day: 42.7% Sh 1.11 | gain -0.20, days better 1/5 | by period -0.71 +0.03 +0.20 -0.21 | five days in one book 45.1% Sh 1.39 DD 32
+  CHOSEN each January new net+ 3/12: gain +0.00, days better 0/5; five days in one book 47.6% Sh 1.47 DD 33 against 47.6% 1.47 33 | ['none', 'none', 'none', 'none', 'none', 'none', 'none', 'none', 'none', 'none', 'none', 'none', 'none', 'none']
+  random filter passing 0.93 as fast>0.6: gain -0.04 sd 0.03 best -0.00
+  random filter passing 0.46 as fast>0.7 up: gain -0.23 sd 0.06 best -0.10
+  random filter passing 0.41 as fast>0.8 up: gain -0.24 sd 0.07 best -0.15
+new net+ 3/6 none         one day: 48.2% Sh 1.30 | gain +0.00, days better 0/5 | by period +0.00 +0.00 +0.00 +0.00 | five days in one book 49.6% Sh 1.48 DD 41
+new net+ 3/6 fast>0.5     one day: 45.8% Sh 1.25 | gain -0.05, days better 1/5 | by period -0.03 -0.03 -0.10 -0.06 | five days in one book 47.2% Sh 1.43 DD 43
+new net+ 3/6 fast>0.6     one day: 45.2% Sh 1.24 | gain -0.07, days better 0/5 | by period -0.05 -0.06 -0.12 -0.05 | five days in one book 46.6% Sh 1.41 DD 43
+new net+ 3/6 fast>0.7     one day: 43.1% Sh 1.18 | gain -0.13, days better 0/5 | by period -0.11 -0.17 -0.13 -0.11 | five days in one book 44.5% Sh 1.35 DD 48
+new net+ 3/6 fast>0.8     one day: 40.4% Sh 1.11 | gain -0.19, days better 0/5 | by period -0.14 -0.24 -0.23 -0.18 | five days in one book 41.9% Sh 1.28 DD 45
+new net+ 3/6 fast>0.9     one day: 39.0% Sh 1.06 | gain -0.25, days better 0/5 | by period -0.23 -0.13 -0.10 -0.47 | five days in one book 40.8% Sh 1.24 DD 44
+new net+ 3/6 up           one day: 39.2% Sh 1.10 | gain -0.21, days better 0/5 | by period -0.43 +0.04 -0.07 -0.33 | five days in one book 41.0% Sh 1.32 DD 43
+new net+ 3/6 fast>0.5 up  one day: 39.9% Sh 1.11 | gain -0.19, days better 0/5 | by period -0.38 +0.09 -0.10 -0.33 | five days in one book 41.7% Sh 1.34 DD 42
+new net+ 3/6 fast>0.6 up  one day: 39.4% Sh 1.11 | gain -0.20, days better 0/5 | by period -0.40 +0.10 -0.13 -0.33 | five days in one book 41.2% Sh 1.34 DD 41
+new net+ 3/6 fast>0.7 up  one day: 38.8% Sh 1.08 | gain -0.22, days better 0/5 | by period -0.46 +0.14 -0.15 -0.35 | five days in one book 40.7% Sh 1.32 DD 38
+new net+ 3/6 fast>0.8 up  one day: 38.9% Sh 1.09 | gain -0.22, days better 0/5 | by period -0.41 +0.08 -0.12 -0.37 | five days in one book 41.0% Sh 1.33 DD 39
+new net+ 3/6 fast>0.9 up  one day: 39.0% Sh 1.10 | gain -0.21, days better 0/5 | by period -0.40 +0.05 +0.08 -0.50 | five days in one book 41.0% Sh 1.35 DD 31
+  CHOSEN each January new net+ 3/6: gain +0.00, days better 0/5; five days in one book 49.9% Sh 1.47 DD 41 against 49.9% 1.47 41 | ['none', 'none', 'none', 'none', 'none', 'none', 'none', 'none', 'none', 'none', 'none', 'none', 'none', 'none']
+new net+ 5/20 none         one day: 45.4% Sh 1.50 | gain +0.00, days better 0/5 | by period +0.00 +0.00 +0.00 +0.00 | five days in one book 46.1% Sh 1.66 DD 29
+new net+ 5/20 fast>0.5     one day: 44.7% Sh 1.48 | gain -0.02, days better 1/5 | by period -0.08 -0.07 -0.01 +0.07 | five days in one book 45.5% Sh 1.64 DD 34
+new net+ 5/20 fast>0.6     one day: 43.6% Sh 1.45 | gain -0.05, days better 1/5 | by period -0.14 -0.11 -0.03 +0.07 | five days in one book 44.4% Sh 1.61 DD 33
+new net+ 5/20 fast>0.7     one day: 41.7% Sh 1.39 | gain -0.11, days better 1/5 | by period -0.29 -0.14 -0.03 -0.00 | five days in one book 42.5% Sh 1.54 DD 33
+new net+ 5/20 fast>0.8     one day: 44.1% Sh 1.44 | gain -0.06, days better 1/5 | by period -0.15 +0.09 -0.04 -0.11 | five days in one book 45.0% Sh 1.62 DD 32
+new net+ 5/20 fast>0.9     one day: 42.8% Sh 1.32 | gain -0.18, days better 1/5 | by period -0.24 +0.20 +0.15 -0.70 | five days in one book 43.9% Sh 1.50 DD 34
+new net+ 5/20 up           one day: 43.2% Sh 1.41 | gain -0.09, days better 1/5 | by period -0.30 +0.08 +0.22 -0.29 | five days in one book 44.3% Sh 1.64 DD 31
+new net+ 5/20 fast>0.5 up  one day: 42.0% Sh 1.38 | gain -0.12, days better 1/5 | by period -0.36 +0.11 +0.17 -0.32 | five days in one book 43.0% Sh 1.59 DD 31
+new net+ 5/20 fast>0.6 up  one day: 41.8% Sh 1.37 | gain -0.13, days better 1/5 | by period -0.33 +0.13 +0.18 -0.39 | five days in one book 42.8% Sh 1.59 DD 31
+new net+ 5/20 fast>0.7 up  one day: 41.7% Sh 1.37 | gain -0.13, days better 1/5 | by period -0.32 +0.08 +0.19 -0.39 | five days in one book 42.8% Sh 1.59 DD 30
+new net+ 5/20 fast>0.8 up  one day: 42.0% Sh 1.34 | gain -0.16, days better 1/5 | by period -0.47 +0.18 +0.19 -0.43 | five days in one book 43.2% Sh 1.58 DD 34
+new net+ 5/20 fast>0.9 up  one day: 39.8% Sh 1.23 | gain -0.27, days better 0/5 | by period -0.34 +0.11 -0.02 -0.73 | five days in one book 41.3% Sh 1.47 DD 30
+  CHOSEN each January new net+ 5/20: gain -0.09, days better 0/5; five days in one book 44.0% Sh 1.57 DD 29 against 46.4% 1.66 29 | ['none', 'none', 'none', 'none', 'none', 'none', 'none', 'none', 'none', 'none', 'fast>0.9', 'fast>0.9', 'none', 'none']
+new net+ 10/40 none         one day: 33.8% Sh 1.35 | gain +0.00, days better 0/5 | by period +0.00 +0.00 +0.00 +0.00 | five days in one book 34.2% Sh 1.44 DD 38
+new net+ 10/40 fast>0.5     one day: 32.1% Sh 1.29 | gain -0.06, days better 0/5 | by period -0.07 -0.02 +0.02 -0.15 | five days in one book 32.4% Sh 1.38 DD 39
+new net+ 10/40 fast>0.6     one day: 32.0% Sh 1.28 | gain -0.07, days better 0/5 | by period -0.07 +0.05 -0.08 -0.13 | five days in one book 32.3% Sh 1.37 DD 38
+new net+ 10/40 fast>0.7     one day: 31.8% Sh 1.27 | gain -0.08, days better 1/5 | by period -0.11 +0.12 -0.17 -0.11 | five days in one book 32.1% Sh 1.36 DD 39
+new net+ 10/40 fast>0.8     one day: 33.2% Sh 1.31 | gain -0.04, days better 0/5 | by period -0.06 +0.11 -0.09 -0.08 | five days in one book 33.6% Sh 1.41 DD 37
+new net+ 10/40 fast>0.9     one day: 32.2% Sh 1.19 | gain -0.16, days better 0/5 | by period -0.17 +0.16 +0.20 -0.74 | five days in one book 32.7% Sh 1.29 DD 38
+new net+ 10/40 up           one day: 32.7% Sh 1.29 | gain -0.05, days better 2/5 | by period -0.18 +0.24 -0.01 -0.16 | five days in one book 33.1% Sh 1.42 DD 40
+new net+ 10/40 fast>0.5 up  one day: 32.2% Sh 1.28 | gain -0.07, days better 1/5 | by period -0.18 +0.35 -0.11 -0.20 | five days in one book 32.7% Sh 1.41 DD 40
+new net+ 10/40 fast>0.6 up  one day: 33.4% Sh 1.32 | gain -0.03, days better 1/5 | by period -0.16 +0.44 -0.02 -0.22 | five days in one book 33.9% Sh 1.45 DD 37
+new net+ 10/40 fast>0.7 up  one day: 32.4% Sh 1.28 | gain -0.07, days better 1/5 | by period -0.24 +0.33 +0.06 -0.30 | five days in one book 32.9% Sh 1.41 DD 35
+new net+ 10/40 fast>0.8 up  one day: 34.5% Sh 1.31 | gain -0.04, days better 2/5 | by period -0.33 +0.48 +0.18 -0.31 | five days in one book 35.0% Sh 1.45 DD 38
+new net+ 10/40 fast>0.9 up  one day: 31.4% Sh 1.14 | gain -0.20, days better 0/5 | by period -0.23 +0.20 +0.37 -1.02 | five days in one book 32.0% Sh 1.29 DD 37
+  CHOSEN each January new net+ 10/40: gain -0.21, days better 0/5; five days in one book 28.5% Sh 1.21 DD 37 against 33.4% 1.40 38 | ['none', 'none', 'fast>0.8', 'none', 'none', 'none', 'fast>0.6 up', 'fast>0.6 up', 'fast>0.6 up', 'fast>0.9 up', 'fast>0.9 up', 'fast>0.8 up', 'fast>0.8 up', 'fast>0.8']
+new net 3/12 none         one day: 41.3% Sh 1.18 | gain +0.00, days better 0/5 | by period +0.00 +0.00 +0.00 +0.00 | five days in one book 42.8% Sh 1.38 DD 44
+new net 3/12 fast>0.5     one day: 42.2% Sh 1.20 | gain +0.02, days better 4/5 | by period +0.01 +0.06 -0.04 +0.04 | five days in one book 43.7% Sh 1.40 DD 44
+new net 3/12 fast>0.6     one day: 43.1% Sh 1.22 | gain +0.04, days better 4/5 | by period -0.09 +0.20 -0.04 +0.09 | five days in one book 44.6% Sh 1.42 DD 43
+new net 3/12 fast>0.7     one day: 44.4% Sh 1.24 | gain +0.06, days better 4/5 | by period -0.06 +0.15 -0.03 +0.15 | five days in one book 45.9% Sh 1.44 DD 44
+new net 3/12 fast>0.8     one day: 44.5% Sh 1.23 | gain +0.05, days better 2/5 | by period -0.17 +0.13 -0.25 +0.37 | five days in one book 46.1% Sh 1.43 DD 43
+new net 3/12 fast>0.9     one day: 40.5% Sh 1.09 | gain -0.09, days better 1/5 | by period +0.05 -0.39 -0.29 +0.12 | five days in one book 42.4% Sh 1.30 DD 52
+new net 3/12 up           one day: 36.0% Sh 1.02 | gain -0.16, days better 1/5 | by period -0.12 -0.30 -0.35 -0.02 | five days in one book 38.1% Sh 1.30 DD 50
+new net 3/12 fast>0.5 up  one day: 37.7% Sh 1.07 | gain -0.11, days better 0/5 | by period -0.04 -0.29 -0.31 +0.05 | five days in one book 39.9% Sh 1.35 DD 49
+new net 3/12 fast>0.6 up  one day: 35.8% Sh 1.03 | gain -0.15, days better 0/5 | by period -0.07 -0.34 -0.36 +0.02 | five days in one book 38.0% Sh 1.30 DD 52
+new net 3/12 fast>0.7 up  one day: 36.3% Sh 1.03 | gain -0.15, days better 0/5 | by period -0.04 -0.30 -0.35 -0.02 | five days in one book 38.4% Sh 1.31 DD 55
+new net 3/12 fast>0.8 up  one day: 38.1% Sh 1.05 | gain -0.13, days better 0/5 | by period -0.07 -0.24 -0.43 +0.08 | five days in one book 40.3% Sh 1.34 DD 53
+new net 3/12 fast>0.9 up  one day: 39.2% Sh 1.05 | gain -0.13, days better 1/5 | by period +0.33 -0.61 -0.14 -0.21 | five days in one book 41.7% Sh 1.34 DD 49
+  CHOSEN each January new net 3/12: gain +0.04, days better 3/5; five days in one book 46.4% Sh 1.44 DD 43 against 43.3% 1.37 44 | ['none', 'fast>0.9 up', 'fast>0.9 up', 'fast>0.9 up', 'fast>0.9 up', 'fast>0.9 up', 'fast>0.5', 'fast>0.6', 'fast>0.6', 'fast>0.7', 'fast>0.7', 'fast>0.7', 'fast>0.6', 'fast>0.7']
+  random filter passing 0.94 as fast>0.6: gain -0.02 sd 0.04 best +0.05
+  random filter passing 0.46 as fast>0.7 up: gain -0.19 sd 0.06 best -0.05
+  random filter passing 0.41 as fast>0.8 up: gain -0.21 sd 0.11 best -0.00
+new net 3/6 none         one day: 33.2% Sh 0.96 | gain +0.00, days better 0/5 | by period +0.00 +0.00 +0.00 +0.00 | five days in one book 34.6% Sh 1.11 DD 53
+new net 3/6 fast>0.5     one day: 34.1% Sh 0.98 | gain +0.02, days better 5/5 | by period +0.03 -0.00 -0.03 +0.07 | five days in one book 35.6% Sh 1.14 DD 54
+new net 3/6 fast>0.6     one day: 34.4% Sh 0.98 | gain +0.03, days better 4/5 | by period +0.04 +0.01 -0.05 +0.07 | five days in one book 35.8% Sh 1.14 DD 54
+new net 3/6 fast>0.7     one day: 35.4% Sh 1.00 | gain +0.04, days better 3/5 | by period +0.03 -0.03 -0.03 +0.15 | five days in one book 36.8% Sh 1.16 DD 54
+new net 3/6 fast>0.8     one day: 34.3% Sh 0.96 | gain +0.00, days better 2/5 | by period -0.12 -0.11 -0.09 +0.23 | five days in one book 35.8% Sh 1.12 DD 53
+new net 3/6 fast>0.9     one day: 28.6% Sh 0.82 | gain -0.14, days better 0/5 | by period -0.00 -0.49 -0.00 -0.10 | five days in one book 30.3% Sh 0.96 DD 50
+new net 3/6 up           one day: 32.6% Sh 0.93 | gain -0.03, days better 2/5 | by period -0.02 -0.20 +0.02 +0.04 | five days in one book 34.4% Sh 1.15 DD 50
+new net 3/6 fast>0.5 up  one day: 32.1% Sh 0.92 | gain -0.04, days better 2/5 | by period -0.03 -0.22 +0.03 +0.04 | five days in one book 34.0% Sh 1.14 DD 49
+new net 3/6 fast>0.6 up  one day: 32.5% Sh 0.93 | gain -0.02, days better 1/5 | by period +0.02 -0.25 +0.04 +0.04 | five days in one book 34.5% Sh 1.16 DD 48
+new net 3/6 fast>0.7 up  one day: 32.5% Sh 0.93 | gain -0.03, days better 2/5 | by period +0.06 -0.28 +0.02 +0.02 | five days in one book 34.4% Sh 1.15 DD 46
+new net 3/6 fast>0.8 up  one day: 31.3% Sh 0.90 | gain -0.05, days better 1/5 | by period -0.01 -0.42 -0.07 +0.14 | five days in one book 33.2% Sh 1.12 DD 45
+new net 3/6 fast>0.9 up  one day: 25.6% Sh 0.78 | gain -0.18, days better 1/5 | by period +0.03 -0.44 -0.09 -0.23 | five days in one book 27.3% Sh 0.98 DD 38
+  CHOSEN each January new net 3/6: gain -0.01, days better 3/5; five days in one book 35.4% Sh 1.13 DD 54 against 35.7% 1.13 53 | ['none', 'none', 'fast>0.5', 'fast>0.7 up', 'fast>0.5', 'fast>0.6', 'fast>0.6', 'fast>0.6', 'fast>0.6', 'fast>0.6', 'fast>0.6', 'fast>0.6', 'fast>0.6', 'fast>0.7']
+new net 5/20 none         one day: 39.2% Sh 1.33 | gain +0.00, days better 0/5 | by period +0.00 +0.00 +0.00 +0.00 | five days in one book 39.9% Sh 1.50 DD 43
+new net 5/20 fast>0.5     one day: 38.5% Sh 1.31 | gain -0.02, days better 1/5 | by period +0.00 -0.14 -0.05 +0.05 | five days in one book 39.3% Sh 1.48 DD 44
+new net 5/20 fast>0.6     one day: 38.4% Sh 1.31 | gain -0.02, days better 2/5 | by period -0.01 -0.10 -0.12 +0.07 | five days in one book 39.2% Sh 1.48 DD 44
+new net 5/20 fast>0.7     one day: 39.5% Sh 1.32 | gain -0.00, days better 3/5 | by period +0.01 -0.01 -0.04 -0.00 | five days in one book 40.3% Sh 1.50 DD 43
+new net 5/20 fast>0.8     one day: 36.8% Sh 1.23 | gain -0.09, days better 2/5 | by period -0.04 -0.06 -0.42 +0.05 | five days in one book 37.7% Sh 1.41 DD 46
+new net 5/20 fast>0.9     one day: 39.7% Sh 1.25 | gain -0.08, days better 2/5 | by period +0.02 -0.06 -0.19 -0.15 | five days in one book 40.8% Sh 1.44 DD 50
+new net 5/20 up           one day: 35.6% Sh 1.19 | gain -0.13, days better 2/5 | by period -0.11 -0.17 -0.17 -0.14 | five days in one book 36.7% Sh 1.43 DD 46
+new net 5/20 fast>0.5 up  one day: 35.7% Sh 1.20 | gain -0.13, days better 2/5 | by period -0.07 -0.11 -0.18 -0.19 | five days in one book 36.8% Sh 1.44 DD 45
+new net 5/20 fast>0.6 up  one day: 36.9% Sh 1.23 | gain -0.10, days better 2/5 | by period -0.09 -0.05 -0.20 -0.09 | five days in one book 38.0% Sh 1.48 DD 47
+new net 5/20 fast>0.7 up  one day: 35.9% Sh 1.19 | gain -0.14, days better 1/5 | by period -0.25 -0.05 -0.24 -0.04 | five days in one book 36.9% Sh 1.43 DD 48
+new net 5/20 fast>0.8 up  one day: 37.2% Sh 1.22 | gain -0.11, days better 1/5 | by period -0.11 +0.00 -0.37 -0.04 | five days in one book 38.4% Sh 1.47 DD 45
+new net 5/20 fast>0.9 up  one day: 33.0% Sh 1.04 | gain -0.28, days better 0/5 | by period +0.02 -0.14 -0.30 -0.72 | five days in one book 34.4% Sh 1.28 DD 46
+  CHOSEN each January new net 5/20: gain -0.04, days better 1/5; five days in one book 42.1% Sh 1.52 DD 49 against 41.8% 1.55 43 | ['fast>0.5', 'fast>0.5', 'fast>0.5', 'fast>0.9', 'fast>0.9', 'fast>0.9', 'fast>0.9 up', 'fast>0.7', 'fast>0.7', 'fast>0.7', 'none', 'none', 'none', 'none']
+new net 10/40 none         one day: 34.2% Sh 1.41 | gain +0.00, days better 0/5 | by period +0.00 +0.00 +0.00 +0.00 | five days in one book 34.5% Sh 1.52 DD 46
+new net 10/40 fast>0.5     one day: 33.2% Sh 1.39 | gain -0.03, days better 1/5 | by period -0.06 +0.03 -0.10 +0.04 | five days in one book 33.5% Sh 1.49 DD 47
+new net 10/40 fast>0.6     one day: 32.7% Sh 1.36 | gain -0.05, days better 1/5 | by period -0.11 +0.06 -0.19 +0.06 | five days in one book 33.0% Sh 1.47 DD 47
+new net 10/40 fast>0.7     one day: 33.2% Sh 1.37 | gain -0.04, days better 2/5 | by period -0.13 +0.16 -0.25 +0.09 | five days in one book 33.5% Sh 1.48 DD 46
+new net 10/40 fast>0.8     one day: 34.1% Sh 1.39 | gain -0.02, days better 2/5 | by period -0.07 +0.21 -0.21 +0.01 | five days in one book 34.4% Sh 1.50 DD 45
+new net 10/40 fast>0.9     one day: 32.8% Sh 1.24 | gain -0.17, days better 1/5 | by period -0.13 -0.07 +0.14 -0.57 | five days in one book 33.3% Sh 1.37 DD 43
+new net 10/40 up           one day: 32.8% Sh 1.34 | gain -0.07, days better 2/5 | by period -0.17 +0.00 +0.09 -0.14 | five days in one book 33.3% Sh 1.50 DD 43
+new net 10/40 fast>0.5 up  one day: 33.0% Sh 1.36 | gain -0.05, days better 2/5 | by period -0.18 +0.11 +0.08 -0.15 | five days in one book 33.4% Sh 1.52 DD 42
+new net 10/40 fast>0.6 up  one day: 33.0% Sh 1.36 | gain -0.05, days better 2/5 | by period -0.19 +0.10 +0.07 -0.12 | five days in one book 33.5% Sh 1.51 DD 43
+new net 10/40 fast>0.7 up  one day: 34.0% Sh 1.39 | gain -0.02, days better 3/5 | by period -0.30 +0.26 +0.11 -0.06 | five days in one book 34.5% Sh 1.55 DD 40
+new net 10/40 fast>0.8 up  one day: 33.6% Sh 1.34 | gain -0.07, days better 1/5 | by period -0.31 +0.14 -0.01 -0.05 | five days in one book 34.1% Sh 1.50 DD 41
+new net 10/40 fast>0.9 up  one day: 31.7% Sh 1.19 | gain -0.22, days better 0/5 | by period -0.37 +0.01 +0.30 -0.70 | five days in one book 32.3% Sh 1.37 DD 38
+  CHOSEN each January new net 10/40: gain -0.08, days better 1/5; five days in one book 33.0% Sh 1.45 DD 45 against 34.9% 1.53 46 | ['fast>0.9', 'none', 'none', 'none', 'none', 'none', 'fast>0.8', 'fast>0.8', 'fast>0.8', 'fast>0.5 up', 'none', 'none', 'none', 'none']

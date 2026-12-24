@@ -420,6 +420,17 @@ def _ma_trend(ch: Chart) -> Shot:
                 lines=[fast, slow], line_names=["SMA 50", "SMA 200"])
 
 
+@example("breadth", "IDX:BBRI", "1d", "stocks_long")
+def _breadth(ch: Chart) -> Shot:
+    share, avg = 100 * ch.series("breadth(50)"), ch.series("sma(close, 50)")
+    # the crossing that the next bars confirm: breadth keeps rising after it
+    t = best(ch, ch.fires("crosses_above(breadth(50), 0.5)"), lambda t: share[t + 6] - share[t])
+    return Shot(t, [ch.text(t, ch.above(t), f"breadth {share[t]:.0f}%")],
+                f"{ch.symbol} {ch.tf}, {ch.when(t)}. {share[t]:.0f}% of IDX stocks closed above their own 50-day average, up from "
+                f"{share[t - 1]:.0f}% the day before; six sessions later it was {share[t + 6]:.0f}%. The chart is one of those stocks. "
+                f"The IDX strategies count breadth(50) > 0.5 as a market where most stocks rise.", lines=[avg], line_names=["SMA 50"])
+
+
 @example("relative-volume")
 def _rvol(ch: Chart) -> Shot:
     rv = ch.series("rvol(20)")

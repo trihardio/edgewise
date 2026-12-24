@@ -1,0 +1,2 @@
+from lib import *
+q = pd.read_parquet(D / "data/truev_min.parquet"); print(len(q), q.t.nunique()); g = q[q.t.str.contains("26DEC22")]; print(g.groupby("t").agg(n=("ts", "size"), a=("ts", "min"), z=("ts", "max"), v=("vol", "sum")).assign(a=lambda d: pd.to_datetime(d.a, unit="s"), z=lambda d: pd.to_datetime(d.z, unit="s")).to_string()); t = g.groupby("t").vol.sum().idxmax(); print(g[g.t == t].head(12).to_string())

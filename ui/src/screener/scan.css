@@ -59,7 +59,10 @@
 .scn-why p + p { margin-top: 6px; }
 .scn-cap::first-letter { text-transform: uppercase; }
 .scn-warn { color: var(--ind-2); }
-@media (max-width: 1320px) { .scn-table .scn-wide { display: none; } } /* the same figures are in the opened row */
+@media (max-width: 1320px) {
+  .scn-table .scn-wide { display: none; } /* the same figures are in the opened row */
+  .scn-table tr:not(.scn-detail) > * { padding-inline: 5px; }
+}
 .scn .scr-icon { padding: 5px; color: var(--mute); }
 .scn .scr-icon:hover { color: var(--text-1); background: var(--active); }
 
@@ -71,6 +74,7 @@
 .scn-size { max-width: 260px; }
 .scn-size[data-result='failed'] { color: var(--down); }
 .scn-size[data-result='supported'] { color: var(--text-2); }
+.scn-fired::before { content: ""; display: inline-block; width: 7px; height: 7px; margin: 0 6px 1px 0; border-radius: 50%; background: var(--up); } /* the list is not sorted by state */
 .scn-status { display: inline-flex; align-items: center; gap: 4px; }
 .scn-stage { color: var(--text-2); }
 .scn-stage[data-stage='early'] { color: var(--up); }

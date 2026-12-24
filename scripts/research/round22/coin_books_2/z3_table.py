@@ -1,0 +1,11 @@
+"""Numbers for the report: step by step from the live lean to Lean All Exchanges, the difference by year at equal risk, and bitcoin at the swings of Crowd Fade."""
+from c3_one import *
+if __name__ == "__main__":
+    W = {s: np.load(ME / f"data/w_{s}.npz")["W"][sl].astype(float) for s in SETS}; BN = flags(); T3 = (W["B_all"] + W["G_all"] + W["O_all"]) / 3; S0 = "2024-07"; R = {}
+    for k in (1., 2.):
+        print(f"costs x{k:.0f}"); b, tn = go(W["BG_all"], None, k); b = b[S0:]; line("live rule", b, None, tn)
+        for nm, X, band in (("+ band", W["BG_all"], "cost"), ("+ band + list", ban(W["BG_all"], BN), "cost"), ("thirds alone", T3, None), ("thirds + band", T3, "cost"), ("thirds + band + list", ban(T3, BN), "cost")): x, tn = go(X, band, k); x = x[S0:]; R[nm, k] = x; line(nm, x, b, tn)
+        x = R["thirds + band + list", k]; q = x * b.std() / x.std() - b; print("   difference by year at equal risk, points", (100 * q.groupby(q.index.year).sum()).round(1).to_dict(), "| months the change was better", round(100 * (q.resample("ME").sum() > 0).mean()))
+    cf = pd.read_csv(ME / "returns_crowd_fade.csv", index_col=0, parse_dates=True).ret; g = np.load(ME / "data/crowd.npz", allow_pickle=True); i = [str(c) for c in g["C"]].index("BTCUSDT"); bt = pd.Series(g["net"][:, i].astype(float), pd.DatetimeIndex(g["days"]) + pd.Timedelta(days=1)).reindex(cf.index); line("bitcoin at Crowd Fade's swings", bt * cf.std() / bt.std()); line("Crowd Fade", cf); print("crowd fade days", len(cf), cf.index[0].date(), cf.index[-1].date())
+    lx = pd.read_csv(ME / "returns_lean_all_exchanges.csv", index_col=0, parse_dates=True).ret; print("lean days", len(lx), lx.index[0].date(), lx.index[-1].date(), "| Oct-Dec 2026", round(100 * ((1 + lx["2026-10":]).prod() - 1), 1), "| Crowd Fade Oct-Dec 2026", round(100 * ((1 + cf["2026-10":]).prod() - 1), 1), "| December", round(100 * ((1 + lx["2026-12":]).prod() - 1), 1), round(100 * ((1 + cf["2026-12":]).prod() - 1), 1))
+    B = pd.DataFrame({s: go(W[s], "cost")[0] for s in ("B_all", "G_all", "O_all")}); h = B["2024-04":].groupby(pd.PeriodIndex(B["2024-04":].index, freq="2Q")).apply(lambda v: v.mean() / v.std() * 365 ** .5); print("Sharpe of each exchange's lean by half year"); print(h.iloc[::1].round(1).to_string()); print("correlation of the three", B["2024-04":].corr().round(2).to_numpy().tolist())

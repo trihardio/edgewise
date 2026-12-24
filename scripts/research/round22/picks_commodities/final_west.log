@@ -1,0 +1,24 @@
+West family mix                          {'cagr': 6.4, 'vol': 7.6, 'sr': 0.86, 'dd': 14.2} no best year 0.82 | 10-17 0.41 18-24 0.84 Apr24+ 0.8
+  at 2x costs                            {'cagr': 5.0, 'vol': 7.6, 'sr': 0.68, 'dd': 16.0} no best year 0.64 | 10-17 0.29 18-24 0.72 Apr24+ 0.71
+   green days 54%, weeks 58%, months 61%, worst day -2.9%
+  just hold everything                   {'cagr': 2.4, 'vol': 8.5, 'sr': 0.32, 'dd': 51.8} no best year 0.25 | 10-17 -0.31 18-24 0.69 Apr24+ 0.46
+   correlation with holding 0.16
+   share of the gross gain by market, % {'PALLAD': 8, 'GASOIL': 8, 'WHEAT': 8, 'SOYBEAN': 7, 'COTTON2': 7, 'OJ': 6, 'CORN': 6, 'CRUDE_W': 5, 'GOLD': 5, 'HEATOIL': 4, 'SOYOIL': 4, 'LEANHOG': 4, 'GAS_US': 4, 'GASOILINE': 3, 'COPPER': 3, 'LIVECOW': 3, 'FEEDCOW': 2, 'SILVER': 2, 'REDWHEAT': 2, 'SOYMEAL': 2, 'COFFEE': 2, 'COCOA': 2, 'PLAT': 1, 'OATIES': 1, 'RICE': 1, 'SUGAR11': 0}
+  without the best three ['PALLAD', 'WHEAT', 'GASOIL'] {'cagr': 4.8, 'vol': 6.6, 'sr': 0.73, 'dd': 17.3} no best year 0.69 | 10-17 0.3 18-24 0.81 Apr24+ 0.76
+  only grain                             {'cagr': 1.9, 'vol': 4.7, 'sr': 0.42, 'dd': 13.0} no best year 0.36 | 10-17 0.15 18-24 0.54 Apr24+ 0.14
+  only energy                            {'cagr': 1.7, 'vol': 4.0, 'sr': 0.45, 'dd': 12.3} no best year 0.37 | 10-17 0.51 18-24 0.17 Apr24+ -0.45
+  only precious                          {'cagr': 1.0, 'vol': 2.3, 'sr': 0.45, 'dd': 8.2} no best year 0.32 | 10-17 0.13 18-24 0.23 Apr24+ 1.24
+  only soft                              {'cagr': 0.9, 'vol': 2.7, 'sr': 0.34, 'dd': 9.3} no best year 0.24 | 10-17 0.23 18-24 0.84 Apr24+ 0.23
+  only meat                              {'cagr': 0.6, 'vol': 1.8, 'sr': 0.32, 'dd': 11.8} no best year 0.23 | 10-17 -0.03 18-24 0.02 Apr24+ 0.56
+  buys only                              {'cagr': 6.0, 'vol': 7.0, 'sr': 0.86, 'dd': 25.9} no best year 0.81 | 10-17 0.13 18-24 1.18 Apr24+ 0.81
+  sells only                             {'cagr': 0.3, 'vol': 5.9, 'sr': 0.08, 'dd': 26.1} no best year -0.0 | 10-17 0.37 18-24 -0.37 Apr24+ 0.03
+  without family all carry               {'cagr': 6.5, 'vol': 7.7, 'sr': 0.86, 'dd': 15.5} no best year 0.83 | 10-17 0.38 18-24 0.84 Apr24+ 0.83
+  without family all trend               {'cagr': 6.8, 'vol': 7.6, 'sr': 0.9, 'dd': 14.8} no best year 0.86 | 10-17 0.44 18-24 1.01 Apr24+ 0.76
+  without family all front against next  {'cagr': 6.2, 'vol': 7.6, 'sr': 0.83, 'dd': 16.2} no best year 0.78 | 10-17 0.37 18-24 0.84 Apr24+ 0.84
+  without family all value               {'cagr': 6.2, 'vol': 7.6, 'sr': 0.83, 'dd': 14.2} no best year 0.8 | 10-17 0.41 18-24 0.77 Apr24+ 0.67
+  without family all positions           {'cagr': 6.5, 'vol': 7.7, 'sr': 0.86, 'dd': 14.5} no best year 0.82 | 10-17 0.41 18-24 0.88 Apr24+ 0.75
+  without family group positions         {'cagr': 6.5, 'vol': 7.7, 'sr': 0.86, 'dd': 14.5} no best year 0.83 | 10-17 0.43 18-24 0.87 Apr24+ 0.74
+  without family own trend               {'cagr': 6.2, 'vol': 7.3, 'sr': 0.87, 'dd': 13.9} no best year 0.83 | 10-17 0.53 18-24 0.9 Apr24+ 0.88
+  without family own carry               {'cagr': 6.3, 'vol': 7.6, 'sr': 0.83, 'dd': 16.5} no best year 0.8 | 10-17 0.37 18-24 0.68 Apr24+ 0.8
+  without family own both                {'cagr': 6.1, 'vol': 7.3, 'sr': 0.85, 'dd': 14.2} no best year 0.81 | 10-17 0.42 18-24 0.92 Apr24+ 0.78
+  without family stocks                  {'cagr': 5.8, 'vol': 7.7, 'sr': 0.77, 'dd': 15.7} no best year 0.72 | 10-17 0.33 18-24 0.67 Apr24+ 0.75

@@ -1,0 +1,31 @@
+crypto 4 files, 50 versions each, 2018-06-01 2026-11-27 | shared choice by year: {2021: np.str_('btc>50 | trail 3 atr22 | 0.8'), 2022: np.str_('btc>50 | trail 3 atr22 | 0'), 2023: np.str_('btc>50 | trail 3 atr22 | 0'), 2024: np.str_('btc>50 | trail 3 atr22 | 0'), 2025: np.str_('btc>50 | trail 3 atr22 | 0'), 2026: np.str_('btc>50 | trail 3 atr22 | 0'), 2027: np.str_('btc>50 | trail 3 atr22 | 0')}
+crypto-crash-rebound-v2 | next year: none | file | 0 trades 664 win 57.4 R 0.17
+   as written     {'cagr': np.float64(22.2), 'sh': 0.86, 'dd': 21.2} {2021: 39.1, 2022: 28.2, 2023: 31.8, 2024: 42.0, 2025: 4.2, 2026: -6.0}
+   own choice     {'cagr': np.float64(-9.6), 'sh': -0.08, 'dd': 67.6} {2021: 28.7, 2022: -48.8, 2023: 34.3, 2024: 38.2, 2025: -52.1, 2026: -6.0}
+   shared choice  {'cagr': np.float64(-0.8), 'sh': -0.49, 'dd': 7.2} {2021: 0.0, 2022: 0.0, 2023: 0.0, 2024: -3.5, 2025: -0.9, 2026: -0.4}
+crypto-squeeze-breakout | next year: btc>50 | trail 3 atr22 | 0.8 trades 448 win 38.2 R 1.52
+   as written     {'cagr': np.float64(54.4), 'sh': 1.14, 'dd': 54.0} {2021: 1288.5, 2022: -3.0, 2023: 49.9, 2024: -15.0, 2025: -25.2, 2026: 1.4}
+   own choice     {'cagr': np.float64(44.2), 'sh': 1.11, 'dd': 48.1} {2021: 628.9, 2022: 0.0, 2023: 42.8, 2024: -17.6, 2025: 5.2, 2026: -3.8}
+   shared choice  {'cagr': np.float64(42.5), 'sh': 1.04, 'dd': 57.9} {2021: 696.9, 2022: 0.0, 2023: 52.8, 2024: -31.4, 2025: -6.9, 2026: 4.2}
+crypto-trend-donchian-v3 | next year: btc>50 | ma50 | 0 trades 825 win 33.7 R 0.87
+   as written     {'cagr': np.float64(13.1), 'sh': 0.5, 'dd': 74.8} {2021: 412.9, 2022: 0.0, 2023: 31.9, 2024: -48.7, 2025: -33.7, 2026: -9.9}
+   own choice     {'cagr': np.float64(35.3), 'sh': 0.88, 'dd': 66.7} {2021: 561.7, 2022: 0.0, 2023: 71.1, 2024: -38.6, 2025: -23.9, 2026: 13.0}
+   shared choice  {'cagr': np.float64(31.1), 'sh': 0.81, 'dd': 71.2} {2021: 561.7, 2022: 0.0, 2023: 76.6, 2024: -47.2, 2025: -24.8, 2026: 6.7}
+crypto-trend-donchian | next year: btc>50 | file | 0.8 trades 890 win 35.8 R 0.73
+   as written     {'cagr': np.float64(4.9), 'sh': 0.36, 'dd': 83.1} {2021: 444.5, 2022: -49.3, 2023: 41.4, 2024: -20.1, 2025: -35.1, 2026: -34.6}
+   own choice     {'cagr': np.float64(25.5), 'sh': 0.71, 'dd': 68.6} {2021: 604.8, 2022: -34.4, 2023: 108.5, 2024: -35.5, 2025: -19.4, 2026: -23.7}
+   shared choice  {'cagr': np.float64(22.3), 'sh': 0.66, 'dd': 72.0} {2021: 604.8, 2022: -37.1, 2023: 110.0, 2024: -37.1, 2025: -24.7, 2026: -25.4}
+
+single changes, average over files and over the other settings, Sharpe | return a year | 2022 on
+   0 none                               0.65 |   22.2 |  -0.01
+   0 bull                               0.46 |   16.7 |  -0.27
+   0 notbear                            0.61 |   23.4 |   0.02
+   0 btc>50                             0.62 |   28.0 |  -0.07
+   0 btc>200                            0.54 |   23.2 |  -0.05
+   1 file                               0.67 |   24.9 |   0.00
+   1 trail 3 atr22                      0.67 |   27.7 |  -0.13
+   1 trail 5 atr22                      0.42 |   12.9 |  -0.27
+   1 ma50                               0.66 |   27.5 |   0.12
+   1 ma100                              0.47 |   20.5 |  -0.11
+   2 0                                  0.62 |   23.8 |  -0.03
+   2 0.8                                0.53 |   21.6 |  -0.12

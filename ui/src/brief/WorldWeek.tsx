@@ -3,7 +3,7 @@
 // then the week itself: the map of cross-market signals, each as "what happened / what it means" with what followed it before,
 // one folded section per market, the scoreboard and the written thesis when the World Desk bots have saved one. A lean with
 // no measured edge says so.
-import { useRef, useState, type ReactNode } from 'react'
+import { Fragment, useRef, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { api, invalidate, useQuery, type WeekAfter, type WeekCall, type WeekKind, type WeekSection, type WeekTheme, type WorldWeek } from '../api'
 import { BotWait } from '../components/BotWait'
@@ -16,6 +16,7 @@ import { shortDate } from './fmt'
 import { Answer, Chip, Section } from './parts'
 import '../views/desk.css' // the .md rules DeskMarkdown needs
 import '../views/quant.css'
+import { CommodityPicks } from './CommodityPicks'
 import { HorizonsGroup } from './Horizons'
 import './worldweek.css'
 
@@ -424,7 +425,7 @@ function Body({ w, tz, now }: { w: WorldWeek; tz: string; now: boolean }) {
   const sf = !!w.week.sofar, behind = w.week.behind ?? []
   const tiles = ['ES', 'US10Y', 'DXY', 'XAU', 'WTI', 'BTC', 'IHSG'].flatMap((k) => (by.get(k) ? [by.get(k)!] : []))
   const nav: [string, string][] = [...(now ? [['forecast', 'Price forecast'] as [string, string]] : []), ['calls', sf ? 'This week\'s ranges' : 'Next week\'s ranges'], ['glance', 'The week at a glance'], ['themes', 'Cross-market signals'], ['regime', 'Risk gauges'],
-    ...w.sections.map((s) => [s.id, s.title] as [string, string]), ['mood', 'Positioning and sentiment'],
+    ...w.sections.flatMap((s) => [[s.id, s.title], ...(now && s.id === 'commodities' ? [['picks', 'Commodity picks']] : [])] as [string, string][]), ['mood', 'Positioning and sentiment'],
     ['calendar', 'What can move it'], ['score', 'How the leans played out'], ['thesis', 'Written thesis']]
   return (
     <>
@@ -480,7 +481,12 @@ function Body({ w, tz, now }: { w: WorldWeek; tz: string; now: boolean }) {
           <div id="ww-glance"><Glance w={w} /></div>
           <div id="ww-themes"><Themes w={w} /></div>
           <div id="ww-regime"><Regime w={w} /></div>
-          {w.sections.map((s) => <div key={s.id} id={`ww-${s.id}`}><Market s={s} w={w} /></div>)}
+          {w.sections.map((s) => (
+            <Fragment key={s.id}>
+              <div id={`ww-${s.id}`}><Market s={s} w={w} /></div>
+              {now && s.id === 'commodities' ? <div id="ww-picks"><CommodityPicks /></div> : null}
+            </Fragment>
+          ))}
           <div id="ww-mood"><Mood w={w} /></div>
           <div id="ww-calendar"><Calendar w={w} tz={tz} /></div>
           <div id="ww-score"><Scoreboard w={w} /></div>

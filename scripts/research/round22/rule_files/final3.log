@@ -1,0 +1,18 @@
+ten slots, rolling: [32.5, 32.6, 34.6, 34.9, 35.9, 37.7, 39.0] median {'cagr': 34.9, 'sh': 1.7, 'dd': 23.4} {2013: 20.5, 2014: 6.6, 2015: 1.3, 2016: 74.2, 2017: 34.8, 2018: 8.8, 2019: 25.2, 2020: 1.4, 2021: 183.3, 2022: 20.0, 2023: 5.9, 2024: 58.9, 2025: 154.9, 2026: 5.7} green {'days': 47, 'days_invested': 53, 'weeks': 53, 'months': 56, 'worst_day': -9.5, 'worst': '2026-01-28'} | without its best year {'cagr': 27.4, 'sh': 1.49, 'dd': 23.4} | without 2025 {'cagr': 28.4, 'sh': 1.5, 'dd': 23.4} | versions {2013: ('none', 3.0, 0.95, 'trail 2.5 or ma100, stop 5'), 2014: ('none', 3.0, 0.95, 'trail 2.5 or ma100, stop 5'), 2015: ('none', 3.0, 0.95, 'trail 2.5 or ma100, stop 5'), 2016: ('none', 3.0, 0.95, 'trail 2.5 or ma100, stop 5'), 2017: ('none', 3.0, 0.95, 'trail 2.5 or ma100, stop 5'), 2018: ('none', 3.0, 0.95, 'trail 2.5 or ma100, stop 5'), 2019: ('none', 3.0, 0.95, 'trail 2.5 or ma100, stop 5'), 2020: ('none', 3.0, 0.95, 'trail 2.5 or ma100, stop 5'), 2021: ('notbear', 3.0, 0.95, 'trail 2.5 or ma100, stop 5'), 2022: ('none', 3.0, 0.95, 'trail 2.5 or ma100, stop 5'), 2023: ('none', 3.0, 0.95, 'trail 2.5 or ma100, stop 5'), 2024: ('none', 3.0, 0.95, 'trail 2.5 or ma100, stop 5'), 2025: ('none', 3.0, 0.95, 'trail 2.5 or ma100, stop 5'), 2026: ('notbear', 3.0, 0.95, 'trail 2.5 or ma100, stop 5'), 2027: ('notbear', 3.0, 0.95, 'trail 2.5 or ma100, stop 5')}
+2x costs [21.1, 23.1, 23.1, 26.0, 27.1] median {'cagr': 23.1, 'sh': 1.2, 'dd': 39.9} without best year {'cagr': 16.4, 'sh': 0.96, 'dd': 39.9}
+3x costs [11.2, 13.0, 13.1, 16.2, 17.1] median {'cagr': 13.1, 'sh': 0.74, 'dd': 56.9} without best year {'cagr': 7.2, 'sh': 0.48, 'dd': 56.9}
+one session late [26.7, 28.8, 30.1, 30.3, 31.3] median {'cagr': 30.1, 'sh': 1.54, 'dd': 23.8} without best year {'cagr': 21.7, 'sh': 1.25, 'dd': 23.7}
+       cagr              sharpe              fall             
+        min median   max    min median  max   min median   max
+floor                                                         
+1.0    12.3   16.6  21.7    0.7    1.1  1.4  20.9   34.2  53.5
+2.0    20.6   25.4  32.4    1.1    1.4  1.7  20.8   32.6  45.6
+3.0    21.9   30.8  37.1    1.3    1.6  1.8  20.5   27.8  34.6
+4.0    20.5   28.4  32.1    1.4    1.6  1.8  23.2   29.2  39.8
+          cagr  sharpe   fall
+gate                         
+br40     27.55    1.54  34.60
+br50     21.65    1.44  25.70
+none     28.15    1.36  37.45
+notbear  28.75    1.48  29.70
+done

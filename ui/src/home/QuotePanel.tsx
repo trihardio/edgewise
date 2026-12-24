@@ -5,6 +5,7 @@
 import type { ReactNode } from 'react'
 import { api, useQuery, type IdxLimits, type Level, type Meta, type Snapshot } from '../api'
 import { venueOf } from '../chart/state'
+import { DoNotHold } from '../components/DoNotHold'
 import { Notice, Skeleton, Term } from '../components/ui'
 import { fmtNum, fmtPct, fmtPrice, fmtSigned, priceDecimals, tickerOf, tone } from '../lib/format'
 import { setState } from '../lib/store'
@@ -161,6 +162,7 @@ export default function QuotePanel({ meta, symbol, idxOpen }: { meta: Meta; symb
         <span className={'qp-chg num ' + tone(s.change)}>{fmtSigned(s.change, priceDecimals(symbol, s.last))} ({fmtPct(s.change_pct)})</span>
         <span className="qp-asof">Daily bar of {DAY_Y.format(s.t * 1000)}{q.error ? ' · not refreshed: ' + q.error.message : ''}</span>
       </header>
+      {s.avoid && <DoNotHold d={s.avoid} />}
       <Stats s={s} lot={lot} />
       {s.limits && <Limits s={s} l={idxOpen ? s.limits.session : s.limits.next} today={idxOpen} />}
       <Range52 s={s} />

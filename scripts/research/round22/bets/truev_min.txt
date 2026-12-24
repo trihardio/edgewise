@@ -1,0 +1,85 @@
+Round 22 lead, 24 Dec: no LSE Data downloads until 08:00 local on 25 December (reset is 00:00 UTC = 08:00 here, not 07:00). Rows left today belong to lab ndx_stocks_in_play, up to 4.5M; leave 0.35M for the app.
+ndx_stocks_in_play: write the day-picking rule in NOTES.md before downloading; check minutes against daily bars by year first; if rows run short, take a random part of the picked days in every year. NQ, ES, FX minutes 2017-2026 are on disk: data/cache/lit_amd/raw/.
+All labs: write scratch files only in your own lab folder (x.xml and run_dummy landed in the project root), and update NOTES.md often: the Mac is on battery and may stop.
+All labs: no home-folder path in any file in the repo (public; the release check refuses it): use Path(__file__).resolve().parents[n] or paths relative to the project. x.xml and run_dummy were moved out of the project root.
+paper_gap, us_books_2: Winter Shield and Snapback Shield (src/lemma/forwardtest/us_shield.py) were repaired in commit 58a0c90 and run since 15:36: read that version.
+IDX labs: read idx_dead/NOTES.md. The old IDX table does hold the companies that died from 2020 on; the hole is before 2020 (130 of 672 names). Repaired table: idx_dead.
+All labs and reviewers: the Claude plan's 5-hour limit cut everyone off from 17:12 to 17:20 and will probably do so again between 19:00 and 22:20. After every result write the number and the next step to NOTES.md, and finish the best idea before you start a new one.
+All labs: one job of 2.9 GB (sure_calls s5_us.py) blocked everyone from 17:38 to about 18:17. A job over 1 GB must be split before it is queued: one horizon or one year a job, float32, only the columns needed, results saved per part. sure_calls: this counts for your next models too.
+US labs and reviewers (us_books_2, nasdaq_small, ndx_*, paper_gap): Yahoo's open of a US stock is the first trade of the day, not the opening auction, and flatters picks at the open. See ndx_stocks_in_play/NOTES.md, 18:00. Test fills at the auction price or minutes later.
+heavy: 2 jobs are running, waiting for a turn
+copper minutes 77023 of 77023 unchanged 0.35
+rows 900180 markets 540 days 36 2026-11-04 2026-12-23
+log loss middle/copper by hour {'1-3': (np.float64(0.294), np.float64(0.21), 10), '4-8': (np.float64(0.275), np.float64(0.194), 10), '9-14': (np.float64(0.239), np.float64(0.183), 10), '15-19': (np.float64(0.179), np.float64(0.139), 9), '20-23': (np.float64(0.174), np.float64(0.134), 10)}
+-- edge 0.05 hours (1, 23)
+   any price 0 min later                     bets   206 days  36 win 69.4 cost 0.60 +9.00c a bet, day t +2.4
+   any price 1 min later                     bets   206 days  36 win 69.4 cost 0.60 +8.95c a bet, day t +2.4
+   only if not dearer, 1 min later           bets   202 days  36 win 69.8 cost 0.61 +8.77c a bet, day t +2.3
+   any price 5 min later                     bets   206 days  36 win 69.4 cost 0.61 +8.46c a bet, day t +2.3
+   only if not dearer, 5 min later           bets   188 days  36 win 68.6 cost 0.60 +8.46c a bet, day t +2.1
+   any price 15 min later                    bets   204 days  36 win 69.1 cost 0.61 +7.85c a bet, day t +2.0
+   only if not dearer, 15 min later          bets   176 days  36 win 68.8 cost 0.60 +8.88c a bet, day t +2.2
+   any price 30 min later                    bets   204 days  36 win 69.1 cost 0.61 +7.80c a bet, day t +2.0
+   only if not dearer, 30 min later          bets   167 days  35 win 68.9 cost 0.60 +8.92c a bet, day t +2.0
+   any price 60 min later                    bets   204 days  36 win 69.1 cost 0.63 +6.12c a bet, day t +1.7
+   only if not dearer, 60 min later          bets   152 days  35 win 67.1 cost 0.60 +6.84c a bet, day t +1.7
+-- edge 0.05 hours (1, 14)
+   any price 0 min later                     bets   184 days  34 win 67.4 cost 0.60 +7.89c a bet, day t +1.9
+   any price 1 min later                     bets   184 days  34 win 67.4 cost 0.59 +7.90c a bet, day t +1.9
+   only if not dearer, 1 min later           bets   182 days  34 win 68.1 cost 0.60 +8.05c a bet, day t +2.0
+   any price 5 min later                     bets   184 days  34 win 67.4 cost 0.60 +7.42c a bet, day t +1.8
+   only if not dearer, 5 min later           bets   171 days  34 win 67.3 cost 0.60 +7.61c a bet, day t +1.7
+   any price 15 min later                    bets   183 days  34 win 67.2 cost 0.60 +6.83c a bet, day t +1.7
+   only if not dearer, 15 min later          bets   162 days  34 win 67.9 cost 0.60 +8.13c a bet, day t +1.9
+   any price 30 min later                    bets   183 days  34 win 67.2 cost 0.61 +6.66c a bet, day t +1.7
+   only if not dearer, 30 min later          bets   152 days  33 win 67.8 cost 0.60 +7.75c a bet, day t +1.7
+   any price 60 min later                    bets   183 days  34 win 67.2 cost 0.62 +5.01c a bet, day t +1.3
+   only if not dearer, 60 min later          bets   140 days  33 win 65.7 cost 0.60 +5.85c a bet, day t +1.4
+-- edge 0.05 hours (15, 23)
+   any price 0 min later                     bets   134 days  36 win 68.7 cost 0.62 +6.84c a bet, day t +1.7
+   any price 1 min later                     bets   131 days  36 win 67.9 cost 0.62 +6.22c a bet, day t +1.5
+   only if not dearer, 1 min later           bets   121 days  36 win 66.1 cost 0.60 +6.11c a bet, day t +1.4
+   any price 5 min later                     bets   130 days  36 win 67.7 cost 0.63 +5.19c a bet, day t +1.3
+   only if not dearer, 5 min later           bets   103 days  34 win 62.1 cost 0.58 +3.74c a bet, day t +0.8
+   any price 15 min later                    bets   129 days  36 win 67.4 cost 0.64 +3.24c a bet, day t +0.8
+   only if not dearer, 15 min later          bets    88 days  30 win 61.4 cost 0.59 +2.66c a bet, day t +0.5
+   any price 30 min later                    bets   129 days  36 win 67.4 cost 0.65 +2.07c a bet, day t +0.5
+   only if not dearer, 30 min later          bets    86 days  29 win 64.0 cost 0.59 +4.66c a bet, day t +0.9
+   any price 60 min later                    bets   129 days  36 win 67.4 cost 0.67 +0.58c a bet, day t +0.1
+   only if not dearer, 60 min later          bets    73 days  28 win 63.0 cost 0.59 +4.17c a bet, day t +0.8
+-- edge 0.1 hours (1, 23)
+   any price 0 min later                     bets   166 days  36 win 65.7 cost 0.54 +11.44c a bet, day t +2.3
+   any price 1 min later                     bets   166 days  36 win 65.7 cost 0.54 +11.21c a bet, day t +2.3
+   only if not dearer, 1 min later           bets   159 days  36 win 64.8 cost 0.54 +10.48c a bet, day t +2.2
+   any price 5 min later                     bets   166 days  36 win 65.7 cost 0.55 +10.87c a bet, day t +2.2
+   only if not dearer, 5 min later           bets   150 days  36 win 64.0 cost 0.54 +10.34c a bet, day t +2.0
+   any price 15 min later                    bets   166 days  36 win 65.7 cost 0.56 +9.74c a bet, day t +2.0
+   only if not dearer, 15 min later          bets   144 days  35 win 63.2 cost 0.54 +9.60c a bet, day t +1.9
+   any price 30 min later                    bets   166 days  36 win 65.7 cost 0.57 +8.91c a bet, day t +1.9
+   only if not dearer, 30 min later          bets   130 days  33 win 62.3 cost 0.53 +9.12c a bet, day t +1.7
+   any price 60 min later                    bets   166 days  36 win 65.7 cost 0.58 +7.70c a bet, day t +1.6
+   only if not dearer, 60 min later          bets   116 days  32 win 59.5 cost 0.52 +7.09c a bet, day t +1.3
+-- edge 0.1 hours (1, 14)
+   any price 0 min later                     bets   138 days  33 win 63.8 cost 0.53 +10.78c a bet, day t +1.9
+   any price 1 min later                     bets   138 days  33 win 63.8 cost 0.53 +10.74c a bet, day t +1.9
+   only if not dearer, 1 min later           bets   136 days  33 win 64.0 cost 0.54 +10.39c a bet, day t +1.9
+   any price 5 min later                     bets   138 days  33 win 63.8 cost 0.53 +10.33c a bet, day t +1.8
+   only if not dearer, 5 min later           bets   128 days  32 win 63.3 cost 0.53 +10.22c a bet, day t +1.8
+   any price 15 min later                    bets   138 days  33 win 63.8 cost 0.54 +9.47c a bet, day t +1.8
+   only if not dearer, 15 min later          bets   125 days  32 win 62.4 cost 0.53 +8.99c a bet, day t +1.6
+   any price 30 min later                    bets   138 days  33 win 63.8 cost 0.55 +8.65c a bet, day t +1.6
+   only if not dearer, 30 min later          bets   113 days  30 win 61.9 cost 0.53 +8.63c a bet, day t +1.5
+   any price 60 min later                    bets   138 days  33 win 63.8 cost 0.56 +7.72c a bet, day t +1.4
+   only if not dearer, 60 min later          bets   104 days  30 win 59.6 cost 0.52 +7.17c a bet, day t +1.2
+-- edge 0.1 hours (15, 23)
+   any price 0 min later                     bets   108 days  34 win 63.0 cost 0.58 +5.26c a bet, day t +1.2
+   any price 1 min later                     bets   107 days  34 win 62.6 cost 0.58 +4.82c a bet, day t +1.1
+   only if not dearer, 1 min later           bets    98 days  34 win 59.2 cost 0.56 +3.46c a bet, day t +0.7
+   any price 5 min later                     bets   105 days  34 win 61.9 cost 0.58 +3.61c a bet, day t +0.8
+   only if not dearer, 5 min later           bets    84 days  33 win 54.8 cost 0.54 +0.29c a bet, day t +0.1
+   any price 15 min later                    bets   106 days  34 win 62.3 cost 0.60 +1.83c a bet, day t +0.4
+   only if not dearer, 15 min later          bets    71 days  27 win 54.9 cost 0.54 +0.48c a bet, day t +0.1
+   any price 30 min later                    bets   106 days  34 win 62.3 cost 0.62 -0.17c a bet, day t -0.0
+   only if not dearer, 30 min later          bets    65 days  25 win 55.4 cost 0.55 +0.61c a bet, day t +0.1
+   any price 60 min later                    bets   105 days  34 win 61.9 cost 0.64 -2.49c a bet, day t -0.5
+   only if not dearer, 60 min later          bets    50 days  21 win 52.0 cost 0.55 -2.54c a bet, day t -0.4

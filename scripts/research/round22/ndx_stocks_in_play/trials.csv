@@ -1,0 +1,20 @@
+idea,versions,best,verdict
+"Daily bars: open to close after gaps, volume, filings (daily1, daily2)",324,"gap up 7%+ without a filing -98 bps before costs, t -5.5",led to the model
+"First models, open and evening facts (model, look3, cmp)",53,"5 lowest a day -77 bps, t -11, before costs",replaced
+"Short book against SPY (book)",36,"+62.5% a year, Sharpe 1.56, bar's open",replaced by the pairs
+"Entry and exit minute tables (min1, early, ls, final_min)",140,"open to close 5+5 +56 bps, 09:31 to close +39",entry must be the auction
+"Opening range, momentum, VWAP, pullback on in-play names (orb, orb2)",785,"earnings gap confirmed at 09:35 +100 bps net, t 2.5, n 158",dead on fresh data
+"H1 and H2, first five minutes confirm the gap (h12)",28,"-51 bps, t -1.4 (H1)",dead
+"H3 and H4, opening range break on fresh days (orb3)",14,"-17 bps net, t -0.4",dead
+"Auction pairs, additive model (model3, book2, book3, openchk)",216,"rolling chain Sharpe 2.31, bar's open",replaced
+"Boosted trees and mixed ranks (model4, book4)",144,"rolling chain Sharpe 2.20, bar's open",kept as the ranker
+"Stops, borrow proxies, costs, names (robust)",22,"20% emergency stop keeps the Sharpe",kept as advice
+"Rules by hand, no model (simple)",26,"fade the 5 largest gaps without a filing: Sharpe 1.48, bar's open",weaker
+"Wrong 09:27 gap (noise, rerank2)",22,"09:27 picks +57.5 bps against +58.6",cut-off survives
+"Limit-on-open orders (loo)",120,"rolling chain Sharpe 2.15, bar's open",kept
+"Sizing (size)",4,"constant swing lifts Sharpe by 0.2 to 0.3",for later
+"Fresh years 2010-12 (back)",9,"+10.7% a year, Sharpe 1.27 (all US 10+10), bar's open",weak support
+"Limit-on-open paid at the real auction (auction4, final)",18,"rolling chain Sharpe 1.75, +41.0% a year; 2x costs +16.4%",WIN
+"Night book (overnight, night2, night3)",84,"rolling chain Sharpe 1.66 (Nasdaq), bar's open",replaced by the real auction
+"Night picks at 15:50 (night_rr)",18,"no loss against the exact close",cut-off survives
+"Night book sold at the real auction (auction6, final_night)",24,"rolling chain Sharpe 1.67, +46.0% a year; without 2020 +26.2%",MOONSHOT

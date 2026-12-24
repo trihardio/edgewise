@@ -325,8 +325,9 @@ def prices(keys: list[str], since: pd.Timestamp) -> sb.Bars:
 
 
 BOOK = sb.Book(rule="us-insider-scorecard", file="insider_score.json", venue="us", decide=decide, halt_pct=53, tier="MOONSHOT",
-               tested={"year_pct": 7.7, "sharpe": 0.51, "max_drawdown_pct": 42.4, "window": "2013 to 2026-12-21",
-                       "note": "not a proven edge: 4.1% a year over SPY and small caps, t = 1.0; loses at twice the spread"},
+               tested={"year_pct": 8.6, "sharpe": 0.53, "max_drawdown_pct": 41, "window": "2013 to 2026-12-21",
+                       "note": "dead companies in, nothing earned on idle money, as here; with T-bills on it 9.8%, Sharpe 0.59. Not a proven edge: loses 11% a "
+                               "year at twice the spread"},
                equity0=100_000.0, ready=6.5, slip=slip, bars=prices)  # the SEC's list is out about 6 hours after the close
 
 

@@ -1,6 +1,6 @@
 ---
 type: strategy
-status: backtesting
+status: retired
 market: idx
 symbols: [IDX:BBCA, IDX:BBRI, IDX:BMRI, IDX:TLKM, IDX:ASII]
 timeframe: 1d
@@ -10,6 +10,8 @@ source: claude
 updated: 2026-11-28
 ---
 # IDX Turtle Breakout Sweep
+
+**Retired on 2026-12-25 (round 22, D-247):** 2026-12-25 (round 22), do not trade: 10.5% a year with a 29.5% worst fall (1,127 trades, +0.36R); version 2 of the same idea made 15.2%, and the Foreign Tide paper account covers it. Was: backtesting
 
 Built 2026-11-28 (D-093). Classical (Turtle 55-day breakout) + ICT ([[Liquidity Sweep]] of a recent low) + quant
 ([[Market Breadth]], [[Time-Series Momentum]]).

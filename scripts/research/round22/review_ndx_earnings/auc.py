@@ -1,0 +1,13 @@
+"""The lab's proof that the auction is as good as the first print: 302 stock-days. Are they a fair sample? They were picked by another model BECAUSE of their first print."""
+from bk import *
+import glob
+D = W.parents[1]; a = pd.read_parquet(D / "ndx_stocks_in_play/data/auction4.parquet", columns=["sym", "d", "o", "x", "adv", "side"]); b = np.load(W / "base.npz"); ix = {s: i for i, s in enumerate(b["sym"].astype(str)) if s}; dm = {str(d): i for i, d in enumerate(days)}
+a["i"] = a.sym.map(ix); a["t"] = a.d.astype(str).str[:10].map(dm); a = a.dropna(subset=["i", "t"]); a["i"] = a.i.astype(int); a["t"] = a.t.astype(int); a["da"] = a.x / a.o - 1; a = a[a.da.abs() < .1]
+S = pd.read_parquet(W / "sig3.parquet", columns=["t", "i", "pm", "dg", "dv", "mc", "nas"]); j = a.merge(S, on=["t", "i"]); tt = lambda v: f"{1e4 * v.mean():+.1f} (t {v.mean() / v.std() * len(v) ** .5:.1f}, n {len(v)})"
+print("all picks: auction less first print in the pick's own direction", tt(a.side * a.da), "| size of the gap between the two, mean", round(1e4 * a.da.abs().mean(), 1)); print("dollar volume a day of the sample, $m, lowest / median", round(a.adv.min() / 1e6, 1), round(a.adv.median() / 1e6, 1))
+for c in ("dg", "pm"):
+    for th in (.3, 1.5, 2.5):
+        k = j[j[c].abs() > th]; s = np.sign(k[c])
+        if len(k) > 5: m = s * k.da; print(c, th, "auction in the signal's direction", tt(m), "| pick on the same side as the signal", tt(m[s == k.side]) if (s == k.side).sum() > 3 else "", "| on the other side", tt(m[s != k.side]) if (s != k.side).sum() > 3 else "")
+z = pd.read_parquet(D / "ndx_stocks_in_play/data/auction.parquet"); z["d"] = pd.to_datetime(z.d); z = z[(z.price / z.o - 1).abs() < .1]; g = z.sort_values("s", kind="stable").groupby(["d", "ls"]); big = z.reset_index(drop=True).pipe(lambda x: x.loc[x.groupby(["d", "ls"])["size"].idxmax()]).set_index(["d", "ls"]); f = g.agg(o=("o", "first"), nq=("nq", "first"), side=("side", "first")); f["big"], f["bt"] = big.price, big.s; w = z[z.s.between(10, 20)]; f["late"] = w.groupby(["d", "ls"]).price.median(); f["da"] = f.big / f.o - 1; f["dl"] = f.late / f.o - 1
+for n, k in f.groupby("nq"): print("Nasdaq" if n else "NYSE", len(k), "second of the largest print, median %.1f, ninetieth %.1f" % (k.bt.median(), k.bt.quantile(.9)), "| gap to the first print: median %.1f, mean %.1f bps" % (1e4 * k.da.abs().median(), 1e4 * k.da.abs().mean()), "| where the price 10 to 20 seconds later moved over 20 bps, share already in the largest print: median", round((k.da / k.dl)[k.dl.abs() > .002].median(), 2), "mean", round(np.clip(k.da / k.dl, -1, 2)[k.dl.abs() > .002].mean(), 2), "n", int((k.dl.abs() > .002).sum()))

@@ -1,0 +1,19 @@
+IDX labs: read idx_dead/NOTES.md. The old IDX table does hold the companies that died from 2020 on; the hole is before 2020 (130 of 672 names). Repaired table: idx_dead.
+All labs and reviewers: the Claude plan's 5-hour limit cut everyone off from 17:12 to 17:20 and will probably do so again between 19:00 and 22:20. After every result write the number and the next step to NOTES.md, and finish the best idea before you start a new one.
+US labs and reviewers (us_books_2, nasdaq_small, ndx_*, paper_gap): Yahoo's open of a US stock is the first trade of the day, not the opening auction, and flatters picks at the open. See ndx_stocks_in_play/NOTES.md, 18:00. Test fills at the auction price or minutes later.
+first trades outside the day's range 114 of 317113
+20 large names, days with a printed first trade: 3799; it equals the first traded minute on 96%, the panel's open does on 56%
+share of liquid stock-days with a printed first trade, 2025 on 0.936 | exchange open equals first trade 0.573 | panel open equals exchange open 1.0
+2025-26, all liquid stock-days n 154574: first trade +0.05% from the panel's open (median +0.00%, over one tick away 5%)
+Vote Book as it runs
+   buys  n 824: first trade +0.03% from the panel's open (median +0.00%, over one tick away 13%)
+   sales n 279: first trade -0.01% from the panel's open (median +0.00%, over one tick away 7%)
+   2025 and 2026 at the panel's open 254% and 27%, Sh 4.30; at the first trade 253% and 28%, Sh 4.30
+Vote Book sooner, band 3%
+   buys  n 315: first trade +0.01% from the panel's open (median +0.00%, over one tick away 14%)
+   sales n 118: first trade -0.07% from the panel's open (median +0.00%, over one tick away 10%)
+   2025 and 2026 at the panel's open 271% and 36%, Sh 4.66; at the first trade 271% and 37%, Sh 4.66
+Neural Three, five days
+   buys  n 415: first trade +0.01% from the panel's open (median +0.00%, over one tick away 9%)
+   sales n 184: first trade -0.00% from the panel's open (median +0.00%, over one tick away 10%)
+   2025 and 2026 at the panel's open 304% and 46%, Sh 3.05; at the first trade 306% and 44%, Sh 3.04

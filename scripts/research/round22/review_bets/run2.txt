@@ -1,0 +1,37 @@
+A. Yahoo bar timing: hourly copper change against Binance COPPERUSDT, shifted by hours
+   (77023, 6) 2026-11-01 00:00:00 ['open', 'high', 'low', 'close', 'qv', 'tb']
+   shift -1 corr -0.078 842
+   shift 0 corr 0.956 842
+   shift 1 corr -0.063 842
+B. Lab series beside mine
+   lab {'total': np.float64(110.4), 'pace': np.float64(188.0), 'sharpe': np.float64(6.05), 'dd': np.float64(4.3), 'green_all': 43, 'green_act': 62, 'weeks': 70, 'months': '6/7', 'worst': np.float64(-4.1), 'by': '6:+13.7 7:+14.7 8:+20.7 9:+25.8 10:-1.8 11:+12.9 12:+24.3'} 
+   corr 0.823 picks {'2026-06': 'p5', '2026-07': 'p10', '2026-08': 'p10', '2026-09': 'p10', '2026-10': 'p10', '2026-11': 'p10', '2026-12': 'p3'} 477 bets 108 days hit 60.0% price 0.476 +11.37c day-t 5.4
+C. Only what other takers really took at our price or better after the signal
+   trades 41837 2026-04-15 19:55:54.974310 2026-12-23 04:07:59.035605 months {4: 450, 5: 15075, 6: 8631, 7: 4069, 8: 5577, 9: 3140, 10: 2093, 11: 1915, 12: 887}
+   frozen within 1h, 0c worse: bets with a fill 0.32, contracts 3202 of 20050, +14.6c a contract, dollars 469, day t 4.6 {'2026-04': 7, '2026-05': 168, '2026-06': 25, '2026-07': 57, '2026-08': 95, '2026-09': 13, '2026-10': 16, '2026-11': 43, '2026-12': 45}
+   frozen within 2h, 0c worse: bets with a fill 0.42, contracts 4638 of 20050, +14.2c a contract, dollars 659, day t 4.8 {'2026-04': 20, '2026-05': 282, '2026-06': 42, '2026-07': 87, '2026-08': 100, '2026-09': 32, '2026-10': 4, '2026-11': 40, '2026-12': 51}
+   frozen within 2h, 3c worse: bets with a fill 0.46, contracts 5449 of 20050, +10.7c a contract, dollars 584, day t 4.1 {'2026-04': 24, '2026-05': 236, '2026-06': 27, '2026-07': 83, '2026-08': 93, '2026-09': 52, '2026-10': -7, '2026-11': 40, '2026-12': 36}
+   frozen within 6h, 0c worse: bets with a fill 0.54, contracts 7046 of 20050, +13.7c a contract, dollars 968, day t 5.3 {'2026-04': 44, '2026-05': 345, '2026-06': 100, '2026-07': 97, '2026-08': 135, '2026-09': 85, '2026-10': -1, '2026-11': 53, '2026-12': 110}
+   rolling within 1h, 0c worse: bets with a fill 0.25, contracts 1627 of 11925, +18.8c a contract, dollars 306, day t 3.6 {'2026-06': 25, '2026-07': 57, '2026-08': 90, '2026-09': 41, '2026-10': 8, '2026-11': 56, '2026-12': 30}
+   rolling within 2h, 0c worse: bets with a fill 0.32, contracts 2254 of 11925, +16.6c a contract, dollars 374, day t 3.6 {'2026-06': 42, '2026-07': 77, '2026-08': 84, '2026-09': 63, '2026-10': 7, '2026-11': 50, '2026-12': 52}
+   rolling within 2h, 3c worse: bets with a fill 0.36, contracts 2732 of 11925, +13.4c a contract, dollars 365, day t 3.4 {'2026-06': 27, '2026-07': 75, '2026-08': 74, '2026-09': 82, '2026-10': 8, '2026-11': 64, '2026-12': 35}
+   rolling within 6h, 0c worse: bets with a fill 0.47, contracts 3729 of 11925, +15.3c a contract, dollars 569, day t 4.0 {'2026-06': 100, '2026-07': 91, '2026-08': 112, '2026-09': 122, '2026-10': 14, '2026-11': 31, '2026-12': 99}
+D. What 25 contracts cost beyond the best price, 24 December books
+   rows 3247 size at best: middle 100.0 share with 25 or more 0.9 extra cost for 25: middle 0.0 mean 0.006 90% 0.018
+       size           extra       
+     median     mean median   mean
+side                              
+no    100.0  146.290    0.0 -0.000
+yes    62.0   59.474    0.0  0.012
+E. Settings: each one alone, June to December
+   p3 929 bets 137 days hit 69.1% price 0.581 +10.05c day-t 7.8 | from June 153.1
+   p5 802 bets 136 days hit 67.6% price 0.547 +11.80c day-t 7.9 | from June 153.1
+   p10 623 bets 129 days hit 63.7% price 0.478 +14.80c day-t 7.6 | from June 147.9
+   b3 641 bets 112 days hit 82.8% price 0.701 +11.80c day-t 7.5 | from June 183.8
+   b5 526 bets 111 days hit 81.0% price 0.661 +13.83c day-t 8.2 | from June 174.8
+   b10 322 bets 94 days hit 78.6% price 0.597 +17.59c day-t 7.2 | from June 132.8
+   average of the six {'total': np.float64(157.6), 'pace': np.float64(268.0), 'sharpe': np.float64(8.28), 'dd': np.float64(2.9), 'green_all': 56, 'green_act': 73, 'weeks': 77, 'months': '7/7', 'worst': np.float64(-3.9), 'by': '6:+19.0 7:+18.0 8:+28.9 9:+38.6 10:+4.3 11:+21.4 12:+27.4'}
+   copper only chain {'total': np.float64(135.6), 'pace': np.float64(231.0), 'sharpe': np.float64(6.32), 'dd': np.float64(4.7), 'green_all': 44, 'green_act': 60, 'weeks': 67, 'months': '6/7', 'worst': np.float64(-3.9), 'by': '6:+15.2 7:+17.1 8:+21.8 9:+39.2 10:-2.7 11:+23.7 12:+21.3'} {'2026-06': 'p5', '2026-07': 'p10', '2026-08': 'p10', '2026-09': 'p10', '2026-10': 'p10', '2026-11': 'p10', '2026-12': 'p3'}
+F. Luck: the copper move of another day (same hour, same number of days back), 200 draws, frozen rule
+   swapped [-2.4  1.1]
+   no copper at all 857 bets 138 days hit 56.2% price 0.552 +0.00c day-t 0.0

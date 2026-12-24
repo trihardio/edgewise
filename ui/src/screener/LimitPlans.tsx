@@ -6,6 +6,7 @@ import type { LimitPlan, ScanCoin, ScanResult, ScanRow, Side } from '../api'
 import { Info, Segmented } from '../components/ui'
 import { fmtNum, fmtPrice, tickerOf } from '../lib/format'
 import { coinRows } from './coinrows'
+import { RankCell, RankHead } from './Ranking'
 import { PaperButton, type PaperOpen } from './PaperOpen'
 import { VenueLogos } from './VenueLogos'
 
@@ -39,13 +40,13 @@ function Actions({ paper, symbol, spec, side, p, jobId, onChart }: {
 }
 
 /** The line under a setup, in the same columns as its market plan. Its reasoning opens with the setup's row above. */
-export function SetupLimit({ r, p, tz, paper, jobId, onChart }: {
-  r: ScanRow; p: LimitPlan; tz: string; paper: PaperOpen; jobId: string | null; onChart: () => void
+export function SetupLimit({ r, p, ranked, tz, paper, jobId, onChart }: {
+  r: ScanRow; p: LimitPlan; ranked: boolean; tz: string; paper: PaperOpen; jobId: string | null; onChart: () => void
 }) {
   const target = p.targets[p.targets.length - 1]
   return (
     <tr className="scn-lim">
-      <td />
+      <td />{ranked ? <td /> : null}
       <th scope="row" className="scn-left"><span className="mute">{tickerOf(r.symbol)} limit plan</span><span className="scn-sub">Untested</span></th>
       <td />
       <td className="scn-left"><span className="mute">{cap(p.level)}</span><span className="scn-sub num">until {when(p.expires, tz)}</span></td>
@@ -67,6 +68,7 @@ export function CoinPlans({ res, tz, paper, jobId, onChart }: {
   const [search, setSearch] = useState('')
   const [all, setAll] = useState(false)
   const rows = useMemo(() => coinRows(res.coins ?? [], SIDES[side], search), [res.coins, side, search])
+  const ranked = !!res.coins?.some((c) => c.coin_rank)
   if (!res.coins) return <p className="scn-empty mute">This scan was made before limit plans. Press Run for a new one.</p>
   return (
     <>
@@ -89,7 +91,7 @@ export function CoinPlans({ res, tz, paper, jobId, onChart }: {
           <table className="scn-table">
             <thead>
               <tr>
-                <th scope="col">Grade</th><th scope="col">Risk</th><th scope="col" className="scn-left">Coin</th><th scope="col">Side</th>
+                <th scope="col">Grade</th>{ranked ? <RankHead coins /> : null}<th scope="col">Risk</th><th scope="col" className="scn-left">Coin</th><th scope="col">Side</th>
                 <th scope="col" className="scn-left">Level</th><th scope="col">Checks</th><th scope="col">Price</th><th scope="col">Limit</th>
                 <th scope="col">Stop</th><th scope="col">Target</th><th scope="col">R:R</th><th scope="col" className="scn-left">Valid until</th>
                 <th scope="col"><span className="sr-only">Paper limit order and chart</span></th>
@@ -99,6 +101,7 @@ export function CoinPlans({ res, tz, paper, jobId, onChart }: {
               {(all ? rows : rows.slice(0, PAGE)).map(({ c, side: s, p }) => (
                 <tr key={`${c.symbol}:${s}`}>
                   <td><span className="ts-grade" data-grade={p.grade} title={`${p.why.join('. ')}.`} aria-label={`Trade grade ${p.grade}`}>{p.grade}</span></td>
+                  {ranked ? <RankCell r={{ coin_rank: c.coin_rank?.[s] ?? null }} /> : null}
                   <td><span className="scn-risk" data-risk={p.risk}>{p.risk}</span></td>
                   <th scope="row" className="scn-left"><b>{tickerOf(c.symbol)}</b><VenueLogos venues={c.venues} symbol={c.symbol} /></th>
                   <td className={s === 'long' ? 'up' : 'dn'}>{s === 'long' ? 'Long' : 'Short'}</td>

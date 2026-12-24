@@ -134,3 +134,10 @@ def test_live_scans_list_a_daily_idx_buy_stop_strategy_and_skip_every_other_entr
     monkeypatch.setattr(hunt, "ROOT", tmp_path)
     assert [s["name"] for s in hunt.strategies_for("idx", [])] == ["Plain", "Stop"]
     assert [s["name"] for s in hunt.strategies_for("idx", [], stop_entries=False)] == ["Plain"]
+
+
+def test_a_take_that_was_never_bought_moves_no_money():
+    took = {"final": {"call": "take"}, "market": "idx", "t": 1.0, "plan": {"loss_at_stop": 100.0}}
+    lost, missed = took | {"outcome": {"r": -1.0, "resolved_t": 2.0}}, took | {"outcome": {"result": "not bought", "r": None, "resolved_t": 3.0}}
+    both, one = (hunt.open_book(x, {"idx": 10_000.0}, 4.0) for x in ([lost, missed], [lost]))
+    assert both == one

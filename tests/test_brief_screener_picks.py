@@ -43,13 +43,14 @@ def _live(tmp_path, monkeypatch, rows_of):
 def test_the_newest_brief_shows_every_stock_the_screener_lists_with_chart_and_analysis(tmp_path, monkeypatch):
     def rows(ctx, spec):
         a, b, c = list(ctx.p["close"].columns[:3])
-        return [_row(ctx, b, spec, DAYS[-1]), _row(ctx, a, spec, DAYS[-1], fired=True),
+        return [_row(ctx, b, spec, DAYS[-1], stock_rank={"grade": "A", "up20_pct": 53}), _row(ctx, a, spec, DAYS[-1], fired=True),
                 _row(ctx, b, spec, DAYS[-1], grade="D"),  # the same stock again: its best row is kept
                 _row(ctx, c, spec, DAYS[-9])]  # no bar this session
     ctx, b, seen = _live(tmp_path, monkeypatch, rows)
     first, second = ctx.p["close"].columns[1], ctx.p["close"].columns[0]
     got = b["picks"]["swing"]
     assert [p["ticker"] for p in got] == [first, second]  # the Screener's order
+    assert [p["stock_rank"] for p in got] == [{"grade": "A", "up20_pct": 53}, None]
     assert [(p["fired"], p["trade_grade"], p["risk"]) for p in got] == [(False, "B", "high"), (True, "B", "high")]
     assert got[0]["trade_why"] == "first reason. second reason" and "setting up" in got[0]["thesis"]
     assert b["pick_rules"]["source"] == "screener" and "1 with the entry on, 1 still setting up" in b["pick_rules"]["note"]

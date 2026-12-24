@@ -1,0 +1,14 @@
+scripts/research/round22/review_picks_commodities/cn_real.py:9: Pandas4Warning: Sorting by default when concatenating all DatetimeIndex is deprecated.  In the future, pandas will respect the default of `sort=False`. Specify `sort=True` or `sort=False` to silence this message. If you see this warnings when not directly calling concat, report a bug to pandas.
+  m = pd.read_csv(H / "returns_west_mix_no_curve_rebuilt.csv", index_col=0, parse_dates=True).ret; print("mix green", [round(100 * float((g[g != 0] > 0).mean())) for g in (m, m.resample("W").sum(), m.resample("ME").sum())], "worst day", round(100 * m.min(), 2), "t since 2010", round(sharpe(m["2010":]) * 17 ** .5, 2)); j = pd.concat([y, m], axis=1).dropna(); print("mix with China daily corr", round(j.corr().iloc[0, 1], 2), "both at 1x", stats(j.sum(axis=1))[0])
+AU GOLD {2019: 0.87, 2020: 0.87, 2021: 0.8, 2022: 0.69, 2023: 0.59, 2024: 0.81, 2025: 0.86, 2026: 0.86}
+AG SILVER {2019: 0.97, 2020: 0.96, 2021: 0.84, 2022: 0.81, 2023: 0.75, 2024: 0.84, 2025: 0.87, 2026: 0.93}
+CU COPPER {2019: 0.87, 2020: 0.85, 2021: 0.84, 2022: 0.74, 2023: 0.76, 2024: 0.74, 2025: 0.51, 2026: 0.78}
+SC CRUDE_W {2019: 0.86, 2020: 0.8, 2021: 0.74, 2022: 0.5, 2023: 0.57, 2024: 0.76, 2025: 0.81, 2026: 0.68}
+SR SUGAR11 {2019: 0.29, 2020: 0.25, 2021: 0.49, 2022: 0.59, 2023: 0.56, 2024: 0.52, 2025: 0.61, 2026: 0.42}
+CF COTTON2 {2019: 0.75, 2020: 0.76, 2021: 0.77, 2022: 0.7, 2023: 0.36, 2024: 0.53, 2025: 0.46, 2026: 0.49}
+M SOYMEAL {2019: 0.52, 2020: 0.72, 2021: 0.68, 2022: 0.61, 2023: 0.57, 2024: 0.52, 2025: 0.47, 2026: 0.56}
+Y SOYOIL {2019: 0.63, 2020: 0.75, 2021: 0.71, 2022: 0.64, 2023: 0.63, 2024: 0.64, 2025: 0.55, 2026: 0.54}
+share of product-days that cannot trade {2019: 0.0004, 2020: 0.0013, 2021: 0.0002, 2022: 0.0003, 2023: 0.0, 2024: 0.0001, 2025: 0.0009, 2026: 0.0}
+t-value 2.38 since 2021 0.77 green days/weeks/months [54, 56, 59] worst day -2.24
+mix green [52, 57, 58] worst day -2.55 t since 2010 2.01
+mix with China daily corr 0.13 both at 1x {'cagr': np.float64(12.75), 'sr': 1.23, 'vol': np.float64(10.2), 'dd': np.float64(12.7), 'nobest': 1.04}

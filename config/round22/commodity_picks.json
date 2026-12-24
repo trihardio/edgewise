@@ -1,0 +1,410 @@
+{
+"as_of": "2026-12-21",
+"until": "2027-03-16",
+"facts": [
+"Trend",
+"Own trend",
+"Cheap",
+"Traders",
+"Traders, group",
+"In store"
+],
+"odds": {
+"right": 55,
+"days": 60,
+"avg_pct": 2.5,
+"win_pct": 12.1,
+"loss_pct": -9.2,
+"right_since_2010": 52
+},
+"funds": {
+"a_year_pct": 3,
+"worst_fall_pct": 26
+},
+"rows": [
+{
+"name": "Soybeans",
+"read": "buy",
+"for": 6,
+"against": 0,
+"votes": [
+1,
+1,
+1,
+1,
+1,
+1
+],
+"month_pct": 5.4,
+"quarter_pct": 9.3
+},
+{
+"name": "Soybean meal",
+"read": "buy",
+"for": 6,
+"against": 0,
+"votes": [
+1,
+1,
+1,
+1,
+1,
+1
+],
+"month_pct": 7.8,
+"quarter_pct": 13.6
+},
+{
+"name": "Cotton",
+"read": "buy",
+"for": 5,
+"against": 0,
+"votes": [
+1,
+1,
+1,
+1,
+1,
+0
+],
+"month_pct": 8.0,
+"quarter_pct": 13.8
+},
+{
+"name": "Gasoline",
+"read": "none",
+"for": 4,
+"against": 1,
+"votes": [
+1,
+1,
+-1,
+1,
+1,
+0
+],
+"month_pct": 13.0,
+"quarter_pct": 22.6
+},
+{
+"name": "Heating oil",
+"read": "none",
+"for": 4,
+"against": 1,
+"votes": [
+1,
+1,
+-1,
+1,
+1,
+0
+],
+"month_pct": 14.3,
+"quarter_pct": 24.7
+},
+{
+"name": "Soybean oil",
+"read": "none",
+"for": 4,
+"against": 2,
+"votes": [
+1,
+-1,
+-1,
+1,
+1,
+1
+],
+"month_pct": 9.2,
+"quarter_pct": 16.0
+},
+{
+"name": "Corn",
+"read": "none",
+"for": 3,
+"against": 2,
+"votes": [
+-1,
+-1,
+1,
+1,
+0,
+1
+],
+"month_pct": 5.9,
+"quarter_pct": 10.2
+},
+{
+"name": "Rice",
+"read": "none",
+"for": 3,
+"against": 2,
+"votes": [
+1,
+1,
+1,
+-1,
+-1,
+0
+],
+"month_pct": 6.9,
+"quarter_pct": 11.9
+},
+{
+"name": "Sugar",
+"read": "none",
+"for": 3,
+"against": 2,
+"votes": [
+1,
+1,
+1,
+-1,
+-1,
+0
+],
+"month_pct": 9.0,
+"quarter_pct": 15.6
+},
+{
+"name": "WTI oil",
+"read": "none",
+"for": 3,
+"against": 2,
+"votes": [
+1,
+1,
+1,
+-1,
+-1,
+0
+],
+"month_pct": 14.4,
+"quarter_pct": 25.0
+},
+{
+"name": "Live cattle",
+"read": "none",
+"for": 2,
+"against": 3,
+"votes": [
+-1,
+-1,
+-1,
+1,
+1,
+0
+],
+"month_pct": 5.0,
+"quarter_pct": 8.7
+},
+{
+"name": "Gold",
+"read": "none",
+"for": 2,
+"against": 3,
+"votes": [
+-1,
+-1,
+-1,
+1,
+1,
+0
+],
+"month_pct": 8.9,
+"quarter_pct": 15.4
+},
+{
+"name": "Coffee",
+"read": "none",
+"for": 2,
+"against": 3,
+"votes": [
+-1,
+1,
+-1,
+-1,
+1,
+0
+],
+"month_pct": 11.2,
+"quarter_pct": 19.4
+},
+{
+"name": "Platinum",
+"read": "none",
+"for": 2,
+"against": 3,
+"votes": [
+-1,
+-1,
+-1,
+1,
+1,
+0
+],
+"month_pct": 13.3,
+"quarter_pct": 23.0
+},
+{
+"name": "Kansas wheat",
+"read": "none",
+"for": 2,
+"against": 4,
+"votes": [
+1,
+-1,
+1,
+-1,
+-1,
+-1
+],
+"month_pct": 8.5,
+"quarter_pct": 14.6
+},
+{
+"name": "Oats",
+"read": "none",
+"for": 1,
+"against": 2,
+"votes": [
+-1,
+-1,
+1,
+0,
+0,
+0
+],
+"month_pct": 9.8,
+"quarter_pct": 16.9
+},
+{
+"name": "Copper",
+"read": "none",
+"for": 1,
+"against": 3,
+"votes": [
+-1,
+-1,
+-1,
+1,
+0,
+0
+],
+"month_pct": 10.0,
+"quarter_pct": 17.3
+},
+{
+"name": "Silver",
+"read": "none",
+"for": 1,
+"against": 3,
+"votes": [
+-1,
+-1,
+-1,
+1,
+0,
+0
+],
+"month_pct": 16.2,
+"quarter_pct": 28.1
+},
+{
+"name": "Cocoa",
+"read": "none",
+"for": 1,
+"against": 4,
+"votes": [
+-1,
+1,
+-1,
+-1,
+-1,
+0
+],
+"month_pct": 15.5,
+"quarter_pct": 26.9
+},
+{
+"name": "Wheat",
+"read": "none",
+"for": 1,
+"against": 5,
+"votes": [
+-1,
+-1,
+1,
+-1,
+-1,
+-1
+],
+"month_pct": 7.7,
+"quarter_pct": 13.3
+},
+{
+"name": "Natural gas",
+"read": "none",
+"for": 1,
+"against": 5,
+"votes": [
+-1,
+-1,
+1,
+-1,
+-1,
+-1
+],
+"month_pct": 18.7,
+"quarter_pct": 32.4
+},
+{
+"name": "Feeder cattle",
+"read": "avoid",
+"for": 0,
+"against": 5,
+"votes": [
+-1,
+-1,
+-1,
+-1,
+-1,
+0
+],
+"month_pct": 5.8,
+"quarter_pct": 10.0
+},
+{
+"name": "Lean hogs",
+"read": "avoid",
+"for": 0,
+"against": 5,
+"votes": [
+-1,
+-1,
+-1,
+-1,
+-1,
+0
+],
+"month_pct": 9.6,
+"quarter_pct": 16.6
+},
+{
+"name": "Palladium",
+"read": "avoid",
+"for": 0,
+"against": 5,
+"votes": [
+-1,
+-1,
+-1,
+-1,
+-1,
+0
+],
+"month_pct": 14.8,
+"quarter_pct": 25.6
+}
+]
+}

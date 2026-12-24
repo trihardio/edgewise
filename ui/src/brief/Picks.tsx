@@ -7,6 +7,7 @@ import type { Brief, BriefPick, BriefPickAnalysis, BriefPickStrategy, BriefStock
 import { Info, More } from '../components/ui'
 import '../tester/tester.css' // .ts-grade, the Tester's grade box
 import { fmtNum, fmtPrice } from '../lib/format'
+import { pickRank } from '../lib/pickrank'
 import { BriefChart } from './BriefChart'
 import { dir, KIND_LABEL, pct, rate, scrollToStock, TIER_LABEL } from './fmt'
 import { FileTile } from '../research/FileTile'
@@ -88,7 +89,7 @@ function Fundamentals({ f, ticker }: { f: NonNullable<BriefPick['fundamentals']>
 
 export function PickCard({ p, stock }: { p: BriefPick; stock?: BriefStock }) {
   const chart = p.chart ?? (p.analysis ? stock : undefined)
-  const pl = p.plan
+  const pl = p.plan, rank = pickRank(p)
   const away = (v: number) => pct(((v - pl.entry) / pl.entry) * 100, 1)
   const failing = p.risk_checks.filter((c) => !c.pass).map((c) => c.label)
   // briefs saved before the take-profit ladder have one target
@@ -114,6 +115,7 @@ export function PickCard({ p, stock }: { p: BriefPick; stock?: BriefStock }) {
           {p.fired == null ? null : <Chip tone={p.fired ? 'up' : 'warn'}>{p.fired ? 'Entry on' : `Setting up ${p.met}/${p.total}`}</Chip>}
           {p.strategy ? <Chip>{p.strategy.name} · grade {p.strategy.grade ?? 'none'}</Chip> : <Chip tone="warn">No strategy (old brief)</Chip>}
           {p.trade_grade ? <Chip>Trade {p.trade_grade}</Chip> : null}
+          {rank?.grade ? <Chip>{rank.title}</Chip> : null}
           {p.risk ? <Chip tone={p.risk === 'low' || p.risk === 'medium' ? undefined : 'warn'}>{p.risk} risk</Chip> : null}
           <Chip>{TIER_LABEL[p.tier]}</Chip>
           <Chip tone={flowTone(p.flow_label)}>{p.flow_label}</Chip>
@@ -170,6 +172,7 @@ export function PickCard({ p, stock }: { p: BriefPick; stock?: BriefStock }) {
         <p><b>Hold:</b> {p.hold}</p>
         {p.manage ? <p><b>Stop:</b> {p.manage}</p> : null}
         {p.trade_why ? <Lead className="selectable" text={p.trade_why} prefix={<b>Trade grade: </b>} label="Trade grade, in full" /> : null}
+        {rank ? <p><b>Ranking: </b>{rank.why.join(' ')}</p> : null}
         <Lead className="selectable" text={p.thesis} label="Thesis, in full" />
       </More>
     </article>
@@ -178,12 +181,12 @@ export function PickCard({ p, stock }: { p: BriefPick; stock?: BriefStock }) {
 
 /** A pick as one line: what it is, whether the entry is on, and the plan's three prices. The full card opens under it. */
 function PickRow({ p, stock }: { p: BriefPick; stock?: BriefStock }) {
-  const pl = p.plan
+  const pl = p.plan, rank = pickRank(p)
   return (
     <Row label={`${p.ticker} pick`} head={<>
       <span className="bf-row-id"><b>{p.ticker}</b><span className="mute bf-ellipsis">{p.name}</span></span>
       <span>{p.fired == null ? null : <Chip tone={p.fired ? 'up' : 'warn'}>{p.fired ? 'Entry on' : `Setting up ${p.met}/${p.total}`}</Chip>}</span>
-      <span className="mute">{p.strategy ? `Grade ${p.strategy.grade ?? 'none'}` : 'No strategy'}</span>
+      <span className="mute" title={rank?.title}>{p.strategy ? `Grade ${p.strategy.grade ?? 'none'}` : 'No strategy'}{rank?.grade ? `, ranked ${rank.grade}` : ''}</span>
       <span className="num"><small>Stop</small> {fmtPrice(p.symbol, pl.stop)}</span>
       <span className="num"><small>Target</small> {fmtPrice(p.symbol, pl.target)}</span>
       <span className={p.risk_ok ? 'mute' : 'dn'}>{p.risk_ok ? 'Risk checks pass' : 'A risk check fails'}</span>

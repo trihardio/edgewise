@@ -1,0 +1,35 @@
+insp                  min        max   size
+grain                                 
+BARLEY    1983-01-06 2026-12-17   2564
+CANOLA    1992-08-20 2026-12-03    226
+CORN      1983-01-06 2026-12-17  50622
+FLAXSEED  1983-04-21 2026-12-17    559
+MIXED     1992-03-19 2026-09-10     48
+OATS      1983-07-07 2026-07-16    753
+RYE       1983-09-22 2023-12-07     35
+SORGHUM   1983-01-06 2026-12-17   9804
+SOYBEANS  1983-01-06 2026-12-17  42292
+SUNFLOWER 1983-04-21 2026-12-03    492
+TRITICALE 2008-05-29 2024-01-25     19
+WHEAT     1983-01-06 2026-12-17  72263
+{'Thursday': 179677}
+sales                  min        max  nunique
+commodity                               
+Corn      1999-09-02 2026-12-10     1424
+Soybeans  1999-09-02 2026-12-10     1424
+Wheat     1999-06-03 2026-12-10     1437
+{'Thursday': 329541}
+esr (30127, 6) None ['exp', 'acc', 'net', 'out', 'nnet', 'nout']
+                   exp        acc      net      out  nnet     nout
+    week                                                          
+902 2025-06-19  5787.0  1001852.0   4030.0  54008.0  -7.0  13347.0
+    2025-06-26  5901.0  1007753.0  11764.0  59871.0   0.0  13347.0
+esr_all (17529, 6) None ['exp', 'acc', 'net', 'out', 'nnet', 'nout']
+                     exp       acc      net       out  nnet   nout
+1702 2025-06-19  39893.0  741138.0  51432.0  205435.0   0.0  112.0
+     2025-06-26  30068.0  771206.0  27130.0  202497.0   0.0  112.0
+<ArrowStringArray>
+[ 'UtilityGas.Heating',  'Population.Cooling', 'StatesCONUS.Heating',
+ 'StatesCONUS.Cooling']
+Length: 4, dtype: str 58 ['RI', 'SC', 'SD', 'TN', 'TX', 'UT', 'VA', 'VT', 'WA', 'WI', 'WV', 'WY'] 1981-01-01 00:00:00 2026-12-20 00:00:00
+1 {'count': 4799.0, 'mean': 259235.0, 'std': 129160.0, 'min': 51175.0, '25%': 155700.0, '50%': 243425.0, '75%': 334688.0, 'max': 678225.0}

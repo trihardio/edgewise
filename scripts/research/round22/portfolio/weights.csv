@@ -1,0 +1,7 @@
+weights,fc,yr,sr,dd,wm,plan,bad,half,units
+equal risk,1.0,44.4,4.12,8.6,-2.0,13.0,25.0,0.0,flowc:20 lean_two:16 vote_new1:16 three_new:10 engineA:8 fresh_d:31
+equal risk,2.0,61.1,4.07,9.6,-3.4,17.8,34.7,0.2,flowc:40 lean_two:31 vote_new1:16 three_new:10 engineA:8 fresh_d:31
+"equal risk, tilted by past Sharpe cut for luck",1.0,44.7,4.26,8.0,-1.5,12.8,23.6,0.0,flowc:21 lean_two:16 vote_new1:16 three_new:8 engineA:4 fresh_d:36
+"equal risk, tilted by past Sharpe cut for luck",2.0,58.1,4.21,9.1,-2.4,17.6,33.2,0.1,flowc:41 lean_two:31 vote_new1:16 three_new:8 engineA:4 fresh_d:36
+equal money,1.0,46.0,3.26,11.7,-3.8,13.2,31.4,0.0,flowc:17 lean_two:17 vote_new1:17 three_new:17 engineA:17 fresh_d:17
+equal money,2.0,60.3,3.57,12.6,-4.2,17.8,38.9,0.7,flowc:33 lean_two:33 vote_new1:17 three_new:17 engineA:17 fresh_d:17

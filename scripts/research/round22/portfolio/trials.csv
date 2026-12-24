@@ -1,0 +1,265 @@
+step,version,tested,sharpe,fall,planned,bad_fall
+changes,"name round 21's six, measured again | fc 1.0 | fu 1.0",42.26,3.79,9.38,12.74,25.68
+changes,"name round 21's six, as round 21 measured them | fc 1.0 | fu 1.0",47.1,4.02,8.3,13.8,27.6
+changes,name Lean All Exchanges for Lean | fc 1.0 | fu 1.0,41.52,3.81,9.38,12.12,25.6
+changes,name Both leans in one for Lean | fc 1.0 | fu 1.0,42.32,3.85,9.38,12.84,25.4
+changes,name Lean on OKX coins alone for Lean | fc 1.0 | fu 1.0,42.26,3.82,9.38,13.18,25.32
+changes,name (later) Crowd Fade for Lean | fc 1.0 | fu 1.0,40.68,3.69,9.38,12.12,25.84
+changes,"name Vote sooner, chosen band | fc 1.0 | fu 1.0",40.96,3.79,9.6,12.58,25.28
+changes,"name Vote sooner, 1% band | fc 1.0 | fu 1.0",42.76,3.84,9.38,12.78,25.42
+changes,name Neural Three on five weekdays | fc 1.0 | fu 1.0,42.2,3.86,8.6,12.6,25.4
+changes,"name Filing Drift, fresh news only | fc 1.0 | fu 1.0",44.0,3.94,9.38,13.12,25.34
+changes,"name round 21's six, measured again | fc 2.0 | fu 1.0",59.2,3.69,10.46,17.1,35.34
+changes,"name round 21's six, as round 21 measured them | fc 2.0 | fu 1.0",64.4,3.89,8.6,18.4,37.8
+changes,name Lean All Exchanges for Lean | fc 2.0 | fu 1.0,57.48,3.8,10.46,16.34,34.56
+changes,name Both leans in one for Lean | fc 2.0 | fu 1.0,59.7,3.86,10.46,17.56,35.24
+changes,name Lean on OKX coins alone for Lean | fc 2.0 | fu 1.0,59.34,3.8,10.46,18.1,35.06
+changes,name (later) Crowd Fade for Lean | fc 2.0 | fu 1.0,56.8,3.38,10.5,15.76,36.08
+changes,"name Vote sooner, chosen band | fc 2.0 | fu 1.0",57.54,3.69,10.62,16.76,34.88
+changes,"name Vote sooner, 1% band | fc 2.0 | fu 1.0",59.58,3.73,10.48,17.08,35.16
+changes,name Neural Three on five weekdays | fc 2.0 | fu 1.0,58.8,3.73,9.8,17.0,35.2
+changes,"name Filing Drift, fresh news only | fc 2.0 | fu 1.0",60.56,3.82,10.34,17.48,35.16
+menus,name changed six | fc 1.0 | fu 1.0,44.4,4.12,8.6,13.2,24.8
+menus,name changed six | fc 2.0 | fu 1.0,61.1,4.07,9.6,18.0,34.4
+menus,name + leaders for vote | fc 1.0 | fu 1.0,45.0,4.03,9.6,13.9,25.0
+menus,name + leaders for vote | fc 2.0 | fu 1.0,62.3,4.0,10.4,18.8,34.6
+menus,name + nine with list for vote | fc 1.0 | fu 1.0,44.5,3.93,8.8,13.0,24.7
+menus,name + nine with list for vote | fc 2.0 | fu 1.0,62.1,3.83,10.5,17.6,34.3
+menus,name + Crash Net | fc 1.0 | fu 1.0,39.8,4.56,5.9,11.3,28.2
+menus,name + Crash Net | fc 2.0 | fu 1.0,50.8,4.54,6.6,14.8,32.6
+menus,name + Auction Clock | fc 1.0 | fu 1.0,39.4,3.95,9.7,12.2,22.5
+menus,name + Auction Clock | fc 2.0 | fu 1.0,55.7,3.9,10.6,16.9,31.2
+menus,name without engine A | fc 1.0 | fu 1.0,45.4,4.3,8.7,12.8,24.7
+menus,name without engine A | fc 2.0 | fu 1.0,62.8,4.14,9.5,18.1,34.6
+menus,name Lean on OKX coins | fc 1.0 | fu 1.0,44.4,4.09,8.6,13.6,24.5
+menus,name Lean on OKX coins | fc 2.0 | fu 1.0,60.8,4.0,9.6,18.4,34.2
+menus,name later: + Nasdaq Day | fc 1.0 | fu 1.0,41.4,4.12,9.3,13.0,22.0
+menus,name later: + Nasdaq Day | fc 2.0 | fu 1.0,57.8,4.02,10.2,17.6,30.8
+menus,"name later: + Nasdaq Day, Opening Pairs | fc 1.0 | fu 1.0",40.3,4.08,9.9,12.8,21.5
+menus,"name later: + Nasdaq Day, Opening Pairs | fc 2.0 | fu 1.0",56.5,3.98,10.8,17.4,29.6
+menus,"name later: + Nasdaq Day, Echo | fc 1.0 | fu 1.0",40.0,4.16,8.5,12.4,21.6
+menus,"name later: + Nasdaq Day, Echo | fc 2.0 | fu 1.0",56.5,4.01,9.4,17.0,30.4
+menus,"name later: + Nasdaq Day, Opening Pairs, Echo | fc 1.0 | fu 1.0",39.5,4.12,9.1,12.3,21.0
+menus,"name later: + Nasdaq Day, Opening Pairs, Echo | fc 2.0 | fu 1.0",55.7,3.99,10.0,17.0,29.6
+menus,name later: Nasdaq Day for engine A | fc 1.0 | fu 1.0,41.2,4.22,8.3,12.8,21.0
+menus,name later: Nasdaq Day for engine A | fc 2.0 | fu 1.0,57.4,4.07,9.2,17.5,29.4
+menus,"name later: + Nasdaq Day, Pick Book | fc 1.0 | fu 1.0",41.4,4.21,9.3,12.6,23.1
+menus,"name later: + Nasdaq Day, Pick Book | fc 2.0 | fu 1.0",60.8,3.87,10.2,17.0,32.3
+menus,"name later: + Nasdaq Day, Gate | fc 1.0 | fu 1.0",39.4,4.0,9.3,11.8,23.2
+menus,"name later: + Nasdaq Day, Gate | fc 2.0 | fu 1.0",58.8,3.77,10.2,15.8,31.8
+menus,"name later: + Nasdaq Day, Year-High | fc 1.0 | fu 1.0",40.2,4.1,8.6,12.7,20.7
+menus,"name later: + Nasdaq Day, Year-High | fc 2.0 | fu 1.0",53.9,4.09,9.4,16.8,28.5
+leverage,"name six, steady caps | fc 1.0 | fu 1.0",44.3,4.14,7.8,13.3,24.9
+leverage,name six | fc 1.0 | fu 1.0,44.4,4.12,8.6,13.3,25.0
+leverage,name six | fc 1.25 | fu 1.0,48.1,4.17,8.7,14.6,26.8
+leverage,name six | fc 1.5 | fu 1.0,52.2,4.17,9.0,15.8,29.2
+leverage,name six | fc 1.75 | fu 1.0,56.5,4.13,9.3,17.0,31.8
+leverage,name six | fc 2.0 | fu 1.0,61.1,4.07,9.6,18.0,34.5
+leverage,name six | fc 2.25 | fu 1.0,66.1,3.98,9.8,19.2,37.5
+leverage,name six | fc 2.5 | fu 1.0,71.4,3.89,10.1,20.4,40.5
+leverage,name six | fc 3.0 | fu 1.0,83.1,3.71,10.7,22.6,46.8
+leverage,name six | fc 4.0 | fu 1.0,111.6,3.39,12.4,26.8,59.4
+leverage,name six | fc 5.0 | fu 1.0,147.3,3.17,16.9,32.2,62.8
+leverage,"name six, US borrowed | fc 1.0 | fu 1.5",51.7,4.04,8.3,14.7,27.3
+leverage,"name six, US borrowed | fc 1.75 | fu 1.5",63.7,4.16,8.7,18.4,33.8
+leverage,"name six, US borrowed | fc 2.0 | fu 1.5",68.3,4.13,8.9,19.5,36.5
+leverage,"name six, US borrowed | fc 2.25 | fu 1.5",73.3,4.08,9.1,20.7,39.3
+leverage,"name six, US borrowed | fc 2.5 | fu 1.5",78.6,4.01,9.3,21.8,42.2
+leverage,"name six, US borrowed | fc 3.0 | fu 2.0",98.5,3.92,9.6,25.4,50.0
+moonshot,name Leaders Five for Vote | caps 50/40/40 | fc 2.25 | fu 1.25,76.6,3.96,10.8,21.2,40.3
+moonshot,name no Vote | caps 50/40/40 | fc 2.25 | fu 1.25,77.8,3.69,10.5,21.2,43.8
+moonshot,name no Vote | caps 50/40/40 | fc 2.25 | fu 1.0,74.1,3.61,10.9,20.5,43.0
+moonshot,"name no Vote, no engine A | caps 50/40/40 | fc 2.25 | fu 1.25",78.3,3.76,10.4,20.5,41.8
+moonshot,name Leaders Five for Vote | caps 50/40/40 | fc 2.25 | fu 1.0,73.0,3.89,11.2,20.4,39.5
+moonshot,name no Neural Three | caps 50/40/40 | fc 2.25 | fu 1.25,68.6,3.84,7.5,20.2,39.9
+moonshot,name Leaders Five for Vote | caps 50/40/40 | fc 2.0 | fu 1.25,71.2,4.01,10.5,20.0,37.2
+moonshot,name no Vote | caps 50/40/40 | fc 2.0 | fu 1.25,71.2,3.77,10.1,19.8,40.2
+moonshot,name six | caps 50/40/40 | fc 2.25 | fu 1.25,69.6,4.05,9.4,19.8,38.1
+moonshot,name no engine A | caps 50/40/40 | fc 2.25 | fu 1.25,71.3,4.13,9.3,19.8,37.9
+moonshot,"name no Vote, no engine A | caps 50/40/40 | fc 2.25 | fu 1.0",74.7,3.66,10.9,19.8,41.5
+moonshot,name no Neural Three | caps 50/40/40 | fc 2.25 | fu 1.0,65.0,3.77,7.7,19.4,39.1
+moonshot,name no engine A | caps 50/40/40 | fc 2.25 | fu 1.0,67.9,4.04,9.8,19.3,37.7
+moonshot,name Leaders Five for Vote | caps 50/40/40 | fc 2.0 | fu 1.0,67.6,3.95,10.9,19.2,36.4
+moonshot,name six | caps 50/40/40 | fc 2.25 | fu 1.0,66.1,3.98,9.8,19.2,37.2
+moonshot,name no Vote | caps 50/40/40 | fc 2.0 | fu 1.0,67.5,3.69,10.5,19.1,39.4
+moonshot,"name no Vote, no engine A | caps 50/40/40 | fc 2.0 | fu 1.25",71.6,3.85,10.0,19.1,38.3
+moonshot,name no Neural Three | caps 50/40/40 | fc 2.0 | fu 1.25,63.0,3.94,7.2,18.9,36.8
+moonshot,name six | caps 50/40/40 | fc 2.0 | fu 1.25,64.6,4.11,9.1,18.7,35.2
+moonshot,name no engine A | caps 50/40/40 | fc 2.0 | fu 1.25,66.1,4.23,9.1,18.6,34.9
+moonshot,"name no Vote, no engine A | caps 50/40/40 | fc 2.0 | fu 1.0",68.0,3.75,10.5,18.4,38.0
+moonshot,name no Neural Three | caps 50/40/40 | fc 2.0 | fu 1.0,59.4,3.89,7.3,18.2,35.8
+moonshot,name no engine A | caps 50/40/40 | fc 2.0 | fu 1.0,62.8,4.14,9.5,18.1,34.6
+moonshot,name six | caps 50/40/40 | fc 2.0 | fu 1.0,61.1,4.07,9.6,18.0,34.4
+weights,weights equal risk | fc 1.0,44.4,4.12,8.6,13.0,25.0
+weights,weights equal risk | fc 2.0,61.1,4.07,9.6,17.8,34.7
+weights,"weights equal risk, tilted by past Sharpe cut for luck | fc 1.0",44.7,4.26,8.0,12.8,23.6
+weights,"weights equal risk, tilted by past Sharpe cut for luck | fc 2.0",58.1,4.21,9.1,17.6,33.2
+weights,weights equal money | fc 1.0,46.0,3.26,11.7,13.2,31.4
+weights,weights equal money | fc 2.0,60.3,3.57,12.6,17.8,38.9
+voltarget,crypto 1.0 | most_scaled_up nan,44.4,4.12,8.6,,
+voltarget,crypto 1.0 | most_scaled_up 1.0,39.3,4.06,8.1,,
+voltarget,crypto 1.0 | most_scaled_up 1.25,41.1,4.07,8.1,,
+voltarget,crypto 1.0 | most_scaled_up 1.5,41.9,4.07,8.0,,
+voltarget,crypto 1.0 | most_scaled_up 2.0,42.4,4.08,8.0,,
+voltarget,crypto 2.0 | most_scaled_up nan,61.1,4.07,9.6,,
+voltarget,crypto 2.0 | most_scaled_up 1.0,53.6,4.07,8.3,,
+voltarget,crypto 2.0 | most_scaled_up 1.25,56.6,4.08,8.3,,
+voltarget,crypto 2.0 | most_scaled_up 1.5,57.9,4.08,8.2,,
+voltarget,crypto 2.0 | most_scaled_up 2.0,58.7,4.09,8.2,,
+old_new,"account steady | version round 21, measured again",42.38,3.83,8.58,12.74,25.68
+old_new,"account steady | version round 21, its own numbers",47.6,4.06,7.8,13.8,27.4
+old_new,account steady | version round 22,44.3,4.14,7.8,13.1,25.0
+old_new,account steady | version later: + Nasdaq Day Book,41.2,4.14,8.3,13.0,22.3
+old_new,"account steady | version later: + Nasdaq Day Book, Opening Pairs",40.1,4.11,8.9,12.7,21.5
+old_new,"account aggressive | version round 21, measured again",59.2,3.69,10.46,17.1,35.34
+old_new,"account aggressive | version round 21, its own numbers",64.4,3.89,8.6,18.4,37.8
+old_new,account aggressive | version round 22,61.1,4.07,9.6,17.7,34.7
+old_new,account aggressive | version later: + Nasdaq Day Book,57.8,4.02,10.2,17.6,31.2
+old_new,"account aggressive | version later: + Nasdaq Day Book, Opening Pairs",56.5,3.98,10.8,17.1,29.9
+old_new,"account moonshot | version round 21, measured again",70.04,3.69,9.82,19.46,40.3
+old_new,"account moonshot | version round 21, its own numbers",77.3,3.89,9.0,21.0,43.2
+old_new,account moonshot | version round 22,69.6,4.05,9.4,19.6,38.6
+old_new,account moonshot | version later: + Nasdaq Day Book,65.5,4.01,10.0,19.5,34.6
+old_new,"account moonshot | version later: + Nasdaq Day Book, Opening Pairs",63.8,3.97,10.7,18.9,32.9
+rolling_menus,account steady | k 2 | by sharpe | pool old forms,23.2,3.04,12.1,,
+rolling_menus,account aggressive | k 2 | by sharpe | pool old forms,28.3,3.22,12.5,,
+rolling_menus,account steady | k 2 | by sharpe | pool with this round's changes,35.3,4.07,7.2,,
+rolling_menus,account aggressive | k 2 | by sharpe | pool with this round's changes,38.2,3.91,7.6,,
+rolling_menus,account steady | k 2 | by sharpe | pool and the later books,34.1,3.99,8.7,,
+rolling_menus,account aggressive | k 2 | by sharpe | pool and the later books,37.0,3.83,8.8,,
+rolling_menus,account steady | k 2 | by ret | pool old forms,33.6,2.12,17.3,,
+rolling_menus,account aggressive | k 2 | by ret | pool old forms,36.2,1.99,18.7,,
+rolling_menus,account steady | k 2 | by ret | pool with this round's changes,43.2,2.77,14.2,,
+rolling_menus,account aggressive | k 2 | by ret | pool with this round's changes,43.1,2.63,15.9,,
+rolling_menus,account steady | k 2 | by ret | pool and the later books,46.8,2.43,15.5,,
+rolling_menus,account aggressive | k 2 | by ret | pool and the later books,46.6,2.36,17.3,,
+rolling_menus,account steady | k 3 | by sharpe | pool old forms,27.4,3.53,10.7,,
+rolling_menus,account aggressive | k 3 | by sharpe | pool old forms,35.1,3.6,11.2,,
+rolling_menus,account steady | k 3 | by sharpe | pool with this round's changes,25.8,3.73,8.3,,
+rolling_menus,account aggressive | k 3 | by sharpe | pool with this round's changes,28.4,4.0,7.9,,
+rolling_menus,account steady | k 3 | by sharpe | pool and the later books,27.3,4.01,6.3,,
+rolling_menus,account aggressive | k 3 | by sharpe | pool and the later books,29.9,4.31,6.0,,
+rolling_menus,account steady | k 3 | by ret | pool old forms,26.9,2.48,11.7,,
+rolling_menus,account aggressive | k 3 | by ret | pool old forms,31.0,2.22,11.4,,
+rolling_menus,account steady | k 3 | by ret | pool with this round's changes,32.3,3.07,10.4,,
+rolling_menus,account aggressive | k 3 | by ret | pool with this round's changes,35.4,2.82,9.6,,
+rolling_menus,account steady | k 3 | by ret | pool and the later books,36.7,2.66,12.1,,
+rolling_menus,account aggressive | k 3 | by ret | pool and the later books,38.8,2.58,10.5,,
+add_one,now | + kick | crypto 1x,44.2,,8.6,12.6,25.0
+add_one,now | leaders_r for Vote | crypto 1x,45.0,,9.6,13.8,25.0
+add_one,now | + pyramid_r | crypto 1x,47.9,,9.0,13.8,25.4
+add_one,now | pyramid_r for Three | crypto 1x,45.0,,8.0,13.8,25.2
+add_one,now | + leaders_r | crypto 1x,44.9,,8.7,13.6,25.0
+add_one,now | + auction | crypto 1x,39.4,,9.7,12.2,22.5
+add_one,now | + nrank_r | crypto 1x,42.5,,9.0,13.3,24.8
+add_one,now | + twmain | crypto 1x,44.0,,10.0,13.4,25.6
+add_one,now | + twpub | crypto 1x,43.7,,10.2,13.5,25.6
+add_one,now | ninelist_r for Vote | crypto 1x,44.5,,8.8,13.0,24.7
+add_one,now | + twtpex | crypto 1x,42.7,,10.3,13.1,25.8
+add_one,now | ninelist_r for Vote and Three | crypto 1x,38.4,,5.0,12.6,24.7
+add_one,now | + crowd | crypto 1x,41.4,,10.1,12.6,25.1
+add_one,now | + carry3 | crypto 1x,36.4,,4.8,10.9,27.3
+add_one,now | + cef | crypto 1x,42.1,,8.7,12.8,26.6
+add_one,now | + teamexit | crypto 1x,42.6,,8.6,12.0,25.9
+add_one,now | + lockup | crypto 1x,38.6,,9.4,11.5,23.8
+add_one,now | + wshield | crypto 1x,39.9,,10.1,12.3,25.6
+add_one,now | + sshield | crypto 1x,39.4,,10.2,12.2,25.5
+add_one,now | + rescue_r | crypto 1x,38.1,,8.4,11.8,24.6
+add_one,now | + state_r | crypto 1x,40.2,,8.1,11.8,24.9
+add_one,now | + idxevent | crypto 1x,40.4,,8.6,10.9,22.8
+add_one,now | + qopen | crypto 1x,38.9,,8.6,11.0,23.8
+add_one,now | + reopen | crypto 1x,41.7,,8.6,11.9,26.8
+add_one,now | + prize | crypto 1x,44.0,,8.6,11.7,26.5
+add_one,now | + crash_new | crypto 1x,39.8,,5.9,11.3,28.2
+add_one,now | + rotcore | crypto 1x,43.2,,7.9,12.4,26.8
+add_one,now | + insider | crypto 1x,39.7,,10.2,11.4,28.0
+add_one,now | + listing2 | crypto 1x,43.9,,5.7,12.4,27.9
+add_one,now | + miner | crypto 1x,41.9,,8.6,11.8,27.6
+add_one,now | + upgrade | crypto 1x,41.8,,8.6,11.4,26.3
+add_one,now | + volopt | crypto 1x,41.7,,7.2,11.5,27.2
+add_one,now | + asone | crypto 1x,34.9,,5.9,10.1,27.6
+add_one,now | + cascade | crypto 1x,42.7,,8.6,11.3,27.2
+add_one,now | + pickerv | crypto 1x,41.7,,8.6,11.4,29.2
+add_one,now | + venue_new | crypto 1x,37.4,,8.6,10.6,29.6
+add_one,now | + bounce | crypto 1x,40.8,,7.2,11.1,28.8
+add_one,now | + calmbull | crypto 1x,38.7,,8.6,10.3,29.5
+add_one,now | + unlock | crypto 1x,36.6,,8.6,9.7,28.8
+add_one,now | + mlbook | crypto 1x,36.2,,8.6,9.0,29.8
+add_one,later | + nqday | crypto 1x,41.4,,9.3,13.0,22.0
+add_one,later | + oap | crypto 1x,41.6,,9.3,12.7,22.2
+add_one,later | + ovn | crypto 1x,40.9,,9.8,12.5,23.5
+add_one,later | + echo | crypto 1x,40.8,,7.7,12.2,22.5
+add_one,later | + yhl | crypto 1x,43.7,,8.2,12.8,24.8
+add_one,later | strongest for Engine A | crypto 1x,44.8,,9.2,13.0,25.3
+add_one,later | + overlooked | crypto 1x,40.2,,10.1,12.0,23.1
+add_one,later | + repday | crypto 1x,40.2,,9.6,12.0,23.2
+add_one,later | + strongest | crypto 1x,44.3,,9.3,13.2,26.2
+add_one,later | + cmix | crypto 1x,38.8,,10.4,11.9,23.2
+add_one,later | yhl for Vote | crypto 1x,43.4,,8.8,12.7,24.9
+add_one,later | + repweek | crypto 1x,39.2,,9.1,12.0,23.2
+add_one,later | + china | crypto 1x,38.2,,9.7,11.4,23.0
+add_one,later | + thrown | crypto 1x,42.1,,10.6,12.5,26.1
+add_one,later | + pickbook | crypto 1x,44.9,,8.6,12.6,26.4
+add_one,later | + newthree | crypto 1x,38.9,,6.7,11.7,24.8
+add_one,later | newthree for Vote | crypto 1x,37.2,,6.5,11.4,24.9
+add_one,later | crowdf for lean | crypto 1x,42.8,,8.6,12.6,25.0
+add_one,later | + gate | crypto 1x,43.7,,8.6,11.9,26.6
+add_one,now | + kick | crypto 2x,60.9,,9.6,17.9,31.6
+add_one,now | leaders_r for Vote | crypto 2x,62.3,,10.4,18.8,34.6
+add_one,now | + pyramid_r | crypto 2x,63.1,,9.8,18.4,34.0
+add_one,now | pyramid_r for Three | crypto 2x,61.6,,8.6,18.5,34.4
+add_one,now | + leaders_r | crypto 2x,59.7,,9.3,18.0,33.4
+add_one,now | + auction | crypto 2x,55.7,,10.6,16.9,31.2
+add_one,now | + nrank_r | crypto 2x,57.4,,9.8,17.8,33.6
+add_one,now | + twmain | crypto 2x,60.5,,10.9,18.2,34.8
+add_one,now | + twpub | crypto 2x,60.2,,11.1,18.2,35.0
+add_one,now | ninelist_r for Vote | crypto 2x,62.1,,10.5,17.6,34.4
+add_one,now | + twtpex | crypto 2x,59.2,,11.1,17.8,35.1
+add_one,now | ninelist_r for Vote and Three | crypto 2x,58.4,,9.3,17.6,35.0
+add_one,now | + crowd | crypto 2x,57.8,,11.1,17.4,34.6
+add_one,now | + carry3 | crypto 2x,50.5,,5.0,15.4,30.0
+add_one,now | + cef | crypto 2x,58.7,,9.9,17.7,36.5
+add_one,now | + teamexit | crypto 2x,58.6,,9.6,16.5,33.4
+add_one,now | + lockup | crypto 2x,54.9,,10.4,16.2,33.0
+add_one,now | + wshield | crypto 2x,56.4,,11.1,17.1,35.4
+add_one,now | + sshield | crypto 2x,55.9,,11.2,17.0,35.4
+add_one,now | + rescue_r | crypto 2x,52.8,,9.2,16.2,33.2
+add_one,now | + state_r | crypto 2x,54.9,,9.0,16.2,33.5
+add_one,now | + idxevent | crypto 2x,54.5,,9.6,15.0,31.0
+add_one,now | + qopen | crypto 2x,53.4,,9.6,15.4,32.3
+add_one,now | + reopen | crypto 2x,63.0,,9.6,16.6,35.8
+add_one,now | + prize | crypto 2x,64.8,,9.6,15.8,35.3
+add_one,now | + crash_new | crypto 2x,50.8,,6.6,14.8,32.6
+add_one,now | + rotcore | crypto 2x,59.9,,9.5,16.8,39.4
+add_one,now | + insider | crypto 2x,56.4,,11.1,16.3,37.8
+add_one,now | + listing2 | crypto 2x,66.7,,9.5,17.2,41.6
+add_one,now | + miner | crypto 2x,59.5,,9.6,16.2,39.4
+add_one,now | + upgrade | crypto 2x,57.9,,9.6,15.0,35.6
+add_one,now | + volopt | crypto 2x,59.0,,9.5,15.8,38.6
+add_one,now | + asone | crypto 2x,46.6,,8.0,13.7,31.9
+add_one,now | + cascade | crypto 2x,59.0,,9.6,15.0,38.4
+add_one,now | + pickerv | crypto 2x,61.7,,9.6,15.8,43.2
+add_one,now | + venue_new | crypto 2x,51.8,,9.6,14.8,42.2
+add_one,now | + bounce | crypto 2x,56.3,,10.4,14.8,43.6
+add_one,now | + calmbull | crypto 2x,53.9,,9.6,13.7,43.2
+add_one,now | + unlock | crypto 2x,49.1,,9.6,12.2,40.8
+add_one,now | + mlbook | crypto 2x,48.2,,9.6,11.3,42.2
+add_one,later | + nqday | crypto 2x,57.8,,10.2,17.6,30.8
+add_one,later | + oap | crypto 2x,57.6,,10.2,17.4,30.8
+add_one,later | + ovn | crypto 2x,57.1,,10.7,17.3,32.4
+add_one,later | + echo | crypto 2x,57.3,,8.6,16.9,31.6
+add_one,later | + yhl | crypto 2x,58.2,,9.0,17.2,33.4
+add_one,later | strongest for Engine A | crypto 2x,61.3,,10.3,17.8,34.8
+add_one,later | + overlooked | crypto 2x,56.6,,11.0,16.7,32.6
+add_one,later | + repday | crypto 2x,56.4,,10.7,16.8,32.8
+add_one,later | + strongest | crypto 2x,60.6,,10.3,17.8,35.6
+add_one,later | + cmix | crypto 2x,55.2,,11.3,16.6,32.7
+add_one,later | yhl for Vote | crypto 2x,60.2,,9.7,17.5,34.8
+add_one,later | + repweek | crypto 2x,55.6,,10.2,16.6,32.8
+add_one,later | + china | crypto 2x,54.3,,10.6,16.2,32.4
+add_one,later | + thrown | crypto 2x,58.5,,11.6,17.2,35.3
+add_one,later | + pickbook | crypto 2x,65.4,,9.6,17.6,37.0
+add_one,later | + newthree | crypto 2x,52.9,,7.5,15.8,33.2
+add_one,later | newthree for Vote | crypto 2x,52.7,,7.4,16.0,34.6
+add_one,later | crowdf for lean | crypto 2x,58.3,,9.6,16.1,35.4
+add_one,later | + gate | crypto 2x,64.2,,9.6,16.4,36.8

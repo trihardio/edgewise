@@ -1105,8 +1105,12 @@ def forward_bot_settings(body: ForwardBotIn, market: Literal["crypto", "idx"] = 
 
 @app.get("/api/paper-books")
 def paper_books_route() -> JSONResponse:
-    """The paper strategies that are code, not YAML (round 19 on): letter, tested figures and live account."""
-    return JSONResponse(sanitize({"books": paper_books.listing()}))
+    """The paper strategies that are code, not YAML (round 19 on): letter, tested figures, live account, and its green days,
+    weeks and months beside the planned share (forwardtest/green_days.py)."""
+    from lemma.forwardtest import green_days
+
+    days = {s["rule"]: s["days"] for s in paper_books.statuses()}
+    return JSONResponse(sanitize({"books": [{**b, "green": green_days.view(b["rule"], days[b["rule"]])} for b in paper_books.listing()]}))
 
 
 # ── routes: bots ─────────────────────────────────────────────
@@ -1670,6 +1674,14 @@ def horizons_route(group: str = Query("idx", pattern="^(idx|crypto|world)$")) ->
     from lemma.brief import horizons
 
     return _quant(("horizons", group), 900, lambda: horizons.markets(group))
+
+
+@app.get("/api/commodity-picks")
+def commodity_picks_route() -> JSONResponse:
+    """The commodities on which the facts of round 22 agree: a dated list, made by hand with wire_commodity_picks.py of
+    round 22, that ends 60 trading days after its date. No AI."""
+    d = json.loads((ROOT / "config" / "round22" / "commodity_picks.json").read_text(encoding="utf-8"))
+    return JSONResponse({**d, "expired": datetime.now(UTC).date().isoformat() > d["until"]})
 
 
 @app.get("/api/brief/week")

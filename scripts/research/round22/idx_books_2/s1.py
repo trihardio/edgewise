@@ -1,0 +1,2 @@
+import pandas as pd, pathlib
+ME=pathlib.Path(__file__).resolve().parent; b=pd.read_parquet(ME/"data/ksei_debt.parquet"); print(b.price.describe().round(3).to_dict()); print(b.price.value_counts().head(6).to_dict()); q=b[b.Code.str.startswith("INKP01")]; print(q.tail(4).to_string()); y=b.groupby(b["asof"].dt.year).price; print(y.apply(lambda x:(x.notna().mean().round(2), x.median(), x.nunique())).to_dict())

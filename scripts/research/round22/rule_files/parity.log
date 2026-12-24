@@ -1,0 +1,19 @@
+idx-52w-high-hold-alt-v3                   engine   215 walker   215 different 0 worst gap 4.44e-16
+idx-52w-high-hold-alt-v4                   engine   111 walker   111 different 0 worst gap 3.33e-16
+idx-52w-high-hold-v10                      engine   136 walker   136 different 0 worst gap 2.78e-16
+idx-52w-high-hold-v8                       engine   273 walker   273 different 0 worst gap 1.78e-15
+idx-52w-high-hold-v9                       engine   279 walker   279 different 0 worst gap 4.44e-16
+idx-calm-uptrend-v3                        engine   299 walker   299 different 0 worst gap 8.88e-16
+idx-calm-uptrend-v4                        engine   291 walker   291 different 0 worst gap 4.44e-16
+idx-calm-uptrend-v5                        engine   148 walker   148 different 0 worst gap 4.44e-16
+idx-daily-gap-down-reversal                engine   142 walker   142 different 0 worst gap 2.36e-16
+idx-daily-prior-day-high-break             engine   894 walker   894 different 0 worst gap 1.78e-15
+idx-elliott-wave3-swing-v10                engine   196 walker   196 different 0 worst gap 4.44e-16
+idx-elliott-wave3-swing-v11                engine   114 walker   114 different 0 worst gap 4.44e-16
+idx-foreign-accumulation                   engine    94 walker    94 different 0 worst gap 2.22e-16
+idx-harmonic-prz-swing-v2                  engine    14 walker    14 different 0 worst gap 1.67e-16
+idx-near-high-squeeze-release-momentum     engine   109 walker   109 different 0 worst gap 2.22e-16
+idx-recovery-leaders                       engine   134 walker   134 different 0 worst gap 8.88e-16
+idx-turtle-breakout-sweep-v2               engine   248 walker   248 different 0 worst gap 8.88e-16
+idx-turtle-breakout-sweep                  engine   218 walker   218 different 0 worst gap 4.44e-16
+total 3915 different 0

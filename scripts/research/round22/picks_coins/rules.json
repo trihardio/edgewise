@@ -1,0 +1,524 @@
+{
+ "2022": {
+  "mix": [
+   0.35,
+   0,
+   "slow"
+  ],
+  "up95": 2.2334,
+  "up98": 3.0151,
+  "dn95": -2.2807,
+  "dn98": -3.1215,
+  "chances": {
+   "long": {
+    "A": {
+     "beats": 50,
+     "wins": 44,
+     "avg_net": 0.1,
+     "avg_win": 13.8,
+     "avg_loss": -11.2
+    },
+    "B": {
+     "beats": 51,
+     "wins": 45,
+     "avg_net": -0.4,
+     "avg_win": 12.5,
+     "avg_loss": -10.8
+    },
+    "C": {
+     "beats": 50,
+     "wins": 43,
+     "avg_net": -0.6,
+     "avg_win": 13.0,
+     "avg_loss": -11.0
+    },
+    "D": {
+     "beats": 50,
+     "wins": 43,
+     "avg_net": -0.8,
+     "avg_win": 12.4,
+     "avg_loss": -10.7
+    },
+    "F": {
+     "beats": 49,
+     "wins": 42,
+     "avg_net": -1.2,
+     "avg_win": 12.4,
+     "avg_loss": -11.1
+    }
+   },
+   "short": {
+    "A": {
+     "beats": 55,
+     "wins": 57,
+     "avg_net": 1.5,
+     "avg_win": 12.3,
+     "avg_loss": -12.6
+    },
+    "B": {
+     "beats": 52,
+     "wins": 55,
+     "avg_net": 0.6,
+     "avg_win": 11.4,
+     "avg_loss": -12.8
+    },
+    "C": {
+     "beats": 51,
+     "wins": 55,
+     "avg_net": 0.2,
+     "avg_win": 11.1,
+     "avg_loss": -12.9
+    },
+    "D": {
+     "beats": 50,
+     "wins": 54,
+     "avg_net": 0.2,
+     "avg_win": 11.0,
+     "avg_loss": -12.7
+    },
+    "F": {
+     "beats": 49,
+     "wins": 54,
+     "avg_net": -0.2,
+     "avg_win": 10.6,
+     "avg_loss": -12.8
+    }
+   }
+  }
+ },
+ "2023": {
+  "mix": [
+   0.35,
+   0,
+   "slow"
+  ],
+  "up95": 1.9063,
+  "up98": 2.6691,
+  "dn95": -2.2964,
+  "dn98": -3.1495,
+  "chances": {
+   "long": {
+    "A": {
+     "beats": 50,
+     "wins": 44,
+     "avg_net": 0.1,
+     "avg_win": 13.8,
+     "avg_loss": -11.2
+    },
+    "B": {
+     "beats": 51,
+     "wins": 45,
+     "avg_net": -0.4,
+     "avg_win": 12.5,
+     "avg_loss": -10.8
+    },
+    "C": {
+     "beats": 50,
+     "wins": 43,
+     "avg_net": -0.6,
+     "avg_win": 13.0,
+     "avg_loss": -11.0
+    },
+    "D": {
+     "beats": 50,
+     "wins": 43,
+     "avg_net": -0.8,
+     "avg_win": 12.4,
+     "avg_loss": -10.7
+    },
+    "F": {
+     "beats": 49,
+     "wins": 42,
+     "avg_net": -1.2,
+     "avg_win": 12.4,
+     "avg_loss": -11.1
+    }
+   },
+   "short": {
+    "A": {
+     "beats": 55,
+     "wins": 57,
+     "avg_net": 1.5,
+     "avg_win": 12.3,
+     "avg_loss": -12.6
+    },
+    "B": {
+     "beats": 52,
+     "wins": 55,
+     "avg_net": 0.6,
+     "avg_win": 11.4,
+     "avg_loss": -12.8
+    },
+    "C": {
+     "beats": 51,
+     "wins": 55,
+     "avg_net": 0.2,
+     "avg_win": 11.1,
+     "avg_loss": -12.9
+    },
+    "D": {
+     "beats": 50,
+     "wins": 54,
+     "avg_net": 0.2,
+     "avg_win": 11.0,
+     "avg_loss": -12.7
+    },
+    "F": {
+     "beats": 49,
+     "wins": 54,
+     "avg_net": -0.2,
+     "avg_win": 10.6,
+     "avg_loss": -12.8
+    }
+   }
+  }
+ },
+ "2024": {
+  "mix": [
+   0.35,
+   0,
+   "slow"
+  ],
+  "up95": 1.9074,
+  "up98": 2.6849,
+  "dn95": -2.0609,
+  "dn98": -2.8328,
+  "chances": {
+   "long": {
+    "A": {
+     "beats": 50,
+     "wins": 44,
+     "avg_net": 0.1,
+     "avg_win": 13.8,
+     "avg_loss": -11.2
+    },
+    "B": {
+     "beats": 51,
+     "wins": 45,
+     "avg_net": -0.4,
+     "avg_win": 12.5,
+     "avg_loss": -10.8
+    },
+    "C": {
+     "beats": 50,
+     "wins": 43,
+     "avg_net": -0.6,
+     "avg_win": 13.0,
+     "avg_loss": -11.0
+    },
+    "D": {
+     "beats": 50,
+     "wins": 43,
+     "avg_net": -0.8,
+     "avg_win": 12.4,
+     "avg_loss": -10.7
+    },
+    "F": {
+     "beats": 49,
+     "wins": 42,
+     "avg_net": -1.2,
+     "avg_win": 12.4,
+     "avg_loss": -11.1
+    }
+   },
+   "short": {
+    "A": {
+     "beats": 55,
+     "wins": 57,
+     "avg_net": 1.5,
+     "avg_win": 12.3,
+     "avg_loss": -12.6
+    },
+    "B": {
+     "beats": 52,
+     "wins": 55,
+     "avg_net": 0.6,
+     "avg_win": 11.4,
+     "avg_loss": -12.8
+    },
+    "C": {
+     "beats": 51,
+     "wins": 55,
+     "avg_net": 0.2,
+     "avg_win": 11.1,
+     "avg_loss": -12.9
+    },
+    "D": {
+     "beats": 50,
+     "wins": 54,
+     "avg_net": 0.2,
+     "avg_win": 11.0,
+     "avg_loss": -12.7
+    },
+    "F": {
+     "beats": 49,
+     "wins": 54,
+     "avg_net": -0.2,
+     "avg_win": 10.6,
+     "avg_loss": -12.8
+    }
+   }
+  }
+ },
+ "2025": {
+  "mix": [
+   0.35,
+   0,
+   "slow"
+  ],
+  "up95": 1.9757,
+  "up98": 2.7359,
+  "dn95": -2.2175,
+  "dn98": -2.9327,
+  "chances": {
+   "long": {
+    "A": {
+     "beats": 50,
+     "wins": 44,
+     "avg_net": 0.1,
+     "avg_win": 13.8,
+     "avg_loss": -11.2
+    },
+    "B": {
+     "beats": 51,
+     "wins": 45,
+     "avg_net": -0.4,
+     "avg_win": 12.5,
+     "avg_loss": -10.8
+    },
+    "C": {
+     "beats": 50,
+     "wins": 43,
+     "avg_net": -0.6,
+     "avg_win": 13.0,
+     "avg_loss": -11.0
+    },
+    "D": {
+     "beats": 50,
+     "wins": 43,
+     "avg_net": -0.8,
+     "avg_win": 12.4,
+     "avg_loss": -10.7
+    },
+    "F": {
+     "beats": 49,
+     "wins": 42,
+     "avg_net": -1.2,
+     "avg_win": 12.4,
+     "avg_loss": -11.1
+    }
+   },
+   "short": {
+    "A": {
+     "beats": 55,
+     "wins": 57,
+     "avg_net": 1.5,
+     "avg_win": 12.3,
+     "avg_loss": -12.6
+    },
+    "B": {
+     "beats": 52,
+     "wins": 55,
+     "avg_net": 0.6,
+     "avg_win": 11.4,
+     "avg_loss": -12.8
+    },
+    "C": {
+     "beats": 51,
+     "wins": 55,
+     "avg_net": 0.2,
+     "avg_win": 11.1,
+     "avg_loss": -12.9
+    },
+    "D": {
+     "beats": 50,
+     "wins": 54,
+     "avg_net": 0.2,
+     "avg_win": 11.0,
+     "avg_loss": -12.7
+    },
+    "F": {
+     "beats": 49,
+     "wins": 54,
+     "avg_net": -0.2,
+     "avg_win": 10.6,
+     "avg_loss": -12.8
+    }
+   }
+  }
+ },
+ "2026": {
+  "mix": [
+   0.35,
+   0,
+   "slow"
+  ],
+  "up95": 1.9291,
+  "up98": 2.6704,
+  "dn95": -2.1878,
+  "dn98": -3.0446,
+  "chances": {
+   "long": {
+    "A": {
+     "beats": 50,
+     "wins": 44,
+     "avg_net": 0.1,
+     "avg_win": 13.8,
+     "avg_loss": -11.2
+    },
+    "B": {
+     "beats": 51,
+     "wins": 45,
+     "avg_net": -0.4,
+     "avg_win": 12.5,
+     "avg_loss": -10.8
+    },
+    "C": {
+     "beats": 50,
+     "wins": 43,
+     "avg_net": -0.6,
+     "avg_win": 13.0,
+     "avg_loss": -11.0
+    },
+    "D": {
+     "beats": 50,
+     "wins": 43,
+     "avg_net": -0.8,
+     "avg_win": 12.4,
+     "avg_loss": -10.7
+    },
+    "F": {
+     "beats": 49,
+     "wins": 42,
+     "avg_net": -1.2,
+     "avg_win": 12.4,
+     "avg_loss": -11.1
+    }
+   },
+   "short": {
+    "A": {
+     "beats": 55,
+     "wins": 57,
+     "avg_net": 1.5,
+     "avg_win": 12.3,
+     "avg_loss": -12.6
+    },
+    "B": {
+     "beats": 52,
+     "wins": 55,
+     "avg_net": 0.6,
+     "avg_win": 11.4,
+     "avg_loss": -12.8
+    },
+    "C": {
+     "beats": 51,
+     "wins": 55,
+     "avg_net": 0.2,
+     "avg_win": 11.1,
+     "avg_loss": -12.9
+    },
+    "D": {
+     "beats": 50,
+     "wins": 54,
+     "avg_net": 0.2,
+     "avg_win": 11.0,
+     "avg_loss": -12.7
+    },
+    "F": {
+     "beats": 49,
+     "wins": 54,
+     "avg_net": -0.2,
+     "avg_win": 10.6,
+     "avg_loss": -12.8
+    }
+   }
+  }
+ },
+ "2027": {
+  "mix": [
+   0.35,
+   0,
+   "slow"
+  ],
+  "up95": 1.9324,
+  "up98": 2.6944,
+  "dn95": -2.14,
+  "dn98": -2.9542,
+  "chances": {
+   "long": {
+    "A": {
+     "beats": 50,
+     "wins": 44,
+     "avg_net": 0.1,
+     "avg_win": 13.8,
+     "avg_loss": -11.2
+    },
+    "B": {
+     "beats": 51,
+     "wins": 45,
+     "avg_net": -0.4,
+     "avg_win": 12.5,
+     "avg_loss": -10.8
+    },
+    "C": {
+     "beats": 50,
+     "wins": 43,
+     "avg_net": -0.6,
+     "avg_win": 13.0,
+     "avg_loss": -11.0
+    },
+    "D": {
+     "beats": 50,
+     "wins": 43,
+     "avg_net": -0.8,
+     "avg_win": 12.4,
+     "avg_loss": -10.7
+    },
+    "F": {
+     "beats": 49,
+     "wins": 42,
+     "avg_net": -1.2,
+     "avg_win": 12.4,
+     "avg_loss": -11.1
+    }
+   },
+   "short": {
+    "A": {
+     "beats": 55,
+     "wins": 57,
+     "avg_net": 1.5,
+     "avg_win": 12.3,
+     "avg_loss": -12.6
+    },
+    "B": {
+     "beats": 52,
+     "wins": 55,
+     "avg_net": 0.6,
+     "avg_win": 11.4,
+     "avg_loss": -12.8
+    },
+    "C": {
+     "beats": 51,
+     "wins": 55,
+     "avg_net": 0.2,
+     "avg_win": 11.1,
+     "avg_loss": -12.9
+    },
+    "D": {
+     "beats": 50,
+     "wins": 54,
+     "avg_net": 0.2,
+     "avg_win": 11.0,
+     "avg_loss": -12.7
+    },
+    "F": {
+     "beats": 49,
+     "wins": 54,
+     "avg_net": -0.2,
+     "avg_win": 10.6,
+     "avg_loss": -12.8
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,64 @@
+2026-11-09 00:00:00 2026-11-30 23:45:00 251825 18792
+log loss of the quote; gain over it in 1e-4
+ k          1       2      3      4      5      6      7      8      9       10     11     12      13      14
+mid     0.658   0.630  0.607  0.587  0.562  0.524  0.490  0.456  0.420   0.386  0.332  0.274   0.232   0.200
+q      -0.249   0.925  2.639  6.147  2.762  1.061 -0.015 -1.873 -3.556   0.028 -1.238 -1.335  -1.873 -12.869
+own    -9.726 -15.410 -1.455  3.874  5.929  0.296 -4.425  3.351 -4.969 -10.422  0.683 -5.048 -12.125  -7.102
+all   -20.464 -17.290 -1.784  3.921  8.128  6.574 -8.483  3.022 -7.011 -14.716  0.315 -3.052 -12.799  -6.928
+t_all  -1.235  -1.121 -0.093  0.323  0.537  0.568 -0.551  0.328 -0.595  -1.449  0.076 -0.338  -1.380  -0.422
+taker own k 1-2 edge 0.01                    bets  9014 days  22 win 44.4 cost 0.45 -0.87c a bet, day t -0.8
+taker own k 1-2 edge 0.02                    bets  6072 days  22 win 44.1 cost 0.44 -0.11c a bet, day t -0.1
+taker own k 1-2 edge 0.04                    bets  2382 days  22 win 43.7 cost 0.42 +1.17c a bet, day t +0.7
+   a minute later, edge 0.02                 bets  6072 days  22 win 44.1 cost 0.45 -0.47c a bet, day t -0.4
+taker all k 1-2 edge 0.01                    bets 11149 days  22 win 46.7 cost 0.47 -0.64c a bet, day t -0.6
+taker all k 1-2 edge 0.02                    bets  8294 days  22 win 45.8 cost 0.46 -0.53c a bet, day t -0.4
+taker all k 1-2 edge 0.04                    bets  4235 days  22 win 44.2 cost 0.44 -0.07c a bet, day t -0.0
+   a minute later, edge 0.02                 bets  8294 days  22 win 45.8 cost 0.46 -0.63c a bet, day t -0.6
+taker own k 3-4 edge 0.01                    bets  8948 days  22 win 42.9 cost 0.43 -0.05c a bet, day t -0.1
+taker own k 3-4 edge 0.02                    bets  5562 days  22 win 42.5 cost 0.42 +0.28c a bet, day t +0.2
+taker own k 3-4 edge 0.04                    bets  1777 days  22 win 43.6 cost 0.42 +1.77c a bet, day t +0.8
+   a minute later, edge 0.02                 bets  5562 days  22 win 42.5 cost 0.42 +0.37c a bet, day t +0.3
+taker all k 3-4 edge 0.01                    bets 11845 days  22 win 46.9 cost 0.47 +0.30c a bet, day t +0.3
+taker all k 3-4 edge 0.02                    bets  8683 days  22 win 46.0 cost 0.45 +0.76c a bet, day t +0.7
+taker all k 3-4 edge 0.04                    bets  4128 days  22 win 44.9 cost 0.43 +1.53c a bet, day t +1.0
+   a minute later, edge 0.02                 bets  8683 days  22 win 46.0 cost 0.45 +0.95c a bet, day t +0.9
+taker own k 5-7 edge 0.01                    bets  9498 days  22 win 43.9 cost 0.43 +0.44c a bet, day t +0.5
+taker own k 5-7 edge 0.02                    bets  5812 days  22 win 44.2 cost 0.43 +1.10c a bet, day t +1.0
+taker own k 5-7 edge 0.04                    bets  1977 days  22 win 45.1 cost 0.44 +1.07c a bet, day t +0.6
+   a minute later, edge 0.02                 bets  5812 days  22 win 44.2 cost 0.43 +1.03c a bet, day t +1.0
+taker all k 5-7 edge 0.01                    bets 12657 days  22 win 46.9 cost 0.46 +0.53c a bet, day t +0.8
+taker all k 5-7 edge 0.02                    bets  9185 days  22 win 46.2 cost 0.45 +1.33c a bet, day t +1.7
+taker all k 5-7 edge 0.04                    bets  4694 days  22 win 46.5 cost 0.44 +2.87c a bet, day t +2.1
+   a minute later, edge 0.02                 bets  9185 days  22 win 46.2 cost 0.45 +1.30c a bet, day t +1.9
+taker own k 8-10 edge 0.01                   bets  9058 days  22 win 40.1 cost 0.40 +0.31c a bet, day t +0.5
+taker own k 8-10 edge 0.02                   bets  5517 days  22 win 41.9 cost 0.41 +0.79c a bet, day t +0.8
+taker own k 8-10 edge 0.04                   bets  2088 days  22 win 43.8 cost 0.43 +1.03c a bet, day t +0.5
+   a minute later, edge 0.02                 bets  5517 days  22 win 41.9 cost 0.41 +1.14c a bet, day t +1.4
+taker all k 8-10 edge 0.01                   bets 10503 days  22 win 43.5 cost 0.43 +0.65c a bet, day t +1.0
+taker all k 8-10 edge 0.02                   bets  7261 days  22 win 42.8 cost 0.42 +0.30c a bet, day t +0.4
+taker all k 8-10 edge 0.04                   bets  3581 days  22 win 43.9 cost 0.43 +0.94c a bet, day t +0.6
+   a minute later, edge 0.02                 bets  7261 days  22 win 42.8 cost 0.42 +0.80c a bet, day t +1.4
+taker own k 11-13 edge 0.01                  bets  6602 days  22 win 47.5 cost 0.47 +0.02c a bet, day t +0.0
+taker own k 11-13 edge 0.02                  bets  4132 days  22 win 48.5 cost 0.48 +0.42c a bet, day t +0.4
+taker own k 11-13 edge 0.04                  bets  1753 days  22 win 50.0 cost 0.49 +0.79c a bet, day t +0.5
+   a minute later, edge 0.02                 bets  4130 days  22 win 48.4 cost 0.49 -0.85c a bet, day t -0.7
+taker all k 11-13 edge 0.01                  bets  7846 days  22 win 48.9 cost 0.48 +0.51c a bet, day t +0.8
+taker all k 11-13 edge 0.02                  bets  5374 days  22 win 49.5 cost 0.48 +1.24c a bet, day t +1.5
+taker all k 11-13 edge 0.04                  bets  2742 days  22 win 48.8 cost 0.48 +0.97c a bet, day t +1.0
+   a minute later, edge 0.02                 bets  5366 days  22 win 49.4 cost 0.49 +0.30c a bet, day t +0.3
+resting, both sides always, k 1-4            bets 124997 days  22 win 48.0 cost 0.50 -1.50c a bet, day t -10.4
+resting all k 1-4 margin 0.01                bets 58089 days  22 win 45.9 cost 0.46 -0.40c a bet, day t -0.6
+resting all k 1-4 margin 0.02                bets 46011 days  22 win 45.6 cost 0.46 -0.06c a bet, day t -0.1
+resting all k 1-4 margin 0.04                bets 25720 days  22 win 44.3 cost 0.44 +0.20c a bet, day t +0.2
+resting, both sides always, k 5-7            bets 94670 days  22 win 47.2 cost 0.49 -1.55c a bet, day t -13.3
+resting all k 5-7 margin 0.01                bets 40668 days  22 win 46.5 cost 0.46 +0.36c a bet, day t +0.7
+resting all k 5-7 margin 0.02                bets 30261 days  22 win 46.1 cost 0.45 +0.78c a bet, day t +1.2
+resting all k 5-7 margin 0.04                bets 16077 days  22 win 45.7 cost 0.44 +1.92c a bet, day t +2.0
+resting, both sides always, k 8-10           bets 96015 days  22 win 46.2 cost 0.47 -1.26c a bet, day t -15.6
+resting all k 8-10 margin 0.01               bets 35694 days  22 win 42.4 cost 0.42 +0.26c a bet, day t +0.7
+resting all k 8-10 margin 0.02               bets 25154 days  22 win 42.6 cost 0.42 +0.53c a bet, day t +1.1
+resting all k 8-10 margin 0.04               bets 12811 days  22 win 42.4 cost 0.42 +0.71c a bet, day t +0.9
+resting, both sides always, k 11-13          bets 89280 days  22 win 45.2 cost 0.46 -1.08c a bet, day t -20.8
+resting all k 11-13 margin 0.01              bets 24391 days  22 win 46.1 cost 0.46 -0.12c a bet, day t -0.3
+resting all k 11-13 margin 0.02              bets 16899 days  22 win 46.3 cost 0.46 +0.22c a bet, day t +0.3
+resting all k 11-13 margin 0.04              bets  8849 days  22 win 46.9 cost 0.46 +0.91c a bet, day t +0.9

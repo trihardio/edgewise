@@ -1,0 +1,33 @@
+IDX labs: read idx_dead/NOTES.md. The old IDX table does hold the companies that died from 2020 on; the hole is before 2020 (130 of 672 names). Repaired table: idx_dead.
+All labs and reviewers: the Claude plan's 5-hour limit cut everyone off from 17:12 to 17:20 and will probably do so again between 19:00 and 22:20. After every result write the number and the next step to NOTES.md, and finish the best idea before you start a new one.
+US labs and reviewers (us_books_2, nasdaq_small, ndx_*, paper_gap): Yahoo's open of a US stock is the first trade of the day, not the opening auction, and flatters picks at the open. See ndx_stocks_in_play/NOTES.md, 18:00. Test fills at the auction price or minutes later.
+===== mix Neural Three cost 1: one weekday 57% 1.67 fall 40 | 44% 1.41 fall 45 | 58% 1.71 fall 43 | 52% 1.62 fall 36 | 63% 1.76 fall 34 | mean 54.8% Sh 1.64 fall 39.6
+  all five in one account, band 1%: 52.7% Sh 1.86 fall 36.8 | Sharpe over the mean weekday +0.23, over the best +0.10; equal risk 65.1%; names 5.2, turnover 17.0 | 20 82 48 31 9 108 5 -6 44 3 147 127 74 13 299 40
+  all five in one account, band 2%: 54.0% Sh 1.89 fall 36.0 | Sharpe over the mean weekday +0.26, over the best +0.13; equal risk 66.6%; names 5.2, turnover 16.5 | 21 85 50 33 10 109 5 -6 43 4 151 125 74 14 304 45
+     redrawn history no gain 6.7%, t 1.9; by period 2011-2014: +0.24 2015-2018: +0.04 2019-2022: +0.22 2023-2026: +0.48 | green days 54% weeks 61% months 67% worst day -8.1% best 10.9%
+  all five in one account, band 3%: 55.0% Sh 1.91 fall 36.1 | Sharpe over the mean weekday +0.27, over the best +0.15; equal risk 67.5%; names 5.2, turnover 16.3 | 21 88 51 33 11 110 5 -7 45 4 152 128 75 15 310 45
+  five accounts side by side        56.3% Sh 1.88 DD 37.6
+  one weekday with more names, mean of five weekdays: 4 names 49.3% 1.68 fall 36 | 5 names 49.3% 1.76 fall 36 | 6 names 47.0% 1.78 fall 32 | 8 names 38.6% 1.64 fall 33 | 10 names 36.1% 1.62 fall 38
+  five in one, orders 1 later       47.5% Sh 1.71 DD 38.2
+  five in one, orders 2 later       45.9% Sh 1.67 DD 39.8
+  five in one, orders 5 later       40.1% Sh 1.51 DD 30.6
+  five in one, Rp 1 bn              53.9% Sh 1.89 DD 35.9
+  five in one, Rp 5 bn              47.1% Sh 1.78 DD 34.5
+===== mix Neural Three cost 2: one weekday 39% 1.27 fall 42 | 28% 1.01 fall 59 | 41% 1.31 fall 46 | 36% 1.21 fall 39 | 44% 1.34 fall 41 | mean 37.7% Sh 1.23 fall 45.3
+  all five in one account, band 1%: 34.8% Sh 1.35 fall 38.8 | Sharpe over the mean weekday +0.12, over the best +0.01; equal risk 42.6%; names 5.2, turnover 17.0 | -1 57 30 15 -7 95 -5 -20 29 -10 124 105 54 1 257 24
+  all five in one account, band 2%: 36.3% Sh 1.39 fall 38.1 | Sharpe over the mean weekday +0.16, over the best +0.05; equal risk 44.3%; names 5.2, turnover 16.5 | 0 59 31 18 -6 96 -4 -19 29 -9 129 105 54 3 261 27
+     redrawn history no gain 18.3%, t 1.2; by period 2011-2014: +0.11 2015-2018: -0.08 2019-2022: +0.17 2023-2026: +0.39 | green days 52% weeks 58% months 60% worst day -8.1% best 10.7%
+  all five in one account, band 3%: 37.3% Sh 1.42 fall 38.2 | Sharpe over the mean weekday +0.19, over the best +0.07; equal risk 45.4%; names 5.2, turnover 16.2 | 1 64 33 18 -5 98 -4 -20 30 -8 129 104 55 3 268 28
+  five accounts side by side        39.2% Sh 1.43 DD 39.5
+===== mix Neural Ten cost 1: one weekday 36% 1.82 fall 31 | 35% 1.85 fall 22 | 35% 1.79 fall 22 | 33% 1.64 fall 23 | 35% 1.79 fall 26 | mean 34.7% Sh 1.78 fall 24.6
+  all five in one account, band 1%: 31.0% Sh 1.88 fall 18.6 | Sharpe over the mean weekday +0.11, over the best +0.04; equal risk 37.3%; names 12.7, turnover 7.9 | 35 41 23 32 -14 58 24 -8 31 7 133 21 16 16 138 24
+  all five in one account, band 2%: 29.7% Sh 1.86 fall 17.9 | Sharpe over the mean weekday +0.09, over the best +0.02; equal risk 36.8%; names 12.7, turnover 6.8 | 37 35 23 32 -14 55 22 -9 31 8 120 18 16 16 126 28
+     redrawn history no gain 25.3%, t 0.8; by period 2011-2014: +0.08 2015-2018: -0.00 2019-2022: +0.03 2023-2026: +0.24 | green days 55% weeks 59% months 66% worst day -7.2% best 5.6%
+  all five in one account, band 3%: 28.0% Sh 1.85 fall 18.8 | Sharpe over the mean weekday +0.07, over the best -0.00; equal risk 36.4%; names 12.7, turnover 5.8 | 32 35 17 28 -13 54 23 -6 31 7 117 18 13 9 122 26
+  five accounts side by side        35.0% Sh 1.93 DD 19.7
+===== mix Neural Ten cost 2: one weekday 29% 1.52 fall 33 | 28% 1.51 fall 24 | 26% 1.40 fall 27 | 25% 1.32 fall 29 | 28% 1.47 fall 29 | mean 27.2% Sh 1.45 fall 28.7
+  all five in one account, band 1%: 23.4% Sh 1.49 fall 22.2 | Sharpe over the mean weekday +0.04, over the best -0.03; equal risk 28.3%; names 12.7, turnover 7.9 | 26 28 15 26 -18 49 16 -12 24 0 118 16 12 11 121 16
+  all five in one account, band 2%: 23.2% Sh 1.51 fall 22.8 | Sharpe over the mean weekday +0.06, over the best -0.01; equal risk 28.7%; names 12.7, turnover 6.7 | 29 24 16 25 -18 49 17 -12 26 1 109 15 12 11 113 19
+     redrawn history no gain 32.2%, t 0.6; by period 2011-2014: +0.01 2015-2018: +0.03 2019-2022: +0.03 2023-2026: +0.18 | green days 54% weeks 58% months 59% worst day -7.4% best 5.5%
+  all five in one account, band 3%: 22.6% Sh 1.54 fall 20.9 | Sharpe over the mean weekday +0.09, over the best +0.02; equal risk 29.3%; names 12.7, turnover 5.7 | 24 26 12 24 -16 46 17 -10 26 2 105 14 11 7 111 21
+  five accounts side by side        27.6% Sh 1.58 DD 22.3

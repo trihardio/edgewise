@@ -1,0 +1,32 @@
+idea,versions,what,result
+g1 fixed composites,19,"12 score families and 3 more weightings, 10 names, monthly, keep to rank 20",see NOTES
+"ridge on all $5bn+ companies, traded inside the Nasdaq-100",6,3 horizons x 2 penalties,see NOTES
+look2: each fact alone,336,"rank correlation at 5, 21 and 63 sessions",best t about 2.7
+ridge on members only,18,"3 horizons x raw or index-adjusted target x 3 penalties, refit yearly",see NOTES
+"wide ridge, training choices",24,2 floors x 3 horizons x 2 fact sets x 2 penalties,see NOTES
+grid 1,238,7 scores x 3 size floors x 3 name counts x 2 keep x 2 weightings,see NOTES
+states,132,"excess over QQQ of five sleeves by 11 market states, two eras",see NOTES
+best 15 minus worst 15,28,"14 scores, weekly and monthly",see NOTES
+"trend book, slow exits, idle slots in QQQ",48,"4 rankings x 3 entry states x 4 exits, 10 slots",see NOTES
+gates,36,4 sleeves x 9 gates,see NOTES
+"strong, every 63 sessions",812,14 strength measures x 2 size floors x 5 name counts x 3 keep x 2 weightings,see NOTES
+"strong, every 21 sessions",812,14 strength measures x 2 size floors x 5 name counts x 3 keep x 2 weightings,see NOTES
+"strong, every 5 sessions",812,14 strength measures x 2 size floors x 5 name counts x 3 keep x 2 weightings,see NOTES
+rolling choice,28,"4 pools x 3 yardsticks x 5 or 20 versions, and one a family",see NOTES
+names from 1 to 10,70,"7 strength measures x 10 counts, monthly, keep to twice the count",see NOTES
+random three names,0,"60 draws, any member and the most volatile fifth","luck check, not counted"
+mixes,20,"3 vote sets x 3 counts; size, gate and mixes",see NOTES
+"vote books, rolling choice",1566,"3 vote sets x 2 floors x 5 counts x 3 rhythms x 3 keep x 2 weightings x (stock, half QQQ, 25% swing limit)",see NOTES
+one account,12,"cap, spill, stop, fill and cost checks on the chain",see NOTES
+final checks,7,"smallest place, swing limits, half gate",see report
+large companies outside the index,4,"votes with 3, 5, 10, 20 names on the 400 largest non-members",fresh pool
+extraordinary strength only,28,"3 measures, 4 to 5 levels, 2 exits, rest in QQQ",see NOTES
+day hedge,7,"beta or fixed size, four costs",see NOTES
+facts inside the ten strongest,112,"best half minus worst half, 21 sessions",see NOTES
+simple form,5,"equal weights, 3% floor, 3 far stops",see report
+second step,208,7 tie-breakers x 2 pools x 2 strengths x 2 counts x 2 rhythms x 2 keep,see NOTES
+fund-flow gate,4,Crowd Clock share as the size of Strongest Few,see NOTES
+last checks,9,"history start, late fills, fewer or more versions, five names or more",see report
+avoid list,10,worst 10 or 20 by five rankings,see NOTES
+fresh pools,54,3 strength measures x 3 counts on 6 lists and spans never searched,see NOTES
+look: each fact alone,90,"rank correlation and fifths, 21 sessions",orientation

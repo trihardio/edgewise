@@ -1,0 +1,27 @@
+IDX labs: read idx_dead/NOTES.md. The old IDX table does hold the companies that died from 2020 on; the hole is before 2020 (130 of 672 names). Repaired table: idx_dead.
+All labs and reviewers: the Claude plan's 5-hour limit cut everyone off from 17:12 to 17:20 and will probably do so again between 19:00 and 22:20. After every result write the number and the next step to NOTES.md, and finish the best idea before you start a new one.
+US labs and reviewers (us_books_2, nasdaq_small, ndx_*, paper_gap): Yahoo's open of a US stock is the first trade of the day, not the opening auction, and flatters picks at the open. See ndx_stocks_in_play/NOTES.md, 18:00. Test fills at the auction price or minutes later.
+sooner Vote Book, band 3%, filled at the open  65.3% Sh 3.40 DD 13.9 | 24 146 25 15 38 271 36
+  queue against -0.5, wait at most 1: buys +0.00, sales -0.05, both -0.06 | random waits, both -0.10, best -0.04
+  queue against -0.5, wait at most 3: buys -0.02, sales -0.06, both -0.02 | random waits, both -0.14, best -0.04
+  queue against -0.5, wait at most 5: buys -0.04, sales -0.10, both -0.06 | random waits, both -0.13, best -0.02
+  queue against +0.0, wait at most 1: buys +0.03, sales -0.02, both +0.01 | random waits, both -0.07, best +0.04
+  queue against +0.0, wait at most 3: buys -0.01, sales -0.02, both -0.01 | random waits, both -0.07, best +0.03
+  queue against +0.0, wait at most 5: buys +0.01, sales -0.05, both -0.01 | random waits, both -0.11, best +0.08
+  queue against +0.5, wait at most 1: buys +0.08, sales -0.00, both +0.09 | random waits, both -0.03, best -0.00
+  queue against +0.5, wait at most 3: buys -0.00, sales +0.02, both +0.02 | random waits, both -0.02, best +0.03
+  queue against +0.5, wait at most 5: buys +0.10, sales +0.02, both +0.11 | random waits, both -0.10, best -0.06
+  chosen each January from 2022     59.1% Sh 3.42 DD 12.8 | dSh +0.09 eq.risk  61.1% | 25 15 38 268 38
+  average of all                    65.1% Sh 3.42 DD 13.3 | dSh +0.02 eq.risk  65.7% | 24 142 25 16 35 279 37
+sooner Vote Book, band 3%, filled at the day average  59.4% Sh 3.13 DD 13.8 | 21 131 20 13 33 260 31
+  queue against -0.5, wait at most 1: buys +0.02, sales +0.02, both +0.03 | random waits, both -0.05, best -0.02
+  queue against -0.5, wait at most 3: buys -0.01, sales +0.01, both +0.02 | random waits, both -0.12, best -0.05
+  queue against -0.5, wait at most 5: buys -0.01, sales -0.02, both +0.04 | random waits, both -0.12, best -0.06
+  queue against +0.0, wait at most 1: buys +0.04, sales +0.02, both +0.02 | random waits, both -0.04, best +0.00
+  queue against +0.0, wait at most 3: buys -0.00, sales +0.00, both -0.01 | random waits, both -0.11, best -0.05
+  queue against +0.0, wait at most 5: buys +0.02, sales -0.01, both +0.00 | random waits, both -0.06, best -0.01
+  queue against +0.5, wait at most 1: buys +0.06, sales +0.02, both +0.08 | random waits, both -0.03, best +0.00
+  queue against +0.5, wait at most 3: buys +0.01, sales +0.03, both +0.03 | random waits, both +0.00, best +0.02
+  queue against +0.5, wait at most 5: buys +0.09, sales +0.04, both +0.13 | random waits, both -0.06, best +0.05
+  chosen each January from 2022     51.6% Sh 2.98 DD 14.6 | dSh -0.09 eq.risk  52.1% | 20 13 30 241 31
+  average of all                    59.3% Sh 3.17 DD 13.8 | dSh +0.04 eq.risk  60.5% | 21 129 20 14 31 254 35

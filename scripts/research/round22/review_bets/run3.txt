@@ -1,0 +1,43 @@
+frozen 802 bets; minutes found for 802
+   at the hour, 25 contracts                    $+2366 {'total': 236.6, 'pace': 331.0, 'sharpe': 8.0, 'dd': 2.4, 'dd_of_start': 7.4, 'active': 136.0, 'green_all': 53.0, 'green_act': 70.0, 'weeks': 73.0, 'months': '8/9', 'worst': -4.5, 'by': '4:+13.9 5:+69.6 6:+15.2 7:+19.3 8:+25.4 9:+44.1 10:-1.9 11:+24.7 12:+26.3'} day t 6.1
+   1 min later: price the same or better in 94%, middle change +0.0c, mean +0.7c; bets left with a 2c limit 96%: +11.4c, the ones that ran away +24.8c at the old price
+   1 min later, limit 2c above the signal       $+2179 {'total': 217.9, 'pace': 305.0, 'sharpe': 7.56, 'dd': 2.5, 'dd_of_start': 7.4, 'active': 136.0, 'green_all': 52.0, 'green_act': 69.0, 'weeks': 73.0, 'months': '8/9', 'worst': -4.5, 'by': '4:+14.0 5:+62.6 6:+15.2 7:+18.6 8:+25.5 9:+34.7 10:-1.7 11:+23.6 12:+25.5'} day t 5.8
+   2 min later: price the same or better in 90%, middle change +0.0c, mean +1.0c; bets left with a 2c limit 94%: +11.0c, the ones that ran away +28.1c at the old price
+   2 min later, limit 2c above the signal       $+2062 {'total': 206.2, 'pace': 289.0, 'sharpe': 7.35, 'dd': 2.6, 'dd_of_start': 7.4, 'active': 134.0, 'green_all': 49.0, 'green_act': 66.0, 'weeks': 73.0, 'months': '8/9', 'worst': -4.5, 'by': '4:+14.5 5:+56.9 6:+14.5 7:+19.4 8:+23.9 9:+30.3 10:-1.2 11:+23.6 12:+24.1'} day t 5.7
+   5 min later: price the same or better in 83%, middle change +0.0c, mean +1.9c; bets left with a 2c limit 89%: +10.9c, the ones that ran away +21.8c at the old price
+   5 min later, limit 2c above the signal       $+1936 {'total': 193.6, 'pace': 271.0, 'sharpe': 6.99, 'dd': 2.7, 'dd_of_start': 7.4, 'active': 132.0, 'green_all': 48.0, 'green_act': 66.0, 'weeks': 73.0, 'months': '8/9', 'worst': -4.5, 'by': '4:+13.9 5:+50.8 6:+16.2 7:+18.0 8:+24.5 9:+28.5 10:-0.8 11:+19.4 12:+23.1'} day t 5.4
+   15 min later: price the same or better in 72%, middle change +0.0c, mean +3.2c; bets left with a 2c limit 77%: +11.3c, the ones that ran away +17.1c at the old price
+   15 min later, limit 2c above the signal      $+1762 {'total': 176.2, 'pace': 247.0, 'sharpe': 6.92, 'dd': 2.9, 'dd_of_start': 7.3, 'active': 129.0, 'green_all': 47.0, 'green_act': 66.0, 'weeks': 70.0, 'months': '8/9', 'worst': -4.5, 'by': '4:+19.1 5:+47.6 6:+15.2 7:+12.3 8:+18.0 9:+23.9 10:-1.3 11:+20.8 12:+20.6'} day t 5.4
+   30 min later: price the same or better in 63%, middle change +0.0c, mean +4.2c; bets left with a 2c limit 68%: +10.4c, the ones that ran away +18.3c at the old price
+   30 min later, limit 2c above the signal      $+1416 {'total': 141.6, 'pace': 198.0, 'sharpe': 5.99, 'dd': 4.8, 'dd_of_start': 10.1, 'active': 128.0, 'green_all': 44.0, 'green_act': 62.0, 'weeks': 70.0, 'months': '8/9', 'worst': -4.5, 'by': '4:+19.0 5:+40.0 6:+13.5 7:+8.4 8:+14.5 9:+13.9 10:-4.8 11:+17.2 12:+19.9'} day t 4.7
+   only what others took within 2 hours         $+669 {'total': 66.9, 'pace': 94.0, 'sharpe': 6.07, 'dd': 2.3, 'dd_of_start': 3.8, 'active': 92.0, 'green_all': 41.0, 'green_act': 79.0, 'weeks': 65.0, 'months': '9/9', 'worst': -3.1, 'by': '4:+2.2 5:+28.6 6:+4.2 7:+8.9 8:+10.2 9:+3.2 10:+0.4 11:+4.0 12:+5.1'} day t 4.8
+   5 contracts at most                          $+473 {'total': 47.3, 'pace': 66.0, 'sharpe': 8.0, 'dd': 1.0, 'dd_of_start': 1.5, 'active': 136.0, 'green_all': 53.0, 'green_act': 70.0, 'weeks': 73.0, 'months': '8/9', 'worst': -0.9, 'by': '4:+2.8 5:+13.9 6:+3.0 7:+3.9 8:+5.1 9:+8.8 10:-0.4 11:+4.9 12:+5.3'} day t 6.1
+   dollars staked a day with bets: middle 65 most 294 | two days together, most 557
+rolling 477 bets; minutes found for 477
+   at the hour, 25 contracts                    $+1356 {'total': 135.6, 'pace': 231.0, 'sharpe': 6.32, 'dd': 4.7, 'dd_of_start': 10.0, 'active': 108.0, 'green_all': 44.0, 'green_act': 60.0, 'weeks': 67.0, 'months': '6/7', 'worst': -3.9, 'by': '6:+15.2 7:+17.1 8:+21.8 9:+39.2 10:-2.7 11:+23.7 12:+21.3'} day t 4.5
+   1 min later: price the same or better in 96%, middle change +0.0c, mean +0.3c; bets left with a 2c limit 98%: +10.7c, the ones that ran away +42.6c at the old price
+   1 min later, limit 2c above the signal       $+1243 {'total': 124.3, 'pace': 212.0, 'sharpe': 6.01, 'dd': 4.9, 'dd_of_start': 10.0, 'active': 108.0, 'green_all': 44.0, 'green_act': 60.0, 'weeks': 63.0, 'months': '6/7', 'worst': -3.9, 'by': '6:+15.2 7:+15.9 8:+21.8 9:+30.9 10:-2.7 11:+22.7 12:+20.4'} day t 4.3
+   2 min later: price the same or better in 93%, middle change +0.0c, mean +0.7c; bets left with a 2c limit 96%: +10.6c, the ones that ran away +31.2c at the old price
+   2 min later, limit 2c above the signal       $+1205 {'total': 120.5, 'pace': 205.0, 'sharpe': 5.85, 'dd': 5.0, 'dd_of_start': 10.0, 'active': 106.0, 'green_all': 41.0, 'green_act': 58.0, 'weeks': 67.0, 'months': '6/7', 'worst': -3.9, 'by': '6:+14.5 7:+15.9 8:+20.3 9:+28.8 10:-2.1 11:+22.7 12:+20.3'} day t 4.2
+   5 min later: price the same or better in 87%, middle change +0.0c, mean +1.5c; bets left with a 2c limit 91%: +10.7c, the ones that ran away +21.9c at the old price
+   5 min later, limit 2c above the signal       $+1157 {'total': 115.7, 'pace': 197.0, 'sharpe': 5.46, 'dd': 5.0, 'dd_of_start': 9.9, 'active': 105.0, 'green_all': 39.0, 'green_act': 55.0, 'weeks': 67.0, 'months': '6/7', 'worst': -3.9, 'by': '6:+16.2 7:+16.1 8:+18.6 9:+27.8 10:-1.4 11:+18.5 12:+19.9'} day t 4.0
+   15 min later: price the same or better in 77%, middle change +0.0c, mean +3.6c; bets left with a 2c limit 81%: +10.4c, the ones that ran away +18.0c at the old price
+   15 min later, limit 2c above the signal      $+1003 {'total': 100.3, 'pace': 171.0, 'sharpe': 5.4, 'dd': 5.5, 'dd_of_start': 10.0, 'active': 102.0, 'green_all': 40.0, 'green_act': 58.0, 'weeks': 67.0, 'months': '7/7', 'worst': -3.9, 'by': '6:+15.2 7:+8.5 8:+12.2 9:+25.9 10:+1.2 11:+17.4 12:+20.0'} day t 3.9
+   30 min later: price the same or better in 68%, middle change +0.0c, mean +4.8c; bets left with a 2c limit 72%: +8.5c, the ones that ran away +20.8c at the old price
+   30 min later, limit 2c above the signal      $+736 {'total': 73.6, 'pace': 125.0, 'sharpe': 4.24, 'dd': 6.4, 'dd_of_start': 10.0, 'active': 100.0, 'green_all': 34.0, 'green_act': 50.0, 'weeks': 67.0, 'months': '6/7', 'worst': -4.2, 'by': '6:+13.5 7:+5.2 8:+8.5 9:+17.0 10:-3.7 11:+13.3 12:+19.8'} day t 3.1
+   only what others took within 2 hours         $+377 {'total': 37.7, 'pace': 64.0, 'sharpe': 4.99, 'dd': 2.6, 'dd_of_start': 3.4, 'active': 64.0, 'green_all': 30.0, 'green_act': 69.0, 'weeks': 63.0, 'months': '7/7', 'worst': -3.4, 'by': '6:+4.2 7:+8.0 8:+8.4 9:+6.3 10:+0.7 11:+5.0 12:+5.2'} day t 3.7
+   5 contracts at most                          $+271 {'total': 27.1, 'pace': 46.0, 'sharpe': 6.32, 'dd': 1.6, 'dd_of_start': 2.0, 'active': 108.0, 'green_all': 44.0, 'green_act': 60.0, 'weeks': 67.0, 'months': '6/7', 'worst': -0.8, 'by': '6:+3.0 7:+3.4 8:+4.4 9:+7.8 10:-0.5 11:+4.7 12:+4.3'} day t 4.5
+   dollars staked a day with bets: middle 37 most 254 | two days together, most 337
+Size of one order on our side at hours 1 to 4 UTC: clusters of trades in one second
+      count   50%    90%     max
+mon                             
+4      16.0   1.0    5.0     8.0
+5    2039.0   5.0   21.0  1000.0
+6     754.0   2.0   10.0   100.0
+7     688.0   4.0   31.0   451.0
+8     615.0   5.0   88.0  3053.0
+9     144.0   9.0  200.0  1579.0
+10    102.0   6.0   67.0   174.0
+11     98.0  25.0  100.0   199.0
+12    143.0   2.0   49.0   100.0
+share of clusters with 25 or more 0.13

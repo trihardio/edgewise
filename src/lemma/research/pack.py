@@ -37,7 +37,7 @@ import pandas as pd
 import yaml
 
 from lemma.core.jsonsafe import sanitize
-from lemma.data import instruments
+from lemma.data import do_not_hold, instruments
 from lemma.data.market import QUOTES, ROOT, DataError, load_ohlcv
 from lemma.data.snapshot import idx_tick, market_of
 from lemma.ta.cost_distribution import WINDOW, position_cost
@@ -368,7 +368,7 @@ def compute(symbol: str, x: Inputs, cfg: dict[str, Any], built_at: str | None = 
         "levels": levels,
         "cost": {**{k: pcd[k] for k in ("window", "shares", "average", "pct_above", "profit_ratio", "low", "high", "rows")},
                  "as_of": pcd["as_of"].date().isoformat()} if pcd else None,
-        "flow": fl, **verdict, "notes": x.notes, "sources": x.sources,
+        "flow": fl, **verdict, "avoid": do_not_hold.lookup(symbol), "notes": x.notes, "sources": x.sources,
         "chart": {"symbol": symbol, "tf": "1d",
                   "levels": [{"label": lv["label"].split(":")[0], "price": lv["price"], "kind": lv["kind"]}
                              for lv in levels if lv["key"] != "last"][:8]},

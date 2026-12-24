@@ -349,7 +349,7 @@ def open_book(entries: list[dict[str, Any]], equity: dict[str, float], now: floa
             continue
         if e.get("outcome") is None:
             opened.append(e)
-        else:
+        elif e["outcome"].get("r") is not None:  # None: the open was already past its stop or target, so it was never bought
             realised.setdefault(e["market"], []).append((e["outcome"].get("resolved_t") or e["t"], e["outcome"]["r"],
                                                          e["plan"].get("loss_at_stop") or 0.0))
     dd, day = {}, {}

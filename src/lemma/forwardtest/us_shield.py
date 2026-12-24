@@ -14,6 +14,10 @@ January are in config/round20/us_shield*, made by `scripts/research/round20/wire
 
 A new account buys the ten best funds of the evening and at once at the size of that day, so at double size inside the window. The
 book's volatility before its first day is the lab's own book, carried on from 21 December 2026.
+Yahoo gives many NAVs late. As in `us_discount.py`, and with its code, the funds that still show the day before's NAV are read again every
+half hour, and when one has moved both accounts plan again, until 15 minutes before the close (25 December 2026, round 22). Since that
+day a fund also pays at least the 0.33% of spread that Yahoo showed for these accounts' own first ten. The choice of funds and the slots
+still use the tested estimate (0.44% on average for those ten), as the rule does.
 The reviewer: plan on about 19% a year (Winter) and 13% (Snapback). Since 2023 little is left after SPY and HYG. Same bet as Discount Snapback.
 `stock_book` cannot borrow or pay interest, so the trades and the loan are here; its marks, costs, dates and screen are used as they are.
 """
@@ -43,6 +47,7 @@ log = logging.getLogger(__name__)
 CONFIG = bot.ROOT / "config/round20"
 QUOTES = bot.ROOT / "data/cache/us_shield/quotes.csv"  # bid and ask of every fund bought or left: the spread is the main risk to the result
 LAM, FEE, FINANCING = 2.0, 0.0005, 0.015  # gain needed over the cost of both funds; commission a side; loan rate over bills
+WIDE = 0.0033                             # the least spread a trade is charged: these accounts' own first ten funds, noon of 24 December 2026
 MIN_TRADE = 0.001                         # of the account: smaller gaps to the wanted weight wait
 STALE = 0.4                               # share of NAVs that repeat the day before; 95% of the 900 sessions to December 2026 stayed under it
 KEEP = 160                                # daily returns of the fund book kept for its volatility
@@ -282,7 +287,10 @@ def read(session: pd.Timestamp) -> dict[str, Any]:
     etf = sb.yahoo(["SPY", "HYG"], x["close"].index[0])
     if late := [s for s in ("SPY", "HYG") if s not in etf or session not in etf[s].index]:
         raise RuntimeError(f"no {session.date()} bar for {', '.join(late)}")
-    return score(repair(x), *(etf[s]["adj close"].loc[:session] for s in ("SPY", "HYG"))) | {"repeated": round(same, 3)}
+    old = x["nav"].iloc[-1] == x["nav"].iloc[-2]
+    ud.remember(QUOTES.parent, session, time.time(), sorted(old.index[old]))
+    return score(repair(x), *(etf[s]["adj close"].loc[:session] for s in ("SPY", "HYG"))) | {
+        "repeated": round(same, 3), "last": (x["close"].iloc[-1], x["nav"].iloc[-1])}
 
 
 @lru_cache(maxsize=64)
@@ -296,8 +304,13 @@ def quote(sym: str, session: pd.Timestamp, side: str) -> dict[str, Any]:
         if new:
             w.writerow(["session", "read_utc", "sym", "side", "bid", "ask", "state", "spread_charged"])
         w.writerow([session.date(), datetime.now(UTC).isoformat(timespec="seconds"), sym, side, q.get("bid"), q.get("ask"),
-                    q.get("quote_state"), round(2 * (float(read(session)["cost"].get(sym, 0.01)) - FEE), 5)])
+                    q.get("quote_state"), round(2 * half(float(read(session)["cost"].get(sym, 0.01))), 5)])
     return q
+
+
+def half(cost: float) -> float:
+    """The spread one side really pays, from the tested cost of a trade (commission and half the estimated spread)."""
+    return ud.half(2 * (cost - FEE), WIDE)
 
 
 # ── the account ──
@@ -315,7 +328,7 @@ def decide(b: sb.Book, L: dict[str, Any], session: pd.Timestamp) -> None:
     for k, fund, _ in moves:
         held[k] = fund
     L["size"] = size(L["returns"], L["size"], choice(session.year)["volatility"])
-    level, q = False, str(nxt.to_period("Q"))
+    level, q = bool(L["plan"] and L["plan"]["level"]), str(nxt.to_period("Q"))  # a second plan for the same close evens out as the first did
     if q != L["quarter"]:
         level, L["quarter"] = L["quarter"] is not None, q
     double = b is WINTER and in_window(uf.after(nxt))
@@ -370,7 +383,7 @@ def play(b: sb.Book, L: dict[str, Any], bars: dict[str, pd.Series], bill: float,
     sb.play(b, L, bars, day)  # without orders: it cannot borrow
     L["returns"] = [*L["returns"], turn(L["slots"], plan, growth(bars))][-KEEP:]
     if plan or stopped:
-        book = replace(b, slip=lambda s, price: price * (L["cost"].get(s, 0.01) - FEE))
+        book = replace(b, slip=lambda s, price: price * half(L["cost"].get(s, 0.01)))
         trade(book, L, bars, day, {} if stopped else weights(L, L["slots"]))
         for s, p in L["positions"].items():
             p["price"] = float(bars[s]["close"]) if s in bars else p["price"]
@@ -462,6 +475,40 @@ def tick(now: float | None = None) -> None:
         with bot._lock() as got:
             if got and copy.deepcopy(BLANK) | bot._read(b.file, {}) == old:
                 bot._write(b.file, new)
+    again(t)
+
+
+def again(now: float) -> None:
+    """Plan the next close again when a late NAV has arrived. A failed look leaves both plans as they are and is tried again."""
+    old = [(b, copy.deepcopy(BLANK) | bot._read(b.file, {})) for b in BOOKS]
+    old = [(b, L) for b, L in old if L["plan"] and not L["killed"]]
+    if not old or bot.lid_closed():
+        return
+    session = pd.Timestamp(max(L["seen"] for _, L in old))
+    ends = ud.last_moment(session)
+    old = [(b, L) for b, L in old if pd.Timestamp(L["seen"]) == session]
+    if now >= ends:
+        return
+    try:
+        if not ud.arrived(QUOTES.parent, session, now):
+            return
+        read.cache_clear()
+        quote.cache_clear()
+        new = [(b, copy.deepcopy(L)) for b, L in old]  # not the Book: `decide` asks whether it is WINTER itself
+        for b, L in new:
+            ud.all_read({s for s, _ in L["slots"] if s} | set(L["positions"]), *read(session)["last"])
+            decide(b, L, session)
+    except Exception:
+        log.exception("the Shields: the late NAVs could not be read")
+        return
+    if time.time() >= ends and now > time.time() - 86_400:  # the reading itself took past the last moment for orders
+        return
+    for (b, L), (_, was) in zip(new, old, strict=True):
+        with bot._lock() as got:
+            if got and copy.deepcopy(BLANK) | bot._read(b.file, {}) == was:
+                bot._write(b.file, L | {"made": now})
+            else:
+                ud.remember(QUOTES.parent, session, now, None)
 
 
 def status() -> list[dict[str, Any]]:

@@ -14,10 +14,14 @@ paper. This module closes the loop:
    the minimum confirmation count and the score threshold are never touched here.
 4. `lessons_note` rewrites the generated block of the vault note the final-call agent reads.
 
-Resolution is conservative and has no lookahead: only bars that opened after the signal bar and
-have closed by `now` count, a gap through the stop fills at the open, and a bar that touches both
-stop and target counts as the stop. R is gross of fees and slippage (entry assumed filled at the
-plan price at decision time).
+Resolution is conservative and has no lookahead: the plan is bought at the open of the first bar that
+starts after the decision (its "enter now" cannot be filled at a close that has passed), only bars that
+have closed by `now` count, a gap through the stop fills at the open, and a bar that touches both stop
+and target counts as the stop. An open already past the stop or the target is not bought: "not bought",
+without an R. R is after the market's fees, slippage and funding (config/markets.yaml), in units of the
+planned risk. Such an outcome carries `net`. Until 2026-12-25 a plan counted as bought at the signal
+bar's close without costs, which showed +0.33 R where +0.08 R was made (round 22): those older lines stay
+in the journal as they were written, and are left out of every average and of the weights.
 """
 
 from __future__ import annotations
@@ -45,6 +49,7 @@ WEIGHTS = DATA / "weights.json"
 NOTE = ROOT / "vault" / "50-Journal" / "Screener Lessons.md"
 TF_SECONDS = {"15m": 900, "1h": 3_600, "4h": 14_400, "1d": 86_400}
 MARK_START, MARK_END = "<!-- generated:start -->", "<!-- generated:end -->"
+OPENS = {"idx": 2 * 3_600}  # a daily bar is labelled 00:00 UTC of its date; Jakarta opens at 02:00 UTC
 MIN_SAMPLE = 30  # resolved decisions before the lessons note draws any conclusion
 HISTORY = 50  # weight changes kept in weights.json
 EPOCH = pd.Timestamp(0, tz="UTC")
@@ -203,9 +208,9 @@ def _fail(errors: list[str] | None, group: list[dict], exc: Exception) -> None:
 
 
 def _walk(e: dict, df: pd.DataFrame, now: int) -> dict | None:
-    """Walk the closed bars after the signal bar until stop, target1 or `max_bars`."""
+    """Buy at the first open after the decision, then walk the closed bars until stop, target1 or `max_bars`."""
     plan, side, step = e["plan"], e["side"], TF_SECONDS[e["tf"]]
-    entry, stop, target = float(plan["entry"]), float(plan["stop"]), float(plan["targets"][0])
+    stop, target = float(plan["stop"]), float(plan["targets"][0])
     risk, max_bars, signal_t = float(plan["risk_per_unit"]), int(plan["max_bars"]), int(e["signal_t"])
     if side not in ("long", "short") or not risk > 0 or max_bars < 1:
         raise ValueError(f"bad plan: side={side} risk_per_unit={risk} max_bars={max_bars}")
@@ -214,11 +219,18 @@ def _walk(e: dict, df: pd.DataFrame, now: int) -> dict | None:
     idx = pd.DatetimeIndex(df.index)
     idx = idx.tz_localize("UTC") if idx.tz is None else idx.tz_convert("UTC")
     secs = ((idx - EPOCH) // pd.Timedelta(seconds=1)).to_numpy()
-    keep = (secs > signal_t) & (secs + step <= now)  # after the signal bar, and closed by now
+    # Yahoo rewrites a stock's past at every dividend and split; the plan was priced at its signal bar's close
+    scale = float(plan["entry"]) / float(df["close"].to_numpy(float)[secs == signal_t][0]) if (secs == signal_t).any() else 1.0
+    known = max(signal_t + step, int(e.get("t") or 0))  # a scan can run hours after its signal bar closed
+    opens = secs + (OPENS.get(str(e.get("market")), 0) if e["tf"] == "1d" else 0)
+    keep = (secs > signal_t) & (opens >= known) & (secs + step <= now)
     t = secs[keep][:max_bars]
-    o, hi, lo, c = (df[k].to_numpy(dtype=float)[keep][:max_bars]
+    o, hi, lo, c = (df[k].to_numpy(dtype=float)[keep][:max_bars] * scale
                     for k in ("open", "high", "low", "close"))
 
+    sign = 1 if side == "long" else -1
+    if len(t) and not sign * stop < sign * o[0] < sign * target:
+        return {"result": "not bought", "r": None, "bars": 0, "resolved_t": int(t[0]) + step, "exit": None, "net": True}
     for i in range(len(t)):
         hit = _hit(side, stop, target, o[i], hi[i], lo[i])
         if hit:
@@ -228,9 +240,19 @@ def _walk(e: dict, df: pd.DataFrame, now: int) -> dict | None:
             return None
         i, hit = len(t) - 1, ("expired", c[-1])
     result, exit_ = hit
-    r = (exit_ - entry) / risk * (1 if side == "long" else -1)
-    return {"result": result, "r": round(float(r), 4), "bars": i + 1,
-            "resolved_t": int(t[i]) + step, "exit": float(exit_)}
+    r = _net(e, sign, float(o[0]), float(exit_), (int(t[i]) + step - int(t[0])) / 3_600) / risk
+    return {"result": result, "r": round(r, 4), "bars": i + 1, "resolved_t": int(t[i]) + step,
+            "entry": float(o[0]), "exit": float(exit_), "net": True}
+
+
+def _net(e: dict, sign: int, entry: float, exit_: float, hours: float) -> float:
+    """Money a unit made after both fees, slippage on both fills and crypto funding."""
+    from lemma.forwardtest.broker import costs  # late: the broker loads the backtest engine
+
+    c = costs(str(e["symbol"]), str(e.get("market")))
+    buy, sell = (entry, exit_) if sign > 0 else (exit_, entry)
+    return (sell * (1 - c.slip(sell)) * (1 - c.sell_fee_pct / 100) - buy * (1 + c.slip(buy)) * (1 + c.buy_fee_pct / 100)
+            - entry * c.funding_pct_8h / 100 * hours / 8)
 
 
 def _hit(side: str, stop: float, target: float, o: float, hi: float,
@@ -272,8 +294,9 @@ def effective_call(e: dict) -> str:
 
 
 def _r(e: dict) -> float | None:
+    """R after costs. None for an open or unbought plan, and for a line scored the old way (see the top of the file)."""
     out = e.get("outcome")
-    r = out.get("r") if isinstance(out, dict) else None
+    r = out.get("r") if isinstance(out, dict) and out.get("net") else None
     ok = isinstance(r, (int, float)) and not isinstance(r, bool) and math.isfinite(r)
     return float(r) if ok else None
 
@@ -431,11 +454,13 @@ def _sentence(m: dict) -> str:
 def _render(entries: list[dict], st: dict, changes: list[dict]) -> str:
     n = st["overall"]["n"]
     still_open = sum(1 for e in entries if e.get("plan") and e.get("outcome") is None)
+    old = sum(1 for e in entries if isinstance(e.get("outcome"), dict) and not e["outcome"].get("net"))
     take, skip = st["by_call"]["take"], st["by_call"]["skip"]
     out = [f"## Generated {datetime.now(UTC):%Y-%m-%d %H:%M} UTC", "",
            (f"**Sample:** {n} resolved of {len(entries)} journaled decisions ({still_open} "
             f"still open). Takes {take['n']}, skips {skip['n']}. Skips are shadow trades: what the "
-            "plan would have done. R is gross of fees."), ""]
+            "plan would have done. R is after costs, bought at the first open after the decision."
+            + (f" {old} older lines were scored at the signal's close without costs: kept, not counted." if old else "")), ""]
     if n < MIN_SAMPLE:
         out += [(f"> Only {n} resolved decisions (fewer than {MIN_SAMPLE}). Nothing can be "
                  "concluded yet: the numbers below are raw counts, not evidence."), ""]

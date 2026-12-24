@@ -16,14 +16,18 @@ The rule is the reviewer's rebuild, `scripts/research/round20/review_statarb/w1_
 The bid, the ask and the money waiting at both are kept with every entry and every exit: no past record of weekend spreads exists.
 An hour the Mac slept through is skipped, never filled afterwards: the next look judges the prices of its own hour. The
 sales happen when the Mac is awake. Its own 100,000 USDT account in `weekend_snapback.json`, under the crypto bot's lock;
-nothing reaches an exchange.
+nothing reaches an exchange. weekend_snapback_exits.py (other hours to sell) and weekend_snapback_late.py (another entry) are accounts of
+their own that run on the code below.
 """
 
 from __future__ import annotations
 
 import copy
 import logging
+import math
 import time
+from collections.abc import Callable
+from dataclasses import dataclass, field
 from statistics import median
 from typing import Any
 
@@ -49,6 +53,19 @@ TESTED = {"sharpe": 1.95, "year_pct": 21.4, "max_drawdown_pct": 13.1,
 # Hours are counted since 1970. seen: last hour looked at. held: the names each of the ten entry versions traded this weekend
 BLANK: dict[str, Any] = fb.BLANK | {"balance": fb.EQUITY0, "seen": None, "weekend": {"start": 0}, "lots": [], "trades": [],
                                     "skipped": 0, "funding": 0.0, "cost": 0.0}
+
+
+@dataclass(frozen=True)
+class Book:
+    """One account that runs on this code. `look` is its hourly work."""
+    rule: str
+    file: str
+    halt: float
+    tested: dict[str, Any]
+    look: Callable[[dict[str, Any], float, Book], None]
+    exits: tuple[int, ...] = ()
+    most: float = math.inf  # dollars the account trades with at most, however much it has made
+    blank: dict[str, Any] = field(default_factory=lambda: BLANK)
 
 
 def saturday(hour: int) -> int:
@@ -138,7 +155,17 @@ def sell(L: dict[str, Any], due: list[tuple[dict[str, Any], list[int]]], q: dict
                                 "ret_pct": round(100 * p["pnl"] / p["size"], 4)})
 
 
-def enter(L: dict[str, Any], hour: int, now: float, move: dict[str, float], q: dict[str, dict[str, float]]) -> None:
+def buy(L: dict[str, Any], now: float, s: str, side: int, size: float, quote: dict[str, float], left: list[int], versions: list[int], move: float) -> None:
+    """Open a lot, long or short, at the middle price of this moment. `left`: the hours at which its equal parts are sold."""
+    price = mid(quote)
+    p = {"sym": s, "side": side, "opened": now, "versions": versions, "move_pct": round(100 * move, 3), "entry": price,
+         "quote": quote, "size": size, "qty": side * size / price, "price": price, "paid": now, "pnl": 0.0, "cost": 0.0,
+         "funding": 0.0, "left": left, "exits": []}
+    L["lots"].append(p)
+    pay(L, p, 0.0, size * side_cost(quote))
+
+
+def enter(L: dict[str, Any], hour: int, now: float, move: dict[str, float], q: dict[str, dict[str, float]], exits: tuple[int, ...]) -> None:
     """Every version takes its biggest moves until its ten places are full. Versions that take the same side share a lot."""
     W, middle, wanted = L["weekend"], median(move.values()), {}
     for i, (relative, x) in enumerate(WAYS):
@@ -148,44 +175,51 @@ def enter(L: dict[str, Any], hour: int, now: float, move: dict[str, float], q: d
                 W["held"][i].append(s)
                 wanted.setdefault((s, -1 if own[s] > 0 else 1), []).append(i)
     for (s, side), versions in wanted.items():
-        price, size = mid(q[s]), W["base"] * len(versions) / SLOTS / len(WAYS)
-        p = {"sym": s, "side": side, "opened": now, "versions": versions, "move_pct": round(100 * move[s], 3), "entry": price,
-             "quote": q[s], "size": size, "qty": side * size / price, "price": price, "paid": now, "pnl": 0.0, "cost": 0.0,
-             "funding": 0.0, "left": [W["start"] + h for h in EXITS], "exits": []}
-        L["lots"].append(p)
-        pay(L, p, 0.0, size * side_cost(q[s]))
+        buy(L, now, s, side, W["base"] * len(versions) / SLOTS / len(WAYS), q[s], [W["start"] + h for h in exits], versions, move[s])
 
 
-def look(L: dict[str, Any], now: float) -> None:
-    """The hourly work: sell what is due, take the new moves inside the weekend window, mark, and check the stop rule."""
-    hour = int(now // HOUR)
-    s0 = saturday(hour)
-    window = FIRST <= hour - s0 <= LAST
-    if window and L["weekend"]["start"] != s0:
-        L["weekend"] = {"start": s0, "base": L["equity"], "anchor": anchors(s0), "held": [[] for _ in WAYS]}
-        L["skipped"] += hour - s0 - FIRST
-    elif window:
-        L["skipped"] += hour - L["seen"] - 1
-    move = moves(L["weekend"]["anchor"], hour) if window else {}
-    q = quotes() if window or L["lots"] else {}
-    sell(L, [(p, due) for p in L["lots"] if (due := [h for h in p["left"] if h <= hour])], q, now)
-    if window:
-        enter(L, hour, now, move, q)
+def due(L: dict[str, Any], hour: int) -> list[tuple[dict[str, Any], list[int]]]:
+    return [(p, hours) for p in L["lots"] if (hours := [h for h in p["left"] if h <= hour])]
+
+
+def finish(L: dict[str, Any], now: float, q: dict[str, dict[str, float]], halt: float) -> None:
+    """End of a look: mark the lots, check the stop rule, write the day's row."""
     for p in L["lots"]:
         p["price"] = mid(q[p["sym"]]) if p["sym"] in q else p["price"]
     L["equity"] = L["balance"] + sum(p["qty"] * (p["price"] - p["entry"]) for p in L["lots"])
     L["peak"] = max(L["peak"], L["equity"])
-    if L["equity"] <= L["peak"] * (1 - HALT / 100):
+    if L["equity"] <= L["peak"] * (1 - halt / 100):
         L["killed"] = now
         sell(L, [(p, list(p["left"])) for p in L["lots"]], q, now)
         L["equity"] = L["balance"]
     held = cn.positions(L["lots"], L["equity"])
     L["positions"] = {s: p for s, p in held.items() if p["qty"] > 0}
-    L["seen"], L["since"] = hour, L["since"] or now
+    L["seen"], L["since"] = int(now // HOUR), L["since"] or now
     cr.record(L, now, -sum(p["qty"] * p["price"] for p in held.values() if p["qty"] < 0), sum(p["qty"] < 0 for p in held.values()))
 
 
-def tick(now: float | None = None) -> None:
+def look(L: dict[str, Any], now: float, b: Book) -> None:
+    """The hourly work: sell what is due, take the new moves inside the weekend window, mark, and check the stop rule."""
+    hour = int(now // HOUR)
+    s0 = saturday(hour)
+    window = FIRST <= hour - s0 <= LAST
+    if window and L["weekend"]["start"] != s0:
+        L["weekend"] = {"start": s0, "base": min(L["equity"], b.most), "anchor": anchors(s0), "held": [[] for _ in WAYS]}
+        L["skipped"] += hour - s0 - FIRST
+    elif window:
+        L["skipped"] += hour - L["seen"] - 1
+    move = moves(L["weekend"]["anchor"], hour) if window else {}
+    q = quotes() if window or L["lots"] else {}
+    sell(L, due(L, hour), q, now)
+    if window:
+        enter(L, hour, now, move, q, b.exits)
+    finish(L, now, q, b.halt)
+
+
+BOOK = Book(RULE, FILE, HALT, TESTED, look, EXITS)
+
+
+def tick(now: float | None = None, b: Book = BOOK) -> None:
     """The bot loop's one guarded call: one look an hour. Outside the weekend it only brings the day's row up to date, without network."""
     if not bot.settings()["running"]:
         return
@@ -195,26 +229,26 @@ def tick(now: float | None = None) -> None:
     with bot._lock() as got:
         if not got:
             return
-        L = copy.deepcopy(BLANK) | bot._read(FILE, {})
+        L = copy.deepcopy(b.blank) | bot._read(b.file, {})
         if L["killed"] or now < L["next_try"] or L["seen"] == int(now // HOUR) or bot.lid_closed():
             return
         new = copy.deepcopy(L)  # a failed read leaves the ledger as it was
         try:
-            look(new, now)
+            b.look(new, now, b)
             new["error"], new["next_try"], L = None, 0.0, new
         except Exception as e:  # a failed read must not stop the bot loop: it is shown and tried again
-            log.exception("weekend snapback paper job failed")
+            log.exception("%s paper job failed", b.rule)
             L["error"], L["next_try"] = f"{type(e).__name__}: {str(e)[:150]}", now + RETRY
-        bot._write(FILE, L)
+        bot._write(b.file, L)
 
 
-def status() -> dict[str, Any]:
+def status(b: Book = BOOK) -> dict[str, Any]:
     """For the API. The fields of flow_book.status, plus the closed trades and the spreads measured so far. No network."""
-    L = copy.deepcopy(BLANK) | bot._read(FILE, {})
+    L = copy.deepcopy(BLANK) | bot._read(b.file, {})
     into = [p["quote"]["spread_pct"] for p in [*L["trades"], *L["lots"]]]
     out = [e["quote"]["spread_pct"] for p in [*L["trades"], *L["lots"]] for e in p["exits"] if e["quote"]]
-    return fb.status(FILE, RULE, TESTED) | {
-        "tier": "MOONSHOT", "venue": "crypto", "halt_pct": HALT,
+    return fb.status(b.file, b.rule, b.tested) | {
+        "tier": "MOONSHOT", "venue": "crypto", "halt_pct": b.halt,
         "positions": [{"symbol": f"BINANCE:{s}.P", "side": "long" if p["qty"] > 0 else "short", **p}
                       for s, p in sorted(cn.positions(L["lots"], L["equity"]).items(), key=lambda kv: -abs(kv[1]["weight"]))],
         "spreads": {"entries": len(into), "entry_median_pct": median(into) if into else None,

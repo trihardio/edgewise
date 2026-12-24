@@ -71,6 +71,7 @@ def grade(review: str, tested: dict[str, Any], years: dict[int, float]) -> dict[
     return {"grade": letter, "checks": checks}
 
 
+@lru_cache(maxsize=1)  # a round file written while the app runs waits for the reload: its modules may not match the code already loaded
 def rounds() -> list[ModuleType]:
     """Every round<N>.py beside this file, oldest first, so a new round runs and is listed without a change here."""
     names = sorted(p.stem for p in Path(__file__).parent.glob("round[0-9]*.py"))

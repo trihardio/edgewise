@@ -1,0 +1,20 @@
+scripts/research/round22/rule_files/idx_grid.py:20: RuntimeWarning: divide by zero encountered in divide
+  S = z["mom"] / (z["vol"] * np.sqrt(242))
+idx-52w-high-hold-alt-v3 108 versions 4 s
+idx-52w-high-hold-alt-v4 108 versions 4 s
+idx-52w-high-hold-v10 108 versions 4 s
+idx-52w-high-hold-v8 108 versions 5 s
+idx-52w-high-hold-v9 108 versions 5 s
+idx-calm-uptrend-v3 108 versions 5 s
+idx-calm-uptrend-v4 108 versions 5 s
+idx-calm-uptrend-v5 108 versions 4 s
+idx-daily-gap-down-reversal 108 versions 4 s
+idx-daily-prior-day-high-break 108 versions 34 s
+idx-elliott-wave3-swing-v10 108 versions 5 s
+idx-elliott-wave3-swing-v11 108 versions 4 s
+idx-foreign-accumulation 108 versions 3 s
+idx-harmonic-prz-swing-v2 108 versions 2 s
+idx-near-high-squeeze-release-momentum 108 versions 4 s
+idx-recovery-leaders 108 versions 7 s
+idx-turtle-breakout-sweep-v2 108 versions 8 s
+idx-turtle-breakout-sweep 108 versions 7 s

@@ -1,0 +1,12 @@
+group,versions,script,what,result
+first grid,3060,rank.py,"17 scores x 3 pools x 3 tick filters x veto x size x 5 gates",replaced: the tick filter of split-adjusted prices before 2020 gave away later splits
+second grid,2400,grid2.py,"25 scores x 2 pools x 4 vetoes x 2 sizes x 6 gates, no tick","rolling choice of 40, 400 forms without gate: +3.9% in 20 sessions, app +0.9%"
+learned scores,3,ml2.py and lean.py,"four goals each: with the books' scores, without them, and on 24 facts the app can feed",all three about +3 to +4% in 20 sessions
+lean forms,132,leanroll.py,"11 score mixes x 4 cuts x 3 pools, only from what the app can feed","rolling choice of 30: +4.0% in 20 sessions (53% up), app +0.9% (43.5%), t 4.1"
+fixed-form checks,14,final.py,"cuts, pools, delay, costs, breadth, one-year strength",shipped form +4.0%; 2x costs +2.5%; one day late +3.7%
+aimed at 5 or 10 sessions,8,short.py,the learned scores refitted on 5 and on 10 sessions,dead: +0.3% in 5 sessions at best
+finer chance,4,calib2.py,logistic chance per pick instead of one per grade,"dead: told 55-60%, was 47%"
+accounts of the fixed form,23,book2.py,"10, 20 or 60 parts, gate, stops, trails, holds of 5 to 60 sessions","hindsight, not claimed"
+accounts of the rolling form,17,accounts.py,"names, holds, start days, delay, costs, size","20 names 11.7% a year, Sharpe 0.76, fall 39%; app's three -1.5%, fall 70%"
+account grid,128,persist.py,"8 rank forms x 4 smoothings x hold 20 or 40 x breadth gate","best 15 each January: 15.7% a year, Sharpe 1.35, fall 18.6%"
+number kept,8,proof.py,"1, 3, 5, 10, 20, 30, 64 or 128 versions kept instead of 15",12.4 to 18.9% a year

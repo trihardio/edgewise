@@ -245,7 +245,8 @@ def one(ctx: Any, i: int, ticker: str, strat: dict[str, Any], sig: dict[str, Any
 
 def screened(ctx: Any, i: int, r: pd.DataFrame, strats: list[dict[str, Any]]) -> dict[str, Any]:
     """The Screener's intraday and swing scans of session `i` as picks: each stock's best row per kind, in the scan's
-    order, with its entry, stop, target, trade grade and risk. {kind: [...], "bars": {(ticker, tf): df}, "note"}."""
+    order, with its entry, stop, target, trade grade and risk, and for swing the stock's rank and chance (`stock_rank`,
+    screener/idx_order.py). {kind: [...], "bars": {(ticker, tf): df}, "note"}."""
     import time
 
     from lemma.brief.build import flow_label
@@ -258,13 +259,14 @@ def screened(ctx: Any, i: int, r: pd.DataFrame, strats: list[dict[str, Any]]) ->
     out: dict[str, Any] = {k: [] for k in PICK_KINDS}
     bars: dict[tuple[str, str], pd.DataFrame] = {}
     problems: list[str] = []
-    stale = 0
+    stale, order = 0, ""
     for kind in ("intraday", "swing"):
         try:
             res = scan.scan("idx", kind, now=now)
         except Exception as e:  # noqa: BLE001 - one scan failing must not stop the brief; the note says so
             problems.append(f"the {kind} scan could not run ({type(e).__name__}: {str(e)[:100]})")
             continue
+        order += " Swing: " + about["note"] if (about := res.get("stock_order")) else ""
         if res["errors"]:
             problems.append(f"{len(res['errors'])} {kind} checks could not run (first: {res['errors'][0]})")
         rows: dict[str, dict[str, Any]] = {}
@@ -293,7 +295,7 @@ def screened(ctx: Any, i: int, r: pd.DataFrame, strats: list[dict[str, Any]]) ->
                 p["plan"]["target_from"] = pl["target_note"]
             p.update(fired=row["fired"], met=row["met"], total=row["total"], trade_grade=row["grade"],
                      trade_score=row["score"], risk=row["risk"], trade_why=". ".join(row["why"]),
-                     conditions_met_pct=round(100 * row["share"]), scan=row)
+                     conditions_met_pct=round(100 * row["share"]), scan=row, stock_rank=row.get("stock_rank"))
             if not row["fired"]:
                 p["thesis"] = (f"{strat['name']} (grade {strat['grade'] or 'none'}) is setting up: {row['met']} of "
                                f"{row['total']} conditions hold. "
@@ -309,6 +311,7 @@ def screened(ctx: Any, i: int, r: pd.DataFrame, strats: list[dict[str, Any]]) ->
             f"{day}: {on} with the entry on, {sum(n.values()) - on} still setting up.")
     if stale:
         note += f" {stale} scan row{'s' if stale != 1 else ''} had no bar that session and {'are' if stale != 1 else 'is'} left out."
+    note += order
     if problems:
         note += f" Problems: {'; '.join(problems[:3])}."
     return {**out, "bars": bars, "note": note}

@@ -205,9 +205,7 @@ def target(now: float, name: str) -> pd.Series:
     bad = flags(now, list(w.index[w > 0]))
     out = ban(w, set(bad))
     px, held = fb.prices(), bot._read(FILES[name], {}).get("positions", {})
-    # flow_book closes a coin without a price: right for a dead coin, wrong for a list that came back short
-    if (lost := {*out.index, *held} - set(px)) and (lost := sorted(lost & {*out.index, *fb.coins()})):
-        raise RuntimeError(f"no price for {', '.join(lost[:5])}")
+    fb.priced({*out.index, *held}, px)
     got = _load(_today(now))
     got["removed"][name] = bad
     _save(_today(now), got)

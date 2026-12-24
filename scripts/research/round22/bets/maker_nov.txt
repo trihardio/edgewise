@@ -1,0 +1,56 @@
+== ['CRYPTOLEAD'] rows 169771 spread 7.0 traded next minute 0.3 median contracts 0.0
+spread >= 0.03 offset 0.01                   bets 47653 days  29 win 45.3 cost 0.51 -5.48c a bet, day t -25.1
+spread >= 0.03 offset 0.02                   bets 39933 days  29 win 46.3 cost 0.52 -5.42c a bet, day t -23.8
+spread >= 0.03 offset 0.03                   bets 28888 days  29 win 46.2 cost 0.52 -5.47c a bet, day t -26.3
+spread >= 0.05 offset 0.01                   bets 41857 days  29 win 46.1 cost 0.52 -5.70c a bet, day t -26.8
+spread >= 0.05 offset 0.02                   bets 37303 days  29 win 46.4 cost 0.52 -5.49c a bet, day t -25.2
+spread >= 0.05 offset 0.03                   bets 28888 days  29 win 46.2 cost 0.52 -5.47c a bet, day t -26.3
+spread >= 0.08 offset 0.01                   bets 23947 days  29 win 45.4 cost 0.52 -6.64c a bet, day t -27.5
+spread >= 0.08 offset 0.02                   bets 22232 days  29 win 45.0 cost 0.51 -6.22c a bet, day t -27.6
+spread >= 0.08 offset 0.03                   bets 20634 days  29 win 44.8 cost 0.51 -5.75c a bet, day t -24.1
+spread >= 0.03 offset 0.01, fill on touch    bets 52259 days  29 win 45.4 cost 0.50 -4.72c a bet, day t -24.2
+   by part                                   bets 47653 days  29 win 45.3 cost 0.51 -5.48c a bet, day t -25.1 | (0.0, 0.1]:-1.3(5925) (0.1, 0.3]:-3.1(8798) (0.3, 0.5]:-6.5(8154) (0.5, 0.7]:-9.2(8437) (0.7, 0.9]:-6.9(11672) (0.9, 1.0]:-3.0(4667)
+   by minute                                 bets 47653 days  29 win 45.3 cost 0.51 -5.48c a bet, day t -25.1 | (0, 3]:-3.5(10120) (3, 6]:-4.4(9571) (6, 9]:-4.9(10375) (9, 13]:-7.6(17587)
+   by side                                   bets 47653 days  29 win 45.3 cost 0.51 -5.48c a bet, day t -25.1 | -1:-5.5(26280) 1:-5.4(21373)
+== ['PALLADIUM', 'PLATINUM', 'BRENT', 'NATGAS', 'COPPER'] rows 126619 spread 2.9 traded next minute 0.99 median contracts 532.28
+spread >= 0.03 offset 0.01                   bets 101855 days  29 win 46.0 cost 0.48 -1.72c a bet, day t -8.2
+spread >= 0.03 offset 0.02                   bets 57502 days  29 win 44.8 cost 0.47 -1.71c a bet, day t -6.6
+spread >= 0.03 offset 0.03                   bets 10307 days  29 win 44.7 cost 0.46 -1.32c a bet, day t -4.0
+spread >= 0.05 offset 0.01                   bets 34196 days  29 win 46.5 cost 0.48 -1.49c a bet, day t -5.8
+spread >= 0.05 offset 0.02                   bets 30765 days  29 win 45.1 cost 0.47 -1.67c a bet, day t -5.6
+spread >= 0.05 offset 0.03                   bets 10307 days  29 win 44.7 cost 0.46 -1.32c a bet, day t -4.0
+spread >= 0.08 offset 0.01                   bets  2064 days  28 win 47.3 cost 0.49 -1.28c a bet, day t -3.3
+spread >= 0.08 offset 0.02                   bets  1980 days  28 win 46.4 cost 0.47 -1.01c a bet, day t -2.1
+spread >= 0.08 offset 0.03                   bets  1864 days  28 win 45.7 cost 0.46 -0.64c a bet, day t -1.3
+spread >= 0.03 offset 0.01, fill on touch    bets 110648 days  29 win 47.1 cost 0.48 -0.84c a bet, day t -6.8
+   by part                                   bets 101855 days  29 win 46.0 cost 0.48 -1.72c a bet, day t -8.2 | (0.0, 0.1]:-0.9(3733) (0.1, 0.3]:-1.6(20663) (0.3, 0.5]:-2.2(31831) (0.5, 0.7]:-1.8(26830) (0.7, 0.9]:-1.2(17342) (0.9, 1.0]:+0.4(1456)
+   by minute                                 bets 101855 days  29 win 46.0 cost 0.48 -1.72c a bet, day t -8.2 | (0, 3]:-1.6(28589) (3, 6]:-1.7(26310) (6, 9]:-1.7(23489) (9, 13]:-1.9(23467)
+   by side                                   bets 101855 days  29 win 46.0 cost 0.48 -1.72c a bet, day t -8.2 | -1:-1.4(50646) 1:-2.0(51209)
+== ['GOLD', 'SILVER', 'WTI'] rows 75400 spread 0.9 traded next minute 1.0 median contracts 6253.455
+spread >= 0.03 offset 0.01                   bets  1593 days  29 win 46.5 cost 0.48 -1.26c a bet, day t -1.8
+spread >= 0.03 offset 0.02                   bets   412 days  29 win 47.6 cost 0.47 +0.96c a bet, day t +0.7
+spread >= 0.03 offset 0.03                   bets    86 days  25 win 46.5 cost 0.46 +0.63c a bet, day t +0.4
+spread >= 0.05 offset 0.01                   bets   172 days  27 win 50.0 cost 0.48 +1.68c a bet, day t +1.7
+spread >= 0.05 offset 0.02                   bets   167 days  27 win 49.1 cost 0.47 +2.05c a bet, day t +1.6
+spread >= 0.05 offset 0.03                   bets    86 days  25 win 46.5 cost 0.46 +0.63c a bet, day t +0.4
+spread >= 0.08 offset 0.01                   bets    49 days  15 win 46.9 cost 0.48 -0.80c a bet, day t -0.7
+spread >= 0.08 offset 0.02                   bets    49 days  15 win 46.9 cost 0.47 +0.22c a bet, day t +0.2
+spread >= 0.08 offset 0.03                   bets    49 days  15 win 46.9 cost 0.46 +1.18c a bet, day t +0.9
+spread >= 0.03 offset 0.01, fill on touch    bets  1718 days  29 win 48.3 cost 0.48 +0.03c a bet, day t +0.1
+   by part                                   bets  1593 days  29 win 46.5 cost 0.48 -1.26c a bet, day t -1.8 | (0.0, 0.1]:+14.1(9) (0.1, 0.3]:-1.3(293) (0.3, 0.5]:+0.4(584) (0.5, 0.7]:-3.0(511) (0.7, 0.9]:-2.5(194) (0.9, 1.0]:+9.0(2)
+   by minute                                 bets  1593 days  29 win 46.5 cost 0.48 -1.26c a bet, day t -1.8 | (0, 3]:-0.5(253) (3, 6]:-1.3(235) (6, 9]:-0.9(303) (9, 13]:-1.6(802)
+   by side                                   bets  1593 days  29 win 46.5 cost 0.48 -1.26c a bet, day t -1.8 | -1:-2.0(791) 1:-0.5(802)
+== ['INX', 'EURUSD', 'USDJPY', 'GBPUSD', 'USDCAD', 'AUDUSD'] rows 133825 spread 2.1 traded next minute 0.98 median contracts 290.06
+spread >= 0.03 offset 0.01                   bets 19544 days  25 win 45.9 cost 0.48 -2.07c a bet, day t -4.2
+spread >= 0.03 offset 0.02                   bets 13905 days  25 win 45.8 cost 0.47 -1.31c a bet, day t -2.5
+spread >= 0.03 offset 0.03                   bets  7514 days  25 win 44.9 cost 0.46 -1.34c a bet, day t -2.5
+spread >= 0.05 offset 0.01                   bets 12706 days  25 win 46.5 cost 0.48 -1.67c a bet, day t -3.1
+spread >= 0.05 offset 0.02                   bets 11726 days  25 win 46.0 cost 0.47 -1.16c a bet, day t -2.2
+spread >= 0.05 offset 0.03                   bets  7514 days  25 win 44.9 cost 0.46 -1.34c a bet, day t -2.5
+spread >= 0.08 offset 0.01                   bets  4399 days  24 win 46.3 cost 0.48 -2.07c a bet, day t -2.9
+spread >= 0.08 offset 0.02                   bets  4196 days  24 win 45.8 cost 0.47 -1.41c a bet, day t -2.2
+spread >= 0.08 offset 0.03                   bets  3990 days  24 win 45.1 cost 0.46 -1.14c a bet, day t -1.9
+spread >= 0.03 offset 0.01, fill on touch    bets 21150 days  25 win 46.7 cost 0.48 -1.31c a bet, day t -3.8
+   by part                                   bets 19544 days  25 win 45.9 cost 0.48 -2.07c a bet, day t -4.2 | (0.0, 0.1]:-1.6(973) (0.1, 0.3]:-5.5(3671) (0.3, 0.5]:-5.0(6016) (0.5, 0.7]:+0.8(5221) (0.7, 0.9]:+2.0(3139) (0.9, 1.0]:+2.5(524)
+   by minute                                 bets 19544 days  25 win 45.9 cost 0.48 -2.07c a bet, day t -4.2 | (0, 3]:-2.3(4977) (3, 6]:-2.0(4616) (6, 9]:-2.0(4461) (9, 13]:-2.0(5490)
+   by side                                   bets 19544 days  25 win 45.9 cost 0.48 -2.07c a bet, day t -4.2 | -1:-0.0(9805) 1:-4.1(9739)

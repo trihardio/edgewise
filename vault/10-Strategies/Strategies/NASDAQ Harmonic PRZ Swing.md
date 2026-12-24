@@ -1,6 +1,6 @@
 ---
 type: strategy
-status: spec
+status: retired
 market: us
 symbols: [NASDAQ:AAPL, NASDAQ:MSFT, NASDAQ:NVDA, NASDAQ:AMZN, NASDAQ:GOOGL]
 timeframe: 1d
@@ -10,6 +10,8 @@ source: claude
 updated: 2026-11-25
 ---
 # NASDAQ Harmonic PRZ Swing
+
+**Retired on 2026-12-25 (round 22, D-247):** 2026-12-25 (round 22), do not trade: 3.4% a year with a 20.8% worst fall (522 trades, +0.14R); buying on random days made 6.6%, so the pattern adds nothing. Was: spec
 
 Built 2026-11-25 for Rassam to refine (he asked for strategies from Elliott waves, AB=CD and the other learned concepts, with targets of at least 3-5% a trade intraday and 10-15% swing). Concept: [[Harmonic Patterns]].
 An IDX version exists: `strategies/idx-harmonic-prz-swing.yaml`.

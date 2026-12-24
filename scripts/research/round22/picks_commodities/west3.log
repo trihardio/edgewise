@@ -1,0 +1,23 @@
+source after March 2024: {'CRUDE_W': 'USO', 'HEATOIL': 'front, 19 rolls repaired', 'GASOILINE': 'UGA', 'GAS_US': 'UNG', 'GASOIL': 'ends', 'GOLD': 'GLD', 'SILVER': 'SLV', 'PLAT': 'PPLT', 'PALLAD': 'PALL', 'COPPER': 'COPA.L', 'CORN': 'CORN', 'WHEAT': 'WEAT', 'REDWHEAT': 'front, 12 rolls repaired', 'SOYBEAN': 'SOYB', 'SOYMEAL': 'front, 17 rolls repaired', 'SOYOIL': 'front, 11 rolls repaired', 'OATIES': 'front, 10 rolls repaired', 'RICE': 'front, 6 rolls repaired', 'COFFEE': 'COFF.L', 'COCOA': 'COCO.L', 'COTTON2': 'COTN.L', 'SUGAR11': 'CANE', 'OJ': 'ends', 'LIVECOW': 'CATL.L', 'LEANHOG': 'HOGS.L', 'FEEDCOW': 'front, 5 rolls repaired'}
+repaired front against the fund: weekly correlation / gap a year, 2022 to March 2024, 2024-04 to 2025-12, 2026
+  CORN      0.69/6 0.91/2 0.94/6 rolls 14
+  WHEAT     0.96/-3 0.95/-8 0.97/-1 rolls 11
+  SOYBEAN   0.82/4 0.90/-2 0.93/-1 rolls 16
+  GAS_US    0.87/1 0.90/5 0.66/-71 rolls 33
+  CRUDE_W   0.95/8 0.95/4 0.95/15 rolls 20
+family all carry               2007 net  0.18 2x  0.03 | <00   nan 00s -0.33 10-17  0.32 18-24  0.35 Apr24+ -0.84 turn 8
+family all trend               1995 net  0.40 2x  0.20 | <00  0.65 00s  0.71 10-17  0.10 18-24 -0.05 Apr24+  0.57 turn 8
+family all front against next  1995 net  0.47 2x  0.28 | <00  0.63 00s  0.70 10-17  0.23 18-24  0.44 Apr24+ -0.79 turn 9
+family all value               1997 net  0.18 2x  0.06 | <00  0.17 00s -0.26 10-17   nan 18-24  0.73 Apr24+  0.27 turn 6
+family all positions           2010 net -0.00 2x -0.13 | <00   nan 00s   nan 10-17  0.03 18-24 -0.34 Apr24+  0.59 turn 4
+family group positions         2011 net -0.06 2x -0.20 | <00   nan 00s   nan 10-17 -0.25 18-24 -0.28 Apr24+  0.68 turn 5
+family own trend               1995 net  0.60 2x  0.44 | <00  0.92 00s  1.04 10-17 -0.02 18-24  0.47 Apr24+  0.40 turn 8
+family own carry               1999 net  0.57 2x  0.42 | <00  0.42 00s  0.37 10-17  0.37 18-24  1.33 Apr24+ -0.46 turn 9
+family own both                1995 net  0.71 2x  0.55 | <00  1.00 00s  1.09 10-17  0.39 18-24  0.43 Apr24+ -0.18 turn 11
+family stocks                  1995 net  0.58 2x  0.48 | <00  0.16 00s  0.68 10-17  0.54 18-24  0.89 Apr24+  0.31 turn 8
+families equal                 1995 net  0.86 2x  0.68 | <00  0.94 00s  1.14 10-17  0.41 18-24  0.84 Apr24+  0.80 turn 8
+     {'cagr': 6.4, 'vol': 7.6, 'sr': 0.86, 'dd': 14.2} gross 0.98 95:4 96:13 97:-2 98:14 99:8 00:16 01:4 02:6 03:14 04:11 05:11 06:14 07:8 08:9 09:5 10:17 11:-5 12:-4 13:5 14:11 15:1 16:-1 17:-1 18:-4 19:0 20:9 21:12 22:9 23:5 24:11 25:15 26:0
+families equal, best tenth     1995 net  0.88 2x  0.71 | <00  0.98 00s  1.18 10-17  0.43 18-24  0.84 Apr24+  0.91 turn 8
+     {'cagr': 6.6, 'vol': 7.6, 'sr': 0.88, 'dd': 14.5} gross 0.98 95:4 96:13 97:-2 98:14 99:8 00:16 01:3 02:6 03:15 04:12 05:11 06:15 07:9 08:9 09:5 10:17 11:-3 12:-4 13:4 14:8 15:3 16:1 17:-1 18:-3 19:-1 20:8 21:12 22:9 23:5 24:10 25:15 26:2
+families equal, all with a pro 1995 net  0.87 2x  0.69 | <00  0.93 00s  1.21 10-17  0.38 18-24  0.82 Apr24+  0.85 turn 8
+     {'cagr': 6.5, 'vol': 7.6, 'sr': 0.87, 'dd': 14.1} gross 0.98 95:4 96:13 97:-2 98:13 99:9 00:17 01:4 02:8 03:12 04:15 05:10 06:13 07:8 08:12 09:5 10:17 11:-5 12:-4 13:4 14:11 15:0 16:-1 17:-1 18:-4 19:0 20:9 21:13 22:7 23:4 24:10 25:16 26:2

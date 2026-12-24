@@ -1,0 +1,38 @@
+Round 22 lead, 24 Dec: no LSE Data downloads until 08:00 local on 25 December (reset is 00:00 UTC = 08:00 here, not 07:00). Rows left today belong to lab ndx_stocks_in_play, up to 4.5M; leave 0.35M for the app.
+ndx_stocks_in_play: write the day-picking rule in NOTES.md before downloading; check minutes against daily bars by year first; if rows run short, take a random part of the picked days in every year. NQ, ES, FX minutes 2017-2026 are on disk: data/cache/lit_amd/raw/.
+All labs: write scratch files only in your own lab folder (x.xml and run_dummy landed in the project root), and update NOTES.md often: the Mac is on battery and may stop.
+All labs: no home-folder path in any file in the repo (public; the release check refuses it): use Path(__file__).resolve().parents[n] or paths relative to the project. x.xml and run_dummy were moved out of the project root.
+paper_gap, us_books_2: Winter Shield and Snapback Shield (src/lemma/forwardtest/us_shield.py) were repaired in commit 58a0c90 and run since 15:36: read that version.
+IDX labs: read idx_dead/NOTES.md. The old IDX table does hold the companies that died from 2020 on; the hole is before 2020 (130 of 672 names). Repaired table: idx_dead.
+All labs and reviewers: the Claude plan's 5-hour limit cut everyone off from 17:12 to 17:20 and will probably do so again between 19:00 and 22:20. After every result write the number and the next step to NOTES.md, and finish the best idea before you start a new one.
+All labs: one job of 2.9 GB (sure_calls s5_us.py) blocked everyone from 17:38 to about 18:17. A job over 1 GB must be split before it is queued: one horizon or one year a job, float32, only the columns needed, results saved per part. sure_calls: this counts for your next models too.
+US labs and reviewers (us_books_2, nasdaq_small, ndx_*, paper_gap): Yahoo's open of a US stock is the first trade of the day, not the opening auction, and flatters picks at the open. See ndx_stocks_in_play/NOTES.md, 18:00. Test fills at the auction price or minutes later.
+heavy: 2 jobs are running, waiting for a turn
+d       8       9       10      11      12
+w   0.8352  0.8157  0.8016  0.7709  0.7730
+s0  0.0048  0.0039  0.0035  0.0035  0.0038
+AUGUST days with quotes 24 2026-08-05 2026-09-07
+== AUGUST (fresh): log loss quote 0.345 copper 0.216 spread 35c
+hours 1-23 edge 5c                           bets   108 days  21 win 69.4 cost 0.61 +8.62c a bet, day t +2.1
+   an hour later                             bets    98 days  21 win 66.3 cost 0.63 +3.04c a bet, day t +0.7
+   3c worse                                  bets    89 days  21 win 66.3 cost 0.58 +8.68c a bet, day t +1.8
+hours 1-12 edge 5c                           bets    76 days  15 win 65.8 cost 0.59 +6.70c a bet, day t +1.1
+   an hour later                             bets    68 days  15 win 61.8 cost 0.61 +1.14c a bet, day t +0.2
+   3c worse                                  bets    60 days  14 win 65.0 cost 0.58 +6.85c a bet, day t +1.0
+hours 13-23 edge 5c                          bets    77 days  21 win 68.8 cost 0.60 +8.33c a bet, day t +2.1
+   an hour later                             bets    75 days  21 win 68.0 cost 0.63 +4.50c a bet, day t +1.3
+   3c worse                                  bets    59 days  21 win 55.9 cost 0.53 +3.25c a bet, day t +0.6
+hours 1-23 edge 10c                          bets    81 days  21 win 65.4 cost 0.53 +12.01c a bet, day t +2.3
+   by side                                   bets   108 days  21 win 69.4 cost 0.61 +8.62c a bet, day t +2.1 | -1:+6.5(52) 1:+10.6(56)
+== 8 SEP to 22 DEC: log loss quote 0.283 copper 0.233 spread 18c
+hours 1-23 edge 5c                           bets   291 days  68 win 67.0 cost 0.55 +11.64c a bet, day t +3.7
+   an hour later                             bets   190 days  57 win 63.7 cost 0.60 +3.29c a bet, day t +1.0
+   3c worse                                  bets   239 days  68 win 64.4 cost 0.54 +10.13c a bet, day t +2.9
+hours 1-12 edge 5c                           bets   221 days  56 win 68.3 cost 0.55 +13.25c a bet, day t +3.7
+   an hour later                             bets   133 days  42 win 66.2 cost 0.60 +6.50c a bet, day t +1.7
+   3c worse                                  bets   169 days  50 win 66.9 cost 0.54 +12.82c a bet, day t +3.1
+hours 13-23 edge 5c                          bets   189 days  64 win 56.6 cost 0.53 +3.37c a bet, day t +1.0
+   an hour later                             bets   153 days  62 win 51.6 cost 0.57 -5.71c a bet, day t -1.6
+   3c worse                                  bets   158 days  63 win 54.4 cost 0.53 +1.32c a bet, day t +0.4
+hours 1-23 edge 10c                          bets   208 days  64 win 63.0 cost 0.48 +15.06c a bet, day t +3.7
+   by side                                   bets   291 days  68 win 67.0 cost 0.55 +11.64c a bet, day t +3.7 | -1:+15.4(146) 1:+7.9(145)

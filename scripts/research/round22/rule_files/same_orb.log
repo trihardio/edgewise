@@ -1,0 +1,8 @@
+scripts/research/round22/rule_files/returns_opening_range_v4.csv: different (compared with 215 of 216 files)
+                                                        book  daily  weekly  days
+        round20/idx_ownership/returns_foreign_tide_fixed.csv   0.41    0.58   998
+    round19/review_events/returns_idx_event_book_rebuilt.csv   0.35    0.54   401
+         round20/attention/returns_idx_watched_breakouts.csv   0.43    0.51  1042
+               round20/idx_improve/returns_idx_vote_book.csv   0.30    0.51  1042
+round20/review_idx_improve/returns_rebuilt_idx_vote_book.csv   0.34    0.49  1042
+      round20/idx_ownership/returns_foreign_tide_rolling.csv   0.31    0.49   652

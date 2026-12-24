@@ -1,0 +1,65 @@
+coins ['BTCUSDT', 'ETHUSDT', 'SOLUSDT', 'BNBUSDT', 'XRPUSDT', 'DOGEUSDT', 'ADAUSDT', 'AVAXUSDT', 'LINKUSDT', 'LTCUSDT', 'EOSUSDT', 'LUNAUSDT', 'FTTUSDT', 'TRXUSDT', 'BCHUSDT']
+   v2 BTCUSDT 1144 -0.188
+   v2 ETHUSDT 1068 -0.155
+   v2 SOLUSDT 1006 -0.083
+   v2 BNBUSDT 1076 -0.166
+   v2 XRPUSDT 1046 -0.049
+   v2 DOGEUSDT 1099 -0.145
+   v2 ADAUSDT 1091 -0.122
+   v2 AVAXUSDT 1078 -0.107
+   v2 LINKUSDT 1134 -0.223
+   v2 LTCUSDT 1190 -0.247
+   v2 EOSUSDT 771 -0.174
+   v2 LUNAUSDT 189 -0.081
+   v2 FTTUSDT 116 -0.123
+   v2 TRXUSDT 1105 -0.354
+   v2 BCHUSDT 1144 -0.208
+v2 {'trades': 14257, 'days': 1957, 'win': 46.6, 'avgR': -0.171, 'avg': -0.242, 't_day': -11.31, 'btcR': -0.188, 'cagr': np.float64(-13.9), 'sh': -5.64, 'dd': 52.1, 'years': {2022: -9.7, 2023: -15.6, 2024: -12.6, 2025: -14.3, 2026: -15.2}}
+   v3 BTCUSDT 1243 -0.242
+   v3 ETHUSDT 1199 -0.2
+   v3 SOLUSDT 1188 -0.131
+   v3 BNBUSDT 1257 -0.187
+   v3 XRPUSDT 1165 -0.099
+   v3 DOGEUSDT 1266 -0.232
+   v3 ADAUSDT 1251 -0.229
+   v3 AVAXUSDT 1245 -0.167
+   v3 LINKUSDT 1308 -0.349
+   v3 LTCUSDT 1354 -0.374
+   v3 EOSUSDT 874 -0.277
+   v3 LUNAUSDT 213 -0.185
+   v3 FTTUSDT 127 -0.179
+   v3 TRXUSDT 1268 -0.642
+   v3 BCHUSDT 1282 -0.31
+v3 {'trades': 16240, 'days': 1961, 'win': 27.8, 'avgR': -0.266, 'avg': -0.234, 't_day': -9.82, 'btcR': -0.242, 'cagr': np.float64(-20.0), 'sh': -5.09, 'dd': 66.5, 'years': {2022: -16.8, 2023: -20.5, 2024: -21.1, 2025: -17.5, 2026: -21.2}}
+   v4 BTCUSDT 1451 -0.259
+   v4 ETHUSDT 1353 -0.213
+   v4 SOLUSDT 1341 -0.119
+   v4 BNBUSDT 1420 -0.193
+   v4 XRPUSDT 1328 -0.139
+   v4 DOGEUSDT 1437 -0.266
+   v4 ADAUSDT 1458 -0.274
+   v4 AVAXUSDT 1390 -0.219
+   v4 LINKUSDT 1477 -0.317
+   v4 LTCUSDT 1560 -0.4
+   v4 EOSUSDT 1019 -0.277
+   v4 LUNAUSDT 244 -0.116
+   v4 FTTUSDT 151 -0.264
+   v4 TRXUSDT 1457 -0.678
+   v4 BCHUSDT 1504 -0.352
+v4 {'trades': 18590, 'days': 1965, 'win': 44.5, 'avgR': -0.287, 'avg': -0.23, 't_day': -18.03, 'btcR': -0.259, 'cagr': np.float64(-24.6), 'sh': -8.36, 'dd': 74.6, 'years': {2022: -21.9, 2023: -26.6, 2024: -23.8, 2025: -22.2, 2026: -24.9}}
+   v5 BTCUSDT 183 -0.213
+   v5 ETHUSDT 169 -0.284
+   v5 SOLUSDT 174 -0.264
+   v5 BNBUSDT 205 -0.213
+   v5 XRPUSDT 176 -0.041
+   v5 DOGEUSDT 224 -0.214
+   v5 ADAUSDT 197 -0.23
+   v5 AVAXUSDT 188 -0.318
+   v5 LINKUSDT 203 -0.298
+   v5 LTCUSDT 202 -0.436
+   v5 EOSUSDT 115 -0.122
+   v5 LUNAUSDT 28 -0.103
+   v5 FTTUSDT 16 -0.139
+   v5 TRXUSDT 175 -0.786
+   v5 BCHUSDT 223 -0.326
+v5 {'trades': 2478, 'days': 1158, 'win': 44.4, 'avgR': -0.289, 'avg': -0.26, 't_day': -10.9, 'btcR': -0.213, 'cagr': np.float64(-4.3), 'sh': -4.31, 'dd': 19.5, 'years': {2022: -1.8, 2023: -5.3, 2024: -4.9, 2025: -4.8, 2026: -4.0}}

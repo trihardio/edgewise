@@ -1,0 +1,16 @@
+West                                     {'cagr': 7.9, 'vol': 7.5, 'sr': 1.05, 'dd': 11.0} no best year 0.91 | 10-17 nan 18-24 1.18 Apr24+ 0.8
+China                                    {'cagr': 4.6, 'vol': 5.9, 'sr': 0.8, 'dd': 9.9} no best year 0.52 | 10-17 nan 18-24 0.55 Apr24+ 1.16
+   green days 53%, weeks 56%, months 58%, worst day -2.4%
+   China signals 120 to 900 days late: [-0.11  0.26  0.65  1.01]
+  China filled 1 days later still        {'cagr': 4.5, 'vol': 5.9, 'sr': 0.78, 'dd': 9.9} no best year 0.51 | 10-17 nan 18-24 0.54 Apr24+ 1.14
+  China filled 5 days later still        {'cagr': 4.4, 'vol': 5.8, 'sr': 0.76, 'dd': 10.1} no best year 0.51 | 10-17 nan 18-24 0.51 Apr24+ 1.12
+  China filled 20 days later still       {'cagr': 4.3, 'vol': 5.8, 'sr': 0.75, 'dd': 10.6} no best year 0.6 | 10-17 nan 18-24 0.51 Apr24+ 1.1
+   best products {'CJ': 11, 'FG': 10, 'AU': 9, 'I': 9, 'SI': 8, 'P': 7}
+  China without its best five products   {'cagr': 2.0, 'vol': 5.4, 'sr': 0.4, 'dd': 13.1} no best year 0.16 | 10-17 nan 18-24 0.22 Apr24+ 0.67
+  China buys only                        {'cagr': 4.7, 'vol': 6.8, 'sr': 0.71, 'dd': 11.7} no best year 0.47 | 10-17 nan 18-24 0.89 Apr24+ 0.38
+  China sells only                       {'cagr': -0.3, 'vol': 6.0, 'sr': -0.02, 'dd': 20.8} no best year -0.18 | 10-17 nan 18-24 -0.55 Apr24+ 0.82
+   correlation West and China, daily, weekly 0.12 0.25
+World: half West, half China from June 2019 {'cagr': 6.0, 'vol': 7.1, 'sr': 0.86, 'dd': 14.2} no best year 0.82 | 10-17 0.41 18-24 0.71 Apr24+ 1.28
+  June 2019 on                           {'cagr': 6.1, 'vol': 4.9, 'sr': 1.22, 'dd': 7.7} no best year 1.07 | 10-17 nan 18-24 1.19 Apr24+ 1.28
+  both at full size (2x at most)         {'cagr': 12.3, 'vol': 9.9, 'sr': 1.22, 'dd': 15.0} no best year 1.07 | 10-17 nan 18-24 1.19 Apr24+ 1.28
+   green days 55%, weeks 59%, months 69%, worst day -3.9% 19:-3 20:26 21:14 22:17 23:-1 24:15 25:21 26:11

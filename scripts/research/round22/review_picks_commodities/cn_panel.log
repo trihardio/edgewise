@@ -1,0 +1,254 @@
+scripts/research/round22/review_picks_commodities/cn_panel.py:13: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = pd.read_parquet(L / f"{p}.parquet"); q = dict(rows=len(x), dup=int(x.duplicated(["d", "k"]).sum()), zero=int((x.c <= 0).sum()), wk=int((x.d.dt.dayofweek > 4).sum()))
+scripts/research/round22/review_picks_commodities/cn_panel.py:14: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = x[(x.c > 0) & (x.d.dt.dayofweek < 5)].drop_duplicates(["d", "k"]).reset_index(drop=True)
+scripts/research/round22/review_picks_commodities/cn_panel.py:13: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = pd.read_parquet(L / f"{p}.parquet"); q = dict(rows=len(x), dup=int(x.duplicated(["d", "k"]).sum()), zero=int((x.c <= 0).sum()), wk=int((x.d.dt.dayofweek > 4).sum()))
+scripts/research/round22/review_picks_commodities/cn_panel.py:14: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = x[(x.c > 0) & (x.d.dt.dayofweek < 5)].drop_duplicates(["d", "k"]).reset_index(drop=True)
+scripts/research/round22/review_picks_commodities/cn_panel.py:13: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = pd.read_parquet(L / f"{p}.parquet"); q = dict(rows=len(x), dup=int(x.duplicated(["d", "k"]).sum()), zero=int((x.c <= 0).sum()), wk=int((x.d.dt.dayofweek > 4).sum()))
+scripts/research/round22/review_picks_commodities/cn_panel.py:14: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = x[(x.c > 0) & (x.d.dt.dayofweek < 5)].drop_duplicates(["d", "k"]).reset_index(drop=True)
+scripts/research/round22/review_picks_commodities/cn_panel.py:13: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = pd.read_parquet(L / f"{p}.parquet"); q = dict(rows=len(x), dup=int(x.duplicated(["d", "k"]).sum()), zero=int((x.c <= 0).sum()), wk=int((x.d.dt.dayofweek > 4).sum()))
+scripts/research/round22/review_picks_commodities/cn_panel.py:14: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = x[(x.c > 0) & (x.d.dt.dayofweek < 5)].drop_duplicates(["d", "k"]).reset_index(drop=True)
+scripts/research/round22/review_picks_commodities/cn_panel.py:13: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = pd.read_parquet(L / f"{p}.parquet"); q = dict(rows=len(x), dup=int(x.duplicated(["d", "k"]).sum()), zero=int((x.c <= 0).sum()), wk=int((x.d.dt.dayofweek > 4).sum()))
+scripts/research/round22/review_picks_commodities/cn_panel.py:14: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = x[(x.c > 0) & (x.d.dt.dayofweek < 5)].drop_duplicates(["d", "k"]).reset_index(drop=True)
+scripts/research/round22/review_picks_commodities/cn_panel.py:13: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = pd.read_parquet(L / f"{p}.parquet"); q = dict(rows=len(x), dup=int(x.duplicated(["d", "k"]).sum()), zero=int((x.c <= 0).sum()), wk=int((x.d.dt.dayofweek > 4).sum()))
+scripts/research/round22/review_picks_commodities/cn_panel.py:14: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = x[(x.c > 0) & (x.d.dt.dayofweek < 5)].drop_duplicates(["d", "k"]).reset_index(drop=True)
+scripts/research/round22/review_picks_commodities/cn_panel.py:13: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = pd.read_parquet(L / f"{p}.parquet"); q = dict(rows=len(x), dup=int(x.duplicated(["d", "k"]).sum()), zero=int((x.c <= 0).sum()), wk=int((x.d.dt.dayofweek > 4).sum()))
+scripts/research/round22/review_picks_commodities/cn_panel.py:14: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = x[(x.c > 0) & (x.d.dt.dayofweek < 5)].drop_duplicates(["d", "k"]).reset_index(drop=True)
+scripts/research/round22/review_picks_commodities/cn_panel.py:13: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = pd.read_parquet(L / f"{p}.parquet"); q = dict(rows=len(x), dup=int(x.duplicated(["d", "k"]).sum()), zero=int((x.c <= 0).sum()), wk=int((x.d.dt.dayofweek > 4).sum()))
+scripts/research/round22/review_picks_commodities/cn_panel.py:14: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = x[(x.c > 0) & (x.d.dt.dayofweek < 5)].drop_duplicates(["d", "k"]).reset_index(drop=True)
+scripts/research/round22/review_picks_commodities/cn_panel.py:13: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = pd.read_parquet(L / f"{p}.parquet"); q = dict(rows=len(x), dup=int(x.duplicated(["d", "k"]).sum()), zero=int((x.c <= 0).sum()), wk=int((x.d.dt.dayofweek > 4).sum()))
+scripts/research/round22/review_picks_commodities/cn_panel.py:14: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = x[(x.c > 0) & (x.d.dt.dayofweek < 5)].drop_duplicates(["d", "k"]).reset_index(drop=True)
+scripts/research/round22/review_picks_commodities/cn_panel.py:13: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = pd.read_parquet(L / f"{p}.parquet"); q = dict(rows=len(x), dup=int(x.duplicated(["d", "k"]).sum()), zero=int((x.c <= 0).sum()), wk=int((x.d.dt.dayofweek > 4).sum()))
+scripts/research/round22/review_picks_commodities/cn_panel.py:14: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = x[(x.c > 0) & (x.d.dt.dayofweek < 5)].drop_duplicates(["d", "k"]).reset_index(drop=True)
+scripts/research/round22/review_picks_commodities/cn_panel.py:13: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = pd.read_parquet(L / f"{p}.parquet"); q = dict(rows=len(x), dup=int(x.duplicated(["d", "k"]).sum()), zero=int((x.c <= 0).sum()), wk=int((x.d.dt.dayofweek > 4).sum()))
+scripts/research/round22/review_picks_commodities/cn_panel.py:14: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = x[(x.c > 0) & (x.d.dt.dayofweek < 5)].drop_duplicates(["d", "k"]).reset_index(drop=True)
+scripts/research/round22/review_picks_commodities/cn_panel.py:13: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = pd.read_parquet(L / f"{p}.parquet"); q = dict(rows=len(x), dup=int(x.duplicated(["d", "k"]).sum()), zero=int((x.c <= 0).sum()), wk=int((x.d.dt.dayofweek > 4).sum()))
+scripts/research/round22/review_picks_commodities/cn_panel.py:14: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = x[(x.c > 0) & (x.d.dt.dayofweek < 5)].drop_duplicates(["d", "k"]).reset_index(drop=True)
+scripts/research/round22/review_picks_commodities/cn_panel.py:13: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = pd.read_parquet(L / f"{p}.parquet"); q = dict(rows=len(x), dup=int(x.duplicated(["d", "k"]).sum()), zero=int((x.c <= 0).sum()), wk=int((x.d.dt.dayofweek > 4).sum()))
+scripts/research/round22/review_picks_commodities/cn_panel.py:14: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = x[(x.c > 0) & (x.d.dt.dayofweek < 5)].drop_duplicates(["d", "k"]).reset_index(drop=True)
+scripts/research/round22/review_picks_commodities/cn_panel.py:13: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = pd.read_parquet(L / f"{p}.parquet"); q = dict(rows=len(x), dup=int(x.duplicated(["d", "k"]).sum()), zero=int((x.c <= 0).sum()), wk=int((x.d.dt.dayofweek > 4).sum()))
+scripts/research/round22/review_picks_commodities/cn_panel.py:14: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = x[(x.c > 0) & (x.d.dt.dayofweek < 5)].drop_duplicates(["d", "k"]).reset_index(drop=True)
+scripts/research/round22/review_picks_commodities/cn_panel.py:13: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = pd.read_parquet(L / f"{p}.parquet"); q = dict(rows=len(x), dup=int(x.duplicated(["d", "k"]).sum()), zero=int((x.c <= 0).sum()), wk=int((x.d.dt.dayofweek > 4).sum()))
+scripts/research/round22/review_picks_commodities/cn_panel.py:14: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = x[(x.c > 0) & (x.d.dt.dayofweek < 5)].drop_duplicates(["d", "k"]).reset_index(drop=True)
+scripts/research/round22/review_picks_commodities/cn_panel.py:13: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = pd.read_parquet(L / f"{p}.parquet"); q = dict(rows=len(x), dup=int(x.duplicated(["d", "k"]).sum()), zero=int((x.c <= 0).sum()), wk=int((x.d.dt.dayofweek > 4).sum()))
+scripts/research/round22/review_picks_commodities/cn_panel.py:14: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = x[(x.c > 0) & (x.d.dt.dayofweek < 5)].drop_duplicates(["d", "k"]).reset_index(drop=True)
+scripts/research/round22/review_picks_commodities/cn_panel.py:13: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = pd.read_parquet(L / f"{p}.parquet"); q = dict(rows=len(x), dup=int(x.duplicated(["d", "k"]).sum()), zero=int((x.c <= 0).sum()), wk=int((x.d.dt.dayofweek > 4).sum()))
+scripts/research/round22/review_picks_commodities/cn_panel.py:14: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = x[(x.c > 0) & (x.d.dt.dayofweek < 5)].drop_duplicates(["d", "k"]).reset_index(drop=True)
+scripts/research/round22/review_picks_commodities/cn_panel.py:13: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = pd.read_parquet(L / f"{p}.parquet"); q = dict(rows=len(x), dup=int(x.duplicated(["d", "k"]).sum()), zero=int((x.c <= 0).sum()), wk=int((x.d.dt.dayofweek > 4).sum()))
+scripts/research/round22/review_picks_commodities/cn_panel.py:14: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = x[(x.c > 0) & (x.d.dt.dayofweek < 5)].drop_duplicates(["d", "k"]).reset_index(drop=True)
+scripts/research/round22/review_picks_commodities/cn_panel.py:13: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = pd.read_parquet(L / f"{p}.parquet"); q = dict(rows=len(x), dup=int(x.duplicated(["d", "k"]).sum()), zero=int((x.c <= 0).sum()), wk=int((x.d.dt.dayofweek > 4).sum()))
+scripts/research/round22/review_picks_commodities/cn_panel.py:14: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = x[(x.c > 0) & (x.d.dt.dayofweek < 5)].drop_duplicates(["d", "k"]).reset_index(drop=True)
+scripts/research/round22/review_picks_commodities/cn_panel.py:13: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = pd.read_parquet(L / f"{p}.parquet"); q = dict(rows=len(x), dup=int(x.duplicated(["d", "k"]).sum()), zero=int((x.c <= 0).sum()), wk=int((x.d.dt.dayofweek > 4).sum()))
+scripts/research/round22/review_picks_commodities/cn_panel.py:14: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = x[(x.c > 0) & (x.d.dt.dayofweek < 5)].drop_duplicates(["d", "k"]).reset_index(drop=True)
+scripts/research/round22/review_picks_commodities/cn_panel.py:13: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = pd.read_parquet(L / f"{p}.parquet"); q = dict(rows=len(x), dup=int(x.duplicated(["d", "k"]).sum()), zero=int((x.c <= 0).sum()), wk=int((x.d.dt.dayofweek > 4).sum()))
+scripts/research/round22/review_picks_commodities/cn_panel.py:14: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = x[(x.c > 0) & (x.d.dt.dayofweek < 5)].drop_duplicates(["d", "k"]).reset_index(drop=True)
+scripts/research/round22/review_picks_commodities/cn_panel.py:13: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = pd.read_parquet(L / f"{p}.parquet"); q = dict(rows=len(x), dup=int(x.duplicated(["d", "k"]).sum()), zero=int((x.c <= 0).sum()), wk=int((x.d.dt.dayofweek > 4).sum()))
+scripts/research/round22/review_picks_commodities/cn_panel.py:14: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = x[(x.c > 0) & (x.d.dt.dayofweek < 5)].drop_duplicates(["d", "k"]).reset_index(drop=True)
+scripts/research/round22/review_picks_commodities/cn_panel.py:13: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = pd.read_parquet(L / f"{p}.parquet"); q = dict(rows=len(x), dup=int(x.duplicated(["d", "k"]).sum()), zero=int((x.c <= 0).sum()), wk=int((x.d.dt.dayofweek > 4).sum()))
+scripts/research/round22/review_picks_commodities/cn_panel.py:14: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = x[(x.c > 0) & (x.d.dt.dayofweek < 5)].drop_duplicates(["d", "k"]).reset_index(drop=True)
+scripts/research/round22/review_picks_commodities/cn_panel.py:13: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = pd.read_parquet(L / f"{p}.parquet"); q = dict(rows=len(x), dup=int(x.duplicated(["d", "k"]).sum()), zero=int((x.c <= 0).sum()), wk=int((x.d.dt.dayofweek > 4).sum()))
+scripts/research/round22/review_picks_commodities/cn_panel.py:14: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = x[(x.c > 0) & (x.d.dt.dayofweek < 5)].drop_duplicates(["d", "k"]).reset_index(drop=True)
+scripts/research/round22/review_picks_commodities/cn_panel.py:13: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = pd.read_parquet(L / f"{p}.parquet"); q = dict(rows=len(x), dup=int(x.duplicated(["d", "k"]).sum()), zero=int((x.c <= 0).sum()), wk=int((x.d.dt.dayofweek > 4).sum()))
+scripts/research/round22/review_picks_commodities/cn_panel.py:14: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = x[(x.c > 0) & (x.d.dt.dayofweek < 5)].drop_duplicates(["d", "k"]).reset_index(drop=True)
+scripts/research/round22/review_picks_commodities/cn_panel.py:13: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = pd.read_parquet(L / f"{p}.parquet"); q = dict(rows=len(x), dup=int(x.duplicated(["d", "k"]).sum()), zero=int((x.c <= 0).sum()), wk=int((x.d.dt.dayofweek > 4).sum()))
+scripts/research/round22/review_picks_commodities/cn_panel.py:14: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = x[(x.c > 0) & (x.d.dt.dayofweek < 5)].drop_duplicates(["d", "k"]).reset_index(drop=True)
+scripts/research/round22/review_picks_commodities/cn_panel.py:13: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = pd.read_parquet(L / f"{p}.parquet"); q = dict(rows=len(x), dup=int(x.duplicated(["d", "k"]).sum()), zero=int((x.c <= 0).sum()), wk=int((x.d.dt.dayofweek > 4).sum()))
+scripts/research/round22/review_picks_commodities/cn_panel.py:14: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = x[(x.c > 0) & (x.d.dt.dayofweek < 5)].drop_duplicates(["d", "k"]).reset_index(drop=True)
+scripts/research/round22/review_picks_commodities/cn_panel.py:13: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = pd.read_parquet(L / f"{p}.parquet"); q = dict(rows=len(x), dup=int(x.duplicated(["d", "k"]).sum()), zero=int((x.c <= 0).sum()), wk=int((x.d.dt.dayofweek > 4).sum()))
+scripts/research/round22/review_picks_commodities/cn_panel.py:14: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = x[(x.c > 0) & (x.d.dt.dayofweek < 5)].drop_duplicates(["d", "k"]).reset_index(drop=True)
+scripts/research/round22/review_picks_commodities/cn_panel.py:13: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = pd.read_parquet(L / f"{p}.parquet"); q = dict(rows=len(x), dup=int(x.duplicated(["d", "k"]).sum()), zero=int((x.c <= 0).sum()), wk=int((x.d.dt.dayofweek > 4).sum()))
+scripts/research/round22/review_picks_commodities/cn_panel.py:14: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = x[(x.c > 0) & (x.d.dt.dayofweek < 5)].drop_duplicates(["d", "k"]).reset_index(drop=True)
+scripts/research/round22/review_picks_commodities/cn_panel.py:13: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = pd.read_parquet(L / f"{p}.parquet"); q = dict(rows=len(x), dup=int(x.duplicated(["d", "k"]).sum()), zero=int((x.c <= 0).sum()), wk=int((x.d.dt.dayofweek > 4).sum()))
+scripts/research/round22/review_picks_commodities/cn_panel.py:14: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = x[(x.c > 0) & (x.d.dt.dayofweek < 5)].drop_duplicates(["d", "k"]).reset_index(drop=True)
+scripts/research/round22/review_picks_commodities/cn_panel.py:13: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = pd.read_parquet(L / f"{p}.parquet"); q = dict(rows=len(x), dup=int(x.duplicated(["d", "k"]).sum()), zero=int((x.c <= 0).sum()), wk=int((x.d.dt.dayofweek > 4).sum()))
+scripts/research/round22/review_picks_commodities/cn_panel.py:14: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = x[(x.c > 0) & (x.d.dt.dayofweek < 5)].drop_duplicates(["d", "k"]).reset_index(drop=True)
+scripts/research/round22/review_picks_commodities/cn_panel.py:13: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = pd.read_parquet(L / f"{p}.parquet"); q = dict(rows=len(x), dup=int(x.duplicated(["d", "k"]).sum()), zero=int((x.c <= 0).sum()), wk=int((x.d.dt.dayofweek > 4).sum()))
+scripts/research/round22/review_picks_commodities/cn_panel.py:14: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = x[(x.c > 0) & (x.d.dt.dayofweek < 5)].drop_duplicates(["d", "k"]).reset_index(drop=True)
+scripts/research/round22/review_picks_commodities/cn_panel.py:13: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = pd.read_parquet(L / f"{p}.parquet"); q = dict(rows=len(x), dup=int(x.duplicated(["d", "k"]).sum()), zero=int((x.c <= 0).sum()), wk=int((x.d.dt.dayofweek > 4).sum()))
+scripts/research/round22/review_picks_commodities/cn_panel.py:14: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = x[(x.c > 0) & (x.d.dt.dayofweek < 5)].drop_duplicates(["d", "k"]).reset_index(drop=True)
+scripts/research/round22/review_picks_commodities/cn_panel.py:13: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = pd.read_parquet(L / f"{p}.parquet"); q = dict(rows=len(x), dup=int(x.duplicated(["d", "k"]).sum()), zero=int((x.c <= 0).sum()), wk=int((x.d.dt.dayofweek > 4).sum()))
+scripts/research/round22/review_picks_commodities/cn_panel.py:14: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = x[(x.c > 0) & (x.d.dt.dayofweek < 5)].drop_duplicates(["d", "k"]).reset_index(drop=True)
+scripts/research/round22/review_picks_commodities/cn_panel.py:13: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = pd.read_parquet(L / f"{p}.parquet"); q = dict(rows=len(x), dup=int(x.duplicated(["d", "k"]).sum()), zero=int((x.c <= 0).sum()), wk=int((x.d.dt.dayofweek > 4).sum()))
+scripts/research/round22/review_picks_commodities/cn_panel.py:14: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = x[(x.c > 0) & (x.d.dt.dayofweek < 5)].drop_duplicates(["d", "k"]).reset_index(drop=True)
+scripts/research/round22/review_picks_commodities/cn_panel.py:13: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = pd.read_parquet(L / f"{p}.parquet"); q = dict(rows=len(x), dup=int(x.duplicated(["d", "k"]).sum()), zero=int((x.c <= 0).sum()), wk=int((x.d.dt.dayofweek > 4).sum()))
+scripts/research/round22/review_picks_commodities/cn_panel.py:14: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = x[(x.c > 0) & (x.d.dt.dayofweek < 5)].drop_duplicates(["d", "k"]).reset_index(drop=True)
+scripts/research/round22/review_picks_commodities/cn_panel.py:13: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = pd.read_parquet(L / f"{p}.parquet"); q = dict(rows=len(x), dup=int(x.duplicated(["d", "k"]).sum()), zero=int((x.c <= 0).sum()), wk=int((x.d.dt.dayofweek > 4).sum()))
+scripts/research/round22/review_picks_commodities/cn_panel.py:14: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = x[(x.c > 0) & (x.d.dt.dayofweek < 5)].drop_duplicates(["d", "k"]).reset_index(drop=True)
+scripts/research/round22/review_picks_commodities/cn_panel.py:13: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = pd.read_parquet(L / f"{p}.parquet"); q = dict(rows=len(x), dup=int(x.duplicated(["d", "k"]).sum()), zero=int((x.c <= 0).sum()), wk=int((x.d.dt.dayofweek > 4).sum()))
+scripts/research/round22/review_picks_commodities/cn_panel.py:14: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = x[(x.c > 0) & (x.d.dt.dayofweek < 5)].drop_duplicates(["d", "k"]).reset_index(drop=True)
+scripts/research/round22/review_picks_commodities/cn_panel.py:13: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = pd.read_parquet(L / f"{p}.parquet"); q = dict(rows=len(x), dup=int(x.duplicated(["d", "k"]).sum()), zero=int((x.c <= 0).sum()), wk=int((x.d.dt.dayofweek > 4).sum()))
+scripts/research/round22/review_picks_commodities/cn_panel.py:14: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = x[(x.c > 0) & (x.d.dt.dayofweek < 5)].drop_duplicates(["d", "k"]).reset_index(drop=True)
+scripts/research/round22/review_picks_commodities/cn_panel.py:13: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = pd.read_parquet(L / f"{p}.parquet"); q = dict(rows=len(x), dup=int(x.duplicated(["d", "k"]).sum()), zero=int((x.c <= 0).sum()), wk=int((x.d.dt.dayofweek > 4).sum()))
+scripts/research/round22/review_picks_commodities/cn_panel.py:14: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = x[(x.c > 0) & (x.d.dt.dayofweek < 5)].drop_duplicates(["d", "k"]).reset_index(drop=True)
+scripts/research/round22/review_picks_commodities/cn_panel.py:13: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = pd.read_parquet(L / f"{p}.parquet"); q = dict(rows=len(x), dup=int(x.duplicated(["d", "k"]).sum()), zero=int((x.c <= 0).sum()), wk=int((x.d.dt.dayofweek > 4).sum()))
+scripts/research/round22/review_picks_commodities/cn_panel.py:14: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = x[(x.c > 0) & (x.d.dt.dayofweek < 5)].drop_duplicates(["d", "k"]).reset_index(drop=True)
+scripts/research/round22/review_picks_commodities/cn_panel.py:13: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = pd.read_parquet(L / f"{p}.parquet"); q = dict(rows=len(x), dup=int(x.duplicated(["d", "k"]).sum()), zero=int((x.c <= 0).sum()), wk=int((x.d.dt.dayofweek > 4).sum()))
+scripts/research/round22/review_picks_commodities/cn_panel.py:14: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = x[(x.c > 0) & (x.d.dt.dayofweek < 5)].drop_duplicates(["d", "k"]).reset_index(drop=True)
+scripts/research/round22/review_picks_commodities/cn_panel.py:13: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = pd.read_parquet(L / f"{p}.parquet"); q = dict(rows=len(x), dup=int(x.duplicated(["d", "k"]).sum()), zero=int((x.c <= 0).sum()), wk=int((x.d.dt.dayofweek > 4).sum()))
+scripts/research/round22/review_picks_commodities/cn_panel.py:14: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = x[(x.c > 0) & (x.d.dt.dayofweek < 5)].drop_duplicates(["d", "k"]).reset_index(drop=True)
+scripts/research/round22/review_picks_commodities/cn_panel.py:13: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = pd.read_parquet(L / f"{p}.parquet"); q = dict(rows=len(x), dup=int(x.duplicated(["d", "k"]).sum()), zero=int((x.c <= 0).sum()), wk=int((x.d.dt.dayofweek > 4).sum()))
+scripts/research/round22/review_picks_commodities/cn_panel.py:14: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = x[(x.c > 0) & (x.d.dt.dayofweek < 5)].drop_duplicates(["d", "k"]).reset_index(drop=True)
+scripts/research/round22/review_picks_commodities/cn_panel.py:13: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = pd.read_parquet(L / f"{p}.parquet"); q = dict(rows=len(x), dup=int(x.duplicated(["d", "k"]).sum()), zero=int((x.c <= 0).sum()), wk=int((x.d.dt.dayofweek > 4).sum()))
+scripts/research/round22/review_picks_commodities/cn_panel.py:14: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = x[(x.c > 0) & (x.d.dt.dayofweek < 5)].drop_duplicates(["d", "k"]).reset_index(drop=True)
+scripts/research/round22/review_picks_commodities/cn_panel.py:13: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = pd.read_parquet(L / f"{p}.parquet"); q = dict(rows=len(x), dup=int(x.duplicated(["d", "k"]).sum()), zero=int((x.c <= 0).sum()), wk=int((x.d.dt.dayofweek > 4).sum()))
+scripts/research/round22/review_picks_commodities/cn_panel.py:14: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = x[(x.c > 0) & (x.d.dt.dayofweek < 5)].drop_duplicates(["d", "k"]).reset_index(drop=True)
+scripts/research/round22/review_picks_commodities/cn_panel.py:13: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = pd.read_parquet(L / f"{p}.parquet"); q = dict(rows=len(x), dup=int(x.duplicated(["d", "k"]).sum()), zero=int((x.c <= 0).sum()), wk=int((x.d.dt.dayofweek > 4).sum()))
+scripts/research/round22/review_picks_commodities/cn_panel.py:14: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = x[(x.c > 0) & (x.d.dt.dayofweek < 5)].drop_duplicates(["d", "k"]).reset_index(drop=True)
+scripts/research/round22/review_picks_commodities/cn_panel.py:13: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = pd.read_parquet(L / f"{p}.parquet"); q = dict(rows=len(x), dup=int(x.duplicated(["d", "k"]).sum()), zero=int((x.c <= 0).sum()), wk=int((x.d.dt.dayofweek > 4).sum()))
+scripts/research/round22/review_picks_commodities/cn_panel.py:14: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = x[(x.c > 0) & (x.d.dt.dayofweek < 5)].drop_duplicates(["d", "k"]).reset_index(drop=True)
+scripts/research/round22/review_picks_commodities/cn_panel.py:13: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = pd.read_parquet(L / f"{p}.parquet"); q = dict(rows=len(x), dup=int(x.duplicated(["d", "k"]).sum()), zero=int((x.c <= 0).sum()), wk=int((x.d.dt.dayofweek > 4).sum()))
+scripts/research/round22/review_picks_commodities/cn_panel.py:14: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = x[(x.c > 0) & (x.d.dt.dayofweek < 5)].drop_duplicates(["d", "k"]).reset_index(drop=True)
+scripts/research/round22/review_picks_commodities/cn_panel.py:13: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = pd.read_parquet(L / f"{p}.parquet"); q = dict(rows=len(x), dup=int(x.duplicated(["d", "k"]).sum()), zero=int((x.c <= 0).sum()), wk=int((x.d.dt.dayofweek > 4).sum()))
+scripts/research/round22/review_picks_commodities/cn_panel.py:14: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = x[(x.c > 0) & (x.d.dt.dayofweek < 5)].drop_duplicates(["d", "k"]).reset_index(drop=True)
+scripts/research/round22/review_picks_commodities/cn_panel.py:13: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = pd.read_parquet(L / f"{p}.parquet"); q = dict(rows=len(x), dup=int(x.duplicated(["d", "k"]).sum()), zero=int((x.c <= 0).sum()), wk=int((x.d.dt.dayofweek > 4).sum()))
+scripts/research/round22/review_picks_commodities/cn_panel.py:14: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = x[(x.c > 0) & (x.d.dt.dayofweek < 5)].drop_duplicates(["d", "k"]).reset_index(drop=True)
+scripts/research/round22/review_picks_commodities/cn_panel.py:13: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = pd.read_parquet(L / f"{p}.parquet"); q = dict(rows=len(x), dup=int(x.duplicated(["d", "k"]).sum()), zero=int((x.c <= 0).sum()), wk=int((x.d.dt.dayofweek > 4).sum()))
+scripts/research/round22/review_picks_commodities/cn_panel.py:14: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = x[(x.c > 0) & (x.d.dt.dayofweek < 5)].drop_duplicates(["d", "k"]).reset_index(drop=True)
+scripts/research/round22/review_picks_commodities/cn_panel.py:13: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = pd.read_parquet(L / f"{p}.parquet"); q = dict(rows=len(x), dup=int(x.duplicated(["d", "k"]).sum()), zero=int((x.c <= 0).sum()), wk=int((x.d.dt.dayofweek > 4).sum()))
+scripts/research/round22/review_picks_commodities/cn_panel.py:14: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = x[(x.c > 0) & (x.d.dt.dayofweek < 5)].drop_duplicates(["d", "k"]).reset_index(drop=True)
+scripts/research/round22/review_picks_commodities/cn_panel.py:13: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = pd.read_parquet(L / f"{p}.parquet"); q = dict(rows=len(x), dup=int(x.duplicated(["d", "k"]).sum()), zero=int((x.c <= 0).sum()), wk=int((x.d.dt.dayofweek > 4).sum()))
+scripts/research/round22/review_picks_commodities/cn_panel.py:14: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = x[(x.c > 0) & (x.d.dt.dayofweek < 5)].drop_duplicates(["d", "k"]).reset_index(drop=True)
+scripts/research/round22/review_picks_commodities/cn_panel.py:13: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = pd.read_parquet(L / f"{p}.parquet"); q = dict(rows=len(x), dup=int(x.duplicated(["d", "k"]).sum()), zero=int((x.c <= 0).sum()), wk=int((x.d.dt.dayofweek > 4).sum()))
+scripts/research/round22/review_picks_commodities/cn_panel.py:14: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = x[(x.c > 0) & (x.d.dt.dayofweek < 5)].drop_duplicates(["d", "k"]).reset_index(drop=True)
+scripts/research/round22/review_picks_commodities/cn_panel.py:13: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = pd.read_parquet(L / f"{p}.parquet"); q = dict(rows=len(x), dup=int(x.duplicated(["d", "k"]).sum()), zero=int((x.c <= 0).sum()), wk=int((x.d.dt.dayofweek > 4).sum()))
+scripts/research/round22/review_picks_commodities/cn_panel.py:14: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = x[(x.c > 0) & (x.d.dt.dayofweek < 5)].drop_duplicates(["d", "k"]).reset_index(drop=True)
+scripts/research/round22/review_picks_commodities/cn_panel.py:13: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = pd.read_parquet(L / f"{p}.parquet"); q = dict(rows=len(x), dup=int(x.duplicated(["d", "k"]).sum()), zero=int((x.c <= 0).sum()), wk=int((x.d.dt.dayofweek > 4).sum()))
+scripts/research/round22/review_picks_commodities/cn_panel.py:14: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = x[(x.c > 0) & (x.d.dt.dayofweek < 5)].drop_duplicates(["d", "k"]).reset_index(drop=True)
+scripts/research/round22/review_picks_commodities/cn_panel.py:13: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = pd.read_parquet(L / f"{p}.parquet"); q = dict(rows=len(x), dup=int(x.duplicated(["d", "k"]).sum()), zero=int((x.c <= 0).sum()), wk=int((x.d.dt.dayofweek > 4).sum()))
+scripts/research/round22/review_picks_commodities/cn_panel.py:14: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = x[(x.c > 0) & (x.d.dt.dayofweek < 5)].drop_duplicates(["d", "k"]).reset_index(drop=True)
+scripts/research/round22/review_picks_commodities/cn_panel.py:13: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = pd.read_parquet(L / f"{p}.parquet"); q = dict(rows=len(x), dup=int(x.duplicated(["d", "k"]).sum()), zero=int((x.c <= 0).sum()), wk=int((x.d.dt.dayofweek > 4).sum()))
+scripts/research/round22/review_picks_commodities/cn_panel.py:14: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = x[(x.c > 0) & (x.d.dt.dayofweek < 5)].drop_duplicates(["d", "k"]).reset_index(drop=True)
+scripts/research/round22/review_picks_commodities/cn_panel.py:13: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = pd.read_parquet(L / f"{p}.parquet"); q = dict(rows=len(x), dup=int(x.duplicated(["d", "k"]).sum()), zero=int((x.c <= 0).sum()), wk=int((x.d.dt.dayofweek > 4).sum()))
+scripts/research/round22/review_picks_commodities/cn_panel.py:14: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = x[(x.c > 0) & (x.d.dt.dayofweek < 5)].drop_duplicates(["d", "k"]).reset_index(drop=True)
+scripts/research/round22/review_picks_commodities/cn_panel.py:13: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = pd.read_parquet(L / f"{p}.parquet"); q = dict(rows=len(x), dup=int(x.duplicated(["d", "k"]).sum()), zero=int((x.c <= 0).sum()), wk=int((x.d.dt.dayofweek > 4).sum()))
+scripts/research/round22/review_picks_commodities/cn_panel.py:14: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = x[(x.c > 0) & (x.d.dt.dayofweek < 5)].drop_duplicates(["d", "k"]).reset_index(drop=True)
+scripts/research/round22/review_picks_commodities/cn_panel.py:13: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = pd.read_parquet(L / f"{p}.parquet"); q = dict(rows=len(x), dup=int(x.duplicated(["d", "k"]).sum()), zero=int((x.c <= 0).sum()), wk=int((x.d.dt.dayofweek > 4).sum()))
+scripts/research/round22/review_picks_commodities/cn_panel.py:14: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  x = x[(x.c > 0) & (x.d.dt.dayofweek < 5)].drop_duplicates(["d", "k"]).reset_index(drop=True)
+62 products; dup 0 zero 0 weekend 0
+{'2026-12-24': 61, '2022-12-30': 1}
+{'A': [1.0, 1.0], 'AG': [1.0, 1.0], 'AL': [5.0, 5.0], 'AO': [1.0, 1.0], 'AP': [1.0, 1.0], 'AU': [0.05, 0.02], 'BR': [5.0, 5.0], 'BU': [2.0, 1.0], 'C': [1.0, 1.0], 'CF': [5.0, 5.0], 'CJ': [5.0, 5.0], 'CS': [1.0, 1.0], 'CU': [10.0, 10.0], 'CY': [5.0, 5.0], 'EB': [1.0, 1.0], 'EG': [1.0, 1.0], 'FB': [0.05, 0.5], 'FG': [1.0, 1.0], 'FU': [1.0, 1.0], 'HC': [1.0, 1.0], 'I': [0.5, 0.5], 'J': [0.5, 0.5], 'JD': [1.0, 1.0], 'JM': [0.5, 0.5], 'L': [5.0, 1.0], 'LC': [10.0, 20.0], 'LH': [5.0, 5.0], 'LU': [1.0, 1.0], 'M': [1.0, 1.0], 'MA': [1.0, 1.0], 'NI': [10.0, 10.0], 'NR': [5.0, 5.0], 'OI': [1.0, 1.0], 'P': [2.0, 1.0], 'PB': [5.0, 5.0], 'PF': [2.0, 2.0], 'PG': [1.0, 1.0], 'PK': [2.0, 2.0], 'PP': [1.0, 1.0], 'PS': [5.0, 5.0], 'PX': [2.0, 2.0], 'RB': [1.0, 1.0], 'RM': [1.0, 1.0], 'RR': [1.0, 1.0], 'RU': [5.0, 5.0], 'SA': [1.0, 1.0], 'SC': [0.1, 0.1], 'SF': [2.0, 2.0], 'SH': [1.0, 1.0], 'SI': [5.0, 5.0], 'SM': [2.0, 2.0], 'SN': [10.0, 10.0], 'SP': [2.0, 2.0], 'SR': [1.0, 1.0], 'SS': [5.0, 5.0], 'TA': [2.0, 2.0], 'UR': [1.0, 1.0], 'V': [5.0, 1.0], 'WR': [1.0, 1.0], 'Y': [2.0, 1.0], 'ZC': [0.2, 0.2], 'ZN': [5.0, 5.0]}
+{'JM': 0.126, 'AU': 0.132, 'PG': 0.136, 'AG': 0.138, 'ZC': 0.14, 'LU': 0.141, 'HC': 0.148, 'WR': 0.15, 'SC': 0.153, 'FB': 0.158, 'NI': 0.17, 'FU': 0.238}
+days by year {2017: 22, 2018: 243, 2019: 243, 2020: 243, 2021: 243, 2022: 242, 2023: 242, 2024: 242, 2025: 243, 2026: 237}
+flat share {2017: 0.045, 2018: 0.047, 2019: 0.039, 2020: 0.025, 2021: 0.014, 2022: 0.022, 2023: 0.019, 2024: 0.021, 2025: 0.028, 2026: 0.024}

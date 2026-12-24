@@ -1,0 +1,10 @@
+"""One account for Filing Drift (first auction, reviewer's repaired returns) and Overlooked Results: each keeps its own slot size, both are cut in proportion on evenings when together they would need more than all the money. Hedge: short IWM for the invested part."""
+from checks import fdc
+from final import *
+z = np.load(W / "final_roll.npz"); x, i = z["x"], z["i"]; g = np.load(RS / "round21/filing_drift_2/data/grid_qo_print.npz"); F, fi = fdc["fast"], np.nan_to_num(g["inv"].astype("f8")); print("invested: Filing Drift %.2f, ours %.2f, both over 100%% on %.0f%% of evenings" % (fi[a6:].mean(), i[a6:].mean(), 100 * ((fi + i)[a6:] > 1).mean()))
+def pot(x, i, F, fi, cap=1.):
+    s = np.minimum(1, cap / np.maximum(fi + i, 1e-9)); s = np.r_[1, s[:-1]]; ex = (x - (1 - np.r_[0, i[:-1]]) * TB) + (F - (1 - np.r_[0, fi[:-1]]) * TB); tot = np.r_[0, (fi + i)[:-1]] * s; return ex * s + (1 - tot) * TB - .008 * np.abs(np.diff(s, prepend=1)), tot
+line("Filing Drift alone", F, fi); line("ours alone", x, i); p, t = pot(x, i, F, fi); p[:a6] = 0; line("one pot, at most 100% invested", p, t); h = p - t * IWM - .00005 * np.abs(np.diff(t, prepend=0)) - t * .005 / 252; line("  hedged with IWM", h)
+v = lambda s: (100 * s[a6:].std() * 252 ** .5).round(1); print("vol: Filing Drift %.1f, pot %.1f, pot hedged %.1f, Filing Drift hedged %.1f" % (v(F), v(p), v(h), v(fdc["fast_hedged"]))); k = fdc["fast_hedged"][a6:].std() / h[a6:].std(); line("  hedged pot at Filing Drift's hedged swings", TB + (h - TB) * k)
+d = pd.DatetimeIndex(days[a6:]); s = pd.Series(h[a6:], d); q = lambda f: ((1 + s).groupby(f).prod() - 1); print("hedged pot: green days %.0f weeks %.0f months %.0f, worst month %.1f" % (100 * (s > 0).mean(), 100 * (q(d.to_period("W")) > 0).mean(), 100 * (q(d.to_period("M")) > 0).mean(), 100 * q(d.to_period("M")).min()))
+for n, s in (("overlooked_results", x), ("overlooked_results_hedged", hedged(x, i)), ("one_pot_filing_drift_overlooked", p), ("one_pot_filing_drift_overlooked_hedged", h)): pd.DataFrame({"date": days[a6:], "ret": s[a6:].round(7)}).to_csv(ME / f"returns_{n}.csv", index=False)

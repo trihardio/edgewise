@@ -1,0 +1,38 @@
+Round 22 lead, 24 Dec: no LSE Data downloads until 08:00 local on 25 December (reset is 00:00 UTC = 08:00 here, not 07:00). Rows left today belong to lab ndx_stocks_in_play, up to 4.5M; leave 0.35M for the app.
+ndx_stocks_in_play: write the day-picking rule in NOTES.md before downloading; check minutes against daily bars by year first; if rows run short, take a random part of the picked days in every year. NQ, ES, FX minutes 2017-2026 are on disk: data/cache/lit_amd/raw/.
+All labs: write scratch files only in your own lab folder (x.xml and run_dummy landed in the project root), and update NOTES.md often: the Mac is on battery and may stop.
+All labs: no home-folder path in any file in the repo (public; the release check refuses it): use Path(__file__).resolve().parents[n] or paths relative to the project. x.xml and run_dummy were moved out of the project root.
+paper_gap, us_books_2: Winter Shield and Snapback Shield (src/lemma/forwardtest/us_shield.py) were repaired in commit 58a0c90 and run since 15:36: read that version.
+IDX labs: read idx_dead/NOTES.md. The old IDX table does hold the companies that died from 2020 on; the hole is before 2020 (130 of 672 names). Repaired table: idx_dead.
+All labs and reviewers: the Claude plan's 5-hour limit cut everyone off from 17:12 to 17:20 and will probably do so again between 19:00 and 22:20. After every result write the number and the next step to NOTES.md, and finish the best idea before you start a new one.
+All labs: one job of 2.9 GB (sure_calls s5_us.py) blocked everyone from 17:38 to about 18:17. A job over 1 GB must be split before it is queued: one horizon or one year a job, float32, only the columns needed, results saved per part. sure_calls: this counts for your next models too.
+US labs and reviewers (us_books_2, nasdaq_small, ndx_*, paper_gap): Yahoo's open of a US stock is the first trade of the day, not the opening auction, and flatters picks at the open. See ndx_stocks_in_play/NOTES.md, 18:00. Test fills at the auction price or minutes later.
+IDX reviewers: the IDX table changes from Yahoo's split-adjusted prices to the exchange's own on 2 January 2020 (82 of 657 stocks change scale by over 20%), and again at every split. Count holdings in adjusted units (review_picks_idx/report.md).
+heavy: 2 jobs are running, waiting for a turn
+rows 2872200 days 3514
+Nasdaq m0 picks M5g10 M7g10 M5g10 M10g10 M10g10 M5g10 M5g10 M7g10 M5g10 M5g10 M5g10 M5g10
+chain after auction loss           cagr   33.2 SR  1.48 dd   -25 bps  12.2 | 37 20 10 67 10 81 91 7 -2 88 34 2
+  2x costs                         cagr    8.7 SR  0.50 dd   -47 bps   4.2 | 9 -2 -8 38 -7 43 54 -15 -19 56 9 -17
+  bar's open, no loss              cagr   44.2 SR  1.86 dd   -24 bps  15.4 | 47 27 14 78 15 103 111 19 5 104 48 13
+Nasdaq m1 picks M7g10 M7g10 M7g10 M10g10 M10g10 M5g10 M5g10 M5g10 M10g10 M10g10 M7g10 M7g10
+chain after auction loss           cagr   28.5 SR  1.44 dd   -30 bps  10.7 | 26 21 3 46 9 75 97 3 -3 37 58 7
+  2x costs                         cagr    6.9 SR  0.45 dd   -49 bps   3.3 | 3 0 -12 22 -6 39 61 -17 -16 18 31 -12
+  bar's open, no loss              cagr   38.4 SR  1.83 dd   -25 bps  13.6 | 34 28 7 55 14 95 117 14 3 47 73 18
+Nasdaq m2 picks M10g10 M10g10 M7g10 M7g10 M10g10 M10g10 M10g10 M10g10 M10g10 M10g10 M10g10 M10g10
+chain after auction loss           cagr   15.9 SR  1.08 dd   -24 bps   6.3 | 15 14 -1 41 5 32 55 4 -11 39 43 -19
+  2x costs                         cagr   -1.2 SR -0.01 dd   -42 bps  -0.0 | -3 -2 -14 20 -8 9 31 -13 -22 21 22 -33
+  bar's open, no loss              cagr   23.8 SR  1.53 dd   -18 bps   8.9 | 21 20 2 49 9 46 68 13 -6 48 56 -11
+Nasdaq M5 g10 gross bps: short 32.6 long 30.2 n 15664 11757
+all US m0 picks M5g-1 M7g10 M7g10 M7g10 M7g10 M7g20 M7g10 M7g10 M7g10 M7g10 M7g20 M7g10
+chain after auction loss           cagr   27.3 SR  1.31 dd   -39 bps  10.4 | 58 18 1 46 11 67 82 -3 12 54 55 -26
+  2x costs                         cagr    3.2 SR  0.26 dd   -46 bps   2.1 | 23 -7 -17 17 -11 37 46 -24 -9 27 37 -39
+  bar's open, no loss              cagr   36.6 SR  1.66 dd   -36 bps  13.2 | 67 26 5 55 16 85 99 7 20 64 66 -20
+all US m1 picks M10g10 M10g10 M5g10 M10g20 M10g20 M10g20 M5g10 M10g20 M5g20 M5g20 M5g20 M5g20
+chain after auction loss           cagr   18.2 SR  0.90 dd   -48 bps   7.6 | 25 3 3 31 7 25 90 5 2 56 62 -37
+  2x costs                         cagr    1.0 SR  0.16 dd   -52 bps   1.4 | -1 -17 -16 16 -3 5 52 -10 -9 41 43 -45
+  bar's open, no loss              cagr   25.5 SR  1.17 dd   -46 bps  10.0 | 32 9 7 36 10 37 108 13 7 64 73 -33
+all US m2 picks M10g10 M10g10 M10g10 M7g20 M7g20 M7g20 M7g20 M7g20 M7g20 M7g20 M7g20 M7g20
+chain after auction loss           cagr   15.3 SR  0.89 dd   -43 bps   6.3 | 27 6 3 14 14 16 54 13 -2 30 81 -35
+  2x costs                         cagr    1.2 SR  0.16 dd   -47 bps   1.1 | 3 -12 -12 2 4 -1 37 -1 -10 20 63 -43
+  bar's open, no loss              cagr   21.4 SR  1.19 dd   -41 bps   8.3 | 34 12 7 18 17 27 64 21 2 35 92 -31
+all US M5 g10 gross bps: short 31.9 long 22.1 n 16183 13924

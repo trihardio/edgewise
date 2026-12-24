@@ -1,6 +1,6 @@
 ---
 type: strategy
-status: backtesting
+status: retired
 market: idx
 symbols: [IDX:BBRI, IDX:BBCA, IDX:BMRI, IDX:TLKM, IDX:ASII]
 timeframe: 1h
@@ -10,6 +10,8 @@ source: claude
 updated: 2026-12-11
 ---
 # IDX Intraday Prior-Day Low Sweep
+
+**Retired on 2026-12-25 (round 22, D-247):** 2026-12-25 (round 22), do not trade: loses 0.14R a trade over its 82 newest trades, and 0.37R at double costs (All IDX, sold by the 5 and 15 day limits of D-064). Was: backtesting
 
 Built 2026-11-26 after Rassam asked for many new IDX intraday strategies, each on its own principle (D-072). Strategy
 Tester: IDX stocks, intraday mode (hourly bars, held at most 15 sessions, out on the first profitable close from

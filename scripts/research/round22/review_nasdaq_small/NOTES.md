@@ -1,0 +1,37 @@
+# Review of nasdaq_small (Overlooked Results, hedged with IWM)
+
+- 24 Dec 23:10. This folder did not exist when this attempt started, although the task said an earlier attempt had left work here.
+  Looked in the project, git, the Trash and the scratch folder: nothing. Everything below is this attempt's own work, from zero.
+- Read before building: the lab's report and notes (needed for the design), round 19's panel maker and round 20's loader (shared data, not this lab's code). Not opened yet: any .py of nasdaq_small.
+- Blind design, fixed about 23:20 before any result: events from the raw 8-K files (item 2.02, no amendments, first session whose 9:30 New York open is after acceptance);
+  company value = last printed raw price x share count on the last report cover filed before that session, corrected for splits since the cover; $40-300m, price $2+;
+  half-spread by Abdi-Ranaldo on Yahoo highs and lows over 60 sessions, floor = median of the size half over the previous 250 sessions; jump measured close to close, both closes really printed.
+  Ranking: my own 14 price and volume facts, ridge lambda 1, targets 21 and 42 sessions minus IWM standardised by quarter in training only, fitted each January on closed windows;
+  score ranked against the jumps of the previous 250 sessions. Entry: first printed close after the jump session. 72 versions (cap 150/300, jump 5/8%, rank .5/.7/.8, slots 20/30, hold 21/42/63).
+  Ends: a deal sells at the last print, an unexplained end loses half; sensitivity to both. Signal R (guidance) left out of the blind version: the lab says it adds nothing.
+- 23:37 `build.py` (59,110 releases, 32,920 in the band) and `run1.py` done, BLIND result 2016-26, next close, own ranking, 72 versions, five best each January: plain 16.5% a year, Sharpe 1.18, fall 26%; hedged 13.1%, Sharpe 1.22, fall 12%
+  (years -9 8 21 10 17 14 19 25 20 7 17). 2x costs: 8.8 / 5.5%. All 72 versions positive, median 17.1 / 10.9%. All jumps 2.2% over IWM in 21 sessions, median 0.1%; best third by rank 4.3%, worst third 0.5%. So the claim's size is confirmed before opening the lab's code.
+- Next: open the lab's code, same book with its events and scores in my simulator, explain gaps, fills without a print, ends, prices of the winners, luck, fresh years 2005-09.
+- 23:36 `fresh.py`, years no lab looked at (2005 to Nov 2009, companies still alive in Dec 2009, judged against the other releases of the same quarter and size): jumps over 5% at $40-150m +2.6% in 21 sessions (t 3.0, n 352), +3.6% in 42, +5.2% in 63 (t 3.0);
+  $150-300m +0.8% (t 1.2); $300m-1bn +0.3%; every year 2005-09 positive over IWM. The idea survives where nobody had looked, but only below $150m.
+- Read the lab's code (fills, lib22, book22, final, jr, ml1, k8_tab, hs). No look-ahead seen: training windows closed, quarter z-scores in training only, spread medians from the past, share counts by filing date. Differences from mine: it sells at the last known price even on a day without a print;
+  share counts are not corrected for splits since the cover; missing spreads cost 1.5x the median; end losses repaired by 8-K, proxy and delisting forms.
+- 23:38 `run2.py`: lab's file rebuilt from its own grid 1.000 correlation, 14.2% hedged. Its events and scores in my simulator, earnings jumps only: 16.3% plain, 12.9% hedged, Sharpe 1.38, fall 12% (lab's own figure for that form 17.7 / 14.1). With value corrected for splits 18.5 / 14.3. One session later 16.5 / 12.1. 2x costs 12.9 / 7.9.
+  Over bills, IWM and SPY +12.7% a year (t 4.4), no market left in it. Blind book against lab: correlation 0.67 plain, 0.55 hedged.
+  OPEN DOUBT: only 3 of 1,855 purchases ended while held, and SEC-priced (dead) names earned 0.2% a trade against 6.0% for Yahoo names (107 against 1,748). Are companies that die missing from the table? 408 of its 6,050 jumps are not in mine: why?
+- 23:41 `run3.py`: MAIN DOUBT. Yahoo-priced companies in the table never stop trading before 2024 (0.0% of releases; the Yahoo copy holds only names alive in 2024). Every company that died before 2024 is priced from SEC fails-to-deliver prints, which exist on about half the days,
+  and both the lab and I drop a release when the jump day has no print. Jumps 2013-26 over IWM in 21/42/63 sessions: Yahoo names 2.4/3.4/3.7%, SEC names 1.1/0.15/-1.2%. The lab bought 107 SEC names in 1,855 purchases (6%).
+  Next: how many dead companies' releases are lost, does the lab's ranking see the price source (missing volume, share of days with a print), and a book that takes them in.
+- 23:42 `run4.py`: CONFIRMED SURVIVOR BIAS. 2016-23: companies priced from SEC prints are 33% of all releases in the band, 16% of the ones with a print on the day, about 8% of the lab's purchases (4% to 17% a year). The lab's ranking also puts them low (22% of them above 0.7 against 39% of the Yahoo names).
+  Their jumps earned -0.7% over IWM in 42 sessions against +4.6% for Yahoo names. So the claim mostly buys companies known to be alive in 2024.
+  Repair (`build2.py`, `run5.py`): dead companies enter with the jump from the last print (up to 5 sessions before) to the first print on or after the day (up to 3), bought at the next print, sold at the first print after the holding time; ranking without any fact that shows the price source;
+  control: Yahoo names seen through the same patchy prints, to see how much of the gap is only noise. Clean years for comparison: 2025 and 2026, when the Yahoo copy also holds companies that ended.
+- 23:45 `build2.py`, `run5.py`: jumps over 5%, 2013-23, over IWM in 21/42/63 sessions: Yahoo names 2.6/4.0/4.3%, the same names through patchy prints 1.8/2.3/2.4%, dead (SEC) names 1.0/0.6/-0.5%, both together 2.1/2.9/2.7%. So about a third of the gap is noise from patchy prints, the rest is real. 2025-26 (whole table): 1.8/2.5/1.9%.
+  Book with the dead in: ranking with volume 15.3% plain, 9.7% hedged (Sharpe 0.98, fall 15%); ranking on closes only 12.6 / 5.2% (0.47). Hedged 2x costs about zero for the second.
+  Next (`run6.py`): the lab's own 145 facts as ranking with the dead in, 2x costs, luck; coverage of the table by public float.
+- 23:52 `run6.py`, ranking on the lab's own facts, choice as in the lab (on plain Sharpe): with the dead companies in 13.5% plain, 10.8% hedged, Sharpe 1.32, fall 10% (years -6 22 -1 5 8 15 14 25 27 5 9); 2x costs 10.5 / 5.0; one session later 12.6 / 7.8; $1m+ a day 4.6 / 3.3.
+  Same code, Yahoo names only 14.6 / 11.7 (1.56); prints on the day only, as the lab, 14.2 / 9.7. Dead names bought: 247 of 2,075, -3.4% a trade; Yahoo names +5.2%. The table itself is complete: 98-99% of companies with a $40-250m float that file earnings releases are in it, but only half of them have Yahoo prices in 2016.
+  My repair still sees only about half of the dead companies' releases. `run7.py`: weight them up to their true share, luck checks on the repaired book, price audit of the purchases against SEC prints.
+- 23:56 `run7.py`: price audit of 1,748 Yahoo purchases clean (raw closes and SEC prints agree; the few scale differences are reused tickers). Dead weighted to their true share (36% of jumps 2016-23), 10 draws: 13.5% plain, 10.0% hedged, Sharpe 1.15, fall 16%.
+  Luck on the repaired book, 15 runs each: shuffled ranks hedged mean 3.6, best 8.0%; random releases mean -3.1, best 4.4%. VERDICT: WEAKER. Next: `last.py` (returns files, green days, sameness), report.md, hand in.
+- 23:59 report.md and both corrected returns files written. DONE: WEAKER, 10.8% hedged (weighted 10.0%).

@@ -1,0 +1,67 @@
+Round 22 lead, 24 Dec: no LSE Data downloads until 08:00 local on 25 December (reset is 00:00 UTC = 08:00 here, not 07:00). Rows left today belong to lab ndx_stocks_in_play, up to 4.5M; leave 0.35M for the app.
+ndx_stocks_in_play: write the day-picking rule in NOTES.md before downloading; check minutes against daily bars by year first; if rows run short, take a random part of the picked days in every year. NQ, ES, FX minutes 2017-2026 are on disk: data/cache/lit_amd/raw/.
+All labs: write scratch files only in your own lab folder (x.xml and run_dummy landed in the project root), and update NOTES.md often: the Mac is on battery and may stop.
+All labs: no home-folder path in any file in the repo (public; the release check refuses it): use Path(__file__).resolve().parents[n] or paths relative to the project. x.xml and run_dummy were moved out of the project root.
+paper_gap, us_books_2: Winter Shield and Snapback Shield (src/lemma/forwardtest/us_shield.py) were repaired in commit 58a0c90 and run since 15:36: read that version.
+IDX labs: read idx_dead/NOTES.md. The old IDX table does hold the companies that died from 2020 on; the hole is before 2020 (130 of 672 names). Repaired table: idx_dead.
+All labs and reviewers: the Claude plan's 5-hour limit cut everyone off from 17:12 to 17:20 and will probably do so again between 19:00 and 22:20. After every result write the number and the next step to NOTES.md, and finish the best idea before you start a new one.
+All labs: one job of 2.9 GB (sure_calls s5_us.py) blocked everyone from 17:38 to about 18:17. A job over 1 GB must be split before it is queued: one horizon or one year a job, float32, only the columns needed, results saved per part. sure_calls: this counts for your next models too.
+US labs and reviewers (us_books_2, nasdaq_small, ndx_*, paper_gap): Yahoo's open of a US stock is the first trade of the day, not the opening auction, and flatters picks at the open. See ndx_stocks_in_play/NOTES.md, 18:00. Test fills at the auction price or minutes later.
+IDX reviewers: the IDX table changes from Yahoo's split-adjusted prices to the exchange's own on 2 January 2020 (82 of 657 stocks change scale by over 20%), and again at every split. Count holdings in adjusted units (review_picks_idx/report.md).
+heavy: 2 jobs are running, waiting for a turn
+same raw as lab 1.0 2902276 2902276 2902276
+FFAI 2021-02-02 00:00:00 183936.0 0.008333334 1226.24 [150.0]
+HUBC 2026-06-04 00:00:00 6500.0 101.0 1910.0 [20.0, 1.0]
+FCEL 2014-03-10 00:00:00 16977.6 7.01 838.8 [144.0, 1.0]
+FRMM 2021-04-13 00:00:00 45524.0 23.1 45524.0 [1.0]
+MULN NaT nan nan nan []
+NVDA 2013-01-02 00:00:00 239.24 11.98 1224.4 [0.02500000037252903, 0.10000000149011612, 1.0]
+TSLA 2013-02-06 00:00:00 489.88 34.38 2238.75 [0.06700000166893005, 0.3330000042915344, 1.0]
+raw>800 stock-days 41973
+          n            mx         y0         y1     nq
+sym                                                   
+LGMK     36  1.282500e+07 2020-12-21 2021-03-12  False
+NVVE      1  5.063040e+06 2020-12-22 2020-12-22  False
+HIND     20  1.800900e+06 2021-01-21 2021-02-18   True
+GPUS     65  1.406698e+06 2020-11-24 2022-04-19  False
+KUST     18  1.336400e+06 2014-09-02 2020-06-30   True
+PARA      7  1.018000e+06 2024-10-10 2024-10-18   True
+SUNE     16  1.005000e+06 2022-10-13 2022-11-03   True
+BRK-A  3361  8.897940e+05 2013-01-02 2026-12-21  False
+VTAK     20  8.683000e+05 2021-06-08 2021-07-06  False
+GMBL     14  7.912000e+05 2021-03-01 2021-03-19  False
+ADTX     19  2.609215e+05 2025-03-20 2025-04-15  False
+EVFM     20  2.531250e+05 2022-06-30 2022-07-28  False
+SCPX     45  1.013600e+05 2020-07-20 2021-03-10  False
+APDN     30  8.745000e+04 2022-08-05 2024-09-17  False
+VIVS     31  6.120000e+04 2013-11-15 2014-01-31   True
+FRMM     10  4.552400e+04 2021-04-13 2021-04-26   True
+SPRB     11  2.581875e+04 2022-01-03 2022-01-18   True
+SEEL     20  2.246400e+04 2021-03-15 2021-04-12  False
+TTOO     13  1.895000e+04 2021-02-08 2021-02-25  False
+DBGI     11  1.865625e+04 2021-07-09 2021-07-23   True
+NHP     519  1.750000e+04 2015-06-17 2018-01-31   True
+ZSTK     29  1.341600e+04 2021-08-04 2021-09-14   True
+PIXY     19  1.240200e+04 2022-09-12 2022-10-06  False
+GOEV    163  1.012000e+04 2020-12-10 2022-08-12  False
+NVR    2590  9.924400e+03 2014-01-30 2026-12-21  False
+YARW      5  9.108000e+03 2021-02-17 2021-02-23   True
+OTRK     45  7.228800e+03 2020-08-21 2021-03-29  False
+CIVI     96  6.831417e+03 2014-04-17 2015-03-04  False
+SEB     176  5.958890e+03 2025-12-04 2026-12-07  False
+VRM     278  5.909600e+03 2020-07-22 2021-12-09   True
+BKNG   3236  5.815920e+03 2013-05-16 2026-04-02   True
+AZO    2060  4.354540e+03 2016-03-24 2026-12-21  False
+BIOL     18  3.750000e+03 2021-01-21 2021-02-16  False
+AMZN   1382  3.731410e+03 2016-09-23 2022-06-03   True
+CMG    1164  3.427610e+03 2019-07-30 2024-06-25  False
+BLUE   1106  3.018782e+03 2014-12-10 2020-08-04  False
+GOOG   1647  3.014180e+03 2013-02-20 2022-07-15   True
+GOOGL  1718  2.996770e+03 2013-02-20 2022-07-15   True
+TPL     768  2.715060e+03 2021-03-09 2025-12-22  False
+RGLS     16  2.649600e+03 2014-10-31 2014-11-21  False
+MELI   1606  2.613630e+03 2020-05-20 2026-12-21   True
+DNMR    107  2.571600e+03 2021-01-21 2021-07-07  False
+NKLA     91  2.391900e+03 2020-05-13 2021-01-28  False
+FCNCA  1070  2.382500e+03 2021-03-19 2026-12-21   True
+FICO    815  2.382400e+03 2023-06-13 2026-10-26  False

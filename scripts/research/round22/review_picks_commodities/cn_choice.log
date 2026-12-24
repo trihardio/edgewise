@@ -1,0 +1,15 @@
+West alone, 2x costs {'trend 21': -0.66, 'trend 63': -0.46, 'trend 126': -0.31, 'trend 252': 0.06, 'trend 252 over risk': 0.17, 'trend 126 over risk': -0.25, 'trend 252 less 21': 0.01, 'near high 252': 0.1, 'near high 252 over risk': 0.11, 'average 20 100': -0.21, 'average 50 200': -0.19, 'channel 63': -0.33, 'channel 126': -0.24, 'channel 252': 0.06, 'skew 126': -0.2, 'skew 252': -0.23, 'calm 63': -0.33, 'calm 252': -0.23, 'reversal 5': -2.27, 'reversal 21': -1.41, 'value 3y': -0.51, 'value 5y': -0.6, 'season': -0.43, 'carry 21': -0.01, 'carry 63': 0.1, 'carry 252': 0.09, 'front against next 63': -0.35, 'front against next 126': -0.21, 'front against next 252': 0.17}
+CHINA {'cagr': np.float64(5.05), 'sr': 0.89, 'vol': np.float64(5.7), 'dd': np.float64(9.9), 'nobest': 0.65} 19 -3 20 14 21 3 22 6 23 -6 24 5 25 6 26 10 turn 7.2
+{2019: ['trend 252 over risk', 'near high 252 over risk', 'carry 252', 'channel 252', 'near high 252', 'trend 252'], 2022: ['trend 252 over risk', 'near high 252 over risk', 'near high 252', 'carry 252', 'carry 63', 'channel 252'], 2026: ['front against next 252', 'trend 252 over risk', 'near high 252 over risk', 'near high 252', 'carry 63', 'carry 252']}
+  2x costs               {'cagr': np.float64(4.28), 'sr': 0.76, 'vol': np.float64(5.7), 'dd': np.float64(11.0), 'nobest': 0.52} 19 -3 20 14 21 2 22 6 23 -6 24 5 25 5 26 10
+  filled 5 days later    {'cagr': np.float64(4.84), 'sr': 0.86, 'vol': np.float64(5.7), 'dd': np.float64(9.6), 'nobest': 0.63} 19 -3 20 14 21 2 22 7 23 -5 24 5 25 6 26 10
+  filled 20 days later   {'cagr': np.float64(3.81), 'sr': 0.69, 'vol': np.float64(5.7), 'dd': np.float64(10.7), 'nobest': 0.5} 19 -3 20 11 21 0 22 8 23 -5 24 4 25 5 26 9
+  best tenth             {'cagr': np.float64(4.62), 'sr': 0.82, 'vol': np.float64(5.7), 'dd': np.float64(10.0), 'nobest': 0.6} 19 -3 20 13 21 3 22 5 23 -5 24 6 25 8 26 7
+  all above zero         {'cagr': np.float64(5.05), 'sr': 0.89, 'vol': np.float64(5.7), 'dd': np.float64(9.9), 'nobest': 0.65} 19 -3 20 14 21 3 22 6 23 -6 24 5 25 6 26 10
+  10% risk, cap 4x       {'cagr': np.float64(9.45), 'sr': 0.86, 'vol': np.float64(11.3), 'dd': np.float64(24.4), 'nobest': 0.6} 19 -7 20 31 21 8 22 13 23 -17 24 12 25 16 26 18
+lab file ({'cagr': np.float64(4.63), 'sr': 0.8, 'vol': np.float64(5.9), 'dd': np.float64(9.9), 'nobest': 0.52}, '19 -4 20 16 21 2 22 7 23 -6 24 4 25 5 26 11') corr 0.96
+buys 0.82 sells 0.06
+gain by product, last five and best five {'FU': -2.1, 'SC': -2.0, 'EG': -1.6, 'SM': -1.4, 'BU': -1.1} {'SI': 3.4, 'I': 3.7, 'FG': 4.0, 'AU': 4.5, 'CJ': 5.1} all 41.8
+without the best five {'cagr': np.float64(2.35), 'sr': 0.44, 'vol': np.float64(5.6), 'dd': np.float64(13.9), 'nobest': 0.19}
+wrong products, 100 draws: 50/95/max [-0.23  0.34  0.72] share at least as good 0.0
+late signals, from 2022 on: 50/95/max [0.38 0.68 0.82] real from 2022 0.86

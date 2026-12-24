@@ -1,0 +1,62 @@
+Round 22 lead, 24 Dec: no LSE Data downloads until 08:00 local on 25 December (reset is 00:00 UTC = 08:00 here, not 07:00). Rows left today belong to lab ndx_stocks_in_play, up to 4.5M; leave 0.35M for the app.
+ndx_stocks_in_play: write the day-picking rule in NOTES.md before downloading; check minutes against daily bars by year first; if rows run short, take a random part of the picked days in every year. NQ, ES, FX minutes 2017-2026 are on disk: data/cache/lit_amd/raw/.
+All labs: write scratch files only in your own lab folder (x.xml and run_dummy landed in the project root), and update NOTES.md often: the Mac is on battery and may stop.
+All labs: no home-folder path in any file in the repo (public; the release check refuses it): use Path(__file__).resolve().parents[n] or paths relative to the project. x.xml and run_dummy were moved out of the project root.
+paper_gap, us_books_2: Winter Shield and Snapback Shield (src/lemma/forwardtest/us_shield.py) were repaired in commit 58a0c90 and run since 15:36: read that version.
+IDX labs: read idx_dead/NOTES.md. The old IDX table does hold the companies that died from 2020 on; the hole is before 2020 (130 of 672 names). Repaired table: idx_dead.
+All labs and reviewers: the Claude plan's 5-hour limit cut everyone off from 17:12 to 17:20 and will probably do so again between 19:00 and 22:20. After every result write the number and the next step to NOTES.md, and finish the best idea before you start a new one.
+All labs: one job of 2.9 GB (sure_calls s5_us.py) blocked everyone from 17:38 to about 18:17. A job over 1 GB must be split before it is queued: one horizon or one year a job, float32, only the columns needed, results saved per part. sure_calls: this counts for your next models too.
+US labs and reviewers (us_books_2, nasdaq_small, ndx_*, paper_gap): Yahoo's open of a US stock is the first trade of the day, not the opening auction, and flatters picks at the open. See ndx_stocks_in_play/NOTES.md, 18:00. Test fills at the auction price or minutes later.
+IDX reviewers: the IDX table changes from Yahoo's split-adjusted prices to the exchange's own on 2 January 2020 (82 of 657 stocks change scale by over 20%), and again at every split. Count holdings in adjusted units (review_picks_idx/report.md).
+heavy: 2 jobs are running, waiting for a turn
+ticks a name: max 9287 top counts {16: 52, 9: 51, 14: 51} | last tick second, median 5.5
+candidates 3000 in my panel 3000 with ticks 2988
+largest print: share of the day volume quantiles 10/50/90 % [0.16, 0.381, 0.937] | share of the first six seconds [0.53, 0.82, 0.97] | second [0.32, 0.93, 1.75]
+dollars of the largest print 10/50/90 [139787.0, 776364.0, 8803180.0]
+first tick over 3% from the bar 47
+     d   sym  side            o            h            l            c           pc   first      ax      r        v        asz
+220608  MIDD     1   116.291000   119.638000   116.291000   117.772003   119.629997 147.560 147.560  1.269   287755    637.000
+220914 CMCSA    -1    31.893000    32.529999    31.537001    32.306000    31.358999  34.110  33.990  1.070 33878530 129641.000
+220914  MNST     1    44.764999    45.000000    43.990002    44.465000    44.764999  22.382  22.382  0.500  4387600  40180.000
+260612  HUBC     1   655.000000   680.000000   580.000000   590.000000   650.000000  26.200  26.200  0.040     2290    135.400
+231201 CMCSA    -1    39.597000    39.849998    39.185001    39.560001    39.259998  42.245  42.110  1.067 18111151  62333.000
+240827 RYAAY    -1    44.813999    44.826000    43.305000    43.317001    41.741001 112.000 112.000  2.499  2507497   3047.000
+250804  MNST     1    59.110001    60.470001    59.029999    60.349998    59.020000  29.605  29.555  0.501  6075100  47872.000
+220816  FFAI    -1 25440.000000 25440.000000 21120.000000 22272.000000 26784.000000 399.000 393.000  0.016     2367    328.693
+220816  FCEL     1   151.800003   153.899994   144.899994   147.600006   155.100006   5.060   5.050  0.033   508237  89791.000
+220816   HON     1   198.108994   201.904999   197.753998   201.322006   199.917999 402.320 400.840  2.031  1680575   5724.000
+241213  MNST     1    52.299999    52.849998    52.180000    52.759998    52.919998  26.115  26.130  0.499  4695300  26610.000
+230303  MNST     1    51.099998    51.150002    50.474998    51.005001    51.075001  25.602  25.552  0.501  3823800  33364.000
+230718   HON     1   204.317001   204.772003   201.598999   202.884003   205.770004 413.420 413.660  2.023  3711591   6219.000
+231127 RYAAY     1    46.418999    47.219002    46.226002    47.022999    47.002998 116.000 116.000  2.499  3045781   3455.000
+250903  FRMM    -1    27.299999    27.600000    24.600000    25.200001    26.700001   2.730   2.730  0.100  1749710  25012.000
+240517 CMCSA     1    36.813999    36.917000    36.466999    36.804001    36.897999  39.280  39.360  1.067 14653538 328936.000
+220215  MNST    -1    42.500000    42.564999    40.959999    41.389999    41.285000  21.250  21.250  0.500  7839800  78400.000
+240614   HON     1   204.811005   206.274002   203.634995   206.126007   206.225006 414.380 414.380  2.023  2265317   3316.000
+231012   HON     1   185.199997   185.229996   180.712006   181.819000   185.240005 374.960 374.700  2.025  2442055   5736.000
+221219   HON     1   206.847000   209.882004   205.968002   206.996002   207.322006 418.000 418.440  2.021  3125838   6077.500
+220124 CMCSA    -1    47.384998    47.985001    45.716999    46.925999    46.606998  50.525  50.500  1.066 44367887 192384.000
+220204  PPLI    -1   104.036003   109.483002   103.216003   108.318001   104.028000 126.820 126.820  1.219   437987   1014.000
+   ...   ...   ...          ...          ...          ...          ...          ...     ...     ...    ...      ...        ...
+261130  CBSH     1    51.723999    51.813999    50.888000    51.171001    54.160000  54.270  54.320  1.049  1565951   2343.000
+221123  MNST    -1    51.860001    52.209999    51.724998    51.965000    51.580002  25.932  25.872  0.500  3952000  60344.000
+221229  PPLI     1    35.012001    36.587002    34.544998    36.407001    34.422001  42.680  42.680  1.219  1492178   3288.000
+230410   WDC    -1    27.589001    29.048000    27.580999    28.753000    26.568001  36.490  36.490  1.323 12160619  37296.000
+240116  MNST    -1    59.400002    59.400002    57.950001    58.169998    59.049999  29.688  29.700  0.500  5783100  31224.000
+240116   WDC    -1    39.009998    39.698002    38.466000    39.478001    37.799999  51.590  51.610  1.322 10667084  35161.000
+240712 RYAAY     1    47.595001    48.027000    47.011002    47.811001    48.598999 118.940 118.940  2.499  1867753   1033.000
+230727 RYAAY     1    40.396000    40.972000    40.023998    40.132000    40.888000 101.120 100.940  2.503  1188025   3035.000
+231124 RYAAY     1    46.591000    47.227001    46.451000    47.002998    47.030998 116.430 116.355  2.499  1355957  17496.000
+240124   WDC    -1    44.596001    44.640999    43.620998    43.862000    43.636002  59.050  59.010  1.324 12864587  43499.000
+221018  PPLI     1    42.207001    42.568001    41.119999    41.426998    40.673000  51.360  51.440  1.217  1335780   2036.000
+221128  MNST    -1    51.865002    52.244999    50.834999    50.939999    51.685001  25.965  25.932  0.501  4001400  24880.000
+230117  FLEX    -1    18.862000    18.930000    17.980000    18.018000    18.108000  25.030  25.030  1.327 14472395  33836.000
+240708   HON     1   209.447006   210.772003   208.587006   209.190002   209.792999 424.220 423.740  2.025  1859539   4894.500
+221207  PPLI    -1    39.393002    39.582001    38.277000    38.950001    39.811001  48.020  48.020  1.219  1986482   3232.000
+260421   HON     1   238.070007   240.996002   231.923996   233.057007   240.944000 454.020 453.980  1.907  4667478   8235.000
+220729  MNST     1    49.150002    49.904999    48.930000    49.810001    49.455002  24.629  24.575  0.501  6023200  42272.000
+220825  FCEL    -1   141.600006   141.899994   130.500000   136.500000   132.600006   4.720   4.690  0.033   543400  67624.000
+250813  FRMM    -1   143.550003   174.600006    97.099998   107.000000   102.400002  14.350  14.400  0.100  8811640 132916.000
+230127  COSM    -1     6.820000     7.250000     6.310000     6.540000     6.820000 135.298 136.398 19.838  4943600    200.950
+230127  FLEX     1    18.025999    18.077999    17.596001    17.739000    18.033001  23.900  23.920  1.326  9949979  17684.000
+230127  MNST     1    51.665001    51.990002    51.290001    51.395000    51.955002  25.835  25.835  0.500  3150000  27952.000

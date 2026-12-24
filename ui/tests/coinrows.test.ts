@@ -20,3 +20,13 @@ test('the side and the search narrow the list', () => {
   assert.deepEqual(ids('short', ' aaa '), ['A short'])
   assert.deepEqual(ids(null, 'zzz'), [])
 })
+
+test('the coin ranking comes before the score, and a coin without a place sits in the middle', () => {
+  const at = (place: number) => ({ place, of: 150 })
+  const ranked = [
+    { name: 'Last', price: 100, long: plan(99, 90), short: null, coin_rank: { long: at(140), short: at(11) } },
+    { name: 'None', price: 100, long: plan(99, 50), short: null, coin_rank: null },
+    { name: 'First', price: 100, long: plan(99, 10), short: null, coin_rank: { long: at(2), short: at(149) } },
+  ] as never[]
+  assert.deepEqual(coinRows(ranked, null, '').map((r) => r.c.name), ['First', 'None', 'Last'])
+})

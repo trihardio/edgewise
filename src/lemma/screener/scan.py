@@ -32,6 +32,11 @@ is one tick above the last bar's high, the stop and target keep the signal's dis
 Crypto scans also carry limit-entry plans (limits.py): `plan.limit` beside each setup's market plan, and `coins`, a long
 and a short limit plan for every coin. Both come from the candles the scan already read. A limit plan never changes a
 row's grade, its rank or an alert.
+
+Crypto setups are listed in the order of the day's coin ranking (coin_rank.py, round 22): the same rows as `rank` keeps, best-ranked coin
+first, each with its place, grade, measured chance and reasons in `coin_rank`. The bot goes by score, not by this order.
+IDX swing setups are listed in the order of the day's stock ranking (idx_order.py, round 22), again the same rows, with `stock_rank` beside
+each. The hourly IDX list keeps `rank`'s order: nothing was found for holds of a day.
 """
 
 from __future__ import annotations
@@ -59,7 +64,7 @@ import yaml
 
 from lemma.core.jsonsafe import sanitize
 from lemma.data import binance_budget
-from lemma.screener import CACHE, limits, tradegrade
+from lemma.screener import CACHE, coin_rank, idx_order, limits, tradegrade
 
 ROOT = Path(__file__).resolve().parents[3]
 JOBS = CACHE / "scans"
@@ -687,10 +692,16 @@ def scan(market: str, kind: str, venue: str = "all", progress: Any = None, now: 
     if progress:
         progress(len(uni), len(uni), "ranking")
     ranked = rank(rows, all_fired=market == "idx")
+    if market == "idx" and kind == "swing":
+        ranked, stock_order = idx_order.tag(ranked)
+    if market == "crypto":
+        ranked, coin_order = coin_rank.tag(ranked, coins, now)
     scanned = len({s for s, t in bars if t in tfs})  # not the daily bars loaded only for the IDX pump rule
     if quiet:
         what += f"; {len(quiet)} skipped: no trade on their last bar"
-    base |= {"coins": coins, "coins_note": coins_note}
+    base |= {"coins": coins, "coins_note": coins_note} | ({"coin_order": coin_order} if market == "crypto" else {})
+    if market == "idx" and kind == "swing":
+        base["stock_order"] = stock_order
     if not strats:
         return base | {"rows": [], "matches": 0, "scanned": scanned, "universe": len(uni), "what": what,
                        "errors": errors[:40], "note": empty_note(market, kind)}

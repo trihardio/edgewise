@@ -434,3 +434,6 @@ Survivors with the reviewer's numbers: [[2026-12-23 Strategies round 20]]. All 2
 
 ## Round 21 (2026-12-24)
 Survivors with the reviewer's numbers: [[2026-12-24 Strategies round 21]]. All 166 dropped ideas by lab: [[2026-12-24 Round 21 dropped ideas]]; read that list before testing a new idea.
+
+## Round 22 (2026-12-24 to 25)
+Survivors with the reviewer's numbers: [[2026-12-25 Strategies round 22]]. All 239 dropped ideas by lab: [[2026-12-25 Round 22 dropped ideas]]; read that list before testing a new idea.

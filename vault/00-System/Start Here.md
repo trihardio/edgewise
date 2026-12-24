@@ -1,7 +1,7 @@
 ---
 type: system
 tags: [system, generated]
-updated: 2026-12-24
+updated: 2026-12-25
 source: claude
 ---
 # Start Here
@@ -15,37 +15,40 @@ look a thing up before relying on it or repeating it. When two entries disagree,
 
 # Last handoff
 
-## 2026-12-24, 15:45 (tab "App polish and bug fixes")
-**Done (D-245):** the seven reasons tabs did not load, bot runs that survive a page reload, the Practice account from up to 89.8 s to about 3 s, two wrong figures (Bitcoin's day change, the stablecoin total),
-Try again on every failed screen, layout fixes on every screen. Released together with round 21 and the daily plan tab's work (D-243).
-**Done after it (D-246):** guards so these faults do not come back: GitHub runs the tests before any update or download, `make app-check` looks at the running app, two source tests, and the release check refuses private
-paths. The Mac account name is out of every file and out of the history, so commit numbers from before 15:20 changed. Winter Shield and Snapback Shield no longer stop on whole-number volumes.
-**Not checked:** a real Yahoo outage, and placing an order or starting a backtest by hand from the new screens (the checks only read).
-**Tonight:** Leveraged Engine A and B make their first trades at the US open, 22:30 local. The Mac must be awake.
-**Waits for Rassam:** an app window that was open during the release needs one reload. `--timeout-graceful-shutdown 5` in the Makefile starts to work when `make api` itself starts again, at the next login. GitHub still shows
-an old commit to someone who knows its full number; only GitHub Support can delete those.
-**Running elsewhere:** round 22 (tab "Round 22 strategy batch testing").
+## 2026-12-25, 02:00 (tab "Round 22 strategy batch closeout")
+**Round 22 is finished (D-247): 33 claims, 24 held, 9 weaker, none broke. Ten new paper accounts have been running since 02:00 on 25 December**, beside the 58 that already ran. Released on Rassam's
+word, typed before he slept. Results: [[2026-12-25 Strategies round 22]].
+**Next tab, start here:**
+1. **Do the ten accounts trade?** `GET /api/paper-books`, round 22. At 02:05 Coin Pick Book held 59 positions, Lean All Exchanges 84, and Crash Net had its orders out; the others wait for their hour. Local times: Venue Fade looks at 07:50 and trades just after 08:00, Coin Pick Book and Lean All Exchanges after midnight UTC, Weekend
+   Snapback from Saturday 11:00, the US ones at the next New York session, IDX Vote Book sooner at the next Jakarta session. The Mac must be awake.
+2. After the first midnight UTC the first Venue Fade short should show `late_h` 0.0 in its ledger. Before the repair it was about six minutes late.
+3. The IDX swing scan has not yet run with the new order of picks. Look at the Screener after the next one.
+4. The check of the portfolio by a second agent (`scripts/research/round22/review_portfolio/`) was still running. If it changes a number, correct "The books together, as one account" in the round note.
+**Lessons of the night:** a new `round<N>.py` and its catalogue entries wait for the reload; rule files and scan code do not. D-064 looks like a bug and is Rassam's own rule: search the Decision Log first.
+**Not checked:** a real midnight sale, a real weekend entry, a crash fill, opening-auction prices, Windows. Filing Drift on fresh news had no second reader.
+**Waits for Rassam:** keep the hourly holding limits of D-064? Score the 31 old journal picks again with the honest prices? Publish new Mac and Windows downloads (they still hold the code of 24 December)?
+**Running elsewhere:** round 22's portfolio review (tab "Round 22 strategy batch testing").
 
 **Earlier handoffs, in `vault/00-System/Handoff.md`; read the one your task continues:**
+- 2026-12-24, 15:45 (tab "App polish and bug fixes")
 - 2026-12-24, round 21 (tab "Round 21 strategy batch testing")
 - 2026-12-24, 07:10 (tab "To-do list items 1 and 2")
 - 2026-12-24, 06:15 (tab "To-do list recall")
-- 2026-12-24, 05:30 (tab "Quick UI changes")
 
 # Open work (Dev Board)
 
 **Doing** (2 open)
 - App downloads, Mac and Windows (asked 2026-12-16, D-203): built. The Mac arm64 zip was tested on this Mac.
 - Chart TradingView parity, asked 2026-11-28 (D-095), still open: the ALII long-position box cannot be selected,
-**Next** (39 open)
+**Next** (48 open)
 - Build the Report Vote Book (IDX, round 21) before the March 2027 reports.
-- Add the IDX companies that died between June 2021 and June 2026 to the research price table, then rerun the …
-- Big Money Lean: find a replacement for Binance's all-accounts long/short ratio, which stopped behaving …
-- Rassam: run `scripts/rename_folder.sh` in Terminal with every Claude tab, VS Code and the desktop app closed …
-- Rassam's call: delete `~/edgewise-undo-2026-12-23` (81 MB, the only undo copy from before the code was …
-- After the release: check the walkthrough and the storage move (`desktop/home.js`) in an installed app on Mac …
-- Rerun the saved IDX batch jobs that grade the live scan's strategies (v10, Alt v4, Calm v5 and the rest) with …
-- Watch B1, the early exit on crypto swing plans (D-182): it runs on paper with its gate not passed; read its …
+- Round 22, long shots not built (D-247): Strongest Few (Nasdaq, needs no ranking before 126 sessions of the …
+- Round 22: the Opening and Overnight Auction Pairs and the Echo Book need pre-market prices and real auction …
+- Round 22: Big Money Lean trades every coin to its exact target each day. A band the size of the costs turned …
+- Round 22: Unlock Jump Short as the average of its 80 versions made 16.0% a year against 8.2% for the January …
+- Round 22: `flow_book.MIN_COINS` lets a day trade with up to 5% of the coins unread; on 23 December that cost …
+- 31 March 2027, with the ML refit: train Filing Drift again on the table with the dead companies in and …
+- Have someone rebuild the simple-form figures of the Filing Drift accounts …
 **Inbox** (28 open)
 - Show the 25 round 19 accounts in the app: `books` in `GET /api/forward-bot` (D-220), WIN and MOONSHOT apart; …
 - 1 January 2027: confirm IDX's price limits in `config/markets.yaml`; redo the 2027 picks of Flow machine and …
@@ -58,15 +61,15 @@ an old commit to someone who knows its full number; only GitHub Support can dele
 
 # Strategies by status
 
-- **backtesting** (15)
+- **backtesting** (8)
 - **on paper now** (5): Crypto Delisting Notice Short, Crypto Listing Decay Short, IDX 52-Week High Hold Alt v4, IDX 52-Week High Hold v10, IDX Recovery Leaders
 - **rejected** (7)
-- **retired** (13)
-- **spec** (1)
+- **retired** (22)
 - **notes marked forward-testing or live** (3): Crypto Flow Book, Crypto Forced-Flow Book, Crypto Trend Majors
 
-# Every decision, newest first (245)
+# Every decision, newest first (246)
 
+- D-247 Round 22 closed: ten new paper accounts, repairs to the ones that run, and honest numbers …
 - D-246 Guards against the faults of D-245, and the Mac account name out of the public repo
 - D-245 Why tabs did not load, and what changed
 - D-244 Binance notices stay on its website: Telegram misses too many
@@ -126,7 +129,7 @@ an old commit to someone who knows its full number; only GitHub Support can dele
 - D-190 Rounds 14 and 14.5: IDX daily rules trade only in the bull regime, no crypto swing longs …
 - D-189 Fed policy rates, funding and a priced Fed move join Quant → Macro
 - D-188 Round 14 is regime-first, and a new rule may reach paper without a held-back look on …
-- D-187 The 8 IDX hourly strategies stay in the scan after failing round 13's replay
+- D-187 The 8 IDX hourly strategies stay in the scan after failing …
 - D-186 Round 13: nothing passes; the 8 IDX hourly strategies fail …
 - D-185 The rest of the app: 2027 ARA/ARB bands, a quant command …
 - D-184 Crypto round 12: nothing passes; the paper profit on limit …

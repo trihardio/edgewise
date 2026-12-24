@@ -1,0 +1,8 @@
+"""The reporters themselves on the daily table, all years: open to close by size of the opening gap (hedged), and what follows. Also with the linked names' own gap taken off."""
+from lab import *
+k = events(); k = k[k.prt & k.when.isin(["A", "B"]) & (k.mc >= 7e8) & (k.p >= 5) & (k.dv.fillna(0) >= 1e7) & (k.y >= 2010)].reset_index(drop=True); t, q = k.rd.values, k.q.values; A = np.array(abn()); OC_ = np.array(oc()); C = np.array(cabn()); k["oc"] = OC_[t, q]; k["gap"] = k.x0 - k.oc; k["gz"] = k.gap / k.sd.clip(.008); t1 = np.minimum(t + 1, T - 1); k["n1"] = A[t1, q]; k["n5"] = np.where(t + 5 < T, C[np.minimum(t + 5, T - 1) + 1, q] - C[t1, q], np.nan); k = k[np.isfinite(k.oc)]; b2 = k.mc >= 2e9
+def ln(lab, m):
+    g = k[m]; a, b, c = (tstat(g[y].clip(-.3, .3), g.rd) for y in ("oc", "n1", "n5")); l = g[g.y >= 2020]; d = tstat(l.oc.clip(-.3, .3), l.rd); print(f"{lab:38s} n {len(g):6d} days {g.rd.nunique():4d} oc %+.0f(%.1f) med %+.0f down %.0f%% | 2020+ %+.0f(%.1f) | next day %+.0f(%.1f) next 5 %+.0f(%.1f)" % (1e4 * a[0], a[1], 1e4 * g.oc.median(), 100 * (g.oc < 0).mean(), 1e4 * d[0], d[1], 1e4 * b[0], b[1], 1e4 * c[0], c[1]), flush=True)
+for un, u in (("2bn+", b2), ("nas 2bn+", b2 & k.nas), ("nyse 2bn+", b2 & ~k.nas), ("0.7-2bn", ~b2), ("members", k.mem)):
+    for lo, hi in ((-99, -6), (-6, -4), (-4, -2), (-2, 2), (2, 4), (4, 6), (6, 99)): ln(f"{un} gap {lo}..{hi} sd", u & (k.gz > lo) & (k.gz <= hi))
+for y in range(2011, 2027): g = k[b2 & (k.gz > 4) & (k.y == y)]; h = k[b2 & (k.gz < -4) & (k.y == y)]; print(y, "up 4+: n %d oc %+.0f | down 4+: n %d oc %+.0f" % (len(g), 1e4 * g.oc.mean(), len(h), 1e4 * h.oc.mean()), end=" ; ")

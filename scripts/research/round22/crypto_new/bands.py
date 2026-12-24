@@ -1,0 +1,9 @@
+"""Where does the Gate Crowd Book work? The same rule inside bands of Binance volume rank that never overlap: the four facts were found on ranks 1 to 100, so ranks above 100 are fresh coins."""
+from f3 import *
+rk = pd.DataFrame(np.where((P.med1 >= 5e5) & (P.age1 >= 60) & ~np.isnan(P.o), P.med1, np.nan)).rank(axis=1, ascending=False).to_numpy(); s14 = sig(14); rows = []; m = P.idx >= "2023-11-01"
+print("coins with a rank, by year", {int(y): int(np.isfinite(rk[P.idx.year == y]).sum(1).mean()) for y in (2023, 2024, 2025, 2026)}); Y = {}
+for nm, u in (("1-25", rk <= 25), ("26-50", (rk > 25) & (rk <= 50)), ("51-100", (rk > 50) & (rk <= 100)), ("1-100", rk <= 100), ("101-150", (rk > 100) & (rk <= 150)), ("151-200", (rk > 150) & (rk <= 200)), ("101-200", (rk > 100) & (rk <= 200)), ("201-300", (rk > 200) & (rk <= 300)), ("above 300", rk > 300), ("above 100", rk > 100), ("above 200", rk > 200)):
+    X = facts(u); has = u & ~np.isnan(s14); med = [np.nanmedian(np.where(u & (P.idx.year == y)[:, None], P.med1, np.nan)) / 1e6 for y in (2024, 2025, 2026)]; o = []
+    for ks in (*[[k] for k in X], list(X)): W = sleeves(np.where(has, sum(X[k] for k in ks), np.nan), u, 14); n1, g, tn = book(P, W); s, q = st(n1[m]), st(g[m]); o.append(round(q["sh"], 2)); rows.append(["gate_by_rank", f"{'+'.join(ks) if len(ks) < 4 else 'ALL'}|{nm}|14", round(s["cagr"], 1), round(s["sh"], 2), round(s["dd"], 1), round(q["sh"], 2), ""])
+    y = pd.Series(n1[m], P.idx[m]); Y[nm] = y; print(f"{nm:10s} volume $m {np.round(med, 1)} gross Sharpe of forced, per head, OI for volume, crowd {o[:4]} | ALL gross {o[4]:5.2f} net {s['sh']:5.2f} {s['cagr']:6.1f}% dd {s['dd']:.0f} | " + " ".join(f"{k % 100}:{st(v)['sh']:.1f}" for k, v in y.groupby(y.index.year)), flush=True)
+log(rows); print(pd.DataFrame(Y)[["1-25", "26-50", "51-100", "101-150", "151-200", "201-300", "above 300"]].corr().round(2).to_string())

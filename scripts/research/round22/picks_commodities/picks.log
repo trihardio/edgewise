@@ -1,0 +1,36 @@
+== China
+strongest 3 a side, 20 days                  picks  2262 right 53% avg +0.37% win +6.4% loss -6.5% R +0.07 buys +0.17% sells +0.57% weeks right 53% t(4-weekly) 0.2
+strongest 5 a side, 20 days                  picks  3770 right 52% avg +0.35% win +6.3% loss -6.2% R +0.06 buys +0.27% sells +0.42% weeks right 55% t(4-weekly) 0.3
+strongest 10 a side, 20 days                 picks  7540 right 53% avg +0.46% win +5.9% loss -5.7% R +0.07 buys +0.69% sells +0.22% weeks right 57% t(4-weekly) 1.0
+strongest 5 a side, 5 days                   picks  3800 right 49% avg -0.00% win +3.1% loss -3.0% R +0.00 buys +0.04% sells -0.04% weeks right 52% t(4-weekly) -0.9
+strongest 5 a side, 10 days                  picks  3790 right 52% avg +0.14% win +4.4% loss -4.5% R +0.02 buys +0.14% sells +0.14% weeks right 54% t(4-weekly) 0.5
+strongest 5 a side, 40 days                  picks  3730 right 54% avg +1.06% win +9.2% loss -8.3% R +0.15 buys +1.05% sells +1.07% weeks right 60% t(4-weekly) 1.4
+strongest 5 a side, 60 days                  picks  3680 right 56% avg +1.88% win +11.4% loss -10.0% R +0.24 buys +1.97% sells +1.78% weeks right 61% t(4-weekly) 2.5
+strongest 5 a side, 20 days, stop 1 weekly swings picks  3770 right 44% avg +0.44% win +6.8% loss -4.6% R +0.13 buys +0.47% sells +0.41% weeks right 52% t(4-weekly) 1.1
+strongest 5 a side, 20 days, stop 2 weekly swings picks  3770 right 51% avg +0.42% win +6.4% loss -5.8% R +0.06 buys +0.39% sells +0.44% weeks right 53% t(4-weekly) 0.7
+strongest 5 a side, 20 days, stop 3 weekly swings picks  3770 right 52% avg +0.36% win +6.3% loss -6.1% R +0.04 buys +0.33% sells +0.39% weeks right 54% t(4-weekly) 0.4
+strongest 5 a side, 20 days                  picks  3770 right 52% avg +0.35% win +6.3% loss -6.2% R +0.06 buys +0.27% sells +0.42% weeks right 55% t(4-weekly) 0.3
+by year {2019: -0.85, 2020: 1.59, 2021: -0.38, 2022: 0.38, 2023: -1.03, 2024: 0.18, 2025: 0.76, 2026: 1.57}
+best and worst products {'PF': -7.9, 'SF': -6.3, 'PX': -3.8, 'PP': 4.5, 'SH': 5.3, 'PS': 11.3}
+today 2026-12-24 buy ['Methanol', 'Polypropylene', 'Low-sulphur fuel oil', 'Ethylene glycol', 'Bitumen'] sell ['Live hogs', 'Caustic soda', 'Red dates', 'Glass', 'Soda ash']
+== West
+West mix 1995-2026, 5 a side, 5 days         picks 16665 right 51% avg -0.03% win +2.9% loss -3.0% R -0.00 buys +0.11% sells -0.18% weeks right 50% t(4-weekly) -0.6
+West mix 1995-2026, 5 a side, 20 days        picks 16635 right 53% avg +0.34% win +5.9% loss -6.0% R +0.05 buys +0.84% sells -0.16% weeks right 55% t(4-weekly) 2.0
+West mix 1995-2026, 5 a side, 60 days        picks 16555 right 55% avg +1.24% win +10.8% loss -10.4% R +0.19 buys +2.71% sells -0.23% weeks right 63% t(4-weekly) 4.5
+West mix 2010-2026, 5 a side, 5 days         picks  8840 right 51% avg -0.00% win +2.8% loss -3.0% R +0.00 buys +0.09% sells -0.09% weeks right 51% t(4-weekly) -0.4
+West mix 2010-2026, 5 a side, 20 days        picks  8810 right 53% avg +0.22% win +5.8% loss -6.0% R +0.04 buys +0.59% sells -0.15% weeks right 54% t(4-weekly) 1.5
+West mix 2010-2026, 5 a side, 60 days        picks  8730 right 54% avg +1.04% win +10.6% loss -10.3% R +0.16 buys +2.33% sells -0.25% weeks right 61% t(4-weekly) 3.5
+West mix since April 2024, 5 a side, 5 days  picks  1410 right 51% avg -0.03% win +2.9% loss -3.1% R +0.00 buys +0.09% sells -0.16% weeks right 53% t(4-weekly) -0.6
+West mix since April 2024, 5 a side, 20 days picks  1380 right 53% avg +0.16% win +5.9% loss -6.2% R +0.06 buys +0.48% sells -0.16% weeks right 55% t(4-weekly) 0.7
+West mix since April 2024, 5 a side, 60 days picks  1300 right 57% avg +1.64% win +10.7% loss -10.2% R +0.29 buys +3.35% sells -0.06% weeks right 72% t(4-weekly) 1.9
+West mix 2010 on, 20 days, stop 1 weekly swings picks  8810 right 44% avg +0.21% win +6.2% loss -4.5% R +0.08 buys +0.52% sells -0.09% weeks right 51% t(4-weekly) 1.6
+West mix 2010 on, 20 days, stop 2 weekly swings picks  8810 right 51% avg +0.22% win +5.9% loss -5.7% R +0.04 buys +0.55% sells -0.10% weeks right 53% t(4-weekly) 1.4
+West mix 2010 on, 20 days, stop 3 weekly swings picks  8810 right 52% avg +0.20% win +5.8% loss -6.0% R +0.02 buys +0.55% sells -0.16% weeks right 55% t(4-weekly) 1.1
+today 2026-12-21 buy [('Soybeans', 199), ('Soybean meal', 196), ('Cotton', 180), ('Gasoline', 123), ('Rice', 118), ('Heating oil', 109)] sell [('Palladium', -224), ('Lean hogs', -192), ('Natural gas', -175), ('Cocoa', -133), ('Silver', -122), ('Wheat', -118)]
+== ranges
+West next 5 days: inside 79.2% of the time (aim 80); worst year (2008, 0.6751977664029781), best (2013, 0.8522352941176471); by market 78 to 81%
+West next 20 days: inside 79.3% of the time (aim 80); worst year (2008, 0.6199066874027994), best (2013, 0.8709373528026377); by market 76 to 82%
+West next 60 days: inside 79.6% of the time (aim 80); worst year (2008, 0.5857544517338332), best (2009, 0.909105180533752); by market 75 to 84%
+China next 5 days: inside 82.6% of the time (aim 80); worst year (2026, 0.7772882643372578), best (2023, 0.8535944590398854); by market 76 to 95%
+China next 20 days: inside 83.5% of the time (aim 80); worst year (2026, 0.7798644566016167), best (2023, 0.8636508696345939); by market 68 to 100%
+China next 60 days: inside 82.9% of the time (aim 80); worst year (2025, 0.7775918515823936), best (2022, 0.8746402573218216); by market 59 to 100%

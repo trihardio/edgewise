@@ -5,6 +5,7 @@
 import { ChevronDown } from 'lucide-react'
 import { useState } from 'react'
 import { api, useQuery, type HorizonGroup, type HorizonRow, type Horizons, type HorizonsAnswer } from '../api'
+import { PriceFloor } from '../components/PriceFloor'
 import { Collapse, Info, Notice, Segmented, Skeleton } from '../components/ui'
 import { useWidth } from '../quant/charts'
 import { shortDate } from './fmt'
@@ -127,6 +128,7 @@ function Forecast({ h, span, onSpan }: { h: Horizons; span: string; onSpan: (s: 
           <p className="hz-record">{recordText(on)}</p>
         </div>
       </div>
+      {h.floor ? <PriceFloor f={h.floor} price={(v) => priceText(h, v)} /> : null}
     </div>
   )
 }

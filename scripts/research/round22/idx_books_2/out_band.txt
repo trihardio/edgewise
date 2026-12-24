@@ -1,0 +1,133 @@
+old cx1 both 0.5   38.8% Sh 2.32 DD 21 dSh -0.02 eq 38.5 t/o 11.2 inv 0.68
+old cx1 both 1     38.9% Sh 2.33 DD 21 dSh +0.00 eq 38.9 t/o 10.4 inv 0.67
+old cx1 both 1.5   39.2% Sh 2.38 DD 20 dSh +0.04 eq 39.8 t/o 9.8 inv 0.66
+old cx1 both 2     39.6% Sh 2.44 DD 19 dSh +0.10 eq 41.0 t/o 9.0 inv 0.64
+old cx1 both 2.5   38.1% Sh 2.42 DD 19 dSh +0.08 eq 40.6 t/o 8.2 inv 0.62
+old cx1 both 3     37.8% Sh 2.45 DD 18 dSh +0.12 eq 41.3 t/o 7.3 inv 0.59
+old cx1 both 3.5   37.4% Sh 2.46 DD 18 dSh +0.12 eq 41.4 t/o 6.7 inv 0.57
+old cx1 both 4     37.3% Sh 2.49 DD 17 dSh +0.15 eq 42.0 t/o 6.2 inv 0.55
+old cx1 both 4.5   35.3% Sh 2.47 DD 17 dSh +0.14 eq 41.7 t/o 5.3 inv 0.51
+old cx1 both 5     34.3% Sh 2.52 DD 14 dSh +0.19 eq 42.7 t/o 4.7 inv 0.47
+old cx1 both 6     29.4% Sh 2.26 DD 16 dSh -0.07 eq 37.4 t/o 4.2 inv 0.45
+old cx1 entry 1.5  38.9% Sh 2.33 DD 21 dSh +0.00 eq 38.9 t/o 10.4 inv 0.67
+old cx1 entry 2    39.4% Sh 2.37 DD 21 dSh +0.03 eq 39.6 t/o 10.0 inv 0.67
+old cx1 entry 2.5  38.2% Sh 2.36 DD 20 dSh +0.02 eq 39.4 t/o 9.4 inv 0.65
+old cx1 entry 3    37.9% Sh 2.38 DD 20 dSh +0.05 eq 39.9 t/o 8.9 inv 0.62
+old cx1 entry 3.5  37.9% Sh 2.44 DD 19 dSh +0.10 eq 41.0 t/o 8.3 inv 0.59
+old cx1 entry 4    36.4% Sh 2.42 DD 17 dSh +0.08 eq 40.6 t/o 7.8 inv 0.56
+old cx1 entry 5    33.6% Sh 2.39 DD 16 dSh +0.06 eq 40.1 t/o 6.8 inv 0.50
+old cx1 resize 2   39.4% Sh 2.42 DD 18 dSh +0.09 eq 40.7 t/o 9.3 inv 0.65
+old cx1 resize 3   37.4% Sh 2.39 DD 18 dSh +0.06 eq 40.1 t/o 8.5 inv 0.62
+old cx1 resize 4   36.8% Sh 2.41 DD 18 dSh +0.07 eq 40.4 t/o 7.8 inv 0.61
+old cx1 resize 5   35.6% Sh 2.36 DD 19 dSh +0.03 eq 39.5 t/o 7.5 inv 0.59
+old cx1 edge 1     39.0% Sh 2.41 DD 20 dSh +0.07 eq 40.4 t/o 9.0 inv 0.65
+old cx1 edge 2     37.1% Sh 2.43 DD 20 dSh +0.10 eq 40.8 t/o 7.7 inv 0.61
+old cx1 edge 3     35.0% Sh 2.45 DD 20 dSh +0.12 eq 41.3 t/o 6.9 inv 0.56
+old cx1 edge 4     33.1% Sh 2.47 DD 19 dSh +0.14 eq 41.7 t/o 6.3 inv 0.52
+old cx1 chosen each January: both   33.1% Sh 2.37 DD 16.9 | dSh +0.09 eq.risk  39.4% | 14 8 2 53 18 10 26 15 135 18 2 28 217 30
+    ['both 2.5', 'both 5', 'both 5', 'both 5', 'both 5', 'both 4', 'both 5', 'both 5', 'both 5', 'both 4', 'both 5', 'both 4', 'both 4', 'both 4']
+old cx1 chosen each January: all    32.5% Sh 2.36 DD 16.9 | dSh +0.08 eq.risk  39.2% | 14 8 2 53 18 10 26 15 135 11 2 28 217 30
+    ['both 2.5', 'both 5', 'both 5', 'both 5', 'both 5', 'both 4', 'both 5', 'both 5', 'both 5', 'edge 4', 'both 5', 'both 4', 'both 4', 'both 4']
+   band 1% same years               37.6% Sh 2.28 DD 21.2 | 15 10 -4 61 25 7 23 19 188 17 12 30 287 19
+   mean of all bands 1-5            36.5% Sh 2.44 DD 18.0 | dSh +0.15 eq.risk  40.8% | 16 10 -0 58 24 10 24 18 176 19 9 26 242 28
+old cx2 both 0.5   27.6% Sh 1.74 DD 26 dSh -0.05 eq 27.4 t/o 11.1 inv 0.68
+old cx2 both 1     28.4% Sh 1.79 DD 24 dSh +0.00 eq 28.4 t/o 10.4 inv 0.67
+old cx2 both 1.5   29.5% Sh 1.87 DD 24 dSh +0.08 eq 29.9 t/o 9.8 inv 0.66
+old cx2 both 2     30.7% Sh 1.97 DD 21 dSh +0.18 eq 31.7 t/o 8.9 inv 0.65
+old cx2 both 2.5   30.1% Sh 1.98 DD 21 dSh +0.19 eq 31.9 t/o 8.1 inv 0.62
+old cx2 both 3     30.8% Sh 2.05 DD 19 dSh +0.26 eq 33.3 t/o 7.3 inv 0.60
+old cx2 both 3.5   30.7% Sh 2.07 DD 19 dSh +0.28 eq 33.8 t/o 6.7 inv 0.57
+old cx2 both 4     31.3% Sh 2.14 DD 17 dSh +0.35 eq 35.0 t/o 6.2 inv 0.55
+old cx2 both 4.5   30.2% Sh 2.16 DD 17 dSh +0.37 eq 35.5 t/o 5.3 inv 0.51
+old cx2 both 5     30.0% Sh 2.24 DD 15 dSh +0.45 eq 37.1 t/o 4.7 inv 0.47
+old cx2 both 6     25.4% Sh 1.99 DD 17 dSh +0.20 eq 32.3 t/o 4.2 inv 0.45
+old cx2 entry 1.5  28.4% Sh 1.79 DD 24 dSh +0.00 eq 28.4 t/o 10.4 inv 0.67
+old cx2 entry 2    29.3% Sh 1.85 DD 23 dSh +0.06 eq 29.4 t/o 10.0 inv 0.67
+old cx2 entry 2.5  28.7% Sh 1.85 DD 24 dSh +0.06 eq 29.5 t/o 9.4 inv 0.65
+old cx2 entry 3    29.0% Sh 1.90 DD 21 dSh +0.11 eq 30.4 t/o 8.9 inv 0.62
+old cx2 entry 3.5  29.5% Sh 1.97 DD 19 dSh +0.18 eq 31.7 t/o 8.3 inv 0.59
+old cx2 entry 4    28.4% Sh 1.96 DD 20 dSh +0.17 eq 31.6 t/o 7.8 inv 0.56
+old cx2 entry 5    27.0% Sh 1.99 DD 18 dSh +0.20 eq 32.1 t/o 6.8 inv 0.50
+old cx2 resize 2   30.2% Sh 1.93 DD 22 dSh +0.14 eq 31.0 t/o 9.3 inv 0.65
+old cx2 resize 3   29.5% Sh 1.95 DD 21 dSh +0.16 eq 31.4 t/o 8.5 inv 0.63
+old cx2 resize 4   29.1% Sh 1.96 DD 21 dSh +0.17 eq 31.6 t/o 7.9 inv 0.61
+old cx2 resize 5   28.0% Sh 1.92 DD 19 dSh +0.13 eq 30.9 t/o 7.5 inv 0.59
+old cx2 edge 1     30.0% Sh 1.93 DD 21 dSh +0.14 eq 31.0 t/o 8.9 inv 0.65
+old cx2 edge 2     29.4% Sh 1.99 DD 21 dSh +0.20 eq 32.2 t/o 7.7 inv 0.61
+old cx2 edge 3     28.2% Sh 2.03 DD 20 dSh +0.24 eq 33.0 t/o 6.9 inv 0.57
+old cx2 edge 4     27.0% Sh 2.07 DD 19 dSh +0.28 eq 33.7 t/o 6.3 inv 0.52
+old cx2 chosen each January: both   29.0% Sh 2.22 DD 14.4 | dSh +0.47 eq.risk  36.3% | 12 3 -1 52 13 10 23 12 125 23 0 16 185 29
+    ['both 5', 'both 5', 'both 5', 'both 5', 'both 5', 'both 5', 'both 5', 'both 5', 'both 5', 'both 5', 'both 5', 'both 5', 'both 5', 'both 5']
+old cx2 chosen each January: all    29.0% Sh 2.22 DD 14.4 | dSh +0.47 eq.risk  36.3% | 12 3 -1 52 13 10 23 12 125 23 0 16 185 29
+    ['both 5', 'both 5', 'both 5', 'both 5', 'both 5', 'both 5', 'both 5', 'both 5', 'both 5', 'both 5', 'both 5', 'both 5', 'both 5', 'both 5']
+   band 1% same years               27.4% Sh 1.75 DD 23.6 | 6 -1 -11 47 14 0 15 11 166 10 7 22 253 8
+   mean of all bands 1-5            29.3% Sh 2.03 DD 18.6 | dSh +0.28 eq.risk  32.6% | 9 1 -6 48 15 4 18 12 162 13 5 21 222 20
+5-day return over the book's other names by target size, % (t with 5-day overlap removed): {'(0.0, 0.02]': (np.float64(-0.63), np.float64(-1.6)), '(0.02, 0.03]': (np.float64(-0.48), np.float64(-3.1)), '(0.03, 0.04]': (np.float64(-0.0), np.float64(-0.0)), '(0.04, 0.06]': (np.float64(0.22), np.float64(1.2)), '(0.06, 1.0]': (np.float64(0.46), np.float64(2.6))}
+old random refusal of 18% of the names: dSh mean -0.06 sd 0.12 best +0.10; the 4% band +0.15
+IDX labs: read idx_dead/NOTES.md. The old IDX table does hold the companies that died from 2020 on; the hole is before 2020 (130 of 672 names). Repaired table: idx_dead.
+new cx1 both 0.5   36.6% Sh 2.34 DD 19 dSh -0.01 eq 36.1 t/o 9.9 inv 0.65
+new cx1 both 1     36.3% Sh 2.34 DD 18 dSh +0.00 eq 36.3 t/o 9.3 inv 0.65
+new cx1 both 1.5   36.3% Sh 2.37 DD 18 dSh +0.02 eq 36.7 t/o 8.8 inv 0.64
+new cx1 both 2     36.4% Sh 2.41 DD 17 dSh +0.07 eq 37.5 t/o 8.0 inv 0.63
+new cx1 both 2.5   35.1% Sh 2.37 DD 18 dSh +0.03 eq 36.8 t/o 7.2 inv 0.60
+new cx1 both 3     34.9% Sh 2.42 DD 16 dSh +0.07 eq 37.6 t/o 6.6 inv 0.57
+new cx1 both 3.5   32.9% Sh 2.34 DD 18 dSh +0.00 eq 36.3 t/o 6.0 inv 0.55
+new cx1 both 4     33.0% Sh 2.39 DD 18 dSh +0.05 eq 37.1 t/o 5.5 inv 0.53
+new cx1 both 4.5   31.7% Sh 2.36 DD 18 dSh +0.02 eq 36.6 t/o 5.1 inv 0.50
+new cx1 both 5     30.6% Sh 2.41 DD 16 dSh +0.06 eq 37.5 t/o 4.5 inv 0.46
+new cx1 both 6     28.3% Sh 2.34 DD 19 dSh +0.00 eq 36.3 t/o 3.9 inv 0.43
+new cx1 entry 1.5  36.3% Sh 2.34 DD 18 dSh +0.00 eq 36.3 t/o 9.3 inv 0.65
+new cx1 entry 2    36.8% Sh 2.38 DD 18 dSh +0.04 eq 37.0 t/o 8.8 inv 0.64
+new cx1 entry 2.5  36.3% Sh 2.39 DD 18 dSh +0.04 eq 37.1 t/o 8.4 inv 0.62
+new cx1 entry 3    34.8% Sh 2.35 DD 18 dSh +0.01 eq 36.4 t/o 7.9 inv 0.59
+new cx1 entry 3.5  32.6% Sh 2.27 DD 18 dSh -0.07 eq 35.0 t/o 7.4 inv 0.57
+new cx1 entry 4    32.0% Sh 2.31 DD 18 dSh -0.03 eq 35.7 t/o 7.0 inv 0.54
+new cx1 entry 5    29.3% Sh 2.26 DD 18 dSh -0.08 eq 34.8 t/o 6.2 inv 0.49
+new cx1 resize 2   36.5% Sh 2.41 DD 18 dSh +0.07 eq 37.5 t/o 8.4 inv 0.63
+new cx1 resize 3   36.1% Sh 2.42 DD 18 dSh +0.08 eq 37.8 t/o 7.7 inv 0.61
+new cx1 resize 4   33.3% Sh 2.36 DD 16 dSh +0.02 eq 36.6 t/o 7.0 inv 0.57
+new cx1 resize 5   32.8% Sh 2.36 DD 15 dSh +0.01 eq 36.5 t/o 6.8 inv 0.57
+new cx1 edge 1     36.0% Sh 2.41 DD 17 dSh +0.06 eq 37.4 t/o 8.0 inv 0.62
+new cx1 edge 2     34.4% Sh 2.45 DD 16 dSh +0.11 eq 38.2 t/o 7.0 inv 0.58
+new cx1 edge 3     32.5% Sh 2.47 DD 15 dSh +0.13 eq 38.6 t/o 6.2 inv 0.54
+new cx1 edge 4     30.0% Sh 2.46 DD 15 dSh +0.12 eq 38.4 t/o 5.7 inv 0.49
+new cx1 chosen each January: both   33.3% Sh 2.44 DD 17.6 | dSh +0.04 eq.risk  37.5% | 29 16 6 80 19 4 20 21 97 5 13 33 192 18
+    ['both 1.5', 'both 4', 'both 4', 'both 4', 'both 4', 'both 4', 'both 4', 'both 4', 'both 4', 'both 4', 'both 4', 'both 4.5', 'both 4', 'both 3']
+new cx1 chosen each January: all    33.9% Sh 2.46 DD 18.2 | dSh +0.06 eq.risk  37.8% | 29 16 6 80 19 4 20 21 97 5 16 23 216 23
+    ['both 1.5', 'both 4', 'both 4', 'both 4', 'both 4', 'both 4', 'both 4', 'both 4', 'both 4', 'both 4', 'edge 3', 'edge 3', 'resize 3', 'resize 3']
+   band 1% same years               36.7% Sh 2.40 DD 18.3 | 28 17 -3 96 20 6 15 18 112 12 21 37 234 21
+   mean of all bands 1-5            34.7% Sh 2.49 DD 17.2 | dSh +0.09 eq.risk  38.3% | 29 16 2 85 20 5 17 20 97 11 16 38 213 18
+new cx2 both 0.5   26.9% Sh 1.80 DD 23 dSh -0.05 eq 26.6 t/o 9.9 inv 0.65
+new cx2 both 1     27.5% Sh 1.85 DD 22 dSh +0.00 eq 27.5 t/o 9.3 inv 0.65
+new cx2 both 1.5   28.0% Sh 1.89 DD 21 dSh +0.04 eq 28.2 t/o 8.8 inv 0.64
+new cx2 both 2     29.0% Sh 1.99 DD 20 dSh +0.14 eq 29.9 t/o 8.0 inv 0.63
+new cx2 both 2.5   28.0% Sh 1.95 DD 19 dSh +0.10 eq 29.2 t/o 7.3 inv 0.60
+new cx2 both 3     29.1% Sh 2.06 DD 17 dSh +0.21 eq 31.3 t/o 6.6 inv 0.57
+new cx2 both 3.5   27.0% Sh 1.98 DD 19 dSh +0.13 eq 29.8 t/o 6.0 inv 0.55
+new cx2 both 4     27.6% Sh 2.05 DD 20 dSh +0.20 eq 31.0 t/o 5.5 inv 0.53
+new cx2 both 4.5   26.8% Sh 2.04 DD 18 dSh +0.19 eq 30.9 t/o 5.1 inv 0.50
+new cx2 both 5     26.3% Sh 2.11 DD 17 dSh +0.26 eq 32.1 t/o 4.5 inv 0.46
+new cx2 both 6     24.8% Sh 2.08 DD 20 dSh +0.23 eq 31.6 t/o 3.9 inv 0.43
+new cx2 entry 1.5  27.5% Sh 1.85 DD 22 dSh +0.00 eq 27.5 t/o 9.3 inv 0.65
+new cx2 entry 2    28.1% Sh 1.89 DD 22 dSh +0.04 eq 28.3 t/o 8.8 inv 0.64
+new cx2 entry 2.5  28.2% Sh 1.92 DD 19 dSh +0.07 eq 28.8 t/o 8.3 inv 0.62
+new cx2 entry 3    27.3% Sh 1.91 DD 18 dSh +0.06 eq 28.5 t/o 7.9 inv 0.59
+new cx2 entry 3.5  25.6% Sh 1.85 DD 19 dSh -0.00 eq 27.5 t/o 7.4 inv 0.57
+new cx2 entry 4    25.5% Sh 1.90 DD 20 dSh +0.05 eq 28.4 t/o 7.0 inv 0.54
+new cx2 entry 5    23.6% Sh 1.87 DD 19 dSh +0.02 eq 27.9 t/o 6.2 inv 0.49
+new cx2 resize 2   28.6% Sh 1.96 DD 20 dSh +0.10 eq 29.3 t/o 8.4 inv 0.63
+new cx2 resize 3   28.9% Sh 2.00 DD 19 dSh +0.15 eq 30.2 t/o 7.7 inv 0.61
+new cx2 resize 4   26.5% Sh 1.93 DD 18 dSh +0.08 eq 28.9 t/o 7.0 inv 0.57
+new cx2 resize 5   26.7% Sh 1.97 DD 18 dSh +0.12 eq 29.7 t/o 6.8 inv 0.57
+new cx2 edge 1     28.1% Sh 1.95 DD 19 dSh +0.10 eq 29.2 t/o 8.0 inv 0.62
+new cx2 edge 2     27.7% Sh 2.03 DD 17 dSh +0.17 eq 30.6 t/o 7.0 inv 0.58
+new cx2 edge 3     26.6% Sh 2.07 DD 16 dSh +0.22 eq 31.3 t/o 6.2 inv 0.54
+new cx2 edge 4     24.6% Sh 2.06 DD 16 dSh +0.21 eq 31.3 t/o 5.7 inv 0.49
+new cx2 chosen each January: both   27.7% Sh 2.14 DD 17.4 | dSh +0.22 eq.risk  32.1% | 22 9 2 73 11 -1 19 17 78 5 13 30 181 10
+    ['both 2', 'both 4', 'both 4', 'both 4', 'both 4', 'both 4', 'both 4.5', 'both 4.5', 'both 4.5', 'both 4.5', 'both 4.5', 'both 4.5', 'both 4.5', 'both 5']
+new cx2 chosen each January: all    27.7% Sh 2.14 DD 17.4 | dSh +0.22 eq.risk  32.1% | 22 9 2 73 11 -1 19 17 78 5 13 30 181 10
+    ['both 2', 'both 4', 'both 4', 'both 4', 'both 4', 'both 4', 'both 4.5', 'both 4.5', 'both 4.5', 'both 4.5', 'both 4.5', 'both 4.5', 'both 4.5', 'both 5']
+   band 1% same years               28.2% Sh 1.92 DD 22.0 | 20 8 -10 83 10 -2 8 10 100 7 16 30 212 16
+   mean of all bands 1-5            28.5% Sh 2.11 DD 17.7 | dSh +0.19 eq.risk  31.5% | 23 8 -3 77 13 -1 12 15 88 7 13 33 197 13
+5-day return over the book's other names by target size, % (t with 5-day overlap removed): {'(0.0, 0.02]': (np.float64(-0.13), np.float64(-0.4)), '(0.02, 0.03]': (np.float64(-0.45), np.float64(-2.9)), '(0.03, 0.04]': (np.float64(-0.07), np.float64(-0.3)), '(0.04, 0.06]': (np.float64(0.01), np.float64(0.0)), '(0.06, 1.0]': (np.float64(0.21), np.float64(1.1))}
+new random refusal of 18% of the names: dSh mean -0.04 sd 0.09 best +0.12; the 4% band +0.05

@@ -191,17 +191,18 @@ def test_no_print_no_fill_then_the_next_close_up_to_three_sessions_later() -> No
 
 
 def test_the_short_changes_at_the_open_after_the_decision() -> None:
+    assert 0.011 <= fd.IWM_LOAN <= 0.018  # measured in round 22; 0.3% was a guess
     day = {"high": 100.0, "low": 90.0, "volume": 1.0, "split": 0.0}
     F = frames(IWM=[pd.Series(day | {"open": 100.0, "close": 90.0, "prev": 95.0, "div": 0.0}),
                     pd.Series(day | {"open": 99.0, "close": 99.0, "prev": 90.0, "div": 0.9})])
     S, (one, two) = copy.deepcopy(ff.EMPTY), F["IWM"].index
     L = account(hedge={"for": str(one.date()), "to": 0.5, "made": 2.0})
     ff.play(ff.HEDGED, L, S, F, one)
-    gain = 50_000 * 0.10 - 50_000 * ff.FEE - 50_000 * ff.BORROW / 252  # nothing of the move from 95 to 100 before the open
+    gain = 50_000 * 0.10 - 50_000 * ff.FEE - 50_000 * fd.IWM_LOAN / 252  # nothing of the move from 95 to 100 before the open
     assert L["equity"] == pytest.approx(1e5 + gain) and L["short"]["value"] == pytest.approx(45_000)
     before = L["equity"]
     ff.play(ff.HEDGED, L, S, F, two)  # no decision for this day: the short stays, loses the rise and pays the dividend
-    assert L["equity"] == pytest.approx(before - 4500 - 450 - 49_500 * ff.BORROW / 252) and L["short"]["value"] == pytest.approx(49_500)
+    assert L["equity"] == pytest.approx(before - 4500 - 450 - 49_500 * fd.IWM_LOAN / 252) and L["short"]["value"] == pytest.approx(49_500)
     L["hedge"] = {"for": str(two.date()), "to": 0.0, "made": ny(f"{two.date()} 09:29")}
     ff.short(L, F["IWM"].loc[two], str(two.date()))
     assert L["short"]["value"] > 0  # decided after the open: not done

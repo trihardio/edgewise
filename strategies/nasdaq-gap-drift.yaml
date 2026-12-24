@@ -15,7 +15,7 @@ summary: >-
   3x its 20-day volume and closes above its own open (the gap held), buy the next open. The stop sits just under the
   gap day's low (that low minus 0.1 ATR); otherwise hold 20 sessions. A stand-in for post-earnings drift.
 spec_note: "[[NASDAQ Gap Drift]]"
-status: backtesting
+status: retired   # 2026-12-25 (round 22), do not trade: 3.9% a year with a 17.5% worst fall (419 trades, +0.23R), while just holding QQQ made 18.3%. Was: backtesting
 market: us
 symbols: [NASDAQ:AAPL, NASDAQ:MSFT, NASDAQ:NVDA, NASDAQ:AMZN, NASDAQ:GOOGL]
 timeframe: 1d

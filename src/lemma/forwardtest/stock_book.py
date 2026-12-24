@@ -273,14 +273,21 @@ def play(b: Book, L: dict[str, Any], bars: dict[str, pd.Series], day: str) -> No
 
 
 # ── the clock ──
+def trades(venue: str, day: date) -> bool:
+    """Can the exchange be open that day? New York's holidays are known ahead; elsewhere a holiday shows as a day without a bar."""
+    from lemma.forwardtest import us_filings  # late: it brings the filing reader along
+
+    return day.weekday() < 5 and (venue != "us" or pd.Timestamp(day) in us_filings.sessions())
+
+
 def session_due(b: Book, now: float) -> pd.Timestamp:
-    """The latest weekday whose bar and the rule's own data are complete by now."""
+    """The latest session whose bar and the rule's own data are complete by now."""
     v = VENUE[b.venue]
     d = datetime.fromtimestamp(now, v["tz"])
     day = d.date()
     if d < datetime.combine(day, v["close"], v["tz"]) + timedelta(hours=b.ready):
         day -= timedelta(days=1)
-    while day.weekday() >= 5:
+    while not trades(b.venue, day):
         day -= timedelta(days=1)
     return pd.Timestamp(day)
 
@@ -295,7 +302,7 @@ def next_open(b: Book, session: pd.Timestamp) -> float:
     """The last moment for new orders: the next session's open, or 15 minutes before its close for a closing-auction book."""
     v = VENUE[b.venue]
     day = session.date() + timedelta(days=1)
-    while day.weekday() >= 5:
+    while not trades(b.venue, day):
         day += timedelta(days=1)
     if b.until == "close":
         return datetime.combine(day, closing(b.venue, day), v["tz"]).timestamp() - 900

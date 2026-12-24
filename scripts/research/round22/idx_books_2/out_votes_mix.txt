@@ -1,0 +1,13 @@
+IDX labs: read idx_dead/NOTES.md. The old IDX table does hold the companies that died from 2020 on; the hole is before 2020 (130 of 672 names). Repaired table: idx_dead.
+leaders 4 s; best voter 2011 (0.9, 5, 5, 0, 3.0, 3.0) 2026 (0.85, 3, 15, 1, 5.0, 3.0)
+neural phase 0 4 s; median voter 38.2
+neural phase 1 4 s; median voter 35.7
+neural phase 2 4 s; median voter 35.5
+neural phase 3 4 s; median voter 32.7
+neural phase 4 5 s; median voter 35.1
+vote book, neural day 0             39.5% Sh 2.47 DD 16.6 | 22 55 21 15 -3 95 26 8 11 30 153 11 19 36 239 34
+neural day 1                        38.9% Sh 2.40 DD 18.1 | dSh -0.07 eq.risk  38.2% | 19 56 16 16 -3 94 19 8 16 30 141 16 18 45 254 25
+neural day 2                        37.5% Sh 2.34 DD 18.8 | dSh -0.13 eq.risk  37.0% | 22 47 21 18 -2 98 18 3 14 21 145 18 22 36 251 15
+neural day 3                        36.9% Sh 2.31 DD 19.8 | dSh -0.15 eq.risk  36.5% | 26 49 18 14 -2 96 22 2 19 23 137 28 13 34 246 7
+neural day 4                        41.0% Sh 2.50 DD 19.1 | dSh +0.03 eq.risk  40.0% | 23 54 23 16 -7 100 25 2 16 22 150 26 21 38 289 29
+neural voters on all five days      40.0% Sh 2.50 DD 17.6 | dSh +0.03 eq.risk  40.1% | 26 51 20 17 -2 98 22 7 16 24 144 23 17 39 254 27

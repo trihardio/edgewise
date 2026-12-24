@@ -1,0 +1,82 @@
+Round 22 lead, 24 Dec: no LSE Data downloads until 08:00 local on 25 December (reset is 00:00 UTC = 08:00 here, not 07:00). Rows left today belong to lab ndx_stocks_in_play, up to 4.5M; leave 0.35M for the app.
+ndx_stocks_in_play: write the day-picking rule in NOTES.md before downloading; check minutes against daily bars by year first; if rows run short, take a random part of the picked days in every year. NQ, ES, FX minutes 2017-2026 are on disk: data/cache/lit_amd/raw/.
+All labs: write scratch files only in your own lab folder (x.xml and run_dummy landed in the project root), and update NOTES.md often: the Mac is on battery and may stop.
+All labs: no home-folder path in any file in the repo (public; the release check refuses it): use Path(__file__).resolve().parents[n] or paths relative to the project. x.xml and run_dummy were moved out of the project root.
+paper_gap, us_books_2: Winter Shield and Snapback Shield (src/lemma/forwardtest/us_shield.py) were repaired in commit 58a0c90 and run since 15:36: read that version.
+IDX labs: read idx_dead/NOTES.md. The old IDX table does hold the companies that died from 2020 on; the hole is before 2020 (130 of 672 names). Repaired table: idx_dead.
+heavy: 2 jobs are running, waiting for a turn
+ALUM.L 4795 2008-01-02 2026-12-24 flat 0.25 max 0.07 novol 0.17
+COPA.L 4795 2008-01-02 2026-12-24 flat 0.34 max 0.21 novol 0.06
+NICK.L 4795 2008-01-02 2026-12-24 flat 0.01 max 0.61 novol 0.1
+ZINC.L 4795 2008-01-02 2026-12-24 flat 0.02 max 0.21 novol 0.25
+LEED.L 4321 2009-11-12 2026-12-22 flat 0.02 max 0.09 novol 0.69
+TINM.L 4321 2009-11-12 2026-12-22 flat 0.03 max 0.12 novol 0.52
+COCO.L 4322 2009-11-12 2026-12-24 flat 0.01 max 0.18 novol 0.12
+COFF.L 4795 2008-01-02 2026-12-24 flat 0.48 max 22.0 novol 0.08
+CORN.L 4795 2008-01-02 2026-12-24 flat 0.04 max 21.39 novol 0.11
+COTN.L 4541 2009-01-02 2026-12-24 flat 0.07 max 0.11 novol 0.21
+SOYB.L 15 2026-11-30 2026-12-24 flat 0.0 max 0.02 novol 0.0
+SOYO.L 14 2026-12-01 2026-12-22 flat 0.0 max 0.03 novol 0.07
+SUGA.L 4541 2009-01-02 2026-12-24 flat 0.01 max 0.12 novol 0.05
+WEAT.L 4795 2008-01-02 2026-12-24 flat 0.12 max 45.82 novol 0.07
+CRUD.L 4795 2008-01-02 2026-12-24 flat 0.01 max 0.2 novol 0.05
+BRNT.L 3747 2012-02-22 2026-12-24 flat 0.03 max 0.2 novol 0.13
+NGAS.L 4795 2008-01-02 2026-12-24 flat 0.38 max 1782.0 novol 0.08
+UGAS.L 4795 2008-01-02 2026-12-24 flat 0.03 max 0.22 novol 0.49
+HEAT.L 16 2026-11-30 2026-12-24 flat 0.0 max 0.05 novol 0.0
+CATL.L 4541 2009-01-02 2026-12-24 flat 0.05 max 0.22 novol 0.45
+HOGS.L 4795 2008-01-02 2026-12-24 flat 0.12 max 75.44 novol 0.36
+BULL.L 4795 2008-01-02 2026-12-24 flat 0.03 max 0.09 novol 0.19
+SLVR.L 4795 2008-01-02 2026-12-24 flat 0.01 max 0.17 novol 0.08
+PHAU.L 4795 2008-01-02 2026-12-24 flat 0.0 max 0.08 novol 0.05
+PHAG.L 4795 2008-01-02 2026-12-24 flat 0.01 max 0.2 novol 0.05
+PHPT.L 1 2026-12-24 2026-12-24 flat 0.0 max nan novol 0.0
+PHPD.L 1 2026-12-24 2026-12-24 flat 0.0 max nan novol 0.0
+AIGC.L 4795 2008-01-02 2026-12-24 flat 0.01 max 0.21 novol 0.11
+AIGA.L 15 2026-11-30 2026-12-24 flat 0.0 max 0.01 novol 0.0
+AIGE.L 16 2026-11-30 2026-12-24 flat 0.0 max 0.04 novol 0.0
+AIGI.L 4795 2008-01-02 2026-12-24 flat 0.02 max 0.1 novol 0.09
+AIGP.L 16 2026-11-30 2026-12-24 flat 0.0 max 0.03 novol 0.0
+AIGL.L 4794 2008-01-02 2026-12-22 flat 0.07 max 0.11 novol 0.57
+AIGS.L 4794 2008-01-02 2026-12-22 flat 0.05 max 0.09 novol 0.55
+AIGG.L 15 2026-12-01 2026-12-24 flat 0.0 max 0.02 novol 0.0
+USO 5210 2006-04-10 2026-12-23 flat 0.01 max 0.25 novol 0.0
+BNO 4167 2010-06-02 2026-12-23 flat 0.02 max 0.22 novol 0.01
+USL 4792 2007-12-06 2026-12-23 flat 0.01 max 0.2 novol 0.0
+UNG 4954 2007-04-18 2026-12-23 flat 0.01 max 0.25 novol 0.0
+UNL 4270 2010-01-04 2026-12-23 flat 0.03 max 0.16 novol 0.01
+UGA 4736 2008-02-28 2026-12-23 flat 0.01 max 0.22 novol 0.0
+CORN 4162 2010-06-09 2026-12-23 flat 0.02 max 0.15 novol 0.0
+SOYB 3839 2011-09-19 2026-12-23 flat 0.03 max 0.1 novol 0.0
+WEAT 3839 2011-09-19 2026-12-23 flat 0.04 max 0.16 novol 0.0
+CANE 3839 2011-09-19 2026-12-23 flat 0.07 max 0.13 novol 0.04
+CPER 3798 2011-11-15 2026-12-23 flat 0.1 max 0.5 novol 0.09
+DBA 5024 2007-01-05 2026-12-23 flat 0.02 max 0.09 novol 0.0
+DBB 5024 2007-01-05 2026-12-23 flat 0.02 max 0.09 novol 0.0
+DBC 5254 2006-02-06 2026-12-23 flat 0.02 max 0.08 novol 0.0
+PDBC 3049 2014-11-07 2026-12-23 flat 0.04 max 0.08 novol 0.01
+GLD 5529 2005-01-03 2026-12-23 flat 0.0 max 0.11 novol 0.0
+SLV 5197 2006-04-28 2026-12-23 flat 0.02 max 0.29 novol 0.0
+PPLT 4266 2010-01-08 2026-12-23 flat 0.0 max 0.18 novol 0.0
+PALL 4266 2010-01-08 2026-12-23 flat 0.0 max 0.21 novol 0.0
+DBO 5024 2007-01-05 2026-12-23 flat 0.01 max 0.17 novol 0.0
+DBE 5024 2007-01-05 2026-12-23 flat 0.02 max 0.14 novol 0.0
+DBS MISSING YFTzMissingError('$DBS: possibly delisted; no timezone found
+DBP 5024 2007-01-05 2026-12-23 flat 0.01 max 0.15 novol 0.0
+GSG 5139 2006-07-21 2026-12-23 flat 0.02 max 0.12 novol 0.0
+BCI 2447 2017-03-31 2026-12-23 flat 0.03 max 0.08 novol 0.01
+COMT 3065 2014-10-16 2026-12-23 flat 0.01 max 0.11 novol 0.0
+USCI 4119 2010-08-10 2026-12-23 flat 0.01 max 0.11 novol 0.0
+JO 1 2023-06-08 2023-06-08 flat 0.0 max nan novol 0.0
+NIB MISSING YFTzMissingError('$NIB: possibly delisted; no timezone found
+SGG MISSING YFTzMissingError('$SGG: possibly delisted; no timezone found
+BAL MISSING YFTzMissingError('$BAL: possibly delisted; no timezone found
+COW MISSING YFTzMissingError('$COW: possibly delisted; no timezone found
+JJC MISSING YFTzMissingError('$JJC: possibly delisted; no timezone found
+JJG MISSING YFTzMissingError('$JJG: possibly delisted; no timezone found
+JJN MISSING YFTzMissingError('$JJN: possibly delisted; no timezone found
+JJU MISSING YFTzMissingError('$JJU: possibly delisted; no timezone found
+LD MISSING YFTzMissingError('$LD: possibly delisted; no timezone found'
+BIL 4925 2007-05-30 2026-12-23 flat 0.37 max 0.0 novol 0.0
+UUP 4987 2007-03-01 2026-12-23 flat 0.04 max 0.04 novol 0.0
+TIP 5529 2005-01-03 2026-12-23 flat 0.02 max 0.04 novol 0.0

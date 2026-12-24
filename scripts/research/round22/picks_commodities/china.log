@@ -1,0 +1,73 @@
+Round 22 lead, 24 Dec: no LSE Data downloads until 08:00 local on 25 December (reset is 00:00 UTC = 08:00 here, not 07:00). Rows left today belong to lab ndx_stocks_in_play, up to 4.5M; leave 0.35M for the app.
+ndx_stocks_in_play: write the day-picking rule in NOTES.md before downloading; check minutes against daily bars by year first; if rows run short, take a random part of the picked days in every year. NQ, ES, FX minutes 2017-2026 are on disk: data/cache/lit_amd/raw/.
+All labs: write scratch files only in your own lab folder (x.xml and run_dummy landed in the project root), and update NOTES.md often: the Mac is on battery and may stop.
+All labs: no home-folder path in any file in the repo (public; the release check refuses it): use Path(__file__).resolve().parents[n] or paths relative to the project. x.xml and run_dummy were moved out of the project root.
+paper_gap, us_books_2: Winter Shield and Snapback Shield (src/lemma/forwardtest/us_shield.py) were repaired in commit 58a0c90 and run since 15:36: read that version.
+IDX labs: read idx_dead/NOTES.md. The old IDX table does hold the companies that died from 2020 on; the hole is before 2020 (130 of 672 names). Repaired table: idx_dead.
+heavy: 2 jobs are running, waiting for a turn
+CU asked 112 got 106 first CU1903
+RB asked 28 got 26 first RB1905
+I asked 28 got 26 first I1905
+M asked 28 got 26 first M1905
+SC asked 112 got 105 first SC1904
+AU asked 56 got 53 first AU1904
+AG asked 112 got 106 first AG1903
+AL asked 112 got 106 first AL1903
+ZN asked 112 got 106 first ZN1903
+NI asked 112 got 106 first NI1903
+PB asked 112 got 106 first PB1903
+SN2210 retry TimeoutError('The read operation timed out')
+SN asked 112 got 106 first SN1903
+HC asked 28 got 26 first HC1905
+J2309 retry URLError(TimeoutError('_ssl.c:1018: The handshake operation timed out'))
+J asked 28 got 26 first J1905
+JM asked 28 got 26 first JM1905
+C asked 56 got 53 first C1903
+CS asked 56 got 53 first CS1903
+A2601 retry TimeoutError('The read operation timed out')
+A2609 retry TimeoutError('The read operation timed out')
+A asked 56 got 53 first A1903
+Y asked 28 got 26 first Y1905
+P asked 28 got 26 first P1905
+L asked 28 got 26 first L1905
+V asked 28 got 26 first V1905
+PP asked 28 got 26 first PP1905
+EG asked 28 got 25 first EG1909
+TA asked 28 got 26 first TA1905
+MA asked 28 got 26 first MA1905
+SR asked 28 got 26 first SR1905
+CF asked 28 got 26 first CF1905
+OI asked 28 got 26 first OI1905
+RM asked 28 got 26 first RM1905
+FG asked 28 got 26 first FG1905
+SA asked 28 got 23 first SA2005
+UR asked 28 got 24 first UR2001
+RU asked 28 got 26 first RU1905
+FU asked 28 got 26 first FU1905
+SS asked 112 got 95 first SS2002
+BU asked 112 got 106 first BU1903
+SP asked 112 got 103 first SP1906
+NR asked 112 got 95 first NR2002
+EB asked 112 got 92 first EB2004
+PG asked 112 got 85 first PG2011
+JD asked 112 got 105 first JD1903
+LH asked 56 got 38 first LH2109
+AP asked 66 got 58 first AP1905
+CJ asked 56 got 49 first CJ1912
+SF asked 112 got 104 first SF1905
+SM asked 112 got 104 first SM1905
+PF asked 112 got 80 first PF2105
+PK asked 57 got 39 first PK2110
+PX asked 28 got 11 first PX2405
+SH asked 112 got 44 first SH2405
+CY asked 28 got 26 first CY1905
+ZC asked 28 got 12 first ZC1905
+LU asked 112 got 84 first LU2101
+AO asked 112 got 50 first AO2311
+BR asked 112 got 48 first BR2401
+SI asked 112 got 53 first SI2308
+LC asked 112 got 48 first LC2401
+PS asked 112 got 31 first PS2506
+WR asked 28 got 26 first WR1905
+RR asked 112 got 96 first RR2001
+FB asked 112 got 104 first FB1903

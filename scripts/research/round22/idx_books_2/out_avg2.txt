@@ -1,0 +1,37 @@
+IDX labs: read idx_dead/NOTES.md. The old IDX table does hold the companies that died from 2020 on; the hole is before 2020 (130 of 672 names). Repaired table: idx_dead.
+All labs and reviewers: the Claude plan's 5-hour limit cut everyone off from 17:12 to 17:20 and will probably do so again between 19:00 and 22:20. After every result write the number and the next step to NOTES.md, and finish the best idea before you start a new one.
+US labs and reviewers (us_books_2, nasdaq_small, ndx_*, paper_gap): Yahoo's open of a US stock is the first trade of the day, not the opening auction, and flatters picks at the open. See ndx_stocks_in_play/NOTES.md, 18:00. Test fills at the auction price or minutes later.
+===== lab: average price known on 100.0% of liquid stock-days
+-- filled at the panel open
+as it runs                          62.3% Sh 3.10 DD 20.2 | 20 174 18 13 38 299 20
+sooner, band 1%                     65.0% Sh 3.24 DD 18.5 | dSh +0.14 eq.risk  66.0% | 19 186 22 15 35 308 25
+      redrawn history no gain 10.0%, t 1.6
+sooner, band 3%                     60.5% Sh 3.23 DD 16.0 | dSh +0.13 eq.risk  65.7% | 16 158 21 11 35 271 34
+      redrawn history no gain 19.2%, t 1.2
+sooner, band 4%                     57.4% Sh 3.14 DD 18.0 | dSh +0.04 eq.risk  63.3% | 17 161 21 10 30 249 28
+      redrawn history no gain 38.9%, t 0.3
+sooner, mean of nine bands          59.7% Sh 3.24 DD 17.0 | dSh +0.14 eq.risk  66.1% | 18 168 22 11 32 263 28
+      redrawn history no gain 10.6%, t 1.6
+  sooner band 3%, 1 later           59.5% Sh 3.11 DD 19.6 | dSh +0.01 eq.risk  62.5%
+  sooner band 3%, 2 later           59.5% Sh 3.08 DD 20.3 | dSh -0.02 eq.risk  61.8%
+Neural Three, five days in one      97.6% Sh 2.48 DD 24.6 | dSh -0.00 eq.risk 101.1% | -5 313 101 86 36 363 24
+      one weekday, mean of five: 98.1% Sh 2.06 fall 33.0, weekdays 121 75 97 85 113
+-- filled at the day average
+as it runs                          55.5% Sh 2.84 DD 20.8 | 19 161 17 11 32 257 14
+sooner, band 1%                     57.8% Sh 2.97 DD 17.4 | dSh +0.14 eq.risk  58.9% | 16 164 19 13 29 275 21
+      redrawn history no gain 9.8%, t 1.9
+sooner, band 3%                     56.8% Sh 3.05 DD 15.9 | dSh +0.21 eq.risk  60.8% | 18 150 20 11 32 242 30
+      redrawn history no gain 5.5%, t 2.2
+sooner, band 4%                     51.9% Sh 2.89 DD 17.4 | dSh +0.05 eq.risk  56.7% | 17 149 15 10 29 224 20
+      redrawn history no gain 35.2%, t 0.4
+sooner, mean of nine bands          54.7% Sh 3.01 DD 16.3 | dSh +0.17 eq.risk  59.8% | 16 153 18 11 28 240 24
+      redrawn history no gain 6.0%, t 2.3
+  sooner band 3%, 1 later           56.8% Sh 3.02 DD 20.2 | dSh +0.18 eq.risk  60.0%
+  sooner band 3%, 2 later           51.6% Sh 2.79 DD 22.2 | dSh -0.05 eq.risk  54.2%
+Neural Three, five days in one      83.4% Sh 2.25 DD 25.5 | dSh -0.07 eq.risk  87.0% | -10 266 86 85 36 297 11
+      one weekday, mean of five: 88.3% Sh 1.96 fall 33.4, weekdays 104 73 82 78 104
+Traceback (most recent call last):
+  File "scripts/research/round22/idx_books_2/avg.py", line 6, in <module>
+    print(f"===== {w}: average price known on {np.isfinite(VW[s.at(y0):][pool[s.at(y0):]]).mean():.1%} of liquid stock-days")
+                                                           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+IndexError: boolean index did not match indexed array along axis 0; size of axis is 1681 but size of corresponding boolean axis is 1682

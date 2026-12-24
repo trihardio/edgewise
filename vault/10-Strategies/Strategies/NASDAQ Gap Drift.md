@@ -1,6 +1,6 @@
 ---
 type: strategy
-status: backtesting
+status: retired
 market: us
 symbols: [NASDAQ:AAPL, NASDAQ:MSFT, NASDAQ:NVDA, NASDAQ:AMZN, NASDAQ:GOOGL]
 timeframe: 1d
@@ -10,6 +10,8 @@ source: claude
 updated: 2026-11-25
 ---
 # NASDAQ Gap Drift
+
+**Retired on 2026-12-25 (round 22, D-247):** 2026-12-25 (round 22), do not trade: 3.9% a year with a 17.5% worst fall (419 trades, +0.23R), while just holding QQQ made 18.3%. Was: backtesting
 
 Built 2026-11-25 because Rassam asked for market-specific strategies (IDX, NASDAQ, crypto) in the Strategy Tester. Concept: none yet. The closest map is [[Quant]].
 Strategy Tester: grouped under US stocks. Run it from the NASDAQ stocks tab.

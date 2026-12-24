@@ -1,0 +1,19 @@
+rows 75256 with a trade in the next minute 0.11 contracts a day 67578
+P offset 0.02                                bets  3309 days   9 win 58.2 cost 0.60 -1.52c a bet, day t -1.2 | high:-2.0(1519) low:-1.1(1790)
+P offset 0.03                                bets  2879 days   9 win 56.5 cost 0.57 -0.75c a bet, day t -0.5 | high:-1.1(1316) low:-0.4(1563)
+P offset 0.05                                bets  2234 days   9 win 56.0 cost 0.55 +0.48c a bet, day t +0.2 | high:+1.7(1031) low:-0.5(1203)
+P offset 0.08                                bets  1563 days   9 win 57.1 cost 0.55 +2.57c a bet, day t +0.8 | high:+2.8(721) low:+2.4(842)
+   offset 0.05 by side                       bets  2234 days   9 win 56.0 cost 0.55 +0.48c a bet, day t +0.2 | -1:+3.5(1467) 1:-5.2(767)
+   by price                                  bets  2234 days   9 win 56.0 cost 0.55 +0.48c a bet, day t +0.2 | (0.0, 0.05]:-4.1(27) (0.05, 0.2]:-0.3(276) (0.2, 0.5]:-3.9(600) (0.5, 0.8]:+1.7(823) (0.8, 0.95]:+4.3(508)
+   first fill a market only                  bets   790 days   9 win 53.2 cost 0.54 -1.18c a bet, day t -0.6
+   on touch                                  bets  2453 days   9 win 55.0 cost 0.54 +0.67c a bet, day t +0.3
+   dollars at 10% of the minute's trades, 200 contracts at most: [0.0, 33.0, 141.0, -66.0, -9.0, 100.0, -30.0, 17.0, -251.0]
+mid offset 0.02                              bets  5071 days   9 win 61.2 cost 0.63 -1.49c a bet, day t -1.8 | high:-2.4(2332) low:-0.7(2739)
+mid offset 0.03                              bets  3700 days   9 win 56.7 cost 0.58 -1.68c a bet, day t -1.5 | high:-2.5(1719) low:-0.9(1981)
+mid offset 0.05                              bets  2484 days   9 win 52.3 cost 0.52 +0.09c a bet, day t +0.1 | high:-0.2(1162) low:+0.4(1322)
+mid offset 0.08                              bets  1690 days   9 win 50.1 cost 0.48 +1.70c a bet, day t +1.0 | high:+2.1(800) low:+1.4(890)
+   offset 0.05 by side                       bets  2484 days   9 win 52.3 cost 0.52 +0.09c a bet, day t +0.1 | -1:+5.9(1630) 1:-10.9(854)
+   by price                                  bets  2484 days   9 win 52.3 cost 0.52 +0.09c a bet, day t +0.1 | (0.0, 0.05]:-3.8(25) (0.05, 0.2]:-1.5(283) (0.2, 0.5]:-4.9(825) (0.5, 0.8]:+2.1(1050) (0.8, 0.95]:+8.4(301)
+   first fill a market only                  bets   729 days   9 win 52.8 cost 0.54 -0.89c a bet, day t -0.5
+   on touch                                  bets  2592 days   9 win 52.4 cost 0.52 +0.13c a bet, day t +0.1
+   dollars at 10% of the minute's trades, 200 contracts at most: [-1.0, -8.0, 104.0, -66.0, 82.0, 92.0, 33.0, 77.0, -49.0]

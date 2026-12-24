@@ -1,0 +1,40 @@
+Round 22 lead, 24 Dec: no LSE Data downloads until 08:00 local on 25 December (reset is 00:00 UTC = 08:00 here, not 07:00). Rows left today belong to lab ndx_stocks_in_play, up to 4.5M; leave 0.35M for the app.
+ndx_stocks_in_play: write the day-picking rule in NOTES.md before downloading; check minutes against daily bars by year first; if rows run short, take a random part of the picked days in every year. NQ, ES, FX minutes 2017-2026 are on disk: data/cache/lit_amd/raw/.
+All labs: write scratch files only in your own lab folder (x.xml and run_dummy landed in the project root), and update NOTES.md often: the Mac is on battery and may stop.
+All labs: no home-folder path in any file in the repo (public; the release check refuses it): use Path(__file__).resolve().parents[n] or paths relative to the project. x.xml and run_dummy were moved out of the project root.
+paper_gap, us_books_2: Winter Shield and Snapback Shield (src/lemma/forwardtest/us_shield.py) were repaired in commit 58a0c90 and run since 15:36: read that version.
+IDX labs: read idx_dead/NOTES.md. The old IDX table does hold the companies that died from 2020 on; the hole is before 2020 (130 of 672 names). Repaired table: idx_dead.
+All labs and reviewers: the Claude plan's 5-hour limit cut everyone off from 17:12 to 17:20 and will probably do so again between 19:00 and 22:20. After every result write the number and the next step to NOTES.md, and finish the best idea before you start a new one.
+All labs: one job of 2.9 GB (sure_calls s5_us.py) blocked everyone from 17:38 to about 18:17. A job over 1 GB must be split before it is queued: one horizon or one year a job, float32, only the columns needed, results saved per part. sure_calls: this counts for your next models too.
+US labs and reviewers (us_books_2, nasdaq_small, ndx_*, paper_gap): Yahoo's open of a US stock is the first trade of the day, not the opening auction, and flatters picks at the open. See ndx_stocks_in_play/NOTES.md, 18:00. Test fills at the auction price or minutes later.
+IDX reviewers: the IDX table changes from Yahoo's split-adjusted prices to the exchange's own on 2 January 2020 (82 of 657 stocks change scale by over 20%), and again at every split. Count holdings in adjusted units (review_picks_idx/report.md).
+rows 2866735 Nasdaq 922740
+A lab as claimed                   cagr   47.1 SR  1.87 dd   -21 bps  16.3 | 14 29 11 106 41 73 99 45 5 56 68 54
+   2x costs                        cagr   20.9 SR  0.97 dd   -35 bps   8.5 | -6 6 -6 69 17 39 63 17 -12 29 38 25
+   mean of 18                      cagr   32.7 SR  1.72 dd   -18 bps  11.8 | 15 19 5 66 20 47 65 34 3 44 62 31
+   picks M10g10 M5g10 M5g10 M5g10 M5g10 M5g10 M5g10 M5g10 M5g10 M5g10 M5g10 M5g10 worst [('2020-11-23', -8.3), ('2021-02-08', -8.1), ('2016-09-19', -6.4)]
+A second noise draw                cagr   39.8 SR  1.70 dd   -21 bps  14.2 | 12 31 9 94 26 70 101 10 24 41 48 42
+B no filter on the move            cagr   47.1 SR  1.87 dd   -21 bps  16.3 | 14 29 11 106 41 73 99 45 5 56 68 54
+   2x costs                        cagr   20.9 SR  0.97 dd   -35 bps   8.5 | -6 6 -6 69 17 39 63 17 -12 29 38 25
+   mean of 18                      cagr   32.7 SR  1.72 dd   -18 bps  11.8 | 15 19 5 66 20 47 65 34 3 44 62 31
+   picks M10g10 M5g10 M5g10 M5g10 M5g10 M5g10 M5g10 M5g10 M5g10 M5g10 M5g10 M5g10 worst [('2020-11-23', -8.3), ('2021-02-08', -8.1), ('2016-09-19', -6.4)]
+B second draw                      cagr   39.8 SR  1.70 dd   -21 bps  14.2 | 12 31 9 94 26 70 101 10 24 41 48 42
+C and true price $5+               cagr   45.1 SR  1.83 dd   -21 bps  15.7 | 15 14 3 109 40 80 95 45 6 58 73 49
+   2x costs                        cagr   19.1 SR  0.92 dd   -35 bps   7.9 | -11 -4 -10 72 17 44 59 17 -12 30 42 21
+   mean of 18                      cagr   32.1 SR  1.71 dd   -18 bps  11.6 | 13 14 5 67 20 50 64 35 3 44 63 29
+   picks M5g0 M10g10 M10g10 M5g10 M5g10 M5g10 M5g10 M5g10 M5g10 M5g10 M5g10 M5g10 worst [('2020-11-23', -8.3), ('2021-02-08', -8.1), ('2021-03-08', -6.0)]
+C second draw                      cagr   38.9 SR  1.67 dd   -22 bps  13.9 | 20 24 8 96 26 65 98 8 26 43 46 38
+D noise 0.19 ATR as measured       cagr   39.4 SR  1.73 dd   -26 bps  14.0 | 14 19 21 103 25 58 53 29 26 69 35 41
+   2x costs                        cagr   14.9 SR  0.78 dd   -30 bps   6.3 | -3 -1 4 71 6 30 20 2 -2 42 12 16
+   mean of 18                      cagr   28.7 SR  1.66 dd   -19 bps  10.5 | 19 10 10 60 12 54 47 12 12 45 45 33
+   picks M10g10 M5g10 M5g10 M5g10 M5g10 M5g10 M5g0 M5g0 M5g0 M5g10 M5g10 M5g10 worst [('2021-02-08', -8.9), ('2016-09-19', -6.6), ('2020-11-23', -6.4)]
+D all US                           cagr   31.1 SR  1.47 dd   -36 bps  11.5 | 31 31 28 55 17 45 38 14 4 64 62 1
+M5 g10 bps a name before costs: short 39.9 t 9.7 long 29.2 t 6.8
+own models, C                      cagr   27.0 SR  1.42 dd   -25 bps  10.1 | 25 19 3 56 9 45 97 3 -3 38 58 7
+   2x costs                        cagr    5.6 SR  0.39 dd   -44 bps   2.8 | 2 -1 -12 29 -6 16 60 -16 -16 18 31 -12
+   mean of 18                      cagr   25.1 SR  1.46 dd   -25 bps   9.4 | 19 11 3 47 10 48 75 5 -7 65 54 2
+   picks M7g10 M7g10 M7g10 M7g10 M10g10 M7g10 M5g10 M7g10 M10g10 M10g10 M7g10 M7g10 worst [('2021-02-08', -9.3), ('2020-11-23', -6.1), ('2025-01-27', -5.3)]
+own models, D                      cagr   16.2 SR  1.11 dd   -23 bps   6.4 | 12 12 -0 42 4 35 56 6 -11 40 44 -19
+   2x costs                        cagr   -0.7 SR  0.03 dd   -40 bps   0.1 | -5 -4 -12 23 -8 11 32 -11 -22 22 23 -33
+   mean of 18                      cagr   16.1 SR  1.05 dd   -26 bps   6.4 | 9 11 -2 33 4 31 55 -2 -11 56 51 -14
+   picks M10g10 M10g10 M10g10 M10g10 M10g10 M10g10 M10g10 M10g10 M10g10 M10g10 M10g10 M10g10 worst [('2021-02-08', -5.4), ('2020-11-23', -4.7), ('2025-10-13', -4.2)]

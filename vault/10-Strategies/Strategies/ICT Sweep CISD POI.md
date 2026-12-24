@@ -1,6 +1,6 @@
 ---
 type: strategy
-status: backtesting        # idea | spec | backtesting | rejected | forward-testing | live | retired
+status: retired        # idea | spec | backtesting | rejected | forward-testing | live | retired
 family: ICT
 markets: [crypto]
 timeframes: [1h]
@@ -11,6 +11,8 @@ source: claude
 updated: 2026-11-23
 ---
 # ICT Sweep CISD POI
+
+**Retired on 2026-12-04 (D-150), numbers added on 2026-12-25 (round 22, D-247):** v2: 2026-12-04 (D-150): grade F; crypto round 6 (57,800 ICT versions) found no version that beats random entries. 2026-12-25 (round 22), do not trade: loses money in every year since 2022, 13.9% a year after costs (14,257 trades, 47% win, -0.17R); v3: 2026-12-04 (D-150): grade F; crypto round 6 (57,800 ICT versions) found no version that beats random entries. 2026-12-25 (round 22), do not trade: loses money in every year since 2022, 20.0% a year after costs (16,240 trades, 28% win, -0.27R); v4: 2026-12-04 (D-150): grade F; crypto round 6 (57,800 ICT versions) found no version that beats random entries. 2026-12-25 (round 22), do not trade: loses money in every year since 2022, 24.6% a year after costs (18,590 trades, 44% win, -0.29R); v5: 2026-12-04 (D-150): grade F; crypto round 6 (57,800 ICT versions) found no version that beats random entries. 2026-12-25 (round 22), do not trade: loses money in every year since 2022, 4.3% a year after costs (2,478 trades, 44% win, -0.29R)
 
 ## Edge hypothesis
 Stops resting under a recent swing low are a pool of forced sell orders. Once that pool is taken (sweep) and delivery flips ([[CISD]]), the buyers who sold into the sweep are trapped, and price returns to the zone ([[Point of Interest]]) that started the move. The losers: breakout sellers and stop-outs who entered the sweep.

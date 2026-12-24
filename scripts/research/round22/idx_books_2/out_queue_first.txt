@@ -1,0 +1,62 @@
+IDX labs: read idx_dead/NOTES.md. The old IDX table does hold the companies that died from 2020 on; the hole is before 2020 (130 of 672 names). Repaired table: idx_dead.
+All labs and reviewers: the Claude plan's 5-hour limit cut everyone off from 17:12 to 17:20 and will probably do so again between 19:00 and 22:20. After every result write the number and the next step to NOTES.md, and finish the best idea before you start a new one.
+US labs and reviewers (us_books_2, nasdaq_small, ndx_*, paper_gap): Yahoo's open of a US stock is the first trade of the day, not the opening auction, and flatters picks at the open. See ndx_stocks_in_play/NOTES.md, 18:00. Test fills at the auction price or minutes later.
+rows 787877 days 1008 days without data (holidays) 40 2020-01-02 2024-02-21
+year | liquid stocks a day | share with a queue | share with a day average | mean queue | day average over close | open equal to the last close | exchange prints a first trade | first trade over the panel's open
+scripts/research/round22/idx_books_2/queue_build.py:21: RuntimeWarning: Mean of empty slice
+  m = (s.yr == Y)[:, None] & pool; ft = (G["first"] * adj / O)[m]; ft = ft[np.isfinite(ft) & (ft > 0)]; print(Y, round(m[s.yr == Y].sum(1).mean()), round(float(np.isfinite(Q[m]).mean()), 3), round(float(np.isfinite(VW[m]).mean()), 3), round(float(np.nanmean(Q[m])), 3), round(float(np.nanmedian((VW / C)[m])), 4), round(float(same[m].mean()), 3), round(float((G["first"][m] > 0).mean()), 3), (round(float(np.median(ft)), 4), round(float((np.abs(ft - 1) < .001).mean()), 3)) if len(ft) else "")
+scripts/research/round22/idx_books_2/queue_build.py:21: RuntimeWarning: All-NaN slice encountered
+  m = (s.yr == Y)[:, None] & pool; ft = (G["first"] * adj / O)[m]; ft = ft[np.isfinite(ft) & (ft > 0)]; print(Y, round(m[s.yr == Y].sum(1).mean()), round(float(np.isfinite(Q[m]).mean()), 3), round(float(np.isfinite(VW[m]).mean()), 3), round(float(np.nanmean(Q[m])), 3), round(float(np.nanmedian((VW / C)[m])), 4), round(float(same[m].mean()), 3), round(float((G["first"][m] > 0).mean()), 3), (round(float(np.median(ft)), 4), round(float((np.abs(ft - 1) < .001).mean()), 3)) if len(ft) else "")
+2019 188 0.0 0.0 nan nan 0.465 0.0 
+2020 175 1.0 1.0 -0.019 1.0019 0.398 0.136 (1.0, 0.558)
+2021 280 1.0 1.0 0.027 1.0023 0.491 0.16 (1.0, 0.583)
+2022 308 1.0 1.0 0.003 1.0015 0.512 0.146 (1.0, 0.61)
+2023 278 1.0 1.0 0.031 1.0008 0.552 0.161 (1.0, 0.588)
+2024 266 0.146 0.146 0.071 1.0007 0.538 0.024 (1.0, 0.549)
+2025 333 0.0 0.0 nan nan 0.461 0.0 
+2026 370 0.0 0.0 nan nan 0.425 0.0 
+IDX labs: read idx_dead/NOTES.md. The old IDX table does hold the companies that died from 2020 on; the hole is before 2020 (130 of 672 names). Repaired table: idx_dead.
+All labs and reviewers: the Claude plan's 5-hour limit cut everyone off from 17:12 to 17:20 and will probably do so again between 19:00 and 22:20. After every result write the number and the next step to NOTES.md, and finish the best idea before you start a new one.
+US labs and reviewers (us_books_2, nasdaq_small, ndx_*, paper_gap): Yahoo's open of a US stock is the first trade of the day, not the opening auction, and flatters picks at the open. See ndx_stocks_in_play/NOTES.md, 18:00. Test fills at the auction price or minutes later.
+queue today, open to open,  1 sessions, liquid              : +0.57% t +22.0 | bid-heavy +0.25 offer-heavy -0.32 against all | +0.6 +0.7 +0.5 +0.5 +0.2 +nan +nan
+queue today, open to open,  1 sessions, over Rp 20 bn a day : +0.52% t +14.5 | bid-heavy +0.24 offer-heavy -0.28 against all | +0.6 +0.5 +0.6 +0.4 +0.2 +nan +nan
+queue today, open to open,  1 sessions, wanted              : +0.62% t  +5.8 | bid-heavy +0.28 offer-heavy -0.34 against all | +0.2 +1.1 +0.3 +0.6 +0.1 +nan +nan
+queue today, day average to day average,  1 sessions, liquid              : +0.17% t  +8.3 | bid-heavy +0.06 offer-heavy -0.12 against all | +0.2 +0.2 +0.1 +0.2 -0.1 +nan +nan
+queue today, day average to day average,  1 sessions, over Rp 20 bn a day : +0.16% t  +5.4 | bid-heavy +0.07 offer-heavy -0.09 against all | +0.3 +0.1 +0.2 +0.1 -0.2 +nan +nan
+queue today, day average to day average,  1 sessions, wanted              : +0.41% t  +4.6 | bid-heavy +0.18 offer-heavy -0.22 against all | +0.2 +0.7 +0.2 +0.4 +0.0 +nan +nan
+queue today, open to open,  2 sessions, liquid              : +0.66% t +16.4 | bid-heavy +0.28 offer-heavy -0.38 against all | +0.7 +0.7 +0.6 +0.6 +0.1 +nan +nan
+queue today, open to open,  2 sessions, over Rp 20 bn a day : +0.58% t +10.8 | bid-heavy +0.27 offer-heavy -0.32 against all | +0.8 +0.5 +0.7 +0.5 -0.1 +nan +nan
+queue today, open to open,  2 sessions, wanted              : +0.97% t  +5.4 | bid-heavy +0.46 offer-heavy -0.51 against all | +0.3 +1.6 +0.7 +1.0 -0.1 +nan +nan
+queue today, day average to day average,  2 sessions, liquid              : +0.25% t  +7.1 | bid-heavy +0.08 offer-heavy -0.17 against all | +0.3 +0.3 +0.2 +0.2 -0.1 +nan +nan
+queue today, day average to day average,  2 sessions, over Rp 20 bn a day : +0.22% t  +4.8 | bid-heavy +0.09 offer-heavy -0.13 against all | +0.4 +0.3 +0.2 +0.1 -0.3 +nan +nan
+queue today, day average to day average,  2 sessions, wanted              : +0.57% t  +3.4 | bid-heavy +0.29 offer-heavy -0.29 against all | +0.1 +1.1 +0.4 +0.4 +0.0 +nan +nan
+queue today, open to open,  5 sessions, liquid              : +0.76% t +10.4 | bid-heavy +0.30 offer-heavy -0.46 against all | +0.8 +1.0 +0.6 +0.8 -0.2 +nan +nan
+queue today, open to open,  5 sessions, over Rp 20 bn a day : +0.71% t  +8.1 | bid-heavy +0.30 offer-heavy -0.41 against all | +0.9 +0.8 +0.8 +0.5 -0.1 +nan +nan
+queue today, open to open,  5 sessions, wanted              : +1.35% t  +3.2 | bid-heavy +0.71 offer-heavy -0.65 against all | +0.7 +2.1 +1.0 +1.3 +0.5 +nan +nan
+queue today, day average to day average,  5 sessions, liquid              : +0.32% t  +4.8 | bid-heavy +0.08 offer-heavy -0.24 against all | +0.3 +0.5 +0.2 +0.4 -0.5 +nan +nan
+queue today, day average to day average,  5 sessions, over Rp 20 bn a day : +0.28% t  +3.3 | bid-heavy +0.10 offer-heavy -0.18 against all | +0.4 +0.4 +0.3 +0.1 -0.6 +nan +nan
+queue today, day average to day average,  5 sessions, wanted              : +0.97% t  +1.9 | bid-heavy +0.49 offer-heavy -0.49 against all | +0.5 +1.6 +0.7 +0.8 +0.6 +nan +nan
+queue today, open to open, 10 sessions, liquid              : +0.74% t  +7.3 | bid-heavy +0.27 offer-heavy -0.48 against all | +0.9 +1.0 +0.5 +0.8 -0.5 +nan +nan
+queue today, open to open, 10 sessions, over Rp 20 bn a day : +0.71% t  +5.2 | bid-heavy +0.33 offer-heavy -0.38 against all | +0.9 +0.8 +0.9 +0.4 -0.5 +nan +nan
+queue today, open to open, 10 sessions, wanted              : +1.63% t  +2.4 | bid-heavy +0.85 offer-heavy -0.78 against all | +0.7 +2.8 +0.7 +2.2 -1.5 +nan +nan
+queue today, day average to day average, 10 sessions, liquid              : +0.30% t  +3.1 | bid-heavy +0.05 offer-heavy -0.25 against all | +0.4 +0.4 +0.1 +0.4 -1.1 +nan +nan
+queue today, day average to day average, 10 sessions, over Rp 20 bn a day : +0.31% t  +2.3 | bid-heavy +0.14 offer-heavy -0.17 against all | +0.4 +0.4 +0.5 +0.1 -1.2 +nan +nan
+queue today, day average to day average, 10 sessions, wanted              : +1.24% t  +2.3 | bid-heavy +0.62 offer-heavy -0.62 against all | +0.4 +2.2 +0.3 +1.8 -0.0 +nan +nan
+queue today, open to open, 20 sessions, liquid              : +0.72% t  +4.5 | bid-heavy +0.23 offer-heavy -0.49 against all | +1.0 +0.6 +0.6 +1.0 -1.2 +nan +nan
+queue today, open to open, 20 sessions, over Rp 20 bn a day : +0.77% t  +3.2 | bid-heavy +0.35 offer-heavy -0.42 against all | +0.5 +0.9 +1.2 +0.6 -0.2 +nan +nan
+queue today, open to open, 20 sessions, wanted              : +1.07% t  +1.6 | bid-heavy +0.71 offer-heavy -0.36 against all | -0.6 +2.1 -0.7 +3.5 -1.9 +nan +nan
+queue today, day average to day average, 20 sessions, liquid              : +0.30% t  +1.9 | bid-heavy +0.02 offer-heavy -0.28 against all | +0.5 +0.1 +0.1 +0.6 -1.7 +nan +nan
+queue today, day average to day average, 20 sessions, over Rp 20 bn a day : +0.33% t  +1.5 | bid-heavy +0.16 offer-heavy -0.17 against all | -0.2 +0.6 +0.7 +0.3 -1.6 +nan +nan
+queue today, day average to day average, 20 sessions, wanted              : +0.63% t  +1.1 | bid-heavy +0.41 offer-heavy -0.22 against all | -0.7 +1.4 -1.1 +3.1 -1.9 +nan +nan
+mean queue of 5 days, day average, 5 sessions, liquid: +0.27% t  +2.3 | bid-heavy +0.09 offer-heavy -0.18 against all | +0.2 +0.5 +0.2 +0.2 -0.4 +nan +nan
+mean queue of 5 days, day average, 5 sessions, wanted: +1.27% t  +2.3 | bid-heavy +0.47 offer-heavy -0.80 against all | +1.5 +2.0 +0.5 +1.3 -1.8 +nan +nan
+mean queue of 5 days, day average, 20 sessions, liquid: +0.12% t  +0.2 | bid-heavy -0.07 offer-heavy -0.19 against all | +0.7 -0.5 -0.0 +0.5 -2.6 +nan +nan
+mean queue of 5 days, day average, 20 sessions, wanted: +1.15% t  +0.9 | bid-heavy -0.00 offer-heavy -1.15 against all | -2.3 +1.8 -0.8 +6.2 -2.9 +nan +nan
+mean queue of 5 days, day average, 60 sessions, liquid: +0.90% t  +1.3 | bid-heavy +0.22 offer-heavy -0.67 against all | +4.3 -0.5 -0.7 +1.0 +nan +nan +nan
+mean queue of 5 days, day average, 60 sessions, wanted: +0.24% t  +0.2 | bid-heavy -0.04 offer-heavy -0.29 against all | +2.3 -3.4 -6.8 +13.6 +nan +nan +nan
+mean queue of 20 days, day average, 5 sessions, liquid: +0.05% t  +0.4 | bid-heavy -0.07 offer-heavy -0.11 against all | +0.6 -0.1 -0.2 +0.1 -1.1 +nan +nan
+mean queue of 20 days, day average, 5 sessions, wanted: +0.34% t  +0.6 | bid-heavy +0.04 offer-heavy -0.31 against all | -0.5 +1.3 -1.1 +1.5 -1.4 +nan +nan
+mean queue of 20 days, day average, 20 sessions, liquid: +0.21% t  +0.3 | bid-heavy -0.14 offer-heavy -0.35 against all | +2.0 -0.6 -0.2 +0.1 -3.7 +nan +nan
+mean queue of 20 days, day average, 20 sessions, wanted: +0.69% t  -0.2 | bid-heavy +0.45 offer-heavy -0.24 against all | +0.9 +0.4 -2.0 +4.4 -2.5 +nan +nan
+mean queue of 20 days, day average, 60 sessions, liquid: +1.60% t  +1.5 | bid-heavy +0.47 offer-heavy -1.12 against all | +7.1 -1.2 -0.8 +1.9 +nan +nan +nan
+mean queue of 20 days, day average, 60 sessions, wanted: +0.59% t  +0.6 | bid-heavy +0.00 offer-heavy -0.59 against all | +8.8 -8.5 -5.5 +16.6 +nan +nan +nan

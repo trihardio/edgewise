@@ -81,7 +81,7 @@ The red bar at the top of the app takes you to each screen.
 | **Chart** | A full price chart you can draw on, with alerts and replay |
 | **Screener** | A list of every stock and coin that you can sort and search, and a scan for trades that match tested rules |
 | **World** | A map of which countries' markets are up or down, and a calendar of announcements |
-| **Brief** | A daily read on Indonesia and crypto, the week ahead, and price ranges from 1 day to 3 years for markets, stocks and coins |
+| **Brief** | A daily read on Indonesia, crypto and commodities, the week ahead, and price ranges from 1 day to 3 years for markets, stocks and coins |
 | **News** | Headlines for each market, with the important ones marked |
 | **Quant** | The deeper numbers: how much prices swing, interest rates, risk and seasons |
 | **Insider** | Very large crypto transfers as they happen |

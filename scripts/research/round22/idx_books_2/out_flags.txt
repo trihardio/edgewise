@@ -1,0 +1,15 @@
+reports 7340 2019-04-18 14:29:37.463000 2026-12-17 15:28:10.050000
+growth share of pool with a rank {2019: 0.34, 2020: 0.66, 2021: 0.78, 2022: 0.83, 2023: 0.83, 2024: 0.7, 2025: 0.72, 2026: 0.8}
+broad share of pool with a rank {2019: 0.34, 2020: 0.66, 2021: 0.78, 2022: 0.83, 2023: 0.83, 2024: 0.7, 2025: 0.72, 2026: 0.8}
+cheap share of pool with a rank {2019: 0.34, 2020: 0.66, 2021: 0.78, 2022: 0.83, 2023: 0.83, 2024: 0.7, 2025: 0.72, 2026: 0.8}
+quality share of pool with a rank {2019: 0.34, 2020: 0.66, 2021: 0.78, 2022: 0.83, 2023: 0.83, 2024: 0.7, 2025: 0.72, 2026: 0.8}
+          n  stocks
+kind               
+board  1777     585
+bond    806      88
+mgmt   4044     855
+Traceback (most recent call last):
+  File "scripts/research/round22/idx_books_2/flags.py", line 17, in <module>
+    k = pd.read_parquet(ME / "data/ksei_debt.parquet"); k = k[k.num > 0]; files = np.sort(k.asof.unique()); g = k.groupby("Code").agg(first=("asof", "min"), last=("asof", "max"), num=("num", "max"), type=("type", "first")).reset_index(); g["code"] = g.Code.str[:4]; g = g[g.code.isin(pos)]
+                                                                                          ^^^^^^^^^^^^^
+AttributeError: 'function' object has no attribute 'unique'

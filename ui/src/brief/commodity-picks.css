@@ -1,0 +1,7 @@
+.cp-say { padding-bottom: var(--s2); font-size: var(--text-lg); line-height: 1.45; color: var(--text-1); max-width: 100ch; }
+.cp-table :is(th, td) { white-space: nowrap; }
+.cp-table .cp-vote, .cp-table thead th:not(:first-child) { text-align: center; }
+.cp-table td { text-align: center; }
+.cp-table b { font-weight: 600; color: var(--text-1); }
+.cp-vote { color: var(--text-2); }
+.cp-vote[data-vote='0'] { color: var(--mute); }

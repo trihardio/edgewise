@@ -97,3 +97,13 @@ def test_a_saved_batch_says_when_its_costs_or_rules_moved():
     assert grade._stale(j) is None
     assert "slippage_ticks" in grade._stale({**j, "costs": {**j["costs"], "slippage_ticks": 0}})
     assert "rules changed" in grade._stale({**j, "rules": "x"})
+
+
+def test_a_batch_run_with_other_holding_limits_is_out_of_date():
+    """Hourly stock tests sell by the 15 and 5 day limits (D-064). A strategy's own shorter stop makes them irrelevant."""
+    def said(spec, own, **limits):
+        return grade._stale({"mode": "intraday", "costs": {}, "spec": f"strategies/{spec}.yaml", **limits,
+                             "rows": [{"symbol": "IDX:BBRI", "time_stop_bars": own}]}) or ""
+    assert "holding limits" in said("idx-intraday-opening-range-break-v3", None, cap_days=None, soft_days=None)
+    assert "holding limits" not in said("idx-intraday-opening-range-break-v3", 105, cap_days=15, soft_days=5)
+    assert "holding limits" not in said("crypto-delisting-notice-short", 72, cap_days=None, soft_days=None)

@@ -297,3 +297,7 @@
 .pstrat-pos { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); column-gap: var(--gutter); padding: 0 var(--s4); }
 .pstrat-pos li { display: grid; grid-template-columns: minmax(0, 1fr) auto 48px; gap: var(--s2); padding: 4px 0; border-bottom: 1px solid var(--line); }
 .pstrat-pos b { text-align: right; }
+.pstrat-green { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 var(--gutter); padding: 0 var(--s4); line-height: 1.5; }
+.pstrat-green dt { color: var(--mute); }
+.pstrat-green b { font-weight: 600; color: var(--text-1); }
+.pstrat-green small { font-size: var(--text-xs); color: var(--mute); }

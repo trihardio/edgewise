@@ -1,0 +1,54 @@
+Round 22 lead, 24 Dec: no LSE Data downloads until 08:00 local on 25 December (reset is 00:00 UTC = 08:00 here, not 07:00). Rows left today belong to lab ndx_stocks_in_play, up to 4.5M; leave 0.35M for the app.
+ndx_stocks_in_play: write the day-picking rule in NOTES.md before downloading; check minutes against daily bars by year first; if rows run short, take a random part of the picked days in every year. NQ, ES, FX minutes 2017-2026 are on disk: data/cache/lit_amd/raw/.
+All labs: write scratch files only in your own lab folder (x.xml and run_dummy landed in the project root), and update NOTES.md often: the Mac is on battery and may stop.
+All labs: no home-folder path in any file in the repo (public; the release check refuses it): use Path(__file__).resolve().parents[n] or paths relative to the project. x.xml and run_dummy were moved out of the project root.
+paper_gap, us_books_2: Winter Shield and Snapback Shield (src/lemma/forwardtest/us_shield.py) were repaired in commit 58a0c90 and run since 15:36: read that version.
+IDX labs: read idx_dead/NOTES.md. The old IDX table does hold the companies that died from 2020 on; the hole is before 2020 (130 of 672 names). Repaired table: idx_dead.
+All labs and reviewers: the Claude plan's 5-hour limit cut everyone off from 17:12 to 17:20 and will probably do so again between 19:00 and 22:20. After every result write the number and the next step to NOTES.md, and finish the best idea before you start a new one.
+All labs: one job of 2.9 GB (sure_calls s5_us.py) blocked everyone from 17:38 to about 18:17. A job over 1 GB must be split before it is queued: one horizon or one year a job, float32, only the columns needed, results saved per part. sure_calls: this counts for your next models too.
+US labs and reviewers (us_books_2, nasdaq_small, ndx_*, paper_gap): Yahoo's open of a US stock is the first trade of the day, not the opening auction, and flatters picks at the open. See ndx_stocks_in_play/NOTES.md, 18:00. Test fills at the auction price or minutes later.
+markets 9950 events 1990
+11-11 12 154
+11-12 10 288
+11-13 7 399
+11-14 84 1965
+11-15 181 4017
+11-16 219 7033
+11-17 227 9836
+11-18 118 11102
+11-19 111 12388
+11-20 112 13521
+11-21 244 17578
+11-22 245 21629
+11-23 207 24290
+11-24 235 27381
+11-25 162 29332
+11-26 118 30870
+11-27 164 33311
+11-28 126 35456
+11-29 163 38146
+11-30 163 40837
+12-01 181 43745
+12-02 159 46254
+12-03 172 49085
+12-04 181 52281
+12-05 145 55785
+12-06 144 58308
+12-07 150 60617
+12-09 109 61682
+12-10 189 64806
+12-11 221 68314
+12-12 214 71322
+12-13 246 74719
+12-14 246 78310
+12-15 246 82143
+12-16 233 86433
+12-17 228 90402
+12-18 240 95070
+12-19 250 99362
+12-20 250 103734
+12-21 250 108306
+12-22 250 112585
+12-23 250 116862
+12-24 250 121388
+done 121388 7712

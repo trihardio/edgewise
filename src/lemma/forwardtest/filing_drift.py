@@ -58,6 +58,9 @@ LATE = 0.25                 # share of an evening's reports that may still be mi
 GONE = 5                    # sessions without any bar after which a holding no longer trades
 MAX_SEEN = 0.03             # half-spread a quote may show: the cap of the tested estimate. Yahoo has only placeholders, 25% off, for many small stocks
 UNSEEN = "spread not seen"
+# A year on a short of IWM, for every account that sells it. Measured by round 22's lab us_books_2 at 1.1 to 1.8%, from what short Russell funds
+# pay by their own values and from Interactive Brokers' fee of 23 December 2026 (1.11%); its reviewer charged 1.5%. Before that 0.3% was assumed.
+IWM_LOAN = 0.015
 
 
 # ── the accounts, as first filed ──
@@ -667,8 +670,8 @@ def advance(b: sb.Book, L: dict[str, Any], now: float) -> None:
 BLANK = sb.BLANK | {"spreads": {}}
 BOOK = sb.Book(rule="us-filing-drift", file="us_filing_drift.json", venue="us", decide=lambda session, ledger: [], tier="WIN", equity0=100_000.0,
                halt_pct=26,  # 1.25 x 21, as in round 19
-               tested={"year_pct": 19.2, "sharpe": 1.50, "max_drawdown_pct": 21, "window": "2016 to 2026-12-21", "trades": 822, "win_pct": 56,
-                       "note": "18.7% a year with the autumn of 2026; at twice the cost no better than SPY"},
+               tested={"year_pct": 19.9, "sharpe": 1.47, "max_drawdown_pct": 24, "window": "2016 to 2026-12-21", "trades": 832, "win_pct": 56,
+                       "note": "dead companies in; at twice the cost 13.0%, no better than SPY"},
                ready=6.5, until="close")  # the SEC's list is out about 6 hours after the close
 
 

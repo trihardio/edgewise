@@ -1,0 +1,3 @@
+{"about": "Venue Fade, average of 128 (round 22, labs paper_gap and review_paper_gap). Every combination of these is one version and gets an equal part of the account: venue lists x days held x with or without the hedge x with or without a stop 30% above the entry x every coin or only those up more than `jump` in 72 hours. Nothing is picked again in January.",
+ "venues": [["upbit"], ["bithumb"], ["upbit", "bithumb"], ["upbit", "bithumb", "coinbase"]],
+ "holds": [3, 7, 14, 30], "stop": 0.3, "jump": 0.1}

@@ -17,7 +17,7 @@ summary: >-
   gain over 7.5%, price 6% above the 70-bar EMA and 11% above the 350-bar EMA, a rising 70-bar EMA, a clean trend,
   Rp 12 bn traded a day). 3 ATR stop, no target; sell on a close under the 70-bar EMA or at the 15-session cap.
 spec_note: "[[IDX Intraday Prior-Day Low Sweep]]"
-status: backtesting
+status: retired   # 2026-12-25 (round 22), do not trade: loses 0.14R a trade over its 82 newest trades, and 0.37R at double costs (All IDX, sold by the 5 and 15 day limits of D-064). Was: backtesting
 kind: intraday                   # swing | intraday | bagger: the label in the Tester and the Brief pick list it feeds
 market: idx
 symbols: [IDX:BBRI, IDX:BBCA, IDX:BMRI, IDX:TLKM, IDX:ASII]

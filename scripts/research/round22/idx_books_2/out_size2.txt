@@ -1,0 +1,9 @@
+IDX labs: read idx_dead/NOTES.md. The old IDX table does hold the companies that died from 2020 on; the hole is before 2020 (130 of 672 names). Repaired table: idx_dead.
+Traceback (most recent call last):
+  File "scripts/research/round22/idx_books_2/size2.py", line 4, in <module>
+    s = D("mix"); T, N = s.T, s.N; W = np.load(s.path / (sys.argv[1] if len(sys.argv) > 1 else "W5.npy")).astype("float64"); held = W > 0; pool = np.array(s.g("pool")); v20 = np.asarray(s.a["v20"], "float64"); F = np.asarray(s.a["F"], "float64"); Rq = pd.DataFrame(np.asarray(s.g("R"))).ffill().to_numpy(); pos = {n: j for j, n in enumerate(s.names)}
+                                       ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ".venv/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 454, in load
+    fid = stack.enter_context(open(os.fspath(file), "rb"))
+                              ~~~~^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'scripts/research/round22/idx_books_2/data/mix/W5i.npy'

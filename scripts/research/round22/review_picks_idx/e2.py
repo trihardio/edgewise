@@ -1,0 +1,12 @@
+"""What is left between the lab's repaired account and mine, and the new three against the app's three on my results."""
+from d1 import *
+A = Acc(); LD = ME.parent / "picks_idx/data"; z = np.load(LD / "persist.npz"); dd = pd.DatetimeIndex(z["days"]); V = [f"{f}|{w}|{h}|{g}" for f in FORMS for w in (1, 5, 10, 20) for h in (20, 40) for g in ("0.0", "0.4")]
+Q = F(np.load(D / "fixed_grid.npy").T, dd, V); M = pd.read_parquet(D / "d1_lab.parquet").reindex(dd).fillna(0); S, liq = scores("lab"); W = grid(A, S, liq, ) if False else None
+def med(X): q = F({c: stat(X[c].to_numpy("float64"), X.index) for c in X}).T; return [q[k].median() for k in ("cagr", "sh", "dd")]
+print("median of 128: lab saved", med(F(z["r"].T, dd, V)), "repaired", med(Q), "mine", med(M), "| median correlation repaired/mine", round(np.median([Q[v]["2016":].corr(M[v]["2016":]) for v in V]), 3))
+c1 = chain(Q)[0]; show("repaired grid, my chain", c1, dd); show("my grid, choices of the repaired grid", chain(M, Q)[0], dd); print("corr of chains", np.corrcoef(c1, chain(M)[0])[0, 1].round(3))
+run = globals()["fast"]; globals()["fast"] = lambda *a, **k: run(*a, **{**k, "K": 60}) ; 
+days = A.days; f = np.load(D / "f20.npy"); u = pd.read_parquet(LD / "picks.parquet", columns=["i", "j", "pos", "liq"]); u = u[u.liq]; ld = pd.DatetimeIndex(np.load(LD / "days.npy")); ci = pd.Index(np.load(D / "base.npz")["names"].astype(str)).get_indexer(np.load(LD / "names.npy").astype(str)); s = np.full(f.shape, np.nan, "float32"); r = days.get_indexer(ld)[u.i]; k = r >= 0; s[r[k], ci[u.j.to_numpy()[k]]] = -u.pos.to_numpy()[k]
+A.pool = liq & A.tr; val = lambda o: np.where(o >= 0, np.take_along_axis(f, np.maximum(o, 0), 1), np.nan); app = val(A.order(s, 3)); new = val(A.order(form(S, liq, *FORMS["six 5%"]), 3)); y = A.yr >= 2015; mo = A.yr * 12 + np.asarray(days.month)
+for n, v in (("app's three", app), ("new three", new)): a = v[y]; a = a[np.isfinite(a)]; print(n, "mean", round(100 * a.mean(), 2), "up", round(100 * (a > 0).mean(), 1), "capped at 30%", round(100 * np.minimum(a, .3).mean(), 2), [round(100 * float(np.nanmean(v[A.yr == Y])), 1) for Y in range(2015, 2027)])
+g = (pd.Series(np.nanmean(new, 1)) - pd.Series(np.nanmean(app, 1)))[y].groupby(mo[y]).mean().dropna(); print("new over app by month", round(100 * g.mean(), 2), "t", round(g.mean() / g.std() * len(g) ** .5, 1), "months", len(g), "without 2025", round(100 * g[(g.index - 1) // 12 != 2025].mean(), 2))

@@ -39,7 +39,7 @@ def test_a_broken_or_inapplicable_trial_is_left_out(monkeypatch):
 def _entry(i: int, r: float, flag: bool) -> dict:
     return {"id": str(i), "symbol": "X", "side": "long", "t": i, "tier": "watch", "market": "crypto", "strategy": None,
             "grade": None, "confirmations": {"trend": True}, "trial": {"demo": flag},
-            "plan": {"entry": 1}, "outcome": {"r": r, "result": "target" if r > 0 else "stop"}}
+            "plan": {"entry": 1}, "outcome": {"r": r, "result": "target" if r > 0 else "stop", "net": True}}
 
 
 def test_lift_is_measured_but_never_moves_a_weight(tmp_path):

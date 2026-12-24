@@ -1,0 +1,49 @@
+273313 2023-07-03 08:14:55 2026-12-22 17:24:33 {2023: 42067, 2024: 99436, 2025: 65038, 2026: 66772}
+
+== jatuh tempo 1032 148 {2023: 160, 2024: 278, 2025: 296, 2026: 298}
+JudulPengumuman
+Jatuh Tempo Obligasi / Sukuk Korporasi                                              749
+Jatuh Tempo Surat Berharga Negara                                                   160
+Pengumuman Jatuh Tempo Obligasi                                                      18
+Kesiapan Menjelang Jatuh Tempo Obligasi Berkelanjutan Indonesia Eximbank IV Taha     13
+Kesiapan Dana Jatuh Tempo Obligasi                                                    6
+Kesiapan Menjelang Jatuh Tempo Obligasi Berkelanjutan V BFI Finance Indonesia Ta      5
+Laporan Informasi atau Fakta Material Laporan Informasi atau Fakta Material Lapo      4
+                  t code              PerihalPengumuman
+2024-09-23 17:21:27 MPMF Jatuh Tempo Obligasi / Sukuk K
+2024-05-20 14:18:48 CNTX Perpanjangan mengenai jatuh te
+2026-07-19 23:50:18 FIFA Jatuh Tempo Obligasi / Sukuk K
+2025-07-17 14:18:58 DART Jatuh Tempo Obligasi / Sukuk K
+{'DJPU': 168, 'BEXI': 39, 'INKP': 32, 'SMFP': 30, 'SMII': 25, 'PNMP': 23, 'BFIN': 23, 'PPLN': 18, 'PPGD': 18, 'ASDF': 17, 'ISAT': 17, 'FIFA': 17}
+
+== pelunasan 771 136 {2023: 88, 2024: 204, 2025: 247, 2026: 232}
+JudulPengumuman
+Informasi Pelunasan Efek                                                            208
+Penambahan modal tanpa HMETD - Pelunasan Utang dan / atau Konversi Utang Menjadi     19
+Pelunasan Obligasi                                                                   16
+Pelunasan Obligasi dan Sukuk Mudharabah                                              13
+Penyampaian Kesiapan Dana Untuk Pelunasan Efek Bersifat Utang PT Federal Interna     11
+Penambahan Modal Tanpa HMETD Pelunasan Utang dan / atau Konversi Utang Menjadi S     10
+Informasi Pelunasan Efek  (KOREKSI)                                                   8
+                  t code              PerihalPengumuman
+2024-12-13 14:21:35 KAII Pembayaran Bunga Efek Bersifat
+2024-01-03 15:30:45 SMFP Laporan Kesiapan Dana Pelunasa
+2026-12-15 09:30:44 OPPM Informasi atau Fakta Material 
+2025-04-17 15:05:09 ADMF       Informasi Pelunasan Efek
+{'INKP': 57, 'TBIG': 28, 'PNMP': 26, 'BAFI': 25, 'OPPM': 25, 'LPPI': 23, 'MDKA': 20, 'WOMF': 17, 'ADMF': 17, 'MORA': 16, 'ASDF': 16, 'BNII': 15}
+
+== perubahan pengurus|perubahan anggota direksi|perubahan.*komisaris 1914 545 {2023: 197, 2024: 560, 2025: 584, 2026: 573}
+JudulPengumuman
+Perubahan Pengurus                                                                  948
+Perubahan anggota Direksi dan/atau anggota Dewan Komisaris                          668
+Perubahan Pengurus (KOREKSI)                                                         78
+Laporan Informasi atau Fakta Material Perubahan anggota Direksi dan/atau anggota     63
+Perubahan anggota Direksi dan/atau anggota Dewan Komisaris (KOREKSI)                 21
+Perubahan Anggota Direksi Perseroan (Informasi Pengangkatan Efektif Anggota Dire      6
+Keterbukaan Informasi terkait Perubahan Susunan Dewan Komisaris                       4
+                  t code              PerihalPengumuman
+2024-03-01 17:20:21   DR Keterbukaan Informasi terkait 
+2023-10-09 20:00:47 BACA             Perubahan Pengurus
+2026-06-29 20:10:53 TCPI Perubahan anggota Direksi dan/
+2024-03-25 22:06:21 BMHS Perubahan anggota Direksi dan/
+{'BMTP': 26, 'DNRK': 25, 'PIKI': 23, 'BAFI': 22, 'BEXI': 20, 'SDRA': 20, 'SOHO': 20, 'PIHC': 19, 'PIGN': 19, 'BBIA': 18, 'FMFN': 17, 'BTPN': 16}

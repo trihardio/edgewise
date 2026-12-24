@@ -1,0 +1,57 @@
+Round 22 lead, 24 Dec: no LSE Data downloads until 08:00 local on 25 December (reset is 00:00 UTC = 08:00 here, not 07:00). Rows left today belong to lab ndx_stocks_in_play, up to 4.5M; leave 0.35M for the app.
+ndx_stocks_in_play: write the day-picking rule in NOTES.md before downloading; check minutes against daily bars by year first; if rows run short, take a random part of the picked days in every year. NQ, ES, FX minutes 2017-2026 are on disk: data/cache/lit_amd/raw/.
+All labs: write scratch files only in your own lab folder (x.xml and run_dummy landed in the project root), and update NOTES.md often: the Mac is on battery and may stop.
+All labs: no home-folder path in any file in the repo (public; the release check refuses it): use Path(__file__).resolve().parents[n] or paths relative to the project. x.xml and run_dummy were moved out of the project root.
+paper_gap, us_books_2: Winter Shield and Snapback Shield (src/lemma/forwardtest/us_shield.py) were repaired in commit 58a0c90 and run since 15:36: read that version.
+IDX labs: read idx_dead/NOTES.md. The old IDX table does hold the companies that died from 2020 on; the hole is before 2020 (130 of 672 names). Repaired table: idx_dead.
+All labs and reviewers: the Claude plan's 5-hour limit cut everyone off from 17:12 to 17:20 and will probably do so again between 19:00 and 22:20. After every result write the number and the next step to NOTES.md, and finish the best idea before you start a new one.
+All labs: one job of 2.9 GB (sure_calls s5_us.py) blocked everyone from 17:38 to about 18:17. A job over 1 GB must be split before it is queued: one horizon or one year a job, float32, only the columns needed, results saved per part. sure_calls: this counts for your next models too.
+US labs and reviewers (us_books_2, nasdaq_small, ndx_*, paper_gap): Yahoo's open of a US stock is the first trade of the day, not the opening auction, and flatters picks at the open. See ndx_stocks_in_play/NOTES.md, 18:00. Test fills at the auction price or minutes later.
+IDX reviewers: the IDX table changes from Yahoo's split-adjusted prices to the exchange's own on 2 January 2020 (82 of 657 stocks change scale by over 20%), and again at every split. Count holdings in adjusted units (review_picks_idx/report.md).
+round19/macro/data/mult/CORN.pq (13022, 7) DATETIME 1972-10-18 00:00:00 2024-03-28 00:00:00
+            CARRY  CARRY_CONTRACT   PRICE  PRICE_CONTRACT  FORWARD  FORWARD_CONTRACT  n
+DATETIME                                                                               
+2024-03-27  448.5        20240900  462.25        20241200    479.5          20251200  7
+2024-03-28  464.5        20240900  477.75        20241200    490.0          20251200  7
+round19/macro/data/mult/GAS_US.pq (8536, 7) DATETIME 1990-07-26 00:00:00 2024-03-28 00:00:00
+            CARRY  CARRY_CONTRACT  PRICE  PRICE_CONTRACT  FORWARD  FORWARD_CONTRACT  n
+DATETIME                                                                              
+2024-03-27  1.952        20240600  2.297        20240700    2.399          20240800  9
+2024-03-28  1.998        20240600  2.345        20240700    2.447          20240800  9
+round22/picks_commodities/data/funds.parquet (5637, 195) Date 2005-01-03 00:00:00 2026-12-24 00:00:00
+            ALUM.L|Open  ALUM.L|Close  ALUM.L|Volume  COPA.L|Open  COPA.L|Close  COPA.L|Volume  NICK.L|Open  NICK.L|Close  NICK.L|Volume  ZINC.L|Open  ZINC.L|Close  ZINC.L|Volume  LEED.L|Open  LEED.L|Close  LEED.L|Volume  TINM.L|Open  TINM.L|Close  TINM.L|Volume  COCO.L|Open  COCO.L|Close  COCO.L|Volume  COFF.L|Open  COFF.L|Close  COFF.L|Volume  CORN.L|Open  CORN.L|Close  CORN.L|Volume  COTN.L|Open  COTN.L|Close  COTN.L|Volume  SOYB.L|Open  SOYB.L|Close  SOYB.L|Volume  SOYO.L|Open  SOYO.L|Close  SOYO.L|Volume  SUGA.L|Open  SUGA.L|Close  SUGA.L|Volume  WEAT.L|Open  WEAT.L|Close  WEAT.L|Volume  CRUD.L|Open  CRUD.L|Close  CRUD.L|Volume  BRNT.L|Open  BRNT.L|Close  BRNT.L|Volume  NGAS.L|Open  NGA
+round22/picks_commodities/data/cot/CORN.csv (1073, 12) None 0 1072
+     report_date_as_yyyy_mm_dd  open_interest_all  prod_merc_positions_long  prod_merc_positions_short  swap_positions_long_all  swap__positions_short_all  m_money_positions_long_all  m_money_positions_short_all  other_rept_positions_long  other_rept_positions_short  nonrept_positions_long_all  nonrept_positions_short_all
+1071   2026-12-16T00:00:00.000            1850368                    481482                     720145                   300522                      11535                      199841                       386031                     179564                       72969                      183969                       154698
+1072   2026-12-21T00:00:00.000            1866259   
+round21/physical_weekly/data/insp.parquet (179677, 6) None 0 179676
+             date  grain class destination         port     mt
+179675 2026-12-17  WHEAT   SWW     VIETNAM  COLUMBIA R.  23134
+179676 2026-12-17  WHEAT  XWHT     VIETNAM  COLUMBIA R.  66000
+round21/physical_weekly/data/sales.parquet (329541, 9) None 0 329540
+             date commodity country  wkexportscmy  outsalescmy  grosalescmy  netsalescmy  outsalesnmy  netsalesnmy
+329539 2025-05-29     Wheat   YEMEN             0            0            0            0            0            0
+329540 2025-06-05     Wheat   YEMEN             0            0            0            0            0            0
+round21/physical_weekly/data/vessel.parquet (5001, 5) None 0 5000
+           date       port  in_port  loaded_7_days  due_10_days
+4999 2026-12-10        PNW     13.0            NaN          NaN
+5000 2026-12-10  Vancouver      NaN            NaN          NaN
+round20/macro_new/data/ngs.parquet (885, 8) week 2010-01-01 00:00:00 2026-12-11 00:00:00
+                2       3      4      5       6      7      8       9
+week                                                                 
+2026-12-04  904.0  1085.0  256.0  297.0  1269.0  351.0  918.0  3811.0
+2026-12-11  894.0  1064.0  247.0  290.0  1260.0  356.0  905.0  3756.0
+round20/macro_new/data/cpc_dd.parquet (1947640, 4) None 0 1947639
+                        file region        day    v
+1947638  StatesCONUS.Cooling     WY 2026-12-19  0.0
+1947639  StatesCONUS.Cooling     WY 2026-12-20  0.0
+round20/macro_new/data/lme.parquet (4800, 18) d 2008-01-02 00:00:00 2026-12-22 00:00:00
+                 Cu                         Al                        Zn                        Pb                         Ni                          Sn                 
+               cash       m3     stock    cash      m3     stock    cash      m3     stock    cash      m3     stock     cash       m3     stock     cash       m3   stock
+d                                                                                                                                                                         
+2026-12-21  11961.0  12031.0  349525.0  2895.0  2702.0  218700.0  3550.5  3541.0  144325.0  1851.5  1874.0  226750.0  14900.0  15090.0  265722.0  42100.0  41605.0  3340.0
+2026-12-22  1185
+round20/macro_new/data/esr_signal.parquet (8516, 8) None 1994-01-03 00:00:00 2026-12-21 00:00:00
+            CORN  SOYBEAN  SOYMEAL  SOYOIL  WHEAT  REDWHEAT  COTTON2  RICE
+2026-12-18   NaN      NaN      NaN     NaN    NaN       NaN      NaN   NaN
+2026-12-21   NaN      NaN      NaN     NaN    NaN       NaN      NaN   NaN

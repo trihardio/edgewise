@@ -6,6 +6,7 @@ import { RefreshCw } from 'lucide-react'
 import { useRef } from 'react'
 import { api, useQuery, type PackLevel, type ResearchPack } from '../api'
 import { BotWait } from '../components/BotWait'
+import { DoNotHold } from '../components/DoNotHold'
 import { Info, More, Notice } from '../components/ui'
 import { BarChart, LevelsChart, MetricTiles, VerdictChip } from '../desk/ReportVisuals'
 import { fmtNum, fmtPct, fmtPrice } from '../lib/format'
@@ -59,6 +60,8 @@ export function ResearchPackView({ symbol }: { symbol: string }) {
       </header>
 
       {q.error ? <Notice title="The pack was not rebuilt; this is the one from before">{q.error.message}</Notice> : null}
+
+      {p.avoid ? <DoNotHold d={p.avoid} /> : null}
 
       {/* 1 · summary */}
       <MetricTiles metrics={[

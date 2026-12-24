@@ -9,6 +9,9 @@ Two accounts with the same stocks. The second also sells IWM short, for as much 
   models of round 20, not his blend of five versions. In his simulator: 26.6% a year, Sharpe 1.90, worst fall 18%.
 - Hedge: his January pick for 2026 and 2027, short 100% of the invested part while IWM is behind SPY over 126 sessions. He changed the short
   at the close it was decided on; here that is the next open. The simple form then makes 21.6% a year, Sharpe 1.80, worst fall 17%.
+  Since 25 December 2026 the short pays 1.5% a year for the loan of the shares, not 0.3%: about 0.3 points a year less.
+- `tested` is this simple form on round 22's table with the dead companies in, the short at 1.5% and changed at the next open
+  (scripts/research/round22/wire_filing_drift_fresh.py).
 
 Where the reports come from: the SEC's feed of the last 200 filings with figures, read every 10 minutes. Reports of 15:25 to 17:30 are not
 read here: the live book scores them that evening with the same prices, and its picks are used. The earlier ones it reads again at night.
@@ -29,6 +32,7 @@ import xml.etree.ElementTree as ET
 from dataclasses import replace
 from datetime import UTC, datetime
 from datetime import time as clock
+from pathlib import Path
 from typing import Any
 
 import numpy as np
@@ -46,7 +50,7 @@ CACHE = bot.ROOT / "data/cache/filing_drift_fast"  # scan.json: the reports seen
 FEED = "edgar/usgaap.rss.xml"
 NS = "{https://www.sec.gov/Archives/edgar}"
 POLL, RETRY, BITE = 600, 300, 20  # seconds: the SEC renews the feed every 10 minutes; before a second try, then 10, 15 minutes more; of reading a tick may take
-FEE, BORROW = 0.0005, 0.003       # of every change of the short, and a year on it
+FEE = 0.0005                      # of every change of the short; a year on it costs fd.IWM_LOAN
 KEEP = 20                         # days a report, a quote and a miss are kept
 EMPTY: dict[str, Any] = {"polled": 0.0, "newest": None, "evening": None, "reports": {}, "picks": [], "quotes": {}, "missed": [], "gaps": [],
                          "until": 0.0, "error": None}
@@ -84,18 +88,19 @@ def need(year: int) -> dict[str, Any]:
 
 
 # ── the scan ──
-def load() -> dict[str, Any]:
+def load(where: Path | None = None) -> dict[str, Any]:
     try:
-        return copy.deepcopy(EMPTY) | json.loads((CACHE / "scan.json").read_text(encoding="utf-8"))
+        return copy.deepcopy(EMPTY) | json.loads(((where or CACHE) / "scan.json").read_text(encoding="utf-8"))
     except FileNotFoundError:
         return copy.deepcopy(EMPTY)
 
 
-def save(S: dict[str, Any]) -> None:
-    CACHE.mkdir(parents=True, exist_ok=True)
-    tmp = CACHE / "scan.tmp"
+def save(S: dict[str, Any], where: Path | None = None) -> None:
+    where = where or CACHE
+    where.mkdir(parents=True, exist_ok=True)
+    tmp = where / "scan.tmp"
     tmp.write_text(json.dumps(S, separators=(",", ":")), encoding="utf-8")
-    os.replace(tmp, CACHE / "scan.json")
+    os.replace(tmp, where / "scan.json")
 
 
 def miss(S: dict[str, Any], day: str, what: str, why: str) -> None:
@@ -277,15 +282,15 @@ def tidy(S: dict[str, Any], now: float) -> None:
 # ── the accounts ──
 def orders(S: dict[str, Any], L: dict[str, Any], session: pd.Timestamp) -> list[dict[str, Any]]:
     """What the account does in `session`: sell what it has held 21 sessions, a date fixed when it was bought, and buy the picks that were
-    made before their auction. The best score first."""
+    made before their auction. The best score first. A pick with `until` is not bought after that session (filing_drift_fresh.py)."""
     ends = {s: uf.after(p["day"], fd.HOLD) <= session or bool(L["killed"]) for s, p in L["positions"].items()}
     out = [{"sym": s, "at": "close", "sell": 1.0, "why": "stop rule" if L["killed"] else f"{fd.HOLD} sessions are over"} for s, e in ends.items() if e]
     if L["killed"]:
         return out
-    new = [{"sym": p["sym"], "at": p["at"], "buy": 1 / fd.SLOTS, "slots": fd.SLOTS, "try": 0} | {k: p[k] for k in ("score", "half", "why", "accepted", "made")}
+    new = [{"sym": p["sym"], "at": p["at"], "buy": 1 / fd.SLOTS, "slots": fd.SLOTS, "try": 0} | {k: p[k] for k in ("score", "half", "why", "accepted", "made", "until") if k in p}
            for p in S["picks"] if p["session"] == str(session.date()) and L["since"] <= p["made"] < deadline(session, p["at"])]
     buys = {o["sym"]: o for o in sorted(L["wait"] + new, key=lambda o: o["score"])
-            if o["sym"] not in L["positions"] or (o["at"] == "close" and ends[o["sym"]])}
+            if (o["sym"] not in L["positions"] or (o["at"] == "close" and ends[o["sym"]])) and o.get("until", "9") >= str(session.date())}
     return out + sorted(buys.values(), key=lambda o: -o["score"])
 
 
@@ -313,7 +318,7 @@ def short(L: dict[str, Any], bar: pd.Series, day: str) -> None:
             h |= {"entry": round(float(bar["open"]), 4), "day": day}
         worth = to
     end = worth * bar["close"] / bar["open"]
-    gain += worth - end - worth * BORROW / 252
+    gain += worth - end - worth * fd.IWM_LOAN / 252
     L["cash"] += gain
     L["short"] = h | {"value": float(end), "price": round(float(bar["close"]), 4), "pnl": round(h["pnl"] + float(gain), 2)}
 
@@ -326,7 +331,7 @@ def play(b: sb.Book, L: dict[str, Any], S: dict[str, Any], frames: sb.Bars, d: p
     asked = {o["sym"]: o for o in L["orders"]}
     seen = S["quotes"].get(day, {"open": {}, "close": {}})
     L["spreads"] = {"day": day, "seen": {s: seen[o["at"]].get(s) for s, o in asked.items()}}
-    if b is HEDGED:
+    if b is not PLAIN:
         if "IWM" not in today:
             raise RuntimeError(f"no {day} bar for IWM")
         short(L, today["IWM"], day)
@@ -370,7 +375,7 @@ def advance(b: sb.Book, L: dict[str, Any], S: dict[str, Any], now: float) -> Non
                 if p["idle"] >= fd.GONE and p.get("closes"):
                     fd.drop(L, s, str(d.date()))
     L["checked"] = str(due.date())
-    if b is HEDGED and due in days:
+    if b is not PLAIN and due in days:
         entry = uf.after(due)
         rule, invested = need(entry.year), L["days"][-1]["invested"] if L["days"] else 0.0
         on = behind(frames, rule["when"])
@@ -380,14 +385,16 @@ def advance(b: sb.Book, L: dict[str, Any], S: dict[str, Any], now: float) -> Non
 
 BLANK = sb.BLANK | {"spreads": {}, "wait": [], "hedge": None, "short": {"value": 0.0, "price": None, "entry": None, "day": None, "pnl": 0.0}}
 PLAIN = sb.Book(rule="us-filing-drift-fast", file="us_filing_drift_fast.json", venue="us", decide=lambda session, ledger: [], tier="WIN", equity0=100_000.0,
-                halt_pct=40,  # 1.25 x 32, the reviewer's five versions; the form that trades here fell 18
-                tested={"year_pct": 26.9, "sharpe": 1.75, "max_drawdown_pct": 32, "window": "2016 to 2026-12-21", "trades": 830, "win_pct": 58,
-                        "note": "the reviewer's blend of five versions; the simple form that trades here made 26.6%, Sharpe 1.90, worst fall 18%"},
+                halt_pct=40,  # set at the start and kept: 1.25 x 32, the worst fall of the reviewer's five versions in round 21
+                tested={"year_pct": 22.6, "sharpe": 1.64, "max_drawdown_pct": 35, "window": "2016 to 2026-12-21",
+                        "note": "the reviewer's blend, five versions chosen each January, dead companies in; the simple form that trades here made 28.8%, "
+                                "Sharpe 1.94, worst fall 24%, but it is one of the best of 54 versions, seen afterwards"},
                 ready=1.5)
 HEDGED = replace(PLAIN, rule="us-filing-drift-fast-hedged", file="us_filing_drift_fast_hedged.json",
                  halt_pct=25,  # not 1.25 x 8: that fall was lucky, the lab expects 10 to 20
-                 tested={"year_pct": 21.6, "sharpe": 1.80, "max_drawdown_pct": 17, "window": "2016 to 2026-12-21", "trades": 830, "win_pct": 58,
-                         "note": "the simple form that trades here, the short changed at the next open; the reviewer's blend made 27.0%, Sharpe 2.22, worst fall 8%"})
+                 tested={"year_pct": 24.4, "sharpe": 2.06, "max_drawdown_pct": 12, "window": "2016 to 2026-12-21", "trades": 828, "win_pct": 59,
+                         "note": "the simple form that trades here, dead companies in, the short changed at the next open; the reviewer's blend, five versions "
+                                 "chosen each January, made 21.8%, Sharpe 2.09, worst fall 9%"})
 BOOKS = (PLAIN, HEDGED)
 
 
@@ -420,29 +427,32 @@ def tick(now: float | None = None) -> None:
     if before != S:
         save(S)
     for b in BOOKS:
-        was = old[b.file]
-        if finished(was):
-            continue
-        L = copy.deepcopy(was)
-        if t >= L["next_try"] and L["checked"] != str(sb.session_due(b, t).date()):
-            try:
-                advance(b, L, S, t)
-                L["error"], L["next_try"] = None, 0.0
-            except Exception as e:  # shown on the ledger and tried again; the account stays as it was
-                log.exception("%s paper job failed", b.file)
-                L = copy.deepcopy(was) | {"error": f"{type(e).__name__}: {str(e)[:150]}", "next_try": t + sb.RETRY}
-        if L["checked"] and (plan := orders(S, L, uf.after(L["checked"]))) != L["orders"]:
-            L["orders"], L["made"] = plan, t
-        if L != was:
-            with bot._lock() as got:
-                if got and copy.deepcopy(BLANK) | bot._read(b.file, {}) == was:
-                    bot._write(b.file, L)
+        if not finished(old[b.file]):
+            run(b, old[b.file], S, t)
 
 
-def status() -> list[dict[str, Any]]:
+def run(b: sb.Book, was: dict[str, Any], S: dict[str, Any], t: float) -> None:
+    """One account: the sessions since its last look, then the orders for the next one."""
+    L = copy.deepcopy(was)
+    if t >= L["next_try"] and L["checked"] != str(sb.session_due(b, t).date()):
+        try:
+            advance(b, L, S, t)
+            L["error"], L["next_try"] = None, 0.0
+        except Exception as e:  # shown on the ledger and tried again; the account stays as it was
+            log.exception("%s paper job failed", b.file)
+            L = copy.deepcopy(was) | {"error": f"{type(e).__name__}: {str(e)[:150]}", "next_try": t + sb.RETRY}
+    if L["checked"] and (plan := orders(S, L, uf.after(L["checked"]))) != L["orders"]:
+        L["orders"], L["made"] = plan, t
+    if L != was:
+        with bot._lock() as got:
+            if got and copy.deepcopy(BLANK) | bot._read(b.file, {}) == was:
+                bot._write(b.file, L)
+
+
+def status(books: tuple[sb.Book, ...] | None = None, S: dict[str, Any] | None = None) -> list[dict[str, Any]]:
     """For the API. Reads files only. `open_half_pct`: the half-spreads really seen at the open, against the tested estimate for the same fills."""
-    S, out = load(), []
-    for b in BOOKS:
+    S, out = S or load(), []
+    for b in books or BOOKS:
         s, L = sb.status(b), copy.deepcopy(BLANK) | bot._read(b.file, {})
         rows = [{k: v for k, v in p.items() if k not in ("closes", "idle")} for p in s["positions"]]
         if h := L["short"]["value"]:

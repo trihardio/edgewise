@@ -1,0 +1,47 @@
+Round 22 lead, 24 Dec: no LSE Data downloads until 08:00 local on 25 December (reset is 00:00 UTC = 08:00 here, not 07:00). Rows left today belong to lab ndx_stocks_in_play, up to 4.5M; leave 0.35M for the app.
+ndx_stocks_in_play: write the day-picking rule in NOTES.md before downloading; check minutes against daily bars by year first; if rows run short, take a random part of the picked days in every year. NQ, ES, FX minutes 2017-2026 are on disk: data/cache/lit_amd/raw/.
+All labs: write scratch files only in your own lab folder (x.xml and run_dummy landed in the project root), and update NOTES.md often: the Mac is on battery and may stop.
+All labs: no home-folder path in any file in the repo (public; the release check refuses it): use Path(__file__).resolve().parents[n] or paths relative to the project. x.xml and run_dummy were moved out of the project root.
+paper_gap, us_books_2: Winter Shield and Snapback Shield (src/lemma/forwardtest/us_shield.py) were repaired in commit 58a0c90 and run since 15:36: read that version.
+IDX labs: read idx_dead/NOTES.md. The old IDX table does hold the companies that died from 2020 on; the hole is before 2020 (130 of 672 names). Repaired table: idx_dead.
+All labs and reviewers: the Claude plan's 5-hour limit cut everyone off from 17:12 to 17:20 and will probably do so again between 19:00 and 22:20. After every result write the number and the next step to NOTES.md, and finish the best idea before you start a new one.
+All labs: one job of 2.9 GB (sure_calls s5_us.py) blocked everyone from 17:38 to about 18:17. A job over 1 GB must be split before it is queued: one horizon or one year a job, float32, only the columns needed, results saved per part. sure_calls: this counts for your next models too.
+US labs and reviewers (us_books_2, nasdaq_small, ndx_*, paper_gap): Yahoo's open of a US stock is the first trade of the day, not the opening auction, and flatters picks at the open. See ndx_stocks_in_play/NOTES.md, 18:00. Test fills at the auction price or minutes later.
+IDX reviewers: the IDX table changes from Yahoo's split-adjusted prices to the exchange's own on 2 January 2020 (82 of 657 stocks change scale by over 20%), and again at every split. Count holdings in adjusted units (review_picks_idx/report.md).
+
+== own trees at 15:49, draw 0 picks 3|100 3|100 3|100 3|100 3|100 3|100 3|100 3|100 3|100 3|100 3|100 5|100
+chain                              cagr   41.3 SR  1.60 dd   -36 bps  14.8 | 22 10 33 86 5 286 306 -5 -0 20 30 -23
+  without 2020                     cagr   28.9 SR  1.26 dd   -36 bps  11.0 | 22 10 33 86 5 306 -5 -0 20 30 -23
+  2x costs                         cagr    9.8 SR  0.52 dd   -72 bps   4.8 | -5 -15 4 45 -19 200 216 -26 -22 -7 1 -40
+  mean of versions                 cagr   21.2 SR  1.47 dd   -28 bps   8.0 | 0 -2 11 31 -3 158 118 -4 -6 22 28 -11
+  3|50 gross-of-cost bps a name after auction loss: short 14.1 long 35.4 worst nights [('2024-05-14', -18.6), ('2025-01-27', -8.1), ('2024-05-13', -7.5), ('2021-02-23', -6.8)]
+
+== own trees at 15:49, draw 1 picks 3|100 3|100 3|100 3|100 3|100 3|100 5|50 3|100 3|100 3|100 5|100 5|100
+chain                              cagr   24.3 SR  1.17 dd   -46 bps   9.5 | 10 13 14 78 5 204 82 -15 -14 7 45 -19
+  without 2020                     cagr   14.6 SR  0.79 dd   -46 bps   6.2 | 10 13 14 78 5 82 -15 -14 7 45 -19
+  2x costs                         cagr   -3.4 SR -0.07 dd   -79 bps  -0.5 | -15 -12 -12 39 -18 136 42 -34 -33 -17 13 -36
+  mean of versions                 cagr   19.7 SR  1.40 dd   -31 bps   7.5 | -1 0 8 36 -4 150 108 -10 -11 23 34 -11
+  3|50 gross-of-cost bps a name after auction loss: short 13.6 long 34.4 worst nights [('2024-05-14', -19.0), ('2024-05-13', -7.8), ('2025-01-27', -7.2), ('2021-01-11', -5.8)]
+
+== own trees at 15:49, draw 2 picks 5|50 3|100 3|100 3|100 3|100 3|100 3|100 3|300 3|100 3|100 3|300 3|300
+chain                              cagr   36.6 SR  1.54 dd   -29 bps  13.3 | 5 10 26 76 -13 258 201 -2 -8 15 76 -6
+  without 2020                     cagr   25.1 SR  1.16 dd   -29 bps   9.8 | 5 10 26 76 -13 201 -2 -8 15 76 -6
+  2x costs                         cagr    6.2 SR  0.38 dd   -62 bps   3.3 | -18 -14 -2 37 -32 178 134 -24 -29 -11 37 -27
+  mean of versions                 cagr   21.3 SR  1.51 dd   -25 bps   8.0 | -2 0 11 36 -7 155 122 -5 -11 19 29 -1
+  3|50 gross-of-cost bps a name after auction loss: short 16.3 long 29.8 worst nights [('2024-05-14', -18.8), ('2025-01-27', -7.3), ('2023-03-20', -7.1), ('2026-05-29', -6.0)]
+
+== own trees at 15:49, draw 3 picks 3|50 3|50 3|100 3|100 3|50 3|50 3|50 3|100 3|100 3|100 3|50 3|50
+chain                              cagr   44.9 SR  1.52 dd   -37 bps  16.1 | 2 6 34 50 9 314 207 -6 -5 5 76 68
+  without 2020                     cagr   31.7 SR  1.16 dd   -37 bps  12.3 | 2 6 34 50 9 207 -6 -5 5 76 68
+  2x costs                         cagr   12.7 SR  0.58 dd   -70 bps   6.1 | -20 -18 5 17 -16 222 139 -27 -26 -18 37 31
+  mean of versions                 cagr   20.6 SR  1.46 dd   -27 bps   7.8 | -2 1 12 27 -2 137 122 -9 -10 25 33 -6
+  3|50 gross-of-cost bps a name after auction loss: short 15.1 long 38.0 worst nights [('2024-05-14', -18.3), ('2025-01-27', -8.2), ('2024-08-05', -8.1), ('2024-05-13', -7.8)]
+
+== own trees at 15:49, draw 4 picks 3|100 5|50 3|100 3|100 3|100 3|100 5|50 5|50 3|100 3|100 3|300 3|300
+chain                              cagr   30.6 SR  1.39 dd   -42 bps  11.4 | 11 5 13 85 -8 306 125 -15 -15 40 72 -32
+  without 2020                     cagr   17.7 SR  0.94 dd   -42 bps   7.2 | 11 5 13 85 -8 125 -15 -15 40 72 -32
+  2x costs                         cagr    1.5 SR  0.17 dd   -72 bps   1.4 | -14 -19 -12 44 -28 215 75 -34 -34 9 34 -47
+  mean of versions                 cagr   21.2 SR  1.51 dd   -31 bps   8.0 | -1 3 8 38 -4 160 112 -5 -10 25 39 -19
+  3|50 gross-of-cost bps a name after auction loss: short 15.1 long 31.2 worst nights [('2024-05-14', -18.3), ('2026-11-23', -7.2), ('2026-12-07', -7.1), ('2023-03-20', -6.8)]
+saved draw 2
+average of the five draws          cagr   36.1 SR  1.65 dd   -31 bps  13.0 | 10 9 24 75 -0 275 176 -8 -8 17 60 -6

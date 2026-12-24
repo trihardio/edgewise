@@ -1,0 +1,35 @@
+IDX labs: read idx_dead/NOTES.md. The old IDX table does hold the companies that died from 2020 on; the hole is before 2020 (130 of 672 names). Repaired table: idx_dead.
+All labs and reviewers: the Claude plan's 5-hour limit cut everyone off from 17:12 to 17:20 and will probably do so again between 19:00 and 22:20. After every result write the number and the next step to NOTES.md, and finish the best idea before you start a new one.
+US labs and reviewers (us_books_2, nasdaq_small, ndx_*, paper_gap): Yahoo's open of a US stock is the first trade of the day, not the opening auction, and flatters picks at the open. See ndx_stocks_in_play/NOTES.md, 18:00. Test fills at the auction price or minutes later.
+== as it runs
+all at the open                     62.2% Sh 3.16 DD 17.6 | 26 144 23 17 39 254 27
+all at the day's average            56.7% Sh 2.93 DD 18.5 | dSh -0.23 eq.risk  56.4% | 26 138 22 15 34 217 23
+all at the close                    57.6% Sh 2.95 DD 19.2 | dSh -0.21 eq.risk  56.9% | 30 145 23 16 33 216 21
+queue on our side by -0.5: open, else average  61.2% Sh 3.11 DD 18.1 | dSh -0.05 eq.risk  60.8% | 27 151 22 18 35 243 26
+      the other way round -0.16; another stock's queue -0.12, best -0.10
+queue on our side by -0.5: open, else close  60.4% Sh 3.07 DD 18.2 | dSh -0.08 eq.risk  60.0% | 28 148 22 19 33 236 26
+      the other way round -0.10; another stock's queue -0.09, best -0.03
+queue on our side by +0.0: open, else average  60.6% Sh 3.09 DD 18.1 | dSh -0.07 eq.risk  60.3% | 26 151 23 17 36 236 25
+      the other way round -0.14; another stock's queue -0.11, best -0.08
+queue on our side by +0.0: open, else close  60.0% Sh 3.06 DD 18.4 | dSh -0.10 eq.risk  59.7% | 28 150 23 18 33 228 26
+      the other way round -0.10; another stock's queue -0.11, best -0.06
+queue on our side by +0.5: open, else average  59.4% Sh 3.04 DD 18.6 | dSh -0.12 eq.risk  59.1% | 27 148 22 17 36 233 21
+      the other way round -0.11; another stock's queue -0.16, best -0.13
+queue on our side by +0.5: open, else close  59.5% Sh 3.05 DD 18.6 | dSh -0.11 eq.risk  59.4% | 29 143 22 19 35 229 23
+      the other way round -0.09; another stock's queue -0.15, best -0.09
+== sooner, band 3%
+all at the open                     64.5% Sh 3.39 DD 13.9 | 25 146 25 15 38 271 36
+all at the day's average            58.8% Sh 3.11 DD 13.8 | dSh -0.27 eq.risk  57.9% | 22 131 20 13 33 260 31
+all at the close                    61.4% Sh 3.23 DD 13.8 | dSh -0.15 eq.risk  60.8% | 26 134 22 14 35 261 35
+queue on our side by -0.5: open, else average  62.9% Sh 3.31 DD 13.5 | dSh -0.08 eq.risk  62.7% | 25 136 25 15 37 267 35
+      the other way round -0.19; another stock's queue -0.13, best -0.10
+queue on our side by -0.5: open, else close  63.5% Sh 3.33 DD 14.1 | dSh -0.06 eq.risk  63.0% | 26 138 25 15 35 269 37
+      the other way round -0.06; another stock's queue -0.06, best -0.01
+queue on our side by +0.0: open, else average  62.2% Sh 3.27 DD 13.5 | dSh -0.12 eq.risk  61.6% | 25 138 24 15 36 266 34
+      the other way round -0.20; another stock's queue -0.16, best -0.14
+queue on our side by +0.0: open, else close  63.5% Sh 3.32 DD 13.6 | dSh -0.07 eq.risk  62.9% | 25 144 24 15 34 272 36
+      the other way round -0.06; another stock's queue -0.13, best -0.07
+queue on our side by +0.5: open, else average  61.1% Sh 3.23 DD 13.6 | dSh -0.16 eq.risk  60.5% | 23 136 24 14 35 266 32
+      the other way round -0.13; another stock's queue -0.19, best -0.16
+queue on our side by +0.5: open, else close  62.7% Sh 3.29 DD 13.1 | dSh -0.10 eq.risk  62.1% | 24 141 25 14 35 269 35
+      the other way round -0.06; another stock's queue -0.10, best -0.05

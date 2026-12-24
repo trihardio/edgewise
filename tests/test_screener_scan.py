@@ -152,7 +152,9 @@ def test_an_idx_stock_with_no_trade_on_its_last_bar_is_skipped(monkeypatch, tf, 
     monkeypatch.setattr(scan, "evaluate", lambda spec, d, sides, min_share=0.7: [
         {"side": "long", "fired": True, "share": 1.0, "met": 5, "total": 5, "missing": [],
          "plan": {"entry": 100.0, "stop": 95.0, "targets": [110.0], "atr_pct": 1.0}}])
+    monkeypatch.setattr(scan.idx_order, "_latest", lambda session: (None, "no ranking in this test"))
     out = scan.scan("idx", "swing" if tf == "1d" else "intraday")
+    assert ("stock_order" in out) == (tf == "1d")  # the hourly list keeps its order
     assert sorted(r["symbol"] for r in out["rows"]) == ["IDX:LIQ", "IDX:THIN"]
     assert out["what"] == "x; 1 skipped: no trade on their last bar"
     assert benched == [{"IDX:LIQ", "IDX:ODD"}]  # stocks trading at least Rp 1 bn a day

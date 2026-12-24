@@ -5,19 +5,19 @@ and its GitHub repo are called **Lemma**. Old records still say Edgewise, its fi
 `scripts/rename_folder.sh`. The job is to make him money: find strategies that earn after costs, prove them on paper, and show him what to do
 in words a friend would understand.
 
-## Where it stands (2026-12-24)
+## Where it stands (2026-12-25)
 - The machine is built: data, backtests, screeners, briefs, bots, paper trading, a web and desktop app. **The edge is the bottleneck.**
-- **Rounds 19, 20 and 21 put 57 accounts on paper** (25, 18 and 14), one for each strategy (`src/lemma/forwardtest/round19.py`, `round20.py` and `round21.py`,
-  D-220, D-234, D-241), and one more runs on Rassam's Mac only (Taiwan Sales, publication day, D-242). What matters now is whether they earn there. Compare them with the reviewer's numbers in `vault/30-Research/2026-12-22 Strategies round 19.md`,
-  `2026-12-23 Strategies round 20.md` and `2026-12-24 Strategies round 21.md`.
+- **Rounds 19 to 22 put 67 accounts on paper** (25, 18, 14 and 10), one for each strategy (`src/lemma/forwardtest/round19.py` to `round22.py`,
+  D-220, D-234, D-241, D-247), and one more runs on Rassam's Mac only (Taiwan Sales, publication day, D-242). What matters now is whether they earn there. Compare them with the reviewer's numbers in `vault/30-Research/2026-12-22 Strategies round 19.md`,
+  `2026-12-23 Strategies round 20.md`, `2026-12-24 Strategies round 21.md` and `2026-12-25 Strategies round 22.md`.
 - The older paper accounts are down: crypto -4.7%, IDX -5.8% over about 300 closed trades. IDX lost on setups its own strategies had
   refused, crypto on fees.
 - Dated work: evening of 30 December 2026 (Quarter Opener decides), 1 January 2027 (IDX price limits, two yearly picks), 11 January (Taiwan Sales decides),
-  before March 2027 (build the Report Vote Book), 31 March 2027 (refit the ML models), 1 July 2027 (Big Money Lean picks again, and the venues of its OKX
-  version), last days of December 2027 (Auction Clock, Crowd Clock, Calm in Bulls and the IDX do-not-hold list pick for 2028). See the `STATE.md` of `scripts/research/round19/`, `round20/` and `round21/`.
+  before March 2027 (build the Report Vote Book), 16 March (new list of commodity picks), 31 March 2027 (refit the ML models), 1 July 2027 (Big Money Lean picks again, the venues of its OKX
+  version, and the band of Lean All Exchanges), last days of December 2027 (Auction Clock, Crowd Clock, Calm in Bulls and the IDX do-not-hold list pick for 2028), January 2028 (four round 22 accounts pick again). See the `STATE.md` of `scripts/research/round19/`, `round20/`, `round21/` and `round22/`.
 - Newer state: `vault/00-System/Start Here.md`.
 
-## What 21 rounds taught
+## What 22 rounds taught
 Lessons, not bans. Rassam wants strategy work free (D-221): no caps on ideas, versions, parameters or subagents, and no win-rate or R:R bar.
 Retry a dead idea when something is really different: new data, a new use, a new market.
 - **Regime beats entry.** The same IDX breakout earns when most stocks are rising and loses when few are. Decide when to be in
@@ -32,6 +32,8 @@ Retry a dead idea when something is really different: new data, a new use, a new
 - **A list of what not to hold beats another entry rule.** Dropping coins that are dear to borrow or about to release supply, and IDX stocks whose directors just sold,
   improved books that already ran, by about 1 to 3 points a year.
 - **The start day is a hidden setting.** Average a rule that acts every few days over all its possible start days; one "gain" of 2 points was only that.
+- **Average the versions instead of picking one each January.** New-venue Fade made 17.9% a year that way against 8.9%, Crash Net 27.4% against 20.4%. Put them in one account: pots refilled
+  every night flatter.
 - Leverage and sizing are worth using, but compare at equal risk, and compare quiet strategies with Treasury bills.
 
 ## Ground rules: what makes a result true
@@ -40,7 +42,7 @@ A backtest that breaks one of these is wrong, however good it looks.
 2. Fees, slippage, funding, IDX lots, ticks and price-limit locks are charged.
 3. Report the number of versions tried, the years that chose the winner, and the years that did not.
 4. Check a new data source by year before trusting it: flat bars, zero prices, jumps, missing names.
-5. Someone who did not build it rebuilds a claim before it goes on paper. Of round 19's 28 claims, 9 came out weaker and 1 broke; of round 20's 25, 11 and 2; of round 21's 27, 5 and 0.
+5. Someone who did not build it rebuilds a claim before it goes on paper. Of round 19's 28 claims, 9 came out weaker and 1 broke; of round 20's 25, 11 and 2; of round 21's 27, 5 and 0; of round 22's 33, 9 and 0.
 
 Tell Rassam the plain result, good or bad, with the number. Never call something profitable because a backtest says so.
 When a round finds nothing, say what changes next; "nothing passed" alone does not help him.
@@ -90,7 +92,8 @@ make app-check                                     after work on a screen, a fee
 make api-reload                                    load backend changes into the running app on :8000
 make ui-build                                      put UI changes into the app; one build at a time
 ```
-Port 8000 is the app Rassam is using. Reload it, never kill it.
+Port 8000 is the app Rassam is using. Reload it, never kill it. Rule files and scan code reach it without a
+reload, so a half-finished edit there is live at once.
 
 ## His one-word commands
 **obvault**, **saveall** and **release** are described in `vault/00-System/Trigger Words.md`; read it when he types one. **run all** means

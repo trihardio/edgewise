@@ -1,0 +1,30 @@
+{
+ "about": "Gate Crowd Book: the ten facts of each year, best Sharpe since 2023-11-01 of 118 (the reviewer's round.py). Made by scripts/research/round22/wire_gate_crowd.py",
+ "last_day": "2026-12-22",
+ "picks": {
+  "2026": [
+   "+oi_per_vol",
+   "+oi7",
+   "+oi30",
+   "+oi60",
+   "+oi45",
+   "+share7",
+   "+oi14",
+   "+oi21",
+   "+share14",
+   "+oi3"
+  ],
+  "2027": [
+   "+oi7",
+   "+oi14",
+   "+daysgn21",
+   "+share14",
+   "+oi3",
+   "+oi30",
+   "+oi21",
+   "+daysgn30",
+   "+share7",
+   "+oi45"
+  ]
+ }
+}

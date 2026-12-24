@@ -33,3 +33,43 @@ def test_stablecoins_gold_tokens_and_ratio_contracts_are_not_coins():
     # D-194: the crypto Screener listed USDE, PAXG and ETHBTC as coins; S (one letter) makes SBTC no ratio contract
     bases = {"BTC", "ETH", "SOL", "S", "ETHBTC", "USDE", "PAXG", "XAUT", "USD1", "JUP", "SBTC"}
     assert [b for b in sorted(bases) if cu.not_a_coin(b, bases)] == ["ETHBTC", "PAXG", "USD1", "USDE", "XAUT"]
+
+
+def _exchange(monkeypatch, tmp_path, group="TRD_GRP_261", coins_in_group=()):
+    """Binance's two lists with 60 stock tokens; NEWB has no perp yet, LATEB has a perp but not the group, BNB and ARB are coins."""
+    old = [f"T{i}" for i in range(60)]
+    spot = [{"baseAsset": b, "status": "TRADING", "permissionSets": [["SPOT", "TRD_GRP_004", *([group] if g else [])]]}
+            for b, g in [(f"{t}B", True) for t in old] + [("NEWB", True), ("LATEB", False), ("BNB", False), ("ARB", False)]
+            + [(c, True) for c in coins_in_group]]
+    perps = [{"baseAsset": t, "underlyingType": "EQUITY", "contractType": "TRADIFI_PERPETUAL"} for t in [*old, "LATE", "BN"]] + [
+        {"baseAsset": c, "underlyingType": "COIN", "contractType": "PERPETUAL"} for c in ("BNB", "ARB", "BTC")]
+    asked = []
+    monkeypatch.setattr(cu, "_get", lambda url: asked.append(url) or {"symbols": perps if url == cu.PERPS else spot})
+    monkeypatch.setattr(cu, "STOCK_FILE", tmp_path / "stock_tokens.json")
+    monkeypatch.setattr(cu, "_stocks", set())
+    monkeypatch.setattr(cu, "_stocks_until", 0.0)
+    return asked
+
+
+def test_a_stock_token_is_not_a_coin_and_a_new_one_is_caught_by_either_mark(monkeypatch, tmp_path):
+    # 2026-12-25: 131 tokenised US stocks (NVDAB, SPCXB) counted as coins, 11 of them among the 50 most traded pairs
+    asked = _exchange(monkeypatch, tmp_path)
+    names = {"NEWB", "LATEB", "T7B", "NVDAB", "BNB", "ARB", "BTC"}  # NVDAB: from the list in config, though Binance no longer names it
+    assert {b for b in names if cu.not_a_coin(b, names)} == {"NEWB", "LATEB", "T7B", "NVDAB"}
+    assert len(asked) == 2                                             # read once, not once a coin
+    monkeypatch.setattr(cu, "_stocks", set())
+    monkeypatch.setattr(cu, "_stocks_until", 0.0)
+    assert "NEWB" in cu.stock_tokens() and len(asked) == 2             # another process: from the file
+
+
+def test_a_trading_group_that_holds_coins_no_longer_marks_stocks(monkeypatch, tmp_path):
+    _exchange(monkeypatch, tmp_path, coins_in_group=("BTC", "DOGE"))
+    assert not cu.not_a_coin("DOGE", set()) and not cu.not_a_coin("BTC", set())
+    assert cu.not_a_coin("LATEB", set()) and not cu.not_a_coin("NEWB", set())
+
+
+def test_without_binance_the_last_list_of_stock_tokens_stands(monkeypatch, tmp_path):
+    _exchange(monkeypatch, tmp_path)
+    monkeypatch.setattr(cu, "_get", lambda url: {"symbols": []})
+    assert cu.not_a_coin("NVDAB", set()) and not cu.not_a_coin("SOL", set())
+    assert not cu.STOCK_FILE.exists()                                  # a broken answer is not saved

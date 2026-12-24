@@ -1,0 +1,8 @@
+"""The fuller version: add carry, front against next, curve against its own season, trend and curve agree (raw curve to 28 March 2024)."""
+import numpy as np, pandas as pd
+from w_mix import *; from sim import *
+D = pd.read_pickle(H / "data/w_mix_base.pkl"); V = dict(D["V"]); r, fvn, ca, _ = full(); F = facts(r, r - fvn, ca); s = vol(r); k21 = ca.rolling(21, min_periods=5).mean(); sea = k21 - sum(k21.shift(252 * j) for j in (1, 2, 3)) / 3; t = V["own trend"]["trend 252"]; c = lambda x: (x / s * 2).clip(-2, 2) / 2; sea = c(sea).where(ca.notna())
+V["ranked carry"] = {k: rank(F[k].where(ca.notna())) for k in F if k.startswith("carry")}; V["ranked front against next"] = {k: rank(F[k]) for k in F if k.startswith("front")}; V["own curve"] = {"carry": c(k21).where(ca.notna()), "carry year": c(F["carry 252"]).where(ca.notna()), "same season": sea}; V["own both"] = {"agree": t.where(np.sign(t) == np.sign(sea), 0).where(ca.notna())}
+co, ro = era(r.index); y, tu, X, B, pick, out, _ = mix(V, r, co, ro); print("FULLER", *stats(y), "turn", round(tu, 1), era_line(y)); print("2x", stats(run(X, r, co, ro, k=2.)[0]["1995-01-05":])[0]); y.rename("ret").rename_axis("date").to_csv(H / "returns_west_mix_fuller_rebuilt.csv")
+for a in ("ranked carry", "ranked front against next", "own curve", "own both"): z = out[a]; z = z[z.ne(0).idxmax():]; print(a, z.index[0].year, round(sharpe(z), 2), era_line(z), pick[(a, 2015)])
+L = pd.read_csv(LAB / "returns_west_mix.csv", index_col=0, parse_dates=True).ret; print("lab", stats(L)[0], "corr", round(pd.concat([y, L], axis=1).dropna().corr().iloc[0, 1], 2)); D["y"].rename("ret").rename_axis("date").to_csv(H / "returns_west_mix_no_curve_rebuilt.csv")

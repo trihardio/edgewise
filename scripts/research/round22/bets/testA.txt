@@ -1,0 +1,30 @@
+Round 22 lead, 24 Dec: no LSE Data downloads until 08:00 local on 25 December (reset is 00:00 UTC = 08:00 here, not 07:00). Rows left today belong to lab ndx_stocks_in_play, up to 4.5M; leave 0.35M for the app.
+ndx_stocks_in_play: write the day-picking rule in NOTES.md before downloading; check minutes against daily bars by year first; if rows run short, take a random part of the picked days in every year. NQ, ES, FX minutes 2017-2026 are on disk: data/cache/lit_amd/raw/.
+All labs: write scratch files only in your own lab folder (x.xml and run_dummy landed in the project root), and update NOTES.md often: the Mac is on battery and may stop.
+All labs: no home-folder path in any file in the repo (public; the release check refuses it): use Path(__file__).resolve().parents[n] or paths relative to the project. x.xml and run_dummy were moved out of the project root.
+paper_gap, us_books_2: Winter Shield and Snapback Shield (src/lemma/forwardtest/us_shield.py) were repaired in commit 58a0c90 and run since 15:36: read that version.
+IDX labs: read idx_dead/NOTES.md. The old IDX table does hold the companies that died from 2020 on; the hole is before 2020 (130 of 672 names). Repaired table: idx_dead.
+All labs and reviewers: the Claude plan's 5-hour limit cut everyone off from 17:12 to 17:20 and will probably do so again between 19:00 and 22:20. After every result write the number and the next step to NOTES.md, and finish the best idea before you start a new one.
+All labs: one job of 2.9 GB (sure_calls s5_us.py) blocked everyone from 17:38 to about 18:17. A job over 1 GB must be split before it is queued: one horizon or one year a job, float32, only the columns needed, results saved per part. sure_calls: this counts for your next models too.
+US labs and reviewers (us_books_2, nasdaq_small, ndx_*, paper_gap): Yahoo's open of a US stock is the first trade of the day, not the opening auction, and flatters picks at the open. See ndx_stocks_in_play/NOTES.md, 18:00. Test fills at the auction price or minutes later.
+heavy: 2 jobs are running, waiting for a turn
+rows 116454 with both quotes 116454 markets 38818 2026-11-04 12:00:00 2026-12-24 00:00:00
+BNB   rows 14091 spread 1.2c loss: model 0.5149 quote 0.5151 bars 0.5206
+BTC   rows 3726 spread 0.9c loss: model 0.5131 quote 0.5152 bars 0.5179
+DOGE  rows 14091 spread 1.1c loss: model 0.5350 quote 0.5346 bars 0.5401
+ETH   rows 14091 spread 0.9c loss: model 0.5221 quote 0.5217 bars 0.5298
+HYPE  rows 14091 spread 1.4c loss: model 0.5325 quote 0.5322 bars 0.5345
+NEAR  rows 14091 spread 1.2c loss: model 0.5230 quote 0.5240 bars 0.5263
+SOL   rows 14091 spread 1.1c loss: model 0.5277 quote 0.5276 bars 0.5322
+XRP   rows 14091 spread 1.0c loss: model 0.5263 quote 0.5262 bars 0.5284
+ZEC   rows 14091 spread 1.2c loss: model 0.5146 quote 0.5155 bars 0.5170
+A1 Bitcoin since 11 Dec, late=False          bets    57 days  11 win 84.2 cost 0.83 +1.18c a bet, day t +0.3
+A2 eight coins, late=False                   bets   928 days  50 win 82.2 cost 0.81 +1.24c a bet, day t +0.9 | BNB:+2.4(115) DOGE:-1.5(146) ETH:-11.0(114) HYPE:-0.5(88) NEAR:+8.7(105) SOL:+4.3(130) XRP:+3.6(144) ZEC:+4.8(86)
+   by month                                  bets   928 days  50 win 82.2 cost 0.81 +1.24c a bet, day t +0.9 | Dec:+0.1(508) Nov:+2.6(420)
+A1 Bitcoin since 11 Dec, late=True           bets    57 days  11 win 84.2 cost 0.83 +1.59c a bet, day t +0.4
+A2 eight coins, late=True                    bets   928 days  50 win 82.2 cost 0.81 +0.88c a bet, day t +0.7 | BNB:+2.5(115) DOGE:-2.4(146) ETH:-10.6(114) HYPE:-0.7(88) NEAR:+8.5(105) SOL:+3.5(130) XRP:+3.0(144) ZEC:+4.4(86)
+   by month                                  bets   928 days  50 win 82.2 cost 0.81 +0.88c a bet, day t +0.7 | Dec:+0.2(508) Nov:+1.7(420)
+A2 edge 0 (for shape only)                   bets 19197 days  50 win 81.1 cost 0.82 -0.64c a bet, day t -1.6 | Dec:-0.1(9547) Nov:-1.1(9650)
+A2 edge 0.01 (for shape only)                bets  5572 days  50 win 83.3 cost 0.83 +0.73c a bet, day t +1.2 | Dec:+0.9(2990) Nov:+0.5(2582)
+A2 edge 0.03 (for shape only)                bets   155 days  38 win 81.3 cost 0.79 +2.41c a bet, day t +0.7 | Dec:-1.2(82) Nov:+6.4(73)
+A2 edge 0.05 (for shape only)                bets    10 days   7 win 80.0 cost 0.68 +11.83c a bet, day t +1.0 | Dec:+2.5(5) Nov:+21.2(5)

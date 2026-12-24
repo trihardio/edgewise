@@ -19,7 +19,7 @@ summary: >-
   on the first day all of that is true, and only when more than 40% of IDX stocks are above their own 50-day average.
   Hold until the close falls below the 50-day average; 3 ATR stop; 60-session cap.
 spec_note: "[[IDX Foreign Accumulation]]"
-status: backtesting
+status: retired   # 2026-12-25 (round 22), do not trade: 7.0% a year since 2022 with a 23.6% worst fall, 841 trades, only 20% win and the average trade makes +0.08R; the Foreign Tide paper account covers the idea better. Was: backtesting
 kind: swing                   # swing | intraday | bagger: the label in the Tester and the Brief pick list it feeds
 market: idx
 symbols: [IDX:BBCA, IDX:BBRI, IDX:BMRI, IDX:TLKM, IDX:ASII]

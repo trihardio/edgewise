@@ -1,0 +1,24 @@
+returns_west_mix.csv: different (compared with 216 of 216 files)
+                                                              book  daily  weekly  days
+                       round19/macro/returns_trend_carry_vol10.csv   0.53    0.55  6914
+         round19/review_macro/returns_trend_carry_vol10_review.csv   0.52    0.55  6914
+            round19/review_macro/returns_trend_carry_1x_review.csv   0.51    0.53  6914
+                          round19/macro/returns_trend_carry_1x.csv   0.51    0.53  6914
+round19/review_macro/returns_macro_mix_vol10_review_latefilter.csv   0.48    0.53  6914
+           round19/review_macro/returns_macro_mix_vol10_review.csv   0.46    0.52  6914
+returns_china_picks.csv: different (compared with 216 of 216 files)
+                                                          book  daily  weekly  days
+                round21/review_wildcard/returns_all_quotes.csv  -0.07   -0.25   120
+                         round20/statarb/returns_crash_net.csv  -0.03   -0.21  1431
+round21/vetoes/returns_winner_picker_with_do_not_hold_list.csv   0.00    0.20   719
+     round19/review_macro/returns_trend_carry_vol10_review.csv   0.09    0.19  1803
+                   round19/macro/returns_trend_carry_vol10.csv   0.10    0.18  1803
+        round20/idx_ownership/returns_foreign_tide_rolling.csv   0.05    0.18  1119
+returns_world_half_half.csv: different (compared with 216 of 216 files)
+                                                              book  daily  weekly  days
+                       round19/macro/returns_trend_carry_vol10.csv   0.50    0.53  6940
+         round19/review_macro/returns_trend_carry_vol10_review.csv   0.49    0.53  6940
+round19/review_macro/returns_macro_mix_vol10_review_latefilter.csv   0.47    0.51  6940
+                          round19/macro/returns_trend_carry_1x.csv   0.47    0.51  6940
+            round19/review_macro/returns_trend_carry_1x_review.csv   0.47    0.50  6940
+           round19/review_macro/returns_macro_mix_vol10_review.csv   0.45    0.50  6940

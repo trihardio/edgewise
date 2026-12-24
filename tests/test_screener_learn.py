@@ -3,13 +3,28 @@
 import json
 
 import pandas as pd
+import pytest
 
+from lemma.backtest.engine import Costs
+from lemma.forwardtest import broker
 from lemma.screener import learn as L
 
 H = 3600
 T0 = 1_700_000_000 - 1_700_000_000 % H  # signal bar open, on an hour boundary
 NOW = T0 + 100 * H
 SIG = (100, 101, 99, 100)  # a quiet signal bar
+
+
+@pytest.fixture(autouse=True)
+def free(request, monkeypatch):
+    """Round numbers: no costs, except in the tests marked for the real ones."""
+    if "real_costs" not in request.fixturenames:
+        monkeypatch.setattr(broker, "costs", lambda symbol, market: Costs(0, 0, 0))
+
+
+@pytest.fixture
+def real_costs():
+    """The fees, slippage and funding of config/markets.yaml."""
 
 
 def frame(*bars, start=T0, step=H):
@@ -35,7 +50,7 @@ def entry(side="long", tier="take", final=None, conf=None, plan=None, i=0, r=Non
          "plan": plan, "outcome": None}
     if r is not None:
         e["outcome"] = {"result": "target" if r > 0 else "stop", "r": r, "bars": 1,
-                        "resolved_t": T0 + 2 * H, "exit": 100.0}
+                        "resolved_t": T0 + 2 * H, "exit": 100.0, "net": True}
     e.update(kw)
     return e
 
@@ -51,7 +66,8 @@ def run(e, df, now=NOW):
 def test_long_hits_target():
     n, out = run(entry(), frame(SIG, (100, 104, 99, 103), (103, 111, 102, 109)))
     assert n == 1
-    assert out == {"result": "target", "r": 2.0, "bars": 2, "resolved_t": T0 + 3 * H, "exit": 110.0}
+    assert out == {"result": "target", "r": 2.0, "bars": 2, "resolved_t": T0 + 3 * H, "entry": 100.0,
+                   "exit": 110.0, "net": True}
 
 
 def test_long_hits_stop():
@@ -65,9 +81,62 @@ def test_same_bar_stop_and_target_counts_stop():
 
 
 def test_gap_through_stop_fills_at_open():
-    _, out = run(entry(), frame(SIG, (90, 92, 88, 91)))
+    _, out = run(entry(), frame(SIG, (100, 101, 99, 100), (90, 92, 88, 91)))
     assert (out["result"], out["exit"], out["r"]) == ("stop", 90.0, -2.0)
     assert out["r"] < -1
+
+
+def test_an_open_past_the_stop_or_the_target_is_not_bought():
+    for bar in ((90, 92, 88, 91), (111, 115, 110, 112)):
+        n, out = run(entry(), frame(SIG, bar))
+        assert n == 1 and (out["result"], out["r"]) == ("not bought", None)
+        assert L.stats([entry(i=1) | {"outcome": out}])["overall"]["n"] == 0
+
+
+def test_the_entry_is_the_first_open_after_the_decision_not_the_plans_price():
+    """The scan of 23 November ran 3 h 46 min after its 4-hour bar had closed, and the price had left the plan."""
+    late = entry(t=T0 + 2 * H + 1800)  # the plan says 100; the bar at T0 + 2H was already running
+    _, out = run(late, frame(SIG, (100, 101, 94, 95), (96, 99, 96, 98), (98, 99, 97, 98), (98, 111, 98, 110)))
+    assert (out["entry"], out["result"], out["r"], out["bars"]) == (98.0, "target", 2.4, 2)
+
+
+def test_a_daily_idx_bar_opens_at_nine_in_jakarta(real_costs):
+    """Decided at 01:00 UTC, an hour before the open of a bar labelled 00:00 UTC: that open can still be bought. Then every cost."""
+    day = 86_400
+    t0 = T0 - T0 % day
+    plan = {"entry": 1000.0, "stop": 900.0, "targets": [1200.0], "max_bars": 5, "risk_per_unit": 100.0}
+    e = entry(symbol="IDX:BBRI", market="idx", tf="1d", signal_t=t0, t=t0 + day + H, plan=plan)
+    _, out = run(e, frame((990, 1010, 980, 1000), (1050, 1060, 1040, 1055), (1100, 1205, 1090, 1200), start=t0, step=day), now=t0 + 9 * day)
+    assert (out["entry"], out["exit"], out["bars"]) == (1050.0, 1200.0, 2)
+    # one tick (Rp 5) worse on both fills, 0.15% to buy and 0.25% to sell; the old rule said (1200 - 1000) / 100 = 2.0
+    assert out["r"] == pytest.approx((1195 * 0.9975 - 1055 * 1.0015) / 100, abs=1e-4)
+
+
+def test_a_short_pays_costs_on_both_fills_and_funding(real_costs):
+    _, out = run(entry("short"), frame(SIG, (100, 101, 95, 96), (96, 97, 89, 90)))
+    c = broker.costs("BINANCE:SOLUSDT", "crypto")
+    slip, fee = c.slippage_bps / 1e4, c.buy_fee_pct / 100
+    assert slip > 0 and fee > 0
+    assert out["r"] == pytest.approx((100 * (1 - slip) * (1 - fee) - 90 * (1 + slip) * (1 + fee) - c.funding_pct_8h * 2 / 8) / 5, abs=1e-4)
+
+
+def test_a_dividend_that_rewrote_the_past_does_not_move_the_plan():
+    bars = [SIG, (100, 104, 99, 103), (103, 111, 102, 109)]
+    _, plain = run(entry(), frame(*bars))
+    _, paid = run(entry(), frame(*bars) * 0.89)  # AADI, December 2026: Yahoo cut its November bars by 11%
+    assert paid == pytest.approx(plain)
+
+
+def test_lines_scored_the_old_way_are_kept_and_not_counted():
+    old = entry(i=1, r=3.0)
+    del old["outcome"]["net"]
+    new = entry(i=2, r=-1.0)
+    before = json.dumps(old, sort_keys=True)
+    assert L.resolve([old, new], now=NOW, loader=loader(frame(SIG, (100, 111, 99, 105)))) == 0
+    assert json.dumps(old, sort_keys=True) == before
+    st = L.stats([old, new])
+    assert st["overall"] == {"n": 1, "win_rate": 0.0, "avg_r": -1.0, "total_r": -1.0}
+    assert "1 older lines were scored at the signal's close" in L._render([old, new], st, [])
 
 
 def test_short_mirror():
@@ -75,7 +144,7 @@ def test_short_mirror():
     assert (out["result"], out["exit"], out["r"], out["bars"]) == ("target", 90.0, 2.0, 2)
     _, out = run(entry("short"), frame(SIG, (100, 106, 99, 104)))
     assert (out["result"], out["exit"], out["r"]) == ("stop", 105.0, -1.0)
-    _, out = run(entry("short"), frame(SIG, (107, 108, 106, 107)))  # gap up through the stop
+    _, out = run(entry("short"), frame(SIG, SIG, (107, 108, 106, 107)))  # gap up through the stop
     assert (out["result"], out["exit"], out["r"]) == ("stop", 107.0, -1.4)
     _, out = run(entry("short"), frame(SIG, (100, 106, 89, 100)))  # both touched: stop
     assert out["result"] == "stop"

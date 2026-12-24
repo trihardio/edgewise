@@ -1,0 +1,59 @@
+162 32
+everything best 0.33           1995 net  0.61 2x  0.45 | <00  0.91 00s  1.09 10-17 -0.01 18-24  0.60 Apr24+  0.05 turn 9
+     {'cagr': np.float64(4.8), 'vol': np.float64(8.3), 'sr': 0.61, 'dd': np.float64(30.2)} 95:1 96:12 97:-3 98:15 99:11 00:18 01:2 02:4 03:10 04:15 05:9 06:10 07:11 08:18 09:1 10:15 11:-12 12:-8 13:2 14:18 15:-3 16:-3 17:-8 18:-5 19:-6 20:10 21:16 22:2 23:3 24:4 25:10 26:-4
+     2026 picks ['own|stocks|export sales 8 crops', 'own|channel 250', 'own|trend and carry agree', 'own|trend 252', 'own|stocks|grain all sales', 'own|stocks|grain insp']
+everything best 0.10           1995 net  0.64 2x  0.48 | <00  0.94 00s  1.08 10-17  0.04 18-24  0.66 Apr24+  0.13 turn 8
+with the other angles too best 1995 net  0.62 2x  0.45 | <00  0.91 00s  1.10 10-17  0.00 18-24  0.57 Apr24+  0.09 turn 10
+     {'cagr': np.float64(4.8), 'vol': np.float64(8.2), 'sr': 0.62, 'dd': np.float64(29.2)} 95:1 96:12 97:-3 98:15 99:11 00:18 01:2 02:4 03:10 04:15 05:9 06:10 07:11 08:19 09:2 10:15 11:-12 12:-8 13:3 14:17 15:-2 16:-2 17:-9 18:-4 19:-6 20:10 21:14 22:3 23:3 24:4 25:11 26:-3
+     2026 picks ['own|stocks|export sales 8 crops', 'own|channel 250', 'own|trend and carry agree', 'own|trend 252', 'own|stocks|grain all sales', 'own|stocks|grain insp']
+with the other angles too best 1995 net  0.65 2x  0.49 | <00  0.92 00s  1.11 10-17  0.07 18-24  0.65 Apr24+  0.17 turn 9
+own only best 0.33             1995 net  0.67 2x  0.52 | <00  0.96 00s  1.04 10-17  0.19 18-24  0.69 Apr24+  0.08 turn 8
+     {'cagr': np.float64(5.3), 'vol': np.float64(8.3), 'sr': 0.67, 'dd': np.float64(28.8)} 95:2 96:12 97:-4 98:18 99:10 00:17 01:3 02:4 03:13 04:13 05:13 06:11 07:13 08:6 09:1 10:18 11:-10 12:-11 13:4 14:18 15:5 16:-2 17:-9 18:-6 19:-7 20:14 21:18 22:3 23:3 24:11 25:5 26:-3
+     2026 picks ['own|stocks|export sales 8 crops', 'own|channel 250', 'own|trend and carry agree', 'own|trend 252', 'own|stocks|grain all sales', 'own|stocks|grain insp']
+own only best 0.10             1995 net  0.65 2x  0.50 | <00  0.91 00s  1.03 10-17  0.40 18-24  0.41 Apr24+  0.02 turn 7
+ranked over all only best 0.33 1995 net  0.44 2x  0.25 | <00  0.83 00s  0.73 10-17  0.21 18-24  0.17 Apr24+  0.01 turn 8
+     {'cagr': np.float64(2.9), 'vol': np.float64(7.1), 'sr': 0.44, 'dd': np.float64(19.5)} 95:1 96:14 97:-1 98:4 99:10 00:19 01:2 02:3 03:2 04:7 05:3 06:9 07:1 08:6 09:2 10:4 11:-1 12:-3 13:5 14:9 15:-7 16:1 17:0 18:-6 19:-2 20:-0 21:-1 22:3 23:3 24:5 25:16 26:-11
+     2026 picks ['all|front against next|252', 'all|trend|252 over risk', 'all|positions|other_52', 'all|positions|prod_52', 'all|trend|near its year high', 'all|positions|mm_52']
+ranked over all only best 0.10 1995 net  0.45 2x  0.25 | <00  0.89 00s  0.81 10-17  0.20 18-24  0.09 Apr24+ -0.08 turn 8
+ranked in groups only best 0.3 2011 net -0.21 2x -0.35 | <00   nan 00s   nan 10-17 -0.25 18-24 -0.28 Apr24+ -0.06 turn 5
+     {'cagr': np.float64(-0.9), 'vol': np.float64(4.0), 'sr': -0.21, 'dd': np.float64(19.7)} 11:-0 12:-4 13:-6 14:2 15:-3 16:5 17:-2 18:-4 19:-0 20:0 21:0 22:0 23:0 24:-2 25:2 26:-2
+     2026 picks ['group|positions|mm_52', 'group|positions|prod_52']
+ranked in groups only best 0.1 2011 net -0.21 2x -0.35 | <00   nan 00s   nan 10-17 -0.25 18-24 -0.28 Apr24+ -0.06 turn 5
+own price facts best 0.33      1995 net  0.59 2x  0.44 | <00  0.94 00s  1.09 10-17  0.00 18-24  0.54 Apr24+ -0.00 turn 8
+     {'cagr': np.float64(4.8), 'vol': np.float64(8.5), 'sr': 0.59, 'dd': np.float64(32.4)} 95:0 96:12 97:-4 98:18 99:11 00:16 01:3 02:2 03:12 04:15 05:12 06:9 07:13 08:16 09:1 10:16 11:-9 12:-12 13:1 14:17 15:1 16:-4 17:-9 18:-4 19:-7 20:6 21:18 22:4 23:1 24:7 25:9 26:-5
+     2026 picks ['own|channel 250', 'own|trend and carry agree', 'own|trend 252', 'own|averages 32 128', 'own|averages 64 256', 'own|carry less same season']
+own price facts best 0.10      1995 net  0.61 2x  0.47 | <00  1.09 00s  1.01 10-17  0.21 18-24  0.46 Apr24+ -0.09 turn 7
+stocks only best 0.33          1995 net  0.56 2x  0.47 | <00  0.16 00s  0.68 10-17  0.54 18-24  0.89 Apr24+  0.12 turn 8
+     {'cagr': np.float64(4.9), 'vol': np.float64(9.3), 'sr': 0.56, 'dd': np.float64(19.9)} 95:15 96:-3 97:-7 98:5 99:-3 00:7 01:-10 02:6 03:13 04:-6 05:1 06:17 07:21 08:-3 09:21 10:21 11:-8 12:3 13:10 14:10 15:7 16:3 17:-5 18:-6 19:5 20:41 21:10 22:-6 23:12 24:9 25:-7 26:4
+     2026 picks ['own|stocks|export sales 8 crops', 'own|stocks|grain all sales', 'own|stocks|grain insp']
+stocks only best 0.10          1995 net  0.48 2x  0.38 | <00  0.16 00s  0.68 10-17  0.29 18-24  0.67 Apr24+  0.46 turn 8
+everything but stocks best 0.3 1995 net  0.56 2x  0.40 | <00  0.90 00s  1.04 10-17 -0.06 18-24  0.54 Apr24+ -0.02 turn 9
+     {'cagr': np.float64(4.4), 'vol': np.float64(8.3), 'sr': 0.56, 'dd': np.float64(31.6)} 95:0 96:12 97:-3 98:15 99:11 00:17 01:3 02:3 03:10 04:14 05:8 06:9 07:10 08:20 09:-0 10:14 11:-12 12:-9 13:2 14:18 15:-4 16:-4 17:-8 18:-4 19:-6 20:7 21:15 22:4 23:2 24:4 25:10 26:-4
+     2026 picks ['own|channel 250', 'own|trend and carry agree', 'own|trend 252', 'own|averages 32 128', 'own|averages 64 256', 'own|carry less same season']
+everything but stocks best 0.1 1995 net  0.58 2x  0.42 | <00  0.93 00s  1.05 10-17  0.00 18-24  0.53 Apr24+  0.01 turn 9
+== families, each choosing for itself
+family all carry               2007 net  0.09 2x -0.05 | <00   nan 00s -0.33 10-17  0.32 18-24  0.35 Apr24+ -0.47 turn 8
+family all trend               1995 net  0.35 2x  0.15 | <00  0.65 00s  0.71 10-17  0.10 18-24 -0.05 Apr24+  0.17 turn 8
+family all front against next  1995 net  0.46 2x  0.28 | <00  0.63 00s  0.70 10-17  0.23 18-24  0.44 Apr24+ -1.06 turn 9
+family all value               1997 net  0.14 2x  0.03 | <00  0.17 00s -0.26 10-17   nan 18-24  0.73 Apr24+  0.09 turn 6
+family all positions           2010 net  0.00 2x -0.12 | <00   nan 00s   nan 10-17  0.03 18-24 -0.34 Apr24+  0.51 turn 4
+family group positions         2011 net -0.21 2x -0.35 | <00   nan 00s   nan 10-17 -0.25 18-24 -0.28 Apr24+ -0.06 turn 5
+family own trend               1995 net  0.56 2x  0.41 | <00  0.92 00s  1.04 10-17 -0.02 18-24  0.47 Apr24+  0.10 turn 8
+family own carry               1999 net  0.48 2x  0.33 | <00  0.42 00s  0.37 10-17  0.37 18-24  1.33 Apr24+ -0.46 turn 9
+family own both                1995 net  0.67 2x  0.51 | <00  1.00 00s  1.09 10-17  0.39 18-24  0.43 Apr24+ -0.07 turn 11
+family stocks                  1995 net  0.56 2x  0.47 | <00  0.16 00s  0.68 10-17  0.54 18-24  0.89 Apr24+  0.12 turn 8
+all families, equal            1995 net  0.76 2x  0.59 | <00  0.93 00s  1.14 10-17  0.42 18-24  0.85 Apr24+ -0.14 turn 8
+     {'cagr': np.float64(5.8), 'vol': np.float64(7.8), 'sr': 0.76, 'dd': np.float64(14.2)} 95:4 96:13 97:-2 98:14 99:8 00:16 01:4 02:6 03:14 04:11 05:11 06:14 07:8 08:9 09:5 10:17 11:-4 12:-4 13:5 14:11 15:1 16:-1 17:-1 18:-4 19:0 20:9 21:12 22:9 23:5 24:8 25:8 26:-10
+families by past Sharpe        1998 net  0.69 2x  0.54 | <00  1.33 00s  1.08 10-17  0.28 18-24  0.74 Apr24+ -0.17 turn 9
+     {'cagr': np.float64(5.5), 'vol': np.float64(8.3), 'sr': 0.69, 'dd': np.float64(21.3)} 98:13 99:12 00:17 01:4 02:5 03:12 04:13 05:13 06:13 07:8 08:9 09:2 10:16 11:-7 12:-6 13:6 14:12 15:5 16:-4 17:-4 18:-5 19:-2 20:10 21:14 22:5 23:4 24:11 25:5 26:-9
+                        2000  2010  2018  2026
+all carry               0.00  0.00  0.04  0.05
+all trend               0.18  0.16  0.14  0.11
+all front against next  0.18  0.16  0.15  0.12
+all value               0.05  0.00  0.00  0.03
+all positions           0.00  0.00  0.01  0.03
+group positions         0.00  0.00  0.00  0.00
+own trend               0.26  0.23  0.18  0.16
+own carry               0.00  0.09  0.10  0.15
+own both                0.28  0.25  0.23  0.19
+stocks                  0.05  0.12  0.14  0.15

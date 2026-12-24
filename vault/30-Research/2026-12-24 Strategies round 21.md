@@ -109,7 +109,7 @@ Six books: Flow Book v2 and Big Money Lean (both with the list), IDX Vote Book, 
 
 ## Faults found on the way
 - **The IDX price table of rounds 19 to 21 has no series that ends between June 2021 and June 2026.** Companies that died in those years are missing, so every IDX result built on it
-  is flattered by an unknown amount.
+  is flattered by an unknown amount. **Corrected on 2026-12-25 (round 22): this was wrong. The check read closes that are carried forward. The table holds every company that died from 2020 on, and the IDX books hardly change.**
 - **Array R in round 19's US price panel holds 0, not empty, on days without a print.** Filing Drift's simulation bought on such days: 20.6% a year and a 38% worst fall on the repaired basis.
 - **OKX's daily account ratios changed their clock around 13 August 2026:** rows before carry the end of their day, rows after it the start.
 - **Binance's all-accounts long/short ratio stopped moving against the day's price in mid 2025.** The live Big Money Lean reads it; nobody has found out why.

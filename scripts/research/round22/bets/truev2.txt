@@ -1,0 +1,71 @@
+== value of the day before known at 15 UTC | log loss quote / copper: 1-4: 0.380/0.264 5-8: 0.316/0.277 9-12: 0.295/0.233 13-14: 0.252/0.234 15-18: 0.231/0.196 19-22: 0.201/0.176 23-24: 0.273/0.185 25-29: 0.408/0.201
+hours 1-12 edge 0.05                         bets   216 days  56 win 78.7 cost 0.62 +17.03c a bet, day t +5.0
+hours 1-12 edge 0.1                          bets   142 days  49 win 76.1 cost 0.56 +20.38c a bet, day t +4.3
+   edge 0.05 an hour later                   bets   126 days  42 win 81.7 cost 0.68 +13.82c a bet, day t +4.0
+   edge 0.05, 3c worse                       bets   172 days  54 win 76.7 cost 0.61 +15.30c a bet, day t +3.8
+hours 13-18 edge 0.05                        bets   172 days  61 win 63.4 cost 0.59 +3.94c a bet, day t +1.1
+hours 13-18 edge 0.1                         bets   116 days  53 win 59.5 cost 0.55 +4.73c a bet, day t +1.0
+   edge 0.05 an hour later                   bets   140 days  60 win 57.9 cost 0.63 -5.29c a bet, day t -1.4
+   edge 0.05, 3c worse                       bets   133 days  56 win 61.7 cost 0.60 +1.30c a bet, day t +0.3
+hours 15-22 edge 0.05                        bets   161 days  63 win 67.1 cost 0.62 +5.46c a bet, day t +1.7
+hours 15-22 edge 0.1                         bets   121 days  59 win 62.8 cost 0.57 +6.30c a bet, day t +1.5
+   edge 0.05 an hour later                   bets   130 days  61 win 65.4 cost 0.66 -0.96c a bet, day t -0.3
+   edge 0.05, 3c worse                       bets   137 days  60 win 65.7 cost 0.63 +2.85c a bet, day t +0.8
+hours 1-23 edge 0.05                         bets   287 days  67 win 76.0 cost 0.61 +14.55c a bet, day t +4.9
+hours 1-23 edge 0.1                          bets   214 days  65 win 72.4 cost 0.55 +17.18c a bet, day t +4.4
+   edge 0.05 an hour later                   bets   182 days  56 win 75.8 cost 0.68 +8.30c a bet, day t +2.5
+   edge 0.05, 3c worse                       bets   246 days  66 win 73.6 cost 0.62 +11.94c a bet, day t +3.5
+== value of the day before known at 13 UTC | log loss quote / copper: 1-4: 0.380/0.264 5-8: 0.316/0.277 9-12: 0.295/0.233 13-14: 0.252/0.231 15-18: 0.231/0.196 19-22: 0.201/0.176 23-24: 0.273/0.185 25-29: 0.408/0.201
+hours 1-12 edge 0.05                         bets   216 days  56 win 78.7 cost 0.62 +17.03c a bet, day t +5.0
+hours 1-12 edge 0.1                          bets   142 days  49 win 76.1 cost 0.56 +20.38c a bet, day t +4.3
+   edge 0.05 an hour later                   bets   126 days  42 win 81.7 cost 0.68 +13.82c a bet, day t +4.0
+   edge 0.05, 3c worse                       bets   172 days  54 win 76.7 cost 0.61 +15.30c a bet, day t +3.8
+hours 13-18 edge 0.05                        bets   163 days  60 win 65.6 cost 0.61 +5.10c a bet, day t +1.4
+hours 13-18 edge 0.1                         bets   108 days  51 win 59.3 cost 0.55 +4.07c a bet, day t +0.8
+   edge 0.05 an hour later                   bets   131 days  58 win 61.1 cost 0.65 -3.68c a bet, day t -0.9
+   edge 0.05, 3c worse                       bets   129 days  58 win 62.0 cost 0.61 +0.79c a bet, day t +0.2
+hours 15-22 edge 0.05                        bets   161 days  63 win 67.1 cost 0.62 +5.46c a bet, day t +1.7
+hours 15-22 edge 0.1                         bets   121 days  59 win 62.8 cost 0.57 +6.30c a bet, day t +1.5
+   edge 0.05 an hour later                   bets   130 days  61 win 65.4 cost 0.66 -0.96c a bet, day t -0.3
+   edge 0.05, 3c worse                       bets   137 days  60 win 65.7 cost 0.63 +2.85c a bet, day t +0.8
+hours 1-23 edge 0.05                         bets   288 days  67 win 75.7 cost 0.61 +14.20c a bet, day t +5.2
+hours 1-23 edge 0.1                          bets   213 days  66 win 71.4 cost 0.55 +16.19c a bet, day t +4.4
+   edge 0.05 an hour later                   bets   182 days  56 win 75.8 cost 0.68 +8.29c a bet, day t +2.7
+   edge 0.05, 3c worse                       bets   247 days  67 win 73.3 cost 0.62 +11.39c a bet, day t +3.6
+== value of the day before known at 7 UTC | log loss quote / copper: 1-4: 0.380/0.264 5-8: 0.316/0.280 9-12: 0.295/0.216 13-14: 0.252/0.231 15-18: 0.231/0.196 19-22: 0.201/0.176 23-24: 0.273/0.185 25-29: 0.408/0.201
+hours 1-12 edge 0.05                         bets   231 days  56 win 78.4 cost 0.63 +15.68c a bet, day t +4.8
+hours 1-12 edge 0.1                          bets   156 days  50 win 76.9 cost 0.57 +19.84c a bet, day t +4.4
+   edge 0.05 an hour later                   bets   142 days  44 win 80.3 cost 0.69 +11.51c a bet, day t +3.5
+   edge 0.05, 3c worse                       bets   183 days  54 win 78.1 cost 0.63 +15.55c a bet, day t +4.0
+hours 13-18 edge 0.05                        bets   163 days  60 win 65.6 cost 0.61 +5.10c a bet, day t +1.4
+hours 13-18 edge 0.1                         bets   108 days  51 win 59.3 cost 0.55 +4.07c a bet, day t +0.8
+   edge 0.05 an hour later                   bets   131 days  58 win 61.1 cost 0.65 -3.68c a bet, day t -0.9
+   edge 0.05, 3c worse                       bets   129 days  58 win 62.0 cost 0.61 +0.79c a bet, day t +0.2
+hours 15-22 edge 0.05                        bets   161 days  63 win 67.1 cost 0.62 +5.46c a bet, day t +1.7
+hours 15-22 edge 0.1                         bets   121 days  59 win 62.8 cost 0.57 +6.30c a bet, day t +1.5
+   edge 0.05 an hour later                   bets   130 days  61 win 65.4 cost 0.66 -0.96c a bet, day t -0.3
+   edge 0.05, 3c worse                       bets   137 days  60 win 65.7 cost 0.63 +2.85c a bet, day t +0.8
+hours 1-23 edge 0.05                         bets   298 days  67 win 76.8 cost 0.62 +14.35c a bet, day t +5.4
+hours 1-23 edge 0.1                          bets   226 days  66 win 73.0 cost 0.57 +16.41c a bet, day t +4.6
+   edge 0.05 an hour later                   bets   193 days  58 win 77.7 cost 0.69 +8.69c a bet, day t +3.0
+   edge 0.05, 3c worse                       bets   255 days  67 win 74.5 cost 0.63 +11.82c a bet, day t +3.8
+== value of the day before known at 1 UTC | log loss quote / copper: 1-4: 0.380/0.267 5-8: 0.316/0.278 9-12: 0.295/0.216 13-14: 0.252/0.231 15-18: 0.231/0.196 19-22: 0.201/0.176 23-24: 0.273/0.185 25-29: 0.408/0.201
+hours 1-12 edge 0.05                         bets   238 days  59 win 79.4 cost 0.63 +16.31c a bet, day t +5.8
+hours 1-12 edge 0.1                          bets   145 days  50 win 81.4 cost 0.59 +22.06c a bet, day t +5.5
+   edge 0.05 an hour later                   bets   155 days  46 win 78.7 cost 0.70 +8.99c a bet, day t +2.9
+   edge 0.05, 3c worse                       bets   178 days  54 win 83.1 cost 0.65 +18.18c a bet, day t +5.5
+hours 13-18 edge 0.05                        bets   163 days  60 win 65.6 cost 0.61 +5.10c a bet, day t +1.4
+hours 13-18 edge 0.1                         bets   108 days  51 win 59.3 cost 0.55 +4.07c a bet, day t +0.8
+   edge 0.05 an hour later                   bets   131 days  58 win 61.1 cost 0.65 -3.68c a bet, day t -0.9
+   edge 0.05, 3c worse                       bets   129 days  58 win 62.0 cost 0.61 +0.79c a bet, day t +0.2
+hours 15-22 edge 0.05                        bets   161 days  63 win 67.1 cost 0.62 +5.46c a bet, day t +1.7
+hours 15-22 edge 0.1                         bets   121 days  59 win 62.8 cost 0.57 +6.30c a bet, day t +1.5
+   edge 0.05 an hour later                   bets   130 days  61 win 65.4 cost 0.66 -0.96c a bet, day t -0.3
+   edge 0.05, 3c worse                       bets   137 days  60 win 65.7 cost 0.63 +2.85c a bet, day t +0.8
+hours 1-23 edge 0.05                         bets   305 days  67 win 76.7 cost 0.62 +14.32c a bet, day t +5.8
+hours 1-23 edge 0.1                          bets   214 days  66 win 75.7 cost 0.58 +17.41c a bet, day t +5.1
+   edge 0.05 an hour later                   bets   208 days  60 win 75.5 cost 0.69 +6.43c a bet, day t +2.2
+   edge 0.05, 3c worse                       bets   251 days  67 win 77.7 cost 0.65 +13.05c a bet, day t +4.5
+known 15, hours 1-23, edge 5c by month       bets   287 days  67 win 76.0 cost 0.61 +14.55c a bet, day t +4.9 | 9:+25.3(71) 10:+9.2(46) 11:+11.8(93) 12:+11.2(77)
+   by side                                   bets   287 days  67 win 76.0 cost 0.61 +14.55c a bet, day t +4.9 | -1:+17.7(146) 1:+11.3(141)
+   by hour                                   bets   287 days  67 win 76.0 cost 0.61 +14.55c a bet, day t +4.9 | (0, 2]:+13.7(106) (2, 6]:+21.2(66) (6, 12]:+18.8(44) (12, 18]:+4.5(60) (18, 23]:+20.7(11)

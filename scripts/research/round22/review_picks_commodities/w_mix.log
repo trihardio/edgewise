@@ -1,0 +1,15 @@
+scripts/research/round22/review_picks_commodities/w_mix.py:54: Pandas4Warning: Sorting by default when concatenating all DatetimeIndex is deprecated.  In the future, pandas will respect the default of `sort=False`. Specify `sort=True` or `sort=False` to silence this message. If you see this warnings when not directly calling concat, report a bug to pandas.
+  L = pd.read_csv(LAB / "returns_west_mix_no_curve.csv", index_col=0, parse_dates=True).ret; j = pd.concat([y, L], axis=1).dropna(); print("lab file", stats(L), era_line(L)); print("corr daily", round(j.corr().iloc[0, 1], 2), "by era", [round(j[a:b].corr().iloc[0, 1], 2) for a, b in (("1995", "2009"), ("2010", "2023"), ("2024-04", "2026"))])
+gas 885 2010-01-01 00:00:00 3756.0
+{'own trend': 10, 'ranked trend': 9, 'value': 2, 'positions': 9, 'positions in groups': 9, 'goods': 11}
+MIX {'cagr': np.float64(5.35), 'sr': 0.74, 'vol': np.float64(7.4), 'dd': np.float64(22.0), 'nobest': 0.7} turn 7.1 <00 1.04 00s 1.00 10-17 0.29 18-24 0.56 Apr24+ 0.84
+95 8 96 13 97 -4 98 14 99 11 00 16 01 3 02 -3 03 5 04 14 05 6 06 9 07 15 08 12 09 4 10 12 11 -5 12 -5 13 8 14 10 15 1 16 0 17 -5 18 -8 19 -5 20 14 21 12 22 -1 23 4 24 13 25 11 26 3
+2x 0.56 5 days later 0.74
+  own trend            1995 0.63 <00 0.93 00s 0.95 10-17 0.26 18-24 0.49 Apr24+ 0.32 ['trend 252', 'channel 252', 'trend 252 less 21'] ['trend 252', 'channel 252', 'trend 252 less 21', 'average 50 200']
+  ranked trend         1995 0.38 <00 0.44 00s 0.72 10-17 -0.05 18-24 0.11 Apr24+ 0.63 ['near high 252 over risk', 'trend 252 over risk', 'channel 252'] ['trend 252 over risk', 'near high 252 over risk', 'near high 252']
+  value                1995 nan <00 nan 00s nan 10-17 nan 18-24 nan Apr24+ nan [] []
+  positions            2011 -0.05 <00 nan 00s nan 10-17 0.15 18-24 -0.16 Apr24+ -0.29 [] ['producers short year']
+  positions in groups  2017 -0.25 <00 nan 00s nan 10-17 -0.03 18-24 -0.41 Apr24+ nan [] []
+  goods                1995 0.53 <00 0.79 00s 0.50 10-17 0.25 18-24 0.63 Apr24+ 0.74 ['inspections 26w', 'inspections 13w', 'inspections 4w'] ['sales 26w', 'sales 13w', 'inspections 13w', 'inspections 26w']
+lab file ({'cagr': np.float64(5.24), 'sr': 0.73, 'vol': np.float64(7.3), 'dd': np.float64(19.8), 'nobest': 0.69}, '95 7 96 8 97 -1 98 9 99 6 00 17 01 -2 02 4 03 10 04 7 05 7 06 14 07 15 08 8 09 8 10 13 11 -8 12 -7 13 4 14 14 15 -2 16 3 17 -6 18 -7 19 -4 20 15 21 10 22 3 23 6 24 10 25 15 26 0') <00 0.80 00s 1.08 10-17 0.22 18-24 0.63 Apr24+ 0.89
+corr daily 0.85 by era [np.float64(0.84), np.float64(0.87), np.float64(0.88)]

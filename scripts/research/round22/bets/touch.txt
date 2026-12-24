@@ -1,0 +1,24 @@
+markets 1798 rows 78128 2026-12-15 15:00:00 2026-12-23 23:14:28
+two-sided rows 53071 spread 14.2 loss quote 0.4391 bars 0.4336
+                 n    mk    mid      P    yes     sp
+b                                                   
+(0.0, 0.05]   9390  1101  0.039  0.044  0.052  0.050
+(0.05, 0.1]  10994  1191  0.076  0.084  0.087  0.067
+(0.1, 0.2]   11834  1149  0.146  0.156  0.151  0.095
+(0.2, 0.35]   8820  1007  0.270  0.277  0.260  0.142
+(0.35, 0.5]   6226   874  0.435  0.398  0.369  0.343
+(0.5, 0.65]   3730   673  0.558  0.529  0.524  0.376
+(0.65, 0.8]   1534   406  0.721  0.698  0.653  0.216
+(0.8, 0.9]     531   207  0.838  0.820  0.736  0.180
+(0.9, 0.95]     10     8  0.916  0.828  0.500  0.072
+(0.95, 1.0]      2     2  0.972  0.762  1.000  0.015
+bars alone, edge 0.02                        bets   939 days   9 win 40.4 cost 0.40 +0.12c a bet, day t +0.1 | high:+3.2(441) low:-2.6(498)
+bars alone, edge 0.05                        bets   572 days   9 win 40.9 cost 0.38 +2.63c a bet, day t +0.9 | high:+4.5(257) low:+1.1(315)
+bars alone, edge 0.1                         bets   284 days   9 win 44.0 cost 0.36 +8.30c a bet, day t +2.8 | high:+6.1(127) low:+10.1(157)
+bars alone, edge 0.05 a minute later         bets   494 days   9 win 44.1 cost 0.46 -2.06c a bet, day t -0.6
+blind YES at minute 5                        bets  1627 days   9 win 24.5 cost 0.00 -6.37c a bet, day t -3.1
+blind NO at minute 5                         bets  1384 days   9 win 72.0 cost 0.00 -7.94c a bet, day t -3.3
+blind YES at minute 20                       bets  1477 days   9 win 19.1 cost 0.00 -6.13c a bet, day t -2.8
+blind NO at minute 20                        bets  1082 days   9 win 75.2 cost 0.00 -8.65c a bet, day t -4.0
+blind YES at minute 40                       bets  1193 days   9 win 8.0 cost 0.00 -7.49c a bet, day t -4.7
+blind NO at minute 40                        bets   495 days   9 win 80.4 cost 0.00 -6.06c a bet, day t -2.1

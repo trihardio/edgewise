@@ -1,0 +1,8 @@
+returns_west_mix_no_curve.csv: different (compared with 216 of 216 files)
+                                                     book  daily  weekly  days
+              round19/macro/returns_trend_carry_vol10.csv   0.49    0.49  6914
+                 round19/macro/returns_trend_carry_1x.csv   0.48    0.47  6914
+round19/review_macro/returns_trend_carry_vol10_review.csv   0.46    0.48  6914
+   round19/review_macro/returns_trend_carry_1x_review.csv   0.46    0.46  6914
+           round21/physical_weekly/returns_grain_flow.csv   0.45    0.45  8174
+               round20/macro_new/returns_export_crops.csv   0.42    0.44  7417

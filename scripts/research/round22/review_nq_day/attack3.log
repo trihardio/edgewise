@@ -1,0 +1,17 @@
+heavy: 2 jobs are running, waiting for a turn
+base                           26.2 2.22 -10.2 | 23-26 18.7 1.9 -8.9
+2x cost                        22.2 1.93 -11.6 | 23-26 15.6 1.62 -9.1
+2x cost+5min late+night 16:01  20.1 1.78 -12.3 | 23-26 14.4 1.51 -9.9
+NQ skip rule 1.48 random >= 0.0 | days z<-1: 229 mean bp -3.0 by year {2023: 7, 2024: -13, 2025: -4, 2026: -1}
+NQ night 1.42 shuffled >= 0.007 always long 0.81 without 5 best nights 1.06
+ES skip rule 0.89 random >= 0.0 | days z<-1: 226 mean bp -4.4 by year {2023: -3, 2024: -10, 2025: -4, 2026: -1}
+ES night 1.02 shuffled >= 0.041 always long 0.54 without 5 best nights 0.6
+whole contracts from 2020 25.7 2.18 -10.0 | fractions 26.2 2.22 {2020: 59.2, 2021: 19.5, 2022: 32.1, 2023: 10.4, 2024: 27.2, 2025: 18.1, 2026: 16.4}
+whole contracts from 2023 20.6 1.93 -9.0 | fractions 18.7 1.9 {2023: 11.9, 2024: 30.1, 2025: 18.5, 2026: 21.0}
+whole contracts from 2024 19.5 1.88 -8.8 | fractions 21.4 2.04 {2024: 26.1, 2025: 12.8, 2026: 18.6}
+whole contracts from 2025 19.7 1.85 -7.7 | fractions 18.3 1.59 {2025: 16.9, 2026: 21.4}
+whole contracts from 2026 16.5 1.51 -4.7 | fractions 18.4 1.63 {2026: 16.0}
+start 25000.0 from 2023 0.4 0.14 -4.3
+start 50000.0 from 2023 19.0 1.85 -10.2
+lab green days 50.3 weeks 63.6 months 73.8 quarters 85.7 avg up 0.52 dn -0.34 worst -4.99 ex-2020 20.6 1.96 fresh 4.7 n 1727
+mine green days 49.9 weeks 63.8 months 73.8 quarters 89.3 avg up 0.52 dn -0.33 worst -4.88 ex-2020 20.7 1.96 fresh 5.0 n 1728

@@ -1,0 +1,23 @@
+script,versions,what,result,verdict
+ev1.py scan1.py,448,every filing kind by size group ($15m to $2bn) against same-size stocks,"equity line -15.9% in 63 sessions (t -11), S-1 -12.6, PRE 14C -16, NT 10-Q -8.6, 3.01 -5.5, 3.02 -5.3, auditor change (4.01) -4.9 at $50-300m; nothing on the long side",do-not-hold
+veto1.py,189,the same filings as a veto on Filing Drift's picks,flagged picks still earn +3%,dead
+ph.py (31 phrases),111,"wording of press releases by size group, 63 sessions against same-size stocks","raised guidance +12.5% at $50-300m (t 6.4), record backlog +5.4 (3.1), new buyback +1.8 (2.1), contract award -2.3 (-1.2), registered direct -8.8 (-4.7), regained compliance -11, reaffirmed guidance -3.6 at $300m-1bn (-2.6)",lead: raised guidance
+mon1.py,2,monthly list of companies with a warning against clean ones,flagged -1.6% a year v clean 10.9% v IWM 11.5% at $50-300m,do-not-hold
+firstprofit.py,6,first profit after four losses; first loss after four profits,+5.9% in 42 sessions (t 2.7) but Filing Drift ranks them already; -2.8% in 21 (t -3.4),dead as a book
+ern_tab.py pead.py pead_book.py,35,rise on the earnings release by size of rise and of company,"drifts only under $150m: +3.4 to +6.8% in 21 sessions (t 3.8 to 4.8); $300m-1bn nothing",lead
+ml1.py bk1.py union1.py fee1.py sink1.py,96,walk-forward ranking of 271k sessions with an 8-K and books of its best events,"15 to 20% a year, Sharpe 0.8 to 1.05, falls 28 to 56%; worst 5% -17% against IWM in 63 sessions",dead as a book; do-not-hold
+short22.py,10,shorting the worst 5% with the borrow fee,"4.6% a year, Sharpe 0.42, -8% at 2x costs",dead
+rs1.py rs2.py misc_rs.py,21,shorting after a reverse split,"-20 to -40% against IWM in half a year to a year, but the short book lost 98% in 2026",dead as a short; do-not-hold
+misc1.py,13,"new listings, lock-ups, spin-offs, reverse splits","new listings under $300m -11% in 63 sessions, -25% in 126; lock-up end under $100m -13%; spin-offs: 51 events, nothing",do-not-hold
+thrift.py thrift2.py thrift3.py banks.py,14,savings banks sold to depositors; small banks,"8.2% a year, Sharpe 0.88; 1.8% over banks and IWM (t 0.8)",dead
+raise_tab.py raise_book.py combo1.py,100,first raise of guidance in 63 sessions as a book,"72 books, mean 14.7% a year, hedged 9.6% (Sharpe 1.12)",folded into Overlooked Results
+jump1.py drivers.py,60,which jumps drift,filing rank over 0.8: +6.6% in 21 sessions; a jump on news without figures -4.0% in 63 (t -3),lead
+jr.py jr2.py jr3.py jr4.py,14,rankings of the jumps,"ridge, ten-fact average, price only, accounts only, with phrases: 18 to 21% a year at the open; interchangeable",kept the first
+final.py (open),216,Overlooked Results at Yahoo's open,"21.2% a year, hedged 19.5%; not claimed, the first trade flatters",replaced
+fills.py,1296,the same 216 versions at closing prices with six pairs of fill and ranking,"next close 17.9 / hedged 14.2 (claimed), 19.9 / 14.5, 17.0 / 13.4; same-day close 19.6 / 16.3, 20.3 / 17.2, 20.9 / 16.4",SURVIVOR
+checks.py checks2.py nasdaq.py,40,stress of the survivor,see report,
+exitveto.py ins_veto.py veto2.py,13,selling or refusing on a warning in Overlooked Results / Filing Drift / Insider Scorecard,"+0.7 to +1.4 a year (t 1.0 to 1.3); 0.0 to +0.4 (t 1.2); +1.1 (t 1.2), -0.9 with a wider list",not proven
+dnh.py today.py,19,the do-not-hold list chosen each January from earlier years,"flags lose to IWM in 66% of cases, 12 of 13 years below it",survivor as a list
+onepot.py onepot2.py onepot3.py,6,one account with Filing Drift,"cut in proportion -1.5 points a year at equal swings (t -0.8), only idle money -2.6 (t -1.5), half size -0.4",dead
+live.py,72,"simplest version: jumps only, price-only ranking, next close","20.3% a year (Sharpe 1.26), hedged 14.1% (1.24), 2x costs 13.9 / 8.1",same book easier to wire
+sure.py,7,reasons counted on the do-not-hold list,"three or more: 71% fell in 126 sessions, 76% lost to IWM",list

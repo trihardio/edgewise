@@ -1,0 +1,18 @@
+1. Are carried quotes true? open of a candle against the close of the candle before it
+   same, by hours between: {Interval(0, 1, closed='right'): {'mean': 1.0, 'size': 30657.0}, Interval(1, 2, closed='right'): {'mean': 1.0, 'size': 2431.0}, Interval(2, 5, closed='right'): {'mean': 1.0, 'size': 2247.0}, Interval(5, 100, closed='right'): {'mean': 1.0, 'size': 1204.0}}
+2. age of the quote at the bet (hours) 734 bets 132 days hit 67.4% price 0.541 +12.32c day-t 8.4 | older 68 bets 31 days hit 69.1% price 0.618 +6.23c day-t 1.2
+   spread at the bet: middle 0.1 by month {4: 0.41, 5: 0.03, 6: 0.02, 7: 0.01, 8: 0.13, 9: 0.09, 10: 0.05, 11: 0.1, 12: 0.1}
+3. Listing gaps: days since the last value
+   size   mean     sum
+n                     
+1   249  0.109  27.032
+2   529  0.117  62.057
+3    23  0.255   5.858
+4     1 -0.315  -0.315
+   gaps over 4 days: [('2026-06-12', 41)]
+   without n > 2: 791 bets 135 days hit 67.0% price 0.545 +11.43c day-t 7.8
+4. Few days: share of the profit from the best days
+   total 2366 best 5 days 486 best 10 819 median day 13.5
+5. Real trades
+    (29882, 5) {'t': 'KXTRUEV-26APR15-T1068.41', 'time': Timestamp('2026-04-15 19:55:54.974310'), 'price': 0.98, 'n': 4280.0, 'side': 'yes'}
+    (14556, 6) {'t': 'KXTRUEV-26DEC22-T990.41', 'time': Timestamp('2026-12-23 04:07:59.035605'), 'price': 0.98, 'n': 1.0, 'side': 'yes', 'block': False}

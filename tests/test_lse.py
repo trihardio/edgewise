@@ -3,6 +3,9 @@ every client is a fake."""
 import asyncio
 import json
 import logging
+import subprocess
+import sys
+import time
 
 import pandas as pd
 import pytest
@@ -25,11 +28,10 @@ def _no_key(monkeypatch, tmp_path):
     """No key, no shared cache, and the runtime symbol table in a temp folder, whatever .env says on this machine."""
     monkeypatch.setattr(lse, "_key", lambda: None)
     monkeypatch.setattr(lse, "SYMBOLS_FILE", tmp_path / "lse-symbols.json")
+    monkeypatch.setattr(lse, "CALLS_FILE", tmp_path / "lse-calls.json")
     lse._cache.clear()
-    lse._calls.clear()
     yield
     lse._cache.clear()
-    lse._calls.clear()
 
 
 def _with_key(monkeypatch, fake):
@@ -102,9 +104,31 @@ def test_sixty_calls_a_minute_then_refused(monkeypatch):
     with pytest.raises(lse.LSEError) as e:
         lse._take_call()
     assert e.value.code == "local-limit"
-    lse._calls.clear()
-    lse._calls.extend([lse.time.monotonic() - 61] * lse.CALLS_PER_MINUTE)  # a minute ago
+    lse.CALLS_FILE.write_text(json.dumps([time.time() - 61] * lse.CALLS_PER_MINUTE))  # a minute ago
     lse._take_call()  # the old ones no longer count
+    for broken in ("[1.0, 2", json.dumps([time.time() + 9_999] * lse.CALLS_PER_MINUTE)):  # cut off, or a clock set back
+        lse.CALLS_FILE.write_text(broken)
+        lse._take_call()
+
+
+def _process(code):
+    head = f"import time\nfrom pathlib import Path\nfrom lemma.data import lse\nlse.CALLS_FILE = Path({str(lse.CALLS_FILE)!r})\n"
+    return subprocess.Popen([sys.executable, "-c", head + code], stdout=subprocess.PIPE, text=True)
+
+
+def test_two_processes_share_the_sixty_calls_and_a_killed_one_leaves_no_lock():
+    take = ("n = 0\nfor _ in range(40):\n    try:\n        lse._take_call()\n        n += 1\n"
+            "    except lse.LSEError:\n        pass\nprint(n)")
+    assert sum(int(p.communicate(timeout=30)[0]) for p in [_process(take), _process(take)]) == lse.CALLS_PER_MINUTE
+
+    lse.CALLS_FILE.unlink()
+    holder = _process("f = open(lse.CALLS_FILE, 'a+')\nlse.fcntl.flock(f, lse.fcntl.LOCK_EX)\nprint('held', flush=True)\ntime.sleep(60)")
+    assert holder.stdout.readline().strip() == "held"
+    holder.kill()
+    holder.wait(10)
+    t = time.monotonic()
+    lse._take_call()
+    assert time.monotonic() - t < 5
 
 
 def test_every_http_call_of_the_client_is_counted_and_its_timeout_capped(monkeypatch):
@@ -112,7 +136,7 @@ def test_every_http_call_of_the_client_is_counted_and_its_timeout_capped(monkeyp
     monkeypatch.setattr(lse._pkg.LSE, "_open", lambda self, url, headers=None, timeout=None: seen.append(timeout))
     c = lse._make(KEY)
     c._open("https://download.londonstrategicedge.com/v3/health", timeout=600)
-    assert seen == [lse.HTTP_TIMEOUT] and len(lse._calls) == 1
+    assert seen == [lse.HTTP_TIMEOUT] and len(json.loads(lse.CALLS_FILE.read_text())) == 1
     assert c.wait_for_limit is False and c.retries == 1
 
 

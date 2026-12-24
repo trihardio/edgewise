@@ -501,6 +501,7 @@ def horizons(ctx: brief.Context, t: str, i: int) -> dict[str, Any] | None:
     """Where the stock may close in a day to three years (brief/horizons.py): ranges and base rates, no call. None for a
     stock the study would not have forecast: no trade in the newest session (suspended, delisted, or nobody bought), under
     120 sessions, or traded on fewer than 5 of the last 20."""
+    from lemma.brief import floors
     from lemma.brief import horizons as hz
     from lemma.research import stock_horizons as sh
     from lemma.screener.hunt import idx_tick
@@ -519,6 +520,10 @@ def horizons(ctx: brief.Context, t: str, i: int) -> dict[str, Any] | None:
         for k in ("lo80", "lo50", "mid", "hi50", "hi80"):
             r[k] = max(1.0, round(r[k] / idx_tick(r[k])) * idx_tick(r[k]))
     out["verdict"] = hz.verdict(out["rows"], out["unit"])
+    out["floor"] = floors.of_idx(close, value)
+    for r in out["floor"]["rows"]:  # rounded down to a price the exchange can print
+        r["low"] = max(1.0, r["low"] // idx_tick(r["low"]) * idx_tick(r["low"]))
+        r["pct"] = 100 * (r["low"] / out["price"] - 1)
     return out
 
 

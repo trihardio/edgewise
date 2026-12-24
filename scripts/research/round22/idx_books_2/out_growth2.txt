@@ -1,0 +1,47 @@
+IDX labs: read idx_dead/NOTES.md. The old IDX table does hold the companies that died from 2020 on; the hole is before 2020 (130 of 672 names). Repaired table: idx_dead.
+profit down by half, traded 0.0 to 0.5 bn at filing: held and flagged 0.2 a day, yearly gap +13% t +0.2 | {2020: -174.0, 2021: 335.0, 2022: 9.0, 2023: 444.0, 2024: -330.0, 2025: -27.0, 2026: -368.0}
+profit down by half, traded 0.5 to 1.5 bn at filing: held and flagged 0.5 a day, yearly gap +90% t +1.9 | {2020: -425.0, 2021: 187.0, 2022: -17.0, 2023: 262.0, 2024: 16.0, 2025: 156.0, 2026: 264.0}
+profit down by half, traded 1.5 to 5.0 bn at filing: held and flagged 0.3 a day, yearly gap -130% t -2.8 | {2020: -91.0, 2021: -125.0, 2022: -469.0, 2023: 112.0, 2024: 21.0, 2025: nan, 2026: -179.0}
+profit down by half, traded 5.0 to 999.0 bn at filing: held and flagged 0.5 a day, yearly gap -67% t -1.8 | {2020: -34.0, 2021: 90.0, 2022: -272.0, 2023: 95.0, 2024: -131.0, 2025: -196.0, 2026: -148.0}
+profit down by half, traded 1.5 to 999.0 bn at filing: held and flagged 0.8 a day, yearly gap -92% t -3.1 | {2020: -94.0, 2021: 24.0, 2022: -393.0, 2023: 86.0, 2024: -87.0, 2025: -196.0, 2026: -145.0}
+  no buy + sell              leaders +11.9pt +0.21 (88%) | neural3 +7.8pt +0.15 (100%) | neural10 -3.8pt -0.11 (20%) | vote +5.3pt +0.17 (100%)
+profit down by three quarters, traded 0.0 to 0.5 bn at filing: held and flagged 0.1 a day, yearly gap -211% t -2.9 | {2020: -174.0, 2021: -309.0, 2022: 9.0, 2023: nan, 2024: -257.0, 2025: -99.0, 2026: -368.0}
+profit down by three quarters, traded 0.5 to 1.5 bn at filing: held and flagged 0.3 a day, yearly gap +156% t +2.3 | {2020: -413.0, 2021: 178.0, 2022: -20.0, 2023: 262.0, 2024: 15.0, 2025: 335.0, 2026: 359.0}
+profit down by three quarters, traded 1.5 to 5.0 bn at filing: held and flagged 0.2 a day, yearly gap -131% t -2.2 | {2020: -287.0, 2021: -182.0, 2022: -266.0, 2023: 112.0, 2024: 93.0, 2025: nan, 2026: -179.0}
+profit down by three quarters, traded 5.0 to 999.0 bn at filing: held and flagged 0.4 a day, yearly gap -62% t -1.5 | {2020: -87.0, 2021: 21.0, 2022: -253.0, 2023: 95.0, 2024: -183.0, 2025: -96.0, 2026: -137.0}
+profit down by three quarters, traded 1.5 to 999.0 bn at filing: held and flagged 0.6 a day, yearly gap -87% t -2.4 | {2020: -241.0, 2021: -25.0, 2022: -245.0, 2023: 86.0, 2024: -100.0, 2025: -96.0, 2026: -154.0}
+  no buy + sell              leaders +4.3pt +0.10 (71%) | neural3 +2.0pt +0.05 (60%) | neural10 +2.3pt +0.06 (80%) | vote +4.8pt +0.16 (100%)
+turned to a loss, traded 0.0 to 0.5 bn at filing: held and flagged 0.1 a day, yearly gap -244% t -2.0 | {2020: -38.0, 2021: -309.0, 2022: nan, 2023: nan, 2024: -1068.0, 2025: 246.0, 2026: nan}
+turned to a loss, traded 0.5 to 1.5 bn at filing: held and flagged 0.2 a day, yearly gap +160% t +1.9 | {2020: -308.0, 2021: -195.0, 2022: -65.0, 2023: nan, 2024: 15.0, 2025: 375.0, 2026: nan}
+turned to a loss, traded 1.5 to 5.0 bn at filing: held and flagged 0.1 a day, yearly gap -150% t -2.1 | {2020: -272.0, 2021: -123.0, 2022: -557.0, 2023: 112.0, 2024: -72.0, 2025: nan, 2026: -250.0}
+turned to a loss, traded 5.0 to 999.0 bn at filing: held and flagged 0.2 a day, yearly gap +11% t +0.2 | {2020: 1442.0, 2021: 218.0, 2022: -152.0, 2023: nan, 2024: -169.0, 2025: -86.0, 2026: -184.0}
+turned to a loss, traded 1.5 to 999.0 bn at filing: held and flagged 0.3 a day, yearly gap -69% t -1.5 | {2020: -165.0, 2021: 68.0, 2022: -233.0, 2023: 112.0, 2024: -140.0, 2025: -86.0, 2026: -244.0}
+  no buy + sell              leaders +1.0pt +0.04 (62%) | neural3 +1.9pt +0.04 (40%) | neural10 +1.6pt +0.05 (60%) | vote +1.5pt +0.03 (100%)
+year to date down by half, traded 0.0 to 0.5 bn at filing: held and flagged 0.1 a day, yearly gap -230% t -3.0 | {2020: -194.0, 2021: -341.0, 2022: nan, 2023: nan, 2024: -948.0, 2025: -27.0, 2026: nan}
+year to date down by half, traded 0.5 to 1.5 bn at filing: held and flagged 0.4 a day, yearly gap +11% t +0.2 | {2020: -260.0, 2021: 169.0, 2022: -34.0, 2023: 87.0, 2024: 18.0, 2025: 45.0, 2026: -405.0}
+year to date down by half, traded 1.5 to 5.0 bn at filing: held and flagged 0.3 a day, yearly gap -132% t -2.7 | {2020: -163.0, 2021: -157.0, 2022: -497.0, 2023: 112.0, 2024: 111.0, 2025: nan, 2026: -74.0}
+year to date down by half, traded 5.0 to 999.0 bn at filing: held and flagged 0.4 a day, yearly gap -34% t -0.6 | {2020: -67.0, 2021: -23.0, 2022: -993.0, 2023: 94.0, 2024: -13.0, 2025: -104.0, 2026: -21.0}
+year to date down by half, traded 1.5 to 999.0 bn at filing: held and flagged 0.7 a day, yearly gap -77% t -1.9 | {2020: -130.0, 2021: -54.0, 2022: -580.0, 2023: 85.0, 2024: 5.0, 2025: -104.0, 2026: -53.0}
+  no buy + sell              leaders +1.5pt +0.01 (48%) | neural3 +1.1pt +0.03 (60%) | neural10 +1.0pt +0.04 (80%) | vote +3.1pt +0.08 (100%)
+year to date down by three quarters, traded 0.0 to 0.5 bn at filing: held and flagged 0.1 a day, yearly gap -278% t -2.2 | {2020: -272.0, 2021: nan, 2022: nan, 2023: nan, 2024: -948.0, 2025: 246.0, 2026: nan}
+year to date down by three quarters, traded 0.5 to 1.5 bn at filing: held and flagged 0.3 a day, yearly gap +76% t +1.4 | {2020: -178.0, 2021: 415.0, 2022: -34.0, 2023: 87.0, 2024: 26.0, 2025: 139.0, 2026: nan}
+year to date down by three quarters, traded 1.5 to 5.0 bn at filing: held and flagged 0.2 a day, yearly gap -103% t -1.9 | {2020: -225.0, 2021: -106.0, 2022: -266.0, 2023: 112.0, 2024: 168.0, 2025: nan, 2026: -125.0}
+year to date down by three quarters, traded 5.0 to 999.0 bn at filing: held and flagged 0.2 a day, yearly gap -64% t -1.0 | {2020: -173.0, 2021: -147.0, 2022: -993.0, 2023: 290.0, 2024: -110.0, 2025: -79.0, 2026: -50.0}
+year to date down by three quarters, traded 1.5 to 999.0 bn at filing: held and flagged 0.5 a day, yearly gap -89% t -2.0 | {2020: -196.0, 2021: -105.0, 2022: -366.0, 2023: 235.0, 2024: -81.0, 2025: -79.0, 2026: -96.0}
+  no buy + sell              leaders -2.3pt -0.04 (48%) | neural3 -1.7pt -0.03 (40%) | neural10 +3.4pt +0.09 (80%) | vote +2.8pt +0.06 (100%)
+rank among all filers <= 0.1, all: held and flagged 0.3 a day, yearly gap -36% t -0.8 | {2020: nan, 2021: 64.0, 2022: -168.0, 2023: 112.0, 2024: -165.0, 2025: 22.0, 2026: -348.0}
+  no buy + sell              leaders +2.3pt +0.01 (54%) | neural3 -1.4pt -0.03 (40%) | neural10 -1.6pt -0.05 (20%) | vote +0.5pt -0.02 (0%)
+rank among all filers <= 0.1, 1.5 bn+ at filing: held and flagged 0.2 a day, yearly gap -72% t -1.4 | {2020: nan, 2021: 159.0, 2022: -206.0, 2023: 112.0, 2024: -225.0, 2025: -167.0, 2026: -348.0}
+  no buy + sell              leaders +2.2pt +0.05 (71%) | neural3 +3.2pt +0.06 (60%) | neural10 +1.8pt +0.05 (100%) | vote +0.3pt -0.00 (0%)
+rank among all filers <= 0.2, all: held and flagged 0.9 a day, yearly gap -49% t -1.4 | {2020: -260.0, 2021: 0.0, 2022: -243.0, 2023: 114.0, 2024: -165.0, 2025: 60.0, 2026: -125.0}
+  no buy + sell              leaders -5.0pt -0.05 (40%) | neural3 -14.0pt -0.25 (20%) | neural10 -3.1pt -0.10 (0%) | vote +1.8pt -0.01 (0%)
+rank among all filers <= 0.2, 1.5 bn+ at filing: held and flagged 0.5 a day, yearly gap -110% t -2.8 | {2020: -252.0, 2021: 51.0, 2022: -416.0, 2023: 86.0, 2024: -100.0, 2025: -196.0, 2026: -145.0}
+  no buy + sell              leaders +4.4pt +0.12 (77%) | neural3 +1.7pt +0.04 (60%) | neural10 +0.6pt +0.01 (40%) | vote +4.2pt +0.13 (100%)
+rank among all filers <= 0.3, all: held and flagged 1.7 a day, yearly gap +3% t +0.1 | {2020: -239.0, 2021: 84.0, 2022: -232.0, 2023: 124.0, 2024: -98.0, 2025: 88.0, 2026: 106.0}
+  no buy + sell              leaders -7.3pt -0.10 (35%) | neural3 -21.7pt -0.39 (20%) | neural10 -6.6pt -0.23 (0%) | vote -3.7pt -0.23 (0%)
+rank among all filers <= 0.3, 1.5 bn+ at filing: held and flagged 0.9 a day, yearly gap -77% t -2.4 | {2020: -219.0, 2021: 91.0, 2022: -388.0, 2023: 43.0, 2024: -118.0, 2025: -75.0, 2026: -89.0}
+  no buy + sell              leaders +9.8pt +0.18 (90%) | neural3 +3.2pt +0.07 (80%) | neural10 +1.8pt +0.04 (80%) | vote +6.1pt +0.20 (100%)
+rank among all filers <= 0.4, all: held and flagged 2.5 a day, yearly gap -9% t -0.4 | {2020: -140.0, 2021: 6.0, 2022: -165.0, 2023: 36.0, 2024: -65.0, 2025: 91.0, 2026: 115.0}
+  no buy + sell              leaders -4.0pt -0.07 (40%) | neural3 -22.1pt -0.40 (20%) | neural10 -5.5pt -0.21 (20%) | vote -5.6pt -0.25 (0%)
+rank among all filers <= 0.4, 1.5 bn+ at filing: held and flagged 1.5 a day, yearly gap -77% t -3.0 | {2020: -63.0, 2021: -19.0, 2022: -279.0, 2023: -48.0, 2024: -83.0, 2025: -81.0, 2026: -33.0}
+  no buy + sell              leaders +16.3pt +0.24 (92%) | neural3 +7.0pt +0.12 (100%) | neural10 +1.0pt -0.02 (40%) | vote +6.8pt +0.22 (100%)

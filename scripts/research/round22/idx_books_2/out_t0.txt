@@ -1,0 +1,31 @@
+old (5458, 988) 2004-06-01 2026-12-22 pool a day by year {2008: 61, 2011: 114, 2014: 121, 2017: 141, 2020: 169, 2023: 278, 2026: 369}
+new (5457, 988) 2004-06-01 2026-12-21 pool a day by year {2008: 68, 2011: 130, 2014: 139, 2017: 162, 2020: 175, 2023: 278, 2026: 369}
+max daily gap to the reviewer 4.9935280545948535e-09
+reviewer                            38.7% Sh 2.26 DD 22.2 | 32 69 16 9 -4 59 29 10 20 20 184 5 15 34 247 32
+mine                                38.7% Sh 2.26 DD 22.2 | 32 69 16 9 -4 59 29 10 20 20 184 5 15 34 247 32
+cx1 band 0.0025 38.4% Sh 2.22 DD 21.8 dSh -0.03 eq 38.0 t/o 11.9 inv 0.69
+cx1 band 0.0050 38.3% Sh 2.23 DD 22.4 dSh -0.03 eq 38.1 t/o 11.5 inv 0.69
+cx1 band 0.0100 38.7% Sh 2.26 DD 22.2 dSh +0.00 eq 38.7 t/o 10.8 inv 0.68
+cx1 band 0.0150 38.8% Sh 2.27 DD 22.0 dSh +0.02 eq 39.0 t/o 10.4 inv 0.68
+cx1 band 0.0200 39.5% Sh 2.33 DD 20.0 dSh +0.07 eq 40.3 t/o 9.6 inv 0.67
+cx1 band 0.0250 37.4% Sh 2.28 DD 20.7 dSh +0.02 eq 39.1 t/o 8.7 inv 0.64
+cx1 band 0.0300 36.5% Sh 2.28 DD 19.9 dSh +0.02 eq 39.2 t/o 8.0 inv 0.61
+cx1 band 0.0350 36.8% Sh 2.33 DD 18.8 dSh +0.08 eq 40.3 t/o 7.3 inv 0.59
+cx1 band 0.0400 37.2% Sh 2.41 DD 18.0 dSh +0.15 eq 41.9 t/o 6.6 inv 0.57
+cx1 band 0.0450 36.4% Sh 2.40 DD 19.3 dSh +0.15 eq 41.8 t/o 5.9 inv 0.54
+cx1 band 0.0500 35.0% Sh 2.34 DD 17.6 dSh +0.08 eq 40.4 t/o 5.4 inv 0.52
+cx1 band 0.0600 33.8% Sh 2.34 DD 18.7 dSh +0.09 eq 40.5 t/o 4.8 inv 0.50
+cx1 band 0.0800 26.2% Sh 2.01 DD 17.8 dSh -0.25 eq 33.6 t/o 3.7 inv 0.42
+cx2 band 0.0025 26.3% Sh 1.61 DD 27.8 dSh -0.09 eq 26.1 t/o 11.9 inv 0.69
+cx2 band 0.0050 26.8% Sh 1.64 DD 26.9 dSh -0.06 eq 26.7 t/o 11.4 inv 0.69
+cx2 band 0.0100 27.7% Sh 1.70 DD 24.7 dSh +0.00 eq 27.7 t/o 10.8 inv 0.68
+cx2 band 0.0150 28.1% Sh 1.73 DD 24.7 dSh +0.03 eq 28.3 t/o 10.3 inv 0.68
+cx2 band 0.0200 29.8% Sh 1.83 DD 23.7 dSh +0.13 eq 30.2 t/o 9.6 inv 0.67
+cx2 band 0.0250 28.6% Sh 1.81 DD 24.8 dSh +0.11 eq 29.8 t/o 8.7 inv 0.64
+cx2 band 0.0300 28.8% Sh 1.86 DD 22.6 dSh +0.16 eq 30.8 t/o 8.0 inv 0.61
+cx2 band 0.0350 29.8% Sh 1.94 DD 21.2 dSh +0.24 eq 32.5 t/o 7.3 inv 0.59
+cx2 band 0.0400 30.3% Sh 2.02 DD 20.6 dSh +0.32 eq 34.1 t/o 6.6 inv 0.57
+cx2 band 0.0450 30.6% Sh 2.07 DD 22.2 dSh +0.37 eq 35.0 t/o 5.9 inv 0.54
+cx2 band 0.0500 29.7% Sh 2.03 DD 20.3 dSh +0.33 eq 34.2 t/o 5.4 inv 0.52
+cx2 band 0.0600 29.0% Sh 2.04 DD 20.5 dSh +0.34 eq 34.5 t/o 4.8 inv 0.50
+cx2 band 0.0800 23.0% Sh 1.78 DD 18.6 dSh +0.08 eq 29.3 t/o 3.7 inv 0.42

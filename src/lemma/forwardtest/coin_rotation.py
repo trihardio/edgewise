@@ -31,7 +31,7 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
-from lemma.data.crypto_universe import not_a_coin
+from lemma.data.crypto_universe import not_a_coin, stock_tokens
 from lemma.forwardtest import bot
 from lemma.forwardtest import flow_book as fb
 from lemma.screener.crypto import _get
@@ -186,7 +186,8 @@ def history(live: dict[str, bool], today: pd.Timestamp) -> pd.DataFrame:
     late = [s for s, trading in live.items() if trading and s in last and last[s] == today - 2 * DAY]
     if last.get("BTCUSDT") != today - DAY or len(late) > 0.01 * len(live):
         raise RuntimeError(f"yesterday's daily bar is not out for {len(late)} coins")
-    return known[known["day"] >= today - DAYS * DAY]
+    stocks = known["sym"].str[:-4].isin(stock_tokens())  # their old bars stay in the cache and would keep places in the ranks
+    return known[(known["day"] >= today - DAYS * DAY) & ~stocks]
 
 
 def frames(known: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:

@@ -14,7 +14,10 @@ Bars come from Binance spot (`BINANCE:XXXUSDT`); perpetuals are tested on their 
 from __future__ import annotations
 
 import json
+import logging
+import os
 import re
+import threading
 import time
 import urllib.request
 from pathlib import Path
@@ -22,11 +25,19 @@ from typing import Any
 
 from lemma.data import binance_budget
 
+log = logging.getLogger(__name__)
 ROOT = Path(__file__).resolve().parents[3]
 CACHE = ROOT / "data" / "cache" / "crypto_universe.json"
 URL = "https://api.binance.com/api/v3/ticker/24hr"
 PERPS = "https://fapi.binance.com/fapi/v1/exchangeInfo"
 MAX_AGE = 7 * 86_400
+# Tokenised US stocks and funds (NVDAB, SPCXB): spot pairs like any coin, 131 of them on 2026-12-25
+SPOT_INFO = "https://data-api.binance.vision/api/v3/exchangeInfo?permissions=SPOT"
+STOCK_FILE = ROOT / "data" / "cache" / "stock_tokens.json"
+STOCK_SEED = ROOT / "config" / "round22" / "stock_tokens.json"
+STOCK_GROUP = "TRD_GRP_261"  # the trading group Binance gives every stock token and no coin (checked 2026-12-25)
+MIN_STOCKS = 50              # a shorter list is a broken answer
+STOCK_AGE, STOCK_RETRY = 86_400, 3_600
 NOT_COINS = {"USDC", "FDUSD", "TUSD", "BUSD", "DAI", "USDP", "USDD", "PYUSD", "USD1", "USDE", "EUR", "EURI", "AEUR",
              "TRY", "BRL", "GBP", "AUD", "UST", "PAXG", "XAUT", "WBTC", "WBETH", "BFUSD", "RLUSD", "XUSD"}
 LEVERAGED = re.compile(r"(.{3,})(UP|DOWN|BULL|BEAR)$")
@@ -39,11 +50,60 @@ def leveraged(base: str, bases: set[str]) -> bool:
     return bool(m and m.group(1) in bases)
 
 
+def _read_stock_tokens() -> set[str]:
+    """Binance's stock tokens by two of its own marks, so a new one is caught by either: the trading group of the spot pair, and the
+    name of a stock perp plus "B" (NVDA, NVDAB). A base with a coin perp is a coin."""
+    spot, perps = _get(SPOT_INFO)["symbols"], _get(PERPS)["symbols"]
+    coins = {s["baseAsset"] for s in perps if s.get("underlyingType") == "COIN"}
+    stocks = {s["baseAsset"] for s in perps if s.get("contractType") == "TRADIFI_PERPETUAL"}
+    marked = {s["baseAsset"] for s in spot if any(STOCK_GROUP in g for g in s.get("permissionSets") or [])}
+    if marked & coins:  # the group is no longer kept for stocks
+        log.warning("%s now holds coins too: stock tokens are told by name only", STOCK_GROUP)
+        marked = set()
+    named = {b for s in spot if s["status"] == "TRADING" and (b := s["baseAsset"]).endswith("B") and b[:-1] in stocks}
+    if len(found := (marked | named) - coins) < MIN_STOCKS:
+        raise RuntimeError(f"Binance named only {len(found)} stock tokens")
+    return found
+
+
+_stocks: set[str] = set()
+_stocks_until = 0.0
+_stocks_lock = threading.Lock()
+
+
+def stock_tokens() -> set[str]:
+    """Every stock token seen so far, read again once a day. One that stops trading stays in: its old bars stay in the books' tables.
+    When Binance cannot be read the last list is used: Coin Rotation needs 20 days of bars before it holds a new pair."""
+    global _stocks, _stocks_until
+    with _stocks_lock:
+        if time.time() < _stocks_until:
+            return _stocks
+        _stocks |= set(json.loads(STOCK_SEED.read_text(encoding="utf-8"))["tokens"])
+        try:
+            saved = json.loads(STOCK_FILE.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            saved = {"saved_at": 0, "tokens": []}
+        _stocks |= set(saved["tokens"])
+        _stocks_until = saved["saved_at"] + STOCK_AGE
+        if time.time() >= _stocks_until:
+            try:
+                _stocks |= _read_stock_tokens()
+                STOCK_FILE.parent.mkdir(parents=True, exist_ok=True)
+                tmp = STOCK_FILE.with_suffix(f".{os.getpid()}.tmp")
+                tmp.write_text(json.dumps({"saved_at": time.time(), "tokens": sorted(_stocks)}), encoding="utf-8")
+                os.replace(tmp, STOCK_FILE)
+                _stocks_until = time.time() + STOCK_AGE
+            except Exception as e:  # noqa: BLE001 - the last list stands, and it is asked again in an hour
+                log.warning("stock tokens not read, the last list stands (%s: %s)", type(e).__name__, str(e)[:120])
+                _stocks_until = time.time() + STOCK_RETRY
+        return _stocks
+
+
 def not_a_coin(base: str, bases: set[str]) -> bool:
-    """A stablecoin, fiat, gold or wrapped token (NOT_COINS), a leveraged token, or a ratio contract (ETHBTC: one coin
-    priced in another, both in the same list), so nothing a coin scan should trade."""
+    """A stablecoin, fiat, gold or wrapped token (NOT_COINS), a leveraged token, a ratio contract (ETHBTC: one coin
+    priced in another, both in the same list) or a tokenised stock, so nothing a coin scan should trade."""
     ratio = len(base) >= 6 and any(base.endswith(q) and base[:-3] in bases for q in ("BTC", "ETH"))
-    return base in NOT_COINS or leveraged(base, bases) or ratio
+    return base in NOT_COINS or leveraged(base, bases) or ratio or base in stock_tokens()
 
 
 def _get(url: str) -> Any:

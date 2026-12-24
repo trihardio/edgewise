@@ -1,0 +1,50 @@
+{
+ "models": "idx_new_three_models_2027.npz",
+ "tested": "bought at the next open, held 20 sessions, after fees and one tick a side; liquid IDX stocks, 2013 to 21 December 2026",
+ "all_stocks": {
+  "up20_pct": 39,
+  "mean20_pct": -1.4
+ },
+ "grades": {
+  "A": {
+   "up20_pct": 53,
+   "mean20_pct": 4.0,
+   "win20_pct": 18.8,
+   "loss20_pct": -12.1,
+   "worst_year_pct": 42,
+   "best_year_pct": 73
+  },
+  "B": {
+   "up20_pct": 51,
+   "mean20_pct": 3.5,
+   "win20_pct": 18.5,
+   "loss20_pct": -12.8,
+   "worst_year_pct": 46,
+   "best_year_pct": 65
+  },
+  "C": {
+   "up20_pct": 44,
+   "mean20_pct": 0.5,
+   "win20_pct": 16.0,
+   "loss20_pct": -11.4,
+   "worst_year_pct": 35,
+   "best_year_pct": 51
+  },
+  "D": {
+   "up20_pct": 39,
+   "mean20_pct": -0.9,
+   "win20_pct": 11.7,
+   "loss20_pct": -9.1,
+   "worst_year_pct": 33,
+   "best_year_pct": 49
+  },
+  "F": {
+   "up20_pct": 35,
+   "mean20_pct": -2.9,
+   "win20_pct": 13.9,
+   "loss20_pct": -12.0,
+   "worst_year_pct": 28,
+   "best_year_pct": 46
+  }
+ }
+}

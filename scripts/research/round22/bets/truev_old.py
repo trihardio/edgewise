@@ -1,0 +1,17 @@
+"""Frozen part eleven: the rule of part eight on April to July 2026, unseen, and the whole life of the market with the real settling hours. truev_old.py"""
+import truevlib
+from truev3 import *
+_h = np.log(pd.read_parquet(D / "data/hg_1h_2y.parquet")[["HG=F", "PA=F", "PL=F"]].dropna(how="all").ffill()); _f = pd.date_range(_h.index[0].ceil("h"), "2026-12-25", freq="h"); _l = pd.Series(1., pd.Series(_h.index.floor("h")).drop_duplicates()).reindex(_f).fillna(0.)
+import truev3; truev3.copper = lambda cols=None: (_h[~_h.index.duplicated()].reindex(_f.union(_h.index.drop_duplicates())).ffill().reindex(_f), _l)
+S = pd.read_csv(D / "data/truev_settle.csv", parse_dates=["settled", "d"]).set_index("d"); O = pd.read_parquet(D / "data/truev_old_list.parquet"); O["xx"] = pd.to_numeric(O.x.str.replace(",", ""), errors="coerce"); x = markets(); vo = np.log(O.groupby("d").xx.median().dropna()); vn = index(x); vn[pd.Timestamp("2026-12-23")] = np.log(1028.85)
+def panel():
+    q = pd.read_parquet(D / "data/truev_old_q.parquet").drop_duplicates(["t", "ts"]).merge(O[["t", "d", "f", "r", "vol"]].rename(columns={"vol": "total"}), on="t"); q["yes"] = (q.r == "yes") * 1.; q["tau"] = ((pd.to_datetime(q.ts, unit="s") - q.d).dt.total_seconds() / 3600).round().astype(int); q = q.sort_values(["t", "ts"]); g = q.groupby("t"); same = g.ts.shift(-1) == q.ts + 3600; q["bid1"], q["ask1"] = g.bid.shift(-1).where(same), g.ask.shift(-1).where(same); q["c"], q["k"] = q.d, q.tau; return q
+def honest(v, **k):
+    """fair8, but a value counts only from 15 UTC of the next day or its real settling hour, whichever is later; rows with neither value known are dropped."""
+    a, b = fair8(v, known=15, **k), fair8(v, known=99, **k); days = list(v.index); prev = {d: (days[i - 1], days[i - 2]) for i, d in enumerate(days) if i > 1}; t = a.d + pd.to_timedelta(a.tau, unit="h"); s1, s2 = (a.d.map(lambda d: prev[d][n]).map(S.settled) for n in (0, 1)); late = (a.tau >= 15).to_numpy() & (t >= s1).to_numpy(); z = b.copy(); z.loc[late] = a[late]; return z[late | (t >= s2).to_numpy()]
+def show(n, J):
+    J = J[J.k.between(1, 23)]; two = J[(J.bid > 0) & (J.ask < 1)]; print(f"== {n}: days {J.d.nunique()} {J.d.min().date()} to {J.d.max().date()}, log loss middle {loss(two.mid, two.yes).mean():.3f} copper {loss(two.P, two.yes).mean():.3f}, spread {100 * (two.ask - two.bid).median():.0f}c"); mo = lambda b: b.assign(mo=b.d.dt.month)
+    b = bets(J, .05, p="P"); line("frozen rule", mo(b), "mo"); line("   an hour later", mo(bets(J, .05, p="P", late=True)), "mo"); line("   3c worse", mo(bets(J, .05, slip=.03, p="P")), "mo"); line("   edge 10c", mo(bets(J, .1, p="P")), "mo"); line("   by side", b, "side"); line("   hours 1-12 / 13-23", b.assign(h=np.where(b.k < 13, "1-12", "13-23")), "h"); return b
+if __name__ == "__main__":
+    print("old values", len(vo), "new", len(vn), "overlap", len(vo.index.intersection(vn.index)), np.exp(vo.iloc[[0, -1]]).round(1).tolist(), np.exp(vn.iloc[0]).round(1)); y, dx = vo.diff(), _h["HG=F"].reindex(_f, method="ffill").reindex(vo.index + pd.Timedelta(hours=22)); dx.index = vo.index; print("index change against copper, April to July: corr", round(y.corr(dx.diff()), 3), "slope", round(np.polyfit(dx.diff().iloc[1:], y.iloc[1:], 1)[0], 2))
+    q = panel(); A = chance(q, fair8(vo)); b = show("APRIL TO JULY, as frozen in part eight (15 UTC)", A); B = chance(q, honest(vo)); b = show("APRIL TO JULY, real settling hours (main)", B); line("   only strikes that traded at all", b[b.total > 0])

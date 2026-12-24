@@ -125,3 +125,14 @@ def test_funding_is_read_in_pages_for_every_held_coin(monkeypatch):
     monkeypatch.setattr(fb, "_get", lambda url, **k: [])
     with pytest.raises(RuntimeError, match="no funding"):
         fb.paid(["C0"], T0, T0 + 86_400)
+
+
+def test_a_dead_coin_stays_in_cash_and_a_short_price_list_stops_the_day(monkeypatch):
+    monkeypatch.setattr(fb, "coins", lambda: ["BTCUSDT", "ETHUSDT"])
+    px = {"BTCUSDT": 100.0}
+    fb.priced(["BTCUSDT", "LYNUSDT"], px)  # delisted, but last week's average still holds it
+    L = {"equity": 1000.0, "positions": {}, "coins": {}}
+    fb.trade_to(L, pd.Series({"BTCUSDT": 0.5, "LYNUSDT": -0.1}), px)
+    assert set(L["positions"]) == {"BTCUSDT"}
+    with pytest.raises(RuntimeError, match="no price for ETHUSDT"):
+        fb.priced(["BTCUSDT", "ETHUSDT"], px)

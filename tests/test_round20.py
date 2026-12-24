@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from lemma.forwardtest import books, bot, crash_net, round19, round20
+from lemma.forwardtest import books, bot, crash_net, round20
 
 
 @pytest.fixture(autouse=True)
@@ -29,7 +29,7 @@ def test_paused_bots_touch_nothing(monkeypatch, tmp_path, caplog):
 
 def test_one_thread_runs_every_round_in_order(monkeypatch):
     ran = []
-    for r in (round19, round20):
+    for r in books.rounds():  # every round: one left out would really run, downloads included
         for m in (*r.CRYPTO, *(m for v in r.STOCKS.values() for m in v)):
             monkeypatch.setattr(m, "tick", lambda m=m: ran.append(m.__name__.rsplit(".", 1)[-1]))
     monkeypatch.setattr(crash_net, "tick", lambda: 1 / 0)  # one broken book does not stop the rest
@@ -37,4 +37,4 @@ def test_one_thread_runs_every_round_in_order(monkeypatch):
     with pytest.raises(StopIteration):
         books.start(wait=lambda s: next(iter(())))
     assert ran.index("ml_crypto") < ran.index("miner_all") and "quarter_opener" in ran and "crash_net" not in ran
-    assert books.live("crypto")[0]["tier"] == "WIN" and len(books.live("idx")) == len(round19.status("idx")) + len(round20.status("idx"))
+    assert books.live("crypto")[0]["tier"] == "WIN" and len(books.live("idx")) == sum(len(r.status("idx")) for r in books.rounds())

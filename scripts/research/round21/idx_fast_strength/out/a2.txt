@@ -1,0 +1,24 @@
+heavy: note from the round 21 lead (2026-12-24): read the new "Deadline" section at the end of scripts/research/round21/BRIEF.md. Labs hand in by 11:00 local time, start nothing new from 10:15.
+heavy: keep each job under about 1 GB (float32, work through a grid in chunks, one symbol at a time). Above 2 GB this 8 GB Mac swaps and all 17 labs crawl.
+heavy: 2 jobs are running, waiting for a turn
+list size 18.4
+weeks 427
+largest day / 20-day gain         426w  +0.05 t+0.1 (+0.11/-0.00) | -0.22 t-0.4 (+0.09/-0.46) | -0.75 t-0.5 (+0.73/-1.87)
+share of up days                  426w  -0.35 t-1.1 (-0.80/-0.02) | -0.58 t-0.9 (-1.56/+0.17) | -0.88 t-0.6 (-3.09/+0.80)
+gain made overnight               426w  +0.02 t+0.0 (+0.39/-0.27) | +0.34 t+0.5 (+0.94/-0.12) | +0.44 t+0.3 (+1.49/-0.35)
+gain made in the session          360w  +0.38 t+1.1 (+0.42/+0.36) | +0.95 t+1.2 (+0.83/+1.01) | +1.61 t+1.0 (+0.79/+2.01)
+volatility 60                     426w  +0.89 t+2.6 (+1.59/+0.35) | +1.46 t+2.1 (+2.60/+0.60) | +2.65 t+1.7 (+4.39/+1.33)
+value 20 / value 120              426w  +0.31 t+0.9 (+1.39/-0.51) | +0.49 t+0.7 (+2.12/-0.75) | +0.93 t+0.6 (+2.64/-0.37)
+value traded                      426w  -0.57 t-1.8 (-0.89/-0.32) | -1.36 t-2.1 (-1.52/-1.24) | -2.47 t-1.8 (-2.62/-2.35)
+tick size                         426w  +0.08 t+0.3 (+0.41/-0.17) | +0.44 t+0.7 (+1.17/-0.11) | +0.27 t+0.2 (+1.78/-0.88)
+20-day gain itself                426w  +0.53 t+1.8 (+0.79/+0.33) | +0.96 t+1.5 (+1.40/+0.63) | +1.96 t+1.3 (+2.22/+1.77)
+last 5 sessions                   426w  +0.84 t+2.5 (+0.46/+1.12) | +0.77 t+1.1 (+0.31/+1.13) | +1.50 t+1.1 (+0.95/+1.91)
+gain of 21 to 60 sessions back    426w  +0.10 t+0.3 (+0.14/+0.07) | +0.39 t+0.6 (+0.00/+0.68) | +0.90 t+0.7 (+0.22/+1.42)
+yearly strength                   424w  +0.73 t+2.4 (+0.31/+1.05) | +1.51 t+2.6 (+0.94/+1.94) | +2.74 t+2.1 (+2.16/+3.17)
+neural score                      410w  +0.59 t+1.6 (+0.55/+0.62) | +1.24 t+1.9 (+0.83/+1.53) | +2.09 t+1.5 (+2.20/+2.01)
+gain over its sector              426w  +0.48 t+1.5 (+0.98/+0.09) | +0.76 t+1.2 (+1.66/+0.08) | +1.71 t+1.2 (+2.82/+0.86)
+sector gain                       426w  +0.41 t+1.2 (+0.32/+0.47) | +0.84 t+1.2 (+0.82/+0.85) | +1.41 t+1.0 (+1.34/+1.46)
+distance over the 50-day          426w  +0.54 t+1.6 (+0.87/+0.29) | +1.08 t+1.6 (+1.35/+0.87) | +2.06 t+1.3 (+2.53/+1.71)
+value per trade 20/100            174w  +1.21 t+2.1 (+nan/+1.21) | +2.56 t+2.3 (+nan/+2.56) | +4.68 t+1.9 (+nan/+4.68)
+close against day average, 20d    174w  +0.63 t+1.1 (+nan/+0.63) | +0.77 t+0.7 (+nan/+0.77) | +1.72 t+0.6 (+nan/+1.72)
+bid less offer value               54w  +2.40 t+2.5 (+nan/+2.40) | +2.14 t+0.8 (+nan/+2.14) | +5.72 t+0.9 (+nan/+5.72)

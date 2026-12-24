@@ -1,0 +1,37 @@
+heavy: note from the round 21 lead (2026-12-24): read the new "Deadline" section at the end of scripts/research/round21/BRIEF.md. Labs hand in by 11:00 local time, start nothing new from 10:15.
+heavy: keep each job under about 1 GB (float32, work through a grid in chunks, one symbol at a time). Above 2 GB this 8 GB Mac swaps and all 17 labs crawl.
+heavy: a rule that acts weekly or monthly must be run on every possible start day; report the average, not the best (a claim broke on this today).
+heavy: wildcard, hourly_miner, index_options, physical_weekly, reachable_asia, coin_calendar, calendar_money: if your prompt does not say "swarm run", your lab has another owner. Stop your jobs and answer "moved to the swarm run".
+heavy: 2 jobs are running, waiting for a turn
+           start    sr  sr2x  to94  95_09  10_17  18_26
+insp4     1990.0  0.40  0.21  0.03   0.52   0.25   0.49
+inspCN4   1990.0  0.43  0.27  0.14   0.49   0.03   0.77
+inspXC4   1990.0 -0.03 -0.21  0.08   0.02   0.00  -0.21
+net4      2003.0  0.28  0.12   NaN   0.34   0.11   0.24
+ship4     2003.0  0.53  0.38   NaN   0.38   0.35   0.65
+insp13    1990.0  0.41  0.26  0.04   0.60   0.23   0.42
+inspCN13  1990.0  0.33  0.20  0.05   0.50  -0.24   0.64
+inspXC13  1990.0  0.07 -0.07  0.10   0.15   0.08  -0.08
+net13     2003.0  0.50  0.38   NaN   0.64   0.38   0.23
+ship13    2003.0  0.61  0.49   NaN   0.69   0.23   0.57
+insp26    1990.0  0.45  0.32  0.19   0.62   0.14   0.54
+inspCN26  1990.0  0.27  0.15  0.21   0.37  -0.28   0.55
+inspXC26  1990.0  0.06 -0.06  0.16   0.12  -0.03  -0.04
+net26     2003.0  0.74  0.62   NaN   0.74   0.53   0.58
+ship26    2003.0  0.55  0.43   NaN   0.61   0.02   0.67
+insp52    1990.0  0.21  0.08  0.24   0.40  -0.06   0.00
+inspCN52  1990.0  0.19  0.08  0.24   0.44  -0.34   0.22
+inspXC52  1990.0 -0.00 -0.12  0.20  -0.07   0.02  -0.01
+net52     2004.0  0.45  0.35   NaN   0.35   0.09   0.65
+ship52    2004.0  0.13  0.02   NaN   0.10  -0.11   0.29
+out       2003.0  0.54  0.43   NaN   0.62   0.21   0.44
+inspB     1990.0  0.44  0.30  0.16   0.62   0.17   0.47
+salesB    2003.0  0.74  0.63   NaN   0.85   0.27   0.64
+allB      1990.0  0.57  0.43  0.16   0.78   0.24   0.66
+{'name': 'rolling', 'cagr': np.float64(4.02), 'sr': np.float64(0.47), 'dd': 19.7, 'vol': np.float64(9.3), 'nobest': np.float64(0.37), 'to09': np.float64(0.53), 's10_17': np.float64(0.29), 's18': np.float64(0.53), 's23': np.float64(0.41), 'wkwin': 52}
+{1995: 19, 1996: 1, 1997: -9, 1998: 3, 1999: -4, 2000: 3, 2001: -7, 2002: 22, 2003: -11, 2004: 6, 2005: -1, 2006: 7, 2007: 17, 2008: 7, 2009: 26, 2010: 17, 2011: -7, 2012: 1, 2013: 1, 2014: 5, 2015: -1, 2016: 2, 2017: 2, 2018: -7, 2019: -2, 2020: 42, 2021: 8, 2022: -5, 2023: 6, 2024: 9, 2025: -7, 2026: 6}
+{'name': '2x', 'cagr': np.float64(2.6), 'sr': np.float64(0.32), 'dd': 29.7, 'vol': np.float64(9.3), 'nobest': np.float64(0.22), 'to09': np.float64(0.36), 's10_17': np.float64(0.15), 's18': np.float64(0.42), 's23': np.float64(0.34), 'wkwin': 52}
+{'name': 'all, no choice', 'cagr': np.float64(4.51), 'sr': np.float64(0.52), 'dd': 21.4, 'vol': np.float64(9.4), 'nobest': np.float64(0.42), 'to09': np.float64(0.62), 's10_17': np.float64(0.16), 's18': np.float64(0.66), 's23': np.float64(0.46), 'wkwin': 52}
+{1995: ['inspCN52', 'insp52', 'insp26', 'inspXC52', 'inspCN26'], 2005: ['allB', 'insp26', 'inspB', 'insp52', 'inspCN52'], 2015: ['net26', 'salesB', 'net13', 'out', 'ship13', 'allB', 'ship26', 'ship4'], 2026: ['salesB', 'net26', 'ship13', 'ship26', 'allB', 'out', 'ship4', 'net52']}
+gross {'count': 9679.0, 'mean': 0.64, 'std': 0.36, 'min': 0.0, '25%': 0.42, '50%': 0.72, '75%': 1.0, 'max': 1.0}
+lab file {'name': '', 'cagr': np.float64(5.54), 'sr': np.float64(0.62), 'dd': 19.4, 'vol': np.float64(9.3), 'nobest': np.float64(0.53), 'to09': np.float64(0.76), 's10_17': np.float64(0.44), 's18': np.float64(0.56), 's23': np.float64(0.37), 'wkwin': 54} corr 0.905

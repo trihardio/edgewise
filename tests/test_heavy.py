@@ -136,3 +136,20 @@ def test_third_job_waits_until_a_slot_is_free(tmp_path, monkeypatch):
     assert waits == [1]
     b.close()
     c.close()
+
+
+def test_a_huge_job_takes_both_places():
+    listing = "5 /x/.venv/bin/python fit.py\n6 /x/.venv/bin/python small.py\n"
+    assert heavy.big_jobs(listing, lambda pid: 3700 if pid == 5 else 90) == 2
+
+
+def test_a_middling_job_is_not_let_go_early(tmp_path, monkeypatch):
+    """300 MB after the first look may still grow: only the second look, at BIG_MB, frees the place."""
+    if sys.platform != "darwin":
+        return
+    limits = []
+    monkeypatch.setattr(heavy, "tree_mb", lambda pid: limits.append(pid) or 300)
+    monkeypatch.setattr(heavy, "EARLY", 0.1)
+    with open(tmp_path / "0.lock", "a", encoding="utf-8") as slot:
+        assert heavy.run([sys.executable, "-c", "import time; time.sleep(1.2)"], slot, settle=0.2) == 0
+    assert len(limits) == 2

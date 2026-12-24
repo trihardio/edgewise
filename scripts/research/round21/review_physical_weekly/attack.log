@@ -1,0 +1,27 @@
+heavy: note from the round 21 lead (2026-12-24): read the new "Deadline" section at the end of scripts/research/round21/BRIEF.md. Labs hand in by 11:00 local time, start nothing new from 10:15.
+heavy: keep each job under about 1 GB (float32, work through a grid in chunks, one symbol at a time). Above 2 GB this 8 GB Mac swaps and all 17 labs crawl.
+heavy: a rule that acts weekly or monthly must be run on every possible start day; report the average, not the best (a claim broke on this today).
+heavy: wildcard, hourly_miner, index_options, physical_weekly, reachable_asia, coin_calendar, calendar_money: if your prompt does not say "swarm run", your lab has another owner. Stop your jobs and answer "moved to the swarm run".
+heavy: 2 jobs are running, waiting for a turn
+GRAIN lab file {'name': '', 'cagr': np.float64(5.54), 'sr': np.float64(0.62), 'dd': 19.4, 'vol': np.float64(9.3), 'nobest': np.float64(0.53), 'to09': np.float64(0.76), 's10_17': np.float64(0.44), 's18': np.float64(0.56), 's23': np.float64(0.37), 'wkwin': 54}
+lab weights, my P&L {'name': '', 'cagr': np.float64(5.54), 'sr': np.float64(0.62), 'dd': 19.4, 'vol': np.float64(9.3), 'nobest': np.float64(0.53), 'to09': np.float64(0.76), 's10_17': np.float64(0.44), 's18': np.float64(0.56), 's23': np.float64(0.37), 'wkwin': 54} max daily gap 0.0
+2001 2009 corr with Yahoo front month {'CORN': np.float64(0.89), 'SOYBEAN': np.float64(0.76), 'SOYMEAL': np.float64(0.72), 'SOYOIL': np.float64(0.9), 'WHEAT': np.float64(0.86), 'REDWHEAT': np.float64(0.81)} next day {'CORN': np.float64(0.03), 'WHEAT': np.float64(-0.04)}
+2010 2017 corr with Yahoo front month {'CORN': np.float64(0.84), 'SOYBEAN': np.float64(0.78), 'SOYMEAL': np.float64(0.19), 'SOYOIL': np.float64(0.26), 'WHEAT': np.float64(0.78), 'REDWHEAT': np.float64(0.16)} next day {'CORN': np.float64(0.01), 'WHEAT': np.float64(0.18)}
+2018 2024-03 corr with Yahoo front month {'CORN': np.float64(0.63), 'SOYBEAN': np.float64(0.76), 'SOYMEAL': np.float64(0.57), 'SOYOIL': np.float64(0.67), 'WHEAT': np.float64(0.75), 'REDWHEAT': np.float64(0.6)} next day {'CORN': np.float64(0.15), 'WHEAT': np.float64(0.15)}
+2024-04 2026 corr with Yahoo front month {'CORN': np.float64(0.86), 'SOYBEAN': np.float64(0.92), 'SOYMEAL': np.float64(0.89), 'SOYOIL': np.float64(0.96), 'WHEAT': np.float64(0.93), 'REDWHEAT': np.float64(0.91)} next day {'CORN': np.float64(0.0), 'WHEAT': np.float64(0.01)}
+lab weights on Yahoo front months 2001 on (roll gaps left in) {'name': '', 'cagr': np.float64(6.53), 'sr': np.float64(0.6), 'dd': 22.2, 'vol': np.float64(11.8), 'nobest': np.float64(0.48), 'to09': np.float64(0.86), 's10_17': np.float64(0.33), 's18': np.float64(0.6), 's23': np.float64(0.54), 'wkwin': 54} own file same days {'name': '', 'cagr': np.float64(6.04), 'sr': np.float64(0.67), 'dd': 19.4, 'vol': np.float64(9.4), 'nobest': np.float64(0.56), 'to09': np.float64(0.98), 's10_17': np.float64(0.44), 's18': np.float64(0.56), 's23': np.float64(0.37), 'wkwin': 55}
+without 2010, 2020 0.44 without 2010,2020,2009 0.38 years up 21 32
+grain Sharpe by half-year blocks 2.5/50/97.5%, share below 0 (array([0.26, 0.62, 0.99]), 0.0)
+sum by market % {'CORN': 81.0, 'SOYBEAN': 42.0, 'SOYMEAL': 51.0, 'SOYOIL': 12.0, 'WHEAT': 16.0, 'REDWHEAT': 16.0} long side 143 short side 76
+yearly turnover x 9.5 costs % a year 0.84 mean gross 0.76
+lag 2 0.62; lag 3 0.65; lag 7 0.54; lag 12 0.57; lag 22 0.62; 
+lab baskets ['fert3', 'fert_wide', 'machines', 'chem']
+FARM lab file {'name': '', 'cagr': np.float64(4.03), 'sr': np.float64(0.52), 'dd': 23.1, 'vol': np.float64(8.3), 'nobest': np.float64(0.45), 'to09': np.float64(0.33), 's10_17': np.float64(0.82), 's18': np.float64(0.51), 's23': np.float64(1.03), 'wkwin': 52}
+lab weights, lab's P&L formula on my Yahoo data {'name': '', 'cagr': np.float64(4.3), 'sr': np.float64(0.55), 'dd': 23.0, 'vol': np.float64(8.3), 'nobest': np.float64(0.48), 'to09': np.float64(0.38), 's10_17': np.float64(0.77), 's18': np.float64(0.58), 's23': np.float64(1.09), 'wkwin': 53} corr 0.9998
+lab weights, bills charged on net money, hedge traded at its true size {'name': '', 'cagr': np.float64(4.3), 'sr': np.float64(0.55), 'dd': 22.8, 'vol': np.float64(8.3), 'nobest': np.float64(0.48), 'to09': np.float64(0.38), 's10_17': np.float64(0.77), 's18': np.float64(0.58), 's23': np.float64(1.1), 'wkwin': 53}
+{2000: 0, 2001: 1, 2002: 21, 2003: -6, 2004: -4, 2005: 9, 2006: -3, 2007: 21, 2008: 3, 2009: -9, 2010: 11, 2011: 13, 2012: -2, 2013: 11, 2014: -6, 2015: 21, 2016: 4, 2017: -6, 2018: -3, 2019: -2, 2020: 23, 2021: 2, 2022: -13, 2023: 18, 2024: 10, 2025: 2, 2026: 11}
+2x {'name': '', 'cagr': np.float64(3.34), 'sr': np.float64(0.44), 'dd': 24.1, 'vol': np.float64(8.3), 'nobest': np.float64(0.37), 'to09': np.float64(0.28), 's10_17': np.float64(0.63), 's18': np.float64(0.47), 's23': np.float64(1.0), 'wkwin': 53}
+farm bootstrap (array([0.1 , 0.54, 0.99]), 0.0097) fixed (array([0.12, 0.58, 1.01]), 0.006)
+fixed: without best two years 0.41
+mean basket net 0.0 gross 0.38 hedge 0.36
+beta to SPY -0.01

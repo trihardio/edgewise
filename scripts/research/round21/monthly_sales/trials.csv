@@ -1,0 +1,16 @@
+family,versions,script,result
+new sales facts alone and after round 20's mix (22 facts x 2 boards),44,facts2.py,season surprise adds nothing; 3-month growth over 12-month growth and Lunar-New-Year-proof surprise add a little
+weights refitted each January (7 scores x K 10/20/40 x keep 1/2/4 x 2 boards; reviewer's monthly simulator),126,learn2.py,main 30.5%/1.35 (fm) against 25.9%/1.19 (mix); second board 34.3%/1.17 against 28.2%/1.08
+P/E on the second board,27,pe.py,-2.0 points a year (t -1.0); 27 of 40 random facts did better
+publication day against monthly; first look (2 x 3 scores x 4),24,run1.py,first look on 16 stamped months
+simulator check,8,run2.py,within 2 points of the reviewer's book
+blend of mix and refitted score,15,ens.py,ahead of the mix in 10 of 10 pairs; t 0 to 2.4
+both boards in one account; monthly (7 scores x 3 x 4),84,main.py both month,see report
+both boards in one account; publication day (7 scores x 3 x 4),84,main.py both day,see report
+brake; size floors; one session later; 1.5x,5,stress.py,see report
+read-through from companies that published early to those that did not,12,peers.py,DEAD
+industry surprise,4,ind.py,DEAD
+Taiwanese industry sales on Korean and Japanese stocks,2,xmkt.py,DEAD (Korea top tenth t 1.7)
+US companies that report monthly through 8-K; drift after the notice,8,us_monthly.py,DEAD
+yearly chains (old 27 versions; refitted; blend; all) x day and month,8,chain.py,all versions on publication day 40.2%/1.56 without lots
+whole lots of 1000 shares and NT$20 minimum (NT$3.2m and 10m; odd lots at 3.2m),3,lots.py final.py,33.4%/1.53 handed in; 38.9% at NT$10m; 40.3% with odd lots

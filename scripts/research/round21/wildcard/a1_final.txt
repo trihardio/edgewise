@@ -1,0 +1,17 @@
+chain                                {'total': 143.2, 'cagr': 531.6, 'sharpe': 4.61, 'dd': 10.1} months {7: 39.6, 8: 5.4, 9: 2.2, 10: 38.8, 11: 21.1, 12: -3.7} without best 74.2
+ten settings, a tenth each           {'total': 49.1, 'cagr': 128.9, 'sharpe': 3.7, 'dd': 8.3} months {7: 15.7, 8: 3.7, 9: -1.0, 10: 6.9, 11: 11.0, 12: 5.8} without best 28.9
+chain, fee twice                     {'total': 114.1, 'cagr': 384.8, 'sharpe': 3.92, 'dd': 11.4} months {7: 35.8, 8: 2.8, 9: -0.5, 10: 34.8, 11: 19.9, 12: -4.7} without best 57.6
+chain, fee twice and 1c worse        {'total': 64.9, 'cagr': 182.2, 'sharpe': 2.72, 'dd': 12.5} months {7: 32.9, 8: 0.3, 9: -0.2, 10: 11.5, 11: 18.9, 12: -6.5} without best 24.1
+average, fee twice and 1c worse      {'total': 26.5, 'cagr': 62.8, 'sharpe': 2.18, 'dd': 10.0} months {7: 12.6, 8: 0.8, 9: -3.9, 10: 2.7, 11: 7.9, 12: 4.6} without best 12.4
+average, only KXAAAGASD              {'total': 42.8, 'cagr': 109.5, 'sharpe': 3.42, 'dd': 8.2} months {7: 15.7, 8: 3.5, 9: 3.6, 10: 5.7, 11: 3.9, 12: 4.9} without best 23.5
+average, only KXDIESELD              {'total': 4.8, 'cagr': 10.1, 'sharpe': 1.21, 'dd': 7.0} months {7: 0.0, 8: 0.1, 9: -6.0, 10: 2.0, 11: 7.9, 12: 1.1} without best -2.9
+chain on $1000                       {'total': 215.7, 'cagr': 984.7, 'sharpe': 3.63, 'dd': 24.9} months {7: 74.6, 8: 6.8, 9: -5.6, 10: 37.5, 11: 28.6, 12: 1.4} without best 80.8
+average on $1000                     {'total': 84.6, 'cagr': 256.5, 'sharpe': 2.72, 'dd': 19.9} months {7: 41.3, 8: 7.4, 9: -8.3, 10: 7.4, 11: 13.1, 12: 9.1} without best 30.6
+chain on $5000                       {'total': 143.2, 'cagr': 531.6, 'sharpe': 4.61, 'dd': 10.1} months {7: 39.6, 8: 5.4, 9: 2.2, 10: 38.8, 11: 21.1, 12: -3.7} without best 74.2
+average on $5000                     {'total': 49.1, 'cagr': 128.9, 'sharpe': 3.7, 'dd': 8.3} months {7: 15.7, 8: 3.7, 9: -1.0, 10: 6.9, 11: 11.0, 12: 5.8} without best 28.9
+chain on $20000                      {'total': 49.9, 'cagr': 131.6, 'sharpe': 4.78, 'dd': 4.8} months {7: 11.0, 8: 2.3, 9: 1.4, 10: 23.0, 11: 10.1, 12: -4.0} without best 21.9
+average on $20000                    {'total': 18.4, 'cagr': 41.8, 'sharpe': 4.41, 'dd': 2.6} months {7: 4.3, 8: 0.9, 9: -0.0, 10: 4.9, 11: 5.1, 12: 2.0} without best 12.6
+chain on $50000                      {'total': 22.4, 'cagr': 52.0, 'sharpe': 4.36, 'dd': 3.2} months {7: 4.4, 8: 1.0, 9: 0.6, 10: 13.0, 11: 5.0, 12: -2.8} without best 8.3
+average on $50000                    {'total': 8.0, 'cagr': 17.3, 'sharpe': 4.58, 'dd': 1.1} months {7: 1.7, 8: 0.4, 9: 0.0, 10: 2.7, 11: 2.1, 12: 0.8} without best 5.2
+contract cost 0.77 avg win c 18.4 avg loss c -55.0 return on stake 8.6 % ; R 0.08
+weights today (3 h): logit = a*quote + b*move*4m(1-m) + c: [ 1.373 -0.674 -0.318]

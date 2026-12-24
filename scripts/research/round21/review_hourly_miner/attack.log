@@ -1,0 +1,39 @@
+lab file                                               28.0% Sh  1.66 fall  18.5 | 22:+3 23:+26 24:+28 25:+37 26:+47
+lab targets, my account, flat each 1 January           31.1% Sh  1.82 fall  11.1 | 22:+14 23:+17 24:+30 25:+50 26:+47
+   corr 0.955 gap bp/day 15.18
+  started flat 7 days earlier                          33.0% Sh  1.91 fall  10.8 | 22:+21 23:+17 24:+26 25:+54 26:+47
+  started flat 14 days earlier                         31.2% Sh  1.81 fall  10.7 | 22:+16 23:+16 24:+26 25:+52 26:+47
+  started flat 21 days earlier                         32.6% Sh  1.87 fall  11.2 | 22:+19 23:+16 24:+31 25:+52 26:+47
+  started flat 30 days earlier                         30.9% Sh  1.80 fall  11.0 | 22:+18 23:+16 24:+25 25:+49 26:+47
+  started flat 45 days earlier                         29.5% Sh  1.73 fall  11.9 | 22:+17 23:+13 24:+25 25:+47 26:+47
+  started flat 60 days earlier                         28.8% Sh  1.68 fall  13.3 | 22:+11 23:+11 24:+29 25:+48 26:+47
+  started flat 90 days earlier                         29.9% Sh  1.75 fall  13.2 | 22:+12 23:+18 24:+31 25:+42 26:+47
+   start-state mean cagr 30.8 Sharpe 1.79
+each set scaled by its past only                       33.3% Sh  1.90 fall  10.2 | 22:+19 23:+21 24:+30 25:+50 26:+47
+  past scale, flat 7 days earlier                      33.1% Sh  1.89 fall  11.8 | 22:+12 23:+24 24:+30 25:+53 26:+47
+  past scale, flat 14 days earlier                     34.2% Sh  1.93 fall  12.3 | 22:+18 23:+26 24:+32 25:+46 26:+48
+  past scale, flat 21 days earlier                     33.9% Sh  1.91 fall  13.4 | 22:+25 23:+24 24:+26 25:+46 26:+48
+  past scale, flat 30 days earlier                     36.0% Sh  2.02 fall  11.8 | 22:+24 23:+23 24:+32 25:+52 26:+48
+  past scale, flat 45 days earlier                     32.6% Sh  1.84 fall  11.0 | 22:+18 23:+20 24:+33 25:+45 26:+48
+  past scale, flat 60 days earlier                     32.9% Sh  1.87 fall  11.5 | 22:+17 23:+22 24:+29 25:+49 26:+48
+  past scale, flat 90 days earlier                     31.4% Sh  1.81 fall  11.7 | 22:+15 23:+18 24:+30 25:+46 26:+48
+   mean cagr 33.4 Sharpe 1.9 2022 18.3
+2022 held gross 0.95 turnover/day 0.192 best coins [('UNFIUSDT', 5.7), ('BNXUSDT', 4.1), ('ETCUSDT', 3.2), ('RSRUSDT', 3.0)] worst [('XTZUSDT', -2.4), ('ANCUSDT', -3.2)] sum 19.0 top5 18.8 coins>0 71 of 143
+2023 held gross 0.95 turnover/day 0.147 best coins [('TRBUSDT', 6.4), ('BCHUSDT', 4.0), ('SOLUSDT', 3.8), ('BTCUSDT', 3.5)] worst [('MTLUSDT', -2.1), ('OPUSDT', -2.3)] sum 19.9 top5 20.9 coins>0 87 of 185
+2024 held gross 0.92 turnover/day 0.136 best coins [('TRXUSDT', 5.7), ('REEFUSDT', 3.8), ('CRVUSDT', 3.6), ('OMUSDT', 3.6)] worst [('LTCUSDT', -2.4), ('JTOUSDT', -2.6)] sum 27.1 top5 19.7 coins>0 107 of 207
+2025 held gross 0.9 turnover/day 0.145 best coins [('ACTUSDT', 4.9), ('VIRTUALUSDT', 4.9), ('PENGUUSDT', 4.6), ('XLMUSDT', 3.7)] worst [('NEARUSDT', -2.5), ('UNIUSDT', -2.9)] sum 41.5 top5 21.7 coins>0 131 of 246
+2026 held gross 0.92 turnover/day 0.154 best coins [('WLFIUSDT', 5.2), ('RIVERUSDT', 5.0), ('LABUSDT', 4.2), ('ZECUSDT', 3.3)] worst [('BCHUSDT', -1.4), ('XMRUSDT', -2.3)] sum 39.5 top5 20.9 coins>0 155 of 293
+past scale, 2x cost                                    23.6% Sh  1.42 fall  13.8 | 22:+6 23:+14 24:+24 25:+40 26:+36
+past scale, no cost                                    44.1% Sh  2.39 fall   9.8 | 22:+25 23:+34 24:+37 25:+66 26:+58
+past scale, 1 h late                                   29.7% Sh  1.73 fall  17.3 | 22:+7 23:+20 24:+28 25:+50 26:+46
+past scale, 2 h late                                   30.9% Sh  1.80 fall  15.6 | 22:+6 23:+23 24:+33 25:+48 26:+46
+past scale, 4 h late                                   26.9% Sh  1.60 fall  16.3 | 22:+2 23:+21 24:+24 25:+46 26:+44
+past scale, 12 h late                                  23.9% Sh  1.45 fall  15.5 | 22:+4 23:+18 24:+24 25:+38 26:+37
+past scale, alts 25 bp a side                          26.6% Sh  1.57 fall  13.0 | 22:+8 23:+17 24:+27 25:+43 26:+40
+longs only leg                                         -2.3% Sh  0.08 fall  46.7 | 22:-45 23:+56 24:+20 25:-13 26:+1
+shorts only leg                                        22.3% Sh  0.85 fall  34.2 | 22:+70 23:-22 24:-1 25:+52 26:+35
+Traceback (most recent call last):
+  File "./scripts/research/round21/review_hourly_miner/attack.py", line 20, in <module>
+    mk = pd.Series(np.load(D / "mk.npy"), ix).resample("D").sum(); bt = pd.Series(_mm["R"][pos["BTCUSDT"]].astype(float), ix).resample("D").sum(); J = pd.concat([dp, mk, bt], axis=1, keys=["x", "m", "b"]).dropna(); A = np.c_[np.ones(len(J)), J.m, J.b]; be, *_ = np.linalg.lstsq(A, J.x, rcond=None); e = J.x - A @ be; se = np.sqrt(e.var() * np.linalg.inv(A.T @ A)[0, 0]); print("against average coin and BTC: betas", be[1:].round(3), "left a year", round(be[0] * 36500, 1), "t", round(be[0] / se, 2))
+                                                                                  ^^^
+NameError: name '_mm' is not defined

@@ -1,0 +1,12 @@
+script,versions,what
+idx_books.py,252,14 flag sets x block or exit x 9 books
+idx_kill.py,19,"flag sets, trade by trade"
+idx_overlay.py,35,windows and lists as an overlay
+idx_titles.py,175,notice titles x 20 or 60 sessions
+idx_final.py,36,four final lists x 9 books
+coin_books.py,270,coin flags x refill or cash x 5 books
+coin_final.py,10,fixed and rolling list x 5 books
+coin_roll2.py,7,"seven ready lists, yearly choice"
+us_vet.py,60,about 30 filing flags x 2 books
+us_drift2.py,8,dilution windows and rolling choice
+snap_vet.py,3,rights-sale windows

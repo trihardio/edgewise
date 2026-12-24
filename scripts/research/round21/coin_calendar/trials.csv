@@ -1,0 +1,22 @@
+idea,versions,best,verdict
+OG esports kick-off,14,-0.10% in 6h (t -0.7),DEAD
+"Weekly epoch hours of reward tokens (CRV, CVX, BAL, PENDLE, INJ burn auction, others)",5376,"best cell min|t| 3.1 of 5,376; Thursday 00:00 flips sign between halves",DEAD
+"Snapshot.org votes: publication, start, end, by topic and turnout",60,"+0.5% in 168h (t 2.5) for all votes; buyback votes run up 1.4% before, nothing after",DEAD
+"Kick-off short on perpetuals (ASR, SANTOS, ALPINE)",13,"6h +0.05% net (t 0.6), gross 0.3% equals the cost",DEAD
+"CHZ after nights with 2+ clubs in the Champions League",3,"-0.37% net at 6h",DEAD
+"CHZ after a men's Euro, World Cup or Club World Cup opens",4,"5 of 5 fell, -16.7% to BTC+ETH in 7 days; 7 smaller tournaments +3.1%; only 5 events, next one June 2028",NOTE
+"AI coins around Nvidia results and GTC",3,"results -0.6% in 7 days (t -0.3, 21 events); GTC -3.3% (t -1.1, 8)",DEAD
+"Coindar calendar, 37 kinds x 3 moments and pre-event x 3 holds x 2 sides, yearly choice 2022-26",450,"rolling +0.3% a year (Sharpe 0.08) for the best one, -1.4% for the best five; 26% of versions positive",DEAD
+"Busy calendar ranking (7 kinds, 4 windows, 2 scalings, 2 sides)",112,"median Sharpe -0.94, rolling -9.7%",DEAD
+"Another-listing fade (108 versions)",108,"rolling 11.1% a year, Sharpe 0.47, fall 54%; above all but one of 30 random draws, but -14.5% in 2026 and 4.0% at 2x costs",DEAD
+"Upgrade Fade on Coindar upgrades that no exchange notice covered",6,"-0.59% net in 96h (191 trades) against +1.80% on known ones (124)",WARNING
+"Another-listing fade, stress runs",5,"costs x2 4.0% a year, 1 to 24 h late 8.9 to 12.6%, stop 4.7%",DEAD
+"Binance notices by effective date in the title (16 kinds)",32,"swap notices -4.6% in 168h (t -1.9), funding-rule notices -13.8% (t -3.5, 50 days, after +36%); no known hour",NOTE
+"Token swap, first look (4 sources: notice, completion, day; 3 holds)",20,"completion -5.8% in 168h (t -2.4)",LED TO REOPEN FADE
+"Exchange service notices, will or done: swap, upgrade, deposits",12,"swap done -6.8% in 168h (t -2.6); upgrade notice -1.3% (t -3.2)",LED TO REOPEN FADE
+"Reopen Fade, first grid (swap done; swap, upgrade and deposits done)",144,"rolling 11.5% and 26.5%; the second held campaigns and plain wallet maintenance, so it was cleaned",REPLACED
+"Reopen Fade, final grid on 4 event sets (both, 60+ days, new network, swap)",288,"both: rolling 18.3%, Sharpe 1.27, fall 18.2%",MOONSHOT
+"Reopen Fade, stress runs (costs, 6 h and 24 h late, stop)",16,"both: 19.5, 18.9, 28.9, 11.9% a year",CHECK
+"Reopen Fade, fresh coins without a perpetual (spot)",4,"96 events: -6.3% in 168h (t -2.3), -11.0% in 336h (t -3.8); same coins on other days -0.4% and -1.8%",CONFIRMS
+"Upgrade notices on KuCoin, new to Upgrade Fade",6,"13 trades, +2.5 to +4.7% net in 168h; too few",NOTE
+"Coindar kinds, first look around post, day and day end",111,"best |t| 5.6: listing posts -3.1% in 168h; 111 cells",LED TO LISTING FADE

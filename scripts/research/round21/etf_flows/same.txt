@@ -1,0 +1,8 @@
+scripts/research/round21/etf_flows/returns_crowd_clock.csv: different (compared with 142 of 142 files)
+                                                        book  daily  weekly  days
+          round19/us_leverage/returns_leveraged_engine_A.csv   0.36    0.49  4014
+          round19/us_leverage/returns_leveraged_engine_B.csv   0.32    0.44  2254
+        round20/us_fundamentals/returns_filing_drift_spy.csv   0.31    0.42  2757
+        round19/us_factory/returns_insider_scorecard_spy.csv   0.29    0.41  3513
+round20/review_attention/returns_watched_winners_rebuilt.csv   0.38    0.33  1942
+            round20/attention/returns_watched_winners_3m.csv   0.36    0.29  1942

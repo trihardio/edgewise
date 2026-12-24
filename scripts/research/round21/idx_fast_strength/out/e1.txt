@@ -1,0 +1,30 @@
+Leaders 10: as it is                          53.8% Sh 2.36 xSh 2.14 DD 24.8 | same risk  53.8% DD 24.8 | halves xSh -0.00 +0.00 -0.00 -0.00
+Leaders 10: buy only after an up day          49.5% Sh 2.28 xSh 2.04 DD 27.1 | same risk  51.2% DD 27.8 | halves xSh +0.34 -0.04 -0.36 -0.31
+Leaders 10: only after a down day             45.0% Sh 2.26 xSh 2.00 DD 21.7 | same risk  50.1% DD 24.2 | halves xSh -0.04 -0.25 -0.11 -0.17
+Leaders 10: only when fast (rank>.8)          51.1% Sh 2.28 xSh 2.05 DD 23.5 | same risk  51.4% DD 23.6 | halves xSh +0.03 +0.08 -0.50 +0.03
+Leaders 10: fast and up day                   47.5% Sh 2.17 xSh 1.94 DD 29.6 | same risk  48.3% DD 30.1 | halves xSh +0.18 +0.08 -0.53 -0.48
+Leaders 10: only when not fast                29.3% Sh 1.92 xSh 1.61 DD 19.1 | same risk  39.2% DD 25.7 | halves xSh -0.05 -0.40 -0.93 -0.78
+Leaders 5: as it is                           63.3% Sh 2.06 xSh 1.89 DD 35.0 | same risk  63.3% DD 35.0 | halves xSh -0.00 -0.00 -0.00 +0.00
+Leaders 5: buy only after an up day           53.3% Sh 1.87 xSh 1.70 DD 38.2 | same risk  55.5% DD 39.5 | halves xSh +0.00 -0.17 -0.12 -0.50
+Leaders 5: only after a down day              45.6% Sh 1.84 xSh 1.64 DD 31.2 | same risk  53.3% DD 35.7 | halves xSh -0.04 -0.20 -0.86 +0.02
+Leaders 5: only when fast (rank>.8)           68.1% Sh 2.16 xSh 1.99 DD 39.5 | same risk  67.7% DD 39.3 | halves xSh +0.15 +0.23 -0.20 +0.23
+Leaders 5: fast and up day                    57.5% Sh 1.89 xSh 1.73 DD 43.1 | same risk  56.7% DD 42.6 | halves xSh -0.24 +0.10 -0.52 -0.02
+Leaders 5: only when not fast                 26.9% Sh 1.39 xSh 1.16 DD 26.8 | same risk  35.7% DD 36.1 | halves xSh -0.79 -0.57 -1.36 -0.35
+Leaders 15, 5% list: as it is                 27.8% Sh 2.06 xSh 1.71 DD 32.4 | same risk  27.8% DD 32.4 | halves xSh -0.00 -0.00 -0.00 -0.00
+Leaders 15, 5% list: buy only after an up day  27.0% Sh 2.10 xSh 1.73 DD 31.8 | same risk  28.0% DD 33.0 | halves xSh +0.09 +0.01 -0.04 +0.01
+Leaders 15, 5% list: only after a down day    28.0% Sh 2.33 xSh 1.93 DD 15.4 | same risk  31.3% DD 17.6 | halves xSh +0.24 -0.15 +0.09 +0.53
+Leaders 15, 5% list: only when fast (rank>.8)  26.3% Sh 2.03 xSh 1.67 DD 32.0 | same risk  27.1% DD 33.0 | halves xSh -0.04 +0.10 -0.02 -0.14
+Leaders 15, 5% list: fast and up day          24.9% Sh 2.04 xSh 1.65 DD 29.3 | same risk  26.9% DD 31.8 | halves xSh +0.11 -0.03 -0.08 -0.16
+Leaders 15, 5% list: only when not fast       19.5% Sh 2.20 xSh 1.68 DD 14.2 | same risk  27.2% DD 21.1 | halves xSh +0.17 -0.63 -0.77 +0.64
+Neural 10: as it is                           35.8% Sh 1.73 xSh 1.50 DD 24.8 | same risk  35.8% DD 24.8 | halves xSh -0.00 +0.00 -0.00 -0.00
+Neural 10: buy only after an up day           35.9% Sh 1.74 xSh 1.51 DD 24.4 | same risk  36.1% DD 24.5 | halves xSh +0.06 +0.36 -0.11 -0.24
+Neural 10: only after a down day              30.1% Sh 1.60 xSh 1.35 DD 26.0 | same risk  32.1% DD 28.6 | halves xSh -0.33 +0.10 -0.20 -0.11
+Neural 10: only when fast (rank>.8)           38.6% Sh 1.76 xSh 1.54 DD 26.4 | same risk  36.9% DD 25.2 | halves xSh +0.11 +0.16 +0.11 -0.20
+Neural 10: fast and up day                    38.0% Sh 1.83 xSh 1.60 DD 22.9 | same risk  38.3% DD 23.1 | halves xSh +0.07 +0.46 +0.21 -0.26
+Neural 10: only when not fast                 25.5% Sh 1.52 xSh 1.25 DD 23.0 | same risk  29.6% DD 28.2 | halves xSh +0.10 -0.43 -0.09 -0.59
+Neural 3: as it is                            45.1% Sh 1.54 xSh 1.38 DD 36.6 | same risk  45.1% DD 36.6 | halves xSh -0.00 +0.00 -0.00 -0.00
+Neural 3: buy only after an up day            44.6% Sh 1.60 xSh 1.43 DD 32.9 | same risk  47.0% DD 34.6 | halves xSh +0.17 +0.30 -0.21 -0.10
+Neural 3: only after a down day               32.7% Sh 1.35 xSh 1.16 DD 35.4 | same risk  37.2% DD 40.8 | halves xSh -0.19 +0.33 -0.84 -0.20
+Neural 3: only when fast (rank>.8)            52.4% Sh 1.72 xSh 1.56 DD 33.2 | same risk  52.2% DD 33.1 | halves xSh -0.01 +0.25 +0.14 +0.29
+Neural 3: fast and up day                     57.5% Sh 1.91 xSh 1.74 DD 33.9 | same risk  59.8% DD 35.1 | halves xSh +0.44 +0.34 +0.45 +0.20
+Neural 3: only when not fast                  17.7% Sh 1.01 xSh 0.77 DD 26.2 | same risk  23.6% DD 38.3 | halves xSh +0.28 -0.18 -1.15 -1.50

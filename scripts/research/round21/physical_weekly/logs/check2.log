@@ -1,0 +1,7 @@
+every basket looked at, 162 versions, best third: {'cagr': np.float64(3.24), 'vol': np.float64(7.11), 'sr': 0.48, 'dd': np.float64(28.8)} 2x 0.32 no best year 0.38 | to09 0.23 10-17 1.00 18-26 0.42 23-26 0.93 fresh -0.8% gross None
+   00:-0 01:4 02:10 03:-15 04:-3 05:2 06:-7 07:25 08:2 09:-0 10:7 11:11 12:1 13:9 14:0 15:17 16:1 17:-0 18:-4 19:-4 20:21 21:3 22:-13 23:15 24:7 25:-3 26:9
+{'fert3': 254, 'fert_wide': 311, 'machines': 355, 'chem': 51, 'traders': 14, 'barges': 107, 'rails': 49, 'meat': 24, 'ethanol': 15}
+  best tenth: {'cagr': np.float64(3.67), 'vol': np.float64(8.55), 'sr': 0.46, 'dd': np.float64(23.9)} 2x 0.34 no best year 0.39 | to09 0.31 10-17 0.72 18-26 0.45 23-26 0.93 fresh 0.9% gross None
+   00:-2 01:1 02:20 03:-5 04:-3 05:10 06:-5 07:19 08:2 09:-9 10:9 11:12 12:-1 13:9 14:-3 15:18 16:4 17:-5 18:-1 19:-6 20:23 21:-1 22:-12 23:17 24:7 25:2 26:10
+net money in the share book, mean 0.004 cash on it at 2% a year: -0.01 % a year; turnover a year x 4.1 beta {'fert3': 1.1, 'fert_wide': 0.99, 'machines': 1.13, 'chem': 1.0}
+grain turnover a year x 8.2 last weights {'CORN': 0.11, 'REDWHEAT': -0.18, 'SOYBEAN': -0.0, 'SOYMEAL': -0.0, 'SOYOIL': -0.0, 'WHEAT': -0.11} {'fert3': -0.27, 'fert_wide': -0.4, 'machines': -0.11, 'chem': 0.0}

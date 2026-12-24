@@ -1,0 +1,2 @@
+from rows import *
+f = sorted(glob.glob(str(DD / "tok/*.parquet")))[0]; t = pq.ParquetFile(f).read_row_group(0).to_pylist(); dec = decoder(); r = [x for x in t if len(x["tokens"]) > 6000][int(sys.argv[1])]; s = dec(r["tokens"]); i = s.find("otal current assets") if "otal current assets" in s else s.rfind("otal assets"); print(r["accession"], len(s), repr(s[:150])); print(repr(s[max(i - 900, 0):i + 500]))

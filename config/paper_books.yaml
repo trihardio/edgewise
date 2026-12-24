@@ -690,3 +690,168 @@ watched-winners:
     2024: 43
     2025: 34
     2026: 3
+us-auction-clock:
+  name: Auction Clock
+  round: 21
+  review: HOLDS
+  what: Bets against long US government bonds (the fund TLT) in the days before each big Treasury auction, then buys them for the days after it and at the end of the month.
+  warning: Recent years are thin. Since 2022 it made 7.2% a year when plain Treasury bills paid 4.2%. Orders must be in for the close; half a day late halved the return in the test.
+  years:
+    2008: 29
+    2009: 7
+    2010: 38
+    2011: -5
+    2012: 7
+    2013: 0
+    2014: 6
+    2015: 6
+    2016: 8
+    2017: -2
+    2018: 9
+    2019: 22
+    2020: 24
+    2021: 13
+    2022: 1
+    2023: 5
+    2024: 15
+    2025: 18
+    2026: -2
+crowd-clock:
+  name: Crowd Clock
+  round: 21
+  review: HOLDS
+  what: Holds the Nasdaq and the S&P 500 when small investors pull money out of leveraged index funds, and steps aside into Treasury bills when they pour it in.
+  warning: Mostly a better-timed index position. Plan on about 4% a year more than the market, not 6%. Three years (2019, 2020 and 2023) made most of the gain, it lost 19% in 2022, and it can sit almost entirely in bills for weeks.
+  years:
+    2011: 2.3
+    2012: 22.3
+    2013: 17.7
+    2014: 18.8
+    2015: 5.4
+    2016: 9.4
+    2017: 8.4
+    2018: 3.6
+    2019: 49.4
+    2020: 47.8
+    2021: 6.7
+    2022: -19.1
+    2023: 61.1
+    2024: 19.5
+    2025: 16.5
+    2026: 17.9
+crypto-shared-coin-account:
+  name: Shared Coin Account
+  round: 21
+  review: HOLDS
+  what: Holds eleven of the coin strategies in one account. When one wants to buy a coin and another wants to sell it, the two orders cancel and cost nothing.
+  warning: The saving is only about 1 point a year. The rest of the return comes from the eleven strategies, which were chosen on these same years, so plan on clearly less than the tested 23%. It is not a new bet, so do not count it on top of them.
+  years:
+    2022: 11.3
+    2023: 14.9
+    2024: 20.7
+    2025: 37.1
+    2026: 29.6
+crypto-big-money-lean-ban:
+  name: Big Money Lean, risky coins out
+  round: 21
+  review: HOLDS
+  what: The same trades as Big Money Lean, but it never buys a coin that is very expensive to borrow or has a big batch of new coins about to be released.
+  warning: Plan on Big Money Lean's 10 to 30% a year plus 1 to 3 points, not the tested 52%. The list added 0.2, 1.0 and 6.0 points in 2024, 2025 and 2026, so without 2026 it could be luck.
+  years:
+    2024: 6.0
+    2025: 55.6
+    2026: 110.7
+crypto-flow-book-v2-ban:
+  name: Flow Book v2, risky coins out
+  round: 21
+  review: HOLDS
+  what: The same trades as Flow Book v2, but it never buys a coin that is very expensive to borrow or has a big batch of new coins about to be released.
+  warning: Plan on 25 to 30% a year, as for Flow Book v2, plus about 2 points, not the tested 52%. On some days the list removes nothing and both accounts hold the same coins.
+  years:
+    2024: 59.1
+    2025: 63.2
+    2026: 33.2
+crypto-winner-picker-ban:
+  name: Winner Picker, risky coins out
+  round: 21
+  review: HOLDS
+  what: The same trades as the Winner Picker, but it never buys a coin that is very expensive to borrow or has a big batch of new coins about to be released.
+  warning: Plan on at most 26% a year, as for the Winner Picker, plus 1 to 2 points, not the tested 39.5%. All of the list's gain came from coin releases; the borrowing part added nothing here.
+  years:
+    2024: 11.4
+    2025: 45.8
+    2026: 65.5
+us-pump-echo:
+  name: Pump Echo (long shot, 176-day test)
+  round: 21
+  review: HOLDS
+  what: Bets on tomorrow's average US petrol and diesel price at Kalshi, a US betting exchange. People there lean too hard on yesterday's move, so it takes the other side when the price is wrong by more than the fee, five times a day, and holds to the result.
+  warning: A long shot. The 81.4% is the total of 176 days (July to December 2026), not a yearly return, on the same months where the idea was found. Sized the way it can really trade, the same days gave 62%, and 40% with worse prices and double fees. Plan on about 10 dollars a day on 5,000, and more money does not help, because the rule can stake only about 250 dollars a day. Not checked if you may open a Kalshi account from Indonesia.
+  years:
+    2026: 81.4
+crypto-lean-okx:
+  name: Big Money Lean, OKX coins
+  round: 21
+  review: HOLDS
+  what: Each day, follows the biggest traders on Gate where they lean against the crowd, only in coins that OKX also lists. Half in coins they buy, half in coins they sell.
+  warning: Plan on 9 to 27% a year, not the tested 65%. Without LAB, PIPPIN and BEAT it made 26.7% a year, without its best 10 coins 9.4%. It is the same bet as Big Money Lean and not proven better.
+  years:
+    2025: 48.0
+    2026: 82.0
+crypto-calm-bulls:
+  name: Calm in Bulls
+  round: 21
+  review: HOLDS
+  what: While bitcoin is above its 200-day average, buys the calmest coins and shorts the wildest for 28 days. Otherwise it waits in cash.
+  warning: Plan on about 5% a year, not the tested 12%. 2024 and 2025 made nearly all of it, and the bitcoin rule was found after seeing those years. It holds nothing until bitcoin is back above its average.
+  years:
+    2022: 2.8
+    2023: -1.6
+    2024: 40.4
+    2025: 21.8
+    2026: 2.8
+us-filing-drift-fast:
+  name: Filing Drift, first auction
+  round: 21
+  review: HOLDS
+  what: Buys the same small US companies as Filing Drift, but at the first open or close after the report comes out instead of a day later. Twenty at most, each for a month.
+  warning: Plan on about 20% a year, not 27%. The test shown is a blend of five versions; the account trades the simplest one. If the opening price costs three times the usual spread, the gain from buying sooner is gone. Same stocks as Filing Drift, so not a second bet.
+  years: {2016: 43, 2017: 27, 2018: 13, 2019: 8, 2020: -7, 2021: 11, 2022: 34, 2023: 42, 2024: 39, 2025: 50, 2026: 48}
+us-filing-drift-fast-hedged:
+  name: Filing Drift, first auction, IWM hedge
+  round: 21
+  review: HOLDS
+  what: The same stocks, plus a bet against the small-company index (IWM) while small companies trail the S&P 500, so a falling market hurts less.
+  warning: Plan on 15 to 20% a year. The 8% worst fall in the review was lucky; expect 10 to 20%, and the account stops at 25%. Needs a broker that lets you short IWM. Same stocks as Filing Drift, so not a second bet.
+  years: {2016: 16, 2017: 16, 2018: -10, 2019: 14, 2020: 27, 2021: 5, 2022: 29, 2023: 25, 2024: 27, 2025: 49, 2026: 50}
+crypto-reopen-fade:
+  name: Reopen Fade
+  round: 21
+  review: HOLDS
+  what: Shorts a coin for one or two weeks after an exchange says its token swap, move or new network is finished, with Bitcoin and Ether bought against it.
+  warning: A long shot on few trades, about 20 a year. Plan on 8 to 12% a year, because 2025 alone made most of the money. There is no stop on a single trade, and one coin once cost 43% in a week.
+  years: {2022: 6.4, 2023: 9.2, 2024: 19.8, 2025: 140.5, 2026: 0.1}
+idx-nine-do-not-hold:
+  name: Nine IDX Books, do-not-hold list
+  round: 21
+  review: HOLDS
+  what: Holds what nine of our Indonesian stock strategies want, in one account. It skips stocks whose directors just sold, and stocks that recently joined or left the LQ45 or IDX30 index.
+  warning: A long shot. Plan on 20 to 25% in a normal year, not the tested 47%, because 2025 alone made 178%. The list added about 4 points a year in the test, mostly in 2026 and much of it from one five-stock book. One of its warning signs, the letter E, was dropped by the exchange in November 2026, so expect about 3. Compare it with Nine IDX Books.
+  years:
+    2022: 26.9
+    2023: 20.8
+    2024: 30.1
+    2025: 178.1
+    2026: 20.5
+idx-nine-books:
+  name: Nine IDX Books
+  round: 21
+  review: HOLDS
+  what: Holds what nine of our Indonesian stock strategies want, in one account, with nothing left out. It is here to show whether the do-not-hold list helps.
+  warning: Plan on about 20% in a normal year, not the tested 43%, because 2025 alone made 175.5%. These are the same bets as the nine separate accounts, so do not count it as something new.
+  years:
+    2022: 25.3
+    2023: 20.8
+    2024: 26.0
+    2025: 175.5
+    2026: 10.7

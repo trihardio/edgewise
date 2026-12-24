@@ -1,0 +1,19 @@
+Vote Book money at work by market state fifth {1: 0.45, 2: 0.68, 3: 0.8, 4: 0.89, 5: 0.93} fast book {1: 0.45, 2: 0.66, 3: 0.82, 4: 0.92, 5: 0.94}
+fast vote book                                37.3% Sh 1.98 xSh 1.72 DD 19.6 | same risk  34.2% DD 17.9 | halves xSh +0.05 -0.88 -0.59 -0.04 | +25 +64 +22 +17 +11 +45 +0 +9 +10 +10 +243 -5 +25 +6 +272 +57
+   without 2025 28.4 without 2021 and 2025 19.6 Vote Book 23.5
+   Rp 1 bn                                    37.1% Sh 1.96 xSh 1.70 DD 20.3
+   one session late                           34.8% Sh 1.86 xSh 1.60 DD 23.5
+   2x costs                                   25.9% Sh 1.46 xSh 1.20 DD 30.2
+   no interest                                35.1% Sh 1.88 xSh 1.62 DD 20.2
+   sells 10% of a day, impact .5              36.2% Sh 1.93 xSh 1.67 DD 19.8
+fast, up-day clock                            37.9% Sh 2.07 xSh 1.80 DD 20.6 | same risk  39.1% DD 21.3 | halves xSh +0.01 +0.05 +0.06 +0.20
+Vote Book + fast x 0.5 with idle money only   43.4% Sh 2.22 xSh 1.97 DD 21.6 | same risk  39.3% DD 19.3 | halves xSh -0.03 -0.12 -0.02 -0.06 | +31 +99 +17 +8 +0 +65 +23 +13 +21 +15 +265 +17 +21 +28 +320 +8
+   with the up-day clock                      43.9% Sh 2.31 xSh 2.04 DD 21.1 | same risk  40.9% DD 19.7 | halves xSh +0.03 -0.02 +0.04 +0.02
+   2x costs                                   29.6% Sh 1.62 xSh 1.36 DD 35.1 | same risk  27.1% DD 31.3 | halves xSh -0.07 -0.16 -0.06 -0.10
+Vote Book + fast x 1.0 with idle money only   41.7% Sh 2.10 xSh 1.85 DD 25.1 | same risk  36.9% DD 21.9 | halves xSh -0.11 -0.16 -0.15 -0.28 | +30 +99 +17 +7 -3 +65 +23 +14 +18 +12 +265 +14 +19 +21 +322 +4
+   with the up-day clock                      42.4% Sh 2.19 xSh 1.94 DD 23.8 | same risk  38.6% DD 21.4 | halves xSh -0.03 -0.04 -0.08 -0.21
+   2x costs                                   27.2% Sh 1.47 xSh 1.22 DD 40.1 | same risk  24.4% DD 35.1 | halves xSh -0.17 -0.24 -0.18 -0.37
+75/25 with the clock                          42.6% Sh 2.53 xSh 2.23 DD 17.8 | same risk  45.0% DD 18.7 | halves xSh +0.17 +0.09 +0.08 +0.46 | +28 +87 +18 +12 +2 +66 +19 +14 +23 +16 +241 +9 +19 +25 +291 +27
+Vote Book with the clock                      40.9% Sh 2.39 xSh 2.10 DD 17.6 | same risk  42.2% DD 18.1 | halves xSh +0.03 +0.12 +0.10 +0.06 | +28 +94 +17 +8 -3 +68 +21 +10 +24 +16 +219 +18 +19 +31 +257 +14
+fast, best 10 voters (what the random runs copy)  35.6% Sh 1.87 xSh 1.62 DD 21.7
+random names from the same lists: a year, Sharpe over bills, fall, joined Sharpe: mean [28.75  1.4  24.05  2.02] best [33.79  1.67 30.04  2.09]

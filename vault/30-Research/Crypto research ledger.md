@@ -431,3 +431,6 @@ Every survivor and all 162 dropped ideas are listed by lab in [[2026-12-22 Strat
 
 ## Round 20 (2026-12-24)
 Survivors with the reviewer's numbers: [[2026-12-23 Strategies round 20]]. All 216 dropped ideas by lab: [[2026-12-24 Round 20 dropped ideas]]; read that list before testing a new idea.
+
+## Round 21 (2026-12-24)
+Survivors with the reviewer's numbers: [[2026-12-24 Strategies round 21]]. All 166 dropped ideas by lab: [[2026-12-24 Round 21 dropped ideas]]; read that list before testing a new idea.

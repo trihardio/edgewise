@@ -7,16 +7,17 @@ in words a friend would understand.
 
 ## Where it stands (2026-12-24)
 - The machine is built: data, backtests, screeners, briefs, bots, paper trading, a web and desktop app. **The edge is the bottleneck.**
-- **Rounds 19 and 20 put 43 reviewed strategies on paper** (25 and 18), each on its own account (`src/lemma/forwardtest/round19.py` and `round20.py`, D-220,
-  D-234). What matters now is whether they earn there. Compare them with the reviewer's numbers in `vault/30-Research/2026-12-22 Strategies round 19.md`
-  and `2026-12-23 Strategies round 20.md`.
+- **Rounds 19, 20 and 21 put 57 accounts on paper** (25, 18 and 14), one for each strategy (`src/lemma/forwardtest/round19.py`, `round20.py` and `round21.py`,
+  D-220, D-234, D-241). What matters now is whether they earn there. Compare them with the reviewer's numbers in `vault/30-Research/2026-12-22 Strategies round 19.md`,
+  `2026-12-23 Strategies round 20.md` and `2026-12-24 Strategies round 21.md`.
 - The older paper accounts are down: crypto -4.7%, IDX -5.8% over about 300 closed trades. IDX lost on setups its own strategies had
   refused, crypto on fees.
 - Dated work: evening of 30 December 2026 (Quarter Opener decides), 1 January 2027 (IDX price limits, two yearly picks), 11 January (Taiwan Sales decides),
-  31 March 2027 (refit the ML models), July 2027 (Big Money Lean picks again). See `scripts/research/round19/STATE.md` and `round20/STATE.md`.
+  before March 2027 (build the Report Vote Book), 31 March 2027 (refit the ML models), 1 July 2027 (Big Money Lean picks again, and the venues of its OKX
+  version), last days of December 2027 (Auction Clock, Crowd Clock, Calm in Bulls and the IDX do-not-hold list pick for 2028). See the `STATE.md` of `scripts/research/round19/`, `round20/` and `round21/`.
 - Newer state: `vault/00-System/Start Here.md`.
 
-## What 20 rounds taught
+## What 21 rounds taught
 Lessons, not bans. Rassam wants strategy work free (D-221): no caps on ideas, versions, parameters or subagents, and no win-rate or R:R bar.
 Retry a dead idea when something is really different: new data, a new use, a new market.
 - **Regime beats entry.** The same IDX breakout earns when most stocks are rising and loses when few are. Decide when to be in
@@ -28,6 +29,9 @@ Retry a dead idea when something is really different: new data, a new use, a new
 - **Resting orders fill on the losers** and miss the trades that run.
 - **Today's lists flatter.** Use the coins and stocks that existed on that date, dead ones included.
 - **Big searches find luck.** Count independent days or events, not trades: one 87% win rate came from 8 days.
+- **A list of what not to hold beats another entry rule.** Dropping coins that are dear to borrow or about to release supply, and IDX stocks whose directors just sold,
+  improved books that already ran, by about 1 to 3 points a year.
+- **The start day is a hidden setting.** Average a rule that acts every few days over all its possible start days; one "gain" of 2 points was only that.
 - Leverage and sizing are worth using, but compare at equal risk, and compare quiet strategies with Treasury bills.
 
 ## Ground rules: what makes a result true
@@ -36,7 +40,7 @@ A backtest that breaks one of these is wrong, however good it looks.
 2. Fees, slippage, funding, IDX lots, ticks and price-limit locks are charged.
 3. Report the number of versions tried, the years that chose the winner, and the years that did not.
 4. Check a new data source by year before trusting it: flat bars, zero prices, jumps, missing names.
-5. Someone who did not build it rebuilds a claim before it goes on paper. Of round 19's 28 claims, 9 came out weaker and 1 broke; of round 20's 25, 11 and 2.
+5. Someone who did not build it rebuilds a claim before it goes on paper. Of round 19's 28 claims, 9 came out weaker and 1 broke; of round 20's 25, 11 and 2; of round 21's 27, 5 and 0.
 
 Tell Rassam the plain result, good or bad, with the number. Never call something profitable because a backtest says so.
 When a round finds nothing, say what changes next; "nothing passed" alone does not help him.

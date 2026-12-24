@@ -1,0 +1,9 @@
+{
+ "about": "The coin do-not-hold list each year trades. borrow: OKX loan rate a year, daily mean, over which a coin is not held long (2.0 = 200%). days, jump: a DefiLlama schedule that adds more than this share to the unlocked supply in so many days. Every January the ready list with the highest t of its gain over five coin books on all earlier years: scripts/research/round21/wire_coin_ban.py. 2024 to 2026 are the lab's picks, which the reviewer's figures use. 2027 is the same choice on data to 2026-12-21; the reviewer's own four lists on his three books give the same list for 2027 (t 5.22, next 5.08).",
+ "picks": {
+  "2024": {"borrow": 1.0, "days": 60, "jump": 0.10},
+  "2025": {"borrow": 2.0, "days": 30, "jump": 0.10},
+  "2026": {"borrow": 1.0, "days": 60, "jump": 0.10},
+  "2027": {"borrow": 1.0, "days": 60, "jump": 0.10}
+ }
+}

@@ -1,0 +1,74 @@
+up days 0.35 monthly change c dict_values([nan, 28.0, 4.0, -49.0, 26.0, -3.0, 35.0, -25.0, -68.0, -15.0])
+NO, quote 12-65c, hour 14          bets  641 days 239 -17.6c a bet, -22.1% of cost, day t -3.5 | by month {3: -3.9, 4: -101.1, 5: -2.9, 6: -1.7, 7: -1.0, 8: -0.1, 9: -4.5, 10: 3.0, 11: 0.7, 12: -1.3}
+   after a rise                    bets  306 days  86 -30.6c a bet, -37.1% of cost, day t -3.3 | by month {4: -84.9, 5: -10.1, 6: 0.8, 7: -1.7, 8: 1.2, 9: -3.9, 10: 2.6, 12: 2.2}
+   after a fall                    bets  321 days 151 -4.1c a bet, -5.4% of cost, day t -1.0 | by month {3: -3.9, 4: -10.2, 5: 7.2, 6: -2.6, 7: 0.5, 8: -1.3, 9: -0.6, 10: 0.4, 11: 0.7, 12: -3.5}
+YES, quote 35-88c, hour 14         bets  649 days 227 -22.6c a bet, -28.7% of cost, day t -5.8 | by month {3: -3.9, 4: -69.8, 5: -27.9, 6: -14.6, 7: -17.0, 8: -3.5, 9: -0.2, 10: -6.7, 11: -0.7, 12: -2.3}
+NO, quote 12-65c, hour 16          bets  452 days 243 -2.3c a bet, -3.1% of cost, day t -0.7 | by month {3: -2.1, 4: -20.5, 5: 3.5, 6: 4.0, 7: 6.2, 8: -2.0, 9: 1.7, 10: 3.5, 11: -3.0, 12: -1.5}
+   after a rise                    bets  194 days  84 -7.8c a bet, -10.3% of cost, day t -1.3 | by month {3: -0.5, 4: -21.4, 5: -3.8, 6: 0.8, 7: 3.3, 8: 0.7, 9: 1.4, 10: 2.1, 12: 2.2}
+   after a fall                    bets  246 days 154 +1.6c a bet, +2.2% of cost, day t +0.5 | by month {3: -0.8, 4: 0.1, 5: 7.3, 6: 3.2, 7: 1.8, 8: -2.8, 9: 0.2, 10: 1.4, 11: -3.0, 12: -3.6}
+YES, quote 35-88c, hour 16         bets  451 days 220 -16.4c a bet, -22.4% of cost, day t -5.4 | by month {3: -1.3, 4: -24.3, 5: -12.8, 6: -6.3, 7: -11.6, 8: -1.5, 9: -3.0, 10: -6.7, 11: -3.6, 12: -2.7}
+NO, quote 12-65c, hour 18          bets  389 days 223 -0.5c a bet, -0.6% of cost, day t -0.2 | by month {3: -1.6, 4: -6.4, 5: -0.5, 6: 3.0, 7: 5.2, 8: -2.6, 9: -2.2, 10: 3.9, 11: -2.0, 12: 1.5}
+   after a rise                    bets  171 days  83 -3.3c a bet, -4.6% of cost, day t -0.7 | by month {4: -7.0, 5: -3.4, 6: 0.3, 7: 1.4, 8: 0.6, 9: -1.8, 10: 2.2, 12: 2.0}
+   after a fall                    bets  205 days 135 +1.3c a bet, +1.8% of cost, day t +0.4 | by month {3: -0.7, 4: -0.6, 5: 2.9, 6: 2.7, 7: 2.8, 8: -3.3, 9: -0.4, 10: 1.8, 11: -2.0, 12: -0.5}
+YES, quote 35-88c, hour 18         bets  366 days 205 -14.8c a bet, -20.4% of cost, day t -4.6 | by month {3: -0.7, 4: -18.9, 5: -10.7, 6: -6.2, 7: -8.5, 8: 1.0, 9: -1.7, 10: -6.0, 11: -1.0, 12: -1.6}
+NO, quote 12-65c, hour 20          bets  368 days 221 -1.4c a bet, -2.0% of cost, day t -0.5 | by month {3: -1.8, 4: -6.7, 5: -4.7, 6: 5.1, 7: 5.1, 8: -3.6, 9: -2.0, 10: 3.9, 11: -2.0, 12: 1.6}
+   after a rise                    bets  158 days  80 -4.2c a bet, -5.9% of cost, day t -0.9 | by month {4: -6.0, 5: -4.7, 6: 0.9, 7: 1.6, 8: -0.2, 9: -1.5, 10: 2.6, 12: 0.7}
+   after a fall                    bets  199 days 136 +0.2c a bet, +0.2% of cost, day t +0.0 | by month {3: -1.1, 4: -1.7, 5: 0.1, 6: 4.2, 7: 2.7, 8: -3.5, 9: -0.5, 10: 1.2, 11: -2.0, 12: 0.8}
+YES, quote 35-88c, hour 20         bets  344 days 199 -8.2c a bet, -11.7% of cost, day t -2.6 | by month {3: 0.2, 4: -11.2, 5: -5.4, 6: -5.2, 7: -7.6, 8: 2.5, 9: 1.3, 10: -1.6, 11: -0.2, 12: -1.0}
+NO, quote 12-65c, hour 22          bets  327 days 215 +2.0c a bet, +2.8% of cost, day t +0.8 | by month {3: -2.8, 4: -3.1, 5: 3.3, 6: 5.5, 7: 4.9, 8: -0.3, 9: 1.2, 10: -1.2, 11: -1.2, 12: 0.4}
+   after a rise                    bets  142 days  79 +1.5c a bet, +2.1% of cost, day t +0.4 | by month {3: -0.7, 4: -6.9, 5: 2.0, 6: 0.8, 7: 1.8, 8: 2.0, 9: 1.5, 10: 1.0, 12: 0.6}
+   after a fall                    bets  175 days 131 +1.8c a bet, +2.6% of cost, day t +0.5 | by month {3: -1.7, 4: 2.7, 5: 1.3, 6: 4.7, 7: 2.5, 8: -2.3, 9: -0.3, 10: -2.2, 11: -1.2, 12: -0.2}
+YES, quote 35-88c, hour 22         bets  306 days 193 -12.0c a bet, -16.9% of cost, day t -3.5 | by month {3: 0.4, 4: -13.5, 5: -12.2, 6: -4.7, 7: -7.8, 8: -0.2, 9: -1.1, 10: 2.6, 11: -0.2, 12: 0.2}
+NO, quote 12-65c, hour 0           bets  288 days 197 +2.3c a bet, +3.3% of cost, day t +0.9 | by month {3: -2.7, 4: -2.4, 5: 3.8, 6: 3.9, 7: 4.8, 8: 0.9, 9: 2.3, 10: -2.5, 11: -2.3, 12: 0.8}
+   after a rise                    bets  120 days  73 +5.1c a bet, +7.2% of cost, day t +1.3 | by month {4: -4.7, 5: 1.9, 6: 0.8, 7: 1.9, 8: 2.2, 9: 2.3, 10: 1.2, 12: 0.5}
+   after a fall                    bets  160 days 120 -0.0c a bet, -0.1% of cost, day t -0.0 | by month {3: -1.8, 4: 1.3, 5: 1.8, 6: 3.1, 7: 2.4, 8: -1.2, 10: -3.7, 11: -2.3, 12: 0.3}
+YES, quote 35-88c, hour 0          bets  275 days 182 -11.0c a bet, -15.7% of cost, day t -3.1 | by month {3: 0.2, 4: -9.3, 5: -11.4, 6: -3.5, 7: -7.8, 8: -0.1, 9: -2.1, 10: 2.4, 11: 1.5, 12: -0.1}
+NO, quote 12-65c, hour 2           bets  279 days 197 +2.4c a bet, +3.3% of cost, day t +0.9 | by month {3: -2.5, 4: -1.3, 5: 1.4, 6: 2.8, 7: 5.7, 8: -0.3, 9: 2.0, 10: -0.2, 11: -1.0, 12: -0.1}
+   after a rise                    bets  116 days  72 +6.8c a bet, +9.5% of cost, day t +1.8 | by month {4: -1.9, 5: 1.9, 6: 0.3, 7: 3.3, 8: 1.1, 9: 1.8, 10: 1.2, 12: 0.2}
+   after a fall                    bets  157 days 120 -1.2c a bet, -1.7% of cost, day t -0.4 | by month {3: -2.0, 4: 0.1, 5: -0.5, 6: 2.5, 7: 1.8, 8: -1.4, 9: 0.2, 10: -1.4, 11: -1.0, 12: -0.2}
+YES, quote 35-88c, hour 2          bets  246 days 171 -11.7c a bet, -16.5% of cost, day t -3.4 | by month {3: 0.4, 4: -6.7, 5: -8.3, 6: -5.2, 7: -6.8, 8: -1.8, 9: -2.3, 10: 2.9, 11: 0.4, 12: -1.3}
+hour 16 quote: loss 0.3077 against quote 0.3095, model alone 0.5471; weights [ 1.09 -0.32]
+   edge 0.02                       bets  254 days 133 +1.4c a bet, +2.1% of cost, day t +0.4 | by month {7: 5.5, 8: -0.5, 9: -1.7, 10: 4.3, 11: -2.7, 12: -1.4}
+   edge 0.05                       bets  110 days  85 +2.3c a bet, +3.6% of cost, day t +0.5 | by month {7: 3.5, 8: -0.7, 9: -1.7, 10: 1.8, 11: -1.7, 12: 1.3}
+hour 16 quote+model: loss 0.3115 against quote 0.3095, model alone 0.5471; weights [ 1.08  0.03 -0.32]
+   edge 0.02                       bets  243 days 122 +0.5c a bet, +0.9% of cost, day t +0.2 | by month {7: 5.1, 8: -0.9, 9: -1.4, 10: 2.5, 11: -2.6, 12: -1.4}
+   edge 0.05                       bets  117 days  77 +1.2c a bet, +2.1% of cost, day t +0.2 | by month {7: 4.4, 8: -1.6, 9: -2.2, 10: 1.5, 11: -1.7, 12: 0.9}
+hour 16 quote+model+last move: loss 0.3100 against quote 0.3095, model alone 0.5471; weights [ 1.11  0.   -0.17 -0.34]
+   edge 0.02                       bets  218 days 102 +0.6c a bet, +0.9% of cost, day t +0.2 | by month {7: 1.7, 8: -1.0, 9: 1.6, 10: 0.6, 11: -2.3, 12: 0.7}
+   edge 0.05                       bets  106 days  54 +7.6c a bet, +13.7% of cost, day t +1.3 | by month {7: 2.1, 8: 0.3, 9: 1.6, 10: 2.2, 11: 0.3, 12: 1.5}
+hour 18 quote: loss 0.2801 against quote 0.2801, model alone 0.5933; weights [ 1.14 -0.25]
+   edge 0.02                       bets  205 days 129 +0.6c a bet, +0.8% of cost, day t +0.2 | by month {7: 5.4, 8: -2.5, 9: -3.7, 10: 3.9, 11: -2.4, 12: 0.5}
+   edge 0.05                       bets   78 days  60 -1.7c a bet, -2.4% of cost, day t -0.3 | by month {7: 5.0, 8: -3.0, 9: -2.3, 10: 0.3, 11: -1.3}
+hour 18 quote+model: loss 0.2822 against quote 0.2801, model alone 0.5933; weights [ 1.18 -0.08 -0.26]
+   edge 0.02                       bets  222 days 126 -0.6c a bet, -0.9% of cost, day t -0.2 | by month {7: 3.7, 8: -3.2, 9: -4.0, 10: 4.1, 11: -2.8, 12: 0.7}
+   edge 0.05                       bets  105 days  73 -1.3c a bet, -1.9% of cost, day t -0.3 | by month {7: 3.8, 8: -3.8, 9: -2.2, 10: 4.0, 11: -3.6, 12: 0.5}
+hour 18 quote+model+last move: loss 0.2784 against quote 0.2801, model alone 0.5933; weights [ 1.21 -0.11 -0.17 -0.27]
+   edge 0.02                       bets  217 days 118 +1.1c a bet, +1.5% of cost, day t +0.3 | by month {7: 3.9, 8: -2.1, 9: -2.8, 10: 5.7, 11: -3.5, 12: 1.2}
+   edge 0.05                       bets   98 days  64 +2.5c a bet, +3.9% of cost, day t +0.5 | by month {7: 2.6, 8: -3.5, 9: -0.9, 10: 2.7, 11: 0.6, 12: 1.1}
+hour 22 quote: loss 0.2328 against quote 0.2395, model alone 0.6506; weights [ 1.37 -0.16]
+   edge 0.02                       bets  228 days 128 +3.4c a bet, +4.0% of cost, day t +1.7 | by month {7: 3.2, 8: 2.2, 9: 1.5, 10: 0.9, 11: -1.8, 12: 1.7}
+   edge 0.05                       bets  111 days  94 +5.3c a bet, +6.8% of cost, day t +1.6 | by month {7: 2.3, 8: 1.3, 9: 3.4, 10: -0.7, 11: -1.6, 12: 1.1}
+hour 22 quote+model: loss 0.2336 against quote 0.2395, model alone 0.6506; weights [ 1.37  0.01 -0.16]
+   edge 0.02                       bets  224 days 128 +2.2c a bet, +2.7% of cost, day t +1.1 | by month {7: 2.5, 8: 1.0, 9: 1.4, 10: 0.3, 11: -1.8, 12: 1.7}
+   edge 0.05                       bets  113 days  94 +4.4c a bet, +5.6% of cost, day t +1.3 | by month {7: 1.6, 8: 1.5, 9: 2.9, 10: -0.7, 11: -1.6, 12: 1.1}
+hour 22 quote+model+last move: loss 0.2159 against quote 0.2395, model alone 0.6506; weights [ 1.47 -0.07 -0.43 -0.22]
+   edge 0.02                       bets  267 days 129 +7.0c a bet, +8.6% of cost, day t +3.7 | by month {7: 4.3, 8: 3.4, 9: 2.8, 10: 4.7, 11: 1.3, 12: 2.0}
+   edge 0.05                       bets  129 days  93 +12.6c a bet, +17.3% of cost, day t +4.4 | by month {7: 3.3, 8: 3.0, 9: 4.1, 10: 2.5, 11: 2.1, 12: 1.2}
+hour 0 quote: loss 0.2416 against quote 0.2446, model alone 0.6719; weights [ 1.26 -0.23]
+   edge 0.02                       bets  198 days 122 +1.6c a bet, +2.1% of cost, day t +0.6 | by month {7: 4.2, 8: 0.1, 9: 1.6, 10: -1.0, 11: -1.9, 12: 0.3}
+   edge 0.05                       bets  117 days  96 +3.8c a bet, +5.2% of cost, day t +1.0 | by month {7: 3.6, 8: 1.9, 9: 2.9, 10: -3.1, 11: -1.2, 12: 0.4}
+hour 0 quote+model: loss 0.2444 against quote 0.2446, model alone 0.6719; weights [ 1.24  0.07 -0.21]
+   edge 0.02                       bets  206 days 123 +1.5c a bet, +1.9% of cost, day t +0.6 | by month {7: 2.8, 8: 0.9, 9: 2.3, 10: -1.6, 11: -1.4, 12: 0.0}
+   edge 0.05                       bets  122 days  91 +2.8c a bet, +3.9% of cost, day t +0.8 | by month {7: 3.1, 8: 1.8, 9: 1.6, 10: -3.0, 11: -0.6, 12: 0.4}
+hour 0 quote+model+last move: loss 0.2270 against quote 0.2446, model alone 0.6719; weights [ 1.32 -0.   -0.4  -0.28]
+   edge 0.02                       bets  231 days 130 +5.3c a bet, +6.9% of cost, day t +2.3 | by month {7: 4.9, 8: 2.8, 9: 2.5, 10: 0.5, 11: 1.0, 12: 0.5}
+   edge 0.05                       bets  128 days  85 +9.2c a bet, +13.3% of cost, day t +2.6 | by month {7: 4.6, 8: 4.5, 9: 3.3, 10: -2.3, 11: 1.2, 12: 0.5}
+hour 2 quote: loss 0.2137 against quote 0.2219, model alone 0.6777; weights [ 1.34 -0.26]
+   edge 0.02                       bets  170 days 115 +3.6c a bet, +4.5% of cost, day t +1.3 | by month {7: 3.9, 8: 0.2, 9: 2.3, 10: 1.1, 11: -1.3, 12: -0.1}
+   edge 0.05                       bets  102 days  87 +3.6c a bet, +4.7% of cost, day t +1.0 | by month {7: 1.9, 8: 1.0, 9: 0.9, 10: 1.0, 11: -0.7, 12: -0.4}
+hour 2 quote+model: loss 0.2180 against quote 0.2219, model alone 0.6777; weights [ 1.32  0.08 -0.25]
+   edge 0.02                       bets  185 days 118 +0.8c a bet, +1.0% of cost, day t +0.3 | by month {7: 1.0, 8: 0.7, 9: 0.9, 10: 0.3, 11: -1.3, 12: -0.1}
+   edge 0.05                       bets  110 days  84 +2.5c a bet, +3.5% of cost, day t +0.6 | by month {7: 2.2, 8: 1.6, 9: 0.3, 10: 0.2, 11: -0.2, 12: -1.3}
+hour 2 quote+model+last move: loss 0.2037 against quote 0.2219, model alone 0.6777; weights [ 1.39  0.03 -0.38 -0.29]
+   edge 0.02                       bets  213 days 121 +5.4c a bet, +7.0% of cost, day t +2.3 | by month {7: 3.5, 8: 2.7, 9: 1.5, 10: 4.7, 11: 0.5, 12: -1.3}
+   edge 0.05                       bets  119 days  82 +5.3c a bet, +7.7% of cost, day t +1.4 | by month {7: 2.7, 8: 1.6, 9: 1.5, 10: 1.1, 11: 0.3, 12: -0.9}

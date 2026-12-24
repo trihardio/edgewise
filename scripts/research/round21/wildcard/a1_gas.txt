@@ -1,0 +1,69 @@
+heavy: note from the round 21 lead (2026-12-24): read the new "Deadline" section at the end of scripts/research/round21/BRIEF.md. Labs hand in by 11:00 local time, start nothing new from 10:15.
+heavy: keep each job under about 1 GB (float32, work through a grid in chunks, one symbol at a time). Above 2 GB this 8 GB Mac swaps and all 17 labs crawl.
+heavy: a rule that acts weekly or monthly must be run on every possible start day; report the average, not the best (a claim broke on this today).
+heavy: wildcard, hourly_miner, index_options, physical_weekly, reachable_asia, coin_calendar, calendar_money: if your prompt does not say "swarm run", your lab has another owner. Stop your jobs and answer "moved to the swarm run".
+heavy: 2 jobs are running, waiting for a turn
+states {'CA': 68, 'FL': 67, 'IL': 63, 'MI': 48, 'OH': 56, 'TX': 68}
+12 h | national n 209 days 209 last move -0.292 (t -2.2), implied +0.278 (t +1.8) | diesel n 107 days 107 last move +0.138 (t +2.0), implied -0.007 (t -0.1) | states n 59 days 38 last move -0.186 (t -0.7), implied +0.936 (t +1.5)
+   national, quote only                  bets  445 days 196  +5.0c a bet  +8.3% t +2.1 by month {5: 1.2, 6: 6.0, 7: 11.0, 8: -1.0, 9: 0.4, 10: 6.2, 11: -2.0, 12: 0.2} yes +nan no +5.0
+   national, quote + last move           bets  433 days 188  +4.9c a bet  +8.1% t +2.0 by month {5: 1.2, 6: 6.0, 7: 11.0, 8: -1.7, 9: -0.3, 10: 3.7, 11: -0.2, 12: 1.7} yes +nan no +4.9
+   diesel, quote only                    bets  219 days  93  -7.4c a bet -11.2% t -2.1 by month {8: -0.6, 9: -12.2, 10: 1.1, 11: 2.0, 12: -6.6} yes +nan no -7.4
+   diesel, quote + last move             bets  182 days  74  -5.4c a bet  -8.0% t -1.3 by month {8: -0.6, 9: -13.8, 10: 1.9, 11: 3.8, 12: -1.0} yes +nan no -5.4
+   states, quote only                    bets   37 days  22  -0.8c a bet  -1.1% t -0.1 by month {9: -2.9, 10: 2.4, 11: 0.3} yes +nan no -0.8
+   states, quote + last move             bets   36 days  23  -3.1c a bet  -4.8% t -0.3 by month {9: -3.8, 10: 2.5, 11: 0.2} yes +nan no -3.1
+ 9 h | national n 210 days 210 last move -0.245 (t -2.6), implied +0.257 (t +2.2) | diesel n 102 days 102 last move +0.071 (t +1.1), implied +0.050 (t +1.0) | states n 80 days 43 last move -0.028 (t -0.3), implied +0.203 (t +1.3)
+   national, quote only                  bets  151 days 121  -4.8c a bet  -5.9% t -1.3 by month {5: -1.6, 6: -1.4, 7: 0.5, 8: -2.0, 9: -2.3, 10: 1.2, 11: -1.6, 12: -0.2} yes +nan no -4.8
+   national, quote + last move           bets  185 days 126  -1.4c a bet  -1.8% t -0.4 by month {5: -1.4, 6: -1.4, 7: -0.5, 8: -0.2, 9: -2.8, 10: 2.3, 11: 1.5, 12: -0.0} yes +3.7 no -2.1
+   diesel, quote only                    bets   57 days  44  +5.2c a bet  +6.3% t +1.0 by month {8: 1.1, 9: -2.9, 10: 0.9, 11: 4.4, 12: -0.5} yes +nan no +5.2
+   diesel, quote + last move             bets   81 days  60  +3.3c a bet  +4.3% t +0.6 by month {8: 1.0, 9: -4.1, 10: 1.5, 11: 3.1, 12: 1.2} yes +13.9 no -4.1
+   states, quote only                    bets    9 days   8 +18.9c a bet +23.4% t +5.9 by month {9: 1.1, 10: 0.6} yes +nan no +18.9
+   states, quote + last move             bets   12 days   8  +6.2c a bet  +8.0% t +0.4 by month {9: -0.7, 10: 1.5} yes +24.3 no +2.6
+ 7 h | national n 213 days 213 last move -0.186 (t -3.6), implied +0.164 (t +2.8) | diesel n 101 days 101 last move +0.039 (t +0.6), implied +0.041 (t +0.9) | states n 89 days 45 last move -0.058 (t -1.4), implied +0.042 (t +0.6)
+   national, quote only                  bets  324 days 183  +3.0c a bet  +4.0% t +1.4 by month {5: -2.5, 6: 5.7, 7: 7.2, 8: -0.2, 9: 0.8, 10: -0.5, 11: -2.0, 12: 1.2} yes +nan no +3.0
+   national, quote + last move           bets  332 days 180  +5.5c a bet  +7.4% t +2.4 by month {5: -1.9, 6: 6.7, 7: 6.9, 8: 0.9, 9: 2.2, 10: 1.6, 11: -0.2, 12: 2.1} yes +12.1 no +5.2
+   diesel, quote only                    bets  178 days  94  +1.0c a bet  +1.3% t +0.3 by month {8: 2.3, 9: -4.8, 10: 1.2, 11: 4.1, 12: -1.1} yes +nan no +1.0
+   diesel, quote + last move             bets  208 days  99  +1.9c a bet  +2.5% t +0.8 by month {8: 0.9, 9: -5.5, 10: 1.5, 11: 5.4, 12: 1.8} yes +10.5 no -0.2
+   states, quote only                    bets   41 days  27  +2.8c a bet  +3.3% t +0.4 by month {9: -0.9, 10: 1.6, 11: 0.4} yes +nan no +2.8
+   states, quote + last move             bets   42 days  28  +9.5c a bet +11.4% t +1.9 by month {9: 1.6, 10: 2.6, 11: -0.3} yes -27.7 no +11.4
+ 5 h | national n 212 days 212 last move -0.123 (t -2.6), implied +0.077 (t +1.4) | diesel n 101 days 101 last move -0.035 (t -1.0), implied +0.020 (t +0.5) | states n 88 days 46 last move -0.110 (t -2.8), implied +0.136 (t +2.3)
+   national, quote only                  bets  347 days 179  +3.1c a bet  +4.5% t +1.4 by month {5: -1.5, 6: 5.0, 7: 7.1, 8: 1.7, 9: 1.9, 10: -1.5, 11: -2.2, 12: 0.2} yes +nan no +3.1
+   national, quote + last move           bets  335 days 178  +5.1c a bet  +7.3% t +2.3 by month {5: -0.9, 6: 4.8, 7: 9.3, 8: 2.5, 9: 2.4, 10: -1.4, 11: -0.3, 12: 0.7} yes +13.0 no +5.0
+   diesel, quote only                    bets  204 days 101  -0.9c a bet  -1.2% t -0.3 by month {8: -0.1, 9: -4.9, 10: -0.5, 11: 4.4, 12: -0.8} yes +nan no -0.9
+   diesel, quote + last move             bets  206 days  94  +0.5c a bet  +0.6% t +0.1 by month {8: -0.0, 9: -5.7, 10: 1.8, 11: 4.7, 12: 0.2} yes +13.0 no -1.0
+   states, quote only                    bets   59 days  25 +10.1c a bet +13.2% t +2.0 by month {9: 2.2, 10: 4.4, 11: -0.6} yes +nan no +10.1
+   states, quote + last move             bets   60 days  27  +7.9c a bet +10.0% t +1.3 by month {9: 2.1, 10: 3.9, 11: -1.4} yes -30.6 no +9.2
+ 3 h | national n 210 days 210 last move -0.089 (t -2.3), implied +0.039 (t +0.9) | diesel n 102 days 102 last move -0.056 (t -1.6), implied +0.038 (t +0.8) | states n 80 days 45 last move -0.162 (t -4.0), implied +0.228 (t +3.4)
+   national, quote only                  bets  283 days 169  +3.4c a bet  +4.5% t +1.6 by month {5: -1.6, 6: 3.1, 7: 7.3, 8: -0.1, 9: 1.5, 10: 0.8, 11: -1.4, 12: 0.2} yes +nan no +3.4
+   national, quote + last move           bets  290 days 168  +5.9c a bet  +7.6% t +3.0 by month {5: -0.4, 6: 4.2, 7: 7.4, 8: 1.0, 9: 1.8, 10: 3.9, 11: 0.1, 12: -0.9} yes +7.3 no +5.8
+   diesel, quote only                    bets  163 days  89  +3.1c a bet  +4.0% t +1.1 by month {8: 1.7, 9: 0.2, 10: 0.4, 11: 3.1, 12: -0.2} yes +nan no +3.1
+   diesel, quote + last move             bets  205 days  98  +5.7c a bet  +7.4% t +2.3 by month {8: 1.4, 9: 1.1, 10: 1.3, 11: 6.2, 12: 1.7} yes +13.0 no +4.3
+   states, quote only                    bets   57 days  31  +5.0c a bet  +5.9% t +1.2 by month {9: 2.5, 10: 0.0, 11: 0.4} yes +nan no +5.0
+   states, quote + last move             bets   62 days  30  +6.3c a bet  +7.8% t +2.0 by month {9: 2.4, 10: 1.9, 11: -0.4} yes -4.3 no +7.2
+petrol {'total': np.float64(36.2), 'cagr': np.float64(89.8), 'sharpe': np.float64(1.86), 'dd': np.float64(13.8)} bets 180 days 117 win 78.3 profit $ 1809 | fair quotes: mean $ -1193 95% $ 2186 chance of the real profit 0.07075 | without the best month -2.4 since October -11.5 | by product $ {'KXAAAGASD': 1809.0} | by side $ {'no': 1500.0, 'yes': 309.0}
+   days 117 day t 1.01 best 5 days share 0.98
+   2c worse fill a side (spread and fee about doubled) {'total': np.float64(17.4), 'cagr': np.float64(39.5), 'sharpe': np.float64(1.05), 'dd': np.float64(17.9)}
+   last moves shuffled between days: total mean 3.1 95% 50.2 real 36.2
+     (12, 0.02) {'total': np.float64(31.9), 'cagr': np.float64(77.6), 'sharpe': np.float64(1.48), 'dd': np.float64(17.5)}
+     (12, 0.05) {'total': np.float64(26.2), 'cagr': np.float64(62.1), 'sharpe': np.float64(1.78), 'dd': np.float64(10.7)}
+     (9, 0.02) {'total': np.float64(1.8), 'cagr': np.float64(3.9), 'sharpe': np.float64(0.28), 'dd': np.float64(17.1)}
+     (9, 0.05) {'total': np.float64(-10.9), 'cagr': np.float64(-30.9), 'sharpe': np.float64(-1.87), 'dd': np.float64(13.8)}
+     (7, 0.02) {'total': np.float64(57.7), 'cagr': np.float64(157.2), 'sharpe': np.float64(3.18), 'dd': np.float64(13.1)}
+     (7, 0.05) {'total': np.float64(63.7), 'cagr': np.float64(179.5), 'sharpe': np.float64(4.14), 'dd': np.float64(5.0)}
+     (5, 0.02) {'total': np.float64(48.8), 'cagr': np.float64(127.9), 'sharpe': np.float64(2.34), 'dd': np.float64(12.9)}
+     (5, 0.05) {'total': np.float64(59.8), 'cagr': np.float64(165.8), 'sharpe': np.float64(3.34), 'dd': np.float64(11.8)}
+     (3, 0.02) {'total': np.float64(97.9), 'cagr': np.float64(311.9), 'sharpe': np.float64(4.0), 'dd': np.float64(11.6)}
+     (3, 0.05) {'total': np.float64(68.2), 'cagr': np.float64(195.8), 'sharpe': np.float64(3.39), 'dd': np.float64(9.9)}
+petrol + diesel {'total': np.float64(143.2), 'cagr': np.float64(531.6), 'sharpe': np.float64(4.61), 'dd': np.float64(10.1)} bets 407 days 164 win 83.3 profit $ 7160 | fair quotes: mean $ -2341 95% $ 2365 chance of the real profit 0.0 | without the best month 74.2 since October 61.8 | by product $ {'KXAAAGASD': 4880.0, 'KXDIESELD': 2280.0} | by side $ {'no': 4321.0, 'yes': 2839.0}
+   days 164 day t 2.92 best 5 days share 0.35
+   2c worse fill a side (spread and fee about doubled) {'total': np.float64(67.7), 'cagr': np.float64(192.3), 'sharpe': np.float64(2.81), 'dd': np.float64(12.4)}
+   last moves shuffled between days: total mean 14.5 95% 63.7 real 143.2
+     (12, 0.02) {'total': np.float64(24.3), 'cagr': np.float64(56.9), 'sharpe': np.float64(1.22), 'dd': np.float64(17.2)}
+     (12, 0.05) {'total': np.float64(19.7), 'cagr': np.float64(45.1), 'sharpe': np.float64(1.41), 'dd': np.float64(10.7)}
+     (9, 0.02) {'total': np.float64(9.6), 'cagr': np.float64(20.9), 'sharpe': np.float64(0.76), 'dd': np.float64(18.4)}
+     (9, 0.05) {'total': np.float64(-6.6), 'cagr': np.float64(-15.6), 'sharpe': np.float64(-0.89), 'dd': np.float64(13.7)}
+     (7, 0.02) {'total': np.float64(67.4), 'cagr': np.float64(191.1), 'sharpe': np.float64(3.17), 'dd': np.float64(9.5)}
+     (7, 0.05) {'total': np.float64(66.4), 'cagr': np.float64(189.4), 'sharpe': np.float64(3.95), 'dd': np.float64(8.9)}
+     (5, 0.02) {'total': np.float64(52.0), 'cagr': np.float64(138.3), 'sharpe': np.float64(2.29), 'dd': np.float64(16.8)}
+     (5, 0.05) {'total': np.float64(58.1), 'cagr': np.float64(160.0), 'sharpe': np.float64(3.12), 'dd': np.float64(12.7)}
+     (3, 0.02) {'total': np.float64(143.2), 'cagr': np.float64(531.6), 'sharpe': np.float64(4.61), 'dd': np.float64(10.1)}
+     (3, 0.05) {'total': np.float64(86.0), 'cagr': np.float64(265.0), 'sharpe': np.float64(3.75), 'dd': np.float64(10.0)}

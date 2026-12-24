@@ -1,0 +1,17 @@
+days with a spread {'CORN': 0.9, 'SOYBEAN': 0.87, 'WHEAT': 0.62, 'REDWHEAT': 0.09, 'SOYMEAL': 0.09, 'SOYOIL': 0.09} vol % a year {'CORN': 10.5, 'SOYBEAN': 8.9, 'WHEAT': 10.3, 'REDWHEAT': 2.6, 'SOYMEAL': 3.2, 'SOYOIL': 2.3} months apart {'CORN': 12.0, 'SOYBEAN': 12.0, 'WHEAT': 12.0, 'REDWHEAT': 2.0, 'SOYMEAL': 2.0, 'SOYOIL': 2.0} jumps {'CORN': 1, 'SOYBEAN': 4, 'WHEAT': 12, 'REDWHEAT': 1, 'SOYMEAL': 0, 'SOYOIL': 0}
+calendar spread: flow blend                    1991 net  0.34  2x  0.13 gross  0.55 | <00  0.60 00s  0.76 10-17 -0.16 18-26  0.00
+calendar spread: insp 4w                       1990 net  0.09  2x -0.25 gross  0.44 | <00  0.25 00s  0.38 10-17 -0.28 18-26 -0.09
+calendar spread: insp 13w                      1990 net  0.36  2x  0.14 gross  0.57 | <00  0.61 00s  0.91 10-17 -0.16 18-26 -0.20
+calendar spread: insp 26w                      1990 net  0.37  2x  0.19 gross  0.55 | <00  0.69 00s  0.87 10-17 -0.07 18-26 -0.33
+calendar spread: sales 13w                     2003 net  0.25  2x  0.02 gross  0.47 | <00   nan 00s  0.54 10-17  0.30 18-26 -0.04
+calendar spread: sales 26w                     2003 net  0.37  2x  0.19 gross  0.55 | <00   nan 00s  0.85 10-17  0.18 18-26  0.18
+calendar spread: shipped 13w                   2003 net  0.09  2x -0.10 gross  0.27 | <00   nan 00s  0.67 10-17 -0.37 18-26  0.04
+calendar spread: owed                          2003 net  0.18  2x -0.04 gross  0.40 | <00   nan 00s  0.30 10-17  0.26 18-26  0.02
+calendar spread: blend all sales               2004 net  0.15  2x -0.07 gross  0.38 | <00   nan 00s  0.57 10-17 -0.05 18-26  0.04
+calendar spread: ships Gulf in_port 4w         1998 net -0.14  2x -0.37 gross  0.09 | <00 -0.36 00s -0.16 10-17 -0.60 18-26  0.34
+calendar spread: barge rate 13w change         2008 net  0.04  2x -0.27 gross  0.34 | <00   nan 00s -0.94 10-17  0.05 18-26  0.21
+calendar spread: insp China 13w                1990 net  0.33  2x  0.14 gross  0.52 | <00  0.47 00s  0.39 10-17  0.38 18-26  0.08
+with the outright version 0.56
+carry: carry against its five years, outright  1992 net  0.17  2x -0.12 gross  0.45 | <00 -0.04 00s  0.21 10-17 -0.35 18-26  0.73
+carry: flow only when carry agrees             1992 net  0.72  2x  0.52 gross  0.91 | <00  0.63 00s  0.68 10-17  0.22 18-26  1.16
+carry: flow only when carry disagrees          1991 net  0.13  2x -0.04 gross  0.29 | <00 -0.16 00s  0.46 10-17  0.20 18-26 -0.17

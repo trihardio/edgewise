@@ -1,0 +1,13 @@
+{
+ "source": "scripts/research/round21/wire_filing_drift_fast.py: the reviewer's January choice of the IWM hedge",
+ "hedge": {
+  "2026": {
+   "share": 1.0,
+   "when": "trail126"
+  },
+  "2027": {
+   "share": 1.0,
+   "when": "trail126"
+  }
+ }
+}

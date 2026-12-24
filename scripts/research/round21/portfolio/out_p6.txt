@@ -1,0 +1,61 @@
+rupiah per dollar 18380
+
+== steady: money {'cr': 35.0, 'id': 26.5, 'us': 38.5} | units % {'flowv': 21.4, 'leanv': 13.6, 'vote': 16.4, 'nthree': 10.1, 'engineA': 9.1, 'fasth': 29.4} | total 1.0 | peak crypto positions per crypto dollar 1.31 | smallest account $ 33200.0
+tested {'yr': 48.9, 'sr': 4.14, 'dd': 7.9, 'wm': -3.3, 'exbest': 34.7, 'years': '+14 +32 +42 +121 +51'}
+in rupiah {'yr': 56.9, 'sr': 4.6, 'dd': 5.9} | 2x costs {'yr': 37.3, 'sr': 3.32, 'dd': 8.9, 'exbest': 24.4}
+against round 20's steady: 44.7% a year; gain +2.9 log points a year (5-95% +0.1 to +5.7), at equal swings +6.6 (+4.0 to +9.3)
+books picked each January, old pool {'yr': 27.7, 'sr': 3.08, 'dd': 7.6, 'wm': -3.5, 'exbest': 15.9, 'years': '-4 +18 +26 +86 +25'} | 2x 19.1
+books picked each January, old+new pool {'yr': 32.7, 'sr': 3.81, 'dd': 6.3, 'wm': -4.0, 'exbest': 21.3, 'years': '+4 +23 +29 +89 +30'} | 2x 22.9
+   tested {'yr': 36.7, 'lo': 22.9, 'hi': 54.0, 'dd': 6.3, 'dd_bad': 11.9, 'wm': -3.2, 'wm_bad': -8.2, 'half': 0.0, 'down': 0.0, 'crash_day': -9.6}
+   plan {'yr': 14.2, 'lo': -1.4, 'hi': 31.6, 'dd': 11.5, 'dd_bad': 27.5, 'wm': -5.3, 'wm_bad': -17.8, 'half': 0.1, 'down': 6.5, 'crash_day': -9.6}
+   half {'yr': 7.1, 'lo': -7.5, 'hi': 23.3, 'dd': 14.4, 'dd_bad': 32.7, 'wm': -5.8, 'wm_bad': -18.1, 'half': 0.2, 'down': 21.2, 'crash_day': -9.6}
+   seeds [{'yr': 14.2, 'dd_bad': 27.7, 'half': 0.0}, {'yr': 14.1, 'dd_bad': 27.6, 'half': 0.1}]
+   crash every 5 years {'yr': 12.6, 'dd_bad': 31.9, 'half': 0.2} | every crash hits stocks too {'yr': 13.6, 'dd_bad': 30.4, 'half': 0.3} | exchange fails 3% a year {'yr': 13.6, 'dd_bad': 29.0, 'half': 0.1}
+   Flow Book earns nothing {'yr': 10.2, 'dd_bad': 29.7, 'half': 0.1}
+   Filing Drift earns cash only {'yr': 11.4, 'dd_bad': 29.5, 'half': 0.1}
+   hedge does nothing (plain book in its place) {'yr': 14.0, 'dd_bad': 34.7, 'half': 0.5} tested {'yr': 50.0, 'sr': 3.87, 'dd': 8.8}
+   leave one out {'flowv': (46.7, 3.67, 9.1), 'leanv': (49.1, 4.02, 7.9), 'vote': (55.1, 3.52, 8.5), 'nthree': (44.4, 4.06, 6.7), 'engineA': (51.2, 4.31, 7.6), 'fasth': (47.8, 2.68, 13.4)}
+   IDX a day earlier, US a day later {'yr': 49.0, 'sr': 4.18, 'dd': 8.1}
+   20 Feb to 31 Mar 2020, points of the account, IDX and US [-5.3, -3.9] | worst-price crypto day -9.6 | one exchange gone -17.5 | rupiah -20% -5.3
+   December 1-21, 2026 -1.3 {'flowv': -1.3, 'leanv': 2.7, 'vote': -3.6, 'nthree': -12.6, 'engineA': 2.9, 'fasth': 0.8}
+   150 random menus of the same shape: median 21% a year, Sharpe 2.38; beaten on return 100%, on Sharpe 100%
+
+== aggressive: money {'cr': 35.6, 'id': 26.3, 'us': 38.1} | units % {'flowv': 43.6, 'leanv': 27.6, 'vote': 16.2, 'nthree': 10.0, 'engineA': 9.0, 'fasth': 29.1} | total 1.36 | peak crypto positions per crypto dollar 2.61 | smallest account $ 33500.0
+tested {'yr': 67.7, 'sr': 3.95, 'dd': 9.7, 'wm': -3.5, 'exbest': 51.2, 'years': '+16 +41 +66 +152 +87'}
+in rupiah {'yr': 76.7, 'sr': 4.28, 'dd': 6.8} | 2x costs {'yr': 51.6, 'sr': 3.21, 'dd': 11.3, 'exbest': 36.9}
+against round 20's aggressive: 61.6% a year; gain +3.7 log points a year (5-95% +0.5 to +6.9), at equal swings +6.3 (+3.1 to +9.6)
+books picked each January, old pool {'yr': 32.7, 'sr': 3.29, 'dd': 8.1, 'wm': -3.7, 'exbest': 21.5, 'years': '-5 +25 +38 +88 +31'} | 2x 21.8
+books picked each January, old+new pool {'yr': 38.0, 'sr': 3.77, 'dd': 6.6, 'wm': -4.1, 'exbest': 26.9, 'years': '+2 +30 +40 +91 +36'} | 2x 25.3
+   tested {'yr': 59.0, 'lo': 37.6, 'hi': 85.4, 'dd': 7.8, 'dd_bad': 12.8, 'wm': -3.9, 'wm_bad': -8.2, 'half': 0.0, 'down': 0.0, 'crash_day': -19.5}
+   plan {'yr': 19.2, 'lo': -3.2, 'hi': 45.1, 'dd': 14.8, 'dd_bad': 37.9, 'wm': -6.8, 'wm_bad': -26.2, 'half': 0.8, 'down': 8.2, 'crash_day': -19.5}
+   half {'yr': 8.5, 'lo': -11.4, 'hi': 31.5, 'dd': 19.3, 'dd_bad': 43.3, 'wm': -7.4, 'wm_bad': -26.2, 'half': 2.0, 'down': 24.3, 'crash_day': -19.5}
+   seeds [{'yr': 19.0, 'dd_bad': 37.6, 'half': 0.7}, {'yr': 18.9, 'dd_bad': 37.8, 'half': 0.5}]
+   crash every 5 years {'yr': 15.9, 'dd_bad': 44.2, 'half': 2.3} | every crash hits stocks too {'yr': 18.4, 'dd_bad': 40.7, 'half': 1.6} | exchange fails 3% a year {'yr': 18.4, 'dd_bad': 38.4, 'half': 0.9}
+   Flow Book earns nothing {'yr': 10.6, 'dd_bad': 40.8, 'half': 1.4}
+   Filing Drift earns cash only {'yr': 16.4, 'dd_bad': 39.6, 'half': 1.2}
+   hedge does nothing (plain book in its place) {'yr': 18.8, 'dd_bad': 44.5, 'half': 2.3} tested {'yr': 69.8, 'sr': 3.79, 'dd': 10.5}
+   leave one out {'flowv': (57.0, 3.17, 17.4), 'leanv': (62.3, 3.97, 9.7), 'vote': (75.3, 3.57, 10.3), 'nthree': (65.6, 3.64, 9.1), 'engineA': (70.8, 4.01, 9.4), 'fasth': (76.5, 3.25, 19.2)}
+   IDX a day earlier, US a day later {'yr': 67.8, 'sr': 3.97, 'dd': 9.8}
+   20 Feb to 31 Mar 2020, points of the account, IDX and US [-5.2, -3.9] | worst-price crypto day -19.5 | one exchange gone -17.8 | rupiah -20% -5.3
+   December 1-21, 2026 -1.1 {'flowv': -1.3, 'leanv': 2.7, 'vote': -3.6, 'nthree': -12.6, 'engineA': 2.9, 'fasth': 0.8}
+   150 random menus of the same shape: median 28% a year, Sharpe 2.40; beaten on return 100%, on Sharpe 98%
+
+== moonshot: money {'cr': 35.6, 'id': 26.3, 'us': 38.1} | units % {'flowv': 49.0, 'leanv': 31.1, 'vote': 16.2, 'nthree': 10.0, 'engineA': 13.6, 'fasth': 43.6} | total 1.64 | peak crypto positions per crypto dollar 2.94 | smallest account $ 33500.0
+tested {'yr': 81.3, 'sr': 3.95, 'dd': 9.5, 'wm': -4.3, 'exbest': 63.0, 'years': '+21 +51 +80 +175 +106'}
+in rupiah {'yr': 91.0, 'sr': 4.26, 'dd': 7.3} | 2x costs {'yr': 61.0, 'sr': 3.19, 'dd': 11.4, 'exbest': 44.9}
+against round 20's moonshot: 76.6% a year; gain +2.6 log points a year (5-95% -3.6 to +8.5), at equal swings +15.5 (+9.1 to +21.8)
+books picked each January, old pool {'yr': 35.0, 'sr': 3.11, 'dd': 9.8, 'wm': -4.7, 'exbest': 23.9, 'years': '-7 +28 +45 +89 +35'} | 2x 22.5
+books picked each January, old+new pool {'yr': 44.0, 'sr': 3.77, 'dd': 8.2, 'wm': -5.4, 'exbest': 33.0, 'years': '+4 +36 +50 +96 +44'} | 2x 28.6
+   tested {'yr': 70.4, 'lo': 44.3, 'hi': 102.8, 'dd': 9.2, 'dd_bad': 14.9, 'wm': -4.6, 'wm_bad': -9.7, 'half': 0.0, 'down': 0.0, 'crash_day': -21.9}
+   plan {'yr': 21.9, 'lo': -4.4, 'hi': 52.3, 'dd': 17.3, 'dd_bad': 43.3, 'wm': -8.0, 'wm_bad': -30.4, 'half': 1.8, 'down': 8.6, 'crash_day': -21.9}
+   half {'yr': 9.2, 'lo': -13.8, 'hi': 35.8, 'dd': 22.3, 'dd_bad': 49.4, 'wm': -8.8, 'wm_bad': -30.3, 'half': 4.6, 'down': 25.9, 'crash_day': -21.9}
+   seeds [{'yr': 21.8, 'dd_bad': 42.8, 'half': 1.7}, {'yr': 21.5, 'dd_bad': 43.3, 'half': 1.8}]
+   crash every 5 years {'yr': 18.0, 'dd_bad': 50.0, 'half': 5.0} | every crash hits stocks too {'yr': 21.0, 'dd_bad': 46.7, 'half': 3.3} | exchange fails 3% a year {'yr': 21.0, 'dd_bad': 43.6, 'half': 2.0}
+   Flow Book earns nothing {'yr': 12.1, 'dd_bad': 46.3, 'half': 3.0}
+   Filing Drift earns cash only {'yr': 17.6, 'dd_bad': 45.9, 'half': 2.8}
+   hedge does nothing (plain book in its place) {'yr': 21.3, 'dd_bad': 52.4, 'half': 6.8} tested {'yr': 83.0, 'sr': 3.72, 'dd': 10.8}
+   leave one out {'flowv': (68.1, 3.18, 20.3), 'leanv': (74.3, 3.96, 9.5), 'vote': (91.1, 3.63, 12.0), 'nthree': (80.3, 3.65, 9.4), 'engineA': (84.6, 4.06, 8.9), 'fasth': (85.8, 3.08, 22.3)}
+   IDX a day earlier, US a day later {'yr': 81.3, 'sr': 3.97, 'dd': 9.7}
+   20 Feb to 31 Mar 2020, points of the account, IDX and US [-5.2, -5.8] | worst-price crypto day -21.9 | one exchange gone -17.8 | rupiah -20% -5.3
+   December 1-21, 2026 -0.8 {'flowv': -1.3, 'leanv': 2.7, 'vote': -3.6, 'nthree': -12.6, 'engineA': 2.9, 'fasth': 0.8}
+   150 random menus of the same shape: median 34% a year, Sharpe 2.25; beaten on return 100%, on Sharpe 98%

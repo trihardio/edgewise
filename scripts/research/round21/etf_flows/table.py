@@ -1,0 +1,4 @@
+from clock2 import *
+r = pd.read_pickle(D / "clock_r.pkl"); b = ((bh["NDX"] + bh["SPX"]) / 2).reindex(r.index); k = r.std() / b.std(); f = rfb.reindex(r.index); h = f + (b - f) * k; l2 = pd.read_csv(D.parent / "returns_crowd_clock_2x.csv", parse_dates=["date"]).set_index("date").ret; w = pd.read_pickle(D / "clock_w.pkl").sum(axis=1); y = lambda x: (((1 + x).groupby(x.index.year).prod() - 1) * 100).round(1)
+print("| Year | Clock | Same swings, always in | 2x clock | Average held |\n|---|---|---|---|---|"); [print(f"| {i} | {a} | {c} | {d} | {e:.2f} |") for i, a, c, d, e in zip(y(r).index, y(r), y(h), y(l2), w.groupby(w.index.year).mean())]
+m = r.groupby(r.index.to_period("M")).apply(lambda x: (1 + x).prod() - 1); print("months up %.2f, bills %.1f%% a year, held scale %.2f, days in market>5%% %.2f" % ((m > 0).mean(), f.mean() * 25200, k, (w > .05).mean())); u = r[1:][w[1:].values > .05]; print("days up when in %.3f" % (u > 0).mean())

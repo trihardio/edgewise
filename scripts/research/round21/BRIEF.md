@@ -12,6 +12,11 @@ all welcome. Aim for returns that would change his account.
 - What was dropped, with the number that ended it: `vault/30-Research/2026-12-24 Round 20 dropped ideas.md` (216 ideas) and
   `2026-12-22 Strategies round 19.md` (162). Retry one only with something really new, and say what is new.
 
+- **Do not spend trials on plain direction signals.** D-240 (this morning, three studies, each rebuilt by someone else) found no direction edge on any span from a day to
+  three years for indexes, currencies, commodities, yields, IDX stocks or coins: trend, 5-year value, volatility, yield curve, VIX, IHSG trend, breadth, foreign buying,
+  momentum rank, profit surprise, funding, premium, one at a time. Its test years are spent for those questions. Price ranges do hold up to 3 months (75% to 88%
+  against 80% promised): `src/lemma/brief/horizons.py` can size positions and stops. Text: `vault/40-Backtests/2026-12-24 Forecasts from a day to three years.md`.
+
 ## What stays, because a wrong number makes no money
 1. A signal uses only what was known at that moment. The fill comes after it, at a price that was really available.
 2. Charge real costs: crypto perps 0.05% a side plus slippage (2 bps majors, 10 alts, 100 memecoins) and real funding; spot 0.10%; IDX 0.15% buy,
@@ -40,6 +45,8 @@ all welcome. Aim for returns that would change his account.
   years. Everything you claim comes from this chain.
 - **Fresh proof where it exists:** a market, venue, data source or date range no earlier round used.
 - **Luck check:** random entries of the same exposure, and simple buy and hold at the same volatility.
+- **An arbitrary start day is a hidden parameter** (a claim broke on this today): run a rule that acts every fifth session or once a month on every possible
+  start day, and report the average, not the best.
 - Report by calendar year, without the best year, at 2x costs, and with the number of independent days or events.
 - **Sameness check:** `.venv/bin/python scripts/research/round21/same.py <your returns csv>` prints the correlation with every round 19 and 20 book. Above
   0.7 it is the same bet: say so, and say what it adds.
@@ -73,3 +80,16 @@ all welcome. Aim for returns that would change his account.
 - Kill weak ideas fast, then spend the time on the two or three best. Do not stop at the first null: change the angle.
 - Hand back `<lab>/report.md` (one page: what you built, rolling yearly table, luck checks, sameness, what could break it, tier, and which free live source
   would feed it every day), the daily returns of each survivor as `<lab>/returns_<name>.csv` (`date,ret`, 1x, after costs), and runnable code.
+
+## Moved labs (2026-12-24 07:13)
+Rassam asked for everything at once. These seven labs moved to a separate swarm run: hourly_miner, index_options, physical_weekly, wildcard, reachable_asia, coin_calendar,
+calendar_money. If your prompt gives you one of them and does **not** say that you belong to the swarm run, another agent already has the lab: touch no file, and answer at
+once with summary "moved to the swarm run", trials 0 and empty lists. Every other lab and every reviewer: ignore this section.
+
+## Deadline (Rassam, 2026-12-24): everything done by 16:00 local time at the latest, earlier if possible
+Local time is what `date` prints on this Mac. Check it now and then.
+- **Labs: hand in by 11:00.** From 10:15 start nothing new: finish the best one or two ideas, then report.md, returns files, trials.csv, answer. An idea without a finished
+  rolling proof is not a survivor: put it under "next" with its number so far.
+- **Reviews: at most 60 minutes, and none later than 14:00.** Rebuild the main number, the costs and the use of future data first. What you did not reach is NOT_CHECKED.
+- **Portfolio: done by 14:00, its review by 14:30** (moved: the plan limit stopped everyone from about 10:00 to 11:50).
+- Faster means fewer ideas, never a weaker test: no shortened samples, no skipped costs, no skipped luck check on what you claim.

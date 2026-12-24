@@ -6267,3 +6267,25 @@ improve on those visualizations because right now they look like terrible".
 - **Faster:** a forecast answers in about 0.1 seconds. Coin analysis reads 400 days of funding instead of 3 years and downloads side by side: 5 to 8 seconds for a new coin, from about 13.
 - **For strategies:** calm coins beat wild ones by about 3% a month in the test years, but not in 2019 to 2022, and with a -19% month. A lead, seen after the test.
 - **Checked:** 2,557 backend and 312 UI tests, `make check`, all five pages in the running app. **Not checked:** a live record (the forecasts are not logged and scored yet), Windows, a screen reader.
+
+## D-241 · Round 21 finished: fourteen new paper accounts, and a list of what not to hold (2026-12-24)
+- **Asked (Rassam):** round 21 of strategy tests while asleep, done by 16:00, survivors on paper, then saveall and release. Claude chose everything below; each choice can be reversed.
+- **Result:** 17 labs, 95,698 versions, 27 claims. A second agent rebuilt each claim: 22 held, 5 came out weaker, none broke. 166 ideas were dropped. Results:
+  `vault/30-Research/2026-12-24 Strategies round 21.md`; dropped ideas: `2026-12-24 Round 21 dropped ideas.md`; log: `scripts/research/round21/STATE.md`.
+- **On paper (`src/lemma/forwardtest/round21.py`, `config/paper_books.yaml`):** Shared Coin Account; Flow Book v2, Big Money Lean and Winner Picker with the do-not-hold list; Big Money Lean on
+  OKX coins; Reopen Fade; Calm in Bulls; Filing Drift at the first auction, with and without the IWM hedge; Crowd Clock; Auction Clock; Pump Echo; nine IDX
+  books in one account, with the do-not-hold list and without it.
+- **Choices:**
+  1. Changed versions run beside the originals, not instead of them, so paper can show whether the change helps.
+  2. Filing Drift trades the simple form of the models on disk. Its hedged account shows that form's lower figures (21.6% a year, worst fall 17%), not the reviewer's blend.
+  3. Calm in Bulls uses 28 daily parts, because its result moved with the start day.
+  4. Taiwan sales on publication day is built and tested but not registered, and its files are kept out of git: the news site Anue forbids using its information for profit. Rassam decides.
+  5. Not on paper: Malaysia, Hong Kong and Singapore, hourly miner, Grain Flow, Farm Suppliers, Calm, Not Asleep, carry with a cap per exchange, the slow accounts, the bitcoin cycle, Vote Book
+     Plus. Report Vote Book must be built before the March 2027 reports.
+  6. The nine IDX books run twice, with the list and without, in new accounts. Their live ledgers are not touched. The exchange dropped the letter E on 30 November 2026, so the list now lives on
+     director sales and index changes; expect it to add about 3 points a year.
+- **Portfolio:** six books, planned 13.8%, 18.5% and 21.0% a year (steady, aggressive, moonshot). Against round 20 the bad-case fall is smaller (28%, 38% and 44%, from 32%, 44% and 55%); a higher
+  return is not proven. It is a plan on paper; no account trades it.
+- **Queue:** `scripts/heavy.py` lets a light job go early, counts a job over 2 GB as two, and prints a notice to running jobs. One job of 3.7 GB had pushed the Mac into swap.
+- **Known faults:** the IDX price table of rounds 19 to 21 lacks companies that died between June 2021 and June 2026, so IDX results are flattered by an unknown amount. Binance's all-accounts
+  long/short ratio, which Big Money Lean reads, stopped behaving normally in mid 2025. Binance's `bapi` pages (Upgrade Fade, Prize Fade) and Yahoo's `query1` are closed to scripts by their robots files.

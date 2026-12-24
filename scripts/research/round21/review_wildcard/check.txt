@@ -1,0 +1,70 @@
+heavy: note from the round 21 lead (2026-12-24): read the new "Deadline" section at the end of scripts/research/round21/BRIEF.md. Labs hand in by 11:00 local time, start nothing new from 10:15.
+heavy: keep each job under about 1 GB (float32, work through a grid in chunks, one symbol at a time). Above 2 GB this 8 GB Mac swaps and all 17 labs crawl.
+heavy: a rule that acts weekly or monthly must be run on every possible start day; report the average, not the best (a claim broke on this today).
+heavy: wildcard, hourly_miner, index_options, physical_weekly, reachable_asia, coin_calendar, calendar_money: if your prompt does not say "swarm run", your lab has another owner. Stop your jobs and answer "moved to the swarm run".
+heavy: 2 jobs are running, waiting for a turn
+fetched markets with candles 2335 rows 27886
+petrol markets that traded: 4661 lab has 2326 now 4661
+
+=== lab quotes: lines 8407, first traded 05-19
+h    3     5     7     9     12
+a  1.37  1.27  1.30  1.19  1.09
+b -0.67 -0.63 -0.48 -0.26 -0.24
+c -0.31 -0.36 -0.27 -0.06 -0.36
+lab sizing                         total    52.1%  Sharpe365  3.82  t  2.65  dd   8.3%  n 176  7:15.9 8:3.9 9:-0.0 10:8.1 11:12.1 12:4.2
+                                   without best month 31.2%, since October 26.3%, best 5 days share 0.38
+bets 2741 markets 710 days 176 win 74.9 avg R 0.072 money R 0.075 cost moved in an hour c 0.08 by hour {3: 1135.0, 5: 613.0, 7: 657.0, 9: 16.0, 12: 182.0} side {'no': 1793.0, 'yes': 810.0} product {'KXAAAGASD': 2076.0, 'KXDIESELD': 527.0}
+petrol                             total    42.5%  Sharpe365  3.38  t  2.35  dd   8.4%  n 176  7:15.9 8:3.6 9:4.7 10:6.1 11:3.4 12:3.3
+                                   without best month 22.9%, since October 13.4%, best 5 days share 0.46
+diesel                             total     6.6%  Sharpe365  1.60  t  1.11  dd   6.4%  n 176  7:0.0 8:0.1 9:-5.8 10:2.4 11:8.9 12:1.4
+                                   without best month -2.1%, since October 13.0%, best 5 days share 1.00
+an hour later                      total    45.3%  Sharpe365  3.68  t  2.56  dd   6.7%  n 176  7:15.0 8:5.2 9:3.0 10:6.2 11:8.1 12:1.6
+                                   without best month 26.4%, since October 16.6%, best 5 days share 0.41
+2x fee, 1c worse                   total    28.4%  Sharpe365  2.29  t  1.59  dd   9.4%  n 176  7:12.8 8:0.9 9:-3.1 10:3.4 11:9.1 12:3.3
+                                   without best month 13.8%, since October 16.5%, best 5 days share 0.62
+10% of an hour over all settings   total    92.6%  Sharpe365  2.82  t  1.96  dd  19.8%  n 176  7:43.2 8:8.1 9:-6.7 10:7.6 11:15.0 12:7.8
+                                   without best month 34.5%, since October 33.4%, best 5 days share 0.63
+petrol, that size                  total    92.9%  Sharpe365  2.90  t  2.01  dd  18.9%  n 176  7:43.2 8:8.1 9:10.2 10:3.3 11:2.8 12:6.4
+                                   without best month 34.7%, since October 13.0%, best 5 days share 0.63
+$20,000                            total    18.8%  Sharpe365  4.50  t  3.12  dd   2.7%  n 176  7:4.2 8:0.9 9:0.2 10:5.3 11:5.4 12:1.5
+                                   without best month 12.7%, since October 12.7%, best 5 days share 0.32
+$50,000                            total     8.1%  Sharpe365  4.65  t  3.23  dd   1.1%  n 176  7:1.7 8:0.4 9:0.1 10:2.8 11:2.2 12:0.7
+                                   without best month 5.1%, since October 5.8%, best 5 days share 0.31
+no echo term                       total     6.9%  Sharpe365  0.64  t  0.44  dd  17.5%  n 176  7:17.4 8:0.9 9:-0.6 10:2.6 11:-7.0 12:-4.8
+                                   without best month -8.9%, since October -9.2%, best 5 days share 1.62
+no echo term, petrol               total    11.0%  Sharpe365  0.95  t  0.66  dd  17.7%  n 176  7:17.4 8:0.7 9:3.3 10:2.4 11:-11.1 12:-0.0
+                                   without best month -5.4%, since October -9.0%, best 5 days share 1.06
+
+=== all quotes: lines 10392, first traded 05-19
+h    3     5     7     9     12
+a  1.38  1.27  1.30  1.19  1.11
+b -0.78 -0.73 -0.58 -0.35 -0.34
+c -0.33 -0.34 -0.26 -0.06 -0.33
+lab sizing                         total    81.4%  Sharpe365  4.86  t  3.38  dd  10.1%  n 176  7:19.9 8:6.1 9:6.9 10:10.6 11:14.2 12:5.7
+                                   without best month 51.3%, since October 33.5%, best 5 days share 0.34
+bets 3351 markets 858 days 176 win 76.8 avg R 0.086 money R 0.092 cost moved in an hour c 0.15 by hour {3: 2016.0, 5: 733.0, 7: 1091.0, 9: 135.0, 12: 96.0} side {'no': 2765.0, 'yes': 1307.0} product {'KXAAAGASD': 3362.0, 'KXDIESELD': 710.0}
+only markets the lab never had: bets 586 markets 151 days 65 win 79.5 c a bet 7.25 profit 742
+book of only those markets         total    13.7%  Sharpe365  2.01  t  1.40  dd   7.9%  n 176  7:5.8 8:-0.3 9:7.1 10:0.0 11:0.0 12:0.6
+                                   without best month 6.2%, since October 0.6%, best 5 days share 0.97
+petrol                             total    69.4%  Sharpe365  4.50  t  3.13  dd   8.8%  n 176  7:19.9 8:5.7 9:12.4 10:8.1 11:5.5 12:4.2
+                                   without best month 41.3%, since October 18.9%, best 5 days share 0.37
+diesel                             total     8.0%  Sharpe365  1.72  t  1.19  dd   5.7%  n 176  7:0.0 8:0.2 9:-5.6 10:3.0 11:8.4 12:2.2
+                                   without best month -0.4%, since October 14.2%, best 5 days share 1.00
+an hour later                      total    75.7%  Sharpe365  4.98  t  3.46  dd   7.5%  n 176  7:18.5 8:7.0 9:11.2 10:7.9 11:12.1 12:3.0
+                                   without best month 48.3%, since October 24.6%, best 5 days share 0.33
+2x fee, 1c worse                   total    50.7%  Sharpe365  3.31  t  2.30  dd  12.0%  n 176  7:15.8 8:3.3 9:2.2 10:6.7 11:11.0 12:4.2
+                                   without best month 30.2%, since October 23.4%, best 5 days share 0.47
+10% of an hour over all settings   total   167.2%  Sharpe365  3.71  t  2.58  dd  23.4%  n 176  7:55.0 8:14.8 9:6.9 10:10.9 11:16.6 12:8.6
+                                   without best month 72.4%, since October 40.4%, best 5 days share 0.47
+petrol, that size                  total   169.1%  Sharpe365  3.72  t  2.58  dd  20.7%  n 176  7:55.0 8:14.9 9:27.8 10:7.0 11:4.5 12:5.7
+                                   without best month 73.6%, since October 18.2%, best 5 days share 0.51
+$20,000                            total    26.4%  Sharpe365  5.38  t  3.74  dd   3.1%  n 176  7:5.3 8:1.5 9:2.9 10:5.9 11:6.6 12:1.7
+                                   without best month 18.5%, since October 14.9%, best 5 days share 0.29
+$50,000                            total    10.9%  Sharpe365  5.32  t  3.69  dd   1.3%  n 176  7:2.1 8:0.6 9:1.2 10:3.2 11:2.8 12:0.5
+                                   without best month 7.5%, since October 6.7%, best 5 days share 0.30
+no echo term                       total     7.8%  Sharpe365  0.65  t  0.45  dd  22.0%  n 176  7:22.9 8:-0.3 9:2.3 10:3.1 11:-7.5 12:-9.8
+                                   without best month -12.3%, since October -14.0%, best 5 days share 1.64
+no echo term, petrol               total    13.4%  Sharpe365  1.01  t  0.70  dd  20.2%  n 176  7:22.9 8:-0.5 9:7.4 10:2.9 11:-10.8 12:-5.9
+                                   without best month -7.7%, since October -13.6%, best 5 days share 1.09
+lab file                           total    49.1%  Sharpe365  3.70  t  2.57  dd   8.3%  n 176  7:15.7 8:3.7 9:-1.0 10:6.9 11:11.0 12:5.8
+daily correlation with lab file {'lab quotes': np.float64(0.988), 'all quotes': np.float64(0.856)} biggest daily gap {'lab quotes': np.float64(0.0126), 'all quotes': np.float64(0.041)}

@@ -1,0 +1,112 @@
+t,h,src,kind,sym,i,age,title,keep
+2020-10-22 03:30:50.000+00:00,7084,okx,A,AAVEUSDT,22,5.875,OKX completed the token migration from LEND to AAVE,True
+2021-03-16 06:31:18.924+00:00,10567,binance,A,TRBUSDT,595,194.0,Binance Has Completed the Tellor Tributes (TRB) Contract Swap,True
+2021-05-19 08:12:06.000+00:00,12105,kucoin,A,KNCUSDT,344,331.0416666666667,KuCoin Token Migration of Kyber Network (KNC) Completed: Deposit and Withdrawal Services Now Open,True
+2021-05-31 06:02:31.707+00:00,12391,binance,A,AXSUSDT,87,192.0,Binance Has Completed the Axie Infinity (AXS) & Smooth Love Potion (SLP) Contract Swap,True
+2021-09-14 03:46:26.374+00:00,14932,binance,A,IOTAUSDT,318,579.8333333333334,Binance Has Completed the IOTA (IOTA) Token Migration to the Chrysalis Network,True
+2021-12-13 08:35:53.000+00:00,17097,kucoin,A,1000XECUSDT,14,87.25,KuCoin Has Completed the Bitcoin Cash ABC (BCHA) Token Reflation Swap to eCash (XEC) ,True
+2022-02-08 02:01:25.708+00:00,18459,binance,A,RSRUSDT,510,476.8333333333333,Binance Has Completed the Reserve Rights (RSR) Contract Swap,True
+2022-04-18 07:10:03.084+00:00,20120,binance,B,NEOUSDT,413,791.0,Binance Completes FLM (NEO N3) Integration and Opens Deposits,True
+2022-06-15 03:35:07.948+00:00,21508,binance,A,RUNEUSDT,511,648.875,Binance Has Completed the Mainnet Swap of BEP2 THORChain (RUNE),True
+2022-06-23 02:34:19.000+00:00,21699,okx,A,GALUSDT,264,48.541666666666664,OKX completed the token migration from GAL (Galatasaray Fan Token) to GALFT,True
+2022-07-22 04:30:16.952+00:00,22397,binance,B,GMTUSDT,271,129.04166666666666,"Binance Completes STEPN (GMT) ERC20 Integration, Opens Deposits and Withdrawals",True
+2022-08-11 08:58:29.000+00:00,22881,kucoin,A,RUNEUSDT,511,706.0833333333334,KuCoin Token Swap of THORChain (RUNE) Completed: Deposit and Withdrawal Services Now Open,True
+2022-10-18 05:00:11.524+00:00,24510,binance,B,SNXUSDT,538,794.9583333333334,"Binance Completes Integration of Synthetix (SNX) on Optimism Network, Opens Deposits and Withdrawals",True
+2022-11-25 04:00:10.700+00:00,25421,binance,A,STMXUSDT,558,612.9166666666666,Binance Has Completed the StormX (STMX) Contract Swap,True
+2023-03-03 12:45:02.338+00:00,27781,binance,A,TRXUSDT,603,1143.2083333333333,Binance Has Completed the Tron (TRX) BEP20 Contract Swap,True
+2023-03-06 06:41:33.000+00:00,27847,kucoin,A,INJUSDT,314,201.20833333333334,The KuCoin Mainnet Swap of Injective Protocol (INJ) Is Complete: Deposit and Withdrawal Services Are Now Open!,True
+2023-03-10 07:30:32.487+00:00,27944,binance,A,STGUSDT,557,196.83333333333334,Binance Has Completed the Stargate Finance (STG) Contract Swap,True
+2023-05-05 02:30:12.609+00:00,29283,binance,B,GRTUSDT,278,866.8333333333334,"Binance Completes Integration of The Graph (GRT) on Arbitrum One and Polygon Networks, Opens Deposits and Withdrawals",True
+2023-05-19 09:00:02.209+00:00,29626,binance,A,GALAUSDT,263,608.2916666666666,Binance Has Completed the Gala (GALA) Contract Swap,True
+2023-06-06 05:09:19.000+00:00,30054,kucoin,A,COMBOUSDT,169,3.75,KuCoin Has Completed the Token Swap of Cocos-BCX (COCOS) to COMBO (COMBO),True
+2023-06-12 02:45:11.000+00:00,30195,kucoin,A,GALAUSDT,263,632.0,KuCoin Has Completed the Migration of V1 Gala Games (GALA) to V2 Gala Games (GALA),True
+2023-07-04 05:06:49.136+00:00,30726,binance,B,WOOUSDT,641,452.125,"Binance Completes Integration of WOO Network (WOO) on Arbitrum One Network, Opens Deposits and Withdrawals",True
+2023-07-19 08:00:26.834+00:00,31089,binance,B,SFPUSDT,525,875.0833333333334,"Binance Completes Integration of SafePal (SFP) on Ethereum Network, Opens Deposits and Withdrawals",True
+2023-08-01 05:10:02.708+00:00,31398,binance,B,GMTUSDT,271,504.0833333333333,"Binance Completes Integration of STEPN (GMT) on Polygon Network, Opens Deposits and Withdrawals",True
+2023-08-21 03:00:02.680+00:00,31876,binance,B,KNCUSDT,344,1154.8333333333333,"Binance Completes Integrations of PancakeSwap (CAKE) on Ethereum Network and Kyber Network (KNC) on Polygon Network, Opens Deposits and Withdrawals",True
+2023-09-04 04:10:03.043+00:00,32213,binance,B,MAVUSDT,379,66.70833333333333,"Binance Completes Integration of Maverick Protocol (MAV) on BNB Smart Chain, Opens Deposits and Withdrawals",True
+2023-09-26 03:05:09.797+00:00,32740,binance,B,MAVUSDT,379,88.66666666666667,"Binance Completes Integration of Maverick Protocol (MAV) on zkSync Era Network, Opens Deposits and Withdrawals",True
+2023-10-09 09:30:00.000+00:00,33058,okx,A,ENJUSDT,222,1105.125,OKX completed ENJ token migration,True
+2023-10-25 04:15:09.371+00:00,33437,binance,B,MAVUSDT,379,117.70833333333333,"Binance Completes Integration of Maverick Protocol (MAV) on Base Network, Opens Deposits and Withdrawals",True
+2023-11-08 03:34:14.929+00:00,33772,binance,A,ENJUSDT,222,1134.875,Binance Has Completed the Enjin Coin (ENJ) Mainnet Swap,True
+2023-11-23 09:50:12.283+00:00,34138,binance,A,CHZUSDT,162,1036.125,Binance Has Completed the Chiliz (CHZ) 2.0 Mainnet Integration and Swap,True
+2023-12-22 02:00:10.652+00:00,34827,binance,B,RDNTUSDT,491,260.625,"Binance Completes Integration of Radiant Capital (RDNT) on Ethereum Network, Opens Deposits and Withdrawals",True
+2024-01-26 03:25:52.435+00:00,35668,binance,B,XAIUSDT,643,16.583333333333332,"Binance Completes Xai (XAI) Mainnet Integration, Opens Deposits",True
+2024-02-23 06:15:29.730+00:00,36343,binance,B,FILUSDT,243,1225.0416666666667,"Binance Completes Integration of Filecoin (FIL) on FILEVM Network, Opens Deposits",True
+2024-03-18 03:50:26.752+00:00,36916,binance,B,KAVAUSDT,335,1328.875,"Binance Has Completed the Kava (KAVA) EVM Integration, Opens Deposits and Withdrawals for KAVA and USDT",True
+2024-04-05 05:40:09.513+00:00,37350,binance,A,NFPUSDT,415,99.70833333333333,Binance Has Completed the NFPrompt (NFP) Contract Swap,True
+2024-05-24 06:30:03.317+00:00,38527,binance,A,LSKUSDT,364,119.70833333333333,Binance Has Completed the Lisk (LSK) Contract Swap,True
+2024-06-07 03:00:14.743+00:00,38860,binance,B,HFTUSDT,290,427.6666666666667,"Binance Completes Integrations of Hashflow (HFT) on Arbitrum One Network and Wormhole (W) on Ethereum Network, Opens Deposits and Withdrawals",True
+2024-06-07 03:00:14.743+00:00,38860,binance,B,WUSDT,642,64.54166666666667,"Binance Completes Integrations of Hashflow (HFT) on Arbitrum One Network and Wormhole (W) on Ethereum Network, Opens Deposits and Withdrawals",True
+2024-06-12 02:00:01.823+00:00,38979,binance,B,CRVUSDT,177,1379.8333333333333,"Binance Completes Integrations of Curve (CRV) on Arbitrum One and Optimism Networks, Opens Deposits and Withdrawals",True
+2024-06-27 03:00:01.017+00:00,39340,binance,A,MTLUSDT,405,1183.875,Binance Has Completed the Metal DAO (MTL) Mainnet Swap,True
+2024-07-05 11:00:03.833+00:00,39540,binance,A,FETUSDT,238,535.4166666666666,"Binance Has Completed the Fetch.ai (FET), Ocean Protocol (OCEAN), and SingularityNET (AGIX) Token Merge",True
+2024-07-11 03:00:01.177+00:00,39676,binance,B,DOTUSDT,209,1418.875,"Binance Completes Integration of Polkadot (DOT) on Asset Hub (Polkadot), Opens Deposits and Withdrawals",True
+2024-07-12 14:00:00.000+00:00,39711,okx,A,RNDRUSDT,505,525.5416666666666,OKX completed Render Network (RNDR) token migration,True
+2024-07-18 02:00:01.314+00:00,39843,binance,B,MAVUSDT,379,384.625,"Binance Completes Integrations of Maverick Protocol (MAV) and ether.fi (ETHFI) on Arbitrum One Network, Opens Deposits and Withdrawals",True
+2024-07-18 02:00:01.314+00:00,39843,binance,B,ETHFIUSDT,232,121.5,"Binance Completes Integrations of Maverick Protocol (MAV) and ether.fi (ETHFI) on Arbitrum One Network, Opens Deposits and Withdrawals",True
+2024-07-26 09:00:01.324+00:00,40042,binance,A,RENDERUSDT,496,0.0,Binance Has Completed the Render (RNDR) Token Swap and Rebranding to Render (RENDER),True
+2024-08-13 02:56:12.000+00:00,40467,kucoin,A,LSKUSDT,364,200.54166666666666,KuCoin Token Swap of Lisk (LSK) Completed: Deposit and Withdrawal Services Now Open,True
+2024-08-17 13:20:04.000+00:00,40574,kucoin,A,GUSDT,283,2.0833333333333335,KuCoin Has Completed the Token Swap of Galxe (GAL) to Gravity (G),True
+2024-08-21 08:29:59.000+00:00,40665,kucoin,A,FETUSDT,238,582.2916666666666,KuCoin Has Completed the Token Merger of Ocean Protocol (OCEAN) and SingularityNET (AGIX) to Fetch.ai (FET),True
+2024-08-27 03:00:02.550+00:00,40804,binance,B,YGGUSDT,660,388.0416666666667,"Binance Completes Integration of Yield Guild Games (YGG) on Ronin Network, Opens Deposits and Withdrawals",True
+2024-09-02 03:30:03.249+00:00,40948,binance,B,C98USDT,146,1105.0416666666667,"Binance Completes Integration of Coin98 (C98) on Viction Network, Opens Deposits and Withdrawals",True
+2024-09-11 05:00:00.000+00:00,41166,binance,B,RDNTUSDT,491,524.75,"Binance Completes Integration of Radiant Capital (RDNT) on Base Network, Opens Deposits and Withdrawals",True
+2025-01-09 10:30:01.934+00:00,44051,binance,A,DUSDT,211,0.041666666666666664,Binance Has Completed the Mines of Dalarnia (DAR) Token Swap and Rebranding to Dar Open Network (D),True
+2025-01-16 09:00:01.792+00:00,44218,binance,A,SUSDT,568,0.0,Binance Has Completed the Fantom (FTM) Token Swap and Rebranding to Sonic (S),True
+2025-01-24 09:39:01.000+00:00,44410,kucoin,A,DUSDT,211,15.0,KuCoin Has Completed the Token Swap and Rebranding of Mines of Dalarnia (DAR) to Dar Open Network (D),True
+2025-02-13 09:30:01.227+00:00,44890,binance,A,HEIUSDT,288,0.041666666666666664,Binance Has Completed the Litentry (LIT) Token Swap and Rebranding to Heima (HEI),True
+2025-02-28 03:00:04.254+00:00,45244,binance,B,LPTUSDT,361,1205.0416666666667,"Binance Completes Integration of LPT on Arbitrum One Network and BIO on Solana Network, Opens Deposits and Withdrawals",True
+2025-02-28 03:00:04.254+00:00,45244,binance,B,BIOUSDT,115,55.666666666666664,"Binance Completes Integration of LPT on Arbitrum One Network and BIO on Solana Network, Opens Deposits and Withdrawals",True
+2025-03-03 07:15:02.000+00:00,45320,kucoin,A,HEIUSDT,288,17.958333333333332,KuCoin Has Completed the Token Swap and Rebranding of Litentry (LIT) to Heima (HEI),True
+2025-03-11 04:00:21.948+00:00,45509,binance,B,AVAUSDT,82,87.66666666666667,"Binance Completes Integration of AVA (AVA) on Solana Network, Opens Deposits and Withdrawals - 2025-03-11",True
+2025-03-13 09:00:01.385+00:00,45562,binance,A,EPICUSDT,226,0.08333333333333333,Binance Has Completed the Ethernity Chain (ERN) Token Swap and Rebranding to Epic Chain (EPIC),True
+2025-04-10 09:00:02.519+00:00,46234,binance,B,IOSTUSDT,317,1875.0833333333333,"Binance Completes Integration of IOST (IOST) on BNB Smart Chain (BEP20) Network, Opens Deposits and Withdrawals - 2025-04-10",True
+2025-05-09 02:00:01.309+00:00,46923,binance,B,HYPERUSDT,303,16.583333333333332,"Binance Completes Integration of Hyperlane (HYPER) on Arbitrum One, Base, and Optimism Networks, Opens Deposits - 2025-05-09",True
+2025-05-21 03:00:01.558+00:00,47212,binance,B,BIOUSDT,115,137.66666666666666,"Binance Completes Integration of Bio Protocol (BIO) on Base Network, Opens Deposits and Withdrawals - 2025-05-21",True
+2025-05-21 09:00:01.020+00:00,47218,binance,A,AWEUSDT,85,0.08333333333333333,Binance Has Completed the Standard Tokenization Protocol (STPT) Token Swap and Rebranding to AWE Network (AWE),True
+2025-05-28 07:39:02.000+00:00,47384,kucoin,A,AUSDT,80,0.0,KuCoin Has Completed the Token Swap and Rebranding of EOS (EOS) to Vaulta (A),True
+2025-05-30 07:00:12.050+00:00,47432,binance,B,WCTUSDT,636,44.875,"Binance Completes Integration of WalletConnect Token (WCT) on Ethereum network (ERC-20), Opens Deposits and Withdrawals - 2025-05-30",True
+2025-06-05 03:00:07.232+00:00,47572,binance,B,HFTUSDT,290,790.6666666666666,"Binance Completes Integration of Hashflow (HFT) on Solana Network, Opens Deposits and Withdrawals - 2025-06-05",True
+2025-07-10 08:00:10.495+00:00,48417,binance,B,WCTUSDT,636,85.91666666666667,"Binance Completes Integration of WalletConnect Token (WCT) on Solana Network, Opens Deposits and Withdrawals - 2025-07-10",True
+2025-07-25 02:30:01.181+00:00,48771,binance,A,ZENUSDT,664,1703.8333333333333,Binance Has Completed the Horizen (ZEN) Contract Swap,True
+2025-07-30 09:30:01.437+00:00,48898,binance,A,A2ZUSDT,21,0.08333333333333333,Binance Has Completed the League of Kingdoms (LOKA) Token Swap and Rebranding to Arena-Z (A2Z),True
+2025-08-08 08:00:11.171+00:00,49113,binance,B,GUNUSDT,282,129.83333333333334,"Binance Completes Integration of GUNZ (GUN) on Solana Network, Opens Deposits and Withdrawals - 2025-08-08",True
+2025-08-11 02:30:09.504+00:00,49179,binance,B,CGPTUSDT,157,233.33333333333334,"Binance Completes Integration of ChainGPT (CGPT) on Solana Network(s), Opens Deposits and Withdrawals - 2025-08-11",True
+2025-08-15 10:30:01.685+00:00,49283,binance,B,HBARUSDT,287,1612.1666666666667,"Binance Completes Integration of Hedera (HBAR) and Sui (SUI) on BNB Smart Chain (BSC) Network, Opens Deposits and Withdrawals - 2025-08-15",True
+2025-08-15 10:30:01.685+00:00,49283,binance,B,SUIUSDT,565,834.7916666666666,"Binance Completes Integration of Hedera (HBAR) and Sui (SUI) on BNB Smart Chain (BSC) Network, Opens Deposits and Withdrawals - 2025-08-15",True
+2025-08-23 04:15:02.000+00:00,49469,kucoin,A,DYDXUSDT,213,1443.0833333333333,KuCoin Has Completed dYdX (DYDX) Token Migration from Ethereum Network (ERC20) to dYdX Chain,True
+2025-09-05 07:00:00.000+00:00,49784,binance,B,1MBABYDOGEUSDT,17,353.875,"Binance Completes Integration of Baby Doge Coin (1MBABYDOGE) on Solana Network, Opens Deposits and Withdrawals - 2025-09-05",True
+2025-09-08 10:00:01.658+00:00,49859,binance,B,DOLOUSDT,205,130.33333333333334,"Binance Completes Integration of Dolomite (DOLO) on BERA Network, Opens Deposits - 2025-09-08",True
+2025-09-17 09:00:11.106+00:00,50074,binance,A,SKYUSDT,533,8.125,"Binance Has Completed the Maker (MKR) Token Swap, Redenomination, and Rebranding to Sky (SKY)",True
+2025-10-01 09:00:16.341+00:00,50410,binance,A,NOMUSDT,420,0.08333333333333333,"Binance Has Completed the Omni Network (OMNI) Token Swap, Redenomination and Rebranding to Nomina (NOM)",True
+2025-10-10 12:30:02.000+00:00,50629,kucoin,A,KSMUSDT,346,1822.25,KuCoin Has Completed the Kusama (KSM) Network Migration to Asset Hub Kusama,True
+2025-10-15 02:33:02.000+00:00,50739,kucoin,A,AIOUSDT,40,62.666666666666664,KuCoin Token Swap of OLAXBT (AIO) Completed: Deposit and Withdrawal Services Now Open,True
+2025-10-24 08:00:12.585+00:00,50961,binance,B,HEMIUSDT,289,56.208333333333336,"Binance Completes Integration of Hemi (HEMI) on HEMI Network, Opens Deposits - 2025-10-24",True
+2025-11-03 01:00:01.327+00:00,51194,binance,A,APEUSDT,59,1326.4583333333333,Binance Has Completed the ApeCoin (APE) Contract Swap on BNB Smart Chain (BEP20),True
+2025-11-08 13:06:02.000+00:00,51326,kucoin,A,DOTUSDT,209,1904.2916666666667,KuCoin Has Completed the Polkadot (DOT) Network Migration to Asset Hub (Polkadot) ,True
+2025-11-28 03:00:00.000+00:00,51796,binance,B,APEUSDT,59,1351.5416666666667,"Binance Completes Integration of ApeCoin (APE) on Arbitrum One Network, Opens Deposits and Withdrawals - 2025-11-28",True
+2025-12-02 04:00:00.000+00:00,51893,binance,B,GPSUSDT,274,287.5,"Binance Completes Integration of Goplus Security (GPS) on BNB Smart Chain (BSC) Network, Opens Deposits and Withdrawals - 2025-12-02",True
+2025-12-08 09:15:02.000+00:00,52042,kucoin,A,OMUSDT,433,663.8333333333334,KuCoin Has Completed the Mainnet Integration and the Token Migration of Mantra (OM),True
+2025-12-11 03:30:00.000+00:00,52108,binance,B,KAVAUSDT,335,1961.875,"Binance Completes Integration of Kava (KAVA) on BNB Smart Chain (BSC) Network, Opens Deposits and Withdrawals - 2025-12-11",True
+2025-12-15 06:00:00.000+00:00,52207,binance,B,SANDUSDT,517,1785.0,"Binance Completes Integration of The Sandbox (SAND) on Base Network, Opens Deposits and Withdrawals - 2025-12-15",True
+2026-03-04 08:30:08.593+00:00,54105,binance,A,MANTRAUSDT,374,0.041666666666666664,"Binance Has Completed the MANTRA (OM) Token Swap, Redenomination, and Rebranding to MANTRA (MANTRA)",True
+2026-03-20 03:15:02.000+00:00,54484,kucoin,A,NILUSDT,417,360.625,KuCoin Has Completed The Token Migration Of Nillion (NIL),True
+2026-04-23 02:39:01.000+00:00,55299,kucoin,A,SOMIUSDT,541,240.75,KuCoin Has Completed the Rebranding of Somnia (SOMI),True
+2026-05-20 10:39:01.000+00:00,55955,kucoin,A,AERGOUSDT,29,616.9583333333334,KuCoin Has Completed the AERGO (AERGO) Token Swap and Rebranding to House Party Protocol (HPP),True
+2026-06-15 11:28:00.000+00:00,56580,kucoin,A,TONUSDT,591,836.0,KuCoin Has Completed the Rename of Toncoin (TON) to Gram (GRAM),True
+2026-06-18 04:18:00.000+00:00,56645,kucoin,A,HUSDT,302,357.8333333333333,KuCoin Has Completed the Token Swap of Humanity (H),True
+2026-07-02 08:30:31.400+00:00,56985,binance,A,GRAMUSDT,275,0.041666666666666664,Binance Has Completed the Toncoin (TON) Rebranding to Gram (GRAM),True
+2026-07-08 06:00:00.000+00:00,57127,binance,B,SOLVUSDT,540,536.7916666666666,"Binance Completes Integration of Solv Protocol (SOLV) on Ethereum (ERC20) Network, Opens Deposits and Withdrawals - 2026-07-08",True
+2026-07-31 09:17:00.000+00:00,57682,kucoin,A,MOVRUSDT,404,947.9166666666666,"KuCoin Has Completed the Token Swap of Glimmer (GLMR), Moonriver (MOVR), and Moonwell (WELL)",True
+2026-08-07 06:00:00.000+00:00,57847,binance,B,MMTUSDT,398,275.7916666666667,"Binance Completes Integration of Momentum (MMT) on BNB Smart Chain (BEP20) Network, Opens Deposits and Withdrawals - 2026-08-07",True
+2026-08-11 06:00:00.000+00:00,57943,binance,B,LISTAUSDT,357,781.7916666666666,"Binance Completes Integration of Lista (LISTA) on Ethereum (ERC20) Network, Opens Deposits - 2026-08-11",True
+2026-09-01 07:17:00.000+00:00,58448,kucoin,A,KITEUSDT,341,306.9166666666667,KuCoin Has Completed the Token Swap of Kite (KITE),True
+2026-09-21 13:45:00.000+00:00,58934,kucoin,A,GALAUSDT,263,1829.4583333333333,"KuCoin Has Completed the Ticker and API Symbol Updates for GALA, BSV, and WAXL",True
+2026-09-21 13:45:00.000+00:00,58934,kucoin,A,BSVUSDT,135,1067.0833333333333,"KuCoin Has Completed the Ticker and API Symbol Updates for GALA, BSV, and WAXL",True
+2026-09-28 06:51:00.000+00:00,59095,kucoin,A,AVNTUSDT,84,383.6666666666667,KuCoin Have Completed the Rebranding of Avantis (AVNT) to Veranta (AVNT),True
+2026-10-07 08:00:04.055+00:00,59313,binance,A,ZROUSDT,675,838.7916666666666,Binance Has Completed the Stargate Finance (STG) Token Merge to LayerZero (ZRO),True
+2026-10-09 06:16:00.000+00:00,59359,kucoin,A,ZILUSDT,668,2303.9166666666665,KuCoin Has Completed the Token Migration of Zilliqa (ZIL),True
+2026-10-14 10:28:00.000+00:00,59483,kucoin,A,ONEUSDT,435,2036.1666666666667,KuCoin Has Completed the Token Migration of Harmony (ONE),True
+2026-11-13 06:23:00.000+00:00,60199,kucoin,A,AEROUSDT,30,708.7083333333334,KuCoin Has Completed the Token Swap of Aerodrome (AERO),True
+2026-11-24 02:14:00.000+00:00,60459,kucoin,A,XNYUSDT,649,467.6666666666667,KuCoin Have Completed the Rebranding of Codatta (XNY) to XnY (XNY),True

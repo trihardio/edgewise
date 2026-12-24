@@ -1,0 +1,22 @@
+heavy: 2 jobs are running, waiting for a turn
+engine copy differs by at most 0.0
+open / open, 2020-26                          61.4% Sh 2.87 xSh 2.66 DD 17.8 | +15 +215 +18 +18 +29 +280 +12
+buy open, sell open                           61.4% Sh 2.87 xSh 2.66 DD 17.8
+buy open, sell average                        61.3% Sh 2.80 xSh 2.59 DD 19.1
+buy open, sell close                          60.0% Sh 2.71 xSh 2.50 DD 20.7
+buy open, sell same-day close                 59.8% Sh 2.84 xSh 2.63 DD 16.8
+buy average, sell open                        58.7% Sh 2.83 xSh 2.62 DD 18.2
+buy average, sell average                     58.8% Sh 2.76 xSh 2.56 DD 19.8
+buy average, sell close                       56.9% Sh 2.64 xSh 2.43 DD 20.5
+buy average, sell same-day close              57.2% Sh 2.79 xSh 2.58 DD 18.1
+buy close, sell open                          60.0% Sh 2.90 xSh 2.68 DD 17.3
+buy close, sell average                       59.8% Sh 2.82 xSh 2.61 DD 19.0
+buy close, sell close                         57.8% Sh 2.68 xSh 2.48 DD 21.1
+buy close, sell same-day close                58.5% Sh 2.86 xSh 2.64 DD 17.4
+buy same-day close, sell open                 62.3% Sh 2.89 xSh 2.68 DD 18.5
+buy same-day close, sell average              61.6% Sh 2.81 xSh 2.61 DD 19.2
+buy same-day close, sell close                60.3% Sh 2.72 xSh 2.51 DD 21.1
+buy same-day close, sell same-day close       60.1% Sh 2.85 xSh 2.63 DD 16.8
+2011-26 buy close, sell close                 38.5% Sh 2.19 xSh 1.91 DD 21.1 | same risk  38.1% DD 20.9 | halves xSh -0.06 -0.04 -0.30 -0.09 | +28 +98 +12 +8 -4 +65 +19 +8 +23 +16 +191 +12 +16 +28 +263 +15
+2011-26 buy same-day close, sell open         41.4% Sh 2.33 xSh 2.05 DD 18.9 | same risk  41.0% DD 18.7 | halves xSh +0.01 +0.05 -0.04 +0.07 | +31 +98 +17 +8 -4 +67 +22 +9 +24 +14 +207 +20 +18 +29 +289 +15
+2011-26 buy same-day close, sell same-day close  39.7% Sh 2.29 xSh 2.00 DD 17.5 | same risk  40.0% DD 17.6 | halves xSh -0.00 -0.06 -0.21 +0.15 | +32 +94 +14 +8 -4 +64 +21 +8 +20 +13 +195 +16 +16 +30 +274 +18

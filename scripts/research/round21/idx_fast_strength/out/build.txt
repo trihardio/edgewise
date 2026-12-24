@@ -1,0 +1,9 @@
+quoted price R equals official close: 0.0
+day average outside the range 0.0
+2020 rows 145518 open zero % 96.0 | in pool: names 170 VW missing % 0.0 spread median % 0.59 tick median % 0.53 O missing % 0.0 O==prevC % 36.3
+2021 rows 158782 open zero % 93.0 | in pool: names 279 VW missing % 0.0 spread median % 0.6 tick median % 0.56 O missing % 0.0 O==prevC % 44.7
+2022 rows 171947 open zero % 93.6 | in pool: names 307 VW missing % 0.0 spread median % nan tick median % 0.56 O missing % 0.0 O==prevC % 44.9
+2023 rows 184891 open zero % 94.2 | in pool: names 278 VW missing % 0.0 spread median % nan tick median % 0.57 O missing % 0.0 O==prevC % 46.3
+2024 rows 197211 open zero % 91.6 | in pool: names 266 VW missing % 0.0 spread median % nan tick median % 0.56 O missing % 0.0 O==prevC % 45.8
+2025 rows 203026 open zero % 37.6 | in pool: names 332 VW missing % 0.0 spread median % nan tick median % 0.6 O missing % 0.0 O==prevC % 45.7
+2026 rows 203497 open zero % 29.0 | in pool: names 369 VW missing % 0.0 spread median % 0.68 tick median % 0.62 O missing % 0.0 O==prevC % 42.1

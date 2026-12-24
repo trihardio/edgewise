@@ -1,0 +1,37 @@
+--- 12 hours before the close
+national                                 bets  433 days 188  +4.9c a bet  +8.1% t +2.0 by month {5: 1.2, 6: 6.0, 7: 11.0, 8: -1.7, 9: -0.3, 10: 3.7, 11: -0.2, 12: 1.7} yes +nan no +4.9
+KXDIESELD                                bets  182 days  74  -5.4c a bet  -8.0% t -1.3 by month {8: -0.6, 9: -13.8, 10: 1.9, 11: 3.8, 12: -1.0} yes +nan no -5.4
+all states                               bets    8 days   7  +4.1c a bet  +5.8% t +0.3 by month {9: -0.5, 10: 0.8} yes +nan no +4.1
+all states, an hour later                bets    8 days   7  -2.8c a bet  -3.6% t -0.2 by month {9: -0.5, 10: 0.3} yes +nan no -2.8
+   diesel: miss of the quotes on last move, day-clustered: n 107, days 107, weight +0.138 t +2.0; on implied -0.007 t -0.1
+   states: miss of the quotes on last move, day-clustered: n 24, days 19, weight -0.249 t -1.7; on implied +0.581 t +2.2
+--- 9 hours before the close
+national                                 bets  185 days 126  -1.4c a bet  -1.8% t -0.4 by month {5: -1.4, 6: -1.4, 7: -0.5, 8: -0.2, 9: -2.8, 10: 2.3, 11: 1.5, 12: -0.0} yes +3.7 no -2.1
+KXDIESELD                                bets   81 days  60  +3.3c a bet  +4.3% t +0.6 by month {8: 1.0, 9: -4.1, 10: 1.5, 11: 3.1, 12: 1.2} yes +13.9 no -4.1
+all states few bets 2
+all states, an hour later few bets 2
+   diesel: miss of the quotes on last move, day-clustered: n 102, days 102, weight +0.071 t +1.1; on implied +0.050 t +1.0
+   states: miss of the quotes on last move, day-clustered: n 35, days 28, weight -0.091 t -1.1; on implied +0.093 t +0.7
+--- 7 hours before the close
+national                                 bets  332 days 180  +5.5c a bet  +7.4% t +2.4 by month {5: -1.9, 6: 6.7, 7: 6.9, 8: 0.9, 9: 2.2, 10: 1.6, 11: -0.2, 12: 2.1} yes +12.1 no +5.2
+KXDIESELD                                bets  208 days  99  +1.9c a bet  +2.5% t +0.8 by month {8: 0.9, 9: -5.5, 10: 1.5, 11: 5.4, 12: 1.8} yes +10.5 no -0.2
+KXAAAGASDFL                              bets    5 days   5 +19.4c a bet +24.0% t +2.0 by month {9: 0.9, 10: 0.0} yes +nan no +19.4
+KXAAAGASDOH few bets 2
+all states                               bets    7 days   7 +15.8c a bet +18.8% t +2.2 by month {9: 1.0, 10: 0.1} yes +nan no +15.8
+all states, an hour later                bets    7 days   7 +14.0c a bet +16.3% t +2.2 by month {9: 0.8, 10: 0.1} yes +nan no +14.0
+   diesel: miss of the quotes on last move, day-clustered: n 101, days 101, weight +0.039 t +0.6; on implied +0.041 t +0.9
+   states: miss of the quotes on last move, day-clustered: n 41, days 33, weight -0.113 t -1.7; on implied +0.059 t +0.7
+--- 5 hours before the close
+national                                 bets  335 days 178  +5.1c a bet  +7.3% t +2.3 by month {5: -0.9, 6: 4.8, 7: 9.3, 8: 2.5, 9: 2.4, 10: -1.4, 11: -0.3, 12: 0.7} yes +13.0 no +5.0
+KXDIESELD                                bets  206 days  94  +0.5c a bet  +0.6% t +0.1 by month {8: -0.0, 9: -5.7, 10: 1.8, 11: 4.7, 12: 0.2} yes +13.0 no -1.0
+all states                               bets   29 days  15  +5.8c a bet  +6.9% t +0.8 by month {9: 1.5, 10: 0.9, 11: -0.7} yes +nan no +5.8
+all states, an hour later                bets   25 days  14  +3.3c a bet  +4.0% t +0.4 by month {9: 1.2, 10: 0.4, 11: -0.8} yes +nan no +3.3
+   diesel: miss of the quotes on last move, day-clustered: n 101, days 101, weight -0.035 t -1.0; on implied +0.020 t +0.5
+   states: miss of the quotes on last move, day-clustered: n 40, days 35, weight -0.160 t -3.7; on implied +0.172 t +3.8
+--- 3 hours before the close
+national                                 bets  290 days 168  +5.9c a bet  +7.6% t +3.0 by month {5: -0.4, 6: 4.2, 7: 7.4, 8: 1.0, 9: 1.8, 10: 3.9, 11: 0.1, 12: -0.9} yes +7.3 no +5.8
+KXDIESELD                                bets  205 days  98  +5.7c a bet  +7.4% t +2.3 by month {8: 1.4, 9: 1.1, 10: 1.3, 11: 6.2, 12: 1.7} yes +13.0 no +4.3
+all states                               bets   28 days  16  +9.1c a bet +10.9% t +3.1 by month {9: 0.6, 10: 1.9, 11: 0.1} yes +11.0 no +8.9
+all states, an hour later                bets   25 days  16  +7.4c a bet  +8.7% t +2.5 by month {9: 0.4, 10: 1.2, 11: 0.2} yes +1.9 no +7.8
+   diesel: miss of the quotes on last move, day-clustered: n 102, days 102, weight -0.056 t -1.6; on implied +0.038 t +0.8
+   states: miss of the quotes on last move, day-clustered: n 40, days 33, weight -0.120 t -3.3; on implied +0.206 t +8.6

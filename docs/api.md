@@ -450,7 +450,7 @@ expire (D-133). Since D-175 `limit_offer` is a number for each kind and intraday
 `scanned`, `universe`, `strategies`, `fired`, `offered`, `dropped` (why setups were left out, with counts), `plans` and
 `plans_offered`, or just `error` if that scan failed. Each pick has `order` (market or limit) and `price` (the limit).
 
-`books` (D-220): the paper accounts of rounds 19 and 20 in this market, WIN tier first; US, Taiwan and mixed books come with `market=crypto`. Each has `rule`, `tier`
+`books` (D-220): the paper accounts of round 19 and later in this market, WIN tier first; US, Taiwan and mixed books come with `market=crypto`. Each has `rule`, `tier`
 (`WIN` or `MOONSHOT`), `venue` (`crypto`, `us`, `idx`), `state` (`waiting`, `running`, `killed`), `since`, `equity`, `return_pct`, `max_drawdown_pct`,
 `positions`, `days`, `tested` (the reviewer's numbers) and `error`. Other keys differ by book. Accounts start at 100,000, or Rp 100 million for `idx`.
 

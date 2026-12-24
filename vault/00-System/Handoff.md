@@ -10,12 +10,26 @@ Where the last closed tab left off, for any new or running Claude tab. Written o
 ([[Trigger Words]]). Newest first; keep the latest five. This note points to the work, and the linked notes hold the
 detail. Check the state of a file before relying on a line here.
 
+## 2026-12-24, round 21 (tab "Round 21 strategy batch testing")
+**Round 21 is finished (D-241): 27 claims, 22 held, 5 weaker, none broke. The survivors run on paper.** Released on Rassam's word, typed before he slept.
+**Next tab, start here:**
+1. **Do the new accounts trade?** `GET /api/paper-books`, round 21. Auction Clock makes its first order by 01:45 local on 25 December, Crowd Clock trades from 22:30 on 24 December, Pump Echo decides at
+   01, 04, 06, 08 and 10 local. The Mac must be awake. The two Nine IDX Books accounts decide
+   first around 17:45 Jakarta time on 28 December, for the open of 29 December, if the exchange trades on both days.
+2. **Compare changed books with their originals** (Flow Book v2, Big Money Lean, Winner Picker, Filing Drift, Nine IDX Books). The tests promise 1 to 3 points a year from the do-not-hold list, so weeks prove nothing.
+3. **Portfolio:** plan 13.8%, 18.5% and 21.0% a year. Better than round 20 in the size of the fall, not proven in return. No account trades it.
+
+**Waits for Rassam:** may Lemma use Anue's pages for the Taiwan strategy (built, not registered, kept out of git by `.git/info/exclude`, so it exists on this Mac only); keep reading Binance `bapi`
+and Yahoo `query1`, which their robots files close to scripts.
+**Half done:** nothing. Next to build: Report Vote Book before March 2027; dead IDX companies in the price table ([[Dev Board]]).
+**Where things are:** results `vault/30-Research/2026-12-24 Strategies round 21.md`, dropped ideas in the note beside it, log `scripts/research/round21/STATE.md`, how to wire a book
+`scripts/research/round21/WIRING.md`.
+
 ## 2026-12-24, 07:10 (tab "To-do list items 1 and 2")
 **To-do items 1 and 2 are finished: price forecasts from 1 day to 3 years (D-240). Nothing is half done.** Released by this tab on Rassam's word, with new Mac and
-Windows downloads (tag `v2026.12.24`, his explicit yes). **Check the downloads first:** `gh release view v2026.12.24`, then
-`.venv/bin/python scripts/release_check.py --after`. The build of 05:10 failed because GitHub had no free Apple-chip Mac.
+Windows downloads (tag `v2026.12.24`, his explicit yes). The downloads are out since 07:28, all three from commit `82f1523`, and `release_check.py --after` passes. Nobody has installed them yet.
 **Next tab, start here:**
-1. **Round 21 can start** now; the tab "Round 21 strategy batch testing" owns it.
+1. **Round 21 ran after this and is finished** (D-241, entry above).
 2. **What predicts and what does not:** ranges hold (75% to 88% against 80% promised, up to 3 months). Direction does not, on any span, for indexes, currencies, commodities, IDX stocks or coins: trend, 5-year value, volatility, yield
    curve, VIX, IHSG trend, breadth, foreign buying, momentum rank, profit surprise, funding, premium. Do not test those again as plain direction signals.
 3. **One lead for round 21:** each month the calmest fifth of coins beat the wildest by about 3% (perps after funding +2.6%, 90% interval 0.0 to 5.5), all five test years, but -0.5% on 2019 to mid-2022 and a -19% month. Seen after the test, before
@@ -46,14 +60,13 @@ Windows downloads (tag `v2026.12.24`, his explicit yes). **Check the downloads f
 5. Brain Atlas (D-238) is finished. All files of this tab are settled and built into the app on :8000 (06:05).
 6. Checks at 06:00: 300 UI tests and the type check pass on the final UI files. `make test` passed (2,529) and `make check` passed, both started before the Atlas was finished.
 
-**Rassam went through the screens and sent what looked wrong; all of it is fixed, in the app on :8000 and released with D-240** (D-237, D-238). He first said to release, then
-"No, never mind, don't release": it waits for his next "release".
+**Rassam went through the screens and sent what looked wrong; all of it is fixed, in the app on :8000 and released with D-240** (D-237, D-238). Commit `82f1523`.
 - **Desk:** the bots are low-polygon people in a log cabin, and act out the work (`ui/src/cabin/`, `ui/src/desk/Room.tsx`). A new bot needs a person in `cast.ts` and a seat in
   `cabin.ts`; without them it gets the plain `_generic` person.
 - **Waits over about two seconds** use `ui/src/components/BotWait.tsx`. Pip has a microphone. The blank live picture, the black screen in World week, the hole beside the Brief headline
   and the crooked picks list in the IDX brief are fixed.
 - **Not tried:** a real microphone (a computer voice worked), a live paid bot run in the new room (a pretend run worked), Windows.
-- **After the next release:** the Mac and Windows downloads are older than the code (`scripts/release_check.py` says so); they need a new tag of the workflow "Desktop downloads".
+- **Downloads:** the newest release on GitHub is `v2026.12.24`; `scripts/release_check.py` says whether its files match the code.
 
 ## 2026-12-24, 05:16 (tab "Plan tab coin editing")
 **Nothing is half done.** The crawler changes below came after the release `52a89b6`. They went out with the D-240 release.
@@ -74,11 +87,3 @@ Windows downloads (tag `v2026.12.24`, his explicit yes). **Check the downloads f
   `~/edgewise-undo-2026-12-23` (81 MB, the only undo copy from before the code rename)? Asked, not answered. (3) A new name for Pip, if he wants one.
 - **Other tabs** were editing `desk/`, `theo/` and `views/desk.css` when this one closed, so the uncommitted files are not all from here: check `git status` and ask them before a release.
 
-## 2026-12-24, 05:15 (tab "Desk history and prediction backlog")
-**Notes only, no code changed.** Rassam gave a to-do list and said not to start it. It is four cards at the top of the Inbox in [[Dev Board]], with his wording in [[Ideas]].
-- **To do:** (1) better predictions for IDX, crypto and world over days, weeks, months and years; (2) the same for the stock and coin analysis; (3) a history of the questions asked
-  to the Desk bots; (4) round 21, on 25 December or when the Mac is free. No timer is set for it: start with `/round` when he says so.
-- **Before the history work:** ask him whether Pip gets one too, he was not sure. Build it as its own file and component.
-- **Other tab:** "Quick UI changes review" is rebuilding the Desk screen (low-polygon 3D characters in one room) and will leave a place for the history. It asked others to stay out
-  of `ui/src/views/DeskView.tsx`, `views/desk.css`, `ui/src/theo/Theo.tsx`, and in `ui/src/desk/`: `Team`, `Ask`, `Activity`, `Theatre`, `Sprite`, `Prop`, `MapNode` (.tsx),
-  `sprites.ts`, `props.ts`, `activity.css`, `sprite.css`, `map.css`. `Prop.tsx`, `props.ts` and `sprites.ts` will be deleted.

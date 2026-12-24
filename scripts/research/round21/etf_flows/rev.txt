@@ -1,0 +1,27 @@
+all_20211130090355.csv to 2021-11-29 rows 362688 differ>0.1%: 0, >2%: 0 | last day differ 0 of 124 | gone since: 17
+   dead {'CLIX': 269.0, 'RALS': 76.0, 'ANEW': 58.0, 'SPXB': 53.0, 'EUFX': 34.0, 'ALTS': 31.0, 'CROC': 29.0, 'SBM': 22.0, 'DDG': 21.0, 'EMSH': 12.0, 'FUT': 12.0, 'UCYB': 8.0, 'CTEX': 5.0, 'DAT': 5.0, 'MAKX': 5.0, 'OND': 5.0, 'TINT': 5.0}
+   bad by fund {} by year {}
+all_20230321161950.csv to 2023-03-20 rows 403501 differ>0.1%: 0, >2%: 0 | last day differ 0 of 126 | gone since: 11
+   dead {'CLIX': 269.0, 'ANEW': 58.0, 'SPXB': 53.0, 'CTEX': 8.0, 'UCYB': 8.0, 'VERS': 8.0, 'DAT': 5.0, 'MAKX': 5.0, 'OND': 5.0, 'TINT': 5.0, 'SUPL': 4.0}
+   bad by fund {} by year {}
+all_20230602093928.csv to 2023-06-01 rows 409927 differ>0.1%: 0, >2%: 0 | last day differ 0 of 126 | gone since: 11
+   dead {'CLIX': 269.0, 'ANEW': 58.0, 'SPXB': 53.0, 'CTEX': 8.0, 'UCYB': 8.0, 'VERS': 8.0, 'DAT': 5.0, 'MAKX': 5.0, 'OND': 5.0, 'TINT': 5.0, 'SUPL': 4.0}
+   bad by fund {} by year {}
+upw_20260407013002.csv to 2026-04-06 rows 4827 differ>0.1%: 0, >2%: 0 | last day differ 0 of 1 | gone since: 0
+urty_20240605130433.csv to 2024-06-04 rows 3604 differ>0.1%: 0, >2%: 0 | last day differ 0 of 1 | gone since: 0
+usd_20260420155653.csv to 2026-04-17 rows 4836 differ>0.1%: 0, >2%: 0 | last day differ 0 of 1 | gone since: 0
+uvg_20110719002925.csv unreadable IndexError list index out of range
+uvxy_20140327174607.csv to 2014-03-26 rows 623 differ>0.1%: 1, >2%: 0 | last day differ 0 of 1 | gone since: 0
+uvxy_20170506084102.csv to 2017-05-05 rows 1407 differ>0.1%: 20, >2%: 0 | last day differ 0 of 1 | gone since: 0
+uvxy_20190714044728.csv to 2019-07-12 rows 1956 differ>0.1%: 0, >2%: 0 | last day differ 0 of 1 | gone since: 0
+uvxy_20240104011925.csv to 2024-01-03 rows 3083 differ>0.1%: 0, >2%: 0 | last day differ 0 of 1 | gone since: 0
+uvxy_20251009005725.csv to 2025-10-08 rows 3525 differ>0.1%: 0, >2%: 0 | last day differ 0 of 1 | gone since: 0
+uwm_20181008180214.csv to 2018-10-05 rows 2949 differ>0.1%: 0, >2%: 0 | last day differ 0 of 1 | gone since: 0
+uwm_20240605131157.csv to 2024-06-04 rows 4372 differ>0.1%: 0, >2%: 0 | last day differ 0 of 1 | gone since: 0
+uym_20120918123933.csv unreadable IndexError list index out of range
+uym_20120925121853.csv unreadable IndexError list index out of range
+uym_20231227055944.csv to 2023-12-26 rows 4258 differ>0.1%: 0, >2%: 0 | last day differ 0 of 1 | gone since: 0
+vers_20240820000049.csv to 2024-08-16 rows 0 differ>0.1%: 0, >2%: 0 | last day differ 0 of 0 | gone since: 1
+vixy_20240513053751.csv to 2024-05-10 rows 3361 differ>0.1%: 0, >2%: 0 | last day differ 0 of 1 | gone since: 0
+zsl_20110719004054.csv unreadable IndexError list index out of range
+zsl_20231226094754.csv to 2023-12-22 rows 3792 differ>0.1%: 0, >2%: 0 | last day differ 0 of 1 | gone since: 0

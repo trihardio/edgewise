@@ -1,0 +1,7 @@
+{
+ "note": "The reviewer's January choices: the 5 best of 120 versions by Sharpe since July 2020 (scripts/research/round21/review_calm_coins/main.py, data/main2.log; made again by scripts/research/round21/wire_calm_bulls.py). A version: days of wildness, coins in the universe, share of them sold short, stop (0 = none), gate.",
+ "picks": {
+  "2026": [[90, 100, 0.4, 0.5, "bull"], [30, 100, 0.4, 0.5, "bull"], [90, 200, 0.4, 0.5, "bull"], [180, 100, 0.2, 0.5, "bull"], [90, 100, 0.2, 0.5, "broad"]],
+  "2027": [[90, 100, 0.4, 0.5, "bull"], [30, 100, 0.4, 0.5, "bull"], [90, 200, 0.4, 0.5, "bull"], [180, 100, 0.2, 0.5, "bull"], [180, 100, 0.4, 0.5, "bull"]]
+ }
+}

@@ -1,0 +1,15 @@
+# monthly_sales notes
+- Clock: hand in by 11:00, nothing new after 10:15 (24 Dec).
+- Publication time of each company's sales: Anue news list (api.cnyes.com, no robots.txt), one stamped notice a company. `dl_cn.py` -> data/cn/<month>.parquet, resumes; `stamps.py` matches to codes by the printed numbers (99% equal today's figure, so later corrections do not matter). Hole mid-2018 to mid-2019.
+- Prices: round 20's Yahoo files + `dl_px.py` (Yahoo) + `dl_fm.py` (FinMind, dead names). `build.py` -> data/tw.npz, `sim.py` = daily simulator (agrees with the reviewer's monthly book within a point a year, run2.py).
+- Event study (`ev.py`, first 11 months): the market takes the news at the next open (top 5% +2.3% overnight, t 18); buying at that open earns only +0.4% more than waiting for the 12th.
+- Read-through from early reporters to late ones (`peers.py`): predicts their sales, not their price. DEAD.
+- P/E for the second board (`pe.py`): -2.0 points a year, t -1.0, no better than a random fact. DEAD, leave tw_sales_tpex as it is.
+- New sales facts (`facts2.py`) with weights refitted each January (`learn2.py`): main 27.1%/1.32 against 25.9%/1.19, second board 36.1%/1.33 against 28.2%/1.08. Best lead.
+- US monthly 8-K reporters: `us_monthly.py`, running.
+- Next: `main.py` (pooled book, yearly chain, luck, 2x costs, hedge), then speed again with all stamps.
+- 09:15: with 68 of 167 months stamped: all-version yearly chain, both boards, bought at the first open after the notice 36.6%/1.42/fall 42%; round 20's rule in the same simulator 28.3%/1.07/33%; publication day adds 1.6 points a year (t 2.0, 77 of 84 versions). 0050 with dividends 18.3%/0.93.
+- Top 5% scores: +2.3% overnight before anyone can buy, +0.9% more to the usual entry day (t 6.2).
+- DEAD: industry surprise (ind), Korea and Japan read-through (xmkt; Korea top tenth +0.59% a month, t 1.7), US monthly 8-K reporters (us_monthly), P/E on TPEx (pe). Japan retailers: kabutan.jp has dated headlines (crawl delay 3 s, very few sales headlines a page), not fetched.
+- The final job script (job_final.sh) reruns everything once the stamp download has all months. Then same.py, trials.csv, report.md.
+- 12:40 FINISHED (attempt 8): all stamps in, job_final.sh done, `lots.py` and `final.py` add whole lots. Handed in 33.4%/1.53/34 (`returns_tw_sales_publication.csv`), 40.2%/1.56/40 without lots. report.md is the answer; the 09:15 figures above came from 68 of 167 stamped months and are replaced.

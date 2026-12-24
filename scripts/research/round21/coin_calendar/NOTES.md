@@ -1,0 +1,17 @@
+# coin_calendar notes
+- 2026-12-24: already on paper from round 20: Kick-off Short, Upgrade Fade, Prize Fade. 23 kinds of Binance notice by RELEASE time are dead (round 20). Not done before: by EFFECTIVE hour, calendars, governance votes.
+- Binance robots.txt closes `*/bapi/` (only `*/bapi/fe/` is open) and the HTML pages answer 202 empty: no new Binance downloads from there. Free way: the public Telegram preview t.me/s/binance_announcements (no robots.txt).
+- Found: t.me/s/coindar = 68,764 posts of dated coin events since 2018 with the real publication time. t.me/s/binance_announcements = 9,268 posts with hours in the text.
+- `tg_dl.sh` fetches (background), one request at a time.
+- Hourly prices, funding, costs of 660 coins, dead ones in: round20/statarb/data (open.npy, fund.npy, coins.csv; hour 0 = 2019-12-01, ends 2026-11-30).
+- 07:45 OG fan token around 415 OG Dota match days (`og1.py`, OpenDota): -0.10% in 6 h (t -0.7), +0.06% to the other fan tokens. Dead: esports buyers do not behave like football buyers.
+- 07:45 Snapshot votes (`gov1.py`, 19,442 proposals, 98 coins): nothing over t 2.5 at publication or vote start (all: +0.5% in 168 h, t 2.3 to 2.5).
+- 07:50 Weekly epoch hours (`epoch1.py`), Kick-off on perps (`fp1.py`: gross 0.3% = cost), Nvidia and AI coins (`world1.py`): dead. CHZ fell after all 5 openings of a men's Euro, World Cup, Club World Cup (-16.7% in a week), next one is June 2028: note only.
+- Coindar parser works (`tg_parse.py`, `cal_parse.py`, `cats.py`). `cal1.py` = event panel by kind. Next: `cal2.py` = every kind x anchor x hold as a book, yearly rolling choice.
+- 09:05 Coindar fully loaded (84k events 2020-26, 27k on our coins). All kinds, rolling: about 0 (`cal2.py`). Busy calendars as a ranking: dead (`cal3.py`). Another listing (`list1/2.py`): -3.0% in a week (t -5.4) but rolling only 11%, Sharpe 0.47, fall 54%.
+- WARNING for the paper book Upgrade Fade (`up_chk.py`): 191 upgrades in Coindar that no exchange notice covered lose for a short (-0.59% in 96 h; 2024-26 the coins ROSE 1 to 3%). Only the exchange-announced ones fell.
+- Open lead: token swaps (`swap1.py`): short on the day of the swap or at the exchange's "completed" notice.
+- OKX (data/okx/all.tsv, 3,047 titles) and KuCoin (data/kc/all.tsv) notice archives come from their documented public APIs.
+- 09:25 LEAD, "Reopen Fade" (`swap4.py`): short the perp 1 h after an exchange (Binance, KuCoin, OKX) says a token swap/rebrand/migration is COMPLETED, or a coin's new network is integrated and deposits are open. 103 trades on 98 days, +5.2% net in 168 h (t 3.9), positive every year 2020-26, rolling 2022-26 18.3% a year, Sharpe 1.27, fall 18.2%; without 2025 4.6%. Beats 60 of 60 draws of same-age coins and of other days. Perps older than 60 days only: 9.5%, Sharpe 0.78. Not a twin of any book (same.py 0.20).
+- Doing: fresh proof on coins without a perp then (`fresh1.py`, spot bars), Bitget Telegram as another venue.
+- 09:55 FINISHED. One survivor, Reopen Fade (MOONSHOT), see report.md; returns in `returns_reopen_fade.csv`, events in `reopen_events.csv`. Fresh proof on 96 events without a perp agrees. Bitget's channel gave one new event.

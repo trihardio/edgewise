@@ -1,0 +1,45 @@
+heavy: note from the round 21 lead (2026-12-24): read the new "Deadline" section at the end of scripts/research/round21/BRIEF.md. Labs hand in by 11:00 local time, start nothing new from 10:15.
+heavy: keep each job under about 1 GB (float32, work through a grid in chunks, one symbol at a time). Above 2 GB this 8 GB Mac swaps and all 17 labs crawl.
+heavy: a rule that acts weekly or monthly must be run on every possible start day; report the average, not the best (a claim broke on this today).
+heavy: wildcard, hourly_miner, index_options, physical_weekly, reachable_asia, coin_calendar, calendar_money: if your prompt does not say "swarm run", your lab has another owner. Stop your jobs and answer "moved to the swarm run".
+heavy: 2 jobs are running, waiting for a turn
+flow2     2022-01-01  2026-11-30
+flow1     2020-09-01  2026-11-30
+lean      2023-11-02  2026-12-22
+flowlist  2024-01-01  2026-12-21
+leanlist  2024-01-02  2026-12-22
+vote      2011-01-03  2026-12-22
+nthree    2011-01-03  2026-12-21
+engineA   2004-01-02  2026-12-21
+filing    2016-01-04  2026-12-21
+fast      2016-01-04  2026-12-21
+fasth     2016-01-04  2026-12-21
+flowv     2022-01-01  2026-12-21
+leanv     2023-11-02  2026-12-22
+steady {'yr': np.float64(48.9), 'sr': np.float64(4.14), 'dd': np.float64(7.9), 'years': '+14 +32 +42 +121 +51'} | old {'yr': np.float64(44.7), 'sr': np.float64(3.53), 'dd': np.float64(10.3), 'years': '+5 +33 +32 +132 +43'} | max gap to lab file 3.4e-07
+  money {'cr': 0.35, 'id': 0.265, 'us': 0.385} units {'flowv': 0.214, 'leanv': 0.136, 'vote': 0.164, 'nthree': 0.101, 'engineA': 0.091, 'fasth': 0.294}
+  random later data leaves weights: [True, True, True, True, True]
+   idx_early_us_late 49.0 4.18 8.1
+   reverse 48.9 4.1 7.6
+   crypto_late 48.9 4.11 7.8
+   crypto_early 48.8 4.15 7.7
+aggressive {'yr': np.float64(67.7), 'sr': np.float64(3.95), 'dd': np.float64(9.7), 'years': '+16 +41 +66 +152 +87'} | old {'yr': np.float64(61.6), 'sr': np.float64(3.5), 'dd': np.float64(11.7), 'years': '+8 +43 +48 +160 +80'} | max gap to lab file 2.3e-07
+  money {'cr': 0.356, 'id': 0.263, 'us': 0.381} units {'flowv': 0.436, 'leanv': 0.276, 'vote': 0.162, 'nthree': 0.1, 'engineA': 0.09, 'fasth': 0.291}
+  random later data leaves weights: [True, True, True, True, True]
+   idx_early_us_late 67.8 3.97 9.8
+   reverse 67.5 3.94 8.6
+   crypto_late 67.5 3.95 9.3
+   crypto_early 67.6 3.96 9.4
+moonshot {'yr': np.float64(81.3), 'sr': np.float64(3.95), 'dd': np.float64(9.5), 'years': '+21 +51 +80 +175 +106'} | old {'yr': np.float64(76.6), 'sr': np.float64(3.12), 'dd': np.float64(20.8), 'years': '+6 +51 +63 +205 +105'} | max gap to lab file 4.0e-07
+  money {'cr': 0.356, 'id': 0.263, 'us': 0.381} units {'flowv': 0.49, 'leanv': 0.311, 'vote': 0.162, 'nthree': 0.1, 'engineA': 0.136, 'fasth': 0.436}
+  random later data leaves weights: [True, True, True, True, True]
+   idx_early_us_late 81.3 3.97 9.7
+   reverse 81.0 3.93 9.0
+   crypto_late 81.0 3.95 9.2
+   crypto_early 81.1 3.96 9.2
+
+level on the same days: book in the file with the list, the round 19/20 book it replaces
+flowlist flow2 2024-01-01 {'yr': np.float64(53.4), 'sr': np.float64(2.81), 'dd': np.float64(7.0), 'years': '+59 +62 +35'} {'yr': np.float64(47.4), 'sr': np.float64(2.64), 'dd': np.float64(8.0), 'years': '+40 +62 +36'} corr 0.933
+leanlist lean 2024-01-02 {'yr': np.float64(52.9), 'sr': np.float64(1.96), 'dd': np.float64(17.0), 'years': '+7 +55 +108'} {'yr': np.float64(45.5), 'sr': np.float64(1.76), 'dd': np.float64(17.3), 'years': '+4 +50 +92'} corr 0.997
+fasth filing 2016-01-04 {'yr': np.float64(27.0), 'sr': np.float64(2.22), 'dd': np.float64(8.1), 'years': '+28 +28 +12 +9 +5 +18 +43 +29 +40 +43 +49'} {'yr': np.float64(21.4), 'sr': np.float64(1.36), 'dd': np.float64(39.6), 'years': '+38 +22 -10 +3 +60 -5 +17 +31 +24 +49 +24'} corr 0.536
+fast filing 2016-01-04 {'yr': np.float64(26.9), 'sr': np.float64(1.75), 'dd': np.float64(32.4), 'years': '+43 +27 +13 +8 -7 +11 +34 +42 +39 +50 +47'} {'yr': np.float64(21.4), 'sr': np.float64(1.36), 'dd': np.float64(39.6), 'years': '+38 +22 -10 +3 +60 -5 +17 +31 +24 +49 +24'} corr 0.758

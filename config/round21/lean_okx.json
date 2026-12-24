@@ -1,0 +1,5 @@
+{
+ "note": "Made by scripts/research/round21/wire_lean_okx.py. picks: from this date, whose ratios are read (B Binance, G Gate, X OKX), always on OKX's coins. left: coins that OKX took down before the paper account began, [first ms, last date].",
+ "picks": {"2026-07-01": "G", "2027-01-01": "G"},
+ "left": {"SOPH": [0, "2026-11-30"]}
+}

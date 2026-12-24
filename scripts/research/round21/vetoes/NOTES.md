@@ -1,0 +1,7 @@
+# vetoes: notes (2026-12-24)
+- `idx_flags.py`, `coin_flags.py`, `us_flags.py` write the loser flags (data/*_flags.parquet). `idx_books.py` replays nine Jakarta books with block / block+exit and 100 matched random flags (log_*.txt, idxb_*.parquet, idxp_*.parquet).
+- `idx_trades.py` + `idx_kill.py`: every trade of the nine books; what the part of a trade killed by a flag earned against the rest of the same book. `idx_overlay.py` = the same as an account, by year, fixed and rolling lists, 200 random kills.
+- 08:00 IDX first result: negative-equity letter E and fresh LQ45/IDX30 joiners: 80 kills, +13.7 points a kill after costs, t 4.4, every year positive, all nine books better. Director sales weaker (t 1.3 at 60 sessions, 2.2 at 20). MSCI deletions: 4 kills, too few.
+- Coins (`coin_books.py`): team/fund posts do NOT help (Flow -3.2 a year). Borrow over 100% and unlocks over 5% in 30 days help a little in Flow, Picker, Lean.
+- US (`us_vet.py`): paper-seller filings do not mark losers inside Insider Scorecard or Filing Drift. Late-filing notices do (both books). Share-sale filings (dilution) help Filing Drift: +2.0 a year, Sharpe +0.26.
+- 09:25 DONE. Coins: short list borrow>100% + unlock>5% in 30 days helps (five-book t 3.0, twins 0 of 100 as good); all-flags yearly choice fails. IDX: rolling list +5.8 a year pooled, mostly 2026; director sales carry no news against look-alikes, letter E does. US: dead. See report.md.

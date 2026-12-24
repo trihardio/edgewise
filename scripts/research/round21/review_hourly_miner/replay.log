@@ -1,0 +1,5 @@
+coins the lab holds that my panel lacks set()
+lab targets, my account {'cagr': np.float64(28.6), 'sh': np.float64(1.68), 'dd': np.float64(13.9), 'yrs': {2022: np.float64(7.0), 2023: np.float64(12.5), 2024: np.float64(30.2), 2025: np.float64(48.6), 2026: np.float64(47.5)}}
+daily correlation with lab file 0.9427 mean abs gap 17.47 bp
+yearly choice on my account (hourly clock only) {2022: (0.5, 0, 0.015, 0), 2023: (0.5, 0, 0.015, 0), 2024: (0.5, 0, 0.015, 0), 2025: (0.5, 0, 0.015, 0), 2026: (0.2, 0, 0.006, 1)} {'cagr': np.float64(29.3), 'sh': np.float64(1.68), 'dd': np.float64(10.9), 'yrs': {2022: np.float64(16.5), 2023: np.float64(25.5), 2024: np.float64(28.7), 2025: np.float64(27.5), 2026: np.float64(47.5)}}
+Sharpe of every setting 2022-26 min/median/max 0.53 1.36 1.82

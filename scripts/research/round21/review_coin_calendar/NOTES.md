@@ -1,0 +1,11 @@
+# Review coin_calendar notes
+- attempt 8: folder did not exist, started from zero.
+- plan: ev1.py = own event candidates from raw archives (cand.csv, 728 rows); panel.py = own hourly panel from round16/p2_data/binance (delisted perps are padded with flat zero-volume bars: mask them); then sim.py = 72 settings + yearly choice. Lab code NOT opened yet.
+- panel.py done (data/*.npy), ev2.py done: my_events.csv = 111 events on 105 days by my own parser. Next sim.py. Known mis-map in mine: GALUSDT 2022-06 (Galatasaray), NEO 2022-04 (FLM).
+- sim.py on my 111 events: rolling 2022-26 29.4% a year, Sharpe 1.61, fall 11.5%; years 5.3 9.9 26.0 142.8 0.1; without 2025 10.2% Sharpe 0.80. 168h be eq: +5.58% t 4.24. Next: stress (placebo, old perps, top trades, Telegram-only), then compare with the lab code.
+- lab code read. cmp.py: 94 of the lab's 103 events are in my 111; 93 have the same hour and the same net to within noise (5.90 vs 5.84%). Mine adds 17 (regex "Integrations", KuCoin rebrands), the lab's regex missed them: my rolling figure is higher (29.4 vs 18.3). No arithmetic fault found so far. Next stress.py (young perps, late, costs, stop, kinds, placebo), then fresh sample check, report.
+- stress 1: my events 27.9% Sharpe 1.64; lab's events in my simulator 20.5% / 1.23 (lab 18.3 / 1.27). Perps 60+ days: mine 12.3% / 0.94 / fall 21.0, lab's events 7.6% / 0.63. Without 2025: 8.9, 2.3, 8.8, 4.0. returns_reopen_fade_corrected.csv = mine, 60+ days.
+- stress2/3.out: 60+ perps survive 2x cost (10.9%), 6 h late (11.1%), 24 h late (14.9%), 25% stop 8.0%, no KuCoin 12.8%/1.24. fresh.py: fresh sample reproduced (-6.3% t -2.3; -11.0% t -3.8; 2025-26 -4.6%). plac.py running (plac.out).
+- plac.py done: real beats 97.5% to 100% of 200 draws in every cut, also for perps 60+ days. Left: Telegram times and sameness (tg.py, same.py), report.md, answer.
+- report.md written; verdict HOLDS (moonshot). Returns: returns_reopen_fade_corrected.csv = my events; returns_perps60.csv = 60+ days only. DONE.
+- data/*.npy removed to save disk; panel.py rebuilds them in a minute.

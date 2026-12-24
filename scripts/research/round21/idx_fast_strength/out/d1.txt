@@ -1,0 +1,33 @@
+heavy: note from the round 21 lead (2026-12-24): read the new "Deadline" section at the end of scripts/research/round21/BRIEF.md. Labs hand in by 11:00 local time, start nothing new from 10:15.
+heavy: keep each job under about 1 GB (float32, work through a grid in chunks, one symbol at a time). Above 2 GB this 8 GB Mac swaps and all 17 labs crawl.
+                        none                     up5                    up10                upfast10
+0.00  2.03 40.6% 18% 2x 1.46  2.10 40.9% 18% 2x 1.56  2.10 40.8% 17% 2x 1.56  2.14 40.9% 17% 2x 1.64
+0.15  2.10 40.9% 17% 2x 1.55  2.17 41.2% 17% 2x 1.64  2.17 41.1% 17% 2x 1.64  2.21 41.3% 17% 2x 1.72
+0.25  2.16 42.4% 18% 2x 1.62  2.23 42.6% 18% 2x 1.70  2.23 42.6% 18% 2x 1.71  2.27 42.8% 18% 2x 1.77
+0.35  2.15 42.6% 19% 2x 1.61  2.23 43.2% 18% 2x 1.72  2.24 43.2% 18% 2x 1.72  2.26 43.4% 19% 2x 1.77
+0.50  2.13 42.9% 18% 2x 1.60  2.20 43.3% 18% 2x 1.69  2.21 43.3% 18% 2x 1.70  2.22 43.4% 18% 2x 1.73
+Vote Book 2013-26                             38.1% Sh 2.22 xSh 1.94 DD 17.8 | +16 +7 -3 +66 +20 +8 +23 +16 +215 +18 +18 +29 +280 +12
+rolling, best 1 by Sharpe                     40.9% Sh 2.46 xSh 2.16 DD 18.7 | same risk  42.9% DD 19.6 | halves xSh +0.37 +0.08 +0.05 +0.49 | +18 +12 +4 +64 +20 +17 +20 +17 +246 +6 +19 +22 +293 +28
+   chosen {2013: '0.15|up5', 2014: '0.35|up5', 2015: '0.35|up5', 2016: '0.5|upfast10', 2017: '0.35|upfast10', 2018: '0.35|upfast10', 2019: '0.35|upfast10', 2020: '0.35|upfast10', 2021: '0.35|upfast10', 2022: '0.35|upfast10', 2023: '0.25|upfast10', 2024: '0.35|upfast10', 2025: '0.25|upfast10', 2026: '0.25|upfast10'}
+   2x costs                                   31.1% Sh 1.95 xSh 1.66 DD 23.4 | same risk  32.5% DD 24.6 | halves xSh +0.41 +0.16 +0.14 +0.52
+rolling, best 5 by Sharpe                     40.4% Sh 2.45 xSh 2.15 DD 18.2 | same risk  42.7% DD 19.3 | halves xSh +0.37 +0.06 +0.07 +0.44
+   2x costs                                   30.8% Sh 1.95 xSh 1.66 DD 22.7 | same risk  32.5% DD 24.1 | halves xSh +0.46 +0.12 +0.17 +0.48
+rolling, best 20 by Sharpe                    41.3% Sh 2.50 xSh 2.20 DD 17.7 | same risk  43.7% DD 18.7 | halves xSh +0.36 +0.16 +0.09 +0.48 | +19 +11 +2 +68 +20 +15 +22 +16 +241 +10 +20 +24 +288 +28
+   2x costs                                   31.3% Sh 1.98 xSh 1.68 DD 22.8 | same risk  33.0% DD 24.2 | halves xSh +0.42 +0.21 +0.14 +0.50
+rolling, best 1 by return per fall            39.2% Sh 2.35 xSh 2.06 DD 18.7 | same risk  40.6% DD 19.4 | halves xSh +0.23 +0.10 +0.05 +0.21 | +17 +9 +3 +66 +20 +17 +20 +17 +246 +6 +17 +27 +263 +19
+   chosen {2013: '0.0|none', 2014: '0.15|none', 2015: '0.35|none', 2016: '0.35|up5', 2017: '0.35|upfast10', 2018: '0.35|upfast10', 2019: '0.35|upfast10', 2020: '0.35|upfast10', 2021: '0.35|upfast10', 2022: '0.35|upfast10', 2023: '0.15|upfast10', 2024: '0.15|upfast10', 2025: '0.15|up5', 2026: '0.15|up5'}
+   2x costs                                   29.2% Sh 1.83 xSh 1.54 DD 26.1 | same risk  30.2% DD 27.3 | halves xSh +0.24 +0.17 +0.14 +0.24
+rolling, best 5 by return per fall            39.5% Sh 2.39 xSh 2.09 DD 17.7 | same risk  41.4% DD 18.5 | halves xSh +0.27 +0.11 +0.07 +0.26
+   2x costs                                   29.7% Sh 1.88 xSh 1.59 DD 23.7 | same risk  31.1% DD 25.2 | halves xSh +0.31 +0.17 +0.16 +0.29
+rolling, best 20 by return per fall           41.3% Sh 2.50 xSh 2.20 DD 17.7 | same risk  43.7% DD 18.7 | halves xSh +0.36 +0.16 +0.09 +0.48 | +19 +11 +2 +68 +20 +15 +22 +16 +241 +10 +20 +24 +288 +28
+   2x costs                                   31.3% Sh 1.98 xSh 1.68 DD 22.8 | same risk  33.0% DD 24.2 | halves xSh +0.42 +0.21 +0.14 +0.50
+Vote Book, mid-2020 on                        68.0% Sh 3.01 xSh 2.81 DD 17.8
+fast, mid-2020 on                             69.0% Sh 2.69 xSh 2.52 DD 18.9
+Vote Book: new buys wait (max 20) for value per trade rank >0.3  65.1% Sh 2.96 xSh 2.76 DD 17.9 | same risk  66.3% DD 18.1 | halves xSh +nan +nan -0.10 -0.02
+Vote Book: new buys wait (max 20) for value per trade rank >0.5  60.5% Sh 2.97 xSh 2.75 DD 16.0 | same risk  66.1% DD 17.4 | halves xSh +nan +nan -0.09 -0.04
+Vote Book: tilt 0.5-1.5 by value per trade    70.9% Sh 2.92 xSh 2.73 DD 18.8 | same risk  65.7% DD 17.6 | halves xSh +nan +nan -0.17 -0.00
+Vote Book: tilt 0-2 by value per trade        68.5% Sh 2.76 xSh 2.58 DD 21.7 | same risk  61.1% DD 19.7 | halves xSh +nan +nan -0.29 -0.19
+fast: new buys wait (max 20) for value per trade rank >0.3  70.3% Sh 2.75 xSh 2.57 DD 19.0 | same risk  70.8% DD 19.1 | halves xSh +nan +nan +0.09 +0.02
+fast: new buys wait (max 20) for value per trade rank >0.5  70.5% Sh 2.82 xSh 2.64 DD 19.4 | same risk  73.2% DD 20.0 | halves xSh +nan +nan +0.09 +0.14
+fast: tilt 0.5-1.5 by value per trade         76.1% Sh 2.67 xSh 2.51 DD 20.8 | same risk  68.7% DD 19.2 | halves xSh +nan +nan +0.03 -0.05
+fast: tilt 0-2 by value per trade             75.4% Sh 2.56 xSh 2.40 DD 22.8 | same risk  65.2% DD 20.2 | halves xSh +nan +nan +0.02 -0.23

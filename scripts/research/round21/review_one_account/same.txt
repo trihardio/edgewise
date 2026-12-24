@@ -1,0 +1,8 @@
+scripts/research/round21/review_one_account/returns_shared_coin_account_corrected.csv: SAME BET as the first line (compared with 142 of 142 files)
+                                                             book  daily  weekly  days
+                        round19/flowbook/returns_flow_machine.csv   0.71    0.70  1795
+                             round19/flowbook/returns_flow_v2.csv   0.70    0.67  1795
+                         round19/flowbook/returns_flow_grid10.csv   0.69    0.68  1795
+round20/review_alpha_miner/returns_miner_all_corrected_top100.csv   0.58    0.63  1795
+       round20/review_alpha_miner/returns_miner_all_corrected.csv   0.55    0.61  1795
+                        round20/alpha_miner/returns_miner_all.csv   0.52    0.58  1795

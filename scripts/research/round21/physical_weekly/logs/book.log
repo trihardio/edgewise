@@ -1,0 +1,29 @@
+BOOK six markets, best third, at most 1x: {'cagr': np.float64(5.54), 'vol': np.float64(9.33), 'sr': 0.62, 'dd': np.float64(19.4)} 2x 0.53 without best year 0.53 | 95-09 0.76 10-17 0.44 18-26 0.56 23-26 0.37 | gross 0.76
+   95:18 96:3 97:-10 98:6 99:-2 00:7 01:-6 02:22 03:-6 04:19 05:6 06:13 07:20 08:1 09:24 10:34 11:-10 12:5 13:5 14:5 15:5 16:-9 17:2 18:-2 19:-8 20:41 21:9 22:-3 23:8 24:11 25:-5 26:-1
+{1996: (7, ['insp corn+sorghum 13w', 'insp 26w', 'insp corn+sorghum 26w']), 2004: (8, ['insp corn+sorghum 13w', 'insp Pacific 13w', 'insp corn+sorghum 26w']), 2008: (20, ['shipped 26w', 'sales 26w', 'blend all sales']), 2012: (23, ['blend owed', 'sales 13w', 'sales 26w']), 2018: (23, ['sales 26w', 'sales 13w', 'owed known']), 2026: (23, ['sales 26w', 'blend all sales', 'owed known'])}
+best tenth: {'cagr': np.float64(5.92), 'vol': np.float64(9.41), 'sr': 0.66, 'dd': np.float64(24.4)} 2x 0.57 without best year 0.57 | 95-09 0.85 10-17 0.51 18-26 0.47 23-26 0.44 | gross 0.73
+   95:18 96:6 97:-10 98:12 99:-8 00:24 01:-8 02:10 03:-1 04:20 05:8 06:17 07:16 08:2 09:25 10:32 11:-7 12:8 13:4 14:12 15:5 16:-10 17:1 18:-2 19:-12 20:40 21:8 22:-7 23:12 24:8 25:-6 26:2
+best half: {'cagr': np.float64(5.59), 'vol': np.float64(9.35), 'sr': 0.63, 'dd': np.float64(19.5)} 2x 0.53 without best year 0.53 | 95-09 0.77 10-17 0.43 18-26 0.56 23-26 0.48 | gross 0.75
+   95:19 96:6 97:-9 98:8 99:-5 00:6 01:-4 02:22 03:-9 04:18 05:7 06:11 07:22 08:2 09:25 10:30 11:-13 12:5 13:3 14:6 15:6 16:-5 17:2 18:-3 19:-11 20:40 21:11 22:-3 23:9 24:11 25:-5 26:1
+all, no choice: {'cagr': np.float64(5.62), 'vol': np.float64(9.44), 'sr': 0.63, 'dd': np.float64(18.7)} 2x 0.53 without best year 0.54 | 95-09 0.75 10-17 0.48 18-26 0.55 23-26 0.60 | gross 0.76
+   95:19 96:4 97:-5 98:5 99:-6 00:9 01:-3 02:21 03:-8 04:14 05:3 06:11 07:23 08:1 09:26 10:24 11:-9 12:-4 13:5 14:12 15:5 16:0 17:5 18:-6 19:-8 20:39 21:9 22:-5 23:11 24:10 25:-7 26:8
+filled 1 days later still 0.65
+filled 5 days later still 0.55
+filled 10 days later still 0.57
+hold all six at equal risk, long: {'cagr': np.float64(0.92), 'vol': np.float64(10.14), 'sr': 0.14, 'dd': np.float64(51.8)} 2x 0.04 without best year 0.09 | 95-09 0.25 10-17 -0.37 18-26 0.36 23-26 -0.32 | gross 0.70
+   90:-8 91:-2 92:-1 93:14 94:-7 95:18 96:-2 97:2 98:-15 99:-18 00:3 01:-13 02:13 03:19 04:-1 05:8 06:14 07:23 08:4 09:3 10:15 11:-8 12:5 13:-16 14:-7 15:-15 16:0 17:-5 18:-5 19:-0 20:21 21:23 22:10 23:-11 24:-9 25:-4 26:10
+correlation with holding 0.13
+signals moved in time and the yearly choice repeated, 100 times: median, 95%, max [0.01 0.33 0.51]
+without CORN 0.44; without SOYBEAN 0.6; without WHEAT 0.64; without REDWHEAT 0.61; without SOYMEAL 0.55; without SOYOIL 0.71; 
+t of the mean 3.6 quarters won 61 % of 128 weeks won 54
+leverage 1x cap at 10% risk: {'cagr': np.float64(5.54), 'vol': np.float64(9.33), 'sr': 0.62, 'dd': np.float64(19.4)} 2x 0.53 without best year 0.53 | 95-09 0.76 10-17 0.44 18-26 0.56 23-26 0.37 | gross 0.76
+   95:18 96:3 97:-10 98:6 99:-2 00:7 01:-6 02:22 03:-6 04:19 05:6 06:13 07:20 08:1 09:24 10:34 11:-10 12:5 13:5 14:5 15:5 16:-9 17:2 18:-2 19:-8 20:41 21:9 22:-3 23:8 24:11 25:-5 26:-1
+   chance of losing half within ten years: 0.0
+leverage 2x cap at 20% risk: {'cagr': np.float64(10.05), 'vol': np.float64(18.48), 'sr': 0.61, 'dd': np.float64(38.5)} 2x 0.52 without best year 0.51 | 95-09 0.76 10-17 0.38 18-26 0.57 23-26 0.38 | gross 1.50
+   95:39 96:5 97:-20 98:11 99:-4 00:14 01:-13 02:47 03:-11 04:38 05:12 06:27 07:42 08:1 09:49 10:65 11:-20 12:10 13:10 14:8 15:10 16:-18 17:1 18:-5 19:-15 20:97 21:18 22:-6 23:15 24:21 25:-10 26:-2
+   chance of losing half within ten years: 0.067
+leverage 3x cap at 30% risk: {'cagr': np.float64(13.64), 'vol': np.float64(26.36), 'sr': 0.62, 'dd': np.float64(52.9)} 2x 0.53 without best year 0.52 | 95-09 0.77 10-17 0.34 18-26 0.61 23-26 0.40 | gross 2.12
+   95:62 96:6 97:-22 98:16 99:-7 00:22 01:-18 02:76 03:-18 04:46 05:12 06:41 07:71 08:1 09:65 10:86 11:-29 12:12 13:10 14:15 15:14 16:-28 17:2 18:-9 19:-18 20:169 21:30 22:-11 23:22 24:30 25:-13 26:-3
+   chance of losing half within ten years: 0.367
+three grain funds instead (0.10% a side, 3% a year borrow): {'cagr': np.float64(3.24), 'vol': np.float64(10.39), 'sr': 0.36, 'dd': np.float64(30.6)} 12:9 13:0 14:1 15:4 16:-12 17:-1 18:-7 19:-5 20:45 21:11 22:-3 23:7 24:16 25:-5 26:2
+futures, same days {'cagr': np.float64(1.5), 'vol': np.float64(5.71), 'sr': 0.29, 'dd': np.float64(19.4)}

@@ -1,0 +1,55 @@
+netm   3 as it is      a year  49.0% Sharpe 1.43 fall 33% | gain +0.00, weekdays better 0/5 | periods +0.00 +0.00 +0.00 +0.00
+netm   3 fast >.6      a year  50.5% Sharpe 1.48 fall 33% | gain +0.04, weekdays better 4/5 | periods +0.17 -0.01 +0.02 -0.02
+netm   3 fast >.7      a year  49.3% Sharpe 1.46 fall 34% | gain +0.02, weekdays better 2/5 | periods +0.21 -0.04 +0.01 -0.10
+netm   3 fast >.8      a year  51.5% Sharpe 1.52 fall 37% | gain +0.08, weekdays better 4/5 | periods +0.26 -0.04 +0.14 -0.05
+netm   3 fast >.9      a year  43.0% Sharpe 1.36 fall 32% | gain -0.07, weekdays better 2/5 | periods +0.16 -0.19 +0.10 -0.41
+netm   3 up day        a year  45.5% Sharpe 1.42 fall 32% | gain -0.02, weekdays better 3/5 | periods +0.01 -0.11 +0.23 -0.19
+netm   3 fast >.7, up  a year  45.2% Sharpe 1.42 fall 33% | gain -0.01, weekdays better 3/5 | periods +0.05 -0.10 +0.22 -0.21
+netm   3 fast >.8, up  a year  44.0% Sharpe 1.41 fall 33% | gain -0.02, weekdays better 2/5 | periods +0.08 -0.07 +0.16 -0.26
+netm   3 fast >.9, up  a year  37.9% Sharpe 1.32 fall 29% | gain -0.12, weekdays better 2/5 | periods +0.03 -0.23 +0.15 -0.47
+netm   5 as it is      a year  40.0% Sharpe 1.45 fall 35% | gain +0.00, weekdays better 0/5 | periods +0.00 +0.00 +0.00 +0.00
+netm   5 fast >.6      a year  42.1% Sharpe 1.51 fall 33% | gain +0.07, weekdays better 4/5 | periods +0.11 +0.00 +0.03 +0.11
+netm   5 fast >.7      a year  42.8% Sharpe 1.53 fall 32% | gain +0.09, weekdays better 4/5 | periods +0.28 -0.02 +0.06 +0.02
+netm   5 fast >.8      a year  41.7% Sharpe 1.51 fall 28% | gain +0.06, weekdays better 3/5 | periods +0.20 -0.09 -0.00 +0.09
+netm   5 fast >.9      a year  37.3% Sharpe 1.44 fall 26% | gain -0.01, weekdays better 3/5 | periods +0.04 -0.14 +0.15 -0.13
+netm   5 up day        a year  39.2% Sharpe 1.47 fall 31% | gain +0.03, weekdays better 3/5 | periods -0.02 +0.06 +0.25 -0.13
+netm   5 fast >.7, up  a year  39.7% Sharpe 1.51 fall 29% | gain +0.06, weekdays better 4/5 | periods +0.13 -0.09 +0.24 -0.05
+netm   5 fast >.8, up  a year  39.1% Sharpe 1.51 fall 27% | gain +0.06, weekdays better 4/5 | periods +0.19 -0.09 +0.15 -0.03
+netm   5 fast >.9, up  a year  34.8% Sharpe 1.47 fall 24% | gain +0.02, weekdays better 3/5 | periods +0.16 -0.15 +0.18 -0.17
+netm  10 as it is      a year  35.9% Sharpe 1.58 fall 26% | gain +0.00, weekdays better 0/5 | periods +0.00 +0.00 +0.00 +0.00
+netm  10 fast >.6      a year  35.5% Sharpe 1.56 fall 24% | gain -0.02, weekdays better 2/5 | periods -0.00 +0.03 -0.26 +0.12
+netm  10 fast >.7      a year  36.8% Sharpe 1.60 fall 22% | gain +0.02, weekdays better 3/5 | periods -0.01 +0.08 -0.13 +0.15
+netm  10 fast >.8      a year  39.4% Sharpe 1.70 fall 26% | gain +0.12, weekdays better 5/5 | periods +0.03 +0.20 -0.05 +0.28
+netm  10 fast >.9      a year  35.0% Sharpe 1.63 fall 22% | gain +0.05, weekdays better 4/5 | periods +0.13 +0.14 +0.08 -0.13
+netm  10 up day        a year  35.8% Sharpe 1.60 fall 24% | gain +0.03, weekdays better 3/5 | periods +0.07 +0.14 -0.02 -0.08
+netm  10 fast >.7, up  a year  36.3% Sharpe 1.63 fall 22% | gain +0.05, weekdays better 3/5 | periods +0.04 +0.05 +0.03 +0.10
+netm  10 fast >.8, up  a year  37.2% Sharpe 1.68 fall 25% | gain +0.10, weekdays better 4/5 | periods +0.10 +0.18 +0.08 +0.06
+netm  10 fast >.9, up  a year  30.0% Sharpe 1.56 fall 20% | gain -0.01, weekdays better 3/5 | periods +0.16 -0.00 +0.04 -0.28
+netsm  3 as it is      a year  44.7% Sharpe 1.35 fall 39% | gain +0.00, weekdays better 0/5 | periods +0.00 +0.00 +0.00 +0.00
+netsm  3 fast >.6      a year  51.1% Sharpe 1.50 fall 37% | gain +0.15, weekdays better 5/5 | periods +0.21 +0.12 +0.21 +0.07
+netsm  3 fast >.7      a year  52.1% Sharpe 1.52 fall 39% | gain +0.17, weekdays better 5/5 | periods +0.29 +0.09 +0.22 +0.08
+netsm  3 fast >.8      a year  50.0% Sharpe 1.46 fall 37% | gain +0.11, weekdays better 5/5 | periods +0.14 +0.21 +0.25 -0.10
+netsm  3 fast >.9      a year  48.1% Sharpe 1.44 fall 35% | gain +0.09, weekdays better 3/5 | periods +0.04 +0.37 +0.29 -0.28
+netsm  3 up day        a year  45.8% Sharpe 1.43 fall 39% | gain +0.07, weekdays better 5/5 | periods +0.01 +0.24 +0.14 -0.07
+netsm  3 fast >.7, up  a year  50.4% Sharpe 1.53 fall 36% | gain +0.18, weekdays better 5/5 | periods +0.23 +0.27 +0.27 +0.00
+netsm  3 fast >.8, up  a year  49.0% Sharpe 1.51 fall 38% | gain +0.16, weekdays better 5/5 | periods +0.05 +0.32 +0.49 -0.14
+netsm  3 fast >.9, up  a year  41.6% Sharpe 1.39 fall 33% | gain +0.03, weekdays better 3/5 | periods -0.03 +0.29 +0.25 -0.32
+netsm  5 as it is      a year  45.1% Sharpe 1.57 fall 33% | gain +0.00, weekdays better 0/5 | periods +0.00 +0.00 +0.00 +0.00
+netsm  5 fast >.6      a year  45.7% Sharpe 1.60 fall 30% | gain +0.02, weekdays better 3/5 | periods +0.13 +0.02 -0.16 +0.09
+netsm  5 fast >.7      a year  45.0% Sharpe 1.57 fall 29% | gain -0.00, weekdays better 2/5 | periods +0.14 +0.09 -0.26 +0.02
+netsm  5 fast >.8      a year  45.1% Sharpe 1.57 fall 31% | gain -0.01, weekdays better 2/5 | periods +0.10 -0.05 -0.15 +0.03
+netsm  5 fast >.9      a year  43.7% Sharpe 1.54 fall 28% | gain -0.04, weekdays better 1/5 | periods -0.03 -0.00 +0.10 -0.22
+netsm  5 up day        a year  43.6% Sharpe 1.56 fall 29% | gain -0.02, weekdays better 1/5 | periods -0.08 +0.01 +0.06 -0.06
+netsm  5 fast >.7, up  a year  43.3% Sharpe 1.55 fall 31% | gain -0.03, weekdays better 2/5 | periods -0.03 -0.02 -0.06 -0.02
+netsm  5 fast >.8, up  a year  43.8% Sharpe 1.56 fall 30% | gain -0.01, weekdays better 3/5 | periods -0.08 +0.04 +0.04 -0.05
+netsm  5 fast >.9, up  a year  40.3% Sharpe 1.53 fall 24% | gain -0.04, weekdays better 2/5 | periods -0.05 +0.02 +0.16 -0.31
+netsm 10 as it is      a year  39.4% Sharpe 1.61 fall 25% | gain +0.00, weekdays better 0/5 | periods +0.00 +0.00 +0.00 +0.00
+netsm 10 fast >.6      a year  37.6% Sharpe 1.56 fall 25% | gain -0.05, weekdays better 0/5 | periods +0.01 -0.05 -0.28 +0.08
+netsm 10 fast >.7      a year  36.9% Sharpe 1.51 fall 26% | gain -0.10, weekdays better 1/5 | periods -0.05 -0.11 -0.32 +0.06
+netsm 10 fast >.8      a year  37.1% Sharpe 1.50 fall 26% | gain -0.11, weekdays better 1/5 | periods -0.09 -0.05 -0.16 -0.15
+netsm 10 fast >.9      a year  35.9% Sharpe 1.48 fall 24% | gain -0.13, weekdays better 2/5 | periods -0.08 -0.06 +0.04 -0.38
+netsm 10 up day        a year  34.4% Sharpe 1.46 fall 26% | gain -0.16, weekdays better 1/5 | periods -0.13 -0.05 -0.27 -0.17
+netsm 10 fast >.7, up  a year  35.1% Sharpe 1.47 fall 26% | gain -0.14, weekdays better 2/5 | periods -0.17 -0.09 -0.19 -0.10
+netsm 10 fast >.8, up  a year  35.6% Sharpe 1.50 fall 28% | gain -0.12, weekdays better 1/5 | periods -0.08 -0.08 -0.05 -0.25
+netsm 10 fast >.9, up  a year  31.8% Sharpe 1.41 fall 25% | gain -0.20, weekdays better 1/5 | periods -0.14 -0.13 -0.02 -0.54
+netsm 3, fast and up: gain +0.16, passes 0.41 of the best three; random filters of the same odds: mean -0.03 sd 0.06 best +0.08

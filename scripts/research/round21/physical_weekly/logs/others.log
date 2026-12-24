@@ -1,0 +1,62 @@
+ethanol 2010-06-04 00:00:00 863 6 [18.3, 24.1]
+ethanol stocks: tight, corn, level             2014 net  0.33  2x  0.29 gross  0.36 | <00   nan 00s   nan 10-17  0.18 18-26  0.39
+ethanol stocks: tight, gasoline, level         2014 net  0.05  2x  0.04 gross  0.07 | <00   nan 00s   nan 10-17  0.01 18-26  0.07
+ethanol stocks: tight, producers, level        2014 net  0.36  2x  0.28 gross  0.43 | <00   nan 00s   nan 10-17  0.33 18-26  0.37
+ethanol stocks: tight, corn, 4w change         2014 net  0.24  2x  0.14 gross  0.33 | <00   nan 00s   nan 10-17  0.48 18-26  0.15
+ethanol stocks: tight, gasoline, 4w change     2014 net  0.20  2x  0.18 gross  0.23 | <00   nan 00s   nan 10-17  0.14 18-26  0.23
+ethanol stocks: tight, producers, 4w change    2014 net  0.34  2x  0.17 gross  0.50 | <00   nan 00s   nan 10-17 -0.19 18-26  0.51
+ethanol stocks: tight, corn, 13w change        2014 net  0.31  2x  0.25 gross  0.37 | <00   nan 00s   nan 10-17  0.39 18-26  0.29
+ethanol stocks: tight, gasoline, 13w change    2014 net  0.40  2x  0.38 gross  0.42 | <00   nan 00s   nan 10-17  0.71 18-26  0.29
+ethanol stocks: tight, producers, 13w change   2014 net  0.16  2x  0.05 gross  0.28 | <00   nan 00s   nan 10-17 -0.33 18-26  0.32
+reefer lanes [78, 85, 129, 197, 187, 183, 197, 169, 135, 68] yoy [nan, 0.06, -0.01, 0.02, 0.04, 0.14, 0.15, -0.05, 0.07, 0.06, -0.14, 0.11, 0.11, 0.0, 0.01, 0.07, -0.09, -0.01, 0.16, 0.04, -0.1, 0.15, 0.18, -0.11, -0.07, -0.05, 0.02, 0.35]
+reefer trucks: truckload, rate yoy             2002 net  0.02  2x -0.09 gross  0.12 | <00   nan 00s  0.47 10-17 -0.01 18-26 -0.37
+reefer trucks: food makers fall, rate yoy      2002 net  0.18  2x  0.06 gross  0.30 | <00   nan 00s  0.31 10-17  0.33 18-26 -0.04
+reefer trucks: truckload, rate yoy less fuel   2002 net -0.17  2x -0.31 gross -0.04 | <00   nan 00s  0.31 10-17 -0.11 18-26 -0.65
+reefer trucks: food makers fall, rate yoy less 2002 net  0.05  2x -0.10 gross  0.19 | <00   nan 00s  0.27 10-17 -0.06 18-26 -0.07
+reefer trucks: truckload, rate 4w              2001 net -0.39  2x -0.65 gross -0.13 | <00   nan 00s -0.13 10-17 -0.46 18-26 -0.58
+reefer trucks: food makers fall, rate 4w       2001 net -0.07  2x -0.36 gross  0.22 | <00   nan 00s -0.43 10-17 -0.39 18-26  0.52
+reefer trucks: truckload, rate 13w             2002 net -0.12  2x -0.30 gross  0.05 | <00   nan 00s  0.27 10-17 -0.15 18-26 -0.47
+reefer trucks: food makers fall, rate 13w      2002 net -0.06  2x -0.26 gross  0.14 | <00   nan 00s -0.09 10-17 -0.06 18-26 -0.05
+reefer trucks: truckload, shortage             2001 net  0.10  2x -0.10 gross  0.30 | <00   nan 00s  0.78 10-17 -0.01 18-26 -0.42
+reefer trucks: food makers fall, shortage      2001 net -0.17  2x -0.40 gross  0.05 | <00   nan 00s -0.50 10-17 -0.22 18-26  0.15
+reefer trucks: truckload, shortage 13w change  2002 net -0.09  2x -0.37 gross  0.19 | <00   nan 00s  0.17 10-17 -0.05 18-26 -0.35
+reefer trucks: food makers fall, shortage 13w  2002 net -0.58  2x -0.89 gross -0.26 | <00   nan 00s -0.97 10-17 -0.86 18-26 -0.01
+reefer trucks: truckload, shortage against sea 2003 net -0.02  2x -0.22 gross  0.18 | <00   nan 00s  0.26 10-17  0.09 18-26 -0.33
+reefer trucks: food makers fall, shortage agai 2003 net -0.21  2x -0.43 gross  0.01 | <00   nan 00s  0.05 10-17 -0.71 18-26  0.03
+diesel: truckload fall on 13w rise             2004 net -0.12  2x -0.23 gross -0.01 | <00   nan 00s -0.35 10-17 -0.11 18-26  0.04
+rail 2017-03-26 00:00:00 {'coal': ['Coal unit'], 'petrol': ['Petroleum Products'], 'metals': ['Metals'], 'iron': ['Iron and Steel Scrap'], 'motor': ['Motor Vehicles and Equipment'], 'fertil': ['Fertilizer'], 'chem': ['Chemicals'], 'grain unit': ['Grain unit'], 'contain': ['Containers'], 'lumber': ['Lumber and Wood Products'], 'crushed': ['Crushed Stone, Sand and Gravel']}
+rail loads: All to UNP basket, growth          2019 net -0.56  2x -0.74 gross -0.38 | <00   nan 00s   nan 10-17   nan 18-26 -0.56
+rail loads: All to UNP basket, growth 13w chan 2019 net -0.49  2x -0.73 gross -0.25 | <00   nan 00s   nan 10-17   nan 18-26 -0.49
+rail loads: coal to UNP basket, growth         2019 net  0.25  2x  0.10 gross  0.40 | <00   nan 00s   nan 10-17   nan 18-26  0.25
+rail loads: coal to UNP basket, growth 13w cha 2019 net -0.11  2x -0.32 gross  0.10 | <00   nan 00s   nan 10-17   nan 18-26 -0.11
+rail loads: contain to UNP basket, growth      2019 net -0.73  2x -0.88 gross -0.57 | <00   nan 00s   nan 10-17   nan 18-26 -0.73
+rail loads: contain to UNP basket, growth 13w  2019 net -0.41  2x -0.62 gross -0.20 | <00   nan 00s   nan 10-17   nan 18-26 -0.41
+rail loads: coal to BTU basket, growth         2019 net  0.70  2x  0.66 gross  0.75 | <00   nan 00s   nan 10-17   nan 18-26  0.70
+rail loads: coal to BTU basket, growth 13w cha 2019 net -0.12  2x -0.18 gross -0.05 | <00   nan 00s   nan 10-17   nan 18-26 -0.12
+rail loads: metals to NUE basket, growth       2019 net  0.01  2x -0.07 gross  0.10 | <00   nan 00s   nan 10-17   nan 18-26  0.01
+rail loads: metals to NUE basket, growth 13w c 2019 net -0.17  2x -0.27 gross -0.06 | <00   nan 00s   nan 10-17   nan 18-26 -0.17
+rail loads: iron to NUE basket, growth         2019 net -0.32  2x -0.43 gross -0.22 | <00   nan 00s   nan 10-17   nan 18-26 -0.32
+rail loads: iron to NUE basket, growth 13w cha 2019 net -0.39  2x -0.52 gross -0.27 | <00   nan 00s   nan 10-17   nan 18-26 -0.39
+rail loads: fertil to CF basket, growth        2019 net  0.10  2x -0.02 gross  0.21 | <00   nan 00s   nan 10-17   nan 18-26  0.10
+rail loads: fertil to CF basket, growth 13w ch 2019 net -0.40  2x -0.54 gross -0.27 | <00   nan 00s   nan 10-17   nan 18-26 -0.40
+rail loads: chem to UNP basket, growth         2019 net -0.40  2x -0.60 gross -0.20 | <00   nan 00s   nan 10-17   nan 18-26 -0.40
+rail loads: chem to UNP basket, growth 13w cha 2019 net -0.54  2x -0.77 gross -0.30 | <00   nan 00s   nan 10-17   nan 18-26 -0.54
+rail loads: coal to GAS_US, growth 13w change  2019 net -0.15  2x -0.19 gross -0.12 | <00   nan 00s   nan 10-17   nan 18-26 -0.15
+rail loads: petrol to CRUDE_W, growth 13w chan 2019 net -0.18  2x -0.20 gross -0.17 | <00   nan 00s   nan 10-17   nan 18-26 -0.18
+rail loads: metals to COPPER, growth 13w chang 2019 net -0.42  2x -0.44 gross -0.41 | <00   nan 00s   nan 10-17   nan 18-26 -0.42
+rail loads: grain unit to CORN, growth 13w cha 2019 net  0.72  2x  0.66 gross  0.77 | <00   nan 00s   nan 10-17   nan 18-26  0.72
+rail loads: All to CRUDE_W, growth 13w change  2019 net  0.28  2x  0.27 gross  0.30 | <00   nan 00s   nan 10-17   nan 18-26  0.28
+rail loads: All to COPPER, growth 13w change   2019 net  0.35  2x  0.33 gross  0.37 | <00   nan 00s   nan 10-17   nan 18-26  0.35
+spread ['price_spread'] <ArrowStringArray>
+[                 'Corn',           'Durum Wheat', 'Hard Red Spring Wheat',
+ 'Hard Red Winter Wheat', 'Soft Red Winter Wheat',              'Soybeans']
+Length: 6, dtype: str
+no map Durum Wheat
+no map Hard Red Spring Wheat
+basis: port over farm, level                   2005 net  0.23  2x  0.17 gross  0.28 | <00   nan 00s  0.13 10-17 -0.13 18-26  0.65
+basis: port over farm, 13w change              2002 net -0.21  2x -0.31 gross -0.11 | <00   nan 00s -0.50 10-17 -0.05 18-26 -0.03
+Corn (1407, 15) 
+Soybean (1407, 15) 
+basis: cash beats future 4w                    2004 net -0.20  2x -0.27 gross -0.13 | <00   nan 00s -0.25 10-17 -0.61 18-26  0.19
+basis: cash beats future 13w                   2006 net  0.39  2x  0.36 gross  0.42 | <00   nan 00s  0.79 10-17  0.49 18-26  0.09
+basis: cash beats future 26w                   1990 net   nan  2x   nan gross   nan | <00   nan 00s   nan 10-17   nan 18-26   nan

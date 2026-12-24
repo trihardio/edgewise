@@ -7,7 +7,9 @@ tags: [system, dev]
 ## Inbox
 - [x] Better market predictions for IDX, crypto and world: where each is going over the next days, weeks, months and years. Asked by Rassam 2026-12-24; done, D-240: ranges and base rates from 1 day to 3 years; no direction edge found.
 - [x] The same for the stock and coin analysis: better predictions over days, weeks, months and years. Asked by Rassam 2026-12-24; done, D-240.
-- [ ] Round 21, the next batch of strategy tests (`/round`). Start on 2026-12-25 or when the Mac is free. Asked by Rassam 2026-12-24.
+- [x] Round 21, the next batch of strategy tests (`/round`). Asked by Rassam 2026-12-24; done the same day, D-241.
+- [ ] Rassam decides: may Lemma use Anue's news pages for the Taiwan sales strategy on paper? Their rules forbid using the information for profit. It is built and waits (D-241).
+- [ ] Rassam decides: keep reading Binance's `bapi` notices (Upgrade Fade, Prize Fade) and Yahoo `query1`? Their robots files close both to scripts (D-241).
 - [x] Crypto strategy from the insider data (whales, exchange flows, smart money, holders), as lab `insider_crypto` of round 20. Asked by Rassam 2026-12-23; details in [[Handoff]].
 - [x] Pop-up with a ding, 10 to 15 seconds, only for top events: "CPI in 10 minutes", "PPI in 10 minutes", something big in the insider data. Asked by Rassam 2026-12-23; details in [[Handoff]]. Built the same day (D-229), seen live before the PCE release.
 - [ ] Show the 25 round 19 accounts in the app: `books` in `GET /api/forward-bot` (D-220), WIN and MOONSHOT apart; the redesign tab has the details
@@ -19,6 +21,8 @@ tags: [system, dev]
 - [x] Forward bot screen: the overdue message still says checks wait while the lid is shut (`ui/src/screener/ForwardBot.tsx`); since D-217 they wait only while the Mac sleeps or dark-wakes. Fix the sentence, then `make ui-build` Done 2026-12-24 (D-235).
 - [x] Quant: the S&P 500 row (ES) shows no prices on 2026-12-22 while Nasdaq and Russell do; find out why 2026-12-24 (D-235): prices were back; one failed Yahoo call blanked the row for 15 minutes. It now asks twice and logs the reason. The failure of the 22nd itself left no trace.
 - [ ] Rassam's calls left open by round 18 (D-215; trend on paper and the 1R target were settled in D-217): the IDX profit book F2 on paper, unpassed, after its share counts are fixed; the 4-hour-close stop logged as a shadow exit on the listing short; the two grading changes in `scripts/research/round18/audit/` (`drawdown.diff`, `mc_gate.diff`).
+- [ ] Log and score the new price forecasts live (D-240): 1 day to 3 years, all markets, stocks and coins. Until then only the backtest says the ranges hold.
+- [ ] Rassam's call left open by D-240: whether the older "Next week" and "Next day" panels go, now that Price forecast covers them with slightly different figures.
 - [ ] Forecast log gaps (round 18): 146 of 507 hourly forecasts and 4 of 9 IHSG 08:45 calls were missed, so challengers take longer to judge. Probably the Mac asleep; not checked.
 - [ ] Rassam's calls left open by round 17 (D-214; the lid rule was settled in D-217): the IDX calm breakout (A) on paper at 0.25% although it failed its drawdown limit (recommended: no); a place on a screen for the Crypto Flow Book and [[Crypto Trend Majors]] (both run with no screen today).
 - [ ] IDX market dip, calm leader (B, round 17): independent review before any paper test. It passed 6 of 6 narrowly on 36 entry days, and with delisted stocks at 2x costs it loses 0.2% a trade. Start: `scripts/research/round17/idx_hit/report.md`.
@@ -71,10 +75,13 @@ tags: [system, dev]
 
 
 ## Next
+- [ ] Build the Report Vote Book (IDX, round 21) before the March 2027 reports.
+- [ ] Add the IDX companies that died between June 2021 and June 2026 to the research price table, then rerun the IDX books: results since round 19 are flattered.
+- [ ] Big Money Lean: find a replacement for Binance's all-accounts long/short ratio, which stopped behaving normally in mid 2025.
 - [ ] Tomorrow, on Rassam's word: publish the downloads for `v2026.12.24` (only the Apple-chip Mac build was missing, GitHub had no free machine), then tell him the link can be shared. Steps in [[Handoff]].
 - [ ] Rassam: run `scripts/rename_folder.sh` in Terminal with every Claude tab, VS Code and the desktop app closed (project folder Edgewise to Lemma). Tested on copies only; run `make map` afterwards.
 - [ ] Rassam's call: delete `~/edgewise-undo-2026-12-23` (81 MB, the only undo copy from before the code was renamed)? Asked 2026-12-24, no answer yet.
-- [ ] After the release: check the walkthrough and the storage move (`desktop/home.js`) in an installed app on Mac and Windows, and the page crawler in one live paid run. The faster crawler is not committed yet; it goes out with D-237.
+- [ ] After the release: check the walkthrough and the storage move (`desktop/home.js`) in an installed app on Mac and Windows, and the page crawler in one live paid run. The faster crawler was released on 2026-12-24 (`82f1523`).
 - [ ] Rerun the saved IDX batch jobs that grade the live scan's strategies (v10, Alt v4, Calm v5 and the rest) with one tick of slippage, so the Screener's grades match the engine since D-182 (about 0.09R a trade less; five of six still pass in round 12)
 - [ ] Watch B1, the early exit on crypto swing plans (D-182): it runs on paper with its gate not passed; read its closed trades against the same plans' stop-and-target result once there are 30
 - [ ] API open files (D-185): the limit is 4096 now, but pipes and sockets grew all day before 2026-12-10; count the worker's pipes, sockets and yfinance handles after a day up and find the cause if they climb
@@ -146,6 +153,7 @@ tags: [system, dev]
 
 
 ## Done
+- [x] Round 21 (D-241), 2026-12-24: 27 claims, 22 held, 5 weaker; fourteen new paper accounts, each with a card in the Strategy Tester
 - [x] Price forecast from 1 day to 3 years on the IDX, Crypto and World briefs and in Stock and Coin analysis (D-240), 2026-12-24: ranges that held about as promised, how often it rose before, no direction edge
 - [x] Desk bots as low-polygon people in a log cabin, a picture for every long wait, a microphone for Pip, a better Brain Atlas (D-237, D-238), 2026-12-24
 - [x] History of the questions to the Desk bots (D-239), 2026-12-24: "Your questions" on the Desk, by day, with search; each opens with its answer. Questions to Pip and from other screens are in it. Asked by Rassam the same day.

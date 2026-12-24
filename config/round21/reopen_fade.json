@@ -1,0 +1,5 @@
+{
+ "about": "Yearly settings of Reopen Fade: the five of 72 with the best Sharpe on all days from March 2020 to the year before, by the reviewer's own code on his own 109 events (scripts/research/round21/wire_reopen_fade.py runs it again and gives his corrected returns to the last digit). The choice for 2027 stands on data to 30 November 2026. Fields: filter (any, or nd = skip a coin that fell over 10% more than the average coin in 24 hours), hours held, hedge (be = BTC and ETH half each, alt = the 15 most traded alts), size (eq = 25%, vol = 25% x 6% / daily volatility, 30% at most).",
+ "2026": [["any", 168, "be", "vol"], ["nd", 168, "be", "vol"], ["any", 168, "be", "eq"], ["nd", 168, "be", "eq"], ["any", 168, "alt", "vol"]],
+ "2027": [["any", 168, "be", "eq"], ["nd", 168, "be", "eq"], ["any", 336, "be", "eq"], ["any", 168, "be", "vol"], ["nd", 336, "be", "eq"]]
+}

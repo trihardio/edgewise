@@ -1,0 +1,7 @@
+"""The names each book would hold today.  picks_now.py sg|hk|my  (after dl_sg.py / hkbb.py prices / dl_my.py and panel.py have refreshed the data)"""
+import sys, numpy as np, pandas as pd, warnings
+from feat import *; from learn import scores, picks
+warnings.filterwarnings("ignore"); m = sys.argv[1]; mn, px, kind, step, gate, Y0 = {"sg": (1e5, .05, "ret", 40, True, 2001), "hk": (1e6, 0, "ret", 20, False, 2010), "my": (3e5, .1, "rank", 40, False, 2005)}[m]
+A = load(m); dt = pd.DatetimeIndex(A["dates"]); T = len(dt); dd, L = dead(A["c"]); C = ff(A["c"]); days = np.arange(T - 1 - ((T - 261) // step) * step, T, step); F = facts(A, days, m); R = forward(A, days, dd, L); R[-1] = np.nan
+ok = (F["traded60"] > .85) & (F["value"] > mn) & A["can"][days] & (A["raw"][days] >= px); ok &= A["known"][days] if "known" in A else True; S, W = scores(F, np.where(ok, R, np.nan), ok & np.isfinite(R), dt[days].year.to_numpy(), Y0, kind)
+X = np.stack([__import__("learn").ranks(F[k], ok) for k in W.index], -1); S[-1] = np.where(ok[-1], X[-1] @ W.iloc[:, -1].to_numpy(), np.nan); lr = [np.nanmean(R[i, ok[i]]) for i in range(len(days) - 1)]; ix = np.cumprod(1 + np.array(lr)); print(m, dt[-1].date(), "names in the list", int(ok[-1].sum()), "| list against its average of 200 days:", "above" if ix[-1] > ix[-max(200 // step, 1):].mean() else "below (cash)" if gate else "below (no gate in this book)"); print(" ".join(A["codes"][j] for j in np.argsort(-np.nan_to_num(S[-1], nan=-9))[:20]))

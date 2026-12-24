@@ -1,0 +1,29 @@
+Vote Book                                     40.6% Sh 2.31 xSh 2.03 DD 17.8 | +28 +98 +16 +7 -3 +66 +20 +8 +23 +16 +215 +18 +18 +29 +280 +12
+VOTE BOOK PLUS                                42.7% Sh 2.55 xSh 2.25 DD 17.7 | same risk  45.4% DD 18.8 | halves xSh +0.17 +0.16 +0.09 +0.48 | +28 +86 +19 +11 +2 +68 +20 +15 +22 +16 +241 +10 +20 +24 +288 +28
+fast vote book                                37.3% Sh 1.98 xSh 1.72 DD 19.6 | same risk  34.2% DD 17.9 | halves xSh +0.05 -0.88 -0.59 -0.04 | +25 +64 +22 +17 +11 +45 +0 +9 +10 +10 +243 -5 +25 +6 +272 +57
+invested 0.65, names 17.5, turnover 9.7 a year, trades 2066, win 33%, mean 1.9%, median -3.1%, held 20, entry days 1397
+  without its 10 best names                   30.5% Sh 2.04 xSh 1.72 DD 16.9 | same risk  32.6% DD 18.1 | halves xSh +0.13 +0.03 +0.17 +0.42
+  without its 20 best names                   22.6% Sh 1.70 xSh 1.35 DD 16.9 | same risk  24.2% DD 18.3 | halves xSh +0.17 +0.04 +0.13 +0.20
+without 2025 plus {'cagr': np.float64(33.4), 'sh': np.float64(2.12), 'dd': np.float64(17.7), 'mar': np.float64(1.89), 'ulc': np.float64(6.6)} Vote Book {'cagr': np.float64(31.4), 'sh': np.float64(1.9), 'dd': np.float64(17.8), 'mar': np.float64(1.76), 'ulc': np.float64(7.1)} fast {'cagr': np.float64(28.4), 'sh': np.float64(1.62), 'dd': np.float64(19.6), 'mar': np.float64(1.44), 'ulc': np.float64(8.3)}
+without 2021 and 2025 plus {'cagr': np.float64(24.7), 'sh': np.float64(1.75), 'dd': np.float64(17.7), 'mar': np.float64(1.4), 'ulc': np.float64(6.8)} Vote Book {'cagr': np.float64(23.5), 'sh': np.float64(1.55), 'dd': np.float64(17.8), 'mar': np.float64(1.32), 'ulc': np.float64(7.3)} fast {'cagr': np.float64(19.6), 'sh': np.float64(1.28), 'dd': np.float64(19.6), 'mar': np.float64(1.0), 'ulc': np.float64(8.5)}
+  2x costs: Vote Book                         29.1% Sh 1.75 xSh 1.46 DD 27.2
+  2x costs: Plus                              32.7% Sh 2.04 xSh 1.74 DD 22.8 | same risk  34.6% DD 24.3 | halves xSh +0.23 +0.21 +0.14 +0.50 | +18 +73 +11 +2 -5 +55 +8 +8 +14 +9 +214 +2 +14 +18 +258 +18
+  Rp 1 bn: Vote Book                          41.3% Sh 2.32 xSh 2.04 DD 17.8
+  Rp 1 bn: Plus                               43.0% Sh 2.54 xSh 2.24 DD 17.7 | same risk  45.7% DD 18.8 | halves xSh +0.13 +0.14 +0.09 +0.44
+  Rp 5 bn, sells 10% of a day, impact .5: Vote Book  35.7% Sh 2.06 xSh 1.78 DD 20.1
+  Rp 5 bn, sells 10% of a day, impact .5: Plus  38.2% Sh 2.29 xSh 1.99 DD 19.6 | same risk  40.2% DD 20.8 | halves xSh +0.10 +0.18 +0.14 +0.44
+  one session late: Vote Book                 38.4% Sh 2.19 xSh 1.91 DD 21.2
+  one session late: Plus                      39.1% Sh 2.34 xSh 2.05 DD 20.0 | same risk  41.4% DD 21.2 | halves xSh +0.14 +0.04 -0.01 +0.34
+  no interest: Vote Book                      38.8% Sh 2.23 xSh 1.94 DD 18.4
+  no interest: Plus                           40.5% Sh 2.44 xSh 2.14 DD 18.6 | same risk  43.0% DD 19.7 | halves xSh +0.14 +0.13 +0.08 +0.45
+  trading band 2%: Vote Book                  41.0% Sh 2.37 xSh 2.08 DD 17.2
+  trading band 2%: Plus                       41.4% Sh 2.58 xSh 2.27 DD 16.5 | same risk  45.0% DD 17.9 | halves xSh +0.22 +0.18 -0.02 +0.35
+  only names over Rp 3 bn a day: Vote Book    23.5% Sh 1.70 xSh 1.36 DD 24.1
+  only names over Rp 3 bn a day: Plus         26.8% Sh 1.98 xSh 1.63 DD 20.3 | same risk  27.8% DD 21.1 | halves xSh +0.19 +0.27 +0.17 +0.42
+block draws: gain in Sharpe +0.22, 5% to 95% +0.07 to +0.37, above zero 100%
+worst fall in shuffled histories: middle 20 1 in 20 29 half lost 0.0
+one stock-week in ten cannot be bought, 20 runs: Sharpe over bills Plus 2.24 Vote Book 2.02 Plus better in 20
+Plus with 10 voters 2.229
+same lists ranked by yearly strength 2.219
+random names from the same lists: mean 2.101 sd 0.027 best 2.154
+clocks only, no fast book 2.117 fast book only, no clock 2.16 Vote Book 2.028

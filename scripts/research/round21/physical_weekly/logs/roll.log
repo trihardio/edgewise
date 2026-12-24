@@ -1,0 +1,17 @@
+73 versions
+all crops versions, best 0.33, 1x cap: {'cagr': np.float64(5.79), 'vol': np.float64(9.4), 'sr': 0.65, 'dd': np.float64(23.9)} 2x 0.57 without best year 0.57 | 95-09 0.80 10-17 0.46 18-26 0.58 23-26 0.81 | gross 0.73
+   95:22 96:6 97:-9 98:9 99:-5 00:11 01:-1 02:17 03:-2 04:7 05:3 06:13 07:28 08:3 09:16 10:28 11:-5 12:2 13:10 14:2 15:10 16:-8 17:0 18:-3 19:-10 20:34 21:5 22:-3 23:12 24:15 25:-8 26:13
+all crops versions, best 0.10, 1x cap: {'cagr': np.float64(6.41), 'vol': np.float64(9.66), 'sr': 0.69, 'dd': np.float64(23.0)} 2x 0.61 without best year 0.62 | 95-09 0.87 10-17 0.52 18-26 0.56 23-26 0.80 | gross 0.69
+   95:23 96:19 97:-13 98:14 99:-4 00:20 01:-5 02:2 03:-1 04:13 05:5 06:19 07:25 08:1 09:16 10:30 11:-4 12:6 13:8 14:2 15:8 16:-7 17:1 18:-3 19:-10 20:31 21:5 22:-4 23:12 24:10 25:-8 26:18
+all crops versions, best 1.00, 1x cap: {'cagr': np.float64(6.05), 'vol': np.float64(9.6), 'sr': 0.66, 'dd': np.float64(17.6)} 2x 0.57 without best year 0.59 | 95-09 0.74 10-17 0.55 18-26 0.63 23-26 0.87 | gross 0.74
+   95:22 96:8 97:-8 98:7 99:-8 00:9 01:3 02:18 03:-5 04:5 05:-4 06:14 07:29 08:0 09:21 10:21 11:-5 12:0 13:3 14:7 15:10 16:-1 17:8 18:-5 19:-7 20:33 21:6 22:-2 23:12 24:15 25:-10 26:19
+{1996: ['insp Pacific 13w', 'insp corn+sorghum 13w', 'insp corn+sorghum 26w', 'insp China 26w', 'insp 26w'], 2005: ['insp corn+sorghum 13w', 'insp Pacific 13w', 'insp corn+sorghum 26w', 'insp 26w', 'insp China 26w'], 2010: ['sales 26w', 'blend sales', 'blend owed', 'blend all sales', 'sales not China 26w'], 2015: ['blend owed', 'sales 26w', 'sales 13w', 'owed', 'owed known'], 2020: ['sales 26w', 'blend all sales', 'blend sales', 'sales not China 26w', 'sales 13w'], 2026: ['sales 26w', 'owed known', 'blend all sales', 'blend sales', 'sold and shipped log']}
+same, cap 3x at 10% risk: {'cagr': np.float64(6.28), 'vol': np.float64(11.12), 'sr': 0.6, 'dd': np.float64(27.5)} 2x 0.51 without best year 0.50 | 95-09 0.72 10-17 0.39 18-26 0.59 23-26 0.70 | gross 0.91
+   95:28 96:6 97:-10 98:8 99:-9 00:10 01:-6 02:31 03:-1 04:6 05:2 06:15 07:28 08:3 09:16 10:30 11:-6 12:2 13:6 14:-0 15:10 16:-7 17:-1 18:2 19:-17 20:55 21:5 22:-3 23:12 24:14 25:-13 26:20
+inspections only: {'cagr': np.float64(6.27), 'vol': np.float64(9.15), 'sr': 0.71, 'dd': np.float64(16.8)} 2x 0.64 without best year 0.66 | 95-09 0.81 10-17 0.36 18-26 0.88 23-26 0.58 | gross 0.78
+   95:22 96:6 97:-9 98:9 99:-5 00:11 01:-1 02:17 03:-2 04:6 05:3 06:15 07:23 08:7 09:14 10:14 11:-8 12:4 13:4 14:-6 15:8 16:11 17:-0 18:-6 19:9 20:25 21:15 22:12 23:6 24:18 25:-6 26:2
+sales only: {'cagr': np.float64(6.39), 'vol': np.float64(9.89), 'sr': 0.68, 'dd': np.float64(23.9)} 2x 0.62 without best year 0.56 | 95-09 1.25 10-17 0.53 18-26 0.59 23-26 0.92 | gross 0.68
+   07:28 08:-0 09:18 10:30 11:-2 12:6 13:8 14:-0 15:8 16:-8 17:2 18:-4 19:-10 20:32 21:4 22:-4 23:12 24:13 25:-9 26:20
+logistics only: {'cagr': np.float64(1.43), 'vol': np.float64(10.13), 'sr': 0.19, 'dd': np.float64(24.9)} 2x 0.13 without best year 0.12 | 95-09 -0.09 10-17 0.15 18-26 0.37 23-26 0.35 | gross 0.54
+   06:-6 07:-2 08:-10 09:13 10:9 11:-1 12:-15 13:6 14:15 15:11 16:-16 17:5 18:-3 19:-6 20:18 21:-4 22:12 23:9 24:5 25:-8 26:8
+random third of the same pool, 20 times: [0.49 0.61 0.74]

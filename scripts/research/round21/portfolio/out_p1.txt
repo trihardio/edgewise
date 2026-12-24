@@ -1,0 +1,64 @@
+reproduce 44.7/10.3 61.6/11.7 76.6/20.8: (np.float64(44.7), np.float64(10.3)) (np.float64(61.6), np.float64(11.7)) (np.float64(76.6), np.float64(20.8))
+          years  mean   vol   sr     a     b     c  plan  psr
+voteplus   15.9  29.0  19.3  1.5  15.1  20.7   NaN  15.1  0.6
+idx9        4.9  36.8  17.9  2.1  13.3  22.7   NaN  13.3  0.5
+reportv     3.9  15.1  18.7  0.8   6.9  -1.4  17.0  -1.4 -0.3
+slowusd    46.9   8.9  12.1  0.7   7.1   7.4   NaN   7.1  0.3
+slowidr    20.9   8.5  12.5  0.7   6.0   3.7   NaN   3.7 -0.0
+btc4       10.4  20.4  43.3  0.5   5.1  25.5   NaN   5.1  0.1
+crowd      15.9  16.2  16.6  1.0   9.4  10.2  14.5   9.4  0.3
+twpub      11.9  27.1  24.4  1.1  15.9  19.8  20.0  15.9  0.5
+shared      4.9  20.7   6.7  3.1   7.4  15.4   NaN   7.4  1.1
+calmbull    4.9  12.5  12.0  1.0   3.5   3.0   NaN   3.0  0.3
+flowv       4.9  33.0  14.5  2.3  17.6  21.5   NaN  17.6  1.2
+leanv       3.1  44.6  22.2  2.0  13.5  22.4  21.0  13.5  0.6
+pickerv     4.9  24.4  14.5  1.7   6.9  13.0   NaN   6.9  0.5
+leanokx     1.9  50.5  19.5  2.6  12.4  25.9  20.0  12.4  0.6
+carry3      5.9  10.8   2.0  5.5   4.8  13.2   9.0   4.8  2.5
+reopen      4.9  25.8  15.6  1.7   7.4  13.5  10.0   7.4  0.5
+calmnot    16.9   7.1   6.7  1.1   5.4   3.9   NaN   3.9 -0.0
+auction    18.9   8.9  12.4  0.7   6.9   5.9   NaN   5.9  0.2
+grain      31.9   6.2   9.1  0.7   5.0   6.9   9.0   5.0  0.1
+farm       26.9   8.8   9.6  0.9   6.2   5.9   NaN   5.9  0.2
+fast       10.9  24.9  14.1  1.8  12.8  17.3   NaN  12.8  0.6
+fasth      10.9  24.5  11.7  2.1  12.7  18.8   NaN  12.7  0.7
+myq        19.9  11.3   6.9  1.6   7.3   8.0   NaN   7.3  0.5
+hkq        14.9   8.6  13.9  0.6   6.0   3.5   NaN   3.5 -0.0
+sgq        23.9   5.4   6.6  0.8   4.5   5.0   5.0   4.5  0.1
+six         4.9  29.4  15.2  1.9  10.4  17.4   NaN  10.4  0.7
+flow2       4.9  30.5  14.2  2.1  16.3  19.3   NaN  16.3  1.1
+lean        3.1  39.8  22.1  1.8  12.1  17.8  20.0  12.1  0.5
+vote       15.9  30.1  21.0  1.4  15.6  21.6   NaN  15.6  0.6
+nthree     15.9  40.3  39.0  1.0  20.1  26.4   NaN  20.1  0.4
+engineA    22.9  29.1  35.9  0.8  17.9  17.3   NaN  17.3  0.4
+filing     10.9  20.5  13.1  1.6  11.0  12.2   NaN  11.0  0.5
+picker      4.9  24.5  15.3  1.6   7.0  12.4   NaN   7.0  0.5
+miner       4.9  20.6  15.2  1.4   7.3   8.6   NaN   7.3  0.5
+carry       5.9  11.1   2.3  4.9   5.0  13.4  10.1   5.0  2.2
+twmain     19.9  26.4  30.2  0.9  16.2  15.7  16.5  15.7  0.4
+voteplus  old vote 0.98 leaders 0.82 state 0.69 | new idx9 0.87 reportv 0.53
+idx9      old vote 0.85 leaders 0.75 state 0.75 | new voteplus 0.87 reportv 0.57
+reportv   old idxevent 0.64 rescue 0.64 state 0.57 | new idx9 0.57 voteplus 0.53
+slowusd   old engineA 0.82 wus 0.59 cef 0.57 | new slowidr 0.85 hkq 0.42
+slowidr   old engineA 0.69 cef 0.64 wus 0.55 | new slowusd 0.85 sgq 0.50
+btc4      old rotcore 0.59 etf 0.52 wcoin 0.39 | new slowidr 0.23 slowusd 0.22
+crowd     old wus 0.58 engineA 0.49 cef 0.34 | new calmnot 0.41 slowidr 0.40
+twpub     old twtpex 0.86 twmain 0.83 engineA 0.38 | new slowidr 0.43 hkq 0.41
+shared    old flow2 0.68 flow1 0.65 miner 0.54 | new flowv 0.70 leanokx 0.47
+calmbull  old miner 0.40 flow1 0.36 wcoin 0.30 | new shared 0.36 flowv 0.33
+flowv     old flow2 0.95 flow1 0.77 miner 0.41 | new shared 0.70 six 0.43
+leanv     old lean 1.00 miner 0.16 listing1 0.14 | new leanokx 0.59 shared 0.28
+pickerv   old picker 0.92 mlbook 0.24 cef 0.17 | new shared 0.19 leanokx 0.17
+leanokx   old lean 0.59 flow1 0.29 flow2 0.25 | new leanv 0.59 shared 0.47
+carry3    old carry 0.87 rotcore 0.31 lockup 0.23 | new calmbull 0.20 hkq 0.18
+reopen    old flow2 0.25 listing1 0.23 bounce 0.21 | new shared 0.23 flowv 0.22
+calmnot   old engineA 0.38 wus 0.32 sshield 0.30 | new crowd 0.41 slowusd 0.30
+auction   old mlbook 0.18 flow2 0.08 flow1 0.08 | new flowv 0.07 idx9 0.06
+grain     old etf 0.37 phys 0.32 kick 0.12 | new farm 0.06 carry3 0.04
+farm      old phys 0.13 teamexit 0.11 rotcore 0.09 | new carry3 0.07 grain 0.06
+fast      old filing 0.73 cef 0.46 wus 0.44 | new fasth 0.77 slowidr 0.40
+fasth     old filing 0.49 wus 0.19 engineA 0.16 | new fast 0.77 slowusd 0.14
+myq       old cef 0.44 sshield 0.30 engineA 0.29 | new sgq 0.47 slowidr 0.46
+hkq       old cef 0.41 twmain 0.37 twtpex 0.37 | new slowidr 0.47 sgq 0.43
+sgq       old cef 0.43 twtpex 0.38 sshield 0.37 | new slowidr 0.50 myq 0.47
+six       old miner 0.66 flow2 0.38 flow1 0.35 | new shared 0.47 flowv 0.43

@@ -1,0 +1,23 @@
+# calendar_money notes
+- 2026-12-24: read the brief and the dropped ideas. Already dead, not retried as they were: SPY-TLT month-end rebalancing, turn of month on indexes, pre-holiday days, long Asian closures, Lebaran on IHSG, IDX dividends at ex-date, oil/gas/gold months. Closed-end-fund tax loss = Winter Shield book already.
+- Yahoo's API closes robots.txt to scripts, so prices come only from files earlier rounds saved (`panel.py` joins them: total-return close and open).
+- Next: `scan1.py` counts dates for each family (quarter start, bond month end, option expiry, tax, MSCI days, Ramadan), then a rolling book of the families that hold.
+- scan1 (1,133 cells) and scan2/scan3 (about 170 cells), t over dates, excess over the asset's own other days:
+  - Bond funds, last 5-10 sessions of a month: TLT +0.4 to +0.8%, t 4.5 to 5.9, holds 2013-19 and 2020-26; first 7 sessions: -0.7%, t -5.4, holds. Same in IEF, LQD, TIP (one bet). Vanguard bond mutual funds book the month's dividend on its last day: not usable.
+  - TLT falls into the 10y and 30y auctions: -0.35 and -0.47% in the 5 sessions before, t -3.5 and -3.7.
+  - Quarter start, 15 sessions: country basket +1.0% t 2.0, EWZ 1.9 t 2.4, EIDO 2.8 t 4.4; other months' first 15 sessions are BELOW average everywhere (S&P since 1928 -0.46 t -2.9; quarter starts +0.75 t 3.1).
+  - Dead: Ramadan before/during/after (no t over 2.3, signs flip), option expiry (S&P after-expiry dip gone since 2013), VIX settlement (flips), MSCI days, US/UK/Australia/India/Japan tax dates, commodity-index new-year rebalance (-0.3% t -1.1), month-end dollar hedging flow (t 2-4 until 2019, gone since 2020), last year's worst country funds in January (-0.7%).
+- Next: pre-2002 and foreign-bond proof of the bond clock from yields, then the rolling book.
+- Rolling pick of ONE window is weak (TLT 3.8% a year, best 10 blended 7.0%, all 128 versions blended 8.0% Sharpe 0.86, worst fall 15%). `machine.py`, which learns every session of the month without my windows, only beats random calendars in bonds (0.33 vs 0.10 at the 95th) and emerging markets (0.11 vs -0.05); all other groups dead after costs.
+- `cond.py`: the first-week fall of TLT IS the long auctions: 3 sessions before to the day of a 10y/20y/30y auction -0.62%, t -6.7, 408 events, every era; first 7 sessions without an auction -0.05%. After the auction +0.38% t 3.9. Month end +0.93% (t 4.3) in Feb/May/Aug/Nov (refunding months, when the index grows longest), about 0.1% otherwise.
+  Trap: rows of cond.py that split the FIRST 7 sessions by "this month's" return use the future; ignore them.
+- Next: Japanese auctions as fresh proof (MOF), announcement lag, rolling book.
+- FRESH PROOF (`japan.py`, window fixed on US data first): Japanese 10/20/30/40-year auctions 1989-2026, 3 sessions before to auction day: 20y bond -0.27% t -8.1 (920 events), 30y -0.43% t -8.4; holds 2002-12, 2013-19, 2020-26; absent before 2002. MOF file read through the Mac's previewer (no xls library here).
+- Live source found: home.treasury.gov Tentative-Auction-Schedule.xml, six months of dates ahead (robots allow). fiscaldata's own auction table is two months late (ends 15 October 2026), so November-December 2026 come from the Treasury file.
+- `clock.py` (216 versions, rolling 2008-26, TLT, close fills): best 1 = 9.1% a year, Sharpe over bills 0.62, fall 23%; best 20 blended 10.0%, 0.75, 17.6%; all versions 9.0%, 0.78, 12.0%; 2x costs 5.8-6.8%; open fills 8.4-10.6%. Holding TLT: 2.3%, 48% fall. About 60-68 full turns a year: cost is the enemy.
+- Next: luck check by shifted calendars, cheaper instrument (TMF at a third), quarter-start fund sleeve, both in one account.
+- Luck check (`combo.py`): the whole yearly procedure on 300 calendars shifted at random averages a Sharpe of -0.25 over cash, 95th 0.30, best 0.62; the real one has 0.84. TMF at a third of the size saves cost: 12.6% against 9.3% (2010-26).
+- Quarter-start funds: excess Sharpe 0.38 against 0.39 at the 95th percentile of random windows (5.6% of random ones are better); beside the clock they add no more than holding 25% SPY all the time (12.0% / 1.01 against 11.2% / 1.08). DEAD as a book.
+- `scan4.py`: coupon settlement days, corporate tax days: nothing. Metals fall in the 3 sessions after a long auction (GLD -0.43% t -3.2, SLV -0.64% t -2.6), one of about 90 cells: not claimed.
+- `final.py` = shares really held, whole shares, $10,000. Then report.md, trials.csv.
+- `metals.py`: gold and silver around auctions fail the shifted-calendar check (gold 11-16% of random ones better). Lab finished 09:20: report.md, trials.csv, returns_*.csv written.

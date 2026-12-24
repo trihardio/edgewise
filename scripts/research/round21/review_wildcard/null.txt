@@ -1,0 +1,2 @@
+real 81.4%, shuffled moves: mean 9.5%, 95% 35.6%, best 54.1%, share at or above real 0.000, n 100
+8-day block bootstrap of the total, 5/50/95% [ 28.3  79.6 163.2] share below zero 0.0018

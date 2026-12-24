@@ -1,6 +1,7 @@
 // A paper strategy that is code, not a rule file (round 19 on): what it does, what its test made and what its own paper
 // account has made since. Figures from /api/paper-books. It cannot be edited or run from here, so it has no such buttons.
 import type { CodedStrategy } from '../api'
+import { testSpan } from './span'
 import { Info, Seal, Term } from '../components/ui'
 import { fmtDate, fmtNum, fmtPct, tone } from '../lib/format'
 
@@ -43,7 +44,7 @@ export function BookView({ b, tz }: { b: CodedStrategy; tz: string }) {
         <section>
           <h3 className="label">In the test, after costs <Info label="Where these come from">A second reviewer rebuilt the strategy from its rules. These are the reviewer's figures, not the ones first claimed.</Info></h3>
           <dl>
-            <div className="kv"><dt>Return a year</dt><dd className={`num ${tone(t.year_pct)}`}>{fmtPct(t.year_pct, 1)}</dd></div>
+            <div className="kv"><dt>Return {testSpan(t.window)}</dt><dd className={`num ${tone(t.year_pct)}`}>{fmtPct(t.year_pct, 1)}</dd></div>
             <div className="kv"><dt><Term k="drawdown">Worst fall</Term></dt><dd className="num">{fmtNum(t.max_drawdown_pct, 1)}%</dd></div>
             <div className="kv"><dt><Term k="sharpe">Sharpe</Term></dt><dd className="num">{fmtNum(t.sharpe, 2)}</dd></div>
           </dl>

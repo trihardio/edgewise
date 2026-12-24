@@ -1,0 +1,30 @@
+sec 0.26
+Vote Book, repaired                           40.6% Sh 2.31 xSh 2.03 DD 17.8 | same risk  40.6% DD 17.8 | halves xSh -0.00 +0.00 -0.00 -0.00 | +28 +98 +16 +7 -3 +66 +20 +8 +23 +16 +215 +18 +18 +29 +280 +12
+invested 0.71 turn/y 11.4
+p10 0.5-1.5 state>0.0                         37.8% Sh 2.15 xSh 1.87 DD 21.0 | same risk  37.2% DD 20.6 | halves xSh -0.24 -0.24 -0.06 -0.12
+p10 0.5-1.5 state>0.6                         39.7% Sh 2.24 xSh 1.96 DD 19.1 | same risk  39.1% DD 18.8 | halves xSh -0.09 +0.03 -0.06 -0.16
+p10 0-2 state>0.0                             31.7% Sh 1.85 xSh 1.57 DD 26.5 | same risk  31.1% DD 25.9 | halves xSh -0.67 -0.65 -0.23 -0.33
+p10 0-2 state>0.6                             37.1% Sh 2.10 xSh 1.83 DD 19.8 | same risk  36.3% DD 19.4 | halves xSh -0.23 -0.02 -0.20 -0.34
+p20 0.5-1.5 state>0.0                         40.8% Sh 2.26 xSh 1.99 DD 19.7 | same risk  39.7% DD 19.3 | halves xSh -0.06 -0.06 -0.08 +0.00
+p20 0.5-1.5 state>0.6                         40.7% Sh 2.27 xSh 2.00 DD 19.5 | same risk  39.9% DD 19.1 | halves xSh -0.05 +0.01 -0.08 -0.02
+p20 0-2 state>0.0                             38.7% Sh 2.15 xSh 1.87 DD 21.3 | same risk  37.3% DD 20.5 | halves xSh -0.25 -0.22 -0.10 -0.10
+p20 0-2 state>0.6                             40.4% Sh 2.23 xSh 1.96 DD 21.0 | same risk  39.1% DD 20.4 | halves xSh -0.13 +0.03 -0.04 -0.13
+p40 0.5-1.5 state>0.0                         41.6% Sh 2.32 xSh 2.04 DD 18.8 | same risk  40.8% DD 18.5 | halves xSh +0.03 +0.02 -0.07 +0.03
+p40 0.5-1.5 state>0.6                         41.4% Sh 2.31 xSh 2.03 DD 18.7 | same risk  40.7% DD 18.4 | halves xSh +0.00 +0.01 -0.03 +0.02
+p40 0-2 state>0.0                             41.8% Sh 2.30 xSh 2.03 DD 19.6 | same risk  40.6% DD 19.0 | halves xSh +0.01 -0.01 -0.10 +0.05
+p40 0-2 state>0.6                             41.7% Sh 2.31 xSh 2.03 DD 19.5 | same risk  40.7% DD 19.0 | halves xSh -0.01 +0.02 -0.05 +0.04
+p20 5d mean 0.5-1.5 state>0.0                 41.2% Sh 2.29 xSh 2.01 DD 18.2 | same risk  40.3% DD 17.8 | halves xSh -0.04 -0.01 -0.07 +0.05
+p20 5d mean 0.5-1.5 state>0.6                 41.2% Sh 2.30 xSh 2.02 DD 18.4 | same risk  40.5% DD 18.1 | halves xSh -0.03 +0.00 -0.06 +0.04
+p20 5d mean 0-2 state>0.0                     41.2% Sh 2.26 xSh 1.99 DD 20.5 | same risk  39.7% DD 19.9 | halves xSh -0.05 +0.02 -0.10 -0.06
+p20 5d mean 0-2 state>0.6                     41.0% Sh 2.27 xSh 2.00 DD 20.5 | same risk  39.9% DD 20.0 | halves xSh -0.04 +0.06 -0.09 -0.08
+p20 in the pool 0.5-1.5 state>0.0             40.7% Sh 2.26 xSh 1.98 DD 19.5 | same risk  39.6% DD 19.0 | halves xSh -0.02 -0.07 -0.07 -0.05
+p20 in the pool 0.5-1.5 state>0.6             41.3% Sh 2.29 xSh 2.02 DD 19.1 | same risk  40.3% DD 18.7 | halves xSh -0.02 +0.04 -0.05 -0.02
+p20 in the pool 0-2 state>0.0                 37.6% Sh 2.09 xSh 1.82 DD 20.7 | same risk  36.2% DD 19.9 | halves xSh -0.22 -0.29 -0.17 -0.21
+p20 in the pool 0-2 state>0.6                 39.7% Sh 2.20 xSh 1.92 DD 20.1 | same risk  38.3% DD 19.4 | halves xSh -0.12 -0.01 -0.14 -0.16
+p20 0.5-1.5 cap 0.15                          44.2% Sh 2.23 xSh 1.98 DD 20.8 | same risk  39.5% DD 18.5 | halves xSh -0.07 -0.02 -0.06 -0.07
+p20 0.5-1.5 cap 0.2                           45.2% Sh 2.22 xSh 1.97 DD 21.4 | same risk  39.3% DD 18.5 | halves xSh -0.07 -0.03 -0.07 -0.07
+p20 0-2 cap 0.15                              42.4% Sh 2.10 xSh 1.85 DD 22.9 | same risk  36.9% DD 19.6 | halves xSh -0.28 -0.18 -0.08 -0.16
+p20 0-2 cap 0.2                               43.8% Sh 2.09 xSh 1.85 DD 23.8 | same risk  36.8% DD 19.4 | halves xSh -0.28 -0.17 -0.11 -0.17
+plain cap 15%                                 43.1% Sh 2.28 xSh 2.01 DD 18.8 | same risk  40.3% DD 17.6 | halves xSh -0.01 +0.02 +0.01 -0.07
+plain cap 20%                                 43.5% Sh 2.26 xSh 2.00 DD 18.8 | same risk  40.0% DD 17.4 | halves xSh +0.01 -0.00 -0.02 -0.10
+REVERSED p20 1.5-0.5                          30.4% Sh 1.89 xSh 1.60 DD 23.7 | same risk  31.6% DD 25.1 | halves xSh -0.49 -0.51 -0.28 -0.41

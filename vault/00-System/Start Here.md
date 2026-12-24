@@ -15,50 +15,50 @@ look a thing up before relying on it or repeating it. When two entries disagree,
 
 # Last handoff
 
-## 2026-12-24, 07:10 (tab "To-do list items 1 and 2")
-**To-do items 1 and 2 are finished: price forecasts from 1 day to 3 years (D-240). Nothing is half done.** Released by this tab on Rassam's word, with new Mac and
-Windows downloads (tag `v2026.12.24`, his explicit yes). **Check the downloads first:** `gh release view v2026.12.24`, then
-`.venv/bin/python scripts/release_check.py --after`. The build of 05:10 failed because GitHub had no free Apple-chip Mac.
+## 2026-12-24, round 21 (tab "Round 21 strategy batch testing")
+**Round 21 is finished (D-241): 27 claims, 22 held, 5 weaker, none broke. The survivors run on paper.** Released on Rassam's word, typed before he slept.
 **Next tab, start here:**
-1. **Round 21 can start** now; the tab "Round 21 strategy batch testing" owns it.
-2. **What predicts and what does not:** ranges hold (75% to 88% against 80% promised, up to 3 months). Direction does not, on any span, for indexes, currencies, commodities, IDX stocks or coins: trend, 5-year value, volatility, yield
-   curve, VIX, IHSG trend, breadth, foreign buying, momentum rank, profit surprise, funding, premium. Do not test those again as plain direction signals.
-3. **One lead for round 21:** each month the calmest fifth of coins beat the wildest by about 3% (perps after funding +2.6%, 90% interval 0.0 to 5.5), all five test years, but -0.5% on 2019 to mid-2022 and a -19% month. Seen after the test, before
-   fees. "Chance of beating Bitcoin" and "chance of beating the IHSG" as rankings do not work.
-4. **To refit:** `scripts/research/horizons/`: `markets.py design`, `markets.py test`, `fit_markets.py`; `idx_stocks.py` and `coins.py` with `fit`, then always `after_checks.py`. All through `scripts/heavy.py`.
-5. Evidence: [[2026-12-24 Forecasts from a day to three years]]. The test years are spent for these questions.
-- **Waits for Rassam:** whether the older "Next week" and "Next day" panels should go, since the new one covers them with slightly different figures.
-- **Not done:** the forecasts are not logged and scored live yet; Windows and a screen reader were not tried.
+1. **Do the new accounts trade?** `GET /api/paper-books`, round 21. Auction Clock makes its first order by 01:45 local on 25 December, Crowd Clock trades from 22:30 on 24 December, Pump Echo decides at
+   01, 04, 06, 08 and 10 local. The Mac must be awake. The two Nine IDX Books accounts decide
+   first around 17:45 Jakarta time on 28 December, for the open of 29 December, if the exchange trades on both days.
+2. **Compare changed books with their originals** (Flow Book v2, Big Money Lean, Winner Picker, Filing Drift, Nine IDX Books). The tests promise 1 to 3 points a year from the do-not-hold list, so weeks prove nothing.
+3. **Portfolio:** plan 13.8%, 18.5% and 21.0% a year. Better than round 20 in the size of the fall, not proven in return. No account trades it.
+
+**Waits for Rassam:** may Lemma use Anue's pages for the Taiwan strategy (built, not registered, kept out of git by `.git/info/exclude`, so it exists on this Mac only); keep reading Binance `bapi`
+and Yahoo `query1`, which their robots files close to scripts.
+**Half done:** nothing. Next to build: Report Vote Book before March 2027; dead IDX companies in the price table ([[Dev Board]]).
+**Where things are:** results `vault/30-Research/2026-12-24 Strategies round 21.md`, dropped ideas in the note beside it, log `scripts/research/round21/STATE.md`, how to wire a book
+`scripts/research/round21/WIRING.md`.
 
 **Earlier handoffs, in `vault/00-System/Handoff.md`; read the one your task continues:**
+- 2026-12-24, 07:10 (tab "To-do list items 1 and 2")
 - 2026-12-24, 06:15 (tab "To-do list recall")
 - 2026-12-24, 05:30 (tab "Quick UI changes")
 - 2026-12-24, 05:16 (tab "Plan tab coin editing")
-- 2026-12-24, 05:15 (tab "Desk history and prediction backlog")
 
 # Open work (Dev Board)
 
 **Doing** (2 open)
 - App downloads, Mac and Windows (asked 2026-12-16, D-203): built. The Mac arm64 zip was tested on this Mac.
 - Chart TradingView parity, asked 2026-11-28 (D-095), still open: the ALII long-position box cannot be selected,
-**Next** (37 open)
+**Next** (40 open)
+- Build the Report Vote Book (IDX, round 21) before the March 2027 reports.
+- Add the IDX companies that died between June 2021 and June 2026 to the research price table, then rerun the …
+- Big Money Lean: find a replacement for Binance's all-accounts long/short ratio, which stopped behaving …
 - Tomorrow, on Rassam's word: publish the downloads for `v2026.12.24` (only the Apple-chip Mac build was …
 - Rassam: run `scripts/rename_folder.sh` in Terminal with every Claude tab, VS Code and the desktop app closed …
 - Rassam's call: delete `~/edgewise-undo-2026-12-23` (81 MB, the only undo copy from before the code was …
 - After the release: check the walkthrough and the storage move (`desktop/home.js`) in an installed app on Mac …
 - Rerun the saved IDX batch jobs that grade the live scan's strategies (v10, Alt v4, Calm v5 and the rest) with …
-- Watch B1, the early exit on crypto swing plans (D-182): it runs on paper with its gate not passed; read its …
-- API open files (D-185): the limit is 4096 now, but pipes and sockets grew all day before 2026-12-10; count …
-- Brief challengers in shadow (D-183): the 08:45 IHSG log needs the Mac awake from about 08:20 to 09:00; a …
-**Inbox** (27 open)
-- Round 21, the next batch of strategy tests (`/round`). Start on 2026-12-25 or when the Mac is free. Asked by …
+**Inbox** (30 open)
+- Rassam decides: may Lemma use Anue's news pages for the Taiwan sales strategy on paper? Their rules forbid …
+- Rassam decides: keep reading Binance's `bapi` notices (Upgrade Fade, Prize Fade) and Yahoo `query1`? Their …
 - Show the 25 round 19 accounts in the app: `books` in `GET /api/forward-bot` (D-220), WIN and MOONSHOT apart; …
 - 1 January 2027: confirm IDX's price limits in `config/markets.yaml`; redo the 2027 picks of Flow machine and …
 - 31 March 2027: refit the ML models (`wiring_ml/train.py 2027Q2`), or the ML book and Winner picker stop with …
 - Round 19 faults still open: the 5% open-risk cap and the margin check are not enforced on the old paper …
 - Rassam's call from the redesign (D-216): should the Research Analyst always run its full team? 8 of 12 saved …
 - Rassam's calls left open by round 18 (D-215; trend on paper and the 1R target were settled in D-217): the IDX …
-- Forecast log gaps (round 18): 146 of 507 hourly forecasts and 4 of 9 IHSG 08:45 calls were missed, so …
 
 # Strategies by status
 
@@ -69,8 +69,9 @@ Windows downloads (tag `v2026.12.24`, his explicit yes). **Check the downloads f
 - **spec** (1)
 - **notes marked forward-testing or live** (3): Crypto Flow Book, Crypto Forced-Flow Book, Crypto Trend Majors
 
-# Every decision, newest first (239)
+# Every decision, newest first (240)
 
+- D-241 Round 21 finished: fourteen new paper accounts, and a list of what not to hold
 - D-240 Price forecasts from a day to three years: ranges and base rates, no direction call
 - D-239 Every question to a bot is kept, and opens again on the Desk
 - D-238 The Brain Atlas redrawn: a glass brain on the graphics card
@@ -130,7 +131,7 @@ Windows downloads (tag `v2026.12.24`, his explicit yes). **Check the downloads f
 - D-184 Crypto round 12: nothing passes; the paper profit on limit plans was one crash week, so …
 - D-183 Brief models round 12: conformal range bands live, challengers in shadow, calibrated …
 - D-182 Round 12 overnight: forward-bot early exits (one rule on paper, unpassed), IDX strategies …
-- D-181 One double-click starts Lemma; the Mac app runs `make api` and checks the Claude login
+- D-181 One double-click starts Lemma; the Mac app runs `make api` …
 - D-180 Brief → World week: "This week so far"
 - D-179 IDX and crypto brief backtest: the 08:45 IHSG call reads …
 - D-178 The IDX brief catches up a session the Mac slept through

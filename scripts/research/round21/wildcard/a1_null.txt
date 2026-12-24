@@ -1,0 +1,2 @@
+bets over ten settings 2771 contracts lines 721 days 176 win 74.8 avg R 0.071 money-weighted 0.075 profit 2601 fair quotes mean -1132 95% 835 chance 0.00025 day t 2.6 best 5 days share 0.41
+by product {'KXAAAGASD': (2173, np.float64(5.6)), 'KXDIESELD': (428, np.float64(1.6))} by side {'no': (1837, np.float64(3.4)), 'yes': (763, np.float64(12.2))}

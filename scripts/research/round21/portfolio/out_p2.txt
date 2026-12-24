@@ -1,0 +1,50 @@
+                        name   yr   sr   dd   x2  tested_gain    t  plan  bad  plan_half  added
+   round 20 aggressive at 1x 43.6 3.50 10.7 32.8          0.0  0.1  13.2 32.2        6.2    0.0
+              Flow with list 44.9 3.54 10.7 34.0          0.5  1.0  13.4 32.0        6.3    0.4
+              Lean with list 44.2 3.53 10.7 33.3          0.4  3.1  13.4 32.2        6.3    0.3
+              both with list 45.6 3.58 10.7 34.6          0.9  1.6  13.6 31.8        6.4    0.6
+           +Picker with list 40.6 3.74 10.7 31.2          2.6  1.2  11.1 35.1        5.0   -2.6
+    Shared for Flow and Lean 36.3 3.38 10.7 26.5         -1.2 -0.5  10.0 30.6        4.9   -2.8
+             Shared for Lean 37.5 3.59 10.7 27.6          1.0  0.9  11.2 31.9        5.2   -1.9
+                     +Shared 38.8 3.64 10.7 28.6          1.6  1.6  11.1 32.1        5.2   -2.0
+           Lean OKX for Lean 45.2 3.55 10.7 34.3          0.6  0.7  13.4 32.4        6.3    0.2
+                   +Lean OKX 44.2 3.55 10.7 33.4          0.6  1.1  12.6 33.4        5.8   -0.8
+              +Calm in Bulls 37.6 3.41 10.7 27.4         -0.9 -0.3  10.1 34.5        4.6   -3.4
+               +Carry capped 36.3 3.94  6.8 26.9          4.7  4.3  10.9 29.8        5.3   -1.7
+                +Reopen Fade 40.4 3.56 10.7 28.0          0.7  0.5  11.8 33.0        5.4   -1.5
+                  +BTC cycle 42.6 3.39 12.0 32.4         -1.1 -1.1  12.6 32.7        5.9   -0.7
+          Vote Plus for Vote 42.0 3.47 10.5 31.4         -0.2 -0.5  13.0 32.1        6.1   -0.1
+     Nine IDX for Vote,Three 37.2 3.37  7.5 29.4         -1.3 -0.4  12.0 29.8        5.7   -0.6
+           Nine IDX for Vote 43.1 3.44  9.5 33.1         -0.6 -0.4  12.8 30.0        6.0    0.3
+                +Report Vote 37.5 3.20 10.7 28.2         -3.1 -2.3  10.6 30.0        4.9   -2.0
+                +Slow Rupiah 35.8 3.23  9.1 27.7         -2.8 -2.2  11.0 31.2        5.4   -2.0
+    Slow Dollar for Engine A 36.2 3.44 11.7 27.5         -0.6 -0.6  11.4 28.4        5.7   -0.7
+                +Crowd Clock 39.7 3.47 10.7 30.1         -0.3 -0.2  12.4 29.8        6.2   -0.0
+          Crowd for Engine A 39.5 3.58 11.4 29.9          0.9  0.7  12.2 28.8        6.0   -0.0
+         +Taiwan publication 42.7 3.59 11.8 32.3          0.9  0.6  13.7 31.1        6.8    0.9
+              +Auction Clock 37.5 3.51  9.8 27.8          0.1  0.1  12.0 25.6        6.1    0.9
+            +Calm not asleep 37.4 3.56  9.9 28.6          0.6  0.7  11.1 27.4        5.6   -0.8
+                 +Grain Flow 36.7 3.56 10.1 27.9          0.7  0.5  11.6 26.0        6.0    0.4
+             +Farm Suppliers 37.1 3.59 10.6 28.4          0.9  0.7  11.8 25.8        6.0    0.5
+      Filing fast for Filing 47.3 3.77  9.2 36.4          2.9  2.9  13.3 34.7        6.1   -0.5
+Filing fast+hedge for Filing 46.7 4.03  8.4 35.2          5.7  4.0  13.6 27.6        6.6    2.0
+        pending: +hourly six 42.1 3.66 10.7 31.3          1.7  1.4  12.2 33.0        5.6   -1.1
+                   +Malaysia 38.1 3.65  9.9 28.8          1.6  1.6  11.9 31.2        5.9   -1.0
+                  +Hong Kong 38.1 3.41 12.9 28.1         -0.8 -0.7  11.6 31.8        5.7   -1.5
+                  +Singapore 35.8 3.47  9.8 26.7         -0.3 -0.3  11.1 30.4        5.5   -1.6
+{'k': 2, 'by': 'sharpe', 'pool': 'old', 'yr': np.float64(31.8), 'sr': np.float64(3.11), 'dd': np.float64(10.3), 'exbest': np.float64(20.5), 'x2': np.float64(20.9), 'years': '-8 +25 +38 +88 +31'} 2027: ['flow2', 'vote', 'wshield', 'crashnet', 'nthree', 'filing']
+{'k': 2, 'by': 'sharpe', 'pool': 'old+new', 'yr': np.float64(35.5), 'sr': np.float64(3.45), 'dd': np.float64(10.2), 'exbest': np.float64(23.9), 'x2': np.float64(23.1), 'years': '-7 +30 +41 +92 +36'} 2027: ['fasth', 'shared', 'flowv', 'idx9', 'wshield', 'nthree']
+{'k': 2, 'by': 'sharpe', 'pool': 'old+new, no Taiwan either way', 'yr': np.float64(38.0), 'sr': np.float64(3.77), 'dd': np.float64(6.6), 'exbest': np.float64(26.9), 'x2': np.float64(25.3), 'years': '+2 +30 +40 +91 +36'} 2027: ['fasth', 'shared', 'flowv', 'idx9', 'wshield', 'nthree']
+{'k': 2, 'by': 'sharpe', 'pool': 'old, no Taiwan', 'yr': np.float64(32.7), 'sr': np.float64(3.29), 'dd': np.float64(8.1), 'exbest': np.float64(21.5), 'x2': np.float64(21.8), 'years': '-5 +25 +38 +88 +31'} 2027: ['flow2', 'vote', 'wshield', 'crashnet', 'nthree', 'filing']
+{'k': 2, 'by': 'ret', 'pool': 'old', 'yr': np.float64(48.1), 'sr': np.float64(1.81), 'dd': np.float64(20.6), 'exbest': np.float64(28.5), 'x2': np.float64(33.7), 'years': '-5 +38 +61 +158 +27'} 2027: ['rotcore', 'nthree', 'engineA', 'leaders', 'lean', 'twtpex']
+{'k': 2, 'by': 'ret', 'pool': 'old+new', 'yr': np.float64(45.4), 'sr': np.float64(1.83), 'dd': np.float64(23.8), 'exbest': np.float64(29.3), 'x2': np.float64(32.1), 'years': '-21 +74 +57 +130 +26'} 2027: ['rotcore', 'btc4', 'nthree', 'engineA', 'twpub', 'leaders']
+{'k': 2, 'by': 'ret', 'pool': 'old+new, no Taiwan either way', 'yr': np.float64(43.4), 'sr': np.float64(1.71), 'dd': np.float64(23.9), 'exbest': np.float64(26.5), 'x2': np.float64(29.6), 'years': '-19 +62 +57 +135 +23'} 2027: ['rotcore', 'btc4', 'nthree', 'engineA', 'leaders', 'cef']
+{'k': 2, 'by': 'ret', 'pool': 'old, no Taiwan', 'yr': np.float64(47.5), 'sr': np.float64(1.83), 'dd': np.float64(19.6), 'exbest': np.float64(28.8), 'x2': np.float64(32.7), 'years': '-4 +37 +60 +151 +28'} 2027: ['rotcore', 'nthree', 'engineA', 'leaders', 'lean', 'cef']
+{'k': 3, 'by': 'sharpe', 'pool': 'old', 'yr': np.float64(33.7), 'sr': np.float64(3.29), 'dd': np.float64(10.2), 'exbest': np.float64(22.8), 'x2': np.float64(23.2), 'years': '-3 +21 +48 +87 +28'} 2027: ['flow2', 'vote', 'wshield', 'crashnet', 'carry', 'nthree', 'filing', 'nrank', 'twmain']
+{'k': 3, 'by': 'sharpe', 'pool': 'old+new', 'yr': np.float64(34.9), 'sr': np.float64(3.45), 'dd': np.float64(8.6), 'exbest': np.float64(25.3), 'x2': np.float64(24.0), 'years': '-2 +31 +48 +80 +28'} 2027: ['fasth', 'shared', 'flowv', 'idx9', 'leanokx', 'wshield', 'twpub', 'nthree', 'nrank']
+{'k': 3, 'by': 'sharpe', 'pool': 'old+new, no Taiwan either way', 'yr': np.float64(31.9), 'sr': np.float64(3.25), 'dd': np.float64(11.0), 'exbest': np.float64(21.7), 'x2': np.float64(21.5), 'years': '-5 +22 +47 +80 +27'} 2027: ['fasth', 'shared', 'flowv', 'idx9', 'leanokx', 'wshield', 'nthree', 'filing', 'nrank']
+{'k': 3, 'by': 'sharpe', 'pool': 'old, no Taiwan', 'yr': np.float64(32.9), 'sr': np.float64(3.34), 'dd': np.float64(9.2), 'exbest': np.float64(21.8), 'x2': np.float64(22.7), 'years': '-2 +21 +43 +87 +28'} 2027: ['flow2', 'vote', 'wshield', 'crashnet', 'carry', 'nthree', 'filing', 'nrank', 'cef']
+{'k': 3, 'by': 'ret', 'pool': 'old', 'yr': np.float64(35.7), 'sr': np.float64(2.28), 'dd': np.float64(10.3), 'exbest': np.float64(23.7), 'x2': np.float64(23.7), 'years': '-2 +30 +51 +95 +20'} 2027: ['rotcore', 'nthree', 'engineA', 'leaders', 'pyramid', 'lean', 'twtpex', 'listing2', 'cef']
+{'k': 3, 'by': 'ret', 'pool': 'old+new', 'yr': np.float64(41.0), 'sr': np.float64(2.06), 'dd': np.float64(15.7), 'exbest': np.float64(27.7), 'x2': np.float64(29.7), 'years': '-12 +47 +60 +108 +26'} 2027: ['rotcore', 'btc4', 'nthree', 'leanv', 'engineA', 'twpub', 'leaders', 'pyramid', 'cef']
+{'k': 3, 'by': 'ret', 'pool': 'old+new, no Taiwan either way', 'yr': np.float64(38.3), 'sr': np.float64(2.03), 'dd': np.float64(16.3), 'exbest': np.float64(25.7), 'x2': np.float64(27.4), 'years': '-10 +34 +59 +101 +29'} 2027: ['rotcore', 'btc4', 'nthree', 'leanv', 'engineA', 'leaders', 'pyramid', 'cef', 'fast']
+{'k': 3, 'by': 'ret', 'pool': 'old, no Taiwan', 'yr': np.float64(32.9), 'sr': np.float64(2.31), 'dd': np.float64(9.0), 'exbest': np.float64(22.2), 'x2': np.float64(21.6), 'years': '-1 +26 +48 +85 +19'} 2027: ['rotcore', 'nthree', 'engineA', 'leaders', 'pyramid', 'lean', 'listing2', 'cef', 'filing']

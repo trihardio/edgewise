@@ -1,0 +1,33 @@
+rigs 2016-12-21 00:00:00 519 2020-01-01 00:00:00 209
+rigs: oil rigs fall 4w, crude                  2017 net -0.09  2x -0.11 gross -0.08 | <00   nan 00s   nan 10-17   nan 18-26 -0.09
+rigs: oil rigs rise 4w, service shares         2017 net  0.14  2x  0.03 gross  0.24 | <00   nan 00s   nan 10-17   nan 18-26  0.13
+rigs: oil rigs fall 4w, gas                    2017 net -0.45  2x -0.49 gross -0.41 | <00   nan 00s   nan 10-17   nan 18-26 -0.47
+rigs: oil rigs fall 13w, crude                 2018 net -0.35  2x -0.36 gross -0.34 | <00   nan 00s   nan 10-17   nan 18-26 -0.35
+rigs: oil rigs rise 13w, service shares        2018 net  0.30  2x  0.24 gross  0.36 | <00   nan 00s   nan 10-17   nan 18-26  0.30
+rigs: oil rigs fall 13w, gas                   2018 net -0.57  2x -0.60 gross -0.54 | <00   nan 00s   nan 10-17   nan 18-26 -0.57
+rigs: oil rigs fall 26w, crude                 2018 net -0.51  2x -0.52 gross -0.51 | <00   nan 00s   nan 10-17   nan 18-26 -0.51
+rigs: oil rigs rise 26w, service shares        2018 net  0.14  2x  0.10 gross  0.18 | <00   nan 00s   nan 10-17   nan 18-26  0.14
+rigs: oil rigs fall 26w, gas                   2018 net -0.86  2x -0.89 gross -0.83 | <00   nan 00s   nan 10-17   nan 18-26 -0.86
+{'crude': ('2016-12-28', 510, np.float64(5407074.01)), 'gasoline': ('2016-12-28', 510, np.float64(3226577.2)), 'distillate': ('2020-01-22', 350, np.float64(2793953.18)), 'runs': ('2020-01-22', 350, np.float64(421659.91)), 'cushing': ('2020-01-22', 350, np.float64(1426107.89)), 'imports': ('2020-01-22', 350, np.float64(1107298.94)), 'gprod': ('2020-01-22', 350, np.float64(452984.13)), 'dprod': ('2020-01-22', 350, np.float64(189378.9))}
+oil flows: crude against season 4w             2018 net  0.18  2x  0.17 gross  0.20 | <00   nan 00s   nan 10-17   nan 18-26  0.18
+oil flows: crude against season 13w            2018 net  0.15  2x  0.14 gross  0.16 | <00   nan 00s   nan 10-17   nan 18-26  0.15
+oil flows: gasoline against season 4w          2018 net -0.42  2x -0.44 gross -0.40 | <00   nan 00s   nan 10-17   nan 18-26 -0.42
+oil flows: gasoline against season 13w         2018 net  0.32  2x  0.31 gross  0.34 | <00   nan 00s   nan 10-17   nan 18-26  0.32
+oil flows: distillate against season 4w        2021 net  0.49  2x  0.46 gross  0.51 | <00   nan 00s   nan 10-17   nan 18-26  0.49
+oil flows: distillate against season 13w       2022 net  0.90  2x  0.89 gross  0.92 | <00   nan 00s   nan 10-17   nan 18-26  0.90
+oil flows: cushing against season 4w           2021 net -0.17  2x -0.18 gross -0.15 | <00   nan 00s   nan 10-17   nan 18-26 -0.17
+oil flows: cushing against season 13w          2022 net -0.07  2x -0.08 gross -0.06 | <00   nan 00s   nan 10-17   nan 18-26 -0.07
+oil flows: runs against season 4w              2021 net  0.01  2x -0.01 gross  0.04 | <00   nan 00s   nan 10-17   nan 18-26  0.01
+oil flows: runs against season 13w             2022 net  0.37  2x  0.35 gross  0.39 | <00   nan 00s   nan 10-17   nan 18-26  0.37
+oil flows: imports against season 4w           2021 net -0.62  2x -0.67 gross -0.58 | <00   nan 00s   nan 10-17   nan 18-26 -0.62
+oil flows: imports against season 13w          2022 net -0.06  2x -0.10 gross -0.02 | <00   nan 00s   nan 10-17   nan 18-26 -0.06
+oil flows: gprod against season 4w             2021 net -0.15  2x -0.18 gross -0.11 | <00   nan 00s   nan 10-17   nan 18-26 -0.15
+oil flows: gprod against season 13w            2022 net -0.11  2x -0.15 gross -0.08 | <00   nan 00s   nan 10-17   nan 18-26 -0.11
+oil flows: dprod against season 4w             2021 net -0.32  2x -0.34 gross -0.29 | <00   nan 00s   nan 10-17   nan 18-26 -0.32
+oil flows: dprod against season 13w            2022 net -0.38  2x -0.40 gross -0.35 | <00   nan 00s   nan 10-17   nan 18-26 -0.38
+oil flows: products draw, refiners, 4w         2021 net -0.06  2x -0.21 gross  0.10 | <00   nan 00s   nan 10-17   nan 18-26 -0.06
+oil flows: runs up, refiners, 4w               2021 net -0.13  2x -0.31 gross  0.05 | <00   nan 00s   nan 10-17   nan 18-26 -0.13
+oil flows: products draw, crack, 4w            2021 net  0.39  2x  0.34 gross  0.45 | <00   nan 00s   nan 10-17   nan 18-26  0.39
+oil flows: products draw, refiners, 13w        2022 net -0.28  2x -0.39 gross -0.17 | <00   nan 00s   nan 10-17   nan 18-26 -0.28
+oil flows: runs up, refiners, 13w              2022 net  0.07  2x -0.07 gross  0.21 | <00   nan 00s   nan 10-17   nan 18-26  0.07
+oil flows: products draw, crack, 13w           2022 net  0.32  2x  0.27 gross  0.36 | <00   nan 00s   nan 10-17   nan 18-26  0.32

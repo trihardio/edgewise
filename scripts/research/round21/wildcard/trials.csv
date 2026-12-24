@@ -1,0 +1,17 @@
+idea,versions,best_or_final,verdict
+petrol: own forecast of the AAA print against the quote (gas2),30,-0.8c to -5c a bet,dead
+petrol: blind YES/NO by hour and by last move (gas3),28,YES buyers at 35-88c lose 8c to 23c a bet; NO about 0,dead alone
+petrol: quote + model + last move (gas3),30,+7.0c a bet at 22:00 UTC t 3.7,led to Pump Echo
+petrol: hours x edge x late fill plus shuffles (gas4),48,+5.7c at 7 h,kept
+petrol/diesel/states fixed weights (gas5),15,diesel -6.4c to +5.7c,mixed
+account book: 10 settings x 3 universes x 3 fills (gas_book),90,+143% July-Dec chain,kept
+quote only against quote + last move (a1_gas),30,see report,kept
+final account checks (a1_final),14,+49.1% ten settings,MOONSHOT
+weekly petrol (law.py; second agent),36,+8.1c at 40 h t 1.6,next
+bitcoin 15 min: volatility model and price buckets (b15),42,all about the fee,dead
+bitcoin 15 min: bars against quote (b16),54,+2c t<1.6 on 609 markets,dead
+bitcoin 15 min: quote + bars (b17),78,+5.3c t 2.2,see chain
+bitcoin 15 min: windows x edge and held-back read (b18),26,held back +6.7c on 147 bets,see chain
+bitcoin 15 min: rolling chain (a1_book),60,+0.8c a bet; account -8.7%,dead for now
+weather: NBM forecast against quote (wx1),39,-7c to +1c,dead
+weather: quote + forecast + yesterday's miss (wx2; run twice because of a look-ahead),84,best t 0.7 once fixed,dead

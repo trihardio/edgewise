@@ -30,7 +30,7 @@ async function sturdy(prompt, opts, folder) {
 phase('Portfolio')
 const portfolio = await sturdy(`You run the portfolio lab of trading research round 21. Read ${DIR}/BRIEF.md. Your folder: ${DIR}/portfolio/. These strategies survived an independent review (use the reviewer's corrected returns and numbers where they differ):
 
-${JSON.stringify(args.alive)}
+the list in ${DIR}/survivors_1300.json (read it; three labs were still in review then)
 
 They join the 43 books that already run on paper: ${DIR}/../round19/survivors.json and ${DIR}/../round20/survivors.json with their return files (use the reviewers' corrected ones), and the accounts in ${DIR}/../round20/portfolio/ with its report.md and review.md. Answer first: which of the new ones improve the round 20 accounts, and by how much, and which are the same bet again? Then build the best combination Rassam could hold: weights chosen on earlier years only, rolled forward, volatility targeting, and total leverage from 1x upward. Show for each leverage level the yearly growth, worst drawdown, worst month, chance of losing half, and margin and currency limits (rupiah against dollars, US broker against crypto exchange). Bootstrap in blocks and shrink every expected return for selection luck. Give three concrete accounts: steady, aggressive, moonshot. Write report.md.`,
   { label: 'portfolio', phase: 'Portfolio' }, `${DIR}/portfolio/`)

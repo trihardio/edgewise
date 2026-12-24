@@ -1,0 +1,66 @@
+240 versions 0s
+       cagr    sh     dd   mar  ulc   xsh  xmar
+0.05  29.10  1.86  12.90  1.49  4.8  1.60  1.29
+0.50  35.55  2.30  17.35  2.13  6.6  2.00  1.88
+0.95  44.96  2.49  23.91  2.49  9.3  2.12  2.18
+              cagr    sh     dd   mar   ulc   xsh  xmar
+mix                                                    
+L.35 N.65    36.10  2.32  16.55  2.32  6.15  1.99  2.00
+L.4 N.4 T.2  36.25  2.41  15.90  2.26  6.05  2.08  1.96
+L.5 N.5      36.90  2.36  16.55  2.41  6.45  2.05  2.11
+L.65 N.35    36.95  2.32  17.40  2.21  6.90  2.04  1.96
+L1           34.40  2.05  19.70  1.82  8.35  1.78  1.60
+N1           31.70  1.92  18.90  1.70  6.60  1.63  1.46
+        cagr    sh    dd   mar   ulc   xsh  xmar
+size                                            
+flat   36.25  2.25  18.3  2.03  7.10  1.97  1.80
+sized  34.15  2.32  16.3  2.25  6.15  2.02  1.96
+         cagr    sh     dd   mar   ulc   xsh  xmar
+streak                                            
+full    37.00  2.28  18.65  2.02  6.90  2.00  1.78
+half8   33.45  2.31  15.80  2.26  6.35  1.99  1.97
+        cagr    sh     dd   mar   ulc   xsh  xmar
+risk                                             
+20d16  32.60  2.32  16.30  2.04  6.25  2.00  1.80
+20d20  36.45  2.31  17.75  2.19  6.80  2.00  1.92
+60d16  33.20  2.32  16.20  2.06  6.20  1.99  1.81
+60d20  36.55  2.30  17.80  2.15  6.85  1.99  1.90
+none   39.90  2.28  19.30  2.12  7.25  2.01  1.88
+       cagr    sh     dd   mar   ulc   xsh  xmar
+gross                                           
+1.0    32.8  2.37  15.55  2.17  5.65  2.04  1.88
+1.5    38.0  2.25  19.05  2.05  7.30  1.98  1.84
+rolling, best 1 by mar                        45.0% Sh 2.06 DD 21.3 MAR 2.12 ulc  8.9
+           over bills: Sharpe 1.83, return per fall 1.91; without 2025: 32.5%, without 2021 and 2025: 23.4%; 2011-18 MAR 1.56, 2019-26 2.93; 2020-26 72.1% fall 21.3; December 2026 -7.7%
+rolling, best 5 by mar                        42.7% Sh 2.29 DD 18.4 MAR 2.32 ulc  7.5
+           over bills: Sharpe 2.02, return per fall 2.08; without 2025: 31.5%, without 2021 and 2025: 24.1%; 2011-18 MAR 1.69, 2019-26 3.09; 2020-26 64.4% fall 18.4; December 2026 -6.7%
+rolling, best 20 by mar                       40.4% Sh 2.38 DD 16.4 MAR 2.46 ulc  6.8 | +26 +124 +16 +10 -2 +72 +22 +6 +17 +12 +169 +27 +14 +29 +312 +4
+           over bills: Sharpe 2.09, return per fall 2.19; without 2025: 30.6%, without 2021 and 2025: 24.0%; 2011-18 MAR 1.87, 2019-26 3.19; 2020-26 58.4% fall 16.4; December 2026 -5.3%
+rolling, best 60 by mar                       38.1% Sh 2.42 DD 15.1 MAR 2.53 ulc  6.2
+           over bills: Sharpe 2.11, return per fall 2.23; without 2025: 29.1%, without 2021 and 2025: 23.0%; 2011-18 MAR 1.84, 2019-26 3.47; 2020-26 54.4% fall 14.2; December 2026 -5.2%
+rolling, best 1 by sharpe                     31.8% Sh 2.36 DD 17.6 MAR 1.80 ulc  5.9
+           over bills: Sharpe 2.00, return per fall 1.55; without 2025: 24.9%, without 2021 and 2025: 19.9%; 2011-18 MAR 1.36, 2019-26 2.93; 2020-26 43.7% fall 13.7; December 2026 -2.5%
+rolling, best 5 by sharpe                     32.0% Sh 2.41 DD 16.9 MAR 1.89 ulc  5.5
+           over bills: Sharpe 2.04, return per fall 1.63; without 2025: 25.1%, without 2021 and 2025: 20.2%; 2011-18 MAR 1.43, 2019-26 3.04; 2020-26 44.1% fall 13.3; December 2026 -2.8%
+rolling, best 20 by sharpe                    33.1% Sh 2.48 DD 15.4 MAR 2.16 ulc  5.3 | +25 +94 +17 +11 +0 +58 +19 +5 +18 +7 +123 +26 +9 +22 +204 +5
+           over bills: Sharpe 2.11, return per fall 1.87; without 2025: 25.9%, without 2021 and 2025: 20.8%; 2011-18 MAR 1.68, 2019-26 3.06; 2020-26 44.6% fall 13.4; December 2026 -3.0%
+rolling, best 60 by sharpe                    34.7% Sh 2.49 DD 15.1 MAR 2.31 ulc  5.4
+           over bills: Sharpe 2.14, return per fall 2.01; without 2025: 26.9%, without 2021 and 2025: 21.5%; 2011-18 MAR 1.70, 2019-26 3.39; 2020-26 48.7% fall 13.2; December 2026 -3.9%
+2012 [{'L.65 N.35': 8, 'L1': 6}, {'flat': 15, 'sized': 5}, {'half8': 14, 'full': 6}, {'none': 8, '20d20': 5}, {'1.5': 16, '1.0': 4}]
+2016 [{'L.65 N.35': 8, 'L.5 N.5': 8}, {'flat': 15, 'sized': 5}, {'half8': 19, 'full': 1}, {'none': 10, '20d20': 5}, {'1.0': 11, '1.5': 9}]
+2021 [{'L.65 N.35': 10, 'L.5 N.5': 6}, {'sized': 11, 'flat': 9}, {'half8': 15, 'full': 5}, {'none': 10, '20d16': 4}, {'1.0': 13, '1.5': 7}]
+2024 [{'L.5 N.5': 10, 'L.65 N.35': 8}, {'flat': 12, 'sized': 8}, {'half8': 17, 'full': 3}, {'none': 10, '20d20': 5}, {'1.5': 13, '1.0': 7}]
+2027 [{'L.5 N.5': 11, 'L.65 N.35': 8}, {'sized': 12, 'flat': 8}, {'half8': 15, 'full': 5}, {'none': 7, '20d20': 6}, {'1.5': 14, '1.0': 6}]
+L voters only                                 36.8% Sh 2.14 DD 18.5 MAR 1.99 ulc  7.7 | +23 +101 +15 +5 -2 +71 +24 +8 +10 +21 +154 +15 +10 +32 +266 +4
+           over bills: Sharpe 1.86, return per fall 1.75; without 2025: 28.0%, without 2021 and 2025: 21.9%; 2011-18 MAR 1.60, 2019-26 2.57; 2020-26 53.8% fall 18.5; December 2026 -7.7%
+N voters only                                 32.6% Sh 1.96 DD 17.6 MAR 1.85 ulc  6.4 | +25 +63 +18 +12 -7 +53 +12 +6 +38 +3 +127 +37 +18 +22 +209 -1
+           over bills: Sharpe 1.67, return per fall 1.60; without 2025: 25.2%, without 2021 and 2025: 20.0%; 2011-18 MAR 1.19, 2019-26 2.59; 2020-26 46.5% fall 17.5; December 2026 -0.5%
+plain: L only, no overlay                     41.5% Sh 2.03 DD 23.1 MAR 1.80 ulc  9.9 | +20 +156 +13 +10 -7 +77 +29 +11 +14 +21 +199 +11 +19 +29 +284 +4
+           over bills: Sharpe 1.79, return per fall 1.61; without 2025: 32.3%, without 2021 and 2025: 24.8%; 2011-18 MAR 1.37, 2019-26 2.28; 2020-26 58.7% fall 22.9; December 2026 -7.7%
+plain: N only, no overlay                     35.7% Sh 1.88 DD 22.4 MAR 1.60 ulc  7.2 | +31 +58 +18 +14 -10 +57 +13 +1 +41 +3 +187 +45 +22 +23 +229 -3
+           over bills: Sharpe 1.63, return per fall 1.40; without 2025: 27.8%, without 2021 and 2025: 20.7%; 2011-18 MAR 1.00, 2019-26 2.35; 2020-26 54.6% fall 22.4; December 2026 -1.2%
+REGEN W_L_voters_only.npy differs: 0.9865% of cells, largest 0.1284
+REGEN W_N_voters_only.npy differs: 1.1848% of cells, largest 0.1669
+REGEN W_plain_L_only_no_overlay.npy differs: 0.9760% of cells, largest 0.1364
+REGEN W_plain_N_only_no_overlay.npy differs: 1.1812% of cells, largest 0.1506
+REGEN W_vote.npy differs: 1.4157% of cells, largest 0.1230

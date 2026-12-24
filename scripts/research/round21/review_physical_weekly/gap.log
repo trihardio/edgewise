@@ -1,0 +1,60 @@
+heavy: note from the round 21 lead (2026-12-24): read the new "Deadline" section at the end of scripts/research/round21/BRIEF.md. Labs hand in by 11:00 local time, start nothing new from 10:15.
+heavy: keep each job under about 1 GB (float32, work through a grid in chunks, one symbol at a time). Above 2 GB this 8 GB Mac swaps and all 17 labs crawl.
+heavy: a rule that acts weekly or monthly must be run on every possible start day; report the average, not the best (a claim broke on this today).
+heavy: wildcard, hourly_miner, index_options, physical_weekly, reachable_asia, coin_calendar, calendar_money: if your prompt does not say "swarm run", your lab has another owner. Stop your jobs and answer "moved to the swarm run".
+heavy: 2 jobs are running, waiting for a turn
+AGCO lab 1995-01-03 8047 mine 1994-01-03 8299 days off by >0.1%: 0 biggest 
+AVD lab 1995-01-03 8048 mine 1994-01-03 8299 days off by >0.1%: 0 biggest 
+CF lab 2005-08-11 5375 mine 2005-08-11 5375 days off by >0.1%: 0 biggest 
+CNH lab 2013-09-30 3329 mine 2013-09-30 3328 days off by >0.1%: 0 biggest 
+CTVA lab 2019-05-24 1907 mine 2019-05-24 1906 days off by >0.1%: 0 biggest 
+DE lab 1995-01-03 8047 mine 1994-01-03 8299 days off by >0.1%: 0 biggest 
+FMC lab 1995-01-03 8048 mine 1994-01-03 8299 days off by >0.1%: 0 biggest 
+ICL lab 2005-03-22 5475 mine 2005-03-22 5474 days off by >0.1%: 0 biggest 
+IPI lab 2008-04-22 4698 mine 2008-04-22 4698 days off by >0.1%: 0 biggest 
+LNN lab 1995-01-03 8048 mine 1994-01-03 8299 days off by >0.1%: 0 biggest 
+LXU lab 1995-01-03 8048 mine 1994-01-03 8299 days off by >0.1%: 0 biggest 
+MOS lab 1995-01-03 8047 mine 1994-01-03 8299 days off by >0.1%: 0 biggest 
+NTR lab 2018-01-02 2256 mine 2018-01-02 2256 days off by >0.1%: 0 biggest 
+SMG lab 1995-01-03 8048 mine 1994-01-03 8299 days off by >0.1%: 0 biggest 
+SPY lab 1995-01-03 8047 mine 1994-01-03 8299 days off by >0.1%: 0 biggest 
+SQM lab 1995-01-03 8048 mine 1994-01-03 8299 days off by >0.1%: 0 biggest 
+TITN lab 2007-12-13 4787 mine 2007-12-13 4786 days off by >0.1%: 0 biggest 
+UAN lab 2011-04-08 3951 mine 2011-04-08 3950 days off by >0.1%: 0 biggest 
+weekly-return correlation file vs Yahoo, and daily lead/lag, 2010-17
+CORN
+   ('2001', [np.float64(0.07), np.float64(0.89), np.float64(0.03)], np.float64(0.93), 'yahoo flat days', 107, 'file flat', 108, 'file sd', np.float64(0.27), 'yahoo sd', np.float64(0.3))
+   ('2010', [np.float64(0.03), np.float64(0.81), np.float64(-0.01)], np.float64(0.8), 'yahoo flat days', 17, 'file flat', 22, 'file sd', np.float64(0.28), 'yahoo sd', np.float64(0.33))
+   ('2014', [np.float64(0.0), np.float64(0.91), np.float64(0.02)], np.float64(0.94), 'yahoo flat days', 20, 'file flat', 21, 'file sd', np.float64(0.2), 'yahoo sd', np.float64(0.23))
+   ('2018', [np.float64(-0.0), np.float64(0.63), np.float64(0.15)], np.float64(0.7), 'yahoo flat days', 24, 'file flat', 41, 'file sd', np.float64(0.22), 'yahoo sd', np.float64(0.28))
+   ('2024-04', [np.float64(-0.03), np.float64(0.86), np.float64(0.0)], np.float64(0.87), 'yahoo flat days', 7, 'file flat', 57, 'file sd', np.float64(0.18), 'yahoo sd', np.float64(0.21))
+SOYBEAN
+   ('2001', [np.float64(0.04), np.float64(0.76), np.float64(-0.01)], np.float64(0.83), 'yahoo flat days', 35, 'file flat', 35, 'file sd', np.float64(0.25), 'yahoo sd', np.float64(0.31))
+   ('2010', [np.float64(-0.02), np.float64(0.81), np.float64(-0.02)], np.float64(0.8), 'yahoo flat days', 12, 'file flat', 13, 'file sd', np.float64(0.19), 'yahoo sd', np.float64(0.23))
+   ('2014', [np.float64(-0.08), np.float64(0.74), np.float64(-0.01)], np.float64(0.77), 'yahoo flat days', 14, 'file flat', 10, 'file sd', np.float64(0.17), 'yahoo sd', np.float64(0.22))
+   ('2018', [np.float64(0.02), np.float64(0.76), np.float64(0.1)], np.float64(0.83), 'yahoo flat days', 10, 'file flat', 25, 'file sd', np.float64(0.17), 'yahoo sd', np.float64(0.21))
+   ('2024-04', [np.float64(0.04), np.float64(0.92), np.float64(0.03)], np.float64(0.95), 'yahoo flat days', 8, 'file flat', 59, 'file sd', np.float64(0.15), 'yahoo sd', np.float64(0.18))
+SOYMEAL
+   ('2001', [np.float64(0.1), np.float64(0.72), np.float64(0.14)], np.float64(0.87), 'yahoo flat days', 48, 'file flat', 51, 'file sd', np.float64(0.28), 'yahoo sd', np.float64(0.32))
+   ('2010', [np.float64(-0.06), np.float64(0.24), np.float64(0.64)], np.float64(0.71), 'yahoo flat days', 7, 'file flat', 13, 'file sd', np.float64(0.24), 'yahoo sd', np.float64(0.29))
+   ('2014', [np.float64(0.02), np.float64(0.14), np.float64(0.62)], np.float64(0.68), 'yahoo flat days', 10, 'file flat', 12, 'file sd', np.float64(0.22), 'yahoo sd', np.float64(0.3))
+   ('2018', [np.float64(-0.01), np.float64(0.57), np.float64(0.28)], np.float64(0.83), 'yahoo flat days', 23, 'file flat', 14, 'file sd', np.float64(0.22), 'yahoo sd', np.float64(0.26))
+   ('2024-04', [np.float64(0.06), np.float64(0.89), np.float64(0.04)], np.float64(0.92), 'yahoo flat days', 11, 'file flat', 62, 'file sd', np.float64(0.2), 'yahoo sd', np.float64(0.23))
+SOYOIL
+   ('2001', [np.float64(0.07), np.float64(0.9), np.float64(0.01)], np.float64(0.97), 'yahoo flat days', 37, 'file flat', 46, 'file sd', np.float64(0.27), 'yahoo sd', np.float64(0.28))
+   ('2010', [np.float64(-0.03), np.float64(0.32), np.float64(0.64)], np.float64(0.87), 'yahoo flat days', 10, 'file flat', 8, 'file sd', np.float64(0.18), 'yahoo sd', np.float64(0.2))
+   ('2014', [np.float64(0.02), np.float64(0.21), np.float64(0.79)], np.float64(0.84), 'yahoo flat days', 11, 'file flat', 7, 'file sd', np.float64(0.19), 'yahoo sd', np.float64(0.2))
+   ('2018', [np.float64(0.09), np.float64(0.67), np.float64(0.3)], np.float64(0.86), 'yahoo flat days', 22, 'file flat', 16, 'file sd', np.float64(0.27), 'yahoo sd', np.float64(0.28))
+   ('2024-04', [np.float64(0.09), np.float64(0.96), np.float64(0.08)], np.float64(0.97), 'yahoo flat days', 7, 'file flat', 58, 'file sd', np.float64(0.25), 'yahoo sd', np.float64(0.27))
+WHEAT
+   ('2001', [np.float64(0.03), np.float64(0.86), np.float64(-0.04)], np.float64(0.88), 'yahoo flat days', 53, 'file flat', 42, 'file sd', np.float64(0.28), 'yahoo sd', np.float64(0.34))
+   ('2010', [np.float64(-0.02), np.float64(0.92), np.float64(0.02)], np.float64(0.94), 'yahoo flat days', 8, 'file flat', 13, 'file sd', np.float64(0.28), 'yahoo sd', np.float64(0.34))
+   ('2014', [np.float64(0.06), np.float64(0.58), np.float64(0.41)], np.float64(0.86), 'yahoo flat days', 19, 'file flat', 31, 'file sd', np.float64(0.22), 'yahoo sd', np.float64(0.27))
+   ('2018', [np.float64(-0.03), np.float64(0.75), np.float64(0.15)], np.float64(0.86), 'yahoo flat days', 22, 'file flat', 18, 'file sd', np.float64(0.26), 'yahoo sd', np.float64(0.34))
+   ('2024-04', [np.float64(0.03), np.float64(0.93), np.float64(0.01)], np.float64(0.94), 'yahoo flat days', 17, 'file flat', 61, 'file sd', np.float64(0.23), 'yahoo sd', np.float64(0.27))
+REDWHEAT
+   ('2001', [np.float64(0.07), np.float64(0.81), np.float64(0.17)], np.float64(0.94), 'yahoo flat days', 62, 'file flat', 49, 'file sd', np.float64(0.29), 'yahoo sd', np.float64(0.3))
+   ('2010', [np.float64(-0.05), np.float64(0.14), np.float64(0.85)], np.float64(0.82), 'yahoo flat days', 11, 'file flat', 12, 'file sd', np.float64(0.29), 'yahoo sd', np.float64(0.3))
+   ('2014', [np.float64(0.04), np.float64(0.18), np.float64(0.83)], np.float64(0.83), 'yahoo flat days', 14, 'file flat', 13, 'file sd', np.float64(0.25), 'yahoo sd', np.float64(0.26))
+   ('2018', [np.float64(0.05), np.float64(0.6), np.float64(0.38)], np.float64(0.9), 'yahoo flat days', 26, 'file flat', 17, 'file sd', np.float64(0.31), 'yahoo sd', np.float64(0.33))
+   ('2024-04', [np.float64(0.02), np.float64(0.91), np.float64(0.0)], np.float64(0.93), 'yahoo flat days', 10, 'file flat', 54, 'file sd', np.float64(0.23), 'yahoo sd', np.float64(0.27))

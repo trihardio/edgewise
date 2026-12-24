@@ -1,0 +1,4 @@
+bars by Jakarta hour [(9, 351254), (10, 340054), (11, 337701), (12, 196), (13, 249792), (14, 344114), (15, 318670), (16, 320764)]
+last hourly price equals the official close % 97.8 stock-days 161071
+2025 pool stock-days with a 15:00 price % 92.6 15:00 to close mean % 0.047
+2026 pool stock-days with a 15:00 price % 93.1 15:00 to close mean % 0.1

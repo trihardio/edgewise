@@ -1,0 +1,16 @@
+scripts/research/round21/wildcard/returns_pump_echo.csv: different (compared with 141 of 142 files)
+                                                     book  daily  weekly  days
+   round20/review_onchain/returns_exchange_drain_half.csv   0.02    0.54   174
+round20/review_onchain/returns_exchange_drain_rebuilt.csv   0.04    0.43   174
+  round20/insider_crypto/returns_team_fund_exit_plain.csv   0.06    0.42   176
+     round20/review_statarb/returns_crash_net_rebuilt.csv  -0.13   -0.40   153
+     round19/us_factory/returns_insider_scorecard_spy.csv  -0.07   -0.40   121
+                 round19/flowbook/returns_flow_grid10.csv   0.06    0.37   153
+scripts/research/round21/wildcard/returns_pump_echo_average.csv: different (compared with 141 of 142 files)
+                                                     book  daily  weekly  days
+   round20/review_onchain/returns_exchange_drain_half.csv   0.07    0.55   174
+                     round19/flowbook/returns_flow_v2.csv   0.07    0.49   153
+ round19/us_factory/returns_lockup_plus_scorecard_spy.csv  -0.15   -0.46   121
+  round20/insider_crypto/returns_team_fund_exit_plain.csv   0.15    0.44   176
+                round19/flowbook/returns_flow_machine.csv   0.13    0.44   153
+round20/review_onchain/returns_exchange_drain_rebuilt.csv   0.05    0.44   174

@@ -1,0 +1,68 @@
+heavy: note from the round 21 lead (2026-12-24): read the new "Deadline" section at the end of scripts/research/round21/BRIEF.md. Labs hand in by 11:00 local time, start nothing new from 10:15.
+heavy: keep each job under about 1 GB (float32, work through a grid in chunks, one symbol at a time). Above 2 GB this 8 GB Mac swaps and all 17 labs crawl.
+heavy: a rule that acts weekly or monthly must be run on every possible start day; report the average, not the best (a claim broke on this today).
+heavy: wildcard, hourly_miner, index_options, physical_weekly, reachable_asia, coin_calendar, calendar_money: if your prompt does not say "swarm run", your lab has another owner. Stop your jobs and answer "moved to the swarm run".
+heavy: 2 jobs are running, waiting for a turn
+flow corr list/no list after the shift 0.9963 gain points by year [1.9, 0.4, 1.9]
+  corrected {'yr': np.float64(49.5), 'sr': np.float64(2.71), 'dd': np.float64(8.6), 'years': '+43 +63 +39'} lab {'yr': np.float64(53.4), 'sr': np.float64(2.81), 'dd': np.float64(7.0), 'years': '+59 +62 +35'} extra a year at 2x costs 5.1
+lean corr list/no list after the shift 0.9972 gain points by year [0.5, 1.0, 6.2]
+  corrected {'yr': np.float64(49.7), 'sr': np.float64(1.87), 'dd': np.float64(17.2), 'years': '+5 +51 +104'} lab {'yr': np.float64(nan), 'sr': np.float64(1.96), 'dd': np.float64(nan), 'years': '+7 +55 +108'} extra a year at 2x costs 4.9
+drag at 2x {'flowc': 5.1, 'leanc': 4.9, 'vote': np.float64(7.7), 'nthree': np.float64(13.3), 'engineA': np.float64(4.8), 'fasth': np.float64(7.9)}
+
+== steady
+ round 20 books (44.7, 3.53, 10.3, '+5 +33 +32 +132 +43')
+ lab's lists, old filing (46.4, 3.6, 10.3, '+5 +33 +38 +133 +44')
+ corrected lists, old filing (45.3, 3.56, 10.3, '+5 +33 +33 +132 +45')
+ lab, all (48.9, 4.14, 7.9, '+14 +32 +42 +121 +51')
+ CORRECTED, all (48.0, 4.11, 7.9, '+14 +32 +37 +120 +51')
+ units 2027 {'flowc': 0.216, 'leanc': 0.134, 'vote': 0.164, 'nthree': 0.101, 'engineA': 0.091, 'fasth': 0.294} {'cr': 0.35, 'id': 0.265, 'us': 0.385}
+ fast without hedge (49.0, 3.83, 8.8, '+10 +37 +37 +131 +50')
+ 2x costs (37.7, 3.38, 8.5, '+7 +23 +27 +104 +42')
+ monthly paid resets (48.3, 4.13, 7.9, '+14 +33 +37 +122 +51')
+ without 2025 33.7
+ leave one out {'flowc': (46.4, 3.65, 9.2), 'leanc': (47.9, 3.99, 7.9), 'vote': (53.8, 3.48, 8.5), 'nthree': (43.2, 4.04, 6.7), 'engineA': (50.1, 4.27, 7.6), 'fasth': (46.6, 2.64, 13.4)}
+
+== aggressive
+ round 20 books (61.6, 3.5, 11.7, '+8 +43 +48 +160 +80')
+ lab's lists, old filing (66.4, 3.59, 11.7, '+8 +43 +64 +163 +85')
+ corrected lists, old filing (63.6, 3.55, 11.7, '+8 +43 +50 +161 +87')
+ lab, all (67.7, 3.95, 9.7, '+16 +41 +66 +152 +87')
+ CORRECTED, all (65.1, 3.93, 9.7, '+16 +41 +53 +151 +88')
+ units 2027 {'flowc': 0.443, 'leanc': 0.275, 'vote': 0.162, 'nthree': 0.1, 'engineA': 0.09, 'fasth': 0.289} {'cr': 0.359, 'id': 0.262, 'us': 0.379}
+ fast without hedge (67.0, 3.77, 10.5, '+12 +46 +53 +160 +91')
+ 2x costs (51.7, 3.28, 10.5, '+9 +29 +40 +128 +73')
+ monthly paid resets (65.0, 3.98, 9.7, '+16 +41 +52 +151 +88')
+ without 2025 48.5
+ leave one out {'flowc': (56.1, 3.15, 17.4), 'leanc': (60.2, 3.92, 9.7), 'vote': (71.4, 3.57, 10.3), 'nthree': (62.6, 3.64, 9.1), 'engineA': (68.0, 3.98, 9.4), 'fasth': (72.4, 3.23, 19.2)}
+
+== moonshot
+ round 20 books (71.2, 3.39, 13.4, '+8 +52 +56 +183 +93')
+ lab's lists, old filing (77.1, 3.48, 13.4, '+8 +52 +75 +187 +101')
+ corrected lists, old filing (73.7, 3.45, 13.4, '+8 +52 +59 +185 +103')
+ lab, all (81.3, 3.95, 9.5, '+21 +51 +80 +175 +106')
+ CORRECTED, all (78.2, 3.93, 9.5, '+21 +51 +65 +174 +108')
+ units 2027 {'flowc': 0.498, 'leanc': 0.31, 'vote': 0.162, 'nthree': 0.1, 'engineA': 0.135, 'fasth': 0.434} {'cr': 0.359, 'id': 0.262, 'us': 0.379}
+ fast without hedge (79.7, 3.69, 10.8, '+15 +58 +65 +184 +110')
+ 2x costs (61.0, 3.26, 10.6, '+12 +35 +48 +146 +88')
+ monthly paid resets (77.5, 3.98, 9.5, '+21 +51 +63 +173 +106')
+ without 2025 59.7
+ leave one out {'flowc': (67.0, 3.17, 20.2), 'leanc': (71.8, 3.91, 9.5), 'vote': (86.4, 3.63, 12.0), 'nthree': (76.6, 3.65, 9.2), 'engineA': (81.3, 4.04, 8.9), 'fasth': (80.9, 3.05, 22.3)}
+
+weekly corr 2022-26
+          flowc  leanc  vote  nthree  engineA  fasth
+flowc     1.00   0.12 -0.00   -0.04     0.03  -0.03
+leanc     0.12   1.00  0.07    0.09     0.02  -0.05
+vote     -0.00   0.07  1.00    0.41     0.21   0.04
+nthree   -0.04   0.09  0.41    1.00     0.04  -0.03
+engineA   0.03   0.02  0.21    0.04     1.00   0.08
+fasth    -0.03  -0.05  0.04   -0.03     0.08   1.00
+worst tenth of weeks of each book, mean % of the others
+         flowc  leanc  vote  nthree  engineA  fasth
+flowc     -2.4   -0.2   0.8     2.2      0.0    0.4
+leanc      0.2   -4.0  -0.4    -0.5      0.1    0.5
+vote       0.7    0.6  -3.8    -1.3     -2.2    0.4
+nthree     0.6    0.5  -0.8    -6.9      0.2    0.5
+engineA    0.6   -0.0  -1.0    -0.4     -7.5    0.1
+fasth      0.5    1.1   0.3     0.6     -0.7   -1.7
+20 Feb-31 Mar 2020 {'vote': -16.0, 'nthree': -26.0, 'engineA': -26.0, 'fasth': -5.0, 'fast': -28.0}
+10-13 Oct 2025 {'flowc': -0.0, 'leanc': 1.4, 'vote': -0.7, 'nthree': -1.1, 'engineA': 0.2, 'fasth': -0.3}

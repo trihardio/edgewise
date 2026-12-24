@@ -1,0 +1,26 @@
+eggs 510 1994-11-26 2026-12-19 missing 8 yoy [2.5, -2.9, -3.0, 0.2, -2.6, 0.3, 0.3, -7.2, -4.3, 0.4, -0.6, nan, nan, 0.9, 1.4, 3.1]
+chicks 510 1994-11-26 2026-12-19 missing 8 yoy [2.3, -2.9, -3.0, 0.2, -2.6, -5.0, 0.3, -7.2, -4.3, 0.4, -0.6, nan, nan, 0.9, 1.4, 3.1]
+hatchery: eggs growth, chicken shares fall     1996 net  0.23  2x  0.15 gross  0.30 | <00  0.73 00s  0.40 10-17  0.30 18-26 -0.28
+hatchery: eggs growth, PPC falls               1996 net  0.18  2x  0.12 gross  0.23 | <00  0.41 00s  0.46 10-17  0.07 18-26 -0.17
+hatchery: eggs growth, meal and corn           1996 net -0.19  2x -0.23 gross -0.15 | <00 -0.21 00s -0.39 10-17 -0.00 18-26 -0.08
+hatchery: eggs growth, hogs and cattle fall    1996 net  0.12  2x  0.07 gross  0.16 | <00 -0.47 00s  0.15 10-17  0.02 18-26  0.48
+hatchery: eggs growth against 3 years, chicken 1998 net  0.15  2x  0.07 gross  0.23 | <00  0.36 00s  0.45 10-17  0.19 18-26 -0.29
+hatchery: eggs growth against 3 years, PPC fal 1998 net  0.15  2x  0.09 gross  0.20 | <00  0.17 00s  0.57 10-17  0.01 18-26 -0.21
+hatchery: eggs growth against 3 years, meal an 1998 net -0.06  2x -0.09 gross -0.02 | <00 -0.66 00s -0.17 10-17  0.51 18-26 -0.25
+hatchery: eggs growth against 3 years, hogs an 1998 net -0.12  2x -0.16 gross -0.08 | <00  0.57 00s  0.15 10-17 -0.76 18-26  0.05
+hatchery: eggs growth 13w change, chicken shar 1997 net -0.11  2x -0.22 gross -0.01 | <00 -0.57 00s  0.20 10-17 -0.14 18-26 -0.30
+hatchery: eggs growth 13w change, PPC falls    1997 net -0.16  2x -0.23 gross -0.09 | <00 -0.67 00s  0.07 10-17 -0.16 18-26 -0.24
+hatchery: eggs growth 13w change, meal and cor 1996 net -0.15  2x -0.21 gross -0.10 | <00 -0.50 00s -0.43 10-17  0.11 18-26  0.06
+hatchery: eggs growth 13w change, hogs and cat 1996 net -0.26  2x -0.32 gross -0.20 | <00  0.15 00s -0.49 10-17 -0.12 18-26 -0.27
+hatchery: chicks growth, chicken shares fall   1996 net  0.13  2x  0.05 gross  0.20 | <00  0.73 00s  0.10 10-17  0.30 18-26 -0.28
+hatchery: chicks growth, PPC falls             1996 net  0.10  2x  0.05 gross  0.15 | <00  0.41 00s  0.23 10-17  0.07 18-26 -0.17
+hatchery: chicks growth, meal and corn         1996 net -0.20  2x -0.24 gross -0.16 | <00 -0.18 00s -0.43 10-17 -0.00 18-26 -0.08
+hatchery: chicks growth, hogs and cattle fall  1996 net  0.15  2x  0.10 gross  0.20 | <00 -0.45 00s  0.24 10-17  0.02 18-26  0.48
+hatchery: chicks growth against 3 years, chick 1998 net  0.04  2x -0.04 gross  0.12 | <00  0.30 00s  0.14 10-17  0.19 18-26 -0.29
+hatchery: chicks growth against 3 years, PPC f 1998 net  0.07  2x  0.02 gross  0.12 | <00  0.11 00s  0.34 10-17  0.01 18-26 -0.21
+hatchery: chicks growth against 3 years, meal  1998 net -0.05  2x -0.09 gross -0.02 | <00 -0.68 00s -0.15 10-17  0.50 18-26 -0.25
+hatchery: chicks growth against 3 years, hogs  1998 net -0.11  2x -0.15 gross -0.06 | <00  0.62 00s  0.17 10-17 -0.75 18-26  0.05
+hatchery: chicks growth 13w change, chicken sh 1997 net -0.26  2x -0.37 gross -0.15 | <00 -0.57 00s -0.25 10-17 -0.14 18-26 -0.30
+hatchery: chicks growth 13w change, PPC falls  1997 net -0.29  2x -0.37 gross -0.22 | <00 -0.68 00s -0.34 10-17 -0.16 18-26 -0.24
+hatchery: chicks growth 13w change, meal and c 1996 net -0.09  2x -0.14 gross -0.03 | <00 -0.45 00s -0.25 10-17  0.11 18-26  0.06
+hatchery: chicks growth 13w change, hogs and c 1996 net -0.24  2x -0.30 gross -0.17 | <00  0.15 00s -0.43 10-17 -0.13 18-26 -0.27

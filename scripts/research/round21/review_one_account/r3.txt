@@ -1,0 +1,43 @@
+memecoins 71
+flow_v2       file 43.0% 22.0 54.2 46.3 57.5 33.9 | cost paid in its own test 4.13, price list 4.13, with memecoins 1% 6.95
+flow_machine  file 31.8% 5.2 35.0 42.6 48.1 29.8 | cost paid in its own test 5.18, price list 5.18, with memecoins 1% 8.47
+ml_book       file 17.0% 31.6 6.7 6.7 20.0 20.4 | cost paid in its own test 3.95, price list 3.95, with memecoins 1% 5.73
+picker        file 24.6% 12.9 3.5 14.3 28.7 71.3 | cost paid in its own test 3.84, price list 3.84, with memecoins 1% 5.99
+miner         file 21.5% 0.6 5.0 36.7 39.5 29.5 | cost paid in its own test 8.23, price list 8.23, with memecoins 1% 11.96
+bounce        file 17.1% 18.0 11.2 17.2 41.1 0.1 | cost paid in its own test 3.16, price list 3.02, with memecoins 1% 5.17
+listing       file 33.1% 22.2 25.2 39.9 69.2 12.5 | cost paid in its own test 6.57, price list 3.94, with memecoins 1% 6.69
+unlock        file 8.2% 0.0 3.6 13.2 3.8 21.0 | cost paid in its own test 1.10, price list 0.95, with memecoins 1% 1.14
+venue         file 8.9% 0.4 5.8 4.0 14.7 20.0 | cost paid in its own test 2.23, price list 2.73, with memecoins 1% 4.39
+lean          file 45.1% 5.0 4.7 49.7 91.5 | cost paid in its own test 6.18, price list 5.93, with memecoins 1% 11.42
+team          file 31.3% 34.6 72.7 -4.8 | cost paid in its own test 3.33, price list 3.26, with memecoins 1% 5.85
+saving a year, memecoins 1%: 1.02 by year [0.9, 0.8, 0.92, 1.49, 0.9]; 0.15%: 0.67
+lab recipe, separate                                        22.1% S2.90 DD3.8 | 11.9 15.8 20.9 35.8 25.6 | without 2025 18.9
+lab recipe, one account                                     23.4% S3.05 DD3.8 | 12.9 16.8 22.0 37.8 26.8 | without 2025 19.9
+lab file                                                    23.4% S3.05 DD3.8 | 12.9 16.8 22.0 37.8 26.8 | without 2025 19.9
+gap to lab file corr 1.0 mean abs 4.419740113622804e-08
+same files, every trade charged the claimed costs, separate  22.1% S2.90 DD3.8 | 11.9 15.9 21.1 35.3 25.6 | without 2025 18.9
+  one account                                               23.3% S3.04 DD3.8 | 12.9 16.8 22.2 37.3 26.7 | without 2025 20.0
+  one account 2x costs                                      16.8% S2.27 DD4.3 | 9.1 12.3 15.5 27.0 19.6 | without 2025 14.4
+ML list at its right size: saving 1% memes 1.10 [1.0, 0.88, 0.99, 1.6, 0.95], 0.15% 0.74
+  and venue may not cancel: 0.15% 0.66; 0.03% slippage 0.38
+roll_pick 34.28298518207873 8.6 26.6 40.3 62.3 36.1
+  one account, Flow Book v2 = reviewer rolling              22.5% S2.96 DD3.6 | 11.5 14.3 21.8 37.6 26.9 | without 2025 18.9
+flow_machine reviewer 33.02309824195717 8.5 45.3 43.9 48.9 20.5
+ml_book reviewer 21.527564224774153 34.6 7.2 6.0 9.5 55.8
+picker reviewer 26.417434013021325 5.4 5.5 13.7 29.5 93.5
+lean reviewer 52.77602816997435 -3.9 60.7 80.4
+all books = reviewers rolling rebuilds, separate            21.6% S2.94 DD3.6 | 10.2 14.0 19.6 35.3 28.6 | without 2025 18.3
+  one account                                               22.9% S3.11 DD3.5 | 11.3 15.0 20.8 37.5 29.8 | without 2025 19.5
+  one account 2x                                            16.3% S2.28 DD4.3 | 7.4 10.4 14.0 26.8 22.4 | without 2025 13.7
+  one account, venue list may not cancel (saved file)       22.8% S3.09 DD3.5 | 11.3 14.9 20.7 37.1 29.6 | without 2025 19.3
+  the same at 2x costs                                      16.0% S2.24 DD4.4 | 7.3 10.2 13.8 26.1 21.9 | without 2025 13.5
+gain [0.98, 0.78, 0.95, 1.32, 0.75] 0.97
+F_chooser (2526, 682)
+reviewer weights F_chooser                                  21.8% S1.96 DD13.6 | 35.8 7.3 6.1 9.5 56.0 | without 2025 25.2
+P_CHOOSER (2547, 682)
+reviewer weights P_CHOOSER                                  26.7% S1.72 DD14.9 | 6.5 5.8 13.8 28.8 94.0 | without 2025 26.2
+saving with reviewer weights for ML and picker, memecoins 1% 1.21 [1.09, 1.06, 1.08, 1.62, 1.1]
+saving with reviewer weights for ML and picker, memecoins 0.15% 0.81 [0.95, 0.91, 0.7, 0.79, 0.66]
+five daily alone: saves 1.34 net cost 7.03
+account 10000: orders a day 345, under $5 0.91 of orders, 0.443 of turnover
+account 100000: orders a day 345, under $5 0.45 of orders, 0.035 of turnover

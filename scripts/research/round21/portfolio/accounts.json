@@ -1,0 +1,188 @@
+{
+ "steady": {
+  "menu": [
+   "flowv",
+   "leanv",
+   "vote",
+   "nthree",
+   "engineA",
+   "fasth"
+  ],
+  "caps": {
+   "cr": 0.35,
+   "id": 0.35,
+   "us": 0.4
+  },
+  "crypto_size": 1.0,
+  "us_size": 1.0,
+  "money": {
+   "cr": 0.35,
+   "id": 0.2651,
+   "us": 0.3849
+  },
+  "units": {
+   "flowv": 0.2142,
+   "leanv": 0.1358,
+   "vote": 0.1639,
+   "nthree": 0.1013,
+   "engineA": 0.0912,
+   "fasth": 0.2937
+  },
+  "tested": {
+   "yr": 48.9,
+   "sr": 4.14,
+   "dd": 7.9,
+   "wm": -3.3,
+   "exbest": 34.7,
+   "years": "+14 +32 +42 +121 +51"
+  },
+  "planned": {
+   "yr": 14.2,
+   "lo": -1.4,
+   "hi": 31.6,
+   "dd": 11.5,
+   "dd_bad": 27.5,
+   "wm": -5.3,
+   "wm_bad": -17.8,
+   "half": 0.1,
+   "down": 6.5,
+   "crash_day": -9.6
+  },
+  "half_wrong": {
+   "yr": 7.1,
+   "lo": -7.5,
+   "hi": 23.3,
+   "dd": 14.4,
+   "dd_bad": 32.7,
+   "wm": -5.8,
+   "wm_bad": -18.1,
+   "half": 0.2,
+   "down": 21.2,
+   "crash_day": -9.6
+  }
+ },
+ "aggressive": {
+  "menu": [
+   "flowv",
+   "leanv",
+   "vote",
+   "nthree",
+   "engineA",
+   "fasth"
+  ],
+  "caps": {
+   "cr": 0.5,
+   "id": 0.4,
+   "us": 0.4
+  },
+  "crypto_size": 2.0,
+  "us_size": 1.0,
+  "money": {
+   "cr": 0.356,
+   "id": 0.2626,
+   "us": 0.3813
+  },
+  "units": {
+   "flowv": 0.4358,
+   "leanv": 0.2763,
+   "vote": 0.1623,
+   "nthree": 0.1003,
+   "engineA": 0.0903,
+   "fasth": 0.291
+  },
+  "tested": {
+   "yr": 67.7,
+   "sr": 3.95,
+   "dd": 9.7,
+   "wm": -3.5,
+   "exbest": 51.2,
+   "years": "+16 +41 +66 +152 +87"
+  },
+  "planned": {
+   "yr": 19.2,
+   "lo": -3.2,
+   "hi": 45.1,
+   "dd": 14.8,
+   "dd_bad": 37.9,
+   "wm": -6.8,
+   "wm_bad": -26.2,
+   "half": 0.8,
+   "down": 8.2,
+   "crash_day": -19.5
+  },
+  "half_wrong": {
+   "yr": 8.5,
+   "lo": -11.4,
+   "hi": 31.5,
+   "dd": 19.3,
+   "dd_bad": 43.3,
+   "wm": -7.4,
+   "wm_bad": -26.2,
+   "half": 2.0,
+   "down": 24.3,
+   "crash_day": -19.5
+  }
+ },
+ "moonshot": {
+  "menu": [
+   "flowv",
+   "leanv",
+   "vote",
+   "nthree",
+   "engineA",
+   "fasth"
+  ],
+  "caps": {
+   "cr": 0.5,
+   "id": 0.4,
+   "us": 0.4
+  },
+  "crypto_size": 2.25,
+  "us_size": 1.5,
+  "money": {
+   "cr": 0.356,
+   "id": 0.2626,
+   "us": 0.3813
+  },
+  "units": {
+   "flowv": 0.4903,
+   "leanv": 0.3108,
+   "vote": 0.1623,
+   "nthree": 0.1003,
+   "engineA": 0.1355,
+   "fasth": 0.4365
+  },
+  "tested": {
+   "yr": 81.3,
+   "sr": 3.95,
+   "dd": 9.5,
+   "wm": -4.3,
+   "exbest": 63.0,
+   "years": "+21 +51 +80 +175 +106"
+  },
+  "planned": {
+   "yr": 21.9,
+   "lo": -4.4,
+   "hi": 52.3,
+   "dd": 17.3,
+   "dd_bad": 43.3,
+   "wm": -8.0,
+   "wm_bad": -30.4,
+   "half": 1.8,
+   "down": 8.6,
+   "crash_day": -21.9
+  },
+  "half_wrong": {
+   "yr": 9.2,
+   "lo": -13.8,
+   "hi": 35.8,
+   "dd": 22.3,
+   "dd_bad": 49.4,
+   "wm": -8.8,
+   "wm_bad": -30.3,
+   "half": 4.6,
+   "down": 25.9,
+   "crash_day": -21.9
+  }
+ }
+}

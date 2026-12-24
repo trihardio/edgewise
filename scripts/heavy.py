@@ -51,7 +51,10 @@ INLINE = re.compile(r"python[\d.]*\s+(?:-[uIBE]\s+)*(?:-c\b|-(?=\s|$)|<<)")
 DATA = re.compile(r"scripts[/.]research|read_parquet|ParquetFile|read_pickle|pickle\.load|np\.load\(|ProcessPool|multiprocessing"
                   r"|joblib|lightgbm|sklearn|xgboost|catboost|import torch")
 BIG_MB = 400
+HUGE_MB = 2000  # fills both places alone: a 3.7 GB job beside another one had the whole Mac swapping (2026-12-24)
 SETTLE = 20  # seconds a job holds its place before its size decides
+EARLY, EARLY_MB = 6, 150  # a download is still tiny after 6 s: it does not keep 30 waiting jobs back for 20
+NOTICE = "notice.txt"  # in LOCKS: a line from the lead, shown to every job that starts (running agents take no messages)
 
 
 def is_heavy(command: str, cwd: str = "") -> bool:
@@ -82,8 +85,9 @@ def big_jobs(listing: str | None = None, size: Callable[[int], float] = footprin
         except (OSError, subprocess.SubprocessError):  # Windows has no ps
             return 0
     rows = [line.split(None, 1) for line in listing.splitlines()]
-    return sum(size(int(r[0])) > BIG_MB for r in rows if len(r) == 2 and ".venv/bin/python" in r[1]
-               and "uvicorn" not in r[1] and "multiprocessing" not in r[1])
+    sizes = [size(int(r[0])) for r in rows if len(r) == 2 and ".venv/bin/python" in r[1]
+             and "uvicorn" not in r[1] and "multiprocessing" not in r[1]]
+    return sum((mb > BIG_MB) + (mb > HUGE_MB) for mb in sizes)
 
 
 def tree_mb(root: int) -> float:
@@ -101,13 +105,15 @@ def run(argv: list[str], slot: IO[str], settle: float = SETTLE) -> int:
     keep = {} if os.name == "nt" else {"pass_fds": (slot.fileno(),)}
     threads = {k: "2" for k in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "POLARS_MAX_THREADS")}  # leaves him half the cores
     job = subprocess.Popen(argv, env={**threads, **os.environ}, **keep)
+    pause, limit = min(settle, EARLY), EARLY_MB
     while True:  # a job that starts big and shrinks gives its place back too: one held both places for 40 minutes
         try:
-            return job.wait(settle)
+            return job.wait(pause)
         except subprocess.TimeoutExpired:
-            if sys.platform == "darwin" and tree_mb(job.pid) < BIG_MB:
+            if sys.platform == "darwin" and tree_mb(job.pid) < limit:
                 fcntl.flock(slot, fcntl.LOCK_UN)  # if it grows later, big_jobs() counts it
                 return job.wait()
+            pause, limit = settle, BIG_MB
 
 
 def hook() -> int:
@@ -131,7 +137,7 @@ def hook() -> int:
 def take_slot(folder: Path = LOCKS, slots: int = SLOTS, wait: float = 5.0):
     """An open file that holds one slot until it is closed or this process ends, however it ends."""
     folder.mkdir(parents=True, exist_ok=True)
-    told = False
+    told, since = False, time.monotonic()
     while True:
         for i in range(slots if big_jobs() < slots else 0):
             fh = open(folder / f"{i}.lock", "a", encoding="utf-8")  # noqa: SIM115 (kept open: closing it frees the slot)
@@ -143,7 +149,8 @@ def take_slot(folder: Path = LOCKS, slots: int = SLOTS, wait: float = 5.0):
         if not told:
             print(f"heavy: {slots} jobs are running, waiting for a turn", file=sys.stderr, flush=True)
             told = True
-        time.sleep(wait * (0.5 + random.random()))  # each turn runs `ps`: 35 waiting jobs a second apart filled the Mac
+        asks_more = 3 if time.monotonic() - since > 300 else 1  # who waited over 5 minutes goes first more often
+        time.sleep(wait / asks_more * (0.5 + random.random()))  # each turn runs `ps`: 35 waiting jobs a second apart filled the Mac
 
 
 def main(argv: list[str]) -> int:
@@ -152,6 +159,8 @@ def main(argv: list[str]) -> int:
     if not argv:
         print(__doc__)
         return 2
+    if (LOCKS / NOTICE).exists():
+        print((LOCKS / NOTICE).read_text(encoding="utf-8").strip(), file=sys.stderr, flush=True)
     slot = take_slot()
     if hasattr(os, "nice"):
         os.nice(10)  # the apps in front of Rassam get the processor first

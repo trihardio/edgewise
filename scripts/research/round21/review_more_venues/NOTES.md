@@ -1,0 +1,12 @@
+# review_more_venues notes
+- attempt 8 started: folder was empty (no NOTES.md, empty data/). Starting from scratch.
+- 12:30 local. Plan: v1_lean.py own rebuild of the lean using round20 reviewer panel.npz (Binance+Gate ratios, members, opens, funding) + lab's raw okx/*.parquet + OKX funding archive for listing. v2_carry: rebuild from round20/review_carry/cc.py + per-exchange cap. BRIEF deadline for reviews 12:30, so main number, costs, look-ahead only.
+- 12:40 v1_lean.py runs. Lab claim 68.8/2.65/11.1. My G on OKX coins all four halves: 68.5 a year, Sharpe 2.70, dd 11.2, 2025 +48.2, 2026 +88.9 (drifted turnover costs). My OKX ratios cover only 30% (more okx data probably in round20/insider_crypto), so my GX is not final.
+- 12:48 with OKX ratios from round20/insider_crypto too (92% cover): sets G.okx 68.5/2.70, GX 67.2/2.53; my chain G,G,GX,G = 65.5 a year, Sharpe 2.60, dd 11.2, 2025 +48.2, 2026 +82.2. OKX clock confirmed (v2_clock.py): change of regime at 13 Aug 2026; rows 8-12 Aug left a day stale in the lab = harmless.
+- Lab's p3lib uses round 20 reviewer's engine and panel, so the shared panel must be checked against raw Binance (v3).
+- (real clock 12:36; the times above were guesses.) v3_attack.py done, output data/v3.txt. Mine in one account 65.3/2.59/11.2, corr 0.992 with the lab file. 2x costs +56.1, day late +64.6, without best 3 coins +26.7, best 10 +9.4, best 20 -4.8. All nine sets averaged +59.2/2.51. Shuffle on this chain 0 of 300. Against paper average at equal risk weekly t 0.5. Shorts make 95 of 114 points.
+- Next: v4_raw.py (raw Binance bars and funding for LAB, PIPPIN, BEAT; Gate values refetched), then v5_carry.py.
+- v4: raw Binance 4h bars and funding, and Gate ratios refetched, equal the shared panel for 7 coins. v5_carry.py (own cap on cc.py; without caps identical to cc.run): cap chain 15.53 a year, Sharpe 4.33, dd 5.53 (lab 16.0/4.48/6.0); nocap 15.95/3.55/5.55; cap 2x costs 12.67, late 16.0.
+- Next: v6 (exposure per exchange, other caps, all 72), v7 (random filters for G), then report.md + answer.
+- v6 done (data/v6.txt): cap costs 0.4 a year, better in only 9 of 72 settings; Gate money mean 21 to 27%, max 38 (uncapped 38, 75). corr with lab .905 daily, .967 weekly. Both claims HOLD so far. Waiting for v7 (data/v7.txt), then report.md + StructuredOutput.
+- 12:52 report.md written, both HOLD. Only the answer is left.

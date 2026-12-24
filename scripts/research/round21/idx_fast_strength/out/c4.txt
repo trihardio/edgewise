@@ -1,0 +1,11 @@
+buy open, sell open                           61.5% Sh 2.55 xSh 2.36 DD 18.9
+buy open, sell average                        62.5% Sh 2.52 xSh 2.34 DD 20.6
+buy average, sell average                     58.2% Sh 2.44 xSh 2.25 DD 22.7
+buy close, sell open                          59.3% Sh 2.55 xSh 2.36 DD 18.2
+buy close, sell close                         56.6% Sh 2.34 xSh 2.16 DD 23.6
+buy same-day close, sell open                 62.0% Sh 2.55 xSh 2.37 DD 18.0
+buy same-day close, sell same-day close       57.5% Sh 2.38 xSh 2.20 DD 19.3
+open, 0.0 tick a side                         46.4% Sh 2.37 xSh 2.11 DD 18.0
+open, 0.5 tick a side                         41.9% Sh 2.18 xSh 1.92 DD 18.9
+open, 1.0 tick a side                         37.3% Sh 1.98 xSh 1.72 DD 19.6
+invested 0.62, names 13.1, turnover 11.4 a year, trades 1935, win 31%, mean 1.1%, median -4.6%, held 16, entry days 910

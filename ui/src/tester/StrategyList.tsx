@@ -6,6 +6,7 @@
 import { ChevronDown, Pencil, RotateCcw, Trash2 } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { api, ApiError, type ArchivedStrategy, type Grade, type Market, type CodedStrategy, type Strategy, type StrategyGrade } from '../api'
+import { testSpan } from './span'
 import { Collapse, Notice, Skeleton, Term } from '../components/ui'
 import { ago, fmtPct, verdictWord } from '../lib/format'
 import { BOOK_KEY } from './BookView'
@@ -117,7 +118,7 @@ export function StrategyList({ list, books, booksError, grades, selected, error,
                           onClick={() => onPickBook(b)} title={`${b.what} ${b.warning}`}>
                           <span className="tests-row-sym">
                             <b>{b.name}</b>
-                            <span className="mute"><span className="ts-kind">Paper</span>{fmtPct(b.return_pct)} · test {fmtPct(b.tested.year_pct, 0)} a year</span>
+                            <span className="mute"><span className="ts-kind">Paper</span>{fmtPct(b.return_pct)} · test {fmtPct(b.tested.year_pct, 0)} {testSpan(b.tested.window)}</span>
                           </span>
                           <span className="ts-grade" data-grade={b.grade} aria-label={`Grade ${b.grade}`}>{b.grade}</span>
                         </button>

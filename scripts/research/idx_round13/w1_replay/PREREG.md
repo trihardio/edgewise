@@ -1,7 +1,7 @@
 # W1 PREREG: frozen replay of the 8 IDX hourly v3 strategies, and why the live scan fires nothing
 
 Written 2026-12-11 BEFORE any strategy result was read. Only data facts (coverage, counts of stocks, bars a day) were
-looked at. Repo state: HEAD 3e45316 plus the 133 uncommitted files of the working tree (engine, batch, expr and library
+looked at. Repo state: HEAD c0db49c plus the 133 uncommitted files of the working tree (engine, batch, expr and library
 as they stand on disk); every number below comes from that tree.
 
 ## What is measured (no tuning, no variants, no selection)

@@ -50,6 +50,7 @@ When a round finds nothing, say what changes next; "nothing passed" alone does n
   chats. The research ledgers in `vault/30-Research/` list every idea tried. Graphify answers questions about code structure as of
   the last push.
 - **Do exactly what he asked, all of it.** Take the sensible default and say so; ask only when the answer changes the work.
+- **The repo is public.** No home-folder path, account name or private figure in any file: write paths from the project folder. The release check refuses the first two (D-246).
 - **Orders are paper only.** Real orders need Rassam's own change to `config/settings.yaml`. Secrets stay in `.env`.
 - **Paper ledgers in `data/portfolio/` are his record.** Read them freely; only the app and the bots write them. Tests must not touch them.
 - **Bots and agent teams use his Claude plan.** Say how big a run is before starting one he did not ask for.
@@ -85,6 +86,7 @@ make validate|backtest|improve s=strategies/x.yaml symbol=… tf=…
 make batch s=strategies/x.yaml universe=…          one strategy over many stocks or coins
 make map && make sync-claude                       after changing agents, workflows or tools
 make check, make test                              before calling work done; run the related test files first
+make app-check                                     after work on a screen, a feed or a paper account: opens every screen, finds stopped accounts (reads only)
 make api-reload                                    load backend changes into the running app on :8000
 make ui-build                                      put UI changes into the app; one build at a time
 ```

@@ -7,7 +7,7 @@ export interface World { source: string; countries: Country[] }
 
 let pending: Promise<World> | null = null
 export const loadWorld = (): Promise<World> =>
-  (pending ??= fetch(url).then((r) => {
+  (pending ??= fetch(url, { signal: AbortSignal.timeout(60_000) }).then((r) => {
     if (!r.ok) throw new Error(`The world outline did not load (HTTP ${r.status})`)
     return r.json() as Promise<World>
   }).catch((e) => { pending = null; throw e }))

@@ -36,7 +36,7 @@
 - 2026-12-24 05:38: brief, sameness check (`same.py`, rounds 19 and 20) and workflow script written. Waiting for items 1 to 3.
 - 2026-12-24 06:12: the Wi-Fi reset came as Rassam said: failed checks between 05:57 and 06:02, steady since. Battery 83%, charging. Still waiting for item 3, items 1 and 2, and the first release.
 - 2026-12-24 06:16: item 3 finished (D-239; 2,534 backend and 305 UI tests passed in its tab). "To-do list items 1 and 2" was told it is next.
-- 2026-12-24 07:08: items 1 to 3 released by the other tab as `82f1523`. **Round started** as two workflows, five agents each.
+- 2026-12-24 07:08: items 1 to 3 released by the other tab as `5b27cc9`. **Round started** as two workflows, five agents each.
   Run A: one_account, vetoes, idx_reports, more_venues, calm_coins, hourly_miner, index_options, physical_weekly, wildcard.
   Run A is workflow `wf_775eebca-ca2`, run B `wf_2bccceef-683`. Journals: this session's `subagents/workflows/` folder
   (`b617ae05-60be-4f66-aeac-a7e492c3a62f` under `~/.claude/projects/-path-to-lemma/`).

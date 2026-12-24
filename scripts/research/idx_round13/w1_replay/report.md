@@ -2,7 +2,7 @@
 
 # W1 report: frozen replay of the 8 IDX hourly v3 strategies, and why the live scan fires nothing
 
-`report.md` was NOT saved: the harness refused a report file from a subagent, so this message is the report. Prereg: `scripts/research/idx_round13/w1_replay/PREREG.md`. Full tables: `scripts/research/idx_round13/w1_replay/tables.md`. Code state: HEAD 3e45316 plus the 133 uncommitted files as on disk.
+`report.md` was NOT saved: the harness refused a report file from a subagent, so this message is the report. Prereg: `scripts/research/idx_round13/w1_replay/PREREG.md`. Full tables: `scripts/research/idx_round13/w1_replay/tables.md`. Code state: HEAD c0db49c plus the 133 uncommitted files as on disk.
 
 ## 1. Novelty
 The v3 notes (D-079) tested only the design window (Yahoo hourly 2024-12 to 2026-11, All IDX, junk filter, last 30% as OOS): 4 to 205 OOS trades per strategy, grade C (vwap, ORB, gap-down, pdh) or D (the rest), no forward-test close. Nobody ran the specs on bars before 2024-12, and no vault note mentions the Kaggle set.

@@ -10,14 +10,16 @@ Where the last closed tab left off, for any new or running Claude tab. Written o
 ([[Trigger Words]]). Newest first; keep the latest five. This note points to the work, and the linked notes hold the
 detail. Check the state of a file before relying on a line here.
 
-## 2026-12-24, 15:10 (tab "App polish and bug fixes")
+## 2026-12-24, 15:45 (tab "App polish and bug fixes")
 **Done (D-245):** the seven reasons tabs did not load, bot runs that survive a page reload, the Practice account from up to 89.8 s to about 3 s, two wrong figures (Bitcoin's day change, the stablecoin total),
-Try again on every failed screen, layout fixes on every screen. Released on Rassam's word together with round 21 and the daily plan tab's work (D-243).
-**Checked:** full Python suite 2,696 passed, UI 333, desktop 7; every screen opened at 1440x900 and 1000x640; paper, chart, Quant, World and Desk flows pressed in a browser; the 58 paper accounts load, none with an error.
-**Not checked:** Windows, a real Yahoo outage, and placing an order or starting a backtest from the new screens (the tests only read).
-**Waits for Rassam:** (1) new Mac and Windows downloads need a yes for a new version tag; until then a new person gets the version of 24 December, 07:28, and is offered the update when it opens. (2) An app window that was open
-during the release needs one reload. (3) `--timeout-graceful-shutdown 5` in the Makefile starts to work when `make api` itself starts again, at the next login.
-**Next tab:** round 22 ("Round 22 strategy batch testing") waited for this release and can start.
+Try again on every failed screen, layout fixes on every screen. Released together with round 21 and the daily plan tab's work (D-243).
+**Done after it (D-246):** guards so these faults do not come back: GitHub runs the tests before any update or download, `make app-check` looks at the running app, two source tests, and the release check refuses private
+paths. The Mac account name is out of every file and out of the history, so commit numbers from before 15:20 changed. Winter Shield and Snapback Shield no longer stop on whole-number volumes.
+**Not checked:** a real Yahoo outage, and placing an order or starting a backtest by hand from the new screens (the checks only read).
+**Tonight:** Leveraged Engine A and B make their first trades at the US open, 22:30 local. The Mac must be awake.
+**Waits for Rassam:** an app window that was open during the release needs one reload. `--timeout-graceful-shutdown 5` in the Makefile starts to work when `make api` itself starts again, at the next login. GitHub still shows
+an old commit to someone who knows its full number; only GitHub Support can delete those.
+**Running elsewhere:** round 22 (tab "Round 22 strategy batch testing").
 
 ## 2026-12-24, round 21 (tab "Round 21 strategy batch testing")
 **Round 21 is finished (D-241): 27 claims, 22 held, 5 weaker, none broke. The survivors run on paper.** Released on Rassam's word, typed before he slept.
@@ -36,8 +38,8 @@ force-add them. Yahoo and Binance's website stay (D-243); Binance's Telegram cha
 
 ## 2026-12-24, 07:10 (tab "To-do list items 1 and 2")
 **To-do items 1 and 2 are finished: price forecasts from 1 day to 3 years (D-240). Nothing is half done.** Released by this tab on Rassam's word, with new Mac and
-Windows downloads (tag `v2026.12.24`, his explicit yes). The downloads are out since 07:28, all three from commit `82f1523`, and `release_check.py --after` passes. Nobody has installed them yet. They were built before round 21, so its new
-accounts (`fe784ab`) are not in them; that needs a new version tag, on Rassam's yes. This tab closed at 14:10 on 24 December with nothing running.
+Windows downloads (tag `v2026.12.24`, his explicit yes). The downloads are out since 07:28, all three from commit `5b27cc9`, and `release_check.py --after` passes. Nobody has installed them yet. They were built before round 21, so its new
+accounts (`bee8fb9`) are not in them; that needs a new version tag, on Rassam's yes. This tab closed at 14:10 on 24 December with nothing running.
 **Next tab, start here:**
 1. **Round 21 ran after this and is finished** (D-241, entry above).
 2. **What predicts and what does not:** ranges hold (75% to 88% against 80% promised, up to 3 months). Direction does not, on any span, for indexes, currencies, commodities, IDX stocks or coins: trend, 5-year value, volatility, yield
@@ -70,7 +72,7 @@ accounts (`fe784ab`) are not in them; that needs a new version tag, on Rassam's 
 5. Brain Atlas (D-238) is finished. All files of this tab are settled and built into the app on :8000 (06:05).
 6. Checks at 06:00: 300 UI tests and the type check pass on the final UI files. `make test` passed (2,529) and `make check` passed, both started before the Atlas was finished.
 
-**Rassam went through the screens and sent what looked wrong; all of it is fixed, in the app on :8000 and released with D-240** (D-237, D-238). Commit `82f1523`.
+**Rassam went through the screens and sent what looked wrong; all of it is fixed, in the app on :8000 and released with D-240** (D-237, D-238). Commit `5b27cc9`.
 - **Desk:** the bots are low-polygon people in a log cabin, and act out the work (`ui/src/cabin/`, `ui/src/desk/Room.tsx`). A new bot needs a person in `cast.ts` and a seat in
   `cabin.ts`; without them it gets the plain `_generic` person.
 - **Waits over about two seconds** use `ui/src/components/BotWait.tsx`. Pip has a microphone. The blank live picture, the black screen in World week, the hole beside the Brief headline

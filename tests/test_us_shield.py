@@ -27,7 +27,11 @@ def lab():
 def test_same_facts_costs_and_betas_as_the_research(lab):
     """The reviewer's own code ran on these 16 funds. DHY and IGR have Yahoo's broken prices, IAF, MIN, MGF and ACP a share merger."""
     days = pd.DatetimeIndex(lab["days"]).as_unit("ns")
-    x = us.repair({k: pd.DataFrame(lab[f"raw_{k}"].astype(float), days, lab["funds"]) for k in ("high", "low", "close", "volume", "div", "nav")})
+    raw = {k: pd.DataFrame(lab[f"raw_{k}"].astype(float), days, lab["funds"]) for k in ("high", "low", "close", "volume", "div", "nav")}
+    whole = [s for s in lab["funds"] if raw["volume"][s].notna().all()]
+    raw["volume"] = raw["volume"].astype(dict.fromkeys(whole, "int64"))  # as Yahoo sends it: decimals here hid a fault (24 December 2026)
+    assert {"DHY", "IGR"} & set(whole)
+    x = us.repair(raw)
     b = us.base(x)
     np.testing.assert_array_equal(b["elig"].iloc[-1], lab["want_ok"])
     assert lab["want_ok"].sum() > 10

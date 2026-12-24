@@ -74,13 +74,12 @@ tags: [system, dev]
 
 
 ## Next
-- [ ] New downloads for Mac and Windows: the public ones (`v2026.12.24`) are older than round 21 and D-245. Needs Rassam's yes for a new tag
 - [ ] Build the Report Vote Book (IDX, round 21) before the March 2027 reports.
 - [ ] Add the IDX companies that died between June 2021 and June 2026 to the research price table, then rerun the IDX books: results since round 19 are flattered.
 - [ ] Big Money Lean: find a replacement for Binance's all-accounts long/short ratio, which stopped behaving normally in mid 2025.
 - [ ] Rassam: run `scripts/rename_folder.sh` in Terminal with every Claude tab, VS Code and the desktop app closed (project folder Edgewise to Lemma). Tested on copies only; run `make map` afterwards.
 - [ ] Rassam's call: delete `~/edgewise-undo-2026-12-23` (81 MB, the only undo copy from before the code was renamed)? Asked 2026-12-24, no answer yet.
-- [ ] After the release: check the walkthrough and the storage move (`desktop/home.js`) in an installed app on Mac and Windows, and the page crawler in one live paid run. The faster crawler was released on 2026-12-24 (`82f1523`).
+- [ ] After the release: check the walkthrough and the storage move (`desktop/home.js`) in an installed app on Mac and Windows, and the page crawler in one live paid run. The faster crawler was released on 2026-12-24 (`5b27cc9`).
 - [ ] Rerun the saved IDX batch jobs that grade the live scan's strategies (v10, Alt v4, Calm v5 and the rest) with one tick of slippage, so the Screener's grades match the engine since D-182 (about 0.09R a trade less; five of six still pass in round 12)
 - [ ] Watch B1, the early exit on crypto swing plans (D-182): it runs on paper with its gate not passed; read its closed trades against the same plans' stop-and-target result once there are 30
 - [ ] API open files (D-185): the limit is 4096 now, but pipes and sockets grew all day before 2026-12-10; count the worker's pipes, sockets and yfinance handles after a day up and find the cause if they climb
@@ -152,6 +151,8 @@ tags: [system, dev]
 
 
 ## Done
+- [x] Guards against the faults of D-245, and the Mac account name out of the public repo (D-246), 2026-12-24: tests on GitHub before every update, `make app-check`, private paths refused
+- [x] Winter Shield and Snapback Shield no longer stop on whole-number volumes (D-246), 2026-12-24
 - [x] App polish and bug fixes (D-245), 2026-12-24: tabs that did not load (seven causes), runs that survive a page reload, Practice account from up to 89.8 s to about 3 s, two wrong figures, every screen checked at two window sizes
 - [x] Leveraged Engine A and B no longer stop on a lost bitcoin day (D-243), 2026-12-24: Binance fills it, and A does not wait for bitcoin
 - [x] Rassam: keep reading Binance `bapi` and Yahoo `query1` (D-243), 2026-12-24
@@ -169,7 +170,7 @@ tags: [system, dev]
 - [x] Second round on the red look (D-222), 2026-12-23: less red, a gutter inside panels, Theo is now Pip with a freely resizable panel, brief gaps filled, a research file for every IDX stock
 - [x] Talk to the Desk's bots, screens that open from the last saved answer, and the waiting picture (D-227), 2026-12-23. Open: try the mic in the desktop app and on Windows
 - [x] The downloaded app updates itself (D-223), 2026-12-23: a 15 MB archive on every push to main, asked for at launch. `v2026.12.23` is the first zip with the updater. The repo is public since 2026-12-23, and the update check works without a login (D-230)
-- [x] Red terminal look, thinking bots on Opus 5.6, fast Strategy Tester (D-219), 2026-12-22, released in `539f313`: command line, function strip, hero drawn from live watchlist prices, tiled panes; 19 bots and subagents moved to Opus; strategy list, grades and batch history kept in memory (`core/memo.py`)
+- [x] Red terminal look, thinking bots on Opus 5.6, fast Strategy Tester (D-219), 2026-12-22, released in `80eddfa`: command line, function strip, hero drawn from live watchlist prices, tiled panes; 19 bots and subagents moved to Opus; strategy list, grades and batch history kept in memory (`core/memo.py`)
 - [x] Round 19 (D-220, D-221), 2026-12-22 to 23: [[2026-12-22 Strategies round 19]]. 25 strategies on paper, the 20 old IDX near misses closed at the open of 23 December, Polymarket price history repaired, bot prompts and memory back without the old strategy limits
 - [x] UI redesign and bot thinking (D-216), 2026-12-22: graphite look, new opening, four menus, Today, Explain mode with a glossary, a Desk that starts from a question, sharper prompts for all 12 bots. Rules: `ui/DESIGN.md`
 - [x] Project memory (D-213), 2026-12-22: [[Start Here]] and `lemma recall`, so a new chat reads one page and searches the rest; "saveall" now refreshes every outdated MD
@@ -421,7 +422,7 @@ tags: [system, dev]
 - [x] Research pack: CreepyStocks-style research page for the Research Analyst, built by code from free data (price, MAs, RVOL, breakout, targets, position cost, flow stand-in, 8/10 verdict; AYAM cost 391.63 vs 391.72) (`src/lemma/research/pack.py`, `python -m lemma pack`, `/api/research/pack`, [[Position Cost Distribution]], D-032)
 - [x] News: importance labels (13 keyword categories in `config/news.yaml`), an Important filter and a search box for one stock or coin (`/api/news/search`, D-030)
 - [x] Desk backdrop redrawn from Rassam's alpine photo as ASCII art (`ui/assets/desk/gen_mountains.py` → `ui/src/desk/mountainArt.ts`; code rain became snow, D-029)
-- [x] First "release": 355 paths committed and pushed to `origin/main` as `882e9df` (`make check` 0 errors, `make test` 309 passed; repo is private)
+- [x] First "release": 355 paths committed and pushed to `origin/main` as `42088be` (`make check` 0 errors, `make test` 309 passed; repo is private)
 - [x] TradingView: stacked Fib on BYBIT:XRPUSDT.P cleaned (older Fib removed, layout saved); other symbols not cleaned, see Next
 
 - [x] Concept library: 20 concept notes + [[Quant]] map (orderflow, AMT/TPO/VWAP, Elliott, Fibonacci, AMD, inducement, Orochi, quant maths) with figures measured on free Binance data (`scripts/concept_figures.py`, D-028)

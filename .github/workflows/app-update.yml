@@ -15,7 +15,12 @@ permissions:
   contents: write
 
 jobs:
+  tests:
+    uses: ./.github/workflows/tests.yml
+    permissions: { contents: read }
+
   publish:
+    needs: tests # a version that fails its tests is not offered to installed copies
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

@@ -5556,7 +5556,7 @@ windows read obsidian vault and graphify to better help understand and achieve i
   - Before sign-in: the endpoint answers 401 with OAuth metadata (PKCE S256, scopes `graphify:query`, `openid`,
     `offline_access`, endpoints on api.graphify.com). A hosted server has no source for SkillSpector to scan, so the
     check was the OAuth setup plus a read of its tool descriptions as data.
-  - Edgewise graph: 17,055 nodes, 43,032 edges at commit `1dec381`, equal to local `HEAD` that day.
+  - Edgewise graph: 17,055 nodes, 43,032 edges at commit `d33ddbb`, equal to local `HEAD` that day.
     `graphify_find("max_picks")` returned `src/edgewise/forwardtest/bot.py` L455, as on disk.
   - Always-on cost: the server instructions, 2,561 characters (about 640 tokens) in every session; the 24 tools are
     deferred, names only, until used.
@@ -6107,7 +6107,7 @@ keeps both right.
   last window closes, and the server was still starting. The set-up window now stays until the main one shows (`desktop/main.js`). It reaches people through a new zip only.
 - **Second fault, same evening:** the first `.dmg` (`v2026.12.23.1`) broke the app's signature, which macOS reports as "damaged" with no way past it. The disk image was HFS+,
   which rewrites accents in file names (`Itô's Lemma.md`). The image is APFS now, and the build opens it and checks the signature, so a broken one stops the build
-  (`desktop/package.js`, commit `8eb826a`). **The good download is `v2026.12.23.2`**; both of its Mac files were downloaded again and checked.
+  (`desktop/package.js`, commit `9f1be97`). **The good download is `v2026.12.23.2`**; both of its Mac files were downloaded again and checked.
 - **Checked:** the public Mac zip (v2026.12.23) from an empty folder with nothing cached: set up in 88 seconds. "Update now" installs and opens the app again. Download links and the update check work without a login.
 - **Not checked:** Windows and Intel Macs, still never run on a real one.
 
@@ -6332,3 +6332,19 @@ improve on those visualizations because right now they look like terrible".
 - **Choices made while Rassam slept, all easy to undo:** the chart's favourites bar starts at the bottom, where it does not cover the figures; coins from $1 to $10 show 4 decimals; Fibonacci circle, arc and wedge
   labels are 12px, not 11px; a reload returns to the same screen, and a new start opens Today; small moves on the market map are neutral grey.
 - **Known and left:** a single backtest loses its "Running" sign on a page reload, though its result is saved. The coin repair needs Yahoo's hourly bars; without them the two-day change comes back without a warning.
+
+## D-246 · Guards against the faults of D-245, and the Mac account name out of the public repo (2026-12-24)
+- **Asked (Rassam):** "make sure these bugs and errors doesn't happen again in the future"; yes to new downloads; yes to taking the Mac account name out of the repo.
+- **Guards, each where its fault was born:**
+  1. **GitHub runs the tests first.** Installed copies and new downloads only get a version whose tests passed on a clean computer (`.github/workflows/tests.yml`). Before, every push was offered untested.
+     No test can reach the internet any more (`tests/conftest.py`), so a bad day at Yahoo cannot fail one.
+  2. **`make app-check`** looks at the running app and only reads: the paper pages answer in time, no paper account stopped on an error, Bitcoin's change agrees with Binance, and every screen and tab opens at two
+     window sizes. It is step 1 of a release, and the last step of work on a screen or a paper account.
+  3. **`ui/tests/guards.test.ts`** refuses a request without a time limit and a screen that never says it failed. It found two requests without a limit on its first run (the market map and the World outline); both are fixed.
+  4. **`scripts/release_check.py`** refuses files that hold this computer's account name or home folder.
+  5. Every fault of D-245 that a test can hold has one: old screen files kept, runs that outlive the page, one load for two askers, an unreadable account never replaced, a lost Bitcoin day, a coin without a figure for yesterday.
+- **Found on the way:** Winter Shield and Snapback Shield could not start from 15:16 on 24 December, on "Invalid value": Yahoo sent whole-number volumes and pandas takes no decimals into those. The old test turned everything into decimals first,
+  which hid it; now it uses what Yahoo sends. Both run since 15:36, with 10 orders each for the next open.
+- **The account name:** it stood in 151 files and 434 older versions of files. The history was rewritten with the same authors, dates and messages; a comparison of all 36 commits showed no other difference. `main` and the six tags
+  moved, so commit numbers from before 24 December 2026, 15:20 no longer match; the ones named in these notes were updated. Undo copy: `~/lemma-undo-2026-12-24/history-before.bundle`.
+- **What a guard cannot promise:** a new kind of fault, or a source that sends something nobody has seen before.

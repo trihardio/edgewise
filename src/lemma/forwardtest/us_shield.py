@@ -73,7 +73,7 @@ def repair(x: Panel) -> Panel:
         old, new = c[c.index < "2026-01-02"], c[c.index >= "2026-01-02"]
         if len(old) and len(new) and new.iloc[0] / old.iloc[-1] > f / 2:  # only while Yahoo still has it wrong
             for k in ("high", "low", "close", "volume"):
-                x[k] = x[k].copy()
+                x[k] = x[k].astype(float)  # a copy; Yahoo's volume is whole numbers, and pandas takes no decimals into those
                 x[k].loc[x[k].index < "2026-01-02", s] *= 1 / f if k == "volume" else f
     for s in x["close"]:
         nav = x["nav"][s]

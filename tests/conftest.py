@@ -1,5 +1,6 @@
 """Fixtures for every test."""
 import os
+import socket
 
 import pytest
 
@@ -8,6 +9,30 @@ from lemma.data import binance_budget
 # A test that boots the app must not start its background jobs: on 2026-12-22 test_brief.py's did, and the forward bot's
 # loop traded on Rassam's real paper files from inside a test run (D-217).
 os.environ["LEMMA_NO_SCHEDULER"] = "1"
+
+# No test reaches the internet: about 30 asked Yahoo and Binance for real prices when the cache was empty, so a bad day there could
+# fail them (2026-12-24). A program on this computer may still be asked.
+_connect = socket.socket.connect
+
+
+def _only_here(self, address):
+    if isinstance(address, tuple) and address[0] not in ("127.0.0.1", "::1", "localhost"):
+        raise OSError("tests have no internet: give the test its own data")
+    return _connect(self, address)
+
+
+socket.socket.connect = _only_here
+try:
+    from curl_cffi import (
+        requests as _curl,  # what yfinance asks with; it does not use Python's sockets
+    )
+except ImportError:
+    pass
+else:
+    def _no_curl(self, method, url, *args, **kwargs):
+        raise _curl.exceptions.ConnectionError("tests have no internet: give the test its own data")
+
+    _curl.Session.request = _no_curl
 
 
 @pytest.fixture(autouse=True)

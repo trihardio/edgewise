@@ -15,14 +15,16 @@ look a thing up before relying on it or repeating it. When two entries disagree,
 
 # Last handoff
 
-## 2026-12-24, 15:10 (tab "App polish and bug fixes")
+## 2026-12-24, 15:45 (tab "App polish and bug fixes")
 **Done (D-245):** the seven reasons tabs did not load, bot runs that survive a page reload, the Practice account from up to 89.8 s to about 3 s, two wrong figures (Bitcoin's day change, the stablecoin total),
-Try again on every failed screen, layout fixes on every screen. Released on Rassam's word together with round 21 and the daily plan tab's work (D-243).
-**Checked:** full Python suite 2,696 passed, UI 333, desktop 7; every screen opened at 1440x900 and 1000x640; paper, chart, Quant, World and Desk flows pressed in a browser; the 58 paper accounts load, none with an error.
-**Not checked:** Windows, a real Yahoo outage, and placing an order or starting a backtest from the new screens (the tests only read).
-**Waits for Rassam:** (1) new Mac and Windows downloads need a yes for a new version tag; until then a new person gets the version of 24 December, 07:28, and is offered the update when it opens. (2) An app window that was open
-during the release needs one reload. (3) `--timeout-graceful-shutdown 5` in the Makefile starts to work when `make api` itself starts again, at the next login.
-**Next tab:** round 22 ("Round 22 strategy batch testing") waited for this release and can start.
+Try again on every failed screen, layout fixes on every screen. Released together with round 21 and the daily plan tab's work (D-243).
+**Done after it (D-246):** guards so these faults do not come back: GitHub runs the tests before any update or download, `make app-check` looks at the running app, two source tests, and the release check refuses private
+paths. The Mac account name is out of every file and out of the history, so commit numbers from before 15:20 changed. Winter Shield and Snapback Shield no longer stop on whole-number volumes.
+**Not checked:** a real Yahoo outage, and placing an order or starting a backtest by hand from the new screens (the checks only read).
+**Tonight:** Leveraged Engine A and B make their first trades at the US open, 22:30 local. The Mac must be awake.
+**Waits for Rassam:** an app window that was open during the release needs one reload. `--timeout-graceful-shutdown 5` in the Makefile starts to work when `make api` itself starts again, at the next login. GitHub still shows
+an old commit to someone who knows its full number; only GitHub Support can delete those.
+**Running elsewhere:** round 22 (tab "Round 22 strategy batch testing").
 
 **Earlier handoffs, in `vault/00-System/Handoff.md`; read the one your task continues:**
 - 2026-12-24, round 21 (tab "Round 21 strategy batch testing")
@@ -35,8 +37,7 @@ during the release needs one reload. (3) `--timeout-graceful-shutdown 5` in the 
 **Doing** (2 open)
 - App downloads, Mac and Windows (asked 2026-12-16, D-203): built. The Mac arm64 zip was tested on this Mac.
 - Chart TradingView parity, asked 2026-11-28 (D-095), still open: the ALII long-position box cannot be selected,
-**Next** (40 open)
-- New downloads for Mac and Windows: the public ones (`v2026.12.24`) are older than round 21 and D-245. Needs …
+**Next** (39 open)
 - Build the Report Vote Book (IDX, round 21) before the March 2027 reports.
 - Add the IDX companies that died between June 2021 and June 2026 to the research price table, then rerun the …
 - Big Money Lean: find a replacement for Binance's all-accounts long/short ratio, which stopped behaving …
@@ -44,6 +45,7 @@ during the release needs one reload. (3) `--timeout-graceful-shutdown 5` in the 
 - Rassam's call: delete `~/edgewise-undo-2026-12-23` (81 MB, the only undo copy from before the code was …
 - After the release: check the walkthrough and the storage move (`desktop/home.js`) in an installed app on Mac …
 - Rerun the saved IDX batch jobs that grade the live scan's strategies (v10, Alt v4, Calm v5 and the rest) with …
+- Watch B1, the early exit on crypto swing plans (D-182): it runs on paper with its gate not passed; read its …
 **Inbox** (28 open)
 - Show the 25 round 19 accounts in the app: `books` in `GET /api/forward-bot` (D-220), WIN and MOONSHOT apart; …
 - 1 January 2027: confirm IDX's price limits in `config/markets.yaml`; redo the 2027 picks of Flow machine and …
@@ -63,8 +65,9 @@ during the release needs one reload. (3) `--timeout-graceful-shutdown 5` in the 
 - **spec** (1)
 - **notes marked forward-testing or live** (3): Crypto Flow Book, Crypto Forced-Flow Book, Crypto Trend Majors
 
-# Every decision, newest first (244)
+# Every decision, newest first (245)
 
+- D-246 Guards against the faults of D-245, and the Mac account name out of the public repo
 - D-245 Why tabs did not load, and what changed
 - D-244 Binance notices stay on its website: Telegram misses too many
 - D-243 Lost bitcoin days come from Binance; Lemma keeps reading Binance `bapi` and Yahoo `query1`
@@ -124,7 +127,7 @@ during the release needs one reload. (3) `--timeout-graceful-shutdown 5` in the 
 - D-189 Fed policy rates, funding and a priced Fed move join Quant → Macro
 - D-188 Round 14 is regime-first, and a new rule may reach paper without a held-back look on …
 - D-187 The 8 IDX hourly strategies stay in the scan after failing round 13's replay
-- D-186 Round 13: nothing passes; the 8 IDX hourly strategies fail on bars they never saw; three …
+- D-186 Round 13: nothing passes; the 8 IDX hourly strategies fail …
 - D-185 The rest of the app: 2027 ARA/ARB bands, a quant command …
 - D-184 Crypto round 12: nothing passes; the paper profit on limit …
 - D-183 Brief models round 12: conformal range bands live, …

@@ -1,5 +1,5 @@
 // GET /api/heatmap?market=us|idx|crypto. Typed here, in the heatmap's own files, per the build brief.
-import { ApiError, type Market } from '../api'
+import { ApiError, request, type Market } from '../api'
 
 export interface HeatItem {
   symbol: string // TradingView style: NASDAQ:AAPL, IDX:BBRI, BINANCE:BTCUSDT
@@ -43,17 +43,7 @@ function parse(body: unknown, market: Market): Heatmap {
 }
 
 export async function fetchHeatmap(market: Market): Promise<Heatmap> {
-  let res: Response
-  try {
-    res = await fetch(`/api/heatmap?market=${encodeURIComponent(market)}`)
-  } catch {
-    throw new ApiError('The backend is not answering. Start it with `make api`, or reopen the app.', 0)
-  }
-  if (!res.ok) {
-    const body = await res.json().catch(() => null)
-    throw new ApiError(typeof body?.detail === 'string' ? body.detail : `Request failed (${res.status}).`, res.status)
-  }
-  return parse(await res.json(), market)
+  return parse(await request(`/api/heatmap?market=${encodeURIComponent(market)}`), market)
 }
 
 // ── remembered choices ───────────────────────────────────────────────────────────────────────────

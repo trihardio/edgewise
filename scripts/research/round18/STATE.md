@@ -27,9 +27,9 @@
 - Hold: no edits to src/, config/, tests/, agents/ or vault/ until "Model identity question" sends its commit hash.
   Round 17 is closed as D-214; the next free number is D-215. venue/: both books FAILED 5 of 6. Gap A is ours to propose
   if `review_gap/` holds. Vault notes for round 18 (obvault) are written after the hash.
-- Release done at ea19905 (2,098 tests pass, includes the hourly log fix). Hold lifted; bot.py and flow_book.py are free.
+- Release done at 9766973 (2,098 tests pass, includes the hourly log fix). Hold lifted; bot.py and flow_book.py are free.
   "Lemma app UI redesign" is editing ui/ and agents/. App reload asked for the hourly fix.
-- App reloaded 10:50 on ea19905. shock: done, nothing passes. Liquidity guard fails (1.67 to 1.62). Listing short with a stop on the
+- App reloaded 10:50 on 9766973. shock: done, nothing passes. Liquidity guard fails (1.67 to 1.62). Listing short with a stop on the
   4-hour close: +0.206R to +0.260R, Sharpe +0.14 against a 0.15 bar, dd 4.2 to 4.8: near miss. Idea: log it as a shadow exit.
 - audit: done. Engine sound, saved IDX grades stale (17 of 26 drop at today's costs) and lock-day fills inflate v10 by ~0.10R.
   Three diffs in `audit/`: patches.diff (bugs, stricter), drawdown.diff (lifts 4 letters) and mc_gate.diff are Rassam's call.

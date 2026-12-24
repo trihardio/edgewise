@@ -2,7 +2,8 @@
 // The long/short tools on the chart draw into this draft. The full form is the Plan view; nothing here sends an order.
 import { memo, useRef } from 'react'
 import type { Plan } from '../api'
-import { fmtNum, fmtQty, fmtR, marketOf, tickerOf } from '../lib/format'
+import { fmtNum, fmtR, marketOf, typedNumber } from '../lib/format'
+import { sizeWords } from '../lib/size'
 import { usePlan } from '../lib/plan'
 import { setPlan, setState } from '../lib/store'
 import { Seal, Segmented, Skeleton, Term } from './ui'
@@ -10,13 +11,6 @@ import { Seal, Segmented, Skeleton, Term } from './ui'
 const SIDES = ['Long', 'Short'] as const
 
 const listWords = (xs: string[]) => (xs.length < 2 ? xs.join('') : xs.slice(0, -1).join(', ') + ' and ' + xs[xs.length - 1])
-
-function unitOf(symbol: string, plan: Plan): string {
-  if (marketOf(symbol) === 'forex') return 'units'
-  if (marketOf(symbol) === 'commodity') return 'contracts'
-  if (marketOf(symbol) !== 'crypto') return plan.lot_size > 1 ? `shares · ${fmtNum(plan.lots, 0)} lots` : 'shares'
-  return tickerOf(symbol).replace(/(USDT|USDC|BUSD|USD)$/, '') || tickerOf(symbol)
-}
 
 function PlanPanelImpl({ symbol }: { symbol: string }) {
   const p = usePlan(symbol)
@@ -36,7 +30,8 @@ function PlanPanelImpl({ symbol }: { symbol: string }) {
   )
 
   const rr = plan?.targets[0]?.rr
-  const equity = Number(p.equity.replace(/,/g, ''))
+  const size = plan && sizeWords(symbol, plan)
+  const equity = typedNumber(p.equity) ?? 0
   const failing = plan?.checks.filter((c) => !c.pass) ?? []
   const needsEquity = p.gaps.includes('your account equity')
 
@@ -68,7 +63,7 @@ function PlanPanelImpl({ symbol }: { symbol: string }) {
 
       {plan && (
         <div data-stale={stale} className="pp-sized">
-          <div className="kv"><span>How much to buy or sell</span><b className="num">{fmtQty(plan.qty)} {unitOf(symbol, plan)}</b></div>
+          <div className="kv"><span>How much to buy or sell</span><b className="num">{size!.amount} {size!.unit}</b></div>
           <div className="kv">
             <span>You lose if wrong, fees in</span>
             <b className="num">{equity > 0 ? fmtNum((plan.loss_at_stop / equity) * 100, 2) + '% · ' : ''}{fmtNum(plan.loss_at_stop, marketOf(symbol) === 'idx' ? 0 : 2)} {plan.currency}</b>

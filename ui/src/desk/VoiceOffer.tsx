@@ -4,14 +4,18 @@ import type { useVoice } from './useVoice'
 
 type Voice = ReturnType<typeof useVoice>
 
-/** Nothing where the computer cannot do it. */
-export function MicButton({ voice }: { voice: Voice }) {
+/** Nothing where the computer cannot do it. While it listens, three bars beside the mic move with the voice. `stop`: what the second
+ * press does; `busy`: the box is doing something else. */
+export function MicButton({ voice, stop = 'Stop and put the words in the box', busy }: { voice: Voice; stop?: string; busy?: boolean }) {
   if (!voice.status?.supported) return null
   const on = voice.stage === 'listening'
   return (
-    <button type="button" ref={voice.button} className={`ask-mic${on ? ' is-on' : ''}`} onClick={voice.press}
-      aria-disabled={voice.stage === 'reading' || voice.stage === 'opening'} aria-pressed={on}
-      aria-label={on ? 'Stop and put the words in the box' : 'Talk instead of typing'} title={on ? 'Stop (Esc throws it away)' : 'Talk'}><Mic size={18} strokeWidth={2} aria-hidden="true" /></button>
+    <span className="mic" data-on={on || undefined}>
+      {on && <span className="mic-bars" ref={voice.bars} aria-hidden="true"><i /><i /><i /></span>}
+      <button type="button" ref={voice.button} className="ask-mic" onClick={() => { if (!busy) voice.press() }}
+        aria-disabled={busy || voice.stage === 'reading' || voice.stage === 'opening'} aria-pressed={on}
+        aria-label={on ? stop : 'Talk instead of typing'} title={on ? `${stop} (Esc throws it away)` : 'Talk'}><Mic size={18} strokeWidth={2} aria-hidden="true" /></button>
+    </span>
   )
 }
 

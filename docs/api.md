@@ -59,7 +59,8 @@ are front-month continuous futures, delayed about 10 minutes, and jump at each c
 `source` is `binance` (or another ccxt venue), `yfinance`, or `synthetic`.
 
 ### `GET /api/quotes?symbols=A,B,C`
-Last price and change against the previous daily close. One bad symbol does not fail the rest.
+Last price and change against the previous daily close; `t` is the day of that price, `fetched` when the server read it (it keeps one for a minute). One bad symbol does not fail the rest.
+A stock without a trade in the last 15 days answers with its last price from up to 400 days back, else `error` says there is none.
 
 ```json
 {"quotes": [{"symbol": "IDX:BBRI", "last": 4310.0, "prev_close": 4340.0, "change": -30.0,
@@ -372,7 +373,9 @@ holds, so "move the stop to 140" works. Answer: `symbol`, `said` (fields to repl
 found, 502 when Claude fails.
 
 ### `POST /api/plan`
-Sizes a trade and checks it against `config/risk.yaml`. It never sends anything anywhere.
+Sizes a trade and checks it against `config/risk.yaml`. It never sends anything anywhere. `qty` is in price units: `qty` × price is the
+position's value in `currency`. For gold that is ounces, not contracts; for a pair priced in another currency (USDJPY) or in cents (corn) only the
+value, the loss and the profit have a meaning (`ui/src/lib/size.ts` says it in words). IDX prices are also checked against the price steps (`price_step`).
 
 Body: `{"symbol": "IDX:BBRI", "side": "long", "entry": 4300, "stop": 4200, "targets": [4500, 4700],
 "equity": 100000000}`. `equity` is in the market's currency.
@@ -679,7 +682,9 @@ comes back with `"stale": true`; with no last good list the route answers 502.
 Speech to text on this computer (`src/lemma/core/voice.py`, whisper.cpp; free, nothing is stored or sent out). `GET` answers
 `{supported, ready, running, bytes, size, error}`; `supported` is false on Intel Macs. `setup` starts the one model download (190 MB);
 poll `GET` for `bytes` of `size`. `POST /api/voice` takes raw 16-bit mono samples at 16 kHz (two minutes at most, else 413) and answers
-`{"text": "..."}`, empty when nothing was said; 502 with the reason when the engine fails.
+`{"text": "..."}`, empty when nothing was said; 502 with the reason when the engine fails. `?near=ALII,SOL` (tickers on screen) helps the
+spelling. `?live=1` reads a piece while the person still talks: quicker, and with `parts`, `[sentence, second it ends]`. An empty body
+only wakes the engine up; it goes 30 seconds after the last piece.
 ### `GET /api/news/{group}?limit=60`
 Free headlines for `us`, `idx`, `crypto` or `macro` (forex and commodities) (`src/lemma/data/news.py`, feeds in `config/news.yaml`), newest first,
 deduplicated by link and title. No model reads them, so they cost no Claude tokens. Cached 60 s per group with
@@ -920,6 +925,12 @@ No AI; Yahoo daily bars, cached on disk for 3 hours and in the API for 15 minute
 - The saved brief gains `story` (`src/lemma/brief/story.py`): summary, `why` (outside links and the local share),
   `stance`, `candle`, `structure`, `levels` (with `reach_1d`, `reach_5d` from the simulation), `scenarios`.
 
+### `POST /api/brief/week/thesis[?again=1][&retry=1]`
+The written thesis of the newest finished week, and the World Desk run that writes it: `{week, thesis: {markdown, path, saved_at, by_desk} | null,
+key, problem}`. Without a thesis it starts a run (ten agents, about a quarter of an hour of the Claude plan) and answers its `key` for
+`GET /api/bots/live/<key>`; a run going on is joined. Nothing starts while the newest finished week has no report yet. After a run that failed
+or was stopped, `problem` says why and nothing starts until `retry=1` (Try again), which never replaces a thesis. `again=1` (Rebuild on a finished
+week) does replace one the desk wrote, never a note of the user's own. A run cut off by closing the app starts over once.
 ### `GET /api/brief[?date=2026-11-23][&refresh=1]`
 The IDX end-of-day brief (`src/lemma/brief/build.py`, Brief screen): built by code from free data with no AI, as
 saved in `data/briefs/<date>.json`. Without `date` it returns the newest one. `refresh=1` fetches the newest bars and

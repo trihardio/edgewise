@@ -188,14 +188,15 @@ function PriceChartImpl({ meta, symbol, tf }: { meta: Meta; symbol: string; tf: 
   const allCandles = useMemo(() => (polled && tick ? withTick(polled, tick) : polled), [polled, tick])
   // bar replay (ReplayBar.tsx): the chart shows the bars up to the replay bar; alerts keep watching the live close
   const replayAt = replay.use((r) => r.at)
-  useEffect(() => { if (allCandles) setReplayTimes(allCandles.map((b) => b.t)) }, [allCandles])
+  const closeOf = useCallback((b: Candle) => barClose(marketOf(symbol), b.t, tfSeconds(tf) ?? 0), [symbol, tf])
+  useEffect(() => { if (allCandles) setReplayTimes(allCandles.map(closeOf)) }, [allCandles, closeOf])
   // not from saved bars still waiting for their refresh: an hours-old close would ring an alert
   useEffect(() => { const b = allCandles?.at(-1); if (b && (tick || !q.loading)) feedPrice(symbol, b.c) }, [allCandles, symbol]) // eslint-disable-line react-hooks/exhaustive-deps
   const candles = useMemo(() => {
-    const cut = allCandles && cutAt(allCandles, replayAt)
+    const cut = allCandles && cutAt(allCandles, replayAt, closeOf)
     if (cut && cut !== allCandles && cut.length) replayFuture(cut, allCandles, marketOf(symbol)) // the long/short box keeps its place in replay
     return cut
-  }, [allCandles, replayAt, symbol])
+  }, [allCandles, replayAt, symbol, closeOf])
   const allRef = useRef(allCandles); allRef.current = allCandles
   const tz = meta.display_timezone
   const shift = useMemo(() => zoneShift(tz), [tz])
@@ -327,7 +328,7 @@ function PriceChartImpl({ meta, symbol, tf }: { meta: Meta; symbol: string; tf: 
       const all = allRef.current
       if (!replay.get().picking || p.logical === undefined || !all?.length) return
       const i = Math.max(0, Math.min(all.length - 1, Math.round(p.logical)))
-      pickReplayStart(all[i].t)
+      pickReplayStart(barClose(marketOf(symRef.current), all[i].t, tfSeconds(tfRef.current) ?? 0))
     })
     c.subscribeCrosshairMove((p) => {
       setHover(p.logical === undefined || p.point === undefined ? null : Math.round(p.logical))

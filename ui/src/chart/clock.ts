@@ -14,7 +14,7 @@ export function useNow(everyMs: number) {
 
 const LABEL = { idx: 'IDX', us: 'NYSE', crypto: 'Crypto', forex: 'FX', commodity: 'CME' } as const
 
-/** Whether the symbol's market is in its regular session now (lib/sessions.ts: weekday hours only, no holidays). */
+/** Whether the symbol's market is in its regular session now (lib/sessions.ts). */
 export function marketOpen(symbol: string, tz: string, now: Date): boolean {
   return sessions(tz, now).find((s) => s.label === LABEL[marketOf(symbol)])?.open ?? false
 }

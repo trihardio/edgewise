@@ -1,17 +1,17 @@
-import { Check, ChevronsUpDown, Copy, Mic, Plus, X } from 'lucide-react'
+import { Check, ChevronsUpDown, Copy, Plus, X } from 'lucide-react'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { api, ApiError, type Meta, type Plan, type PlanCheck, type Side } from '../api'
 import { Collapse, Info, Notice, PageBar, Panel, Seal, Segmented, Skeleton, Stat, Term } from '../components/ui'
-import { fmtNum, fmtPrice, fmtQty, fmtR, marketOf, tickerOf } from '../lib/format'
+import { fmtNum, fmtPrice, fmtQty, fmtR, marketOf, tickerOf, typedNumber as toNum } from '../lib/format'
 import { useVoice } from '../desk/useVoice'
-import { VoiceOffer } from '../desk/VoiceOffer'
+import { MicButton, VoiceOffer } from '../desk/VoiceOffer'
 import { usePlan } from '../lib/plan'
+import { sizeWords } from '../lib/size'
 import { clearPlan, getState, planFor, setPlan, setState, useStore, type PlanDraft } from '../lib/store'
 import './desk.css' // the mic button
 import './tests.css'
 import './plan.css'
 
-const toNum = (s: string) => { const v = Number(s.replace(/,/g, '')); return s.trim() !== '' && Number.isFinite(v) ? v : null }
 const SIDES = ['Long', 'Short'] as const
 
 /** Which field the backend's sentence is about, so it can sit next to that field. */
@@ -88,10 +88,10 @@ function SayIt({ symbol }: { symbol: string }) {
     setBusy(false)
   }
 
-  const voice = useVoice((heard) => {
+  const voice = useVoice((heard, _send, rough) => {
     const all = [text.trim(), heard].filter(Boolean).join(' ')
     setText(all)
-    void fill(all)
+    if (!rough) void fill(all) // words the last reading did not confirm are his to check first
   })
   const listening = voice.stage === 'listening', reading = voice.stage === 'reading'
   return (
@@ -99,16 +99,10 @@ function SayIt({ symbol }: { symbol: string }) {
       plain="Press the mic, say the trade the way you would tell a friend, and press it again. The plan below fills itself in.">
       <form className="plan-say-row" onSubmit={(e) => { e.preventDefault(); void fill(text) }}
         onKeyDown={(e) => { if (e.key === 'Escape' && listening) { e.stopPropagation(); voice.cancel() } }}>
-        {voice.status?.supported && (
-          <button type="button" ref={voice.button} className={`ask-mic${listening ? ' is-on' : ''}`} onClick={() => { if (!busy) voice.press() }}
-            aria-disabled={busy || reading || voice.stage === 'opening'} aria-pressed={listening}
-            aria-label={listening ? 'Stop and fill in the plan' : 'Say the trade'} title={listening ? 'Stop and fill in (Esc throws it away)' : 'Talk'}>
-            <Mic size={18} strokeWidth={2} aria-hidden="true" />
-          </button>
-        )}
-        <textarea className="input" rows={2} value={text} maxLength={3000} aria-label="Your trade in words" aria-describedby="plan-say-state"
+        <MicButton voice={voice} busy={busy} stop="Stop and fill in the plan" />
+        <textarea className="input" rows={2} {...voice.box(text)} maxLength={3000} aria-label="Your trade in words" aria-describedby="plan-say-state"
           placeholder="Long Solana now, stop 5% below, first target 2R, because funding has reset" onChange={(e) => setText(e.target.value)}
-          onKeyDown={(e) => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); void fill(text) } }} />
+          onKeyDown={(e) => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); if (listening) void voice.finish(true); else if (!reading) void fill(text) } }} />
         <button type="submit" className="btn btn-primary" disabled={busy || listening || reading || text.trim().length < 2}>{busy ? 'Filling in' : 'Fill the plan'}</button>
       </form>
       <div className="plan-say-state" id="plan-say-state">
@@ -278,18 +272,11 @@ function ClearPlan({ symbol }: { symbol: string }) {
 
 // ── main: the sized result ───────────────────────────────────────────────────
 
-const unitOf = (symbol: string) => {
-  const m = marketOf(symbol)
-  if (m === 'forex') return 'units'
-  if (m === 'commodity') return 'contracts'
-  if (m !== 'crypto') return 'shares'
-  return tickerOf(symbol).replace(/(USDT|USDC|USD|BUSD|IDR)$/, '') || 'units'
-}
-
 /** True when the position cap, not the risk budget, decided the size. */
 function cappedByPosition(plan: Plan, entry: number | null, equity: number | null, maxPct: number) {
   if (!entry || !equity || !plan.stop_distance) return false
-  const byRisk = (plan.risk_amount / plan.stop_distance) * entry / equity * 100
+  const perUnit = plan.qty ? plan.loss_at_stop / plan.qty : plan.stop_distance // the loss of one unit, fees included, as the size was worked out
+  const byRisk = (plan.risk_amount / perUnit) * entry / equity * 100
   return byRisk > maxPct
 }
 
@@ -298,12 +285,13 @@ function cappedByPosition(plan: Plan, entry: number | null, equity: number | nul
 function Answer({ meta, symbol, plan }: { meta: Meta; symbol: string; plan: Plan | undefined }) {
   const cur = plan?.currency ?? meta.markets[marketOf(symbol)].currency
   const money = (v: number | null | undefined) => `${fmtNum(v, cur === 'IDR' ? 0 : 2)} ${cur}`
-  const t1 = plan?.targets[0]
+  const t1 = plan?.targets[0], size = plan && sizeWords(symbol, plan)
   return (
     <div className="plan-answer">
       <div className="plan-lead">
         <span>How much to buy or sell</span>
-        <b className="num">{plan ? <>{fmtQty(plan.qty)} <small>{unitOf(symbol)}{plan.market === 'idx' && plan.lots != null ? `, ${fmtNum(plan.lots, 0)} lots` : ''}</small></> : '—'}</b>
+        <b className="num">{size ? <>{size.amount} <small>{size.unit}</small></> : '—'}</b>
+        {size?.note && <small className="plan-contract">{size.note}</small>}
       </div>
       <dl className="plan-three">
         <div><dt>You lose if wrong</dt><dd className={plan ? 'num dn' : 'num mute'}>{plan ? money(plan.loss_at_stop) : '—'}</dd><small>at the stop, fees included</small></div>
@@ -377,6 +365,7 @@ function Limits({ meta }: { meta: Meta }) {
 function checkValue(c: PlanCheck): string | null {
   if (c.value === null) return null
   if (c.id === 'min_reward_risk') return `${fmtNum(c.value, 2)} / ${fmtNum(c.limit, 2)}R`
+  if (c.id === 'price_step') return `${fmtNum(c.value, 0)}, steps of ${fmtNum(c.limit, 0)}`
   if (c.id.endsWith('_pct')) return `${fmtNum(c.value, 2)} / ${fmtNum(c.limit, 0)}%`
   return c.limit === null ? fmtQty(c.value) : `${fmtQty(c.value)} / ${fmtQty(c.limit)}`
 }
@@ -395,7 +384,7 @@ function planMarkdown(symbol: string, draft: PlanDraft, plan: Plan | undefined, 
   ]
   if (plan) {
     lines.push(
-      `- Size: ${fmtQty(plan.qty)} ${unitOf(symbol)}${plan.market === 'idx' && plan.lots != null ? ` (${fmtNum(plan.lots, 0)} lots)` : ''}, value ${fmtNum(plan.position_value, 2)} ${cur}, ${fmtNum(plan.position_pct, 2)}% of equity`,
+      `- Size: ${sizeWords(symbol, plan).amount} ${sizeWords(symbol, plan).unit}, value ${fmtNum(plan.position_value, 2)} ${cur}, ${fmtNum(plan.position_pct, 2)}% of equity`,
       `- Risk budget: ${fmtNum(plan.risk_amount, 2)} ${cur} (${fmtNum(plan.risk_per_trade_pct, 2)}%). Loss at stop with fees: ${fmtNum(plan.loss_at_stop, 2)} ${cur}`,
       `- Reward:risk to target 1: ${plan.targets[0] ? fmtR(plan.targets[0].rr) : '—'}`,
       '', '### Checks',

@@ -29,7 +29,7 @@ Lead: the tab "Round 22 strategy batch testing". Another tab can take over from 
 - Run A, workflow `wf_6f5a232c-424`: paper_gap, idx_dead, nq_day, ndx_stocks_in_play, coin_books_2, picks_idx, idx_books_2, green_days, bets, wildcard.
 - Run B, workflow `wf_d4c00900-971`: ndx_rotation, nasdaq_small, us_books_2, picks_coins, crypto_new, ndx_earnings, ndx_rules, picks_commodities, rule_files, sure_calls.
 - Journals: folder `subagents/workflows/` of session `013d2448-6583-4e94-a018-cfa21a67c95b` under `~/.claude/projects/`.
-- The runnable copy of the script, needed to resume a run from its cache, is in the lead's scratchpad. The copy in `results/` takes `args.root`.
+- The script is `results/round22_labs.js`; give it the project folder as `args.root`. The run is finished and its cache went with the lead's tab, so it cannot be resumed, only run again.
 - If the tab dies: each lab goes on from its folder and NOTES.md. In a new tab, start the script again with only the open labs.
 
 ## After the labs
@@ -115,7 +115,7 @@ Lead: the tab "Round 22 strategy batch testing". Another tab can take over from 
   `weekend_snapback.py`; `tests/test_weekend_snapback.py` line 93 names the old hours.
 - 2026-12-24 23:35: unreviewed: ndx_earnings Echo Book (names linked to companies that reported overnight, stands or falls with the opening auction); ndx_rules two small moonshots (2.55% a year over bills); bets TruEV Early Bird (Kalshi index of
   battery metals, +11.4 cents a bet, 802 bets, t 6.8, small in dollars); us_books_2 Filing Drift on fresh news only 33.0% a year, hedged 30.9%, Sharpe 2.51, worst fall 7%, against 25.5 / 2.10 / 9 as it runs.
-- 2026-12-24 23:35: `verdicts.py` in the lead's scratchpad prints every verdict from the workflow journals and writes `results/all_final.json` when all are in.
+- 2026-12-24 23:35: `verdicts.py` (a temporary script, not kept) printed every verdict from the workflow journals and wrote `results/all_final.json` when all are in.
 - 2026-12-25 00:29: **all 20 labs are in** (33 claims, 54,390 versions); run A is complete. 32 claims have a verdict; open: review of ndx_earnings (Echo Book). Reviewers' own numbers:
   - ndx_stocks_in_play: Opening Auction Pairs WEAKER 24.6% a year, Sharpe 1.29, fall 21% (double costs 6.1%); Overnight Auction Pairs WEAKER 36.6 / 1.54 / 29 (double costs 6.2%). Since 2022 Sharpe 0.81 and 0.58.
   - us_books_2: Filing Drift, fresh news only, hedged HOLDS 29.9 / 2.47 / 8; Report Day HOLDS 12.4 / 1.71 / 17; Report Week HOLDS 11.0 / 1.69 / 13; Insider Scorecard bought in the evening WEAKER 14.7 / 0.85 / 21.
@@ -146,3 +146,4 @@ Lead: the tab "Round 22 strategy batch testing". Another tab can take over from 
 - **Open for whoever takes over:** `portfolio/review.md`. When it is there: correct "The books together, as one account" in the round note if a number changes, then the round is closed.
 - 2026-12-25 02:10: **portfolio reviewed: it rebuilds exactly and the plan is fair.** Corrected plan 13.0 / 17.6 / 19.5% a year, bad-case fall 25 / 35 / 39%, chance of losing half under 0.1 / 0.3 / 0.7%; green days 53%, weeks 58 to 59%,
   months 65 to 66%. Flow Book carries it: cut as hard as the others, 11.7 / 14.9 / 16.3. Round note corrected. **Round 22 is closed for this tab.** Released before that as 17f5601c (D-247); this file, the round note and four review files came after it.
+- 2026-12-25 03:30: the lead's tab is closed on Rassam's word. Those later files went out with D-248 (`3ab3a501`). No job or agent of this round is running.

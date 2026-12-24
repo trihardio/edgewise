@@ -15,7 +15,7 @@ registerHooks({
 const kept = new Map<string, string>([['lemma.run-tags', JSON.stringify({ abc: 'stock:BBRI:2026-12-23' })]])
 Object.assign(globalThis, { location: { hash: '' }, localStorage: { getItem: (k: string) => kept.get(k) ?? null, setItem: (k: string, v: string) => { kept.set(k, v) } } })
 const { api } = await import('../src/api.ts')
-const { getDesk, resumeRuns, startRun } = await import('../src/desk/runs.ts')
+const { fmtDuration, getDesk, resumeRuns, startRun } = await import('../src/desk/runs.ts')
 const { liveRun, savedAnswer } = await import('../src/brief/analyst.ts')
 type Bot = Parameters<typeof startRun>[0]
 
@@ -28,6 +28,10 @@ test('a resumed run is the stock card\'s again, and its answer is saved', async 
   assert.equal(savedAnswer('BBRI'), null)
   land()
   assert.deepEqual(savedAnswer('BBRI'), { result: 'Buy it', finished: 2_000_000, duration: 3, as_of: '2026-12-23', task: 'Analyse BBRI' })
+})
+
+test('a run time never shows sixty seconds', () => {
+  assert.deepEqual([59.4, 59.8, 119.9, 479.8, 736.2].map(fmtDuration), ['59s', '1m 00s', '2m 00s', '8m 00s', '12m 16s'])
 })
 
 test('a running run is never dropped from the list, and its tag is kept for a reload', () => {

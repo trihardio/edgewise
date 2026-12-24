@@ -13,7 +13,7 @@ from fastapi.testclient import TestClient
 import lemma.api.app as api
 from lemma.backtest import montecarlo, report, service
 from lemma.core.jsonsafe import sanitize
-from lemma.data.market import DataError
+from lemma.data.market import DataError, SourceDown
 
 SPEC = "strategies/examples/ema-pullback.yaml"
 BT_ID = "ema-pullback-example__SYNTH-demo__4h"
@@ -211,6 +211,27 @@ def test_quotes_per_symbol_errors_and_cache(client, monkeypatch):
     assert calls.count("IDX:BBRI") == 1  # 60 s cache
 
 
+def test_quote_of_a_stock_that_stopped_trading_is_its_last_price(client, monkeypatch):
+    spans = []
+
+    def fake(symbol, tf, start=None, end=None):
+        spans.append(start)
+        if symbol == "IDX:GONE":
+            raise DataError("no data from yfinance for GONE.JK 1d")
+        if symbol == "IDX:DOWN":
+            raise SourceDown("Yahoo refused")
+        return ohlcv([10, 11]) if len(spans) > 1 else ohlcv([10, 11]).iloc[:0]
+
+    monkeypatch.setattr(api, "load_ohlcv", fake)
+    old = client.get("/api/quotes", params={"symbols": "IDX:COAL"}).json()["quotes"][0]
+    assert (old["last"], old["error"]) == (11, None) and spans[1] < spans[0]
+    dead = client.get("/api/quotes", params={"symbols": "IDX:GONE"}).json()["quotes"][0]
+    assert dead["last"] is None and dead["error"].startswith("No price for IDX:GONE in the last 400 days.")
+    client.get("/api/quotes", params={"symbols": "IDX:GONE"})
+    assert len(spans) == 4  # two spans each, and the answer is kept
+    assert "Yahoo refused" in client.get("/api/quotes", params={"symbols": "IDX:DOWN"}).json()["quotes"][0]["error"] and len(spans) == 5
+
+
 @pytest.mark.parametrize("symbols", ["", " , ", ",".join(f"US:S{i}" for i in range(51))])
 def test_quotes_rejects_empty_or_huge_lists(client, symbols):
     assert client.get("/api/quotes", params={"symbols": symbols}).status_code == 422
@@ -396,8 +417,20 @@ def test_plan_route_matches_contract(client):
     assert p["market"] == "idx" and p["qty"] % 100 == 0
     assert p["position_pct"] <= client.get("/api/meta").json()["risk"]["position"]["max_position_pct"]
     assert [c["id"] for c in p["checks"]] == ["stop_side", "short_allowed", "min_reward_risk",
-                                              "max_position_pct", "size_nonzero"]
+                                              "max_position_pct", "size_nonzero", "price_step"]
     assert set(p["targets"][0]) == {"price", "rr", "profit"}
+
+
+def test_plan_names_an_idx_price_the_exchange_does_not_take(client):
+    def step(**x):
+        body = {"symbol": "IDX:BBRI", "side": "long", "entry": 4000, "stop": 3800, "targets": [4600], "equity": 100_000_000} | x
+        out = client.post("/api/plan", json=body).json()
+        return next(c for c in out["checks"] if c["id"] == "price_step"), out["ok"]
+
+    assert step() == ({"id": "price_step", "label": "Every price is one the exchange accepts", "pass": True, "value": 4000, "limit": 10}, True)
+    bad, ok = step(stop=3801)
+    assert (bad["pass"], bad["value"], bad["limit"], ok) == (False, 3801, 10, False)
+    assert step(entry=196, stop=183, targets=[230])[0]["pass"]  # under 200 every rupiah counts, from 200 two
 
 
 def test_plan_route_reports_failed_checks_with_200(client):

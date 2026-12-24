@@ -5,7 +5,7 @@ import { useState, type FormEvent } from 'react'
 import { api, useQuery, type AvgDown, type AvgDownAsk, type ConceptRow, type ConceptTable, type MeasuredRow } from '../api'
 import { Info, More, Notice, Segmented, Skeleton } from '../components/ui'
 import { VerdictChip } from '../desk/ReportVisuals'
-import { fmtNum } from '../lib/format'
+import { fmtNum, typedNumber } from '../lib/format'
 import { Lead, Section, Tile } from './parts'
 
 const SHOW = ['In play', 'All'] as const
@@ -90,7 +90,7 @@ export function ConceptsSection({ c }: { c: ConceptTable | null | undefined }) {
 }
 
 const MOVE_TONE: Record<string, 'good' | 'bad' | 'warn' | 'neutral'> = { add: 'good', cut: 'bad', trim: 'warn', wait: 'warn', hold: 'neutral' }
-const numOf = (s: string) => { const v = Number(s.replace(/,/g, '')); return s.trim() !== '' && Number.isFinite(v) && v > 0 ? v : undefined }
+const numOf = (s: string) => { const v = typedNumber(s); return v !== null && v > 0 ? v : undefined }
 
 function AvgDownResult({ d }: { d: AvgDown }) {
   const p = d.position

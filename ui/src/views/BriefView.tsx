@@ -193,6 +193,7 @@ export default function BriefView() {
           : page === 'week' ? <WorldWeekTab tz={tz} stats={statsSlot} controls={ctlSlot} />
             : <>
               {problem ? <p className="bf-problem" role="alert">The brief could not be rebuilt: {problem}</p> : null}
+              {rebuilding && brief ? <BotWait bot="lemma" move="read" title="Making the brief again" tight>Fetching the newest bars. Up to a minute; the numbers below are the ones from before.</BotWait> : null}
               {body}
             </>}
         </div>

@@ -60,6 +60,15 @@ export function fmtSigned(v: number | null | undefined, decimals = 2): string {
 export const fmtPct = (v: number | null | undefined, decimals = 2) =>
   v === null || v === undefined || !Number.isFinite(v) ? '—' : fmtSigned(v, decimals) + '%'
 
+/** A typed number, or null. A comma groups thousands ("4,000") or is the decimal sign ("0,5"); "9,,9" is no number. */
+export function typedNumber(s: string | undefined): number | null {
+  let t = (s ?? '').trim()
+  if (/^[+-]?[1-9]\d{0,2}(,\d{3})+(\.\d*)?$/.test(t)) t = t.replace(/,/g, '')
+  else if (/^[+-]?\d*,\d+$/.test(t)) t = t.replace(',', '.')
+  const v = Number(t)
+  return t !== '' && Number.isFinite(v) ? v : null
+}
+
 /** Quantity: whole units for stocks, up to 6 places for crypto, trailing zeros dropped. */
 export function fmtQty(v: number | null | undefined): string {
   if (v === null || v === undefined || !Number.isFinite(v)) return '—'

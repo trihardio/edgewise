@@ -3,6 +3,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { checkAlert, cleanAlerts, meets, type Alert } from '../src/chart/alerts.ts'
+import { barClose } from '../src/chart/geometry.ts'
 import { cleanLayouts, cleanSet, cleanTemplates, uniqueName, upsert, type Known } from '../src/chart/layouts.ts'
 import { cutAt, delayMs, nextTime } from '../src/chart/replay.ts'
 
@@ -109,6 +110,15 @@ test('upsert replaces by name; uniqueName counts up', () => {
   assert.equal(uniqueName('Z', ['A']), 'Z')
 })
 
+test('replay never shows a longer bar that was still running at that moment', () => {
+  const H = 3600, D = 24 * H, day = Date.parse('2026-12-09T00:00Z') / 1000
+  const at = barClose('crypto', day + 8 * H, 4 * H) // the 4-hour bar of 08:00 is over at 12:00
+  const days = [day - D, day, day + D].map((t) => ({ t })), daily = (b: { t: number }) => barClose('crypto', b.t, D)
+  assert.deepEqual(cutAt(days, at, daily), [{ t: day - D }]) // the 9th ran on until midnight
+  assert.equal(nextTime(days.map(daily), at), day + D) // and is the next one to come
+  assert.equal(barClose('idx', day + 6 * H, 4 * H), day + 9 * H) // a stock's last bar ends with the session, 16:00 Jakarta
+})
+
 test('replay steps bar by bar from the picked bar and stops at the newest', () => {
   const t = [100, 200, 300, 400]
   assert.equal(nextTime(t, 100), 200)
@@ -117,9 +127,9 @@ test('replay steps bar by bar from the picked bar and stops at the newest', () =
   assert.equal(nextTime(t, 100, 2), 300)
   assert.equal(nextTime(t, 400), null)
   assert.equal(nextTime([], 100), null)
-  const bars = t.map((x) => ({ t: x }))
-  assert.deepEqual(cutAt(bars, 250).map((b) => b.t), [100, 200])
-  assert.equal(cutAt(bars, null).length, 4)
+  const bars = t.map((x) => ({ t: x })), close = (b: { t: number }) => b.t + 100
+  assert.deepEqual(cutAt(bars, 300, close).map((b) => b.t), [100, 200])
+  assert.equal(cutAt(bars, null, close).length, 4)
   assert.equal(delayMs(1), 1000)
   assert.equal(delayMs(10), 100)
   assert.equal(delayMs(0), 1000)

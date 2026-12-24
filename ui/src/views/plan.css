@@ -11,8 +11,7 @@
 .plan-say-row { display: flex; align-items: center; gap: var(--s3); padding: var(--s2) var(--s4) 0; }
 .plan-say-row textarea { flex: 1; min-width: 0; resize: vertical; }
 .plan-say-row .btn { flex: none; }
-.plan-say .ask-mic { background: var(--raised); }
-.plan-say .ask-mic.is-on { background: var(--active); }
+.plan-say .mic:not([data-on]) .ask-mic { background: var(--raised); }
 .plan-say-state { padding: var(--s2) var(--s4) 0; color: var(--mute); font-size: var(--text-sm); line-height: 1.5; }
 
 /* the six steps */

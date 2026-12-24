@@ -793,15 +793,30 @@ def _idx(end: pd.Timestamp) -> dict[str, Any]:
 
 
 def thesis(end: pd.Timestamp) -> dict[str, Any] | None:
-    """The written thesis for this week, if the World Desk workflow (or Rassam) has saved one in the vault."""
+    """The written thesis for this week, if the World Desk (or Rassam) has saved one in the vault. `by_desk`: the desk wrote
+    it, so a rebuild may write it again."""
     iso = end.isocalendar()
     path = THESES / f"{iso.year}-W{iso.week:02d} World week.md"
     if not path.exists():
         return None
-    text = path.read_text(encoding="utf-8")
-    if text.startswith("---"):
-        text = text.split("---", 2)[-1]
-    return {"markdown": text.strip(), "path": str(path.relative_to(data.ROOT)), "saved_at": pd.Timestamp(path.stat().st_mtime, unit="s", tz="UTC").isoformat()}
+    text, head = path.read_text(encoding="utf-8"), ""
+    if text.startswith("---") and text.count("---") > 1:  # a heading that was never closed stays part of the text
+        _, head, text = text.split("---", 2)
+    return {"markdown": text.strip(), "by_desk": "source: claude" in head.splitlines(), "path": str(path.relative_to(data.ROOT)), "saved_at": pd.Timestamp(path.stat().st_mtime, unit="s", tz="UTC").isoformat()}
+
+
+def thesis_task(end: str, again: bool, now: pd.Timestamp | None = None) -> str:
+    """What the World Desk is asked when the page wants the thesis of the week that ended on `end`."""
+    today = (pd.Timestamp.now(tz="UTC") if now is None else now).tz_convert("America/New_York").tz_localize(None).normalize()
+    monday, friday = pd.Timestamp(end) + pd.Timedelta(days=3), pd.Timestamp(end) + pd.Timedelta(days=7)
+    task = f"week: {end}. Write the World week note for this week and save it."
+    if today >= monday:  # a view on days that are over is not a view
+        task += (f" Today is {today.date()}: the week the note looks ahead to ({monday.date()} to {friday.date()}) has already started. Say so in the "
+                 "first paragraph, and make no call whose outcome can already be known: give the views for what is still ahead.")
+    if again:
+        task += (" You wrote this note before and Rassam asked for it again: replace it with a new one from today's report and news, but copy its section "
+                 "\"Calls to score next week\" word for word, because those calls are scored as they were first made.")
+    return task + " Answer in chat with three sentences."
 
 
 # ── the report ───────────────────────────────────────────────

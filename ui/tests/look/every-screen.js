@@ -7,7 +7,9 @@ async page => {
   const add = (what) => { const s = `${here}: ${what}`; if (!wrong.includes(s)) wrong.push(s) }
   page.on('pageerror', (e) => add('page error ' + String(e).slice(0, 160)))
   page.on('response', (r) => { if (r.status() >= 400) add(`HTTP ${r.status()} ${new URL(r.url()).pathname}`) })
-  await page.route('**/*', (r) => r.request().method() === 'GET' ? r.continue() : r.abort())
+  await page.route('**/*', (r) => r.request().method() === 'GET' ? r.continue()
+    : r.request().url().includes('/api/brief/week/thesis') ? r.fulfill({ json: { week: '', thesis: null, key: null, problem: null } }) // World week asks for its thesis by itself; here nobody writes one
+    : r.abort())
   const strip = page.locator('nav.fn-strip button')
   await page.reload()
   await strip.first().waitFor({ timeout: 40000 })

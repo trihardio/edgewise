@@ -15,49 +15,46 @@ look a thing up before relying on it or repeating it. When two entries disagree,
 
 # Last handoff
 
-## 2026-12-25, 02:00 (tab "Round 22 strategy batch closeout")
-**Round 22 is finished (D-247): 33 claims, 24 held, 9 weaker, none broke. Ten new paper accounts have been running since 02:00 on 25 December**, beside the 58 that already ran. Released on Rassam's
-word, typed before he slept. Results: [[2026-12-25 Strategies round 22]].
+## 2026-12-25, 03:30 (tab "Round 22 strategy batch testing")
+**Nothing is half done.** This tab ran the research of round 22: 20 labs, their reviewers and the portfolio test. The tab "Round 22 strategy batch closeout" put the results on paper and released them (entry below).
+- **Done:** 33 claims tested in 54,390 versions: 24 held, 9 came out weaker, none broke. 239 ideas were dropped. A second agent rebuilt the portfolio plan exactly, and corrected its figures: 13.0, 17.6 or 19.5% a year at the
+  three sizes, with a bad-case fall of 25, 35 or 39%. Expect 53% green days, 58 to 59% green weeks and 65 to 66% green months. Green every day was not found.
+- **Weak spot of that plan:** Flow Book carries it. Cut its return as hard as the others and the plan makes 11.7, 14.9 or 16.3% a year.
 **Next tab, start here:**
-1. **Do the ten accounts trade?** `GET /api/paper-books`, round 22. At 02:05 Coin Pick Book held 59 positions, Lean All Exchanges 84, and Crash Net had its orders out; the others wait for their hour. Local times: Venue Fade looks at 07:50 and trades just after 08:00, Coin Pick Book and Lean All Exchanges after midnight UTC, Weekend
-   Snapback from Saturday 11:00, the US ones at the next New York session, IDX Vote Book sooner at the next Jakarta session. The Mac must be awake.
-2. After the first midnight UTC the first Venue Fade short should show `late_h` 0.0 in its ledger. Before the repair it was about six minutes late.
-3. The IDX swing scan has not yet run with the new order of picks. Look at the Screener after the next one.
-4. The portfolio was checked by a second agent after the release (`17f5601`): it rebuilds exactly, the plan is 13.0 / 17.6 / 19.5% a year, and no decision changes. Released with D-248.
-**Lessons of the night:** a new `round<N>.py` and its catalogue entries wait for the reload; rule files and scan code do not. D-064 looks like a bug and is Rassam's own rule: search the Decision Log first.
-**Not checked:** a real midnight sale, a real weekend entry, a crash fill, opening-auction prices, Windows. Filing Drift on fresh news had no second reader.
-**Rassam answered (D-248):** the hourly limits of D-064 stay, the 31 old picks keep their scores, new downloads are published as `v2026.12.25`, and the five old downloads are deleted. Nothing waits.
-**Running elsewhere:** nothing of round 22.
+1. For the ten new accounts, follow the closeout entry below.
+2. For the next round, read `scripts/research/round22/STATE.md`, then `results/next.md` in the same folder. The first lead is both lean accounts in one account (Dev Board).
+**Running:** nothing from this tab once it is closed. Its `caffeinate -is` ends with it; Rassam keeps the Mac awake himself with the app Vorssaint.
+**Waits for Rassam:** nothing.
 
 **Earlier handoffs, in `vault/00-System/Handoff.md`; read the one your task continues:**
-- 2026-12-24, 15:45 (tab "App polish and bug fixes")
+- 2026-12-25, 03:35 (tab "App polish and bug fixes")
+- 2026-12-25, 03:30 (tab "Lemma app daily plan")
+- 2026-12-25, 03:35 (tab "Round 22 strategy batch closeout")
 - 2026-12-24, round 21 (tab "Round 21 strategy batch testing")
-- 2026-12-24, 07:10 (tab "To-do list items 1 and 2")
-- 2026-12-24, 06:15 (tab "To-do list recall")
 
 # Open work (Dev Board)
 
 **Doing** (2 open)
 - App downloads, Mac and Windows (asked 2026-12-16, D-203): built. The Mac arm64 zip was tested on this Mac.
 - Chart TradingView parity, asked 2026-11-28 (D-095), still open: the ALII long-position box cannot be selected,
-**Next** (46 open)
+**Next** (48 open)
 - Build the Report Vote Book (IDX, round 21) before the March 2027 reports.
 - Round 22, long shots not built (D-247): Strongest Few (Nasdaq, needs no ranking before 126 sessions of the …
+- Round 22, first lead for the next round: put both lean accounts in one account on paper. The reviewer let it …
+- Round 22: read `scripts/research/round22/results/next.md` before planning round 23: 127 ideas the labs and …
 - Round 22: the Opening and Overnight Auction Pairs and the Echo Book need pre-market prices and real auction …
 - Round 22: Big Money Lean trades every coin to its exact target each day. A band the size of the costs turned …
 - Round 22: Unlock Jump Short as the average of its 80 versions made 16.0% a year against 8.2% for the January …
 - Round 22: `flow_book.MIN_COINS` lets a day trade with up to 5% of the coins unread; on 23 December that cost …
-- 31 March 2027, with the ML refit: train Filing Drift again on the table with the dead companies in and …
-- Have someone rebuild the simple-form figures of the Filing Drift accounts …
-**Inbox** (28 open)
+**Inbox** (30 open)
+- Rassam decides: does Pip's own panel get a list of past questions too? The Desk has one (D-239). Moved here …
+- Rassam decides: may `logs/test-runs/` be deleted? 275 made-up runs from one test, none of them his (D-239). …
 - Show the 25 round 19 accounts in the app: `books` in `GET /api/forward-bot` (D-220), WIN and MOONSHOT apart; …
 - 1 January 2027: confirm IDX's price limits in `config/markets.yaml`; redo the 2027 picks of Flow machine and …
 - 31 March 2027: refit the ML models (`wiring_ml/train.py 2027Q2`), or the ML book and Winner picker stop with …
 - Round 19 faults still open: the 5% open-risk cap and the margin check are not enforced on the old paper …
 - Rassam's call from the redesign (D-216): should the Research Analyst always run its full team? 8 of 12 saved …
 - Rassam's calls left open by round 18 (D-215; trend on paper and the 1R target were settled in D-217): the IDX …
-- Log and score the new price forecasts live (D-240): 1 day to 3 years, all markets, stocks and coins. Until …
-- Rassam's call left open by D-240: whether the older "Next week" and "Next day" panels go, now that Price …
 
 # Strategies by status
 

@@ -14,6 +14,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
+LONGEST_S = 1900  # a run is stopped after 30 minutes, and its data pack comes before that
 CUT = "The app was closed or reloaded before the bot answered."
 _ID = re.compile(r"[\w-]{1,120}")
 # what the app puts before his own words: Pip's earlier turns, and the scope of a News Desk question
@@ -35,6 +36,16 @@ def question(task: str) -> str:
     return _EARLIER.sub("", task).strip()
 
 
+def _seconds(path: Path, d: dict[str, Any], out: dict[str, Any]) -> float:
+    """How long the answer took. Files from before 2026-12-25 hold Claude Code's own figure only, which is its last turn when helpers
+    worked in the background (56 s for 12 minutes): then the time the file was finished counts, unless it was touched much later."""
+    if d.get("seconds") is not None:
+        return float(d["seconds"])
+    said = (out.get("duration_ms") or 0) / 1000
+    whole = path.stat().st_mtime - datetime.fromisoformat(d["started"]).timestamp()
+    return round(whole if said and said < whole <= LONGEST_S else said, 1)
+
+
 def _full(path: Path) -> dict[str, Any] | None:
     try:
         d = json.loads(path.read_text(encoding="utf-8"))
@@ -43,7 +54,7 @@ def _full(path: Path) -> dict[str, Any] | None:
         status = d.get("status") or ("done" if d.get("returncode") == 0 and answer and not out.get("is_error") else "error")
         return {"id": path.stem, "run_id": d.get("run_id"), "bot": str(d["bot"]), "question": question(str(d["task"])),
                 "started": datetime.fromisoformat(d["started"]).timestamp(), "status": status,
-                "duration_s": round((out.get("duration_ms") or 0) / 1000, 1), "error": d.get("error"),
+                "duration_s": _seconds(path, d, out), "error": d.get("error"),
                 "result": answer if status == "done" else None}
     except (OSError, ValueError, KeyError, TypeError, AttributeError):
         return None  # not a run file, or damaged: the rest of the history still shows

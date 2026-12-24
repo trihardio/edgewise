@@ -1,15 +1,17 @@
 // Brief → World week: "This week in world markets" (GET /api/brief/week, src/lemma/brief/week.py). Built by code from free
-// data once a week, no AI at runtime. A lead block and next week's ranges come first (direction has almost no measured edge);
+// data once a week, no AI in it. A lead block and next week's ranges come first (direction has almost no measured edge);
 // then the week itself: the map of cross-market signals, each as "what happened / what it means" with what followed it before,
-// one folded section per market, the scoreboard and the written thesis when the World Desk bots have saved one. A lean with
-// no measured edge says so.
-import { Fragment, useRef, useState, type ReactNode } from 'react'
+// one folded section per market, the scoreboard and the written thesis, which the World Desk bots write by themselves for the
+// newest finished week (POST /api/brief/week/thesis). A lean with no measured edge says so.
+import { Fragment, useEffect, useRef, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
-import { api, invalidate, useQuery, type WeekAfter, type WeekCall, type WeekKind, type WeekSection, type WeekTheme, type WorldWeek } from '../api'
+import { api, invalidate, useQuery, type Thesis as ThesisNote, type ThesisState, type WeekAfter, type WeekCall, type WeekKind, type WeekSection, type WeekTheme, type WorldWeek } from '../api'
 import { BotWait } from '../components/BotWait'
 import { DeskMarkdown } from '../components/DeskMarkdown'
 import { Select } from '../components/Select'
 import { More, Notice, Stat } from '../components/ui'
+import { Activity } from '../desk/Activity'
+import { followLive, useDesk, useElapsed, type Run } from '../desk/runs'
 import { fmtClock, fmtNum, tzAbbrev } from '../lib/format'
 import { BarChart, LineChart, RangeBar, type Line } from '../quant/charts'
 import { shortDate } from './fmt'
@@ -408,18 +410,65 @@ function Calendar({ w, tz }: { w: WorldWeek; tz: string }) {
   )
 }
 
-function Thesis({ w, tz }: { w: WorldWeek; tz: string }) {
+interface Writing { week: string; thesis: ThesisNote | null; run: Run | undefined; asking: boolean; problem: string | null; write: (how?: 'retry' | 'again') => void }
+
+/** The newest finished week's thesis, which writes itself: the page asks once when it opens, the backend starts the World Desk
+ * if nobody wrote it yet, and a run going on is taken up here (also after a reload). `newest`: the newest week on file, which it is written from; a new week asks again. */
+function useThesis(newest: string | undefined): Writing {
+  const [got, setGot] = useState<ThesisState | null>(null)
+  const [asking, setAsking] = useState(false)
+  const [problem, setProblem] = useState<string | null>(null)
+  const run = useDesk().runs.find((r) => r.live === got?.key && got?.key)
+  const write = async (how?: 'retry' | 'again', ended?: Run) => {
+    setAsking(true)
+    setProblem(null)
+    try {
+      const s = await api.weekThesis(how)
+      if (s.key) await followLive(s.key)
+      setGot(s)
+      const saved = !!s.thesis && !!ended && Date.parse(s.thesis.saved_at) > ended.started // it wrote the note before it broke off
+      setProblem(s.problem ?? (saved ? null : ended?.error ?? null))
+    } catch (e) {
+      setProblem(e instanceof Error ? e.message : String(e))
+    }
+    setAsking(false)
+  }
+  useEffect(() => { if (newest) void write() }, [newest])
+  const end = run?.status
+  useEffect(() => {
+    if (end === 'done' || end === 'error') void write(undefined, run) // reads what was saved, or why nothing was
+  }, [end]) // eslint-disable-line react-hooks/exhaustive-deps
+  return { week: got?.week ?? '', thesis: got?.thesis ?? null, run: run?.status === 'running' ? run : undefined, asking, problem, write: (how) => void write(how) }
+}
+
+/** `writing`: the newest finished week's thesis, live; undefined for an older week, which keeps what was saved for it. */
+function Thesis({ w, tz, writing }: { w: WorldWeek; tz: string; writing?: Writing }) {
+  const bots = useQuery(writing?.run ? 'bots' : null, api.bots)
+  const thesis = (writing?.week === (w.week.sofar ? w.week.prior : w.week.end) ? writing?.thesis : null) ?? w.thesis // never last week's under this week's numbers
   return (
-    <Section title="Written thesis" aside={w.thesis ? `World Desk, saved ${dayIn(tz, w.thesis.saved_at)}` : 'not written for this week'}
-      info={<p>The World Desk bots read this report, search for what caused each move, argue it out and write a thesis with views for next week and calls to score. It is opinion with sources, and it costs Claude usage, so it runs only when you start it.</p>}>
-      {w.thesis ? <DeskMarkdown source={w.thesis.markdown} />
-        : <p className="mute selectable">No thesis is saved for {w.week.iso}. Everything above is built by code. To add the written view, run the World week workflow from the Desk, or <code>make agent bot=world task="World week {w.week.iso}"</code>.</p>}
+    <Section title="Written thesis" aside={writing?.run ? (thesis ? 'a new one is being written' : 'being written now') : thesis ? `World Desk, ${w.week.sofar && writing?.week ? `on the week to ${shortDate(writing.week)}, ` : ''}saved ${dayIn(tz, thesis.saved_at)}` : 'not written for this week'}
+      info={<p>The World Desk's ten bots read this report, search for what caused each move, argue it out and write a thesis with views for the week after and calls to score. It is opinion with sources. It starts by itself when a finished week has none, and again when you press Rebuild; each run takes about a quarter of an hour of your Claude plan.</p>}>
+      {writing?.run ? <Activity run={writing.run} bot={bots.data?.bots.find((b) => b.id === 'world')} />
+        : writing?.problem ? <Notice title={thesis ? 'No new thesis was written' : 'The thesis was not written'} action={<button type="button" className="btn btn-quiet btn-sm" disabled={writing.asking} onClick={() => writing.write('retry')}>Try again</button>}>{writing.problem}</Notice>
+        : writing?.asking && !thesis ? <div className="skeleton ww-thesis-wait" role="status" aria-label="Asking the World Desk" /> : null}
+      {thesis ? <DeskMarkdown source={thesis.markdown} />
+        : writing ? null : <p className="mute">No thesis was saved for {w.week.iso}. The World Desk writes one for the newest finished week only: for an older week it would already know what happened next.</p>}
     </Section>
   )
 }
 
+/** On top of the page while the thesis is being written: it lands at the bottom, where nobody would look for it. */
+function ThesisStrip({ run }: { run: Run }) {
+  const elapsed = useElapsed(run.started)
+  return (
+    <button type="button" className="ww-writing" onClick={() => go('thesis')}>
+      <i className="sa-ai-dot" aria-hidden="true" /><b>The World Desk is writing the thesis</b><span className="num mute">{elapsed}</span><span className="mute">Usually about a quarter of an hour.</span><span className="ak-link">Watch it work</span>
+    </button>
+  )
+}
+
 /** `now`: the newest week is on screen, the only one the price forecast belongs to. */
-function Body({ w, tz, now }: { w: WorldWeek; tz: string; now: boolean }) {
+function Body({ w, tz, now, writing }: { w: WorldWeek; tz: string; now: boolean; writing: Writing }) {
   const by = new Map(w.sections.flatMap((s) => s.rows.map((r) => [r.key, r] as const)))
   const calls = new Map(w.calls.map((c) => [c.key, c]))
   const sf = !!w.week.sofar, behind = w.week.behind ?? []
@@ -447,6 +496,7 @@ function Body({ w, tz, now }: { w: WorldWeek; tz: string; now: boolean }) {
         </More>
       </Answer>
 
+      {now && writing.run ? <ThesisStrip run={writing.run} /> : null}
       {now ? <div id="ww-forecast"><HorizonsGroup group="world" /></div> : null}
       <div id="ww-calls"><Calls key={w.week.end} w={w} /></div>
 
@@ -490,7 +540,7 @@ function Body({ w, tz, now }: { w: WorldWeek; tz: string; now: boolean }) {
           <div id="ww-mood"><Mood w={w} /></div>
           <div id="ww-calendar"><Calendar w={w} tz={tz} /></div>
           <div id="ww-score"><Scoreboard w={w} /></div>
-          <div id="ww-thesis"><Thesis w={w} tz={tz} /></div>
+          <div id="ww-thesis"><Thesis w={w} tz={tz} writing={now ? writing : undefined} /></div>
         </div>
       </div>
     </>
@@ -504,6 +554,7 @@ export function WorldWeekTab({ tz, stats, controls }: { tz: string; stats: HTMLE
   const [problem, setProblem] = useState<string | null>(null)
   const q = useQuery<WorldWeek>(`world-week:${date ?? 'latest'}`, () => api.worldWeek(date))
   const w = (date === undefined || date === SOFAR) && fresh ? fresh : q.data
+  const writing = useThesis(date === undefined || date === SOFAR ? w?.dates[0] : undefined)
   const dates = useRef<string[]>([]) // kept so the week can still be changed when the running week is not ready
   if (w) dates.current = w.dates
 
@@ -515,6 +566,7 @@ export function WorldWeekTab({ tz, stats, controls }: { tz: string; stats: HTMLE
       invalidate('world-week:')
       setFresh(b)
       setDate(date === SOFAR ? SOFAR : undefined)
+      writing.write(date === SOFAR ? undefined : 'again') // the running week's rebuild does not touch the finished week, so neither its thesis
     } catch (e) {
       setProblem(e instanceof Error ? e.message : String(e))
     } finally {
@@ -528,7 +580,12 @@ export function WorldWeekTab({ tz, stats, controls }: { tz: string; stats: HTMLE
   } else if (!w) {
     body = <Notice title={date === SOFAR ? 'The week so far is not ready' : 'The weekly report did not load'} action={<button type="button" className="btn btn-quiet btn-sm" onClick={q.refresh}>Try again</button>}>{q.error?.message}</Notice>
   } else {
-    body = <Body w={w} tz={tz} now={date === undefined || date === SOFAR} />
+    body = (
+      <>
+        {busy ? <BotWait bot="world" move="crawl" title="Going round the markets again" tight>Fetching the newest closes. Up to a minute; the numbers below are the ones from before.</BotWait> : null}
+        <Body w={w} tz={tz} now={date === undefined || date === SOFAR} writing={writing} />
+      </>
+    )
   }
   return (
     <div className="ww" aria-busy={busy || undefined}>
@@ -538,7 +595,7 @@ export function WorldWeekTab({ tz, stats, controls }: { tz: string; stats: HTMLE
           {dates.current.length ? <Select className="bf-date num" aria-label="Week" value={date === SOFAR ? SOFAR : w?.week.end ?? dates.current[0]} disabled={busy}
             options={[{ value: SOFAR, label: 'This week so far' }, ...dates.current.map((d) => ({ value: d, label: `Week to ${shortDate(d)}` }))]}
             onChange={(d) => { setFresh(null); setDate(d === SOFAR ? SOFAR : d === dates.current[0] ? undefined : d) }} /> : null}
-          <button type="button" className="btn btn-quiet btn-sm" disabled={busy} onClick={rebuild} title={`Fetches the newest closes and rebuilds the ${date === SOFAR ? 'week so far' : 'last finished week'}. Up to a minute.`}>{busy ? 'Rebuilding…' : 'Rebuild'}</button>
+          <button type="button" className="btn btn-quiet btn-sm" disabled={busy} onClick={rebuild} title={`Fetches the newest closes and rebuilds the ${date === SOFAR ? 'week so far' : 'last finished week'}, up to a minute.${date === SOFAR ? '' : ' Then the World Desk writes the thesis again, about a quarter of an hour.'}`}>{busy ? 'Rebuilding…' : 'Rebuild'}</button>
         </>, controls) : null}
       {problem ? <p className="bf-problem" role="alert">The weekly report could not be rebuilt: {problem}</p> : null}
       {body}

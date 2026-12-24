@@ -7,10 +7,11 @@ import type {
   Logical, SeriesAttachedParameter, SeriesType, Time,
 } from 'lightweight-charts'
 import type { Candle } from '../api'
-import { fmtNum, fmtSigned, marketOf } from '../lib/format'
+import { fmtNum, fmtSigned, marketOf, typedNumber } from '../lib/format'
+import { idxTick } from './paperlayer'
 import type { PlanDraft } from '../lib/store'
 import { spanOf } from './deltaflow'
-import { draw, drawingsOf, isShown, POSITION, posStyle, RANGE_SEL, styleOf, type Anchor, type Drawing } from './drawings'
+import { draw, drawingsOf, isShown, POSITION, positionUnits, posStyle, RANGE_SEL, styleOf, type Anchor, type Drawing } from './drawings'
 import { DASH_PX, extendSeg, fibPrice, inkOn, segDist, withAlpha, type HAlign, type Level, type Style, type VAlign } from './drawstyle'
 import { barStep, fmtSpan, logicalOfTime, placeBox, xOfLogical } from './geometry'
 import { handlePoints, positionOf, shapeHit, toShape, type ShapeDrawing } from './shapes'
@@ -76,7 +77,7 @@ const EMPTY: Shapes = { items: [], project: null, dec: 2, hlines: [], measure: n
 const FONT = '-apple-system, BlinkMacSystemFont, "Trebuchet MS", Roboto, sans-serif' // tvdrawings.ts, TradingView's
 const fontOf = (st: Pick<Style, 'bold' | 'italic' | 'fontSize'>) => `${st.italic ? 'italic ' : ''}${st.bold ? 'bold ' : ''}${st.fontSize}px ${FONT}`
 
-const num = (v: string) => { const n = Number(v.replace(/,/g, '')); return v.trim() && Number.isFinite(n) && n > 0 ? n : null }
+const num = (v: string) => { const n = typedNumber(v); return n !== null && n > 0 ? n : null }
 
 /** The plan's prices when there is a box to draw: an entry with a stop or a target. */
 export function boxLevels(plan: PlanDraft) {
@@ -283,12 +284,12 @@ export class DrawingsPrimitive implements ISeriesPrimitive<Time> {
         const st = posStyle(plan.side), long = plan.side === 'long', d = long ? 1 : -1
         // the stats use the finer of the chart's decimals and the plan's own prices (VELVET moves in 0.00001, shown in 4)
         const pdec = Math.min(8, Math.max(dec, ...[plan.entry, plan.stop, ...plan.targets].map((v) => (v.trim().split('.')[1] ?? '').length)))
-        const tgt = targets[0] ?? null, tick = Math.pow(10, -pdec), ptext = (v: number) => fmtNum(v, pdec)
+        const tgt = targets[0] ?? null, tick = marketOf(sym) === 'idx' ? idxTick(entry) : Math.pow(10, -pdec), ptext = (v: number) => fmtNum(v, pdec)
         // TradingView's account inputs (the position's settings): risk in money or % of the account, qty from the stop
         const riskAmt = st.riskMode === 'money' ? st.risk : (st.account * st.risk) / 100
         const sDist = stop === null ? null : Math.abs(entry - stop), tDist = tgt === null ? null : Math.abs(tgt - entry)
         // the risk sets the size, and the account times the leverage caps it
-        const units = sDist ? Math.min(riskAmt / sDist, (st.account * st.leverage) / entry) : 0, qty = units / (st.lot || 1)
+        const units = stop === null ? 0 : positionUnits(st, entry, stop), qty = units / (st.lot || 1)
         // compact leaves the words out, like TradingView
         const stat = (name: string, dist: number, amount: number) =>
           `${st.compact ? '' : `${name}: `}${ptext(dist)} (${fmtNum((dist / entry) * 100, 3)}%) ${fmtNum(Math.round(dist / tick), 0)}, ${st.compact ? '' : 'Amount: '}${fmtNum(amount, 2)}`

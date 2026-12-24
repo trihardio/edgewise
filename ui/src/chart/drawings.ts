@@ -118,6 +118,9 @@ export { styleKey }
 /** The look a drawing is painted with: the tool's default (Rassam's TradingView), then this drawing's own changes. */
 export const styleOf = (d: Drawing): Style => resolveStyle(TV_DEFAULTS, d)
 export const posStyle = (side: 'long' | 'short'): Style => ({ ...TV_DEFAULTS[side], ...draw.get().pos[side] })
+/** Units the position tool's own account inputs allow: the risk sets them, the account times the leverage caps them. */
+export const positionUnits = (st: Style, entry: number, stop: number) =>
+  entry === stop ? 0 : Math.min((st.riskMode === 'money' ? st.risk : (st.account * st.risk) / 100) / Math.abs(entry - stop), (st.account * st.leverage) / entry)
 export const setPosStyle = (side: 'long' | 'short', patch: Partial<Style>) => draw.set({ pos: { ...draw.get().pos, [side]: { ...draw.get().pos[side], ...patch } } })
 /** Shown right now: not hidden one by one, and on this timeframe. */
 export const isShown = (d: Drawing, tf = getState().tf) => !d.hidden && shownOn(d.vis, tf)

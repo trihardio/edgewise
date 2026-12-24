@@ -77,7 +77,7 @@ export function Legend({ meta, symbol, tf, candles, index, volumeOn, lines, osc 
     <div className="pc-legend num" aria-label="Values at the crosshair">
       {cs.showTitle && <div className="lg-row lg-title">
         <b>{tickerOf(symbol)}</b><i aria-hidden="true">·</i><span>{tf}</span><i aria-hidden="true">·</i><span>{venueOf(symbol, meta)}</span>
-        <span className="pill" data-open={open} title="Regular weekday hours. Holidays and the IDX lunch break are not accounted for.">{open ? 'Open' : 'Closed'}</span>
+        <span className="pill" data-open={open} title="Regular hours, exchange holidays included. The IDX lunch break counts as open.">{open ? 'Open' : 'Closed'}</span>
         {children}
       </div>}
       <div className="lg-row">

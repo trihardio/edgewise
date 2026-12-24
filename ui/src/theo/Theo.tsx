@@ -294,7 +294,7 @@ export default function Theo() {
           </div>
           <form className="theo-ask" onSubmit={(e) => { e.preventDefault(); submit() }} onKeyDown={(e) => { if (e.key === 'Escape' && listening) { e.stopPropagation(); voice.cancel() } }}>
             <div className="ask-box">
-              <textarea ref={input} value={draft} onChange={(e) => setDraft(e.target.value)} onKeyDown={onKey} rows={1}
+              <textarea ref={input} {...voice.box(draft)} onChange={(e) => setDraft(e.target.value)} onKeyDown={onKey} rows={1}
                 placeholder={turns.length ? 'Ask a follow-up' : `Ask ${NAME}`} aria-label={`Question for ${NAME}`} aria-describedby="theo-cost" maxLength={2000} />
               <MicButton voice={voice} />
               {live

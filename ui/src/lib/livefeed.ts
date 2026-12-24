@@ -7,7 +7,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { request, useQuery, type Quote } from '../api'
 import { parseMiniTicker, tickerStreams, useBinanceKline, useBinanceLast, type Bar } from '../chart/binancelive'
 import { tfSeconds } from '../chart/ranges'
-import { localParts } from './hours'
+import { stockSession } from './hours'
 
 export interface LiveTick { symbol: string; price: number; bid?: number; ask?: number; volume?: number; t: number /* ms epoch */; source: 'lse' | 'binance' | 'poll' }
 export interface LiveStatus { lse: boolean; reason: string; connected: boolean; symbols: number }
@@ -41,12 +41,11 @@ export function quoteTicks(quotes: Pick<Quote, 'symbol' | 'last' | 'error'>[], n
   return quotes.filter((q) => !q.error && Number.isFinite(q.last)).map((q) => ({ symbol: q.symbol, price: q.last as number, t: now, source: 'poll' }))
 }
 
-/** US stocks: only regular-session ticks (09:30-16:00 New York, weekdays) count, as the chart's Yahoo bars have no
- *  pre- or after-market. shortcut: holidays and half days are not known here (same as lib/sessions.ts). */
+/** US stocks: only regular-session ticks (09:30-16:00 New York, trading days) count, as the chart's Yahoo bars have no
+ *  pre- or after-market. */
 export function inSession(symbol: string, ms: number): boolean {
   if (!US.has(symbol.split(':')[0].toUpperCase())) return true
-  const { weekday, minutes } = localParts('America/New_York', new Date(ms))
-  return weekday !== 'Sat' && weekday !== 'Sun' && minutes >= 570 && minutes < 960
+  return stockSession('us', new Date(ms)).open
 }
 
 /** High, low and last of the ticks inside one bar (t: the bar's open, unix seconds). */

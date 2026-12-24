@@ -11,7 +11,7 @@ import { removeSymbol, venueOf, watchGroups } from '../chart/state'
 import { PriceChart } from '../components/PriceChart'
 import { Collapse, Info, Notice, PageBar, Seal, Segmented, Skeleton, Stat } from '../components/ui'
 import QuotePanel from '../home/QuotePanel'
-import { fmtDate, fmtPct, fmtPrice, fmtR, fmtSigned, priceDecimals, tfLabel, tickerOf, tone, verdictWord } from '../lib/format'
+import { fmtDate, fmtPct, fmtPrice, fmtR, fmtSigned, priceDecimals, tfLabel, tickerOf, tone, typedNumber as num, verdictWord } from '../lib/format'
 import { useHeld } from '../lib/held'
 import { sessions, type Session } from '../lib/sessions'
 import { setState, useStore, type PlanDraft, type View } from '../lib/store'
@@ -155,7 +155,6 @@ function Watchlist({ meta, symbol, sess }: { meta: Meta; symbol: string; sess: S
 
 // ── Trade plans ──────────────────────────────────────────────────────────────
 
-const num = (s: string) => { const v = Number(s.replace(/,/g, '')); return s.trim() !== '' && Number.isFinite(v) ? v : null }
 const hasContent = (p: PlanDraft) => [p.entry, p.stop, p.thesis, p.invalidation, p.against, ...p.targets].some((s) => s.trim() !== '')
 
 /** Reward to risk at the first target, the way /api/plan measures it (fees not included). Null when it cannot be measured. */

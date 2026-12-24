@@ -38,6 +38,8 @@ export interface Quote {
   change: number | null
   change_pct: number | null
   t: number | null
+  /** when the server read the price, unix seconds; it keeps one for up to a minute */
+  fetched?: number
   error: string | null
 }
 /** GET /api/symbol-details: the Chart panel's name, listing, key statistics, EPS history and profile links. A figure no free source gives is null. */
@@ -1493,6 +1495,10 @@ export interface WeekCall {
   sofar: { move: number; last: number; asof: string } | null
   past: { week: string; p_up: number; move: number; hit: boolean }[]
 }
+/** `by_desk`: the World Desk wrote it, so Rebuild may write it again. */
+export interface Thesis { markdown: string; path: string; saved_at: string; by_desk?: boolean }
+/** POST /api/brief/week/thesis: the newest finished week's thesis, the live run writing it, or why nobody is. */
+export interface ThesisState { week: string; thesis: Thesis | null; key: string | null; problem: string | null }
 export interface WorldWeek {
   /** `sofar`: the running week. Then `asof` is the newest close most markets have, `behind` names those not there yet,
    *  `prior` is the Friday the moves start from, and the calls are the finished week's, made for this week. */
@@ -1509,7 +1515,7 @@ export interface WorldWeek {
   idx?: { days: number; sectors: { name: string; wk: number; weight: number }[]; foreign?: { date: string; net: number }[]; foreign_week?: number }
   missing: string[]; sources: string[]; dates: string[]
   method: { min_train: number; refit: number; ridge: number; thresh: number; features: string[]; test_from: string; band: [number, number] }
-  thesis: { markdown: string; path: string; saved_at: string } | null
+  thesis: Thesis | null
 }
 
 /** The backend takes at most 50 symbols at once; a longer watchlist is asked for in parts. */
@@ -1648,7 +1654,8 @@ export const api = {
   breaking: () => request<BreakingNews>('/api/news/breaking'),
   voice: () => request<VoiceStatus>('/api/voice'),
   voiceSetup: () => post<VoiceStatus>('/api/voice/setup', {}),
-  voiceText: (pcm: ArrayBuffer) => request<{ text: string }>('/api/voice', { method: 'POST', headers: { 'Content-Type': 'application/octet-stream' }, body: pcm }),
+  /** `live`: a quick reading of a piece while the person still talks; `parts`: each sentence with the second it ends. `near`: tickers on screen. */
+  voiceText: (pcm: ArrayBuffer, near: string, live = false) => request<{ text: string; parts?: [string, number][] }>(`/api/voice?near=${encodeURIComponent(near)}${live ? '&live=1' : ''}`, { method: 'POST', headers: { 'Content-Type': 'application/octet-stream' }, body: pcm }),
   newsSummary: (symbol: string, hours: number, refresh = false) => post<NewsAiSummary>('/api/news/summary', { symbol, hours, refresh }),
   newsSearch: (symbol: string, hours = 72) => request<NewsSearch>(`/api/news/search?symbol=${encodeURIComponent(symbol)}&hours=${hours}&limit=5000`),
   agentFile: (path: string) => request<AgentFile>(`/api/agent-files?path=${encodeURIComponent(path)}`),
@@ -1681,6 +1688,8 @@ export const api = {
   /** `date`: a saved Friday, 'sofar' for the running week, or nothing for the last finished week. */
   worldWeek: (date?: string, refresh = false) =>
     request<WorldWeek>(`/api/brief/week?${date === 'sofar' ? 'sofar=1&' : date ? `date=${date}&` : ''}${refresh ? 'refresh=1' : ''}`),
+  /** Starts the World Desk when the newest finished week has no thesis. `retry`: also after a run that failed; `again`: also over the desk's own thesis. */
+  weekThesis: (how?: 'retry' | 'again') => post<ThesisState>(`/api/brief/week/thesis${how ? `?${how}=1` : ''}`, {}),
   briefSimulation: (days = 21) => request<BriefSimulation>(`/api/brief/simulation?days=${days}`),
   brief: (date?: string, refresh = false) =>
     request<Brief>(`/api/brief?${date ? `date=${date}&` : ''}${refresh ? 'refresh=1' : ''}`),

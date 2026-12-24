@@ -1,7 +1,7 @@
 // The Build panel's task string: what the Strategy Lab reads (agents/strategy-lab/prompt.md → "From the Build panel").
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { forwardTask, nextVersion, reworkTask } from '../src/tester/tasks.ts'
+import { codedTask, forwardTask, nextVersion, reworkTask } from '../src/tester/tasks.ts'
 
 const s = { path: 'strategies/idx-52w-high-hold-v3.yaml' } as Parameters<typeof reworkTask>[0]
 
@@ -34,4 +34,10 @@ test('a forward-test task names the traded market\'s own backtest, a batch as a 
     'Improve strategy: strategies/x.yaml (latest result x__BINANCE-BTCUSDT__1h). Request: Test only on crypto, 1h. Lost on BINANCE-BTCUSDT.')
   assert.match(ask('c4b5a26c57ea'), /\(latest result none\)\. Runs to learn from: batch c4b5a26c57ea\. Request:/)
   assert.match(ask(null), /\(latest result none\)\. Request: Test only on crypto, 1h\./)
+})
+
+test('a strategy in code gives its idea, never its file, and no symbol starts a data pack', () => {
+  const t = codedTask({ rule: 'crypto-x', name: 'X', what: 'Holds BINANCE:BTCUSDT.', warning: 'Few trades.' }, 'daily bars')
+  assert.match(t, /^Build a strategy: .*rule crypto-x.*BINANCE-BTCUSDT.*Few trades\..*Request: daily bars$/)
+  assert.match(t, /leave that code and its account alone/)
 })

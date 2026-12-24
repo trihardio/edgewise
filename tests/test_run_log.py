@@ -2,6 +2,7 @@
 import json
 import os
 import sys
+from datetime import datetime
 
 from fastapi.testclient import TestClient
 
@@ -28,7 +29,7 @@ def test_an_answered_question_comes_back_with_its_answer(monkeypatch):
     events = list(cli.stream_bot("news", "News research, scope: symbol BINANCE:B2USDT.P, lookback 7 days. Why did it move?"))
     assert "raw" not in events[-1]
     row, full = _only()
-    assert row["question"] == "Why did it move?" and row["status"] == "done" and row["duration_s"] == 61
+    assert row["question"] == "Why did it move?" and row["status"] == "done" and row["duration_s"] == events[-1]["duration_s"] < 30  # the wait, not the 61 s the answer claims
     assert row["run_id"] == events[0]["run_id"] and "result" not in row
     assert full["result"] == "BBRI rose." and full["question"].startswith("News research, scope: symbol BINANCE:B2USDT.P")
 
@@ -80,3 +81,13 @@ def test_routes(monkeypatch):
     assert c.get(f"/api/bots/runs/{row['id']}").json()["result"] == "BBRI rose."
     assert c.get("/api/bots/runs/nope").status_code == 404
     assert c.get("/api/bots/runs/..%2Fsecret").status_code == 404
+
+
+def test_an_old_file_whose_helpers_worked_in_the_background_shows_the_whole_time(tmp_path):
+    f = tmp_path / "20261224-195023-world-a.json"
+    f.write_text(json.dumps({"bot": "world", "task": "q", "started": "2026-12-24T19:50:23+00:00", "status": "done", "returncode": 0,
+                             "output": {"result": "Saved.", "duration_ms": 55548}}), encoding="utf-8")
+    began = datetime.fromisoformat("2026-12-24T19:50:23+00:00").timestamp()
+    for finished, shown in ((736, 736), (90_000, 55.5)):  # the second file was copied a day later: only the claim is left
+        os.utime(f, (began + finished, began + finished))
+        assert run_log.listing(tmp_path, {})[0]["duration_s"] == shown

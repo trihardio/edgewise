@@ -67,7 +67,7 @@ function Moves({ rows, tz, unit, empty }: { rows: OnchainMove[]; tz: string; uni
                 <td className="r num">{usd(m.usd)}</td>
                 <td>{url ? <a className="ins-tx" href={url} target="_blank" rel="noopener noreferrer">{id.slice(0, 10)}…{id.slice(-6)}</a> : short(m.id)}</td>
                 <td><Who side={m.from} /> <span className="mute">→</span> <Who side={m.to} /></td>
-                <td>{flowWord(m)}{m.risk && <span className="ins-risk" title={m.risk}>Flagged wallet</span>}</td>
+                <td>{flowWord(m)} {m.risk && <span className="ins-risk" title={m.risk}>Flagged wallet</span>}</td>
               </tr>)
           })}
         </tbody>

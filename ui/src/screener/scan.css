@@ -24,10 +24,15 @@
 .scn-body { min-height: 180px; overflow: auto; padding: var(--s3) var(--s4) var(--s4); display: grid; gap: var(--s3); align-content: start; }
 .scn-empty { font-size: var(--text-sm); padding: var(--s6) var(--s4); text-align: center; border: 1px dashed var(--line-strong); border-radius: var(--radius); }
 .scn-wait { display: grid; gap: var(--s2); font-size: var(--text-sm); }
-.scn-wait progress { width: 100%; height: 4px; accent-color: var(--accent); }
+.scn-show { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: end; gap: var(--s5); }
+.scn-wall { display: block; width: 100%; height: min(300px, 38vh); }
+.scn-progress { height: 4px; background: var(--active); overflow: hidden; }
+.scn-progress i { display: block; height: 100%; background: var(--accent); transform-origin: 0 50%; transition: transform 1.2s linear; }
+@media (max-width: 760px) { .scn-show { grid-template-columns: minmax(0, 1fr); } .scn-show .actor { display: none; } }
+@media (prefers-reduced-motion: reduce) { .scn-progress i { transition: none; } }
 .scn-note { display: flex; align-items: center; gap: var(--s1); font-size: var(--text-sm); color: var(--text-2); }
 
-.scn-wrap { overflow-x: auto; }
+.scn-wrap { position: relative; overflow-x: auto; } /* relative: else the hidden labels in the rows stretch the popup, and opening a setup scrolls its head away */
 .scn-table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); white-space: nowrap; }
 .scn-table thead th {
   position: sticky; top: 0; background: var(--panel-2); padding: 9px var(--s2); text-align: right;
@@ -63,6 +68,10 @@
   .scn-table .scn-wide { display: none; } /* the same figures are in the opened row */
   .scn-table tr:not(.scn-detail) > * { padding-inline: 5px; }
 }
+@media (max-width: 1100px) { /* else the buttons, which stay in view, cover Stop and Target */
+  .scn-table tbody .scn-left { white-space: normal; }
+  .scn-table tbody td.scn-left + td.scn-left { min-width: 178px; } /* Rules */
+}
 .scn .scr-icon { padding: 5px; color: var(--mute); }
 .scn .scr-icon:hover { color: var(--text-1); background: var(--active); }
 
@@ -85,7 +94,7 @@
 }
 .scn-table .scn-act > * { vertical-align: middle; }
 .scn-table .scn-act > .scr-icon { margin-left: var(--s1); }
-.scn-table thead th.scn-act { background: var(--panel-2); }
+.scn-table thead th.scn-act { background: var(--panel-2); z-index: 2; } /* over the buttons that scroll under it */
 .scn-table tbody tr:hover .scn-act { background: var(--hover); }
 .scn-table tbody tr[data-focus] .scn-act { background: var(--accent-wash); }
 .scn-all { display: flex; flex-wrap: wrap; gap: var(--s2); } /* Paper trade all: one button per strategy (PaperOpen.tsx) */

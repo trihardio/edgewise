@@ -1,10 +1,8 @@
 // The sized and checked plan for a symbol. Chart and Plan views both read it from here.
 import { useEffect, useState } from 'react'
 import { api, useQuery, type Plan, type PlanRequest } from '../api'
-import { marketOf } from './format'
+import { marketOf, typedNumber as num } from './format'
 import { planFor, useStore, type PlanDraft } from './store'
-
-const num = (s: string) => { const v = Number(s.replace(/,/g, '')); return s.trim() !== '' && Number.isFinite(v) ? v : null }
 
 /** What is still missing before the plan can be sized, in the order the trader should fill it. */
 export function planGaps(draft: PlanDraft, equity: string): string[] {

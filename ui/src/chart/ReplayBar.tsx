@@ -12,14 +12,14 @@ import { toast } from './state'
 export interface ReplayState {
   on: boolean
   picking: boolean // waiting for the start-bar click
-  at: number | null // the replay bar's open time (unix s); bars after it are hidden
+  at: number | null // when the replay bar closed (unix s); bars that close later are hidden
   playing: boolean
   speed: number // bars per second
 }
 export const replay = createStore<ReplayState>({ on: false, picking: false, at: null, playing: false, speed: 1 })
 
 let times: number[] = []
-/** PriceChart passes the loaded bars' times (oldest first) whenever they change, so steps land on real bars. */
+/** PriceChart passes the loaded bars' closing times (oldest first) whenever they change, so steps land on real bars. */
 export const setReplayTimes = (t: number[]) => { times = t }
 
 export const startReplay = () => {

@@ -107,8 +107,11 @@ not update, and they are not advice. To hide them, click the eye button on the l
 
 ### Do I have to pay for anything?
 No. The app is free, and so are its prices and news. Only the AI parts need a paid **Claude** plan (Pro or Max) from
-[claude.ai](https://claude.ai): Pip's answers, the Desk, saying a trade out loud, the AI news summary and the practice bots. Claude's free plan is not enough. Lemma
+[claude.ai](https://claude.ai): Pip's answers, the Desk, saying a trade out loud, the AI news summary, the written part of the World week and the practice bots. Claude's free plan is not enough. Lemma
 offers to set Claude up for you when it opens.
+
+One of them starts by itself: the first time you open **Brief > World week** after a week has ended, ten AI analysts write about that week. It takes
+about 12 minutes and uses a good part of your Claude allowance. To stop it, press **Stop** on that page. Without Claude the page shows its figures only.
 
 ### Is it safe?
 Lemma never asks for a bank card, a bank login or a broker password. If something that looks like Lemma asks for one, close it. Download

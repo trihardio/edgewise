@@ -24,11 +24,11 @@ const place = createStore<{ x: number | null; y: number | null }>(
 )
 
 /** Until it is dragged, the bar sits centred near the top of the chart pane. */
-function home(): { left: number; top: number; translate: string } {
+function home(): { left: number; top: number; bottom: string; translate: string } {
   const r = document.querySelector('.pc-canvas')?.getBoundingClientRect()
   const fav = document.querySelector('.fav:not(.dw-bar-box)')?.getBoundingClientRect() // the favourites bar: sit under it, not on it
   const top = (r?.top ?? 56) + 8
-  return { left: r ? r.left + r.width / 2 : window.innerWidth / 2, top: fav && fav.top < top + 46 && fav.bottom > top ? fav.bottom + 6 : top, translate: '-50% 0' }
+  return { left: r ? r.left + r.width / 2 : window.innerWidth / 2, top: fav && fav.top < top + 46 && fav.bottom > top ? fav.bottom + 6 : top, bottom: 'auto', translate: '-50% 0' } // auto: .fav hangs from the bottom, and both ends set stretch the bar over the chart
 }
 
 export function DrawingBar() {
@@ -48,7 +48,7 @@ export function DrawingBar() {
   if (editing || (!range && (hiddenAll || (!d && !plan) || (d && !isShown(d, tf))))) return null
 
   const at = moving ?? (x !== null && y !== null ? { x: clamp(x, 0, window.innerWidth - 40), y: clamp(y, 0, window.innerHeight - 40) } : null)
-  const style = at ? { left: at.x, top: at.y, translate: 'none' } : home()
+  const style = at ? { left: at.x, top: at.y, bottom: 'auto', translate: 'none' } : home()
 
   return (
     <div ref={box} className="fav dw-bar-box" role="toolbar" aria-label={range ? 'Candle range toolbar' : d ? 'Drawing toolbar' : 'Position toolbar'} data-moving={moving ? '' : undefined} style={style}

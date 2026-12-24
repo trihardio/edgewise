@@ -4,7 +4,7 @@
 // D-219: tiled panes with one-line rows, and the watchlist's own prices as the moving picture (components/Ridge.tsx).
 import { ArrowRight, ArrowUp, X } from 'lucide-react'
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react'
-import { api, fetchCached, useQuery, type Meta, type ScreenerGroup, type TodayRow } from '../api'
+import { api, fetchCached, useQuery, type BriefCall, type Meta, type ScreenerGroup, type TodayRow } from '../api'
 import { Ridge } from '../components/Ridge'
 import { Notice, Panel, Skeleton, Term } from '../components/ui'
 import { useVoice } from '../desk/useVoice'
@@ -69,7 +69,7 @@ function Lead({ meta, line }: { meta: Meta; line: string }) {
         <p>{line}</p>
       </div>
       <form className="hub-ask" onSubmit={submit} onKeyDown={(e) => { if (e.key === 'Escape' && listening) { e.stopPropagation(); voice.cancel() } }}>
-        <input value={q} onChange={(e) => setQ(e.target.value)} maxLength={2000} aria-label={`Ask ${BOT_NAME} a question`} placeholder={`Ask ${BOT_NAME} anything about the markets`} />
+        <input {...voice.box(q)} onChange={(e) => setQ(e.target.value)} maxLength={2000} aria-label={`Ask ${BOT_NAME} a question`} placeholder={`Ask ${BOT_NAME} anything about the markets`} />
         <MicButton voice={voice} />
         <button type="submit" aria-label="Ask" disabled={reading || (!listening && !q.trim())}><ArrowUp size={18} strokeWidth={2} aria-hidden="true" /></button>
       </form>
@@ -132,7 +132,9 @@ export default function HubView({ meta }: { meta: Meta }) {
   }, [])
 
   const next = call.data?.horizons.find((h) => h.key === 'next') ?? call.data?.horizons[0]
-  const p = next?.morning.p_up
+  // the same reading as the Brief: the one made after New York's close once it is in, the evening one until then
+  const read = (h: BriefCall['horizons'][number]) => (call.data!.night_in ? h.morning : h.evening)
+  const p = next && read(next).p_up
   const ahead = (events.data?.events ?? []).filter((e) => e.end > now || e.start + 300 > now)
   const found: (TodayRow & { market: ScreenerGroup })[] = [
     ...(scanIdx.data?.rows ?? []).map((r) => ({ ...r, market: 'idx' as const })),
@@ -183,10 +185,10 @@ export default function HubView({ meta }: { meta: Meta }) {
               <div className="hub-odds">
                 <p><b className="num">{Math.round(p * 100)}%</b><span>chance of a rise, {odds(p)}</span></p>
                 <div className="hub-meter" role="img" aria-label={`${Math.round(p * 100)}% up, ${100 - Math.round(p * 100)}% down`}><i style={{ width: `${p * 100}%` }} /><i /></div>
-                <small>This call was right on {Math.round(next!.morning.record.hit * 100)}% of {fmtNum(next!.morning.record.n, 0)} past days it was tested on.</small>
+                <small>This call was right on {Math.round(read(next!).record.hit * 100)}% of {fmtNum(read(next!).record.n, 0)} past days it was tested on.</small>
                 <dl className="hub-later">
                   {call.data!.horizons.filter((h) => h.key !== 'next').map((h) => (
-                    <div key={h.key}><dt>{h.key === 'week' ? 'Next 5 sessions' : 'The session after'}</dt><dd className="num">{Math.round(h.morning.p_up * 100)}%</dd><dd>right on {Math.round(h.morning.record.hit * 100)}% of past days</dd></div>
+                    <div key={h.key}><dt>{h.key === 'week' ? 'Next 5 sessions' : 'The session after'}</dt><dd className="num">{Math.round(read(h).p_up * 100)}%</dd><dd>right on {Math.round(read(h).record.hit * 100)}% of past days</dd></div>
                   ))}
                 </dl>
               </div>

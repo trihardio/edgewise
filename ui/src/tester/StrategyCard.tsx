@@ -9,7 +9,8 @@ import { fmtDate, fmtNum, fmtSigned, verdictWord } from '../lib/format'
 import { BotRun } from './BotRun'
 import { DeleteStrategy } from './DeleteStrategy'
 import { EditStrategy } from './EditStrategy'
-import { getJobs, setJobs, useJob, useJobs } from './jobs'
+import { batchWords } from './groups'
+import { getJobs, openBatch, setJobs, useJob, useJobs } from './jobs'
 import { FORECAST, IMPROVE_BOT, improveTask } from './tasks'
 
 function Best({ job }: { job: ImproveJob }) {
@@ -104,7 +105,9 @@ export function StrategyCard({ s, bots, symbol, tf, tz, onOpenResult, onChanged 
             ? <>Latest test: <button type="button" className="linklike" onClick={() => onOpenResult(s.latest!.id)}>
                 {s.latest.symbol} {s.latest.tf} · {verdictWord(s.latest.verdict)} · {s.latest.gates_passed}/{s.latest.gates_total} gates
               </button> · {fmtDate(s.latest.ran_at, tz, true)}</>
-            : 'Not tested yet: run a backtest below.'}
+            : s.latest_batch
+              ? <>Latest test: <button type="button" className="linklike" onClick={() => openBatch(s.latest_batch!)}>{batchWords(s.latest_batch)}</button>{s.latest_batch.pooled_trades ? ` · ${fmtNum(s.latest_batch.pooled_trades, 0)} trades` : ''} · {fmtDate(s.latest_batch.started, tz, true)}</>
+              : 'Not tested yet: run a backtest below.'}
         </span>
         {s.note && <span className="ts-meta-note" title={s.note}>Why: <span className="selectable">{s.note}</span></span>}
       </p>

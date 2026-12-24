@@ -1,6 +1,7 @@
 """This week in world markets: the week's clock, units, no-lookahead rules and the report's shape on made-up data (no network)."""
 
 import json
+from types import SimpleNamespace
 
 import numpy as np
 import pandas as pd
@@ -275,3 +276,93 @@ def test_a_wide_gap_between_the_two_crudes_is_flagged_as_a_possible_contract_cha
     assert "Brent and WTI moved 4.1 points apart" in s["what"] and "change of contract" in s["what"]
     s = said(1.01)
     assert "points apart" not in s["what"]
+
+
+@pytest.fixture
+def desk(tmp_path, monkeypatch):
+    """The newest finished week is 2026-12-18; `runs` are the World Desk's kept runs, `asked` what it was told to write."""
+    from lemma.core import claude_cli
+
+    monkeypatch.setattr(week, "dates", lambda: ["2026-12-18", "2026-12-11"])
+    monkeypatch.setattr(week, "week_end", lambda now=None: pd.Timestamp("2026-12-18"))
+    monkeypatch.setattr(week, "THESES", tmp_path)
+    monkeypatch.setattr(week.data, "ROOT", tmp_path)
+    monkeypatch.setattr(claude_cli, "runs_dir", lambda: tmp_path / "runs")
+    monkeypatch.setattr(claude_cli, "LIVE", {})
+    asked: list[str] = []
+
+    def start(bot, task):
+        asked.append(task)
+        claude_cli.LIVE["k1"] = {"bot": bot, "task": task, "started": 1.0, "ended": None, "events": []}
+        return "k1"
+
+    monkeypatch.setattr(claude_cli, "start_live", start)
+    return SimpleNamespace(client=TestClient(api.app), asked=asked, live=claude_cli.LIVE, notes=tmp_path, runs=tmp_path / "runs")
+
+
+def _kept(desk, status, error=None, ago=3600, name="a"):
+    from lemma.core import run_log
+
+    began = pd.Timestamp.now(tz="UTC") - pd.Timedelta(seconds=ago)
+    run_log.write(desk.runs / f"{began:%Y%m%d-%H%M%S}-world-{name}.json", {"bot": "world", "task": "week: 2026-12-18. Write it.", "started": began.isoformat(),
+                                                                          "run_id": name, "status": status, "error": error})
+
+
+def test_opening_the_page_starts_one_run_and_later_windows_join_it(desk):
+    first, second = (desk.client.post("/api/brief/week/thesis").json() for _ in range(2))
+    assert first["key"] == second["key"] == "k1" and first["thesis"] is None and len(desk.asked) == 1
+    assert desk.asked[0].startswith("week: 2026-12-18. Write the World week note")
+
+
+def test_a_saved_thesis_is_left_alone_until_rebuild_and_a_note_of_his_always(desk):
+    note = desk.notes / "2026-W51 World week.md"
+    note.write_text("---\nsource: claude\n---\n# Up", encoding="utf-8")
+    got = desk.client.post("/api/brief/week/thesis").json()
+    assert (got["thesis"]["markdown"], got["key"], desk.asked) == ("# Up", None, [])
+    assert desk.client.post("/api/brief/week/thesis?again=1").json()["key"] == "k1" and "word for word" in desk.asked[0]
+    desk.live.clear()
+    note.write_text("# Mine", encoding="utf-8")
+    assert desk.client.post("/api/brief/week/thesis?again=1").json()["key"] is None
+
+
+@pytest.mark.parametrize(("status", "starts"), [("error", False), ("stopped", False), ("done", False), ("cut", True)])
+def test_a_run_that_ended_without_a_thesis_waits_for_a_press_unless_the_app_closed(desk, status, starts):
+    _kept(desk, status, "Not logged in." if status == "error" else None)
+    got = desk.client.post("/api/brief/week/thesis").json()
+    assert bool(got["key"]) is starts and bool(got["problem"]) is not starts
+    if status == "error":
+        assert got["problem"] == "Not logged in."
+    assert desk.client.post("/api/brief/week/thesis?retry=1").json()["key"] == "k1"
+
+
+def test_a_run_the_app_was_closed_on_starts_over_once_and_not_while_it_may_still_go_elsewhere(desk):
+    _kept(desk, "running", ago=60)
+    assert desk.client.post("/api/brief/week/thesis").json()["key"] is None
+    _kept(desk, "running", ago=9000, name="b")
+    assert desk.client.post("/api/brief/week/thesis").json()["key"] is None and desk.asked == []
+
+
+def test_trying_again_never_replaces_a_thesis_that_is_there(desk):
+    (desk.notes / "2026-W51 World week.md").write_text("---\nsource: claude\n---\n# Up", encoding="utf-8")
+    _kept(desk, "error", "The bot run timed out.")
+    got = desk.client.post("/api/brief/week/thesis?retry=1").json()
+    assert (got["key"], got["thesis"]["markdown"], desk.asked) == (None, "# Up", [])
+
+
+def test_a_week_that_just_ended_waits_for_its_report_and_the_old_one_costs_nothing(desk, monkeypatch):
+    monkeypatch.setattr(week, "week_end", lambda now=None: pd.Timestamp("2026-12-25"))
+    got = desk.client.post("/api/brief/week/thesis?again=1").json()
+    assert got["key"] is None and "not ready" in got["problem"] and desk.asked == []
+    monkeypatch.setattr(week, "dates", lambda: ["2026-12-25", "2026-12-18"])
+    assert desk.client.post("/api/brief/week/thesis").json()["key"] == "k1" and desk.asked[0].startswith("week: 2026-12-25.")
+
+
+def test_a_note_with_an_unclosed_heading_is_still_read(desk):
+    (desk.notes / "2026-W51 World week.md").write_text("---\n# Mine", encoding="utf-8")
+    assert week.thesis(pd.Timestamp("2026-12-18"))["markdown"].endswith("# Mine")
+
+
+def test_a_late_thesis_is_told_to_leave_out_what_is_already_known():
+    assert "already started" not in week.thesis_task("2026-12-18", False, pd.Timestamp("2026-12-20", tz="UTC"))
+    late = week.thesis_task("2026-12-18", False, pd.Timestamp("2026-12-25", tz="UTC"))
+    assert "(2026-12-21 to 2026-12-25) has already started" in late and "no call whose outcome can already be known" in late

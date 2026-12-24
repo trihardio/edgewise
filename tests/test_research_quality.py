@@ -68,6 +68,22 @@ def test_a_bank_is_not_judged_on_operating_profit_or_liabilities():
     assert "Balance sheet" not in names and "Operating margin" not in names
 
 
+def test_profit_without_cash_gets_a_warning_and_a_bank_skips_the_check():
+    s = statements(
+        income_a={"2025-12-31": {"Total Revenue": 100 * B, "Operating Income": 60 * B, "Pretax Income": 60 * B, "Net Income": 48 * B}},
+        balance_q={}, cash_a={"2025-12-31": {"Operating Cash Flow": 12 * B, "Free Cash Flow": 10 * B}})
+
+    def why(q):
+        return next(d["why"] for d in q["score"]["dimensions"] if d["name"] == "Earnings quality")
+
+    q = quality.assess(s, mcap_idr=900 * B, fx=1.0)
+    assert len(q["flags"]) == 1 and "less than half of the profit arrived as cash" in q["flags"][0]
+    assert q["tone"] == "warn" and why(q) == "see the warnings above"
+    bank = quality.assess(s, mcap_idr=900 * B, fx=1.0, bank=True)
+    assert bank["flags"] == [] and why(bank) == "no warning from the profit checks" and "no stress check failed" not in bank["headline"]
+    assert not any("÷ profit" in str(r[0]) for t in bank["tables"] for r in t["rows"])
+
+
 def test_altman_z2_matches_the_published_formula():
     z = quality.altman_z2(wc=10, re=20, ebit=15, equity=50, assets=100, liabilities=50)
     assert abs(z - (3.25 + 6.56 * 0.10 + 3.26 * 0.20 + 6.72 * 0.15 + 1.05 * 1.0)) < 1e-9

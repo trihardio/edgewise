@@ -142,7 +142,7 @@ def assess(s: dict[str, Any], mcap_idr: float | None, fx: float | None, cur: str
     debt, cash, cur_a, cur_l = (_at(bq, b, k) for k in ("Total Debt", "Cash And Cash Equivalents", "Current Assets", "Current Liabilities"))
     wc, re = _at(bq, b, "Working Capital"), _at(bq, b, "Retained Earnings")
     cy = _newest(ca, "Free Cash Flow") or _newest(ca, "Operating Cash Flow")
-    cfo, fcf = _at(ca, cy, "Operating Cash Flow"), _at(ca, cy, "Free Cash Flow")
+    cfo, fcf = (None, None) if bank else (_at(ca, cy, "Operating Cash Flow"), _at(ca, cy, "Free Cash Flow"))  # new loans run through a bank's cash flow
     mcap = None if not mcap_idr or not fx else mcap_idr / fx  # market value in the reporting currency
 
     flags: list[str] = []
@@ -200,7 +200,10 @@ def assess(s: dict[str, Any], mcap_idr: float | None, fx: float | None, cur: str
         watch.append(["Revenue growth, year on year", f"{growth:+.1f}%", "above 0%", "-10% or worse"])
     backing = None if not ni or ni <= 0 or (cfo is None and fcf is None) else (cfo if cfo is not None else fcf) / ni  # type: ignore[operator]
     if backing is not None:
-        watch.append(["Cash from operations ÷ profit" if cfo is not None else "Free cash flow ÷ profit", f"{backing:.2f}", "0.8 or more", "under 0.5"])
+        paid = "Cash from operations" if cfo is not None else "Free cash flow"
+        watch.append([f"{paid} ÷ profit", f"{backing:.2f}", "0.8 or more", "under 0.5"])
+        if backing < 0.5:
+            flags.append(f"{paid} was {_big(cfo if cfo is not None else fcf, cur)} against a {year} profit of {_big(ni, cur)}: less than half of the profit arrived as cash.")
 
     # 2. claims ahead of the shareholder (not meaningful for a bank: its liabilities are its business)
     z = ev_mult = payback = cover = lm = None
@@ -262,7 +265,8 @@ def assess(s: dict[str, Any], mcap_idr: float | None, fx: float | None, cur: str
         dims.append(("Growth", _step(growth, (-10, 0, 10, 20)), f"revenue {growth:+.1f}% in {year}"))
     if margin is not None:  # a dimension with no data is left out, not scored as weak
         dims.append(("Operating margin", _step(margin, (0, 5, 10, 20)), f"{margin:.1f}% in {year}"))
-    dims.append(("Earnings quality", max(1, q), "no warning from the profit checks" if q >= 5 else "see the warnings above"))
+    dims.append(("Earnings quality", max(1, q), "no warning from the profit checks" if q >= 5 else "see the warnings above" if flags
+                 else "a smaller concern: see the profit figures above"))
     if not bank:
         bs = 5 - sum([lm is not None and lm > LIAB_BAD, bool(cur_a and cur_l and cur_a / cur_l < 1), z is not None and z < Z_DISTRESS,
                       payback is not None and payback > PAYBACK_BAD, cover is not None and cover < COVER_BAD])
@@ -283,12 +287,14 @@ def assess(s: dict[str, Any], mcap_idr: float | None, fx: float | None, cur: str
                        "columns": ["Metric", "Now", "Wanted", "Alarm"], "rows": watch})
     worst = "bad" if len(flags) >= 2 or q == 1 else "warn" if flags else "good"
     head = (f"Checklist {total} of {top}. " + ("The reported profit cannot be taken at face value: " + flags[0] if flags and q <= 3
-                                                else f"{len(flags)} stress warning(s)." if flags else "Profit comes from operations and no stress check failed."))
+                                                else f"{len(flags)} stress warning(s)." if flags else "No warning from the profit checks; the stress checks do not apply to a financial company."
+                                                if bank else "No stress check failed, with a smaller concern about the profit: see the figures and the checklist."
+                                                if q < 5 else "Profit comes from operations and no stress check failed."))
     notes = [(f"Computed from Yahoo Finance statement lines in {cur}; 'one-off items' is Yahoo's 'unusual items' field and can miss "
               "items the company booked elsewhere. Check the filing before a decision rests on it."),
              "The checklist is a fixed rule set; it has not been tested against later returns (free data has no point-in-time fundamentals)."]
     if bank:
-        notes.append("Financial-sector company: the balance-sheet stress checks do not apply and are not run.")
+        notes.append("Financial-sector company: the cash-flow and balance-sheet stress checks do not apply and are not run.")
     return {"headline": head, "tone": worst, "flags": flags, "tiles": tiles, "tables": tables, "notes": notes, "as_of": b or fy,
             "score": {"total": total, "max": top, "dimensions": [{"name": n, "score": sc, "why": why} for n, sc, why in dims]},
             "core_pe": core_pe, "year": year}  # for research/fundamental.py (the Brief pick's read)

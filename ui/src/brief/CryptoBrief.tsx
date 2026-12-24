@@ -225,6 +225,7 @@ export function CryptoBriefTab({ tz, stats, controls }: { tz: string; stats: HTM
           {make('Refresh now')}
         </>, controls) : null}
       {problem ? <p className="bf-problem" role="alert">The brief could not be refreshed: {problem}</p> : null}
+      {building && brief ? <BotWait bot="lemma" move="compute" title="Making the brief again" tight>Reading the newest candles. Up to a minute; the numbers below are the ones from before.</BotWait> : null}
       <div className="cb" aria-busy={building || undefined}>{body}</div>
     </>
   )

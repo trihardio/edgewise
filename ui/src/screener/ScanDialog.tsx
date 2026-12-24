@@ -8,6 +8,7 @@ import { Collapse, Info, Notice, Segmented, Term } from '../components/ui'
 import { fmtNum, fmtPrice, tickerOf } from '../lib/format'
 import { pickRank } from '../lib/pickrank'
 import { RankCell, RankHead, RankWhy } from './Ranking'
+import { ScanWait } from './ScanWait'
 import { sizeText } from './sizetest'
 import { openSetup } from '../chart/openSetup'
 import { setState, useStore, type ScanFocus } from '../lib/store'
@@ -380,10 +381,7 @@ export function ScanDialog({ open, onClose, meta, focus }: {
         {pumps || !past ? (<>
         {error ? <Notice title={error.title}>{error.text}</Notice> : null}
         {running && p ? (
-          <div className="scn-wait" role="status">
-            <p>{p.total ? `Checked ${p.done} of ${p.total} symbols` : 'Loading bars'}{p.total ? <span className="mute"> · {p.stage}</span> : null}</p>
-            <progress max={p.total || 1} value={p.total ? p.done : 0} aria-label="Scan progress" />
-          </div>
+          <ScanWait key={job!.job_id} market={market} p={p} />
         ) : null}
         {job?.status === 'error' ? <Notice title="The scan stopped">{job.error}</Notice> : null}
         {!job && !error && !pumps ? <p className="scn-empty mute">No scan yet for {marketLabel} {kindLabel.toLowerCase()}. Press Run.</p> : null}

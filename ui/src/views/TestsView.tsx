@@ -13,8 +13,10 @@ import { HEADLINE } from '../tester/BatchDetail'
 import type { TermKey } from '../lib/glossary'
 import { BuildPanel } from '../tester/BuildPanel'
 import { ForwardBrief } from '../tester/ForwardBrief'
-import { getJobs, setJobs, useJobs, type TesterTab } from '../tester/jobs'
-import { BOOK_KEY, BookChecks, BookView } from '../tester/BookView'
+import { openBatch, setJobs, useJobs, type TesterTab } from '../tester/jobs'
+import { BookChecks, BookView } from '../tester/BookView'
+import { batchWords, BOOK_KEY } from '../tester/groups'
+import { StrategySelect } from '../tester/StrategySelect'
 import { StrategyCard } from '../tester/StrategyCard'
 import { StrategyExplain } from '../tester/StrategyExplain'
 import { StocksPanel } from '../tester/StocksPanel'
@@ -57,7 +59,7 @@ function SavedList({ list, selected, loading, error, retry, only, onlyName, runs
         {stockRuns.map((r) => (
           <li key={r.job_id}>
             <button type="button" className="tests-row" title={`${r.name}: open this run in the ${r.market === 'us' ? 'NASDAQ stocks' : r.market === 'crypto' ? 'Crypto coins' : 'IDX stocks'} tab`}
-              onClick={() => { const m = r.market === 'us' ? 'us' : r.market === 'crypto' ? 'crypto' : 'idx'; setJobs({ tab: m, batch: { ...getJobs().batch, [m]: r.job_id } }) }}>
+              onClick={() => openBatch(r)}>
               <span className="tests-row-sym">
                 <b>{r.universe}</b>
                 <span className="mute">{r.mode} · {fmtDate(r.started, tz, true)}</span>
@@ -131,7 +133,7 @@ function SavedList({ list, selected, loading, error, retry, only, onlyName, runs
 // ── run bar ───────────────────────────────────────────────────────────────────
 
 function RunBar({ meta, strategies, strat, onPick, onDone }: {
-  meta: Meta; strategies: Strategy[] | undefined; strat: Strategy | undefined; onPick: (s: Strategy) => void; onDone: (b: Backtest, spec: string) => Promise<void>
+  meta: Meta; strategies: Strategy[] | undefined; strat: Strategy | undefined; onPick: (value: string) => void; onDone: (b: Backtest, spec: string) => Promise<void>
 }) {
   // null means "the strategy's own default"
   const [symbol, setSymbol] = useState<string | null>(null)
@@ -178,10 +180,7 @@ function RunBar({ meta, strategies, strat, onPick, onDone }: {
     <form className="tests-run" onSubmit={(e) => { e.preventDefault(); run() }} aria-label="Run a backtest">
       <label className="field tests-f-strat">
         <span>Strategy</span>
-        <Select aria-label="Strategy" value={strat?.path ?? ''} disabled={!strategies?.length || running}
-          placeholder={strategies ? 'No strategies' : 'Loading strategies'}
-          options={(strategies ?? []).map((s) => ({ value: s.path, label: s.name, hint: s.timeframe }))}
-          onChange={(v) => { const s = strategies?.find((x) => x.path === v); if (s) onPick(s) }} />
+        <StrategySelect value={strat?.path ?? ''} strategies={strategies} disabled={running} onChange={onPick} />
       </label>
       <div className="field tests-f-sym">
         <label htmlFor="tests-sym">Symbol</label>
@@ -488,7 +487,9 @@ export default function TestsView({ meta }: { meta: Meta }) {
   const detail = useQuery<Backtest>(id ? 'bt:' + id : null, () => api.backtest(id!))
   const bt = detail.data
   // until one is picked, the strategy is the one whose result is open, so the card, the run bar and the result agree
-  const strat = own ?? strats?.find((s) => s.path === bt?.spec) ?? strats?.[0]
+  const open = own ?? strats?.find((s) => s.path === bt?.spec) ?? strats?.[0]
+  // the tab of one market shows a strategy of that market, in the list, the drop-down and the side panel alike
+  const strat = (tab === 'idx' || tab === 'us' || tab === 'crypto') && open?.market !== tab ? strats?.find((s) => s.market === tab) ?? open : open
   const book = tab === 'backtest' ? books.data?.books.find((b) => BOOK_KEY + b.rule === picked) : undefined
   useEffect(() => { if (stored && detail.error?.status === 404) setState({ backtestId: null }) }, [stored, detail.error])
 
@@ -499,6 +500,13 @@ export default function TestsView({ meta }: { meta: Meta }) {
   const pick = (s: Strategy) => { setState({ strategy: s.path, backtestId: s.latest?.id ?? null }) }
 
   const pickBook = (b: CodedStrategy) => { setState({ strategy: BOOK_KEY + b.rule }); setJobs({ tab: 'backtest' }) }
+  /** From a drop-down, which lists every strategy: one this tab cannot run opens the tab that can, one written in code its own page. */
+  const pickAny = (value: string) => {
+    const s = strats?.find((x) => x.path === value)
+    if (!s) { setState({ strategy: value }); setJobs({ tab: 'backtest' }); return }
+    pick(s)
+    if (tab !== 'backtest' && tab !== s.market) setJobs({ tab: s.market === 'idx' || s.market === 'us' || s.market === 'crypto' ? s.market : 'backtest' })
+  }
 
   const onDone = async (res: Backtest, spec: string) => {
     await fetchCached('bt:' + res.id, async () => res) // the run already returned the full result
@@ -509,6 +517,12 @@ export default function TestsView({ meta }: { meta: Meta }) {
 
   let main
   if (!id && list.loading) main = <div className="tests-skel"><Skeleton h={54} /><Skeleton h={220} /></div>
+  else if (!id && own?.latest_batch) main = (
+    <Notice title={`${own.name}: ${batchWords(own.latest_batch)}`}
+      action={<button type="button" className="btn btn-sm" onClick={() => openBatch(own.latest_batch!)}>Open that test</button>}>
+      It was tested on many symbols at once. For one symbol, pick it above and press Run backtest.
+    </Notice>
+  )
   else if (!id) main = (
     <Notice title={own ? `${own.name} is not tested yet` : 'Nothing to judge yet'}>
       {own ? 'Pick a symbol' : 'Choose a strategy and a symbol'} above, then press Run backtest. The verdict, the equity curve and every trade appear here.
@@ -577,7 +591,7 @@ export default function TestsView({ meta }: { meta: Meta }) {
                   <button type="button" className="btn btn-quiet btn-sm" onClick={() => setJobs({ tab: 'forward' })}>Open the practice account</button>
                 </div>
                 {strat && <StrategyCard s={strat} bots={bots.data?.bots} symbol={symbol} tf={frame} tz={tz} onOpenResult={openResult} onChanged={onChanged} />}
-                <RunBar meta={meta} strategies={strats} strat={strat} onPick={pick} onDone={onDone} />
+                <RunBar meta={meta} strategies={strats} strat={strat} onPick={pickAny} onDone={onDone} />
                 {strategies.error && <p className="tests-run-msg" role="alert">Strategies did not load: {strategies.error.message}</p>}
               </div>
               <section className="tests-result tt-result arrive" aria-label="Result">{main}</section>
@@ -586,7 +600,7 @@ export default function TestsView({ meta }: { meta: Meta }) {
             <Panel title={tab === 'forward' ? 'Practice account' : tabTitle} plain={TAB_PLAIN[tab]} className="tt-mid">
               {(tab === 'idx' || tab === 'us' || tab === 'crypto') && (
                 /* keyed: each market keeps its own picks instead of inheriting the other tab's */
-                <StocksPanel key={tab} market={tab} strategies={strats} selected={strat} tz={tz} onOpen={openResult} />
+                <StocksPanel key={tab} market={tab} strategies={strats} selected={strat} onPick={pickAny} tz={tz} onOpen={openResult} />
               )}
               {tab === 'forward' && <ForwardBrief strategies={strats} bots={bots.data?.bots} tz={tz} onChanged={onChanged} />}
               {tab === 'build' && <BuildPanel bots={bots.data?.bots} strategies={strats} onChanged={onChanged} />}

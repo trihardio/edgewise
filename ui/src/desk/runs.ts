@@ -75,6 +75,11 @@ export async function resumeRuns() {
   })
 }
 
+/** A run the backend started by its own key (the week's thesis): taken up here, so the Desk shows it too. */
+export async function followLive(key: string) {
+  if (!desk.runs.some((r) => r.live === key)) await resumeRuns()
+}
+
 function track(run: Run, stream: (on: (ev: LiveEvent) => void) => Promise<void>) {
   const settle = (patch: Partial<Run>) => update({ runs: desk.runs.map((r) => (r.key === run.key ? { ...r, ...patch } : r)) })
   const steps = (f: (s: Step[]) => Step[], now: number) =>
@@ -128,7 +133,7 @@ export function stopRun(key: number) {
   api.stopBotRun(run.runId).catch(() => mark({ stopping: false })) // 404: it had already finished; its own events settle it
 }
 
-export const fmtDuration = (s: number) => (s < 60 ? `${Math.round(s)}s` : `${Math.floor(s / 60)}m ${String(Math.round(s % 60)).padStart(2, '0')}s`)
+export const fmtDuration = (secs: number) => { const s = Math.round(secs); return s < 60 ? `${s}s` : `${Math.floor(s / 60)}m ${String(s % 60).padStart(2, '0')}s` }
 
 /** Date.now(), re-read every second while the component is shown. */
 export function useNow() {

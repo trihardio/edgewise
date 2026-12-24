@@ -3,7 +3,7 @@
 // event (the chart does not pan); otherwise the chart gets it as usual. Nothing here places an order.
 import type { IChartApi, ISeriesApi, SeriesType } from 'lightweight-charts'
 import type { Candle } from '../api'
-import { marketOf, priceDecimals } from '../lib/format'
+import { marketOf, priceDecimals, typedNumber } from '../lib/format'
 import { getState, setPlan } from '../lib/store'
 import { addDrawing, adoptCopy, adoptPosition, afterDrawing, cancel, draw, drawingsOf, magnetNow, findDrawing, openEditor, POSITION, RANGE_SEL, selectedRange, setBox, TRENDS, updateDrawing, type Anchor, type Box, type Drawing, type ShapeTool, type Tool } from './drawings'
 import { atr14, barStep, boxTime, dragBox, dragRange, freePrice, logicalOfTime, planDecimals, placeBox, roundTo, timeOfLogical } from './geometry'
@@ -11,6 +11,7 @@ import { addRange, prefs, profileShown, rangeKey, setDfp, setRanges, type Candle
 import { isImageSrc, isNote } from './drawstyle'
 import { FREEHAND, isShapeTool, OPEN, SHAPE_POINTS } from './shapes'
 import { TV_POS, type DrawingsPrimitive, type Hit, type PositionCopy } from './primitive'
+import { snapPrice } from './paperlayer'
 import { setUi, toast } from './state'
 
 export interface InputEnv {
@@ -34,7 +35,7 @@ const TWO_POINT: Tool[] = ['trend', 'measure', 'range', 'infoline', 'extended']
 type TwoPoint = 'trend' | 'measure' | 'range' | 'infoline' | 'extended'
 const draftKind = (t: TwoPoint) => (t === 'infoline' || t === 'extended' ? 'trend' : t) // info and extended lines preview as trend lines
 const WEAK_PX = 12 // the weak magnet snaps only this close to an open, high, low or close
-const num = (v: string) => { const n = Number(v.replace(/,/g, '')); return v.trim() && Number.isFinite(n) && n > 0 ? n : null }
+const num = (v: string) => { const n = typedNumber(v); return n !== null && n > 0 ? n : null }
 
 /** Pick a picture from this computer for the Image tool: made smaller until it fits IMAGE_MAX (it is kept in localStorage),
  * as WebP (PNG where WebP can't be written). Null when nothing was picked or it can't be made to fit. */
@@ -64,10 +65,10 @@ async function shrink(f: File): Promise<string | null> {
   } finally { URL.revokeObjectURL(url) }
 }
 
-// the long/short box becomes an order, so its prices stay real ones: whole rupiah on IDX, fine steps elsewhere
-const planDec = (sym: string, v: number) => { const shown = priceDecimals(sym, v); return marketOf(sym) === 'idx' ? shown : planDecimals(v, shown) }
+// the long/short box becomes an order, so its prices stay real ones: the exchange's price steps on IDX, fine steps elsewhere
+const planDec = (sym: string, v: number) => planDecimals(v, priceDecimals(sym, v))
 /** A plan price as text, dragged or typed. */
-export const planText = (sym: string, v: number) => { const dec = planDec(sym, v), s = String(roundTo(v, dec)); return s.includes('e') ? v.toFixed(dec) : s } // never 1e-7
+export const planText = (sym: string, v: number) => { if (marketOf(sym) === 'idx') return String(snapPrice(v, true, 0)); const dec = planDec(sym, v), s = String(roundTo(v, dec)); return s.includes('e') ? v.toFixed(dec) : s } // never 1e-7
 
 /** A candle range's settings are those of the profile that draws it. */
 export const openRangeSettings = () => setUi({ indDialog: profileShown(prefs.get(), 'dfp', getState().tf) ? 'dfp' : 'vp' })

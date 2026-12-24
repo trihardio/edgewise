@@ -255,7 +255,7 @@
 
 /* Range forecast & sizing (Volatility tab) */
 /* not .q-range: that is the 12px range bar in tables above */
-.q-forecast { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: var(--s5); }
+.q-forecast { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: var(--s5); }
 @container (max-width: 1180px) { .q-forecast { grid-template-columns: minmax(0, 1fr); } }
 .q-inputs { display: flex; flex-wrap: wrap; align-items: end; gap: var(--s3); margin: var(--s3) 0; }
 .q-inputs label { display: grid; gap: 4px; font-size: var(--text-xs); color: var(--mute); }

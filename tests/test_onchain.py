@@ -103,6 +103,20 @@ def test_eth_token_rows(book: labels.Book) -> None:
     assert rows[1]["log"] == 1 and rows[0]["usd"] == 6_000_000, "the 1M burn is under the line"
 
 
+def test_the_zero_address_is_never_a_flagged_wallet(book: labels.Book, tmp_path: Path) -> None:
+    listed = labels.Label("USDT_blacklisted", "risk", "graphsense:usdt_blacklist", "USDT_blacklisted")
+    book.known |= {eth.ZERO: listed, "0x" + "5" * 40: listed}
+    usdc = list(eth.TOKENS)[1]
+    mint, burn, bad = eth.token_rows([log(usdc, eth.ZERO, "0x" + "3" * 40, 9_000_000), log(usdc, "0x" + "3" * 40, eth.ZERO, 9_000_000, 1),
+                                      log(usdc, "0x" + "5" * 40, "0x" + "3" * 40, 9_000_000, 2)], book, 5_000_000, 1.0)
+    assert mint["risk"] is None and mint["from"]["owner"] is None and burn["risk"] is None and bad["risk"] == "USDT_blacklisted"
+    now = time.time()
+    old = {**mint, "seen": now - 5, "risk": "USDT_blacklisted", "from": {**mint["from"], "owner": "USDT_blacklisted", "kind": "risk"}}
+    (tmp_path / f"{time.strftime('%Y-%m-%d', time.gmtime(now - 5))}.jsonl").write_text(json.dumps(old))
+    saved = feed.read_moves(tmp_path, now - 3600)[0][0]
+    assert saved["risk"] is None and saved["from"] == mint["from"], "a row saved with the old tag is corrected when read"
+
+
 def test_eth_scan_skips_ahead_after_a_gap(book: labels.Book) -> None:
     calls: list[tuple[str, list]] = []
 

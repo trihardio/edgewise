@@ -51,7 +51,7 @@ from lemma.data import heatmap, movers, news, snapshot, symbol_details, symbols
 from lemma.data import liquidations as liq
 from lemma.data.binance_budget import Busy
 from lemma.data.instruments import MARKET_OF_PREFIX
-from lemma.data.market import CEX, US_EXCHANGES, DataError, load_ohlcv
+from lemma.data.market import CEX, US_EXCHANGES, DataError, SourceDown, load_ohlcv
 from lemma.data.onchain import feed as onchain_feed
 from lemma.forwardtest import books as paper_books
 from lemma.forwardtest import bot as forward_bot
@@ -326,24 +326,39 @@ def structure_map_route(symbol: str, tf: str = "1d", bars: int = Query(1000, ge=
     return JSONResponse(_cached(("structure-map", symbol, tf, bars), CANDLES_TTL, fetch))
 
 
+NO_QUOTE = {"last": None, "prev_close": None, "change": None, "change_pct": None, "t": None}
+
+
 def _quote(symbol: str) -> dict[str, Any]:
     def fetch() -> dict[str, Any]:
         _source(symbol)
-        start = None if symbol.upper().startswith("SYNTH:") else \
-            (datetime.now(UTC) - timedelta(days=15)).strftime("%Y-%m-%d")
-        close = _load(symbol, "1d", start)["close"]
+        close = pd.Series(dtype=float)
+        for days in (15, 400):  # a stock that has not traded for weeks still has a last price
+            start = None if symbol.upper().startswith("SYNTH:") else \
+                (datetime.now(UTC) - timedelta(days=days)).strftime("%Y-%m-%d")
+            try:
+                close = load_ohlcv(symbol, "1d", start)["close"].dropna()
+            except SourceDown as e:
+                raise _provider_error(symbol, "1d", e) from e
+            except DataError:  # the source has no bar in this span
+                continue
+            except Exception as e:
+                raise _provider_error(symbol, "1d", e) from e
+            if len(close):
+                break
+        if not len(close):  # an answer, not a failure: kept like any quote, so a halted stock is not asked for every few seconds
+            return {**NO_QUOTE, "symbol": symbol, "error": f"No price for {symbol} in the last 400 days. It may be suspended or delisted, or the symbol is wrong."}
         last = float(close.iloc[-1])
         prev = float(close.iloc[-2]) if len(close) > 1 else None
         change = last - prev if prev is not None else None
         return sanitize({"symbol": symbol, "last": last, "prev_close": prev, "change": change,
                          "change_pct": round(100 * change / prev, 4) if prev else None,
-                         "t": close.index[-1], "error": None})
+                         "t": close.index[-1], "fetched": int(time.time()), "error": None})
 
     try:
         return _cached(("quote", symbol), QUOTES_TTL, fetch)
     except Exception as e:  # noqa: BLE001 — one bad symbol must not fail the rest
-        return {"symbol": symbol, "last": None, "prev_close": None, "change": None,
-                "change_pct": None, "t": None, "error": str(getattr(e, "detail", e))[:300]}
+        return {**NO_QUOTE, "symbol": symbol, "error": str(getattr(e, "detail", e))[:300]}
 
 
 @app.get("/api/quotes")
@@ -886,6 +901,14 @@ class PlanIn(BaseModel):
 def plan(body: PlanIn) -> JSONResponse:
     try:
         out = risk.plan(body.symbol, body.side, body.entry, body.stop, body.targets, body.equity)
+        if out["market"] == "idx":  # here and not in risk.plan: the bots round their own prices
+            bands = _yaml("markets")["idx"]["tick_size_bands"]
+            prices = [body.entry, body.stop, *body.targets]
+            off = next((p for p in prices if p % snapshot.idx_tick(p, bands)), None)
+            shown = body.entry if off is None else off
+            out["checks"].append({"id": "price_step", "label": "Every price is one the exchange accepts", "pass": off is None,
+                                  "value": shown, "limit": snapshot.idx_tick(shown, bands)})
+            out["ok"] = out["ok"] and off is None
     except ValueError as e:
         raise HTTPException(422, str(e)) from e
     return JSONResponse(sanitize(out))
@@ -1280,8 +1303,10 @@ def voice_setup_route() -> JSONResponse:
 
 
 @app.post("/api/voice")
-async def voice_route(request: Request) -> JSONResponse:
-    """A recording (raw 16-bit mono samples at 16 kHz, two minutes at most) to text, on this computer. Nothing is stored."""
+async def voice_route(request: Request, live: bool = False, near: str = Query("", max_length=400)) -> JSONResponse:
+    """A recording (raw 16-bit mono samples at 16 kHz, two minutes at most) to text, on this computer. Nothing is stored.
+    `live=1` reads a piece while the person still talks (quicker, with the second each sentence ends); `near`: tickers on screen,
+    split by commas, that help with the spelling. An empty recording only wakes the reader up."""
     pcm = bytearray()
     async for chunk in request.stream():
         pcm += chunk
@@ -1290,7 +1315,7 @@ async def voice_route(request: Request) -> JSONResponse:
     if len(pcm) % 2:
         raise HTTPException(422, "That is not a recording: 16-bit samples expected.")
     try:
-        return JSONResponse({"text": await run_in_threadpool(voice.transcribe, bytes(pcm))})
+        return JSONResponse(await run_in_threadpool(voice.transcribe, bytes(pcm), re.findall(r"[A-Z0-9]{2,10}", near.upper())[:12], live))
     except (RuntimeError, subprocess.TimeoutExpired) as e:
         raise HTTPException(502, f"Could not turn that into text: {str(e)[:200]}") from e
 
@@ -1707,6 +1732,42 @@ def brief_week(date: str | None = None, refresh: bool = False, sofar: bool = Fal
     if sofar:
         return _quant(("brief-week", "sofar"), 900, week.so_far)
     return _quant(("brief-week", date), 300, lambda: week.latest(date))
+
+
+_thesis_lock = threading.Lock()
+
+
+@app.post("/api/brief/week/thesis")
+def week_thesis(again: bool = False, retry: bool = False) -> JSONResponse:
+    """The written thesis of the last finished week, and the World Desk run that writes it (key: GET /api/bots/live/<key>).
+    The World week page asks each time it opens: a run going on is joined, a missing thesis starts one, and a run that failed or
+    was stopped says why instead of starting over by itself. `retry=1` (Try again) starts one all the same when there is no
+    thesis. `again=1` (Rebuild) also writes a new one over the desk's own, never over a note somebody else wrote. A run is ten
+    agents on the Claude plan, about a quarter of an hour."""
+    from lemma.brief import week
+
+    ends = week.dates()
+    if not ends:
+        raise HTTPException(409, "The weekly report is not built yet, and the thesis is written from it.")
+    end = ends[0]
+    with _thesis_lock:  # two windows opened at once start one run
+        now = week.thesis(pd.Timestamp(end))
+        out: dict[str, Any] = {"week": end, "thesis": now, "key": None, "problem": None}
+        mine = lambda task: f"week: {end}" in task or "week: latest" in task
+        out["key"] = next((r["key"] for r in claude_cli.live_runs() if r["bot"] == "world" and mine(r["task"])), None)
+        if out["key"] or (now and not (again and now["by_desk"])):
+            return JSONResponse(out)
+        if end != week.week_end().date().isoformat():  # a newer week is over and its report is still being built: never pay for the old one
+            return JSONResponse({**out, "problem": None if now else "The newest week's report is not ready yet. The thesis is written from it."})
+        if not (again or retry):
+            tries = [r for r in run_log.listing(claude_cli.runs_dir(), claude_cli.RUNS) if r["bot"] == "world" and f"week: {end}" in r["question"]]
+            # one more go by itself when the app was closed under the first, once that run cannot still be going in another window's backend
+            over = len(tries) == 1 and tries[0]["status"] == "cut" and time.time() - tries[0]["started"] > run_log.LONGEST_S
+            if tries and not over:
+                why = (run_log.read(claude_cli.runs_dir(), tries[0]["id"], claude_cli.RUNS) or {}).get("error")
+                return JSONResponse({**out, "problem": why or "The World Desk finished without saving the thesis."})
+        out["key"] = claude_cli.start_live("world", week.thesis_task(end, again=bool(now)))
+    return JSONResponse(out)
 
 
 @app.get("/api/brief/simulation")

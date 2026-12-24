@@ -2,9 +2,11 @@
 import { memo, useEffect, useState } from 'react'
 import { api, fetchCached, useQuery, type Backtest, type Meta } from '../api'
 import { setUi } from '../chart/state'
-import { fmtDate, tickerOf } from '../lib/format'
+import { fmtDate, fmtPct, tickerOf } from '../lib/format'
 import { setState, useStore } from '../lib/store'
-import { Select } from './Select'
+import { setJobs } from '../tester/jobs'
+import { BOOK_KEY } from '../tester/groups'
+import { StrategySelect } from '../tester/StrategySelect'
 import { GateList, Notice, Skeleton, VerdictSeal } from './ui'
 
 const detailKey = (id: string, ranAt: number) => `backtest:${id}:${ranAt}`
@@ -14,7 +16,10 @@ function EvidencePanelImpl({ meta, symbol, tf }: { meta: Meta; symbol: string; t
   const list = useQuery('backtests', api.backtests)
   const picked = useStore((s) => s.strategy)
   const all = strategies.data?.strategies ?? []
-  const strategy = all.find((s) => s.path === picked) ?? all[0]
+  const coded = picked?.startsWith(BOOK_KEY) ?? false
+  const books = useQuery(coded ? 'paper-books' : null, api.paperBooks)
+  const book = books.data?.books.find((b) => BOOK_KEY + b.rule === picked)
+  const strategy = coded && !(books.data && !book) ? undefined : all.find((s) => s.path === picked) ?? all[0]
 
   const summary = strategy && list.data?.backtests
     .filter((b) => b.spec === strategy.path && b.symbol === symbol && b.tf === tf)
@@ -52,7 +57,19 @@ function EvidencePanelImpl({ meta, symbol, tf }: { meta: Meta; symbol: string; t
   )
 
   let body
-  if (strategies.error && !strategies.data) {
+  if (book) {
+    body = (
+      <div className="ev-pad ev-book">
+        <p>{book.what}</p>
+        <p className="mute">It is written in code and trades on paper, so it has no backtest on one symbol. Its account is at <span className="num">{fmtPct(book.return_pct)}</span> so far; grade {book.grade}.</p>
+        <button type="button" className="btn btn-quiet btn-sm" onClick={() => { setJobs({ tab: 'backtest' }); setState({ view: 'tests' }) }}>Open in Tests</button>
+      </div>
+    )
+  } else if (coded && !books.data) {
+    body = books.error
+      ? <Notice title="This strategy didn't load" action={<button type="button" className="btn btn-quiet btn-sm" onClick={books.refresh}>Try again</button>}>{books.error.message}</Notice>
+      : <div className="ev-pad"><Skeleton w={180} h={54} /></div>
+  } else if (strategies.error && !strategies.data) {
     body = <Notice title="Strategies didn't load" action={<button type="button" className="btn btn-quiet btn-sm" onClick={strategies.refresh}>Try again</button>}>{strategies.error.message}</Notice>
   } else if (!strategies.data || (!list.data && !list.error)) {
     body = <div className="ev-pad"><Skeleton w={180} h={54} /></div>
@@ -87,8 +104,7 @@ function EvidencePanelImpl({ meta, symbol, tf }: { meta: Meta; symbol: string; t
         <h2>Evidence</h2>
         {all.length > 0 && (
           <div className="ev-pick">
-            <Select aria-label="Strategy" value={strategy?.path ?? ''} onChange={(v) => setState({ strategy: v })}
-              options={all.map((s) => ({ value: s.path, label: s.name, hint: s.timeframe }))} />
+            <StrategySelect value={book ? picked! : strategy?.path ?? ''} strategies={all} onChange={(v) => setState({ strategy: v })} />
           </div>
         )}
       </header>

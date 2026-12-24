@@ -336,6 +336,7 @@ def run_bot(bot_id: str, task: str, *, dry_run: bool = False, timeout: int = 180
         log = runs_dir() / f"{started:%Y%m%d-%H%M%S}-{bot_id}.json"
         log.parent.mkdir(parents=True, exist_ok=True)
         log.write_text(json.dumps({"bot": bot_id, "task": task, "started": started.isoformat(),
+                                   "seconds": round((datetime.now(UTC) - started).total_seconds(), 1),
                                    "returncode": proc.returncode, "output": data}, indent=2, default=str))
     return data
 
@@ -642,7 +643,8 @@ def stream_bot(bot_id: str, task: str, *, model: str | None = None, report: bool
         yield {"type": "start", "bot": bot_id, "model": model or bot.model, "team": list(bot.subagents), "run_id": run_id}
         for ev in _stream(reg, bot, task, model, report, timeout, stall, run_id, rec):
             if ev["type"] == "result":
-                saved |= {"status": "done" if ev["ok"] else "error", "returncode": rec["proc"].returncode, "output": ev["raw"],
+                ev["duration_s"] = round((datetime.now(UTC) - started).total_seconds(), 1)  # Claude Code counts its last turn only
+                saved |= {"status": "done" if ev["ok"] else "error", "seconds": ev["duration_s"], "returncode": rec["proc"].returncode, "output": ev["raw"],
                           **({} if ev["ok"] else {"error": ev["result"] or "The bot finished without an answer."})}
                 ev = {k: v for k, v in ev.items() if k != "raw"}
             elif ev["type"] == "error":

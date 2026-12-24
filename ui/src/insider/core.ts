@@ -12,6 +12,9 @@ export const slotCss = (i: number, n: number, pad = 28): string => (n <= 1 ? '50
 /** A small deterministic spread, so the same link draws the same fan on every repaint. */
 export const jitter = (i: number, k: number) => Math.sin(i * 12.9898 + k * 78.233) * 0.5
 
+/** How far a string leans at a moment, -1 to 1: two slow waves that never line up, so the bundle breathes and does not swing. */
+export const sway = (s: number, k: number, link: number) => (Math.sin(s * 0.55 + k * 0.21 + link * 1.7) + Math.sin(s * 0.31 - k * 0.13 + link)) / 2
+
 export function bez(t: number, a: number, b: number, c: number, d: number): number {
   const u = 1 - t
   return u * u * u * a + 3 * u * u * t * b + 3 * u * t * t * c + t * t * t * d

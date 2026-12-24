@@ -342,6 +342,7 @@ function AtlasMap({ a }: { a: Atlas }) {
               const i = index.get(id)
               if (i !== undefined && hidden.has(a.nodes[i].region)) toggle(a.nodes[i].region)
               setPinnedId(id)
+              canvas.current?.focus() // the pressed link goes with its card, and Esc is heard on the map
             }} onClose={() => setPinnedId(null)} />
             : <p className="mute">Point at a dot to read it; click to pin it and list its links.</p>}
         </aside>

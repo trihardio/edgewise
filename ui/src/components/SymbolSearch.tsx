@@ -9,6 +9,8 @@ import './symbol-input.css'
 
 interface Option { symbol: string; known: boolean; note: string }
 
+const isExact = (o: Option, text: string) => [o.symbol, o.symbol.split(':')[1]].includes(text.trim().toUpperCase())
+
 /** What the typed text could mean: watchlist matches first, then the symbol as typed. */
 export function searchOptions(text: string, known: string[]): { options: Option[]; problem: string | null } {
   const t = text.trim().toUpperCase()
@@ -35,7 +37,7 @@ export function searchOptions(text: string, known: string[]): { options: Option[
   return { options: [...hits, ...extra], problem }
 }
 
-/** Matches for the typed text: the watchlist, then the venues' lists, then the "as typed" guesses they don't already
+/** Matches for the typed text: a symbol of exactly that name, the watchlist, then the venues' lists, then the "as typed" guesses they don't already
  *  cover. `settled` is false while the lists are still being asked, when a guess could name the wrong market. */
 export function useSymbolOptions(text: string, open: boolean, known: string[], meta: Meta) {
   const [q, setQ] = useState('')
@@ -44,8 +46,9 @@ export function useSymbolOptions(text: string, open: boolean, known: string[], m
   const local = searchOptions(text, known)
   const fromLists = (lists.data?.results ?? []).filter((h) => !local.options.some((o) => o.known && o.symbol === h.symbol))
     .map((h) => ({ symbol: h.symbol, known: false, note: `${h.name} · ${venueOf(h.symbol, meta)}` }))
+  const listed = [...local.options.filter((o) => o.known), ...fromLists]
   const options: Option[] = [
-    ...local.options.filter((o) => o.known), ...fromLists,
+    ...listed.filter((o) => isExact(o, text)), ...listed.filter((o) => !isExact(o, text)), // ETHUSDT before a watchlist's ETHUSDT.P
     ...local.options.filter((o) => !o.known && !fromLists.some((h) => h.symbol === o.symbol)),
   ]
   return { options, problem: local.problem, settled: q === text.trim() && Boolean(lists.data || lists.error || !q) }
@@ -89,7 +92,7 @@ export function SymbolSearch({ meta }: { meta: Meta }) {
       if (options.length) setActive((sel + (e.key === 'ArrowDown' ? 1 : -1) + options.length) % options.length)
     } else if (e.key === 'Enter' && options[sel]) {
       e.preventDefault()
-      if (!settled && sel === 0 && !options[0].known) setWaiting(e.shiftKey ? 'add' : 'open')
+      if (!settled && sel === 0 && !(options[0].known && isExact(options[0], text))) setWaiting(e.shiftKey ? 'add' : 'open')
       else choose(options[sel], e.shiftKey)
     }
   }

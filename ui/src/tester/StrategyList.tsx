@@ -9,24 +9,16 @@ import { api, ApiError, type ArchivedStrategy, type Grade, type Market, type Cod
 import { testSpan } from './span'
 import { Collapse, Notice, Skeleton, Term } from '../components/ui'
 import { ago, fmtPct, verdictWord } from '../lib/format'
-import { BOOK_KEY } from './BookView'
+import { batchWords, BOOK_KEY, GROUPS, KIND_LABEL } from './groups'
 import { DeleteStrategy } from './DeleteStrategy'
 import { EditStrategy } from './EditStrategy'
 import '../views/chart.css' // .wl-group, the watchlist's group header
 
-/** Stock strategies carry a trade kind: the label beside the name, and the Brief pick list the strategy feeds. */
-export const KIND_LABEL = { swing: 'Swing', intraday: 'Intraday', bagger: 'Bagger' } as const
 const KIND_ORDER = ['swing', 'intraday', 'bagger']
 const showsKind = (s: Strategy) => !!s.kind && (s.market === 'idx' || s.market === 'us')
 /** Rows of one group with the same kind sit together (stable: the server's order is kept inside a kind). */
 const byKind = (rows: Strategy[]) => [...rows].sort((a, b) =>
   (showsKind(a) ? KIND_ORDER.indexOf(a.kind!) : 9) - (showsKind(b) ? KIND_ORDER.indexOf(b.kind!) : 9))
-
-export const GROUPS: { market: Market | 'tw' | 'mixed'; label: string }[] = [
-  { market: 'idx', label: 'IDX stocks' }, { market: 'us', label: 'US stocks' }, { market: 'crypto', label: 'Crypto' },
-  { market: 'tw', label: 'Taiwan stocks' }, { market: 'mixed', label: 'Several markets' },
-  { market: 'forex', label: 'Forex' }, { market: 'commodity', label: 'Commodities' },
-]
 
 /** Deleted strategies (data/cache/strategy-trash/), shut by default; Restore puts the file and its targets back. */
 function Archive({ rows, onChanged }: { rows: ArchivedStrategy[]; onChanged: () => void }) {
@@ -131,7 +123,7 @@ export function StrategyList({ list, books, booksError, grades, selected, error,
                     const gr = gradeOf(s)
                     // the line under the name: one line, cut with an ellipsis; the tooltip keeps all of it
                     const line = `${g.market === 'ungraded' ? `${marketLabel(s.market)} · ` : ''}${s.timeframe}${s.latest ? ` · ${verdictWord(s.latest.verdict)}`
-                      : s.latest_batch ? ` · ${s.latest_batch.verdict_word ? verdictWord(s.latest_batch.verdict_word) : 'tested'} on ${s.latest_batch.universe}${s.latest_batch.gates_total ? ` · ${s.latest_batch.gates_passed}/${s.latest_batch.gates_total}` : ''}`
+                      : s.latest_batch ? ` · ${batchWords(s.latest_batch)}`
                       : ' · not tested'}`
                     const lead = `${showsKind(s) ? `${KIND_LABEL[s.kind!]} · ` : ''}${line}.`
                     return (

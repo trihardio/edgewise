@@ -146,7 +146,7 @@ def judge(s: dict[str, Any], close: float | None, mcap_idr: float | None, usd_id
              "Balance sheet": "balance sheet", "Return on equity": "return on equity"}
     def said(d: dict[str, Any]) -> str:
         if d["name"] == "Earnings quality":  # its own "why" points at the stock page's warning list
-            return "earnings quality (" + ("profit from operations, backed by cash" if d["score"] >= 4 else "see the warnings") + ")"
+            return "earnings quality (" + ("no warning" if d["score"] >= 5 else "a small concern" if d["score"] == 4 else "see the warnings") + ")"
         if d["name"] == "Balance sheet":
             return f"balance sheet ({d['score']} of 5 stress checks pass)"
         return f"{words[d['name']]} ({d['why'].split(' (')[0]})"
@@ -220,7 +220,7 @@ def read(t: str, close: float | None, mcap_idr: float | None, usd_idr: float | N
         errors.append(f"Exchange profile or calendar: {type(e).__name__}: {str(e)[:120]}")
     sector = str(((prof.get("Profiles") or [{}])[0]).get("Sektor") or "")
     out = judge(s, close, mcap_idr, usd_idr, bank=sector.strip().lower() == "keuangan",
-                dividends=prof.get("Dividen") or [], upcoming=upcoming)
+                dividends=idx_company.dividends(prof), upcoming=upcoming)
     if out is not None:
         out["errors"] = errors
         out["sources"] = [f"Yahoo Finance statements for {t}.JK"] + (["www.idx.id company profile and calendar"] if prof else [])

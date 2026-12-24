@@ -5,7 +5,7 @@
 import { useRef, useState } from 'react'
 import { api, useQuery, type Market, type QuantRange, type RangeSize } from '../api'
 import { Info, More } from '../components/ui'
-import { fmtNum } from '../lib/format'
+import { fmtNum, typedNumber } from '../lib/format'
 import { setState, useStore } from '../lib/store'
 import { BarChart, Panel, Pick, Ready, Readout, useWidth } from './charts'
 import { saved } from './format'
@@ -22,7 +22,7 @@ const MODELS: { key: ModelKey; label: string; full: string }[] = [
   { key: 'mean5', label: '5-day avg', full: '5-day average' }, { key: 'mean22', label: '22-day avg', full: '22-day average' },
   { key: 'har', label: 'Day/week/month', full: 'Day + week + month (HAR)' }, { key: 'iv', label: 'Vol index', full: 'Vol index only' },
   { key: 'har_iv', label: 'Both', full: 'Day + week + month + vol index' }]
-const num = (v: string) => { const n = Number(v.replace(/,/g, '')); return Number.isFinite(n) ? n : NaN }
+const num = (v: string) => typedNumber(v) ?? (v.trim() ? NaN : 0)
 const pctOf = (v: number) => `${fmtNum(v, v < 10 ? 2 : 1)}%`
 /** Money without decimals; from 10 million up, compact (468M), so rupiah values fit a table cell. */
 const money = (v: number) => (Math.abs(v) >= 1e7 ? v.toLocaleString('en-US', { notation: 'compact', maximumFractionDigits: 1 }) : fmtNum(v, 0))
@@ -90,20 +90,22 @@ function Table({ r }: { r: QuantRange }) {
       {s && mid && mid.qty === 0 && <p className="q-note" role="alert">{mid.qty_by_cap < mid.qty_by_risk
         ? `The ${fmtNum(s.max_position_pct, 0)}% position cap in config/risk.yaml allows ${cur}${fmtNum(s.equity * s.max_position_pct / 100, 0)}; one ${s.contract ?? 'unit'} is ${cur}${fmtNum(s.close * s.per_point, 0)} of exposure.`
         : `${cur}${fmtNum(s.risk_amount, 0)} of risk is less than one ${s.contract ?? 'unit'} at this stop (${cur}${fmtNum(mid.stop_points * s.per_point, 0)}).`}</p>}
-      <table className="table q-handles num">
-        <thead><tr>
-          <th scope="col">Range scenario</th><th scope="col">Range</th><th scope="col">Stop</th><th scope="col">Range tops stop</th>
-          <th scope="col">{spec ? `${spec.symbol} by risk` : 'Position by risk'}</th><th scope="col">Allowed</th><th scope="col">Risk</th><th scope="col">% of equity</th></tr></thead>
-        <tbody>{s ? s.rows.map((row) => (
-          <tr key={row.scenario}><th scope="row">{row.label}</th>
-            <td>{fmtNum(row.range_points, 0)} pts</td>
-            <td>{fmtNum(row.stop_points, row.stop_points < 10 ? 2 : 1)} pts · {pctOf(row.stop_pct_of_price)}</td>
-            <td>{odds(row.range_exceeds_stop)}</td>
-            <td>{size(row.qty_by_risk)}</td>
-            <td className={row.qty < row.qty_by_risk ? 'dn' : ''} title={row.qty < row.qty_by_risk ? `The ${fmtNum(s.max_position_pct, 0)}% position cap in config/risk.yaml allows ${size(row.qty_by_cap)}` : undefined}>{size(row.qty)}</td>
-            <td>{cur}{money(row.risk_amount)}</td><td>{fmtNum(row.position_pct, 1)}%</td></tr>))
-          : <tr><td colSpan={8} className="mute">{ready ? (q.error && !q.loading ? 'Not sized' : 'Sizing…') : 'Enter equity and a stop % (up to 500) to size the trade'}</td></tr>}</tbody>
-      </table>
+      <div className="q-scroll-x">
+        <table className="table q-handles num">
+          <thead><tr>
+            <th scope="col">Range scenario</th><th scope="col">Range</th><th scope="col">Stop</th><th scope="col">Range tops stop</th>
+            <th scope="col">{spec ? `${spec.symbol} by risk` : 'Position by risk'}</th><th scope="col">Allowed</th><th scope="col">Risk</th><th scope="col">% of equity</th></tr></thead>
+          <tbody>{s ? s.rows.map((row) => (
+            <tr key={row.scenario}><th scope="row">{row.label}</th>
+              <td>{fmtNum(row.range_points, 0)} pts</td>
+              <td>{fmtNum(row.stop_points, row.stop_points < 10 ? 2 : 1)} pts · {pctOf(row.stop_pct_of_price)}</td>
+              <td>{odds(row.range_exceeds_stop)}</td>
+              <td>{size(row.qty_by_risk)}</td>
+              <td className={row.qty < row.qty_by_risk ? 'dn' : ''} title={row.qty < row.qty_by_risk ? `The ${fmtNum(s.max_position_pct, 0)}% position cap in config/risk.yaml allows ${size(row.qty_by_cap)}` : undefined}>{size(row.qty)}</td>
+              <td>{cur}{money(row.risk_amount)}</td><td>{fmtNum(row.position_pct, 1)}%</td></tr>))
+            : <tr><td colSpan={8} className="mute">{ready ? (q.error && !q.loading ? 'Not sized' : 'Sizing…') : 'Enter equity and a stop % (up to 500) to size the trade'}</td></tr>}</tbody>
+        </table>
+      </div>
       <More label="How the sizes are worked out">
         <p>The stop % is your assumption, not a model output. Size = risk amount ÷ (stop points × {spec ? `${cur}${fmtNum(spec.per_point, 0)} a point` : 'value per point'}),
           rounded down, then cut to the position cap in config/risk.yaml (red). "Range tops stop" is how often the whole day's high-to-low is wider than the stop distance:

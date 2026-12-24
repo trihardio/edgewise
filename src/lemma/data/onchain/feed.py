@@ -313,6 +313,7 @@ def read_moves(root: Path, since: float) -> tuple[list[dict[str, Any]], list[dic
             elif float(it.get("seen") or 0) >= since:
                 (events if it.get("chain") == "hl" else rows).append(it)
     for r in rows:
+        eth.unlabel_zero(r)
         if r["id"] in conf:
             r["status"], r["block"] = "confirmed", conf[r["id"]]
     return rows, events

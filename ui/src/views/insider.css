@@ -49,7 +49,8 @@
 .ins-who { color: var(--text-2); font-family: var(--font-mono); font-size: var(--text-xs); }
 .ins-who.is-known { color: var(--text-1); font-family: var(--font); font-size: var(--text-sm); }
 .ins-times { font-style: normal; margin-left: 4px; color: var(--glow); font-size: var(--text-xs); }
-.ins-risk { margin-left: var(--s2); font-size: var(--text-xs); color: var(--ind-2); border: 1px solid var(--ind-2); border-radius: var(--radius); padding: 0 5px; }
+.ins-table td:last-child { white-space: normal; } /* the flag goes under the word instead of out of the panel */
+.ins-risk { display: inline-block; white-space: nowrap; font-size: var(--text-xs); color: var(--ind-2); border: 1px solid var(--ind-2); border-radius: var(--radius); padding: 0 5px; }
 .ins-table tr.is-flagged td:first-child { box-shadow: inset 2px 0 0 var(--ind-2); }
 
 /* smart money */

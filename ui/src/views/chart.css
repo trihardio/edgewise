@@ -182,6 +182,7 @@
 .ev-pick { min-width: 0; flex: 0 1 180px; }
 .ev-pad { padding: 6px var(--s4) 10px; }
 .ev-note { padding: 8px var(--s4) 0; color: var(--text-1); font-size: var(--text-sm); }
+.ev-book { display: grid; justify-items: start; gap: var(--s2); font-size: var(--text-sm); line-height: 1.5; }
 .ev-meta { padding: 6px var(--s4) 0; font-size: var(--text-xs); }
 .ev-actions {
   /* stays in view while the gates scroll under it: the primary action is never below the fold */

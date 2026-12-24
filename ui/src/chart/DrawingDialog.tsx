@@ -5,7 +5,7 @@
 import { Pencil, X } from 'lucide-react'
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { Select } from '../components/Select'
-import { priceDecimals } from '../lib/format'
+import { fmtNum, marketOf, priceDecimals, typedNumber } from '../lib/format'
 import { getState, setPlan, useStore } from '../lib/store'
 import { Dialog } from './Dialog'
 import { ColorButton, LineButton, TemplateMenu } from './DrawControls'
@@ -13,10 +13,11 @@ import {
   CAPS, ELLIOTT_DEGREES, FONT_SIZES, isElliott, isFibLike, isNote, isPattern, isPitchfork, isVolumeProfile, ruleOf, UNIT_RANGE, UNITS, type HAlign, type Style, type StyleKey, type Unit, type VAlign, type Vis, type VisRule,
 } from './drawstyle'
 import {
-  closeEditor, draw, findDrawing, POSITION, posStyle, setPosStyle, setStyle, styleKey, styleOf, updateDrawing, type Anchor, type Drawing, type EditTab,
+  closeEditor, draw, findDrawing, POSITION, positionUnits, posStyle, setPosStyle, setStyle, styleKey, styleOf, updateDrawing, type Anchor, type Drawing, type EditTab,
 } from './drawings'
 import { freePrice, logicalOfTime, timeOfLogical } from './geometry'
 import { pickImage, planText } from './input'
+import { idxTick } from './paperlayer'
 import { chartBars } from './primitive'
 import { SHAPE_LABEL } from './shapes'
 
@@ -508,7 +509,7 @@ export function VisTab({ vis, onChange }: { vis: Vis | undefined; onChange: (v: 
 
 // ── the long / short position: the trade plan draft ─────────────────────────
 
-const toNum = (v: string | undefined) => { const n = Number((v ?? '').replace(/,/g, '')); return v && v.trim() && Number.isFinite(n) && n > 0 ? n : null }
+const toNum = (v: string | undefined) => { const n = typedNumber(v); return n !== null && n > 0 ? n : null }
 
 function PositionBody({ tab }: { tab: EditTab }) {
   const sym = getState().symbol
@@ -516,13 +517,13 @@ function PositionBody({ tab }: { tab: EditTab }) {
   const side = plan?.side ?? 'long', st = posStyle(side), dir = side === 'long' ? 1 : -1
   const set = (p: Partial<Style>) => setPosStyle(side, p)
   const entry = toNum(plan?.entry), stop = toNum(plan?.stop), target = toNum(plan?.targets[0])
-  const tick = 10 ** -priceDecimals(sym, entry ?? 1)
+  const tick = marketOf(sym) === 'idx' ? idxTick(entry ?? 1) : 10 ** -priceDecimals(sym, entry ?? 1)
   const fmt = (v: number) => planText(sym, v)
   const ticks = (p: number | null) => (entry !== null && p !== null ? Math.round(Math.abs(p - entry) / tick) : 0)
   const setTarget = (p: number) => { if (p > 0) setPlan(sym, { targets: [fmt(p), ...(plan?.targets.slice(1) ?? [])] }) }
   const setStop = (p: number) => { if (p > 0) setPlan(sym, { stop: fmt(p) }) }
   const riskCash = st.riskMode === 'percent' ? (st.account * st.risk) / 100 : st.risk
-  const qty = entry !== null && stop !== null && entry !== stop ? Math.floor(Math.min(riskCash / Math.abs(entry - stop), (st.account * st.leverage) / entry) / st.lot) * st.lot : null
+  const qty = entry !== null && stop !== null && entry !== stop ? positionUnits(st, entry, stop) / (st.lot || 1) : null // the figure in the label on the chart
   const tabs: EditTab[] = ['inputs', 'style']
   const cur = tabs.includes(tab) ? tab : 'inputs'
   return (
@@ -544,7 +545,7 @@ function PositionBody({ tab }: { tab: EditTab }) {
           <h3 className="dw-sec">Stop level</h3>
           <Row label="Ticks"><NumField label="Stop ticks" step={1} value={ticks(stop)} onCommit={(v) => { if (entry !== null) setStop(entry - dir * Math.abs(v) * tick) }} /></Row>
           <Row label="Price"><NumField label="Stop price" value={stop ?? 0} onCommit={setStop} /></Row>
-          <Row label="Quantity"><output className="num">{qty === null ? '—' : qty.toLocaleString()}</output><span className="mute">risking up to {riskCash.toLocaleString()}, shown only; the plan's sizing and risk limits decide</span></Row>
+          <Row label="Quantity"><output className="num">{qty === null ? '—' : fmtNum(qty, qty >= 100 ? 0 : 3)}</output><span className="mute">risking up to {riskCash.toLocaleString()}, shown only; the plan's sizing and risk limits decide</span></Row>
         </>
       )}
       {cur === 'style' && (

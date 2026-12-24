@@ -54,10 +54,15 @@ export function closesAt(bars: Opens, other: readonly Pick<Candle, 't' | 'c'>[])
   })
 }
 
-/** When a running bar closes (unix s): a stock's daily bar with its session, its weekly bar with Friday's, any other after its whole length. */
+/** When a running bar closes (unix s): a stock's daily bar with its session, its weekly bar with Friday's, any other after its whole length,
+ *  a stock's not later than its session. */
 export function barClose(market: Market, open: number, secs: number): number {
   const tz = market === 'idx' ? 'Asia/Jakarta' : market === 'us' ? 'America/New_York' : null
-  if (!tz || secs < 86_400) return open + secs
+  if (!tz) return open + secs
+  if (secs < 86_400) {
+    const session = barClose(market, Math.floor(open / 86_400) * 86_400, 86_400)
+    return open < session ? Math.min(open + secs, session) : open + secs
+  }
   const day = Math.floor(open / 86_400), toFriday = secs > 86_400 ? (11 - ((day + 3) % 7)) % 7 : 0 // day 0 (1 Jan 1970) was a Thursday
   const noon = (day + toFriday) * 86_400 + 43_200
   return noon + (16 * 60 - localParts(tz, new Date(noon * 1000)).minutes) * 60 // both close at 16:00 (lib/sessions.ts)

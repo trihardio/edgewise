@@ -10,7 +10,7 @@ import { handChanged, handClosed, handOpened, paperChanged, usePaperBook } from 
 import { instantLevels } from '../chart/paperbook'
 import { chartHandle, toast } from '../chart/state'
 import { ForwardBot } from '../screener/ForwardBot'
-import { fmtNum, fmtPrice, fmtQty, fmtR, marketOf, PAPER_REASON, refusalText, tickerOf } from '../lib/format'
+import { fmtNum, fmtPrice, fmtQty, fmtR, marketOf, PAPER_REASON, refusalText, tickerOf, typedNumber } from '../lib/format'
 import { planFor, setPlan, setState, useStore } from '../lib/store'
 import { Info, Notice, Segmented } from './ui'
 
@@ -18,7 +18,7 @@ const SIDES = ['Long', 'Short'] as const
 const TYPES: Record<string, PaperOrderType> = { Market: 'market', Limit: 'limit', Stop: 'stop' }
 const MARGIN = ['crypto', 'forex', 'commodity'] // margin markets (portfolio/leverage.py); IDX and US are cash accounts
 const when = (t: number, tz: string) => new Date(t * 1000).toLocaleString('en-GB', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: tz })
-const num = (s: string) => { const v = Number(s.replace(/,/g, '')); return s.trim() && Number.isFinite(v) && v > 0 ? v : null }
+const num = (s: string) => { const v = typedNumber(s); return v !== null && v > 0 ? v : null }
 const money = (market: string, v: number | null) => (v === null ? '—' : (v > 0 ? '+' : '') + fmtNum(v, market === 'idx' ? 0 : 2))
 const tone = (v: number | null) => (v === null || v === 0 ? '' : v > 0 ? 'up' : 'dn')
 

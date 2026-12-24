@@ -7,6 +7,11 @@
 .ww .tile > b.ww-word { font-size: 20px; line-height: 1.3; letter-spacing: -0.01em; } /* a label, not a figure: it must fit one line */
 
 /* a numbered rail of the report's parts beside the reading column */
+.ww-writing { display: flex; flex-wrap: wrap; align-items: center; gap: 2px var(--s3); width: 100%; min-height: 32px; padding: 4px var(--s4); text-align: left; font-size: var(--text-sm); background: var(--bg); transition: background var(--fast) var(--ease), opacity 0.2s var(--ease); }
+.ww-writing:hover { background: var(--hover); }
+.ww-writing:active { background: var(--active); }
+@starting-style { .ww-writing { opacity: 0; } }
+.ww-thesis-wait { height: 120px; }
 .ww-layout { display: grid; grid-template-columns: 196px minmax(0, 1fr); gap: var(--s5); align-items: start; }
 .ww-nav { position: sticky; top: 0; display: grid; gap: var(--s2); padding-top: var(--s2); }
 .ww-nav ol { list-style: none; margin: 0; padding: 0; display: grid; }

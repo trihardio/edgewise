@@ -6,7 +6,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { request, useQuery } from '../../api'
 import { Info, More, Skeleton } from '../../components/ui'
 import { fmtNum, fmtSigned } from '../../lib/format'
-import { fxCmeOpen, localParts } from '../../lib/hours'
+import { fxCmeOpen, stockSession } from '../../lib/hours'
 import { useLiveTicks, type LiveTick } from '../../lib/livefeed'
 import { LineChart, Panel, PanelSkeletons, Pick, Ready, xAxis, type Line } from '../charts'
 import { fmtDay, fmtMonth, pct, saved } from '../format'
@@ -63,14 +63,12 @@ const p3 = (v: N) => (v === null ? '—' : v < 0.001 ? '<0.001' : fmtNum(v, 3))
 
 // ── live nowcast ────────────────────────────────────────────────────────────
 
-/** Open by the clock (hours, not holidays): a flat tick on a closed market would read as a quiet day. */
+/** Open by the clock and the holiday list: a flat tick on a closed market would read as a quiet day. */
 export function marketOpen(cal: string, now: Date): boolean {
   if (cal === 'crypto') return true
   if (cal === 'fx') return fxCmeOpen(now).fx
   if (cal === 'cme') return fxCmeOpen(now).cme
-  const { weekday, minutes } = localParts(cal === 'idx' ? 'Asia/Jakarta' : 'America/New_York', now)
-  if (weekday === 'Sat' || weekday === 'Sun') return false
-  return cal === 'idx' ? minutes >= 540 && minutes < 960 : minutes >= 570 && minutes < 960
+  return stockSession(cal === 'idx' ? 'idx' : 'us', now).open
 }
 
 interface Tick { price: number; at: number; source: LiveTick['source'] }

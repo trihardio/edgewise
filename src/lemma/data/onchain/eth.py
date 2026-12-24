@@ -50,7 +50,7 @@ def _addr(topic: str) -> str:
 
 def _row(book: Book, asset: str, txid: str, src_addr: str, dst_addr: str, amount: float, usd: float, now: float,
          block: int, log: int | None = None) -> dict[str, Any]:
-    src, dst = book.get(src_addr), book.get(dst_addr)
+    src, dst = (None if a == ZERO else book.get(a) for a in (src_addr, dst_addr))  # the USDT blacklist tags the zero address
     ex_in = amount if dst and dst.kind == "exchange" and not (src and src.owner == dst.owner) else 0.0
     ex_out = amount if src and src.kind == "exchange" and not (dst and src.owner == dst.owner) else 0.0
     kind = "mint" if src_addr == ZERO else "burn" if dst_addr == ZERO else "transfer"
@@ -59,6 +59,14 @@ def _row(book: Book, asset: str, txid: str, src_addr: str, dst_addr: str, amount
             "amount": amount, "usd": usd, "from": side(src_addr, src, 1), "to": side(dst_addr, dst, 1), "shape": kind,
             "flow": flow_of(src, dst, ex_in, ex_out), "ex_in": ex_in, "ex_out": ex_out,
             "risk": risks[0] if risks else None}
+
+
+def unlabel_zero(r: dict[str, Any]) -> None:
+    """Takes the blacklist's tag off a mint or burn saved before `_row` stopped looking the zero address up."""
+    for s in (r["from"], r["to"]):
+        if s["addr"] == ZERO and s["owner"]:
+            r["risk"] = None if r["risk"] == s["owner"] else r["risk"]
+            s["owner"] = s["kind"] = None
 
 
 def token_rows(logs: list[dict[str, Any]], book: Book, min_usd: float, now: float) -> list[dict[str, Any]]:

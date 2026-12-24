@@ -103,7 +103,7 @@ export function Composer({ title, tight, bot, avatar, value, onChange, onSend, r
   }, [focusKey])
   const spokenTo = useRef(bot.id)
   const voice = useVoice((text, now) => {
-    const all = [box.current?.value.trim(), text].filter(Boolean).join(' ')
+    const all = [value.trim(), text].filter(Boolean).join(' ')
     if (now && !running && spokenTo.current === bot.id) return onSend(all) // another bot was opened meanwhile: leave it in the box
     onChange(all)
     box.current?.focus()
@@ -121,7 +121,7 @@ export function Composer({ title, tight, bot, avatar, value, onChange, onSend, r
       <h2 className="panel-head">{title}<small>A question you pick lands in the box first, so you can change it.</small></h2>
       <div className="ask-box">
         <Face id={bot.id} avatar={avatar} />
-        <textarea ref={box} rows={1} value={value} aria-label={`Your question for ${bot.name}`} aria-describedby="ak-cost" placeholder="Type your question"
+        <textarea ref={box} rows={1} {...voice.box(value)} aria-label={`Your question for ${bot.name}`} aria-describedby="ak-cost" placeholder="Type your question"
           onChange={(e) => onChange(e.target.value)}
           onKeyDown={(e) => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); submit() } }} />
         <MicButton voice={voice} />

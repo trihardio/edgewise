@@ -6385,3 +6385,52 @@ improve on those visualizations because right now they look like terrible".
 - **New Mac and Windows downloads** are built from the commit that holds this entry, under the tag `v2026.12.25`.
 - **Deleted from GitHub at 02:57:** the downloads `v2026.12.16`, `v2026.12.23`, `v2026.12.23.1`, `v2026.12.23.2` and `v2026.12.24`, because some notes in them held the Mac account name. This cannot be undone. Their tags stay: the
   code behind them no longer holds the name (searched, 0 files each). `v2026.12.24.1` and the app's own updates were not touched. Links to the deleted downloads in older entries no longer open.
+
+## D-249 · The week's thesis writes itself, the mic hears tickers and shows the words live, and the neural core moves (2026-12-25)
+- **Asked:** Rassam: the World week's written part "is not made, so I want that to be automatically made when the user goes to the brief and or when pressing the rebuild button", with
+  a loading animation; every mic in the app is "garbage" (ALII came out as LTE), leaves out the space after a dot, and should show the words as he talks and a mic icon while he talks; and
+  an animation for the Insider's neural core.
+- **Thesis:** opening World week starts the World Desk when the newest finished week has none; Rebuild writes it again. **A new exception to "no AI at runtime"**, at his word. One run at a
+  time, also with two windows open. A run that failed or was stopped waits for "Try again"; one cut off by closing the app starts over. Older weeks get none: the desk would already know
+  what came next. A note without `source: claude` is never replaced, and a rewrite keeps "Calls to score next week" word for word, so calls cannot be changed after the fact.
+- **Measured, first real run of this bot through the app:** 12 minutes, about $4.70 at list prices (his plan covers it), 10 agents. It wrote [[2026-W51 World week]], and says in it that it was written late.
+- **Mic:** the missing space came from the library, which strips every sentence. Tickers: about forty likely ones (on screen, asked about lately, the biggest) go along as hints, and a recording
+  with a word that resembles a listed ticker is read a second time with those as hints. On 44 tickers in four synthetic voices: 30 right before, 40 now; none made up in 32 ordinary sentences.
+  A model three times the size got 32 and took four times as long, so the small one stays and nobody downloads anything new.
+- **While he talks:** the words stand in the box in grey, new about every 0.8 seconds, and are read once more at the end. The mic lights up with three bars that follow the voice. Same code for Pip, the Desk, Today and Plan.
+- **Waiting:** Rebuild on the three briefs shows a person at work above the old numbers. The thesis shows the Desk's live picture, with a line at the top of the page.
+- **Not checked:** his own voice and microphone, the installed desktop app, Windows.
+
+## D-250 · Every strategy in a drop-down with a search box, a picture while the scan runs, and the faults a hunt through every screen found (2026-12-25)
+- **Asked:** Rassam: "fix the 56 seconds thing in the desk history", "fix all the other bugs", search in the Tester's strategy drop-down, "make sure all of these strategies are listed in
+  the drop-down for all of them", and a picture while the Screener bot's scan loads.
+- **Run times:** the Desk history showed the seconds of the bot's last piece of work, not of the run (56 seconds for a run of 12 minutes). It shows the real time now, for old runs too where the file still tells it.
+- **Drop-downs:** Backtest, IDX, NASDAQ, Crypto and Build list all 112 strategies: 44 rule files and 68 written in code. Typing searches. One that a tab cannot run opens the tab that can; one written in code opens its own page.
+- **Scan:** the Screener's person works beside a wall of real price lines, with a bar that shows the true share done.
+- **D-249, corrected:** Rebuild on "This week so far" does not write the thesis again; only Rebuild on a finished week does. "Try again" starts a run but never replaces a thesis. A review of that work found nine faults, all fixed.
+- **Found by a hunt through every screen, all fixed:**
+  - **Market hours knew no holidays.** On 24 December the app called the IDX open. The closed days of the IDX (to the end of 2027) and the NYSE (to the end of 2028, with its early closes) are in `ui/src/lib/hours.ts`,
+    from NYSE's own page and the IDX's announcements as the news printed them (three sites agree on 2027, and the dates add up to its 241 trading days); forex and CME rest on Christmas and New Year's Day, CME on Good Friday too. CME's shorter days around other holidays are not in it.
+  - Enter pressed quickly in a symbol box picked the stock of the letters before. It waits for the right list.
+  - 36 of the 44 rule strategies said "not tested yet" although they were tested on many stocks or coins. They show that test and open it.
+  - Today's IHSG chance was the morning reading, also before New York had closed. It follows the Brief now.
+  - A stock that has not traded for weeks showed a Python error as its price. It shows its last price, with the day. A closed market says from which day its price is, instead of "last update" with the present time.
+  - Opening a setup in the scan popup scrolled the popup's own head away, and on a small window the buttons covered Stop and Target.
+  - Quant's position-size table ran into the chart beside it.
+  - New and destroyed stablecoins were marked "Flagged wallet": the empty address stands in the list of frozen Tether wallets. The label itself was cut off at the edge of the panel.
+  - The largest holder of a stock could be "the public", and a list that covers half the shares was read as complete.
+  - A bank failed a cash check that means nothing for a bank, and a stock with cash far under its profit read "no stress check failed".
+  - A dividend still to come stood in the past ones, some under the exchange's raw codes. Ex-date, record date and payment day are in English now, with the amount where the exchange gives it.
+    BMRI's corrected December dividend stood in the exchange's list twice, so its dividend yield counted it twice.
+  - "Last update at" on a live price was the time of asking; it is the time the server read the price, up to a minute earlier.
+- **A second hunt (Plan, Chart, Atlas, Desk, Tester) and a second review, asked for with the release, all fixed:**
+  - **Plan said "5 contracts" of gold where it meant 5 ounces**, a hundredth of that. It says ounces, barrels or pounds now, and what one contract holds. For USDJPY, and goods priced in cents, it says the value in
+    dollars: the quantity there never was a number of dollars, while the value, the loss and the profit were right. `risk.plan` and the paper accounts are unchanged, because they multiply that same quantity by price moves.
+  - **A decimal comma multiplied the price**: `0,5` was read as 5. A comma now groups thousands or is the decimal sign, and anything unclear is no number. One reader (`typedNumber`) for all ten places.
+  - **Bar replay showed the future** after a switch to a longer timeframe: the day's bar with the high of the evening after. Replay now keeps only bars that had closed.
+  - Plan accepted IDX prices the exchange does not take, and the position tool made them. The tool snaps to the price steps, and Plan checks them.
+  - The toolbar of a selected drawing stretched over the chart and took its clicks.
+  - Plan named the position cap as the reason for a size the risk budget had set. The position tool showed two different quantities. The Desk history showed "7m 60s", and its day headings were see-through.
+  - Esc did nothing on the Atlas after following a link. ETHUSDT opened the watchlist's ETHUSDT.P; a symbol of exactly the typed name comes first now.
+- **Later:** the IDX's closed days of 2028 are announced around September 2027 and must be added then.
+- **Not checked:** the installed desktop app and Windows; most drawing tools, chart templates, layouts and alerts. Stock analyses saved before today keep the old words until they are refreshed.

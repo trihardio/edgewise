@@ -9,7 +9,7 @@ import { api, useQuery, type Meta, type Quote, type SymbolDetailsData } from '..
 import { marketOpen, useNow } from '../chart/clock'
 import { addSymbol, venueOf } from '../chart/state'
 import { changedFrom, fmtBig, performance, seasonals, technicals, volumeVsAvg } from '../lib/details'
-import { ago, fmtClock, fmtPct, fmtPrice, fmtSigned, marketOf, priceDecimals, tickerOf, tone } from '../lib/format'
+import { ago, fmtClock, fmtDate, fmtPct, fmtPrice, fmtSigned, marketOf, priceDecimals, tickerOf, tone } from '../lib/format'
 import { handOff } from '../lib/handoff'
 import { setState } from '../lib/store'
 import { EpsChart, Gauge, PerfTiles, SeasonalChart } from './DetailsCharts'
@@ -81,11 +81,6 @@ export function SymbolDetails({ meta, symbol, quote, listed }: { meta: Meta; sym
   const news = useQuery('sd-news:' + symbol, () => api.newsLatest(symbol), 300_000)
   const d: SymbolDetailsData | undefined = det.data
   const bars = daily.data?.symbol === symbol ? daily.data.candles : undefined
-
-  // when the quote last came in: TradingView's "Last update at"
-  const [updated, setUpdated] = useState<Date | null>(null)
-  useEffect(() => { if (q.data) setUpdated(new Date()) }, [q.data])
-  useEffect(() => setUpdated(null), [symbol])
 
   const perf = useMemo(() => (bars ? performance(bars) : null), [bars])
   const seasons = useMemo(() => (bars ? seasonals(bars) : []), [bars])
@@ -217,7 +212,7 @@ export function SymbolDetails({ meta, symbol, quote, listed }: { meta: Meta; sym
           </>
         )}
         <p className="sd-open"><i className="dot" data-on={open} aria-hidden="true" />Market {open ? 'open' : 'closed'}
-          {updated && <span className="mute">· Last update at {fmtClock(meta.display_timezone, updated)}</span>}</p>
+          {live?.t ? <span className="mute">· {open && live.fetched && live.fetched - live.t < 86_400 ? `Last update at ${fmtClock(meta.display_timezone, new Date(live.fetched * 1000))}` : `Last price from ${fmtDate(live.t, 'UTC')}`}</span> : null}</p>
       </div>
 
       {d?.avoid && <DoNotHold d={d.avoid} />}

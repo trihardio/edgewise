@@ -1,16 +1,16 @@
 // IDX stocks / NASDAQ stocks / Crypto coins: one strategy over many stocks or coins of one market (the companies, not
 // the IHSG or Nasdaq index), as a swing test on daily bars or an intraday test on hourly bars; a coin runs on its
 // strategy's own bars. Each symbol is its own backtest with its market's costs; the table ranks them and the tiles pool
-// them. Each tab offers only its own market's strategies.
+// them. The drop-down lists every strategy, this market's first; picking another market's opens that market's tab.
 // No AI: plain backtests.
 import { Play } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { api, ApiError, useQuery, type BatchJob, type BatchListRow, type BatchMode, type BatchRow, type Strategy } from '../api'
-import { Select } from '../components/Select'
 import { Collapse, Info, Notice, Stat, Term } from '../components/ui'
 import { fmtDate, fmtNum, fmtSigned, tickerOf, tone, verdictWord } from '../lib/format'
 import { HEADLINE, BatchDetail } from './BatchDetail'
 import { getJobs, setJobs, useJob, useJobs, type StockMarket } from './jobs'
+import { StrategySelect } from './StrategySelect'
 
 const MARKETS: Record<StockMarket, { name: string; where: string; unit: 'stocks' | 'coins'; universes: [id: string, label: string][]; label: string; prefix: string; example: string; rules: string }> = {
   idx: {
@@ -186,13 +186,12 @@ function History({ rows, spec, market, current, tz }: { rows: BatchListRow[]; sp
   )
 }
 
-export function StocksPanel({ market, strategies, selected, tz, onOpen }: {
-  market: StockMarket; strategies: Strategy[] | undefined; selected: Strategy | undefined; tz: string; onOpen: (id: string) => void
+export function StocksPanel({ market, strategies, selected, onPick, tz, onOpen }: {
+  market: StockMarket; strategies: Strategy[] | undefined; selected: Strategy | undefined; onPick: (value: string) => void; tz: string; onOpen: (id: string) => void
 }) {
   const m = MARKETS[market]
   const batch = useJobs().batch[market] ?? null
   const own = strategies?.filter((s) => s.market === market)
-  const [spec, setSpec] = useState<string | null>(null)
   const [mode, setMode] = useState<BatchMode>('swing')
   const [universe, setUniverse] = useState<string>(m.universes[0][0])
   const [filter, setFilter] = useState<'clean' | 'none'>('clean')
@@ -207,7 +206,7 @@ export function StocksPanel({ market, strategies, selected, tz, onOpen }: {
   const mine = (recent.data?.jobs ?? []).filter((j) => (j.market ?? 'idx') === market)  // runs saved before NASDAQ were IDX
   const finished = !!job.data && job.data.status !== 'running'
   useEffect(() => { if (finished) refreshRecent.current() }, [finished, batch])
-  const path = spec ?? (selected?.market === market ? selected.path : own?.[0]?.path) ?? ''
+  const path = (selected?.market === market ? selected.path : own?.[0]?.path) ?? ''
   // the test mode follows the strategy's label (swing, intraday, bagger); it can still be changed by hand
   const kindOfPath = strategies?.find((s) => s.path === path)?.kind
   useEffect(() => { if (kindOfPath) setMode(market === 'crypto' && !CRYPTO_NOTES[kindOfPath] ? 'swing' : kindOfPath) }, [path, kindOfPath, market])
@@ -232,9 +231,7 @@ export function StocksPanel({ market, strategies, selected, tz, onOpen }: {
       <form className="ts-idx-form" onSubmit={(e) => { e.preventDefault(); run() }} aria-label={`Backtest across ${m.name} stocks`}>
         <label className="field ts-idx-strat">
           <span>Strategy</span>
-          <Select aria-label="Strategy" value={path} disabled={!own?.length || running} onChange={setSpec}
-            placeholder={own ? `No ${m.name} strategies yet` : 'Loading strategies'}
-            options={(own ?? []).map((s) => ({ value: s.path, label: s.name, hint: s.timeframe }))} />
+          <StrategySelect value={path} strategies={strategies} first={market} disabled={running} onChange={onPick} placeholder={`No ${m.name} strategy can be tested yet`} />
         </label>
         <fieldset className="ts-seg" disabled={running}>
           <legend>Setup</legend>

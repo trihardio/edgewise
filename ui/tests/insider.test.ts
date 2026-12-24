@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import type { OnchainMove, OnchainSide, OnchainSource } from '../src/api.ts'
-import { bez, slot, slotCss, strands } from '../src/insider/core.ts'
+import { bez, slot, slotCss, strands, sway } from '../src/insider/core.ts'
 import { ago, flowWord, short, sourceLine, txUrl, usd, who } from '../src/insider/format.ts'
 
 const side = (o: Partial<OnchainSide> = {}): OnchainSide => ({ addr: 'bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh', owner: null, kind: null, learned: false, n: 1, times: 1, ...o })
@@ -57,4 +57,10 @@ test('neural core: strings grow with events and flatten, slots span the box, the
   assert.equal(slotCss(2, 5), 'calc(28px + 2 * (100% - 56px) / 4)')
   assert.equal(bez(0, 1, 2, 3, 4), 1)
   assert.equal(bez(1, 1, 2, 3, 4), 4)
+})
+
+test('strings lean both ways, never past the limit, and neighbours lean nearly alike', () => {
+  const leans = Array.from({ length: 400 }, (_, i) => sway(i / 4, i % 60, i % 15))
+  assert.ok(Math.max(...leans) > 0.5 && Math.min(...leans) < -0.5 && leans.every((x) => Math.abs(x) <= 1))
+  assert.ok(Math.abs(sway(3, 7, 2) - sway(3, 8, 2)) < 0.2)
 })

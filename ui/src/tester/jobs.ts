@@ -34,3 +34,8 @@ export function setJobs(patch: Partial<Jobs>) {
 }
 export const useJobs = () => useSyncExternalStore((l) => { listeners.add(l); return () => listeners.delete(l) }, () => jobs)
 export const getJobs = () => jobs
+/** Opens a finished run over many stocks or coins in the tab of its market. */
+export const openBatch = (r: { market?: string; job_id: string }) => {
+  const tab = r.market === 'us' || r.market === 'crypto' ? r.market : 'idx'
+  setJobs({ tab, batch: { ...jobs.batch, [tab]: r.job_id } })
+}

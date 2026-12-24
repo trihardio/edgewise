@@ -24,6 +24,7 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, datetime, timedelta
 from typing import Any
+from zoneinfo import ZoneInfo
 
 import pandas as pd
 
@@ -116,20 +117,36 @@ def ownership(d: dict[str, Any], listed: float | None) -> dict[str, Any] | None:
              "Saham Treasury": "Treasury shares", "Direksi": "Director", "Komisaris": "Commissioner"}
     rows.sort(key=lambda x: -(x.get("Persentase") or 0))
     ctrl = [x for x in rows if x.get("Pengendali")]
-    big = [x for x in rows if x.get("Kategori") == "Lebih dari 5%"]
+    # the public groups and the company's own treasury shares are rows too, but not holders
+    big = [x for x in rows if (x.get("Persentase") or 0) >= 5
+           and not str(x.get("Kategori") or "").startswith(("Masyarakat", "Saham Treasury"))]
     pub = sum(x.get("Persentase") or 0 for x in rows if str(x.get("Kategori") or "").startswith("Masyarakat"))
     cp = sum(x.get("Persentase") or 0 for x in ctrl)
     flags = []
     if cp >= 50:
         flags.append(f"The controlling holder has {cp:.2f}%: minority holders cannot outvote it at a general meeting.")
     total = sum(x.get("Jumlah") or 0 for x in rows)
+    named = sum(x.get("Persentase") or 0 for x in rows)
+    if (total < 0.95 * listed) if listed else named < 95:
+        gap = ("The exchange's list is incomplete: it covers " + (f"{_big(total)} of {_big(listed)} listed shares" if listed else f"{named:.0f}% of the shares")
+               + ", so large holders may be missing.")
+        head = (f"{ctrl[0]['Nama']} controls {cp:.2f}%; the" if ctrl else "The") + f" public holds {pub:.2f}%. {gap}"
+    else:
+        gap = ""
+        head = ((f"{ctrl[0]['Nama']} controls {cp:.2f}%" if ctrl else "No controlling holder is named")
+                + f"; {len(big)} holder{'s' if len(big) != 1 else ''} above 5%; the public holds {pub:.2f}%.")
+    if ctrl:
+        top = {"label": "Controlling holder", "value": f"{cp:.2f}%", "note": ctrl[0]["Nama"]}
+    elif big:
+        top = {"label": "Largest holder named" if gap else "Largest holder", "value": f"{big[0]['Persentase']:.2f}%",
+               "note": f"{big[0].get('Nama')} (the exchange names no controller)"}
+    else:
+        top = {"label": "Largest holder", "value": "Not known" if gap else "Under 5%",
+               "note": "the exchange's list is incomplete" if gap else "the exchange names no holder above 5%"}
     return {
-        "headline": (f"{ctrl[0]['Nama']} controls {cp:.2f}%" if ctrl else "No controlling holder is named")
-                    + f"; {len(big)} holder{'s' if len(big) != 1 else ''} above 5%; the public holds {pub:.2f}%.",
+        "headline": head,
         "flags": flags,
-        "tiles": [{"label": "Controlling holder", "value": f"{cp:.2f}%", "note": ctrl[0]["Nama"]} if ctrl else
-                  {"label": "Largest holder", "value": f"{rows[0].get('Persentase') or 0:.2f}%",
-                   "note": f"{rows[0].get('Nama')} (the exchange names no controller)"},
+        "tiles": [top,
                   {"label": "Public", "value": f"{pub:.2f}%", "note": "holders under 5%, as the exchange groups them"},
                   {"label": "Listed shares", "value": _big(listed), "note": f"profile rows add up to {_big(total)}"}],
         "tables": [{"title": "Shareholders", "note": "the exchange's company profile",
@@ -144,19 +161,42 @@ def ownership(d: dict[str, Any], listed: float | None) -> dict[str, Any] | None:
 
 
 # ── corporate actions ─────────────────────────────────────────────────────────────────────────────
+DIVIDENDS = {"dt": "Cash dividend", "dti": "Interim cash dividend", "Tunai Final": "Final cash dividend",
+             "Jadwal Aksi Korporasi Dividen Tunai Interim": "Interim cash dividend"}
+# the exchange calendar's dividend days: its words, ours, the field of the dividend row with that date
+DIV_DAYS = (("tanggal ex", "Dividend ex-date: bought from this day on, the share comes without it", "TanggalExRegulerDanNegosiasi"),
+            ("tanggal dps", "Dividend record date: the owners of this day are paid", "TanggalDPS"),
+            ("tanggal pembayaran", "Dividend payment day", "TanggalPembayaran"))
+
+
 def _kind(title: str) -> str | None:
     t = title.lower()
     return next((k for k, words in KINDS.items() if any(w in t for w in words)), None)
 
 
-def actions(t: str, d: dict[str, Any], today: datetime) -> dict[str, Any]:
-    hist: list[dict[str, Any]] = []
+def dividends(d: dict[str, Any]) -> list[dict[str, Any]]:
+    """The profile's dividends, each once: a corrected notice puts the same row in twice (BMRI, December 2026)."""
+    out: list[dict[str, Any]] = []
     for x in d.get("Dividen") or []:
+        if x not in out:
+            out.append(x)
+    return out
+
+
+def actions(t: str, d: dict[str, Any], today: datetime) -> dict[str, Any]:
+    today = today.astimezone(ZoneInfo("Asia/Jakarta"))
+    day0 = today.strftime("%Y-%m-%d")
+    hist: list[dict[str, Any]] = []
+    upcoming: list[dict[str, Any]] = []
+    divs = dividends(d)
+    for x in divs:
         per, tot = x.get("CashDividenPerSaham") or 0, x.get("CashDividenTotal") or 0
-        hist.append({"date": _date(x.get("TanggalCum")) or "", "kind": "Dividend",
-                     "title": f"{x.get('Jenis') or 'Dividend'}, book year {x.get('TahunBuku')}",
-                     "note": f"ex-date {_date(x.get('TanggalExRegulerDanNegosiasi')) or 'n/a'}, paid {_date(x.get('TanggalPembayaran')) or 'n/a'}",
-                     "value": f"Rp{per:,.2f} a share" if per else _big(tot, "Rp") + " in total" if tot else None})
+        cum, pay = _date(x.get("TanggalCum")) or "", _date(x.get("TanggalPembayaran"))
+        (upcoming if cum >= day0 else hist).append(
+            {"date": cum, "kind": "Dividend",
+             "title": f"{DIVIDENDS.get(x.get('Jenis'), x.get('Jenis') or 'Dividend')}, book year {x.get('TahunBuku')} (cum date)",
+             "note": f"ex-date {_date(x.get('TanggalExRegulerDanNegosiasi')) or 'n/a'}, {'pays' if (pay or '') >= day0 else 'paid'} {pay or 'n/a'}",
+             "value": f"Rp{per:,.2f} a share" if per else _big(tot, "Rp") + " in total" if tot else None})
     since = (today - timedelta(days=365)).strftime("%Y%m%d")
     q = urllib.parse.urlencode({"kodeEmiten": t, "emitenType": "*", "indexFrom": 0, "pageSize": 200, "dateFrom": since,
                                 "dateTo": today.strftime("%Y%m%d"), "lang": "id", "keyword": ""})
@@ -167,14 +207,23 @@ def actions(t: str, d: dict[str, Any], today: datetime) -> dict[str, Any]:
         k = _kind(title)
         if k:
             hist.append({"date": _date(a.get("TglPengumuman")) or "", "kind": k, "title": title, "note": "disclosure"})
-    upcoming: list[dict[str, Any]] = []
+    cum_dates = {_date(x.get("TanggalCum")) for x in divs}
     for m in (today, (today.replace(day=1) + timedelta(days=32)).replace(day=1)):
         cq = urllib.parse.urlencode({"start": 0, "length": 9999, "range": "m", "date": m.strftime("%Y%m%d"), "code": t, "lang": "id", "search": ""})
         cal = _get(f"Home/GetCalendar?{cq}", f"cal-{t}-{m:%Y%m}", 6 * 3600)
         for x in cal.get("Results") or []:
             desc, day = " ".join(str(x.get("description") or "").split()), _date(x.get("start")) or ""
-            row = {"date": day, "kind": _kind(desc) or str(x.get("Jenis") or "Event"), "title": desc, "note": "exchange calendar"}
-            (upcoming if day >= today.strftime("%Y-%m-%d") else hist).append(row)
+            if day in cum_dates and "tanggal cum" in desc.lower():
+                continue  # the same event as the dividend row above, without its amount
+            kind = _kind(desc) or ("Bond maturity" if x.get("Jenis") == "obligasiJatuhTempo" else "Event")
+            row = {"date": day, "kind": kind, "title": desc, "note": "exchange calendar"}
+            step = next((s for s in DIV_DAYS if s[0] in desc.lower()), None) if "dividen" in desc.lower() else None  # a split has an ex-date too
+            if step:
+                per = next((v for x in divs if _date(x.get(step[2])) == day and (v := x.get("CashDividenPerSaham"))), None)
+                row |= {"kind": "Dividend", "title": step[1], "value": f"Rp{per:,.2f} a share" if per else None}
+            to = upcoming if day >= day0 else hist
+            if row not in to:
+                to.append(row)
     hist.sort(key=lambda r: r["date"], reverse=True)
     upcoming.sort(key=lambda r: r["date"])
     kinds = [k for k in KINDS if any(r["kind"] == k for r in hist + upcoming)]

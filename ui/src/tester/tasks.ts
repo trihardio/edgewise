@@ -54,6 +54,12 @@ export function reworkTask(s: Strategy, save: SaveMode, runs: RunRef[], request 
     + (ask ? ` Request: ${ask}` : '')
 }
 
+/** The Build panel, starting from a paper strategy that is code: the Lab writes a new rule file from its idea. */
+export const codedTask = (b: { rule: string; name: string; what: string; warning: string }, request = '', name = '') =>
+  `Build a strategy: a new rule file${name.trim() ? ` named "${dashSymbols(name.trim())}"` : ''} from the idea of the paper strategy "${b.name}", which is code (rule ${b.rule} in config/paper_books.yaml; leave that `
+  + `code and its account alone). What it does: ${dashSymbols(b.what)} Known weakness: ${dashSymbols(b.warning)} If a rule file cannot say it (docs/strategy-dsl.md), build the nearest one that can and say what is left out.`
+  + (request.trim() ? ` Request: ${dashSymbols(request.trim())}` : '')
+
 /** From the forward-test brief (agents/strategy-lab/prompt.md → IMPROVE). The Lab takes its symbol and timeframe from the
  *  result it is given, so this is the brief's backtest on the traded market, never the file's newest result: that one can
  *  be another market's (a crypto strategy whose last run was SPY). A 12-hex id is a batch, anything else one backtest. */

@@ -33,6 +33,7 @@ five seconds what the screen is for. Explain mode carries the second half. Rassa
    analysis, `desk/Theatre.tsx` for a bot at work (D-231; the page crawler is `desk/pageScene.ts`), where every name shown is a real site, note or helper of that run.
    **The people** (`src/cabin/`, D-237): the Desk's bots are low-polygon figures in a log cabin (`desk/Room.tsx`), drawn small at eight frames a second and
    never smoothed. What they do is what the run does (`cabin/moves.ts`, one move for each kind of step). The screen on the cabin wall shows real bars.
+   The Insider's neural core breathes and sends sparks from desk to asset (D-249): its ends and its number of strings are the data and stay put.
    A wait over about two seconds shows one of them at work (`components/BotWait.tsx`); a shorter one stays a Skeleton. The red block slides between screens (`lib/motion.ts`).
    Menus grow from their trigger, things leave faster than they arrive, reduced motion is respected.
 10. **Text never sits on the moving picture** without solid ground under it.

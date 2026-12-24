@@ -113,7 +113,7 @@ function Sessions({ tz, now }: { tz: string; now: Date }) {
               <small>{MARKET_INFO[s.label]?.join(' · ')}</small>
             </div>
           ))}
-          <small className="sess-foot">Regular weekday hours. Holidays and the IDX lunch break are not accounted for.</small>
+          <small className="sess-foot">Regular hours, exchange holidays included. The IDX lunch break counts as open, and CME can close early around a holiday.</small>
         </div>
       )}
     </>

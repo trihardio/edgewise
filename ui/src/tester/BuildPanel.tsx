@@ -4,13 +4,13 @@
 import { Hammer } from 'lucide-react'
 import { useMemo, useRef, useState } from 'react'
 import { api, useQuery, type Bot, type Strategy } from '../api'
-import { Select } from '../components/Select'
 import { Collapse, Info } from '../components/ui'
 import { startRun, useTagged } from '../desk/runs'
 import { verdictWord } from '../lib/format'
 import { BotRun } from './BotRun'
-import { GROUPS, KIND_LABEL } from './StrategyList'
-import { BUILD_BOT, FORECAST, buildTask, nextVersion, reworkTask, type RunRef, type SaveMode } from './tasks'
+import { BOOK_KEY } from './groups'
+import { StrategySelect } from './StrategySelect'
+import { BUILD_BOT, FORECAST, buildTask, codedTask, nextVersion, reworkTask, type RunRef, type SaveMode } from './tasks'
 
 const EXAMPLES = [
   'Build me a strategy using ICT with a high win rate on BTC in a lower time frame',
@@ -37,16 +37,10 @@ export function BuildPanel({ bots, strategies, onChanged }: {
   const batches = useQuery('batches', api.batchJobs)
   const bot = bots?.find((b) => b.id === BUILD_BOT)
   const base = strategies?.find((s) => s.path === from)
+  const book = useQuery('paper-books', api.paperBooks).data?.books.find((b) => BOOK_KEY + b.rule === from) // code: only its idea can be built on
   const lastBase = useRef<Strategy | undefined>(undefined)
   if (base) lastBase.current = base
   const shownBase = base ?? lastBase.current // the "from a strategy" steps keep their words while they fold shut
-
-  const options = useMemo(() => [
-    { value: '', label: 'Nothing: describe a new strategy' },
-    ...GROUPS.flatMap((g) => (strategies ?? []).filter((s) => s.market === g.market)
-      .map((s) => ({ value: s.path, label: s.name, group: g.label,
-        hint: s.kind && (s.market === 'idx' || s.market === 'us') ? `${KIND_LABEL[s.kind]} · ${s.timeframe}` : s.timeframe }))),
-  ], [strategies])
 
   // every saved run of the picked file, newest first: single backtests and stock batches
   const runs = useMemo<RunRow[]>(() => {
@@ -69,14 +63,14 @@ export function BuildPanel({ bots, strategies, onChanged }: {
 
   const picked = ticked ?? runs.slice(0, 1).map((r) => r.id)
   const chosen = runs.filter((r) => picked.includes(r.id))
-  const tooShort = !base && text.trim().length < 12
+  const tooShort = !base && !book && text.trim().length < 12
   const toggle = (id: string) => setTicked(picked.includes(id) ? picked.filter((x) => x !== id) : [...picked, id])
   const nextV = shownBase ? nextVersion(shownBase.path, (strategies ?? []).map((s) => s.path)) : 2
 
   function go() {
     setConfirm(false); setError(null)
     if (!bot) { setError(`The ${BUILD_BOT} bot is not in agents/. Reload the screen.`); return }
-    startRun(bot, base ? reworkTask(base, save, chosen, text, name) : buildTask(text), 'build')
+    startRun(bot, base ? reworkTask(base, save, chosen, text, name) : book ? codedTask(book, text) : buildTask(text), 'build')
   }
 
   return (
@@ -85,8 +79,7 @@ export function BuildPanel({ bots, strategies, onChanged }: {
         <div className="ts-step">
         <label className="field">
           <span>Start from</span>
-          <Select aria-label="Start from a strategy" value={from} options={options}
-            placeholder={strategies ? 'Nothing: describe a new strategy' : 'Loading strategies'}
+          <StrategySelect label="Start from a strategy" none="Nothing: describe a new strategy" value={from} strategies={strategies}
             onChange={(v) => { setFrom(v); setTicked(null); setConfirm(false) }} />
         </label>
         </div>
@@ -141,14 +134,16 @@ export function BuildPanel({ bots, strategies, onChanged }: {
 
         <div className="ts-step">
         <label className="field">
-          <span>{base ? 'What to change (optional)' : 'Describe the strategy'}</span>
+          <span>{base || book ? 'What to change (optional)' : 'Describe the strategy'}</span>
           <textarea className="input" rows={4} value={text}
             placeholder={base ? 'Leave empty to let the Lab fix what the ticked runs show is failing…'
+              : book ? 'Leave empty to stay as close to the original as a rule file can…'
               : 'Market, timeframe, the idea, and what matters to you (win rate, R:R, holding time)…'}
             onChange={(e) => { setText(e.target.value); setConfirm(false) }} />
         </label>
         </div>
-        <Collapse open={!base}>
+        {book && <div className="ts-step-sub"><p className="mute ts-note">{book.name} is written in code, so it stays as it is. The Lab writes a new rule file from its idea and says what a rule file cannot do.</p></div>}
+        <Collapse open={!base && !book}>
           <div className="ts-chips ts-step-sub" aria-label="Examples">
             {EXAMPLES.map((x) => <button key={x} type="button" className="ts-chip" onClick={() => { setText(x); setConfirm(false) }}>{x}</button>)}
           </div>
@@ -157,7 +152,7 @@ export function BuildPanel({ bots, strategies, onChanged }: {
           <div className="ts-step ts-step-sub ts-build-act">
             <button type="submit" className="btn btn-primary ts-build-go" disabled={tooShort}>
               <Hammer size={14} strokeWidth={1.6} aria-hidden="true" />
-              {base ? (save === 'replace' ? `Build v${nextV} with the Strategy Lab` : 'Build a new strategy from it') : 'Build with the Strategy Lab'}
+              {base ? (save === 'replace' ? `Build v${nextV} with the Strategy Lab` : 'Build a new strategy from it') : book ? 'Build a rule file from it' : 'Build with the Strategy Lab'}
             </button>
             <Info label="Where the result appears">The new or replaced strategy appears in the list on the left when the Strategy Lab finishes, with its backtests saved.</Info>
           </div>

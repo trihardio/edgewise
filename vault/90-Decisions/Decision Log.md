@@ -6432,5 +6432,14 @@ improve on those visualizations because right now they look like terrible".
   - The toolbar of a selected drawing stretched over the chart and took its clicks.
   - Plan named the position cap as the reason for a size the risk budget had set. The position tool showed two different quantities. The Desk history showed "7m 60s", and its day headings were see-through.
   - Esc did nothing on the Atlas after following a link. ETHUSDT opened the watchlist's ETHUSDT.P; a symbol of exactly the typed name comes first now.
+- **Fixed after the first release, same day:** bar replay did not start when the press for its start bar landed on a drawn line, because the drawing took the
+  press. While replay waits for its start bar, every press now belongs to the chart, also with a drawing tool chosen (`ui/tests/replaypress.test.ts`).
 - **Later:** the IDX's closed days of 2028 are announced around September 2027 and must be added then.
 - **Not checked:** the installed desktop app and Windows; most drawing tools, chart templates, layouts and alerts. Stock analyses saved before today keep the old words until they are refreshed.
+
+## D-251 · Six habits every strategy round starts from (2026-12-25)
+- **Asked:** Rassam, after the map of future rounds: "yes, add the six habits to the round skill".
+- **Decision:** the `round` skill opens with them: judge a strategy by what it adds to the whole account, work on costs before new ideas, replay the paper days first, write the pass and drop rules of a paper
+  account in advance, check shared data before the labs start, average all versions by default. Each round copies them into its `BRIEF.md`, because the labs do not read the skill.
+- **Why:** round 22 checked 16 new books against the whole portfolio and only 2 added anything. The numbers behind each habit are in [[2026-12-25 Map of the next rounds]].
+- **Not a limit:** they are defaults, so D-221 stands: no caps on ideas, versions or parameters. The themes for rounds 23 to 26 are still a proposal.

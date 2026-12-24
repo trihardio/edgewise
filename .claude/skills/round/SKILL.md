@@ -5,6 +5,16 @@ description: Run the next strategy round for Lemma. Use when Rassam says "do ano
 
 A round looks for strategies that earn after costs, across many labs at once. `CLAUDE.md` holds the ground rules.
 
+**Six habits for every round** (Rassam, 2026-12-25, D-251). Defaults that steer the work, not bars an idea must clear. Copy them into
+`BRIEF.md`, because the labs do not read this file. Themes and leads: `vault/30-Research/2026-12-25 Map of the next rounds.md`.
+- **Whole account first:** judge a strategy by what it adds to the portfolio that already runs, not by its own return.
+- **Costs before new ideas:** first look for cheaper trading in the books that run, and show every result at double costs too.
+- **Replay paper first:** run the paper days through the backtest before any lab starts, and explain late, missed or worse fills.
+- **Pass and drop rules in advance:** write down, before an account goes on paper, what result keeps it and what ends it, and when.
+  With many accounts some look great by luck. Fills show a fault within weeks; profit takes years to prove.
+- **Check shared data before the labs start:** dead companies and coins included, by year. One gap flatters every lab that uses it.
+- **Average all versions** instead of picking one each January. Pick one only when a test shows it does better.
+
 1. **Read what the last round left:** the newest `scripts/research/round*/STATE.md` and `BRIEF.md`, the newest round note and
    both ledgers in `vault/30-Research/`, and the paper accounts in `data/portfolio/` (read only). Compare paper with backtest:
    that gap is the first thing to explain.

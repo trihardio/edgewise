@@ -8,6 +8,8 @@ tags: [system, dev]
 - [ ] Rassam decides: does Pip's own panel get a list of past questions too? The Desk has one (D-239). Moved here from an old handoff, 2026-12-25.
 - [ ] Rassam decides: may `logs/test-runs/` be deleted? 275 made-up runs from one test, none of them his (D-239). Moved here from an old handoff, 2026-12-25.
 - [ ] September 2027: add the IDX's closed days of 2028 to `ui/src/lib/hours.ts` once the exchange announces them (D-250). Without them the app calls the IDX open on holidays from 1 January 2028.
+- [ ] Not yet searched for faults (D-250): most drawing tools, dragging handles, chart templates, layouts, alerts, and indicators other than EMA.
+- [ ] 28 December, about 17:45 Jakarta: the two Nine IDX Books accounts of round 21 decide for the first time, for the open of 29 December. The exchange trades on both days. Moved here from an old handoff, 2026-12-25.
 - [x] Better market predictions for IDX, crypto and world: where each is going over the next days, weeks, months and years. Asked by Rassam 2026-12-24; done, D-240: ranges and base rates from 1 day to 3 years; no direction edge found.
 - [x] The same for the stock and coin analysis: better predictions over days, weeks, months and years. Asked by Rassam 2026-12-24; done, D-240.
 - [x] Round 21, the next batch of strategy tests (`/round`). Asked by Rassam 2026-12-24; done the same day, D-241.
@@ -77,6 +79,7 @@ tags: [system, dev]
 
 
 ## Next
+- [ ] Next rounds: a proposed map with a theme for rounds 23 to 26: [[2026-12-25 Map of the next rounds]]. Its six habits are in the `round` skill (D-251); the themes are not approved yet
 - [ ] Build the Report Vote Book (IDX, round 21) before the March 2027 reports.
 - [ ] Round 22, long shots not built (D-247): Strongest Few (Nasdaq, needs no ranking before 126 sessions of the same company), IDX Opening Range Break v4 (needs a change in the rule engine), Report Day and Report Week, Overlooked Results hedged, China Commodity Ranks, TruEV Early Bird, Neural Three on five weekdays. Numbers in [[2026-12-25 Strategies round 22]].
 - [ ] Round 22, first lead for the next round: put **both lean accounts in one account** on paper. The reviewer let it hold at 59.0% a year, Sharpe 2.65, worst fall 13.0% (moonshot size). Inside the portfolio at double size it added about 0.5 points a year, and Lean All Exchanges, which is on paper, took off about 0.5 (`scripts/research/round22/portfolio/report.md`).
@@ -166,6 +169,10 @@ tags: [system, dev]
 
 
 ## Done
+- [x] 2026-12-25: Bar replay starts wherever you press, also on a drawn line or with a drawing tool chosen (D-250)
+- [x] Videos of every loading and waiting animation, 2026-12-25: seven clips and one with all of them (3.5 minutes), in `Lemma animations` in Rassam's Movies folder, not in the repo. Filmed from the real components on a separate page; no app file changed
+- [x] Every strategy in a drop-down with a search box, a picture while the scan runs, and the faults two hunts through every screen and two reviews found (D-250), 2026-12-25: gold and USDJPY sizes in Plan, decimal commas, replay that showed the future, market holidays, tested strategies called untested, run times in the Desk history
+- [x] The World week's thesis writes itself, the mic hears tickers and shows the words live, the neural core moves (D-249), 2026-12-25. Open: his own voice, the desktop app, Windows
 - [x] Round 22 (D-247), 2026-12-25: ten new paper accounts, repairs to the ones that ran, new order of IDX and coin picks, price floors, commodity picks, do-not-hold warning on 239 US companies: [[2026-12-25 Strategies round 22]]
 - [x] New downloads for Mac and Windows, `v2026.12.25`, 2026-12-25: round 22 and D-248 are in them. Looked inside all three: no account name, no private files. Not installed, and not tried on a Windows PC. Mac's `unzip` stops on `Itô's Lemma.md` in the Windows zip; the zip itself is sound
 - [x] The five downloads that held the Mac account name are deleted from GitHub (D-248), 2026-12-25

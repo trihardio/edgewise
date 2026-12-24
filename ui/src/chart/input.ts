@@ -23,6 +23,7 @@ export interface InputEnv {
   symbol(): string
   copies(): Drawing[] // the copied TradingView drawings that can become the trader's own
   positions(): PositionCopy[] // the copied TradingView long/short positions
+  picking(): boolean // bar replay waits for its start bar: every press is the chart's, also one on a line or with a tool in hand
 }
 
 interface Pt { x: number; y: number }
@@ -325,7 +326,7 @@ export function attachInput(env: InputEnv): () => void {
     if (e.button !== 0 || g || !env.series()) return
     const pt = media(e)
     pressed = null
-    if (!inPane(pt)) return
+    if (!inPane(pt) || env.picking()) return
     const s = draw.get()
     shift = e.shiftKey
     if (s.tool !== 'cursor') { e.stopPropagation(); e.preventDefault(); lastPt = pt; begin({ kind: 'tool', tool: s.tool, down: pt }); return }
@@ -366,6 +367,7 @@ export function attachInput(env: InputEnv): () => void {
   // pointer feedback and the rubber band between the first click and the second
   const onHover = (e: MouseEvent) => {
     if (g) return
+    if (env.picking()) { el.dataset.hit = ''; onLeave(); return }
     const pt = media(e), s = draw.get()
     shift = e.shiftKey
     if (s.draft && inPane(pt)) { const b = lock(anchorAt(pt, snapFor(s.draft.kind)), s.draft.a); if (b) draw.set({ draft: { ...s.draft, b } }); return }

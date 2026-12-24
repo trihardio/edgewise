@@ -187,7 +187,7 @@ function PriceChartImpl({ meta, symbol, tf }: { meta: Meta; symbol: string; tf: 
   const tick = useLiveBar(symbol, tf, polled?.at(-1))
   const allCandles = useMemo(() => (polled && tick ? withTick(polled, tick) : polled), [polled, tick])
   // bar replay (ReplayBar.tsx): the chart shows the bars up to the replay bar; alerts keep watching the live close
-  const replayAt = replay.use((r) => r.at)
+  const replayAt = replay.use((r) => r.at), replayPicking = replay.use((r) => r.picking)
   const closeOf = useCallback((b: Candle) => barClose(marketOf(symbol), b.t, tfSeconds(tf) ?? 0), [symbol, tf])
   useEffect(() => { if (allCandles) setReplayTimes(allCandles.map(closeOf)) }, [allCandles, closeOf])
   // not from saved bars still waiting for their refresh: an hours-old close would ring an alert
@@ -485,7 +485,7 @@ function PriceChartImpl({ meta, symbol, tf }: { meta: Meta; symbol: string; tf: 
       },
     }
     chartHandle.current = handle
-    const detachInput = attachInput({ el, chart: c, series: () => L.main, prim: L.prim, candles: env.candles, symbol: env.symbol, copies: env.copies, positions: env.positions })
+    const detachInput = attachInput({ el, chart: c, series: () => L.main, prim: L.prim, candles: env.candles, symbol: env.symbol, copies: env.copies, positions: env.positions, picking: () => replay.get().picking })
     return () => {
       detachInput()
       el.removeEventListener('wheel', wheeled, true)
@@ -819,7 +819,7 @@ function PriceChartImpl({ meta, symbol, tf }: { meta: Meta; symbol: string; tf: 
     <div className="pc" data-tool={tool}>
       <div ref={box} className="pc-canvas" data-dim={!candles && !failed && shown.current !== null} />
       {/* not in replay: the buttons would act on today's position from a past bar */}
-      {paperPos && layers.current && candles && replayAt === null && !drawHidden && (
+      {paperPos && layers.current && candles && replayAt === null && !replayPicking && !drawHidden && (
         <PaperLines key={paperPos.id} layer={layers.current.paper} pos={paperPos} last={allCandles?.at(-1)?.c ?? null} dec={decRef.current} />
       )}
       {/* TradingView's "+" beside the price axis at the crosshair: alert or horizontal line at that price (no orders: paper only) */}
